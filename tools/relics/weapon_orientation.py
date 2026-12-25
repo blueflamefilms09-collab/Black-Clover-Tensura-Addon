@@ -55,7 +55,7 @@ ACTIONABLE = (FLAG_TIP_DOWN, FLAG_HEAD_TOWARD_PLAYER, FLAG_GRIP_FAR_END)     # t
 TRAITS = {
     "dagger": {"pointed"}, "shortsword": {"pointed"}, "longsword": {"pointed"}, "greatsword": {"pointed"}, "rapier": {"pointed"},
     "greathammer": {"handed", "head_heavy"}, "bow": set(), "handitem": set(),
-    "katana": {"pointed", "curve_edge"}, "sabre": {"pointed", "curve_spine"}, "dadao": {"pointed", "curve_spine"},
+    "katana": {"pointed", "curve_spine"}, "sabre": {"pointed", "curve_spine"}, "dadao": {"pointed", "curve_spine"},
     "handaxe": {"handed", "head_heavy"}, "battleaxe": {"handed", "head_heavy"}, "greataxe": {"handed", "head_heavy"}, "crescent": {"handed", "head_heavy"},
     "scythe": {"handed", "head_heavy"}, "cleaver": {"handed"}, "hook": {"handed"},
     "spear": {"head_heavy"}, "glaive": {"handed", "head_heavy"}, "trident": {"head_heavy"},

@@ -24,8 +24,8 @@
   "mesh": "up/hammer_of_thunderbolts_lod",
   "near": 12.0,
   "glow_off": 24.0,
-  "skin": "up/hammer_of_thunderbolts_lod.png",
-  "glow": "up/hammer_of_thunderbolts_lod_glow.png"
+  "skin": "up/hammer_of_thunderbolts.png",
+  "glow": "up/hammer_of_thunderbolts_glow.png"
  },
  "passes": [
   "skin",

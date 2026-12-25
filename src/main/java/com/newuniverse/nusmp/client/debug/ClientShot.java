@@ -182,7 +182,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -315,6 +315,99 @@ public final class ClientShot {
             case 64 -> { shot(mc, "pact_3_voice"); mc.setScreen(pactScreen(0, true)); stage = 65; wait = 40; }
             case 65 -> { shot(mc, "pact_4_home_mephisto"); mc.setScreen(pactScreen(1, true)); stage = 66; wait = 40; }
             case 66 -> { shot(mc, "pact_5_desk_mephisto"); mc.setScreen(null); stage = 99; wait = 10; }
+            // ---- the big relic redesign (commit token [shot-relics]): every remade item before a dark wall, 28 a page, then a picked few in the hands of armour stands and of the player, bows and crossbows drawn
+            case 600 -> {
+                keepClear(mc);
+                mc.options.hideGui = true;
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                relicIds = XBOWS ? List.of() : remadeItems(mc);
+                for (var it : net.minecraft.core.registries.BuiltInRegistries.ITEM) {                 // an item with a builtin/entity model and nobody to draw it is invisible in the hand
+                    var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it);
+                    if (id.getNamespace().equals("anime_multiverse") && mc.getItemRenderer().getItemModelShaper().getItemModel(it).isCustomRenderer()
+                            && net.neoforged.neoforge.client.extensions.common.IClientItemExtensions.of(it).getCustomRenderer().getClass() == net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer.class) say("relics: INVISIBLE " + id.getPath());
+                }
+                mc.options.fov().set(60);
+                relicY = p.getBlockY() + 40;
+                relicRun(mc, p, "time set noon", "gamerule doDaylightCycle false", "gamemode spectator @s", "tp @s 0.5 " + relicY + " 0.5 0 0", "fill -16 " + (relicY - 9) + " 12 17 " + (relicY + 12) + " 12 minecraft:gray_concrete");
+                stage = 601;
+                wait = 80;
+            }
+            case 601 -> {
+                if (relicPage * 28 >= relicIds.size()) {
+                    relicRun(mc, p, "kill @e[tag=relicshot]", "fill -8 " + (relicY - 1) + " -4 8 " + (relicY - 1) + " 8 minecraft:gray_concrete", "tp @s 0.5 " + relicY + " 0.5 0 0", "gamemode creative @s");
+                    mc.options.fov().set(50);
+                    relicPage = 0;
+                    stage = 603;
+                    wait = 40;
+                    break;
+                }
+                java.util.List<String> run = new java.util.ArrayList<>(List.of("kill @e[tag=relicshot]"));
+                for (int k = 0; k < 28 && relicPage * 28 + k < relicIds.size(); k++)
+                    run.add(String.format(java.util.Locale.ROOT, "summon minecraft:item_display %.2f %.2f 8.5 {Tags:[\"relicshot\"],brightness:{sky:15,block:15},item_display:\"none\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],"
+                            + "right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[.8f,.8f,.8f]},item:{id:\"anime_multiverse:%s\",count:1}}", 0.5 + 2.6 * (3 - k % 7), relicY + 1.62 + 2.7 * (1.5 - k / 7), relicIds.get(relicPage * 28 + k)));
+                relicRun(mc, p, run.toArray(new String[0]));
+                say("relics page " + (relicPage + 1) + ": " + String.join(" ", relicIds.subList(relicPage * 28, Math.min(relicIds.size(), relicPage * 28 + 28))));
+                stage = 602;
+                wait = 40;
+            }
+            case 602 -> { if (relicOld) { shot(mc, "relics_old_looks"); stage = 615; wait = 10; break; } shot(mc, String.format(java.util.Locale.ROOT, "relics_page%02d", ++relicPage)); stage = 601; wait = 2; }
+            case 603 -> {
+                if (relicPage * 5 >= RELIC_HELD.length) { relicRun(mc, p, "kill @e[tag=relicshot]", "clear @s", "gamerule nusmpGodOfOrder false", "item replace entity @s inventory.0 with minecraft:arrow 64"); relicPage = 0; stage = 605; wait = 20; break; }
+                java.util.List<String> run = new java.util.ArrayList<>(List.of("kill @e[tag=relicshot]"));
+                for (int k = 0; k < 5 && relicPage * 5 + k < RELIC_HELD.length; k++)
+                    run.add(String.format(java.util.Locale.ROOT, "summon minecraft:armor_stand %.2f %d 5.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[250f,0f],Tags:[\"relicshot\"],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:%s\",count:1},{}]}",
+                            0.5 + 2.1 * (2 - k), relicY, RELIC_HELD[relicPage * 5 + k]));
+                relicRun(mc, p, run.toArray(new String[0]));
+                stage = 604;
+                wait = 40;
+            }
+            case 604 -> { shot(mc, String.format(java.util.Locale.ROOT, XBOWS ? "relics_xbow_held%02d" : "relics_held%02d", ++relicPage)); stage = 603; wait = 2; }
+            case 605 -> {
+                if (relicPage >= RELIC_USED.length) { if (XBOWS) System.exit(0); stage = 611; wait = 10; break; }
+                mc.options.keyUse.setDown(false);
+                p.stopUsingItem();
+                relicRun(mc, p, "item replace entity @s weapon.mainhand with anime_multiverse:" + RELIC_USED[relicPage]);
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.options.hideGui = false;                                                      // the hand is not drawn with the screen hidden
+                mc.gui.getChat().clearMessages(false);
+                mc.options.fov().set(70);
+                stage = 606;
+                wait = 30;
+            }
+            case 606 -> { shot(mc, usedName() + "_1"); boolean use = !XBOWS || !RELIC_USED[relicPage].endsWith(LOADED); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 607; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
+            case 607 -> { shot(mc, usedName() + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 608; wait = 6; }
+            case 608 -> {
+                shot(mc, usedName() + "_3");
+                if (XBOWS && !RELIC_USED[relicPage].endsWith(LOADED)) { stage = 609; wait = 24; break; }              // hold on until it is loaded
+                mc.options.keyUse.setDown(false); relicPage++; stage = 605; wait = 10;
+            }
+            case 609 -> { mc.options.keyUse.setDown(false); stage = 610; wait = 10; }
+            case 610 -> { say("relics: " + RELIC_USED[relicPage] + " loaded after holding the button: " + net.minecraft.world.item.CrossbowItem.isCharged(p.getMainHandItem())); relicPage++; stage = 605; wait = 2; }
+            case 611 -> {                                                                    // the katana on the hip: put away, drawn; then page 1 once more with the old looks
+                mc.options.keyUse.setDown(false);
+                p.stopUsingItem();
+                relicRun(mc, p, "clear @s", "item replace entity @s hotbar.0 with minecraft:stick", "item replace entity @s hotbar.1 with anime_multiverse:demon_slasher_katana");
+                p.getInventory().selected = 0;
+                mc.options.hideGui = true;
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                mc.options.fov().set(40);
+                stage = 612;
+                wait = 50;
+            }
+            case 612 -> { say("relics: on the hip " + com.newuniverse.nusmp.item.SheathSync.WORN.get(p.getId())); shot(mc, "relics_sheath_1_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 613; wait = 10; }
+            case 613 -> { shot(mc, "relics_sheath_2_front"); p.getInventory().selected = 1; stage = 614; wait = 30; }
+            case 614 -> {
+                shot(mc, "relics_sheath_3_drawn");
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.options.fov().set(60);
+                com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(true);
+                relicOld = true;
+                relicPage = 0;
+                relicRun(mc, p, "gamemode spectator @s", "fill -8 " + (relicY - 1) + " -4 8 " + (relicY - 1) + " 8 minecraft:air", "tp @s 0.5 " + relicY + " 0.5 0 0");
+                stage = 601;
+                wait = 40;
+            }
+            case 615 -> { com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(false); System.exit(0); }
             case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
@@ -975,6 +1068,40 @@ public final class ClientShot {
             say("   verdict: " + ArmorSlotClient.verdict(p, s, slot));
         }
         for (Relics.Located l : Relics.locatedList(p)) say("   located: " + l.def().id() + " in " + l.where());
+    }
+
+    private static List<String> relicIds = List.of();
+    private static int relicPage, relicY;
+    private static boolean relicOld;
+    /** The commit token [shot-crossbows]: the same scene with only the crossbows, held by stands and by the player, empty and loaded. */
+    private static final boolean XBOWS = "crossbows".equals(System.getenv("CLIENTSHOT_SCENE"));
+    private static final String[] XBOW_IDS = {"bianca", "bolt_thrower", "crossbow_of_swift_death", "dawnpiercer_crossbow", "hyperborean_crossbow", "needler", "warlute"};
+    private static final String LOADED = "[charged_projectiles=[{id:\"minecraft:arrow\"}]]";
+
+    private static String usedName() { return (XBOWS ? "relics_xbow_" : "relics_used_") + RELIC_USED[relicPage].split("\\[")[0] + (XBOWS && RELIC_USED[relicPage].endsWith(LOADED) ? "_loaded" : ""); }
+
+    private static final String[] RELIC_HELD = XBOWS ? XBOW_IDS : new String[]{"legendary_sword", "vassal_claw", "vassal_gauntlet", "black_sword_greed_gauntlets", "vassal_book", "giant_jawblade", "noon_cleaver", "minotaur_kings_labrys", "hammer_of_thunderbolts", "mjolnir",
+            "valkyrie_drill_lance", "leviathans_crown_trident", "staff_of_moonlight", "nekrathuls_pact_scythe", "efreetis_kusarigama", "thorn_princess_stiletto", "brooch_pin", "genin_academy_kunai", "ackerman_twin_blades", "requiem_stand_arrow",
+            "vassal_whip", "rems_morning_star", "starlight_whip", "vassal_chain", "vassal_carriage", "beast_will_core", "core_ss_beast", "trophy_ban", "devil_contract", "windwheel_staff",
+            "legendary_shield", "timekeepers_bulwark", "hylian_hero_shield", "aegis_of_the_abyss", "calamity_wave_aegis"};
+    private static final String[] RELIC_USED = XBOWS ? java.util.stream.Stream.of(XBOW_IDS).flatMap(i -> java.util.stream.Stream.of(i, i + LOADED)).toArray(String[]::new) : new String[]{"silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture"};
+
+    /** The remade ids that are items (some are only the mesh of a weapon form). */
+    private static List<String> remadeItems(Minecraft mc) {
+        List<String> out = new java.util.ArrayList<>();
+        try (var in = mc.getResourceManager().openAsReader(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "remade_weapons.txt"))) {
+            for (String l; (l = in.readLine()) != null; ) {
+                if (l.isBlank() || l.startsWith("#")) continue;
+                if (net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", l.trim()))) out.add(l.trim());
+                else say("relics: " + l + " is not an item (a form mesh)");
+            }
+        } catch (java.io.IOException ex) { say("relics: no list, " + ex); }
+        say("relics: " + out.size() + " items");
+        return out;
+    }
+
+    private static void relicRun(Minecraft mc, Player p, String... commands) {
+        onServer(mc, p, sp -> { for (String c : commands) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), c); });
     }
 
     private static void hubTab(Minecraft mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab t) {

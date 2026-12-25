@@ -81,10 +81,10 @@ class LordFilesTest {
             Path mesh = ASSETS.resolve("weapon_meshes/" + id + ".txt");
             assertTrue(Files.exists(mesh), id + " mesh");
             List<String> lines = Files.readAllLines(mesh);
-            assertTrue(lines.get(0).contains("Blender"), id + ": not made in Blender: " + lines.get(0));
+            assertTrue(lines.get(0).contains("Blender") || lines.get(0).contains("tools/weaponkit/port_all.py"), id + ": not made in Blender or by the weapon kit: " + lines.get(0));
             long quads = lines.stream().filter(l -> l.startsWith("q ") || l.startsWith("qn ")).count();
             assertTrue(quads > 100 && quads <= 2800, id + " quad lines " + quads);
-            assertTrue(lines.stream().anyMatch(l -> l.startsWith("place ")) && lines.stream().anyMatch(l -> l.startsWith("grip ")), id + " place and grip");
+            assertTrue(lines.stream().anyMatch(l -> l.startsWith("place ")) && lines.stream().anyMatch(l -> l.startsWith("grip ") || l.startsWith("gripxyz ")), id + " place and grip");
             for (String f : List.of(id + ".png", id + "_glow.png")) assertTrue(Files.size(ASSETS.resolve("textures/entity/weapon/" + f)) > 200, f);
             assertTrue(Files.exists(ASSETS.resolve("models/item/" + id + ".json")) && Files.exists(ASSETS.resolve("models/item/" + id + "_icon.json")), id + " models");
             assertTrue(Files.size(ASSETS.resolve("textures/item/" + id + ".png")) > 50, id + " icon");

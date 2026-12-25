@@ -202,6 +202,7 @@ public final class WishCatalog {
             Map<String, String> tr = new HashMap<>(), tag = new HashMap<>();
             try {
                 for (RelicDef d : Relics.all()) {
+                    if (Relics.isRetired(d.id())) continue;
                     ids.add(d.id());
                     tr.put(d.id(), d.cardName());
                     tag.put(d.id(), String.valueOf(d.grade().ordinal()));

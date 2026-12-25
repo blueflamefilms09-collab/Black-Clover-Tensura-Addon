@@ -1,5 +1,18 @@
 # Changelog
 
+## 7.43.0: New looks for 385 weapons and relics, katanas worn on the hip
+
+- **REPLACED (approved by the owner):** the models of 17 katanas, 6 daggers, 5 hammers and 357 other weapons, relics and hand items, about 250 of them with moving parts; bows and crossbows show their draw. Each katana has its own guard and particles that fit it.
+- **REPLACED (names only, the powers are the same):** Black Thunder Awakening is now Black Thunder, Predator's Mark is Predator Mark, Celestial Instinct is Sky Instinct and Sovereign's Domain is Thunder Domain, so Tensura's skill list shows the whole name.
+- **REPLACED (approved by the owner):** two double weapons were merged. The Lizardman Scout's Spear became the Direwolf Fang Spear and the Cairnbreaker Maul the Golem Maul. The ones you already own keep working; they are no longer found or listed.
+- **NEW:** a katana in your hotbar hangs in its sheath on your hip, and other players see it. The sheath is empty while you hold the sword.
+- **CHANGED:** the seven crossbows are held flat, bolt on top.
+- **FIXED:** the moving pieces of the Hammer of Thunderbolts were never drawn. Bianca and the Hyperborean Crossbow showed old colours on the new model.
+- **KEPT:** every old look: client setting `vassalForms.classicKatanas = true` (it also takes the hip sheath away). The Moonblades of 7.40.0 stay. The Vassal Carriage you ride keeps its model; only the item in the hand is new. Damage, engravings, ids and icons are the same.
+- **ADMIN:** nothing new; `/give` shows any weapon.
+- **COST:** server: nine slots checked per player twice a second, one small packet when the katana changes. Client: at most 1,500 faces a weapon, two draws for a sheath, none beyond 32 blocks.
+- **NOT DONE / caveats:** built by Python scripts, not modelled by hand in Blender or Blockbench. Seen in the game in still pictures; movement, the left hand and several players were not tested.
+
 ## 7.42.0: Sixteen gacha followers with new looks, effects and icons
 
 - **NEW:** 52 follower moves have an effect of their own, and the follower takes the pose of the move while it plays.

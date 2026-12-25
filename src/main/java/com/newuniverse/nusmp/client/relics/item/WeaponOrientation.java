@@ -59,7 +59,7 @@ public final class WeaponOrientation {
     private static final Map<String, Set<String>> TRAITS = new HashMap<>();
     static {
         t("dagger", "pointed"); t("shortsword", "pointed"); t("longsword", "pointed"); t("greatsword", "pointed"); t("rapier", "pointed");
-        t("katana", "pointed", "curve_edge"); t("sabre", "pointed", "curve_spine"); t("dadao", "pointed", "curve_spine");
+        t("katana", "pointed", "curve_spine"); t("sabre", "pointed", "curve_spine"); t("dadao", "pointed", "curve_spine");
         t("handaxe", "handed", "head_heavy"); t("battleaxe", "handed", "head_heavy"); t("greataxe", "handed", "head_heavy");
         t("crescent", "handed", "head_heavy"); t("scythe", "handed", "head_heavy"); t("cleaver", "handed"); t("hook", "handed");
         t("spear", "head_heavy"); t("glaive", "handed", "head_heavy"); t("trident", "head_heavy");

@@ -1,0 +1,166 @@
+"""Puts the big redesign (all_*.py: the 359 weapons, relics and hand items the owner said yes to) into the mod.
+python -B port_all.py [--ids=a,b]      safe to run again: the old look is moved to classic_relic once and is the measure for the new one.
+What it adds to the previews: floating pieces turn in the game (`orbit` groups), bows and crossbows get their draw states, whips keep their swing rig, the drill its turning head,
+and the worn gauntlets and claw sit on the arm (HandWrap: mesh y = 0 is the cuff, x = z = 0 the middle of the arm)."""
+import json, os, re, subprocess, sys
+from multiprocessing import get_context
+from all_run import *
+from PIL import Image
+
+MESH, SKIN = os.path.join(V.A, "weapon_meshes"), os.path.join(V.A, "textures/entity/weapon"); OLD = "classic_relic"
+KEPT = ("waxing_moonblade", "waning_moonblade")                           # the Gacha lane's pair, approved by name, stays
+STATES = ("_pull1", "_pull2", "_pull3", "_charged", "_spent")
+#            recipe units -> sideways stretch, quarter turn (the back of the hand on +x), so that the cuff is as wide as the arm
+WORN = {"vassal_claw": (1.0, False), "vassal_gauntlet": (.86, True), "black_sword_greed_gauntlets": (1.15, False), "black_sword_greed_gauntlets_left": (1.15, False)}
+HOLD = {"vassal_book": (4, -24)}                                         # mesh units: held at the lower edge, clear of the body in both hands (tools/weapon_grip/hold_audit.py)
+#            small blades: (blade width, thickness, length), or they are a line in the hand (weapon_sizes.json, WeaponSizesTest); the handle keeps its width
+THIN = {"ackerman_twin_blades": (1.5, 3, 1), "brooch_pin": (1.6, 3, 1), "broodqueens_stinger": (1.8, 3, 1), "contingency_plan": (1.5, 3, 1), "dragon_force_twin_fangs": (1.3, 3, 1), "gate_scavengers_knife": (1.9, 3, 1),
+        "genin_academy_kunai": (1.6, 3, .96), "primordial_hearth_blade": (1.4, 3, 1), "requiem_stand_arrow": (1.4, 2.6, 1), "the_stabshroom": (2.1, 3, 1), "thorn_princess_stiletto": (2.9, 3, 1), "vassal_projectile": (1.4, 3, 1)}
+RIG = {"vassal_chain": ("chain", 44, (0, 44)), "rems_morning_star": ("chain", 64, (0, 64)), "vassal_whip": ("lash", 46, None), "starlight_whip": ("lash", 46, None), "anheteps_sunscourge": ("lash", 46, None)}
+kit_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); SPECS = os.path.join(kit_root, "tools/weaponmotion/motion_specs.json")
+
+
+def move(i):
+    """The look the game showed until now goes to classic_relic (only once; the up / vu upgrade files stay where they are)."""
+    for n in [i] + [i + s for s in STATES]:
+        src, sz, dst = os.path.join(MESH, n + ".txt"), os.path.join(V.A, "weapon_meshes_sz", n + ".txt"), os.path.join(MESH, OLD, n + ".txt")
+        if not os.path.exists(src) or os.path.exists(dst): continue
+        os.replace(sz if os.path.exists(sz) else src, dst)
+    for s in [t + g for t in STATES for g in ("", "_glow")]:               # a draw state's own old skin would be drawn on the new mesh
+        a, b = os.path.join(SKIN, i + s + ".png"), os.path.join(SKIN, OLD, i + s + ".png")
+        if os.path.exists(a) and not os.path.exists(b): os.replace(a, b)
+    for s in ("", "_glow") + ("_prism_glow",) * (i == "shishou"):
+        a, b = os.path.join(SKIN, i + s + ".png"), os.path.join(SKIN, OLD, i + s + ".png")
+        if not os.path.exists(b):
+            if os.path.exists(a): os.replace(a, b)
+            else: Image.new("RGBA", (16, 16)).save(b)                     # it had no glow: a blank one, so the new glow is never drawn on the old mesh
+
+
+def recipe(i):
+    held = []; real = Weapon.grip
+    Weapon.grip = lambda self, y0, y1, *a: (held.append((y0, y1)), real(self, y0, y1, *a))[1]
+    try: w, L = RS[i]()[:2]
+    finally: Weapon.grip = real
+    return w, L, held
+
+
+def groups(w, i):
+    """(first, last, point, axis, speed) of the pieces that turn. Sparks circle a straight weapon; on bows, shields, whips and curved blades they stay where they are (they would sweep through the hand)."""
+    k = classes[i]
+    if i in RIG: return []
+    out = [(a, b, at, (0, 0, 1) if k == "shield" else axis, sp) for a, b, at, axis, sp in getattr(w, "spins", [])]
+    if k in ("bow", "crossbow"): out = [(a, b, at, (1, 0, 0) if k == "bow" else axis, sp * .5) for a, b, at, axis, sp in out]
+    m = [n for n, q in enumerate(w.q) if q[0] == "motes"]
+    if m and k not in ("bow", "crossbow", "shield"):
+        x = np.array([np.mean([v[0] for v in w.q[n][3]]) for n in m]); c = 0.0 if abs(np.median(x)) < 8 else float(np.median(x))
+        if np.abs(x - c).max() < 34 and abs(c) < 16: out.append((m, None, (c, 0, 0), (0, 1, 0), 1.4))
+    return out
+
+
+def ranged(w, i, state):
+    """Moves the limbs and the string of a finished bow or crossbow into a draw state; returns the quads to write."""
+    p = {"": 0.0, "_pull1": .4, "_pull2": .72, "_pull3": 1.0, "_charged": 1.0, "_spent": 0.0}[state]; bow_ = classes[i] == "bow"
+    if i in ("bolt_thrower", "crossbow_of_swift_death") and state == "": p = 1.0    # these two load themselves: the plain mesh is the loaded one
+    bolt = p == 1.0 and state in ("", "_charged"); out = []
+    ends = np.array([v for q in w.q if q[0] == "string" for v in q[3]])
+    if bow_:
+        lo, hi = ends[:, 1].min(), ends[:, 1].max(); T, Y = (lo + hi) / 2, (hi - lo) / 2; D = .3 * Y * 1.9
+        for part, layer, strip, P, uv in w.q:
+            if part == "arrow" and p == 0: continue
+            P = [np.array(v, float) for v in P]
+            for v in P:
+                t = min(1.2, abs(v[1] - T) / Y); b = 9 * p * t * t
+                if part == "arrow": v[0] += D * (1 - p)
+                elif part.startswith("string"): v[0] -= b + D * p * max(0, 1 - t)
+                else: v[0] -= b
+            out.append((part, layer, strip, P, uv))
+        return out
+    X = np.abs(ends[:, 0]).max(); tip = ends[np.abs(ends[:, 0]).argmax(), 1]; nock = ends[:, 1].min() if ends[:, 1].min() < tip - 3 else ends[:, 1].max()
+    for part, layer, strip, P, uv in w.q:
+        if part.startswith("bolt") and not bolt: continue
+        P = [np.array(v, float) for v in P]
+        for v in P:
+            u = min(1.0, abs(v[0]) / X)
+            if part.startswith("string"): v[1] += (1 - p) * (7 + (tip - nock) * (1 - u))
+            elif v[1] > tip - 14: v[1] += 7 * (1 - p) * u * u
+        out.append((part, layer, strip, P, uv))
+    return out
+
+
+def arrow(w):
+    """The nocked arrow, along +x, drawn only in the pull states. At full draw its nock is on the drawn string."""
+    s, g = getattr(w, "arrow", ("E8FBFF", "9FE8FF")); e = np.array([v for q in w.q if q[0] == "string" for v in q[3]])
+    lo, hi = e[:, 1].min(), e[:, 1].max(); T, Y = (lo + hi) / 2, (hi - lo) / 2; x = np.median(e[np.abs(e[:, 1] - T) < Y * .3][:, 0]) - .3 * Y * 1.9
+    a = len(w.q); c = lambda p, k, col, kind, **n: curve(w, p, k, col, kind, part="arrow", z=5.5, **n); L = .3 * Y * 1.9 + 34
+    c([(x, T), (x + L, T)], .9, "8A6A42", "even", th=1, seg=4); c([(x + L - 2, T), (x + L + 12, T)], 3.4, s, "horn", glow=g, th=2, seg=4)
+    for u in (1, -1): c([(x + 3, T + u * .6), (x + 15, T + u * 3.4)], 2.4, s, "petal", glow=g, th=.7, seg=3)
+    w.q[a:] = [("arrow", *q[1:]) for q in w.q[a:]]
+
+
+def port(i):
+    old = V.load(mesh_of(i)[0]); cls = classes[i]; w, L, held = recipe(i); ly, P, _, _ = old["quads"]; ys = P[ly == 0][..., 1]; f = np.ptp(ys) / L
+    grip = np.array(V.grip_of(old, cls), float); px = (grip[1] - ys.min()) / np.ptp(ys) * L
+    if held: px = min((min(max(px, a + (b - a) * .3), b - (b - a) * .3) for a, b in held), key=lambda v: abs(v - px))      # the hand stays on the new handle
+    spun = {n for a, b, *_ in getattr(w, "spins", []) for n in range(a, b)}; solid = np.array([v[1] for n, q in enumerate(w.q) if q[1] == 0 and n not in spun for v in q[3]])
+    px = min(max(px, solid.min() + 2), solid.max() - 2)                   # never beside the item (a floating core)
+    if i == "devil_contract": px = 8                                      # held by its lower rod
+    S = np.array((f, f, f)); turn = lambda v: v
+    if i in WORN:
+        k, q = WORN[i]; S = S * (k, 1, k); grip[[0, 2]] = 0; px = grip[1] / f
+        if q: turn = lambda v: np.array((v[2], v[1], -v[0]))
+    if i in THIN:
+        k, z, y = THIN[i]; S = S * (y, y, y * z); top = max((b for a, b in held), default=px + 8); turn = lambda v, k=k: np.array((v[0] * (1 + (k - 1) * min(1, max(0, (v[1] - top) / 12))), v[1], v[2]))
+    if i == "valkyrie_drill_lance": grip[[0, 2]] = 0                      # the drill turns about x = z = 0
+    shift = np.array((grip[0], grip[1] - px * f, grip[2])); tr = lambda v: turn(np.asarray(v, float)) * S + shift
+    if i not in WORN:                                                     # the middle stays where the old one had it (dropped items, frames); only the hand moves to the new handle
+        new = np.array([tr(v) for n, q in enumerate(w.q) if q[1] == 0 and n not in spun for v in q[3]]); was = P[ly == 0].reshape(-1, 3)
+        move_ = (was.min(0) + was.max(0) - new.min(0) - new.max(0)) / 2; move_ *= (cls == "handitem", 1, cls in ("handitem", "shield")); shift = shift + move_; grip = grip + move_
+    if i in HOLD: grip = grip + (*HOLD[i], 0)                             # only the held point moves, the model stays
+    if cls == "bow": arrow(w)
+    spins = groups(w, i); layer_of, header = {}, []
+    for n, (a, b, at, axis, sp) in enumerate(spins):
+        header.append("orbit %d %.3f %.3f %.3f %g %g %g %g 0 1" % (3 + n, *tr(at), *axis, sp))
+        ids = a if b is None else range(a, b); solid = {tuple(np.ravel(w.q[q][4])) for q in ids if w.q[q][1] == 0}
+        for q in ids: layer_of[id(w.q[q])] = None if w.q[q][1] == 2 and tuple(np.ravel(w.q[q][4])) in solid else 3 + n      # the turning group draws its own glow
+    base = [(q[0], layer_of.get(id(q), q[1]), *q[2:]) for q in w.q]; base = [q for q in base if q[1] is not None]
+    if i == "valkyrie_drill_lance": base = [q for q in base if not q[0].startswith("drill")] + [q for q in base if q[0].startswith("drill")]
+    states = [""] + [s for s in STATES if os.path.exists(os.path.join(MESH, OLD, i + s + ".txt"))]; most = 0
+    for st in states:
+        w.q = base; qs = ranged(w, i, st) if cls in ("bow", "crossbow") else base
+        out = ["# made by tools/weaponkit/port_all.py", "place %.5f %.5f %.3f %.6f %.3f" % tuple(old["place"]), "gripxyz %.3f %.3f %.3f" % tuple(grip), "orient manual",
+               "glow FFFFFF " + ("0.20 0.75 1.0" if st == "_charged" else "0.12 0.45 1.0")] + header + ["part grip"] * (i == "valkyrie_drill_lance"); parts, drilled = [], False
+        for n, (part, layer, _, p, uv) in enumerate(qs):
+            if part.startswith("drill") and not drilled: out.append("part drill"); drilled = True
+            v = [tr(x) for x in p]; k = np.cross(v[1] - v[0], v[2] - v[0]) + np.cross(v[2] - v[0], v[3] - v[0]); k /= max(np.linalg.norm(k), 1e-9)
+            out.append(" ".join(["q", str(layer)] + ["%.3f %.3f %.3f %.3f %.3f" % (*x, u[0] / 2, u[1] / 2) for x, u in zip(v, uv)] + ["%.4f %.4f %.4f" % tuple(k)]))
+            if parts and parts[-1][0] == part: parts[-1][2] += 1
+            else: parts.append([part, n, 1])
+        if i in RIG: out += ["# part %s %d %d" % tuple(x) for x in parts]
+        assert len(qs) <= 1500, (i, len(qs)); most = max(most, len(qs))
+        open(os.path.join(MESH, i + st + ".txt"), "w").write("\n".join(out) + "\n")
+    w.glow[w.glow[..., 3] == 0] = 0
+    for s, arr in (("", w.skin), ("_glow", w.glow)): Image.fromarray(np.clip(arr, 0, 255).round().astype(np.uint8), "RGBA").save(os.path.join(SKIN, i + s + ".png"), optimize=True)
+    if i == "shishou":                                                    # its rainbow glow (ExSingularityFx) is the glow skin without a colour of its own
+        a = np.array(Image.open(os.path.join(SKIN, i + "_glow.png"))); a[..., :3] = np.where(a[..., 3:] > 0, a[..., :3].max(-1, keepdims=True), 0); Image.fromarray(a, "RGBA").save(os.path.join(SKIN, i + "_prism_glow.png"), optimize=True)
+    rig = None
+    if i in RIG:
+        kind, y, at = RIG[i]; rig = dict(root_y=round(float(tr((0, y, 0))[1]), 2))
+        if at: rig["anchor"] = [round(float(x), 2) for x in tr((*at, 0))]
+    return i, most, len(states), len(header), rig
+
+
+if __name__ == "__main__":
+    pick = [a[6:].split(",") for a in sys.argv if a.startswith("--ids=")]; ids = [i for i in (pick[0] if pick else sorted(RS)) if i not in KEPT]
+    for i in ids: move(i)
+    with get_context("fork").Pool(os.cpu_count()) as pool: got = pool.map(port, ids, 2)
+    print(len(got), "written, most quads", max(g[1] for g in got), "| with turning pieces", sum(g[3] > 0 for g in got), "| extra draw states", sum(g[2] - 1 for g in got))
+    open(os.path.join(V.A, "remade_weapons.txt"), "w").write("# The items whose new look (tools/weaponkit/port_all.py) replaces every older one, the up / vu upgrades included, unless vassalForms.classicKatanas is on.\n" + "\n".join(sorted(RS)) + "\n") if not pick else None
+    rigs = {g[0]: g[4] for g in got if g[4]}
+    if rigs:
+        t = open(SPECS).read()
+        for i, r in rigs.items():
+            line = re.search(r'    "%s": (\{.*?\})(,?)\n' % i, t); s = json.loads(line[1]); s.update(r); s.pop("anchor", None) if "anchor" not in r else None
+            if s["kind"] == "chain": s["chain_parts"] = ["chain"]
+            if "rigid_parts" in s: s["rigid_parts"] = ["gem", "gem_glow", "sprite"]
+            t = t.replace(line[0], '    "%s": %s%s\n' % (i, json.dumps(s), line[2]))
+        open(SPECS, "w").write(t); subprocess.run([sys.executable, "-B", os.path.join(kit_root, "tools/weaponmotion/build_swing.py"), "--only", ",".join(rigs)], check=True)

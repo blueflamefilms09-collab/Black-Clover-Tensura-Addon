@@ -48,6 +48,9 @@ public final class Relics {
 
     public static List<RelicDef> all() { return all; }
 
+    /** Merged into another relic (owner, 2026-12-24): still registered, so saved items keep working, but never rolled, paid out or listed again. Lizardman Scout's Spear -> Direwolf Fang Spear. */
+    public static boolean isRetired(String id) { return "lizardman_scouts_spear".equals(id); }
+
     /** The def with this registry path, or null. */
     public static RelicDef byId(String id) { return id == null ? null : byId.get(id); }
 

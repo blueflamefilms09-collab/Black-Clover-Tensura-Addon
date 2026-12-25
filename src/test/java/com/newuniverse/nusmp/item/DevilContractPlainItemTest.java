@@ -22,6 +22,8 @@ class DevilContractPlainItemTest {
     @Test
     void theMeshIsHeldByItsRod() throws Exception {
         String m = read("src/main/resources/assets/anime_multiverse/weapon_meshes/devil_contract.txt");
-        assertTrue(m.lines().anyMatch(l -> l.startsWith("gripxyz -3.400 30.000 0.000")), "the hand holds the rod, not the middle of the scroll");
+        double grip = m.lines().filter(l -> l.startsWith("gripxyz ")).mapToDouble(l -> Double.parseDouble(l.split(" ")[2])).findFirst().orElseThrow();
+        double[] y = m.lines().filter(l -> l.startsWith("q 0 ")).mapToDouble(l -> Double.parseDouble(l.split(" ")[3])).sorted().toArray();
+        assertTrue(grip < y[0] + 0.3 * (y[y.length - 1] - y[0]), "the hand holds the rod, not the middle of the scroll");
     }
 }

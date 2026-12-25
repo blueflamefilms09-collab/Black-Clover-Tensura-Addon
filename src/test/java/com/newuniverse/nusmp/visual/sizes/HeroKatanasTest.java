@@ -22,8 +22,8 @@ class HeroKatanasTest {
     private static final Path MESHES = RES.resolve("weapon_meshes");
     private static final Path SKINS = RES.resolve("textures/entity/weapon");
     private static final String HELL = "hellblaze_the_demon_sin__katana";
-    private static final List<String> FORMS = List.of("vassal_katana__white_tiger_katana", "vassal_katana__soul_eater_katana", "vassal_katana__siderite_katana",
-            "vassal_katana__sakura_stone_katana", "legendary_sword__wind_king_katana");
+    // soul eater, sakura stone and wind king were remade again with tools/weaponkit (their hero look is in classic_katana; ThinKatanas-style keeps are checked below)
+    private static final List<String> FORMS = List.of("vassal_katana__white_tiger_katana", "vassal_katana__siderite_katana");
     /** The lore each one carries as a real part of the mesh (the painted inlay is in the skin, so it is not a part). */
     private static final java.util.Map<String, List<String>> LORE = java.util.Map.of(
             "vassal_katana__white_tiger_katana", List.of("menuki", "tassel", "kashira_gem"),
@@ -131,12 +131,12 @@ class HeroKatanasTest {
 
     @Test
     void the461ThinnedBladesAreTheControl() throws IOException {
-        // the negative control for the two checks above: the meshes of 4.61.0 (kept in classic_thin) fail at least one of them in 5 of the 6 cases (Hellblaze was a katana already, only its guard was wide)
+        // the negative control for the two checks above: the meshes of 4.61.0 (kept in classic_thin) fail at least one of them in all but at most one case (Hellblaze was a katana already, only its guard was wide)
         int fail = 0;
         for (String id : all()) {
             if (bladeOverLength(thin(id)) > 1.0 / 25.0 || outlineOverLength(thin(id)) > 1.0 / 13.0) fail++;
         }
-        assertTrue(fail >= 5, fail + " of 6 old meshes are wide");
+        assertTrue(fail >= all().size() - 1, fail + " of " + all().size() + " old meshes are wide");
     }
 
     @Test
@@ -186,6 +186,24 @@ class HeroKatanasTest {
             else if (l.startsWith("q ") || l.startsWith("qn ")) break;
         }
         return new String[]{place, glow, orient, grip};
+    }
+
+    @Test
+    void theWeaponkitRemakesKeepTheOldLookAndTheSameSpot() throws IOException {
+        List<Path> kept = new ArrayList<>();
+        try (var files = Files.list(MESHES.resolve("classic_katana"))) {
+            files.forEach(kept::add);
+        }
+        assertEquals(17, kept.size());
+        for (Path old : kept) {
+            String name = old.getFileName().toString();
+            assertTrue(Files.isRegularFile(SKINS.resolve("classic_katana/" + name.replace(".txt", ".png"))), name);
+            String id = name.replace(".txt", "");
+            for (String part : List.of("saya", "hilt")) assertTrue(Files.isRegularFile(MESHES.resolve("sheath/" + id + "__" + part + ".txt")), id + " has no sheath " + part);
+            assertTrue(Files.isRegularFile(SKINS.resolve("sheath/" + id + "__saya.png")), id);
+            assertEquals(header(old)[0], header(MESHES.resolve(name))[0], name + ": the place line moved");
+            assertTrue(!Files.readString(old).equals(Files.readString(MESHES.resolve(name))), name);
+        }
     }
 
     @Test
