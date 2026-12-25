@@ -80,13 +80,27 @@ final class AvatarKit {
         return out;
     }
 
-    /** Puts a stack into the bag. False when it is full. */
+    /** Puts a stack into the bag, onto a stack of its kind first. False when it is full; {@code s} is then what is left. */
     static boolean store(CloneEntity c, ItemStack s) {
+        for (int n : bag(c)) {
+            ItemStack there = c.inventory.getItem(n);
+            if (!ItemStack.isSameItemSameComponents(there, s)) continue;
+            int add = Math.min(s.getCount(), there.getMaxStackSize() - there.getCount());
+            if (add <= 0) continue;
+            c.inventory.setItem(n, there.copyWithCount(there.getCount() + add));
+            s.shrink(add);
+            if (s.isEmpty()) return true;
+        }
         for (int n : bag(c))
             if (c.inventory.getItem(n).isEmpty()) {
                 c.inventory.setItem(n, s);
                 return true;
             }
+        return false;
+    }
+
+    static boolean hasRoom(CloneEntity c) {
+        for (int n : bag(c)) if (c.inventory.getItem(n).isEmpty()) return true;
         return false;
     }
 

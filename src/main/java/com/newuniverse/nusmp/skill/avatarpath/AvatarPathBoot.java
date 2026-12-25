@@ -36,6 +36,8 @@ public final class AvatarPathBoot {
             AvatarExtras.second(e.getServer());
             AvatarGod.second(e.getServer());
         });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> AvatarExtras.drop(e.getEntity()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (!e.isEndConquered()) AvatarExtras.drop(e.getEntity()); });
         AvatarGod.register();
         AvatarPossession.register();                                     // also before onStopping: everyone is home before bodies are saved
         AvatarFocus.register();                                          // before onStopping: focus ends, then the bodies are saved

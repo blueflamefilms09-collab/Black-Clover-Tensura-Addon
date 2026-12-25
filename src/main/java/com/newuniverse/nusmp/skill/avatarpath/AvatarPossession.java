@@ -40,7 +40,7 @@ import java.util.UUID;
 
 /**
  * Possession: Body Double plus Tensura's Possession, on your own avatar. Your body stays where it is (a still clone), you stand in the avatar's place with its gear,
- * health, strength and traits, and come back to your own inventory and spot. Everything needed to come back is kept in the player's own saved data, so it is
+ * health, strength and skills, and come back to your own inventory and spot. Everything needed to come back is kept in the player's own saved data, so it is
  * written in the same file as the inventory it replaces. Death of the possessed body kills the avatar, not you.
  */
 public final class AvatarPossession {
@@ -163,7 +163,7 @@ public final class AvatarPossession {
         land(p, there, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), p.getXRot());
         p.setHealth(Math.max(1, share * p.getMaxHealth()));
         ListTag lent = new ListTag();
-        for (String id : i.traits) if (AvatarGrowth.learn(p, id)) lent.add(StringTag.valueOf(id));
+        for (String id : AvatarGrowth.lend(p, i, body)) lent.add(StringTag.valueOf(id));
         r.put("lent", lent);
         write(p, r);
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, AvatarPathService.look(p.getId(), i));

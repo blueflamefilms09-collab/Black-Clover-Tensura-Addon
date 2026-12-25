@@ -439,7 +439,14 @@ public final class ClientShot {
             case 156 -> { shot(mc, "system_avatars_49_armour_player"); worn(mc, p, -1); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); armour(mc, p, 0); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
             case 131 -> { shot(mc, "system_avatars_24_wings_folded"); wingBeat(mc, p); stage = 132; wait = 9; }
             case 132 -> { shot(mc, "system_avatars_25_wings_beat"); stage = 133; wait = 5; }
-            case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 0, new int[5], new int[5], new int[5], "GIANT", "WIGHT", "VAMPIRE"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
+            case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 180, new int[]{9, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{16, 0, 0, 0, 0}, "HUMAN", "HARPY", "ELF"); stage = 159; wait = 70; }
+            case 159 -> { shot(mc, "system_avatars_52_harpy_folded"); stage = 165; wait = 70; }      // the beat before keeps them open 30 ticks, and it stretches 29 of every 180: one of the two pictures shows them folded
+            case 165 -> { shot(mc, "system_avatars_58_harpy_folded"); push(mc, p, .7, .1, 0); wingBeat(mc, p); stage = 160; wait = 6; }
+            case 160 -> { shot(mc, "system_avatars_53_hair_moving"); push(mc, p, 0, .45, 0); stage = 161; wait = 4; }
+            case 161 -> { shot(mc, "system_avatars_54_in_the_air"); stage = 162; wait = 5; }
+            case 162 -> { shot(mc, "system_avatars_55_falling"); style(mc, p, 90, new int[]{9, 0, 0, 0, 0}, new int[]{16, 0, 0, 0, 0}, new int[]{21, 0, 0, 0, 0}, "HUMAN", "HUMAN", "ELF"); push(mc, p, 0, 0, -45); stage = 163; wait = 20; }
+            case 163 -> { shot(mc, "system_avatars_56_looking_up"); style(mc, p, 30, new int[]{8, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{15, 0, 0, 0, 0}, "HUMAN", "HARPY", "ELF"); push(mc, p, 0, 0, 0); stage = 164; wait = 20; }
+            case 164 -> { shot(mc, "system_avatars_57_fronts"); style(mc, p, 0, new int[5], new int[5], new int[5], "GIANT", "WIGHT", "VAMPIRE"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
             case 116 -> { mc.getToasts().clear(); avatarScene(mc, p, AvatarShots::answer); stage = 103; wait = 15; }
             case 103 -> { shot(mc, "system_avatars_1_web"); avatarScene(mc, p, sp -> AvatarShots.maker(sp)); stage = 109; wait = 30; }
             case 109 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.ELF, 0); mc.getToasts().clear(); stage = 113; wait = 15; }
@@ -460,7 +467,16 @@ public final class ClientShot {
             case 122 -> { shot(mc, "system_avatars_16_possessed"); mc.options.setCameraType(CameraType.FIRST_PERSON); avatarScene(mc, p, AvatarShots::home); stage = 123; wait = 30; }
             case 123 -> { shot(mc, "system_avatars_17_core"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::maker); stage = 124; wait = 30; }
             case 124 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.LIZARDMAN, 2); mc.getToasts().clear(); stage = 125; wait = 15; }
-            case 125 -> { shot(mc, "system_avatars_18_essence"); mc.setScreen(null); stage = 99; wait = 10; }
+            case 125 -> { shot(mc, "system_avatars_18_essence"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::project); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 157; wait = 30; }
+            case 157 -> { shot(mc, "system_avatars_50_projected"); avatarScene(mc, p, AvatarShots::project); worn(mc, p, 0); mc.options.hideGui = true; suit = 0; stage = 158; wait = 20; }
+            case 158 -> {                                                                    // every class armour on the player, one after the other
+                shot(mc, "system_avatars_51_worn_" + (suit < 10 ? "0" : "") + suit);
+                boolean more = ++suit < com.newuniverse.nusmp.classarmour.ClassArmourRules.SETS.size();
+                worn(mc, p, more ? suit : -1);
+                if (!more) { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; }
+                stage = more ? 158 : 99;
+                wait = 15;
+            }
             case 20 -> {                                                                     // 7.x: the Shinso System screen with a made-up card, every page once
                 heroReady = false;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -711,12 +727,15 @@ public final class ClientShot {
         });
     }
 
+    private static int suit;
+
     private static final class AvatarShots {
         static void maker(net.minecraft.server.level.ServerPlayer sp) {
             com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.held(sp).ifPresent(i -> i.getSkill().onPressed(i, sp, 0, 0));
         }
         /** The answer of a button shows on the screen itself. */
         static void answer(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "evolve", 1, ""); }
+        static void project(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "project", 1, ""); }
         static void possess(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "possess", 1, ""); }
         /** Back in your own body, a Genesis Core in the hand. */
         static void home(net.minecraft.server.level.ServerPlayer sp) {
@@ -787,6 +806,20 @@ public final class ClientShot {
         avatarScene(mc, p, sp -> {
             if (set >= 0) com.newuniverse.nusmp.classarmour.ClassArmourBoot.wear(sp, com.newuniverse.nusmp.classarmour.ClassArmourRules.SETS.get(set));
             else for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) if (slot.isArmor()) sp.setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+        });
+    }
+
+    /** Shoves the three on show along the way they face and up, and tips their heads. */
+    private static void push(Minecraft mc, Player p, double along, double up, float pitch) {
+        avatarScene(mc, p, sp -> {
+            for (var i : SHOWN) {
+                var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), i);
+                if (body == null) continue;
+                body.setNoAi(pitch != 0);                         // or it looks straight ahead again at once
+                body.setXRot(pitch);
+                body.setDeltaMovement(net.minecraft.world.phys.Vec3.directionFromRotation(0, body.getYRot()).scale(along).add(0, up, 0));
+                body.hurtMarked = true;
+            }
         });
     }
 

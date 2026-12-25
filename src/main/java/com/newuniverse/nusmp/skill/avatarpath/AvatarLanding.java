@@ -19,13 +19,13 @@ import java.util.UUID;
 /**
  * A new avatar begins its life far away: one chunk about {@code avatarSpawnDistance} blocks off is asked for (it loads or generates in the background), and the avatar is put on its ground.
  * Avatars that are out far from their maker keep a small piece of world awake around them so they go on living.
- * Cost: at most one chunk request per landing at a time, 4 tries, 30 s; far avatars: a 3 x 3 awake area each, never more than {@code avatarFarAwake} on the whole server, renewed every 5 s while the maker is online.
+ * Cost: at most one chunk request per landing at a time, 4 tries of at most 30 s (a slow server needs more than 10 s for new land); far avatars: a 3 x 3 awake area each, never more than {@code avatarFarAwake} on the whole server, renewed every 5 s while the maker is online.
  */
 final class AvatarLanding {
     private AvatarLanding() {}
 
     private static final TicketType<UUID> TICKET = TicketType.create("nusmp_avatar", Comparator.comparing(UUID::toString), 200);
-    private static final int TRIES = 4, PATIENCE = 200;
+    private static final int TRIES = 4, PATIENCE = 600;
 
     private static final class Trip {
         UUID owner, avatar;
@@ -81,9 +81,14 @@ final class AvatarLanding {
 
     /** Every 10 ticks. */
     static void tick(MinecraftServer server) {
+        tick(server, server.getPlayerList()::getPlayer);
+    }
+
+    /** {@code online} finds a player by id (a test's stand-in is on no player list). */
+    static void tick(MinecraftServer server, java.util.function.Function<UUID, ServerPlayer> online) {
         for (Iterator<Trip> it = TRIPS.iterator(); it.hasNext(); ) {
             Trip t = it.next();
-            ServerPlayer p = server.getPlayerList().getPlayer(t.owner);
+            ServerPlayer p = online.apply(t.owner);
             AvatarRoster.Individual i = AvatarRoster.get(server).find(t.owner, t.avatar);
             if (p == null || i == null || !i.landing) {                    // gone, or called to its maker's side meanwhile: it stays as it is, stored or out
                 if (i != null) i.landing = false;
@@ -92,7 +97,10 @@ final class AvatarLanding {
             }
             t.age += 10;
             boolean here = t.level.getChunkSource().getChunkNow(t.chunk.x, t.chunk.z) != null;
-            if (!here && t.age < PATIENCE) continue;
+            if (!here && t.age < PATIENCE) {
+                if (t.age % 100 == 0) t.level.getChunkSource().addRegionTicket(TICKET, t.chunk, 1, t.avatar);      // a ticket lasts 200 ticks
+                continue;
+            }
             Vec3 at = here ? ground(t.level, t.chunk) : null;
             if (at == null && ++t.tries < TRIES) { aim(t, p); continue; }
             it.remove();
@@ -117,6 +125,11 @@ final class AvatarLanding {
         level.getChunkSource().addRegionTicket(TICKET, at, 3, id);
     }
 
+    /** One chunk stays loaded for 10 s. */
+    static void hold(ServerLevel level, BlockPos at, UUID id) {
+        level.getChunkSource().addRegionTicket(TICKET, new ChunkPos(at), 1, id);
+    }
+
     /** Every 5 s: far bodies of online makers stay awake. */
     static void awake(MinecraftServer server) {
         int left = AvatarPathConfig.farAwake();
@@ -136,4 +149,9 @@ final class AvatarLanding {
     }
 
     static void stop() { TRIPS.clear(); }
+
+    /** What the journeys wait for, for a test that failed. */
+    static String waiting() {
+        return TRIPS.stream().map(t -> "try " + (t.tries + 1) + ", chunk " + t.chunk + (t.level.getChunkSource().getChunkNow(t.chunk.x, t.chunk.z) == null ? " not loaded" : " loaded") + ", age " + t.age).toList().toString();
+    }
 }
