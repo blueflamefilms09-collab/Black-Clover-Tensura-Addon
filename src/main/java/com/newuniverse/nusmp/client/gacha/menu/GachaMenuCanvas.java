@@ -13,11 +13,13 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import com.newuniverse.nusmp.client.NUShaders;
+import com.newuniverse.nusmp.client.relics.hand.HandItemRenderer;
 import com.newuniverse.nusmp.client.gacha.GachaArt;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
@@ -113,24 +115,30 @@ final class GachaMenuCanvas implements GachaCanvas {
         @Override public VertexConsumer setUv2(int u, int v) { return this; }
         @Override public VertexConsumer setNormal(float x, float y, float z) { return this; }
     }
-    private final Map<ItemStack, float[]> boxes = new java.util.IdentityHashMap<>();
-    private static final ItemDisplayContext HAND = ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
-    private float[] box(ItemStack st) {
-        return boxes.computeIfAbsent(st, k -> {
-            float[] b = {9, 9, 9, -9, -9, -9};
-            try { mc.getItemRenderer().renderStatic(st, HAND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, new PoseStack(), type -> new Box(b), mc.level, 0); } catch (RuntimeException e) { return new float[0]; }
-            return b[3] - b[0] > .01f && b[3] - b[0] < 16 && b[4] - b[1] < 16 ? b : new float[0];
+    /** A model's box, and whether it stands upright by itself (a worn relic) or is a thing to grip (a weapon: a blade points up). */
+    private record Shape(float[] box, boolean upright) {}
+    private final Map<ItemStack, Shape> shapes = new java.util.IdentityHashMap<>();
+    private boolean model(ItemStack st, PoseStack p, MultiBufferSource to) {
+        if (HandItemRenderer.show(st, p, to)) return true;
+        mc.getItemRenderer().renderStatic(st, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, p, to, mc.level, 0); return false;
+    }
+    private Shape shape(ItemStack st) {
+        return shapes.computeIfAbsent(st, k -> {
+            float[] b = {9, 9, 9, -9, -9, -9}; boolean up;
+            try { up = model(st, new PoseStack(), type -> new Box(b)); } catch (RuntimeException e) { return new Shape(null, false); }
+            return new Shape(b[3] - b[0] > .01f && b[3] - b[0] < 16 && b[4] - b[1] < 16 ? b : null, up);
         });
     }
-    /** In the hand's own frame a blade points up. The broad side is turned to the viewer, the weapon leans a little and sways, and every model is brought to the same size, whatever its length. */
+    /** The broad side is turned to the viewer, a weapon leans a little, all of them sway, and every model is brought to the same size, whatever its length. */
     @Override public void held(Object o, float cx, float cy, float size, double t) {
         if (!(o instanceof ItemStack st) || st.isEmpty() || size <= 0) return;
-        float[] b = box(st);
-        if (b.length == 0) { item(o, cx, cy, size * .6f); return; }
+        Shape sh = shape(st); float[] b = sh.box();
+        if (b == null) { item(o, cx, cy, size * .6f); return; }
         float w = b[3] - b[0], h = b[4] - b[1], d = b[5] - b[2], wide = Math.max(w, d), big = Math.max(h, wide), slim = Math.min(1, big / Math.max(.01f, Math.min(h, wide)) - 1), k = size * (.68f + .32f * slim) / big * s;
         flush(); RenderSystem.enableDepthTest(); RenderSystem.depthMask(true); var p = g.pose(); p.pushPose(); p.translate(ox + cx * s, oy + cy * s, 100 + Math.min(250, big * k / 2)); p.scale(k, -k, k);
-        p.mulPose(Axis.ZP.rotationDegrees(-28 * slim)); p.mulPose(Axis.YP.rotationDegrees((d > w ? 90 : 0) + 32 * (float) Math.sin(t * .9))); p.translate(-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -(b[2] + b[5]) / 2);
-        Lighting.setupFor3DItems(); mc.getItemRenderer().renderStatic(st, HAND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, p, g.bufferSource(), mc.level, 0); g.flush(); p.popPose();
+        if (!sh.upright()) p.mulPose(Axis.ZP.rotationDegrees(-28 * slim));
+        p.mulPose(Axis.YP.rotationDegrees((!sh.upright() && d > w ? 90 : 0) + 32 * (float) Math.sin(t * .9))); p.translate(-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -(b[2] + b[5]) / 2);
+        Lighting.setupFor3DItems(); model(st, p, g.bufferSource()); g.flush(); p.popPose();
     }
     @Override public void plain(String t, float x, float y, float size, int argb) {
         flush(); float k = size / 9 * s; var p = g.pose();

@@ -44,6 +44,14 @@ public final class HandForms {
         return f.orElse(null);
     }
 
+    /** The relic alone, for showing it as a prize: a charm that is worn as a ring of floating bits is only its own object here, so it can be drawn big. Null: no model. */
+    static WornLibrary.Ensemble alone(RelicDef def) {
+        Form f = of(def);
+        if (f == null) return null;
+        List<WornLibrary.Resolved> own = f.ensemble().pieces.stream().filter(p -> !p.mesh().name.equals("charm_orbit")).toList();
+        return own.isEmpty() || own.size() == f.ensemble().pieces.size() ? f.ensemble() : WornLibrary.ofPieces(def, new ArrayList<>(own));
+    }
+
     private static Form build(RelicDef def) {
         HandTransforms xf = HandModels.transforms();
         if (!xf.complete()) return null;

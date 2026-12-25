@@ -44,13 +44,16 @@ final class GachaShots {
     private static List<GachaNet.Result> prizes() {
         List<GachaNet.Result> l = new ArrayList<>();
         for (String id : new String[]{"anime_multiverse:sorrows_edge", "anime_multiverse:soul_shatter_blade", "anime_multiverse:aegis_of_the_abyss", "anime_multiverse:magebane_longsword"}) { var it = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)); if (it != net.minecraft.world.item.Items.AIR) l.add(item(4, new ItemStack(it))); }
-        for (String g : new String[]{"Hero weapons", "Relics", "Tensura", "Mod items", "Passive cores", "Beast Wills"}) { var of = GachaPool.all().stream().filter(e -> e.group().equals(g)).toList(); for (int i = 1; i < 3 && !of.isEmpty(); i++) l.add(item(5, of.get(of.size() * i / 3).stack().copy())); }
+        for (String g : new String[]{"Hero weapons", "Tensura", "Mod items", "Passive cores"}) { var of = GachaPool.all().stream().filter(e -> e.group().equals(g)).toList(); for (int i = 1; i < 3 && !of.isEmpty(); i++) l.add(item(5, of.get(of.size() * i / 3).stack().copy())); }
+        for (String id : new String[]{"shard_of_the_witch_factor", "sukunas_finger", "delvers_lantern", "band_of_the_hawk_banner"}) { var it = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("anime_multiverse", id)); if (it != net.minecraft.world.item.Items.AIR) l.add(item(5, new ItemStack(it))); }
+        for (var slot : com.newuniverse.nusmp.relics.RelicSlot.values()) GachaPool.all().stream().filter(e -> e.group().equals("Relics") && e.stack().getItem() instanceof com.newuniverse.nusmp.relics.RelicBearer b && b.relic().slot() == slot).skip(3).findFirst().ifPresent(e -> l.add(item(6, e.stack().copy())));
         return l;
     }
 
     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
     static int next(Minecraft mc, Player p) {
         int s = step++;
+        mc.getToasts().clear();      // the skills learned for the test cover the corner of the menu
         GachaMenuScreen m = mc.screen instanceof GachaMenuScreen x ? x : null;
         if (s >= 1 && m == null) ClientShot.say("gacha: the menu is not open at step " + s);
         GachaNet.Reveal ten = new GachaNet.Reveal(6, List.of(card("moonblade", 2), card("aurora_maid", 0), item(3, new ItemStack(net.minecraft.world.item.Items.IRON_BLOCK, 3)), card("void_fletcher", 0), card("dawnbreaker", 1), card("eclipse_queen", 0)));
@@ -83,7 +86,7 @@ final class GachaShots {
             default -> { }
         }
         if (shown <= prizes.size()) {      // every prize on its own, then the first ten together
-            if (shown > 0) ClientShot.shot(mc, "gacha_2" + (char) ('a' + shown - 1) + "_prize");
+            if (shown > 0) ClientShot.shot(mc, "gacha_2" + String.format("%02d", shown) + "_prize");
             if (shown < prizes.size()) m.jump(new GachaNet.Reveal(6, List.of(prizes.get(shown))), 2, 2.8); else m.jump(new GachaNet.Reveal(6, prizes.subList(0, 10)), 99, 3);
             shown++; return 8;
         }
