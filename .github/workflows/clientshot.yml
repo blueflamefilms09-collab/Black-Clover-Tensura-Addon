@@ -148,7 +148,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame
             git commit -m "In-game screenshots of the hero weapons (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -171,7 +171,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/followers_*
             git commit -m "In-game screenshots of the follower kits (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -191,7 +191,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/pact_*
             git commit -m "In-game screenshots of the Silver Tongue scroll (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -206,7 +206,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/neworder_*
             git commit -m "In-game screenshots of New Order (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -221,7 +221,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/ofa_*
             git commit -m "In-game screenshots of One For All (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -236,7 +236,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/blackcat_*
             git commit -m "In-game screenshots of the Black Cat race (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
