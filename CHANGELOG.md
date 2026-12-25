@@ -7,6 +7,7 @@
 - **KEPT:** the moving attack icons, their settings, the Grimoire list and everything else.
 - **ADMIN:** nothing new.
 - **COST:** the same as before. Nothing is sent.
+- **CHECKED:** the real game with TR Nightmares 1.0.6.6 and Tensura 2.0.1.5: it starts, the icons move, the skill menu opens. Not checked with every other mod of a big pack.
 
 ## 7.43.3: Moving attack icons, and a tail that fits when you crawl
 
