@@ -126,6 +126,7 @@ public final class ClientShot {
         }
         joinedTicks++;
         Player p = mc.player;
+        if (tailMove != null) tailCamera(mc, p);
         if (wait > 0) {
             wait--;
             keepClear(mc);
@@ -182,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -410,6 +411,30 @@ public final class ClientShot {
             }
             case 440 -> { shot(mc, "blackcat_30_menu_intrinsic"); skillPage(mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType.EXTRA, "shadow_prowl"); stage = 441; wait = 60; }
             case 441 -> { shot(mc, "blackcat_31_menu_extra"); mc.setScreen(null); stage = 99; wait = 10; }
+            case 500 -> {                                                                    // the Black Cat tail in motion, seen from the side, with the display on: Tensura's portrait draws the player a second time (token [shot-cattail])
+                onServer(mc, p, sp -> {
+                    var cmd = sp.createCommandSourceStack().withPermission(2);
+                    for (String c : new String[]{"gamemode survival @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule fallDamage false", "weather clear", "clear @s", "kill @e[type=!minecraft:player]", "tp @s ~ ~ ~ 0 0", "blackcat race @s 6"})
+                        sp.server.getCommands().performPrefixedCommand(cmd, c);
+                });
+                serverResync(mc, p); mc.setScreen(null); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.options.setCameraType(CameraType.FIRST_PERSON);
+                tailMove = "still"; stage = 501; wait = 70;
+            }
+            case 501 -> { shot(mc, "cattail_01_still"); tailMove = "run"; stage = 502; wait = 25; }
+            case 502 -> { shot(mc, "cattail_02_run"); stage = 503; wait = 5; }
+            case 503 -> { shot(mc, "cattail_03_run"); tailMove = "still"; stage = 504; wait = 3; }
+            case 504 -> { shot(mc, "cattail_04_stop"); tailMove = "still"; stage = 505; wait = 25; }
+            case 505 -> { tailMove = "turn"; stage = 506; wait = 8; }
+            case 506 -> { shot(mc, "cattail_05_turn"); stage = 507; wait = 10; }
+            case 507 -> { shot(mc, "cattail_06_turn"); tailMove = "still"; stage = 508; wait = 30; }
+            case 508 -> { p.setDeltaMovement(0, 0.42, 0); stage = 509; wait = 3; }
+            case 509 -> { shot(mc, "cattail_07_jump"); stage = 510; wait = 30; }
+            case 510 -> { p.setPos(p.getX(), p.getY() + 40, p.getZ()); stage = 511; wait = 22; }
+            case 511 -> { shot(mc, "cattail_08_fall"); stage = 512; wait = 50; }
+            case 512 -> { p.setYRot(0); p.setYHeadRot(0); p.setYBodyRot(0); tailMove = "sneak"; stage = 513; wait = 15; }
+            case 513 -> { shot(mc, "cattail_09_sneak"); tailMove = "back"; stage = 514; wait = 20; }
+            case 514 -> { shot(mc, "cattail_10_back"); tailMove = "still"; mc.setCameraEntity(p); onServer(mc, p, sp -> { sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "summon minecraft:horse ~ ~ ~ {NoAI:1b,Tame:1b,Tags:[\"shot\"]}"); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "ride @s mount @e[tag=shot,limit=1]"); }); stage = 515; wait = 40; }
+            case 515 -> { shot(mc, "cattail_11_ride"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -911,6 +936,26 @@ public final class ClientShot {
     private static void onServer(Minecraft mc, net.minecraft.world.entity.player.Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {
         var server = mc.getSingleplayerServer();
         if (server != null) server.execute(() -> { var sp = server.getPlayerList().getPlayer(p.getUUID()); if (sp != null) what.accept(sp); });
+    }
+
+    /** What the Black Cat does in the tail scene; null = the scene is off. */
+    private static String tailMove;
+
+    /** A camera three blocks beside (or behind) the player, and the movement itself: with another camera the keys do not move the player. */
+    private static void tailCamera(Minecraft mc, Player p) {
+        if ("run".equals(tailMove)) { p.setSprinting(true); p.setYRot(0); p.setDeltaMovement(0, p.getDeltaMovement().y, 0.28); }
+        if ("turn".equals(tailMove)) { p.setYRot(p.getYRot() + 25); p.setYHeadRot(p.getYRot()); p.setYBodyRot(p.getYRot()); }
+        mc.options.keyShift.setDown("sneak".equals(tailMove));
+        boolean back = "back".equals(tailMove) || "turn".equals(tailMove);
+        var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, p.getX() - (back ? 0 : 3), p.getY() - 0.6, p.getZ() - (back ? 3 : 0.4));
+        cam.setYRot(back ? 0 : -90);
+        cam.yRotO = cam.getYRot();
+        cam.setYHeadRot(cam.getYRot());
+        cam.yHeadRotO = cam.yBodyRot = cam.yBodyRotO = cam.getYRot();
+        var v = p.getDeltaMovement();
+        cam.setDeltaMovement(v);
+        cam.xo = cam.xOld = cam.getX() - (p.getX() - p.xo); cam.yo = cam.yOld = cam.getY() - (p.getY() - p.yo); cam.zo = cam.zOld = cam.getZ() - (p.getZ() - p.zo);
+        mc.setCameraEntity(cam);
     }
 
     /** A rule of New Order pressed and held for its full second. */

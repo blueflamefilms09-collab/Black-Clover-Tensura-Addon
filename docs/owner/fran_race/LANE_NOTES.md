@@ -97,3 +97,8 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Not seen:** movement, sound, feel, two real players at once. The dodge picture sends the effect directly; the dodge rule itself is covered by the self-test.
 - **REPLACED (names only, owner's request):** Tensura's list cuts a name after 14 letters, so Black Thunder Awakening -> Black Thunder, Predator's Mark -> Predator Mark, Celestial Instinct -> Sky Instinct, Sovereign's Domain -> Thunder Domain.
   Ids, icons, saves and game rule ids are unchanged (`nusmpUseSovereignsDomain` and so on). `BlackCatRulesTest` guards the length.
+- **Fixed, the buggy tail:** its springs ran while drawing, and Tensura's portrait on the display (and the inventory) draws the player again, one tick ahead and turned to the viewer: every frame kicked the springs and the next one threw
+  them away (measured in the client: 200 resets and 244 snaps over 0.15 rad in 687 frames, also standing still). They now run once per game tick (`client/blackcat/CatSway`) and drawing only reads them: 0 resets, and no part may move more than 0.25 rad a tick (found by the test: a jump turning into a fast fall still jerked the lift).
+  Limits per third so the tail cannot curl through the body; seated it lies over the back of the mount instead of passing through it; the ears use the same clock. Test `CatSwayTest`.
+  **Cost:** one spring step per Black Cat within 64 blocks per tick (was: per drawing). Picture run: `[clientshot] [shot-cattail]`, pictures `docs/previews/ingame/cattail_*`.
+- **TR Nightmares is optional:** not in `neoforge.mods.toml`, the mixin is `@Pseudo` with `require = 0`; the server smoke test and the client pictures of the tail ran without it.
