@@ -163,9 +163,10 @@ public final class TensuraBridge {
         } catch (Throwable t) { return false; }
     }
 
-    /** Adds to the base maximum EP (and the current EP with it); the gain is added, never replaces. */
+    /** Adds to the base maximum EP (and the current EP with it); the gain is added, never replaces. A player's social class and Fate's big gift add their share (Tensura's gain attributes only cover Tensura's own kills). */
     public static void addBaseEp(LivingEntity e, double amount) {
         if (amount <= 0.0) return;
+        if (e instanceof net.minecraft.world.entity.player.Player p) amount *= 1.0 + com.newuniverse.nusmp.mana.Heritage.epGain(p);
         try {
             double before = EnergyHelper.getBaseMaxEP(e);
             EnergyHelper.setBaseMaxEP(e, before + amount);

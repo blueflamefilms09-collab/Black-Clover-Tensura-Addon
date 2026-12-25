@@ -7,6 +7,7 @@ import com.newuniverse.nusmp.blackclover.GrimoireAcceptance;
 import com.newuniverse.nusmp.blackclover.GrimoireCover;
 import com.newuniverse.nusmp.blackclover.GrimoireItem;
 import com.newuniverse.nusmp.blackclover.GrimoirePages;
+import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.blackclover.NightmareSouls;
 import com.newuniverse.nusmp.book.SpellRuntime;
 import com.newuniverse.nusmp.entity.NUEntities;
@@ -17,6 +18,7 @@ import com.newuniverse.nusmp.multiverse.MultiverseConfig;
 import com.newuniverse.nusmp.multiverse.MultiverseProfile;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
+import com.newuniverse.nusmp.wizard.TowerChoice.Road;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -35,6 +37,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import com.newuniverse.nusmp.particle.fx.Fx;
@@ -50,9 +53,15 @@ import com.newuniverse.nusmp.particle.fx.FxTone;
 public final class WizardSystem {
     private WizardSystem() {}
 
-    private record Pending(Questionnaire.Sheet sheet, long at, Vec3 where) {}
+    /** What the wizard waits for: the answers to {@code sheet}, or (sheet null, 7.25.0) one of the three roads with a magic of {@code offer}. */
+    private record Pending(Questionnaire.Sheet sheet, List<MagicType> offer, long at, Vec3 where) {}
 
     private static final Map<UUID, Pending> PENDING = new HashMap<>();
+    /** 7.25.0: until this game time a grimoire is flying to the player: asking again before it lands would give a second one. */
+    private static final Map<UUID, Long> COMING = new HashMap<>();
+    private static final int MAX_FLIGHT_STEPS = 160;
+
+    private static boolean coming(ServerPlayer p) { return p.level().getGameTime() < COMING.getOrDefault(p.getUUID(), 0L); }
 
     // ---------------------------------------------------------------- the summons
     private static CompoundTag data(Player p) {
@@ -79,7 +88,9 @@ public final class WizardSystem {
     public static void summon(ServerPlayer p) {
         data(p).putBoolean("Summoned", true);
         p.getInventory().placeItemBackInInventory(new ItemStack(NUItems.GRIMOIRE_SUMMONS.get()));
-        p.sendSystemMessage(Component.literal("You have come of age: a Grimoire Summons is in your pack. NEXT: right-click it. It carries you to the Tower Wizard's library, where you answer his questions and your grimoire comes to you.").withStyle(ChatFormatting.GOLD));
+        p.sendSystemMessage(Component.literal("You have come of age: a Grimoire Summons is in your pack. NEXT: right-click it. " + (libraryOnly()
+                ? "It carries you to the Tower Wizard's library, where you answer his questions and your grimoire comes to you."
+                : "It tells you the way to the Grimoire Tower. Walk in: the Tower Wizard will call you, and your grimoire comes to you.")).withStyle(ChatFormatting.GOLD));
         p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 100, 20));
         p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("Right-click the Grimoire Summons in your pack").withStyle(ChatFormatting.YELLOW)));
         p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("You are summoned").withStyle(ChatFormatting.GOLD)));
@@ -90,7 +101,7 @@ public final class WizardSystem {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !MultiverseConfig.get(MultiverseConfig.WIZARD_MODE)) return;
         if (p.tickCount % 2400 == 41 && summoned(p) && !WizardLibrary.inLibrary(p) && GrimoirePages.grimoireOf(p).isEmpty())                  // a reminder of the next step
-            p.displayClientMessage(Component.literal("Your Grimoire Summons is waiting: right-click it to visit the Tower Wizard.").withStyle(ChatFormatting.YELLOW), true);
+            p.displayClientMessage(Component.literal(libraryOnly() ? "Your Grimoire Summons is waiting: right-click it to visit the Tower Wizard." : "Your Grimoire Summons is waiting: right-click it to read the way to the Grimoire Tower.").withStyle(ChatFormatting.YELLOW), true);
         if (p.tickCount % 12000 == 41 && !summoned(p) && GrimoirePages.grimoireOf(p).isEmpty() && !Ceremony.hasEnoughEp(p))
             p.displayClientMessage(Component.literal("A grimoire calls a soul of " + MultiverseConfig.get(MultiverseConfig.GRIMOIRE_MIN_EP) + " EP. Grow stronger.").withStyle(ChatFormatting.GRAY), true);
         if (p.tickCount % 100 != 41) return;
@@ -122,17 +133,56 @@ public final class WizardSystem {
 
     public static void talk(ServerPlayer p, TowerWizardEntity wizard) {
         if (WizardLibrary.inLibrary(p) && p.isShiftKeyDown()) { say(p, "Go, then. The door is always open."); WizardLibrary.leave(p); return; }
+        if (!libraryOnly() && p.isShiftKeyDown()) { say(p, "My own library? Come, then. Sneak and touch my sleeve again when you want to leave."); WizardLibrary.enter(p); return; }      // 7.26.0: the letter no longer leads there by itself
+        begin(p, wizard);
+    }
+
+    /** 7.26.0: true when the letter leads to the library alone, as it did before the great tower. */
+    static boolean libraryOnly() { return MultiverseConfig.get(MultiverseConfig.TOWER_MODE) == MultiverseConfig.TowerMode.LIBRARY; }
+
+    /** 7.26.0: what the wizard calls down the hall of the great tower when this player walks in. */
+    public static String greeting(ServerPlayer p) {
+        if (alreadyChosen(p)) return "Welcome back, mage! The books still talk about you.";
+        String no = refusal(p);
+        if (no != null) return "A visitor! Come in, look around! " + no;
+        return "OH! You are here for your grimoire ceremony! Come, come! Up the stairs, to me!";
+    }
+
+    /** Why there is no ceremony for this player yet; null when it can begin. */
+    private static String refusal(ServerPlayer p) {
+        if (!MultiverseConfig.get(MultiverseConfig.WIZARD_MODE)) return "The tower chooses its mages in the old way now: pray at the altar.";
+        if (!Ceremony.hasEnoughEp(p)) return "Your soul is still too small for a grimoire. Come back with " + MultiverseConfig.get(MultiverseConfig.GRIMOIRE_MIN_EP) + " EP.";
+        if (!Ceremony.isEligible(p) && !com.newuniverse.nusmp.rebirth.RebirthWizardHooks.pending(p)) return "The grimoires have not called you.";
+        return summoned(p) || p.hasPermissions(2) ? null : "You come without a summons. Grow a little more, and one will find you.";
+    }
+
+    /** 7.26.0: the player has climbed the stairway of the great tower: the ceremony begins without a click. Who has a grimoire, or one on its way, is left in peace. */
+    public static void greetAtTop(ServerPlayer p, TowerWizardEntity wizard) { if (!alreadyChosen(p) && !coming(p)) begin(p, wizard); }
+
+    private static void begin(ServerPlayer p, TowerWizardEntity wizard) {
         if (alreadyChosen(p)) {
             say(p, "You already carry a grimoire. Go, and use it well.");
             if (WizardLibrary.inLibrary(p)) WizardLibrary.leave(p);
             return;
         }
-        if (!MultiverseConfig.get(MultiverseConfig.WIZARD_MODE)) { say(p, "The tower chooses its mages in the old way now: pray at the altar."); return; }
-        if (!Ceremony.hasEnoughEp(p)) { say(p, "Your soul is still too small for a grimoire. Come back with " + MultiverseConfig.get(MultiverseConfig.GRIMOIRE_MIN_EP) + " EP."); return; }
-        if (!Ceremony.isEligible(p) && !com.newuniverse.nusmp.rebirth.RebirthWizardHooks.pending(p)) { say(p, "The grimoires have not called you."); return; }
-        if (!summoned(p) && !p.hasPermissions(2)) { say(p, "You come without a summons. Grow a little more, and one will find you."); return; }
+        if (coming(p)) { say(p, "Patience. Your grimoire is on its way."); return; }
+        String no = refusal(p);
+        if (no != null) { say(p, no); return; }
+        if (MultiverseConfig.get(MultiverseConfig.TOWER_CHOICE)) openRoads(p, wizard.position()); else openSheet(p, wizard.position());
+    }
+
+    /** 7.25.0: shows the three roads. Closing the screen loses nothing: speak to the wizard again. */
+    static void openRoads(ServerPlayer p, Vec3 where) {
+        List<MagicType> offer = offer(p);
+        PENDING.put(p.getUUID(), new Pending(null, offer, p.level().getGameTime(), where));
+        say(p, "Three books left their shelves. Take one road. You choose once.");
+        PacketDistributor.sendToPlayer(p, new WizardNet.RoadsPayload(MagicShelves.toTag(offer, MultiverseConfig.get(MultiverseConfig.TOWER_FATE_GIFT), MultiverseConfig.get(MultiverseConfig.LONG_QUESTIONNAIRE))));
+    }
+
+    /** The Full Trial: draws the questions and shows them. */
+    static void openSheet(ServerPlayer p, Vec3 where) {
         var sheet = Questionnaire.draw(p.getRandom(), MultiverseConfig.get(MultiverseConfig.LONG_QUESTIONNAIRE));        // false = the old 12-question sheet
-        PENDING.put(p.getUUID(), new Pending(sheet, p.level().getGameTime(), wizard.position()));
+        PENDING.put(p.getUUID(), new Pending(sheet, List.of(), p.level().getGameTime(), where));
         say(p, "Answer honestly, child. The grimoire reads the heart.");
         p.displayClientMessage(Component.literal("Click an answer for each question. (Sneak and right-click the wizard to leave.)").withStyle(ChatFormatting.GRAY), true);
         PacketDistributor.sendToPlayer(p, new WizardNet.OpenPayload(sheet.toTag()));
@@ -144,22 +194,60 @@ public final class WizardSystem {
     /** A player who leaves forgets their open sheet (no time limit, so nothing else would clear it). */
     public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) {
         PENDING.remove(e.getEntity().getUUID());
+        COMING.remove(e.getEntity().getUUID());
     }
 
-    private static void say(ServerPlayer p, String msg) {
+    public static void say(ServerPlayer p, String msg) {
         p.sendSystemMessage(Component.literal("[Tower Wizard] ").withStyle(ChatFormatting.DARK_PURPLE).append(Component.literal(msg).withStyle(ChatFormatting.WHITE)));
+    }
+
+    /** The magics this player's grimoire can have. */
+    private static List<MagicType> offer(ServerPlayer p) {
+        var pool = MultiverseConfig.get(MultiverseConfig.ALL_MAGICS) ? MagicFlavors.pool() : GrimoireAcceptance.starterPool(NightmareSouls.soulTypeOf(p));   // 1.16.0: every magic
+        return com.newuniverse.nusmp.rebirth.RebirthWizardHooks.poolFor(p, pool);
+    }
+
+    /** 7.25.0: a road was taken. One answer per talk: with no open choice (a repeated or made-up packet) nothing happens, so sending many costs one lookup each. */
+    static void choose(ServerPlayer p, int road, String magic) {
+        Pending pend = PENDING.get(p.getUUID());
+        if (pend == null || pend.sheet() != null) return;
+        PENDING.remove(p.getUUID());
+        if (!p.isAlive() || p.position().distanceToSqr(pend.where()) > 20 * 20) { say(p, "Speak to me again."); return; }
+        if (alreadyChosen(p)) return;
+        if (road == Road.FULL.ordinal()) { openSheet(p, pend.where()); return; }
+        MagicType wish = road == Road.CHOSEN.ordinal() ? pend.offer().stream().filter(m -> m.name().equals(magic)).findFirst().orElse(null) : null;
+        var r = wish != null || road == Road.FATE.ordinal() ? TowerChoice.result(wish, pend.offer(), p.getRandom()) : null;
+        if (r == null) { say(p, "That is not a road I offered."); return; }
+        finish(p, r, pend.where(), Road.values()[road], false);
+    }
+
+    /** Admin: walks this road at once, where the player stands ({@code wish} null = rolled, {@code leaves} 0 = rolled). What is wrong, or null. */
+    static String force(ServerPlayer p, Road road, MagicType wish, int leaves) {
+        if (alreadyChosen(p)) return "already has a grimoire (/multiverse ceremony reset <player> takes it away)";
+        if (coming(p)) return "has a grimoire on its way";
+        if (road == Road.FULL) { openSheet(p, p.position()); return null; }
+        var r = TowerChoice.result(wish, offer(p), p.getRandom());
+        if (r == null) return "cannot be given that magic";
+        finish(p, leaves == 0 ? r : TowerChoice.withLeaves(r, leaves), p.position(), road, false);
+        return null;
     }
 
     /** The answers come back. */
     public static void answer(ServerPlayer p, int[] answers) {
         Pending pend = PENDING.remove(p.getUUID());
+        if (pend != null && pend.sheet() == null) pend = null;
         int limit = MultiverseConfig.get(MultiverseConfig.ANSWER_LIMIT_MINUTES);                                  // 4.89.1: 0 = no time limit (was a fixed 5 minutes)
         if (pend == null || expired(p.level().getGameTime(), pend.at(), limit) || p.position().distanceToSqr(pend.where()) > 20 * 20) { say(p, pend != null && expired(p.level().getGameTime(), pend.at(), limit) ? "You took too long. Speak to me again." : "Speak to me again."); return; }
         if (alreadyChosen(p)) return;
-        var pool = MultiverseConfig.get(MultiverseConfig.ALL_MAGICS) ? MagicFlavors.pool() : GrimoireAcceptance.starterPool(NightmareSouls.soulTypeOf(p));   // 1.16.0: every magic
-        var r = Questionnaire.result(pend.sheet(), answers, com.newuniverse.nusmp.rebirth.RebirthWizardHooks.poolFor(p, pool), NUGameRules.forbiddenStart(p.level()),
+        var r = Questionnaire.result(pend.sheet(), answers, offer(p), NUGameRules.forbiddenStart(p.level()),
                 MultiverseConfig.get(MultiverseConfig.DUAL_ATTRIBUTE_CHANCE), p.getRandom());
         if (r == null) { say(p, "That is not an answer I asked for."); return; }
+        finish(p, r, pend.where(), Road.FULL, pend.sheet().longMode());
+    }
+
+    /** Every road ends here: the kingdom and the blood are set and the grimoire flies to the player. {@code tell}: the wizard says in words what the answers showed. */
+    private static void finish(ServerPlayer p, Questionnaire.Result r, Vec3 where, Road road, boolean tell) {
+        if (coming(p)) return;
         GrimoireCover cover = r.kingdom().coverFor(r.leaves());
         Devil devil = cover.isForbidden() ? GrimoireAcceptance.randomDevil(p.getRandom()) : null;
         if (!com.newuniverse.nusmp.rebirth.RebirthWizardHooks.isSecond(p)) Heritage.set(p, r.kingdom(), r.blood());   // the Second Book rite adds a book and leaves kingdom and blood alone
@@ -169,10 +257,14 @@ public final class WizardSystem {
         say(p, "Yes... I see it. Your grimoire comes.");
         if (r.detail() != null) {                                                                                  // long sheet: what the answers said, in words
             ResolveScore.set(p, r.detail().resolve(), r.detail().resolveMax());
-            if (pend.sheet().longMode()) for (String line : Questionnaire.summary(r)) p.sendSystemMessage(Component.literal("  " + line).withStyle(ChatFormatting.GRAY));
+            if (tell) for (String line : Questionnaire.summary(r)) p.sendSystemMessage(Component.literal("  " + line).withStyle(ChatFormatting.GRAY));
         }
         ItemStack visual = GrimoireItem.create(p, cover, r.primary(), devil);
-        flight(sl, p, pend.where().add(0, 1.6, 0), visual, () -> arrive(p, r, cover, devil));
+        COMING.put(p.getUUID(), sl.getGameTime() + 2 * MAX_FLIGHT_STEPS + 20);
+        flight(sl, p, com.newuniverse.nusmp.wizard.tower.TowerLife.shelf(p, where), visual, () -> {
+            COMING.remove(p.getUUID());
+            if (arrive(p, r, cover, devil)) settle(p, r, road);
+        });
     }
 
     // ---------------------------------------------------------------- the book floats to you
@@ -188,7 +280,7 @@ public final class WizardSystem {
 
     private static void step(ServerLevel sl, ServerPlayer p, ItemEntity book, Runnable arrive, int i) {
         Vec3 target = p.getEyePosition().add(0, -0.4, 0), to = target.subtract(book.position());
-        if (!book.isAlive() || !p.isAlive() || i > 160 || to.length() < 1.3) {
+        if (!book.isAlive() || !p.isAlive() || i > MAX_FLIGHT_STEPS || to.length() < 1.3) {
             book.discard();
             if (p.isAlive()) arrive.run();
             return;
@@ -199,8 +291,15 @@ public final class WizardSystem {
         SpellRuntime.later(sl, 2, () -> step(sl, p, book, arrive, i + 1));
     }
 
-    private static void arrive(ServerPlayer p, Questionnaire.Result r, GrimoireCover cover, Devil devil) {
-        if (com.newuniverse.nusmp.rebirth.RebirthWizardHooks.onArrive(p, r)) return;                       // rebirth rites (docs/rebirth.md): the Second Book rite ends here, the Rebirth mark is cleared
+    /** 7.25.0: the grimoire is really there: the road counts, and Fate pays. */
+    static void settle(ServerPlayer p, Questionnaire.Result r, Road road) {
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "tower.choice", road.id());
+        if (road == Road.FATE && MultiverseConfig.get(MultiverseConfig.TOWER_FATE_GIFT)) TowerGift.roll(p, r.primary());
+    }
+
+    /** True when the player got the book; false when another mod refused it. */
+    static boolean arrive(ServerPlayer p, Questionnaire.Result r, GrimoireCover cover, Devil devil) {
+        if (com.newuniverse.nusmp.rebirth.RebirthWizardHooks.onArrive(p, r)) return !com.newuniverse.nusmp.rebirth.RebirthWizardHooks.pending(p);                       // rebirth rites (docs/rebirth.md): the Second Book rite ends here, the Rebirth mark is cleared
         // Star nodes (server setting star.dualMode, default FUSION = exactly the code below): with SECOND_GRIMOIRE a tie that involves Star gives two real grimoires, the other attribute's and a Star one
         com.newuniverse.nusmp.star.StarRules.DualPlan dual = cover.isForbidden() ? new com.newuniverse.nusmp.star.StarRules.DualPlan(r.primary().name(), null, r.fused())
                 : com.newuniverse.nusmp.star.StarRules.dualPlan(com.newuniverse.nusmp.star.StarConfig.dualMode(), r.primary().name(), r.parentA() == null ? null : r.parentA().name(), r.parentB() == null ? null : r.parentB().name());
@@ -208,7 +307,7 @@ public final class WizardSystem {
         boolean split = dual.extra() != null;
         com.newuniverse.nusmp.blackclover.MagicType first = split ? com.newuniverse.nusmp.blackclover.MagicType.valueOf(dual.first()) : r.primary();
         GrimoireAcceptance.grantExact(p, cover, first, devil);
-        if (GrimoirePages.grimoireOf(p).isEmpty()) return;                                    // another mod refused the skill
+        if (GrimoirePages.grimoireOf(p).isEmpty()) return false;                                    // another mod refused the skill
         // 1.16.0: two attributes fuse into the one grimoire (no second book): its fused look, its Signature Spell and, when the pair has no
         // blend in the game, a magic of its own born of them
         String bornName = !split && r.born() ? BornMagic.nameOf(r.parentA(), r.parentB()) : null;
@@ -244,5 +343,6 @@ public final class WizardSystem {
             p.sendSystemMessage(Component.literal("The wizard will send you home in a few seconds.").withStyle(ChatFormatting.GRAY));
             SpellRuntime.later(p.serverLevel(), 160, () -> { if (p.isAlive()) WizardLibrary.leave(p); });
         }
+        return true;
     }
 }

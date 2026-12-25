@@ -1,0 +1,32 @@
+{
+  "character": "apprentice_moss",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Oh! A real one! I am Moss, I dust the shelves. Mostly the low ones.",
+        "key": "arc.dialogue.apprentice_moss.1",
+        "first": true
+      },
+      {
+        "text": "{player}! Do books ever hum at you? No? Forget I asked.",
+        "key": "arc.dialogue.apprentice_moss.2"
+      }
+    ],
+    "hint": [
+      {
+        "text": "The pages blow out when somebody leaves the window open. It is always me.",
+        "key": "arc.dialogue.apprentice_moss.3"
+      },
+      {
+        "text": "The exam ground is not far. I have watched it six times. I clap for everyone.",
+        "key": "arc.dialogue.apprentice_moss.4"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Come back with stories!",
+        "key": "arc.dialogue.apprentice_moss.5"
+      }
+    ]
+  }
+}

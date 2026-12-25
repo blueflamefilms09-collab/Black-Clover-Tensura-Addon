@@ -100,6 +100,7 @@ public final class PlayerModelRegistry {
         guard("quest_giver_npc", () -> put(e, HubNpcs.QUEST_GIVER.get(), new PlayerBodies.HubNpc()));
         guard("merchant_npc", () -> put(e, HubNpcs.MERCHANT.get(), new PlayerBodies.HubNpc()));
         guard("tower_wizard", () -> put(e, NUEntities.TOWER_WIZARD.get(), new PlayerBodies.Wizard()));
+        guard("tower_mage", () -> put(e, NUEntities.TOWER_MAGE.get(), new PlayerBodies.TowerVisitor()));
         guard("avatar", () -> put(e, AvatarEntities.AVATAR.get(), new AvatarPlayerBody()));
         guard("painted_construct", () -> PaintedSplit.register(e));
         guard("the dungeon's humanoids", () -> DungeonRenderers.register(e));        // 1.99.0, phase 2: Foundry people, Living Armor, Warden, Guardian, Goliath, puppets (each with the old renderer as the flag's fallback)

@@ -25,7 +25,7 @@ public class LibraryRuinsFeature extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = ctx.level();
         RandomSource rand = ctx.random();
         BlockPos o = level.getHeightmapPos(Heightmap.Types.WORLD_SURFACE_WG, ctx.origin());
-        if (!level.getBlockState(o.below()).isSolid()) return false;
+        if (!level.getBlockState(o.below()).isSolid() || com.newuniverse.nusmp.wizard.tower.TowerStructure.isNear(level, o)) return false;
         int w = 4;
         for (int dx = -w; dx <= w; dx++) for (int dz = -w; dz <= w; dz++) {
             level.setBlock(o.offset(dx, -1, dz), rand.nextInt(4) == 0 ? Blocks.MOSSY_COBBLESTONE.defaultBlockState() : Blocks.COBBLESTONE.defaultBlockState(), 2);

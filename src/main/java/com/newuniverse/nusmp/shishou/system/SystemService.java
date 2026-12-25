@@ -410,7 +410,7 @@ public final class SystemService {
         if (st(p.getServer()).has(SystemRules.Node.PARALLEL_THOUGHT)) share *= 1.5;                             // Parallel Thought: mastery comes quicker
         double pts = SystemGate.points(share, i.getMaxMastery());
         if (pts <= 0.0) return;
-        i.addMasteryPoint(p, pts);
+        i.addMasteryPoint(p, pts * com.newuniverse.nusmp.skill.MasteryBoost.classMult(p));
         i.markDirty();
     }
 

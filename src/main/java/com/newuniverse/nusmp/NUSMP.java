@@ -209,6 +209,8 @@ public class NUSMP {
         com.newuniverse.nusmp.dungeon.nexus.relic.RelicItems.init();                                                     // the Treasury's five Relics
         com.newuniverse.nusmp.dungeon.nexus.relic.RelicComponents.COMPONENTS.register(modEventBus);
         com.newuniverse.nusmp.world.NUWorldgen.FEATURES.register(modEventBus);
+        com.newuniverse.nusmp.world.NUWorldgen.STRUCTURE_TYPES.register(modEventBus);                                      // 7.26.0: the great Grimoire Tower
+        com.newuniverse.nusmp.world.NUWorldgen.STRUCTURE_PIECES.register(modEventBus);
         com.newuniverse.nusmp.particle.rukh.RukhParticles.init(modEventBus);                                               // 1.36.0: Dark and Light Rukh particle types
         com.newuniverse.nusmp.franchise.FranchiseBoot.init(modEventBus, modContainer);                                     // 1.111.0: the franchise engravings (nusmp/nusmp-franchise-server.toml, handlers, self-test item.franchise_engravings)
         com.newuniverse.nusmp.particle.fx.FxBoot.init(modEventBus, modContainer);                                         // 1.103.0: the custom particle library (70 types), nusmp/nusmp-particles-server.toml, /multiverse particles, self-test particles.custom
@@ -329,6 +331,8 @@ public class NUSMP {
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.song.SongClientConfig.SPEC, "nusmp/nusmp-song-client.toml");
             com.newuniverse.nusmp.client.butoh.DanceClient.register(NeoForge.EVENT_BUS);
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.portal.SpatialPortalConfig.SPEC, "nusmp/nusmp-spatial-portal.toml");
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.wizard.TowerMagic.SPEC, "nusmp/nusmp-tower-client.toml");              // 7.26.0: tower.books, tower.candles
+            com.newuniverse.nusmp.client.wizard.TowerMagic.register(NeoForge.EVENT_BUS);
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.realm.RealmPortalConfig.SPEC, "nusmp/nusmp-realm-portal-client.toml");   // 6.1.0: realm.frameStyle (the End-portal-frame look of the realm tears)
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.VfxSafeBlendConfig.SPEC, "nusmp/nusmp-vfx-client.toml");      // 1.105.0: vfx.safeBlend (the square bug fix)
             com.newuniverse.nusmp.vfx.client.FlatPropsConfig.init(modEventBus, modContainer);                                  // visual.flatProps (CLIENT, default off): the flat sword / axe / shield / paper-figure cut-outs stay hidden
@@ -457,6 +461,9 @@ public class NUSMP {
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.multiverse.KnightConduct::onDeath);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.multiverse.StarAwards::onTick);
         com.newuniverse.nusmp.multiverse.KnightSystemSelfTests.register();
+        com.newuniverse.nusmp.multiverse.ClassRulesBoot.register();                                              // 7.24.0: the social class numbers
+        com.newuniverse.nusmp.wizard.tower.TowerLife.register(NeoForge.EVENT_BUS);                               // 7.26.0: the great Grimoire Tower
+        com.newuniverse.nusmp.wizard.TowerBoot.register();                                                       // 7.25.0: the shelves of the Chosen Path
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.wizard.WizardLibrary::onServerTick);             // 1.11.0: the flying books
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.wizard.WizardLibrary::onBreak);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.wizard.WizardLibrary::onJoin);                   // 3.59.1: no duplicate Tower Wizard, no stale library books from a save

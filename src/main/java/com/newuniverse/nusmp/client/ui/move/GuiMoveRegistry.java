@@ -162,6 +162,7 @@ public final class GuiMoveRegistry {
         fixed("client/gacha/GachaPoolScreen.java", "the list of everything the Gacha can spin: a full-screen browser opened from the Gacha screen, not a HUD");
         fixed("client/summoner/SummonerScreen.java", "the Summoner card hand: a full-screen menu opened by a command, not a HUD");
         fixed("client/neworder/OrderWheelScreen.java", "the rule wheel of New Order: a full-screen ring opened by its key, scaled to the window, not a HUD");
+        fixed("client/wizard/TowerChoiceScreen.java", "the Tower Wizard's three roads and the book of magics: a full-screen page scaled to the window, not a HUD");
         fixed("client/pact/PactScreen.java", "the Silver Tongue / Mephisto scroll: a full-screen page opened by the skill key, scaled to the window, not a HUD");
         fixed("client/pact/PactVaultScreen.java", "the vault wheel and the contract vaults: a full-screen page opened by the Storage button, scaled to the window, not a HUD");
         fixed("client/pact/PactBookScreen.java", "the contract book a partner reads and signs: a full-screen page, not a HUD");

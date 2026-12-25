@@ -20,6 +20,7 @@ import com.newuniverse.nusmp.entity.zogratis.ZogratisCloneEntity;
 import com.newuniverse.nusmp.relics.order.GodOfOrder;
 import com.newuniverse.nusmp.relics.order.OrderPlan;
 import com.newuniverse.nusmp.wizard.TowerWizardEntity;
+import com.newuniverse.nusmp.wizard.tower.TowerMage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
@@ -380,6 +381,15 @@ public final class PlayerBodies {
             boolean near = pl != null && !e.isDeadOrDying() && e.distanceToSqr(pl) <= TALK_RANGE * TALK_RANGE && speedOf(e) < ZogratisPose.WALK_ON;
             if (near) PosePatterns.talk(p, 1f, e.tickCount + partial);
         }
+    }
+
+    /** 7.26.0: a mage who came to the great tower to read. */
+    public static final class TowerVisitor implements PlayerBody<TowerMage> {
+        @Override public PlayerLook look(TowerMage e) { return PlayerAssets.look(TowerMage.LOOKS.get(e.look())); }
+
+        @Override public void dynamic(TowerMage e, float partial, Dynamic d) { d.size = fit(e, look(e), 1f); }
+
+        @Override public void pose(TowerMage e, float partial, PoseState p) { if (e.reading() && speedOf(e) < ZogratisPose.WALK_ON) PosePatterns.read(p, 1f, e.tickCount + partial); }
     }
 
     /**

@@ -224,7 +224,7 @@ public class MultiverseStatusScreen extends Screen {
         super.render(g, mouseX, mouseY, partial);
         if (beastView) { renderBeast(g); return; }
         if (weaponView) { renderWeapons(g, mouseX, mouseY); return; }
-        if (UiTheme.anime()) { renderAnime(g); return; }
+        if (UiTheme.anime()) { renderAnime(g, mouseX, mouseY); return; }
         g.drawCenteredString(font, "MULTIVERSE STATUS", width / 2, 10, GOLD);
         List<Block> blocks = blocks(MultiverseStatusClient.status());
         int cols = 3, gap = 6;
@@ -236,13 +236,25 @@ public class MultiverseStatusScreen extends Screen {
         }
         int my = y0 + ((blocks.size() + cols - 1) / cols) * (ph + gap);
         com.newuniverse.nusmp.client.lords.LordClient.drawMastery(g, font, x0, my, Math.min(200, width - 2 * x0), height - 4);
+        wholeBlock(g, blocks, x0, y0, pw, ph, cols, gap, mouseX, mouseY);
+    }
+
+    /** 7.24.0: a panel has room for three short lines, so pointing at it shows the whole block (the social class, kingdom and blood lines among them). */
+    private void wholeBlock(GuiGraphics g, List<Block> blocks, int x0, int y0, int pw, int ph, int cols, int gap, int mouseX, int mouseY) {
+        for (int i = 0; i < blocks.size(); i++) {
+            int x = x0 + (i % cols) * (pw + gap), y = y0 + (i / cols) * (ph + gap);
+            if (mouseX < x || mouseX >= x + pw || mouseY < y || mouseY >= y + ph) continue;
+            List<net.minecraft.util.FormattedCharSequence> tip = new ArrayList<>();
+            for (String line : blocks.get(i).lines()) tip.addAll(font.split(Component.literal(line), 240));
+            g.renderTooltip(font, tip, mouseX, mouseY);
+        }
     }
 
     private final SageBlock sage = new SageBlock(), sageLine = new SageBlock();
     private static final java.util.Map<String, UiBar> BARS = new java.util.HashMap<>();
 
     /** The anime look of the whole screen: title, the block panels, the Great-Sage readout. */
-    private void renderAnime(GuiGraphics g) {
+    private void renderAnime(GuiGraphics g, int mouseX, int mouseY) {
         float now = UiTheme.now();
         g.drawCenteredString(font, "MULTIVERSE STATUS", width / 2, 10, UiTheme.GOLD);
         g.fill(width / 2 - 52, 21, width / 2 + 52, 22, UiMath.withAlpha(UiTheme.CYAN, 0.3f));
@@ -272,6 +284,7 @@ public class MultiverseStatusScreen extends Screen {
             sageLine.set(font, "", font.plainSubstrByWidth(UiLang.get(UiLang.ANALYSIS_COMPLETE) + " " + UiLang.get(UiLang.RESULT, rank), tw), "", tw, now);
             sageLine.draw(g, font, 10, 10, now, 1f);
         }
+        wholeBlock(g, blocks, x0, y0, pw, ph, cols, gap, mouseX, mouseY);
     }
 
     /** One status block as an analysis panel: glowing edge, gold heading, light lines, and a bar for grimoire mastery, spirit trust and corruption. */
