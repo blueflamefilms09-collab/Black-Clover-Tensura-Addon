@@ -46,10 +46,10 @@ public final class HchhLayer extends AbstractVfxLayer {
                     if (left.lengthSquared() > 1e-4f) left.normalize();
                     Vector3f hand = new Vector3f(at).add(0, on.getEyeHeight() - 0.35f, 0).add(new Vector3f(left).mul(0.35f)).add(new Vector3f(dir).mul(own ? 1.3f : 0.6f));
                     for (int n = 0; n < 40; n++) {
-                        float t = Mth.frac(n / 40f + time * 0.09f), wide = 0.05f + t * 0.9f;
+                        float t = Mth.frac(n / 40f + time * 0.09f), wide = 0.1f + t * 1.5f;
                         if (t * inst.power > age * 2.5f) continue;           // the front runs out from the hand
                         Vector3f c = new Vector3f(dir).mul(t * inst.power).add(hand).add((rnd(n, 1) - 0.5f) * wide, (rnd(n, 2) - 0.5f) * wide, (rnd(n, 3) - 0.5f) * wide);
-                        mesh.cube(c, (0.06f + t * 0.2f) * (0.7f + rnd(n, 4) * 0.6f), FIRE[Math.min(3, (int) (t * 3 + rnd(n, 5)))]);
+                        mesh.cube(c, (0.13f + t * 0.34f) * (0.7f + rnd(n, 4) * 0.6f), FIRE[Math.min(3, (int) (t * 3 + rnd(n, 5)))]);
                     }
                 } else {                                                    // the wall of flames: a fan that runs out and climbs
                     Vector3f dir = new Vector3f(aim).sub(at);
@@ -57,7 +57,7 @@ public final class HchhLayer extends AbstractVfxLayer {
                     for (int n = 0; n < 40; n++) {
                         float a = yaw + (rnd(n, 1) - 0.5f) * 1.75f, r = far * (0.45f + rnd(n, 2) * 0.55f), up = Mth.frac(rnd(n, 3) + time * 0.08f);
                         Vector3f c = new Vector3f(at).add(Mth.cos(a) * r, up * 2.6f, Mth.sin(a) * r);
-                        mesh.cube(c, 0.34f * (1f - up * 0.6f), FIRE[Math.min(3, (int) (up * 3 + rnd(n, 4)))]);
+                        mesh.cube(c, 0.46f * (1f - up * 0.6f), FIRE[Math.min(3, (int) (up * 3 + rnd(n, 4)))]);
                     }
                 }
             }
@@ -70,7 +70,7 @@ public final class HchhLayer extends AbstractVfxLayer {
                 for (int n = 0; n < 32; n++) {
                     float t = Mth.frac(n / 32f + time * 0.17f);
                     Vector3f c = new Vector3f(back).mul(t * 2.6f).add(at).add((rnd(n, 1) - 0.5f) * (0.2f + t), 0.5f + (rnd(n, 2) - 0.5f) * t, (rnd(n, 3) - 0.5f) * (0.2f + t));
-                    mesh.cube(c, 0.17f * (1f - t * 0.7f), FIRE[Math.min(3, (int) (t * 4))]);
+                    mesh.cube(c, 0.26f * (1f - t * 0.7f), FIRE[Math.min(3, (int) (t * 4))]);
                 }
             }
             case HeatRules.FX_GRIP -> {                                      // ice spikes stuck on the foe: round the feet, or up to the head
@@ -93,9 +93,9 @@ public final class HchhLayer extends AbstractVfxLayer {
                 }
             }
             case HeatRules.FX_WARM -> {                                      // small orange embers rise round the body, or round a ring
-                for (int n = 0; n < 32; n++) {
+                for (int n = 0; n < 40; n++) {
                     float a = n * 2.399963f + time * 0.03f, up = Mth.frac(rnd(n, 1) + time * 0.04f), r = inst.power > 1f ? inst.power * Math.min(1f, age / 8f) : 0.55f;
-                    mesh.cube(new Vector3f(at).add(Mth.cos(a) * r, up * 1.9f, Mth.sin(a) * r), 0.06f * (1f - up * 0.6f), FIRE[1 + n % 2]);
+                    mesh.cube(new Vector3f(at).add(Mth.cos(a) * r, up * 1.9f, Mth.sin(a) * r), (inst.power > 1f ? 0.18f : 0.08f) * (1f - up * 0.6f), FIRE[1 + n % 2]);
                 }
             }
             case HeatRules.FX_STEAM -> {

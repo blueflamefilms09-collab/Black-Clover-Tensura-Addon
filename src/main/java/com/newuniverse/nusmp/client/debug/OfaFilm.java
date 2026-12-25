@@ -223,6 +223,9 @@ final class OfaFilm {
             run(p, "skilltest grant @s half_cold_half_hot", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "difficulty easy", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "attribute @s tensura:max_magicule base set 100000000");
             com.newuniverse.nusmp.skill.HchhIce.melt(p.server, null, null, null, -1);
             com.newuniverse.nusmp.skill.HchhHeat.set(p, 0);
+            for (String key : new ArrayList<>(p.getPersistentData().getAllKeys())) if (key.startsWith("nusmp")) p.getPersistentData().remove(key);   // control rest
+            var half = com.newuniverse.nusmp.skill.HalfColdHalfHotSkill.of(p);
+            if (half != null) { half.setMastery(half.getMaxMastery() / 2.0); half.markDirty(); }    // the Wall of Flames opens at a quarter
             var energy = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(p);
             if (energy != null) { energy.setMagicule(100000000); energy.markDirty(); }
         }

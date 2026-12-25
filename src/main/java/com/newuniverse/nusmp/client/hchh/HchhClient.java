@@ -32,7 +32,7 @@ public final class HchhClient {
         if (inst == null) return;
         var tag = inst.getOrCreateTag();
         if (com.newuniverse.nusmp.client.ui.move.GuiMove.hidden("hchh_hud")) return;
-        int heat = tag.getInt("HchhHeat"), part = Math.floorMod(tag.getInt("HchhPart"), NAMES.length), x = 6, mid = g.guiHeight() - 62;
+        int heat = tag.getInt("HchhHeat"), part = Math.floorMod(tag.getInt("HchhPart"), NAMES.length), x = 44, mid = g.guiHeight() - 62;
         boolean moved = com.newuniverse.nusmp.client.ui.move.GuiMove.apply(g, "hchh_hud", x - 1, mid - 31, 120, 63);
         g.fill(x, mid - 31, x + 9, mid + 32, 0xD0101418);
         g.fill(x + 1, mid - 30, x + 8, mid + 31, 0xFF1C242C);
