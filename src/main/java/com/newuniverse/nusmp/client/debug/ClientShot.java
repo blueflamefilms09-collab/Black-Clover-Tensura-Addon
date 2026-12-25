@@ -182,7 +182,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 400 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -315,7 +315,7 @@ public final class ClientShot {
                 keepClear(mc);
                 mc.options.hideGui = true;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
-                relicIds = remadeItems(mc);
+                relicIds = XBOWS ? List.of() : remadeItems(mc);
                 for (var it : net.minecraft.core.registries.BuiltInRegistries.ITEM) {                 // an item with a builtin/entity model and nobody to draw it is invisible in the hand
                     var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it);
                     if (id.getNamespace().equals("anime_multiverse") && mc.getItemRenderer().getItemModelShaper().getItemModel(it).isCustomRenderer()
@@ -356,7 +356,7 @@ public final class ClientShot {
                 stage = 404;
                 wait = 40;
             }
-            case 404 -> { shot(mc, String.format(java.util.Locale.ROOT, "relics_held%02d", ++relicPage)); stage = 403; wait = 2; }
+            case 404 -> { shot(mc, String.format(java.util.Locale.ROOT, XBOWS ? "relics_xbow_held%02d" : "relics_held%02d", ++relicPage)); stage = 403; wait = 2; }
             case 405 -> {
                 if (relicPage >= RELIC_USED.length) { mc.options.hideGui = false; stage = 6; wait = 10; System.exit(0); }
                 mc.options.keyUse.setDown(false);
@@ -369,9 +369,9 @@ public final class ClientShot {
                 stage = 406;
                 wait = 30;
             }
-            case 406 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage].split("\\[")[0] + "_1"); mc.options.keyUse.setDown(true); if (mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = 30; }
-            case 407 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage].split("\\[")[0] + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 408; wait = 6; }
-            case 408 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage].split("\\[")[0] + "_3"); mc.options.keyUse.setDown(false); relicPage++; stage = 405; wait = 10; }
+            case 406 -> { shot(mc, usedName() + "_1"); boolean use = !XBOWS || !RELIC_USED[relicPage].endsWith(LOADED); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = 30; }
+            case 407 -> { shot(mc, usedName() + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 408; wait = 6; }
+            case 408 -> { shot(mc, usedName() + "_3"); mc.options.keyUse.setDown(false); relicPage++; stage = 405; wait = 10; }
             case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
@@ -877,11 +877,18 @@ public final class ClientShot {
 
     private static List<String> relicIds = List.of();
     private static int relicPage, relicY;
-    private static final String[] RELIC_HELD = {"legendary_sword", "vassal_claw", "vassal_gauntlet", "black_sword_greed_gauntlets", "vassal_book", "giant_jawblade", "noon_cleaver", "minotaur_kings_labrys", "hammer_of_thunderbolts", "mjolnir",
+    /** The commit token [shot-crossbows]: the same scene with only the crossbows, held by stands and by the player, empty and loaded. */
+    private static final boolean XBOWS = "crossbows".equals(System.getenv("CLIENTSHOT_SCENE"));
+    private static final String[] XBOW_IDS = {"bianca", "bolt_thrower", "crossbow_of_swift_death", "dawnpiercer_crossbow", "hyperborean_crossbow", "needler", "warlute"};
+    private static final String LOADED = "[charged_projectiles=[{id:\"minecraft:arrow\"}]]";
+
+    private static String usedName() { return (XBOWS ? "relics_xbow_" : "relics_used_") + RELIC_USED[relicPage].split("\\[")[0] + (XBOWS && RELIC_USED[relicPage].endsWith(LOADED) ? "_loaded" : ""); }
+
+    private static final String[] RELIC_HELD = XBOWS ? XBOW_IDS : new String[]{"legendary_sword", "vassal_claw", "vassal_gauntlet", "black_sword_greed_gauntlets", "vassal_book", "giant_jawblade", "noon_cleaver", "minotaur_kings_labrys", "hammer_of_thunderbolts", "mjolnir",
             "valkyrie_drill_lance", "leviathans_crown_trident", "staff_of_moonlight", "nekrathuls_pact_scythe", "efreetis_kusarigama", "thorn_princess_stiletto", "brooch_pin", "genin_academy_kunai", "ackerman_twin_blades", "requiem_stand_arrow",
             "vassal_whip", "rems_morning_star", "starlight_whip", "vassal_chain", "vassal_carriage", "beast_will_core", "core_ss_beast", "trophy_ban", "devil_contract", "windwheel_staff",
             "legendary_shield", "timekeepers_bulwark", "hylian_hero_shield", "aegis_of_the_abyss", "calamity_wave_aegis"};
-    private static final String[] RELIC_USED = {"silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture"};
+    private static final String[] RELIC_USED = XBOWS ? java.util.stream.Stream.of(XBOW_IDS).flatMap(i -> java.util.stream.Stream.of(i, i + LOADED)).toArray(String[]::new) : new String[]{"silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture"};
 
     /** The remade ids that are items (some are only the mesh of a weapon form). */
     private static List<String> remadeItems(Minecraft mc) {

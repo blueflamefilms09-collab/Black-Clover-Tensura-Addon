@@ -65,3 +65,8 @@
 - Open, older than this lane: loaded crossbows stand upright in first person (limbs vertical; the old meshes had the same axis). The 40 pieces of the ten magic knight robes have a builtin/entity item model and no item renderer (the scene logs INVISIBLE), so in the hand, dropped or framed they probably do not show; armour, not touched here.
 - The server self-test `hero.weapon.bow` ("the line of a shot does not find the husk") fails now and then, here and on other branches; it passed on b52fed91 with the same bow code.
 - `[unit]` in a commit message runs the whole `gradlew build` without a release (clientshot.yml).
+
+## 2026-12-25: crossbows lie flat (owner: 'Lay crossbows flat')
+- Bianca, Bolt Thrower, Crossbow of Swift Death, Dawnpiercer, Hyperborean, Needler and Warlute are held like vanilla's crossbow: limbs level, bolt on top, tip forward. Only the four hand rotations of their item models changed (marked `nusmp_display_preset: manual`), so it counts for the old looks too. Bows unchanged. No cost.
+- `BowDisplayGuardTest`: the old rule "no crossbow is tipped" became "every crossbow lies flat"; other ranged weapons keep the old rule. Client scene: `[shot-crossbows]`.
+- Changelog text: 'Crossbows are now held flat, bolt on top, like a real crossbow.'
