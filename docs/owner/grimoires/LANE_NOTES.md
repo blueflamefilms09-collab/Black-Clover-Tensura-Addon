@@ -103,6 +103,7 @@ The owner: the new books look choppy and pixelated in the inventory and when hel
 - NEW: nothing in the game's rules. REPLACED: the sheets of `textures/grimoire_clover/` by the same drawings, twice as fine. KEPT: `old/` and `visual.greatCovers = false` (those books keep the old, coarse size, but shrink cleanly too).
 - Cost: still one picture painted at a time on a background thread (about 40 ms instead of 10). Video memory: the first 32 looks 2.4 MB each, the other 96 0.6 MB each, 135 MB at the very most (was 56 MB). Jar + 0.9 MB. No server work, no packets.
 - Admin: `/anime_multiverse grimoire book <player> <magic>` as before.
+- Seen in the game (client screenshot run on the first half of this slice): clean in the inventory next to the books of before, sharp in the hand. Not seen: shader packs, a real graphics card.
 - Also in this slice: in a slot the closed book is 14 % bigger and turned 15 degrees more to you, and its emblem is half as big again, so the leaves can be counted.
 
 ## Slice 6: books after the anime, page symbols, symbol generator (PROPOSED, not in the mod until the owner says yes)
