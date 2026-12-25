@@ -9,6 +9,32 @@ public final class BookPalette {
 
     private BookPalette() {}
 
+    /** Books wear the redrawn covers, the fitting colours below and the lighter metal ({@code visual.greatCovers}, kept in step by the client; it only changes looks). False = as before. */
+    public static volatile boolean fitted = true;
+
+    /** Leather, metal and glow for the magics without a hand-made entry, after the colours of their spells (WikiBooks): a book of snow is no longer a made-up green. */
+    private static final java.util.Map<String, int[]> FITTING = java.util.Map.ofEntries(
+            fit("AIR", 0x7FB4D0, SILVER, 0x9FE8FF), fit("HAIR", 0x8E3558, GOLD, 0xFF6E9A), fit("MEMORY", 0x5E4A96, SILVER, 0xBCA8FF),
+            fit("MINERAL", 0x35566E, SILVER, 0x78A8C8), fit("MODIFICATION", 0x9A5528, GOLD, 0xFF9B58), fit("MUCUS", 0x3E8C74, SILVER, 0x72D6B4),
+            fit("MUD", 0x5E3C26, BRONZE, 0x8A593D), fit("NAIL", 0x7C6E60, SILVER, 0xC7B9A6), fit("PERMEATION", 0x1F6A78, SILVER, 0x65D7E8),
+            fit("POISON_PLANT", 0x4E6A1C, GOLD, 0x9FCB3B), fit("RED_OCHRE", 0x8E2E1E, GOLD, 0xD64C37), fit("ROCK", 0x565A62, SILVER, 0x777C86),
+            fit("SANDSTONE", 0xA87A48, GOLD, 0xD5A76C), fit("SCALE", 0x23706A, GOLD, 0x63BDB5), fit("SHAKUDO", 0x4A2C2C, GOLD, 0x6E4946),
+            fit("SKIN", 0xB27C66, GOLD, 0xE1A995), fit("SMOKE", 0x5A5266, SILVER, 0x82788F), fit("SNOW", 0x94B4CC, SILVER, 0xE7F7FF),
+            fit("SONG", 0xB05A92, GOLD, 0xFFB4E8), fit("SOUL_CORPSE", 0x343E58, SILVER, 0x6C7899), fit("SOUL", 0x2A7C76, SILVER, 0x72D9CC),
+            fit("SOUND", 0x2E6A92, SILVER, 0x70C8F0), fit("SPIKE", 0x4C5664, SILVER, 0x9BA8B9), fit("SWITCHING", 0xA8801E, SILVER, 0xFFD260),
+            fit("TONGUE", 0x96343C, GOLD, 0xE66C70), fit("TREE", 0x3A5426, GOLD, 0x477D39), fit("STONE", 0x6A6862, SILVER, 0x8F8C86),
+            fit("VINE", 0x2E6426, GOLD, 0x6DB743), fit("VORTEX", 0x1E5A6E, SILVER, 0x59B8C9), fit("WING", 0xD8D2E8, GOLD, 0xE6E2F4));
+
+    private static java.util.Map.Entry<String, int[]> fit(String magic, int leather, int metal, int glow) { return java.util.Map.entry(magic, new int[]{leather, metal, glow}); }
+
+    /** True while this magic's book wears a fitting colour in place of a generated one. */
+    static boolean fits(String magic) { return fitted && FITTING.containsKey(magic); }
+
+    /** The leather, the metal and the glow of a BOOK; the plain {@link #cover}, {@link #trim} and {@link #glow} also colour other things and stay as they are. */
+    static int bookCover(String magic) { return fits(magic) ? FITTING.get(magic)[0] : cover(magic); }
+    static int bookTrim(String magic) { return fits(magic) ? FITTING.get(magic)[1] : trim(magic); }
+    static int bookGlow(String magic) { return fits(magic) ? FITTING.get(magic)[2] : glow(magic); }
+
     /** Cover leather, RGB: the hand-made colour of the magic, or a generated one ({@link GrimoireDesignGenerator}) for magics without an entry. */
     public static int cover(String magic) {
         int fixed = fixedCover(magic);

@@ -59,6 +59,9 @@ final class GrimoireRevampFx {
 
     static void clear() { STATES.clear(); }
 
+    /** Game time for effects, wrapped so a float still tells parts of a tick apart on a server that has run for weeks. */
+    static float clock(long gameTime) { return gameTime % 1_000_000L; }
+
     /** A body animation clip started on an entity (CastAnimClient): flares the book of that owner if it is out. Nothing happens for a clip with no flare or an owner with no open book. */
     static void onClip(int entityId, String clip) {
         float s = GrimoireRevampMath.flareStrength(clip);
@@ -66,7 +69,7 @@ final class GrimoireRevampFx {
         Minecraft mc = Minecraft.getInstance();
         State st = STATES.get(entityId);
         if (mc.level == null || st == null) return;
-        float now = mc.level.getGameTime();
+        float now = clock(mc.level.getGameTime());
         if (now - st.flareStart < GrimoireRevampMath.FLARE_COOLDOWN) return;
         st.flareStart = now;
         st.strength = s;
@@ -76,9 +79,13 @@ final class GrimoireRevampFx {
     /**
      * Draws the layer for one open book. {@code pose} is the book's pose (the caller's), {@code step} its opening step 0..3, {@code now} game time + partial tick.
      * Nothing is allocated per frame except the pose push; the tinted colour and accent are worked out once per stack.
+     *
+     * @param clover the clover grimoire that is drawn, or null for the book of before; it brings its own circle, halo and signs ({@link CloverBooks#magic}), {@code open} its opening and {@code gather}
+     *               how far its magic has gathered (0..1), {@code self} = your own book in first person
      */
-    static void draw(Minecraft mc, PoseStack pose, MultiBufferSource buffers, Vec3 cam, int id, ItemStack stack, int step, float now) {
+    static void draw(Minecraft mc, PoseStack pose, MultiBufferSource buffers, Vec3 cam, int id, ItemStack stack, int step, float now, @javax.annotation.Nullable CloverBooks.Book clover, float open01, float gather, boolean self) {
         if (GrimoireRevampConfig.classic()) return;
+        if (now < lastPurge) { STATES.clear(); lastPurge = now; }                          // the clock went round, or another world
         if (step <= 0) {
             State closed = STATES.get(id);
             if (closed != null) closed.arrivedBurst = false;
@@ -105,16 +112,17 @@ final class GrimoireRevampFx {
             PoseStack.Pose last = pose.last();
             int full = LightTexture.FULL_BRIGHT;
             float halo = GrimoireRevampMath.haloAlpha(open, fl, str, now);
-            if (halo > 0.01f) disc(buffers.getBuffer(RenderType.entityTranslucent(HALO)), last, HALO_Z, 9.5f + 2.5f * fl * str, 0f, (int) (r * 0.55f), (int) (g * 0.55f), (int) (b * 0.55f), (int) (halo * 0.75f * 255), full);      // 5.89.1: the halo is a deep tint of the glow colour, not the glow colour itself: a bright tint over the cream page read as a white blotch behind the sigil
+            if (clover != null) CloverBooks.magic(clover, last, buffers, open01, gather, fl * str, now, id, self);
+            if (clover == null && halo > 0.01f) disc(buffers.getBuffer(RenderType.entityTranslucent(HALO)), last, HALO_Z, 9.5f + 2.5f * fl * str, 0f, (int) (r * 0.55f), (int) (g * 0.55f), (int) (b * 0.55f), (int) (halo * 0.75f * 255), full);      // 5.89.1: the halo is a deep tint of the glow colour, not the glow colour itself: a bright tint over the cream page read as a white blotch behind the sigil
             float ring = GrimoireRevampMath.ringAlpha(open, fl, str);
-            if (ring > 0.01f) {
+            if (clover == null && ring > 0.01f) {
                 float rad = GrimoireRevampMath.ringRadius(fl, str, now), spin = GrimoireRevampMath.ringSpin(now, fl);
                 RenderType type = RenderType.entityTranslucent(GrimoireFloatClient.runeTexture(stack));
                 int ir = (int) (r * 0.45f), ig = (int) (g * 0.45f), ib = (int) (b * 0.45f);      // 5.89.1: the sigil is drawn as dark ink on the pale page so it reads (light blue on cream looked like a white gap)
                 disc(buffers.getBuffer(type), last, RING_Z, rad, spin, ir, ig, ib, (int) (ring * 255), full);
                 disc(buffers.getBuffer(type), last, RING_Z - 0.05f, rad * 0.62f, -spin * 1.4f, ir, ig, ib, (int) (ring * 0.8f * 255), full);
             }
-            particles(mc, last.pose(), cam, st, step, now);
+            particles(mc, last.pose(), cam, st, step, now, clover == null ? 1f : GrimoireRevampConfig.openSize(), clover != null && com.newuniverse.nusmp.grimoire.BookPalette.fitted);
             pose.popPose();
             if (now - lastPurge > 100f) {
                 lastPurge = now;
@@ -125,27 +133,28 @@ final class GrimoireRevampFx {
         }
     }
 
-    private static void particles(Minecraft mc, Matrix4f m, Vec3 cam, State st, int step, float now) {
+    /** {@code still} = a redrawn clover grimoire: nothing drifts out of its pages, its stars go round the book; only a cast still sparks. */
+    private static void particles(Minecraft mc, Matrix4f m, Vec3 cam, State st, int step, float now, float k, boolean still) {
         if (mc.level == null) return;
-        if (!st.arrivedBurst && step >= GrimoireBookPlan.OPEN_STEPS) {
+        if (!still && !st.arrivedBurst && step >= GrimoireBookPlan.OPEN_STEPS) {
             st.arrivedBurst = true;
-            burst(mc, m, cam, st, GrimoireRevampMath.SUMMON_BURST, 0.5f);
+            burst(mc, m, cam, st, GrimoireRevampMath.SUMMON_BURST, 0.5f, k);
         }
         if (st.pending > 0) {
-            burst(mc, m, cam, st, st.pending, 0.65f);
+            burst(mc, m, cam, st, st.pending, 0.65f, k);
             st.pending = 0;
         }
-        if (GrimoireRevampMath.flutterDue(now, st.lastFlutter, step)) {                     // one page-flutter mote, rising from a random spot of the pages
+        if (!still && GrimoireRevampMath.flutterDue(now, st.lastFlutter, step)) {                     // one page-flutter mote, rising from a random spot of the pages
             st.lastFlutter = now;
             float x = 8f + (RNG.nextFloat() - 0.5f) * 9f, y = 3f + RNG.nextFloat() * 10f;
             Vector4f v = m.transform(new Vector4f(x, y, 8.2f, 1f));
-            Fx.sprayTinted(mc.level, FxThemes.SKILL_GRIMOIRE, st.slot, st.rgb, 0.45f, cam.x + v.x(), cam.y + v.y(), cam.z + v.z(), 1, 0.02, 0.03, 0.02, 0.01);
+            Fx.sprayTinted(mc.level, FxThemes.SKILL_GRIMOIRE, st.slot, st.rgb, 0.45f * k, cam.x + v.x(), cam.y + v.y(), cam.z + v.z(), 1, 0.02, 0.03, 0.02, 0.01);
         }
     }
 
-    private static void burst(Minecraft mc, Matrix4f m, Vec3 cam, State st, int count, float size) {
+    private static void burst(Minecraft mc, Matrix4f m, Vec3 cam, State st, int count, float size, float k) {
         Vector4f v = m.transform(new Vector4f(8f, 8f, 7.6f, 1f));                         // the middle of the pages, a little in front
-        Fx.sprayTinted(mc.level, FxThemes.SKILL_GRIMOIRE, st.slot, st.rgb, size, cam.x + v.x(), cam.y + v.y(), cam.z + v.z(), count, 0.32, 0.28, 0.32, 0.05);
+        Fx.sprayTinted(mc.level, FxThemes.SKILL_GRIMOIRE, st.slot, st.rgb, size * k, cam.x + v.x(), cam.y + v.y(), cam.z + v.z(), count, 0.32 * k, 0.28 * k, 0.32 * k, 0.05);
     }
 
     /** A square sprite centred at (8, 8, z) of half-size {@code half}, turned {@code spin} degrees about the book's Z axis, both sides (the translucent type does not cull). */
