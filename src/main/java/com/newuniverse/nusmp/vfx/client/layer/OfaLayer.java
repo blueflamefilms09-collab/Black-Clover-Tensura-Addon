@@ -55,6 +55,12 @@ public final class OfaLayer extends AbstractVfxLayer {
                     float t = k * 1.4f - r * 0.2f;
                     if (t > 0 && t < 1) ring(new Vector3f(dir).mul(0.8f + t * len).add(at), dir, inst.power * (0.35f + t * 0.75f), 0.08f * (1f - t * 0.45f), 14, age * 0.2f + r);
                 }
+                mesh.draw(buf); mesh.begin(1f - k * k);                       // and the air shatters: big pieces tumble forward
+                var random = new java.util.Random(inst.payload.followEntity() + (long) (inst.payload.from().x * 31 + inst.payload.from().z * 7));
+                for (int n = 0; n < 30; n++) {
+                    Vector3f v = new Vector3f(dir).mul(len * (0.25f + random.nextFloat())).add((random.nextFloat() - 0.5f) * inst.power * 3f, (random.nextFloat() - 0.35f) * inst.power * 2.5f, (random.nextFloat() - 0.5f) * inst.power * 3f);
+                    mesh.cube(v.mul(Math.min(1f, k * 1.6f)).add(at), (0.05f + random.nextFloat() * 0.11f) * (1f - k * 0.5f), n % 3 == 0 ? CORE : n % 3 == 1 ? AIR : SHADE);
+                }
             }
             case OfaRules.FX_AIR -> {                                         // one bullet of air with a tail, inside a ring
                 Vector3f to = new Vector3f(aim), dir = new Vector3f(to).sub(at);
@@ -101,14 +107,18 @@ public final class OfaLayer extends AbstractVfxLayer {
                     buf.billboard(ctx, PUFF, VfxBlend.ALPHA, c, size, 0.25f * Mth.sin(time * 4 + m), ((int) (215 - 60 * u) << 24) | rgb);
                 }
             }
-            case OfaRules.FX_FAJIN -> {                                       // the legs glow from the boots up with the charge: red, white-hot when full
-                float yaw = inst.followYaw(ctx);
-                if (Float.isNaN(yaw)) return;
-                Vector3f right = new Vector3f(-Mth.cos(yaw * Mth.DEG_TO_RAD), 0, -Mth.sin(yaw * Mth.DEG_TO_RAD));
-                int cubes = Math.round(inst.power * 8);
-                for (int side = -1; side <= 1; side += 2)
-                    for (int n = 0; n < cubes; n++)
-                        mesh.cube(new Vector3f(at).add(new Vector3f(right).mul(side * 0.15f)).add(0, 0.08f + n * 0.095f, 0), 0.165f - n * 0.004f, inst.power >= 1f ? 0x66FFF0E0 : 0x55FF3A2E);   // wider than the leg, so it shows
+            case OfaRules.FX_FAJIN -> {                                       // the legs light up red (white when full), sparks jump off the boots, two red arcs from half charge
+                com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), inst.power >= 1f ? com.newuniverse.nusmp.client.ofa.OfaGlowLayer.FAJIN_FULL : com.newuniverse.nusmp.client.ofa.OfaGlowLayer.FAJIN);
+                float t = (ctx.level.getGameTime() + ctx.partialTick) * 0.12f;
+                for (int n = 0; n < Math.round(8 + 14 * inst.power); n++) {
+                    float up = (t + n * 0.137f) % 1f, a = n * 2.4f;
+                    mesh.cube(new Vector3f(at).add(Mth.cos(a) * (0.3f + up * 0.45f), up * 0.8f, Mth.sin(a) * (0.3f + up * 0.45f)), 0.05f * (1f - up), n % 3 == 0 ? 0xFFFFD0C0 : 0xEEFF4A3E);
+                }
+                if (inst.power >= 0.5f) for (int side = 0; side < 2; side++)
+                    for (int n = 0; n < 6; n++) {
+                        float a0 = t * 2 + side * Mth.PI + n * 0.28f, a1 = a0 + 0.28f;
+                        mesh.bar(new Vector3f(at).add(Mth.cos(a0) * 0.75f, 0.7f + 0.09f * n, Mth.sin(a0) * 0.75f), new Vector3f(at).add(Mth.cos(a1) * 0.75f, 0.79f + 0.09f * n, Mth.sin(a1) * 0.75f), 0.022f * (1f - n * 0.12f), 0xEEFF6A5A);
+                    }
             }
             case OfaRules.FX_GEAR -> {                                        // blue sparks at the hair, a thin blue line with a hard corner behind
                 float yaw = inst.followYaw(ctx);
@@ -116,7 +126,7 @@ public final class OfaLayer extends AbstractVfxLayer {
                 float t = (ctx.level.getGameTime() + ctx.partialTick) * 0.4f;
                 Vector3f back = new Vector3f(Mth.sin(yaw * Mth.DEG_TO_RAD), 0, -Mth.cos(yaw * Mth.DEG_TO_RAD)), side = new Vector3f(-back.z, 0, back.x);
                 var mc = net.minecraft.client.Minecraft.getInstance();
-                com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), false);
+                com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), com.newuniverse.nusmp.client.ofa.OfaGlowLayer.GEAR);
                 if (!(mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId())) {
                     for (int n = 0; n < 14; n++)                              // the hair stands up in cyan spikes
                         thinBar(new Vector3f(at).add(Mth.cos(n * 0.9f) * 0.2f, 1.95f, Mth.sin(n * 0.9f) * 0.2f), new Vector3f(at).add(Mth.cos(n * 0.9f) * 0.34f, 2.15f + 0.07f * ((n * 5) % 3) + 0.04f * Mth.sin(t * 3 + n), Mth.sin(n * 0.9f) * 0.34f), 0.035f, n % 3 == 0 ? 0xFFE0FBFF : 0xFF66E6FF);
@@ -143,7 +153,7 @@ public final class OfaLayer extends AbstractVfxLayer {
                 float yaw = inst.followYaw(ctx);
                 if (Float.isNaN(yaw)) return;
                 Vector3f back = new Vector3f(Mth.sin(yaw * Mth.DEG_TO_RAD), 0, -Mth.cos(yaw * Mth.DEG_TO_RAD)), right = new Vector3f(-Mth.cos(yaw * Mth.DEG_TO_RAD), 0, -Mth.sin(yaw * Mth.DEG_TO_RAD));
-                com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), true);
+                com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), com.newuniverse.nusmp.client.ofa.OfaGlowLayer.DRIVE);
                 float spin = (ctx.level.getGameTime() + ctx.partialTick) * 0.35f;
                 for (int ring = 0; ring < 3; ring++) {                        // broken light-blue rings turn round the body
                     float rr = 0.95f + 0.2f * (ring % 2), y = 0.25f + 0.75f * ring;
@@ -166,13 +176,16 @@ public final class OfaLayer extends AbstractVfxLayer {
                 if (Float.isNaN(yaw)) return;
                 float t = (ctx.level.getGameTime() + ctx.partialTick) * 0.08f;
                 Vector3f back = new Vector3f(Mth.sin(yaw * Mth.DEG_TO_RAD), 0, -Mth.cos(yaw * Mth.DEG_TO_RAD)), right = new Vector3f(-Mth.cos(yaw * Mth.DEG_TO_RAD), 0, -Mth.sin(yaw * Mth.DEG_TO_RAD));
-                for (int arm = 0; arm < 8; arm++) {
+                com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), com.newuniverse.nusmp.client.ofa.OfaGlowLayer.OVERLAY);
+                for (int arm = 0; arm < 12; arm++) {                           // long jagged whips out of the back, in every direction but the face
+                    if (arm % 4 == 0 && arm > 0) { mesh.draw(buf); mesh.begin(1f); }
                     Vector3f a = new Vector3f(at).add(0, 1.25f, 0).add(new Vector3f(back).mul(0.25f));
-                    float side = arm % 2 == 0 ? 1 : -1, up = (arm / 2) * 0.55f - 0.55f;
-                    for (int seg = 1; seg <= 4; seg++) {
-                        Vector3f b = new Vector3f(a).add(new Vector3f(right).mul(side * 0.42f)).add(new Vector3f(back).mul(0.14f)).add(0, up * 0.5f + 0.22f * Mth.sin(t * 3 + arm + seg * 2), 0);
-                        thinBar(a, b, 0.05f - seg * 0.008f, 0xFF12161C);
-                        thinBar(new Vector3f(a).add(0, 0.05f, 0), new Vector3f(b).add(0, 0.05f, 0), 0.008f, 0xFF2FB7A8);
+                    float side = arm % 2 == 0 ? 1 : -1, up = (arm / 2) * 0.42f - 0.7f, wide = 0.55f + 0.25f * ((arm * 5) % 3);
+                    for (int seg = 1; seg <= 6; seg++) {
+                        float jag = (seg % 2 == 0 ? 0.28f : -0.2f) + 0.18f * Mth.sin(t * 3 + arm + seg);
+                        Vector3f b = new Vector3f(a).add(new Vector3f(right).mul(side * wide)).add(new Vector3f(back).mul(0.16f + 0.1f * Mth.sin(arm + seg))).add(0, up * 0.45f + jag * 0.6f - (seg > 4 ? 0.25f : 0), 0);
+                        thinBar(a, b, 0.085f - seg * 0.011f, 0xFF12161C);
+                        thinBar(new Vector3f(a).add(0, 0.07f - seg * 0.008f, 0), new Vector3f(b).add(0, 0.07f - seg * 0.008f, 0), 0.016f, TEAL);
                         a = b;
                     }
                 }
@@ -194,7 +207,12 @@ public final class OfaLayer extends AbstractVfxLayer {
                 float out = Mth.clamp(age / 3f, 0f, 1f);                       // it shoots out in three ticks
                 var mc = net.minecraft.client.Minecraft.getInstance();                    // your own whips start at your feet of view: half as thick, or they fill the screen
                 float thick = mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId() ? 0.45f : 1f;
-                for (int w = 0; w < n; w++) rope(start, new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, n == 1 ? 10 : 8, thick);
+                float yawNow = inst.followYaw(ctx);
+                if (thick == 1f && !Float.isNaN(yawNow)) {                  // seen from outside: the whips leave the upper back, over both shoulders
+                    Vector3f behind = new Vector3f(Mth.sin(yawNow * Mth.DEG_TO_RAD), 0, -Mth.cos(yawNow * Mth.DEG_TO_RAD)).mul(0.3f), over = new Vector3f(-behind.z, 0, behind.x);
+                    for (int w = 0; w < n + 1; w++)
+                        rope(new Vector3f(at).add(0, 1.4f, 0).add(behind).add(new Vector3f(over).mul(w % 2 == 0 ? 1f : -1f)), new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, 10, 0.8f);
+                } else for (int w = 0; w < n; w++) rope(start, new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, n == 1 ? 10 : 8, thick);
                 if (foe != null && out >= 1f) for (int c = 0; c < 2; c++) coil(new Vector3f(end).add(0, c * 0.34f - 0.3f, 0), foe.getBbWidth() * 0.75f);
             }
             case OfaRules.FX_BREAK -> {                                       // stone chunks burst out of the wall the foe is thrown at

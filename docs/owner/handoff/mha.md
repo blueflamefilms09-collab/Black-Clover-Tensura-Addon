@@ -127,3 +127,5 @@ Merged main up to release 7.43.0. The One For All screenshot steps moved from 60
 Danger Sense (owner's choice): 3 dodge charges, one back every 8 s, at every mastery (was one dodge every 12 s, 8 mastered). The 4-foe overload is unchanged.
 
 To test Danger Sense in game: /skilltest grant @s one_for_all, raise mastery to 40% or more, switch it on, and let a mob hit you four times: three are dodged, the fourth lands.
+
+Looks rebuilt toward the pictures: Smash air now shatters into tumbling pieces; Fa Jin outlines the legs red (white when full) with sparks and arcs; Deku Overlay has 12 long jagged whips and a teal body outline; Blackwhip leaves the upper back. NOT built: Overlay's striped suit and jaw mask, the Blackwhip swing and catching several foes (those are moves, not looks).
