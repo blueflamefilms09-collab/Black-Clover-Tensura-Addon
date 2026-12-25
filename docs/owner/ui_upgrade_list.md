@@ -11,4 +11,5 @@ Order: 1 Gacha (picture sent) - 2 Avatar creation older screens - 4 Avatar inven
 
 11 (Djinn) and 20 (Saiyan) are also in the two prompts in `docs/owner/prompts/`: whoever builds those does the panel, so it is not made twice.
 Leave alone: the other numbers of the list (3, 5-8, 17, 22, 25, 28, 29, 31, 32, 34, 40).
-Gacha mock-ups: `python3 tools/gacha_ui/mockup.py <outdir>` (made from the card backs that are already in the mod).
+Gacha film and pictures: `python3 tools/gacha_ui/film.py film out.mp4` / `still <outdir>`; the film is `docs/previews/gacha_menu/gacha_menu.mp4`. Owner notes (2026-12-25): gems centred,
+cooler boxes and lettering, and a wish animation inspired by Genshin Impact when a player wins a character.
