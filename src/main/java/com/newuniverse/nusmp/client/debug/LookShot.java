@@ -1,0 +1,127 @@
+package com.newuniverse.nusmp.client.debug;
+
+import com.newuniverse.nusmp.gacha.GachaCards;
+import com.newuniverse.nusmp.gacha.GachaEntities;
+import com.newuniverse.nusmp.gacha.GachaFollowerEntity;
+import com.newuniverse.nusmp.skill.kit.FollowerFx;
+import com.newuniverse.nusmp.skill.kit.KitCatalog;
+import com.newuniverse.nusmp.vfx.VfxSpawn;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+/**
+ * The scene {@code looks} of the client screenshot run (commit tokens [clientshot] [shot-looks]): every follower with a kit from the front and the back, then every approved move effect at two moments, cast by its own follower at
+ * an armour stand. The pictures are in the artifact of the run ({@code look_*}, {@code fx_*}). Only ever started by {@link ClientShot}.
+ */
+final class LookShot {
+    private LookShot() {}
+
+    private static final List<Entity> OUT = new ArrayList<>();      // server thread only
+    private static List<String> cards;
+    private static int step = -1, part;
+
+    /** One step; returns the ticks to wait before the next, or -1 when the scene is over. */
+    static int next(Minecraft mc) {
+        if (cards == null) {
+            cards = KitCatalog.ALL.stream().map(k -> k.card()).filter(c -> GachaCards.index(c) >= 0).toList();
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            mc.options.hideGui = true;
+            server(mc, sp -> {
+                var src = sp.createCommandSourceStack().withPermission(2).withSuppressedOutput();
+                for (String c : new String[]{"time set 3000", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamemode creative @s", "clear @s", "kill @e[type=!player]"}) sp.server.getCommands().performPrefixedCommand(src, c);
+                sp.teleportTo(sp.serverLevel(), 0.5, sp.getY(), 0.5, 0f, 6f);
+            });
+            return 60;
+        }
+        mc.getToasts().clear();
+        int moves = FollowerFx.moves().size();
+        if (part == 0) {
+            if (++step >= cards.size() + moves) return -1;
+            if (step < cards.size()) {
+                String card = cards.get(step);
+                server(mc, sp -> { sp.teleportTo(sp.serverLevel(), 0.5, sp.getY(), 0.5, 0f, 10f); clear(); place(sp, card, 1.5, 3.4, 150f); place(sp, card, -1.5, 3.4, -30f); });
+                part = 1;
+                return 16;
+            }
+            FollowerFx.Move m = FollowerFx.moves().get(step - cards.size());
+            server(mc, sp -> {
+                clear();
+                GachaFollowerEntity f = place(sp, owner(m), 4, 8.5, 90f);
+                LivingEntity foe = EntityType.ARMOR_STAND.create(sp.serverLevel());
+                if (f == null || foe == null) return;
+                foe.moveTo(-2.5, sp.getY(), 9, -90f, 0f);
+                sp.serverLevel().addFreshEntity(foe);
+                OUT.add(foe);
+            });
+            part = 2;
+            return 14;
+        }
+        if (part == 1) {
+            ClientShot.shot(mc, "look_" + cards.get(step));
+            part = 0;
+            return 1;
+        }
+        FollowerFx.Move m = FollowerFx.moves().get(step - cards.size());
+        if (part == 2) {
+            server(mc, sp -> {
+                if (OUT.size() < 2 || !(OUT.get(0) instanceof GachaFollowerEntity f) || !(OUT.get(1) instanceof LivingEntity foe)) return;
+                Vec3 look = foe.position().subtract(f.position()).normalize();
+                VfxSpawn.send(sp.serverLevel(), FollowerFx.payload(m, f, look, foe.position(), 7, List.of(foe), (float) Math.max(2, m.active().radius())));
+            });
+            part = 3;
+            return Math.round(m.ticks() * 0.4f);
+        }
+        ClientShot.shot(mc, "fx_" + m.active().id() + (part == 3 ? "_1" : "_2"));
+        part = part == 3 ? 4 : 0;
+        return part == 4 ? Math.round(m.ticks() * 0.3f) : 1;
+    }
+
+    private static String owner(FollowerFx.Move m) {
+        for (var k : KitCatalog.ALL) for (var r : k.rows()) if (r.actives().contains(m.active())) return k.card();
+        return cards.get(0);
+    }
+
+    private static void clear() {
+        OUT.forEach(Entity::discard);
+        OUT.clear();
+    }
+
+    private static GachaFollowerEntity place(ServerPlayer sp, String card, double x, double z, float yaw) {
+        ServerLevel level = sp.serverLevel();
+        GachaFollowerEntity f = GachaEntities.FOLLOWER.get().create(level);
+        if (f == null) return null;
+        f.setup(sp.getUUID(), GachaCards.index(card), 0, 100000);
+        f.setNoAi(true);
+        f.moveTo(x, sp.getY(), z, yaw, 0f);
+        f.setYBodyRot(yaw);
+        f.setYHeadRot(yaw);
+        f.setCustomName(null);
+        level.addFreshEntity(f);
+        OUT.add(f);
+        return f;
+    }
+
+    private static void server(Minecraft mc, Consumer<ServerPlayer> run) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) return;
+        var id = mc.player.getUUID();
+        server.execute(() -> {
+            ServerPlayer sp = server.getPlayerList().getPlayer(id);
+            try {
+                if (sp != null) run.accept(sp);
+            } catch (RuntimeException | LinkageError ex) {
+                com.mojang.logging.LogUtils.getLogger().error("[clientshot] the look scene threw", ex);
+            }
+        });
+    }
+}
