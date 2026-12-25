@@ -1,5 +1,43 @@
 # Changelog
 
+## 7.41.0: The Wizard Tower (great tower, three roads, classes) and its people
+
+### The people of the tower (approved by the owner)
+
+- **NEW:** eight mages (water, fire, shadow, stars, plants, wind, sand, lightning) and the Tower Wizard, painted with the avatar character builder. Each of the nine carries a real grimoire of this mod: closed at the hip while they walk, open in the air with turning pages while a mage reads. All eight mages read now (it was three).
+- **ADMIN:** `/multiverse tower mages` lines up all eight in front of you for one minute, `/multiverse tower mages reading` lets them read. `/multiverse wizard spawn` makes the wizard.
+- **REPLACED:** the borrowed looks of the mages and the old look of the wizard, in the small towers and the library too. The client setting `bossLooks.guideNpcLooks = false` brings them back.
+- **KEPT:** names, lines, ways and limits; the older look files, which dungeon people still use; players' own grimoires.
+- **COST:** nine looks of 16 to 33 extra boxes; a reading mage's book at most 760 faces, a closed one at most 420, 94 from 24 blocks, none from 64. Nothing is sent and nothing runs per tick on the server.
+- **NOT DONE / caveats:** painted by a script, not made in Blockbench or Blender.
+
+### The great Grimoire Tower (Wizard Tower, slice 3)
+
+- **NEW:** one giant Grimoire Tower in the Overworld of every new world, 139 blocks high, 420 to 1,250 blocks from the middle. Walk in and the Tower Wizard calls you to your ceremony; walk up the short stairway and it begins. Real windows with glowstone behind them, floating candles, flying books that turn their pages, and up to five mages (Mage A, Mage B, ...) who walk in, read and leave. A hidden chest at the very top holds one single item, one per world. Nobody can break, build or burn anything in it, no monsters appear, players cannot hurt each other in it, and falling inside does no damage. `/multiverse path tower` tells the way. Advancements: A Letter with a Clover Seal, Wipe Your Boots, and a hidden one.
+- **ADMIN:** `/multiverse tower where`, `jump`, `place` (with `confirm`; for old worlds), `forget`, `edit on|off`, `secret` (fills the chest again), `call <player>`. Server settings `tower.mode`, `tower.unbreakable`, `tower.mages`, `tower.secretItem`; client file `nusmp/nusmp-tower-client.toml`.
+- **REPLACED:** the Grimoire Summons now tells the way to the great tower instead of carrying you to the library. `tower.mode = LIBRARY` brings the old way back exactly.
+- **KEPT:** the library (sneak and right-click any Tower Wizard, or the letter in a world without a tower), the small towers (they and the library ruins only stay out of the great tower's place), the three roads, the questions, all saves and ids. Old worlds keep working as before.
+- **COST:** 58 chunks once per world; one check of a one-entry list per block change; at most 5 mages (setting up to 8) while a player is near, never saved; one 9-byte packet when you come near and one when you leave; under 2,100 faces a frame for books and candles, only in the tower. See `docs/wizard_tower.md`.
+- **NOT DONE / caveats:** the tower was seen in pictures made from its real block plan, not in a game; books, candles and mages were not seen moving; frames were not measured; not tried with Lootr. The Mystic, the exam and the new characters are later slices.
+
+### The three roads to a grimoire (Wizard Tower, slice 2)
+
+- **NEW:** the Tower Wizard shows three floating books before anything else. **The Full Trial** is his questions, as before. **The Chosen Path:** pick your magic yourself in an open grimoire with seven bookmarks (Fire, Water, Wind, Earth, Light, Dark, Misc), a search by name and the real grimoires as pictures; class, kingdom, blood and leaves are rolled, and it asks once more before it binds. **Fate:** everything is rolled and it pays a gift: 70 in 100 +10 % mastery for 1 hour of play, 25 in 100 +25 % for 3 hours and one more open page, 5 in 100 +5 % EP for good (once per player). On both short roads 22 in 100 grimoires have four leaves, the rest three, never five. Four advancements (`start/tower_choice`, `path_chosen`, `path_fate`, `fate_big`). Data file `tower/magic_tabs.json` says which magic stands under which bookmark. Details: `docs/tower_choice.md`.
+- **ADMIN:** `/multiverse wizard choice <player>` (shows the screen without waits), `... choice <player> full|fate`, `... choice <player> chosen <magic> [3|4]`, `/multiverse wizard fate <player> [small|medium|big|clear]`.
+- **REPLACED:** nothing is removed; the wizard's talk now opens the three roads first. `tower.choice.enabled = false` brings today's talk back exactly, `tower.fate.gift = false` turns the gifts off.
+- **FIXED:** asking the wizard again while a grimoire was still flying to you could give a second one.
+- **KEPT:** the question screen, its odds, the ceremony, the rebirth rites, all saves and ids.
+- **COST:** one packet of about 2 KB when the wizard is asked and one small one back; nothing per tick; the screen draws under 3,000 quads a frame, 1,430 of them books, for the one player who has it open.
+- **NOT DONE / caveats:** seen in preview pictures made from the real page code, not in a game. The tower, the Mystic and the exam are later slices.
+
+### Social classes that matter (Wizard Tower, slice 1)
+
+- **NEW:** your class counts from the day a grimoire accepts you. New effects: EP gain (Commoner +10 %, Royalty +3 %), magicule and aura regeneration (Noble and Royalty +10 %), hunger (Peasant 15 % slower), Hub prices (Noble +5 %, Royalty -5 %), and Commoner mastery +10 %. Class mastery now also reaches the grimoire and this mod's own masteries (Beast Will, Saiyan forms, weapon forms, lord weapons, devil, Shinso System). Numbers in `data/anime_multiverse/tower/class_rules.json`; settings `class.rework` and `class.strengthPercent` in `nusmp-multiverse-server.toml`; `/multiverse profile class <player>` shows a player's class effects; pointing at a panel of the status screen shows all its lines (the class lines had no room there); docs `docs/social_class.md`; self-test prefix `class.rules`.
+- **REPLACED:** the class numbers of 1.11.0. Peasant: +4 max health is now +10 % max health. Commoner: now pays with 3 % weaker spells. Players without a grimoire no longer get the Commoner bonus. `class.rework = false` brings the old numbers back exactly.
+- **KEPT:** every other class number, the wizard's questions, all saves and ids.
+- **COST:** per player every 40 ticks one lookup (plus four small values for a Peasant); attributes change only when the class, the settings or the data file change; no new packets or entities.
+- **NOT DONE / caveats:** not played in a game. A Peasant below 40 max health has less health than before (20 health: +2 instead of +4). No new advancement. The tower, the exam and the new menus are later slices.
+
 ## 7.40.0: avatars finished, six Black Cat evolutions, new Moonblades
 
 **Creator of Avatars**

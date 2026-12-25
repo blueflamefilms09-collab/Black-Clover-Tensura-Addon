@@ -60,7 +60,7 @@ Events for quests: `tower.letter`, `tower.found`, `tower.secret`. Advancements: 
 - `TowerStructure` is an ordinary structure on one ring (`worldgen/structure_set/great_tower.json`), so `/locate structure anime_multiverse:great_tower` works too. The Gateway stands on an inner ring; in the simulation of random worlds the two touched in 1 of about 12,000.
 - It is built after villages and other structures of the land, so a village on the same spot makes room for it. Small towers and library ruins are not placed where it stands.
 - `TowerPlanTest` walks the plan: from the road to the wizard, to every place where a mage reads, and up all stairs to the hidden chest.
-- **The mages' looks are placeholders** (eight older looks of this mod; the owner rejected them on 2026-12-24). They get new bodies from the avatar character builder and the mod's real grimoires: `docs/owner/wizard_tower_pack/13_TOWER_NPCS.md`. Until then `tower.mages = 0` hides them.
+- **The people** (7.41.0, approved by the owner): Mage A to H and the Tower Wizard, painted by `docs/previews/avatar_looks/bodies/make_tower_npcs.py` (`game` writes the files). Table `wizard/tower/TowerFolk`: look ids and the magic of each grimoire. `client/wizard/TowerBooks` gives each one a real `GrimoireItem`, drawn by the players' own `GrimoireFloatClient`. `/multiverse tower mages [reading]` shows all eight. Client option `bossLooks.guideNpcLooks = false`: the earlier looks, without these books.
 
 ## Cost, worst case
 
@@ -70,7 +70,8 @@ Events for quests: `tower.letter`, `tower.found`, `tower.secret`. Advancements: 
 - **Entities:** 5 mages at most (setting up to 8) per tower, only while a player is within 160 blocks; never saved, gone after 5 minutes or when nobody is near. They look for a way at most once per second each.
 - **Network:** one packet of 9 bytes when you come near and one when you leave. Books and candles are never sent.
 - **Client:** only in the tower or in front of its gate. At most 80 candles with 11 faces and 28 books with 42 faces: under 2,100 faces a frame, less for everything behind you. Frames were not measured in a game.
-- **Probes:** `s.wizard.tower`, `c.wizard.tower`. **Tests:** `TowerPlanTest`, `PathGuideTest`, self-tests `tower.find` and `tower.guard`.
+- **Grimoires of the people:** closed at most 420 faces, open 760, 94 from 24 blocks, none from 64; at most 8 mages and the wizard. No packets.
+- **Probes:** `s.wizard.tower`, `c.wizard.tower`. **Tests:** `TowerPlanTest`, `PathGuideTest`, self-tests `tower.find`, `tower.guard` and `tower.mages`, `GuideLooksTest`.
 
 ## Not in this slice
 

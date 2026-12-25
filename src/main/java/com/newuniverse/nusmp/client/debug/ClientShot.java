@@ -182,7 +182,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -410,6 +410,22 @@ public final class ClientShot {
             }
             case 440 -> { shot(mc, "blackcat_30_menu_intrinsic"); skillPage(mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType.EXTRA, "shadow_prowl"); stage = 441; wait = 60; }
             case 441 -> { shot(mc, "blackcat_31_menu_extra"); mc.setScreen(null); stage = 99; wait = 10; }
+            case 500 -> {      // the people of the great tower and their grimoires (commit token [shot-tower])
+                mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); towerCmd(mc, p, "gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "clear @s", "kill @e[type=!minecraft:player]", "fill ~-12 200 ~-12 ~12 200 ~12 minecraft:smooth_stone", "tp @s ~ 201 ~ 0 0"); stage = 501; wait = 60; }
+            case 501 -> { towerCmd(mc, p, "multiverse tower mages"); stage = 502; wait = 40; }
+            case 502 -> { shot(mc, "tower_01_all"); towerCmd(mc, p, "tp @s ~3.2 ~ ~2.2 0 0"); stage = 503; wait = 20; }
+            case 503 -> { shot(mc, "tower_02_a_to_d_front"); towerCmd(mc, p, "tp @s ~-6.4 ~ ~ 0 0"); stage = 504; wait = 20; }
+            case 504 -> { shot(mc, "tower_03_e_to_h_front"); towerCmd(mc, p, "tp @s ~ ~ ~5.6 180 0"); stage = 505; wait = 20; }
+            case 505 -> { shot(mc, "tower_04_e_to_h_back"); towerCmd(mc, p, "tp @s ~6.4 ~ ~ 180 0"); stage = 506; wait = 20; }
+            case 506 -> { shot(mc, "tower_05_a_to_d_back"); towerCmd(mc, p, "tp @s ~4.6 ~ ~-2.8 90 0"); stage = 507; wait = 20; }
+            case 507 -> { shot(mc, "tower_06_side"); towerCmd(mc, p, "tp @s ~-7.8 ~ ~-5 0 0", "multiverse tower mages reading"); stage = 508; wait = 60; }
+            case 508 -> { shot(mc, "tower_07_reading_all"); towerCmd(mc, p, "tp @s ~3.2 ~ ~2.2 0 0"); stage = 509; wait = 20; }
+            case 509 -> { shot(mc, "tower_08_reading_a_to_d"); towerCmd(mc, p, "tp @s ~-6.4 ~ ~ 0 0"); stage = 510; wait = 20; }
+            case 510 -> { shot(mc, "tower_09_reading_e_to_h"); towerCmd(mc, p, "tp @s ~3.2 ~ ~5.6 180 0"); stage = 511; wait = 20; }
+            case 511 -> { shot(mc, "tower_10_reading_back"); towerCmd(mc, p, "kill @e[type=!minecraft:player]", "multiverse wizard spawn", "tp @s ~ ~ ~-3 0 0"); stage = 512; wait = 30; }
+            case 512 -> { shot(mc, "tower_11_wizard_front"); towerCmd(mc, p, "tp @s ~3 ~ ~3 90 0"); stage = 513; wait = 20; }
+            case 513 -> { shot(mc, "tower_12_wizard_side"); towerCmd(mc, p, "tp @s ~-3 ~ ~3 180 0"); stage = 514; wait = 20; }
+            case 514 -> { shot(mc, "tower_13_wizard_back"); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -939,6 +955,10 @@ public final class ClientShot {
 
     private static void hubTab(Minecraft mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab t) {
         if (mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen h) h.showTab(t);
+    }
+
+    private static void towerCmd(Minecraft mc, net.minecraft.world.entity.player.Player p, String... commands) {
+        onServer(mc, p, sp -> { for (String c : commands) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), c); });
     }
 
     private static void onServer(Minecraft mc, net.minecraft.world.entity.player.Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {

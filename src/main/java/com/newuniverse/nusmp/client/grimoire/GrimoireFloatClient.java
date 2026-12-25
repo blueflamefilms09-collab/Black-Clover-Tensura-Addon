@@ -25,7 +25,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -162,8 +162,24 @@ public final class GrimoireFloatClient {
         long[] f = FLIPS.get(entityId);
         if (f != null && now - f[0] < 2) return;
         FLIPS.put(entityId, new long[]{now, reverse ? 1 : 0});
-        if (mc.level.getEntity(entityId) instanceof Player p)
+        if (mc.level.getEntity(entityId) instanceof LivingEntity p)
             mc.level.playLocalSound(p.getX(), p.getY() + 1, p.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.5f, 1.6f, false);
+    }
+
+    /** Ticks between two page turns of a reading NPC. */
+    private static final int READ_PAGE = 70;
+
+    /** 7.41.0: an NPC wears this book at the hip and, while it reads, holds it open and turns the pages (EMPTY = no book). Called while the NPC is drawn; {@link #tick} forgets an NPC that is gone. */
+    public static void carry(LivingEntity npc, ItemStack book, boolean reading) {
+        int id = npc.getId();
+        if (book.isEmpty()) {
+            if (HIP.remove(id) != null) FLOATING.remove(id);
+            return;
+        }
+        HIP.put(id, book);
+        Entry e = FLOATING.get(id);
+        if (reading != (e != null && e.vanishAt < 0)) receive(id, reading ? book : ItemStack.EMPTY);
+        else if (reading && (npc.tickCount + id * 13) % READ_PAGE == 0) flip(id, false);
     }
 
     private static void tick() {
@@ -207,7 +223,7 @@ public final class GrimoireFloatClient {
         Set<Integer> ids = new HashSet<>(HIP.keySet());
         ids.addAll(FLOATING.keySet());
         for (int id : ids) {
-            if (!(mc.level.getEntity(id) instanceof Player owner) || owner.isInvisible() || owner.isSleeping()) continue;
+            if (!(mc.level.getEntity(id) instanceof LivingEntity owner) || owner.isInvisible() || owner.isSleeping()) continue;
             Entry e = FLOATING.get(id);
             ItemStack hipStack = HIP.getOrDefault(id, ItemStack.EMPTY);
             boolean sneak = owner.isCrouching();
@@ -361,7 +377,7 @@ public final class GrimoireFloatClient {
         pose.translate(-0.5f, -0.5f, -0.5f);
     }
 
-    private static int lightAt(Player owner, float partial) {
+    private static int lightAt(LivingEntity owner, float partial) {
         Minecraft mc = Minecraft.getInstance();
         return mc.getEntityRenderDispatcher().getPackedLightCoords(owner, partial);
     }
@@ -450,7 +466,7 @@ public final class GrimoireFloatClient {
      * The belt: a leather band round the owner's waist with a brass buckle in front, and the hanging strap from the right hip to
      * the book. Drawn on top of the player like a cosmetic layer, so it never takes an armour slot. World space, camera-relative.
      */
-    private static void belt(MultiBufferSource buffers, Player owner, float partial, Vec3 cam, float sneak, Vector3f strapTop, int light) {
+    private static void belt(MultiBufferSource buffers, LivingEntity owner, float partial, Vec3 cam, float sneak, Vector3f strapTop, int light) {
         PoseStack.Pose last = new PoseStack().last();
         double yaw = Math.toRadians(Mth.rotLerp(partial, owner.yBodyRotO, owner.yBodyRot));
         Vector3f fwd = new Vector3f((float) -Math.sin(yaw), 0, (float) Math.cos(yaw)), right = new Vector3f((float) -Math.cos(yaw), 0, (float) -Math.sin(yaw));

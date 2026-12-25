@@ -1,5 +1,5 @@
 """The Tower Wizard and the eight mages of the great Grimoire Tower, for the owner's yes (docs/owner/wizard_tower_pack/13_TOWER_NPCS.md).
-Same builder as make_bodies.py; new here are only the outfits and head pieces. Painted by this script, not in Blockbench. Nothing here is in the mod yet."""
+Same builder as make_bodies.py; new here are only the outfits and head pieces. Painted by this script, not in Blockbench. `python make_tower_npcs.py game` writes them into the mod."""
 import os
 D = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(D, "make_bodies.py")).read().split("LOOKS = [")[0])
@@ -177,3 +177,21 @@ if __name__ == "__main__":
         o = Image.new("RGB", (part[0].width, sum(r.height + 8 for r in part)), (20, 22, 28)); y = 0
         for r in part: o.paste(r, (0, y)); y += r.height + 8
         o.save(os.path.join(OUT, name + ".png")); print(name, o.size)
+
+    if "game" in sys.argv:                     # the approved looks into the mod: the wizard as gd_tower_wizard (GuideLooks), the mages under their own ids (TowerFolk)
+        A = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse"); table = os.path.join(A, "playermodel", "looks_guide.json"); d = json.load(open(table, encoding="utf8"))
+        for id, title, s, a in P:
+            new = "gd_tower_wizard" if id == "tower_wizard" else id; m = "pmx_" + new
+            s.save(os.path.join(A, "textures", "entity", "playermodel", new + ".png"))
+            geo = json.load(open(os.path.join(OUT, "pmx_" + id + ".geo.json"))); geo["minecraft:geometry"][0]["description"]["identifier"] = "geometry." + m
+            json.dump(geo, open(os.path.join(A, "geo", "entity", m + ".geo.json"), "w"), separators=(",", ":"))
+            tex = Image.open(os.path.join(OUT, "pmx_" + id + ".png")).convert("RGBA"); tex.save(os.path.join(A, "textures", "entity", m + ".png"))
+            if id == "tower_wizard":           # only his orb shines
+                glow = Image.new("RGBA", tex.size)
+                for y in range(tex.height):
+                    for x in range(tex.width):
+                        r, g, b, al = tex.getpixel((x, y))
+                        if al and g > r * 1.4 and g > b * 1.2: glow.putpixel((x, y), (r, g, b, 255))
+                glow.save(os.path.join(A, "textures", "entity", m + "_glow.png"))
+            d["looks"][new] = {"skin": new, "slim": s.slim, "scale": SCALE.get(id, 1.0), "extras": [{"model": m, "texture": m, "glow": id == "tower_wizard"}]}
+        json.dump(d, open(table, "w", encoding="utf8"), indent=1, ensure_ascii=False); open(table, "a").write("\n")

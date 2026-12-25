@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** 7.26.0: {@code /multiverse tower ...} (operators): find it, go there, put one into an old world, edit it, refill the secret, hear the wizard call again. */
+/** 7.26.0: {@code /multiverse tower ...} (operators): find it, go there, put one into an old world, edit it, refill the secret, line up the mages, hear the wizard call again. */
 public final class GreatTowerCommands {
     private GreatTowerCommands() {}
 
@@ -58,6 +58,9 @@ public final class GreatTowerCommands {
                     if (a == null) return fail(ctx.getSource(), "No great tower within 160 blocks.");
                     return TowerBuilder.fillSecret(ctx.getSource().getLevel(), a) ? say(ctx.getSource(), "The hidden chest holds its one item again.") : fail(ctx.getSource(), "The hidden chest is gone, or tower.secretItem names no item.");
                 }))
+                .then(Commands.literal("mages")
+                        .executes(ctx -> say(ctx.getSource(), TowerMage.line(ctx.getSource().getPlayerOrException(), false) + " mages stand in front of you for one minute."))
+                        .then(Commands.literal("reading").executes(ctx -> say(ctx.getSource(), TowerMage.line(ctx.getSource().getPlayerOrException(), true) + " mages read in front of you for one minute."))))
                 .then(Commands.literal("call").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                     ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
                     TowerLife.forget(p);

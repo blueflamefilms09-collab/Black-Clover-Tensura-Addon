@@ -20,6 +20,7 @@ import com.newuniverse.nusmp.entity.zogratis.ZogratisCloneEntity;
 import com.newuniverse.nusmp.relics.order.GodOfOrder;
 import com.newuniverse.nusmp.relics.order.OrderPlan;
 import com.newuniverse.nusmp.wizard.TowerWizardEntity;
+import com.newuniverse.nusmp.wizard.tower.TowerFolk;
 import com.newuniverse.nusmp.wizard.tower.TowerMage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -370,10 +371,14 @@ public final class PlayerBodies {
     public static final class Wizard implements PlayerBody<TowerWizardEntity> {
         private static final double TALK_RANGE = 3.2;
 
-        @Override public PlayerLook look(TowerWizardEntity e) { return PlayerAssets.look("tower_wizard"); }
+        @Override public PlayerLook look(TowerWizardEntity e) { return PlayerAssets.look(PlayerAssets.bcId("tower_wizard")); }
 
         @Override
-        public void dynamic(TowerWizardEntity e, float partial, Dynamic d) { d.size = fit(e, look(e), 1f); }
+        public void dynamic(TowerWizardEntity e, float partial, Dynamic d) {
+            PlayerLook look = look(e);
+            d.size = fit(e, look, 1f);
+            com.newuniverse.nusmp.client.wizard.TowerBooks.carry(e, TowerFolk.WIZARD, !"tower_wizard".equals(look.id()), false);
+        }
 
         @Override
         public void pose(TowerWizardEntity e, float partial, PoseState p) {
@@ -385,11 +390,22 @@ public final class PlayerBodies {
 
     /** 7.26.0: a mage who came to the great tower to read. */
     public static final class TowerVisitor implements PlayerBody<TowerMage> {
-        @Override public PlayerLook look(TowerMage e) { return PlayerAssets.look(TowerMage.LOOKS.get(e.look())); }
+        /** 7.41.0: the approved people; the earlier looks stay behind the client option {@code bossLooks.guideNpcLooks}. */
+        private static boolean real(TowerMage e) { return PlayerModelOptions.guideNpcLooks() && PlayerAssets.hasLook(TowerFolk.LOOKS.get(e.look())); }
 
-        @Override public void dynamic(TowerMage e, float partial, Dynamic d) { d.size = fit(e, look(e), 1f); }
+        private static boolean reads(TowerMage e) { return e.reading() && (real(e) || TowerMage.WITH_BOOK.contains(e.look())); }
 
-        @Override public void pose(TowerMage e, float partial, PoseState p) { if (e.reading() && speedOf(e) < ZogratisPose.WALK_ON) PosePatterns.read(p, 1f, e.tickCount + partial); }
+        @Override public PlayerLook look(TowerMage e) { return PlayerAssets.look((real(e) ? TowerFolk.LOOKS : TowerMage.LOOKS).get(e.look())); }
+
+        @Override
+        public void dynamic(TowerMage e, float partial, Dynamic d) {
+            PlayerLook look = look(e);
+            boolean real = real(e);
+            d.size = fit(e, look, real ? look.scale() : 1f);                                  // the dwarf and the goblin stay smaller than the others
+            com.newuniverse.nusmp.client.wizard.TowerBooks.carry(e, e.look(), real, reads(e));
+        }
+
+        @Override public void pose(TowerMage e, float partial, PoseState p) { if (reads(e) && speedOf(e) < ZogratisPose.WALK_ON) PosePatterns.read(p, 1f, e.tickCount + partial); }
     }
 
     /**

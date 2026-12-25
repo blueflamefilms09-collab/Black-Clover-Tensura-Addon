@@ -1,5 +1,7 @@
 # 13 The tower's NPCs: remake them with the avatar character builder
 
+**Status (2026-12-25): done in 7.41.0.** The owner said yes to all nine ("Add all nine"). Below is the order as it was written.
+
 **Status: not started. The owner rejected the mages that are in 7.26.0** ("terrible looking and look hideous"). They are placeholders. Do not polish them, replace them.
 
 ## What the owner asked for (2026-12-24)

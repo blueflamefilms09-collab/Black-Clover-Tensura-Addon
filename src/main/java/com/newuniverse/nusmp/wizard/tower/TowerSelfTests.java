@@ -1,5 +1,8 @@
 package com.newuniverse.nusmp.wizard.tower;
 
+import com.newuniverse.nusmp.blackclover.GrimoireCover;
+import com.newuniverse.nusmp.blackclover.GrimoireItem;
+import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.dungeon.DungeonGuard;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
@@ -22,6 +25,7 @@ final class TowerSelfTests {
     static void register() {
         SelfTests.register("tower.find", TowerSelfTests::find);
         SelfTests.register("tower.guard", TowerSelfTests::guard);
+        SelfTests.register("tower.mages", TowerSelfTests::mages);
     }
 
     private static Result find(MinecraftServer server) {
@@ -36,6 +40,19 @@ final class TowerSelfTests {
         String want = TowerPlan.get().name(0, TowerPlan.HALL - 1, 0), is = BuiltInRegistries.BLOCK.getKey(server.overworld().getBlockState(floor).getBlock()).toString();
         if (!want.startsWith(is)) return Result.fail("the middle of the hall is " + is + ", the plan says " + want);
         return TowerSite.holds(server.overworld(), floor) ? Result.ok("the tower stands " + (int) far + " blocks from the middle") : Result.fail("the tower that was built is not known");
+    }
+
+    /** All eight stand in a row, and the nine books are real ones of nine different magics. */
+    private static Result mages(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        BlockPos s = level.getSharedSpawnPos();
+        var p = SelfTests.standIn(level, "tower2", s.getX() + 0.5, 200, s.getZ() + 0.5);
+        java.util.Set<String> magics = new java.util.HashSet<>();
+        for (String name : TowerFolk.MAGICS)
+            magics.add(GrimoireItem.data(GrimoireItem.createUnbound(GrimoireCover.THREE_LEAF, MagicType.valueOf(name), null)).getString("Magic"));
+        int n = TowerMage.line(p, true);
+        for (TowerMage m : level.getEntitiesOfClass(TowerMage.class, p.getBoundingBox().inflate(48), TowerMage::isNoAi)) m.discard();
+        return n == TowerFolk.LOOKS.size() && magics.size() == TowerFolk.MAGICS.size() ? Result.ok(n + " mages, " + magics.size() + " different grimoires") : Result.fail(n + " mages stood there, " + magics.size() + " different grimoires");
     }
 
     /** A tower that is only written in the list, high over the spawn: nothing of it is built, and every block it touches is put back. */
