@@ -55,6 +55,7 @@ public final class SkillIconSwap {
     /** The gacha followers' skills (skill_icons_followers.json): where the icon is drawn, its strip (null = a still icon) and the picture before the redraw; built once per reload. */
     private record FollowerIcon(String key, ResourceLocation at, ResourceLocation strip, ResourceLocation old) {}
     private static List<FollowerIcon> followers = List.of();
+    private static Map<String, ResourceLocation> followerAt = Map.of();
     private static int sinceCheck;
 
     private SkillIconSwap() {}
@@ -74,6 +75,7 @@ public final class SkillIconSwap {
         List<FollowerIcon> fi = new ArrayList<>();
         for (String id : fol.styled()) fi.add(new FollowerIcon("follower/" + id, loc(SkillIconIndex.stillPath(id)), fol.animated().contains(id) ? loc(SkillIconIndex.stripPath(id)) : null, loc(SkillIconIndex.followerOldPath(id))));
         followers = List.copyOf(fi);
+        followerAt = fi.stream().collect(Collectors.toUnmodifiableMap(f -> f.key.substring("follower/".length()), FollowerIcon::at));
         Map<String, ResourceLocation> st = new HashMap<>(), sp = new HashMap<>(), cl = new HashMap<>();
         for (String id : idx.styled()) {
             st.put(id, loc(SkillIconIndex.stillPath(id)));
@@ -169,6 +171,11 @@ public final class SkillIconSwap {
                 tm.release(at);
             }
         }
+    }
+
+    /** The icon of the attack that {@code mode} of a follower skill stands for, or null when it has none (or the setting is off). Two lookups per ability key a frame, no allocation. */
+    public static ResourceLocation attackIcon(io.github.manasmods.manascore.skill.api.ManasSkill skill, int mode) {
+        return skill instanceof com.newuniverse.nusmp.skill.KitUniqueSkill kit && SkillIconOptions.attackIcons() ? followerAt.get(kit.attack(mode).id()) : null;
     }
 
     private static void applyFollowers(TextureManager tm, ResourceManager rm, boolean old, boolean animate) {

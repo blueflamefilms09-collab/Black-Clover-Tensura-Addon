@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.43.2: Attack icons on the ability keys, as an option
+
+- **NEW, off by default:** the ability keys can show the icon of the attack you scrolled to, for Oath of the First Light, Phoenix Covenant and Pack Alpha (21 attacks). Client setting `skillIcons.attackIcons = true`.
+- **KEPT:** the ability keys show the moving icons, as before.
+- **ADMIN:** `/skilltest grant <player> dawn_oath_of_first_light` (or `ember_phoenix_covenant`, `winter_pack_alpha`) gives a skill to try it with.
+- **COST:** two lookups per ability key a frame on the player's own computer. Nothing is sent.
+- **CAVEAT:** while it is on, the moving icon of these three skills shows only in the skill menu.
+
 ## 7.43.1: The Black Cat tail behaves
 
 - **FIXED:** the Black Cat tail jerked, because every extra drawing of the player (the portrait on the display, the inventory) pushed it. It now moves once per game tick.

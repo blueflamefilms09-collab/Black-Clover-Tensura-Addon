@@ -96,7 +96,7 @@ public final class ClientShot {
         }
     }
 
-    private static void say(String s) { LOG.info("[clientshot] {}", s); }
+    static void say(String s) { LOG.info("[clientshot] {}", s); }
 
     private static void tick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
@@ -1086,7 +1086,7 @@ public final class ClientShot {
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
                 && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder")
-                && !(mc.screen instanceof io.github.manasmods.tensura.client.screen.AbilitySelectionScreen) && !(mc.screen instanceof LookShot.IconSheet)) mc.setScreen(null);
+                && !LookShot.keeps(mc.screen)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {

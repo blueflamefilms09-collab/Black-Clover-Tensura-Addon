@@ -13,6 +13,7 @@ public final class SkillIconOptions {
     public static final ModConfigSpec.BooleanValue ANIMATE;
     public static final ModConfigSpec.BooleanValue CLASSIC;
     public static final ModConfigSpec.BooleanValue NEW_FOLLOWER_ICONS;
+    public static final ModConfigSpec.BooleanValue ATTACK_ICONS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -25,6 +26,8 @@ public final class SkillIconOptions {
                 .define("classic", false);
         NEW_FOLLOWER_ICONS = b.comment("true = the redrawn icons of the gacha followers' skills (Unique and Ultimate move unless animate is false); false = the icons they had before.")
                 .define("newFollowerIcons", true);
+        ATTACK_ICONS = b.comment("false = an ability key always shows the skill's own (moving) icon; true = it shows the still icon of the attack you scrolled to, for the follower skills whose attacks have icons.")
+                .define("attackIcons", false);
         b.pop();
         SPEC = b.build();
     }
@@ -52,6 +55,14 @@ public final class SkillIconOptions {
             return NEW_FOLLOWER_ICONS.get();
         } catch (IllegalStateException notLoaded) {
             return true;
+        }
+    }
+
+    public static boolean attackIcons() {
+        try {
+            return ATTACK_ICONS.get();
+        } catch (IllegalStateException notLoaded) {
+            return false;
         }
     }
 
