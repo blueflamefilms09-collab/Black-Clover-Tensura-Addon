@@ -5,30 +5,28 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * The attunements a player holds, as a list of bond ids (docs/living_dungeon.md section 7, "a 5e rule"): at most {@link #CAP} relics at once,
- * and a fourth needs one to be released first. A bond whose relic is no longer on the player (lost, destroyed, left in a chest) is pruned
+ * The attunements a player holds, as a list of bond ids (docs/living_dungeon.md section 7, "a 5e rule"): at most {@code cap} relics at once
+ * (the server setting {@code relics.maxAttuned}, shared with the other relics), and one more needs one to be released first. A bond whose relic is no longer on the player (lost, destroyed, left in a chest) is pruned
  * when the cap is hit, so a lost relic can never hold a slot for ever. Pure: the glue keeps the list in the player's persistent data.
  */
 public final class Bonds {
     private Bonds() {}
 
-    public static final int CAP = 3;
-
     public enum Verdict { OK, FULL, ALREADY }
 
     public static boolean has(List<String> bonds, String id) { return bonds.contains(id); }
 
-    public static int free(List<String> bonds) { return Math.max(0, CAP - bonds.size()); }
+    public static int free(List<String> bonds, int cap) { return Math.max(0, cap - bonds.size()); }
 
     /** May this bond be added? ALREADY if it is in the list, FULL when the cap is reached. */
-    public static Verdict check(List<String> bonds, String id) {
+    public static Verdict check(List<String> bonds, String id, int cap) {
         if (bonds.contains(id)) return Verdict.ALREADY;
-        return bonds.size() >= CAP ? Verdict.FULL : Verdict.OK;
+        return bonds.size() >= cap ? Verdict.FULL : Verdict.OK;
     }
 
     /** The list with this bond added at the end (unchanged if it is already there or the cap is reached). */
-    public static List<String> add(List<String> bonds, String id) {
-        if (check(bonds, id) != Verdict.OK) return List.copyOf(bonds);
+    public static List<String> add(List<String> bonds, String id, int cap) {
+        if (check(bonds, id, cap) != Verdict.OK) return List.copyOf(bonds);
         List<String> out = new ArrayList<>(bonds);
         out.add(id);
         return List.copyOf(out);

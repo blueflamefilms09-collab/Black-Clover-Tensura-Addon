@@ -10,7 +10,7 @@ import java.util.Set;
 /**
  * Why: the seven Millennium Items are one design (the Puzzle's spirit, the Eye, the Ring, the Rod, the Key, the Scale and the Necklace), and wearing several of them together is the point.
  * The set bonus is read off what the player wears and works for them ({@link Relics#loadout}: the main hand, the armour slots and the Curios slots, attuned where a relic needs it): the
- * Millennium Items need no attunement (so all seven can be worn at once, which the cap of three attuned relics would forbid), and each is one of a kind in the world through the Order's ledger.
+ * Millennium Items need no attunement (so all seven can be worn at once, which the limit on attuned relics would forbid), and each is one of a kind in the world through the Order's ledger.
  * Nothing is stored: the count is asked when it is needed (once a second for the ambient gifts, once per act for the power factor).
  */
 final class Wave101Set {

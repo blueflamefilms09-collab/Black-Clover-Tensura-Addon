@@ -37,7 +37,7 @@ A card's printed rarity becomes a grade with `Grade.ofCard` (common NORMAL, unco
 Nothing in the core creates a bar or a resource of its own.
 
 ## 3. Attunement
-`RelicDef.attune()` marks a relic that needs it. It works only for the player it is attuned to (`relic_attuned` = their UUID on the stack). Ritual: sneak and hold use for five seconds (100 ticks); a progress bar shows on the action bar; letting go or standing up breaks it. At most three attuned relics may be carried and work at once (`AttuneRules`: the first three met in the order hands, armour, Curios count). Another player's relic can be taken over by attuning it again. Unattuned relics that need attunement show a faint tooltip ("its power sleeps") and have no passives, no acts. Items the mod already had (adopted defs) keep their own item class, so the engine intercepts `PlayerInteractEvent.RightClickItem` for them: unattuned, a right-click does nothing except run the ritual (the game repeats the click every few ticks while the button is held). Commands: `/multiverse relic attune` (admin, instant), `unattune` (anyone, the held relic).
+`RelicDef.attune()` marks a relic that needs it. It works only for the player it is attuned to (`relic_attuned` = their UUID on the stack). Ritual: sneak and hold use for five seconds (100 ticks); a progress bar shows on the action bar; letting go or standing up breaks it. At most four attuned relics (server setting `relics.maxAttuned`, three before 7.45.0) may be carried and work at once (`AttuneRules`: the first ones met in the order hands, armour, Curios count). Another player's relic can be taken over by attuning it again. Unattuned relics that need attunement show a faint tooltip ("its power sleeps") and have no passives, no acts. Items the mod already had (adopted defs) keep their own item class, so the engine intercepts `PlayerInteractEvent.RightClickItem` for them: unattuned, a right-click does nothing except run the ritual (the game repeats the click every few ticks while the button is held). Commands: `/multiverse relic attune` (admin, instant), `unattune` (anyone, the held relic).
 
 ## 4. The engine (`RelicEngine`)
 * Every 20 ticks per player (staggered by entity id): `Relics.loadoutFresh` (hands for hand relics, head/chest armour, Curios through `CuriosLink`), then attribute modifiers (added, changed or removed so they always match), ambient effects (80-tick refresh, no particles), lent skills, the EP lift; a second pass at phase 9 engraves the inventory once (`RelicEngravings`, marker `NUEngraved` shared with `WeaponEngravings`).
@@ -482,7 +482,7 @@ All ten are CHEST relics (real armour items made by the core from the def: armou
 
 All ten are CHEST relics (real armour items made by the core; worn layer generated from palette + look). None is a weapon, so no
 3D mesh and no engravings. Every ability reads a per-armour flag (`w7_<name>`, set by `Passive.flag`), so the core's attunement
-rules (max 3, only the attuned player) decide whether it works. Code: `relics/wave/Wave7.java` (defs + hooks),
+rules (max `relics.maxAttuned`, only the attuned player) decide whether it works. Code: `relics/wave/Wave7.java` (defs + hooks),
 `Wave7Events.java` (act bodies, 10-tick player pass, damage/death/visibility/effect hooks), `Wave7Math.java` (pure rules, tested),
 `Wave7Skills.java` (the Tensura skill ids). Timers are absolute game-time stamps in the player's persistent data (`nusmp_w7_*`); nothing
 static holds players or levels.

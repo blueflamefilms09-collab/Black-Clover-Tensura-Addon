@@ -16,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * /multiverse dungeon relic ...: {@code give <name> [player]} and {@code attune [player]} for admins (permission 2: the first hands over an
- * unattuned relic, the second binds the relic in the main hand at once, still within the cap of three); {@code release [all]} and
+ * unattuned relic, the second binds the relic in the main hand at once, still within the server's limit); {@code release [all]} and
  * {@code status} for everyone (let go of the relic in the main hand, or of the oldest attunement, or of all; see what is attuned, what is worn
  * in the two relic slots, and how long a Wild Surge still drains the mana pool).
  * The node is attached by the dungeon command: {@code RelicCommand.addTo(root)}.
@@ -61,9 +61,9 @@ public final class RelicCommand {
         Relic r = Relic.of(held);
         if (r == null) return fail(src, p.getName().getString() + " is not holding a relic in the main hand.");
         return switch (Attunement.attune(p, held)) {
-            case OK -> ok(src, r.label + " is now attuned to " + p.getName().getString() + " (" + Attunement.count(p) + " of " + Bonds.CAP + ").");
+            case OK -> ok(src, r.label + " is now attuned to " + p.getName().getString() + " (" + Attunement.count(p) + " of " + com.newuniverse.nusmp.relics.RelicPowerConfig.maxAttuned() + ").");
             case ALREADY -> ok(src, r.label + " was already attuned to " + p.getName().getString() + ".");
-            case FULL -> fail(src, p.getName().getString() + " already holds " + Bonds.CAP + " attunements: release one first.");
+            case FULL -> fail(src, p.getName().getString() + " already holds " + com.newuniverse.nusmp.relics.RelicPowerConfig.maxAttuned() + " attunements: release one first.");
         };
     }
 
@@ -80,7 +80,7 @@ public final class RelicCommand {
 
     private static int status(CommandSourceStack src, ServerPlayer p) {
         int n = Attunement.count(p);
-        StringBuilder b = new StringBuilder("Attuned relics: " + n + " of " + Bonds.CAP + ".");
+        StringBuilder b = new StringBuilder("Attuned relics: " + n + " of " + com.newuniverse.nusmp.relics.RelicPowerConfig.maxAttuned() + ".");
         int worn = Worn.mask(p, true);
         for (Relic r : Relic.values()) if ((worn & r.bit()) != 0) b.append(" Worn: ").append(r.label).append('.');
         b.append(" At most ").append(RelicLimit.CAP).append(" relics work at once.");

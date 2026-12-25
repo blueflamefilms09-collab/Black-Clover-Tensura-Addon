@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.45.0: Four attuned relics
+
+- **CHANGED:** a player can keep 4 relics attuned at once (it was 3). Dungeon relics can also have 4 attuned, but still only 2 of those work at the same time.
+- **NEW (admin):** the server setting `relics.maxAttuned` (1 to 10) in `nusmp/nusmp-relicpower-server.toml`. 3 is the old limit. Mobs and avatars that carry relics use the same number.
+- **KEPT:** the five-second ritual, `/unattune`, the Unbinding Seal, and the limit of 2 attuned powers with `/meditate`.
+
 ## 7.44.0: The new grimoires
 
 - **REPLACED (look only):** the open grimoire is a new book for 105 magics, in nine shapes, with a smooth opening and turning pages. The clover on it follows the leaves: stars for a four-leaf book, smoke for a five-leaf one. Client setting `visual.cloverGrimoires = false` (`nusmp/nusmp-grimoire-client.toml`) shows the older book.

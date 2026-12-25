@@ -16,7 +16,7 @@ public final class MobRelicsConfig {
         b.push("relics_mobs");
         ENABLED = b.comment("Named mobs (a goblin you named, a tamed monster) can be given relics and attune to them.").define("enabled", true);
         NAMED_ONLY = b.comment("true: only mobs with a name or an owner can take relics; false: any mob you sneak-use a relic on.").define("namedOnly", true);
-        MAX_CARRIED = b.comment("How many relics one mob can carry in all (worn and in its pack). Attunement still caps at 3 per bearer.").defineInRange("maxCarried", 4, 1, 8);
+        MAX_CARRIED = b.comment("How many relics one mob can carry in all (worn and in its pack). Attunement keeps its own limit per bearer (relics.maxAttuned).").defineInRange("maxCarried", 4, 1, 8);
         b.pop();
         SPEC = b.build();
     }
