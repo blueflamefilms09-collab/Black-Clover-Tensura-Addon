@@ -19,7 +19,7 @@ public final class FollowerFlavour {
 
     private static Eff e(String id, int s, int a) { return new Eff("minecraft:" + id, s, a); }
 
-    public static final Map<String, Lines> LINES = Map.ofEntries(
+    public static final Map<String, Lines> LINES = Map.<String, Lines>ofEntries(
             Map.entry("stonehide", new Lines("Point me at it. I'll be the wall.", "Wall's... cracked. Keep going.")),
             Map.entry("moonblade", new Lines("The moon's out. Shall we dance?", "One more... step...")),
             Map.entry("tidecaller", new Lines("The tide answers me. And you.", "Back to the sea, then.")),
@@ -68,7 +68,7 @@ public final class FollowerFlavour {
             Map.entry("primordial_dragon", new Lines("*roar* Before kings, before gods, I was.", "The first fire... dies last.")),
             Map.entry("grace_of_the_first_dawn", new Lines("All wounds close before the first light.", "The dawn... waits for you.")));
 
-    public static final Map<String, Perk> PERKS = Map.ofEntries(
+    public static final Map<String, Perk> PERKS = Map.<String, Perk>ofEntries(
             Map.entry("stonehide", new Perk(List.of(e("absorption", 8, 1)), "crit", "", 0f, "knocks his fist on his shield")),
             Map.entry("moonblade", new Perk(List.of(e("speed", 8, 0)), "cherry", "", 0f, "spins in a sword dance")),
             Map.entry("tidecaller", new Perk(List.of(e("water_breathing", 10, 0)), "bubble", "", 0f, "calls a small wave over you")),

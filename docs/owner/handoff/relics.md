@@ -71,3 +71,4 @@
 - `BowDisplayGuardTest`: the old rule "no crossbow is tipped" became "every crossbow lies flat"; other ranged weapons keep the old rule. Client scene: `[shot-crossbows]`.
 - Fixed: Bianca and the Hyperborean Crossbow drew their OLD pull / loaded skins on the new mesh (half an arm missing, wrong colours). Those 16 skins now sit in `classic_relic/` and are used by the old look; `RemadeWeaponsTest` guards it.
 - Changelog text: 'Crossbows are now held flat, bolt on top, like a real crossbow.'
+- `gacha/FollowerFlavour.java` (owner asked, outside this lane): `Map.<String, Lines>ofEntries` / `Map.<String, Perk>ofEntries` instead of guessed types, because javac failed on it at random in one CI run ("inference variable K#1 has incompatible bounds"). Text and behaviour unchanged.
