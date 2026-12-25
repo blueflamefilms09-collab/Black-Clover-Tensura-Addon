@@ -28,6 +28,8 @@ jobs:
           java-version: 21
 
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false      # by default only the default branch saves its downloads, and this never runs there: every run fetched every library again, and one slow site stalled it
 
       - name: Boot the server and run the smoke checks
         env:

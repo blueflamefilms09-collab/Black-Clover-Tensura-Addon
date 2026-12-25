@@ -310,8 +310,9 @@ class Smoke:
 
     # ---- the phases
     def hung(self, pids):
-        """About one CI run in forty stops for good before the game prints its first line, so before any mod is loaded; the cause is not known. Keeps what every Java process was doing
-        (run/smoke/hang_threads.txt, in the artifact) and ends them. True = start once more. A server that stops after its first line is never started again: that could be the mod."""
+        """About one CI run in forty got stuck before the game was even launched: Gradle was still downloading libraries, retrying a site that did not answer well (seen in run 51763401378).
+        Keeps what every Java process was doing (run/smoke/hang_threads.txt, in the artifact) and ends them. True = start once more. A server that stops after its first line is never
+        started again: that could be the mod."""
         if self.server.started() or not self.server.alive() or not os.environ.get("CI"):
             return False
         with open(os.path.join(OUT, "hang_threads.txt"), "w", encoding="utf-8") as f:
@@ -341,6 +342,8 @@ class Smoke:
         self.server.start()
         up = self.server.wait_done(self.args.boot_timeout, self.args.first_line)
         if not up and self.hung(java_pids() - before):
+            if "gradlew" in self.server.cmd[0]:
+                self.server.cmd.append("--info")        # names every address it downloads from, so the log tells which site is slow
             self.server.start()
             up = self.server.wait_done(self.args.boot_timeout, self.args.first_line)
         if not up:
