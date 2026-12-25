@@ -958,7 +958,7 @@ public final class ClientShot {
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
                 && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder")
-                && !(mc.screen instanceof io.github.manasmods.tensura.client.screen.AbilitySelectionScreen)) mc.setScreen(null);
+                && !(mc.screen instanceof io.github.manasmods.tensura.client.screen.AbilitySelectionScreen) && !(mc.screen instanceof LookShot.IconSheet)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {
