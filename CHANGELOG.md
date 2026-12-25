@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.44.0: The new grimoires
+
+- **REPLACED (look only):** the open grimoire is a new book for 105 magics, in nine shapes, with a smooth opening and turning pages. The clover on it follows the leaves: stars for a four-leaf book, smoke for a five-leaf one. Client setting `visual.cloverGrimoires = false` (`nusmp/nusmp-grimoire-client.toml`) shows the older book.
+- **REPLACED (look only):** 72 covers are drawn again, 30 books have colours that fit their magic better, and the stars are brighter. Client setting `visual.greatCovers = false` shows the covers and colours from before.
+- **NEW:** every player's copy of a book has its own wear and small differences. Server setting `uniqueLooks = false` turns it off.
+- **NEW:** client setting `visual.openGrimoireSize` (0.25 to 1.0). The open book is half as big as the full size by default.
+- **KEPT:** all spells, pages, grimoire items, the book at the hip and every older cover.
+- **TESTS:** the check that a Reset Scroll keeps your grimoire now tests the real thing, and a slow download site no longer stops the server test.
+- **ADMIN:** `/multiverse grimoire canon <player> <book>`, `/anime_multiverse grimoire book <player> <magic>`, `/anime_multiverse grimoire condition <player> <pristine|handled|worn|ruined|own>`.
+- **COST:** at most 700 faces for each open book within 24 blocks, and at most 128 book pictures (about 56 MB) in video memory. No packets, entities or server work.
+- **CAVEAT:** the shapes were made in Blender, the covers were drawn by a script. Not tested: shader packs, many players with open books, and the book while sitting, swimming or flying.
+
 ## 7.43.5: Borrowed avatar skills go back, all of them
 
 - **FIXED:** some skills hand out a second one when they are learned (Seeker gives Law Manipulation, Oppressor gives Gravity Manipulation, Martial Master gives Heavenly Eye). A player who borrowed such a skill from an avatar through Projection or Possession kept that second skill for good, and so did an avatar that got one through Power Lending. Everything the lending added goes back now.
