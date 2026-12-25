@@ -183,7 +183,7 @@ public final class OfaGear {
             if (!ready(p, "feint", 160) || !NUSkill.pay(inst, p, OneForAllSkill.GEAR, 200)) return;
             p.getPersistentData().putInt(FEINT, 12);
             p.setNoGravity(true);
-            VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position().add(p.getViewVector(1f).multiply(1, 0, 1).normalize()), 0xFF4FA8FF, 14, 1f, -1, OfaRules.FX_FEINT));
+            VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position().add(p.getViewVector(1f).multiply(1, 0, 1).normalize()), 0xFF4FA8FF, 24, 1f, -1, OfaRules.FX_FEINT));
             done(inst, p);
             return;
         }

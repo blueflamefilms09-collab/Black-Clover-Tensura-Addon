@@ -141,7 +141,7 @@ final class OfaFilm {
         load.at(55, p -> press(p, 5, 12, false)).at(75, p -> press(p, 0, 0, false));
 
         clip("18_gearshift_up_and_down", 90, 6, 0).at(10, p -> press(p, 6, 0, false)).at(30, p -> press(p, 6, 0, false)).at(50, p -> press(p, 6, 0, false)).at(70, p -> press(p, 6, 0, true));
-        clip("19_gearshift_slow_then_transmission", 70, 9, 2).at(2, p -> { press(p, 6, 0, false); foe(p, "^ ^ ^2.5"); }).at(15, p -> press(p, 6, 12, false))
+        clip("19_gearshift_slow_then_transmission", 70, 9, 2).at(2, p -> { press(p, 6, 0, false); foe(p, "^ ^ ^2.5"); run(p, "attribute @e[type=zombie,limit=1] minecraft:generic.max_health base set 400", "data merge entity @e[type=zombie,limit=1] {Health:400f}"); }).at(15, p -> press(p, 6, 12, false))
                 .at(32, p -> p.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(5)).stream().findFirst().ifPresent(p::attack));
         clip("20_gearshift_catch_and_return", 70, 10, 3).at(2, p -> { press(p, 6, 0, false); survive(p); })
                 .at(8, p -> { for (int a = -1; a <= 1; a++) run(p, "summon arrow " + (x + a * 0.5) + " " + (y + 1.4) + " " + (z + 7) + " {Motion:[0.0,0.08,-0.25]}"); })
