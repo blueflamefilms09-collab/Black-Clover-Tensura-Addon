@@ -180,13 +180,14 @@ public final class OfaLayer extends AbstractVfxLayer {
                 for (int arm = 0; arm < 12; arm++) {                           // long jagged whips out of the back, in every direction but the face
                     if (arm % 4 == 0 && arm > 0) { mesh.draw(buf); mesh.begin(1f); }
                     Vector3f a = new Vector3f(at).add(0, 1.25f, 0).add(new Vector3f(back).mul(0.25f)), from = new Vector3f(a);
-                    float side = arm % 2 == 0 ? 1 : -1, high = (arm / 2) * 0.65f - 1.6f, wide = 2.2f + 0.6f * ((arm * 5) % 3);
-                    for (int seg = 1; seg <= 8; seg++) {                        // each arches out and droops, writhing
-                        float u = seg / 8f, wave = Mth.sin(u * 8 + t * 3 + arm) * 0.3f * u;
-                        Vector3f b = new Vector3f(from).add(new Vector3f(right).mul(side * (wide * 0.75f * Mth.sin(u * 2.3f) + wave))).add(new Vector3f(back).mul(1.1f * Mth.sin(u * Mth.PI) - 1.5f * u * u)).add(0, high * u + Mth.sin(u * Mth.PI) * 0.9f - u * u * 0.7f + wave, 0);
+                    float angle = Mth.TWO_PI * arm / 12 + 0.26f, wide = 1.6f + 0.45f * ((arm * 5) % 3), twist = arm % 2 == 0 ? 1.3f : -1.3f;
+                    for (int seg = 1; seg <= 8; seg++) {                        // out in every direction round the body, each curling over and writhing
+                        float u = seg / 8f, wave = Mth.sin(u * 8 + t * 3 + arm) * 0.28f * u, turn = angle + twist * u * u;
+                        Vector3f b = new Vector3f(from).add(new Vector3f(right).mul(Mth.cos(turn) * (wide * u + wave))).add(new Vector3f(back).mul(0.9f * Mth.sin(u * Mth.PI) - 0.6f * u * u)).add(0, Mth.sin(turn) * (wide * u + wave), 0);
+                        b.y = Math.max(b.y, at.y + 0.15f);                       // they never lie flat under the floor
                         float half = 0.075f - seg * 0.007f;
                         mesh.bar(a, b, half, 0xFF12161C);
-                        mesh.bar(new Vector3f(a).add(0, half + 0.012f, 0), new Vector3f(b).add(0, half + 0.012f, 0), 0.024f, TEAL);
+                        mesh.bar(new Vector3f(a).add(0, half + 0.012f, 0), new Vector3f(b).add(0, half + 0.012f, 0), 0.032f, TEAL);
                         a = b;
                     }
                 }
@@ -269,7 +270,7 @@ public final class OfaLayer extends AbstractVfxLayer {
             float t = i / (float) parts, bend = Mth.sin(t * Mth.PI) * 0.45f;
             Vector3f next = new Vector3f(from).lerp(to, t).add(new Vector3f(side).mul(Mth.sin(t * 7f + phase) * bend)).add(new Vector3f(up).mul(Mth.cos(t * 7f + phase) * bend)).add(0, Mth.sin(t * Mth.PI) * arch, 0);
             thinBar(last, next, 0.055f * thick, BLACK);
-            thinBar(new Vector3f(last).add(0, 0.07f * thick, 0), new Vector3f(next).add(0, 0.07f * thick, 0), 0.018f * thick, TEAL);
+            thinBar(new Vector3f(last).add(0, 0.07f * thick, 0), new Vector3f(next).add(0, 0.07f * thick, 0), 0.032f * thick, TEAL);
             last = next;
         }
     }
