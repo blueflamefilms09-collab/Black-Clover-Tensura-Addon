@@ -17,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /**
@@ -48,6 +49,8 @@ final class LookShot {
         }
         mc.getToasts().clear();
         if (icons <= 5) return icons(mc);
+        int menu = menu(mc);
+        if (menu >= 0) return menu;
         int moves = FollowerFx.moves().size();
         if (part == 0) {
             if (++step >= cards.size() + moves) return -1;
@@ -102,6 +105,81 @@ final class LookShot {
             case 4 -> { ClientShot.shot(mc, "icons_new_again"); return 1; }
             default -> { mc.setScreen(null); return 10; }
         }
+    }
+
+    /** The screens of this scene; the run closes every other one. */
+    static boolean keeps(net.minecraft.client.gui.screens.Screen s) {
+        return s instanceof IconSheet || s instanceof io.github.manasmods.tensura.client.screen.AbilitySelectionScreen;
+    }
+
+    private static List<io.github.manasmods.tensura.ability.skill.Skill> held;
+    private static int menuStep;
+    private static boolean shown;
+
+    /** The follower skills where a player meets their icons: selected in Tensura's skill window one by one, then three at a time on the ability keys of the HUD. -1 = over. */
+    private static int menu(Minecraft mc) {
+        List<String> ids = new ArrayList<>(List.of("wave_lash", "pearl_ward", "tidecallers_dominion"));
+        for (var r : KitCatalog.rows()) ids.add(r.id());
+        if (menuStep == 0) {
+            menuStep = 1;
+            server(mc, sp -> { for (String id : ids) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2).withSuppressedOutput(), "skilltest grant @s " + id); });
+            return 60;
+        }
+        if (held == null) {
+            held = new ArrayList<>();
+            var mine = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(mc.player);
+            for (String id : ids) mine.getSkill(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", id)).ifPresentOrElse(
+                    i -> { if (i.getSkill() instanceof io.github.manasmods.tensura.ability.skill.Skill s) held.add(s); }, () -> ClientShot.say("menu: the player does not hold " + id));
+            ClientShot.say("menu: " + held.size() + " of " + ids.size() + " skills held");
+        }
+        int at = menuStep - 1, keys = (held.size() + 2) / 3;
+        if (at < held.size()) {
+            var skill = held.get(at);
+            if (!shown) {
+                var screen = new io.github.manasmods.tensura.client.screen.AbilitySelectionScreen(io.github.manasmods.tensura.client.screen.AbilityCategoriesScreen.AbilityType.SKILL, skill.getType(), null);
+                mc.setScreen(screen);
+                screen.selectedAbility = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(mc.player).getSkill(skill.getRegistryName()).orElse(null);
+                shown = true;
+                return 3;
+            }
+            ClientShot.shot(mc, String.format("menu_%02d_%s", at, skill.getRegistryName().getPath()));
+        } else if (at - held.size() < keys) {
+            int k = at - held.size();
+            if (!shown) {
+                mc.setScreen(null);
+                mc.options.hideGui = false;
+                mc.gui.getChat().clearMessages(false);
+                server(mc, sp -> {
+                    var ability = io.github.manasmods.tensura.storage.TensuraStorages.getAbilityFrom(sp);
+                    for (int i = 0; i < 3 && k * 3 + i < held.size(); i++) ability.setAbilitySlot(i, held.get(k * 3 + i), 0);
+                    ability.markDirty();
+                });
+                shown = true;
+                return 12;
+            }
+            ClientShot.shot(mc, String.format("keys_%02d", k));
+        } else if (at - held.size() - keys < 28) {                                        // the chosen attack on the key: Dawnbreaker, the Archmage of Embers and Winterfang, mode by mode
+            int mode = (at - held.size() - keys) / 4;
+            var next = (Object) io.github.manasmods.tensura.client.TensuraKeybinds.NEXT_ABILITY_MODE;
+            if (next instanceof net.minecraft.client.KeyMapping key) key.setDown(!shown);       // while it is held the HUD writes the attack's name
+            if (!shown) {
+                server(mc, sp -> {
+                    var ability = io.github.manasmods.tensura.storage.TensuraStorages.getAbilityFrom(sp);
+                    int i = 0;
+                    for (var s : held) if (Set.of("dawn_oath_of_first_light", "ember_phoenix_covenant", "winter_pack_alpha").contains(s.getRegistryName().getPath())) ability.setAbilitySlot(i++, s, mode);
+                    ability.markDirty();
+                });
+                shown = true;
+                return 12;
+            }
+            ClientShot.shot(mc, "attack_" + mode + "_" + (at - held.size() - keys) % 4);           // four moments of each, so the movement shows
+        } else {
+            mc.options.hideGui = true;
+            return -1;
+        }
+        shown = false;
+        menuStep++;
+        return 1;
     }
 
     static final class IconSheet extends net.minecraft.client.gui.screens.Screen {

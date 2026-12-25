@@ -1,5 +1,22 @@
 # Changelog
 
+## 7.43.3: Moving attack icons, and a tail that fits when you crawl
+
+- **REPLACED (approved by the owner):** the ability keys show the moving icon of the attack you scrolled to, for Oath of the First Light, Phoenix Covenant and Pack Alpha (21 attacks). On by default; it takes the place of the still icons of 7.43.2, which were off. Client setting `skillIcons.movingAttackIcons = false` shows the skill's own icon again.
+- **FIXED:** the tip of the Black Cat tail touched the ceiling while crawling in a one block gap; it lies a little lower now, also while swimming and gliding.
+- **KEPT:** the still attack icons show when icon animations are off (`skillIcons.animate = false`). Every other icon, tail pose and setting is the same. The setting `skillIcons.attackIcons` of 7.43.2 is no longer read.
+- **ADMIN:** nothing new; `/skilltest grant <player> dawn_oath_of_first_light` (or `ember_phoenix_covenant`, `winter_pack_alpha`) and `/blackcat race <player> 1..6`.
+- **COST:** each moving icon on the screen uploads one 32 x 32 picture every 3 ticks on the player's own computer. Nothing is sent.
+- **CAVEAT:** the moving icon of these three skills themselves now shows only in the skill menu. How the tail feels in motion and two real players were not tested.
+
+## 7.43.2: Attack icons on the ability keys, as an option
+
+- **NEW, off by default:** the ability keys can show the icon of the attack you scrolled to, for Oath of the First Light, Phoenix Covenant and Pack Alpha (21 attacks). Client setting `skillIcons.attackIcons = true`.
+- **KEPT:** the ability keys show the moving icons, as before.
+- **ADMIN:** `/skilltest grant <player> dawn_oath_of_first_light` (or `ember_phoenix_covenant`, `winter_pack_alpha`) gives a skill to try it with.
+- **COST:** two lookups per ability key a frame on the player's own computer. Nothing is sent.
+- **CAVEAT:** while it is on, the moving icon of these three skills shows only in the skill menu.
+
 ## 7.43.1: The Black Cat tail behaves
 
 - **FIXED:** the Black Cat tail jerked, because every extra drawing of the player (the portrait on the display, the inventory) pushed it. It now moves once per game tick.

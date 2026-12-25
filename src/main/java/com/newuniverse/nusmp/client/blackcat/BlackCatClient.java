@@ -192,8 +192,8 @@ public final class BlackCatClient {
                 int third = Math.min(2, i * 3 / n);
                 ModelPart part = parts.tail().get(i);
                 part.yRot = (s == null ? 0 : s.side(third, partial)) * 3 / n + (float) Math.sin(age * 0.08F + swing * 0.5F - i * 0.6F) * amount;
-                // lying flat: back along the legs, just above them, with the tip a little up
-                float rest = net.minecraft.util.Mth.lerp(prone, part.getInitialPose().xRot, i == 0 ? -0.96F : i == 1 ? -0.23F : i < 6 ? 0 : 0.07F);
+                // lying flat: back along the legs, just above them; any higher and the tip goes through the roof of a one block gap
+                float rest = net.minecraft.util.Mth.lerp(prone, part.getInitialPose().xRot, i == 0 ? -0.96F : i == 1 ? -0.23F : i < 6 ? 0 : 0.02F);
                 part.xRot = rest + (s == null ? 0 : s.lift(third, partial)) * 3 / n + (float) Math.sin(age * 0.05F - i * 0.4F) * 0.02F
                         + seat * (i == 0 ? 0.85F : -0.08F);           // seated: out over the back of the mount, not through it
             }

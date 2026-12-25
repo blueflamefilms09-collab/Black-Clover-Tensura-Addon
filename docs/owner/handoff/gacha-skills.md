@@ -64,3 +64,17 @@ REDRAWN (owner, 2026-12-25: "Put the redraws in"): 12 icons match the finished l
 MADE WITH: script-painted pixel art (Python), no image model.
 MERGE: `SkillIconSwap`, `SkillIconOptions`, `SkillIconIndex`, `AnimatedIconTexture` changed.
 Changelog line: "104 follower skills have new icons; the Unique and Ultimate ones move. `skillIcons.newFollowerIcons` brings the old ones back."
+
+SEEN IN THE GAME (2026-12-25, client run 51721028933): all 104 new icons, the moving ones at three moments, the old ones through the setting and back. Pictures: `docs/owner/art/follower_rework/in_mod/icons_*`. Release v7.35.2-b1967. Later the same day (client run 51724887264): 83 of them in Tensura's skill window and on the ability keys (`icons_places`, `icons_menu`, `icons_keys`).
+**21 of the 104 are drawn by no screen** (nor were the old ones): the wheel attacks `dawn_*` 7, `ember_*` 7, `winter_*` 7. Tensura draws `getSkillIcon()` of the skill, never of its mode.
+**Attack icons on the ability keys (owner, 2026-12-25: "Show the attack icons", "Put them in", then "No. I want the animated one, not the basic ones"): the code is in but OFF by default, the key keeps the moving icon.** MERGE: `anime_multiverse.mixins.json` has one more client line. Changelog line: "Optional, off by default: the ability keys show the icon of the attack you scrolled to for three follower skills (`skillIcons.attackIcons`)." `AttackIconMixin` (client, optional) swaps the icon Tensura draws on a key for the chosen attack's; `SkillIconSwap.attackIcon`; client option
+`skillIcons.attackIcons` (default false = the moving icon, as before). Cost: two lookups per key a frame. Seen in the game (client run 51727063633): all 21 beside the right name (`in_mod/attack_icons.*`). Side effect when it is switched on: every attack of Oath of the First Light, Phoenix Covenant and
+Pack Alpha has an icon, so their own moving icon shows only in the skill menu, no longer on the key.
+
+**Downloads (2026-12-25):** use `v7.35.2-b1991` (moving icons on the keys, build + smoke + client run green). `v7.35.2-b1989` has the still attack icons ON: it was built by accident from a merge commit without `[skip ci]`, before the owner had decided. After a picture commit, put
+`[skip ci]` in the merge message too (`git merge -m "Merge the screenshot commit [skip ci]" FETCH_HEAD`).
+**Jar size:** b1991 is 492,515,723 bytes (469.7 MiB): over the 450 line of rule 16, so the causes have to be looked at before more assets go in.
+
+**Moving attack icons (owner, 2026-12-25: "Animate the attack icons", then "Put them in"): IN, on by default.** This replaces the "off by default" above. 21 strips (16 frames, frametime 3) from `docs/owner/art/follower_rework/icons/_moving_attacks/`, installed by `port_icons.py`; 59 follower icons move now.
+The approved stills stay at `textures/skill/<id>.png` and show when `skillIcons` animations are off. The client option is `skillIcons.movingAttackIcons` (default true). It has a new name because b1991 may have saved `attackIcons = false`. Cost: at most the icons on the screen upload one 32x32 frame every 3 ticks.
+Changelog line: "The ability keys show the moving icon of the attack you scrolled to for three follower skills (`skillIcons.movingAttackIcons`)."
