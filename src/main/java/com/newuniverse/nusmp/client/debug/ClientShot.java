@@ -467,7 +467,7 @@ public final class ClientShot {
             case 625 -> { shot(mc, "ofa_14_smoke"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 626; wait = 10; }
             case 626 -> { shot(mc, "ofa_15_smoke_inside"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); smoke(mc, p, 12); stage = 627; wait = 40; }
             case 627 -> { shot(mc, "ofa_16_full_blast"); onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE)); stage = 628; wait = 260; }
-            case 628 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); faJin(mc, p); stage = 629; wait = 10; }
+            case 628 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); faJin(mc, p); stage = 629; wait = 32; }
             case 629 -> { shot(mc, "ofa_17_fajin"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); gear(mc, p, 3, 0); stage = 630; wait = 12; }
             case 630 -> { shot(mc, "ofa_18_gear"); gear(mc, p, 0, 12); stage = 631; wait = 6; }
             case 631 -> { shot(mc, "ofa_19_shift"); evolve(mc, p, "drive"); stage = 632; wait = 14; }
