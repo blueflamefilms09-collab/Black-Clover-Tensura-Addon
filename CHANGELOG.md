@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.43.1: The Black Cat tail behaves
+
+- **FIXED:** the Black Cat tail jerked, because every extra drawing of the player (the portrait on the display, the inventory) pushed it. It now moves once per game tick.
+- **FIXED:** the tail went through the mount while you ride; it lies over its back now. While you swim, crawl or glide it trails behind you instead of standing straight up.
+- **KEPT:** the models of tail and ears, how they sway, and every setting.
+- **ADMIN:** nothing new; `/blackcat race <player> 1..6` gives a Black Cat to look at.
+- **COST:** one small step per Black Cat within 64 blocks per tick (before: per drawing). Nothing is sent.
+- **NOT DONE / caveats:** seen in the game in still pictures; how the motion feels, crawling and two real players were not tested. With a folded elytra the tail passes through the wings when seen from the side.
+
 ## 7.43.0: New looks for 385 weapons and relics, katanas worn on the hip
 
 - **REPLACED (approved by the owner):** the models of 17 katanas, 6 daggers, 5 hammers and 357 other weapons, relics and hand items, about 250 of them with moving parts; bows and crossbows show their draw. Each katana has its own guard and particles that fit it.
