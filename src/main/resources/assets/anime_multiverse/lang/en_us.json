@@ -24037,5 +24037,7 @@
   "advancement.anime_multiverse.mha.hchh_grip.desc": "\"You're not going anywhere.\" Hold a foe with Frost Grip.",
   "advancement.anime_multiverse.mha.hchh_rebound.title": "The Other Side Too",
   "advancement.anime_multiverse.mha.hchh_rebound.desc": "\"It's your power, isn't it?\" Land a Rebound.",
-  "gui_move.element.hchh_hud": "Half-Cold Half-Hot heat bar"
+  "gui_move.element.hchh_hud": "Half-Cold Half-Hot heat bar",
+  "block.anime_multiverse.frost_path": "Frost Sheet",
+  "block.anime_multiverse.frost_spikes": "Frost Spikes"
 }

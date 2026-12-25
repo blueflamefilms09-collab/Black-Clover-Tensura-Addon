@@ -127,12 +127,12 @@ final class OfaFilm {
     }
 
     private static void hchhScript() {
-        clip("01_ice_path", 80, 16, 4).at(8, p -> hchh(p, 0, false, false));
-        clip("02_ice_path_ramp", 70, 16, 4).at(8, p -> hchh(p, 0, true, false));
+        clip("01_ice_path", 80, 11, 4).at(8, p -> hchh(p, 0, false, false));
+        clip("02_ice_path_ramp", 70, 12, 4).at(8, p -> hchh(p, 0, true, false));
         clip("03_ice_wall", 55, 10, 3).at(8, p -> hchh(p, 1, false, false));
         clip("04_ice_dome_and_fire_melts_it", 80, 14, 0).at(8, p -> hchh(p, 1, true, false));
-        clip("05_frost_grip_feet", 60, 8, 2).at(3, p -> foe(p, "^ ^ ^4")).at(15, p -> hchh(p, 2, false, false));
-        clip("06_frost_grip_full", 60, 8, 2).at(3, p -> foe(p, "^ ^ ^4")).at(15, p -> hchh(p, 2, true, false));
+        clip("05_frost_grip_feet", 60, 6, 3).at(3, p -> foe(p, "^ ^ ^4")).at(15, p -> hchh(p, 2, false, false));
+        clip("06_frost_grip_full", 60, 6, 3).at(3, p -> foe(p, "^ ^ ^4")).at(15, p -> hchh(p, 2, true, false));
         clip("07_flame_stream", 55, 11, 4).at(3, p -> { foe(p, "^ ^ ^6"); foe(p, "^1 ^ ^8"); }).at(12, p -> hchh(p, 3, false, false));
         clip("08_wall_of_flames", 55, 14, 4).at(3, p -> { foe(p, "^ ^ ^6"); foe(p, "^3 ^ ^6"); foe(p, "^-3 ^ ^6"); }).at(14, p -> hchh(p, 3, true, false));
         clip("09_flame_jet_dash", 55, 16, 6).at(2, p -> survive(p)).at(12, p -> hchh(p, 4, false, false));

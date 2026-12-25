@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.skill;
 
 import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.skill.hchh.FrostBlocks;
 import com.newuniverse.nusmp.skill.hchh.HeatRules;
 import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -72,26 +74,37 @@ public final class HchhMoves {
     }
 
     // ---------------------------------------------------------------- ice
-    /** A lane one wide from your feet: on top of the ground (you step up onto it), or at ground level over air and water. Held: it climbs 6, one block every two. */
+    /** A flat sheet of frost under your feet (a full bridge over air and water), spikes along its edges. Held: it climbs 3, half a block a step, so you walk straight up it. */
     private static boolean path(ServerPlayer p, boolean ramp, double mastery) {
-        Vec3 ahead = p.getViewVector(1f).multiply(1, 0, 1).normalize();
+        Vec3 ahead = p.getViewVector(1f).multiply(1, 0, 1).normalize(), side = new Vec3(-ahead.z, 0, ahead.x);
         BlockPos feet = p.blockPosition();
         boolean low = p.level().getBlockState(feet.below()).canBeReplaced();
-        int base = low ? feet.getY() - 1 : feet.getY(), length = new int[]{16, 24, 32}[stage(mastery)], ticks = new int[]{300, 400, 500}[stage(mastery)], placed = 0;
+        int length = new int[]{16, 24, 32}[stage(mastery)], ticks = new int[]{300, 400, 500}[stage(mastery)], placed = 0, climbed = 0;
         BlockPos last = null;
         for (int n = 0; n <= length; n++) {
             Vec3 at = p.position().add(ahead.scale(n));
-            BlockPos pos = BlockPos.containing(at.x, base + (ramp ? Math.min(6, n / 2) : 0), at.z);
-            if (pos.equals(last)) continue;
-            last = pos;
-            if (n == 0 && !low) continue;                                         // you stand here; the step up carries you on
-            if (HchhIce.place(p, pos, Blocks.ICE.defaultBlockState(), ticks, n / 3)) placed++;
-            else if (!p.level().getBlockState(pos).canBeReplaced() && !p.level().getBlockState(pos).is(Blocks.ICE)) break;
+            BlockPos column = BlockPos.containing(at.x, feet.getY(), at.z);
+            if (last != null && column.getX() == last.getX() && column.getZ() == last.getZ()) continue;
+            last = column;
+            int height = ramp ? Math.min(24, 4 * climbed++) : 0;                  // eighths above the ground
+            BlockState state;
+            BlockPos pos;
+            if (height == 0) {
+                pos = low ? column.below() : column;
+                state = FrostBlocks.PATH.get().defaultBlockState().setValue(FrostBlocks.LAYERS, low ? 8 : 1);
+            } else {
+                pos = column.above((height - 1) / 8 - (low ? 1 : 0));
+                state = FrostBlocks.PATH.get().defaultBlockState().setValue(FrostBlocks.LAYERS, (height - 1) % 8 + 1);
+            }
+            if (HchhIce.place(p, pos, state, ticks, n / 3)) placed++;
+            else if (!p.level().getBlockState(pos).canBeReplaced() && !p.level().getBlockState(pos).is(FrostBlocks.PATH.get())) break;
+            if (!ramp && n > 1 && n % 3 == 0)
+                HchhIce.place(p, BlockPos.containing(at.add(side.scale(n % 2 == 0 ? 1 : -1)).x, feet.getY(), at.add(side.scale(n % 2 == 0 ? 1 : -1)).z), FrostBlocks.SPIKES.get().defaultBlockState(), ticks, n / 3 + 2);
         }
         if (placed == 0) return fail(p, "hchh.no_room", "No room for ice here.");
         pose(p, "path");
         sound(p, SoundEvents.GLASS_PLACE, 0.7f);
-        fx(p, HeatRules.FX_FROST, p.position(), p.position().add(ahead.scale(Math.min(length, 12))), 14, 1f, -1);
+        fx(p, HeatRules.FX_FROST, p.position(), p.position().add(ahead.scale(Math.min(length, 12))), 18, 1f, -1);
         return true;
     }
 
@@ -109,6 +122,12 @@ public final class HchhMoves {
             Vec3 mid = p.position().add(ahead.scale(3));
             for (int w = 0; w < wide; w++) for (int y = 0; y < high; y++)
                 if (HchhIce.place(p, BlockPos.containing(mid.add(side.scale(w - (wide - 1) / 2.0)).add(0, y, 0)), ice, ticks, y * 2 + 1)) placed++;
+            for (int w = 0; w < wide; w++) {                                      // a jagged crest, and shards at its foot
+                Vec3 at = mid.add(side.scale(w - (wide - 1) / 2.0));
+                var spikes = FrostBlocks.SPIKES.get().defaultBlockState();
+                if (w % 2 == 0) HchhIce.place(p, BlockPos.containing(at.add(0, high, 0)), spikes, ticks, high * 2 + 2);
+                else HchhIce.place(p, BlockPos.containing(at.subtract(ahead)), spikes, ticks, 2);
+            }
         }
         if (placed == 0) return fail(p, "hchh.no_room", "No room for ice here.");
         pose(p, "wall");
@@ -224,7 +243,7 @@ public final class HchhMoves {
     // ---------------------------------------------------------------- every tick
     /** Skating: on your own ice you are 60% faster and step up one block. */
     public static void tick(ServerPlayer p) {
-        boolean skating = p.tickCount % 2 == 0 ? HalfColdHalfHotSkill.of(p) != null && p.onGround() && HchhIce.mine(p, BlockPos.containing(p.getX(), p.getY() - 0.1, p.getZ()))
+        boolean skating = p.tickCount % 2 == 0 ? HalfColdHalfHotSkill.of(p) != null && p.onGround() && (HchhIce.mine(p, p.blockPosition()) || HchhIce.mine(p, BlockPos.containing(p.getX(), p.getY() - 0.1, p.getZ())))
                 : p.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(SKATE) != null;
         if (p.tickCount % 2 == 0) {
             var speed = p.getAttribute(Attributes.MOVEMENT_SPEED);

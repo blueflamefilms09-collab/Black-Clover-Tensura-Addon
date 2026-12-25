@@ -34,9 +34,10 @@ public final class HchhBoot {
         HchhIce.melt(p.server, p.getUUID(), p.level().dimension(), p.blockPosition(), -1);
     }
 
-    public static synchronized void init() {
+    public static synchronized void init(net.neoforged.bus.api.IEventBus modBus) {
         if (done) return;
         done = true;
+        FrostBlocks.BLOCKS.register(modBus);
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p)) return;
             HchhHeat.tick(p);

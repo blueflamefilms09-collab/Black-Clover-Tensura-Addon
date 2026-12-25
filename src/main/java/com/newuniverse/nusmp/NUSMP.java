@@ -164,7 +164,7 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.pact.PactBoot.init(modEventBus, modContainer);                                       // Silver Tongue / Mephisto: nusmp/nusmp-pact-server.toml (silverTongue)
         com.newuniverse.nusmp.skill.neworder.OrderBoot.init(modEventBus, modContainer);                                               // New Order / Themis: nusmp/nusmp-neworder-server.toml (newOrder, off by default), /neworder
         com.newuniverse.nusmp.skill.ofa.OfaBoot.init(modEventBus);
-        com.newuniverse.nusmp.skill.hchh.HchhBoot.init();
+        com.newuniverse.nusmp.skill.hchh.HchhBoot.init(modEventBus);
         com.newuniverse.nusmp.companion.CompanionBoot.init(modEventBus, modContainer);                                  // companions: the talk screen, gifts / high five / stances / pouch, followers through dimensions, speech bubbles, the sample companion (Charmy), nusmp/nusmp-companions-server.toml (companions.enabled), the packets, the events, self-tests magic.companions.*
         com.newuniverse.nusmp.sylph.SylphBoot.init(modEventBus, modContainer);                                            // the Sylph: Yuno's wind Spirit Lord, her sounds, nusmp/nusmp-sylph-server.toml (magic.sylph), the key packet, the events, self-test magic.sylph
         com.newuniverse.nusmp.spiritspace.SpiritSpaceBoot.init(modEventBus, modContainer);                                // Spirit of Space: nusmp/nusmp-spiritspace-server.toml (magic.spiritSpace), the key packet, the sounds, the events, self-test magic.spirit_space

@@ -150,3 +150,6 @@ Admin: `/skilltest grant <player> half_cold_half_hot`, `/shoto heat|info|melt`; 
 Not built: Split screen, passives, Heaven-Piercing Wall, Jet Kindling, Hell Spider, Heatwave, Phosphor and its moves, burn/frost on the body, obtain paths, theft setting.
 Also fixed: `tools/quests/spec_adv.py` crashed on an OFA "challenge" frame. Still broken: running `gen_advancements.py` would delete 12 committed arc advancements, so these four were written by hand.
 Changelog text: "Half-Cold Half-Hot, first part: ice on the right, fire on the left, and a body heat bar between them."
+
+### Look redo (owner: "basic", "weird particles", Frost Grip "not ice")
+Fire now draws Tensura's animated flame sprites, the mod's flame tongues, glow and smoke. Frost Grip and the frost run draw faceted crystals with the vanilla ice textures. New blocks `frost_path` (1..8 layers: flat path, smooth ramp) and `frost_spikes` (path edges, wall crest); models and 16 px textures written by script, not made in Blockbench/Blender.
