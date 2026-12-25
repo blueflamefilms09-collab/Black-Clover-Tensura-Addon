@@ -1,0 +1,51 @@
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior_hood
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior_leggings
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior_boots
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior_hood
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior_leggings
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior_boots
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle_hood
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle_leggings
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle_boots
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe_hood
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe_leggings
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe_boots
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak_hood
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak_leggings
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak_boots
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle_hood
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle_leggings
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle_boots
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe_hood
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe_leggings
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe_boots
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform_hood
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform_leggings
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform_boots
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat_hood
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat_leggings
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat_boots
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat_hood
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat_leggings
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat_boots
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat_hood
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat_leggings
+[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat_boots
+[03:59:16] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: bianca loaded after holding the button: true
+[03:59:23] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: bolt_thrower loaded after holding the button: false
+[03:59:30] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: crossbow_of_swift_death loaded after holding the button: false
+[03:59:37] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: dawnpiercer_crossbow loaded after holding the button: true
+[03:59:44] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: hyperborean_crossbow loaded after holding the button: true
+[03:59:51] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: needler loaded after holding the button: true
+[03:59:58] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: warlute loaded after holding the button: true

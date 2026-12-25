@@ -150,6 +150,7 @@ public class NUSMP {
         com.newuniverse.nusmp.stones.StoneBoot.init(modContainer);                  // Infinity Stone slot: the six Wave 30 stones worn in the infinity_stone slot (1B base EP), nusmp/nusmp-stones-server.toml, self-tests stones.*
         com.newuniverse.nusmp.unique.UniqueBoot.init(modContainer);                  // Unique Guardian: a destroyed 1-of-1 goes back into its loot pool, nusmp/nusmp-unique-server.toml, self-tests unique.*
         com.newuniverse.nusmp.attune.AttuneBoot.init(modEventBus, modContainer);    // meditation attunement: Beast Wills, Djinns, Devils and Spirits held together, clashing elements reject, nusmp/nusmp-attune-server.toml, /meditate, self-tests attune.*
+        com.newuniverse.nusmp.item.SheathSync.init(modEventBus);                     // which katana each player wears on the hip
         com.newuniverse.nusmp.spiritblades.SpiritBladesBoot.init(modEventBus);      // the Wind Spirit blades (creative display): Spirit of Zephyr sword and Spirit of Boreas bow, self-test magic.spirit_blades
         com.newuniverse.nusmp.sinweapons.SinWeaponBoot.init(modEventBus, modContainer);    // the five other Berserk of Gluttony weapons (Sloth axe, Envy gunblade, Vanity spear, chakrams, Seifort): self-test berserk.weapons
         com.newuniverse.nusmp.weaponpage.WeaponPageBoot.init(modEventBus);         // the Weapon page of the Codex: the two packets, the bookkeeping cleanup, self-tests weaponpage.* (client setting weaponpage.show)

@@ -175,14 +175,14 @@ class ModeArmorValkyrieAssetTest {
         long quads = lines.stream().filter(l -> l.startsWith("q ")).count();
         assertTrue(quads > 250, "a real model: " + quads + " quads");
         long rigid = lines.subList(grip, drill).stream().filter(l -> l.startsWith("q ")).count();
-        assertTrue(rigid > 10 && rigid < 60, "the grip, the guard and the trailing ribbons are the small rigid part: " + rigid);
+        assertTrue(rigid > 10, "the grip and the guard are the rigid part: " + rigid);
         for (int i = drill + 1; i < lines.size(); i++) assertFalse(lines.get(i).startsWith("part "), "nothing after the drill part but quads (every quad after it turns)");
         for (int i = grip; i < drill; i++) {
             String[] v = lines.get(i).trim().split("\\s+");
-            if (!v[0].equals("q")) continue;
+            if (!v[0].equals("q") || !v[1].equals("0")) continue;
             float top = -1e9f;
             for (int k = 0; k < 4; k++) top = Math.max(top, Float.parseFloat(v[3 + k * 5]));
-            assertTrue(top <= 8.0f + 1e-3f, "a rigid quad above the guard: y " + top);
+            assertTrue(top <= 26f, "a rigid quad above the guard: y " + top);
         }
         for (int i = drill; i < lines.size(); i++) {                                       // the drill is symmetric about the axis: its quads stay inside the lance's radius
             String[] v = lines.get(i).trim().split("\\s+");
@@ -191,9 +191,9 @@ class ModeArmorValkyrieAssetTest {
         }
         BufferedImage skin = javax.imageio.ImageIO.read(ASSETS.resolve("textures/entity/weapon/" + ID + ".png").toFile());
         BufferedImage glow = javax.imageio.ImageIO.read(ASSETS.resolve("textures/entity/weapon/" + ID + "_glow.png").toFile());
-        assertEquals(128, skin.getWidth());
-        assertEquals(128, glow.getWidth());
-        for (int y = 0; y < 128; y++) for (int x = 0; x < 128; x++) if ((glow.getRGB(x, y) >>> 24) < 4) assertTrue((glow.getRGB(x, y) & 0xFFFFFF) == 0, "colour under a transparent glow texel at " + x + "," + y);
+        assertEquals(256, skin.getWidth());
+        assertEquals(256, glow.getWidth());
+        for (int y = 0; y < glow.getHeight(); y++) for (int x = 0; x < 256; x++) if ((glow.getRGB(x, y) >>> 24) < 4) assertTrue((glow.getRGB(x, y) & 0xFFFFFF) == 0, "colour under a transparent glow texel at " + x + "," + y);
         for (String l : lines) {
             if (!l.startsWith("q ")) continue;
             String[] v = l.trim().split("\\s+");

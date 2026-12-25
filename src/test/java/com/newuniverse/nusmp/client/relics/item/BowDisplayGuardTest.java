@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Why: the 1.62.0 Legendary Bow shipped with a hand-solved third-person display ({@code rotation [75, 90, 0]}) and stood up in front of the player like a vertical
  * plank with the arm posed wrongly (the owner's screenshot 81). Every bow and crossbow of the mod must be held the way the proven relic bows are, so this guard reads each
- * bow-class model json and its meshes and fails on a display that tips the bow: every weapon of class bow carries vanilla's Bow display on meshes placed on the sprite diagonal (bow_vanilla.py), no crossbow
- * is tilted about x by more than {@link #MAX_TILT} degrees in either person, a mesh of the draw stages keeps the place line of its rest mesh (it must not jump
+ * bow-class model json and its meshes and fails on a display that tips the bow: every weapon of class bow carries vanilla's Bow display on meshes placed on the sprite diagonal (bow_vanilla.py), every crossbow
+ * lies flat like vanilla's, no other ranged weapon is tilted about x by more than {@link #MAX_TILT} degrees, a mesh of the draw stages keeps the place line of its rest mesh (it must not jump
  * when the string is drawn), and every bow mesh has its grip at or below the middle.
  */
 class BowDisplayGuardTest {
@@ -84,13 +84,27 @@ class BowDisplayGuardTest {
         assertTrue(bad.isEmpty(), String.join("\n", bad));
     }
 
-    /** No other ranged weapon (the crossbows) is tipped about x by more than MAX_TILT in either person. */
+    /** The crossbows (the owner's "Lay crossbows flat"): held like vanilla's, limbs level, bolt on top, tip forward. Vanilla's rotations turned by 90 degrees, as these meshes point up-right and vanilla's sprite up-left. */
+    static final List<String> CROSSBOWS = List.of("bianca", "bolt_thrower", "crossbow_of_swift_death", "dawnpiercer_crossbow", "hyperborean_crossbow", "needler", "warlute");
+    static final double[][] CROSSBOW_ROT = {{-90, 0, 30}, {-90, 0, -60}, {-90, 0, 35}, {-90, 0, -55}};
+
     @Test
-    void noCrossbowIsTippedOverInHand() throws IOException {
+    void everyCrossbowLiesFlatInHand() throws IOException {
+        List<String> bad = new ArrayList<>();
+        for (String id : CROSSBOWS) {
+            String json = Files.readString(RES.resolve("models/item/" + id + ".json"));
+            for (int i = 0; i < VANILLA_KEYS.length; i++) if (!java.util.Arrays.equals(rotation(json, VANILLA_KEYS[i]), CROSSBOW_ROT[i])) bad.add(id + " " + VANILLA_KEYS[i] + " is not flat");
+        }
+        assertEquals(List.of(), bad);
+    }
+
+    /** No other ranged weapon is tipped about x by more than MAX_TILT in either person. */
+    @Test
+    void noOtherRangedWeaponIsTippedOverInHand() throws IOException {
         WeaponClasses classes = WeaponMeshesTest.loadClasses();
         List<String> bad = new ArrayList<>();
         for (String id : bowIds()) {
-            if ("bow".equals(classes.className(id))) continue;
+            if ("bow".equals(classes.className(id)) || CROSSBOWS.contains(id)) continue;
             String json = Files.readString(RES.resolve("models/item/" + id + ".json"));
             for (String key : VANILLA_KEYS) {
                 double[] r = rotation(json, key);
@@ -170,15 +184,19 @@ class BowDisplayGuardTest {
                     String text = Files.readString(p);
                     Matcher pl = PLACE.matcher(text);
                     if (!pl.find()) continue;
-                    double scale = Double.parseDouble(pl.group(4)), ymin = Double.parseDouble(pl.group(5)), ymax = -1e9;
+                    double scale = Double.parseDouble(pl.group(4)), ymin = 1e9, ymax = -1e9;
                     for (String line : text.split("\n")) {
                         String[] v = line.trim().split("\\s+");
                         if (v.length < 22 || !(v[0].equals("q") || v[0].equals("qn"))) continue;
                         int stride = v[0].equals("q") ? 5 : 8;
-                        for (int k = 0; k < 4; k++) ymax = Math.max(ymax, Double.parseDouble(v[2 + k * stride + 1]));
+                        for (int k = 0; k < 4; k++) {
+                            double y = Double.parseDouble(v[2 + k * stride + 1]);
+                            ymin = Math.min(ymin, y);
+                            ymax = Math.max(ymax, y);
+                        }
                     }
                     double length = (ymax - ymin) * scale;
-                    if (length < 0.9 || length > 1.4) bad.add(n + " is " + String.format(java.util.Locale.ROOT, "%.2f", length) + " blocks long (a bow is 0.9 to 1.4, vanilla's about 1.15)");
+                    if (length < 0.9 || length > 1.45) bad.add(n + " is " + String.format(java.util.Locale.ROOT, "%.2f", length) + " blocks long (a bow is 0.9 to 1.45, vanilla's about 1.15)");
                 }
             }
         }

@@ -8,7 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 /** Why: the Black Celestial Tiger's intrinsic black lightning. This is only the skill slot (three modes, waits, icon); the rules are in {@link BlackCatAwakening}. */
 public class BlackThunderSkill extends NUSkill {
-    static final SkillText TEXT = SkillText.of("black_thunder_awakening", "Black Thunder Awakening",
+    static final SkillText TEXT = SkillText.of("black_thunder_awakening", "Black Thunder",
             "Intrinsic. Awaken the black lightning: speed, power and arcs on every hit. While awakened: Blackbolt Step and Thunder Fang.");
 
     public BlackThunderSkill() { super(SkillType.INTRINSIC, TEXT, false); }

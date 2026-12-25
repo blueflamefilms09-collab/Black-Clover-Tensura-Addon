@@ -94,4 +94,6 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Seen in a game** (client run in the session, TR Nightmares 1.0.6.6 + Nightmare Utils 0.1.0 + AkoTheEvil's Skill Tree 0.4.0.0 + Tensura 2.0.1.5; pictures `docs/previews/ingame/blackcat_*`): our ears, tail and eyes replace theirs,
   all six skills draw, the skill page lists them. **Changed after the pictures:** Shadow Prowl now also hides the charges and the aura, and the domain does not strike while prowling (both gave the player away);
   the roar's pale ring of blocks became sharp crescents. **TR Nightmares 1.0.6.6 crashes at load with Tensura 2.0.1.0** (its own mixin needs 2.0.1.5): `[with-nightmares]` swaps the version for that run only, the project still builds against 2.0.1.0.
-- **Not seen:** movement, sound, feel, two real players at once. The dodge picture sends the effect directly; the dodge rule itself is covered by the self-test. Tensura's list cuts names after about 14 letters ("Sovereign's Do...").
+- **Not seen:** movement, sound, feel, two real players at once. The dodge picture sends the effect directly; the dodge rule itself is covered by the self-test.
+- **REPLACED (names only, owner's request):** Tensura's list cuts a name after 14 letters, so Black Thunder Awakening -> Black Thunder, Predator's Mark -> Predator Mark, Celestial Instinct -> Sky Instinct, Sovereign's Domain -> Thunder Domain.
+  Ids, icons, saves and game rule ids are unchanged (`nusmpUseSovereignsDomain` and so on). `BlackCatRulesTest` guards the length.

@@ -84,8 +84,8 @@ public final class WeaponSizesSelfTests {
             if (found == 0) return SelfTests.Result.fail(id + ": no mesh at all");
             ids++;
         }
-        if (ids < 18) return SelfTests.Result.fail("only " + ids + " daggers and katanas found");
+        if (ids + rules.excluded.size() < 12) return SelfTests.Result.fail("only " + ids + " daggers and katanas found, " + rules.excluded.size() + " redesigned ones");
         if (!problems.isEmpty()) return SelfTests.Result.fail(problems.size() + " size problems, first: " + problems.get(0));
-        return SelfTests.Result.ok(ids + " daggers and katanas, " + meshes + " thickened meshes, all inside the size ranges");
+        return SelfTests.Result.ok(ids + " daggers and katanas, " + meshes + " thickened meshes, all inside the size ranges; " + rules.excluded.size() + " redesigned ones have no thickened copy");
     }
 }

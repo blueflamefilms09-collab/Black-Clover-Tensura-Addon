@@ -46,7 +46,7 @@ public final class ShishouMeshDraw {
             int rgb = ex ? ExSingularityFx.glowRgb(time) : mesh.glowRgb;                       // EX-Singularity: the glow walks through every hue (client/ExSingularityFx), not the mesh's one blue; option exSingularity.prismatic
             int r = com.newuniverse.nusmp.client.relics.item.VariantRules.channel(rgb >> 16 & 255, k), g = com.newuniverse.nusmp.client.relics.item.VariantRules.channel(rgb >> 8 & 255, k),
                     b = com.newuniverse.nusmp.client.relics.item.VariantRules.channel(rgb & 255, k);
-            WeaponRenderer.emit(p, buffers.getBuffer(SafeAdditive.additive(ex ? ExSingularityFx.PRISM_GLOW : mesh.glowTex)), mesh.layers[WeaponRenderer.GLOW], 0xFF000000 | r << 16 | g << 8 | b, 0xF000F0, OverlayTexture.NO_OVERLAY);
+            WeaponRenderer.emit(p, buffers.getBuffer(SafeAdditive.additive(ex ? ExSingularityFx.prismGlow() : mesh.glowTex)), mesh.layers[WeaponRenderer.GLOW], 0xFF000000 | r << 16 | g << 8 | b, 0xF000F0, OverlayTexture.NO_OVERLAY);
         }
         if (glowStrength > 0.9f && alpha > 0.9f && mesh.glowTex != null && ExSingularityFx.enabled()) ExSingularityFx.extras(pose, buffers, mesh, time);          // EX-Singularity: the blade veil and the orbiting shards (not on a dormant or veiled sword)
         pose.popPose();

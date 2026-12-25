@@ -141,7 +141,7 @@ public final class BlackCatArts {
         return true;
     }
 
-    /** A melee hit: Shadow Prowl's opening blow and Predator's Mark. */
+    /** A melee hit: Shadow Prowl's opening blow and Predator Mark. */
     static float strike(ServerPlayer p, LivingEntity t, float amount) {
         if (rank(p) < 2 || t.invulnerableTime > 10) return amount;          // a hit that does nothing uses nothing up
         BlackCatConfig c = BlackCatConfig.get();
@@ -231,7 +231,7 @@ public final class BlackCatArts {
         BlackCatArtSkill.rest(i, c.roarWaitSeconds);
     }
 
-    /** Sovereign's Domain, once a second from the awakening. */
+    /** Thunder Domain, once a second from the awakening. */
     static void domain(ServerPlayer p) {
         if (!has(p, BlackCatSkills.SOVEREIGNS_DOMAIN)) return;
         BlackCatConfig c = BlackCatConfig.get();

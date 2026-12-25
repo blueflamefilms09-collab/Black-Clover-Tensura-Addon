@@ -32,6 +32,10 @@ public final class ExSingularityFx {
 
     /** The sword's glow skin made tint-neutral (tools/gen_ex_singularity_assets.py): the cyan map of Shishou's mesh could only ever make a dim cyan-ish red or green, this one takes every hue. */
     public static final ResourceLocation PRISM_GLOW = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/weapon/shishou_prism_glow.png");
+    private static final ResourceLocation PRISM_GLOW_OLD = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/weapon/classic_relic/shishou_prism_glow.png");
+
+    /** The prism glow painted for the sword that is drawn now (the redesign, or the old look of vassalForms.classicKatanas). */
+    public static ResourceLocation prismGlow() { return RemadeLooks.on("shishou") ? PRISM_GLOW : PRISM_GLOW_OLD; }
 
     /** The extra passes are skipped beyond this many blocks from the camera. */
     public static final double FAR_BLOCKS = 24.0;
@@ -53,7 +57,7 @@ public final class ExSingularityFx {
     public static boolean enabled() { return com.newuniverse.nusmp.client.ex.ExSingularityOptions.prismatic(); }
 
     /** The glow texture of a draw: the neutral prism map for the EX-Singularity sword, the mesh's own for everything else. */
-    public static ResourceLocation glowTex(String id, WeaponRenderer.Mesh mesh) { return applies(id) ? PRISM_GLOW : mesh.glowTex; }
+    public static ResourceLocation glowTex(String id, WeaponRenderer.Mesh mesh) { return applies(id) ? prismGlow() : mesh.glowTex; }
 
     /** The colour of the main glow pass at this time (replaces the mesh's own glow colour). */
     public static int glowRgb(float time) { return ExSingularity.glowRgb(time); }
