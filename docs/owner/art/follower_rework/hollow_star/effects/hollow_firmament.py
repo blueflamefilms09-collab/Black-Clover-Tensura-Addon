@@ -1,48 +1,47 @@
-"""Hollow Firmament (domain, radius 12): she closes the sky. A dome of dead stars, gold links and night plates; dead stars drop inside it"""
+"""Hollow Firmament (domain, radius 12): she closes the sky. Four constellations and four night plates over a broken gold ring; dead stars drop inside it"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from star_shapes import *
-DURATION, MOMENTS, SIZE, CENTER, YAW = 80, (12, 38, 67), 27, (0, 4.9, 0), -30
-R, H, N = 12., 9.5, 7
-def pose(t): k = ease(t / 14); return {"arm_r": [30 + 120 * k, 12, 0], "arm_l": [10 + 90 * k, 30 * k, 0]}
-def node(ring, k, t):
-    """0 = on the ground circle, 1 = shoulder of the dome, 2 = crown. The rows turn against each other, slowly."""
-    a = tau * k / N + (0, pi / N, 0)[ring] + t * (.004, -.006, .012)[ring]; return polar((0, 0, 0), a, (R, R * .80, R * .36)[ring], (.45, H * .60, H * .95)[ring])
+DURATION, MOMENTS, SIZE, CENTER, YAW = 80, (12, 40, 67), 27, (0, 4.7, 0), -30
+R, H, GAP = 12., 9.8, 60
+def pose(t): k = ease(t / 14); return {"arm_r": [30 + 120 * k, 20, 0], "arm_l": [10 + 90 * k, 30 * k, 0]}
+def sky(az, el, r=R): a, e = az * pi / 180, el * pi / 180; return (cos(a) * cos(e) * r, sin(e) * r * H / R, sin(a) * cos(e) * r)
+# stars as (degrees sideways, degrees up), the first one is the brightest; links between them. The wide opening towards 60 degrees is the gap, as in her halo
+SIGNS = ((((0, 47), (-24, 50), (-13, 24), (10, 18), (25, 44)), ((1, 2), (2, 0), (0, 3), (3, 4))),
+         (((-18, 58), (-7, 45), (-3, 29), (6, 16), (19, 13), (24, 26)), ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5))),
+         (((-20, 13), (-24, 32), (-11, 38), (0, 46), (7, 33), (24, 39), (22, 57)), ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 3))),
+         (((0, 60), (1, 42), (0, 12), (-22, 35), (21, 47)), ((0, 1), (1, 2), (3, 1), (1, 4))))   # the crooked W, the hook, the ladle, the swan
 def effect(m, t):
-    end = clamp((t - 58) / 20); rise = [ease((t - s) / 12) for s in (0, 6, 12)]; P = []
-    for ring in range(3):                                        # the stars climb out of the ground circle into their places, and drop when it ends
-        for k in range(N):
-            q = node(ring, k, t); s = polar((0, 0, 0), atan2(q[2], q[0]), R, .3); p = mix(s, q, rise[ring]); f = clamp(end * 1.5 - .4 * rnd(k, ring)); P.append((p[0], max(.25, p[1] * (1 - fall(f))), p[2]))
-    at = lambda ring, k: P[ring * N + k % N]; size = lambda ring: (.42, .36, .27)[ring] * rise[ring] * (1 - clamp((t - 72) / 8))
-    for ring in range(3):
-        for k in range(N):
-            s = size(ring)
-            if ring == 1 and k % 2: gold_star(m, at(1, k), s * 1.6, t * .05 + k)
-            else: dead_star(m, at(ring, k), s, t * (.05, -.07)[k & 1] + k, ring < 2)
-    dead_star(m, (0, H * 1.04 - 9 * fall(end * 1.3), 0), .85 * ease((t - 16) / 10) * (1 - clamp((t - 72) / 8)), t * .04)                   # the hollow star that closes the crown
-    # links: ground to shoulder in zigzag, shoulder to crown; at the end each is reeled in to its lower star
-    snap = ease((t - 56) / 9); draw = [ease((t - 10) / 9), ease((t - 16) / 9)]
-    def tie(a, b, k, half, col):
-        if snap >= .97: return
-        if snap <= 0: link(m, a, b, k, half, col, False)
-        else: link(m, a, b, 1 - snap, half, col, False)
-    for k in range(N):
-        tie(at(0, k), at(1, k), draw[0], .06, GOLD); tie(at(0, k + 1), at(1, k), draw[0], .06, GOLD); tie(at(1, k), at(2, k), draw[1], .045, LILAC); tie(at(1, k), at(2, k + 1), draw[1], .045, LILAC); tie(at(2, k), at(2, k + 1), draw[1], .06, GOLD)
-    # the void between them: slabs of dark night glass with stars in it, one in every field. You see through them, so nobody is hidden. They sink and tip out at the end
-    close = ease((t - 14) / 12); tip = ease((t - 60) / 18); s = .90 * close * (1 - clamp((t - 61) / 13))
-    for k in range(N if s > .05 else 0):
-        for low, (a, b, c) in enumerate(((at(1, k), at(1, k + 1), at(2, k + 1)), (at(0, k), at(0, k + 1), at(1, k)))):
-            mid = tuple(sum(v) / 3 for v in zip(a, b, c)); o = (mid[0] / R, .35, mid[2] / R); mid = add(add(mid, o, 2.2 * tip), (0, -1, 0), 1.2 * tip); q = [add(mid, add(v, tuple(sum(w) / 3 for w in zip(a, b, c)), -1), s) for v in (a, b, c)]
-            if low: q[2] = add(q[2], o, 1.2 * tip)
-            back = [add(v, o, .25) for v in q]; col = (0xA80A0624, 0x9A1A1442)[low]
-            for f, n in ((q, tuple(-i for i in o)), (back, o)): m.face([f[0], f[1], f[2], f[2]], col, n)
-            u, v = q[0], q[1]; m.face([u, v, back[1], back[0]], VIOLET, add(mix(u, v, .5), q[2], -1), False)                                 # the lit lower edge of the slab
-            if low and k % 3 == 0: p = add(mix(mix(q[0], q[1], .25 + .5 * rnd(k)), q[2], .25 + .3 * rnd(k, 4)), o, .12); m.gem(p, (0, 1, 0), .13, .7, PALE, 0, lit=False)
-    # the pulses: a dead star drops from the crown every twenty ticks and cracks open on the ground
+    end = clamp((t - 58) / 21); drift = t * .12; last = 1 - clamp((t - 71) / 9)
+    # the closing circle: a raised gold ring with one gap, already on the ground while the stars climb out of it
+    broken_ring(m, (0, 0, 0), R, 12, 2, (GAP + 28) * pi / 180, .24, .34 * last, GOLD, t / 13, False, DEEP)
+    top = (0, H * 1.03 - 8.6 * fall(end * 1.35), 0); snap = smooth((t - 56) / 9)
+    for s, (stars, ties) in enumerate(SIGNS):
+        mid = GAP + 53 + 72 * s + drift; rise = [ease((t - 1.2 * s - .8 * i) / 15) for i in range(len(stars))]; P = []
+        for i, (a, e) in enumerate(stars): q = sky(mid + a, e * rise[i] + 2); f = fall(clamp(end * 1.5 - .45 * rnd(i, s))); P.append((q[0], max(.35, q[1] * (1 - f)), q[2]))
+        for i, p in enumerate(P): (gold_star(m, p, 1.15 * rise[i] * last, t * .05 + s, PALE) if i == 0 else spark(m, p, (.27, .22, .30)[i % 3] * rise[i] * last, t * (.05, -.07)[i & 1] + i))
+        draw = [ease((t - 7 - 2.2 * n) / 9) * (1 - snap) for n in range(len(ties))]
+        for (a, b), k in zip(ties, draw): link(m, P[a], P[b], k, .10, GOLD, False)
+        high = max(range(len(P)), key=lambda i: stars[i][1]); link(m, P[high], mix(P[high], top, .84), ease((t - 18) / 9) * (1 - snap), .06, LILAC, False)                 # its highest star holds the crown
+    dead_star(m, top, 1.35 * ease((t - 13) / 11) * last, t * .04)
+    # the night between them: four solid plates with a lit violet edge and stars standing out of them; at the end each breaks into three thick pieces
+    close = ease((t - 13) / 12) * last; br = smooth((t - 59) / 16)
+    for k in range(4 if close > .05 else 0):
+        a = GAP + 89 + 72 * k + drift; lo, hi = (17, 44) if k % 2 else (24, 52); o = norm(sky(a, (lo + hi) / 2 * .9)); q = [sky(a + u, e, R - .3) for u, e in ((-10, lo), (9, lo + 3), (11, hi - 4), (-8, hi))]; mid = mul(tuple(sum(v[i] for v in q) for i in range(3)), .25)
+        if br <= 0:
+            slab(m, [add(mid, add(v, mid, -1), close) for v in q], o, .42, 0xE01A1442, VIOLET, 0xE0140E34, True)
+            near = .36 if sum((m.eye[i] - mid[i]) * o[i] for i in range(3)) > 0 else -.36                # the stars stand out on the side that is looked at
+            for j in range(2): spark(m, add(mix(mix(q[0], q[1], .27 + .46 * j), mix(q[3], q[2], .27 + .46 * j), .42 + .16 * ((j + k) % 2)), o, near), .26 * close, j + k, (PALE, LILAC)[j])
+        else:
+            hub = mix(mid, q[k % 4], .15)
+            for j, piece in enumerate(([hub, q[0], q[1]], [hub, q[1], q[2]], [hub, q[2], q[3], q[0]])):
+                pm = mul(tuple(sum(v[i] for v in piece) for i in range(3)), 1 / len(piece)); go = add(mul(add(pm, mid, -1), .9 * br), o, 1.3 * br * rnd(j, k)); y = max(.5, pm[1] * (1 - fall(clamp(br * 1.1 - .2 * rnd(k, j))))); c = (pm[0] + go[0], y, pm[2] + go[2]); lean = add(o, (0, 1, 0), 1.6 * br * (rnd(j, k + 3) - .2))
+                slab(m, [add(c, add(v, pm, -1), .93 * close) for v in piece], norm(lean), .42, 0xE01A1442, VIOLET, 0xE0140E34)
+    # the pulses: a dead star drops from the crown every eight ticks and breaks open on the ground
     for i in range(3):
-        u = t - 24 - 13 * i
-        if 0 < u < 19:
-            a = 2.1 + i * 2.4; spot = polar((0, 0, 0), a, 4.6 + 1.6 * i, .35); f = fall(u / 9)
-            if u < 10: c = (spot[0], H * .9 * (1 - f) + .4, spot[2]); dead_star(m, c, .5, u * .3); link(m, add(c, (0, .5, 0)), add(c, (0, .5 + 2.2 * f, 0)), 1, .06, LILAC, False)
+        u = t - 24 - 8 * i
+        if 0 < u < 22:
+            a = (1.75, .35, 3.6)[i]; spot = polar((0, 0, 0), a, 5.4 + 1.2 * i); f = clamp(u / 11) ** 1.6; b = ease((u - 11) / 11)
+            if u < 11: c = (spot[0], H * .85 * (1 - f) + .8, spot[2]); dead_star(m, c, 1.1, u * .25 + i, False); l = 1.0 + 3.2 * f; m.gem(add(c, (0, .8 + l * .4, 0)), (0, 1, 0), .34, l, LILAC, u * .2, lit=False)
             else:
-                b = ease((u - 10) / 9); m.ring((spot[0], .12, spot[2]), (0, 1, 0), .5 + 1.5 * b, .10 * (1 - b) + .02, VIOLET, 10, False)
-                for j in range(4): turned(m, polar(spot, tau * j / 4 + i, .3 + 1.3 * b, .9 * sin(pi * b)), .2 * (1 - b) + .03, j + u * .2, .6, DEAD)
+                broken_ring(m, spot, .9 + 2.0 * b, 5, 1, i, .24, .75 * (1 - b) + .02, VIOLET, lit=False)
+                for j in range(3): turned(m, polar(spot, tau * j / 3 + i, .5 + 1.9 * b, 2.0 * sin(pi * b * .95) + .2), .50 * (1 - b) + .04, j + u * .2, .6, (DEAD, ASH, VIOLET)[j], j < 2)

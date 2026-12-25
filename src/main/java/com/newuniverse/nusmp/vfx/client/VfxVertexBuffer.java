@@ -141,6 +141,18 @@ public final class VfxVertexBuffer {
         quadRaw(tex, blend, p0.x, p0.y, p0.z, p1.x, p1.y, p1.z, p2.x, p2.y, p2.z, p3.x, p3.y, p3.z, u0, v0, u1, v1, c0, c1);
     }
 
+    /** Four corners from an array (x, y, z each, starting at {@code k}), one flat texel, a colour for each corner. */
+    public void quad(ResourceLocation tex, VfxBlend blend, float[] p, int k, float u, float v, int c0, int c1, int c2, int c3) {
+        if (!hasBudget(4)) return;
+        Batch b = batch(tex, blend);
+        if (b.flat && !FlatProps.drawFlat()) return;
+        activationVertices += 4;
+        b.add(p[k], p[k + 1], p[k + 2], u, v, c0);
+        b.add(p[k + 3], p[k + 4], p[k + 5], u, v, c1);
+        b.add(p[k + 6], p[k + 7], p[k + 8], u, v, c2);
+        b.add(p[k + 9], p[k + 10], p[k + 11], u, v, c3);
+    }
+
     /** The same quad from plain floats (no vectors to build): the shapes below use it. */
     private void quadRaw(ResourceLocation tex, VfxBlend blend,
                          float x0, float y0, float z0, float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3,

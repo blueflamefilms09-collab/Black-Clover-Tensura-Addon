@@ -15,7 +15,7 @@ class Empress(P.Follower):
         super().__init__(path); s = json.load(open(path)); self.weapon_quads = 0
         if "veilbow" in s: self.bow(s["veilbow"] == "new", s.get("stage", ""))
     def bow(self, new, stage):
-        self.parts = [p for p in self.parts if len(p) == 5]; w = BOW.load("veilbow", new, stage, 20); d = os.path.join(BOW.OUT, "mesh") if new else os.path.join(P.ASSETS, "textures", "entity", "weapon")
+        self.body = getattr(self, "body", None) or self.parts; self.parts = list(self.body); w = BOW.load("veilbow", new, stage, 20); d = os.path.join(BOW.OUT, "mesh") if new else os.path.join(P.ASSETS, "textures", "entity", "weapon")
         tex, glow = (np.asarray(P.Image.open(os.path.join(d, "veilbow%s.png" % e)).convert("RGBA"), float) for e in ("", "_glow")); q = BOW.in_hand(w, (0, 0, 0)); self.weapon_quads = len(q)
         for ly, p, _ in q: self.parts.append(("arm_r", p[:, :3] * (-1, 1, -1), p[:, 3:5], glow if ly == 2 else tex, "add" if ly == 2 else "solid"))
 P.Follower = Empress

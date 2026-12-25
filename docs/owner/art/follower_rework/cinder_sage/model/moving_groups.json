@@ -2,16 +2,16 @@
  "beard": {
   "bone": "x_head",
   "cubes": [
-   8,
-   9
+   7,
+   8
   ],
   "file": "cinder_sage_parts"
  },
  "tail": {
   "bone": "x_head",
   "cubes": [
-   11,
-   14
+   10,
+   12
   ],
   "file": "cinder_sage_parts"
  },
@@ -19,27 +19,11 @@
   "bone": "x_body",
   "cubes": [
    0,
-   2
+   5
   ],
   "file": "cinder_sage_parts"
  },
- "train_middle": {
-  "bone": "armorBody",
-  "cubes": [
-   3,
-   3
-  ],
-  "file": "cinder_sage_armour"
- },
  "train_right": {
-  "bone": "armorBody",
-  "cubes": [
-   4,
-   4
-  ],
-  "file": "cinder_sage_armour"
- },
- "train_left": {
   "bone": "armorBody",
   "cubes": [
    5,
@@ -47,19 +31,27 @@
   ],
   "file": "cinder_sage_armour"
  },
+ "train_left": {
+  "bone": "armorBody",
+  "cubes": [
+   6,
+   6
+  ],
+  "file": "cinder_sage_armour"
+ },
  "half_cloak": {
   "bone": "armorLeftArm",
   "cubes": [
-   1,
-   2
+   4,
+   5
   ],
   "file": "cinder_sage_armour"
  },
  "censer": {
   "bone": "armorRightLeg",
   "cubes": [
-   1,
-   3
+   2,
+   2
   ],
   "file": "cinder_sage_armour"
  }

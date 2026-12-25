@@ -1,32 +1,33 @@
 {
- "name": "AFTER, empty hands (the hide, vest and kilt without the weapons)",
+ "name": "AFTER, empty hands",
  "skin": "../model/stonehide.png",
  "pose": {
   "arm_r": [
-   -4,
+   -3,
    10,
    0
   ],
   "arm_l": [
-   6,
+   4,
    10,
    0
   ],
   "leg_r": [
-   -6,
-   3,
+   -4,
+   1,
    0
   ],
   "leg_l": [
-   8,
-   3,
+   5,
+   1,
    0
   ]
  },
  "pieces": [
   {
    "geo": "../model/stonehide_parts.geo.json",
-   "tex": "../model/stonehide_parts.png"
+   "tex": "../model/stonehide_parts.png",
+   "glow": "../model/stonehide_parts_glow.png"
   },
   {
    "geo": "../model/stonehide_armour.geo.json",
@@ -34,5 +35,5 @@
    "glow": "../model/stonehide_armour_glow.png"
   }
  ],
- "weapons": []
+ "held": []
 }

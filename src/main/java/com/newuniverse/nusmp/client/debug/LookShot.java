@@ -1,0 +1,197 @@
+package com.newuniverse.nusmp.client.debug;
+
+import com.newuniverse.nusmp.gacha.GachaCards;
+import com.newuniverse.nusmp.gacha.GachaEntities;
+import com.newuniverse.nusmp.gacha.GachaFollowerEntity;
+import com.newuniverse.nusmp.skill.kit.FollowerFx;
+import com.newuniverse.nusmp.skill.kit.KitCatalog;
+import com.newuniverse.nusmp.vfx.VfxSpawn;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+/**
+ * The scene {@code looks} of the client screenshot run (commit tokens [clientshot] [shot-looks]): every follower with a kit from the front and the back, then every approved move effect at two moments, cast by its own follower at
+ * an armour stand. The pictures are in the artifact of the run ({@code look_*}, {@code fx_*}). Only ever started by {@link ClientShot}.
+ */
+final class LookShot {
+    private LookShot() {}
+
+    private static final List<Entity> OUT = new ArrayList<>();      // server thread only
+    private static List<String> cards;
+    private static int step = -1, part;
+
+    /** One step; returns the ticks to wait before the next, or -1 when the scene is over. */
+    static int next(Minecraft mc) {
+        if (cards == null) {
+            cards = KitCatalog.ALL.stream().map(k -> k.card()).filter(c -> GachaCards.index(c) >= 0).toList();
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            mc.options.hideGui = true;
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingHealEvent e) -> told(e.getEntity(), "healed " + e.getAmount()));
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) -> told(e.getEntity(), "hurt " + e.getAmount() + " by " + e.getSource()));
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) -> { if (e.getEntity() instanceof GachaFollowerEntity f) watch(f); });
+            server(mc, sp -> {
+                var src = sp.createCommandSourceStack().withPermission(2).withSuppressedOutput();
+                for (String c : new String[]{"time set 3000", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamemode creative @s", "clear @s", "kill @e[type=!player]"}) sp.server.getCommands().performPrefixedCommand(src, c);
+                sp.teleportTo(sp.serverLevel(), 0.5, sp.getY(), 0.5, 0f, 6f);
+            });
+            return 60;
+        }
+        mc.getToasts().clear();
+        if (icons <= 5) return icons(mc);
+        int moves = FollowerFx.moves().size();
+        if (part == 0) {
+            if (++step >= cards.size() + moves) return -1;
+            if (step < cards.size()) {
+                String card = cards.get(step);
+                server(mc, sp -> { sp.teleportTo(sp.serverLevel(), 0.5, sp.getY(), 0.5, 0f, 10f); clear(); place(sp, card, 1.5, 3.4, 150f); place(sp, card, -1.5, 3.4, -30f); });
+                part = 1;
+                return 16;
+            }
+            FollowerFx.Move m = FollowerFx.moves().get(step - cards.size());
+            server(mc, sp -> {
+                clear();
+                GachaFollowerEntity f = place(sp, owner(m), 4, 8.5, 90f);
+                LivingEntity foe = EntityType.ARMOR_STAND.create(sp.serverLevel());
+                if (f == null || foe == null) return;
+                foe.moveTo(-2.5, sp.getY(), 9, -90f, 0f);
+                sp.serverLevel().addFreshEntity(foe);
+                OUT.add(foe);
+            });
+            part = 2;
+            return 14;
+        }
+        if (part == 1) {
+            ClientShot.shot(mc, "look_" + cards.get(step));
+            part = 0;
+            return 1;
+        }
+        FollowerFx.Move m = FollowerFx.moves().get(step - cards.size());
+        if (part == 2) {
+            server(mc, sp -> {
+                if (OUT.size() < 2 || !(OUT.get(0) instanceof GachaFollowerEntity f) || !(OUT.get(1) instanceof LivingEntity foe)) return;
+                Vec3 look = foe.position().subtract(f.position()).normalize();
+                VfxSpawn.send(sp.serverLevel(), FollowerFx.payload(m, f, look, foe.position(), 7, List.of(foe), (float) Math.max(2, m.active().radius())));
+            });
+            part = 3;
+            return Math.round(m.ticks() * 0.4f);
+        }
+        ClientShot.shot(mc, "fx_" + m.active().id() + (part == 3 ? "_1" : "_2"));
+        part = part == 3 ? 4 : 0;
+        return part == 4 ? Math.round(m.ticks() * 0.3f) : 1;
+    }
+
+    private static int icons;
+    /** Every follower skill icon, drawn by its path like the skill lists do: two moments of the new ones, then the old ones behind the setting. */
+    private static int icons(Minecraft mc) {
+        var setting = com.newuniverse.nusmp.client.skillicons.SkillIconOptions.NEW_FOLLOWER_ICONS;
+        switch (icons++) {
+            case 0 -> { mc.setScreen(new IconSheet()); return 40; }
+            case 1 -> { ClientShot.shot(mc, "icons_new_1"); return 20; }
+            case 2 -> { ClientShot.shot(mc, "icons_new_2"); setting.set(false); return 40; }
+            case 3 -> { ClientShot.shot(mc, "icons_old"); setting.set(true); return 40; }
+            case 4 -> { ClientShot.shot(mc, "icons_new_again"); return 1; }
+            default -> { mc.setScreen(null); return 10; }
+        }
+    }
+
+    private static final class IconSheet extends net.minecraft.client.gui.screens.Screen {
+        private final List<net.minecraft.resources.ResourceLocation> at = new ArrayList<>();
+        IconSheet() {
+            super(net.minecraft.network.chat.Component.empty());
+            for (String n : new String[]{"wave_lash", "pearl_ward", "tidecallers_dominion"}) add(n);
+            for (var k : KitCatalog.ALL) for (var r : k.rows()) { add(r.id()); for (var a : r.actives()) add(a.id()); }
+        }
+        private void add(String id) {
+            var p = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/" + id + ".png");
+            if (!at.contains(p) && Minecraft.getInstance().getResourceManager().getResource(p).isPresent()) at.add(p);
+        }
+        @Override public boolean isPauseScreen() { return false; }
+        @Override public void render(net.minecraft.client.gui.GuiGraphics g, int mx, int my, float pt) {
+            g.fill(0, 0, width, height, 0xFF14161E);
+            int s = 32;
+            while (s > 8 && (width / (s + 2)) * (height / (s + 2)) < at.size()) s--;
+            int cols = Math.max(1, width / (s + 2));
+            for (int i = 0; i < at.size(); i++) g.blit(at.get(i), 1 + i % cols * (s + 2), 1 + i / cols * (s + 2), s, s, 0f, 0f, 32, 32, 32, 32);
+        }
+    }
+
+    private static String owner(FollowerFx.Move m) {
+        for (var k : KitCatalog.ALL) for (var r : k.rows()) if (r.actives().contains(m.active())) return k.card();
+        return cards.get(0);
+    }
+
+    private static int seen;
+    private static int soulOf = -1;                                  // server thread only
+    private static double soul;
+    /** Tensura's spiritual damage and healing fire no damage or heal event: log the red flash on the client and every change of the spiritual health on the server. */
+    private static void watch(GachaFollowerEntity f) {
+        String what = null;
+        if (f.level().isClientSide) {
+            if (f.hurtTime == 9 || f.deathTime == 1) what = "turns red, hurtTime " + f.hurtTime + " deathTime " + f.deathTime;
+        } else if (!OUT.isEmpty() && OUT.get(0) == f) {
+            var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(f);
+            if (ex == null) return;
+            double now = ex.getSpiritualHealth();
+            if (soulOf == f.getId() && now != soul) what = "spiritual health " + soul + " -> " + now + ", last damage " + f.getLastDamageSource() + ", effects " + f.getActiveEffects();
+            soulOf = f.getId();
+            soul = now;
+        }
+        if (what != null && ++seen <= 400) com.mojang.logging.LogUtils.getLogger().info("[clientshot] watch {} tick {} {}", f.cardInfo().id(), f.tickCount, "max health " + f.getMaxHealth() + ", " + what);
+    }
+
+    private static int told;
+    /** Who heals or hurts a follower that only stands there: the first cases with the code that did it. */
+    private static void told(LivingEntity who, String what) {
+        if (!(who instanceof GachaFollowerEntity f) || f.level().isClientSide) return;
+        StackTraceElement[] st = new Throwable().getStackTrace();
+        for (StackTraceElement x : st) if (x.getMethodName().equals("syncEnergy")) return;            // Tensura raises the health with the EP right after the call: known
+        if (++told > 60) return;
+        StringBuilder sb = new StringBuilder(f.cardInfo().id()).append(" tick ").append(f.tickCount).append(" health ").append(f.getHealth()).append('/').append(f.getMaxHealth()).append(' ').append(what);
+        for (int i = 2, n = 0; i < st.length && n < 9; i++) if (!st[i].getClassName().contains("neoforged")) { sb.append(" < ").append(st[i].getClassName().replaceAll(".*\\.", "")).append('.').append(st[i].getMethodName()); n++; }
+        com.mojang.logging.LogUtils.getLogger().info("[clientshot] {}", sb);
+    }
+
+    private static void clear() {
+        OUT.forEach(Entity::discard);
+        OUT.clear();
+    }
+
+    private static GachaFollowerEntity place(ServerPlayer sp, String card, double x, double z, float yaw) {
+        ServerLevel level = sp.serverLevel();
+        GachaFollowerEntity f = GachaEntities.FOLLOWER.get().create(level);
+        if (f == null) return null;
+        f.setup(sp.getUUID(), GachaCards.index(card), 0, 100000);
+        f.setNoAi(true);
+        f.moveTo(x, sp.getY(), z, yaw, 0f);
+        f.setYBodyRot(yaw);
+        f.setYHeadRot(yaw);
+        f.setCustomName(null);
+        level.addFreshEntity(f);
+        OUT.add(f);
+        return f;
+    }
+
+    private static void server(Minecraft mc, Consumer<ServerPlayer> run) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) return;
+        var id = mc.player.getUUID();
+        server.execute(() -> {
+            ServerPlayer sp = server.getPlayerList().getPlayer(id);
+            try {
+                if (sp != null) run.accept(sp);
+            } catch (RuntimeException | LinkageError ex) {
+                com.mojang.logging.LogUtils.getLogger().error("[clientshot] the look scene threw", ex);
+            }
+        });
+    }
+}

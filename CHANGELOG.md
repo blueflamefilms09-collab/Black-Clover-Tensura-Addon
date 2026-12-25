@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.42.0: Sixteen gacha followers with new looks, effects and icons
+
+- **NEW:** 52 follower moves have an effect of their own, and the follower takes the pose of the move while it plays.
+- **REPLACED (approved by the owner):** the looks of 16 followers (Aurora Maid, Cinder Sage, Clockwork, Crimson Sovereign, Dawnbreaker, Ember Archmage, Fenrir, Gale Lancer, Hollow Star, Last Bulwark, Moonblade, Stonehide, Veil Empress, Void Fletcher, War Doll, Winterfang), with moving hair, capes, wings and weapons; the icons of 104 follower skills, the 38 Unique and Ultimate ones move.
+- **FIXED:** a follower you had just called could hurt itself with Insanity for about four seconds.
+- **KEPT:** every old look, effect and icon. Client settings `followers.newLooks`, `followers.newEffects` and `skillIcons.newFollowerIcons` bring them back. Damage, costs, cooldowns and hit moments are the same, and followers keep the extra health Tensura gives them for their EP.
+- **ADMIN:** `/multiverse gacha card <player> <card>` gives a card and calls its follower; `/multiverse gacha effect <move>` plays an effect without damage or cost.
+- **COST:** server: one packet per cast, one energy sync per call. Client: 8 followers a frame in full (at most 2,700 faces each), 16 reduced, the rest at most 430; 12 effects a frame in full (at most 512 faces each); 104 map lookups a second for the icons.
+- **NOT DONE / caveats:** made by Python and Blender scripts, not modelled by hand. Seen in the game in still pictures; movement and sound were not judged. A player who casts one of these moves gets the effect but not the pose.
+
 ## 7.41.0: The Wizard Tower (great tower, three roads, classes) and its people
 
 ### The people of the tower (approved by the owner)

@@ -6,11 +6,12 @@
 |---|---|
 | `renders/look_before_after.png` | today above, proposal A below, same scale |
 | `renders/look_after_wolf.png` | proposal B, same outfit with the card's wolf face |
-| `renders/look_close.png`, `look_close_wolf.png` | face, left side, mane and tail |
+| `renders/look_close.png`, `look_close_wolf.png` | face, right shoulder, left side, mane, tail, ears, and each fist on the wrapped grip |
+| `renders/look_silhouettes.png` | Winterfang and Fenrir as black shapes |
 | `renders/look_swing_test.png` | arms and legs at 45 degrees |
-| `renders/effect_white_hunt.png`, `effect_hoarfrost_leap.png`, `effect_maw_bite.png` | four moments each, dusk and daylight |
+| `renders/effect_white_hunt.png`, `effect_hoarfrost_leap.png`, `effect_maw_bite.png` | four moments each, dusk and daylight; plus one wolf close, and the paw from above |
 
-**Question for the owner: face A or face B?** A keeps the human face you approved. B follows the card (snout, tongue, white chest fur) and costs 2 cubes more.
+**Question for the owner: face A or face B?** A keeps the human face you approved. B follows the card (snout with two fangs, small tongue, white chest fur) and costs 2 cubes more.
 
 ## 1. Today, against the standard
 
@@ -18,7 +19,7 @@
 |---|---|---|
 | Outline | box head with two ears; the card's great mane, braid and one-sided pelt are missing | fails |
 | Hair | flat hat layer and one strip | fails |
-| Tail | big, and it wags | good: kept, now nine blocks along a smooth curve, plus two tufts |
+| Tail | big, and it wags | good: kept, now seven blocks on one even arc, plus two tufts |
 | Armour | same shape on both sides, plain blocks | falls short |
 | Face, colours, rime marks | good | kept |
 | Weapon | two Rimefang Daggers, already in the hands | kept, shown in the version of the weapon rework |
@@ -27,45 +28,50 @@
 
 ## 2. The new look
 
-- **Head:** a mane in rows of locks from the brow to the shoulder blades, each at its own angle; tall ears; a braid with an ice bead on the right side.
-- **Left shoulder:** the great pelt in three layers. **Right shoulder:** a stepped steel plate over a fur roll.
-- **Body:** crossed straps with a steel ring, belt with an ice star, runes on the front cloth, a torn blue streamer on the back.
+- **Head:** a mane of single locks, 2 to 4 pixels wide, in two overlapping rows at the back, each with its own angle, length and stepped tip; broad pointed ears turned outwards, pink over both lower steps; a braid with an ice bead on the right side.
+- **His own sign, against Fenrir:** the great pelt over the whole left arm. It is wider and hangs lower than the right shoulder, so his outline is lopsided. Fenrir's shape is a wide, tufted mane with hanging chains.
+- **Left shoulder:** the great pelt, joined to a fur collar that lies on the collarbone, under the chin. **Right shoulder:** a dark steel plate in two steps with a pale edge, over a full roll of fur.
+- **Body:** crossed straps with a steel ring, belt with a six-armed ice star, a torn blue streamer on the back.
+- **Front cloth:** two halves, one on each leg, in the shipped mid blue with the shipped pale border on both sides and along the torn hem. 5 pixels wide instead of 6, 8 long instead of 9.
 - **Arms and legs:** bracers with fur, leather and one steel plate; shin plates, fur boots with claws.
-- **Daggers:** a copy of `../weapons/rimefang_orrery` for the renders. Port from that folder, not from here.
+- **Daggers:** a copy of the newest `../weapons/rimefang_orrery/export` for the renders. Port from that folder, not from here.
 
-**Hold:** the hand is on the wrapped grip and the blade points forward, square to the arm. That is the angle of the mod's third-person item values (45 + 55 degrees), the same in both sheets. The preview tool sets it by hand, so the real grip must be checked in the game.
+**Hold.** The fist sits at 12 % of the dagger's length, the same as the shipped dagger. An older sheet used 20 % for the new one; that was a mistake in the preview file and is gone. The sheets now also hang both daggers where the game hangs a held item (10/16 below the shoulder joint, 2/16 forward), before and after alike, blade forward and square to the arm. The two "fist" pictures show the hand at the wrapped grip. The preview sets this by script, so the real hold must still be checked in the game.
+
+**Glow of the daggers.** The preview tool adds the glow at full strength, which turned the blades into flat cyan flames. All sheets now draw it at 30 %, before and after alike. The old close view had it switched off, which is why those daggers were dark. How strong it is in the game is not decided here.
 
 | Number | A | B | Limit |
 |---|---|---|---|
-| Cubes on the skin | 74 | 76 | 80 (UR) |
-| Colours in the skin | 30 | 27 | 25 to 60 |
+| Cubes on the skin | 78 | 80 | 80 (UR) |
+| Colours in the skin | 32 | 29 | 25 to 60 |
 | `skin_check.py --geo` | 0 FAIL | 0 FAIL | 0 FAIL |
-| Glow mask, share of the pieces' texels | 2.1 % | about the same | 5 % |
-| Daggers, quads in the file | 2 x 462 | 2 x 462 | 2000 in the hands |
+| Glow mask, share of the pieces' texels | 3.4 % | about the same | 5 % |
+| Daggers, quads in the file | 2 x 562 | 2 x 562 | 2000 in the hands |
 
 ### What the shipped version has, and where it is now
 
 | Shipped | Now |
 |---|---|
-| Fur with blue-grey flecks on both shoulders | on both; the right one lies under the steel plate and is smaller |
-| Two ice crystals on the left shoulder | still there; three more on the right plate |
+| Fur with blue-grey flecks on both shoulders | on both; the right one is a full roll under the steel plate, visible from the front |
+| Two ice crystals on the left shoulder | still there; three more on the right plate, all rooted inside plate or pelt |
 | Pink inside the ears, pink tie on the long hair tail | both kept |
 | Brown leather, crossed straps, mid-blue cloth, tan skin | kept |
-| Wide front cloth in the middle with cyan runes, ice buckle | kept; the buckle is now a star |
+| Front cloth with cyan runes and pale border, ice buckle | kept, split in two halves; the buckle is now a six-armed star |
+| Tufts on the tail | two of the four kept |
 | Fur strip down the back | kept, moved from the right to the left, under the great pelt |
 | Rime marks on right arm and right leg | kept; the leg marks are on the trousers |
 
-**Left out:** the light border round the front cloth (the new cloth has a torn hem), and the bare thighs, which the shipped armour mostly hides. The box-shaped fur on the right shoulder is only a roll now. Say so if you want any of them back.
+**Left out:** two of the four small tufts on the tail (face B is at the limit of 80 cubes) and the bare thighs, which the shipped armour mostly hides. Say so if you want either back.
 
 **Movement for the port** (written down only, no clip exists):
 
 | Group | Turns about | Swing |
 |---|---|---|
 | tail (`x_body`, all of it) | 0, 12, 3.5 | exists today: `GachaTailSway` |
-| back mane, three long locks | 0, 30, 5 | 4 degrees up and down, 2.6 s |
-| braid | -5, 29, -4 | 6 degrees, 1.9 s |
+| back mane, upper and lower row | 0, 30, 4.5 | 4 degrees up and down, 2.6 s |
+| braid | -4.9, 28, -4.3 | 6 degrees, 1.9 s |
 | streamer | -3, 22, 3 | 7 degrees, 1.6 s, up to 25 when running |
-| front cloth | 0, 11.6, -3 | 3 degrees; swings forward with the leading leg |
+| front cloth | with each leg | moves with the leg by itself; no extra group needed |
 
 ## 3. The three main effects
 
@@ -73,15 +79,15 @@ His family is **the fang**: one solid, curved, four-sided tooth, white at the ti
 
 | | White Hunt (strongest active of the unique, the domain) | Hoarfrost Leap (movement) | Maw Bite (ultimate) |
 |---|---|---|---|
-| Main shape | the ring of jaws: 16 fangs curving inwards on the real edge (12) | a giant ice paw with four claws | the great wolf's head on its neck |
-| Gather | 0 to 12: fangs come up one after the other, the snow crystal opens over him | 0 to 8: he crouches; the real landing ring (4) already shows on the far ground | 0 to 18: the ring on the real edge (8) stands, ears first, then the head rises with open jaws |
-| Act | 12 to 64: three ice wolves run the ring, the crystal turns the other way, blocks of snow blow at three speeds, two small fangs mark every foe | 8 to 26: three claw marks hang in the air behind him, the paw stamps at 18, spikes jump up | 18 to 29: the head falls on the foe, the jaws shut at 23, a crown of fangs closes |
-| Break | 64 to 80: wolves burst into blocks, fang tips fly inwards | 27 to 38: pads split one by one | 29 to 46: skull, snout, jaw and teeth fly apart |
-| Peak quads | **296** | **198** | **279** |
-| Quads at the four pictures | 140 / 275 / 274 / 278 | 85 / 149 / 171 / 130 | 191 / 233 / 270 / 278 |
+| Main shape | the ring of jaws: 16 fangs curving inwards on the real edge (12) | a giant ice paw: one heel pad, four toes, four long claws | the great wolf's head on its neck |
+| Gather | 0 to 12: fangs come up one after the other, the snow crystal opens over him | 0 to 8: he crouches; the real landing ring (4) already shows on the far ground | 0 to 18: gum ridges with two or three teeth each stand on the real edge (8), ears first, then the head rises with open jaws |
+| Act | 12 to 64: three low ice wolves gallop close to the ring edge, the crystal turns the other way, small turned snow shards drift at three speeds, two small fangs mark every foe | 8 to 26: three tapering blades grow from his daggers, the paw falls with its blue sole showing and stamps flat at 18, he lands between heel and toes | 18 to 29: the head falls on the foe, the jaws shut at 23 with eyes, fangs and jaw line still showing, and lift again from 25 |
+| Break | 64 to 80: wolves burst into pieces, fang tips fly inwards | 27 to 38: pads split one by one | 29 to 43: skull, snout, jaw and teeth fly apart |
+| Peak quads | **289** | **197** | **285** |
+| Quads at the four pictures | 140 / 269 / 269 / 260 | 87 / 165 / 178 / 146 | 198 / 236 / 279 / 285 |
 | Halos (in the peak) | 2 | 2 | 2 |
 
-Limit: 300 (signature). Hoarfrost Leap is over the 160 of a normal ability, so it needs the signature budget too. `source/budget.py` counts every tick from 12 sides and fails above 300 (the sheets print a slightly lower peak, because the tool looks from 4 sides). Four of him casting White Hunt at once: about 1,200 quads, 4,800 vertices. No particles, no entities: the snow is a few solid blocks inside the budget.
+Limit: 300 (signature). Hoarfrost Leap is over the 160 of a normal ability, so it needs the signature budget too. `source/budget.py` counts every tick from 12 sides and fails above 300; the sheets print the same count. Four of him casting White Hunt at once: about 1,200 quads, 4,800 vertices. No particles, no entities: the snow is a few solid blocks inside the budget.
 
 ## 4. Every other move
 
@@ -115,7 +121,7 @@ Not built or rendered yet; quads are targets. No two moves share a main shape.
 3. **To write in Java:** the glow pass for parts and armour, bones of their own for the groups in section 2, levels of detail through `PlayerLod`.
 4. **Armour as an item.** `gacha_armour/winterfang` is also the Frost Hunter set. A new file changes the worn armour too, unless the follower gets its own copy. The owner decides. Those files are being worked on elsewhere, so compare first.
 5. **Daggers.** Follow the port steps in `../weapons/rimefang_orrery/DESIGN.md`. Item, engravings and Better Combat file exist already.
-6. **Effect shapes.** Append `face` with the unlit switch, `gem` and `fang` to `OrderMesh`; append one shape at the end of `VfxShape` with the ability in the seed; one layer with `vertexBudget` 1200. Leave out pieces that have shrunk below 0.05.
+6. **Effect shapes.** Append `face` with the unlit switch, `gem`, `hull` (a tapering box), `fang` and the cool shade (`wf.cool`: shaded ice turns blue, not grey; only a colour rule, no quads) to `OrderMesh`; append one shape at the end of `VfxShape` with the ability in the seed; one layer with `vertexBudget` 1200. Leave out pieces that have shrunk below 0.05.
 7. **Timing.** `KitEngine` deals the damage in the tick it sends the effect. For the gather to be a real warning, hits must wait: 23 ticks for Maw Bite, 18 for the landing. That changes the fight, so it is the owner's decision. Without it, cut the gather to 2 or 3 ticks.
 8. **Length and place.** The engine sends DASH effects for 14 ticks and BURST and CONTROL for 30; these run 38, 46 and 80. White Hunt gives 300 ticks of speed and slow: loop ticks 20 to 60 while it lasts. Today's dash is a push along the ground, not an arc. The leap needs a small upward throw, and the paw must follow the real landing place.
 9. **Marks.** White Hunt needs the marked foes' positions: send at most 8 entity ids in the same packet.
@@ -123,17 +129,18 @@ Not built or rendered yet; quads are targets. No two moves share a main shape.
 
 ## 6. Checklist, honestly
 
-- **Look, met:** outline, mane in cubes at many angles, one-sided shoulders, colours, glow, face free, prop (braid bead, star), nothing of the shipped idea lost except the list above.
-- **Look, open:** movement is only described. At the far end of a 45 degree swing the leading leg pushes through the front cloth. The cloth hangs from the body as in the shipped version; letting it swing with the leg solves it.
+- **Look, met:** outline, mane in cubes at many angles, one-sided shoulders, colours, glow, face free (lash, eyes, brow and mouth uncovered in both versions), prop (braid bead, star).
+- **Nothing cuts through, as far as tested:** `source/clip_check.py` turns arms, legs and tail through the whole swing and measures the braid against the right arm, each half of the cloth against both legs, and the pink tie against the tail. Cloth and tie stay apart (tie: 2 pixels). The braid touches the arm by at most 0.24 of a pixel. Other pairs, for example mane against shoulder crystals, were only looked at in the swing pictures.
+- **Look, open:** the movement of mane, braid and streamer is only described. The left pelt hides most of the left bracer.
 - **Effects, met:** solids only, at least four layers and three speeds, readable in daylight, all at or under 300 quads.
-- **Effects, open:** the wolf's head covers the foe for about 8 ticks while it bites. White Hunt's wolves pass in front of the players inside the ring.
+- **Effects, open:** the wolf's head covers part of the foe for about 4 ticks while it bites. One big fang of White Hunt can stand in front of a wolf, depending on where you look from.
 - **Not seen in a game**, not tested with shaders, fog, first person or several players.
 
 ## 7. What made it (rules 14 and 15)
 
 - Skin, mane, tail, armour: **script-made (fallback)** with `skin_kit.py` (`source/build_look.py`). Not Blender, not Blockbench, no `.bbmodel`.
-- Daggers: from the weapon rework; a script built them through Blender's Python module and painted the skin. I did not change them.
+- Daggers: from the weapon rework; a script built them through Blender's Python module and painted the skin. I did not change them; the copy here was brought up to date.
 - Effects: Python shapes for the preview, to be rewritten as Java shapes.
-- Rebuild everything: `sh source/run.sh`. Count quads: `python3 -B source/budget.py`.
+- Rebuild everything: `sh source/run.sh`. Count quads: `python3 -B source/budget.py`. Check for clipping: `python3 -B source/clip_check.py`.
 
 **New:** mane, braid, steel shoulder, streamer, glow mask, wolf face (option B), three effects. **Replaced if approved:** skin, parts and armour piece (old ones stay behind a setting), three stock effects. **Kept:** face A's design, tail, colours, both daggers, kit numbers.

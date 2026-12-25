@@ -4,13 +4,13 @@
  "slim": true,
  "pose": {
   "arm_r": [
-   30,
-   16,
+   34,
+   38,
    0
   ],
   "arm_l": [
-   80,
-   22,
+   88,
+   52,
    0
   ]
  },
@@ -26,15 +26,7 @@
    "glow": "aurora_maid_armour_glow.png"
   }
  ],
- "weapons": [
-  {
-   "hand": "l",
-   "mesh": "aurora_tray_light.txt",
-   "tex": "aurora_tray_light.png",
-   "glow": "aurora_tray_light_glow.png",
-   "length": 0.49,
-   "grip": -0.08,
-   "tilt": 80
-  }
+ "held": [
+  "tray"
  ]
 }

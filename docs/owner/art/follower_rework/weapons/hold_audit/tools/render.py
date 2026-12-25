@@ -36,14 +36,16 @@ def skin(i, kind):
     return next(os.path.join(T, n) for n in names if os.path.exists(os.path.join(T, n + ".png")))
 
 
-def mapping(i, ctx, arm):
+def mapping(i, ctx, arm, over=None):
     """Mesh points -> figure pixels (third person) or camera blocks (first person)."""
     r = D[i]; left = ctx.endswith("left"); disp = au.vanilla_display(au.item_json(i)[1])[ha.CTX.index(ctx)]; pl = kv.load(FILES[i][2])["place"] if i in FILES else None
+    disp = over or disp                    # another display block than the shipped one (the shields sheet)
 
     def pts(p):
         s = p.shape; p = p.reshape(-1, 3)
-        if r["kind"] == "json": q = ha.to_hand(disp, left, p)
-        elif r.get("frame") == "shield": q = ha.to_hand(disp, left, p * r["fit"][0] + np.array(r["fit"][1:]))
+        if r["kind"] == "flat": q = au.flat_hand(i, ha.CTX.index(ctx), p)
+        elif r["kind"] == "json": q = ha.to_hand(disp, left, p)
+        elif r.get("frame") == "shield": k = r["fit_fp" if ctx.startswith("fp") else "fit"]; q = ha.to_hand(disp, left, p * k[0] + np.array(k[1:]))
         elif r.get("frame") == "worn": q = au.to_glove(i, p, left)
         else:
             v = np.array(r[ctx]["put"]); c = ha.to_cube(pl, p) + v[:3]; q = ha.to_hand(disp, left, v[3:6] + v[6] * (c - v[3:6]))
@@ -53,6 +55,10 @@ def mapping(i, ctx, arm):
 
 
 def put(sc, i, f):
+    if D[i]["kind"] == "flat":
+        q, col = au.flat_quads(i); P = f(q); N = np.repeat(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 1])[:, None], 4, 1)
+        for c in np.unique(col, axis=0): k = (col == c).all(1); sc.draw(P[k], np.zeros((k.sum(), 4, 2)), N[k], c[None, None], cull=False)
+        return
     if D[i]["kind"] == "json":
         P = f(np.concatenate([q for _, q in au.json_quads(i)])); N = np.repeat(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 1])[:, None], 4, 1)
         for (n, _), k in zip(au.json_quads(i), range(0, len(P), 6)):
@@ -64,8 +70,8 @@ def put(sc, i, f):
 
 
 def third(i, left=False):
-    arm = 90 if "_pull" in i else 18; f = mapping(i, "tp_left" if left else "tp_right", arm)
-    src = np.concatenate([q for _, q in au.json_quads(i)]) if D[i]["kind"] == "json" else kv.load(FILES[i][2])["quads"][1]
+    arm = 90 if "_pull" in i or i.endswith("_charged") else 18; f = mapping(i, "tp_left" if left else "tp_right", arm)
+    src = au.flat_quads(i)[0] if D[i]["kind"] == "flat" else np.concatenate([q for _, q in au.json_quads(i)]) if D[i]["kind"] == "json" else kv.load(FILES[i][2])["quads"][1]
     W = f(src).reshape(-1, 3); W = np.concatenate([W, [[.25, 1.8, 0], [-.25, 0, 0]]]); c = (W.min(0) + W.max(0)) / 2; ext = float(np.linalg.norm(np.ptp(W, axis=0))); sx = -1 if left else 1
     hand = np.array([sx * 6.0, 22 - 10 * math.cos(math.radians(arm)) - 2 * math.sin(math.radians(arm)), -10 * math.sin(math.radians(arm)) - 1]) * kv.K; out = []
     for eye, tgt, fov in ((c + np.array([sx * .86, .2, -.5]) * ext * 1.9, c, 34), (hand + np.array([sx * 1.5, .45, -.75]), hand, 38)):
@@ -79,11 +85,17 @@ def fig(sc, arm, left):
     else: kv.figure(sc, SKIN, arm=arm, out=0)
 
 
-def first(i, left=False):
+def first(i, left=False, over=None):
     w, h = 340, 191; sc = kv.Scene(w, h, (0, 0, 0), (0, 0, -1), 70)            # 16:9, the default field of view
-    if D[i].get("frame") != "worn": put(sc, i, mapping(i, "fp_left" if left else "fp_right", 0))
+    if D[i].get("frame") != "worn": put(sc, i, mapping(i, "fp_left" if left else "fp_right", 0, over))
     im = sc.image(); d = ImageDraw.Draw(im); k = h / 2; x, y = w / 2 + (-1 if left else 1) * .69 * 1.778 * k, h - 4; d.ellipse((x - 9, y - 9, x + 9, y + 9), outline=(255, 70, 60), width=2); d.line((w / 2 - 5, k, w / 2 + 5, k), fill=(230,) * 3); d.line((w / 2, k - 5, w / 2, k + 5), fill=(230,) * 3)
     return im
+
+
+def shield_views(i):
+    """First person, right hand: as shipped (lowered), with the proposed values, and raised as shipped."""
+    c = 2; low = au.vanilla_display(au.item_json(i)[1])[c]; up = au.vanilla_display(au.jsn(D[i]["item"] + "_blocking") or au.item_json(i)[1])[c]
+    return [first(i, over=o) for o in (low, (low[0], (low[1][0], D[i]["own"]["y"][0], -10), low[2]), up)]
 
 
 def mesh_view(i):
@@ -112,10 +124,10 @@ def cell(ims, name, note):
 def sheet(path, title, items, mode="", cols=2):
     cells = []
     for it in items:
-        i, _, note = it.partition("="); cells.append(cell(mesh_view(i) if mode == "mesh" else third(i, mode == "left") + [first(i, mode == "left")], i, note))
+        i, _, note = it.partition("="); cells.append(cell(mesh_view(i) if mode == "mesh" else shield_views(i) if mode == "shield" else third(i, mode == "left") + [first(i, mode == "left")], i, note))
     g = kv.grid([cells[k:k + cols] for k in range(0, len(cells), cols)], 8); o = Image.new("RGB", (g.width, g.height + 46), (10, 11, 16)); o.paste(g, (0, 46)); d = ImageDraw.Draw(o)
     d.text((8, 4), title, font=ImageFont.load_default(18), fill=(255, 255, 255))
-    d.text((8, 26), "Offline render, not in-game. " + ("Left: whole weapon, middle: blade, right: cuts." if mode == "mesh" else "Whole figure / close-up of the hand / first person (red ring = where a sword's hilt sits, vanilla draws no arm)."), font=FONT, fill=(170, 176, 190)); o.save(path, optimize=True); print(path, o.size)
+    d.text((8, 26), "Offline render, not in-game. " + ("Left: whole weapon, middle: blade, right: cuts." if mode == "mesh" else "First person, right hand: lowered as shipped / lowered with the proposed values / raised as shipped." if mode == "shield" else "Whole figure / close-up of the hand / first person (red ring = where a sword's hilt sits, vanilla draws no arm)."), font=FONT, fill=(170, 176, 190)); o.save(path, optimize=True); print(path, o.size)
 
 
 if __name__ == "__main__":

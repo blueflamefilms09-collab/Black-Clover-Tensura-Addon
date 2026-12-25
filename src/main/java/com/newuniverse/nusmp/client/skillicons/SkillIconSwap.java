@@ -41,7 +41,8 @@ import java.util.stream.Collectors;
  * releases it when the setting asks for the plain picture. Cost: at most 256 + 640 map lookups a second for the check (none of them allocate); an animated icon copies and uploads one 32 x 32 square (4 KiB)
  * every frameTime ticks (v3 redesign, docs/skill_icons_v3.md: 76 icons x 5 per second = 380 uploads, 1.5 MiB/s, 12 frames each); a still icon costs nothing at all. The setting
  * {@code skillIcons.classic = true} registers the pre-redesign picture (textures/skill_old/..., listed by skill_icons_old.json) under each replaced icon's path: at most 640 small dynamic textures, only while
- * the setting is on. Client only; the server never loads this class.
+ * the setting is on. The follower icons (skill_icons_followers.json, setting {@code skillIcons.newFollowerIcons}) add 104 lookups a second and 38 moving icons. An icon that is not on the screen uploads nothing
+ * ({@link AnimatedIconTexture}). Client only; the server never loads this class.
  */
 public final class SkillIconSwap {
     private static final Logger LOG = LogUtils.getLogger();
@@ -51,6 +52,9 @@ public final class SkillIconSwap {
     private static Set<String> animated = Set.of();
     /** The icons of the v3 redesign that are not skill ids (grimoire, magic variants, extras) and their pre-redesign pictures (skillIcons.classic); built once per reload. */
     private static List<ResourceLocation> oldLive = List.of(), oldSrc = List.of();
+    /** The gacha followers' skills (skill_icons_followers.json): where the icon is drawn, its strip (null = a still icon) and the picture before the redraw; built once per reload. */
+    private record FollowerIcon(String key, ResourceLocation at, ResourceLocation strip, ResourceLocation old) {}
+    private static List<FollowerIcon> followers = List.of();
     private static int sinceCheck;
 
     private SkillIconSwap() {}
@@ -66,15 +70,10 @@ public final class SkillIconSwap {
 
     private static void reload(ResourceManager rm) {
         BROKEN.clear();
-        SkillIconIndex.Index idx = SkillIconIndex.Index.EMPTY;
-        Optional<Resource> res = rm.getResource(loc("skill_icons.json"));
-        if (res.isPresent()) {
-            try (var r = res.get().openAsReader()) {
-                idx = SkillIconIndex.parse(r.lines().collect(Collectors.joining("\n")));
-            } catch (IOException | RuntimeException unreadable) {
-                LOG.warn("[anime_multiverse] could not read skill_icons.json", unreadable);
-            }
-        }
+        SkillIconIndex.Index idx = readIndex(rm, "skill_icons.json"), fol = readIndex(rm, "skill_icons_followers.json");
+        List<FollowerIcon> fi = new ArrayList<>();
+        for (String id : fol.styled()) fi.add(new FollowerIcon("follower/" + id, loc(SkillIconIndex.stillPath(id)), fol.animated().contains(id) ? loc(SkillIconIndex.stripPath(id)) : null, loc(SkillIconIndex.followerOldPath(id))));
+        followers = List.copyOf(fi);
         Map<String, ResourceLocation> st = new HashMap<>(), sp = new HashMap<>(), cl = new HashMap<>();
         for (String id : idx.styled()) {
             st.put(id, loc(SkillIconIndex.stillPath(id)));
@@ -105,13 +104,25 @@ public final class SkillIconSwap {
         sinceCheck = 1000;                                                          // check at the next tick
     }
 
+    private static SkillIconIndex.Index readIndex(ResourceManager rm, String file) {
+        Optional<Resource> res = rm.getResource(loc(file));
+        if (res.isEmpty()) return SkillIconIndex.Index.EMPTY;
+        try (var r = res.get().openAsReader()) {
+            return SkillIconIndex.parse(r.lines().collect(Collectors.joining("\n")));
+        } catch (IOException | RuntimeException unreadable) {
+            LOG.warn("[anime_multiverse] could not read {}", file, unreadable);
+            return SkillIconIndex.Index.EMPTY;
+        }
+    }
+
     private static void onClientTick() {
-        if ((index.isEmpty() && oldLive.isEmpty()) || ++sinceCheck < 20) return;
+        if ((index.isEmpty() && oldLive.isEmpty() && followers.isEmpty()) || ++sinceCheck < 20) return;
         sinceCheck = 0;
         Minecraft mc = Minecraft.getInstance();
         if (mc.getResourceManager() == null) return;
         try {
             apply(mc.getTextureManager(), mc.getResourceManager(), SkillIconOptions.newStyle(), SkillIconOptions.animate(), SkillIconOptions.classic());
+            applyFollowers(mc.getTextureManager(), mc.getResourceManager(), !SkillIconOptions.newFollowerIcons() || SkillIconOptions.classic() || !SkillIconOptions.newStyle(), SkillIconOptions.animate());
         } catch (RuntimeException | LinkageError failed) {
             LOG.warn("[anime_multiverse] the skill icon check failed", failed);
         }
@@ -157,6 +168,21 @@ public final class SkillIconSwap {
             } else if (now instanceof ClassicTexture) {
                 tm.release(at);
             }
+        }
+    }
+
+    private static void applyFollowers(TextureManager tm, ResourceManager rm, boolean old, boolean animate) {
+        for (FollowerIcon f : followers) {
+            AbstractTexture now = tm.getTexture(f.at, null);
+            boolean moving = !old && animate && f.strip != null;
+            if (!old && !moving) {
+                if (now instanceof DynamicTexture) tm.release(f.at);                 // back to the plain new picture
+                continue;
+            }
+            if ((old ? now instanceof ClassicTexture : now instanceof AnimatedIconTexture) || BROKEN.contains(f.key)) continue;
+            DynamicTexture t = old ? readClassic(rm, f.old) : readAnimated(rm, f.strip);
+            if (t == null) BROKEN.add(f.key);
+            else tm.register(f.at, t);
         }
     }
 

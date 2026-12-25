@@ -2,7 +2,7 @@
 Skins: a texel bake. Every face group gets a chart whose pixels are aligned to the model axes; each texel is shaded from its 3D position with ray-cast
 occlusion and light spill (mathutils BVHTree) and snapped to a short colour ramp, so the result is pixel art and not a smooth render.
 Mesh space is the mod's: x right, y up along the weapon, z toward the viewer of the front."""
-import math, os
+import math, os, re
 import bpy, bmesh
 import numpy as np
 from mathutils import Vector
@@ -10,6 +10,7 @@ from mathutils.bvhtree import BVHTree
 from PIL import Image
 
 D = 2.0                      # texels per mesh unit
+TO = [0.0, 0.0]               # set for the painter: direction (right, up) from the pixel to the nearest convex edge
 OBJ = []                     # (blender object, layer)
 
 
@@ -175,7 +176,7 @@ def bake(painter, spill_mats, cards=(), size=256, rays=28, reach=7.0):
                     if others:
                         kind = 1 if (others[0].calc_center_median() - e.verts[0].co).dot(f.normal) < -1e-4 else -1
                     edges.append((e.verts[0].co.copy(), e.verts[1].co.copy(), kind))
-            groups.append(dict(layer=layer, mat=mats, n=f.normal.copy(), faces=[[v.co.copy() for v in g.verts] for g in grp], edges=edges, name=ob.name))
+            groups.append(dict(layer=layer, mat=mats, n=f.normal.copy(), faces=[[v.co.copy() for v in g.verts] for g in grp], edges=edges, name=re.sub(r"\.\d{3}$", "", ob.name)))
             if layer == 0:
                 for g in grp:
                     vs = [v.co.copy() for v in g.verts]
@@ -236,7 +237,9 @@ def bake(painter, spill_mats, cards=(), size=256, rays=28, reach=7.0):
                     L = (bx - ax) ** 2 + (by - ay) ** 2
                     t = max(0, min(1, ((tu - ax) * (bx - ax) + (tv - ay) * (by - ay)) / L)) if L > 0 else 0
                     q = math.hypot(tu - ax - t * (bx - ax), tv - ay - t * (by - ay))
-                    if k > 0: de = min(de, q)
+                    if k > 0:
+                        if q < de: TO[:] = [(ax + t * (bx - ax) - tu) / max(q, 1e-6), (ay + t * (by - ay) - tv) / max(q, 1e-6)]
+                        de = min(de, q)
                     else: di = min(di, q)
                 p = u * (tu / D) + v * (tv / D) + n * d0
                 occ, spill = 0.0, np.zeros(3)
@@ -254,6 +257,7 @@ def bake(painter, spill_mats, cards=(), size=256, rays=28, reach=7.0):
                     spill /= rays
                 c, gl = painter(g["mat"], p, n, de, di, occ, g["name"])
                 c = np.array(c[:3], float)
+                if gl is False: gl, spill = None, spill * 0      # plain paint that takes no light from its neighbours
                 if gl is not None:                               # the glow pass is added on top: body and light share the colour, so it stays a colour and never burns to white
                     c, gl = c * 0.52, np.array(gl, float) * 0.62
                 s = np.floor(spill * 3.2 * 6 + 0.35) / 6         # the light a crystal or a seam throws on its surroundings, in steps
@@ -318,6 +322,28 @@ def halo(mask_fn, x0, y0, x1, y1, reach, ramp, d=1.0, flame=0.0, peak=150):
             k = min(k, edge / 1.5)
             if k <= 0: continue
             k = math.ceil(min(1, k) ** 1.6 * 9) / 9
+            out[j, i] = [*ramp(k), peak * k]
+    return out
+
+
+def wisps(mask_fn, x0, y0, x1, y1, ramp, fade, d=1.0, peak=130, seed=0):
+    """The blade's aura: a thin tight glow, and single wisps that climb the outline, lean away from it and taper to a point. fade: heights between which it grows from half to full strength."""
+    from scipy.ndimage import distance_transform_edt
+    w, hh = int(round((x1 - x0) * d)), int(round((y1 - y0) * d))
+    M = np.array([[mask_fn(x0 + (i + .5) / d, y1 - (j + .5) / d) for i in range(w)] for j in range(hh)], bool)
+    dist, idx = distance_transform_edt(~M, return_indices=True)
+    out = np.zeros((hh, w, 4), np.float32)
+    for j in range(hh):
+        for i in range(w):
+            o, y = dist[j, i] / d, y1 - (j + .5) / d
+            s = 1 if i > idx[1][j, i] else 0                      # each side has its own wisps
+            t = (y - 2.6 * o) / 12.5 + 0.47 * s + seed * .31
+            u, amp = t % 1, h(math.floor(t), s, seed)
+            reach = 1.5 + (0.6 + 3.2 * amp) * max(0.0, 1 - u) ** 1.3 * min(1, u * 7)
+            k = min(1 - o / reach, min(i, w - 1 - i, j, hh - 1 - j) / d / 1.5)
+            if k <= 0: continue
+            k = math.ceil(min(1, k) ** 1.3 * 7) / 7
+            k *= 0.5 + 0.5 * max(0, min(1, (y - fade[0]) / (fade[1] - fade[0])))
             out[j, i] = [*ramp(k), peak * k]
     return out
 

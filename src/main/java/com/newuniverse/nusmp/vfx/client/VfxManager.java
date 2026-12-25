@@ -318,6 +318,8 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.MagoiLayer());
         // New Order / Themis: NEW_ORDER, appended after WAVE_AURA; the server setting newOrder = false sends none.
         register(new com.newuniverse.nusmp.vfx.client.layer.NewOrderLayer());
+        // The 52 approved effects of the Gacha followers' kits, played from baked files (docs/owner/handoff/gacha-skills.md).
+        register(new com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer());
     }
 
     public void register(AbstractVfxLayer layer) { for (VfxShape s : layer.shapes()) layers.put(s, layer); }
@@ -339,6 +341,10 @@ public final class VfxManager {
     private void spawnUnguarded(VfxPayload p) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
+        if (p.shapeType() == VfxShape.FOLLOWER_FX && com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.asClassic(p)) {      // setting off, or Minimal particles: the shapes these moves had before
+            for (VfxPayload old : com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.classic(p)) spawnUnguarded(old);
+            return;
+        }
         VfxShape shape = com.newuniverse.nusmp.vfx.UltimateVfxFallback.resolve(p.shapeType());           // 3.29.0: visual.uniqueUltimates off = the generic shape the ten Ultimates used before
         if (shape != p.shapeType()) p = new VfxPayload(shape.ordinal(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), p.seed());
         if (FxRenderer.handles(shape)) {
@@ -359,7 +365,7 @@ public final class VfxManager {
         }
         int duration = p.duration() > 0 ? p.duration() : def != null && def.duration() > 0 ? def.duration() : layer.defaultDuration(shape);
         int cap = Math.min(MAX_ACTIVE, PerfSettings.vfxQuality().maxActive);      // 64 on high (as before), fewer on medium and low
-        while (active.size() >= cap) active.remove(0);
+        while (active.size() >= cap) active.remove(0).expire();                  // expired: whoever still holds it (a caster's pose) sees that it is over
         VfxInstance inst = new VfxInstance(p, layer, color, duration, mc.level);
         active.add(inst);
         layer.onSpawn(inst);
@@ -379,6 +385,7 @@ public final class VfxManager {
                 inst.layer.onTick(inst);
             } catch (RuntimeException | LinkageError e) {            // 1.27.0: a layer that throws is dropped, not fatal
                 com.newuniverse.nusmp.core.magic.profile.SafeCast.clientFault("vfx:tick:" + inst.shape.name(), e);
+                inst.expire();
                 it.remove();
                 continue;
             }
@@ -388,7 +395,14 @@ public final class VfxManager {
         PerfProbe.end(TICK_SECTION, t0);
     }
 
-    public void clear() { active.clear(); }
+    public void clear() {
+        active.forEach(VfxInstance::expire);
+        active.clear();
+    }
+
+    private static int frame;
+    /** Counts the rendered frames. Unlike the game time and the partial tick it also moves while the game is paused or the ticks are frozen. */
+    public static int frame() { return frame; }
 
     /** How many effects are running (for the report). */
     public int activeCount() { return active.size(); }
@@ -398,6 +412,7 @@ public final class VfxManager {
 
     /** Draw everything (render thread). */
     public void render(net.minecraft.client.Camera camera, Matrix4f modelView, float partialTick) {
+        frame++;
         Minecraft mc = Minecraft.getInstance();
         if (active.isEmpty() || mc.level == null) return;
         long t0 = PerfProbe.begin();
@@ -470,7 +485,7 @@ public final class VfxManager {
             float l = quality.detailAt(eff);
             lod[i] = l;
             if (l <= 0f) culled++;
-            else estimate += Math.min(inst.layer.vertexBudget(inst.shape), Math.max(VfxVertexBuffer.MAX_VERTICES_PER_ACTIVATION, inst.layer.hardVertexCap(inst.shape)));
+            else estimate += inst.layer.planCost(inst, eff);
         }
         if (estimate > quality.frameVertices) {                         // the effects do not all fit: the nearest ones are kept until the allowance is spent
             int room = quality.frameVertices;
@@ -482,7 +497,7 @@ public final class VfxManager {
                 taken[best] = true;
                 VfxInstance inst = active.get(best);
                 if (inst.layer instanceof TimeMagicLayer) continue;
-                int cost = Math.min(inst.layer.vertexBudget(inst.shape), Math.max(VfxVertexBuffer.MAX_VERTICES_PER_ACTIVATION, inst.layer.hardVertexCap(inst.shape)));
+                int cost = inst.layer.planCost(inst, distance[best]);
                 if (cost > room) left[best] = true;
                 else room -= cost;
             }

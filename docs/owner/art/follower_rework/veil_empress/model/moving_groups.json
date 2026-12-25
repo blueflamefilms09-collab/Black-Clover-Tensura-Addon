@@ -66,7 +66,7 @@
   "bone": "armorRightLeg",
   "cubes": [
    0,
-   3
+   4
   ],
   "motion": "hem breathes 3 deg, lace 5 deg and 8 ticks late, period 66",
   "file": "veil_empress_armour"
@@ -92,8 +92,8 @@
  "train_right": {
   "bone": "armorRightLeg",
   "cubes": [
-   4,
-   4
+   5,
+   5
   ],
   "motion": "as the left half",
   "file": "veil_empress_armour"

@@ -45,7 +45,7 @@ public final class GachaSelfTests {
         return Result.ok("skill, follower, rates, 47 cards, the item pool (" + entries.size() + " items) and the save form hold");
     }
 
-    /** 6.26.0: a follower is a Tensura subordinate: tamed to its owner, orders flip Tensura's flags both ways, the Moonblade pair is held as fake (untakeable) items. Never added to the world. */
+    /** 6.26.0: a follower is a Tensura subordinate: tamed to its owner, orders flip Tensura's flags both ways, the Moonblade pair is held as fake (untakeable) items. Then it joins the world for a moment: its energy must be within its maximum at once. */
     private static Result subordinate(MinecraftServer server) {
         net.minecraft.server.level.ServerLevel level = server.overworld();
         net.minecraft.server.level.ServerPlayer owner = SelfTests.standIn(level, "gacha_sub", 0.5, 100, 0.5);
@@ -65,8 +65,14 @@ public final class GachaSelfTests {
         if (f.shouldBeSaved()) return Result.fail("a follower must stay unsaved");
         if (!FollowerFlavour.valid() || GachaCards.index("fenrir") != 16) return Result.fail("lines/perks incomplete or Fenrir moved");
         if (f.getMaxHealth() <= 20.0f) return Result.fail("the follower kept the base health");
+        f.moveTo(owner.position());
+        level.addFreshEntity(f);
+        boolean joined = f.isAddedToLevel();
+        var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(f);
+        double aura = ex.getAura(), maxAura = io.github.manasmods.tensura.util.EnergyHelper.getMaxAura(f), magicule = ex.getMagicule(), maxMagicule = io.github.manasmods.tensura.util.EnergyHelper.getMaxMagicule(f);
         f.discard();
-        return Result.ok("a follower is a tamed Tensura subordinate, its orders drive Tensura's flags, the pair is held and nothing is saved");
+        if (joined && (aura > maxAura || magicule > maxMagicule)) return Result.fail("a called follower has more energy than its maximum (Insanity): aura " + aura + "/" + maxAura + ", magicule " + magicule + "/" + maxMagicule);
+        return Result.ok("a follower is a tamed Tensura subordinate, its orders drive Tensura's flags, the pair is held and nothing is saved; " + (joined ? "called with aura " + aura + "/" + maxAura : "energy after the call not checked (chunk not loaded)"));
     }
 
     /** Trust: every gift names a registered skill, the levels are in order, and the follower stays unsaved while trust is saved in the owner's state. */

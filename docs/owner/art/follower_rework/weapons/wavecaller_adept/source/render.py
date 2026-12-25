@@ -113,7 +113,7 @@ def effect(name):
     e = P.load(os.path.join(OUT, "effects", name + ".py")); f = after(); f = dummy(f, e.TARGET) if hasattr(e, "TARGET") else f; tiles = []
     for what, scene in (("dusk", P.DUSK), ("daylight", P.DAY)):
         for i, t in enumerate(e.MOMENTS): v = P.View(620, 500, e.YAW, 14, e.SIZE[i] if isinstance(e.SIZE, tuple) else e.SIZE, e.CENTER, scene); f.draw(v, e.pose(t)); P.build(e, t, v.eye).draw(v); tiles.append((f"tick {t} of {e.DURATION}, {what}", v.image()))
-    return P.sheet(tiles, 3, e.__doc__.strip(), f"Peak {peak(e, 4)} quads, budget {CAP[name]}. Staff: the approved v2 (not counted)." + (" The camera is further back in the last picture." if isinstance(e.SIZE, tuple) else "") + (" The grey dummy only shows the scale." if hasattr(e, "TARGET") else ""))
+    return P.sheet(tiles, 3, e.__doc__.strip(), f"Peak {peak(e)} quads, budget {CAP[name]}. Staff: the approved v2 (not counted)." + (" The camera is further back in the last picture." if isinstance(e.SIZE, tuple) else "") + (" The grey dummy only shows the scale." if hasattr(e, "TARGET") else ""))
 
 if __name__ == "__main__":
     a = sys.argv[1:]

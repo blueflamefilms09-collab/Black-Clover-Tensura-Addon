@@ -12,7 +12,7 @@ LIGHT = ["#1e7896", "#3cb0c8", "#6fe0ee", "#a8f4f8", "#e4ffff"]
 MATS = {"s": ["#b98f86", "#d3b0a2", "#ecd0bf", "#f6e0d0", "#fdeee0"], "h": ["#6f9cc4", "#8fbcdc", "#b2d8ec", "#cfeaf5", "#ecf9fb"], "d": ["#20334e", "#2b4569", "#38597f", "#4a7299", "#6390b4"],
         "n": ["#0c162f", "#121f42", "#1b3163", "#26437c", "#345794"], "c": ["#a32a12", "#cc4426", "#f0673f", "#ff8a62", "#ffb08c"], "t": ["#104252", "#19667f", "#1e7f9c", "#2f9db8", "#55c0d2"],
         "g": ["#7d5218", "#b07c2a", "#dcae4c", "#f4ce72", "#fff0aa"], "w": ["#9fb0cc", "#c3d0e2", "#dfe8f1", "#f1f6f8", "#ffffff"], "b": ["#0e0e12", "#16161c", "#22222b", "#30303c", "#444452"], "p": ["#d2bfae", "#e4d3c0", "#f2e5d2", "#faf0e0", "#fff8ec"], "k": ["#c08c9c", "#d6a4ae", "#e8bcc2", "#f2d0d2", "#f8dfde"], "q": ["#88a4ca", "#a0bbda", "#b6cfe6", "#cadff0", "#deedf7"], "o": ["#fffdf6"] * 5,
-        "e": ["#c0ab6c", "#dccb8c", "#f0e4ae", "#fbf3c8", "#fffbe2"], "x": LIGHT}           # p k q o = a pearl's cream, pink, pale blue and its one highlight; e = the shipped cream cuff
+        "f": ["#66b8da", "#86d2ec", "#a6e6f8", "#c8f4fd", "#ecffff"], "e": ["#c0ab6c", "#dccb8c", "#f0e4ae", "#fbf3c8", "#fffbe2"], "x": LIGHT}           # p k q o = a pearl's cream, pink, pale blue and its one highlight; e = the shipped cream cuff; f = foam, a pale aqua so that shade turns it to water and not to grey
 SIDES = ("front", "back", "left", "right")
 
 def skin():
@@ -42,7 +42,7 @@ def skin():
     s.px("head", "front", 3, 7, "#dba497"); s.px("head", "front", 4, 7, "#e6b9aa")
     s.save(os.path.join(OUT, "wavecaller.png"))
 
-def wave(w, h, base, cut, foam="w", line="g"):
+def wave(w, h, base, cut, foam="f", line="g"):
     """a hanging cloth whose hem is a row of waves: cut[c] = pixels missing under column c; above the edge a foam pixel, then the gold line."""
     R = [list(base[i % len(base)]) if len(base[i % len(base)]) == w else [base[i % len(base)]] * w for i in range(h)]
     for c in range(w):
@@ -51,7 +51,7 @@ def wave(w, h, base, cut, foam="w", line="g"):
         R[b][c] = foam
         if b > 1: R[b - 1][c] = line
     return ["".join(r) for r in R]
-def cloth(w, h, d, base, cut, foam="w", line="g", inner=None):
+def cloth(w, h, d, base, cut, foam="f", line="g", inner=None):
     return {"front": wave(w, h, inner or base, cut[::-1], foam, line), "back": wave(w, h, base, cut, foam, line), "left": wave(d, h, base, cut[-1:], foam, line), "right": wave(d, h, base, cut[:1], foam, line)}
 def lock(w, h, d, cut=2, dark=2):
     """a strand: pale at the root, the shipped dark blue at the point."""
@@ -86,18 +86,19 @@ def parts():
     def cone():
         # its spine in (height, depth): up, a little back, then over and down in front, the whole roll turned 28 degrees to his right so the curl shows from the front too. Every length is one cube turned along the spine
         spine, yaw = [(34.4, .3), (37.2, 1.9), (40.2, 1.9), (42.6, -.7), (42.8, -4), (40.8, -6.2), (39.4, -6.4)], 28; at = lambda z: (z * math.sin(math.radians(yaw)) + .9, z * math.cos(math.radians(yaw)))
-        foam = ("nn", "wn", "nw", "ww", "wn", "ww")                                                              # left and right edge of the hollow side, one pair per length, broken on purpose
+        foam = ("nn", "fn", "nf", "ff", "ff", "ff")                                                              # left and right edge of the hollow side, one pair per length, broken on purpose
         for k, (w, h) in enumerate(((7, 4), (6, 4), (5, 4), (4, 4), (3, 3))):
             (y, z), (y2, z2) = spine[k], spine[k + 1]; x, zz = at(z); l = [foam[k][0], foam[k + 1][0], "n", foam[k][0]][:h]; r = [foam[k + 1][1], foam[k][1], foam[k][1], "n"][:h]
-            art = {"front": [l[i] + "t" * (w - 2) + r[i] for i in range(h)], "right": ["n" * (w - 1) + l[i] for i in range(h)], "left": [r[i] + "n" * (w - 1) for i in range(h)], "back": [r[(i + 1) % h] + "n" * (w - 2) + ("n" if (i + k) % 3 else l[i]) for i in range(h)], "top": ["n" * w] * (w - 1) + ["t" * w], "bottom": ["n" * w] * w}
+            art = {"front": [l[i] + "t" * (w - 2) + r[i] for i in range(h)], "right": ["n" * (w - 1) + l[i] for i in range(h)], "left": [r[i] + "n" * (w - 1) for i in range(h)], "back": [r[(i + 1) % h] + "n" * (w - 2) + ("f" if k in (1, 2) and (i + k) % 4 else "n") for i in range(h)], "top": ["n" * w] * (w - 1) + ["t" * w], "bottom": ["n" * w] * w}
             if k == 0: art = {f: q[:2] + (["n" * len(q[0]), "g" * len(q[0])] if f in SIDES else q[2:]) for f, q in art.items()}
+            if k > 2: art["back"] = {3: ["nfnn", "nnnn", "nnnf", "nnnn"], 4: ["fff", "nff", "nnf"]}[k]                      # the crest whitens towards the lip
             box(H, [x - w / 2, y - .5, zz - w / 2], [w, h, w], art, -.05 * k, [math.degrees(math.atan2(z - z2, y2 - y)), yaw, 0], [x, y, zz], seed=5 + k)
-        x, zz = at(-6.3); box(H, [x - 2, 38.6, zz - 1], [4, 3, 2], {"front": ["wwww", "w.ww", "..w."], "back": ["wwww", "ww.w", ".w.."], "left": ["ww", ".w", ".."], "right": ["ww", "w.", ".."]}, 0, [8, yaw, 0], [x, 41, zz], seed=9)      # the lip breaks into foam
+        x, zz = at(-6.3); box(H, [x - 2, 38.6, zz - 1], [4, 3, 2], {"front": ["ffwf", "fw.f", "f..."], "back": ["fwff", "f.wf", "...f"], "left": ["ff", "ff", ".."], "right": ["ff", "ff", "ff"], "top": ["wffw", "fwwf"]}, 0, [8, yaw, 0], [x, 41, zz], seed=9)      # the lip breaks into foam
         x, zz = at(-4.4); box(H, [x - 1, 36.5, zz - 1], [2, 2, 2], {"front": ["op", "pk"], "left": ["pp", "kq"], "right": ["pp", "qk"], "back": ["pk", "qq"], "top": ["pp"] * 2, "bottom": ["qk", "kq"]}, -.25, [45, yaw, 35], [x, 37.5, zz], seed=9)      # the pearl the wave carries: one cube stood on its corner, six-sided from all round
     group(a, "hat_wave", H, cone)
     # coral sprig, scallop and a pearl string: on his left only
     sprig = ["c...c.", "cc..c.", ".c.cc.", ".ccc..", "wwwc..", "wcwc..", "www...", ".g...."]
-    box(H, [2, 31, -6], [6, 8, 1], {"front": sprig, "back": [r[::-1] for r in sprig]}, .1, [0, -14, -14], [4, 32, -5.5], seed=10, lift=1)
+    box(H, [2, 31, -6], [6, 8, 1], {"front": sprig, "back": [r[::-1] for r in sprig], "right": [r[0] for r in sprig]}, .1, [0, -14, -14], [4, 32, -5.5], seed=10, lift=1)
     group(a, "pearl_string", H, lambda: box(H, [8.8, 24.6, -3], [1, 8, 1], {f: ["g", "p", "g", "k", "g", "x", "c", "c"] for f in SIDES}, 0, seed=12))
     # --- hair: fringe, two uneven side locks, a long back that reaches the waist
     fr = ["hhhhhhhh"] * 3 + ["h..hh..h"]; box(H, [-4, 28, -5], [8, 4, 1], {"front": fr, "back": fr, "left": ["h"] * 4, "right": ["h"] * 4}, .12, seed=13)
@@ -114,7 +115,7 @@ def armour():
     one(B, [-4.5, 16.4, -2.5], [9, 8, 5], {"front": ["ccc...ccc", "cccc.cccc", "ccg...gcc", "cc.....cc", "gc.....cg", "c.......c", "c.......c", "........."], "back": ["c" * 9, "c" * 9, "ccccccccc", "cgcccccgc", "c.cc.cc.c", "g.cg.gc.g", "..c...c..", "..g...g.."],
         "left": ["ccccc", "ccccc", "ccccc", "gcccg", ".ccc.", ".gcg.", "..g..", "....."], "right": ["ccccc", "ccccc", "ccccc", "gcccg", ".ccc.", ".gcg.", "..g..", "....."], "top": ["ccccccccc"] * 2 + ["cc.....cc"] * 3}, .4, seed=3, lift=0)
     # the tabard: long teal silk with the cream-gold border and a white wave drawn on it, free below the belt
-    tab = ["gttttg"] * 6 + ["gtttwg", "gwttwg", "gwwwwg", "gwwwwg", "gttttg", "gggggg"]
+    tab = ["gttttg"] * 6 + ["gtttfg", "gfttfg", "gffffg", "gffffg", "gttttg", "gggggg"]
     group(a, "tabard", B, lambda: one(B, [-3, 1.2, -3.5], [6, 12, 1], {"front": tab, "back": ["t" * 6] * 11 + ["g" * 6], "left": ["g"] * 12, "right": ["g"] * 12}, 0, [-4, 0, 0], [0, 13, -3], seed=6, lift=1))
     # belt, scallop clasp, pearls looped to one side
     one(B, [-4.5, 11.6, -2.5], [9, 2, 5], wrap(9, 2, 5, ["g", "c"]), .45, seed=7)
@@ -127,7 +128,7 @@ def armour():
     # coral shoulder wings as today, now three swept fins of one coral branch on a gold-edged plate
     a.box(RA, [-8.8, 21.4, -2.5], [5, 3, 5], {**{f: ["ccccc", "ccccc", "ggggg"] for f in ("front", "back", "right")}, "top": ["ccccc"] * 5}, .2, [0, 0, 6], [-5, 24, 0], seed=13)
     # coral as Minecraft grows it: two thin sprays that cross, one tall and forked twice, one short; no box ends, so nothing reads as a fist
-    tall = ["c.....", "c..c..", ".c.c..", ".ccc.c", "..cc.c", "...cc.", "...cc.", "....c."]; low = [".c..c", ".cc.c", "..cc.", "...c.", "...cc"]; both = lambda q: {"front": q, "back": [r[::-1] for r in q]}
+    tall = ["c.....", "c..c..", "cc.c..", ".c.c.c", ".ccccc", "..ccc.", "...cc.", "...cc."]; low = ["c....", "cc.c.", ".c.c.", ".ccc.", "..ccc"]; both = lambda q: {"front": q, "back": [r[::-1] for r in q]}
     a.box(RA, [-12, 23.4, -.6], [6, 8, 0], both(tall), 0, [0, -28, -14], [-7.6, 24, -.6], seed=14, lift=1)
     a.box(RA, [-11.4, 23.4, .6], [5, 5, 0], both(low), 0, [0, 46, -34], [-7.4, 24, .6], seed=15, lift=1)
     # wide sleeves: navy bell with the gold band, white silk falling out of it
@@ -136,7 +137,7 @@ def armour():
     # skirts: they walk with the legs; navy outside, teal lining at the opening, gold line, foam hem
     for bone, x, sg, sd, q in ((RL, -4.7, 1, 18, [1, 0, 1, 2, 1, 0]), (LL, -.3, -1, 19, [0, 1, 2, 1, 0, 1])):
         fr = ["nnngt", "nnngt"] if sg > 0 else ["tgnnn", "tgnnn"]
-        one(bone, [x, 2.4, -2.9], [5, 10, 6], {"front": wave(5, 10, fr, [4, 5, 6, 6, 6][::sg], "w", "g"), "back": wave(5, 10, "n", q, "w", "g"), "right": wave(6, 10, "n" if sg > 0 else "t", q, "w", "g"), "left": wave(6, 10, "t" if sg > 0 else "n", q, "w", "g")}, .1, [0, 0, 8 * sg], [-2 * sg, 12, 0], seed=sd)
+        one(bone, [x, 2.4, -2.9], [5, 10, 6], {"front": wave(5, 10, fr, [4, 5, 6, 6, 6][::sg], "f", "g"), "back": wave(5, 10, "n", q, "f", "g"), "right": wave(6, 10, "n" if sg > 0 else "t", q, "f", "g"), "left": wave(6, 10, "t" if sg > 0 else "n", q, "f", "g")}, .1, [0, 0, 8 * sg], [-2 * sg, 12, 0], seed=sd)
     a.box("armorRightBoot", [-3.9, 0, -2.4], [4, 5, 5], {"front": ["g..g", "bggb", "bbbb", "bbbb", "bbbb"], "back": ["gggg"] + ["bbbb"] * 4, "left": ["ggggg"] + ["bbbbb"] * 4, "right": ["ggggg", "bbbbb", "bbxbb", "bbbbb", "bbbbb"], "top": ["bbbb"] * 5, "bottom": ["bbbb"] * 5}, .25, seed=21)
     a.save(os.path.join(OUT, "wavecaller_armour")); [g.setdefault("file", "wavecaller_armour") for g in GROUPS.values()]; return a
 

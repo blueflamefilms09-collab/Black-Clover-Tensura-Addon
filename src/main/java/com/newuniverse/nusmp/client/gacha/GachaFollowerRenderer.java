@@ -31,12 +31,15 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
     /** card id -> approved Blockbench character (6.12.0); the card id stays the saved one, the files carry the new name. */
     private static final Map<String, String> MODEL_FILE = Map.of("tidecaller", "wavecaller");
     private final Map<String, Cube> custom = new HashMap<>();
+    private final FollowerLook.Renderer wideLook, slimLook;     // the sixteen looks of the follower rework
     private final Skin wideSkin, slimSkin;     // the approved base skins of the seven UR / SUR followers (GachaNpcLook)
 
     public GachaFollowerRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new PlayerModel<>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.4f);
         wideSkin = new Skin(ctx, false);
         slimSkin = new Skin(ctx, true);
+        wideLook = new FollowerLook.Renderer(ctx, false);
+        slimLook = new FollowerLook.Renderer(ctx, true);
         addLayer(new Ring<>(this));
         addLayer(new net.minecraft.client.renderer.entity.layers.ItemInHandLayer<>(this, ctx.getItemInHandRenderer()));   // 6.21.0: held weapons (the Moonblade Dancer's two swords)
         for (var en : MODEL_FILE.entrySet()) {
@@ -51,6 +54,8 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
     @Override
     public void render(GachaFollowerEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         String cardId = e.cardInfo().id();
+        var look = FollowerLook.get(cardId);
+        if (look != null) { (look.slim ? slimLook : wideLook).render(e, look, yaw, partial, pose, buffers, light); return; }
         if (GachaNpcLook.on() && GachaNpcLook.has(cardId)) { (GachaNpcLook.slim(cardId) ? slimSkin : wideSkin).render(e, yaw, partial, pose, buffers, light); return; }
         Cube c = custom.get(cardId);
         if (c != null) { c.render(e, yaw, partial, pose, buffers, light); return; }
@@ -124,7 +129,7 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
         }
     }
 
-    private static final class Ring<M extends EntityModel<GachaFollowerEntity>> extends RenderLayer<GachaFollowerEntity, M> {
+    static final class Ring<M extends EntityModel<GachaFollowerEntity>> extends RenderLayer<GachaFollowerEntity, M> {
         Ring(RenderLayerParent<GachaFollowerEntity, M> parent) { super(parent); }
 
         @Override

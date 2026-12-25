@@ -10,7 +10,7 @@ def effect(m, t):
     bud, open_, brk = ease(t / 8), smooth((t - 8) / 7), ease((t - 24) / 16); turn = t * .02
     # 1 the flower: a bud no higher than his belt, then flat out to the edge of the hit area. Inner and outer petals turn against each other
     if brk < .97:
-        for k in range(8): petal(m, (cos(tau * k / 8 + turn) * .75, .1, sin(tau * k / 8 + turn) * .75), tau * k / 8 + turn, 1.35 - 1.2 * open_, .75 * (1 - open_) + .22, bud * (1.15 + 2.1 * open_), .55 + 1.0 * open_, .06, INDIGO if k & 1 else VIOLET, SILVER, INDIGO, brk=brk, k0=k)
+        for k in range(8): petal(m, (cos(tau * k / 8 + turn) * .75, .1, sin(tau * k / 8 + turn) * .75), tau * k / 8 + turn, 1.35 - 1.2 * open_, .75 * (1 - open_) + .22, bud * (1.15 + 1.85 * open_), .55 + 1.0 * open_, .06, INDIGO if k & 1 else VIOLET, SILVER, INDIGO, brk=brk, k0=k)
         for k in range(8): a = tau * (k + .5) / 8 - turn * 2; petal(m, (cos(a) * .7, .2, sin(a) * .7), a, 1.45 - .75 * open_, .5 * (1 - open_) + .45, bud * (.8 + .9 * open_), .4 + .45 * open_, .055, SILVER, 0xFFFFF0C8, VIOLET, segs=2, brk=brk, k0=k + 20)
     # 2 the two blades' paths: gold low and one way, violet high and the other way
     go = ease((t - 7) / 5); cut = ease((t - 23) / 9)

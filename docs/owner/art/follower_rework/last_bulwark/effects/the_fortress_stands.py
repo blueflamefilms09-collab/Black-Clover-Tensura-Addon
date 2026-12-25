@@ -1,34 +1,27 @@
 """The Fortress Stands (Unbroken Gate, domain, 12 blocks): his lost fortress stands up round him, stone by stone"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bulwark_fx import *
-DURATION, MOMENTS, SIZE, CENTER, YAW = 64, (11, 25, 56), 27, (0, 2.2, 0), -24
-R, N = 11.4, 12                                                                       # wall middle line; outer face = the true 12 blocks
+DURATION, MOMENTS, SIZE, CENTER, YAW, PITCH = 64, (12, 25, 55), 27, (0, 1.2, 0), -20, 27
 
 def pose(t): k = ease(t / 8) * (1 - ease((t - 50) / 10)); return {"arm_r": [18 + 36 * k, 0, 30 * k], "arm_l": [70 * k, 14, 0], "leg_l": [26 * k, 0, 0], "leg_r": [-20 * k, 0, 0]}
 
 def effect(m, t):
-    fall = lambda k: drop((t - 48 - (k * 5 % 7) * .7) / 10)
-    for k in range(N):                                                               # twelve lengths of curtain wall: even = wall, every third = a gate tower
-        a = tau * (k + .5) / N; tower = k % 3 == 1; up = back((t - 8 - min(k, N - 1 - k) * 1.3) / 8); d = fall(k); seam = clamp((t - 1 - min(k, N - 1 - k)) / 4)
-        f = turned(a, .55 * d * (1 if k % 2 else .7)); foot = (sin(a) * R, 0, cos(a) * R)
-        if seam > 0 and up < .3 and t < 30: m.box(add(foot, (0, .05, 0)), tuple(q * 2.7 * seam for q in f[0]), (0, .05, 0), (sin(a) * .1, 0, cos(a) * .1), RUNE, lit=False)   # the ground plan is drawn first
-        if up <= .02 or d >= 1: continue
-        h = (2.3 if tower else 1.35 - .5 * ease((t - 26) / 6)) * up * (1 - .92 * d); w = 1.15 if tower else 2.0; c = add(foot, f[1], h)
-        slab(m, c, f, w, h, .75 if tower else .5, STONE if k % 2 else 0xFF8A919C)
-        if not tower: slab(m, at(foot, f, 0, .22 * up), f, w + .1, .22 * up * (1 - d), .62, DARK)      # curtain walls sink to chest height after tick 26: nobody's sight stays blocked
-        top = add(foot, f[1], 2 * h)
-        if tower:
-            slab(m, add(top, f[1], .12), f, w * 1.16, .14, .9, GOLD)
-            for x in (-.95, .95): slab(m, at(top, f, x, .52), f, .32, .3, .85, PALE)
-            slab(m, at(c, f, 0, h * .25, -.77), f, .14, .55 * up, .05, HOT, lit=False)      # the arrow slit is lit, towards him
-            if d < .3:                                                                # a torn banner on its pole
-                s = sin(t * .16 + k); m.bar(at(top, f, 0, .2), at(top, f, 0, 2.6), .07, OLD)
-                for j in (0, 1): slab(m, at(top, f, .55 + .95 * j, 2.05 - .1 * j, .16 * s * (j + 1)), f, .48, (.5, .32)[j], .05, (RED, BLOOD)[j])
-        else:
-            for x in (-1.35, 0, 1.35): slab(m, at(top, f, x, .26), f, .36, .28, .5, PALE)
-    r = turned(0)                                                                      # heart: his sigil stands behind him, turns up out of the ground and holds the ring together
-    g = ease((t - 12) / 9) * (1 - ease((t - 48) / 7))
-    if g > .03: c = (0, 1.2 + 2.6 * g, -2.4); sword_sigil(m, c, r, 1.15 * g, -t * .04, GOLD, HOT, 10, 4); m.glow(c, 1.3 * g, RUNE, .8 * g)
-    for k in range(8):                                                               # rubble: thrown up when a wall lands, again when it falls
-        a, q = tau * k / 8 + .2, (t - 11 - k % 5) / 9; p = (t - 50 - k % 4) / 10; z = q if q < 1 else p
-        if 0 < z < 1: rr = R - .9 - 1.6 * z; m.cube((sin(a) * rr, .1 + 4.6 * z * (1 - z) * (1 + k % 3 * .3), cos(a) * rr), .17 * (1 - .5 * z), (DARK, STONE, PALE)[k % 3])
+    fall = lambda k: clamp((t - 48 - (k * 5 % 7) * .6) / 11)
+    for k in range(8):                                                               # four gate towers and four long curtain walls between them, back to front. Outer face = the true 12 blocks
+        a = tau * (k + .5) / 8; late = min(k, 7 - k) * 1.8; up, d, seam = back((t - 8 - late) / 9), fall(k), clamp((t - 1 - late) / 4); f = turned(a); R = 11 if k % 2 else 10.5; foot = (sin(a) * R, 0, cos(a) * R)
+        if seam > 0 and t < 9 + late: m.box(add(foot, (0, .05, 0)), tuple(q * 4 * seam for q in f[0]), (0, .05, 0), (sin(a) * .12, 0, cos(a) * .12), RUNE, lit=False)       # the ground plan is drawn first
+        if k % 2: tower(m, foot, a, 1.05, .85, 4.4, up, d)
+        elif up > .03 and d < 1:                                                      # a wall: flared foot, a dark joint, an upper course set off sideways, merlons. It sinks to chest height after tick 26: nobody's sight stays blocked
+            low = .62 * ease((t - 26) / 6); slab(m, (foot[0], .02 - .3 * d, foot[2]), f, 5.1, .12, .95, EARTH)
+            stack(m, (foot[0], 0, foot[2]), a, up - low / 3 if d <= 0 else 1 - .62 / 3, d, [(4.7, .95, .62, STONE2, 0, 0, True), (4.4, .1, .45, JOINT, 0, 0, True), (4.5, .85, .5, STONE, .15, 0, True)] + [(.55, -.5, .52, PALE, x, 0, True) for x in (-3.5, -1.2, 1.2, 3.5)])
+    g, d = back((t - 12) / 9), clamp((t - 50) / 11); z = -4.6                            # heart: the keep stands behind him, a lit window, his crimson banner with the gold lily hung down its front
+    tower(m, (0, 0, z), 0, 1.7, 1.2, 5.2, g, d, 1, False)
+    if g > .5 and d < .9:
+        y = 5.2 * g * .985 - 5.2; f = turned(0, .5 * d); o = (0, y - 2.6 * d * d, z + 1.6 + 2.2 * d); s = .05 * sin(t * .18)
+        slab(m, at(o, f, 0, 4.15), f, .95, .07, .1, GOLD); slab(m, at(o, f, 0, 3.2), f, .8, .9, .05, RED); slab(m, at(o, f, .42, 2.05, s), f, .36, .28, .05, BLOOD); slab(m, at(o, f, -.42, 1.95, -s), f, .36, .38, .05, RED)
+        slab(m, at(o, f, 0, 3.35, .08), f, .09, .55, .03, GOLD); slab(m, at(o, f, 0, 3.1, .1), f, .46, .08, .03, GOLD)
+        for x in (-.36, .36): slab(m, at(o, f, x, 3.42, .08), f, .08, .26, .03, GOLD)
+        if d <= 0: m.glow((0, y + 4.2, z + 1.5), .9 * clamp(g), RUNE, .5)
+    for k in range(5):                                                               # rubble: thrown up when a wall lands, again when it falls
+        a, q = tau * k / 5 + .2, (t - 13 - k % 4) / 9; p = (t - 51 - k % 4) / 9; e = q if q < 1 else p
+        if 0 < e < 1: rr = 9.4 - 1.6 * e; m.cube((sin(a) * rr, 4.6 * e * (1 - e) * (1 + k % 3 * .3) - .1, cos(a) * rr), .22 * (1 - .4 * e), (EARTH, STONE, PALE)[k % 3])

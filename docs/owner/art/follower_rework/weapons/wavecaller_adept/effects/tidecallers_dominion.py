@@ -9,7 +9,7 @@ def effect(m, t):
     # the moon: a great pearl with a gold ring, it pulls; at the end both thin out above her head, the ring opening like a last ripple
     dim = ease((t - 39) / 9); r = .42 * ease(t / 8) * (1 - .45 * dim)
     if dim < .97:
-        pearl(m, moon, r, 5, 1 - dim); m.ring(moon, (sin(t * .05) * .5, 1, cos(t * .05) * .5), r * 1.55 + .5 * dim, .035 * (1 - .5 * dim), int(255 * (1 - dim)) << 24 | GOLD & 0xFFFFFF, 12); m.glow(moon, r * 2.2, 0xFFFFE9DC, .3 * (1 - dim))
+        pearl(m, moon, r, 5, 1 - dim); m.ring(moon, (sin(t * .05) * .5, 1, cos(t * .05) * .5), r * 1.55 + .5 * dim, .035 * (1 - .5 * dim), int(255 * (1 - dim)) << 24 | GOLD & 0xFFFFFF, 12); m.glow(moon, r * 2.2, 0xFFFFE9DC, .13 * (1 - dim))
     # five waves on a slowly turning circle: they grow, curl in under the moon, then stand up again and fall outwards. A gap stays open in front of her and the waves beside it are the lowest
     for k in range(5):
         lag = ease((t - 3 - k * 1.3) / 15); a = pi / 2 + tau * (k + .5) / 5 + .16 * sin(t * .06); o = V(cos(a), 0, sin(a)); low = 1 - .42 * max(0, o[2] + .35) / 1.35; h = (2.75 + .15 * sin(t * .25 + k * 2)) * low * lag * (1 - .8 * gone); rad = 2.35 + .25 * (1 - lag) + 2.6 * out

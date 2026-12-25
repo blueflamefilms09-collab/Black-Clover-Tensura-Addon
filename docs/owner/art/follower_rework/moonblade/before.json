@@ -1,5 +1,5 @@
 {
- "name": "BEFORE: the Moonblade Dancer as he is in the mod",
+ "name": "BEFORE: the Moonblade Dancer of the mod, with his EARLIER swords (the mod already has the new ones)",
  "skin": "assets:textures/entity/gacha/moonblade_dancer.png",
  "pose": {
   "arm_r": [
@@ -26,18 +26,18 @@
  "weapons": [
   {
    "hand": "r",
-   "mesh": "assets:weapon_meshes/waxing_moonblade.txt",
-   "tex": "assets:textures/entity/weapon/waxing_moonblade.png",
-   "glow": "assets:textures/entity/weapon/waxing_moonblade_glow.png",
+   "mesh": "assets:weapon_meshes/classic_follower/waxing_moonblade.txt",
+   "tex": "assets:textures/entity/weapon/classic_follower/waxing_moonblade.png",
+   "glow": "assets:textures/entity/weapon/classic_follower/waxing_moonblade_glow.png",
    "length": 1.1,
    "grip": 0.12,
    "tilt": 100
   },
   {
    "hand": "l",
-   "mesh": "assets:weapon_meshes/waning_moonblade.txt",
-   "tex": "assets:textures/entity/weapon/waning_moonblade.png",
-   "glow": "assets:textures/entity/weapon/waning_moonblade_glow.png",
+   "mesh": "assets:weapon_meshes/classic_follower/waning_moonblade.txt",
+   "tex": "assets:textures/entity/weapon/classic_follower/waning_moonblade.png",
+   "glow": "assets:textures/entity/weapon/classic_follower/waning_moonblade_glow.png",
    "length": 1.1,
    "grip": 0.12,
    "tilt": 100

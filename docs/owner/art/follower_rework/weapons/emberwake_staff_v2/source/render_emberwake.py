@@ -1,6 +1,6 @@
-"""Offline previews of the Emberwake Staff, BEFORE (the mesh in src/, read only) and AFTER (../model), by one renderer. NOT the game.
+"""Offline previews of the Emberwake Staff: ORIGINAL (the mesh in src/, read only), FIRST DRAFT (../../emberwake_staff) and NEW (../model). NOT the game.
 
-    <venv with bpy, numpy, pillow>/bin/python -B render_emberwake.py <temp dir> [--fast] [--gif]
+    <venv with bpy, numpy, pillow>/bin/python -B render_emberwake.py <temp dir> views|hand|gif [--fast]
 
 Both mesh files are read as client/WeaponRenderer reads them and drawn with Blender's Cycles as unlit surfaces that repeat the game's maths: vanilla's two
 item lights per face, cutout body, back faces culled, alpha-weighted additive glow at the pulse's peak, nearest pixels, no bloom. The figure is posed as
@@ -20,10 +20,10 @@ ROOT = os.path.abspath(os.path.join(HERE, *[".."] * 7))
 A = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse")
 OUT = os.path.join(HERE, "..")
 TMP = sys.argv[1]
-UPRIGHT = -10                                               # degrees: the optional third-person z rotation (now 55)
 FAST = "--fast" in sys.argv
 ID = "emberwake_staff"
 SETS = {"before": (f"{A}/weapon_meshes/{ID}.txt", f"{A}/textures/entity/weapon/{ID}.png", f"{A}/textures/entity/weapon/{ID}_glow.png"),
+        "draft": tuple(f"{OUT}/../emberwake_staff/model/{ID}{s}" for s in (".txt", ".png", "_glow.png")),
         "after": tuple(f"{OUT}/model/{ID}{s}" for s in (".txt", ".png", "_glow.png"))}
 DISP = json.load(open(f"{A}/models/item/{ID}.json"))["display"]["thirdperson_righthand"]
 
@@ -125,9 +125,20 @@ def weapon(which, M_of, time=0.0, glow=True):
     box = []
     for kind, P, N in parts:
         if kind == "glow" and not glow: continue
-        X = add(kind, P, N, M, mats[kind], lift=.0006 if kind == "glow" else 0)
+        X = add(kind, P, N, M, mats[kind], lift=.0009 if kind == "glow" else .0003)
         if kind == "body": box.append(X.reshape(-1, 3))
+    if which == "after": fire(M, time)
     return np.concatenate(box)
+
+
+def fire(M, time):
+    """fire_quads.txt with one frame of our stand-in for the game's fire sprite (3 ticks a frame), full bright, cutout."""
+    rows = [l.split() for l in open(f"{OUT}/model/fire_quads.txt") if l.startswith("fire")]
+    for sp in (0, 1):
+        im = Image.open(f"{OUT}/model/standin_fire_{sp}.png"); n = im.height // 16; f = int(time / 3) % n
+        p = os.path.join(TMP, f"fire_{sp}_{f}.png"); im.crop((0, f * 16, 16, f * 16 + 16)).save(p)
+        v = np.array([r[2:] for r in rows if int(r[1]) == sp], float)
+        add("fire", v[:, :20].reshape(-1, 4, 5), v[:, 20:], M, material("fire", p), 16.0, .0003)
 
 
 def shoot(name, eye, target, height, w, h, persp=None):
@@ -179,7 +190,6 @@ def in_hand(pm, grip, d=DISP):
 
 
 FP = json.load(open(f"{A}/models/item/{ID}.json"))["display"]["firstperson_righthand"]
-FP_NEW = dict(FP, scale=[.42] * 3)                          # proposed: the whole staff in view (now .68)
 def first_person(pm, grip, box, d=FP):
     """GripState / GripMath.firstPersonTarget, firstPersonShare and OversizeGuard for the right hand; camera space (x right, y up, -z ahead)."""
     R = Rax((1, 0, 0), d["rotation"][0]) @ Rax((0, 1, 0), d["rotation"][1]) @ Rax((0, 0, 1), d["rotation"][2])
@@ -201,7 +211,7 @@ def first_person(pm, grip, box, d=FP):
 
 def upright(pm, grip):                                     # apparent size: 1 unit = 1 block in the hand
     s = np.linalg.norm(pm[:3, 0]) * DISP["scale"][0]
-    return S(s) @ T(-grip[0], 0, -grip[2])
+    return S(s) @ T(*-grip)
 
 
 F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15) if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") else ImageFont.load_default(15)
@@ -218,37 +228,36 @@ def sheet(rows, path, titles):
 
 if __name__ == "__main__":
     note = "offline Blender render of the mesh file, not the game"
-    ims = {}
-    for w in SETS:
-        reset(); weapon(w, upright, 11)
-        for lab, yaw, pit in (("front", 0, 0), ("three-quarter", 38, 12), ("side", 90, 0), ("back", 180, 0)):
-            a, p = math.radians(yaw), math.radians(pit); d = np.array([math.sin(a) * math.cos(p), math.sin(p), math.cos(a) * math.cos(p)])
-            c = np.array([0, 1.2, 0]); ims[w, lab] = shoot(f"{w}_{lab}", c + d * 6, c, 2.62, 330, 900)
-        top = {"before": 1.34, "after": 1.90}[w]; c = np.array([0, top, 0])
-        ims[w, "head"] = shoot(w + "_head", c + [0, 0, 6], c, .95, 560, 560); ims[w, "head34"] = shoot(w + "_head34", c + np.array([.58, .22, .78]) * 6, c, .95, 560, 560); ims[w, "headside"] = shoot(w + "_heads", c + [6, 0, 0], c, .95, 560, 560)
-        c = np.array([0, {"before": .85, "after": .92}[w], 0]); ims[w, "grip"] = shoot(w + "_grip", c + np.array([.58, .1, .8]) * 6, c, .62, 560, 560)
-        reset(); figure(); weapon(w, in_hand, 11)
-        for lab, d in (("in hand, front", (0, .08, -1)), ("in hand, three-quarter", (-.65, .15, -.75)), ("in hand, side", (-1, .06, 0.0001)), ("in hand, back", (.5, .2, .85))):
-            c = np.array([0, 1.12, 0 if "front" in lab else -.55]); ims[w, lab] = shoot(f"{w}_{lab[9:]}", c + np.array(d) * 7, c, 2.5, 640, 640)
-    fp = []
-    for w, lab, d in (("before", "BEFORE", FP), ("after", "AFTER, item model unchanged", FP), ("after", "AFTER, proposed first-person scale 0.42", FP_NEW)):
-        parts, _, _ = load(SETS[w][0], 0); b = np.concatenate([P[..., :3].reshape(-1, 3) for k, P, _ in parts[:1]])
-        reset(); weapon(w, lambda pm, g: first_person(pm, g, b, d), 11)
-        fp.append((lab, shoot("fp_" + w, np.array([0, 0, 0.]), np.array([0, 0, -1.]), 0, 800, 450, persp=70)))
-    sheet([fp], f"{OUT}/before_after_first_person.png", [f"First person, vanilla 70 degree view, arm and hand sway not drawn ({note})"])
-    UP = dict(DISP, rotation=[0, -90, UPRIGHT])
-    reset(); figure(); weapon("after", lambda pm, g: in_hand(pm, g, UP), 11)
-    up = []
-    for lab, d in (("front", (0, .08, -1)), ("three-quarter", (-.65, .15, -.75)), ("side", (-1, .06, .0001)), ("back", (.5, .2, .85))):
-        c = np.array([0, 1.25, -.1]); up.append(("upright carry, " + lab, shoot("up_" + lab, c + np.array(d) * 7, c, 2.95, 640, 640)))
-    reset(); weapon("after", upright, 11, glow=False); c = np.array([0, 1.9, 0]); noglow = shoot("noglow", c + [0, 0, 6], c, .95, 560, 560)
-    BA = (("before", "BEFORE: the staff now in the mod"), ("after", "AFTER: proposal"))
-    sheet([[(l, ims[w, l]) for l in ("front", "three-quarter", "side", "back")] for w, _ in BA], f"{OUT}/before_after_views.png", [f"{t} ({note})" for _, t in BA])
-    sheet([[(l, ims[w, l]) for l in ("in hand, front", "in hand, three-quarter", "in hand, side", "in hand, back")] for w, _ in BA] + [up], f"{OUT}/before_after_in_hand.png", [f"{t}, same figure and scale ({note})" for _, t in BA] + [f"AFTER, OPTIONAL: carried upright, needs a new display rotation in the item model ({note})"])
-    sheet([[(n, ims[w, l]) for n, l in (("head, front", "head"), ("head, three-quarter", "head34"), ("head, side", "headside"))] for w, _ in BA], f"{OUT}/before_after_head.png", [f"{t} ({note})" for _, t in BA])
-    sheet([[("grip", ims["after", "grip"]), ("head without any glow pass", noglow), ("skin (body | glow)", (lambda s: s)(Image.fromarray(np.concatenate([np.asarray(Image.open(p).convert("RGBA").resize((560, 560), 0))[..., :3] * (np.asarray(Image.open(p).convert("RGBA").resize((560, 560), 0))[..., 3:] / 255.0) for p in SETS["after"][1:]], 1).astype(np.uint8))))]], f"{OUT}/after_detail.png", [f"AFTER: detail ({note})"])
-    if "--gif" in sys.argv:
-        fr = []
-        for k in range(60):                                  # 6 s at 10 frames a second; the full loop is 360 ticks, so the gif jumps once when it restarts
-            reset(); weapon("after", upright, k * 2); c = np.array([0, 1.85, 0]); fr.append(shoot("g", c + np.array([.45, .16, .88]) * 6, c, 1.15, 420, 420).quantize(128))
-        fr[0].save(f"{OUT}/after_spin.gif", save_all=True, append_images=fr[1:], duration=100, loop=0)
+    NAMES = (("before", "ORIGINAL: the staff now in the mod"), ("draft", "FIRST DRAFT: emberwake_staff"), ("after", "NEW: emberwake_staff_v2; stand-in fire"))
+    if "views" in sys.argv:                                   # upright, all three at one scale, lined up on the point the hand holds
+        rows = []; NAMES = NAMES[2:] if "new" in sys.argv else NAMES
+        for w, _ in NAMES:
+            reset(); weapon(w, upright, 11); r = []
+            for lab, yaw, pit in (("front", 0, 0), ("three-quarter", 38, 12), ("side", 90, 0)):
+                a, p = math.radians(yaw), math.radians(pit); d = np.array([math.sin(a) * math.cos(p), math.sin(p), math.cos(a) * math.cos(p)])
+                c = np.array([0, .39, 0]); r.append((lab, shoot(f"{w}_{lab}", c + d * 6, c, 2.7, 330, 900)))
+            c = np.array([0, 1.16, 0]); r.append(("head, close", shoot(w + "_head", c + np.array([.42, .2, .88]) * 6, c, .88, 900, 900))); rows.append(r)
+        sheet(rows, f"{TMP}/new.png" if "new" in sys.argv else f"{OUT}/before_after.png", [f"{t} ({note})" for _, t in NAMES])
+    if "hand" in sys.argv:
+        rows = []
+        for w, _ in NAMES[::2]:
+            reset(); figure(); weapon(w, in_hand, 11); r = []
+            for lab, d in (("in hand, front", (0, .08, -1)), ("in hand, three-quarter", (-.65, .15, -.75)), ("in hand, side", (-1, .06, 0.0001)), ("in hand, back", (.5, .2, .85))):
+                c = np.array([0, 1.12, 0 if "front" in lab else -.55]); r.append((lab, shoot(f"{w}_{lab[9:]}", c + np.array(d) * 7, c, 2.3, 600, 600)))
+            c = np.array([.37, .82, -.3])
+            for lab, d in (("the hand, close, from outside", (.85, .3, -.45)), ("the hand, close, from behind", (.5, .35, .8))): r.append((lab, shoot(w + "_hand", c + np.array(d) * 6, c, .8, 600, 600)))
+            rows.append(r)
+        fp = []
+        for w, lab in (("before", "ORIGINAL, first person"), ("after", "NEW, first person, item model unchanged")):
+            parts, _, _ = load(SETS[w][0], 0); b = np.concatenate([P[..., :3].reshape(-1, 3) for k, P, _ in parts[:1]])
+            reset(); weapon(w, lambda pm, g: first_person(pm, g, b), 11)
+            fp.append((lab, shoot("fp_" + w, np.array([0, 0, 0.]), np.array([0, 0, -1.]), 0, 1066, 600, persp=70)))
+        sheet(rows + [fp], f"{OUT}/in_hand.png", [f"{t}; same figure, same pose, same scale ({note})" for _, t in NAMES[::2]] + [f"First person, vanilla 70 degree view, arm and hand sway not drawn ({note})"])
+    if "gif" in sys.argv:                                     # 12 s = 240 ticks: one full turn of the runes, ten rounds of the fire, so it loops cleanly
+        fr = []; N = 80
+        for k in range(N):
+            reset(); weapon("after", upright, k * 3); c = np.array([0, 1.15, 0]); im = shoot("g", c + np.array([.42, .2, .88]) * 6, c, .92, 720 if FAST else 360, 720 if FAST else 360)
+            d = ImageDraw.Draw(im); d.text((6, im.height - 20), "offline render, stand-in fire", fill=(170, 170, 180), font=F)
+            fr.append(im)
+        pal = fr[0].quantize(96); fr = [i.quantize(palette=pal, dither=0) for i in fr]
+        fr[0].save(f"{OUT}/moving.gif", save_all=True, append_images=fr[1:], duration=150, loop=0)

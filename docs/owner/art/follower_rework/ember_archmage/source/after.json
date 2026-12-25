@@ -29,11 +29,11 @@
  "weapons": [
   {
    "hand": "r",
-   "mesh": "../../weapons/emberwake_staff_v2/model/emberwake_staff.txt",
-   "tex": "../../weapons/emberwake_staff_v2/model/emberwake_staff.png",
-   "glow": "../../weapons/emberwake_staff_v2/model/emberwake_staff_glow.png",
-   "length": 2.37,
-   "grip": 0.37,
+   "mesh": "staff_snapshot/emberwake_staff.txt",
+   "tex": "staff_snapshot/emberwake_staff.png",
+   "glow": "staff_snapshot/emberwake_staff_glow.png",
+   "length": 1.654,
+   "grip": 0.0987,
    "tilt": 103,
    "twist": 0
   }

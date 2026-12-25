@@ -1,6 +1,7 @@
 """Where the hand really is on every weapon of the mod: numbers only (render.py draws). Changes nothing; reads the shipped meshes and model jsons.
 
     python -B audit.py            -> ../audit.json (needs numpy; ~3 min)
+    python -B audit.py --merge id ...    measure only these again and put them into ../audit.json
 
 It mirrors what the GAME does with default settings, which is not always what tools/weapon_grip/hold_audit.py assumes:
   * the mesh drawn: weapon_meshes_vu, weapon_meshes/up, the thickened _sz copy, else weapon_meshes
@@ -16,6 +17,7 @@ for d in ("tools/weapon_grip", "tools/relics"): sys.path.insert(0, os.path.join(
 import hold_audit as ha, grip_lib as gl, grip_table as gt, weapon_orientation as wo   # noqa: E402
 
 A = gl.ASSETS
+ha.MAX_W, ha.MAX_H = 1.1, 1.0          # ShieldFrame since 4.71.0; tools/weapon_grip/hold_audit.py still has the old 1.3 x 1.2 box
 UPG = {"staff_of_the_magi", "wizard_kings_vow", "wand_of_the_wisdom_king", "hammer_of_thunderbolts", "gungnir_the_unerring", "kusanagi_the_grass_cutter", "leviathans_crown_trident",
        "calamity_wave_aegis", "hellblaze_the_demon_sin", "minotaur_kings_labrys", "dragon_force_twin_fangs", "dawnpiercer_crossbow"}      # relics/upgrade/UpgradeItems.ALL: read under the item's own id
 GODB = {f[:-5] for f in os.listdir(os.path.join(A, "visual_upgrade")) if f.endswith(".json") and '"item"' in open(os.path.join(A, "visual_upgrade", f)).read()}      # client/vupgrade/godb: read under "up/<id>"
@@ -25,8 +27,10 @@ KEYWORDS = [("greataxe", "greataxe"), ("great_axe", "greataxe"), ("handaxe", "ha
             ("naginata", "glaive"), ("spear", "spear"), ("lance", "spear"), ("pike", "spear"), ("staff", "staff"), ("wand", "wand"), ("whip", "whip"), ("crossbow", "crossbow"), ("longbow", "bow"), ("shortbow", "bow"),
             ("bow", "crossbow"), ("greathammer", "greathammer"), ("great_hammer", "greathammer"), ("hammer", "hammer"), ("maul", "hammer"), ("mace", "mace"), ("club", "club"), ("shield", "shield"), ("sword", "longsword"),
             ("blade", "longsword")]          # WeaponClasses.KEYWORDS
-# weapon_meshes ids that are items or trinkets, not weapons: measured, listed apart
-SPRITE = {"magic_tool_bow"}
+# drawn as a flat 16 x 16 sprite in the hand: id -> how many display blocks are applied (a builtin/entity item without a mesh draws its icon model inside its own display block: two)
+FLAT = {"magic_tool_bow": 1, "djinn_weapon_belial_scythe_dark": 2}
+UNUSED = {"devil_contract_book", "elsdocia_legacy"}          # mesh files no item uses (no Java id, no name)
+HANDHELD = [((0, -90, 55), (0, 4, .5), .85), ((0, 90, -55), (0, 4, .5), .85), ((0, -90, 25), (1.13, 3.2, 1.13), .68), ((0, 90, -25), (1.13, 3.2, 1.13), .68)]         # minecraft:item/handheld
 CLS = json.load(open(os.path.join(A, "weapon_classes.json")))
 TABLE, GOLD, _ = gt.build()
 BOWT = {}
@@ -176,10 +180,39 @@ def audit_json(i):
     return r
 
 
+def flat_quads(i):
+    """The opaque pixels of the sprite as boxes one pixel deep in the unit cube, and their colours."""
+    from PIL import Image
+    a = np.array(Image.open(os.path.join(A, "textures/item", i + ".png")).convert("RGBA")); n = a.shape[1]; q, col = [], []
+    for y, x in zip(*np.nonzero(a[:n, :, 3] > 20)):
+        lo, hi = (x / n, 1 - (y + 1) / n, 7.5 / 16), ((x + 1) / n, 1 - y / n, 8.5 / 16)
+        c = np.array([[X, Y, z] for z in (lo[2], hi[2]) for X, Y in ((lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1]))]); q.append(c[np.array(ORDER)]); col.append(a[y, x] / 255.)
+    return np.concatenate(q), np.repeat(np.array(col), 6, 0)
+
+
+def flat_hand(i, c, p):
+    d = vanilla_display(jsn(i))[c]; s = p.shape; p = p.reshape(-1, 3)
+    if FLAT[i] == 2: p = ha.to_hand(HANDHELD[c], c in (1, 3), p) + .5
+    return ha.to_hand(d, c in (1, 3), p).reshape(s)
+
+
+def audit_flat(i):
+    q, _ = flat_quads(i); r = dict(id=i, kind="flat", item=i); r["class"] = game_class(i)[0]
+    for c, n in enumerate(ha.CTX):
+        p = ha.surface(flat_hand(i, c, q), 1.0)
+        if c < 2:
+            r["length"] = round(float(max(np.linalg.norm(p - x, axis=1).max() for x in p[::max(1, len(p) // 60)])), 2)
+            r[n] = dict(gap=round(float(np.linalg.norm(p, axis=1).min()), 3), **{a: round(b, 1) for a, b in inside(to_body(p, c == 1)).items()})
+        else:
+            cam = p + [-gl.HAND_FP[0] if c == 3 else gl.HAND_FP[0], gl.HAND_FP[1], gl.HAND_FP[2]]; cov, cross = coverage(cam); r[n] = dict(cover=round(cov, 3), crosshair=cross)
+    r["range"] = [(CLS["classes"].get(r["class"]) or {}).get(k) for k in ("min", "max")]
+    return r
+
+
 def files():
     """[(mesh id as the game knows it, item-like id, path, kind)] for everything a default client draws."""
     out = []; W = os.path.join(A, "weapon_meshes"); V = os.path.join(A, "weapon_meshes_vu")
-    ids = {f[:-4] for d in (W, V) for f in os.listdir(d) if f.endswith(".txt") and not f[:-4].endswith(("_lod", "_orbit"))}
+    ids = {f[:-4] for d in (W, V) for f in os.listdir(d) if f.endswith(".txt") and not f[:-4].endswith(("_lod", "_orbit"))} - UNUSED
     for i in sorted(ids):
         base = gl.STATE_SUFFIX.sub("", i)
         def first(*rel): return next((p for p in (os.path.join(A, r, i + ".txt") for r in rel) if os.path.exists(p)), None)
@@ -232,7 +265,9 @@ def audit(gid, i, path, kind):
     # what the loader does to the mesh (WeaponNormaliser); a shield, a worn or a manual mesh is left alone
     shield = is_shield(i); worn = i.split("__")[0] in ha.WORN or i in ("black_sword_greed_gauntlets", "black_sword_greed_gauntlets_left")
     k = pl[3]; pts = body.reshape(-1, 3); y0, y1 = pts[:, 1].min(), pts[:, 1].max(); L = y1 - y0; s3 = disp[0][2]
-    r["length"] = round(L * k * s3, 2); r["wide"] = round(float(pts[:, 0].max() - pts[:, 0].min()) * k * s3, 2); r["deep"] = round(float(pts[:, 2].max() - pts[:, 2].min()) * k * s3, 2)
+    r["length"] = round(L * k * s3, 2);     r["wide"] = round(float(pts[:, 0].max() - pts[:, 0].min()) * k * s3, 2); r["deep"] = round(float(pts[:, 2].max() - pts[:, 2].min()) * k * s3, 2)
+    if kind == "vu":                                             # the Demon-Slayer's blade is in moving groups: measure the whole body layer
+        ys = [float(v) for t in open(path) for w in [t.split()] if w[:2] in (["q", "0"], ["qn", "0"]) for v in w[3::5 if w[0] == "q" else 8]]; r["length"] = round((max(ys) - min(ys)) * k * s3, 2)
     row = CLS["classes"].get(true_cls) or {}; r["range"] = [row.get("min"), row.get("max")]; bk = 1.0
     if kind == "base" and gl.STATE_SUFFIX.sub("", i) in BOWT or i in BOWT and kind == "base":
         rest = gl.STATE_SUFFIX.sub("", i) if i not in BOWT else i
@@ -242,12 +277,23 @@ def audit(gid, i, path, kind):
     if shield or worn:
         r["frame"] = "shield" if shield else "worn"
         if shield:
-            f = ha.shield_fit(tuple(float(t) for t in (m["all"][..., 0].min(), m["all"][..., 0].max(), m["all"][..., 1].min(), m["all"][..., 1].max(), m["all"][..., 2].min(), m["all"][..., 2].max())))
+            a = m["all"].reshape(-1, 3); box = tuple(float(t) for c in range(3) for t in (a[:, c].min(), a[:, c].max())); gap = [0, 0, 0 if i == "shishou_shield" else .14]      # ShieldFrame.ARM_GAP
+            f = list(ha.shield_fit(box)); f3 = list(ha.shield_fit(box, True))
+            for g in (f, f3): g[3] += gap[2]
             sm = ha.surface(m["all"], f[0]) * f[0] + np.array(f[1:])
-            r["fit"] = [round(float(t), 6) for t in f]; r["length"], r["wide"], r["deep"] = [round(float(np.ptp(sm[:, c])) * s3, 2) for c in (1, 0, 2)]
+            r["fit"], r["fit_fp"] = ([round(float(t), 6) for t in g] for g in (f, f3)); r["length"], r["wide"], r["deep"] = [round(float(np.ptp(sm[:, c])) * s3, 2) for c in (1, 0, 2)]
             for c, n in ((0, "tp_right"), (1, "tp_left")):
                 q = ha.to_hand(disp[c], c == 1, sm); van = ha.to_hand(disp[c], c == 1, ha.vanilla_shield_points())
                 r[n] = dict(gap=round(float(np.linalg.norm(q, axis=1).min()), 3), vanilla_gap=round(float(np.linalg.norm(van, axis=1).min()), 3), **{a: round(b, 1) for a, b in inside(to_body(q, c == 1)).items()})
+            s1 = ha.surface(m["all"], f3[0]) * f3[0] + np.array(f3[1:])
+            up_ = jsn(r["item"] + "_blocking") or j; raised = vanilla_display(up_)
+            for c, n in ((2, "fp_right"), (3, "fp_left")):          # share of the screen: as shipped, with vanilla's own -10 px push (lowered), and raised
+                eye = [-gl.HAND_FP[0] if c == 3 else gl.HAND_FP[0], gl.HAND_FP[1], gl.HAND_FP[2]]; (ro, tr, sc) = disp[c]
+                r[n] = {k_: round(coverage(ha.to_hand(d_, c == 3, s1) + eye)[0], 3) for k_, d_ in (("cover", disp[c]), ("cover_z_minus_10", (ro, (tr[0], tr[1], -10), sc)), ("cover_raised", raised[c]))}
+            # a small shield stays under the screen even with that push: the lowest height (right hand y, left hand y - 2 as shipped) that shows 5 % in both hands, and what the raised pose shows lifted by the same amount
+            def cov(c, d_, y, z=None): return coverage(ha.to_hand((d_[0], (d_[1][0], y, d_[1][2] if z is None else z), d_[2]), c == 3, s1) + [-gl.HAND_FP[0] if c == 3 else gl.HAND_FP[0], gl.HAND_FP[1], gl.HAND_FP[2]])
+            up_px = next(k_ for k_ in range(20) if all(cov(c, disp[c], disp[c][1][1] + k_, -10)[0] >= .05 for c in (2, 3)))
+            r["own"] = dict(up=up_px, y=[disp[2][1][1] + up_px, disp[3][1][1] + up_px], cover=[round(cov(c, disp[c], disp[c][1][1] + up_px, -10)[0], 3) for c in (2, 3)], raised=[round(cov(c, raised[c], raised[c][1][1] + up_px)[0], 3) for c in (2, 3)], crosshair=[cov(c, raised[c], raised[c][1][1] + up_px)[1] for c in (2, 3)])
         else:
             for n in ("tp_right", "tp_left"):                    # HandWrap: the glove round the arm (2 px in front of the arm's axis is the hand origin)
                 q = to_glove(i, ha.surface(body, WRAP[wrap_key(i)][1][0]), n == "tp_left"); near = q[(q[:, 2] > 0) & (q[:, 2] < .25)]
@@ -308,6 +354,7 @@ def audit(gid, i, path, kind):
         # which mesh point is in the fist: hand origin -> cube -> mesh
         h = np.array(gl.hand_point(*dv, left=left)); h = piv + (h - piv) / kk - shift; d = h - [pl[0], pl[1], .5]
         hx, hy, hz = -(d @ fw) / k, (d @ up) / k + pl[4], d[2] / k; o["at"] = round((hy - y0) / L, 3)
+        if true_cls in ("bow", "crossbow"): o["hx"], o["unit"] = round(float(hx), 3), k * s * kk          # riser_off() below
         o["gap"] = round(float(np.linalg.norm(q, axis=1).min()), 3)
         cut = section(body, min(max(hy, y0 + 1e-3 * L), y1 - 1e-3 * L)); kb = k * s * kk
         if cut: o["thick"] = [round((cut[1] - cut[0]) * kb, 2), round((cut[3] - cut[2]) * kb, 2)]; o["side_off"] = round(float(np.hypot(max(cut[0] - hx, hx - cut[1], 0), max(cut[2] - hz, hz - cut[3], 0)) * kb), 3)
@@ -319,12 +366,35 @@ def audit(gid, i, path, kind):
     return r
 
 
+def riser_off(res):
+    """How far the riser (the part of a bow a fist closes on) is from the hand, + = in front of the fist, away from the holder. The nearest-surface gap cannot tell: string, arrow and wings count there too.
+    The riser is read from the resting bow (it does not move when the bow is drawn): the outermost lump of the cut at the hand's height on the side away from the string."""
+    path = {f[1]: f[2] for f in files()}
+    for i, r in res.items():
+        rest = re.sub(r"_pull[123]$", "", i)
+        if r.get("class") == "crossbow":                         # how far the hand slides along / across the stock against the unloaded crossbow
+            rest = re.sub(r"_(pull[123]|charged|spent)$", "", i); a, b = r["tp_right"], res[rest]["tp_right"]; r["slide"] = [round((a["at"] - b["at"]) * r["length"], 3), round((a["hx"] - b["hx"]) * a["unit"], 3)]; continue
+        if r.get("class") != "bow" or abs(res[rest]["string_x"]) < .03 or i in FLAT: continue
+        body = load(path[rest])["body"]; y = body[..., 1]; x = []
+        for f in (.46, .48, .5, .52, .54):
+            s = section(body, y.min() + f * np.ptp(y))
+            if s: x += list(s[4][:, 0])
+        side = -1 if res[rest]["string_x"] > 0 else 1; x = np.sort(np.array(x) * side)[::-1]; w = x[0] - x[-1]; cut = np.nonzero(-np.diff(x) > .2 * w)[0]; lump = x[:cut[0] + 1] if len(cut) else x
+        c = side * (lump[0] + lump[-1]) / 2; r["riser"] = [round(float(c), 1), round(float(lump[0] - lump[-1]), 1)]
+        for n in ("tp_right", "tp_left"): r[n]["riser_off"] = round(float((c - r[n]["hx"]) * side * r[n]["unit"]), 3)
+
+
 if __name__ == "__main__":
-    only = set(sys.argv[1:]); res = {}
+    merge = sys.argv[1:2] == ["--merge"]; only = set(sys.argv[1 + merge:]); res = {}
     for f in files():
         if only and f[1] not in only: continue
         try: res[f[1]] = audit(*f)
         except Exception as e: res[f[1]] = dict(id=f[1], error=repr(e)); print(f[1], repr(e), flush=True)
     if not only or "wavecaller_staff" in only: res["wavecaller_staff"] = audit_json("wavecaller_staff")
-    if only: print(json.dumps(res, indent=1))
+    for i in FLAT:
+        if not only or i in only: res[i] = audit_flat(i)
+    if merge: old = json.load(open(os.path.join(OUT, "audit.json"))); old.update(res); res = {k: v for k, v in old.items() if k not in UNUSED}; json.dump(res, open(os.path.join(OUT, "audit.json"), "w"), separators=(",", ":")); print(len(res), "models")
+    elif not only: riser_off(res)
+    if merge: pass
+    elif only: print(json.dumps(res, indent=1))
     else: json.dump(res, open(os.path.join(OUT, "audit.json"), "w"), separators=(",", ":")); print(len(res), "meshes")

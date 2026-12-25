@@ -27,7 +27,7 @@ def effect(m, t):
             panel(m, [add(p, w, -1) for p, w in zip(P, W)], [add(p, w) for p, w in zip(P, W)], [sheer(PEARL, .9), sheer(PEARL, .9), sheer(BLUSH, .9), ROSE])
     # two ribbons that draw the way she went, smooth waves with a gold thread; their tails catch up and pull straight
     if z > .2:
-        tail = 8 * ease((t - 13) / 7)
+        tail = 8 * ease((t - 14) / 6)
         for k in (0, 1):
             if z - tail < .15: continue
             P, W = [], []; n = 12
@@ -40,6 +40,6 @@ def effect(m, t):
             c = mix((0, 1.1, 8), (x, .32, zz), o); r = .42 + .3 * sin(pi * o)
             for k in (0, 1): n = 8; P = [polar(c, tau * j / n + t * (.16, -.12)[k], r * (1 + .1 * k) + .9 * end * (1 + k * .4), .3 * k + .06 * sin(tau * 2 * j / n + t * .3) + .3 * end) for j in range(n + 1)]; h = (0, .09 * (1 - fall(end)), 0); panel(m, [add(p, h) for p in P], [add(p, h, -1) for p in P], [(ROSE, PEARL)[k]])
         m.glow((0, 1.1, 8), .7 * o * (1 - ease((t - 20) / 8)), 0xFFF49AB6, .6)
-    for k in range(4):                                          # few petals: they mark the line and fall
+    for k in range(3):                                          # few petals: they mark the line and fall
         b = 10 + k * .8; q = clamp((t - b) / 20)
-        if 0 < q < 1: petal(m, (.7 * sin(k * 2.4) * (1 + q), 1.7 - 1.6 * q + .3 * sin(k), 8 * k / 4 + .4 * q), .28 * min(1, 6 * q, 5 * (1 - q)), t * .2 + k, t * .15 + k, (PINK, ROSE, BLUSH)[k % 3], False)
+        if 0 < q < 1: petal(m, (.7 * sin(k * 2.4) * (1 + q), 1.7 - 1.6 * q + .3 * sin(k), 8 * (k + .5) / 3 + .4 * q), .28 * min(1, 6 * q, 5 * (1 - q)), t * .2 + k, t * .15 + k, (PINK, ROSE, BLUSH)[k % 3], False)

@@ -15,11 +15,11 @@ SIDES = ("front", "left", "right", "back")
 def skin():
     s = Skin(M, slim=True); paint_head(s, "folgen", "#1f7a48", "#6fdc8c", "#34463c", "#dfe6e2")
     # face by hand: even skin, shade under the fringe and at the jaw, two equal eyes, one 2-pixel mouth, a chin shadow above the scarf
-    for y, row in enumerate(("122221", "233332", "233332", "233332", "122221"), 3):
+    for y, row in enumerate(("122221", "233332", "233332", "233332", "223322"), 3):
         for x, l in enumerate(row, 1): s.px("head", "front", x, y, ("s", int(l)))
     for o, i in ((1, 2), (6, 5)):
         for x, y, c in ((o, 3, "#34463c"), (i, 3, "#34463c"), (o, 4, "#f6faf6"), (i, 4, "#1f7a48"), (o, 5, "#ffffff"), (i, 5, "#6fdc8c")): s.px("head", "front", x, y, c)
-    for x in (3, 4): s.px("head", "front", x, 6, "#a85f55")
+    for x in (3, 4): s.px("head", "front", x, 6, "#c27d6b")
     for y in range(3, 8):
         for x in (0, 7): s.px("head", "front", x, y, ("h" if y < 7 else "s", 1))
     for y in range(2, 8):                                    # the hat layer leaves the whole face free: the fringe is cubes
@@ -30,17 +30,16 @@ def skin():
     s.strip("body", ["wwww|wwwwwwww|wwww|wwwwwwww"] * 7 + ["kkkk|kkkggkkk|kkkk|kkkkkkkk"] * 2 + ["gggg|gggggggg|gggg|gggggggg"] + ["kkkk|kkkkkkkk|kkkk|kkkkkkkk"] * 2, seed=3, folds=.12)
     s.cap("body", "top", ["wwwwwwww"] * 4); s.cap("body", "bottom", ["kkkkkkkk"] * 4)
     # overlay: the short coat with green lapels and gold edges, the green chest emblem of today's armour, a gold wing on the back, the green sash line over the belt
-    s.strip("body", ["wwww|wneeeenw|wwww|wwwwwwww", "wwww|wngeegnw|wwww|wgwwwwgw", "wwww|wngGGgnw|wwww|wggwwggw", "wwww|wngeegnw|wwww|wwggggww", "wwww|wwnggnww|wwww|wwwggwww", "gggg|gg....gg|gggg|gggggggg", "eeee|eeeeeeee|eeee|eeeeeeee"] + ["....|........|....|........"] * 5, over=True, seed=8, folds=.1)
-    for x, l in ((3, 3), (4, 4)): s.px("body", "front", x, 2, ("G", l), over=True)
-    s.strip("arm_r", ["wwww|www|wwww|www"] * 8 + ["kkkk|kkk|kkkk|kkk"] * 2 + ["ssss|sss|ssss|sss"] * 2, seed=5, folds=.14)
+    s.strip("body", ["wwww|weeeeeew|wwww|wwwwwwww", "wwww|weeeeeew|wwww|wwwwwwww", "wwww|weeeeeew|wwww|wgwwwwgw", "wwww|wegGGgew|wwww|wggwwggw", "wwww|wegGGgew|wwww|wwggggww", "wwww|wweggeww|wwww|wwwggwww", "eeee|eeeeeeee|eeee|eeeeeeee"] + ["....|........|....|........"] * 5, over=True, seed=8, folds=.1)
+    for x, y, l in ((3, 3, 4), (4, 3, 3), (3, 4, 3), (4, 4, 2)): s.px("body", "front", x, y, ("G", l), over=True)
+    s.strip("arm_r", ["wwww|www|wwww|www"] * 8 + ["kkkk|kkk|kkkk|kkk"] * 3 + ["ssss|sss|ssss|sss"], seed=5, folds=.14)
     s.cap("arm_r", "top", ["www"] * 4); s.cap("arm_r", "bottom", ["sss"] * 4)
-    s.strip("arm_r", ["....|...|....|..."] * 3 + ["eeee|eee|eeee|eee", "gggg|ggg|gggg|ggg"] + ["....|...|....|..."] * 5 + ["kkkk|kkk|kkkk|kkk", "....|...|....|..."], over=True, seed=7)
     # legs: the card's black shorts, bare thigh, white boots with a green foot
     s.strip("leg_r", ["kkkk|kkkk|kkkk|kkkk"] * 3 + ["ssss|ssss|ssss|ssss"] * 4 + ["wwww|wwww|wwww|wwww"] * 3 + ["eeee|eeee|eeee|eeee"] + ["kkkk|kkkk|kkkk|kkkk"], seed=6, folds=.06)
     s.cap("leg_r", "top", ["kkkk"] * 4); s.cap("leg_r", "bottom", ["kkkk"] * 4)
     # one unbroken gold vine up the front of each boot to the outside, gold welt over the green foot; the two-band leather strap with one buckle, right thigh only
-    s.strip("leg_r", ["....|....|....|...."] * 7 + ["...g|g...|....|....", "....|gg..|....|....", "....|.gg.|....|....", "gggg|gggg|gggg|gggg", "....|....|....|...."], over=True, seed=2)
-    s.strip("leg_r", ["....|....|....|...."] * 3 + ["bbbb|bbgg|bbbb|bbbb", "....|..g.|....|....", "bbbb|bbgg|bbbb|bbbb"] + ["....|....|....|...."] * 6, over=True, seed=4, folds=0, mirror=False)
+    s.strip("leg_r", ["....|....|....|...."] * 7 + ["....|...g|....|....", "....|..gg|....|....", "....|.gg.|....|....", "....|gg..|....|....", "....|....|....|...."], over=True, seed=2, folds=0)
+    s.strip("leg_r", ["....|....|....|...."] * 4 + ["bbbb|bggb|bbbb|bbbb", "....|.bb.|....|....", "bbbb|bbbb|bbbb|bbbb"] + ["....|....|....|...."] * 5, over=True, seed=4, folds=0, mirror=False)
     s.save(os.path.join(OUT, "gale_lancer.png"))
 
 unit = lambda v: np.array(v, float) / np.linalg.norm(v)
@@ -64,7 +63,7 @@ def strand(a, bone, pts, widths, n, pat, seed=1, thick=None, tip=0, lifts=None, 
 
 def feather(L, w):
     """quill down the middle, green point: one simple tip"""
-    c = {3: [".q."] + ["wqw"] * (L - 3) + ["eqe", ".e."], 2: ["qw"] * (L - 2) + ["qe", "e."]}[w]; return c
+    c = {3: [".q."] + ["wqw"] * (L - 3) + [".q.", ".e."], 2: ["qw"] * (L - 3) + ["qw", "q.", "e."]}[w]; return c
 
 def parts():
     a = Armour(M); H, B = "armorHead", "armorBody"
@@ -83,18 +82,18 @@ def parts():
     strand(a, H, [(.2, 32.4, 4.6), (.9, 31.2, 8.8), (3.0, 27.8, 11.6), (5.0, 23.4, 12.4)], [2, 2, 1], (0, .5, 1), "ih", 20)
     strand(a, H, [(0, 31.8, 4.6), (-.6, 28.8, 7.6), (.2, 23.6, 9.0)], [2, 1], (0, .3, 1), "jj", 30, lifts=[0, 1])
     # --- two white feathers tucked under the ring, lying back along the head
-    seg(a, H, (-4.9, 31.2, -1.2), (-5.7, 33.2, 6.4), 2, 1, (-1, .2, 0), feather(8, 2), 1, 11); seg(a, H, (-5.1, 29.7, -.6), (-6.0, 30.2, 5.0), 2, 1, (-1, .1, 0), feather(6, 2), 1, 12)
+    seg(a, H, (-4.9, 30.6, -1.6), (-5.6, 31.6, 5.2), 2, 1, (-1, .1, 0), feather(7, 2), 1, 11); seg(a, H, (-5.1, 29.0, -1.0), (-5.9, 28.6, 4.0), 2, 1, (-1, .1, 0), feather(5, 2), 1, 12)
     # --- scarf: a wrap with a dark upper edge (the chin's shadow), a long tail to his left and a short one down the back, both tapered to a gold embroidered point
     a.box(B, [-4.5, 20.9, -3], [9, 3, 6], {f: ["m" * n, "nm" * (n // 2) + "n" * (n % 2), "nnm" * (n // 3)] for f, n in (("front", 9), ("back", 9), ("left", 6), ("right", 6))} | {"top": ["m" * 9] * 6, "bottom": ["m" * 9] * 6}, .12, seed=9)
     seg(a, B, (2.6, 22.6, 3.0), (6.4, 22.4, 7.2), 4, 1, (-.5, .3, 1), ["mnnm"] * 7, 0, 41); seg(a, B, (6.4, 22.4, 7.2), (9.8, 18.6, 10.2), 4, 1, (-.5, .3, 1), ["mnnm"] * 7, 0, 42)
-    seg(a, B, (9.8, 18.6, 10.2), (11.8, 13.0, 11.0), 3, 1, (-.5, .3, 1), ["mnm"] * 3 + ["mgm", "ggg", ".g.", ".g."], 1, 43)
-    seg(a, B, (-.6, 22.0, 3.2), (-1.4, 16.8, 6.4), 3, 1, (0, .3, 1), ["mnm"] * 7, 0, 51); seg(a, B, (-1.4, 16.8, 6.4), (-2.2, 11.4, 7.6), 2, 1, (0, .3, 1), ["mn"] * 3 + ["gn", "gg", ".g"], 1, 52)
+    seg(a, B, (9.8, 18.6, 10.2), (11.8, 13.0, 11.0), 3, 1, (-.5, .3, 1), ["mnm", "mnm", "gmg", "gmg", "gmg", ".g.", ".m."], 1, 43)
+    seg(a, B, (-.6, 22.0, 3.2), (-1.4, 16.8, 6.4), 3, 1, (0, .3, 1), ["mnm"] * 7, 0, 51); seg(a, B, (-1.4, 16.8, 6.4), (-2.2, 11.4, 7.6), 2, 1, (0, .3, 1), ["mn"] * 3 + ["gn", "gn", ".g"], 1, 52)
     save(a, "gale_lancer_parts"); return sum(map(len, a.cubes.values()))
 
 def armour():
     a = Armour(M); R, L, B = "armorRightArm", "armorLeftArm", "armorBody"
     # --- the pair of gold pauldrons, each with a green gem cube
-    a.box(R, [-8.2, 21.6, -2.5], [5, 3, 5], {f: ["ggggg", "wwwww", "ggggg"] for f in SIDES} | {"top": ["ggggg", "gwwwg", "gwwwg", "gwwwg", "ggggg"]}, .15, [0, 0, 8], [-5, 24, 0], seed=2)
+    a.box(R, [-8.2, 21.6, -2.5], [5, 3, 5], {f: ["wwwww", "wwwww", "ggggg"] for f in SIDES} | {"top": ["ggggg", "gwwwg", "gwwwg", "gwwwg", "ggggg"]}, .15, [0, 0, 8], [-5, 24, 0], seed=2)
     gem = {f: ["eee", "eGe", "eee"] for f in (*SIDES, "top", "bottom")}; a.box(R, [-9.0, 23.6, -1.5], [3, 3, 3], gem, -.2, [0, 0, 30], [-7.5, 25.1, 0], seed=3, lift=1)
     # --- the feather shoulder, right side only: a small wing behind the arm. Long row below, short row above, every feather at its own angle
     back = np.array([math.sin(math.radians(32)), 0, math.cos(math.radians(32))])
@@ -104,13 +103,13 @@ def armour():
     cuff = lambda rows: {f: [r * n for r in rows] for f, n in (("front", 4), ("back", 4), ("left", 5), ("right", 5))}
     a.box(R, [-7.5, 14.6, -2.5], [4, 3, 5], cuff("gwe"), 0, seed=4, mirror=False); a.box(L, [3.5, 14.6, -2.5], [4, 5, 5], cuff("gwwge"), .05, seed=5, mirror=False)
     # --- front skirt: each leg carries two green and white blades in front and one on the hip, gold hem. One cube a side, so it swings with the leg
-    a.box("armorRightLeg", [-5.0, 7.2, -2.9], [5, 6, 5], {"front": ["ggggg", "ewwew", "ewwew", "ewwew", "gwggw", ".g..g"], "right": ["ggggg", "ewwwe", "ewwwe", "ewwwe", "gewwg", ".ggg."]}, -.05, [7, 0, 7], [-.1, 13.2, 0], seed=6)
+    a.box("armorRightLeg", [-5.0, 8.2, -2.9], [3, 5, 5], {"front": ["ewe", "ewe", "ewe", "gwg", ".g."], "right": ["ewwwe", "ewwwe", "ewwwe", "gewwg", ".ggg."]}, -.05, [6, 0, 9], [-2.5, 13.2, 0], seed=6)
+    a.box("armorRightLeg", [-2.75, 8.0, -3.5], [3, 5, 1], {f: ["ewe", "ewe", "ewe", "gwg", ".g."] for f in ("front", "back")} | {"left": ["e"] * 4 + ["."], "right": ["e"] * 4 + ["."]}, -.1, [6, 0, 3], [-1.2, 13.0, -3], seed=9)
     # --- coat tails: a white outer tail and half of the green back panel on each leg, green lining, gold hem, pointed
     for sx, bone in ((-1, "armorRightLeg"), (1, "armorLeftLeg")):
         f = lambda rows: rows if sx < 0 else [r[::-1] for r in rows]
-        tail(a, bone, (2.9 * sx, 13.6, 2.7), (4.0 * sx, 3.0, 5.7), 4, f([".ww.", ".www", "wwww", "wwww", "wwww", "wwww", "gwww", "gwww", "ggww", ".ggw", "..gg"]), "e", 60 + sx)
-        tail(a, bone, (1.05 * sx, 13.8, 2.5), (1.3 * sx, 4.4, 4.0), 2, f(["eg", "eg", "eg", "ee", "ge", "ee", "ee", "eg", "gg", ".g"])[:10], "e", 70 + sx)
-    a.box("armorRightBoot", [-4.75, 4.3, -2.5], [5, 2, 5], {f: ["ggggg", "wwwww"] for f in SIDES} | {"top": ["ggggg"] * 5}, .1, seed=8)                                  # turned-down boot tops
+        tail(a, bone, (3.6 * sx, 13.4, 2.6), (5.0 * sx, 3.0, 5.4), 3, f(["ww.", "www", "www", "www", "www", "www", "www", "wwg", "wgg", "gg.", "g.."]), "e", 60 + sx)
+        tail(a, bone, (1.5 * sx, 13.8, 2.8), (1.7 * sx, 4.0, 4.6), 3, f(["gee"] * 8 + ["gge", ".gg"]), "e", 70 + sx)
     save(a, "gale_lancer_armour"); return sum(map(len, a.cubes.values()))
 
 def fan(a, L, ang, z, back, seed):
@@ -119,7 +118,7 @@ def fan(a, L, ang, z, back, seed):
 def tail(a, bone, p, q, w, rows, lining, seed):
     """a cloth plate seen from behind; its inside is the lining colour"""
     p, q = np.array(p), np.array(q); L = len(rows); d = unit(q - p); up = rows[::-1]; inside = ["".join("." if c == "." else "g" if c == "g" else lining for c in r)[::-1] for r in up]
-    a.box(bone, [p[0] - w / 2, p[1], p[2] - .5], [w, L, 1], {"front": up, "back": inside, "right": [r[0] for r in up], "left": [r[-1] for r in up]}, 0, turn(d, (0, 0, 1)), list(p), seed=seed, mirror=False, lift=1)
+    a.box(bone, [p[0] - w / 2, p[1], p[2] - .5], [w, L, 1], {"front": up, "back": inside, "right": [r[0] for r in up], "left": [r[-1] for r in up]}, 0, turn(d, (0, 0, 1)), list(p), seed=seed, mirror=False)
 
 def save(a, name):
     a.save(os.path.join(OUT, name)); glow = Image.new("RGBA", a.img.size); keep = {tuple(c) for c in a.mats["G"]}

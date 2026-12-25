@@ -27,7 +27,7 @@ def effect(m, t):
     flower(m, t, (0, 0, 0), VEILS, 0); flower(m, t, (0, 0, 0), CALYX, 1, .5, None, .012); flower(m, t, ALLY, SMALL, 9)
     up, end = ease((t - 12) / 12), clamp((t - 54) / 14)
     for k in range(6):                                          # a pearl on the tip of every calyx leaf; at the end they drop and roll away
-        op = ease((t - 14) / 10); a = tau * (k + .5) / 6 + .012 * t + .55 * (1 - op); r = CALYX[3](1) * (1 - op) + CALYX[4](1) * op + .06 + 1.1 * end; h = CALYX[1] * ease((t - 1) / 10) * (1 - .18 * op) + .08 - 1.0 * fall(end); s = .075 * up * (1 - fall(end)); s > .01 and m.cube(polar((0, 0, 0), a, r, h), s, WHITE, False)
+        op = ease((t - 14) / 10); a = tau * (k + .5) / 6 + .012 * t + .55 * (1 - op); r = CALYX[3](1) * (1 - op) + CALYX[4](1) * op - .08 + 1.1 * end; h = CALYX[1] * ease((t - 1) / 10) * (1 - .18 * op) + .08 - 1.0 * fall(end); s = .075 * up * (1 - fall(end)); s > .01 and m.cube(polar((0, 0, 0), a, r, h), s, WHITE, False)
     # one ribbon leaves her flower, runs to the ally and lies round the rim of the ally's flower: the same veil covers both
     q = ease((t - 6) / 12) * (1 - fall(end * 1.4))
     if q > .05:

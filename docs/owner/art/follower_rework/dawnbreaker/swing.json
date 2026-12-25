@@ -39,11 +39,11 @@
  "weapons": [
   {
    "hand": "r",
-   "mesh": "dawnlight.txt",
-   "tex": "dawnlight.png",
-   "glow": "dawnlight_glow.png",
-   "length": 1.8,
-   "grip": 0.16,
+   "mesh": "../weapons/gear_lower_ranks/meshes/sunbrand.txt",
+   "tex": "../weapons/gear_lower_ranks/meshes/sunbrand.png",
+   "glow": "../weapons/gear_lower_ranks/meshes/sunbrand_glow.png",
+   "length": 1.784,
+   "grip": 0.1065,
    "tilt": 100
   }
  ]
