@@ -17,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /**
@@ -157,6 +158,21 @@ final class LookShot {
                 return 12;
             }
             ClientShot.shot(mc, String.format("keys_%02d", k));
+        } else if (at - held.size() - keys < 10) {                                        // the chosen attack on the key: Dawnbreaker, the Archmage of Embers and Winterfang, mode by mode
+            int mode = at - held.size() - keys;
+            var next = (Object) io.github.manasmods.tensura.client.TensuraKeybinds.NEXT_ABILITY_MODE;
+            if (next instanceof net.minecraft.client.KeyMapping key) key.setDown(!shown);       // while it is held the HUD writes the attack's name
+            if (!shown) {
+                server(mc, sp -> {
+                    var ability = io.github.manasmods.tensura.storage.TensuraStorages.getAbilityFrom(sp);
+                    int i = 0;
+                    for (var s : held) if (Set.of("dawn_oath_of_first_light", "ember_phoenix_covenant", "winter_pack_alpha").contains(s.getRegistryName().getPath())) ability.setAbilitySlot(i++, s, mode);
+                    ability.markDirty();
+                });
+                shown = true;
+                return 12;
+            }
+            ClientShot.shot(mc, "attack_" + mode);
         } else {
             mc.options.hideGui = true;
             return -1;

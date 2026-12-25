@@ -16,7 +16,8 @@
     "client.ComingSoonTextMixin",
     "client.ComingSoonTooltipMixin",
     "client.FourKingdomsSlotMixin",
-    "client.PlayerModelMixin"
+    "client.PlayerModelMixin",
+    "client.AttackIconMixin"
   ],
   "injectors": {
     "defaultRequire": 0
