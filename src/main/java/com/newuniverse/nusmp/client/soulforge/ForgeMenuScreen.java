@@ -38,7 +38,7 @@ public final class ForgeMenuScreen extends Screen {
         m.core = AvatarItems.coreStack();
     }
 
-    public static void init() { SoulForgeMenu.clientView = ForgeMenuScreen::onView; }
+    public static void register() { SoulForgeMenu.clientView = ForgeMenuScreen::onView; }
 
     private static void onView(SoulForgeMenu.View v) {
         Minecraft mc = Minecraft.getInstance();

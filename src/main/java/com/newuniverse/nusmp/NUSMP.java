@@ -309,7 +309,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.summoner.SummonerClient.init();      // 6.71.0: the Summoner card menu
             com.newuniverse.nusmp.client.pact.PactClient.init();                                                  // Silver Tongue / Mephisto: the scroll and the contract book screens
             com.newuniverse.nusmp.client.summon.grimoire.GrimoireClient.init();                                 // 6.76.0: the open grimoire
-            com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen.init();      // the Soul Forge screen
+            com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen.register();      // the Soul Forge screen
             com.newuniverse.nusmp.client.gacha.GachaClient.init(modEventBus);      // 6.11.0: the Unlimited Gacha screen and follower renderer
             com.newuniverse.nusmp.client.shishou.system.SystemClient.init(modEventBus);      // 6.7.0: the System screen and the System Lady scene
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
