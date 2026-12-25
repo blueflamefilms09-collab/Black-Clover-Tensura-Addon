@@ -1,0 +1,99 @@
+--- a/src/main/java/com/newuniverse/nusmp/grimoire/BookPalette.java
++++ b/src/main/java/com/newuniverse/nusmp/grimoire/BookPalette.java
+@@ -66,6 +66,36 @@
+             case "BUBBLE" -> 0x6A9AE0;
+             case "ICE_WEDGE" -> 0x6AB0D8;
+             case "LEGION" -> 0x6A5A3A;
++            case "AIR" -> 0x7FB4D0;
++            case "HAIR" -> 0x8E3558;
++            case "MEMORY" -> 0x5E4A96;
++            case "MINERAL" -> 0x35566E;
++            case "MODIFICATION" -> 0x9A5528;
++            case "MUCUS" -> 0x3E8C74;
++            case "MUD" -> 0x5E3C26;
++            case "NAIL" -> 0x7C6E60;
++            case "PERMEATION" -> 0x1F6A78;
++            case "POISON_PLANT" -> 0x4E6A1C;
++            case "RED_OCHRE" -> 0x8E2E1E;
++            case "ROCK" -> 0x565A62;
++            case "SANDSTONE" -> 0xA87A48;
++            case "SCALE" -> 0x23706A;
++            case "SHAKUDO" -> 0x4A2C2C;
++            case "SKIN" -> 0xB27C66;
++            case "SMOKE" -> 0x5A5266;
++            case "SNOW" -> 0x94B4CC;
++            case "SONG" -> 0xB05A92;
++            case "SOUL_CORPSE" -> 0x343E58;
++            case "SOUL" -> 0x2A7C76;
++            case "SOUND" -> 0x2E6A92;
++            case "SPIKE" -> 0x4C5664;
++            case "SWITCHING" -> 0xA8801E;
++            case "TONGUE" -> 0x96343C;
++            case "TREE" -> 0x3A5426;
++            case "STONE" -> 0x6A6862;
++            case "VINE" -> 0x2E6426;
++            case "VORTEX" -> 0x1E5A6E;
++            case "WING" -> 0xD8D2E8;
+             default -> -1;
+         };
+     }
+@@ -74,8 +104,9 @@
+     public static int trim(String magic) {
+         if (!handMade(magic)) return GrimoireDesignGenerator.forMagic(magic).trim();
+         return switch (magic) {
+-            case "WATER", "ICE", "MERCURY", "MIST", "MIRROR", "STEEL", "SWORD", "CREATION", "LIGHTNING", "SEALING", "CURSE_WARDING", "BARRIER", "CHAIN", "CHERRY_BLOSSOM", "CRYSTAL", "CORUNDUM", "IRON", "GEL", "GLASS", "BUBBLE", "ICE_WEDGE" -> SILVER;
+-            case "EARTH", "SAND", "BEAST", "BONE", "BODY", "BRIAR", "FUNGUS", "BRONZE", "COPPER", "LEGION" -> BRONZE;
++            case "WATER", "ICE", "MERCURY", "MIST", "MIRROR", "STEEL", "SWORD", "CREATION", "LIGHTNING", "SEALING", "CURSE_WARDING", "BARRIER", "CHAIN", "CHERRY_BLOSSOM", "CRYSTAL", "CORUNDUM", "IRON", "GEL", "GLASS", "BUBBLE", "ICE_WEDGE",
++                    "AIR", "MEMORY", "MINERAL", "MUCUS", "NAIL", "PERMEATION", "ROCK", "SMOKE", "SNOW", "SOUL_CORPSE", "SOUL", "SOUND", "SPIKE", "SWITCHING", "STONE", "VORTEX" -> SILVER;
++            case "EARTH", "SAND", "BEAST", "BONE", "BODY", "BRIAR", "FUNGUS", "BRONZE", "COPPER", "LEGION", "MUD" -> BRONZE;
+             case "ANTI_MAGIC", "DEMON_BEAST", "EYEBALL", "CURSE", "DEMON_FIRE", "DEMON_ICE", "DEMON_LIGHT", "DEMON_WATER", "BLACK_OIL" -> DARK;
+             default -> GOLD;
+         };
+@@ -130,6 +161,36 @@
+             case "BUBBLE" -> 0xA0D8FF;
+             case "ICE_WEDGE" -> 0xC0F0FF;
+             case "LEGION" -> 0xD0C080;
++            case "AIR" -> 0x9FE8FF;
++            case "HAIR" -> 0xFF6E9A;
++            case "MEMORY" -> 0xBCA8FF;
++            case "MINERAL" -> 0x78A8C8;
++            case "MODIFICATION" -> 0xFF9B58;
++            case "MUCUS" -> 0x72D6B4;
++            case "MUD" -> 0x8A593D;
++            case "NAIL" -> 0xC7B9A6;
++            case "PERMEATION" -> 0x65D7E8;
++            case "POISON_PLANT" -> 0x9FCB3B;
++            case "RED_OCHRE" -> 0xD64C37;
++            case "ROCK" -> 0x777C86;
++            case "SANDSTONE" -> 0xD5A76C;
++            case "SCALE" -> 0x63BDB5;
++            case "SHAKUDO" -> 0x6E4946;
++            case "SKIN" -> 0xE1A995;
++            case "SMOKE" -> 0x82788F;
++            case "SNOW" -> 0xE7F7FF;
++            case "SONG" -> 0xFFB4E8;
++            case "SOUL_CORPSE" -> 0x6C7899;
++            case "SOUL" -> 0x72D9CC;
++            case "SOUND" -> 0x70C8F0;
++            case "SPIKE" -> 0x9BA8B9;
++            case "SWITCHING" -> 0xFFD260;
++            case "TONGUE" -> 0xE66C70;
++            case "TREE" -> 0x477D39;
++            case "STONE" -> 0x8F8C86;
++            case "VINE" -> 0x6DB743;
++            case "VORTEX" -> 0x59B8C9;
++            case "WING" -> 0xE6E2F4;
+             default -> 0xFFFFFF;
+         };
+     }
+--- a/src/main/java/com/newuniverse/nusmp/grimoire/CloverPainter.java
++++ b/src/main/java/com/newuniverse/nusmp/grimoire/CloverPainter.java
+@@ -134,7 +134,7 @@
+     private static int metal(BookLook look, int cover) {
+         float m = lum(look.trimColor()), c = lum(cover);
+         if (Math.abs(m - c) >= .20f) return look.trimColor();
+-        return c < .55f ? BookPalette.mix(look.trimColor(), 0xFFFFFF, Math.min(.75f, .28f + (c + .20f - m) * 1.2f)) : BookPalette.mix(mul(look.trimColor(), Math.max(.25f, (c - .34f) / Math.max(.05f, m))) & 0xFFFFFF, 0x9A6E22, .72f);     // pale on pale: old gold
++        return c < .74f ? BookPalette.mix(look.trimColor(), 0xFFFBEE, Math.min(.85f, .45f + (c + .20f - m) * 1.2f)) : BookPalette.mix(mul(look.trimColor(), Math.max(.25f, (c - .34f) / Math.max(.05f, m))) & 0xFFFFFF, 0x9A6E22, .72f);     // pale on pale: old gold
+     }
+ 
+     private static int paper(boolean dark) { return dark ? 0x8A7B6C : 0xEFE2C2; }
