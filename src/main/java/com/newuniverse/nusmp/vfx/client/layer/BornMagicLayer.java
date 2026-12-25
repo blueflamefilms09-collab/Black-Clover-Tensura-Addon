@@ -28,16 +28,17 @@ import java.util.Set;
  *   <li>BORN_RAIN: a bolt falls from 'from' to 'to' (first colour at the head, second at the tail); at the ground a ring spreads, motes
  *       fly and a flash blooms. power = size.</li>
  * </ul>
+ * The MIX_* shapes are the same four spells of a player's own magic; they also carry both magics (vfx.MixParts) and are drawn as 3D bodies by {@link BornMagicSolid} while visual.solidMixes is on.
  */
 public class BornMagicLayer extends AbstractVfxLayer {
-    @Override public Set<VfxShape> shapes() { return EnumSet.of(VfxShape.BORN_BEAM, VfxShape.BORN_NOVA, VfxShape.BORN_WAVE, VfxShape.BORN_RAIN); }
+    @Override public Set<VfxShape> shapes() { return EnumSet.of(VfxShape.BORN_BEAM, VfxShape.BORN_NOVA, VfxShape.BORN_WAVE, VfxShape.BORN_RAIN, VfxShape.MIX_BEAM, VfxShape.MIX_NOVA, VfxShape.MIX_WAVE, VfxShape.MIX_RAIN); }
 
     @Override
     public int defaultDuration(VfxShape s) {
         return switch (s) {
-            case BORN_BEAM -> 14;
-            case BORN_NOVA -> 24;
-            case BORN_WAVE -> 16;
+            case BORN_BEAM, MIX_BEAM -> 14;
+            case BORN_NOVA, MIX_NOVA -> 24;
+            case BORN_WAVE, MIX_WAVE -> 16;
             default -> 14;
         };
     }
@@ -46,16 +47,22 @@ public class BornMagicLayer extends AbstractVfxLayer {
 
     @Override
     public void onSpawn(VfxInstance inst) {
-        if (inst.shape == VfxShape.BORN_NOVA) VfxShake.add(inst.payload.from(), 0.5f * Mth.clamp(inst.power / 4f, 0.5f, 2f), 8);
+        if (inst.shape == VfxShape.BORN_NOVA || inst.shape == VfxShape.MIX_NOVA) VfxShake.add(inst.payload.from(), 0.5f * Mth.clamp(inst.power / 4f, 0.5f, 2f), 8);
     }
+
+    private final BornMagicSolid solid = new BornMagicSolid();
+
+    @Override public int hardVertexCap(VfxShape s) { return Math.max(super.hardVertexCap(s), 4 * (BornMagicSolid.MAX_QUADS + 60)); }
+    @Override public int vertexBudget(VfxShape s) { return Math.max(super.vertexBudget(s), 4 * (BornMagicSolid.MAX_QUADS + 60)); }
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (BornMagicSolid.can(inst)) { solid.render(inst, ctx, buf); return; }          // visual.solidMixes: both magics as real 3D bodies
         switch (inst.shape) {
-            case BORN_BEAM -> beam(inst, ctx, buf);
-            case BORN_NOVA -> nova(inst, ctx, buf);
-            case BORN_WAVE -> wave(inst, ctx, buf);
-            case BORN_RAIN -> rain(inst, ctx, buf);
+            case BORN_BEAM, MIX_BEAM -> beam(inst, ctx, buf);
+            case BORN_NOVA, MIX_NOVA -> nova(inst, ctx, buf);
+            case BORN_WAVE, MIX_WAVE -> wave(inst, ctx, buf);
+            case BORN_RAIN, MIX_RAIN -> rain(inst, ctx, buf);
             default -> { }
         }
     }

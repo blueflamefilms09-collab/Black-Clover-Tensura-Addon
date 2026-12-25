@@ -157,6 +157,18 @@ public final class GrimoireCommand {
                                             GrimoirePages.grant(p, skill);
                                             return 1;
                                         }))))
+                        .then(Commands.literal("mix").then(Commands.argument("player", EntityArgument.player())                        // shows the six forms two magics make together; no damage, nothing is learned
+                                .then(Commands.argument("first", com.mojang.brigadier.arguments.StringArgumentType.word()).suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(MagicType.values()).map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                        .then(Commands.argument("second", com.mojang.brigadier.arguments.StringArgumentType.word()).suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(MagicType.values()).map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                                .executes(ctx -> {
+                                                    String[] n = {com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "first"), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "second")};
+                                                    MagicType[] m = new MagicType[2];
+                                                    for (int i = 0; i < 2; i++) for (MagicType t : MagicType.values()) if (t.name().equalsIgnoreCase(n[i])) m[i] = t;
+                                                    if (m[0] == null || m[1] == null || m[0] == m[1]) { ctx.getSource().sendFailure(Component.literal("Name two different magics, e.g. eye briar")); return 0; }
+                                                    com.newuniverse.nusmp.book.SignatureSpell.show(EntityArgument.getPlayer(ctx, "player"), m[0], m[1]);
+                                                    ctx.getSource().sendSuccess(() -> Component.literal("Showing " + m[0].word + " + " + m[1].word + " (visual.solidMixes in nusmp-grimoire-client.toml chooses the 3D look)"), false);
+                                                    return 1;
+                                                })))))
                         .then(Commands.literal("turn").then(Commands.argument("player", EntityArgument.player())                       // opens a floating grimoire at a spell, to look at its pages; unlocks nothing
                                 .then(Commands.argument("page", com.mojang.brigadier.arguments.StringArgumentType.word())
                                         .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(com.newuniverse.nusmp.book.GrimoireSummon.pagesOf(EntityArgument.getPlayer(c, "player")), b))

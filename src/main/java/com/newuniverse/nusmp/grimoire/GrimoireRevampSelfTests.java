@@ -23,6 +23,7 @@ public final class GrimoireRevampSelfTests {
         SelfTests.register("visual.grimoire_revamp", server -> run());
         SelfTests.register("visual.spell_pages", GrimoireRevampSelfTests::spellPages);
         SelfTests.register("magic.briar_solid", GrimoireRevampSelfTests::briar);
+        SelfTests.register("magic.mixed_solid", GrimoireRevampSelfTests::mixed);
     }
 
     /** Every Briar spell is really cast at a foe five blocks ahead: each has its own 3D picture now (LANE_NOTES.md, slice 11), and none may throw or do nothing. */
@@ -59,6 +60,38 @@ public final class GrimoireRevampSelfTests {
         }
         if (!want.isEmpty()) return SelfTests.Result.fail("not in the book: " + want);
         return cast >= 14 ? SelfTests.Result.ok(cast + " Briar spells cast" + (nothing.isEmpty() ? "" : ", refused:" + nothing)) : SelfTests.Result.fail("only " + cast + " cast, refused:" + nothing);
+    }
+
+    /** All six forms of a mixed spell are really cast, with a pair, the same pair turned round and one magic alone; the ones that hit at once must hurt the foe (LANE_NOTES.md, slice 12). */
+    private static SelfTests.Result mixed(net.minecraft.server.MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel level = server.overworld();
+        net.minecraft.server.level.ServerPlayer p = SelfTests.standIn(level, "mixed_solid", 88.5, 200, 72.5);
+        p.setYRot(0);
+        p.setXRot(0);
+        var book = com.newuniverse.nusmp.skill.NUSkills.BOOK_BRIAR.get();
+        var foe = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        foe.setNoAi(true);
+        foe.setNoGravity(true);
+        level.addFreshEntity(foe);
+        com.newuniverse.nusmp.blackclover.MagicType eye = com.newuniverse.nusmp.blackclover.MagicType.EYE, briar = com.newuniverse.nusmp.blackclover.MagicType.BRIAR;
+        com.newuniverse.nusmp.blackclover.MagicType[][] pairs = {{eye, briar}, {briar, eye}, {briar, null}};
+        int cast = 0;
+        try {
+            for (var pair : pairs) for (var form : com.newuniverse.nusmp.mana.Signature.Shape.values()) {
+                foe.setPos(88.5, 200, 76.5);
+                foe.setHealth(foe.getMaxHealth());
+                foe.invulnerableTime = 0;
+                if (com.newuniverse.nusmp.book.SignatureSpell.perform(book, p, form, pair[0], pair[1], 8f)) cast++;
+                boolean now = form == com.newuniverse.nusmp.mana.Signature.Shape.LANCE || form == com.newuniverse.nusmp.mana.Signature.Shape.NOVA || form == com.newuniverse.nusmp.mana.Signature.Shape.WAVE;
+                if (now && foe.getHealth() >= foe.getMaxHealth()) return SelfTests.Result.fail(form + " did not hurt the foe");
+            }
+            com.newuniverse.nusmp.book.SignatureSpell.show(p, eye, briar);
+        } catch (RuntimeException e) {
+            return SelfTests.Result.fail("threw " + e);
+        } finally {
+            foe.discard();
+        }
+        return cast == 18 ? SelfTests.Result.ok(cast + " mixed spells cast") : SelfTests.Result.fail("only " + cast + " of 18 cast");
     }
 
     /** Every picture of a spell belongs to a page that exists, and both packets carry the page (docs/owner/grimoires/LANE_NOTES.md, slices 9 and 10). */

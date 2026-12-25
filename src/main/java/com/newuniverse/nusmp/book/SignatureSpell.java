@@ -5,6 +5,7 @@ import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.grimoire.FusionDesign;
 import com.newuniverse.nusmp.mana.Signature;
 import com.newuniverse.nusmp.mana.Signature.Shape;
+import com.newuniverse.nusmp.vfx.MixParts;
 import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
@@ -30,7 +31,7 @@ import java.util.List;
  *   <li><b>Born spells</b> (a fused grimoire only, two more pages): the same machinery in the next two shapes, heavier, built from <i>both</i>
  *       parents: both riders hit, both palettes are drawn. A mage with two attributes gets three spells that nobody else has.</li>
  * </ul>
- * The look is procedural: the server sends one of the {@code BORN_*} shapes with the first parent's colour, the second parent's colour and
+ * The look is procedural: the server sends one of the {@code MIX_*} shapes with the first parent's colour, the second parent's colour and
  * a style packed into the payload's seed, and the client builds the effect (vfx.client.layer.BornMagicLayer). No asset exists for a
  * particular pair; any pair of attributes can be drawn.
  */
@@ -106,7 +107,7 @@ public final class SignatureSpell {
 
     private static VfxPayload fx(VfxShape shape, Vec3 from, Vec3 to, MagicType a, MagicType b, int ticks, float power, int flags, ServerPlayer p) {
         int ca = BornMagic.colorOf(a), cb = b == null ? lighten(ca) : BornMagic.colorOf(b);
-        long seed = ((long) cb << 32) | ((p.getRandom().nextInt() & 0xFFFFFF00L) | (flags & 0xFF));
+        long seed = (long) (cb & 0xFFFFFF | p.getRandom().nextInt(256) << 24) << 32 | MixParts.bits(a.name(), b == null ? null : b.name()) | (flags & 0xFF);   // the colour's alpha byte is free: it keeps casts different
         return new VfxPayload(shape.ordinal(), from, to, ca, ticks, power, -1, seed);
     }
 
@@ -118,7 +119,22 @@ public final class SignatureSpell {
     /** Style bits sent with an effect: the low three bits pick the motif (from the wizard's signature), bit 3 = an orb head, bit 4 = a corkscrew. */
     private static int style(ServerPlayer p, int extra) { return (Signature.has(p) ? Math.abs(Signature.name(p).hashCode()) % 6 : 0) | extra; }
 
-    private static boolean perform(GrimoireBook book, ServerPlayer p, Shape shape, MagicType a, MagicType b, float raw) {
+    /** The admin look at a mix: the six forms one after the other in front of the player, no damage, no cost. b may be null. Nothing plays for a player who has left. */
+    public static void show(ServerPlayer p, MagicType a, MagicType b) {
+        ServerLevel sl = p.serverLevel();
+        Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f), ground = p.position().add(look.x * 9, 0, look.z * 9);
+        VfxPayload[] forms = {
+                fx(VfxShape.MIX_BEAM, eye.add(look.scale(0.6)), eye.add(look.scale(16)), a, b, 12, 1f, 0, p),
+                fx(VfxShape.MIX_NOVA, ground, ground.add(0, 1, 0), a, b, 24, 6f, 0, p),
+                fx(VfxShape.MIX_WAVE, eye.add(look.scale(0.5)), eye.add(look.scale(10)), a, b, 16, 1f, 0, p),
+                fx(VfxShape.MIX_BEAM, eye.add(look.scale(1.2)), eye.add(look.scale(22)), a, b, 30, 2.4f, 8, p),
+                fx(VfxShape.MIX_RAIN, ground.add(0, 9, 0), ground, a, b, 14, 1.8f, 0, p),
+                fx(VfxShape.MIX_BEAM, eye.add(look.scale(0.8)), eye.add(look.scale(19)), a, b, 22, 1.1f, 16, p)};
+        for (int i = 0; i < forms.length; i++) { VfxPayload f = forms[i]; SpellRuntime.later(sl, 1 + i * 34, () -> { if (!p.hasDisconnected() && p.serverLevel() == sl) VfxSpawn.send(sl, f); }); }
+    }
+
+    /** One spell of this form with both parents; public for the self-test. */
+    public static boolean perform(GrimoireBook book, ServerPlayer p, Shape shape, MagicType a, MagicType b, float raw) {
         ServerLevel sl = p.serverLevel();
         Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f);
         book.castCircle(p, 1.3f);
@@ -127,16 +143,16 @@ public final class SignatureSpell {
         switch (shape) {
             case LANCE -> {
                 Vec3 end = eye.add(look.scale(20));
-                VfxSpawn.send(sl, fx(VfxShape.BORN_BEAM, eye.add(look.scale(0.6)), end, a, b, 12, 1f, st, p));
+                VfxSpawn.send(sl, fx(VfxShape.MIX_BEAM, eye.add(look.scale(0.6)), end, a, b, 12, 1f, st, p));
                 for (LivingEntity t : GrimoireBook.along(p, eye, end, 1.4)) strike(p, t, raw, a, b);
             }
             case NOVA -> {
                 Vec3 c = p.position();
-                VfxSpawn.send(sl, fx(VfxShape.BORN_NOVA, c, c.add(0, 1, 0), a, b, 24, 6f, st, p));
+                VfxSpawn.send(sl, fx(VfxShape.MIX_NOVA, c, c.add(0, 1, 0), a, b, 24, 6f, st, p));
                 for (LivingEntity t : GrimoireBook.around(p, c, 6)) strike(p, t, raw, a, b);
             }
             case WAVE -> {
-                VfxSpawn.send(sl, fx(VfxShape.BORN_WAVE, eye.add(look.scale(0.5)), eye.add(look.scale(10)), a, b, 16, 1f, st, p));
+                VfxSpawn.send(sl, fx(VfxShape.MIX_WAVE, eye.add(look.scale(0.5)), eye.add(look.scale(10)), a, b, 16, 1f, st, p));
                 for (LivingEntity t : GrimoireBook.around(p, p.position(), 10)) {
                     Vec3 d = t.getBoundingBox().getCenter().subtract(eye);
                     if (d.lengthSqr() > 1e-6 && d.normalize().dot(look) > 0.5) strike(p, t, raw, a, b);
@@ -144,9 +160,9 @@ public final class SignatureSpell {
             }
             case ORB -> {
                 Vec3 start = eye.add(look.scale(1.2)), vel = look.scale(0.7);
-                VfxSpawn.send(sl, fx(VfxShape.BORN_BEAM, start, start.add(vel.scale(30)), a, b, 30, 2.4f, st | 8, p));
+                VfxSpawn.send(sl, fx(VfxShape.MIX_BEAM, start, start.add(vel.scale(30)), a, b, 30, 2.4f, st | 8, p));
                 SpellRuntime.bolt(p, start, vel, 1.0, 30, false, null, (bolt, t) -> { }, (bolt, at) -> {
-                    VfxSpawn.send(sl, fx(VfxShape.BORN_NOVA, at, at.add(0, 1, 0), a, b, 20, 4f, st, p));
+                    VfxSpawn.send(sl, fx(VfxShape.MIX_NOVA, at, at.add(0, 1, 0), a, b, 20, 4f, st, p));
                     for (LivingEntity t : GrimoireBook.around(p, at, 4)) strike(p, t, raw, a, b);
                 });
             }
@@ -156,7 +172,7 @@ public final class SignatureSpell {
                 for (int k = 0; k < 7; k++) {
                     Vec3 at = c.add(rnd.nextGaussian() * 2.2, 0, rnd.nextGaussian() * 2.2);
                     SpellRuntime.later(sl, 3 + k * 3, () -> {
-                        VfxSpawn.send(sl, fx(VfxShape.BORN_RAIN, at.add(0, 9, 0), at, a, b, 14, 1.8f, st, p));
+                        VfxSpawn.send(sl, fx(VfxShape.MIX_RAIN, at.add(0, 9, 0), at, a, b, 14, 1.8f, st, p));
                         for (LivingEntity t : GrimoireBook.around(p, at, 1.8)) strike(p, t, raw * 0.8f, a, b);
                     });
                 }
@@ -166,7 +182,7 @@ public final class SignatureSpell {
                     double yaw = Math.toRadians(18 * k);
                     Vec3 dir = new Vec3(look.x * Math.cos(yaw) - look.z * Math.sin(yaw), look.y, look.x * Math.sin(yaw) + look.z * Math.cos(yaw)).normalize();
                     Vec3 start = eye.add(dir.scale(0.8)), vel = dir.scale(0.85);
-                    VfxSpawn.send(sl, fx(VfxShape.BORN_BEAM, start, start.add(vel.scale(22)), a, b, 22, 1.1f, st | 16, p));
+                    VfxSpawn.send(sl, fx(VfxShape.MIX_BEAM, start, start.add(vel.scale(22)), a, b, 22, 1.1f, st | 16, p));
                     SpellRuntime.bolt(p, start, vel, 0.9, 22, true, null, (bolt, t) -> strike(p, t, raw * 0.7f, a, b), null);
                 }
             }

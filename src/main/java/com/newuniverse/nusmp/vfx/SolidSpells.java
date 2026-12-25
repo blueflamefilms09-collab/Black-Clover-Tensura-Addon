@@ -18,6 +18,14 @@ public final class SolidSpells {
     /** Written by the client config only. */
     public static void set(boolean value) { on = value; }
 
+    private static volatile boolean mixes = true;
+
+    /** {@code visual.solidMixes}: a wizard's own spells and mixed magics as 3D bodies (MIX_BEAM .. MIX_RAIN). */
+    public static boolean mixes() { return mixes; }
+
+    /** Written by the client config only. */
+    public static void setMixes(boolean value) { mixes = value; }
+
     /** One flat piece of before. at: 0 = a line from -> to, 1 = standing at from, 2 = standing at to. ticks 0 = as long as the new shape. power below 0 = that many times the new shape's. color 0 = the new shape's. */
     public record Old(VfxShape shape, int at, int ticks, float power, int color) {}
 
