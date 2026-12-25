@@ -179,13 +179,14 @@ public final class OfaLayer extends AbstractVfxLayer {
                 com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), com.newuniverse.nusmp.client.ofa.OfaGlowLayer.OVERLAY);
                 for (int arm = 0; arm < 12; arm++) {                           // long jagged whips out of the back, in every direction but the face
                     if (arm % 4 == 0 && arm > 0) { mesh.draw(buf); mesh.begin(1f); }
-                    Vector3f a = new Vector3f(at).add(0, 1.25f, 0).add(new Vector3f(back).mul(0.25f));
-                    float side = arm % 2 == 0 ? 1 : -1, up = (arm / 2) * 0.42f - 0.7f, wide = 0.55f + 0.25f * ((arm * 5) % 3);
-                    for (int seg = 1; seg <= 6; seg++) {
-                        float jag = (seg % 2 == 0 ? 0.28f : -0.2f) + 0.18f * Mth.sin(t * 3 + arm + seg);
-                        Vector3f b = new Vector3f(a).add(new Vector3f(right).mul(side * wide)).add(new Vector3f(back).mul(0.16f + 0.1f * Mth.sin(arm + seg))).add(0, up * 0.45f + jag * 0.6f - (seg > 4 ? 0.25f : 0), 0);
-                        thinBar(a, b, 0.085f - seg * 0.011f, 0xFF12161C);
-                        thinBar(new Vector3f(a).add(0, 0.07f - seg * 0.008f, 0), new Vector3f(b).add(0, 0.07f - seg * 0.008f, 0), 0.016f, TEAL);
+                    Vector3f a = new Vector3f(at).add(0, 1.25f, 0).add(new Vector3f(back).mul(0.25f)), from = new Vector3f(a);
+                    float side = arm % 2 == 0 ? 1 : -1, high = (arm / 2) * 0.5f - 0.4f, wide = 2.2f + 0.6f * ((arm * 5) % 3);
+                    for (int seg = 1; seg <= 8; seg++) {                        // each arches out and droops, writhing
+                        float u = seg / 8f, wave = Mth.sin(u * 8 + t * 3 + arm) * 0.3f * u;
+                        Vector3f b = new Vector3f(from).add(new Vector3f(right).mul(side * (wide * u + wave))).add(new Vector3f(back).mul(0.7f * Mth.sin(u * Mth.PI))).add(0, high * u + Mth.sin(u * Mth.PI) * 0.9f - u * u * 0.7f + wave, 0);
+                        float half = 0.075f - seg * 0.007f;
+                        mesh.bar(a, b, half, 0xFF12161C);
+                        mesh.bar(new Vector3f(a).add(0, half + 0.012f, 0), new Vector3f(b).add(0, half + 0.012f, 0), 0.014f, TEAL);
                         a = b;
                     }
                 }

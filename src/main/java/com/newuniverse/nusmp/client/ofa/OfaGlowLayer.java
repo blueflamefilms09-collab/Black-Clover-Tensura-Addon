@@ -68,6 +68,12 @@ public final class OfaGlowLayer extends RenderLayer<AbstractClientPlayer, Player
         int leg = legs ? (now <= until[FAJIN_FULL] ? 0xFFFFF0E0 : 0xFFFF3A2E) : blue;          // Fa Jin: red legs, white-hot when full
         box(pose, out, m.rightLeg, -2, 0, -2, 2, 12, 2, legs ? 0.4f : t, leg);
         box(pose, out, m.leftLeg, -2, 0, -2, 2, 12, 2, legs ? 0.4f : t, leg);
+        if (legs) for (ModelPart part : new ModelPart[]{m.rightLeg, m.leftLeg}) {   // and a see-through skin of the same colour over each leg
+            pose.pushPose();
+            part.translateAndRotate(pose);
+            bar(pose.last().pose(), out, -2.6f, 0, -2.6f, 2.6f, 12.6f, 2.6f, 0xA0000000 | (leg & 0xFFFFFF));
+            pose.popPose();
+        }
     }
 
     /** The twelve edges of a part's box, a little outside the skin. */

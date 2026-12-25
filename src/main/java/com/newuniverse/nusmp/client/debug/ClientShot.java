@@ -543,9 +543,9 @@ public final class ClientShot {
             case 901 -> { mc.setScreen(null); mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 902; wait = 30; }
             case 902 -> { shot(mc, "ofa_1_full_cowl"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 903; wait = 10; }
             case 903 -> { smash(mc, p, 0); stage = 904; wait = 5; }
-            case 904 -> { shot(mc, "ofa_2_punch"); stage = 905; wait = 80; }
+            case 904 -> { mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shot(mc, "ofa_2_punch"); stage = 905; wait = 80; }
             case 905 -> { smash(mc, p, 0); stage = 906; wait = 5; }
-            case 906 -> { shot(mc, "ofa_3_kick"); stage = 907; wait = 80; }
+            case 906 -> { mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shot(mc, "ofa_3_kick"); stage = 907; wait = 80; }
             case 907 -> { smash(mc, p, 12); stage = 908; wait = 5; }
             case 908 -> { shot(mc, "ofa_4_air_force"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 909; wait = 80; }
             case 909 -> { smash(mc, p, 0); stage = 910; wait = 5; }
