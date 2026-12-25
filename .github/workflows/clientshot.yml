@@ -24,7 +24,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew && ./gradlew build --continue --no-daemon --console=plain
+      - run: |
+          mkdir -p ~/.gradle/init.d && cp tools/ci/central_mirror.gradle ~/.gradle/init.d/      # Maven Central refuses the shared CI machines (429)
+          chmod +x gradlew && ./gradlew build --continue --no-daemon --console=plain
       - if: always()
         run: ls -l build/libs
 
@@ -85,6 +87,7 @@ jobs:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           chmod +x gradlew
+          mkdir -p ~/.gradle/init.d && cp tools/ci/central_mirror.gradle ~/.gradle/init.d/      # Maven Central refuses the shared CI machines (429)
           mkdir -p run/client
           printf 'onboardAccessibility:false\nguiScale:2\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nfullscreen:false\n' > run/client/options.txt
           export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe MESA_GL_VERSION_OVERRIDE=4.5 MESA_GLSL_VERSION_OVERRIDE=450 ALSOFT_DRIVERS=null

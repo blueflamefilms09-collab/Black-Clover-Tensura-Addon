@@ -29,6 +29,7 @@ jobs:
       - name: Build (compiles, runs the tests, makes the jar)
         run: |
           chmod +x gradlew
+          mkdir -p ~/.gradle/init.d && cp tools/ci/central_mirror.gradle ~/.gradle/init.d/      # Maven Central refuses the shared CI machines (429)
           set -o pipefail
           ./gradlew build --no-daemon --console=plain 2>&1 | tee build.log
 
