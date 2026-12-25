@@ -68,7 +68,8 @@ Asked for by the owner on 2026-12-24.
 
 - Pictures: `previews/slice4_pages.jpg`, `slice4_covers.jpg`, `slice4_shapes.jpg`. No file under `src/` changed.
 - Owner's decision: **normal book shapes only**. The heart, star, spade, clover, diamond and moon books were tried and dropped; do not bring them back.
-- Proposed NEW: four sizes of the normal book (thin, thick, huge, pocket), two sharp pages per spell (drawing left, readable cursive right, devil writing for the devil books), covers with stamped signs for 11 magics (`tools/blender/grimoire_signs/`, from the owner's research pack).
+- Proposed NEW: four sizes of the normal book (thin, thick, huge, pocket), two sharp pages per spell (drawing left, readable cursive right, devil writing for the devil books), great covers for 11 magics: one picture fills the board and the emblem is part of it (`l_great_*` in `tools/blender/grimoire_designs.py`).
 - Running `tools/blender/grimoire_designs.py` or `grimoire_clover.py` now writes the proposed covers and sizes into the mod's resources: only do so after the owner's yes.
 - Pages are painted by `tools/grimoire_revamp/page_design.py` (needs the research pack); the painter for the game is still to be written. Magics without drawings show their sign instead.
 - The pack's Briar icon files show eyes, not roses; its Briar page drawings are right and are used instead.
+- Second round ("Improve the covers first"): the stamped signs of the pack were too small and are gone; the 11 covers were redrawn as great covers. For the pale books the preview uses a lighter metal: in `CloverPainter.metal` the limit `c < .55f` becomes `.74f` and the metal goes towards `0xFFFBEE` with `min(.85, .45 + ...)`. That line is NOT in the mod yet; it changes other pale books too, so put it behind the old-look setting and look at those first.

@@ -5,14 +5,13 @@ book's own leather, metal and glow, so one sheet serves every cover, every fusio
     python tools/blender/grimoire_designs.py            # writes textures/grimoire_clover/<magic>.png and grimoire_clover/designs.txt
     python tools/blender/grimoire_designs.py --contact OUT.png
 """
-import functools
 import math
 import os
 import random
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 W, H = 256, 448
 FRONT, BACK, PAGE_L, PAGE_R, SPINE, CIRCLE = (0, 0, 128, 160), (128, 0, 128, 160), (0, 160, 96, 128), (96, 160, 96, 128), (192, 160, 40, 160), (0, 320, 128, 128)
@@ -41,11 +40,6 @@ def curl(x, y, r0, r1, a0, turns, n=34):
     return [(x + (r0 + (r1 - r0) * t) * math.cos(a0 + turns * TAU * t), y + (r0 + (r1 - r0) * t) * math.sin(a0 + turns * TAU * t)) for t in np.linspace(0, 1, n)]
 
 
-@functools.lru_cache(None)
-def stamp_of(name):
-    return Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "grimoire_signs", name + ".png")).convert("RGBA")
-
-
 class Sheet:
     """One region of a sheet, supersampled. Drawing units run from the middle, x right, y UP."""
 
@@ -53,7 +47,8 @@ class Sheet:
         self.w, self.h = box[2], box[3]
         self.im = Image.new("L", (self.w * SS, self.h * SS), 0)
         self.d = ImageDraw.Draw(self.im)
-        self.lo = Image.new("L", self.im.size, 0)          # the parts of a stamped sign that lie deeper
+        self.lo = Image.new("L", self.im.size, 0)          # the parts of a picture that lie deeper
+        self.lo_d = ImageDraw.Draw(self.lo)
         self.kx, self.ky = self.w / (2 * hw) * SS, self.h / (2 * hh) * SS
         self.k = (self.kx + self.ky) / 2
 
@@ -62,6 +57,13 @@ class Sheet:
 
     def done(self):
         return np.asarray(self.im.resize((self.w, self.h), Image.BOX)) > 112
+
+    def low_s(self, pts, w, w1):
+        """A sunk stroke, w wide at its start and w1 at its end."""
+        for i in range(len(pts) - 1):
+            for j in range(13):
+                t = j / 12; k = (i + t) / (len(pts) - 1); r = (w + (w1 - w) * k) * self.k / 2
+                x, y = self.px((pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t)); self.lo_d.ellipse((x - r, y - r, x + r, y + r), fill=255)
 
     def low(self):
         return np.asarray(self.lo.resize((self.w, self.h), Image.BOX)) > 112
@@ -141,25 +143,6 @@ class Pen:
 
     def bolt(self, x, y, h, v=255):
         self.p([(x + h * a, y + h * b) for a, b in ((.18, 1), (-.42, -.08), (-.05, -.08), (-.2, -1), (.42, .16), (.05, .16), (.45, 1))], v)
-
-    def stamp(self, name):
-        """A sign of grimoire_signs/ (gold in three tones on nothing), the dark lines kept at least a texel wide: light and gold are raised, brown is deeper."""
-        im = stamp_of(name)
-        n = max(3, int(2.1 * self.z * self.sh.k))
-        line = max(1, int(1.15 * SS * im.width / n)) | 1
-        r, al = np.asarray(im.convert("L")).astype(int), np.asarray(im.getchannel("A")) > 128
-        dark = Image.fromarray(((r < 85) & al).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(min(line, 31)))
-        dark = np.asarray(dark) > 0
-        for mask, to in (((r >= 150) & al & ~dark, self.sh.im), ((r >= 85) & (r < 150) & al & ~dark, self.sh.lo)):
-            m = Image.fromarray(mask.astype(np.uint8) * 255)
-            if self.f < 0: m = m.transpose(Image.FLIP_LEFT_RIGHT)
-            m = m.rotate(math.degrees(self.a), Image.BICUBIC).resize((max(1, int(n * self.sh.kx / self.sh.k)), max(1, int(n * self.sh.ky / self.sh.k))), Image.LANCZOS)
-            for mx, my in self.m:
-                x, y = self.sh.px((self.x * mx, self.y * my))
-                q = m if mx > 0 else m.transpose(Image.FLIP_LEFT_RIGHT)
-                q = q if my > 0 else q.transpose(Image.FLIP_TOP_BOTTOM)
-                box = (int(x - m.width / 2), int(y - m.height / 2))
-                to.paste(255, box, q)
 
     def box(self, x0, y0, x1, y1, w=.14, v=255):
         self.s([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], w, v=v)
@@ -722,21 +705,186 @@ def l_surf(c, z=.95, rows=2):
             c.one.s([(-c.hw + c.i + .15, sy * (y + z * (1 - .28 * (k + 1)) + .05)), (c.hw - c.i - .15, sy * (y + z * (1 - .28 * (k + 1)) + .05))], .09)
 
 
-def l_totem(c, z=2.05, foot="a", z2=1.9, corner="b", z3=.85, ring=True, wreath=0.0):
-    """A great stamped sign over the emblem, a second one under it, small ones in the corners; or one wreath round the emblem."""
-    m = c.magic
-    if wreath: c.one.at(0, 0, 0, wreath).stamp(m); c.one.d(0, 0, 1.6, 0); c.sunk.append(1.6)
-    else: c.one.at(0, c.hh - c.i - z - .05, 0, z).stamp(m)
-    if foot and not wreath: c.one.at(0, -(c.hh - c.i - z2 - .05), 0, z2).stamp(m + "_" + foot)
-    if corner:
-        x, y = c.hw - c.i - z3, c.hh - c.i - z3
-        for sx in (1, -1):
-            for sy in (1, -1): c.one.at(sx * x, sy * y, 0, z3, -sx if corner in ("corner",) else sx).stamp(m + "_" + corner)
-    if ring and not wreath: c.ring(1.72, .15); c.sunk.append(1.65)
-    if not wreath:                                         # scrolls to both sides of the emblem
-        u = c.hw - c.i - .25
-        c.four.s(bez((1.95, 0), (2.5, .9), (u - .5, 1.5), (u - .25, .55), 16) + curl(u - .62, .55, .38, .08, 0, .9, 16), .15, .08)
-        c.halves.s([(2.1, 0), (u, 0)], .12); c.halves.p([(u - .75, 0), (u - .4, .3), (u - .05, 0), (u - .4, -.3)])
+# ------------------------------------------------------------------ great covers: one picture fills the board and the emblem is a part of it (level 1 raised; lo() = deeper)
+def lo(c, pts):
+    """A sunk field behind the picture."""
+    c.sh.lo_d.polygon([c.sh.px(p) for p in pts], fill=255)
+
+
+def rose(p, r=1.0):
+    """A rose from above: five outer petals, a turning heart."""
+    for i in range(5): p.d(*pol(.56 * r, math.pi / 2 + i * TAU / 5), .47 * r)
+    p.o(0, 0, .60 * r, .10, 0)
+    for i in range(5): a = math.pi / 2 + (i + .5) * TAU / 5; p.s([pol(.62 * r, a), pol(1.02 * r, a)], .11, v=0)
+    p.s(curl(0, 0, .40 * r, .05 * r, .4, 1.7, 30), .12, v=0)
+
+
+def thorn_vine(p, pts, w=.30, every=7, L=.62):
+    p.s(pts, w)
+    for i in range(3, len(pts) - 2, every):
+        (ax, ay), (bx, by) = pts[i - 1], pts[i + 1]; a = math.atan2(by - ay, bx - ax); s = 1 if (i // every) % 2 else -1
+        n = (math.cos(a + s * 1.25), math.sin(a + s * 1.25)); t = (math.cos(a), math.sin(a)); x, y = pts[i]
+        p.p([(x - t[0] * .22, y - t[1] * .22), (x + t[0] * .22, y + t[1] * .22), (x + n[0] * L, y + n[1] * L)])
+
+
+def l_great_briar(c):
+    p = c.one
+    lo(c, [pol(3.15, a) for a in np.linspace(0, TAU, 40)])
+    for k in (0, math.pi):                                 # two canes wind round each other
+        thorn_vine(p, [pol(2.62 + .36 * math.sin(4 * a + k), a) for a in np.linspace(0, TAU, 73)], .27, 9, .66)
+    for sx in (1, -1):
+        for sy in (1, -1):
+            q = Pen(c.sh, sx * (c.hw - 1.98), sy * (c.hh - 2.05))
+            thorn_vine(p, bez((sx * (c.hw - 1.95), sy * (c.hh - 2.2)), (sx * (c.hw - 1.35), sy * 3.3), (sx * (c.hw - 1.15), sy * 1.6), (sx * (c.hw - 1.2), sy * .1), 26), .24, 7, .5)
+            for a in (.2, 1.9, 3.6): q.leaf(*pol(.8, a), a, 1.0, .34)
+            q.d(0, 0, 1.22, 0); rose(q, 1.12)
+    c.sunk.append(1.62)
+
+
+def l_great_explosion(c):
+    p, r = c.one, random.Random(4)
+    ray = lambda n, a, b, t=0, j=.0: [pol((a if i % 2 == 0 else b) * (1 + r.uniform(-j, j)), t + math.pi / 2 + i * math.pi / n) for i in range(2 * n)]
+    lo(c, ray(12, 5.0, 3.5, .13)); p.p(ray(12, 4.7, 2.9, 0, .06)); p.p(ray(12, 3.55, 2.45), 0); p.p(ray(12, 3.0, 2.15)); p.d(0, 0, 1.85, 0)
+    for sx in (1, -1):
+        for sy in (1, -1):
+            for x, y, z, a in ((3.75, 5.15, .85, .5), (2.1, 5.75, .45, .1), (4.35, 3.75, .42, .9)): c.one.at(sx * x, sy * y, 0).star(0, 0, z, 4, .32, a)
+    c.sunk.append(1.7)
+
+
+def l_great_magma(c):
+    p = c.one; v = c.hh - .55; u = c.hw - .6
+    ridge = [(-u, -v), (-u, -4.0), (-3.6, -3.5), (-2.3, -2.2), (-1.55, -1.35), (1.55, -1.35), (2.4, -2.3), (3.5, -3.3), (u, -4.2), (u, -v)]
+    p.p(ridge)
+    for q, w in (([(0, -1.3), (.1, -2.4), (-.55, -3.4), (-.3, -4.6), (-1.0, -v)], .62), ([(.9, -1.35), (1.3, -2.6), (1.0, -3.6), (2.1, -v)], .42), ([(-1.1, -1.4), (-1.9, -3.0), (-2.7, -4.2), (-3.1, -v)], .40)):
+        p.s(q, w, w * 1.5, 0); c.sh.low_s(q, w * .5, w)
+    p.o(0, 0, 1.75, .20); c.sunk.append(1.66)
+    for i, L in zip(range(-3, 4), (1.7, 2.3, 2.7, 3.2, 2.7, 2.3, 1.7)):       # the fountain over the emblem
+        a = math.pi / 2 - i * .40; p.at(*pol(1.95, a), a - math.pi / 2).t([(0, 0), (.10 * i, L * .5), (.30 * i, L)], .62)
+    for sx in (1, -1):
+        for x, y, z in ((3.7, 4.7, .52), (4.1, 2.2, .40), (2.2, 5.6, .36), (4.3, .1, .30)): p.drop(sx * x, y, z)
+
+
+def puff(p, x, y, z, a0=0.0):
+    """A cloud's head with its curl."""
+    p.d(x, y, z); p.s(curl(x, y, z * .62, z * .10, a0, 1.15, 26), .15, .10, 0)
+
+
+def l_great_mist(c):
+    p = c.one; u, v = c.hw - .15, c.hh - .1
+    for sy in (1, -1):
+        for y, k, z, o in ((4.1, 4, 1.32, 0), (5.7, 5, 1.12, .5)):
+            for i in range(k + 1):
+                x = -u + 2 * u * (i + (.0 if o == 0 else 0)) / k; yy = sy * (y + .35 * math.cos(i * 2.4 + o))
+                p.d(x, yy, z + .17, 0); puff(p, x, yy, z, (math.pi if i % 2 else 0) + sy)
+        p.p([(-c.hw, sy * v), (c.hw, sy * v), (c.hw, sy * 6.2), (-c.hw, sy * 6.2)])
+    p.o(0, 0, 2.0, .24)
+    for sx in (1, -1): p.s([(sx * 2.5, .45), (sx * 4.6, .45)], .24, .08); p.s([(sx * 2.4, -.15), (sx * 3.8, -.15)], .24, .08); p.s([(sx * 2.7, -.75), (sx * 4.9, -.75)], .24, .08)
+    c.sunk.append(1.9)
+
+
+def l_great_sand(c):
+    p = c.one; u, v = c.hw - .55, c.hh - .55
+    p.o(0, 0, 1.75, .22); c.sunk.append(1.66)
+    for i in range(13):                                    # the sun of the desert
+        a = i * math.pi / 12; L = 2.6 if i % 2 == 0 else 1.6; q = p.at(*pol(2.05, a), a - math.pi / 2)
+        if i % 2 == 0: q.p([(-.32, 0), (.32, 0), (0, L)])
+        else: q.s([(0, .1), (0, L)], .19)
+    dune = lambda y, h, k: bez((-u, y), (-u * .4, y + h), (u * .1, y + h * k), (u, y - h * .3), 40)
+    for y, h, k in ((-2.6, 1.7, -1.0), (-4.2, -1.3, 1.9)):
+        top = dune(y, h, k); p.p([(-u, -v), *[(x, t + .22) for x, t in top], (u, -v)], 0); p.p([(-u, -v)] + top + [(u, -v)])
+        for j in (1, 2): p.s([(x, t - .52 * j) for x, t in top if -u + .5 * j < x < u - .6 * j], .15, v=0)
+    for sx in (1, -1): p.star(sx * 3.9, 5.2, .55, 4, .3); p.star(sx * 2.2, 5.75, .32, 4, .3)
+
+
+def great_blade(p, L, w=.62, grip=1.7):
+    p.p([(-w, 0), (-w * .92, L * .80), (0, L), (w * .92, L * .80), (w, 0)]); p.s([(0, .3), (0, L * .80)], .17, v=0)
+    p.p([(-w * 2.6, -.05), (-w * 2.9, .42), (0, .16), (w * 2.9, .42), (w * 2.6, -.05), (0, -.42)]); p.p([(-.26, -.3), (.26, -.3), (.26, -grip), (-.26, -grip)]); p.d(0, -grip - .25, .42)
+    for i in range(3): p.s([(-.26, -.65 - i * .38), (.26, -.50 - i * .38)], .11, v=0)
+
+
+def l_great_sword(c):
+    for f in (1, -1): great_blade(c.one.at(f * -2.75, -3.9, -f * .54), 9.7, .50, 1.2)
+    p = c.one.at(0, -2.55)
+    p.p([(-.98, 0), (-.98, 7.0), (0, 8.75), (.98, 7.0), (.98, 0)], 0); great_blade(p, 8.55, .80, 2.3)
+    c.one.d(0, 0, 1.92, 0); c.ring(1.75, .24); c.sunk.append(1.64)
+
+
+def l_great_shadow(c):
+    p = c.one; v = c.hh; o = .42                          # the sewn edge covers the left of the board
+    p.d(0, 0, 2.35); p.d(.0, .28, 1.98, 0); c.sunk.append(1.7)                  # an eclipse
+    for sx in (1, -1):                                     # eyes in the dark
+        for x, y, z in ((2.3, 4.7, 1.15), (3.95, 3.0, .62)):
+            q = p.at(sx * (x - .25) + o, y, sx * .30, z, sx); q.p(bez((-1, -.15), (-.3, .55), (.5, .5), (1, .35), 12) + bez((1, .35), (.6, -.45), (-.4, -.5), (-1, -.15), 12)); q.p([(.0, .42), (.16, .02), (.0, -.38), (-.16, .02)], 0)
+    for x, h, lean in ((-3.1, 3.7, -.10), (0, 2.8, 0), (3.1, 3.7, .10)):        # hands that rise from the foot
+        q = p.at(x * .93 + o, -v + h - .9, -lean)
+        q.p([(-.45, -h), (-.52, -.6), (-.85, .3), (.85, .3), (.52, -.6), (.45, -h)])
+        for i, L in zip(range(4), (1.25, 1.7, 1.65, 1.2)): q.at(-.66 + i * .44, .15, .22 - i * .15).t([(0, 0), (0, L * .5), (.10 * (i - 1.5), L)], .46)
+        q.p([(.45, -.55), (.85, .05), (1.55, .75), (1.42, .15), (.95, -.55), (.50, -1.0)])
+
+
+def l_great_poison(c):
+    p = c.one; c.sunk.append(1.68)
+    body = [pol(2.55 + .16 * math.sin(6 * a), a) for a in np.linspace(math.pi * .72, math.pi * .72 + TAU * .90, 100)]
+    n = len(body)                                          # a serpent round the emblem, its tail thin, its head over it
+    for i, (x, y) in enumerate(body): p.d(x, y, .17 + .42 * min(1, i / n * 1.7))
+    for i in range(18, n - 5, 6): x, y = body[i]; a = math.atan2(y, x); q = p.at(x, y, a - math.pi / 2); q.p([(-.20, 0), (0, .24), (.20, 0), (0, -.24)], 0)
+    q = p.at(*body[-1], .12); q.p([(-.55, -.4), (-1.0, .55), (-.62, 1.5), (0, 1.95), (.62, 1.5), (1.0, .55), (.55, -.4)])
+    for f in (1, -1): q.p([(f * .25, .75), (f * .68, 1.05), (f * .50, .60)], 0)
+    q.s([(0, 1.9), (0, 2.45)], .16); q.s([(0, 2.4), (-.35, 2.85)], .13); q.s([(0, 2.4), (.35, 2.85)], .13)
+    for x, y, z in ((3.9, 4.7, .62), (2.55, 5.45, .36), (4.35, 2.9, .32)):
+        for sx in (1, -1): p.drop(sx * x, y - .3, z)
+    skull(p.at(0, -4.55, 0, 1.30))
+    for f in (1, -1): p.at(f * 3.1, -4.7, f * .5).p([(-1.05, .18), (1.05, .18), (1.05, -.18), (-1.05, -.18)]); [p.d(f * 3.1 + a * math.cos(f * .5) - b * math.sin(f * .5), -4.7 + a * math.sin(f * .5) + b * math.cos(f * .5), .29) for a in (-1.1, 1.1) for b in (-.2, .2)]
+
+
+def l_great_sealing(c):
+    p = c.one
+    for sx in (1, -1):                                     # chains from the corners, a lock in the middle
+        for sy in (1, -1):
+            a = math.atan2(sy * (c.hh - .9), sx * (c.hw - .8)); q = p.at(0, 0, a)
+            for i in range(5):
+                x = 2.9 + i * 1.12
+                if i % 2 == 0: q.at(x, 0).s([(-.42, .30), (.42, .30), (.62, 0), (.42, -.30), (-.42, -.30), (-.62, 0), (-.42, .30)], .24)
+                else: q.s([(x - .62, 0), (x + .62, 0)], .30)
+    p.o(0, 2.15, 1.42, .56, k=1.12)
+    p.p([(-2.5, 2.05), (2.5, 2.05), (2.75, 1.7), (2.75, -2.2), (2.2, -2.75), (-2.2, -2.75), (-2.75, -2.2), (-2.75, 1.7)], 0)
+    p.p([(-2.35, 1.95), (2.35, 1.95), (2.55, 1.65), (2.55, -2.1), (2.05, -2.6), (-2.05, -2.6), (-2.55, -2.1), (-2.55, 1.65)])
+    p.d(0, 0, 1.80, 0); p.o(0, 0, 1.62, .13); c.sunk.append(1.56)
+    for x in (-2.05, 2.05):
+        for y in (1.45, -1.75): p.d(x, y, .22, 0)
+    for y in (5.05, -5.05): p.at(0, y - .1).star(0, 0, .85, 4, .34)
+
+
+def l_great_reinforcement(c):
+    p = c.one
+    sh = lambda z: [(-2.75 * z, 2.7 * z), (-1.3 * z, 2.75 * z), (0, 3.3 * z), (1.3 * z, 2.75 * z), (2.75 * z, 2.7 * z)] + bez((2.75 * z, 2.7 * z), (2.8 * z, -.6 * z), (1.8 * z, -2.4 * z), (0, -3.6 * z), 14) + bez((0, -3.6 * z), (-1.8 * z, -2.4 * z), (-2.8 * z, -.6 * z), (-2.75 * z, 2.7 * z), 14)
+    lo(c, sh(1.0)); p.p(sh(1.12)); p.p(sh(.94), 0); lo(c, sh(.94)); p.s(sh(.80), .13)
+    for x, y in ((-2.75, 2.75), (2.75, 2.75), (0, -3.55), (0, 3.35)): p.d(x, y, .30, 0); p.d(x, y, .20)
+    p.d(0, 0, 1.75, 0); p.o(0, 0, 1.72, .20); c.sunk.append(1.62)
+    for i, y in enumerate((4.2, 5.2)): p.p([(-1.9, y - .55), (0, y + .75), (1.9, y - .55), (1.9, y - 1.05), (0, y + .22), (-1.9, y - 1.05)])
+    for sx in (1, -1):                                     # chevrons climb the sides
+        for y in (-5.0, -3.9): p.at(sx * 3.35, y).p([(-1.0, -.45), (0, .45), (1.0, -.45), (1.0, .02), (0, .92), (-1.0, .02)])
+
+
+def cube(p, r, w=.2):
+    h = [pol(r, math.pi / 2 + i * TAU / 6) for i in range(6)]
+    p.p(h); p.p([(0, 0), h[1], h[2], h[3]], 0)
+    p.s([(0, 0), h[1]], w, v=0); p.s([(0, 0), h[5]], w, v=0); p.s([(0, 0), h[3]], w, v=0); p.s(h + h[:1], w)
+
+
+def l_great_creation(c):
+    p = c.one; R = 3.75; h = [pol(R, math.pi / 2 + i * TAU / 6) for i in range(6)]
+    lo(c, [(0, 0), h[1], h[2], h[3]]); p.s(h + h[:1], .46)                      # a great cube, the emblem at its heart
+    for i in (1, 3, 5): p.s([pol(1.8, math.pi / 2 + i * TAU / 6), h[i]], .40)
+    top = [(0, 0), h[1], h[0], h[5]]; m = (sum(x for x, y in top) / 4, sum(y for x, y in top) / 4)
+    p.p([(m[0] + (x - m[0]) * .74, m[1] + .12 + (y - m[1]) * .74) for x, y in top])
+    for f in (1, -1):                                      # courses of bricks on the side faces
+        for k in (.33, .66): p.s([(f * .35, -R * k * 1.0 - .02), (f * (R * .866 - .3), R * .5 - R * k - .1)], .14) if k > .5 else None
+    for i in range(6): p.d(*h[i], .46); p.d(*h[i], .20, 0)
+    p.d(0, 0, 1.85, 0); p.o(0, 0, 1.72, .20); c.sunk.append(1.62)
+    for sx in (1, -1):
+        for sy in (1, -1): cube(p.at(sx * (c.hw - 1.55), sy * (c.hh - 1.55)), .92, .15)
+    for sy in (1, -1): p.star(0, sy * 5.2, .8, 4, .30)
 
 
 LAYOUT = {k[2:]: f for k, f in list(globals().items()) if k.startswith("l_")}
@@ -779,15 +927,11 @@ D = {
     "tongue": ("bone", "hide", "wave", "vine", dict(z=.68), "jag", 5), "tree": ("bark", "hide", "double", "sky", dict(k=8, z1=1.3), "hand", 6), "stone": ("bound", "stone", "notch", "column", dict(n=2, z=1.0), "rune", 5),
     "vine": ("tall", "moss", "rope", "drift", dict(k=9, z1=1.35, turn=.8), "hand", 6), "vortex": ("silk", "calf", "key", "crest", dict(z=3.7, small=.8), "hand", 5), "wing": ("tall", "silk", "scoop", "star", dict(n=8, z=1.0), "hand", 6),
 }
-# the magics with stamped signs (grimoire_signs/): the same kind of book as before, a new cover
-D.update({
-    "briar": ("tall", "moss", "thorn", "totem", dict(wreath=4.0, corner="bud", z3=1.5), "hand", 6), "explosion": ("bound", "scorched", "zig", "totem", dict(z=2.1, corner="b", z3=.8), "hand", 9),
-    "magma": ("bark", "scorched", "crack", "totem", dict(z=2.15, corner=None, z3=.72), "rune", 6), "mist": ("silk", "cloud", "none", "totem", dict(z=2.1, z2=1.6, corner=None, z3=.7, ring=False), "hand", 7),
-    "sand": ("bound", "stone", "wave", "totem", dict(z=2.05, z2=1.7, corner=None, z3=.72), "hand", 8), "sword": ("plate", "metal", "line", "totem", dict(z=2.2, foot="a", z2=1.9, corner=None), "hand", 8),
-    "shadow": ("cord", "night", "none", "totem", dict(z=2.3, z2=1.9, corner="b", z3=.7, ring=False), "brush", 6), "poison": ("silk", "blotch", "scallop", "totem", dict(z=2.0, z2=1.6, corner="b", z3=.72), "hand", 7),
-    "sealing": ("plate", "calf", "notch", "totem", dict(wreath=3.6, corner="a", z3=1.2), "rune", 5), "reinforcement": ("plate", "calf", "rivet", "totem", dict(z=2.05, foot="b", z2=1.6, corner="a", z3=.72), "jag", 6),
-    "creation": ("crystal", "silk", "line", "totem", dict(z=2.1, z2=1.9, corner=None, z3=.72), "hand", 6),
-})
+# the great covers: the same kind of book as before, a new picture
+D.update({m: (b, l, e, "great_" + m, {}, h, n) for m, b, l, e, h, n in (
+    ("briar", "tall", "moss", "line", "hand", 6), ("explosion", "bound", "scorched", "zig", "hand", 9), ("magma", "bark", "scorched", "line", "rune", 6), ("mist", "silk", "cloud", "none", "hand", 7),
+    ("sand", "bound", "stone", "line", "hand", 8), ("sword", "plate", "metal", "line", "hand", 8), ("shadow", "cord", "night", "none", "brush", 6), ("poison", "silk", "blotch", "scallop", "hand", 7),
+    ("sealing", "plate", "calf", "notch", "rune", 5), ("reinforcement", "plate", "calf", "rivet", "jag", 6), ("creation", "crystal", "silk", "line", "hand", 6))})
 # named books that must not look like another owner's of the same magic: canon id -> (sign, design)
 CANON = {
     "mereoleona": ("flame", ("silk", "calf", "none", "rosette", dict(n=12, z=.72), "hand", 12)), "leopold": ("explosion", ("bound", "calf", "line", "star", dict(n=10, z=.8), "hand", 10)),
