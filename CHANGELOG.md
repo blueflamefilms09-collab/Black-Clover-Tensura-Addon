@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.43.5: Borrowed avatar skills go back, all of them
+
+- **FIXED:** some skills hand out a second one when they are learned (Seeker gives Law Manipulation, Oppressor gives Gravity Manipulation, Martial Master gives Heavenly Eye). A player who borrowed such a skill from an avatar through Projection or Possession kept that second skill for good, and so did an avatar that got one through Power Lending. Everything the lending added goes back now.
+- **KEPT:** which skills are lent, and skills a player already had before the lending. Extra skills players kept from older versions are not taken away.
+- **TESTS:** the server test tries once more, and saves what every Java process was doing, when the server hangs before its first line. Nothing in the game changes from this.
+- **ADMIN:** nothing new; `/skilltest revoke <player> <skill>` takes an extra skill away by hand.
+- **COST:** two reads of the player's skill list when a lending starts, nothing per tick, nothing extra is sent.
+- **CAVEAT:** checked by the server test, not with a real player in the game.
+
 ## 7.43.4: The game starts again next to TR Nightmares
 
 - **FIXED:** 7.43.2 and 7.43.3 stopped the game at start-up when TR Nightmares was installed ("Failed to create mod instance. ModID: tensura"). The moving attack icons and TR Nightmares both took over the same call in Tensura, and only one mod can do that. Ours now works on top of whatever the other mod draws.
