@@ -45,19 +45,26 @@ public final class BlackCat {
         BlackCatTraits.register(NeoForge.EVENT_BUS);
         com.newuniverse.nusmp.skill.BlackCatSkills.init();          // before the skill registry opens
         BlackCatAwakening.register(NeoForge.EVENT_BUS);
+        BlackCatArts.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(BlackCat::onCommands);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> syncMenu());
         BlackCatSelfTests.register();
     }
 
-    /** The player's step of the line, 0 when not on it. */
-    public static int stepOf(ServerPlayer p) {
+    /** The step whose traits the player has (1 to 3), 0 when not on the line. */
+    public static int stepOf(ServerPlayer p) { return BlackCatRules.step(rankOf(p)); }
+
+    /** The player's race of the line, 1 to 6, 0 when not on it. */
+    public static int rankOf(net.minecraft.world.entity.LivingEntity p) {
         try {
-            return BlackCatRules.step(RaceAPI.getRaceFrom(p).getRace().map(r -> r.getRaceId().toString()).orElse(null));
+            return BlackCatRules.rank(RaceAPI.getRaceFrom(p).getRace().map(r -> r.getRaceId().toString()).orElse(null));
         } catch (RuntimeException | LinkageError e) {
             return 0;
         }
     }
+
+    /** The screenshot run ({@code client/debug/ClientShot}): what {@code /blackcat ready} does. */
+    public static void readyForShot(ServerPlayer p) { BlackCatAwakening.ready(p); BlackCatArts.ready(p); }
 
     /** True when the server forbids this player a grimoire (asked by {@code GrimoireAcceptance}). */
     public static boolean grimoireForbidden(ServerPlayer p) { return !BlackCatConfig.get().allowGrimoire && stepOf(p) > 0; }
@@ -91,7 +98,7 @@ public final class BlackCat {
                 .then(Commands.literal("status").then(Commands.argument("player", EntityArgument.player()).executes(BlackCat::status)))
                 .then(Commands.literal("race").then(Commands.argument("player", EntityArgument.player())
                         .then(Commands.literal("off").executes(c -> set(c, 0)))
-                        .then(Commands.argument("step", IntegerArgumentType.integer(1, 3)).executes(c -> set(c, IntegerArgumentType.getInteger(c, "step"))))))
+                        .then(Commands.argument("step", IntegerArgumentType.integer(1, BlackCatRules.RANKS)).executes(c -> set(c, IntegerArgumentType.getInteger(c, "step"))))))
                 .then(Commands.literal("deed").then(Commands.argument("player", EntityArgument.player())
                         .then(Commands.argument("deed", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("wicked", "kills", "edge"), b))
                                 .then(Commands.argument("n", IntegerArgumentType.integer(-1000, 1000)).executes(BlackCat::deed)))))
@@ -99,7 +106,8 @@ public final class BlackCat {
                     BlackCatTraits.ready(EntityArgument.getPlayer(c, "player"));
                     BlackCatAwakening.ready(EntityArgument.getPlayer(c, "player"));
                     BlackCatBond.ready(EntityArgument.getPlayer(c, "player"));
-                    return say(c, "Hunter's Nose, Death's Edge, Black Thunder and the sword bond are ready again");
+                    BlackCatArts.ready(EntityArgument.getPlayer(c, "player"));
+                    return say(c, "Hunter's Nose, Death's Edge, Black Thunder, the race skills and the sword bond are ready again; Storm Charge is full");
                 })))
                 .then(Commands.literal("evolve").then(Commands.argument("player", EntityArgument.player()).executes(BlackCat::evolve))));
     }
@@ -117,10 +125,10 @@ public final class BlackCat {
     private static int status(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer p = EntityArgument.getPlayer(c, "player");
         ManasRaceInstance r = RaceAPI.getRaceFrom(p).getRace().orElse(null);
-        int step = stepOf(p);
+        int step = rankOf(p);
         if (step == 0 || r == null) return say(c, p.getGameProfile().getName() + " is not on the Black Cat line");
         var t = r.getOrCreateTag();
-        return say(c, p.getGameProfile().getName() + ": step " + step + (BlackCatBond.active(p) ? ", sword bond on" : "") + ", kills " + t.getInt(BlackCatDeeds.KILLS) + ", wicked " + t.getInt(BlackCatDeeds.WICKED) + ", edge " + t.getInt(BlackCatDeeds.EDGE));
+        return say(c, p.getGameProfile().getName() + ": " + step + " of " + BlackCatRules.RANKS + (" " + BlackCatRules.IDS[step - 1]) + (BlackCatBond.active(p) ? ", sword bond on" : "") + ", kills " + t.getInt(BlackCatDeeds.KILLS) + ", wicked " + t.getInt(BlackCatDeeds.WICKED) + ", edge " + t.getInt(BlackCatDeeds.EDGE));
     }
 
     private static int set(CommandContext<CommandSourceStack> c, int step) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
@@ -132,7 +140,7 @@ public final class BlackCat {
         }
         if (!BlackCatConfig.get().enabled) return no(c, "The Black Cat line is turned off (config nusmp/black_cat_race)");
         if (!RaceAPI.getRaceFrom(p).setRace(BlackCatRaces.get(step), false)) return no(c, "Tensura refused the race change");
-        return say(c, p.getGameProfile().getName() + " is now step " + step);
+        return say(c, p.getGameProfile().getName() + " is now " + step + " of " + BlackCatRules.RANKS);
     }
 
     private static int deed(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
@@ -144,13 +152,13 @@ public final class BlackCat {
             case "edge" -> BlackCatDeeds.count(p, 2, BlackCatDeeds.EDGE, n, -1L);
             default -> false;
         };
-        return ok ? say(c, "Counted") : no(c, "Use kills or wicked on a Black Cat, edge on a Black Tiger");
+        return ok ? say(c, "Counted") : no(c, "Use kills or wicked on a Black or Shadow Cat, edge on a Black or Storm Tiger");
     }
 
     /** Moves the player one step up, skipping every need. */
     private static int evolve(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        int step = stepOf(EntityArgument.getPlayer(c, "player"));
-        if (step == 0 || step == 3) return no(c, step == 3 ? "Already the last step" : "Not on the Black Cat line");
+        int step = rankOf(EntityArgument.getPlayer(c, "player"));
+        if (step == 0 || step == BlackCatRules.RANKS) return no(c, step > 0 ? "Already the last step" : "Not on the Black Cat line");
         return set(c, step + 1);
     }
 }

@@ -47,6 +47,23 @@ jobs:
           raise SystemExit("no TerraBlender jar found")
           PY2
 
+      - name: TR Nightmares with its library, only for the token [with-nightmares] (its ears and tail must give way to the Black Cat's own; nothing of it is kept)
+        if: contains(github.event.head_commit.message, '[with-nightmares]')
+        run: |
+          curl -fsSL -o run/client/mods/trnightmare.jar https://www.cursemaven.com/curse/maven/trnightmare-1253768/9836905/trnightmare-1253768-9836905.jar
+          # TR Nightmares 1.0.6.6 needs these two and Tensura 2.0.1.5; the swap is for this run only, the mod itself stays built against its own version
+          curl -fsSL -o run/client/mods/nightmareutils.jar https://www.cursemaven.com/curse/maven/nightmareutils-1525266/9075116/nightmareutils-1525266-9075116.jar
+          curl -fsSL -o run/client/mods/skilltree.jar https://www.cursemaven.com/curse/maven/skilltree-1707640/9216028/skilltree-1707640-9216028.jar
+          sed -i 's/tensura-reincarnated-643695:8098859/tensura-reincarnated-643695:9476869/' build.gradle
+          python3 - <<'PY3'
+          import json, urllib.parse, urllib.request
+          q = urllib.parse.urlencode({"loaders": json.dumps(["neoforge"]), "game_versions": json.dumps(["1.21.1"])})
+          req = urllib.request.Request("https://api.modrinth.com/v2/project/text-animator/version?" + q, headers={"User-Agent": "nusmp-ci-clientshot/1.0"})
+          f = json.load(urllib.request.urlopen(req, timeout=60))[0]["files"][0]
+          urllib.request.urlretrieve(f["url"], "run/client/mods/" + f["filename"])
+          print("downloaded", f["filename"])
+          PY3
+
       - name: Run the client and take the screenshots
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
@@ -63,6 +80,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-neworder]"* ]]; then export CLIENTSHOT_SCENE=neworder; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat]"* ]]; then export CLIENTSHOT_SCENE=blackcat; fi
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
           timeout --signal=KILL 20m xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
@@ -185,6 +203,21 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/neworder_*
             git commit -m "In-game screenshots of New Order (from the client screenshot run) [skip ci]" || exit 0
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi
+
+      - name: Black Cat pictures, committed to this branch (docs/previews/ingame)
+        if: always()
+        run: |
+          mkdir -p docs/previews/ingame
+          if ls run/client/clientshot/blackcat_*.png >/dev/null 2>&1; then
+            cp run/client/clientshot/blackcat_*.png docs/previews/ingame/
+            grep -E "clientshot\] blackcat|Black Thunder|Black Cat" client.log | cut -c1-400 > docs/previews/ingame/blackcat_log.txt || true
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/previews/ingame/blackcat_*
+            git commit -m "In-game screenshots of the Black Cat race (from the client screenshot run) [skip ci]" || exit 0
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi

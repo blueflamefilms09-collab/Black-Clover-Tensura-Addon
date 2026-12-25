@@ -109,14 +109,10 @@ st += [(152 + 2.5, 16.5 + 1.2, 1.6, 0.5), (152 + 6.5, 17.0 + 3.0, 0.05, 0.05)]  
 prism(st, kat, q); fuller(st, lambda hw, t, o: t, [0.25], q, 0.4); fuller(st, lambda hw, t, o: t, [-0.72], q, 0.22)
 build("shishou_form_katana", q, SW * 0.9)
 
-# daggers: ONE Shishou hilt with a main dagger blade and two shorter prongs (a sai-style set), not two copies of the sword
+# dagger (owner, 2026-12-24: one blade, one point; the two side prongs made it a sai): a short broad blade that swells a little and runs out in a long point
 q = list(hilt)
-main = ramp(40.3, 100, 5, 5.4, 4.2, 0.9, tip=7)
-prism(main, dia, q); fuller(main, lambda hw, t, o: t * (1 - abs(o)), [0], q, 0.5)
-for side in (-1, 1):
-    pr = [(38 + 36 * f, side * (11 + 7 * f ** 2), 2.8 - 0.6 * f, 0.8) for f in (0, 0.25, 0.5, 0.75, 1.0)]
-    pr.append((78, side * 18.5, 0.05, 0.05))
-    prism(pr, dia, q); fuller(pr, lambda hw, t, o: t * (1 - abs(o)), [0], q, 0.3)
+main = [(40.3, 0, 5.6, 1.1), (50, 0, 6.0, 1.15), (62, 0, 6.6, 1.15), (72, 0, 6.2, 1.1), (82, 0, 4.9, 0.95), (92, 0, 2.8, 0.7), (101, 0, 0.05, 0.05)]
+prism(main, dia, q); fuller(main[:6], lambda hw, t, o: t * (1 - abs(o)), [0], q, 0.55)
 build("shishou_form_daggers", q, SW * 1.45)
 
 # spear: the original grip is the butt, a long shaft, the guard / ornament / head / gem as the socket under a big leaf blade
