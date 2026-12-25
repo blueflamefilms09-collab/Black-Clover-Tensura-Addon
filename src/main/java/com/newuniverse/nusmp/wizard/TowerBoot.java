@@ -56,6 +56,8 @@ public final class TowerBoot {
         ServerLevel level = server.overworld();
         Vec3 at = Vec3.atCenterOf(level.getSharedSpawnPos());
         ServerPlayer p = SelfTests.standIn(level, "tower1", at.x, at.y, at.z);
+        var room = p.getAttribute(io.github.manasmods.tensura.registry.attribute.TensuraAttributes.MAX_MAGICULE);
+        if (room != null) room.setBaseValue(100000.0);      // Tensura refuses a skill to someone too small to pay for it; a real player has minEp by now
         List<MagicType> pool = MagicFlavors.pool();
         RandomSource rng = RandomSource.create(20261224L);
         try {

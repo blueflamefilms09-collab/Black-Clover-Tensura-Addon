@@ -41,7 +41,7 @@ final class TowerSelfTests {
     /** A tower that is only written in the list, high over the spawn: nothing of it is built, and every block it touches is put back. */
     private static Result guard(MinecraftServer server) {
         ServerLevel level = server.overworld();
-        BlockPos spawn = level.getSharedSpawnPos(), a = new BlockPos(spawn.getX(), 170, spawn.getZ()), wall = a.offset(0, TowerPlan.HALL - 1, 0), chestAt = a.offset(TowerPlan.SECRET[0], TowerPlan.SECRET[1], TowerPlan.SECRET[2]);
+        BlockPos spawn = level.getSharedSpawnPos(), a = new BlockPos(spawn.getX() + (TowerSite.near(level, spawn, 260) != null ? 600 : 0), 170, spawn.getZ()), wall = a.offset(0, TowerPlan.HALL - 1, 0), chestAt = a.offset(TowerPlan.SECRET[0], TowerPlan.SECRET[1], TowerPlan.SECRET[2]);
         if (TowerSite.near(level, a, 260) != null || !MultiverseConfig.get(MultiverseConfig.TOWER_UNBREAKABLE)) return Result.ok("skipped: a tower stands here, or tower.unbreakable is off");
         BlockState before = level.getBlockState(wall), chestBefore = level.getBlockState(chestAt);
         WorldSites sites = WorldSites.get(server);
