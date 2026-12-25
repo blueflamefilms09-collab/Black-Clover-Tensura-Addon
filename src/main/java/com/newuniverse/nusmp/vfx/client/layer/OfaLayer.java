@@ -134,12 +134,9 @@ public final class OfaLayer extends AbstractVfxLayer {
                 mesh.draw(buf); mesh.begin(1f - k * k * k);
                 for (int n = -1; n <= 1; n++) {
                     Vector3f c = new Vector3f(at).add(new Vector3f(side).mul(n * (0.9f + 1.6f * k))).add(new Vector3f(ahead).mul((n == 0 ? 1f : -0.6f) * (0.4f + k)));
-                    for (float[] b : new float[][]{{0, 1.4f, 2.0f, 0.25f}, {0, 0.7f, 1.4f, 0.28f}, {-0.13f, 0, 0.7f, 0.12f}, {0.13f, 0, 0.7f, 0.12f}}) {   // head, body, legs
+                    for (float[] b : new float[][]{{0, 1.4f, 1.9f, 0.25f}, {0, 0.7f, 1.4f, 0.24f}, {-0.34f, 0.7f, 1.4f, 0.1f}, {0.34f, 0.7f, 1.4f, 0.1f}, {-0.12f, 0, 0.7f, 0.11f}, {0.12f, 0, 0.7f, 0.11f}}) {   // head, body, arms, legs
                         Vector3f mid = new Vector3f(c).add(new Vector3f(side).mul(b[0]));
-                        for (int e = -1; e <= 1; e += 2) {
-                            mesh.bar(new Vector3f(mid).add(new Vector3f(side).mul(e * b[3])).add(0, b[1], 0), new Vector3f(mid).add(new Vector3f(side).mul(e * b[3])).add(0, b[2], 0), 0.055f, 0xFF4FA8FF);
-                            mesh.bar(new Vector3f(mid).add(new Vector3f(side).mul(-b[3])).add(0, e < 0 ? b[1] : b[2], 0), new Vector3f(mid).add(new Vector3f(side).mul(b[3])).add(0, e < 0 ? b[1] : b[2], 0), 0.055f, 0xFFBFE0FF);
-                        }
+                        mesh.bar(new Vector3f(mid).add(0, b[1], 0), new Vector3f(mid).add(0, b[2], 0), b[3], 0x994FA8FF);   // a see-through blue body, not an outline
                     }
                 }
             }

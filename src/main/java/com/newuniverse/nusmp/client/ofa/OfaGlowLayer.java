@@ -157,7 +157,7 @@ public final class OfaGlowLayer extends RenderLayer<AbstractClientPlayer, Player
                 {x1, y0, z0, x1, y0, z1, x1, y1, z1, x1, y1, z0}, {x0, y0, z0, x0, y0, z1, x1, y0, z1, x1, y0, z0}, {x0, y1, z0, x1, y1, z0, x1, y1, z1, x0, y1, z1}};
         for (float[] f : faces) for (int i = 0; i < 12; i += 3)
             out.addVertex(at, f[i], f[i + 1], f[i + 2]).setColor(argb).setUv(0.5f, 0.5f).setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY)
-                    .setLight(net.minecraft.client.renderer.LightTexture.FULL_BRIGHT).setNormal(0, -1, 0);
+                    .setLight(net.minecraft.client.renderer.LightTexture.FULL_BRIGHT).setNormal(0, 1, 0);
         pose.popPose();
     }
 
