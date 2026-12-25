@@ -137,8 +137,16 @@ public final class HandItemRenderer extends BlockEntityWithoutLevelRenderer {
     /** The relic upright, its good side to +z, its middle at the origin and one block long, in full light (the Gacha reveal). False: this item has no such model, nothing was drawn. */
     public static boolean show(ItemStack stack, PoseStack pose, MultiBufferSource buffers) {
         if (!(stack.getItem() instanceof RelicBearer r) || r.relic().slot().isHand() || !RelicFxOptions.models() || !RelicFxOptions.handModels()) return false;      // a weapon has its own renderer
-        var e = HandForms.alone(r.relic());
-        if (e == null || e.pieces.isEmpty()) return false;
+        HandForms.Form f = HandForms.of(r.relic());
+        if (f == null || f.ensemble().pieces.isEmpty()) return false;
+        var e = f.ensemble();
+        for (var piece : e.pieces) if (piece.mesh().name.equals("charm_orbit")) {      // a charm's model is only the bits that float around its wearer: show the item itself, as thick as in a hand
+            pose.pushPose();
+            pose.translate(-0.5f, -0.5f, -0.5f);
+            instance().sprite(stack, null, BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath(), pose, buffers, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+            pose.popPose();
+            return true;
+        }
         Minecraft mc = Minecraft.getInstance();
         float[] b = e.bounds();
         float sc = 1f / Math.max(0.001f, Math.max(b[3] - b[0], Math.max(b[4] - b[1], b[5] - b[2])));

@@ -134,7 +134,7 @@ final class GachaMenuCanvas implements GachaCanvas {
         if (!(o instanceof ItemStack st) || st.isEmpty() || size <= 0) return;
         Shape sh = shape(st); float[] b = sh.box();
         if (b == null) { item(o, cx, cy, size * .6f); return; }
-        float w = b[3] - b[0], h = b[4] - b[1], d = b[5] - b[2], wide = Math.max(w, d), big = Math.max(h, wide), slim = Math.min(1, big / Math.max(.01f, Math.min(h, wide)) - 1), k = size * (.68f + .32f * slim) / big * s;
+        float w = b[3] - b[0], h = b[4] - b[1], d = b[5] - b[2], wide = Math.max(w, d), big = Math.max(h, wide), slim = Math.min(1, big / Math.max(.01f, Math.min(h, wide)) - 1), k = Math.min(size * (.68f + .32f * slim) / big, size * .76f / wide) * s;
         flush(); RenderSystem.enableDepthTest(); RenderSystem.depthMask(true); var p = g.pose(); p.pushPose(); p.translate(ox + cx * s, oy + cy * s, 100 + Math.min(250, big * k / 2)); p.scale(k, -k, k);
         if (!sh.upright()) p.mulPose(Axis.ZP.rotationDegrees(-28 * slim));
         p.mulPose(Axis.YP.rotationDegrees((!sh.upright() && d > w ? 90 : 0) + 32 * (float) Math.sin(t * .9))); p.translate(-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -(b[2] + b[5]) / 2);
