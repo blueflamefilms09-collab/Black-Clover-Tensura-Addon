@@ -400,7 +400,6 @@ public final class DjinnEngine {
             case DjinnPhaseRules.LESSER -> {
                 s.setPhase(DjinnPhaseRules.LESSER);
                 s.setSpan(now, now + DjinnPhaseRules.LESSER_TICKS);
-                s.setActiveTicks(0);
                 DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
                 l.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.4f, 1.3f);
                 p.displayClientMessage(Component.literal(d.displayName() + " answers: a small shape of " + d.affinity().label.toLowerCase() + " at your shoulder.").withColor(d.color()), true);
@@ -449,7 +448,6 @@ public final class DjinnEngine {
             s.setPhase(target);
             if (target == DjinnPhaseRules.OFF) {
                 s.setSpan(0, 0);
-                s.setActiveTicks(0);
                 long wait = from == DjinnPhaseRules.LESSER ? DjinnPhaseRules.LESSER_COOLDOWN : 100;
                 s.setLesserReadyAt(Math.max(s.lesserReadyAt(), now + wait));
             }
@@ -583,7 +581,6 @@ public final class DjinnEngine {
         if (s.phase() != DjinnPhaseRules.OFF) {
             s.setPhase(DjinnPhaseRules.OFF);
             s.setSpan(0, 0);
-            s.setActiveTicks(0);
         }
         com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponService.release(p);                                                             // death, logout, an admin, a lost Djinn: the weapon goes, the stash returns
         if (r != null) sync(p, s, r, p.level().getGameTime(), true);

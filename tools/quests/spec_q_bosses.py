@@ -148,8 +148,8 @@ def hard(reg):
     c.q("all_magic", "Master of Every Magic", (2, 3), "minecraft:nether_star", "boss", "All 105",
         "Cast all 105 magics.", deps=["welcome"], tasks=[T.adv("challenges/all_magic")], optional=True,
         rewards=[R.xp(1000), R.loot("legend_trophy")])
-    c.q("seals", "Twelve Seals of the Djinn", (3, 0), "anime_multiverse:djinn_seal_paimon", "boss", "All twelve",
-        "Carry all twelve Djinn seals.", deps=["paladins"], tasks=[T.adv("relics/djinn_seals")], optional=True,
+    c.q("seals", "The First Twelve Seals", (3, 0), "anime_multiverse:djinn_seal_paimon", "boss", "The first twelve",
+        "Carry the first twelve Djinn seals.", deps=["paladins"], tasks=[T.adv("relics/djinn_seals")], optional=True,
         rewards=[R.xp(400), R.loot("legend_trophy")])
     c.q("vecna", "The Pair of Vecna", (3, 1), "anime_multiverse:hand_of_vecna", "boss", "Hand and Eye",
         "Carry the Hand and Eye of Vecna.", deps=["corpses"], tasks=[T.adv("relics/vecna")], optional=True,

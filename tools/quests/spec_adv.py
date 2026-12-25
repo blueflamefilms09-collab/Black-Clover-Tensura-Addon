@@ -296,8 +296,12 @@ add(re_ + "tier", re_ + "socketed", "Tier Ritual", "Raise a relic through a tier
 add(re_ + "djinn", re_ + "grade_legend", "A Djinn Answers", "Bind a Djinn to a metal vessel.", "anime_multiverse:djinn_seal_baal",
     ev("relic.djinn_bound"), frame="goal", xp=100)
 SEALS = ["amon", "baal", "bifron", "focalor", "furfur", "marchosias", "paimon", "sitri", "vassago", "vinea", "zagan", "zepar"]
-add(re_ + "djinn_seals", re_ + "djinn", "Twelve Seals of the Djinn", "Carry all twelve Djinn seals.", "anime_multiverse:djinn_seal_paimon",
+add(re_ + "djinn_seals", re_ + "djinn", "The First Twelve Seals", "Carry the first twelve Djinn seals.", "anime_multiverse:djinn_seal_paimon",
     have(*["anime_multiverse:djinn_seal_" + x for x in SEALS], mode="all"), frame="challenge", xp=400)
+SEALS_LATER = ["agares", "alloces", "amdusias", "andrealphus", "andromalius", "bael", "balam", "barbatos", "belial", "buer", "camio", "crocell",
+               "dantalion", "decarabia", "furcas", "glasya_labolas", "gusion", "haagenti", "kimaris", "murmur", "seere", "shax", "valefor", "vepar"]
+add(re_ + "djinn_seals_all", re_ + "djinn_seals", "Every Voice Answers", "Hold every one of the thirty-six Djinn seals. They need not be together.", "anime_multiverse:djinn_seal_agares",
+    have(*["anime_multiverse:djinn_seal_" + x for x in sorted(SEALS + SEALS_LATER)], mode="all"), frame="challenge")
 add(re_ + "pedestal", re_ + "first", "On a Pedestal", "Carry a Relic Pedestal.", "anime_multiverse:relic_pedestal", have("anime_multiverse:relic_pedestal"), xp=15)
 add(re_ + "ledger", re_ + "first", "In the Ledger", "Be entered in the Unique Ledger of the God of Order.", "anime_multiverse:notice_of_order",
     ev("relic.unique_ledger"), xp=40)
