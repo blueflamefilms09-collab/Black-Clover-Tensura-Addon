@@ -369,9 +369,15 @@ public final class ClientShot {
                 stage = 406;
                 wait = 30;
             }
-            case 406 -> { shot(mc, usedName() + "_1"); boolean use = !XBOWS || !RELIC_USED[relicPage].endsWith(LOADED); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = XBOWS ? 18 : 30; }      // a crossbow is drawn for 28 ticks
+            case 406 -> { shot(mc, usedName() + "_1"); boolean use = !XBOWS || !RELIC_USED[relicPage].endsWith(LOADED); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
             case 407 -> { shot(mc, usedName() + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 408; wait = 6; }
-            case 408 -> { shot(mc, usedName() + "_3"); mc.options.keyUse.setDown(false); relicPage++; stage = 405; wait = 10; }
+            case 408 -> {
+                shot(mc, usedName() + "_3");
+                if (XBOWS && !RELIC_USED[relicPage].endsWith(LOADED)) { stage = 409; wait = 24; break; }              // hold on until it is loaded
+                mc.options.keyUse.setDown(false); relicPage++; stage = 405; wait = 10;
+            }
+            case 409 -> { mc.options.keyUse.setDown(false); stage = 410; wait = 10; }
+            case 410 -> { say("relics: " + RELIC_USED[relicPage] + " loaded after holding the button: " + net.minecraft.world.item.CrossbowItem.isCharged(p.getMainHandItem())); relicPage++; stage = 405; wait = 2; }
             case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);

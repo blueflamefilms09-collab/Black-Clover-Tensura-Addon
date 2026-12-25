@@ -72,3 +72,4 @@
 - Fixed: Bianca and the Hyperborean Crossbow drew their OLD pull / loaded skins on the new mesh (half an arm missing, wrong colours). Those 16 skins now sit in `classic_relic/` and are used by the old look; `RemadeWeaponsTest` guards it.
 - Changelog text: 'Crossbows are now held flat, bolt on top, like a real crossbow.'
 - `gacha/FollowerFlavour.java` (owner asked, outside this lane): `Map.<String, Lines>ofEntries` / `Map.<String, Perk>ofEntries` instead of guessed types, because javac failed on it at random in one CI run ("inference variable K#1 has incompatible bounds"). Text and behaviour unchanged.
+- `hero.weapon.bow` self-test (failed on and off on this lane only): a new body's head is turned 0 to 6 degrees at random and the aim follows the head. Fix taken line for line from the main version (`SelfTests.player` / `standIn` look straight ahead, `BowSelfTest` says what it sees), so the merge is clean. The bow itself was fine.
