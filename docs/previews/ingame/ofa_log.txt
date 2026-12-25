@@ -1,17 +1,17 @@
-[00:44:02] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
-[00:44:06] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
-[00:44:10] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 12
-[00:44:15] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
-[00:44:22] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip pull yaw 0 pitch 5 held 0 grace false zombies [dz 0.0 0.0 8.0 hp 0]
-[00:44:22] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: client sees zombies 1
-[00:44:37] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip hold yaw 0 pitch 5 held 80 grace false zombies [dz 0.0 0.0 8.0 hp 18]
-[00:44:38] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: client sees zombies 1
-[00:44:45] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: float held 0 flying true
-[00:44:47] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: float held 12 flying true
-[00:44:49] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense state on true toggled true inv false immune true time 0 effects []
-[00:44:49] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense flags entity true dimension false
-[00:44:49] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense immune now false
-[00:44:49] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense event canceled true amount 3.0 by Zombie['Zombie'/92, l='ServerLevel[clientshot]', x=2.50, y=-60.00, z=14.42]
-[00:44:49] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense hit hurt false health 21.2 dodge rest 1753 mode SURVIVAL
-[00:44:49] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smoke held 0 zombies 1 blind 0
-[00:44:52] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smoke held 12 zombies 1 blind 1
+[01:10:41] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
+[01:10:46] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
+[01:10:50] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 12
+[01:10:54] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
+[01:11:01] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip pull yaw 0 pitch 5 held 0 grace false zombies [dz 0.0 0.0 8.0 hp 0]
+[01:11:02] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: client sees zombies 1
+[01:11:17] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip hold yaw 0 pitch 5 held 78 grace false zombies [dz 0.0 0.0 8.0 hp 19]
+[01:11:18] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: client sees zombies 1
+[01:11:25] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: float held 0 flying true
+[01:11:27] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: float held 12 flying true
+[01:11:28] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense state on true toggled true inv false immune true time 0 effects []
+[01:11:28] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense flags entity true dimension false
+[01:11:28] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense immune now false
+[01:11:28] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense event canceled true amount 3.0 by Zombie['Zombie'/88, l='ServerLevel[clientshot]', x=3.50, y=-60.00, z=0.42]
+[01:11:28] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense hit hurt false health 21.2 dodge rest 1806 mode SURVIVAL
+[01:11:29] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smoke held 0 zombies 1 blind 0
+[01:11:32] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smoke held 12 zombies 1 blind 1
