@@ -36,6 +36,8 @@ class OfaRulesTest {
         assertEquals(3, OfaRules.parts(0.25));
         assertEquals(3, OfaRules.parts(0.39));
         assertEquals(4, OfaRules.parts(0.40));
+        assertEquals(4, OfaRules.parts(0.54));
+        assertEquals(5, OfaRules.parts(0.55));
         assertEquals(240, OfaRules.dodgeRest(false));
         assertEquals(1, OfaRules.whips(false));
         assertEquals(3, OfaRules.whips(true));

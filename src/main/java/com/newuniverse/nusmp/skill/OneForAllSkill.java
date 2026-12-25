@@ -27,12 +27,12 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * One For All (Unique, docs/owner/mha/one_for_all), first piece: the power percentage, Full Cowl and the Smash. Blackwhip is in {@link OfaWhip}, Float in {@link OfaFloat}, Danger Sense in {@link OfaSense}; the other three quirks, the evolved form, the screen and passing it on are not built yet.
+ * One For All (Unique, docs/owner/mha/one_for_all), first piece: the power percentage, Full Cowl and the Smash. Blackwhip is in {@link OfaWhip}, Float in {@link OfaFloat}, Danger Sense in {@link OfaSense}, Smokescreen in {@link OfaSmoke}; the other two quirks, the evolved form, the screen and passing it on are not built yet.
  * All decided on the server; a press is at most one search and {@value #MOST} hits.
  */
 public class OneForAllSkill extends NUSkill {
     static final SkillText TEXT = SkillText.of("one_for_all", "One For All",
-            "Unique. Stockpiled strength. Tap: the next Smash (punch, kick, uppercut, headbutt; in the air an axe kick). Hold: Air Force. Sneak and press: spinning kick. Toggle: Full Cowl. At 10% mastery switch to Blackwhip: tap pulls, grapples or saves, hold strikes, sneak and press holds a foe. At 25% switch to Float: tap to hover, hold to dash. At 40%: Danger Sense warns and dodges while the skill is toggled on (or sneak and press its part). Hold the One For All power key and scroll to set your percentage. Over your safe limit a Smash costs health.");
+            "Unique. Stockpiled strength. Tap: the next Smash (punch, kick, uppercut, headbutt; in the air an axe kick). Hold: Air Force. Sneak and press: spinning kick. Toggle: Full Cowl. At 10% mastery switch to Blackwhip: tap pulls, grapples or saves, hold strikes, sneak and press holds a foe. At 25% switch to Float: tap to hover, hold to dash. At 40%: Danger Sense warns and dodges while the skill is toggled on (or sneak and press its part). At 55%: Smokescreen; tap for a cloud, hold for Full Blast, sneak and press to send it ahead. Hold the One For All power key and scroll to set your percentage. Over your safe limit a Smash costs health.");
 
     private static final String POWER = "OfaPower", STEP = "OfaStep", LAST = "OfaLast", SPOKEN = "OfaSpoken", PART = "OfaPart";
     private static final ResourceLocation COWL = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "ofa_cowl");
@@ -59,10 +59,10 @@ public class OneForAllSkill extends NUSkill {
     private boolean on(LivingEntity e) { return NUGameRules.skillOn(e.level(), NUSkills.ONE_FOR_ALL.getId()); }
 
     // ------------------------------------------------------------------ the parts
-    public static final int SMASH = 0, WHIP = 1, FLOAT = 2, DANGER = 3;
+    public static final int SMASH = 0, WHIP = 1, FLOAT = 2, DANGER = 3, SMOKE = 4;
 
     @Override public int getModes(ManasSkillInstance instance) { return OfaRules.parts(masteryFrac(instance)); }
-    @Override public String getModeId(ManasSkillInstance i, int mode) { return mode == DANGER ? "ofa.danger" : mode == FLOAT ? "ofa.float" : mode == WHIP ? "ofa.blackwhip" : "ofa.smash"; }
+    @Override public String getModeId(ManasSkillInstance i, int mode) { return mode == SMOKE ? "ofa.smokescreen" : mode == DANGER ? "ofa.danger" : mode == FLOAT ? "ofa.float" : mode == WHIP ? "ofa.blackwhip" : "ofa.smash"; }
 
     /** The part switched to is remembered, so the whips can float round a holder who has Blackwhip selected. */
     @Override public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) {
@@ -83,6 +83,8 @@ public class OneForAllSkill extends NUSkill {
 
     private static boolean senseMode(ManasSkillInstance inst, int mode) { return mode == DANGER && OfaRules.parts(masteryFrac(inst)) > DANGER; }
 
+    private static boolean smokeMode(ManasSkillInstance inst, int mode) { return mode == SMOKE && OfaRules.parts(masteryFrac(inst)) > SMOKE; }
+
     // ------------------------------------------------------------------ Smash
     @Override
     public void onPressed(ManasSkillInstance inst, LivingEntity e, int key, int mode) {
@@ -90,6 +92,7 @@ public class OneForAllSkill extends NUSkill {
         inst.getOrCreateTag().putBoolean(SPOKEN, false);
         remember(inst, mode);
         if (floatMode(inst, mode)) return;
+        if (smokeMode(inst, mode)) { if (p.isShiftKeyDown()) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaSmoke.cast(inst, p, false, true); } return; }
         if (senseMode(inst, mode)) { if (p.isShiftKeyDown()) OfaSense.flip(inst, p); return; }
         if (whipMode(inst, mode)) {
             if (p.isShiftKeyDown()) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaWhip.hold(inst, p); }
@@ -112,11 +115,13 @@ public class OneForAllSkill extends NUSkill {
         if (heldTicks < OfaRules.AIR_FORCE_HOLD || inst.getOrCreateTag().getBoolean(SPOKEN)) return true;
         inst.getOrCreateTag().putBoolean(SPOKEN, true);
         if (senseMode(inst, mode)) return true;
+        if (smokeMode(inst, mode)) { OfaSmoke.cast(inst, p, true, false); return true; }
         if (floatMode(inst, mode)) { OfaFloat.dash(inst, p); return true; }
         if (whipMode(inst, mode)) { OfaWhip.strike(inst, p); return true; }
         if (sore(p)) { SkillUtil.fail(p, SkillMsg.t("ofa.sore", "Your arm is too sore. Kick or headbutt.")); return true; }
         int used = ready(inst, p);
         if (used == 0) return true;
+        OfaSmoke.blow(p.level(), p.position());
         List<LivingEntity> seen = SkillTargets.foesInCone(p, 16, 0.96);
         int n = OfaRules.bullets(masteryFrac(inst));
         for (int b = 0; b < n; b++) {
@@ -136,6 +141,7 @@ public class OneForAllSkill extends NUSkill {
     public void onRelease(ManasSkillInstance inst, LivingEntity e, int heldTicks, int keyNumber, int mode) {
         if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p) || inst.getOrCreateTag().getBoolean(SPOKEN) || heldTicks >= OfaRules.AIR_FORCE_HOLD) return;
         if (senseMode(inst, mode)) return;
+        if (smokeMode(inst, mode)) { OfaSmoke.cast(inst, p, false, false); return; }
         if (floatMode(inst, mode)) { OfaFloat.toggle(inst, p); return; }
         if (whipMode(inst, mode)) { OfaWhip.tap(inst, p); return; }
         CompoundTag tag = inst.getOrCreateTag();
@@ -147,6 +153,7 @@ public class OneForAllSkill extends NUSkill {
         if (arm && sore(p)) { SkillUtil.fail(p, SkillMsg.t("ofa.sore", "Your arm is too sore. Kick or headbutt.")); tag.putInt(STEP, step + 1); tag.putLong(LAST, now); return; }
         int used = ready(inst, p);
         if (used == 0) return;
+        OfaSmoke.blow(p.level(), p.position());
         if (falling) {                                                        // Manchester
             p.setDeltaMovement(p.getDeltaMovement().x, -1.2, p.getDeltaMovement().z);
             p.hurtMarked = true;

@@ -89,3 +89,7 @@ Not built: Fa Jin jet, combos, evolved speed. Worst case: 1 small packet every h
 ### Danger Sense (NEW, on #21, not released)
 Opens at 40% mastery. On with the skill's toggle, or sneak + press on its part. Yellow bolt (red: boss) when a foe is about to strike; at the screen edge on the side it comes from in first person. Dodges one hit every 12 s (8 mastered). Four foes hitting inside 3 s: silent 10 s, dizzy 2 s. Traps, falls and lava are not felt. Advancement "Bad Feeling".
 Not built: Feint, evolved 6 s dodge, theft sleeping a quirk. Worst case: one 16-block search every half second per holder with it on; 1 small packet a second.
+
+### Smokescreen (NEW, on #21, not released)
+Opens at 55% mastery. Tap: cloud 6 blocks round, 8 s. Hold: Full Blast, 14 blocks, 12 s. Sneak + press: a small round cloud 7 blocks ahead. Foes inside are blinded, mobs lose the holder. Rain halves it; explosion, Smash, Air Force or Vacuum blows it away. Advancement "Now You See Me".
+Not built: cone shape, faint outlines of foes, drag by moving bodies, hang/slow combos. Worst case: 20 clouds on the server, one search a second each (24 foes), 1 packet a second each, 60 cubes a cloud (at most 360 quads).

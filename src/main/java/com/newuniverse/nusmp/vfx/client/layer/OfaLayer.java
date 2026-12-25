@@ -27,8 +27,8 @@ public final class OfaLayer extends AbstractVfxLayer {
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         float age = inst.ageTicks(ctx.partialTick), k = Mth.clamp(age / inst.duration, 0f, 1f);
         Vector3f at = ctx.rel(inst.from(ctx));
-        if (at.lengthSquared() > 48 * 48) return;
         int phase = (int) inst.seed;
+        if (at.lengthSquared() > (phase == OfaRules.FX_SMOKE ? 64 * 64 : 48 * 48)) return;
         mesh.begin(phase == OfaRules.FX_COWL || phase >= OfaRules.FX_WHIP ? 1f : 1f - k * k);
         switch (phase) {
             case OfaRules.FX_COWL -> {
@@ -74,6 +74,22 @@ public final class OfaLayer extends AbstractVfxLayer {
                 for (int n = 0; n < 4; n++) {
                     Vector3f from = new Vector3f(at).add(n % 2 == 0 ? -0.35f : 0.35f, 0.5f + n * 0.3f, 0);
                     mesh.bar(from, new Vector3f(back).mul(0.6f + 0.13f * n).add(from), 0.045f, inst.payload.color() == PINK ? (n % 2 == 0 ? PINK : PINK_LIT) : inst.payload.color());
+                }
+            }
+            case OfaRules.FX_SMOKE -> {                                       // one soft violet mass: light on top, dark below, faint at the edge, rolling out in its first second
+                var mc = net.minecraft.client.Minecraft.getInstance();
+                var cam = mc.getCameraEntity();
+                Vector3f eye = cam != null && inst.payload.followEntity() == cam.getId() && mc.options.getCameraType().isFirstPerson() ? ctx.rel(cam.getEyePosition(ctx.partialTick)) : null;
+                float since = (float) (inst.payload.to().y - inst.payload.from().y) + age, grow = Math.min(1f, since / 20f), r = inst.power * (0.3f + 0.7f * grow);
+                float time = (ctx.level.getGameTime() + ctx.partialTick) * 0.015f;
+                for (int n = 0; n < 60; n++) {
+                    float u = (n + 0.5f) / 60f, a = n * 2.399963f + time * (n % 2 == 0 ? 1 : -1), out = Mth.sqrt(u) * r;
+                    float high = ((n * 7) % 10) / 10f * r * 0.45f * (1f - u * 0.6f) + 0.5f + 0.15f * Mth.sin(time * 4 + n);
+                    Vector3f c = new Vector3f(at).add(Mth.cos(a) * out, high, Mth.sin(a) * out);
+                    float half = r * (0.2f - 0.07f * u);
+                    if (eye != null && c.distance(eye) < half * 1.8f + 2f) continue;   // never over the holder's own screen
+                    int rgb = high > r * 0.22f + 0.5f ? 0xD6B4F4 : high > 0.9f ? 0xB58AE0 : 0x8A62B8;
+                    mesh.cube(c, half, ((int) (150 - 80 * u) << 24) | rgb);
                 }
             }
             case OfaRules.FX_SENSE -> {                                       // a blocky bolt: beside the head for others; in your own first person at the side of the screen the danger is on

@@ -371,7 +371,10 @@ public final class ClientShot {
             case 421 -> { shot(mc, "ofa_11_dash"); mc.options.setCameraType(CameraType.FIRST_PERSON); sense(mc, p); stage = 422; wait = 22; }
             case 422 -> { hit(mc, p); stage = 423; wait = 4; }
             case 423 -> { shot(mc, "ofa_12_sense_warn"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 424; wait = 4; }
-            case 424 -> { shot(mc, "ofa_13_sense_dodge"); onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE)); stage = 99; wait = 10; }
+            case 424 -> { shot(mc, "ofa_13_sense_dodge"); smoke(mc, p, 0); stage = 425; wait = 40; }
+            case 425 -> { shot(mc, "ofa_14_smoke"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 426; wait = 10; }
+            case 426 -> { shot(mc, "ofa_15_smoke_inside"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); smoke(mc, p, 12); stage = 427; wait = 40; }
+            case 427 -> { shot(mc, "ofa_16_full_blast"); onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE)); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -960,6 +963,26 @@ public final class ClientShot {
             boolean hurt = sp.hurt(sp.damageSources().mobAttack(near.getFirst()), 4);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(spy);
             say("ofa: sense hit hurt " + hurt + " health " + sp.getHealth() + " dodge rest " + sp.getPersistentData().getLong("nusmp_ofa_dodge") + " mode " + sp.gameMode.getGameModeForPlayer());
+        });
+    }
+
+    /** Smokescreen: a tap (held 0) or Full Blast. */
+    private static void smoke(Minecraft mc, net.minecraft.world.entity.player.Player p, int held) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            sp.getServer().getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "attribute @s tensura:max_magicule base set 1000000");
+            i.setCoolDown(0, 4);
+            skill.onPressed(i, sp, 0, 4);
+            if (held > 0) skill.onHeld(i, sp, held, 4);
+            skill.onRelease(i, sp, held, 0, 4);
+            i.markDirty();
+            var zombies = sp.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(16));
+            say("ofa: smoke held " + held + " zombies " + zombies.size() + " blind " + zombies.stream().filter(z -> z.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS)).count());
         });
     }
 

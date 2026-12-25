@@ -1576,5 +1576,7 @@
   "advancement.anime_multiverse.mha.ofa_float.title": "Off the Ground",
   "advancement.anime_multiverse.mha.ofa_float.desc": "\"Her power. It is holding me up.\" Use Float.",
   "advancement.anime_multiverse.mha.ofa_sense.title": "Bad Feeling",
-  "advancement.anime_multiverse.mha.ofa_sense.desc": "\"Something is coming. I can feel it.\" Dodge with Danger Sense."
+  "advancement.anime_multiverse.mha.ofa_sense.desc": "\"Something is coming. I can feel it.\" Dodge with Danger Sense.",
+  "advancement.anime_multiverse.mha.ofa_smoke.title": "Now You See Me",
+  "advancement.anime_multiverse.mha.ofa_smoke.desc": "\"You will not see me coming.\" Use Smokescreen."
 }

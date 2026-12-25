@@ -23876,5 +23876,8 @@
   "advancement.anime_multiverse.mha.ofa_float.desc": "\"Her power. It is holding me up.\" Use Float.",
   "advancement.anime_multiverse.mha.ofa_sense.title": "Bad Feeling",
   "advancement.anime_multiverse.mha.ofa_sense.desc": "\"Something is coming. I can feel it.\" Dodge with Danger Sense.",
-  "anime_multiverse.skill.mode.ofa.danger": "Danger Sense (One For All)"
+  "anime_multiverse.skill.mode.ofa.danger": "Danger Sense (One For All)",
+  "advancement.anime_multiverse.mha.ofa_smoke.title": "Now You See Me",
+  "advancement.anime_multiverse.mha.ofa_smoke.desc": "\"You will not see me coming.\" Use Smokescreen.",
+  "anime_multiverse.skill.mode.ofa.smokescreen": "Smokescreen"
 }
