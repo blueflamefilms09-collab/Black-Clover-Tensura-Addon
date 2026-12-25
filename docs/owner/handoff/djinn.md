@@ -72,6 +72,10 @@ no movement, sound or multiplayer.
 - Scene faults, not the mod's, corrected in `DjinnShots`: it played in creative, where the Djinn weapon is never given (so the player held the katana), and it
   copied the katana for each Djinn, so the God of Order came for it and spoiled Amon's pictures.
 
+Second run (e9dce2384, 2026-12-25; server smoke test passed): the panel stands below the bars and beside the skill slots in every picture, its text stays inside, and
+the player holds the Djinn's own weapon from the Half Equip on. The God of Order stayed away. The window of that run is 960 x 540 at GUI scale 2, where the 3/4 size
+makes the letters a little uneven; at GUI scale 4 (a 1080p screen) every pixel is a whole number of pixels. Not seen: that scale, F9 dragging, movement, sound.
+
 ## Waiting for the owner's yes
 
 **The new armours and summonings** (samples for slice 2; all Blender previews, nothing of it is in the resources or the game yet).
