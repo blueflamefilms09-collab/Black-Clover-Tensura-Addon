@@ -365,7 +365,7 @@ public final class GrimoireFloatClient {
                 if (clover != null) {                                      // drawn like the open book, so the shimmer of a rare one does not come and go (and does not hide the cover)
                     pose.scale(1f / 16f, 1f / 16f, 1f / 16f);
                     CloverBooks.closed(clover, pose.last(), buffers, light);
-                    CloverBooks.aura(clover, pose.last(), buffers, 0, now, id, .6f, (clover.rank == 5 ? .8f : .55f) * fade);
+                    CloverBooks.aura(clover, pose.last(), buffers, 0, now, id, .6f, 0, (clover.rank == 5 ? .8f : .55f) * fade);
                 } else {
                     pose.translate(0.5f, 0.5f, 0.5f);
                     mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, id);

@@ -21,6 +21,13 @@ public final class DumpClover {
 
     static final boolean AURA = Boolean.getBoolean("aura");
 
+    /** The glow as the camera of preview_clover.py sees it: -Dview=front, reader or onlooker. */
+    static void glow(CloverDraw draw, CloverDraw.Sink sink, CloverMesh mesh, String body, float open, float wide, float alpha) {
+        String view = System.getProperty("view", "front");
+        double yaw = Math.toRadians(view.equals("reader") ? 180 : view.equals("onlooker") ? 24 : -28), pitch = Math.toRadians(view.equals("reader") ? 24 : view.equals("onlooker") ? 10 : 12), y = Math.sin(pitch), z = Math.cos(pitch);
+        draw.glow(sink, mesh, body, open, 8 + (float) (-Math.sin(yaw) * z) * 900, 8 + (float) y * 900, 8 + (float) (Math.cos(yaw) * z) * 900, wide, alpha);
+    }
+
     static void aura(CloverDraw draw, CloverDraw.Sink sink, CloverMesh.Body b, float open, int rank, float t, float k, float alpha) {
         int half = k < 1 ? 2 : 1;
         if (rank == 4 || rank == 3 && half == 1) for (int l = 0; l < 3; l++) for (int tone = 0; tone < CloverDraw.TONES; tone++) draw.brightStars(sink, l, rank == 4 ? CloverDraw.STARS / half : CloverDraw.FAINT_STARS, tone, 7, t, k, rank == 4 ? alpha : alpha * .7f);
@@ -47,15 +54,15 @@ public final class DumpClover {
                 try (PrintWriter w = new PrintWriter(new File(args[0], film ? String.format(Locale.ROOT, "%s_%03d.txt", s[0], f) : s[0] + ".txt"))) {
                     w.printf(Locale.ROOT, "glow %06x%n", look.glowColor());
                     CloverDraw.Sink sink = (l, x, y, z, u, v, nx, ny, nz, a) -> w.printf(Locale.ROOT, "%s %.4f %.4f %.4f %.5f %.5f %.3f %.3f %.3f %.3f%n", l, x, y, z, u, v, a, nx, ny, nz);
-                    if (!film && s[5].equals("0")) { CloverDraw.closed(sink, mesh, front); if (AURA) draw.glow(sink, mesh.body(body), 0, -1, 1.8f, .5f); if (AURA) aura(draw, sink, mesh.body(body), 0, BookMake.rank(look.emblem()), 90, .6f, BookMake.rank(look.emblem()) == 5 ? .8f : .55f); continue; }
+                    if (!film && s[5].equals("0")) { CloverDraw.closed(sink, mesh, front); if (AURA) glow(draw, sink, mesh, body, 0, 1.8f, .5f); if (AURA) aura(draw, sink, mesh.body(body), 0, BookMake.rank(look.emblem()), 90, .6f, BookMake.rank(look.emblem()) == 5 ? .8f : .55f); continue; }
                     float t = f, open = film ? t < 40 ? 0 : t < 118 ? CloverPose.opening(t - 40) : CloverPose.closing(1, t - 118) : Float.parseFloat(s[5]);
                     CloverMesh.Body b = mesh.body(body);
                     draw.book(sink, mesh, front, open);
-                    if (AURA && open > 0) draw.glow(sink, b, open, -1, 2.2f, .5f * Math.min(1, open));
+                    if (AURA && open > 0) glow(draw, sink, mesh, body, open, 2.2f, .5f * Math.min(1, open));
                     if (film) for (int k = 0; k < CloverPose.FIRST_LEAVES; k++) draw.leaf(sink, b, open, (t - 55 - k * CloverPose.NEXT) / CloverPose.LEAF);
                     else for (int k = 1; k < Integer.getInteger("leaves", 4); k++) draw.leaf(sink, b, open, k * .24f);
                     float magic = film ? CloverPose.ease((t - 62) / 16) * (1 - CloverPose.ease((t - 108) / 10)) : 1;
-                    draw.circle(sink, CloverDraw.Layer.HALO, b, open, CloverDraw.RADIUS * CloverDraw.HALO, .02f, 0, .5f * magic);
+                    if (!AURA) draw.circle(sink, CloverDraw.Layer.HALO, b, open, CloverDraw.RADIUS * CloverDraw.HALO, .02f, 0, .5f * magic);
                     int rank = BookMake.rank(look.emblem());
                     if (CloverDesign.sigil(look)) draw.circle(sink, CloverDraw.Layer.LIGHT, b, open, CloverDraw.RADIUS * magic, .62f, t * 1.4f, .9f * magic);
                     aura(draw, sink, b, open, rank, t + 40, 1, magic);

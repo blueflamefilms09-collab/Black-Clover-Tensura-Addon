@@ -20,6 +20,9 @@ public record CloverDesign(String name, String body, String leather, boolean gre
     /** True while this book wears its redrawn cover: one great picture round the emblem. */
     boolean redrawn() { return (great || own) && BookPalette.fitted; }
 
+    /** The same with another second colour. */
+    CloverDesign inlaid(int colour) { return new CloverDesign(name, body, leather, great, own, cover, metal, colour, third, fourth, fifth, emblem, dx, dy, size); }
+
     /** The sheet this book is painted from (textures/grimoire_clover/&lt;sheet&gt;.png); all but the {@code own} ones keep the sheet of before (cover and pages) in old/. */
     public String sheet() { return own || BookPalette.fitted ? name : "old/" + name; }
 
@@ -69,20 +72,21 @@ public record CloverDesign(String name, String body, String leather, boolean gre
     /** The design of a magic, or null. */
     public static CloverDesign ofMagic(String magic) { return magic == null ? null : all().get(magic.toLowerCase(Locale.ROOT)); }
 
-    /** The design of a book: its owner's own sheet, else its magic's (a fused book: the first parent's). Null = none, draw the look of before. */
+    /** The design of a book: its owner's own sheet, else its magic's (a fused book: a new one made of its two parents', {@link CoverMaker}). Null = none, draw the look of before. */
     public static CloverDesign of(BookLook look) {
         if (look.canon() != null) {
             CloverDesign own = ofOwner(look.canon());
             if (own != null) return own;
             if (look.magic().isEmpty()) return ofMagic(look.canon().magic);
         }
-        String[] parents = FusionDesign.parents(look.fusion());
-        return ofMagic(parents == null ? look.magic() : parents[0]);
+        String[] parents = FusionDesign.pair(look.fusion());
+        CloverDesign lead = ofMagic(parents == null ? look.magic() : parents[0]);
+        return parents == null || lead == null || !BookPalette.fitted || ofMagic(parents[1]) == null ? lead : CoverMaker.design(lead, parents);
     }
 
     /** The second parent's design of a fused book (its other half), or null. */
     public static CloverDesign second(BookLook look) {
-        String[] parents = look.canon() != null ? null : FusionDesign.parents(look.fusion());
+        String[] parents = look.canon() != null ? null : FusionDesign.pair(look.fusion());
         return parents == null ? null : ofMagic(parents[1]);
     }
 }

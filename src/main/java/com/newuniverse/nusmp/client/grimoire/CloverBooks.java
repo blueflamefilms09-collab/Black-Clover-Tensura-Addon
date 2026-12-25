@@ -68,6 +68,8 @@ final class CloverBooks {
     private static final ArrayDeque<ResourceLocation> FREE = new ArrayDeque<>();      // names are used again, so the render types made from them stay few
     private static final CloverDraw DRAW = new CloverDraw();
     private static final Pen PEN = new Pen();
+    private static final org.joml.Matrix4f BACK = new org.joml.Matrix4f();
+    private static final org.joml.Vector3f EYE = new org.joml.Vector3f();
     private static int names, epoch = -1;
     @Nullable private static Job job;
 
@@ -331,36 +333,32 @@ final class CloverBooks {
     }
 
     /**
-     * The magic round the open book: halo, the signs drifting up, the air of its rank; for a sigil magic also its spell circle and the flash of it on a cast.
+     * The magic round the open book: the light on its outline (the round halo with the old covers), the air of its rank; for a sigil magic also its spell circle and the flash of it on a cast.
      * @param gather how far the magic has gathered (0..1), {@code flare} the flash of a cast (0..1), {@code self} your own book in first person: smaller and fainter, the view stays clear
      */
     static void magic(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, float gather, float flare, float now, int id, boolean self) {
         if (gather <= .01f) return;
         int full = LightTexture.FULL_BRIGHT;
         float r = self ? CloverDraw.RADIUS_SELF : CloverDraw.RADIUS, dim = self ? .55f : 1;
-        DRAW.circle(PEN.to(buffers.getBuffer(SafeAdditive.emissive(AURA)), pose, b.glow, full), CloverDraw.Layer.HALO, b.body, open, r * CloverDraw.HALO + 2 * flare, .02f, 0, dim * gather * (b.rank == 3 ? .6f : 1) * (.34f + .05f * (float) Math.sin(now * .12f) + .3f * flare));
+        if (!BookPalette.fitted) DRAW.circle(PEN.to(buffers.getBuffer(SafeAdditive.emissive(AURA)), pose, b.glow, full), CloverDraw.Layer.HALO, b.body, open, r * CloverDraw.HALO + 2 * flare, .02f, 0, dim * gather * (b.rank == 3 ? .6f : 1) * (.34f + .05f * (float) Math.sin(now * .12f) + .3f * flare));
         Pen pen = PEN.to(buffers.getBuffer(b.light), pose, 0xFFFFFF, full);
         if (b.sigil) {
             DRAW.circle(pen, CloverDraw.Layer.LIGHT, b.body, open, r * (gather + .12f * (float) Math.sin(Math.PI * gather)) + 1.6f * flare, .62f, now * 1.2f + 40 * flare, dim * gather * (.72f + .28f * flare));
             DRAW.flash(pen, 4 + 5 * (1 - flare), -now * 2, dim * .85f * flare);
         }
-        aura(b, pose, buffers, open, now, id, 1, gather * (self ? BookPalette.fitted && b.rank != 5 ? .9f : .7f : 1));
-    }
-
-    /** Which side of the closed book the viewer does not see: 1 its front, -1 its back (the viewer is the origin). */
-    private static int away(PoseStack.Pose pose) {
-        org.joml.Matrix4f m = pose.pose();
-        float x = 8 * (m.m00() + m.m10() + m.m20()) + m.m30(), y = 8 * (m.m01() + m.m11() + m.m21()) + m.m31(), z = 8 * (m.m02() + m.m12() + m.m22()) + m.m32();
-        return x * m.m20() + y * m.m21() + z * m.m22() > 0 ? 1 : -1;
+        aura(b, pose, buffers, open, now, id, 1, flare, gather * (self ? BookPalette.fitted && b.rank != 5 ? .9f : .7f : 1));
     }
 
     /**
      * The air round a book by its rank: a few faint stars for three leaves (open only), circling stars for four, creeping dark for five. Stars wear the magic's own colour in three tones.
-     * {@code k} 1 = the open book, less = the closed one at the hip.
+     * {@code k} 1 = the open book, less = the closed one at the hip; {@code flare} the flash of a cast on the outline.
      */
-    static void aura(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, float now, int id, float k, float alpha) {
+    static void aura(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, float now, int id, float k, float flare, float alpha) {
         int full = LightTexture.FULL_BRIGHT, half = k < 1 ? 2 : 1;
-        if (BookPalette.fitted) DRAW.glow(PEN.to(buffers.getBuffer(SafeAdditive.emissive(AURA)), pose, b.glow, full), b.body, open, away(pose), (half == 2 ? 1.6f : 2.2f) + .2f * (float) Math.sin(now * .07f + id), .42f * alpha);      // the magic shines softly round its book
+        if (BookPalette.fitted) {                                                             // the magic shines softly on the outline of its book, as the viewer (the origin) sees it
+            org.joml.Vector3f eye = pose.pose().invertAffine(BACK).getTranslation(EYE);
+            DRAW.glow(PEN.to(buffers.getBuffer(SafeAdditive.emissive(AURA)), pose, b.glow, full), CloverMesh.get(), b.front.body(), open, eye.x, eye.y, eye.z, (half == 2 ? 1.6f : 2.2f) + .2f * (float) Math.sin(now * .07f + id) + 1.4f * flare, (.5f + .3f * flare) * alpha);
+        }
         if (b.rank == 5) {
             VertexConsumer dark = buffers.getBuffer(SafeAdditive.emissive(AURA));
             DRAW.smoke(PEN.to(dark, pose, 0x08040C, full), b.body, open, CloverDraw.PUFFS / half, id, now, k, alpha, false);

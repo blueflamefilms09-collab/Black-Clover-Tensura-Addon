@@ -114,7 +114,7 @@ The owner: the new books look choppy and pixelated in the inventory and when hel
 - **NEW:** the metal of a redrawn cover stands up from the leather (chains, vines, frames, bones), and the leaves stand on it. In a slot it lies flat, there it would be thinner than a dot.
 - **NEW:** a soft light round every book, behind it, in the colour of its magic; 32 owners have the light the anime shows (`BookPalette.OWNER_GLOW`).
 - **REPLACED:** the left page of all magics: one engraved drawing with light and shade (`tools/blender/grimoire_plates.py`). New drawings: sword, anti-magic, sand (dunes), time (hourglass), dream (dream catcher), ash, cotton, game. Those eight wear them on the cover too.
-- **NEW:** `grimoire/SymbolMaker.java` + `grimoire_clover/signs.txt`: the sign of a mixed magic, made while the book is painted. The more solid magic leads and is the body, the other joins it (crown, behind, heart, halves, circle, buds) and
+- **NEW:** `grimoire/SymbolMaker.java` + `grimoire_clover/signs.txt`: the sign of a mixed magic, made while the book is painted. The more solid magic leads and is the body, the other joins it (crown, behind, heart, halves, circle, buds; slice 7 reworked them) and
   leaves its surface on the outline (thorns, frost, drips, sparks, ... 17 kinds). The order of the pair does not matter; all 5,460 pairs come out different.
 - **NEW:** `/anime_multiverse grimoire book <player> <magic> [second magic]` and `/anime_multiverse grimoire canon <player> <owner>` (permission 2). Advancement "A Sign of Its Own" (event `grimoire.fused`).
 - **KEPT:** page turning, opening and closing, the text page, smoke and stars, normal book shapes, Julius's spinning book without a cover, Zagred's design (nobody has a picture of his), Time Magic effects. No magic was removed or renamed.
@@ -123,3 +123,15 @@ The owner: the new books look choppy and pixelated in the inventory and when hel
   Jar about + 2 MB. No server work, no packets, no entities.
 - **Not checked:** shader packs, frame rate with many players, a real graphics card.
 - **Not done:** the four sizes as a choice, new pages per spell, holders, page unlocks in dungeons, effects of mixed magics.
+
+## Slice 7: the light follows the book, designed covers for mixed magics (2026-12-25)
+
+- **REPLACED:** the light round a book was a flat rectangle behind it ("a weird box around it"). `CloverDraw.glow` now works out the outline of the covers as the viewer sees them, closed, open and on the way, and the light starts there. Behind the book, never on it.
+  The older round halo cut through the spine of an open book and washed it out: it is only drawn with the old covers now, and its flash on a cast is on the outline.
+- **REPLACED:** the cover of a mixed magic was its parents' two covers cut on the diagonal ("looks so bad"). `grimoire/CoverMaker.java` designs one book per pair: the more solid magic's leather, a border inlaid in the other one's colour with a ribbon of its kind
+  (17 surfaces: lightning, waves, leaves, cut stones, a key pattern, ...) and its small sign in the corners, the pair's own sign in metal and enamel in a medallion (6 shapes, 3 wreaths), the clover in a boss of its own, a matching back and spine.
+  Rules: one deep leather, one inlay clearly lighter or darker, one metal, bright colours only as enamel. All 5,460 pairs are tested for colours that can be told apart. The same pair has the same book whichever magic comes first. Always straight corners.
+- **REPLACED:** four of the six ways two drawings join (`SymbolMaker`): the second one looks for the freest place beside the first instead of a fixed one, circles leave the middle clear, halves are two whole drawings across a curved seam.
+- **KEPT:** everything else; the books of single magics and named owners only get the new light. `visual.greatCovers = false` still brings back the old covers and no light. Admin: `/anime_multiverse grimoire book <player> <magic> <second magic>`.
+- **Cost:** the light is at most 96 quads per book (was 20), 810 quads for an open book at the very most (tested); its outline takes about 20 microseconds per book and frame and allocates nothing. The halo's 20 quads are gone. No new pictures, no server work, no packets; jar unchanged.
+- Client screenshot run: the grimoire scene is taken in full HD now.

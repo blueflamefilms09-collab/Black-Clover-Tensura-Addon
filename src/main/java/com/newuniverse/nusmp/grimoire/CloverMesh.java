@@ -24,9 +24,31 @@ public final class CloverMesh {
 
     private final Map<String, float[]> parts = new HashMap<>();
     private final Map<String, Body> bodies = new HashMap<>();
+    private final Map<String, float[]> rims = new java.util.concurrent.ConcurrentHashMap<>();
     private static volatile CloverMesh cached;
 
     public float[] part(String name) { return parts.getOrDefault(name, NONE); }
+
+    /** The outermost points (x, y, z each) of a part, some dozens: what its outline is made of from any side. */
+    float[] rim(String name) {
+        return rims.computeIfAbsent(name, key -> {
+            float[] q = part(key);
+            var found = new java.util.LinkedHashSet<java.util.List<Float>>();
+            for (int i = 0; i < 24; i++) for (int tilt = -1; tilt <= 1; tilt++) {
+                double a = Math.PI * 2 * i / 24 + .02, c = Math.cos(a), d = Math.sin(a), best = -1e9;
+                int at = 0;
+                for (int p = 0; p + STRIDE <= q.length; p += STRIDE) for (int k = p; k < p + 20; k += 5) {
+                    double far = q[k] * c + q[k + 1] * d + q[k + 2] * tilt * .5;
+                    if (far > best) { best = far; at = k; }
+                }
+                if (q.length > 0) found.add(java.util.List.of(q[at], q[at + 1], q[at + 2]));
+            }
+            float[] out = new float[found.size() * 3];
+            int n = 0;
+            for (var p : found) for (float v : p) out[n++] = v;
+            return out;
+        });
+    }
 
     public Body body(String name) { return bodies.get(name); }
 

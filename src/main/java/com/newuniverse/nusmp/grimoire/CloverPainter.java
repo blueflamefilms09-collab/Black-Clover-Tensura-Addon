@@ -47,14 +47,21 @@ public final class CloverPainter {
         if (b != null && scale(b) != s) b = s == 1 ? half(b) : twice(b);
         int[] out = new int[W * s * TALL * s];
         int seed = design.name().hashCode() + Math.max(0, make.roll()) * 977;
-        String[] parents = b == null ? null : FusionDesign.parents(look.fusion());
+        String[] parents = b == null ? null : FusionDesign.pair(look.fusion());
         int coverA = parents == null ? look.coverColor() : shift(BookPalette.bookCover(parents[0]), look, parents), coverB = parents == null ? coverA : shift(BookPalette.bookCover(parents[1]), look, parents);
-        if (parents != null && BookPalette.fitted) a = SymbolMaker.page(a, b, parents[0], parents[1]);                          // a mixed magic has a sign of its own
+        byte[] covers = a, coversB = b;
+        if (parents != null && BookPalette.fitted) {                                                  // a mixed magic has a cover and a sign of its own
+            if (design.great() && !SymbolMaker.empty(a, s) && !SymbolMaker.empty(b, s)) {
+                covers = CoverMaker.sheet(a, b, parents, lum(look.emblemColor()) < .16f); coversB = null; coverA = coverB = shift(design.cover(), look, parents); second = null;
+                design = design.inlaid(shift(design.second(), look, parents));
+            }
+            a = SymbolMaker.page(a, b, parents[0], parents[1]);
+        }
         boolean ruin = make.leather(design).equals("ruin"), devil = devil(look);
         BookMake.Harm harmA = BookMake.harm(design, devil), harmB = second == null || b == null ? harmA : BookMake.harm(second, devil);
-        cover(out, s, a, b, FRONT, look, design, second, coverA, coverB, seed, make);
-        cover(out, s, a, b, BACK, look, design, second, coverB, coverA, seed + 1, make);
-        cover(out, s, a, null, SPINE, look, design, null, parents == null ? coverA : BookPalette.mix(coverA, coverB, .5f), coverA, seed + 2, make);
+        cover(out, s, covers, coversB, FRONT, look, design, second, coverA, coverB, seed, make);
+        cover(out, s, covers, coversB, BACK, look, design, second, coverB, coverA, seed + 1, make);
+        cover(out, s, covers, null, SPINE, look, design, null, parents == null || coversB == null ? coverA : BookPalette.mix(coverA, coverB, .5f), coverA, seed + 2, make);
         boolean dark = !make.clean() && (ruin || look.emblem().equals("FIVE_LEAF") || look.emblem().equals("BLACK_MAGIC"));
         page(out, s, a, PAGE_L, look, coverA, dark, seed + 3, make, harmA);
         page(out, s, b == null ? a : b, PAGE_R, look, coverB, dark, seed + 4, make, harmB);
@@ -233,7 +240,7 @@ public final class CloverPainter {
         int w = r[2], h = r[3], paper = make.wear() == 0 && !dark ? 0xF7EED6 : make.wear() >= 2 && !dark ? BookPalette.mix(paper(false), 0xC49A5C, .14f * make.wear()) : paper(dark), deep = mul(cover, .55f) & 0xFFFFFF;
         int ink = dark ? 0x1C0A0C : BookPalette.mix(0x2E1D14, deep, .35f), rule = dark ? BookPalette.mix(0x3A2422, look.glowColor(), .30f) : BookPalette.mix(0x8A6238, mul(cover, .8f) & 0xFFFFFF, .55f);
         boolean left = r == PAGE_L;
-        String[] parents = FusionDesign.parents(look.fusion());
+        String[] parents = FusionDesign.pair(look.fusion());
         int washA = parents == null ? look.glowColor() : BookPalette.bookGlow(parents[0]), washB = parents == null ? washA : BookPalette.bookGlow(parents[1]);
         for (int py = 0; py < h * s; py++) for (int px = 0; px < w * s; px++) {
             float x = px / (float) s, y = py / (float) s;
