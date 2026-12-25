@@ -369,9 +369,9 @@ public final class ClientShot {
                 stage = 406;
                 wait = 30;
             }
-            case 406 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage] + "_1"); mc.options.keyUse.setDown(true); if (mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = 30; }
-            case 407 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage] + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 408; wait = 6; }
-            case 408 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage] + "_3"); mc.options.keyUse.setDown(false); relicPage++; stage = 405; wait = 10; }
+            case 406 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage].split("\\[")[0] + "_1"); mc.options.keyUse.setDown(true); if (mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = 30; }
+            case 407 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage].split("\\[")[0] + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 408; wait = 6; }
+            case 408 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage].split("\\[")[0] + "_3"); mc.options.keyUse.setDown(false); relicPage++; stage = 405; wait = 10; }
             case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
@@ -881,7 +881,7 @@ public final class ClientShot {
             "valkyrie_drill_lance", "leviathans_crown_trident", "staff_of_moonlight", "nekrathuls_pact_scythe", "efreetis_kusarigama", "thorn_princess_stiletto", "brooch_pin", "genin_academy_kunai", "ackerman_twin_blades", "requiem_stand_arrow",
             "vassal_whip", "rems_morning_star", "starlight_whip", "vassal_chain", "vassal_carriage", "beast_will_core", "core_ss_beast", "trophy_ban", "devil_contract", "windwheel_staff",
             "legendary_shield", "timekeepers_bulwark", "hylian_hero_shield", "aegis_of_the_abyss", "calamity_wave_aegis"};
-    private static final String[] RELIC_USED = {"silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow", "needler", "timekeepers_bulwark", "ea_sword_of_rupture"};
+    private static final String[] RELIC_USED = {"silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture"};
 
     /** The remade ids that are items (some are only the mesh of a weapon form). */
     private static List<String> remadeItems(Minecraft mc) {
