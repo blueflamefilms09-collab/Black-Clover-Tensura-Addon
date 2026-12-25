@@ -60,7 +60,7 @@ KEPT: every old icon, in `textures/skill/classic/follower/`. Client option `skil
 FILES: list `skill_icons_followers.json`, strips `textures/skill/anim/<id>_anim.png`, put in by `docs/owner/art/follower_rework/icons/_kit/port_icons.py`. Do not run `tools/kit_icons/forge.py` for these ids: it paints the old pictures again.
 WORST CASE COST: client only. 104 map lookups a second; a moving icon that is on the screen uploads 4 KiB every 3 ticks; an icon nobody looks at uploads nothing (this now holds for the older moving icons too). No packets, no server work.
 TEST: `FollowerIconsTest`; the game pictures are the first ones of `[shot-looks]` (icons_new_1, icons_new_2, icons_old, icons_new_again).
-WAITING FOR THE OWNER: 12 icons redrawn to match the finished looks (Stonehide 2, Last Bulwark 4, Veil Empress 4, Moonblade 2) in `docs/owner/art/follower_rework/icons/_redraw/`; until a yes the versions the owner approved are in the mod.
+REDRAWN (owner, 2026-12-25: "Put the redraws in"): 12 icons match the finished looks (Stonehide 2, Last Bulwark 4, Veil Empress 4, Moonblade 2). Source `docs/owner/art/follower_rework/icons/_redraw/`; the first versions stay in each card's folder next to it.
 MADE WITH: script-painted pixel art (Python), no image model.
 MERGE: `SkillIconSwap`, `SkillIconOptions`, `SkillIconIndex`, `AnimatedIconTexture` changed.
 Changelog line: "104 follower skills have new icons; the Unique and Ultimate ones move. `skillIcons.newFollowerIcons` brings the old ones back."

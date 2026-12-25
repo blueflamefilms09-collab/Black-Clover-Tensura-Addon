@@ -11,7 +11,8 @@ styled, animated = [], []
 os.makedirs(os.path.join(TEX, "classic/follower"), exist_ok=True)
 for card, rows in sorted(g.skills().items()):
     for sid, _, kind in rows:
-        src = os.path.join(g.HERE, card, sid + ".png"); live = os.path.join(TEX, sid + ".png"); old = os.path.join(TEX, "classic/follower", sid + ".png")
+        src = os.path.join(g.HERE, "_redraw", card, sid + ".png"); src = src if os.path.exists(src) else os.path.join(g.HERE, card, sid + ".png")      # the approved redraw wins
+        live = os.path.join(TEX, sid + ".png"); old = os.path.join(TEX, "classic/follower", sid + ".png")
         if not os.path.exists(old): shutil.copy(live, old)
         im = Image.open(src); styled.append(sid)
         if kind in g.MOVING:
