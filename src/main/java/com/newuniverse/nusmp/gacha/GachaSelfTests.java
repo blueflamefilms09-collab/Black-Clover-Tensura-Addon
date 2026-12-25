@@ -65,8 +65,14 @@ public final class GachaSelfTests {
         if (f.shouldBeSaved()) return Result.fail("a follower must stay unsaved");
         if (!FollowerFlavour.valid() || GachaCards.index("fenrir") != 16) return Result.fail("lines/perks incomplete or Fenrir moved");
         if (f.getMaxHealth() <= 20.0f) return Result.fail("the follower kept the base health");
+        f.moveTo(owner.position());
+        level.addFreshEntity(f);
+        boolean joined = f.isAddedToLevel();
+        var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(f);
+        double aura = ex.getAura(), maxAura = io.github.manasmods.tensura.util.EnergyHelper.getMaxAura(f), magicule = ex.getMagicule(), maxMagicule = io.github.manasmods.tensura.util.EnergyHelper.getMaxMagicule(f);
         f.discard();
-        return Result.ok("a follower is a tamed Tensura subordinate, its orders drive Tensura's flags, the pair is held and nothing is saved");
+        if (joined && (aura > maxAura || magicule > maxMagicule)) return Result.fail("a called follower has more energy than its maximum (Insanity): aura " + aura + "/" + maxAura + ", magicule " + magicule + "/" + maxMagicule);
+        return Result.ok("a follower is a tamed Tensura subordinate, its orders drive Tensura's flags, the pair is held and nothing is saved; " + (joined ? "called with aura " + aura + "/" + maxAura : "energy after the call not checked (chunk not loaded)"));
     }
 
     /** Trust: every gift names a registered skill, the levels are in order, and the follower stays unsaved while trust is saved in the owner's state. */

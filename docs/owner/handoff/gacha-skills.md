@@ -38,3 +38,14 @@ Changelog line for the release: "Sixteen gacha followers have new looks with mov
   `newEffects` off a player's old effects sit where they did before; a plain sword or bow given to a card with a weapon of its own is shown; `/multiverse gacha card` says so when the player has no Gacha skill.
 - `VfxManager.frame()` counts rendered frames, `AbstractVfxLayer.planCost` is the vertex cost the frame plan uses (same numbers as before for every other layer; `ManaMethodSourceScanTest` follows).
 - `EncSelfTests` is the main line's version (its `enc.roll` budget check failed by chance with squads on).
+
+## The green rings and the red flash after calling a follower
+
+Seen in the real game run and followed up with a log (`LookShot.watch`). Neither comes from the new looks or effects.
+
+- **Red flash = a bug, fixed.** `setup()` fills the aura before the follower joins the world; Tensura resets the maximum when it joins, and the mod repaired that only at tick 5. When Tensura's
+  once-a-second check fell into that gap the aura was above the maximum, and Tensura gave the follower Insanity (four seconds, 32 to 66 spiritual damage per hit, two hits). `GachaFollowerEntity.onAddedToLevel` now syncs at
+  once. Cost: one sync per call, no tick work. Self-test: `gacha.sub`. No numbers are changed.
+- **Green rings = Tensura, left as it is.** Instant Regeneration refills the spiritual health of a high-rank follower and draws the rings.
+- Same pattern, not touched (not this lane): `Summons.java` sets the energy of the Summoner's creatures the same way before they join the world.
+- Changelog line: "Called followers no longer hurt themselves with Insanity right after they appear."

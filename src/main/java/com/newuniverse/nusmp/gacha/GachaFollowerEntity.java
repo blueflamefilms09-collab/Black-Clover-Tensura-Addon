@@ -104,6 +104,13 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
         com.newuniverse.nusmp.avatar.TensuraBridge.setEnergy(this, energyEp, each, each);
     }
 
+    /** Tensura resets the maximum when a creature joins the world: until the next sync the full aura was above it, and Tensura then hurts the creature with Insanity (the red flash after a call). So sync at once. */
+    @Override
+    public void onAddedToLevel() {
+        super.onAddedToLevel();
+        if (!level().isClientSide) syncEnergy();
+    }
+
     /** ART-2 phase 4: the weapon each UR / SUR follower holds (server side, a "fake" item: shown, never takeable). The Winterfang holds its dagger in both hands. */
     private void holdGachaWeapon(String id) {
         net.minecraft.world.item.Item main = gachaWeapon(id);

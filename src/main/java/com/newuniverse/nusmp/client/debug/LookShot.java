@@ -110,7 +110,7 @@ final class LookShot {
             soulOf = f.getId();
             soul = now;
         }
-        if (what != null && ++seen <= 400) com.mojang.logging.LogUtils.getLogger().info("[clientshot] watch {} tick {} {}", f.cardInfo().id(), f.tickCount, what);
+        if (what != null && ++seen <= 400) com.mojang.logging.LogUtils.getLogger().info("[clientshot] watch {} tick {} {}", f.cardInfo().id(), f.tickCount, "max health " + f.getMaxHealth() + ", " + what);
     }
 
     private static int told;
