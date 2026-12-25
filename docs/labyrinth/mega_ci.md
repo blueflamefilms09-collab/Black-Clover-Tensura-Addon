@@ -41,9 +41,11 @@ A check that needs a feature that is not in the build yet is SKIPPED and reporte
 `--cmd "python3 tools/ci/mock_server.py"` runs the same script against a stand-in server that speaks the same protocol, which is how the script itself is
 tested without Minecraft (`python3 tools/ci/server_smoke.py --cmd "python3 tools/ci/mock_server.py" --no-deps`).
 
-**`boot-hang` (skipped, not failed):** about one run in forty stops for good before the game prints its first line, so before any mod is loaded; the cause is not known yet. On CI the script waits
-12 minutes for that first line (`--first-line`), writes what every Java process was doing to `run/smoke/hang_threads.txt` (in the `server-smoke` artifact), ends them and starts once more. When
-`boot-hang` shows up, read that file: it is the evidence that was missing. A server that stops after its first line still fails: that could be the mod.
+**`boot-hang` (skipped, not failed):** some runs got stuck before the game was launched. Cause (runs 51763401378 and 51766951926, 2026-12-25): Gradle was still downloading libraries, and Maven Central
+answered "429 Too Many Requests" (980 times for 164 files in the second run), so it retried each one. `smoke.yml` now takes those libraries from Google's public copy of Maven Central
+(`tools/ci/central_mirror.gradle`) and saves its downloads per branch (`cache-read-only: false`). The script still waits 12 minutes for the game's first line on CI (`--first-line`), writes what every Java
+process was doing to `run/smoke/hang_threads.txt` (in the `server-smoke` artifact), and starts once more, with `--info`: `server_first.log` then names the addresses that were refused.
+A server that stops after its first line still fails: that could be the mod.
 
 ## The self-tests (`labyrinth/mega/SelfTests.java`, `SelfTestCommand.java`)
 
