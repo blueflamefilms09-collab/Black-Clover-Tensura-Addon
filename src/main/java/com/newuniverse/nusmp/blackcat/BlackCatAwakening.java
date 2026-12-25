@@ -73,19 +73,28 @@ public final class BlackCatAwakening {
         return skills == null ? null : skills.getSkill(BlackCatSkills.BLACK_THUNDER.getId()).orElse(null);
     }
 
-    /** The skill follows the race: step 3 has it, everyone else does not. */
+    /** The skills follow the race: each rank has its own and those before it, everyone else none. */
     static void reconcile(ServerPlayer p) {
         try {
             Skills skills = SkillAPI.getSkillsFrom(p);
             if (skills == null) return;
             BlackCatConfig c = BlackCatConfig.get();
-            boolean want = c.enabled && c.awakening && BlackCat.stepOf(p) == 3;
+            int rank = BlackCat.rankOf(p);
+            List<io.github.manasmods.manascore.skill.api.ManasSkill> arts = BlackCatArts.skills(rank);
+            for (BlackCatSkills.Art a : BlackCatSkills.ARTS) {
+                var art = a.skill();
+                boolean wanted = arts.contains(art.get());
+                if (wanted == skills.getSkill(art.getId()).isPresent()) continue;
+                if (wanted) skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(art.get()), Component.translatableWithFallback("anime_multiverse.black_cat.skill.learned", "New race skill: %s. Read about it in the skill menu.", art.get().getName()));
+                else skills.forgetSkill(art.getId());
+            }
+            boolean want = c.enabled && c.awakening && BlackCatRules.step(rank) == 3;
             boolean has = skills.getSkill(BlackCatSkills.BLACK_THUNDER.getId()).isPresent();
             if (want == has) return;
             if (want) skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(BlackCatSkills.BLACK_THUNDER.get()), Component.translatableWithFallback("anime_multiverse.black_cat.awakening.learned", "The black thunder answers you."));
             else { end(p, false); skills.forgetSkill(BlackCatSkills.BLACK_THUNDER.getId()); }
         } catch (RuntimeException | LinkageError e) {
-            com.mojang.logging.LogUtils.getLogger().warn("Black Thunder: skill not updated ({})", e.toString());
+            com.mojang.logging.LogUtils.getLogger().warn("Black Cat: skills not updated ({})", e.toString());
         }
     }
 
@@ -108,20 +117,22 @@ public final class BlackCatAwakening {
         else fang(p, instance, c);
     }
 
-    private static void fail(ServerPlayer p, String key, String text) {
+    static void fail(ServerPlayer p, String key, String text) {
         p.displayClientMessage(Component.translatableWithFallback("anime_multiverse.black_cat.awakening." + key, text), true);
     }
 
     private static void start(ServerPlayer p) {
         com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "blackcat.awaken");
         BlackCatConfig c = BlackCatConfig.get();
-        UNTIL.put(p.getUUID(), p.level().getGameTime() + c.awakeningSeconds * 20L);
+        UNTIL.put(p.getUUID(), p.level().getGameTime() + seconds(p, c) * 20L);
         AttributeInstance speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.addOrUpdateTransientModifier(new AttributeModifier(SPEED, c.awakeningSpeed, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         arcs(p);
-        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), VfxShape.BLACK_THUNDER_BURST, p.position(), p.position(), VIOLET, 14, 1.0F);
+        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), VfxShape.BLACK_THUNDER_BURST, p.position(), p.position().add(Vec3.directionFromRotation(0, p.getYRot())), VIOLET, 36, 1.0F);
         sound(p, 1.4F);
     }
+
+    private static int seconds(ServerPlayer p, BlackCatConfig c) { return BlackCat.rankOf(p) == BlackCatRules.RANKS ? c.sovereignAwakeningSeconds : c.awakeningSeconds; }
 
     /** Ends it (if on), starts the wait, and heals when it ran its course. */
     static void end(ServerPlayer p, boolean heal) {
@@ -149,13 +160,15 @@ public final class BlackCatAwakening {
             ex.setAura(ex.getAura() - cost);
             ex.markDirty();
         }
-        long ran = c.awakeningSeconds * 20L - left;
+        long ran = seconds(p, c) * 20L - left;
         if (c.awakeningHpEverySeconds > 0 && !p.isCreative() && ran > 0 && ran % (c.awakeningHpEverySeconds * 20L) == 0)
             p.setHealth((float) Math.max(Math.min(2, p.getHealth()), p.getHealth() - c.awakeningHpCost));
+        if (BlackCatArts.prowling(p)) return;
         arcs(p);
+        BlackCatArts.domain(p);
     }
 
-    private static boolean foe(ServerPlayer p, LivingEntity t) {
+    static boolean foe(ServerPlayer p, LivingEntity t) {
         if (t == p || !t.isAlive() || t.isAlliedTo(p)) return false;
         return t instanceof Player other ? p.canHarmPlayer(other) : t instanceof Enemy;
     }
@@ -184,7 +197,7 @@ public final class BlackCatAwakening {
         for (LivingEntity t : hit.subList(0, Math.min(c.stepTargets, hit.size()))) t.hurt(p.damageSources().indirectMagic(p, p), (float) c.stepDamage);
         p.teleportTo(to.x, to.y, to.z);
         p.fallDistance = 0;
-        VfxSpawn.send(p.serverLevel(), look(VfxShape.BLACK_THUNDER_STEP, VfxShape.LIGHTNING_SPEAR), from.add(0, 0.9, 0), to.add(0, 0.9, 0), VIOLET, 10, 1.2F);
+        VfxSpawn.send(p.serverLevel(), look(VfxShape.BLACK_THUNDER_STEP, VfxShape.LIGHTNING_SPEAR), from.add(0, 0.9, 0), to.add(0, 0.9, 0), VIOLET, 12, 1.2F);
         sound(p, 1.8F);
         BlackThunderSkill.rest(instance, 1, c.stepWaitSeconds * 20);
     }
@@ -198,7 +211,7 @@ public final class BlackCatAwakening {
         t.hurt(p.damageSources().indirectMagic(p, p), (float) c.fangDamage);
         NO_HEAL.put(t.getUUID(), p.level().getGameTime() + c.fangHealStopSeconds * 20L);
         Vec3 mid = t.getBoundingBox().getCenter(), side = p.getViewVector(1.0F).cross(new Vec3(0, 1, 0)).normalize().scale(0.6);
-        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), VfxShape.BLACK_THUNDER_FANG, p.getEyePosition(), mid, VIOLET, 14, (float) Math.max(0.8, Math.min(2, t.getBbHeight() / 1.8)));
+        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), VfxShape.BLACK_THUNDER_FANG, p.getEyePosition(), mid, VIOLET, 18, (float) Math.max(0.8, Math.min(2, t.getBbHeight() / 1.8)));
         else VfxSpawn.send(p.serverLevel(), VfxShape.DARK_SLASH_DIMENSION, mid.add(side).add(0, 0.9, 0), mid.subtract(side).add(0, -0.9, 0), VIOLET, 10, 0.8F);
         sound(p, 0.8F);
         BlackThunderSkill.rest(instance, 2, c.fangWaitSeconds * 20);
@@ -208,7 +221,7 @@ public final class BlackCatAwakening {
 
     /** Black arcs that follow the player (a power above 1.5 draws this shape black). */
     private static void arcs(ServerPlayer p) {
-        if (BlackCatConfig.get().awakeningCustomLook) VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.BLACK_THUNDER_AURA, p, p.position(), VIOLET, 22, 1.0F);
+        if (BlackCatConfig.get().awakeningCustomLook) VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.BLACK_THUNDER_AURA, p, p.position(), VIOLET, 24, 1.0F);
         else VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.LIGHTNING_FIEND, p, p.position().add(0, 1, 0), VIOLET, 22, 1.6F);
     }
 

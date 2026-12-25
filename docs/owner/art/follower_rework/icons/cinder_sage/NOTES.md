@@ -1,0 +1,3 @@
+- The art is scripted pixel art: `python3 make_icons.py` paints it with the shared `../_kit/icon_kit.py`. No image model and no paint program was used, and no My Hero Academia drawing was copied.
+- Checked only as enlarged sheets and at 32 and 16 pixels, not in the game and not under the cooldown shade.
+- The staff and the half-cloak belong to the proposed look. If the owner turns that look down, these icons need the old clothes.

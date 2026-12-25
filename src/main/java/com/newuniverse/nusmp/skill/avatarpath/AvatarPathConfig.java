@@ -10,7 +10,7 @@ public final class AvatarPathConfig {
     private static final ModConfigSpec.BooleanValue PATH, FAST_TEST;
     private static final ModConfigSpec.IntValue MAX_SLOTS, AWAKE, FOCUS_RANGE, LOSS_DAYS, PROJECT_SECONDS, CLOUD_SLOTS;
     private static final ModConfigSpec.DoubleValue POWER;
-    private static final ModConfigSpec.BooleanValue PERSONA_CHAT, PICK_ANY, NOVEL, PAINTED, FREE, KIT, SKILLS, UNIQUES, BIRTH_TRAIT, QUESTS, PORTAL;
+    private static final ModConfigSpec.BooleanValue PERSONA_CHAT, PICK_ANY, NOVEL, LEND_ALL, JOBS, PAINTED, FREE, KIT, SKILLS, UNIQUES, BIRTH_TRAIT, QUESTS, PORTAL;
     private static final ModConfigSpec.IntValue DISTANCE, FAR_AWAKE, UNIQUE_LIMIT;
     private static final ModConfigSpec.DoubleValue BIRTH_UNIQUE, EVOLVE_UNIQUE;
     private static final ModConfigSpec.ConfigValue<java.util.List<? extends Long>> LADDER;
@@ -34,7 +34,9 @@ public final class AvatarPathConfig {
         POWER = b.comment("Multiplies all damage dealt by avatars.").defineInRange("avatarPower", 1.0, 0.0, 5.0);
         PERSONA_CHAT = b.comment("Avatars with a persona say short lines to their maker.").define("avatarPersonaChat", true);
         PICK_ANY = b.comment("You may also pick any Common, Extra or Resistance skill you have for an avatar. false = only the list below.").define("avatarPickCommonExtra", true);
-        NOVEL = b.comment("Powers from the later novel: Convergence (God of Avatars).").define("avatarNovel", false);
+        NOVEL = b.comment("Powers from the later novel: Convergence (God of Avatars).").define("avatarConvergence", true);
+        LEND_ALL = b.comment("Possession and Projection lend you every skill of the avatar you do not have (race, essence, traits, lent). false = its traits only, as before.").define("avatarLendAll", true);
+        JOBS = b.comment("Avatars may be ordered to train and to work the fields. false = those two orders only guard.").define("avatarJobs", true);
         PAINTED = b.comment("Avatars of painted races wear that race's body; false = every avatar wears your own skin, as before.").define("avatarPaintedBodies", true);
         SHARED = b.comment("Skills of yours that your avatars also get.").defineListAllowEmpty("avatarSharedSkills", tensura(
                 "physical_attack_resistance", "pain_resistance", "poison_resistance", "paralysis_resistance", "cold_resistance", "heat_resistance",
@@ -71,6 +73,8 @@ public final class AvatarPathConfig {
     public static double power() { return get(POWER); }
     public static boolean painted() { return get(PAINTED); }
     public static boolean novel() { return get(NOVEL); }
+    public static boolean lendAll() { return get(LEND_ALL); }
+    public static boolean jobs() { return get(JOBS); }
     public static int awake(boolean god) { return god ? awake() * 2 : awake(); }
     public static int cloudSlots(boolean god) { return god ? AvatarRules.cloudSlots(true, true) : cloudSlots(); }
     public static boolean free() { return get(FREE); }

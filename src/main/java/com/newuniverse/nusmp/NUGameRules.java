@@ -77,7 +77,7 @@ public final class NUGameRules {
         OWN_RINGS = GameRules.register("nusmpOwnRingsFirstPerson", c, GameRules.BooleanValue.create(false));   // true = you see the rings of your own orders round you in first person
         for (var skill : com.newuniverse.nusmp.skill.NUSkills.SKILLS.getEntries()) {                            // one switch a skill; grimoires get theme rules later
             String id = skill.getId().getPath();
-            if (id.startsWith("book_") || id.startsWith("grimoire") || id.startsWith("page_") || id.startsWith("merged_") || id.equals("new_order")) continue;   // merged_* = retired grimoires; New Order has nusmpNewOrder
+            if (id.startsWith("book_") || id.startsWith("grimoire") || id.startsWith("page_") || id.startsWith("merged_") || id.equals("new_order") || com.newuniverse.nusmp.skill.BlackCatSkills.namesTrait(id)) continue;   // merged_* = retired grimoires; New Order has nusmpNewOrder; the Black Cat instincts only name traits (server setting traits)
             SKILL_SWITCHES.put(skill.getId(), GameRules.register(skillRule(id), c, GameRules.BooleanValue.create(true)));
         }
         DUNGEON_NO_FLIGHT = GameRules.register("nusmpDungeonNoFlight", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = players may fly in the Mega-Dungeon (the server setting noSkipping.noFlight must be on too)

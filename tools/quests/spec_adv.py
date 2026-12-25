@@ -63,6 +63,21 @@ add(st + "questionnaire", st + "first_grimoire", "The Wizard's Questions",
     "minecraft:enchanted_book", ev("wizard.questionnaire"), xp=15)
 add(st + "meet_wizard", st + "first_grimoire", "A Word with the Wizard", "\"Ah, a new face. Sit down, sit down, I have questions for you.\" - the Tower Wizard. Speak with the wizard of a Grimoire Tower.",
     "minecraft:book", talk("anime_multiverse:tower_wizard"), xp=5)
+add(st + "tower_letter", "root", "A Letter with a Clover Seal", "\"A tower knows your name. Do not keep it waiting.\" - the letter. Read your Grimoire Summons: it tells you the way to the great Grimoire Tower.",
+    "anime_multiverse:grimoire_summons", ev("tower.letter"), xp=5)
+add(st + "tower_found", st + "tower_letter", "Wipe Your Boots", "\"OH! You are here for your grimoire ceremony! Come, come!\" - the Tower Wizard. Walk into the great Grimoire Tower.",
+    "minecraft:bookshelf", ev("tower.found"), frame="goal", xp=15)
+add(st + "tower_secret", st + "tower_found", "The Ninth Pillar", "\"Eight pillars hold the stars. Whoever counts nine should look behind it.\" - a note in the margin. Find what is hidden at the very top of the great Grimoire Tower.",
+    "minecraft:chest", ev("tower.secret"), frame="challenge", hidden=True, xp=50)
+add(st + "tower_choice", st + "first_grimoire", "It Has Found You",
+    "\"The shelf answers. It always answers somebody.\" - the Tower Wizard. Take one of the three roads of the Grimoire Tower and let a grimoire find you.",
+    "anime_multiverse:grimoire", ev("tower.choice"), frame="goal", xp=20)
+add(st + "path_chosen", st + "tower_choice", "I Know What I Want", "\"Then say its name out loud.\" - the Tower Wizard. Take the Chosen Path and pick your own magic.",
+    "minecraft:writable_book", ev("tower.choice", arg="chosen"), xp=5)
+add(st + "path_fate", st + "tower_choice", "Close Your Eyes", "\"Brave. Or lazy. Both have worked.\" - the Tower Wizard. Take the road of Fate and leave everything to luck.",
+    "minecraft:rabbit_foot", ev("tower.choice", arg="fate"), xp=5)
+add(st + "fate_big", st + "path_fate", "Luck Has a Favourite", "\"Do not look so surprised. Well. Look a little surprised.\" - the Tower Wizard. Draw the rarest gift of Fate: more EP, for good.",
+    "minecraft:nether_star", ev("tower.fate", arg="big"), frame="challenge", hidden=True, xp=50)
 add(st + "first_spell", st + "open_book", "First Spell", "\"Magic is not in the book. It is in your will.\" - Yuno. Cast a spell from your grimoire.",
     "minecraft:blaze_powder", ev("spell.cast"), xp=10)
 add(st + "mana_use", st + "first_spell", "Spending Mana", "\"Mana is a river. Spend it wisely, and it will rise again.\" - Mereoleona. Cast twenty-five spells. Every spell costs mana, and mana refills slowly.",

@@ -1,6 +1,10 @@
 package com.newuniverse.nusmp.wizard;
 
+import com.newuniverse.nusmp.guide.PathGuide;
+import com.newuniverse.nusmp.multiverse.MultiverseConfig;
 import com.newuniverse.nusmp.multiverse.WorldSites;
+import com.newuniverse.nusmp.quests.NusmpEvents;
+import com.newuniverse.nusmp.wizard.tower.TowerSite;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -24,14 +28,18 @@ public class GrimoireSummonsItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide || !(player instanceof ServerPlayer p)) return InteractionResultHolder.pass(stack);
-        if (com.newuniverse.nusmp.multiverse.MultiverseConfig.get(com.newuniverse.nusmp.multiverse.MultiverseConfig.WIZARD_MODE)) {
+        if (MultiverseConfig.get(MultiverseConfig.WIZARD_MODE)) {
             if (WizardLibrary.inLibrary(p)) {
                 p.displayClientMessage(Component.literal("Speak to the Tower Wizard in the middle of the room (right-click him).").withStyle(ChatFormatting.GOLD), true);
                 return InteractionResultHolder.success(stack);
             }
-            if (WizardLibrary.enter(p)) return InteractionResultHolder.success(stack);       // 1.11.0: the letter carries you to his library
+            var mode = MultiverseConfig.get(MultiverseConfig.TOWER_MODE);                    // 7.26.0: the great tower first
+            if (mode == MultiverseConfig.TowerMode.LIBRARY || mode == MultiverseConfig.TowerMode.BOTH && p.isShiftKeyDown()) {
+                if (WizardLibrary.enter(p)) return InteractionResultHolder.success(stack);       // 1.11.0: the letter carries you to his library
+            } else if (readTheWay(p)) return InteractionResultHolder.success(stack);
         }
         Optional<WorldSites.Site> site = WorldSites.get(p.getServer()).nearest(WorldSites.Kind.TOWER, level.dimension(), p.blockPosition());
+        if (site.isEmpty() && MultiverseConfig.get(MultiverseConfig.WIZARD_MODE) && WizardLibrary.enter(p)) return InteractionResultHolder.success(stack);       // an old world without any tower: nobody is stuck
         if (site.isEmpty()) {
             p.displayClientMessage(Component.literal("The summons names a Grimoire Tower, but you do not know where it stands yet. Ask around, or find one.").withStyle(ChatFormatting.GRAY), true);
         } else {
@@ -44,9 +52,19 @@ public class GrimoireSummonsItem extends Item {
         return InteractionResultHolder.success(stack);
     }
 
+    /** The great tower's direction, never its exact place. False when this world has none. */
+    private static boolean readTheWay(ServerPlayer p) {
+        BlockPos t = TowerSite.find(p.getServer(), p.blockPosition());
+        if (t == null) return false;
+        NusmpEvents.fireOnce(p, "tower.letter");
+        p.displayClientMessage(Component.literal(p.level() != p.getServer().overworld() ? "The Grimoire Tower stands in the Overworld. Read the letter again there."
+                : PathGuide.towerHint(t.getX() - p.getBlockX(), t.getZ() - p.getBlockZ())).withStyle(ChatFormatting.GOLD), true);
+        return true;
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.literal("You are summoned to the Grimoire Tower to claim your grimoire.").withStyle(ChatFormatting.GOLD));
-        tip.add(Component.literal("  Right-click: the letter carries you to the Tower Wizard's library. Speak to him there.").withStyle(ChatFormatting.GRAY));
+        tip.add(Component.literal("  Right-click: it leads you to the Tower Wizard.").withStyle(ChatFormatting.GRAY));
     }
 }

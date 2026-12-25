@@ -1,6 +1,6 @@
 package com.newuniverse.nusmp.multiverse;
 
-/** Flavour only: never blocks the ceremony or joining the Magic Knights. */
+/** What each class gives and costs is in {@link ClassRules}. It never blocks the ceremony or joining the Magic Knights. */
 public enum SocialClass {
     ROYALTY("Royalty"), NOBLE("Noble"), COMMONER("Commoner"), PEASANT("Peasant");
 

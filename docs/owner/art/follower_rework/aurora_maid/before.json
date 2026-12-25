@@ -1,0 +1,3 @@
+{"name": "BEFORE: Aurora Maid as she is in the mod today",
+ "skin": "assets:textures/entity/gacha/aurora_maid.png", "slim": true, "pose": {"arm_r": [20, 8, 0], "arm_l": [70, 12, 0]},
+ "pieces": [{"geo": "assets:gacha_armour/aurora_maid.geo.json", "tex": "assets:textures/entity/gacha/aurora_maid_armour.png"}]}

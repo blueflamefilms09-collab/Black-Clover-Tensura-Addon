@@ -44,6 +44,16 @@ public final class MultiverseConfig {
     public static final ModConfigSpec.BooleanValue LETHAL_EXHAUSTION, CHOOSE_MAGIC, WIZARD_MODE, SUMMONS_NEED_BOTH, ALL_MAGICS, LONG_QUESTIONNAIRE;
     /** 5.41.0: the Wizard King rework (a tamed EP boost and a small buff). */
     public static final ModConfigSpec.BooleanValue WK_REWORK;
+    /** 7.24.0: the social class numbers (see {@link ClassRules}). */
+    public static final ModConfigSpec.BooleanValue CLASS_REWORK;
+    public static final ModConfigSpec.IntValue CLASS_STRENGTH;
+    /** 7.26.0: where a Grimoire Summons leads: to the great tower, to the library (as before), or to both. */
+    public enum TowerMode { TOWER, LIBRARY, BOTH }
+    public static final ModConfigSpec.EnumValue<TowerMode> TOWER_MODE;
+    public static final ModConfigSpec.BooleanValue TOWER_UNBREAKABLE;
+    public static final ModConfigSpec.IntValue TOWER_MAGES;
+    public static final ModConfigSpec.ConfigValue<String> TOWER_SECRET_ITEM;
+    public static final ModConfigSpec.BooleanValue TOWER_CHOICE, TOWER_FATE_GIFT;
     public static final ModConfigSpec.DoubleValue WK_EP_MULT;
     public static final ModConfigSpec.IntValue SUMMONS_MIN_LEVEL, SUMMONS_MIN_MINUTES, WK_MIN_STARS, GRIMOIRE_MIN_EP, ANSWER_LIMIT_MINUTES;
     public static final ModConfigSpec.DoubleValue DUAL_ATTRIBUTE_CHANCE;
@@ -162,6 +172,24 @@ public final class MultiverseConfig {
                 .defineInRange("wizardKingEpMultiplier", 1.5, 1.0, 1000.0);
         DUAL_ATTRIBUTE_CHANCE = b.comment("When two magic attributes are nearly tied in the questionnaire, the chance the mage gets both (a second grimoire).").defineInRange("dualAttributeChance", 0.5, 0.0, 1.0);
         b.pop();
+        b.push("class");
+        CLASS_REWORK = b.comment("7.24.0: the reworked social classes: Commoner, Peasant, Noble and Royalty each give and cost something (EP, mastery, health, spells, regeneration, hunger, Hub prices), from the day a grimoire accepts the player. The numbers are in data/anime_multiverse/tower/class_rules.json. false = the old numbers exactly.")
+                .define("rework", true);
+        CLASS_STRENGTH = b.comment("With rework: how strong the class effects are, good and bad alike, in percent. 0 = no effect, 100 = the normal numbers, 200 = double.").defineInRange("strengthPercent", 100, 0, 200);
+        b.pop();
+        b.push("tower");
+        TOWER_CHOICE = b.comment("7.25.0: the Tower Wizard first shows three roads to a grimoire: the Full Trial (his questions, as before), the Chosen Path (you pick the magic, the rest is rolled) and Fate (everything is rolled, with a gift). false = only the questions, exactly as before.")
+                .define("choice.enabled", true);
+        TOWER_FATE_GIFT = b.comment("Fate pays a gift with the grimoire: 70 in 100 +10 % mastery for 1 hour of play, 25 in 100 +25 % for 3 hours and one more open page, 5 in 100 +5 % EP for good (once per player). false = no gift, and gifts already given stop working while it is off.")
+                .define("fate.gift", true);
+        TOWER_MODE = b.comment("7.26.0: where a Grimoire Summons leads. TOWER = to the one great Grimoire Tower of the Overworld (the letter tells the way; where there is none, to a small tower or the library). LIBRARY = exactly as before: the letter carries you to the library and new worlds get no great tower. BOTH = right-click tells the way, sneak and right-click carries you to the library.")
+                .defineEnum("mode", TowerMode.TOWER);
+        TOWER_UNBREAKABLE = b.comment("Nobody can break the great tower, build in it or burn it. false = it is an ordinary building. (/multiverse tower edit on lets everyone change it until the server restarts.)")
+                .define("unbreakable", true);
+        TOWER_MAGES = b.comment("How many mages walk in and out of the great tower while a player is near. 0 = none.").defineInRange("mages", 5, 0, 8);
+        TOWER_SECRET_ITEM = b.comment("The one item in the hidden chest at the very top. One per world: whoever finds it first has it. Read when the tower is made (/multiverse tower secret fills the chest again).")
+                .define("secretItem", "anime_multiverse:forbidden_library_key");
+        b.pop();
         SPEC = b.build();
     }
 
@@ -170,6 +198,10 @@ public final class MultiverseConfig {
     /** Config values can be read before the server config loads (e.g. on a client); fall back to the default then. */
     /** 5.41.0: the Wizard King rework switch and EP cap (defaults while the spec is not loaded). */
     public static boolean wkRework() { return get(WK_REWORK); }
+
+    public static boolean classRework() { return get(CLASS_REWORK); }
+
+    public static int classStrength() { return get(CLASS_STRENGTH); }
 
     public static double wkEpMult() { return get(WK_EP_MULT); }
 

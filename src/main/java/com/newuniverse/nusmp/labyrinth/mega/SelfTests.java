@@ -103,6 +103,8 @@ public final class SelfTests {
         ready(level, x, z);
         FakePlayer p = FakePlayerFactory.get(level, new GameProfile(id, name));
         p.setPos(x, y, z);
+        p.setYRot(0);
+        p.setYHeadRot(0);                                              // the game turns a new body and its head 0 to 6 degrees at random, and the aim follows the head
         p.setHealth(p.getMaxHealth());
         return p;
     }
@@ -116,6 +118,8 @@ public final class SelfTests {
         ready(level, x, z);
         StandIn p = StandIn.get(level, new GameProfile(id, name));
         p.setPos(x, y, z);
+        p.setYRot(0);
+        p.setYHeadRot(0);                                              // the game turns a new body and its head 0 to 6 degrees at random, and the aim follows the head
         p.setHealth(p.getMaxHealth());
         return p;
     }

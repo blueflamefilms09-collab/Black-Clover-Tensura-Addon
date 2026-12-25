@@ -129,6 +129,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
     @Override protected void registerGoals() { goalSelector.addGoal(1, new Brain()); }
     @Override public boolean shouldBeSaved() { return false; }
     @Override public boolean removeWhenFarAway(double d) { return false; }
+    @Override protected boolean shouldDespawnInPeaceful() { return false; }                     // a summoned follower stays on Peaceful too
     @Override public boolean canBeLeashed() { return false; }
     @Override public void addAdditionalSaveData(CompoundTag t) { }
     @Override public void readAdditionalSaveData(CompoundTag t) { }

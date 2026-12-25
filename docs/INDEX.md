@@ -302,6 +302,7 @@ Generated map of `docs/`. Start with the front page [README](../README.md) or th
 - [summoner_rework.md](summoner_rework.md): Summoner rework (owner request: "Any skills based off of the Summoner from Allen from the Hell Mode anime ... should all just be into that one skill as passives, actives, or mastery based ... change Summoner Lord of Summons to Summoner of Beginnings.")
 - [susanoo.md](susanoo.md): Susano'o (5.80.0)
 - [tiny_djinn.md](tiny_djinn.md): The Tiny Djinn: the Lesser Summon as a real little Djinn (1.105.0)
+- [tower_choice.md](tower_choice.md): The three roads to a grimoire (7.25.0)
 - [transformation_fixes.md](transformation_fixes.md): Transformation fixes: forms and death, respawn, relog
 - [ui_hub.md](ui_hub.md): Multiverse Hub
 - [ui_scaling_study.md](ui_scaling_study.md): UI hub and early / mid / late scaling: study
@@ -326,6 +327,7 @@ Generated map of `docs/`. Start with the front page [README](../README.md) or th
 - [weapons_utility_items.md](weapons_utility_items.md): Weapons no longer fight the hold-and-right-click items (4.89.4)
 - [wiki_magic_vfx.md](wiki_magic_vfx.md): The 30 wiki magics: effects, textures, armour, and the held-cast fix
 - [wings_on_back.md](wings_on_back.md): Wings on the back (visual.wingsOnBack)
+- [wizard_tower.md](wizard_tower.md): The great Grimoire Tower (7.26.0)
 - [wizard_long_questionnaire.md](wizard_long_questionnaire.md): The long Tower Wizard questionnaire
 - [zagred_boss_gdd.md](zagred_boss_gdd.md): Zagred, the Devil of Kotodama: boss design document (0.51)
 - [zogratis_bosses.md](zogratis_bosses.md): The Zogratis bosses: design document and file map (1.20.0)

@@ -167,8 +167,17 @@ public final class AvatarGod {
             AvatarPathService.deploy(p, instance, i, own == null ? at : own);
         }
         LEGIONS.put(p.getUUID(), new Legion(System.currentTimeMillis() + LEGION_SECONDS * 1000L, backs));
+        homes(p.server, backs);
         AvatarPathService.say(p, "legion", "Your legion stands with you for %s seconds.", LEGION_SECONDS);
         return true;
+    }
+
+    /** The places they came from stay loaded while the legion stands, so they can go back: at most 12 small areas for 20 s. */
+    private static void homes(MinecraftServer server, List<Back> backs) {
+        for (Back back : backs) {
+            ServerLevel home = back.wasOut ? level(server, back.dimension) : null;
+            if (home != null) AvatarLanding.hold(home, BlockPos.of(back.pos), back.id);
+        }
     }
 
     /** Everyone goes back where it was; where that place is not loaded any more, it stays stored. */
@@ -216,7 +225,8 @@ public final class AvatarGod {
         AvatarPathService.dismiss(p.server, p.getUUID(), i);
         if (!AvatarPathService.deploy(p, instance, i, here, mine)) return false;
         p.stopRiding();
-        p.teleportTo(there, spot.x, spot.y, spot.z, p.getYRot(), p.getXRot());
+        AvatarPossession.moving = true;                                 // nobody follows through this door: they would undo the trade
+        try { p.teleportTo(there, spot.x, spot.y, spot.z, p.getYRot(), p.getXRot()); } finally { AvatarPossession.moving = false; }
         AvatarPathService.say(p, "swapped", "You and %s have traded places.", i.name);
         return true;
     }
@@ -312,7 +322,9 @@ public final class AvatarGod {
         long now = System.currentTimeMillis();
         for (var e : new ArrayList<>(LEGIONS.entrySet())) {
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-            if (p != null && now >= e.getValue().until) endLegion(p);
+            if (p == null) continue;
+            if (now >= e.getValue().until) endLegion(p);
+            else if (server.getTickCount() % 100 == 0) homes(server, e.getValue().backs);
         }
         for (var e : new ArrayList<>(FACES.entrySet())) {
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());

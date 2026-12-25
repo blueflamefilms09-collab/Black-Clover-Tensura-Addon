@@ -1,0 +1,277 @@
+{
+  "note": "DRAFT. The owner said yes to these numbers as a start on 2026-12-23. Not played.",
+  "requires": {
+    "has_grimoire": true,
+    "min_ep": 25000,
+    "min_ep_setting": "exam.minEp",
+    "spell_casts": 25,
+    "message": "The exam opens at 25,000 EP. You have {ep}. Learn your book first."
+  },
+  "tests": [
+    {
+      "id": "flight",
+      "name": "Broom flight",
+      "max": 15,
+      "seconds": 90,
+      "task": "Fly through 8 rings",
+      "score": "rings passed / 8",
+      "mover": "own flight if the player can fly, else (or if they prefer) the exam broom",
+      "course": {
+        "radius": 38,
+        "min_height": 4,
+        "max_height": 26,
+        "ring_inner_radius": 2.5,
+        "outside_seconds": 5,
+        "outside": "back to the last ring"
+      }
+    },
+    {
+      "id": "power",
+      "name": "Strength of magic",
+      "max": 15,
+      "seconds": 60,
+      "task": "Break the rings of the wall with your strongest spell. 3 tries, 1 practice hit first",
+      "score": "wall rings broken / 5",
+      "ring_breaks_at_percent_of_par": [
+        40,
+        60,
+        80,
+        100,
+        125
+      ],
+      "par": "usual hard hit for the player's own EP, table to be measured with /multiverse exam par"
+    },
+    {
+      "id": "aim",
+      "name": "Aim",
+      "max": 15,
+      "seconds": 45,
+      "task": "Hit 10 moving marks with the training bolt everybody gets",
+      "score": "marks hit / 10"
+    },
+    {
+      "id": "seed",
+      "name": "Growing the seed",
+      "max": 15,
+      "seconds": 60,
+      "task": "Plant the mana seed, then grow it with your mana or any spell",
+      "score": "growth stages / 5",
+      "drink_seconds": [
+        2,
+        4
+      ],
+      "rest_seconds": [
+        1,
+        3
+      ],
+      "magicule_percent_per_second": 2,
+      "pour_while_resting": "loses 1 stage"
+    },
+    {
+      "id": "duel",
+      "name": "The duel",
+      "max": 40,
+      "seconds": 360,
+      "task": "Fight a random rival until one of you is at 1 health",
+      "score": "win = 100 %, loss = 70 % x share of the rival's health taken",
+      "time_up": "higher share of health left wins"
+    }
+  ],
+  "captains": [
+    {
+      "squad": "golden_dawn",
+      "captain": "William Vangeance",
+      "taste_percent": {
+        "flight": 20,
+        "power": 20,
+        "aim": 20,
+        "seed": 20,
+        "duel": 20
+      },
+      "raises_hand_at": 80
+    },
+    {
+      "squad": "silver_eagle",
+      "captain": "Nozel Silva",
+      "taste_percent": {
+        "flight": 15,
+        "power": 30,
+        "aim": 30,
+        "seed": 10,
+        "duel": 15
+      },
+      "raises_hand_at": 78
+    },
+    {
+      "squad": "crimson_lion_kings",
+      "captain": "Fuegoleon Vermillion",
+      "taste_percent": {
+        "flight": 10,
+        "power": 20,
+        "aim": 15,
+        "seed": 15,
+        "duel": 40
+      },
+      "raises_hand_at": 70
+    },
+    {
+      "squad": "blue_rose_maidens",
+      "captain": "Charlotte Roselei",
+      "taste_percent": {
+        "flight": 10,
+        "power": 10,
+        "aim": 25,
+        "seed": 35,
+        "duel": 20
+      },
+      "raises_hand_at": 70
+    },
+    {
+      "squad": "black_bull",
+      "captain": "Yami Sukehiro",
+      "taste_percent": {
+        "flight": 5,
+        "power": 10,
+        "aim": 5,
+        "seed": 5,
+        "duel": 75
+      },
+      "raises_hand_at": 50
+    },
+    {
+      "squad": "aqua_deer",
+      "captain": "Rill Boismortier",
+      "taste_percent": {
+        "flight": 20,
+        "power": 10,
+        "aim": 15,
+        "seed": 40,
+        "duel": 15
+      },
+      "raises_hand_at": 65
+    },
+    {
+      "squad": "green_praying_mantis",
+      "captain": "Jack the Ripper",
+      "taste_percent": {
+        "flight": 10,
+        "power": 25,
+        "aim": 15,
+        "seed": 5,
+        "duel": 45
+      },
+      "raises_hand_at": 62
+    },
+    {
+      "squad": "purple_orca",
+      "captain": "Purple Orca captain",
+      "taste_percent": {
+        "flight": 15,
+        "power": 35,
+        "aim": 15,
+        "seed": 15,
+        "duel": 20
+      },
+      "raises_hand_at": 70
+    },
+    {
+      "squad": "coral_peacock",
+      "captain": "Dorothy Unsworth",
+      "taste_percent": {
+        "flight": 35,
+        "power": 10,
+        "aim": 15,
+        "seed": 25,
+        "duel": 15
+      },
+      "raises_hand_at": 65
+    }
+  ],
+  "rule": "captain score = sum of taste x percent. A hand goes up when it reaches raises_hand_at.",
+  "no_hands": {
+    "name": "The last question",
+    "text": "Yami asks one question, then sends you back into the ring: survive 60 seconds against him holding back. Done = the Black Bull raise a hand.",
+    "tries_per_exam": 1
+  },
+  "stars_by_hands": {
+    "1-2": 1,
+    "3-5": 2,
+    "6-8": 3,
+    "9": 5
+  },
+  "retry_minutes": 20,
+  "limits": {
+    "venues": 4,
+    "players_per_exam": 8,
+    "minutes_max": 20,
+    "entities_per_exam": 40
+  },
+  "all_tests_required": true,
+  "duel": {
+    "draw": "random, never the same rival twice in a row",
+    "ep_share": 1.0,
+    "stop_at_health": 1,
+    "uses_own_grimoire": true,
+    "rivals": [
+      {
+        "id": "sekke_bronzazza",
+        "magic": "bronze",
+        "weight": 20
+      },
+      {
+        "id": "salim_hapshass",
+        "magic": "lightning",
+        "weight": 16
+      },
+      {
+        "id": "klaus_lunettes",
+        "magic": "steel",
+        "weight": 16
+      },
+      {
+        "id": "leopold_vermillion",
+        "magic": "flame",
+        "weight": 16
+      },
+      {
+        "id": "magna_swing",
+        "magic": "flame",
+        "weight": 14
+      },
+      {
+        "id": "luck_voltia",
+        "magic": "lightning",
+        "weight": 12
+      },
+      {
+        "id": "yuno",
+        "magic": "wind",
+        "weight": 6
+      }
+    ]
+  },
+  "empty_road": {
+    "chance_percent": 3,
+    "rolled": "once per player, at the seed test of the first exam, kept forever",
+    "in_exam": "the seed never sprouts; strength may be shown with fists or weapon",
+    "asks_player": true,
+    "if_yes": {
+      "devil_mastery_start_percent": 25,
+      "devil_mastery_gain_multiplier": 2.0,
+      "devil_awakening_seconds_multiplier": 1.25,
+      "devil_calling_chance_multiplier": 3.0
+    },
+    "price": {
+      "spell_cost_multiplier": 1.1
+    },
+    "if_no": "a normal player, exam goes on",
+    "always": "Yami's hand goes up if the player wins the duel or passes the last question"
+  },
+  "place": {
+    "overworld_building": "coliseum, look only, spectators",
+    "fight_copies": 4,
+    "dimension": "anime_multiverse:arc_arena",
+    "build_blocks_per_tick": 2000,
+    "floor_radius": 40
+  }
+}

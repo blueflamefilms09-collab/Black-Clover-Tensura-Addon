@@ -1,0 +1,6 @@
+{"name": "AFTER (proposal): Fenrir",
+ "skin": "../model/fenrir.png", "skin_glow": "../model/fenrir_glow.png",
+ "pose": {"arm_r": [24, 8, 0], "arm_l": [14, 8, 0], "leg_r": [-6, 3, 0], "leg_l": [8, 3, 0]},
+ "pieces": [{"geo": "../model/fenrir_parts.geo.json", "tex": "../model/fenrir_parts.png", "glow": "../model/fenrir_parts_glow.png"},
+            {"geo": "../model/fenrir_armour.geo.json", "tex": "../model/fenrir_armour.png", "glow": "../model/fenrir_armour_glow.png"}],
+ "brokenbond": "new"}

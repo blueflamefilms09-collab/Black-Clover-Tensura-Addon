@@ -1,0 +1,63 @@
+{
+ "name": "AFTER (proposal): Stonehide Brute, new skin, parts, armour, club and shield",
+ "skin": "../model/stonehide.png",
+ "pose": {
+  "arm_r": [
+   4,
+   16,
+   0
+  ],
+  "arm_l": [
+   34,
+   20,
+   0
+  ],
+  "leg_r": [
+   -6,
+   3,
+   0
+  ],
+  "leg_l": [
+   8,
+   3,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/stonehide_parts.geo.json",
+   "tex": "../model/stonehide_parts.png"
+  },
+  {
+   "geo": "../model/stonehide_armour.geo.json",
+   "tex": "../model/stonehide_armour.png",
+   "glow": "../model/stonehide_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../model/stoneknob_club.txt",
+   "tex": "../model/stoneknob_club.png",
+   "glow": "../model/stoneknob_club_glow.png",
+   "length": 1.5,
+   "grip": 0.2,
+   "tilt": 112
+  },
+  {
+   "hand": "l",
+   "mesh": "../model/monolith_shield.txt",
+   "tex": "../model/monolith_shield.png",
+   "glow": "../model/monolith_shield_glow.png",
+   "length": 1.4,
+   "grip": 0.5,
+   "tilt": 34,
+   "twist": 90,
+   "offset": [
+    -0.02,
+    0,
+    0.2
+   ]
+  }
+ ]
+}

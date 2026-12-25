@@ -50,6 +50,8 @@ class SkillIconsV3Test {
             "new_order", "themis",
             // Black Thunder Awakening (docs/owner/fran_race): painted by tools/fran_race/gen_awakening_preview.py, outside the repaint manifest
             "black_thunder_awakening",
+            // the race skills of the Black Cat line, painted by tools/fran_race/gen_skill_icons.py
+            "cat_instinct", "cat_reflex", "shadow_prowl", "tiger_instinct", "predators_mark", "storm_charge", "celestial_instinct", "celestial_roar", "sovereigns_domain",
             // One For All: the owner's own icons (docs/owner/mha/one_for_all/pictures/approved/icons)
             "one_for_all");
 

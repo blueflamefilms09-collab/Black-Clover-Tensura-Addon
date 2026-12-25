@@ -27,6 +27,8 @@ public final class HeroClientConfig {
     /** Style wave 2 (docs/heroweapon/style/wave2.md): true draws the 14 weapons restyled in that pass (Seven Star base weapons, vassal staff / book forms, light metal shield) with the models they had before it (weapon_meshes/classic_style). Looks only. */
     public static final ModConfigSpec.BooleanValue CLASSIC_STYLE_WAVE2;
     public static final ModConfigSpec.BooleanValue CLASSIC_STYLE_WAVE3;
+    /** true draws the gacha followers' remade weapons with the models they had before (weapon_meshes/classic_follower). Looks only. */
+    public static final ModConfigSpec.BooleanValue CLASSIC_FOLLOWER_WEAPONS;
     /** 5.0.0: true (the default) does not draw the Vassal Carriage item in the hand while its carriage stands in the world (the carriage IS the weapon then); false keeps the item drawn. Looks only. */
     public static final ModConfigSpec.BooleanValue CARRIAGE_IN_WORLD;
     /** 5.0.0: true (the default) stacks the weapon, race and system panels in one column per side instead of each at its own place. false = every panel at the place it had before. Looks only. */
@@ -51,6 +53,8 @@ public final class HeroClientConfig {
                 .define("holdFit", true);
         WEAPON_MOTION = b.comment("true = a whip, flail or morning star swings: its chain and lash bend and lag behind the swing and sway while held (only weapons near you, a few per frame). false = rigid models. Looks only.")
                 .define("weaponMotion", true);
+        CLASSIC_FOLLOWER_WEAPONS = b.comment("true = draw the gacha followers' remade weapons (the Waxing and Waning Moonblades) with the models they had before. Only the look changes.")
+                .define("classicFollowerWeapons", false);
         b.pop();
         b.push("vassalForms");
         CLASSIC_VASSAL_FORMS = b.comment("true = draw the Vassal axe, book and carriage forms with the models they had before the 4.48.0 remodel. Only the look changes.")
@@ -92,6 +96,8 @@ public final class HeroClientConfig {
     public static boolean classicStyleWave2() { return get(CLASSIC_STYLE_WAVE2); }
 
     public static boolean classicStyleWave3() { return get(CLASSIC_STYLE_WAVE3); }
+
+    public static boolean classicFollowerWeapons() { return get(CLASSIC_FOLLOWER_WEAPONS); }
 
     public static boolean hud() { return get(HUD); }
 

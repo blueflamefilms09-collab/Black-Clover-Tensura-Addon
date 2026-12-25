@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:start/tower_letter",
+  "display": {
+    "icon": {
+      "id": "minecraft:bookshelf"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.start.tower_found.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.start.tower_found.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_tower_found": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "tower.found"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_tower_found"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

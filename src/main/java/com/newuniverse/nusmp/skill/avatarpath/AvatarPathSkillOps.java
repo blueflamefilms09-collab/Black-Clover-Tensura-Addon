@@ -116,6 +116,7 @@ public final class AvatarPathSkillOps {
         if (!clone.isStatic()) AvatarPathService.wounds(clone.getServer(), t.getUUID("owner"), i, clone.getHealth() / clone.getMaxHealth());
         AvatarBrain.passives(clone);
         AvatarKit.hunger(clone, i);
+        AvatarJobs.tick(clone, o, i, clone.getServer().getPlayerList().getPlayer(t.getUUID("owner")));
         AvatarQuests.check(clone.getServer().getPlayerList().getPlayer(t.getUUID("owner")), i, clone, (net.minecraft.server.level.ServerLevel) clone.level(), clone.blockPosition());
         AvatarPathService.snapshot(clone, i);
         if (!AvatarPathConfig.enabled()) { AvatarPathService.dismiss(clone.getServer(), t.getUUID("owner"), i); return; }

@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:sword/black_cat",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.sword.cat_reflex.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.sword.cat_reflex.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_blackcat_reflex": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "blackcat.reflex"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_blackcat_reflex"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

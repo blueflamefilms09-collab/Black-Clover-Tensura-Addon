@@ -24,7 +24,7 @@ public final class PathGuide {
         s.add(new Step(enteredDungeon, "Find the Gateway and enter the Mega-Dungeon",
                 "Find a Labyrinth Gateway in the Overworld and step through. Not sure where? Type /multiverse path gateway: it tells you which way and about how far. Floor 0 is the Sanctuary Hub: talk to the people there, they explain the dungeon and sell things."));
         s.add(new Step(hasGrimoire, "Get your grimoire",
-                "A grimoire calls a soul of " + (long) GRIMOIRE_EP + " EP or more. Visit the Tower Wizard (the questionnaire) or a Grimoire altar; ask Hub NPCs where."));
+                "A grimoire calls a soul of " + (long) GRIMOIRE_EP + " EP or more. Then a letter finds you: walk to the Grimoire Tower (/multiverse path tower tells you the way), go in, and the Tower Wizard calls you."));
         s.add(new Step(ep >= 100_000 && enteredDungeon, "Delve: go down the floors",
                 "Each floor boss drops a floor-themed keepsake and rare loot; deeper floors are harder and pay better. Vaults hold relics behind two seals."));
         if (witchesEp > 0) s.add(new Step(ep >= witchesEp, "Witches' Forest (" + (long) witchesEp + " EP)",
@@ -61,6 +61,12 @@ public final class PathGuide {
     public static String roughDistance(double blocks) {
         if (blocks < 50) return "less than 50";
         return "about " + (Math.round(blocks / 50.0) * 50);
+    }
+
+    /** 7.26.0: the way to the great Grimoire Tower at this offset from the player. At its foot there is nothing left to tell. */
+    public static String towerHint(int dx, int dz) {
+        double d = Math.sqrt((double) dx * dx + (double) dz * dz);
+        return d < 100 ? "You are at the Grimoire Tower. Walk in through the gate." : "The Grimoire Tower is " + roughDistance(d) + " blocks to the " + compass(dx, dz) + ".";
     }
 
     /** The one-line pointer to a Gateway at this offset from the player. */

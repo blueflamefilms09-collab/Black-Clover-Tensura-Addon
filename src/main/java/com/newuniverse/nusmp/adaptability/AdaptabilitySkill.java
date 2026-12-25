@@ -54,12 +54,13 @@ public class AdaptabilitySkill extends NUSkill {
     private static void payGlobalMastery(ManasSkillInstance self, ServerPlayer p, int pass) {
         double bonus = AdaptabilityConfig.globalBonus(self.isMastered(p));
         if (bonus <= 0.0) return;
+        bonus *= com.newuniverse.nusmp.skill.MasteryBoost.mult(p);
         List<ManasSkillInstance> all = new ArrayList<>(SkillAPI.getSkillsFrom(p).getLearnedSkills());
         int[] w = AdaptabilityRules.window(all.size(), pass, AdaptabilityConfig.maxSkills());
         for (int n = 0; n < w[1]; n++) {
             ManasSkillInstance i = all.get((w[0] + n) % all.size());
             if (i == self || i.isMastered(p)) continue;
-            i.addMasteryPoint(p, bonus * com.newuniverse.nusmp.skill.MasteryBoost.mult());
+            i.addMasteryPoint(p, bonus);
         }
     }
 

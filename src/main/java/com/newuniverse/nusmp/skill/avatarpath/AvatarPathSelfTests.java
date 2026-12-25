@@ -37,6 +37,7 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.powers", AvatarPathSelfTests::powers);
         SelfTests.register("avatarpath.look", AvatarPathSelfTests::look);
         SelfTests.register("avatarpath.life", AvatarPathSelfTests::life);
+        SelfTests.register("avatarpath.wear", AvatarPathSelfTests::wear);
         SelfTests.register("avatarpath.load", AvatarPathSelfTests::load);
         SelfTests.register("avatarpath.forge", AvatarPathSelfTests::forge);
         SelfTests.register("avatarpath.tune", AvatarPathSelfTests::tune);
@@ -63,7 +64,7 @@ final class AvatarPathSelfTests {
         return Result.ok("round trip and loss timer");
     }
 
-    private static boolean has(CloneEntity c, String id) {
+    private static boolean has(net.minecraft.world.entity.LivingEntity c, String id) {
         return io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(c).getSkill(net.minecraft.resources.ResourceLocation.parse(id)).isPresent();
     }
 
@@ -209,10 +210,25 @@ final class AvatarPathSelfTests {
             if (AvatarPathService.body(s, p.getUUID(), one) == null) return Result.fail("no body in the world");
 
             AvatarPathService.dismiss(s, p.getUUID(), three);
+            var far = base.offset(600, 0, 0);                              // asleep in a place that is not loaded, as a far avatar is
+            AvatarPathService.dismiss(s, p.getUUID(), two);
+            two.out = true;
+            two.generation++;
+            two.pos = far.asLong();
+            if (level.isLoaded(far)) return Result.fail("the far place is already loaded, the test says nothing");
             if (!AvatarGod.legion(p, held, o, () -> true)) return Result.fail("Legion refused");
             if (!one.out || !two.out || !three.out) return Result.fail("Legion did not call everyone");
+            if (!wait(level, 15, () -> level.isLoaded(far))) return Result.fail("the far home was not kept for the legion");
             AvatarGod.endLegion(p);
             if (!one.out || !two.out || three.out) return Result.fail("after Legion: " + one.out + " " + two.out + " " + three.out);
+            if (!net.minecraft.core.BlockPos.of(two.pos).closerThan(far, 3)) return Result.fail("the far avatar went to " + net.minecraft.core.BlockPos.of(two.pos).toShortString());
+            AvatarPathService.dismiss(s, p.getUUID(), two);
+            if (!AvatarPathService.deploy(p, held, two, p.position().add(-2, 0, 0))) return Result.fail("the far avatar cannot be called");
+
+            two.order = AvatarRecords.Order.HOLD;
+            if (!AvatarGod.converge(p, held, o, one, () -> true)) return Result.fail("Convergence refused");
+            CloneEntity to = AvatarPathService.body(s, p.getUUID(), one), came = AvatarPathService.body(s, p.getUUID(), two);
+            if (to == null || came == null || came.distanceToSqr(to) > 4) return Result.fail("Convergence did not gather them");
 
             CloneEntity a = AvatarPathService.body(s, p.getUUID(), one), b = AvatarPathService.body(s, p.getUUID(), two);
             if (a == null || b == null) return Result.fail("bodies gone after Legion");
@@ -252,6 +268,109 @@ final class AvatarPathSelfTests {
             skills.forgetSkill(NUSkills.GOD_OF_AVATARS.get().getRegistryName());
             skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
             floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()));
+        }
+    }
+
+    /** Lets chunks load as they would between ticks. */
+    private static boolean wait(net.minecraft.server.level.ServerLevel level, int seconds, java.util.function.BooleanSupplier until) {
+        long end = System.nanoTime() + seconds * 1_000_000_000L;
+        while (!until.getAsBoolean()) {
+            if (System.nanoTime() > end) return false;
+            if (!level.getChunkSource().pollTask()) java.util.concurrent.locks.LockSupport.parkNanos(1_000_000);
+        }
+        return true;
+    }
+
+    /** What the maker borrows (Possession, Projection), the jobs Train and Work, and a journey to a far landing place. */
+    private static Result wear(MinecraftServer s) {
+        var level = s.overworld();
+        var spawn = level.getSharedSpawnPos();
+        var base = new net.minecraft.core.BlockPos(spawn.getX() + 40, 200, spawn.getZ() + 40);
+        var floor = net.minecraft.core.BlockPos.betweenClosed(base.offset(-6, -1, -6), base.offset(6, -1, 6));
+        floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.FARMLAND.defaultBlockState()));
+        var p = SelfTests.standIn(level, "avatar_wear", base.getX() + 0.5, base.getY(), base.getZ() + 0.5);
+        AvatarRoster.get(s).clear(p.getUUID());
+        var skills = SkillAPI.getSkillsFrom(p);
+        net.minecraft.world.entity.monster.Zombie zombie = null;
+        try {
+            var creator = NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
+            creator.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+            skills.learnSkill(creator);
+            var held = AvatarPathService.held(p).orElse(null);
+            if (held == null) return Result.fail("no skill held");
+            EnergyHelper.setMaxMagicule(p, 1_000_000);
+            var o = AvatarPathService.owner(p);
+            o.bought.addAll(java.util.EnumSet.allOf(AvatarRules.Unlock.class));
+            var i = AvatarPathService.make(p, held, p.position().add(1, 0, 0), 1000);
+            CloneEntity c = AvatarPathService.body(s, p.getUUID(), i);
+            if (c == null) return Result.fail("no body");
+
+            String own = "tensura:flame_breath";                            // of the body only: neither a trait nor picked
+            skills.forgetSkill(net.minecraft.resources.ResourceLocation.parse(own));
+            i.traits.remove(own);
+            if (!AvatarGrowth.learn(c, own)) return Result.fail("the avatar could not learn " + own);
+            var before = skills.getLearnedSkills().stream().map(k -> k.getSkillId().toString()).collect(java.util.stream.Collectors.toSet());
+            AvatarExtras.project(p, i, 0);
+            if (!has(p, own)) return Result.fail("Projection does not lend " + own);
+            if (AvatarExtras.worn(p) != i) return Result.fail("Projection does not show the avatar's form");
+            AvatarExtras.drop(p);
+            if (AvatarExtras.worn(p) != null || !before.equals(skills.getLearnedSkills().stream().map(k -> k.getSkillId().toString()).collect(java.util.stream.Collectors.toSet())))
+                return Result.fail("Projection did not take everything back");
+            if (!AvatarPossession.start(p, held, i)) return Result.fail("could not possess");
+            if (!has(p, own)) return Result.fail("Possession does not lend " + own);
+            AvatarPossession.end(p, false);
+            if (!before.equals(skills.getLearnedSkills().stream().map(k -> k.getSkillId().toString()).collect(java.util.stream.Collectors.toSet()))) return Result.fail("Possession did not take everything back");
+
+            c = AvatarPathService.body(s, p.getUUID(), i);
+            if (c == null) return Result.fail("no body after possession");
+            c.setTarget(null);
+            c.setHealth(c.getMaxHealth());
+            var wheat = net.minecraft.world.level.block.Blocks.WHEAT;
+            var ripe = c.blockPosition().offset(1, 0, 0);
+            var green = c.blockPosition().offset(-1, 0, 0);
+            level.setBlockAndUpdate(ripe, ((net.minecraft.world.level.block.CropBlock) wheat).getStateForAge(7));
+            level.setBlockAndUpdate(green, ((net.minecraft.world.level.block.CropBlock) wheat).getStateForAge(3));
+            AvatarPathService.order(s, p.getUUID(), i, AvatarRecords.Order.WORK);
+            int corn = AvatarKit.count(c, Items.WHEAT);
+            AvatarJobs.tick(c, o, i, p);
+            if (AvatarKit.count(c, Items.WHEAT) <= corn) return Result.fail("Work brought in no wheat");
+            if (!level.getBlockState(ripe).is(wheat) || level.getBlockState(ripe).getValue(net.minecraft.world.level.block.CropBlock.AGE) != 0) return Result.fail("Work did not replant: " + level.getBlockState(ripe));
+            if (level.getBlockState(green).getValue(net.minecraft.world.level.block.CropBlock.AGE) != 3) return Result.fail("Work cut a green crop");
+
+            AvatarPathService.order(s, p.getUUID(), i, AvatarRecords.Order.TRAIN);
+            double ep = EnergyHelper.getBaseMaxEP(c);
+            AvatarJobs.tick(c, o, i, p);
+            if (c.getTarget() == null && EnergyHelper.getBaseMaxEP(c) <= ep) return Result.fail("Train without a monster gave nothing");
+            c.setTarget(null);
+            zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+            zombie.setNoAi(true);
+            zombie.moveTo(c.getX(), c.getY(), c.getZ() + 3, 0, 0);
+            level.addFreshEntity(zombie);
+            AvatarJobs.tick(c, o, i, p);
+            if (c.getTarget() == null) return Result.fail("Train does not look for a monster");
+            c.setTarget(null);
+
+            if (AvatarPathConfig.spawnDistance() < 300) return Result.ok("borrowed skills, form, field and training work; far landing is off");
+            AvatarLanding.dryMisses = 0;
+            AvatarLanding.send(p, i);
+            long[] next = {0};
+            if (!wait(level, 40, () -> {
+                if (System.nanoTime() > next[0]) { AvatarLanding.tick(s, id -> id.equals(p.getUUID()) ? p : s.getPlayerList().getPlayer(id)); next[0] = System.nanoTime() + 1_000_000_000L; }
+                return i.out;
+            })) return Result.fail("it never arrived: " + AvatarLanding.waiting());
+            double way = Math.sqrt(net.minecraft.core.BlockPos.of(i.pos).distSqr(p.blockPosition()));
+            // four chunks of open water in a row: it stands beside its maker, as designed (a chunk that does not load takes 60 s a try here, longer than this test waits)
+            if (way < 300) return AvatarLanding.dryMisses == 0 ? Result.ok("borrowed skills, form, field and training work; only water far off, so it stands beside its maker")
+                    : Result.fail("it landed only " + (int) way + " blocks away, " + AvatarLanding.dryMisses + " dry places were turned down");
+            return Result.ok("borrowed skills, form, field, training and a landing " + (int) way + " blocks away work");
+        } finally {
+            if (zombie != null) zombie.discard();
+            AvatarPossession.end(p, false);
+            AvatarExtras.drop(p);
+            AvatarPathService.clear(s, p.getUUID());
+            skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
+            p.getInventory().clearContent();
+            net.minecraft.core.BlockPos.betweenClosed(base.offset(-6, -1, -6), base.offset(6, 0, 6)).forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()));
         }
     }
 
@@ -486,6 +605,10 @@ final class AvatarPathSelfTests {
 
     private static Result order(MinecraftServer s) {
         CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        for (var job : java.util.List.of(AvatarRecords.Order.TRAIN, AvatarRecords.Order.WORK)) {
+            AvatarPathService.applyOrder(c, job);
+            if (c.isOrderedToSit() || !c.isWandering()) return Result.fail(job + " does not stay around its spot");
+        }
         AvatarPathService.applyOrder(c, AvatarRecords.Order.HOLD);
         if (!c.isOrderedToSit()) return Result.fail("hold did not stop the body");
         AvatarPathService.applyOrder(c, AvatarRecords.Order.GUARD);

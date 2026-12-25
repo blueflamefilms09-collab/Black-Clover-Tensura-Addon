@@ -7,12 +7,16 @@ import static org.junit.jupiter.api.Assertions.*;
 class BlackCatRulesTest {
     @Test
     void idsAreBeastfolkAndKnowTheirStep() {
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < BlackCatRules.RANKS; i++) {
             assertTrue(BlackCatRules.IDS[i].contains("beast"));
-            assertEquals(i + 1, BlackCatRules.step("anime_multiverse:" + BlackCatRules.IDS[i]));
+            assertEquals(i + 1, BlackCatRules.rank("anime_multiverse:" + BlackCatRules.IDS[i]));
+            assertEquals(i / 2 + 1, BlackCatRules.step(i + 1));
         }
-        assertEquals(0, BlackCatRules.step("tensura:beastfolk"));
-        assertEquals(0, BlackCatRules.step(null));
+        assertEquals(0, BlackCatRules.rank("tensura:beastfolk"));
+        assertEquals(0, BlackCatRules.rank(null));
+        assertEquals(0, BlackCatRules.step(0));
+        // saved players keep their race: these three ids may never change
+        assertEquals(java.util.List.of(1, 3, 5), java.util.stream.Stream.of("black_cat_beastkin", "black_tiger_beastkin", "black_celestial_tiger_beastkin").map(BlackCatRules::rank).toList());
     }
 
     @Test
@@ -47,5 +51,12 @@ class BlackCatRulesTest {
         org.junit.jupiter.api.Assertions.assertTrue(BlackCatRules.ready(5, 0, 100));
         org.junit.jupiter.api.Assertions.assertFalse(BlackCatRules.ready(150, 100, 100));
         org.junit.jupiter.api.Assertions.assertTrue(BlackCatRules.ready(200, 100, 100));
+    }
+
+    @Test
+    void marksGrowOnTheSameFoeOnly() {
+        assertEquals(0, BlackCatRules.marks(4, false, 5, 200));
+        assertEquals(5, BlackCatRules.marks(4, true, 200, 200));
+        assertEquals(0, BlackCatRules.marks(4, true, 201, 200));
     }
 }

@@ -419,6 +419,7 @@ public final class LordService {
     /** Adds mastery experience; a level gained is announced, drawn, and tells what it opened. */
     public static void grow(ServerPlayer p, LordState st, LordRules.Sin sin, int xp) {
         if (xp <= 0) return;
+        xp = com.newuniverse.nusmp.skill.MasteryBoost.whole(xp * com.newuniverse.nusmp.skill.MasteryBoost.classMult(p), p.getRandom().nextDouble());
         int before = st.level(sin);
         if (!st.addXp(sin, xp)) return;
         int now = st.level(sin);

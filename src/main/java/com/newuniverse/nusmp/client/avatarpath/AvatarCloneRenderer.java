@@ -32,7 +32,7 @@ import java.util.Map;
 
 /**
  * Draws an avatar of a painted race with that race's body, its head pieces and the chosen colours; every other clone (and every other avatar) is left to Tensura's renderer.
- * Cost per painted avatar in view: one player model, its armour, at most 12 small boxes of its race, 32 of its outfit, 68 of its hairstyle and, for a daemon, 202 quads of wings. Textures are made
+ * Cost per painted avatar in view: one player model, its armour, at most 12 small boxes of its race, 32 of its outfit, 68 of its hairstyle (76 when it swings) and wings: 202 quads for a daemon, 326 for a harpy. Textures are made
  * once per look and kept (AvatarWardrobe).
  */
 public final class AvatarCloneRenderer extends CloneRenderer {
@@ -131,9 +131,11 @@ public final class AvatarCloneRenderer extends CloneRenderer {
         }
         if (!helmet) {
             if (d.hat() != null) head(ExtraModels.of(d.hat()).views.get(PlayerLook.Anchor.HEAD), d.hatTexture(), body, pose, buffers, light);
+            AvatarHair.move(d.joints(), e, body.head, swing, amount);
             head(d.cutHead(), d.cutTexture(), body, pose, buffers, light);
         }
-        if (f.equals("DAEMON") && AvatarLookConfig.daemonWings() && !chest.is(Items.ELYTRA)) AvatarWings.draw(e, look.entity() < 0, d.cape() != null && !chestOn, body.body, pose, buffers, light);
+        boolean harpy = f.equals("HARPY");
+        if ((harpy ? AvatarLookConfig.harpyWings() : f.equals("DAEMON") && AvatarLookConfig.daemonWings()) && !chest.is(Items.ELYTRA)) AvatarWings.draw(harpy, e, look.entity() < 0, d.cape() != null && !chestOn, body.body, pose, buffers, light);
     }
 
     private static void head(GeoModelData view, ResourceLocation tex, PlayerModel<?> body, PoseStack pose, MultiBufferSource buffers, int light) {

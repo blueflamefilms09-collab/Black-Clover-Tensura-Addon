@@ -16,6 +16,7 @@ import com.newuniverse.nusmp.blackclover.NightmareSouls;
 import com.newuniverse.nusmp.book.GrimoireBook;
 import com.newuniverse.nusmp.book.SpiritBond;
 import com.newuniverse.nusmp.grimoire.CanonBook;
+import com.newuniverse.nusmp.mana.Heritage;
 import com.newuniverse.nusmp.skill.NUSkills;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
 import net.minecraft.ChatFormatting;
@@ -294,14 +295,17 @@ public final class MultiverseCommands {
 
         // ---------------------------------------------------------------- profile (social class & race)
         root.then(Commands.literal("profile").requires(MultiverseCommands::admin)
-                .then(Commands.literal("class").then(Commands.argument("player", EntityArgument.player())
+                .then(Commands.literal("class").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> ok(ctx, classInfo(EntityArgument.getPlayer(ctx, "player"))))
                         .then(Commands.argument("value", StringArgumentType.word())
                                 .suggests((c, b) -> { for (SocialClass s : SocialClass.values()) b.suggest(s.name().toLowerCase()); return b.buildFuture(); })
                                 .executes(ctx -> {
                                     SocialClass c = SocialClass.byName(StringArgumentType.getString(ctx, "value"));
                                     if (c == null) return fail(ctx, "Royalty, Noble, Commoner or Peasant.");
-                                    MultiverseProfile.setSocialClass(EntityArgument.getPlayer(ctx, "player"), c);
-                                    return ok(ctx, "Social class: " + c.displayName);
+                                    ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
+                                    MultiverseProfile.setSocialClass(p, c);
+                                    Heritage.refresh(p);
+                                    MultiverseSync.markDirty(p);
+                                    return ok(ctx, classInfo(p));
                                 }))))
                 // races are the player's Tensura race (with this mod's buff on top); only Devil is set here, by command
                 .then(Commands.literal("race").then(Commands.argument("player", EntityArgument.player())
@@ -385,12 +389,14 @@ public final class MultiverseCommands {
         var dungeonNode = Commands.literal("dungeon");                                                       // 1.58.0: all that is left of /multiverse dungeon ... is the Treasury relics (they keep their word)
         com.newuniverse.nusmp.dungeon.nexus.relic.RelicCommand.addTo(dungeonNode);                           // /multiverse dungeon relic give | attune | release | status
         root.then(dungeonNode);
+        root.then(com.newuniverse.nusmp.wizard.tower.GreatTowerCommands.node());                               // 7.26.0: the great tower
         root.then(Commands.literal("wizard").requires(MultiverseCommands::admin)                              // 1.6.0: the Tower Wizard
                 .then(Commands.literal("summon").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                     ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
                     com.newuniverse.nusmp.wizard.WizardSystem.summon(p);
                     return ok(ctx, "A summons for " + p.getName().getString() + ".");
                 })))
+                .then(com.newuniverse.nusmp.wizard.TowerCommands.choice()).then(com.newuniverse.nusmp.wizard.TowerCommands.fate())      // 7.25.0: the three roads and Fate's gift
                 .then(Commands.literal("spawn").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     var w = com.newuniverse.nusmp.entity.NUEntities.TOWER_WIZARD.get().create(p.serverLevel());
@@ -430,6 +436,11 @@ public final class MultiverseCommands {
     }
 
     // ---------------------------------------------------------------- handlers
+    private static String classInfo(ServerPlayer p) {
+        Heritage.Trait t = Heritage.socialTrait(p);
+        return p.getName().getString() + ": " + MultiverseProfile.socialClass(p).displayName + "  + " + t.buff() + "  - " + t.debuff();
+    }
+
     private static int setRank(CommandContext<CommandSourceStack> ctx, int cls) throws CommandSyntaxException {
         ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
         KnightRank r = KnightRank.byName(StringArgumentType.getString(ctx, "rank"));

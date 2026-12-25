@@ -1,0 +1,3 @@
+{"name": "Cinder Sage BEFORE: the look in the mod today (skin + armour, no weapon in hand)",
+ "skin": "assets:textures/entity/gacha/cinder_sage.png",
+ "pieces": [{"geo": "assets:gacha_armour/cinder_sage.geo.json", "tex": "assets:textures/entity/gacha/cinder_sage_armour.png"}]}

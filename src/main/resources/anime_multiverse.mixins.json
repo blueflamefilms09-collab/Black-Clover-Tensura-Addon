@@ -10,6 +10,7 @@
     "ResourceLocationMixin",
     "HumanRaceEvolutionMixin",
     "BeastfolkRaceEvolutionMixin",
+    "NightmareCosmeticsMixin",
     "HeroWeaponEnchantableMixin",
     "ChunkMapEmptyMixin"
   ],
