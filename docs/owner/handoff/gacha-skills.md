@@ -65,4 +65,5 @@ MADE WITH: script-painted pixel art (Python), no image model.
 MERGE: `SkillIconSwap`, `SkillIconOptions`, `SkillIconIndex`, `AnimatedIconTexture` changed.
 Changelog line: "104 follower skills have new icons; the Unique and Ultimate ones move. `skillIcons.newFollowerIcons` brings the old ones back."
 
-SEEN IN THE GAME (2026-12-25, client run 51721028933): all 104 new icons, the moving ones at three moments, the old ones through the setting and back. Pictures: `docs/owner/art/follower_rework/in_mod/icons_*`. Release v7.35.2-b1967. Not seen: the skill menu and wheel themselves (the pictures draw the icons by their path, as the skill lists do).
+SEEN IN THE GAME (2026-12-25, client run 51721028933): all 104 new icons, the moving ones at three moments, the old ones through the setting and back. Pictures: `docs/owner/art/follower_rework/in_mod/icons_*`. Release v7.35.2-b1967. Later the same day (client run 51724887264): 83 of them in Tensura's skill window and on the ability keys (`icons_places`, `icons_menu`, `icons_keys`).
+**21 of the 104 are drawn by no screen** (nor were the old ones): the wheel attacks `dawn_*` 7, `ember_*` 7, `winter_*` 7. Tensura draws `getSkillIcon()` of the skill, never of its mode. Showing them needs new code on the key slot; not asked for yet.
