@@ -71,7 +71,7 @@ public class HalfColdHalfHotSkill extends NUSkill {
         int side = move <= GRIP ? HeatRules.ICE : HeatRules.FIRE;
         float heat = HchhHeat.get(p), strength = HeatRules.power(heat, side);
         double price = HchhMoves.PRICE[move][charged ? 1 : 0] * HeatRules.cost(heat, side);
-        if (!SkillUtil.hasMagicules(p, price(inst, p, price))) { SkillUtil.fail(p, SkillMsg.t("hchh.no_magicule", "Not enough magicule.")); return; }
+        if (!p.isCreative() && !SkillUtil.hasMagicules(p, price(inst, p, price))) { SkillUtil.fail(p, SkillMsg.t("hchh.no_magicule", "Not enough magicule.")); return; }
         if (!HchhMoves.use(inst, p, move, charged, strength, masteryFrac(inst))) return;
         pay(inst, p, move, price);
         com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "hchh.deed", IDS[move]);

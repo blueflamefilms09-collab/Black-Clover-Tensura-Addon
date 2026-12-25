@@ -127,8 +127,8 @@ final class OfaFilm {
     }
 
     private static void hchhScript() {
-        clip("01_ice_path", 80, 14, 8).at(8, p -> hchh(p, 0, false, false));
-        clip("02_ice_path_ramp", 70, 14, 6).at(8, p -> hchh(p, 0, true, false));
+        clip("01_ice_path", 80, 16, 4).at(8, p -> hchh(p, 0, false, false));
+        clip("02_ice_path_ramp", 70, 16, 4).at(8, p -> hchh(p, 0, true, false));
         clip("03_ice_wall", 55, 10, 3).at(8, p -> hchh(p, 1, false, false));
         clip("04_ice_dome_and_fire_melts_it", 80, 14, 0).at(8, p -> hchh(p, 1, true, false));
         clip("05_frost_grip_feet", 60, 8, 2).at(3, p -> foe(p, "^ ^ ^4")).at(15, p -> hchh(p, 2, false, false));
@@ -139,7 +139,7 @@ final class OfaFilm {
         clip("10_flame_jet_launch", 70, 14, 2).at(2, p -> survive(p)).at(10, p -> hchh(p, 4, true, false));
         clip("11_warmth", 50, 6, 0).at(10, p -> hchh(p, 5, false, false));
         clip("12_warmth_ring", 70, 14, 0).at(10, p -> hchh(p, 5, true, false));
-        clip("13_overheated_and_rebound", 80, 9, 2).at(2, p -> { com.newuniverse.nusmp.skill.HchhHeat.set(p, -90); foe(p, "^ ^ ^5"); i(p); }).at(30, p -> hchh(p, 3, false, false));
+        clip("13_overheated_and_rebound_hud", 80, 9, 2).at(2, p -> { com.newuniverse.nusmp.skill.HchhHeat.set(p, -90); foe(p, "^ ^ ^5"); i(p); }).at(30, p -> hchh(p, 3, false, false));
     }
 
     private static void i(ServerPlayer p) {
@@ -223,6 +223,8 @@ final class OfaFilm {
             run(p, "skilltest grant @s half_cold_half_hot", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "difficulty easy", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "attribute @s tensura:max_magicule base set 100000000");
             com.newuniverse.nusmp.skill.HchhIce.melt(p.server, null, null, null, -1);
             com.newuniverse.nusmp.skill.HchhHeat.set(p, 0);
+            var energy = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(p);
+            if (energy != null) { energy.setMagicule(100000000); energy.markDirty(); }
         }
         run(p, "kill @e[type=!minecraft:player]", "title @s clear", "effect clear @s", "tp @s " + x + " " + y + " " + z + " 0 5", "clear @s");
     }
@@ -269,7 +271,7 @@ final class OfaFilm {
         if (t == 0) {
             if (c.far != 0) mc.options.setCameraType(CameraType.FIRST_PERSON);   // the detached camera is its own view
             camera(mc, c);
-            mc.options.hideGui = c.far != 0 && !c.name.endsWith("skill_screen");
+            mc.options.hideGui = c.far != 0 && !c.name.endsWith("skill_screen") && !c.name.endsWith("_hud");
             server(mc, p, sp -> run(sp, "tick rate 4"));
             if (c.name.endsWith("skill_screen")) com.newuniverse.nusmp.client.ofa.OfaShot.open(mc);
             mc.gui.getChat().clearMessages(false);
