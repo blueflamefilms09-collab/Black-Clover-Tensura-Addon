@@ -2,7 +2,13 @@
 
 Everything needed to make Minecraft-style characters like the ones in the mod: the avatar creator (races, hair, outfits, armours, wings), the big Gacha characters, the Tower mages, Miren, Asta, Noelle and Charlotte. No skills and no ability effects are in here.
 
-## What is in the zip
+## Two zips
+
+The kit comes in two parts, because some chats take no file over 30 MB. Unzip both into the **same folder**: they join into one `character_kit` folder.
+- **Part 1** works on its own: this guide, all 114 finished 3D characters, the character creator, and the scripts for races, hair, outfits, armours and wings.
+- **Part 2** adds only `docs/owner/art/follower_rework/`: how the sixteen big Gacha characters were made. Only step 10 and `make_character.py --all` need it.
+
+## What is in the kit
 
 | Folder | What |
 |---|---|
@@ -22,10 +28,10 @@ Some of the older notes speak about "the mod", "the owner" or tests in the game.
 
 ## The first message to your other Claude
 
-Give it the zip and copy this:
+Give it both zips and copy this:
 
 ```
-Unzip character_kit.zip. Read 00_START_HERE.md completely, then docs/LOOK_CHECKLIST.md, npc_skin_guide/01_SKINS.md and 02_ARMOUR.md. Look at the pictures in pictures/.
+Unzip character_kit_part1.zip and character_kit_part2.zip into the same folder. Read 00_START_HERE.md completely, then docs/LOOK_CHECKLIST.md, npc_skin_guide/01_SKINS.md and 02_ARMOUR.md. Look at the pictures in pictures/.
 Run: pip install "pillow>=10.1" numpy, then python3 tools/character_kit/make_character.py --list
 These characters are for my video series. Use the .glb files in characters_3d/ and make new ones with make_character.py.
 Every character must stay in this style and at this quality. Show me a picture of each new character before you use it.
