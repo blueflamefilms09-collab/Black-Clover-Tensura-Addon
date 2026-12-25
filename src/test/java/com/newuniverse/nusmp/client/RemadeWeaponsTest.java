@@ -23,6 +23,7 @@ class RemadeWeaponsTest {
                     SKIN.resolve("classic_relic/" + id + "_glow.png")}) if (!Files.exists(p)) bad.add(p + " is missing");
             if (Files.exists(A.resolve("weapon_meshes_sz/" + id + ".txt"))) bad.add(id + ": a thickened copy of the old mesh would be drawn instead of the new one");
             for (String s : new String[]{"", "_pull1", "_pull2", "_pull3", "_charged", "_spent"}) {
+                if (!s.isEmpty() && (Files.exists(SKIN.resolve(id + s + ".png")) || Files.exists(SKIN.resolve(id + s + "_glow.png")))) bad.add(id + s + ": a skin of the old look would be drawn on the new mesh");
                 Path p = MESH.resolve(id + s + ".txt");
                 if (!Files.exists(p)) continue;
                 int quads = 0, inward = 0;

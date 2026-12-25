@@ -69,4 +69,5 @@
 ## 2026-12-25: crossbows lie flat (owner: 'Lay crossbows flat')
 - Bianca, Bolt Thrower, Crossbow of Swift Death, Dawnpiercer, Hyperborean, Needler and Warlute are held like vanilla's crossbow: limbs level, bolt on top, tip forward. Only the four hand rotations of their item models changed (marked `nusmp_display_preset: manual`), so it counts for the old looks too. Bows unchanged. No cost.
 - `BowDisplayGuardTest`: the old rule "no crossbow is tipped" became "every crossbow lies flat"; other ranged weapons keep the old rule. Client scene: `[shot-crossbows]`.
+- Fixed: Bianca and the Hyperborean Crossbow drew their OLD pull / loaded skins on the new mesh (half an arm missing, wrong colours). Those 16 skins now sit in `classic_relic/` and are used by the old look; `RemadeWeaponsTest` guards it.
 - Changelog text: 'Crossbows are now held flat, bolt on top, like a real crossbow.'

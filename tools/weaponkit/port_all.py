@@ -25,6 +25,9 @@ def move(i):
         src, sz, dst = os.path.join(MESH, n + ".txt"), os.path.join(V.A, "weapon_meshes_sz", n + ".txt"), os.path.join(MESH, OLD, n + ".txt")
         if not os.path.exists(src) or os.path.exists(dst): continue
         os.replace(sz if os.path.exists(sz) else src, dst)
+    for s in [t + g for t in STATES for g in ("", "_glow")]:               # a draw state's own old skin would be drawn on the new mesh
+        a, b = os.path.join(SKIN, i + s + ".png"), os.path.join(SKIN, OLD, i + s + ".png")
+        if os.path.exists(a) and not os.path.exists(b): os.replace(a, b)
     for s in ("", "_glow") + ("_prism_glow",) * (i == "shishou"):
         a, b = os.path.join(SKIN, i + s + ".png"), os.path.join(SKIN, OLD, i + s + ".png")
         if not os.path.exists(b):

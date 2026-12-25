@@ -568,8 +568,7 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
             mesh = read(id, "weapon_meshes/classic_katana/" + id + ".txt", DemonSlayerRenderer.rl(skin + ".png"), DemonSlayerRenderer.rl(skin + "_glow.png"));
         }
         if (mesh == null && classicKatanas) {                                    // the same switch keeps the old looks of every remade relic (tools/weaponkit)
-            String skin = "textures/entity/weapon/classic_relic/" + id.replaceAll("_(pull[123]|charged|spent)$", "");
-            mesh = read(id, "weapon_meshes/classic_relic/" + id + ".txt", DemonSlayerRenderer.rl(skin + ".png"), DemonSlayerRenderer.rl(skin + "_glow.png"));
+            mesh = read(id, "weapon_meshes/classic_relic/" + id + ".txt", skin("classic_relic/" + id, ""), skin("classic_relic/" + id, "_glow"));      // Bianca and the Hyperborean Crossbow had a skin per draw state
         }
         if (mesh == null && classicStyle && isStyleWave2(id)) {                  // style wave 2: the old copies; a missing copy falls back to the new mesh
             String skin = "textures/entity/weapon/classic_style/" + id;

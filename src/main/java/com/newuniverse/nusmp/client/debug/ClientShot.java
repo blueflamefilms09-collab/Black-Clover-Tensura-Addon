@@ -347,7 +347,7 @@ public final class ClientShot {
             }
             case 402 -> { shot(mc, String.format(java.util.Locale.ROOT, "relics_page%02d", ++relicPage)); stage = 401; wait = 2; }
             case 403 -> {
-                if (relicPage * 5 >= RELIC_HELD.length) { relicRun(mc, p, "kill @e[tag=relicshot]", "clear @s", "give @s minecraft:arrow 64"); relicPage = 0; stage = 405; wait = 20; break; }
+                if (relicPage * 5 >= RELIC_HELD.length) { relicRun(mc, p, "kill @e[tag=relicshot]", "clear @s", "gamerule nusmpGodOfOrder false", "item replace entity @s inventory.0 with minecraft:arrow 64"); relicPage = 0; stage = 405; wait = 20; break; }
                 java.util.List<String> run = new java.util.ArrayList<>(List.of("kill @e[tag=relicshot]"));
                 for (int k = 0; k < 5 && relicPage * 5 + k < RELIC_HELD.length; k++)
                     run.add(String.format(java.util.Locale.ROOT, "summon minecraft:armor_stand %.2f %d 5.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[250f,0f],Tags:[\"relicshot\"],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:%s\",count:1},{}]}",
@@ -369,7 +369,7 @@ public final class ClientShot {
                 stage = 406;
                 wait = 30;
             }
-            case 406 -> { shot(mc, usedName() + "_1"); boolean use = !XBOWS || !RELIC_USED[relicPage].endsWith(LOADED); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = 30; }
+            case 406 -> { shot(mc, usedName() + "_1"); boolean use = !XBOWS || !RELIC_USED[relicPage].endsWith(LOADED); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = XBOWS ? 18 : 30; }      // a crossbow is drawn for 28 ticks
             case 407 -> { shot(mc, usedName() + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 408; wait = 6; }
             case 408 -> { shot(mc, usedName() + "_3"); mc.options.keyUse.setDown(false); relicPage++; stage = 405; wait = 10; }
             case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
