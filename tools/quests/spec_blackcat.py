@@ -20,7 +20,7 @@ def build(S):
         "minecraft:trident", ev("blackcat.rank", 1, "4"), frame="goal", xp=100)
     add(SW + "thunder_sovereign", SW + "celestial", "The Thunder Kneels", "\"You went further than any Black Cat ever did. Lead them, Fran.\" - Teacher. Become a Thunder Sovereign.",
         "minecraft:dragon_breath", ev("blackcat.rank", 1, "6"), frame="challenge", xp=400)
-    add(SW + "black_thunder", SW + "celestial", "Black Thunder", "\"Awaken. Black Thunder Advent.\" - Fran. Use Black Thunder Awakening.",
+    add(SW + "black_thunder", SW + "celestial", "Black Thunder", "\"Awaken. Black Thunder Advent.\" - Fran. Use Black Thunder.",
         "minecraft:glowstone_dust", ev("blackcat.awaken"), frame="goal", xp=80)
     add(SW + "deaths_edge", SW + "black_cat", "Not Yet", "\"Nn. Still standing.\" - Fran. Let Death's Edge keep you alive.",
         "minecraft:totem_of_undying", ev("blackcat.deaths_edge"), xp=40)
@@ -35,11 +35,11 @@ def build(S):
         "minecraft:feather", ev("blackcat.reflex"), xp=20)
     add(SW + "shadow_prowl", SW + "shadow_cat", "Behind You", "\"Nn. Over here.\" - Fran. Strike a foe out of Shadow Prowl.",
         "minecraft:black_dye", ev("blackcat.prowl_hit"), xp=40)
-    add(SW + "predators_mark", SW + "black_tiger", "Prey", "\"I will not lose sight of you.\" - Fran. Hit one foe until Predator's Mark is full.",
+    add(SW + "predators_mark", SW + "black_tiger", "Prey", "\"I will not lose sight of you.\" - Fran. Hit one foe until Predator Mark is full.",
         "minecraft:spider_eye", ev("blackcat.mark"), xp=60)
     add(SW + "storm_charge", SW + "storm_tiger", "Running With the Storm", "\"Save it up, Fran. Then let it all go at once!\" - Teacher. Let go of a full Storm Charge.",
         "minecraft:lightning_rod", ev("blackcat.charge"), xp=80)
     add(SW + "celestial_roar", SW + "celestial", "Hear Me", "\"They stopped laughing.\" - Fran. Use Celestial Roar.",
         "minecraft:goat_horn", ev("blackcat.roar"), frame="goal", xp=100)
-    add(SW + "sovereigns_domain", SW + "thunder_sovereign", "Nobody Moves", "\"Inside this ring, the sky listens to you.\" - Teacher. Strike a foe with Sovereign's Domain.",
+    add(SW + "sovereigns_domain", SW + "thunder_sovereign", "Nobody Moves", "\"Inside this ring, the sky listens to you.\" - Teacher. Strike a foe with Thunder Domain.",
         "minecraft:conduit", ev("blackcat.domain"), frame="goal", xp=120)

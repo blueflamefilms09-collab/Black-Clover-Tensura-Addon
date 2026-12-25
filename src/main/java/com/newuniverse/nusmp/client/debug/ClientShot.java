@@ -922,7 +922,7 @@ public final class ClientShot {
         });
     }
 
-    /** Presses a mode of Black Thunder Awakening on the server, by the skill itself. */
+    /** Presses a mode of Black Thunder on the server, by the skill itself. */
     private static void thunder(Minecraft mc, net.minecraft.world.entity.player.Player p, int mode) {
         onServer(mc, p, sp -> {
             var i = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getSkill(com.newuniverse.nusmp.skill.BlackCatSkills.BLACK_THUNDER.getId()).orElse(null);

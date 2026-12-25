@@ -48,7 +48,7 @@ class SkillIconsV3Test {
             "creator_of_avatars", "god_of_avatars",
             // New Order and Themis (docs/new_order.md): painted by tools/neworder, animated from textures/skill/anim
             "new_order", "themis",
-            // Black Thunder Awakening (docs/owner/fran_race): painted by tools/fran_race/gen_awakening_preview.py, outside the repaint manifest
+            // Black Thunder (docs/owner/fran_race): painted by tools/fran_race/gen_awakening_preview.py, outside the repaint manifest
             "black_thunder_awakening",
             // the race skills of the Black Cat line, painted by tools/fran_race/gen_skill_icons.py
             "cat_instinct", "cat_reflex", "shadow_prowl", "tiger_instinct", "predators_mark", "storm_charge", "celestial_instinct", "celestial_roar", "sovereigns_domain");
