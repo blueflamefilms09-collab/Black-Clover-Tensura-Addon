@@ -65,15 +65,43 @@ public final class OfaGlowLayer extends RenderLayer<AbstractClientPlayer, Player
             box(pose, out, m.rightArm, -3, -2, -2, 1, 10, 2, t, drive ? 0xFFFF3A2E : blue);   // Overdrive: one arm burns red
             box(pose, out, m.leftArm, -1, -2, -2, 3, 10, 2, t, blue);
         }
-        int leg = legs ? (now <= until[FAJIN_FULL] ? 0xFFFFF0E0 : 0xFFFF3A2E) : blue;          // Fa Jin: red legs, white-hot when full
+        int leg = legs ? 0xFFFF3A2E : blue;                                  // Fa Jin: red legs
         box(pose, out, m.rightLeg, -2, 0, -2, 2, 12, 2, legs ? 0.4f : t, leg);
         box(pose, out, m.leftLeg, -2, 0, -2, 2, 12, 2, legs ? 0.4f : t, leg);
+        if (overlay) {                                                       // Deku Overlay: jagged black stripes over the suit and a jaw mask with teeth
+            stripes(pose, out, m.body, -4.6f, -2.6f, 4.6f, 2.6f, 1.5f, 10);
+            stripes(pose, out, m.rightArm, -3.6f, -2.6f, 1.6f, 2.6f, 0, 9);
+            stripes(pose, out, m.leftArm, -1.6f, -2.6f, 3.6f, 2.6f, 0, 9);
+            stripes(pose, out, m.rightLeg, -2.6f, -2.6f, 2.6f, 2.6f, 1.5f, 11);
+            stripes(pose, out, m.leftLeg, -2.6f, -2.6f, 2.6f, 2.6f, 1.5f, 11);
+            pose.pushPose();
+            m.head.translateAndRotate(pose);
+            Matrix4f at = pose.last().pose();
+            bar(at, out, -4.6f, -2.8f, -5.2f, 4.6f, 0.6f, -3.6f, 0xFF12161C);
+            for (int i = -3; i <= 3; i += 2) bar(at, out, i - 0.5f, -2.2f, -5.35f, i + 0.5f, -0.6f, -5.2f, 0xFFEFFFF4);
+            pose.popPose();
+        }
         if (legs) for (ModelPart part : new ModelPart[]{m.rightLeg, m.leftLeg}) {   // and a see-through skin of the same colour over each leg
             pose.pushPose();
             part.translateAndRotate(pose);
-            bar(pose.last().pose(), out, -3.3f, 0, -3.3f, 3.3f, 13.1f, 3.3f, 0xA0000000 | (leg & 0xFFFFFF));
+            boolean full = now <= until[FAJIN_FULL];                                  // red legs; at full only the boots turn white
+            bar(pose.last().pose(), out, -3.3f, 0, -3.3f, 3.3f, full ? 8 : 13.1f, 3.3f, 0xA0FF3A2E);
+            if (full) bar(pose.last().pose(), out, -3.4f, 8, -3.4f, 3.4f, 13.2f, 3.4f, 0xD0FFF0E0);
             pose.popPose();
         }
+    }
+
+    /** Three uneven black bands round a part, between heights y and y + tall. */
+    private static void stripes(PoseStack pose, VertexConsumer out, ModelPart part, float x0, float z0, float x1, float z1, float y, float tall) {
+        pose.pushPose();
+        part.translateAndRotate(pose);
+        Matrix4f at = pose.last().pose();
+        for (int i = 0; i < 3; i++) {
+            float top = y + tall * (i + 0.2f) / 3, mid = (x0 + x1) / 2;
+            bar(at, out, x0, top, z0, mid, top + 1.1f, z1, 0xE012161C);
+            bar(at, out, mid, top + 0.9f, z0, x1, top + 2f, z1, 0xE012161C);      // the step makes it jagged
+        }
+        pose.popPose();
     }
 
     /** The twelve edges of a part's box, a little outside the skin. */

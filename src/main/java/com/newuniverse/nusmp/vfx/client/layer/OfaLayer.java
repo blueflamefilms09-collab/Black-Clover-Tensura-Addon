@@ -52,14 +52,14 @@ public final class OfaLayer extends AbstractVfxLayer {
                 if (len < 0.1f) return;
                 dir.normalize();
                 for (int r = 0; r < 3; r++) {
-                    float t = k * 1.4f - r * 0.2f;
+                    float t = k * 2.4f - r * 0.2f;                        // the rings are quick; the pieces outlast them
                     if (t > 0 && t < 1) ring(new Vector3f(dir).mul(0.8f + t * len).add(at), dir, inst.power * (0.35f + t * 0.75f), 0.08f * (1f - t * 0.45f), 14, age * 0.2f + r);
                 }
-                mesh.draw(buf); mesh.begin(1f - k * k);                       // and the air shatters: big pieces tumble forward
+                mesh.draw(buf); mesh.begin(1f - k * k * k * k);               // and the air shatters: big pieces tumble forward
                 var random = new java.util.Random(inst.payload.followEntity() + (long) (inst.payload.from().x * 31 + inst.payload.from().z * 7));
-                for (int n = 0; n < 30; n++) {
-                    Vector3f v = new Vector3f(dir).mul(len * (0.25f + random.nextFloat())).add((random.nextFloat() - 0.5f) * inst.power * 3f, (random.nextFloat() - 0.35f) * inst.power * 2.5f, (random.nextFloat() - 0.5f) * inst.power * 3f);
-                    mesh.cube(v.mul(Math.min(1f, k * 1.6f)).add(at), (0.05f + random.nextFloat() * 0.11f) * (1f - k * 0.5f), n % 3 == 0 ? CORE : n % 3 == 1 ? AIR : SHADE);
+                for (int n = 0; n < 36; n++) {
+                    Vector3f v = new Vector3f(dir).mul(len * (0.25f + random.nextFloat())).add((random.nextFloat() - 0.5f) * inst.power * 4.5f, (random.nextFloat() - 0.3f) * inst.power * 3f, (random.nextFloat() - 0.5f) * inst.power * 4.5f);
+                    mesh.cube(v.mul(Math.min(1f, k * 2.2f)).add(at), (0.11f + random.nextFloat() * 0.17f) * (1f - k * 0.35f), n % 3 == 0 ? CORE : n % 3 == 1 ? AIR : SHADE);
                 }
             }
             case OfaRules.FX_AIR -> {                                         // one bullet of air with a tail, inside a ring
@@ -183,7 +183,7 @@ public final class OfaLayer extends AbstractVfxLayer {
                     float side = arm % 2 == 0 ? 1 : -1, high = (arm / 2) * 0.65f - 1.6f, wide = 2.2f + 0.6f * ((arm * 5) % 3);
                     for (int seg = 1; seg <= 8; seg++) {                        // each arches out and droops, writhing
                         float u = seg / 8f, wave = Mth.sin(u * 8 + t * 3 + arm) * 0.3f * u;
-                        Vector3f b = new Vector3f(from).add(new Vector3f(right).mul(side * (wide * u + wave))).add(new Vector3f(back).mul(0.7f * Mth.sin(u * Mth.PI))).add(0, high * u + Mth.sin(u * Mth.PI) * 0.9f - u * u * 0.7f + wave, 0);
+                        Vector3f b = new Vector3f(from).add(new Vector3f(right).mul(side * (wide * 0.75f * Mth.sin(u * 2.3f) + wave))).add(new Vector3f(back).mul(1.1f * Mth.sin(u * Mth.PI) - 1.5f * u * u)).add(0, high * u + Mth.sin(u * Mth.PI) * 0.9f - u * u * 0.7f + wave, 0);
                         float half = 0.075f - seg * 0.007f;
                         mesh.bar(a, b, half, 0xFF12161C);
                         mesh.bar(new Vector3f(a).add(0, half + 0.012f, 0), new Vector3f(b).add(0, half + 0.012f, 0), 0.024f, TEAL);
@@ -210,10 +210,10 @@ public final class OfaLayer extends AbstractVfxLayer {
                 float thick = mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId() ? 0.45f : 1f;
                 float yawNow = inst.followYaw(ctx);
                 if (thick == 1f && !Float.isNaN(yawNow)) {                  // seen from outside: the whips leave the upper back, over both shoulders
-                    Vector3f behind = new Vector3f(Mth.sin(yawNow * Mth.DEG_TO_RAD), 0, -Mth.cos(yawNow * Mth.DEG_TO_RAD)).mul(0.3f), over = new Vector3f(-behind.z, 0, behind.x);
+                    Vector3f behind = new Vector3f(Mth.sin(yawNow * Mth.DEG_TO_RAD), 0, -Mth.cos(yawNow * Mth.DEG_TO_RAD)).mul(0.3f), over = new Vector3f(-behind.z, 0, behind.x).mul(2.4f);
                     for (int w = 0; w < n + 1; w++)
-                        rope(new Vector3f(at).add(0, 1.4f, 0).add(behind).add(new Vector3f(over).mul(w % 2 == 0 ? 1f : -1f)), new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, 10, 0.8f);
-                } else for (int w = 0; w < n; w++) rope(start, new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, n == 1 ? 10 : 8, thick);
+                        rope(new Vector3f(at).add(0, 1.4f, 0).add(behind).add(new Vector3f(over).mul(w % 2 == 0 ? 1f : -1f)), new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, 10, 0.9f, 0.9f + 0.35f * (w / 2));
+                } else for (int w = 0; w < n; w++) rope(start, new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, n == 1 ? 10 : 8, thick, 0f);
                 if (foe != null && out >= 1f) for (int c = 0; c < 2; c++) coil(new Vector3f(end).add(0, c * 0.34f - 0.3f, 0), foe.getBbWidth() * 0.75f);
             }
             case OfaRules.FX_BREAK -> {                                       // stone chunks burst out of the wall the foe is thrown at
@@ -260,14 +260,14 @@ public final class OfaLayer extends AbstractVfxLayer {
 
 
     /** A thick black rib with a bright teal edge, bending like rope; straight at both ends. */
-    private void rope(Vector3f from, Vector3f to, float phase, int parts, float thick) {
+    private void rope(Vector3f from, Vector3f to, float phase, int parts, float thick, float arch) {
         Vector3f dir = new Vector3f(to).sub(from);
         if (dir.lengthSquared() < 0.01f) return;
         Vector3f side = (Math.abs(dir.y) > dir.length() * 0.95f ? new Vector3f(1, 0, 0) : new Vector3f(0, 1, 0)).cross(dir).normalize(), up = new Vector3f(dir).cross(side).normalize();
         Vector3f last = new Vector3f(from);
         for (int i = 1; i <= parts; i++) {
             float t = i / (float) parts, bend = Mth.sin(t * Mth.PI) * 0.45f;
-            Vector3f next = new Vector3f(from).lerp(to, t).add(new Vector3f(side).mul(Mth.sin(t * 7f + phase) * bend)).add(new Vector3f(up).mul(Mth.cos(t * 7f + phase) * bend));
+            Vector3f next = new Vector3f(from).lerp(to, t).add(new Vector3f(side).mul(Mth.sin(t * 7f + phase) * bend)).add(new Vector3f(up).mul(Mth.cos(t * 7f + phase) * bend)).add(0, Mth.sin(t * Mth.PI) * arch, 0);
             thinBar(last, next, 0.055f * thick, BLACK);
             thinBar(new Vector3f(last).add(0, 0.07f * thick, 0), new Vector3f(next).add(0, 0.07f * thick, 0), 0.018f * thick, TEAL);
             last = next;

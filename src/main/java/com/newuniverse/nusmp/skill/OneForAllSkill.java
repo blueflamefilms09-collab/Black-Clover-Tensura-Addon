@@ -192,7 +192,7 @@ public class OneForAllSkill extends NUSkill {
             tag.putLong(LAST, now);
             double range = move == OfaRules.Move.PUNCH ? 5 : move == OfaRules.Move.HEADBUTT ? 3.5 : 4;
             strike(inst, p, SkillTargets.foesInCone(p, range, move == OfaRules.Move.KICK ? 0.0 : 0.75), 6, used, 1.0, move);
-            fx(p, OfaRules.FX_BLAST, p.getEyePosition().add(0, -0.4, 0), p.getEyePosition().add(p.getViewVector(1f).scale(range)), 10, move == OfaRules.Move.KICK ? 1.6f : 1f);
+            fx(p, OfaRules.FX_BLAST, p.getEyePosition().add(0, -0.4, 0), p.getEyePosition().add(p.getViewVector(1f).scale(range)), 18, move == OfaRules.Move.KICK ? 1.6f : 1f);
             p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
             SkillUtil.actionbar(p, SkillMsg.t("ofa." + move.name().toLowerCase(java.util.Locale.ROOT), move.name().charAt(0) + move.name().substring(1).toLowerCase(java.util.Locale.ROOT) + " Smash, %s%%", used).withStyle(ChatFormatting.GREEN));
         }
