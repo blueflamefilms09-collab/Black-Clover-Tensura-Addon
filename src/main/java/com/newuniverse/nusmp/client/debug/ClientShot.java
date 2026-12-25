@@ -540,7 +540,7 @@ public final class ClientShot {
                 });
                 stage = 901; wait = 60;
             }
-            case 901 -> { mc.setScreen(null); mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 902; wait = 30; }
+            case 901 -> { mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN); mc.setScreen(null); mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 902; wait = 30; }
             case 902 -> { shot(mc, "ofa_1_full_cowl"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 903; wait = 10; }
             case 903 -> { smash(mc, p, 0); stage = 904; wait = 5; }
             case 904 -> { mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shot(mc, "ofa_2_punch"); stage = 905; wait = 80; }
@@ -550,7 +550,7 @@ public final class ClientShot {
             case 908 -> { shot(mc, "ofa_4_air_force"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 909; wait = 80; }
             case 909 -> { smash(mc, p, 0); stage = 910; wait = 5; }
             case 910 -> { shot(mc, "ofa_5_first_person"); stage = 911; wait = 90; }                      // the whips too: from behind, the body hides them
-            case 911 -> { whipFoe(mc, p); stage = 912; wait = 40; }                                 // the foe first, so the client has it before the press
+            case 911 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); whipFoe(mc, p); stage = 912; wait = 40; }                                 // the foe first, so the client has it before the press
             case 912 -> { whip(mc, p, false); stage = 913; wait = 8; }
             case 913 -> { say("ofa: client sees zombies " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(48)).size()); shot(mc, "ofa_6_whip_pull"); stage = 914; wait = 260; }
             case 914 -> { whipFoe(mc, p); stage = 915; wait = 40; }

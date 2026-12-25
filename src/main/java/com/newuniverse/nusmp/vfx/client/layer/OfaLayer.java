@@ -180,13 +180,13 @@ public final class OfaLayer extends AbstractVfxLayer {
                 for (int arm = 0; arm < 12; arm++) {                           // long jagged whips out of the back, in every direction but the face
                     if (arm % 4 == 0 && arm > 0) { mesh.draw(buf); mesh.begin(1f); }
                     Vector3f a = new Vector3f(at).add(0, 1.25f, 0).add(new Vector3f(back).mul(0.25f)), from = new Vector3f(a);
-                    float side = arm % 2 == 0 ? 1 : -1, high = (arm / 2) * 0.5f - 0.4f, wide = 2.2f + 0.6f * ((arm * 5) % 3);
+                    float side = arm % 2 == 0 ? 1 : -1, high = (arm / 2) * 0.65f - 1.6f, wide = 2.2f + 0.6f * ((arm * 5) % 3);
                     for (int seg = 1; seg <= 8; seg++) {                        // each arches out and droops, writhing
                         float u = seg / 8f, wave = Mth.sin(u * 8 + t * 3 + arm) * 0.3f * u;
                         Vector3f b = new Vector3f(from).add(new Vector3f(right).mul(side * (wide * u + wave))).add(new Vector3f(back).mul(0.7f * Mth.sin(u * Mth.PI))).add(0, high * u + Mth.sin(u * Mth.PI) * 0.9f - u * u * 0.7f + wave, 0);
                         float half = 0.075f - seg * 0.007f;
                         mesh.bar(a, b, half, 0xFF12161C);
-                        mesh.bar(new Vector3f(a).add(0, half + 0.012f, 0), new Vector3f(b).add(0, half + 0.012f, 0), 0.014f, TEAL);
+                        mesh.bar(new Vector3f(a).add(0, half + 0.012f, 0), new Vector3f(b).add(0, half + 0.012f, 0), 0.024f, TEAL);
                         a = b;
                     }
                 }

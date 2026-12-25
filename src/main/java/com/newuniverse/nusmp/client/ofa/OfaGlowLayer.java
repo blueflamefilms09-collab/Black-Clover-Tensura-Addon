@@ -71,7 +71,7 @@ public final class OfaGlowLayer extends RenderLayer<AbstractClientPlayer, Player
         if (legs) for (ModelPart part : new ModelPart[]{m.rightLeg, m.leftLeg}) {   // and a see-through skin of the same colour over each leg
             pose.pushPose();
             part.translateAndRotate(pose);
-            bar(pose.last().pose(), out, -2.6f, 0, -2.6f, 2.6f, 12.6f, 2.6f, 0xA0000000 | (leg & 0xFFFFFF));
+            bar(pose.last().pose(), out, -3.3f, 0, -3.3f, 3.3f, 13.1f, 3.3f, 0xA0000000 | (leg & 0xFFFFFF));
             pose.popPose();
         }
     }
