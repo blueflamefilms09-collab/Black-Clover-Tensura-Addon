@@ -158,8 +158,8 @@ final class LookShot {
                 return 12;
             }
             ClientShot.shot(mc, String.format("keys_%02d", k));
-        } else if (at - held.size() - keys < 10) {                                        // the chosen attack on the key: Dawnbreaker, the Archmage of Embers and Winterfang, mode by mode
-            int mode = at - held.size() - keys;
+        } else if (at - held.size() - keys < 28) {                                        // the chosen attack on the key: Dawnbreaker, the Archmage of Embers and Winterfang, mode by mode
+            int mode = (at - held.size() - keys) / 4;
             var next = (Object) io.github.manasmods.tensura.client.TensuraKeybinds.NEXT_ABILITY_MODE;
             if (next instanceof net.minecraft.client.KeyMapping key) key.setDown(!shown);       // while it is held the HUD writes the attack's name
             if (!shown) {
@@ -172,7 +172,7 @@ final class LookShot {
                 shown = true;
                 return 12;
             }
-            ClientShot.shot(mc, "attack_" + mode);
+            ClientShot.shot(mc, "attack_" + mode + "_" + (at - held.size() - keys) % 4);           // four moments of each, so the movement shows
         } else {
             mc.options.hideGui = true;
             return -1;

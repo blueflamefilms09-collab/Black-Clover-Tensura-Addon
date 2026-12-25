@@ -12,7 +12,7 @@ import java.util.TreeSet;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** The redrawn follower icons (docs/owner/handoff/gacha-skills.md): each has its new picture and the one before; only the Unique and Ultimate skills move (the owner's rule), with the still picture being a frame of the strip. */
+/** The redrawn follower icons (docs/owner/handoff/gacha-skills.md): each has its new picture and the one before; only the Unique and Ultimate skills move (the owner's rule), with the still picture being a frame of the strip, and the attacks of a Unique (owner, 2026-12-25), which keep the approved still beside the strip. */
 class FollowerIconsTest {
     private static final Path ASSETS = Path.of("src/main/resources/assets/anime_multiverse");
 
@@ -43,6 +43,11 @@ class FollowerIconsTest {
         assertEquals(104, idx.styled().size());
         Set<String> move = new TreeSet<>(Set.of("tidecallers_dominion"));
         for (var r : com.newuniverse.nusmp.skill.kit.KitCatalog.rows()) if (r.kind() != com.newuniverse.nusmp.skill.kit.KitSpec.Kind.EXTRA) move.add(r.id());
+        Set<String> attacks = new TreeSet<>();
+        for (var r : com.newuniverse.nusmp.skill.kit.KitCatalog.rows()) if (r.kind() != com.newuniverse.nusmp.skill.kit.KitSpec.Kind.EXTRA)
+            for (var a : r.actives()) if (idx.styled().contains(a.id())) attacks.add(a.id());
+        move.addAll(attacks);
+        assertEquals(59, move.size());
         assertEquals(move, new TreeSet<>(idx.animated()));
         for (String id : idx.styled()) {
             BufferedImage now = png(SkillIconIndex.stillPath(id)), old = png(SkillIconIndex.followerOldPath(id));
@@ -53,6 +58,10 @@ class FollowerIconsTest {
             if (!strip) continue;
             BufferedImage s = png(SkillIconIndex.stripPath(id));
             assertTrue(s.getWidth() == 32 && s.getHeight() == 32 * SkillIconIndex.MAX_FRAMES, id);
+            Set<Integer> frames = new TreeSet<>();
+            for (int i = 0; i < SkillIconIndex.MAX_FRAMES; i++) frames.add(Arrays.hashCode(frame(s, i)));
+            assertTrue(frames.size() > 8, id + " hardly moves");
+            if (attacks.contains(id)) continue;
             boolean found = false;
             for (int i = 0; i < SkillIconIndex.MAX_FRAMES; i++) found |= Arrays.equals(frame(now, 0), frame(s, i));
             assertTrue(found, id + ": the still picture is no frame of its strip");
