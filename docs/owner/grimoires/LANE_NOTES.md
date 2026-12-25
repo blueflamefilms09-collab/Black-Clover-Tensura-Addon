@@ -110,6 +110,7 @@ The owner: the new books look choppy and pixelated in the inventory and when hel
 
 - **REPLACED:** the covers of 44 named owners by books drawn after their own in the anime, see CANON_BOOKS.md (`tools/blender/grimoire_canon.py`, up to six colours each). Redrawn a third time after the owner's "you're just skimming": Asta is soot-black
   and in tatters, Karna has no straps, Rades has a thin book (new body `thin` in `mesh.txt`, for him alone), Gadjah, Fuegoleon, Lemiel, Mars and most others are laid out as in their picture.
+- **REPLACED:** the near-black five-leaf on Asta's own book by a worn brown one (owner: "Make it a bit brighter"). Only his book.
 - **NEW:** the metal of a redrawn cover stands up from the leather (chains, vines, frames, bones), and the leaves stand on it. In a slot it lies flat, there it would be thinner than a dot.
 - **NEW:** a soft light round every book, behind it, in the colour of its magic; 32 owners have the light the anime shows (`BookPalette.OWNER_GLOW`).
 - **REPLACED:** the left page of all magics: one engraved drawing with light and shade (`tools/blender/grimoire_plates.py`). New drawings: sword, anti-magic, sand (dunes), time (hourglass), dream (dream catcher), ash, cotton, game. Those eight wear them on the cover too.

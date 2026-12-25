@@ -104,7 +104,7 @@ stone bound stone great
 vine tall moss great
 vortex silk calf
 wing tall silk
-canon_asta torn soot own 35281f 4a3e34 0d0908 15100d 5c4836 7a6248 070505 0.00 0.00 0.80
+canon_asta torn soot own 35281f 4a3e34 0d0908 15100d 5c4836 7a6248 5e4c42 0.00 0.00 0.80
 canon_fuegoleon bound calf own 982a1c c09644 5e1410 7c2016 - - ce9c40 0.00 0.00 0.80
 canon_mereoleona silk calf great d83018 f7a83c e8551e - - - f9b648 0.00 0.00 0.75
 canon_leopold bound calf great c8402a f0a43a - - - - f6b444 0.00 0.00 0.75

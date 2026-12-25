@@ -174,7 +174,7 @@ def volute(p, x, y, r, a0, turns, w, f=1, eye=.16):
 
 
 # ------------------------------------------------------------------ Asta
-@book("asta", "anti_magic", "torn", "soot", "hand", 5, 0x35281F, 0x4A3E34, 0x0D0908, 0x15100D, 0x5C4836, 0x7A6248, leaves=0x070505, at=(0, 0, .80))
+@book("asta", "anti_magic", "torn", "soot", "hand", 5, 0x35281F, 0x4A3E34, 0x0D0908, 0x15100D, 0x5C4836, 0x7A6248, leaves=0x5E4C42, at=(0, 0, .80))
 def _(c):
     k, g, b, h, r = c.two, c.tri, c.qua, c.qui, random.Random(23 if c.front else 41)      # cracks, burnt rims, rubbed hide, bare threads
     def rag(x0, y0, x1, y1, n, depth): return [(x0 + (x1 - x0) * i / n + r.uniform(-.1, .1), y0 + (y1 - y0) * i / n + r.uniform(-.1, .1)) for i in range(n + 1)]
