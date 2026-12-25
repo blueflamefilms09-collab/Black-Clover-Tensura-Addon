@@ -9,6 +9,7 @@ import io.github.manasmods.manascore.skill.api.SkillAPI;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
@@ -19,7 +20,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.client.event.ToastAddEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** The game half of the Soul Forge screen: it asks and draws, the server decides ({@link SoulForgeMenu}). Drawn by {@link ForgePages}, scaled to the window. Only the player looking at it pays: about 700 quads a frame. */
 public final class ForgeMenuScreen extends Screen {
@@ -38,7 +44,14 @@ public final class ForgeMenuScreen extends Screen {
         m.core = AvatarItems.coreStack();
     }
 
-    public static void register() { SoulForgeMenu.clientView = ForgeMenuScreen::onView; }
+    public static void register() { SoulForgeMenu.clientView = ForgeMenuScreen::onView; NeoForge.EVENT_BUS.addListener(ForgeMenuScreen::onToast); }
+
+    /** Advancement pop-ups would cover the new Ultimate: they wait until the screen is closed. */
+    private static final List<Toast> HELD = new ArrayList<>();
+    private static boolean holding;
+    private static void onToast(ToastAddEvent e) { if (holding) { HELD.add(e.getToast()); e.setCanceled(true); } }
+    @Override public void removed() { holding = false; HELD.forEach(minecraft.getToasts()::addToast); HELD.clear(); super.removed(); }
+
 
     private static void onView(SoulForgeMenu.View v) {
         Minecraft mc = Minecraft.getInstance();
@@ -69,6 +82,7 @@ public final class ForgeMenuScreen extends Screen {
     @Override protected void init() {
         s = Math.min(width / ArtInk.W, height / ArtInk.H); ox = (width - ArtInk.W * s) / 2; oy = (height - ArtInk.H * s) / 2;
         pages.k.left = -ox / s; pages.k.top = -oy / s; pages.k.right = ArtInk.W + ox / s; pages.k.bottom = ArtInk.H + oy / s;
+        holding = true;
         if (!opened) { opened = true; sound(SoundEvents.AMETHYST_BLOCK_RESONATE, .6f, 1); }
     }
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float p) { }

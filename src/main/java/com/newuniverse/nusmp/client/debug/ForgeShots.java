@@ -41,7 +41,7 @@ final class ForgeShots {
     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
     static int next(Minecraft mc, Player p) {
         int s = step++;
-        mc.getToasts().clear();
+        if (s < 1) mc.getToasts().clear();
         if (s == -1) {
             for (String c : new String[]{"clear @s", "kill @e[type=!minecraft:player]", "time set noon"}) mc.player.connection.sendCommand(c);
             server(mc, p, sp -> {
