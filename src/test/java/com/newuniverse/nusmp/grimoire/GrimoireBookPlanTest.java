@@ -95,7 +95,9 @@ class GrimoireBookPlanTest {
             assertNotNull(GrimoireCover.valueOf(b.cover), b.name());
             BookLook look = BookLook.resolve("THREE_LEAF", "FLAME", b.id(), 1234);
             assertEquals(b.cover, look.emblem());
-            assertEquals(b.coverColor, look.coverColor(), "canon books are exact, never varied per owner");
+            assertEquals(BookLook.resolve("THREE_LEAF", "FLAME", b.id(), 0), look, "canon books are exact, never varied per owner");
+            BookPalette.fitted = false;                                                  // visual.greatCovers off: the colours of before
+            try { assertEquals(b.coverColor, BookLook.resolve("THREE_LEAF", "FLAME", b.id(), 1234).coverColor(), b.name()); } finally { BookPalette.fitted = true; }
             assertSame(b, CanonBook.byId(b.id().toUpperCase()));
         }
     }
