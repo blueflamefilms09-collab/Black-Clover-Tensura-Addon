@@ -96,9 +96,11 @@ final class LookShot {
     private static int told;
     /** Who heals or hurts a follower that only stands there: the first cases with the code that did it. */
     private static void told(LivingEntity who, String what) {
-        if (!(who instanceof GachaFollowerEntity f) || f.level().isClientSide || ++told > 40) return;
-        StringBuilder sb = new StringBuilder(f.cardInfo().id()).append(" tick ").append(f.tickCount).append(" health ").append(f.getHealth()).append('/').append(f.getMaxHealth()).append(' ').append(what);
+        if (!(who instanceof GachaFollowerEntity f) || f.level().isClientSide) return;
         StackTraceElement[] st = new Throwable().getStackTrace();
+        for (StackTraceElement x : st) if (x.getMethodName().equals("syncEnergy")) return;            // Tensura raises the health with the EP right after the call: known
+        if (++told > 60) return;
+        StringBuilder sb = new StringBuilder(f.cardInfo().id()).append(" tick ").append(f.tickCount).append(" health ").append(f.getHealth()).append('/').append(f.getMaxHealth()).append(' ').append(what);
         for (int i = 2, n = 0; i < st.length && n < 9; i++) if (!st[i].getClassName().contains("neoforged")) { sb.append(" < ").append(st[i].getClassName().replaceAll(".*\\.", "")).append('.').append(st[i].getMethodName()); n++; }
         com.mojang.logging.LogUtils.getLogger().info("[clientshot] {}", sb);
     }
