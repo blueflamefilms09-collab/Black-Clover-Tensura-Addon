@@ -104,3 +104,6 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Fixed, the tail while swimming, crawling or gliding:** it stood straight up and curled towards the head (into the open elytra); it now trails behind, just above the legs. With a folded elytra it comes out between the two wings.
   Same cost as above. Crawling checked in a one block gap: the tip stays under the roof. Pictures `cattail_12` to `cattail_22`.
 - **TR Nightmares is optional:** not in `neoforge.mods.toml`, the mixin is `@Pseudo` with `require = 0`; the server smoke test and the client pictures of the tail ran without it.
+- **Fixed, the server check that failed now and then (`hero.weapon.bow`, "does not find the husk eight blocks ahead"):** a new player starts turned by a random 0 to 6.28 degrees and the aim follows the head, but the test only straightened
+  the body (`setYRot`). From about 5.35 degrees on the shot passes the husk, so about 15 % of runs failed, on any branch (13 of the recent runs looked at). `SelfTests.player` and `standIn` now always hand out a player that looks exactly
+  south, which steadies every self-test that uses them. Test code only: the bow itself was never wrong. Checked by sweeping the head from 0 to 6.3 degrees on a server: hit up to 5.3, miss from 5.4.
