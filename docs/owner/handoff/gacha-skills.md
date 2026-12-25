@@ -79,3 +79,6 @@ Pack Alpha has an icon, so their own moving icon shows only in the skill menu, n
 The approved stills stay at `textures/skill/<id>.png` and show when `skillIcons` animations are off. The client option is `skillIcons.movingAttackIcons` (default true). It has a new name because b1991 may have saved `attackIcons = false`. Cost: at most the icons on the screen upload one 32x32 frame every 3 ticks.
 Changelog line: "The ability keys show the moving icon of the attack you scrolled to for three follower skills (`skillIcons.movingAttackIcons`)."
 Seen in the game (client run 51739751893, `in_mod/attack_icons_moving.*`): all 21 move on the keys beside the right name. **Use `v7.35.2-b2001`** (build and smoke green; jar 492,656,785 bytes); it replaces b1991 as the recommended download.
+
+## The 30 newer cards, group 1 (previews only, nothing in the mod)
+Folders in `docs/owner/art/follower_rework/`: `world_tree_guardian`, `eclipse_queen`, `heavenpiercer`, `primordial_dragon` (version A two legs, version B four legs), `grace_of_the_first_dawn`. Each has the look, weapon, one signature effect, `KIT.md` (8 skills, no numbers) and `DESIGN.md`. Waiting for the owner: yes or changes per follower, and dragon A or B. Three looks use 88 to 95 cubes instead of the 80 of STANDARD.md; decide before the port. Earlier rounds are kept in `round1/` and `round2/`.

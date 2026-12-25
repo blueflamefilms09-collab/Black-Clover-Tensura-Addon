@@ -1,0 +1,70 @@
+{
+ "sway_tail_root": {
+  "file": "parts",
+  "cubes": 8
+ },
+ "sway_tail_mid": {
+  "file": "parts",
+  "cubes": 8
+ },
+ "sway_curls": {
+  "file": "parts",
+  "cubes": 2
+ },
+ "sway_braid": {
+  "file": "parts",
+  "cubes": 1
+ },
+ "sway_earrings": {
+  "file": "parts",
+  "cubes": 2
+ },
+ "sway_mantle_low": {
+  "file": "parts",
+  "cubes": 4
+ },
+ "sway_mantle_top": {
+  "file": "parts",
+  "cubes": 4
+ },
+ "sway_wing_r": {
+  "file": "parts",
+  "cubes": 7
+ },
+ "sway_wing_l": {
+  "file": "parts",
+  "cubes": 7
+ },
+ "float_shard_0": {
+  "file": "parts",
+  "cubes": 2
+ },
+ "float_shard_1": {
+  "file": "parts",
+  "cubes": 2
+ },
+ "float_shard_2": {
+  "file": "parts",
+  "cubes": 2
+ },
+ "sway_lapel": {
+  "file": "armour",
+  "cubes": 2
+ },
+ "sway_front": {
+  "file": "armour",
+  "cubes": 3
+ },
+ "sway_coat": {
+  "file": "armour",
+  "cubes": 5
+ },
+ "sway_coat_end": {
+  "file": "armour",
+  "cubes": 3
+ },
+ "sway_chain": {
+  "file": "armour",
+  "cubes": 1
+ }
+}

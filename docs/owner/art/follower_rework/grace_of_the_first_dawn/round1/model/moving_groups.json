@@ -1,0 +1,130 @@
+{
+ "fringe": {
+  "piece": "parts",
+  "bone": "armorHead",
+  "cubes": [
+   0,
+   1
+  ]
+ },
+ "locks_front": {
+  "piece": "parts",
+  "bone": "armorHead",
+  "cubes": [
+   2,
+   7
+  ]
+ },
+ "locks_side": {
+  "piece": "parts",
+  "bone": "armorHead",
+  "cubes": [
+   8,
+   13
+  ]
+ },
+ "hair_fall": {
+  "piece": "parts",
+  "bone": "armorHead",
+  "cubes": [
+   14,
+   20
+  ]
+ },
+ "crown": {
+  "piece": "parts",
+  "bone": "armorHead",
+  "cubes": [
+   21,
+   32
+  ]
+ },
+ "brow_gem": {
+  "piece": "parts",
+  "bone": "armorHead",
+  "cubes": [
+   33,
+   33
+  ]
+ },
+ "earrings": {
+  "piece": "parts",
+  "bone": "armorHead",
+  "cubes": [
+   34,
+   35
+  ]
+ },
+ "wing_r": {
+  "piece": "parts",
+  "bone": "armorBody",
+  "cubes": [
+   0,
+   9
+  ]
+ },
+ "wing_l": {
+  "piece": "parts",
+  "bone": "armorBody",
+  "cubes": [
+   10,
+   19
+  ]
+ },
+ "bodice": {
+  "piece": "armour",
+  "bone": "armorBody",
+  "cubes": [
+   0,
+   2
+  ]
+ },
+ "girdle": {
+  "piece": "armour",
+  "bone": "armorBody",
+  "cubes": [
+   3,
+   4
+  ]
+ },
+ "skirt_r": {
+  "piece": "armour",
+  "bone": "armorRightLeg",
+  "cubes": [
+   0,
+   2
+  ]
+ },
+ "train": {
+  "piece": "armour",
+  "bone": "armorBody",
+  "cubes": [
+   5,
+   7
+  ]
+ },
+ "sleeve_r": {
+  "piece": "armour",
+  "bone": "armorRightArm",
+  "cubes": [
+   0,
+   1
+  ]
+ },
+ "ribbon_r": {
+  "piece": "armour",
+  "bone": "armorBody",
+  "cubes": [
+   8,
+   10
+  ]
+ },
+ "ribbon_l": {
+  "piece": "armour",
+  "bone": "armorBody",
+  "cubes": [
+   11,
+   13
+  ]
+ }
+}
