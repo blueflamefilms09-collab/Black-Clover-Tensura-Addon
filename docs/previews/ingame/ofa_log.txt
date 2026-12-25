@@ -1,22 +1,22 @@
-[02:50:12] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
-[02:50:16] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
-[02:50:21] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 12
-[02:50:25] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
-[02:50:32] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip pull yaw 0 pitch 5 held 0 grace false zombies [dz 0.0 0.0 8.0 hp 0]
-[02:50:32] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: client sees zombies 1
-[02:50:47] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip hold yaw 0 pitch 5 held 92 grace false zombies [dz 0.0 0.0 8.0 hp 20]
-[02:50:48] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: client sees zombies 1
-[02:50:56] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: float held 0 flying true
-[02:50:58] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: float held 12 flying true
-[02:50:59] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense state on true toggled true inv false immune true time 0 effects []
-[02:50:59] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense flags entity true dimension false
-[02:50:59] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense immune now false
-[02:50:59] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense event canceled true amount 3.0 by Zombie['Zombie'/104, l='ServerLevel[clientshot]', x=-5.50, y=-60.00, z=5.69]
-[02:50:59] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense hit hurt false health 21.2 dodge rest 1759 mode SURVIVAL
-[02:51:00] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smoke held 0 zombies 1 blind 0
-[02:51:02] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smoke held 12 zombies 1 blind 1
-[02:51:17] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: fajin charge 8
-[02:51:19] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: gear 3 held 0 slowed 0
-[02:51:20] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: gear 3 held 12 slowed 1
-[02:51:20] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: evolved drive gear 4 overlay false drive true
-[02:51:21] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: evolved overlay gear 4 overlay true drive true
+[03:06:44] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
+[03:06:48] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
+[03:06:53] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 12
+[03:06:57] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
+[03:07:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip pull yaw 0 pitch 5 held 0 grace false zombies [dz 0.0 0.0 8.0 hp 0]
+[03:07:04] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: client sees zombies 1
+[03:07:19] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip hold yaw 0 pitch 5 held 82 grace false zombies [dz 0.0 0.0 8.0 hp 17]
+[03:07:20] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: client sees zombies 1
+[03:07:28] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: float held 0 flying true
+[03:07:30] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: float held 12 flying true
+[03:07:31] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense state on true toggled true inv false immune true time 0 effects []
+[03:07:31] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense flags entity true dimension false
+[03:07:31] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense immune now false
+[03:07:31] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense event canceled true amount 3.0 by Zombie['Zombie'/95, l='ServerLevel[clientshot]', x=-0.50, y=-60.00, z=16.42]
+[03:07:31] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: sense hit hurt false health 21.2 dodge rest 1754 mode SURVIVAL
+[03:07:32] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smoke held 0 zombies 1 blind 0
+[03:07:34] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smoke held 12 zombies 1 blind 1
+[03:07:49] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: fajin charge 8
+[03:07:51] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: gear 3 held 0 slowed 0
+[03:07:52] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: gear 3 held 12 slowed 1
+[03:07:52] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: evolved drive gear 4 overlay false drive true
+[03:07:53] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: evolved overlay gear 4 overlay true drive true
