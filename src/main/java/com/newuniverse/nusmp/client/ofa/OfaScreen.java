@@ -39,7 +39,7 @@ public final class OfaScreen extends Screen {
     @Override public boolean isPauseScreen() { return false; }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partial) {
         ManasSkillInstance inst = OfaClient.skill();
         if (inst == null || minecraft == null || minecraft.player == null) { onClose(); return; }
         super.renderBackground(g, mouseX, mouseY, partial);
@@ -128,8 +128,6 @@ public final class OfaScreen extends Screen {
         if (!master) g.drawCenteredString(font, "at 100%", 378, 225, 0xFF5C746E);
         g.pose().popPose();
     }
-
-    @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partial) {}
 
     @Override
     public boolean mouseClicked(double x, double y, int button) {
