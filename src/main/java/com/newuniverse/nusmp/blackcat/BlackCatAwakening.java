@@ -37,7 +37,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Why: the rules of Black Thunder Awakening, decided on the server; every number is in {@link BlackCatConfig}. Close range only: the dash, the claw and a jump to one neighbour, never a bolt.
+ * Why: the rules of Black Thunder, decided on the server; every number is in {@link BlackCatConfig}. Close range only: the dash, the claw and a jump to one neighbour, never a bolt.
  * Cost: per awakened player one aura write and one effect packet a second; a hit looks at mobs within 3 blocks, a dash once along at most 8 blocks.
  */
 public final class BlackCatAwakening {

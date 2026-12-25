@@ -31,16 +31,16 @@ public final class BlackCatSkills {
                     "Press: melt into the shadows for 8 seconds. Foes lose sight of you (bosses do not) and your first hit does 50% more damage, which ends it. 30 second wait."), BlackCatArts::prowl),
             TIGER_INSTINCT = art(3, true, SkillType.INTRINSIC, SkillText.of("tiger_instinct", "Tiger Instinct",
                     "Passive, always on. Lightning does half damage to you. Sprint jumps carry you 30% further and your first hit after landing does 20% more. 1 hit in 5 strikes with black lightning for 4 more damage."), null),
-            PREDATORS_MARK = art(3, false, SkillType.INTRINSIC, SkillText.of("predators_mark", "Predator's Mark",
+            PREDATORS_MARK = art(3, false, SkillType.INTRINSIC, SkillText.of("predators_mark", "Predator Mark",
                     "Passive, always on. Every hit in a row on the same foe adds 5% damage, up to 25%. Lost when you hit another foe or wait 10 seconds."), null),
             STORM_CHARGE = art(4, false, SkillType.INTRINSIC, SkillText.of("storm_charge", "Storm Charge",
                     "Passive, always on. Every 10 blocks you sprint store a charge, up to 3. Your next hit lets them all go for 6 lightning damage each. They fade 15 seconds after you stop."), null),
-            CELESTIAL_INSTINCT = art(5, true, SkillType.INTRINSIC, SkillText.of("celestial_instinct", "Celestial Instinct",
+            CELESTIAL_INSTINCT = art(5, true, SkillType.INTRINSIC, SkillText.of("celestial_instinct", "Sky Instinct",
                     "Passive, always on. Lightning cannot hurt you. A killing blow leaves you at 1 health instead, once every 10 minutes."), null),
             CELESTIAL_ROAR = art(5, false, SkillType.EXTRA, SkillText.of("celestial_roar", "Celestial Roar",
                     "Press: the tiger roars. Every foe within 8 blocks is slowed and weakened for 5 seconds. 45 second wait."), BlackCatArts::roar),
-            SOVEREIGNS_DOMAIN = art(6, false, SkillType.INTRINSIC, SkillText.of("sovereigns_domain", "Sovereign's Domain",
-                    "Passive. While Black Thunder Awakening is on, lightning strikes the nearest foe within 10 blocks every second for 8 damage."), null);
+            SOVEREIGNS_DOMAIN = art(6, false, SkillType.INTRINSIC, SkillText.of("sovereigns_domain", "Thunder Domain",
+                    "Passive. While Black Thunder is on, lightning strikes the nearest foe within 10 blocks every second for 8 damage."), null);
 
     private static DeferredHolder<ManasSkill, BlackCatArtSkill> art(int rank, boolean trait, SkillType type, SkillText text, BiConsumer<ServerPlayer, ManasSkillInstance> press) {
         DeferredHolder<ManasSkill, BlackCatArtSkill> skill = NUSkills.SKILLS.register(text.id(), () -> new BlackCatArtSkill(type, text, press));

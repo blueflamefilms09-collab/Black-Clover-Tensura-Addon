@@ -67,7 +67,7 @@ public class BlackCatConfig extends ManasConfig {
     @Comment("Step 3: a killing blow leaves 1 HP, once per this many seconds. 0 = off.")
     public int deathsEdgeWaitSeconds = 600;
 
-    @Comment("Step 3: the Black Thunder Awakening skill. false = nobody has it.")
+    @Comment("Step 3: the Black Thunder skill. false = nobody has it.")
     public boolean awakening = true;
     public int awakeningSeconds = 30;
     @Comment("The same for a Thunder Sovereign.")
@@ -94,7 +94,7 @@ public class BlackCatConfig extends ManasConfig {
     public int fangHealStopSeconds = 5;
     public int fangWaitSeconds = 12;
 
-    @Comment("The race skills (one new skill a rank, and the instincts that name the traits). false = none of them, only the traits and Black Thunder Awakening.")
+    @Comment("The race skills (one new skill a rank, and the instincts that name the traits). false = none of them, only the traits and Black Thunder.")
     public boolean raceSkills = true;
     @Comment("Rank 1, Cat Reflex: chance to dodge a hit (0.1 = 10%), at most once per wait.")
     public double reflexChance = 0.1;
@@ -103,7 +103,7 @@ public class BlackCatConfig extends ManasConfig {
     public int prowlSeconds = 8;
     public double prowlHit = 0.5;
     public int prowlWaitSeconds = 30;
-    @Comment("Rank 3, Predator's Mark: extra damage per hit in a row on the same foe, how many count, seconds until it is lost.")
+    @Comment("Rank 3, Predator Mark: extra damage per hit in a row on the same foe, how many count, seconds until it is lost.")
     public double markPerHit = 0.05;
     public int markMax = 5;
     public int markSeconds = 10;
@@ -116,7 +116,7 @@ public class BlackCatConfig extends ManasConfig {
     public double roarRange = 8;
     public int roarSeconds = 5;
     public int roarWaitSeconds = 45;
-    @Comment("Rank 6, Sovereign's Domain: while awakened, one foe in range is struck every second.")
+    @Comment("Rank 6, Thunder Domain: while awakened, one foe in range is struck every second.")
     public double domainRange = 10;
     public double domainDamage = 8;
 

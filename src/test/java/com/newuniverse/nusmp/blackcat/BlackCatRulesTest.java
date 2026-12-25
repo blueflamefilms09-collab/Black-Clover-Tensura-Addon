@@ -59,4 +59,15 @@ class BlackCatRulesTest {
         assertEquals(5, BlackCatRules.marks(4, true, 200, 200));
         assertEquals(0, BlackCatRules.marks(4, true, 201, 200));
     }
+
+    /** Tensura's skill list cuts a name after 14 letters. */
+    @Test
+    void everySkillNameFitsTensurasList() throws java.io.IOException {
+        String lang = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/resources/assets/anime_multiverse/lang/en_us.json"));
+        for (String id : new String[]{"black_thunder_awakening", "cat_instinct", "cat_reflex", "shadow_prowl", "tiger_instinct", "predators_mark", "storm_charge", "celestial_instinct", "celestial_roar", "sovereigns_domain"}) {
+            var m = java.util.regex.Pattern.compile("\"anime_multiverse\\.skill\\." + id + "\": \"([^\"]+)\"").matcher(lang);
+            assertTrue(m.find(), id + " has no name");
+            assertTrue(m.group(1).length() <= 14, m.group(1) + " is cut in Tensura's list");
+        }
+    }
 }

@@ -284,7 +284,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
         blocks(new Vector3f(feet).add(0, 0.2f, 0), seg(age, 9, duration), 8, 1.4f * p, 0.09f * p, seed);
     }
 
-    /** Predator's Mark: one more claw slash across the foe for every hit in a row; the newest is torn open, the fifth closes a ring round them. */
+    /** Predator Mark: one more claw slash across the foe for every hit in a row; the newest is torn open, the fifth closes a ring round them. */
     private void mark(Vector3f feet, float age, float duration, float p) {
         int n = Mth.clamp((int) p, 1, 5);
         float tall = Math.max(0.6f, (p - (int) p) * 10), size = Mth.clamp(tall / 1.9f, 0.6f, 2.6f), k = 1 - ease(seg(age, duration - 6, duration));
@@ -360,7 +360,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
         blocks(new Vector3f(feet).add(0, 0.1f, 0), seg(age, 7, 22), 12, 4f * p, 0.13f, seed);
     }
 
-    /** Sovereign's Domain: a broken ring of black thunder on the ground at the edge of her reach, crowned with eight spikes that breathe. */
+    /** Thunder Domain: a broken ring of black thunder on the ground at the edge of her reach, crowned with eight spikes that breathe. */
     private void domain(Vector3f feet, float age, float duration, float p, long beat) {
         float k = Math.min(ease(age / 4f), ease((duration - age) / 4f)), clock = age * Mth.TWO_PI / 20f, r = 10 * p;
         for (int i = 0; i < 8; i++) {
