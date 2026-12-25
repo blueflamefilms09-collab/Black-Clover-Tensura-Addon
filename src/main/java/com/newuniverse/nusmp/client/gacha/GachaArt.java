@@ -44,25 +44,5 @@ public final class GachaArt {
         g.blit(tex, x, y, w, h, 0f, 0f, 640, 896, 1024, 1024);
     }
 
-    /** 6.81.0: caution tape across a card that is still a work in progress (drawn at the same x, y, h as draw). */
-    public static void drawWip(GuiGraphics g, int x, int y, int h) {
-        int w = h * 5 / 7, bh = Math.max(10, h / 7), cy = y + h / 2 - bh / 2;
-        g.enableScissor(x, y, x + w, y + h);
-        var pose = g.pose();
-        pose.pushPose();
-        pose.translate(x + w / 2f, y + h / 2f, 0);
-        pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-24f));
-        pose.translate(-(x + w / 2f), -(y + h / 2f), 0);
-        int x0 = x - h / 3, x1 = x + w + h / 3;
-        g.fill(x0, cy, x1, cy + bh, 0xFFF2C400);
-        for (int sx = x0 - bh; sx < x1; sx += bh) for (int j = 0; j < bh; j++) g.fill(Math.max(x0, sx + j), cy + j, Math.min(x1, sx + j + bh / 2), cy + j + 1, 0xFF1A1A1A);
-        g.fill(x0, cy - 1, x1, cy, 0xFF1A1A1A); g.fill(x0, cy + bh, x1, cy + bh + 1, 0xFF1A1A1A);
-        var font = net.minecraft.client.Minecraft.getInstance().font;
-        g.fill(x + w / 2 - 33, cy + bh / 2 - 5, x + w / 2 + 33, cy + bh / 2 + 5, 0xFFF2C400);
-        g.drawCenteredString(font, "WORK IN PROGRESS", x + w / 2, cy + bh / 2 - 4, 0xFF1A1A1A);
-        pose.popPose();
-        g.disableScissor();
-    }
-
     public static int width(int h) { return h * 5 / 7; }
 }

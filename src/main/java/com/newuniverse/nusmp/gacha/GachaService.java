@@ -197,14 +197,21 @@ public final class GachaService {
                 GachaState.Got got = s.add(c.id(), r);
                 if (got == GachaState.Got.NEW && r.ordinal() >= GachaRules.Rarity.UR.ordinal()) p.getServer().getPlayerList().broadcastSystemMessage(Component.literal(p.getName().getString() + " drew " + c.name() + " (" + r + ")!").withStyle(ChatFormatting.GOLD), false);
                 if (NUConfig.GACHA_WIP_CARDS.get() && GachaCards.isWip(GachaCards.index(c.id()))) p.sendSystemMessage(Component.literal("[Gacha] " + c.name() + " is a work in progress: the card is yours, but it does not summon anything yet.").withStyle(ChatFormatting.YELLOW));
-                return new GachaNet.Result(ord, GachaCards.index(c.id()), got.ordinal(), c.name());
+                return new GachaNet.Result(ord, GachaCards.index(c.id()), got.ordinal(), c.name(), ItemStack.EMPTY);
             }
         }
-        if (r == GachaRules.Rarity.EX) { s.addShards(5000); give(p, new ItemStack(Items.NETHER_STAR, 3)); return new GachaNet.Result(ord, -1, 3, "Genesis Draw: 3 Nether Stars, 5000 Fate Shards"); }
+        if (r == GachaRules.Rarity.EX) { s.addShards(5000); give(p, new ItemStack(Items.NETHER_STAR, 3)); return new GachaNet.Result(ord, -1, 3, "Genesis Draw: 3 Nether Stars, 5000 Fate Shards", new ItemStack(Items.NETHER_STAR, 3)); }
         ItemStack st = itemFor(p, r);
-        String shown = st.getCount() + "x " + st.getHoverName().getString();      // 6.77.0 (owner: "0 times air"): read the name BEFORE give(), the inventory empties the stack it takes
+        String shown = st.getCount() + "x " + st.getHoverName().getString(); ItemStack seen = st.copy();      // 6.77.0 (owner: "0 times air"): read the name BEFORE give(), the inventory empties the stack it takes
         give(p, st);
-        return new GachaNet.Result(ord, -1, 3, shown);
+        return new GachaNet.Result(ord, -1, 3, shown.length() > 80 ? shown.substring(0, 80) : shown, seen);
+    }
+
+    /** Admin test ({@code /multiverse gacha show}): the menu and the animation of one prize; nothing is paid or given. */
+    static void show(ServerPlayer p, GachaRules.Rarity r) {
+        ItemStack st = r == GachaRules.Rarity.EX ? new ItemStack(Items.NETHER_STAR, 3) : itemFor(p, r);
+        sendView(p, true);
+        GachaNet.send(p, new GachaNet.Reveal(density(p), List.of(new GachaNet.Result(r.ordinal(), -1, 3, r == GachaRules.Rarity.EX ? "Genesis Draw: 3 Nether Stars, 5000 Fate Shards" : st.getCount() + "x " + r, st))));
     }
 
     private static void give(ServerPlayer p, ItemStack st) { if (!p.getInventory().add(st)) p.drop(st, false); }
@@ -223,11 +230,14 @@ public final class GachaService {
         return st;
     }
 
+    /** What n rolls cost this player here and now, in magicule. */
+    private static double price(ServerPlayer p, int n, GachaStageRules.Table tbl) { return GachaStageRules.cost(tbl, EnergyHelper.getMaxMagicule(p), n) * (widePays(p) ? com.newuniverse.nusmp.density.MagicDensity.WIDE_COST_MULT : 1); }
+
     private static boolean pay(ServerPlayer p, int n, GachaStageRules.Table tbl) {
         if (p.isCreative()) return true;
         var ex = TensuraStorages.getExistenceFrom(p);
         if (ex == null) return false;
-        double c = GachaStageRules.cost(tbl, EnergyHelper.getMaxMagicule(p), n) * (widePays(p) ? com.newuniverse.nusmp.density.MagicDensity.WIDE_COST_MULT : 1);
+        double c = price(p, n, tbl);
         if (ex.getMagicule() < c) return false;
         ex.setMagicule(ex.getMagicule() - c);
         ex.markDirty();
@@ -363,9 +373,13 @@ public final class GachaService {
         long now = p.level().getGameTime();
         List<GachaNet.Slot> slots = new ArrayList<>();
         for (GachaCards.Card c : GachaCards.ALL) slots.add(new GachaNet.Slot(s.stars(c.id()), (int) (s.recoverLeft(c.id(), now) / 20), s.active(c.id())));
-        double mp = 0, max = 0;
-        try { var ex = TensuraStorages.getExistenceFrom(p); if (ex != null) mp = ex.getMagicule(); max = EnergyHelper.getMaxMagicule(p); } catch (RuntimeException | LinkageError ignored) { }
-        GachaNet.send(p, new GachaNet.View(open, density(p), stage(p).dailyCap() - s.rollsToday(GachaRules.dayOf(System.currentTimeMillis())), (int) Math.min(Integer.MAX_VALUE, s.shards()), s.pityUr(), s.pitySur(),
-                s.selected(), s.order(), (int) Math.max(0, (s.lastRoll() - now + 19) / 20), (int) mp, (int) max, slots, s.meta("wide") != 0L));
+        GachaStageRules.Table tbl = stage(p);
+        double mp = 0, max = 0, one = 0, ten = 0;
+        try { var ex = TensuraStorages.getExistenceFrom(p); if (ex != null) mp = ex.getMagicule(); max = EnergyHelper.getMaxMagicule(p); one = price(p, 1, tbl); ten = price(p, GachaRules.TEN, tbl); } catch (RuntimeException | LinkageError ignored) { }
+        List<Integer> pity = new ArrayList<>();
+        for (int k = 0; k < GachaStageRules.pity(tbl.stage()).length; k++) pity.add((int) s.meta("pf" + k));
+        GachaNet.send(p, new GachaNet.View(open, density(p), tbl.dailyCap() - s.rollsToday(GachaRules.dayOf(System.currentTimeMillis())), (int) Math.min(Integer.MAX_VALUE, s.shards()), s.pityUr(), s.pitySur(),
+                s.selected(), s.order(), (int) Math.max(0, (s.lastRoll() - now + 19) / 20), (int) mp, (int) max, slots, s.meta("wide") != 0L,
+                new GachaNet.More(tbl.stage().ordinal(), tbl.ceiling(), tbl.dailyCap(), tbl.tenPays(), mp, max, one, ten, pity)));
     }
 }

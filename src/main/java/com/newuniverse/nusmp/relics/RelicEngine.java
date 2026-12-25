@@ -315,9 +315,9 @@ public final class RelicEngine {
             ServerLevel level = p.serverLevel();
             level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.4f, 0.9f);
             FxRelic.ring(level, p.position(), 1.6, def.paletteGlow());
-            tell(p, def.cardName() + " is attuned to you (" + Attune.carried(p, null) + " of " + AttuneRules.CAP + ").", ChatFormatting.GOLD);
+            tell(p, def.cardName() + " is attuned to you (" + Attune.carried(p, null) + " of " + RelicPowerConfig.maxAttuned() + ").", ChatFormatting.GOLD);
         } else {
-            tell(p, "You can keep only " + AttuneRules.CAP + " relics attuned. Let one go first (/multiverse relic unattune).", ChatFormatting.RED);
+            tell(p, "You can keep only " + RelicPowerConfig.maxAttuned() + " relics attuned. Let one go first (/multiverse relic unattune).", ChatFormatting.RED);
         }
     }
 

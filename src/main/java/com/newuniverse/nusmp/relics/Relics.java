@@ -105,7 +105,7 @@ public final class Relics {
     /** One resistance a worn relic grants. */
     public record Resist(String id, double fraction) {}
 
-    /** What works on an entity right now (equipped, and attuned where needed, at most three attuned): its relics, flags, resistances, EP lift. */
+    /** What works on an entity right now (equipped, and attuned where needed, at most {@code relics.maxAttuned} attuned): its relics, flags, resistances, EP lift. */
     public record Loadout(List<Worn> active, Set<String> flags, List<Resist> resists, double epBonus) {
         public static final Loadout EMPTY = new Loadout(List.of(), Set.of(), List.of(), 0.0);
     }
@@ -264,7 +264,7 @@ public final class Relics {
             needs[i] = worn.get(i).def().needsAttunement() && !worn.get(i).def().isPairLeft();      // 1.29.0: the left half of a pair does not use up a place of its own
             mine[i] = Attune.isMine(worn.get(i).stack(), e);
         }
-        boolean[] ok = AttuneRules.working(needs, mine, AttuneRules.CAP);
+        boolean[] ok = AttuneRules.working(needs, mine, RelicPowerConfig.maxAttuned());
         for (int i = 0; i < n; i++) if (worn.get(i).def().isPairLeft()) ok[i] = !worn.get(i).def().needsAttunement() || mine[i];      // it answers to its own attunement (set together with the right half)
         List<Worn> active = new ArrayList<>(n);
         Set<String> flags = new HashSet<>();

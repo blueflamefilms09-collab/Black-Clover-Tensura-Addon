@@ -9543,5 +9543,20 @@
         "stream": false
       }
     ]
-  }
+  },
+  "gacha.tab": {"sounds": [{"name": "anime_multiverse:gacha/tab", "stream": false}]},
+  "gacha.open": {"sounds": [{"name": "anime_multiverse:gacha/open", "stream": false}]},
+  "gacha.spin": {"sounds": [{"name": "anime_multiverse:gacha/spin", "stream": false}]},
+  "gacha.star": {"sounds": [{"name": "anime_multiverse:gacha/star", "stream": false}]},
+  "gacha.step": {"sounds": [{"name": "anime_multiverse:gacha/step", "stream": false}]},
+  "gacha.land": {"sounds": [{"name": "anime_multiverse:gacha/land", "stream": false}]},
+  "gacha.flip": {"sounds": [{"name": "anime_multiverse:gacha/flip", "stream": false}]},
+  "gacha.win_low": {"sounds": [{"name": "anime_multiverse:gacha/win_low_1", "stream": false}, {"name": "anime_multiverse:gacha/win_low_2", "stream": false}, {"name": "anime_multiverse:gacha/win_low_3", "stream": false}]},
+  "gacha.win_sr": {"sounds": [{"name": "anime_multiverse:gacha/win_sr_1", "stream": false}, {"name": "anime_multiverse:gacha/win_sr_2", "stream": false}, {"name": "anime_multiverse:gacha/win_sr_3", "stream": false}]},
+  "gacha.win_ssr": {"sounds": [{"name": "anime_multiverse:gacha/win_ssr_1", "stream": false}, {"name": "anime_multiverse:gacha/win_ssr_2", "stream": false}, {"name": "anime_multiverse:gacha/win_ssr_3", "stream": false}]},
+  "gacha.win_sssr": {"sounds": [{"name": "anime_multiverse:gacha/win_sssr_1", "stream": false}, {"name": "anime_multiverse:gacha/win_sssr_2", "stream": false}]},
+  "gacha.win_ur": {"sounds": [{"name": "anime_multiverse:gacha/win_ur", "stream": false}]},
+  "gacha.win_sur": {"sounds": [{"name": "anime_multiverse:gacha/win_sur", "stream": false}]},
+  "gacha.win_ex": {"sounds": [{"name": "anime_multiverse:gacha/win_ex", "stream": false}]},
+  "gacha.menu_music": {"sounds": [{"name": "anime_multiverse:gacha/menu_music", "stream": true}]}
 }

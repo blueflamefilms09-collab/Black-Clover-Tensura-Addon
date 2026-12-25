@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.client.gacha;
 
+import com.newuniverse.nusmp.client.gacha.menu.GachaMenuScreen;
+import com.newuniverse.nusmp.client.gacha.menu.GachaSounds;
 import com.newuniverse.nusmp.gacha.GachaEntities;
 import com.newuniverse.nusmp.gacha.GachaNet;
 import net.minecraft.client.Minecraft;
@@ -24,18 +26,21 @@ public final class GachaClient {
         GachaNet.clientReveal = GachaClient::onReveal;
         GachaStarFx.init();
         GachaRevealHud.init();
+        GachaSounds.init();
     }
 
     private static void onView(GachaNet.View v) {
         view = v;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
-        if (!(mc.screen instanceof GachaScreen) && v.open()) mc.setScreen(new GachaScreen());
+        if (mc.screen instanceof GachaMenuScreen s) s.view(v);
+        else if (!(mc.screen instanceof GachaScreen) && v.open()) mc.setScreen(GachaStarConfig.newMenu() ? new GachaMenuScreen() : new GachaScreen());
     }
 
     private static void onReveal(GachaNet.Reveal r) {
         reveal = r;
         revealAt = System.nanoTime();
+        if (Minecraft.getInstance().screen instanceof GachaMenuScreen s) { s.show(r); return; }      // 7.46.0: the open menu plays the whole show
         if (GachaStarFx.start(r)) return;                            // 6.22.0: the star presents it, then openRevealScreen()
         openRevealScreen();
     }
@@ -45,7 +50,8 @@ public final class GachaClient {
         revealAt = System.nanoTime();
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen instanceof GachaScreen) return;           // the open menu draws the reveal itself
-        if (GachaStarConfig.resultMenu()) mc.setScreen(new GachaScreen());           // the old behaviour, behind gachaResultMenu
+        if (GachaStarConfig.resultMenu() && GachaStarConfig.newMenu() && view != null) { GachaMenuScreen s = new GachaMenuScreen(); mc.setScreen(s); s.show(reveal); }
+        else if (GachaStarConfig.resultMenu()) mc.setScreen(new GachaScreen());      // the old behaviour, behind gachaResultMenu
         else GachaRevealHud.show(reveal);                                            // 6.40.0: a strip of cards on the HUD, no menu
     }
 

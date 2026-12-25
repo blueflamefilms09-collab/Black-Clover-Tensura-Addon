@@ -4,7 +4,7 @@ Owner request: "a relic's max damage should be locked to only be allowed when at
 
 A relic that needs attunement (`RelicDef.needsAttunement()`: Legend, God and Genesis relics written with `.attune()`, see `AttuneRules.REQUIRED_FROM`)
 and is held by someone it is NOT attuned to (never attuned, or attuned to another player) deals only 20% of its damage. The player it is attuned to
-gets the full figure, as before. Nothing else about attunement changed: the five-second sneak ritual, the cap of three, the pair rule (one ritual
+gets the full figure, as before. Nothing else about attunement changed: the five-second sneak ritual, the cap (three then, four since 7.45.0: `relics.maxAttuned`), the pair rule (one ritual
 attunes both halves), the Unbinding Seal and `/multiverse relic unattune` are as they were.
 
 ## What the code did before

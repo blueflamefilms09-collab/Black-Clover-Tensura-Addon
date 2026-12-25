@@ -139,8 +139,8 @@ public final class MobRelics {
             return false;
         }
         boolean attuneNeeded = def.needsAttunement() && !def.isPairLeft();
-        if (attuneNeeded && attunedCount(mob) >= AttuneRules.CAP) {
-            tell(p, mob.getDisplayName().getString() + " can keep only " + AttuneRules.CAP + " attuned relics.", ChatFormatting.RED);
+        if (attuneNeeded && attunedCount(mob) >= RelicPowerConfig.maxAttuned()) {
+            tell(p, mob.getDisplayName().getString() + " can keep only " + RelicPowerConfig.maxAttuned() + " attuned relics.", ChatFormatting.RED);
             return false;
         }
         ItemStack one = held.copyWithCount(1);

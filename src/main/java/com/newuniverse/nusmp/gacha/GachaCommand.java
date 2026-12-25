@@ -19,7 +19,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Why (rule 23): admin way to test the Unlimited Gacha without waiting for the day or the cooldown. {@code /multiverse gacha status|rolls <player> <n>|shards <player> <n>|cooldown <player>|reset <player>} (permission 2).
+ * Why (rule 23): admin way to test the Unlimited Gacha without waiting for the day or the cooldown. {@code /multiverse gacha status|rolls <player> <n>|shards <player> <n>|cooldown <player>|reset <player>|show <player> <rarity>} (permission 2).
  * {@code rolls} gives back n of today's rolls, {@code shards} adds Fate Shards (negative takes them), {@code cooldown} clears the roll cooldown, {@code reset} gives all of today's rolls, the cooldown and the pity back. {@code card <player> <card>} adds a card and calls its follower
  * (to look at it), {@code effect <move>} plays one of the approved move effects on the nearest follower of the one who asks (or on that player) without a cast: no damage, no cost. No tick work.
  */
@@ -35,6 +35,7 @@ public final class GachaCommand {
                 .then(Commands.literal("density").then(Commands.argument("value", IntegerArgumentType.integer(0, 6)).executes(GachaCommand::density)))
                 .then(Commands.literal("card").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("card", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(GachaCards.ALL.stream().map(GachaCards.Card::id), b)).executes(GachaCommand::card))))
+                .then(Commands.literal("show").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("rarity", IntegerArgumentType.integer(0, 8)).executes(GachaCommand::show))))
                 .then(Commands.literal("effect").then(Commands.argument("move", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(FollowerFx.moves().stream().map(m -> m.active().id()), b)).executes(GachaCommand::effect)))
                 .then(Commands.literal("reset").then(Commands.argument("player", EntityArgument.player()).executes(c -> rolls(c, 100000))));
@@ -92,6 +93,15 @@ public final class GachaCommand {
         s.setRecover(card.id(), 0L);
         boolean out = GachaService.summon(p, i, true);
         c.getSource().sendSuccess(() -> Component.literal(p.getName().getString() + " has the card " + card.name() + (out ? " and its follower is here." : "; the follower could not be called now.")), true);
+        return 1;
+    }
+
+    /** 7.46.0: plays the roll animation and sounds for one prize of that rarity (0 = E ... 8 = EX) in the menu of the player. Nothing is paid or given. */
+    private static int show(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(c, "player");
+        GachaRules.Rarity r = GachaRules.Rarity.of(IntegerArgumentType.getInteger(c, "rarity"));
+        GachaService.show(p, r);
+        c.getSource().sendSuccess(() -> Component.literal("Showing " + r + " to " + p.getName().getString() + ": only the animation, nothing is given."), false);
         return 1;
     }
 

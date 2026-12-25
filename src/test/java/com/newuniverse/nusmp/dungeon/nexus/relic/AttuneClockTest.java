@@ -79,17 +79,17 @@ class AttuneClockTest {
     void aFourthRelicNeedsOneReleased() {
         List<String> bonds = List.of();
         for (String id : new String[]{"a", "b", "c"}) {
-            assertEquals(Bonds.Verdict.OK, Bonds.check(bonds, id));
-            bonds = Bonds.add(bonds, id);
+            assertEquals(Bonds.Verdict.OK, Bonds.check(bonds, id, 3));
+            bonds = Bonds.add(bonds, id, 3);
         }
         assertEquals(3, bonds.size());
-        assertEquals(Bonds.Verdict.FULL, Bonds.check(bonds, "d"));
-        assertEquals(bonds, Bonds.add(bonds, "d"), "adding past the cap changes nothing");
-        assertEquals(Bonds.Verdict.ALREADY, Bonds.check(bonds, "b"));
+        assertEquals(Bonds.Verdict.FULL, Bonds.check(bonds, "d", 3));
+        assertEquals(bonds, Bonds.add(bonds, "d", 3), "adding past the cap changes nothing");
+        assertEquals(Bonds.Verdict.ALREADY, Bonds.check(bonds, "b", 3));
         bonds = Bonds.remove(bonds, "b");
-        assertEquals(1, Bonds.free(bonds));
-        assertEquals(Bonds.Verdict.OK, Bonds.check(bonds, "d"));
-        assertEquals(List.of("a", "c", "d"), Bonds.add(bonds, "d"));
+        assertEquals(1, Bonds.free(bonds, 3));
+        assertEquals(Bonds.Verdict.OK, Bonds.check(bonds, "d", 3));
+        assertEquals(List.of("a", "c", "d"), Bonds.add(bonds, "d", 3));
         assertEquals("a", Bonds.oldest(bonds));
         assertNull(Bonds.oldest(List.of()));
     }
@@ -99,7 +99,7 @@ class AttuneClockTest {
         List<String> bonds = List.of("a", "b", "c");
         List<String> kept = Bonds.prune(bonds, Set.of("a", "c"));
         assertEquals(List.of("a", "c"), kept);
-        assertEquals(Bonds.Verdict.OK, Bonds.check(kept, "d"));
+        assertEquals(Bonds.Verdict.OK, Bonds.check(kept, "d", 3));
         assertEquals(List.of(), Bonds.prune(bonds, Set.of()));
     }
 
