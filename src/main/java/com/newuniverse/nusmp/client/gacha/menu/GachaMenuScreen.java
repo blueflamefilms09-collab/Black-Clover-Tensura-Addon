@@ -35,7 +35,7 @@ public final class GachaMenuScreen extends Screen {
     private final Map<Integer, Integer> asks = new LinkedHashMap<>();      // the server takes one ask per half second: the newest of each kind waits here
     private GachaWish wish;
     private float s = 1, ox, oy;
-    private double heldSince = -1, coolUntil, lastClick;
+    private double still = -1, heldSince = -1, coolUntil, lastClick;
     private int lastCard = -1, sinceAsk = 20;
     private boolean dragging, opened;
 
@@ -70,7 +70,7 @@ public final class GachaMenuScreen extends Screen {
     }
 
     /** Plays the show for a roll the server has decided. */
-    public void show(GachaNet.Reveal r) { wish = new GachaWish(r.results().stream().map(GachaMenuScreen::win).toList(), GachaStarConfig.reduced(), now()); pages.sheet = -1; heldSince = -1; }
+    public void show(GachaNet.Reveal r) { still = -1; wish = new GachaWish(r.results().stream().map(GachaMenuScreen::win).toList(), GachaStarConfig.reduced(), now()); pages.sheet = -1; heldSince = -1; }
     private static GachaWish.Win win(GachaNet.Result r) {
         if (r.card() >= 0 && r.card() < GachaCards.ALL.size()) { GachaCards.Card c = GachaCards.ALL.get(r.card()); return new GachaWish.Win(r.rarity(), r.card(), r.got(), c.name(), ROLE[c.role()] + "  -  Level " + c.level(), null, 1, false); }
         ItemStack st = r.stack(); int cut = r.name().indexOf(": ");
@@ -80,16 +80,16 @@ public final class GachaMenuScreen extends Screen {
         String kind = ""; for (int i = 0; i < KIND.length; i++) if (GROUPS[i + 1].equals(group)) kind = KIND[i];
         return new GachaWish.Win(r.rarity(), -1, 3, st.isEmpty() ? r.name() : st.getHoverName().getString(), kind, st, st.getCount(), space.equals("minecraft"));
     }
-    /** For the test pictures: the show of {@code r} as it is {@code t} seconds after {@code clicks} clicks. */
-    public void jump(GachaNet.Reveal r, int clicks, double t) { show(r); double at = now() - t; wish = new GachaWish(wish.wins, false, at); if (clicks > 90) wish.skip(at); else for (int i = 0; i < clicks; i++) wish.click(at); }
+    /** For the test pictures: the show of {@code r}, standing still {@code t} seconds after {@code clicks} clicks. */
+    public void jump(GachaNet.Reveal r, int clicks, double t) { show(r); still = now(); double at = still - t; wish = new GachaWish(wish.wins, false, at); if (clicks > 90) wish.skip(at); else for (int i = 0; i < clicks; i++) wish.click(at); }
     /** For the test pictures: a page, and the abilities of a card (-1 = none). */
-    public void page(int tab, int sheet) { wish = null; pages.tab = tab; pages.since = now() - 5; pages.sheet = -1; if (sheet >= 0) pages.openSheet(sheet, now() - 5); }
+    public void page(int tab, int sheet) { wish = null; still = -1; pages.tab = tab; pages.since = now() - 5; pages.sheet = -1; if (sheet >= 0) pages.openSheet(sheet, now() - 5); }
 
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float p) { }
     @Override public boolean isPauseScreen() { return false; }
 
     @Override public void render(GuiGraphics g, int mx, int my, float p) {
-        double t = now(); pages.mx = (mx - ox) / s; pages.my = (my - oy) / s; m.free = minecraft.player != null && minecraft.player.isCreative(); m.cooldown = (int) Math.ceil(Math.max(0, coolUntil - t)); m.music = GachaStarConfig.music(); m.sounds = GachaStarConfig.sounds();
+        double t = still >= 0 ? still : now(); pages.mx = (mx - ox) / s; pages.my = (my - oy) / s; m.free = minecraft.player != null && minecraft.player.isCreative(); m.cooldown = (int) Math.ceil(Math.max(0, coolUntil - t)); m.music = GachaStarConfig.music(); m.sounds = GachaStarConfig.sounds();
         canvas.begin(g, s, ox, oy);
         if (wish != null) {
             for (GachaWish.Cue c : wish.tick(t)) GachaSounds.cue(c.name(), c.pitch());

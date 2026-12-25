@@ -14,6 +14,11 @@ Design source: `docs/research/gacha/05_tensura_skill_design.md` (numbers are the
 ## Worst-case cost
 Per roll: one registry lookup (pool built once), at most 10 results per packet, 1 view packet. Follower upkeep: one pass per second per holder over at most 4 entries, at most 2 respawns per pass. Follower AI: one goal, a target check every 10 ticks, no world scan, no projectile entities. Client: player model + at most 1 quad per follower. Server max 60 followers.
 
+## The new menu (7.46.0)
+`client/gacha/menu`: `GachaMenuScreen` (game half: input, packets, sounds) draws `GachaPages` (pages and the show) with `GachaInk` (brushes) on a `GachaCanvas`; `GachaWish` is the pure timeline (tested by `GachaWishTest`). The picture sheet, the letters (Cinzel, SIL OFL) and `GachaMenuAtlas` come from `tools/gacha_ui/bake.py`, the sounds from `tools/gacha_ui/sounds.py`.
+Look at it without the game: `tools/gacha_ui/GachaPreview.java` (the commands are at its top). In the game: commit token `[clientshot] [shot-gacha]`, or `/multiverse gacha show <player> <0-8>`. Self-test `gacha.menu` sends every prize through the packet.
+Worst case: about 3,500 quads per frame, at most one card picture read per frame, only for the player with the menu open; asks to the server at most two per second; a roll packet carries at most ten item stacks.
+
 ## Not in this release (asked, planned next)
 Octuple relics per rarity, 30 followers with custom unique skills (witch with big magic, tasks), unique weapons and armour, better armour models, Tensura subordinate bridge (needs the Tensura jar API), monster-level system like Elite Tensura, full per-dimension mana density system, Card Seal, Moirai/Norn/Ananke tiers, Fate Spark.
 

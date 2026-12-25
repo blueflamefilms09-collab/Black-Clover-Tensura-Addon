@@ -1,5 +1,16 @@
 # Changelog
 
+## 7.46.0: The new Gacha menu
+
+- **REPLACED (look only):** the Unlimited Gacha menu is new: The Gate, Followers, Prizes and an ability sheet for every card. Blue for the Unique, prism colours for the Ultimate. The guarantees, the rolls left, the magicule and the price of a roll are all on the first page. Client setting `gachaNewMenu = false` (`nusmp/nusmp-gachastar-client.toml`) shows the old menu.
+- **NEW:** a roll from the menu plays a show: the gate spins, a star falls and changes colour up to your best win, then every win steps out. Followers, relics, weapons, cores, Beast Wills and all other modded prizes get it; basic Minecraft items only appear in the results. Click = next, hold or Esc = skip.
+- **NEW:** weapons and other prizes are shown as their real 3D model, the way a hand holds them.
+- **NEW:** soft sounds for the gate, the star and each rarity, and music in the menu. Two buttons at the top make the sounds and the music quiet or silent. A roll with the skill key plays the sound of your best win too.
+- **REMOVED:** the yellow "WORK IN PROGRESS" tape on the 30 newer cards.
+- **KEPT:** the cards and their art, all odds, prices, limits, guarantees, summon, recall, orders, Open Density, the prize list, and the star and card strip of a roll made with the skill key. `gachaStarReduced = true` skips the show.
+- **ADMIN:** `/multiverse gacha show <player> <0-8>` plays the show for one prize of that rarity; nothing is paid or given.
+- **COST:** only the player with the menu open: at most about 3,500 faces per frame and one card picture loaded per frame. No extra packets; the roll packet now also carries the won items (at most ten).
+
 ## 7.45.0: Four attuned relics
 
 - **CHANGED:** a player can keep 4 relics attuned at once (it was 3). Dungeon relics can also have 4 attuned, but still only 2 of those work at the same time.

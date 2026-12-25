@@ -20,6 +20,26 @@ public final class GachaSelfTests {
         SelfTests.register("gacha.trust", GachaSelfTests::trust);
         SelfTests.register("gacha.sub", GachaSelfTests::subordinate);
         SelfTests.register("gacha.stage", GachaSelfTests::stage);
+        SelfTests.register("gacha.menu", GachaSelfTests::menu);
+    }
+
+    /** 7.46.0: the two packets of the new menu carry every prize of the pool and the player's numbers there and back unchanged. */
+    private static Result menu(MinecraftServer server) {
+        var b = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), server.registryAccess());
+        try {
+            for (var e : GachaPool.all()) {
+                var r = new GachaNet.Result(5, -1, 3, "prize", e.stack());
+                GachaNet.Reveal.STREAM_CODEC.encode(b, new GachaNet.Reveal(6, java.util.List.of(r)));
+                var back = GachaNet.Reveal.STREAM_CODEC.decode(b).results().get(0);
+                if (!net.minecraft.world.item.ItemStack.isSameItem(back.stack(), e.stack()) || b.readableBytes() != 0) return Result.fail("the prize " + e.stack() + " does not survive the trip");
+                b.clear();
+            }
+            var more = new GachaNet.More(1, 8, 200, 3, 3.0e12, 4.0e12, 992.5, 2977.5, java.util.List.of(1, 2, 3, 4));
+            var v = new GachaNet.View(true, 6, 163, 135, 1, 2, 3, 1, 47, 5, 6, java.util.List.of(new GachaNet.Slot(-1, 0, false), new GachaNet.Slot(2, 90, true)), true, more);
+            GachaNet.View.STREAM_CODEC.encode(b, v);
+            if (!GachaNet.View.STREAM_CODEC.decode(b).equals(v)) return Result.fail("the numbers of the menu do not survive the trip");
+            return Result.ok(GachaPool.all().size() + " prizes and the menu's numbers survive the trip");
+        } finally { b.release(); }
     }
 
     private static Result run(MinecraftServer server) {

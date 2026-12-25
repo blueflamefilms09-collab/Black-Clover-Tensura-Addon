@@ -207,6 +207,13 @@ public final class GachaService {
         return new GachaNet.Result(ord, -1, 3, shown.length() > 80 ? shown.substring(0, 80) : shown, seen);
     }
 
+    /** Admin test ({@code /multiverse gacha show}): the menu and the animation of one prize; nothing is paid or given. */
+    static void show(ServerPlayer p, GachaRules.Rarity r) {
+        ItemStack st = r == GachaRules.Rarity.EX ? new ItemStack(Items.NETHER_STAR, 3) : itemFor(p, r);
+        sendView(p, true);
+        GachaNet.send(p, new GachaNet.Reveal(density(p), List.of(new GachaNet.Result(r.ordinal(), -1, 3, r == GachaRules.Rarity.EX ? "Genesis Draw: 3 Nether Stars, 5000 Fate Shards" : st.getCount() + "x " + r, st))));
+    }
+
     private static void give(ServerPlayer p, ItemStack st) { if (!p.getInventory().add(st)) p.drop(st, false); }
 
     private static ItemStack itemFor(ServerPlayer p, GachaRules.Rarity r) {
