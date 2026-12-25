@@ -55,7 +55,7 @@
 - Moving: 250 have turning pieces, 5 whips keep their swing rig, the drill lance its drill. Bows and crossbows: 60 draw states (string, limbs, arrow or bolt).
 - NEW: `RemadeLooks`, `RemadeWeaponsTest`, the client scene `[shot-relics]`. REPLACED: the 359 looks. KEPT: ids, stats, grips by the hand, Better Combat files, particles, icons, old looks.
 - Fixed on the way: Thunderbolts' moving pieces (24 December) were never drawn, the switch in `WeaponUpgrade` was the wrong way round. Twelve small blades are built thicker and wider than their preview, as a thin blade is a line in the hand. The Vassal Carriage you RIDE keeps its old model (its seats and wheels were made for it); only the hand item is new.
-- Cost: at most 1500 quads per item, no new packets, no server work, one hash lookup per draw. Jar: about 3 MB more.
+- Cost: at most 1500 quads per item, no new packets, no server work, one hash lookup per draw. Jar: 5 MB more (485.8 to 490.8 MB on this branch, so about 475 MB on top of 7.41.0).
 - Left out of the old looks, owner said yes: the trophies' crystal, the face on the Aegis of the Abyss, the diamond on the Bastion Aegis and the Monolith Shield, the smooth cores.
 - Tests changed because they measured the old meshes: quad format and count floors (cores, trophies, greed, bat, storm staff, zephyr, shishou, wave 71 and 78, Belial), bow length limit 1.40 -> 1.45, the 12 small blades are checked on their one mesh, Thunderbolts left out of the 1024 skin checks.
 - Changelog text: 'All 359 remaining weapons, relics and hand items have new hand-built looks with moving parts; the old looks are one setting away.'
