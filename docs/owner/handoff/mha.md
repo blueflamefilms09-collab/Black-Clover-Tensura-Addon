@@ -129,3 +129,5 @@ Danger Sense (owner's choice): 3 dodge charges, one back every 8 s, at every mas
 To test Danger Sense in game: /skilltest grant @s one_for_all, raise mastery to 40% or more, switch it on, and let a mob hit you four times: three are dodged, the fourth lands.
 
 Looks rebuilt toward the pictures: Smash air now shatters into tumbling pieces; Fa Jin outlines the legs red (white when full) with sparks and arcs; Deku Overlay has 12 long jagged whips and a teal body outline; Blackwhip leaves the upper back. NOT built: Overlay's striped suit and jaw mask, the Blackwhip swing and catching several foes (those are moves, not looks).
+
+IMPORTANT: One For All is not for release until the owner says so. Every commit on this lane, merges included, needs [no-build], [smoke-only] or [skip ci] (git merge -m "... [no-build]" ...), or CI publishes a public pre-release.
