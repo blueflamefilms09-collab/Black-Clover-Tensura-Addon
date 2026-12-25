@@ -41,7 +41,7 @@ import java.util.stream.Collectors;
  * releases it when the setting asks for the plain picture. Cost: at most 256 + 640 map lookups a second for the check (none of them allocate); an animated icon copies and uploads one 32 x 32 square (4 KiB)
  * every frameTime ticks (v3 redesign, docs/skill_icons_v3.md: 76 icons x 5 per second = 380 uploads, 1.5 MiB/s, 12 frames each); a still icon costs nothing at all. The setting
  * {@code skillIcons.classic = true} registers the pre-redesign picture (textures/skill_old/..., listed by skill_icons_old.json) under each replaced icon's path: at most 640 small dynamic textures, only while
- * the setting is on. The follower icons (skill_icons_followers.json, setting {@code skillIcons.newFollowerIcons}) add 104 lookups a second and 38 moving icons. An icon that is not on the screen uploads nothing
+ * the setting is on. The follower icons (skill_icons_followers.json, setting {@code skillIcons.newFollowerIcons}) add 104 lookups a second and 59 moving icons (38 skills, 21 attacks). An icon that is not on the screen uploads nothing
  * ({@link AnimatedIconTexture}). Client only; the server never loads this class.
  */
 public final class SkillIconSwap {

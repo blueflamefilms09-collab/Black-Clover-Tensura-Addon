@@ -20,5 +20,9 @@ for card, rows in sorted(g.skills().items()):
             for ext in ("", ".mcmeta"): shutil.copy(src + ext, os.path.join(TEX, "anim", sid + "_anim.png" + ext))
             im = im.crop((0, y, 32, y + 32))
         im.save(live, optimize=True)
+        moving = os.path.join(g.HERE, "_moving_attacks", card, sid + ".png")                    # a wheel attack: its strip moves, the approved still stays the picture for "animations off"
+        if os.path.exists(moving):
+            animated.append(sid)
+            for ext in ("", ".mcmeta"): shutil.copy(moving + ext, os.path.join(TEX, "anim", sid + "_anim.png" + ext))
 json.dump({"version": 2, "frametime": 3, "styled": styled, "animated": animated}, open(os.path.join(ASSETS, "skill_icons_followers.json"), "w"), indent=1)
 print(len(styled), "icons,", len(animated), "moving")
