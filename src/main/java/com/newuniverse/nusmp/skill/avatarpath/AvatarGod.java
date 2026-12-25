@@ -242,9 +242,10 @@ public final class AvatarGod {
         if (data.getLong(LENT_UNTIL) > now) { AvatarPathService.say(p, "lend_busy", "%s already holds a lent power.", to.name); return; }
         if (!com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.spend(instance, p, AvatarRules.POWER_LEND.of(EnergyHelper.getMaxMagicule(p)))) return;
         ListTag lent = new ListTag();
-        for (var s : SkillAPI.getSkillsFrom(b).getLearnedSkills())
-            if (s.getSkill() instanceof Skill t && t.getType() == Skill.SkillType.INTRINSIC && AvatarGrowth.learn(a, s.getSkillId().toString()))
-                lent.add(StringTag.valueOf(s.getSkillId().toString()));
+        AvatarGrowth.gained(a, () -> {
+            for (var s : SkillAPI.getSkillsFrom(b).getLearnedSkills())
+                if (s.getSkill() instanceof Skill t && t.getType() == Skill.SkillType.INTRINSIC) AvatarGrowth.learn(a, s.getSkillId().toString());
+        }).forEach(id -> lent.add(StringTag.valueOf(id)));
         data.put(LENT, lent);
         data.putString(LENT_FAMILY, from.family);
         data.putLong(LENT_UNTIL, now + AvatarRules.LEND_SECONDS * 1000L);

@@ -1,0 +1,114 @@
+# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover, the one of before is textures/grimoire_clover/old/<book>.png]
+flame bound calf
+explosion bound scorched great
+magma bark scorched great
+water silk silk
+ice crystal frost
+mercury silk metal great
+mist silk cloud great
+wind tall moss great
+star tall night
+storm cord cloud great
+earth bark stone great
+plant bark moss great
+sand bound stone great
+light tall silk
+lightning bound silk
+sword plate metal great
+dark cord night
+shadow cord night great
+poison silk blotch great
+spatial tall calf great
+mirror crystal metal great
+gravity cord night
+time bound calf
+sealing plate calf great
+reinforcement plate calf great
+beast bark hide great
+bone bone shell
+blood silk blotch great
+creation crystal silk great
+copy tall calf great
+illusion cord night
+dream silk cloud great
+anti_magic torn ruin
+steel plate metal great
+thread cord silk great
+transmutation crystal calf
+ash torn scorched great
+cotton silk cloud great
+recombination plate stone great
+painting tall silk great
+world_tree bark moss
+dice bound night great
+slash tall hide
+compass bound calf
+kotodama cord ruin great
+game plate night great
+demon_beast bone ruin
+body bound hide
+eye silk blotch
+eyeball bone blotch great
+curse torn night great
+curse_warding cord silk great
+demon_fire bone scorched
+demon_ice bone shell
+demon_light bone night great
+demon_water bone blotch great
+barrier plate silk great
+key plate calf
+chain plate metal great
+butoh cord silk
+briar tall moss great
+cherry_blossom silk silk
+fungus bark blotch great
+food bound calf great
+crystal crystal frost
+corundum crystal calf
+bronze plate hide great
+copper plate calf
+iron plate stone great
+black_oil silk night great
+gel silk blotch great
+glass crystal metal great
+bubble silk silk great
+ice_wedge crystal frost great
+legion plate hide great
+air tall cloud great
+hair cord hide great
+memory tall night great
+mineral crystal stone great
+modification plate metal
+mucus silk blotch great
+mud bark blotch great
+nail bone hide
+permeation tall stone great
+poison_plant bark blotch great
+red_ochre bark scorched great
+rock bound stone great
+sandstone bound stone
+scale bone shell great
+shakudo plate night great
+skin torn hide great
+smoke cord cloud great
+snow silk frost great
+song tall silk great
+soul_corpse bone ruin great
+soul silk night
+sound tall calf great
+spike bone shell great
+switching plate silk
+tongue bone hide great
+tree bark hide great
+stone bound stone great
+vine tall moss great
+vortex silk calf
+wing tall silk
+canon_mereoleona silk calf
+canon_leopold bound calf
+canon_magna bound scorched
+canon_langris silk metal
+canon_karna tall night
+canon_floga silk silk
+canon_gadjah cord calf great
+canon_lolopechka silk silk

@@ -37,6 +37,7 @@ import json
 import os
 import re
 import shlex
+import signal
 import socket
 import struct
 import subprocess
@@ -114,6 +115,14 @@ class Rcon:
 
 
 # ------------------------------------------------------------------------------------------------------ the server process
+def java_pids():
+    try:
+        lines = subprocess.run(["jps"], capture_output=True, text=True, timeout=30).stdout.splitlines()
+        return {int(ln.split()[0]) for ln in lines if ln.strip() and not ln.endswith(" Jps")}
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return set()
+
+
 class Server:
     def __init__(self, cmd, log_path, echo=True):
         self.cmd = cmd
@@ -150,14 +159,21 @@ class Server:
                 if re.search(r"RCON running on", line):
                     self.rcon_up.set()
 
+    def started(self):
+        return any("ModLauncher running" in ln for ln in self.snapshot())
+
     def alive(self):
         return self.proc is not None and self.proc.poll() is None
 
-    def wait_done(self, timeout):
-        end = time.time() + timeout
+    def wait_done(self, timeout, first_line=None):
+        """first_line: give up after so many seconds if the game has not printed anything at all (see Smoke.hung)."""
+        start = time.time()
+        end = start + timeout
         while time.time() < end:
             if self.done.wait(2.0):
                 return True
+            if first_line and time.time() - start > first_line and not self.started():
+                return False
             if not self.alive():
                 return False
         return False
@@ -293,13 +309,44 @@ class Smoke:
         raise SystemExit("could not download TerraBlender: " + "; ".join(errors))
 
     # ---- the phases
+    def hung(self, pids):
+        """About one CI run in forty got stuck before the game was even launched: Gradle was still downloading libraries, retrying Maven Central, which answered "429 Too Many Requests" (runs 51763401378, 51766951926).
+        Keeps what every Java process was doing (run/smoke/hang_threads.txt, in the artifact) and ends them. True = start once more. A server that stops after its first line is never
+        started again: that could be the mod."""
+        if self.server.started() or not self.server.alive() or not os.environ.get("CI"):
+            return False
+        with open(os.path.join(OUT, "hang_threads.txt"), "w", encoding="utf-8") as f:
+            for pid in sorted(pids):
+                try:
+                    dump = subprocess.run(["jstack", "-l", str(pid)], capture_output=True, text=True, timeout=30)
+                    text = dump.stdout + dump.stderr
+                except (OSError, subprocess.TimeoutExpired) as e:
+                    text = "no thread dump: %s" % e
+                f.write("===== java process %d\n%s\n" % (pid, text))
+                print("SMOKE hung java process %d\n%s" % (pid, text[:6000]))
+        self.server.stop(timeout=0)
+        for pid in pids:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+        self.skip("boot-hang", "the game printed nothing for %d s; %d Java processes written to hang_threads.txt, started once more" % (self.args.first_line, len(pids)))
+        return True
+
     def boot(self, label):
         log = os.path.join(OUT, "server_%s.log" % label)
         if os.path.exists(log):
             os.remove(log)
         self.server = Server(shlex.split(self.args.cmd), log, echo=not self.args.quiet)
+        before = java_pids()
         self.server.start()
-        if not self.server.wait_done(self.args.boot_timeout):
+        up = self.server.wait_done(self.args.boot_timeout, self.args.first_line)
+        if not up and self.hung(java_pids() - before):
+            if "gradlew" in self.server.cmd[0]:
+                self.server.cmd.append("--info")        # names every address it downloads from, so the log tells which site is slow
+            self.server.start()
+            up = self.server.wait_done(self.args.boot_timeout, self.args.first_line)
+        if not up:
             self.fail("boot", "the server did not reach 'Done' within %ds (alive=%s)" % (self.args.boot_timeout, self.server.alive()))
             return False
         self.ok("boot", "the server reached Done (all mod registries and datapack registries loaded)")
@@ -845,6 +892,7 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--cmd", default="./gradlew runServer --no-daemon --console=plain")
     ap.add_argument("--boot-timeout", type=int, default=1800)
+    ap.add_argument("--first-line", type=int, default=720, help="seconds until the game must have printed its first line (compiling is part of it: about five minutes on CI)")
     ap.add_argument("--gen-timeout", type=int, default=600)
     ap.add_argument("--sectors", type=int, default=3)
     ap.add_argument("--floors", type=int, default=10, help="floor model: grow the Holy road to this many floors (10 reaches the first boss floor)")

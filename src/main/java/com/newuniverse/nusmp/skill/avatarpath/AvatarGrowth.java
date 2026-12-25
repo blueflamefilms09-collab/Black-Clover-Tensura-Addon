@@ -126,8 +126,23 @@ public final class AvatarGrowth {
     static List<String> lend(ServerPlayer p, AvatarRoster.Individual i, io.github.manasmods.tensura.entity.human.CloneEntity body) {
         var ids = new java.util.LinkedHashSet<>(i.traits);
         if (AvatarPathConfig.lendAll()) for (var s : SkillAPI.getSkillsFrom(body).getLearnedSkills()) ids.add(s.getSkillId().toString());
-        ids.removeIf(id -> !lendable(skill(id)) || !learn(p, id, true));
-        return List.copyOf(ids);
+        ids.removeIf(id -> !lendable(skill(id)));
+        return gained(p, () -> ids.forEach(id -> learn(p, id, true)));
+    }
+
+    /** Runs this and tells which skills it added: some hand out another one as they are learned (Seeker gives Law Manipulation), and what is only lent has to go back whole. */
+    static List<String> gained(LivingEntity e, Runnable learning) {
+        var had = held(e);
+        learning.run();
+        var now = held(e);
+        now.removeAll(had);
+        return List.copyOf(now);
+    }
+
+    private static java.util.Set<String> held(LivingEntity e) {
+        var ids = new java.util.LinkedHashSet<String>();
+        for (var s : SkillAPI.getSkillsFrom(e).getLearnedSkills()) ids.add(s.getSkillId().toString());
+        return ids;
     }
 
     private static boolean lendable(ManasSkill s) {
