@@ -3,7 +3,7 @@
 Rules: every UI gets its own design, at least as good as the New Order menu. A picture first, then the owner's yes, then the build. A skill that evolves gets a
 second look for its Ultimate. Nothing a menu can do today is lost. **Gacha: the cards and the characters on them are never changed; only the menu.**
 
-Order: 1 Gacha (picture sent) - 2 Avatar creation older screens - 4 Avatar inventory and right-click menu - 9 Veldanava skill choice - 10 Real Double list -
+Order: 1 Gacha (built, 7.46.0) - 2 Avatar creation older screens - 4 Avatar inventory and right-click menu - 9 Veldanava skill choice - 10 Real Double list -
 11 Djinn panel - 12 Hero weapon HUD and corruption bar - 13 Weapon Book - 14 Weapon Tracker - 15 Lord weapon and Greed bars - 16 Relic Forge -
 18 Beast Will HUD and confirm - 19 Devil Contract HUD - 20 Saiyan HUD - 21 Meditation - 23 Quest Giver and tracker - 24 Merchant shop - 26 Companion talk screens -
 27 Dungeon Map - 30 Tower Wizard questions - 33 Multiverse Status - 35 Wiki book - 36 Engraving and Compatibility Codex - 37 Four Kingdoms - 38 Grimoire slot -
