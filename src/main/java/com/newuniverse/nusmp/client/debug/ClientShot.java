@@ -182,7 +182,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 600 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 600 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -302,6 +302,11 @@ public final class ClientShot {
                 shot(mc, "followers_cast2");
                 stage = 16;
                 wait = 4;
+            }
+            case 540 -> {                                                                    // the follower looks and their move effects (commit token [shot-looks])
+                int next = LookShot.next(mc);
+                if (next < 0) stage = 16;
+                wait = Math.max(0, next);
             }
             case 60 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.setScreen(pactScreen(0, false)); stage = 61; wait = 40; }      // Silver Tongue scroll: every page once (commit token [shot-pact])
             case 61 -> { shot(mc, "pact_0_home"); mc.setScreen(pactScreen(1, false)); stage = 62; wait = 40; }
@@ -1002,7 +1007,7 @@ public final class ClientShot {
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
                 && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder") && !mc.screen.getClass().getPackageName().endsWith(".client.ofa")
-                && !(mc.screen instanceof io.github.manasmods.tensura.client.screen.AbilitySelectionScreen)) mc.setScreen(null);
+                && !(mc.screen instanceof io.github.manasmods.tensura.client.screen.AbilitySelectionScreen) && !(mc.screen instanceof LookShot.IconSheet)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {
@@ -1314,7 +1319,7 @@ public final class ClientShot {
         });
     }
 
-    private static void shot(Minecraft mc, String name) {
+    static void shot(Minecraft mc, String name) {
         try {
             File dir = new File(mc.gameDirectory, "clientshot");
             dir.mkdirs();

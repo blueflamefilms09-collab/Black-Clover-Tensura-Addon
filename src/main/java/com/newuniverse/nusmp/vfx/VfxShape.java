@@ -601,6 +601,10 @@ public enum VfxShape {
     CAT_CELESTIAL_ROAR,
     CAT_SOVEREIGN_DOMAIN,
     CAT_SOVEREIGN_STRIKE,
+    // ---- Gacha follower skills (docs/owner/handoff/gacha-skills.md), appended last, drawn by vfx.client.layer.FollowerFxLayer: ONE shape for the 52 approved kit effects. The move and the marked entities ride in
+    // the seed and the colour (skill.kit.FollowerFx); from = the caster's feet, to = the ground aimed at, followEntity = the caster. Looks only; the client setting followers.newEffects = false draws the old shapes.
+    FOLLOWER_FX,
+
     // ---- One For All (docs/owner/mha/one_for_all), appended after NEW_ORDER, drawn by vfx.client.layer.OfaLayer: the seed is the phase (skill.ofa.OfaRules.FX_*). Looks only.
     ONE_FOR_ALL;
 

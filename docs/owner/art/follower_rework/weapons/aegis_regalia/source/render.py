@@ -34,7 +34,7 @@ def paths(item, new):
 
 
 # a scene is a list of (points 4x3, uv 4x2 in 0..1, normal, texture, additive)
-def weapon(item, new, m, time=0.0, aura=True):
+def weapon(item, new, m, time=0.0, aura=True, ward=True):
     M = load(paths(item, new)[0])
     _, skin, glow = paths(item, new)
     out = []
@@ -44,6 +44,7 @@ def weapon(item, new, m, time=0.0, aura=True):
         if layer > 2:
             o = M["orbit"][layer]
             if o[6] == 0 and not aura: continue
+            if item == "bastion_aegis" and o[6] and not ward: continue                # the ward shows only while the shield is raised (port step 3)
             ax = {0: RX, 1: RY, 2: RZ}[int(np.argmax(np.abs(o[3:6])))]
             X = T(*o[:3]) @ ax(o[7] + o[6] * time) @ T(*[-c for c in o[:3]])
             kinds = [(skin, False), (glow, True)]
@@ -166,7 +167,7 @@ def material(tex, add):
     return m
 
 
-def shot(quads, eye, target, fov, size, bg=(.17, .18, .23), samples=int(os.environ.get("SAMPLES", 24)), pulse=.92, ortho=None):
+def shot(quads, eye, target, fov, size, bg=(.17, .18, .23), samples=24, pulse=.92, ortho=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     _mats.clear()
     V, F, UV, C, MI, ms = [], [], [], [], [], []
@@ -238,7 +239,7 @@ NPC = {"bastion_aegis": "last_bulwark", "sanguine_regalia": "crimson_sovereign"}
 
 def view(item, new, name):
     shield = item == "bastion_aegis"
-    if name in ("front", "side", "three", "back", "detail", "detail2", "noaura"):
+    if name in ("front", "side", "three", "back", "detail", "detail2", "tip", "noaura"):
         M = load(paths(item, new)[0])
         P = np.concatenate([p[:, :3] for l, p, _ in M["q"] if l == 0])
         lo, hi = P.min(0), P.max(0)
@@ -247,6 +248,7 @@ def view(item, new, name):
         q = weapon(item, new, S(k, k, k) @ T(*-c), time=9, aura=name != "noaura")
         H = 1.36 if shield else 2.0
         W = (560, 700) if shield else (400, 900)
+        if name == "tip": return shot(q, (0, .62, 3), (0, .62, 0), 0, (640, 640), ortho=.36)
         if name.startswith("detail"):
             t = {("detail", True): (0, .0, 0), ("detail2", True): (.2, .38, 0), ("detail", False): (0, -.44 if new else -.36, 0), ("detail2", False): (0, .3, 0)}[name, shield]
             yaw = 28 if name == "detail" else -30
@@ -254,14 +256,18 @@ def view(item, new, name):
         yaw = {"front": 0, "noaura": 0, "side": 90, "three": 35, "back": 180}[name]
         return shot(q, around(yaw, 10 if name == "three" else 0, 5, (0, 0, 0)), (0, 0, 0), 0, W, ortho=H)
     if name in ("first", "first_block"):
-        q = weapon(item, new, hold(item, new, name == "first_block", True), time=9)
+        q = weapon(item, new, hold(item, new, name == "first_block", True), time=9, ward=name == "first_block")
         return shot(q, (0, 0, 0), (0, 0, -1), 70, (800, 450), bg=(.42, .5, .58))
-    block = name in ("hold_block", "hold_block_front")
-    q = figure(NPC[item], block) + weapon(item, new, hold(item, new, block), time=9)
-    bg = (.52, .64, .78) if name == "hold_day" else (.17, .18, .23)
-    eye = {"hold": (-2.6, 1.75, 4.2), "hold_day": (-2.6, 1.75, 4.2), "hold_side": (-5.6, 1.4, .7), "hold_front": (-.4, 1.3, 5), "hold_block": (-1.5, 1.6, 4.7), "hold_block_front": (0, 1.3, 5)}[name]
-    if not shield and name in ("hold", "hold_day"): eye = (-4.2, 1.9, 3.3)                                    # from the side: a held sword points forward
-    return shot(q, eye, (-.12, 1.0, .1 if shield else .75 if name == "hold_side" else .45), 31, (620, 760), bg=bg)
+    day, small = name.endswith("_day"), name.startswith("game")
+    base = name.removesuffix("_day").replace("game", "hold")
+    block = "_block" in base
+    q = figure(NPC[item], block) + weapon(item, new, hold(item, new, block), time=9, ward=block)
+    bg = (.52, .64, .78) if day else (.17, .18, .23)
+    eye = {"hold": (-2.6, 1.75, 4.2), "hold_side": (-5.6, 1.4, .7), "hold_front": (-.4, 1.3, 5), "hold_back": (-1.6, 1.6, -4.7),
+           "hold_block": (-1.5, 1.6, 4.7), "hold_block_front": (0, 1.3, 5), "hold_block_back": (-1.6, 1.6, -4.7)}[base]
+    if not shield and base == "hold": eye = (-4.2, 1.9, 3.3)                                            # from the side: a held sword points forward
+    # "game": the size on a 1080p screen at the default field of view, 5.5 blocks away = 140 pixels a block (the big pictures are about twice that)
+    return shot(q, eye, (-.12, 1.0, .1 if shield else .75 if base == "hold_side" else .45), 31, (310, 380) if small else (620, 760), bg=bg, samples=64 if small else 24)
 
 
 def sheet(item, title, rows):
@@ -286,17 +292,24 @@ def sheet(item, title, rows):
 
 def sheets():
     b, a = "before", "after"
+    G = "real game size"
     sheet("bastion_aegis", "Bastion Aegis (the Last Bulwark's shield): before and after", [
-        [("BEFORE front", "front", b), ("AFTER front", "front", a), ("AFTER, halo off (ward still on)", "noaura", a), ("AFTER back", "back", a)],
+        [("BEFORE front", "front", b), ("AFTER front", "front", a), ("AFTER, halo off (ward still on)", "noaura", a), ("BEFORE back", "back", b), ("AFTER back", "back", a)],
         [("BEFORE three quarter", "three", b), ("AFTER three quarter", "three", a), ("BEFORE side", "side", b), ("AFTER side", "side", a)],
-        [("BEFORE raised (blocking)", "hold_block", b), ("AFTER raised (blocking)", "hold_block", a), ("BEFORE lowered", "hold", b), ("AFTER lowered", "hold", a)],
-        [("AFTER, against a day sky", "hold_day", a), ("AFTER detail", "detail", a), ("AFTER detail", "detail2", a)],
+        [("BEFORE raised", "hold_block", b), ("AFTER raised", "hold_block", a), ("BEFORE raised, from the front", "hold_block_front", b), ("AFTER raised, from the front", "hold_block_front", a)],
+        [("BEFORE lowered", "hold", b), ("AFTER lowered (ward hidden)", "hold", a), ("BEFORE raised, from behind", "hold_block_back", b), ("AFTER raised, from behind", "hold_block_back", a)],
+        [("BEFORE lowered, from the front", "hold_front", b), ("AFTER lowered, from the front", "hold_front", a), ("BEFORE lowered, from behind", "hold_back", b), ("AFTER lowered, from behind", "hold_back", a)],
+        [("BEFORE, " + G, "game_side", b), ("AFTER lowered", "game_side", a), ("BEFORE", "game", b), ("AFTER", "game", a), ("BEFORE raised", "game_block", b), ("AFTER raised", "game_block", a), ("BEFORE raised, day", "game_block_day", b), ("AFTER raised, day", "game_block_day", a)],
+        [("BEFORE lowered, from the side", "hold_side", b), ("AFTER lowered, from the side", "hold_side", a), ("BEFORE, against a day sky", "hold_day", b), ("AFTER, against a day sky", "hold_day", a)],
+        [("AFTER detail", "detail", a), ("AFTER detail", "detail2", a)],
         [("BEFORE first person, raised", "first_block", b), ("AFTER first person, raised", "first_block", a)]])
     sheet("sanguine_regalia", "Sanguine Regalia (the Crimson Sovereign's long blade): before and after", [
-        [("BEFORE front", "front", b), ("AFTER front", "front", a), ("AFTER, halo off", "noaura", a), ("BEFORE side", "side", b), ("AFTER side", "side", a), ("AFTER three quarter", "three", a)],
+        [("BEFORE front", "front", b), ("AFTER front", "front", a), ("AFTER, halo off", "noaura", a), ("BEFORE side", "side", b), ("AFTER side", "side", a), ("BEFORE three quarter", "three", b), ("AFTER three quarter", "three", a)],
         [("BEFORE in hand", "hold", b), ("AFTER in hand", "hold", a), ("BEFORE from the side", "hold_side", b), ("AFTER from the side", "hold_side", a)],
-        [("AFTER, against a day sky", "hold_day", a), ("BEFORE hilt", "detail", b), ("AFTER hilt", "detail", a), ("AFTER blade", "detail2", a)],
-        [("BEFORE first person", "first", b), ("AFTER first person", "first", a)]])
+        [("BEFORE from the front", "hold_front", b), ("AFTER from the front", "hold_front", a), ("BEFORE from behind", "hold_back", b), ("AFTER from behind", "hold_back", a)],
+        [("BEFORE, " + G, "game", b), ("AFTER", "game", a), ("BEFORE", "game_side", b), ("AFTER", "game_side", a), ("BEFORE, day", "game_day", b), ("AFTER, day", "game_day", a)],
+        [("BEFORE hilt", "detail", b), ("AFTER hilt", "detail", a), ("BEFORE blade", "detail2", b), ("AFTER blade", "detail2", a)],
+        [("AFTER tip", "tip", a), ("AFTER, against a day sky", "hold_day", a), ("BEFORE first person", "first", b), ("AFTER first person", "first", a)]])
 
 
 if __name__ == "__main__":

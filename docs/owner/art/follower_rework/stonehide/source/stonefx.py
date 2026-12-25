@@ -17,3 +17,22 @@ def axes(yaw=0., pitch=0., roll=0.):
 def block(m, c, half, colour, yaw=0., pitch=0., roll=0., lit=True):
     """a hewn block: at most 3 faces are drawn"""
     if min(half) > .012: x, y, z = axes(yaw, pitch, roll); m.box(c, x * half[0], y * half[1], z * half[2], colour, lit)
+
+def corners(c, half, rot, seed=0, taper=.86, jag=.14):
+    """the eight corners of a hewn stone: narrower on top, every corner knocked a little out of place. order: bottom 4 round, top 4 round"""
+    x, y, z = axes(*rot); P = []
+    for sy in (-1, 1):
+        for k, (sx, sz) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
+            f = (taper if sy > 0 else 1) * (1 - jag * rnd(seed, k + 4 * sy)); P.append(c + x * half[0] * sx * f + y * half[1] * (sy - (jag * 1.6 * rnd(seed + 3, k) if sy > 0 else 0)) + z * half[2] * sz * f)
+    return P
+
+def hewn(m, c, half, colour, rot=(0., 0., 0.), seed=0, band=None, taper=.86, jag=.14):
+    """a hewn stone, 3 visible faces. band = (from, to) in 0..1 of its height: there the red clay layer runs through the body, cut into the side faces (7 faces, nothing laid on top, so the painter's order holds)"""
+    if min(half) < .015: return
+    c = np.array(c, float); P = corners(c, half, rot, seed, taper, jag); up = sum(P[4:]) / 4 - sum(P[:4]) / 4
+    m.face(P[4:], colour, up); m.face(P[:4], SHADE, -up)
+    for k in range(4):
+        a, b, d, e = P[k], P[(k + 1) % 4], P[4 + (k + 1) % 4], P[4 + k]; n = np.cross(b - a, e - a); n = n if n @ ((a + b + d + e) / 4 - c) > 0 else -n
+        cut = [0, *(min(1, max(0, v)) for v in band), 1] if band else [0, 1]
+        for i in range(len(cut) - 1):
+            if cut[i + 1] - cut[i] > .02: s, t = cut[i], cut[i + 1]; m.face([a + (e - a) * s, b + (d - b) * s, b + (d - b) * t, a + (e - a) * t], CLAY if i == 1 else colour, n)

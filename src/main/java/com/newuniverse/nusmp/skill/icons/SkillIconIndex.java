@@ -56,6 +56,8 @@ public final class SkillIconIndex {
     public static boolean validRel(String rel) { return rel != null && REL.matcher(rel).matches(); }
 
     /** Where the icon is drawn from (the new picture). */
+    /** The picture a follower skill had before its icon was redrawn (skill_icons_followers.json). */
+    public static String followerOldPath(String id) { return "textures/skill/classic/follower/" + id + ".png"; }
     public static String livePath(String rel) { return "textures/skill/" + rel; }
 
     /** The icon as it was before the v3 redesign (docs/skill_icons_v3.md), shown when the client setting skillIcons.classic is on. */

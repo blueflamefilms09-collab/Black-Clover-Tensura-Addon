@@ -24,7 +24,7 @@ def tube(m, pts, r, cols, sides=4, roll=0.):
         for k in range(sides): q = [ring[i][k], ring[i][(k + 1) % sides], ring[i + 1][(k + 1) % sides], ring[i + 1][k]]; m.face(q, cols[i], V(q).mean(0) - c)
 def crest(m, base, fwd, h, width, curl, cols, thick=.3, teeth=4, streaks=1, taper=.45, lip=.16):
     """a breaking wave: rises from base, leans along fwd and rolls over in a curl that tightens towards the tip. curl = how far the tip has turned (radians). One length per colour.
-    The cross-section is a flat diamond, thick in the middle and sharp at both edges; the lip is torn foam in three tones, its rags curl on inwards. Returns tip, direction, side."""
+    The cross-section is a flat diamond, thick in the middle and sharp at both edges; the lip is foam in three tones, blunt blocky lumps of uneven length that curl on inwards (points would read as fangs). Returns tip, direction, side."""
     base, f = V(base), unit(fwd); up = V(0, 1, 0); s = np.cross(up, f); n = len(cols); p, st = base, []; le = [1.25 - .9 * (i + .5) / n for i in range(n)]; le = [h * x / sum(le) for x in le]
     for i in range(n + 1):
         u = i / n; a = curl * u ** 1.7; d = up * cos(a) + f * sin(a); nor = f * cos(a) - up * sin(a); w = width * (1 - taper * u) / 2; t = thick * (.12 + .88 * (1 - u) ** .8) / 2
@@ -35,15 +35,15 @@ def crest(m, base, fwd, h, width, curl, cols, thick=.3, teeth=4, streaks=1, tape
         for j, o, k in ((0, nor, .0), (1, nor, .1), (2, -nor, .16), (3, -nor, .04)):
             q = [a[j], a[(j + 1) % 4], b[(j + 1) % 4], b[j]]; g = np.cross(q[1] - q[0], q[2] - q[1]); g = g if g @ o > 0 else -g; m.face(q, mix(mix(c, DEEP, .3) if j < 2 else c, FOAM, k), g)
         if i and i <= streaks * (n - 1) and i < n - 1:                                                               # a step of foam on the back, left and right in turn
-            j = 2 + (i & 1); L, C = (a[j], b[j]), (a[(j + 1) % 4], b[(j + 1) % 4]); x, y = .3 + .1 * noise(i, 3), .62 + .1 * noise(i, 5); q = [L[0] + (C[0] - L[0]) * x, L[0] + (C[0] - L[0]) * y, L[1] + (C[1] - L[1]) * y, L[1] + (C[1] - L[1]) * x]; m.face([v - nor * .012 for v in q], mix(PALE, FOAM, i / n), -nor, lit=False)
+            j = 2 + (i & 1); L, C = (a[j], b[j]), (a[(j + 1) % 4], b[(j + 1) % 4]); x, y = .3 + .1 * noise(i, 3), .62 + .1 * noise(i, 5); z = (x + y) / 2; q = [L[0] + (C[0] - L[0]) * (z - .05), L[0] + (C[0] - L[0]) * (z + .05), L[1] + (C[1] - L[1]) * (z + .16), L[1] + (C[1] - L[1]) * (z + .06)]; m.face([v - nor * .012 for v in q], mix(PALE, FOAM, i / n), -nor, lit=False)
     (l0, _, r0, _, _, _, _), (l, _, r, _, nor, d, w) = st[-2], st[-1]; a = curl + .9; e = up * cos(a) + f * sin(a); x0 = 0.
     for k in range(teeth):
-        x1 = (k + 1 + (.22 * noise(k, 2) if k < teeth - 1 else 0)) / teeth; b0, b1 = l + (r - l) * x0, l + (r - l) * x1; z = h * lip * (.55 + .75 * abs(noise(k, 7))); mid = (x0 + x1) / 2 + .1 * noise(k, 9) / teeth; t0 = l + (r - l) * mid + e * z; g = (b1 - b0) * .16
+        x1 = (k + 1 + (.22 * noise(k, 2) if k < teeth - 1 else 0)) / teeth; b0, b1 = l + (r - l) * x0, l + (r - l) * x1; z = h * lip * (.35, .8, .5, 1., .4)[k % 5]; t0 = (b0 + b1) / 2 + e * z; g = (b1 - b0) * .44
         m.face([b0, b1, t0 + g, t0 - g], FOAMS[(0, 1, 0, 2, 1)[k % 5]], lit=False); back = .3 + .3 * abs(noise(k, 11)); m.face([v - nor * .014 for v in (b0, b1, b1 + (r0 - r) * back * x1 + (l0 - l) * back * (1 - x1), b0 + (l0 - l) * back * (1 - x0) + (r0 - r) * back * x0)], FOAMS[(1, 0, 2, 0, 1)[k % 5]], -nor, lit=False); x0 = x1
     return l + (r - l) / 2, e, s
 def drop(m, c, vel, r):
     """a flying drop: a kite stretched along its path, one light and one darker half, always seen from its flat side."""
-    d = unit(vel); w = unit(np.cross(d, m.eye - V(c))) * r; a, b, n = V(c) - d * r * 3.2, V(c) + d * r * 1.3, V(c) + d * r * .3
+    d = unit(vel); w = unit(np.cross(d, m.eye - V(c))) * r; a, b, n = V(c) - d * r * 2.4, V(c) + d * r * 1.1, V(c) + d * r * .35
     m.face([a, n - w, b, b], FOAM, lit=False); m.face([a, n + w, b, b], LIGHT, lit=False)
 def drops(m, at, n, t, speed, up, size, seed=0, g=.05, spread=1.):
     """thrown water on real arcs. t in ticks since the throw. 2 quads a drop."""
@@ -51,11 +51,11 @@ def drops(m, at, n, t, speed, up, size, seed=0, g=.05, spread=1.):
         a = tau * i / n + noise(i, seed) * .5; v = speed * (.6 + .4 * abs(noise(i, seed + 1))) * spread; vy = up * (.6 + .4 * abs(noise(i, seed + 2))); q = V(at) + (cos(a) * v * t, vy * t - g * t * t / 2, sin(a) * v * t); k = 1 - .5 * clamp(t / 16)
         if q[1] > .05 and k > 0: drop(m, q, (cos(a) * v, vy - g * t, sin(a) * v), size * k)
 def pearl(m, c, r, bands=3, alpha=1.):
-    """a pearl as pixel art draws one: a round outline in flat bands, cream over pink over pale blue, and one small highlight. bands + 1 quads."""
-    c = V(c); n = unit(m.eye - c); x = unit(np.cross((0, 1, 0), n)); y = np.cross(n, x); T = (0xFFFFF6E4, 0xFFF6E6D2, 0xFFEFCDCF, 0xFFD9C3DA, 0xFFB3CBE6); fade = lambda q: int((q >> 24) * alpha) << 24 | q & 0xFFFFFF
+    """a pearl as pixel art draws one: a round outline in flat bands, lit from the upper left, cream over pink over pale blue, and one small highlight. bands + 1 quads."""
+    c = V(c); n = unit(m.eye - c); h = unit(np.cross((0, 1, 0), n)); w = np.cross(n, h); x, y = h * .8 + w * .6, w * .8 - h * .6; T = (0xFFFFF6E4, 0xFFF8E8D6, 0xFFF0D3D3, 0xFFDCC5DA, 0xFFB8CBE6); fade = lambda q: int((q >> 24) * alpha) << 24 | q & 0xFFFFFF
     f = [pi * (i + .5) / (bands + 1) for i in range(bands + 1)]; P = lambda u, v: c + (x * u + y * v) * r
     for i in range(bands): p, q = f[i], f[i + 1]; m.face([P(-sin(p), cos(p)), P(sin(p), cos(p)), P(sin(q), cos(q)), P(-sin(q), cos(q))], fade(T[round(i * 4 / (bands - 1))]), lit=False)
-    m.face([P(-.5, .55) + n * .01, P(-.2, .55) + n * .01, P(-.2, .27) + n * .01, P(-.5, .27) + n * .01], fade(0xFFFFFFFF), lit=False)
+    m.face([P(-.18, .72) + n * .01, P(.16, .72) + n * .01, P(.16, .42) + n * .01, P(-.18, .42) + n * .01], fade(0xFFFFFFFF), lit=False)
 def foamline(m, y, r, h, cols, segs, turn=0., broken=0.):
     """a low wall of water on the ground: outer or inner side and the crest that runs along it. 2 quads a length; broken lifts and drops the crest."""
     P = lambda a, q, z: V(cos(a) * q, z, sin(a) * q); top = [y + h * (1 + broken * noise(i % segs, 6)) for i in range(segs + 1)]

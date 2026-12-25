@@ -1,17 +1,27 @@
 package com.newuniverse.nusmp.gacha;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import com.newuniverse.nusmp.skill.kit.FollowerFx;
+import com.newuniverse.nusmp.vfx.VfxSpawn;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.Comparator;
+import java.util.List;
 
 /**
  * Why (rule 23): admin way to test the Unlimited Gacha without waiting for the day or the cooldown. {@code /multiverse gacha status|rolls <player> <n>|shards <player> <n>|cooldown <player>|reset <player>} (permission 2).
- * {@code rolls} gives back n of today's rolls, {@code shards} adds Fate Shards (negative takes them), {@code cooldown} clears the roll cooldown, {@code reset} gives all of today's rolls, the cooldown and the pity back. No tick work.
+ * {@code rolls} gives back n of today's rolls, {@code shards} adds Fate Shards (negative takes them), {@code cooldown} clears the roll cooldown, {@code reset} gives all of today's rolls, the cooldown and the pity back. {@code card <player> <card>} adds a card and calls its follower
+ * (to look at it), {@code effect <move>} plays one of the approved move effects on the nearest follower of the one who asks (or on that player) without a cast: no damage, no cost. No tick work.
  */
 public final class GachaCommand {
     private GachaCommand() {}
@@ -23,6 +33,10 @@ public final class GachaCommand {
                 .then(Commands.literal("shards").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("n", IntegerArgumentType.integer(-1000000, 1000000)).executes(GachaCommand::shards))))
                 .then(Commands.literal("cooldown").then(Commands.argument("player", EntityArgument.player()).executes(GachaCommand::cooldown)))
                 .then(Commands.literal("density").then(Commands.argument("value", IntegerArgumentType.integer(0, 6)).executes(GachaCommand::density)))
+                .then(Commands.literal("card").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("card", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(GachaCards.ALL.stream().map(GachaCards.Card::id), b)).executes(GachaCommand::card))))
+                .then(Commands.literal("effect").then(Commands.argument("move", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(FollowerFx.moves().stream().map(m -> m.active().id()), b)).executes(GachaCommand::effect)))
                 .then(Commands.literal("reset").then(Commands.argument("player", EntityArgument.player()).executes(c -> rolls(c, 100000))));
     }
 
@@ -64,6 +78,32 @@ public final class GachaCommand {
         ServerPlayer p = EntityArgument.getPlayer(c, "player");
         GachaService.adminState(p).clearCooldown();
         c.getSource().sendSuccess(() -> Component.literal("Roll cooldown cleared for " + p.getName().getString() + "."), true);
+        return 1;
+    }
+
+    private static int card(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(c, "player");
+        int i = GachaCards.index(StringArgumentType.getString(c, "card"));
+        if (i < 0) { c.getSource().sendFailure(Component.literal("There is no such card.")); return 0; }
+        if (!GachaService.has(p)) { c.getSource().sendFailure(Component.literal(p.getName().getString() + " needs an Unlimited Gacha skill first; without it the follower leaves at once.")); return 0; }
+        GachaCards.Card card = GachaCards.ALL.get(i);
+        GachaState s = GachaService.adminState(p);
+        if (!s.owns(card.id())) s.add(card.id(), card.rarity());
+        s.setRecover(card.id(), 0L);
+        boolean out = GachaService.summon(p, i, true);
+        c.getSource().sendSuccess(() -> Component.literal(p.getName().getString() + " has the card " + card.name() + (out ? " and its follower is here." : "; the follower could not be called now.")), true);
+        return 1;
+    }
+
+    private static int effect(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        FollowerFx.Move m = FollowerFx.of(StringArgumentType.getString(c, "move"));
+        if (m == null || m.active() == null) { c.getSource().sendFailure(Component.literal("There is no such move.")); return 0; }
+        LivingEntity caster = GachaService.followers(p).stream().filter(f -> f.level() == p.level() && f.distanceToSqr(p) < 48 * 48).min(Comparator.comparingDouble(f -> f.distanceToSqr(p))).map(f -> (LivingEntity) f).orElse(p);
+        Vec3 look = caster.getLookAngle(), flat = new Vec3(look.x, 0, look.z).normalize();
+        List<LivingEntity> marks = p.serverLevel().getEntitiesOfClass(LivingEntity.class, caster.getBoundingBox().inflate(12), e -> e != caster && e != p);
+        VfxSpawn.send(p.serverLevel(), FollowerFx.payload(m, caster, look, caster.position().add(flat.scale(8)), Math.max(4, m.active().range()), marks, (float) Math.max(2, m.active().radius())));
+        c.getSource().sendSuccess(() -> Component.literal("Played " + m.active().id() + " on " + caster.getName().getString() + "."), false);
         return 1;
     }
 }

@@ -4,23 +4,28 @@
  "slim": true,
  "pose": {
   "arm_r": [
-   90,
    0,
-   0
+   76,
+   12
   ],
   "arm_l": [
-   88,
+   80,
    0,
-   38
+   66
+  ],
+  "head": [
+   0,
+   0,
+   -38
   ],
   "leg_r": [
-   14,
-   0,
+   10,
+   8,
    0
   ],
   "leg_l": [
-   -14,
-   0,
+   -10,
+   8,
    0
   ]
  },
@@ -42,10 +47,10 @@
    "mesh": "weapon/nightfalls_reach_pull3.txt",
    "tex": "weapon/nightfalls_reach.png",
    "glow": "weapon/nightfalls_reach_glow.png",
-   "length": 1.2,
+   "length": 1.35,
    "grip": 0.5,
-   "tilt": 90,
-   "twist": 90
+   "tilt": -95,
+   "twist": 0
   }
  ]
 }

@@ -104,9 +104,28 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
         com.newuniverse.nusmp.avatar.TensuraBridge.setEnergy(this, energyEp, each, each);
     }
 
+    /** Tensura resets the maximum when a creature joins the world: until the next sync the full aura was above it, and Tensura then hurts the creature with Insanity (the red flash after a call). So sync at once. */
+    @Override
+    public void onAddedToLevel() {
+        super.onAddedToLevel();
+        if (!level().isClientSide) syncEnergy();
+    }
+
     /** ART-2 phase 4: the weapon each UR / SUR follower holds (server side, a "fake" item: shown, never takeable). The Winterfang holds its dagger in both hands. */
     private void holdGachaWeapon(String id) {
-        net.minecraft.world.item.Item main = switch (id) {
+        net.minecraft.world.item.Item main = gachaWeapon(id);
+        if (main == null) return;
+        addFakeItem(net.minecraft.world.entity.EquipmentSlot.MAINHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(main), level().registryAccess()));
+        setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
+        if (id.equals("winterfang")) {
+            addFakeItem(net.minecraft.world.entity.EquipmentSlot.OFFHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(main), level().registryAccess()));
+            setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
+        }
+    }
+
+    /** The weapon of a card that has one of its own, or null. */
+    static net.minecraft.world.item.Item gachaWeapon(String id) {
+        return switch (id) {
             case "ember_archmage" -> com.newuniverse.nusmp.item.NUItems.EMBERWAKE_STAFF.get();
             case "winterfang" -> com.newuniverse.nusmp.item.NUItems.RIMEFANG_DAGGER.get();
             case "hollow_star" -> com.newuniverse.nusmp.item.NUItems.STARLESS_ORRERY.get();
@@ -117,13 +136,6 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             case "tidecaller" -> com.newuniverse.nusmp.item.NUItems.WAVECALLER_STAFF.get();      // 6.77.2 (owner: the Wavecaller Adept had no weapon)
             default -> null;
         };
-        if (main == null) return;
-        addFakeItem(net.minecraft.world.entity.EquipmentSlot.MAINHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(main), level().registryAccess()));
-        setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
-        if (id.equals("winterfang")) {
-            addFakeItem(net.minecraft.world.entity.EquipmentSlot.OFFHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(main), level().registryAccess()));
-            setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
-        }
     }
 
     @Override protected void registerGoals() { goalSelector.addGoal(1, new Brain()); }

@@ -1,0 +1,111 @@
+package com.newuniverse.nusmp.skill.kit;
+
+import com.newuniverse.nusmp.skill.KitEngine;
+import com.newuniverse.nusmp.skill.kit.KitSpec.Active;
+import com.newuniverse.nusmp.skill.kit.KitSpec.Arch;
+import com.newuniverse.nusmp.vfx.VfxPayload;
+import com.newuniverse.nusmp.vfx.VfxShape;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The kit moves that have an approved effect of their own (docs/owner/art/follower_rework, baked by tools/followers/bake_fx.py). One shape, {@link VfxShape#FOLLOWER_FX}, carries all of them: the move and up to four
+ * entities the effect marks ride in the seed and the colour. One packet per cast, also for a volley. Common code: the server packs, the client unpacks.
+ */
+public final class FollowerFx {
+    private FollowerFx() {}
+
+    /** Every move with its length in ticks. The order is the number on the wire: append only. */
+    private static final String TABLE =
+            "ribbon_lash:34 aurora_curtain:40 aurora_borealis_blessing:52 burning_pages:44 pyre_of_the_last_library:64 smoulder_ward:56 clockface_bulwark:64 grand_chime:58 mainspring_release:40 "
+            + "sovereign_court_of_blades:84 sovereign_falling_decree:74 sovereign_gravewalk:46 sovereign_sword_rain:90 dawn_aegis_of_morning:44 dawn_eternal_daybreak:60 dawn_judgement_beam:56 "
+            + "ember_caldera_throne:100 ember_cinder_ward:52 ember_great_phoenix_dive:60 gleipnir_hunt_leap:40 gleipnir_ragnarok_hunt:80 gleipnir_spectral_lunge:48 cavalry_charge:34 gale_spiral:36 "
+            + "tempest_impale:46 hollow_galaxy_rain:92 hollow_firmament:80 hollow_hollow_sun_pull:96 hollow_orbit_ring_ward:48 bulwark_gate_of_judgement:46 bulwark_sigil_shockwave:52 "
+            + "bulwark_fortress_stands:64 bulwark_tide_breaker:42 eclipse_step:30 lunar_eclipse:52 moonlit_waltz:40 avalanche_fall:46 fault_line:34 monolith_stance:40 veil_palace_garden:100 "
+            + "veil_petal_arrow_rain:84 veil_veil_of_light:70 veil_veil_step:40 cosmic_barrage:46 meteor_constellation:76 rift_step:27 annihilation_glaive:58 judgement_lance:44 wing_dive:34 "
+            + "winter_hoarfrost_leap:38 winter_maw_bite:46 winter_white_hunt:80";
+    public static final int MARKS = 4;
+    private static final int BITS = 19, MASK = (1 << BITS) - 1;
+
+    public record Move(int index, Active active, int rgb, int ticks) {}
+    private static final Map<String, Move> BY_ID = new LinkedHashMap<>();
+    private static final List<Move> MOVES = new ArrayList<>();
+
+    static {
+        Map<String, Active> actives = new LinkedHashMap<>();
+        Map<String, Integer> rgb = new LinkedHashMap<>();
+        for (KitSpec.Kit k : KitCatalog.ALL) for (KitSpec.Row r : k.rows()) for (Active a : r.actives()) { actives.putIfAbsent(a.id(), a); rgb.putIfAbsent(a.id(), k.rgb()); }
+        for (String e : TABLE.split(" ")) {
+            String id = e.substring(0, e.indexOf(':'));
+            Move m = new Move(MOVES.size(), actives.get(id), rgb.getOrDefault(id, 0xFFFFFF) | 0xFF000000, Integer.parseInt(e.substring(id.length() + 1)));
+            MOVES.add(m);
+            BY_ID.put(id, m);
+        }
+    }
+
+    public static List<Move> moves() { return MOVES; }
+    public static Move of(String active) { return BY_ID.get(active); }
+    /** The move a packet is about, or null when it names none (a newer server). */
+    public static Move move(VfxPayload p) { int i = (int) (p.seed() & 63); return i < MOVES.size() ? MOVES.get(i) : null; }
+    /** The low bits of the id of mark {@code n}, 0 = none. */
+    public static int mark(VfxPayload p, int n) { return n == 0 ? p.color() & MASK : (int) (p.seed() >>> 6 + (n - 1) * BITS) & MASK; }
+    public static boolean is(Entity e, int mark) { return mark != 0 && (e.getId() & MASK) == mark; }
+
+    /** True for a move that is thrown at a place (its effect ends on {@code to}); the others only need the direction. */
+    private static boolean aimed(Active a) { return switch (a.arch()) { case LINE, CONE, DASH, BURST, PULL -> true; case CONTROL -> a.range() > 2.0; default -> false; }; }
+
+    /** The packet of one cast. {@code spot} = the ground the move is aimed at. */
+    public static VfxPayload payload(Move m, LivingEntity caster, Vec3 look, Vec3 spot, double range, List<? extends LivingEntity> marks, float power) {
+        Vec3 from = caster.position(), flat = new Vec3(look.x, 0, look.z), way = spot.subtract(from);
+        flat = flat.lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, caster.getYRot()) : flat.normalize();
+        Vec3 to = from.add(flat.scale(0.5));
+        if (aimed(m.active())) {
+            double level = Math.sqrt(way.x * way.x + way.z * way.z);
+            if (m.active().arch() == Arch.BURST || m.active().arch() == Arch.PULL || m.active().arch() == Arch.CONTROL) to = level < 0.5 ? from.add(flat.scale(0.5)).add(0, way.y, 0) : spot;
+            else to = from.add(flat.scale(range)).add(0, range * (caster instanceof Player ? KitRules.aimSlope(look.y, Math.sqrt(look.x * look.x + look.z * look.z), way.y, level, m.active().arch() == Arch.DASH)
+                    : level < 1.0 ? 0.0 : Math.max(-1.0, Math.min(1.0, way.y / level))), 0);
+        }
+        int[] id = new int[MARKS];
+        int n = 0;
+        for (LivingEntity e : marks) if (e != caster && n < MARKS) id[n++] = e.getId();
+        return pack(m.index(), from, to, m.ticks() + 1, power, caster.getId(), id);
+    }
+
+    public static VfxPayload pack(int index, Vec3 from, Vec3 to, int ticks, float power, int caster, int[] id) {
+        long seed = index;
+        for (int i = 1; i < MARKS; i++) seed |= (long) (id[i] & MASK) << 6 + (i - 1) * BITS;
+        return new VfxPayload(VfxShape.FOLLOWER_FX.ordinal(), from, to, id[0] & MASK, ticks, power, caster, seed);
+    }
+
+    /** What the same cast looked like before: the stock shape of the move in the colour of its card. {@code marks} = where the marked entities stand (the volley drew a line to each),
+     * {@code look} = the look of a player who casts, null for a follower (a player aims at an exact point, a follower at the feet of its target). */
+    public static List<VfxPayload> classic(VfxPayload p, List<Vec3> marks, Vec3 look) {
+        Move m = move(p);
+        if (m == null || m.active() == null) return List.of();
+        Arch arch = m.active().arch();
+        Vec3 way = p.to().subtract(p.from());
+        if (look != null && (arch == Arch.LINE || arch == Arch.CONE)) way = look.scale(Math.sqrt(way.x * way.x + way.z * way.z));
+        Vec3 dir = way.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : way.normalize(), hand = p.from().add(0, 1.32, 0).add(dir.scale(0.6)), up = new Vec3(0, 1, 0), at = look == null ? p.to().add(up) : p.to();
+        int shape = KitEngine.shape(m.active()).ordinal(), rgb = m.rgb();
+        List<VfxPayload> out = new ArrayList<>();
+        switch (arch) {
+            case LINE -> out.add(new VfxPayload(shape, hand, hand.add(way), rgb, 14, 1f, -1, p.seed()));
+            case CONE -> out.add(new VfxPayload(shape, hand, hand.add(way), rgb, 12, 1f, -1, p.seed()));
+            case DASH -> out.add(new VfxPayload(shape, p.from().add(up), p.to().add(up), rgb, 14, 1f, -1, p.seed()));
+            case BURST, PULL -> out.add(new VfxPayload(shape, at, at, rgb, 30, p.power(), -1, p.seed()));
+            case CONTROL -> { Vec3 on = aimed(m.active()) ? at : p.from(); out.add(new VfxPayload(shape, on, on, rgb, 30, p.power(), -1, p.seed())); }
+            case NOVA -> out.add(new VfxPayload(shape, p.from(), p.from(), rgb, 24, p.power(), -1, p.seed()));
+            case GUARD, BUFF -> out.add(new VfxPayload(shape, p.from(), p.from(), rgb, 40, p.power(), p.followEntity(), p.seed()));
+            case HEAL -> out.add(new VfxPayload(shape, p.from(), p.from(), rgb, 30, p.power(), p.followEntity(), p.seed()));
+            case VOLLEY -> { for (Vec3 foe : marks) out.add(new VfxPayload(shape, hand, foe, rgb, 10, 1f, -1, p.seed())); }
+        }
+        return out;
+    }
+}

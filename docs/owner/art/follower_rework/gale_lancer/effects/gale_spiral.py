@@ -1,43 +1,41 @@
-"""GALE SPIRAL: two great crescent blades, thrown off the turning spear, bore down the lane (wind up, bore, split)"""
+"""GALE SPIRAL: Zephyr's Sigh as a drill head, two wind blades wound round it as one double helix, boring down the lane (thrust, bore, unwind)"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wind import *
-DURATION, MOMENTS, SIZE, CENTER, YAW = 36, (7, 17, 30), 19, (0, 2.6, 8.9), -62
-GO, END, R = 9, 25, 1.6                                                       # R = half width of the lane in the kit row
+DURATION, MOMENTS = 36, (7, 15, 30)
+SIZE, CENTER, YAW, PITCH = [5.0, 8.4, 8.2], [(0, 1.1, 1.3), (0, 1.5, 3.9), (0, 1.8, 11.6)], [58, 52, 52], [10, 14, 12]
+GO, END, R, AX = 9, 25, 1.6, V(0, 1.5, 0)                                  # R = half width of the lane in the kit row, 14 blocks long; AX = the axis of the lane. It starts on his own spear: NOSE = its point in the thrust
 
-def pose(t): k, th = ease(t / 6), ease((t - GO) / 3); return {"arm_r": [100 * k - 18 * th, 34 * k * (1 - th), 0], "arm_l": [-28 * th + 40 * k, 10, 0], "leg_l": [26 * th, 0, 0], "leg_r": [-22 * th, 0, 0]}
-
-def crescent(m, c, turn, r, arc, half, thick, col, lit=True, n=9, lean=.0):
-    """a moon of wind across the lane: fat in the middle, sharp at both horns; the horns lean back"""
-    A = [turn + arc * (i / n - .5) for i in range(n + 1)]; w = [sin(pi * i / n) for i in range(n + 1)]
-    sweep(m, [c + V(cos(a) * r, sin(a) * r, -lean * (1 - q)) for a, q in zip(A, w)], V(0, 0, 1), [half * q for q in w], [thick * q for q in w], col, lit)
+NOSE = V(-.35, .85, 3.0)
+def pose(t):
+    k, th, back = ease(t / 5), ease((t - 4) / 4), ease((t - 27) / 7); f = ease((t - GO) / 6)          # draw back, thrust, follow through
+    arm = (22 - 60 * k * (1 - th) + 56 * th - 26 * f) * (1 - back) + 22 * back; lean = (16 * th + 8 * f) * (1 - back); lv = (1 - back) * k
+    return {"arm_r": [arm, 4, 0], "arm_l": [-42 * th * (1 - back), 16, 0], "leg_l": [40 * th * (1 - back), 0, 0], "leg_r": [-34 * th * (1 - back), 0, 0], "wrist": 100 * (1 - lv) + (90 + arm - lean) * lv, "root": (-.12 * th * (1 - back), .25 * th * (1 - back), lean, 14 * f * (1 - back))}
 
 def effect(m, t):
-    k, fly, out = ease(t / 8), span(t, GO, END), ease((t - END) / 11); live = 1 - out; z = 1.5 + 12.5 * fly; c = V(0, 1.55, z); spin = t * .42
-    # the drill: big outer crescents one way, the bright inner pair the other way, a gold spike in front
+    k, fly, out = ease(t / 8), span(t, GO, END), ease((t - END) / 11); live = 1 - out; z = 3.0 + 11 * fly; go = ease((t - GO) / 4); tip = NOSE * (1 - go) + AX * go; tip[2] = z; q0 = t * .5
+    # 1 the drill head: until the start it is the blade of the spear in his hand; then the wind carries a copy of that blade, larger and turning
+    hs = 1 - rush((t - END) / 5)
+    if t >= GO and hs > .06: b = q0 * .6; sigh(m, tip, (0, 0, 1), (cos(b), sin(b), 0), (.025 + .027 * go) * hs, 1.7, shaft=False)
+    # 2 the double helix: two equal blades half a turn apart round ONE axis, narrow at the head and as wide as the lane at the back. In the break the turns open and they become two long shavings
+    turns, L = (1.5 + .35 * go) * tau * (1 - .8 * out), (1.3 + 2.6 * go) * (1 + .3 * out); wide = .3 + .7 * go
     for i in range(2):
-        a = spin + pi * i; o = V(cos(a), sin(a), 0) * out * 1.5; r = R * (.35 + .65 * k)
-        if live > .05: crescent(m, c + o, a, r * .82, 3.0 * live, .5 * k * live ** .5, .3 * k * live ** .5, (MINT, JADE)[i], lean=1.3); crescent(m, c + o * 1.15 + V(0, 0, .06), a, r * 1.2, 2.5 * live, .09 * k * live ** .5, .09 * k * live ** .5, HOT, False, 7, lean=.9)
-    for i in range(2):
-        a = -spin * 1.5 + pi * i
-        if live > .05: crescent(m, c + V(0, 0, .3 + out), a, .8 * k + out, 2.5 * live, .2 * k * live ** .5, .12 * live ** .5, HOT, False, 7, .5)
-    if live > .05:
-        leaf(m, c + V(0, 0, .2), (0, 0, 1), 1.7 * k * live + .01, V(cos(spin * .5), sin(spin * .5), 0), GOLD, .2); m.gem(c, (0, 0, 1), .22 * k * live + .001, .8 * k * live + .01, PALE, spin)
-    # what it carves: two corkscrew streams back to the spear, slower than the drill, unwinding from his end
-    back = 3.2 * span(t, GO, GO + 5) + 2.6 * span(t, GO + 5, END)
-    if back > .1:
-        for i in range(2):
-            q = pi * i + t * .2; s1 = 1 - .97 * out; stream(m, lambda s: V(cos(q + s * back * 1.05) * R * (.8 - .3 * s) * (1 + .25 * out), 1.55 + sin(q + s * back * 1.05) * R * (.8 - .3 * s) * (1 + .25 * out), z - .5 - s * back), .0, s1, 16, .22 * live ** .5 + .001, .1 * live ** .5 + .001, (JADE, PALE)[i], lambda s: V(cos(q + s * back * 1.05), sin(q + s * back * 1.05), 0))
-    # leaves torn off the ground on both sides of the lane: they show its width
-    for i in range(12):
-        zz = 1.2 + i * 1.1; seen = (z - zz) / 2.2
-        if 0 < seen < 3:
-            s = (-1, 1)[i & 1]; u = clamp(seen / 3); sp = t * .5 + i; leaf(m, V(s * (R + .15 + .5 * u), .15 + 1.5 * sin(pi * u * .8), zz + .6 * u), V(cos(sp) * .7, .8, sin(sp)), .8 * (1 - u * u), V(-sin(sp), .2, cos(sp)), (MINT, JADE, PALE)[i % 3])
-    # wind up: six leaves are pulled into the spear head before it goes
-    if t < GO + 1:
-        for i in range(6):
-            a = tau * i / 6 + t * .5; r = 1.9 * (1 - k) + .5; leaf(m, c + V(cos(a) * r, sin(a) * r, -.3), V(-sin(a), cos(a), .4), .55 * k + .01, V(cos(a), sin(a), 0), (HOT, MINT)[i & 1], lit=bool(i & 1))
-    # split: the moons snap into shards that fly on
-    if out > 0:
-        for i in range(20):
-            a = i * 2.4; r = R * (.5 + .9 * out) * (.5 + .5 * ((i * 7) % 6) / 5); L = 1.25 * (1 - rush((t - END) / 12)); sp = a + t * .3; leaf(m, c + V(cos(a) * r, sin(a) * r, out * (.3 + 2.4 * ((i * 3) % 7) / 6)), V(cos(a) * .7, sin(a) * .7, 1 + .5 * sin(sp)), L, V(-sin(sp), cos(sp), .1), (HOT, PALE, JADE, MINT)[i % 4], .2, lit=i % 4 > 0)
-    m.glow(c, .75 * k, 0xFF7CF0AA, live)
+        q = q0 + pi * i; sg = (1, -1)[i]
+        def P(s):
+            a = q + s * turns; r = (.42 + (R - .5) * s) * k * wide; p = tip + V(cos(a) * r, sin(a) * r, -(.35 + .75 * go) - L * s)
+            if out > 0: a2 = .9 + 12 * s; c = .62 - .34 * s; o = V(sg * (.7 + .8 * s + .5 * out + c * cos(a2)), .1 + c * sin(a2) + .8 * out * s, -.4 - L * .95 * s); p = p * (1 - out) + (tip + o) * out
+            return p
+        rad = lambda s: V(cos(q + s * turns), sin(q + s * turns), .25) * (1 - out) + V(sg * cos(.9 + 12 * s), sin(.9 + 12 * s), 0) * out
+        thin = max(.05, 1 - 1.02 * rush((t - END) / 12)); n = 22; S = [j / n for j in range(n + 1)]; w = [min(1, 3.5 * s + .15) * min(1, 3 * (1 - s) + .02) for s in S]
+        sweep(m, [P(s) for s in S], [rad(s) for s in S], [.27 * k * wide * x * thin for x in w], [.08 * k * wide * x * thin for x in w], (JADE, PALE)[i])
+        if live > .1: sweep(m, [P(s) + rad(s) * .09 for s in S[2:20]], [rad(s) for s in S[2:20]], [.045 * k * wide] * 18, [.02] * 18, (MINT, HOT)[i], lit=False)
+    # 3 a slow collar of gold runs the other way at the neck, so the turn can be read
+    if live > .1:
+        for i in range(3): a = -t * .3 + tau * i / 3; stream(m, lambda s: tip + V(cos(a + s) * .6 * k * wide, sin(a + s) * .6 * k * wide, -.5 - 1.3 * go), 0, 1.4, 3, .08 * live, .05 * live, GOLD, lambda s: V(cos(a + s), sin(a + s), 0))
+    # 4 the lane: a low ridge of wind along both edges, out to where the drill is; leaves are torn off it and fall outwards
+    far = (3.5 * k if t < GO else z); near = .8 + 9 * out
+    for sg in (1, -1):
+        if far - near > .4: stream(m, lambda s: V(sg * R, .05, s), near, far, 5, .07, .11, (JADE, MINT)[sg > 0], lambda s: V(1, 0, 0))
+    for i in range(10):
+        zz = 1.8 + i * 1.25; u = (z - 1.6 - zz) / 5
+        if t > GO and 0 < u < 1: sg = (-1, 1)[i & 1]; sp = t * .3 + i; frond(m, V(sg * (R + .1 + .8 * u), .15 + 1.0 * sin(pi * u), zz + .5 * u), V(sg * cos(sp), .7, sin(sp)), .62 * (1 - u ** 3), V(-sin(sp), .3, sg * cos(sp)), (LEAF, LEAF2)[i % 3 == 0], HOT)
+    if live > .05: m.glow(tip - V(0, 0, 1.2), .5 * k, 0xFF7CF0AA, live)

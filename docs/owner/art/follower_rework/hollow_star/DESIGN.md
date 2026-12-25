@@ -5,8 +5,11 @@
 | Picture | Shows |
 |---|---|
 | `look_before_after.png` | today's look above, the proposal below, same pose, same staff, same grip |
-| `look_details.png` | face, hat from above, back, arms and legs at 45 degrees, arms lifted |
+| `look_details.png` | face, hat from above, front, back, side, arms and legs at 45 degrees, arms lifted (front and back), the hollow in her chest |
+| `look_grip.png` | the right fist on the staff from the front, the side and below; the lower row hides the hanging sleeve so the shaft can be followed |
+| `look_eyes_option.png` | **a choice for the owner:** A the shipped eyes (used everywhere here), B clearer eyes |
 | `fx_hollow_firmament.png`, `fx_orbit_ring_ward.png`, `fx_hollow_sun_pull.png`, `fx_galaxy_rain.png` | three moments each, at dusk and in daylight |
+| `fx_closer.png` | three of the effects from closer to her, to judge the size |
 
 ## 1. The look
 
@@ -16,18 +19,23 @@
 |---|---|
 | **Unchanged** | The skin, pixel for pixel. The Starless Orrery, its size and its place in the hand (0.12 of its length from the foot, 100 degrees to the arm, measured by `../weapons/hold_audit`) |
 | **Kept, redrawn** | Wide brim with gold edge, gold band, violet hat end with the white tip, star specks, short star mantle, robe with gold borders, gold sash and sash tail, two open flaps with violet lining, dark star cloak with gold hem, gold bordered sleeves, violet cuffs with teeth, dark gold-striped boots, the two gold hair pins |
-| **New: hat** | One bent line instead of a stair, a star clasp, a gold star hanging from the tip. Round it her **broken halo**: a leaning gold ring with a gap and five dead stars, one still lit inside. The ring is her sign in every effect |
-| **New: hair** | 14 cubes: fringe, two uneven side locks (gold band on the longer one), a long fall |
-| **New: body** | The hollow in her chest (violet swirl in a round gold frame), pale cloth under the mantle, two short pale veils, cloak in three falls, hanging sleeve bells, crescent moon charm on her left hip |
+| **New: hat** | One bent line instead of a stair, a star clasp, a gold star hanging from the tip. Round it her **broken halo**: one leaning circle of ten even gold links with one gap (behind her right shoulder, where the lifted staff passes) and five dead stars 65 degrees apart in two sizes, the one at the front left still lit inside. The ring is her sign in every effect |
+| **New: hair** | 14 cubes: fringe, two uneven side locks (gold band on the longer one), a long fall. No cube covers an eye |
+| **New: body** | The hollow in her chest (an open box: thin gold rim with one break, dark walls, violet swirl on the far wall), pale cloth under the mantle, two pale veils of three overlapping lengths (4, 3, 2 wide) between hair and cloak, cloak in three falls, open hanging sleeves with violet lining, crescent moon with a small star on her left hip |
 
 - **Outline:** bent hat, ring with stars, long hair, wide cloak.
-- **Cubes:** 14 + 50 = **64** (limit 80). One 128 x 128 texture each for hair and armour.
-- **Glow mask:** chest, lit star, clasps, moon: 32 of 4836 painted texels, 0.7 %. `hollow_star_parts_glow.png` is empty and need not be shipped.
+- **Cubes:** 14 + 58 = **72** (limit 80). One 128 x 128 texture each for hair and armour.
+- **Glow mask:** chest, lit star, clasps, moon: 37 of 6186 painted texels, 0.6 %. `hollow_star_parts_glow.png` is empty and need not be shipped.
 - `skin_check.py --geo` passes for both pieces.
 
-**Moved, not removed:** the dark opening with gold clasps sat on the chest, where the hollow is now. It runs on below the sash. The sleeves start two pixels higher, so the shoulder is closed and the hand with the staff is free (today the cuff hides it).
+**Moved, not removed**
+- The dark opening with gold clasps sat on the chest, where the hollow is now. It runs on below the sash, with the clasps showing on both sides of the tail.
+- The sash tail is back in the centre, between the flaps, 2 px wide (shipped: 1 px, a little to her left). The flaps stand half a pixel further apart for it.
+- The star mantle has its gold line at the neck and the unbroken gold hem again. It is 16 wide instead of 12, so it lies over both shoulders.
+- The sleeves end under the mantle and are two pixels shorter; the cuffs sit higher, so the fist with the staff is seen (today the cuff hides it).
 
-**Left out:** nothing of the shipped look. From the older card design in `../../npc_designs/hollow_star`: the dark veil over her mouth (it would cover the face) and the black hole in her palm (that hand holds the staff; the hole is the ultimate).
+**Left out of the shipped look:** no part and no colour. What does change shape: the stepped cone of the hat is one bent line, the back slab is three falls, the cuff no longer covers the hand.
+**Not taken** from the older card design in `../../npc_designs/hollow_star`: the dark veil over her mouth (it would cover the face) and the black hole in her palm (that hand holds the staff; the hole is the ultimate).
 
 **Moving groups while idle.** Cube numbers are in `model/moving_groups.json`. Proposed numbers; only still poses were rendered.
 
@@ -40,24 +48,28 @@
 | flaps, sash tail, moon | 3, 6 and 9 degrees, periods 62, 50, 46 |
 | sleeve bells | follow the arm 6 ticks late |
 
-**Weapon.** I made none and changed none. A remade Orrery exists as its own preview (`../weapons/rimefang_orrery`). It is **not** used here for two reasons: it is held in the middle instead of near the foot, and it swaps the four gold prongs for a crescent. If the owner likes it, move its grip back first.
+**Eyes.** The new hair leaves both eyes free, but the shipped ones are pale grey and lilac and still fade at a distance. Option B (`model/option_eyes.png`) changes 12 eye pixels (dark lash, white, violet iris) and clears 2 fringe pixels of the hat layer that lay on the lashes. It passes `skin_check.py`. **The owner decides; without a yes the skin stays as it is.**
+
+**Weapon.** I made none and changed none. The shaft goes through the fist and about one pixel of the foot comes out below it, because the grip is that near to the foot. The hanging sleeve hides that bit from most sides. A remade Orrery exists as its own preview (`../weapons/rimefang_orrery`, made in Blender). Its fist sits on the same spot as the shipped one (0.228 above the foot in both), so it can be swapped in here without touching the pose. It is **not** shown on her because the owner has not said yes to it, and it changes parts of the shipped staff (four equal claws become a crescent, the bell and pendant at the foot become a spike). That choice belongs to that preview.
 
 ## 2. The signature effects
 
-All are built from what she wears: burnt-out grey stars with a violet seam, gold links with a gap, night plates.
+All are built from what she wears: burnt-out grey stars, broken open on one side with violet and white light inside (17 quads near, 9 for small ones), gold links with a gap, night plates.
 
 | Move | Main shape | Gather / act / break (ticks) | Moves on its own | Peak quads |
 |---|---|---|---|---|
-| **Hollow Firmament** (domain, strongest active of Hollow Cosmos by cost and cooldown; radius 12 round her) | a dome of stars, links and dark glass | 0-28 stars climb from the circle, links grow, glass closes / 24-58 dead stars drop and crack / 58-80 links reel in, slabs sink and shrink | three star rows (two directions), crown star, drops, slabs | FIRM |
-| **Orbit Ring Ward** (guard, 4 blocks) | two leaning broken rings with four dead stars | 0-10 the ring of the hat sinks round her / 10-34 stars and six night plates stand guard / 34-48 all of it is flung out to 4 blocks | two rings against each other, stars, chips, plates | WARD |
-| **Hollow Sun Pull** (Ultimate I, reach 24, radius 12) | black sun with a slab disc and her halo behind it | 0-20 opens / 20-62 drags stones and light in / 62-72 falls in / 72-96 shell plates and a crown of spikes run to the edge | three belts at three speeds, halo the other way, stones, circle | SUN |
-| **Galaxy Rain** (Ultimate II, reach 22, radius 12) | spiral galaxy that cracks in two overhead | 0-18 opens / 20-26 cracks / 24-66 nine stars fall / 66-92 the halves drift and sink | inner arm faster than outer, rim stars against it, halves, rain | GALAXY |
+| **Hollow Firmament** (domain, strongest active of Hollow Cosmos by cost and cooldown; radius 12 round her) | four constellations (crooked W, hook, ladle, swan) under a hollow star, on a broken gold ring, one side left open like her halo | 0-28 the ring closes on the ground, stars climb, links grow, four thick night plates close / 24-57 three dead stars drop and break / 58-80 links reel in, each plate breaks into three thick pieces | sky one way, crown star, joints, drops, plate pieces | 297 |
+| **Orbit Ring Ward** (guard, 4 blocks) | six bent night plates, chest high, with a gold edge and a constellation in relief | 0-12 the ring of the hat sinks to her hips, the plates rise / 12-34 plates stand, four dead stars in the gaps, a second broken ring outside / 34-48 all of it is flung out to 4 blocks | two rings against each other, stars, plates | 227 |
+| **Hollow Sun Pull** (Ultimate I, reach 24, radius 12) | black sun with a slab disc and her halo behind it | 0-26 opens, the halo is drawn link by link / 20-62 four curved streams of stone and light run from the 12-block edge into the disc / 62-72 falls in / 72-96 the halo snaps into its links, bent shell plates lit inside fly out, a raised broken ring runs to the edge | three belts at three speeds, halo the other way, streams, stones | 290 |
+| **Galaxy Rain** (Ultimate II, reach 22, radius 12) | spiral galaxy that cracks in two overhead | 0-18 opens, a broken gold ring marks the 12 blocks / 20-26 cracks along a jagged gold edge / 23-86 nine stars fall, three or four in the air at once / 62-92 the halves drift apart, each still half a spiral | spiral, rim stars against it, halves, rain | 299 |
 
-Peaks are the highest of 24 viewpoints at half-tick steps (`effects/check_budget.py`, limit 300). At most one halo each, the Firmament has none. No particles are needed; the falling pieces are part of the quads.
+Peaks are the highest of 24 viewpoints at half-tick steps (`effects/check_budget.py`, limit 300; my own limit for the ward is 240, raised from 200 for the taller plates). The footers of the sheets look from four sides only, so they can print a few less. At most two soft halos each, the Firmament has none. No particles are needed; the falling pieces are part of the quads.
 
 **Honest limits**
 - Faces are sorted, not depth-tested. Where the sun's disc cuts the ball, or two glass slabs overlap, an edge can look stepped.
-- The glass of the dome is about 60 % dark. It covers half the screen for a player close to it. Check this in the game first.
+- The night plates of the dome are nearly solid (88 %). There are only four and the fields between them are open, but a player who stands right behind one sees little. Check this in the game first.
+- The sheet shows the constellations best from the open side; seen edge-on their lines cross.
+- From some sides a dead star shows only its closed crust; the light is in the broken side.
 - The two Ultimates are shown 15 blocks in front of her, not at full reach. `effects/render.py` thins the tool's ground haze, because these areas are so wide.
 - Only still pictures were looked at, no motion.
 - The Firmament picture lasts 80 ticks, but its slow lasts 300. The dome would be gone long before the slow ends. Either show it again or hold the middle; the owner should choose.
@@ -98,7 +110,7 @@ Not built yet. Each has its own main shape from `effects/star_shapes.py`. Quad n
 5. The hat is 0.21 block taller than today's and the ring reaches past the brim. Look at name tags, doorways and first person when a player wears it.
 
 **Effects**
-1. `OrderMesh`: append `gem`, `face` and the unlit switch. Alpha faces already work.
+1. `OrderMesh`: append `gem`, `face` and the unlit switch. Alpha faces already work. The relief of the ward and the stars on the night plates ask where the camera is, which a layer knows.
 2. One new `VfxShape` at the **end** of the list, the ability number in the seed, one layer class with a shared mesh. Declare the true peaks times four as vertices. Skip shapes under 0.02 blocks: in the preview, pieces that have shrunk away still count.
 3. The kit rows' `.shape(...)` name it. Old shapes stay behind the same client setting.
 4. **Timing needs a decision.** `KitEngine` hurts in the tick it casts; these effects act after 10 to 72 ticks. Either the server waits (a bounded queue, cleared on death, logout and dimension change), or the client starts at the act moment and the warning is lost.
@@ -111,7 +123,7 @@ Not built yet. Each has its own main shape from `effects/star_shapes.py`. Quad n
 
 | Piece | Label |
 |---|---|
-| Skin | the shipped file, copied |
+| Skin | the shipped file, copied. Option B for the eyes: 14 pixels changed by `source/build_look.py` |
 | Hair, hat, robe, glow masks | **Script-made (fallback)**: `source/build_look.py` with `npc_skin_guide/tools/skin_kit.py`. Not Blender, not Blockbench |
 | Staff | the shipped model, made in Blender by an earlier session |
 | Effects | Python shapes with the names of `OrderMesh`; in the mod they become **Java shapes** |

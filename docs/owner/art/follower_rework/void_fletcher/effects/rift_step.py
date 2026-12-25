@@ -1,33 +1,37 @@
-"""Rift Step (movement): she folds into a tear in the night, a chain of star steps runs eight blocks ahead, and a second tear lets her out in a burst"""
+"""Rift Step (movement): the night tears open behind her, she drops back into it, an arrow runs eight blocks over panes of torn night, and a second tear lets her out"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from starlib import *
-DURATION, MOMENTS, SIZE, CENTER, YAW = 27, (7, 13, 18), 9.4, (0, 1.5, 4.2), 42
-FAR = 8.
+DURATION, MOMENTS, SIZE, CENTER, YAW = 27, (7, 13, 18), 9.2, (.3, 1.4, 4.0), 36
+FAR = 8.; CLOTH, INNER, SKYV = 0xFF2A1B4A, 0xFF6A35B8, 0xFF0C0618                     # its own second material: torn night, a black cloth with a violet inside
 def place(t): return 0. if t < 9 else None if t < 14 else FAR                     # sheet.py: where she stands (None = inside the rift); the server does the real move
 def pose(t): return {"arm_r": [30, 10, 0], "arm_l": [-25, 10, 0], "leg_r": [28, 0, 0], "leg_l": [-28, 0, 0]}
-def tear(m, z, k, t, out):
-    """an upright split: a black lens you could walk round, thorns of glass along both lips (they lean with the pull), a gold hoop broken in four"""
-    if k <= .02: return
-    c = (0, 1.25, z); h, w = 1.7 * min(1, k * 1.4), .85 * k; P = [(cos(a) * w * (1 if abs(sin(a)) < .5 else .8), sin(a) * h) for a in (tau * i / 8 for i in range(8))]
-    for s in (1, -1):                                                             # the lens: two shallow eight-sided cones back to back
-        for i in range(8):
-            (x0, y0), (x1, y1) = P[i], P[(i + 1) % 8]; m.face([add(c, (x0, y0, 0)), add(c, (x1, y1, 0)), add(c, (0, 0, s * .26 * k))] * 1 + [add(c, (0, 0, s * .26 * k))], VOID if i % 2 else 0xFF1E1038, ((x0 + x1) / 2 / max(w, .05) * .3, (y0 + y1) / 2 / h * .2, s))
-    for i in range(10):                                                           # lips
-        a = tau * i / 10 + .16; p = add(c, (cos(a) * w, sin(a) * h, 0)); L = (.42 if i % 2 else .62) * k * (1 + .12 * sin(t * .7 + i * 2)); spike(m, p, (cos(a) * 1.3, sin(a) * .8, -.8 * out), .1 * k, L, (LIT, VIO, HOT)[i % 3], pi / 4, False)
-    for i in range(4):                                                            # hoop pieces, turning round the tear
-        a = t * .13 * out + i * pi / 2; q = [add(c, (cos(b) * (w + .5 * k), sin(b) * (h + .28 * k), 0)) for b in (a, a + .45, a + .9)]; m.bar(q[0], q[1], .05, GOLD); m.bar(q[1], q[2], .05, GOLD)
-    for i in range(5): b = t * .09 + i * 1.7; m.cube(add(c, (cos(b) * w * .5, sin(b * 1.3) * h * .55, -out * (.24 * k + .03))), .035, HOT, lit=False)      # stars in the lens
+RIM = [(.16, 1.62), (.30, .98), (.10, .66), (.62, .22), (.26, -.18), (.56, -.62), (-.12, -1.34), (-.26, -.80), (-.56, -.52), (-.24, .02), (-.70, .40), (-.20, .86)]
+def tear(m, z, k, t, seed):
+    """a jagged split you look into: a thick torn lip, walls that run back into the dark, a black floor with stars at different depths, loose flaps, and one broken gold ring round it"""
+    if k <= .03: return
+    w, h = k * (.35 + .65 * k), min(1, k * 1.35); c = (.8, 1.8, z); D = .42 * k
+    P = [add(c, (x * w * 1.25, y * h, 0)) for x, y in RIM]; I = [add(c, (x * w * 1.08, y * h * .9, -D)) for x, y in RIM]; n = len(P); b = add(c, (0, 0, -D))
+    for i in range(n):
+        j = (i + 1) % n; mid = mix(P[i], P[j], .5); inw = norm(sub(c, mid)); e = sub(P[j], P[i]); nr = norm((-e[1], e[0], 0)); nr = nr if nr[0] * inw[0] + nr[1] * inw[1] > 0 else tuple(-v for v in nr)
+        m.face([P[i], P[j], I[j], I[i]], (0xFF2E1760, 0xFF1F0F44)[i % 2], nr, False); m.face([P[i], P[j], I[j], I[i]], CLOTH, tuple(-v for v in nr))                          # wall inside, hull outside
+        o0, o1 = add(P[i], norm(sub(P[i], c)), .13 * k), add(P[j], norm(sub(P[j], c)), .13 * k); m.face([P[i], P[j], add(o1, (0, 0, .07)), add(o0, (0, 0, .07))], (LIT, INNER, VIO)[i % 3], (nr[0], nr[1], 2), False)      # lip: bright cut face ...
+        m.face([add(o0, (0, 0, .07)), add(o1, (0, 0, .07)), add(o1, (0, 0, -.12)), add(o0, (0, 0, -.12))], CLOTH, tuple(-v for v in nr))                                                                         # ... and its thickness
+        if i % 2 == 0: m.face([b, I[i], I[j], I[(i + 2) % n]], SKYV, (0, 0, 1), False)
+        if i % 3 == 1: q = add(add(P[i], norm(sub(P[i], c)), .42 * k), (.05 * sin(t * .5 + i), .05 * cos(t * .4 + i), .30 * k)); m.face([P[i], mix(P[i], P[j], .8), q, q], INNER, (nr[0], nr[1], 1), False); m.face([P[i], mix(P[i], P[j], .8), q, q], CLOTH, (-nr[0], -nr[1], -1))      # flaps folded out
+    for i, (x, y, q) in enumerate(((.1, 1.1, .8), (-.3, .4, .5), (.3, .2, .75), (0, -.2, .85), (.2, -.65, .45), (-.12, -.9, .6), (.0, .65, .9))): m.cube(add(c, (x * w, y * h, -D * q)), (.055, .038)[i % 2] * k, HOT if i % 2 else LIT, lit=False)
+    for i in range(16):                                                           # one ring, broken at two places, turning as a whole
+        if i in (4, 5): continue
+        g = lambda q: add(c, (cos(q) * 1.18 * w, sin(q) * 1.74 * h, .22)); a = tau * i / 16 + t * .035 * seed; m.bar(g(a), g(a + tau / 16 * (.5 if i == 3 else 1.03)), .045, GOLD)
 def effect(m, t):
-    a = ease(t / 7) * (1 - ease((t - 10) / 6)); b = ease((t - 9) / 5) * (1 - ease((t - 19) / 7))
-    tear(m, .75, a, t, 1); tear(m, FAR - .75, b, t, -1)
-    for i in range(6):                                                            # star steps: five-sided-looking plates of dark glass, each lights as she passes under it and then drops
-        z = 1.7 + i * .92; t0 = 7 + i * 1.0; k = ease((t - t0) / 3); drop = clamp((t - t0 - 7) / 7); x = .28 * (1 if i % 2 else -1); y = .55 + .75 * sin(pi * (i + .5) / 6) - drop * drop * .9
-        if k > 0 and drop < 1:
-            q = (x, y, z); star(m, q, .6 * k * (1 - drop), t * .12 * (1 if i % 2 else -1) + i, (-.35, 1, .3))
-            if i < 5 and drop == 0: n = .28 * (-1 if i % 2 else 1); line(m, q, (n, .55 + .75 * sin(pi * (i + 1.5) / 6), z + .92), .03, LIT, ease((t - t0 - 1) / 2))
-    if 9 <= t < 15: p = 1.2 + (FAR - 2.2) * (t - 9) / 6; arrow(m, (0, 1.35, p + .8), (0, .02, 1), 1.9, 1, HOT); spike(m, (0, 1.35, p - .9), (0, 0, -1), .16, 2.2, fade(VIO, .7), pi / 4, False)      # what is seen of her in between
+    a = ease(t / 6) * (1 - ease((t - 11) / 6)); b = ease((t - 9) / 5) * (1 - ease((t - 19) / 7)); tear(m, -1.1, a, t, 1); tear(m, FAR - 1.2, b, t, -1)
+    for i in range(6):                                                            # steps: panes of torn night, a lit cut edge on each; they tip over and fall behind her
+        z = .7 + i * 1.02; t0 = 7 + i; k = ease((t - t0) / 3); drop = clamp((t - t0 - 6) / 7); s = 1 if i % 2 else -1; y = .5 + .6 * sin(pi * (i + .5) / 6) - drop * drop * 1.1
+        if k > 0 and drop < 1 and y > .05: r = .34 * k * (1 - drop * .6); u = drop * 1.4 * s; x = (cos(u), sin(u), .25 * s); m.box((.26 * s, y, z), tuple(v * r for v in x), tuple(v * .035 for v in (-sin(u), cos(u), 0)), (-.25 * s * r * .8, 0, r * .8), CLOTH); m.box((.26 * s, y + .04, z), tuple(v * r * .7 for v in x), (0, .012, 0), (-.05 * s, 0, r * .16), LIT, lit=False)
+    if 9 <= t < 15: p = .9 + (FAR - 2.2) * (t - 9) / 6; arrow(m, (0, 1.35, p + .8), (0, .02, 1), 1.9, 1, TIP); spike(m, (0, 1.35, p - .9), (0, 0, -1), .13, 2.2, FIRE, pi / 4)      # what is seen of her in between
     k = clamp((t - 14) / 12)
-    if 0 < k < 1:                                                                 # the exit dazzles 1.5 blocks round her
-        shards(m, (0, 1.1, FAR), .6 + 1.1 * ease(k), 14, .75 * (1 - k), 2, (VOID, LIT, HOT)); m.ring((0, .12, FAR), (0, 1, 0), .3 + 1.2 * ease(k), .1 * (1 - k), LIT, 12, lit=False)
-    if a > .05: m.glow((0, 1.25, .75), 1.1 * a, VIO, .8)
-    if b > .05: m.glow((0, 1.25, FAR - .75), 1.1 * b, VIO, .8)
+    if 0 < k < 1:                                                                 # the exit dazzles 1.5 blocks round her: short thorns stand up out of the ground at that distance, scraps of cloth fly
+        q = ease(k * 4) * (1 - ease((k - .55) / .45))
+        for i in range(9): e = tau * i / 9 + .3; L = (.72 if i % 3 == 0 else .42) * q; L > .03 and spike(m, (cos(e) * 1.5, 0, FAR + sin(e) * 1.5), (cos(e) * .45, 1, sin(e) * .45), .13 * q, L, RAY if i % 3 == 0 else NIGHT, e)
+        tumble(m, (0, 1.1, FAR), .7 + 1. * ease(k), 7, .34 * (1 - k), 2, (CLOTH, INNER, CLOTH, LIT))
+    if a > .05: m.glow((.8, 1.7, -1.5), 1. * a, VIO, .5)
+    if b > .05: m.glow((.8, 1.7, FAR - 1.6), 1. * b, VIO, .5)

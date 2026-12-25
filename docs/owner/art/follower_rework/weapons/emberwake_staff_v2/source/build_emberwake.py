@@ -1,4 +1,4 @@
-"""PREVIEW builder of the reworked Emberwake Staff (nothing here writes into src/).
+"""PREVIEW builder of the Emberwake Staff, version 2 (nothing here writes into src/).
 
     <venv with bpy, numpy, pillow>/bin/python -B build_emberwake.py
 
@@ -8,10 +8,15 @@ Units: 64 = 1 block in the hand; y up the staff, 0 = butt. 2 skin pixels per uni
 """
 import math
 import os
+import sys
 
 import bpy
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_runes"))
+sys.dont_write_bytecode = True
+import runes as R
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "model")
 os.makedirs(OUT, exist_ok=True)
@@ -22,6 +27,7 @@ ID = "emberwake_staff"
 GOLD = [(66, 28, 16), (122, 60, 18), (184, 108, 26), (230, 164, 44), (255, 212, 92), (255, 246, 190)]
 CRIM = [(50, 8, 18), (94, 12, 24), (148, 22, 30), (198, 44, 38), (238, 100, 62)]
 WOOD = [(20, 13, 17), (34, 21, 24), (52, 32, 31), (78, 49, 41), (104, 68, 52)]
+BROWN = [(60, 34, 34), (104, 62, 54), (160, 104, 84)]      # the shipped staff's own wood
 FIRE = [(110, 14, 8), (206, 48, 10), (255, 112, 18), (255, 182, 52), (255, 236, 160)]
 
 img = np.zeros((TS, TS, 4), np.float32)
@@ -150,12 +156,18 @@ def box(group, c, half, paint, key, rot=0.0):
 
 
 # ---------------------------------------------------------------- painters
+def grain(i, y, char):
+    """The shipped staff's warm brown in long grain streaks, burnt black in patches; char 0 bare .. 1 burnt."""
+    k = i % 3
+    if h01(i, int(y + 5 * h01(i, 1)) // 6, 3) < char:
+        return WOOD[1 if k == 1 else 0]
+    return BROWN[2 if k == 1 and h01(i, y // 7, 8) > .8 else 1 if k < 2 or h01(i, y // 5, 6) > .7 else 0]
+
+
 def wood(b, i, j, w, h):
     """Charred ash wood with ember veins that wind up it and are hotter toward the head."""
     y = h - j
-    k = i % 3
-    t = 1.2 + (0.9 if k == 1 else 0) + (h01(i, j // 5, 3) - .5) * 1.5 + (.8 if h01(i, j // 9, 8) > .86 else 0)
-    c, g = ramp(WOOD, t), None
+    c, g = grain(i, y, .1 + .3 * y / h), None
     per = 24
     for s in range(2):
         a = (y * per / 74 + s * per / 2 + 1.3 * math.sin(y * .31 + s)) % per
@@ -221,7 +233,7 @@ def feather(group, root, ang, length, width, bend, zlean, zoff, kind, side, segs
     kind 0 = long flight feather (its last third burns), 1 = short covert."""
     st = []
     p = np.array([root[0], root[1], root[2] + zoff], float)
-    prof = [(0, .30), (.22, .82), (.50, 1.0), (.78, .74), (1, 0.0)] if segs == 4 else [(0, .4), (.45, 1.0), (1, 0.0)]
+    prof = [(0, .34), (.34, .95), (.68, .92), (1, 0.0)] if segs == 4 else [(0, .4), (.5, 1.0), (1, 0.0)]
     last = 0
     for s, wd in prof:
         a = math.radians(ang + bend * s)
@@ -250,9 +262,8 @@ def feather(group, root, ang, length, width, bend, zlean, zoff, kind, side, segs
                 pal, t = GOLD, 4.6 if sgn > 0 else 3.4
             g = None
             if kind == 0:
-                if s > .60: g = (*FIRE[2 if s < .8 else 3], 70 + 150 * (s - .6) / .4)
-                if i == w - 1 and s > .3: g = (255, 128, 30, 215); pal, t = FIRE, 3
-            elif s > .85: g = (255, 170, 60, 150)
+                if s > .68: g = (*FIRE[2 if s < .84 else 3], 60 + 130 * (s - .6) / .4)
+                if i == w - 1 and s > .3: pal, t = FIRE, 3; g = (255, 128, 30, 190) if s > .68 else None
             return ramp(pal, t), g
         return f
     for k in range(len(st) - 1):
@@ -270,219 +281,181 @@ def feather(group, root, ang, length, width, bend, zlean, zoff, kind, side, segs
 
 
 # ================================================================ the staff
-ORB_Y, ORB_R = 121.0, 7.6
+# The shipped staff measured in this file's units (its mesh unit x 0.005167 x 0.85 x 64 = 0.2811): the hold, the butt and the orb stay where they were.
+K0 = .005167 * .85 * 64
+GRIP = round(37.08 * K0, 3)
+ORB_Y, ORB_R = 292 * K0, 6.0
+Z = ORB_Y - 82                                          # the head below is drawn for an orb at 82
 
-# butt: a gold thorn with an ember bead
-lathe("staff", [(0, .15), (5, 1.3), (6.2, 2.0), (7.2, 1.2)], 8, gold_ring, sw=3)
-lathe("staff", [(7.2, 1.2), (8.6, 2.1), (10, 1.2)], 8, gem_ring, sw=3)
-lathe("staff", [(10, 1.4), (11, 2.5), (13, 2.5), (14.4, 1.7)], 8, gold_ring, sw=3)
-# shaft: slim, 3 units (under a twentieth of a block) across
-lathe("staff", [(14, 1.35), (43, 1.5)], 8, wood, sw=3)
-lathe("staff", [(69, 1.5), (100, 1.7)], 8, wood, sw=3)
-# grip
-lathe("staff", [(42, 1.6), (42.6, 2.5), (44, 2.5), (44.6, 1.9)], 8, gold_ring, sw=3)
-lathe("staff", [(44.4, 1.8), (56, 2.0), (67.6, 1.8)], 8, leather, sw=3)
-lathe("staff", [(67.4, 1.9), (68, 2.5), (69.4, 2.5), (70, 1.6)], 8, gold_ring, sw=3)
-for y in (28, 84):
-    lathe("staff", [(y, 1.5), (y + .4, 2.05), (y + 1.4, 2.05), (y + 1.8, 1.5)], 8, gold_ring, sw=3)
-# a gold vine that winds up the upper shaft: one and a half turns
-N = 15
-vine = [((2.15 + .1 * (i % 2)) * math.sin(i / N * TAU * 1.5), 71 + i / N * 26, (2.15 + .1 * (i % 2)) * math.cos(i / N * TAU * 1.5)) for i in range(N + 1)]
-tube("staff", vine, [.42] * (N + 1), lambda k, s, i, j, w, h: (ramp(GOLD, 3 + (k % 2) + (j == 0)), None), "vine")
-# neck: gold calyx, ember band, cup
-lathe("staff", [(98, 1.7), (98.8, 2.7), (100.4, 2.7), (101, 2.0)], 8, gold_ring, sw=3)
-lathe("staff", [(101, 2.0), (103.4, 2.2)], 8, gem_ring, sw=3)
-lathe("staff", [(103.4, 2.2), (104, 3.2), (106, 3.6), (109, 5.0), (109.6, 4.4), (108.4, 2.4)], 8, warm_gold, sw=3)
-for k in range(4):                                      # four leaves folded down over the neck
-    a = TAU * k / 4
-    o = np.array([math.sin(a), 0, math.cos(a)]); sd = np.array([math.cos(a), 0, -math.sin(a)])
-    pts = [(3.0, 104.6, 1.5), (4.8, 101.6, 1.7), (4.6, 97.6, .9), (5.6, 94.4, 0)]
-    for (r0, y0, w0), (r1, y1, w1) in zip(pts, pts[1:]):
-        for s in (1, -1):
-            q = [o * r1 - sd * w1, o * r1 + sd * w1, o * r0 + sd * w0, o * r0 - sd * w0]
-            q = [v + [0, y, 0] + o * s * .05 for v, y in zip(q, (y1, y1, y0, y0))]     # the two sides never share a plane
-            face("staff", q, (o + [0, .3, 0]) * s, lambda i, j, w, h: (ramp(GOLD, (3.6 if i in (0, w - 1) else 2.4 if i != w // 2 else 4.4) - (s < 0)), None), key=("leaf", round(y0), s))
 
-# four talons that hold the orb from below, set on the diagonals so the front of the orb stays open
+def wood2(b, i, j, w, h):
+    """The charred wood of the first draft; the ember veins only show above the hand."""
+    c, g = wood(b, i, j, w, h)
+    return (c, g if g and g[3] > 100 else None) if (h - j) / h > .25 else (grain(i, h - j, .1), None)
+
+
+S6 = dict(sides=6, sw=4)
+# tail: the shipped staff's gold bell over a point, with an ember bead between them
+lathe("staff", [(0, .15), (4.6, 1.05)], 6, gold_ring, sw=3)
+lathe("staff", [(4.4, 2.2), (7.2, 1.45)], 6, gold_ring, sw=4, cap=(True, False))
+# the pole, one straight line through the fist
+lathe("staff", [(7, 1.25), (31.6, 1.3)], 6, lambda *a: (wood2(*a)[0], None), sw=3)
+lathe("staff", [(45.4, 1.3), (64, 1.4)], 6, wood2, sw=3)
+# the crimson wrap between three gold bands, and the band under the head, all at the shipped heights
+lathe("staff", [(32.4, 1.65), (45, 1.65)], 6, leather, sw=4)
+for y in (31.3, 38.0, 44.8, 58.4):
+    lathe("staff", [(y, 1.55), (y + .25, 2.15), (y + 1.55, 2.15), (y + 1.8, 1.55)], 6, gold_ring, sw=4)
+# the crimson tassel that hangs from the lowest band, gold knots between its links
+tube("staff", [(1.9, 31.6, 0), (2.7, 28.6, .2), (3.3, 25.6, -.1), (4.0, 22.4, .1)], [.55, .75, .7, .45],
+     lambda k, s, i, j, w, h: (ramp(GOLD, 3.4 + (i == 0)) if j == 0 else CRIM[3 - (k % 2) - (h01(s, j, k) > .7)], None), "tassel")
+# the gold socket, an ember band, the cup
+lathe("staff", [(63, 2.1), (68.0, 1.75)], 6, gold_ring, sw=4, cap=(True, False))
+lathe("staff", [(68.0, 1.9), (69.4, 1.9)], 6, gem_ring, sw=4)
+lathe("staff", [(69.4, 2.1), (70.2, 2.9), (72.4, 3.5), (72.0, .2)], 6, gold_ring, sw=4)
+# four prongs that hold the orb from below; they end under its middle, inside the turning ring
 for k in range(4):
     a = TAU * (k + .5) / 4
     d = np.array([math.sin(a), 0, math.cos(a)])
-    prof = [(3.6, 107), (8.4, 109.6), (10.3, 114), (9.4, 118.6), (7.0, 122.4)]
-    tube("staff", [d * r + [0, y, 0] for r, y in prof], [1.0, 1.0, .85, .6, .08], talon, "talon")
+    tube("staff", [d * r + [0, y + Z, 0] for r, y in ((2.6, 71.2), (7.3, 73.6), (8.0, 77.6), (6.0, 81.6))], [.85, .9, .75, .1],
+         lambda k, seg, i, j, w, h: (talon(k, seg, i, j, w, h)[0], None), "talon")
 
 
-# the orb: a molten core, white-hot in the middle of every plate
 def orb(b, i, j, w, h):
-    y = (b + 1 - (j + .5) / h) / 8
+    """The blazing orb of the first draft: dark seams, burning plates."""
+    y = (b + 1 - (j + .5) / h) / 7
     n = math.sin(i * .42 + y * 9 + 2.2 * math.sin(y * 7 + i * .13)) + .7 * math.sin(i * .26 * 2 - y * 14)
     n += (h01(i // 2, (b * 9 + j) // 2, 4) - .5) * .7
     t = 0 if n < -1.6 else 1 if n < -1.1 else 2 if n < -.1 else 3 if n < .75 else 4
-    # the glow map adds to the body: the dark seams stay dark, the plates burn
-    return [(120, 16, 8), (196, 44, 10), (232, 96, 16), (250, 158, 40), (255, 226, 150)][t], (*FIRE[max(1, t)], [0, 60, 130, 180, 230][t])
+    return [(120, 16, 8), (196, 44, 10), (232, 96, 16), (250, 158, 40), (255, 226, 150)][t], (*FIRE[max(1, t)], [0, 60, 120, 165, 210][t])
 
 
-lathe("staff", [(ORB_Y - ORB_R * math.cos(math.pi * k / 8), ORB_R * math.sin(math.pi * k / 8)) for k in range(9)], 12, orb, sw=4)
+lathe("staff", [(ORB_Y - ORB_R * math.cos(math.pi * k / 7), ORB_R * math.sin(math.pi * k / 7)) for k in range(8)], 10, orb, sw=4)
 
-# wings: a phoenix opening round the orb
-SPAR = [(2.6, 106.6, -.4), (6.6, 103.6, -1.0), (10.8, 104.4, -1.6), (14.0, 108.4, -2.0), (15.4, 114.6, -2.3)]
+# the flame wings of the first draft, a fifth smaller, five long feathers and three short ones on each side
+SPAR = [(2.4, 70.6, -.3), (7.2, 68.6, -.9), (11.6, 70.2, -1.3), (14.4, 75.4, -1.6)]
 def on_spar(t):
     f = t * (len(SPAR) - 1); i = min(int(f), len(SPAR) - 2)
-    return np.array(SPAR[i]) * (1 - f + i) + np.array(SPAR[i + 1]) * (f - i)
+    return (np.array(SPAR[i]) * (1 - f + i) + np.array(SPAR[i + 1]) * (f - i)) + [0, Z, 0]
 for side in (1, -1):
-    tube("staff", [np.array(p) * [side, 1, 1] for p in SPAR], [1.0, 1.05, 1.0, .85, .5], spar, "spar")
-    for n, (t, a, L, W, bend) in enumerate([(.34, -34, 8.5, 3.6, 26), (.48, -10, 12, 4.0, 32), (.62, 12, 15.5, 4.4, 36), (.75, 32, 19, 4.6, 38), (.87, 51, 22.5, 4.6, 37), (.98, 70, 26, 4.4, 32)]):
-        feather("staff", on_spar(t), a, L, W, bend, -.16 + .03 * n, (-.5, .4)[n % 2], 0, side)
-    for n, (t, a, L) in enumerate([(.40, -24, 5.5), (.54, 2, 6.6), (.68, 24, 7.6), (.81, 46, 8.4), (.94, 68, 9)]):
-        for zo in (1.25, -1.25):
-            feather("staff", on_spar(t), a, L, 3.4, 22, -.08, zo, 1, side, segs=2)
+    tube("staff", [(np.array(p) + [0, Z, 0]) * [side, 1, 1] for p in SPAR], [.7, .75, .7, .45], spar, "spar")
+    for n, (t, a, L, W, bend) in enumerate([(.46, -22, 8.5, 3.3, 30), (.62, 2, 11, 3.6, 34), (.76, 24, 13.8, 3.8, 37), (.88, 45, 16.8, 3.9, 37), (.99, 66, 20, 3.8, 33)]):
+        feather("staff", on_spar(t), a, L, W, bend, -.16 + .03 * n, (-.45, .35)[n % 2], 0, side)
+    for n, (t, a, L) in enumerate([(.54, -8, 5.2), (.74, 22, 6.2), (.93, 56, 7.2)]):
+        feather("staff", on_spar(t), a, L, 3.0, 22, -.08, 1.0, 1, side, segs=2)
 
-# the ribbon: two crimson tails with gold hems, tied under the grip's upper ring
-for x0, z0, L in ((2.3, 1.2, 6), (2.0, -1.2, 4)):
-    x, y = x0, 67.0
-    for n in range(L):
-        dx, dy = [1.5, .8, .1, .5, -.4, .3][n], [-2.2, -3.2, -3.4, -3.2, -3.4, -3.2][n]
-        wv = [0, .5, -.4, .4, -.3, .2, -.2]
+# ================================================================ the magic: rune ring, sparks, light, fire
+glyphs = [np.asarray(Image.open(os.path.join(os.path.dirname(R.__file__), "textures", f"fire_glyphs{s}.png")).convert("RGBA")) for s in ("", "_glow")]
+GH, GW = glyphs[0].shape[:2]
+def smoke():
+    """Smoke: three plumes that sway up from a bed of coals, the middle one highest."""
+    on = {(x, y) for y in (19, 20) for x in range(3, 21)}
+    for x0, top in ((4, 8), (11, 3), (18, 8)):
+        for y in range(top, 17):
+            x = x0 + round(1.3 * math.sin((y - 16) * .62))
+            on |= {(x, y), (x + 1, y)}
+    rim = {(x + a, y + b) for x, y in on for a in (-1, 0, 1) for b in (-1, 0, 1)}
+    return ["".join("#" if (x, y) in on else "o" if (x, y) in rim else "." for x in range(24)) for y in range(24)]
+SMOKE = smoke()
+def glyph_paint(i, j, w, h):
+    if i // 24 == 3 and j // 24 == 1:                             # the shared smoke rune reads as a letter S: this staff has its own
+        m = SMOKE[j - 24][i - 72]
+        return (tuple(np.array((255, 226, 140)) - np.array((20, 58, 24)) * (j - 24) / 23), (255, 190, 90, 190)) if m == "#" else ((58, 14, 8), None) if m == "o" else (None, None)
+    b, g = glyphs[0][j, i], glyphs[1][j, i]
+    if b[3] <= 25: return None, (tuple(g) if g[3] else None)
+    if max(b[:3]) < 110: return (58, 14, 8), None                # the dark outline cuts the rune out of the orb behind it
+    return tuple(b[:3] * .45 + np.array((255, 238, 176)) * .55), (255, 190, 90, 190)
+gu, gv, *_ = region(GW, GH, "fire_glyphs", glyph_paint)
+RR, TILT, YAW, SPEED = 10.4, 24, 28, 1.5
+nrm, ax, bx = (np.array(v) for v in R.frame(TILT, YAW))
+RAIL = -1.6                                              # the rail lies this far under the orb's middle, the runes stand on it
+rune_part, = R.ring("fire", RR, 4.4, n=10, c=tuple(np.array([0, ORB_Y, 0]) + nrm * (RAIL + 2.9)), tilt=TILT, yaw=YAW, speed=SPEED)
+for tex, P, (u0, v0, u1, v1) in rune_part.quads:
+    (bl, br, tr, tl), U, V = P, (lambda u: gu + u * GW), (lambda v: gv + v * GH)
+    emit("runes", 4, P, [(U(u0), V(v1)), (U(u1), V(v1)), (U(u1), V(v0)), (U(u0), V(v0))], R.cross(R.add(br, R.mul(bl, -1)), R.add(tl, R.mul(bl, -1))))
+
+# the shipped staff's gold ring with its four studs: now the rail that carries the runes
+def on_ring(r, y, t): return np.array([0, ORB_Y, 0]) + (ax * math.cos(t) + bx * math.sin(t)) * r + nrm * (y + RAIL)
+for k in range(20):
+    a, c = TAU * k / 20, TAU * (k + 1) / 20
+    o = on_ring(1, -RAIL, (a + c) / 2) - [0, ORB_Y, 0]
+    for r0, y0, r1, y1, d in ((RR, -.4, RR, .4, o), (RR - .6, .4, RR - .6, -.4, -o)):
+        face("ring", [on_ring(r0, y0, a), on_ring(r0, y0, c), on_ring(r1, y1, c), on_ring(r1, y1, a)], d, lambda i, j, w, h: (ramp(GOLD, 3.4 + (j == 0) - (d is not o)), None), key=("ring", r0 == RR), size=(6, 2))
+for k in range(4):
+    t = TAU * (k + .5 / 10 * 4 / 4) / 4
+    c, o = on_ring(RR - .3, 0, t), on_ring(1, -RAIL, t) - [0, ORB_Y, 0]
+    s = np.cross(nrm, o)
+    for d, u, v in ((o, s, nrm), (-o, s, nrm), (s, o, nrm), (-s, o, nrm)):
+        face("ring", [c + d * .75 - u * .75 - v * .95, c + d * .75 + u * .75 - v * .95, c + d * .75 + u * .75 + v * .95, c + d * .75 - u * .75 + v * .95], d,
+             lambda i, j, w, h: (GOLD[4 if j == 0 else 3 if j < h - 1 else 2], None), key="stud")
+
+
+def spark(i, j, w, h):
+    """A four-pointed ember."""
+    d = abs(i - 2) + abs(j - 3) * .7
+    return (None, None) if d > 2.2 else (FIRE[4 if d < 1.2 else 3], (*FIRE[3], 210))
+
+
+for x, y, z, s in ((-8.2, 95.5, 3.0, 1.0), (7.0, 99.0, -2.5, .85), (2.6, 104.5, 2.0, .7), (-3.6, 101.0, -4.0, .75), (12.5, 102.0, .5, .8), (-14.5, 98.5, -6.0, .75)):
+    c = np.array([x, y + Z, z])
+    for u, n in (((1, 0, 0), (0, 0, 1)), ((0, 0, 1), (1, 0, 0))):
+        u, n = np.array(u, float), np.array(n, float)
         for f in (1, -1):
-            q = [(x + dx - 1, y + dy, z0 + wv[n + 1]), (x + dx + 1, y + dy, z0 + wv[n + 1]), (x + 1, y, z0 + wv[n]), (x - 1, y, z0 + wv[n])]
-            q = [(X, Y, Z + f * .05) for X, Y, Z in q]
-            last = n == L - 1
-            face("staff", q, (0, 0, f), lambda i, j, w, h: (GOLD[4 if j == h - 2 else 3] if last and j >= h - 3 else GOLD[2] if i == 0 else CRIM[3 - (i == w - 1) - (h01(n, j) > .7) - (f < 0)], None), key=("rib", n % 2, last, f), size=(4, 7))
-        x, y = x + dx, y + dy
-
-
-# ================================================================ things that turn (orbit lines)
-def rune_ring(b, i, j, w, h):
-    return ramp(GOLD, 3 + (j == 0) - (j == h - 1)), ((255, 150, 40, 170) if i % 8 in (2, 3) else None)
-
-
-RY, RR, TILT = 125.5, 12.2, math.radians(13)
-def tilt(p):
-    y, z = p[1] - RY, p[2]
-    return (p[0], RY + y * math.cos(TILT) - z * math.sin(TILT), y * math.sin(TILT) + z * math.cos(TILT))
-def ring_part():
-    n = 16
-    for k in range(n):
-        a, c = TAU * k / n, TAU * (k + 1) / n
-        P = lambda r, y, t: tilt((r * math.sin(t), y, r * math.cos(t)))
-        m = (a + c) / 2
-        o = np.array(tilt((math.sin(m), RY, math.cos(m)))) - [0, RY, 0]
-        up = np.array(tilt((0, RY + 1, 0))) - [0, RY, 0]
-        for (r0, y0, r1, y1, d) in ((RR, -.7, RR, .7, o), (RR - .8, .7, RR - .8, -.7, -o), (RR, .7, RR - .8, .7, up), (RR - .8, -.7, RR, -.7, -up)):
-            face("ring", [P(r0, RY + y0, a), P(r0, RY + y0, c), P(r1, RY + y1, c), P(r1, RY + y1, a)], d,
-                 lambda i, j, w, h: (ramp(GOLD, 3 + (j == 0) + (i == 0)), (255, 170, 60, 210) if k % 2 == 0 and h > 2 and 3 <= i <= 6 and 1 <= j <= h - 1 else (255, 84, 10, 56)), key=("ring", k % 2, round(abs(y1 - y0), 1), r0 == RR))
-    for k in range(4):                                  # four ember lozenges set on the ring
-        a = TAU * k / 4 + .2
-        c = np.array(tilt((RR * math.sin(a), RY, RR * math.cos(a))))
-        o = np.array([math.sin(a), 0, math.cos(a)]); s = np.array([math.cos(a), 0, -math.sin(a)]); u = np.array([0, 1.0, 0])
-        v = [c + s * 1.3, c + u * 2.6, c - s * 1.3, c - u * 2.6]
-        for tip in (c + o * 1.2, c - o * 1.2):
-            for q in range(4):
-                A, B = v[q], v[(q + 1) % 4]
-                face("ring", [A, B, tip, tip], (A + B) / 2 + tip - 2 * c, lambda i, j, w, h: (FIRE[3 - (j == h - 1)], (*FIRE[3], 210)), key=("loz",), size=(3, 3))
-ring_part()
-
-MOTES = 10
-for k in range(MOTES):
-    a, r = TAU * k * .382, 13 + 9 * h01(k, 7)
-    y = 101 + 46 * ((k * .618) % 1)
-    s = (.55, .8, .45)[k % 3]
-    c = np.array([r * math.sin(a), y, r * math.cos(a)])
-    v = [c + [s, 0, 0], c + [0, 0, s], c - [s, 0, 0], c - [0, 0, s]]
-    for tip in (c + [0, s * 1.9, 0], c - [0, s * 1.9, 0]):
-        for q in range(4):
-            face("motes", [v[q], v[(q + 1) % 4], tip, tip], (v[q] + v[(q + 1) % 4]) / 2 + tip - 2 * c, lambda i, j, w, h: (FIRE[4 if j else 3], (*FIRE[3], 230)), key=("mote",), size=(2, 2))
-
-
-# ================================================================ the aura: glow only (no body pixels under it)
-def card(group, layer, c, ux, uy, n, size, paint, key):
-    c, ux, uy = np.array(c, float), np.array(ux, float), np.array(uy, float)
-    for s in (1, -1):
-        face(group, [c - ux - uy, c + ux - uy, c + ux + uy, c - ux + uy], np.array(n, float) * s, paint, key=key, layer=layer, size=size)
+            face("sparks", [c - u * s - [0, 1.5 * s, 0], c + u * s - [0, 1.5 * s, 0], c + u * s + [0, 1.5 * s, 0], c - u * s + [0, 1.5 * s, 0]], n * f, spark, key="spark", size=(5, 7))
 
 
 def halo(i, j, w, h):
-    """Soft light in 7 flat steps: it stays pixel art."""
-    d = math.hypot(i + .5 - w / 2, j + .5 - h / 2) / (w / 2)
-    a = max(0, 1 - d) ** 1.45
-    a = math.floor(a * 12 + ((i + j) % 2) * .5) / 12
-    return None, (255, 84 + 96 * a, 14 + 60 * a, 225 * a)
+    """Thin light: smooth, weak, gone well before the edge."""
+    a = max(0, 1 - math.hypot(i + .5 - w / 2, j + .5 - h / 2) / (w / 2)) ** 1.7
+    return None, (255, 96 + 60 * a, 20 + 40 * a, 95 * a)
 
 
 for ux, uy, n in (((1, 0, 0), (0, 1, 0), (0, 0, 1)), ((0, 0, 1), (0, 1, 0), (1, 0, 0)), ((1, 0, 0), (0, 0, 1), (0, 1, 0))):
-    card("staff", 2, (0, ORB_Y, 0), np.array(ux) * 25, np.array(uy) * 25, n, (50, 50), halo, "halo")
+    ux, uy = np.array(ux) * 17., np.array(uy) * 17.
+    for f in (1, -1):
+        c = np.array([0, ORB_Y, 0])
+        face("halo", [c - ux - uy, c + ux - uy, c + ux + uy, c - ux + uy], np.array(n) * f, halo, key="halo", layer=2, size=(68, 68))
 
+# the fire on the orb: two crossed planes, seen from both sides. Its own file, because the picture is the game's own block sprite and not the staff's skin
+fire = []
+for k, a in enumerate((45, 135)):
+    d = np.array([math.cos(math.radians(a)), 0, math.sin(math.radians(a))]) * 5.4
+    b, t = np.array([0, ORB_Y + 2.6, 0]), np.array([0, ORB_Y + 15, 0])
+    for P in ([b - d, b + d, t + d, t - d], [b + d, b - d, t - d, t + d]):
+        n = np.cross(P[1] - P[0], P[3] - P[0]); n /= np.linalg.norm(n)
+        fire.append("fire %d " % k + " ".join("%.3f %.3f %.3f %d %d" % (*p, *uv) for p, uv in zip(P, ((0, 16), (16, 16), (16, 0), (0, 0)))) + " %.4f %.4f %.4f" % tuple(n))
 
-def flame(i, j, w, h):
-    """Flames that lick up from the orb between the wings: one tall tongue, two short ones that lean away, loose sparks above."""
-    x, y = (i + .5) / w * 2 - 1, 1 - (j + .5) / h
-    best = 0
-    for cx, top, wd, lean in ((0, .92, .34, .10), (-.42, .62, .26, -.22), (.44, .70, .26, .20), (-.74, .34, .18, -.1), (.76, .38, .18, .1)):
-        if y < top:
-            q = y / top
-            c = cx + lean * q * q + .09 * math.sin(q * 7 + cx * 5) * q
-            wid = wd * (1 - q) ** .75 * (1 + .5 * math.sin(q * math.pi))
-            if wid > 0:
-                best = max(best, (1 - abs(x - c) / wid) * (1 - .55 * q))
-    if best <= 0:
-        k = [(3, 9), (9, 4), (19, 7), (24, 12), (16, 1), (6, 17)]
-        return None, ((*FIRE[2], 190) if (i, j) in k or (i, j + 1) in k else None)
-    t = 1 if best < .16 else 2 if best < .55 else 3
-    return None, (*[0, (235, 44, 4), (255, 98, 8), (255, 172, 34)][t], [0, 195, 220, 235][t] * min(1, y * 6 + .1))
-
-
-for ux, n in (((1, 0, 0), (0, 0, 1)), ((0, 0, 1), (1, 0, 0))):
-    card("staff", 2, np.array([0, ORB_Y + 16.5, 0]) + np.array(n) * .3, np.array(ux) * 8.5, (0, 14, 0), n, (28, 46), flame, "flame")
-
-
-def veil(i, j, w, h):
-    """The heat round the shaft: a thin, ragged light that is stronger toward the head."""
-    y = 1 - (j + .5) / h
-    x = abs(i + .5 - w / 2) / (w / 2)
-    edge = .80 + .16 * math.sin(j * .33 + (2 if i < w / 2 else 0)) * math.sin(j * .12)
-    a = max(0, 1 - x / edge) * (.30 + .70 * y) * min(1, y * 8) 
-    a = math.floor(a * 6 + .5 * ((i + j) % 2)) / 6
-    return None, (255, 80 + 60 * a, 14, 165 * a)
-
-
-for ux, n in (((1, 0, 0), (0, 0, 1)), ((0, 0, 1), (1, 0, 0))):
-    card("staff", 2, np.array([0, 56, 0]) + np.array(n) * .15, np.array(ux) * 7, (0, 48, 0), n, (14, 96), veil, "veil")
-
-
-def circle(i, j, w, h):
-    """The rune circle that turns behind the head: two rims, twelve runes, an a sunburst."""
-    x, y = i + .5 - w / 2, j + .5 - h / 2
-    r, a = math.hypot(x, y), math.atan2(y, x)
-    R = w / 2
-    on = abs(r - R + 1) < .62 or abs(r - R + 9) < .55
-    if R - 7.4 < r < R - 2.4:
-        s = (a / TAU * 12) % 1
-        k = int((a / TAU * 12) % 12)
-        gx, gy = int((s - .5) * r * TAU / 12 + 2.5), int(r - R + 7.4)
-        if 0 <= gx < 5 and 0 <= gy < 5:
-            on |= (["01110", "10001", "10101", "10001", "01110"], ["00100", "01110", "10101", "00100", "00100"], ["10001", "01010", "00100", "01010", "10001"], ["11111", "00001", "00111", "00100", "00100"])[k % 4][gy][gx] == "1"
-    for k in range(8):                                        # eight solid rays inside the inner rim, long and short in turn
-        t = TAU * k / 8
-        along, across = x * math.cos(t) + y * math.sin(t), abs(-x * math.sin(t) + y * math.cos(t))
-        base, tip = R - 9, R - (22 if k % 2 == 0 else 16)
-        if tip < along < base:
-            on |= across < 3.4 * (along - tip) / (base - tip)
-    if on:
-        return None, (255, 104, 20, 205)
-    glow = max(0, 1 - abs(r - R + 5) / 5)                      # the band between the rims smoulders
-    return None, (255, 70, 10, 60 * glow)
-
-
-card("circle", 5, (0, ORB_Y, -7), (21, 0, 0), (0, 21, 0), (0, 0, 1), (84, 84), circle, "circle")
+FRAMES = 8
+def fire_standin():
+    """OFFLINE STAND-IN for the game's animated fire sprite: our own drawing, 8 frames that loop, used only by the preview pictures."""
+    out = np.zeros((2, FRAMES * 16, 16, 4), np.uint8)
+    pal = [(196, 52, 6), (228, 98, 12), (246, 154, 30), (255, 208, 84), (255, 244, 188)]
+    for sp in range(2):
+        for f in range(FRAMES):
+            p = TAU * f / FRAMES
+            for i in range(16):
+                x = i + 7 * sp
+                top = 10.2 + 3.2 * math.sin(x * 1.15 + p) + 2.2 * math.sin(x * 2.3 - p + sp) + 1.6 * math.sin(x * .55 - 2 * p)
+                top *= .55 + .5 * math.sin(math.pi * (i + .5) / 16)
+                for y in range(16):
+                    k = (top - y) / max(top, 1)
+                    if k <= 0: continue
+                    hot = k * 3.6 + .9 * math.sin(x * .9 + y * .8 - p) + .5 * math.sin(x * 2.1 - y * .7 - 2 * p)
+                    if y > 7 and hot < .1: continue                     # gaps, so the tongues come loose
+                    out[sp, f * 16 + 15 - y, i] = (*pal[max(0, min(4, int(hot)))], 255)
+                fly = 8 + (f * .85 + h01(i, sp) * 7) % 7                  # a pixel that rises off the tongues
+                if h01(i, sp, 3) > .74: out[sp, f * 16 + 15 - int(fly), i] = (*pal[1], 255)
+    for sp in range(2): Image.fromarray(out[sp], "RGBA").save(os.path.join(OUT, f"standin_fire_{sp}.png"), optimize=True)
+fire_standin()
 
 # ================================================================ into Blender, out of Blender
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for name, a in ((ID, img), (ID + "_glow", glo)):
     Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(OUT, name + ".png"), optimize=True)
-LAYER = {"ring": 3, "motes": 4, "circle": 5}
+LAYER = {"ring": 3, "runes": 4, "sparks": 5}
 objs = []
 for g, quads in groups.items():
     for glow in (False, True):
-        qs = [q for q in quads if (q[0] in (2, 5)) == glow and not (g in ("ring", "motes") and q[0] == 2)]       # an orbit group is drawn with its glow by the renderer itself
+        qs = [q for q in quads if (q[0] == 2) == glow and not (g in LAYER and q[0] == 2)]       # an orbit group is drawn with its glow by the renderer itself
         if not qs:
             continue
         me = bpy.data.meshes.new(g + ("_glow" if glow else ""))
@@ -517,12 +490,14 @@ for g, quads in groups.items():
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(OUT, ID + ".blend")), compress=True)
 
-LEN = 150.0
 SC = 1 / 64 / 0.85                                             # the item model's third-person scale is 0.85
-lines = ["# PREVIEW, not in the mod: docs/owner/art/follower_rework/weapons/emberwake_staff/source/build_emberwake.py",
-         "place %.5f %.5f 45.000 %.6f 0.000" % (.5 - LEN * SC / 2 * math.cos(math.pi / 4), .5 - LEN * SC / 2 * math.sin(math.pi / 4), SC),
-         "gripxyz 0 56 0", "orient manual", "glow FFFFFF 0.10 0.72 1.0",
-         f"orbit 3 0 {RY} 0 0 1 0 2.000 0.000 1", f"orbit 4 0 {ORB_Y} 0 0 1 0 -3.000 0.000 1", f"orbit 5 0 {ORB_Y} 0 0 0 1 1.000 0.000 1"]
+# the hold point lands exactly where the shipped mesh puts its own (place 0.15 0.13 45 0.005167, grip x -6.968, y 37.08)
+c45 = math.sqrt(.5)
+gx, gy = .15 + (-6.968 + 37.08) * c45 * .005167, .13 + (6.968 + 37.08) * c45 * .005167
+orbit = "%.3f %.3f %.3f %.5f %.5f %.5f %.3f 0.000" % (*rune_part.pivot, *rune_part.axis, rune_part.speed)
+lines = ["# PREVIEW, not in the mod: docs/owner/art/follower_rework/weapons/emberwake_staff_v2/source/build_emberwake.py",
+         "place %.5f %.5f 45.000 %.6f 0.000" % (gx - GRIP * SC * c45, gy - GRIP * SC * c45, SC),
+         f"gripxyz 0 {GRIP} 0", "orient manual", "glow FFFFFF 0.10 0.72 1.0", f"orbit 3 {orbit} 0", f"orbit 4 {orbit} 1", f"orbit 5 0 {ORB_Y:.3f} 0 0 1 0 0.000 0.000 1"]
 cnt = {}
 for ob in objs:
     me, L = ob.data, int(ob["layer"])
@@ -538,9 +513,26 @@ for ob in objs:
         lines.append("q %d %s %.4f %.4f %.4f" % (L, " ".join("%.3f %.3f %.3f %.3f %.3f" % p for p in v), n[0], n[2], -n[1]))
         cnt[L] = cnt.get(L, 0) + 1
 tot = sum(cnt.values())
-drawn = tot + sum(c for l, c in cnt.items() if l >= 3)        # an orbit group is drawn twice (body, glow)
+drawn = tot + cnt[4] + cnt[5] + len(fire)                     # runes and sparks are drawn twice (body, glow); the fire has its own file
+magic = {"runes": cnt[4], "sparks": len([1 for q in groups["sparks"] if q[0] == 0]), "halo": len(groups["halo"]), "fire": len(fire)}
+assert sum(magic.values()) <= R.BUDGET, magic
 lines[0] += f"; {tot} quads"
+def shift(line):
+    """Moves everything to the depth the shipped staff has in the hand (its grip z -9.832)."""
+    v = line.split()
+    if v[0] in ("q", "fire"):
+        for k in range(4, 22, 5): v[k] = "%.3f" % (float(v[k]) + DZ)
+    elif v[0] in ("gripxyz", "orbit"):
+        k = 3 if v[0] == "gripxyz" else 4
+        v[k] = "%.3f" % (float(v[k]) + DZ)
+    else: return line
+    return " ".join(v)
+
+
+DZ = -9.832 * .005167 / SC
+lines, fire = [shift(l) for l in lines], [shift(l) for l in fire]
+open(os.path.join(OUT, "fire_quads.txt"), "w", newline="\n").write("# four quads for minecraft:block/fire_0 and fire_1 (sprite uv 0..16), full bright, still\n" + "\n".join(fire) + "\n")
 open(os.path.join(OUT, ID + ".txt"), "w", newline="\n").write("\n".join(lines) + "\n")
 body = np.array([p[:3] for q in groups["staff"] if q[0] == 0 for p in q[1]])
-print("quads per layer", cnt, "file", tot, "drawn", drawn, "skin used to row", shelf[1] + shelf[2], "body box", body.min(0).round(1), body.max(0).round(1))
+print("magic", magic, "=", sum(magic.values()), "quads per layer", cnt, "file", tot, "drawn", drawn, "skin used to row", shelf[1] + shelf[2], "body box", body.min(0).round(1), body.max(0).round(1))
 assert tot <= 2800 and drawn <= 2800, "over the repo's budget"

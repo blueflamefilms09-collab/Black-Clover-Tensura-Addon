@@ -11,10 +11,11 @@ PINK, PLATE, BLAZE, MANE = (222, 112, 138), (226, 158, 44), (116, 150, 226), (17
 
 
 # ---------------------------------------------------------------- the wolf
+def gums(s, im): im = im.copy(); q = im.load(); [q.__setitem__((x, y), (70, 8, 34, 255)) for x in range(32) for y in range(32) if q[x, y] == K + (255,)]; s.im.alpha_composite(im)     # teeth stand in dark red, not in black
 def face(s, x, y, k=1, jaw=0, eye=ICE, collar=True, white=0, mane=True, maw=0, bite=None):       # head from the front, (x, y) = between the eyes, about 20k wide; jaw 0..1 opens, maw 0..1 is the wide biting mouth (bite draws what is between the teeth)
     X = lambda q: [(x + a * k, y + b * k) for a, b in q]; T = lambda c: mix(c, W, white); put = s.put
     if mane:
-        p = Pen(); o = [(-6, -5), (-11, -2.4), (-8.6, .4), (-12, 4), (-8.8, 5.6), (-10, 10.6), (-5.4, 10), (-3, 14), (0, 12), (3, 14), (5.4, 10), (10, 10.6), (8.8, 5.6), (12, 4), (8.6, .4), (11, -2.4), (6, -5)]
+        p = Pen(); o = [(-6, -5), (-11, -2.4), (-8.6, .4), (-12, 4), (-8.8, 5.6), (-10, 10.6), (-5.4, 10), (-3, 14), (0, 12), (3, 14), (5.4, 10), (10, 10.6), (8.8, 5.6), (12, 4), (8.6, .4), (11, -2.4), (6, -5)]; o = [(a * mane, b * mane) for a, b in o]
         p.poly(X(o), T(DARK)); p.poly(X([(a * .84 - .5, b * .86 - .5) for a, b in o]), T(MANE)); p.poly(X([(a * .74 - 1.2, b * .74 - .6) for a, b in o[:9]] + [(0, -4)]), T(WHITE)); put(p)
     if collar: p = Pen(); d = jaw * 2; [p.poly(X([(sd * 8, 8.4), (sd * 1, 10.6 + d), (sd * 1.4, 14 + d), (sd * 7.4, 12.2)]), T(dim(GOLD, .35) if sd > 0 else PLATE)) or p.poly(X([(sd * 8, 8.4), (sd * 1, 10.6 + d), (sd * 1.1, 12 + d), (sd * 7.8, 10)]), T(GOLD)) for sd in (-1, 1)]; put(p)
     p = Pen()
@@ -28,9 +29,9 @@ def face(s, x, y, k=1, jaw=0, eye=ICE, collar=True, white=0, mane=True, maw=0, b
         for sd in (-1, 1): p.poly(X([(sd * 1.5, 6.6), (sd * 3.7, 6), (sd * 2.8, 10.4)]), W)
         put(p); p = Pen()
     if maw:
-        m = 5 * maw; p.poly(X([(-7, 3), (7, 3), (5.8, 10 + m), (3, 12.6 + m), (-3, 12.6 + m), (-5.8, 10 + m)]), T(WHITE)); p.poly(X([(2, 3), (7, 3), (5.8, 10 + m), (3, 12.6 + m), (2, 12.6 + m)]), T(SHADE)); p.poly(X([(-5.7, 4), (5.7, 4), (4.6, 9 + m), (2.2, 10.8 + m), (-2.2, 10.8 + m), (-4.6, 9 + m)]), T(MOUTH)); p.oval(x, y + (9.2 + m) * k, 2 * k, T(TONGUE), 1.5 * k); put(p)
+        m = 5 * maw; p.poly(X([(-7, 3), (7, 3), (5.8, 10 + m), (3, 12.6 + m), (-3, 12.6 + m), (-5.8, 10 + m)]), T(WHITE)); p.poly(X([(2, 3), (7, 3), (5.8, 10 + m), (3, 12.6 + m), (2, 12.6 + m)]), T(SHADE)); p.poly(X([(-6.2, 4), (6.2, 4), (5, 9.2 + m), (2.2, 10.8 + m), (-2.2, 10.8 + m), (-5, 9.2 + m)]), T(MOUTH)); p.oval(x, y + (9.2 + m) * k, 2 * k, T(TONGUE), 1.5 * k); put(p)
         if bite: bite()
-        p = Pen(); [p.poly(X([(sd * 1.7, 10.2 + m), (sd * 4.5, 9.4 + m), (sd * 3.5, 5 + m)]), W) for sd in (-1, 1)]; s.im.alpha_composite(shrink(p.im, False)); p = Pen(); [p.poly(X([(sd * 2.4, 5), (sd * 5.6, 4), (sd * 4.3, 10.6)]), W) for sd in (-1, 1)]; s.im.alpha_composite(shrink(p.im, False)); p = Pen()
+        p = Pen(); [p.poly(X([(sd * 1.9, 10.6 + m), (sd * 4.5, 9.8 + m), (sd * 3.2, 5 + m)]), W) for sd in (-1, 1)]; gums(s, shrink(p.im)); p = Pen(); [p.poly(X([(sd * 3, 5), (sd * 5.9, 4.4), (sd * 4.7, 11)]), W) for sd in (-1, 1)]; gums(s, shrink(p.im)); p = Pen()
     p.poly(X([(-2.2, 0), (2.2, 0), (3.9, 5), (2.8, 7.6), (0, 8.2), (-2.8, 7.6), (-3.9, 5)]), T(WHITE)); p.poly(X([(.8, 0), (2.2, 0), (3.9, 5), (2.8, 7.6), (.8, 8)]), T(FUR)); p.poly(X([(-1.5, -4.6), (1.5, -4.6), (1.2, 4), (-1.2, 4)]), T((116, 150, 226))); p.poly(X([(-2, 3.8), (2, 3.8), (1.1, 6.4), (-1.1, 6.4)]), T(NAVY)); p.oval(x - .7 * k, y + 4.5 * k, .5 * k, T(SHADE))
     for sd in (-1, 1): p.poly(X([(sd * 7.4, -3.4), (sd * 1.3, -.2), (sd * 1.6, 1.4), (sd * 7, -1)]), T(NAVY)); p.poly(X([(sd * 6.8, -1.6), (sd * 2, .7), (sd * 2.8, 2.4), (sd * 6, 1.4)]), eye)
     s.im.alpha_composite(shrink(p.im, False))
@@ -52,20 +53,14 @@ def side(s, x, y, k=1, jaw=.5, up=0, eye=ICE, collar=True, neck=True, white=0, b
     if collar: p = Pen(); p.line(N([(-7.4, 3), (-5, 7.4), (-1, 9.4)]), dim(GOLD, .35), 2.6 * k); p.line(N([(-7.6, 2.6), (-5.2, 7), (-1.6, 8.8)]), GOLD, 1.5 * k); s.put(p)
 
 
-SOLE = [".C..C...C..C.", ".C..C...C..C.", ".LL.LL.HH.HH.", "LLLLLLHHHHHHD", "LBBLBBLBBHBBD", "LBBLBBLBBHBBD", "LLLLLLLHHHHHD", "LLLLBBBBBHHHD", "LLLBBBBBBBHHD", "LLLBBBBBBBHHD", ".LLLBBLBBHHD.", "..LLLLHHHHD.."]
-BACK = ["...LLLLHHH...", "..LLLLLLHHHH.", ".LLLLLLLLHHHD", "LLLLLLLLLHHHD", "LLLDLLLDHHDHD", "LLLDLLLDHHDHD", "LLHDLLHDHHDHD", ".LL.LLH.HH.DD", ".CC.CCC.CC.Cc", ".CC..CC.CC..c", "..C..C..C...c"]
 PADS = [".C.C.C..", ".C.C.C.C", "LL.HH.HD", "LLLHHHHD", "LBBHBBHD", "LLLBBLHD", ".LBBBBHD", ".LLBBHD."]
 CLAWS = ["..LLHH..", ".LLLHHD.", "LLLHHHHD", "LLDHDHHD", "LL.HH.HD", "C..C..C.", "C..C..C."]
-FIST = ["..LLHH..", ".LLHHHH.", "LLHHHHHD", "DDDDHHHD", "LLHHHHDD", "DDDDHHD.", ".LHHHD.."]
+FIST = ["..LLHH..", ".LLHHHH.", "LLHHHHHD", "mmmmHHHD", "LLHHHHDD", "mmmmHHD.", ".LHHHD.."]
 STUMBLER = ["K.....K..", "KK...KK..", ".GGGGGg..", "GGGGGGGg.", "GYYGYYGg.", "GGGGGGgg.", ".GKKKGg..", "...GGgg.G", "GGGGGGgG.", "...GGgg..", "..GG..gg."]
 SMALLFACE = ["L.........H", "LL.......HH", "LPL.LBH.HPH", "LPLLLBHHHPD", "LLLLLBHHHHD", ".NNNLBHNNN.", "LLEENBNEEHD", "MLWELBHWEDm", "MLLLNNNHHDm", ".LWLNNNHWD.", ".LWRRRRRWD.", "..WRTTTRW..", "..LWTTTWD..", "...LLHHD..."]
 MAWFACE = ["L...........H", "LL.........HH", "LPL..LBH..HPH", "LPPLLLBHHHPPD", "LLLLLLBHHHHHD", ".NNLLLBHHHNN.", "LLNNLLBHHNNHD", "LEEENLBHNEEED", "MLWEELBHEEWDm", "MLLLLNNNHHHDm", "MLRLLNNNHHRDm", ".LRRLLNHHRRD.", ".LRRRRRRRRRD.", ".LRRRRRRRRRD.", ".LRRRRRRRRRD.", ".LRRRRRRRRRD.", ".LRRRRRRRRRD.", ".LLRRTTTRRHD.", "..LLRTTTRHD..", "...LLLHHHD..."]
-MAWFANG = ["WWW.....WWH", "WWW.....WWH", ".WW.....WH.", ".WW.....WH.", "...........", "...........", ".WW.....WH.", ".WWW...WWH.", "..WW...WW.."]
+MAWFANG = ["WWW.....WWH", "WWW.....WWH", "WWW.....WWH", ".WW.....WH.", ".W.......W.", "...........", ".W.......W.", ".WW.....WH.", ".WWW...WWH."]
 WOLF = {"L": WHITE, "H": FUR, "D": SHADE, "M": (150, 168, 216), "m": (104, 124, 188), "B": BLAZE, "N": NAVY, "E": ICE, "W": W, "P": PINK, "R": MOUTH, "T": TONGUE, "C": W}
-FLAKE = {7: ["...W...", "W..W..W", ".W.W.W.", "..WWW..", ".W.W.W.", "W..W..W", "...W..."], 5: ["W.W.W", ".WWW.", "WWWWW", ".WWW.", "W.W.W"]}
-def leg(s, x0, y0, w0, x1, y1, w1): p = Pen(); q = lambda k: ((x0 + w0 * k, y0), (x1 + w1 * k, y1)); L, M, H, R = q(-1), q(-.3), q(.35), q(1); p.poly([L[0], R[0], R[1], L[1]], FUR); p.poly([L[0], M[0], M[1], L[1]], WHITE); p.poly([H[0], R[0], R[1], H[1]], SHADE); s.put(p)
-def paw(s, rows, x, y): px(s.im, rows, x, y, {"L": WHITE, "H": FUR, "D": SHADE, "B": (74, 108, 214), "C": (214, 226, 246), "c": (150, 166, 206)})
-def snow(s, x, y, n=7, c=W): px(s.im, FLAKE[n], x, y, {"W": c})
 
 
 # ---------------------------------------------------------------- Gleipnir, light and weather
@@ -101,7 +96,7 @@ def thunder(s, q, w=2, c=ICE): p = Pen(); p.line(q, DEEP, w); p.line(q, c, w * .
 def fork(s, x, y, h, w=3.4):                             # the solid zigzag bolt of the old icons, now with a lit side
     p = Pen(); q = [(x + .6 * w, y), (x - .5 * w, y + h * .5), (x + .1 * w, y + h * .5), (x - .5 * w, y + h), (x + .8 * w, y + h * .38), (x + .15 * w, y + h * .38), (x + w * .9, y)]; p.poly(q, ICE); p.poly([q[0], q[1], q[2], q[5]], W); s.put(p)
 def spikes(s, q): [(lambda p: (shard(p, *v), s.put(p)))(Pen()) for v in q]
-def finish(s):                                           # family frame: the old gold rim with its cyan line, on the kit's frame shapes
+def finish(s):                                           # family frame
     for x, y in ((5, 6), (26, 13), (6, 23), (22, 26)):                        # the old icons' few gold specks, only where the sky is empty
         if sum(s.im.getpixel((x, y))[:3]) in range(45, 170) and s.im.getpixel((x, y))[2] > s.im.getpixel((x, y))[0] * 1.3: s.im.putpixel((x, y), GOLD + (255,))
     b = s.done(); d = ImageDraw.Draw(b)
@@ -117,7 +112,7 @@ def bust(s, x, y, up=0, jaw=0, eye=ICE, k=.72, tilt=0, white=0):       # wolf-ma
     p.poly([(x - 6.6, y), (x + 6.6, y), (x + 4.6, y + 9), (x + 4.4, 33), (x - 4.4, 33), (x - 4.6, y + 9)], T(FUR)); p.poly([(x + 2.4, y), (x + 6.6, y), (x + 4.6, y + 9), (x + 4.4, 33), (x + 1.8, 33)], T(SHADE)); p.line([(x, y + 3), (x, y + 9)], T(SHADE), .8); p.line([(x - 4.4, y + 5), (x + 4, y + 5)], T(SHADE), .7); p.rect(x - 4.6, y + 9, x + 4.6, y + 10.4, GOLD); p.rect(x - 4.4, y + 10.4, x + 4.4, 33, (64, 104, 170)); p.rect(x - 1, y + 8.8, x + 1, y + 11, ICE); s.put(p)
     if up > .3: face(s, x + tilt, y - 5.4, k - .06 * up, jaw, eye, True, white)
     for sd in (-1, 1):
-        S = (x + sd * (6.6 + wide), y + 1.4); a = .5 + 1.5 * up; b = -.7 + 3.8 * up; E = (S[0] + sd * sin(a) * 3.6, S[1] + cos(a) * 3.6); H = (E[0] + sd * sin(b) * 6, E[1] + cos(b) * 6); d = (H[0] - E[0], H[1] - E[1]); L = hypot(*d); d = (d[0] / L, d[1] / L)
+        S = (x + sd * (6.6 + wide), y + 1.4); a = .5 + 1.5 * up; b = -.7 + 3.8 * up; E = (S[0] + sd * sin(a) * (3.6 - 1.4 * up), S[1] + cos(a) * 3.6); H = (E[0] + sd * sin(b) * 6, E[1] + cos(b) * 6); d = (H[0] - E[0], H[1] - E[1]); L = hypot(*d); d = (d[0] / L, d[1] / L)
         p = Pen(); p.limb([S, E, H], SLEEVE, 3); p.line([(E[0] + d[0] * 2.2, E[1] + d[1] * 2.2), (E[0] + d[0] * 3, E[1] + d[1] * 3)], GOLD if sd < 0 else PLATE, 3); s.put(p)
         p = Pen(); [p.poly([(H[0] + d[1] * w - d[1] * .6, H[1] - d[0] * w + d[0] * .6), (H[0] + d[1] * w + d[1] * .6, H[1] - d[0] * w - d[0] * .6), (H[0] + d[0] * 3.6 + d[1] * w * 1.4, H[1] + d[1] * 3.6 - d[0] * w * 1.4)], (214, 230, 255)) for w in (-1.3, 1.3)]; p.rect(H[0] - 1.6, H[1] - 1.5, H[0] + 1.6, H[1] + 1.5, T(WHITE if sd < 0 else FUR), .5); p.rect(H[0] - 1.6, H[1] + .6, H[0] + 1.6, H[1] + 1.5, T(SHADE)); s.put(p)
         X = x + sd * (6 + wide); p = Pen(); p.poly([(X - sd * 2.6, y - .4), (X + sd * 1.4, y - 1.6), (X + sd * 3, y + 1.6), (X + sd * 1.6, y + 3.4), (X - sd * 2, y + 2.6)], dim(GOLD, .4)); p.poly([(X - sd * 2.6, y - .4), (X + sd * 1.4, y - 1.6), (X + sd * 3, y + 1.6), (X - sd * 2.3, y + 1)], PLATE); s.put(p)
@@ -140,7 +135,7 @@ def rending_pounce(f):                                   # he comes down out of 
     p = Pen(); p.limb([(11, 18), (7, 20.4), (6.8, 17)], SLEEVE, 3.2); p.line([(5.2, 18.6), (8.4, 18.6)], GOLD, 1.3); s.put(p); px(s.im, PADS, 3, 10, WOLF)
     p = Pen(); p.limb([(18.6, 17), (21.6, 15.4), (23.6, 13)], SLEEVE, 3.4); p.line([(20.8, 14.2), (22.6, 16)], GOLD, 1.3); s.put(p); px(s.im, CLAWS, 20, 10, WOLF)
     p = Pen(); [p.poly([(15.5 + sd * 1, 17), (15.5 + sd * 6, 15), (15.5 + sd * 6.6, 17.6), (15.5 + sd * 1.6, 19.6)], c) for sd, c in ((-1, GOLD), (1, PLATE))]; s.put(p); px(s.im, SMALLFACE, 10, 4, WOLF)
-    for i in range(3): p = Pen(); a = 13.4 + i * 4.6; h = 7 - i * .5; p.line([(a, 28), (a + h, 28 - h)], (128, 10, 40), 2); p.line([(a + .6, 27.4), (a + h - .6, 28.6 - h)], (255, 120, 120), 1); s.im.alpha_composite(shrink(p.im, False))
+    for i in range(3): p = Pen(); a = 11.6 + i * 5.6; h = 7.4 - i * .8; p.line([(a, 28), (a + h, 28 - h)], (128, 10, 40), 2.7); p.line([(a + .3, 27.7), (a + h - .3, 28.3 - h)], BLOOD, 1.7); p.line([(a + 1, 27), (a + h - 1.4, 29.4 - h)], (255, 206, 200), .9); s.im.alpha_composite(shrink(p.im, False))
     [s.im.putpixel(v, BLOOD + (255,)) for v in ((24, 18), (17, 21), (18, 28))]
     return finish(s)
 
@@ -156,8 +151,8 @@ def frost_howl(f):                                       # head thrown back; one
 def storm_fang(f):                                       # his fangs clamp one thick bolt; it runs out of both sides of his mouth into three marks
     s = Scene("Extra", GOLD, sky=SKY); p = Pen(); p.oval(15.5, 13, 11.4, (28, 96, 160)); p.oval(15.5, 13, 9.6, (48, 146, 196)); s.im.alpha_composite(shrink(p.im, False)); s.bake(); fork(s, 4.6, 5, 8.4, 2.4); fork(s, 25, 5, 8.4, 2.4)
     p = Pen(); [p.poly([(15.5 + sd * 4, 11), (15.5 + sd * 8.6, 13), (15.5 + sd * 7.4, 15.4), (15.5 + sd * 9.4, 18.6), (15.5 + sd * 5, 21)], c) for sd, c in ((-1, MANE), (1, SHADE))]; s.put(p); px(s.im, MAWFACE, 9, 6, WOLF)
-    for q in ([(22, 21.2), (25.6, 25)], [(5.4, 22.6), (8.6, 20), (12, 22), (15.5, 20), (19, 22), (22, 20.2), (25.8, 16.6)]): p = Pen(); p.line(q, (40, 176, 240), 3); p.line(q, W, 1.2); s.put(p)
-    t = Image.new("RGBA", (32, 32)); px(t, MAWFANG, 10, 16, WOLF); q = t.load(); [q.__setitem__((x, y), (70, 8, 34, 255)) for x in range(32) for y in range(32) if q[x, y] == K + (255,)]; s.im.alpha_composite(t)
+    for q in ([(22, 21.2), (25.6, 25)], [(5.4, 22.6), (8.6, 20), (12, 22), (15.5, 20), (19, 22), (22, 20.2), (25.8, 16.6)]): p = Pen(); p.line(q, (34, 190, 255), 3.6); p.line(q, W, 1.2); s.put(p)
+    t = Image.new("RGBA", (32, 32)); px(t, MAWFANG, 10, 16, WOLF); s.im.alpha_composite(t)
     for x, y in ((5.6, 22.6), (26, 16), (25.8, 25.6)): p = Pen(); burst(p, x, y, 3.2, ICE, 4); s.put(p)
     return finish(s)
 
@@ -180,25 +175,25 @@ def chain_breakers_rage(f):                              # bound and straining, 
 
 def wolf_of_final_winter(f):                             # he rises, takes the moon between his teeth and bites it off; a black disc stays and one great snow crystal freezes round it
     s = Scene("Unique", ICE, f, "stars", sky=(24, 60, 140)); rise = ease(span(f, 0, 3)); sink = ease(span(f, 12, 15.6)); drop = ease(span(f, 6, 8)); ice = pop(span(f, 6, 9)) * (1 - ease(span(f, 12, 14.4)))
-    mx, my = 20.4 - 2.6 * drop * (1 - sink), 13.6 - 1.6 * drop * (1 - sink); howl = ease(span(f, 8, 9.6)) * (1 - ease(span(f, 11, 12.6)))
+    mx, my = 21.2 - 3 * drop * (1 - sink), 16.4 - 3.8 * drop * (1 - sink); howl = ease(span(f, 8, 9.6)) * (1 - ease(span(f, 11, 12.6)))
     if ice > .05:
-        r = 9.6 * ice; p = Pen(); flake(p, mx, my, r, (62, 150, 232), 0, 2.4); s.put(p); p = Pen(); flake(p, mx - .2, my - .2, r - .2, (204, 244, 255), 0, 1); s.im.alpha_composite(shrink(p.im, False))
+        r = 9.6 * ice; p = Pen(); flake(p, mx, my, r - .6, (58, 146, 232), 0, 2.7); s.put(p); p = Pen(); flake(p, mx, my, r - .4, (214, 246, 255), 0, 1.15); s.im.alpha_composite(shrink(p.im, False))
     def disc():
-        p = Pen(); light = 1 if f < 6 else ease(span(f, 12, 14.4)); r = 5.2 - 1 * ice
-        if light < .1: p.oval(mx, my, r, (150, 226, 255)); p.oval(mx, my, r - .9, (8, 8, 26)); s.put(p)
+        p = Pen(); light = 1 if f < 6 else ease(span(f, 12, 14.4)); r = 5 - .8 * ice
+        if light < .1: p.oval(mx, my, r, (214, 246, 255)); p.oval(mx, my, r - 1, (8, 8, 26)); s.put(p, ice < .3)
         else:
-            if f < 6: moon(p, mx, my, r, (222, 236, 255), 0); p.oval(mx + 1.6, my - 1.8, .9, (176, 196, 238)); p.oval(mx - .6, my + 2.4, .8, (176, 196, 238))
-            else: p.oval(mx, my, r, (150, 226, 255)); p.oval(mx, my, r - .9, (8, 8, 26)); s.put(p); p = Pen(); moon(p, mx, my, r, (222, 236, 255), max(0, 1.5 * (1 - light)))
-            if f == 5: [p.cut(mx - 4.8, my + a, 2.3) for a in (-3, 0, 3)]
+            if f < 6: moon(p, mx, my, r, (176, 222, 255), 0); p.oval(mx + 1.6, my - 1.8, .9, (140, 178, 232)); p.oval(mx - .6, my + 2.4, .8, (140, 178, 232))
+            else: p.oval(mx, my, r, (150, 226, 255)); p.oval(mx, my, r - .9, (8, 8, 26)); s.put(p); p = Pen(); moon(p, mx, my, r, (176, 222, 255), max(0, 1.5 * (1 - light)))
+            if f == 5: [p.cut(mx - 4.2, my + a, 2.3) for a in (-3.2, 0, 3.2)]
             s.put(p)
         if 9 <= f <= 11: [s.im.putpixel((round(mx) + a, round(my) + b), c + (255,)) for a, b, c in ((-3, -1, ICE), (-2, 0, W), (2, -1, ICE), (1, 0, W))]      # the old icon's idea: the wolf looks out of the dark moon
-    pose = [(-3, 27, .3), (0, 22, .7), (5, 14, 1.3), (8.2, 10.6, 1.62), (9, 10.4, 1.56), (7.6, 11.6, .06), (7.4, 14, .06), (7.2, 18, .06), (7.2, 20.6, .3), (7.2, 21, .8), (7.2, 21, .9), (7.2, 20.8, .7), (6.6, 21, .3), (4.4, 22.4, .2), (1, 24.6, .2), (-2, 26.4, .2)][f]
+    pose = [(4, 26, .2), (6, 20.6, .7), (9.4, 14.6, 1.3), (12.6, 11.8, 1.66), (13.4, 11.8, 1.6), (7.4, 13.6, .06), (7.8, 14.6, .06), (8, 18, .06), (8, 20.6, .3), (8, 21, .8), (8, 21, .9), (8, 20.8, .7), (7.6, 21, .3), (6.4, 22.6, .2), (5, 24.4, .2), (4.2, 25.6, .2)][f]
     if f not in (3, 4): disc()
     g = lambda i: pop(span(f, 6.6 + i * .4, 8.6 + i * .4)) * (1 - ease(span(f, 12, 14.6)))
     for i, (x, h) in enumerate(((19.4, 3), (22.8, 4.4), (26.2, 3.6))): g(i) > .1 and spikes(s, [(x, 29, x + .5, 29 - h * g(i), 3.4)])
-    side(s, *pose[:2], .98 if f < 7 else .84, pose[2], .5 * howl if f > 7 else .06, W if f in (5, 6) else ICE, bite=disc if f in (3, 4) else None)
-    if f == 5: p = Pen(); burst(p, 18, 15, 3.4, ICE, 4); s.put(p); chunks(q := Pen(), 4, 4, 19, 17, .35, (222, 236, 255), 1, 7, 3); s.put(q)
-    for x, y in ((5, 5), (26, 5)): f % 8 < 6 and snowx(s, x, y + f % 8 // 2)
+    side(s, *pose[:2], .84, pose[2], .5 * howl if f > 7 else .06, W if f in (5, 6) else ICE, bite=disc if f in (3, 4) else None)
+    if f == 5: p = Pen(); burst(p, 16.8, 11.4, 2.6, ICE, 4); s.put(p); chunks(q := Pen(), 4, 3, 17, 21, .3, (222, 236, 255), 1, 7, 3); s.put(q)
+    for x, y in ((5, 5), (26, 5)): ice < .3 and f % 8 < 6 and snowx(s, x, y + f % 8 // 2, (150, 200, 244))
     return finish(s)
 
 
@@ -206,12 +201,12 @@ def wolf_of_final_winter(f):                             # he rises, takes the m
 def gleipnir_breaks(f):                                  # four chains hold his collar; he pulls, one link cracks, everything snaps and he lunges out of the picture
     s = Scene("Ultimate", ICE, f, "rays", sky=SKY); go = pop(span(f, 5.4, 8)); back = ease(span(f, 12, 15.4)); u = go * (1 - back); pull = ease(span(f, 0, 4)) * (1 - go); shake = (.7 if f % 2 else -.7) if 2 <= f <= 5 else 0; lunge = 9 <= f <= 12
     p = Pen(); p.oval(15.5, 15, 8 + 4 * u, (40, 128, 190)); p.oval(15.5, 15, 7 + 4 * u, (64, 176, 220)); s.im.alpha_composite(shrink(p.im, False)); s.bake()
-    k = .74 + .02 * pull + .06 * u; x, y = 15.5 + shake, 13.6 + 1.6 * pull - .8 * u
+    k = .74 + .02 * pull; x, y = 15.5 + shake, 13.6 + 1.6 * pull - .8 * u
     ends = ((4, 4), (27, 4), (4, 27), (27, 27)); hot = mix(GOLD, W, .8 * span(f, 2, 5)); tie = lambda e: (x + (4.6 if e[0] > 15 else -4.6), y + (7.4 if e[1] > 15 else 6))
     if f <= 5: [chain(s, [e, tie(e)], 6, .9, hot) for e in ends[:2]]
     if 8 <= f <= 12:                                     # two real zigzags, one each side
         for sd in (-1, 1): m = sd * (1 if f % 2 else .4); thunder(s, [(15.5 + sd * 11 - m, 4), (15.5 + sd * 8.4 - m, 9), (15.5 + sd * 11.4, 11.4), (15.5 + sd * 8.8 + m, 17), (15.5 + sd * 11.4, 19.6), (15.5 + sd * 9.6, 27)], 2.4)
-    if lunge: face(s, 15.5, 9.8 + (f % 2) * .6, 1.02, collar=False, maw=(.5, .9, 1, .7)[f - 9], eye=W if f == 9 else ICE)
+    if lunge: face(s, 15.5, 12 + (f % 2) * .6, .95, collar=False, mane=.8, maw=(.35, .6, .7, .5)[f - 9], eye=W if f == 9 else ICE)
     else: face(s, x, y, k, .95 * u, W if f in (5, 6) else ICE, True, .8 if f == 6 else 0)
     if f <= 5: [chain(s, [e, tie(e)], 5, .95, hot) for e in ends[2:]]
     if f == 5: p = Pen(); burst(p, x, y + 9, 5, GOLD, 8, .2); s.put(p)
@@ -223,13 +218,13 @@ def gleipnir_breaks(f):                                  # four chains hold his 
     return b
 
 
-REST = ["....L.........", "...LPL........", "...LLLHH......", "..LLLLLHH.....", "..LLLLEHHHHN..", ".MLLLLLHHHHH..", ".MLLLLHHHWR...", "MMGGLLLHHHH...", "MMLGGGLLHG....", ".MLLLGGGGD....", ".LLLLLHHHDD...", ".LLLLHHHHDD...", "LLLLHHHHHDD...", "LLLLHHHDHDD...", "LLLHHHDDHHD...", "LLLHHHD.LHD...", ".LLHHD..LHD...", ".LLLHHD.LHHD.."]
-HOWL = ["........N.....", ".......LHH..H.", ".......LHWRHH.", "......LLHRRHW.", "......LLHRTHH.", ".....LLEHRTHD.", ".LL..LLLHRHHD.", ".MPLLLLLHHHD..", "..MLLLLHHHHD..", "..MMLLLHHHD...", ".MMGGLLLHHG...", ".MLLGGGGGGD...", ".LLLLLHHHDD...", "LLLLLHHHHDD...", "LLLLHHHHHDD...", "LLLHHHDDHHD...", "LLLHHHD.LHD...", ".LLHHD..LHD...", ".LLLHHD.LHHD.."]
+REST = ["....L.........", "...LPL........", "...LLLHH......", "..LLLNNHH.....", "..LLLLEHHHHN..", ".MLLLLLHHHHH..", ".MLLLLHHHWR...", "MMGGLLLHHHH...", "MMLGGGLLHG....", ".MLLLGGGGD....", ".LLLLLHHHDD...", "LLLLHHHHHDD...", "LLLHHHDDHHD...", "LLLHHHD.LHD...", ".LLHHD..LHD...", ".LLLHHD.LHHD.."]
+HOWL = [".......NN......", "......LHH.....H", "......LHHW...WH", "......LHHR..RHH", ".....LLHHWRRWHD", "....LLNEHRRRHD.", ".LL..LLLHHTRHD.", ".MPLLLLLHHHD..", "..MLLLLHHHHD..", "..MMLLLHHHD...", ".MMGGLLLHHG...", ".MLLGGGGGGD...", "LLLLLHHHHDD...", "LLLHHHDDHHD...", "LLLHHHD.LHD...", ".LLHHD..LHD...", ".LLLHHD.LHHD.."]
 def ragnarok_howl(f):                                    # he sits before the moon, breathes in, throws his head back: the moon breaks in two and lightning falls beside it
     s = Scene("Ultimate", TWILIGHT, f, "stars", sky=TWILIGHT); howl = 5 <= f <= 12; br = pop(span(f, 5, 8)) * (1 - ease(span(f, 12, 14.6))); mx, my = 15.5, 12.6
     for i, t0 in enumerate((6, 8, 10)):                  # one bolt at a time, left, right, left, always beside the moon
         if t0 <= f <= t0 + 1: sd = -1 if i % 2 == 0 else 1; q = [(15.5 + sd * a, b) for a, b in ((9, 3.6), (11, 7), (10, 9.6), (11.4, 14), (9.6, 18), (11, 20.6), (9.4, 26))]; thunder(s, q, 2.6 if f == t0 else 1.7); f == t0 and s.e.ellipse((15.5 + sd * 10 - 3, 23, 15.5 + sd * 10 + 3, 28), fill=(40, 100, 130))
-    m = Pen(); moon(m, mx, my, 9, mix((226, 234, 255), (226, 62, 84), br), 0); mk = mix((176, 186, 226), (156, 34, 70), br); m.oval(11.6, 16.6, 1.6, mk); m.oval(20.4, 8.6, 1.3, mk)
+    m = Pen(); moon(m, mx, my, 9, mix((226, 234, 255), (190, 36, 70), br), 0); mk = mix((176, 186, 226), (128, 20, 58), br); m.oval(11.6, 16.6, 1.6, mk); m.oval(20.4, 8.6, 1.3, mk)
     if br > .06:
         q = [(16.4, 0), (16.4, 4), (14.8, 7.6), (17, 11), (15, 14.6), (16.4, 18), (15.6, 32)]
         for sd in (-1, 1):
@@ -237,15 +232,15 @@ def ragnarok_howl(f):                                    # he sits before the mo
     else: s.put(m)
     s.bake(); p = Pen(); p.poly([(3, 25.6), (9, 25), (20, 25.4), (24, 26.4), (28, 27), (28, 29), (3, 29)], (52, 44, 104)); p.line([(4, 25.8), (9, 25.2), (20, 25.6), (23.4, 26.6)], (196, 206, 246), .9); s.put(p)
     lit_ = 6 <= f <= 12; col = WOLF if lit_ else {**{c: mix(v, (22, 18, 58), .72) for c, v in WOLF.items()}, "E": ICE, "G": mix(GOLD, (22, 18, 58), .3), "R": BLOOD, "W": W, "T": TONGUE}
-    if howl: col = {**col, "R": (232, 36, 58)}
-    w = (0, 1, 1, 0)[f // 2 % 4]; X, Y = 8, 26 - (19 if howl else 18) + (1 if 2 <= f <= 4 else 0)
+    if howl: col = {**col, "R": (255, 58, 62)}
+    w = (0, 1, 1, 0)[f // 2 % 4]; X, Y = 8, 26 - (17 if howl else 16) + (1 if 2 <= f <= 4 else 0)
     p = Pen(); p.poly([(10, 26), (6, 26), (4.4, 22 + w), (5.4, 18.4 + w), (7.4, 21), (10, 23)], col["H"]); p.poly([(10, 26), (6, 26), (4.8, 23.4 + w), (7.4, 23.8), (10, 24.8)], col["D"]); s.put(p); px(s.im, HOWL if howl else REST, X, Y, {"G": GOLD, **col})
     if 6 <= f <= 12:                                     # the blue breath of the old icon: two arcs that climb out of his mouth
-        for i in range(2): v = ((f - 6) % 4 + 1) / 4 * .5 + i * .5; r = 2 + 6.4 * v; a = [(18.6 + sin(z) * r, 9.4 + cos(z) * r) for z in [2.1 + 1.5 * j / 10 for j in range(11)]]; p = Pen(); p.line(a, mix(W, ICE, v * .8), 1.3); s.put(p)
+        for i in range(2): v = ((f - 6) % 4 + 1) / 4 * .5 + i * .5; r = 2.4 + 4.6 * v; a = [(18 + sin(z) * r, 10 + cos(z) * r) for z in [2 + 1.3 * j / 10 for j in range(11)]]; p = Pen(); p.line(a, mix((190, 246, 255), ICE, v), 1.2); s.put(p)
     return finish(s)
 
 
-EXTRA = [("gleipnir_chain_lash", "Chain Lash", "He whips the broken chain Gleipnir over his head; what it hits is slowed.", chain_lash),
+EXTRA = [("gleipnir_chain_lash", "Chain Lash", "He whips the broken chain; the ice blade on its end bites a foe and slows it.", chain_lash),
          ("gleipnir_rending_pounce", "Rending Pounce", "He leaps on the foe and his claws tear it; it keeps bleeding.", rending_pounce),
          ("gleipnir_frost_howl", "Frost Howl", "A howl of killing cold: a ring numbs and shoves everyone round him.", frost_howl),
          ("gleipnir_storm_fang", "Storm Fang", "His jaws close on lightning; the bite jumps to three foes.", storm_fang)]

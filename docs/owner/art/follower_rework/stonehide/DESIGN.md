@@ -1,64 +1,110 @@
 # Stonehide Brute (SR, tank): look and effects, proposal
 
 **Preview only. Nothing here is in the mod.** Every picture is an offline render, not a picture from the game.
-Look: `renders/look_before_after.png`, `look_after_unarmed.png`, `look_swing_test.png`. Effects: `renders/avalanche_fall.png`, `monolith_stance.png`, `fault_line.png`.
-Rebuild: `sh source/run.sh` (look and sheets, 2 to 3 minutes); `source/build_weapons.py` needs a Python with `bpy`.
+
+| Picture in `renders/` | Shows |
+|---|---|
+| `look_before_after`, `look_after`, `look_before`, `look_after_unarmed` | today and new at one scale, front, both three-quarters, side, back |
+| `look_closeups` | face, band and knot, both hands (the shield hand from inside, behind and above), hem |
+| `look_swing_test` | 45 degree swings, both ends, two views on the shield side |
+| `look_stones_arc` | the three stones at four points of their path, front and back |
+| `look_distance_and_outline` | size on screen at 12 blocks, black outlines beside The Last Bulwark |
+| `choice_club_or_maul` | **your choice**, both in his hand |
+| `avalanche_fall`, `fault_line`, `monolith_stance` | the three effects, each with three extra cameras |
+
+Rebuild: `sh source/run.sh` (about 5 minutes). `source/build_weapons.py` needs a Python with `bpy`.
+
+## Your decisions
+1. **Club or maul?** The new stone-knob club (A) or the Cairnbreaker Maul (B). **The maul stays in the mod with its engravings either way**; this only decides what he carries.
+2. **57 cubes instead of 45.** Putting your old parts back took him over the 45 proposed for SR in `STANDARD.md`. He is inside the mod's own test limits (20 of 24 parts, 37 of 40 armour). If 45 must hold, tell me which parts may go; none goes by itself.
+3. Everything under **Left out or changed** below.
 
 ## 1. The look
 
-**Today, judged against the standard** (files as they were on 2026-12-24; the armour file is being edited by someone else, so it may have moved on)
+**Kept from today's version**
 
-| Point | Today | Verdict |
-|---|---|---|
-| Outline | Box head, two equal shoulder blocks | Could be any guard. Fails |
-| Hair | Flat hat layer, no cubes | Fails |
-| Face | The eyepatch, green pixels and pink bar run together | Hard to read |
-| Stone hide | Only grey-brown plates worn on top; the arms are bare skin | The name is not on him |
-| Prop, light | No shield, no club (he gets a plain iron sword), no glow mask | Fails |
-| Kept | Brown and tan palette, stone shoulders, amber accent, fur, scar, broken cloth | Good, all carried over |
+| Part | Now |
+|---|---|
+| Red headband | a real raised band with a knot and two tails |
+| Eyepatch and strap, same eye | one dark block with a lit top edge; clear skin between it and the scar |
+| Green eye, pink scar | same colours, same side |
+| Moss on the left shoulder | on the top slab, running over the edge |
+| Front apron, stone frame, gold clasp | kept, split in two halves, one on each leg |
+| Wide framed back apron | kept, split the same way |
+| Two layered side plates on each hip | kept, laid-stone pattern |
+| Gold trim above the boots | kept, over a fur cuff |
+| Laid-stone belt with gold | kept, thicker, with a gold buckle |
+| Framed bracers with amber stones | kept, 2 x 2 amber on each |
+| Fur, stone shoulders, brown and tan cloth | kept |
 
 **New**
-- **The hide itself.** Both arms and fists are rock on the base skin, and it climbs up his right jaw. Rock is drawn as cells with a lit edge and a dark joint, no noise.
-- **Head.** The fixed `folgen` head, amber eyes, heavy brow, scar over his left eye, shaved sides, a short crest of 8 tufts at different angles.
-- **Body.** Fur collar with lapels, laced vest, belt with two rocks and a glowing buckle, stone toe caps.
-- **Only on one side.** Big right shoulder with the shield's rune, sash end on his left, one stone plate on his back.
-- **Cloth that cannot be cut.** The kilt hangs on the legs, not on the body, so it follows each step (swing test at 45 degrees: no plate goes through a limb; the kilt tops slide up behind the belt).
-- **Three stones float round him** (his Pebble Plating).
+- **Tank outline.** Three stepped slabs on each shoulder, the right clearly bigger; thick forearms and fists with fingers.
+- **Stone hide.** Rock on arms, fists and the right jaw, in large calm cells: lit edge, middle, dark joint. Short connected ember cracks on the fists.
+- **Shoulder rune.** One connected ember diamond with a small white heart, sunk in dark stone.
+- **Back.** Two stepped rocks on crossed straps, fur tufts of different lengths.
+- **Hem.** Solid overlapping cloth strips of different lengths, no thin cards.
+- **Not The Last Bulwark.** He is rough canyon rock, fur and torn cloth; the Bulwark is cut plate with gold and blue.
+- **Three stones** on one slanted arc behind his shield shoulder, biggest and lowest first. The two bigger ones have the clay band, the biggest an ember crack.
+- **Club and shield** share his pixel size, rock colours and clay band.
 
-**Numbers:** skin 38 colours, `skin_check` 0 FAIL on skin and both pieces. 42 cubes (13 parts + 29 armour, limit 45). Glow on 0.5 % of the texels. Both weapons 1,214 quads (limit 2,000). Whole follower: 72 + 252 + 1,214 = about 1,540 quads.
+**How he holds them.** The club handle goes through the fist. The shield has a grip bar inside the fist and a strap round the forearm; the slab stands along the forearm, turned 25 degrees to the front.
 
-**Idle motion (needs Java, see 4):** the three stones circle at 0.9 degrees a tick and bob 1 pixel; the sash end sways 6 degrees at 0.08 a tick. The kilt moves with the walk by itself.
+**Clipping, measured** (arms 10 degrees out, swings 0 to 45 degrees, both ways; one pixel = one skin pixel)
 
-**Changed on purpose, please check:** the eyepatch and the red headband are gone. The card shows both eyes and no band, and with the patch the small face could not be read. If you want the patch back it is six pixels.
+| Pair | Deepest cut |
+|---|---|
+| Shield slab against body and legs | none |
+| Shield strap against the vest | 0.44 pixel |
+| Club against the right hip plate | 0.51 pixel |
+| Arms hanging straight down (0 degrees out) | shield arm into the vest 1.1, club arm 1.0, shield arm against the left leg 0.4, club arm against the hip plate 0.6 |
+
+So it is clean only if he carries his arms about 10 degrees out. That needs a small idle pose in the port. Attack poses beyond these swings were not measured.
+
+**The stones' path.** They rock 14 degrees to each side and do not circle. The smallest gap to head, shoulders, club and shield is 1.8 pixels, with the club raised to 170 degrees and the shield up.
+
+**Numbers:** skin 36 colours, parts 28, armour 35. `skin_check` 0 FAIL on skin and both pieces. Glow on 0.5 % of the texels. Club and shield 962 quads (limit 2,000). Whole follower about 1,380 quads.
+
+**Idle motion:** aprons and cloth strips hang on the legs and follow each step by themselves. The stones, the band's tails, the sash and the glow need Java (section 4). Until then they stand still.
+
+### Left out or changed
+- **Bare tan arms and cream cuffs:** now rock and bracers, because his name is Stonehide. Bare skin stays on face and neck.
+- **Flat hair layer:** now cropped tufts made of cubes, same brown.
+- **Crossed chest straps:** moved to his back, where they hold the two rocks. The front has a laced vest and the fur collar.
+- **Bare chest and belly:** mostly covered by that vest.
+- **One-piece aprons:** each now has a gap down the middle, so a step cannot push a leg through.
+- **Rock colour:** lighter and greyer than today's dark brown-grey, so the slabs show against the cloth.
+- **Monolith Shield:** a coarser version of the weapon lane's design. Its fine cut rune, double rim detail and corner moss do not fit at one texel per skin pixel; a simple stepped diamond and moss at the foot stand in.
+- **Iron sword:** he carries one in the mod today. The club or the maul takes its place in his hand; the item is not touched.
 
 **Which tool made it**
 
 | Piece | Made with |
 |---|---|
-| Skin, hair, armour | **Script-made (fallback)**: `source/build_look.py` on `skin_kit.py`. Not Blockbench: it is not installed here |
-| Stone-knob club (new) | Geometry scripted in **Blender's Python module** (bpy, no window), `.blend` kept; pixels painted by script |
-| Monolith Shield | The weapon lane's design (`../weapons/gear_lower_ranks`), same Blender module. Only re-exported: fewer hidden chamfers (930 instead of 1,130 quads), slightly coarser pixels, rune light at 45 % |
+| Skin, hair, armour | **Script-made (fallback)**: `source/build_look.py` on `skin_kit.py`. Not made in Blockbench: it is not installed here |
+| Stone-knob club, Monolith Shield | Geometry scripted in **Blender's Python module** (bpy, no window), `.blend` kept; pixels painted by script |
+| Cairnbreaker Maul (choice B) | The weapon lane's remake, `../weapons/gear_lower_ranks`, unchanged |
 | Effects | Shapes in Python that match `OrderMesh`; Java shapes after the port |
-
-The weapon lane also has a Cairnbreaker Maul (a boulder in an iron cage) for him. I used a new club because the card and the kit both say "stone club" and the cage reads as metal. **Your choice: club or maul.**
 
 ## 2. The three effects
 
-All of them use his rock ramp, a red clay band like the canyon on his card, and ember in the cracks. No flat pictures, no magic circle.
+All use his rock colours, the red clay layer and ember in the cracks. No flat pictures, no magic circle.
 
-| | Avalanche Fall | Monolith Stance | Fault Line |
+| | Avalanche Fall | Fault Line | Monolith Stance |
 |---|---|---|---|
-| Role | strongest active | defensive move (his extra) | line move |
-| Main shape | a canyon ledge overhead | a rampart of five standing stones | the ground opening like a jaw |
-| Gather | 0-11: blocks fly up and lock together, ember in the joints; 20 cobbles stand on the true 6-block edge | 0-5: ember lines show where the stones will come | 0-8: a thin ember seam runs the true 12 blocks |
-| Act | 11-23: keystone lands at tick 16, the others each on their own tick; cracks and rubble run to the edge | 5-20: stones shoot up, the rune lights, rubble rolls out to the true 3.5 blocks; six plates of hide circle him the other way | 8-17: eight pairs of plates tilt open one after another, clods and splinters fly, a tooth marks the end |
-| Break | 27-46: every block splits in two and sinks | 27-40: the stones fall into courses, the plates leave one by one | 17-34: plates sink in order, splinters snap off |
-| Peak quads (limit) | **282** (300, signature) | **155** (160) | **153** (160) |
+| Role | strongest active | line move | defensive move (his extra) |
+| Main shape | a canyon ledge overhead | the ground splitting open | five standing stones |
+| Gather | 0-11: blocks fly up and lock round one big keystone; ember joints show from below and in front; 20 uneven cobbles stand on the true 6-block edge | 0-8: a thin seam runs the true 12 blocks, pebbles hop, dark crack lips | 0-4: he lifts the shield and drives its foot in |
+| Act | 11-24: the keystone lands at tick 16, the others around it, each on its own tick | 8-17: 16 different plates lean away from an open glowing gap and grow toward the end, where a tooth breaks out | 4-20: torn ground and cracks at the shield's foot; the stones rise with stepped, chipped tops; six plates circle him |
+| Break | 27-46: every block splits in two and sinks | 17-34: plates sink in order | 27-40: the stones fall apart in courses |
+| Clay | one layer through the whole ledge | a band in the plates | a band through each body |
+| Peak quads (limit) | **255** (300, signature) | **157** (160) | **146** (160) |
 | Packets a cast | 1 | 1 | 1 |
 
-- Monolith Stance starts after 5 ticks, not 8: it is a shield and has to be there when the blow comes. After tick 20 the stones are chest high, so nobody's sight stays blocked.
+- Only the middle stone's sunken diamond is lit. After tick 20 the stones are about chest high, so sight stays free.
+- Avalanche: seen from the side the keystone covers a landed block; from above they stand apart (`the landing from above`).
 - He has **no ultimate** (SR kit), so none was drawn.
-- Worst case, 12 full effects in one frame, all Avalanche: 3,384 quads = 13,536 vertices. That is below "medium" (14,000) but leaves nothing for others, so the nearest-first rule stays needed.
+- Worst case, 12 Avalanches in one frame: 3,060 quads = 12,240 vertices. That is below "medium" (14,000) but leaves little for others, so the nearest-first rule stays needed.
+- Peaks are the most over 24 viewpoints and every whole tick (`source/peak.py`). The smaller numbers printed on the pictures count one viewpoint.
 
 ## 3. Every other move
 
@@ -79,19 +125,20 @@ Designs in words only, not drawn or measured. No two share a main shape.
 ## 4. Steps to port (after your yes)
 
 **Look**
-1. `model/stonehide.png` to `textures/entity/gacha/`; `stonehide_parts` to `gacha_parts/` + texture; `stonehide_armour` to `gacha_armour/` + texture. The old three files stay, a client setting picks old or new. Check first what the armour lane has changed in `gacha_armour/stonehide.geo.json`.
-2. `GachaBodyPartsFilesTest` needs `stonehide` in its parts list; 13 and 29 cubes are inside its limits (24 and 40).
-3. New Java: glow pass for `stonehide_armour_glow.png` (`stonehide_parts_glow.png` is empty, skip it); a turning group for the three stones and a sway for the sash (**until then both stand still**); levels of detail from `PlayerLod`.
-4. Weapons: register the club (item, sprite icon, grip table, engravings `crushing 2, sturdy 2, enervation 1` as on the maul, Better Combat file), or keep the maul. In `FollowerGear` / `holdGachaWeapon` give him club and Monolith Shield instead of the iron sword. Confirm in the game that the shield sits in front of the fist; in the sheet that place is set by hand.
+1. Copy `model/stonehide.png` to `textures/entity/gacha/`, `stonehide_parts` to `gacha_parts/`, `stonehide_armour` to `gacha_armour/`, each with its texture. The old files stay; a client setting picks old or new. Check first what the armour lane has changed in `gacha_armour/stonehide.geo.json`.
+2. Add `stonehide` to the parts list in `GachaBodyPartsFilesTest`.
+3. New Java: glow pass for both glow masks; the rocking stones; sway for the band's tails and the sash; the idle pose with the arms about 10 degrees out; levels of detail from `PlayerLod`.
+4. Weapons: register the club (item, icon, grip table, engravings `crushing 2, sturdy 2, enervation 1` as on the maul, Better Combat file), or use the maul. `FollowerGear` / `holdGachaWeapon` give him that and the Monolith Shield. Hold values: `source/after.json`. The hand point in the sheets is set by hand, so confirm it in the game.
 
 **Effects**
 1. Append `gem`, `face` and the unlit switch to `OrderMesh` (shared with the other followers). Append one `VfxShape` at the end.
-2. One layer class. Rewrite `source/stonefx.py` and the three files in `effects/` line by line; declare 1,128 / 620 / 612 vertices.
-3. **Damage must wait for the picture.** `KitEngine` hurts on tick 0 today. Avalanche Fall needs its damage on tick 16 and Fault Line from tick 8, from a bounded server queue that is cleared on death, logout and dimension change. This changes how the moves play (foes can step out), so it needs its own yes and a setting.
-4. Put `.shape("...")` in `KitRowsSr.stonehide()`. Today they are EARTH_RAMPAGE, EARTH_RISE and EARTH_FISSURE; the setting brings those back.
-5. The drawings assume flat ground. Fault Line needs the ground height per step (sent once, or read on the client for 8 points). The ledge must sit lower under a ceiling.
+2. One layer class. Rewrite `source/stonefx.py` (with `hewn`, the chipped stone) and the three files in `effects/` line by line; declare 1,200 / 640 / 640 vertices (the limits) (Avalanche, Fault Line, Monolith).
+3. Monolith Stance needs a body pose: legs apart, hips down 1.9 pixels, shield arm down. Without it the shield does not reach the ground.
+4. **Damage must wait for the picture.** `KitEngine` hurts on tick 0 today. Avalanche Fall needs its damage on tick 16 and Fault Line from tick 8, from a bounded server queue that is cleared on death, logout and dimension change. Foes can then step out, so it needs its own yes and a setting.
+5. Put `.shape("...")` in `KitRowsSr.stonehide()`. Today they are EARTH_RAMPAGE, EARTH_RISE and EARTH_FISSURE; the setting brings those back.
+6. The drawings assume flat ground. Fault Line needs the ground height at 8 points; the ledge must sit lower under a ceiling.
 
 **Both:** tests (files, quad count per tick), self-test, `/skilltest` for each move, a picture from the CI game client.
 
 ## 5. Not checked
-Not seen in the game, no Java written. How the hand really holds club and shield, first person, slopes, caves and shader packs are open. Effects are painter-sorted: at Avalanche's impact, blocks that cut into each other may show the wrong one in front for a tick or two.
+Not seen in the game, no Java written. Open: the real hand position, first person, attack animations, slopes, caves, shader packs. Effects are sorted by distance, so blocks that touch may show the wrong one in front for a tick or two. Fault Line is three quads under its limit; in-between ticks were not all counted.
