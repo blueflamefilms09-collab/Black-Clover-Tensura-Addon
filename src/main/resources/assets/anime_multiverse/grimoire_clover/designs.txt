@@ -1,4 +1,4 @@
-# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover, the one of before is textures/grimoire_clover/old/<book>.png]
+# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover; own = drawn after the owner's book; all but own keep their sheet of before in textures/grimoire_clover/old]  [leather  metal  second  third  fourth  fifth colour  leaves  (- = none or as ever)  place and size of the leaves]
 flame bound calf
 explosion bound scorched great
 magma bark scorched great
@@ -104,11 +104,47 @@ stone bound stone great
 vine tall moss great
 vortex silk calf
 wing tall silk
-canon_mereoleona silk calf
-canon_leopold bound calf
-canon_magna bound scorched
-canon_langris silk metal
-canon_karna tall night
-canon_floga silk silk
-canon_gadjah cord calf great
-canon_lolopechka silk silk
+canon_asta torn soot own 35281f 4a3e34 0d0908 15100d 5c4836 7a6248 070505 0.00 0.00 0.80
+canon_fuegoleon bound calf own 982a1c c09644 5e1410 7c2016 - - ce9c40 0.00 0.00 0.80
+canon_mereoleona silk calf great d83018 f7a83c e8551e - - - f9b648 0.00 0.00 0.75
+canon_leopold bound calf great c8402a f0a43a - - - - f6b444 0.00 0.00 0.75
+canon_mimosa bound calf own c89062 eadf60 a09056 74923a b86a28 f0a044 f0e45c 0.00 2.75 0.72
+canon_kirsch silk silk own e574b0 fbf3da fbf3f6 9c8a58 efa6cc - eda9c6 0.00 0.00 0.85
+canon_noelle silk silk own ddf0f4 c2ac54 b4d4e4 - - - bfa64a 0.30 0.00 0.82
+canon_nozel silk silk own d6e6f4 92a4d0 c2d3ea e8f2fb b2c4e2 - 8a9aca 0.00 0.00 0.80
+canon_yami cord silk own 8a1a94 7f8bf2 4650c0 7a1488 a22aaa - 8a96f6 -0.19 0.10 0.92
+canon_finral tall calf own 3a4e2e b4a03c 0c120c 2e4026 - - cdb84e 0.00 0.00 0.85
+canon_vanessa silk silk own bc94cc e6e0a2 a87ebc d6c69a - - e8e0a0 -0.40 -0.58 0.80
+canon_luck bound silk own 8cc8ce f2e6a6 eaf5f5 5c97a8 - - f2dfa0 0.00 0.00 0.85
+canon_gauche crystal silk own c4c8f0 f7f8ff 7480de a9b0ec - - a2a9e6 0.00 0.00 0.72
+canon_magna bound calf great c23420 ee6e3c 6a3440 8e4a54 120809 4a3036 f05c74 1.02 0.12 0.44
+canon_zora bound silk own d2d8de 707880 f8fafc 3a434e 9aa3ac - 858b92 0.00 0.00 0.92
+canon_charmy silk silk own fbf5e4 c2a65c dcc990 - - - bd9c4a 0.00 0.73 0.78
+canon_grey tall silk own afc6d0 cbae60 6a8290 - - - 5c6e78 0.00 -0.21 0.82
+canon_gordon bound night own 7a3c68 f27a44 a41c34 7c4474 - - a02036 0.00 0.00 0.80
+canon_henry bound calf own d6b87e 54341e 8f6238 50703e e9d7a6 6e3a30 a9bc34 0.15 0.95 0.80
+canon_nacht tall night own 16202e 3e6a8a 2b4560 22344a - - 5284a6 0.00 0.00 0.72
+canon_yuno bound calf own 4a5230 a08850 3e4628 56603a - - aa9156 0.00 0.00 0.86
+canon_william bound silk own ebdf90 fffbda e0d27a cdbb62 f6edb0 - f6efbc 0.00 0.00 0.80
+canon_langris silk silk great 8ed6d2 d6ce96 2e7ea6 bcb67e - - dcd49a -1.06 -0.49 0.85
+canon_klaus plate silk own 86b0b8 e8f2f4 5f8790 8fb0ba - - e6f0f4 0.00 -0.25 0.80
+canon_letoile bound calf own 62ae66 eee28e 2f7b4a 5a4120 fbf7da - efe47c 0.00 0.00 0.68
+canon_charlotte tall calf own 1d4c72 d0b444 5c9ab8 34708e - - d6bc4c 0.00 0.00 0.85
+canon_jack tall calf own 62cc66 d8e44e b4e8ae 46a852 a2d8a0 d8f6d0 2f8040 0.99 0.11 0.95
+canon_rill tall silk own f7f4ea e2cf72 9bddea e47a5e 3fa8dc 6cc486 e2ce74 0.00 0.00 0.85
+canon_dorothy silk silk own f2a4ce fff6de bc4696 d878b2 f9cbe4 - f6b78c 0.00 0.53 0.82
+canon_kaiser bound calf own 3448be bfd8ce 3f78b0 243494 - - d2d6b4 0.00 0.00 0.78
+canon_secre plate calf own 1e38c8 b9cff6 8a3c98 6e2a7c b066bc - a858b4 0.00 0.00 0.72
+canon_lemiel bound calf own cfb836 9a7a1e f6f0c4 b89c2e e2d474 d0c074 9a7a1e 0.00 -0.05 0.86
+canon_rades thin hide own 38282a 8c763c 282026 - - - 9a8242 0.00 0.00 0.00
+canon_mars crystal silk own c25632 d8c850 f6f8fe 86c6e4 f0eba8 9db0da dccb48 -1.00 -0.25 0.00
+canon_zenon bound calf own 34373c d6dae2 b6bac2 70757c a2a7af - 26282c 0.00 0.05 0.82
+canon_vanica silk blotch own 340a15 b4203a 5a1020 7c1830 - - c02a44 0.00 0.00 0.70
+canon_dante bound calf own 5e4660 9a82a8 4a364e 745a78 - - ae94ba 0.00 0.00 0.62
+canon_lucius bound night own 101014 ededf1 9c9ca6 - - - 141418 0.00 0.00 0.95
+canon_floga silk silk great ca3018 f6a44e b02414 - - - f9bc64 0.00 -0.15 0.85
+canon_gadjah cord calf great d09a6a f3e3b6 74304a e8d0a0 - - f6eac4 0.00 0.00 0.72
+canon_lolopechka silk silk great 3c98da dcf0f6 8ca4c6 6e8cb4 - - dde9cc 0.00 0.00 0.72
+canon_kahono silk silk own dc6c68 fcf4ee fbf1ec c74a62 e78e86 - ce5054 0.00 -1.84 0.80
+canon_kiato silk silk own 54c4e8 2a70b4 f7fcff 9fe2f6 - - 3d86cc 0.30 -1.02 0.85
+canon_karna bound night great 24389c d9be58 3850b8 - - - c9a53c 0.00 0.00 0.60

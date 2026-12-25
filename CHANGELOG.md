@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.47.0: Books after the anime
+
+- **REPLACED (look only):** the covers of 44 named owners' grimoires are drawn after their own books in the anime, and Rades has a thinner book. The left page of every magic is one new engraved drawing; sword, anti-magic, sand, time, dream, ash, cotton and game have new motifs, on the cover too. Client setting `visual.greatCovers = false` (`nusmp/nusmp-grimoire-client.toml`) shows the covers and pages from before, without the light.
+- **NEW:** the metal on a redrawn cover stands up from the leather, and a soft light in the colour of its magic lies round every book.
+- **NEW:** a mixed magic gets a sign of its own, made from both magics. All 5,460 pairs look different. Advancement "A Sign of Its Own".
+- **KEPT:** all magics, spells and pages, the page turning, opening and closing, the shapes of the other books, Julius's spinning book, and the Time Magic effects.
+- **ADMIN:** `/anime_multiverse grimoire book <player> <magic> [second magic]`, `/anime_multiverse grimoire canon <player> <owner>`.
+- **COST:** at most 730 faces for each open book within 24 blocks (28 more than before), and at most 139 MB of book pictures in video memory. No packets, entities or server work.
+- **CAVEAT:** the covers and drawings were made by a script. Not tested: shader packs, many players with open books, and a real graphics card.
+
 ## 7.46.0: The new Gacha menu
 
 - **REPLACED (look only):** the Unlimited Gacha menu is new: The Gate, Followers, Prizes and an ability sheet for every card. Blue for the Unique, prism colours for the Ultimate. The guarantees, the rolls left, the magicule and the price of a roll are all on the first page. Client setting `gachaNewMenu = false` (`nusmp/nusmp-gachastar-client.toml`) shows the old menu.
