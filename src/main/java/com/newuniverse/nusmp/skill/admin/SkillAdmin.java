@@ -66,7 +66,11 @@ public final class SkillAdmin {
                     ServerPlayer p = EntityArgument.getPlayer(c, "player");
                     com.newuniverse.nusmp.skill.SoulForgeEvolution.supply(p);
                     return say(c, "Gave a soul core and the offerings. Mastered Unique Skills: " + com.newuniverse.nusmp.skill.SoulForgeEvolution.waiting(p), true);
-                })))
+                }).then(Commands.literal("open").executes(c -> {
+                    ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                    boolean on = com.newuniverse.nusmp.skill.SoulForgeMenu.open(p, p.blockPosition());
+                    return say(c, on ? "Opened the Soul Forge screen. Away from a forge its buttons work only for an admin." : "The Soul Forge screen is off here (evolveAtForge, soulForgeScreen or the skill evolution game rule).", on);
+                }))))
                 .then(Commands.literal("check").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("id", StringArgumentType.word())
                         .executes(c -> check(c, EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "id")))))));
     }

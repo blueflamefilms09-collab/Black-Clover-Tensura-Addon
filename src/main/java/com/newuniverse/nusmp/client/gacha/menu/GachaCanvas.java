@@ -1,8 +1,8 @@
 package com.newuniverse.nusmp.client.gacha.menu;
 
 /** Where the Gacha menu draws: the game ({@link GachaMenuCanvas}) or the preview without the game (tools/gacha_ui/GachaPreview.java). All numbers are menu units (the menu is 480 x 270, whatever the GUI size). No game class. */
-interface GachaCanvas {
-    /** One four-cornered picture: x and y hold the corners top left, bottom left, bottom right, top right; colours are 0xAARRGGBB per corner. {@code add}: light, added to what is there. {@code tex}: atlas, gate_unique, sky_night, ... or card:&lt;id&gt; / back:&lt;rarity&gt;. */
+public interface GachaCanvas {
+    /** One four-cornered picture: x and y hold the corners top left, bottom left, bottom right, top right; colours are 0xAARRGGBB per corner. {@code add}: light, added to what is there. {@code tex}: atlas, gate_unique, sky_night, ... or card:&lt;id&gt; / back:&lt;rarity&gt;; other menus (client.ui.art.ArtInk): a path with a / below textures/gui, or icon:&lt;resource&gt;. */
     void quad(String tex, boolean add, float[] x, float[] y, float u0, float v0, float u1, float v1, int c0, int c1, int c2, int c3);
     /** The game's own icon of an item, its middle at (cx, cy). */
     void item(Object stack, float cx, float cy, float size);

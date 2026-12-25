@@ -309,6 +309,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.summoner.SummonerClient.init();      // 6.71.0: the Summoner card menu
             com.newuniverse.nusmp.client.pact.PactClient.init();                                                  // Silver Tongue / Mephisto: the scroll and the contract book screens
             com.newuniverse.nusmp.client.summon.grimoire.GrimoireClient.init();                                 // 6.76.0: the open grimoire
+            com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen.init();      // the Soul Forge screen
             com.newuniverse.nusmp.client.gacha.GachaClient.init(modEventBus);      // 6.11.0: the Unlimited Gacha screen and follower renderer
             com.newuniverse.nusmp.client.shishou.system.SystemClient.init(modEventBus);      // 6.7.0: the System screen and the System Lady scene
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
@@ -599,6 +600,7 @@ public class NUSMP {
         com.newuniverse.nusmp.labyrinth.mega.weekly.WeeklyBoot.init(modContainer);                                                         // 5.5.0: the weekly dungeon twists (server config, join handler, self-test)
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.item.CuriosLink::onPlayerTick);                  // 1.15.0: weapons worn in Curios slots
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.mana.Heritage::onPlayerTick);                   // 1.6.0: kingdom, blood, stage buffs
+        modEventBus.addListener(com.newuniverse.nusmp.skill.SoulForgeMenu::registerPayloads);
         modEventBus.addListener(com.newuniverse.nusmp.wizard.WizardNet::registerPayloads);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.mana.ManaLaw::onPlayerTick);                    // 1.5.0: mana zone, corruption
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.multiverse.MultiverseSync::onPlayerTick);
