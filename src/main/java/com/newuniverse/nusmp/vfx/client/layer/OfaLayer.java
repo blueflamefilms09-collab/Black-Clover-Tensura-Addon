@@ -86,6 +86,8 @@ public final class OfaLayer extends AbstractVfxLayer {
                 }
             }
             case OfaRules.FX_DASH -> {                                        // four pink streaks behind the body
+                var me = net.minecraft.client.Minecraft.getInstance();        // your own streaks would cross your eyes
+                if (me.options.getCameraType().isFirstPerson() && me.getCameraEntity() != null && inst.payload.followEntity() == me.getCameraEntity().getId()) return;
                 Vector3f back = new Vector3f(aim).sub(at);
                 for (int n = 0; n < 4; n++) {
                     Vector3f from = new Vector3f(at).add(n % 2 == 0 ? -0.35f : 0.35f, 0.5f + n * 0.3f, 0);
@@ -183,7 +185,7 @@ public final class OfaLayer extends AbstractVfxLayer {
                     float angle = Mth.TWO_PI * arm / 12 + 0.26f, wide = 1.6f + 0.45f * ((arm * 5) % 3), twist = arm % 2 == 0 ? 1.3f : -1.3f;
                     for (int seg = 1; seg <= 8; seg++) {                        // out in every direction round the body, each curling over and writhing
                         float u = seg / 8f, wave = Mth.sin(u * 8 + t * 3 + arm) * 0.28f * u, turn = angle + twist * u * u;
-                        Vector3f b = new Vector3f(from).add(new Vector3f(right).mul(Mth.cos(turn) * (wide * u + wave))).add(new Vector3f(back).mul(0.9f * Mth.sin(u * Mth.PI) - 0.6f * u * u)).add(0, Mth.sin(turn) * (wide * u + wave), 0);
+                        Vector3f b = new Vector3f(from).add(new Vector3f(right).mul(Mth.cos(turn) * (wide * u + wave))).add(new Vector3f(back).mul(0.9f * Mth.sin(u * Mth.PI) - 0.6f * u * u)).add(0, Mth.sin(turn) * (wide * u + wave), 0).add(new Vector3f(back).mul(((arm * 7) % 5 - 2) * 0.45f * u));   // some reach forward, some trail: not a flat fan from the side
                         b.y = Math.max(b.y, at.y + 0.15f);                       // they never lie flat under the floor
                         float half = 0.075f - seg * 0.007f;
                         mesh.bar(a, b, half, 0xFF12161C);

@@ -114,7 +114,7 @@ final class OfaFilm {
 
         var chain = clip("02_smash_punch_kick_uppercut_headbutt", 112, 8, 2);
         for (int n = 0; n < 4; n++) chain.at(4 + n * 27, p -> { run(p, "kill @e[type=zombie]"); foe(p, "^ ^ ^3"); }).at(14 + n * 27, p -> press(p, 0, 0, false));
-        clip("03_smash_axe_kick_in_the_air", 45, 8, 1).at(2, p -> { foe(p, "^2 ^ ^1"); foe(p, "^-2 ^ ^1"); }).at(10, p -> run(p, "tp @s ~ ~6 ~")).at(18, p -> { p.fallDistance = 2; p.setOnGround(false); press(p, 0, 0, false); });
+        clip("03_smash_axe_kick_in_the_air", 45, 8, 1).at(2, p -> { foe(p, "^2 ^ ^1"); foe(p, "^-2 ^ ^1"); }).at(12, p -> run(p, "tp @s ~ ~2.5 ~")).at(13, p -> { p.fallDistance = 2; p.setOnGround(false); press(p, 0, 0, false); });
         clip("04_air_force", 50, 12, 5).at(3, p -> { foe(p, "^ ^ ^8"); foe(p, "^1 ^ ^9"); foe(p, "^-1 ^ ^9"); }).at(15, p -> press(p, 0, 12, false));
         clip("05_spinning_kick_sneak", 45, 8, 0).at(3, p -> { foe(p, "^2 ^ ^"); foe(p, "^-2 ^ ^"); foe(p, "^ ^ ^2"); foe(p, "^ ^ ^-2"); }).at(15, p -> press(p, 0, 0, true));
 
@@ -178,7 +178,7 @@ final class OfaFilm {
         p.getAbilities().flying = false;
         p.onUpdateAbilities();
         p.setHealth(p.getMaxHealth());
-        run(p, "kill @e[type=!minecraft:player]", "effect clear @s", "tp @s " + x + " " + y + " " + z + " 0 5", "clear @s");
+        run(p, "kill @e[type=!minecraft:player]", "title @s clear", "effect clear @s", "tp @s " + x + " " + y + " " + z + " 0 5", "clear @s");
     }
 
     private static void server(Minecraft mc, Player p, Consumer<ServerPlayer> what) {
@@ -188,7 +188,7 @@ final class OfaFilm {
 
     private static void camera(Minecraft mc, Clip c) {
         if (c.far == 0) return;
-        double cx = x - c.far * 0.85, cy = y + 1 + c.far * 0.3, cz = z + c.ahead - c.far * 0.4;
+        double far = c.far * 0.6, cx = x - far * 0.85, cy = y + 1 + far * 0.3, cz = z + c.ahead - far * 0.4;
         double dx = x - cx, dy = y + 1 - cy, dz = z + c.ahead - cz;
         float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz)), pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
         var cam = new ArmorStand(mc.level, cx, cy, cz);
@@ -208,9 +208,8 @@ final class OfaFilm {
         if (CLIPS.isEmpty()) {
             script();
             x = p.getX(); y = p.getY(); z = p.getZ();
-            mc.options.hideGui = false;
         }
-        if (index >= CLIPS.size()) return true;
+        if (index >= CLIPS.size()) { mc.options.hideGui = false; return true; }
         Clip c = CLIPS.get(index);
         if (t < 0) {                                                          // set the scene at full speed, then slow down and record
             mc.setScreen(null);
@@ -218,12 +217,13 @@ final class OfaFilm {
             mc.options.setCameraType(c.far == 0 ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK);
             server(mc, p, OfaFilm::reset);
             t = 0;
-            wait = 50;
+            wait = index == 0 || c.name.startsWith("15") || c.name.startsWith("16") || c.name.startsWith("17") ? 260 : 50;   // a banner or old smoke has to clear
             return false;
         }
         if (t == 0) {
             if (c.far != 0) mc.options.setCameraType(CameraType.FIRST_PERSON);   // the detached camera is its own view
             camera(mc, c);
+            mc.options.hideGui = c.far != 0 && !c.name.endsWith("skill_screen");
             server(mc, p, sp -> run(sp, "tick rate 4"));
             if (c.name.endsWith("skill_screen")) com.newuniverse.nusmp.client.ofa.OfaShot.open(mc);
             mc.gui.getChat().clearMessages(false);
