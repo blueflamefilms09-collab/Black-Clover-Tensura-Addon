@@ -14,7 +14,7 @@ final class OfaHud {
         ManasSkillInstance inst = OfaClient.skill();
         if (inst == null || mc.options.hideGui || GuiMove.hidden("ofa_hud")) return;
         var tag = inst.getOrCreateTag();
-        int part = Math.max(0, Math.min(6, tag.getInt("OfaPart"))), x = 8, y = g.guiHeight() - 74;
+        int part = Math.max(0, Math.min(6, tag.getInt("OfaPart"))), x = 8, y = 74;                              // under the health bars, above the skill slots; never over the chat
         boolean moved = GuiMove.apply(g, "ofa_hud", x, y, 112, 28);
         g.fill(x, y, x + 112, y + 28, 0xD00F2622);
         g.renderOutline(x, y, 112, 28, 0xFF2C6256);
