@@ -79,6 +79,14 @@ final class AvatarLanding {
         return null;
     }
 
+    /** For the self-test: how often a chunk was turned down although its middle is no water. */
+    static int dryMisses;
+
+    private static boolean dry(ServerLevel level, ChunkPos chunk) {
+        int x = chunk.getMiddleBlockX(), z = chunk.getMiddleBlockZ();
+        return level.getFluidState(new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z)).isEmpty();
+    }
+
     /** Every 10 ticks. */
     static void tick(MinecraftServer server) {
         tick(server, server.getPlayerList()::getPlayer);
@@ -102,6 +110,7 @@ final class AvatarLanding {
                 continue;
             }
             Vec3 at = here ? ground(t.level, t.chunk) : null;
+            if (here && at == null && dry(t.level, t.chunk)) dryMisses++;
             if (at == null && ++t.tries < TRIES) { aim(t, p); continue; }
             it.remove();
             arrive(p, i, at == null ? p.serverLevel() : t.level, at);
