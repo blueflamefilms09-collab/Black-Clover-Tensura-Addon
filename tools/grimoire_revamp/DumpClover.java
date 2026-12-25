@@ -12,7 +12,7 @@ import java.util.Locale;
  */
 public final class DumpClover {
     static byte[] sheet(String name) throws Exception {
-        BufferedImage im = ImageIO.read(new File("src/main/resources/assets/anime_multiverse/textures/grimoire_clover/" + name + ".png"));
+        BufferedImage im = ImageIO.read(new File(System.getProperty("sheets", "src/main/resources") + "/assets/anime_multiverse/textures/grimoire_clover/" + name + ".png"));
         byte[] out = new byte[CloverPainter.W * CloverPainter.H];
         for (int i = 0; i < out.length; i++) out[i] = (byte) (im.getRaster().getSample(i % CloverPainter.W, i / CloverPainter.W, 0) / 85);
         return out;
@@ -36,7 +36,7 @@ public final class DumpClover {
             BufferedImage im = new BufferedImage(CloverPainter.W, CloverPainter.H, BufferedImage.TYPE_INT_ARGB);
             im.setRGB(0, 0, CloverPainter.W, CloverPainter.H, px, 0, CloverPainter.W);
             ImageIO.write(im, "png", new File(args[0], s[0] + ".png"));
-            String body = make.body(d);
+            String body = System.getProperty("body." + s[0], make.body(d));
             CloverMesh mesh = CloverMesh.get();
             CloverDraw draw = new CloverDraw();
             boolean film = s[5].equals("film");
@@ -49,7 +49,7 @@ public final class DumpClover {
                     CloverMesh.Body b = mesh.body(body);
                     draw.book(sink, mesh, body, look.emblem(), open);
                     if (film) for (int k = 0; k < CloverPose.FIRST_LEAVES; k++) draw.leaf(sink, b, open, (t - 55 - k * CloverPose.NEXT) / CloverPose.LEAF);
-                    else for (int k = 1; k < 4; k++) draw.leaf(sink, b, open, k * .24f);
+                    else for (int k = 1; k < Integer.getInteger("leaves", 4); k++) draw.leaf(sink, b, open, k * .24f);
                     float magic = film ? CloverPose.ease((t - 62) / 16) * (1 - CloverPose.ease((t - 108) / 10)) : 1;
                     draw.circle(sink, CloverDraw.Layer.HALO, b, open, CloverDraw.RADIUS * CloverDraw.HALO, .02f, 0, .5f * magic);
                     int rank = BookMake.rank(look.emblem());

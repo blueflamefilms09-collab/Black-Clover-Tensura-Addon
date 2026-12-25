@@ -5,13 +5,14 @@ book's own leather, metal and glow, so one sheet serves every cover, every fusio
     python tools/blender/grimoire_designs.py            # writes textures/grimoire_clover/<magic>.png and grimoire_clover/designs.txt
     python tools/blender/grimoire_designs.py --contact OUT.png
 """
+import functools
 import math
 import os
 import random
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 W, H = 256, 448
 FRONT, BACK, PAGE_L, PAGE_R, SPINE, CIRCLE = (0, 0, 128, 160), (128, 0, 128, 160), (0, 160, 96, 128), (96, 160, 96, 128), (192, 160, 40, 160), (0, 320, 128, 128)
@@ -20,7 +21,8 @@ SS = 5
 TAU = 2 * math.pi
 # half width, half height, half thickness of the page block, board, corner cut
 SHAPE = {"bound": (5.3, 6.7, 1.45, .46, .12), "tall": (4.75, 7.1, 1.15, .36, .15), "torn": (5.3, 6.8, 1.25, .44, 0), "silk": (5.35, 6.5, .85, .30, 1.0), "cord": (5.0, 6.8, 1.0, .28, .05),
-         "bone": (5.4, 6.9, 1.25, .50, .7), "plate": (5.3, 6.6, 1.30, .50, .12), "crystal": (5.3, 6.8, 1.05, .46, 1.7), "bark": (5.25, 6.75, 1.40, .50, 0)}
+         "bone": (5.4, 6.9, 1.25, .50, .7), "plate": (5.3, 6.6, 1.30, .50, .12), "crystal": (5.3, 6.8, 1.05, .46, 1.7), "bark": (5.25, 6.75, 1.40, .50, 0),
+         "thin": (5.0, 6.6, .45, .26, .12), "thick": (5.3, 6.6, 2.75, .55, .12), "huge": (6.4, 8.2, 1.90, .60, .12), "pocket": (3.7, 4.7, .95, .36, .6)}
 
 
 def bez(p0, p1, p2, p3, n=14):
@@ -39,6 +41,11 @@ def curl(x, y, r0, r1, a0, turns, n=34):
     return [(x + (r0 + (r1 - r0) * t) * math.cos(a0 + turns * TAU * t), y + (r0 + (r1 - r0) * t) * math.sin(a0 + turns * TAU * t)) for t in np.linspace(0, 1, n)]
 
 
+@functools.lru_cache(None)
+def stamp_of(name):
+    return Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "grimoire_signs", name + ".png")).convert("RGBA")
+
+
 class Sheet:
     """One region of a sheet, supersampled. Drawing units run from the middle, x right, y UP."""
 
@@ -46,6 +53,7 @@ class Sheet:
         self.w, self.h = box[2], box[3]
         self.im = Image.new("L", (self.w * SS, self.h * SS), 0)
         self.d = ImageDraw.Draw(self.im)
+        self.lo = Image.new("L", self.im.size, 0)          # the parts of a stamped sign that lie deeper
         self.kx, self.ky = self.w / (2 * hw) * SS, self.h / (2 * hh) * SS
         self.k = (self.kx + self.ky) / 2
 
@@ -54,6 +62,9 @@ class Sheet:
 
     def done(self):
         return np.asarray(self.im.resize((self.w, self.h), Image.BOX)) > 112
+
+    def low(self):
+        return np.asarray(self.lo.resize((self.w, self.h), Image.BOX)) > 112
 
 
 class Pen:
@@ -130,6 +141,25 @@ class Pen:
 
     def bolt(self, x, y, h, v=255):
         self.p([(x + h * a, y + h * b) for a, b in ((.18, 1), (-.42, -.08), (-.05, -.08), (-.2, -1), (.42, .16), (.05, .16), (.45, 1))], v)
+
+    def stamp(self, name):
+        """A sign of grimoire_signs/ (gold in three tones on nothing), the dark lines kept at least a texel wide: light and gold are raised, brown is deeper."""
+        im = stamp_of(name)
+        n = max(3, int(2.1 * self.z * self.sh.k))
+        line = max(1, int(1.15 * SS * im.width / n)) | 1
+        r, al = np.asarray(im.convert("L")).astype(int), np.asarray(im.getchannel("A")) > 128
+        dark = Image.fromarray(((r < 85) & al).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(min(line, 31)))
+        dark = np.asarray(dark) > 0
+        for mask, to in (((r >= 150) & al & ~dark, self.sh.im), ((r >= 85) & (r < 150) & al & ~dark, self.sh.lo)):
+            m = Image.fromarray(mask.astype(np.uint8) * 255)
+            if self.f < 0: m = m.transpose(Image.FLIP_LEFT_RIGHT)
+            m = m.rotate(math.degrees(self.a), Image.BICUBIC).resize((max(1, int(n * self.sh.kx / self.sh.k)), max(1, int(n * self.sh.ky / self.sh.k))), Image.LANCZOS)
+            for mx, my in self.m:
+                x, y = self.sh.px((self.x * mx, self.y * my))
+                q = m if mx > 0 else m.transpose(Image.FLIP_LEFT_RIGHT)
+                q = q if my > 0 else q.transpose(Image.FLIP_TOP_BOTTOM)
+                box = (int(x - m.width / 2), int(y - m.height / 2))
+                to.paste(255, box, q)
 
     def box(self, x0, y0, x1, y1, w=.14, v=255):
         self.s([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], w, v=v)
@@ -552,7 +582,7 @@ BORDER = {k[2:]: f for k, f in list(globals().items()) if k.startswith("b_")}
 # ------------------------------------------------------------------ the ways a cover is laid out (the middle, radius 1.5, is the emblem's)
 class Cover:
     def __init__(self, sh, magic, hw, hh, border, front):
-        self.sh, self.f, self.hw, self.hh, self.front = sh, SIGN[magic], hw, hh, front
+        self.sh, self.f, self.hw, self.hh, self.front, self.magic = sh, SIGN[magic], hw, hh, front, magic
         self.r = random.Random(magic)
         q = Pen(sh, mirror=((1, 1), (-1, 1), (1, -1), (-1, -1)))
         BORDER[border](q, hw - .5, hh - .5)
@@ -692,6 +722,23 @@ def l_surf(c, z=.95, rows=2):
             c.one.s([(-c.hw + c.i + .15, sy * (y + z * (1 - .28 * (k + 1)) + .05)), (c.hw - c.i - .15, sy * (y + z * (1 - .28 * (k + 1)) + .05))], .09)
 
 
+def l_totem(c, z=2.05, foot="a", z2=1.9, corner="b", z3=.85, ring=True, wreath=0.0):
+    """A great stamped sign over the emblem, a second one under it, small ones in the corners; or one wreath round the emblem."""
+    m = c.magic
+    if wreath: c.one.at(0, 0, 0, wreath).stamp(m); c.one.d(0, 0, 1.6, 0); c.sunk.append(1.6)
+    else: c.one.at(0, c.hh - c.i - z - .05, 0, z).stamp(m)
+    if foot and not wreath: c.one.at(0, -(c.hh - c.i - z2 - .05), 0, z2).stamp(m + "_" + foot)
+    if corner:
+        x, y = c.hw - c.i - z3, c.hh - c.i - z3
+        for sx in (1, -1):
+            for sy in (1, -1): c.one.at(sx * x, sy * y, 0, z3, -sx if corner in ("corner",) else sx).stamp(m + "_" + corner)
+    if ring and not wreath: c.ring(1.72, .15); c.sunk.append(1.65)
+    if not wreath:                                         # scrolls to both sides of the emblem
+        u = c.hw - c.i - .25
+        c.four.s(bez((1.95, 0), (2.5, .9), (u - .5, 1.5), (u - .25, .55), 16) + curl(u - .62, .55, .38, .08, 0, .9, 16), .15, .08)
+        c.halves.s([(2.1, 0), (u, 0)], .12); c.halves.p([(u - .75, 0), (u - .4, .3), (u - .05, 0), (u - .4, -.3)])
+
+
 LAYOUT = {k[2:]: f for k, f in list(globals().items()) if k.startswith("l_")}
 
 # magic: body, leather, border, layout, layout settings, handwriting, signs on the spell circle
@@ -732,6 +779,15 @@ D = {
     "tongue": ("bone", "hide", "wave", "vine", dict(z=.68), "jag", 5), "tree": ("bark", "hide", "double", "sky", dict(k=8, z1=1.3), "hand", 6), "stone": ("bound", "stone", "notch", "column", dict(n=2, z=1.0), "rune", 5),
     "vine": ("tall", "moss", "rope", "drift", dict(k=9, z1=1.35, turn=.8), "hand", 6), "vortex": ("silk", "calf", "key", "crest", dict(z=3.7, small=.8), "hand", 5), "wing": ("tall", "silk", "scoop", "star", dict(n=8, z=1.0), "hand", 6),
 }
+# the magics with stamped signs (grimoire_signs/): the same kind of book as before, a new cover
+D.update({
+    "briar": ("tall", "moss", "thorn", "totem", dict(wreath=4.0, corner="bud", z3=1.5), "hand", 6), "explosion": ("bound", "scorched", "zig", "totem", dict(z=2.1, corner="b", z3=.8), "hand", 9),
+    "magma": ("bark", "scorched", "crack", "totem", dict(z=2.15, corner=None, z3=.72), "rune", 6), "mist": ("silk", "cloud", "none", "totem", dict(z=2.1, z2=1.6, corner=None, z3=.7, ring=False), "hand", 7),
+    "sand": ("bound", "stone", "wave", "totem", dict(z=2.05, z2=1.7, corner=None, z3=.72), "hand", 8), "sword": ("plate", "metal", "line", "totem", dict(z=2.2, foot="a", z2=1.9, corner=None), "hand", 8),
+    "shadow": ("cord", "night", "none", "totem", dict(z=2.3, z2=1.9, corner="b", z3=.7, ring=False), "brush", 6), "poison": ("silk", "blotch", "scallop", "totem", dict(z=2.0, z2=1.6, corner="b", z3=.72), "hand", 7),
+    "sealing": ("plate", "calf", "notch", "totem", dict(wreath=3.6, corner="a", z3=1.2), "rune", 5), "reinforcement": ("plate", "calf", "rivet", "totem", dict(z=2.05, foot="b", z2=1.6, corner="a", z3=.72), "jag", 6),
+    "creation": ("crystal", "silk", "line", "totem", dict(z=2.1, z2=1.9, corner=None, z3=.72), "hand", 6),
+})
 # named books that must not look like another owner's of the same magic: canon id -> (sign, design)
 CANON = {
     "mereoleona": ("flame", ("silk", "calf", "none", "rosette", dict(n=12, z=.72), "hand", 12)), "leopold": ("explosion", ("bound", "calf", "line", "star", dict(n=10, z=.8), "hand", 10)),
@@ -808,7 +864,7 @@ def picture(p, f, magic, n):
 def spine(p, f, body, hh):
     e = hh - .55
     if body == "bone": return
-    n = {"bound": 3, "plate": 3, "tall": 5, "silk": 6, "cord": 4, "crystal": 4, "bark": 3, "torn": 0}[body]
+    n = {"bound": 3, "plate": 3, "tall": 5, "silk": 6, "cord": 4, "crystal": 4, "bark": 3, "torn": 0}.get(body, 3)
     for i in range(n):
         y = e - (i + .5) * 2 * e / n
         f(Pen(p.sh, 0, y, 0, min(1.15, e / n * .72)))
@@ -842,6 +898,7 @@ def sheet(name, sgn, d):
             y, x = np.mgrid[0:box[3], 0:box[2]]
             r = np.hypot((x + .5) / sh.w * 2 * hw - hw, (y + .5) / sh.h * 2 * hh - hh)
             for q in c.sunk: a[r < q] = 3
+            a[sh.low()] = 3
             a[sh.done()] = 1
             if not front and c.sunk:                       # no emblem on the back: the magic's sign stands in its place
                 q = Sheet(box, hw, hh); SIGN[sgn](Pen(q, z=1.15)); a[q.done()] = 1

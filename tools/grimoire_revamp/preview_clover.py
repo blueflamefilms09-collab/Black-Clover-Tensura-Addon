@@ -19,7 +19,8 @@ def material(name, image, alpha, tint):
     tex.image, tex.interpolation, col.layer_name = image, "Closest" if not alpha == "HALO" else "Linear", "c"
     mul.blend_type, mul.inputs[0].default_value, am.operation = "MULTIPLY", 1, "MULTIPLY"
     nt.links.new(col.outputs[0], mul.inputs[2]); nt.links.new(mul.outputs[0], em.inputs[0])
-    if alpha == "HALO": mul.inputs[1].default_value = (*tint, 1)
+    if name == "p": nt.links.new(tex.outputs[0], mul.inputs[1])
+    elif alpha == "HALO": mul.inputs[1].default_value = (*tint, 1)
     else: nt.links.new(tex.outputs[0], mul.inputs[1])
     nt.links.new(tex.outputs[1], am.inputs[0]); nt.links.new(col.outputs[1], am.inputs[1])
     nt.links.new(am.outputs[0], mix.inputs[0]); nt.links.new(tr.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], out.inputs[0])
@@ -74,8 +75,15 @@ def shot(dump, book, frame, out, size, view, t=0.0):
     A = "src/main/resources/assets/anime_multiverse/textures/entity/"
     for l, pic, c in (("STAR", "weapon/ex_singularity_star.png", tuple(.65 * g + .35 for g in glow)), ("SMOKE", "grimoire_aura.png", (.0024, .0012, .0037)), ("EMBER", "grimoire_aura.png", glow)):
         if l in layers: mats[l] = material(l, bpy.data.images.load(os.path.abspath(A + pic)), "HALO", c)
+    sharp = os.path.join(dump, book + "_pages.png")            # NAME_pages.png beside the dump: the two pages in full sharpness, laid over the sheet's
+    if os.path.exists(sharp):
+        on = lambda q: all(p[3] < 192.5 / 256 and 159.5 / 448 < p[4] < 288.5 / 448 for p in q)
+        rows, keep, page = layers["BOOK"], [], []
+        for i in range(0, len(rows), 4): (page if on(rows[i:i + 4]) else keep).extend(rows[i:i + 4])
+        layers["BOOK"], layers["PAGE"] = keep, [p[:3] + [p[3] * 256 / 192, (p[4] * 448 - 160) / 128] + p[5:] for p in page]
+        mats["PAGE"] = material("p", bpy.data.images.load(sharp), "HALO", (1, 1, 1))
     for l, rows in layers.items():
-        ob = obj(l, rows, mats[l], rot.to_3x3(), l == "BOOK"); ob.matrix_world = rot @ Matrix.Translation((-8, -8, -8))
+        ob = obj(l, rows, mats[l], rot.to_3x3(), l in ("BOOK", "PAGE")); ob.matrix_world = rot @ Matrix.Translation((-8, -8, -8))
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
     cam.location, cam.data.type, cam.data.ortho_scale, cam.data.clip_end = (0, 0, 60), "ORTHO", wide, 200
     sc.render.filepath = os.path.join(out, frame + "_" + view + ".png"); bpy.ops.render.render(write_still=True)

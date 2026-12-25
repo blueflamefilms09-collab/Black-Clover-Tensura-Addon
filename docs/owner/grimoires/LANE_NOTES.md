@@ -63,3 +63,12 @@ Asked for by the owner on 2026-12-24.
 - **Not checked:** shader packs, frame rate with many players, sitting / swimming / flying.
 - **Not done yet (asked for):** a picture and readable cursive per spell on the pages (devil books unreadable), heart / star / spade shaped, thick and thin books, page unlocks in dungeons. The research prompt for these is
   `docs/owner/prompts/grimoire_master_prompt.md`.
+
+## Slice 4 (design previews only, NOT in the mod; waiting for the owner's feedback)
+
+- Pictures: `previews/slice4_pages.jpg`, `slice4_covers.jpg`, `slice4_shapes.jpg`. No file under `src/` changed.
+- Owner's decision: **normal book shapes only**. The heart, star, spade, clover, diamond and moon books were tried and dropped; do not bring them back.
+- Proposed NEW: four sizes of the normal book (thin, thick, huge, pocket), two sharp pages per spell (drawing left, readable cursive right, devil writing for the devil books), covers with stamped signs for 11 magics (`tools/blender/grimoire_signs/`, from the owner's research pack).
+- Running `tools/blender/grimoire_designs.py` or `grimoire_clover.py` now writes the proposed covers and sizes into the mod's resources: only do so after the owner's yes.
+- Pages are painted by `tools/grimoire_revamp/page_design.py` (needs the research pack); the painter for the game is still to be written. Magics without drawings show their sign instead.
+- The pack's Briar icon files show eyes, not roses; its Briar page drawings are right and are used instead.

@@ -126,7 +126,7 @@ class Book:
     # ---- the back
     def back(self, k):
         half = self.gap + self.t
-        bulge = {"bound": 1.0, "tall": .85, "torn": .6, "silk": .62, "cord": .32, "bone": .55, "plate": .7, "crystal": .9, "bark": 1.05}[self.body]
+        bulge = {"bound": 1.0, "tall": .85, "torn": .6, "silk": .62, "cord": .32, "bone": .55, "plate": .7, "crystal": .9, "bark": 1.05}.get(self.body, .8)
         n = {"crystal": 3, "plate": 4}.get(self.body, 6)
         X0, Y0, Y1, hh = self.x0, self.y0, self.y1, self.hh
         def strip(y0, y1, grow, uvf, sharp=.8, z=0.0):
@@ -143,9 +143,9 @@ class Book:
         off = (.35, .5) if self.body == "torn" else (.02, .02)
         strip(Y0 + off[0], Y1 - off[1], 0, lambda c, nn: at(SPINE, (c.z - (8 - half)) / (2 * half), (c.y - Y0) / (2 * hh)))
         mt, pl = tile(METAL), tile(PLAIN)
-        if self.body in ("bound", "plate"):
+        if self.body in ("bound", "plate", "thick", "huge"):
             e = hh - .5
-            for y in (-e, -e / 3, e / 3, e): strip(8 + y - .16, 8 + y + .16, .11, pl if self.body == "bound" else mt)
+            for y in (-e, -e / 3, e / 3, e): strip(8 + y - .16, 8 + y + .16, .11, mt if self.body in ("plate", "huge") else pl)
         if self.body == "tall":
             for y in (Y0 + .12, Y1 - .12): strip(y - .12, y + .12, .10, mt)
         if self.body == "bark":
