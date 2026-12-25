@@ -109,6 +109,7 @@ public final class OfaBoot {
             if (!"one_for_all".equals(skill.getRegistryName().getPath())) return Result.fail("wrong id");
             var i = skill.createDefaultInstance();
             if (OneForAllSkill.power(i) != OfaRules.MIN) return Result.fail("wrong starting power");
+            if (OneForAllSkill.safe(i) != OfaRules.MIN || OneForAllSkill.safe(NUSkills.ONE_FOR_ALL_PLUS_ULTRA.get().createDefaultInstance()) != 45) return Result.fail("wrong safe power");
             if (SORE_ARM.get().getCategory() != MobEffectCategory.HARMFUL) return Result.fail("no Sore Arm");
             if (!com.newuniverse.nusmp.skill.SkillEvolution.hasPath("one_for_all", "one_for_all_plus_ultra")) return Result.fail("One For All does not evolve");
             return Result.ok("power " + OfaRules.MIN + ", Sore Arm registered");

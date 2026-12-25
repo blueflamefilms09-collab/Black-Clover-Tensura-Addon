@@ -47,7 +47,7 @@ public class OneForAllSkill extends NUSkill {
     /** What opens the parts: mastery, and everything once evolved. */
     static double grown(ManasSkillInstance inst) { return evolved(inst) ? 1.0 : masteryFrac(inst); }
 
-    static int safe(ManasSkillInstance inst) { return evolved(inst) ? OfaRules.safeEvolved(masteryFrac(inst)) : safe(inst); }
+    public static int safe(ManasSkillInstance inst) { return evolved(inst) ? OfaRules.safeEvolved(masteryFrac(inst)) : OfaRules.safe(masteryFrac(inst)); }
 
     public static int power(ManasSkillInstance inst) {
         var tag = inst.getTag();
