@@ -13,23 +13,23 @@ import javax.imageio.ImageIO;
  * javac --release 21 -d /tmp/gm -sourcepath src/main/java src/main/java/com/newuniverse/nusmp/client/gacha/menu/{GachaCanvas,GachaInk,GachaMenuAtlas,GachaModel,GachaPages,GachaWish}.java tools/gacha_ui/GachaPreview.java
  * java -cp /tmp/gm com.newuniverse.nusmp.client.gacha.menu.GachaPreview out_dir [width height] [names...]
  */
-final class GachaPreview implements GachaCanvas {
+public class GachaPreview implements GachaCanvas {
     static final String T = "src/main/resources/assets/anime_multiverse/textures/";
     static final Map<String, String> KEY = Map.of("stonehide", "stonehide_brute", "moonblade", "moonblade_dancer", "tidecaller", "wavecaller_adept", "war_doll", "war_doll_seraph", "clockwork", "clockwork_golem", "dawnbreaker", "dawnbreaker_knight", "ember_archmage", "archmage_of_embers", "hollow_star", "sovereign_of_hollow_stars", "last_bulwark", "the_last_bulwark", "veil_empress", "veil_dancer_empress");
     static final String[] BACK = {"", "", "_r", "", "_ssr", "_sssr", "_ur", "_sur", "_ex"};
     record Tex(int w, int h, int[] p) { }
     final Map<String, Tex> tex = new HashMap<>();
-    final int w, h; final float s, ox, oy; final float[] px; int quads, runs; String last = ""; float cx0, cy0, cx1, cy1;
-    GachaPreview(int w, int h) { this.w = w; this.h = h; s = Math.min(w / 480f, h / 270f); ox = (w - 480 * s) / 2; oy = (h - 270 * s) / 2; px = new float[w * h * 3]; unclip(); }
+    public final int w, h; public final float s, ox, oy; public final float[] px; public int quads, runs; String last = ""; float cx0, cy0, cx1, cy1;
+    public GachaPreview(int w, int h) { this.w = w; this.h = h; s = Math.min(w / 480f, h / 270f); ox = (w - 480 * s) / 2; oy = (h - 270 * s) / 2; px = new float[w * h * 3]; unclip(); }
     Tex tex(String n) {
         return tex.computeIfAbsent(n, k -> {
-            String f = k.startsWith("card:") ? "gui/gacha/" + KEY.getOrDefault(k.substring(5), k.substring(5)) : k.startsWith("back:") ? "gui/gacha/card_back" + BACK[Integer.parseInt(k.substring(5))] : k.startsWith("item:") ? "item/" + k.substring(5) : "gui/gacha/menu/" + k;
-            try { BufferedImage i = ImageIO.read(new File(T + f + ".png")); return new Tex(i.getWidth(), i.getHeight(), i.getRGB(0, 0, i.getWidth(), i.getHeight(), null, 0, i.getWidth())); } catch (Exception e) { throw new RuntimeException(f, e); }
+            String f = k.startsWith("icon:") ? k.substring(5) : k.indexOf('/') > 0 && !k.contains(":") ? "gui/" + k : k.startsWith("card:") ? "gui/gacha/" + KEY.getOrDefault(k.substring(5), k.substring(5)) : k.startsWith("back:") ? "gui/gacha/card_back" + BACK[Integer.parseInt(k.substring(5))] : k.startsWith("item:") ? "item/" + k.substring(5) : "gui/gacha/menu/" + k;
+            try { BufferedImage i = ImageIO.read(new File(f.indexOf('@') < 0 ? T + f + ".png" : f.substring(f.indexOf('@') + 1))); return new Tex(i.getWidth(), i.getHeight(), i.getRGB(0, 0, i.getWidth(), i.getHeight(), null, 0, i.getWidth())); } catch (Exception e) { throw new RuntimeException(f, e); }
         });
     }
     @Override public void quad(String t, boolean add, float[] x, float[] y, float u0, float v0, float u1, float v1, int c0, int c1, int c2, int c3) {
         quads++; String b = t; if (!b.equals(last)) { runs++; last = b; }
-        Tex q = tex(t); float[][] v = new float[4][]; int[] c = {c0, c1, c2, c3}; float[] u = {u0, u0, u1, u1}, w_ = {v0, v1, v1, v0}; boolean straight = t.startsWith("card:") || t.startsWith("back:") || t.startsWith("item:");
+        Tex q = tex(t); float[][] v = new float[4][]; int[] c = {c0, c1, c2, c3}; float[] u = {u0, u0, u1, u1}, w_ = {v0, v1, v1, v0}; boolean straight = t.startsWith("card:") || t.startsWith("back:") || t.startsWith("item:") || t.startsWith("icon:");
         for (int i = 0; i < 4; i++) { float a = (c[i] >>> 24) / 255f; v[i] = new float[]{ox + x[i] * s, oy + y[i] * s, u[i], w_[i], (c[i] >> 16 & 255) / 255f * a, (c[i] >> 8 & 255) / 255f * a, (c[i] & 255) / 255f * a, add ? 0 : a}; }
         tri(q, v[0], v[1], v[2], straight); tri(q, v[0], v[2], v[3], straight);
     }
@@ -39,7 +39,7 @@ final class GachaPreview implements GachaCanvas {
         for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) {
             float X = x + .5f, Y = y + .5f, l1 = ((X - a[0]) * (c[1] - a[1]) - (Y - a[1]) * (c[0] - a[0])) / d, l2 = ((b[0] - a[0]) * (Y - a[1]) - (b[1] - a[1]) * (X - a[0])) / d, l0 = 1 - l1 - l2;
             if (l0 < 0 || l1 < 0 || l2 <= 0 && l2 != 0) continue; if (l2 < 0) continue;
-            float U = (l0 * a[2] + l1 * b[2] + l2 * c[2]) * q.w - .5f, V = (l0 * a[3] + l1 * b[3] + l2 * c[3]) * q.h - .5f; int iu = (int) Math.floor(U), iv = (int) Math.floor(V); float fu = U - iu, fv = V - iv, r = 0, g = 0, bl = 0, al = 0;
+            float U = (l0 * a[2] + l1 * b[2] + l2 * c[2]) * q.w - .5f, V = (l0 * a[3] + l1 * b[3] + l2 * c[3]) * q.h - .5f; if (straight && q.w <= 64 && q.h <= 64) { U = Math.round(U); V = Math.round(V); } int iu = (int) Math.floor(U), iv = (int) Math.floor(V); float fu = U - iu, fv = V - iv, r = 0, g = 0, bl = 0, al = 0;
             for (int j = 0; j < 4; j++) { int p = q.p[Math.max(0, Math.min(q.h - 1, iv + (j >> 1))) * q.w + Math.max(0, Math.min(q.w - 1, iu + (j & 1)))]; float k = ((j & 1) == 0 ? 1 - fu : fu) * ((j >> 1) == 0 ? 1 - fv : fv), A = (p >>> 24) / 255f, z = straight ? A : 1; r += k * z * (p >> 16 & 255); g += k * z * (p >> 8 & 255); bl += k * z * (p & 255); al += k * A; }
             float cr = l0 * a[4] + l1 * b[4] + l2 * c[4], cg = l0 * a[5] + l1 * b[5] + l2 * c[5], cb = l0 * a[6] + l1 * b[6] + l2 * c[6], ca = l0 * a[7] + l1 * b[7] + l2 * c[7], k = 1 - al * ca; int o = (y * w + x) * 3;
             px[o] = Math.min(255, px[o] * k + r * cr); px[o + 1] = Math.min(255, px[o + 1] * k + g * cg); px[o + 2] = Math.min(255, px[o + 2] * k + bl * cb);

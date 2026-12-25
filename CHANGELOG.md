@@ -1,5 +1,18 @@
 # Changelog
 
+## 7.48.0: The Soul Forge
+
+- **NEW:** using a Soul Forge opens its own screen. Your Unique Skills that have an Ultimate stand on the left with their mastery; you choose which one to change. Three lines of light show what is there and what is missing: mastery, your soul, and the offering.
+- **NEW:** you can give a part of your soul to a Genesis Core on the screen, as long as you carry an empty core (using the core in the hand still works).
+- **NEW:** when everything is there the lines light up and the anvil becomes the button. The light gathers, the hammer falls, violet turns to gold and the Ultimate stands there. Advancement pop-ups wait until you close the screen.
+- **FIXED:** God of Avatars. Its check was the wrong way round since 22 December: a player who met every condition was refused, and a player who did not could get it for the price. Now it needs what it says: Creator of Avatars mastered, every unlock of the Avatar Cloud, 2,000,000 maximum magicules and one avatar that evolved twice. Players who already have the skill keep it.
+- **REPLACED (look only):** the chat lines at the forge. Server setting `soulForgeScreen = false` (`nusmp/nusmp-avatar-soulforge-server.toml`) brings them back.
+- **KEPT:** all prices, offerings and other rules, the hint away from the forge, the old creation screens (still switched off).
+- **CHECKED:** in the real game: missing, soul given, ready, forged, a second skill, the scrolled list, small and tall windows.
+- **CAVEAT:** the pictures were drawn by a script. Not tested: the sounds, the movement, and several players at once.
+- **ADMIN:** `/skilltest forge <player> open` opens the screen anywhere; `/skilltest forge <player>` gives a soul core and the offerings.
+- **COST:** one small packet when the block is used and per press (at most four presses a second); nothing per tick. Only the player with the screen open draws it: about 700 faces a frame.
+
 ## 7.47.0: Books after the anime
 
 - **REPLACED (look only):** the covers of 44 named owners' grimoires are drawn after their own books in the anime, and Rades has a thinner book. The left page of every magic is one new engraved drawing; sword, anti-magic, sand, time, dream, ash, cotton and game have new motifs, on the cover too. Client setting `visual.greatCovers = false` (`nusmp/nusmp-grimoire-client.toml`) shows the covers and pages from before, without the light.

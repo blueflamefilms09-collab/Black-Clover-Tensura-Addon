@@ -39,6 +39,8 @@ public final class SoulForgeEvolution {
     /** The player standing at a forge while it works. Server thread only, never kept between calls. */
     private static ServerPlayer at;
     private static boolean heard;
+    /** The one skill chosen on the Soul Forge screen, null = the first that is ready. */
+    private static ResourceLocation only;
 
     /** What a skill asks for besides the soul: an item and how many. */
     record Offering(Item item, int count) {}
@@ -92,23 +94,42 @@ public final class SoulForgeEvolution {
             p.displayClientMessage(SkillMsg.t("forge.off", "Skills do not evolve on this server.").withStyle(ChatFormatting.RED), true);
             return true;
         }
-        at = p;
         heard = false;
+        if (!forge(p, forge, null) && !heard)
+            p.sendSystemMessage(SkillMsg.t("forge.nothing", "The Soul Forge finds no skill that is ready. Master a Unique Skill that has an Ultimate form to 100%% first.").withStyle(ChatFormatting.GRAY));
+        return true;
+    }
+
+    /** Evolves {@code skill} (null: the first that is ready) if every condition is met, and takes its price. True when it did. */
+    static boolean forge(ServerPlayer p, BlockPos forge, ResourceLocation skill) {
+        at = p;
+        only = skill;
         boolean done;
         try {
             done = SkillEvolution.check(p) || AvatarGod.tryEvolve(p);
         } finally {
             at = null;
+            only = null;
         }
         if (done) {
             var level = p.serverLevel();
             com.newuniverse.nusmp.avatar.ritual.RitualFx.emerge(level, net.minecraft.world.phys.Vec3.atBottomCenterOf(forge.above()), 0xFFC9A0FF);
             level.playSound(null, forge, SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.BLOCKS, 1f, 0.7f);
             NusmpEvents.fire(p, "forge.evolved");
-        } else if (!heard)
-            p.sendSystemMessage(SkillMsg.t("forge.nothing", "The Soul Forge finds no skill that is ready. Master a Unique Skill that has an Ultimate form to 100%% first.").withStyle(ChatFormatting.GRAY));
-        return true;
+        }
+        return done;
     }
+
+    /** The screen's button: a part of the soul into the first empty core the player carries. */
+    static boolean give(ServerPlayer p) {
+        for (int k = 0; k < p.getInventory().getContainerSize(); k++) if (EMPTY.test(p.getInventory().getItem(k))) return imbue(p, p.getInventory().getItem(k));
+        return false;
+    }
+
+    private static final Predicate<ItemStack> EMPTY = s -> GenesisCoreItem.is(s) && soul(s) == null;
+    static int souls(ServerPlayer p) { return count(p, own(p)); }
+    static int empties(ServerPlayer p) { return count(p, EMPTY); }
+    static int offered(ServerPlayer p, Offering o) { return count(p, plain(o)); }
 
     private static boolean needsForge(ManasSkill ult) {
         return AvatarSoulForgeConfig.evolveAtForge() && ult instanceof Skill s && s.getType() == Skill.SkillType.ULTIMATE;
@@ -116,6 +137,7 @@ public final class SoulForgeEvolution {
 
     /** May this skill evolve now? Away from the forge an Ultimate never does, and the player is told once per skill where to go. Takes nothing. */
     public static boolean ready(ServerPlayer p, ManasSkill base, ManasSkill ult) {
+        if (at == p && only != null && !only.equals(base.getRegistryName())) return false;      // another skill was chosen on the screen
         if (!needsForge(ult)) return true;
         Offering o = offering(base.getRegistryName().getPath());
         if (at != p) {

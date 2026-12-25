@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.skill.avatarpath;
 
 import io.github.manasmods.tensura.storage.TensuraStorages;
 import io.github.manasmods.tensura.util.EnergyHelper;
+import io.github.manasmods.manascore.skill.api.ManasSkill;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
@@ -528,11 +529,54 @@ final class AvatarPathSelfTests {
             if (skills.getSkill(ult.getRegistryName()).isEmpty()) return Result.fail("it did not evolve: " + com.newuniverse.nusmp.skill.SoulForgeEvolution.waiting(p));
             int cores = p.getInventory().countItem(core.getItem());
             if (cores != 1) return Result.fail("cores left: " + cores);
-            return Result.ok("refused, imbued, evolved, price taken once");
+            String wrong = screen(s, p, skills);
+            return wrong != null ? Result.fail(wrong) : Result.ok("refused, imbued, evolved, price taken once; the screen forges the chosen skill; God of Avatars only with its conditions");
         } finally {
             skills.forgetSkill(ult.getRegistryName());
             skills.forgetSkill(base.getRegistryName());
             p.getInventory().clearContent();
+        }
+    }
+
+    /** The Soul Forge screen: what it shows, the soul given on it, the chosen skill (not the first), nothing away from a forge. Then God of Avatars: refused without its conditions, reached with them. Null = all right. */
+    private static String screen(MinecraftServer s, net.minecraft.server.level.ServerPlayer p, io.github.manasmods.manascore.skill.api.Skills skills) {
+        var level = s.overworld(); var at = new net.minecraft.core.BlockPos(1, 100, 1); var before = level.getBlockState(at);
+        var first = NUSkills.ARGONAUT.get(); var chosen = NUSkills.BOOK_MAKER.get(); var creator = NUSkills.CREATOR_OF_AVATARS.get(); var god = NUSkills.GOD_OF_AVATARS.get();
+        var menu = new Object() { void press(int kind, ManasSkill k, net.minecraft.core.BlockPos where) { p.tickCount += 10; com.newuniverse.nusmp.skill.SoulForgeMenu.act(p, new com.newuniverse.nusmp.skill.SoulForgeMenu.Act(kind, where, k.getRegistryName())); } };
+        try {
+            p.getInventory().clearContent();
+            skills.forgetSkill(NUSkills.ALL_FICTION.get().getRegistryName());
+            for (ManasSkill k : java.util.List.of(first, chosen)) { var i = k.createDefaultInstance(); i.getOrCreateTag().putBoolean("NoMagiculeCost", true); i.setMastery(i.getMaxMastery()); skills.learnSkill(i); }
+            level.setBlockAndUpdate(at, com.newuniverse.nusmp.avatar.item.SoulForgeBlocks.SOUL_FORGE.get().defaultBlockState());
+            p.getInventory().add(com.newuniverse.nusmp.avatar.item.AvatarItems.coreStack());
+            p.setHealth(p.getMaxHealth());
+            menu.press(com.newuniverse.nusmp.skill.SoulForgeMenu.GIVE, chosen, at);
+            var v = com.newuniverse.nusmp.skill.SoulForgeMenu.view(p, at, true, null);
+            if (v.cores() != 1 || v.empty() != 0) return "the screen did not give the soul: " + v;
+            var row = v.rows().stream().filter(r -> r.from().equals(chosen.getRegistryName())).findFirst().orElse(null);
+            if (row == null || row.mastery() != 100 || row.have() != 0 || v.rows().stream().noneMatch(r -> r.from().equals(first.getRegistryName()))) return "wrong rows: " + v.rows();
+            menu.press(com.newuniverse.nusmp.skill.SoulForgeMenu.FORGE, chosen, at);
+            if (skills.getSkill(chosen.getRegistryName()).isEmpty()) return "the screen forged without the offering";
+            com.newuniverse.nusmp.skill.SoulForgeEvolution.supply(p);
+            menu.press(com.newuniverse.nusmp.skill.SoulForgeMenu.FORGE, chosen, at.offset(40, 0, 0));
+            if (skills.getSkill(NUSkills.ALL_FICTION.get().getRegistryName()).isPresent()) return "the screen forged away from a forge";
+            menu.press(com.newuniverse.nusmp.skill.SoulForgeMenu.FORGE, chosen, at);
+            if (skills.getSkill(NUSkills.ALL_FICTION.get().getRegistryName()).isEmpty()) return "the chosen skill did not evolve";
+            if (skills.getSkill(first.getRegistryName()).isEmpty()) return "another skill evolved instead";
+
+            var i = creator.createDefaultInstance(); i.getOrCreateTag().putBoolean("NoMagiculeCost", true); i.setMastery(i.getMaxMastery()); skills.learnSkill(i);
+            com.newuniverse.nusmp.skill.SoulForgeEvolution.supply(p);
+            var o = AvatarRoster.get(s).owner(p.getUUID(), 0);
+            menu.press(com.newuniverse.nusmp.skill.SoulForgeMenu.FORGE, creator, at);
+            if (skills.getSkill(god.getRegistryName()).isPresent()) return "God of Avatars without the ladder and the avatar";
+            o.bought.addAll(java.util.EnumSet.allOf(AvatarRules.Unlock.class));
+            AvatarRoster.Individual a = new AvatarRoster.Individual(); a.id = UUID.randomUUID(); a.name = "Ash"; a.evolutions = 2; o.avatars.put(a.id, a);
+            menu.press(com.newuniverse.nusmp.skill.SoulForgeMenu.FORGE, creator, at);
+            return skills.getSkill(god.getRegistryName()).isEmpty() ? "God of Avatars refused with every condition met" : null;
+        } finally {
+            level.setBlockAndUpdate(at, before);
+            for (ManasSkill k : java.util.List.of(first, NUSkills.HEROS_ARGONAUT.get(), creator, god)) skills.forgetSkill(k.getRegistryName());
+            AvatarPathService.clear(s, p.getUUID());
         }
     }
 

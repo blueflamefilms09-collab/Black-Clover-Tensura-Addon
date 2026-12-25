@@ -65,6 +65,24 @@ public final class SkillEvolution {
         return m;
     }
 
+    /** A Unique Skill, its Ultimate and the EP it asks for. */
+    record Pair(ManasSkill base, ManasSkill ult, double needEp) { }
+
+    private static double needEp(ManasSkill base) {
+        double need = NUConfig.EVOLUTION_MIN_EP.get();
+        return base == NUSkills.NEW_ORDER.get() || base == NUSkills.ONE_FOR_ALL.get() ? Math.max(need, com.newuniverse.nusmp.skill.neworder.OrderConfig.evolveMinEp()) : need;
+    }
+
+    /** Every pair the Soul Forge can make now: this table, the Dragon Ball and Beast Will tables and Creator of Avatars. */
+    static java.util.List<Pair> ultimates() {
+        java.util.List<Pair> l = new java.util.ArrayList<>();
+        paths().forEach((b, u) -> { if (u.get() instanceof io.github.manasmods.tensura.ability.skill.Skill s && s.getType() == io.github.manasmods.tensura.ability.skill.Skill.SkillType.ULTIMATE) l.add(new Pair(b.get(), u.get(), needEp(b.get()))); });
+        l.add(new Pair(NUSkills.CREATOR_OF_AVATARS.get(), NUSkills.GOD_OF_AVATARS.get(), 0));
+        if (DbSkills.active()) DbSkills.UNIQUE.forEach((id, u) -> l.add(new Pair(u.get(), DbSkills.ULTIMATE.get(id).get(), needEp(u.get()))));
+        if (NUConfig.BEAST_SKILLS_ENABLED.get()) BeastSkills.UNIQUE.forEach((id, u) -> l.add(new Pair(u.get(), BeastSkills.ULTIMATE.get(id).get(), needEp(u.get()))));
+        return l;
+    }
+
     /** True when the table evolves the skill with this registry path into the other (used by the CI self-tests). */
     public static boolean hasPath(String baseId, String ultimateId) {
         for (var e : paths().entrySet()) if (e.getKey().get().getRegistryName().getPath().equals(baseId) && e.getValue().get().getRegistryName().getPath().equals(ultimateId)) return true;
@@ -91,8 +109,7 @@ public final class SkillEvolution {
             if (owned.isEmpty() || !owned.get().isMastered(player)) continue;
             if (skills.getSkill(ult.getRegistryName()).isPresent()) continue;
 
-            double needEP = NUConfig.EVOLUTION_MIN_EP.get();
-            if (base == NUSkills.NEW_ORDER.get() || base == NUSkills.ONE_FOR_ALL.get()) needEP = Math.max(needEP, com.newuniverse.nusmp.skill.neworder.OrderConfig.evolveMinEp());
+            double needEP = needEp(base);
             IExistence existence = TensuraStorages.getExistenceFrom(player);
             if (needEP > 0 && (existence == null || existence.getEP() < needEP)) {
                 if (player.tickCount % 6000 == 0) {

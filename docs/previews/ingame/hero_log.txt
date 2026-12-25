@@ -1,1 +1,2 @@
-[18:18:33] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was ReincarnationMenu, now InventoryMenu; inventory sent again
+[18:29:20] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was ReincarnationMenu, now InventoryMenu; inventory sent again
+[18:29:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Mission complete: Bound in My Own Hand  +1 gold star

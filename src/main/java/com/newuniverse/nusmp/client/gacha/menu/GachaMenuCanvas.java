@@ -37,7 +37,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /** The game half of {@link GachaCanvas}: gathers the quads of one picture into one draw call, and lets the game draw its own items and long texts in between. A new card face is read from disk at most once per frame, so opening the followers does not make the game stutter. */
-final class GachaMenuCanvas implements GachaCanvas {
+public final class GachaMenuCanvas implements GachaCanvas {
     private static final Map<String, ResourceLocation> TEX = new HashMap<>();
     private static final Set<AbstractTexture> SMOOTH = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -49,12 +49,12 @@ final class GachaMenuCanvas implements GachaCanvas {
     private float s, ox, oy;
     private boolean read;           // a card face was read from disk in this frame
 
-    void begin(GuiGraphics g, float s, float ox, float oy) { this.g = g; this.s = s; this.ox = ox; this.oy = oy; read = false; g.flush(); pose = new Matrix4f(g.pose().last().pose()); }
-    void end() { flush(); RenderSystem.enableDepthTest(); }
+    public void begin(GuiGraphics g, float s, float ox, float oy) { this.g = g; this.s = s; this.ox = ox; this.oy = oy; read = false; g.flush(); pose = new Matrix4f(g.pose().last().pose()); }
+    public void end() { flush(); RenderSystem.enableDepthTest(); }
 
-    private static boolean art(String t) { return t.startsWith("card:") || t.startsWith("back:"); }
+    private static boolean art(String t) { return t.startsWith("card:") || t.startsWith("back:") || t.startsWith("icon:"); }
     private static ResourceLocation tex(String t) {
-        return TEX.computeIfAbsent(t, k -> k.startsWith("card:") ? GachaArt.face(k.substring(5)) : k.startsWith("back:") ? GachaArt.back(Integer.parseInt(k.substring(5))) : ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/gacha/menu/" + k + ".png"));
+        return TEX.computeIfAbsent(t, k -> k.startsWith("card:") ? GachaArt.face(k.substring(5)) : k.startsWith("back:") ? GachaArt.back(Integer.parseInt(k.substring(5))) : k.startsWith("icon:") ? ResourceLocation.parse(k.substring(5)) : ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/" + (k.indexOf('/') < 0 ? "gacha/menu/" : "") + k + ".png"));
     }
     /** The face if it is loaded or may be read now, else the back of a card until its turn comes. */
     private String ready(String t) {
@@ -78,11 +78,11 @@ final class GachaMenuCanvas implements GachaCanvas {
     }
     private void flush() {
         if (buffer == null) return;
-        MeshData m = buffer.build(); boolean straight = art(open); ResourceLocation r = tex(open); buffer = null; open = null;
+        MeshData m = buffer.build(); boolean straight = art(open), icon = open.startsWith("icon:"); ResourceLocation r = tex(open); buffer = null; open = null;
         if (m == null) return;
         ShaderInstance ink = NUShaders.gachaInk();
         RenderSystem.disableDepthTest(); RenderSystem.enableBlend(); RenderSystem.setShaderColor(1, 1, 1, 1); RenderSystem.setShaderTexture(0, r);
-        if (straight) { smooth(r); RenderSystem.defaultBlendFunc(); RenderSystem.setShader(GameRenderer::getPositionTexColorShader); }
+        if (straight) { if (!icon) smooth(r); RenderSystem.defaultBlendFunc(); RenderSystem.setShader(GameRenderer::getPositionTexColorShader); }
         else {
             RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
             if (ink != null) RenderSystem.setShader(() -> ink); else RenderSystem.setShader(GameRenderer::getPositionTexColorShader);

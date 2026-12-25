@@ -16,4 +16,4 @@ cooler boxes and lettering, and a wish animation inspired by Genshin Impact when
 
 **2, found 2026-12-25:** the old creation screens (Genesis Core `AvatarBuilderScreen`, Soul Forge `SoulForgeScreen`) are off for players since 7.29.0 (`forgeMakesAvatars=false`, `soulCoresEnabled=false`).
 What players use today is the Soul Forge turning a Unique Skill into its Ultimate, and that has only chat lines. Proposed instead: a Soul Forge screen for it, pictures in `docs/previews/soul_forge/`
-(`python3 tools/soulforge_ui/mock.py OUT ITEMS`). **Waits for the owner's yes.** 4 (Avatar inventory, right-click menu) also opens only for old companions that already exist.
+(first pictures of the look). **Approved and built in 7.48.0**: `docs/soul_forge.md`. 4 (Avatar inventory, right-click menu) also opens only for old companions that already exist.
