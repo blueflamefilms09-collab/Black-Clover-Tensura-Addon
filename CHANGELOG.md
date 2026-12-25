@@ -11,6 +11,10 @@
 - **COST:** nine looks of 16 to 33 extra boxes; a reading mage's book at most 760 faces, a closed one at most 420, 94 from 24 blocks, none from 64. Nothing is sent and nothing runs per tick on the server.
 - **NOT DONE / caveats:** painted by a script, not made in Blockbench or Blender. Seen in the game in still pictures (`docs/previews/ingame/tower_*.jpg`); page turning, sound and walking were not seen or heard.
 
+### Fixes
+
+- **FIXED:** Dark Master Staff, Death Gaze, Elder's Spear, Nameless Sceptre and Loki's Scepter were invisible in the hand. A test now finds any weapon that nobody draws.
+
 ### The great Grimoire Tower (Wizard Tower, slice 3)
 
 - **NEW:** one giant Grimoire Tower in the Overworld of every new world, 139 blocks high, 420 to 1,250 blocks from the middle. Walk in and the Tower Wizard calls you to your ceremony; walk up the short stairway and it begins. Real windows with glowstone behind them, floating candles, flying books that turn their pages, and up to five mages (Mage A, Mage B, ...) who walk in, read and leave. A hidden chest at the very top holds one single item, one per world. Nobody can break, build or burn anything in it, no monsters appear, players cannot hurt each other in it, and falling inside does no damage. `/multiverse path tower` tells the way. Advancements: A Letter with a Clover Seal, Wipe Your Boots, and a hidden one.
