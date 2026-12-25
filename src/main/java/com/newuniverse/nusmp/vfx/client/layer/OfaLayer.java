@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 
 import com.newuniverse.nusmp.skill.ofa.OfaRules;
 import com.newuniverse.nusmp.vfx.VfxShape;
+import com.newuniverse.nusmp.vfx.client.VfxBlend;
 import com.newuniverse.nusmp.vfx.client.AbstractVfxLayer;
 import com.newuniverse.nusmp.vfx.client.OrderMesh;
 import com.newuniverse.nusmp.vfx.client.VfxInstance;
@@ -17,6 +18,8 @@ public final class OfaLayer extends AbstractVfxLayer {
     private static final int CAP = OrderMesh.MAX_QUADS * 16, AIR = 0xFFF4F8FF, SHADE = 0xFFC8E6D8, RED = 0xFFFF3A2E, GREEN = 0xFF5CF08A, STONE = 0xFF6E7688, STONE_LIT = 0xFF9AA2B4, CORE = 0xFFD8FFE6, BLACK = 0xFF14161E, TEAL = 0xFF4FE0C8, PINK = 0xFFFF9AD0, PINK_LIT = 0xFFFFD6EC;
 
     private final OrderMesh mesh = new OrderMesh();
+    private static final int PUFFS = 96;                        // 96 quads at most for one cloud
+    private static final net.minecraft.resources.ResourceLocation PUFF = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/ofa_puff.png");
     private float thin = 1f;
 
     @Override public Set<VfxShape> shapes() { return Set.of(VfxShape.ONE_FOR_ALL); }
@@ -80,23 +83,18 @@ public final class OfaLayer extends AbstractVfxLayer {
                 }
             }
             case OfaRules.FX_SMOKE -> {                                       // one soft violet mass: light on top, dark below, faint at the edge, rolling out in its first second
-                var mc = net.minecraft.client.Minecraft.getInstance();
-                var cam = mc.getCameraEntity();
-                Vector3f eye = cam != null && inst.payload.followEntity() == cam.getId() && mc.options.getCameraType().isFirstPerson() ? ctx.rel(cam.getEyePosition(ctx.partialTick)) : null;
+                var cam = net.minecraft.client.Minecraft.getInstance().getCameraEntity();
+                boolean own = cam != null && inst.payload.followEntity() == cam.getId();
                 float since = (float) (inst.payload.to().y - inst.payload.from().y) + age, grow = Math.min(1f, since / 20f), r = inst.power * (0.3f + 0.7f * grow);
-                float time = (ctx.level.getGameTime() + ctx.partialTick) * 0.015f;
-                for (int batch = 0; batch < 3; batch++) {                  // two cubes a puff, 96 puffs, under one mesh's quads a batch
-                    if (batch > 0) { mesh.draw(buf); mesh.begin(1f); }
-                    for (int m = batch; m < 96; m += 3) {
-                        float u = (m + 0.5f) / 96f, a = m * 2.399963f + time * (m % 2 == 0 ? 1 : -1), out = Mth.sqrt(u) * r;
-                        float high = ((m * 7) % 11) / 11f * r * 0.5f * (1f - u * 0.65f) + 0.35f + 0.18f * Mth.sin(time * 5 + m);
-                        Vector3f c = new Vector3f(at).add(Mth.cos(a) * out, high, Mth.sin(a) * out);
-                        float half = (0.32f + r * 0.045f) * (1f - 0.35f * u) * (0.8f + 0.2f * ((m * 5) % 4) / 3f);
-                        if (eye != null && c.distance(eye) < half * 2f + 1.6f) continue;   // never over the holder's own screen
-                        int rgb = high > r * 0.24f + 0.35f ? 0xE2C6FA : high > 0.8f ? 0xBC93E6 : 0x8A62B8;
-                        mesh.cube(c, half, ((int) (165 - 85 * u) << 24) | rgb);
-                        mesh.cube(new Vector3f(c).add(half * 0.9f * Mth.cos(m), half * 0.7f, half * 0.9f * Mth.sin(m)), half * 0.62f, ((int) (130 - 70 * u) << 24) | 0xE2C6FA);
-                    }
+                float time = (ctx.level.getGameTime() + ctx.partialTick) * 0.012f, tall = Math.min(3.4f, 1.6f + r * 0.25f);
+                for (int m = 0; m < PUFFS; m++) {                          // one billow of round puffs, one quad each: dark violet low down, lilac on top
+                    float u = (m + 0.5f) / PUFFS, a = m * 2.399963f + time * (m % 2 == 0 ? 1 : -1), out = Mth.sqrt(u) * r;
+                    float level = ((m * 7) % 11) / 10f, high = level * tall * (1f - u * 0.45f) + 0.45f + 0.15f * Mth.sin(time * 6 + m);
+                    Vector3f c = new Vector3f(at).add(Mth.cos(a) * out, high, Mth.sin(a) * out);
+                    float size = (1.7f + r * 0.14f) * (1f - 0.25f * u) * (0.75f + 0.25f * ((m * 5) % 4) / 3f) * (0.5f + 0.5f * grow);
+                    if (own && c.length() < size * 0.5f + 1.4f) continue;    // never over the holder's own screen
+                    int rgb = level > 0.7f ? 0xDDBBFF : level > 0.45f ? 0xC093F0 : level > 0.2f ? 0x9E6FD6 : 0x7A50B4;
+                    buf.billboard(ctx, PUFF, VfxBlend.ALPHA, c, size, 0.25f * Mth.sin(time * 4 + m), ((int) (215 - 60 * u) << 24) | rgb);
                 }
             }
             case OfaRules.FX_FAJIN -> {                                       // the legs glow from the boots up with the charge: red, white-hot when full
