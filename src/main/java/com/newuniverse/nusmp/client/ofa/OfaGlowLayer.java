@@ -56,7 +56,7 @@ public final class OfaGlowLayer extends RenderLayer<AbstractClientPlayer, Player
         if (!drive && now > until[0]) return;
         var m = getParentModel();
         VertexConsumer out = buffers.getBuffer(RenderType.debugQuads());
-        float t = drive ? 0.8f : 0.5f;                                       // half thickness in model pixels
+        float t = drive ? 0.3f : 0.2f;                                       // half thickness in model pixels
         int blue = drive ? 0xFF7FD4FF : 0xFF2F8CFF;
         box(pose, out, m.head, -4, -8, -4, 4, 0, 4, t, blue);
         box(pose, out, m.body, -4, 0, -2, 4, 12, 2, t, blue);
@@ -71,7 +71,7 @@ public final class OfaGlowLayer extends RenderLayer<AbstractClientPlayer, Player
         pose.pushPose();
         part.translateAndRotate(pose);
         Matrix4f at = pose.last().pose();
-        float g = 0.6f;
+        float g = 0.4f;
         x0 -= g; y0 -= g; z0 -= g; x1 += g; y1 += g; z1 += g;
         for (float y : new float[]{y0, y1}) for (float z : new float[]{z0, z1}) bar(at, out, x0 - t, y - t, z - t, x1 + t, y + t, z + t, argb);
         for (float x : new float[]{x0, x1}) for (float z : new float[]{z0, z1}) bar(at, out, x - t, y0 - t, z - t, x + t, y1 + t, z + t, argb);

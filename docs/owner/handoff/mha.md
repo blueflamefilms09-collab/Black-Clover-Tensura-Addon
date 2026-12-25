@@ -119,3 +119,5 @@ Danger Sense warning (REPLACED on the owner's word): no 3D bolt in the world; a 
 Smokescreen cloud REPLACED to match the approved picture: up to 96 round lumpy puffs, one quad each (was 192 see-through cubes), texture textures/particle/ofa_puff.png.
 
 Gearshift and Overdrive looks rebuilt toward the approved pictures: blue outline on the player model (new client/ofa/OfaGlowLayer, 432 quads for a glowing player), cyan hair spikes, foot flames, three streaks; Overdrive adds a brighter outline, red arm, three turning rings, sparks.
+
+Owner: effects trailed behind a moving player and were too thick. Body effects now sit on the player's live position (the smoke cloud no longer drifts with the holder); bars at half width, outline thinner.

@@ -469,8 +469,8 @@ public final class ClientShot {
             case 626 -> { shot(mc, "ofa_15_smoke_inside"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); smoke(mc, p, 12); stage = 627; wait = 40; }
             case 627 -> { shot(mc, "ofa_16_full_blast"); onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE)); stage = 628; wait = 260; }
             case 628 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); faJin(mc, p); stage = 629; wait = 32; }
-            case 629 -> { shot(mc, "ofa_17_fajin"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); gear(mc, p, 3, 0); stage = 630; wait = 12; }
-            case 630 -> { shot(mc, "ofa_18_gear"); gear(mc, p, 0, 12); stage = 631; wait = 6; }
+            case 629 -> { shot(mc, "ofa_17_fajin"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); gear(mc, p, 3, 0); mc.options.keyUp.setDown(true); stage = 630; wait = 12; }       // running, so a trailing effect would show
+            case 630 -> { shot(mc, "ofa_18_gear"); mc.options.keyUp.setDown(false); gear(mc, p, 0, 12); stage = 631; wait = 6; }
             case 631 -> { shot(mc, "ofa_19_shift"); evolve(mc, p, "drive"); stage = 632; wait = 14; }
             case 632 -> { shot(mc, "ofa_20_overdrive"); evolve(mc, p, "overlay"); stage = 633; wait = 14; }
             case 633 -> { shot(mc, "ofa_21_overlay"); com.newuniverse.nusmp.client.ofa.OfaShot.open(mc); stage = 634; wait = 20; }

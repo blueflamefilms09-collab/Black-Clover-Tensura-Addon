@@ -30,8 +30,12 @@ public final class OfaLayer extends AbstractVfxLayer {
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         float age = inst.ageTicks(ctx.partialTick), k = Mth.clamp(age / inst.duration, 0f, 1f);
-        Vector3f at = ctx.rel(inst.from(ctx));
         int phase = (int) inst.seed;
+        // On the body: take the player's place THIS frame. The sent point lags a moving player, so anything built from it trails behind. The cloud and the blast stay where they were made.
+        var on = phase == OfaRules.FX_SMOKE || phase == OfaRules.FX_BLAST || inst.payload.followEntity() < 0 ? null : ctx.level.getEntity(inst.payload.followEntity());
+        Vector3f at = ctx.rel(on != null ? on.getPosition(ctx.partialTick) : inst.payload.from());
+        Vector3f aim = phase == OfaRules.FX_DASH || phase == OfaRules.FX_SENSE
+                ? new Vector3f(at).add(ctx.rel(inst.payload.to()).sub(ctx.rel(inst.payload.from()))) : ctx.rel(inst.payload.to());
         if (at.lengthSquared() > (phase == OfaRules.FX_SMOKE ? 64 * 64 : 48 * 48)) return;
         mesh.begin(phase == OfaRules.FX_COWL || phase >= OfaRules.FX_WHIP ? 1f : 1f - k * k);
         switch (phase) {
@@ -43,7 +47,7 @@ public final class OfaLayer extends AbstractVfxLayer {
                 thin = 1f;
             }
             case OfaRules.FX_BLAST -> {                                       // three rings of blocks fly out, each wider than the last
-                Vector3f dir = ctx.rel(inst.to(ctx)).sub(at);
+                Vector3f dir = new Vector3f(aim).sub(at);
                 float len = dir.length();
                 if (len < 0.1f) return;
                 dir.normalize();
@@ -53,11 +57,11 @@ public final class OfaLayer extends AbstractVfxLayer {
                 }
             }
             case OfaRules.FX_AIR -> {                                         // one bullet of air with a tail, inside a ring
-                Vector3f to = ctx.rel(inst.to(ctx)), dir = new Vector3f(to).sub(at);
+                Vector3f to = new Vector3f(aim), dir = new Vector3f(to).sub(at);
                 if (dir.lengthSquared() > 0.01f) ring(new Vector3f(dir).mul(Mth.clamp(k * 1.2f, 0.12f, 1f)).add(at), new Vector3f(dir).normalize(), inst.power * 2.2f, 0.08f, 12, age * 0.5f);
                 for (int n = 0; n < 10; n++) {
                     float t = Mth.clamp(k * 1.2f - n * 0.05f, 0f, 1f);
-                    mesh.cube(new Vector3f(dir).mul(t).add(at), inst.power * (1f - n * 0.075f), n < 2 ? AIR : SHADE);
+                    smallCube(new Vector3f(dir).mul(t).add(at), inst.power * (1f - n * 0.075f), n < 2 ? AIR : SHADE);
                 }
             }
             case OfaRules.FX_SPIN -> ring(new Vector3f(at).add(0, 0.9f, 0), new Vector3f(0, 1, 0), inst.power * (0.3f + 0.7f * k), 0.12f, 24, age * 0.6f);
@@ -72,14 +76,14 @@ public final class OfaLayer extends AbstractVfxLayer {
                 float time = (ctx.level.getGameTime() + ctx.partialTick) * 0.06f;
                 for (int n = 0; n < 16; n++) {
                     float fall = (time + n * 0.0625f) % 1f, a = n * 2.4f, r = 0.1f + fall * 0.22f;
-                    mesh.cube(new Vector3f(at).add(Mth.cos(a) * r + (n % 2 == 0 ? -0.14f : 0.14f), -fall * 0.9f, Mth.sin(a) * r), 0.055f * (1f - fall * 0.6f), n % 3 == 0 ? PINK_LIT : PINK);
+                    smallCube(new Vector3f(at).add(Mth.cos(a) * r + (n % 2 == 0 ? -0.14f : 0.14f), -fall * 0.9f, Mth.sin(a) * r), 0.055f * (1f - fall * 0.6f), n % 3 == 0 ? PINK_LIT : PINK);
                 }
             }
             case OfaRules.FX_DASH -> {                                        // four pink streaks behind the body
-                Vector3f back = ctx.rel(inst.to(ctx)).sub(at);
+                Vector3f back = new Vector3f(aim).sub(at);
                 for (int n = 0; n < 4; n++) {
                     Vector3f from = new Vector3f(at).add(n % 2 == 0 ? -0.35f : 0.35f, 0.5f + n * 0.3f, 0);
-                    mesh.bar(from, new Vector3f(back).mul(0.6f + 0.13f * n).add(from), 0.045f, inst.payload.color() == PINK ? (n % 2 == 0 ? PINK : PINK_LIT) : inst.payload.color());
+                    thinBar(from, new Vector3f(back).mul(0.6f + 0.13f * n).add(from), 0.045f, inst.payload.color() == PINK ? (n % 2 == 0 ? PINK : PINK_LIT) : inst.payload.color());
                 }
             }
             case OfaRules.FX_SMOKE -> {                                       // one soft violet mass: light on top, dark below, faint at the edge, rolling out in its first second
@@ -115,25 +119,25 @@ public final class OfaLayer extends AbstractVfxLayer {
                 com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), false);
                 if (!(mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId())) {
                     for (int n = 0; n < 14; n++)                              // the hair stands up in cyan spikes
-                        mesh.bar(new Vector3f(at).add(Mth.cos(n * 0.9f) * 0.2f, 1.95f, Mth.sin(n * 0.9f) * 0.2f), new Vector3f(at).add(Mth.cos(n * 0.9f) * 0.34f, 2.15f + 0.07f * ((n * 5) % 3) + 0.04f * Mth.sin(t * 3 + n), Mth.sin(n * 0.9f) * 0.34f), 0.035f, n % 3 == 0 ? 0xFFE0FBFF : 0xFF66E6FF);
+                        thinBar(new Vector3f(at).add(Mth.cos(n * 0.9f) * 0.2f, 1.95f, Mth.sin(n * 0.9f) * 0.2f), new Vector3f(at).add(Mth.cos(n * 0.9f) * 0.34f, 2.15f + 0.07f * ((n * 5) % 3) + 0.04f * Mth.sin(t * 3 + n), Mth.sin(n * 0.9f) * 0.34f), 0.035f, n % 3 == 0 ? 0xFFE0FBFF : 0xFF66E6FF);
                     for (int n = 0; n < 12; n++) {                            // blue flame cubes lick up from the feet
                         float up = (t * 0.25f + n / 12f) % 1f;
-                        mesh.cube(new Vector3f(at).add(Mth.cos(n * 2.4f) * 0.42f, up * 1.3f, Mth.sin(n * 2.4f) * 0.42f), 0.07f * (1f - up * 0.6f), up < 0.5f ? 0xCC4FA8FF : 0xAAA8E4FF);
+                        smallCube(new Vector3f(at).add(Mth.cos(n * 2.4f) * 0.42f, up * 1.3f, Mth.sin(n * 2.4f) * 0.42f), 0.07f * (1f - up * 0.6f), up < 0.5f ? 0xCC4FA8FF : 0xAAA8E4FF);
                     }
                 }
                 Vector3f a = new Vector3f(at).add(0, 0.9f, 0).add(new Vector3f(back).mul(0.35f)), b = new Vector3f(a).add(new Vector3f(back).mul(0.7f * inst.power + 0.3f)).add(new Vector3f(side).mul(0.3f)), c = new Vector3f(b).add(new Vector3f(back).mul(1.2f * inst.power));
                 for (int n = 0; n < 3; n++) {                                 // three sharp streaks behind, each with a hard corner
                     Vector3f lift = new Vector3f(side).mul((n - 1) * 0.28f).add(0, (n - 1) * 0.35f, 0);
-                    mesh.bar(new Vector3f(a).add(lift), new Vector3f(b).add(lift), 0.04f - 0.008f * n, 0xDD4FA8FF);
-                    mesh.bar(new Vector3f(b).add(lift), new Vector3f(c).add(lift), 0.022f, 0xAA8FD0FF);
+                    thinBar(new Vector3f(a).add(lift), new Vector3f(b).add(lift), 0.04f - 0.008f * n, 0xDD4FA8FF);
+                    thinBar(new Vector3f(b).add(lift), new Vector3f(c).add(lift), 0.022f, 0xAA8FD0FF);
                 }
             }
             case OfaRules.FX_SHIFT -> {                                       // a blue line with two hard corners to what was shifted
-                Vector3f to = ctx.rel(inst.to(ctx)), one = new Vector3f(at).lerp(to, 0.35f).add(0, 0.4f, 0), two = new Vector3f(at).lerp(to, 0.7f).add(0, -0.3f, 0);
-                mesh.bar(at, one, 0.04f, 0xFF4FA8FF);
-                mesh.bar(one, two, 0.04f, 0xFF4FA8FF);
-                mesh.bar(two, to, 0.04f, 0xFF4FA8FF);
-                for (int n = 0; n < 8; n++) mesh.cube(new Vector3f(to).add(Mth.cos(n * 0.785f) * (0.4f + k), Mth.sin(n * 0.785f) * (0.4f + k), 0), 0.06f, 0xFFBFE0FF);
+                Vector3f to = new Vector3f(aim), one = new Vector3f(at).lerp(to, 0.35f).add(0, 0.4f, 0), two = new Vector3f(at).lerp(to, 0.7f).add(0, -0.3f, 0);
+                thinBar(at, one, 0.04f, 0xFF4FA8FF);
+                thinBar(one, two, 0.04f, 0xFF4FA8FF);
+                thinBar(two, to, 0.04f, 0xFF4FA8FF);
+                for (int n = 0; n < 8; n++) smallCube(new Vector3f(to).add(Mth.cos(n * 0.785f) * (0.4f + k), Mth.sin(n * 0.785f) * (0.4f + k), 0), 0.06f, 0xFFBFE0FF);
             }
             case OfaRules.FX_DRIVE -> {                                       // Overdrive: a thick straight blue beam behind, one arm red to white
                 float yaw = inst.followYaw(ctx);
@@ -145,17 +149,17 @@ public final class OfaLayer extends AbstractVfxLayer {
                     float rr = 0.95f + 0.2f * (ring % 2), y = 0.25f + 0.75f * ring;
                     for (int n = 0; n < 12; n++) {
                         float a0 = spin * (ring % 2 == 0 ? 1 : -1) + n * Mth.TWO_PI / 12, a1 = a0 + 0.34f;
-                        mesh.bar(new Vector3f(at).add(Mth.cos(a0) * rr, y, Mth.sin(a0) * rr), new Vector3f(at).add(Mth.cos(a1) * rr, y, Mth.sin(a1) * rr), 0.045f, n % 3 == 0 ? 0xEEE8FBFF : 0xCC7FD4FF);
+                        thinBar(new Vector3f(at).add(Mth.cos(a0) * rr, y, Mth.sin(a0) * rr), new Vector3f(at).add(Mth.cos(a1) * rr, y, Mth.sin(a1) * rr), 0.045f, n % 3 == 0 ? 0xEEE8FBFF : 0xCC7FD4FF);
                     }
                 }
                 for (int n = 0; n < 18; n++) {                                // red sparks off the burning arm's side, blue ones everywhere
                     float up = (spin * 0.12f + n / 18f) % 1f, a = n * 2.4f;
-                    mesh.cube(new Vector3f(at).add(Mth.cos(a) * (0.5f + up * 0.4f), up * 2.4f, Mth.sin(a) * (0.5f + up * 0.4f)), 0.075f * (1f - up * 0.7f), n % 4 == 0 ? 0xDDFF6A5A : 0xCC8FDCFF);
+                    smallCube(new Vector3f(at).add(Mth.cos(a) * (0.5f + up * 0.4f), up * 2.4f, Mth.sin(a) * (0.5f + up * 0.4f)), 0.075f * (1f - up * 0.7f), n % 4 == 0 ? 0xDDFF6A5A : 0xCC8FDCFF);
                 }
                 Vector3f from = new Vector3f(at).add(0, 1.1f, 0).add(new Vector3f(back).mul(0.45f));
-                mesh.bar(from, new Vector3f(from).add(new Vector3f(back).mul(2.6f)), 0.09f, 0x884FA8FF);
-                mesh.bar(from, new Vector3f(from).add(new Vector3f(back).mul(2.6f)), 0.035f, 0xFFE8F4FF);
-                for (int n = 0; n < 6; n++) mesh.cube(new Vector3f(at).add(new Vector3f(right).mul(0.38f)).add(0, 1.35f - n * 0.11f, 0), 0.085f, n < 3 ? 0x99FF3A2E : 0x99FFF0E0);
+                thinBar(from, new Vector3f(from).add(new Vector3f(back).mul(2.6f)), 0.09f, 0x884FA8FF);
+                thinBar(from, new Vector3f(from).add(new Vector3f(back).mul(2.6f)), 0.035f, 0xFFE8F4FF);
+                for (int n = 0; n < 6; n++) smallCube(new Vector3f(at).add(new Vector3f(right).mul(0.38f)).add(0, 1.35f - n * 0.11f, 0), 0.085f, n < 3 ? 0x99FF3A2E : 0x99FFF0E0);
             }
             case OfaRules.FX_OVERLAY -> {                                     // Deku Overlay: thin black branches out of the back with teal edges, green-ringed white eyes
                 float yaw = inst.followYaw(ctx);
@@ -167,17 +171,17 @@ public final class OfaLayer extends AbstractVfxLayer {
                     float side = arm % 2 == 0 ? 1 : -1, up = (arm / 2) * 0.55f - 0.55f;
                     for (int seg = 1; seg <= 4; seg++) {
                         Vector3f b = new Vector3f(a).add(new Vector3f(right).mul(side * 0.42f)).add(new Vector3f(back).mul(0.14f)).add(0, up * 0.5f + 0.22f * Mth.sin(t * 3 + arm + seg * 2), 0);
-                        mesh.bar(a, b, 0.05f - seg * 0.008f, 0xFF12161C);
-                        mesh.bar(new Vector3f(a).add(0, 0.05f, 0), new Vector3f(b).add(0, 0.05f, 0), 0.008f, 0xFF2FB7A8);
+                        thinBar(a, b, 0.05f - seg * 0.008f, 0xFF12161C);
+                        thinBar(new Vector3f(a).add(0, 0.05f, 0), new Vector3f(b).add(0, 0.05f, 0), 0.008f, 0xFF2FB7A8);
                         a = b;
                     }
                 }
-                for (int side = -1; side <= 1; side += 2) mesh.cube(new Vector3f(at).add(new Vector3f(right).mul(side * 0.13f)).add(new Vector3f(back).mul(-0.28f)).add(0, 1.68f, 0), 0.045f, 0xFFEFFFF4);
+                for (int side = -1; side <= 1; side += 2) smallCube(new Vector3f(at).add(new Vector3f(right).mul(side * 0.13f)).add(new Vector3f(back).mul(-0.28f)).add(0, 1.68f, 0), 0.045f, 0xFFEFFFF4);
             }
             case OfaRules.FX_SENSE -> {                                       // nothing in the world (owner): a bolt on the holder's own screen, toward the side the danger is on
                 var cam = net.minecraft.client.Minecraft.getInstance().getCameraEntity();
                 if (cam == null || inst.payload.followEntity() != cam.getId()) return;
-                Vector3f toFoe = ctx.rel(inst.to(ctx)).sub(at);
+                Vector3f toFoe = new Vector3f(aim).sub(at);
                 com.newuniverse.nusmp.client.ofa.OfaHud.sense((float) Math.atan2(-toFoe.x, toFoe.z) - cam.getViewYRot(ctx.partialTick) * Mth.DEG_TO_RAD, inst.payload.color());
             }
             case OfaRules.FX_WHIP, OfaRules.FX_WHIP3 -> {
@@ -197,13 +201,13 @@ public final class OfaLayer extends AbstractVfxLayer {
                 var random = new java.util.Random(inst.payload.followEntity() + (long) (at.x * 31));
                 for (int n = 0; n < 20; n++) {
                     Vector3f v = new Vector3f(random.nextFloat() - 0.5f, random.nextFloat() - 0.3f, random.nextFloat() - 0.5f).mul(2.6f * inst.power * k);
-                    mesh.cube(v.add(0, -1.2f * k * k, 0).add(at), 0.09f + random.nextFloat() * 0.1f, n % 2 == 0 ? STONE : STONE_LIT);
+                    smallCube(v.add(0, -1.2f * k * k, 0).add(at), 0.09f + random.nextFloat() * 0.1f, n % 2 == 0 ? STONE : STONE_LIT);
                 }
             }
             default -> {                                                      // the axe kick: a wall of chips thrown up and out
                 for (int n = 0; n < 24; n++) {
                     float a = Mth.TWO_PI * n / 24, r = inst.power * (0.2f + 0.8f * k), h = Mth.sin(k * Mth.PI) * (0.4f + (n % 3) * 0.35f);
-                    mesh.cube(new Vector3f(Mth.cos(a) * r, 0.15f + h, Mth.sin(a) * r).add(at), 0.14f, n % 2 == 0 ? AIR : SHADE);
+                    smallCube(new Vector3f(Mth.cos(a) * r, 0.15f + h, Mth.sin(a) * r).add(at), 0.14f, n % 2 == 0 ? AIR : SHADE);
                 }
             }
         }
@@ -227,8 +231,8 @@ public final class OfaLayer extends AbstractVfxLayer {
                 float z = Mth.lerp(u, -0.15f, ez) - 0.45f * bend;
                 Vector3f next = new Vector3f(feet).add(new Vector3f(right).mul(x)).add(0, y, 0).add(new Vector3f(forward).mul(z));
                 if (last != null) {
-                    mesh.bar(last, next, 0.028f, BLACK);
-                    mesh.bar(new Vector3f(last).add(0, 0.036f, 0), new Vector3f(next).add(0, 0.036f, 0), 0.01f, TEAL);
+                    thinBar(last, next, 0.028f, BLACK);
+                    thinBar(new Vector3f(last).add(0, 0.036f, 0), new Vector3f(next).add(0, 0.036f, 0), 0.01f, TEAL);
                 }
                 last = next;
             }
@@ -245,8 +249,8 @@ public final class OfaLayer extends AbstractVfxLayer {
         for (int i = 1; i <= parts; i++) {
             float t = i / (float) parts, bend = Mth.sin(t * Mth.PI) * 0.45f;
             Vector3f next = new Vector3f(from).lerp(to, t).add(new Vector3f(side).mul(Mth.sin(t * 7f + phase) * bend)).add(new Vector3f(up).mul(Mth.cos(t * 7f + phase) * bend));
-            mesh.bar(last, next, 0.055f * thick, BLACK);
-            mesh.bar(new Vector3f(last).add(0, 0.07f * thick, 0), new Vector3f(next).add(0, 0.07f * thick, 0), 0.018f * thick, TEAL);
+            thinBar(last, next, 0.055f * thick, BLACK);
+            thinBar(new Vector3f(last).add(0, 0.07f * thick, 0), new Vector3f(next).add(0, 0.07f * thick, 0), 0.018f * thick, TEAL);
             last = next;
         }
     }
@@ -255,7 +259,7 @@ public final class OfaLayer extends AbstractVfxLayer {
         for (int i = 0; i < 8; i++) {
             float a = Mth.TWO_PI * i / 8, b = Mth.TWO_PI * (i + 1) / 8;
             Vector3f from = new Vector3f(Mth.cos(a) * r, 0, Mth.sin(a) * r).add(c), to = new Vector3f(Mth.cos(b) * r, 0.04f, Mth.sin(b) * r).add(c);
-            mesh.bar(from, to, 0.05f, i % 2 == 0 ? BLACK : TEAL);
+            thinBar(from, to, 0.05f, i % 2 == 0 ? BLACK : TEAL);
         }
     }
 
@@ -263,7 +267,7 @@ public final class OfaLayer extends AbstractVfxLayer {
         Vector3f x = (Math.abs(axis.y) > 0.95f ? new Vector3f(1, 0, 0) : new Vector3f(0, 1, 0)).cross(axis).normalize(), y = new Vector3f(axis).cross(x).normalize();
         for (int i = 0; i < n; i++) {
             float a = turn + Mth.TWO_PI * i / n;
-            mesh.cube(new Vector3f(x).mul(Mth.cos(a) * r).add(new Vector3f(y).mul(Mth.sin(a) * r)).add(c), half * (i % 3 == 0 ? 1.3f : 1f), i % 2 == 0 ? AIR : SHADE);
+            smallCube(new Vector3f(x).mul(Mth.cos(a) * r).add(new Vector3f(y).mul(Mth.sin(a) * r)).add(c), half * (i % 3 == 0 ? 1.3f : 1f), i % 2 == 0 ? AIR : SHADE);
         }
     }
 
@@ -277,13 +281,18 @@ public final class OfaLayer extends AbstractVfxLayer {
                 a += (random.nextFloat() - 0.3f) * 0.9f;
                 y += (random.nextFloat() - 0.5f) * 0.45f;
                 Vector3f to = new Vector3f(Mth.cos(a) * (0.42f + random.nextFloat() * 0.35f), y, Mth.sin(a) * (0.42f + random.nextFloat() * 0.35f)).add(feet);
-                mesh.bar(from, to, (s == 0 ? 0.06f : 0.045f) * thin, b % 3 == 0 ? CORE : GREEN);
+                thinBar(from, to, (s == 0 ? 0.06f : 0.045f) * thin, b % 3 == 0 ? CORE : GREEN);
                 from = to;
             }
         }
         for (int l = 0; l < 4; l++) {
             float a = Mth.HALF_PI * l + 0.7f, x = Mth.cos(a) * 0.3f, z = Mth.sin(a) * 0.3f, y = l % 2 == 0 ? 0.1f : 0.8f;
-            mesh.bar(new Vector3f(x, y, z).add(feet), new Vector3f(x * 0.9f, y + 0.62f, z * 0.9f).add(feet), 0.032f * thin, RED);
+            thinBar(new Vector3f(x, y, z).add(feet), new Vector3f(x * 0.9f, y + 0.62f, z * 0.9f).add(feet), 0.032f * thin, RED);
         }
     }
+
+    /** The owner found the powers too thick: every bar at half width, every loose cube a bit smaller. */
+    private void thinBar(Vector3f a, Vector3f b, float half, int argb) { mesh.bar(a, b, half * 0.5f, argb); }
+
+    private void smallCube(Vector3f c, float half, int argb) { mesh.cube(c, half * 0.6f, argb); }
 }
