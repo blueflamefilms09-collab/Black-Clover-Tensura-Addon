@@ -79,7 +79,7 @@ tiny figure.
 | Weapons, engravings, Better Combat files, weapon acts | KEEP, upgrade the style (section 8) |
 | Armour meshes, tiny Djinn, busts, themed HUD panel | KEEP, upgrade |
 | `ws_djinn` wheel skill | REWORK: a real Tensura skill. Each mode shows its magicule cost the Tensura way (`getMagiculeCost` on the skill instance) and the normal "not enough magicules" message; a description that fits one screen |
-| Trust | FOLD: present it as the Djinn skill's Tensura mastery ("Mastery: %s"). Keep the saved `trust` value and thresholds under it, so old players lose nothing. Owner question 1 |
+| Trust | FOLD: present it as the Djinn skill's Tensura mastery ("Mastery: %s"). Keep the saved `trust` value and thresholds under it, so old players lose nothing. Owner: yes. |
 | "+Mastery %" line on the panel | REWORK: remove the second meaning of "mastery" from the panel (keep the bonus itself) |
 | Magoi | FOLD: the words shown to players become "magicules". Keep Magi flavour only inside Djinn speech |
 | Costs as share of max magicules, Aura as backup | KEEP the numbers, show the real number |
@@ -88,7 +88,7 @@ tiny figure.
 | Backlash | KEEP (already vanilla / Tensura effects) |
 | Affinity powers lent per phase (`DjinnSkills`) | KEEP (already Tensura skills); list them in the description |
 | Household | REUSE Tensura's subordinate / naming style of screen for invite and accept; keep the commands |
-| Bind fail chance | Owner question 3 |
+| Bind fail chance | REWORK: a short trial instead (section 11) |
 
 ## 5. The simple loop (this exact story must be true in game)
 
@@ -121,7 +121,7 @@ Ours, different and better:
 - One Djinn menu instead of many small screens.
 - A queued speech box with our own Djinn bust, strict cooldown, off switch and position setting.
 - Lines answer what the player is doing (why refused, near empty, boss fight, long time unused), not timers.
-- Owner option (question 3): replace the random bind failure with a short **trial of the king**, different per affinity, bounded (one
+- Decided (section 11): replace the random bind failure with a short **trial of the king**, different per affinity, bounded (one
   arena-free objective, e.g. survive 60 s, one summoned foe, capped per server). Not a clone fight.
 
 ## 7. Dialogue
@@ -172,7 +172,7 @@ Voices. "Wiki" = personality from the English wiki. "Ours" = our own character, 
 | Marchosias | Ours | Honest hunter, hates waiting |
 | Sitri | Ours | Warm, bright, encouraging |
 | Bifron | Ours | Restless, quick, short sentences |
-| Bael | Ours (see question 6) | Old king, speaks in decrees |
+| Bael | Ours | Old king, speaks in decrees |
 | Buer | Ours | Kind physician, nags about rest |
 | Andrealphus | Ours | Vain star-peacock, loves an audience |
 | Kimaris | Ours | Grim rider, dry humour |
@@ -249,11 +249,12 @@ slice below is released alone. Most visible first. While a preview waits for the
 1. HUD panel upgrade (section 8a, picture first).
 2. Weapons and armour, group 1 (preview first).
 3. Truth fixes: wiki, seal count, lang keys for all hard-coded Djinn text, tooltips, keep trust part-time, admin commands.
-4. Djinn menu (mock-up first; the trust display waits for question 1).
+4. Djinn menu (mock-up first).
 5. Speech box and dialogue (group 1 lines first, owner reads them, then the rest).
 6. Tensura skill: modes with costs, mastery display, clear refusals, first-time hints, setting that restores the old presentation.
 7. Looks, groups 2 to 6, one release per group.
-8. Household screen, advancements, optional bind trial.
+8. The trials (section 11, answers 3 and 8). If the owner wants them before the server reset, move this up to directly after slice 3.
+9. Household screen, advancements.
 
 Each slice:
 - Server decides everything; client only draws and asks (rule 9). New packets check sender and data.
@@ -274,16 +275,26 @@ Each slice:
 - Release (rule 12): full test sweep, lang merge, version bump, changelog, `[smoke] [strict]`, watch CI, **read the smoke log** (a green
   step can still contain SMOKE FAIL lines). Report NEW / REPLACED / KEPT. Follow LANE_RULES on who bumps the version.
 
-## 11. Questions only the owner can answer (ask before slice 2)
+## 11. The owner's answers (2026-12-25; these win over anything above)
 
-1. Show trust as the Djinn skill's Tensura mastery (old values kept)? Recommended: yes.
-2. Costs: keep "% of your bar", or flat Tensura-style amounts that get easier as you grow? Recommended: keep %, show the number.
-3. Binding: keep the random failure, soften it (warn, lose less), or replace it with a trial? Recommended: trial; warn either way.
-4. Draw Rukh: stop teaching it, and remove it later? Recommended: stop teaching, do not remove.
-5. Old weapon and armour art after each upgrade: replace in place (old copies kept in `docs/owner/art/`, not in the jar) or keep behind a
-   "classic" setting (costs jar space)? Recommended: replace in place.
-6. BAAL and BAEL are two spellings of one name. Keep both as two Djinns (recommended), or give Bael a new display name? Also: leave the
-   affinities that differ from the wiki as they are (recommended)?
+1. **Trust** is shown as the Djinn skill's Tensura mastery. Saved values are kept.
+2. **Costs** stay a share of the magicule bar; show the real number.
+3. **Binding:** the random failure goes. A short trial takes its place, with a clear text about what it asks.
+4. **Draw Rukh** stays, but hints and guide no longer teach it.
+5. **Old looks** are replaced in place; the old art is kept in `docs/owner/art/`, outside the jar.
+6. **Baal and Bael** stay two Djinns.
+7. **Elements:** the owner leans to matching the Magi wiki ("I really do want to make it as close to the actual anime as possible") for the nine
+   that differ: Agares and Zepar and the others listed in section 7. Check each one against the wiki page again before changing it, and wait for
+   the owner's final yes. If yes: do it together with that Djinn's look group, because its weapon, armour and effects are upgraded there anyway.
+   Keep its name, id and recognisable shape; change colour, effects, weapon acts, lent powers, trait, Extreme Magic type and texts together, so
+   nothing half fits. Furfur's voice (section 7) changes with it. A player who owns one keeps it, with the new powers.
+8. **Trials to win a Djinn (new, the owner's wish):** players should be able to earn a Djinn by a trial they really have to do, as a sure way to get
+   one, instead of only hoping for a Seal in the dungeon. Design it from the anime: each Djinn waits in its own dungeon, sets a trial that fits its
+   character and picks its king. Propose to the owner first, with a picture: how a player finds a trial, which trials exist (a few kinds with
+   parts that vary per Djinn, not 36 separate dungeons), what happens on failure, one winner when a group enters, and only free Djinns offered,
+   because each Djinn exists once per world. Winning the trial binds the Djinn at once: no second trial at binding. A Seal found elsewhere uses the
+   short trial of answer 3. Whether Seals keep dropping as a rare extra is still open: ask.
+   Bounded: a fixed number of trials at a time per server, cleaned up on logout, death and restart. Admin commands to start, win and reset one.
 
 ## 12. Not checked while writing this
 

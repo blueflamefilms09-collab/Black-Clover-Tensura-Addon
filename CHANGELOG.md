@@ -10,6 +10,7 @@
 - **TESTS:** the check that a Reset Scroll keeps your grimoire now tests the real thing, and a slow download site no longer stops the server test.
 - **ADMIN:** `/multiverse grimoire canon <player> <book>`, `/anime_multiverse grimoire book <player> <magic>`, `/anime_multiverse grimoire condition <player> <pristine|handled|worn|ruined|own>`.
 - **COST:** at most 700 faces for each open book within 24 blocks, and at most 128 book pictures (about 56 MB) in video memory. No packets, entities or server work.
+- **CHECKED:** the real game with TR Nightmares installed: eight books on the hip, opening, turning pages, changing spell and closing, by day and night, in the hand and in the inventory.
 - **CAVEAT:** the shapes were made in Blender, the covers were drawn by a script. Not tested: shader packs, many players with open books, and the book while sitting, swimming or flying.
 
 ## 7.43.5: Borrowed avatar skills go back, all of them
