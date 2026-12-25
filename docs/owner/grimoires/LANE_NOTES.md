@@ -135,3 +135,9 @@ The owner: the new books look choppy and pixelated in the inventory and when hel
 - **KEPT:** everything else; the books of single magics and named owners only get the new light. `visual.greatCovers = false` still brings back the old covers and no light. Admin: `/anime_multiverse grimoire book <player> <magic> <second magic>`.
 - **Cost:** the light is at most 96 quads per book (was 20), 810 quads for an open book at the very most (tested); its outline takes about 20 microseconds per book and frame and allocates nothing. The halo's 20 quads are gone. No new pictures, no server work, no packets; jar unchanged.
 - Client screenshot run: the grimoire scene is taken in full HD now.
+
+## Slice 8: a page per spell (samples, waiting for the owner; nothing of it is in the mod)
+
+- Nine drawings: Leo Rugiens, Exploding Fireball, Calidos Brachium; Sea Dragon's Roar, Sea Dragon's Cradle, Valkyrie Dress; Dark Cloaked Avidya Slash, Black Hole, Dark Cloaked Dimension Slash. Picture: `previews/slice8_spell_pages_samples.jpg`.
+- Left the spell in the engraved style of slice 6, right its name in readable cursive over the writing the owner wants to keep. Drawn from the spells' names and effects in the mod, not traced from anime pictures.
+- Made by `tools/grimoire_revamp/spell_pages/`, painted by the mod's own `CloverPainter.page` at twice the detail of today's pages (384 x 512 dots a page).
