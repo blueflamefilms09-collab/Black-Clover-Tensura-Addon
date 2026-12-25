@@ -43,7 +43,7 @@ public final class FrostBlocks {
     }
 
     private static BlockBehaviour.Properties ice() {
-        return BlockBehaviour.Properties.of().strength(0.5f).sound(SoundType.GLASS).noOcclusion().noLootTable().pushReaction(PushReaction.DESTROY);
+        return BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.ICE).strength(0.5f).sound(SoundType.GLASS).noOcclusion().noLootTable().pushReaction(PushReaction.DESTROY);
     }
 
     public static final DeferredBlock<Block> PATH = BLOCKS.register("frost_path", () -> new Sheet(ice().friction(0.98f)));

@@ -44,9 +44,9 @@ public final class HchhLayer extends AbstractVfxLayer {
         if (life > 0.9f) return;
         int colour = life < 0.2f ? HOT : life < 0.55f ? ORANGE : RED;
         float a = alpha * (1f - life * 0.6f), tilt = (rnd(n, 8) - 0.5f) * 1.1f;
-        if (n % 3 == 0) buf.billboard(ctx, TONGUE, VfxBlend.FIRE, c, size * 1.3f, tilt, VfxVertexBuffer.withAlpha(colour, a));
+        if (n % 2 == 0) buf.billboard(ctx, TONGUE, VfxBlend.ALPHA, c, size * 2.2f, tilt, VfxVertexBuffer.withAlpha(life < 0.55f ? 0xFFFFFFFF : 0xFFFF9060, a));
         else {                                                    // Tensura's licks carry their own colours; the sprite fills about a third of its frame
-            buf.billboard(ctx, LICKS[Math.min(5, (int) (life * 6))], VfxBlend.ALPHA, c, size * 2.1f, tilt, VfxVertexBuffer.withAlpha(0xFFFFFFFF, Math.min(1f, a * 1.3f)));
+            buf.billboard(ctx, LICKS[Math.min(5, (int) (life * 6))], VfxBlend.ALPHA, c, size * 3.6f, tilt, VfxVertexBuffer.withAlpha(0xFFFFFFFF, Math.min(1f, a * 1.3f)));
         }
         if (n % 5 == 0) VfxBloom.glow(ctx, buf, c, size * 0.45f, colour, a * 0.5f);
     }
@@ -95,13 +95,13 @@ public final class HchhLayer extends AbstractVfxLayer {
                     Vector3f hand = new Vector3f(at).add(0, on.getEyeHeight() - 0.35f, 0).add(new Vector3f(left).mul(0.35f)).add(new Vector3f(dir).mul(own ? 1.3f : 0.6f));
                     int flames = ctx.seg(90, 30);
                     for (int n = 0; n < flames; n++) {
-                        float t = Mth.frac(n / (float) flames + time * 0.075f), wide = 0.08f + t * 1.5f;
+                        float t = Mth.frac(n / (float) flames + time * 0.075f), wide = 0.12f + t * 2f;
                         if (t * inst.power > age * 2.5f) continue;           // the front runs out from the hand
                         Vector3f c = new Vector3f(dir).mul(t * inst.power).add(hand).add((rnd(n, 1) - 0.5f) * wide, (rnd(n, 2) - 0.5f) * wide + t * t * 0.5f, (rnd(n, 3) - 0.5f) * wide);
                         flame(ctx, buf, c, (0.16f + t * 0.6f) * (0.75f + rnd(n, 4) * 0.5f), t, n, alpha);
                     }
                     Vector3f reach = new Vector3f(dir).mul(Math.min(inst.power, age * 2.5f) * 0.55f);
-                    buf.beam(ctx, VfxTextures.FLAME, VfxBlend.FIRE, hand, new Vector3f(reach).add(hand), 0.14f, 0.7f, ctx.seg(8, 4), -age * 0.14f,
+                    buf.beam(ctx, VfxTextures.FLAME, VfxBlend.ALPHA, hand, new Vector3f(reach).add(hand), 0.3f, 1.5f, ctx.seg(8, 4), -age * 0.14f,
                             VfxVertexBuffer.withAlpha(HOT, alpha), VfxVertexBuffer.withAlpha(ORANGE, alpha * 0.2f));
                     VfxBloom.glow(ctx, buf, hand, 0.35f, ORANGE, alpha);
                     embers(ctx, buf, hand, new Vector3f(dir).mul(inst.power), 2.5f, time, ctx.seg(20, 6), alpha);

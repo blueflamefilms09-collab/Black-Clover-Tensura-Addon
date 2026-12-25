@@ -74,7 +74,7 @@ public final class HchhMoves {
     }
 
     // ---------------------------------------------------------------- ice
-    /** A flat sheet of frost under your feet (a full bridge over air and water), spikes along its edges. Held: it climbs 3, half a block a step, so you walk straight up it. */
+    /** A flat sheet of frost under your feet (a full bridge over air and water), spikes along its edges. Held: a solid slope 3 high, a quarter block a step, so you walk straight up it. */
     private static boolean path(ServerPlayer p, boolean ramp, double mastery) {
         Vec3 ahead = p.getViewVector(1f).multiply(1, 0, 1).normalize(), side = new Vec3(-ahead.z, 0, ahead.x);
         BlockPos feet = p.blockPosition();
@@ -86,7 +86,7 @@ public final class HchhMoves {
             BlockPos column = BlockPos.containing(at.x, feet.getY(), at.z);
             if (last != null && column.getX() == last.getX() && column.getZ() == last.getZ()) continue;
             last = column;
-            int height = ramp ? Math.min(24, 4 * climbed++) : 0;                  // eighths above the ground
+            int height = ramp ? Math.min(24, 2 * climbed++) : 0;                  // eighths above the ground
             BlockState state;
             BlockPos pos;
             if (height == 0) {
@@ -96,6 +96,9 @@ public final class HchhMoves {
                 pos = column.above((height - 1) / 8 - (low ? 1 : 0));
                 state = FrostBlocks.PATH.get().defaultBlockState().setValue(FrostBlocks.LAYERS, (height - 1) % 8 + 1);
             }
+            if (height > 8 && climbed <= 13)                                       // solid under the slope
+                for (BlockPos fill = low ? column.below() : column; fill.getY() < pos.getY(); fill = fill.above())
+                    HchhIce.place(p, fill, FrostBlocks.PATH.get().defaultBlockState().setValue(FrostBlocks.LAYERS, 8), ticks, n / 3);
             if (HchhIce.place(p, pos, state, ticks, n / 3)) placed++;
             else if (!p.level().getBlockState(pos).canBeReplaced() && !p.level().getBlockState(pos).is(FrostBlocks.PATH.get())) break;
             if (!ramp && n > 1 && n % 3 == 0)
