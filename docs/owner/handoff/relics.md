@@ -40,3 +40,12 @@
 - 2026-12-24: owner approved all five hammer previews. In the mod: doom_hammer, vanguard_hammer, ignareths_forge_hammer (old looks in classic_relic). HELD: hammer_of_thunderbolts and starsplitter_hammer have animated upgrade meshes (weapon_meshes/up, weapon_meshes_vu) that the preview did not show; asked the owner.
 - Note from the Gacha skills chat (hold audit on claude/lane-gacha-skills 154f649ea, offline measurements): upgraded-look weapons misplaced, some katanas bend toward the edge. My own check: the 17 remade katanas curve the right way; vassal_katana and void_origin_katana (looks unchanged) do not. Nothing changed for this.
 - 2026-12-24: owner: 'add motion to new looks'. Thunderbolts and Starsplitter are in the mod: new hammer + the old moving pieces (tools/weaponkit/motion.py), with new small far-away meshes. Dropped: Thunderbolts' studs/rods/end plates, both old head shapes. classicKatanas shows their old PLAIN models. VuAssetsTest body floor for starsplitter 2500 -> 1300. Not seen in game (motion, veins, star map). Changelog: 'Five hammers have new looks.'
+
+## All 359 remaining weapons, relics and hand items: previews (2026-12-25)
+
+- The owner asked for all of them in one go. Every one has its own hand-written recipe in `tools/weaponkit/all_swords.py`, `all_poles.py`, `all_magic.py`, `all_items.py` (parts in `arms.py`). An automatic repaint was tried and dropped: it only roughened the old paint.
+- Pictures: `docs/owner/art/relics_all/all_new.jpg` (all 359, numbered) and `before_after_1..6.jpg` (what the game shows now next to the new look, same numbers).
+- Run: `python -B tools/weaponkit/all_run.py <model dir> <out dir> --final` (about 20 s); `--ids=a,b` for a quick look. 359 of 359 drawn, at most 1500 quads each (cap in `kit.py`).
+- PREVIEW ONLY: nothing in the mod changed. Not seen in a game; motion, hold and bow draw states are not made yet.
+- Old parts left out on purpose, waiting for the owner's yes: the 23 trophies' crystal (now a block figure of each boss), the face on the Aegis of the Abyss, the Diamond emblem on the Bastion Aegis and the Monolith Shield, the smooth surface of the cores (now pixelled).
+- To port after the yes: keep the old looks behind the classic setting, bow and crossbow pull states, moving parts, the hold tables, tests, smoke.
