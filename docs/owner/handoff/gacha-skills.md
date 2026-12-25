@@ -49,3 +49,5 @@ Seen in the real game run and followed up with a log (`LookShot.watch`). Neither
 - **Green rings = Tensura, left as it is.** Instant Regeneration refills the spiritual health of a high-rank follower and draws the rings.
 - Same pattern, not touched (not this lane): `Summons.java` sets the energy of the Summoner's creatures the same way before they join the world.
 - Changelog line: "Called followers no longer hurt themselves with Insanity right after they appear."
+
+**Owner decision (2026-12-25): "Keep the extra health".** Followers keep the health Tensura adds on top for their EP (SUR 10,000, Winterfang 8,213, Archmage of Embers 5,813, Dawnbreaker 5,013, ...). `FollowerStatRules.HP_CAP` (1,024) is only the start value; do not "fix" the higher number.
