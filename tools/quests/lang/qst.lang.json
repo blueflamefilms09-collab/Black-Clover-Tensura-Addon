@@ -1622,5 +1622,13 @@
   "advancement.anime_multiverse.mha.ofa_overlay.title": "Still Moving",
   "advancement.anime_multiverse.mha.ofa_overlay.desc": "\"My body may stop. It won't.\" Use Deku Overlay.",
   "advancement.anime_multiverse.mha.ofa_evolve.title": "Past the Limit",
-  "advancement.anime_multiverse.mha.ofa_evolve.desc": "\"Plus... ULTRA!\" Evolve One For All."
+  "advancement.anime_multiverse.mha.ofa_evolve.desc": "\"Plus... ULTRA!\" Evolve One For All.",
+  "advancement.anime_multiverse.mha.ofa_hair.title": "An Odd Snack",
+  "advancement.anime_multiverse.mha.ofa_hair.desc": "\"Eat this.\" Eat the Strand of Hair.",
+  "advancement.anime_multiverse.mha.ofa_passed.title": "Your Turn",
+  "advancement.anime_multiverse.mha.ofa_passed.desc": "\"You're next.\" Pass One For All on.",
+  "advancement.anime_multiverse.mha.ofa_handed.title": "Handed Down",
+  "advancement.anime_multiverse.mha.ofa_handed.desc": "\"I'll carry it.\" Receive One For All from another player.",
+  "advancement.anime_multiverse.mha.ofa_embers.title": "Last Spark",
+  "advancement.anime_multiverse.mha.ofa_embers.desc": "\"Burn out bright.\" Use up Last Embers."
 }

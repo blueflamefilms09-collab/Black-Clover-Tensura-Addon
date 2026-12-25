@@ -23,7 +23,7 @@ public final class NUGameRules {
     public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT, OVERSTAY_MINUTES;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
 
-    private static GameRules.Key<GameRules.BooleanValue> OWN_RINGS;
+    private static GameRules.Key<GameRules.BooleanValue> OWN_RINGS, OFA_ONE_HOLDER;
     private static final java.util.Map<net.minecraft.resources.ResourceLocation, GameRules.Key<GameRules.BooleanValue>> SKILL_SWITCHES = new java.util.LinkedHashMap<>();
 
     /** "sword_saint" -> "nusmpUseSwordSaint". */
@@ -44,6 +44,9 @@ public final class NUGameRules {
     }
 
     public static java.util.Collection<GameRules.Key<GameRules.BooleanValue>> skillSwitches() { return SKILL_SWITCHES.values(); }
+
+    /** True (default): only one player holds One For All at a time. */
+    public static boolean ofaOneHolder(Level l) { return rule(l, OFA_ONE_HOLDER, true); }
 
     public static boolean ownRings(Level l) { return rule(l, OWN_RINGS, false); }
 
@@ -71,6 +74,7 @@ public final class NUGameRules {
         PVP_HIT_CAP_PERCENT = GameRules.register("nusmpPvpHitCapPercent", c, GameRules.IntegerValue.create(PVP_CAP_DEFAULT));
         SPELL_DAMAGE_PERCENT = GameRules.register("nusmpSpellDamagePercent", c, GameRules.IntegerValue.create(DAMAGE_DEFAULT));
         SPELL_COOLDOWN_PERCENT = GameRules.register("nusmpSpellCooldownPercent", c, GameRules.IntegerValue.create(COOLDOWN_DEFAULT));
+        OFA_ONE_HOLDER = GameRules.register("nusmpOneForAllOneHolder", c, GameRules.BooleanValue.create(true));
         NEW_ORDER = GameRules.register("nusmpNewOrder", c, GameRules.BooleanValue.create(true));   // New Order / Themis: false = the skills do nothing (the server setting newOrder must be on too)
         THREAT_MATCH = GameRules.register("nusmpThreatMatch", c, GameRules.BooleanValue.create(true));   // 7.27.0: false = dungeon monsters are the same for every player (the server setting threatMatch.enabled must be on too)
         EARNED_STAIRS = GameRules.register("nusmpEarnedStairs", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = dungeon stairs are never sealed (the server setting noSkipping.earnedStairs must be on too)

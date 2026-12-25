@@ -102,3 +102,7 @@ Not built: the gear and charge icons, stop-dead movement, Transmission's world c
 ### One For All: Plus Ultra (NEW, on #21, not released)
 Evolves from a mastered One For All at the Themis EP gate (icon: the owner's evolved strip). All 7 parts at once, safe power 45/60/80/100%, TOP gear and 120 s clock, Fa Jin to 200% (+150%, then Sore Arm), Overdrive (sneak+hold Gearshift at full Fa Jin), Deku Overlay (sneak+hold Blackwhip; also by itself on recoil from 50%).
 While evolved, sneak+tap is the second use on Blackwhip (hold a foe) and Gearshift (gear down). Not built: the named Overdrive combos, the overlay's skin and jaw mask. Worst case: Overdrive 2 packets a second; Overlay 3 a second and one search a second.
+
+### One For All: getting it and passing it on (NEW, on #21, not released)
+Strand of Hair (eat it; any boss drops it at 1% while nobody holds the skill; flat 16x16 sprite, not a Blender model). Game rule nusmpOneForAllOneHolder (default true; 14 days without a login frees it). `/ofa pass <friend>` + `/ofa accept` (100% mastery, once a day, within 8 blocks), +2% Smash damage per past holder (8 max), the giver keeps Last Embers (75% of safe power, -0.5 per Smash or minute of Cowl). Hold Together and the Blackwhip brace from 40%. Admin: `/oneforall give <player>`.
+Not built: Last Embers' Old Teacher passive and coal-orange lines, theft/copy refusal, the holder screen and small display, Blackwhip swing, sounds. Worst case: one record write every 30 s for the holder; one roll on a boss death.

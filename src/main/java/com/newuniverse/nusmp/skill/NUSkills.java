@@ -371,4 +371,5 @@ public final class NUSkills {
     // One For All (lane MHA, docs/owner/mha/one_for_all), appended last.
     public static final DeferredHolder<ManasSkill, OneForAllSkill> ONE_FOR_ALL = SKILLS.register("one_for_all", OneForAllSkill::new);
     public static final DeferredHolder<ManasSkill, OneForAllPlusSkill> ONE_FOR_ALL_PLUS_ULTRA = SKILLS.register("one_for_all_plus_ultra", OneForAllPlusSkill::new);
+    public static final DeferredHolder<ManasSkill, LastEmbersSkill> LAST_EMBERS = SKILLS.register("last_embers", LastEmbersSkill::new);
 }

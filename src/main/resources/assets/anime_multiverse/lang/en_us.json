@@ -24006,5 +24006,18 @@
   "advancement.anime_multiverse.mha.ofa_evolve.title": "Past the Limit",
   "advancement.anime_multiverse.mha.ofa_evolve.desc": "\"Plus... ULTRA!\" Evolve One For All.",
   "anime_multiverse.skill.one_for_all_plus_ultra": "One For All: Plus Ultra",
-  "anime_multiverse.skill.one_for_all_plus_ultra.description": "Ultimate (God class). Every quirk of One For All from the start and safe power up to 100%. Gearshift gains a TOP gear and Fa Jin charges to 200%. Sneak and hold Gearshift with a full Fa Jin: Overdrive. Sneak and hold Blackwhip: Deku Overlay."
+  "anime_multiverse.skill.one_for_all_plus_ultra.description": "Ultimate (God class). Every quirk of One For All from the start and safe power up to 100%. Gearshift gains a TOP gear and Fa Jin charges to 200%. Sneak and hold Gearshift with a full Fa Jin: Overdrive. Sneak and hold Blackwhip: Deku Overlay.",
+  "advancement.anime_multiverse.mha.ofa_hair.title": "An Odd Snack",
+  "advancement.anime_multiverse.mha.ofa_hair.desc": "\"Eat this.\" Eat the Strand of Hair.",
+  "advancement.anime_multiverse.mha.ofa_passed.title": "Your Turn",
+  "advancement.anime_multiverse.mha.ofa_passed.desc": "\"You're next.\" Pass One For All on.",
+  "advancement.anime_multiverse.mha.ofa_handed.title": "Handed Down",
+  "advancement.anime_multiverse.mha.ofa_handed.desc": "\"I'll carry it.\" Receive One For All from another player.",
+  "advancement.anime_multiverse.mha.ofa_embers.title": "Last Spark",
+  "advancement.anime_multiverse.mha.ofa_embers.desc": "\"Burn out bright.\" Use up Last Embers.",
+  "item.anime_multiverse.strand_of_hair": "Strand of Hair",
+  "anime_multiverse.skill.last_embers": "Last Embers",
+  "anime_multiverse.skill.last_embers.description": "What is left of One For All after you pass it on. Tap: a Smash. Hold: Air Force. Toggle: Full Cowl. Every use takes from the fire, and it never comes back.",
+  "gamerule.nusmpOneForAllOneHolder": "One For All: one holder at a time",
+  "gamerule.nusmpUseLastEmbers": "Last Embers"
 }

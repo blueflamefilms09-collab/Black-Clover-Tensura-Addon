@@ -882,6 +882,10 @@ for _p, _from, _title, _desc, _icon, _crit_, _frame in [
     ("ofa_gear", "ofa", "Shift Up", "\"Second gear. Keep up if you can.\" Use Gearshift.", "minecraft:clock", ev("ofa.deed", 1, "gear"), "task"),
     ("ofa_return", "ofa", "Return to Sender", "\"You dropped these.\" Send caught shots back with Gearshift.", "minecraft:arrow", ev("ofa.deed", 1, "return"), "goal"),
     ("ofa_evolve", "ofa_gear", "Past the Limit", "\"Plus... ULTRA!\" Evolve One For All.", "minecraft:nether_star", ev("skill.acquired", 1, "one_for_all_plus_ultra"), "challenge"),
+    ("ofa_hair", "ofa", "An Odd Snack", "\"Eat this.\" Eat the Strand of Hair.", "anime_multiverse:strand_of_hair", ev("ofa.deed", 1, "hair"), "task"),
+    ("ofa_passed", "ofa_gear", "Your Turn", "\"You're next.\" Pass One For All on.", "minecraft:totem_of_undying", ev("ofa.deed", 1, "passed"), "goal"),
+    ("ofa_handed", "ofa_passed", "Handed Down", "\"I'll carry it.\" Receive One For All from another player.", "minecraft:book", ev("ofa.deed", 1, "handed"), "goal"),
+    ("ofa_embers", "ofa_passed", "Last Spark", "\"Burn out bright.\" Use up Last Embers.", "minecraft:coal", ev("ofa.deed", 1, "embers"), "challenge"),
     ("ofa_overdrive", "ofa", "Overdrive", "\"One hundred and twenty percent.\" Use Overdrive.", "minecraft:fire_charge", ev("ofa.deed", 1, "overdrive"), "goal"),
     ("ofa_overlay", "ofa", "Still Moving", "\"My body may stop. It won't.\" Use Deku Overlay.", "minecraft:vine", ev("ofa.deed", 1, "overlay"), "goal"),
 ]:

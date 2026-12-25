@@ -53,7 +53,7 @@ class SkillIconsV3Test {
             // the race skills of the Black Cat line, painted by tools/fran_race/gen_skill_icons.py
             "cat_instinct", "cat_reflex", "shadow_prowl", "tiger_instinct", "predators_mark", "storm_charge", "celestial_instinct", "celestial_roar", "sovereigns_domain",
             // One For All: the owner's own icons (docs/owner/mha/one_for_all/pictures/approved/icons)
-            "one_for_all", "one_for_all_plus_ultra");
+            "one_for_all", "one_for_all_plus_ultra", "last_embers");
 
     private static Map<String, String[]> manifest() throws Exception {
         Map<String, String[]> m = new LinkedHashMap<>();

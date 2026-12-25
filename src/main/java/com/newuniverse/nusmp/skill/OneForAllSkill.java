@@ -205,7 +205,7 @@ public class OneForAllSkill extends NUSkill {
         cooldown(inst, 0, OfaRules.REST_TICKS);
         int safe = safe(inst);
         if (used > safe && !p.isCreative()) {
-            p.setHealth(Math.max(2f, p.getHealth() - OfaRules.healthCost(used, safe, p.getMaxHealth())));
+            p.setHealth(Math.max(2f, p.getHealth() - OfaRules.healthCost(used, safe, p.getMaxHealth()) * (grown(inst) >= 0.40 ? 0.5f : 1f)));   // Blackwhip braces the arm
             if (arm) { p.addEffect(new MobEffectInstance(OfaBoot.SORE_ARM, OfaRules.soreTicks(used - safe))); NusmpEvents.fire(p, "ofa.deed", "sore"); }
         }
         grow(inst, p, 1);
@@ -215,7 +215,7 @@ public class OneForAllSkill extends NUSkill {
 
     private void strike(ManasSkillInstance inst, ServerPlayer p, List<LivingEntity> foes, int most, int used, double share, OfaRules.Move move) {
         int hits = 0;
-        if (!foes.isEmpty()) share *= 1 + OfaFaJin.take(p);
+        if (!foes.isEmpty()) share *= (1 + OfaFaJin.take(p)) * OfaPass.legacy(p);
         for (LivingEntity foe : foes) {
             if (hits >= most) break;
             if (!p.hasLineOfSight(foe)) continue;
