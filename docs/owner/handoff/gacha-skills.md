@@ -64,3 +64,5 @@ REDRAWN (owner, 2026-12-25: "Put the redraws in"): 12 icons match the finished l
 MADE WITH: script-painted pixel art (Python), no image model.
 MERGE: `SkillIconSwap`, `SkillIconOptions`, `SkillIconIndex`, `AnimatedIconTexture` changed.
 Changelog line: "104 follower skills have new icons; the Unique and Ultimate ones move. `skillIcons.newFollowerIcons` brings the old ones back."
+
+SEEN IN THE GAME (2026-12-25, client run 51721028933): all 104 new icons, the moving ones at three moments, the old ones through the setting and back. Pictures: `docs/owner/art/follower_rework/in_mod/icons_*`. Release v7.35.2-b1967. Not seen: the skill menu and wheel themselves (the pictures draw the icons by their path, as the skill lists do).
