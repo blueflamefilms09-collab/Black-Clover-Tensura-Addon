@@ -84,8 +84,12 @@ public final class OfaScreen extends Screen {
                 g.hLine(128, sel ? 162 : 144, ty, c);
             }
         }
-        // the player
-        InventoryScreen.renderEntityInInventoryFollowsMouse(g, (int) (left + 145 * fit), (int) (top + 20 * fit), (int) (225 * fit), (int) (170 * fit), (int) (56 * fit), 0.0625f, mouseX, mouseY, minecraft.player);
+        // the player, in screen pixels: its clip box does not follow the pose, so the pose is put aside for it
+        g.pose().popPose();
+        InventoryScreen.renderEntityInInventoryFollowsMouse(g, (int) (left + 145 * fit), (int) (top + 20 * fit), (int) (228 * fit), (int) (172 * fit), (int) (56 * fit), 0.0625f, left + 186 * fit, top + 80 * fit, minecraft.player);
+        g.pose().pushPose();
+        g.pose().translate(left, top, 0);
+        g.pose().scale(fit, fit, 1);
         // the chosen part
         int i = Math.max(0, shown), c = COLOUR[i];
         g.fill(232, 20, 418, 172, 0xFF132F2A);
