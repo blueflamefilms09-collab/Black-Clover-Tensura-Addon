@@ -38,6 +38,7 @@ final class LookShot {
             mc.options.hideGui = true;
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingHealEvent e) -> told(e.getEntity(), "healed " + e.getAmount()));
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) -> told(e.getEntity(), "hurt " + e.getAmount() + " by " + e.getSource()));
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.EntityTickEvent.Post e) -> { if (e.getEntity() instanceof GachaFollowerEntity f) watch(f); });
             server(mc, sp -> {
                 var src = sp.createCommandSourceStack().withPermission(2).withSuppressedOutput();
                 for (String c : new String[]{"time set 3000", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamemode creative @s", "clear @s", "kill @e[type=!player]"}) sp.server.getCommands().performPrefixedCommand(src, c);
@@ -91,6 +92,25 @@ final class LookShot {
     private static String owner(FollowerFx.Move m) {
         for (var k : KitCatalog.ALL) for (var r : k.rows()) if (r.actives().contains(m.active())) return k.card();
         return cards.get(0);
+    }
+
+    private static int seen;
+    private static int soulOf = -1;                                  // server thread only
+    private static double soul;
+    /** Tensura's spiritual damage and healing fire no damage or heal event: log the red flash on the client and every change of the spiritual health on the server. */
+    private static void watch(GachaFollowerEntity f) {
+        String what = null;
+        if (f.level().isClientSide) {
+            if (f.hurtTime == 9 || f.deathTime == 1) what = "turns red, hurtTime " + f.hurtTime + " deathTime " + f.deathTime;
+        } else if (!OUT.isEmpty() && OUT.get(0) == f) {
+            var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(f);
+            if (ex == null) return;
+            double now = ex.getSpiritualHealth();
+            if (soulOf == f.getId() && now != soul) what = "spiritual health " + soul + " -> " + now + ", last damage " + f.getLastDamageSource() + ", effects " + f.getActiveEffects();
+            soulOf = f.getId();
+            soul = now;
+        }
+        if (what != null && ++seen <= 400) com.mojang.logging.LogUtils.getLogger().info("[clientshot] watch {} tick {} {}", f.cardInfo().id(), f.tickCount, what);
     }
 
     private static int told;
