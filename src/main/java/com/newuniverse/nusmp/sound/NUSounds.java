@@ -20,6 +20,10 @@ public final class NUSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> ZAGRED_OVERWRITE = register("zagred_overwrite");
     public static final DeferredHolder<SoundEvent, SoundEvent> ZAGRED_PHASE = register("zagred_phase");
 
+    /** 7.46.0: the Gacha menu, in the order of client.gacha.menu.GachaSounds. */
+    public static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> GACHA = java.util.stream.Stream.of("tab", "open", "spin", "star", "step", "land", "flip", "win_low", "win_sr", "win_ssr", "win_sssr", "win_ur", "win_sur", "win_ex", "menu_music")
+            .collect(java.util.stream.Collectors.toUnmodifiableMap(n -> n, n -> register("gacha." + n)));
+
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, name);
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id));

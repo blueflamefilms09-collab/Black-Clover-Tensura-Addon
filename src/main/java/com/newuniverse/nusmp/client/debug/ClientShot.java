@@ -183,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -583,6 +583,7 @@ public final class ClientShot {
             case 728 -> { shot(mc, "cattail_21_crawl"); tailMove = "crawlback"; stage = 729; wait = 10; }
             case 729 -> { shot(mc, "cattail_22_crawl_back"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
             case 800 -> { int w = GrimoireShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the clover grimoires (commit token [shot-grimoires])
+            case 1000 -> { int w = GachaShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the new Gacha menu (commit token [shot-gacha])
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -1090,7 +1091,7 @@ public final class ClientShot {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
-                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder")
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder") && !(mc.screen instanceof com.newuniverse.nusmp.client.gacha.menu.GachaMenuScreen)
                 && !LookShot.keeps(mc.screen)) mc.setScreen(null);
     }
 

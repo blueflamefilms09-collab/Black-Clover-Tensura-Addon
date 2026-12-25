@@ -167,6 +167,7 @@ public final class GuiMoveRegistry {
         fixed("client/pact/PactScreen.java", "the Silver Tongue / Mephisto scroll: a full-screen page opened by the skill key, scaled to the window, not a HUD");
         fixed("client/pact/PactVaultScreen.java", "the vault wheel and the contract vaults: a full-screen page opened by the Storage button, scaled to the window, not a HUD");
         fixed("client/pact/PactBookScreen.java", "the contract book a partner reads and signs: a full-screen page, not a HUD");
+        fixed("client/gacha/menu/GachaMenuScreen.java", "the Gacha menu and the show after a roll: a full-screen page scaled to the window, not a HUD");
         fixed("client/gacha/GachaScreen.java", "a full-screen reveal and collection opened by the skill, not a HUD");
         fixed("client/nameless/VeldanavaMenuScreen.java", "the Veldanava skill-pick menu: a centred modal window the server opens after a win, not a HUD element");
         fixed("client/shishou/system/SystemScreen.java", "a centred window that tilts toward the mouse; opened and closed by the player, not a HUD");

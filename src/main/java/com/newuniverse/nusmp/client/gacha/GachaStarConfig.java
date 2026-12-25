@@ -6,7 +6,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class GachaStarConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue ANIMATION;
-    public static final ModConfigSpec.BooleanValue REDUCED, THIRD_PERSON, RESULT_MENU;
+    public static final ModConfigSpec.BooleanValue REDUCED, THIRD_PERSON, RESULT_MENU, NEW_MENU;
+    public static final ModConfigSpec.IntValue MUSIC, SOUNDS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -19,6 +20,9 @@ public final class GachaStarConfig {
                 .define("gachaThirdPerson", false);
         RESULT_MENU = b.comment("Open the full Gacha menu after a roll made from the skill key. Off (default) = the result appears as a small strip of cards on the HUD and the menu opens only from the Collection mode.")
                 .define("gachaResultMenu", false);
+        NEW_MENU = b.comment("The new Gacha menu (7.46.0): the star gate, the falling star and the reveal of every win. Off = the old menu.").define("gachaNewMenu", true);
+        MUSIC = b.comment("Music in the new Gacha menu: 0 = off, 1 = quiet, 2 = on. The note button in the menu changes it.").defineInRange("gachaMusic", 2, 0, 2);
+        SOUNDS = b.comment("Sound effects of the Gacha (gate, falling star, wins): 0 = off, 1 = quiet, 2 = on. The speaker button in the menu changes it.").defineInRange("gachaSounds", 2, 0, 2);
         b.pop();
         SPEC = b.build();
     }
@@ -28,5 +32,10 @@ public final class GachaStarConfig {
     public static boolean animation() { try { return ANIMATION.get(); } catch (IllegalStateException notLoaded) { return true; } }
     public static boolean thirdPerson() { try { return THIRD_PERSON.get(); } catch (IllegalStateException notLoaded) { return false; } }
     public static boolean resultMenu() { try { return RESULT_MENU.get(); } catch (IllegalStateException notLoaded) { return false; } }
+    public static boolean newMenu() { try { return NEW_MENU.get(); } catch (IllegalStateException notLoaded) { return true; } }
+    public static int music() { try { return MUSIC.get(); } catch (IllegalStateException notLoaded) { return 2; } }
+    public static int sounds() { try { return SOUNDS.get(); } catch (IllegalStateException notLoaded) { return 2; } }
+    /** The two buttons in the menu: on, quiet, off, on. */
+    public static void turn(ModConfigSpec.IntValue v) { try { v.set((v.get() + 2) % 3); SPEC.save(); } catch (RuntimeException ignored) { /* the value still holds for this session */ } }
     public static boolean reduced() { try { return REDUCED.get(); } catch (IllegalStateException notLoaded) { return false; } }
 }
