@@ -422,7 +422,8 @@ public final class ClientShot {
             case 508 -> { shot(mc, "tower_07_reading_all"); towerCmd(mc, p, "tp @s ~3.2 ~ ~2.2 0 0"); stage = 509; wait = 20; }
             case 509 -> { shot(mc, "tower_08_reading_a_to_d"); towerCmd(mc, p, "tp @s ~-6.4 ~ ~ 0 0"); stage = 510; wait = 20; }
             case 510 -> { shot(mc, "tower_09_reading_e_to_h"); towerCmd(mc, p, "tp @s ~3.2 ~ ~5.6 180 0"); stage = 511; wait = 20; }
-            case 511 -> { shot(mc, "tower_10_reading_back"); towerCmd(mc, p, "kill @e[type=!minecraft:player]", "multiverse wizard spawn", "tp @s ~ ~ ~-3 0 0"); stage = 512; wait = 30; }
+            case 511 -> { shot(mc, "tower_10_reading_back"); towerCmd(mc, p, "tp @s ~-0.6 ~ ~-4.6 -38 12"); stage = 515; wait = 20; }
+            case 515 -> { shot(mc, "tower_14_reading_near"); towerCmd(mc, p, "kill @e[type=!minecraft:player]", "multiverse wizard spawn", "tp @s ~ ~ ~-3 0 0"); stage = 512; wait = 30; }
             case 512 -> { shot(mc, "tower_11_wizard_front"); towerCmd(mc, p, "tp @s ~3 ~ ~3 90 0"); stage = 513; wait = 20; }
             case 513 -> { shot(mc, "tower_12_wizard_side"); towerCmd(mc, p, "tp @s ~-3 ~ ~3 180 0"); stage = 514; wait = 20; }
             case 514 -> { shot(mc, "tower_13_wizard_back"); stage = 99; wait = 10; }

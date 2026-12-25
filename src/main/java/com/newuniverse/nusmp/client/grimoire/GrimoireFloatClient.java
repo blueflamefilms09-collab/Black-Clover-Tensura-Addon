@@ -131,7 +131,7 @@ public final class GrimoireFloatClient {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(GrimoireFloatClient::onRender);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { FLOATING.clear(); HIP.clear(); FLIPS.clear(); SNEAK.clear(); LOD.clear(); GrimoireRevampFx.clear(); });
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { FLOATING.clear(); HIP.clear(); FLIPS.clear(); SNEAK.clear(); NPC_SIZE.clear(); LOD.clear(); GrimoireRevampFx.clear(); });
     }
 
     /** The local view of a player's Grimoire Slot (EMPTY if unknown). */
@@ -166,17 +166,20 @@ public final class GrimoireFloatClient {
             mc.level.playLocalSound(p.getX(), p.getY() + 1, p.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.5f, 1.6f, false);
     }
 
+    /** Body size of the NPCs that carry a book, by entity id; a player is never in here. */
+    private static final Map<Integer, Float> NPC_SIZE = new HashMap<>();
     /** Ticks between two page turns of a reading NPC. */
     private static final int READ_PAGE = 70;
 
     /** 7.41.0: an NPC wears this book at the hip and, while it reads, holds it open and turns the pages (EMPTY = no book). Called while the NPC is drawn; {@link #tick} forgets an NPC that is gone. */
-    public static void carry(LivingEntity npc, ItemStack book, boolean reading) {
+    public static void carry(LivingEntity npc, ItemStack book, boolean reading, float size) {
         int id = npc.getId();
         if (book.isEmpty()) {
             if (HIP.remove(id) != null) FLOATING.remove(id);
             return;
         }
         HIP.put(id, book);
+        NPC_SIZE.put(id, size);
         Entry e = FLOATING.get(id);
         if (reading != (e != null && e.vanishAt < 0)) receive(id, reading ? book : ItemStack.EMPTY);
         else if (reading && (npc.tickCount + id * 13) % READ_PAGE == 0) flip(id, false);
@@ -184,7 +187,7 @@ public final class GrimoireFloatClient {
 
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) { FLOATING.clear(); HIP.clear(); FLIPS.clear(); SNEAK.clear(); LOD.clear(); GrimoireRevampFx.clear(); return; }
+        if (mc.level == null) { FLOATING.clear(); HIP.clear(); FLIPS.clear(); SNEAK.clear(); NPC_SIZE.clear(); LOD.clear(); GrimoireRevampFx.clear(); return; }
         long now = mc.level.getGameTime();
         Iterator<Map.Entry<Integer, Entry>> it = FLOATING.entrySet().iterator();
         while (it.hasNext()) {
@@ -196,6 +199,7 @@ public final class GrimoireFloatClient {
         FLIPS.entrySet().removeIf(f -> now - f.getValue()[0] > GrimoireCarry.flipDuration() + 2);
         if (now % 40 == 0) {
             HIP.keySet().removeIf(id -> mc.level.getEntity(id) == null);
+            NPC_SIZE.keySet().removeIf(id -> !HIP.containsKey(id));
             SNEAK.keySet().removeIf(id -> !HIP.containsKey(id) && !FLOATING.containsKey(id));
         }
     }
@@ -230,7 +234,8 @@ public final class GrimoireFloatClient {
             float sn = sneakAmount(id, sneak, mc.level.getGameTime() + partial);     // 5.8.1: 0..1, glides instead of jumping when shift is pressed
             boolean self = firstPerson && owner == mc.getCameraEntity();
 
-            GrimoireCarry.Pose p;
+            Float npc = NPC_SIZE.get(id);
+            GrimoireCarry.Pose p, atHip = npc == null ? GrimoireCarry.hip(sn) : GrimoireCarry.HIP.sized(npc), inHand = npc == null ? GrimoireCarry.hand(sn) : GrimoireCarry.READ.sized(npc);
             ItemStack stack;
             float arrived;                                   // 1 = fully summoned (glows, bobs, opens, can flip)
             float age = 0;
@@ -239,7 +244,7 @@ public final class GrimoireFloatClient {
             if (e != null && e.vanishAt < 0) {
                 age = now - e.start;
                 arrived = GrimoireCarry.travel(age);
-                p = GrimoireCarry.trip(true, age, sn);
+                p = GrimoireCarry.trip(true, age, atHip, inHand);
                 step = GrimoireCarry.openStep(age);
                 stack = e.view(step);
             } else if (e != null) {
@@ -247,17 +252,17 @@ public final class GrimoireFloatClient {
                 step = GrimoireCarry.closeStep(back);
                 if (step > 0) {                              // closing up in front of the hand first
                     arrived = 1;
-                    p = GrimoireCarry.hand(sn);
+                    p = inHand;
                     age = now - e.start;
                 } else {
                     arrived = 0;
-                    p = GrimoireCarry.trip(false, back - GrimoireCarry.CLOSE_TICKS, sn);
+                    p = GrimoireCarry.trip(false, back - GrimoireCarry.CLOSE_TICKS, atHip, inHand);
                 }
                 stack = e.view(step);
             } else {
                 if (hipStack.isEmpty() || self) continue;
                 arrived = 0;
-                p = GrimoireCarry.hip(sn);
+                p = atHip;
                 stack = hipStack;
             }
             // revamp level of detail: 24-64 blocks away the owner's book is the cheap classic model with no effects, further it is not drawn (docs/grimoire_revamp.md)

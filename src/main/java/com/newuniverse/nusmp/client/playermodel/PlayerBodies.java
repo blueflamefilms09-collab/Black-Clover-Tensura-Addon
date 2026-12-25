@@ -377,7 +377,7 @@ public final class PlayerBodies {
         public void dynamic(TowerWizardEntity e, float partial, Dynamic d) {
             PlayerLook look = look(e);
             d.size = fit(e, look, 1f);
-            com.newuniverse.nusmp.client.wizard.TowerBooks.carry(e, TowerFolk.WIZARD, !"tower_wizard".equals(look.id()), false);
+            com.newuniverse.nusmp.client.wizard.TowerBooks.carry(e, TowerFolk.WIZARD, !"tower_wizard".equals(look.id()), false, 1f);
         }
 
         @Override
@@ -402,7 +402,7 @@ public final class PlayerBodies {
             PlayerLook look = look(e);
             boolean real = real(e);
             d.size = fit(e, look, real ? look.scale() : 1f);                                  // the dwarf and the goblin stay smaller than the others
-            com.newuniverse.nusmp.client.wizard.TowerBooks.carry(e, e.look(), real, reads(e));
+            com.newuniverse.nusmp.client.wizard.TowerBooks.carry(e, e.look(), real, reads(e), look.scale());
         }
 
         @Override public void pose(TowerMage e, float partial, PoseState p) { if (reads(e) && speedOf(e) < ZogratisPose.WALK_ON) PosePatterns.read(p, 1f, e.tickCount + partial); }

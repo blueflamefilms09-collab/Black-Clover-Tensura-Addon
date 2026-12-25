@@ -9,7 +9,7 @@
 - **REPLACED:** the borrowed looks of the mages and the old look of the wizard, in the small towers and the library too. The client setting `bossLooks.guideNpcLooks = false` brings them back.
 - **KEPT:** names, lines, ways and limits; the older look files, which dungeon people still use; players' own grimoires.
 - **COST:** nine looks of 16 to 33 extra boxes; a reading mage's book at most 760 faces, a closed one at most 420, 94 from 24 blocks, none from 64. Nothing is sent and nothing runs per tick on the server.
-- **NOT DONE / caveats:** painted by a script, not made in Blockbench or Blender.
+- **NOT DONE / caveats:** painted by a script, not made in Blockbench or Blender. Seen in the game in still pictures (`docs/previews/ingame/tower_*.jpg`); page turning, sound and walking were not seen or heard.
 
 ### The great Grimoire Tower (Wizard Tower, slice 3)
 
