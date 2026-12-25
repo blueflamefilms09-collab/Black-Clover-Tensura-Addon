@@ -46,9 +46,14 @@ public class LastEmbersSkill extends NUSkill {
         float fire = (t.contains(FIRE) ? t.getFloat(FIRE) : 100f) - much;
         t.putFloat(FIRE, fire);
         inst.markDirty();
-        if (fire > 0) return;
+    }
+
+    /** Once a second from the player, outside the skill's own tick: the skill goes when the fire is spent. */
+    static void expire(ServerPlayer p) {
+        var i = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.LAST_EMBERS.getId()).orElse(null);
+        if (i == null || !i.getOrCreateTag().contains(FIRE) || i.getOrCreateTag().getFloat(FIRE) > 0) return;
         uncowl(p);
-        SkillAPI.getSkillsFrom(p).forgetSkill(inst.getSkillId());
+        SkillAPI.getSkillsFrom(p).forgetSkill(i.getSkillId());
         SkillUtil.actionbar(p, SkillMsg.t("ofa.embers_out", "The last ember goes out."));
         NusmpEvents.fire(p, "ofa.deed", "embers");
     }

@@ -77,6 +77,7 @@ public final class OfaPass {
 
     /** Once every 30 s from each player: keeps the record true (also after an admin grant or removal). */
     public static void tick(ServerPlayer p) {
+        if (p.tickCount % 20 == 0) LastEmbersSkill.expire(p);
         if (p.tickCount % 600 != 20) return;
         Data d = Data.get(p.getServer());
         if (OneForAllSkill.of(p) != null) holds(p);
