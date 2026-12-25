@@ -13,14 +13,13 @@ import org.joml.Vector3f;
 
 import java.util.Set;
 
-/** One For All: green lightning over the body and red lines on the limbs (Full Cowl), solid blocky rings of pushed air (the Smash). Nothing on the ground, nothing flat. At most 400 quads an effect. */
+/** One For All: the air of the Smash, the whips and the smoke; what is worn on the body is OfaGlowLayer. Solid blocky rings of pushed air (the Smash). Nothing on the ground, nothing flat. At most 400 quads an effect. */
 public final class OfaLayer extends AbstractVfxLayer {
     private static final int CAP = OrderMesh.MAX_QUADS * 16, AIR = 0xFFF4F8FF, SHADE = 0xFFC8E6D8, RED = 0xFFFF3A2E, GREEN = 0xFF5CF08A, STONE = 0xFF6E7688, STONE_LIT = 0xFF9AA2B4, CORE = 0xFFD8FFE6, BLACK = 0xFF14161E, TEAL = 0xFF4FE0C8, PINK = 0xFFFF9AD0, PINK_LIT = 0xFFFFD6EC;
 
     private final OrderMesh mesh = new OrderMesh();
     private static final int PUFFS = 96;                        // 96 quads at most for one cloud
     private static final net.minecraft.resources.ResourceLocation PUFF = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/ofa_puff.png");
-    private float thin = 1f;
 
     @Override public Set<VfxShape> shapes() { return Set.of(VfxShape.ONE_FOR_ALL); }
     @Override public int hardVertexCap(VfxShape shape) { return CAP; }
@@ -42,9 +41,7 @@ public final class OfaLayer extends AbstractVfxLayer {
             case OfaRules.FX_COWL -> {
                 var mc = net.minecraft.client.Minecraft.getInstance();
                 if (mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId()) return;
-                thin = inst.payload.to().y - inst.payload.from().y > 0.5 ? 0.45f : 1f;
-                lightning(at, (long) (ctx.level.getGameTime() / 2) * 31 + inst.payload.followEntity());
-                thin = 1f;
+                com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), com.newuniverse.nusmp.client.ofa.OfaGlowLayer.COWL);
             }
             case OfaRules.FX_BLAST -> {                                       // three rings of blocks fly out, each wider than the last
                 Vector3f dir = new Vector3f(aim).sub(at);
@@ -109,36 +106,17 @@ public final class OfaLayer extends AbstractVfxLayer {
                     buf.billboard(ctx, PUFF, VfxBlend.ALPHA, c, size, 0.25f * Mth.sin(time * 4 + m), ((int) (215 - 60 * u) << 24) | rgb);
                 }
             }
-            case OfaRules.FX_FAJIN -> {                                       // the legs light up red (white when full), sparks jump off the boots, two red arcs from half charge
+            case OfaRules.FX_FAJIN -> {                                       // the legs light up red (white boots when full), drawn on the legs themselves
                 com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), inst.power >= 1f ? com.newuniverse.nusmp.client.ofa.OfaGlowLayer.FAJIN_FULL : com.newuniverse.nusmp.client.ofa.OfaGlowLayer.FAJIN);
-                float t = (ctx.level.getGameTime() + ctx.partialTick) * 0.12f;
-                for (int n = 0; n < Math.round(8 + 14 * inst.power); n++) {
-                    float up = (t + n * 0.137f) % 1f, a = n * 2.4f;
-                    mesh.cube(new Vector3f(at).add(Mth.cos(a) * (0.3f + up * 0.45f), up * 0.8f, Mth.sin(a) * (0.3f + up * 0.45f)), 0.05f * (1f - up), n % 3 == 0 ? 0xFFFFD0C0 : 0xEEFF4A3E);
-                }
-                if (inst.power >= 0.5f) for (int side = 0; side < 2; side++)
-                    for (int n = 0; n < 6; n++) {
-                        float a0 = t * 2 + side * Mth.PI + n * 0.28f, a1 = a0 + 0.28f;
-                        mesh.bar(new Vector3f(at).add(Mth.cos(a0) * 0.75f, 0.7f + 0.09f * n, Mth.sin(a0) * 0.75f), new Vector3f(at).add(Mth.cos(a1) * 0.75f, 0.79f + 0.09f * n, Mth.sin(a1) * 0.75f), 0.022f * (1f - n * 0.12f), 0xEEFF6A5A);
-                    }
             }
             case OfaRules.FX_GEAR -> {                                        // blue sparks at the hair, a thin blue line with a hard corner behind
                 float yaw = inst.followYaw(ctx);
                 if (Float.isNaN(yaw)) return;
-                float t = (ctx.level.getGameTime() + ctx.partialTick) * 0.4f;
                 Vector3f back = new Vector3f(Mth.sin(yaw * Mth.DEG_TO_RAD), 0, -Mth.cos(yaw * Mth.DEG_TO_RAD)), side = new Vector3f(-back.z, 0, back.x);
-                var mc = net.minecraft.client.Minecraft.getInstance();
                 com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), com.newuniverse.nusmp.client.ofa.OfaGlowLayer.GEAR);
-                if (!(mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId())) {
-                    for (int n = 0; n < 14; n++)                              // the hair stands up in cyan spikes
-                        thinBar(new Vector3f(at).add(Mth.cos(n * 0.9f) * 0.2f, 1.95f, Mth.sin(n * 0.9f) * 0.2f), new Vector3f(at).add(Mth.cos(n * 0.9f) * 0.34f, 2.15f + 0.07f * ((n * 5) % 3) + 0.04f * Mth.sin(t * 3 + n), Mth.sin(n * 0.9f) * 0.34f), 0.035f, n % 3 == 0 ? 0xFFE0FBFF : 0xFF66E6FF);
-                    for (int n = 0; n < 12; n++) {                            // blue flame cubes lick up from the feet
-                        float up = (t * 0.25f + n / 12f) % 1f;
-                        smallCube(new Vector3f(at).add(Mth.cos(n * 2.4f) * 0.42f, up * 1.3f, Mth.sin(n * 2.4f) * 0.42f), 0.07f * (1f - up * 0.6f), up < 0.5f ? 0xCC4FA8FF : 0xAAA8E4FF);
-                    }
-                }
+                if (on == null || (on.getX() - on.xOld) * (on.getX() - on.xOld) + (on.getZ() - on.zOld) * (on.getZ() - on.zOld) < 0.004) return;   // the line shows the way you went, so only while going
                 Vector3f a = new Vector3f(at).add(0, 0.9f, 0).add(new Vector3f(back).mul(0.35f)), b = new Vector3f(a).add(new Vector3f(back).mul(0.7f * inst.power + 0.3f)).add(new Vector3f(side).mul(0.3f)), c = new Vector3f(b).add(new Vector3f(back).mul(1.2f * inst.power));
-                for (int n = 0; n < 3; n++) {                                 // three sharp streaks behind, each with a hard corner
+                for (int n = 1; n < 2; n++) {                                 // one thin line behind, with a hard corner
                     Vector3f lift = new Vector3f(side).mul((n - 1) * 0.28f).add(0, (n - 1) * 0.35f, 0);
                     thinBar(new Vector3f(a).add(lift), new Vector3f(b).add(lift), 0.04f - 0.008f * n, 0xDD4FA8FF);
                     thinBar(new Vector3f(b).add(lift), new Vector3f(c).add(lift), 0.022f, 0xAA8FD0FF);
@@ -187,27 +165,8 @@ public final class OfaLayer extends AbstractVfxLayer {
                 thinBar(from, new Vector3f(from).add(new Vector3f(back).mul(2.6f)), 0.035f, 0xFFE8F4FF);
                 for (int n = 0; n < 6; n++) smallCube(new Vector3f(at).add(new Vector3f(right).mul(0.38f)).add(0, 1.35f - n * 0.11f, 0), 0.085f, n < 3 ? 0x99FF3A2E : 0x99FFF0E0);
             }
-            case OfaRules.FX_OVERLAY -> {                                     // Deku Overlay: thin black branches out of the back with teal edges, green-ringed white eyes
-                float yaw = inst.followYaw(ctx);
-                if (Float.isNaN(yaw)) return;
-                float t = (ctx.level.getGameTime() + ctx.partialTick) * 0.08f;
-                Vector3f back = new Vector3f(Mth.sin(yaw * Mth.DEG_TO_RAD), 0, -Mth.cos(yaw * Mth.DEG_TO_RAD)), right = new Vector3f(-Mth.cos(yaw * Mth.DEG_TO_RAD), 0, -Mth.sin(yaw * Mth.DEG_TO_RAD));
+            case OfaRules.FX_OVERLAY -> {                                     // Deku Overlay: all of it is drawn on the body
                 com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), com.newuniverse.nusmp.client.ofa.OfaGlowLayer.OVERLAY);
-                for (int arm = 0; arm < 12; arm++) {                           // long jagged whips out of the back, in every direction but the face
-                    if (arm % 4 == 0 && arm > 0) { mesh.draw(buf); mesh.begin(1f); }
-                    Vector3f a = new Vector3f(at).add(0, 1.25f, 0).add(new Vector3f(back).mul(0.25f)), from = new Vector3f(a);
-                    float angle = Mth.TWO_PI * arm / 12 + 0.26f, wide = 1.6f + 0.45f * ((arm * 5) % 3), twist = arm % 2 == 0 ? 1.3f : -1.3f;
-                    for (int seg = 1; seg <= 8; seg++) {                        // out in every direction round the body, each curling over and writhing
-                        float u = seg / 8f, wave = Mth.sin(u * 8 + t * 7 + arm) * 0.55f * u, turn = angle + twist * u * u + 0.8f * Mth.sin(t * 4 + arm * 1.7f) * u;
-                        Vector3f b = new Vector3f(from).add(new Vector3f(right).mul(Mth.cos(turn) * (wide * u + wave))).add(new Vector3f(back).mul(0.9f * Mth.sin(u * Mth.PI) - 0.6f * u * u)).add(0, Mth.sin(turn) * (wide * u + wave), 0).add(new Vector3f(back).mul(((arm * 7) % 5 - 2) * 0.45f * u));   // some reach forward, some trail: not a flat fan from the side
-                        b.y = Math.max(b.y, at.y + 0.15f);                       // they never lie flat under the floor
-                        float half = 0.075f - seg * 0.007f;
-                        mesh.bar(a, b, half, 0xFF12161C);
-                        mesh.bar(new Vector3f(a).add(0, half + 0.012f, 0), new Vector3f(b).add(0, half + 0.012f, 0), 0.032f, TEAL);
-                        a = b;
-                    }
-                }
-                for (int side = -1; side <= 1; side += 2) smallCube(new Vector3f(at).add(new Vector3f(right).mul(side * 0.13f)).add(new Vector3f(back).mul(-0.28f)).add(0, 1.68f, 0), 0.045f, 0xFFEFFFF4);
             }
             case OfaRules.FX_SENSE -> {                                       // nothing in the world (owner): a bolt on the holder's own screen, toward the side the danger is on
                 var cam = net.minecraft.client.Minecraft.getInstance().getCameraEntity();
@@ -225,11 +184,13 @@ public final class OfaLayer extends AbstractVfxLayer {
                 float out = Mth.clamp(age / 3f, 0f, 1f);                       // it shoots out in three ticks
                 var mc = net.minecraft.client.Minecraft.getInstance();                    // your own whips start at your feet of view: half as thick, or they fill the screen
                 float thick = mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId() ? 0.45f : 1f;
-                float yawNow = inst.followYaw(ctx);
-                if (thick == 1f && !Float.isNaN(yawNow)) {                  // seen from outside: the whips leave the upper back, over both shoulders
-                    Vector3f behind = new Vector3f(Mth.sin(yawNow * Mth.DEG_TO_RAD), 0, -Mth.cos(yawNow * Mth.DEG_TO_RAD)).mul(0.3f), over = new Vector3f(-behind.z, 0, behind.x).mul(2.4f);
-                    for (int w = 0; w < n + 1; w++)
-                        rope(new Vector3f(at).add(0, 1.4f, 0).add(behind).add(new Vector3f(over).mul(w % 2 == 0 ? 1f : -1f)), new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, 10, 0.9f, 0.9f + 0.35f * (w / 2));
+                if (thick == 1f) {                                          // seen from outside: every whip leaves a hand, where the arm was drawn
+                    com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), com.newuniverse.nusmp.client.ofa.OfaGlowLayer.WHIP);
+                    for (int w = 0; w < n + 1; w++) {
+                        Vector3f hand = com.newuniverse.nusmp.client.ofa.OfaGlowLayer.hand(inst.payload.followEntity(), n == 1 ? 0 : w % 2);
+                        if (hand == null || hand.distanceSquared(start) > 4f) hand = new Vector3f(start);
+                        rope(hand, new Vector3f(hand).lerp(end, out), age * 0.5f + w * 2.1f, 10, 0.9f, 0.25f * (w / 2) + 0.1f * w);
+                    }
                 } else for (int w = 0; w < n; w++) rope(start, new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, n == 1 ? 10 : 8, thick, 0f);
                 if (foe != null && out >= 1f) for (int c = 0; c < 2; c++) coil(new Vector3f(end).add(0, c * 0.34f - 0.3f, 0), foe.getBbWidth() * 0.75f);
             }
@@ -304,26 +265,6 @@ public final class OfaLayer extends AbstractVfxLayer {
         for (int i = 0; i < n; i++) {
             float a = turn + Mth.TWO_PI * i / n;
             smallCube(new Vector3f(x).mul(Mth.cos(a) * r).add(new Vector3f(y).mul(Mth.sin(a) * r)).add(c), half * (i % 3 == 0 ? 1.3f : 1f), i % 2 == 0 ? AIR : SHADE);
-        }
-    }
-
-    /** Jagged green bolts round the body and four thin red lines down the limbs; they jump every other tick. */
-    private void lightning(Vector3f feet, long seed) {
-        var random = new java.util.Random(seed);
-        for (int b = 0; b < (thin < 1f ? 5 : 9); b++) {
-            float a = random.nextFloat() * Mth.TWO_PI, y = 0.2f + random.nextFloat() * 1.4f;
-            Vector3f from = new Vector3f(Mth.cos(a) * 0.5f, y, Mth.sin(a) * 0.5f).add(feet);
-            for (int s = 0; s < 4; s++) {
-                a += (random.nextFloat() - 0.3f) * 0.9f;
-                y += (random.nextFloat() - 0.5f) * 0.45f;
-                Vector3f to = new Vector3f(Mth.cos(a) * (0.42f + random.nextFloat() * 0.35f), y, Mth.sin(a) * (0.42f + random.nextFloat() * 0.35f)).add(feet);
-                thinBar(from, to, (s == 0 ? 0.06f : 0.045f) * thin, b % 3 == 0 ? CORE : GREEN);
-                from = to;
-            }
-        }
-        for (int l = 0; l < 4; l++) {
-            float a = Mth.HALF_PI * l + 0.7f, x = Mth.cos(a) * 0.3f, z = Mth.sin(a) * 0.3f, y = l % 2 == 0 ? 0.1f : 0.8f;
-            thinBar(new Vector3f(x, y, z).add(feet), new Vector3f(x * 0.9f, y + 0.62f, z * 0.9f).add(feet), 0.032f * thin, RED);
         }
     }
 

@@ -128,6 +128,7 @@ public class OneForAllSkill extends NUSkill {
             if (used == 0) return;
             strike(inst, p, SkillTargets.foes(p, p.position(), 3), 6, used, 0.8, null);
             fx(p, OfaRules.FX_SPIN, p.position(), p.position(), 12, 3f);
+            pose(p, "ofa_spin");
             after(inst, p, used, false);
         }
     }
@@ -158,6 +159,7 @@ public class OneForAllSkill extends NUSkill {
             if (t != null) SkillDamage.hit(p, t, OfaRules.smash(used) * 0.4, masteryFrac(inst), SkillDamage.Kind.ATTACK, inst);
             fx(p, OfaRules.FX_AIR, p.getEyePosition().add(0, -0.3, 0), end, 14, 0.45f);
         }
+        pose(p, "ofa_flick");
         after(inst, p, used, true);
         return true;
     }
@@ -187,6 +189,7 @@ public class OneForAllSkill extends NUSkill {
             p.hurtMarked = true;
             strike(inst, p, SkillTargets.foes(p, p.position(), 4), MOST, used, 1.0, null);
             fx(p, OfaRules.FX_DROP, p.position(), p.position(), 12, 4f);
+            pose(p, "ofa_axe");
         } else {
             tag.putInt(STEP, step + 1);
             tag.putLong(LAST, now);
@@ -194,9 +197,15 @@ public class OneForAllSkill extends NUSkill {
             strike(inst, p, SkillTargets.foesInCone(p, range, move == OfaRules.Move.KICK ? 0.0 : 0.75), 6, used, 1.0, move);
             fx(p, OfaRules.FX_BLAST, p.getEyePosition().add(0, -0.4, 0), p.getEyePosition().add(p.getViewVector(1f).scale(range)), 18, move == OfaRules.Move.KICK ? 1.6f : 1f);
             p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
+            pose(p, "ofa_" + move.name().toLowerCase(java.util.Locale.ROOT));
             SkillUtil.actionbar(p, SkillMsg.t("ofa." + move.name().toLowerCase(java.util.Locale.ROOT), move.name().charAt(0) + move.name().substring(1).toLowerCase(java.util.Locale.ROOT) + " Smash, %s%%", used).withStyle(ChatFormatting.GREEN));
         }
         after(inst, p, used, arm);
+    }
+
+    /** The body move for this action, seen by everyone nearby (clips: tools/gen_cast_animations.py --append-ofa). */
+    static void pose(ServerPlayer p, String clip) {
+        if (p.level().getGameRules().getBoolean(com.newuniverse.nusmp.NUGameRules.OFA_POSES)) com.newuniverse.nusmp.anim.CastAnim.play(p, clip);
     }
 
     /** The power this Smash runs at, paid for; 0 = it does not happen. Too little health for the price drops it to the safe power. */

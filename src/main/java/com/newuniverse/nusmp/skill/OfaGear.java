@@ -70,6 +70,7 @@ public final class OfaGear {
         int g = Math.max(0, Math.min(OneForAllSkill.evolved(inst) ? 4 : 3, gear(p) + (down ? -1 : 1)));
         if (g == gear(p)) return;
         p.getPersistentData().putInt(GEAR, g);
+        OneForAllSkill.pose(p, "ofa_gear");
         if (g == 0) clear(p);
         else { apply(p, g); NusmpEvents.fire(p, "ofa.deed", "gear"); NUSkill.grow(inst, p, 1); }
         SkillUtil.actionbar(p, SkillMsg.t("ofa.gear_now", "Gear: %s (%s s left)", NAMES[g], Math.max(0, clock(inst) - p.getPersistentData().getInt(USED))));
@@ -154,6 +155,7 @@ public final class OfaGear {
                 ids.add(s.getUUID());
             }
             CAUGHT.put(p.getUUID(), new Caught(ids, now + 40));
+            OneForAllSkill.pose(p, "ofa_catch");
             SkillUtil.actionbar(p, SkillMsg.t("ofa.catch", "Caught %s. Tap to send them back.", ids.size()));
             done(inst, p);
             return;
@@ -164,6 +166,7 @@ public final class OfaGear {
             friend.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 120, Math.max(1, gear(p))), p);
             friend.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 120, 1), p);
             line(p, friend);
+            OneForAllSkill.pose(p, "ofa_point");
             done(inst, p);
             return;
         }
@@ -175,6 +178,7 @@ public final class OfaGear {
             foe.getPersistentData().putUUID(MARK, p.getUUID());
             foe.getPersistentData().putLong(MARK_UNTIL, now + 40);
             line(p, foe);
+            OneForAllSkill.pose(p, "ofa_point");
             done(inst, p);
             return;
         }
@@ -182,6 +186,7 @@ public final class OfaGear {
         if (!SkillTargets.foes(p, p.position(), 16).isEmpty()) {
             if (!ready(p, "feint", 160) || !NUSkill.pay(inst, p, OneForAllSkill.GEAR, 200)) return;
             p.getPersistentData().putInt(FEINT, 12);
+            OneForAllSkill.pose(p, "ofa_feint");
             p.setNoGravity(true);
             VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position().add(p.getViewVector(1f).multiply(1, 0, 1).normalize()), 0xFF4FA8FF, 24, 1f, -1, OfaRules.FX_FEINT));
             done(inst, p);
@@ -202,6 +207,7 @@ public final class OfaGear {
     /** A tap with shots hanging: they fly back at the gear's speed, where you look. */
     private static boolean release(ServerPlayer p) {
         Caught c = CAUGHT.remove(p.getUUID());
+        if (c != null) OneForAllSkill.pose(p, "ofa_point");
         if (c == null) return false;
         drop(p, c, p.getViewVector(1f).scale(1.6 * (1 + SHOT[gear(p)])));
         NusmpEvents.fire(p, "ofa.deed", "return");

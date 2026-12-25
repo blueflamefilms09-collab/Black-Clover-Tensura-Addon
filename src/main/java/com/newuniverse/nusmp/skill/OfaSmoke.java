@@ -51,6 +51,7 @@ public final class OfaSmoke {
         CLOUDS.put(p.getUUID(), c);
         NUSkill.cooldown(inst, OneForAllSkill.SMOKE, full ? 800 : 400);
         act(p, c);
+        OneForAllSkill.pose(p, full ? "ofa_smoke_big" : "ofa_smoke");
         NusmpEvents.fire(p, "ofa.deed", "smoke");
         NUSkill.grow(inst, p, 1);
     }

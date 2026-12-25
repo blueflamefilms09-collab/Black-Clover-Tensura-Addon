@@ -137,3 +137,7 @@ Polish (owner: keep polishing): Smash pieces bigger and longer (effect 18 ticks,
 Showcase videos: push a commit whose head message has [no-build] [clientshot] [shot-ofafilm]; the mp4s are in the run's client-shots artifact (client/debug/OfaFilm).
 
 Weak moves fixed (owner): Feint leaves three after-images; bigger Float air and dash streaks; Transmission's launch was being cancelled by vanilla knockback (now applied after the blow); caught shots glow; Overlay whips writhe.
+
+Body moves (owner asked): 19 ofa_* clips on the cast-animation system (tools/gen_cast_animations.py --append-ofa); head nod added to CastAnimClient; game rule nusmpOneForAllPoses (false = none). Not included: torso bends, first-person hands.
+
+Owner: effects must be attached to the body, not an aura round it. Cowl, Gearshift, Overlay (incl. its whips) and Fa Jin are now drawn on the player model parts; Blackwhip leaves the drawn hand.

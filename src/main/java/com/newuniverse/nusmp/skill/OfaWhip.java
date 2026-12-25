@@ -42,9 +42,9 @@ public final class OfaWhip {
         int range = range(inst, p);
         Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f);
         LivingEntity mate = SkillTargets.lookAlly(p, range);
-        if (mate != null && friend(p, mate) && p.hasLineOfSight(mate)) { save(inst, p, mate); return; }
+        if (mate != null && friend(p, mate) && p.hasLineOfSight(mate)) { save(inst, p, mate); OneForAllSkill.pose(p, "ofa_whip"); return; }
         LivingEntity foe = SkillTargets.lookFoe(p, range);
-        if (foe != null && p.hasLineOfSight(foe)) { pull(inst, p, foe); return; }
+        if (foe != null && p.hasLineOfSight(foe)) { pull(inst, p, foe); OneForAllSkill.pose(p, "ofa_whip"); return; }
         BlockHitResult hit = p.level().clip(new ClipContext(eye, eye.add(look.scale(range)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         if (hit.getType() != HitResult.Type.BLOCK) { SkillUtil.fail(p, SkillMsg.t("ofa.whip_none", "Nothing for the whip to catch.")); return; }
         if (!pay(inst, p, 40)) return;                                                    // shortcut: one throw toward the block, not a rope to swing on; the Swing replaces this
@@ -52,6 +52,7 @@ public final class OfaWhip {
         p.setDeltaMovement(to.normalize().scale(Math.min(2.0, 0.6 + to.length() * 0.06)).add(0, 0.25, 0));
         p.hurtMarked = true;
         grace(p);
+        OneForAllSkill.pose(p, "ofa_whip");
         whip(p, OfaRules.FX_WHIP, hit.getLocation(), null, 10);
         done(inst, p, 20);
     }
@@ -70,6 +71,7 @@ public final class OfaWhip {
             SkillDamage.hit(p, foe, 2 * (low(p) ? 1.15 : 1), NUSkill.masteryFrac(inst), SkillDamage.Kind.ATTACK, inst);
             whip(p, OfaRules.FX_WHIP, foe.getBoundingBox().getCenter(), foe, 8);
         }
+        OneForAllSkill.pose(p, "ofa_lash");
         done(inst, p, 80);
     }
 
@@ -96,6 +98,7 @@ public final class OfaWhip {
         if (!BalanceLaw.beginControl(p)) { SkillUtil.fail(p, SkillMsg.t("ofa.hold_rest", "The hold is still resting.")); return; }
         if (!pay(inst, p, 400)) return;
         inst.getOrCreateTag().putLong(HOLD_REST, now + 300);
+        OneForAllSkill.pose(p, "ofa_hold");
         if (!cut(foe)) {
             int ticks = BalanceLaw.controlTicks(foe, 60);
             if (low(p)) ticks /= 2;

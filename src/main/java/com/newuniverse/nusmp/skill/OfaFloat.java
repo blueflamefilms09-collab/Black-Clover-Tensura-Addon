@@ -50,6 +50,7 @@ public final class OfaFloat {
         p.setDeltaMovement(look.scale(1.8));
         p.hurtMarked = true;
         grace(p);
+        OneForAllSkill.pose(p, "ofa_dash");
         VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position().subtract(look.scale(3)), 0xFFFF9AD0, 10, 1f, p.getId(), OfaRules.FX_DASH));
         NUSkill.cooldown(inst, 2, OfaRules.FLOAT_REST);
         NusmpEvents.fire(p, "ofa.deed", "float");

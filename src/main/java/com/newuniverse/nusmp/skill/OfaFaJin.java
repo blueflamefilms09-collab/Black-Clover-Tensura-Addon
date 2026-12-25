@@ -69,6 +69,7 @@ public final class OfaFaJin {
         p.hurtMarked = true;
         p.getPersistentData().putLong(OfaWhip.GRACE, p.level().getGameTime() + 200);
         VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position().subtract(v.normalize().scale(3)), 0xFFFF3A2E, 10, 1f, p.getId(), OfaRules.FX_DASH));
+        OneForAllSkill.pose(p, "ofa_burst");
         NusmpEvents.fire(p, "ofa.deed", "fajin");
         NUSkill.grow(inst, p, 1);
     }
@@ -82,6 +83,7 @@ public final class OfaFaJin {
         if (quarters >= 8) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.newuniverse.nusmp.skill.ofa.OfaBoot.SORE_ARM, 100));
         p.getPersistentData().putFloat(BONUS, bonus);
         p.getPersistentData().putLong(BONUS_UNTIL, p.level().getGameTime() + 200);
+        OneForAllSkill.pose(p, "ofa_load");
         SkillUtil.actionbar(p, SkillMsg.t("ofa.fajin_loaded", "Fa Jin %s%%: +%s%% on your next Smash", quarters * 25, Math.round(bonus * 100)));
         NusmpEvents.fire(p, "ofa.deed", "fajin");
     }
