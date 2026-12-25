@@ -149,6 +149,7 @@ public final class OfaGear {
                 if (ids.size() >= 8) break;
                 s.setDeltaMovement(Vec3.ZERO);
                 s.setNoGravity(true);
+                s.setGlowingTag(true);                                      // easy to see while they hang
                 s.hurtMarked = true;
                 ids.add(s.getUUID());
             }
@@ -182,6 +183,7 @@ public final class OfaGear {
             if (!ready(p, "feint", 160) || !NUSkill.pay(inst, p, OneForAllSkill.GEAR, 200)) return;
             p.getPersistentData().putInt(FEINT, 12);
             p.setNoGravity(true);
+            VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position().add(p.getViewVector(1f).multiply(1, 0, 1).normalize()), 0xFF4FA8FF, 14, 1f, -1, OfaRules.FX_FEINT));
             done(inst, p);
             return;
         }
@@ -210,6 +212,7 @@ public final class OfaGear {
         for (UUID id : c.shots) {
             if (!(p.serverLevel().getEntity(id) instanceof Projectile s)) continue;
             s.setNoGravity(false);
+            s.setGlowingTag(false);
             if (back != null) { s.setOwner(p); s.setDeltaMovement(back); }
             s.hurtMarked = true;
         }
@@ -225,7 +228,11 @@ public final class OfaGear {
         var inst = OneForAllSkill.of(p);
         if (!live || inst == null || !ready(p, "transmission", 1200)) return;
         e.setAmount(e.getAmount() + (float) (OfaRules.smash(OneForAllSkill.power(inst)) * 1.5));
-        if (!BalanceLaw.isBoss(foe)) { foe.setDeltaMovement(0, 1.4 + gear(p) * 0.3, 0); foe.hurtMarked = true; }
+        if (!BalanceLaw.isBoss(foe)) {                                   // after the blow: the game's own knockback would cap the launch at 0.4
+            double up = 1.4 + gear(p) * 0.3;
+            var server = p.getServer();
+            server.tell(new net.minecraft.server.TickTask(server.getTickCount(), () -> { if (foe.isAlive()) { foe.setDeltaMovement(0, up, 0); foe.hurtMarked = true; } }));
+        }
         p.getPersistentData().putInt(USED, p.getPersistentData().getInt(USED) + 15);
         VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), foe.position(), foe.position().add(0, 6, 0), 0xFF4FA8FF, 14, 1f, -1, OfaRules.FX_SHIFT));
         NusmpEvents.fire(p, "ofa.deed", "transmission");

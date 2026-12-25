@@ -135,3 +135,5 @@ IMPORTANT: One For All is not for release until the owner says so. Every commit 
 Polish (owner: keep polishing): Smash pieces bigger and longer (effect 18 ticks, was 10); Fa Jin legs stay red with white boots at full; Overlay whips curl round to the front, plus black stripes and a jaw mask; Blackwhip back whips start wider and arch high.
 
 Showcase videos: push a commit whose head message has [no-build] [clientshot] [shot-ofafilm]; the mp4s are in the run's client-shots artifact (client/debug/OfaFilm).
+
+Weak moves fixed (owner): Feint leaves three after-images; bigger Float air and dash streaks; Transmission's launch was being cancelled by vanilla knockback (now applied after the blow); caught shots glow; Overlay whips writhe.

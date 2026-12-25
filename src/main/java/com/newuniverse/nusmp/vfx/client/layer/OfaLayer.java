@@ -80,9 +80,9 @@ public final class OfaLayer extends AbstractVfxLayer {
             }
             case OfaRules.FX_HOVER -> {                                       // small cubes of pink air fall from the soles (the world's clock, so the effects join); no ring
                 float time = (ctx.level.getGameTime() + ctx.partialTick) * 0.06f;
-                for (int n = 0; n < 16; n++) {
-                    float fall = (time + n * 0.0625f) % 1f, a = n * 2.4f, r = 0.1f + fall * 0.22f;
-                    smallCube(new Vector3f(at).add(Mth.cos(a) * r + (n % 2 == 0 ? -0.14f : 0.14f), -fall * 0.9f, Mth.sin(a) * r), 0.055f * (1f - fall * 0.6f), n % 3 == 0 ? PINK_LIT : PINK);
+                for (int n = 0; n < 28; n++) {
+                    float fall = (time + n / 28f) % 1f, a = n * 2.4f, r = 0.15f + fall * 0.5f;
+                    smallCube(new Vector3f(at).add(Mth.cos(a) * r + (n % 2 == 0 ? -0.14f : 0.14f), -fall * 1.6f, Mth.sin(a) * r), 0.15f * (1f - fall * 0.6f), n % 3 == 0 ? PINK_LIT : PINK);
                 }
             }
             case OfaRules.FX_DASH -> {                                        // four pink streaks behind the body
@@ -91,7 +91,7 @@ public final class OfaLayer extends AbstractVfxLayer {
                 Vector3f back = new Vector3f(aim).sub(at);
                 for (int n = 0; n < 4; n++) {
                     Vector3f from = new Vector3f(at).add(n % 2 == 0 ? -0.35f : 0.35f, 0.5f + n * 0.3f, 0);
-                    thinBar(from, new Vector3f(back).mul(0.6f + 0.13f * n).add(from), 0.045f, inst.payload.color() == PINK ? (n % 2 == 0 ? PINK : PINK_LIT) : inst.payload.color());
+                    thinBar(from, new Vector3f(back).mul(1.1f + 0.25f * n).add(from), 0.12f, inst.payload.color() == PINK ? (n % 2 == 0 ? PINK : PINK_LIT) : inst.payload.color());
                 }
             }
             case OfaRules.FX_SMOKE -> {                                       // one soft violet mass: light on top, dark below, faint at the edge, rolling out in its first second
@@ -151,6 +151,20 @@ public final class OfaLayer extends AbstractVfxLayer {
                 thinBar(two, to, 0.04f, 0xFF4FA8FF);
                 for (int n = 0; n < 8; n++) smallCube(new Vector3f(to).add(Mth.cos(n * 0.785f) * (0.4f + k), Mth.sin(n * 0.785f) * (0.4f + k), 0), 0.06f, 0xFFBFE0FF);
             }
+            case OfaRules.FX_FEINT -> {                                       // three after-images peel off to both sides of where you stopped, then fade
+                Vector3f ahead = new Vector3f(aim).sub(at), side = new Vector3f(-ahead.z, 0, ahead.x);
+                mesh.draw(buf); mesh.begin(1f - k);
+                for (int n = -1; n <= 1; n++) {
+                    Vector3f c = new Vector3f(at).add(new Vector3f(side).mul(n * (0.5f + 1.4f * k))).add(new Vector3f(ahead).mul((n == 0 ? 1f : -0.6f) * (0.4f + k)));
+                    for (float[] b : new float[][]{{0, 1.4f, 2.0f, 0.25f}, {0, 0.7f, 1.4f, 0.28f}, {-0.13f, 0, 0.7f, 0.12f}, {0.13f, 0, 0.7f, 0.12f}}) {   // head, body, legs
+                        Vector3f mid = new Vector3f(c).add(new Vector3f(side).mul(b[0]));
+                        for (int e = -1; e <= 1; e += 2) {
+                            mesh.bar(new Vector3f(mid).add(new Vector3f(side).mul(e * b[3])).add(0, b[1], 0), new Vector3f(mid).add(new Vector3f(side).mul(e * b[3])).add(0, b[2], 0), 0.02f, 0xFF4FA8FF);
+                            mesh.bar(new Vector3f(mid).add(new Vector3f(side).mul(-b[3])).add(0, e < 0 ? b[1] : b[2], 0), new Vector3f(mid).add(new Vector3f(side).mul(b[3])).add(0, e < 0 ? b[1] : b[2], 0), 0.02f, 0xFFBFE0FF);
+                        }
+                    }
+                }
+            }
             case OfaRules.FX_DRIVE -> {                                       // Overdrive: a thick straight blue beam behind, one arm red to white
                 float yaw = inst.followYaw(ctx);
                 if (Float.isNaN(yaw)) return;
@@ -184,7 +198,7 @@ public final class OfaLayer extends AbstractVfxLayer {
                     Vector3f a = new Vector3f(at).add(0, 1.25f, 0).add(new Vector3f(back).mul(0.25f)), from = new Vector3f(a);
                     float angle = Mth.TWO_PI * arm / 12 + 0.26f, wide = 1.6f + 0.45f * ((arm * 5) % 3), twist = arm % 2 == 0 ? 1.3f : -1.3f;
                     for (int seg = 1; seg <= 8; seg++) {                        // out in every direction round the body, each curling over and writhing
-                        float u = seg / 8f, wave = Mth.sin(u * 8 + t * 3 + arm) * 0.28f * u, turn = angle + twist * u * u;
+                        float u = seg / 8f, wave = Mth.sin(u * 8 + t * 7 + arm) * 0.55f * u, turn = angle + twist * u * u + 0.8f * Mth.sin(t * 4 + arm * 1.7f) * u;
                         Vector3f b = new Vector3f(from).add(new Vector3f(right).mul(Mth.cos(turn) * (wide * u + wave))).add(new Vector3f(back).mul(0.9f * Mth.sin(u * Mth.PI) - 0.6f * u * u)).add(0, Mth.sin(turn) * (wide * u + wave), 0).add(new Vector3f(back).mul(((arm * 7) % 5 - 2) * 0.45f * u));   // some reach forward, some trail: not a flat fan from the side
                         b.y = Math.max(b.y, at.y + 0.15f);                       // they never lie flat under the floor
                         float half = 0.075f - seg * 0.007f;
