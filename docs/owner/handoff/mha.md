@@ -121,3 +121,5 @@ Smokescreen cloud REPLACED to match the approved picture: up to 96 round lumpy p
 Gearshift and Overdrive looks rebuilt toward the approved pictures: blue outline on the player model (new client/ofa/OfaGlowLayer, 432 quads for a glowing player), cyan hair spikes, foot flames, three streaks; Overdrive adds a brighter outline, red arm, three turning rings, sparks.
 
 Owner: effects trailed behind a moving player and were too thick. Body effects now sit on the player's live position (the smoke cloud no longer drifts with the holder); bars at half width, outline thinner.
+
+Merged main up to release 7.43.0. The One For All screenshot steps moved from 600 to 700 (main's scenes use the 600s).
