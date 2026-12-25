@@ -78,6 +78,7 @@ Asked for by the owner on 2026-12-24.
 - **KEPT:** page turning, opening and closing, sizes and shapes, the pages, Asta's smoke, Julius's drum, Time Magic effects and Time's cover.
 - **Cost:** stars of an open four-leaf book 40 quads (was 16), three-leaf 15 (was 6), at the hip 20 (was 8), two more draw calls; the whole book stays under 700 quads (tested). Fewer particles. No packets, no server work, no entities.
 - **Not in it, waiting for the owner:** thin / thick / huge / pocket sizes and the two pages per spell. Running `tools/blender/grimoire_clover.py` would write the sizes into the mod: only after a yes.
+- **Seen in the game** (CI client): `previews/slice4_ingame.jpg`; the setting was switched off and on in the same run.
 - **Not checked:** shader packs, frame rate with many players.
 
 ## Slice 4 design history
