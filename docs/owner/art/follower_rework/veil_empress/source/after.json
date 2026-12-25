@@ -1,0 +1,29 @@
+{
+ "name": "AFTER (proposal): Veil-Dancer Empress, with the proposed new Veilbow in the same grip",
+ "skin": "../model/veil_empress.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   24,
+   6,
+   0
+  ],
+  "arm_l": [
+   6,
+   8,
+   0
+  ]
+ },
+ "veilbow": "new",
+ "pieces": [
+  {
+   "geo": "../model/veil_empress_parts.geo.json",
+   "tex": "../model/veil_empress_parts.png"
+  },
+  {
+   "geo": "../model/veil_empress_armour.geo.json",
+   "tex": "../model/veil_empress_armour.png",
+   "glow": "../model/veil_empress_armour_glow.png"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "name": "AFTER (proposal A, human face): Winterfang",
+ "skin": "../model/winterfang.png",
+ "pose": {
+  "arm_r": [
+   24,
+   8,
+   0
+  ],
+  "arm_l": [
+   14,
+   8,
+   0
+  ],
+  "leg_r": [
+   -6,
+   3,
+   0
+  ],
+  "leg_l": [
+   8,
+   3,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/winterfang_parts.geo.json",
+   "tex": "../model/winterfang_parts.png",
+   "glow": "../model/winterfang_parts_glow.png"
+  },
+  {
+   "geo": "../model/winterfang_armour.geo.json",
+   "tex": "../model/winterfang_armour.png",
+   "glow": "../model/winterfang_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../model/rimefang_dagger.txt",
+   "tex": "../model/rimefang_dagger.png",
+   "glow": "../model/rimefang_dagger_glow.png",
+   "length": 0.75,
+   "grip": 0.2,
+   "tilt": 100
+  },
+  {
+   "hand": "l",
+   "mesh": "../model/rimefang_dagger.txt",
+   "tex": "../model/rimefang_dagger.png",
+   "glow": "../model/rimefang_dagger_glow.png",
+   "length": 0.75,
+   "grip": 0.2,
+   "tilt": 100
+  }
+ ]
+}

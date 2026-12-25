@@ -1,0 +1,4 @@
+{"name": "Clockwork Golem, BEFORE: today's skin and armour (in the mod it holds a plain sword, not drawn here)", "skin": "assets:textures/entity/gacha/clockwork.png", "slim": false,
+ "pose": {"arm_r": [0, 0, 0], "arm_l": [0, 0, 0]},
+ "pieces": [{"geo": "assets:gacha_armour/clockwork.geo.json", "tex": "assets:textures/entity/gacha/clockwork_armour.png"}],
+ "weapons": []}
