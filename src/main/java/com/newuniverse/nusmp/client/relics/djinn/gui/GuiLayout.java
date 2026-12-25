@@ -28,6 +28,10 @@ public final class GuiLayout {
     public static final int COL_X = 70, COL_W = W - COL_X - 7;
     public static final int TITLE_Y = 5, PIPS_Y = 16, MAGOI_Y = 27, MAGOI_H = 7, ASSIM_Y = 36, ASSIM_H = 3, TIMER_Y = 41, TIMER_H = 5,
             LOCK_Y = 48, COOL_Y = 51, THIN_H = 2, FOOT_Y = 55;
+    /** The named bars (the default since the Djinn rework): three rows of name, bar and number, then the next-step line. The numbers above place the older, unnamed bars. */
+    public static final int ROW_PIPS_Y = 15, ROW_Y = 25, ROW_STEP = 9, ROW_BAR_X = COL_X + 57, ROW_BAR_W = 44, STEP_Y = 54;
+    /** From this strain on, in percent, its bar turns red. */
+    public static final int STRAIN_HOT = 70;
     /** Pixels the screen edge and the hotbar status icons are kept clear. */
     public static final int EDGE = 4, LIFT = 62;
     /** The top-right panel starts below the row of potion-effect icons. */

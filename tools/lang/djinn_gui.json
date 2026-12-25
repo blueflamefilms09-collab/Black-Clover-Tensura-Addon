@@ -8,5 +8,18 @@
  "anime_multiverse.djinn_gui.maso": "Maso",
  "anime_multiverse.djinn_gui.extreme": "Ext",
  "anime_multiverse.djinn_gui.dark": "Dark",
- "anime_multiverse.djinn_gui.mastery": "Mastery"
+ "anime_multiverse.djinn_gui.mastery": "Mastery",
+ "anime_multiverse.djinn_gui.magicules": "Magicules",
+ "anime_multiverse.djinn_gui.strain": "Strain",
+ "anime_multiverse.djinn_gui.step.call": "[{0}] Call your Djinn",
+ "anime_multiverse.djinn_gui.step.weapon": "[{0}] Draw the weapon",
+ "anime_multiverse.djinn_gui.step.full": "[{0}] Full Equip",
+ "anime_multiverse.djinn_gui.step.extreme": "[{0}] Extreme Magic",
+ "anime_multiverse.djinn_gui.step.trust": "Next step at Trust {0}",
+ "anime_multiverse.djinn_gui.step.full_wait": "Full Equip in {0}",
+ "anime_multiverse.djinn_gui.step.extreme_wait": "Extreme Magic in {0}",
+ "anime_multiverse.djinn_gui.step.magicules": "Needs {0}% magicules",
+ "anime_multiverse.djinn_gui.step.strain": "Strain too high: rest",
+ "anime_multiverse.djinn_gui.step.charge": "It strikes in {0}",
+ "anime_multiverse.djinn_gui.step.shared": "A shared Djinn"
 }

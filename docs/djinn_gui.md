@@ -50,8 +50,9 @@ Panel 206 x 68 GUI pixels, bottom centre above the status icons (config `anchor`
   the panel.
 * **Summon intro** (28 ticks when the panel first shows or the Djinn changes): the panel unfolds from its middle line, a flash and a ring of light
   leave the medallion, the emblem is scanned in from the top.
-* **Bars** (restyled per magic): Magoi, assimilation, timer (Lesser, Full, Extreme charge), thin Maso lockout and Extreme cooldown bars, a footer with
-  Trust and the recovery times. Each magic gives the bars their own surface and head (below).
+* **Bars** (restyled per magic): Magicules, Strain (assimilation) and Trust, each with its name and number. Notches on the Trust bar where Full Equip
+  (40) and Extreme Magic (70) open. Below them one line says the next step, by the rules of `DjinnPhaseRules.request`. Config
+  `style = "UNNAMED_BARS"` keeps the older bars without names, and their second timer bar. Each magic gives the bars their own surface and head (below).
 * **Dark Djinn**: black-violet panel, gold rim, the Djinn's colour kept in the glow; "Dark" before the name.
 
 ### Per affinity

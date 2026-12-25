@@ -10,7 +10,10 @@ from PIL import Image
 
 SIZE = 256
 PAL = {"navy": ("0b1230", "13204a", "1d3268", "294a8c", "3d66b4"), "iron": ("080a14", "10142a", "191f3a", "252d50", "38426c"), "gold": ("5a3a10", "8f621c", "c4922e", "e8c052", "fdeaa0"),
-       "cloth": ("10256a", "18388e", "2350b6", "3370d8", "5a96f0"), "bolt": ("4f9cff", "8cc6ff", "c8e8ff", "ffffff", "ffffff"), "white": ("8fa4c8", "b4c6e2", "d4e2f4", "f0f6ff", "ffffff")}
+       "cloth": ("10256a", "18388e", "2350b6", "3370d8", "5a96f0"), "bolt": ("4f9cff", "8cc6ff", "c8e8ff", "ffffff", "ffffff"), "white": ("8fa4c8", "b4c6e2", "d4e2f4", "f0f6ff", "ffffff"),
+       "sea": ("0a2c48", "0f4468", "17648f", "2b8cbc", "6cc4e6"), "silk": ("0c4a80", "1566a6", "2486cc", "4aa8e6", "9adcff"), "pearl": ("98a2b4", "c0c8d6", "e0e6ee", "f6f9fc", "ffffff"),
+       "coral": ("b0584e", "d07a68", "eca48c", "f8c8b0", "ffe6d8"), "aqua": ("30c4ff", "7ae2ff", "c0f4ff", "ffffff", "ffffff")}
+GLOWS = {"bolt", "aqua"}
 PAL = {k: [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in v] for k, v in PAL.items()}
 
 
@@ -55,7 +58,7 @@ class Set:
         return u, v
 
     def box(self, piece, a, b, mat, r=(), pivot=None, trim=None, front=None, glow=None, back=None):
-        glow = mat == "bolt" if glow is None else glow
+        glow = mat in GLOWS if glow is None else glow
         (x0, y0, z0), (x1, y1, z1) = a, b
         pivot = pivot or tuple((a[i] + b[i]) / 2 for i in range(3))
         n = lambda d: max(1, round(abs(d)))

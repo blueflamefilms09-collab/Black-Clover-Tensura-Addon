@@ -13,7 +13,7 @@ public final class DjinnGuiConfig {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        STYLE = b.comment("NEW: the themed, animated Djinn panel (frame, emblem and bars follow the Djinn you hold). CLASSIC: the small bar of earlier versions.")
+        STYLE = b.comment("NEW: the themed, animated Djinn panel (frame, emblem and bars follow the Djinn you hold). CLASSIC: the small bar of earlier versions. UNNAMED_BARS: the themed panel with its older bars, without names, numbers and the next-step line.")
                 .defineEnum("style", GuiStyle.NEW);
         ANCHOR = b.comment("Where the NEW panel sits: TOP_LEFT (default since 5.24.0, out of the middle of the screen), TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT or BOTTOM_CENTER (above the status icons, the old place). You can also drag it anywhere in the edit mode (F9).")
                 .defineEnum("anchor", GuiLayout.Anchor.TOP_LEFT);

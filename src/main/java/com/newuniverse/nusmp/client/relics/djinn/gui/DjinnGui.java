@@ -67,6 +67,7 @@ public final class DjinnGui {
             visible = true;
             shownDjinn = d;
             introStart = now;
+            STATE.key = com.newuniverse.nusmp.client.relics.djinn.DjinnKeys.UP.getTranslatedKeyMessage().getString();
         }
         refreshLabels(mc);
         GuiState st = STATE;
@@ -84,6 +85,8 @@ public final class DjinnGui {
         st.coolLeft = Math.max(0f, s.cooldown() - age);
         st.coolMax = DjinnPhaseRules.EXTREME_COOLDOWN;
         st.dark = s.dark();
+        st.lent = s.lent();
+        st.unnamedBars = DjinnGuiConfig.style() == GuiStyle.UNNAMED_BARS;
         st.pulse = s.pulse(gt, partial);
         st.introAge = now - introStart;
         st.time = (gt % 1_000_000L) + partial;

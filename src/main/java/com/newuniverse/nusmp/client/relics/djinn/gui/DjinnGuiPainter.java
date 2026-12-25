@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.client.relics.djinn.gui;
 
+import com.newuniverse.nusmp.relics.djinn.DjinnPhaseRules;
+
 import static com.newuniverse.nusmp.client.relics.djinn.gui.GuiLayout.*;
 
 /**
@@ -15,11 +17,13 @@ public final class DjinnGuiPainter {
 
     private static final String[] TIMES = new String[1801];
     private int phaseKey = -1, footKey = -1, trustKey = -1;
-    private String phaseText = "", footRight = "", trustText = "";
+    private String phaseText = "", footRight = "", trustText = "", stepText = "";
+    private int stepKey = -1;
+    private String stepFor = "";
 
     public void setLabels(GuiLabels l) {
         labels = l == null ? GuiLabels.DEFAULT : l;
-        phaseKey = footKey = trustKey = -1;
+        phaseKey = footKey = trustKey = stepKey = -1;
     }
 
     /** Rectangles the last {@link #paint} handed to the canvas (a cost measure). */
@@ -75,16 +79,98 @@ public final class DjinnGuiPainter {
         k.text(th.subLine, COL_X + k.textWidth(th.nameLine) + 8, TITLE_Y, GuiColor.argb(p.textDim(), 1f));
 
         // phase pips and the phase text
-        for (int i = 1; i <= 4; i++) pip(k, th, st, COL_X + (i - 1) * 10, PIPS_Y + 1, i, at);
+        int pipsY = st.unnamedBars ? PIPS_Y : ROW_PIPS_Y;
+        for (int i = 1; i <= 4; i++) pip(k, th, st, COL_X + (i - 1) * 10, pipsY + 1, i, at);
         int secs = (st.phase == 1 || st.phase >= 3) ? (int) ((st.timeLeft + 19f) / 20f) : -1;
         int key = Math.max(0, Math.min(4, st.phase)) * 10000 + secs + 1;
         if (key != phaseKey) {
             phaseKey = key;
             phaseText = secs >= 0 && st.phase != 4 ? labels.phase[Math.max(0, Math.min(4, st.phase))] + "  " + time(secs) : labels.phase[Math.max(0, Math.min(4, st.phase))];
         }
-        k.text(phaseText, COL_X + 44, PIPS_Y, GuiColor.argb(st.phase > 0 ? p.glow() : p.textDim(), 1f));
+        k.text(phaseText, COL_X + 44, pipsY, GuiColor.argb(st.phase > 0 ? p.glow() : p.textDim(), 1f));
 
-        // bars
+        if (st.unnamedBars) unnamedBars(th, st, at, en);
+        else rows(th, st, at, en);
+    }
+
+    // ---------------------------------------------------------------- the three named bars and the next step
+    private static final String[] PERCENT = new String[101];
+
+    static String percent(int v) {
+        int p = Math.max(0, Math.min(100, v));
+        String t = PERCENT[p];
+        return t != null ? t : (PERCENT[p] = p + "%");
+    }
+
+    /** Magicules, strain and trust, each with its name and number (the time left runs round the medallion and stands beside the phase), and one line for what comes next. */
+    private void rows(GuiTheme th, GuiState st, float at, float en) {
+        Ink k = ink;
+        GuiPalette p = th.pal;
+        row(th, ROW_Y, labels.magicules, st.magoi, p.barA(), p.barB(), at, en, p.text());
+        boolean hot = st.assim >= STRAIN_HOT * 10;
+        row(th, ROW_Y + ROW_STEP, labels.strain, st.assim / 10, hot ? 0xB84040 : GuiColor.mix(0x8A48E0, p.accent(), 0.25f), hot ? 0xFF8070 : GuiColor.mix(0xC890FF, p.glow(), 0.25f), at, en, hot ? 0xFF9080 : p.text());
+        int ty = ROW_Y + 2 * ROW_STEP;
+        row(th, ty, labels.trust, st.trust, 0xB07A28, 0xFFE08A, at, en, p.text());
+        gate(k, ty, DjinnPhaseRules.FULL_TRUST, st.trust);
+        gate(k, ty, DjinnPhaseRules.EXTREME_TRUST, st.trust);
+        k.fill(COL_X, STEP_Y - 2, COL_X + COL_W, STEP_Y - 1, GuiColor.argb(p.rim(), 0.35f));
+        int key = stepKey(st);
+        if (key != stepKey || !st.key.equals(stepFor)) {
+            stepKey = key;
+            stepFor = st.key;
+            stepText = step(st, labels);
+        }
+        k.text(stepText, COL_X, STEP_Y, GuiColor.argb(st.lockLeft > 0f && st.phase < 3 ? 0xFF9080 : p.glow(), 1f));
+    }
+
+    private void row(GuiTheme th, int y, String name, int pct, int a, int b, float at, float en, int numColor) {
+        ink.text(name, COL_X, y, GuiColor.argb(th.pal.textDim(), 1f));
+        GuiBars.draw(ink, th, ROW_BAR_X, y + 1, ROW_BAR_W, 6, pct / 100f, a, b, at, en, true);
+        String n = percent(pct);
+        ink.text(n, COL_X + COL_W - ink.textWidth(n), y, GuiColor.argb(numColor, 1f));
+    }
+
+    /** A notch on the trust bar where a phase opens: gold once reached. */
+    private static void gate(Ink k, int y, int need, int trust) {
+        int x = ROW_BAR_X + ROW_BAR_W * need / 100, c = GuiColor.argb(trust >= need ? 0xFFF2C0 : 0x9098A8, 1f);
+        k.fill(x, y, x + 1, y + 8, c);
+        k.fill(x - 1, y - 1, x + 2, y, c);
+    }
+
+    private static boolean strained(GuiState st) { return st.assim >= 10 * (st.lent ? DjinnPhaseRules.HOUSEHOLD_CAP : DjinnPhaseRules.OWNER_CAP); }
+
+    private static int secs(float ticks) { return ticks > 0f ? (int) ((ticks + 19f) / 20f) : 0; }
+
+    /** Changes whenever {@link #step} could say something else (a cache key: no text is built while nothing changed). */
+    private static int stepKey(GuiState st) {
+        int s = st.phase >= 4 ? secs(st.timeLeft) : st.phase == 3 ? secs(st.coolLeft) : secs(st.lockLeft);
+        return ((((s * 5 + st.phase) * 101 + st.trust) * 101 + st.magoi) * 2 + (strained(st) ? 1 : 0)) * 2 + (st.lent ? 1 : 0);
+    }
+
+    /** The one line that says what comes next, by the same order of rules as {@link DjinnPhaseRules#request}. */
+    static String step(GuiState st, GuiLabels l) {
+        if (st.phase >= 4) return l.stepCharge.replace("{0}", time(secs(st.timeLeft)));
+        if (st.phase == 3) {
+            if (st.coolLeft > 0f) return l.stepExtremeWait.replace("{0}", time(secs(st.coolLeft)));
+            return gated(st, l, DjinnPhaseRules.EXTREME, DjinnPhaseRules.EXTREME_TRUST, l.stepExtreme);
+        }
+        if (st.phase == 2 && st.lent) return l.stepShared;
+        if (strained(st) && (st.lent || st.phase > 0)) return l.stepStrain;
+        if (st.lockLeft > 0f && st.phase != 1) return l.stepFullWait.replace("{0}", time(secs(st.lockLeft)));
+        if (st.phase == 2) return gated(st, l, DjinnPhaseRules.FULL, DjinnPhaseRules.FULL_TRUST, l.stepFull);
+        return gated(st, l, st.phase + 1, 0, st.phase == 1 ? l.stepWeapon : l.stepCall);
+    }
+
+    private static String gated(GuiState st, GuiLabels l, int target, int trust, String go) {
+        if (st.trust < trust) return l.stepTrust.replace("{0}", Integer.toString(trust));
+        int need = (int) Math.ceil(DjinnPhaseRules.requiredFraction(target) * 100 - 1e-6);
+        return st.magoi < need ? l.stepMagicules.replace("{0}", Integer.toString(need)) : go.replace("{0}", st.key);
+    }
+
+    /** The bars as they were before they had names (config style UNNAMED_BARS). */
+    private void unnamedBars(GuiTheme th, GuiState st, float at, float en) {
+        Ink k = ink;
+        GuiPalette p = th.pal;
         GuiBars.draw(k, th, COL_X, MAGOI_Y, COL_W, MAGOI_H, st.magoi / 100f, p.barA(), p.barB(), at, en, true);
         GuiBars.draw(k, th, COL_X, ASSIM_Y, COL_W, ASSIM_H, st.assim / 1000f, GuiColor.mix(0x8A48E0, p.accent(), 0.25f), GuiColor.mix(0xC890FF, p.glow(), 0.25f), at, en, false);
         int ta = st.phase >= 4 ? 0xFF7060 : p.accent(), tb = st.phase >= 4 ? 0xFFF0E8 : p.glow();

@@ -120,6 +120,17 @@ def load_piece(set_dir, piece, body_mat, glow_mat, root=ASSETS):
     return [quad_object(f"{set_dir}_{piece}_{k}", q, m) for k, q, m in ((0, layers[0], body_mat), (2, layers[2], glow_mat)) if q]
 
 
+def load_weapon(djinn, k):
+    """The Djinn's own weapon from the resources (grip at the origin, tip towards +y), scaled by k, body and glow skins."""
+    qs = []
+    for line in open(os.path.join(ASSETS, "weapon_meshes", "djinn_weapon_" + djinn + ".txt"), encoding="utf8"):
+        if line.startswith("qn "):
+            f = list(map(float, line.split()[2:]))
+            qs.append([(f[i] * k, f[i + 1] * k, f[i + 2] * k, f[i + 3] / 128, f[i + 4] / 128) for i in range(0, 32, 8)])
+    img = lambda s: bpy.data.images.load(os.path.join(ASSETS, "textures", "entity", "weapon", "djinn_weapon_" + djinn + s + ".png"))
+    return [quad_object("weapon_0", qs, material("wb", img(""))), quad_object("weapon_2", qs, material("wg", img("_glow"), additive=True, strength=.55))]
+
+
 PIVOT = {"head": (0, 0, 0), "body": (0, 0, 0), "armR": (-5, 2, 0), "armL": (5, 2, 0), "legR": (-1.9, 12, 0), "legL": (1.9, 12, 0)}
 LIMBS = {"head": (-4, -8, -4, 4, 0, 4), "body": (-4, 0, -2, 4, 12, 2), "armR": (-3, -2, -2, 1, 10, 2), "armL": (-1, -2, -2, 3, 10, 2), "legR": (-2, 0, -2, 2, 12, 2), "legL": (-2, 0, -2, 2, 12, 2)}
 # piece: limb, phase it belongs to, delay, the side it flies in from (DjinnArmorLayer.render)

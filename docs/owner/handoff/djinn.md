@@ -1,0 +1,86 @@
+# Djinn rework (lane claude/lane-djinn)
+
+Brief: `docs/owner/prompts/djinn_rework_prompt.md` (section 11 wins). Base: 7.44.0. 
+
+## Slice 0: audit
+
+Pictures looked at: offline renders only (`docs/previews/djinn36/agares_sheet.png`, `docs/djinn_weapon_previews/sheetA.png`, `djinn_gui/phases_baal.png`,
+`djinn_look/djinn_elements.png`, `tiny_djinn/contact_front_side_cast_1.png`). **No Djinn has been seen in a real client yet**: the scene exists
+(`client/debug/DjinnShots.java`, token `[clientshot] [shot-djinn]`) but it only runs in CI, after a push.
+
+### Looks
+
+| Part | What the pictures show | Verdict |
+|---|---|---|
+| Weapons | The silhouettes differ, but the 18 on sheet A carry nearly the same dressing: spiked ring, ribbons, spiked collar, spiked pommel | Biggest gap. Keep each shape, replace the shared dressing with parts of its own |
+| Armour (Agares) | Strong shape, rounded and smooth rather than blocky; the dark form is mostly the same mesh in black | Upgrade: blockier, own dark details |
+| Tiny Djinns | Blocky, characterful, tell each other apart | Keep; make the Lesser Summon do more |
+| HUD panel | Good frame and portrait. Bars have no labels or numbers, "Maso" is not explained | Upgrade (slice 1) |
+| Cast effects | One per element. Strength impact and strike are the same picture; wind impact is almost invisible | Upgrade with the look groups |
+| Menu | None | New (slice 4) |
+| Seal icons | Not looked at | In the client scene |
+
+### Section 3's problems, checked in the code
+
+| # | Result |
+|---|---|
+| 1 wiki numbers | True, and on two pages (05 and 32). Real numbers: light 2,000-5,000, dark 4,000-7,000 (`DamageScaleEvents` passes grade 1 or 2 only; the 6,000 Genesis base is never used). "x25 and half damage" is true (`PowerConfig`), but the per-hit limit is applied after it |
+| 2 twelve seals | True (`spec_adv.py:299`, `spec_q_bosses.py:151`) |
+| 3 bind failure | True, no warning. It takes half the PRICE (12.5% of current EP), not half the EP as the brief says |
+| 4 trust part-time | True, in three places, not one: dismiss, a new Lesser Summon, and logout/death |
+| 5 hard-coded text | True: 73 `Component.literal` calls |
+| 6 advancements | True: `relics/djinn`, `relics/djinn_seals` |
+| 7 admin commands | True |
+| Dark Djinn explained? | Not on any wiki page |
+| Evolved / Ultimate Djinn skill | None found in `WeaponSkill` / `WeaponSkillRules` |
+
+## Slice 3, first part (no owner's yes needed)
+
+- REPLACED: wiki pages 05 and 32 (true numbers; steps, prices, trust, assimilation, dark Djinn, sharing).
+- REPLACED: trust time under 30 s is kept over a dismiss, a new summon, logout and death. It still resets when the Djinn is released. A bug fix, so no setting.
+- NEW admin commands: `/multiverse djinn trust <player> <0-100>`, `assim <player> <0-100>`, `cooldowns clear <player>`.
+- KEPT: every price, limit, id, saved value and asset.
+- COST: none per tick, no packets, no entities.
+
+- REPLACED text: "Twelve Seals of the Djinn" is now "The First Twelve Seals" (advancement and both quests; same ids, same criteria).
+- NEW advancement `relics/djinn_seals_all` "Every Voice Answers": all 36 seals, held at any time. It gives no XP until the owner names a number.
+  `gen_advancements.py` could not run on this PC (it does not know the vanilla items here), so the JSON was written by hand and compared with
+  `build_json(spec)`: equal for both files.
+
+Still to do in slice 3: language keys for the hard-coded text, Seal and vessel tooltips, `say` and `hints reset`
+(they belong to slices 5 and 6).
+
+## Slice 1: the panel (the owner said "it's good", 2026-12-25)
+
+- REPLACED (default): the three unnamed bars, the "Mastery" figure and the second timer bar. Now: Magicules, Strain and Trust by name and number, notches where
+  Full Equip (40) and Extreme Magic (70) open, and one next-step line that follows `DjinnPhaseRules.request`. Same size as before.
+- KEPT: the frame, medallion, colours and every other part; config `style = "UNNAMED_BARS"` gives the old bars, `CLASSIC` the small bar.
+- "Strain" is assimilation. COST: no packet, no tick work; the text is built only when it changes.
+
+## Waiting for the owner's yes
+
+**The new armours and summonings** (samples for slice 2; all Blender previews, nothing of it is in the resources or the game yet).
+- Baal, third version. The owner on the second: the summoning and the outfit are "amazing", but the wheel and wings clipped. Now the wheel is centred on
+  the body, the wings hang on its hub, behind it, and the lance is in hand: the bolt hits its tip and runs down the shaft. 1,494 quads.
+- Vinea, first version: water bending with the trident, a crescent moon behind her, fin wings. 1,416 quads.
+- Tools: `tools/relics/djinn_blocky*.py` (models made by script, the fallback of the Blender rule), `tools/blender/djinn/film.py` (the shared stage) and one
+  `act_<djinn>.py` per summoning. The old side of the films leaves out the game's burst and particles.
+- `docs/owner/djinn_summons.md`: one summoning idea for each of the 36, still to be agreed.
+
+**XP of "Every Voice Answers"**: none until the owner picks a number (the twelve-seal one gives 400).
+
+Found on the way: `tools/gui/preview_djinn_gui.py` compiles the panel from the sources alone, and `Djinn` now reaches `BelialConfig` (NeoForge), so the tool
+probably no longer runs. Seen in the copy, not tried on the tool itself.
+
+## The owner's new wishes (voice, 2026-12-25; added to the brief)
+
+1. **Armour and equip animation (slices 2 and 7):** redesign the armour style to match the mod's newest armours, and remake the equip and unequip animations.
+   Show the owner a video, old beside new, before anything goes in. (They called it a recommendation, not an order.)
+2. **Powers (with the look groups):** no flat PNG effects. Each power is real 3D and shows its element, aspect or concept in action.
+3. **Tiny Djinns:** each one unique, with a real use. At the start they mostly hit with their own weapon, in their element's damage type; their
+   abilities open with mastery. The mastery numbers and the damage are the owner's to approve.
+4. **Voice lines (last, "towards the end", "maybe"):** research on video how each Djinn sounds in the anime, see which of the 36 can be found, then give
+   them simple lines. This opens the brief's "no new audio" (section 7) again: ask about size and tool then. The lines and voices are our own; no clip
+   of the anime and no copy of an actor's voice.
+5. **Summoning (2026-12-25):** every Djinn's summoning acts out its own element or concept, weapon in hand (a music Djinn really plays; water is bent round
+   the body). Sound effects come after all the reworks.

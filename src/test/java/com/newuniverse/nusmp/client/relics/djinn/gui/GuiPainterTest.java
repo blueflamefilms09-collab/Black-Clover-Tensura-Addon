@@ -194,6 +194,46 @@ class GuiPainterTest {
     }
 
     @Test
+    void theNextStepLineFollowsTheRules() {
+        GuiLabels l = GuiLabels.DEFAULT;
+        assertEquals("[J] Call your Djinn", DjinnGuiPainter.step(state(0, 0f), l));
+        assertEquals("[J] Draw the weapon", DjinnGuiPainter.step(state(1, 0f), l));
+        GuiState s = state(2, 0f);
+        s.key = "Y";
+        assertEquals("Next step at Trust 40", DjinnGuiPainter.step(s, l));
+        s.trust = 40;
+        assertEquals("[Y] Full Equip", DjinnGuiPainter.step(s, l));
+        s.magoi = 5;
+        assertTrue(DjinnGuiPainter.step(s, l).startsWith("Needs "), "an empty bar is named, not refused without a word");
+        s.lockLeft = 3200;
+        assertEquals("Full Equip in 2:40", DjinnGuiPainter.step(s, l));
+        s.assim = 1000;
+        assertEquals("Strain too high: rest", DjinnGuiPainter.step(s, l));
+        s.lent = true;
+        assertEquals("A shared Djinn", DjinnGuiPainter.step(s, l));
+        GuiState f = state(3, 0f);
+        assertEquals("Next step at Trust 70", DjinnGuiPainter.step(f, l));
+        f.trust = 70;
+        f.magoi = 100;
+        assertEquals("[J] Extreme Magic", DjinnGuiPainter.step(f, l));
+        f.coolLeft = 5400;
+        assertEquals("Extreme Magic in 4:30", DjinnGuiPainter.step(f, l));
+    }
+
+    @Test
+    void theOlderBarsAreStillThereBehindTheSetting() {
+        GuiTheme th = GuiTheme.of(Djinn.BAAL, false);
+        for (int ph = 0; ph <= 4; ph++) {
+            GuiState s = state(ph, 50f);
+            long named = paint(th, s).hash;
+            s.unnamedBars = true;
+            Rec r = paint(th, s);
+            assertNotEquals(named, r.hash);
+            assertTrue(r.minX >= 0 && r.maxX <= GuiLayout.W && r.minY >= 0 && r.maxY <= GuiLayout.H);
+        }
+    }
+
+    @Test
     void labelsComeFromTheLangLookupWithFallbacks() {
         GuiLabels l = GuiLabels.from((k, fb) -> k.endsWith("phase.3") ? "Equipement" : fb);
         assertEquals("Equipement", l.phase[3]);

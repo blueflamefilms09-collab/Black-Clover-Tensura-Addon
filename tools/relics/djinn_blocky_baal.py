@@ -93,6 +93,7 @@ def build(s):
     B("backdrop", (-2.6, -2.6, -.8), (2.6, 2.6, .8), "gold")
     B("backdrop", (-2.6, -2.6, -.7), (2.6, 2.6, .7), "gold", (("z", 45),))
     B("backdrop", (-1.5, -1.5, -1.2), (1.5, 1.5, 1.2), "bolt")
+    B("backdrop", (-1.9, -1.9, .8), (1.9, 1.9, 2.8), "iron", trim="gold")                                # the mount the wings hang on, behind the wheel
     B("drum", (-1.6, -16.2, -1.3), (1.6, -13, 1.3), "navy", trim="gold")
     B("drum", (-1.1, -15.7, -1.6), (1.1, -13.5, 1.6), "white")
     B("drum", (-.5, -15.1, -1.9), (.5, -14.1, 1.9), "bolt")

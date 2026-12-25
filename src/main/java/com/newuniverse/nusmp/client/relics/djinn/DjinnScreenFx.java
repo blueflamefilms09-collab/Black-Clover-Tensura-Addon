@@ -58,7 +58,7 @@ public final class DjinnScreenFx {
         // ---- the panel: the themed, animated one (client config style NEW, the default), or the classic bar below (style CLASSIC)
         boolean show = s.phase() > 0 || s.lockNow(gt) > 0 || s.cooldownNow(gt) > 0 || now - s.since() < 60;
         if (!show) { DjinnGui.hide(); return; }
-        if (DjinnGuiConfig.style() == GuiStyle.NEW) { DjinnGui.render(g, mc, s, d, gt, partial); return; }
+        if (DjinnGuiConfig.style() != GuiStyle.CLASSIC) { DjinnGui.render(g, mc, s, d, gt, partial); return; }
         DjinnGui.hide();
         if (com.newuniverse.nusmp.client.ui.move.GuiMove.hidden(DjinnGui.MOVE_ID)) return;
         int cx = g.guiWidth() / 2 - 118 / 2 - 3, cy = g.guiHeight() - 66 - 12;                  // the classic bar's box (see classicBar); GUI Move can drag it like the themed panel
