@@ -117,3 +117,5 @@ Blackwhip swing; the named Overdrive combos; the Deku Overlay skin, jaw mask and
 Danger Sense warning (REPLACED on the owner's word): no 3D bolt in the world; a bolt on the holder's own screen only, toward the side of the danger.
 
 Smokescreen cloud REPLACED to match the approved picture: up to 96 round lumpy puffs, one quad each (was 192 see-through cubes), texture textures/particle/ofa_puff.png.
+
+Gearshift and Overdrive looks rebuilt toward the approved pictures: blue outline on the player model (new client/ofa/OfaGlowLayer, 432 quads for a glowing player), cyan hair spikes, foot flames, three streaks; Overdrive adds a brighter outline, red arm, three turning rings, sparks.

@@ -112,11 +112,21 @@ public final class OfaLayer extends AbstractVfxLayer {
                 float t = (ctx.level.getGameTime() + ctx.partialTick) * 0.4f;
                 Vector3f back = new Vector3f(Mth.sin(yaw * Mth.DEG_TO_RAD), 0, -Mth.cos(yaw * Mth.DEG_TO_RAD)), side = new Vector3f(-back.z, 0, back.x);
                 var mc = net.minecraft.client.Minecraft.getInstance();
-                if (!(mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId()))
-                    for (int n = 0; n < 6; n++) mesh.cube(new Vector3f(at).add(Mth.cos(n * 1.05f + t) * 0.3f, 1.95f + 0.1f * Mth.sin(t * 2 + n), Mth.sin(n * 1.05f + t) * 0.3f), 0.035f, 0xFF4FA8FF);
+                com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), false);
+                if (!(mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId())) {
+                    for (int n = 0; n < 14; n++)                              // the hair stands up in cyan spikes
+                        mesh.bar(new Vector3f(at).add(Mth.cos(n * 0.9f) * 0.2f, 1.95f, Mth.sin(n * 0.9f) * 0.2f), new Vector3f(at).add(Mth.cos(n * 0.9f) * 0.34f, 2.15f + 0.07f * ((n * 5) % 3) + 0.04f * Mth.sin(t * 3 + n), Mth.sin(n * 0.9f) * 0.34f), 0.035f, n % 3 == 0 ? 0xFFE0FBFF : 0xFF66E6FF);
+                    for (int n = 0; n < 12; n++) {                            // blue flame cubes lick up from the feet
+                        float up = (t * 0.25f + n / 12f) % 1f;
+                        mesh.cube(new Vector3f(at).add(Mth.cos(n * 2.4f) * 0.42f, up * 1.3f, Mth.sin(n * 2.4f) * 0.42f), 0.07f * (1f - up * 0.6f), up < 0.5f ? 0xCC4FA8FF : 0xAAA8E4FF);
+                    }
+                }
                 Vector3f a = new Vector3f(at).add(0, 0.9f, 0).add(new Vector3f(back).mul(0.35f)), b = new Vector3f(a).add(new Vector3f(back).mul(0.7f * inst.power + 0.3f)).add(new Vector3f(side).mul(0.3f)), c = new Vector3f(b).add(new Vector3f(back).mul(1.2f * inst.power));
-                mesh.bar(a, b, 0.02f, 0xFF4FA8FF);
-                mesh.bar(b, c, 0.02f, 0xFF4FA8FF);
+                for (int n = 0; n < 3; n++) {                                 // three sharp streaks behind, each with a hard corner
+                    Vector3f lift = new Vector3f(side).mul((n - 1) * 0.28f).add(0, (n - 1) * 0.35f, 0);
+                    mesh.bar(new Vector3f(a).add(lift), new Vector3f(b).add(lift), 0.04f - 0.008f * n, 0xDD4FA8FF);
+                    mesh.bar(new Vector3f(b).add(lift), new Vector3f(c).add(lift), 0.022f, 0xAA8FD0FF);
+                }
             }
             case OfaRules.FX_SHIFT -> {                                       // a blue line with two hard corners to what was shifted
                 Vector3f to = ctx.rel(inst.to(ctx)), one = new Vector3f(at).lerp(to, 0.35f).add(0, 0.4f, 0), two = new Vector3f(at).lerp(to, 0.7f).add(0, -0.3f, 0);
@@ -129,6 +139,19 @@ public final class OfaLayer extends AbstractVfxLayer {
                 float yaw = inst.followYaw(ctx);
                 if (Float.isNaN(yaw)) return;
                 Vector3f back = new Vector3f(Mth.sin(yaw * Mth.DEG_TO_RAD), 0, -Mth.cos(yaw * Mth.DEG_TO_RAD)), right = new Vector3f(-Mth.cos(yaw * Mth.DEG_TO_RAD), 0, -Mth.sin(yaw * Mth.DEG_TO_RAD));
+                com.newuniverse.nusmp.client.ofa.OfaGlowLayer.glow(inst.payload.followEntity(), true);
+                float spin = (ctx.level.getGameTime() + ctx.partialTick) * 0.35f;
+                for (int ring = 0; ring < 3; ring++) {                        // broken light-blue rings turn round the body
+                    float rr = 0.95f + 0.2f * (ring % 2), y = 0.25f + 0.75f * ring;
+                    for (int n = 0; n < 12; n++) {
+                        float a0 = spin * (ring % 2 == 0 ? 1 : -1) + n * Mth.TWO_PI / 12, a1 = a0 + 0.34f;
+                        mesh.bar(new Vector3f(at).add(Mth.cos(a0) * rr, y, Mth.sin(a0) * rr), new Vector3f(at).add(Mth.cos(a1) * rr, y, Mth.sin(a1) * rr), 0.045f, n % 3 == 0 ? 0xEEE8FBFF : 0xCC7FD4FF);
+                    }
+                }
+                for (int n = 0; n < 18; n++) {                                // red sparks off the burning arm's side, blue ones everywhere
+                    float up = (spin * 0.12f + n / 18f) % 1f, a = n * 2.4f;
+                    mesh.cube(new Vector3f(at).add(Mth.cos(a) * (0.5f + up * 0.4f), up * 2.4f, Mth.sin(a) * (0.5f + up * 0.4f)), 0.075f * (1f - up * 0.7f), n % 4 == 0 ? 0xDDFF6A5A : 0xCC8FDCFF);
+                }
                 Vector3f from = new Vector3f(at).add(0, 1.1f, 0).add(new Vector3f(back).mul(0.45f));
                 mesh.bar(from, new Vector3f(from).add(new Vector3f(back).mul(2.6f)), 0.09f, 0x884FA8FF);
                 mesh.bar(from, new Vector3f(from).add(new Vector3f(back).mul(2.6f)), 0.035f, 0xFFE8F4FF);
