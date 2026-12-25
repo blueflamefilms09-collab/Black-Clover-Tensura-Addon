@@ -18,9 +18,9 @@ import net.minecraft.world.level.Level;
 public final class NUGameRules {
     private NUGameRules() {}
 
-    public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST, OFA_POSES,
+    public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST, OFA_POSES, HCHH_ICE_BLOCKS, HCHH_HEAT_PENALTY,
             FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER, THREAT_MATCH, EARNED_STAIRS, DUNGEON_NO_FLIGHT, BLACK_CAT_FAST_EVOLVE;
-    public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT, OVERSTAY_MINUTES;
+    public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, HCHH_MAX_ICE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT, OVERSTAY_MINUTES;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
 
     private static GameRules.Key<GameRules.BooleanValue> OWN_RINGS, OFA_ONE_HOLDER;
@@ -76,6 +76,9 @@ public final class NUGameRules {
         SPELL_COOLDOWN_PERCENT = GameRules.register("nusmpSpellCooldownPercent", c, GameRules.IntegerValue.create(COOLDOWN_DEFAULT));
         OFA_ONE_HOLDER = GameRules.register("nusmpOneForAllOneHolder", c, GameRules.BooleanValue.create(true));
         OFA_POSES = GameRules.register("nusmpOneForAllPoses", c, GameRules.BooleanValue.create(true));   // false = no body moves, as before
+        HCHH_ICE_BLOCKS = GameRules.register("nusmpHchhIceBlocks", c, GameRules.BooleanValue.create(true));   // false = Half-Cold Half-Hot places no real ice
+        HCHH_HEAT_PENALTY = GameRules.register("nusmpHchhHeatPenalty", c, GameRules.BooleanValue.create(true));   // false = no effects in the cold and hot zones
+        HCHH_MAX_ICE = GameRules.register("nusmpHchhMaxIce", c, GameRules.IntegerValue.create(2000));   // real ice blocks on the whole server
         NEW_ORDER = GameRules.register("nusmpNewOrder", c, GameRules.BooleanValue.create(true));   // New Order / Themis: false = the skills do nothing (the server setting newOrder must be on too)
         THREAT_MATCH = GameRules.register("nusmpThreatMatch", c, GameRules.BooleanValue.create(true));   // 7.27.0: false = dungeon monsters are the same for every player (the server setting threatMatch.enabled must be on too)
         EARNED_STAIRS = GameRules.register("nusmpEarnedStairs", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = dungeon stairs are never sealed (the server setting noSkipping.earnedStairs must be on too)

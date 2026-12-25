@@ -538,7 +538,34 @@ def append_ofa():
     print("appended", len(OFA_CLIPS), "One For All clips to", path)
 
 
+# ---- Half-Cold Half-Hot (python tools/gen_cast_animations.py --append-hchh). Right arm is ice, left arm is fire. ----
+HCHH_CLIPS = {
+    "hchh_path": _strike({"right_leg": (-55, 0, 0), "right_arm": (-30, 0, 20)}, {"right_leg": (-10, 0, 0), "right_arm": (15, 0, 40), "left_arm": (10, 0, -25), "head": (15, 0, 0)}, 0.45, 0.65),
+    "hchh_wall": _strike({"right_arm": (20, 0, 15), "left_leg": (-20, 0, 0)}, {"right_arm": (-145, 0, 10), "left_arm": (20, 0, -20), "left_leg": (-35, 0, 0), "right_leg": (30, 0, 0)}, 0.45, 0.70),
+    "hchh_grip": _strike({"right_arm": (-40, 0, 25)}, {"right_arm": (-90, -5, 0), "left_arm": (15, 0, -20), "left_leg": (-25, 0, 0), "right_leg": (22, 0, 0)}, 0.55, 0.75),
+    "hchh_stream": _ofa((0.0, {"left_arm": (-30, 0, -20)}), (0.15, {"left_arm": (-92, 8, 0), "right_arm": (15, 0, 25), "left_leg": (-22, 0, -6), "right_leg": (20, 0, 6)}),
+                        (1.40, {"left_arm": (-92, 8, 0), "right_arm": (15, 0, 25), "left_leg": (-22, 0, -6), "right_leg": (20, 0, 6)}), (1.60, {})),
+    "hchh_jet": _strike({"left_arm": (-45, 0, -15)}, {"left_arm": (55, 0, -20), "right_arm": (-60, 0, 10), "left_leg": (25, 0, 0), "right_leg": (-20, 0, 0)}, 0.50, 0.70),
+    "hchh_warm": _ofa((0.0, {}), (0.20, {"left_arm": (-55, 45, 0), "right_arm": (-55, -45, 0), "head": (20, 0, 0)}), (0.75, {"left_arm": (-55, 45, 0), "right_arm": (-55, -45, 0), "head": (20, 0, 0)}), (0.95, {})),
+}
+
+
+def append_hchh():
+    """Adds (or refreshes) only the hchh_* clips."""
+    path = os.path.normpath(OUT)
+    with open(path) as f:
+        data = json.load(f)
+    data["animations"].update(HCHH_CLIPS)
+    with open(path, "w", newline="\n") as f:
+        json.dump(data, f, indent=1)
+        f.write("\n")
+    print("appended", len(HCHH_CLIPS), "Half-Cold Half-Hot clips to", path)
+
+
 def main():
+    if "--append-hchh" in sys.argv:
+        append_hchh()
+        return
     if "--append-ofa" in sys.argv:
         append_ofa()
         return

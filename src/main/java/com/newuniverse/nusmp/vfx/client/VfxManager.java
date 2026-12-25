@@ -321,6 +321,7 @@ public final class VfxManager {
         // The 52 approved effects of the Gacha followers' kits, played from baked files (docs/owner/handoff/gacha-skills.md).
         register(new com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.OfaLayer());
+        register(new com.newuniverse.nusmp.vfx.client.layer.HchhLayer());
     }
 
     public void register(AbstractVfxLayer layer) { for (VfxShape s : layer.shapes()) layers.put(s, layer); }

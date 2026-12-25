@@ -606,7 +606,10 @@ public enum VfxShape {
     FOLLOWER_FX,
 
     // ---- One For All (docs/owner/mha/one_for_all), appended after NEW_ORDER, drawn by vfx.client.layer.OfaLayer: the seed is the phase (skill.ofa.OfaRules.FX_*). Looks only.
-    ONE_FOR_ALL;
+    ONE_FOR_ALL,
+
+    // ---- Half-Cold Half-Hot (docs/owner/mha/half_cold_half_hot), drawn by vfx.client.layer.HchhLayer: the seed is the phase (skill.hchh.HeatRules.FX_*). Looks only.
+    HALF_COLD_HALF_HOT;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

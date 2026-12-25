@@ -135,6 +135,7 @@ public final class GuiMoveRegistry {
         hud("devil_hud", "Devil Contract HUD", How.LAYER, new Place(1, false, true, 0, 0), 6, 164, 92, "client/devil/DevilClient.java");
         hud("order_seals", "New Order seals", How.BEGIN, BL, 8, 208, 58, "client/neworder/OrderClient.java");
         hud("ofa_hud", "One For All display", How.BEGIN, TL, 8, 112, 28, "client/ofa/OfaHud.java", "client/ofa/OfaClient.java");
+        hud("hchh_hud", "Half-Cold Half-Hot heat bar", How.BEGIN, BL, 6, 120, 63, "client/hchh/HchhClient.java");
         hud("saiyan_hud", "Saiyan HUD", How.LAYER, BR, 6, 150, 64, "client/saiyan/SaiyanClient.java");
         hud("doubles_stack", "Real Double stack", How.LAYER, new Place(0, false, false, 0, 124), 6, 116, 82, "client/doublesui/DoublesClient.java", "client/doublesui/DoublesOverlay.java");
         // ---------------- panels of screens (centred by default)

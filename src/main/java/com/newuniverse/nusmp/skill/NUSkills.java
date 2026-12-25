@@ -372,4 +372,6 @@ public final class NUSkills {
     public static final DeferredHolder<ManasSkill, OneForAllSkill> ONE_FOR_ALL = SKILLS.register("one_for_all", OneForAllSkill::new);
     public static final DeferredHolder<ManasSkill, OneForAllPlusSkill> ONE_FOR_ALL_PLUS_ULTRA = SKILLS.register("one_for_all_plus_ultra", OneForAllPlusSkill::new);
     public static final DeferredHolder<ManasSkill, LastEmbersSkill> LAST_EMBERS = SKILLS.register("last_embers", LastEmbersSkill::new);
+    // Half-Cold Half-Hot (lane MHA, docs/owner/mha/half_cold_half_hot), appended last.
+    public static final DeferredHolder<ManasSkill, HalfColdHalfHotSkill> HALF_COLD_HALF_HOT = SKILLS.register("half_cold_half_hot", HalfColdHalfHotSkill::new);
 }

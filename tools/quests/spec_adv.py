@@ -889,6 +889,15 @@ for _p, _from, _title, _desc, _icon, _crit_, _frame in [
     ("ofa_overdrive", "ofa", "Overdrive", "\"One hundred and twenty percent.\" Use Overdrive.", "minecraft:fire_charge", ev("ofa.deed", 1, "overdrive"), "goal"),
     ("ofa_overlay", "ofa", "Still Moving", "\"My body may stop. It won't.\" Use Deku Overlay.", "minecraft:vine", ev("ofa.deed", 1, "overlay"), "goal"),
 ]:
+    add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60, "challenge": 150}[_frame])
+
+# Half-Cold Half-Hot (first part). Events: "hchh.deed|<move or rebound>" (skill.HalfColdHalfHotSkill).
+for _p, _from, _title, _desc, _icon, _crit_, _frame in [
+    ("hchh", "say_the_word", "Two Halves", "\"It's my power, not his.\" Get Half-Cold Half-Hot.", "minecraft:blue_ice", ev("skill.acquired", 1, "half_cold_half_hot"), "goal"),
+    ("hchh_path", "hchh", "Ice Rink", "\"Keep up.\" Skate out on an Ice Path.", "minecraft:ice", ev("hchh.deed", 1, "ice_path"), "task"),
+    ("hchh_grip", "hchh", "Cold Feet", "\"You're not going anywhere.\" Hold a foe with Frost Grip.", "minecraft:powder_snow_bucket", ev("hchh.deed", 1, "frost_grip"), "task"),
+    ("hchh_rebound", "hchh", "The Other Side Too", "\"It's your power, isn't it?\" Land a Rebound.", "minecraft:fire_charge", ev("hchh.deed", 1, "rebound"), "goal"),
+]:
     add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60}[_frame])
 
 import adv_layout  # noqa: E402  4.101.0: split the one tall tree over themed tabs (ADV_LAYOUT=classic keeps the old single tree)

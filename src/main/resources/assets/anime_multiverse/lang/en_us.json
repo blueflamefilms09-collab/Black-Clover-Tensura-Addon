@@ -24022,5 +24022,20 @@
   "gamerule.nusmpUseLastEmbers": "Last Embers",
   "gamerule.nusmpUseOneForAllPlusUltra": "One For All: Plus Ultra",
   "key.anime_multiverse.ofa_screen": "One For All: screen",
-  "gui_move.element.ofa_hud": "One For All display"
+  "gui_move.element.ofa_hud": "One For All display",
+  "anime_multiverse.skill.half_cold_half_hot": "Half-Cold Half-Hot",
+  "anime_multiverse.skill.half_cold_half_hot.description": "Unique. Right side ice, left side fire. Tap uses the move, hold makes it bigger, sneak and press uses the other side's twin. Ice moves chill your body, fire moves heat it: stay near the middle for a bonus, or lean one way and hit back with the other side for a Rebound. Moves: Ice Path, Ice Wall, Frost Grip, Flame Stream (hold at 25%: Wall of Flames), Flame Jet, Warmth.",
+  "gamerule.nusmpHchhIceBlocks": "Half-Cold Half-Hot places real ice",
+  "gamerule.nusmpHchhHeatPenalty": "Half-Cold Half-Hot overheating penalties",
+  "gamerule.nusmpHchhMaxIce": "Half-Cold Half-Hot: most ice blocks on the server",
+  "gamerule.nusmpUseHalfColdHalfHot": "Skill: Half-Cold Half-Hot",
+  "advancement.anime_multiverse.mha.hchh.title": "Two Halves",
+  "advancement.anime_multiverse.mha.hchh.desc": "\"It's my power, not his.\" Get Half-Cold Half-Hot.",
+  "advancement.anime_multiverse.mha.hchh_path.title": "Ice Rink",
+  "advancement.anime_multiverse.mha.hchh_path.desc": "\"Keep up.\" Skate out on an Ice Path.",
+  "advancement.anime_multiverse.mha.hchh_grip.title": "Cold Feet",
+  "advancement.anime_multiverse.mha.hchh_grip.desc": "\"You're not going anywhere.\" Hold a foe with Frost Grip.",
+  "advancement.anime_multiverse.mha.hchh_rebound.title": "The Other Side Too",
+  "advancement.anime_multiverse.mha.hchh_rebound.desc": "\"It's your power, isn't it?\" Land a Rebound.",
+  "gui_move.element.hchh_hud": "Half-Cold Half-Hot heat bar"
 }

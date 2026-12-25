@@ -47,5 +47,6 @@
   "gui_move.element.saiyan_hud": "Saiyan HUD",
   "gui_move.element.doubles_stack": "Real Double stack",
   "gui_move.element.order_seals": "New Order seals",
-  "gui_move.element.ofa_hud": "One For All display"
+  "gui_move.element.ofa_hud": "One For All display",
+  "gui_move.element.hchh_hud": "Half-Cold Half-Hot heat bar"
 }

@@ -143,3 +143,10 @@ Body moves (owner asked): 19 ofa_* clips on the cast-animation system (tools/gen
 Owner: effects must be attached to the body, not an aura round it. Cowl, Gearshift, Overlay (incl. its whips) and Fa Jin are now drawn on the player model parts; Blackwhip leaves the drawn hand.
 Edge colour and Feint after-images adjusted after the refilm.
 Server smoke run for the body moves and game rule nusmpOneForAllPoses.
+
+## Half-Cold Half-Hot, part 1 (design: docs/owner/mha/half_cold_half_hot)
+New: Unique `half_cold_half_hot` with body heat (-100..+100, Rebound, zone penalties), Ice Path (+ramp), Ice Wall (+dome, stairs), Frost Grip, Flame Stream (+Wall of Flames), Flame Jet (dash, launch), Warmth; real ice that melts and survives a crash (`HchhIce`); heat bar; 6 body moves; 4 advancements.
+Admin: `/skilltest grant <player> half_cold_half_hot`, `/shoto heat|info|melt`; game rules `nusmpUseHalfColdHalfHot`, `nusmpHchhIceBlocks`, `nusmpHchhHeatPenalty`, `nusmpHchhMaxIce`. Self-test `skill.hchh`.
+Not built: Split screen, passives, Heaven-Piercing Wall, Jet Kindling, Hell Spider, Heatwave, Phosphor and its moves, burn/frost on the body, obtain paths, theft setting.
+Also fixed: `tools/quests/spec_adv.py` crashed on an OFA "challenge" frame. Still broken: running `gen_advancements.py` would delete 12 committed arc advancements, so these four were written by hand.
+Changelog text: "Half-Cold Half-Hot, first part: ice on the right, fire on the left, and a body heat bar between them."

@@ -109,7 +109,48 @@ final class OfaFilm {
         if (skills.getSkill(skill.getRegistryName()).isEmpty()) skills.learnSkill(skill.createDefaultInstance(), Component.empty());
     }
 
+    /** Half-Cold Half-Hot, move by move (commit token [shot-hchhfilm]); the same camera and frames. */
+    private static final boolean HCHH = "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE"));
+
+    private static void hchh(ServerPlayer p, int move, boolean held, boolean sneak) {
+        var i = com.newuniverse.nusmp.skill.HalfColdHalfHotSkill.of(p);
+        if (i == null) return;
+        var skill = i.getSkill();
+        i.setCoolDown(0, move);
+        p.setShiftKeyDown(sneak);
+        skill.onPressed(i, p, 0, move);
+        if (held) skill.onHeld(i, p, 12, move);
+        skill.onRelease(i, p, held ? 12 : 0, 0, move);
+        p.setShiftKeyDown(false);
+        i.getOrCreateTag().putInt("HchhPart", move);
+        i.markDirty();
+    }
+
+    private static void hchhScript() {
+        clip("01_ice_path", 80, 14, 8).at(8, p -> hchh(p, 0, false, false));
+        clip("02_ice_path_ramp", 70, 14, 6).at(8, p -> hchh(p, 0, true, false));
+        clip("03_ice_wall", 55, 10, 3).at(8, p -> hchh(p, 1, false, false));
+        clip("04_ice_dome_and_fire_melts_it", 80, 14, 0).at(8, p -> hchh(p, 1, true, false));
+        clip("05_frost_grip_feet", 60, 8, 2).at(3, p -> foe(p, "^ ^ ^4")).at(15, p -> hchh(p, 2, false, false));
+        clip("06_frost_grip_full", 60, 8, 2).at(3, p -> foe(p, "^ ^ ^4")).at(15, p -> hchh(p, 2, true, false));
+        clip("07_flame_stream", 55, 11, 4).at(3, p -> { foe(p, "^ ^ ^6"); foe(p, "^1 ^ ^8"); }).at(12, p -> hchh(p, 3, false, false));
+        clip("08_wall_of_flames", 55, 14, 4).at(3, p -> { foe(p, "^ ^ ^6"); foe(p, "^3 ^ ^6"); foe(p, "^-3 ^ ^6"); }).at(14, p -> hchh(p, 3, true, false));
+        clip("09_flame_jet_dash", 55, 16, 6).at(2, p -> survive(p)).at(12, p -> hchh(p, 4, false, false));
+        clip("10_flame_jet_launch", 70, 14, 2).at(2, p -> survive(p)).at(10, p -> hchh(p, 4, true, false));
+        clip("11_warmth", 50, 6, 0).at(10, p -> hchh(p, 5, false, false));
+        clip("12_warmth_ring", 70, 14, 0).at(10, p -> hchh(p, 5, true, false));
+        clip("13_overheated_and_rebound", 80, 9, 2).at(2, p -> { com.newuniverse.nusmp.skill.HchhHeat.set(p, -90); foe(p, "^ ^ ^5"); i(p); }).at(30, p -> hchh(p, 3, false, false));
+    }
+
+    private static void i(ServerPlayer p) {
+        var i = com.newuniverse.nusmp.skill.HalfColdHalfHotSkill.of(p);
+        if (i == null) return;
+        i.getOrCreateTag().putInt("HchhPart", 3);
+        i.markDirty();
+    }
+
     private static void script() {
+        if (HCHH) { hchhScript(); return; }
         clip("01_full_cowl", 60, 5, 0).at(10, p -> toggle(p, true));
 
         var chain = clip("02_smash_punch_kick_uppercut_headbutt", 112, 8, 2);
@@ -178,6 +219,11 @@ final class OfaFilm {
         p.getAbilities().flying = false;
         p.onUpdateAbilities();
         p.setHealth(p.getMaxHealth());
+        if (HCHH) {
+            run(p, "skilltest grant @s half_cold_half_hot", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "difficulty easy", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "attribute @s tensura:max_magicule base set 100000000");
+            com.newuniverse.nusmp.skill.HchhIce.melt(p.server, null, null, null, -1);
+            com.newuniverse.nusmp.skill.HchhHeat.set(p, 0);
+        }
         run(p, "kill @e[type=!minecraft:player]", "title @s clear", "effect clear @s", "tp @s " + x + " " + y + " " + z + " 0 5", "clear @s");
     }
 
