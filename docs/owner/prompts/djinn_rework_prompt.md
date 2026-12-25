@@ -187,8 +187,8 @@ Voices. "Wiki" = personality from the English wiki. "Ours" = our own character, 
 | Murmur | Ours | Drum-beat speech, speaks of the dead softly |
 
 Also not found as canon Djinns in the wiki list we fetched: Marchosias, Sitri, Bifron, Buer, Andrealphus, Kimaris, Amdusias, Decarabia,
-Seere, Andromalius, Haagenti, Furcas, Balam, Camio, Murmur. Affinities that differ from the wiki (mod vs wiki, **do not change without a
-yes**): Agares Water/Strength, Vassago Water/Sound, Valefor Lightning/Water, Zepar Strength/Sound, Furfur Sound/Light, Vepar
+Seere, Andromalius, Haagenti, Furcas, Balam, Camio, Murmur. Affinities that differ from the wiki (mod vs wiki, **the owner said yes to
+matching the wiki, see section 11**): Agares Water/Strength, Vassago Water/Sound, Valefor Lightning/Water, Zepar Strength/Sound, Furfur Sound/Light, Vepar
 Water/Lightning, Barbatos Life/Strength, Glasya-Labolas Strength/Lightning, Crocell Water/Light.
 
 ## 8. Looks: weapons, armour, figures, effects, icons, menus
@@ -283,11 +283,11 @@ Each slice:
 4. **Draw Rukh** stays, but hints and guide no longer teach it.
 5. **Old looks** are replaced in place; the old art is kept in `docs/owner/art/`, outside the jar.
 6. **Baal and Bael** stay two Djinns.
-7. **Elements:** the owner leans to matching the Magi wiki ("I really do want to make it as close to the actual anime as possible") for the nine
-   that differ: Agares and Zepar and the others listed in section 7. Check each one against the wiki page again before changing it, and wait for
-   the owner's final yes. If yes: do it together with that Djinn's look group, because its weapon, armour and effects are upgraded there anyway.
-   Keep its name, id and recognisable shape; change colour, effects, weapon acts, lent powers, trait, Extreme Magic type and texts together, so
-   nothing half fits. Furfur's voice (section 7) changes with it. A player who owns one keeps it, with the new powers.
+7. **Elements: match the anime (final yes, 2026-12-25).** The nine that differ from the Magi wiki change to the wiki's element: Agares, Vassago,
+   Valefor, Zepar, Furfur, Vepar, Barbatos, Glasya-Labolas, Crocell (pairs in section 7). Check each one against its wiki page again first; if the
+   page is unclear, tell the owner instead of guessing. Do it together with that Djinn's look group, because its weapon, armour and effects are
+   upgraded there anyway. Keep its name, id and recognisable shape; change colour, effects, weapon acts, lent powers, trait, Extreme Magic type,
+   voice and texts together, so nothing half fits. A player who owns one keeps it, with the new powers.
 8. **Trials to win a Djinn (new, the owner's wish):** players should be able to earn a Djinn by a trial they really have to do, as a sure way to get
    one, instead of only hoping for a Seal in the dungeon. Design it from the anime: each Djinn waits in its own dungeon, sets a trial that fits its
    character and picks its king. Propose to the owner first, with a picture: how a player finds a trial, which trials exist (a few kinds with
