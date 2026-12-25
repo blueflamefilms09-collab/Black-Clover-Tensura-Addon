@@ -2,7 +2,7 @@
 
 Signs that were too much like an app's icon are drawn again here (PLATE); the others keep the shape they have on the covers (grimoire_designs.SIGN). The rules of the drawings follow the owner's research pack
 (one big subject, one outline, three tones). The three stamps at the foot of a sheet (big, small, tiny) are what SymbolMaker.java builds the signs of mixed magics from.
-Levels of a page: 1 ink, 2 ruling, 3 the colour wash. Levels of a stamp: 1 ink, 3 wash, 2 bare paper that belongs to the drawing.
+Levels of a page: 1 ink, 2 ruling, 3 the colour wash, 5 the wash in the shade, 6 in the light. Levels of a stamp: the same, but 2 is bare paper that belongs to the drawing.
 """
 import math
 import random
@@ -286,25 +286,163 @@ def p_mucus(p):
 
 
 # ------------------------------------------------------------------ from a flat shape to an ink drawing
+LIT, DIM = 220, 180                                       # a face that is always in the light / always in the shade, whatever the round shading says
+
+
+@plate
+def p_sword(p):
+    q = p.at(-.05, -.05, -.74, .90)                              # a knight's sword of honour, point up to the right
+    q.p([(-.17, -.42), (-.14, .95), (0, 1.36), (0, -.42)], LIT); q.p([(.17, -.42), (.14, .95), (0, 1.36), (0, -.42)], DIM); q.s([(0, -.30), (0, .86)], .035, v=0)
+    for f in (1, -1):                                       # the guard: two wings
+        q.p([(f * x, y) for x, y in bez((0, -.36), (.30, -.28), (.55, -.30), (.80, .06), 12) + bez((.80, .06), (.78, -.28), (.62, -.52), (.42, -.60), 10) + bez((.42, -.60), (.28, -.66), (.12, -.62), (0, -.66), 8)])
+        q.s([(f * .16, -.44), (f * .58, -.26)], .03, v=0); q.s([(f * .16, -.54), (f * .50, -.44)], .03, v=0)
+    q.d(0, -.50, .19); q.o(0, -.50, .125, .03, 0); q.d(-.03, -.47, .05, LIT)
+    q.p([(-.085, -.62), (.085, -.62), (.075, -1.12), (-.075, -1.12)], DIM); [q.s([(-.10, y - .05), (.10, y + .05)], .03, v=0) for y in (-.74, -.85, -.96, -1.07)]
+    q.d(0, -1.24, .17); q.star(0, -1.24, .10, 4, .4, v=0)
+    for x, y, z in ((-.62, .62, .20), (.72, -.45, .16), (-.85, .15, .10)): p.star(x, y, z, 4, .28)
+
+
+@plate
+def p_anti_magic(p):
+    for a, b, w in ((((-.40, -.80), (-1.15, -.55), (-1.05, .15), (-.78, .72)), 0, .26), (((.35, -.78), (1.05, -.65), (1.05, .0), (.86, .50)), 0, .26), (((-.45, -.95), (-.95, -.95), (-1.1, -.55), (-1.02, -.25)), 0, .18), (((.45, -.90), (.9, -.95), (1.08, -.6), (.98, -.35)), 0, .18)): p.t(bez(*a, 18), w)      # the dark power that smokes off it
+    q = p.at(-.02, .06, -.16, .93)                           # Asta's great sword: a slab of black iron, wider than a hand, its edges eaten
+    rim = [(.42, -.30), (.44, .02), (.36, .07), (.44, .13), (.43, .44), (.35, .50), (.42, .55), (.40, .76), (0, 1.20)]; q.p([(-x - .05, y) for x, y in rim] + [(x + .05, y) for x, y in rim[::-1]], 0)
+    q.p([(-x, y) for x, y in rim] + [(0, -.30)], LIT); q.p(rim + [(0, -.30)], DIM); q.p([(-.25, -.24), (-.25, .68), (0, .92), (.25, .68), (.25, -.24)], DIM); q.s([(-.26, -.26), (-.26, .69), (0, .92), (.26, .69), (.26, -.26)], .03, v=0)
+    for k in range(5): a = PI / 2 + k * TAU / 5; f = q.at(.03 * math.cos(a), .24 + .03 * math.sin(a), a - PI / 2); f.p([(0, 0), (-.105, .12), (-.06, .21), (0, .165), (.06, .21), (.105, .12)], LIT)                 # the five leaves, burnt into the iron
+    q.s([(-.16, .74), (.04, .70), (-.01, .60)], .03, v=0); q.s([(.18, -.14), (.02, -.08), (.05, -.16)], .03, v=0)
+    q.p([(-.44, -.30), (.44, -.30), (.38, -.46), (.13, -.50), (-.13, -.50), (-.38, -.46)]); q.s([(-.44, -.31), (.44, -.31)], .03, v=0)
+    q.p([(-.10, -.50), (.10, -.50), (.09, -1.05), (-.09, -1.05)], LIT); [q.s([(-.12, y), (.12, y + .10)], .03, v=0) for y in (-.66, -.78, -.90, -1.02)]; q.p([(-.15, -1.05), (.15, -1.05), (.11, -1.20), (-.11, -1.20)])
+
+
+@plate
+def p_sand(p):
+    p.d(.52, .62, .24); [p.p([(.52 + pol(.30, a - .12)[0], .62 + pol(.30, a - .12)[1]), (.52 + pol(.42, a)[0], .62 + pol(.42, a)[1]), (.52 + pol(.30, a + .12)[0], .62 + pol(.30, a + .12)[1])]) for a in np.linspace(0, TAU, 11)[:-1]]
+    p.p(bez((-.15, -.10), (.35, .32), (.70, .10), (1.05, -.12), 16) + [(1.05, -.60), (-.15, -.60)], DIM)                                  # a dune behind
+    crest = bez((-1.08, -.42), (-.75, -.10), (-.55, .42), (-.12, .45), 18); fall = bez((-.12, .45), (.10, .10), (-.30, -.20), (.22, -.92), 20)
+    p.p([(x, y + .05) for x, y in crest] + bez((-.12, .50), (.25, .30), (.60, -.30), (1.08, -.52), 16) + [(1.0, -.92), (-1.0, -.92)], 0)
+    p.p(crest + fall + [(-1.0, -.92)], LIT); p.p(fall[::-1] + bez((-.12, .45), (.25, .22), (.60, -.38), (1.08, -.58), 16) + [(1.0, -.92)], DIM); p.s(fall, .035, v=0)
+    for k in range(4): y = -.72 + k * .21; p.s([(x, y + .05 * math.sin(x * 9 + k)) for x in np.linspace(-.88 + k * .13, -.34 + k * .05, 14)], .035, v=0)
+    for k in range(3): y = -.78 + k * .17; p.s([(x, y + .04 * math.sin(x * 9 + k)) for x in np.linspace(.36, .84 - k * .12, 12)], .035, v=0)
+    for k in range(6):
+        for m in range(2): t = (k + .5 * m) / 6; p.d(-.14 - t * .86, .62 + .20 * m + .20 * math.sin(t * 2.4), .058 - .02 * t, 140 if t > .55 else 255)                      # grains the wind takes off its crest
+
+
+@plate
+def p_time(p):
+    for f in (1, -1):                                       # an hourglass between two turned pillars
+        p.p([(-.74, f * .84), (.74, f * .84), (.82, f * .93), (.82, f * 1.04), (-.82, f * 1.04), (-.82, f * .93)]); p.s([(-.80, f * .93), (.80, f * .93)], .03, v=0)
+        for y, r in ((.72, .085), (.56, .06), (.38, .085), (.18, .06), (0, .10)): [p.d(s * .66, f * y, r) for s in (1, -1)]
+        [p.s([(s * .66, 0), (s * .66, f * .84)], .08) for s in (1, -1)]
+    side = bez((.44, .82), (.52, .40), (.30, .22), (.055, .03), 18); glass = side + [(x, -y) for x, y in side[::-1]]; glass = glass + [(-x, y) for x, y in glass[::-1]]
+    p.p(glass, 240)
+    p.p([(-.36, .42)] + bez((-.36, .42), (-.12, .34), (.12, .50), (.36, .42), 10) + bez((.36, .42), (.28, .25), (.10, .12), (.03, .02), 8) + [(-x, y) for x, y in bez((.36, .42), (.28, .25), (.10, .12), (.03, .02), 8)[::-1]])         # sand above, a thread of it, a heap below
+    p.s([(0, .05), (0, -.45)], .045, v=140); p.p([(-.40, -.78)] + bez((-.40, -.78), (-.22, -.62), (-.10, -.40), (0, -.36), 8) + bez((0, -.36), (.10, -.40), (.22, -.62), (.40, -.78), 8))
+    p.s(glass + glass[:1], .045, v=140)
+    for x, y, z in ((-.98, .45, .15), (.98, -.35, .15), (.96, .62, .08), (-.95, -.60, .08)): p.star(x, y, z, 4, .3)
+
+
+@plate
+def p_dream(p):
+    R, y0 = .56, .38; p.o(0, y0, R, .15); [p.s([(pol(R - .08, a)[0], y0 + pol(R - .08, a)[1]), (pol(R + .08, a + .12)[0], y0 + pol(R + .08, a + .12)[1])], .03, v=0) for a in np.linspace(0, TAU, 25)[:-1]]            # a dreamcatcher
+    n = 8
+    for k in range(4):                                      # its web, ring in ring
+        r0, r1 = R * (.90, .68, .46, .27)[k], R * (.68, .46, .27, .13)[k]
+        for i in range(n): a = (i + k * .5) * TAU / n; p.s([(pol(r0, a)[0], y0 + pol(r0, a)[1]), (pol(r1, a + PI / n)[0], y0 + pol(r1, a + PI / n)[1])], .025, v=140); p.s([(pol(r0, a)[0], y0 + pol(r0, a)[1]), (pol(r1, a - PI / n)[0], y0 + pol(r1, a - PI / n)[1])], .025, v=140)
+    p.d(0, y0, .085); p.star(.24, y0 + .22, .09, 4, .4); p.d(-.26, y0 - .16, .05); p.o(0, 1.04, .08, .05)
+    for x, y, L, a in ((-.50, .02, .60, -.10), (0, -.22, .72, 0), (.50, .02, .60, .10)):                                                      # three feathers on beaded strings
+        q = p.at(x, y, a); q.s([(0, .10), (0, -.26)], .04, v=140); q.d(0, -.10, .075); q.d(0, -.24, .06)
+        q.p(bez((0, -.26), (-.20, -.36), (-.20, -.26 - L * .75), (0, -.26 - L), 14), LIT); q.p(bez((0, -.26), (.20, -.36), (.20, -.26 - L * .75), (0, -.26 - L), 14), DIM); q.s([(0, -.28), (0, -.20 - L)], .03, v=0)
+        [q.s([(f * .02, -.40 - k * .13), (f * .17, -.50 - k * .13)], .025, v=0) for k in range(3) for f in (1, -1)]
+    for x, y, z in ((-.88, .80, .13), (.88, .72, .15), (.92, -.30, .08), (-.92, -.25, .08)): p.star(x, y, z, 4, .32)
+
+
+@plate
+def p_ash(p):
+    r = random.Random(8)
+    for x0, y0, x1, y1, w in ((-.05, -.42, -.52, .58, .23), (.18, -.40, 1.0, -.22, .22)):                                                       # burnt sticks stand out of a heap of ash
+        a = math.atan2(y1 - y0, x1 - x0); L = math.hypot(x1 - x0, y1 - y0); q = p.at(x0, y0, a); q.p([(-.1, -w / 2 - .035), (L + .05, -w / 2 - .035), (L + .05, w / 2 + .035), (-.1, w / 2 + .035)], 0)
+        q.p([(0, -w / 2), (L * .8, -w / 2), (L * .9, -w * .1), (L, -w * .3), (L * .96, w * .2), (L * .86, w / 2), (0, w / 2)], DIM); [q.s([(L * t, -w / 2), (L * (t + .04), 0), (L * (t - .02), w / 2)], .03, v=0) for t in (.45, .62, .78)]
+    top = [(-1.05, -.90), (-.92, -.70), (-.74, -.66), (-.62, -.44), (-.44, -.40), (-.30, -.18), (-.12, -.20), (.02, -.06), (.20, -.20), (.36, -.20), (.50, -.42), (.70, -.46), (.80, -.68), (.98, -.72), (1.06, -.90)]
+    p.p([(x, y + .04) for x, y in top], 0); p.p(top); p.p([(-.52, -.90), (-.36, -.62), (-.10, -.52), (.10, -.36), (.34, -.55), (.52, -.66), (.66, -.90)], LIT)
+    for k in range(9): x, y = r.uniform(-.75, .75), r.uniform(-.84, -.50); p.s([(x - .07, y), (x, y + .05), (x + .08, y + .01)], .028, v=0) if abs(x) < .9 + y * .3 else None
+    for x, y, a, z in ((-.92, .06, .4, .14), (-.90, .60, 1.2, .11), (.68, .62, 2.0, .14), (.98, .14, .2, .11), (.42, .98, .9, .10), (-.42, .92, 2.4, .11), (.98, .92, 1.6, .08), (.34, .52, .2, .08)): p.at(x, y, a, z).p([(-1, -.2), (-.4, .6), (.3, .4), (1, .7), (.7, -.4), (0, -.7)])     # flakes float off
+    p.t(bez((.02, .10), (-.34, .42), (.34, .62), (-.02, 1.08), 18), .15)
+
+
+@plate
+def p_cotton(p):
+    p.s(bez((.02, -.30), (.08, -.62), (-.04, -.80), (.06, -1.08), 10), .11, .09)
+    for a, L in ((PI + .42, .82), (-.42, .82), (PI * 1.26, .62), (-PI * .26, .62)): p.leaf(.02, -.34, a, L, .17, False); p.s([(.02 + .1 * math.cos(a), -.34 + .1 * math.sin(a)), (.02 + L * .8 * math.cos(a), -.34 + L * .8 * math.sin(a))], .03, v=0)     # the dry husk, split open
+    for x, y, R, k in ((0, .62, .42, 0), (-.50, .16, .42, 1), (.50, .16, .42, 2), (0, .02, .44, 3)):                                          # four locks of wool swell out of it, round and curly
+        w = [(x + (R + .055 * math.cos(9 * a + k)) * math.cos(a), y + (R + .055 * math.cos(9 * a + k)) * math.sin(a)) for a in np.linspace(0, TAU, 72)]
+        p.p([(x + (u - x) * 1.09, y + (v - y) * 1.09) for u, v in w], 0); p.p(w, LIT); p.p([(x + (u - x) * .86 + .03, y + (v - y) * .80 - .05) for u, v in w], DIM); p.p([(x + (u - x) * .84 - .04, y + (v - y) * .78 + .05) for u, v in w], LIT)
+        for a, z in ((2.2, .20), (.7, .17), (-.6, .15)): p.s(arc(x + R * .5 * math.cos(a), y + R * .5 * math.sin(a), z * .6, a - 2.0, a + .9, 8), .028, v=0)
+    p.leaf(.05, -.72, .35, .62, .16); p.star(-.86, .80, .13, 4, .3); p.star(.90, .84, .10, 4, .3)
+
+
+@plate
+def p_game(p):
+    for a, x, y, v in ((.42, -.46, .22, 0), (-.42, .46, .22, 1)):                                                                              # two playing cards, a knight of chess before them
+        q = p.at(x, y, a); q.p([(-.40, -.58), (.40, -.58), (.40, .58), (-.40, .58)], LIT); q.box(-.33, -.51, .33, .51, .03, 0)
+        if v: q.p([(.13, .40), (.24, .27), (.13, .14), (.02, .27)], DIM)
+        else: q.p([(-.13, .14), (-.25, .29), (-.19, .39), (-.13, .33), (-.07, .39), (-.01, .29)], DIM)
+    K = [(-.34, -.62), (-.30, -.42), (-.10, -.16), (-.13, .02), (-.32, -.10), (-.46, -.06), (-.52, .10), (-.34, .34), (-.24, .56), (-.14, .64), (-.12, .84), (.02, .68), (.22, .60), (.38, .36), (.44, .02), (.40, -.36), (.38, -.62)]
+    p.p([(x * 1.16 + .0, (y - .1) * 1.10 + .1) for x, y in K], 0); p.p(K); p.p([(.02, .68), (.22, .60), (.38, .36), (.44, .02), (.40, -.36), (.38, -.62), (.18, -.62), (.26, -.10), (.20, .30)], DIM)
+    p.d(-.18, .38, .045, 0); p.s([(-.42, .06), (-.34, .10)], .03, v=0); [p.s([(.16 + .02 * k, .46 - k * .22), (.40, .40 - k * .22)], .03, v=0) for k in range(4)]; p.s(bez((-.13, .02), (.0, .06), (.06, .16), (.06, .26), 8), .03, v=0)
+    for y0, y1, w0, w1 in ((-.62, -.72, .48, .48), (-.75, -.88, .52, .62), (-.91, -1.04, .74, .74)): p.p([(-w0, y0), (w0, y0), (w1, y1), (-w1, y1)])
+
+
+@plate
+def p_wind(p):
+    p.t([(-1.05, .02)] + bez((-1.05, .02), (-.4, .22), (.1, .02), (.50, .10), 14) + curl(.42, .44, .36, .07, -1.3, .95, 24), .34); p.t([(-.85, -.30)] + bez((-.85, -.30), (-.3, -.16), (.2, -.38), (.62, -.24), 12) + curl(.62, -.54, .30, .06, 1.5, -.95, 22), .28)
+    p.t(bez((-.95, .42), (-.6, .60), (-.3, .46), (-.12, .54), 10) + curl(-.16, .74, .20, .05, -1.4, .9, 16), .20); p.t(bez((-1.0, -.66), (-.6, -.52), (-.2, -.74), (.15, -.62), 14), .16)
+    for x, y, a in ((.86, .86, .6), (-.62, .92, 2.4), (.92, -.02, -.5), (-.30, -.95, .3)): p.leaf(x - .13 * math.cos(a), y - .13 * math.sin(a), a, .30, .085)
+
+
+@plate
+def p_star(p):
+    n = 5
+    for i in range(2 * n): r0, r1 = (.86, .37) if i % 2 == 0 else (.37, .86); a = PI / 2 + i * PI / n; p.p([(0, .02), pol(r0, a), pol(r1, a + PI / n)], LIT if i % 2 else 255)                                     # a cut star, light on one face, dark on the next
+    [p.s([(0, 0), pol(.84 if i % 2 == 0 else .36, PI / 2 + i * PI / n)], .028, v=0) for i in range(2 * n)]
+    for x, y, z in ((-.82, .80, .22), (.86, .74, .16), (-.95, -.28, .13), (.92, -.42, .20), (0, -.86, .16)): p.star(x, y, z, 4, .3)
+
+
+@plate
+def p_light(p):
+    for i in range(16):
+        a = i * TAU / 16; L = 1.08 if i % 2 == 0 else .76; w = .12 if i % 2 == 0 else .085; q = p.at(0, 0, a); q.p([(.50, 0), (.50, w), (L, 0)], LIT); q.p([(.50, 0), (.50, -w), (L, 0)], DIM)
+    p.d(0, 0, .43); p.o(0, 0, .32, .03, 0); [p.at(0, 0, k * TAU / 8).p([(.05, 0), (.13, .055), (.27, 0), (.13, -.055)], LIT) for k in range(8)]
+
+
+@plate
+def p_steel(p):
+    rim = lambda z: [(x * z, (y - .02) * z + .02) for x, y in [(0, 1.02)] + bez((0, 1.02), (.30, .84), (.55, .80), (.84, .86), 10) + bez((.84, .86), (.90, .10), (.70, -.60), (0, -1.04), 16)]
+    whole = lambda z: rim(z) + [(-x, y) for x, y in rim(z)[::-1]]
+    p.p(whole(1)); p.s(whole(.86), .035, v=0); L = rim(.80); m = [q for q in L if q[1] > .10]; d = [q for q in L if q[1] <= .10]
+    p.p(m + [(0, .10)], DIM); p.p([(-x, y) for x, y in m] + [(0, .10)], LIT); p.p(d + [(0, .10)]); p.p([(-x, y) for x, y in d] + [(0, .10)], DIM); p.s([(0, .80), (0, -.80)], .16, v=0); p.s([(-.70, .10), (.70, .10)], .16, v=0); p.s([(0, .80), (0, -.80)], .095, v=LIT); p.s([(-.70, .10), (.70, .10)], .095, v=LIT)
+    p.d(0, .10, .25, 0); p.d(0, .10, .21); p.star(0, .10, .13, 4, .4, v=0); [p.d(f * x, y, .05, 0) or p.d(f * x, y, .03) for f in (1, -1) for x, y in ((.40, .80), (.77, .35), (.60, -.35), (.28, -.78))]
+
+
 def drawing(name, n, zoom=1.12, over=4):
-    """The sign n dots wide: 0 nothing, 1 ink, 2 bare paper inside, 3 wash. Light falls from the upper left: bare there, hatched and then solid on the other side."""
+    """The sign n dots wide: 0 nothing, 1 ink, 2 bare paper inside, 3 wash, 5 wash in the shade, 6 wash in the light. It is shaded as if it stood up from the page, light from the upper left; a fine cut in it becomes one line of ink."""
     sh = Sheet((0, 0, n / FINE, n / FINE), zoom, zoom, over)
     PLATE.get(name, SIGN[name])(Pen(sh))
-    m = sh.im.point(lambda v: 255 if v > 127 else 0)
-    def shrink(im, r):
-        for _ in range(max(1, round(r * over / 2))): im = im.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MinFilter(3))
+    v = np.asarray(sh.im); m = Image.fromarray(((v > 127) * 255).astype(np.uint8)); side = m.size[0]
+    def morph(im, r, f):
+        for _ in range(max(1, round(r * over / 2))): im = im.filter(f(3)).filter(f(3))
         return im
-    line = 1.35 if n > 100 else 1.1
-    M, I = np.asarray(m) > 0, np.asarray(shrink(m, line)) > 0
-    near = lambda d: I & ~np.roll(np.roll(M, -round(d * over), 0), -round(d * over), 1)                                      # inside, but its far edge to the lower right is near
-    lit = I & ~np.roll(np.roll(M, round(n / 26 * over), 0), round(n / 26 * over), 1)
-    y, x = np.mgrid[0:m.size[1], 0:m.size[0]]
-    dark, mid = near(n / 40), near(n / 11)
-    hatch = ((x - y) % round(over * (4.2 if n > 100 else 3.4))) < over * 1.25
-    ink = (M & ~I) | dark | (mid & hatch)
-    def small(a, t=.5): h = a.shape[0] // over; return a[:h * over, :h * over].reshape(h, over, h, over).mean((1, 3)) > t
-    out = np.zeros((small(M).shape), np.uint8)
-    out[small(M, .4)] = 3; out[small(lit)] = 2; out[small(ink, .42)] = 1
+    line = 1.25 if n > 100 else 1.0 if n > 40 else .8
+    pad = Image.new("L", (side + 40, side + 40)); pad.paste(m, (20, 20)); closed = np.asarray(morph(morph(pad, 1.25, ImageFilter.MaxFilter), 1.25, ImageFilter.MinFilter))[20:-20, 20:-20] > 0
+    M, I = np.asarray(m) > 0, np.asarray(morph(Image.fromarray((closed * 255).astype(np.uint8)), line, ImageFilter.MinFilter)) > 0
+    ink = closed & ~I
+    if n > 40: ink |= (closed & ~M) | (M & (v < 160))       # the smallest stamps have no room for lines inside
+    def round_light(r):                                    # which way a softly swollen drawing leans
+        h = np.asarray(Image.fromarray((M * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(float) / 255; e = np.pad(h, 1, mode="edge"); return (e[2:, 1:-1] - e[:-2, 1:-1] + e[1:-1, 2:] - e[1:-1, :-2]) * r
+    g = round_light(n * over / 26) + .8 * round_light(n * over / 11)
+    def small(a, t=.5): h = side // over; return a.reshape(h, over, h, over).mean((1, 3)) > t
+    out = np.zeros((side // over,) * 2, np.uint8)
+    out[small(closed, .4)] = 3; out[small(closed & (g < -.42))] = 5; out[small(closed & (g > .42))] = 6; out[small(closed & (g > .95))] = 2
+    out[small(M & (v > 160) & (v < 200)) & (out != 0)] = 5; out[small(M & (v >= 200) & (v < 230)) & (out != 0)] = 6; out[small(M & (v >= 230) & (v < 250)) & (out != 0)] = 2; out[small(ink, .42)] = 1
     return out
 
 

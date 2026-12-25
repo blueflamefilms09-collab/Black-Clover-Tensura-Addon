@@ -37,6 +37,7 @@ All NEW. Nothing was replaced or removed. Existing code only received one-line, 
 |---|---|---|
 | `grimoire.received` (magic) | `blackclover/GrimoireAcceptance.java:176` | in `grantExact`, the sink of rolls, ceremony, wizard, admin give (an admin give counts too) |
 | `grimoire.opened` (magic), once | `book/GrimoireSummon.java:96` | first Summon Grimoire, `fireOnce` |
+| `grimoire.fused` (magic) | `blackclover/GrimoireAcceptance.java:261` | in `applyFusion`, every way two attributes become one book |
 | `grimoire.kingdom` (clover/spade/heart/diamond), once per arg | `blackclover/GrimoireAcceptance.java:177` | the kingdom of the granted cover; plain counter = number of different kingdoms |
 | `follower.gift` (card id) | `gacha/FollowerTrust.java` (`settle`) | every skill copy a Gacha follower hands the owner (extra key, lane KIT-B); drives `followers/first`, `followers/gift_<card>` |
 | `follower.sworn` (card id), once per card | `gacha/FollowerTrust.java` (`settle`) | when the Sworn (level 5) gifts arrive; drives `followers/sworn`, `followers/sworn_<card>` |

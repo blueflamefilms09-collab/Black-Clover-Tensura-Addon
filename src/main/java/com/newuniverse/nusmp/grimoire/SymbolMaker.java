@@ -23,7 +23,7 @@ public final class SymbolMaker {
     private record Trait(int presence, String surface) {}
 
     static final int[] BIG = {160, 320, 54, 54}, MEDIUM = {216, 320, 30, 30}, SMALL = {216, 352, 15, 15};
-    static final byte INK = 1, BARE = 2, WASH = 3, WASH_B = 4;
+    static final byte INK = 1, BARE = 2, WASH = 3, WASH_B = 4, SHADE = 5, LIT = 6;      // 7 and 8: shade and light of the second wash
     private static final int[] L = CloverPainter.PAGE_L;
     private static final float CX = 48, CY = 55, U = 96 / 9.8f;            // the middle of the plate and its unit (grimoire_plates.left_page)
     private static volatile Map<String, Trait> traits;
@@ -58,7 +58,7 @@ public final class SymbolMaker {
         return new Plan(lead, follow, Way.values()[(h & 0x7FFFFFFF) % Way.values().length], (first ? tb : ta).surface, (first ? ta : tb).surface, h);
     }
 
-    /** The first half's sheet with the pair's own sign on its left page; the sheet itself where the drawings are missing. In the result 3 is the wash of the first half's colour and 4 of the second's. */
+    /** The first half's sheet with the pair's own sign on its left page; the sheet itself where the drawings are missing. In the result 3 is the wash of the first half's colour (5 in the shade, 6 in the light) and 4 of the second's (7, 8). */
     static byte[] page(byte[] a, byte[] b, String nameA, String nameB) {
         int s = CloverPainter.scale(a);
         if (empty(a, s) || empty(b, s)) return a;
@@ -92,6 +92,9 @@ public final class SymbolMaker {
         return out;
     }
 
+    /** A level of a drawing in one of the two washes. */
+    private static int tone(int v, byte wash) { return v == WASH ? wash : (v == SHADE || v == LIT) && wash == WASH_B ? v + 2 : v; }
+
     private static boolean empty(byte[] sheet, int s) {
         for (int y = 0; y < BIG[3] * s; y++) for (int x = 0; x < BIG[2] * s; x++) if (at(sheet, s, BIG, x, y) != 0) return false;
         return true;
@@ -117,7 +120,7 @@ public final class SymbolMaker {
                 boolean corner = Math.hypot(Math.abs(dx) - 3.45f * U * s, Math.abs(y - 57.2f * s) - 37.7f * s) < 7.6f * s;
                 byte[] from = !corner ? page : dx < 0 == dy < 0 ? lead : follow;
                 int v = dx * dx + dy * dy < clear * clear ? 0 : at(from, s, L, x, y);
-                set(x, y, v == 3 ? from == lead ? wash : washB : v);
+                set(x, y, tone(v, from == lead ? wash : washB));
             }
         }
 
@@ -128,7 +131,7 @@ public final class SymbolMaker {
                 for (int j = -h; j <= h; j++) for (int i = -h; i <= h; i++) if (i * i + j * j <= h * h) set(x0 + x + i, y0 + y + j, 0);
             for (int y = 0; y < w; y++) for (int x = 0; x < w; x++) {
                 int v = at(sheet, s, r, mirrored ? w - 1 - x : x, y);
-                if (v != 0) set(x0 + x, y0 + y, v == BARE ? 0 : v == WASH ? second ? washB : wash : v);
+                if (v != 0) set(x0 + x, y0 + y, v == BARE ? 0 : tone(v, second ? washB : wash));
             }
         }
 
@@ -154,7 +157,7 @@ public final class SymbolMaker {
                     boolean one = (x - seam) * side < 0;
                     int v = Math.abs(x - seam) < 1.6f * s ? 0 : at(one ? lead : follow, s, BIG, x, y);
                     any |= at(lead, s, BIG, x, y) != 0 || at(follow, s, BIG, x, y) != 0;
-                    if (v != 0) set(x0 + x, y0 + y, v == BARE ? 0 : v == WASH ? one ? wash : washB : v);
+                    if (v != 0) set(x0 + x, y0 + y, v == BARE ? 0 : tone(v, one ? wash : washB));
                 }
                 if (any) for (int i = 0; i < Math.max(1, s); i++) set(x0 + Math.round(seam) + i, y0 + y, INK);
             }

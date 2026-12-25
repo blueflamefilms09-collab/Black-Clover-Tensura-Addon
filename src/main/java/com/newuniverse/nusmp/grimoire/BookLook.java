@@ -39,7 +39,7 @@ public record BookLook(String emblem, BookMotif motif, boolean tattered, int cov
         if (c != null) {
             CloverDesign own = BookPalette.fitted ? CloverDesign.ofOwner(c) : null;                  // the colours of the owner's own book in the anime
             return new BookLook(c.cover, c.motif, c.motif == BookMotif.TATTERED, own != null && own.cover() >= 0 ? own.cover() : c.coverColor, own != null && own.metal() >= 0 ? own.metal() : c.trimColor,
-                    c.emblemColor != 0 ? c.emblemColor : BookPalette.emblem(c.cover), BookPalette.bookGlow(c.magic), c,
+                    own != null && own.emblem() >= 0 ? own.emblem() : c.emblemColor != 0 ? c.emblemColor : BookPalette.emblem(c.cover), BookPalette.fitted ? BookPalette.OWNER_GLOW.getOrDefault(c.id(), BookPalette.bookGlow(c.magic)) : BookPalette.bookGlow(c.magic), c,
                     magic == null ? "" : magic);
         }
         String m = magic == null ? "" : magic;

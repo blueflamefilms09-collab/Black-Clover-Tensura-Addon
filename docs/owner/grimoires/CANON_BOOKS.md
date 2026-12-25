@@ -1,15 +1,15 @@
 # The books of the named owners, after the anime
 
-The owner: "the ones that are based off the characters should match the actual characters grimoire in the actual anime." Status: drawn, shown to the owner, **not in the mod yet** (waits for a yes).
+The owner: "the ones that are based off the characters should match the actual characters grimoire in the actual anime." Status: in the mod since 2026-12-25 ("Put all three in"), redrawn closer after the owner looked at them.
 
 - Sources: pictures of the books on the English Black Clover wiki (`File:<Name> grimoire.png`), looked at one by one. They are study pictures: nothing was traced, copied or committed. Every cover is our own drawing in `tools/blender/grimoire_canon.py`.
-- Not found: Zagred (no picture of his book on the English wiki, the Japanese wiki was not looked up). His book stays as it is. Lucius' is only known from a black and white manga cover, so his colours are the manga's. Karna's picture is very small.
-- Kept as they are: Julius (the book without a cover that spins) and the shape of every book (normal book shapes only). Asta's keeps its ruin, only darker.
+- Not found: Zagred (no picture of his cover on the English wiki or in an English and a Japanese web search; only that it has five leaves and a blue-purple light). His book keeps its design and has that light. Lucius' is only known from a black and white manga cover, so his colours are the manga's. Karna's picture is very small.
+- Kept as they are: Julius (the book without a cover that spins) and the shape of every book (normal book shapes only). Only Rades has a thinner one, as in the anime.
 - To see them without the game: `python -B tools/blender/grimoire_designs.py --propose DIR` writes the sheets and `designs.txt` as they would be, DumpClover paints them with `-Dsheets=DIR`.
 
 | Book | What it looks like there |
 |---|---|
-| Asta | black-brown ruin, dark five-leaf |
+| Asta | soot-black and brown, torn edges, cracks and peeling leather, dark five-leaf |
 | Yuno | olive green, gold garland, honeysuckle in the corners and on the sides |
 | Noelle | pale blue, gold scrolls and a braid at the spine |
 | Yami | violet, blue silk clouds with trailing smoke |
@@ -45,9 +45,9 @@ The owner: "the ones that are based off the characters should match the actual c
 | Floga | red, four medallions of flame |
 | Kahono | coral, white surf, starfish and shells |
 | Kiato | light blue, white river, bubbles |
-| Karna | navy, golden orbits, two red belts |
+| Karna | navy, golden orbits (the red belts of the picture are the holster, not the book) |
 | Mars | red-brown with a gold ladder border, sewn to Fana's white half |
-| Rades | dark brown, interlocked bronze crescents |
+| Rades | dark brown, interlocked bronze crescents, a thin book |
 | Lemiel | gold, great scalloped shield |
 | Dante | dusky violet, round medallion with beads |
 | Vanica | black-crimson, a crown of blood that runs down |

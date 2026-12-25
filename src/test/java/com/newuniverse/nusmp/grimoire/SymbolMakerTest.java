@@ -45,7 +45,7 @@ class SymbolMakerTest {
                 int x = i % (CloverPainter.W * 2) / 2, y = i / (CloverPainter.W * 2) / 2;
                 if (x >= r[0] && x < r[0] + r[2] && y >= r[1] && y < r[1] + r[3]) {
                     if (one[i] != 0) ink++;
-                    int swapped = two[i] == 3 ? 4 : two[i] == 4 ? 3 : two[i];
+                    int swapped = switch (two[i]) { case 3 -> 4; case 4 -> 3; case 5 -> 7; case 7 -> 5; case 6 -> 8; case 8 -> 6; default -> two[i]; };
                     assertEquals(one[i], swapped, "FLAME:" + other + " is not the same the other way round");
                 } else assertEquals(a[i], one[i]);
             }

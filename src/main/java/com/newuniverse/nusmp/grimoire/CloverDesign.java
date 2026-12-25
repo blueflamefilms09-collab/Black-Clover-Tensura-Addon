@@ -13,15 +13,15 @@ import java.util.Map;
  * The clover grimoires (docs/owner/grimoires/LANE_NOTES.md, {@code visual.cloverGrimoires}): which design a book wears. Every magic has a sheet of its own (textures/grimoire_clover/&lt;name&gt;.png: cover, back, two pages,
  * spine, spell circle, painted by tools/blender/grimoire_designs.py), a kind of book (body) and a leather; a few named owners who share their magic with somebody have a sheet for themselves. Pure: no game classes.
  */
-public record CloverDesign(String name, String body, String leather, boolean great, boolean own, int cover, int metal, int second) {
+public record CloverDesign(String name, String body, String leather, boolean great, boolean own, int cover, int metal, int second, int third, int fourth, int fifth, int emblem, float dx, float dy, float size) {
     static final String RESOURCE = "/assets/anime_multiverse/grimoire_clover/designs.txt";
     private static volatile Map<String, CloverDesign> all;
 
     /** True while this book wears its redrawn cover: one great picture round the emblem. */
     boolean redrawn() { return (great || own) && BookPalette.fitted; }
 
-    /** The sheet this book is painted from (textures/grimoire_clover/&lt;sheet&gt;.png); a redrawn cover keeps the one of before in old/. */
-    public String sheet() { return great && !BookPalette.fitted ? "old/" + name : name; }
+    /** The sheet this book is painted from (textures/grimoire_clover/&lt;sheet&gt;.png); all but the {@code own} ones keep the sheet of before (cover and pages) in old/. */
+    public String sheet() { return own || BookPalette.fitted ? name : "old/" + name; }
 
     /** The magics that are written in sigils (owner): only their open books stand in a spell circle. */
     private static final java.util.Set<String> SIGILS = java.util.Set.of("sealing", "time", "curse_warding");
@@ -41,7 +41,7 @@ public record CloverDesign(String name, String body, String leather, boolean gre
                 BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
                 for (String line; (line = r.readLine()) != null; ) {
                     String[] t = line.strip().split("\\s+");
-                    if (t.length >= 3 && !t[0].startsWith("#")) m.put(t[0], new CloverDesign(t[0], t[1], t[2], t.length > 3 && t[3].equals("great"), t.length > 3 && t[3].equals("own"), rgb(t, 4), rgb(t, 5), rgb(t, 6)));
+                    if (t.length >= 3 && !t[0].startsWith("#")) m.put(t[0], new CloverDesign(t[0], t[1], t[2], t.length > 3 && t[3].equals("great"), t.length > 3 && t[3].equals("own"), rgb(t, 4), rgb(t, 5), rgb(t, 6), rgb(t, 7), rgb(t, 8), rgb(t, 9), rgb(t, 10), num(t, 11, 0), num(t, 12, 0), num(t, 13, 1)));
                 }
             }
         } catch (IOException broken) {
@@ -50,7 +50,15 @@ public record CloverDesign(String name, String body, String leather, boolean gre
         return all = m;
     }
 
-    private static int rgb(String[] t, int i) { return t.length > i ? Integer.parseInt(t[i], 16) : -1; }
+    private static int rgb(String[] t, int i) { return t.length > i && !t[i].equals("-") ? Integer.parseInt(t[i], 16) : -1; }
+
+    private static float num(String[] t, int i, float or) { return t.length > i ? Float.parseFloat(t[i]) : or; }
+
+    /** The front of a book in this design: where its leaves lie (some owners' are small or off the middle, {@code size} 0 = that book has none) and whether its metal stands up from the leather. */
+    public CloverDraw.Front front(String body, String emblem) {
+        boolean now = redrawn();
+        return new CloverDraw.Front(body, emblem, now ? dx : 0, now ? dy : 0, now ? size : 1, now);
+    }
 
     /** The book of a named owner that was drawn after their own (canon_&lt;id&gt; in designs.txt: with its leather, metal and second colour), or null; {@code own} ones have no older sheet and go with {@code visual.greatCovers}. */
     static CloverDesign ofOwner(CanonBook canon) {

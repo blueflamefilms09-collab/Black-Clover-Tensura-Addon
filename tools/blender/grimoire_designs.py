@@ -584,7 +584,7 @@ class Cover:
         BORDER[border](q, hw - .5, hh - .5)
         self.sunk = []
         self.one, self.four = Pen(sh), q
-        self.two, self.dark = Pen(Layer(sh)), Pen(Layer(sh))      # the named owners' covers: a second colour, and dark lines over it
+        self.two, self.tri, self.qua, self.qui, self.dark = [Pen(Layer(sh)) for _ in range(5)]      # the named owners' covers: up to four more colours, and dark lines over them
         self.halves = Pen(sh, mirror=((1, 1), (-1, 1)))
         self.i = .5 if border in ("line", "none", "crack") else .95      # how far the border reaches in
 
@@ -1664,12 +1664,19 @@ def circle(p, f, n):
     p.d(0, 0, 4.35, 0); p.o(0, 0, 4.4, .16); f(Pen(p.sh, 0, 0, 0, 3.3, fat=.55))
 
 
+AGAIN = "sword anti_magic sand time dream ash cotton game".split()        # signs the owner sent back: the cover takes the new drawing of the page
+
+
 def sheet(name, sgn, d):
+    if PROPOSED:
+        import grimoire_plates as gp
+        SIGN.update({k: gp.PLATE[k] for k in AGAIN})
     body, _, border, layout, kw, hand, n = d
     hw, hh = SHAPE[body][:2]
     out = np.zeros((H * FINE, W * FINE), np.uint8)
     def region(box, a): out[box[1] * FINE:(box[1] + box[3]) * FINE, box[0] * FINE:(box[0] + box[2]) * FINE] = a
     for box, front in ((FRONT, True), (BACK, False)):
+        if name.startswith("canon_"): hw, hh = 5.3, 6.7     # an owner's cover is measured on one grid, whatever book it is laid on
         sh = Sheet(box, hw, hh)
         a = np.zeros((box[3] * FINE, box[2] * FINE), np.uint8)
         if layout:
@@ -1679,7 +1686,7 @@ def sheet(name, sgn, d):
             r = np.hypot((x + .5) / sh.w * 2 * hw - hw, (y + .5) / sh.h * 2 * hh - hh)
             for q in c.sunk: a[r < q] = 3
             a[sh.low()] = 3
-            a[c.two.sh.done()] = 2; a[c.dark.sh.done()] = 3
+            a[c.two.sh.done()] = 2; a[c.tri.sh.done()] = 4; a[c.qua.sh.done()] = 5; a[c.qui.sh.done()] = 6; a[c.dark.sh.done()] = 3
             a[sh.done()] = 1
             if not front and c.sunk:                       # no emblem on the back: the magic's sign stands in its place
                 q = Sheet(box, hw, hh); SIGN[sgn](Pen(q, z=1.15)); a[q.done()] = 1
@@ -1696,17 +1703,17 @@ def sheet(name, sgn, d):
         sh = Sheet(box, fw, fh); ruling(Pen(sh, mirror=((1, 1), (-1, 1), (1, -1), (-1, -1))), body, border); a[sh.done()] = 2
         sh = Sheet(box, fw, fh); script(Pen(sh), hand, name) if right else picture(Pen(sh), SIGN[sgn], name, n); a[sh.done()] = 1
         if PROPOSED and not right:
-            import grimoire_plates as gp
             a[a == 1] = 0; a = gp.left_page(name, sgn, a)
             for b, pic in gp.stamps(sgn): region(b, pic)
         region(box, a)
+    hh = SHAPE[body][1]
     sh = Sheet(SPINE, 40 / 24, hh); spine(Pen(sh), SIGN[sgn], body, hh); region(SPINE, sh.done().astype(np.uint8))
     sh = Sheet(CIRCLE, 10, 10); circle(Pen(sh), SIGN[sgn], n); region(CIRCLE, sh.done().astype(np.uint8))
     sh = Sheet(MOTE, 1.2, 1.2); SIGN[sgn](Pen(sh, z=1.05)); region(MOTE, sh.done().astype(np.uint8))
     return out
 
 
-PROPOSED = False                         # True: with everything the owner has not said yes to yet
+PROPOSED = True                          # the owners' own books and the engraved page signs (the owner said yes, 2026-12-25); False = the sheets of before
 
 
 def all_books():
@@ -1723,19 +1730,23 @@ def extra(name, d):
     """What designs.txt says after body and leather."""
     import grimoire_canon as gc
     id = name[6:] if name.startswith("canon_") else None
-    if PROPOSED and id in gc.BOOK: return " %s %06x %06x%s" % (("great" if id in CANON else "own",) + gc.BOOK[id][2:4] + (" %06x" % gc.BOOK[id][4] if gc.BOOK[id][4] else "",))
+    if PROPOSED and id in gc.BOOK:
+        body, (dx, dy, z) = gc.BOOK[id][1][0], gc.BOOK[id][3]
+        return " %s %s %.2f %.2f %.2f" % ("great" if id in CANON else "own", " ".join("-" if c is None else "%06x" % c for c in gc.BOOK[id][2]), dx * SHAPE[body][0] / 5.3, dy * SHAPE[body][1] / 6.7, z)
     return " great" if str(d[3]).startswith("great_") else ""
+
+
+GREY = (0, 85, 170, 255, 30, 60, 115)      # how a level is written in the picture (CloverPainter.level)
 
 
 def one(job):
     n, s, d, td = job
-    Image.fromarray((sheet(n, s, d) * 85).astype(np.uint8)).save(os.path.join(td, n + ".png"), optimize=True)
+    Image.fromarray(np.array(GREY, np.uint8)[sheet(n, s, d)]).save(os.path.join(td, n + ".png"), optimize=True)
 
 
 def main():
-    global PROPOSED
     root = os.path.join(os.path.dirname(__file__), "..", "..", "src", "main", "resources", "assets", "anime_multiverse")
-    if sys.argv[1:2] == ["--propose"]: PROPOSED, root = True, os.path.join(sys.argv[2], "assets", "anime_multiverse")
+    if sys.argv[1:2] == ["--propose"]: root = os.path.join(sys.argv[2], "assets", "anime_multiverse")
     if sys.argv[1:2] == ["--contact"]:
         only = sys.argv[3:]
         cols = 12; bs = [b for b in all_books() if not only or b[0] in only]
@@ -1745,10 +1756,10 @@ def main():
         o.save(sys.argv[2]); return
     td = os.path.join(root, "textures", "grimoire_clover"); os.makedirs(td, exist_ok=True); os.makedirs(os.path.join(root, "grimoire_clover"), exist_ok=True)
     with open(os.path.join(root, "grimoire_clover", "designs.txt"), "w") as fh:
-        fh.write("# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover, the one of before is textures/grimoire_clover/old/<book>.png; own = drawn after the owner's book, no older one]  [leather  metal  second colour]\n")
+        fh.write("# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover; own = drawn after the owner's book; all but own keep their sheet of before in textures/grimoire_clover/old]  [leather  metal  second  third  fourth  fifth colour  leaves  (- = none or as ever)  place and size of the leaves]\n")
         for n, s, d in all_books(): fh.write("%s %s %s%s\n" % (n, d[0], d[1], extra(n, d)))
     with multiprocessing.get_context("fork").Pool(4) as pool: pool.map(one, [(n, s, d, td) for n, s, d in all_books()], 4)
-    if PROPOSED: return
+    if sys.argv[1:2] == ["--propose"]: return
     Image.fromarray(aura(), "RGBA").save(os.path.join(root, "textures", "entity", "grimoire_aura.png"), optimize=True)
 
 

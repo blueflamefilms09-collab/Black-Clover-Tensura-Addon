@@ -44,8 +44,8 @@ class CloverGrimoireTest {
         byte[] out = new byte[w * im.getHeight()];
         for (int i = 0; i < out.length; i++) {
             int v = im.getRaster().getSample(i % w, i / w, 0);
-            assertEquals(0, v % 85, name + " has a level that is none of the four");
-            out[i] = (byte) (v / 85);
+            out[i] = CloverPainter.level(v);
+            assertEquals(v, List.of(0, 85, 170, 255, 30, 60, 115).get(out[i]), name + " has a level that is none of the seven");
         }
         return out;
     }
@@ -87,7 +87,8 @@ class CloverGrimoireTest {
         for (String body : mesh.bodies().keySet()) {
             count[0] = 0;
             CloverDraw.Sink sink = (l, x, y, z, u, v, nx, ny, nz, a) -> { count[0]++; assertTrue(u >= 0 && u <= 1 && v >= 0 && v <= 1 && !Float.isNaN(x + y + z), body); };
-            draw.book(sink, mesh, body, "BLACK_MAGIC", 1);
+            draw.book(sink, mesh, new CloverDraw.Front(body, "BLACK_MAGIC", 0, 0, 1, true), 1);
+            draw.glow(sink, mesh.body(body), 1, -1, 2.4f, 1);
             for (int k = 0; k < CloverPose.MAX_LEAVES; k++) draw.leaf(sink, mesh.body(body), 1, .1f + k * .15f);
             draw.circle(sink, CloverDraw.Layer.HALO, mesh.body(body), 1, 18, .02f, 0, 1);
             draw.circle(sink, CloverDraw.Layer.LIGHT, mesh.body(body), 1, 13, .44f, 30, 1);
@@ -196,16 +197,16 @@ class CloverGrimoireTest {
         CloverDesign d = CloverDesign.of(look);
         int[] px = CloverPainter.paint(fine("water"), null, look, d, null);
         int w = CloverPainter.W * 2;
-        assertEquals(w * CloverPainter.H * 2, px.length);
+        assertEquals(w * CloverPainter.TALL * 2, px.length);
         assertEquals(px.length, CloverPainter.paint(fine("water"), sheet("old/snow"), BookLook.resolve("THREE_LEAF", "WATER", null, 0, "WATER:SNOW"), d, CloverDesign.ofMagic("SNOW")).length, "a coarse second sheet is brought up to the first");
         for (int l = 1; l < 5; l++) {
             px = CloverPainter.smaller(px, w);
             w /= 2;
-            assertEquals(w * (CloverPainter.H * 2 >> l), px.length);
+            assertEquals(w * (CloverPainter.TALL * 2 >> l), px.length);
             for (int y = 0; y < 160 * 2 >> l; y++) for (int x = 0; x < w; x++) assertEquals(255, px[y * w + x] >>> 24, "the boards stay solid at every size");
         }
         assertArrayEquals(new int[]{0xFF804020}, CloverPainter.smaller(new int[]{0xFF804020, 0xFF804020, 0xFF804020, 0xFF804020}, 2));
-        assertEquals(0x80FF0000, CloverPainter.smaller(new int[]{0xFFFF0000, 0, 0xFFFF0000, 0}, 2)[0], "clear dots do not darken the colour");
+        assertArrayEquals(new int[]{0x80FF0000, 0xFFFF0000}, CloverPainter.smaller(new int[]{0xFFFF0000, 0, 0xFFFF0000, 0, 0xFFFF0000, 0, 0xFFFF0000, 0}, 2), "clear dots do not darken the colour, and the cut-out metal (the lower rows) is there or not");
         String books = Files.readString(SRC.resolve("client/grimoire/CloverBooks.java"));
         assertTrue(books.contains("GL_LINEAR_MIPMAP_LINEAR") && books.contains("CloverPainter.smaller(px, w)") && !books.contains("new DynamicTexture"), "the game gets the smaller sizes and uses them");
     }
@@ -243,8 +244,17 @@ class CloverGrimoireTest {
     @Test
     void theRedrawnCoversKeepTheOnesOfBefore() throws Exception {
         List<CloverDesign> great = CloverDesign.all().values().stream().filter(CloverDesign::great).toList();
-        assertEquals(72, great.size());
-        try (var old = Files.list(SHEETS.resolve("old"))) { assertEquals(72, old.count()); }
+        assertEquals(79, great.size());
+        for (CloverDesign d : CloverDesign.all().values()) if (!d.own()) sheet("old/" + d.name());      // the switch back needs them
+        for (CanonBook b : CanonBook.values()) if (b != CanonBook.JULIUS) {
+            BookLook look = BookLook.resolve(b.cover, b.magic, b.id(), 0);
+            CloverDesign own = CloverDesign.of(look);
+            assertEquals(b == CanonBook.ZAGRED ? "kotodama" : "canon_" + b.id(), own.name(), "every owner has a book of their own (Julius: only pages; nobody has seen Zagred's cover)");
+            int[] px = CloverPainter.paint(sheet(own.sheet()), null, look, own, null);
+            int metal = 0;
+            for (int i = CloverPainter.RAISED_FRONT[1] * CloverPainter.W; i < px.length; i++) if (px[i] != 0) metal++;
+            assertTrue(metal > 200 || b == CanonBook.ASTA, b.id() + ": the metal stands up from the leather: " + metal);
+        }
         for (CloverDesign d : great) assertFalse(Arrays.equals(sheet(d.name()), sheet("old/" + d.name())), d.name());
         CloverDesign snow = CloverDesign.ofMagic("SNOW");
         BookLook now = BookLook.resolve("THREE_LEAF", "SNOW", null, 0);
@@ -254,8 +264,9 @@ class CloverGrimoireTest {
         BookPalette.fitted = false;
         try {
             assertEquals("old/snow", snow.sheet());
+            for (CanonBook b : CanonBook.values()) assertFalse(CloverDesign.of(BookLook.resolve(b.cover, b.magic, b.id(), 0)).own(), b.id());
             assertEquals(GrimoireDesignGenerator.forMagic("SNOW").cover(), BookLook.resolve("THREE_LEAF", "SNOW", null, 0).coverColor(), "the colour of before");
-            assertArrayEquals(fire, CloverPainter.paint(sheet("flame"), null, BookLook.resolve("THREE_LEAF", "FLAME", null, 0), CloverDesign.ofMagic("FLAME"), null), "a cover that was not redrawn does not change");
+            assertArrayEquals(fire, java.util.Arrays.copyOf(CloverPainter.paint(sheet("flame"), null, BookLook.resolve("THREE_LEAF", "FLAME", null, 0), CloverDesign.ofMagic("FLAME"), null), fire.length), "a cover that was not redrawn does not change");
         } finally { BookPalette.fitted = true; }
         for (String m : names("blackclover/MagicType.java")) assertTrue(BookPalette.handMade(m) || BookPalette.fits(m), m + " still wears a made-up colour");
         String fl = Files.readString(SRC.resolve("client/grimoire/GrimoireFloatClient.java")), conf = Files.readString(SRC.resolve("grimoire/GrimoireRevampConfig.java"));

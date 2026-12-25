@@ -258,6 +258,7 @@ public final class GrimoireAcceptance {
             GrimoireItem.setFusion(held, fusion, bornName);
             GrimoireSlot.set(player, held);
         }
+        if (!fusion.isEmpty()) com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(player, "grimoire.fused", grimoire.name().toLowerCase(java.util.Locale.ROOT));
         return sig;
     }
 

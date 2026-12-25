@@ -36,6 +36,7 @@ EVENTS = [
     ("follower.gift", "card id of the Gacha follower (extra key, lane KIT-B)", "every skill copy a follower hands the owner as trust grows (gacha/FollowerTrust.settle)"),
     ("follower.sworn", "card id of the Gacha follower (extra key, lane KIT-B)", "once per card, when the Sworn gifts (trust level 5) arrive"),
     ("grimoire.opened", "-", "grimoire GUI open (GrimoireItem)"),
+    ("grimoire.fused", "magic id of the grimoire", "two attributes fused into one grimoire (GrimoireAcceptance.applyFusion)"),
     ("ceremony.completed", "-", "multiverse/Ceremony after the grimoire is handed over"),
     ("spell.cast", "magic id = MagicType name lower case (flame, black_oil, world_tree ...)", "GrimoireBook.castPage success path"),
     ("spell.cast.signature", "magic id", "same, when the page is a signature page"),

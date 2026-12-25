@@ -7,10 +7,11 @@ package com.newuniverse.nusmp.grimoire;
 public final class CloverPainter {
     private CloverPainter() {}
 
-    public static final int W = 256, H = 448;
+    /** A design sheet is W x H; the painted picture has {@link #TALL} rows: below the sheet's own lie the metal of both covers once more, cut out, for the raised layers. */
+    public static final int W = 256, H = 448, TALL = 608;
     /** Regions x, y, w, h; the same numbers as in grimoire_designs.py and grimoire_clover.py. */
     static final int[] FRONT = {0, 0, 128, 160}, BACK = {128, 0, 128, 160}, PAGE_L = {0, 160, 96, 128}, PAGE_R = {96, 160, 96, 128}, SPINE = {192, 160, 40, 160},
-            EDGE = {232, 160, 24, 48}, METAL = {232, 208, 24, 32}, EMBLEM = {232, 240, 24, 32}, PLAIN = {232, 272, 24, 48}, CIRCLE = {0, 320, 128, 128}, MOTE = {128, 320, 24, 24};
+            EDGE = {232, 160, 24, 48}, METAL = {232, 208, 24, 32}, EMBLEM = {232, 240, 24, 32}, PLAIN = {232, 272, 24, 48}, CIRCLE = {0, 320, 128, 128}, MOTE = {128, 320, 24, 24}, RAISED_FRONT = {0, 448, 128, 160}, RAISED_BACK = {128, 448, 128, 160};
 
     /** How a leather is made: strength of the stains, strength of the grain, size of the big and the small stains. */
     private record Leather(float stain, float grain, int big, int small) {}
@@ -29,12 +30,13 @@ public final class CloverPainter {
             case "hide" -> new Leather(.32f, .12f, 11, 3);
             case "shell" -> new Leather(.40f, .07f, 14, 5);
             case "ruin" -> new Leather(.75f, .14f, 20, 7);
+            case "soot" -> new Leather(.80f, .12f, 26, 8);
             default -> new Leather(.22f, .07f, 20, 7);                 // calf
         };
     }
 
     /**
-     * @param a     the design sheet: {@link #W} x {@link #H} levels, or twice that size each way (then the picture comes out twice as fine) (0 nothing, 1 engraving or ink, 2 ruling, 3 sunk)
+     * @param a     the design sheet: {@link #W} x {@link #H} levels, or twice that size each way (then the picture comes out twice as fine) (0 nothing, 1 engraving or ink, 2 ruling or the second colour, 3 sunk; on a named owner's cover 4 to 6 are the third to fifth colour, on a left page 3 and 4 the washes, 5 the shaded and 6 the lit wash)
      * @param b     the second parent's sheet of a fused book, or null: it takes the lower right half of the covers and the right page
      */
     public static int[] paint(byte[] a, byte[] b, BookLook look, CloverDesign design, CloverDesign second) { return paint(a, b, look, design, second, BookMake.NONE); }
@@ -43,7 +45,7 @@ public final class CloverPainter {
     public static int[] paint(byte[] a, byte[] b, BookLook look, CloverDesign design, CloverDesign second, BookMake make) {
         int s = scale(a);
         if (b != null && scale(b) != s) b = s == 1 ? half(b) : twice(b);
-        int[] out = new int[W * s * H * s];
+        int[] out = new int[W * s * TALL * s];
         int seed = design.name().hashCode() + Math.max(0, make.roll()) * 977;
         String[] parents = b == null ? null : FusionDesign.parents(look.fusion());
         int coverA = parents == null ? look.coverColor() : shift(BookPalette.bookCover(parents[0]), look, parents), coverB = parents == null ? coverA : shift(BookPalette.bookCover(parents[1]), look, parents);
@@ -161,6 +163,7 @@ public final class CloverPainter {
             case "moss" -> { if (n > .58f) v *= .72f; }
             case "hide" -> { if (hash(seed + 9, x, y / 3) > .90f) v -= .12f; }
             case "shell" -> v += .08f * (float) Math.sin(y * .55f + 3 * n);
+            case "soot" -> { float d = noise(seed + 17, fx / 34f, fy / 34f) * .5f + noise(seed + 18, fx / 13f, fy / 13f) * .3f + noise(seed + 19, fx / 5f, fy / 5f) * .2f; v = .20f + 1.05f * Math.max(0, Math.min(1, (d - .28f) / .50f)) + (hash(seed + 7, px, py) - .5f) * .14f; }      // clouds of grime
             case "ruin" -> { if (n > .56f) v *= .50f; else if (n < .38f) v *= 1.45f; }
             default -> { }
         }
@@ -173,6 +176,7 @@ public final class CloverPainter {
         Leather la = leather(ka), lb = leather(kb);
         int ma = finish(metal(look, ca, da), ca, make), mb = db == null ? ma : finish(metal(look, cb, db), cb, make);
         BookMake.Harm harmA = BookMake.harm(da, devil(look)), harmB = db == null ? harmA : BookMake.harm(db, devil(look));
+        String body = make.body(da);
         boolean ruin = ka.equals("ruin"), whole = make.whole(da), darkEmblem = lum(look.emblemColor()) < .16f, spine = r == SPINE;
         for (int py = 0; py < h * s; py++) for (int px = 0; px < w * s; px++) {
             float x = px / (float) s, y = py / (float) s;
@@ -185,8 +189,10 @@ public final class CloverPainter {
             float g = grain(two ? lb : la, two ? kb : ka, seed, px, py, s);
             int edge = Math.min(Math.min(px, w * s - 1 - px), Math.min(py, h * s - 1 - py)) / s;
             if (!spine) g *= edge < 2 ? .70f : edge < 5 ? .90f : 1;
+            if (da.redrawn() && db == null && k != 1 && lum(k == 2 ? da.second() : k == 4 ? da.third() : k == 5 ? da.fourth() : k == 6 ? da.fifth() : base) > .70f) g = 1.02f - (1.02f - g) * .55f;      // white leather stays white
             int c = mul(base, g);
             if ((two ? kb : ka).equals("night")) c = BookPalette.mix(c, look.glowColor(), Math.max(0, noise(seed + 41, x / 30f, y / 30f) - .52f) * .55f);
+            if (ka.equals("soot") && !spine) c = BookPalette.mix(c, 0x7A6650, Math.max(0, 1 - (float) Math.hypot(x - w / 2f, y - h / 2f) / 44) * .45f);      // the grime is paler round the leaves
             float rx = (x + .5f / s - w / 2f) / w * 10.8f, ry = (y + .5f / s - h / 2f) / h * 13.6f, rad = (float) Math.sqrt(rx * rx + ry * ry);
             if (ruin) {                                                                       // scratches show pale beside their cut; the leather is rubbed bare round the black clover
                 if (k == 3) c = mul(base, .30f);
@@ -196,7 +202,10 @@ public final class CloverPainter {
                 boolean lit = level(m, s, r, px - 1 * s, py - 1 * s) != 1, under = level(m, s, r, px + 1 * s, py + 1 * s) != 1;
                 c = mul(metal, .90f + .16f * noise(seed + 44, x / 6f, y / 6f) + (lit ? .16f : 0) - (under ? .20f : 0));
             } else {
-                if (k == 2) c = mul(da.second() >= 0 ? da.second() : base, g);                   // a named owner's cover has a second colour
+                if (k == 2 || k > 3) {                                                          // a named owner's cover has up to four more colours, each with a lit and a shaded rim
+                    int more = k == 2 ? da.second() : k == 4 ? da.third() : k == 5 ? da.fourth() : da.fifth();
+                    c = mul(more >= 0 ? more : base, g * (level(m, s, r, px - 1, py - 1) != k ? 1.14f : level(m, s, r, px + 1, py + 1) != k ? .84f : 1));
+                }
                 if (!whole && k == 3) c = darkEmblem && r == FRONT && da.cover() < 0 ? BookPalette.mix(c, 0xB8A488, .55f) : mul(c, .56f);
                 else if (level(m, s, r, px + 2 * s, py) == 3 || level(m, s, r, px, py + 2 * s) == 3) c = mul(c, .8f);
                 if (k == 0 && darkEmblem && r == FRONT && rad < 1.8f && da.cover() < 0) c = BookPalette.mix(c, 0xC4AE90, .75f);      // a black emblem needs pale ground
@@ -207,7 +216,17 @@ public final class CloverPainter {
             float gone = gone(make, seed, x, y, w, h);
             if (gone > -1) c = harm(c, two ? harmB : harmA, gone, seed, x, y, look.glowColor(), false);
             put(out, s, r, px, py, c);
+            if (k == 1 && !spine && !cutOff(body, (r == FRONT ? w * s - px : px + 1) / (float) (w * s), Math.min(py + 1, h * s - py) / (float) (h * s))) put(out, s, r == FRONT ? RAISED_FRONT : RAISED_BACK, px, py, c);
         }
+    }
+
+    /** Whether a dot of the cover lies beyond the cut corners of the board, where raised metal would hang in the air. {@code x}, {@code y}: from the outer edge and from the nearer end, as shares of the board. */
+    private static boolean cutOff(String body, float x, float y) {
+        float cut = switch (body) { case "crystal" -> 1.7f; case "silk" -> 1; case "bone" -> .7f; default -> 0; };      // SHAPE in grimoire_designs.py
+        if (cut == 0) return false;
+        CloverMesh.Body b = CloverMesh.get().body(body);
+        float p = x * 2 * b.hw(), q = y * 2 * b.hh(), slope = body.equals("crystal") ? 1 : 7 / 3f;
+        return p + slope * q < cut || q + slope * p < cut;
     }
 
     private static void page(int[] out, int s, byte[] m, int[] r, BookLook look, int cover, boolean dark, int seed, BookMake make, BookMake.Harm harm) {
@@ -228,6 +247,7 @@ public final class CloverPainter {
             int k = level(m, s, r, px, py);
             if (k == 1) c = left && !dark ? BookPalette.mix(c, BookPalette.mix(ink, mul(look.glowColor(), .55f) & 0xFFFFFF, .45f), .90f) : BookPalette.mix(c, ink, .86f + .1f * (n - .5f));
             else if (k == 2) c = BookPalette.mix(c, rule, .85f);
+            else if (k >= 5) c = k % 2 == 1 ? BookPalette.mix(c, mul(k == 5 ? washA : washB, .52f) & 0xFFFFFF, dark ? .55f : .74f) : BookPalette.mix(c, k == 6 ? washA : washB, dark ? .16f : .24f);
             else if (k >= 3) c = BookPalette.mix(c, k == 3 ? washA : washB, (dark ? .46f : .58f) + .34f * (noise(seed + 9, x / 9f, y / 7f) - .5f));      // watercolour, thicker in places
             float gone = gone(make, seed + 5, x, y, w, h) - (make.wear() == 1 ? .8f : .35f);      // the boards keep the worst from the pages
             if (gone > -1) c = harm(c, harm, gone, seed, x, y, look.glowColor(), true);
@@ -237,18 +257,19 @@ public final class CloverPainter {
 
     /** The parts of a book in the hand that shine: the emblem, the paper and its edges. */
     public static boolean glows(float u, float v) {
-        float x = u * W, y = v * H;
+        float x = u * W, y = v * TALL;
         return in(EMBLEM, x, y) || in(EDGE, x, y) || in(PAGE_L, x, y) || in(PAGE_R, x, y);
     }
-
-    public static boolean emblem(float u, float v) { return in(EMBLEM, u * W, v * H); }
 
     private static boolean in(int[] r, float x, float y) { return x >= r[0] && x < r[0] + r[2] && y >= r[1] && y < r[1] + r[3]; }
 
     // ---- small arithmetic
     private static int level(byte[] m, int s, int[] r, int x, int y) { return x < 0 || y < 0 || x >= r[2] * s || y >= r[3] * s ? 0 : m[(r[1] * s + y) * W * s + r[0] * s + x]; }
 
-    /** How fine a sheet or picture is: 1 = {@link #W} x {@link #H}, 2 = twice that each way; 0 = neither. */
+    /** The level a dot of a sheet's PNG stands for. */
+    public static byte level(int grey) { return (byte) (grey % 85 == 0 ? grey / 85 : grey < 45 ? 4 : grey < 85 ? 5 : 6); }
+
+    /** How fine a sheet is: 1 = {@link #W} x {@link #H}, 2 = twice that each way; 0 = neither. */
     public static int scale(byte[] sheet) { return sheet.length == W * H ? 1 : sheet.length == W * H * 4 ? 2 : 0; }
 
     /** A fine sheet at the old size, for the books beyond the first ones on a full server: of four dots the level most of them have, drawn before empty. */
@@ -256,9 +277,9 @@ public final class CloverPainter {
         byte[] out = new byte[W * H];
         for (int i = 0; i < out.length; i++) {
             int o = i / W * 2 * W * 2 + i % W * 2, best = 0;
-            int[] n = new int[4];
-            for (int q : new int[]{o, o + 1, o + W * 2, o + W * 2 + 1}) n[fine[q] & 3]++;
-            for (int l = 1; l < 4; l++) if (n[l] >= 2 && n[l] >= n[best]) best = l;
+            int[] n = new int[7];
+            for (int q : new int[]{o, o + 1, o + W * 2, o + W * 2 + 1}) n[fine[q]]++;
+            for (int l = 1; l < 7; l++) if (n[l] >= 2 && n[l] >= n[best]) best = l;
             out[i] = (byte) best;
         }
         return out;
@@ -272,15 +293,16 @@ public final class CloverPainter {
 
     /** The picture at half its size, for a book that is small on the screen: the mean of every four dots, clear ones left out of the colour. */
     public static int[] smaller(int[] px, int w) {
-        int h = px.length / w, nw = w / 2;
-        int[] out = new int[nw * (h / 2)];
+        int nw = w / 2, nh = px.length / w / 2;
+        int[] out = new int[nw * nh];
         for (int i = 0; i < out.length; i++) {
             int o = i / nw * 2 * w + i % nw * 2, a = 0, r = 0, g = 0, b = 0;
             for (int q = 0; q < 4; q++) {
                 int c = px[o + (q & 1) + (q >> 1) * w], k = c >>> 24;
                 a += k; r += (c >> 16 & 255) * k; g += (c >> 8 & 255) * k; b += (c & 255) * k;
             }
-            out[i] = a == 0 ? 0 : (a + 2) / 4 << 24 | (r + a / 2) / a << 16 | (g + a / 2) / a << 8 | (b + a / 2) / a;
+            boolean cut = i / nw >= nh * H / TALL;                                          // what is cut out stays cut out: a dot is there or it is not
+            out[i] = a == 0 || cut && a < 510 ? 0 : (cut ? 255 : (a + 2) / 4) << 24 | (r + a / 2) / a << 16 | (g + a / 2) / a << 8 | (b + a / 2) / a;
         }
         return out;
     }
