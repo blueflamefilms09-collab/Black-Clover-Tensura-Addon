@@ -183,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -538,8 +538,9 @@ public final class ClientShot {
                     com.newuniverse.nusmp.skill.OneForAllSkill.setPower(i, sp, 45);
                     i.setToggled(true); ((com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill()).onToggleOn(i, sp); i.markDirty();
                 });
-                stage = 901; wait = 60;
+                stage = "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : 901; wait = 60;
             }
+            case 950 -> { if (mc.options.chatVisibility().get() != net.minecraft.world.entity.player.ChatVisiblity.HIDDEN) mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN); if (OfaFilm.tick(mc, p)) stage = 99; }
             case 901 -> { mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN); mc.setScreen(null); mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 902; wait = 30; }
             case 902 -> { shot(mc, "ofa_1_full_cowl"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 903; wait = 10; }
             case 903 -> { smash(mc, p, 0); stage = 904; wait = 5; }
