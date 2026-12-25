@@ -25,7 +25,7 @@ def move(i):
         src, sz, dst = os.path.join(MESH, n + ".txt"), os.path.join(V.A, "weapon_meshes_sz", n + ".txt"), os.path.join(MESH, OLD, n + ".txt")
         if not os.path.exists(src) or os.path.exists(dst): continue
         os.replace(sz if os.path.exists(sz) else src, dst)
-    for s in ("", "_glow"):
+    for s in ("", "_glow") + ("_prism_glow",) * (i == "shishou"):
         a, b = os.path.join(SKIN, i + s + ".png"), os.path.join(SKIN, OLD, i + s + ".png")
         if not os.path.exists(b):
             if os.path.exists(a): os.replace(a, b)
@@ -136,6 +136,8 @@ def port(i):
         open(os.path.join(MESH, i + st + ".txt"), "w").write("\n".join(out) + "\n")
     w.glow[w.glow[..., 3] == 0] = 0
     for s, arr in (("", w.skin), ("_glow", w.glow)): Image.fromarray(np.clip(arr, 0, 255).round().astype(np.uint8), "RGBA").save(os.path.join(SKIN, i + s + ".png"), optimize=True)
+    if i == "shishou":                                                    # its rainbow glow (ExSingularityFx) is the glow skin without a colour of its own
+        a = np.array(Image.open(os.path.join(SKIN, i + "_glow.png"))); a[..., :3] = np.where(a[..., 3:] > 0, a[..., :3].max(-1, keepdims=True), 0); Image.fromarray(a, "RGBA").save(os.path.join(SKIN, i + "_prism_glow.png"), optimize=True)
     rig = None
     if i in RIG:
         kind, y, at = RIG[i]; rig = dict(root_y=round(float(tr((0, y, 0))[1]), 2))
