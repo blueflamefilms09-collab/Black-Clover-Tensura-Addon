@@ -1,5 +1,30 @@
 # Changelog
 
+## 7.40.0: avatars finished, six Black Cat evolutions, new Moonblades
+
+**Creator of Avatars**
+- **NEW:** the orders Train (fights monsters near its spot, practises when there are none) and Work (harvests and replants the crops around its spot into its own bag, and tells you when the bag is full).
+- **NEW:** Projection shows the avatar's form on you. Harpy avatars have feathered wings, and seven long hairstyles swing.
+- **REPLACED:** Possession and Projection lend every skill of the body, not only its traits; lent skills no longer count as unlocked. Projection ends as a whole on death or relog. Convergence is on. Far avatars go home after Legion. Body Swap works between dimensions. The bag stacks equal items.
+- **SETTINGS:** server `avatarLendAll`, `avatarJobs`, `avatarConvergence`; client `avatarHarpyWings`, `avatarHairSway`.
+
+**Black Cat race**
+- **NEW:** three more evolutions (Shadow Cat, Storm Tiger, Thunder Sovereign), six in all. The last one needs a True Demon Lord or True Hero; the Celestial Tiger no longer does. Saved players keep their race.
+- **NEW:** one race skill per evolution: Cat Reflex, Shadow Prowl, Predator's Mark, Storm Charge, Celestial Roar, Sovereign's Domain. Three menu entries name the traits the race already had. Nine advancements.
+- **NEW:** a small Shinso corner display (`compactShinso` off brings the old panel back).
+- **REPLACED:** the black thunder effects, the skill icon, ears and tail (they move now), and the sword's dagger form (one blade, one point). With TR Nightmares installed the race wears our ears and tail.
+- **SETTINGS:** `raceSkills`, `replaceNightmaresEars`, `awakeningCustomLook`.
+
+**Gacha followers**
+- **REPLACED:** the Waxing and Waning Moonblades have new models: matching crescent hilts, true curved blades and a softer glow. `models.classicFollowerWeapons` brings the old look back.
+- **FIXED:** a summoned follower no longer disappears on Peaceful.
+
+- **KEPT:** everything else, and every old look named above that has a setting.
+- **FIXED, server test:** the stand-in players of the self-tests looked up to 6 degrees aside, which failed `hero.weapon.bow` now and then.
+- **COST:** Train or Work: one search per 5 seconds per avatar. Harpy wings 326 quads. Black Cat: at most 27 cubes per player in view, 2,000 vertices per thunder effect, one or two small packets a second in the domain. Moonblades: 854 quads (before 1,196).
+- **ADMIN:** `/avatarpath order <number> train|work`; `/blackcat race <player> 1..6`, `ready`, `evolve`, `status`; a game rule per new skill (`nusmpUseCatReflex` and so on); `/skilltest`.
+- **CAVEATS:** movement, sound and two real players were not tested. Arms can pass through braids and twin tails while running. The Moonblades were seen in renders only. TR Nightmares 1.0.6.6 needs Tensura 2.0.1.5; with 2.0.1.0 it crashes while loading.
+
 ## 7.39.1: smaller pictures, same look
 
 - **SMALLER:** 4,181 pictures were compressed again without changing a pixel, 17.7 MB saved. Every one was compared with the old picture, including the colours under see-through parts. The Time Magic pictures and 82 pictures other branches are working on were left alone.
