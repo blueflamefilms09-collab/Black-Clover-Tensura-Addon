@@ -1,0 +1,51 @@
+{
+ "name": "AFTER (proposal): World-Tree Guardian",
+ "skin": "../model/world_tree_guardian.png",
+ "pose": {
+  "arm_r": [
+   42,
+   18,
+   -30
+  ],
+  "arm_l": [
+   16,
+   17,
+   30
+  ],
+  "leg_r": [
+   -6,
+   3,
+   0
+  ],
+  "leg_l": [
+   8,
+   3,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/world_tree_guardian_parts.geo.json",
+   "tex": "../model/world_tree_guardian_parts.png",
+   "glow": "../model/world_tree_guardian_parts_glow.png"
+  },
+  {
+   "geo": "../model/world_tree_guardian_armour.geo.json",
+   "tex": "../model/world_tree_guardian_armour.png",
+   "glow": "../model/world_tree_guardian_armour_glow.png"
+  }
+ ],
+ "held": [
+  {
+   "hand": "l",
+   "mesh": "../model/year_ring_shield",
+   "unit": 0.43,
+   "at": [
+    0,
+    -1,
+    -15.2
+   ],
+   "face": 25
+  }
+ ]
+}
