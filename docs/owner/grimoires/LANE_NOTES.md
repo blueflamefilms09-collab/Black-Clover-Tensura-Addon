@@ -141,3 +141,18 @@ The owner: the new books look choppy and pixelated in the inventory and when hel
 - Nine drawings: Leo Rugiens, Exploding Fireball, Calidos Brachium; Sea Dragon's Roar, Sea Dragon's Cradle, Valkyrie Dress; Dark Cloaked Avidya Slash, Black Hole, Dark Cloaked Dimension Slash. Picture: `previews/slice8_spell_pages_samples.jpg`.
 - Left the spell in the engraved style of slice 6, right its name in readable cursive over the writing the owner wants to keep. Drawn from the spells' names and effects in the mod, not traced from anime pictures.
 - Made by `tools/grimoire_revamp/spell_pages/`, painted by the mod's own `CloverPainter.page` at twice the detail of today's pages (384 x 512 dots a page).
+
+## Slice 9: a page per spell, Fire, Water, Dark, Wind and Anti-Magic (2026-12-25)
+
+- **NEW:** an open book shows the spell its owner has chosen: 82 pictures (Fire 21, Water 17, Dark 15, Wind 21, Anti-Magic 8), each in the page style the owner approved (slice 8), with its name in cursive on the right. In a devil's book the name is in signs nobody can read.
+  Changing the spell turns the book to it with the page turning of before: the old spell goes over with the first page, the new one arrives with the last. Everybody near sees the same pages. A book opens where its owner left it.
+  Previews: `previews/slice9_open_books.jpg`, `previews/slice9_all_spells.jpg`.
+- **NEW:** `/anime_multiverse grimoire turn <player> <page>` (permission 2): opens a floating grimoire at a spell to look at it; unlocks nothing. Advancement "Every Spell Has a Page" (event `grimoire.turned`). Self-test `visual.spell_pages`.
+- **REPLACED:** nothing. **KEPT:** the pages of before for every spell without a picture (all other magics, and the pages every book shares), the page turning, opening and closing, Julius's spinning book, Time Magic. Damage and costs were not touched.
+- **Back to before:** `visual.spellPages = false` in `nusmp/nusmp-grimoire-client.toml`; takes effect at once.
+- **How:** `tools/grimoire_revamp/spell_pages/` (`main_magics.py` the drawings, `export.py` writes them), `grimoire/SpellPage` (puts a page together), `grimoire/CloverLeaves` (which spell lies where while pages turn), `CloverBooks` (pictures), `GrimoireSummon` (who has which page open).
+  Drawn by our own script from the spells' names and effects, not traced. The handwriting is the font Dancing Script (Open Font License, text next to it).
+- **Cost, worst case:** jar + 0.55 MB. Network: at most one small packet (page name, under 30 bytes) per player every 2 ticks, only while that player changes spells, only to players who see them; no work per tick beyond one comparison. No entities.
+  Video memory: at most 16 spell pages at once, 2 MB each = 34 MB; further open books show the common pages. Painting a page takes 35 to 80 ms on a background thread, one at a time; until then the common page is there. Quads: the same as before (each page is drawn with its own picture, one more draw call per picture on the book, mostly one).
+- **Not checked:** shader packs, a real graphics card, several players at once. The mod's client and the network code compile only in CI.
+- **Next:** the other magics.

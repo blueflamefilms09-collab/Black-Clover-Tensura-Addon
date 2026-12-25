@@ -42,6 +42,14 @@ public final class DumpClover {
             CloverDesign d = CloverDesign.of(look), e = CloverDesign.second(look);
             int[] px = CloverPainter.paint(sheet(d.sheet()), e == null ? null : sheet(e.sheet()), look, d, e, make);
             int pw = px.length == CloverPainter.W * CloverPainter.TALL ? CloverPainter.W : CloverPainter.W * 2;
+            String spell = System.getProperty("spell." + s[0]);                 // -Dspell.NAME="page_id=Its Name": the pages of that spell, at their own size (four times the unit)
+            if (spell != null) {
+                String[] sp = spell.split("=");
+                int[] big = new int[px.length * (1024 / pw) * (1024 / pw)], two = Spread.paint(look, d, make, sp[0], sp[1]);
+                for (int k = 0; k < big.length; k++) big[k] = px[k / 1024 / (1024 / pw) * pw + k % 1024 / (1024 / pw)];
+                for (int y = 0; y < SpellPage.H; y++) System.arraycopy(two, y * SpellPage.W, big, (640 + y) * 1024, SpellPage.W);
+                px = big; pw = 1024;
+            }
             BufferedImage im = new BufferedImage(pw, px.length / pw, BufferedImage.TYPE_INT_ARGB);
             im.setRGB(0, 0, pw, px.length / pw, px, 0, pw);
             ImageIO.write(im, "png", new File(args[0], s[0] + ".png"));

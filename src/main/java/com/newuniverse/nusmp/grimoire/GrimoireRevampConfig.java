@@ -16,6 +16,7 @@ public final class GrimoireRevampConfig {
     private static final ModConfigSpec.BooleanValue CLOVER;
     private static final ModConfigSpec.DoubleValue SIZE;
     private static final ModConfigSpec.BooleanValue GREAT;
+    private static final ModConfigSpec.BooleanValue SPELL_PAGES;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -37,6 +38,9 @@ public final class GrimoireRevampConfig {
         GREAT = b.comment("The redrawn grimoires: 72 covers with one great picture round the emblem, fitting colours for the 30 magics whose book colour was made up, brighter stars, and no sparkles drifting out of the pages. "
                 + "Off = the clover grimoires as they were before. Takes effect at once, no restart.")
                 .define("greatCovers", true);
+        SPELL_PAGES = b.comment("An open clover grimoire shows the pages of the spell you have chosen: its picture on the left, its name over the notes on the right (in a devil's book nobody can read it). "
+                + "Off = the same two pages for every spell of a magic, as before. Takes effect at once, no restart.")
+                .define("spellPages", true);
         b.pop();
         SPEC = b.build();
     }
@@ -61,6 +65,11 @@ public final class GrimoireRevampConfig {
     /** {@code visual.greatCovers}, only together with the clover grimoires (the older looks keep their older colours); true while the file is not loaded. */
     public static boolean greatCovers() {
         try { return clover() && GREAT.get(); } catch (IllegalStateException notLoaded) { return true; }
+    }
+
+    /** {@code visual.spellPages}, only together with the clover grimoires; true while the file is not loaded. */
+    public static boolean spellPages() {
+        try { return clover() && SPELL_PAGES.get(); } catch (IllegalStateException notLoaded) { return true; }
     }
 
     /** The CI screenshots show both looks; not saved to the file. */

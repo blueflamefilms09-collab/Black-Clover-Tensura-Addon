@@ -62,9 +62,9 @@ public final class CloverPainter {
         cover(out, s, covers, coversB, FRONT, look, design, second, coverA, coverB, seed, make);
         cover(out, s, covers, coversB, BACK, look, design, second, coverB, coverA, seed + 1, make);
         cover(out, s, covers, null, SPINE, look, design, null, parents == null || coversB == null ? coverA : BookPalette.mix(coverA, coverB, .5f), coverA, seed + 2, make);
-        boolean dark = !make.clean() && (ruin || look.emblem().equals("FIVE_LEAF") || look.emblem().equals("BLACK_MAGIC"));
-        page(out, s, a, PAGE_L, look, coverA, dark, seed + 3, make, harmA);
-        page(out, s, b == null ? a : b, PAGE_R, look, coverB, dark, seed + 4, make, harmB);
+        boolean dark = dark(look, design, make);
+        page(out, s, a, PAGE_L, true, look, coverA, dark, seed + 3, make, harmA);
+        page(out, s, b == null ? a : b, PAGE_R, false, look, coverB, dark, seed + 4, make, harmB);
         int paper = paper(dark);
         for (int py = 0; py < EDGE[3] * s; py++) for (int px = 0; px < EDGE[2] * s; px++) {
             float x = px / (float) s, y = py / (float) s;
@@ -236,10 +236,35 @@ public final class CloverPainter {
         return p + slope * q < cut || q + slope * p < cut;
     }
 
-    private static void page(int[] out, int s, byte[] m, int[] r, BookLook look, int cover, boolean dark, int seed, BookMake make, BookMake.Harm harm) {
+    private static boolean dark(BookLook look, CloverDesign design, BookMake make) { return !make.clean() && (make.leather(design).equals("ruin") || look.emblem().equals("FIVE_LEAF") || look.emblem().equals("BLACK_MAGIC")); }
+
+    /** The two pages of one spell ({@link SpellPage#compose}), {@link SpellPage#W} x {@link SpellPage#H}, on the paper this book has. */
+    public static int[] pages(byte[] sheet, BookLook look, CloverDesign design, BookMake make) {
+        int s = SpellPage.S, w = SpellPage.W, h = SpellPage.H, seed = design.name().hashCode() + Math.max(0, make.roll()) * 977;
+        String[] parents = FusionDesign.pair(look.fusion());
+        int cover = parents == null ? look.coverColor() : shift(design.cover(), look, parents);
+        byte[] m = new byte[W * s * h];
+        for (int y = 0; y < h; y++) System.arraycopy(sheet, y * w, m, y * W * s, w);
+        int[] wide = new int[m.length], out = new int[w * h];
+        page(wide, s, m, new int[]{0, 0, 96, 128}, true, look, cover, dark(look, design, make), seed + 3, make, BookMake.harm(design, devil(look)));
+        page(wide, s, m, new int[]{96, 0, 96, 128}, false, look, cover, dark(look, design, make), seed + 4, make, BookMake.harm(design, devil(look)));
+        for (int y = 0; y < h; y++) System.arraycopy(wide, y * W * s, out, y * w, w);
+        return out;
+    }
+
+    /** Which page a dot of the book's picture is on: 1 the left one, 2 the right one, 0 neither. */
+    public static int side(float u, float v) {
+        float x = u * W, y = v * TALL;
+        return in(PAGE_L, x, y) ? 1 : in(PAGE_R, x, y) ? 2 : 0;
+    }
+
+    /** The same dot in the picture of {@link #pages}. */
+    public static float pageU(float u) { return u * W / 192f; }
+    public static float pageV(float v) { return (v * TALL - PAGE_L[1]) / PAGE_L[3]; }
+
+    private static void page(int[] out, int s, byte[] m, int[] r, boolean left, BookLook look, int cover, boolean dark, int seed, BookMake make, BookMake.Harm harm) {
         int w = r[2], h = r[3], paper = make.wear() == 0 && !dark ? 0xF7EED6 : make.wear() >= 2 && !dark ? BookPalette.mix(paper(false), 0xC49A5C, .14f * make.wear()) : paper(dark), deep = mul(cover, .55f) & 0xFFFFFF;
         int ink = dark ? 0x1C0A0C : BookPalette.mix(0x2E1D14, deep, .35f), rule = dark ? BookPalette.mix(0x3A2422, look.glowColor(), .30f) : BookPalette.mix(0x8A6238, mul(cover, .8f) & 0xFFFFFF, .55f);
-        boolean left = r == PAGE_L;
         String[] parents = FusionDesign.pair(look.fusion());
         int washA = parents == null ? look.glowColor() : BookPalette.bookGlow(parents[0]), washB = parents == null ? washA : BookPalette.bookGlow(parents[1]);
         for (int py = 0; py < h * s; py++) for (int px = 0; px < w * s; px++) {

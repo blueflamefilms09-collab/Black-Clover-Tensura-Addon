@@ -157,6 +157,15 @@ public final class GrimoireCommand {
                                             GrimoirePages.grant(p, skill);
                                             return 1;
                                         }))))
+                        .then(Commands.literal("turn").then(Commands.argument("player", EntityArgument.player())                       // opens a floating grimoire at a spell, to look at its pages; unlocks nothing
+                                .then(Commands.argument("page", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(com.newuniverse.nusmp.book.GrimoireSummon.pagesOf(EntityArgument.getPlayer(c, "player")), b))
+                                        .executes(ctx -> {
+                                            String page = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "page");
+                                            if (!com.newuniverse.nusmp.book.GrimoireSummon.turnTo(EntityArgument.getPlayer(ctx, "player"), page)) { ctx.getSource().sendFailure(Component.literal("No floating grimoire with the page '" + page + "'.")); return 0; }
+                                            ctx.getSource().sendSuccess(() -> Component.literal("The grimoire turns to " + page), true);
+                                            return 1;
+                                        }))))
                         .then(Commands.literal("spirit").then(Commands.literal("release")
                                 .then(Commands.argument("spirit", com.mojang.brigadier.arguments.StringArgumentType.word())
                                         .suggests((c, b) -> { for (String n : new String[]{"Salamander", "Undine", "Sylph", "Gnome"}) b.suggest(n); return b.buildFuture(); })

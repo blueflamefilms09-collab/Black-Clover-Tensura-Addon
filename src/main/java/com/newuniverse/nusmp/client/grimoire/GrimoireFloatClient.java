@@ -10,6 +10,7 @@ import com.newuniverse.nusmp.core.magic.grimoire.GrimoireCarry;
 import com.newuniverse.nusmp.core.magic.grimoire.GrimoireShelfLayout;
 import com.newuniverse.nusmp.entity.ZagredBossEntity;
 import com.newuniverse.nusmp.grimoire.CanonBook;
+import com.newuniverse.nusmp.grimoire.CloverLeaves;
 import com.newuniverse.nusmp.grimoire.CloverMesh;
 import com.newuniverse.nusmp.grimoire.CloverPose;
 import com.newuniverse.nusmp.grimoire.GrimoireBookPlan;
@@ -101,26 +102,11 @@ public final class GrimoireFloatClient {
         long vanishAt = -1;
         /** Render copies of the stack for opening steps 1..3 (see GrimoireItem#withOpenView), made once per stack. */
         final ItemStack[] open = new ItemStack[GrimoireCarry.OPEN_STEPS + 1];
-        /** Clover grimoires: when each page in the air began to turn (game time) and whether it turns back. The first ones follow the opening by themselves. */
-        final long[] leafAt = new long[CloverPose.MAX_LEAVES];
-        final boolean[] leafBack = new boolean[CloverPose.MAX_LEAVES];
-        final float[] leafAge = new float[CloverPose.MAX_LEAVES];
-        private int nextLeaf;
-        Entry(ItemStack stack, long start) {
+        /** Clover grimoires: the pages in the air and the spells the book is open at. The first ones follow the opening by themselves. */
+        final CloverLeaves leaves = new CloverLeaves();
+        Entry(ItemStack stack, long start, String page) {
             this.stack = stack; this.start = start;
-            java.util.Arrays.fill(leafAt, Long.MIN_VALUE / 2);
-            turn(start + (long) (GrimoireCarry.TRAVEL_TICKS + CloverPose.SWING), CloverPose.FIRST_LEAVES, false);
-        }
-
-        /** Sets {@code n} pages turning one after the other; pages still in the air are left alone, so nothing ever jumps. */
-        void turn(long now, int n, boolean back) {
-            long after = leafAt[(nextLeaf + leafAt.length - 1) % leafAt.length] + (long) CloverPose.NEXT;
-            for (int k = 0; k < n; k++) {
-                if (now - leafAt[nextLeaf] < CloverPose.LEAF) return;
-                leafAt[nextLeaf] = Math.max(now, after) + (long) (k * CloverPose.NEXT);
-                leafBack[nextLeaf] = back;
-                nextLeaf = (nextLeaf + 1) % leafAt.length;
-            }
+            leaves.turn(start + (long) (GrimoireCarry.TRAVEL_TICKS + CloverPose.SWING), CloverPose.FIRST_LEAVES, false, page);
         }
 
         /** How open a clover grimoire was when it was put away (0 = it had not opened yet). */
@@ -165,7 +151,7 @@ public final class GrimoireFloatClient {
     public static ItemStack hip(int entityId) { return HIP.getOrDefault(entityId, ItemStack.EMPTY); }
 
     // ---------------------------------------------------------------- network handlers (client thread)
-    public static void receive(int entityId, ItemStack stack) {
+    public static void receive(int entityId, ItemStack stack, String page) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         long now = mc.level.getGameTime();
@@ -174,19 +160,19 @@ public final class GrimoireFloatClient {
             if (e != null && e.vanishAt < 0) e.vanishAt = now;
             return;
         }
-        if (e != null && e.vanishAt < 0) { e.stack = stack; java.util.Arrays.fill(e.open, null); e.turn(now, CloverPose.SPELL_LEAVES, false); }   // swapped books: keep floating, change the look
-        else FLOATING.put(entityId, new Entry(stack, now));
+        if (e != null && e.vanishAt < 0) { e.stack = stack; java.util.Arrays.fill(e.open, null); e.leaves.turn(now, CloverPose.SPELL_LEAVES, false, page); }   // swapped books: keep floating, change the look
+        else FLOATING.put(entityId, new Entry(stack, now, page));
     }
 
     public static void receiveHip(int entityId, ItemStack stack) {
         if (stack.isEmpty()) HIP.remove(entityId); else HIP.put(entityId, stack);
     }
 
-    public static void flip(int entityId, boolean reverse) {
+    public static void flip(int entityId, boolean reverse, String page) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || !FLOATING.containsKey(entityId)) return;
         long now = mc.level.getGameTime();
-        FLOATING.get(entityId).turn(now, CloverPose.SPELL_LEAVES, reverse);
+        FLOATING.get(entityId).leaves.turn(now, CloverPose.SPELL_LEAVES, reverse, page);
         long[] f = FLIPS.get(entityId);
         if (f != null && now - f[0] < 2) return;
         FLIPS.put(entityId, new long[]{now, reverse ? 1 : 0});
@@ -346,11 +332,11 @@ public final class GrimoireFloatClient {
             CloverBooks.Book clover = cloverOn && tier == GrimoireRevampMath.Tier.FULL ? CloverBooks.get(GrimoireItem.look(stack), GrimoireItem.make(stack)) : null;
             if (arrived >= 1f && clover != null) {
                 // the clover grimoire: every frame its own opening, its pages in the air, its magic round it
-                for (int k = 0; k < e.leafAge.length; k++) e.leafAge[k] = e.leafAt[k] < e.start ? -1 : tick - e.leafAt[k] + partial;
+                e.leaves.at(tick, partial, e.start);
                 pose.pushPose();
                 handTransform(pose);
                 pose.scale(1f / 16f, 1f / 16f, 1f / 16f);
-                CloverBooks.book(clover, pose.last(), buffers, open, e.leafAge, e.leafBack, light);
+                CloverBooks.book(clover, pose.last(), buffers, open, e.leaves, light);
                 pose.popPose();
                 float gather = CloverPose.ease((age - GrimoireCarry.TRAVEL_TICKS - CloverPose.SWING) / 16f) * (e.vanishAt < 0 ? 1f : Math.min(1f, open) * Math.min(1f, open));
                 GrimoireRevampFx.draw(mc, pose, buffers, cam, id, stack, step, now, clover, open, gather, self);

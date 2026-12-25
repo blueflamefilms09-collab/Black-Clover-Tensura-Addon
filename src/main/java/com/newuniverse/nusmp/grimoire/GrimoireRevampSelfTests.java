@@ -21,6 +21,42 @@ public final class GrimoireRevampSelfTests {
         if (registered) return;
         registered = true;
         SelfTests.register("visual.grimoire_revamp", server -> run());
+        SelfTests.register("visual.spell_pages", GrimoireRevampSelfTests::spellPages);
+    }
+
+    /** Every picture of a spell belongs to a page that exists, and both packets carry the page (docs/owner/grimoires/LANE_NOTES.md, slice 9). */
+    private static SelfTests.Result spellPages(net.minecraft.server.MinecraftServer server) throws Exception {
+        int pictures = 0, pages = 0;
+        for (var magic : com.newuniverse.nusmp.blackclover.MagicType.values()) {
+            String dir = "/assets/anime_multiverse/textures/grimoire_pages/", name = magic.name().toLowerCase(java.util.Locale.ROOT);
+            var book = com.newuniverse.nusmp.skill.NUSkills.bookFor(magic);
+            if (book == null) continue;
+            StringBuilder open = new StringBuilder();
+            for (var page : book.pages()) if (!there(dir + name + "/" + page.id() + ".png")) open.append(page.id()).append('=').append(page.name()).append("; ");
+            com.mojang.logging.LogUtils.getLogger().info("[spell_pages] {} without a picture: {}", magic, open);
+            if (!there(dir + "blank/" + name + ".png")) continue;
+            int own = 0;
+            for (var page : book.pages()) {
+                pages++;
+                if (there(dir + name + "/" + page.id() + ".png")) own++;
+            }
+            if (own < 8) return SelfTests.Result.fail(magic + " has empty pages but only " + own + " pictures");
+            pictures += own;
+        }
+        if (pictures < 80) return SelfTests.Result.fail("only " + pictures + " spells have a picture");
+        var buf = io.netty.buffer.Unpooled.buffer();
+        try {
+            var out = new net.minecraft.network.RegistryFriendlyByteBuf(buf, server.registryAccess());
+            var sent = new com.newuniverse.nusmp.book.GrimoireSummon.FlipPayload(7, true, "leo_rugiens");
+            com.newuniverse.nusmp.book.GrimoireSummon.FlipPayload.STREAM_CODEC.encode(out, sent);
+            if (buf.readableBytes() > 16) return SelfTests.Result.fail("a page turn takes " + buf.readableBytes() + " bytes");
+            if (!sent.equals(com.newuniverse.nusmp.book.GrimoireSummon.FlipPayload.STREAM_CODEC.decode(out))) return SelfTests.Result.fail("a page turn does not arrive as it was sent");
+        } finally { buf.release(); }
+        return SelfTests.Result.ok(pictures + " pictures for " + pages + " pages");
+    }
+
+    private static boolean there(String file) throws java.io.IOException {
+        try (InputStream in = GrimoireRevampSelfTests.class.getResourceAsStream(file)) { return in != null; }
     }
 
     private static SelfTests.Result run() throws Exception {

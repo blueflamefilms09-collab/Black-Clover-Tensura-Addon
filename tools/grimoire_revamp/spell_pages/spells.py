@@ -14,6 +14,12 @@ bez,arc,TAU,pol=G.bez,G.arc,G.TAU,G.pol
 LIT,DIM,PAPER,INK=220,180,240,140
 SP={}
 def spell(f): SP[f.__name__]=f; return f
+def page(*keys):
+    """the picture of these spells: MAGIC/page id"""
+    def put(f):
+        for k in keys: SP[k]=f
+        return f
+    return put
 def mir(pts): return [(-x,y) for x,y in pts]
 def flame(p,x,y,a,L,w,bend=.25,v=255,core=True):
     """a licking tongue: root at (x,y), points along a"""

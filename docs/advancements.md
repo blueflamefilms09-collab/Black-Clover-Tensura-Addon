@@ -76,6 +76,7 @@ Everything else is the mod's own trigger `anime_multiverse:event` (implemented i
 | `dungeon.entered` | - | 2 | 1 | enter the dungeon by any door (no longer fired since the Living Dungeon was removed in 1.58.0; the criterion stays in the advancement so saved progress counts) |
 | `dungeon.floor_boss` | goliath or charybdis | 4 | 1 | floor boss dies |
 | `grimoire.fused` | magic id of the grimoire | 1 | 1 | two attributes fused into one grimoire (GrimoireAcceptance.applyFusion) |
+| `grimoire.turned` | magic id of the grimoire | 1 | 1 | the open grimoire turns to another spell (GrimoireSummon.flip) |
 | `grimoire.kingdom` | clover, spade, heart or diamond (extra key requested by the data side) | 8 | 1 | same moment as grimoire.received, one event per grant (extra key) |
 | `grimoire.opened` | - | 1 | 1 | grimoire GUI open (GrimoireItem) |
 | `grimoire.received` | magic id lower case (what the Java side sends) | 3 | 1, 5 | ceremony / altar grant (multiverse/Ceremony) |

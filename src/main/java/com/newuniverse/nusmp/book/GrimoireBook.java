@@ -260,7 +260,7 @@ public abstract class GrimoireBook extends Skill {
             if (usable(instance, entity, m)) { next = m; break; }
         }
         // switching spells while the grimoire is summoned flips its pages (server tells everyone watching)
-        if (next != mode && entity instanceof ServerPlayer sp) GrimoireSummon.onSpellSwitch(sp, summonMagic(), reverse);
+        if (next != mode && entity instanceof ServerPlayer sp) GrimoireSummon.onSpellSwitch(sp, summonMagic(), getModeId(instance, next), reverse);
         return next;
     }
 
@@ -303,6 +303,7 @@ public abstract class GrimoireBook extends Skill {
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int keyNumber, int mode) {
         if (!(entity instanceof ServerPlayer p)) return;
         if (!instant(mode)) {
+            GrimoireSummon.onCast(p, this, getModeId(instance, mode));
             instance.getOrCreateTag().putInt("ChargeMode", mode);
             instance.getOrCreateTag().putInt("PressMode", mode + 1);      // 4.29.2: the page the key went down on (+1, 0 = none): scrolling to another page while the key is held must not cast on release
             instance.getOrCreateTag().putInt("ChargeTicks", 0);
