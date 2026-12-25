@@ -769,7 +769,7 @@ public final class ClientShot {
     private static void keepClear(Minecraft mc) {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
-                && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)) mc.setScreen(null);
+                && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen) && !(mc.screen instanceof LookShot.IconSheet)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {

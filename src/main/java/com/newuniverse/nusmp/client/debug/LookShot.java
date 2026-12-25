@@ -104,7 +104,7 @@ final class LookShot {
         }
     }
 
-    private static final class IconSheet extends net.minecraft.client.gui.screens.Screen {
+    static final class IconSheet extends net.minecraft.client.gui.screens.Screen {
         private final List<net.minecraft.resources.ResourceLocation> at = new ArrayList<>();
         IconSheet() {
             super(net.minecraft.network.chat.Component.empty());
