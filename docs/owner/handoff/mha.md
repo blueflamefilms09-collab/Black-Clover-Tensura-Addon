@@ -133,3 +133,5 @@ Looks rebuilt toward the pictures: Smash air now shatters into tumbling pieces; 
 IMPORTANT: One For All is not for release until the owner says so. Every commit on this lane, merges included, needs [no-build], [smoke-only] or [skip ci] (git merge -m "... [no-build]" ...), or CI publishes a public pre-release.
 
 Polish (owner: keep polishing): Smash pieces bigger and longer (effect 18 ticks, was 10); Fa Jin legs stay red with white boots at full; Overlay whips curl round to the front, plus black stripes and a jaw mask; Blackwhip back whips start wider and arch high.
+
+Showcase videos: push a commit whose head message has [no-build] [clientshot] [shot-ofafilm]; the mp4s are in the run's client-shots artifact (client/debug/OfaFilm).
