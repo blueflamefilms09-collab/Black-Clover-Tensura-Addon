@@ -29,7 +29,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          cache-read-only: false      # by default only the default branch saves its downloads, and this never runs there: every run fetched every library again, and one slow site stalled it
+          cache-read-only: false      # by default only the default branch saves its downloads, and this never runs there: every run fetched every library again
 
       - name: Boot the server and run the smoke checks
         env:
@@ -40,6 +40,7 @@ jobs:
         run: |
           set -o pipefail      # without it the step takes the exit code of tee, and a failed check still looks green
           chmod +x gradlew
+          mkdir -p ~/.gradle/init.d && cp tools/ci/central_mirror.gradle ~/.gradle/init.d/      # Maven Central refuses the shared CI machines (429)
           # [strict] in the commit message: a missing pool, structure or command is a failure (use it on the integrated build)
           STRICT=""
           if [[ "$COMMIT_MESSAGE" == *"[strict]"* ]]; then STRICT="--strict"; fi

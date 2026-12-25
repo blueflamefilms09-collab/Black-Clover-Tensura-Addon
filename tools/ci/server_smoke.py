@@ -310,7 +310,7 @@ class Smoke:
 
     # ---- the phases
     def hung(self, pids):
-        """About one CI run in forty got stuck before the game was even launched: Gradle was still downloading libraries, retrying a site that did not answer well (seen in run 51763401378).
+        """About one CI run in forty got stuck before the game was even launched: Gradle was still downloading libraries, retrying Maven Central, which answered "429 Too Many Requests" (runs 51763401378, 51766951926).
         Keeps what every Java process was doing (run/smoke/hang_threads.txt, in the artifact) and ends them. True = start once more. A server that stops after its first line is never
         started again: that could be the mod."""
         if self.server.started() or not self.server.alive() or not os.environ.get("CI"):
