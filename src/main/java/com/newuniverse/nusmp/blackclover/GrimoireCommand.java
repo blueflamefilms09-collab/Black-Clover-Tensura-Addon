@@ -12,19 +12,36 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * /nusmp grimoire info <player>
- * /nusmp grimoire roll <player>          (rolls again, normal odds)
- * /nusmp grimoire give <player> <3|4|5>  (guaranteed grimoire)
- * /nusmp grimoire reset <player>         (removes it; they roll again automatically)
+ * /anime_multiverse grimoire info <player>
+ * /anime_multiverse grimoire roll <player>          (rolls again, normal odds)
+ * /anime_multiverse grimoire give <player> <3|4|5>  (guaranteed grimoire)
+ * /anime_multiverse grimoire condition <player> <pristine|handled|worn|ruined|own>  (looks only)
+ * /anime_multiverse grimoire book <player> <magic> [second magic]  (an unbound book of any magic or of two that merged, to look at its cover and its page sign)
+ * /anime_multiverse grimoire canon <player> <owner>  (the book of a named owner)
+ * /anime_multiverse grimoire reset <player>         (removes it; they roll again automatically)
  */
 public final class GrimoireCommand {
     private GrimoireCommand() {}
+
+    /** The conditions a grimoire can be set to; {@code own} gives it back the one its owner drew. */
+    private static final java.util.List<String> CONDITIONS = java.util.List.of("pristine", "handled", "worn", "ruined", "own");
+
+    /** An unbound book of one magic, or of the magic born of two. */
+    private static int book(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> ctx, String with) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        MagicType magic = MagicType.lookup(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "magic")), second = with == null ? null : MagicType.lookup(with);
+        if (magic == null || with != null && (second == null || second == magic)) { ctx.getSource().sendFailure(Component.literal(magic != null && second == magic ? "Two different magics, please." : "Unknown magic.")); return 0; }
+        var stack = GrimoireItem.createUnbound(GrimoireCover.THREE_LEAF, magic, null);
+        if (second != null) GrimoireItem.setFusion(stack, magic.name() + ":" + second.name(), com.newuniverse.nusmp.wizard.BornMagic.nameOf(magic, second));
+        EntityArgument.getPlayer(ctx, "player").getInventory().placeItemBackInInventory(stack);
+        ctx.getSource().sendSuccess(() -> Component.literal("Gave a grimoire of " + magic.name().toLowerCase(java.util.Locale.ROOT) + (second == null ? "" : " and " + second.name().toLowerCase(java.util.Locale.ROOT))), true);
+        return 1;
+    }
 
     public static void register(RegisterCommandsEvent event) {
         // Players: accept a devil contract (only while holding a Devil Contract).
         event.getDispatcher().register(Commands.literal("devilpact").then(Commands.literal("accept")
                 .then(Commands.argument("price", com.mojang.brigadier.arguments.StringArgumentType.word())
-                        .suggests((c, b) -> { b.suggest("maxhp"); b.suggest("seal"); b.suggest("tax"); return b.buildFuture(); })
+                        .suggests((c, b) -> { b.suggest("maxhp"); b.suggest("seal"); b.suggest("tax"); b.suggest("half"); b.suggest("eye_left"); b.suggest("eye_right"); return b.buildFuture(); })
                         .executes(ctx -> {
                             ServerPlayer p = ctx.getSource().getPlayerOrException();
                             var contract = com.newuniverse.nusmp.item.NUItems.DEVIL_CONTRACT.get();
@@ -35,7 +52,7 @@ public final class GrimoireCommand {
                             held.shrink(1);
                             return 1;
                         }))));
-        event.getDispatcher().register(Commands.literal("nusmp").requires(s -> s.hasPermission(2))
+        event.getDispatcher().register(Commands.literal("anime_multiverse").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("grimoire")
                         .then(Commands.literal("info").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                             ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
@@ -46,6 +63,14 @@ public final class GrimoireCommand {
                             String text = p.getName().getString() + " | soul type: " + (soul == null ? "not assigned" : soul)
                                     + " | rolled: " + GrimoireAcceptance.hasRolled(p) + " | "
                                     + inst.map(i -> GrimoireMagicSkill.describe(p, i)).orElse("no grimoire");
+                            ctx.getSource().sendSuccess(() -> Component.literal(text), false);
+                            return 1;
+                        })))
+                        .then(Commands.literal("cover").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {      // canon leaves: cover, meaning, leaf power, cost, luck, devil share
+                            ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
+                            var g = GrimoirePages.grimoireOf(p);
+                            if (g.isEmpty()) { ctx.getSource().sendFailure(Component.literal(p.getName().getString() + " has no grimoire.")); return 0; }
+                            String text = com.newuniverse.nusmp.grimoire.CanonLeaves.describe(p, GrimoirePages.coverOf(g.get()));
                             ctx.getSource().sendSuccess(() -> Component.literal(text), false);
                             return 1;
                         })))
@@ -73,6 +98,33 @@ public final class GrimoireCommand {
                                             if (cover.isForbidden() && devil == null) devil = GrimoireAcceptance.randomDevil(p.getRandom());
                                             GrimoireAcceptance.grantExact(p, cover, GrimoirePages.magicOf(g.get()), cover.isForbidden() ? devil : null);
                                             return 1;
+                                        }))))
+                        .then(Commands.literal("book").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("magic", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(MagicType.values()).map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                        .executes(ctx -> book(ctx, null))
+                                        .then(Commands.argument("second", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(MagicType.values()).map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                                .executes(ctx -> book(ctx, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "second")))))))
+                        .then(Commands.literal("canon").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("owner", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.newuniverse.nusmp.grimoire.CanonBook.values()).map(com.newuniverse.nusmp.grimoire.CanonBook::id), b))
+                                        .executes(ctx -> {
+                                            var owner = com.newuniverse.nusmp.grimoire.CanonBook.byId(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "owner"));
+                                            if (owner == null) { ctx.getSource().sendFailure(Component.literal("Unknown owner.")); return 0; }
+                                            EntityArgument.getPlayer(ctx, "player").getInventory().placeItemBackInInventory(GrimoireItem.createCanon(owner));
+                                            ctx.getSource().sendSuccess(() -> Component.literal("Gave the grimoire of " + owner.owner), true);
+                                            return 1;
+                                        }))))
+                        .then(Commands.literal("condition").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("condition", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> { for (String s : CONDITIONS) b.suggest(s); return b.buildFuture(); })
+                                        .executes(ctx -> {
+                                            int n = CONDITIONS.indexOf(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "condition"));
+                                            if (n < 0) { ctx.getSource().sendFailure(Component.literal("One of " + CONDITIONS)); return 0; }
+                                            int books = GrimoireItem.mark(EntityArgument.getPlayer(ctx, "player"), GrimoireItem.CONDITION, n == 4 ? -1 : n);
+                                            ctx.getSource().sendSuccess(() -> Component.literal(books + " grimoire(s) now " + CONDITIONS.get(n)), true);
+                                            return books;
                                         }))))
                         .then(Commands.literal("page").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("page", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
@@ -137,6 +189,15 @@ public final class GrimoireCommand {
                                     ctx.getSource().sendSuccess(() -> Component.literal("Trust now " + com.newuniverse.nusmp.book.SpiritBond.trust(p)), true);
                                     return 1;
                                 }))))
+                        .then(Commands.literal("spirit_body").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> { for (var k : com.newuniverse.nusmp.entity.ElementalSpiritLordEntity.Kind.values()) b.suggest(k.name().toLowerCase()); return b.buildFuture(); })
+                                        .executes(ctx -> {                                                                             // 0.102: admin: call a Black Clover Spirit Lord's body
+                                            ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
+                                            var k = com.newuniverse.nusmp.entity.ElementalSpiritLordEntity.Kind.byName(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "kind").toUpperCase());
+                                            com.newuniverse.nusmp.entity.ElementalSpiritLordEntity.toggle(p, k, true);
+                                            return 1;
+                                        }))))
                         .then(Commands.literal("spirit_lord").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
                                         .suggests((c, b) -> { for (var k : com.newuniverse.nusmp.entity.SpiritLordEntity.Kind.values()) b.suggest(k.name().toLowerCase()); return b.buildFuture(); })
@@ -148,8 +209,7 @@ public final class GrimoireCommand {
                                         }))))
                         .then(Commands.literal("reset").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                             ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
-                            for (var id : NUSkills.allGrimoireSkillIds()) SkillAPI.getSkillsFrom(p).forgetSkill(id);
-                            GrimoireAcceptance.markRolled(p, false);
+                            com.newuniverse.nusmp.rebirth.GrimoireErasure.skills(p);                          // the same erasure the Sigil of Rebirth starts from
                             ctx.getSource().sendSuccess(() -> Component.literal("Reset " + p.getName().getString() + "'s grimoire."), true);
                             return 1;
                         })))));

@@ -1,0 +1,140 @@
+{
+  "devil": "torafuzar",
+  "magic_name": "Tenchi Kaimei",
+  "theme": "The Dark: drown the battlefield in poison-black water and hunt inside it like a shark.",
+  "colours": {
+    "primary": "#0D1B2A",
+    "secondary": "#1F4E5F",
+    "accent": "#B03A48"
+  },
+  "own_magic_buff": {
+    "stat": "damage while in water or rain",
+    "percent": 0.25,
+    "why": "He is fastest and strongest inside his own sea."
+  },
+  "arts": [
+    {
+      "id": "tenchi_kaimei",
+      "name": "Tenchi Kaimei",
+      "type": "zone",
+      "canon_basis": "Tenchi Kaimei (poison dark water)",
+      "damage_scale": "low",
+      "mana_cost": "high",
+      "cooldown_s": 30,
+      "range_blocks": 0,
+      "max_targets": 8,
+      "effect": "Floods a 7-block radius around the holder with dark water (visual only, no fluid blocks) for 10s. Enemies inside are slowed, poisoned and their fire arts do half damage; the holder moves fast inside.",
+      "status_effects": [
+        "slowness II 10s",
+        "poison I 10s",
+        "speed II (holder) 10s"
+      ],
+      "counter": "Leaving the zone; knocking the holder out ends it at once; water-breathing reduces the poison.",
+      "worst_case_cost": "1 zone radius 7, check every 1s for 10s, 8 targets."
+    },
+    {
+      "id": "slash_arm",
+      "name": "Slash Arm",
+      "type": "cone",
+      "canon_basis": "Slash Arm (arm fins)",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 5,
+      "range_blocks": 4,
+      "max_targets": 4,
+      "effect": "Two fin-blade slashes in a short cone.",
+      "status_effects": [],
+      "counter": "Shields; parry.",
+      "worst_case_cost": "1 cone check (4 blocks), 4 targets."
+    },
+    {
+      "id": "shark_rush",
+      "name": "Shark Rush",
+      "type": "dash",
+      "canon_basis": "Master swimmer speed (name NOT CANON)",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 8,
+      "range_blocks": 10,
+      "max_targets": 3,
+      "effect": "Dashes 10 blocks (16 inside Tenchi Kaimei), hitting everyone in the path.",
+      "status_effects": [],
+      "counter": "Walls; knockback resistance.",
+      "worst_case_cost": "1 dash, 3 targets."
+    },
+    {
+      "id": "deep_impact",
+      "name": "Deep Impact",
+      "type": "dash",
+      "canon_basis": "Deep Impact",
+      "damage_scale": "extreme",
+      "mana_cost": "mid",
+      "cooldown_s": 22,
+      "range_blocks": 12,
+      "max_targets": 1,
+      "effect": "Leaps above a target and dives down with a huge punch, slamming it into the ground. Only from Etherious Form or inside Tenchi Kaimei.",
+      "status_effects": [
+        "slowness III 2s",
+        "nausea 3s"
+      ],
+      "counter": "Moving away during the leap; overhead cover.",
+      "worst_case_cost": "1 leap, 1 hit, radius-2 shockwave."
+    },
+    {
+      "id": "abyss_lungs",
+      "name": "Abyss Lungs",
+      "type": "buff",
+      "canon_basis": "Breathes and speaks underwater",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 40,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "For 20s the holder breathes in water and resists poison and drowning damage.",
+      "status_effects": [
+        "water breathing 20s",
+        "resistance I 20s"
+      ],
+      "counter": "Nothing; it is defensive only.",
+      "worst_case_cost": "1 buff, 20s."
+    },
+    {
+      "id": "etherious_form_torafuzar",
+      "name": "Etherious Form: The Dark",
+      "type": "buff",
+      "canon_basis": "Etherious Form (gauntlet fists, tail)",
+      "damage_scale": "mid",
+      "mana_cost": "high",
+      "cooldown_s": 60,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "For 15s: larger body, gauntlet fists, heavy hits.",
+      "status_effects": [
+        "strength II 15s",
+        "resistance II 15s",
+        "slowness I 15s"
+      ],
+      "counter": "Ranged kiting; Devil Slayer magic.",
+      "worst_case_cost": "1 buff, 15s."
+    }
+  ],
+  "ultimate": {
+    "id": "sea_of_darkness",
+    "name": "Sea of Darkness",
+    "type": "ultimate",
+    "canon_basis": "Tenchi Kaimei turned into a small sea (full release)",
+    "damage_scale": "high",
+    "mana_cost": "high",
+    "cooldown_s": 220,
+    "range_blocks": 12,
+    "max_targets": 8,
+    "effect": "Floods a 12-block radius for 12s (visual only): enemies are slowed, blinded by black water and poisoned; fire is smothered; the holder is fast and hard to hit. Ends at once if the holder is knocked out.",
+    "status_effects": [
+      "slowness III 12s",
+      "blindness 2s every 4s",
+      "poison II 12s"
+    ],
+    "counter": "Leaving the radius; flight above the dome; stunning the holder.",
+    "worst_case_cost": "1 zone radius 12, check every 1s for 12s, 8 targets."
+  }
+}

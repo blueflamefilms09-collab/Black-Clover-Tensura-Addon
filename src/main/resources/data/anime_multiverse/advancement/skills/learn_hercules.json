@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_4",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_hercules.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_hercules.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_hercules": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "hercules"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_hercules"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

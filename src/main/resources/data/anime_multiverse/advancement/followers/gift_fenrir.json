@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first_gift",
+  "display": {
+    "icon": {
+      "id": "minecraft:chain"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.gift_fenrir.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.gift_fenrir.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_gift_fenrir": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.gift",
+        "arg": "fenrir"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_gift_fenrir"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

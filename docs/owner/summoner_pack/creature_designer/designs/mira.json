@@ -1,0 +1,36 @@
+{
+ "id": "mira",
+ "plan": "golem",
+ "material": "metal",
+ "colors": {
+  "main": "#a9b9c8",
+  "accent": "#dfe9f2",
+  "belly": "#cfd9e2",
+  "dark": "#5d6c80",
+  "horn": "#e6eef5",
+  "eye": "#fff3a0",
+  "glow": "#e9fbff"
+ },
+ "options": {
+  "width": 22,
+  "tall": 20,
+  "hip": 17,
+  "head": 9,
+  "shield": 17,
+  "sword": 30
+ },
+ "extras": [
+  {
+   "kind": "crystals",
+   "bone": "body",
+   "at": [
+    0,
+    36,
+    5
+   ],
+   "count": 6,
+   "size": 3,
+   "color": "glow"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:redstone"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.crimson_sovereign.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.crimson_sovereign.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_crimson_sovereign": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "crimson_sovereign"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_crimson_sovereign"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

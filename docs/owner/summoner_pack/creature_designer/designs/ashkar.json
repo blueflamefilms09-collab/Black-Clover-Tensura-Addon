@@ -1,0 +1,28 @@
+{
+ "id": "ashkar",
+ "plan": "person",
+ "scale": 1.45,
+ "colors": {
+  "main": "#b23a34",
+  "skin": "#b8443a",
+  "cloth": "#2d2a38",
+  "accent": "#d9a441",
+  "pants": "#2d2a38",
+  "hair": "#ece6dc",
+  "brow": "#f4eee4",
+  "lash": "#2a1010",
+  "eye": "#ffcf3a",
+  "dark": "#2a1a1c",
+  "metal": "#4c4b58",
+  "horn": "#e9dcbd",
+  "glow": "#ffb13a"
+ },
+ "options": {
+  "outfit": "custom",
+  "face": "grin",
+  "hair": "long",
+  "horns": "curved",
+  "bare": true,
+  "weapon": "club"
+ }
+}

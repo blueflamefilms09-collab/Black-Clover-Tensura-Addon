@@ -1,0 +1,81 @@
+package com.newuniverse.nusmp.grimoire;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+/**
+ * Why: the owner asked for the grimoire books to be rebuilt (a Blender-made 3D model and a richer summon / cast effect) and for the old look to stay available:
+ * {@code visual.classicGrimoires} (a CLIENT config, config/nusmp/nusmp-grimoire-client.toml, this machine only, default false) draws the old model (GrimoireBookPlan) and none of the new
+ * effects (rune ring, glow halo, page flutter, cast flare). The server sends nothing different either way; only this client chooses what to draw, so it is a looks-only setting.
+ * Registered from NUSMP (client side only).
+ */
+public final class GrimoireRevampConfig {
+    public static final ModConfigSpec SPEC;
+    private static final ModConfigSpec.BooleanValue CLASSIC;
+    private static final ModConfigSpec.BooleanValue SMOOTH_SNEAK;
+    private static final ModConfigSpec.BooleanValue SKILL_COLOURS;
+    private static final ModConfigSpec.BooleanValue CLOVER;
+    private static final ModConfigSpec.DoubleValue SIZE;
+    private static final ModConfigSpec.BooleanValue GREAT;
+
+    static {
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+        b.push("visual");
+        CLASSIC = b.comment("Draw the classic grimoires: the old box-built book model and the old summon / cast look, without the revamp's rune ring, glow halo, page flutter and cast flare. "
+                + "Off (the default) = the revamped grimoire. Takes effect at once, no restart.")
+                .define("classicGrimoires", false);
+        SMOOTH_SNEAK = b.comment("A floating or hip grimoire glides between its standing and crouching place over about 4 ticks instead of jumping the moment you crouch (5.8.1). "
+                + "Off = the old instant jump. Takes effect at once, no restart.")
+                .define("smoothSneak", true);
+        SKILL_COLOURS = b.comment("Skill names are drawn in the colour of their class like the Skill Books mod (Extra amber, Unique aqua, Ultimate gold and crimson), as a slow colour wave. Off = plain names. Takes effect at once (5.89.0).")
+                .define("skillNameColours", true);
+        CLOVER = b.comment("The clover grimoires: every magic has its own book (shape, leather, cover, spine, handwriting, page picture and spell circle), it opens and closes smoothly and its pages really turn. "
+                + "Off = the grimoires as they were before (one book shape with a sigil, opening in three steps). classicGrimoires wins over this. Takes effect at once, no restart.")
+                .define("cloverGrimoires", true);
+        SIZE = b.comment("How big an open clover grimoire floats in front of its owner, in your own view and in everybody else's: 0.5 (the default) = as big as it hangs at the hip, 1.0 = twice that, as it was at first. "
+                + "The book at the hip keeps its size. Takes effect at once, no restart.")
+                .defineInRange("openGrimoireSize", 0.5, 0.25, 1.0);
+        GREAT = b.comment("The redrawn grimoires: 72 covers with one great picture round the emblem, fitting colours for the 30 magics whose book colour was made up, brighter stars, and no sparkles drifting out of the pages. "
+                + "Off = the clover grimoires as they were before. Takes effect at once, no restart.")
+                .define("greatCovers", true);
+        b.pop();
+        SPEC = b.build();
+    }
+
+    private GrimoireRevampConfig() {}
+
+    /** {@code visual.smoothSneak}; true while the file is not loaded. */
+    public static boolean smoothSneak() {
+        try { return SMOOTH_SNEAK.get(); } catch (IllegalStateException notLoaded) { return true; }
+    }
+
+    /** {@code visual.skillNameColours}; true while the file is not loaded. */
+    public static boolean skillColours() {
+        try { return SKILL_COLOURS.get(); } catch (IllegalStateException notLoaded) { return true; }
+    }
+
+    /** {@code visual.cloverGrimoires}, unless {@code visual.classicGrimoires} asks for the oldest look; true while the file is not loaded. */
+    public static boolean clover() {
+        try { return CLOVER.get() && !CLASSIC.get(); } catch (IllegalStateException notLoaded) { return true; }
+    }
+
+    /** {@code visual.greatCovers}, only together with the clover grimoires (the older looks keep their older colours); true while the file is not loaded. */
+    public static boolean greatCovers() {
+        try { return clover() && GREAT.get(); } catch (IllegalStateException notLoaded) { return true; }
+    }
+
+    /** The CI screenshots show both looks; not saved to the file. */
+    public static void showGreatCovers(boolean on) { GREAT.set(on); }
+
+    /** For the CI pictures too: the books from before the clover ones, to compare. */
+    public static void showClover(boolean on) { CLOVER.set(on); }
+
+    /** {@code visual.openGrimoireSize} for a clover grimoire, 1 for the looks of before. */
+    public static float openSize() {
+        try { return clover() ? SIZE.get().floatValue() : 1f; } catch (IllegalStateException notLoaded) { return .5f; }
+    }
+
+    /** {@code visual.classicGrimoires}; false while the file is not loaded (the safe default is the new look). */
+    public static boolean classic() {
+        try { return CLASSIC.get(); } catch (IllegalStateException notLoaded) { return false; }
+    }
+}

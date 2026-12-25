@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/starforge_artificer",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.starforge_artificer_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.starforge_artificer_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_starforge_artificer_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "starforge_artificer:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_starforge_artificer_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -1,0 +1,277 @@
+{
+ "firecast_dragon_idle": {
+  "kind": "geo",
+  "model": "firecast_dragon",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "00000000",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   520
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "head close 3/4",
+    "yaw": 38,
+    "pitch": 8,
+    "target": [
+     0,
+     6.2,
+     3.1
+    ],
+    "dist": 3.8
+   },
+   {
+    "name": "front",
+    "yaw": 0,
+    "pitch": 6,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 17.0
+   },
+   {
+    "name": "front 3/4",
+    "yaw": 35,
+    "pitch": 10,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 17.0
+   },
+   {
+    "name": "side (right)",
+    "yaw": -90,
+    "pitch": 4,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 17.0
+   },
+   {
+    "name": "back 3/4",
+    "yaw": 150,
+    "pitch": 14,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 17.0
+   }
+  ]
+ },
+ "firecast_dragon_fly": {
+  "kind": "geo",
+  "model": "firecast_dragon",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "00000000",
+  "ages": [
+   0,
+   7
+  ],
+  "tile": [
+   420,
+   420
+  ],
+  "floor": false,
+  "figure": false,
+  "expect": [],
+  "anim": "fly",
+  "views": [
+   {
+    "name": "front",
+    "yaw": 0,
+    "pitch": 6,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 18.0
+   },
+   {
+    "name": "front 3/4",
+    "yaw": 35,
+    "pitch": 10,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 18.0
+   },
+   {
+    "name": "side (right)",
+    "yaw": -90,
+    "pitch": 4,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 18.0
+   }
+  ]
+ },
+ "firecast_dragon_breathe": {
+  "kind": "geo",
+  "model": "firecast_dragon",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "00000000",
+  "ages": [
+   0,
+   9,
+   14,
+   22,
+   32
+  ],
+  "tile": [
+   380,
+   380
+  ],
+  "floor": false,
+  "figure": false,
+  "expect": [],
+  "anim": "breathe",
+  "views": [
+   {
+    "name": "side (right)",
+    "yaw": -90,
+    "pitch": 4,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 17.0
+   }
+  ]
+ },
+ "firecast_dragon_lod": {
+  "kind": "geo",
+  "model": "firecast_dragon_lod1",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "00000000",
+  "ages": [
+   0
+  ],
+  "tile": [
+   420,
+   420
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "front",
+    "yaw": 0,
+    "pitch": 6,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 17.0
+   },
+   {
+    "name": "front 3/4",
+    "yaw": 35,
+    "pitch": 10,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 17.0
+   },
+   {
+    "name": "side (right)",
+    "yaw": -90,
+    "pitch": 4,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 17.0
+   }
+  ]
+ },
+ "firecast_dragon_lod2": {
+  "kind": "geo",
+  "model": "firecast_dragon_lod2",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "00000000",
+  "ages": [
+   0
+  ],
+  "tile": [
+   420,
+   420
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "front",
+    "yaw": 0,
+    "pitch": 6,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 17.0
+   },
+   {
+    "name": "front 3/4",
+    "yaw": 35,
+    "pitch": 10,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 17.0
+   },
+   {
+    "name": "side (right)",
+    "yaw": -90,
+    "pitch": 4,
+    "target": [
+     0,
+     3.6,
+     0.3
+    ],
+    "dist": 17.0
+   }
+  ]
+ }
+}

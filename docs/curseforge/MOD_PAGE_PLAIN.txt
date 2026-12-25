@@ -1,0 +1,95 @@
+MULTIVERSE OF ANIME
+
+💬 Join our Discord: https://discord.gg/xDzGfh7W5E
+
+A huge add-on for Tensura: Reincarnated that puts powers, bosses, dungeons and gear from many anime into one Minecraft world.
+
+
+THE IDEA
+
+Every anime has its own way of getting strong. In this mod they all live in the same world, and you choose your road.
+
+Take a grimoire and climb the Magic Knights. Sign a contract with a devil. Bind the will of a beast. Pull followers from a gacha. Build an army of summons. Then take that power into a dungeon that keeps growing, and see how far it gets you.
+
+You start with a Unique skill, master it, and evolve it into an Ultimate. A few skills go one step higher, to God class.
+
+The story has no ending yet. To be continued.
+
+
+✨ SKILLS
+
+• Black Clover grimoires: around 100 kinds of magic, plus character grimoires for Asta, Yuno, Noelle, Yami, Julius and more
+• Summoner: collect cards, summon creatures and command them
+• Creator of Avatars: design and make your own companions
+• Dragon Ball: a Saiyan path with transformations, ki techniques and the Dragon Balls
+• Silver Tongue: make deals and contracts with other players
+• Unlimited Gacha: roll for items and followers
+• The Shinso System: a talking sword with its own menu, forms and skills
+• New Order: touch something, say its name, and set a rule for it (off by default, the server owner turns it on)
+• And many more: Argonaut, Nen, Gate of Babylon, Sharingan, All Fiction
+
+
+😈 OTHER WAYS TO GET STRONG
+
+• Devil contracts: pay a price, let the devil in, grow horns and wings
+• 27 Beast Wills to bind, such as Fenrir, Kraken and Kitsune
+• 36 Djinn from the world of Magi
+• Spirits of fire, wind, water, earth, light, darkness and space
+
+
+⚔️ WEAPONS AND RELICS
+
+• Hundreds of relics and items from about 25 series
+• Legendary and Vassal weapons with forms to unlock
+• 3D weapon models, with support for Better Combat
+
+
+🏰 DUNGEONS, BOSSES AND WORLDS
+
+• The Mega-Dungeon, which grows every time you clear a part of it
+• The Sanctuary Hub, a safe floor with a merchant and people to talk to
+• Story bosses from Black Clover, The Seven Deadly Sins and DanMachi
+• Special fights: Lucius Zogratis, Zagred, Nameless King of the Dead, Son Goku, Sinbad and Miren
+• The Witches' Forest, the Hidden Sea Temple, the Shadow Palace and the Grimoire Library
+
+
+📈 THINGS TO WORK TOWARDS
+
+• About 800 advancements
+• Five difficulty steps: Normal, Trial, Purgatory, Abyss, Hell
+• A guide book when you first join, and a main menu on F7
+
+
+🔮 WHAT IS PLANNED (plans can change)
+
+• A Black Cat race from Reincarnated as a Sword
+• My Hero Academia skills
+• More rules for New Order
+• A wizard tower and a Magic Knights entrance exam
+• Story quests that lead you from your first day to the late game
+• Stronger dungeon enemies and deeper boss fights
+
+
+🛠️ HOW TO INSTALL
+
+Minecraft 1.21.1, NeoForge, Java 21
+
+You need: Tensura: Reincarnated (2.0.1.0 or newer), ManasCore (4.0.0.2 or newer), Architectury, GeckoLib, SmartBrainLib and TerraBlender.
+Optional: Curios and Better Combat.
+
+On a server, the server and every player need the mod. Delete older versions first, and back up your world before you update.
+
+
+🐞 BUGS AND IDEAS
+
+This mod is a beta. It is very big and updated often, so some things will be rough.
+
+Found a bug? Tell us your mod version, what you did, and what happened. Have an idea? Tell us the anime, the character or skill, and what it should do. Use the Discord or leave a comment here.
+
+
+CREDITS
+
+Built on Tensura: Reincarnated and ManasCore. Thanks to their authors. This is an unofficial fan project. All anime, characters and names belong to their owners, who are not connected to this mod. Some voice lines and art were made with AI tools.
+
+
+OFFICIAL LINKS

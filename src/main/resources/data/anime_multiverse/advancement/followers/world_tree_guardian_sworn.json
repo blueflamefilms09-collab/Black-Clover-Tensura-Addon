@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/world_tree_guardian",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.world_tree_guardian_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.world_tree_guardian_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_world_tree_guardian_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "world_tree_guardian:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_world_tree_guardian_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

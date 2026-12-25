@@ -1,0 +1,82 @@
+package com.newuniverse.nusmp.skill;
+
+import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
+import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
+import com.newuniverse.nusmp.skill.kit.FollowerFx;
+import com.newuniverse.nusmp.skill.kit.KitCatalog;
+import com.newuniverse.nusmp.skill.kit.KitRules;
+import com.newuniverse.nusmp.skill.kit.KitSpec.Kind;
+import com.newuniverse.nusmp.skill.kit.KitSpec.Kit;
+import com.newuniverse.nusmp.skill.kit.KitSpec.Row;
+import io.github.manasmods.manascore.skill.api.ManasSkill;
+import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.manascore.skill.api.SkillAPI;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * Why: the follower kits cannot be cast in the CI server, so the smoke test checks what it can. {@code skill.kit}: every catalog row is registered as the right class and type (so /skilltest and the
+ * admin game rule cover it), every kit passes the pure rules, a Unique / Ultimate wheel has exactly its actives with unique mode ids and names, an Extra with a passive can be toggled and one with an
+ * active cannot, and the catalog's gifts name registered skills. Stand-in instances that never belong to a player: no world, no tick work.
+ */
+public final class KitSelfTests {
+    private KitSelfTests() {}
+
+    private static boolean registered;
+
+    public static void register() {
+        if (registered) return;
+        registered = true;
+        SelfTests.register("skill.kit", KitSelfTests::run);
+        SelfTests.register("skill.kit.fx", KitSelfTests::effects);
+    }
+
+    /** Every move with an effect of its own names a real move, fits its packet (move, length, caster, all four marks) and has its file in the jar. */
+    private static Result effects(MinecraftServer server) {
+        int[] ids = {5, 70001, 262143, 12};
+        for (FollowerFx.Move m : FollowerFx.moves()) {
+            if (m.active() == null) return Result.fail("move " + m.index() + " of the follower effects is in no kit");
+            var p = FollowerFx.pack(m.index(), net.minecraft.world.phys.Vec3.ZERO, new net.minecraft.world.phys.Vec3(0, 0, 4), m.ticks() + 1, 1f, 9, ids);
+            if (FollowerFx.move(p) != m) return Result.fail(m.active().id() + " comes back as another move");
+            for (int i = 0; i < ids.length; i++) if (FollowerFx.mark(p, i) != ids[i]) return Result.fail(m.active().id() + " loses mark " + i);
+            if (KitSelfTests.class.getResource("/assets/anime_multiverse/follower_fx/" + m.active().id() + ".fx.gz") == null) return Result.fail(m.active().id() + " has no effect file");
+        }
+        return Result.ok(FollowerFx.moves().size() + " follower effects packed and read back");
+    }
+
+    private static Result run(MinecraftServer server) {
+        int rows = 0, modes = 0;
+        for (Kit k : KitCatalog.ALL) {
+            var problems = KitRules.problems(k);
+            if (!problems.isEmpty()) return Result.fail(problems.get(0));
+            for (Row r : k.rows()) {
+                ManasSkill sk = SkillAPI.getSkillRegistry().get(ResourceLocation.fromNamespaceAndPath("anime_multiverse", r.id()));
+                if (sk == null) return Result.fail(r.id() + " is not registered");
+                ManasSkillInstance i = sk.createDefaultInstance();
+                if (r.kind() == Kind.EXTRA) {
+                    if (!(sk instanceof KitExtraSkill x)) return Result.fail(r.id() + " is not a KitExtraSkill");
+                    if (x.canBeToggled(i, null) != !r.passives().isEmpty()) return Result.fail(r.id() + ": an extra toggles exactly when it is a passive");
+                } else {
+                    if (!(sk instanceof KitUniqueSkill u)) return Result.fail(r.id() + " is not a KitUniqueSkill");
+                    if (!u.canBeToggled(i, null) || !u.canTick(i, null)) return Result.fail(r.id() + " must be toggleable and ticking");
+                    if (u.getModes(i) != r.actives().size()) return Result.fail(r.id() + " wheel has " + u.getModes(i) + " modes, not " + r.actives().size());
+                    Set<String> seen = new HashSet<>();
+                    for (int m = 0; m < u.getModes(i); m++) {
+                        String id = u.getModeId(i, m);
+                        if (id == null || !seen.add(id)) return Result.fail(r.id() + " mode " + m + " has a missing or repeated id: " + id);
+                        if (u.getModeName(i, m) == null) return Result.fail(r.id() + " mode " + m + " has no name");
+                        modes++;
+                    }
+                    if (u.nextMode(null, i, u.getModes(i) - 1, false) != 0) return Result.fail(r.id() + " wheel does not wrap");
+                }
+                rows++;
+            }
+            for (var g : KitRules.gifts(k))
+                if (SkillAPI.getSkillRegistry().get(ResourceLocation.fromNamespaceAndPath("anime_multiverse", g.skillId())) == null) return Result.fail(k.card() + " gifts an unregistered skill " + g.skillId());
+        }
+        return Result.ok(KitCatalog.ALL.size() + " kits, " + rows + " skills registered, " + modes + " wheel modes, gifts resolve");
+    }
+}

@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:lightning_dragon_flesh",
+      "required": false
+    },
+    {
+      "id": "iceandfire:lightning_dragon_blood",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_electric",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_amythest",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_copper",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_black",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone",
+      "required": false
+    }
+  ]
+}

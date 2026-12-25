@@ -1,0 +1,323 @@
+{
+  "parent": "anime_multiverse:tab/skills",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.landmarks.first_ultimate.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.landmarks.first_ultimate.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lord_of_summons": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "lord_of_summons"
+      }
+    },
+    "heros_argonaut": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "heros_argonaut"
+      }
+    },
+    "hell_conqueror": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "hell_conqueror"
+      }
+    },
+    "immortal_will": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "immortal_will"
+      }
+    },
+    "adolla_burst": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "adolla_burst"
+      }
+    },
+    "all_fiction": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "all_fiction"
+      }
+    },
+    "unlimited_gacha_ultimate": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "unlimited_gacha_ultimate"
+      }
+    },
+    "the_almighty": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "the_almighty"
+      }
+    },
+    "the_visionary": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "the_visionary"
+      }
+    },
+    "nen": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "nen"
+      }
+    },
+    "gate_of_babylon": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "gate_of_babylon"
+      }
+    },
+    "ki": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "ki"
+      }
+    },
+    "system_lady": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "system_lady"
+      }
+    },
+    "lord_of_gluttonous_greed": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "lord_of_gluttonous_greed"
+      }
+    },
+    "lord_of_slothful_weight": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "lord_of_slothful_weight"
+      }
+    },
+    "lord_of_green_eyed_envy": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "lord_of_green_eyed_envy"
+      }
+    },
+    "lord_of_empty_vanity": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "lord_of_empty_vanity"
+      }
+    },
+    "lord_of_the_twin_rings": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "lord_of_the_twin_rings"
+      }
+    },
+    "seifort_holy_judgement": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "seifort_holy_judgement"
+      }
+    },
+    "forge_lord": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "forge_lord"
+      }
+    },
+    "kamui": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "kamui"
+      }
+    },
+    "mephisto": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "mephisto"
+      }
+    },
+    "sandalphon": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "sandalphon"
+      }
+    },
+    "israfil": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "israfil"
+      }
+    },
+    "jibril": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "jibril"
+      }
+    },
+    "solomon": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "solomon"
+      }
+    },
+    "hercules": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "hercules"
+      }
+    },
+    "heavenly_rider_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "heavenly_rider_emperor"
+      }
+    },
+    "annihilation_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "annihilation_emperor"
+      }
+    },
+    "magic_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "magic_emperor"
+      }
+    },
+    "holy_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "holy_emperor"
+      }
+    },
+    "spirit_master": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "spirit_master"
+      }
+    },
+    "bow_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "bow_emperor"
+      }
+    },
+    "magic_rock_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "magic_rock_emperor"
+      }
+    },
+    "onmyoji": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "onmyoji"
+      }
+    },
+    "song_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "song_emperor"
+      }
+    },
+    "beast_god_fist": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "beast_god_fist"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lord_of_summons",
+      "heros_argonaut",
+      "hell_conqueror",
+      "immortal_will",
+      "adolla_burst",
+      "all_fiction",
+      "unlimited_gacha_ultimate",
+      "the_almighty",
+      "the_visionary",
+      "nen",
+      "gate_of_babylon",
+      "ki",
+      "system_lady",
+      "lord_of_gluttonous_greed",
+      "lord_of_slothful_weight",
+      "lord_of_green_eyed_envy",
+      "lord_of_empty_vanity",
+      "lord_of_the_twin_rings",
+      "seifort_holy_judgement",
+      "forge_lord",
+      "kamui",
+      "mephisto",
+      "sandalphon",
+      "israfil",
+      "jibril",
+      "solomon",
+      "hercules",
+      "heavenly_rider_emperor",
+      "annihilation_emperor",
+      "magic_emperor",
+      "holy_emperor",
+      "spirit_master",
+      "bow_emperor",
+      "magic_rock_emperor",
+      "onmyoji",
+      "song_emperor",
+      "beast_god_fist"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

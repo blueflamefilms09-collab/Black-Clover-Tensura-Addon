@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:followers/summoner_awaken",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_art.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_art.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_summoner_art": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "summoner.art"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_summoner_art"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

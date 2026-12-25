@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:challenges/mode_purgatory",
+  "display": {
+    "icon": {
+      "id": "minecraft:sculk_catalyst"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.challenges.mode_abyss.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.challenges.mode_abyss.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_mode_entered_abyss": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mode.entered",
+        "arg": "abyss"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_mode_entered_abyss"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

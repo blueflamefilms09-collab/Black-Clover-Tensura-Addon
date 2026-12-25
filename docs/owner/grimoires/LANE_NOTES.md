@@ -1,0 +1,124 @@
+# Grimoire lane notes (branch claude/lane-grimoires)
+
+## Plan (owner said yes to the safe way)
+One "Grimoire" skill as a face over the old books. The books stay learned and keep pages, unlock bits, mastery and cooldowns: no save is converted.
+Rejected: a true merge into one skill (every save converted, a second conversion to switch back).
+
+## Slice 1: the one skill
+- **NEW:** skill `anime_multiverse:grimoire` (`grimoireone/`), EXTRA type (a Unique one could be refused to a second player), free to learn. Modes = the open book's pages, plus "Next Book" with two or more books. Taking a grimoire in hand opens it.
+- **NEW:** server setting `grimoire.oneSkill` (`nusmp/nusmp-grimoire-server.toml`, default true). false = the skill is taken away and every book is listed again.
+- **REPLACED:** nothing removed. The books and `page_*` skills are left out of Tensura's skill list (client mixin) and the hub's Skills tab while the player has the Grimoire skill. Key slots already bound to a book still work and still show.
+- **KEPT:** every old skill id, character spell sets, Ultimates, commands, quests, advancements.
+- **Admin:** the setting above; `/skilltest` covers the new skill; self-test `grimoire.one`.
+- **Cost:** per player one lookup every 5 ticks and a walk over the grimoire ids once a second; no new packets (normal skill sync), no rendering.
+
+## Not done / not checked
+- Nothing seen in a game: the list hiding (mixin) is the main risk. If Tensura changes that method the mixin silently does nothing and the books show again.
+- The floating grimoire's page flip with the new skill is not checked.
+- Icon is a placeholder (the Forbidden grimoire icon). No advancement.
+- A key set to Grimoire page N casts a different spell after Next Book.
+- The Codex still lists each book's pages (that is wanted for now).
+
+## Slice 2: the clover grimoires (the generator upgraded)
+
+Asked for by the owner on 2026-12-24: keep the page turning and the smooth opening and closing of the film, give every style its own book, and "upgrade the current grimoire generator" of the mod with it.
+
+- **NEW:** every one of the 105 magics has its own book: one of nine shapes (bound, tall, torn, silk, cord, bone, plate, crystal, bark), its own leather, engraved cover, spine, handwriting, page picture and
+  spell circle. Named owners who share a magic have their own sheets (Mereoleona, Leopold, Magna, Langris, Karna, Floga, Gadjah, Lolopechka). Fusion books carry both parents' covers, cut diagonally.
+  All 14 covers have a raised emblem.
+- **NEW:** smooth opening and closing, six pages turning when the book opens, three on a change of spell, a circle and the magic's signs round the book, a flash on a cast.
+- **NEW:** client setting `visual.cloverGrimoires` in `nusmp/nusmp-grimoire-client.toml` (default true). false = the book of before, exactly. `visual.classicGrimoires` still wins over both.
+- **REPLACED (look only, behind that setting):** the one-shape revamp book, its three opening steps, rune ring and halo, for grimoires.
+- **KEPT:** the revamp and classic books and their code, item ids, inventory of magics and colours, cast bursts and flutter motes, Julius's drum, the two codexes, the cheap classic copy for owners 24 to 64 blocks away,
+  all Time Magic effects. While a picture is still being painted the book of before is shown for a moment.
+- **Removed:** only this lane's own film tool `tools/blender/grimoire_clover_anim.py` (never part of the mod); `tools/grimoire_revamp/preview_clover.py` replaces it.
+- **Made in Blender** (`bpy` 5.3): shapes `tools/blender/grimoire_clover.py`. The cover sheets are drawn by a script, `tools/blender/grimoire_designs.py`. Pictures come from the mod's own Java
+  (`tools/grimoire_revamp/DumpClover.java` + `preview_clover.py`), in `docs/owner/grimoires/previews/`.
+- **Cost, worst case:** at most 700 quads per open book within 24 blocks; nothing over the network, no server work, no entities. Painting a look takes about 10 ms, one at a time, on a background thread.
+  At most 128 looks are kept (0.44 MB of video memory each, 56 MB if all are in use). Jar: about 1.2 MB before compression.
+- **Admin:** `/multiverse grimoire canon <player> <book>` for the named books; any other look with
+  `/give @s anime_multiverse:grimoire[custom_data={Cover:"SPADE",Magic:"ICE"}]` (add `Fusion:"ICE:FLAME"` for a fused one).
+- **Tests:** `CloverGrimoireTest`.
+- **Seen in the real game client** (software drawing, on GitHub): hip, opening, page turning, open from both sides, own view, closing, in the hand and in the inventory, day and night; pictures
+  `docs/previews/ingame/system_grim_*.jpg`. To repeat it: a commit with `[clientshot] [shot-grimoires]` (`client/debug/GrimoireShots.java`, CI only).
+- **The shimmer of rare books** (four-leaf, forbidden) stays in the inventory and in the hand; the book at the hip and the summoned one are drawn without it, because it tinted black and green covers purple.
+- **Not checked:** shader packs, a frame-rate measurement with many players, sitting / swimming / flying poses.
+
+## Slice 3: your own copy of a book, its size and its air
+
+Asked for by the owner on 2026-12-24.
+
+- **NEW:** two players with the same magic no longer hold the same book. Shape, gilding and wear come from social class, cover rarity, magic rarity and a fixed roll written on the book (`grimoire/BookMake.java`):
+  pristine, handled, worn or ruined. The damage fits the magic: fire is singed, water soaked, ice rimed, plants mossy, metal rusted, stone cracked, the rest scuffed. Chances pristine / handled / worn / ruined:
+  royalty 70/24/6/0, noble 45/34/16/5, commoner 25/38/27/10, peasant 8/24/40/28, devil books 30/18/22/30. A four-leaf-rank book is never worse than handled. Looks only, no power.
+- **NEW:** the air round a book goes by rank and never covers it (a test checks that). Three leaves: three faint stars, open book only. Four-leaf rank (four-leaf, two spades, two hearts, five-sided diamond, legend):
+  eight circling stars open, four at the hip. Five-leaf rank (five-leaf, three spades, black magic): a wreath of dark smoke. Stars wear three tones of the magic's own colour and use the star of the Shishou weapon.
+- **NEW:** client setting `visual.openGrimoireSize` (0.25 to 1.0, default 0.5): the open book is half as big. 1.0 = the size of slice 2. The book at the hip keeps its size.
+- **REPLACED:** the spell circle behind every open book: only sealing, time and curse-warding magic keep it. The magic signs that drifted out of the open pages: now the stars. The five-leaf emblem: five separate leaves
+  on pale ground. The stems of the three-, four- and five-leaf emblems now grow out of the leaves.
+- **KEPT:** page turning, opening and closing, Julius's drum, the named characters' books as they were drawn, Time Magic effects.
+- **Back to before:** server setting `GRIMOIRE_UNIQUE_LOOKS` off = every book as drawn; `visual.cloverGrimoires` off = the older books.
+- **Admin:** `/anime_multiverse grimoire condition <player> <pristine|handled|worn|ruined|own>` (`own` = back to the rolled one).
+- **Cost:** still at most 700 quads per open book; the air is at most 18 quads for smoke and 16 for stars, half of that at the hip. No packets, no server ticks, no entities.
+- **Not checked:** shader packs, frame rate with many players, sitting / swimming / flying.
+- **Not done yet (asked for):** a picture and readable cursive per spell on the pages (devil books unreadable), heart / star / spade shaped, thick and thin books, page unlocks in dungeons. The research prompt for these is
+  `docs/owner/prompts/grimoire_master_prompt.md`.
+
+## Slice 4: the redrawn covers, in the mod ("Put them in the mod", 2026-12-25)
+
+- **NEW:** command `/anime_multiverse grimoire book <player> <magic>` (permission 2): an unbound three-leaf book of any magic, to look at its cover.
+- **NEW:** client setting `visual.greatCovers` in `nusmp/nusmp-grimoire-client.toml` (default true, takes effect at once). false = the covers, colours, metal, stars and sparkles of slice 3.
+  It only counts while the clover grimoires are on, so the older looks keep their older colours.
+- **REPLACED:** 72 of the 113 covers (71 magics and Gadjah's own book): one great picture round the emblem. The old sheets are in `textures/grimoire_clover/old/` (415 KB); `designs.txt` marks the redrawn ones with `great`.
+- **REPLACED:** the made-up book colours of 30 magics (green Snow, teal Mud, purple Tree) by leather, metal and glow after their spell colours (`BookPalette.FITTING`). Only books read them (`bookCover`, `bookTrim`, `bookGlow`):
+  born magics and profiles still use `BookPalette.glow` and did not change.
+- **REPLACED:** redrawn and newly coloured books get a paler metal on mid-tone leather. The other 41 covers are painted exactly as before (a test compares Fire).
+- **REPLACED:** the stars are 1.5 times as big, never dim, and have a soft glow and a white heart. As many as before (8 / 4 / 3), still round the book.
+- **REPLACED (by nothing):** the sparkles that drifted out of the pages of an open book, and the puff of them when it opened. A cast still sparks.
+- **KEPT:** page turning, opening and closing, sizes and shapes, the pages, Asta's smoke, Julius's drum, Time Magic effects and Time's cover.
+- **Cost:** stars of an open four-leaf book 40 quads (was 16), three-leaf 15 (was 6), at the hip 20 (was 8), two more draw calls; the whole book stays under 700 quads (tested). Fewer particles. No packets, no server work, no entities.
+- **Not in it, waiting for the owner:** thin / thick / huge / pocket sizes and the two pages per spell. Running `tools/blender/grimoire_clover.py` would write the sizes into the mod: only after a yes.
+- **Seen in the game** (CI client): `previews/slice4_ingame.jpg`; the setting was switched off and on in the same run.
+- **Not checked:** shader packs, frame rate with many players.
+
+## Slice 4 design history
+
+- Pictures: `previews/slice4_pages.jpg`, `slice4_covers.jpg`, `slice4_shapes.jpg`.
+- Owner's decision: **normal book shapes only**. The heart, star, spade, clover, diamond and moon books were tried and dropped; do not bring them back.
+- Proposed NEW: four sizes of the normal book (thin, thick, huge, pocket), two sharp pages per spell (drawing left, readable cursive right, devil writing for the devil books), great covers for 11 magics: one picture fills the board and the emblem is part of it (`l_great_*` in `tools/blender/grimoire_designs.py`).
+- Pages are painted by `tools/grimoire_revamp/page_design.py` (needs the research pack); the painter for the game is still to be written. Magics without drawings show their sign instead.
+- The pack's Briar icon files show eyes, not roses; its Briar page drawings are right and are used instead.
+- Second round ("Improve the covers first"): the stamped signs of the pack were too small and are gone; the 11 covers were redrawn as great covers. For the pale books the preview uses a lighter metal: in `CloverPainter.metal` the limit `c < .55f` becomes `.74f` and the metal goes towards `0xFFFBEE` with `min(.85, .45 + ...)`. In the mod it only applies to redrawn or newly coloured books.
+- The owner sent the research pack a second time. Against the first one only wording changed: it now says the owner approved the look of the Star + Briar mix ("Star Thorn"), as the model for how a mix shows both parents. That is the pack's word; confirm it with the owner before building the mixes. Covers, pages, emblems, spells and code are identical.
+- Third round ("Redraw the others too"): 60 more magics and Gadjah's own book redrawn as great covers (`l_great_*`), 72 books with the first 11. The other covers keep their drawing. Previews: `previews/slice4_covers_more_1..5.jpg`.
+- Found: 30 magics have no entry in `BookPalette`, so their books get a made-up colour in the game (green Snow, teal Mud, purple Tree). The fix gives them leather, metal and glow after the spell colours in `WikiBooks`, and holds the lighter metal for pale books. In the mod since 2026-12-25 (`BookPalette.FITTING`).
+
+## Slice 5: sharp books at every size (fix)
+
+The owner: the new books look choppy and pixelated in the inventory and when held, compared to the first ones. Two causes, both fixed:
+
+- The painted pictures had no smaller sizes, so a book in a slot, at the hip or far away showed only every third or fourth dot of its cover. `CloverBooks.Picture` now gives the game five sizes of every picture (each the mean of
+  the one before) and reads between them. The render types ask for the old hard filter on every bind; the texture keeps its own.
+- The covers were 128 x 160 dots, too coarse for a book held in front of your face. Every sheet is drawn at twice that now (same drawings, `FINE = 2` in `tools/blender/grimoire_designs.py`), and the painter takes both sizes.
+- NEW: nothing in the game's rules. REPLACED: the sheets of `textures/grimoire_clover/` by the same drawings, twice as fine. KEPT: `old/` and `visual.greatCovers = false` (those books keep the old, coarse size, but shrink cleanly too).
+- Cost: still one picture painted at a time on a background thread (about 40 ms instead of 10). Video memory: the first 32 looks 2.4 MB each, the other 96 0.6 MB each, 135 MB at the very most (was 56 MB). Jar + 0.9 MB. No server work, no packets.
+- Admin: `/anime_multiverse grimoire book <player> <magic>` as before.
+- Seen in the game (client screenshot run on the first half of this slice): clean in the inventory next to the books of before, sharp in the hand. Not seen: shader packs, a real graphics card.
+- Also in this slice: in a slot the closed book is 14 % bigger and turned 15 degrees more to you, and its emblem is half as big again, so the leaves can be counted.
+
+## Slice 6: books after the anime, page symbols, symbol generator ("Put all three in", 2026-12-25)
+
+- **REPLACED:** the covers of 44 named owners by books drawn after their own in the anime, see CANON_BOOKS.md (`tools/blender/grimoire_canon.py`, up to six colours each). Redrawn a third time after the owner's "you're just skimming": Asta is soot-black
+  and in tatters, Karna has no straps, Rades has a thin book (new body `thin` in `mesh.txt`, for him alone), Gadjah, Fuegoleon, Lemiel, Mars and most others are laid out as in their picture.
+- **NEW:** the metal of a redrawn cover stands up from the leather (chains, vines, frames, bones), and the leaves stand on it. In a slot it lies flat, there it would be thinner than a dot.
+- **NEW:** a soft light round every book, behind it, in the colour of its magic; 32 owners have the light the anime shows (`BookPalette.OWNER_GLOW`).
+- **REPLACED:** the left page of all magics: one engraved drawing with light and shade (`tools/blender/grimoire_plates.py`). New drawings: sword, anti-magic, sand (dunes), time (hourglass), dream (dream catcher), ash, cotton, game. Those eight wear them on the cover too.
+- **NEW:** `grimoire/SymbolMaker.java` + `grimoire_clover/signs.txt`: the sign of a mixed magic, made while the book is painted. The more solid magic leads and is the body, the other joins it (crown, behind, heart, halves, circle, buds) and
+  leaves its surface on the outline (thorns, frost, drips, sparks, ... 17 kinds). The order of the pair does not matter; all 5,460 pairs come out different.
+- **NEW:** `/anime_multiverse grimoire book <player> <magic> [second magic]` and `/anime_multiverse grimoire canon <player> <owner>` (permission 2). Advancement "A Sign of Its Own" (event `grimoire.fused`).
+- **KEPT:** page turning, opening and closing, the text page, smoke and stars, normal book shapes, Julius's spinning book without a cover, Zagred's design (nobody has a picture of his), Time Magic effects. No magic was removed or renamed.
+- **Back to before:** `visual.greatCovers = false` in `nusmp/nusmp-grimoire-client.toml`: old covers, old pages, flat metal, no light (`textures/grimoire_clover/old/`, 113 sheets).
+- **Cost:** per open book 28 quads more (8 raised metal, 20 light), 730 at the very most (tested), one draw call more. Pictures are a third taller: 139 MB of video memory at the very most (96 different looks at once, was 128). Painting stays on the background thread.
+  Jar about + 2 MB. No server work, no packets, no entities.
+- **Not checked:** shader packs, frame rate with many players, a real graphics card.
+- **Not done:** the four sizes as a choice, new pages per spell, holders, page unlocks in dungeons, effects of mixed magics.

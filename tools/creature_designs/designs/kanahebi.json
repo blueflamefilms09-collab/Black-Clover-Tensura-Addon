@@ -1,0 +1,29 @@
+{
+ "id": "kanahebi",
+ "plan": "serpent",
+ "material": "scale",
+ "colors": {
+  "main": "#75bd2e",
+  "accent": "#fcd42c",
+  "belly": "#feedc3",
+  "dark": "#55932e",
+  "eye": "#c3ff35",
+  "glow": "#c3ff35",
+  "horn": "#f2e8d0",
+  "membrane": "#feedc3",
+  "shell": "#75bd2e",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 9,
+  "girth": 8,
+  "segments": 8,
+  "step": 4.6,
+  "turns": 0.6,
+  "head": 10,
+  "legs": true,
+  "marks": "stripes"
+ },
+ "extras": [],
+ "scale": 0.804
+}

@@ -1,0 +1,119 @@
+{
+ "hair_fall": {
+  "bone": "x_head",
+  "cubes": [
+   8,
+   13
+  ],
+  "motion": "sway 4 deg back and sideways, the lower lengths 8 ticks later, period 70",
+  "file": "hollow_star_parts"
+ },
+ "hat_tip": {
+  "bone": "armorHead",
+  "cubes": [
+   3,
+   6
+  ],
+  "motion": "the last two lengths nod 3 deg, period 66",
+  "file": "hollow_star_armour"
+ },
+ "hat_star": {
+  "bone": "armorHead",
+  "cubes": [
+   7,
+   8
+  ],
+  "motion": "swings 10 deg, period 44",
+  "file": "hollow_star_armour"
+ },
+ "halo_ring": {
+  "bone": "armorHead",
+  "cubes": [
+   9,
+   18
+  ],
+  "motion": "turns 0.5 deg a tick round its own leaning axis",
+  "file": "hollow_star_armour"
+ },
+ "dead_stars": {
+  "bone": "armorHead",
+  "cubes": [
+   19,
+   23
+  ],
+  "motion": "ride the ring, each turns 1 to 2 deg a tick on its own axis",
+  "file": "hollow_star_armour"
+ },
+ "robe_flaps": {
+  "bone": "armorBody",
+  "cubes": [
+   6,
+   7
+  ],
+  "motion": "swing 3 deg against each other, period 62",
+  "file": "hollow_star_armour"
+ },
+ "sash_tail": {
+  "bone": "armorBody",
+  "cubes": [
+   9,
+   9
+  ],
+  "motion": "swings 6 deg, period 50",
+  "file": "hollow_star_armour"
+ },
+ "moon_charm": {
+  "bone": "armorBody",
+  "cubes": [
+   10,
+   12
+  ],
+  "motion": "one thread, crescent, star under it; hangs straight, swings 9 deg, period 46",
+  "file": "hollow_star_armour"
+ },
+ "cloak": {
+  "bone": "armorBody",
+  "cubes": [
+   13,
+   15
+  ],
+  "motion": "breathes out 3 to 5 deg, periods 80, 74, 90",
+  "file": "hollow_star_armour"
+ },
+ "veil_right": {
+  "bone": "armorBody",
+  "cubes": [
+   16,
+   18
+  ],
+  "motion": "a slow wave along the three lengths, 6 deg, period 100",
+  "file": "hollow_star_armour"
+ },
+ "veil_left": {
+  "bone": "armorBody",
+  "cubes": [
+   19,
+   21
+  ],
+  "motion": "a slow wave along the three lengths, 6 deg, period 103",
+  "file": "hollow_star_armour"
+ },
+ "sleeve_right": {
+  "bone": "armorRightArm",
+  "cubes": [
+   2,
+   4
+  ],
+  "motion": "hangs, follows the arm 6 ticks late",
+  "file": "hollow_star_armour"
+ },
+ "sleeve_left": {
+  "bone": "armorLeftArm",
+  "cubes": [
+   2,
+   4
+  ],
+  "motion": "hangs, follows the arm 6 ticks late",
+  "file": "hollow_star_armour"
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:bosses/first",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:nameless_sceptre"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.bosses.nameless_lich.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.bosses.nameless_lich.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_boss_defeated_nameless_lich": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "boss.defeated",
+        "arg": "nameless_lich"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_boss_defeated_nameless_lich"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

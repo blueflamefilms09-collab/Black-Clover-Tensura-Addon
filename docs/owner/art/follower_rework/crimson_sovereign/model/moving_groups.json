@@ -1,0 +1,82 @@
+{
+ "hair_back": {
+  "bone": "x_head",
+  "cubes": [
+   7,
+   12
+  ],
+  "file": "crimson_sovereign_parts"
+ },
+ "side_locks": {
+  "bone": "x_head",
+  "cubes": [
+   13,
+   14
+  ],
+  "file": "crimson_sovereign_parts"
+ },
+ "fringe": {
+  "bone": "x_head",
+  "cubes": [
+   15,
+   15
+  ],
+  "file": "crimson_sovereign_parts"
+ },
+ "crown_blades": {
+  "bone": "armorHead",
+  "cubes": [
+   7,
+   10
+  ],
+  "file": "crimson_sovereign_armour"
+ },
+ "throne_sword_1": {
+  "bone": "armorBody",
+  "cubes": [
+   6,
+   8
+  ],
+  "file": "crimson_sovereign_armour"
+ },
+ "throne_sword_2": {
+  "bone": "armorBody",
+  "cubes": [
+   9,
+   11
+  ],
+  "file": "crimson_sovereign_armour"
+ },
+ "throne_sword_3": {
+  "bone": "armorBody",
+  "cubes": [
+   12,
+   14
+  ],
+  "file": "crimson_sovereign_armour"
+ },
+ "cape_right": {
+  "bone": "armorBody",
+  "cubes": [
+   15,
+   17
+  ],
+  "file": "crimson_sovereign_armour"
+ },
+ "cape_left": {
+  "bone": "armorBody",
+  "cubes": [
+   18,
+   20
+  ],
+  "file": "crimson_sovereign_armour"
+ },
+ "ribbon": {
+  "bone": "armorBody",
+  "cubes": [
+   21,
+   21
+  ],
+  "file": "crimson_sovereign_armour"
+ }
+}

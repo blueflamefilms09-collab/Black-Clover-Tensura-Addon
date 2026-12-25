@@ -1,0 +1,31 @@
+# Owner lists (read this at the start of every new session or chat about skills)
+
+## Removed / being reworked / to finish
+- (nothing removed so far)
+- Folded in (6.24.1, owner asked): the Ultimate skill "Shishou, the Teacher" (`shishou`) is no longer handed out; its modes live in the Shinso System (Unique). The id stays registered so old saves load.
+- Reworking (6.25.0, owner): The System Lady becomes the GOD-class Ultimate of the design (Authority bar, 9 modes, 10 passives, 7 screens); stage 1 (Authority, GOD class) is in, stages 2-5 follow.
+- Reworking: quest-line and sigil bosses (too much EP, some too weak, magic does not match the boss, models below the new NPC quality); same model upgrade for every NPC.
+- Being reworked: **New Order / Themis** (first slice in 7.24.0; the rest is in `new_order_rework_plan.md`). When every current Ultimate is fine-tuned: remind the owner of the My Hero Academia list in that file.
+- To finish: skills of the other 15 gacha followers (only the Wavecaller Adept has skills); Sworn trust level and ultimates; boss bars and boss mechanics per character; clearer trident head on the Wavecaller Staff; grimoire "one magic for two players" lock (needs the tensura_awv_addon jar to confirm the blocker).
+
+## Owner's request of 2026-12-16 (answers: removals yes for flat_parts_old, old sprites and 512px; artwork = owner gives references; order = quick fixes first)
+1. Beast Will slot: accept any Beast core that gives passive skills; NOT the elemental, spirit, demon or Origin Beast Wills.
+2. Shinso item: still gives the original ultimate skill; fold it into the sword's AI or the Shinso system. Fix the plaid Shinso icons. Explain the Japanese text on the Shinso sword. Long item text must scroll without an external mod (all weapons).
+3. Moonblade Fencer: real Tensura subordinate system (right-click, inventory, skill menu), compatibility with the subordinates add-on (add-on = Tensura: Better Subordinates by TR-BeyondDev, notes in docs/research/better_subordinates.md; attach by extending Tensura's TensuraHumanoidEntity), passive resistances + unique extra skills for his class, hair layering fix, dual wield Waning Moonblade + Waxing Moonblade (own designs, icons), Better Combat attributes, look at Epic Fight code for optional integration without a dependency. Same for every NPC's weapon: special icons.
+4. Unlimited Gacha: better UI, no clipping off screen, Genshin-style reveal animation, rarity stars, more than 16 NPCs with anime / Yu-Gi-Oh style cards, site-based passive toggle that reports mana density.
+5. Shinso system: boot-up animation (like the Ascension loading pop-up), hover pop-out buttons, scroll wheel, System Lady comments + log + stats screen (Tensura stats, health, aura, spiritual energy, Minecraft stats), many more skills and evolutions, skills locked behind Potential Release; Potential Release only after full mastery of the Shinso system skill and it evolves the unique into an ultimate (System Lady) with everything stronger. Skills without a Tensura equivalent are made using Tensura / TR Nightmares as coding references.
+6. Relic grades: use the EX Singularity look as the style, add the missing grades (e.g. triple-S between), animated styles, Singularity as top tier = same grade as the Shinso weapon.
+7. Quest-line and sigil bosses rework + model upgrade for all NPCs; Tensura armour study; Blender rebuild of all armours with before/after.
+
+## May remove, ask first (nothing is removed until the owner answers yes)
+- Skill audit 2026-12-22: see `docs/owner/skill_audit.md` (sections A and B). Proposals only; the owner decides item by item.
+- `weapon_meshes/flat_parts_old/` (~42 MB raw): old weapon part files kept by the keep-the-old rule. Needs a yes.
+- Old/legacy sprite folders (`textures/skill_old`, any `*_old`): needs a check that nothing still references them, then a yes.
+- Lossy options (not done): 8-bit palette for weapon_vu textures, downscale 1024px weapon textures to 512px, lower ogg bitrate.
+
+## Queued (owner, 2026-12-16)
+- FULL UI REDESIGN: all screens and tabs of the mod get a higher-quality look (use Forge GUI art after the owner approves credits; a local research session will supply references). Not started.
+- Admin tools for everything new (CLAUDE.md rule 23). Game rules: all `nusmp...` in `NUGameRules`, listed by `/multiverse rules`.
+- 14 allies are drawn with the plain default skin since they became player-shaped (found 2026-12-24): village_elder, village_herbalist, village_broomwright, village_apprentice, village_akimo, village_elvira, village_samantha, village_domina, seabed_gifso, seabed_kahono, seabed_kianto, seabed_zio, seabed_citizen, genos. The eight village people have their own finished models in the jar (`arc_village_*`), Kahono and Kiato have approved looks (`bc_kahono`, `bc_kiato`). Needs the owner's yes on each look; the ids are listed in `PlayerModelSelfTests.WAITING_FOR_A_LOOK`.
+- Some arc bosses (Royal Knights Examiner, Megicula, Zarick, ...; the self-test `bossdrops2.tables` lists them all) have no signature drop of their own and pay the default boss table. Needs item designs (found 2026-12-24).
+- Anti-Magic: the eight older pages cost Aura, the seven added later (Dispelling Thrust, Black Sweep, Black Guard, Causality Break, Black Slash Barrage, Dweller Flight, Magic-Negating Barrier) cost magicules. Owner decides whether they move to Aura (found 2026-12-24).

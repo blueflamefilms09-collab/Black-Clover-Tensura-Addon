@@ -1,0 +1,23 @@
+{
+ "id": "ageha",
+ "plan": "insect",
+ "material": "fur",
+ "colors": {
+  "main": "#f2d24a",
+  "accent": "#22202c",
+  "belly": "#fff2b0",
+  "dark": "#22202c",
+  "horn": "#22202c",
+  "eye": "#38305a",
+  "membrane": "#f2c93a"
+ },
+ "options": {
+  "height": 10,
+  "abdomen": 5,
+  "length": 11,
+  "head": 5,
+  "span": 26,
+  "stinger": false,
+  "reach": 6
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "cerorin",
+ "plan": "beast",
+ "material": "fur",
+ "colors": {
+  "main": "#2d2a35",
+  "accent": "#b32626",
+  "belly": "#4a4553",
+  "dark": "#17151d",
+  "horn": "#f2e8d0",
+  "eye": "#ff3b2f",
+  "glow": "#ff7a2a"
+ },
+ "options": {
+  "height": 22,
+  "length": 28,
+  "girth": 14,
+  "shoulder": 1.3,
+  "heads": 3,
+  "head": 8.5,
+  "neck": 10,
+  "neck_up": 0.55,
+  "tail": 18,
+  "tail_girth": 4,
+  "tail_up": 0.3,
+  "mane": true,
+  "leg": 5,
+  "teeth": 3
+ }
+}

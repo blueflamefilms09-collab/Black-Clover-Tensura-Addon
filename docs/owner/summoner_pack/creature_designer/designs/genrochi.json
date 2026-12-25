@@ -1,0 +1,22 @@
+{
+ "id": "genrochi",
+ "plan": "turtle",
+ "material": "scale",
+ "colors": {
+  "main": "#274f4a",
+  "accent": "#6f2f80",
+  "belly": "#d9c88a",
+  "dark": "#142a2a",
+  "shell": "#23303a",
+  "glow": "#b46bff",
+  "eye": "#ffcf3a",
+  "horn": "#e8dcbc"
+ },
+ "options": {
+  "height": 13,
+  "width": 52,
+  "head": 12,
+  "flipper": 30,
+  "snakes": 3
+ }
+}

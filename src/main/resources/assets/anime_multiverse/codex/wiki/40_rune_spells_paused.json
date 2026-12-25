@@ -1,0 +1,5 @@
+{
+  "title": "Rune spells (paused)",
+  "text": "The rune spells (the five Mana Method pages: Flame, Water, Wind, Earth and True Magic Rune, plus the older True Magic page and the Rune Field) are switched off for now while they are remade. Nothing is deleted: saves, settings and pages stay. An admin can switch them back on with the server setting manaMethod.pausedForRework = false.",
+  "order": 40
+}

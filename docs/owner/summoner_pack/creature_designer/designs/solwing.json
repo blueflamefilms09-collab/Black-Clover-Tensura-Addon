@@ -1,0 +1,49 @@
+{
+ "id": "solwing",
+ "plan": "bird",
+ "material": "feather",
+ "scale": 1.4,
+ "colors": {
+  "main": "#d8442a",
+  "accent": "#ffc23d",
+  "belly": "#ffe6a8",
+  "dark": "#8a1f2c",
+  "horn": "#f0c860",
+  "eye": "#7ff4ff",
+  "glow": "#ffe27a"
+ },
+ "options": {
+  "height": 18,
+  "girth": 11,
+  "length": 20,
+  "neck": 9,
+  "head": 7,
+  "beak": 5,
+  "eyes": 4,
+  "span": 42,
+  "feathers": 13,
+  "feather_length": 19,
+  "tail": 36,
+  "tail_feathers": 9,
+  "tail_lift": 6,
+  "fork": 0.3,
+  "tail_color": "mixed",
+  "crest": 5,
+  "raise": 0.6
+ },
+ "extras": [
+  {
+   "kind": "orbs",
+   "bone": "body",
+   "at": [
+    0,
+    22,
+    0
+   ],
+   "count": 6,
+   "size": 2.2,
+   "radius": 17,
+   "color": "glow"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:leather"
+    },
+    "T": {
+      "item": "minecraft:spectral_arrow"
+    }
+  },
+  "pattern": [
+    "MTM",
+    "M M"
+  ],
+  "result": {
+    "id": "anime_multiverse:skyfletch_hood",
+    "count": 1
+  }
+}

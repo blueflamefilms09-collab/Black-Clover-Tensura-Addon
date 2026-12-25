@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:tab/sagas_more",
+  "display": {
+    "icon": {
+      "id": "minecraft:lapis_lazuli"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.landmarks.falna_loki.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.landmarks.falna_loki.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "loki": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "loki"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "loki"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

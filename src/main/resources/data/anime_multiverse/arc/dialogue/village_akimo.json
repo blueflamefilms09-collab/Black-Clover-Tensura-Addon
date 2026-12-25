@@ -1,0 +1,34 @@
+{
+  "_why": "5.43.0: a resident of the design-pack realms; plain wording of my own, not quotes.",
+  "character": "village_akimo",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Welcome to the Witch Market! Brooms, charms and cheap trinkets, take a look!",
+        "key": "arc.dialogue.village_akimo.1",
+        "first": true
+      },
+      {
+        "text": "A visitor? Then you are not one of the Eye's lot. Good. Buy something and I will be nicer.",
+        "key": "arc.dialogue.village_akimo.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "The golems here are cute, but they sound the alarm if you wear no cloak. Ask Domina outside the west wall.",
+        "key": "arc.dialogue.village_akimo.3"
+      },
+      {
+        "text": "Careful when the soldiers come. Witches fight from the trees, so stay near the canopy.",
+        "key": "arc.dialogue.village_akimo.4"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Come again, and bring coins!",
+        "key": "arc.dialogue.village_akimo.5"
+      }
+    ]
+  }
+}

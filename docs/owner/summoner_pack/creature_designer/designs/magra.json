@@ -1,0 +1,75 @@
+{
+ "id": "magra",
+ "plan": "serpent",
+ "material": "scale",
+ "colors": {
+  "main": "#4f9a4a",
+  "accent": "#f1e6bf",
+  "belly": "#f4ecd0",
+  "dark": "#25502a",
+  "horn": "#fff6dc",
+  "eye": "#ffd23d",
+  "glow": "#d8ffb0"
+ },
+ "options": {
+  "height": 34,
+  "girth": 16,
+  "segments": 13,
+  "step": 8,
+  "turns": 1.4,
+  "head": 14,
+  "horns": "curved",
+  "teeth": 3,
+  "legs": true,
+  "muzzle": 1.1
+ },
+ "extras": [
+  {
+   "kind": "horns",
+   "bone": "head",
+   "at": [
+    0.5,
+    41,
+    -7
+   ],
+   "shape": "up",
+   "size": 3,
+   "length": 12,
+   "count": 4
+  },
+  {
+   "kind": "spikes",
+   "bone": "tail1",
+   "at": [
+    0,
+    15,
+    0
+   ],
+   "to": [
+    0,
+    14,
+    7
+   ],
+   "count": 3,
+   "size": 5,
+   "color": "accent"
+  },
+  {
+   "kind": "spikes",
+   "bone": "tail3",
+   "at": [
+    0,
+    14,
+    16
+   ],
+   "to": [
+    0,
+    13,
+    23
+   ],
+   "count": 3,
+   "size": 5,
+   "color": "accent"
+  }
+ ]
+}

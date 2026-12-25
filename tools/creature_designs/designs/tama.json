@@ -1,0 +1,98 @@
+{
+ "id": "tama",
+ "plan": "beast",
+ "material": "fur",
+ "colors": {
+  "main": "#eb9345",
+  "accent": "#633623",
+  "belly": "#fae6c4",
+  "dark": "#32211c",
+  "eye": "#ffcd19",
+  "glow": "#ffcd19",
+  "horn": "#f2e8d0",
+  "membrane": "#fae6c4",
+  "shell": "#eb9345",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 17,
+  "length": 24,
+  "girth": 11,
+  "head": 11,
+  "neck": 3,
+  "muzzle": 0.5,
+  "teeth": 3,
+  "tail": 18,
+  "tail_up": 0.7,
+  "marks": "stripes",
+  "cheeks": true,
+  "ears": false
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    -3,
+    20,
+    -20
+   ],
+   "to": [
+    -3,
+    13,
+    -21
+   ],
+   "w": 1.6,
+   "d": 1.6,
+   "color": "horn"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    3,
+    20,
+    -20
+   ],
+   "to": [
+    3,
+    13,
+    -21
+   ],
+   "w": 1.6,
+   "d": 1.6,
+   "color": "horn"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -4.4,
+    26,
+    -15
+   ],
+   "box": [
+    3.4,
+    3.4,
+    2
+   ],
+   "color": "accent"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    4.4,
+    26,
+    -15
+   ],
+   "box": [
+    3.4,
+    3.4,
+    2
+   ],
+   "color": "accent"
+  }
+ ],
+ "scale": 0.612
+}

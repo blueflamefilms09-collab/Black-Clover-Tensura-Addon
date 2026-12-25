@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dragonball/mastered",
+  "display": {
+    "icon": {
+      "id": "minecraft:heart_of_the_sea"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.break_bomb.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.break_bomb.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_goku_cc_bomb_broken_final": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "goku.cc.bomb_broken",
+        "arg": "final"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_goku_cc_bomb_broken_final"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

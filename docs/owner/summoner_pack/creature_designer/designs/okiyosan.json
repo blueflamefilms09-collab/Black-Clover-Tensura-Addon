@@ -1,0 +1,19 @@
+{
+ "id": "okiyosan",
+ "plan": "person",
+ "colors": {
+  "main": "#eeeaf0",
+  "accent": "#a62f3c",
+  "sash": "#fbf8f4",
+  "dark": "#3a3038",
+  "skin": "#f1e7e6",
+  "hair": "#d9d3e2",
+  "brow": "#8d7f9c",
+  "eye": "#c23a48",
+  "wax": "#f6ecd2",
+  "glow": "#ff9a3c"
+ },
+ "options": {
+  "outfit": "kimono"
+ }
+}

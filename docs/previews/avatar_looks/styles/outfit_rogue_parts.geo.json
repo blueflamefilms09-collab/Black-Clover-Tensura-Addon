@@ -1,0 +1,102 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.outfit_rogue_parts",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 3.5,
+    "visible_bounds_offset": [
+     0,
+     1.25,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "x_body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        22.5,
+        -3
+       ],
+       "size": [
+        10,
+        3,
+        6
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "inflate": 0
+      },
+      {
+       "origin": [
+        1.5,
+        12,
+        2.6
+       ],
+       "size": [
+        3,
+        11,
+        1
+       ],
+       "uv": [
+        32,
+        0
+       ],
+       "inflate": 0,
+       "rotation": [
+        -8,
+        0,
+        6
+       ],
+       "pivot": [
+        3,
+        23,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "name": "x_leg_r",
+     "pivot": [
+      -2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.8,
+        7,
+        -1.5
+       ],
+       "size": [
+        1,
+        4,
+        3
+       ],
+       "uv": [
+        40,
+        0
+       ],
+       "inflate": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

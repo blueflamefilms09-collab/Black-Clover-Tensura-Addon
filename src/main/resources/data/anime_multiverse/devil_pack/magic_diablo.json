@@ -1,0 +1,99 @@
+{
+  "devil": "diablo",
+  "magic_name": "Despair Magic",
+  "theme": "Noir's theatre of despair: illusions that turn real for a moment, delayed echo hits and severed space. No charm, possession or mind control, so it does not repeat Tensura Reincarnated's Charm, Seeker or any Tempter-style control skill.",
+  "colours": { "primary": "#0B0B10", "secondary": "#C9A227", "accent": "#B3122E" },
+  "own_magic_buff": { "stat": "cooldown reduction", "percent": 0.20, "why": "Diablo casts without chants and thinks at accelerated speed (Chant Annulment, Thought Acceleration); the holder's own spells come back faster." },
+  "arts": [
+    {
+      "id": "scissor_rend", "name": "Scissor Rend", "type": "cone",
+      "canon_basis": "Scissors, the god-grade claw-shears Diablo makes with Material Creation",
+      "damage_scale": "mid", "mana_cost": "low", "cooldown_s": 4, "range_blocks": 4, "max_targets": 5,
+      "effect": "Two black-and-gold blades snap shut across a 70 degree cone in front of the holder.",
+      "status_effects": ["wither I 3s"],
+      "counter": "Shield block, stepping out of the cone, distance.",
+      "chant": "",
+      "worst_case_cost": "One cone entity check, up to 5 damage events."
+    },
+    {
+      "id": "temptation_mark", "name": "Temptation Mark", "type": "projectile",
+      "canon_basis": "Temptation World: a false world that touches the target's mind and, through Reality Exchange, the real one",
+      "damage_scale": "low", "mana_cost": "low", "cooldown_s": 8, "range_blocks": 24, "max_targets": 1,
+      "effect": "A slow gold bead marks the first enemy hit for 6s. The next 3 hits the holder lands on it repeat once at 35% damage 1s later (the illusion 'replays' the wound).",
+      "status_effects": ["glowing 6s"],
+      "counter": "Anti-Magic or milk clears the mark; bosses take the echo at half.",
+      "chant": "Look closer. This is already happening.",
+      "worst_case_cost": "One projectile, then at most 3 delayed damage events on one target."
+    },
+    {
+      "id": "despair_time", "name": "Despair Time", "type": "zone",
+      "canon_basis": "Despair Time: Diablo makes the Temptation World real so it deals true damage to those trapped in it",
+      "damage_scale": "high", "mana_cost": "high", "cooldown_s": 30, "range_blocks": 6, "max_targets": 8,
+      "effect": "A 6-block dome for 6s. Enemies inside are slowed and blinded; each keeps a tally of the damage it takes inside, and when the dome ends it takes another 30% of that tally (cap: 2x the holder's base spell damage per target).",
+      "status_effects": ["slowness II 6s", "darkness 6s"],
+      "counter": "Leave the dome (dash, pearl, knockback); Anti-Magic dispels it early and cancels the payout.",
+      "chant": "Welcome to the stage. Please, despair at your leisure.",
+      "worst_case_cost": "Sphere query every 10 ticks for 6s, 8 targets, one damage tally per target."
+    },
+    {
+      "id": "multistage_disintegration", "name": "Multi-Stage Disintegration", "type": "beam",
+      "canon_basis": "Multi-Stage Disintegration, Diablo's layered form of the holy spell Disintegration",
+      "damage_scale": "extreme", "mana_cost": "high", "cooldown_s": 25, "range_blocks": 30, "max_targets": 4,
+      "effect": "Three gold rings appear along a line over 1.5s, then a white-gold beam pierces through all three, hitting up to 4 enemies; ignores 50% armour. Unlike the base mod's Disintegration it is a telegraphed piercing line, not an area.",
+      "status_effects": [],
+      "counter": "Side-step during the 1.5s wind-up; an Anti-Magic shield eats one ring (one third of the damage).",
+      "chant": "First ring. Second ring. Third. Vanish.",
+      "worst_case_cost": "One raycast, 4 damage events."
+    },
+    {
+      "id": "dimension_fault", "name": "Dimension Fault", "type": "shield",
+      "canon_basis": "Dimension Fault, the layered dimensional defence all Primordials can raise",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 20, "range_blocks": 0, "max_targets": 0,
+      "effect": "A black glass shell for 3s. The first 3 hits are fully negated, later hits are halved.",
+      "status_effects": ["resistance II 3s (after the 3 blocks)"],
+      "counter": "Wait it out; Anti-Magic breaks it instantly.",
+      "chant": "",
+      "worst_case_cost": "One flag and a hit counter on the holder."
+    },
+    {
+      "id": "black_waltz", "name": "Black Waltz", "type": "dash",
+      "canon_basis": "Loosely canon: Diablo's Teleport and Spatial Transfer, used as short steps",
+      "damage_scale": "mid", "mana_cost": "mid", "cooldown_s": 10, "range_blocks": 10, "max_targets": 6,
+      "effect": "Three quick blinks along the look direction (10 blocks total); each blink cuts enemies within 1.5 blocks of the path.",
+      "status_effects": ["slowness I 2s"],
+      "counter": "Walls stop the next blink; slowness on the holder shortens it.",
+      "chant": "",
+      "worst_case_cost": "3 teleports, 3 small box checks, up to 6 hits."
+    },
+    {
+      "id": "birthday", "name": "Birthday", "type": "summon",
+      "canon_basis": "Birthday, a necromancy spell Diablo knows",
+      "damage_scale": "low", "mana_cost": "high", "cooldown_s": 45, "range_blocks": 8, "max_targets": 3,
+      "effect": "Raises up to 3 black-gold shades for 20s from mobs the holder killed in the last 30s (plain shades if none). Shades melee the holder's target.",
+      "status_effects": [],
+      "counter": "Smite and holy damage; shades die to fire in 3s.",
+      "chant": "Happy birthday. Get up.",
+      "worst_case_cost": "Up to 3 simple melee mobs for 20s."
+    },
+    {
+      "id": "reality_exchange", "name": "Reality Exchange", "type": "teleport",
+      "canon_basis": "Reality Exchange, the Tempter sub-ability that swaps illusion and reality",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 18, "range_blocks": 16, "max_targets": 1,
+      "effect": "Swap places with the targeted enemy (or a Temptation-marked one anywhere within range). The holder gains resistance I 2s; the enemy is turned around.",
+      "status_effects": ["resistance I 2s (holder)", "nausea 2s (target)"],
+      "counter": "Bosses are immune; Anti-Magic on the target blocks it.",
+      "chant": "",
+      "worst_case_cost": "One raycast, one paired teleport."
+    }
+  ],
+  "ultimate": {
+    "id": "end_of_world", "name": "End of World", "type": "ultimate",
+    "canon_basis": "Severed Realm and its finishing form End of World",
+    "damage_scale": "extreme", "mana_cost": "high", "cooldown_s": 300, "range_blocks": 12, "max_targets": 8,
+    "effect": "2s cast: the sky around the holder turns black (client particles only) and gold fractures spread through the air. The fractures shatter, hitting up to 8 enemies in 12 blocks; Temptation-marked enemies take +25%. Bosses take 40%. No blocks touched.",
+    "status_effects": ["darkness 4s", "slowness III 2s"],
+    "counter": "Break line of sight or leave 12 blocks during the cast; Anti-Magic halves it.",
+    "chant": "This world displeases my master. Let it end.",
+    "worst_case_cost": "One sphere query, 8 damage events, capped client particles."
+  }
+}

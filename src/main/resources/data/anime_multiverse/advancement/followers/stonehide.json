@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.stonehide.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.stonehide.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_stonehide": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "stonehide"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_stonehide"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

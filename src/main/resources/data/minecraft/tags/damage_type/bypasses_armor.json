@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "nusmp:conceptual_severance"
+    "anime_multiverse:conceptual_severance",
+    "anime_multiverse:death_note",
+    "anime_multiverse:spirit_sever",
+    "anime_multiverse:goku_true",
+    "anime_multiverse:goku_spirit"
   ]
 }

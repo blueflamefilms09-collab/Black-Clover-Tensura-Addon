@@ -1,0 +1,13 @@
+{
+  "shelves": [
+    {"tab": "fire", "magics": ["FLAME", "EXPLOSION", "MAGMA", "ASH", "SMOKE"]},
+    {"tab": "water", "magics": ["WATER", "ICE", "MERCURY", "MIST", "GEL", "BUBBLE", "ICE_WEDGE", "MUCUS", "SNOW"]},
+    {"tab": "wind", "magics": ["WIND", "STORM", "AIR", "SOUND", "VORTEX", "WING"]},
+    {"tab": "earth", "magics": ["EARTH", "PLANT", "SAND", "STEEL", "TRANSMUTATION", "WORLD_TREE", "BRIAR", "CHERRY_BLOSSOM", "FUNGUS", "CRYSTAL", "CORUNDUM", "BRONZE", "COPPER", "IRON", "GLASS", "MINERAL", "MUD", "POISON_PLANT", "RED_OCHRE", "ROCK", "SANDSTONE", "SHAKUDO", "SPIKE", "TREE", "STONE", "VINE"]},
+    {"tab": "light", "magics": ["STAR", "LIGHT", "LIGHTNING", "SWORD"]},
+    {"tab": "dark", "magics": ["DARK", "SHADOW", "POISON", "EYEBALL", "BLACK_OIL", "SOUL_CORPSE", "SOUL"]},
+    {"tab": "misc", "group": "Play and art", "magics": ["CREATION", "COPY", "ILLUSION", "DREAM", "THREAD", "COTTON", "RECOMBINATION", "PAINTING", "DICE", "GAME", "EYE", "BUTOH", "FOOD", "LEGION", "MEMORY", "MODIFICATION", "SONG"]},
+    {"tab": "misc", "group": "Body and blade", "magics": ["REINFORCEMENT", "BEAST", "BONE", "BLOOD", "SLASH", "BODY", "CHAIN", "HAIR", "NAIL", "SCALE", "SKIN", "TONGUE"]},
+    {"tab": "misc", "group": "Space and time", "magics": ["SPATIAL", "MIRROR", "GRAVITY", "TIME", "SEALING", "COMPASS", "CURSE_WARDING", "BARRIER", "KEY", "PERMEATION", "SWITCHING"]}
+  ]
+}

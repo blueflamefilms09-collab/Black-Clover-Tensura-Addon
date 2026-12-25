@@ -1,0 +1,20 @@
+{
+ "id": "gurahan",
+ "plan": "person",
+ "scale": 1.3,
+ "colors": {
+  "main": "#d8c9a6",
+  "bone": "#d9caa5",
+  "cloth": "#a3262a",
+  "accent": "#a3262a",
+  "dark": "#4a1418",
+  "steel": "#8f98a8",
+  "gold": "#c0903a",
+  "hair": "#d9caa5",
+  "glow": "#ff8a2a",
+  "eye": "#ffcf4a"
+ },
+ "options": {
+  "outfit": "skeleton"
+ }
+}

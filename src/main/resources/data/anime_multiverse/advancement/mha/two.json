@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/say_the_word",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.two.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.two.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_neworder_deed_two": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "neworder.deed",
+        "arg": "two"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_neworder_deed_two"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

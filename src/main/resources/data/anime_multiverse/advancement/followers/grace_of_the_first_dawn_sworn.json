@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/grace_of_the_first_dawn",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.grace_of_the_first_dawn_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.grace_of_the_first_dawn_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_grace_of_the_first_dawn_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "grace_of_the_first_dawn:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_grace_of_the_first_dawn_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

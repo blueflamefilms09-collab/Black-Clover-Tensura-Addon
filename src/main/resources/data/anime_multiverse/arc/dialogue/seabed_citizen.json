@@ -1,0 +1,34 @@
+{
+  "_why": "5.43.0: a resident of the design-pack realms; plain wording of my own, not quotes.",
+  "character": "seabed_citizen",
+  "lines": {
+    "greeting": [
+      {
+        "text": "A visitor! Through the Barrier Gate? Nobody comes that way any more.",
+        "key": "arc.dialogue.seabed_citizen.1",
+        "first": true
+      },
+      {
+        "text": "Welcome to the Temple City. Stay close to the lanterns, the water is darker beyond them.",
+        "key": "arc.dialogue.seabed_citizen.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "The High Priest Gifso is at the temple. Everyone knows he loves games, so be ready to play.",
+        "key": "arc.dialogue.seabed_citizen.3"
+      },
+      {
+        "text": "The Priests live in the quarters to the north: song, dance and a lot of noise.",
+        "key": "arc.dialogue.seabed_citizen.4"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Safe currents to you.",
+        "key": "arc.dialogue.seabed_citizen.5"
+      }
+    ]
+  }
+}

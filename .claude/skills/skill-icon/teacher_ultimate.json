@@ -1,0 +1,9 @@
+{
+  "id": "teacher_ultimate",
+  "kind": "ultimate",
+  "mode": "scene",
+  "subject": "Recompose the supplied green Teacher scene into a square pixel icon. Bright spirit left, diagonal gold-edged silhouette in the middle, small kneeling cat-eared figure right.",
+  "palette": "Very dark teal and emerald, ivory light, charcoal figure, sapphire and gold diagonal, mint light along the ground.",
+  "keep": "All three silhouettes separated, the cat ears and gold rim visible. The tiny figure stays fully in frame.",
+  "avoid": "Busy particles or extra figures."
+}

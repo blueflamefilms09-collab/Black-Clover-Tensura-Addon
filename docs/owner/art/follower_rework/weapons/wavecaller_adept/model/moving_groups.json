@@ -1,0 +1,74 @@
+{
+ "hat_wave": {
+  "bone": "x_head",
+  "cubes": [
+   4,
+   10
+  ],
+  "file": "wavecaller_parts"
+ },
+ "pearl_string": {
+  "bone": "x_head",
+  "cubes": [
+   12,
+   12
+  ],
+  "file": "wavecaller_parts"
+ },
+ "side_locks": {
+  "bone": "x_head",
+  "cubes": [
+   14,
+   15
+  ],
+  "file": "wavecaller_parts"
+ },
+ "back_hair": {
+  "bone": "x_head",
+  "cubes": [
+   16,
+   18
+  ],
+  "file": "wavecaller_parts"
+ },
+ "pearls": {
+  "bone": "x_body",
+  "cubes": [
+   0,
+   3
+  ],
+  "file": "wavecaller_parts"
+ },
+ "tabard": {
+  "bone": "armorBody",
+  "cubes": [
+   1,
+   1
+  ],
+  "file": "wavecaller_armour"
+ },
+ "coat_middle": {
+  "bone": "armorBody",
+  "cubes": [
+   5,
+   5
+  ],
+  "file": "wavecaller_armour"
+ },
+ "coat_right": {
+  "bone": "armorBody",
+  "cubes": [
+   6,
+   6
+  ],
+  "file": "wavecaller_armour"
+ },
+ "coat_left": {
+  "bone": "armorBody",
+  "cubes": [
+   7,
+   7
+  ],
+  "file": "wavecaller_armour"
+ }
+}

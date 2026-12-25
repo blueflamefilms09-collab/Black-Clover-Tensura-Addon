@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:skills/learn_shinso_system",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.shinso_cast.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.shinso_cast.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_shinso_cast": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "shinso.cast"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_shinso_cast"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

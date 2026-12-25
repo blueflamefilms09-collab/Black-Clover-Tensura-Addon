@@ -1,0 +1,16 @@
+{
+ "id": "vaelith",
+ "plan": "dragon",
+ "density": 1,
+ "scale": 0.8,
+ "colors": {
+  "main": "#8fb4d8",
+  "accent": "#3a4f86",
+  "belly": "#eef5fa",
+  "horn": "#dff3ff",
+  "eye": "#ffe27a",
+  "membrane": "#5f86c8",
+  "glow": "#9ff0ff",
+  "dark": "#2a3560"
+ }
+}

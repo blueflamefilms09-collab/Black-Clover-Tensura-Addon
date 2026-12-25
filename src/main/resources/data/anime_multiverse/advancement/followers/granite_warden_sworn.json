@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/granite_warden",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.granite_warden_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.granite_warden_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_granite_warden_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "granite_warden:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_granite_warden_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

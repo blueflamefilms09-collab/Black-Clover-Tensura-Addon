@@ -1,0 +1,30 @@
+{
+ "id": "quatro",
+ "plan": "bird",
+ "material": "feather",
+ "colors": {
+  "main": "#f4f1ea",
+  "accent": "#ff9fc0",
+  "belly": "#fffaf0",
+  "dark": "#6fb7ff",
+  "horn": "#f2b33d",
+  "eye": "#7a3cff",
+  "glow": "#fff0a0"
+ },
+ "options": {
+  "height": 15,
+  "girth": 15,
+  "length": 20,
+  "neck": 2,
+  "head": 9,
+  "beak": 4,
+  "eyes": 4,
+  "crest": 5,
+  "span": 30,
+  "feather_length": 14,
+  "tail": 26,
+  "tail_feathers": 7,
+  "tail_lift": 8,
+  "tail_color": "mixed"
+ }
+}

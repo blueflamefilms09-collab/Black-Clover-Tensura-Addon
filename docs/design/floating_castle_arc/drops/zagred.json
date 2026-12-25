@@ -1,0 +1,210 @@
+{
+  "boss": "zagred",
+  "tier": "apex",
+  "signature": {
+    "chance": 1.0,
+    "min": 1,
+    "max": 1,
+    "boon": [
+      {
+        "effect": "minecraft:strength",
+        "seconds": 900,
+        "amplifier": 1
+      }
+    ],
+    "item": "anime_multiverse:zagred_horn"
+  },
+  "extras": [
+    {
+      "item": "anime_multiverse:magic_stone",
+      "chance": 1.0,
+      "min": 12,
+      "max": 24
+    },
+    {
+      "item": "anime_multiverse:underworld_ink",
+      "chance": 1.0,
+      "min": 4,
+      "max": 8
+    },
+    {
+      "item": "anime_multiverse:devil_mouth_tooth",
+      "chance": 0.75,
+      "min": 2,
+      "max": 5
+    },
+    {
+      "item": "anime_multiverse:shadow_palace_stone",
+      "chance": 1.0,
+      "min": 8,
+      "max": 16
+    },
+    {
+      "item": "anime_multiverse:eleventh_stone_shard",
+      "chance": 0.2,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:soul_cinder",
+      "chance": 0.6,
+      "min": 2,
+      "max": 4
+    },
+    {
+      "item": "anime_multiverse:scroll_word_return",
+      "chance": 0.25,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:scroll_word_vacuum_wall",
+      "chance": 0.2,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:scroll_word_iron_spears",
+      "chance": 0.2,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:heal_word_tonic",
+      "chance": 0.4,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:silence_salt",
+      "chance": 0.35,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "item": "anime_multiverse:underworld_flood_vial",
+      "chance": 0.06,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:last_word",
+      "chance": 0.025,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:shroud_of_margins",
+      "chance": 0.025,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:circlet_of_quickened_thought",
+      "chance": 0.025,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:mouthed_gauntlets",
+      "chance": 0.06,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:arrow_tail_whip",
+      "chance": 0.12,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:vacuum_buckler",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:tongue_of_command",
+      "chance": 0.05,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:word_devil_wings",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:otherworld_trident",
+      "chance": 0.005,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:kotodama_page",
+      "chance": 0.15,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:heart_of_words",
+      "chance": 0.25,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:zagred_grimoire",
+      "chance": 0.02,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:kotodama_glyph_aura",
+      "chance": 0.08,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:zagred_trophy_head",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:heart_of_the_word_devil",
+      "chance": 0.003,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:storm_of_swords_sigil",
+      "chance": 0.015,
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "first_kill": [
+    {
+      "item": "anime_multiverse:massacre_memory_tome",
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "one_of_one": {
+    "relic": "five_leaf_grimoire_genesis",
+    "echo_chance": 0.25,
+    "echo_boon": [
+      {
+        "effect": "minecraft:strength",
+        "seconds": 900,
+        "amplifier": 1
+      },
+      {
+        "effect": "minecraft:haste",
+        "seconds": 900,
+        "amplifier": 1
+      }
+    ]
+  }
+}

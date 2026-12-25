@@ -1,0 +1,99 @@
+{
+  "devil": "misery",
+  "magic_name": "Verdant Ward Magic",
+  "theme": "Vert, the dutiful maid-warden: barriers used as weapons (thrown walls, cages, a cathedral of panes) and a green greatsword. Little is canon; most arts are design guesses. Tensura Reincarnated's Barrier, Magic Barrier and Multilayer Barrier only coat the caster or sit still; these barriers move, trap and cut.",
+  "colours": { "primary": "#1F8A4C", "secondary": "#5A0F18", "accent": "#9CFFB0" },
+  "own_magic_buff": { "stat": "max mana", "percent": 0.30, "why": "Canon: when summoned to Englassia, Misery's magicule count was even greater than Testarossa's; the holder gets a deeper mana pool." },
+  "arts": [
+    {
+      "id": "defense_barrier", "name": "Defense Barrier", "type": "shield",
+      "canon_basis": "Defense Barrier, a barrier spell Misery knows",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 20, "range_blocks": 4, "max_targets": 4,
+      "effect": "Green glass domes cover the holder and up to 3 allies within 4 blocks for 6s.",
+      "status_effects": ["absorption II 6s"],
+      "counter": "Burst damage; Anti-Magic breaks them.",
+      "chant": "",
+      "worst_case_cost": "One sphere query, 4 effect applications."
+    },
+    {
+      "id": "pressing_wall", "name": "Pressing Wall", "type": "projectile",
+      "canon_basis": "NOT CANON, design guess (built on her barrier magic)",
+      "damage_scale": "mid", "mana_cost": "mid", "cooldown_s": 8, "range_blocks": 10, "max_targets": 5,
+      "effect": "A 3x3 green barrier pane flies forward 10 blocks, shoving enemies along with it and hurting them.",
+      "status_effects": ["slowness I 2s"],
+      "counter": "Jump over it; knockback resistance.",
+      "chant": "Out of the way, please.",
+      "worst_case_cost": "One moving box for 1s, 5 hits."
+    },
+    {
+      "id": "barrier_cage", "name": "Barrier Cage", "type": "zone",
+      "canon_basis": "NOT CANON, design guess",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 25, "range_blocks": 12, "max_targets": 1,
+      "effect": "Locks one enemy in a 3x3x3 green glass box for 3s (1s for bosses). It can still be hit from outside.",
+      "status_effects": ["slowness X 3s"],
+      "counter": "Anti-Magic shatters it; boss reduction.",
+      "chant": "",
+      "worst_case_cost": "One raycast, one root on one target."
+    },
+    {
+      "id": "verdant_sweep", "name": "Verdant Sweep", "type": "cone",
+      "canon_basis": "The Green Progenitor's Greatsword, from a mobile game (marked non-canon on the wiki)",
+      "damage_scale": "mid", "mana_cost": "low", "cooldown_s": 6, "range_blocks": 4, "max_targets": 6,
+      "effect": "A 180 degree greatsword sweep with strong knockback.",
+      "status_effects": [],
+      "counter": "Get behind her; shield block.",
+      "chant": "",
+      "worst_case_cost": "One cone check, 6 hits."
+    },
+    {
+      "id": "spatial_motion", "name": "Spatial Motion", "type": "teleport",
+      "canon_basis": "Spatial Motion, one of her extra skills",
+      "damage_scale": "low", "mana_cost": "low", "cooldown_s": 10, "range_blocks": 16, "max_targets": 0,
+      "effect": "Teleport to the looked-at spot up to 16 blocks away; leaves a green afterimage.",
+      "status_effects": [],
+      "counter": "Anti-Magic zone blocks it.",
+      "chant": "",
+      "worst_case_cost": "One raycast, one teleport."
+    },
+    {
+      "id": "apostles_call", "name": "Apostles' Call", "type": "summon",
+      "canon_basis": "Canon flavour: the Apostles of Vert (Verte), her secret human cult. Summoning them is NOT CANON, design guess",
+      "damage_scale": "low", "mana_cost": "high", "cooldown_s": 60, "range_blocks": 6, "max_targets": 3,
+      "effect": "Three green-robed cultists (pillager-style model, crossbow) appear for 20s and attack the holder's target.",
+      "status_effects": [],
+      "counter": "They are weak; area damage clears them.",
+      "chant": "Faithful ones, rise.",
+      "worst_case_cost": "3 simple ranged mobs for 20s."
+    },
+    {
+      "id": "maid_service", "name": "Maid Service", "type": "buff",
+      "canon_basis": "NOT CANON, design guess (canon flavour: she is Guy's most diligent maid)",
+      "damage_scale": "low", "mana_cost": "low", "cooldown_s": 25, "range_blocks": 6, "max_targets": 3,
+      "effect": "Cleans 2 negative effects off the holder and up to 2 allies, and gives them a short burst of speed.",
+      "status_effects": ["speed I 5s"],
+      "counter": "None; it is support.",
+      "chant": "Tidy up.",
+      "worst_case_cost": "One sphere query, 3 cleanses."
+    },
+    {
+      "id": "sanctuary_regeneration", "name": "Sanctuary Regeneration", "type": "aura",
+      "canon_basis": "Sanctuary Regeneration, which she borrowed from Luminous for a time (not her own magic)",
+      "damage_scale": "low", "mana_cost": "high", "cooldown_s": 45, "range_blocks": 6, "max_targets": 6,
+      "effect": "A ring of pale green light heals allies inside for 6s.",
+      "status_effects": ["regeneration II 6s (allies)"],
+      "counter": "Curse/anti-heal effects (e.g. Guy's Curse Scars) stop it; Anti-Magic zone.",
+      "chant": "",
+      "worst_case_cost": "Sphere query once a second for 6s, 6 allies."
+    }
+  ],
+  "ultimate": {
+    "id": "emerald_cathedral", "name": "Emerald Cathedral", "type": "ultimate",
+    "canon_basis": "NOT CANON, design guess",
+    "damage_scale": "high", "mana_cost": "high", "cooldown_s": 300, "range_blocks": 12, "max_targets": 8,
+    "effect": "A 12-block dome of green glass panes (display entities, no blocks) for 10s. Allies inside get resistance II. Enemies who hit a pane take damage back. When it ends the panes fall inward, hitting up to 8 enemies. Bosses take 40%.",
+    "status_effects": ["resistance II 10s (allies)", "slowness II 3s (enemies, on collapse)"],
+    "counter": "Leave before it closes (1s raise); Anti-Magic ends it early with no collapse.",
+    "chant": "The house is closed. Mind the glass.",
+    "worst_case_cost": "Up to 24 display entities, sphere query every 10 ticks for 10s, 8 hits."
+  }
+}

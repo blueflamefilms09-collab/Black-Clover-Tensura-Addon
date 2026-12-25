@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/mistwalker",
+  "display": {
+    "icon": {
+      "id": "minecraft:bow"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.mistwalker_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.mistwalker_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_mistwalker_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "mistwalker:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_mistwalker_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

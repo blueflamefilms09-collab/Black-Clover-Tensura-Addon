@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/stormcaller_regent",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.stormcaller_regent_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.stormcaller_regent_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_stormcaller_regent_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "stormcaller_regent:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_stormcaller_regent_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -18,14 +18,40 @@ import net.minecraft.world.level.Level;
 public final class NUGameRules {
     private NUGameRules() {}
 
-    public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS,
-            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY;
-    public static GameRules.Key<GameRules.IntegerValue> PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT;
+    public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST,
+            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER, THREAT_MATCH, EARNED_STAIRS, DUNGEON_NO_FLIGHT, BLACK_CAT_FAST_EVOLVE;
+    public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT, OVERSTAY_MINUTES;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
+
+    private static GameRules.Key<GameRules.BooleanValue> OWN_RINGS;
+    private static final java.util.Map<net.minecraft.resources.ResourceLocation, GameRules.Key<GameRules.BooleanValue>> SKILL_SWITCHES = new java.util.LinkedHashMap<>();
+
+    /** "sword_saint" -> "nusmpUseSwordSaint". */
+    public static String skillRule(String id) {
+        StringBuilder b = new StringBuilder("nusmpUse");
+        for (String part : id.split("_")) if (!part.isEmpty()) b.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        return b.toString();
+    }
+
+    public static boolean skillOn(Level l, net.minecraft.resources.ResourceLocation skill) {
+        var key = SKILL_SWITCHES.get(skill);
+        return key == null || rule(l, key, true);
+    }
+
+    public static boolean anySkillOff(Level l) {
+        for (var key : SKILL_SWITCHES.values()) if (!rule(l, key, true)) return true;
+        return false;
+    }
+
+    public static java.util.Collection<GameRules.Key<GameRules.BooleanValue>> skillSwitches() { return SKILL_SWITCHES.values(); }
+
+    public static boolean ownRings(Level l) { return rule(l, OWN_RINGS, false); }
 
     public static void init() {
         if (ZAGRED_BOSS != null) return;
         GameRules.Category c = GameRules.Category.MISC;
+        ADMIN_SKILL_TEST = GameRules.register("nusmpAdminSkillTest", c, GameRules.BooleanValue.create(false));   // 6.28.0: true = operators get cooldowns cleared and magicule refilled each second (skill testing)
+        SKILL_ANNOUNCE = GameRules.register("nusmpSkillAnnounce", c, GameRules.BooleanValue.create(true));   // 6.58.0: true = every player is told when someone first acquires an OP skill (skill.OpSkills)
         ZAGRED_BOSS = GameRules.register("nusmpZagredBoss", c, GameRules.BooleanValue.create(false));
         KOTODAMA_BOSS_REWARD = GameRules.register("nusmpKotodamaBossReward", c, GameRules.BooleanValue.create(false));
         GRIEF_BLOCKS = GameRules.register("nusmpGriefBlocks", c, GameRules.BooleanValue.create(false));
@@ -36,9 +62,33 @@ public final class NUGameRules {
         GRIMOIRE_ROLLS = GameRules.register("nusmpGrimoireRolls", c, GameRules.BooleanValue.create(true));
         SKILL_EVOLUTION = GameRules.register("nusmpSkillEvolution", c, GameRules.BooleanValue.create(true));
         ANTI_MAGIC_EVENT_ONLY = GameRules.register("nusmpAntiMagicEventOnly", c, GameRules.BooleanValue.create(true));
+        GOD_OF_ORDER = GameRules.register("nusmpGodOfOrder", c, GameRules.BooleanValue.create(true));                    // 1.68.0: false = the God of Order never appears (no visits, no taking of duplicates)
+        DEVIL_SEVER_ON_KILL = GameRules.register("devilSeverOnKill", c, GameRules.BooleanValue.create(true));                  // devil contracts phase 2: killing a fellow holder of the same shared devil severs that contract for good
+        DRAGON_BALL_RANK_WISH = GameRules.register("nusmpDragonBallRankWish", c, GameRules.BooleanValue.create(true));   // 5.42.0: false = no Dragon Ball wish touches a Magic Knight rank (the road to the Wizard King)
+        DRAGON_BALLS = GameRules.register("nusmpDragonBalls", c, GameRules.BooleanValue.create(true));   // 5.42.1: false = every Dragon Ball system is off (no summoning, no wishes, no scatter)
+        GOKU_SKILL_DROP_PERCENT = GameRules.register("nusmpGokuSkillDropPercent", c, GameRules.IntegerValue.create(12));   // CC Goku: percent chance, once per player per kill, that one Dragon Ball character skill is learned (0 = never, 100 = always)
+        DENSITY_OVERRIDE = GameRules.register("nusmpDensityOverride", c, GameRules.IntegerValue.create(0));          // 6.42.0: 0 = mana density follows the place; 1-6 = every system that asks for a density gets this one (testing, servers)
         PVP_HIT_CAP_PERCENT = GameRules.register("nusmpPvpHitCapPercent", c, GameRules.IntegerValue.create(PVP_CAP_DEFAULT));
         SPELL_DAMAGE_PERCENT = GameRules.register("nusmpSpellDamagePercent", c, GameRules.IntegerValue.create(DAMAGE_DEFAULT));
         SPELL_COOLDOWN_PERCENT = GameRules.register("nusmpSpellCooldownPercent", c, GameRules.IntegerValue.create(COOLDOWN_DEFAULT));
+        NEW_ORDER = GameRules.register("nusmpNewOrder", c, GameRules.BooleanValue.create(true));   // New Order / Themis: false = the skills do nothing (the server setting newOrder must be on too)
+        THREAT_MATCH = GameRules.register("nusmpThreatMatch", c, GameRules.BooleanValue.create(true));   // 7.27.0: false = dungeon monsters are the same for every player (the server setting threatMatch.enabled must be on too)
+        EARNED_STAIRS = GameRules.register("nusmpEarnedStairs", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = dungeon stairs are never sealed (the server setting noSkipping.earnedStairs must be on too)
+        OWN_RINGS = GameRules.register("nusmpOwnRingsFirstPerson", c, GameRules.BooleanValue.create(false));   // true = you see the rings of your own orders round you in first person
+        for (var skill : com.newuniverse.nusmp.skill.NUSkills.SKILLS.getEntries()) {                            // one switch a skill; grimoires get theme rules later
+            String id = skill.getId().getPath();
+            if (id.startsWith("book_") || id.startsWith("grimoire") || id.startsWith("page_") || id.startsWith("merged_") || id.equals("new_order") || com.newuniverse.nusmp.skill.BlackCatSkills.namesTrait(id)) continue;   // merged_* = retired grimoires; New Order has nusmpNewOrder; the Black Cat instincts only name traits (server setting traits)
+            SKILL_SWITCHES.put(skill.getId(), GameRules.register(skillRule(id), c, GameRules.BooleanValue.create(true)));
+        }
+        DUNGEON_NO_FLIGHT = GameRules.register("nusmpDungeonNoFlight", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = players may fly in the Mega-Dungeon (the server setting noSkipping.noFlight must be on too)
+        OVERSTAY_MINUTES = GameRules.register("nusmpOverstayMinutes", c, GameRules.IntegerValue.create(15));   // 7.36.0: minutes on one dungeon floor until the Juggernaut comes (0 = never; the server setting noSkipping.overstayBoss must be on too)
+        BLACK_CAT_FAST_EVOLVE = GameRules.register("nusmpBlackCatFastEvolve", c, GameRules.BooleanValue.create(false));   // true = every Black Cat evolution need is a tenth (testing)
+    }
+
+    /** The server's mana density override (0 = none, else 1-6). */
+    public static int densityOverride(Level level) {
+        if (DENSITY_OVERRIDE == null || level == null || level.isClientSide) return 0;
+        return Math.max(0, Math.min(6, level.getGameRules().getInt(DENSITY_OVERRIDE)));
     }
 
     private static boolean rule(Level level, GameRules.Key<GameRules.BooleanValue> key, boolean fallback) {
@@ -58,13 +108,28 @@ public final class NUGameRules {
     public static boolean griefBlocks(Level l) { return NUConfig.GRIEF.get() || rule(l, GRIEF_BLOCKS, false); }
     public static boolean worldTreeTreesStay(Level l) { return NUConfig.WORLD_TREE_PERMANENT.get() || rule(l, WORLD_TREE_TREES_STAY, false); }
     public static boolean godTierAffectsPlayers(Level l) { return NUConfig.GOD_TIER_AFFECTS_PLAYERS.get() || rule(l, GOD_TIER_AFFECTS_PLAYERS, false); }
-    public static boolean forbiddenStart(Level l) { return NUConfig.ALLOW_FORBIDDEN_START.get() || rule(l, FORBIDDEN_START, false); }
+    public static boolean forbiddenStart(Level l) { return !com.newuniverse.nusmp.grimoire.CanonLeaves.on() && (NUConfig.ALLOW_FORBIDDEN_START.get() || rule(l, FORBIDDEN_START, false)); }   // canon leaves: the five-leaf is devil-bound, never a starting roll
     public static boolean announceThreeLeaf(Level l) { return NUConfig.ANNOUNCE_THREE_LEAF.get() || rule(l, ANNOUNCE_THREE_LEAF, false); }
 
     // ---------------------------------------------------------------- on by default: config AND gamerule
     public static boolean grimoireRolls(Level l) { return NUConfig.GRIMOIRE_ENABLED.get() && rule(l, GRIMOIRE_ROLLS, true); }
     public static boolean skillEvolution(Level l) { return NUConfig.EVOLUTION_ENABLED.get() && rule(l, SKILL_EVOLUTION, true); }
+    public static boolean blackCatFastEvolve(Level l) { return rule(l, BLACK_CAT_FAST_EVOLVE, false); }
+    public static boolean dragonBalls(Level l) { return rule(l, DRAGON_BALLS, true); }
+    public static boolean newOrder(Level l) { return rule(l, NEW_ORDER, true); }
+    public static boolean threatMatch(Level l) { return rule(l, THREAT_MATCH, true); }
+    public static boolean earnedStairs(Level l) { return rule(l, EARNED_STAIRS, true); }
+
+    public static int overstayMinutes(Level l) { return OVERSTAY_MINUTES == null ? 15 : l.getGameRules().getInt(OVERSTAY_MINUTES); }
+    public static boolean dungeonNoFlight(Level l) { return rule(l, DUNGEON_NO_FLIGHT, true); }
+    public static boolean dragonBallRankWish(Level l) { return rule(l, DRAGON_BALL_RANK_WISH, true); }
     public static boolean antiMagicEventOnly(Level l) { return NUConfig.ANTI_MAGIC_EVENT_ONLY.get() && rule(l, ANTI_MAGIC_EVENT_ONLY, true); }
+
+    /** 1.68.0: may the God of Order appear (and the Order enforce the one-world relics)? The gamerule {@code nusmpGodOfOrder}, default true. */
+    public static boolean godOfOrder(Level l) { return rule(l, GOD_OF_ORDER, true); }
+
+    /** Devil contracts phase 2: does a holder who kills another holder of the same shared devil sever that contract? The gamerule {@code devilSeverOnKill}, default true (the server setting {@code devilPhase2.sever.enabled} must be on too). */
+    public static boolean devilSeverOnKill(Level l) { return rule(l, DEVIL_SEVER_ON_KILL, true); }
 
     // ---------------------------------------------------------------- numbers: the gamerule once changed, else the config
     /** The most one addon spell hit can take from a player, as a share of their max health (0..1). */

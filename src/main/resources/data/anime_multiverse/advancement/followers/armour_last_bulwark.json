@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/weapon_last_bulwark",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:bastion_plate"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_last_bulwark.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_last_bulwark.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_bastion_plate_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:bastion_plate_hood"
+          }
+        ]
+      }
+    },
+    "have_bastion_plate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:bastion_plate"
+          }
+        ]
+      }
+    },
+    "have_bastion_plate_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:bastion_plate_leggings"
+          }
+        ]
+      }
+    },
+    "have_bastion_plate_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:bastion_plate_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_bastion_plate_hood"
+    ],
+    [
+      "have_bastion_plate"
+    ],
+    [
+      "have_bastion_plate_leggings"
+    ],
+    [
+      "have_bastion_plate_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

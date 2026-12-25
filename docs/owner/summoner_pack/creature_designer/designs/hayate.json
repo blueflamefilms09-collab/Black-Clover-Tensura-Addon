@@ -1,0 +1,28 @@
+{
+ "id": "hayate",
+ "plan": "beast",
+ "material": "fur",
+ "colors": {
+  "main": "#e9edf2",
+  "accent": "#8fb8d6",
+  "belly": "#ffffff",
+  "dark": "#3b4354",
+  "horn": "#f5efe0",
+  "eye": "#4fd0ff"
+ },
+ "options": {
+  "height": 20,
+  "length": 27,
+  "girth": 11,
+  "head": 9,
+  "neck": 8,
+  "neck_up": 0.75,
+  "tail": 22,
+  "tail_girth": 5,
+  "bushy": true,
+  "tail_up": 0.35,
+  "mane": true,
+  "cheeks": true,
+  "muzzle": 0.8
+ }
+}
