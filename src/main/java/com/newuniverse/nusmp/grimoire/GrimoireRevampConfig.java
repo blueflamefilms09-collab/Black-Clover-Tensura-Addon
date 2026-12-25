@@ -66,6 +66,9 @@ public final class GrimoireRevampConfig {
     /** The CI screenshots show both looks; not saved to the file. */
     public static void showGreatCovers(boolean on) { GREAT.set(on); }
 
+    /** For the CI pictures too: the books from before the clover ones, to compare. */
+    public static void showClover(boolean on) { CLOVER.set(on); }
+
     /** {@code visual.openGrimoireSize} for a clover grimoire, 1 for the looks of before. */
     public static float openSize() {
         try { return clover() ? SIZE.get().floatValue() : 1f; } catch (IllegalStateException notLoaded) { return .5f; }

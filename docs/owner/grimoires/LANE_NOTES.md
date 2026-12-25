@@ -92,3 +92,14 @@ Asked for by the owner on 2026-12-24.
 - The owner sent the research pack a second time. Against the first one only wording changed: it now says the owner approved the look of the Star + Briar mix ("Star Thorn"), as the model for how a mix shows both parents. That is the pack's word; confirm it with the owner before building the mixes. Covers, pages, emblems, spells and code are identical.
 - Third round ("Redraw the others too"): 60 more magics and Gadjah's own book redrawn as great covers (`l_great_*`), 72 books with the first 11. The other covers keep their drawing. Previews: `previews/slice4_covers_more_1..5.jpg`.
 - Found: 30 magics have no entry in `BookPalette`, so their books get a made-up colour in the game (green Snow, teal Mud, purple Tree). The fix gives them leather, metal and glow after the spell colours in `WikiBooks`, and holds the lighter metal for pale books. In the mod since 2026-12-25 (`BookPalette.FITTING`).
+
+## Slice 5: sharp books at every size (fix)
+
+The owner: the new books look choppy and pixelated in the inventory and when held, compared to the first ones. Two causes, both fixed:
+
+- The painted pictures had no smaller sizes, so a book in a slot, at the hip or far away showed only every third or fourth dot of its cover. `CloverBooks.Picture` now gives the game five sizes of every picture (each the mean of
+  the one before) and reads between them. The render types ask for the old hard filter on every bind; the texture keeps its own.
+- The covers were 128 x 160 dots, too coarse for a book held in front of your face. Every sheet is drawn at twice that now (same drawings, `FINE = 2` in `tools/blender/grimoire_designs.py`), and the painter takes both sizes.
+- NEW: nothing in the game's rules. REPLACED: the sheets of `textures/grimoire_clover/` by the same drawings, twice as fine. KEPT: `old/` and `visual.greatCovers = false` (those books keep the old, coarse size, but shrink cleanly too).
+- Cost: still one picture painted at a time on a background thread (about 40 ms instead of 10). Video memory: the first 32 looks 2.4 MB each, the other 96 0.6 MB each, 135 MB at the very most (was 56 MB). Jar + 0.9 MB. No server work, no packets.
+- Admin: `/anime_multiverse grimoire book <player> <magic>` as before.

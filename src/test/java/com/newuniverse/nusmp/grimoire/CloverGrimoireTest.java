@@ -30,13 +30,20 @@ class CloverGrimoireTest {
         return out;
     }
 
+    /** A sheet at the size of the regions; the fine ones are halved as the mod does it for the books beyond the first. */
     private static byte[] sheet(String name) throws Exception {
+        byte[] s = fine(name);
+        return CloverPainter.scale(s) == 2 ? CloverPainter.half(s) : s;
+    }
+
+    private static byte[] fine(String name) throws Exception {
         BufferedImage im = ImageIO.read(SHEETS.resolve(name + ".png").toFile());
-        assertEquals(CloverPainter.W, im.getWidth(), name);
-        assertEquals(CloverPainter.H, im.getHeight(), name);
-        byte[] out = new byte[CloverPainter.W * CloverPainter.H];
+        int k = name.startsWith("old/") ? 1 : 2, w = CloverPainter.W * k;
+        assertEquals(w, im.getWidth(), name);
+        assertEquals(CloverPainter.H * k, im.getHeight(), name);
+        byte[] out = new byte[w * im.getHeight()];
         for (int i = 0; i < out.length; i++) {
-            int v = im.getRaster().getSample(i % CloverPainter.W, i / CloverPainter.W, 0);
+            int v = im.getRaster().getSample(i % w, i / w, 0);
             assertEquals(0, v % 85, name + " has a level that is none of the four");
             out[i] = (byte) (v / 85);
         }
@@ -181,6 +188,26 @@ class CloverGrimoireTest {
         int[] f = CloverPainter.paint(sheet("flame"), sheet("water"), two, a, e);
         int left = f[30 * CloverPainter.W + 14], right = f[130 * CloverPainter.W + 112];
         assertTrue((left >> 16 & 255) > (left & 255) && (right & 255) > (right >> 16 & 255), "fire above, water below: " + Integer.toHexString(left) + " " + Integer.toHexString(right));
+    }
+
+    @Test
+    void aSmallBookIsAMeanAndNotEveryFourthDot() throws Exception {
+        BookLook look = BookLook.resolve("THREE_LEAF", "WATER", null, 0);
+        CloverDesign d = CloverDesign.of(look);
+        int[] px = CloverPainter.paint(fine("water"), null, look, d, null);
+        int w = CloverPainter.W * 2;
+        assertEquals(w * CloverPainter.H * 2, px.length);
+        assertEquals(px.length, CloverPainter.paint(fine("water"), sheet("old/snow"), BookLook.resolve("THREE_LEAF", "WATER", null, 0, "WATER:SNOW"), d, CloverDesign.ofMagic("SNOW")).length, "a coarse second sheet is brought up to the first");
+        for (int l = 1; l < 5; l++) {
+            px = CloverPainter.smaller(px, w);
+            w /= 2;
+            assertEquals(w * (CloverPainter.H * 2 >> l), px.length);
+            for (int y = 0; y < 160 * 2 >> l; y++) for (int x = 0; x < w; x++) assertEquals(255, px[y * w + x] >>> 24, "the boards stay solid at every size");
+        }
+        assertArrayEquals(new int[]{0xFF804020}, CloverPainter.smaller(new int[]{0xFF804020, 0xFF804020, 0xFF804020, 0xFF804020}, 2));
+        assertEquals(0x80FF0000, CloverPainter.smaller(new int[]{0xFFFF0000, 0, 0xFFFF0000, 0}, 2)[0], "clear dots do not darken the colour");
+        String books = Files.readString(SRC.resolve("client/grimoire/CloverBooks.java"));
+        assertTrue(books.contains("GL_LINEAR_MIPMAP_LINEAR") && books.contains("CloverPainter.smaller(px, w)") && !books.contains("new DynamicTexture"), "the game gets the smaller sizes and uses them");
     }
 
     @Test

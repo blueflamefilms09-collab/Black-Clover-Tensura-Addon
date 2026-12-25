@@ -1,6 +1,8 @@
 package com.newuniverse.nusmp.client.grimoire;
 
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.platform.TextureUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -24,7 +26,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
@@ -33,7 +35,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.level.block.state.BlockState;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
+import org.lwjgl.opengl.GL14;
 import org.slf4j.Logger;
 
 import javax.annotation.Nullable;
@@ -46,13 +52,13 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * The clover grimoires on screen ({@code visual.cloverGrimoires}): paints one picture per look ({@link CloverPainter}), keeps it as a texture, and hands out the closed item model and the moving open book.
- * Bounded: one new picture at a time, painted on a background thread (about 10 ms each; the render thread only uploads it), at most {@link #CAPACITY} pictures of 256 x 448 (0.44 MB each); a look nobody has seen for {@link #KEEP_MS} ms makes room for a new one. While a
+ * Bounded: one new picture at a time, painted on a background thread (about 40 ms each; the render thread only uploads it), at most {@link #CAPACITY} pictures: the first {@link #FINE} of 512 x 896 (2.4 MB each with their smaller sizes), the rest of 256 x 448 (0.6 MB), 135 MB at the very most; a look nobody has seen for {@link #KEEP_MS} ms makes room for a new one. While a
  * picture is not there yet, or there is no room, the caller draws the look of before. Render thread only.
  */
 final class CloverBooks {
     private CloverBooks() {}
 
-    static final int CAPACITY = 128;
+    static final int CAPACITY = 128, FINE = 32;
     static final long KEEP_MS = 5000;
     /** The soft cloud every glow and every puff of dark is drawn with (tools/blender/grimoire_designs.py). */
     private static final ResourceLocation AURA = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/grimoire_aura.png");
@@ -65,7 +71,7 @@ final class CloverBooks {
     @Nullable private static Job job;
 
     /** The one picture that is being painted. */
-    private record Job(Key key, CompletableFuture<NativeImage> image) {}
+    private record Job(Key key, CompletableFuture<NativeImage[]> image) {}
 
     /** What a picture depends on: the look and how this owner's book was made and treated. */
     private record Key(BookLook look, BookMake make) {}
@@ -112,7 +118,8 @@ final class CloverBooks {
         }
         Book b = BOOKS.get(key);
         if (b == null) {
-            if (job == null && (BOOKS.size() < CAPACITY || roomFor(now))) job = new Job(key, CompletableFuture.supplyAsync(() -> paint(key), Util.backgroundExecutor()));
+            boolean fine = BookPalette.fitted && BOOKS.size() < FINE;
+            if (job == null && (BOOKS.size() < CAPACITY || roomFor(now))) job = new Job(key, CompletableFuture.supplyAsync(() -> paint(key, fine), Util.backgroundExecutor()));
             return null;
         }
         b.seen = now;
@@ -141,55 +148,97 @@ final class CloverBooks {
         job = null;
     }
 
-    private static void drop(Job old) { old.image.thenAccept(img -> { if (img != null) img.close(); }); }
+    private static void drop(Job old) { old.image.thenAccept(sizes -> { if (sizes != null) for (NativeImage img : sizes) img.close(); }); }
 
     /** Render thread: the painted picture becomes a texture. */
-    private static Book finish(Key key, @Nullable NativeImage img, long now) {
+    private static Book finish(Key key, @Nullable NativeImage[] sizes, long now) {
         CloverDesign d = CloverDesign.of(key.look);
         String shape = d == null ? null : key.make.body(d);
         ResourceLocation name = null;
-        if (img != null) {
+        if (sizes != null) {
             name = FREE.poll();
             if (name == null) name = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "grimoire_clover/s" + names++);
-            Minecraft.getInstance().getTextureManager().register(name, new DynamicTexture(img));
+            Minecraft.getInstance().getTextureManager().register(name, new Picture(sizes));
         }
         Book b = new Book(shape, d == null ? null : CloverMesh.get().body(shape), key.look, name);
         b.seen = now;
         return b;
     }
 
-    /** Background thread: the picture of a look, or null if it has no design or its sheet is broken. */
+    /**
+     * A book's picture with its smaller sizes (every one half of the one before), so a book in a slot, at the hip or across the street is a small clean picture and not every fourth dot of a big one.
+     * The render types ask for the hard filter of before each time they bind it; this texture keeps its own: between the sizes when it is small, hard dots when it is near.
+     */
+    private static final class Picture extends AbstractTexture {
+        @Nullable private NativeImage[] sizes;
+
+        Picture(NativeImage[] sizes) { this.sizes = sizes; }
+
+        @Override
+        public void load(ResourceManager unused) {
+            if (sizes == null) return;                              // on the card already
+            TextureUtil.prepareImage(getId(), sizes.length - 1, sizes[0].getWidth(), sizes[0].getHeight());
+            for (int i = 0; i < sizes.length; i++) sizes[i].upload(i, 0, 0, 0, 0, sizes[i].getWidth(), sizes[i].getHeight(), true, true);
+            sizes = null;
+            setFilter(false, true);
+        }
+
+        @Override
+        public void setFilter(boolean blur, boolean mipmap) {
+            bind();
+            GlStateManager._texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR_MIPMAP_LINEAR);
+            GlStateManager._texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_NEAREST);
+            GlStateManager._texParameter(GL11.GL_TEXTURE_2D, GL12.GL_TEXTURE_WRAP_S, GL12.GL_CLAMP_TO_EDGE);
+            GlStateManager._texParameter(GL11.GL_TEXTURE_2D, GL12.GL_TEXTURE_WRAP_T, GL12.GL_CLAMP_TO_EDGE);
+            GlStateManager._texParameter(GL11.GL_TEXTURE_2D, GL14.GL_TEXTURE_LOD_BIAS, -.5f);      // a touch sharper than the plain mean
+        }
+
+        @Override
+        public void close() {
+            if (sizes != null) for (NativeImage img : sizes) img.close();
+            sizes = null;
+        }
+    }
+
+    /** Background thread: the picture of a look in every size, big first, or null if it has no design or its sheet is broken. */
     @Nullable
-    private static NativeImage paint(Key key) {
+    private static NativeImage[] paint(Key key, boolean fine) {
         BookLook look = key.look;
         try {
             CloverDesign d = CloverDesign.of(look), second = CloverDesign.second(look);
             if (d == null || CloverMesh.get().body(key.make.body(d)) == null) return null;
-            byte[] a = sheet(d.sheet()), b = second == null ? null : sheet(second.sheet());
+            byte[] a = sheet(d.sheet(), fine), b = second == null ? null : sheet(second.sheet(), fine);
             if (a == null) return null;
             int[] px = CloverPainter.paint(a, b, look, d, b == null ? null : second, key.make);
-            NativeImage img = new NativeImage(CloverPainter.W, CloverPainter.H, false);
-            for (int i = 0; i < px.length; i++) {
-                int p = px[i];
-                img.setPixelRGBA(i % CloverPainter.W, i / CloverPainter.W, p & 0xFF00FF00 | p >> 16 & 255 | (p & 255) << 16);      // ARGB -> the image's ABGR
+            int w = CloverPainter.W * CloverPainter.scale(a);
+            NativeImage[] sizes = new NativeImage[w > CloverPainter.W ? 5 : 4];              // the smallest region stays 3 dots wide and starts on a whole dot, so no colour runs into the next one
+            for (int l = 0; l < sizes.length; l++) {
+                if (l > 0) { px = CloverPainter.smaller(px, w); w /= 2; }
+                NativeImage img = sizes[l] = new NativeImage(w, px.length / w, false);
+                for (int i = 0; i < px.length; i++) {
+                    int p = px[i];
+                    img.setPixelRGBA(i % w, i / w, p & 0xFF00FF00 | p >> 16 & 255 | (p & 255) << 16);      // ARGB -> the image's ABGR
+                }
             }
-            return img;
+            return sizes;
         } catch (Exception | LinkageError ex) {
             LOG.error("[anime_multiverse] could not paint the grimoire of {}", look.magic(), ex);
             return null;
         }
     }
 
-    /** A design sheet as levels 0..3, or null if it is missing or has another size. */
+    /** A design sheet as levels 0..3, or null if it is missing or has another size; {@code fine} false = never bigger than {@link CloverPainter#W} x {@link CloverPainter#H}. */
     @Nullable
-    private static byte[] sheet(String name) throws java.io.IOException {
+    private static byte[] sheet(String name, boolean fine) throws java.io.IOException {
         var res = Minecraft.getInstance().getResourceManager().getResource(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/grimoire_clover/" + name + ".png"));
         if (res.isEmpty()) return null;
         try (InputStream in = res.get().open(); NativeImage img = NativeImage.read(in)) {
-            if (img.getWidth() != CloverPainter.W || img.getHeight() != CloverPainter.H) return null;
-            byte[] out = new byte[CloverPainter.W * CloverPainter.H];
-            for (int i = 0; i < out.length; i++) out[i] = (byte) ((img.getPixelRGBA(i % CloverPainter.W, i / CloverPainter.W) & 255) / 85);
-            return out;
+            int w = img.getWidth();
+            byte[] out = new byte[w * img.getHeight()];
+            int s = CloverPainter.scale(out);
+            if (s == 0 || w != CloverPainter.W * s) return null;
+            for (int i = 0; i < out.length; i++) out[i] = (byte) ((img.getPixelRGBA(i % w, i / w) & 255) / 85);
+            return s == 2 && !fine ? CloverPainter.half(out) : out;
         }
     }
 

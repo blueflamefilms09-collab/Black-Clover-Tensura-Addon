@@ -13,9 +13,10 @@ import java.util.Locale;
 public final class DumpClover {
     static byte[] sheet(String name) throws Exception {
         BufferedImage im = ImageIO.read(new File(System.getProperty("sheets", "src/main/resources") + "/assets/anime_multiverse/textures/grimoire_clover/" + name + ".png"));
-        byte[] out = new byte[CloverPainter.W * CloverPainter.H];
-        for (int i = 0; i < out.length; i++) out[i] = (byte) (im.getRaster().getSample(i % CloverPainter.W, i / CloverPainter.W, 0) / 85);
-        return out;
+        int w = im.getWidth();
+        byte[] out = new byte[w * im.getHeight()];
+        for (int i = 0; i < out.length; i++) out[i] = (byte) (im.getRaster().getSample(i % w, i / w, 0) / 85);
+        return Boolean.getBoolean("half") && CloverPainter.scale(out) == 2 ? CloverPainter.half(out) : out;
     }
 
     static final boolean AURA = Boolean.getBoolean("aura");
@@ -33,8 +34,9 @@ public final class DumpClover {
             BookMake make = s.length < 10 ? BookMake.NONE : new BookMake(Integer.parseInt(s[6]), Integer.parseInt(s[7]), Integer.parseInt(s[8]), Integer.parseInt(s[9]));
             CloverDesign d = CloverDesign.of(look), e = CloverDesign.second(look);
             int[] px = CloverPainter.paint(sheet(d.sheet()), e == null ? null : sheet(e.sheet()), look, d, e, make);
-            BufferedImage im = new BufferedImage(CloverPainter.W, CloverPainter.H, BufferedImage.TYPE_INT_ARGB);
-            im.setRGB(0, 0, CloverPainter.W, CloverPainter.H, px, 0, CloverPainter.W);
+            int pw = px.length == CloverPainter.W * CloverPainter.H ? CloverPainter.W : CloverPainter.W * 2;
+            BufferedImage im = new BufferedImage(pw, px.length / pw, BufferedImage.TYPE_INT_ARGB);
+            im.setRGB(0, 0, pw, px.length / pw, px, 0, pw);
             ImageIO.write(im, "png", new File(args[0], s[0] + ".png"));
             String body = System.getProperty("body." + s[0], make.body(d));
             CloverMesh mesh = CloverMesh.get();

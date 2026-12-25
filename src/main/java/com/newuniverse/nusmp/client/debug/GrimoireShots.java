@@ -63,14 +63,18 @@ final class GrimoireShots {
                     p.getInventory().items.set(i, b);
                 }
                 p.setItemInHand(InteractionHand.MAIN_HAND, GrimoireItem.createCanon(CanonBook.byId("fuegoleon")));
+                mc.getWindow().setWindowed(1280, 720);                       // a real screen's size: a slot is 48 dots, as most players see it
+                mc.options.guiScale().set(3);
+                mc.resizeDisplay();
                 mc.setScreen(new InventoryScreen(p));
                 return 60;
             }
             case 1 -> { ClientShot.shot(mc, "system_grim_9_inventory"); great(p, 0); return 60; }                      // the redrawn covers, then the same books with visual.greatCovers off
             case 2 -> { ClientShot.shot(mc, "system_grim_9_great_a"); great(p, 36); return 60; }
             case 3 -> { ClientShot.shot(mc, "system_grim_9_great_b"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showGreatCovers(false); return 60; }
-            case 4 -> { ClientShot.shot(mc, "system_grim_9_great_b_off"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showGreatCovers(true); mc.setScreen(null); return 60; }
-            case 5 -> { ClientShot.shot(mc, "system_grim_9_hand_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.options.fov().set(70); return 15; }
+            case 4 -> { ClientShot.shot(mc, "system_grim_9_great_b_off"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showGreatCovers(true); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showClover(false); return 60; }
+            case 5 -> { ClientShot.shot(mc, "system_grim_9_great_b_classic"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showClover(true); mc.setScreen(null); return 60; }      // the first books of the mod, to compare
+            case 6 -> { ClientShot.shot(mc, "system_grim_9_hand_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.options.fov().set(70); return 15; }
             default -> { ClientShot.shot(mc, "system_grim_9_hand_own"); return 0; }
         }
     }
