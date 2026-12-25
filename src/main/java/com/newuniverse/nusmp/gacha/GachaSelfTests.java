@@ -45,7 +45,7 @@ public final class GachaSelfTests {
         return Result.ok("skill, follower, rates, 47 cards, the item pool (" + entries.size() + " items) and the save form hold");
     }
 
-    /** 6.26.0: a follower is a Tensura subordinate: tamed to its owner, orders flip Tensura's flags both ways, the Moonblade pair is held as fake (untakeable) items. Never added to the world. */
+    /** 6.26.0: a follower is a Tensura subordinate: tamed to its owner, orders flip Tensura's flags both ways, the Moonblade pair is held as fake (untakeable) items. Then it joins the world for a moment: its energy must be within its maximum at once. */
     private static Result subordinate(MinecraftServer server) {
         net.minecraft.server.level.ServerLevel level = server.overworld();
         net.minecraft.server.level.ServerPlayer owner = SelfTests.standIn(level, "gacha_sub", 0.5, 100, 0.5);
