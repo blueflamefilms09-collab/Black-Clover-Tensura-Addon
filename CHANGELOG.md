@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.43.4: The game starts again next to TR Nightmares
+
+- **FIXED:** 7.43.2 and 7.43.3 stopped the game at start-up when TR Nightmares was installed ("Failed to create mod instance. ModID: tensura"). The moving attack icons and TR Nightmares both took over the same call in Tensura, and only one mod can do that. Ours now works on top of whatever the other mod draws.
+- **FIXED, same kind:** the hook that shortens the skill list for the one Grimoire skill works the same way now, so it cannot clash with another mod like that.
+- **KEPT:** the moving attack icons, their settings, the Grimoire list and everything else.
+- **ADMIN:** nothing new.
+- **COST:** the same as before. Nothing is sent.
+- **CHECKED:** the real game with TR Nightmares 1.0.6.6 and Tensura 2.0.1.5: it starts, the icons move, the skill menu opens. Not checked with every other mod of a big pack.
+
 ## 7.43.3: Moving attack icons, and a tail that fits when you crawl
 
 - **REPLACED (approved by the owner):** the ability keys show the moving icon of the attack you scrolled to, for Oath of the First Light, Phoenix Covenant and Pack Alpha (21 attacks). On by default; it takes the place of the still icons of 7.43.2, which were off. Client setting `skillIcons.movingAttackIcons = false` shows the skill's own icon again.
