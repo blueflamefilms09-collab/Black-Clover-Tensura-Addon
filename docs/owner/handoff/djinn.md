@@ -57,6 +57,21 @@ Still to do in slice 3: language keys for the hard-coded text, Seal and vessel t
 - KEPT: the frame, medallion, colours and every other part; config `style = "UNNAMED_BARS"` gives the old bars, `CLASSIC` the small bar.
 - "Strain" is assimilation. COST: no packet, no tick work; the text is built only when it changes.
 
+## Seen in the real client (CI run on 798a07c60, 2026-12-25; server smoke test passed)
+
+46 pictures in `docs/previews/ingame/system_djinn_*.jpg` on this branch: the seals, and Baal, Amon, Vinea, Zepar and Agares in nine moments each. Still pictures only:
+no movement, sound or multiplayer.
+- Panel: works for all five and in the dark form. Fixed after the pictures (not seen again yet): the time of the Lesser Summon ran off the frame, the bar names
+  were too dim, "Next step at Trust 70" did not say what for, the charge line said "0s".
+- Panel place: at TOP_LEFT (the default since 5.24.0) it covered the health, food and magicule HUD. REPLACED (the owner: "yes, just below them"): it starts below
+  the bars; where the skill slots leave too little room (GUI height under 314) it is drawn at 3/4 size beside them. A panel moved with F9 stays where it is.
+- "The First Twelve Seals" and "Every Voice Answers" are both granted. The mission system adds 5 gold stars to each by itself.
+- Armour, old look: smooth and round beside the player, as in the audit. Dark forms are nearly black and look alike.
+- Effects still flat pictures: lightning marks, bubbles, drops (Zepar, a Strength Djinn, throws red drops), smoke, stars. Amon's change shows a flat smoke cloud.
+  The charge of an Extreme Magic whitens the whole screen.
+- Scene faults, not the mod's, corrected in `DjinnShots`: it played in creative, where the Djinn weapon is never given (so the player held the katana), and it
+  copied the katana for each Djinn, so the God of Order came for it and spoiled Amon's pictures.
+
 ## Waiting for the owner's yes
 
 **The new armours and summonings** (samples for slice 2; all Blender previews, nothing of it is in the resources or the game yet).

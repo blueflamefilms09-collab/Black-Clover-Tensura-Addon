@@ -13,7 +13,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-/** The Djinn scene of the CI screenshot run (commit token [shot-djinn]): seals, then every phase of a few Djinns with the HUD panel, light and dark. CI only, client only. */
+/** The Djinn scene of the CI screenshot run (commit token [shot-djinn]): seals, then every phase of a few Djinns with the HUD panel, light and dark. CI only, client only.
+ * In survival: a creative player is never given the Djinn weapon. */
 final class DjinnShots {
     private DjinnShots() {}
 
@@ -25,7 +26,7 @@ final class DjinnShots {
     static int next(Minecraft mc, Player p) {
         int s = step++;
         if (s < 0) {
-            run(mc, p, "gamemode creative @s", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear");
+            run(mc, p, "gamemode survival @s", "effect give @s minecraft:resistance infinite 4 true", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear");
             ClientShot.onServer(mc, p, sp -> { for (int i = 0; i < 36; i++) sp.getInventory().items.set(i, i < DjinnItems.allSeals().size() ? new ItemStack(DjinnItems.allSeals().get(i).get()) : ItemStack.EMPTY); });
             return 80;
         }
@@ -54,6 +55,7 @@ final class DjinnShots {
 
     /** A free vessel, attuned, in the main hand. */
     private static void vessel(ServerPlayer sp) {
+        if (VesselAccess.isVessel(sp.getMainHandItem())) return;                                    // one vessel for all: a second copy calls the God of Order
         sp.getInventory().clearContent();
         for (var d : Relics.all()) {
             if (d.isPairHalf()) continue;

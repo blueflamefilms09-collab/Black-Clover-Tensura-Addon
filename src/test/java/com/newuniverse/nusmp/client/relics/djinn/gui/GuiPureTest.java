@@ -184,6 +184,21 @@ class GuiPureTest {
         assertTrue(GuiLayout.FOOT_Y + 8 < GuiLayout.H - 3, "the footer text clears the bottom border art");
     }
 
+    /** The first pictures of the real game showed the panel on top of Tensura's health and magicule bars. */
+    @Test
+    void theTopLeftPanelClearsTheBarsTheSkillSlotsAndTheCrosshair() {
+        GuiLayout.Anchor a = GuiLayout.Anchor.TOP_LEFT;
+        for (int[] size : new int[][]{{427, 240}, {480, 270}, {640, 360}, {960, 540}}) {
+            float fit = GuiLayout.fit(a, size[1]);
+            int x = fit < 1f ? GuiLayout.SLOTS_X : GuiLayout.originX(a, size[0]), y = GuiLayout.originY(a, size[1]);
+            assertTrue(y > 67, "below the bars");
+            assertTrue(x >= GuiLayout.SLOTS_X || y + GuiLayout.H * fit <= size[1] / 2f - GuiLayout.SLOTS_UP, "off the skill slots at " + size[1]);
+            assertTrue(x + GuiLayout.W * fit < size[0] / 2f - 8 || y + GuiLayout.H * fit < size[1] / 2f - 8, "off the crosshair at " + size[1]);
+        }
+        assertEquals(1f, GuiLayout.fit(a, 360));
+        for (GuiLayout.Anchor o : GuiLayout.Anchor.values()) if (o != a) assertEquals(1f, GuiLayout.fit(o, 240));
+    }
+
     // ---------------------------------------------------------------- emblem
     @Test
     void everyLookMakesAnEmblemInsideTheMedallionDisc() {

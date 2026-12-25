@@ -93,15 +93,22 @@ public final class DjinnGui {
         GuiLayout.Anchor anchor = DjinnGuiConfig.anchor();
         CANVAS.set(g, mc.font);
         int ox = GuiLayout.originX(anchor, g.guiWidth()), oy = GuiLayout.originY(anchor, g.guiHeight());
+        float fit = com.newuniverse.nusmp.client.ui.move.GuiMove.moved(MOVE_ID) ? 1f : GuiLayout.fit(anchor, g.guiHeight());      // a panel the player placed keeps the player's size
+        if (fit < 1f) ox = GuiLayout.SLOTS_X;
         // GUI Size: the panel grows from the bottom edge of where the anchor option put it (centre, left or right), so the anchor and its place are kept
         float fx = anchor == GuiLayout.Anchor.BOTTOM_LEFT || anchor == GuiLayout.Anchor.TOP_LEFT ? 0f : anchor == GuiLayout.Anchor.BOTTOM_RIGHT || anchor == GuiLayout.Anchor.TOP_RIGHT ? 1f : 0.5f;
         float fy = GuiLayout.top(anchor) ? 0f : 1f;
         // GUI Move: the panel can be dragged anywhere in edit mode (F9); not moved, it is drawn here as always and GUI Size grows it from this pivot; moved, it is drawn at the saved place
-        boolean sized = com.newuniverse.nusmp.client.ui.move.GuiMove.begin(g, MOVE_ID, ox, oy, GuiLayout.W, GuiLayout.H, ox + GuiLayout.W * fx, oy + GuiLayout.H * fy);
+        boolean sized = com.newuniverse.nusmp.client.ui.move.GuiMove.begin(g, MOVE_ID, ox, oy, Math.round(GuiLayout.W * fit), Math.round(GuiLayout.H * fit), ox + GuiLayout.W * fx, oy + GuiLayout.H * fy);
+        g.pose().pushPose();
+        g.pose().translate(ox, oy, 0f);
+        g.pose().scale(fit, fit, 1f);
+        g.pose().translate(-ox, -oy, 0f);
         try {
             PAINTER.paint(CANVAS, theme(d, st.dark), st, ox, oy);
             if (st.phase == 1) com.newuniverse.nusmp.client.relics.djinn.tiny.TinyDjinnPortrait.draw(g, d, st.dark, ox + GuiLayout.MED_CX, oy + GuiLayout.MED_CY, st.time);   // 1.105.0: the tiny figure's head in the circle (the silhouette is the fallback)
         } finally {
+            g.pose().popPose();
             com.newuniverse.nusmp.client.ui.move.GuiMove.end(g, sized);
         }
     }

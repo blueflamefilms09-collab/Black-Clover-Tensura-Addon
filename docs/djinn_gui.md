@@ -37,7 +37,7 @@ palette, its affinity the frame, its look the emblem, its id (a stable hash) the
 
 ## What it shows
 
-Panel 206 x 68 GUI pixels, bottom centre above the status icons (config `anchor`: `BOTTOM_CENTER`, `BOTTOM_LEFT`, `BOTTOM_RIGHT`).
+Panel 206 x 68 GUI pixels, top left below the health and magicule bars (3/4 size beside the skill slots on a low screen), or by config `anchor`: `TOP_RIGHT`, `BOTTOM_CENTER`, `BOTTOM_LEFT`, `BOTTOM_RIGHT`.
 
 * **Medallion** (left, 60 px): the Djinn's emblem, a bust with its horns (crescent, ram, stag, spike, crown), ears and wings (feather, membrane, blade,
   veil, fire), a live tail (whip, flame, blade, tendril) and a live halo (ring, runes, spokes), all from `Djinn.Look`. A breathing glow, a ring of

@@ -16,7 +16,7 @@ public final class GuiLabels {
             "anime_multiverse.djinn_gui.step.extreme_wait", "anime_multiverse.djinn_gui.step.magicules", "anime_multiverse.djinn_gui.step.strain",
             "anime_multiverse.djinn_gui.step.charge", "anime_multiverse.djinn_gui.step.shared"};
     public static final String[] FALLBACK = {"Sealed", "Lesser Summon", "Djinn Weapon", "Full Equip", "Extreme Magic", "Trust", "Maso", "Ext", "Dark", "Mastery", "Magicules", "Strain",
-            "[{0}] Call your Djinn", "[{0}] Draw the weapon", "[{0}] Full Equip", "[{0}] Extreme Magic", "Next step at Trust {0}", "Full Equip in {0}", "Extreme Magic in {0}", "Needs {0}% magicules", "Strain too high: rest", "It strikes in {0}", "A shared Djinn"};
+            "[{0}] Call your Djinn", "[{0}] Draw the weapon", "[{0}] Full Equip", "[{0}] Extreme Magic", "{1}: Trust {0}", "Full Equip in {0}", "Extreme Magic in {0}", "Needs {0}% magicules", "Strain too high: rest", "It strikes in {0}", "A shared Djinn"};
 
     public static final GuiLabels DEFAULT = new GuiLabels(FALLBACK);
 

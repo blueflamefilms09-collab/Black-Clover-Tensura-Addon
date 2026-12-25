@@ -36,8 +36,17 @@ public final class GuiLayout {
     public static final int EDGE = 4, LIFT = 62;
     /** The top-right panel starts below the row of potion-effect icons. */
     public static final int TOP_RIGHT_DROP = 50;
+    /** The top-left panel starts below Tensura's health, food and magicule bars; its skill slots begin SLOTS_UP above the middle of the left edge and are SLOTS_X wide. */
+    public static final int TOP_LEFT_DROP = 69, SLOTS_UP = 20, SLOTS_X = 44;
+    /** The size of the top-left panel where the gap between bars and slots is too low for it: whole pixels at GUI scale 4. */
+    public static final float SMALL = 0.75f;
 
     public static boolean top(Anchor a) { return a == Anchor.TOP_LEFT || a == Anchor.TOP_RIGHT; }
+
+    /** 1, or {@link #SMALL} when the top-left panel would lie on the skill slots: it then stands beside them, at {@link #SLOTS_X}. */
+    public static float fit(Anchor a, int guiH) {
+        return a == Anchor.TOP_LEFT && TOP_LEFT_DROP + H > guiH / 2 - SLOTS_UP ? SMALL : 1f;
+    }
 
     /** The panel's x for a screen of the given GUI width. */
     public static int originX(Anchor a, int guiW) {
@@ -49,9 +58,9 @@ public final class GuiLayout {
         return Math.max(0, x);
     }
 
-    /** The panel's y: above the status icons at the bottom centre, in the corner otherwise. */
+    /** The panel's y: above the status icons at the bottom centre, below the bars at the top left, in the corner otherwise. */
     public static int originY(Anchor a, int guiH) {
-        int y = a == Anchor.TOP_LEFT ? EDGE : a == Anchor.TOP_RIGHT ? TOP_RIGHT_DROP : (a == null || a == Anchor.BOTTOM_CENTER) ? guiH - LIFT - H : guiH - H - EDGE;
+        int y = a == Anchor.TOP_LEFT ? Math.min(TOP_LEFT_DROP, guiH - H) : a == Anchor.TOP_RIGHT ? TOP_RIGHT_DROP : (a == null || a == Anchor.BOTTOM_CENTER) ? guiH - LIFT - H : guiH - H - EDGE;
         return Math.max(0, y);
     }
 

@@ -80,14 +80,16 @@ public final class DjinnGuiPainter {
 
         // phase pips and the phase text
         int pipsY = st.unnamedBars ? PIPS_Y : ROW_PIPS_Y;
-        for (int i = 1; i <= 4; i++) pip(k, th, st, COL_X + (i - 1) * 10, pipsY + 1, i, at);
+        int step = st.unnamedBars ? 10 : 8;
+        for (int i = 1; i <= 4; i++) pip(k, th, st, COL_X + (i - 1) * step, pipsY + 1, i, at);
         int secs = (st.phase == 1 || st.phase >= 3) ? (int) ((st.timeLeft + 19f) / 20f) : -1;
         int key = Math.max(0, Math.min(4, st.phase)) * 10000 + secs + 1;
         if (key != phaseKey) {
             phaseKey = key;
-            phaseText = secs >= 0 && st.phase != 4 ? labels.phase[Math.max(0, Math.min(4, st.phase))] + "  " + time(secs) : labels.phase[Math.max(0, Math.min(4, st.phase))];
+            phaseText = secs >= 0 && st.phase != 4 ? labels.phase[Math.max(0, Math.min(4, st.phase))] + " " + time(secs) : labels.phase[Math.max(0, Math.min(4, st.phase))];
         }
-        k.text(phaseText, COL_X + 44, pipsY, GuiColor.argb(st.phase > 0 ? p.glow() : p.textDim(), 1f));
+        // the longest one ("Lesser Summon 20s") starts further left, so that its time stays on the panel
+        k.text(phaseText, Math.min(COL_X + 38, W - 4 - k.textWidth(phaseText)), pipsY, GuiColor.argb(st.phase > 0 ? p.glow() : p.textDim(), 1f));
 
         if (st.unnamedBars) unnamedBars(th, st, at, en);
         else rows(th, st, at, en);
@@ -124,7 +126,7 @@ public final class DjinnGuiPainter {
     }
 
     private void row(GuiTheme th, int y, String name, int pct, int a, int b, float at, float en, int numColor) {
-        ink.text(name, COL_X, y, GuiColor.argb(th.pal.textDim(), 1f));
+        ink.text(name, COL_X, y, GuiColor.argb(GuiColor.mix(th.pal.text(), th.pal.textDim(), 0.3f), 1f));
         GuiBars.draw(ink, th, ROW_BAR_X, y + 1, ROW_BAR_W, 6, pct / 100f, a, b, at, en, true);
         String n = percent(pct);
         ink.text(n, COL_X + COL_W - ink.textWidth(n), y, GuiColor.argb(numColor, 1f));
@@ -149,7 +151,7 @@ public final class DjinnGuiPainter {
 
     /** The one line that says what comes next, by the same order of rules as {@link DjinnPhaseRules#request}. */
     static String step(GuiState st, GuiLabels l) {
-        if (st.phase >= 4) return l.stepCharge.replace("{0}", time(secs(st.timeLeft)));
+        if (st.phase >= 4) return l.stepCharge.replace("{0}", time(Math.max(1, secs(st.timeLeft))));
         if (st.phase == 3) {
             if (st.coolLeft > 0f) return l.stepExtremeWait.replace("{0}", time(secs(st.coolLeft)));
             return gated(st, l, DjinnPhaseRules.EXTREME, DjinnPhaseRules.EXTREME_TRUST, l.stepExtreme);
@@ -162,7 +164,7 @@ public final class DjinnGuiPainter {
     }
 
     private static String gated(GuiState st, GuiLabels l, int target, int trust, String go) {
-        if (st.trust < trust) return l.stepTrust.replace("{0}", Integer.toString(trust));
+        if (st.trust < trust) return l.stepTrust.replace("{0}", Integer.toString(trust)).replace("{1}", l.phase[target]);
         int need = (int) Math.ceil(DjinnPhaseRules.requiredFraction(target) * 100 - 1e-6);
         return st.magoi < need ? l.stepMagicules.replace("{0}", Integer.toString(need)) : go.replace("{0}", st.key);
     }
