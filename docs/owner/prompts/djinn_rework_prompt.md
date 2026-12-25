@@ -215,6 +215,19 @@ existing generators (`tools/relics/djinn_weapon_style.py`, `djinn36_*`, `djinn_u
 its Better Combat file (rule 13; `tools/bettercombat/gen_attributes.py`, `WeaponAttributesTest`). Tests pin Djinn weapon skin sizes: keep
 them or update on purpose.
 
+## 8a. Djinn UI (owner addition)
+
+Upgrade every Djinn screen: the HUD panel and the new menu (and any screen added later). Own hand-crafted design (rule 26), at least as good
+as the New Order menus (`client/neworder/`: `OrderBookScreen`, `OrderWheelScreen`, `OrderCard`). **Show the owner a picture before building.**
+Keep what is good in `client/relics/djinn/gui/` (the pure painter, palette, emblem and layout classes, its preview tool and tests; see
+`docs/djinn_gui.md`); the classic bar stays as a setting.
+
+## 8b. Evolved and Ultimate versions (owner addition)
+
+Upgrades must cover evolved / Ultimate skill versions too. A search of the source found **no evolved or Ultimate version** of `ws_djinn` or
+of another Djinn skill (`ws_djinn` is an Extra skill; Extreme Magic is its top mode, the dark forms are covered with the light ones).
+Search again before slice 6; if one exists by then, upgrade it in the same slice. Adding a new Djinn Ultimate is not in scope: ask first.
+
 ## 9. Costs (today's numbers, % of max magicules)
 
 | Step | To start | Per second | Needs in bar | Limit |
@@ -229,13 +242,18 @@ magicule number in the menu and skill. Note for the owner: a share of the bar ne
 
 ## 10. Build order (small slices, each released and checked)
 
+**Time:** the owner wants as much as possible done this weekend (a server reset with this update comes Monday or the week after). Each
+slice below is released alone. Most visible first. While a preview waits for the owner's yes, work on slice 3, which needs none.
+
 0. Tell the owner the plan. Audit screenshots (ClientShot has no Djinn scene yet: add `djinn` scenes).
-1. Truth fixes: wiki, seal count, lang keys for all hard-coded Djinn text, tooltips, keep trust part-time, admin commands.
-2. Tensura skill: modes with costs, mastery display, clear refusals, first-time hints, setting that restores the old presentation.
-3. Djinn menu (mock-up first).
-4. Dialogue and speech box (group 1 lines first, owner reads them, then the rest).
-5. Looks, groups 1 to 6.
-6. Household screen, advancements, optional bind trial.
+1. HUD panel upgrade (section 8a, picture first).
+2. Weapons and armour, group 1 (preview first).
+3. Truth fixes: wiki, seal count, lang keys for all hard-coded Djinn text, tooltips, keep trust part-time, admin commands.
+4. Djinn menu (mock-up first; the trust display waits for question 1).
+5. Speech box and dialogue (group 1 lines first, owner reads them, then the rest).
+6. Tensura skill: modes with costs, mastery display, clear refusals, first-time hints, setting that restores the old presentation.
+7. Looks, groups 2 to 6, one release per group.
+8. Household screen, advancements, optional bind trial.
 
 Each slice:
 - Server decides everything; client only draws and asks (rule 9). New packets check sender and data.
