@@ -31,7 +31,9 @@ public final class OfaFaJin {
     static void feed(ServerPlayer p) { set(p, charge(p) + 2); }
 
     private static void set(ServerPlayer p, int eighths) {
-        p.getPersistentData().putInt(CHARGE, Math.max(0, Math.min(most(p), eighths)));
+        int v = Math.max(0, Math.min(most(p), eighths));
+        p.getPersistentData().putInt(CHARGE, v);
+        OneForAllSkill.note(p, "OfaCharge", v);
     }
 
     /** Every tick from the player. */

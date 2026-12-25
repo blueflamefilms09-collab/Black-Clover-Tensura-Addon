@@ -106,3 +106,7 @@ While evolved, sneak+tap is the second use on Blackwhip (hold a foe) and Gearshi
 ### One For All: getting it and passing it on (NEW, on #21, not released)
 Strand of Hair (eat it; any boss drops it at 1% while nobody holds the skill; flat 16x16 sprite, not a Blender model). Game rule nusmpOneForAllOneHolder (default true; 14 days without a login frees it). `/ofa pass <friend>` + `/ofa accept` (100% mastery, once a day, within 8 blocks), +2% Smash damage per past holder (8 max), the giver keeps Last Embers (75% of safe power, -0.5 per Smash or minute of Cowl). Hold Together and the Blackwhip brace from 40%. Admin: `/oneforall give <player>`.
 Not built: Last Embers' Old Teacher passive and coal-orange lines, theft/copy refusal, the holder screen and small display, Blackwhip swing, sounds. Worst case: one record write every 30 s for the holder; one roll on a boss death.
+
+### One For All: its screen and small display (NEW, on #21, not released)
+Key O opens the screen (7 quirk plates, your player, keys, power bar with the safe mark, scroll to change, Pass On). A small movable display shows the part, power, Fa Jin blocks or gear and clock. From the approved mock-ups 10_screen / 10_small_display; left out: holder light-line animation, combo list, toggle tick boxes, live icon animation on the display.
+Worst case: client draws only; the server writes 3 small numbers into the holder's skill tag when they change (at most once a second while a gear runs).

@@ -24020,5 +24020,7 @@
   "anime_multiverse.skill.last_embers.description": "What is left of One For All after you pass it on. Tap: a Smash. Hold: Air Force. Toggle: Full Cowl. Every use takes from the fire, and it never comes back.",
   "gamerule.nusmpOneForAllOneHolder": "One For All: one holder at a time",
   "gamerule.nusmpUseLastEmbers": "Last Embers",
-  "gamerule.nusmpUseOneForAllPlusUltra": "One For All: Plus Ultra"
+  "gamerule.nusmpUseOneForAllPlusUltra": "One For All: Plus Ultra",
+  "key.anime_multiverse.ofa_screen": "One For All: screen",
+  "gui_move.element.ofa_hud": "One For All display"
 }

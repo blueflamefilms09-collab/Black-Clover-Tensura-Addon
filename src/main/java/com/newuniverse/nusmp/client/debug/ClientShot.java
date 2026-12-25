@@ -473,7 +473,9 @@ public final class ClientShot {
             case 630 -> { shot(mc, "ofa_18_gear"); gear(mc, p, 0, 12); stage = 631; wait = 6; }
             case 631 -> { shot(mc, "ofa_19_shift"); evolve(mc, p, "drive"); stage = 632; wait = 14; }
             case 632 -> { shot(mc, "ofa_20_overdrive"); evolve(mc, p, "overlay"); stage = 633; wait = 14; }
-            case 633 -> { shot(mc, "ofa_21_overlay"); stage = 99; wait = 10; }
+            case 633 -> { shot(mc, "ofa_21_overlay"); com.newuniverse.nusmp.client.ofa.OfaShot.open(mc); stage = 634; wait = 20; }
+            case 634 -> { shot(mc, "ofa_22_screen"); mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 635; wait = 10; }
+            case 635 -> { shot(mc, "ofa_23_display"); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first

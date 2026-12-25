@@ -70,6 +70,14 @@ public class OneForAllSkill extends NUSkill {
 
     private boolean on(LivingEntity e) { return NUGameRules.skillOn(e.level(), NUSkills.ONE_FOR_ALL.getId()); }
 
+    /** A number the small display shows, written into the synced skill tag only when it changes. */
+    static void note(ServerPlayer p, String key, int value) {
+        var i = of(p);
+        if (i == null || i.getOrCreateTag().getInt(key) == value) return;
+        i.getOrCreateTag().putInt(key, value);
+        i.markDirty();
+    }
+
     // ------------------------------------------------------------------ the parts
     public static final int SMASH = 0, WHIP = 1, FLOAT = 2, DANGER = 3, SMOKE = 4, FAJIN = 5, GEAR = 6;
 

@@ -46,5 +46,6 @@
   "gui_move.element.devil_hud": "Devil Contract HUD",
   "gui_move.element.saiyan_hud": "Saiyan HUD",
   "gui_move.element.doubles_stack": "Real Double stack",
-  "gui_move.element.order_seals": "New Order seals"
+  "gui_move.element.order_seals": "New Order seals",
+  "gui_move.element.ofa_hud": "One For All display"
 }

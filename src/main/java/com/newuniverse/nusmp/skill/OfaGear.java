@@ -76,6 +76,9 @@ public final class OfaGear {
     }
 
     private static void apply(ServerPlayer p, int g) {
+        OneForAllSkill.note(p, "OfaGear", g);
+        var i = OneForAllSkill.of(p);
+        if (i != null) OneForAllSkill.note(p, "OfaClock", Math.max(0, clock(i) - p.getPersistentData().getInt(USED)));
         modifier(p, Attributes.MOVEMENT_SPEED, SPEED[g]);
         modifier(p, Attributes.ATTACK_SPEED, SWING[g]);
     }
@@ -87,6 +90,7 @@ public final class OfaGear {
 
     static void clear(ServerPlayer p) {
         p.getPersistentData().remove(GEAR);
+        OneForAllSkill.note(p, "OfaGear", 0);
         for (var a : List.of(Attributes.MOVEMENT_SPEED, Attributes.ATTACK_SPEED)) {
             var at = p.getAttribute(a);
             if (at != null) at.removeModifier(ID);
