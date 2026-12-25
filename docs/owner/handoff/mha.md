@@ -113,3 +113,5 @@ Worst case: client draws only; the server writes 3 small numbers into the holder
 
 ### One For All: still not built
 Blackwhip swing; the named Overdrive combos; the Deku Overlay skin, jaw mask and claws; Last Embers' Old Teacher passive and coal lines; refusal of theft and copy skills; toggle tick boxes and combo list on the screen; stop-dead movement and Transmission's world colours; sounds; the Strand of Hair as a Blender model.
+
+Danger Sense warning (REPLACED on the owner's word): no 3D bolt in the world; a bolt on the holder's own screen only, toward the side of the danger.

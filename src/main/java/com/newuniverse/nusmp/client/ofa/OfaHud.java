@@ -6,11 +6,34 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 
 /** The small display in play (approved mock-up 10_small_display): the chosen part, the power, then the four Fa Jin blocks or the gear and its clock. Movable with the GUI move screen. */
-final class OfaHud {
+public final class OfaHud {
     private OfaHud() {}
+
+    private static long sensed = -10;
+    private static float turn;
+    private static int colour;
+    /** The warning bolt, row by row: x from the middle and width, in bolt pixels. */
+    private static final int[][] BOLT = {{1, 4}, {0, 4}, {-1, 4}, {-2, 4}, {-3, 7}, {0, 4}, {-1, 3}, {-2, 3}, {-3, 2}, {-3, 1}};
+
+    /** Danger Sense warned: {@code from} is the danger's direction against where you look (0 = ahead). Kept while the server's short effect lives. */
+    public static void sense(float from, int argb) {
+        var level = Minecraft.getInstance().level;
+        if (level == null) return;
+        sensed = level.getGameTime();
+        turn = from;
+        colour = 0xFF000000 | argb;
+    }
+
+    private static void bolt(GuiGraphics g, Minecraft mc) {
+        if (mc.level == null || mc.level.getGameTime() - sensed > 1) return;
+        int x = g.guiWidth() / 2 + (int) (net.minecraft.util.Mth.sin(turn) * 90), y = g.guiHeight() / 2 - (int) (net.minecraft.util.Mth.cos(turn) * 55) - 15, p = 3;
+        for (int r = 0; r < BOLT.length; r++) g.fill(x + BOLT[r][0] * p - 1, y + r * p - 1, x + (BOLT[r][0] + BOLT[r][1]) * p + 1, y + (r + 1) * p + 1, 0xC0201800);
+        for (int r = 0; r < BOLT.length; r++) g.fill(x + BOLT[r][0] * p, y + r * p, x + (BOLT[r][0] + BOLT[r][1]) * p, y + (r + 1) * p, colour);
+    }
 
     static void draw(GuiGraphics g) {
         var mc = Minecraft.getInstance();
+        if (!mc.options.hideGui) bolt(g, mc);
         ManasSkillInstance inst = OfaClient.skill();
         if (inst == null || mc.options.hideGui || GuiMove.hidden("ofa_hud")) return;
         var tag = inst.getOrCreateTag();

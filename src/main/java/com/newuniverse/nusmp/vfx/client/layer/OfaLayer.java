@@ -153,24 +153,11 @@ public final class OfaLayer extends AbstractVfxLayer {
                 }
                 for (int side = -1; side <= 1; side += 2) mesh.cube(new Vector3f(at).add(new Vector3f(right).mul(side * 0.13f)).add(new Vector3f(back).mul(-0.28f)).add(0, 1.68f, 0), 0.045f, 0xFFEFFFF4);
             }
-            case OfaRules.FX_SENSE -> {                                       // a blocky bolt: beside the head for others; in your own first person at the side of the screen the danger is on
-                var mc = net.minecraft.client.Minecraft.getInstance();
-                var cam = mc.getCameraEntity();
+            case OfaRules.FX_SENSE -> {                                       // nothing in the world (owner): a bolt on the holder's own screen, toward the side the danger is on
+                var cam = net.minecraft.client.Minecraft.getInstance().getCameraEntity();
+                if (cam == null || inst.payload.followEntity() != cam.getId()) return;
                 Vector3f toFoe = ctx.rel(inst.to(ctx)).sub(at);
-                double foeYaw = Math.atan2(-toFoe.x, toFoe.z);
-                int colour = inst.payload.color();
-                if (cam != null && mc.options.getCameraType().isFirstPerson() && inst.payload.followEntity() == cam.getId()) {
-                    float turn = (float) foeYaw - cam.getViewYRot(ctx.partialTick) * Mth.DEG_TO_RAD;
-                    var v = cam.getViewVector(ctx.partialTick);
-                    Vector3f look = new Vector3f((float) v.x, (float) v.y, (float) v.z), right = new Vector3f(look).cross(0, 1, 0).normalize(), up = new Vector3f(right).cross(look);
-                    Vector3f mid = ctx.rel(cam.getEyePosition(ctx.partialTick)).add(new Vector3f(look).mul(1.2f))
-                            .add(new Vector3f(right).mul(Mth.sin(turn) * 0.65f)).add(new Vector3f(up).mul(Mth.cos(turn) * 0.34f));
-                    bolt(mid, right, up, 0.15f, colour);
-                } else {
-                    Vector3f side = new Vector3f(-Mth.sin((float) foeYaw), 0, Mth.cos((float) foeYaw));
-                    float yaw = cam == null ? 0 : cam.getViewYRot(ctx.partialTick) * Mth.DEG_TO_RAD;   // flat to the viewer, never edge-on
-                    bolt(new Vector3f(at).add(0, 2.15f, 0).add(new Vector3f(side).mul(0.45f)), new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw)), new Vector3f(0, 1, 0), 0.3f, colour);
-                }
+                com.newuniverse.nusmp.client.ofa.OfaHud.sense((float) Math.atan2(-toFoe.x, toFoe.z) - cam.getViewYRot(ctx.partialTick) * Mth.DEG_TO_RAD, inst.payload.color());
             }
             case OfaRules.FX_WHIP, OfaRules.FX_WHIP3 -> {
                 int id = (int) inst.payload.power();
@@ -227,16 +214,6 @@ public final class OfaLayer extends AbstractVfxLayer {
         }
     }
 
-    /** Three thick bars in a zig-zag. */
-    private void bolt(Vector3f mid, Vector3f right, Vector3f up, float s, int colour) {
-        float[][] k = {{0.35f, 1f}, {-0.3f, 0.05f}, {0.3f, -0.05f}, {-0.35f, -1f}};
-        Vector3f last = null;
-        for (float[] c : k) {
-            Vector3f next = new Vector3f(mid).add(new Vector3f(right).mul(c[0] * s)).add(new Vector3f(up).mul(c[1] * s));
-            if (last != null) mesh.bar(last, next, s * 0.14f, colour);
-            last = next;
-        }
-    }
 
     /** A thick black rib with a bright teal edge, bending like rope; straight at both ends. */
     private void rope(Vector3f from, Vector3f to, float phase, int parts, float thick) {
