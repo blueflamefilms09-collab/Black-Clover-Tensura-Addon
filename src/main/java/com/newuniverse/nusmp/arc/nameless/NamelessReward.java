@@ -83,7 +83,7 @@ public final class NamelessReward {
         int n = pending(p);
         if (n <= 0) return;
         if (!NamelessConfig.skillsByDifficulty()) { NamelessNet.send(p, new NamelessNet.Offer(n, ownedMask(p), availableMask() & (1L << NamelessLoot.OLD_POOL) - 1, 0, false, new int[0])); return; }
-        int[] o = current(p); if (o.length < 3) { p.sendSystemMessage(Component.literal("Veldanava has nothing left to teach you: you already know every skill in his hall.").withStyle(net.minecraft.ChatFormatting.DARK_PURPLE)); return; }
+        int[] o = current(p); if (o.length < 3) { p.sendSystemMessage(Component.literal("Veldanava has nothing left to teach you: you already know every skill in his hall.").withStyle(net.minecraft.ChatFormatting.DARK_PURPLE)); NamelessNet.send(p, new NamelessNet.Offer(0, ownedMask(p), availableMask(), 0, false, new int[0])); return; }      // an open hall closes
         NamelessNet.send(p, new NamelessNet.Offer(n, ownedMask(p), availableMask(), o[0], o[1] != 0, java.util.Arrays.copyOfRange(o, 2, o.length)));
     }
 
@@ -96,6 +96,7 @@ public final class NamelessReward {
             p.sendSystemMessage(Component.literal("The King of the Dead is gone. Veldanava opens his hall to you: choose one skill.").withStyle(net.minecraft.ChatFormatting.DARK_PURPLE));
             if (NamelessLoot.rollSceptre(NamelessConfig.sceptreChance(), rng)) giveSceptre(p);
             offer(p);
+            if (great.contains(p.getUUID())) com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "nameless.great");
             paid++;
         }
         return paid;

@@ -253,6 +253,8 @@ add(bo + "elder_zombie_spearer", bo + "nameless_ascend", "The Elder's Chains", "
     "anime_multiverse:elders_spear", boss_kill("elder_zombie_spearer"), frame="goal", xp=200)
 add(bo + "ogre_zombie", bo + "nameless_ascend", "Horn and Hunger", "\"Do not let him hit you twice. Do not let him hit you once, if you can help it.\" - Jean du Vix. Defeat the Ogre Zombie.",
     "minecraft:bone", boss_kill("ogre_zombie"), frame="goal", xp=200)
+add(bo + "veldanava_great", bo + "nameless_lich", "He Stayed to Watch", "\"You did not fall, and you did not hide. Come closer. This one I do not show to everyone.\" - Veldanava. Beat Nameless in a great fight, so that Veldanava holds out one more skill.",
+    "minecraft:dragon_head", ev("nameless.great"), frame="challenge", xp=300)
 add(bo + "nameless_sceptre", bo + "nameless_lich", "The Hollow Sovereign's Sceptre", "\"A sceptre of bone and violet fire... it hums with every soul it ever took.\" - Jean du Vix. Take the Hollow Sovereign's Sceptre from the fallen lich.",
     "anime_multiverse:nameless_sceptre", have("anime_multiverse:nameless_sceptre"), frame="challenge", xp=400)
 add(bo + "triad", bo + "dante_zogratis", "The Dark Triad Falls", "\"Three heads, one fall. The Dark Triad is no more.\" - the Wizard King. Defeat Dante, Vanica and Zenon.", "anime_multiverse:charter_grimoire_dante",
