@@ -2,9 +2,17 @@
 
 Owner, 2026-12-26: the first pictures looked "too AI made", with no real artwork; the dragon idea is good; too many skills; the skills should match the difficulty the player is on.
 
-**Look.** One 3D scene modelled in Blender (`tools/veldanava_ui/hall/`): Veldanava over the broken throne of the King of the Dead, three stands with the skills. The dragon turns to the skill you point at. Names, text and the button are drawn by the game.
+**Look.** One 3D scene modelled in Blender (`tools/veldanava_ui/hall/`): Veldanava over the broken throne of the King of the Dead, two to five stands with the skills. The dragon turns to the skill you point at. Names, text and the button are drawn by the game.
 
-**Rules (proposal).** After the kill the server draws 3 skills for each paid player from the list of that player's mode-ladder step and saves them, so closing the screen or logging in again shows the same 3. Skills the player already has are left out; if fewer than 3 are left, the list below fills up. All are plain Tensura skills, checked against Tensura's own files on 2026-12-26.
+**Owner's changes, 2026-12-26 (picked from choices):** a nobler, calmer dragon (mouth closed, small fangs, sharper head, clean eyes); more skills on harder difficulties; the strength comes from both the difficulty and how well you fought.
+
+**Rules (proposal).** After the kill the server draws the skills for each paid player from the list of that player's mode-ladder step and saves them, so closing the screen or logging in again shows the same ones. The player still takes one skill per pick.
+
+- How many: 2 on Normal, 3 on Trial and Purgatory, 4 on Abyss and Hell.
+- **Great fight:** one more stand with a skill from the next harder list. My proposal for "great": you did not die in that fight, and you dealt at least your equal share of his health (alone: just do not die). On Hell the extra one is Magic Darkness Transform, which is offered nowhere else.
+- Skills the player already has are left out; if too few are left, the list below fills up.
+
+All are plain Tensura skills, checked against Tensura's own files on 2026-12-26.
 
 | Difficulty | Skills it can offer |
 |---|---|
