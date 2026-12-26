@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/ofa",
+  "display": {
+    "icon": {
+      "id": "minecraft:purple_dye"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.ofa_smoke.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.ofa_smoke.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_ofa_deed_smoke": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "ofa.deed",
+        "arg": "smoke"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_ofa_deed_smoke"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

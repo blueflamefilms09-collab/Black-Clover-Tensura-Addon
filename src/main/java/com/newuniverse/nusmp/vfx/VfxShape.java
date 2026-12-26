@@ -612,7 +612,13 @@ public enum VfxShape {
     // ---- a wizard's own spells and mixed magics as 3D bodies, appended after BLOOM_LAND, drawn by vfx.client.layer.BornMagicLayer: like BORN_BEAM .. BORN_RAIN, and the seed also carries both magics (MixParts). Looks only.
     MIX_BEAM, MIX_NOVA, MIX_WAVE, MIX_RAIN,
     // ---- 7.56.0: the grimoire that comes from the tower's shelf, made of light, appended after MIX_RAIN, drawn by vfx.client.layer.GrimoireArrivalLayer. followEntity = the player, to = the shelf, power = 1 + the cover's place.
-    GRIMOIRE_ARRIVAL;
+    GRIMOIRE_ARRIVAL,
+
+    // ---- One For All (docs/owner/mha/one_for_all), appended after NEW_ORDER, drawn by vfx.client.layer.OfaLayer: the seed is the phase (skill.ofa.OfaRules.FX_*). Looks only.
+    ONE_FOR_ALL,
+
+    // ---- Half-Cold Half-Hot (docs/owner/mha/half_cold_half_hot), drawn by vfx.client.layer.HchhLayer: the seed is the phase (skill.hchh.HeatRules.FX_*). Looks only.
+    HALF_COLD_HALF_HOT;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

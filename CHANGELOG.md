@@ -1,5 +1,16 @@
 # Changelog
 
+## 7.59.0: One For All and Half-Cold Half-Hot
+
+- **NEW: One For All** (Unique): power from 5 to 100%, Full Cowl, the Smash chain, Air Force and kicks; the quirks open with mastery: Blackwhip (10%), Float (25%), Danger Sense (40%), Smokescreen (55%), Fa Jin (70%) and Gearshift (90%). Mastered, it evolves into **Plus Ultra** with Overdrive and the Deku Overlay. Its own screen (key O), a small display, body moves and advancements in the My Hero Academia tab.
+- **How to get it:** any boss drops the Strand of Hair at 1% while nobody holds the skill. One player holds it at a time (14 days without a login frees it). The holder hands it on with `/ofa pass <friend>` and `/ofa accept`, and keeps Last Embers.
+- **NEW: Half-Cold Half-Hot** (Unique, first part): Ice Path, Ice Wall, Frost Grip, Flame Stream, Flame Jet and Warmth, with a body heat bar between ice and fire. Real ice that melts again. Only an admin can give it so far.
+- **NEW:** neither skill can be copied, stolen, devoured, traded or wished for, and the shop does not sell them (config `guard.grimoireGuard`, the same as for grimoires and the Black Cat).
+- **REPLACED:** nothing. **KEPT:** everything else.
+- **ADMIN:** `/skilltest grant <player> one_for_all`, `/skilltest grant <player> half_cold_half_hot`, `/oneforall info|power|give`, `/shoto heat|info|melt`. Game rules `animeMultiverseUseOneForAll`, `animeMultiverseUseHalfColdHalfHot` (false = the skill does nothing), `animeMultiverseOneForAllOneHolder`, `animeMultiverseOneForAllPoses`, `animeMultiverseHchhIceBlocks`, `animeMultiverseHchhHeatPenalty`, `animeMultiverseHchhMaxIce` (2,000 blocks on the whole server).
+- **COST:** a press is one search and a few small packets; at most 20 smoke clouds and 2,000 ice blocks on the whole server.
+- **NOT DONE:** no own sounds yet for One For All; Blackwhip swing, the named Overdrive combos; for Half-Cold Half-Hot the passives, Heaven-Piercing Wall, Heatwave, Phosphor and a way for players to get it.
+
 ## 7.58.0: Time Magic, Sealing Magic and three mixed spells as flowing 3D magic
 
 - **REPLACED (look only):** Chrono Stasis (a glass ball with a ribbon of numerals), Chrono Anastasis (the clock in the sky, swords of light that stop and fly back up), Time Reversal, Time Acceleration (ribbons of numerals on both arms, also in your own view), the Sealing chains (real 3D links and a padlock), the Sealing Barrier (three turning chains) and the Trinity Seal (a clear box that breaks like glass).

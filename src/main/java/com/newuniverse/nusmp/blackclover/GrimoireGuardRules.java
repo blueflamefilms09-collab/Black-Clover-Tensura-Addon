@@ -8,6 +8,9 @@ public final class GrimoireGuardRules {
 
     static boolean ours(String namespace, String path) { return namespace.equals("anime_multiverse") && (path.startsWith("grimoire") || path.startsWith("book_") || path.startsWith("page_") || path.equals("forbidden_magic")); }
 
+    /** 7.59.0: the My Hero Academia quirks that cannot be stolen or copied (the owner's design: One For All has one holder, Half-Cold Half-Hot is not for stealing). */
+    static boolean quirk(String namespace, String path) { return namespace.equals("anime_multiverse") && (path.startsWith("one_for_all") || path.equals("last_embers") || path.equals("half_cold_half_hot")); }
+
     /** The plumbing between the teacher and the event: the skill API, the guard itself, and the event bus with what it is built on (its listeners are called through Guava's AbstractInvocationHandler). */
     private static boolean plumbing(String c) {
         return c.startsWith("java.") || c.startsWith("com.google.") || c.contains("$Proxy") || c.startsWith("jdk.") || c.startsWith("dev.architectury.") || c.startsWith("com.newuniverse.nusmp.blackclover.GrimoireGuard")
