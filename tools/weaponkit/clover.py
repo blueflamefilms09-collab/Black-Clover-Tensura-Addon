@@ -193,7 +193,37 @@ def zephyr():                                                                   
     slab(w, 76, 194, out, out, G, paint, 2.2, seg=20, glow="8CFF9A"); return w, 194
 
 
-def boreas():                                                                    # the wind spirit's recurve: broad leaf wings split into feathers, bracts at the hand, a glowing hoop and clover in front
+def boreas():                                                                    # the anime's halberd of wind (episode 172): white crescent on two curved arms, clover crest with small wings, leaf point, down tuft, a hoop round the pole
+    w = X(727); G, L, Dp, H = "A9F09A", "F2FFEC", "4FB868", "7CFF8C"; w.hold(66, 118)
+    w.cube(0, 6, 160, 4.6, -2.3, 2.3, G, "metal", glow=70); w.cube(0, 66, 118, 5.2, -2.6, 2.6, "C4F7B8", "metal", glow=70); [w.cube(0, y, y + 2, 7, -3.5, 3.5, L, "metal", glow=60) for y in (64, 118)]
+    w.cube(0, 2, 8, 7, -3.5, 3.5, L, "metal", glow=80, w1=5, d1=5); w.beam("leaf", (0, 3), (0, -8), 5, 3.4, G, "metal", -1.7, 1, 90, 1)
+    with turning(w, speed=2.4): hoop(w, 134, 11.5, L, 1.4, n=20, tilt=.12)
+    for r, (y, n, ln, c) in enumerate(((146, 6, 9, G), (152, 7, 10, "C9F8BE"), (158, 8, 11, L))):                       # the tuft of down below the head
+        for k in range(n):
+            a = 2 * math.pi * (k + .5 * (r % 2)) / n; x, z = math.cos(a), math.sin(a); w.beam("down", (x * 2, y), (x * (4.6 + r), y + ln), 3.6, 3, c, "metal", z * (3 + r * .6) - 1.5, 1.6, 90, 1.2)
+    w.cube(0, 158, 180, 5, -2.4, 2.4, G, "metal", glow=80)
+    for p, k in ((((0, 190), (-6, 195), (-12, 200), (-19, 204)), 9), (((0, 179), (-7, 177.5), (-14, 174), (-22, 169)), 9)):                # the two arms that carry the blade
+        for a, b in zip(p, p[1:]): w.beam("body", a, b, k, 4.4, G, "metal", -2.2, None, 80)
+    trunk = [(172, 1), (175, 5), (178, 7), (191, 7), (195, 5), (198, 1)]; slab(w, 172, 198, trunk, [(y, 13 if 177 < y < 192 else 6) for y, _ in trunk], G, lambda x, y: (G if noise(x, y, 2) < .4 else "C4F7B8", 90), 3, seg=12, glow=H, part="body")
+    w.beam("crest", (12, 184.5), (25, 184.5), 13, 5, G, "metal", -2.5, 1, 100, 2)
+    for s in (1, -1):
+        for k, (dx, dy) in enumerate(((0, 16), (3, 14), (5.6, 10.5))): w.beam("crest", (11 + k * 2, 184.5 + s * 5), (11 + dx, 184.5 + s * dy), 3.6, 4 - k * .5, L if k % 2 else "CFFAC4", "metal", -(4 - k * .5) / 2, 1.8, 110)
+    emblem_(w, 10.5, 184.5, 4.4, "2F9A54", "E8FFE0", 3.6, 4, glow=120)
+    reach = P((0, 0), (.12, 4), (.3, 6.4), (.5, 6.6), (.72, 7), (.86, 7), (1, 0))
+    def wind(t, g, R):                                                           # white edge, faint streams of wind along the blade, green line at the back
+        h, m = t.shape[:2]
+        for i in range(m):
+            k = reach((i + .5) / m)
+            for r in range(h):
+                d = (r + .5) / h * 2 * k; c, s = ("FFFFFF", 200) if d < 1.5 else (Dp, 60) if d > 2 * k - 1 else ("E4FADC", 90) if (d + 1.3 * math.sin(i * .16)) % 4.6 > .9 else ("B6EFB0", 120)
+                t[r, i, :3] = rgb(c); g[r, i] = [*rgb(c), s]
+    w.blade([(-22.5, 148), (-25.6, 160), (-28.8, 172), (-30, 184), (-28.4, 196), (-23.6, 208), (-16.5, 218), (-9, 226)], reach, reach, edge="", th=2.6, seg=30, pal=C(L), hamon=0, glow=H, lore=wind, z=0, part="axe")
+    w.beam("neck", (0, 197), (0, 206), 7, 4.6, G, "metal", -2.3, 5, 90); [w.beam("neck", (s * 2.4, 200), (s * 6.6, 206 - 3 * (s > 0)), 3.6, 3.4, "C9F8BE", "metal", -1.7, 1.4, 100) for s in (1, -1)]
+    tip = [(204, 3), (209, 5.6), (222, 6), (230, 4.4), (240, 0)]; slab(w, 204, 240, tip, tip, L, lambda x, y: (Dp, 80) if abs(x) < .8 and y < 232 or y < 208 + abs(x) * 1.6 and y > 206 + abs(x) * 1.6 else ("FFFFFF", 150) if abs(x) > 4.4 else ("E4FADC", 90), 2.8, seg=12, glow=H, part="point")
+    return w, 240
+
+
+def euros():                                                                    # the wind spirit's recurve: broad leaf wings split into feathers, bracts at the hand, a glowing hoop and clover in front
     G, L, Dp = "9BEFA0", "E2FFD8", "3FA868"; limb = [(1, 8), (9, 26), (8, 44), (-6, 66), (-18, 82), (-15, 97)]
     def extra(w, T):
         w.__class__ = X
@@ -221,7 +251,7 @@ def apprentice():                                                               
 
 
 R = dict(demon_destroyer_sword=destroyer, demon_dweller_sword=dweller, licht_destroyer_sword=lambda: destroyer(True), licht_dweller_sword=lambda: dweller(True), wizard_kings_vow=vow, crimson_lions_flame_lance=lion, silver_eagles_galewing_bow=eagle,
-         magic_emperors_black_halberd=halberd, magnas_soul_bat=bat, spirit_of_zephyr=zephyr, spirit_of_boreas=boreas, apprentices_training_sword=apprentice)
+         magic_emperors_black_halberd=halberd, magnas_soul_bat=bat, spirit_of_zephyr=zephyr, spirit_of_boreas=euros, apprentices_training_sword=apprentice)
 
 if __name__ == "__main__":
     import all_run, compare as CP

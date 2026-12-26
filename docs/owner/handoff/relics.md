@@ -116,3 +116,8 @@
 - Look: branch `claude/lane-gacha-skills`, `docs/owner/art/follower_rework/v3/magic/`. Disliked: blocky, copy-paste pictures. Liked: slow build-ups piece by piece, a real outcome, things in the right place. Do not copy its classes here; they come with that lane's release.
 - Seen in the real client (run 51978425368, unit + smoke green): `docs/owner/art/relics_seven/in_game.jpg`. The fan is .52 in first person. Elsdocia has its own quad limit in RemadeWeaponsTest (4277 now, 9235 drawn before).
 - Size: this port adds about 3.4 MB compressed; last measured jar 490.8 MB, so about 494 of 500. Free space losslessly before the maces and chain weapons.
+
+### PREVIEW: Spirit of Boreas as the anime's halberd (owner: "it has to match the anime", 2026-12-26)
+- Source: English Black Clover wiki, Spirit of Boreas (chapter 276, episode 172: "shapes a halberd out of condensed wind") and its anime picture. Recipe `clover.boreas`, sheet `boreas_sheet.py`, picture `docs/owner/art/relics_black_clover/spirit_of_boreas_halberd.jpg`; built in Python, not Blender.
+- NOT in the mod. Asked: put it in, numbers (10 damage, 1.0 swings a second, reach +1.25, two-handed), and keep the bow as a new item Spirit of Euros (the wind bow of chapter 305).
+- To port: `R["spirit_of_boreas"]` still builds the bow (`clover.euros`), so a full port changes nothing; item class, model json (no pull states), weapon class, BowSize, ItemStateVariants, engravings, Better Combat file, lore text, SpiritBlades tests and self-tests all change.
