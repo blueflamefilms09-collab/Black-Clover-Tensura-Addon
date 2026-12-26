@@ -9,6 +9,7 @@ final class HallShots {
     private HallShots() {}
 
     private static int step = -1;
+    private static boolean asked;
 
     private static void run(Minecraft mc, Player p, String... commands) {
         var s = mc.getSingleplayerServer();
@@ -18,7 +19,7 @@ final class HallShots {
 
     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
     static int next(Minecraft mc, Player p) {
-        int s = step++; mc.getToasts().clear();
+        int s = step++;
         if (s == -1) { run(mc, p, "gamemode survival @s", "time set midnight", N + "clearpicks @s", N + "grantpick @s 3 great"); return 80; }
         if (s == 7) { ClientShot.say("hall: closed after the last pick: " + !(mc.screen instanceof HallScreen)); run(mc, p, N + "grantpick @s 0", N + "grantpick @s 4 great"); return 60; }
         if (s == 11) { ClientShot.say("hall: closed after everything: " + !(mc.screen instanceof HallScreen)); return 0; }
@@ -29,7 +30,8 @@ final class HallShots {
             case 2 -> { ClientShot.shot(mc, "hall_03_looks_right"); mc.getWindow().setWindowed(854, 480); return 40; }
             case 3 -> { ClientShot.shot(mc, "hall_04_small_window"); mc.getWindow().setWindowed(1280, 960); return 40; }
             case 4 -> { ClientShot.shot(mc, "hall_05_tall_window"); mc.getWindow().setWindowed(1280, 720); return 40; }
-            case 5 -> { m.keyPressed(257, 0, 0); return 22; }
+            case 5 -> { if (!asked) { asked = true; step--; m.keyPressed(257, 0, 0); return 30; } ClientShot.shot(mc, "hall_05b_too_few_magicules"); run(mc, p, "gamemode creative @s"); step = 12; return 10; }
+            case 12 -> { step = 6; m.keyPressed(257, 0, 0); return 22; }
             case 6 -> { ClientShot.shot(mc, "hall_06_gift"); return 60; }
             case 8 -> { ClientShot.shot(mc, "hall_07_normal"); m.keyPressed(262, 0, 0); m.keyPressed(257, 0, 0); return 90; }
             case 9 -> { ClientShot.shot(mc, "hall_08_hell"); m.keyPressed(263, 0, 0); return 40; }

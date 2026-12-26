@@ -10,6 +10,7 @@ public final class NamelessClient {
 
     public static void init() {
         NamelessNet.clientOffer = NamelessClient::onOffer;
+        HallScreen.register();
     }
 
     private static void onOffer(NamelessNet.Offer o) {

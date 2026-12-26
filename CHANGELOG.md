@@ -8,7 +8,7 @@
 - **NEW:** 11 Tensura skills can be won: Paralysis, Shadow Bind, Darkness Cannon, Corrosion, Black Flame, Hellfire, Gravity Domination, Ultraspeed Regeneration, Infinite Regeneration, Reaper, Magic Darkness Transform.
 - **REPLACED:** the list of 18 skills. Server setting `skillsByDifficulty = false` (`nusmp/nusmp-nameless-boss-server.toml`) brings the old screen and its list back.
 - **KEPT:** one skill for each pick, how many picks a win gives, the sceptre chance, and picks you had not used yet.
-- **CHANGED:** a pick is no longer lost when something refuses to give the skill.
+- **FIXED:** a pick was lost when you had too few magicules to learn the skill (Tensura asks magicules for learning). Now you keep it, and the hall tells you.
 - **ADMIN:** `/multiverse nameless_boss grantpick <player> [0-4] [great]` (0 Normal to 4 Hell), `menu <player>`, `clearpicks <player>`.
 - **COST:** one small packet (about 30 bytes) when the hall opens and after each choice; nothing per tick. Only the player looking at it draws it: about 1,700 squares a frame.
 - **CAVEAT:** the hall and the dragon were modelled in Blender by a script. With the mode ladder switched off everybody counts as Normal.
