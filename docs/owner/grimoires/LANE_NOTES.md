@@ -319,3 +319,15 @@ Owner, after the old / new sheets and films of slices 21 and 22 (typed): "Put al
 - **Admin:** `/anime_multiverse grimoire show <player> <magic> <page>`; `/anime_multiverse vfx <memory_fx2 .. shakudo_fx3> [power]`.
 - **Tests:** `FlowSpellsTest` (it found a broken corner in Soul Corpse's first moment: a direction of length zero, fixed in `FlowParts.axes`). Game pictures: `[clientshot] [shot-trio]`.
 - **Not checked:** movement, sound and feel, shader packs, several players at once.
+
+## Slice 24 (DRAFT, not used by the game yet): the effects of all magics, group 4 (Scale, Spike, Gravity, Slash, Spatial)
+
+- NEW (drafts, wait for the owner's yes): `ScaleFlow`, `SpikeFlow`, `GravityFlow`, `SlashFlow`, `SpatialFlow` (`vfx/client/flow`), `FlowSolids.rock` (a torn piece of rock instead of a cube). Nothing calls them.
+  Scale: a dragon's tail of overlapping scales, a hide that grows over the ground and bristles in waves, a coat of scales that is shed. Spike: spikes that burst out of spikes, a garden that stabs up, a crown. Gravity: a black ball that
+  bends light and drags stones in, rings of weight that come down on the field, everything drawn to one point and then pressed flat. Slash: curved blades with a ridge and a white edge, whirling blades that cut the ground, a flurry of
+  cuts that opens all at once. Spatial: gates with a night sky in them, a tear that runs from gate to gate, splinters of space.
+- REPLACED: nothing yet. KEPT: colours, sizes, times, damage and costs; the themes of the old layers. The flat rune circles on the ground are gone in the new looks.
+- Cost, worst case, faces at full detail in the preview: Scale 1660 attack / 1877 area / 934 impact, Spike 370 / 1971 / 531, Gravity 415 / 1193 / 928, Slash 380 / 835 / 480, Spatial 621 / 1553 / 831. Limit 2600. No picture added. Half and
+  fifth detail are measured when they are hooked up.
+- Before the hook-up: `GRAVITY_FX3` is mostly sent at the feet of the target, not at its middle (needs its own height); own colours of the books; other users of these shapes (ultimates, props, kits).
+- Previews: `previews/slice24_{scale,spike,gravity,slash,spatial}.jpg`.

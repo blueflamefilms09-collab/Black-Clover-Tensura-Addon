@@ -147,6 +147,13 @@ final class FlowSolids {
         }
     }
 
+    /** A torn piece of rock: two uneven points back to back, turning. About 12 faces. */
+    static void rock(MagicMesh m, float x, float y, float z, float s, float turn, int dark, int light) {
+        if (s < 0.01f) return;
+        float a = cos(turn) * 0.75f, b = 0.45f + 0.35f * sin(turn * 1.7f), c = sin(turn) * 0.75f, l = s / len(a, b, c); a *= l; b *= l; c *= l;
+        point3(m, x, y, z, a, b, c, s * 0.80f, s * 0.86f, 0.42f, 0.72f, 5, turn * 2.3f, dark, light, 1); point3(m, x, y, z, -a * 0.8f, -b * 0.8f, -c * 0.8f, s * 0.62f, s * 0.86f, 0.5f, 0.72f, 5, -turn * 2.3f, dark, light, 1);
+    }
+
     /** A box from its middle and three half sides; only what faces you. */
     static void box(MagicMesh m, float x, float y, float z, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, int dark, int light, float left) {
         for (int f = 0; f < 6; f++) {
