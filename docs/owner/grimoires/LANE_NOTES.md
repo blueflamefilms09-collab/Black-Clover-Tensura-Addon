@@ -282,6 +282,7 @@ Owner: "get all magic vfx effect and stuff done first", and after the old / new 
 - **Size of the jar:** no picture added.
 - **Tests:** `FlowSpellsTest` (all sizes, lengths and times the books send). Game pictures: commit tokens `[clientshot] [shot-trio]` (`client/debug/TrioShots`): from the side, beside the older looks, at night, and real pages from the caster's own eyes.
 - Previews (tool, old next to new): `previews/slice20_{chain,chain_special,dark,lightning,mercury,crystal}.jpg`.
+- First build with group 1: pre-release `v7.54.0-b2163` (commit `370afdc15`; build, server smoke test and game pictures green).
 - Fixed after the first game pictures: a chain link never fills the caster's own eyes (`FlowSolids.link` shrinks near the camera); crystal splinters are clear with bright edges instead of white; **Crystal Armor** is armour now (collar, belt and greaves of crystal, face free, breaks at its end: `CrystalFlow.armour`) and no longer a star out of the belly; mercury's splash and drops are rounder; a thin lightning arc keeps at least nine bends. Worst case now: Chain 2253, Lightning 2081, Mercury 2411, Crystal 1262 faces; a fifth of the detail: at most 917. `TrioShots`: a fresh villager before every real page, earlier pictures of Thunder God's Boots.
 
 ## Slice 21 (DRAFT, not used by the game yet): the effects of all magics, group 2 (Memory, Soul, Soul Corpse, Song, Sound)
