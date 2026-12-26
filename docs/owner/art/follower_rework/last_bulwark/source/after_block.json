@@ -1,0 +1,38 @@
+{
+ "name": "AFTER: shield raised, the game's own block pose",
+ "skin": "../model/last_bulwark.png",
+ "pose": {
+  "arm_r": [
+   54,
+   0,
+   30
+  ],
+  "arm_l": [
+   0,
+   4,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/last_bulwark_parts.geo.json",
+   "tex": "../model/last_bulwark_parts.png",
+   "glow": "../model/last_bulwark_parts_glow.png"
+  },
+  {
+   "geo": "../model/last_bulwark_armour.geo.json",
+   "tex": "../model/last_bulwark_armour.png",
+   "glow": "../model/last_bulwark_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "mesh": "../../weapons/aegis_regalia/model/bastion_aegis.txt",
+   "tex": "../../weapons/aegis_regalia/model/bastion_aegis.png",
+   "glow": "../../weapons/aegis_regalia/model/bastion_aegis_glow.png",
+   "item": "bastion_aegis",
+   "ward": false,
+   "hold": "block"
+  }
+ ]
+}

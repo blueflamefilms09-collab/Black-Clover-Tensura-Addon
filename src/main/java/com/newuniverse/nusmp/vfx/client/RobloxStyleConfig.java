@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * The CLIENT config {@code nusmp/nusmp-roblox-vfx-client.toml} (it only changes what THIS client draws; the dedicated server never registers it and nothing is sent for it):
+ * The CLIENT config {@code anime_multiverse/roblox-vfx-client.toml} (it only changes what THIS client draws; the dedicated server never registers it and nothing is sent for it):
  * <ul>
  *   <li>{@code vfx.robloxStyle}: true (default) draws the ten effects listed in {@link RobloxMath#SHAPES} (Kamehameha beam, ki shockwave and blast, lightning spear, earth spikes, anti-magic slash, tornado,
  *       ice shatter, water burst, the grimoire circle's explosion) with the Roblox-style mesh toolkit; false draws exactly the old layers.</li>
@@ -39,7 +39,7 @@ public final class RobloxStyleConfig {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-roblox-vfx-client.toml");            // a literal, so ConfigFileNamesTest sees the name (it equals RobloxMath.CONFIG_FILE, pinned by RobloxStyleBudgetTest)
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/roblox-vfx-client.toml");            // a literal, so ConfigFileNamesTest sees the name (it equals RobloxMath.CONFIG_FILE, pinned by RobloxStyleBudgetTest)
         modBus.addListener((ModConfigEvent.Loading e) -> apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }

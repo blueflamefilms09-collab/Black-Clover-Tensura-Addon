@@ -5,7 +5,7 @@ Picture (drawn from the game's own shapes): `docs/owner/mha/flag_swords.png`.
 
 **NEW**
 - Weapon rule: 3D layered flag swords (`vfx/client/FlagSword`) circle the owner and fight: 1 at 50%, 2 from 75% (our own step, the owner did not name it), 3 mastered, 5 in Themis. Stands 45 s / 60 s / 90 s. Reach 4 blocks, line of sight, about one blow per sword per second, 20 / 25 / 30% of the named weapon's damage.
-- Server setting `newOrder.flagSwords` (nusmp-neworder-server.toml, default true). Client setting `newOrder.swordSize` 0.3-1.5 (nusmp-neworder-client.toml).
+- Server setting `newOrder.flagSwords` (anime_multiverse/neworder-server.toml, default true). Client setting `newOrder.swordSize` 0.3-1.5 (anime_multiverse/neworder-client.toml).
 - Self-test `neworder.swords` (already under the `neworder` smoke prefix). Admin testing: `/skilltest` as before. No new advancement (same rule).
 
 **REPLACED**
@@ -39,7 +39,7 @@ Mock-up the owner approved ("Build the Giant copy"): `docs/owner/mha/giant_copy.
 ## New Order: The Orders screen (stars-and-stripes menu)
 
 - NEW: a screen with every rule and form on a waving American flag design. Open the rule wheel (`;`), click "The Orders" in the top left. Click a form to put it on the skill key. Mouse wheel changes rule.
-- NEW: client setting `flagWaves` (false = the flag hangs still) in `nusmp/nusmp-neworder-client.toml`.
+- NEW: client setting `flagWaves` (false = the flag hangs still) in `anime_multiverse/neworder-client.toml`.
 - CHANGED: the pick packet now carries the chosen form; the server checks it is open before using it (network version 3).
 - FIXED: the wheel and rule card said the Weapon rule lasts until dropped; with flag swords it lasts 45 to 90 s.
 - KEPT: the rule wheel, hold/tap on the skill key.
@@ -54,10 +54,10 @@ Mock-up the owner approved ("Build the Giant copy"): `docs/owner/mha/giant_copy.
 
 ## Game rules for skills, and a "Multiverse of Anime" heading
 
-- NEW: a game rule `nusmpUse<SkillName>` for every skill except grimoires (books, magic types, pages). Off = cannot be pressed or toggled, a toggled one turns off; the skill is kept. Always-on passive parts of a skill are NOT stopped.
+- NEW: a game rule `animeMultiverseUse<SkillName>` for every skill except grimoires (books, magic types, pages). Off = cannot be pressed or toggled, a toggled one turns off; the skill is kept. Always-on passive parts of a skill are NOT stopped.
 - NEW: the Edit Game Rules screen shows all of the mod's rules under "Multiverse of Anime" (top). Not seen in a game.
-- REPLACED: the client setting `ownRingsFirstPerson` (never released) with the game rule `nusmpOwnRingsFirstPerson`.
-- CHANGED: New Order now follows only `nusmpNewOrder` (on by default); the server config `newOrder` no longer counts, so New Order is on unless the rule is off.
+- REPLACED: the client setting `ownRingsFirstPerson` (never released) with the game rule `animeMultiverseOwnRingsFirstPerson`.
+- CHANGED: New Order now follows only `animeMultiverseNewOrder` (on by default); the server config `newOrder` no longer counts, so New Order is on unless the rule is off.
 - KEPT: every other rule and config. No new grimoire rules (owner: theme rules later).
 
 ## Next power (owner, 2026-12-24): One For All

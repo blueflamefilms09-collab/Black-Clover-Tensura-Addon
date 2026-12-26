@@ -25,7 +25,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** The 48 pieces of the twelve class armours, for players and avatars alike. Drawn like the follower armour (client/gachaarmour); models from docs/previews/avatar_looks/styles/bake_armours.py. */
+/** The 72 pieces of the eighteen class armours, for players and avatars alike. Drawn like the follower armour (client/gachaarmour); models from docs/previews/avatar_looks/styles/bake_armours.py. */
 public final class ClassArmourItems {
     private ClassArmourItems() {}
 
@@ -40,7 +40,7 @@ public final class ClassArmourItems {
             Holder<ArmorMaterial> mat = MATERIALS.register("class_" + s.id(), () -> {
                 Map<ArmorItem.Type, Integer> defense = new EnumMap<>(ArmorItem.Type.class);
                 for (int i = 0; i < 4; i++) defense.put(TYPES[i], s.points()[i]);
-                return new ArmorMaterial(defense, s.enchant(), heavy ? SoundEvents.ARMOR_EQUIP_DIAMOND : SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(heavy ? Items.DIAMOND : s.id().equals("bloodtusk") ? Items.IRON_INGOT : Items.LEATHER),
+                return new ArmorMaterial(defense, s.enchant(), heavy ? SoundEvents.ARMOR_EQUIP_DIAMOND : SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(heavy ? Items.DIAMOND : s.points()[1] == 7 ? Items.IRON_INGOT : Items.LEATHER),
                         List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "class_" + s.id()))), s.toughness(), s.knockback());
             });
             for (int i = 0; i < 4; i++) {

@@ -6,10 +6,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Why: the performance pass (docs/performance_1_99.md) adds guards and levels of detail, and the owner must be able to turn every one of them up or down without a new build.
  * Two files, both registered from {@link PerfBoot}:
  * <ul>
- *   <li>{@code config/nusmp/nusmp-performance-common.toml} ({@link #COMMON}, read on both sides): {@code vfxQuality} (low / medium / high), {@code maxParticlesPerTick}, {@code maxEffectPacketsPerTick},
+ *   <li>{@code config/anime_multiverse/performance-common.toml} ({@link #COMMON}, read on both sides): {@code vfxQuality} (low / medium / high), {@code maxParticlesPerTick}, {@code maxEffectPacketsPerTick},
  *       {@code entityScanInterval}, {@code relicScanInterval}, {@code packetRefreshTicks}, the aura level of detail ({@code auraLodNear}, {@code auraLodFar}, {@code auraMidCount}) and
  *       {@code probe.enabled}.</li>
- *   <li>{@code config/nusmp/nusmp-performance-client.toml} ({@link #CLIENT}, this machine only): a {@code vfxQuality} of its own ("auto" = follow the common file), the client's particle allowance and
+ *   <li>{@code config/anime_multiverse/performance-client.toml} ({@link #CLIENT}, this machine only): a {@code vfxQuality} of its own ("auto" = follow the common file), the client's particle allowance and
  *       {@code probe.enabled} for the client sections.</li>
  * </ul>
  * The values are copied into {@link PerfSettings} when a file loads or changes ({@link #apply}); hot code reads {@link PerfSettings}, never this class. The defaults reproduce the behaviour
@@ -21,7 +21,7 @@ public final class PerfConfig {
 
     private static final ModConfigSpec.ConfigValue<String> VFX_QUALITY;
     private static final ModConfigSpec.IntValue MAX_PARTICLES, MAX_EFFECT_PACKETS, ENTITY_SCAN, RELIC_SCAN, PACKET_REFRESH, AURA_NEAR, AURA_FAR, AURA_MID;
-    private static final ModConfigSpec.BooleanValue PROBE;
+    private static final ModConfigSpec.BooleanValue PROBE, LAG_NOTES;
 
     private static final ModConfigSpec.ConfigValue<String> CLIENT_QUALITY;
     private static final ModConfigSpec.IntValue CLIENT_PARTICLES;
@@ -63,12 +63,14 @@ public final class PerfConfig {
         PROBE = b.comment("Switch the server performance probe on from the start (it times named sections of the biggest handlers and prints the ten most expensive with /multiverse perf report). "
                         + "Off by default; the commands /multiverse perf on and off do the same at run time.")
                 .define("enabled", false);
+        LAG_NOTES = b.comment("When the server falls behind (under about 13 ticks a second), write into the log which worlds and entities took the time, of every mod. At most once a minute.")
+                .define("lagNotes", true);
         b.pop();
         COMMON = b.build();
 
         ModConfigSpec.Builder c = new ModConfigSpec.Builder();
         c.push("vfx");
-        CLIENT_QUALITY = c.comment("This machine's effect quality: 'auto' follows nusmp/nusmp-performance-common.toml, or 'low', 'medium', 'high'.")
+        CLIENT_QUALITY = c.comment("This machine's effect quality: 'auto' follows anime_multiverse/performance-common.toml, or 'low', 'medium', 'high'.")
                 .define("vfxQuality", "auto", o -> o instanceof String s && (s.trim().equalsIgnoreCase("auto") || VfxQuality.byName(s, null) != null));
         CLIENT_BOSS_CULL = c.comment("5.3.1: blocks added round a boss's culling box so Sodium and entity-culling mods keep drawing its wings, aura and weapons while its body is just off screen. 0 = the plain hitbox, as before 5.3.1.")
                 .defineInRange("bossCullGrowth", PerfSettings.DEFAULT_BOSS_CULL_GROWTH, 0.0, 16.0);
@@ -99,6 +101,7 @@ public final class PerfConfig {
             PerfSettings.setEntityScanInterval(ENTITY_SCAN.get());
             PerfSettings.setRelicScanInterval(RELIC_SCAN.get());
             PerfSettings.setPacketRefreshTicks(PACKET_REFRESH.get());
+            PerfSettings.setLagNotes(LAG_NOTES.get());
             boolean on = PROBE.get();
             if (on != PerfSettings.probeInConfig()) {                         // only a CHANGE of the file switches the probe: a command that turned it on or off is not undone by the next look
                 PerfSettings.setProbeInConfig(on);

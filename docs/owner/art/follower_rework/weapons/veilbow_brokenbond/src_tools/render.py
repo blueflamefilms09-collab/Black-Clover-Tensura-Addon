@@ -112,9 +112,9 @@ def sheet(rows, name, note="Offline render (software rasteriser), not in-game"):
 
 
 def free(w, yaw, pitch, size, zoom=1.0, ctr=None):
-    """The mesh standing upright, in blocks."""
-    s = w["place"][3]
-    q = [(ly, np.concatenate([p[:, :3] * s, p[:, 3:]], 1), n) for ly, p, n in w["quads"]]
+    """The mesh standing the way it is held (the bow's mesh, old and new, has its lower end at +y), in blocks."""
+    s, u = w["place"][3], np.array([-1, -1, 1] if w["id"] == "veilbow" else [1, 1, 1])
+    q = [(ly, np.concatenate([p[:, :3] * s * u, p[:, 3:]], 1), n * u) for ly, p, n in w["quads"]]
     P = np.concatenate([p[:, :3] for ly, p, _ in q if ly == 0])
     lo, hi = P.min(0), P.max(0)
     c = (lo + hi) / 2 if ctr is None else np.array(ctr) * s
@@ -181,7 +181,8 @@ def in_hand(w, rot, bigbow=True):
     return out
 
 
-def first_person(w, size):
+def first_person(w, size, pull=None):
+    """pull: 0..1 = vanilla's bow transform while drawing (ItemInHandRenderer, UseAnim.BOW, right hand)."""
     model = json.load(open(os.path.join(A, "models", "item", w["id"] + ".json")))
     disp = gl.read_display(model, "firstperson_righthand")
     tgt = gl.fp_target(disp)
@@ -189,6 +190,10 @@ def first_person(w, size):
     sh = np.array(gl.shift_for(w["place"], w["grip"], tgt))
     sh = sh * gl.fp_share(w["place"], gl.body_box(body), tuple(sh), disp, False)
     qh, *_ = pg.hand_frame_quads(w["quads"], w["place"], sh, disp, False, True)
+    if pull is not None:
+        H = np.array(gl.HAND_FP)
+        M = T(*H) @ T(-0.2785682, 0.18344387, 0.15731531) @ Rx(-13.935) @ Ry(35.3) @ Rz(-9.785) @ T(0, 0, pull * 0.04) @ np.diag([1, 1, 1 + pull * 0.2, 1]) @ Ry(-45) @ T(*-H)
+        qh = [(ly, np.c_[(np.c_[p[:, :3], np.ones(4)] @ M.T)[:, :3], p[:, 3:]], M[:3, :3] @ n) for ly, p, n in qh]
     cam = (np.zeros(3), np.array([0, 0, -1.0]), np.array([1.0, 0, 0]), np.array([0, 1.0, 0]), pg.fp_project)
     return scene([(qh, w["skin"], w["glow"], w["tint"])], cam, size)
 
@@ -204,31 +209,40 @@ def held(w, yaw, pitch, size, arms=REST, target=(0, 0.95, 0), dist=3.1):
 
 
 def main(what):
-    for wid in WHO:
+    for wid in [w for w in WHO if w in what] or WHO:
         old, new = load(wid, False), load(wid, True, phase=20)
         old["new"], new["new"] = False, True
         nm = wid.capitalize()
         if "views" in what:
             rows = []
             for tag, w in (("BEFORE", old), ("AFTER", new)):
-                rows.append([label(free(w, y, p, 560), "%s %s, %s" % (nm, tag, s)) for y, p, s in ((0, 0, "front"), (90, 0, "side"), (35, 14, "three-quarter"), (180, 0, "back"))])
+                rows.append([label(free(w, y, p, 560), "%s %s, %s" % (nm, tag, s)) for y, p, s in ((0, 0, "front"), (90, 0, "side" if wid != "veilbow" else "edge-on, archer's side"), (35, 14, "three-quarter"), (180, 0, "back")) + (((-90, 0, "edge-on, enemy side"),) if wid == "veilbow" else ())])
             sheet(rows, wid + "_before_after.png")
         if "close" in what:
-            v = {"veilbow": ((20, 8, 3.0, (16, 0, 0)), (28, 6, 2.6, (8, 36, 0)), (-30, 10, 2.6, (12, 20, 0))), "brokenbond": ((24, 12, 3.6, (-1, 62, 0)), (14, 8, 2.0, (-20, 82, 0)), (20, 12, 2.0, (-28, -14, 0)))}[wid]
+            v = {"veilbow": ((-20, 8, 3.0, (-16, 0, 0)), (-28, 6, 2.6, (-6, 34, 0)), (12, 4, 3.2, (-12, 22, 0)), (-75, 6, 2.6, (-16, 4, 0))), "brokenbond": ((0, 0, 3.6, (-4, 61, 0)), (30, 14, 3.4, (-4, 62, 0)), (8, 6, 1.9, (-30, 76, 0)), (20, 12, 2.4, (-10, -14, 0)))}[wid]
             sheet([[label(free(new, a, b, 640, z, c), nm + " AFTER, close") for a, b, z, c in v]], wid + "_close.png")
         if "hand" in what:
             rows = []
             for tag, w in (("BEFORE", old), ("AFTER", new)):
                 r = [label(held(w, y, p, 520), "%s %s, in hand, %s" % (nm, tag, s)) for y, p, s in ((180, 4, "front"), (90, 4, "side"), (140, 10, "three-quarter"))]
+                r.append(label(held(w, 140, 10, 520, target=(.37, .74, -.77) if wid == "brokenbond" else (.36, .84, -.42), dist=1.45), "%s %s, in hand, close" % (nm, tag)))
                 rows.append(r + [label(first_person(w, 520), "%s %s, first person" % (nm, tag))])
             sheet(rows, wid + "_in_hand.png")
         if "stages" in what and wid == "veilbow":
             rows = []
             for tag, isnew in (("BEFORE", False), ("AFTER", True)):
                 rows.append([label(held(load(wid, isnew, "_pull%d" % k, 20), 90, 3, 520, AIM, (0, 1.35, -0.6), 2.9), "%s %s, draw stage %d" % (nm, tag, k)) for k in (1, 2, 3)])
-                rows[-1].append(label(held(load(wid, isnew, "_pull3", 20), 150, 8, 520, AIM, (0, 1.3, -0.5), 2.9), "%s %s, full draw" % (nm, tag)))
             sheet(rows, "veilbow_draw_stages.png")
+            rows = []
+            for tag, isnew in (("BEFORE", False), ("AFTER", True)):
+                w = load(wid, isnew, "_pull3", 20)
+                w["new"] = isnew
+                rows.append([label(held(w, y, p, 520, AIM, t, d), "%s %s, full draw, %s" % (nm, tag, c)) for y, p, t, d, c in
+                             ((20, 62, (-.2, 1.4, -.8), 2.8, "from above"), (150, 8, (0, 1.3, -.5), 2.9, "from the front"))])
+                rows[-1].append(label(free(w, 40, 14, 520, 1.15), "%s %s, full draw, weapon alone, string side" % (nm, tag)))
+                rows[-1].append(label(first_person(w, 520, 1.0), "%s %s, full draw, first person" % (nm, tag)))
+            sheet(rows, "veilbow_full_draw.png")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["views", "close", "hand", "stages"])
+    main([a for a in sys.argv[1:] if a not in WHO] and sys.argv[1:] or sys.argv[1:] + ["views", "close", "hand", "stages"])

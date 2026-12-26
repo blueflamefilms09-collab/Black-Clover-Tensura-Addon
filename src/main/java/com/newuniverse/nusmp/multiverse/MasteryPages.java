@@ -139,7 +139,7 @@ public final class MasteryPages {
                     .append(Component.literal(page.name()).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)));
             p.sendSystemMessage(Component.translatable("anime_multiverse.page." + book.getRegistryName().getPath() + "." + page.id()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.8f);
-            com.newuniverse.nusmp.book.GrimoireSummon.onSpellSwitch(p, GrimoirePages.magicOf(inst), false);      // 5.89.0: a floating grimoire turns its pages to the new page (the same flip as a spell switch, once per unlock, bounded by its 2-tick guard)
+            com.newuniverse.nusmp.book.GrimoireSummon.onSpellSwitch(p, GrimoirePages.magicOf(inst), page.id(), false);      // 5.89.0: a floating grimoire turns its pages to the new page (the same flip as a spell switch, once per unlock, bounded by its 2-tick guard)
             MultiverseSync.markDirty(p);
             return m;
         }
@@ -176,7 +176,7 @@ public final class MasteryPages {
         ex.setMagicule(ex.getMagicule() - cost);
         ex.markDirty();
         int points = MultiverseConfig.get(MultiverseConfig.ALTAR_TRAINING_MASTERY);
-        g.get().addMasteryPoint(p, points * com.newuniverse.nusmp.skill.MasteryBoost.mult());
+        g.get().addMasteryPoint(p, points * com.newuniverse.nusmp.skill.MasteryBoost.mult(p));
         g.get().markDirty();
         p.getPersistentData().putLong("nusmp_altar_training", now + MultiverseConfig.get(MultiverseConfig.ALTAR_TRAINING_COOLDOWN) * 20L);
         p.displayClientMessage(Component.literal("You train your grimoire at the altar (+" + points + " mastery).").withStyle(ChatFormatting.AQUA), true);
@@ -188,7 +188,7 @@ public final class MasteryPages {
     public static void onChanneling(ServerPlayer p, ManasSkillInstance inst, int heldTicks) {
         int per = Math.max(1, MultiverseConfig.get(MultiverseConfig.CHANNEL_MASTERY_TICKS));
         if (heldTicks > 0 && heldTicks % per == 0) {
-            inst.addMasteryPoint(p, 1 * com.newuniverse.nusmp.skill.MasteryBoost.mult());
+            inst.addMasteryPoint(p, 1 * com.newuniverse.nusmp.skill.MasteryBoost.mult(p));
             inst.markDirty();
         }
     }
@@ -197,6 +197,6 @@ public final class MasteryPages {
     public static void onMissionStars(ServerPlayer p, int goldStars) {
         int points = (int) Math.round(goldStars * MultiverseConfig.get(MultiverseConfig.MASTERY_PER_GOLD_STAR));
         if (points <= 0) return;
-        GrimoirePages.grimoireOf(p).ifPresent(i -> { i.addMasteryPoint(p, points * com.newuniverse.nusmp.skill.MasteryBoost.mult()); i.markDirty(); });
+        GrimoirePages.grimoireOf(p).ifPresent(i -> { i.addMasteryPoint(p, points * com.newuniverse.nusmp.skill.MasteryBoost.mult(p)); i.markDirty(); });
     }
 }

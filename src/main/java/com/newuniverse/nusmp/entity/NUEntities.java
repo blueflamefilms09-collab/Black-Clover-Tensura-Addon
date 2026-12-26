@@ -58,7 +58,12 @@ public final class NUEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.newuniverse.nusmp.wizard.TowerWizardEntity>> TOWER_WIZARD = ENTITIES.register("tower_wizard",
             () -> EntityType.Builder.of(com.newuniverse.nusmp.wizard.TowerWizardEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).clientTrackingRange(10).build("tower_wizard"));
 
+    /** 7.26.0: the mages who come and go in the great tower (never saved). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.newuniverse.nusmp.wizard.tower.TowerMage>> TOWER_MAGE = ENTITIES.register("tower_mage",
+            () -> EntityType.Builder.of(com.newuniverse.nusmp.wizard.tower.TowerMage::new, MobCategory.MISC).sized(0.6f, 1.8f).clientTrackingRange(6).noSave().noSummon().build("tower_mage"));
+
     public static void attributes(EntityAttributeCreationEvent e) {
+        e.put(TOWER_MAGE.get(), com.newuniverse.nusmp.wizard.tower.TowerMage.attributes().build());
         e.put(TOWER_WIZARD.get(), net.minecraft.world.entity.monster.Witch.createAttributes().build());
         e.put(SPIRIT_LORD.get(), SpiritLordEntity.createAttributes().build());
         e.put(ELEMENTAL_SPIRIT_LORD.get(), ElementalSpiritLordEntity.createAttributes().build());

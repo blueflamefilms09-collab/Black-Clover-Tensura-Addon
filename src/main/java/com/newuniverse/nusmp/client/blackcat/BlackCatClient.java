@@ -27,7 +27,6 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -43,7 +42,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Why: draws the Black Cat ears, tail and (step 3) gold eyes on a player, from the data files {@code black_cat/black_cat_STEP.geo.json} (made by tools/fran_race/gen_cat_parts.py), with an ear twitch
+ * Why: draws the Black Cat ears, tail and (rank 5 and 6) gold eyes on a player, from the data files {@code black_cat/black_cat_RANK.geo.json} (made by tools/fran_race/gen_cat_parts.py), with an ear twitch
  * and a tail sway. Cost: at most 26 cubes (about 160 quads) per player on the line, nothing past 64 blocks, nothing for anyone else; the models are baked once.
  */
 @EventBusSubscriber(modid = NUSMP.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -51,7 +50,9 @@ public final class BlackCatClient {
     private BlackCatClient() {}
 
     private static final Map<UUID, Integer> STEPS = new HashMap<>();
+    private static final Map<UUID, CatSway> SWAYS = new HashMap<>();
     private static float pounce;
+    private static boolean theirs;
     private static final Map<Integer, Parts> CACHE = new HashMap<>();
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "textures/entity/black_cat_parts.png");
 
@@ -60,7 +61,8 @@ public final class BlackCatClient {
     @SubscribeEvent
     static void setup(FMLClientSetupEvent e) {
         BlackCatLook.clientSink = m -> {
-            if (m.step() == 0) STEPS.remove(m.player()); else STEPS.put(m.player(), m.step());
+            if (m.step() == 0) { STEPS.remove(m.player()); SWAYS.remove(m.player()); } else STEPS.put(m.player(), m.step());
+            theirs = m.theirs();
             var me = Minecraft.getInstance().player;
             if (me != null && me.getUUID().equals(m.player())) pounce = m.pounce();
         };
@@ -71,7 +73,13 @@ public final class BlackCatClient {
             double k = 1 + pounce * 2.2;
             jump.getEntity().setDeltaMovement(v.x * k, v.y, v.z * k);
         });
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut out) -> { STEPS.clear(); pounce = 0; });
+        // Shadow Prowl: vanilla invisibility leaves armour and held items in the air, so a Black Cat nobody may see is not drawn at all (you still see your own faint self)
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre r) -> {
+            var me = Minecraft.getInstance().player;
+            if (STEPS.getOrDefault(r.getEntity().getUUID(), 0) >= 2 && me != null && r.getEntity() != me && r.getEntity().isInvisibleTo(me)) r.setCanceled(true);
+        });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post t) -> tick());
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut out) -> { STEPS.clear(); SWAYS.clear(); pounce = 0; });
     }
 
     @SubscribeEvent
@@ -82,7 +90,7 @@ public final class BlackCatClient {
 
     private static boolean shown() {
         BlackCatLook.Show s = BlackCatLook.SHOW.get();
-        return s == BlackCatLook.Show.ON || s == BlackCatLook.Show.AUTO && !ModList.get().isLoaded("trnightmare");
+        return s == BlackCatLook.Show.ON || s == BlackCatLook.Show.AUTO && !theirs;
     }
 
     private static Parts parts(int step) {
@@ -122,11 +130,11 @@ public final class BlackCatClient {
             pivots.put(name, p);
             names.add(name);
         }
-        if (step == 3) {
-            CubeListBuilder eyes = CubeListBuilder.create().texOffs(48, 0).addBox(-3, -4, -4.02F, 2, 2, 0).texOffs(48, 0).addBox(1, -4, -4.02F, 2, 2, 0);
+        if (step >= 5) {
+            CubeListBuilder eyes = CubeListBuilder.create().texOffs(80, 0).addBox(-3, -4, -4.02F, 2, 2, 0).texOffs(84, 0).addBox(1, -4, -4.02F, 2, 2, 0);
             head.addOrReplaceChild("eyes", eyes, PartPose.ZERO);
         }
-        ModelPart baked = LayerDefinition.create(mesh, 64, 16).bakeRoot();
+        ModelPart baked = LayerDefinition.create(mesh, 128, 16).bakeRoot();
         List<ModelPart> ears = new ArrayList<>(), tail = new ArrayList<>();
         List<Float> earRest = new ArrayList<>();
         ModelPart at = baked.getChild("body");
@@ -147,6 +155,18 @@ public final class BlackCatClient {
         return new float[]{a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat()};
     }
 
+    /** The springs of every Black Cat in view, once per game tick. One further away or hidden loses its springs and starts again at rest. */
+    private static void tick() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.isPaused() || STEPS.isEmpty()) return;
+        var eye = mc.gameRenderer.getMainCamera().getPosition();
+        for (UUID id : STEPS.keySet()) {
+            var p = mc.level.getPlayerByUUID(id);
+            if (p == null || !shown() || eye.distanceToSqr(p.position()) > 64 * 64) { SWAYS.remove(id); continue; }
+            SWAYS.computeIfAbsent(id, k -> new CatSway(p.yBodyRot)).tick(p.yBodyRot, (float) (p.getY() - p.yo), Math.min(1, p.walkAnimation.speed()), p.isPassenger(), p.isVisuallySwimming() || p.isFallFlying());
+        }
+    }
+
     private static final class Layer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
         Layer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) { super(parent); }
 
@@ -159,9 +179,24 @@ public final class BlackCatClient {
             // a short ear twitch every few seconds, out of step between players
             float t = (age + (p.getUUID().hashCode() & 127)) % 110;
             float twitch = t < 8 ? (float) Math.sin(t / 8 * Math.PI) * 0.22F : 0;
-            for (int i = 0; i < parts.ears().size(); i++) parts.ears().get(i).zRot = twitch * parts.earRest().get(i);
-            float amount = 0.05F + Math.min(1, swingAmount) * 0.1F;
-            for (int i = 0; i < parts.tail().size(); i++) parts.tail().get(i).yRot = (float) Math.sin(age * 0.08F + swing * 0.5F - i * 0.6F) * amount;
+            CatSway s = SWAYS.get(p.getUUID());
+            float lay = s == null ? 0 : s.ear(partial), seat = s == null ? 0 : s.seat(partial), prone = s == null ? 0 : s.prone(partial);
+            for (int i = 0; i < parts.ears().size(); i++) {
+                ModelPart ear = parts.ears().get(i);
+                ear.zRot = (twitch + lay * 0.5F) * parts.earRest().get(i);
+                ear.xRot = -lay;                                     // laid back by the wind of a run or a fall, and they spring up again
+            }
+            float amount = 0.04F + Math.min(1, swingAmount) * 0.06F;
+            int n = parts.tail().size();
+            for (int i = 0; i < n; i++) {
+                int third = Math.min(2, i * 3 / n);
+                ModelPart part = parts.tail().get(i);
+                part.yRot = (s == null ? 0 : s.side(third, partial)) * 3 / n + (float) Math.sin(age * 0.08F + swing * 0.5F - i * 0.6F) * amount;
+                // lying flat: back along the legs, just above them; any higher and the tip goes through the roof of a one block gap
+                float rest = net.minecraft.util.Mth.lerp(prone, part.getInitialPose().xRot, i == 0 ? -0.96F : i == 1 ? -0.23F : i < 6 ? 0 : 0.02F);
+                part.xRot = rest + (s == null ? 0 : s.lift(third, partial)) * 3 / n + (float) Math.sin(age * 0.05F - i * 0.4F) * 0.02F
+                        + seat * (i == 0 ? 0.85F : -0.08F);           // seated: out over the back of the mount, not through it
+            }
             VertexConsumer buf = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
             int overlay = LivingEntityRenderer.getOverlayCoords(p, 0);
             draw(pose, buf, getParentModel().head, parts.head(), light, overlay);

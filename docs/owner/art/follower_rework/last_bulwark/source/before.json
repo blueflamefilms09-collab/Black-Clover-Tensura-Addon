@@ -1,0 +1,31 @@
+{
+ "name": "BEFORE: The Last Bulwark as he is in the mod today",
+ "skin": "assets:textures/entity/gacha/last_bulwark.png",
+ "pose": {
+  "arm_r": [
+   18,
+   0,
+   0
+  ],
+  "arm_l": [
+   0,
+   4,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "assets:gacha_armour/last_bulwark.geo.json",
+   "tex": "assets:textures/entity/gacha/last_bulwark_armour.png"
+  }
+ ],
+ "weapons": [
+  {
+   "mesh": "assets:weapon_meshes/bastion_aegis.txt",
+   "tex": "assets:textures/entity/weapon/bastion_aegis.png",
+   "glow": "assets:textures/entity/weapon/bastion_aegis_glow.png",
+   "item": "bastion_aegis",
+   "hold": "low"
+  }
+ ]
+}

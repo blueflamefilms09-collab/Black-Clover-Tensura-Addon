@@ -25,6 +25,7 @@ final class PerfEvents {
     private static long tServer, tPlayer, tLevel, tDamage;
 
     static void register(IEventBus bus) {
+        LagNotes.register(bus);
         bus.addListener(EventPriority.HIGHEST, (ServerTickEvent.Post e) -> tServer = PerfProbe.begin());
         bus.addListener(EventPriority.LOWEST, (ServerTickEvent.Post e) -> { PerfProbe.end(SERVER_TICK, tServer); tServer = 0L; });
         bus.addListener(EventPriority.HIGHEST, (PlayerTickEvent.Post e) -> tPlayer = PerfProbe.begin());

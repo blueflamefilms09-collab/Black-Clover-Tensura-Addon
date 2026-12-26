@@ -9,7 +9,7 @@ public enum ShishouForms {
     KATANA("katana", "Katana", -0.10, 0.6, 0.0, "shishou_form_katana", 0.0, 0.0),
     SPEAR("spear", "Spear", 0.0, -0.4, 1.5, "shishou_form_spear", 0.0, 0.0),
     /** Two small blades (anime S2 ep 7, one news line: flagged unverified): fastest, lightest. */
-    DAGGERS("daggers", "Daggers", -0.45, 1.2, -0.3, "shishou_form_daggers", 0.0, 0.0),
+    DAGGERS("daggers", "Dagger", -0.45, 1.2, -0.3, "shishou_form_daggers", 0.0, 0.0),
     /** Worn: the sword stays a longsword in the hand while the wielder takes {@link #ARMOUR_ABSORB} less damage, paid in sword mana. No worn render yet. */
     ARMOUR("armour", "Armour", -0.20, 0.0, -0.5, null, 0.40, 4.0),
     GREATSWORD("greatsword", "Greatsword", 0.35, -0.8, 0.5, "shishou_form_greatsword", 0.0, 0.0),

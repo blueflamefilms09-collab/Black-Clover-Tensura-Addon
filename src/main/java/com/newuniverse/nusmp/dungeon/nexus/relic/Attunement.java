@@ -128,8 +128,8 @@ public final class Attunement {
         List<String> bonds = bonds(p);
         UUID old = stack.get(RelicComponents.BOND.get());
         if (old != null) bonds = Bonds.remove(bonds, old.toString());              // a lapsed bond of this very relic is replaced
-        if (Bonds.free(bonds) == 0) bonds = Bonds.prune(bonds, carried(p));       // a relic lost on the way gives its slot back
-        if (Bonds.free(bonds) == 0) {
+        if (Bonds.free(bonds, com.newuniverse.nusmp.relics.RelicPowerConfig.maxAttuned()) == 0) bonds = Bonds.prune(bonds, carried(p));       // a relic lost on the way gives its slot back
+        if (Bonds.free(bonds, com.newuniverse.nusmp.relics.RelicPowerConfig.maxAttuned()) == 0) {
             setBonds(p, bonds);
             return Bonds.Verdict.FULL;
         }
@@ -142,7 +142,7 @@ public final class Attunement {
             stack.set(RelicComponents.HUNGER.get(), 0);
         }
         if (relic == Relic.DEVIL_BOUND_SHEATH) stack.set(RelicComponents.FULL_FOR.get(), 0);
-        setBonds(p, Bonds.add(bonds, bond.toString()));
+        setBonds(p, Bonds.add(bonds, bond.toString(), com.newuniverse.nusmp.relics.RelicPowerConfig.maxAttuned()));
         Worn.forget(p.getUUID());
         return Bonds.Verdict.OK;
     }
@@ -212,13 +212,13 @@ public final class Attunement {
         switch (attune(p, held)) {
             case OK -> {
                 int n = count(p);
-                p.displayClientMessage(Component.literal("Attuned: " + r.label + " is bound to you (" + n + " of " + Bonds.CAP + " attunements).")
+                p.displayClientMessage(Component.literal("Attuned: " + r.label + " is bound to you (" + n + " of " + com.newuniverse.nusmp.relics.RelicPowerConfig.maxAttuned() + " attunements).")
                         .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), true);
                 level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.6f, 0.8f);
                 level.playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.9f, 1.4f);
                 VfxSpawn.sendFollowing(level, VfxShape.MAGIC_CIRCLE, p, p.position().add(0, 0.08, 0), 0xFFB48CFF, 40, 1.6f);
             }
-            case FULL -> p.displayClientMessage(Component.literal("You can keep only " + Bonds.CAP + " relics attuned. Release one first: sneak-use it, drop it, or use the release command.")
+            case FULL -> p.displayClientMessage(Component.literal("You can keep only " + com.newuniverse.nusmp.relics.RelicPowerConfig.maxAttuned() + " relics attuned. Release one first: sneak-use it, drop it, or use the release command.")
                     .withStyle(ChatFormatting.RED), true);
             case ALREADY -> { }
         }

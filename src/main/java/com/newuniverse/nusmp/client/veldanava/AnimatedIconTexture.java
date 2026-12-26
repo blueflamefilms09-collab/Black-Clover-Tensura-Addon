@@ -7,13 +7,15 @@ import net.minecraft.client.renderer.texture.Tickable;
 /**
  * Why: vanilla's {@code .mcmeta} animation only works for textures stitched into an atlas, not for a skill icon blitted by its path (ManasCore's skill lists, our card screen), so the animated
  * icons are a small dynamic texture that shows one square frame of a vertical strip and swaps it as the game ticks. The texture manager ticks it ({@link Tickable}); a tick that does not
- * change the frame costs one integer division, and a frame change copies one square (32 x 32 or 128 x 128 pixels) and uploads it. Nothing is allocated per tick. Client only.
+ * change the frame costs one integer division, and a frame change copies one square (32 x 32 or 128 x 128 pixels) and uploads it. Nothing is allocated per tick; an icon nobody
+ * looks at uploads nothing. Client only.
  */
 public final class AnimatedIconTexture extends DynamicTexture implements Tickable {
     private final NativeImage strip;
     private final int size, frames, frameTime;
     private long ticks;
     private int shown;
+    private boolean drawn;                                                      // the icon was bound since the last upload: only then is the next frame uploaded
 
     private AnimatedIconTexture(NativeImage first, NativeImage strip, int size, int frames, int frameTime) {
         super(first);
@@ -45,8 +47,15 @@ public final class AnimatedIconTexture extends DynamicTexture implements Tickabl
     public int size() { return size; }
 
     @Override
+    public int getId() {
+        drawn = true;
+        return super.getId();
+    }
+
+    @Override
     public void tick() {
         ticks++;
+        if (!drawn) return;
         int f = IconStrip.frameAt(ticks, frames, frameTime);
         if (f == shown) return;
         shown = f;
@@ -54,6 +63,7 @@ public final class AnimatedIconTexture extends DynamicTexture implements Tickabl
         if (px == null) return;
         strip.copyRect(px, 0, f * size, 0, 0, size, size, false, false);
         upload();
+        drawn = false;                                                          // upload() binds the texture itself
     }
 
     @Override

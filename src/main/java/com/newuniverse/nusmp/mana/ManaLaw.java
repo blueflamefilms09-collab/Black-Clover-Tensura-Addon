@@ -232,7 +232,7 @@ public final class ManaLaw {
         t.putString("Offer", offerCover(p));
         t.putString("Signature", Signature.describe(p));
         var sc = com.newuniverse.nusmp.multiverse.MultiverseProfile.socialClass(p);
-        var st = Heritage.socialTrait(sc);
+        var st = Heritage.socialTrait(p);
         t.putString("SocialName", sc.displayName);
         t.putString("SocialBuff", st.buff());
         t.putString("SocialDebuff", st.debuff());

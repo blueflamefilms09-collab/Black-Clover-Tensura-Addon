@@ -24,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * the mesh through the first-person camera. The old files must stay and must show the problem (a negative control), and no weapon is made shorter.
  */
 class WeaponSizesTest {
+    /** 7.54.0: the old looks are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
     static final Path RES = Path.of("src", "main", "resources", "assets", "anime_multiverse");
 
     record Variant(String id, String tag, String name, Path old, Path sz) {}
@@ -52,7 +54,7 @@ class WeaponSizesTest {
         String[][] dirs = {{"old", "weapon_meshes", "weapon_meshes_sz"}, {"up", "weapon_meshes/up", "weapon_meshes_sz/up"}, {"vu", "weapon_meshes_vu", "weapon_meshes_vu_sz"}};
         for (String[] d : dirs) {
             Path old = RES.resolve(d[1] + "/" + id + ".txt");
-            Path kept = RES.resolve("weapon_meshes/classic_relic/" + id + ".txt");
+            Path kept = OLD.resolve("weapon_meshes/classic_relic/" + id + ".txt");
             if (d[0].equals("old") && REMADE.contains(id)) v.add(new Variant(id, "new", id, kept, old));
             else if (Files.exists(old)) v.add(new Variant(id, d[0], id, old, RES.resolve(d[2] + "/" + id + ".txt")));
         }
@@ -123,7 +125,7 @@ class WeaponSizesTest {
         }
         assertTrue(total == 0 || slivers * 2 >= total, "the old blades are slivers (" + slivers + " of " + total + "): the negative control");
         // the negative control for the check itself: the old Void Origin Katana (kept in classic_vassal since katanas v2: the thin one is the mesh now) fails it
-        WeaponSizeRule.Measure oldVoid = WeaponSizeRule.measure(Files.readAllLines(RES.resolve("weapon_meshes/classic_vassal/void_origin_katana.txt")));
+        WeaponSizeRule.Measure oldVoid = WeaponSizeRule.measure(Files.readAllLines(OLD.resolve("weapon_meshes/classic_vassal/void_origin_katana.txt")));
         double[] rot = triple("void_origin_katana", "firstperson_righthand", "rotation"), tr = triple("void_origin_katana", "firstperson_righthand", "translation");
         List<String> p = WeaponSizeRule.problems("old", oldVoid, rules.limits.get("katana"), 0.85, scale("void_origin_katana", "firstperson_righthand"), rot, tr);
         assertTrue(p.stream().anyMatch(s -> s.contains("blade width")) && p.stream().anyMatch(s -> s.contains("thickness")), p.toString());

@@ -340,10 +340,8 @@ wand_o_wisp
 wand_of_bubbles
 wand_of_spider_summoning
 wand_of_the_wisdom_king
-waning_moonblade
 warlute
 warmages_longsword
-waxing_moonblade
 weapon_of_resurgence
 whirling_blades
 white_whip_of_welting

@@ -1,0 +1,3 @@
+{"name": "BEFORE: War-Doll Seraph as she is in the mod today (skin + gacha_armour)",
+ "skin": "assets:textures/entity/gacha/war_doll.png", "slim": true, "pose": {"arm_r": [20, 6, 0], "arm_l": [-6, 6, 0]},
+ "pieces": [{"geo": "assets:gacha_armour/war_doll.geo.json", "tex": "assets:textures/entity/gacha/war_doll_armour.png"}]}

@@ -1,0 +1,29 @@
+--- a/src/main/java/com/newuniverse/nusmp/vfx/client/follower/magic/PyreOfTheLastLibrary.java
++++ b/src/main/java/com/newuniverse/nusmp/vfx/client/follower/magic/PyreOfTheLastLibrary.java
+@@ -4,7 +4,7 @@
+ 
+ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+ 
+-/** Pyre of the Last Library: the sigil of the burning book writes itself over the field, letters climb out of the shelves, the cases fall in and burn as one fire, and out of the fire a last book of flame opens, is read and burns away. The five bookcases (they crumble) and the pages stay solid. */
++/** Pyre of the Last Library: the sigil of the burning book writes itself over the field, letters climb out of the shelves, the cases fall in and burn as one fire, and out of the fire a last book of flame opens, is read and burns away. The five bookcases (they char and crumble) are those of {@link Props}; only the flying pages are baked. */
+ final class PyreOfTheLastLibrary {
+     private static final int WHITE = 0xFFFFF6DC, GOLD = 0xFFFFC050, ORANGE = 0xFFFF7A24, RED = 0xFFE0481A, WINE = 0xFF8A2A10, SOOT = 0xFF2A1620;
+     private static final float CZ = 11, R = 7, TAU = 6.2832f;
+@@ -17,7 +17,7 @@
+         float grow = smooth((t - 22.6f) / 3), sink = smooth((t - 48) / 13);
+         ground(m, t, sink);
+         smoke(m, t);
+-        for (int i = 0; i < 5; i++) shelf(m, t, i);
++        for (int i = 0; i < 5; i++) { Props.shelf(m, t, i, CZ); shelf(m, t, i); }
+         fire(m, t, grow, sink);
+         blast(m, t);
+         book(m, t);
+@@ -62,7 +62,7 @@
+         }
+     }
+ 
+-    /** Fire on a bookcase: it starts between the books, climbs to the top board and lies over the whole case when that has fallen. The place of the case is that of the solid one. */
++    /** Fire on a bookcase: it starts between the books, climbs to the top board and lies over the whole case when that has fallen. The place of the case is that of {@link Props#shelf}. */
+     private static void shelf(MagicMesh m, float t, int i) {
+         float a = i * TAU / 5 - 1.5708f + TAU / 10, up = ease((t - 1.2f * i) / 9), lean = 1.12f * (float) Math.pow(clamp((t - 19 - 0.8f * i) / 7), 2.2), dx = cos(a), dz = sin(a), sl = sin(lean), cl = cos(lean), ash = smooth((t - 35) / 7), on = smooth((t - 7 - i) / 6) * (1 - smooth((t - 38) / 5)), strong = smooth((t - 19 - 0.8f * i) / 6);
+         if (on <= 0) return;

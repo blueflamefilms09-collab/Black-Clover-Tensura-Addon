@@ -8,7 +8,7 @@ Preview (schematic, not a game screenshot): `docs/previews/realm_portals/now_vs_
 
 ## What changed
 - Server (new keys, so old config files get the new defaults): `realms.maxTears` 4 (was a fixed 24), `realms.tearSpacing` 300 blocks (was 48), `realms.tearRollMinutes` 30 (was 3). `tearChance`, `tears` and the Gate Sigil are unchanged; the hard cap of 24 stays.
-- Client (looks only, `nusmp-realm-portal-client.toml`): `realm.frameStyle` true (default) draws End-portal-frame style: a ring of 12 End-portal-frame models with their Eyes, a 3x3 End-portal surface, a light column in the realm's colour. A Gate Sigil gate already stands on a real ring of 8 blocks, so only the surface and column are drawn on it. false = the old rift slit. The frames are drawn, not blocks: nothing to collide with, nothing to break.
+- Client (looks only, `anime_multiverse/realm-portal-client.toml`): `realm.frameStyle` true (default) draws End-portal-frame style: a ring of 12 End-portal-frame models with their Eyes, a 3x3 End-portal surface, a light column in the realm's colour. A Gate Sigil gate already stands on a real ring of 8 blocks, so only the surface and column are drawn on it. false = the old rift slit. The frames are drawn, not blocks: nothing to collide with, nothing to break.
 - Entering is unchanged: stand on the surface (1.6 blocks of the centre).
 
 ## Cost

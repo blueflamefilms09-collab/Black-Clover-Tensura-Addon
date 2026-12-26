@@ -1,0 +1,960 @@
+{
+  "note": "DRAFT. The owner said yes to these numbers as a start on 2026-12-23. Not played.",
+  "version": 2,
+  "marks": {
+    "names": [
+      "faith",
+      "hope",
+      "love",
+      "luck"
+    ],
+    "hidden": [
+      "devil"
+    ],
+    "max": 100,
+    "start": 0,
+    "ever_fall": false,
+    "devil": "Only while DevilContract.hasContract(). Without one the server sends nothing about it: no empty leaf, no locked line, no hint. Kept per devil."
+  },
+  "week": {
+    "length_hours": 168,
+    "offers": 3,
+    "all_three_done_reward": {
+      "stars": 1
+    },
+    "seed": "player UUID + week number, so two players can have different tasks"
+  },
+  "road": [
+    {
+      "id": "tower.find",
+      "title": "The Letter",
+      "where": "Overworld",
+      "npc": "tower_keeper",
+      "text": "A letter with a clover seal falls out of the air. A tower knows your name. Go and knock.",
+      "requires": {
+        "min_ep": "multiverse.minEp (20000)",
+        "no_grimoire": true
+      },
+      "after": [],
+      "ways": [
+        {
+          "id": "arrive",
+          "do": "Walk into the tower hall",
+          "check": "player inside the tower box",
+          "count": 1,
+          "marks": {}
+        }
+      ],
+      "reward": {
+        "xp": 15
+      },
+      "event": "tower.found",
+      "minutes_guess": [
+        3,
+        8
+      ],
+      "optional": false
+    },
+    {
+      "id": "tower.first_task",
+      "title": "One Small Task",
+      "where": "Wizard Tower, roof chamber",
+      "npc": "mystic",
+      "text": "The Mystic asks one thing of you. Which of the three you take, and how you do it, is the answer.",
+      "requires": {},
+      "after": [
+        "tower.find"
+      ],
+      "ways": [
+        {
+          "id": "faith",
+          "do": "Bring back 6 lost pages from around the tower",
+          "check": "lost_page handed to tower_keeper",
+          "count": 6,
+          "marks": {
+            "faith": 10
+          }
+        },
+        {
+          "id": "hope",
+          "do": "Beat the Grimoire Thief waiting outside",
+          "check": "grimoire_thief defeated by you",
+          "count": 1,
+          "marks": {
+            "hope": 10
+          }
+        },
+        {
+          "id": "love",
+          "do": "Carry soup to the two apprentices and one villager or follower",
+          "check": "soup_bowl given to 3 different NPCs",
+          "count": 3,
+          "marks": {
+            "love": 10
+          }
+        }
+      ],
+      "reward": {
+        "xp": 30
+      },
+      "event": "tower.task1",
+      "minutes_guess": [
+        3,
+        6
+      ],
+      "optional": false
+    },
+    {
+      "id": "tower.choice",
+      "title": "How Shall It Find You?",
+      "where": "Wizard Tower, Great Shelves",
+      "npc": "tower_wizard",
+      "text": "Full trial, chosen path or Fate. The shelf answers.",
+      "requires": {},
+      "after": [
+        "tower.first_task"
+      ],
+      "ways": [
+        {
+          "id": "full",
+          "do": "Answer the 30 questions",
+          "check": "choice mode 0 finished",
+          "count": 1,
+          "marks": {}
+        },
+        {
+          "id": "chosen",
+          "do": "Pick your magic, the rest is rolled",
+          "check": "choice mode 1 accepted",
+          "count": 1,
+          "marks": {}
+        },
+        {
+          "id": "fate",
+          "do": "Let the tower roll everything",
+          "check": "choice mode 2 accepted",
+          "count": 1,
+          "marks": {}
+        }
+      ],
+      "reward": {
+        "xp": 40,
+        "grimoire": true
+      },
+      "event": "wizard.questionnaire",
+      "minutes_guess": [
+        1,
+        8
+      ],
+      "optional": false
+    },
+    {
+      "id": "tower.first_spell",
+      "title": "The Thief Wants It",
+      "where": "Outside the tower",
+      "npc": "grimoire_thief",
+      "text": "Somebody always waits outside for a brand new book. Show them it already has an owner.",
+      "requires": {
+        "has_grimoire": true
+      },
+      "after": [
+        "tower.choice"
+      ],
+      "ways": [
+        {
+          "id": "cast",
+          "do": "Cast 3 spells from your new grimoire near the tower",
+          "check": "spell.cast within 48 blocks of the tower",
+          "count": 3,
+          "marks": {}
+        }
+      ],
+      "reward": {
+        "xp": 20,
+        "stars": 0
+      },
+      "event": "tower.first_spell",
+      "minutes_guess": [
+        1,
+        3
+      ],
+      "optional": true
+    }
+  ],
+  "weekly": [
+    {
+      "id": "lost_pages",
+      "title": "The Lost Pages",
+      "text": "The wind took 8 pages out of the window again.",
+      "ways": [
+        {
+          "id": "return",
+          "do": "Hand them to the Tower Keeper",
+          "check": "lost_page x8 to tower_keeper",
+          "count": 8,
+          "marks": {
+            "faith": 10
+          }
+        },
+        {
+          "id": "read",
+          "do": "Read them to the apprentice Pell first",
+          "check": "lost_page x8 to apprentice_pell",
+          "count": 8,
+          "marks": {
+            "love": 10
+          }
+        }
+      ],
+      "minutes_guess": 8
+    },
+    {
+      "id": "thief_at_the_door",
+      "title": "The Thief at the Door",
+      "text": "A chain mage waits outside for young grimoires.",
+      "ways": [
+        {
+          "id": "beat",
+          "do": "Beat them",
+          "check": "grimoire_thief defeated by you",
+          "count": 1,
+          "marks": {
+            "hope": 10
+          }
+        },
+        {
+          "id": "spare",
+          "do": "Beat them down, then talk: let them go",
+          "check": "grimoire_thief kneeling, talked to by you",
+          "count": 1,
+          "marks": {
+            "hope": 6,
+            "love": 6
+          }
+        }
+      ],
+      "minutes_guess": 5
+    },
+    {
+      "id": "night_watch",
+      "title": "Night Watch",
+      "text": "Keep the door lantern lit from dusk until dawn. It goes out now and then.",
+      "ways": [
+        {
+          "id": "stay",
+          "do": "Light it again 5 times in one night",
+          "check": "lantern relit by you, same night",
+          "count": 5,
+          "marks": {
+            "faith": 10
+          }
+        }
+      ],
+      "minutes_guess": 8,
+      "note": "The relighting stops an idle (AFK) player from getting it for free."
+    },
+    {
+      "id": "warm_meal",
+      "title": "A Warm Meal",
+      "text": "The apprentices forgot to eat. So did half the village.",
+      "ways": [
+        {
+          "id": "tower",
+          "do": "Give 12 cooked meals to people of the tower",
+          "check": "cooked food given to tower NPCs",
+          "count": 12,
+          "marks": {
+            "love": 8
+          }
+        },
+        {
+          "id": "folk",
+          "do": "Give 12 cooked meals to villagers or your followers",
+          "check": "cooked food given to 3 or more villagers / followers",
+          "count": 12,
+          "marks": {
+            "love": 10
+          }
+        }
+      ],
+      "minutes_guess": 6
+    },
+    {
+      "id": "bigger_than_you",
+      "title": "Bigger Than You",
+      "text": "Find something stronger than you and do not run.",
+      "ways": [
+        {
+          "id": "alone",
+          "do": "Beat one foe with 1.5 times your EP, alone",
+          "check": "kill by you, no other player hurt it",
+          "count": 1,
+          "marks": {
+            "hope": 10
+          }
+        },
+        {
+          "id": "together",
+          "do": "Beat it with friends",
+          "check": "kill, 2 or more players hurt it",
+          "count": 1,
+          "marks": {
+            "hope": 5,
+            "love": 5
+          }
+        }
+      ],
+      "minutes_guess": 10
+    },
+    {
+      "id": "keep_your_word",
+      "title": "Keep Your Word",
+      "text": "Say how many board missions you will finish this week. Then do exactly that.",
+      "ways": [
+        {
+          "id": "one",
+          "do": "Promise 1",
+          "check": "board.mission",
+          "count": 1,
+          "marks": {
+            "faith": 4
+          }
+        },
+        {
+          "id": "two",
+          "do": "Promise 2",
+          "check": "board.mission",
+          "count": 2,
+          "marks": {
+            "faith": 7
+          }
+        },
+        {
+          "id": "three",
+          "do": "Promise 3",
+          "check": "board.mission",
+          "count": 3,
+          "marks": {
+            "faith": 10
+          }
+        }
+      ],
+      "minutes_guess": 15
+    },
+    {
+      "id": "the_wild_one",
+      "title": "The Wild One",
+      "text": "A great beast is not only something to kill.",
+      "ways": [
+        {
+          "id": "fight",
+          "do": "Beat one A-rank or stronger wild beast",
+          "check": "wild beast kill, rank A+",
+          "count": 1,
+          "marks": {
+            "hope": 8
+          }
+        },
+        {
+          "id": "watch",
+          "do": "Stay within 16 blocks of it for 30 seconds without hurting it",
+          "check": "near wild beast A+, no damage by you, 600 ticks",
+          "count": 600,
+          "marks": {
+            "love": 8
+          }
+        }
+      ],
+      "minutes_guess": 10,
+      "note": "Leads the player to the beasts that can drop a Beast Will Core. The core chance itself is not changed by this task."
+    },
+    {
+      "id": "torn_sky",
+      "title": "The Torn Sky",
+      "text": "Close one rift.",
+      "ways": [
+        {
+          "id": "close",
+          "do": "Clear a rift",
+          "check": "rift.cleared",
+          "count": 1,
+          "marks": {
+            "hope": 10
+          }
+        },
+        {
+          "id": "lead",
+          "do": "Clear one with a player who never cleared a rift",
+          "check": "rift.cleared, one party member's first",
+          "count": 1,
+          "marks": {
+            "hope": 4,
+            "love": 8
+          }
+        }
+      ],
+      "minutes_guess": 12,
+      "note": "Cleared rifts already have a small chance for a Djinn Seal. Not changed."
+    },
+    {
+      "id": "practice",
+      "title": "Three Different Pages",
+      "text": "A page nobody reads goes quiet.",
+      "ways": [
+        {
+          "id": "pages",
+          "do": "Cast 3 different spells 10 times each",
+          "check": "spell.cast by spell id",
+          "count": 30,
+          "marks": {
+            "faith": 8
+          }
+        }
+      ],
+      "minutes_guess": 6
+    },
+    {
+      "id": "old_stones",
+      "title": "Old Stones",
+      "text": "Bring a rubbing from the ruins. The tower remembers less than it admits.",
+      "ways": [
+        {
+          "id": "rub",
+          "do": "Use charcoal on the carved stone of a ruin",
+          "check": "ruin site visited, charcoal used",
+          "count": 1,
+          "marks": {
+            "faith": 8
+          }
+        }
+      ],
+      "minutes_guess": 12
+    },
+    {
+      "id": "advice",
+      "title": "Ask a Captain",
+      "text": "Ask three Magic Knights what they were afraid of.",
+      "ways": [
+        {
+          "id": "ask",
+          "do": "Talk to 3 different Magic Knight NPCs",
+          "check": "npc.talk with a magic knight",
+          "count": 3,
+          "marks": {
+            "love": 6
+          }
+        }
+      ],
+      "minutes_guess": 5
+    },
+    {
+      "id": "shine",
+      "title": "Something to Show",
+      "text": "Earn 2 stars this week, however you like.",
+      "ways": [
+        {
+          "id": "stars",
+          "do": "Earn 2 stars",
+          "check": "stars gained since the week began",
+          "count": 2,
+          "marks": {
+            "hope": 8
+          }
+        }
+      ],
+      "minutes_guess": 15
+    },
+    {
+      "id": "three_cups",
+      "title": "Three Cups",
+      "text": "Moss hides a page. Find it three times.",
+      "ways": [
+        {
+          "id": "nose",
+          "do": "Trust your nose",
+          "check": "right cup picked, cups are mixed by the server",
+          "count": 3,
+          "marks": {
+            "luck": 8
+          }
+        }
+      ],
+      "minutes_guess": 3
+    },
+    {
+      "id": "dice_road",
+      "title": "Let the Dice Walk",
+      "text": "Moss throws a die. It says which way. Something lies at the end of it.",
+      "ways": [
+        {
+          "id": "dice",
+          "do": "Go where the die says",
+          "check": "point reached, 250 blocks in the rolled direction",
+          "count": 1,
+          "marks": {
+            "luck": 10
+          }
+        },
+        {
+          "id": "own",
+          "do": "Laugh and go your own way",
+          "check": "any point 250 blocks away in another direction",
+          "count": 1,
+          "marks": {
+            "hope": 6
+          }
+        }
+      ],
+      "minutes_guess": 5
+    },
+    {
+      "id": "fishing",
+      "title": "What the River Gives",
+      "text": "Hold a rod into the water and see.",
+      "ways": [
+        {
+          "id": "keep",
+          "do": "Catch 5 things, whatever they are",
+          "check": "ItemFishedEvent",
+          "count": 5,
+          "marks": {
+            "luck": 8
+          }
+        },
+        {
+          "id": "give",
+          "do": "Catch 5 things and give them to the tower",
+          "check": "items handed to Pell",
+          "count": 5,
+          "marks": {
+            "luck": 5,
+            "love": 5
+          }
+        }
+      ],
+      "minutes_guess": 6
+    }
+  ],
+  "milestones": [
+    {
+      "at": 20,
+      "leaf": "faith",
+      "id": "open.oldest_book",
+      "kind": "side_quest",
+      "text": "Opens the side quest The Oldest Book."
+    },
+    {
+      "at": 20,
+      "leaf": "hope",
+      "id": "open.black_market",
+      "kind": "side_quest",
+      "text": "Opens the side quest The Black Market Road. It ends with a pointer to Revchi Salik's arena."
+    },
+    {
+      "at": 20,
+      "leaf": "love",
+      "id": "open.pells_book",
+      "kind": "side_quest",
+      "text": "Opens the side quest Pell's Empty Hands."
+    },
+    {
+      "at": 50,
+      "leaf": "faith",
+      "id": "djinn.whisper",
+      "kind": "djinn",
+      "text": "Name one Djinn affinity. The next Djinn Seal you would earn anyway picks from sleeping Djinn of that kind first. If none sleeps, normal roll. No free Seal, no promise.",
+      "uses": 1
+    },
+    {
+      "at": 50,
+      "leaf": "hope",
+      "id": "beast.noticed",
+      "kind": "beast_will",
+      "text": "Your next core roll from a wild beast has twice the chance. Used up when a core drops. Cooldown and rank rules stay.",
+      "uses": 1,
+      "multiplier": 2.0
+    },
+    {
+      "at": 50,
+      "leaf": "love",
+      "id": "beast.small_friend",
+      "kind": "beast_will",
+      "text": "One C or B rank Beast Will asks to come along (BeastWillApi.offer, all its checks stay, key tower.small_friend once). If refused by the checks, it waits.",
+      "uses": 1
+    },
+    {
+      "at": 100,
+      "leaf": "faith",
+      "id": "title.faith",
+      "kind": "title_stars",
+      "text": "Title Keeper of the Word.",
+      "stars": 3
+    },
+    {
+      "at": 100,
+      "leaf": "hope",
+      "id": "title.hope",
+      "kind": "title_stars",
+      "text": "Title The One Who Does Not Stop.",
+      "stars": 3
+    },
+    {
+      "at": 100,
+      "leaf": "love",
+      "id": "title.love",
+      "kind": "title_stars",
+      "text": "Title Friend of the Tower.",
+      "stars": 3
+    },
+    {
+      "at": 20,
+      "leaf": "luck",
+      "id": "open.moss_coin",
+      "kind": "side_quest",
+      "text": "Opens the side quest The Coin with Two Heads."
+    },
+    {
+      "at": 50,
+      "leaf": "luck",
+      "id": "fourth_leaf",
+      "kind": "class_reroll",
+      "text": "The fourth leaf: draw your social class again, once in a lifetime. The player may keep the old one after seeing the new one.",
+      "uses": 1
+    },
+    {
+      "at": 100,
+      "leaf": "luck",
+      "id": "title.luck",
+      "kind": "title_stars",
+      "text": "Title The One the Coin Likes.",
+      "stars": 3
+    },
+    {
+      "at": 20,
+      "leaf": "devil",
+      "id": "devil.calm",
+      "kind": "devil_buff",
+      "text": "The price creeps up 10 % slower.",
+      "corruption_gain_multiplier": 0.9
+    },
+    {
+      "at": 50,
+      "leaf": "devil",
+      "id": "devil.rest",
+      "kind": "devil_buff",
+      "text": "It rests 15 % shorter after an awakening.",
+      "awakening_cooldown_multiplier": 0.85
+    },
+    {
+      "at": 100,
+      "leaf": "devil",
+      "id": "devil.long",
+      "kind": "devil_buff",
+      "text": "Devil Awakening lasts 10 % longer. Title Two Hearts, One Blade, 3 stars.",
+      "awakening_seconds_bonus": 0.1,
+      "stars": 3
+    }
+  ],
+  "side_quests": [
+    {
+      "id": "side.oldest_book",
+      "title": "The Oldest Book",
+      "where": "Great Shelves",
+      "npc": "mystic",
+      "text": "One book on the top shelf has no owner and never had one. Find out why.",
+      "requires": {
+        "faith": 20
+      },
+      "after": [],
+      "ways": [
+        {
+          "id": "read",
+          "do": "Answer 3 riddles, each hint stands on a shelf in the tower",
+          "check": "riddle answered right",
+          "count": 3,
+          "marks": {}
+        }
+      ],
+      "reward": {
+        "xp": 50,
+        "item": "tower_archive_note"
+      },
+      "event": "tower.side.faith",
+      "minutes_guess": [
+        6,
+        9
+      ],
+      "optional": true
+    },
+    {
+      "id": "side.black_market",
+      "title": "The Black Market Road",
+      "where": "Overworld near the tower",
+      "npc": "tower_keeper",
+      "text": "The thief had a buyer. Follow the chain.",
+      "requires": {
+        "hope": 20
+      },
+      "after": [],
+      "ways": [
+        {
+          "id": "chain",
+          "do": "Beat 3 thieves, then read the note the last one drops",
+          "check": "grimoire_thief defeated by you",
+          "count": 3,
+          "marks": {}
+        }
+      ],
+      "reward": {
+        "xp": 50,
+        "pointer": "revchi_salik"
+      },
+      "event": "tower.side.hope",
+      "minutes_guess": [
+        8,
+        12
+      ],
+      "optional": true
+    },
+    {
+      "id": "side.pells_book",
+      "title": "Pell's Empty Hands",
+      "where": "Tower, 1st floor",
+      "npc": "apprentice_pell",
+      "text": "Pell stood under the shelves last March and no book came. Pell says it is fine. It is not.",
+      "requires": {
+        "love": 20
+      },
+      "after": [],
+      "ways": [
+        {
+          "id": "walk",
+          "do": "Walk Pell to 3 places Pell always wanted to see, all within 200 blocks",
+          "check": "escort points reached",
+          "count": 3,
+          "marks": {}
+        }
+      ],
+      "reward": {
+        "xp": 50,
+        "cosmetic": "pell_clover_pin"
+      },
+      "event": "tower.side.love",
+      "minutes_guess": [
+        8,
+        12
+      ],
+      "optional": true
+    },
+    {
+      "id": "side.moss_coin",
+      "title": "The Coin with Two Heads",
+      "where": "Tower, great hall",
+      "npc": "apprentice_moss",
+      "text": "Moss has a coin that never shows tails. Moss would like to know why. So would the Mystic.",
+      "requires": {
+        "luck": 20
+      },
+      "after": [],
+      "ways": [
+        {
+          "id": "cups",
+          "do": "Win 5 rounds of the cups, each round is faster",
+          "check": "right cup picked",
+          "count": 5,
+          "marks": {}
+        }
+      ],
+      "reward": {
+        "xp": 50,
+        "cosmetic": "two_headed_coin"
+      },
+      "event": "tower.side.luck",
+      "minutes_guess": [
+        4,
+        7
+      ],
+      "optional": true
+    }
+  ],
+  "draw": {
+    "rule": "3 different tasks, at least two different leaves among them",
+    "needs_dungeon": [
+      "torn_sky",
+      "advice"
+    ]
+  },
+  "coin": {
+    "text": "Once a week, after a task, you may flip the coin.",
+    "uses_per_week": 1,
+    "luck": 5,
+    "heads": "you keep all marks of that task",
+    "tails": "you keep half of them, rounded up",
+    "rolled": "server, when the button is pressed",
+    "never_touches": "devil marks"
+  },
+  "devil_weekly": {
+    "per_week": 1,
+    "note": "A fourth line under the three tasks. Not needed for the weekly star.",
+    "mastery_seconds": 600,
+    "mastery_hook": "Mastery.used(player, contract, 600, true): goes through the daily cap and the curve that exist",
+    "tasks": [
+      {
+        "id": "last_breath",
+        "title": "{devil} wants something",
+        "line": "Win one fight on your last breath. Or are you scared?",
+        "ways": [
+          {
+            "id": "obey",
+            "do": "Win a fight on 3 hearts or less",
+            "check": "monster killed by you while health <= 6",
+            "count": 1,
+            "marks": {
+              "devil": 10
+            }
+          },
+          {
+            "id": "bargain",
+            "do": "Bargain: win it with the devil asleep",
+            "check": "same, no awakening running",
+            "count": 1,
+            "marks": {
+              "devil": 6,
+              "faith": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "hungry",
+        "title": "{devil} is hungry",
+        "line": "Feed me. I am not picky.",
+        "ways": [
+          {
+            "id": "obey",
+            "do": "Beat 20 monsters while it is awake",
+            "check": "kill while awakenUntil > now",
+            "count": 20,
+            "marks": {
+              "devil": 10
+            }
+          },
+          {
+            "id": "bargain",
+            "do": "Bargain: only those who hurt people",
+            "check": "12 undead or raiders, awake",
+            "count": 12,
+            "marks": {
+              "devil": 6,
+              "love": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "worth_waking",
+        "title": "Something worth waking for",
+        "line": "Do not wake me for sheep.",
+        "ways": [
+          {
+            "id": "obey",
+            "do": "Beat one beast of rank A or better while it is awake",
+            "check": "kill, BeastWillDrops.rankOf",
+            "count": 1,
+            "marks": {
+              "devil": 10
+            }
+          },
+          {
+            "id": "bargain",
+            "do": "Bargain: bring a friend",
+            "check": "same, a friend within 32 blocks",
+            "count": 1,
+            "marks": {
+              "devil": 6,
+              "love": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "show_me_off",
+        "title": "{devil} wants to be seen",
+        "line": "Use all of me. Not the same trick again.",
+        "ways": [
+          {
+            "id": "obey",
+            "do": "Use 3 different devil arts, 5 times each",
+            "check": "art used",
+            "count": 15,
+            "marks": {
+              "devil": 10
+            }
+          },
+          {
+            "id": "bargain",
+            "do": "Bargain: never on animals or villagers",
+            "check": "same, none of them hit",
+            "count": 15,
+            "marks": {
+              "devil": 6,
+              "love": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "leave_me",
+        "title": "{devil} wants silence",
+        "line": "Twenty minutes. Can you be nobody for twenty minutes?",
+        "ways": [
+          {
+            "id": "obey",
+            "do": "Play 20 minutes without waking it",
+            "check": "online time, no awakening, no art",
+            "count": 1200,
+            "marks": {
+              "devil": 10
+            }
+          },
+          {
+            "id": "bargain",
+            "do": "Bargain: work meanwhile",
+            "check": "same, and finish one board mission",
+            "count": 1,
+            "marks": {
+              "devil": 6,
+              "faith": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "show_me_worlds",
+        "title": "{devil} is bored",
+        "line": "I have seen this hill. Show me another one.",
+        "ways": [
+          {
+            "id": "obey",
+            "do": "Wake it in two different dimensions",
+            "check": "awakening started, dimension id",
+            "count": 2,
+            "marks": {
+              "devil": 10
+            }
+          },
+          {
+            "id": "bargain",
+            "do": "Bargain: wake it beside Moss and hurt nobody for 30 seconds",
+            "check": "awake within 8 blocks of Moss, no damage dealt",
+            "count": 1,
+            "marks": {
+              "devil": 6,
+              "love": 4
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

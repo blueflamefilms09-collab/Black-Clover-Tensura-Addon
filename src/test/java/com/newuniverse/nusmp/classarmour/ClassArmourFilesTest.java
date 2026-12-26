@@ -21,8 +21,8 @@ class ClassArmourFilesTest {
     void everySetIsComplete() throws Exception {
         JsonObject lang = JsonParser.parseString(Files.readString(ASSETS.resolve("lang/en_us.json"))).getAsJsonObject();
         String engravings = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/item/ArmorEngravings.java"));
-        assertEquals(12, ClassArmourRules.SETS.size());
-        assertEquals(12, ClassArmourRules.SETS.stream().map(ClassArmourRules.Set::bonus).distinct().count(), "each set has its own bonus");
+        assertEquals(18, ClassArmourRules.SETS.size());
+        assertEquals(18, ClassArmourRules.SETS.stream().map(ClassArmourRules.Set::bonus).distinct().count(), "each set has its own bonus");
         for (var s : ClassArmourRules.SETS) {
             var geo = JsonParser.parseString(Files.readString(ASSETS.resolve("gacha_armour/class_" + s.id() + ".geo.json"))).getAsJsonObject().getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
             Set<String> bones = StreamSupport.stream(geo.getAsJsonArray("bones").spliterator(), false).map(b -> b.getAsJsonObject().get("name").getAsString()).collect(Collectors.toSet());

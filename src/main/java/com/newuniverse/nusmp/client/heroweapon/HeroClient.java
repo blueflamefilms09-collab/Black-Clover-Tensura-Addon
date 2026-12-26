@@ -20,7 +20,7 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * Why: the one client entry point of the hero weapons (the keybinds, the HUD, the look of a summoned weapon, the payload receivers of the core), called once from
  * the mod constructor's client block; it also starts the forms and curse client parts so that the mod constructor has one line. The core's client part is: the
- * five keys ({@link HeroKeysClient}), the HUD layer ({@link HeroHud}) and its client config {@code nusmp/nusmp-heroweapon-client.toml}, the client's copy of the bond
+ * five keys ({@link HeroKeysClient}), the HUD layer ({@link HeroHud}) and its client config {@code anime_multiverse/heroweapon-client.toml}, the client's copy of the bond
  * ({@link ClientHeroBond}, filled by the payload handlers and forgotten at logout), the real names of the keys for the tooltip, and the two model predicates the
  * art needs: {@code blocking} on the Legendary Shield (set while the guard is up) and {@code pull} / {@code pulling} on the Legendary Bow, exactly as vanilla
  * names them, so a weapon's item model may switch its display transforms with an {@code overrides} entry. {@code FormsClient} and {@code CurseClient} are
@@ -30,7 +30,7 @@ public final class HeroClient {
     private HeroClient() {}
 
     public static void init(IEventBus modBus) {
-        HeroWeaponSystem.modContainer().registerConfig(ModConfig.Type.CLIENT, HeroClientConfig.SPEC, "nusmp/nusmp-heroweapon-client.toml");
+        HeroWeaponSystem.modContainer().registerConfig(ModConfig.Type.CLIENT, HeroClientConfig.SPEC, "anime_multiverse/heroweapon-client.toml");
         modBus.addListener(HeroKeysClient::register);
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerBelowAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "hud_dock_begin"), (g, d) -> com.newuniverse.nusmp.client.hud.HudDock.begin()));   // 5.0.0: the panel column starts empty every frame
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "hero_hud"), HeroHud::render));

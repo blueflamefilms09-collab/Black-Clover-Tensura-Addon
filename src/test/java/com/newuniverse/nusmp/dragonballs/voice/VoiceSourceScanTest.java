@@ -96,11 +96,11 @@ class VoiceSourceScanTest {
         String cmd = code(DB.resolve("DbCommands.java"));
         assertTrue(cmd.contains("Commands.literal(\"say\")") && cmd.contains("SpeechBridge.heard") && cmd.contains("hasPermission(2)"), "the relay is an operator command");
         String boot = code(DB.resolve("DbBoot.java"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER, DbVoiceConfig.SPEC, \"nusmp/nusmp-dbvoice-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER, DbVoiceConfig.SPEC, \"anime_multiverse/dbvoice-server.toml\""));
         assertTrue(boot.contains("DbVoiceSelfTests.register()"));
         String cfg = Files.readString(VOICE.resolve("DbVoiceConfig.java"));
         for (String k : List.of("\"enabled\"", "\"whisperCounts\"", "\"maxListeners\"", "\"modelPath\"", "\"matchTolerance\"")) assertTrue(cfg.contains(k), k);
-        assertTrue(cfg.contains("\"config/nusmp/vosk-model\"") && cfg.contains("b.push(\"voice\")"));
+        assertTrue(cfg.contains("\"config/anime_multiverse/vosk-model\"") && cfg.contains("b.push(\"voice\")"));
     }
 
     @Test

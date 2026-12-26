@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.mixin;
 
 import com.newuniverse.nusmp.dungeon.DungeonGuard;
+import com.newuniverse.nusmp.wizard.tower.TowerSite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -19,6 +20,6 @@ public abstract class LevelChunkGuardMixin {
     @Inject(method = "setBlockState(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)Lnet/minecraft/world/level/block/state/BlockState;",
             at = @At("HEAD"), cancellable = true, require = 0)
     private void anime_multiverse$guardChunkWrite(BlockPos pos, BlockState state, boolean moved, CallbackInfoReturnable<BlockState> cir) {
-        if (DungeonGuard.refusesSet(((LevelChunk) (Object) this).getLevel(), pos, state)) cir.setReturnValue(null);
+        if (DungeonGuard.refusesSet(((LevelChunk) (Object) this).getLevel(), pos, state) || TowerSite.refuses(((LevelChunk) (Object) this).getLevel(), pos)) cir.setReturnValue(null);
     }
 }

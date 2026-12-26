@@ -115,7 +115,7 @@ class SquareBugAssetsTest {
         int loop = src.indexOf("for (Batch b : sorted)");
         assertTrue(loop > 0);
         String body = src.substring(loop, src.indexOf("for (Batch b : order)", loop));
-        for (String need : new String[]{"RenderSystem.setShader(", "RenderSystem.setShaderColor(1f, 1f, 1f, 1f)", "RenderSystem.depthMask(false)", "RenderSystem.disableCull()", "RenderSystem.enableDepthTest()",
+        for (String need : new String[]{"RenderSystem.setShader(", "RenderSystem.setShaderColor(1f, 1f, 1f, 1f)", "RenderSystem.depthMask(b.blend == VfxBlend.SOLID)", "RenderSystem.disableCull()", "RenderSystem.enableDepthTest()",
                 "RenderSystem.setShaderTexture(0, tex)", "b.blend.apply()", "guard(b.texture, b.blend)"})
             assertTrue(body.contains(need), "each batch must set " + need + " itself, inside the loop");
         assertFalse(body.contains("RenderSystem.setShaderTexture(0, b.texture)"), "the bound texture must be the guarded one");

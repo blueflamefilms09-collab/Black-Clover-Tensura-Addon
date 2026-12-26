@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.realm;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why (5.33.0): the switches of the realm gates, server side because they change what happens in the world ({@code nusmp/nusmp-realms-server.toml}, section {@code [realms]}). Plain
+ * Why (5.33.0): the switches of the realm gates, server side because they change what happens in the world ({@code anime_multiverse/realms-server.toml}, section {@code [realms]}). Plain
  * {@code define} / {@code defineInRange} only, every reader goes through {@link #get}, which answers the default while the spec is not loaded yet.
  */
 public final class RealmConfig {

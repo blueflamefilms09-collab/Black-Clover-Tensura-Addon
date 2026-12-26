@@ -73,6 +73,8 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `grimoire.received` | magic id lower case (what the Java side sends) | ceremony / altar grant (multiverse/Ceremony) |
 | `grimoire.kingdom` | clover, spade, heart or diamond (extra key requested by the data side) | same moment as grimoire.received, one event per grant (extra key) |
 | `grimoire.opened` | - | grimoire GUI open (GrimoireItem) |
+| `grimoire.fused` | magic id of the grimoire | two attributes fused into one grimoire (GrimoireAcceptance.applyFusion) |
+| `grimoire.turned` | magic id of the grimoire | the open grimoire turns to another spell (GrimoireSummon.flip) |
 | `ceremony.completed` | - | multiverse/Ceremony after the grimoire is handed over |
 | `spell.cast` | magic id = MagicType name lower case (flame, black_oil, world_tree ...) | GrimoireBook.castPage success path |
 | `spell.cast.signature` | magic id | same, when the page is a signature page |
@@ -80,6 +82,11 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `page.unlocked` | page id (e.g. thread_trap, paladin_conversion) | multiverse/MasteryPages when a page opens |
 | `mastery.max` | - | mastery bar reaches 100% |
 | `wizard.questionnaire` | - | wizard/Questionnaire finished |
+| `tower.letter` | none | the Grimoire Summons told the way to the great tower (wizard/GrimoireSummonsItem) |
+| `tower.found` | none | the player walked into the great tower's hall (wizard/tower/TowerLife) |
+| `tower.secret` | none | the player opened the hidden chest at the top of the great tower (wizard/tower/TowerLife) |
+| `tower.choice` | full, chosen or fate | the grimoire of the Tower Wizard's choice has arrived (wizard/WizardSystem.settle) |
+| `tower.fate` | small, medium or big | Fate pays its gift (wizard/TowerGift.give) |
 | `relic.obtained` | relic id | first time a relic item is in the player's inventory |
 | `relic.equipped` | - | a relic is worn or wielded |
 | `relic.grade` | grade lower case: normal special rare unique legend god genesis | when a relic of that grade is obtained |
@@ -111,6 +118,8 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `butoh.dance` | - | butoh/ButohDance start |
 | `song.sung` | - | song/SongTicker first pulse |
 | `corpse.raised` | - | corpse/Corpses |
+| `nameless.great` | - | arc/nameless/NamelessReward (a great fight against Nameless was paid) |
+| `hall.relic` | - | hall/HallServer (a relic was chosen in the hall) |
 | `nameless.ascend` | - | arc/nameless/JeanQuest (Jean carries the player to the Floating Island) |
 | `paladin.converted` | - | soul/Paladins |
 | `rouge.saved` | - | thread/RougeFateEvents |

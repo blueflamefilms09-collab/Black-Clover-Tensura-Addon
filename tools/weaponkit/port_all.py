@@ -7,7 +7,9 @@ from multiprocessing import get_context
 from all_run import *
 from PIL import Image
 
-MESH, SKIN = os.path.join(V.A, "weapon_meshes"), os.path.join(V.A, "textures/entity/weapon"); OLD = "classic_relic"
+MESH, SKIN = os.path.join(V.A, "weapon_meshes"), os.path.join(V.A, "textures/entity/weapon")
+OLD_MESH, OLD_SKIN = (os.path.join(V.A.replace("src/main", "src/classic"), d, "classic_relic") for d in ("weapon_meshes", "textures/entity/weapon"))      # 7.54.0: the old looks are in the add-on Classic Looks
+KEPT = ("waxing_moonblade", "waning_moonblade")                           # the Gacha lane's pair, approved by name, stays
 STATES = ("_pull1", "_pull2", "_pull3", "_charged", "_spent")
 #            recipe units -> sideways stretch, quarter turn (the back of the hand on +x), so that the cuff is as wide as the arm
 WORN = {"vassal_claw": (1.0, False), "vassal_gauntlet": (.86, True), "black_sword_greed_gauntlets": (1.15, False), "black_sword_greed_gauntlets_left": (1.15, False)}
@@ -29,14 +31,14 @@ kit_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 def move(i):
     """The look the game showed until now goes to classic_relic (only once; the up / vu upgrade files stay where they are)."""
     for n in [i] + [i + s for s in STATES]:
-        src, sz, dst = os.path.join(MESH, n + ".txt"), os.path.join(V.A, "weapon_meshes_sz", n + ".txt"), os.path.join(MESH, OLD, n + ".txt")
+        src, sz, dst = os.path.join(MESH, n + ".txt"), os.path.join(V.A, "weapon_meshes_sz", n + ".txt"), os.path.join(OLD_MESH, n + ".txt")
         if not os.path.exists(src) or os.path.exists(dst): continue
         os.replace(sz if os.path.exists(sz) else src, dst)
     for s in [t + g for t in STATES for g in ("", "_glow")]:               # a draw state's own old skin would be drawn on the new mesh
-        a, b = os.path.join(SKIN, i + s + ".png"), os.path.join(SKIN, OLD, i + s + ".png")
+        a, b = os.path.join(SKIN, i + s + ".png"), os.path.join(OLD_SKIN, i + s + ".png")
         if os.path.exists(a) and not os.path.exists(b): os.replace(a, b)
     for s in ("", "_glow") + ("_prism_glow",) * (i == "shishou"):
-        a, b = os.path.join(SKIN, i + s + ".png"), os.path.join(SKIN, OLD, i + s + ".png")
+        a, b = os.path.join(SKIN, i + s + ".png"), os.path.join(OLD_SKIN, i + s + ".png")
         if not os.path.exists(b):
             if os.path.exists(a): os.replace(a, b)
             else: Image.new("RGBA", (16, 16)).save(b)                     # it had no glow: a blank one, so the new glow is never drawn on the old mesh
@@ -130,7 +132,7 @@ def port(i):
         for q in ids: layer_of[id(w.q[q])] = None if w.q[q][1] == 2 and tuple(np.ravel(w.q[q][4])) in solid else 3 + n      # the turning group draws its own glow
     base = [(q[0], layer_of.get(id(q), q[1]), *q[2:]) for q in w.q]; base = [q for q in base if q[1] is not None]
     if i == "valkyrie_drill_lance": base = [q for q in base if not q[0].startswith("drill")] + [q for q in base if q[0].startswith("drill")]
-    states = [""] + [s for s in STATES if os.path.exists(os.path.join(MESH, OLD, i + s + ".txt"))]; most = 0
+    states = [""] + [s for s in STATES if os.path.exists(os.path.join(OLD_MESH, i + s + ".txt"))]; most = 0
     for st in states:
         w.q = base; qs = ranged(w, i, st) if cls in ("bow", "crossbow") else base
         out = ["# made by tools/weaponkit/port_all.py", "place %.5f %.5f %.3f %.6f %.3f" % tuple(old["place"]), "gripxyz %.3f %.3f %.3f" % tuple(grip), "orient manual",
@@ -156,7 +158,7 @@ def port(i):
 
 
 if __name__ == "__main__":
-    pick = [a[6:].split(",") for a in sys.argv if a.startswith("--ids=")]; ids = pick[0] if pick else sorted(RS)
+    pick = [a[6:].split(",") for a in sys.argv if a.startswith("--ids=")]; ids = [i for i in (pick[0] if pick else sorted(RS)) if i not in KEPT]
     for i in ids: move(i)
     with get_context("fork").Pool(os.cpu_count()) as pool: got = pool.map(port, ids, 2)
     print(len(got), "written, most quads", max(g[1] for g in got), "| with turning pieces", sum(g[3] > 0 for g in got), "| extra draw states", sum(g[2] - 1 for g in got))

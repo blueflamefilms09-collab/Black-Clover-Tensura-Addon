@@ -537,7 +537,7 @@ public final class PuzzleInstance {
         for (int i = 0; i < f.more().size(); i++) {
             MutableComponent a = Component.literal("  [" + (char) ('A' + i) + "] ").append(Component.translatableWithFallback(PuzzleText.langKey(f.more().get(i)), PuzzleText.en(f.more().get(i))));
             a.setStyle(Style.EMPTY.withColor(ChatFormatting.YELLOW).withUnderlined(true)
-                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/nusmp_puzzle pick " + id + " " + askSeq + " " + i))
+                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/anime_multiverse_puzzle pick " + id + " " + askSeq + " " + i))
                     .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, common("pickHint"))));
             for (ServerPlayer p : inside) send(p, a, false);
         }

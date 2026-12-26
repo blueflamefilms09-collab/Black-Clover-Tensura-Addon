@@ -46,7 +46,7 @@ def prologue(reg):
         "Some mages carry more than one. Receive five grimoires over your journeys.", deps=["ceremony"],
         tasks=[T.adv("start/five_grimoires")], rewards=[R.xp(40), R.loot("magic_cache")])
     c.q("wizard", "The Tower Wizard", (3, 2), "minecraft:book", "step", "Ask him anything",
-        "A wizard waits at the top of every Grimoire Tower. He keeps the library of the Multiverse and asks the questions that decide "
+        "A wizard waits in every Grimoire Tower. He keeps the library of the Multiverse and asks the questions that decide "
         "which magic is yours. Find a tower and speak to him.", deps=["grimoire"], tasks=[T.adv("start/meet_wizard")])
     c.q("questionnaire", "The Wizard's Questions", (4, 2), "minecraft:enchanted_book", "step", "Your born magic",
         "Answer every question. Your answers do not pick your magic; they let the wizard see which magic you already are.",
@@ -423,7 +423,7 @@ def squads(reg):
         "A grimoire from each of the four kingdoms. Rare, and a little suspicious.", deps=["k_clover", "k_spade", "k_heart", "k_diamond"],
         tasks=[T.adv("world/all_kingdoms")], rewards=[R.xp(300), R.loot("legend_trophy")], optional=True)
     c.q("library", "Grimoire Library", (1, 7), "minecraft:lectern", "step", "The library dimension",
-        "Enter the Grimoire Library dimension, where the wizards keep their books.", deps=["kingdoms"], tasks=[T.dim("anime_multiverse:grimoire_library")])
+        "Enter the Grimoire Library dimension, where the wizards keep their books. The Tower Wizard takes you there: sneak and right-click him.", deps=["kingdoms"], tasks=[T.dim("anime_multiverse:grimoire_library")])
     c.q("dream", "The Dream World", (2.5, 7), "minecraft:glow_ink_sac", "step", "Dream Magic's place",
         "Enter the Dream dimension.", deps=["kingdoms"], tasks=[T.dim("anime_multiverse:dream")])
     c.q("codex", "Compat Codex", (4, 7), "anime_multiverse:compat_codex", "side", "Cross-mod arts",

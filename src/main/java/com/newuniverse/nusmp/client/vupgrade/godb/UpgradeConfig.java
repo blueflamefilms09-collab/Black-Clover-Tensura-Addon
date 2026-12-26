@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.vupgrade.godb;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client options of the visual upgrade of the God melee weapons (release 1.102.0, slice god_melee_b): config/nusmp-visualupgrade-god_melee_b-client.toml.
+ * Client options of the visual upgrade of the God melee weapons (release 1.102.0, slice god_melee_b): config/anime_multiverse-visualupgrade-god_melee_b-client.toml.
  * {@code visual.upgrade} (default true) draws the nine upgraded weapons (the new meshes, skins, passes, orbiting pieces, swing trail and ambient particles); off draws every one
  * of them exactly as before 1.102.0 (the old meshes are still shipped). {@code visual.guiModel} (default off, the sprite stays the inventory icon) shows the new 3D model in the
  * inventory, tilted. {@code visual.particles} switches only the ambient particle layers. Registered from {@link GodBUpgrade#init}.
@@ -21,7 +21,7 @@ public final class UpgradeConfig {
         GUI_MODEL = b.comment("Show the upgraded 3D model, tilted, in the inventory slot instead of the flat sprite (the sprite stays the default icon).")
                 .define("guiModel", false);
         PARTICLES = b.comment("The ambient particle layers of the upgraded weapons (motes, a halo ring, sparks along the blade, a pool of light at the feet, a flare at the hand, a light shaft, rare flares). "
-                        + "They follow the effect quality and the client particle budget of nusmp/nusmp-performance-client.toml; off = none (the models and their glow stay).")
+                        + "They follow the effect quality and the client particle budget of anime_multiverse/performance-client.toml; off = none (the models and their glow stay).")
                 .define("particles", true);
         b.pop();
         SPEC = b.build();

@@ -8,7 +8,7 @@ and checked by Python and plain-Java tests (see "Checks").
 | Thing | Where | What it is |
 |---|---|---|
 | Data pack | `tools/compat/multiverse_x_tensura_no_index/` (source), `docs/compat/multiverse_x_tensura_no_index.zip` (built) | Loot and tags that join this mod and Tensura No Index. |
-| Built-in copy | `src/main/resources/resourcepacks/nusmp_tni_compat/`, `compat/CompatPacks.java` | The same pack inside the jar, offered (and switched on) only when `tensuranoindex` is loaded. |
+| Built-in copy | `src/main/resources/resourcepacks/anime_multiverse_tni_compat/`, `compat/CompatPacks.java` | The same pack inside the jar, offered (and switched on) only when `tensuranoindex` is loaded. |
 | Compatibility Codex | `compat/CompatBook.java` (text), `CompatCodexItem.java` + `CompatItems.java` (the grimoire-style item `anime_multiverse:compat_codex`), `client/compat/CompatCodexScreen.java` (its screen), `CompatBookItem.java` (the old written book, kept as the fallback), `CompatCommand.java` | A grimoire-style book in the creative tab, `/multiverse compat book` (gives it), `/multiverse compat book written` (the old vanilla written book) and `/multiverse compat status` (live list in chat). |
 
 Rebuild the pack and its copy: `python tools/compat/build_compat_pack.py` (add `--check` to only validate). The build is deterministic.
@@ -16,7 +16,7 @@ Rebuild the pack and its copy: `python tools/compat/build_compat_pack.py` (add `
 
 ## Install the data pack
 
-- With both mods and this jar: nothing to do. The jar adds the pack `mod/nusmp_tni_compat` itself.
+- With both mods and this jar: nothing to do. The jar adds the pack `mod/anime_multiverse_tni_compat` itself.
 - Standalone: put `multiverse_x_tensura_no_index.zip` (do not unzip it) into `<world>/datapacks/`, `/reload`, check `/datapack list`.
   Pick one of the two, not both (the modifiers would be listed twice).
 
@@ -57,7 +57,7 @@ Read against this repo, it does not do what its wiki page says:
 4. Its tag is in `data/tensura/tags/entity_types/`; 1.21 reads `entity_type`. Ignored.
 5. Its 15 codex skills have no reader here.
 
-Ours leaves that pack alone, uses other ids (`nusmp_tni_compat:*`), and writes the tag where Minecraft reads it. If that mod fixes its pack later,
+Ours leaves that pack alone, uses other ids (`anime_multiverse_tni_compat:*`), and writes the tag where Minecraft reads it. If that mod fixes its pack later,
 chests get two independent low-chance rolls; delete `library_chests.json` from ours then. Tag overlap is harmless.
 
 ## In-jar registration (for the lead)

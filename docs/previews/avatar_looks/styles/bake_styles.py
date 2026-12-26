@@ -100,3 +100,6 @@ for f in glob.glob(os.path.join(GEO, "pmx_avatar_*.geo.json")):
     keep = [c for c in head["cubes"] if span(c)[1][1] <= LINE + .3] if head else []
     if keep: bones.append({"name": "head_hat", "pivot": head["pivot"], "cubes": keep})
     json.dump(d, open(f, "w"), separators=(",", ":")); convert(f, f)
+
+import bake_sway as J, make_hair_sway as H
+for n, (_, strands) in H.STYLES.items(): J.joints(fname(n), strands, H.RIDES.get(n, {}))

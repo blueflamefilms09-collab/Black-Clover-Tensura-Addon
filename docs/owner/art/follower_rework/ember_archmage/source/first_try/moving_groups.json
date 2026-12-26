@@ -1,0 +1,130 @@
+{
+ "side_locks": {
+  "bone": "x_head",
+  "cubes": [
+   3,
+   6
+  ],
+  "file": "ember_archmage_parts"
+ },
+ "hair_1": {
+  "bone": "x_head",
+  "cubes": [
+   7,
+   9
+  ],
+  "file": "ember_archmage_parts"
+ },
+ "hair_2": {
+  "bone": "x_head",
+  "cubes": [
+   10,
+   12
+  ],
+  "file": "ember_archmage_parts"
+ },
+ "hair_3": {
+  "bone": "x_head",
+  "cubes": [
+   13,
+   15
+  ],
+  "file": "ember_archmage_parts"
+ },
+ "hair_4": {
+  "bone": "x_head",
+  "cubes": [
+   16,
+   18
+  ],
+  "file": "ember_archmage_parts"
+ },
+ "hair_5": {
+  "bone": "x_head",
+  "cubes": [
+   19,
+   21
+  ],
+  "file": "ember_archmage_parts"
+ },
+ "crown": {
+  "bone": "x_head",
+  "cubes": [
+   22,
+   27
+  ],
+  "file": "ember_archmage_parts"
+ },
+ "fledgling": {
+  "bone": "x_body",
+  "cubes": [
+   0,
+   9
+  ],
+  "file": "ember_archmage_parts"
+ },
+ "loin": {
+  "bone": "armorBody",
+  "cubes": [
+   6,
+   6
+  ],
+  "file": "ember_archmage_armour"
+ },
+ "plume_1": {
+  "bone": "armorBody",
+  "cubes": [
+   7,
+   8
+  ],
+  "file": "ember_archmage_armour"
+ },
+ "plume_2": {
+  "bone": "armorBody",
+  "cubes": [
+   9,
+   10
+  ],
+  "file": "ember_archmage_armour"
+ },
+ "plume_3": {
+  "bone": "armorBody",
+  "cubes": [
+   11,
+   12
+  ],
+  "file": "ember_archmage_armour"
+ },
+ "plume_4": {
+  "bone": "armorBody",
+  "cubes": [
+   13,
+   14
+  ],
+  "file": "ember_archmage_armour"
+ },
+ "plume_5": {
+  "bone": "armorBody",
+  "cubes": [
+   15,
+   16
+  ],
+  "file": "ember_archmage_armour"
+ },
+ "chains": {
+  "bone": "armorBody",
+  "cubes": [
+   17,
+   18
+  ],
+  "file": "ember_archmage_armour"
+ },
+ "sleeve_tails": {
+  "bone": "armorRightArm+armorLeftArm",
+  "cubes": [
+   5,
+   5
+  ],
+  "file": "ember_archmage_armour"
+ }
+}

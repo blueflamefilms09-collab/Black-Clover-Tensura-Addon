@@ -41,6 +41,8 @@ public class KitUniqueSkill extends NUSkill {
     public Kit kit() { return kit; }
     public Row row() { return row; }
 
+    /** The attack a mode of the wheel stands for. */
+    public Active attack(int mode) { return at(mode); }
     private Active at(int mode) { return wheel.get(Math.floorMod(mode, wheel.size())); }
 
     @Override public int getModes(ManasSkillInstance i) { return wheel.size(); }

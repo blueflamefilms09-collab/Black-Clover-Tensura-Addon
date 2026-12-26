@@ -96,7 +96,7 @@ public final class ClientShot {
         }
     }
 
-    private static void say(String s) { LOG.info("[clientshot] {}", s); }
+    static void say(String s) { LOG.info("[clientshot] {}", s); }
 
     private static void tick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
@@ -126,6 +126,7 @@ public final class ClientShot {
         }
         joinedTicks++;
         Player p = mc.player;
+        if (tailMove != null) tailCamera(mc, p);
         if (wait > 0) {
             wait--;
             keepClear(mc);
@@ -182,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 400 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 420 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -303,6 +304,11 @@ public final class ClientShot {
                 stage = 16;
                 wait = 4;
             }
+            case 540 -> {                                                                    // the follower looks and their move effects (commit token [shot-looks])
+                int next = LookShot.next(mc);
+                if (next < 0) stage = 16;
+                wait = Math.max(0, next);
+            }
             case 60 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.setScreen(pactScreen(0, false)); stage = 61; wait = 40; }      // Silver Tongue scroll: every page once (commit token [shot-pact])
             case 61 -> { shot(mc, "pact_0_home"); mc.setScreen(pactScreen(1, false)); stage = 62; wait = 40; }
             case 62 -> { shot(mc, "pact_1_desk"); mc.setScreen(pactScreen(2, false)); stage = 63; wait = 40; }
@@ -311,7 +317,7 @@ public final class ClientShot {
             case 65 -> { shot(mc, "pact_4_home_mephisto"); mc.setScreen(pactScreen(1, true)); stage = 66; wait = 40; }
             case 66 -> { shot(mc, "pact_5_desk_mephisto"); mc.setScreen(null); stage = 99; wait = 10; }
             // ---- the big relic redesign (commit token [shot-relics]): every remade item before a dark wall, 28 a page, then a picked few in the hands of armour stands and of the player, bows and crossbows drawn
-            case 400 -> {
+            case 600 -> {
                 keepClear(mc);
                 mc.options.hideGui = true;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -324,15 +330,15 @@ public final class ClientShot {
                 mc.options.fov().set(60);
                 relicY = p.getBlockY() + 40;
                 relicRun(mc, p, "time set noon", "gamerule doDaylightCycle false", "gamemode spectator @s", "tp @s 0.5 " + relicY + " 0.5 0 0", "fill -16 " + (relicY - 9) + " 12 17 " + (relicY + 12) + " 12 minecraft:gray_concrete");
-                stage = 401;
+                stage = 601;
                 wait = 80;
             }
-            case 401 -> {
+            case 601 -> {
                 if (relicPage * 28 >= relicIds.size()) {
                     relicRun(mc, p, "kill @e[tag=relicshot]", "fill -8 " + (relicY - 1) + " -4 8 " + (relicY - 1) + " 8 minecraft:gray_concrete", "tp @s 0.5 " + relicY + " 0.5 0 0", "gamemode creative @s");
                     mc.options.fov().set(50);
                     relicPage = 0;
-                    stage = 403;
+                    stage = 603;
                     wait = 40;
                     break;
                 }
@@ -342,23 +348,23 @@ public final class ClientShot {
                             + "right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[.8f,.8f,.8f]},item:{id:\"anime_multiverse:%s\",count:1}}", 0.5 + 2.6 * (3 - k % 7), relicY + 1.62 + 2.7 * (1.5 - k / 7), relicIds.get(relicPage * 28 + k)));
                 relicRun(mc, p, run.toArray(new String[0]));
                 say("relics page " + (relicPage + 1) + ": " + String.join(" ", relicIds.subList(relicPage * 28, Math.min(relicIds.size(), relicPage * 28 + 28))));
-                stage = 402;
+                stage = 602;
                 wait = 40;
             }
-            case 402 -> { shot(mc, String.format(java.util.Locale.ROOT, "relics_page%02d", ++relicPage)); stage = 401; wait = 2; }
-            case 403 -> {
-                if (relicPage * 5 >= RELIC_HELD.length) { relicRun(mc, p, "kill @e[tag=relicshot]", "clear @s", "gamerule nusmpGodOfOrder false", "item replace entity @s inventory.0 with minecraft:arrow 64"); relicPage = 0; stage = 405; wait = 20; break; }
+            case 602 -> { if (relicOld) { shot(mc, "relics_old_looks"); stage = 615; wait = 10; break; } shot(mc, String.format(java.util.Locale.ROOT, "relics_page%02d", ++relicPage)); stage = 601; wait = 2; }
+            case 603 -> {
+                if (relicPage * 5 >= RELIC_HELD.length) { relicRun(mc, p, "kill @e[tag=relicshot]", "clear @s", "gamerule animeMultiverseGodOfOrder false", "item replace entity @s inventory.0 with minecraft:arrow 64"); relicPage = 0; stage = 605; wait = 20; break; }
                 java.util.List<String> run = new java.util.ArrayList<>(List.of("kill @e[tag=relicshot]"));
                 for (int k = 0; k < 5 && relicPage * 5 + k < RELIC_HELD.length; k++)
                     run.add(String.format(java.util.Locale.ROOT, "summon minecraft:armor_stand %.2f %d 5.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[250f,0f],Tags:[\"relicshot\"],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:%s\",count:1},{}]}",
                             0.5 + 2.1 * (2 - k), relicY, RELIC_HELD[relicPage * 5 + k]));
                 relicRun(mc, p, run.toArray(new String[0]));
-                stage = 404;
+                stage = 604;
                 wait = 40;
             }
-            case 404 -> { shot(mc, String.format(java.util.Locale.ROOT, XBOWS ? "relics_xbow_held%02d" : "relics_held%02d", ++relicPage)); stage = 403; wait = 2; }
-            case 405 -> {
-                if (relicPage >= RELIC_USED.length) { mc.options.hideGui = false; stage = 6; wait = 10; System.exit(0); }
+            case 604 -> { shot(mc, String.format(java.util.Locale.ROOT, XBOWS ? "relics_xbow_held%02d" : "relics_held%02d", ++relicPage)); stage = 603; wait = 2; }
+            case 605 -> {
+                if (relicPage >= RELIC_USED.length) { if (XBOWS) System.exit(0); stage = 611; wait = 10; break; }
                 mc.options.keyUse.setDown(false);
                 p.stopUsingItem();
                 relicRun(mc, p, "item replace entity @s weapon.mainhand with anime_multiverse:" + RELIC_USED[relicPage]);
@@ -366,24 +372,49 @@ public final class ClientShot {
                 mc.options.hideGui = false;                                                      // the hand is not drawn with the screen hidden
                 mc.gui.getChat().clearMessages(false);
                 mc.options.fov().set(70);
-                stage = 406;
+                stage = 606;
                 wait = 30;
             }
-            case 406 -> {
+            case 606 -> {
                 boolean sand = !XBOWS && RELIC_USED[relicPage].equals("zogratis_hourglass");
                 long at = mc.level.getGameTime() % 264;                                         // its first picture is taken while the glass turns over (240 ticks of sand, 24 to turn)
                 if (sand && (at < 249 || at > 253)) { wait = 1; break; }
-                shot(mc, usedName() + "_1"); boolean use = !sand && (!XBOWS || !RELIC_USED[relicPage].endsWith(LOADED)); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
-            case 407 -> { shot(mc, usedName() + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 408; wait = 6; }
-            case 408 -> {
+                shot(mc, usedName() + "_1"); boolean use = !sand && (!XBOWS || !RELIC_USED[relicPage].endsWith(LOADED)); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 607; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
+            case 607 -> { shot(mc, usedName() + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 608; wait = 6; }
+            case 608 -> {
                 shot(mc, usedName() + "_3");
-                if (XBOWS && !RELIC_USED[relicPage].endsWith(LOADED)) { stage = 409; wait = 24; break; }              // hold on until it is loaded
-                mc.options.keyUse.setDown(false); relicPage++; stage = 405; wait = 10;
+                if (XBOWS && !RELIC_USED[relicPage].endsWith(LOADED)) { stage = 609; wait = 24; break; }              // hold on until it is loaded
+                mc.options.keyUse.setDown(false); relicPage++; stage = 605; wait = 10;
             }
-            case 409 -> { mc.options.keyUse.setDown(false); stage = 410; wait = 10; }
-            case 410 -> { say("relics: " + RELIC_USED[relicPage] + " loaded after holding the button: " + net.minecraft.world.item.CrossbowItem.isCharged(p.getMainHandItem())); relicPage++; stage = 405; wait = 2; }
+            case 609 -> { mc.options.keyUse.setDown(false); stage = 610; wait = 10; }
+            case 610 -> { say("relics: " + RELIC_USED[relicPage] + " loaded after holding the button: " + net.minecraft.world.item.CrossbowItem.isCharged(p.getMainHandItem())); relicPage++; stage = 605; wait = 2; }
+            case 611 -> {                                                                    // the katana on the hip: put away, drawn; then page 1 once more with the old looks
+                mc.options.keyUse.setDown(false);
+                p.stopUsingItem();
+                relicRun(mc, p, "clear @s", "item replace entity @s hotbar.0 with minecraft:stick", "item replace entity @s hotbar.1 with anime_multiverse:demon_slasher_katana");
+                p.getInventory().selected = 0;
+                mc.options.hideGui = true;
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                mc.options.fov().set(40);
+                stage = 612;
+                wait = 50;
+            }
+            case 612 -> { say("relics: on the hip " + com.newuniverse.nusmp.item.SheathSync.WORN.get(p.getId())); shot(mc, "relics_sheath_1_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 613; wait = 10; }
+            case 613 -> { shot(mc, "relics_sheath_2_front"); p.getInventory().selected = 1; stage = 614; wait = 30; }
+            case 614 -> {
+                shot(mc, "relics_sheath_3_drawn");
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.options.fov().set(60);
+                com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(true);
+                relicOld = true;
+                relicPage = 0;
+                relicRun(mc, p, "gamemode spectator @s", "fill -8 " + (relicY - 1) + " -4 8 " + (relicY - 1) + " 8 minecraft:air", "tp @s 0.5 " + relicY + " 0.5 0 0");
+                stage = 601;
+                wait = 40;
+            }
+            case 615 -> { com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(false); System.exit(0); }
             // ---- every remade weapon in the hands of four armour stands: left side, front, back, right side (commit token [shot-stands]); the pictures stay in the run's client-shots artifact
-            case 420 -> {
+            case 1320 -> {
                 keepClear(mc);
                 mc.getWindow().setWindowed(1920, 1080);
                 mc.options.hideGui = true;
@@ -391,17 +422,17 @@ public final class ClientShot {
                 relicIds = remadeItems(mc);
                 relicIds.addAll(REMADE_EARLIER);
                 relicY = p.getBlockY() + 40;
-                relicRun(mc, p, "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule nusmpGodOfOrder false", "difficulty peaceful", "gamemode spectator @s", "tp @s 3000.5 " + relicY + " 0.5 0 0");                                      // four of one relic would call the God of Order
+                relicRun(mc, p, "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule animeMultiverseGodOfOrder false", "difficulty peaceful", "gamemode spectator @s", "tp @s 3000.5 " + relicY + " 0.5 0 0");                                      // four of one relic would call the God of Order
                 relicPage = 0;
-                stage = 423;
+                stage = 1323;
                 wait = 200;
             }
-            case 423 -> {
+            case 1323 -> {
                 relicRun(mc, p, "fill 2984 " + (relicY - 9) + " 12 3017 " + (relicY + 12) + " 12 minecraft:white_concrete", "fill 2984 " + (relicY - 1) + " 2 3017 " + (relicY - 1) + " 12 minecraft:light_gray_concrete");
-                stage = 421;
+                stage = 1321;
                 wait = 60;
             }
-            case 421 -> {
+            case 1321 -> {
                 if (relicPage >= relicIds.size()) System.exit(0);
                 String id = relicIds.get(relicPage);
                 boolean small = SMALL_CLASSES.contains(weaponClass(mc, id));                            // a dagger is looked at from closer than a greatsword
@@ -415,10 +446,10 @@ public final class ClientShot {
                         small && !"dagger".equals(weaponClass(mc, id)) && !"crossbow".equals(weaponClass(mc, id)) ? "0f,1f" : small || "bow".equals(weaponClass(mc, id)) ? "-0.3827f,0.9239f" : "-0.9239f,0.3827f", small ? 1.1 : 1.8, small ? 1.1 : 1.8, small ? 1.1 : 1.8, id));      // the weapon itself, large; long ones lie level so they fit
                 relicRun(mc, p, run.toArray(new String[0]));
                 standTries = 0;
-                stage = 422;
+                stage = 1322;
                 wait = 8;
             }
-            case 422 -> {
+            case 1322 -> {
                 int ready = 0;
                 for (var en : mc.level.entitiesForRendering())
                     if (en instanceof net.minecraft.world.entity.decoration.ArmorStand s && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getMainHandItem().getItem()).getPath().equals(relicIds.get(relicPage))) ready++;
@@ -426,7 +457,7 @@ public final class ClientShot {
                 if (ready != 4) say("stands: " + relicIds.get(relicPage) + " held by " + ready + " of 4");
                 shot(mc, "stand_" + relicIds.get(relicPage));
                 relicPage++;
-                stage = 421;
+                stage = 1321;
                 wait = 1;
             }
             case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
@@ -453,6 +484,164 @@ public final class ClientShot {
             }
             case 308 -> { speak(mc, p, "GIANT"); stage = 309; wait = 50; }
             case 309 -> { shot(mc, "neworder_7_giant"); stage = 99; wait = 10; }
+            case 400 -> {                                                                    // the Black Cat race: ears and tail, the black thunder, the dagger and the small Shinso display (commit token [shot-blackcat])
+                onServer(mc, p, sp -> {
+                    var cmd = sp.createCommandSourceStack().withPermission(2);
+                    for (String c : new String[]{"gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "difficulty normal", "clear @s", "kill @e[type=!minecraft:player]", "tp @s ~ ~ ~ 0 0", "blackcat race @s 1"})
+                        sp.server.getCommands().performPrefixedCommand(cmd, c);
+                });
+                mc.setScreen(null);
+                mc.options.hideGui = true;
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                stage = 401; wait = 80;
+            }
+            case 401 -> { onServer(mc, p, sp -> sp.getInventory().clearContent()); serverResync(mc, p); stage = 442; wait = 20; }      // the kit of the first stage: without the resync the client keeps showing it
+            case 442 -> { shot(mc, "blackcat_01_black_cat_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 402; wait = 10; }
+            case 402 -> { shot(mc, "blackcat_02_black_cat_back"); say("blackcat: look " + com.newuniverse.nusmp.blackcat.BlackCatLook.SHOW.get()); onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "blackcat race @s 6")); stage = 403; wait = 120; }
+            case 403 -> { shot(mc, "blackcat_03_sovereign_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 404; wait = 10; }
+            case 404 -> { shot(mc, "blackcat_04_sovereign_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); thunder(mc, p, 0); stage = 405; wait = 8; }
+            case 405 -> { shot(mc, "blackcat_05_awaken_a"); stage = 406; wait = 8; }
+            case 406 -> { shot(mc, "blackcat_06_awaken_b"); stage = 407; wait = 8; }
+            case 407 -> { shot(mc, "blackcat_07_awaken_c"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 408; wait = 40; }
+            case 408 -> { shot(mc, "blackcat_08_aura_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 409; wait = 15; }
+            case 409 -> {
+                shot(mc, "blackcat_09_aura_first_person");
+                onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "summon minecraft:husk ~ ~ ~3 {NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:[\"shot\"],attributes:[{id:\"minecraft:generic.max_health\",base:500}],Health:500f}"));
+                mc.options.hideGui = false;                                          // the hand is part of the first-person picture
+                stage = 410; wait = 30;
+            }
+            case 410 -> { thunder(mc, p, 2); stage = 411; wait = 7; }
+            case 411 -> { shot(mc, "blackcat_10_fang_a"); stage = 412; wait = 6; }
+            case 412 -> { shot(mc, "blackcat_11_fang_b"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); onServer(mc, p, sp -> com.newuniverse.nusmp.blackcat.BlackCat.readyForShot(sp)); stage = 413; wait = 20; }
+            case 413 -> { thunder(mc, p, 2); stage = 414; wait = 8; }
+            case 414 -> { shot(mc, "blackcat_12_fang_third_person"); onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "kill @e[tag=shot]")); stage = 415; wait = 40; }
+            case 415 -> { thunder(mc, p, 1); stage = 416; wait = 5; }
+            case 416 -> {
+                shot(mc, "blackcat_13_step");
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.itemFor(com.newuniverse.nusmp.shishou.ShishouForms.DAGGERS)));
+                mc.options.hideGui = false;
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                stage = 417; wait = 30;
+            }
+            case 417 -> { shot(mc, "blackcat_14_dagger_first_person"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 418; wait = 15; }
+            case 418 -> { shot(mc, "blackcat_15_dagger_third_person"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shinsoNumbers(true); stage = 419; wait = 10; }
+            case 419 -> { shot(mc, "blackcat_16_display_new"); mc.getToasts().clear(); shinsoNumbers(false); stage = 420; wait = 10; }
+            case 420 -> { shot(mc, "blackcat_17_display_old"); shinsoNumbers(true); stage = 421; wait = 10; }
+            case 421 -> {                                                                    // the race skills: charges, mark, dodge, roar, prowl, domain, and their page in Tensura's skill menu
+                onServer(mc, p, sp -> {
+                    sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+                    com.newuniverse.nusmp.blackcat.BlackCat.readyForShot(sp);
+                });
+                stage = 422; wait = 45;
+            }
+            case 422 -> { shot(mc, "blackcat_18_charges_first_person"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 423; wait = 25; }
+            case 423 -> { shot(mc, "blackcat_19_charges_third_person"); catShot(mc, p, "foe"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 424; wait = 20; }
+            case 424 -> { catShot(mc, p, "mark"); stage = 425; wait = 6; }
+            case 425 -> { shot(mc, "blackcat_20_predators_mark"); stage = 426; wait = 25; }
+            case 426 -> { catShot(mc, p, "reflex"); stage = 427; wait = 5; }
+            case 427 -> { shot(mc, "blackcat_21_reflex_first_person"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 428; wait = 20; }
+            case 428 -> { catShot(mc, p, "reflex"); stage = 429; wait = 6; }
+            case 429 -> { shot(mc, "blackcat_22_reflex_third_person"); stage = 430; wait = 20; }
+            case 430 -> { catShot(mc, p, "roar"); stage = 431; wait = 12; }
+            case 431 -> { shot(mc, "blackcat_23_roar_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 432; wait = 40; }
+            case 432 -> { catShot(mc, p, "roar"); stage = 433; wait = 14; }
+            case 433 -> { shot(mc, "blackcat_24_roar_front"); stage = 434; wait = 40; }
+            case 434 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 435; wait = 20; }
+            case 435 -> { shot(mc, "blackcat_27_domain_a"); stage = 436; wait = 6; }
+            case 436 -> { shot(mc, "blackcat_28_domain_b"); stage = 437; wait = 6; }
+            case 437 -> { shot(mc, "blackcat_29_domain_c"); catShot(mc, p, "prowl"); stage = 438; wait = 8; }
+            case 438 -> { shot(mc, "blackcat_25_prowl_closes"); stage = 439; wait = 50; }
+            case 439 -> {
+                shot(mc, "blackcat_26_prowl_gone");
+                onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "kill @e[tag=shot]"));
+                mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.getToasts().clear();
+                skillPage(mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType.INTRINSIC, "sovereigns_domain");
+                stage = 440; wait = 60;                                                      // Tensura fades its page in over a number of frames
+            }
+            case 440 -> { shot(mc, "blackcat_30_menu_intrinsic"); skillPage(mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType.EXTRA, "shadow_prowl"); stage = 441; wait = 60; }
+            case 441 -> { shot(mc, "blackcat_31_menu_extra"); mc.setScreen(null); stage = 99; wait = 10; }
+            case 500 -> {      // the people of the great tower and their grimoires (commit token [shot-tower])
+                mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); towerCmd(mc, p, "gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "clear @s", "kill @e[type=!minecraft:player]", "fill ~-12 200 ~-12 ~12 200 ~12 minecraft:smooth_stone", "tp @s ~ 201 ~ 0 0"); stage = 501; wait = 60; }
+            case 501 -> { towerCmd(mc, p, "multiverse tower mages"); stage = 502; wait = 40; }
+            case 502 -> { shot(mc, "tower_01_all"); towerCmd(mc, p, "tp @s ~3.2 ~ ~2.2 0 0"); stage = 503; wait = 20; }
+            case 503 -> { shot(mc, "tower_02_a_to_d_front"); towerCmd(mc, p, "tp @s ~-6.4 ~ ~ 0 0"); stage = 504; wait = 20; }
+            case 504 -> { shot(mc, "tower_03_e_to_h_front"); towerCmd(mc, p, "tp @s ~ ~ ~5.6 180 0"); stage = 505; wait = 20; }
+            case 505 -> { shot(mc, "tower_04_e_to_h_back"); towerCmd(mc, p, "tp @s ~6.4 ~ ~ 180 0"); stage = 506; wait = 20; }
+            case 506 -> { shot(mc, "tower_05_a_to_d_back"); towerCmd(mc, p, "tp @s ~4.6 ~ ~-2.8 90 0"); stage = 507; wait = 20; }
+            case 507 -> { shot(mc, "tower_06_side"); towerCmd(mc, p, "tp @s ~-7.8 ~ ~-5 0 0", "multiverse tower mages reading"); stage = 508; wait = 60; }
+            case 508 -> { shot(mc, "tower_07_reading_all"); towerCmd(mc, p, "tp @s ~3.2 ~ ~2.2 0 0"); stage = 509; wait = 20; }
+            case 509 -> { shot(mc, "tower_08_reading_a_to_d"); towerCmd(mc, p, "tp @s ~-6.4 ~ ~ 0 0"); stage = 510; wait = 20; }
+            case 510 -> { shot(mc, "tower_09_reading_e_to_h"); towerCmd(mc, p, "tp @s ~3.2 ~ ~5.6 180 0"); stage = 511; wait = 20; }
+            case 511 -> { shot(mc, "tower_10_reading_back"); towerCmd(mc, p, "tp @s ~-0.6 ~ ~-4.6 -38 12"); stage = 515; wait = 20; }
+            case 515 -> { shot(mc, "tower_14_reading_near"); towerCmd(mc, p, "kill @e[type=!minecraft:player]", "multiverse wizard spawn", "tp @s ~ ~ ~-3 0 0"); stage = 512; wait = 30; }
+            case 512 -> { shot(mc, "tower_11_wizard_front"); towerCmd(mc, p, "tp @s ~3 ~ ~3 90 0"); stage = 513; wait = 20; }
+            case 513 -> { shot(mc, "tower_12_wizard_side"); towerCmd(mc, p, "tp @s ~-3 ~ ~3 180 0"); stage = 514; wait = 20; }
+            case 514 -> { shot(mc, "tower_13_wizard_back"); towerCmd(mc, p, "kill @e[type=!minecraft:player]", "time set midnight", "tp @s ~ ~ ~ 0 -8", "multiverse wizard arrival @s fire four_leaf"); stage = 516; wait = 14; }
+            case 516 -> { shot(mc, "tower_15_light_gathers"); stage = 517; wait = 22; }                    // 7.56.0: the grimoire of light
+            case 517 -> { shot(mc, "tower_16_light_flies"); stage = 518; wait = 24; }
+            case 518 -> { shot(mc, "tower_17_light_opens"); stage = 519; wait = 22; }
+            case 519 -> { shot(mc, "tower_18_light_enters"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); towerCmd(mc, p, "multiverse wizard arrival @s water heart"); stage = 1400; wait = 64; }
+            case 1400 -> { shot(mc, "tower_19_light_from_behind"); stage = 99; wait = 10; }
+            case 520 -> {      // items that were invisible in the hand (commit token [shot-held])
+                mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); towerCmd(mc, p, "gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "clear @s", "kill @e[type=!minecraft:player]", "fill ~-12 200 ~-12 ~12 200 ~12 minecraft:smooth_stone", "tp @s ~ 201 ~ 0 0"); stage = 521; wait = 60; }
+            case 521 -> { towerCmd(mc, p, "summon minecraft:armor_stand ~4.5 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:dark_master_staff\",count:1},{}]}", "summon minecraft:armor_stand ~2.7 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:death_gaze\",count:1},{}]}", "summon minecraft:armor_stand ~0.9 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:elders_spear\",count:1},{}]}", "summon minecraft:armor_stand ~-0.9 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:nameless_sceptre\",count:1},{}]}", "summon minecraft:armor_stand ~-2.7 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:lokis_scepter\",count:1},{}]}", "summon minecraft:armor_stand ~-4.5 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:black_bull_robe\",count:1},{}]}"); stage = 522; wait = 40; }
+            case 522 -> { shot(mc, "held_01_stands"); towerCmd(mc, p, "kill @e[type=!minecraft:player]", "give @s anime_multiverse:dark_master_staff", "give @s anime_multiverse:death_gaze", "give @s anime_multiverse:elders_spear", "give @s anime_multiverse:nameless_sceptre", "give @s anime_multiverse:lokis_scepter", "give @s anime_multiverse:black_bull_robe"); mc.options.hideGui = false; stage = 523; wait = 30; }
+            case 523 -> { p.getInventory().selected = 0; stage = 524; wait = 20; }
+            case 524 -> { shot(mc, "held_02_dark_master_staff"); stage = 525; wait = 5; }
+            case 525 -> { p.getInventory().selected = 1; stage = 526; wait = 20; }
+            case 526 -> { shot(mc, "held_03_death_gaze"); stage = 527; wait = 5; }
+            case 527 -> { p.getInventory().selected = 2; stage = 528; wait = 20; }
+            case 528 -> { shot(mc, "held_04_elders_spear"); stage = 529; wait = 5; }
+            case 529 -> { p.getInventory().selected = 3; stage = 530; wait = 20; }
+            case 530 -> { shot(mc, "held_05_nameless_sceptre"); stage = 531; wait = 5; }
+            case 531 -> { p.getInventory().selected = 4; stage = 532; wait = 20; }
+            case 532 -> { shot(mc, "held_06_lokis_scepter"); stage = 533; wait = 5; }
+            case 533 -> { p.getInventory().selected = 5; stage = 534; wait = 20; }
+            case 534 -> { shot(mc, "held_07_black_bull_robe"); stage = 535; wait = 5; }
+            case 535 -> { mc.setScreen(new InventoryScreen(p)); stage = 536; wait = 20; }
+            case 536 -> { shot(mc, "held_08_inventory"); stage = 99; wait = 10; }
+            case 700 -> {                                                                    // the Black Cat tail in motion, seen from the side, with the display on: Tensura's portrait draws the player a second time (token [shot-cattail])
+                onServer(mc, p, sp -> {
+                    var cmd = sp.createCommandSourceStack().withPermission(2);
+                    for (String c : new String[]{"gamemode survival @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule fallDamage false", "weather clear", "clear @s", "kill @e[type=!minecraft:player]", "tp @s ~ ~ ~ 0 0", "blackcat race @s 6"})
+                        sp.server.getCommands().performPrefixedCommand(cmd, c);
+                });
+                serverResync(mc, p); mc.setScreen(null); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.options.setCameraType(CameraType.FIRST_PERSON);
+                tailMove = "still"; stage = 701; wait = 70;
+            }
+            case 701 -> { shot(mc, "cattail_01_still"); tailMove = "run"; stage = 702; wait = 25; }
+            case 702 -> { shot(mc, "cattail_02_run"); stage = 703; wait = 5; }
+            case 703 -> { shot(mc, "cattail_03_run"); tailMove = "still"; stage = 704; wait = 3; }
+            case 704 -> { shot(mc, "cattail_04_stop"); tailMove = "still"; stage = 705; wait = 25; }
+            case 705 -> { tailMove = "turn"; stage = 706; wait = 8; }
+            case 706 -> { shot(mc, "cattail_05_turn"); stage = 707; wait = 10; }
+            case 707 -> { shot(mc, "cattail_06_turn"); tailMove = "still"; stage = 708; wait = 30; }
+            case 708 -> { p.setDeltaMovement(0, 0.42, 0); stage = 709; wait = 3; }
+            case 709 -> { shot(mc, "cattail_07_jump"); stage = 710; wait = 30; }
+            case 710 -> { p.setPos(p.getX(), p.getY() + 40, p.getZ()); stage = 711; wait = 22; }
+            case 711 -> { shot(mc, "cattail_08_fall"); stage = 712; wait = 50; }
+            case 712 -> { p.setYRot(0); p.setYHeadRot(0); p.setYBodyRot(0); tailMove = "sneak"; stage = 713; wait = 15; }
+            case 713 -> { shot(mc, "cattail_09_sneak"); tailMove = "back"; stage = 714; wait = 20; }
+            case 714 -> { shot(mc, "cattail_10_back"); tailMove = "still"; mc.setCameraEntity(p); onServer(mc, p, sp -> { sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "summon minecraft:horse ~ ~ ~ {NoAI:1b,Tame:1b,Tags:[\"shot\"]}"); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "ride @s mount @e[tag=shot,limit=1]"); }); stage = 715; wait = 40; }
+            case 715 -> { shot(mc, "cattail_11_ride"); tailCommands(mc, p, "ride @s dismount", "kill @e[tag=shot]", "item replace entity @s armor.chest with minecraft:elytra"); stage = 716; wait = 30; }
+            case 716 -> { shot(mc, "cattail_12_elytra_still"); tailMove = "back"; stage = 717; wait = 10; }
+            case 717 -> { shot(mc, "cattail_13_elytra_back"); tailCommands(mc, p, "tp @s ~ ~90 ~ 0 0"); tailMove = "still"; stage = 718; wait = 8; }
+            case 718 -> { tailMove = "glide"; stage = 719; wait = 30; }
+            case 719 -> { shot(mc, "cattail_14_glide"); tailMove = "glideback"; stage = 720; wait = 12; }
+            case 720 -> { shot(mc, "cattail_15_glide_back"); tailMove = "dive"; stage = 721; wait = 14; }
+            case 721 -> { shot(mc, "cattail_16_dive"); tailMove = "still"; stage = 722; wait = 80; }
+            case 722 -> { p.setXRot(0); tailCommands(mc, p, "item replace entity @s armor.chest with air", "effect give @s water_breathing 60 0 true", "fill ~-6 ~ ~-3 ~4 ~7 ~28 minecraft:water", "tp @s ~ ~3 ~ 0 0"); stage = 723; wait = 25; }
+            case 723 -> { shot(mc, "cattail_17_float"); tailMove = "swim"; stage = 724; wait = 25; }
+            case 724 -> { shot(mc, "cattail_18_swim"); tailMove = "swimback"; stage = 725; wait = 12; }
+            case 725 -> { shot(mc, "cattail_19_swim_back"); tailMove = "still"; tailCommands(mc, p, "tp @s ~30 -60 ~ 0 0"); stage = 726; wait = 30; }
+            case 726 -> { tailCommands(mc, p, "fill ~-1 ~1 ~-2 ~1 ~1 ~14 minecraft:glass"); stage = 727; wait = 30; }     // a gap one block high: the game itself makes the player crawl
+            case 727 -> { shot(mc, "cattail_20_crawl_still"); say("cattail: crawling " + p.isVisuallySwimming() + ", in water " + p.isInWater()); tailMove = "crawl"; stage = 728; wait = 25; }
+            case 728 -> { shot(mc, "cattail_21_crawl"); tailMove = "crawlback"; stage = 729; wait = 10; }
+            case 729 -> { shot(mc, "cattail_22_crawl_back"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
+            case 800 -> { int w = GrimoireShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the clover grimoires (commit token [shot-grimoires])
+            case 1000 -> { int w = GachaShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the new Gacha menu (commit token [shot-gacha])
+            case 1200 -> { int w = HallShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }       // the Veldanava hall (commit token [shot-veldanava])
+            case 1100 -> { int w = ForgeShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the Soul Forge screen (commit token [shot-forge])
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -549,10 +738,23 @@ public final class ClientShot {
             case 147 -> { shot(mc, "system_avatars_40_group3_hats"); style(mc, p, 180, new int[]{9, 25, 0, 0, 0}, new int[]{4, 27, 0, 0, 0}, new int[]{2, 28, 0, 0, 0}, "HUMAN", "HUMAN", "ELF"); stage = 148; wait = 20; }
             case 148 -> { shot(mc, "system_avatars_41_group3_backs"); style(mc, p, 0, new int[]{4, 29, 0, 0, 0}, new int[]{9, 30, 0, 0, 0}, new int[]{2, 13, 0, 0, 19}, "HUMAN", "HUMAN", "ELF"); stage = 149; wait = 20; }
             case 149 -> { shot(mc, "system_avatars_42_group4"); style(mc, p, 180, new int[]{4, 29, 0, 0, 0}, new int[]{9, 30, 0, 0, 0}, new int[]{17, 7, 0, 0, 18}, "HUMAN", "HUMAN", "HUMAN"); stage = 150; wait = 20; }
-            case 150 -> { shot(mc, "system_avatars_43_group4_backs"); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
+            case 150 -> { shot(mc, "system_avatars_43_group4_backs"); style(mc, p, 0, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, "HUMAN", "HUMAN", "HUMAN"); armour(mc, p, 0, 12, 13, 14); stage = 151; wait = 20; }
+            case 151 -> { shot(mc, "system_avatars_44_armour"); armour(mc, p, 0, 15, 16, 17); stage = 152; wait = 20; }
+            case 152 -> { shot(mc, "system_avatars_45_armour"); armour(mc, p, 180, 12, 13, 14); stage = 153; wait = 20; }
+            case 153 -> { shot(mc, "system_avatars_46_armour_backs"); armour(mc, p, 180, 15, 16, 17); stage = 154; wait = 20; }
+            case 154 -> { shot(mc, "system_avatars_47_armour_backs"); worn(mc, p, 15); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT); stage = 155; wait = 20; }
+            case 155 -> { shot(mc, "system_avatars_48_armour_player"); worn(mc, p, 17); stage = 156; wait = 20; }
+            case 156 -> { shot(mc, "system_avatars_49_armour_player"); worn(mc, p, -1); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); armour(mc, p, 0); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
             case 131 -> { shot(mc, "system_avatars_24_wings_folded"); wingBeat(mc, p); stage = 132; wait = 9; }
             case 132 -> { shot(mc, "system_avatars_25_wings_beat"); stage = 133; wait = 5; }
-            case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 0, new int[5], new int[5], new int[5], "GIANT", "WIGHT", "VAMPIRE"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
+            case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 180, new int[]{9, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{16, 0, 0, 0, 0}, "HUMAN", "HARPY", "ELF"); stage = 159; wait = 70; }
+            case 159 -> { shot(mc, "system_avatars_52_harpy_folded"); stage = 165; wait = 70; }      // the beat before keeps them open 30 ticks, and it stretches 29 of every 180: one of the two pictures shows them folded
+            case 165 -> { shot(mc, "system_avatars_58_harpy_folded"); push(mc, p, .7, .1, 0); wingBeat(mc, p); stage = 160; wait = 6; }
+            case 160 -> { shot(mc, "system_avatars_53_hair_moving"); push(mc, p, 0, .45, 0); stage = 161; wait = 4; }
+            case 161 -> { shot(mc, "system_avatars_54_in_the_air"); stage = 162; wait = 5; }
+            case 162 -> { shot(mc, "system_avatars_55_falling"); style(mc, p, 90, new int[]{9, 0, 0, 0, 0}, new int[]{16, 0, 0, 0, 0}, new int[]{21, 0, 0, 0, 0}, "HUMAN", "HUMAN", "ELF"); push(mc, p, 0, 0, -45); stage = 163; wait = 20; }
+            case 163 -> { shot(mc, "system_avatars_56_looking_up"); style(mc, p, 30, new int[]{8, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{15, 0, 0, 0, 0}, "HUMAN", "HARPY", "ELF"); push(mc, p, 0, 0, 0); stage = 164; wait = 20; }
+            case 164 -> { shot(mc, "system_avatars_57_fronts"); style(mc, p, 0, new int[5], new int[5], new int[5], "GIANT", "WIGHT", "VAMPIRE"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
             case 116 -> { mc.getToasts().clear(); avatarScene(mc, p, AvatarShots::answer); stage = 103; wait = 15; }
             case 103 -> { shot(mc, "system_avatars_1_web"); avatarScene(mc, p, sp -> AvatarShots.maker(sp)); stage = 109; wait = 30; }
             case 109 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.ELF, 0); mc.getToasts().clear(); stage = 113; wait = 15; }
@@ -573,7 +775,16 @@ public final class ClientShot {
             case 122 -> { shot(mc, "system_avatars_16_possessed"); mc.options.setCameraType(CameraType.FIRST_PERSON); avatarScene(mc, p, AvatarShots::home); stage = 123; wait = 30; }
             case 123 -> { shot(mc, "system_avatars_17_core"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::maker); stage = 124; wait = 30; }
             case 124 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.LIZARDMAN, 2); mc.getToasts().clear(); stage = 125; wait = 15; }
-            case 125 -> { shot(mc, "system_avatars_18_essence"); mc.setScreen(null); stage = 99; wait = 10; }
+            case 125 -> { shot(mc, "system_avatars_18_essence"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::project); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 157; wait = 30; }
+            case 157 -> { shot(mc, "system_avatars_50_projected"); avatarScene(mc, p, AvatarShots::project); worn(mc, p, 0); mc.options.hideGui = true; suit = 0; stage = 158; wait = 20; }
+            case 158 -> {                                                                    // every class armour on the player, one after the other
+                shot(mc, "system_avatars_51_worn_" + (suit < 10 ? "0" : "") + suit);
+                boolean more = ++suit < com.newuniverse.nusmp.classarmour.ClassArmourRules.SETS.size();
+                worn(mc, p, more ? suit : -1);
+                if (!more) { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; }
+                stage = more ? 158 : 99;
+                wait = 15;
+            }
             case 20 -> {                                                                     // 7.x: the Shinso System screen with a made-up card, every page once
                 heroReady = false;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -824,12 +1035,15 @@ public final class ClientShot {
         });
     }
 
+    private static int suit;
+
     private static final class AvatarShots {
         static void maker(net.minecraft.server.level.ServerPlayer sp) {
             com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.held(sp).ifPresent(i -> i.getSkill().onPressed(i, sp, 0, 0));
         }
         /** The answer of a button shows on the screen itself. */
         static void answer(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "evolve", 1, ""); }
+        static void project(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "project", 1, ""); }
         static void possess(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "possess", 1, ""); }
         /** Back in your own body, a Genesis Core in the hand. */
         static void home(net.minecraft.server.level.ServerPlayer sp) {
@@ -895,6 +1109,28 @@ public final class ClientShot {
         });
     }
 
+    /** One class armour on the player (below 0: taken off again). */
+    private static void worn(Minecraft mc, Player p, int set) {
+        avatarScene(mc, p, sp -> {
+            if (set >= 0) com.newuniverse.nusmp.classarmour.ClassArmourBoot.wear(sp, com.newuniverse.nusmp.classarmour.ClassArmourRules.SETS.get(set));
+            else for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) if (slot.isArmor()) sp.setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+        });
+    }
+
+    /** Shoves the three on show along the way they face and up, and tips their heads. */
+    private static void push(Minecraft mc, Player p, double along, double up, float pitch) {
+        avatarScene(mc, p, sp -> {
+            for (var i : SHOWN) {
+                var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), i);
+                if (body == null) continue;
+                body.setNoAi(pitch != 0);                         // or it looks straight ahead again at once
+                body.setXRot(pitch);
+                body.setDeltaMovement(net.minecraft.world.phys.Vec3.directionFromRotation(0, body.getYRot()).scale(along).add(0, up, 0));
+                body.hurtMarked = true;
+            }
+        });
+    }
+
     /** The daemon beats its wings while it swings. */
     private static void wingBeat(Minecraft mc, Player p) {
         avatarScene(mc, p, sp -> {
@@ -913,7 +1149,8 @@ public final class ClientShot {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
-                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder")) mc.setScreen(null);
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder") && !(mc.screen instanceof com.newuniverse.nusmp.client.gacha.menu.GachaMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.nameless.hall.HallScreen)
+                && !LookShot.keeps(mc.screen)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {
@@ -950,6 +1187,7 @@ public final class ClientShot {
             "ilmare_gin_the_starlight_silver", "katana_of_carnage", "katana_of_the_crimson_shogun", "kusanagi_the_grass_cutter", "miasma_infused_katana", "selection_hopefuls_bokken", "shadowsteel_katana", "wavebreaker",
             "dagger_of_betrayal", "disintegration_dagger", "goblin_fang_dagger", "rimefang_dagger", "the_dagger_of_many_daggers", "unicorn_dagger", "doom_hammer", "hammer_of_thunderbolts", "ignareths_forge_hammer",
             "starsplitter_hammer", "vanguard_hammer");
+    private static boolean relicOld;
     /** The commit token [shot-crossbows]: the same scene with only the crossbows, held by stands and by the player, empty and loaded. */
     private static final boolean XBOWS = "crossbows".equals(System.getenv("CLIENTSHOT_SCENE"));
     private static final String[] XBOW_IDS = {"bianca", "bolt_thrower", "crossbow_of_swift_death", "dawnpiercer_crossbow", "hyperborean_crossbow", "needler", "warlute"};
@@ -985,9 +1223,47 @@ public final class ClientShot {
         if (mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen h) h.showTab(t);
     }
 
+    private static void towerCmd(Minecraft mc, net.minecraft.world.entity.player.Player p, String... commands) {
+        onServer(mc, p, sp -> { for (String c : commands) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), c); });
+    }
+
     private static void onServer(Minecraft mc, net.minecraft.world.entity.player.Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {
         var server = mc.getSingleplayerServer();
         if (server != null) server.execute(() -> { var sp = server.getPlayerList().getPlayer(p.getUUID()); if (sp != null) what.accept(sp); });
+    }
+
+    /** What the Black Cat does in the tail scene; null = the scene is off. */
+    private static String tailMove;
+
+    private static void tailCommands(Minecraft mc, Player p, String... commands) {
+        onServer(mc, p, sp -> { for (String c : commands) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), c); });
+    }
+
+    /** A camera three blocks beside (or behind) the player, and the movement itself: with another camera the keys do not move the player. */
+    private static void tailCamera(Minecraft mc, Player p) {
+        if ("run".equals(tailMove)) { p.setSprinting(true); p.setYRot(0); p.setDeltaMovement(0, p.getDeltaMovement().y, 0.28); }
+        if ("turn".equals(tailMove)) { p.setYRot(p.getYRot() + 25); p.setYHeadRot(p.getYRot()); p.setYBodyRot(p.getYRot()); }
+        if (tailMove.startsWith("swim")) { p.setSprinting(true); p.setSwimming(true); p.setPose(net.minecraft.world.entity.Pose.SWIMMING); p.setDeltaMovement(0, 0, 0.18); }
+        if (tailMove.startsWith("crawl")) p.setDeltaMovement(0, p.getDeltaMovement().y, 0.1);
+        if (tailMove.startsWith("glide") || "dive".equals(tailMove)) {
+            boolean dive = "dive".equals(tailMove);
+            if (!p.isFallFlying()) { p.startFallFlying(); onServer(mc, p, sp -> sp.startFallFlying()); }
+            p.setXRot(dive ? 60 : 5);
+            p.setDeltaMovement(0, dive ? -0.9 : -0.1, dive ? 0.5 : 0.9);
+        }
+        mc.options.keyShift.setDown("sneak".equals(tailMove));
+        boolean back = tailMove.endsWith("back") || "turn".equals(tailMove), flat = p.isFallFlying() || p.isVisuallySwimming();
+        var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, p.getX() - (back ? 0 : flat ? 3.6 : 3), p.getY() - (flat ? 1.3 : 0.6), p.getZ() - (back ? 3 : flat ? -0.4 : 0.4));
+        cam.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 600));                 // to see under water
+        mc.gui.getChat().clearMessages(false);
+        cam.setYRot(back ? 0 : -90);
+        cam.yRotO = cam.getYRot();
+        cam.setYHeadRot(cam.getYRot());
+        cam.yHeadRotO = cam.yBodyRot = cam.yBodyRotO = cam.getYRot();
+        var v = p.getDeltaMovement();
+        cam.setDeltaMovement(v);
+        cam.xo = cam.xOld = cam.getX() - (p.getX() - p.xo); cam.yo = cam.yOld = cam.getY() - (p.getY() - p.yo); cam.zo = cam.zOld = cam.getZ() - (p.getZ() - p.zo);
+        mc.setCameraEntity(cam);
     }
 
     /** A rule of New Order pressed and held for its full second. */
@@ -999,7 +1275,54 @@ public final class ClientShot {
         });
     }
 
-    private static void shot(Minecraft mc, String name) {
+    /** Presses a mode of Black Thunder on the server, by the skill itself. */
+    private static void thunder(Minecraft mc, net.minecraft.world.entity.player.Player p, int mode) {
+        onServer(mc, p, sp -> {
+            var i = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getSkill(com.newuniverse.nusmp.skill.BlackCatSkills.BLACK_THUNDER.getId()).orElse(null);
+            say("blackcat: mode " + mode + (i == null ? ": the player does NOT have the skill" : " pressed"));
+            if (i != null) com.newuniverse.nusmp.blackcat.BlackCatAwakening.press(sp, i, mode);
+        });
+    }
+
+    /** One moment of the race skills, on the server, by the real skill; only the dodge is shown without its one-in-ten luck. */
+    private static void catShot(Minecraft mc, net.minecraft.world.entity.player.Player p, String what) {
+        onServer(mc, p, sp -> {
+            var cmd = sp.createCommandSourceStack().withPermission(2);
+            var foe = sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, sp.getBoundingBox().inflate(8)).stream().findFirst().orElse(null);
+            var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp);
+            var i = skills.getSkill((what.equals("roar") ? com.newuniverse.nusmp.skill.BlackCatSkills.CELESTIAL_ROAR : com.newuniverse.nusmp.skill.BlackCatSkills.SHADOW_PROWL).getId()).orElse(null);
+            com.newuniverse.nusmp.blackcat.BlackCat.readyForShot(sp);
+            switch (what) {
+                case "foe" -> {
+                    sp.server.getCommands().performPrefixedCommand(cmd, "kill @e[tag=shot]");
+                    sp.server.getCommands().performPrefixedCommand(cmd, "summon minecraft:husk ~ ~ ~2.6 {NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:[\"shot\"],attributes:[{id:\"minecraft:generic.max_health\",base:1000}],Health:1000f}");
+                }
+                case "mark" -> {
+                    if (foe == null) { say("blackcat: no foe"); return; }
+                    for (int n = 0; n < 6; n++) { float hp = foe.getHealth(); foe.invulnerableTime = 0; foe.hurt(sp.damageSources().playerAttack(sp), 10); say("blackcat: hit " + (n + 1) + " of 10 did " + (hp - foe.getHealth())); }
+                }
+                case "reflex" -> com.newuniverse.nusmp.vfx.VfxSpawn.send(sp.serverLevel(), com.newuniverse.nusmp.vfx.VfxShape.CAT_REFLEX, sp.position(), sp.position().add(0, 0, 2.6), 0xFF9650EB, 14, 1.0F);
+                default -> { say("blackcat: " + what + (i == null ? ": the player does NOT have the skill" : " pressed")); if (i != null) i.getSkill().onPressed(i, sp, 0, 0); }
+            }
+        });
+    }
+
+    /** Tensura's own page of one skill type with a race skill picked. */
+    private static void skillPage(Minecraft mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType type, String id) {
+        var s = new io.github.manasmods.tensura.client.screen.AbilitySelectionScreen(io.github.manasmods.tensura.client.screen.AbilityCategoriesScreen.AbilityType.SKILL, type, null);
+        mc.setScreen(s);
+        io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(mc.player).getLearnedSkills().stream().filter(a -> a.getSkillId().getPath().equals(id)).findFirst()   // the page fills its own list only when it draws
+                .ifPresentOrElse(a -> s.selectedAbility = a, () -> say("blackcat: the client does not know " + id));
+    }
+
+    /** The numbers the owner had on screen, in the new small or the old large Shinso display. */
+    private static void shinsoNumbers(boolean compact) {
+        com.newuniverse.nusmp.client.multiverse.MultiverseClientConfig.COMPACT_SHINSO.set(compact);
+        com.newuniverse.nusmp.client.shishou.ShishouClientState.onSync(new com.newuniverse.nusmp.shishou.ShishouNet.Sync(7, 348, 348, 0, 0, 0, 40));
+        com.newuniverse.nusmp.shishou.system.SystemNet.clientHud.accept(new com.newuniverse.nusmp.shishou.system.SystemNet.Hud(1, 5, 10000, false, 60, 0, 0));
+    }
+
+    static void shot(Minecraft mc, String name) {
         try {
             File dir = new File(mc.gameDirectory, "clientshot");
             dir.mkdirs();

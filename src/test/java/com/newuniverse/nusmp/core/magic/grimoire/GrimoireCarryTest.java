@@ -150,4 +150,17 @@ class GrimoireCarryTest {
         assertEquals(1f, GrimoireCarry.sneakStep(0f, true, -1f), EPS);
         assertEquals(0f, GrimoireCarry.sneakStep(1f, false, Float.NaN), EPS);
     }
+
+    /** 7.41.0: an NPC reads with the book in the middle, below its eyes; a small body gets a small book, and the way there starts at the hip. */
+    @Test
+    void anNpcReadsInFrontOfItself() {
+        GrimoireCarry.Pose read = GrimoireCarry.READ.sized(0.5f);
+        assertEquals(0f, read.right());
+        assertEquals(GrimoireCarry.READ.up() / 2, read.up(), 1e-6);
+        assertEquals(GrimoireCarry.READ.scale() / 2, read.scale(), 1e-6);
+        assertEquals(GrimoireCarry.READ.pitch(), read.pitch());
+        assertTrue(GrimoireCarry.READ.up() < 1.4f && GrimoireCarry.READ.scale() < GrimoireCarry.HAND.scale());
+        assertEquals(GrimoireCarry.HIP, GrimoireCarry.trip(true, 0f, GrimoireCarry.HIP, GrimoireCarry.READ));
+        assertEquals(GrimoireCarry.READ.up(), GrimoireCarry.trip(true, GrimoireCarry.TRAVEL_TICKS, GrimoireCarry.HIP, GrimoireCarry.READ).up(), 1e-4);
+    }
 }

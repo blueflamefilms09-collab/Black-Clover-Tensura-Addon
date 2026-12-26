@@ -2,6 +2,8 @@ package com.newuniverse.nusmp.skill;
 
 import com.newuniverse.nusmp.NUConfig;
 import com.newuniverse.nusmp.skill.kit.KitRules;
+import com.newuniverse.nusmp.skill.kit.FollowerElement;
+import com.newuniverse.nusmp.skill.kit.FollowerFx;
 import com.newuniverse.nusmp.skill.kit.KitSpec.Active;
 import com.newuniverse.nusmp.skill.kit.KitSpec.Arch;
 import com.newuniverse.nusmp.skill.kit.KitSpec.Eff;
@@ -11,6 +13,7 @@ import com.newuniverse.nusmp.skill.kit.KitSpec.Row;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.tensura.damage.TensuraDamageTypes;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -64,7 +67,8 @@ public final class KitEngine {
         };
     }
 
-    private static VfxShape shape(Active a) {
+    /** The stock shape of a move (also read by the client for the classic look, {@link FollowerFx#classic}). */
+    public static VfxShape shape(Active a) {
         if (a.vfx() != null && !a.vfx().isEmpty()) {
             try { return VfxShape.valueOf(a.vfx()); } catch (IllegalArgumentException ignored) { /* falls to the default of its shape */ }
         }
@@ -173,6 +177,19 @@ public final class KitEngine {
         }
     }
 
+    /** The approved effect of a move that has one: one packet. False = the move still uses its stock shape. {@code in} = who was hit (or helped). */
+    private static boolean own(ServerLevel level, Active a, LivingEntity caster, LivingEntity aim, Vec3 look, Vec3 point, double range, List<? extends LivingEntity> in, float power) {
+        FollowerFx.Move m = FollowerFx.of(a.id());
+        if (m == null) return false;
+        Vec3 spot = aim == null ? point : new Vec3(point.x, aim.getY(), point.z);
+        try {
+            VfxSpawn.send(level, FollowerFx.payload(m, caster, look, spot, range, in, power));
+        } catch (RuntimeException | LinkageError ignored) {
+            // cosmetic only
+        }
+        return true;
+    }
+
     /** True when a Volley has a foe in sight (checked before the price is paid). */
     static boolean hasTarget(Active a, ServerPlayer p, boolean mastered) {
         return foesNear(p, p.position(), KitRules.range(a, mastered)).stream().anyMatch(p::hasLineOfSight);
@@ -200,8 +217,9 @@ public final class KitEngine {
         switch (a.arch()) {
             case LINE -> {
                 Vec3 to = hand.add(look.scale(range));
-                hurtDir(a, caster, along(caster, hand, to, Math.max(0.6, radius)), dmg, masteryFrac, inst, look);
-                fx(level, shape(a), hand, to, rgbc, 14, 1.0f);
+                List<LivingEntity> in = along(caster, hand, to, Math.max(0.6, radius));
+                hurtDir(a, caster, in, dmg, masteryFrac, inst, look);
+                if (!own(level, a, caster, aim, look, point, range, in, 1.0f)) fx(level, shape(a), hand, to, rgbc, 14, 1.0f);
             }
             case CONE -> {
                 List<LivingEntity> in = new ArrayList<>();
@@ -211,26 +229,28 @@ public final class KitEngine {
                     if (len < 0.01 || d.scale(1.0 / len).dot(look) >= 0.5) in.add(e);
                 }
                 hurtDir(a, caster, in, dmg, masteryFrac, inst, look);
-                fx(level, shape(a), hand, hand.add(look.scale(range)), rgbc, 12, 1.0f);
+                if (!own(level, a, caster, aim, look, point, range, in, 1.0f)) fx(level, shape(a), hand, hand.add(look.scale(range)), rgbc, 12, 1.0f);
             }
             case BURST, PULL -> {
                 List<LivingEntity> in = foesNear(caster, point, radius);
                 hurtAll(a, caster, in, dmg, masteryFrac, inst, null, point, a.arch() == Arch.PULL);
-                fx(level, shape(a), point, point, rgbc, 30, (float) Math.max(1.5, radius));
+                if (!own(level, a, caster, aim, look, point, range, in, (float) Math.max(1.5, radius))) fx(level, shape(a), point, point, rgbc, 30, (float) Math.max(1.5, radius));
             }
             case NOVA -> {
-                hurtAll(a, caster, foesNear(caster, pos, radius), dmg, masteryFrac, inst, null, pos, false);
-                fx(level, shape(a), pos, pos, rgbc, 24, (float) Math.max(1.5, radius));
+                List<LivingEntity> in = foesNear(caster, pos, radius);
+                hurtAll(a, caster, in, dmg, masteryFrac, inst, null, pos, false);
+                if (!own(level, a, caster, aim, look, point, range, in, (float) Math.max(1.5, radius))) fx(level, shape(a), pos, pos, rgbc, 24, (float) Math.max(1.5, radius));
             }
             case DASH -> {
                 Vec3 flat = new Vec3(look.x, Math.max(-0.2, Math.min(0.3, look.y)), look.z).normalize();
                 Vec3 from = pos.add(0, 1.0, 0), to = from.add(flat.scale(range));
-                hurtDir(a, caster, along(caster, from, to, Math.max(1.2, radius)), dmg, masteryFrac, inst, flat);
+                List<LivingEntity> in = along(caster, from, to, Math.max(1.2, radius));
+                hurtDir(a, caster, in, dmg, masteryFrac, inst, flat);
                 caster.setDeltaMovement(flat.scale(mastered ? 2.0 : 1.6).add(0, 0.15, 0));
                 caster.hurtMarked = true;
                 caster.resetFallDistance();
                 caster.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 0, false, false));
-                fx(level, shape(a), from, to, rgbc, 14, 1.0f);
+                if (!own(level, a, caster, aim, look, point, range, in, 1.0f)) fx(level, shape(a), from, to, rgbc, 14, 1.0f);
             }
             case GUARD -> {
                 float ab = KitRules.absorb(a, rankMult);
@@ -243,7 +263,7 @@ public final class KitEngine {
                     if (n++ >= KitRules.MAX_HITS) break;
                     shove(foe, foe.position().subtract(pos), Math.max(0.5, a.knock()), 0.15);
                 }
-                fxFollowing(level, shape(a), caster, rgbc, 40, (float) Math.max(2.0, radius));
+                if (!own(level, a, caster, aim, look, point, range, allies(caster, owner, 0), (float) Math.max(2.0, radius))) fxFollowing(level, shape(a), caster, rgbc, 40, (float) Math.max(2.0, radius));
             }
             case HEAL -> {
                 double share = KitRules.healShare(a, rankMult);
@@ -251,41 +271,47 @@ public final class KitEngine {
                     w.heal((float) (w.getMaxHealth() * share));
                     selfEffect(w, a.self(), a.selfTicks(), a.selfAmp());
                 }
-                fxFollowing(level, shape(a), caster, rgbc, 30, (float) Math.max(2.0, radius));
+                if (!own(level, a, caster, aim, look, point, range, allies(caster, owner, radius), (float) Math.max(2.0, radius))) fxFollowing(level, shape(a), caster, rgbc, 30, (float) Math.max(2.0, radius));
             }
             case BUFF -> {
                 for (LivingEntity w : allies(caster, owner, radius)) selfEffect(w, a.self(), a.selfTicks(), a.selfAmp());
-                fxFollowing(level, shape(a), caster, rgbc, 40, 1.0f);
+                if (!own(level, a, caster, aim, look, point, range, allies(caster, owner, radius), 1.0f)) fxFollowing(level, shape(a), caster, rgbc, 40, 1.0f);
             }
             case CONTROL -> {
                 Vec3 centre = a.range() <= 2.0 ? pos : point;
                 int n = 0;
-                for (LivingEntity foe : foesNear(caster, centre, radius)) {
+                List<LivingEntity> in = foesNear(caster, centre, radius);
+                for (LivingEntity foe : in) {
                     if (n++ >= KitRules.MAX_HITS) break;
                     foeEffect(foe, a.eff(), a.effTicks(), a.effAmp());
-                    if (dmg > 0) deal(caster, foe, dmg, masteryFrac, inst);
+                    if (dmg > 0) deal(a, caster, foe, dmg, masteryFrac, inst);
                     shove(foe, foe.position().subtract(centre), a.knock(), 0.1);
                 }
                 selfEffect(caster, a.self(), a.selfTicks(), a.selfAmp());
-                fx(level, shape(a), centre, centre, rgbc, 30, (float) Math.max(1.5, radius));
+                if (!own(level, a, caster, aim, look, point, range, in, (float) Math.max(1.5, radius))) fx(level, shape(a), centre, centre, rgbc, 30, (float) Math.max(1.5, radius));
             }
             case VOLLEY -> {
+                List<LivingEntity> in = new ArrayList<>();
+                boolean stock = FollowerFx.of(a.id()) == null;
                 int sent = 0, cap = Math.min(KitRules.hits(a), KitRules.MAX_PACKETS - 1);
                 for (LivingEntity foe : foesNear(caster, pos, range)) {
                     if (sent >= cap) break;
                     if (!caster.hasLineOfSight(foe)) continue;
-                    deal(caster, foe, dmg, masteryFrac, inst);
+                    deal(a, caster, foe, dmg, masteryFrac, inst);
                     foeEffect(foe, a.eff(), a.effTicks(), a.effAmp());
                     shove(foe, foe.position().subtract(pos), a.knock(), 0.05);
-                    fx(level, shape(a), hand, foe.getBoundingBox().getCenter(), rgbc, 10, 1.0f);
+                    in.add(foe);
+                    if (stock) fx(level, shape(a), hand, foe.getBoundingBox().getCenter(), rgbc, 10, 1.0f);
                     sent++;
                 }
                 did = sent > 0;
+                if (did && !stock) own(level, a, caster, aim, look, point, range, in, 1.0f);
             }
         }
         if (did) {
             if (a.arch() != Arch.GUARD && a.arch() != Arch.HEAL && a.arch() != Arch.BUFF && a.arch() != Arch.CONTROL) selfEffect(caster, a.self(), a.selfTicks(), a.selfAmp());
-            SkillFx.sound(level, caster.position(), sound(a.arch()), 1.0F, 0.9F);
+            if (!com.newuniverse.nusmp.gacha.FollowerSounds.play(level, caster.position(), a.id(), 1.6F)) SkillFx.sound(level, caster.position(), sound(a.arch()), 1.0F, 0.9F);
+            if (a.id().equals("wtree_the_tree_still_stands")) com.newuniverse.nusmp.gacha.FollowerTree.grow(level, caster, Math.max(200, a.selfTicks()));
         }
         return did;
     }
@@ -300,7 +326,7 @@ public final class KitEngine {
         int n = 0, cap = KitRules.hits(a);
         for (LivingEntity foe : foes) {
             if (n++ >= cap) break;
-            deal(caster, foe, dmg, masteryFrac, inst);
+            deal(a, caster, foe, dmg, masteryFrac, inst);
             foeEffect(foe, a.eff(), a.effTicks(), a.effAmp());
             shove(foe, dir == null ? foe.position().subtract(caster.position()) : dir, a.knock(), a.knock() > 0 ? 0.25 : 0.0);
         }
@@ -310,17 +336,44 @@ public final class KitEngine {
         int n = 0, cap = KitRules.hits(a);
         for (LivingEntity foe : foes) {
             if (n++ >= cap) break;
-            deal(caster, foe, dmg, masteryFrac, inst);
+            deal(a, caster, foe, dmg, masteryFrac, inst);
             foeEffect(foe, a.eff(), a.effTicks(), a.effAmp());
             Vec3 away = foe.position().subtract(centre);
             shove(foe, pull ? away.scale(-1) : away, pull ? Math.max(0.5, a.knock()) : a.knock(), a.knock() > 0 ? 0.25 : 0.0);
         }
     }
 
-    private static void deal(LivingEntity caster, LivingEntity foe, double dmg, double masteryFrac, ManasSkillInstance inst) {
+    private static void deal(Active a, LivingEntity caster, LivingEntity foe, double dmg, double masteryFrac, ManasSkillInstance inst) {
         if (!(dmg > 0)) return;
-        if (caster instanceof ServerPlayer p) SkillDamage.hit(p, foe, dmg, masteryFrac, SkillDamage.Kind.MAGIC, inst);
-        else foe.hurt(caster.damageSources().mobAttack(caster), (float) dmg);
+        var type = elemental(FollowerElement.ofMove(a.id()));
+        if (caster instanceof ServerPlayer p) {
+            if (type == null) SkillDamage.hit(p, foe, dmg, masteryFrac, SkillDamage.Kind.MAGIC, inst);
+            else SkillDamage.hit(p, foe, dmg, masteryFrac, type, inst);
+        } else foe.hurt(type == null ? caster.damageSources().mobAttack(caster) : TensuraDamageTypes.getEntityDamageSource(caster.level(), type, caster), (float) dmg);
+    }
+
+    /** Tensura's damage type of an element, or null for plain magic (and for everything while SERVER {@code followerElements} is off). */
+    private static net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> elemental(FollowerElement e) {
+        if (!com.newuniverse.nusmp.NUConfig.FOLLOWER_ELEMENTS.get()) return null;
+        return switch (e) {
+            case MAGIC -> null;
+            case FIRE -> TensuraDamageTypes.FIRE_ELEMENTAL;
+            case ICE -> TensuraDamageTypes.ICE_ELEMENTAL;
+            case WIND -> TensuraDamageTypes.WIND_ELEMENTAL;
+            case EARTH -> TensuraDamageTypes.EARTH_ELEMENTAL;
+            case LIGHTNING -> TensuraDamageTypes.LIGHTNING_ELEMENTAL;
+            case LIGHT -> TensuraDamageTypes.LIGHT_ELEMENTAL;
+            case DARKNESS -> TensuraDamageTypes.DARKNESS_ELEMENTAL;
+            case SPACE -> TensuraDamageTypes.SPACE_ELEMENTAL;
+            case GRAVITY -> TensuraDamageTypes.GRAVITY_ELEMENTAL;
+            case BLOOD -> TensuraDamageTypes.BLOOD_RAY;
+        };
+    }
+
+    /** The source of a mage's or archer's plain shot: its card's element. */
+    public static net.minecraft.world.damagesource.DamageSource shot(LivingEntity caster, String card) {
+        var type = elemental(FollowerElement.of(card));
+        return type == null ? caster.damageSources().mobAttack(caster) : TensuraDamageTypes.getEntityDamageSource(caster.level(), type, caster);
     }
 
     // ---------------------------------------------------------------- passives

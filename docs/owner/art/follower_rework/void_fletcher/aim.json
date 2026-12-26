@@ -1,0 +1,56 @@
+{
+ "name": "Void Fletcher, new look, bow drawn",
+ "skin": "look/void_fletcher.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   0,
+   76,
+   12
+  ],
+  "arm_l": [
+   80,
+   0,
+   66
+  ],
+  "head": [
+   0,
+   0,
+   -38
+  ],
+  "leg_r": [
+   10,
+   8,
+   0
+  ],
+  "leg_l": [
+   -10,
+   8,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "look/void_fletcher_parts.geo.json",
+   "tex": "look/void_fletcher_parts.png",
+   "glow": "look/void_fletcher_parts_glow.png"
+  },
+  {
+   "geo": "look/void_fletcher_armour.geo.json",
+   "tex": "look/void_fletcher_armour.png",
+   "glow": "look/void_fletcher_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "weapon/nightfalls_reach_pull3.txt",
+   "tex": "weapon/nightfalls_reach.png",
+   "glow": "weapon/nightfalls_reach_glow.png",
+   "length": 1.35,
+   "grip": 0.5,
+   "tilt": -95,
+   "twist": 0
+  }
+ ]
+}

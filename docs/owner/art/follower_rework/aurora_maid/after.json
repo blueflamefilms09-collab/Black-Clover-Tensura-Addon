@@ -1,0 +1,33 @@
+{
+ "name": "AFTER (proposal): Aurora Maid",
+ "skin": "aurora_maid.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   34,
+   38,
+   0
+  ],
+  "arm_l": [
+   88,
+   52,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "aurora_maid_parts.geo.json",
+   "tex": "aurora_maid_parts.png",
+   "glow": "aurora_maid_parts_glow.png"
+  },
+  {
+   "geo": "aurora_maid_armour.geo.json",
+   "tex": "aurora_maid_armour.png",
+   "glow": "aurora_maid_armour_glow.png"
+  }
+ ],
+ "held": [
+  "lantern",
+  "tray"
+ ]
+}

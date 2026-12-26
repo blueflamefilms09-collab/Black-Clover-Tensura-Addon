@@ -114,6 +114,11 @@ public final class AvatarRules {
       return pos(ownerEp) * (ult ? 1.0 : 0.5);
    }
 
+   /** Existence an avatar on Train wins every 5 s by practice alone: slow (about 14 % an hour), so real fights stay the better teacher. */
+   public static double practice(double ownEp) {
+      return Math.max(2, pos(ownEp) * 0.0002);
+   }
+
    /** Stage = how many evolutions the avatar's race has gone through, plus 1 (Tensura tells the build). Kept between 1 and 5. */
    public static int stage(int evolutionsDone) {
       return Math.max(1, Math.min(5, 1 + evolutionsDone));

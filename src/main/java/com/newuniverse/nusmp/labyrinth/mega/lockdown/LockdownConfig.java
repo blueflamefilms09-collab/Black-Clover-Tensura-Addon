@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: every number of the anti-speedrun layer is a taste the owner will want to tune after the first play: which share of the halls lock, how deep into the room a
  * player must stand before it closes, how fast is "too fast", how long the dungeon waits between two ambushes. So none is in code:
- * {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-lockdown-server.toml}, sections {@code [lockdown]} and {@code [ambush]}. Registered by the class itself from
+ * {@code world/serverconfig/anime_multiverse/labyrinth-mega-lockdown-server.toml}, sections {@code [lockdown]} and {@code [ambush]}. Registered by the class itself from
  * {@link LockdownRegistry#init} through the mod container that is active while the mod is being constructed (the pattern of the escape rules' config), so the mod class
  * gains no line. The two switches are independent: {@code lockdown.enabled = false} and {@code ambush.enabled = false} each return the dungeon to how it was. Plain
  * {@code define} / {@code defineInRange}, never {@code defineInList}; every reader answers its default while the spec is not loaded yet.
@@ -106,7 +106,7 @@ public final class LockdownConfig {
     static void register() {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();
-            container.registerConfig(ModConfig.Type.SERVER, SPEC, "nusmp/nusmp-labyrinth-mega-lockdown-server.toml");
+            container.registerConfig(ModConfig.Type.SERVER, SPEC, "anime_multiverse/labyrinth-mega-lockdown-server.toml");
         } catch (RuntimeException | LinkageError e) {
             com.mojang.logging.LogUtils.getLogger().warn("[anime_multiverse] The lockdown config could not be registered ({}); the defaults apply", e.toString());
         }

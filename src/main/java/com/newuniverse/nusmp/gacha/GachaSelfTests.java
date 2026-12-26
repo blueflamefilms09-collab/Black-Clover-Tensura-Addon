@@ -20,6 +20,26 @@ public final class GachaSelfTests {
         SelfTests.register("gacha.trust", GachaSelfTests::trust);
         SelfTests.register("gacha.sub", GachaSelfTests::subordinate);
         SelfTests.register("gacha.stage", GachaSelfTests::stage);
+        SelfTests.register("gacha.menu", GachaSelfTests::menu);
+    }
+
+    /** 7.46.0: the two packets of the new menu carry every prize of the pool and the player's numbers there and back unchanged. */
+    private static Result menu(MinecraftServer server) {
+        var b = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), server.registryAccess());
+        try {
+            for (var e : GachaPool.all()) {
+                var r = new GachaNet.Result(5, -1, 3, "prize", e.stack());
+                GachaNet.Reveal.STREAM_CODEC.encode(b, new GachaNet.Reveal(6, java.util.List.of(r)));
+                var back = GachaNet.Reveal.STREAM_CODEC.decode(b).results().get(0);
+                if (!net.minecraft.world.item.ItemStack.isSameItem(back.stack(), e.stack()) || b.readableBytes() != 0) return Result.fail("the prize " + e.stack() + " does not survive the trip");
+                b.clear();
+            }
+            var more = new GachaNet.More(1, 8, 200, 3, 3.0e12, 4.0e12, 992.5, 2977.5, java.util.List.of(1, 2, 3, 4));
+            var v = new GachaNet.View(true, 6, 163, 135, 1, 2, 3, 1, 47, 5, 6, java.util.List.of(new GachaNet.Slot(-1, 0, false), new GachaNet.Slot(2, 90, true)), true, more);
+            GachaNet.View.STREAM_CODEC.encode(b, v);
+            if (!GachaNet.View.STREAM_CODEC.decode(b).equals(v)) return Result.fail("the numbers of the menu do not survive the trip");
+            return Result.ok(GachaPool.all().size() + " prizes and the menu's numbers survive the trip");
+        } finally { b.release(); }
     }
 
     private static Result run(MinecraftServer server) {
@@ -45,7 +65,7 @@ public final class GachaSelfTests {
         return Result.ok("skill, follower, rates, 47 cards, the item pool (" + entries.size() + " items) and the save form hold");
     }
 
-    /** 6.26.0: a follower is a Tensura subordinate: tamed to its owner, orders flip Tensura's flags both ways, the Moonblade pair is held as fake (untakeable) items. Never added to the world. */
+    /** 6.26.0: a follower is a Tensura subordinate: tamed to its owner, orders flip Tensura's flags both ways, the Moonblade pair is held as fake (untakeable) items. Then it joins the world for a moment: its energy must be within its maximum at once. */
     private static Result subordinate(MinecraftServer server) {
         net.minecraft.server.level.ServerLevel level = server.overworld();
         net.minecraft.server.level.ServerPlayer owner = SelfTests.standIn(level, "gacha_sub", 0.5, 100, 0.5);
@@ -65,8 +85,14 @@ public final class GachaSelfTests {
         if (f.shouldBeSaved()) return Result.fail("a follower must stay unsaved");
         if (!FollowerFlavour.valid() || GachaCards.index("fenrir") != 16) return Result.fail("lines/perks incomplete or Fenrir moved");
         if (f.getMaxHealth() <= 20.0f) return Result.fail("the follower kept the base health");
+        f.moveTo(owner.position());
+        level.addFreshEntity(f);
+        boolean joined = f.isAddedToLevel();
+        var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(f);
+        double aura = ex.getAura(), maxAura = io.github.manasmods.tensura.util.EnergyHelper.getMaxAura(f), magicule = ex.getMagicule(), maxMagicule = io.github.manasmods.tensura.util.EnergyHelper.getMaxMagicule(f);
         f.discard();
-        return Result.ok("a follower is a tamed Tensura subordinate, its orders drive Tensura's flags, the pair is held and nothing is saved");
+        if (joined && (aura > maxAura || magicule > maxMagicule)) return Result.fail("a called follower has more energy than its maximum (Insanity): aura " + aura + "/" + maxAura + ", magicule " + magicule + "/" + maxMagicule);
+        return Result.ok("a follower is a tamed Tensura subordinate, its orders drive Tensura's flags, the pair is held and nothing is saved; " + (joined ? "called with aura " + aura + "/" + maxAura : "energy after the call not checked (chunk not loaded)"));
     }
 
     /** Trust: every gift names a registered skill, the levels are in order, and the follower stays unsaved while trust is saved in the owner's state. */

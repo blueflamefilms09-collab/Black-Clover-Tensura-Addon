@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:iron_ingot"
+    },
+    "T": {
+      "item": "minecraft:mossy_cobblestone"
+    }
+  },
+  "pattern": [
+    "MTM",
+    "M M"
+  ],
+  "result": {
+    "id": "anime_multiverse:stillpeak_boots",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+[23:36:40] [Server thread/INFO] [co.ne.nu.bl.BlackCatLook/]: Black Cat: TR Nightmares ears and tail give way to ours
+[23:37:11] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: look AUTO
+[23:37:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Black Thunder Awakening] has been acquired.
+[23:37:17] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 0 pressed
+[23:37:23] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 2 pressed
+[23:37:25] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 2 pressed
+[23:37:27] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 1 pressed
+[23:37:36] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: hit 1 of 10 did 35.42401
+[23:37:36] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: hit 2 of 10 did 18.30243
+[23:37:36] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: hit 3 of 10 did 18.892822
+[23:37:36] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: hit 4 of 10 did 19.483215
+[23:37:36] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: hit 5 of 10 did 20.073608
+[23:37:36] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: hit 6 of 10 did 20.664001
+[23:37:41] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: roar pressed
+[23:37:43] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: roar pressed
+[23:37:48] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: prowl pressed

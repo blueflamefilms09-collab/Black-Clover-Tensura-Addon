@@ -78,12 +78,19 @@ public final class AvatarGod {
         return AvatarRoster.get(p.server).knows(p.getUUID()) && tryEvolve(p, AvatarPathService.owner(p));
     }
 
+    /** For the Soul Forge screen: everything but the mastery and the price is there. */
+    public static boolean meets(ServerPlayer p) { return AvatarRoster.get(p.server).knows(p.getUUID()) && can(p, AvatarPathService.owner(p), true); }
+
+    private static boolean can(ServerPlayer p, AvatarRoster.Owner o, boolean mastered) {
+        if (o.god || AvatarPossession.possessing(p) || o.projectUntil > 0 || AvatarFocus.focused(p.getUUID())) return false;
+        int best = o.avatars.values().stream().mapToInt(i -> AvatarRules.stage(i.evolutions)).max().orElse(0);
+        return AvatarRules.canEvolve(mastered, AvatarRules.next(o.bought) == null, EnergyHelper.getMaxMagicule(p), best);
+    }
+
     /** Creator mastered, the whole ladder, 2 million max magicule, one avatar evolved twice. Looked at every 5 s. */
     static boolean tryEvolve(ServerPlayer p, AvatarRoster.Owner o) {
         var held = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
-        if (o.god || held.isEmpty() || AvatarPossession.possessing(p) || o.projectUntil > 0 || AvatarFocus.focused(p.getUUID())) return false;
-        int best = o.avatars.values().stream().mapToInt(i -> AvatarRules.stage(i.evolutions)).max().orElse(0);
-        if (AvatarRules.canEvolve(held.get().isMastered(p), AvatarRules.next(o.bought) == null, EnergyHelper.getMaxMagicule(p), best)
+        if (held.isEmpty() || !can(p, o, held.get().isMastered(p))
                 || !com.newuniverse.nusmp.skill.SoulForgeEvolution.ready(p, NUSkills.CREATOR_OF_AVATARS.get(), NUSkills.GOD_OF_AVATARS.get()) || !evolve(p)) return false;
         com.newuniverse.nusmp.skill.SoulForgeEvolution.pay(p, NUSkills.CREATOR_OF_AVATARS.get(), NUSkills.GOD_OF_AVATARS.get());
         return true;
@@ -167,8 +174,17 @@ public final class AvatarGod {
             AvatarPathService.deploy(p, instance, i, own == null ? at : own);
         }
         LEGIONS.put(p.getUUID(), new Legion(System.currentTimeMillis() + LEGION_SECONDS * 1000L, backs));
+        homes(p.server, backs);
         AvatarPathService.say(p, "legion", "Your legion stands with you for %s seconds.", LEGION_SECONDS);
         return true;
+    }
+
+    /** The places they came from stay loaded while the legion stands, so they can go back: at most 12 small areas for 20 s. */
+    private static void homes(MinecraftServer server, List<Back> backs) {
+        for (Back back : backs) {
+            ServerLevel home = back.wasOut ? level(server, back.dimension) : null;
+            if (home != null) AvatarLanding.hold(home, BlockPos.of(back.pos), back.id);
+        }
     }
 
     /** Everyone goes back where it was; where that place is not loaded any more, it stays stored. */
@@ -216,7 +232,8 @@ public final class AvatarGod {
         AvatarPathService.dismiss(p.server, p.getUUID(), i);
         if (!AvatarPathService.deploy(p, instance, i, here, mine)) return false;
         p.stopRiding();
-        p.teleportTo(there, spot.x, spot.y, spot.z, p.getYRot(), p.getXRot());
+        AvatarPossession.moving = true;                                 // nobody follows through this door: they would undo the trade
+        try { p.teleportTo(there, spot.x, spot.y, spot.z, p.getYRot(), p.getXRot()); } finally { AvatarPossession.moving = false; }
         AvatarPathService.say(p, "swapped", "You and %s have traded places.", i.name);
         return true;
     }
@@ -232,9 +249,10 @@ public final class AvatarGod {
         if (data.getLong(LENT_UNTIL) > now) { AvatarPathService.say(p, "lend_busy", "%s already holds a lent power.", to.name); return; }
         if (!com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.spend(instance, p, AvatarRules.POWER_LEND.of(EnergyHelper.getMaxMagicule(p)))) return;
         ListTag lent = new ListTag();
-        for (var s : SkillAPI.getSkillsFrom(b).getLearnedSkills())
-            if (s.getSkill() instanceof Skill t && t.getType() == Skill.SkillType.INTRINSIC && AvatarGrowth.learn(a, s.getSkillId().toString()))
-                lent.add(StringTag.valueOf(s.getSkillId().toString()));
+        AvatarGrowth.gained(a, () -> {
+            for (var s : SkillAPI.getSkillsFrom(b).getLearnedSkills())
+                if (s.getSkill() instanceof Skill t && t.getType() == Skill.SkillType.INTRINSIC) AvatarGrowth.learn(a, s.getSkillId().toString());
+        }).forEach(id -> lent.add(StringTag.valueOf(id)));
         data.put(LENT, lent);
         data.putString(LENT_FAMILY, from.family);
         data.putLong(LENT_UNTIL, now + AvatarRules.LEND_SECONDS * 1000L);
@@ -312,7 +330,9 @@ public final class AvatarGod {
         long now = System.currentTimeMillis();
         for (var e : new ArrayList<>(LEGIONS.entrySet())) {
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-            if (p != null && now >= e.getValue().until) endLegion(p);
+            if (p == null) continue;
+            if (now >= e.getValue().until) endLegion(p);
+            else if (server.getTickCount() % 100 == 0) homes(server, e.getValue().backs);
         }
         for (var e : new ArrayList<>(FACES.entrySet())) {
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());

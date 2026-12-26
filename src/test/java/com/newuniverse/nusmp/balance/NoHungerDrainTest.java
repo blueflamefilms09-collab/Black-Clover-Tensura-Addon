@@ -39,6 +39,7 @@ class NoHungerDrainTest {
     /** file (suffix of the path under src/main/java) -> {setFoodLevel, setSaturation, setExhaustion} calls allowed there, and why each is restorative. */
     private static final Map<String, int[]> WRITERS = Map.ofEntries(
             Map.entry("balance/HungerBan.java", new int[]{1, 1, 1}),                       // the guard's repair: writes back values never worse than the armed reading
+            Map.entry("mana/Heritage.java", new int[]{0, 0, 1}),                          // the Peasant class: gives back part of the exhaustion spent (lowers it)
             Map.entry("dungeon/nexus/relic/ChaliceHandler.java", new int[]{1, 1, 0}),     // the Chalice's stew: raises the food level after a meal of raw meat
             Map.entry("skill/SummonerMoveRunner.java", new int[]{1, 1, 0}),                // the Summoner's Feast move: fills the owner's bar (restores only)
             Map.entry("relics/wave/Wave7Events.java", new int[]{0, 0, 1}),                // the Sentinel's armour: keeps only half of the exhaustion gained (lowers it)

@@ -37,6 +37,11 @@ class PathGuideTest {
         assertEquals("about 450", PathGuide.roughDistance(431));
         assertEquals("The nearest Gateway is about 150 blocks to the east.", PathGuide.gatewayHint(150, 5));
     }
+    @Test void theTowerIsNamedByDirectionAndNeverExactly() {
+        assertEquals("The Grimoire Tower is about 650 blocks to the north-west.", PathGuide.towerHint(-460, -460));
+        assertEquals("You are at the Grimoire Tower. Walk in through the gate.", PathGuide.towerHint(30, 60));
+        assertTrue(PathGuide.steps(0, false, false, 0, 0).get(2).how().contains("/multiverse path tower"));
+    }
     @Test void gatewayStepPointsAtTheCommand() {
         assertTrue(PathGuide.steps(0, false, false, 0, 0).get(1).how().contains("/multiverse path gateway"));
     }

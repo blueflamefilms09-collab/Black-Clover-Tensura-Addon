@@ -1,0 +1,72 @@
+{
+ "ear crystals": {
+  "cubes": {
+   "armorHead": [
+    29,
+    30
+   ]
+  },
+  "turns about": "their upper end",
+  "move": "6 degrees sideways, 34 ticks"
+ },
+ "front locks": {
+  "cubes": {
+   "armorHead": [
+    35,
+    38
+   ]
+  },
+  "turns about": "head, y 30.4",
+  "move": "3 degrees, 66 ticks"
+ },
+ "mane": {
+  "cubes": {
+   "armorHead": [
+    39,
+    57
+   ]
+  },
+  "turns about": "head, y 31.2, z 4.4",
+  "move": "4 degrees back and forth, the side sweeps 5 degrees half a beat later, 70 ticks"
+ },
+ "burning rim": {
+  "cubes": {
+   "armorBody": [
+    0,
+    8
+   ]
+  },
+  "turns about": "0, 33, 7.9",
+  "move": "the eight rim bars turn as one, 45 degrees in 10 s; the black plate stands still"
+ },
+ "hip shards": {
+  "cubes": {
+   "armorBody": [
+    5,
+    7
+   ]
+  },
+  "turns about": "belt, y 12.8",
+  "move": "5 degrees, 40 ticks, one after the other"
+ },
+ "train": {
+  "cubes": {
+   "armorBody": [
+    8,
+    11
+   ]
+  },
+  "turns about": "belt, y 12.6, z 3",
+  "move": "4 degrees, 64 ticks; 18 more to the back when they run"
+ },
+ "hand moon": {
+  "cubes": {
+   "armorLeftArm": [
+    4,
+    6
+   ]
+  },
+  "turns about": "5.6, 11.8, -4.9 (left arm)",
+  "move": "turns once in 8 s and bobs half a pixel"
+ }
+}

@@ -1,9 +1,14 @@
 package com.newuniverse.nusmp.mana;
 
+import com.newuniverse.nusmp.blackclover.GrimoirePages;
 import com.newuniverse.nusmp.blackclover.Kingdom;
+import com.newuniverse.nusmp.multiverse.ClassRules;
+import com.newuniverse.nusmp.multiverse.ClassRules.Effect;
+import com.newuniverse.nusmp.multiverse.MultiverseConfig;
 import com.newuniverse.nusmp.multiverse.MultiverseProfile;
 import com.newuniverse.nusmp.multiverse.Race;
 import com.newuniverse.nusmp.multiverse.SocialClass;
+import com.newuniverse.nusmp.wizard.TowerGift;
 import io.github.manasmods.tensura.registry.attribute.TensuraAttributes;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
@@ -15,10 +20,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodData;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * 1.6.0: what a person of the Black Clover world carries on top of their Tensura stats (the Tensura race, EP, magicules and skills
@@ -131,38 +138,77 @@ public final class Heritage {
         };
     }
 
-    // ---------------------------------------------------------------- social class (1.11.0): a trade, never a tier
-    static List<Mod> socialMods(SocialClass c) {
-        return switch (c) {
-            case ROYALTY -> List.of(add(Attributes.LUCK, 1), add(Attributes.MAX_HEALTH, -2));
-            case NOBLE -> List.of(pct(TensuraAttributes.ABILITY_MASTERY_GAIN, 0.05), add(Attributes.ARMOR, -1));
-            case COMMONER -> List.of(pct(TensuraAttributes.ABILITY_LEARNING_GAIN, 0.05));
-            case PEASANT -> List.of(add(Attributes.MAX_HEALTH, 4), pct(Attributes.MOVEMENT_SPEED, 0.03));
-        };
+    // ---------------------------------------------------------------- social class (1.11.0; the numbers are in multiverse/ClassRules since 7.24.0): a trade, never a tier
+    private static ClassRules.Table classTable() { return MultiverseConfig.classRework() ? ClassRules.loaded() : ClassRules.OLD; }
+
+    private static int classStrength() { return MultiverseConfig.classRework() ? MultiverseConfig.classStrength() : 100; }
+
+    /** The class counts from the day a grimoire accepted the player: before that everybody reads as a Commoner. */
+    public static boolean classCounts(Player p) {
+        return !MultiverseConfig.classRework() || MultiverseProfile.accepted(p) || GrimoirePages.grimoireOf(p).isPresent();
+    }
+
+    /** One effect of the player's class; neutral while the class does not count. */
+    public static double social(Player p, Effect e) {
+        return classCounts(p) ? classTable().get(MultiverseProfile.socialClass(p), e, classStrength()) : e.neutral;
+    }
+
+    /** More EP gained (0.1 = +10 %): the class and Fate's big gift (wizard/TowerGift, 7.25.0), added up. */
+    public static double epGain(Player p) { return social(p, Effect.EP_GAIN) + TowerGift.epGain(p); }
+
+    private static List<Mod> socialMods(Player p) {
+        double ep = epGain(p), regen = social(p, Effect.REGEN);
+        return Stream.of(
+                pct(TensuraAttributes.MAGICULE_GAIN, ep), pct(TensuraAttributes.AURA_GAIN, ep),
+                pct(TensuraAttributes.MAGICULE_REGENERATION_MULTIPLIER, regen), pct(TensuraAttributes.AURA_REGENERATION_MULTIPLIER, regen),
+                pct(TensuraAttributes.ABILITY_MASTERY_GAIN, social(p, Effect.MASTERY_GAIN) + TowerGift.mastery(p)), pct(TensuraAttributes.ABILITY_LEARNING_GAIN, social(p, Effect.LEARNING_GAIN)),
+                add(Attributes.MAX_HEALTH, social(p, Effect.HEALTH)), pct(Attributes.MAX_HEALTH, social(p, Effect.HEALTH_SHARE)),
+                pct(Attributes.MOVEMENT_SPEED, social(p, Effect.SPEED)), add(Attributes.ARMOR, social(p, Effect.ARMOR)), add(Attributes.LUCK, social(p, Effect.LUCK))
+        ).filter(m -> m.amount() != 0).toList();
     }
 
     public static Trait socialTrait(SocialClass c) {
-        return switch (c) {
-            case ROYALTY -> new Trait("spells cost 5% less, +1 luck: magic is a birthright", "-2 max health, 10% fewer gold stars: sheltered, and much is expected");
-            case NOBLE -> new Trait("spells hit 4% harder and cost 3% less, +5% skill mastery gain: schooled", "-1 armor: never learned to take a blow");
-            case COMMONER -> new Trait("+5% skill learning: adaptable", "none");
-            case PEASANT -> new Trait("+4 max health, +3% speed, 10% more gold stars: hard years teach", "spells cost 5% more and hit 4% weaker: no tutors");
+        String[] why = switch (c) {
+            case ROYALTY -> new String[]{"magic is a birthright", "sheltered, and much is expected"};
+            case NOBLE -> new String[]{"schooled", "never learned to take a blow"};
+            case COMMONER -> new String[]{"works hard, learns fast", "no family magic"};
+            case PEASANT -> new String[]{"hard years teach", "no tutors"};
         };
+        String buff = classTable().describe(c, true, classStrength()), debuff = classTable().describe(c, false, classStrength());
+        return new Trait(buff.equals("none") ? buff : buff + ": " + why[0], debuff.equals("none") ? debuff : debuff + ": " + why[1]);
+    }
+
+    public static Trait socialTrait(Player p) {
+        return classCounts(p) ? socialTrait(MultiverseProfile.socialClass(p)) : new Trait("nothing until a grimoire accepts you", "none");
     }
 
     /** Multiplies spell costs. */
-    public static double socialCost(Player p) {
-        return switch (MultiverseProfile.socialClass(p)) { case ROYALTY -> 0.95; case NOBLE -> 0.97; case PEASANT -> 1.05; default -> 1.0; };
-    }
+    public static double socialCost(Player p) { return social(p, Effect.SPELL_COST); }
 
     /** Multiplies spell damage. */
-    public static double socialPower(Player p) {
-        return switch (MultiverseProfile.socialClass(p)) { case NOBLE -> 1.04; case PEASANT -> 0.96; default -> 1.0; };
-    }
+    public static double socialPower(Player p) { return social(p, Effect.SPELL_POWER); }
 
     /** Multiplies the gold stars a mission earns. */
-    public static double starMult(Player p) {
-        return switch (MultiverseProfile.socialClass(p)) { case ROYALTY -> 0.9; case PEASANT -> 1.1; default -> 1.0; };
+    public static double starMult(Player p) { return social(p, Effect.STARS); }
+
+    /** Multiplies a mastery gain that is given as a number: Tensura's mastery attribute does not reach those (the class part is 0 with the old class numbers; Fate's gift is added). */
+    public static double socialMastery(Player p) { return 1.0 + (MultiverseConfig.classRework() ? social(p, Effect.MASTERY_GAIN) : 0) + TowerGift.mastery(p); }
+
+    /** A class that gets hungry slower gets part of the exhaustion spent since the last sample (40 ticks ago) back. Only ever lowers it. */
+    private static void slowHunger(ServerPlayer p) {
+        double use = social(p, Effect.HUNGER);
+        if (use >= 1.0) return;
+        CompoundTag d = data(p);
+        FoodData f = p.getFoodData();
+        float ex = f.getExhaustionLevel();
+        if (d.getInt("HungerTick") == p.tickCount - 40) {                                          // a sample of this life and this login
+            float kept = ClassRules.slowerHunger(d.getInt("HungerFood"), d.getFloat("HungerSat"), d.getFloat("HungerEx"), f.getFoodLevel(), f.getSaturationLevel(), ex, use);
+            if (kept < ex) { ex = kept; f.setExhaustion(kept); }
+        }
+        d.putInt("HungerTick", p.tickCount);
+        d.putInt("HungerFood", f.getFoodLevel());
+        d.putFloat("HungerSat", f.getSaturationLevel());
+        d.putFloat("HungerEx", ex);
     }
 
     // ---------------------------------------------------------------- Tensura's own attributes (multipliers: a percentage of the base)
@@ -225,6 +271,8 @@ public final class Heritage {
     private static final List<Holder<Attribute>> TOUCHED = List.of(Attributes.MAX_HEALTH, Attributes.ATTACK_DAMAGE, Attributes.ARMOR, Attributes.LUCK,
             Attributes.MOVEMENT_SPEED, Attributes.ARMOR_TOUGHNESS, Attributes.KNOCKBACK_RESISTANCE, Attributes.WATER_MOVEMENT_EFFICIENCY);
 
+    private static final int MAX_MODS = 32;
+
     private static ResourceLocation id(int i) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "heritage_" + i); }
 
     // ---------------------------------------------------------------- numbers other systems read
@@ -246,10 +294,16 @@ public final class Heritage {
 
     private static void onPlayerTick0(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 27) return;
+        slowHunger(p);
+        refresh(p);
+    }
+
+    /** Applies the attribute changes when something they depend on changed since the last time. */
+    public static void refresh(ServerPlayer p) {
         Kingdom k = kingdom(p);
         Race b = blood(p);
         ManaLaw.Stage st = ManaLaw.stage(p);
-        String sig = (k == null ? "-" : k.name()) + "|" + (b == null ? "-" : b.name()) + "|" + st.label() + "|" + MultiverseProfile.socialClass(p).name() + (com.newuniverse.nusmp.multiverse.WizardKing.isKing(p) ? "|WK" : "");
+        String sig = (k == null ? "-" : k.name()) + "|" + (b == null ? "-" : b.name()) + "|" + st.label() + "|" + (classCounts(p) ? MultiverseProfile.socialClass(p).name() + classStrength() + "x" + classTable().hashCode() : "-") + "|" + TowerGift.mastery(p) + "|" + TowerGift.epGain(p) + (com.newuniverse.nusmp.multiverse.WizardKing.isKing(p) ? "|WK" : "");
         AttributeInstance marker = p.getAttribute(Attributes.MOVEMENT_SPEED);
         boolean present = marker != null && marker.hasModifier(MARKER);
         if (present && sig.equals(data(p).getString("Applied"))) return;
@@ -259,18 +313,18 @@ public final class Heritage {
         for (Holder<Attribute> a : cleanup) {
             AttributeInstance inst = p.getAttribute(a);
             if (inst == null) continue;
-            for (int i = 0; i < 24; i++) inst.removeModifier(id(i));
+            for (int i = 0; i < MAX_MODS; i++) inst.removeModifier(id(i));
         }
         List<Mod> all = new ArrayList<>();
         if (k != null) { all.addAll(kingdomMods(k)); for (TMod t : kingdomTensura(k)) all.add(t.flat() ? add(t.attr(), t.amount()) : pct(t.attr(), t.amount())); }
         if (b != null) { all.addAll(bloodMods(b)); for (TMod t : bloodTensura(b)) all.add(t.flat() ? add(t.attr(), t.amount()) : pct(t.attr(), t.amount())); }
         all.addAll(stageMods(st));
-        all.addAll(socialMods(MultiverseProfile.socialClass(p)));
+        all.addAll(socialMods(p));
         if (com.newuniverse.nusmp.multiverse.WizardKing.isKing(p)) all.addAll(crownMods());
         int n = 0;
         for (Mod m : all) {
             AttributeInstance inst = p.getAttribute(m.attr());
-            if (inst != null && n < 24) inst.addTransientModifier(new AttributeModifier(id(n++), m.amount(), m.op()));
+            if (inst != null && n < MAX_MODS) inst.addTransientModifier(new AttributeModifier(id(n++), m.amount(), m.op()));
         }
         if (marker != null) { marker.removeModifier(MARKER); marker.addTransientModifier(new AttributeModifier(MARKER, 0, Operation.ADD_VALUE)); }
         data(p).putString("Applied", sig);

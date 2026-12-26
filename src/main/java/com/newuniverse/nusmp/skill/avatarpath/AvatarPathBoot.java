@@ -15,7 +15,7 @@ public final class AvatarPathBoot {
     public static synchronized void init(ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, AvatarPathConfig.SPEC, "nusmp/nusmp-avatars-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, AvatarPathConfig.SPEC, "anime_multiverse/avatars-server.toml");
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onJoin);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onTrack);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onLeave);
@@ -36,6 +36,8 @@ public final class AvatarPathBoot {
             AvatarExtras.second(e.getServer());
             AvatarGod.second(e.getServer());
         });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> AvatarExtras.drop(e.getEntity()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (!e.isEndConquered()) AvatarExtras.drop(e.getEntity()); });
         AvatarGod.register();
         AvatarPossession.register();                                     // also before onStopping: everyone is home before bodies are saved
         AvatarFocus.register();                                          // before onStopping: focus ends, then the bodies are saved

@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.mixin;
 
 import com.newuniverse.nusmp.dungeon.DungeonGuard;
+import com.newuniverse.nusmp.wizard.tower.TowerSite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -21,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LevelGuardMixin {
     @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z", at = @At("HEAD"), cancellable = true, require = 0)
     private void anime_multiverse$guardSetBlock(BlockPos pos, BlockState state, int flags, int recursionLeft, CallbackInfoReturnable<Boolean> cir) {
-        if (DungeonGuard.refusesSet((Level) (Object) this, pos, state)) cir.setReturnValue(false);
+        if (DungeonGuard.refusesSet((Level) (Object) this, pos, state) || TowerSite.refuses((Level) (Object) this, pos)) cir.setReturnValue(false);
     }
 
     /** 1.107.0: after a successful write, a player-placed block that was taken away loses its mark (removeBlock and destroyBlock end here too). */
@@ -32,7 +33,7 @@ public abstract class LevelGuardMixin {
 
     @Inject(method = "removeBlock(Lnet/minecraft/core/BlockPos;Z)Z", at = @At("HEAD"), cancellable = true, require = 0)
     private void anime_multiverse$guardRemoveBlock(BlockPos pos, boolean moving, CallbackInfoReturnable<Boolean> cir) {
-        if (DungeonGuard.refusesRemoval((Level) (Object) this, pos)) cir.setReturnValue(false);
+        if (DungeonGuard.refusesRemoval((Level) (Object) this, pos) || TowerSite.refuses((Level) (Object) this, pos)) cir.setReturnValue(false);
     }
 
     @Inject(method = "destroyBlock(Lnet/minecraft/core/BlockPos;ZLnet/minecraft/world/entity/Entity;I)Z", at = @At("HEAD"), cancellable = true, require = 0)
@@ -40,6 +41,6 @@ public abstract class LevelGuardMixin {
         if (DungeonGuard.refusesRemoval((Level) (Object) this, pos)) {
             DungeonGuard.tell(breaker);
             cir.setReturnValue(false);
-        }
+        } else if (TowerSite.refuses((Level) (Object) this, pos)) cir.setReturnValue(false);                    // 7.26.0: the great Grimoire Tower
     }
 }

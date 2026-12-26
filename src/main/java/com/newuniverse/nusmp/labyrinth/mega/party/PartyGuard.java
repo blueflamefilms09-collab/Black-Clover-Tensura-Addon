@@ -50,6 +50,7 @@ public final class PartyGuard {
         if (p == null || !MegaDungeon.in(p.level())) return PartyPolicy.Verdict.OK;
         boolean exempt = p.isSpectator() || (PartyConfig.get(PartyConfig.OPS_BYPASS) && p.hasPermissions(2));
         Sector s = MegaDungeon.sectorAt(p.level(), p.blockPosition());
+        if (PartyService.oneDungeon()) return s != null && s.party != 0 && !exempt ? PartyPolicy.Verdict.EVICT : PartyPolicy.Verdict.OK;     // 7.50.0: an old private copy, closed now
         return PartyPolicy.verdict(PartyService.instanced(), PartyConfig.get(PartyConfig.GUARD), exempt, PartyService.assigned(p), s == null ? null : s.party);
     }
 
@@ -81,7 +82,8 @@ public final class PartyGuard {
         if (last != null && now >= last && now - last < COOLDOWN) return false;
         LAST.put(p.getUUID(), now);
         if (!PartyText.real(p)) return true;                                    // a stand-in player is judged, not moved
-        p.sendSystemMessage(PartyText.text("evicted", "These floors belong to another party. The dungeon sends you back to the Hub; go in again by your own gate.").withStyle(ChatFormatting.DARK_PURPLE));
+        if (PartyService.oneDungeon()) p.sendSystemMessage(PartyText.text("one_dungeon", "The dungeon is one place for everybody now. You are sent back to the Hub; go in again by the gate.").withStyle(ChatFormatting.DARK_PURPLE));
+        else p.sendSystemMessage(PartyText.text("evicted", "These floors belong to another party. The dungeon sends you back to the Hub; go in again by your own gate.").withStyle(ChatFormatting.DARK_PURPLE));
         LabyrinthTravel.leaveAny(p);
         return true;
     }
@@ -89,7 +91,7 @@ public final class PartyGuard {
     private static void onServerTick(ServerTickEvent.Post e) {
         try {
             MinecraftServer server = e.getServer();
-            if (server.getTickCount() % EVERY != 7 || !PartyService.instanced() || !PartyConfig.get(PartyConfig.GUARD)) return;
+            if (server.getTickCount() % EVERY != 7 || !PartyService.instanced() && !PartyService.oneDungeon() || !PartyConfig.get(PartyConfig.GUARD)) return;
             ServerLevel mega = MegaDungeon.level(server);
             if (mega == null || mega.players().isEmpty()) return;
             for (ServerPlayer p : new ArrayList<>(mega.players())) check(p);          // a copy: the guard takes a player out of the dimension while we walk the list

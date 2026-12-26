@@ -132,9 +132,9 @@ form "8x the baseline, or all a 2048 px skin can hold". Whether this looks 20 ti
 * `relics/RelicPayloads.java`: the cooldown packet handler also calls `VuFx.onAct(...)` (one call inside the existing lambda).
 * `tools/gen_weapon_models.py`: one `if` block at the end of `main` (the hook above).
 
-## Config (client, `config/nusmp/nusmp-visual-upgrade-client.toml`)
+## Config (client, `config/anime_multiverse/visual-upgrade-client.toml`)
 `visual.upgrade = true` (false draws the old meshes), `visual.particles = true`, `visual.trails = true`, `visual.guiModel = false`. The effect quality is the existing
-`nusmp-performance-*.toml` `vfxQuality`: at `low` there are no halo cards, flares, animation or particles; at `medium` no flares and half the particles; `high` is everything.
+`anime_multiverse/performance-*.toml` `vfxQuality`: at `low` there are no halo cards, flares, animation or particles; at `medium` no flares and half the particles; `high` is everything.
 
 ## Performance guard
 Full mesh up to 6000 welded vertices in the hand; the LOD mesh (at most 15 %) beyond 12 blocks; additive passes skipped beyond 24 blocks; no per-frame allocation (the mesh is flat float

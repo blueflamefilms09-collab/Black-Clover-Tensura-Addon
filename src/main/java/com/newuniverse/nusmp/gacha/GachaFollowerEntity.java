@@ -42,7 +42,28 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
         return io.github.manasmods.tensura.entity.template.TensuraTamableEntity.setAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 4.0).add(Attributes.FOLLOW_RANGE, 24.0).add(Attributes.KNOCKBACK_RESISTANCE, 0.6).add(Attributes.ARMOR, 0.0).add(Attributes.ARMOR_TOUGHNESS, 0.0);
     }
 
+    /** Entity event: a mage's or archer's plain shot has just left (one small packet to those who see it, at most every 30 ticks). The client plays it from there. */
+    private static final byte SHOT = 77;
+    /** Entity event: an archer raises the bow for its first shot; the arrow leaves {@link #RAISE} ticks later. */
+    private static final byte AIM = 78;
+    private static final int RAISE = 22, AT_REST = 45;
+    /** Server: when it last shot and when it last raised the bow. */
+    private int lastShot = -1000, raisedAt = -1000;
+    /** Client: the tick of the last shot, or a time long gone. */
+    private int shotAt = -1000;
+    private boolean firstShot, raised;
+    public float sinceShot(float partial) { return tickCount - shotAt + partial; }
+    /** How much of the shot's pose counts: the bow is raised within six ticks (from tick 8 of the cycle), the next shots follow without a seam, the last ends at rest by itself. */
+    public float shotShare(float t) { return raised ? Math.max(0f, Math.min(1f, (t - (30 - RAISE)) / 6f)) : firstShot ? Math.min(1f, t / 2f) : 1f; }
+    @Override public void handleEntityEvent(byte id) { if (id == AIM) { raised = true; shotAt = tickCount - (30 - RAISE); } else if (id == SHOT) { firstShot = tickCount - shotAt > AT_REST; raised = false; shotAt = tickCount; if (cardInfo().role() == 1) swing(net.minecraft.world.InteractionHand.MAIN_HAND); } else super.handleEntityEvent(id); }
+
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(CARD, 0); b.define(STARS, 0); }
+
+    /** The bow of the three archers who have their own; the others draw and loose like any of them. */
+    private void bowSound(String card, String what) {
+        String bow = switch (card) { case "heavenpiercer" -> "bow_feather"; case "void_fletcher" -> "bow_void"; case "veil_empress" -> "bow_veil"; default -> "bow"; };
+        if (level() instanceof net.minecraft.server.level.ServerLevel l) FollowerSounds.play(l, position(), bow + what, 0.6f);
+    }
 
     public int card() { return entityData.get(CARD); }
     public int stars() { return entityData.get(STARS); }
@@ -104,9 +125,28 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
         com.newuniverse.nusmp.avatar.TensuraBridge.setEnergy(this, energyEp, each, each);
     }
 
+    /** Tensura resets the maximum when a creature joins the world: until the next sync the full aura was above it, and Tensura then hurts the creature with Insanity (the red flash after a call). So sync at once. */
+    @Override
+    public void onAddedToLevel() {
+        super.onAddedToLevel();
+        if (!level().isClientSide) syncEnergy();
+    }
+
     /** ART-2 phase 4: the weapon each UR / SUR follower holds (server side, a "fake" item: shown, never takeable). The Winterfang holds its dagger in both hands. */
     private void holdGachaWeapon(String id) {
-        net.minecraft.world.item.Item main = switch (id) {
+        net.minecraft.world.item.Item main = gachaWeapon(id);
+        if (main == null) return;
+        addFakeItem(net.minecraft.world.entity.EquipmentSlot.MAINHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(main), level().registryAccess()));
+        setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
+        if (id.equals("winterfang")) {
+            addFakeItem(net.minecraft.world.entity.EquipmentSlot.OFFHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(main), level().registryAccess()));
+            setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
+        }
+    }
+
+    /** The weapon of a card that has one of its own, or null. */
+    static net.minecraft.world.item.Item gachaWeapon(String id) {
+        return switch (id) {
             case "ember_archmage" -> com.newuniverse.nusmp.item.NUItems.EMBERWAKE_STAFF.get();
             case "winterfang" -> com.newuniverse.nusmp.item.NUItems.RIMEFANG_DAGGER.get();
             case "hollow_star" -> com.newuniverse.nusmp.item.NUItems.STARLESS_ORRERY.get();
@@ -117,18 +157,12 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             case "tidecaller" -> com.newuniverse.nusmp.item.NUItems.WAVECALLER_STAFF.get();      // 6.77.2 (owner: the Wavecaller Adept had no weapon)
             default -> null;
         };
-        if (main == null) return;
-        addFakeItem(net.minecraft.world.entity.EquipmentSlot.MAINHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(main), level().registryAccess()));
-        setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
-        if (id.equals("winterfang")) {
-            addFakeItem(net.minecraft.world.entity.EquipmentSlot.OFFHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(main), level().registryAccess()));
-            setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
-        }
     }
 
     @Override protected void registerGoals() { goalSelector.addGoal(1, new Brain()); }
     @Override public boolean shouldBeSaved() { return false; }
     @Override public boolean removeWhenFarAway(double d) { return false; }
+    @Override protected boolean shouldDespawnInPeaceful() { return false; }                     // a summoned follower stays on Peaceful too
     @Override public boolean canBeLeashed() { return false; }
     @Override public void addAdditionalSaveData(CompoundTag t) { }
     @Override public void readAdditionalSaveData(CompoundTag t) { }
@@ -216,7 +250,9 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
                     if (d < 36) { if (tickCount % 10 == 0) retreat(target); }                                  // too close: back away, then shoot
                     else if (d <= shootMax) {
                         getNavigation().stop();
-                        if (swing == 0) { swing = 30; target.hurt(damageSources().mobAttack(GachaFollowerEntity.this), (float) (dmg * 0.8)); }
+                        if (swing == 0 && role == 2 && tickCount - lastShot > AT_REST && tickCount - raisedAt > AT_REST) { swing = RAISE; raisedAt = tickCount; level().broadcastEntityEvent(GachaFollowerEntity.this, AIM); }
+                        else if (role == 2 && swing == 14) bowSound(c.id(), "_draw");
+                        if (swing == 0) { swing = 30; lastShot = tickCount; level().broadcastEntityEvent(GachaFollowerEntity.this, SHOT); if (role == 2) bowSound(c.id(), "_loose"); target.hurt(com.newuniverse.nusmp.skill.KitEngine.shot(GachaFollowerEntity.this, c.id()), (float) (dmg * 0.8)); }
                     } else if (tickCount % 10 == 0 && !(order == 1 && distanceToSqr(homeX, homeY, homeZ) > 64)) getNavigation().moveTo(target, 1.2);
                 } else if (role == 4) {                                                                        // a healer stays within 8 blocks of the owner and only strikes what reaches it
                     if (dOwner > 64) { if (tickCount % 10 == 0) getNavigation().moveTo(o, 1.2); }

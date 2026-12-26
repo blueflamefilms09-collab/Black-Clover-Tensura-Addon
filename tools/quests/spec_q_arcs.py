@@ -86,7 +86,7 @@ def arc2(reg):
         "Registration is a questionnaire. Answer every question honestly: the wizard reads the rest from your grimoire.", deps=["welcome"],
         tasks=[T.adv("start/questionnaire"), T.adv("arcs/entrance_exam")])
     c.q("written", "The Written Exam", (2, 1), "minecraft:lectern", "step", "Study at the library",
-        "Studying happens in the Grimoire Library dimension, where the wizards keep their books. Go there and read.", deps=["register"],
+        "Studying happens in the Grimoire Library dimension, where the wizards keep their books. Sneak and right-click the Tower Wizard: he takes you there.", deps=["register"],
         tasks=[T.dim("anime_multiverse:grimoire_library")])
     c.q("practical", "The Practical Exam", (3, 1), "minecraft:experience_bottle", "step", "Fifty casts",
         "The examiners watch your casting. Fifty spells, accurately aimed.", deps=["written"], tasks=[T.adv("start/casts_50")])

@@ -72,6 +72,8 @@ public final class AvatarRoster extends SavedData {
         public int essenceStrength;
         /** Not in the world yet: on its way to a far landing place. */
         public boolean landing;
+        /** Its maker was told that its bag is full; not saved. */
+        public boolean full;
 
         public boolean lost() { return lostUntil > 0; }
     }

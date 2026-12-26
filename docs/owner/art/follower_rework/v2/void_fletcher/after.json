@@ -1,0 +1,43 @@
+{
+ "name": "Void Fletcher AFTER (proposal)",
+ "skin": "look/void_fletcher.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   46,
+   24,
+   0
+  ],
+  "arm_l": [
+   -6,
+   6,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "look/void_fletcher_parts.geo.json",
+   "tex": "look/void_fletcher_parts.png",
+   "glow": "look/void_fletcher_parts_glow.png"
+  },
+  {
+   "geo": "look/void_fletcher_armour.geo.json",
+   "tex": "look/void_fletcher_armour.png",
+   "glow": "look/void_fletcher_armour_glow.png"
+  }
+ ],
+ "bow": {
+  "mesh": "weapon/nightfalls_reach",
+  "length": 1.55,
+  "away": [
+   -0.78,
+   0,
+   0.62
+  ],
+  "up": [
+   -0.3,
+   1,
+   0.16
+  ]
+ }
+}

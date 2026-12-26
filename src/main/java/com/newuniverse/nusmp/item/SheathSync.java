@@ -60,9 +60,9 @@ public final class SheathSync {
             if (e.getTarget() instanceof ServerPlayer target && e.getEntity() instanceof ServerPlayer watcher)
                 PacketDistributor.sendToPlayer(watcher, new Worn(target.getId(), SERVER.getOrDefault(target.getUUID(), "")));
         });
-        // after a respawn or a dimension change the client's entity is new: say it again on the next check
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> SERVER.remove(e.getEntity().getUUID()));
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> SERVER.remove(e.getEntity().getUUID()));
+        // after a respawn or a dimension change say it again on the next check, also when it is "nothing" now ("?" is never an answer, and no katana for a client)
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> SERVER.put(e.getEntity().getUUID(), "?"));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> SERVER.put(e.getEntity().getUUID(), "?"));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SERVER.remove(e.getEntity().getUUID()));
     }
 

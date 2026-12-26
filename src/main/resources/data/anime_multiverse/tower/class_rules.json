@@ -1,0 +1,33 @@
+{
+  "COMMONER": {
+    "ep_gain": 0.10,
+    "mastery_gain": 0.10,
+    "learning_gain": 0.05,
+    "spell_power": 0.97
+  },
+  "PEASANT": {
+    "max_health_share": 0.10,
+    "movement_speed": 0.03,
+    "stars": 1.10,
+    "hunger_use": 0.85,
+    "spell_power": 0.96,
+    "spell_cost": 1.05
+  },
+  "NOBLE": {
+    "spell_power": 1.04,
+    "spell_cost": 0.97,
+    "mastery_gain": 0.05,
+    "magicule_and_aura_regen": 0.10,
+    "armor": -1,
+    "hub_price": 1.05
+  },
+  "ROYALTY": {
+    "luck": 1,
+    "spell_cost": 0.95,
+    "magicule_and_aura_regen": 0.10,
+    "ep_gain": 0.03,
+    "hub_price": 0.95,
+    "max_health": -2,
+    "stars": 0.90
+  }
+}

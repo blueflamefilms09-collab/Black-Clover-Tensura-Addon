@@ -1,0 +1,4 @@
+{"name": "Crimson Sovereign BEFORE: the look in the mod today (skin, hair, armour, greatsword)",
+ "skin": "shipped/skin.png", "slim": false, "pose": {"arm_r": [18, 4, 0], "arm_l": [-6, 6, 0]},
+ "pieces": [{"geo": "shipped/parts.geo.json", "tex": "shipped/parts.png"}, {"geo": "shipped/armour.geo.json", "tex": "shipped/armour.png"}],
+ "weapons": [{"hand": "r", "mesh": "assets:weapon_meshes/sanguine_regalia.txt", "tex": "assets:textures/entity/weapon/sanguine_regalia.png", "glow": "assets:textures/entity/weapon/sanguine_regalia_glow.png", "length": 1.27, "grip": 0.12, "tilt": 100}]}

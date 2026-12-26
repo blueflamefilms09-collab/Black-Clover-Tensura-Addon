@@ -53,6 +53,10 @@ add(st + "first_grimoire", "root", "A Grimoire of Your Own", "\"A grimoire choos
     "anime_multiverse:grimoire", ev("grimoire.received"), xp=10)
 add(st + "open_book", st + "first_grimoire", "Open the Cover", "\"Come on, open it! I want to see what is written in there!\" - Asta. Open your grimoire and read its first pages.",
     "anime_multiverse:grimoire_summons", ev("grimoire.opened"), xp=5)
+add(st + "own_sign", st + "open_book", "A Sign of Its Own", "\"Two magics in one book? Then its page must draw a sign nobody has ever seen.\" - the Tower Wizard. Receive a grimoire in which two magics have fused, and look at its page.",
+    "anime_multiverse:grimoire", ev("grimoire.fused"), xp=20)
+add(st + "spell_page", st + "open_book", "Every Spell Has a Page", "\"The pages turn by themselves to the spell I need. It is as if the book were listening.\" - Yuno. Change your spell while your grimoire is open and watch it turn to that page.",
+    "anime_multiverse:grimoire", ev("grimoire.turned"), xp=10)
 add(st + "ceremony", st + "first_grimoire", "The Acceptance Ceremony",
     "\"At fifteen, the grimoire chooses you.\" - the Tower priest. Take part in the Grimoire Acceptance Ceremony and let a grimoire choose you.",
     "anime_multiverse:grimoire_altar", ev("ceremony.completed"), frame="goal", xp=30)
@@ -63,6 +67,21 @@ add(st + "questionnaire", st + "first_grimoire", "The Wizard's Questions",
     "minecraft:enchanted_book", ev("wizard.questionnaire"), xp=15)
 add(st + "meet_wizard", st + "first_grimoire", "A Word with the Wizard", "\"Ah, a new face. Sit down, sit down, I have questions for you.\" - the Tower Wizard. Speak with the wizard of a Grimoire Tower.",
     "minecraft:book", talk("anime_multiverse:tower_wizard"), xp=5)
+add(st + "tower_letter", "root", "A Letter with a Clover Seal", "\"A tower knows your name. Do not keep it waiting.\" - the letter. Read your Grimoire Summons: it tells you the way to the great Grimoire Tower.",
+    "anime_multiverse:grimoire_summons", ev("tower.letter"), xp=5)
+add(st + "tower_found", st + "tower_letter", "Wipe Your Boots", "\"OH! You are here for your grimoire ceremony! Come, come!\" - the Tower Wizard. Walk into the great Grimoire Tower.",
+    "minecraft:bookshelf", ev("tower.found"), frame="goal", xp=15)
+add(st + "tower_secret", st + "tower_found", "The Ninth Pillar", "\"Eight pillars hold the stars. Whoever counts nine should look behind it.\" - a note in the margin. Find what is hidden at the very top of the great Grimoire Tower.",
+    "minecraft:chest", ev("tower.secret"), frame="challenge", hidden=True, xp=50)
+add(st + "tower_choice", st + "first_grimoire", "It Has Found You",
+    "\"The shelf answers. It always answers somebody.\" - the Tower Wizard. Take one of the three roads of the Grimoire Tower and let a grimoire find you.",
+    "anime_multiverse:grimoire", ev("tower.choice"), frame="goal", xp=20)
+add(st + "path_chosen", st + "tower_choice", "I Know What I Want", "\"Then say its name out loud.\" - the Tower Wizard. Take the Chosen Path and pick your own magic.",
+    "minecraft:writable_book", ev("tower.choice", arg="chosen"), xp=5)
+add(st + "path_fate", st + "tower_choice", "Close Your Eyes", "\"Brave. Or lazy. Both have worked.\" - the Tower Wizard. Take the road of Fate and leave everything to luck.",
+    "minecraft:rabbit_foot", ev("tower.choice", arg="fate"), xp=5)
+add(st + "fate_big", st + "path_fate", "Luck Has a Favourite", "\"Do not look so surprised. Well. Look a little surprised.\" - the Tower Wizard. Draw the rarest gift of Fate: more EP, for good.",
+    "minecraft:nether_star", ev("tower.fate", arg="big"), frame="challenge", hidden=True, xp=50)
 add(st + "first_spell", st + "open_book", "First Spell", "\"Magic is not in the book. It is in your will.\" - Yuno. Cast a spell from your grimoire.",
     "minecraft:blaze_powder", ev("spell.cast"), xp=10)
 add(st + "mana_use", st + "first_spell", "Spending Mana", "\"Mana is a river. Spend it wisely, and it will rise again.\" - Mereoleona. Cast twenty-five spells. Every spell costs mana, and mana refills slowly.",
@@ -236,6 +255,8 @@ add(bo + "elder_zombie_spearer", bo + "nameless_ascend", "The Elder's Chains", "
     "anime_multiverse:elders_spear", boss_kill("elder_zombie_spearer"), frame="goal", xp=200)
 add(bo + "ogre_zombie", bo + "nameless_ascend", "Horn and Hunger", "\"Do not let him hit you twice. Do not let him hit you once, if you can help it.\" - Jean du Vix. Defeat the Ogre Zombie.",
     "minecraft:bone", boss_kill("ogre_zombie"), frame="goal", xp=200)
+add(bo + "veldanava_great", bo + "nameless_lich", "He Stayed to Watch", "\"You did not fall, and you did not hide. Come closer. This one I do not show to everyone.\" - Veldanava. Beat Nameless in a great fight, so that Veldanava holds out one more skill.",
+    "minecraft:dragon_head", ev("nameless.great"), frame="challenge", xp=300)
 add(bo + "nameless_sceptre", bo + "nameless_lich", "The Hollow Sovereign's Sceptre", "\"A sceptre of bone and violet fire... it hums with every soul it ever took.\" - Jean du Vix. Take the Hollow Sovereign's Sceptre from the fallen lich.",
     "anime_multiverse:nameless_sceptre", have("anime_multiverse:nameless_sceptre"), frame="challenge", xp=400)
 add(bo + "triad", bo + "dante_zogratis", "The Dark Triad Falls", "\"Three heads, one fall. The Dark Triad is no more.\" - the Wizard King. Defeat Dante, Vanica and Zenon.", "anime_multiverse:charter_grimoire_dante",
@@ -391,6 +412,8 @@ add(du + "mega_sector_3", du + "mega_sector", "Three Sectors Deep", "Clear three
     ev("mega.sector_cleared", 3), frame="challenge", xp=300)
 add(du + "mega_crucible", du + "mega_sector", "The Crucible of Choice", "Take a relic from a Crucible. Only one can be taken, and the dungeon answers.",
     "anime_multiverse:relic_pedestal", ev("mega.crucible_choice"), frame="challenge", xp=300)
+add(du + "hall_relic", du + "mega_crucible", "They Kept a Stand for You", "\"Not giving up is my magic! So take the one you will never let go of!\" - Asta. Choose a relic of the dungeon in the hall.",
+    "anime_multiverse:relic_pedestal", ev("hall.relic"), frame="goal", xp=100)
 # 1.55.0: the bidirectional Mega-Dungeon (Floor 0, the two roads, the System, standard gear); appended after the older ones so nothing existing changes
 add(du + "mega_hub", du + "mega", "Floor 0", "Arrive in the Sanctuary Hub: a safe place to build, and the start of both roads.",
     "minecraft:grass_block", ev("mega.hub"), xp=15)
@@ -794,7 +817,7 @@ for card, nm, wid, wnm, sid, snm, line in GACHA_GEAR:
 add(fo + "arsenal", fo + "gear", "Arsenal of the Gacha", "\"Seven masters, seven weapons, and not one of them would lend you theirs.\" Hold the weapon of every UR and SUR follower.",
     "anime_multiverse:emberwake_staff", have(*["anime_multiverse:" + g[2] for g in GACHA_GEAR]), frame="challenge", xp=200)
 
-# The twelve class armours (classarmour), beside the avatars that can wear them.
+# The eighteen class armours (classarmour), beside the avatars that can wear them.
 CLASS_ARMOUR = [
     ('dawnward', 'Dawnward Plate', 'Dawnward', '"Stand behind me. The night ends here."'),
     ('nightfang', 'Nightfang Garb', 'Nightfang', '"You heard nothing. That was the last thing you heard."'),
@@ -808,6 +831,12 @@ CLASS_ARMOUR = [
     ('voidrune', 'Voidrune Vestments', 'Voidrune', '"Do not read it aloud. It reads back."'),
     ('lotus_shade', 'Lotus Shade Garb', 'Lotus Shade', '"You struck a flower. I am over here."'),
     ('coinveil', 'Coinveil Coat', 'Coinveil', '"Finders keepers. I am very good at finding."'),
+    ('sunvow', 'Sunvow Vestments', 'Sunvow', '"Kneel if you must. I will do the standing."'),
+    ('stillpeak', 'Stillpeak Stone', 'Stillpeak', '"I have hit nothing for forty years. Come here."'),
+    ('larksong', 'Larksong Tailcoat', 'Larksong', '"You die on the chorus. Do try to keep time."'),
+    ('gravebloom', 'Gravebloom Shroud', 'Gravebloom', '"Do not weep for them. They start work tonight."'),
+    ('hexbound', 'Hexbound Iron', 'Hexbound', '"Hit me. The one I owe is watching you now."'),
+    ('cogwright', 'Cogwright Brass', 'Cogwright', '"If it rattles, it runs. If it stops rattling, run."'),
 ]
 add(sk + "class_armour", sk + "learn_creator_of_avatars", "Dress for the Part", "\"Clothes make the avatar. Or the one who made it.\" Make a chestplate of any class armour.",
     "anime_multiverse:dawnward", have(*["anime_multiverse:" + c[0] for c in CLASS_ARMOUR], mode="any"), xp=15)

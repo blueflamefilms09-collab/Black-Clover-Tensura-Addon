@@ -5,9 +5,10 @@ All pictures are offline renders from a script (the repo's software rasteriser, 
 
 | Look at | What it shows |
 |---|---|
-| `veilbow_before_after.png`, `brokenbond_before_after.png` | front, side, three-quarter, back: old on top, new below |
-| `veilbow_in_hand.png`, `brokenbond_in_hand.png` | on the follower's own skin (body only, no armour, ears or tail), plus first person |
-| `veilbow_draw_stages.png` | the three draw stages, old and new |
+| `veilbow_before_after.png`, `brokenbond_before_after.png` | front, side, three-quarter, back: old on top, new below (the bow is shown the way it is held, its mesh hangs upside down in the hand) |
+| `veilbow_in_hand.png`, `brokenbond_in_hand.png` | on the follower's own skin (body only, no armour, ears or tail), a close view, plus first person |
+| `veilbow_draw_stages.png` | the three draw stages from the side, old and new |
+| `veilbow_full_draw.png` | full draw from above, from the front, the weapon alone from the archer's side, and first person: string, nock, shaft and head all visible |
 | `veilbow_close.png`, `brokenbond_close.png` | details of the new models |
 
 ## What was wrong
@@ -18,22 +19,38 @@ All pictures are offline renders from a script (the repo's software rasteriser, 
 
 ## New design
 
-**Veilbow (Veil-Dancer Empress).** A slim recurve bow made of two strands, plum lacquer on the archer's side and pearl on the back. They part in the middle of each limb and light is woven
-between them, held by gold clasps. Layered petal plates grow off the back, the tips end in half-open buds, silk ribbons fall from them, a five-petal blossom with a heart of light sits on the
-riser. The string is a line of light. While drawn, an arrow of light lies on the string (the shipped rule stays: magic arrow, no physical one).
+**Veilbow (Veil-Dancer Empress).** A slim recurve bow made of two strands: plum lacquer on the archer's side, silver-pearl on the back (cool shade below, warm light on top, a faint step of
+rose and aqua). They part in the middle of each limb; between them two thin strands of light cross in a regular braid, bright core and rose edge, over a dark bed. Gold clasps hold them.
+Four folded petals grow off each limb and shrink from the riser to the tip. Each tip ends in one half-open flower, four petals round a core of light. A long and a short silk ribbon, pink to
+pearl with a lighter hem and a forked end, trail down and back. The riser has a five-petal blossom on both faces and a small one with a cut heart stone turned to the enemy.
+While drawn, the limbs really bend: tips move back 11 units and inwards about 8 percent at full draw, and string, petals, clasps, ribbons and light follow. The arrow of light has a broad crossed head that
+reaches about 16 units past the riser at full draw (the shipped rule stays: magic arrow, no physical one).
 
-**Brokenbond (Fenrir).** A chain sickle: a wrapped navy haft with the gold ribbon Gleipnir wound round it, a wolf's head that bites a frost crescent. The blade has a dark back, a ground
-face with ice runes and a white cutting edge, ice spikes along the back. From the pommel hangs the snapped gold-and-iron chain with the broken shackle at its end, cold light in the break. The
-chain falls downwards in the third-person hold. In first person it sticks out to the left instead of hanging, because the mesh is rigid.
+**Brokenbond (Fenrir).** A chain sickle: a wrapped navy haft with the gold ribbon Gleipnir wound round it, and a wolf's head whose open jaws hold a frost blade. The wolf: stepped brow,
+dark nose, dropped lower jaw, white fangs on the blade, slanted glowing eyes, two pointed ears, a jagged ruff over the gold collar; navy, slate, pale slate and frost. The blade is widest at the
+jaws and tapers all the way to a needle that reaches forwards. Its section is real geometry: narrow edge bevel, ground face, a step up, a raised spine, a dark back. Four clean 5 x 7 runes sit on
+dark insets, one per ground face, evenly spaced. From the pommel ring hangs the snapped gold-and-iron chain with the broken shackle and cold light in the break. It is a rigid mesh, so its line is a
+compromise: it hangs at about 35 degrees below level in third person and down and to the left in first person.
 
-Kept from the old ones: names, item ids, stats, engravings, abilities, colours, the idea of each weapon.
+## Kept from the shipped version
+
+Names, item ids, stats, engravings, abilities. **Veilbow:** gold ferrules, brown leather grip (now with pearl cord), silver limbs, pink flowers at the tips, the light at the riser and the
+pearl of light on the string. **Brokenbond:** navy grip with gold bands, gold ring at its end, broken shackle, gold-and-iron chain, blue frost crescent with a white edge.
+
+## Left out or changed (owner, please say if you want any of it back)
+
+- Veilbow: one tip of the old bow was a pink fan, the other a flower. Both are flowers now; the silk ribbons take over the fan's idea.
+- Veilbow: the string now faces the archer. In the shipped one it faces the enemy. The hand still holds the grip.
+- Brokenbond: the chain used to run from the grip to the blade. It now hangs from the end of the grip, because a rigid chain between hand and blade looks like a bent rod.
+- Brokenbond: the old crescent had two horns and a gold clamp on its crown. The new blade has one point, and the gold sits on the collar under the wolf's head.
 
 ## Glow and aura
 
 Everything uses what `WeaponRenderer` already draws; no new Java, shader or particle.
 
-1. **Glowing parts** (layer 2 copies): string, woven light, heart, cutting edge, runes, eyes, broken shackle.
-2. **Aura with volume** (layer 2 only): strips of light that start at the surface and fade outwards in 8 pixel steps, to both sides and to the front and back, so it also shows edge-on. Crossed
+1. **Glowing parts** (layer 2 copies): string and its pearl, braid, hearts, flower tips, cutting edge, runes, fangs, ice spikes, eyes, broken shackle.
+2. **Aura with volume** (layer 2 only): strips of light that start at the surface and fade outwards in 8 pixel steps, to both sides and to the front and back, so it also shows edge-on. On the Brokenbond's blade the strips run from the
+   jaws to the needle, also slanting back over the crown, every spike has its own, and width and strength run out to nothing at both ends. Crossed
    stepped discs round the heart, the buds, the pommel stones and the break. Rose for the Veilbow; ice blue, with a little gold along the chain, for the Brokenbond.
 3. **Moving parts** (`orbit` lines): four petals drift round each bow tip, five ice splinters turn inside the crescent.
 4. **Pulse:** the `glow` line breathes between 0.70 and 1.0 (bow), 0.65 and 1.0 (sickle). The renders show the peak, 1.0.
@@ -45,21 +62,21 @@ with the same rule as `vfx/TextureAlpha`.
 
 | Mesh | Old quad lines | New quad lines | body / glow / moving |
 |---|---|---|---|
-| Veilbow at rest | 294 | 2062 | 1184 / 806 / 72 |
-| Veilbow drawn (each stage) | 382 | 2154 | 1208 / 874 / 72 |
-| Brokenbond | 1674 | 1738 | 1007 / 681 / 50 |
+| Veilbow at rest | 294 | 2282 | 1396 / 814 / 72 |
+| Veilbow drawn (each stage) | 382 | 2406 | 1442 / 892 / 72 |
+| Brokenbond | 1674 | 1927 | 1155 / 722 / 50 |
 
-- Budget 2800 quad lines per mesh (`bl_lib.QUAD_BUDGET`); the build stops above it. Moving quads are drawn twice (body and glow), so the worst case per weapon on screen is 2226 quads a frame.
+- Budget 2800 quad lines per mesh (`bl_lib.QUAD_BUDGET`); the build stops above it. Moving quads are drawn twice (body and glow), so the worst case per weapon on screen is 2478 quads a frame.
 - No server work, no packets, no entities, no ticks.
-- These two have no low-detail mesh, so like every plain weapon mesh they are drawn in full at any distance. The Veilbow is about 7 times the old one: with many Empress followers on screen, decide
+- These two have no low-detail mesh, so like every plain weapon mesh they are drawn in full at any distance. The Veilbow is about 8 times the old one: with many Empress followers on screen, decide
   at port time whether it also needs a low-detail mesh.
-- Skins 256 x 256, about 25 KB for both weapons; mesh text about 1.7 MB unpacked.
+- Skins 256 x 256, about 18 KB for both weapons; mesh text about 1.9 MB unpacked.
 
 ## How it was made (rules 14 and 15)
 
 - **Blender 5.3.1, yes, but headless and scripted:** the geometry is Blender meshes made by `src_tools/build.py` through the Blender Python module and the repo's `tools/blender/bl_lib.py`
   (read only). Nobody modelled it by hand in the Blender window. Sources: `model/*.blend`, `model/*.glb` (these leave out the aura strips, which exist only in the mesh files).
-- **Textures:** painted by the script, one texel per mesh unit, not baked and not drawn in an image editor.
+- **Textures:** painted by the script, one texel per mesh unit (finer on the blade, the braid and the ribbons, so runes and hems stay clean), not baked and not drawn in an image editor.
 - **Blockbench:** not used.
 - Rebuild: `<venv with bpy numpy pillow>/bin/python -B src_tools/build.py`, then `python3 -B src_tools/render.py`.
 
@@ -79,4 +96,4 @@ with the same rule as `vfx/TextureAlpha`.
 
 - Never seen in a game: colours, aura strength in daylight, the pulse and the orbits. The render has no bloom and its light is only close to the game's.
 - No Java test was run on the new meshes, and the hold was checked by eye in the renders only. No left-hand render.
-- At full draw the arm hides most of the arrow in the side view.
+- At full draw the forearm still hides the middle of the shaft in the plain side view, and the bow's upper flower comes close to the hair; the other views show the whole arrow.

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.dragonballs.voice;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Server config of the spoken Dragon Ball words: {@code serverconfig/nusmp/nusmp-dbvoice-server.toml}. Every setting changes gameplay or what the server does with audio, so every one is a SERVER setting.
+ * Server config of the spoken Dragon Ball words: {@code serverconfig/anime_multiverse/dbvoice-server.toml}. Every setting changes gameplay or what the server does with audio, so every one is a SERVER setting.
  * {@code voice.enabled = false} is the old behaviour exactly (typed chat only; nothing listens, nothing loads). Reads answer the default while the config is not loaded (a self-test, a unit test).
  */
 public final class DbVoiceConfig {
@@ -21,8 +21,8 @@ public final class DbVoiceConfig {
         WHISPER = b.comment("A whisper in Simple Voice Chat counts as speech (you can say the words quietly).").define("whisperCounts", true);
         MAX_LISTENERS = b.comment("Most players listened to at the same moment (a player is listened to only at a complete, unlocked set of balls, or as the summoner of a running ritual). Others use chat.")
                 .defineInRange("maxListeners", 4, 0, 16);
-        MODEL_PATH = b.comment("Folder of the unpacked Vosk model (e.g. vosk-model-small-en-us from https://alphacephei.com/vosk/models). Relative to the server folder.").define("modelPath", "config/nusmp/vosk-model");
-        LIB_PATH = b.comment("Folder where the server admin puts the vosk-java jar and its jna jar if they are not already on the server's class path. Relative to the server folder.").define("libraryPath", "config/nusmp/vosk-lib");
+        MODEL_PATH = b.comment("Folder of the unpacked Vosk model (e.g. vosk-model-small-en-us from https://alphacephei.com/vosk/models). Relative to the server folder.").define("modelPath", "config/anime_multiverse/vosk-model");
+        LIB_PATH = b.comment("Folder where the server admin puts the vosk-java jar and its jna jar if they are not already on the server's class path. Relative to the server folder.").define("libraryPath", "config/anime_multiverse/vosk-lib");
         TOLERANCE = b.comment("Fuzzy matching of recognised words (sounds-alike, one or two wrong letters, split words), so a recogniser that mangles the chant still works. false = the recognised words must be exactly the configured ones.")
                 .define("matchTolerance", true);
         GRAMMAR = b.comment("Give the recogniser only the ritual and wish words (accurate and cheap). Vosk drops words its model does not know (the Namekian chant is not in the small English model); false = free recognition, "

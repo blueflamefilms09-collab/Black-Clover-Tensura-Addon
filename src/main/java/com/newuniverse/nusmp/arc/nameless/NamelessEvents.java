@@ -36,6 +36,7 @@ public final class NamelessEvents {
             nb.titleCard("THE LICH FALLS", "The dead are free", 0.5f);
             nb.payOnce();
         } else if (e.getEntity() instanceof ServerPlayer p) {
+            for (NamelessBoss b : NamelessBoss.live()) b.fell(p.getUUID());
             forget(p);
         } else if (e.getEntity() instanceof DarkDiscipleEntity d && d.ownerId() != null && !d.level().isClientSide) {        // an undead of his died: a grudge wisp stands there (the Grudge Pool)
             for (NamelessBoss b : NamelessBoss.live()) if (b.getUUID().equals(d.ownerId())) b.addWisp(d.position());

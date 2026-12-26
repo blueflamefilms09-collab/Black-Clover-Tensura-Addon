@@ -11,6 +11,8 @@ public final class VfxTextures {
     public static final ResourceLocation MAGIC_CIRCLE = t("magic_circle");
     public static final ResourceLocation RUNE_RING = t("rune_ring");
     public static final ResourceLocation GLOW = t("glow");
+    /** The same picture, drawn without the cut at a tenth alpha of the vanilla shader ({@link VfxVertexBuffer#flush}): faint wide halos fade out instead of ending in a hard edge. */
+    public static final ResourceLocation GLOW_SOFT = t("glow_soft");
     public static final ResourceLocation MAGIC_EXPLOSION = t("magic_explosion");
     public static final ResourceLocation FLAME = t("flame_trail");
     public static final ResourceLocation WIND_SLASH = t("wind_slash");

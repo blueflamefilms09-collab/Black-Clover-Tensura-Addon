@@ -10,7 +10,7 @@ public final class SkillAdminRules {
     private SkillAdminRules() {}
 
     public static final String NAMESPACE = "anime_multiverse";
-    /** The game rule "nusmpAdminSkillTest": while true, every online operator (permission 2) gets cooldowns cleared and magicule refilled once a second. */
+    /** The game rule "animeMultiverseAdminSkillTest": while true, every online operator (permission 2) gets cooldowns cleared and magicule refilled once a second. */
     public static final int TICK_EVERY = 20, MAX_SKILLS_PER_TICK = 400, MAX_LIST = 60, MAX_GRANT_ALL = 300;
 
     /** A skill id the admin typed: bare ids get the mod's namespace. */

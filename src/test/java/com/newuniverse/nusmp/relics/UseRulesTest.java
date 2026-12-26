@@ -64,13 +64,15 @@ class UseRulesTest {
     }
 
     @Test
-    void onlyThreeAttunedRelicsWork() {
+    void onlyTheSetNumberOfAttunedRelicsWorks() {
         boolean[] needs = {true, true, true, true, false, true};
         boolean[] mine = {true, true, true, true, false, false};
-        boolean[] w = AttuneRules.working(needs, mine, AttuneRules.CAP);
+        boolean[] w = AttuneRules.working(needs, mine, 3);
         assertArrayEquals(new boolean[]{true, true, true, false, true, false}, w);
-        assertTrue(AttuneRules.canAttune(2));
-        assertFalse(AttuneRules.canAttune(3));
+        assertEquals(4, AttuneRules.CAP, "four at once by default (owner)");
+        assertArrayEquals(new boolean[]{true, true, true, true, true, false}, AttuneRules.working(needs, mine, AttuneRules.CAP));
+        assertTrue(AttuneRules.canAttune(3, 4));
+        assertFalse(AttuneRules.canAttune(4, 4));
         assertEquals(0, AttuneRules.percent(0));
         assertEquals(50, AttuneRules.percent(50));
         assertEquals(100, AttuneRules.percent(500));

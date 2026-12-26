@@ -1,0 +1,28 @@
+--- a/src/main/java/com/newuniverse/nusmp/vfx/client/follower/MagicMesh.java
++++ b/src/main/java/com/newuniverse/nusmp/vfx/client/follower/MagicMesh.java
+@@ -7,7 +7,7 @@
+  */
+ public final class MagicMesh {
+     public static final int MAX_QUADS = 2600;
+-    /** The pictures, textures/particle/magic_*.png. {@link #SOFT} is the plain round light and is not burnt away; {@link #MOON} and {@link #MOON_FACE} are firm surfaces ({@link #firm}): drawn first and hide what is behind them. */
++    /** The pictures, textures/particle/magic_*.png. {@link #SOFT} is the plain round light and is not burnt away; {@link #MOON} and {@link #MOON_FACE} are firm surfaces (as all of {@link #firm}): drawn first and hide what is behind them. */
+     public static final int FLAME = 0, STREAK = 1, RIBBON = 2, SMOKE = 3, LICK = 4, SPARK = 5, SOFT = 6, SIGN_SUN = 7, SIGN_DRAGON = 8, SIGN_TREE = 9, SIGN_SKY = 10, SIGN_LOTUS = 11, CRACK = 12, LEAF = 13, MOON = 14, MOON_FACE = 15;
+     /** The casting sigils, one figure for each school (see {@link #sigil}), a heap of cloud, a spiral galaxy from above, and northern light (it stands up along {@code u}, for {@link #blade}). */
+     public static final int SIGIL_HEAVEN = 16, SIGIL_ECLIPSE = 17, SIGIL_DRAGON = 18, SIGIL_NATURE = 19, SIGIL_DAWN = 20, SIGIL_VOID = 21, SIGIL_FROST = 22, SIGIL_STORM = 23, SIGIL_BOOK = 24, CLOUD = 25, GALAXY = 26, AURORA = 27;
+@@ -17,12 +17,14 @@
+     public static final int CHAIN = 30, RIME = 31;
+     /** Two friezes that repeat along u, for {@link #net}: his crown with the band of swords (v 0 to 0.62, 0.66 to 1), and her silk with its lace hem and a row of blossoms under it. */
+     public static final int CROWN = 32, SILK = 33;
++    /** The surfaces of the great props (blade, marble, old wood, books, gold ..), firm; its glowing lines are drawn as light. */
++    public static final int PROPS = 36;
+     public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face",
+-        "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk"};
++        "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk", "magic_silk", "magic_silk", "magic_props"};
+     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
+     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
+     /** The firm pictures: drawn first, without light, and they hide what is behind them. */
+-    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE; }
++    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == PROPS; }
+     private static final int POINTS = 65;
+     private static final float TAU = (float) (Math.PI * 2);
+ 

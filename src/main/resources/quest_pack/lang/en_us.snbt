@@ -120,7 +120,7 @@
 	"quest.02B8976CEF3700F2.quest_subtitle": "Read the last line first"
 	"quest.02B8976CEF3700F2.title": "A Devil's Contract"
 	"quest.03736C8E2E0232A3.quest_desc": [
-		"Studying happens in the Grimoire Library dimension, where the wizards keep their books. Go there and read."
+		"Studying happens in the Grimoire Library dimension, where the wizards keep their books. Sneak and right-click the Tower Wizard: he takes you there."
 	]
 	"quest.03736C8E2E0232A3.quest_subtitle": "Study at the library"
 	"quest.03736C8E2E0232A3.title": "The Written Exam"
@@ -581,7 +581,7 @@
 	"quest.28CA0B9D2757581B.quest_subtitle": "Display your finds"
 	"quest.28CA0B9D2757581B.title": "On a Pedestal"
 	"quest.2954EE7ECEDE84EF.quest_desc": [
-		"A wizard waits at the top of every Grimoire Tower. He keeps the library of the Multiverse and asks the questions that decide which magic is yours. Find a tower and speak to him."
+		"A wizard waits in every Grimoire Tower. He keeps the library of the Multiverse and asks the questions that decide which magic is yours. Find a tower and speak to him."
 	]
 	"quest.2954EE7ECEDE84EF.quest_subtitle": "Ask him anything"
 	"quest.2954EE7ECEDE84EF.title": "The Tower Wizard"
@@ -1386,7 +1386,7 @@
 	"quest.685ED5C47D5DB75E.quest_subtitle": "The quest book"
 	"quest.685ED5C47D5DB75E.title": "This Very Book"
 	"quest.68E33F8680AA0587.quest_desc": [
-		"Enter the Grimoire Library dimension, where the wizards keep their books."
+		"Enter the Grimoire Library dimension, where the wizards keep their books. The Tower Wizard takes you there: sneak and right-click him."
 	]
 	"quest.68E33F8680AA0587.quest_subtitle": "The library dimension"
 	"quest.68E33F8680AA0587.title": "Grimoire Library"

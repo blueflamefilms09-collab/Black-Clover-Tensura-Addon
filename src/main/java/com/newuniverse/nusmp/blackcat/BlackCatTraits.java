@@ -114,6 +114,7 @@ final class BlackCatTraits {
         int step = step(p);
         if (step > 0) {                                               // advancements: once each
             com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.step", String.valueOf(step));
+            com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.rank", String.valueOf(BlackCat.rankOf(p)));
             if (BlackCatBond.active(p)) com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.bond", null);
         }
         BlackCatConfig c = BlackCatConfig.get();
@@ -145,9 +146,18 @@ final class BlackCatTraits {
             if (step >= 2) e.setAmount(e.getAmount() * (float) Math.max(0, 1 - c.stormHide));
         }
         // melee only: the player is the direct cause and it is a plain attack, so no spell, arrow or bolt
+        if (e.getEntity() instanceof ServerPlayer hurt && BlackCatArts.dodge(hurt, source, e.getAmount())) { e.setCanceled(true); return; }
         if (e.getEntity() instanceof ServerPlayer hurt) e.setAmount(BlackCatBond.armour(hurt, e.getAmount()));
         if (!source.is(DamageTypes.PLAYER_ATTACK) || !(source.getDirectEntity() instanceof ServerPlayer p)) return;
         e.setAmount(BlackCatBond.melee(p, e.getAmount()));          // the bond does not depend on the traits switch
+        e.setAmount(BlackCatArts.strike(p, e.getEntity(), e.getAmount()));
+        float charge = BlackCatArts.discharge(p, e.getEntity());
+        traits(e, p, c);
+        if (charge > 0) e.setAmount(e.getAmount() + charge);
+    }
+
+    /** The step's own bonuses on a melee hit. */
+    private static void traits(LivingIncomingDamageEvent e, ServerPlayer p, BlackCatConfig c) {
         int step = step(p);
         if (step == 0) return;
         State s = STATES.get(p.getUUID());

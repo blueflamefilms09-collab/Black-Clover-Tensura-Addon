@@ -127,6 +127,7 @@ final class CrucibleOffer {
                 for (ServerPlayer p : inside) p.displayClientMessage(line, false);
             }
         }
+        if (ThemeConfig.get(ThemeConfig.RELIC_HALL)) for (ServerPlayer p : inside) com.newuniverse.nusmp.hall.HallServer.prompt(p);
         if (center != null) {
             level.playSound(null, center, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0f, 0.6f);
             Fx.spray(level, FxThemes.DUNGEON_CRUCIBLE, FxOld.END_ROD, center.getX() + 0.5, center.getY() + 1.0, center.getZ() + 0.5, 40, 3.0, 1.5, 3.0, 0.02);

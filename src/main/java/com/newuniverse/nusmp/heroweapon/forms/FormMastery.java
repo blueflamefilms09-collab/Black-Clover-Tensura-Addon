@@ -48,7 +48,8 @@ public final class FormMastery {
             HeroForm form = HeroForms.active(bond);
             if (form.mastery() <= 0) return;
             int before = bond.mastery(form.id());
-            MasteryRules.Step step = MasteryRules.add(before, com.newuniverse.nusmp.skill.MasteryBoost.scale(points, com.newuniverse.nusmp.NUConfig.masteryGain()), form.mastery());
+            int gain = com.newuniverse.nusmp.skill.MasteryBoost.whole(com.newuniverse.nusmp.skill.MasteryBoost.scale(points, com.newuniverse.nusmp.NUConfig.masteryGain()) * com.newuniverse.nusmp.skill.MasteryBoost.classMult(player), player.getRandom().nextDouble());
+            MasteryRules.Step step = MasteryRules.add(before, gain, form.mastery());
             if (step.value() > before) {
                 bond.addMastery(form.id(), step.value() - before);
                 FormsSync.markDirty(player);

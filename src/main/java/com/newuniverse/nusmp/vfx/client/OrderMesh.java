@@ -27,12 +27,16 @@ public final class OrderMesh {
     private final float[] ahead = new float[MAX_QUADS];
     private float fade = 1f, before = 1f;
 
-    public OrderMesh begin(float fade) { count = 0; before = 1f; noRings = false; this.fade = Mth.clamp(fade, 0f, 1f); return this; }
+    public OrderMesh begin(float fade) { count = 0; before = 1f; noRings = false; bright = false; this.fade = Mth.clamp(fade, 0f, 1f); return this; }
 
     public int quads() { return count; }
     private boolean noRings;
     /** Leaves out every ring of this effect that goes round a body; small ones (a sword's collar) stay. */
     public void noRings(boolean on) { noRings = on; }
+
+    private boolean bright;
+    /** What follows shines by itself: no dark side (eyes, fangs of light). */
+    public void bright(boolean on) { bright = on; }
 
     /** What follows is drawn as if it stood this much nearer (0.8) than it does: a ripple on its water, the writing on its dome. 1 = where it is. */
     public void before(float share) { before = share; }
@@ -72,6 +76,7 @@ public final class OrderMesh {
     private static float lit(float nx, float ny, float nz) { return Math.max(0f, nx * SUN.x + ny * SUN.y + nz * SUN.z); }
 
     private int tint(int argb, float shade, float alpha) {
+        if (bright) shade = Math.max(shade, 0.92f);
         int a = Mth.clamp((int) ((argb >>> 24) * alpha * fade), 0, 255);
         return (a << 24) | (Mth.clamp((int) (((argb >> 16) & 255) * shade), 0, 255) << 16) | (Mth.clamp((int) (((argb >> 8) & 255) * shade), 0, 255) << 8) | Mth.clamp((int) ((argb & 255) * shade), 0, 255);
     }
@@ -231,6 +236,42 @@ public final class OrderMesh {
         if (d.lengthSquared() < 1e-6f) return;
         Vector3f x = side(new Vector3f(d).normalize()), y = new Vector3f(d).normalize().cross(x);
         box(new Vector3f(a).add(b).mul(0.5f), d, x.mul(half), y.mul(half), argb);
+    }
+
+    /** One free face with the light on it, left out when it looks away from the camera ({@code within} = a point inside the solid, so the winding does not matter). */
+    public void face(Vector3f a, Vector3f b, Vector3f c, Vector3f d, Vector3f within, int argb, boolean outline) {
+        Vector3f n = new Vector3f(b).sub(a).cross(new Vector3f(c).sub(a)), m = new Vector3f(a).add(b).add(c).add(d).mul(0.25f);
+        if (n.lengthSquared() < 1e-12f) return;
+        n.normalize();
+        if (n.dot(new Vector3f(m).sub(within)) < 0f) n.negate();
+        if (n.dot(m) >= 0f != outline) return;
+        int col = tint(argb, outline ? 1f : 0.46f + 0.54f * lit(n.x, n.y, n.z), 1f);
+        solid(a, b, c, d, col, col);
+    }
+
+    /** The glowing edge of a box: only the faces that look AWAY, a little larger and unlit, so they stand out round the solid box drawn over them. */
+    public void rim(Vector3f c, Vector3f ax, Vector3f ay, Vector3f az, float grow, int argb) {
+        Vector3f x = longer(ax, grow), y = longer(ay, grow), z = longer(az, grow);
+        away(c, x, y, z, argb); away(c, y, z, x, argb); away(c, z, x, y, argb);
+    }
+
+    private static Vector3f longer(Vector3f v, float by) { float l = v.length(); return l < 1e-5f ? new Vector3f(v) : new Vector3f(v).mul((l + by) / l); }
+
+    private void away(Vector3f c, Vector3f n, Vector3f u, Vector3f v, int argb) {
+        Vector3f m = new Vector3f(n).mul(n.dot(c) < 0f ? -1f : 1f).add(c);
+        int col = tint(argb, 1f, 1f);
+        solid(new Vector3f(m).sub(u).sub(v), new Vector3f(m).add(u).sub(v), new Vector3f(m).add(u).add(v), new Vector3f(m).sub(u).add(v), col, col);
+    }
+
+    /** A bar with a glowing edge: black lightning. */
+    public void rimmedBar(Vector3f a, Vector3f b, float half, float grow, int argb, int rimArgb) {
+        Vector3f d = new Vector3f(b).sub(a).mul(0.5f);
+        if (d.lengthSquared() < 1e-6f || half <= 0.001f) return;
+        Vector3f way = new Vector3f(d).normalize(), x = side(way), y = new Vector3f(way).cross(x), c = new Vector3f(a).add(b).mul(0.5f);
+        d.add(way.mul(half * 0.7f));                                         // the pieces of a bent bolt run into each other, so no corner is open
+        x.mul(half); y.mul(half);
+        rim(c, d, x, y, grow, rimArgb);
+        box(c, d, x, y, argb);
     }
 
     // ------------------------------------------------------------------ helpers

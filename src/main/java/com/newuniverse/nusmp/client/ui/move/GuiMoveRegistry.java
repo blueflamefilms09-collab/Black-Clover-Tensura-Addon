@@ -163,10 +163,14 @@ public final class GuiMoveRegistry {
         fixed("client/summoner/SummonerScreen.java", "the Summoner card hand: a full-screen menu opened by a command, not a HUD");
         fixed("client/neworder/OrderWheelScreen.java", "the rule wheel of New Order: a full-screen ring opened by its key, scaled to the window, not a HUD");
         fixed("client/neworder/OrderDropScreen.java", "the drop question of New Order: a centred full-screen choice that closes once answered, not a HUD");
+        fixed("client/wizard/TowerChoiceScreen.java", "the Tower Wizard's three roads and the book of magics: a full-screen page scaled to the window, not a HUD");
         fixed("client/pact/PactScreen.java", "the Silver Tongue / Mephisto scroll: a full-screen page opened by the skill key, scaled to the window, not a HUD");
         fixed("client/pact/PactVaultScreen.java", "the vault wheel and the contract vaults: a full-screen page opened by the Storage button, scaled to the window, not a HUD");
         fixed("client/pact/PactBookScreen.java", "the contract book a partner reads and signs: a full-screen page, not a HUD");
+        fixed("client/soulforge/ForgeMenuScreen.java", "the Soul Forge: a full-screen page opened by the block, scaled to the window, not a HUD");
+        fixed("client/gacha/menu/GachaMenuScreen.java", "the Gacha menu and the show after a roll: a full-screen page scaled to the window, not a HUD");
         fixed("client/gacha/GachaScreen.java", "a full-screen reveal and collection opened by the skill, not a HUD");
+        fixed("client/nameless/hall/HallScreen.java", "the Veldanava hall: a full-screen page the server opens after a win, scaled to the window, not a HUD");
         fixed("client/nameless/VeldanavaMenuScreen.java", "the Veldanava skill-pick menu: a centred modal window the server opens after a win, not a HUD element");
         fixed("client/shishou/system/SystemScreen.java", "a centred window that tilts toward the mouse; opened and closed by the player, not a HUD");
         fixed("client/ui/GuiSizeScreen.java", "the GUI Size settings screen, the tool that sizes things");
@@ -183,7 +187,7 @@ public final class GuiMoveRegistry {
         fixed("client/multiverse/MultiverseStatusClient.java", "the compact status panel takes the spot of another mod's placeholder text on its screen: it follows that text");
         fixed("client/multiverse/FourKingdomsSlot.java", "a button fixed to a slot of the inventory screen: it follows the inventory");
         fixed("client/manazone/ManaZoneClient.java", "a full-screen tint of the camera: nothing to move");
-        fixed("client/ui/gs/GsNotices.java", "the alert crest of the great_spirit look is placed by its own client setting ui.greatSpirit.noticePos (corner + offset), moved on its own screen (/nusmp_gui_crest)");
+        fixed("client/ui/gs/GsNotices.java", "the alert crest of the great_spirit look is placed by its own client setting ui.greatSpirit.noticePos (corner + offset), moved on its own screen (/anime_multiverse_alert_crest)");
         fixed("client/ui/gs/GsCrestScreen.java", "the crest's own move screen (drag, Save, Reset); client only");
         fixed("client/beastwill/BeastWillConfirmScreen.java", "the absorption window of a Beast Will: a modal ask with two buttons that opens centred and is scaled by the GUI Size framework; it is closed in seconds, so there is nothing to move");
         fixed("client/attune/MeditationScreen.java", "the meditation window: a modal choice of powers with two buttons that opens centred while the player sits still; it is closed in seconds, so there is nothing to move");

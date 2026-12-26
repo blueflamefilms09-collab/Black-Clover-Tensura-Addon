@@ -12,14 +12,14 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Why (6.36.0, owner rule 23): NeoForge 21.1 cannot add a game-rule category of its own, so the mod's game rules (all {@code nusmp...}, see NUGameRules) are gathered here instead:
+ * Why (6.36.0, owner rule 23): NeoForge 21.1 cannot add a game-rule category of its own, so the mod's game rules (all {@code animeMultiverse...}, see NUGameRules) are gathered here instead:
  * {@code /multiverse rules [filter]} lists every one with its value and how to change it (op level 2). It reads the rules the world really has (so a rule added later shows up with no edit).
  * Cost: one pass over the game rules per command, no tick work, no packet.
  */
 public final class GameRuleList {
     private GameRuleList() {}
 
-    public static final String PREFIX = "nusmp";
+    public static final String PREFIX = com.newuniverse.nusmp.migrate.OldNames.RULE;
 
     public static void register(IEventBus gameBus) { gameBus.addListener(GameRuleList::onRegister); }
 
