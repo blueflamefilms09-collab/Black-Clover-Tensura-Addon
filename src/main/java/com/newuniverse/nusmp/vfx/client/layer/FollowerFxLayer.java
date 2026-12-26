@@ -83,7 +83,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
 
     public static void setOn(boolean v) { on = v; }
     /** {@code followers.remade}: the flowing magic and the new holds. Off = the files from before, in {@code follower_fx/first}. */
-    public static void setRemade(boolean v) { remade = v; }
+    public static void setRemade(boolean v) { remade = !com.newuniverse.nusmp.client.ClassicLooks.on(!v); }
     public static boolean remade() { return remade; }
     /** An asset, or the one it replaced while {@code followers.remade} is off and there was one. */
     public static ResourceLocation asset(net.minecraft.server.packs.resources.ResourceManager in, String folder, String file) {

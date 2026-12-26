@@ -57,7 +57,7 @@ public final class FlatPropsConfig {
         b.push("followers");
         FOLLOWER_LOOKS = b.comment("The sixteen gacha followers with a kit wear their new looks (hair, armour, weapon, moving parts). Off = the looks they had before.").define("newLooks", true);
         FOLLOWER_EFFECTS = b.comment("The 52 kit moves with an effect of their own play it. Off = the stock effects they had before.").define("newEffects", true);
-        FOLLOWER_REMADE = b.comment("The followers' remade weapons, heads, holds, shooting and flowing magic (December 2026). Off = the weapons, poses and effects of their first new looks.").define("remade", true);
+        FOLLOWER_REMADE = b.comment("(The old look needs the add-on Classic Looks.) The followers' remade weapons, heads, holds, shooting and flowing magic (December 2026). Off = the weapons, poses and effects of their first new looks.").define("remade", true);
         b.pop();
         SPEC = b.build();
     }

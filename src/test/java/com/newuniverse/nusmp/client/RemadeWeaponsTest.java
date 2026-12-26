@@ -12,6 +12,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /** The big redesign (tools/weaponkit/port_all.py): every listed item has its new mesh and skins and its old look, kept for vassalForms.classicKatanas; the new meshes stay small and face outward. */
 class RemadeWeaponsTest {
+    /** 7.54.0: the old looks are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
     private static final Path A = Path.of("src/main/resources/assets/anime_multiverse"), MESH = A.resolve("weapon_meshes"), SKIN = A.resolve("textures/entity/weapon");
 
     @Test
@@ -19,8 +21,8 @@ class RemadeWeaponsTest {
         List<String> ids = Files.readAllLines(A.resolve("remade_weapons.txt")).stream().map(String::trim).filter(l -> !l.isEmpty() && !l.startsWith("#")).toList(), bad = new ArrayList<>();
         assertEquals(357, ids.size());          // 359 recipes; the two Moonblades keep the pair the owner approved by name (docs/owner/handoff/gacha-skills.md)
         for (String id : ids) {
-            for (Path p : new Path[]{MESH.resolve(id + ".txt"), MESH.resolve("classic_relic/" + id + ".txt"), SKIN.resolve(id + ".png"), SKIN.resolve(id + "_glow.png"), SKIN.resolve("classic_relic/" + id + ".png"),
-                    SKIN.resolve("classic_relic/" + id + "_glow.png")}) if (!Files.exists(p)) bad.add(p + " is missing");
+            for (Path p : new Path[]{MESH.resolve(id + ".txt"), OLD.resolve("weapon_meshes/classic_relic/" + id + ".txt"), SKIN.resolve(id + ".png"), SKIN.resolve(id + "_glow.png"), OLD.resolve("textures/entity/weapon/classic_relic/" + id + ".png"),
+                    OLD.resolve("textures/entity/weapon/classic_relic/" + id + "_glow.png")}) if (!Files.exists(p) && !(id.equals("vassal_carriage") && Files.exists(A.resolve(OLD.relativize(p))) && p.startsWith(OLD))) bad.add(p + " is missing");      // the ridden carriage keeps its old model in the main mod
             if (Files.exists(A.resolve("weapon_meshes_sz/" + id + ".txt"))) bad.add(id + ": a thickened copy of the old mesh would be drawn instead of the new one");
             for (String s : new String[]{"", "_pull1", "_pull2", "_pull3", "_charged", "_spent"}) {
                 if (!s.isEmpty() && (Files.exists(SKIN.resolve(id + s + ".png")) || Files.exists(SKIN.resolve(id + s + "_glow.png")))) bad.add(id + s + ": a skin of the old look would be drawn on the new mesh");

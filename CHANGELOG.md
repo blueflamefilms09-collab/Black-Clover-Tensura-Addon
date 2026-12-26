@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.54.0: Classic Looks is now an optional add-on
+
+- **REPLACED:** the old weapon, relic and follower looks are no longer in the main jar. They are in a second jar, `anime-classic-looks`, in the same release. Nothing is deleted.
+- **NEW:** the add-on "Anime Multiverse: Classic Looks" (1,670 old models, skins and effects). Put it next to the main mod and the old-look settings work as before; a server does not need it.
+- **KEPT:** every new look, all skills, damage, items and worlds. Without the add-on an old-look setting shows the new look and says so once in the log.
+- **SETTINGS that need the add-on:** `models.classicHeroWeaponModels`, `models.classicFollowerWeapons`, `vassalForms.classic`, `classicStyleWave2`, `classicStyleWave3`, `classicKatanas`, the Lord weapons' `classicModels`, Greed's old hands, `followers.remade` = off.
+- **COST:** the main mod loads fewer files; nothing new per tick, no packets.
+
 ## 7.53.0: Grimoires and Gacha followers, the big update
 
 **Gacha followers**

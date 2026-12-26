@@ -80,6 +80,12 @@ jobs:
           print("downloaded", f["filename"])
           PY3
 
+      - name: The Classic Looks add-on beside the mod, only for the token [with-classic]
+        if: contains(github.event.head_commit.message, '[with-classic]')
+        run: |
+          chmod +x gradlew && ./gradlew classicJar --no-daemon --console=plain
+          cp build/libs/anime-classic-looks-*.jar run/client/mods/ && ls -l run/client/mods
+
       - name: Run the client and take the screenshots
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}

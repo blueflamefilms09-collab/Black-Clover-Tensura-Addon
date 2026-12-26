@@ -64,9 +64,9 @@ class FollowerFxTest {
     /** What the setting for the earlier looks brings back: only files that have a newer one beside them. */
     @Test
     void theFirstFilesStillRead() throws IOException {
-        for (String dir : List.of("follower_fx", "follower_look", "textures/entity/gacha/look")) try (var s = Files.list(DIR.resolveSibling(dir).resolve("first"))) {
+        for (String dir : List.of("follower_fx", "follower_look", "textures/entity/gacha/look")) try (var s = Files.list(Path.of("src/classic/resources/assets/anime_multiverse", dir, "first"))) {
             for (Path p : s.toList()) {
-                assertTrue(Files.exists(p.getParent().resolveSibling(p.getFileName())), p.toString());
+                assertTrue(Files.exists(DIR.resolveSibling(dir).resolve(p.getFileName())), p.toString());
                 if (dir.equals("follower_fx")) try (var in = Files.newInputStream(p)) { assertTrue(FollowerFxData.read(in).ticks > 0, p.toString()); }
                 if (dir.equals("follower_look")) try (var in = Files.newInputStream(p)) { assertTrue(FollowerLookData.read(in).groups() > 0, p.toString()); }
             }

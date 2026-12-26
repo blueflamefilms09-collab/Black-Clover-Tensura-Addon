@@ -39,7 +39,7 @@ public final class GreedHandsClient {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("greed");
-        CLASSIC_HANDS = b.comment("true = draw the Black Sword Greed's gauntlets and dual blades the old way (one mesh holding the pair / the double blade, in the main hand only). Only the look changes.").define("classicHands", false);
+        CLASSIC_HANDS = b.comment("(The old look needs the add-on Classic Looks.) true = draw the Black Sword Greed's gauntlets and dual blades the old way (one mesh holding the pair / the double blade, in the main hand only). Only the look changes.").define("classicHands", false);
         b.pop();
         SPEC = b.build();
     }
@@ -53,7 +53,7 @@ public final class GreedHandsClient {
     /** The old looks, or the default while the file is not loaded yet. */
     public static boolean classic() {
         try {
-            return CLASSIC_HANDS.get();
+            return com.newuniverse.nusmp.client.ClassicLooks.on(CLASSIC_HANDS.get());
         } catch (IllegalStateException notLoaded) {
             return CLASSIC_HANDS.getDefault();
         }

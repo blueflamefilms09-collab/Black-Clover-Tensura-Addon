@@ -18,6 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * CWD = repo root.
  */
 class GreedHandsTest {
+    /** 7.54.0: the old looks are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
     private static final Path RES = Path.of("src", "main", "resources");
     private static final Path MESHES = RES.resolve("assets/anime_multiverse/weapon_meshes");
     private static final Path SKINS = RES.resolve("assets/anime_multiverse/textures/entity/weapon");
@@ -91,11 +93,11 @@ class GreedHandsTest {
     @Test
     void oneSwordPerHandAndTheOldMeshesAreKept() throws IOException {
         float[] one = bbox(MESHES.resolve("black_sword_greed_dual_blades.txt"));
-        assertTrue(quads(MESHES.resolve("black_sword_greed_dual_blades.txt")) < quads(MESHES.resolve("classic/black_sword_greed_dual_blades.txt")) - 100, "the new mesh holds one blade, the old one two");
+        assertTrue(quads(MESHES.resolve("black_sword_greed_dual_blades.txt")) < quads(OLD.resolve("weapon_meshes/classic/black_sword_greed_dual_blades.txt")) - 100, "the new mesh holds one blade, the old one two");
         assertEquals(-one[0], one[3], 0.1f, "the single sword is on its own axis");
         for (String id : new String[]{"black_sword_greed_dual_blades", "black_sword_greed_gauntlets"}) {
-            assertTrue(Files.exists(MESHES.resolve("classic/" + id + ".txt")), "the old mesh of " + id + " is kept");
-            assertTrue(Files.exists(SKINS.resolve("classic/" + id + ".png")) && Files.exists(SKINS.resolve("classic/" + id + "_glow.png")), "the old skins of " + id + " are kept");
+            assertTrue(Files.exists(OLD.resolve("weapon_meshes/classic/" + id + ".txt")), "the old mesh of " + id + " is kept");
+            assertTrue(Files.exists(OLD.resolve("textures/entity/weapon/classic/" + id + ".png")) && Files.exists(OLD.resolve("textures/entity/weapon/classic/" + id + "_glow.png")), "the old skins of " + id + " are kept");
         }
     }
 
