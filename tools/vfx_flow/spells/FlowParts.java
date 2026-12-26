@@ -10,7 +10,7 @@ final class FlowParts {
     static final float TAU = 6.2831853f, PI = 3.1415927f;
     private static final float LX = 0.36f, LY = 0.86f, LZ = 0.36f;
     static final float[] X = new float[40], Y = new float[40], Z = new float[40], W = new float[40];
-    private static final float[] F = new float[9];
+    static final float[] F = new float[9];
 
     static int shade(int dark, int light, float nx, float ny, float nz) { return blend(dark, light, clamp(0.45f + 0.55f * (nx * LX + ny * LY + nz * LZ))) | 0xFF000000; }
 
