@@ -110,3 +110,7 @@
 - Vassal Book: its forms share its hand pose, so it leans 60 degrees and keeps the old scale; `hold_audit.py` is clean.
 - Tests changed: RemadeWeaponsTest also reads Blender (`qn`) meshes with their own budget of 2800 quads; the quad counts asked of the soul bat and the two wind spirits are those of the new look.
 - No commands added: `/give` and the existing setting are enough to test a look.
+
+### Passed on by the gacha follower skills chat (2026-12-26; second hand, confirm with the owner before starting)
+- The effects of relics, weapon attacks and their abilities should reach the quality of the new follower attacks, close to each effect's original design, old looks behind a setting. Time Magic stays off limits in this lane.
+- Look: branch `claude/lane-gacha-skills`, `docs/owner/art/follower_rework/v3/magic/`. Disliked: blocky, copy-paste pictures. Liked: slow build-ups piece by piece, a real outcome, things in the right place. Do not copy its classes here; they come with that lane's release.
