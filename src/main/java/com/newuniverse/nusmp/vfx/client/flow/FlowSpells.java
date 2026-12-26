@@ -17,7 +17,7 @@ public enum FlowSpells {
     /** The shortest time in which the effect can be told; one that is shorter plays faster. */
     private int least() { return switch (this) { case STASIS -> 20; case CLOCK -> 45; case CHAINS -> 34; case TRINITY -> 40; default -> 1; }; }
 
-    /** {@code size}: a radius for a ball, a clock and a dial, 1 = as tall as a player for a seal. {@code high}: how high the middle of the ball or the clock hangs. */
+    /** {@code size}: a radius for a ball, a clock and a dial, 1 = as tall as a player for a seal. {@code high}: how high the middle of the ball or the clock hangs; not 0 for chains = a ward that is worn. */
     public void draw(MagicMesh m, float t, float dur, float size, float high) {
         float fast = Math.max(1f, least() / dur);
         t *= fast; dur *= fast;
@@ -31,7 +31,7 @@ public enum FlowSpells {
             case ACCEL -> TimeFlow.accel(m, t, dur, 0);
             case ACCEL_LEFT -> TimeFlow.accel(m, t, dur, 1);
             case ACCEL_RIGHT -> TimeFlow.accel(m, t, dur, -1);
-            case CHAINS -> SealFlow.chains(m, t, dur, size);
+            case CHAINS -> { if (high == 0) SealFlow.chains(m, t, dur, size); else SealFlow.ward(m, t, dur, size); }
             case TRINITY -> SealFlow.trinity(m, t, dur, size);
         }
     }

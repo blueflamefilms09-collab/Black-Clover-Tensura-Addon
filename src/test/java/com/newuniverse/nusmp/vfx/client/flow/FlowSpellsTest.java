@@ -21,7 +21,7 @@ class FlowSpellsTest {
             case CLOCK -> new float[][]{{80, 12, 12}, {24, 1.2f, 4}, {100, 3.5f, 4}, {300, 4.5f, 6}, {70, 5, 7}, {30, 0.9f, 2.5f}};
             case REWIND -> new float[][]{{40, 1.6f, 0}, {12, 0.6f, 0}, {50, 2.2f, 0}, {24, 6, 0}};
             case ACCEL, ACCEL_LEFT, ACCEL_RIGHT -> new float[][]{{40, 1, 0}, {220, 1, 0}, {10, 1, 0}};
-            case CHAINS -> new float[][]{{80, 1, 0}, {20, 0.8f, 0}, {160, 2.4f, 0}, {100, 4.4f, 0}};
+            case CHAINS -> new float[][]{{80, 1, 0}, {20, 0.8f, 0}, {160, 2.4f, 1}, {60, 2.4f, 0}, {100, 4.4f, 0}};
             case TRINITY -> new float[][]{{40, 1.13f, 0}, {40, 4, 0}};
             default -> new float[][]{{60, 1, 0}};
         };

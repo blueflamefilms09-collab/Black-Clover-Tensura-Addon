@@ -78,7 +78,7 @@ public final class FlowDraw {
                 if (inst.payload.followEntity() >= 0) { TimeArms.render(inst, ctx, buf, t); return true; }
                 spell = FlowSpells.ACCEL; at = a.y == b.y ? a.subtract(0, 1, 0) : at;
             }
-            case SEAL_CHAINS -> spell = FlowSpells.CHAINS;
+            case SEAL_CHAINS -> { spell = FlowSpells.CHAINS; high = inst.payload.followEntity() >= 0 ? 1 : 0; }      // the one that follows is the barrier
             case SEAL_TRINITY -> spell = FlowSpells.TRINITY;
             default -> { spell = mixed(inst.payload); at = a; }
         }

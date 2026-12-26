@@ -18,20 +18,39 @@ final class SealFlow {
         float snap = 18, h = t - snap, end = smooth((t - dur + 11) / 11), left = 1 - end, kick = h < 0 ? 0 : clamp(1 - h / 9), tight = h < 0 ? 0 : ease(h / 2.5f), mid = 0.95f * p;
         m.sign(SOFT, true, 0, 0.03f, 0, 0, 1, 0, 2.2f * p, 0, alpha(AMBER, 0.30f * smooth(t / 6) * left));
         m.sigil(SIGIL_SEAL, 0, 0.06f, 0, 0, 1, 0, 1.9f * p, t * 0.02f, 0.02f, clamp(t / 10), end, GOLD, alpha(CREAM, 0.95f));
-        boolean inside = p > 1.2f && len(m.eye(0), 0, m.eye(2)) < 0.9f * p && m.eye(1) > 0 && m.eye(1) < 1.7f * p;     // a barrier seen by the one it guards: the circle and the runes, no metal before the eyes
-        for (int i = 0; i < 4 && !inside; i++) chain(m, i, t, h, tight, left, p, mid);
+        for (int i = 0; i < 4; i++) chain(m, i, t, h, tight, left, p, mid);
         // the rune band closes in with them
         float bandR = p * mix(1.18f, 0.98f, tight) * (1 + 0.15f * end), y = mid + 0.10f * p + 0.03f * p * sin(t * 0.08f);
         TimeFlow.strip(m, 0, RUNES_SEAL, true, 16, GOLD, AMBER, 0, y, 0, 0.10f * sin(t * 0.04f), 1, 0.10f * cos(t * 0.04f), bandR, bandR, 0, -t * 0.045f, Math.max(0.03f, smooth((t - 2) / 9)), 0.15f * p, 36, 0, 0.45f * left, 0.35f * kick);
         // the lock hangs in front of the chest, on the side you see
         float ex = m.eye(0), ez = m.eye(2), l = Math.max(0.01f, len(ex, 0, ez)), out = mix(1.05f, 0.74f, tight) * p, in = ease((t - 9) / 6), swing = 0.16f * sin(t * 0.55f) * (kick + 0.12f);
-        if (t > 9 && end < 0.35f && !inside) { float x = ex / l * out, z = ez / l * out, ly = mid - 0.22f * p + 1.2f * p * (1 - in); lock(m, x, ly, z, 0.21f * p * (1 + 0.15f * kick), swing, h < 0 ? 1 : 1 - ease(h / 1.5f), smooth((t - 9) / 3), 0.35f + 0.65f * kick + 0.15f * sin(t * 0.25f)); m.halo(x, ly, z, 0.3f, 0.6f * p, alpha(AMBER, 0.3f * in + 0.4f * kick)); }
+        if (t > 9 && end < 0.35f) { float x = ex / l * out, z = ez / l * out, ly = mid - 0.22f * p + 1.2f * p * (1 - in); lock(m, x, ly, z, 0.21f * p * (1 + 0.15f * kick), swing, h < 0 ? 1 : 1 - ease(h / 1.5f), smooth((t - 9) / 3), 0.35f + 0.65f * kick + 0.15f * sin(t * 0.25f)); m.halo(x, ly, z, 0.3f, 0.6f * p, alpha(AMBER, 0.3f * in + 0.4f * kick)); }
         if (h >= 0 && h < 11) {
             float e = h / 11; ripple(m, 0, 0.08f, 0, 2.6f * p, e, GOLD); m.light(ex / l * out, mid - 0.2f * p, ez / l * out, 1.0f * p * kick, GOLD, 0.8f * kick);
             sparks(m, ex / l * out, mid, ez / l * out, p, e, 18, 51);
         }
         for (int i = 0, n = m.some(14, 5); i < n; i++) { float k = frac(t * 0.022f + rnd(i, 1)), a = i * 2.4f + t * 0.02f, r = (0.5f + 0.9f * rnd(i, 2)) * p; m.streak(SPARK, true, cos(a) * r, 0.1f + 2.2f * p * k, sin(a) * r, 0, 0.16f, 0, 0.05f, alpha(AMBER, 0.4f * left * (1 - k)), alpha(CREAM, left * smooth(k * 6) * smooth((1 - k) * 4))); }
         if (end > 0) { float e = end; sparks(m, 0, mid, 0, p * 1.2f, e, 40, 77); m.light(0, mid, 0, 1.8f * p * (1 - e), GOLD, 0.8f * (1 - e)); }
+    }
+
+    /** The same shape worn as a ward (Sealing Barrier): the circle, a low band of runes and three chains that turn wide round the one inside. Nothing hangs at the height of the eyes, and nothing binds them. */
+    static void ward(MagicMesh m, float t, float dur, float p) {
+        if (t < 0 || t >= dur) return;
+        float end = smooth((t - dur + 11) / 11), left = 1 - end, r = 0.88f * p;
+        m.sign(SOFT, true, 0, 0.03f, 0, 0, 1, 0, 1.3f * p, 0, alpha(AMBER, 0.22f * smooth(t / 6) * left));
+        m.sigil(SIGIL_SEAL, 0, 0.06f, 0, 0, 1, 0, 1.15f * p, t * 0.012f, 0.02f, clamp(t / 10), end, GOLD, alpha(CREAM, 0.9f));
+        for (int i = 0; i < 3; i++) {
+            float dir = i == 1 ? -1 : 1, lean = 0.10f, yaw = i * 2.1f + t * 0.006f, open = ease((t - 2 - 2 * i) / 12) * left; if (open < 0.03f) continue;
+            float nx = sin(lean) * cos(yaw), nz = sin(lean) * sin(yaw), ny = cos(lean), y = i == 0 ? 0.42f : i == 1 ? 0.95f : 2.45f, q = r * (i == 1 ? 1 : 0.94f), turn = dir * t * 0.022f + i;
+            if (m.some(100, 30) < 60) { TimeFlow.strip(m, 0, CHAIN, false, 6, GOLD, AMBER, 0, y, 0, nx, ny, nz, q, q, 0, turn, open, 0.10f, 24, 0, left, 0); continue; }      // far away: flat
+            int n = Math.round(TAU * q / 0.355f) / 2 * 2;                                // an even number, so that the ends hook into each other
+            for (int k = 0; k < n * open; k++) {
+                axes(nx, ny, nz); float a = turn + TAU * k / n, c = cos(a), s = sin(a), run = clamp(1 - 9 * Math.abs(frac(k / (float) n - t * 0.02f) - 0.5f));
+                link(m, (F[3] * c + F[6] * s) * q, y + (F[4] * c + F[7] * s) * q, (F[5] * c + F[8] * s) * q, F[6] * c - F[3] * s, F[7] * c - F[4] * s, F[8] * c - F[5] * s, k % 2 == 1, 0.226f, 0.115f, 0.030f, 0.8f * run, left);
+            }
+        }
+        TimeFlow.strip(m, 0, RUNES_SEAL, true, 16, GOLD, AMBER, 0, 0.62f, 0, 0, 1, 0, 1.04f * p, 1.04f * p, 0, -t * 0.02f, Math.max(0.03f, smooth((t - 2) / 9)), 0.24f, 40, 0, 0.5f * left, 0);
+        for (int i = 0, n = m.some(14, 5); i < n; i++) { float k = frac(t * 0.018f + rnd(i, 1)), a = i * 2.4f, d = p * (0.75f + 0.35f * rnd(i, 2)); m.streak(SPARK, true, cos(a) * d, 0.1f + 2.4f * k, sin(a) * d, 0, 0.16f, 0, 0.05f, alpha(AMBER, 0.4f * left * (1 - k)), alpha(CREAM, left * smooth(k * 6) * smooth((1 - k) * 4))); }
     }
 
     /** One chain: out of its seal, across the air, one and a half times round the body, each at its own height and slant. */
