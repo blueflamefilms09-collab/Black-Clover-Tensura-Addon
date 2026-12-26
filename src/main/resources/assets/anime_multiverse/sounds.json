@@ -9558,5 +9558,18 @@
   "gacha.win_ur": {"sounds": [{"name": "anime_multiverse:gacha/win_ur", "stream": false}]},
   "gacha.win_sur": {"sounds": [{"name": "anime_multiverse:gacha/win_sur", "stream": false}]},
   "gacha.win_ex": {"sounds": [{"name": "anime_multiverse:gacha/win_ex", "stream": false}]},
-  "gacha.menu_music": {"sounds": [{"name": "anime_multiverse:gacha/menu_music", "stream": true}]}
+  "gacha.menu_music": {"sounds": [{"name": "anime_multiverse:gacha/menu_music", "stream": true}]},
+  "veldanava.rumble": {"sounds": [{"name": "anime_multiverse:veldanava/rumble", "stream": false}]},
+  "veldanava.candle": {"sounds": [{"name": "anime_multiverse:veldanava/candle", "stream": false}]},
+  "veldanava.wing": {"sounds": [{"name": "anime_multiverse:veldanava/wing", "stream": false}]},
+  "veldanava.flutter": {"sounds": [{"name": "anime_multiverse:veldanava/flutter", "stream": false}]},
+  "veldanava.breath": {"sounds": [{"name": "anime_multiverse:veldanava/breath", "stream": false}]},
+  "veldanava.tap": {"sounds": [{"name": "anime_multiverse:veldanava/tap", "stream": false}]},
+  "veldanava.sneeze": {"sounds": [{"name": "anime_multiverse:veldanava/sneeze", "stream": false}]},
+  "veldanava.stand": {"sounds": [{"name": "anime_multiverse:veldanava/stand", "stream": false}]},
+  "veldanava.hover": {"sounds": [{"name": "anime_multiverse:veldanava/hover", "stream": false}]},
+  "veldanava.choose": {"sounds": [{"name": "anime_multiverse:veldanava/choose", "stream": false}]},
+  "veldanava.refuse": {"sounds": [{"name": "anime_multiverse:veldanava/refuse", "stream": false}]},
+  "veldanava.gift": {"sounds": [{"name": "anime_multiverse:veldanava/gift", "stream": false}]},
+  "veldanava.music": {"sounds": [{"name": "anime_multiverse:veldanava/music", "stream": true}]}
 }

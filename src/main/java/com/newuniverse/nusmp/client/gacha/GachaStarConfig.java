@@ -7,7 +7,7 @@ public final class GachaStarConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue ANIMATION;
     public static final ModConfigSpec.BooleanValue REDUCED, THIRD_PERSON, RESULT_MENU, NEW_MENU;
-    public static final ModConfigSpec.IntValue MUSIC, SOUNDS;
+    public static final ModConfigSpec.IntValue MUSIC, SOUNDS, HALL_MUSIC, HALL_SOUNDS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -24,6 +24,10 @@ public final class GachaStarConfig {
         MUSIC = b.comment("Music in the new Gacha menu: 0 = off, 1 = quiet, 2 = on. The note button in the menu changes it.").defineInRange("gachaMusic", 2, 0, 2);
         SOUNDS = b.comment("Sound effects of the Gacha (gate, falling star, wins): 0 = off, 1 = quiet, 2 = on. The speaker button in the menu changes it.").defineInRange("gachaSounds", 2, 0, 2);
         b.pop();
+        b.push("veldanavaHall");
+        HALL_MUSIC = b.comment("Music in Veldanava's hall: 0 = off, 1 = quiet, 2 = on. The note button in the hall changes it.").defineInRange("hallMusic", 2, 0, 2);
+        HALL_SOUNDS = b.comment("Sound effects in Veldanava's hall (wings, claws, stands): 0 = off, 1 = quiet, 2 = on. The speaker button in the hall changes it.").defineInRange("hallSounds", 2, 0, 2);
+        b.pop();
         SPEC = b.build();
     }
 
@@ -35,6 +39,8 @@ public final class GachaStarConfig {
     public static boolean newMenu() { try { return NEW_MENU.get(); } catch (IllegalStateException notLoaded) { return true; } }
     public static int music() { try { return MUSIC.get(); } catch (IllegalStateException notLoaded) { return 2; } }
     public static int sounds() { try { return SOUNDS.get(); } catch (IllegalStateException notLoaded) { return 2; } }
+    public static int hallMusic() { try { return HALL_MUSIC.get(); } catch (IllegalStateException notLoaded) { return 2; } }
+    public static int hallSounds() { try { return HALL_SOUNDS.get(); } catch (IllegalStateException notLoaded) { return 2; } }
     /** The two buttons in the menu: on, quiet, off, on. */
     public static void turn(ModConfigSpec.IntValue v) { try { v.set((v.get() + 2) % 3); SPEC.save(); } catch (RuntimeException ignored) { /* the value still holds for this session */ } }
     public static boolean reduced() { try { return REDUCED.get(); } catch (IllegalStateException notLoaded) { return false; } }

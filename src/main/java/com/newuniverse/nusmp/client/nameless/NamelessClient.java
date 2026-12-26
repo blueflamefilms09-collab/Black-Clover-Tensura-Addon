@@ -11,6 +11,7 @@ public final class NamelessClient {
     public static void init() {
         NamelessNet.clientOffer = NamelessClient::onOffer;
         HallScreen.register();
+        com.newuniverse.nusmp.client.ui.MenuDoors.register();
     }
 
     private static void onOffer(NamelessNet.Offer o) {

@@ -1,5 +1,18 @@
 # Changelog
 
+## 7.51.0: Veldanava's hall comes alive
+
+- **NEW:** the hall boots up. It starts dark, two eyes open, the candles light one by one, he raises his head and beats his wings open, then the stands rise. 3.7 seconds; a click or any key skips it.
+- **NEW:** he has wings now and does not stand still while you choose: he breathes smoke through his nostrils, drums his claws on the throne, sneezes smoke, shakes his wings, yawns and tilts his head.
+- **NEW:** music and sounds for the hall (own calm loop of 66 seconds, 12 quiet effects). Two buttons at the top right turn each of them on, quiet or off.
+- **NEW:** `/multiverse menu` opens the mod's menus without the fight, item or skill that normally leads to them.
+- **REPLACED:** the Minecraft sounds the hall borrowed before.
+- **KEPT:** the hall's look, its skills, its rules and every setting.
+- **ADMIN:** `/multiverse menu` (a list you can click), `/multiverse menu <name> [player]`, permission 2. 32 menus, for example `veldanava`, `gacha`, `soul_forge`, `beast_will`, `pact`, `meditation`. They are the real menus: what you take or buy in one counts.
+- **SETTINGS:** `hallMusic` and `hallSounds` (0 off, 1 quiet, 2 on) in `anime_multiverse/gachastar-client.toml`.
+- **COST:** only on the computer of the player who has the hall open: at most about 3,300 squares a frame, one music stream. `/multiverse menu` sends one packet of at most 34 bytes. Nothing per tick on the server.
+- **CAVEAT:** pictures, dragon and sounds were made by scripts (Blender for the models). A menu that needs its place or its owner (dungeon map, companion talk, tower questions) is not in the list.
+
 ## 7.50.0: One dungeon for the whole server, and one name
 
 - **NEW:** the Mega-Dungeon is one place for everybody. Before, every team and every solo player got a private copy of all floors that was never deleted, so a public server's world folder grew with every new visitor. Now all players walk the same floors, at most 200 on each of the two roads.

@@ -1,11 +1,11 @@
-"""Packs the finished hall for the game. atlas.py <folder with hall.png, parts.png, parts.bin>: writes textures/gui/veldanava_menu/, veldanava_menu/parts.bin and client/nameless/hall/HallAtlas.java"""
+"""Packs the finished hall for the game. atlas.py <folder with hall.png, front.png, parts.png, wing_bake.png, parts.bin>: writes textures/gui/veldanava_menu/, veldanava_menu/parts.bin and client/nameless/hall/HallAtlas.java"""
 import os, sys, shutil, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 S=sys.argv[1]; HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=HERE+'/../../../src/main/'; A=ROOT+'resources/assets/anime_multiverse/'; OUT=A+'textures/gui/veldanava_menu/'; os.makedirs(OUT,exist_ok=True); os.makedirs(A+'veldanava_menu',exist_ok=True)
 def save(im,n,blur=True):
     im.save(OUT+n+'.png',optimize=True); print(n,im.size,im.mode,os.path.getsize(OUT+n+'.png')//1024,'KB')
     if blur: open(OUT+n+'.png.mcmeta','w').write('{\n  "texture": {\n    "blur": true\n  }\n}\n')
-save(Image.open(S+'/hall.png').convert('RGB'),'hall'); save(Image.open(S+'/parts.png').convert('RGB'),'parts',False); shutil.copy(S+'/parts.bin',A+'veldanava_menu/parts.bin')
+save(Image.open(S+'/hall.png').convert('RGB'),'hall'); save(Image.open(S+'/front.png'),'front'); save(Image.open(S+'/wing_bake.png').convert('RGB'),'wing',False); save(Image.open(S+'/parts.png').convert('RGB'),'parts',False); shutil.copy(S+'/parts.bin',A+'veldanava_menu/parts.bin')
 y,x=np.mgrid[0:128,0:128]; r=np.hypot(x-63.5,y-63.5)/64; u,v=abs(x-63.5)/64,abs(y-63.5)/64; L=Image.new('L',(264,128)); G=lambda a:Image.fromarray((np.clip(a,0,1)*255).round().astype('uint8'))
 L.paste(G(np.clip(1-r,0,1)**2.2),(0,0)); L.paste(G(np.clip(1-(u**.5+v**.5),0,1)**.8+np.clip(1-r*2.2,0,1)**2),(128,0)); L.paste(255,(256,0,264,8)); save(Image.merge('LA',(L,L)),'light')
 CH=[chr(i) for i in range(33,127)]; W=1024; F=[]; GL=[]

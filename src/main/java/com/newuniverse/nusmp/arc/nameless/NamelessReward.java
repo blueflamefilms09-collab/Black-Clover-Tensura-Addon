@@ -103,7 +103,7 @@ public final class NamelessReward {
     }
 
     /** Adds picks with the difficulty they were won on; the skills are drawn when the hall opens for that pick. */
-    static void grant(ServerPlayer p, int picks, int step, boolean great) {
+    public static void grant(ServerPlayer p, int picks, int step, boolean great) {
         int had = pending(p), now = NamelessLoot.addPending(had, picks); ListTag l = offers(p); while (l.size() > had) l.remove(l.size() - 1);
         while (l.size() < had) l.add(new IntArrayTag(new int[]{step(p), 0})); for (int i = had; i < now; i++) l.add(new IntArrayTag(new int[]{step, great ? 1 : 0}));
         data(p).put(OFFERS, l); setPending(p, now);

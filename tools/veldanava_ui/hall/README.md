@@ -9,4 +9,6 @@ Everything is modelled from cubes in Blender (`bpy` 5.x) by a script. The hall i
 
 `look.py` draws the dragon alone. `HallPreview.java` (one folder up) runs the mod's own page code without the game: a still or a film. `ui.py` made the first mock-up.
 
+`python3 ../sounds.py` makes the music and every sound.
+
 The skill icons are Tensura's and are not kept here; the game draws them from Tensura.

@@ -26,5 +26,7 @@ final class HallModel {
     int step, picks = 1, pick = -1;
     /** The server could not give the chosen skill (Tensura asks magicules for learning): the hall says so until another one is chosen. */
     boolean refused;
+    /** Music and sounds of the hall: 0 off, 1 quiet, 2 on. */
+    int music = 2, sounds = 2;
     Skill chosen() { return pick >= 0 && pick < skills.size() ? skills.get(pick) : null; }
 }

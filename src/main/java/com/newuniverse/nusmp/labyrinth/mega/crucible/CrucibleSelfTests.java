@@ -404,6 +404,11 @@ public final class CrucibleSelfTests {
         List<String> a2 = new ArrayList<>(s.crucible.offered);
         check(a2.size() == want && !a2.contains(""), "the second region offers " + a2 + ", " + want + " relics were expected");
         check(!a2.contains(c1), "the second region offers " + c1 + ", which is already alive");
+        if (com.newuniverse.nusmp.labyrinth.mega.party.PartyService.oneDungeon()) {            // 7.50.0: one relic of a floor for each player; the renewed vault waits for somebody else
+            check(!pedestal(r, r.slots.get(0)).take(r.fake), "a player took a second relic of the same floor after it was renewed");
+            check(UniqueLedger.liveIds(server).equals(live1) && new ArrayList<>(s.crucible.offered).equals(a2), "the refused pick changed the vault or the ledger");
+            com.newuniverse.nusmp.labyrinth.mega.party.FloorRenewal.forgetPrizes(r.fake);
+        }
         check(pedestal(r, r.slots.get(Math.min(1, a2.size() - 1))).take(r.fake), "the pick in the second region was refused");
         String c2 = s.crucible.chosen;
         check(!c2.equals(c1), "both regions gave the relic " + c1);

@@ -161,6 +161,9 @@ public final class FloorRenewal {
         mark(p, what, sectorId);
     }
 
+    /** For the self-tests: the player is new to every floor again. */
+    public static void forgetPrizes(ServerPlayer p) { p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).remove(TAKEN); }
+
     private static void mark(ServerPlayer p, Prize what, int sectorId) {
         CompoundTag all = taken(p);
         int[] ids = all.getIntArray(what.name());

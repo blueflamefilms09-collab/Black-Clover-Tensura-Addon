@@ -2,7 +2,9 @@ package com.newuniverse.nusmp.client.nameless.hall;
 
 import com.newuniverse.nusmp.arc.nameless.NamelessLoot;
 import com.newuniverse.nusmp.arc.nameless.NamelessNet;
+import com.newuniverse.nusmp.client.gacha.GachaStarConfig;
 import com.newuniverse.nusmp.client.gacha.menu.GachaMenuCanvas;
+import com.newuniverse.nusmp.client.gacha.menu.GachaSounds;
 import com.newuniverse.nusmp.client.ui.art.ArtInk;
 import io.github.manasmods.manascore.skill.api.ManasSkill;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
@@ -10,12 +12,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.neoforged.neoforge.client.event.ToastAddEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -23,7 +22,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The game half of the Veldanava hall: it asks and draws, the server decides ({@link NamelessNet}). Drawn by {@link HallPages}, scaled to the window. Only the player looking at it pays: about 1,700 squares a frame. */
+/** The game half of the Veldanava hall: it asks and draws, the server decides ({@link NamelessNet}). Drawn by {@link HallPages}, scaled to the window. Only the player looking at it pays: at most about 3,000 squares a frame. */
 public final class HallScreen extends Screen {
     private final GachaMenuCanvas canvas = new GachaMenuCanvas();
     private final HallModel m = new HallModel();
@@ -31,25 +30,25 @@ public final class HallScreen extends Screen {
     private NamelessNet.Offer next;           // what is true after the pick, shown when the skill has come down
     private float s = 1, ox, oy;
     private double askedAt = -9;
-    private boolean opened;
     private int over;
 
     public HallScreen(NamelessNet.Offer o) {
         super(Component.translatableWithFallback(HallModel.Word.TITLE.key(), HallModel.Word.TITLE.english));
         for (HallModel.Word w : HallModel.Word.values()) m.words.put(w, Language.getInstance().getOrDefault(w.key(), w.english));
+        pages.life.cue = n -> cue(n, n.equals("tap") || n.equals("candle") ? .9f + .2f * (float) Math.random() : 1); m.music = GachaStarConfig.hallMusic(); m.sounds = GachaStarConfig.hallSounds();
         take(o);
     }
 
     private static double now() { return System.nanoTime() / 1e9; }
-    private static void sound(SoundEvent e, float pitch, float volume) { Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(e, pitch, volume)); }
+    private static void cue(String name, float pitch) { GachaSounds.hall(name, pitch); }
 
     /** The server's answer. A pick that was accepted first plays its gift, everything else is shown at once. */
     public void update(NamelessNet.Offer o) {
         HallModel.Skill c = m.chosen(); boolean asked = askedAt > 0, mine = asked && c != null && (o.owned() >> c.index() & 1L) != 0; askedAt = -9;
         if (pages.given >= 0) next = o;
-        else if (mine) { next = o; pages.given = now(); sound(SoundEvents.BEACON_POWER_SELECT, 1.1f, 1); sound(SoundEvents.ENDER_DRAGON_GROWL, .6f, .25f); }
+        else if (mine) { next = o; pages.given = now(); cue("gift", 1); }
         else if (o.pending() <= 0) onClose();
-        else { boolean no = c != null && asked; take(o); if (no) { for (int i = 0; i < m.skills.size(); i++) if (m.skills.get(i).index() == c.index()) m.pick = i; m.refused = m.pick >= 0; sound(SoundEvents.AMETHYST_BLOCK_BREAK, .5f, 1); } }
+        else { boolean no = c != null && asked; take(o); if (no) { for (int i = 0; i < m.skills.size(); i++) if (m.skills.get(i).index() == c.index()) m.pick = i; m.refused = m.pick >= 0; cue("refuse", 1); } }
     }
     private void take(NamelessNet.Offer o) {
         List<HallModel.Skill> l = new ArrayList<>(); int n = o.skills().length;
@@ -71,7 +70,6 @@ public final class HallScreen extends Screen {
         holding = true;
         s = Math.min(width / ArtInk.W, height / ArtInk.H); ox = (width - ArtInk.W * s) / 2; oy = (height - ArtInk.H * s) / 2;
         pages.k.left = -ox / s; pages.k.top = -oy / s; pages.k.right = ArtInk.W + ox / s; pages.k.bottom = ArtInk.H + oy / s;
-        if (!opened) { opened = true; sound(SoundEvents.AMETHYST_BLOCK_RESONATE, .5f, 1); sound(SoundEvents.ENDER_DRAGON_FLAP, .6f, .4f); }
     }
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float p) { }
     @Override public boolean isPauseScreen() { return false; }
@@ -81,23 +79,27 @@ public final class HallScreen extends Screen {
     }
 
     @Override public void render(GuiGraphics g, int mx, int my, float p) {
-        pages.mx = (mx - ox) / s; pages.my = (my - oy) / s; pages.calm = minecraft.options.hideLightningFlash().get(); int hit = pages.hit(); if (hit != over && hit / 1000 == HallPages.SKILL) sound(SoundEvents.AMETHYST_BLOCK_HIT, 1.2f, .5f); over = hit;
+        pages.mx = (mx - ox) / s; pages.my = (my - oy) / s; pages.calm = minecraft.options.hideLightningFlash().get(); int hit = pages.hit(); if (hit != over && hit / 1000 == HallPages.SKILL) cue("hover", 1); over = hit;
         canvas.begin(g, s, ox, oy); pages.draw(now()); canvas.end(); super.render(g, mx, my, p);
     }
 
     @Override public boolean mouseClicked(double x, double y, int b) {
         if (b != 0) return super.mouseClicked(x, y, b);
         pages.mx = (x - ox) / s; pages.my = (y - oy) / s; int hit = pages.hit();
+        if (hit / 1000 == HallPages.MUSIC) { GachaStarConfig.turn(GachaStarConfig.HALL_MUSIC); m.music = GachaStarConfig.hallMusic(); return true; }
+        if (hit / 1000 == HallPages.SOUNDS) { GachaStarConfig.turn(GachaStarConfig.HALL_SOUNDS); m.sounds = GachaStarConfig.hallSounds(); cue("choose", 1); return true; }
+        if (pages.waking(now())) { pages.wake(now()); return true; }
         if (hit / 1000 == HallPages.SKILL) choose(hit % 1000); else if (hit / 1000 == HallPages.TAKE) ask();
         return true;
     }
-    /** Arrow keys choose a skill, enter or space takes it. */
+    /** Any key but Esc ends the wake-up; arrow keys choose a skill, enter or space takes it. */
     @Override public boolean keyPressed(int key, int scan, int mods) {
+        if (key != 256 && pages.waking(now())) { pages.wake(now()); return true; }
         if ((key == 262 || key == 263) && !m.skills.isEmpty()) { int n = m.skills.size(); choose(m.pick < 0 ? key == 262 ? 0 : n - 1 : Math.floorMod(m.pick + (key == 262 ? 1 : -1), n)); return true; }
         if (key == 257 || key == 32) { ask(); return true; }
         return super.keyPressed(key, scan, mods);
     }
-    private void choose(int i) { if (pages.given < 0 && i != m.pick) { m.pick = i; m.refused = false; sound(SoundEvents.AMETHYST_BLOCK_CHIME, .8f, 1); } }
+    private void choose(int i) { if (pages.given < 0 && i != m.pick) { m.pick = i; m.refused = false; cue("choose", 1); } }
     /** One ask at a time: the next one waits for the answer, or a second. */
     private void ask() { if (pages.given < 0 && m.chosen() != null && now() - askedAt > 1) { askedAt = now(); PacketDistributor.sendToServer(new NamelessNet.Pick(m.chosen().index())); } }
 }

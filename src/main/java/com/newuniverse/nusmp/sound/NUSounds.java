@@ -24,6 +24,10 @@ public final class NUSounds {
     public static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> GACHA = java.util.stream.Stream.of("tab", "open", "spin", "star", "step", "land", "flip", "win_low", "win_sr", "win_ssr", "win_sssr", "win_ur", "win_sur", "win_ex", "menu_music")
             .collect(java.util.stream.Collectors.toUnmodifiableMap(n -> n, n -> register("gacha." + n)));
 
+    /** 7.51.0: the Veldanava hall (client.nameless.hall); names as HallLife and HallScreen ask for them. */
+    public static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> HALL = java.util.stream.Stream.of("music", "rumble", "candle", "wing", "flutter", "breath", "tap", "sneeze", "stand", "hover", "choose", "refuse", "gift")
+            .collect(java.util.stream.Collectors.toUnmodifiableMap(n -> n, n -> register("veldanava." + n)));
+
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, name);
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id));

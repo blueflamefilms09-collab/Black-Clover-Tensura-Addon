@@ -40,7 +40,7 @@ class HallPagesTest {
     }
 
     @Test void hisHeadFollowsThePointer() {
-        Count c = new Count(); HallPages p = pages(c, 3); p.my = 150; p.mx = 240; p.draw(0);
+        Count c = new Count(); HallPages p = pages(c, 3); p.my = 150; p.mx = 240; p.wake(0); p.draw(0);
         p.mx = 20; for (double t = 0; t < 2.5; t += .05) p.draw(t); float l = (c.left + c.right) / 2;
         p.mx = 460; for (double t = 2.5; t < 5; t += .05) p.draw(t); float r = (c.left + c.right) / 2;
         assertTrue(l < 215 && r > 265, "he leans to the pointer: " + l + " and " + r);
@@ -48,7 +48,7 @@ class HallPagesTest {
 
     @Test void everyStandAnswersInEveryWindow() {
         for (float[] w : new float[][]{{0, 0, 480, 270}, {0, -45, 480, 315}, {-75, 0, 555, 270}}) for (int n = 2; n <= 5; n++) {
-            Count c = new Count(); HallPages p = pages(c, n); p.k.left = w[0]; p.k.top = w[1]; p.k.right = w[2]; p.k.bottom = w[3]; p.draw(0); boolean[] seen = new boolean[n]; boolean take = false; p.m.pick = 0;
+            Count c = new Count(); HallPages p = pages(c, n); p.k.left = w[0]; p.k.top = w[1]; p.k.right = w[2]; p.k.bottom = w[3]; p.wake(0); p.draw(0); boolean[] seen = new boolean[n]; boolean take = false; p.m.pick = 0;
             for (p.my = w[1]; p.my < w[3]; p.my += 3) for (p.mx = w[0]; p.mx < w[2]; p.mx += 3) { int h = p.hit(); if (h / 1000 == HallPages.SKILL) { seen[h % 1000] = true; assertFalse(p.my > w[3] - 27, "a stand lies under the button"); } take |= h / 1000 == HallPages.TAKE; }
             for (boolean b : seen) assertTrue(b, n + " stands"); assertTrue(take); p.m.pick = -1; p.mx = 240; p.my = w[3] - 17; assertEquals(HallPages.NOTHING, p.hit(), "nothing to take before a choice"); p.given = 1; assertEquals(HallPages.NOTHING, p.hit());
         }
@@ -57,7 +57,22 @@ class HallPagesTest {
     @Test void aFrameStaysCheap() {
         Count c = new Count(); HallPages p = pages(c, 5); p.m.pick = 4; int worst = 0;
         for (int f = 0; f < 200; f++) { if (f == 150) p.given = f * .05; c.quads = c.mesh = 0; p.mx = f * 2.4; p.my = 170; p.draw(f * .05); worst = Math.max(worst, c.quads + c.mesh); }
-        assertTrue(worst < 2600, worst + " squares in one frame");
+        assertTrue(worst < 3400, worst + " squares in one frame");
+    }
+
+    @Test void theHallWakesUpFirst() {
+        Count c = new Count(); HallPages p = pages(c, 3); List<String> heard = new ArrayList<>(); p.life.cue = heard::add; p.mx = 240; p.my = 190; int worst = 0;
+        for (double t = 0; t < 50; t += .05) { c.quads = c.mesh = 0; p.draw(t); worst = Math.max(worst, c.quads + c.mesh); if (t < HallLife.BOOT - .1) assertEquals(HallPages.NOTHING, p.hit(), "nothing to choose while he wakes up"); }
+        for (String s : new String[]{"rumble", "candle", "wing", "stand", "breath", "tap", "sneeze", "flutter"}) assertTrue(heard.contains(s), s + " in " + heard);
+        assertEquals(1, heard.stream().filter("stand"::equals).count()); assertTrue(worst < 3400, worst + " squares in one frame");
+        p.mx = 480 - 40 + 8; p.my = 14; assertEquals(HallPages.MUSIC * 1000, p.hit()); p.mx += 18; assertEquals(HallPages.SOUNDS * 1000, p.hit());
+        HallPages q = pages(new Count(), 3); q.draw(0); assertTrue(q.waking(1)); q.wake(1); q.draw(1); assertFalse(q.waking(1), "a click ends it");
+    }
+
+    @Test void everySoundIsThere() throws Exception {
+        String json = Files.readString(Path.of("src/main/resources/assets/anime_multiverse/sounds.json"));
+        for (String n : new String[]{"music", "rumble", "candle", "wing", "flutter", "breath", "tap", "sneeze", "stand", "hover", "choose", "refuse", "gift"})
+            assertTrue(json.contains("\"veldanava." + n + "\"") && Files.exists(Path.of("src/main/resources/assets/anime_multiverse/sounds/veldanava/" + n + ".ogg")), n);
     }
 
     @Test void everyTextIsInTheLanguageFile() throws Exception {
