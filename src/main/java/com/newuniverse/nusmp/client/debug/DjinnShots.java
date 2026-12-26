@@ -24,7 +24,7 @@ final class DjinnShots {
     /** CLIENTSHOT_VIDEO=1: a picture of every tick instead, at a quarter of the speed so that none is missed; 20 of them make a second of film. */
     private static final boolean VIDEO = "1".equals(System.getenv("CLIENTSHOT_VIDEO"));
     private static final int[][] FILM = VIDEO ? new int[][] {everyTick(2, 50), everyTick(3, 90), everyTick(0, 60)} : new int[][] {{2, 3, 7, 16}, {3, 5, 9, 11, 16, 24, 34, 60}, {0, 4, 12, 20, 28, 36}};
-    /** CLIENTSHOT_VIDEO=speed: no pictures, only how heavy the acts are. */
+    /** CLIENTSHOT_VIDEO=speed: only how heavy the acts are, and a picture of each (commit token [shot-djinn-lag]). */
     private static final boolean SPEED = "speed".equals(System.getenv("CLIENTSHOT_VIDEO"));
     private static final String[] VIEWS = {"_front_", "_back_", "_own_"};
 
@@ -146,6 +146,7 @@ final class DjinnShots {
                 else { long f = mc.getFrameTimeNs(); sum += f; worst = Math.max(worst, f); }
                 if (k == 0 && phase == 1) record();
                 if (k == n - 1) com.mojang.logging.LogUtils.getLogger().info("[djinn speed] {} step {}: mean frame {} ms, worst {} ms, {} fps", id, phase, sum / (n - 1) / 1e6, worst / 1e6, mc.getFps());
+                if (k == n - 1) ClientShot.shot(mc, "system_djinn_lag_" + id + "_" + phase);
                 if (k == n - 1 && phase == 3) busiest(id);
                 return 1;
             }

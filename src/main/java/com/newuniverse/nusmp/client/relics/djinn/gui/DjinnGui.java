@@ -14,7 +14,7 @@ import java.util.Map;
  * The game side of the active Djinn panel: turns the client's Djinn state into a {@link GuiState}, picks the cached {@link GuiTheme} of the Djinn
  * (every Djinn of the table gets one from its own row, so a Djinn added later needs no code here), tracks when the panel was first shown (the summon
  * intro) and hands everything to the pure {@link DjinnGuiPainter}. Called from {@code DjinnScreenFx.render} when the config style is NEW.
- * Nothing is allocated per frame: the state, the canvas and the painter are reused.
+ * Nothing big is allocated per frame: the state, the canvas and the painter are reused.
  */
 public final class DjinnGui {
     private DjinnGui() {}
@@ -115,7 +115,7 @@ public final class DjinnGui {
         g.pose().scale(fit, fit, 1f);
         g.pose().translate(-ox, -oy, 0f);
         try {
-            PAINTER.paint(CANVAS, theme(d, st.dark), st, ox, oy);
+            g.drawManaged(() -> PAINTER.paint(CANVAS, theme(d, st.dark), st, ox, oy));       // one batch: the hundreds of fills one by one cost a tenth of the frame
             if (st.phase == 1) com.newuniverse.nusmp.client.relics.djinn.tiny.TinyDjinnPortrait.draw(g, d, st.dark, ox + GuiLayout.MED_CX, oy + GuiLayout.MED_CY, st.time);   // 1.105.0: the tiny figure's head in the circle (the silhouette is the fallback)
         } finally {
             g.pose().popPose();

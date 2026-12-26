@@ -16,10 +16,11 @@ your own branch for edits so we do not overwrite each other.
   rang 30 times too long, a shrill whistle). Version 2: sharp arcs, and quiet splashes. The owner has not judged version 2 yet.
 - REPLACED: the bubbles, snowflakes and flat bolts. True cause: `UpgradeParticleOptions.dust(rgb)` picks its picture by colour (blue = bubble, pale blue = snowflake), and the tiny Djinn
   used it. It now throws its own element (`TinyDjinnFx.dust`: spark, droplet, else a plain mote). Rukh birds only come at the summoning. The panel is small and sits above the hotbar.
-- SEEN in a real game: the acts, the worn crackle, the swimming from the side, the thinner bolt, the panel. No bubbles or snowflakes left, but big soft glows still drifted by the head;
-  the last change (small sparks and droplets instead) compiles and has NOT been seen in a game yet.
-- OPEN, lag: a rough check on a busy PC gave about 53 to 75 ms a frame with Baal against 9 to 16 ms without, already high with only the tiny Baal out. Vinea about 25 ms, but only her
-  first step was really measured. The cause is not known. `CLIENTSHOT_SCENE=djinn CLIENTSHOT_VIDEO=speed` measures only this.
+- SEEN in a real game (GitHub run of 088fb2eeb, pictures in `docs/previews/ingame/system_djinn_*`): the acts, the worn crackle, the swimming, the bolt, the panel; no bubbles, snowflakes or
+  big glows any more.
+- LAG, measured on GitHub (no graphics card): 9 to 10 ms a frame without a Djinn, Baal 13 to 17 ms, Vinea 13 to 16 ms. The much worse numbers from the PC (53 to 75 ms) were taken while it
+  was busy. The one hot spot of ours was the panel, 11 to 12% of the time, because it sent each fill by itself; it now goes out in one batch. Not measured on a real graphics card.
+  Test again with the commit tokens `[no-build] [clientshot] [shot-djinn-lag]` (lag only) or `[shot-djinn]` (all pictures).
 - **The owner wants no Minecraft opened on the PC any more** (it slows it down). Do not run `runClient` there without asking.
 - Checked: compiles; all Djinn and sound tests pass. 12 other source tests failed on this PC only because the test copy has no `docs/` (10) or has Windows line ends (2).
 - NOT checked yet: swimming, fins, water arms, the new effects and the small panel have not been seen in the game. Frame rate not measured.
