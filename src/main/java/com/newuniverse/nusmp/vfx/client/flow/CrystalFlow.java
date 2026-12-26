@@ -60,9 +60,9 @@ final class CrystalFlow implements FlowTrio {
     void armour(MagicMesh m, float t, float dur, float p) {
         float over = t - dur + 9, left = 1 - smooth(over / 3), s = Math.min(1.15f, 0.75f + 0.3f * p);
         if (left > 0.03f) for (int row = 0; row < 3; row++) {
-            int n = m.some(row == 0 ? 10 : 8, 6); float at = row == 0 ? 0.36f : row == 1 ? -0.10f : -0.62f, out = row == 0 ? 0.40f : 0.36f, spin = (row == 1 ? 0.2f : 0) + (row == 1 ? -1 : 1) * t * 0.006f;
+            int n = m.some(row == 0 ? 10 : 8, 6); float at = row == 0 ? 0.32f : row == 1 ? -0.10f : -0.62f, out = row == 0 ? 0.40f : 0.36f, spin = (row == 1 ? 0.2f : 0) + (row == 1 ? -1 : 1) * t * 0.006f;
             for (int i = 0; i < n; i++) {
-                float a = spin + TAU * i / n, g = ease((t - 2 - 4 * row - 0.8f * i) / 7), c = cos(a), d = sin(a), h = s * (row == 0 ? 0.42f + 0.16f * (i % 2) : 0.40f + 0.10f * (i % 2)) * g, up = row == 0 ? 0.42f : -0.85f, o = row == 0 ? 0.9f : 0.5f, lit = clamp(1 - Math.abs(frac(i / (float) n - t * 0.02f - row * 0.3f) - 0.5f) * 6);
+                float a = spin + TAU * i / n, g = ease((t - 2 - 4 * row - 0.8f * i) / 7), c = cos(a), d = sin(a), h = s * (row == 0 ? 0.42f + 0.16f * (i % 2) : 0.40f + 0.10f * (i % 2)) * g, up = row == 0 ? 0.06f : -0.85f, o = row == 0 ? 0.9f : 0.5f, lit = clamp(1 - Math.abs(frac(i / (float) n - t * 0.02f - row * 0.3f) - 0.5f) * 6);
                 if (g < 0.04f) continue;
                 crystal(m, c * out, at, d * out, c * o * h, up * h, d * o * h, 0.10f * s * (0.5f + 0.5f * g), a, blend(DEEP, PALE, 0.35f * lit), blend(PALE, WHITE, lit), left);
             }

@@ -14,7 +14,7 @@ final class FlowSolids {
 
     /** One link bent from a square bar, flat or on its edge. Only the sides that face you: at most 16 faces. {@code s} 1 = a link of 0.27 blocks. */
     static void link(MagicMesh m, float x, float y, float z, float tx, float ty, float tz, boolean edge, float s, int dark, int light, int shine, float hot, float left) {
-        s *= smooth((len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z) - 0.75f) / 1.1f); if (s < 0.05f) return;       // never a bar of iron across your own eyes
+        s *= smooth((len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z) - 0.40f) / 0.55f); if (s < 0.05f) return;       // never a bar of iron across your own eyes
         float half = 0.137f * s, wide = 0.074f * s, bar = 0.021f * s, ax = tz, ay = 0, az = -tx, l = len(ax, ay, az);
         if (l < 0.05f) { ax = 1; az = 0; l = 1; }
         ax /= l; az /= l;
