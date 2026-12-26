@@ -109,7 +109,7 @@ Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial D
 
 ### PAUSED by the owner on 2026-12-26. To do on return
 1. Read the server check of the pause commit, and the pictures of client run 51978963332 (moved wolf, ice wolves: the owner chose "Keep new ice wolves"). Then a client run with the glass ball; show the pictures.
-2. Finish the props in `docs/owner/art/follower_rework/v3/magic/wip_props/` (README there), show before and after, then put them in.
+2. The props in `docs/owner/art/follower_rework/v3/magic/wip_props/` are finished but not in the mod: show `before_after.png` and the clips, then put them in by the README (all steps together; it also changes one shader line, so look at the moon and ice moves in the client; add a way back to the old props).
 3. Measure the jar (cap 500 MB, about 499 expected), release with `[smoke] [strict]`.
 4. Still waiting for the owner's ears on the follower sounds. Then the five skill kits with the approved numbers.
 
@@ -124,7 +124,7 @@ Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial D
 
 ### PAUSED by the owner on 2026-12-26, evening (said in the relics chat: only the grimoire work goes on). To do on return
 1. Commit `90c422dfa`: read server check 52005921161 and client pictures 52005921158 (glass ball, the five followers), show the pictures. The jar build and its tests were skipped by `[no-build]`, so 15 test classes have not run on it.
-2. Finish the props in `docs/owner/art/follower_rework/v3/magic/wip_props/` (README there), show before and after, then put them in.
+2. The props in `docs/owner/art/follower_rework/v3/magic/wip_props/` are finished but not in the mod: show `before_after.png` and the clips, then put them in by the README (all steps together; it also changes one shader line, so look at the moon and ice moves in the client; add a way back to the old props).
 3. Hand over to the main chat for release.
 4. Open with the owner: the follower sounds; True Shape (Strength IV, 15 s).
 5. Later: own effects for the other moves of the five new kits; the 25 cards without models.
