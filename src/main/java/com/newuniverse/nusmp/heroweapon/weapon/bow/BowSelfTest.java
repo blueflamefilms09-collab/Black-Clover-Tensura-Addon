@@ -103,8 +103,8 @@ final class BowSelfTest {
 
             // the targeting rules find the husk in the line of a shot
             Vec3 eye = fp.getEyePosition();
-            List<LivingEntity> line = Foes.along(c, eye, eye.add(fp.getViewVector(1f).scale(20.0)), 0.45, 1);
-            if (!line.contains(dummy)) bad.add("the line of a shot does not find the husk eight blocks ahead (the targeting rules or the aim are wrong)");
+            List<LivingEntity> line = Foes.along(c, eye, eye.add(fp.getViewVector(1f).scale(20.0)), 0.45, 8);                    // not only the nearest: an animal may stand in between
+            if (!line.contains(dummy)) bad.add("the line of a shot does not find the husk eight blocks ahead (the targeting rules or the aim are wrong); husk alive " + dummy.isAlive() + ", foe " + Foes.valid(c, dummy) + ", at " + dummy.position() + ", eye " + eye + ", look " + fp.getViewVector(1f) + ", found " + line);
 
             // a tap must not shoot, a full draw must
             logic.onTick(c);
