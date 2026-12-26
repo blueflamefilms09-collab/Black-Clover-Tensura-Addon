@@ -376,6 +376,7 @@ public final class VfxManager {
             return;
         }
         int duration = p.duration() > 0 ? p.duration() : def != null && def.duration() > 0 ? def.duration() : layer.defaultDuration(shape);
+        duration = layer.lasts(p, duration);
         int cap = Math.min(MAX_ACTIVE, PerfSettings.vfxQuality().maxActive);      // 64 on high (as before), fewer on medium and low
         while (active.size() >= cap) active.remove(0).expire();                  // expired: whoever still holds it (a caster's pose) sees that it is over
         VfxInstance inst = new VfxInstance(p, layer, color, duration, mc.level);

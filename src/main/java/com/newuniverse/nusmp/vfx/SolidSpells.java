@@ -26,6 +26,14 @@ public final class SolidSpells {
     /** Written by the client config only. */
     public static void setMixes(boolean value) { mixes = value; }
 
+    private static volatile boolean flowing = true;
+
+    /** {@code visual.flowingMagic}: Time Magic, Sealing Magic and three named mixed spells as flowing magic (client.flow). */
+    public static boolean flowing() { return flowing; }
+
+    /** Written by the client config only. */
+    public static void setFlowing(boolean value) { flowing = value; }
+
     /** One flat piece of before. at: 0 = a line from -> to, 1 = standing at from, 2 = standing at to. ticks 0 = as long as the new shape. power below 0 = that many times the new shape's. color 0 = the new shape's. */
     public record Old(VfxShape shape, int at, int ticks, float power, int color) {}
 

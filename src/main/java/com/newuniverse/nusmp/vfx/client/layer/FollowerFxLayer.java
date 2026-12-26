@@ -208,7 +208,11 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         cast.used = Math.max(320, buf.activationUsed());
     }
 
-    private static boolean ownEyes(VfxInstance inst) {
+    /** One of the pictures of {@link MagicMesh#NAMES}. */
+    public static ResourceLocation picture(int tex) { return PICTURES[tex]; }
+
+    /** You look out of the eyes of the one this effect follows. */
+    public static boolean ownEyes(VfxInstance inst) {
         var mc = Minecraft.getInstance();
         return mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId();
     }

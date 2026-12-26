@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.book.pages15;
 import com.newuniverse.nusmp.book.BookPage;
 import com.newuniverse.nusmp.book.pages15.Pages15Rules.Tier;
 import com.newuniverse.nusmp.vfx.VfxShape;
+import com.newuniverse.nusmp.vfx.VfxSpawn;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -391,7 +392,7 @@ public final class Batch6 {
                 Pages15Kit.leech(3f).apply(c.caster, c.caster);
                 c.caster.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0));
                 c.circle(0.7f);
-                c.fx(VfxShape.TIME_ACCEL, c.caster.position().add(0, 1, 0), c.caster.position().add(0, 1, 0), 40, 0.9f);
+                VfxSpawn.sendFollowing(c.caster.serverLevel(), VfxShape.TIME_ACCEL, c.caster, c.caster.position().add(0, 1, 0), 0, 40, 0.9f);      // it goes with the arms
                 return true;
             })).withCooldown(240).withAnim("up"),
             Pages15Kit.mid("frozen_instant", "Frozen Instant", Pages15Kit.cast(Tier.MID, c -> {

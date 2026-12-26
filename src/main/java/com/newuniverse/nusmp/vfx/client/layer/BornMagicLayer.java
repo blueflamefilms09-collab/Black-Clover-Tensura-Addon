@@ -2,6 +2,8 @@ package com.newuniverse.nusmp.vfx.client.layer;
 
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
+import com.newuniverse.nusmp.vfx.client.flow.FlowSpells;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -53,11 +55,14 @@ public class BornMagicLayer extends AbstractVfxLayer {
     private final BornMagicSolid solid = new BornMagicSolid();
     private final BornMagicSpells named = new BornMagicForms();
 
-    @Override public int hardVertexCap(VfxShape s) { return Math.max(super.hardVertexCap(s), 4 * (BornMagicSolid.MAX_QUADS + 60)); }
-    @Override public int vertexBudget(VfxShape s) { return Math.max(super.vertexBudget(s), 4 * (BornMagicSolid.MAX_QUADS + 60)); }
+    @Override public int hardVertexCap(VfxShape s) { return Math.max(FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s), 4 * (BornMagicSolid.MAX_QUADS + 60)); }
+    @Override public int vertexBudget(VfxShape s) { return Math.max(FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s), 4 * (BornMagicSolid.MAX_QUADS + 60)); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCost(distance) : 4 * (BornMagicSolid.MAX_QUADS + 60); }
+    @Override public int lasts(com.newuniverse.nusmp.vfx.VfxPayload p, int ticks) { return FlowDraw.has(p.shapeType()) && FlowDraw.mixed(p) != null ? Math.max(ticks, FlowSpells.MIXED_TICKS) : ticks; }
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                     // visual.flowingMagic: three of the named spells
         if (BornMagicSpells.is(inst)) { named.named(inst, ctx, buf); return; }          // a spell with a name of its own
         if (BornMagicSolid.can(inst)) { solid.render(inst, ctx, buf); return; }          // visual.solidMixes: both magics as real 3D bodies
         switch (inst.shape) {

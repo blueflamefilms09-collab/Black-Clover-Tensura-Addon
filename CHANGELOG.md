@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.58.0: Time Magic, Sealing Magic and three mixed spells as flowing 3D magic
+
+- **REPLACED (look only):** Chrono Stasis (a glass ball with a ribbon of numerals), Chrono Anastasis (the clock in the sky, swords of light that stop and fly back up), Time Reversal, Time Acceleration (ribbons of numerals on both arms, also in your own view), the Sealing chains (real 3D links and a padlock), the Sealing Barrier (three turning chains) and the Trinity Seal (a clear box that breaks like glass).
+- **REPLACED (look only):** the area of three mixed spells: Burning Starfall (Star + Flame), Watching Garden (Briar + Eye) and Heavy Front (Storm + Gravity).
+- **KEPT:** damage, cost, range and hit times. Time Magic in other colours (Merlin, Rhya, relics, weapons) keeps its look. Client setting `visual.flowingMagic = false` (`anime_multiverse/grimoire-client.toml`) brings every old look back at once.
+- **ADMIN:** `/anime_multiverse vfx <time_stasis|time_clock|time_rewind|time_accel|seal_chains|seal_trinity> [power]`; `/anime_multiverse grimoire mix <player> flame star`.
+- **COST:** nothing on the server and no new packet. At most 2,600 faces for the first of a kind, less for more of them and with the distance.
+- **NOT DONE:** real enemy projectiles still vanish at once under the clock; the attacks (not the areas) of the three mixed spells keep their old look.
+
 ## 7.57.1: Grimoires are their normal size again
 
 - **FIXED:** an open grimoire is twice as big again, the size grimoires had before the new books came in 7.44.0. This counts for your own view, for how others see your book, and for characters who hold one.
