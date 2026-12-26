@@ -8,6 +8,8 @@ public interface GachaCanvas {
     void item(Object stack, float cx, float cy, float size);
     /** The item's real model the way a hand holds it, turning a little: its middle at (cx, cy), at most {@code size} long. {@code t}: seconds. */
     void held(Object stack, float cx, float cy, float size, double t);
+    /** {@code n} squares that hide each other by distance (a small 3D model, already on the screen): five numbers per corner (x, y, distance 0 to 40, u, v), one solid colour per square; corners as in {@link #quad}. */
+    default void mesh(String tex, float[] corners, int n, int[] rgb) { }
     /** Loads a picture that is needed soon. */
     default void warm(String tex) { }
     /** The game's plain letters, for long texts and for names our letters cannot write. {@code y} is their top, {@code size} their height. */

@@ -38,7 +38,54 @@ public final class NamelessLoot {
             new Entry("tensura:dark_cube", "Dark Cube", "Lock a foe inside a cube of black."),
             new Entry("tensura:curse_bind", "Curse Bind", "A word that roots the target in place."),
             new Entry("tensura:true_darkness", "True Darkness", "A darkness that swallows light itself."),
-            new Entry("tensura:death_tornado", "Death Tornado", "A whirl of withering that tears at the living."));
+            new Entry("tensura:death_tornado", "Death Tornado", "A whirl of withering that tears at the living."),
+            new Entry("tensura:paralysis", "Paralysis", "Your blows lock the bodies of those they hit."),
+            new Entry("tensura:shadow_bind", "Shadow Bind", "Binds a foe that stands in shadow."),
+            new Entry("tensura:darkness_cannon", "Darkness Cannon", "A long beam of darkness that breaks armour."),
+            new Entry("tensura:corrosion", "Corrosion", "Your blows eat away armour and flesh."),
+            new Entry("tensura:black_flame", "Black Flame", "Breathe black flames, fireballs and hell flares at your enemies."),
+            new Entry("tensura:hellfire", "Hellfire", "A sphere of hellfire that burns everything in a small place."),
+            new Entry("tensura:gravity_domination", "Gravity Domination", "Your gravity crushes far harder, and you fly freely."),
+            new Entry("tensura:ultraspeed_regeneration", "Ultraspeed Regeneration", "Your body heals at a speed that seems impossible."),
+            new Entry("tensura:infinite_regeneration", "Infinite Regeneration", "Spend magicules and come back from almost any wound."),
+            new Entry("tensura:reaper", "Reaper", "Turn small and swift, see every foe, and end one with a single strike."),
+            new Entry("tensura:magic_darkness_transform", "Magic Darkness Transform", "Opens darkness magic and makes every dark attack stronger."));
+
+    /** The old list screen shows only the first entries, the ones it always had. */
+    public static final int OLD_POOL = 18;
+
+    // ---------------------------------------------------------------- the skills by difficulty (step of the mode ladder: 0 Normal, 1 Trial, 2 Purgatory, 3 Abyss, 4 Hell)
+    /** What each difficulty can offer. The last list is only for a great fight on Hell. */
+    static final List<List<String>> BY_STEP = List.of(
+            List.of("poison", "paralysis", "self_regeneration", "curse", "create_lesser_undead"),
+            List.of("shadow_motion", "magic_resistance", "curse_bind", "gravity_field", "shadow_bind"),
+            List.of("create_greater_undead", "dark_cube", "blood_mist", "darkness_cannon", "corrosion"),
+            List.of("true_darkness", "mortal_fear", "black_flame", "hellfire"),
+            List.of("gravity_domination", "ultraspeed_regeneration", "infinite_regeneration", "reaper"),
+            List.of("magic_darkness_transform"));
+    private static final int[] COUNT = {2, 3, 3, 4, 4};
+
+    static int index(String name) { for (int i = 0; i < POOL.size(); i++) if (POOL.get(i).id().equals("tensura:" + name)) return i; return -1; }
+    public static int count(int step) { return COUNT[Math.max(0, Math.min(COUNT.length - 1, step))]; }
+
+    /**
+     * The skills one player may choose from: {@link #count} of them from the list of their difficulty, drawn at random. Skills they own or this game does not have are left out; the lists below fill the gaps, and
+     * only when even those are empty the lists above (a pick is never worthless). {@code great}: one more from the next harder list, always last. Never the same skill twice.
+     */
+    public static int[] draw(int step, boolean great, long owned, long available, java.util.function.IntUnaryOperator below) {
+        step = Math.max(0, Math.min(COUNT.length - 1, step)); long free = available & ~owned; java.util.ArrayList<Integer> out = new java.util.ArrayList<>(); int want = count(step);
+        for (int l = step; l >= 0 && out.size() < want; l--) take(out, l, want, free, below);
+        for (int l = step + 1; l < BY_STEP.size() - 1 && out.isEmpty(); l++) take(out, l, want, free, below);
+        int n = out.size(); if (great) take(out, step + 1, n + 1, free, below);
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
+    private static void take(List<Integer> out, int list, int upTo, long free, java.util.function.IntUnaryOperator below) {
+        java.util.ArrayList<Integer> l = new java.util.ArrayList<>();
+        for (String s : BY_STEP.get(list)) { int i = index(s); if (i >= 0 && (free >> i & 1L) != 0 && !out.contains(i)) l.add(i); }
+        while (out.size() < upTo && !l.isEmpty()) out.add(l.remove(below.applyAsInt(l.size())));
+    }
+    /** A great fight: the player did not fall in it and dealt at least an equal share of his health (alone: not falling is enough). */
+    public static boolean great(double dealt, double maxHealth, int fighters, boolean fell) { return !fell && (fighters <= 1 || dealt >= maxHealth / fighters); }
 
     /** True when a fighter earned a share: they dealt at least {@link #MIN_SHARE} of his maximum health. */
     public static boolean qualifies(double dealt, double maxHealth) {

@@ -634,6 +634,7 @@ public final class ClientShot {
             case 729 -> { shot(mc, "cattail_22_crawl_back"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
             case 800 -> { int w = GrimoireShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the clover grimoires (commit token [shot-grimoires])
             case 1000 -> { int w = GachaShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the new Gacha menu (commit token [shot-gacha])
+            case 1200 -> { int w = HallShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }       // the Veldanava hall (commit token [shot-veldanava])
             case 1100 -> { int w = ForgeShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the Soul Forge screen (commit token [shot-forge])
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
@@ -1142,7 +1143,7 @@ public final class ClientShot {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
-                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder") && !mc.screen.getClass().getPackageName().endsWith(".client.ofa") && !(mc.screen instanceof com.newuniverse.nusmp.client.gacha.menu.GachaMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen)
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder") && !mc.screen.getClass().getPackageName().endsWith(".client.ofa") && !(mc.screen instanceof com.newuniverse.nusmp.client.gacha.menu.GachaMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.nameless.hall.HallScreen)
                 && !LookShot.keeps(mc.screen)) mc.setScreen(null);
     }
 

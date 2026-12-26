@@ -1,0 +1,47 @@
+package com.newuniverse.nusmp.client.nameless.hall;
+
+import com.newuniverse.nusmp.client.gacha.menu.GachaPreview;
+import com.newuniverse.nusmp.client.nameless.hall.HallModel.Skill;
+import java.awt.image.BufferedImage;
+import java.io.*;
+import java.util.*;
+import javax.imageio.ImageIO;
+
+/**
+ * The Veldanava hall without the game: the mod's own code. From the repo root (ICONS: a folder with black_flame.png, ... only for the preview):
+ * javac --release 21 -d /tmp/vh -sourcepath src/main/java tools/gacha_ui/GachaPreview.java tools/veldanava_ui/HallPreview.java src/main/java/com/newuniverse/nusmp/client/{ui/art/ArtInk,nameless/hall/Hall{Atlas,Mesh,Scene,Model,Pages}}.java
+ * java -cp /tmp/vh:src/main/resources com.newuniverse.nusmp.client.nameless.hall.HallPreview ICONS still out.png width height step mouse_x mouse_y pick
+ * java ... HallPreview ICONS film width height first last fps > raw rgb frames (pipe to ffmpeg)
+ */
+public final class HallPreview {
+    static final String[][] SET = {
+        {"paralysis|Paralysis|Locks up the body of whatever you touch.", "poison|Poison|Poison that bites through armour."},
+        {"shadow_bind|Shadow Bind|Nails a foe to its own shadow.", "gravity_field|Gravity Field|Crush a circle of ground under heavy gravity.", "curse_bind|Curse Bind|A word that roots the target in place."},
+        {"corrosion|Corrosion|Eats away armour and flesh.", "darkness_cannon|Darkness Cannon|A heavy shot of pure darkness.", "dark_cube|Dark Cube|Lock a foe inside a cube of black."},
+        {"true_darkness|True Darkness|A darkness that swallows light itself.", "mortal_fear|Mortal Fear|The dread of death itself; breaks the will to fight.", "black_flame|Black Flame|Breathe black flames, fireballs and hell flares at your enemies.", "hellfire|Hellfire|A pillar of fire that burns the soul.", "*reaper|Reaper|Cuts the thread between body and soul."},
+        {"gravity_domination|Gravity Domination|Bend the weight of everything around you.", "ultraspeed_regeneration|Ultraspeed Regeneration|Wounds close as fast as they open.", "infinite_regeneration|Infinite Regeneration|Come back from almost nothing.", "reaper|Reaper|Cuts the thread between body and soul.", "*magic_darkness_transform|Magic Darkness Transform|Turn your own magic into darkness."}};
+    static HallModel model(String icons, int step) {
+        HallModel m = new HallModel(); m.step = step; List<Skill> l = new ArrayList<>(); for (String s : SET[step]) { boolean g = s.startsWith("*"); String[] q = (g ? s.substring(1) : s).split("\\|"); File f = new File(icons, q[0] + ".png"); l.add(new Skill(l.size(), q[1], q[2], "icon:@" + (f.exists() ? f : new File(icons, "reaper.png")), g)); } m.skills = l; return m;
+    }
+    static HallPages pages(GachaPreview c, HallModel m) { HallPages p = new HallPages(c, m); p.k.left = -c.ox / c.s; p.k.top = -c.oy / c.s; p.k.right = 480 + c.ox / c.s; p.k.bottom = 270 + c.oy / c.s; return p; }
+    /** The film: the pointer walks over the stands, rests on some, chooses the third and takes it. Seconds, x, y. */
+    static final double[][] WAY = {{0, 240, 120}, {1.2, 240, 120}, {2.4, 60, 150}, {3.2, 60, 150}, {4.8, 420, 150}, {5.6, 420, 150}, {6.8, 100, 60}, {7.4, 100, 60}, {8.4, 146, 175}, {9.1, 146, 175}, {9.9, 194, 175}, {10.6, 194, 175}, {11.4, 240, 172}, {12.3, 240, 172}, {13.1, 334, 172}, {14.0, 334, 172}, {14.8, 240, 172}, {15.6, 240, 172}, {16.4, 240, 252}, {17.2, 240, 252}, {99, 240, 252}};
+    static void at(HallPages p, double t) {
+        int i = 0; while (WAY[i + 1][0] < t) i++; double f = (t - WAY[i][0]) / (WAY[i + 1][0] - WAY[i][0]); f = f * f * (3 - 2 * f); p.mx = WAY[i][1] + (WAY[i + 1][1] - WAY[i][1]) * f; p.my = WAY[i][2] + (WAY[i + 1][2] - WAY[i][2]) * f;
+        p.m.pick = t < 8.7 ? -1 : t < 10.2 ? 0 : t < 11.8 ? 1 : t < 13.5 ? 2 : t < 15.2 ? 4 : 2; p.given = t > 17 ? 17 : -1; if (t > 17 + HallPages.GIFT + .1) { p.given = -1; p.m.pick = -1; }
+    }
+    public static void main(String[] a) throws Exception {
+        boolean film = a[1].equals("film"); int o = film ? 2 : 3, w = Integer.parseInt(a[o]), h = Integer.parseInt(a[o + 1]); boolean[] show = {true};
+        GachaPreview c = new GachaPreview(w, h) {
+            @Override public void quad(String t, boolean add, float[] x, float[] y, float u0, float v0, float u1, float v1, int c0, int c1, int c2, int c3) { if (show[0]) super.quad(t, add, x, y, u0, v0, u1, v1, c0, c1, c2, c3); }
+            @Override public void mesh(String t, float[] m, int n, int[] rgb) { if (show[0]) super.mesh(t, m, n, rgb); }
+        };
+        if (!film) {
+            HallPages p = pages(c, model(a[0], Integer.parseInt(a[5]))); show[0] = false; p.draw(99); p.mx = Double.parseDouble(a[6]); p.my = Double.parseDouble(a[7]); p.m.pick = Integer.parseInt(a[8]); for (double t = 99; t < 101.9; t += .05) p.draw(t); show[0] = true; c.quads = c.runs = 0; p.draw(101.9); write(c, w, h, a[2]); System.out.println(c.quads + " quads, " + c.runs + " draws"); System.exit(0);
+        }
+        int first = Integer.parseInt(a[4]), end = Integer.parseInt(a[5]); double fps = Double.parseDouble(a[6]); HallPages p = pages(c, model(a[0], 3)); OutputStream out = new BufferedOutputStream(System.out, 1 << 20); byte[] b = new byte[w * h * 3];
+        for (int f = 0; f < end; f++) { show[0] = f >= first; at(p, f / fps); p.draw(f / fps); if (f < first) continue; for (int i = 0; i < b.length; i++) b[i] = (byte) (int) c.px[i]; out.write(b); }
+        out.flush(); System.exit(0);
+    }
+    static void write(GachaPreview c, int w, int h, String to) throws IOException { BufferedImage i = new BufferedImage(w, h, 1); for (int j = 0; j < w * h; j++) i.setRGB(j % w, j / w, (int) c.px[j * 3] << 16 | (int) c.px[j * 3 + 1] << 8 | (int) c.px[j * 3 + 2]); ImageIO.write(i, "png", new File(to)); }
+}

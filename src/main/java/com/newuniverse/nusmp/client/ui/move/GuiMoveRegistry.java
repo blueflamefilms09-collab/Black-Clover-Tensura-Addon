@@ -173,6 +173,7 @@ public final class GuiMoveRegistry {
         fixed("client/soulforge/ForgeMenuScreen.java", "the Soul Forge: a full-screen page opened by the block, scaled to the window, not a HUD");
         fixed("client/gacha/menu/GachaMenuScreen.java", "the Gacha menu and the show after a roll: a full-screen page scaled to the window, not a HUD");
         fixed("client/gacha/GachaScreen.java", "a full-screen reveal and collection opened by the skill, not a HUD");
+        fixed("client/nameless/hall/HallScreen.java", "the Veldanava hall: a full-screen page the server opens after a win, scaled to the window, not a HUD");
         fixed("client/nameless/VeldanavaMenuScreen.java", "the Veldanava skill-pick menu: a centred modal window the server opens after a win, not a HUD element");
         fixed("client/shishou/system/SystemScreen.java", "a centred window that tilts toward the mouse; opened and closed by the player, not a HUD");
         fixed("client/ui/GuiSizeScreen.java", "the GUI Size settings screen, the tool that sizes things");

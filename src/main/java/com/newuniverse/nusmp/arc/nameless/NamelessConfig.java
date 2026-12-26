@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class NamelessConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, UNTOUCHABLE, LAST_GRUDGE, SPEAK, JITTER;
+    public static final ModConfigSpec.BooleanValue ENABLED, UNTOUCHABLE, LAST_GRUDGE, SPEAK, JITTER, SKILLS_BY_DIFFICULTY;
     public static final ModConfigSpec.DoubleValue HEALTH_MULTIPLIER, DAMAGE_MULTIPLIER, MAX_HIT_PERCENT, POISE_MAX, SCEPTRE_CHANCE;
     public static final ModConfigSpec.IntValue GLOBAL_CAP, UNDEAD_CAP, AUTO_BREAK_SECONDS, STAGGER_TICKS, SKILL_PICKS, JEAN_KILLS, JEAN_PARTY_RANGE;
 
@@ -37,6 +37,7 @@ public final class NamelessConfig {
         b.pop();
         SCEPTRE_CHANCE = b.comment("Each fighter's chance (once per kill) to get the Hollow Sovereign's Sceptre. 0 = never.").defineInRange("sceptreChance", NamelessLoot.SCEPTRE_CHANCE, 0.0, 1.0);
         SKILL_PICKS = b.comment("How many Veldanava menu picks (one skill each) every qualifying fighter earns per kill. 0 = no menu.").defineInRange("skillPicks", 1, 0, 3);
+        SKILLS_BY_DIFFICULTY = b.comment("7.49.0: Veldanava's hall opens after the win and offers 2 to 4 skills that fit the player's difficulty (mode ladder), one more after a great fight. False: the old list with all its skills.").define("skillsByDifficulty", true);
         JEAN_KILLS = b.comment("Jean du Vix's favour: how many undead a player must put down before he takes them up to the island. 0 = no favour, he offers the way up at once.").defineInRange("jeanKills", 12, 0, 200);
         JEAN_PARTY_RANGE = b.comment("Players within this many blocks of Jean when he takes the group up (at most 8 travel together).").defineInRange("jeanPartyRange", 12, 2, 48);
         SPEC = b.build();
@@ -76,6 +77,8 @@ public final class NamelessConfig {
     public static double sceptreChance() { return get(SCEPTRE_CHANCE); }
 
     public static int skillPicks() { return get(SKILL_PICKS); }
+
+    public static boolean skillsByDifficulty() { return get(SKILLS_BY_DIFFICULTY); }
 
     public static int jeanKills() { return get(JEAN_KILLS); }
 
