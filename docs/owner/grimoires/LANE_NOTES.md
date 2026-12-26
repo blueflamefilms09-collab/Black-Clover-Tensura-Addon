@@ -266,3 +266,15 @@ Owner (typed): "Put them in the mod". The looks are those of slices 16 to 18 wit
 - **Tests:** `FlowSpellsTest`. Real game pictures: commit tokens `[clientshot] [shot-flow]` (`client/debug/FlowShots`).
 - **Changed after looking at the real game (day and night):** the far half of a numeral ribbon showed through the near one; daylight drowned the clock hands (light behind them -> a darker fan); the splinters of the Trinity Seal were plain white against the sky -> gold glass; numerals on your own arm stood on their head; the Sealing Barrier hid its caster behind giant chains and a padlock bigger than they are -> `SealFlow.ward`: three chains turn wide round the caster, low rune band, eyes free (1769 faces). The ribbon of Chrono Stasis could be seen edge-on as one flat band -> it leans towards whoever looks, so it is an open ring from every side (owner's yes, 2026-12-26). Pictures: `previews/slice19_time.jpg`, `slice19_seal.jpg`, `slice19_mixed.jpg`.
 - **Not done:** real enemy projectiles are still removed at once under the clock (no hang and fly back); the small cast orbit of Sealing; the attacks (not areas) of the three pairs; all other magics (paused on the owner's word).
+
+## Slice 20 (DRAFT, not in the game yet): the effects of all magics, group 1
+
+Owner: "get all magic vfx effect and stuff done first". Group 1 = Chain, Dark, Lightning, Mercury, Crystal. Each magic gets three drawings (attack, area, impact) that its spells already ask for.
+The drawings wait for the owner's yes. **Nothing calls them yet**: `ChainFlow`, `DarkFlow`, `LightningFlow`, `MercuryFlow`, `CrystalFlow` (`vfx/client/flow`, on `FlowTrio` and `FlowSolids`).
+
+- NEW (drafts): the 15 drawings above, and three ends for a chain: snake heads (Pitless Viper), iron ball (Heavy Chain), heavy point (Scorpio Chain).
+- REPLACED: nothing yet. When approved, the old three shapes of each magic stay behind `flowingMagic = false`.
+- KEPT: colours, sizes, lengths, damage and costs.
+- Cost: most faces at once 2127 (Chain area) before the change to the thinner far version; the limit is 2600. No pictures added, so the jar does not grow.
+- Previews, old next to new: `previews/slice20_{chain,chain_special,dark,lightning,mercury,crystal}.jpg`. They come from the preview tool, not from the game.
+- Not done: hooking them up, the test at every size and distance, pictures in the game.

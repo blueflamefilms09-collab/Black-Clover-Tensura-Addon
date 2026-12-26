@@ -1,0 +1,165 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Things the trios are built from: a chain of real links, pointed solids, liquid metal, see-through crystal, jagged lightning, drops, rings. No allocation per frame. Render thread only. */
+final class FlowSolids {
+    private FlowSolids() {}
+
+    // ------------------------------------------------------------------ chains
+    private static final float[] LU = {1, 1, 0.62f, -0.62f, -1, -1, -0.62f, 0.62f}, LV = {-0.42f, 0.42f, 1, 1, 0.42f, -0.42f, -1, -1}, NU = {0.92f, 0.92f, 0.38f, -0.38f, -0.92f, -0.92f, -0.38f, 0.38f}, NV = {-0.38f, 0.38f, 0.92f, 0.92f, 0.38f, -0.38f, -0.92f, -0.92f}, E = new float[9];
+
+    /** One link bent from a square bar, flat or on its edge. Only the sides that face you: at most 16 faces. {@code s} 1 = a link of 0.27 blocks. */
+    static void link(MagicMesh m, float x, float y, float z, float tx, float ty, float tz, boolean edge, float s, int dark, int light, int shine, float hot, float left) {
+        float half = 0.137f * s, wide = 0.074f * s, bar = 0.021f * s, ax = tz, ay = 0, az = -tx, l = len(ax, ay, az);
+        if (l < 0.05f) { ax = 1; az = 0; l = 1; }
+        ax /= l; az /= l;
+        float bx = ty * az - tz * ay, by = tz * ax - tx * az, bz = tx * ay - ty * ax;
+        E[0] = tx; E[1] = ty; E[2] = tz; E[3] = edge ? bx : ax; E[4] = edge ? by : ay; E[5] = edge ? bz : az; E[6] = edge ? -ax : bx; E[7] = edge ? -ay : by; E[8] = edge ? -az : bz;
+        for (int i = 0; i < 8; i++) {
+            int j = (i + 1) % 8; float ou = NU[i] + NU[j], ov = NV[i] + NV[j], o = (float) Math.sqrt(ou * ou + ov * ov); ou /= o; ov /= o;
+            float cu = (LU[i] + LU[j]) * 0.5f * half, cv = (LV[i] + LV[j]) * 0.5f * wide, ex = m.eye(0) - x - E[0] * cu - E[3] * cv, ey = m.eye(1) - y - E[1] * cu - E[4] * cv, ez = m.eye(2) - z - E[2] * cu - E[5] * cv;
+            float so = (E[0] * ou + E[3] * ov) * ex + (E[1] * ou + E[4] * ov) * ey + (E[2] * ou + E[5] * ov) * ez >= 0 ? 1 : -1, sz = E[6] * ex + E[7] * ey + E[8] * ez >= 0 ? 1 : -1;
+            for (int f = 0; f < 2; f++) {
+                float nx = f == 0 ? (E[0] * ou + E[3] * ov) * so : E[6] * sz, ny = f == 0 ? (E[1] * ou + E[4] * ov) * so : E[7] * sz, nz = f == 0 ? (E[2] * ou + E[5] * ov) * so : E[8] * sz;
+                int c = alpha(blend(shade(dark, light, nx, ny, nz), shine, clamp(hot + (f == 0 && so > 0 ? 0.22f : 0))), left);
+                for (int k = 0; k < 4; k++) {
+                    int g = k < 2 ? i : j; float d = k % 2 == 0 ? -bar : bar, n = f == 0 ? so * bar : d, w = f == 0 ? d : sz * bar, u = LU[g] * half + NU[g] * n, v = LV[g] * wide + NV[g] * n;
+                    m.node(x + E[0] * u + E[3] * v + E[6] * w, y + E[1] * u + E[4] * v + E[7] * w, z + E[2] * u + E[5] * v + E[8] * w, 0.4f, 0.4f, c);
+                }
+                m.net(MOON, false, 2);
+            }
+        }
+    }
+
+    /** A chain through the first {@code n} points of X, Y, Z: links of the size {@code s}, larger ones when more than {@code most} would be needed; {@code run} 0..1 is a glint that wanders along it. Far away it is a flat band. */
+    static void chain(MagicMesh m, int n, float s, int most, int dark, int light, int shine, float run, float hot, float left) {
+        float all = 0; for (int i = 1; i < n; i++) all += len(X[i] - X[i - 1], Y[i] - Y[i - 1], Z[i] - Z[i - 1]);
+        if (all < 0.05f || left < 0.03f) return;
+        if (m.some(100, 20) < 55) { for (int i = 0; i < n; i++) m.point(X[i], Y[i], Z[i], 0.075f * s, alpha(light, left)); m.ribbon(CHAIN, false, Math.round(all / (0.225f * s)), 0); return; }
+        s = Math.max(s, all / (0.215f * most));
+        float pitch = 0.215f * s, need = pitch * 0.5f, walked = 0; int k = 0;
+        for (int i = 1; i < n; i++) {
+            float dx = X[i] - X[i - 1], dy = Y[i] - Y[i - 1], dz = Z[i] - Z[i - 1], l = len(dx, dy, dz); if (l < 1e-5f) continue;
+            for (; walked + l >= need && k < most; need += pitch, k++) { float f = (need - walked) / l; link(m, X[i - 1] + dx * f, Y[i - 1] + dy * f, Z[i - 1] + dz * f, dx / l, dy / l, dz / l, k % 2 == 1, s, dark, light, shine, hot + 0.42f * clamp(1 - Math.abs(need / all - run) * 7), left); }
+            walked += l;
+        }
+    }
+
+    // ------------------------------------------------------------------ pointed solids
+    /** A firm pointed body with flat faces along dx, dy, dz: thin at its foot, widest at {@code belly} 0..1 of the way, then to a point. {@code flat} 1 = round, less = a blade. 2 faces a side. */
+    static void point3(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, float foot, float belly, float flat, int sides, float turn, int dark, int light, float left) {
+        axes(dx, dy, dz);
+        for (int s = 0; s < sides; s++) {
+            float a = turn + TAU * s / sides, b = turn + TAU * (s + 1) / sides, c = (a + b) / 2, nu = cos(c) * flat, nv = sin(c), l = (float) Math.sqrt(nu * nu + nv * nv); nu /= l; nv /= l;
+            float nx = F[3] * nu + F[6] * nv, ny = F[4] * nu + F[7] * nv, nz = F[5] * nu + F[8] * nv;
+            if (nx * (m.eye(0) - x - dx * 0.5f) + ny * (m.eye(1) - y - dy * 0.5f) + nz * (m.eye(2) - z - dz * 0.5f) < -half * 1.5f) continue;     // turned away
+            int col = alpha(shade(dark, light, nx, ny, nz), left), top = alpha(blend(shade(dark, light, nx + F[0] * 0.4f, ny + F[1] * 0.4f, nz + F[2] * 0.4f), light, 0.35f), left);
+            for (int k = 0; k < 3; k++) for (int e = 0; e < 2; e++) {
+                float g = e == 0 ? a : b, r = k == 0 ? foot : k == 1 ? half : 0, f = k == 0 ? 0 : k == 1 ? belly : 1, u = cos(g) * r, v = sin(g) * r * flat;
+                m.node(x + dx * f + F[3] * u + F[6] * v, y + dy * f + F[4] * u + F[7] * v, z + dz * f + F[5] * u + F[8] * v, 0.4f, 0.4f, k == 2 ? top : col);
+            }
+            m.net(MOON, false, 2);
+        }
+    }
+
+    /** A see-through crystal with six flat sides and a point: the far sides first, then the near ones, then its bright edges and a light inside. At most 27 faces. */
+    static void crystal(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, float turn, int deep, int pale, float left) {
+        if (left < 0.03f || len(dx, dy, dz) < 0.02f) return;
+        axes(dx, dy, dz);
+        int sides = m.some(6, 4); float belly = 0.74f;
+        for (int pass = 0; pass < 2; pass++) for (int s = 0; s < sides; s++) {
+            float a = turn + TAU * s / sides, b = turn + TAU * (s + 1) / sides, c = (a + b) / 2, nx = F[3] * cos(c) + F[6] * sin(c), ny = F[4] * cos(c) + F[7] * sin(c), nz = F[5] * cos(c) + F[8] * sin(c);
+            boolean near = nx * (m.eye(0) - x - nx * half) + ny * (m.eye(1) - y - ny * half) + nz * (m.eye(2) - z - nz * half) > 0;
+            if (near != (pass == 1)) continue;
+            int col = blend(deep, pale, clamp(0.35f + 0.65f * (nx * 0.36f + ny * 0.6f + nz * 0.36f) + (s % 2 == 0 ? 0.18f : 0)));
+            for (int k = 0; k < 3; k++) for (int e = 0; e < 2; e++) {
+                float g = e == 0 ? a : b, r = k == 0 ? half * 0.82f : k == 1 ? half : 0, f = k == 0 ? 0 : k == 1 ? belly : 1;
+                m.node(x + dx * f + (F[3] * cos(g) + F[6] * sin(g)) * r, y + dy * f + (F[4] * cos(g) + F[7] * sin(g)) * r, z + dz * f + (F[5] * cos(g) + F[8] * sin(g)) * r, 0.5f, 0.5f, alpha(k == 2 ? blend(col, 0xFFFFFFFF, 0.6f) : k == 1 ? blend(col, 0xFFFFFFFF, 0.25f) : col, left * (near ? 0.58f : 0.42f)));
+            }
+            m.net(SOFT, false, 2);
+        }
+        for (int s = 0; s < sides; s++) {
+            float a = turn + TAU * s / sides, ux = F[3] * cos(a) + F[6] * sin(a), uy = F[4] * cos(a) + F[7] * sin(a), uz = F[5] * cos(a) + F[8] * sin(a);
+            if (ux * (m.eye(0) - x) + uy * (m.eye(1) - y) + uz * (m.eye(2) - z) < 0) continue;
+            for (int k = 0; k < 3; k++) { float r = k == 0 ? half * 0.82f : k == 1 ? half : 0, f = k == 0 ? 0 : k == 1 ? belly : 1; m.point(x + dx * f + ux * r, y + dy * f + uy * r, z + dz * f + uz * r, 0.01f + half * 0.07f, alpha(blend(pale, 0xFFFFFFFF, 0.7f), left * (k == 0 ? 0.45f : 0.95f))); }
+            m.ribbon(RIBBON, false, 0, 0.5f);
+        }
+        m.streak(SOFT, true, x + dx * 0.1f, y + dy * 0.1f, z + dz * 0.1f, dx * 0.7f, dy * 0.7f, dz * 0.7f, half * 0.9f, alpha(pale, 0.05f * left), alpha(pale, 0.35f * left));
+    }
+
+    // ------------------------------------------------------------------ liquid metal
+    /** What polished silver shows at a place: bright sky above, a hard dark horizon, the ground below. {@code n} is the way its surface looks. */
+    static int silver(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float left) {
+        float l = Math.max(1e-5f, len(nx, ny, nz)); nx /= l; ny /= l; nz /= l;
+        float vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z; l = Math.max(1e-5f, len(vx, vy, vz)); vx /= l; vy /= l; vz /= l;
+        float d = 2 * (nx * vx + ny * vy + nz * vz), ry = d * ny - vy, rx = d * nx - vx;
+        int c = ry > 0 ? blend(0xFFF4F7FF, 0xFF6F7F9E, smooth(ry * 1.2f)) : ry > -0.4f ? blend(0xFF1A1F2C, 0xFF555D70, smooth(-ry / 0.4f)) : blend(0xFF555D70, 0xFFA8B0C2, smooth((-ry - 0.4f) / 0.6f));
+        if (ry > 0.35f && rx > 0.45f) c = blend(c, 0xFFFFFFFF, 0.8f * smooth((rx - 0.45f) * 5));       // the sun in it
+        return alpha(c, left);
+    }
+
+    /** A body of liquid metal through the first {@code n} points of X, Y, Z with the half widths W. */
+    static void metal(MagicMesh m, int n, int sides, float left) {
+        float px = 0.31f, py = 0.2f, pz = 0.93f;
+        sides = m.some(sides, 5);
+        for (int i = 0; i < n; i++) {
+            int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1);
+            float dx = X[b] - X[a], dy = Y[b] - Y[a], dz = Z[b] - Z[a], l = Math.max(1e-5f, len(dx, dy, dz)), slope = (W[b] - W[a]) / l; dx /= l; dy /= l; dz /= l;
+            float k = px * dx + py * dy + pz * dz; px -= k * dx; py -= k * dy; pz -= k * dz; l = Math.max(1e-5f, len(px, py, pz)); px /= l; py /= l; pz /= l;
+            float qx = dy * pz - dz * py, qy = dz * px - dx * pz, qz = dx * py - dy * px;
+            for (int s = 0; s <= sides; s++) {
+                float g = TAU * s / sides, c = cos(g), e = sin(g), nx = px * c + qx * e, ny = py * c + qy * e, nz = pz * c + qz * e, x = X[i] + nx * W[i], y = Y[i] + ny * W[i], z = Z[i] + nz * W[i];
+                m.node(x, y, z, 0.4f, 0.4f, silver(m, x, y, z, nx - slope * dx, ny - slope * dy, nz - slope * dz, left));
+            }
+        }
+        m.net(MOON, false, sides + 1);
+    }
+
+    /** A drop of it that flies along vx, vy, vz: round in front, drawn out behind. */
+    static void drop(MagicMesh m, float x, float y, float z, float vx, float vy, float vz, float r, float left) {
+        if (r < 0.012f) return;
+        float l = Math.max(1e-4f, len(vx, vy, vz)), tail = r * (1 + Math.min(2.2f, l * 5)); vx /= l; vy /= l; vz /= l;
+        for (int i = 0; i < 5; i++) { float g = PI * i / 4, c = -cos(g), k = c < 0 ? tail : r; X[i] = x + vx * c * k; Y[i] = y + vy * c * k; Z[i] = z + vz * c * k; W[i] = Math.max(0.001f, r * sin(g)); }
+        metal(m, 5, 6, left);
+    }
+
+    // ------------------------------------------------------------------ lightning
+    /** A jagged arc between two points; {@code seed} picks its bends, {@code upTo} 0..1 how far it has come. A dark blue sleeve keeps it blue before a bright sky. About 3 faces a bend. */
+    static void arc(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, int n, float wild, float half, int seed, float upTo, float on, int deep, int glow, int core) {
+        if (on < 0.03f || upTo < 0.04f) return;
+        n = Math.max(3, Math.min(38, m.some(n, 4)));
+        float dx = x1 - x0, dy = y1 - y0, dz = z1 - z0; axes(dx, dy, dz);
+        for (int i = 0; i <= n; i++) {
+            float f = upTo * i / n, k = wild * (float) Math.sqrt(Math.max(0, 4 * f * (1 - f))) * (upTo < 1 && i == n ? 0.4f : 1), u = (rnd(i, seed) - 0.5f) * 2 * k, v = (rnd(i, seed + 7) - 0.5f) * 2 * k;
+            X[i] = x0 + dx * f + F[3] * u + F[6] * v; Y[i] = y0 + dy * f + F[4] * u + F[7] * v; Z[i] = z0 + dz * f + F[5] * u + F[8] * v;
+        }
+        for (int o = 0; o < 4; o++) {
+            for (int i = 0; i <= n; i++) m.point(X[i], Y[i], Z[i], half * (o == 0 ? 2.5f : o == 1 ? 8 : o == 2 ? 1.5f : 0.75f) * (0.75f + 0.5f * rnd(i, seed + 3)), alpha(o == 0 ? deep : o == 3 ? core : glow, on * (o == 0 ? 0.75f : o == 1 ? 0.32f : 1)));
+            m.ribbon(o < 2 ? SOFT : RIBBON, o != 0, o < 2 ? 0 : 1.5f, 0.5f);
+        }
+    }
+
+    // ------------------------------------------------------------------ small things
+    /** A clean thin ring that runs out along the plane across n. */
+    static void ripple(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, float open, int argb) {
+        if (open <= 0 || open >= 1) return;
+        float o = ease(open) * r, w = 0.12f * r * (1 - 0.5f * open);
+        m.ring(0, Math.max(0.01f, o - w), alpha(argb, 0)); m.ring(0, o, alpha(argb, 0.9f * (1 - open))); m.ring(0, o + 0.35f * w, alpha(argb, 0));
+        m.turned(SOFT, false, x, y, z, nx, ny, nz, 30, 0, 0, 0.5f, 0.5f, 0, EVEN);
+    }
+
+    /** Sparks that spring from a point and fall; {@code e} 0..1. */
+    static void sparks(MagicMesh m, float x, float y, float z, float reach, float e, int many, int salt, int from, int to) {
+        if (e <= 0 || e >= 1) return;
+        for (int i = 0, n = m.some(many, many / 3); i < n; i++) {
+            float u = 1 - 2 * (i + 0.5f) / n, a = i * 2.39996f, s = (float) Math.sqrt(1 - u * u), d = reach * (0.4f + 0.8f * rnd(i, salt)) * ease(e), dx = cos(a) * s, dz = sin(a) * s, l = 0.28f * reach * (1 - e);
+            m.streak(SPARK, true, x + dx * d, y + u * d - 0.8f * reach * e * e, z + dz * d, dx * l, u * l - 0.5f * l * e, dz * l, 0.05f * reach, alpha(to, 0.5f * (1 - e)), alpha(from, 1 - e * e));
+        }
+    }
+    /** The i-th of n directions spread evenly over a ball: 0 x, 1 y, 2 z. */
+    static float way(int i, int n, int axis) { float u = 1 - 2 * (i + 0.5f) / n, s = (float) Math.sqrt(1 - u * u), a = i * 2.39996f; return axis == 1 ? u : axis == 0 ? cos(a) * s : sin(a) * s; }
+}
