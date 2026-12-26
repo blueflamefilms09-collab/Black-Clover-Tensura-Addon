@@ -43,7 +43,9 @@ public final class DjinnMeshes {
         /** The second pair of arms of the bone-dragon set (Belial): thin bone arm with its own gauntlet, one piece each, worn on the body (appended last, 4.57.1). */
         ARM2_L, ARM2_R,
         /** One of the eight thunder drums on the wheel of the remade Baal, drawn by its own act. */
-        DRUM;
+        DRUM,
+        /** A swimming fin, worn on both feet by the remade Vinea, drawn by her own act. */
+        FIN;
 
         public String file() { return name().toLowerCase(); }
     }

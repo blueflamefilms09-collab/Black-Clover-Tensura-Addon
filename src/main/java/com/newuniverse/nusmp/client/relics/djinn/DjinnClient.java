@@ -46,8 +46,10 @@ public final class DjinnClient {
         com.newuniverse.nusmp.client.relics.djinn.tiny.TinyDjinnClient.init(modBus);     // 1.105.0: the Lesser Summon as a real tiny Djinn (client/relics/djinn/tiny)
         modBus.addListener(DjinnKeys::register);
         modBus.addListener(DjinnClient::addLayers);
-        modBus.addListener((RegisterGuiLayersEvent e) ->
-                e.registerAboveAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "djinn_hud"), DjinnScreenFx::render));
+        modBus.addListener((RegisterGuiLayersEvent e) -> {
+            e.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.AIR_LEVEL, ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "djinn_hud_place"), DjinnScreenFx::reserve);
+            e.registerAboveAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "djinn_hud"), DjinnScreenFx::render);
+        });
         modBus.addListener((ModelEvent.BakingCompleted e) -> DjinnMeshes.clear());
         NeoForge.EVENT_BUS.addListener(DjinnKeys::onClientTick);
         NeoForge.EVENT_BUS.addListener(DjinnScreenFx::onFov);

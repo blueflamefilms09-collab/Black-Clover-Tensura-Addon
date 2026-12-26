@@ -409,7 +409,7 @@ public final class DjinnEngine {
                 s.setPhase(DjinnPhaseRules.HALF);
                 s.setSpan(now, s.lent() ? now + DjinnPhaseRules.HOUSEHOLD_HALF_TICKS : 0);
                 if (!DjinnLook.actsItself(d, DarkDjinn.active(s))) DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
-                l.playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1.2f, 1.4f);
+                if (!actSound(p, s, d, "half")) l.playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1.2f, 1.4f);
                 p.displayClientMessage(Component.literal("Djinn Weapon: " + d.displayName() + "'s " + d.affinity().label.toLowerCase() + " is in your blows. " + d.trait().blurb()).withColor(d.color()), true);
                 if (!s.lent()) com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponService.apply(p);                                                       // the real temporary weapon (relics.djinn.weapon): the displaced item is kept safe (a household member's Half has no weapon, only the element in the blows)
             }
@@ -425,8 +425,10 @@ public final class DjinnEngine {
                     DjinnFx.ring(l, p.position(), 3.5, d.glow(), 48, 0.2);
                     DjinnFx.magiEquip(p, d);
                 }
-                l.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 2.0f, 0.7f);
-                l.playSound(null, p.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.PLAYERS, 1.6f, 1.2f);
+                if (!actSound(p, s, d, "full")) {
+                    l.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 2.0f, 0.7f);
+                    l.playSound(null, p.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.PLAYERS, 1.6f, 1.2f);
+                }
                 DjinnFx.bar(p, 48, p.getName().getString() + " becomes " + d.formName() + ".", d.glow());
                 p.sendSystemMessage(Component.literal("Full Djinn Equip: " + d.formName() + ". Ninety seconds. Fly with the jump key twice.").withColor(d.color()));
                 com.newuniverse.nusmp.audio.voice.Voice.djinn(p, d.name(), "summon");                                                       // 1.110.0: the Djinn speaks
@@ -436,6 +438,13 @@ public final class DjinnEngine {
         }
         if (target >= DjinnPhaseRules.LESSER && target <= DjinnPhaseRules.FULL && p.connection != null) com.newuniverse.nusmp.anim.CastAnim.play(p, com.newuniverse.nusmp.relics.djinn.weapon.DjinnAnim.RAISE);   // 5.25.0: the call of the Djinn: a raised hand
         sync(p, s, r, now, true);
+    }
+
+    /** The element's own sound for a step of an acted equip, moving with the player; false for a Djinn that has none. */
+    private static boolean actSound(ServerPlayer p, DjinnState s, Djinn d, String step) {
+        if (!DjinnLook.actsItself(d, DarkDjinn.active(s))) return false;
+        p.serverLevel().playSound(null, p, com.newuniverse.nusmp.sound.NUSounds.DJINN_ACTS.get(d.id() + "_" + step).get(), SoundSource.PLAYERS, 1.0f, 1.0f);
+        return true;
     }
 
     // ================================================================ leaving a phase
@@ -454,7 +463,7 @@ public final class DjinnEngine {
                 s.setLesserReadyAt(Math.max(s.lesserReadyAt(), now + wait));
             }
             Djinn d = s.active();
-            if (d != null && target < from) p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.PLAYERS, 1.0f, 0.8f);
+            if (d != null && target < from && !(from >= DjinnPhaseRules.HALF && actSound(p, s, d, "off"))) p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.PLAYERS, 1.0f, 0.8f);
         }
         if (from > target && target < DjinnPhaseRules.HALF) com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponService.release(p);   // below the Half Equip the weapon goes and the displaced item returns
         syncMarkSafe(p, s);
@@ -482,18 +491,18 @@ public final class DjinnEngine {
         if (why != EndReason.DEATH && why != EndReason.LOGOUT) {
             p.sendSystemMessage(Component.literal("The Maso ends." + (b.none() ? "" : " The backlash hits you.") + (lock > 0 ? " It stays closed for " + secs(lock) + "." : "")).withStyle(ChatFormatting.GRAY));
             Djinn d = s.active();
-            if (d != null) DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
+            if (d != null && !DjinnLook.actsItself(d, DarkDjinn.active(s))) DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
         }
     }
 
     private static void applyBacklash(ServerPlayer p, DjinnPhaseRules.Backlash b) {
-        if (p.isCreative()) return;
-        if (b.slowTicks() > 0) p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, b.slowTicks(), b.slowAmp()));
-        if (b.weakTicks() > 0) p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, b.weakTicks(), b.weakAmp()));
-        if (b.nauseaTicks() > 0) p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, b.nauseaTicks(), 0));
+        if (p.isCreative()) return;                                         // the icon tells of it: the grey potion swirls looked like bubbles on every Djinn
+        if (b.slowTicks() > 0) p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, b.slowTicks(), b.slowAmp(), false, false, true));
+        if (b.weakTicks() > 0) p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, b.weakTicks(), b.weakAmp(), false, false, true));
+        if (b.nauseaTicks() > 0) p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, b.nauseaTicks(), 0, false, false, true));
         // 1.99.0, THE HUNGER BAN: the backlash no longer carries Hunger or a loss of food points (b.hungerTicks() and b.foodLoss() are ignored); Slowness, Weakness,
         // Nausea, Blindness and the max-health strain are its cost
-        if (b.blindTicks() > 0) p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, b.blindTicks(), 0));
+        if (b.blindTicks() > 0) p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, b.blindTicks(), 0, false, false, true));
         if (b.healthLoss() > 0) {
             DjinnState s = DjinnState.of(p);
             s.setStrain(p.level().getGameTime() + b.strainTicks(), b.healthLoss(), b.strainTicks());
@@ -729,7 +738,7 @@ public final class DjinnEngine {
     // ================================================================ trail
     private static void trail(ServerPlayer p, DjinnState s) {
         Djinn d = s.djinn();
-        if (d == null) return;
+        if (d == null || DjinnLook.actsItself(d, DarkDjinn.active(s))) return;                                                   // its armour carries its own solid element; flat motes would cover it
         ServerLevel l = p.serverLevel();
         boolean full = s.phase() >= DjinnPhaseRules.FULL;
         Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.8)).add(0, -0.5, 0);

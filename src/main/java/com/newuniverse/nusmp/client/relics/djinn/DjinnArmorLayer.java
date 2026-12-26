@@ -117,6 +117,7 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
         boolean weaponLeaves = false;                                       // the act shows the dismissed weapon in the hand itself (DjinnActClient)
         if (act != null) {
             DjinnAct.Clock c = DjinnAct.CLOCK.set(s, gt, partial);
+            DjinnActClient.motion(p, partial);
             act.draw(pose, buffers, light, m, d, c, main == HumanoidArm.RIGHT, detail, glow, hideMask, beat(p, st, now), p.isFallFlying() || p.isSwimming());
             weaponLeaves = c.halfGoes && !p.getMainHandItem().isEmpty();
         } else {

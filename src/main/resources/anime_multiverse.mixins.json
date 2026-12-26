@@ -18,7 +18,7 @@
     "client.ComingSoonTextMixin",
     "client.ComingSoonTooltipMixin",
     "client.FourKingdomsSlotMixin",
-    "client.PlayerModelMixin", "client.ItemInHandLayerMixin",
+    "client.PlayerModelMixin", "client.PlayerRendererMixin", "client.ItemInHandLayerMixin",
     "client.OneGrimoireListMixin",
     "client.AttackIconMixin"
   ],

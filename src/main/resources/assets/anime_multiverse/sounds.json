@@ -9543,5 +9543,59 @@
         "stream": false
       }
     ]
+  },
+  "djinn.baal_half": {
+    "subtitle": "subtitles.anime_multiverse.djinn.baal_half",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/baal_half",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "djinn.baal_full": {
+    "subtitle": "subtitles.anime_multiverse.djinn.baal_full",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/baal_full",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "djinn.baal_off": {
+    "subtitle": "subtitles.anime_multiverse.djinn.baal_off",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/baal_off",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "djinn.vinea_half": {
+    "subtitle": "subtitles.anime_multiverse.djinn.vinea_half",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/vinea_half",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.vinea_full": {
+    "subtitle": "subtitles.anime_multiverse.djinn.vinea_full",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/vinea_full",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.vinea_off": {
+    "subtitle": "subtitles.anime_multiverse.djinn.vinea_off",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/vinea_off",
+        "attenuation_distance": 24
+      }
+    ]
   }
 }

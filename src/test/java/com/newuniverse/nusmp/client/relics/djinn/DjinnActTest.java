@@ -65,6 +65,18 @@ class DjinnActTest {
     }
 
     @Test
+    void everyActHasItsSounds() throws Exception {
+        String json = Files.readString(ASSETS.resolve("sounds.json"));
+        for (Djinn d : Djinn.values()) {
+            if (DjinnAct.of(d) == null) continue;
+            for (String step : new String[]{"half", "full", "off"}) {
+                assertTrue(json.contains("\"djinn." + d.id() + "_" + step + "\""), d.id() + " " + step);
+                assertTrue(Files.size(ASSETS.resolve("sounds/djinn/" + d.id() + "_" + step + ".ogg")) < 64 * 1024, "one light sound a step");
+            }
+        }
+    }
+
+    @Test
     void theArmsAreFreeOnceTheActIsOver() {
         float[] v = new float[4];
         for (Djinn d : Djinn.values()) {
@@ -90,13 +102,13 @@ class DjinnActTest {
             int quads = 0;
             for (Piece p : Piece.values()) {
                 Path f = ASSETS.resolve("djinn/n_" + d.id() + "/" + p.file() + ".txt");
-                boolean worn = a.on.containsKey(p) || p.file().startsWith("wing_") || p == Piece.BACKDROP;
+                boolean worn = a.on.containsKey(p) || (a.swims() ? p == Piece.FIN : p.file().startsWith("wing_")) || p == Piece.BACKDROP;
                 assertTrue(!worn || Files.exists(f), "missing " + f);
                 if (!Files.exists(f)) continue;
                 for (String line : Files.readAllLines(f)) {
                     if (!line.startsWith("qn ")) continue;
                     assertEquals(34, line.trim().split("\\s+").length, f.toString());
-                    quads += p == Piece.DRUM ? 8 : 1;
+                    quads += p == Piece.DRUM ? 8 : p == Piece.FIN ? 2 : 1;
                 }
             }
             assertTrue(quads > 500 && quads < 2600, d.id() + " draws " + quads);

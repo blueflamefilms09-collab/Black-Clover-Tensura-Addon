@@ -6,14 +6,15 @@ import org.joml.Vector3f;
 
 /**
  * Vinea, water (tools/blender/djinn/act_vinea.py): both arms draw slow circles and the player water-bends the armour on. A stream winds down the arm, two climb the body from the ground, every limb is
- * wrapped in hoops of water that harden into plate, a crescent moon rises behind the back and the tide falls outward. Dismissed, it all melts back into the trident.
+ * wrapped in hoops of water that harden into plate, a crescent moon rises behind the back and the tide falls outward. Dismissed, it all melts back into the trident. She has no wings: she swims through the
+ * air on finned feet.
  */
 final class DjinnActVinea extends DjinnAct {
-    private static final float BEND = 4f, MOON = 18f, WINGS = 32f;
-    private static final int DEEP = 0x1C6AD6, FOAM = 0xC4EDFF, SHINE = 0x0C4C9C;
+    private static final float BEND = 4f, MOON = 18f, ARMS = 44f;
+    private static final int DEEP = 0x1C6AD6, FOAM = 0x9ADCFF;
     /** When a ripple starts, and on which clock: 0 the Half Equip, 1 the Full Equip, 2 the dismissal. */
     private static final float[][] RIPPLES = {{0, 2}, {0, 12}, {1, 2}, {1, 10}, {1, 18}, {1, 26}, {2, 12}, {2, 20}, {2, 32}};
-    private final Vector3f a = new Vector3f(), b = new Vector3f(), d = new Vector3f(), p = new Vector3f();
+    private final Vector3f a = new Vector3f(), d = new Vector3f(), p = new Vector3f(), tip = new Vector3f(), was = new Vector3f();
 
     DjinnActVinea() {
         early = 8f;
@@ -51,11 +52,13 @@ final class DjinnActVinea extends DjinnAct {
     }
 
     @Override void back(Pieces g, Clock c, boolean detail, float beat, boolean fold) {
-        float w = c.full - WINGS, off = c.fullGoes ? c.off : 0f, shut = smooth(off / 10f);
-        if (w > 0f && off < 14f) {                                             // the fins open slowly, like under water, and never stop drifting
-            float op = ease(clamp(w / 16f)) * (1f - shut), bt = fold ? 0f : beat * 1.2f * clamp((w - 10f) / 14f);
-            wings(g, lerp(-50f, fold ? 8f : 42f, op) + bt * 0.6f, lerp(74f, fold ? 62f : 18f, op), lerp(140f, fold ? 120f : 28f, op) - bt * 0.9f, 9.8f,
-                    Math.min(1f, w / 5f) * (1f - clamp((off - 9f) / 5f)), (clamp(1f - w / 16f) + shut) * 0.8f);
+        float off = c.fullGoes ? c.off : 0f;
+        for (int l = 0; l < 2; l++) {                                          // the fins: laid forward like a diver's on the ground, stretched out behind the feet when she swims, whipping after the legs
+            float side = l == 0 ? 1f : -1f, on = arrived(key(l == 0 ? Piece.GREAVE_L : Piece.GREAVE_R, BODY.mainRight), c) / 7f, y = clamp(off / 9f);
+            if (on <= 0f || y >= 1f) continue;
+            float whip = BODY.swim * (14f + 16f * BODY.pace) * sin(BODY.stroke * 2f - 1.1f) * -side;
+            M.set(l == 0 ? BODY.legL : BODY.legR).translate(0f, 11.5f, -1.6f + 1.6f * BODY.swim).rotateY(-side * 9f * RAD).rotateX((80f * BODY.swim + whip) * RAD);
+            g.put(Piece.FIN, M, (0.62f + 0.4f * BODY.swim) * back(clamp(on)) * (1f - y * y), 1f - y * y, clamp(1f - on * 0.5f) * 0.7f + y * 0.7f, 1f);
         }
         float x = clamp((c.full - MOON) / 20f), y = clamp((off - 8f) / 14f);     // the moon rises out of the water, and sets again
         if (x <= 0f || y >= 1f) return;
@@ -66,26 +69,22 @@ final class DjinnActVinea extends DjinnAct {
     // ================================================================ the water
     private interface Path { void at(float age, Vector3f out); }
 
-    /** {@code n} blocks following each other along a path, {@code t} ticks after the first set out: thick in front, thin behind, every third with a crest of foam. */
+    /** One smooth stream along a path, {@code t} ticks after its head set out, {@code n} slices long: a round head, a full body, a thin tail. */
     private void stream(DjinnSolid x, float t, int n, float gap, float life, float w, Path path) {
         if (t <= 0f || t >= life + n * gap) return;
-        for (int k = 0; k < n; k++) {
+        x.cut();
+        int step = x.detail < 0.6f ? 2 : 1;
+        for (int k = 0; k <= n; k += step) {
             float age = t - k * gap;
-            if (age < 0f || age >= life) continue;
+            if (age < 0f) break;
+            if (age >= life) continue;
             path.at(age, p);
-            path.at(age + 0.5f, d);
-            d.sub(p).mul(gap * 1.4f);
-            if (d.lengthSquared() < 0.0025f) d.normalize(0.05f);
-            a.set(p).sub(d);
-            b.set(p).add(d);
-            float thick = w * (1f - 0.72f * k / n) * (1f + 0.18f * sin(k * 1.1f + t * 0.7f)) * smooth(age / 3f) * (1f - smooth((age - life + 5f) / 5f));
-            x.bar(false, DEEP, 0.82f, a, b, thick);
-            x.bar(true, SHINE, 0.7f, a, b, thick * 1.25f);
-            if (k % 3 == 0) {
-                a.y -= thick;
-                b.y -= thick;
-                x.bar(false, FOAM, 0.95f, a, b, thick * 0.45f);
-            }
+            path.at(age + 0.4f, d);
+            d.sub(p).negate();                                                  // the slices are laid from the head back
+            if (d.lengthSquared() < 1e-6f) d.set(0f, 1f, 0f);
+            float head = Math.min(1f, (k + 0.15f) / 2.5f), tail = 1f - k / (float) n;
+            float thick = w * 1.15f * (float) Math.sqrt(head) * (0.12f + 0.88f * smooth(tail * 1.4f)) * smooth(age / 3f) * (1f - smooth((age - life + 5f) / 5f));
+            x.water(p, d, Math.max(0.02f, thick), 0.95f, k * 0.55f + t * 0.9f, k < 2 ? 0.7f : 0f);
         }
     }
 
@@ -105,33 +104,82 @@ final class DjinnActVinea extends DjinnAct {
             float s = (arrived + 5f - j * 1.5f) / 11f;
             if (s <= 0f || s >= 1f) continue;
             float w = j == 0 ? 0.36f : 0.5f, rx = (x1 - x0) / 2f + 1.1f, rz = z + 1.1f, alpha = Math.min(1f, Math.min(s * 5f, (1f - s) * 4f)) * 0.9f;
-            int rgb = j == 0 ? FOAM : DEEP;
             M.set(BODY.of(piece)).translate((x0 + x1) / 2f, lerp(hi, lo, smooth(s)), 0f).rotateY(8f * sin(now) * RAD).scale(1.25f - 0.2f * smooth(s));
-            x.box(false, rgb, alpha, M, -rx - w, -w, -rz - w, rx + w, w, -rz + w);
-            x.box(false, rgb, alpha, M, -rx - w, -w, rz - w, rx + w, w, rz + w);
-            x.box(false, rgb, alpha, M, -rx - w, -w, -rz + w, -rx + w, w, rz - w);
-            x.box(false, rgb, alpha, M, rx - w, -w, -rz + w, rx + w, w, rz - w);
+            x.cut();
+            for (int i = 0, turns = x.count(20); i <= turns; i++) {            // a round band of water, swaying as it slides
+                float th = i * 6.2832f / turns, sway = 0.6f * sin(th * 3f + now * 0.5f + j);
+                M.transformPosition(cos(th) * rx * 1.22f, sway, sin(th) * rz * 1.22f, p);
+                M.transformDirection(-sin(th) * rx, 0f, cos(th) * rz, d);
+                x.water(p, d, w * 1.3f, alpha, th * 2f - now * 0.7f, j == 0 ? 0.35f : 0f);
+            }
         }
     }
 
     /** Drops thrown off the streams, falling back with weight. */
     private void drops(DjinnSolid x, float t, float from, float to, int n, int seed) {
         if (t < from || t > to + 18f) return;
-        for (int i = 0; i < n; i++) {
+        for (int i = 0, all = x.count(n); i < all; i++) {
             int s = seed + i * 7;
             float age = t - lerp(from, to, noise(s) * 0.5f + 0.5f);
             if (age < 0f || age >= 18f) continue;
             float th = 3.14f * noise(s + 1), y = 4f + 12f * noise(s + 2) + (-0.65f + 0.45f * noise(s + 3)) * age + 0.07f * age * age;
-            M.translation(cos(th) * 10f + cos(th + 0.9f) * 0.7f * age, Math.min(y, 23.4f), sin(th) * 10f + sin(th + 0.9f) * 0.7f * age).rotateY(age * 14f * RAD);
-            x.cube(false, i % 3 == 0 ? DEEP : FOAM, 0.95f, M, (0.41f + 0.19f * noise(s + 4)) * (1f - clamp((age - 8f) / 10f)));
+            if (y > 23.4f) continue;
+            float r = (0.46f + 0.2f * noise(s + 4)) * (1f - clamp((age - 8f) / 10f));
+            d.set(cos(th + 0.9f) * 0.7f, -0.65f + 0.45f * noise(s + 3) + 0.14f * age, sin(th + 0.9f) * 0.7f).normalize();
+            a.set(cos(th) * 10f + cos(th + 0.9f) * 0.7f * age, y, sin(th) * 10f + sin(th + 0.9f) * 0.7f * age);
+            x.cut();
+            for (int j = 0; j < 4; j++) x.water(p.set(a).fma((j - 1.5f) * r * 1.3f, d), d, j == 0 || j == 3 ? 0.02f : j == 1 ? r * 0.6f : r, 0.95f, i, 0.3f);      // a drop, drawn out along its fall
+        }
+    }
+
+    @Override boolean swims() { return true; }
+
+    /** Worn: two arms of water sway behind the shoulders and lash out with every blow, drops fall, and swimming leaves a wake behind each foot. */
+    @Override void worn(DjinnSolid x, Clock c, boolean own) {
+        float grown = smooth((c.full - ARMS) / 16f) * (c.fullGoes ? 1f - smooth(c.off / 10f) : 1f);
+        if (grown > 0.02f && (!own || BODY.lash > 0f)) for (int side = 1; side >= -1; side -= 2) waterArm(x, c.now, side, grown, own);
+        if (own || c.half < 40f) return;
+        drops(x, c.now % 60f, 0f, 42f, c.full > ARMS ? 12 : 5, 30000 + 911 * (int) (c.now / 60f));
+        float wake = BODY.swim * BODY.pace;
+        if (wake < 0.05f) return;
+        for (int side = 1; side >= -1; side -= 2) {
+            x.cut();
+            for (int k = 0, n = x.count(18); k <= n; k++) {                    // a cork-screw of water, wide and thin at its end
+                float u = k / (float) n, th = u * 9f - c.now * 0.75f + side, r = 0.6f + 3.4f * u;
+                a.set(cos(th) * r, 21f + 34f * u * wake, sin(th) * r);
+                (side > 0 ? BODY.legL : BODY.legR).transformPosition(a, p);
+                d.set(-sin(th) * r * 9f, 34f * wake, cos(th) * r * 9f);
+                x.water(p, d, 1.3f * wake * (1f - u) * (0.25f + 0.75f * smooth(u * 6f)), 0.85f, u * 14f - c.now * 0.9f, 0.55f * u);
+            }
+        }
+    }
+
+    /** One arm of water from behind a shoulder: it rises, bends outward and curls; in a blow it whips forward past the player, its tip last. */
+    private void waterArm(DjinnSolid x, float now, float side, float size, boolean own) {
+        int n = x.count(20);
+        x.cut();
+        if (own) a.set(side * 17f, 17f, -2f); else a.set(side * 2.6f, 4f, 3.2f);
+        float blow = BODY.lash - (side > 0f ? 0f : 0.1f);
+        for (int k = 0; k <= n; k++) {
+            float u = k / (float) n, th = 0.75f + 2.5f * u * u * u + 0.38f * sin(now * 0.075f + u * 3.4f + side) + 0.5f * u;
+            d.set(side * sin(th), -cos(th), 0.3f + 0.35f * sin(now * 0.05f + u * 2.4f)).mul(own ? 0f : 34f * size / n);
+            if (k > 0) a.add(d);
+            float hit = blow <= 0f ? 0f : sin((float) Math.PI * clamp(blow * 1.35f - u * 0.35f));
+            tip.set(side * (own ? 15f - 13f * u : 11f * sin(u * 3.14f)), (own ? 9f - 8f * u : 5f) + 5f * sin(u * 7f - blow * 9f) * (1f - hit * 0.6f), -4f - 44f * u);
+            p.set(a).lerp(tip, hit);
+            BODY.body.transformPosition(p);
+            if (k == 0) d.set(side * 0.7f, -0.7f, 0.3f); else d.set(p).sub(was);
+            if (d.lengthSquared() < 1e-5f) d.set(0f, -1f, 0f);
+            was.set(p);
+            x.water(p, d, Math.max(0.03f, (own ? 0.8f : 1f) * size * (2.1f - 1.95f * (float) Math.pow(u, 0.8f))), 0.94f, u * 11f - now * 0.55f, Math.max(k == n ? 0.8f : 0f, hit * u));
         }
     }
 
     @Override void element(DjinnSolid x, Clock c, boolean own) {
         Vector3f tip = BODY.tip;
         Matrix4f arm = BODY.mainRight ? BODY.armR : BODY.armL;
-        float side = BODY.mainRight ? 1f : -1f;
-        stream(x, c.half - 4f, 26, 0.55f, 30f, 1.05f, (age, o) -> {              // from the trident's tip, round the arm to the shoulder
+        float side = BODY.mainRight ? 1f : -1f, wide = own ? 1.8f : 1f, thin = own ? 0.6f : 1f;      // from the own eyes the water keeps its distance
+        stream(x, c.half - 4f, 26, 0.55f, 30f, 1.05f * thin, (age, o) -> {              // from the trident's tip, round the arm to the shoulder
             float th = age * 0.62f, k = smooth(age / 11f);
             arm.transformPosition((-1f + 4.6f * cos(th)) * side, 11f - 13f * clamp((age - 10f) / 18f), 4.6f * sin(th), o);
             o.set(lerp(tip.x, o.x, k), lerp(tip.y, o.y, k), lerp(tip.z, o.z, k));
@@ -139,13 +187,13 @@ final class DjinnActVinea extends DjinnAct {
         for (int h = 0; h < 2; h++) {
             float half = h * (float) Math.PI;
             int hh = h;
-            stream(x, c.full - BEND - h * 1.5f, 44, 0.5f, 40f, 1.55f, (age, o) -> {      // two streams climb the body and close over the head
-                float th = age * 0.27f + half, r = 12.5f - 3.5f * smooth(age / 30f) + 1.2f * sin(age * 0.5f + hh);
+            stream(x, c.full - BEND - h * 1.5f, 44, 0.5f, 40f, 1.55f * thin, (age, o) -> {      // two streams climb the body and close over the head
+                float th = age * 0.27f + half, r = (12.5f - 3.5f * smooth(age / 30f) + 1.2f * sin(age * 0.5f + hh)) * wide;
                 o.set(cos(th) * r, 23f - 36f * smooth(age / 36f), sin(th) * r);
             });
-            if (c.halfGoes) stream(x, c.off - 1f - h * 2f, 30, 0.3f, 26f, 1.2f, (age, o) -> {      // dismissed, they run down, round, and up into the trident
+            if (c.halfGoes) stream(x, c.off - 1f - h * 2f, 30, 0.3f, 26f, 1.2f * thin, (age, o) -> {      // dismissed, they run down, round, and up into the trident
                 float th = -(age * 0.3f + half), k = smooth((age - 12f) / 14f);
-                o.set(lerp(cos(th) * 10f, tip.x, k), lerp(-8f + 28f * smooth(age / 16f), tip.y + 6f, k), lerp(sin(th) * 10f, tip.z, k));
+                o.set(lerp(cos(th) * 10f * wide, tip.x, k), lerp(-8f + 28f * smooth(age / 16f), tip.y + 6f, k), lerp(sin(th) * 10f * wide, tip.z, k));
             });
         }
         for (Piece piece : on.keySet()) {
@@ -156,16 +204,22 @@ final class DjinnActVinea extends DjinnAct {
             float t = (RIPPLES[i][0] == 0 ? c.half : RIPPLES[i][0] == 1 ? c.full : c.off) - RIPPLES[i][1];
             if (t <= 0f || t >= 22f) continue;
             float k = 0.3f + 2.1f * ease(t / 22f);
-            x.ring(false, i % 2 == 0 ? DEEP : FOAM, 1f - t / 22f, 23.5f, 10f * k, 0.32f * k, 28, 0f);
+            x.ring(true, i % 2 == 0 ? DEEP : FOAM, (1f - t / 22f) * 0.8f, 23.4f, 10f * k, 0.4f * k, x.count(36), 0f);
         }
-        float wave = (c.full - BEND - 36f) / 18f;                              // the armour is whole: the tide falls outward, a low blocky wave
+        float tide = Math.max(window(c.full, 2f, 44f, 8f, 14f), window(c.off, 4f, 34f, 8f, 12f));
+        x.pool(DEEP, tide * 0.55f, 23.3f, 46f);                                // the water's own light on the ground
+        float wave = (c.full - BEND - 36f) / 18f;                              // the armour is whole: the tide falls outward, a low wave that curls over and breaks
         if (wave > 0f && wave < 1f) {
-            float r = 1.3f + 2.2f * ease(wave), alpha = Math.min(0.75f, (1f - wave) * 1.1f), high = Math.max(0.01f, 0.75f * sin((float) Math.PI * wave));
-            for (int i = 0; i < 22; i++) {
-                float top = -4f - 1.6f * (i % 3);
-                M.translation(0f, 24f, 0f).scale(r, r * high, r).rotateY(i * 6.2832f / 22f).translate(0f, 0f, 10f).rotateX(24f * RAD);
-                x.box(false, DEEP, alpha, M, -1.3f, top, -0.45f, 1.3f, 0f, 0.45f);
-                x.box(false, FOAM, alpha, M, -1.3f, top - 0.5f, -0.6f, 1.3f, top + 0.3f, 0.6f);
+            float r = 13f + 24f * ease(wave), alpha = Math.min(0.95f, (1f - wave) * 2.4f), high = 11f * sin((float) Math.PI * Math.min(1f, wave * 0.8f + 0.2f)), over = 0.3f + 0.7f * wave;
+            int turns = Math.min(48, x.count(48));
+            x.cut();
+            for (int k = 0; k <= 6; k++) {                                     // from the foot up the face to the lip
+                float q = k / 6f, bend = q * (1.2f + 1.5f * over), out = q * q * high * 0.75f * over;
+                for (int i = 0; i <= turns; i++) {
+                    float th = (i % turns) * 6.2832f / turns, h = high * (1f + 0.22f * sin(th * 5f + c.now * 0.2f) + 0.14f * sin(th * 11f - c.now * 0.33f)), cs = cos(th), sn = sin(th);
+                    x.sheet(cs * (r + out), 23.7f - h * sin(bend), sn * (r + out), cs * cos(bend), -0.35f - 0.5f * q, sn * cos(bend), alpha, th * 9f + q * 5f - c.now * 0.5f, k < 5 ? 0.1f * q : 0.85f);
+                }
+                x.endRow();
             }
         }
         drops(x, c.full, BEND, BEND + 40f, 46, 9000);

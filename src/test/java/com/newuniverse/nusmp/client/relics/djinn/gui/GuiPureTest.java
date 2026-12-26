@@ -170,12 +170,13 @@ class GuiPureTest {
     void thePanelAlwaysFitsOnScreenAndBarsFillProportionally() {
         for (GuiLayout.Anchor a : GuiLayout.Anchor.values())
             for (int[] size : new int[][]{{427, 240}, {320, 180}, {240, 135}, {700, 400}}) {
-                int x = GuiLayout.originX(a, size[0]), y = GuiLayout.originY(a, size[1]);
+                float k = GuiLayout.scale(3);
+                int x = GuiLayout.originX(a, size[0], size[1], k), y = GuiLayout.originY(a, size[1], k, GuiLayout.HOTBAR);
                 assertTrue(x >= 0 && y >= 0, a + " " + size[0]);
-                if (size[0] >= GuiLayout.W + 2 * GuiLayout.EDGE) assertTrue(x + GuiLayout.W <= size[0], "fits wide " + a);
-                if (size[1] >= GuiLayout.H + GuiLayout.LIFT) assertTrue(y + GuiLayout.H <= size[1], "fits high " + a);
+                assertTrue(x + GuiLayout.width(k) <= size[0], "fits wide " + a);
+                assertTrue(y + GuiLayout.height(k) <= size[1], "fits high " + a);
             }
-        assertEquals(GuiLayout.originX(GuiLayout.Anchor.BOTTOM_CENTER, 400), GuiLayout.originX(null, 400));
+        assertEquals(GuiLayout.originX(GuiLayout.Anchor.BOTTOM_CENTER, 400, 240, 0.5f), GuiLayout.originX(null, 400, 240, 0.5f));
         assertEquals(0, GuiLayout.fillWidth(100, 0f));
         assertEquals(0, GuiLayout.fillWidth(100, Float.NaN));
         assertEquals(100, GuiLayout.fillWidth(100, 7f));
@@ -189,14 +190,23 @@ class GuiPureTest {
     void theTopLeftPanelClearsTheBarsTheSkillSlotsAndTheCrosshair() {
         GuiLayout.Anchor a = GuiLayout.Anchor.TOP_LEFT;
         for (int[] size : new int[][]{{427, 240}, {480, 270}, {640, 360}, {960, 540}}) {
-            float fit = GuiLayout.fit(a, size[1]);
-            int x = fit < 1f ? GuiLayout.SLOTS_X : GuiLayout.originX(a, size[0]), y = GuiLayout.originY(a, size[1]);
+            float fit = GuiLayout.scale(1920 / size[0]);
+            int x = GuiLayout.originX(a, size[0], size[1], fit), y = GuiLayout.originY(a, size[1], fit, GuiLayout.HOTBAR);
             assertTrue(y > 67, "below the bars");
             assertTrue(x >= GuiLayout.SLOTS_X || y + GuiLayout.H * fit <= size[1] / 2f - GuiLayout.SLOTS_UP, "off the skill slots at " + size[1]);
             assertTrue(x + GuiLayout.W * fit < size[0] / 2f - 8 || y + GuiLayout.H * fit < size[1] / 2f - 8, "off the crosshair at " + size[1]);
         }
-        assertEquals(1f, GuiLayout.fit(a, 360));
-        for (GuiLayout.Anchor o : GuiLayout.Anchor.values()) if (o != a) assertEquals(1f, GuiLayout.fit(o, 240));
+    }
+
+    /** The owner: small enough to stand above the hotbar. */
+    @Test
+    void thePanelStandsSmallAndSharpOnTopOfTheStatusIcons() {
+        for (int gui = 1; gui <= 8; gui++) {
+            float k = GuiLayout.scale(gui);
+            assertEquals(Math.round(k * gui), k * gui, 1e-4f, "whole screen pixels at GUI scale " + gui);
+            if (gui > 1) assertTrue(GuiLayout.width(k) < 182, "narrower than the hotbar at GUI scale " + gui);
+            assertEquals(270 - 49 - GuiLayout.AIR, GuiLayout.originY(GuiLayout.Anchor.BOTTOM_CENTER, 270, k, 49) + GuiLayout.height(k), "right above two rows of icons");
+        }
     }
 
     // ---------------------------------------------------------------- emblem

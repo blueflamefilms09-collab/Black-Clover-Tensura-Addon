@@ -86,6 +86,34 @@ final class DjinnShots {
             }
             if (s-- == 0) { run(mc, p, "multiverse djinn release"); return 20; }
         }
+        return flight(mc, p, s);
+    }
+
+    /** The ways to fly, from behind, from the front and from the own eyes, with a blow in the middle of each. */
+    private static int flight(Minecraft mc, Player p, int s) {
+        final int frames = VIDEO ? 60 : 3, wait = VIDEO ? 1 : 12;
+        for (String id : ACTS) {
+            if (s-- == 0) {
+                run(mc, p, "multiverse djinn reset " + id, "multiverse djinn grant @s " + id + " bind", "multiverse djinn phase 1", "multiverse djinn phase 2", "multiverse djinn phase 3", "tp @s 150 -52 150 0 0");
+                mc.options.hideGui = true;
+                return 110;
+            }
+            for (int view = 0; view < VIEWS.length; view++) {
+                if (s-- == 0) {
+                    mc.options.setCameraType(view == 0 ? CameraType.THIRD_PERSON_BACK : view == 1 ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
+                    if (VIDEO) ClientShot.onServer(mc, p, sp -> sp.server.tickRateManager().setTickRate(5f));
+                    return 2;
+                }
+                for (int k = 0; k < frames; k++) if (s-- == 0) {
+                    if (!p.getAbilities().flying) { p.getAbilities().flying = true; p.onUpdateAbilities(); }
+                    p.setDeltaMovement(0, 0, k < frames / 3 ? 0 : 0.42);                     // first she treads water, then she swims
+                    if (k == 2 * frames / 3 || k == 2 * frames / 3 + 8) p.swing(InteractionHand.MAIN_HAND);
+                    ClientShot.shot(mc, "system_djinn_fly_" + id + (view == 0 ? "_back_" : view == 1 ? "_front_" : "_own_") + (k < 10 ? "0" : "") + k);
+                    return wait;
+                }
+            }
+            if (s-- == 0) { run(mc, p, "multiverse djinn release", "tp @s 150 -60 150 0 0"); return 40; }
+        }
         mc.options.hideGui = false;
         return 0;
     }

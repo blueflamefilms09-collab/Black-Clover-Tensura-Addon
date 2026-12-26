@@ -108,6 +108,8 @@ abstract class DjinnAct {
         final Matrix4f head = new Matrix4f(), body = new Matrix4f(), armR = new Matrix4f(), armL = new Matrix4f(), legR = new Matrix4f(), legL = new Matrix4f();
         boolean mainRight;
         final Vector3f fist = new Vector3f(), tip = new Vector3f();
+        /** How far it has gone over into swimming through the air (0 to 1), how fast it goes (0 to 1), the clock of its strokes, and the running blow (0: none, up to 1: over). */
+        float swim, pace, stroke, lash;
 
         void from(PlayerModel<?> m, boolean mainRight) {
             limb(head, m.head);
@@ -233,7 +235,7 @@ abstract class DjinnAct {
         if (c.full > 0f) back(g, c, detail, beat, fold);
         g.pose = null;
         g.buffers = null;
-        element(pose, buffers, c, false);
+        element(pose, buffers, c, false, detail);
         pose.popPose();
     }
 
@@ -246,11 +248,22 @@ abstract class DjinnAct {
     /** The element itself, for {@link #BODY}. {@code own}: seen from the player's own eyes, so nothing may close round the head. */
     abstract void element(DjinnSolid x, Clock c, boolean own);
 
-    /** Solid blocks first, light over them. */
-    final void element(PoseStack pose, MultiBufferSource buffers, Clock c, boolean own) {
+    /** What the element does while the set is simply worn: on the ground, in the air, in a blow. */
+    void worn(DjinnSolid x, Clock c, boolean own) {}
+
+    /** True for a Djinn that has no wings and swims through the air. */
+    boolean swims() { return false; }
+
+    /** Solid blocks first, light over them. {@code near}: close enough for {@link #worn}. */
+    final void element(PoseStack pose, MultiBufferSource buffers, Clock c, boolean own, boolean near) {
         boolean idle = (c.half == Clock.NEVER || c.half > 90f) && (c.full == Clock.NEVER || c.full > 90f) && (c.off == Clock.NEVER || c.off > end());
-        if (idle) return;
-        for (int pass = 0; pass < 2; pass++) element(DjinnSolid.begin(pose, buffers, pass == 1), c, own);
+        near &= c.half > 0f && !c.halfGoes;
+        if (idle && !near) return;
+        for (int pass = 0; pass < 2; pass++) {
+            DjinnSolid x = DjinnSolid.begin(pose, buffers, pass == 1);
+            if (!idle) element(x, c, own);
+            if (near) worn(x, c, own);
+        }
     }
 
     /** Both wings, hinged {@code out} behind the shoulders; {@code k} is their size. */

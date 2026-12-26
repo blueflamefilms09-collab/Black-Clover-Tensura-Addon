@@ -26,6 +26,17 @@ public final class DjinnScreenFx {
 
     private static final String[] PHASE = {"", "Lesser Summon", "Djinn Weapon", "Full Equip", "Extreme Magic"};
 
+    private static boolean shown(Snap s, long gt, float now) { return s.phase() > 0 || s.lockNow(gt) > 0 || s.cooldownNow(gt) > 0 || now - s.since() < 60; }
+
+    /** GUI layer (right after the status icons, draws nothing): keeps the panel's place above the hotbar free. */
+    public static void reserve(GuiGraphics g, DeltaTracker delta) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.options.hideGui || mc.level == null || DjinnGuiConfig.style() == GuiStyle.CLASSIC) return;
+        Snap s = DjinnClientState.local();
+        long gt = mc.level.getGameTime();
+        if (s.djinn() != null && shown(s, gt, gt + delta.getGameTimeDeltaPartialTick(false))) DjinnGui.reserve(mc.gui);
+    }
+
     /** GUI layer (above everything): the vignette, the flash and the bar. */
     public static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
@@ -56,8 +67,7 @@ public final class DjinnScreenFx {
         }
         if (pulse > 0.01f) g.fill(0, 0, w, h, ((int) (110 * pulse) << 24) | 0xFFFFFF);
         // ---- the panel: the themed, animated one (client config style NEW, the default), or the classic bar below (style CLASSIC)
-        boolean show = s.phase() > 0 || s.lockNow(gt) > 0 || s.cooldownNow(gt) > 0 || now - s.since() < 60;
-        if (!show) { DjinnGui.hide(); return; }
+        if (!shown(s, gt, now)) { DjinnGui.hide(); return; }
         if (DjinnGuiConfig.style() != GuiStyle.CLASSIC) { DjinnGui.render(g, mc, s, d, gt, partial); return; }
         DjinnGui.hide();
         if (com.newuniverse.nusmp.client.ui.move.GuiMove.hidden(DjinnGui.MOVE_ID)) return;

@@ -23977,5 +23977,11 @@
   "anime_multiverse.tower.sure": "Bind %s for good?",
   "anime_multiverse.tower.sure.what": "The tower rolls your class, kingdom, blood and leaves, and the book flies to you. There is no second choice.",
   "anime_multiverse.tower.sure.yes": "Bind it",
-  "anime_multiverse.tower.sure.no": "Not yet"
+  "anime_multiverse.tower.sure.no": "Not yet",
+  "subtitles.anime_multiverse.djinn.baal_half": "Lightning crackles",
+  "subtitles.anime_multiverse.djinn.baal_full": "Thunder strikes",
+  "subtitles.anime_multiverse.djinn.baal_off": "Lightning is drawn in",
+  "subtitles.anime_multiverse.djinn.vinea_half": "Water rises",
+  "subtitles.anime_multiverse.djinn.vinea_full": "The tide crashes",
+  "subtitles.anime_multiverse.djinn.vinea_off": "Water drains away"
 }

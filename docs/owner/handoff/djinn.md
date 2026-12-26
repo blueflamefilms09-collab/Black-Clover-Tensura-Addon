@@ -2,6 +2,23 @@
 
 Brief: `docs/owner/prompts/djinn_rework_prompt.md` (section 11 wins). Base: 7.44.0. 
 
+## Latest, for the cloud chat "Djinn research and rework" (2026-12-26)
+
+This branch is a shared work bench: `claude/lane-djinn`. The owner allowed pushes to GitHub, **but not into the mod**: do not merge it into the main or release branch, and
+publish nothing, until the owner says so. Commit messages here carry `[no-build]`, so no mod file and no release is made. The PC session pushes here; fetch before you work, and use
+your own branch for edits so we do not overwrite each other.
+
+- **Owner's wishes, newest first:** section 13 of `docs/owner/prompts/djinn_rework_prompt.md`. **Look, sound and lag rules:** `docs/owner/prompts/MAGIC_VFX_AND_SOUND_RULES.md`.
+- NEW: Baal (lightning) and Vinea (water) act out their element while putting on and taking off the equip (`DjinnActBaal`, `DjinnActVinea`; shared drawing in `DjinnSolid`).
+- NEW: worn, Baal crackles and every blow throws lightning. Vinea has two whipping water arms (looks only, no damage: the owner has given no numbers).
+- NEW: Vinea swims through the air with a fin on each foot. REPLACED: her fin wings.
+- NEW: six custom sounds, made by `tools/audio/djinn_act_sounds.py`. Version 1 was turned down by the owner: the lightning sounded like thunder, the water hurt the ears (the bubbles
+  rang 30 times too long, a shrill whistle). Version 2: sharp arcs, and quiet splashes. The owner has not judged version 2 yet.
+- REPLACED: the grey potion swirls ("bubbles") are hidden, and the Rukh birds only come at the summoning. The panel is small and sits above the hotbar.
+- Checked: compiles; all Djinn and sound tests pass. 12 other source tests failed on this PC only because the test copy has no `docs/` (10) or has Windows line ends (2).
+- NOT checked yet: swimming, fins, water arms, the new effects and the small panel have not been seen in the game. Frame rate not measured.
+- Next: film these two, then previews of Amon, Focalor, Zagan and Zepar.
+
 ## Slice 0: audit
 
 Pictures looked at: offline renders only (`docs/previews/djinn36/agares_sheet.png`, `docs/djinn_weapon_previews/sheetA.png`, `djinn_gui/phases_baal.png`,
@@ -112,15 +129,15 @@ probably no longer runs. Seen in the copy, not tried on the tool itself.
 5. **Summoning (2026-12-25):** every Djinn's summoning acts out its own element or concept, weapon in hand (a music Djinn really plays; water is bent round
    the body). Sound effects come after all the reworks.
 
-### PAUSED 2026-12-25 (owner switched the PC off) - start here
+### In the real game, 2026-12-26 (this PC)
 
-- Baal and Vinea are committed on `claude/lane-djinn`, on this PC only. Not pushed (owner's rule).
-- **Not seen in the real game yet.** The first test run on this PC compiled, but the game stopped on its error
-  screen before the menu: `Mod tensura requires terrablender 4.1.0.0 or above, currently not installed`.
-  Nothing in the log points at the Djinn code. No picture was recorded.
-- Next: get TerraBlender into the test run (it is a download, so ask the owner first), run
-  `djinn_render/djinn_full.sh` again, check the films for clipping, send the owner pictures AND videos.
-- The last test run had 1011 tests, 29 failed, all Djinn tests passed. Most failures are files missing from this
-  sparse checkout; the rest are not explained. Run them again in the full copy.
-- The `DjinnShots`/`ClientShot` video edits compiled in that run. `djinn_render/client_run1_crash.log` is the log.
-- The temporary full copy on C: (scratchpad `mc`) can be deleted when the films are done.
+- TerraBlender 4.1.0.8 (Modrinth, owner said yes) lies in the test copy's `run/client/mods` only.
+- First full recording: no crash; Baal and Vinea wear their armour, summon, and are dismissed with the weapon in hand.
+- Found and changed after it (see the next recording): pale solids (lightning, foam) were shaded grey, now lit from above;
+  `DjinnEngine.trail` and the flare at the end of a Maso put flat motes and an ice wall over the acts, now off for
+  `actsItself` Djinns; the spark in Baal's fist was a box, now a small star; in first person the water keeps its distance.
+- REPLACED (owner, by voice): the Djinn panel is about half as big and stands right above the hotbar (BOTTOM_CENTER is the
+  default again). `DjinnScreenFx.reserve` tells the game how high it is, so item names and messages move above it.
+- KEPT for the tiny-Djinn slice: the tiny Djinn's flat bubbles and snowflakes when it leaves; the Lesser Summon's flat flare.
+- `djinn_render/djinn_full.sh` makes the full copy, runs the tests, and records.
+- The owner's wishes of 2026-12-26 are section 13 of `docs/owner/prompts/djinn_rework_prompt.md`.

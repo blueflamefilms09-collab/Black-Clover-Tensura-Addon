@@ -84,16 +84,21 @@ final class DjinnActBaal extends DjinnAct {
     }
 
     // ================================================================ the lightning
-    /** A crooked bolt of square bars from {@code a} to {@code b}: a white core with blue light round it. */
-    private void zig(DjinnSolid x, int seed, Vector3f from, Vector3f to, int n, float amp, float w, float alpha) {
+    /** A crooked bolt from {@code a} to {@code b}, thinner towards its end by {@code taper}: a white-hot core in soft blue light. */
+    private void fork(DjinnSolid x, int seed, Vector3f from, Vector3f to, int n, float amp, float w, float alpha, float taper) {
         p.set(from);
         for (int i = 1; i <= n; i++) {
-            q.set(from).lerp(to, i / (float) n);
+            float k = i / (float) n, thick = w * (1f - taper * k);
+            q.set(from).lerp(to, k);
             if (i < n) q.add(noise(seed + i * 3) * amp, noise(seed + i * 3 + 1) * amp * 0.3f, noise(seed + i * 3 + 2) * amp);
-            x.bar(false, HOT, alpha, p, q, w);
-            x.bar(true, BLUE, alpha, p, q, w * 2.6f);
+            x.bar(false, HOT, alpha, p, q, thick);
+            x.bar(true, BLUE, alpha, p, q, thick * 2.6f);
             p.set(q);
         }
+    }
+
+    private void zig(DjinnSolid x, int seed, Vector3f from, Vector3f to, int n, float amp, float w, float alpha) {
+        fork(x, seed, from, to, n, amp, w, alpha, 0f);
     }
 
     /** Short arcs crawling over the body, or over the weapon arm only. */
@@ -116,13 +121,42 @@ final class DjinnActBaal extends DjinnAct {
         }
     }
 
+    /** Worn, he never stops crackling: arcs over the body and the lance arm, bolts that jump round the wheel, and every blow throws lightning off the tip. */
+    @Override void worn(DjinnSolid x, Clock c, boolean own) {
+        float at = c.now % 48f;
+        int seed = 20000 + 1009 * (int) (c.now / 48f);
+        if (!own && c.half > 20f) arcs(x, at, 0f, 47f, 16, seed, true);
+        if (!own && c.full > 44f && !c.fullGoes) {
+            arcs(x, at, 0f, 47f, 44, seed + 5000, false);
+            int flick = (int) (c.now / 1.7f);
+            for (int i = 0; i < x.count(3); i++) {
+                int s = seed + flick * 31 + i * 400;
+                float th = 3.14f * noise(s), to = th + 0.55f + 0.5f * Math.abs(noise(s + 1));
+                BODY.body.transformPosition(cos(th) * 14f, 3f + sin(th) * 14f, 5f, a);
+                BODY.body.transformPosition(cos(to) * 14f, 3f + sin(to) * 14f, 5f, b);
+                zig(x, s + 2, a, b, 5, 1.8f, 0.2f, 0.9f);
+            }
+        }
+        if (BODY.lash <= 0f || BODY.lash >= 1f) return;
+        float fade = 1f - BODY.lash;
+        for (int i = 0, all = x.count(5); i < all; i++) {
+            int s = seed + 9000 + (int) (c.now / 1.2f) * 57 + i * 40;
+            b.set(BODY.tip).add(17f * noise(s), 13f * noise(s + 1), -9f + 13f * noise(s + 2));
+            fork(x, s + 3, BODY.tip, b, 6, 2.6f, 0.34f * fade + 0.08f, fade, 0.8f);
+        }
+        if (!own) x.flare(HOT, fade * 0.8f, BODY.tip, 9f * fade);
+    }
+
     private void sparks(DjinnSolid x, float t, int n, int seed, float ox, float oy, float oz, float speed) {
         if (t < 0f || t >= 16f) return;
-        for (int i = 0; i < n; i++) {
+        for (int i = 0, all = x.count(n); i < all; i++) {
             int s = seed + i * 7;
             float y = oy + (-0.85f + 0.65f * noise(s + 1)) * speed * t + 0.09f * t * t;
-            M.translation(ox + noise(s) * speed * t, Math.min(y, 23.6f), oz + noise(s + 2) * speed * t).rotateY(t * 25f * RAD);
-            x.cube(false, i % 2 == 0 ? HOT : PALE, 1f, M, (0.48f + 0.22f * noise(s + 3)) * (1f - t / 16f));
+            float vx = noise(s) * speed, vz = noise(s + 2) * speed, vy = (-0.85f + 0.65f * noise(s + 1)) * speed + 0.18f * t, w = (0.2f + 0.09f * noise(s + 3)) * (1f - t / 16f);
+            if (y > 23.4f) { y = 23.4f; vy = 0f; }                             // a streak along its flight, not a dot
+            float px = ox + vx * t, pz = oz + vz * t;
+            x.bar(false, i % 2 == 0 ? HOT : PALE, 1f, px, y, pz, px - vx * 1.1f, y - vy * 1.1f, pz - vz * 1.1f, w);
+            x.bar(true, BLUE, 0.9f, px, y, pz, px - vx * 1.6f, y - vy * 1.6f, pz - vz * 1.6f, w * 2.4f);
         }
     }
 
@@ -135,10 +169,21 @@ final class DjinnActBaal extends DjinnAct {
             float alpha = 1f - 0.55f * (st - t0) / (t1 - t0);
             int s = 1000 + i * 100;
             a.set(tip.x + 16f * noise(s), -130f, tip.z + 10f * noise(s + 1));
-            zig(x, s + 2, a, tip, 16, 4.5f, i < 2 ? 0.6f : 0.42f, alpha);
-            a.lerp(tip, 0.45f);
-            b.set(a).add(noise(s + 60) < 0f ? -26f : 26f, 24f, 8f);
-            zig(x, s + 61, a, b, 5, 4f, 0.36f, alpha);
+            zig(x, s + 2, a, tip, 18, 4.5f, i < 2 ? 0.6f : 0.42f, alpha);
+            float ax = a.x, ay = a.y, az = a.z;
+            for (int j = 0, forks = x.count(6); j < forks; j++) {              // branches that split off all the way down
+                float k = 0.12f + 0.78f * (j + 0.5f) / forks;
+                a.set(ax, ay, az).lerp(tip, k);
+                b.set(a).add(noise(s + 60 + j) * 34f, 12f + 16f * (1f - k), noise(s + 80 + j) * 26f);
+                fork(x, s + 61 + j * 30, a, b, 6, 3.4f, 0.3f, alpha, 0.85f);
+            }
+        }
+        if (st >= 0f && st < 16f) {                                           // the strike lights up the tip and the ground
+            float flash = 1f - st / 16f;
+            flash *= flash;
+            if (!own) x.flare(HOT, flash, tip, 10f + 16f * flash);
+            x.pool(BLUE, flash, 23.3f, 70f);
+            x.pool(HOT, flash * 0.8f, 23.25f, 30f);
         }
         if (st >= 0f && st < 6f) zig(x, 1500 + (int) st * 30, tip, fist, 7, 2.2f, 0.3f, 1f);
         arcs(x, c.half, 1f, 14f, 9, 2000, true);
@@ -165,14 +210,18 @@ final class DjinnActBaal extends DjinnAct {
             x.ring(false, HOT, 1f - st / 12f, 22.8f, r, 0.5f, 24, 0f);
             x.ring(true, BLUE, 1f - st / 12f, 22.8f, r, 1.4f, 24, 0f);
         }
-        sparks(x, st, 34, 7000, tip.x * 0.4f, 2f, 0f, 2.4f);
-        sparks(x, last - 30f, 12, 8000, fist.x, fist.y, fist.z, 1.3f);
+        if (own) sparks(x, st, 20, 7000, tip.x, tip.y * 0.6f, tip.z * 1.5f, 1.2f);      // out in front, not in the eyes
+        else sparks(x, st, 34, 7000, tip.x * 0.4f, 2f, 0f, 2.4f);
+        if (!own) sparks(x, last - 30f, 12, 8000, fist.x, fist.y, fist.z, 1.3f);
         float born = c.half >= 0f ? clamp(1.3f - c.half / 7f) : 0f;               // the lance is drawn out of a spark, and all of it ends in one
         float ball = 0.9f * born * born + (st < 0f ? 0.8f * clamp((c.full - 1f) / 5f) : 0f) + 1.5f * clamp((last - 6f) / 14f) * (1f - clamp((last - 28f) / 3f));
-        if (ball > 0.02f) {
+        if (ball > 0.02f && !own) {                                            // a small star: two blocks turned against each other, never a box over the hand
             M.translation(fist).rotateZ(c.now * 23f * RAD).rotateX(c.now * 17f * RAD);
-            x.cube(false, HOT, 1f, M, 1.6f * ball);
-            x.cube(true, BLUE, 1f, M, 2.6f * ball);
+            for (int i = 0; i < 2; i++) {
+                x.cube(false, HOT, 1f, M, 0.8f * ball);
+                x.cube(true, BLUE, 1f, M, 1.2f * ball);
+                M.rotateXYZ(0.8f, 0.6f, 0.8f);
+            }
         }
     }
 }
