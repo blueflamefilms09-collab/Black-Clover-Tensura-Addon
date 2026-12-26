@@ -16,6 +16,10 @@ HOLD = {"vassal_book": (4, -24)}                                         # mesh 
 THIN = {"ackerman_twin_blades": (1.5, 3, 1), "brooch_pin": (1.6, 3, 1), "broodqueens_stinger": (1.8, 3, 1), "contingency_plan": (1.5, 3, 1), "dragon_force_twin_fangs": (1.3, 3, 1), "gate_scavengers_knife": (1.9, 3, 1),
         "genin_academy_kunai": (1.6, 3, .96), "primordial_hearth_blade": (1.4, 3, 1), "requiem_stand_arrow": (1.4, 2.6, 1), "the_stabshroom": (2.1, 3, 1), "thorn_princess_stiletto": (2.9, 3, 1), "vassal_projectile": (1.4, 3, 1)}
 RIG = {"vassal_chain": ("chain", 44, (0, 44)), "rems_morning_star": ("chain", 64, (0, 64)), "vassal_whip": ("lash", 46, None), "starlight_whip": ("lash", 46, None), "anheteps_sunscourge": ("lash", 46, None)}
+#            Black Clover weapons (and its two wind spirits) keep their original look: the owner's word, 2026-12-26. Their recipes stay as previews only.
+ORIGINAL = {"demon_destroyer_sword", "demon_dweller_sword", "licht_destroyer_sword", "licht_dweller_sword", "elsdocia", "elsdocia_legacy", "wizard_kings_vow", "crimson_lions_flame_lance", "silver_eagles_galewing_bow",
+            "magic_emperors_black_halberd", "magnas_soul_bat", "valkyrie_drill_lance", "spirit_of_zephyr", "spirit_of_boreas", "apprentices_training_sword"}
+for _i in ORIGINAL: RS.pop(_i, None)
 kit_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); SPECS = os.path.join(kit_root, "tools/weaponmotion/motion_specs.json")
 
 

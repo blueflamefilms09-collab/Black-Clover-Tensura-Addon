@@ -81,3 +81,10 @@
 - 2026-12-26 (later): owner: fronts are good, the back halves were all alike except the Warlute; fix that, then put them in. Every crossbow now has its own grip and back end, and all seven are IN THE MOD with their draw states (at most 492 quads). REPLACED: the 25 December crossbow look. KEPT: the old looks (classic_relic), ids, stats, hand rotations, Better Combat files.
 - Changelog text: 'The seven crossbows are rebuilt as real crossbows, each with its own body.'
 - Seen in the real client and fixed: the string of Bianca, Needler and the Warlute floated over the arm tips; it is tied to them now. clientshot.yml: scenes without hero pictures no longer rewrite hero_log.txt.
+
+## 2026-12-26: Black Clover weapons back to their originals, six swords redrawn (preview)
+- Owner: every Black Clover weapon goes back to its original look; artwork for the demon swords follows from the owner. IN THE MOD: both demon swords, Licht's two, Elsdocia (the owner's "Escarosa"; also its legacy form), Wizard King's Vow, Apprentice's Training Sword, Magic Emperor's Black Halberd, Crimson Lion's Flame Lance, Silver Eagle's Galewing Bow, Magna's Soul Bat, Valkyrie Drill Lance, Spirit of Zephyr, Spirit of Boreas. Files taken from the commit before the redesign; ids off `remade_weapons.txt` (344 left); `port_all.ORIGINAL` keeps a full port from replacing them.
+- KEPT new: the Demon-Slasher and Yami's katana (both approved).
+- PREVIEW ONLY: `tools/weaponkit/swords_ref.py`, `docs/owner/art/relics_swords_ref/before_after.jpg`. Greed and Envy after Berserk of Gluttony (berserkofgluttony.fandom.com, English), Ea after Fate (typemoon.fandom.com, English). Deliverance, Flamecutter and the Delver's Longsword have no anime source: they follow their item text.
+- NEXT (owner): redo 157 (a real mace), 155, 161 to 176, sizes after the lore and the owner's relic pictures (zip not in this session or the repo), chains and balls that hang and swing.
+- Changelog text: 'Black Clover weapons have their original looks back.'

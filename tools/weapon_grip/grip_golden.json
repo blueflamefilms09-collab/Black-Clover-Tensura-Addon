@@ -65,10 +65,10 @@
  },
  "apprentices_training_sword": {
   "class": "longsword",
-  "fraction": 0.131,
-  "source": "gripxyz",
+  "fraction": 0.12,
+  "source": "directive",
   "x": 0.0,
-  "y": 13.3,
+  "y": 12.666,
   "z": 0.0
  },
  "arashs_stella_bow": {
@@ -801,10 +801,10 @@
  },
  "crimson_lions_flame_lance": {
   "class": "spear",
-  "fraction": 0.27,
-  "source": "gripxyz",
+  "fraction": 0.211,
+  "source": "directive",
   "x": 0.0,
-  "y": 57.02,
+  "y": 43.686,
   "z": 0.0
  },
  "crossbow_of_swift_death": {
@@ -953,18 +953,18 @@
  },
  "demon_destroyer_sword": {
   "class": "greatsword",
-  "fraction": 0.073,
-  "source": "gripxyz",
+  "fraction": 0.062,
+  "source": "handle",
   "x": 0.0,
-  "y": -12.93,
+  "y": -14.125,
   "z": 0.0
  },
  "demon_dweller_sword": {
   "class": "greatsword",
-  "fraction": 0.145,
-  "source": "gripxyz",
+  "fraction": 0.141,
+  "source": "handle",
   "x": 0.0,
-  "y": -9.136,
+  "y": -9.297,
   "z": 0.0
  },
  "demon_shovel": {
@@ -1761,18 +1761,18 @@
  },
  "elsdocia": {
   "class": "greatsword",
-  "fraction": 0.174,
-  "source": "gripxyz",
+  "fraction": 0.12,
+  "source": "override",
   "x": 0.0,
-  "y": 21.584,
+  "y": 15.0,
   "z": 0.0
  },
  "elsdocia_legacy": {
   "class": "greatsword",
-  "fraction": 0.106,
-  "source": "gripxyz",
+  "fraction": 0.102,
+  "source": "handle",
   "x": 0.0,
-  "y": -12.751,
+  "y": -13.008,
   "z": 0.0
  },
  "emberwake_staff": {
@@ -2857,18 +2857,18 @@
  },
  "licht_destroyer_sword": {
   "class": "greatsword",
-  "fraction": 0.073,
-  "source": "gripxyz",
+  "fraction": 0.062,
+  "source": "handle",
   "x": 0.0,
-  "y": -12.93,
+  "y": -14.125,
   "z": 0.0
  },
  "licht_dweller_sword": {
   "class": "greatsword",
-  "fraction": 0.145,
-  "source": "gripxyz",
+  "fraction": 0.141,
+  "source": "handle",
   "x": 0.0,
-  "y": -9.136,
+  "y": -9.297,
   "z": 0.0
  },
  "lightworkers_scepter": {
@@ -2929,10 +2929,10 @@
  },
  "magic_emperors_black_halberd": {
   "class": "glaive",
-  "fraction": 0.26,
-  "source": "gripxyz",
+  "fraction": 0.223,
+  "source": "directive",
   "x": 0.0,
-  "y": 57.216,
+  "y": 49.304,
   "z": 0.0
  },
  "magic_tool_spear": {
@@ -2953,10 +2953,10 @@
  },
  "magnas_soul_bat": {
   "class": "club",
-  "fraction": 0.136,
+  "fraction": 0.181,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 7.048,
+  "y": 20.0,
   "z": 0.0
  },
  "mana_core": {
@@ -3529,35 +3529,35 @@
  },
  "silver_eagles_galewing_bow": {
   "class": "bow",
-  "fraction": 0.471,
-  "source": "gripxyz",
-  "x": 18.83,
-  "y": -4.519,
-  "z": 0.0
+  "fraction": 0.5,
+  "source": "class",
+  "x": 11.26,
+  "y": 0.0,
+  "z": 0.894
  },
  "silver_eagles_galewing_bow_pull1": {
   "class": "bow",
-  "fraction": 0.471,
-  "source": "gripxyz",
-  "x": 18.83,
-  "y": -4.519,
-  "z": 0.0
+  "fraction": 0.5,
+  "source": "class",
+  "x": 22.65,
+  "y": 0.0,
+  "z": 1.12
  },
  "silver_eagles_galewing_bow_pull2": {
   "class": "bow",
-  "fraction": 0.471,
-  "source": "gripxyz",
-  "x": 18.83,
-  "y": -4.519,
-  "z": 0.0
+  "fraction": 0.5,
+  "source": "class",
+  "x": 8.25,
+  "y": 0.0,
+  "z": 1.12
  },
  "silver_eagles_galewing_bow_pull3": {
   "class": "bow",
-  "fraction": 0.471,
-  "source": "gripxyz",
-  "x": 18.83,
-  "y": -4.519,
-  "z": 0.0
+  "fraction": 0.5,
+  "source": "class",
+  "x": 0.25,
+  "y": 0.0,
+  "z": 1.12
  },
  "silver_wind_mountain_glaive": {
   "class": "glaive",
@@ -3617,42 +3617,42 @@
  },
  "spirit_of_boreas": {
   "class": "bow",
-  "fraction": 0.477,
-  "source": "gripxyz",
-  "x": 8.505,
-  "y": -2.728,
-  "z": 0.266
+  "fraction": 0.5,
+  "source": "class",
+  "x": 11.065,
+  "y": 0.0,
+  "z": 0.0
  },
  "spirit_of_boreas_pull1": {
   "class": "bow",
-  "fraction": 0.477,
-  "source": "gripxyz",
-  "x": 8.505,
-  "y": -2.728,
-  "z": 0.266
+  "fraction": 0.5,
+  "source": "class",
+  "x": 22.65,
+  "y": 0.0,
+  "z": 0.164
  },
  "spirit_of_boreas_pull2": {
   "class": "bow",
-  "fraction": 0.477,
-  "source": "gripxyz",
-  "x": 8.505,
-  "y": -2.728,
-  "z": 0.266
+  "fraction": 0.5,
+  "source": "class",
+  "x": 8.25,
+  "y": 0.0,
+  "z": 0.164
  },
  "spirit_of_boreas_pull3": {
   "class": "bow",
-  "fraction": 0.477,
-  "source": "gripxyz",
-  "x": 8.505,
-  "y": -2.728,
-  "z": 0.266
+  "fraction": 0.5,
+  "source": "class",
+  "x": 0.25,
+  "y": 0.0,
+  "z": 0.164
  },
  "spirit_of_zephyr": {
   "class": "longsword",
-  "fraction": 0.144,
+  "fraction": 0.134,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 15.327,
+  "y": 14.5,
   "z": 0.0
  },
  "spotlight": {
@@ -5649,10 +5649,10 @@
  },
  "valkyrie_drill_lance": {
   "class": "spear",
-  "fraction": 0.2,
+  "fraction": 0.285,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 9.782,
+  "y": 13.5,
   "z": 0.0
  },
  "vanguard_hammer": {
@@ -6737,10 +6737,10 @@
  },
  "wizard_kings_vow": {
   "class": "rapier",
-  "fraction": 0.153,
-  "source": "gripxyz",
-  "x": 0.337,
-  "y": -1.589,
+  "fraction": 0.141,
+  "source": "directive",
+  "x": -0.003,
+  "y": 18.439,
   "z": 0.0
  },
  "wraith_cloak": {

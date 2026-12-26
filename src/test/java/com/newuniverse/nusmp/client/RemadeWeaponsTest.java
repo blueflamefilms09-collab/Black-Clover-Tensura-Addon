@@ -17,7 +17,7 @@ class RemadeWeaponsTest {
     @Test
     void everyRemadeItemHasItsNewAndItsOldLook() throws IOException {
         List<String> ids = Files.readAllLines(A.resolve("remade_weapons.txt")).stream().map(String::trim).filter(l -> !l.isEmpty() && !l.startsWith("#")).toList(), bad = new ArrayList<>();
-        assertEquals(359, ids.size());
+        assertEquals(344, ids.size());
         for (String id : ids) {
             for (Path p : new Path[]{MESH.resolve(id + ".txt"), MESH.resolve("classic_relic/" + id + ".txt"), SKIN.resolve(id + ".png"), SKIN.resolve(id + "_glow.png"), SKIN.resolve("classic_relic/" + id + ".png"),
                     SKIN.resolve("classic_relic/" + id + "_glow.png")}) if (!Files.exists(p)) bad.add(p + " is missing");
