@@ -182,7 +182,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 400 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 400 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 420 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -378,6 +378,43 @@ public final class ClientShot {
             }
             case 409 -> { mc.options.keyUse.setDown(false); stage = 410; wait = 10; }
             case 410 -> { say("relics: " + RELIC_USED[relicPage] + " loaded after holding the button: " + net.minecraft.world.item.CrossbowItem.isCharged(p.getMainHandItem())); relicPage++; stage = 405; wait = 2; }
+            // ---- every remade weapon in the hands of four armour stands: left side, front, back, right side (commit token [shot-stands]); the pictures stay in the run's client-shots artifact
+            case 420 -> {
+                keepClear(mc);
+                mc.options.hideGui = true;
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.options.fov().set(50);
+                relicIds = remadeItems(mc);
+                relicIds.addAll(REMADE_EARLIER);
+                relicY = p.getBlockY() + 40;
+                java.util.List<String> run = new java.util.ArrayList<>(List.of("time set noon", "gamerule doDaylightCycle false", "gamemode spectator @s", "tp @s 0.5 " + relicY + " 0.5 0 0",
+                        "fill -16 " + (relicY - 9) + " 12 17 " + (relicY + 12) + " 12 minecraft:light_gray_concrete", "fill -16 " + (relicY - 1) + " 2 17 " + (relicY - 1) + " 12 minecraft:gray_concrete"));
+                for (int k = 0; k < 4; k++)
+                    run.add(String.format(java.util.Locale.ROOT, "summon minecraft:armor_stand %.2f %d 7.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[%df,0f],Tags:[\"relicshot\"],Pose:{RightArm:[-20f,0f,0f]}}",
+                            0.5 + new double[]{3.4, 1.1, -1.1, -3.4}[k], relicY, new int[]{270, 210, 30, 90}[k]));
+                relicRun(mc, p, run.toArray(new String[0]));
+                relicPage = 0;
+                stage = 421;
+                wait = 80;
+            }
+            case 421 -> {
+                if (relicPage >= relicIds.size()) System.exit(0);
+                relicRun(mc, p, "item replace entity @e[tag=relicshot] weapon.mainhand with anime_multiverse:" + relicIds.get(relicPage));
+                standTries = 0;
+                stage = 422;
+                wait = 8;
+            }
+            case 422 -> {
+                int ready = 0;
+                for (var en : mc.level.entitiesForRendering())
+                    if (en instanceof net.minecraft.world.entity.decoration.ArmorStand s && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getMainHandItem().getItem()).getPath().equals(relicIds.get(relicPage))) ready++;
+                if (ready < 4 && ++standTries < 20) { wait = 3; break; }
+                if (ready < 4) say("stands: " + relicIds.get(relicPage) + " held by " + ready + " of 4");
+                shot(mc, "stand_" + relicIds.get(relicPage));
+                relicPage++;
+                stage = 421;
+                wait = 1;
+            }
             case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
@@ -882,7 +919,12 @@ public final class ClientShot {
     }
 
     private static List<String> relicIds = List.of();
-    private static int relicPage, relicY;
+    private static int relicPage, relicY, standTries;
+    /** Remade before the big batch, so not in remade_weapons.txt. */
+    private static final List<String> REMADE_EARLIER = List.of("bloodbound_katana", "corpse_eater", "demon_slasher_katana", "dragon_tooth_blade_red", "hakurou_school_practice_katana", "hellblaze_the_demon_sin",
+            "ilmare_gin_the_starlight_silver", "katana_of_carnage", "katana_of_the_crimson_shogun", "kusanagi_the_grass_cutter", "miasma_infused_katana", "selection_hopefuls_bokken", "shadowsteel_katana", "wavebreaker",
+            "dagger_of_betrayal", "disintegration_dagger", "goblin_fang_dagger", "rimefang_dagger", "the_dagger_of_many_daggers", "unicorn_dagger", "doom_hammer", "hammer_of_thunderbolts", "ignareths_forge_hammer",
+            "starsplitter_hammer", "vanguard_hammer");
     /** The commit token [shot-crossbows]: the same scene with only the crossbows, held by stands and by the player, empty and loaded. */
     private static final boolean XBOWS = "crossbows".equals(System.getenv("CLIENTSHOT_SCENE"));
     private static final String[] XBOW_IDS = {"bianca", "bolt_thrower", "crossbow_of_swift_death", "dawnpiercer_crossbow", "hyperborean_crossbow", "needler", "warlute"};

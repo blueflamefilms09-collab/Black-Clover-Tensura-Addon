@@ -81,17 +81,19 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-neworder]"* ]]; then export CLIENTSHOT_SCENE=neworder; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-relics]"* ]]; then export CLIENTSHOT_SCENE=relics; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-crossbows]"* ]]; then export CLIENTSHOT_SCENE=crossbows; fi
-          # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
-          timeout --signal=KILL 20m xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
+          if [[ "$COMMIT_MESSAGE" == *"[shot-stands]"* ]]; then export CLIENTSHOT_SCENE=stands; fi
+          # a hard 30 minute limit: a game that failed to load must not hang the job for an hour
+          timeout --signal=KILL 30m xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
 
       - name: Screenshots as text (base64 JPEG, decode with the SHOT lines)
         if: always()
         run: |
           python3 - <<'PY'
-          import glob, base64, io
+          import glob, base64, io, os
           from PIL import Image
           for p in sorted(glob.glob('run/client/clientshot/*.png')):
+              if os.path.basename(p).startswith('stand_'): continue      # hundreds of pictures: they stay in the artifact
               im = Image.open(p).convert('RGB')
               w, h = im.size
               for tag, box, scale in (('mid', (w // 2 - 200, h // 2 - 180, w // 2 + 200, h // 2 + 180), 2),):
