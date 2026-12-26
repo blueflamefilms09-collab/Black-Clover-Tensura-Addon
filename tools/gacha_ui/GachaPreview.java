@@ -45,6 +45,19 @@ public class GachaPreview implements GachaCanvas {
             px[o] = Math.min(255, px[o] * k + r * cr); px[o + 1] = Math.min(255, px[o + 1] * k + g * cg); px[o + 2] = Math.min(255, px[o + 2] * k + bl * cb);
         }
     }
+    @Override public void mesh(String t, float[] m, int n, int[] rgb) {
+        Tex q = tex(t); float[] z = new float[w * h]; Arrays.fill(z, 1e9f); quads += n; runs++; last = "";
+        for (int i = 0; i < n; i++) for (int k = 0; k < 2; k++) {
+            int[] o = {i * 20, i * 20 + (k + 1) * 5, i * 20 + (k + 2) * 5}; float[] X = new float[3], Y = new float[3]; for (int j = 0; j < 3; j++) { X[j] = ox + m[o[j]] * s; Y[j] = oy + m[o[j] + 1] * s; }
+            float d = (X[1] - X[0]) * (Y[2] - Y[0]) - (Y[1] - Y[0]) * (X[2] - X[0]); if (Math.abs(d) < 1e-6) continue;
+            for (int y = (int) Math.max(0, Math.min(Y[0], Math.min(Y[1], Y[2]))); y <= Math.min(h - 1, Math.max(Y[0], Math.max(Y[1], Y[2]))); y++) for (int x = (int) Math.max(0, Math.min(X[0], Math.min(X[1], X[2]))); x <= Math.min(w - 1, Math.max(X[0], Math.max(X[1], X[2]))); x++) {
+                float l1 = ((x + .5f - X[0]) * (Y[2] - Y[0]) - (y + .5f - Y[0]) * (X[2] - X[0])) / d, l2 = ((X[1] - X[0]) * (y + .5f - Y[0]) - (Y[1] - Y[0]) * (x + .5f - X[0])) / d, l0 = 1 - l1 - l2; if (l0 < 0 || l1 < 0 || l2 < 0) continue;
+                float e = l0 * m[o[0] + 2] + l1 * m[o[1] + 2] + l2 * m[o[2] + 2]; if (e >= z[y * w + x]) continue; z[y * w + x] = e;
+                int p = q.p[Math.min(q.h - 1, (int) ((l0 * m[o[0] + 4] + l1 * m[o[1] + 4] + l2 * m[o[2] + 4]) * q.h)) * q.w + Math.min(q.w - 1, (int) ((l0 * m[o[0] + 3] + l1 * m[o[1] + 3] + l2 * m[o[2] + 3]) * q.w))], a = (y * w + x) * 3;
+                px[a] = (p >> 16 & 255) * (rgb[i] >> 16 & 255) / 255f; px[a + 1] = (p >> 8 & 255) * (rgb[i] >> 8 & 255) / 255f; px[a + 2] = (p & 255) * (rgb[i] & 255) / 255f;
+            }
+        }
+    }
     @Override public void item(Object o, float cx, float cy, float size) { float a = size / 2, b = size / 2; quad("item:" + o, false, new float[]{cx - a, cx - a, cx + a, cx + a}, new float[]{cy - b, cy + b, cy + b, cy - b}, 0, 0, 1, 1, -1, -1, -1, -1); }
     @Override public void held(Object o, float cx, float cy, float size, double t) { item(o, cx, cy, size * .6f); }      // the 3D model needs the game
     static final Font F = new Font(Font.SANS_SERIF, Font.PLAIN, 32); static final Graphics2D G = new BufferedImage(1, 1, 1).createGraphics();

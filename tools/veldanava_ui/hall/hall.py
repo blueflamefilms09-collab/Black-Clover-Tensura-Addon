@@ -1,15 +1,16 @@
-"""The Veldanava screen's picture: Veldanava bends over the broken throne of the King of the Dead and holds out three skills. All cubes, made in Blender.
-usage: hall.py <folder> <chosen, -1 = none> <width> <samples> <icon ...2 to 5> [--bonus: the last stand is the great-fight one] [--depth] [--head: close view]"""
-import sys, math, random, bpy, bmesh
-from mathutils import Matrix, Vector, Quaternion
-sys.path.insert(0,sys.argv[1]); from geo import pixel, flat, camera, light, setup
-S,CH,WID,SPP=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); IC=[a for a in sys.argv[5:] if not a.startswith('--')]; N=len(IC); BONUS='--bonus' in sys.argv
-XS=[(i-(N-1)/2)*{2:5.2,3:4.35,4:3.1}.get(N,2.75) for i in range(N)]; CX=XS[CH] if CH>=0 else 0
+"""The Veldanava screen's hall and everything in it, made of cubes in Blender.
+hall.py <folder> back <width> <samples>: the hall with Veldanava's body, without head, neck and stands (r.png, and d.png: how far away each point is, for the mist)
+hall.py <folder> parts <samples>: the parts that move in the game, their light baked into their own picture: parts.png and parts.bin (read by client/nameless/hall/HallMesh)"""
+import sys, os, math, random, struct, bpy, numpy as np
+from mathutils import Matrix, Vector
+from PIL import Image
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from geo import pixel, flat, camera, light, setup; import dragon as D
+S,MODE=sys.argv[1:3]
 random.seed(11); bpy.ops.wm.read_factory_settings(use_empty=True)
 P=lambda n,**k: pixel(n,f'{S}/{n}.png',alpha=False,**k)
 MAT={n:P(n,rough=r,metal=m) for n,r,m in(('scale',.42,.15),('scale_dark',.45,.15),('belly',.5,.1),('horn',.32,.75),('claw',.3,.1),('brick',.85,0),('slab',.7,0),('pillar',.85,0),('stone',.9,0),('gold',.3,.85),('bone',.7,0),('cloth',.95,0))}
 MAT['wing']=pixel('wing',f'{S}/wing.png',rough=.6,alpha=False,emit=f'{S}/wing_e.png',strength=1.6)
-MAT['eye']=flat('eye',(1,.44,.03),emit=1.5); MAT['pupil']=flat('pupil',(.02,.01,.0)); MAT['flame']=flat('flame',(1,.5,.14),emit=16); MAT['core']=flat('core',(1,.85,.5),emit=22); MAT['glow']=flat('glow',(.35,.55,1),emit=5); MAT['tongue']=flat('tongue',(.32,.07,.12),.5); MAT['gem']=flat('gem',(.25,.55,1),.1,emit=2.4); MAT['whisker']=flat('whisker',(.8,.9,1),.6,emit=.12); MAT['dark']=flat('dark',(.012,.013,.02),.95)
+MAT['flame']=flat('flame',(1,.5,.14),emit=16); MAT['core']=flat('core',(1,.85,.5),emit=22); MAT['dark']=flat('dark',(.012,.013,.02),.95)
 TILE={'wing':(256,256),'scale':(64,60),'scale_dark':(64,60)}; BUF={}
 def face(m,vs,uv): 
     b=BUF.setdefault(m,([],[],[])); n=len(b[0]); b[0].extend(vs); b[1].append(tuple(range(n,n+len(vs)))); b[2].extend(uv)
@@ -36,41 +37,18 @@ def chain(m,p,n,r0,r1,over=1.25,up=(0,0,1),flat_=1,dens=16,power=1):
         a,b=q[i],q[i+1]; r=r0+(r1-r0)*((i+.5)/n)**power; box(m,(a+b)/2,(r,(b-a).length*over,r*flat_),frame(b-a,up),dens)
     return q
 E3=lambda x,y,z:(Matrix.Rotation(math.radians(z),3,'Z')@Matrix.Rotation(math.radians(x),3,'X')@Matrix.Rotation(math.radians(y),3,'Y'))
-# ------------------------------------------------ the dragon
-g=1 if CX>.01 else -1; far=min(1,abs(CX)/4.4); turn=g*(32+5*far); hx=-g*(1.9-1.4*far); tilt=g*(8-2*far)      # he leans over from the far side and looks at the chosen stand
-box('scale',(0,6.2,3.6),(4.6,4.4,5.2)); box('scale_dark',(0,6.6,6.3),(3.6,3.4,1.2)); box('belly',(0,3.95,3.4),(2.8,.3,4.6))
-nk=spline([(0,6,5.2),(0,5.2,8.0),(hx*.5,3.7,9.6),(hx*1.0,1.2,9.95),(hx,-1.2,8.75)],13)
-for i in range(13):
-    a,b=nk[i],nk[i+1]; f=(i+.5)/13; w=2.9-1.5*f**.8; R=frame(b-a,(0,1,.35) if i<6 else (0,.6,1)); mid=(a+b)/2; L=(b-a).length
-    box('scale',mid,(w,L*1.35,w*.92),R,taper=.93); box('scale_dark',mid+R@Vector((0,.1,w*.44)),(w*.62,L*1.2,w*.2),R)
-    s=-1 if i>=5 else -1
-    box('belly',mid+R@Vector((0,0,-w*.45)),(w*.66,L*.92,w*.16),R)
-    box('horn',mid+R@Vector((0,.15,w*.72)),(w*.12,L*.7,w*.42),R@E3(-28,0,0)); box('horn',mid+R@Vector((0,.42,w*.95)),(w*.08,L*.4,w*.34),R@E3(-42,0,0))
-H=E3(33,tilt,turn); H0=Vector(nk[-1])+Vector((0,.1,-.1)); K=1.5
-def hb(m,c,s,R=None,taper=1,tz=None): box(m,H0+H@(Vector(c)*K),[v*K for v in s],H@R if R else H,20,taper,tz)
-# a calm face: a long clean wedge, the mouth shut, two small fangs, slim eyes under a smooth gold brow
-hb('scale',(0,-.62,.12),(1.6,1.6,1.12),None,.84,.88); hb('scale_dark',(0,-.55,.72),(1.0,1.7,.2),None,.62)
-hb('scale',(0,-1.75,.02),(1.2,1.2,.74),None,.82,.82); hb('scale',(0,-2.72,-.07),(.96,1.1,.58),None,.74,.76); hb('scale',(0,-3.36,-.13),(.7,.36,.42),None,.8,.8)
-hb('scale_dark',(0,-1.95,.38),(.46,2.1,.12),E3(5,0,0),.5); hb('dark',(0,-1.95,-.37),(.96,2.7,.05),None,.62)
-hb('scale',(0,-1.8,-.5),(1.02,2.9,.24),None,.56); hb('belly',(0,-1.5,-.65),(.66,2.2,.1),None,.55); hb('scale_dark',(0,-.4,-.5),(1.3,1.2,.4),None,.8)
-hb('gold',(0,-1.38,.8),(.34,.5,.1),E3(18,0,0)); hb('gold',(0,-1.5,.72),(.3,.3,.3),E3(0,45,0)); hb('gem',(0,-1.64,.7),(.19,.14,.19),E3(0,45,0))
-for s in(-1,1):
-    hb('dark',(s*.2,-3.5,-.02),(.13,.12,.07),E3(0,0,s*24)); hb('bone',(s*.33,-3.1,-.45),(.08,.09,.2),E3(0,0,0),1)
-    hb('dark',(s*.6,-1.44,.27),(.5,.16,.24),E3(0,-s*16,s*32)); hb('eye',(s*.61,-1.49,.27),(.38,.12,.13),E3(0,-s*16,s*32)); hb('pupil',(s*.6,-1.56,.27),(.06,.03,.13),E3(0,-s*16,s*32))
-    hb('gold',(s*.6,-1.42,.47),(.72,.26,.1),E3(4,-s*18,s*30)); hb('scale_dark',(s*.62,-.95,.6),(.5,1.0,.18),E3(4,-s*14,s*12))
-    hb('scale_dark',(s*.8,-.5,-.12),(.16,1.1,.7),E3(0,0,s*7)); hb('gold',(s*.87,-.72,-.32),(.08,.8,.08),E3(-8,0,s*7))
-    for k in range(3): hb('scale_dark',(s*(1.0+.07*k),.12+.1*k,-.38+.36*k),(.1,.95-.12*k,.26),E3(-6+12*k,0,-s*(26+5*k)),.7); hb('horn',(s*(1.21+.09*k),.52+.1*k,-.4+.42*k),(.07,.34,.1),E3(-6+12*k,0,-s*(26+5*k)))
-    for pts,n,r0,r1 in(([(s*.55,.0,.66),(s*.95,.95,1.1),(s*1.4,1.9,1.55),(s*1.75,2.5,2.2),(s*1.7,2.7,3.0)],15,.4,.08),([(s*.8,.1,.35),(s*1.35,.95,.55),(s*1.85,1.6,.95),(s*2.05,1.8,1.5)],10,.27,.06)):
-        chain('horn',[H0+H@(Vector(q)*K) for q in pts],n,r0*K,r1*K,1.4,dens=20)
-    w=[H0+H@(Vector(q)*K) for q in((s*.4,-3.05,-.3),(s*.75,-3.0,-.55),(s*1.0,-2.6,-1.05),(s*.95,-2.3,-1.6),(s*1.2,-2.2,-2.1))]; chain('whisker',w,16,.07*K,.025*K,1.3)
-for k in range(3): chain('whisker',[H0+H@(Vector(q)*K) for q in((.16*(k-1),-2.75+.1*k,-.6),(.2*(k-1),-2.6,-1.0),(.12*(k-1),-2.35,-1.4-.12*(k==1)))],7,.13*K,.04*K,1.3)
-# wings
+# ------------------------------------------------ the dragon's body; its skin is painted by dragon.py
+BODY=D.body()
+def limb(m,p,n,r0,r1,over=1.3):
+    q=spline(p,n)
+    for i in range(n): d=q[i+1]-q[i]; r=r0+(r1-r0)*(i+.5)/n; BODY.append(D.Cube('body',m,(q[i]+q[i+1])/2,(r,d.length*over,r),frame(d),plain=r<.5))
 for s in(-1,1):
     V=lambda x,y,z:Vector((s*x,y,z)); sh,el,wr=V(1.7,6.8,6.2),V(4.3,8.2,9.6),V(6.6,7.4,13.2)
-    chain('scale',[sh,(sh+el)/2+V(0,.3,.2),el],5,1.25,.85,1.3); chain('scale',[el,(el+wr)/2,wr],5,.85,.6,1.3); box('horn',wr+V(-.1,-.2,.8),(.28,.28,1.5),E3(0,s*14,0)); box('horn',wr+V(.05,-.2,1.7),(.16,.16,.8),E3(0,s*26,0))
+    limb('scale',[sh,(sh+el)/2+V(0,.3,.2),el],3,1.25,.95,1.15); limb('scale',[el,(el+wr)/2,wr],3,.9,.65,1.15); BODY.append(D.Cube('body','blue',el,(1.15,1.15,1.15),E3(0,s*30,0),plain=True)); BODY.append(D.Cube('body','gold',wr+V(-.1,-.2,.8),(.3,.3,1.5),E3(0,s*14,0),plain=True)); BODY.append(D.Cube('body','gold',wr+V(.05,-.2,1.7),(.18,.18,.8),E3(0,s*26,0),plain=True))
     T=[V(15.6,6.4,14.6),V(16.2,5.6,9.8),V(13.4,5.0,5.4),V(9.2,5.0,2.6)]; ctl=[V(11,8.0,15.2),V(12.2,7.0,12.2),V(10.6,6.6,9.4),V(8.3,6.6,7.6)]
-    fin=[chain('scale_dark',[wr,c,t],9,.42,.12,1.2) for c,t in zip(ctl,T)]; fin=[spline([wr,c,t],14) for c,t in zip(ctl,T)]
-    for t,c in zip(T,ctl): box('horn',t+(t-c).normalized()*.25,(.12,.6,.12),frame(t-c))
+    for c,t in zip(ctl,T): limb('blue',[wr,c,t],7,.42,.14,1.12)
+    fin=[spline([wr,c,t],14) for c,t in zip(ctl,T)]
+    for t,c in zip(T,ctl): BODY.append(D.Cube('body','gold',t+(t-c).normalized()*.25,(.13,.6,.13),frame(t-c),plain=True))
     inner=spline([wr,el,sh,V(2.2,7,3.6),V(3.4,6.6,1.6)],14); fin.append(inner)
     for a,b in zip(fin,fin[1:]):
         n=14; m=10; tip=(a[-1]+b[-1])/2; pull=(wr-tip)*.24; G=[]
@@ -82,11 +60,6 @@ for s in(-1,1):
         for i in range(n):
             for j in range(m):
                 q=[G[i][j],G[i][j+1],G[i+1][j+1],G[i+1][j]]; face('wing',q,[(v.x*.062+.5,v.z*.062) for v in q])
-    # arm and claw on the throne's shoulder
-    ar=[V(2.2,4.6,5.0),V(3.5,3.4,4.3),V(3.3,1.7,3.6),V(2.5,.2,3.9)]
-    chain('scale',ar[:3],5,1.5,1.05,1.3); chain('scale',ar[2:],4,1.05,.8,1.3); box('scale_dark',V(2.4,-.25,3.95),(1.35,1.1,.55)); box('horn',V(3.75,3.7,4.6),(.24,1.1,.24),E3(-40,0,0))
-    for k in range(4):
-        x=1.86+.37*k; box('scale',V(x,-.9,3.92),(.28,.7,.36),E3(10,0,0)); box('scale',V(x,-1.3,3.66),(.25,.3,.6)); box('claw',V(x,-1.42,3.2),(.17,.2,.5),E3(-10,0,0)); box('claw',V(x,-1.38,2.88),(.1,.13,.28),E3(-16,0,0))
 # ------------------------------------------------ the broken throne
 box('slab',(0,.4,1.75),(6.6,1.0,3.5)); box('gold',(0,-.13,3.42),(6.7,.1,.16))
 for s in(-1,1):
@@ -118,35 +91,50 @@ def candle(x,y,z,h,lit=True):
     if lit: light('POINT',(x,y-.12,z+h+.3),(1,.55,.2),14,.08)
 for s in(-1,1):
     for x,y,z,h,l in((3.9,-2.9,.3,.7,1),(4.25,-2.7,.3,.4,0),(4.1,-3.25,.0,.55,0),(6.6,-5.6,0,.5,1),(6.95,-5.35,0,.85,0),(7.25,-5.75,0,.3,0),(7.9,-1.6,0,.6,1),(8.2,-1.9,0,.35,0)): candle(s*x,y,z,h,l)
-# ------------------------------------------------ the three stands
-YS=-7.2
-for i,x in enumerate(XS):
-    on=i==CH; star=BONUS and i==N-1; G='scale' if star else 'gold'; Q='scale_dark' if star else 'horn'; box('slab',(x,YS,.15),(1.9,1.7,.3)); box('stone',(x,YS,.4),(1.5,1.35,.22)); box('pillar',(x,YS,1.05),(1.02,.95,1.1)); box(G,(x,YS-.02,.56),(1.14,1.08,.09)); box('slab',(x,YS,1.72),(1.5,1.35,.26)); box(G,(x,YS-.02,1.88),(1.36,1.22,.07))
-    for a in(-1,1):
-        box('scale_dark',(x+a*.62,YS-.3,2.02),(.2,.24,.3),E3(0,a*18,0)); box('horn',(x+a*.76,YS-.3,2.3),(.15,.18,.4),E3(0,a*10,0)); box('horn',(x+a*.76,YS-.3,2.62),(.1,.12,.3),E3(0,-a*16,0))
-    z=3.02+(.12 if on else 0); y=YS-.3; r=.66
-    for a,b in((0,1),(0,-1),(1,0),(-1,0)): box(G,(x+a*r,y,z+b*r),(.13 if a else 2*r+.13,.2,.13 if b else 2*r+.13))
-    for a in(-1,1):
-        for b in(-1,1): box(Q,(x+a*r,y-.03,z+b*r),(.26,.28,.26)); box(Q,(x+a*(r+.17),y,z+b*(r+.17)),(.12,.2,.12))
-    box('dark',(x,y+.07,z),(2*r,.04,2*r))
-    if star:
-        for q,h in((0,.3),(-.3,.18),(.3,.18)): box('gem',(x+q,y,z+r+.3+h*.4),(.13,.13,h),E3(0,0,45))
-        light('POINT',(x,y-.8,z+.9),(.35,.6,1),60,.3)
-    m=pixel(f'ic{i}',IC[i],alpha=False,emit=IC[i],strength=1.7 if on else .75,rough=.8); me=bpy.data.meshes.new('i'); q=r-.06; me.from_pydata([(x-q,y-.0,z+q),(x+q,y-.0,z+q),(x+q,y-.0,z-q),(x-q,y-.0,z-q)],[],[(0,1,2,3)]); l=me.uv_layers.new()
-    for k,u in enumerate(((0,1),(1,1),(1,0),(0,0))): l.data[k].uv=u
-    me.materials.append(m); bpy.context.scene.collection.objects.link(bpy.data.objects.new('i',me))
-    if on:
-        light('POINT',(x,y-1.0,z+.1),(1,.72,.32),95,.3); light('POINT',(x,y+1.0,z+.5),(1,.72,.32),150,.4); light('SPOT',(x,YS-.6,11),(1,.8,.48),1500,.35,at=(x,YS-.2,0),spot_size=math.radians(24),spot_blend=.5)
-    else: light('POINT',(x,y-.9,z),(.5,.65,1),16,.3)
-for m,(v,f,u) in BUF.items():
-    me=bpy.data.meshes.new(m); me.from_pydata(v,[],f); l=me.uv_layers.new(); l.data.foreach_set('uv',[c for p in u for c in p]); me.materials.append(MAT[m]); bpy.context.scene.collection.objects.link(bpy.data.objects.new(m,me))
+# ------------------------------------------------ painted cubes: the body in the hall, or the moving parts
+def painted(cubes,name):
+    P,F=D.atlas(cubes); Image.fromarray(P).save(f'{S}/{name}_skin.png'); H,W=P.shape[:2]; m=pixel(name,f'{S}/{name}_skin.png',rough=.5,alpha=False,emit=f'{S}/{name}_skin.png',strength=0); g=m.copy(); g.name=name+'_glow'; g.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.1; return P,F,m,g
+# the corners run clockwise; Blender wants them the other way round, or the light is baked on the inside
+def mesh(name,faces,W,H,m,g,at=Vector((0,0,0)),R=Matrix.Identity(3)):
+    me=bpy.data.meshes.new(name); me.from_pydata([at+R@p for _,q,_ in faces for p in q[::-1]],[],[tuple(range(i*4,i*4+4)) for i in range(len(faces))]); l=me.uv_layers.new(); l.data.foreach_set('uv',[c for _,_,(x,y,w,h) in faces for c in(x/W,1-(y+h)/H,(x+w)/W,1-(y+h)/H,(x+w)/W,1-y/H,x/W,1-y/H)])
+    me.materials.append(m); me.materials.append(g); me.polygons.foreach_set('material_index',[c.mat in('eye','gem') for c,_,_ in faces]); o=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(o); return o
+if MODE=='back':
+    P,F,m,g=painted(BODY,'body'); mesh('body',F,P.shape[1],P.shape[0],m,g)
+    for m,(v,f,u) in BUF.items():
+        me=bpy.data.meshes.new(m); me.from_pydata(v,[],f); l=me.uv_layers.new(); l.data.foreach_set('uv',[c for p in u for c in p]); me.materials.append(MAT[m]); bpy.context.scene.collection.objects.link(bpy.data.objects.new(m,me))
 # ------------------------------------------------ light: a cold moon behind, warm candles below
-light('AREA',(-3,17,17),(.62,.76,1),5200,7,at=(0,2,7)); light('AREA',(9,15,14),(.5,.66,1),2300,5,at=(2,4,7)); light('AREA',(-9,-12,12),(.55,.68,1),950,7,at=(0,2,6)); light('AREA',(8,-13,7),(1,.74,.5),260,6,at=(0,0,6)); light('POINT',(0,-3.6,4.4),(1,.6,.28),110,.8); light('SPOT',(-7,-11,13.5),(.86,.92,1),3600,1.2,at=(hx,-2.5,8.6),spot_size=math.radians(40),spot_blend=.9)
+light('AREA',(-3,17,17),(.62,.76,1),5200,7,at=(0,2,7)); light('AREA',(9,15,14),(.5,.66,1),2300,5,at=(2,4,7)); light('AREA',(-9,-12,12),(.55,.68,1),950,7,at=(0,2,6)); light('AREA',(8,-13,7),(1,.74,.5),260,6,at=(0,0,6)); light('POINT',(0,-3.6,4.4),(1,.6,.28),110,.8); light('SPOT',(-7,-11,13.5),(.86,.92,1),3600,1.2,at=(0,-2.5,8.6),spot_size=math.radians(40),spot_blend=.9)
 s=bpy.context.scene; w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.05,.075,.15,1); w.node_tree.nodes['Background'].inputs[1].default_value=.45; 
-camera((0,-20.2,3.7),(0,0,5.0),25); s.render.film_transparent=True; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'
-if '--head' in sys.argv: camera((-3.5,-14,7.2),(hx*.4,-3,8.2),42)
-setup(WID,WID*9//16,SPP,f'{S}/r{CH}.png'); s.render.image_settings.color_mode='RGBA'; bpy.ops.render.render(write_still=True)
-if '--depth' in sys.argv:       # a second quick picture: how far away each point is, for the mist
+s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'
+if MODE=='back':
+    WID,SPP=int(sys.argv[3]),int(sys.argv[4]); HEI=WID*9//16; camera((0,-20.2,3.7),(0,0,5.0),25*480/512); s.render.film_transparent=True       # 512 x 288 menu units: a little more than the screen
+    setup(WID,HEI,SPP,f'{S}/r.png'); s.render.image_settings.color_mode='RGBA'; bpy.ops.render.render(write_still=True)
     d=bpy.data.materials.new('d'); d.use_nodes=True; nt=d.node_tree; e=nt.nodes.new('ShaderNodeEmission'); c=nt.nodes.new('ShaderNodeCameraData'); k=nt.nodes.new('ShaderNodeMath'); k.operation='DIVIDE'; k.inputs[1].default_value=50
     nt.links.new(c.outputs['View Z Depth'],k.inputs[0]); nt.links.new(k.outputs[0],e.inputs['Color']); nt.links.new(e.outputs[0],nt.nodes['Material Output'].inputs[0])
-    s.view_layers[0].material_override=d; s.view_settings.view_transform='Raw'; s.view_settings.look='None'; setup(WID,WID*9//16,4,f'{S}/d{CH}.png'); s.cycles.use_denoising=False; bpy.ops.render.render(write_still=True)
+    s.view_layers[0].material_override=d; s.view_settings.view_transform='Raw'; s.view_settings.look='None'; setup(WID,HEI,4,f'{S}/d.png'); s.cycles.use_denoising=False; bpy.ops.render.render(write_still=True)
+else:
+    D.TILES.update({n:np.array(Image.open(f'{S}/{n}.png').convert('RGB'),float) for n in('slab','stone','pillar','gold','horn')}); P,F,m,g=painted(D.head()+D.neck()+D.stand()+D.stand(True),'parts'); H,W=P.shape[:2]; setup(64,64,int(sys.argv[3]),f'{S}/x.png')
+    pic=bpy.data.images.new('parts',W*2,H*2,float_buffer=True)
+    for q in(m,g): t=q.node_tree.nodes.new('ShaderNodeTexImage'); t.image=pic; q.node_tree.nodes.active=t
+    pts=D.spline(D.NECK_REST,D.NECK); names=list(dict.fromkeys(c.part for c,_,_ in F)); O={}
+    for n in names:                    # each part lies where it rests in the hall and is lit alone: nothing black where two parts meet
+        at,R=(Vector((0,-7.2,0)),Matrix.Identity(3)) if n[:4]=='base' else (Vector((0,-7.5,3.02)),Matrix.Identity(3)) if n[:5]=='frame' else (pts[-1],E3(24,0,-10)); 
+        if n[:4]=='neck': i=int(n[4:]); a,b=pts[i],pts[i+1]; at,R=(a+b)/2,frame(b-a,(0,1-(i+.5)/D.NECK,.2+(i+.5)/D.NECK))
+        O[n]=mesh(n,[f for f in F if f[0].part==n],W,H,m,g,at,R)
+    light('POINT',(0,-10.2,4.6),(.95,.85,.8),42,.5); s.render.bake.margin=2; s.render.bake.use_clear=False
+    for n,o in O.items():
+        for q in O.values(): q.hide_render=q is not o; q.select_set(q is o)
+        bpy.context.view_layer.objects.active=o; bpy.ops.object.bake(type='COMBINED')
+    s.render.image_settings.color_mode='RGB'; pic.save_render(f'{S}/parts.png',scene=s)
+    with open(f'{S}/parts.bin','wb') as o:          # per part: its name, how many squares, and per square four corners x y z u v
+        o.write(struct.pack('>i',len(names))); total=0
+        for n in names:
+            Q=[]
+            for c,q,(x,y,w,h) in F:
+                if c.part!=n: continue
+                e=.25; nu,nv=max(1,math.ceil((q[1]-q[0]).length/1.15)),max(1,math.ceil((q[3]-q[0]).length/1.15)); at=lambda i,j:(q[0].lerp(q[1],i/nu)).lerp(q[3].lerp(q[2],i/nu),j/nv)       # big faces in pieces: the game bends pictures on slanted squares
+                U=lambda i:(x+e/2+(w-e)*i/nu)/W; T=lambda j:(y+e/2+(h-e)*j/nv)/H
+                for i in range(nu):
+                    for j in range(nv): Q.append([(*at(a,b),U(a),T(b)) for a,b in((i,j),(i,j+1),(i+1,j+1),(i+1,j))])
+            b=n.encode(); o.write(struct.pack('>h',len(b))+b+struct.pack('>i',len(Q))); total+=len(Q); [o.write(struct.pack('>5f',*p)) for k in Q for p in k]
+        print('squares',total,'picture',W*2,H*2)

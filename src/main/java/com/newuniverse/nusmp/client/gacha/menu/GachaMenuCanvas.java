@@ -89,6 +89,15 @@ public final class GachaMenuCanvas implements GachaCanvas {
         }
         BufferUploader.drawWithShader(m); RenderSystem.defaultBlendFunc();
     }
+    /** Nearer squares hide farther ones by the depth buffer, which is emptied first: nothing drawn before can cut into the model. */
+    @Override public void mesh(String t, float[] m, int n, int[] rgb) {
+        flush(); if (n <= 0) return;
+        BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        for (int i = 0; i < n * 4; i++) { int o = i * 5; b.addVertex(pose, ox + m[o] * s, oy + m[o + 1] * s, 90 - 2 * m[o + 2]).setUv(m[o + 3], m[o + 4]).setColor(rgb[i >> 2] | 0xFF000000); }
+        MeshData d = b.build(); if (d == null) return;
+        RenderSystem.enableDepthTest(); RenderSystem.depthMask(true); RenderSystem.clear(256, Minecraft.ON_OSX); RenderSystem.disableBlend(); RenderSystem.setShaderColor(1, 1, 1, 1);
+        RenderSystem.setShaderTexture(0, tex(t)); RenderSystem.setShader(GameRenderer::getPositionTexColorShader); BufferUploader.drawWithShader(d); RenderSystem.enableBlend(); RenderSystem.disableDepthTest();
+    }
     /** The cards are 1024 pixels wide and shown at a tenth of that: smaller copies of the picture (made by the graphics card, once) keep them clean. The picture itself is not changed. */
     private void smooth(ResourceLocation r) {
         AbstractTexture t = mc.getTextureManager().getTexture(r);

@@ -41,6 +41,7 @@ public final class NamelessSelfTests {
         SelfTests.register("nameless.dungeon.traps", NamelessSelfTests::traps);
         SelfTests.register("nameless.npc.island", NamelessSelfTests::island);
         SelfTests.register("nameless.loot.pool", NamelessSelfTests::lootPool);
+        SelfTests.register("nameless.loot.offer", NamelessSelfTests::offer);
         SelfTests.register("nameless.loot.sceptre", NamelessSelfTests::sceptre);
     }
 
@@ -213,6 +214,16 @@ public final class NamelessSelfTests {
         int have = NamelessLoot.POOL.size() - missing.size();
         if (have < 8) bad.add("only " + have + " of " + NamelessLoot.POOL.size() + " pool skills exist in the registry; missing: " + missing);
         return result(bad, have + "/" + NamelessLoot.POOL.size() + " pool skills exist" + (missing.isEmpty() ? "" : " (missing, hidden in the menu: " + missing + ")"));
+    }
+
+    /** Every difficulty can offer what it promises with the skills this game really has, the great fight adds one, and nothing comes twice. */
+    private static SelfTests.Result offer(MinecraftServer server) {
+        List<String> bad = new ArrayList<>(); long avail = NamelessReward.availableMask(); var r = server.overworld().getRandom();
+        for (int s = 0; s < 5; s++) {
+            for (String n : NamelessLoot.BY_STEP.get(s)) { int i = NamelessLoot.index(n); if (i < 0 || (avail >> i & 1L) == 0) bad.add("tensura:" + n + " (difficulty " + s + ") does not exist in this game"); }
+            int[] d = NamelessLoot.draw(s, true, 0L, avail, r::nextInt); if (d.length != NamelessLoot.count(s) + 1) bad.add("difficulty " + s + " offers " + d.length + " skills after a great fight"); if (java.util.Arrays.stream(d).distinct().count() != d.length) bad.add("difficulty " + s + " offers a skill twice");
+        }
+        return result(bad, "2, 3, 3, 4 and 4 skills, one more after a great fight");
     }
 
     /** The sceptre is registered, engraved (rule 6), graded as a staff, and carries the magicule buffs in the main hand. */
