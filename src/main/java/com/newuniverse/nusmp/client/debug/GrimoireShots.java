@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 final class GrimoireShots {
     private GrimoireShots() {}
 
-    private static final String[] BOOKS = {"fuegoleon", "yuno", "asta", "lemiel", "mars", "julius", "SWORD", "FLAME:WATER"};
+    private static final String[] BOOKS = {"fuegoleon", "yuno", "asta", "mars", "julius", "FLAME:WATER", "ICE:LIGHTNING", "EYE:BRIAR"};
     private static int step = -1;
 
     /** Fills the inventory with 36 of the redrawn books, from number {@code from} on: the named owners' first, then the magics'. */
@@ -30,13 +30,21 @@ final class GrimoireShots {
         for (int i = 0; i < 36; i++) p.getInventory().items.set(i, from + i < books.size() ? books.get(from + i) : ItemStack.EMPTY);
     }
 
+    /** The page id of spell {@code n} of a book. */
+    private static String spell(ItemStack b, int n) {
+        var book = com.newuniverse.nusmp.skill.NUSkills.bookFor(MagicType.byName(GrimoireItem.data(b).getString("Magic")));
+        return book == null ? "" : book.getModeId(null, n);
+    }
+
     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
     static int next(Minecraft mc, Player p) {
         int s = step++, id = p.getId(), book = s / 10;
         if (s < 0) {
             for (String c : new String[]{"clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", "time set noon", "gamerule doDaylightCycle false"}) mc.player.connection.sendCommand(c);
             mc.options.hideGui = true;
-            mc.options.fov().set(45);
+            mc.getWindow().setWindowed(1920, 1080);                              // sharp pictures, the book big in them
+            mc.resizeDisplay();
+            mc.options.fov().set(36);
             return 80;
         }
         if (book < BOOKS.length) {
@@ -45,14 +53,14 @@ final class GrimoireShots {
             if (BOOKS[book].contains(":")) GrimoireItem.setFusion(b, BOOKS[book], "");
             String n = "system_grim_" + book + "_" + BOOKS[book].replace(':', '_') + "_";
             switch (s % 10) {
-                case 0 -> { GrimoireFloatClient.receive(id, ItemStack.EMPTY); GrimoireFloatClient.receiveHip(id, b); mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); mc.options.fov().set(45); return 50; }
-                case 1 -> { ClientShot.shot(mc, n + "0_hip"); GrimoireFloatClient.receive(id, b); return 18; }
+                case 0 -> { GrimoireFloatClient.receive(id, ItemStack.EMPTY, ""); GrimoireFloatClient.receiveHip(id, b); mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); mc.options.fov().set(36); return 50; }
+                case 1 -> { ClientShot.shot(mc, n + "0_hip"); GrimoireFloatClient.receive(id, b, spell(b, 0)); return 18; }
                 case 2 -> { ClientShot.shot(mc, n + "1_opening"); return 14; }
                 case 3 -> { ClientShot.shot(mc, n + "2_pages"); return 40; }
                 case 4 -> { ClientShot.shot(mc, n + "3_open"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); return 10; }
-                case 5 -> { ClientShot.shot(mc, n + "4_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); return 10; }
-                case 6 -> { ClientShot.shot(mc, n + "5_own_view"); GrimoireFloatClient.flip(id, false); return 6; }
-                case 7 -> { ClientShot.shot(mc, n + "6_spell_change"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(45); GrimoireFloatClient.receive(id, ItemStack.EMPTY); return 5; }
+                case 5 -> { ClientShot.shot(mc, n + "4_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(56); return 10; }
+                case 6 -> { ClientShot.shot(mc, n + "5_own_view"); GrimoireFloatClient.flip(id, false, spell(b, 1)); return 6; }
+                case 7 -> { ClientShot.shot(mc, n + "6_spell_change"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(36); GrimoireFloatClient.receive(id, ItemStack.EMPTY, ""); return 5; }
                 case 8 -> { ClientShot.shot(mc, n + "7_closing"); return 30; }
                 default -> { if (book == 2) mc.player.connection.sendCommand("time set midnight"); return 5; }
             }

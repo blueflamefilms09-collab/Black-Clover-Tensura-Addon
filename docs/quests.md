@@ -74,6 +74,7 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `grimoire.kingdom` | clover, spade, heart or diamond (extra key requested by the data side) | same moment as grimoire.received, one event per grant (extra key) |
 | `grimoire.opened` | - | grimoire GUI open (GrimoireItem) |
 | `grimoire.fused` | magic id of the grimoire | two attributes fused into one grimoire (GrimoireAcceptance.applyFusion) |
+| `grimoire.turned` | magic id of the grimoire | the open grimoire turns to another spell (GrimoireSummon.flip) |
 | `ceremony.completed` | - | multiverse/Ceremony after the grimoire is handed over |
 | `spell.cast` | magic id = MagicType name lower case (flame, black_oil, world_tree ...) | GrimoireBook.castPage success path |
 | `spell.cast.signature` | magic id | same, when the page is a signature page |

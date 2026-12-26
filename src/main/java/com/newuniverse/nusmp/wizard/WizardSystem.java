@@ -240,7 +240,7 @@ public final class WizardSystem {
         if (pend == null || expired(p.level().getGameTime(), pend.at(), limit) || p.position().distanceToSqr(pend.where()) > 20 * 20) { say(p, pend != null && expired(p.level().getGameTime(), pend.at(), limit) ? "You took too long. Speak to me again." : "Speak to me again."); return; }
         if (alreadyChosen(p)) return;
         var r = Questionnaire.result(pend.sheet(), answers, offer(p), NUGameRules.forbiddenStart(p.level()),
-                MultiverseConfig.get(MultiverseConfig.DUAL_ATTRIBUTE_CHANCE), p.getRandom());
+                MultiverseConfig.get(MultiverseConfig.DUAL_ATTRIBUTE_CHANCE), MultiverseConfig.get(MultiverseConfig.FIRE_WATER_NEVER_MIX), p.getRandom());
         if (r == null) { say(p, "That is not an answer I asked for."); return; }
         finish(p, r, pend.where(), Road.FULL, pend.sheet().longMode());
     }

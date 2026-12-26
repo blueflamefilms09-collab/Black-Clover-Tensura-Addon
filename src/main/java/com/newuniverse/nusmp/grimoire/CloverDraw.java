@@ -16,7 +16,7 @@ public final class CloverDraw {
         void vertex(Layer layer, float x, float y, float z, float u, float v, float nx, float ny, float nz, float alpha);
     }
 
-    public static final int MAX_QUADS = 730, RING = 10, STARS = 8, FAINT_STARS = 3, PUFFS = 14, TONES = 3, GLOW = 20;
+    public static final int MAX_QUADS = 810, RING = 10, STARS = 8, FAINT_STARS = 3, PUFFS = 14, TONES = 3;
     public static final float RADIUS = 13.4f, RADIUS_SELF = 11.2f, HALO = 1.2f;
 
     private final CloverPose.Turn turn = new CloverPose.Turn(), tmp = new CloverPose.Turn();
@@ -85,23 +85,122 @@ public final class CloverDraw {
         }
     }
 
+    /** Most directions the light is drawn in, and most points of an outline. */
+    private static final int WAYS = 48, POINTS = 160;
+    private final float[] ways = new float[WAYS], px = new float[2 * POINTS], py = new float[2 * POINTS], grows = new float[3], reach = new float[3], edge = new float[6 * WAYS];
+    private final Hull left = new Hull(), right = new Hull();
+
     /**
-     * The light of the magic on a book's outline: a band that is brightest at the rim and gone {@code wide} further out, behind the book: {@code away} is the side of the closed book the viewer does not see (1 front, -1 back). {@link #GLOW} quads; {@code open} 0 = the closed book.
+     * The light of the magic on a book's outline, closed, open or on the way: it follows the edge of the covers as the viewer at (cx, cy, cz) (model units) sees them, and stands behind the book, so nothing of it lies on the covers.
+     * Brightest at the rim, gone {@code wide} further out. At most 2 x {@link #WAYS} quads.
      */
-    public void glow(Sink out, CloverMesh.Body b, float open, int away, float wide, float alpha) {
+    public void glow(Sink out, CloverMesh mesh, String body, float open, float cx, float cy, float cz, float wide, float alpha) {
         if (alpha <= .01f) return;
-        boolean flat = open <= .02f;
-        float w = (flat ? b.hw() : 2 * b.hw() * .97f) - .3f, h = b.hh() - .3f, mid = flat ? 8 - .2f : 8;
-        int n = GLOW, side = n / 4;
-        for (int i = 0; i < n; i++) for (int k = 0; k < 4; k++) {
-            int j = i + (k == 1 || k == 2 ? 1 : 0);
-            boolean far = k > 1;
-            int q = j / side % 4, c = j % side;                                     // each corner is a fan, the last step runs along the side to the next one
-            double a = Math.PI / 2 * (q + c / (double) (side - 1));
-            float sx = q == 0 || q == 3 ? 1 : -1, sy = q < 2 ? 1 : -1, d = far ? wide : 0;
-            float x = mid + sx * w + (float) Math.cos(a) * d, y = 8 + sy * h + (float) Math.sin(a) * d, z = 8 + away * (b.gap() + b.board());
-            if (!flat) { CloverPose.behind(p, tmp, b, open, x < 8, Math.abs(x - 8)); z = p[1]; }
-            out.vertex(Layer.EMBER, x, y, z, .5f, .5f, 0, 1, 0, far ? 0 : alpha);
+        CloverMesh.Body b = mesh.body(body);
+        float wx = 8 - cx, wy = 8 - cy, wz = 8 - cz, far = (float) Math.sqrt(wx * wx + wy * wy + wz * wz);
+        if (far < 1) return;
+        wx /= far; wy /= far; wz /= far;
+        boolean steep = Math.abs(wy) > .9f;                                            // two directions across the view
+        float ux = steep ? 0 : -wz, uy = steep ? wz : 0, uz = steep ? -wy : wx, l = (float) Math.sqrt(ux * ux + uy * uy + uz * uz);
+        ux /= l; uy /= l; uz /= l;
+        float vx = wy * uz - wz * uy, vy = wz * ux - wx * uz, vz = wx * uy - wy * ux, deep = far, ox = 0, oy = 0;
+        left.n = right.n = 0;
+        for (int half = 0; half < 3; half++) {                                         // the spine belongs to both halves: they meet in it, so every ray from it leaves each of them once
+            boolean spine = half == 2;
+            CloverPose.Turn t = spine ? CloverPose.spine(turn, tmp, b, open) : CloverPose.half(turn, tmp, b, half == 0, open);
+            float press = spine ? CloverPose.press(b, open) : 1, sx = 0, sy = 0;
+            float[] q = mesh.rim(body + (spine ? ".spine" : half == 0 ? ".left" : ".right"));
+            for (int i = 0; i < q.length; i += 3) {
+                float z0 = 8 + (q[i + 2] - 8) * press, x = t.x(q[i], z0) - cx, y = q[i + 1] - cy, z = t.z(q[i], z0) - cz, d = Math.max(.5f, x * wx + y * wy + z * wz), k = far / d;
+                float hx = (x * ux + y * uy + z * uz) * k, hy = (x * vx + y * vy + z * vz) * k;
+                if (half != 1) left.add(hx, hy);
+                if (half != 0) right.add(hx, hy);
+                sx += hx; sy += hy; deep = Math.max(deep, d);
+            }
+            if (spine) { ox = sx * 3 / q.length; oy = sy * 3 / q.length; }
+        }
+        left.close(px, py); right.close(px, py);
+        int n = 0;
+        for (int i = 0; i < 24; i++) ways[n++] = (float) (Math.PI * 2 * i / 24 - Math.PI);
+        for (int i = 0; i < left.n + right.n && n < WAYS; i++) {                        // and one through every corner
+            Hull h = i < left.n ? left : right;
+            int at = i < left.n ? i : i - left.n;
+            float a = (float) Math.atan2(h.y[at] - oy, h.x[at] - ox);
+            boolean near = false;
+            for (int j = 24; j < n; j++) near |= Math.abs(ways[j] - a) < .06f;
+            if (!near) ways[n++] = a;
+        }
+        java.util.Arrays.sort(ways, 0, n);
+        deep = (deep + .6f) / far;
+        grows[0] = -1; grows[1] = wide * .32f; grows[2] = wide;
+        for (int i = 0; i < n; i++) {
+            float c = (float) Math.cos(ways[i]), d = (float) Math.sin(ways[i]);
+            reach[0] = reach[1] = reach[2] = 0;
+            left.exit(ox, oy, c, d, grows, reach); right.exit(ox, oy, c, d, grows, reach);
+            for (int k = 0; k < 3; k++) { edge[6 * i + 2 * k] = ox + c * reach[k]; edge[6 * i + 2 * k + 1] = oy + d * reach[k]; }
+        }
+        for (int i = 0; i < n; i++) for (int ring = 0; ring < 2; ring++) for (int k = 0; k < 4; k++) {
+            int step = ring + (k > 1 ? 1 : 0), at = 6 * ((i + (k == 1 || k == 2 ? 1 : 0)) % n) + 2 * step;
+            float x = edge[at], y = edge[at + 1];
+            out.vertex(Layer.EMBER, cx + (wx * far + ux * x + vx * y) * deep, cy + (wy * far + uy * x + vy * y) * deep, cz + (wz * far + uz * x + vz * y) * deep, .5f, .5f, 0, 1, 0, step == 0 ? alpha : step == 1 ? alpha * .42f : 0);
+        }
+    }
+
+    /** The outline of one convex half of the book in the plane of the view. */
+    private static final class Hull {
+        final float[] x = new float[POINTS], y = new float[POINTS], nx = new float[2 * POINTS], ny = new float[2 * POINTS], off = new float[2 * POINTS];
+        int n;
+        private int sides;
+
+        void add(float px, float py) { if (n < POINTS) { x[n] = px; y[n++] = py; } }
+
+        /** Leaves the corners only, one after the other counter-clockwise. */
+        void close(float[] hx, float[] hy) {
+            for (int i = 1; i < n; i++) {                                              // sorted in place: some dozens of points, and nothing allocated on a frame
+                float a = x[i], b = y[i];
+                int j = i;
+                for (; j > 0 && (x[j - 1] > a || x[j - 1] == a && y[j - 1] > b); j--) { x[j] = x[j - 1]; y[j] = y[j - 1]; }
+                x[j] = a; y[j] = b;
+            }
+            int k = 0;
+            for (int i = 0; i < n; i++) k = push(hx, hy, k, 2, i);
+            for (int i = n - 2, low = k + 1; i >= 0; i--) k = push(hx, hy, k, low, i);
+            n = Math.max(0, k - 1);
+            System.arraycopy(hx, 0, x, 0, n); System.arraycopy(hy, 0, y, 0, n);
+            sides();
+        }
+
+        private int push(float[] hx, float[] hy, int k, int low, int i) {
+            while (k >= low && (hx[k - 1] - hx[k - 2]) * (y[i] - hy[k - 2]) - (hy[k - 1] - hy[k - 2]) * (x[i] - hx[k - 2]) <= 1e-4f) k--;
+            hx[k] = x[i]; hy[k] = y[i];
+            return k + 1;
+        }
+
+        /** The straight sides, and between two of them the cut corner: grown corners are cut, so the light bends round them. */
+        private void sides() {
+            sides = 0;
+            for (int i = 0; i < n; i++) {
+                int p = (i + n - 1) % n, e = (i + 1) % n;
+                float ax = y[i] - y[p], ay = x[p] - x[i], al = (float) Math.sqrt(ax * ax + ay * ay) + 1e-6f, bx = y[e] - y[i], by = x[i] - x[e], bl = (float) Math.sqrt(bx * bx + by * by) + 1e-6f;
+                side(bx / bl, by / bl, i);
+                float mx = ax / al + bx / bl, my = ay / al + by / bl, m = (float) Math.sqrt(mx * mx + my * my);
+                if (m > .1f) side(mx / m, my / m, i);
+            }
+        }
+
+        private void side(float a, float b, int i) { nx[sides] = a; ny[sides] = b; off[sides++] = a * x[i] + b * y[i]; }
+
+        /** How far a ray from (ox, oy) runs until it leaves the outline grown by each of {@code grows}; {@code reach} keeps the longest. */
+        void exit(float ox, float oy, float c, float d, float[] grows, float[] reach) {
+            float r0 = Float.MAX_VALUE, r1 = r0, r2 = r0;
+            for (int i = 0; i < sides; i++) {
+                float to = nx[i] * c + ny[i] * d;
+                if (to < 1e-4f) continue;
+                float h = off[i] - nx[i] * ox - ny[i] * oy;
+                r0 = Math.min(r0, (h + grows[0]) / to); r1 = Math.min(r1, (h + grows[1]) / to); r2 = Math.min(r2, (h + grows[2]) / to);
+            }
+            if (r0 == Float.MAX_VALUE) return;
+            reach[0] = Math.max(reach[0], r0); reach[1] = Math.max(reach[1], r1); reach[2] = Math.max(reach[2], r2);
         }
     }
 

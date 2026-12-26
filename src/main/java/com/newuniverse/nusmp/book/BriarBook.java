@@ -2,7 +2,6 @@ package com.newuniverse.nusmp.book;
 
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.blackclover.MagicType;
-import com.newuniverse.nusmp.vfx.VfxShape;
 import io.github.manasmods.manascore.network.api.util.Changeable;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.tensura.damage.TensuraDamageTypes;
@@ -19,7 +18,7 @@ public class BriarBook extends GrimoireBook {
     static final int COLOR = 0xFF8AFF4A;
 
     private final List<BookPage> pages = List.of(
-            BookPage.starter("briar_strike", "Briar Strike", ElementBook.bolt(8f, 1.6, 0.5, 14, true, 0, VfxShape.BRIAR_FX1, null, ElementBook.NONE)),
+            BookPage.starter("briar_strike", "Briar Strike", BriarArts.strike(ElementBook.bolt(8f, 1.6, 0.5, 14, true, 0, null, null, ElementBook.NONE))),
             // 0.55: the real book (appended)
             BookPage.starter("thorn_lash", "Thorn Lash", BriarArts::lash).withAnim("sweep"),
             BookPage.starter("creeping_vines", "Creeping Vines", BriarArts::vines),

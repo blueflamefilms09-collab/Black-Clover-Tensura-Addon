@@ -42,6 +42,14 @@ jobs:
             [ "$magic" = "NMSH" ] || { echo "::error::$m is not packed in the jar"; exit 1; }
           done
 
+      - name: Pack the jar tighter (same files, same pixels; tools/size/shrink_jar.py, 7.53.0)
+        timeout-minutes: 20
+        run: |
+          jar=$(ls build/libs/multiverse-of-anime-*.jar | grep -v -- '-sources' | head -1)
+          pip install --quiet deflate pyoxipng pillow && python3 tools/size/shrink_jar.py "$jar" || echo "::warning::the jar was not packed tighter, the plain one is used"
+          rm -f "$jar.tmp"; ls -l "$jar"
+          [ "$(stat -c %s "$jar")" -lt 500000000 ] || { echo "::error::the jar is over the owner's 500 MB cap (rule 16)"; exit 1; }
+
       - name: Compile and test errors as annotations
         if: failure()
         run: |

@@ -1,5 +1,26 @@
 # Changelog
 
+## 7.53.0: Grimoires and Gacha followers, the big update
+
+**Gacha followers**
+- **NEW:** 21 followers have new looks, weapons of their own and standing poses; the bows are held and drawn like an archer's.
+- **NEW:** 104 follower skills have new icons; the Unique and Ultimate ones move, and the ability keys show the moving icon of the attack you scrolled to for three follower skills.
+- **NEW:** the followers' big moves are flowing magic with sounds of their own (Path of Totality, Hollow Firmament, Ragnarok Hunt, Sword Rain, Palace Garden, White Hunt, The Tree Still Stands ...).
+- **REPLACED:** the older looks, icons and effects of those followers. Settings bring them back: `followers.newLooks`, `followers.remade`, `followers.newEffects`, `skillIcons.newFollowerIcons`.
+- **NEW:** game rule `animeMultiverseFollowerTrees` (true): the World-Tree Guardian's tree grows from real blocks for a moment.
+
+**Grimoires**
+- **NEW:** the open book shows the spell you chose, with its own page: every spell of all 105 magics. Mixed books make their own pages.
+- **NEW:** the Briar spells are real 3D models; mixed magics cast named spells built from both parents (all 105 magics).
+- **NEW:** fire and water magics are never mixed in a new grimoire. Advancement "Every Spell Has a Page".
+- **REPLACED:** the flat Briar pieces and the old shapes of the mixed spells. `visual.solidSpells`, `visual.solidMixes`, `visual.spellPages` in `anime_multiverse/grimoire-client.toml` and the server setting `wizard.namedMixedSpells` bring them back.
+
+- **KEPT:** damage, cost, cooldowns, cards, Time Magic, old grimoires in old worlds.
+- **SIZE:** the release jar is packed tighter by the build (`tools/size/shrink_jar.py`): the same files and the same pixels, a smaller download. A jar over 500 MB no longer gets released.
+- **ADMIN:** `/multiverse gacha effect <move>`, `/multiverse gacha card <player> <card>`, `/anime_multiverse grimoire turn <player> <page>`, `/anime_multiverse grimoire book <player>`.
+- **COST:** drawn on the player's computer only: a big follower move at most about 2,000 faces, 12 at once; an open book at most 810. No new packets per tick, nothing new on the server per tick.
+- **CAVEAT:** not in yet: the new look for all spells at the quality of the follower moves (Time Magic, Sealing Magic and three mixed spells exist as films), and the skill kits of the five newest cards. Models, pictures and sounds were made by scripts.
+
 ## 7.52.0: The hall has guests
 
 - **NEW:** Miren, Asta and Noelle can wait in Veldanava's hall instead of the dragon. They stand behind the stone table with their hands on it, greet you with a wave, follow your pointer with their head, blink, tap the table, look up at the moon, stretch, and their hair moves. Miren's cards float around her.

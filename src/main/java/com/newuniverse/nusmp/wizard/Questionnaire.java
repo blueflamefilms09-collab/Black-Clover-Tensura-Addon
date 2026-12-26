@@ -255,7 +255,10 @@ public final class Questionnaire {
     }
 
     /** Reads the answers (the index of the chosen shown option for each question). Null if they do not fit the sheet. */
-    public static Result result(Sheet sheet, int[] answers, List<MagicType> pool, boolean allowFive, double dualChance, RandomSource rng) {
+    public static Result result(Sheet sheet, int[] answers, List<MagicType> pool, boolean allowFive, double dualChance, RandomSource rng) { return result(sheet, answers, pool, allowFive, dualChance, true, rng); }
+
+    /** {@code opposites}: fire and water never mix ({@link MagicFlavors#neverMix}); the next attribute that fits takes the place of the second one. */
+    public static Result result(Sheet sheet, int[] answers, List<MagicType> pool, boolean allowFive, double dualChance, boolean opposites, RandomSource rng) {
         if (answers == null || answers.length != sheet.texts().size()) return null;
         boolean lng = sheet.longMode();
         double eps = lng ? 1e-3 : 0;                                                   // long sheet: a tie is broken by the later answers (weight grows with the question's place), not at random
@@ -290,7 +293,7 @@ public final class Questionnaire {
         boolean born = false;
         double top = sc.applyAsDouble(primary), second = 0;
         for (MagicType m : ranked) {                                                   // the best attribute that shares nothing with the first
-            if (m == primary || MagicFlavors.shares(primary, m)) continue;
+            if (m == primary || MagicFlavors.shares(primary, m) || opposites && MagicFlavors.neverMix(primary, m)) continue;
             pullCand = m;
             second = sc.applyAsDouble(m);
             if (second >= Math.max(1.5, 0.6 * top) && rng.nextDouble() < dualChance) {

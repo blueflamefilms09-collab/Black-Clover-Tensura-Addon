@@ -603,7 +603,14 @@ public enum VfxShape {
     CAT_SOVEREIGN_STRIKE,
     // ---- Gacha follower skills (docs/owner/handoff/gacha-skills.md), appended last, drawn by vfx.client.layer.FollowerFxLayer: ONE shape for the 52 approved kit effects. The move and the marked entities ride in
     // the seed and the colour (skill.kit.FollowerFx); from = the caster's feet, to = the ground aimed at, followEntity = the caster. Looks only; the client setting followers.newEffects = false draws the old shapes.
-    FOLLOWER_FX;
+    FOLLOWER_FX,
+    // ---- Briar as real 3D models (docs/owner/grimoires/LANE_NOTES.md), appended after FOLLOWER_FX, drawn by vfx.client.layer.BriarBloomLayer: one shape per spell. from = the hand or the middle on the ground, to = the target,
+    // power = blocks or scale. visual.solidSpells = false plays the flat pieces of before (SolidSpells.old). The layer owns the whole range BLUE_ROSE_PARADISE .. BLOOM_LAND: nothing may stand between them.
+    BLUE_ROSE_PARADISE,
+    BLOOM_STRIKE, BLOOM_LASH, BLOOM_SPIKES, BLOOM_JAVELIN, BLOOM_VINES, BLOOM_CAGE, BLOOM_WALL, BLOOM_COAT, BLOOM_LEAP, BLOOM_GARDEN,
+    BLOOM_THICKET, BLOOM_SCENT, BLOOM_WHIRL, BLOOM_HEAL, BLOOM_SPEAR, BLOOM_TREE, BLOOM_ROSES, BLOOM_QUEEN, BLOOM_SEED, BLOOM_GRAB, BLOOM_STAR_THORN, BLOOM_LAND,
+    // ---- a wizard's own spells and mixed magics as 3D bodies, appended after BLOOM_LAND, drawn by vfx.client.layer.BornMagicLayer: like BORN_BEAM .. BORN_RAIN, and the seed also carries both magics (MixParts). Looks only.
+    MIX_BEAM, MIX_NOVA, MIX_WAVE, MIX_RAIN;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();
