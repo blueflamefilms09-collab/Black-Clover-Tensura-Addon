@@ -15,14 +15,14 @@ def fur(ramp, seed, start, size, total, last, cuts=(0,)):
         m, v = ramp[max(0, min(n - 1, int(t)))]; return m, max(0, v - (face == "front" and k == 1 and 0 < start + j < total - 2))
     return f
 
-def tuft(a, bone, root, d, out, segs, ramp, seed=0, bend=(0, -.25, 0), cuts=None, inf=0):
-    """root: where it grows; d: the way it grows; out: the way its broad side looks; segs: (width, length, thickness), each 1 px into the one before"""
+def tuft(a, bone, root, d, out, segs, ramp, seed=0, bend=(0, -.25, 0), cuts=None, inf=0, solid=False):
+    """root: where it grows; d: the way it grows; out: the way its broad side looks; segs: (width, length, thickness), each 1 px into the one before. solid: the last box is no cut blade but a full block; the tuft gets its point from boxes that grow narrower and thinner"""
     w = segs[-1][0]; cuts = cuts or {4: (4, 1, 0, 2), 3: (3, 0, 2), 2: (2, 0), 1: (0,)}[w][::1 if seed % 2 else -1]
     p = np.array(root, float); d = unit(d); total = sum(s[1] for s in segs) - len(segs) + 1; at = 0
     for k, (w, n, t) in enumerate(segs):
         y = -d; z = -np.array(out, float); z = unit(z - y * (z @ y)); x = np.cross(y, z); R = np.stack([x, y, z], 1); c = p + d * n / 2
         r = [-math.degrees(math.atan2(R[2, 1], R[2, 2])), -math.degrees(math.asin(max(-1, min(1, R[2, 0])))), -math.degrees(math.atan2(R[1, 0], R[0, 0]))]
-        a.add(bone, c - np.array((w, n, t)) / 2, (w, n, t), fur(ramp, seed, at, n, total, k == len(segs) - 1, cuts), inf - .04 * k, r, list(c))
+        a.add(bone, c - np.array((w, n, t)) / 2, (w, n, t), fur(ramp, seed, at, n, total, not solid and k == len(segs) - 1, cuts), inf - .04 * k, r, list(c))
         p = p + d * (n - 1); at += n - 1; d = unit(d + np.array(bend, float))
 
 def pair(a, bone, root, d, out, segs, ramp, seed=0, **k):

@@ -51,13 +51,25 @@ class FollowerFxTest {
         assertEquals(57, table.size());
         assertTrue(table.size() <= 64, "the number of the move has 6 bits");
         Set<String> files = new HashSet<>();
-        try (var s = Files.list(DIR)) { s.forEach(p -> files.add(p.getFileName().toString().replace(".fx.gz", ""))); }
+        try (var s = Files.list(DIR)) { s.filter(Files::isRegularFile).map(p -> p.getFileName().toString().replace(".fx.gz", "")).filter(n -> !n.endsWith("_shoot")).forEach(files::add); }
         assertEquals(table.keySet(), files);
         StringBuilder rows = new StringBuilder();
         for (String r : List.of("Sr", "Ssr", "Sssr", "Ur", "Sur")) rows.append(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/kit/KitRows" + r + ".java")));
         for (var e : table.entrySet()) {
             assertTrue(rows.indexOf("a(\"" + e.getKey() + "\"") >= 0 || NO_KIT.contains(e.getKey()), "no active " + e.getKey());
             assertEquals(e.getValue(), data(e.getKey()).ticks, e.getKey());
+        }
+    }
+
+    /** What the setting for the earlier looks brings back: only files that have a newer one beside them. */
+    @Test
+    void theFirstFilesStillRead() throws IOException {
+        for (String dir : List.of("follower_fx", "follower_look", "textures/entity/gacha/look")) try (var s = Files.list(DIR.resolveSibling(dir).resolve("first"))) {
+            for (Path p : s.toList()) {
+                assertTrue(Files.exists(p.getParent().resolveSibling(p.getFileName())), p.toString());
+                if (dir.equals("follower_fx")) try (var in = Files.newInputStream(p)) { assertTrue(FollowerFxData.read(in).ticks > 0, p.toString()); }
+                if (dir.equals("follower_look")) try (var in = Files.newInputStream(p)) { assertTrue(FollowerLookData.read(in).groups() > 0, p.toString()); }
+            }
         }
     }
 

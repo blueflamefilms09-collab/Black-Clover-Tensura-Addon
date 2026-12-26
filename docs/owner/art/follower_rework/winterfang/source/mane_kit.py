@@ -9,7 +9,7 @@ def fur(ramp, seed, start, size, total, last, cuts=(0,)):
     def f(i, j, w, h, face):
         if face == "top": return ramp[max(0, min(n - 1, int(start / total * n)))]
         x = {"front": i, "back": w - 1 - i, "right": 0, "left": w - 1, "bottom": i}[face]; cut = cuts[x % len(cuts)] if last and w > 1 or last and face in ("right", "left") else 0
-        if face == "bottom": return None if last and w > 1 else ramp[min(n - 1, int((start + size - 1) / total * n))]
+        if face == "bottom": return None if last and w > 1 and any(cuts) else ramp[min(n - 1, int((start + size - 1) / total * n))]
         if j >= h - cut: return None
         k = (x * 2 + seed) % 5; t = (start + j + .5) / total * n + (0, -.9, .7, -.3, .4)[k] - {"front": 0, "back": 2.4}.get(face, 1.)
         m, v = ramp[max(0, min(n - 1, int(t)))]; return m, max(0, v - (face == "front" and k == 1 and 0 < start + j < total - 2))

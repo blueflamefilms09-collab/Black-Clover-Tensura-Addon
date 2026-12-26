@@ -28,6 +28,11 @@ save("spark", np.clip(np.exp(-(np.abs(u) * 26)) * (1 - np.abs(v)) ** 1.6 + np.ex
 save("crack", np.clip(1 - r, 0, 1) ** .5 * np.clip(1 - np.abs(np.sin(ang * 4.5 + (fbm(N, N, 4, 4, 101) - .5) * 5 + np.sin(r * 9) * .5)) * r * 9, 0, 1))
 save("leaf", (np.clip(1 - np.abs(u) / (np.sqrt(np.clip(1 - v * v, 0, 1)) * (.62 + .2 * v) + 1e-3), 0, 1) ** .45) * (.62 + .2 * (np.abs(np.sin((v * 5 - np.abs(u) * 4) * 3)) < .25) + .4 * (np.abs(u) < .06)), (64, 64))
 cr = even(fbm(64, 64, 4, 4, 111)); save("moon", .80 + .2 * cr)                               # firm all over, a little lighter and darker: moons, black discs, bodies
+# the face of the moon seen from the front: pale stone, a few seas and craters with a lit lip, in 64 big pixels
+c64 = (np.mgrid[0:64, 0:64] + .5) / 32 - 1; face = .80 + .20 * fbm(64, 64, 6, 6, 121); sea = fbm(64, 64, 3, 3, 131); face -= .30 * np.clip((sea - .56) * 6, 0, 1)
+for cx, cy, cr in ((-.42, -.30, .20), (.50, .34, .23), (.62, -.36, .15), (-.20, .52, .17), (.14, -.02, .12), (.80, .02, .11), (-.70, .18, .13), (.20, -.68, .15), (.34, .74, .10), (-.05, -.42, .08), (-.55, .60, .09), (.90, -.22, .06), (.38, .08, .07)):
+    q = np.hypot(c64[1] - cx, c64[0] - cy) / cr; face -= .46 * np.clip((1 - q) * 5, 0, 1) * (.75 + .25 * (c64[1] - cx - c64[0] + cy) / cr); face += .16 * np.exp(-((q - 1.1) * 7) ** 2)
+save("moon_face", np.kron(np.clip(face, .22, 1), np.ones((2, 2))))
 # ---- the signs: drawn as lines at four times the size, with a thin glow round them
 S = 1024; C = S / 2
 class Sign:

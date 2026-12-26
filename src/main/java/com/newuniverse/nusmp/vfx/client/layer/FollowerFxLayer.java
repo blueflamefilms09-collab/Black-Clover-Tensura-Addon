@@ -264,7 +264,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
                 quad[k + 2] = bz - x * sin + z * cos;
             }
             int t = flow.tex[i];
-            buf.quad(PICTURES[t], flow.add[i] ? VfxBlend.ADD : t == MagicMesh.MOON ? VfxBlend.SOLID : VfxBlend.ALPHA, t != MagicMesh.SOFT, quad, flow.uv, i * 8, flow.col, i * 4);
+            buf.quad(PICTURES[t], flow.add[i] ? VfxBlend.ADD : MagicMesh.firm(t) ? VfxBlend.SOLID : VfxBlend.ALPHA, t != MagicMesh.SOFT, quad, flow.uv, i * 8, flow.col, i * 4);
         }
     }
 

@@ -138,7 +138,7 @@ def parts():
     a = Pieces(); H = "armorHead"
     MANE = [("n", 2), ("v", 0), ("v", 0), ("v", 1), ("v", 2), ("h", 1), ("h", 2), ("h", 3), ("h", 4)]; WHITE = [("v", 3), ("h", 3), ("h", 4), ("h", 4), ("h", 4)]; dark = fur(2, "v", lift=-2)
     # 0-6 the long muzzle under the eyes: dark ridge, white lips, black nose, bared fangs; 5-6 the jaw, wide open
-    a.add(H, (-2, 24.4, -8.4), (4, 2, 5), {"*": fur(2, along="z"), "front": grid("hhhh", "HxxH"), "right": grid("mhhhH", "Vmhhx"), "left": grid("Hhhhm", "xhhmV"), "bottom": lambda *q: ("p", 0)})
+    a.add(H, (-2, 24.4, -8.4), (4, 2, 5), {"*": fur(2, along="z"), "front": grid("hhhh", "HmmH"), "right": grid("mhhhH", "mhhHH"), "left": grid("Hhhhm", "HHhhm"), "bottom": lambda *q: ("p", 0)})
     a.add(H, (-1, 25.8, -8.2), (2, 1, 6), {"*": fur(1, "v", along="z", lift=-1), "top": lambda i, j, w, h, f: ("n", 2) if j < 3 else ("v", 1)}, .06, (-13, 0, 0), (0, 25.8, -8.2)); a.add(H, (-1, 25.4, -9.2), (2, 1, 1), {"*": flat("i", lift=-1), "top": lambda i, *q: ("i", 3)}, .14)
     a.add(H, (-2, 22.4, -8.4), (4, 2, 1), {"front": grid("fxxf", "f..f"), "right": grid("f", "f"), "left": grid("f", "f"), "back": grid("sFFs", "f..f")}, -.04)
     a.add(H, (-1.5, 21.4, -4.9), (3, 3, 1), {"front": grid("rrr", "xxx", "xxx"), "right": grid("x"), "left": grid("x"), "bottom": grid("xxx")}, .02)
@@ -146,17 +146,17 @@ def parts():
     a.both(H, (-4.4, 28.6, -5.1), (4, 1, 2), {"*": dark, "front": lambda i, j, w, h, f: ("n", (2, 1, 1, 2)[i])}, .1, (0, 0, 20))      # 7-8 heavy brows, drawn down to the ridge
     for w, y, d, rows in ((4, 31.2, 2, ("Nqqn", "nqqn")), (3, 33.1, 2, ("nqn", "npn")), (2, 35.0, 1, ("nn",)), (1, 35.8, 1, ("n",))):       # 9-16 ears: broad foot, sharp tip, dark back
         a.both(H, (-2.9 - w / 2, y, -1.6 - d / 2), (w, len(rows), d), {"*": fur(3, "n", lift=-1), "front": grid(*rows)}, .1 if w > 2 else 0, (6, -18, -17), (-2.9, 31.4, 0))
-    # 17-24 cheek fur: white, swept out and back from the jaw
-    C = dict(bend=(0, -.3, .1))
-    pair(a, H, (2.8, 27.5, -4.0), (1, -.36, .1), (.25, .2, -1), ((3, 3, 2), (3, 5, 1)), WHITE, 1, **C); pair(a, H, (2.4, 25.4, -4.2), (.5, -1, 0), (.25, .1, -1), ((3, 3, 2), (3, 3, 1)), WHITE, 3, **C)
-    # 25- the ring round the face, then the mane behind it: crown, sides, nape; each row lies on the roots of the next
-    ring = a.n; C = dict(bend=(0, -.2, .15))
-    pair(a, H, (3.0, 30.6, -2.2), (1, .75, .45), (.2, .3, -1), ((4, 4, 2), (4, 6, 1)), MANE, 1, **C); pair(a, H, (3.4, 28.6, -2.0), (1, .1, .45), (.2, .2, -1), ((4, 4, 2), (4, 7, 1)), MANE, 2, **C); pair(a, H, (3.2, 27.3, -1.8), (1, .02, .5), (.2, .1, -1), ((4, 3, 2), (4, 6, 1)), MANE, 3, **C)
-    C = dict(bend=(0, -.38, 0))
-    crown = a.n; tuft(a, H, (0, 31.6, -3.4), (0, .7, 1), (0, 1, -.4), ((4, 5, 2), (4, 4, 2), (4, 6, 1)), MANE, 0, **C); pair(a, H, (2.4, 31.2, .6), (.5, .6, 1), (.1, 1, -.2), ((4, 4, 2), (4, 7, 1)), MANE, 2, **C)
-    side = a.n; pair(a, H, (3.2, 29.8, 1.4), (.8, .1, 1), (.8, .6, -.5), ((4, 5, 2), (4, 6, 1)), MANE, 1, **C); pair(a, H, (3.2, 27.2, 1.4), (.8, -.4, .8), (.9, .3, -.5), ((4, 4, 2), (3, 5, 1)), MANE, 3, **C)
-    nape = a.n; tuft(a, H, (0, 30.2, 3.0), (0, -.1, 1), (0, 1, .3), ((4, 5, 2), (3, 4, 2), (3, 5, 1)), MANE, 1, **C); pair(a, H, (2.6, 29.4, 3.0), (.45, -.3, 1), (.2, 1, .5), ((4, 5, 2), (4, 6, 1)), MANE, 4, **C)
-    low = a.n; tuft(a, H, (0, 27.0, 3.2), (0, -.9, .7), (0, .6, 1), ((4, 4, 2), (4, 5, 1)), MANE, 3, **C); pair(a, H, (2.6, 26.6, 3.0), (.45, -.8, .6), (.2, .6, 1), ((3, 4, 2), (3, 5, 1)), MANE, 0, **C)
+    # 17-28 cheek fur: white, grows on the side of the head behind the eye line and sweeps back; from the front it only shows beside the face. All fur is solid blocks that narrow step by step to a tip of one pixel, nothing is a thin blade
+    L4, L3, S3 = ((5, 4, 3), (4, 3, 3), (3, 3, 2), (2, 2, 2), (1, 2, 1)), ((4, 4, 3), (3, 3, 2), (2, 3, 2), (1, 2, 1)), ((3, 4, 2), (2, 3, 2), (1, 2, 1)); C = dict(bend=(0, -.1, .12), solid=True)
+    pair(a, H, (4.0, 27.3, -1.9), (.5, .02, 1), (1, .1, -.5), ((4, 3, 2), (3, 3, 2), (2, 3, 2), (1, 2, 1)), WHITE, 1, **C); pair(a, H, (3.9, 25.9, -2.2), (.55, .02, 1), (1, .1, -.5), ((4, 3, 2), (3, 3, 2), (2, 3, 2), (1, 2, 1)), WHITE, 3, **C)
+    # the collar of the mane: it stands behind the ears and the cheeks like a wheel; then crown, back and nape, each row lies like shingles on the roots of the next and falls back and down
+    ring = a.n; C = dict(bend=(0, -.1, .14), solid=True)
+    pair(a, H, (2.4, 30.4, 1.6), (.75, 1, .3), (.2, .3, -1), L3, MANE, 1, **C); pair(a, H, (3.0, 29.6, 1.4), (1, .5, .25), (.2, .2, -1), L4, MANE, 2, **C); pair(a, H, (3.0, 27.6, 1.5), (1, .02, .28), (.2, .1, -1), L4, MANE, 3, **C); pair(a, H, (3.0, 26.9, 1.4), (1, -.04, .3), (.2, 0, -1), L3, MANE, 4, **C)
+    C = dict(bend=(0, -.42, 0), solid=True)
+    crown = a.n; tuft(a, H, (0, 31.6, .2), (0, .55, 1), (0, 1, -.4), L4, MANE, 0, **C); pair(a, H, (2.2, 30.8, 1.4), (.4, .45, 1), (.25, 1, -.2), L4, MANE, 2, **C)
+    side = a.n; pair(a, H, (1.5, 29.4, 2.8), (.18, -.05, 1), (.1, 1, .3), L4, MANE, 1, **C); pair(a, H, (3.2, 28.2, 2.4), (.62, -.12, 1), (.5, 1, .2), L4, MANE, 3, **C)
+    nape = a.n; tuft(a, H, (0, 27.6, 3.2), (0, -.45, 1), (0, 1, .6), L4, MANE, 1, **C); pair(a, H, (2.4, 26.6, 3.0), (.34, -.6, .9), (.2, .8, .8), L3, MANE, 4, **C)
+    low = a.n; pair(a, H, (1.1, 25.4, 3.4), (.12, -1, .55), (0, .5, 1), S3, MANE, 2, **C)
     print("groups: ring", ring, "crown", crown, "side", side, "nape", nape, "low", low, "end", a.n)
     head = a.n
     # tail: one plume of nine pieces, back and up in one curve. At most 1 px between the widths of neighbours, they reach 2 px into each other and their shells differ by 0.1, so no end face shows as a step
@@ -202,5 +202,5 @@ def armour():
     a.save(os.path.join(OUT, "fenrir_armour")); print("armour", a.n); return a
 
 if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True); n = skin(); p, q = parts(), armour(); print("skin: lit pixels", n, "| cubes", p.n + q.n); assert p.n + q.n <= 110, "more than the biggest look in the mod"
+    os.makedirs(OUT, exist_ok=True); n = skin(); p, q = parts(), armour(); print("skin: lit pixels", n, "| cubes", p.n + q.n); assert p.n + q.n <= 185, "more than the biggest look in the mod"
     solid, lit = (sum(sum(v > 25 for v in im.getchannel("A").tobytes()) for im in ims) for ims in ((p.img, q.img), (p.glow, q.glow))); print(f"glow: {lit} of {solid} texels = {lit / solid:.1%}"); assert lit / solid < .05

@@ -22,8 +22,8 @@ def depth(a, b):
 box = lambda o, s: np.array([np.array(o, float) + np.array(s) * k for k in itertools.product((0, 1), repeat=3)])
 bad = 0
 for v in ("",):
-    P, A = boxes(f"winterfang{v}_parts.geo.json"), boxes("winterfang_armour.geo.json"); head, tail = P["x_head"], P["x_body"]; n = 58
-    braid, back = head[n:n + 3], head[n - 11:n]; assert len(head) == n + 3 and abs(braid[2][:, 1].min() - 15.5) < .5, "piece order changed"
+    P, A = boxes(f"winterfang{v}_parts.geo.json"), boxes("winterfang_armour.geo.json"); head, tail = P["x_head"], P["x_body"]; n = 67
+    braid, back = head[n:n + 4], head[n - 13:n]; assert len(head) == n + 4 and abs(braid[3][:, 1].min() - 13.9) < .5, "piece order changed"
     arm, leg = {"R": (-5, 22, 0), "L": (5, 22, 0)}, {"Right": (-2, 12, 0), "Left": (2, 12, 0)}; worst = {}
     def test(name, xs, ys): d = max(depth(a, b) for a in xs for b in ys); worst[name] = max(worst.get(name, -99), d)
     for a in range(-45, 46, 5):

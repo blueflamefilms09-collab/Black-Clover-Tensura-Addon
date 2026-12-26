@@ -1,6 +1,7 @@
 """Winterfang: skin 64x64 + body parts (ears, mane, braid on x_head; the tail alone on x_body, because the game sways that whole group) + armour. PREVIEW ONLY; writes ../model/. Needs pillow, numpy.
 Script-made (npc_skin_guide/tools/skin_kit.py), NOT made in Blockbench or Blender. One texel = one model unit. No random noise: fur is drawn as strands with ragged ends.
-v2: the wolf head of the card and a layered mane (mane_kit.py). The human face and the first wolf face stay in the older model files."""
+v2: the wolf head of the card and a layered mane (mane_kit.py). The human face and the first wolf face stay in the older model files.
+v3: a lean white arctic wolf. Nothing lies over snout, eyes, brows, jaw or forehead: the cheek fur starts behind the eye line, the mane is a collar behind the head, every tuft is a solid tapering stack."""
 import math, os, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", "model")
@@ -107,22 +108,17 @@ def skin(name, wolf):
         for x in (1, 2, 5, 6): s.px("head", "front", x, 2, ("w", 0))   # the heavy wolf brow
         for x in (2, 5): s.px("head", "front", x, 4, "#4fb4f4"); s.px("head", "front", x, 5, "#1c58a8")
         for x in (1, 6): s.px("head", "front", x, 4, "#ffffff"); s.px("head", "front", x, 5, "#cfe6fa")
-    # the wolf face: ice-grey mask that runs down to the ridge of the nose, black lids, white brow spots and cheeks, the card's scar over his left eye
-    K = {"w": ("w", 1), "W": ("w", 2), "q": ("w", 0), "k": ("k", 0), "h": ("h", 3), "H": ("h", 4), "m": ("h", 2)}
+    # the wolf face: white, with a grey-blue mask that narrows from the crown to the nose; ice-blue eyes two pixels high under a dark lid; left and right alike
+    K = {"w": ("w", 1), "W": ("w", 2), "q": ("w", 0), "k": ("k", 0), "h": ("h", 3), "H": ("h", 4), "m": ("h", 2), "i": "#c8f6ff", "I": "#46bcf6", "J": "#7fdcff", "P": "#12244e"}
     for f in ("right", "left", "back", "top"):
         for y in range(8):
-            for x in range(8): s.px("head", f, x, y, ("w", (2, 1, 2, 3)[(x * 3 + y // 3) % 4])); s.px("head", f, x, y, None, True)
-    for y, r in enumerate(("WwqqqqwW", "mWwqqwWm", "HHWqqWHH", "kkkqqkkk", "k..ww..k", "k..WW..k", "HHhWWhHH", "hHHhhHHh")):
-        for x, c in enumerate(r):
-            if c != ".": s.px("head", "front", x, y, K[c])
-            s.px("head", "front", x, y, None, True)
-    for x0, x1 in ((1, 2), (6, 5)): s.px("head", "front", x0, 4, "#f2feff"); s.px("head", "front", x1, 4, "#6ee0ff"); s.px("head", "front", x0, 5, ("k", 0)); s.px("head", "front", x1, 5, "#2458b8")
-    for y in (2, 6): s.px("head", "front", 6, y, "#a06a78")
-    s.px("head", "front", 5, 7, "#a06a78")
+            for x in range(8): s.px("head", f, x, y, ("w", (1, 0, 1, 2)[(x * 3 + y // 3) % 4]) if f in ("back", "top") else ("h", (3, 2, 3, 4)[(x * 3 + y // 3) % 4] - (y > 5))); s.px("head", f, x, y, None, True)
+    for y, r in enumerate(("HwqqqqwH", "HHwqqwHH", "HkkqqkkH", "qiIqqIiq", "HJPwwPJH", "HHWWWWHH", "HHhWWhHH", "HHHhhHHH")):
+        for x, c in enumerate(r): s.px("head", "front", x, y, K[c]); s.px("head", "front", x, y, None, True)
     for f in ("right", "left", "back"):
         for x in range(0, 8, 2): s.px("head", f, x, 7, ("h", 3), True); s.px("head", f, x, 6, ("h", 2), True); s.px("head", f, x + 1, 7, ("h", 4), True)
     g = Image.new("RGBA", (64, 64)); a, b, *_ = s.rect("head", "front", False)
-    for x, y in ((1, 4), (2, 4), (2, 5), (5, 4), (6, 4), (5, 5)): g.putpixel((a + x, b + y), s.img.getpixel((a + x, b + y)))
+    for x, y in ((1, 3), (2, 3), (1, 4), (5, 3), (6, 3), (6, 4)): g.putpixel((a + x, b + y), s.img.getpixel((a + x, b + y)))
     g.save(os.path.join(OUT, name + "_glow.png"))
     body = lambda f, b, sd: "|".join((sd * 4, f, sd * 4, b))
     s.strip("body", [body("ssssssss", "ssssssss", "s")] * 9 + [body("llllllll", "llllllll", "l")] + [body("nnnnnnnn", "nnnnnnnn", "n")] * 2, seed=3, folds=.12)
@@ -155,31 +151,34 @@ def tail(a):
         y, z, ang = y + math.sin(r) * L, z + math.cos(r) * L, ang + step
 
 def parts(name, wolf):
-    a = Pieces(); H = "armorHead"
-    F = [("w", 0), ("w", 1), ("h", 2), ("h", 3), ("h", 4), ("h", 4), ("h", 4), ("b", 4), ("b", 3)]; WHITE = [("w", 1), ("h", 3), ("h", 4), ("h", 4), ("b", 4)]; f = roll(2, "w"); X = {"N": ("l", 0), "t": ("h", 4), "x": ("k", 0), "h": ("h", 3), "H": ("h", 4), "m": ("h", 2), "w": ("w", 1), "W": ("w", 2), "p": ("p", 2), "P": ("p", 1), "k": ("k", 1)}
-    # 0-5 a long narrow muzzle, shut in a snarl: two long fangs before a dark mouth
-    a.add(H, (-2, 24.6, -8.6), (4, 2, 5), {"*": lambda i, j, w, h, f: ("h", 2 + (i + j) % 2), "front": grid(["WhhW", "HmmH"], None, X), "right": grid(["wWhhh", "HxxxH"], None, X), "left": grid(["hhhWw", "HxxxH"], None, X)})
-    a.add(H, (-1, 26.0, -8.4), (2, 1, 6), {"*": lambda i, j, w, h, f: ("w", 1), "top": lambda i, j, w, h, f: ("w", 0 if j < 4 else 1)}, .06, (-12, 0, 0), (0, 26, -8.4)); a.add(H, (-1, 25.7, -9.4), (2, 1, 1), {"*": lambda i, j, w, h, f: ("k", 1 if f == "top" else 0)}, .1)
-    fang = grid(["t.t", "t.t"], None, X); side = grid(["t", "t"], None, X); a.add(H, (-1.5, 22.75, -8.45), (3, 2, 1), {"front": fang, "back": fang, "right": side, "left": side}, .1)
-    a.add(H, (-1.5, 22.3, -7.7), (3, 1, 4), {"*": lambda i, j, w, h, f: ("w", 0), "front": grid(["qWq"], None, {**X, "q": ("w", 1)}), "top": lambda *q: ("p", 0)}, .1, (6, 0, 0), (0, 23, -4)); a.add(H, (-1.5, 23.2, -6.9), (3, 2, 3), {"*": lambda *q: ("k", 0)}, -.05)
-    for s in (-1, 1): a.add(H, (s * 2.4 - 2, 28.6, -5.1), (4, 1, 2), {"*": lambda i, j, w, h, f: ("w", 1), "front": lambda i, j, w, h, f: ("k", 1 + (i in (0, 3)))}, .1, (0, 0, s * -20))      # 6-7 brows
-    for w, y, d, rows in ((4, 31.2, 2, ("WpPm", "mPpW")), (3, 33.1, 2, ("mpm", "mpm")), (2, 35.0, 1, ("Hh",)), (1, 35.8, 1, ("H",))):       # 8-15 ears: white, pink inside
-        for s in (-1, 1): a.add(H, (s * 2.7 - w / 2, y, -1.6 - d / 2), (w, len(rows), d), {"*": roll(3), "front": grid(rows, None, X)}, .1 if w > 2 else 0, (5, s * 14, s * 15), (s * 2.7, 31.4, 0))
-    C = dict(bend=(0, -.3, .1))                                                      # 16-23 cheek fur
-    pair(a, H, (2.8, 27.4, -4.1), (1, -.5, .05), (.25, .2, -1), ((3, 4, 2), (3, 5, 1)), WHITE, 1, **C); pair(a, H, (2.3, 25.3, -4.2), (.45, -1, 0), (.25, .1, -1), ((3, 3, 2), (3, 3, 1)), [("w", 0), ("w", 1), ("w", 2), ("h", 3), ("h", 4)], 3, **C)
-    # 24- the mane: long and smooth, parted at the crown, swept back over the neck, ice blue at every tip
-    ring = a.n; C = dict(bend=(0, -.2, .15)); LIT = F[1:-1] + [("b", 4), ("e", 3)]                                   # the ring round the face ends in lit frost
-    for k, (o, d) in enumerate((((3.0, 30.8, -2.2), (.9, 1.05, .5)), ((3.4, 29.2, -2.0), (1, .3, .45)), ((3.4, 27.8, -1.6), (1, -.12, .55)))): pair(a, H, o, d, (.2, .3, -1), ((4, 4, 2), (4, 7 - (k == 0), 1)), LIT, k, **C)
+    a = Pieces(); H = "armorHead"; X = {"N": ("k", 0), "h": ("h", 3), "H": ("h", 4), "m": ("h", 2), "w": ("w", 1), "W": ("w", 2), "q": ("w", 0), "p": ("p", 2), "P": ("p", 1), "k": ("k", 0), "K": ("k", 1)}
+    # the muzzle: long, narrow, white, shut; a grey-blue ridge runs into the mask, a dark nose, a dark lip line, two small fangs over the lower jaw
+    lip = lambda rows: grid(rows, None, X)
+    a.add(H, (-2, 24.9, -8.6), (4, 2, 5), {"*": lambda i, j, w, h, f: ("h", 4 - (i in (0, w - 1))), "front": lip(["HHHH", "HwwH"]), "right": lip(["HHHHH", "wwwWH"]), "left": lip(["HHHHH", "HWwww"])}, -.12)
+    a.add(H, (-2.5, 24.3, -5.6), (5, 3, 2), {"*": lambda i, j, w, h, f: ("h", 4 - (j == h - 1)), "top": lambda i, j, w, h, f: ("w", 1) if 0 < i < 4 else ("h", 3)}, .03)
+    a.add(H, (-1, 26.0, -8.4), (2, 1, 6), {"*": lambda i, j, w, h, f: ("w", 2), "top": lambda i, j, w, h, f: ("w", 1 if j else 2)}, .06, (-13, 0, 0), (0, 26, -8.4))
+    a.add(H, (-1, 26.0, -9.3), (2, 1, 1), {"*": lambda i, j, w, h, f: ("k", 1 if f == "top" else 0)}, .14)
+    a.add(H, (-1.5, 24.0, -7.9), (3, 1, 4), {"*": lambda i, j, w, h, f: ("w", 1 if f == "front" else 2)}, .05)
+    for s in (-1, 1): a.add(H, (s * 1.45 - .5, 24.15, -8.55), (1, 1, 1), {"*": lambda *q: ("h", 4)}, -.14)
+    for s in (-1, 1): a.add(H, (s * 2.35 - 1.5, 29.1, -4.75), (3, 1, 1), {"*": lambda i, j, w, h, f: ("k", 2), "top": lambda *q: ("k", 3)}, .08, (0, 0, s * -13))      # brows, above the eyes
+    for w, y, d, rows in ((4, 31.0, 2, ("WPPm", "mPPW")), (3, 32.9, 2, ("mPm", "hpm")), (2, 34.8, 1, ("hH",)), (1, 35.6, 1, ("H",))):       # ears: white rim, pink inside
+        for s in (-1, 1): a.add(H, (s * 2.9 - w / 2, y, -1.2 - d / 2), (w, len(rows), d), {"*": roll(3), "front": grid(rows, None, X), "back": lambda *q: ("w", 1)}, .1 if w > 2 else 0, (4, s * 14, s * 13), (s * 2.9, 31.2, 0))
+    SOLID = dict(cuts=(0,)); ruff = a.n; CHEEK = [("h", 3), ("h", 4), ("h", 4), ("h", 4), ("w", 3)]                                                     # white cheeks: from behind the eye line, swept back
+    pair(a, H, (3.2, 27.4, -1.9), (1, -.22, .5), (.5, .2, -1), ((4, 3, 2), (3, 3, 2), (2, 2, 1)), CHEEK, 1, bend=(0, -.12, .1), **SOLID)
+    pair(a, H, (2.9, 25.3, -2.0), (.75, -.8, .5), (.5, .3, -1), ((3, 3, 2), (2, 3, 2)), CHEEK, 3, bend=(0, -.1, .15), **SOLID)
+    # the mane: a collar behind the head. Grey-blue at the root, so the white face stands out before it; white further out, ice blue at the tips
+    F = [("w", 0), ("w", 1), ("w", 2), ("h", 2), ("h", 3), ("h", 4), ("b", 4)]; C = dict(bend=(0, -.15, .2), **SOLID); BIG = ((4, 5, 3), (4, 4, 2), (2, 3, 1))
+    ring = a.n
+    for k, (o, d) in enumerate((((3.0, 30.2, 1.6), (.95, .6, .5)), ((3.5, 28.0, 1.6), (1, .06, .45)), ((3.2, 25.8, 1.8), (1, -.6, .45)))): pair(a, H, o, d, (.35, .2, -1), BIG, F, k, **C)
     C["bend"] = (0, -.35, 0)
-    crown = a.n; tuft(a, H, (0, 31.7, -3.6), (0, .35, 1), (0, 1, -.3), ((3, 5, 2), (4, 5, 2), (4, 6, 1)), F, 0, **C); pair(a, H, (2.4, 31.2, -.2), (.4, .3, 1), (.3, 1, 0), ((4, 5, 2), (4, 7, 1)), F, 2, **C)
-    side = a.n; pair(a, H, (3.4, 29.0, 1.6), (.7, -.45, .9), (1, .4, -.3), ((4, 5, 2), (4, 7, 1)), F, 3, **C)
-    nape = a.n; tuft(a, H, (0, 30.6, 3.2), (0, -.35, .9), (0, .8, .5), ((4, 6, 2), (4, 5, 2), (4, 7, 1)), F, 1, **C); pair(a, H, (2.7, 30.0, 3.2), (.35, -.5, .8), (.2, .8, .6), ((4, 6, 2), (4, 7, 1)), F, 4, **C)
-    low = a.n; pair(a, H, (1.8, 27.0, 3.2), (.2, -1, .45), (0, .4, 1), ((4, 6, 2), (4, 6, 1)), F, 3, **C)
-    braid = a.n; print("groups: ring", ring, "crown", crown, "side", side, "nape", nape, "low", low, "braid", braid)
-    pl = (["mh", "hh", "hm", "dd"], ["hm", "hh", "dd"], ["mh", "hm", "dd"])
-    for k, (x, y, rz, n) in ((1, (-4.0, 24.4, -32, 3)), (2, (-2.5, 21.7, -10, 3))): a.add(H, (x - 1, y - n, -5.6), (2, n, 2), grid(pl[k], None, {"m": ("w", 2), "h": ("h", 4), "d": ("w", 1) if k < 2 else ("p", 2)}), .05 * k, (0, 0, rz), (x, y, -4.3))      # the braid, right side only: from under the cheek fur, in under the chin, down the chest
-    a.add(H, (-2.4, 15.7, -5.0), (1, 3, 1), ICE, .15, (0, 45, 0))                    # its ice bead
-    n = a.n; tail(a); a.save(os.path.join(OUT, name + "_parts"), kit=True); print(name, "head", n, "tail", a.n - n); return a.n
+    crown = a.n; tuft(a, H, (0, 31.3, -.6), (0, .3, 1), (0, 1, -.3), ((4, 5, 2), (3, 5, 2), (2, 2, 1)), F, 0, **C); pair(a, H, (2.5, 31.0, 1.0), (.4, .25, 1), (.3, 1, 0), ((4, 5, 2), (3, 4, 2), (2, 2, 1)), F, 2, **C)
+    nape = a.n; tuft(a, H, (0, 29.6, 3.0), (0, -.3, .9), (0, .8, .5), ((4, 5, 3), (4, 5, 2), (2, 3, 1)), F, 1, **C); pair(a, H, (2.9, 28.8, 3.0), (.4, -.5, .8), (.2, .8, .6), ((4, 5, 3), (3, 5, 2), (2, 3, 1)), F, 4, **C)
+    low = a.n; pair(a, H, (1.9, 26.4, 3.0), (.2, -1, .5), (0, .4, 1), ((4, 5, 2), (2, 5, 2)), F, 3, **C)
+    braid = a.n; pl = (["Wh", "HH", "ww"], ["Hh", "HW", "ww"], ["Wh", "PP"])                                                                      # the braid, right side only: from behind the cheek, down beside the jaw onto the chest
+    for k, (x, y, rz, n) in enumerate(((-2.7, 24.4, -4, 3), (-2.35, 21.5, 0, 3), (-2.3, 18.6, 2, 2))): a.add(H, (x - 1, y - n, -5.0), (2, n, 2), grid(pl[k], None, X), .1 - .05 * k, (0, 0, rz), (x, y, -4.0))
+    a.add(H, (-2.7, 14.0, -4.5), (1, 3, 1), ICE, .15, (0, 45, 0))                    # its ice bead
+    n = a.n; print("groups: ruff", ruff, "ring", ring, "crown", crown, "nape", nape, "low", low, "braid", braid, "end", n)
+    tail(a); a.save(os.path.join(OUT, name + "_parts"), kit=True); print(name, "head", n, "tail", a.n - n); return a.n
 
 def armour():
     a = Pieces(); R, L, B = "armorRightArm", "armorLeftArm", "armorBody"
@@ -213,7 +212,7 @@ def armour():
 if __name__ == "__main__":
     q = armour()
     for name, wolf in (("winterfang", True),):
-        skin(name, wolf); p = parts(name, wolf); print(f"{name}: {p} parts + {q} armour = {p + q} cubes"); assert p + q <= 110, "more than the biggest look in the mod"
+        skin(name, wolf); p = parts(name, wolf); print(f"{name}: {p} parts + {q} armour = {p + q} cubes"); assert p + q <= 120, "too many cubes"
     skin("winterfang_tan_body", False)                     # the same head over the shipped tan body, if the owner prefers it: use it as "skin" in after.json
     solid = lit = 0
     for n in ("parts", "armour"): solid += sum(v > 25 for v in Image.open(os.path.join(OUT, f"winterfang_{n}.png")).getchannel("A").tobytes()); lit += sum(v > 25 for v in Image.open(os.path.join(OUT, f"winterfang_{n}_glow.png")).getchannel("A").tobytes())

@@ -7,11 +7,13 @@ package com.newuniverse.nusmp.vfx.client.follower;
  */
 public final class MagicMesh {
     public static final int MAX_QUADS = 2600;
-    /** The pictures, textures/particle/magic_*.png. {@link #SOFT} is the plain round light and is not burnt away; {@link #MOON} is a firm surface: drawn first and hides what is behind it. */
-    public static final int FLAME = 0, STREAK = 1, RIBBON = 2, SMOKE = 3, LICK = 4, SPARK = 5, SOFT = 6, SIGN_SUN = 7, SIGN_DRAGON = 8, SIGN_TREE = 9, SIGN_SKY = 10, SIGN_LOTUS = 11, CRACK = 12, LEAF = 13, MOON = 14;
-    public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon"};
+    /** The pictures, textures/particle/magic_*.png. {@link #SOFT} is the plain round light and is not burnt away; {@link #MOON} and {@link #MOON_FACE} are firm surfaces ({@link #firm}): drawn first and hide what is behind them. */
+    public static final int FLAME = 0, STREAK = 1, RIBBON = 2, SMOKE = 3, LICK = 4, SPARK = 5, SOFT = 6, SIGN_SUN = 7, SIGN_DRAGON = 8, SIGN_TREE = 9, SIGN_SKY = 10, SIGN_LOTUS = 11, CRACK = 12, LEAF = 13, MOON = 14, MOON_FACE = 15;
+    public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face"};
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
+    /** The firm pictures: drawn first, without light, and they hide what is behind them. */
+    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE; }
     private static final int POINTS = 65;
     private static final float TAU = (float) (Math.PI * 2);
 
@@ -154,6 +156,37 @@ public final class MagicMesh {
             put(row, k * 4, x + fr[3] * c + fr[6] * d, y + fr[4] * c + fr[7] * d, z + fr[5] * c + fr[8] * d);
         }
         quad(t, light, row, 0, row, 4, row, 8, row, 12, 0, 0, 1, 0, 1, 1, 0, 1, argb, argb, argb, argb);
+    }
+
+    private final float[] net = new float[4 * 640], netUv = new float[2 * 640];
+    private final int[] netCol = new int[640];
+    private int nodes;
+
+    /** One knot of the next net, row by row. */
+    public void node(float x, float y, float z, float u, float v, int argb) {
+        if (nodes >= netCol.length) return;
+        put(net, nodes * 4, x, y, z);
+        netUv[nodes * 2] = u; netUv[nodes * 2 + 1] = v; netCol[nodes++] = argb;
+    }
+
+    /** A free surface through the knots given, {@code across} of them in every row: a curtain, the lit part of a moon, a shadow on the ground. */
+    public void net(int t, boolean light, int across) {
+        int n = nodes / across;
+        nodes = 0;
+        for (int i = 0; i + 1 < n; i++) for (int k = 0; k + 1 < across; k++) {
+            int a = i * across + k, b = a + 1, c = b + across, d = a + across;
+            if ((netCol[a] >>> 24) + (netCol[b] >>> 24) + (netCol[c] >>> 24) + (netCol[d] >>> 24) < 6) continue;
+            quad(t, light, net, a * 4, net, b * 4, net, c * 4, net, d * 4, netUv[a * 2], netUv[a * 2 + 1], netUv[b * 2], netUv[b * 2 + 1], netUv[c * 2], netUv[c * 2 + 1], netUv[d * 2], netUv[d * 2 + 1], netCol[a], netCol[b], netCol[c], netCol[d]);
+        }
+    }
+
+    /** How you see a place: the direction from it to your eye (0-2), your right (3-5, always level) and up (6-8) there, and how far off you are (9). */
+    public void facing(float x, float y, float z, float[] out) {
+        float dx = ex - x, dy = ey - y, dz = ez - z, l = Math.max(1e-3f, len(dx, dy, dz)), h = (float) Math.sqrt(dx * dx + dz * dz);
+        dx /= l; dy /= l; dz /= l;
+        float ax = h < 1e-3f ? 1 : dz * l / h, az = h < 1e-3f ? 0 : -dx * l / h;
+        out[0] = dx; out[1] = dy; out[2] = dz; out[3] = ax; out[4] = 0; out[5] = az;
+        out[6] = dy * az; out[7] = dz * ax - dx * az; out[8] = -dy * ax; out[9] = l;
     }
 
     // ------------------------------------------------------------------ ready-made parts

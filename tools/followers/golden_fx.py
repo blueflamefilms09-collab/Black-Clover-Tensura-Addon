@@ -14,6 +14,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1: one(sys.argv[1])
     else:
         from concurrent.futures import ThreadPoolExecutor
-        with ThreadPoolExecutor(6) as p: r = list(p.map(lambda n: subprocess.run([sys.executable, "-B", os.path.abspath(__file__), n], capture_output=True, text=True), b.E))
-        for n, x in zip(b.E, r): assert x.returncode == 0, (n, x.stderr[-800:])
+        names = [n for n in b.E if not os.path.exists(os.path.join(b.ART, "magic", n + ".fx.gz"))]      # the flowing magic is drawn by Java: its file holds the movement only
+        with ThreadPoolExecutor(6) as p: r = list(p.map(lambda n: subprocess.run([sys.executable, "-B", os.path.abspath(__file__), n], capture_output=True, text=True), names))
+        for n, x in zip(names, r): assert x.returncode == 0, (n, x.stderr[-800:])
         os.makedirs(os.path.dirname(OUT), exist_ok=True); open(OUT, "w").write("".join(x.stdout for x in r)); print("wrote", OUT, sum(x.stdout.count("\n") for x in r))

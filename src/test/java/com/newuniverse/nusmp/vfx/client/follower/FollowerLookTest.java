@@ -20,7 +20,7 @@ class FollowerLookTest {
     private static Map<String, FollowerLookData> all() throws IOException {
         Map<String, FollowerLookData> out = new TreeMap<>();
         try (var files = Files.list(ASSETS.resolve("follower_look"))) {
-            for (Path f : files.toList()) try (var in = Files.newInputStream(f)) { out.put(f.getFileName().toString().replace(".look.gz", ""), FollowerLookData.read(in)); }
+            for (Path f : files.filter(Files::isRegularFile).toList()) try (var in = Files.newInputStream(f)) { out.put(f.getFileName().toString().replace(".look.gz", ""), FollowerLookData.read(in)); }
         }
         return out;
     }
@@ -109,7 +109,7 @@ class FollowerLookTest {
         FollowerLookPose p = new FollowerLookPose();
         p.cast[jaw * 3] = fx.slide(fx.turns.get("jaw"), 0, 45f);
         p.set(d, new float[18], 0f, 0f, false);
-        assertEquals(26 - 14, Math.toDegrees(Math.atan2(p.m[jaw * 12 + 9], p.m[jaw * 12 + 10])), 1.5);
+        assertEquals(38 - 14, Math.toDegrees(Math.atan2(p.m[jaw * 12 + 9], p.m[jaw * 12 + 10])), 1.5);
         java.util.Arrays.fill(p.cast, 0f);
         p.set(d, new float[18], 0f, 0f, false);
         assertEquals(1f, p.m[jaw * 12 + 10], 1e-5f);
@@ -120,10 +120,12 @@ class FollowerLookTest {
         Set<String> pieces = new HashSet<>();
         for (FollowerLookData d : all().values()) for (int g = 0; g < d.groups(); g++) pieces.add(d.name(g));
         try (var files = Files.list(ASSETS.resolve("follower_fx"))) {
-            for (Path f : files.toList()) try (var in = Files.newInputStream(f)) {
+            for (Path f : files.filter(Files::isRegularFile).toList()) try (var in = Files.newInputStream(f)) {
                 FollowerFxData d = FollowerFxData.read(in);
                 for (FollowerFxData.Away a : d.away) assertTrue(pieces.contains(a.group()), f.getFileName() + " " + a.group());
-                assertTrue(pieces.containsAll(d.turns.keySet()), f.getFileName() + " " + d.turns.keySet());
+                Set<String> turned = new HashSet<>(d.turns.keySet());
+                turned.removeAll(Set.of("root", "draw"));                                 // the whole body, and how far the bow is drawn: no pieces
+                assertTrue(pieces.containsAll(turned), f.getFileName() + " " + d.turns.keySet());
             }
         }
     }

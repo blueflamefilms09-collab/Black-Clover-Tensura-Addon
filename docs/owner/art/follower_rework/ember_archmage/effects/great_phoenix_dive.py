@@ -7,7 +7,9 @@ CLOSE = {15: (44, 14, 5.2, (0, 6.5, .6))}
 YAW, SIZE, CENTER = 50, 30, (0, 3.5, 11)
 LANE, HALF, GO, HIT = 24., 4., 18, 34
 
-def pose(t): k, b = ease(t / 9), ease((t - GO) / 4); return {"arm_r": [18 + 107 * k - 45 * b, 14 * k * (1 - b), 0], "arm_l": [150 * k - 70 * b, 24 * k * (1 - b), 0]}
+def pose(t):
+    """the staff is lifted to the bird and dips after it when it dives (wrist = shaft angle off the arm), then stands up again; the arm keeps out to her side, clear of her face"""
+    k, b, up = ease(t / 9), ease((t - GO) / 4), ease((t - 42) / 10); a = 18 + 107 * k - 45 * b; return {"arm_r": [a, 14 * k * (1 - b), -18], "arm_l": [150 * k - 70 * b, 24 * k * (1 - b), 0], "wrist": a + 90 - (94 - 60 * b * (1 - up))}
 def path(t):
     if t <= GO: return V(0, 3.2 + 2.6 * ease(t / 14) + .12 * sin(t * .3), -.9)
     k = ((t - GO) / (HIT - GO)) ** 1.35; return V(0, 5.8 - 4.3 * smooth(k * 1.25) + .5 * max(0, k - .8), -.9 + (LANE - 3.1) * k)

@@ -169,15 +169,23 @@ BOW_ROLL = 88
 FOLLOWER = {"heavenpiercer_breach_of_heaven": lambda e, t: bow_shot(t), "primordial_first_fire_breath": lambda e, t: (None, e.turns(t)),
             "firstdawn_lotus_of_first_light": lambda e, t: (lambda p: ({**p, **{a: [p[a][0], 0, 16 - 3.5 * (p[a][0] - 50) / 27] for a in ("arm_r", "arm_l")}}, {}))(e.pose0(t))}      # both hands stay at the lotus while they lift it
 
-# the staffs stand upright in the hand now: arm and shaft angle at rest. A cast starts and ends there, and the shaft stays upright (62 to 98 degrees) while the arm moves; was = the shaft angle a blow was drawn with; a pose with its own "wrist" uses that
-HOLD = {"ember_archmage": ((44, 0, -40), 56), "cinder_sage": ((46, 8, -24), 60), "war_doll": ((42, 0, -40), 58), "gale_lancer": ((46, 6, -10), 100)}
-def staff(card, was=None):
+# the staffs stand upright in the hand now: arm and shaft angle at rest. A cast starts and ends there, and the shaft stays upright (62 to 98 degrees) while the arm moves; was = the shaft angle a blow was drawn with; a pose with its own "wrist" uses that.
+# A third number = the twist of the weapon in its look file: the fist then also rolls the shaft, so that the decorated face keeps looking forward (or up, when it is levelled) while the arm turns in
+HOLD = {"ember_archmage": ((44, 0, -48), 49, 42), "cinder_sage": ((46, 8, -24), 60), "war_doll": ((52, 0, -52), 59, 38), "gale_lancer": ((46, 6, -10), 100), "hollow_star": ((62, 10, 0), 100), "fenrir": ((24, 8, 0), 118)}
+def in_fist(tilt, more, roll):
+    """the shaft leans on by `more` degrees after it has rolled round itself: as the xRot, yRot, zRot of a ModelPart, in degrees"""
+    if not roll: return more, 0, 0
+    a, t, o = np.radians((more, tilt, -roll)); X = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]]); u = np.array((0, -math.cos(t), -math.sin(t))); K = np.array([[0, -u[2], u[1]], [u[2], 0, -u[0]], [-u[1], u[0], 0]]); R = X @ (np.eye(3) + math.sin(o) * K + (1 - math.cos(o)) * K @ K)
+    return tuple(math.degrees(x) for x in (math.atan2(R[2, 1], R[2, 2]), math.asin(max(-1, min(1, -R[2, 0]))), math.atan2(R[1, 0], R[0, 0])))
+def staff(card, was=None, low=62, high=98, back=-180):
     def at(e, t):
-        p, (rest, tilt) = e.pose0(t), HOLD[card]; k = smooth(t / 6) * (1 - smooth((t - e.DURATION + 6) / 6)); arm = [a + (b - a) * k for a, b in zip(rest, p["arm_r"])]; rise = arm[0] + 90 - tilt; hold = p.get("wrist", was)
-        return {**p, "arm_r": arm}, {"weapon": ((hold - tilt) * k if hold else rise - max(62, min(98, rise)), 0, 0)}
+        p, (rest, tilt, *face) = e.pose0(t), HOLD[card]; k = smooth(t / 6) * (1 - smooth((t - e.DURATION + 6) / 6)); arm = [a + (b - a) * k for a, b in zip(rest, (max(back, p["arm_r"][0]), *p["arm_r"][1:]))]; rise = arm[0] + 90 - tilt; hold = p.get("wrist", was)
+        return {**p, "arm_r": arm}, {"weapon": in_fist(tilt, (hold - tilt) * k if hold else rise - max(min(low, rest[0] + 90 - tilt), min(high, rise)), 90 + arm[2] - face[0] if face else 0)}
     return at
 FOLLOWER |= {"totality_path_of_totality": lambda e, t: (e.pose0(t), e.turns(t)), **{n: staff("ember_archmage") for n in ("ember_caldera_throne", "ember_cinder_ward", "ember_great_phoenix_dive")}, **{n: staff("cinder_sage") for n in ("burning_pages", "pyre_of_the_last_library", "smoulder_ward")},
-             "judgement_lance": staff("war_doll"), "annihilation_glaive": staff("war_doll", 101), "wing_dive": staff("war_doll", 101), **{n: staff("gale_lancer", 100) for n in ("cavalry_charge", "gale_spiral", "tempest_impale")}}
+             **{n: staff("hollow_star") for n in ("hollow_galaxy_rain", "hollow_firmament", "hollow_hollow_sun_pull", "hollow_orbit_ring_ward")},
+             "judgement_lance": staff("war_doll"), "annihilation_glaive": staff("war_doll", 101), "wing_dive": staff("war_doll", 101), **{n: staff("gale_lancer", 100) for n in ("cavalry_charge", "gale_spiral", "tempest_impale")},
+             **{n: staff("fenrir", None, -10, 112, -30) for n in ("gleipnir_hunt_leap", "gleipnir_ragnarok_hunt", "gleipnir_spectral_lunge")}}      # his two-block sabre: never lower than 10 degrees under level (it would cut the ground), never far back over the head
 
 def poses(e, n):
     """per limb the angles at every tick (unwrapped so the game can slide between them), the lift of the whole body, and which worn pieces are away while the effect shows them big"""
@@ -233,7 +241,7 @@ def bake(name):
     if name in FOLLOWER:
         e.pose0 = getattr(e, "pose", None); all_ = [FOLLOWER[name](e, float(t)) for t in range(n + 1)]
         if all_[0][0]: e.pose = lambda t: all_[t][0]
-        for q in all_[0][1]: turns[q] = np.radians([a[1][q] for a in all_])                     # a turn in the model's own space is a ModelPart turn as it stands
+        for q in all_[0][1]: turns[q] = np.unwrap(np.radians([a[1][q] for a in all_]), axis=0)                     # a turn in the model's own space is a ModelPart turn as it stands
     w = io.BytesIO(); W = lambda f, *v: w.write(struct.pack(">" + f, *v)); limbs, lift, away = poses(e, n)
     W("Bhffb", 1, n, z, rigid if z else 0, flags | (TURNS if turns else 0)); places = [] if marks is None else [(float(p[0]), float(p[-1] if len(p) != 3 else p[2])) for p in marks]; W("b", len(places)); [W("ff", *p) for p in places]
     W("b", len(limbs))
