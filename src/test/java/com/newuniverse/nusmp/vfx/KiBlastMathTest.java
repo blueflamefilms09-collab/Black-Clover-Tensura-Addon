@@ -80,7 +80,8 @@ class KiBlastMathTest {
         assertEquals(VfxShape.CAT_SOVEREIGN_STRIKE.ordinal() + 1, VfxShape.FOLLOWER_FX.ordinal(), "the follower effects are appended after the Black Cat shapes");
         assertEquals(VfxShape.FOLLOWER_FX.ordinal() + 1, VfxShape.BLUE_ROSE_PARADISE.ordinal(), "the 3D Briar spells follow the follower effects");
         assertEquals(VfxShape.BLUE_ROSE_PARADISE.ordinal() + 23, VfxShape.MIX_BEAM.ordinal(), "the mixed magics follow the 23 Briar shapes");
-        assertEquals(VfxShape.MIX_RAIN, v[v.length - 1], "and they are the last ones");
+        assertEquals(VfxShape.MIX_RAIN.ordinal() + 1, VfxShape.GRIMOIRE_ARRIVAL.ordinal(), "the grimoire of light (7.56.0) follows the mixed magics");
+        assertEquals(VfxShape.GRIMOIRE_ARRIVAL, v[v.length - 1], "and it is the last one");
 
         String layer = code("vfx/client/layer/KiLayer.java");
         assertTrue(layer.contains("VfxShape.KI_TRAIL") && layer.contains("KiBlastFx.blast(inst, ctx, buf)") && layer.contains("KiBlastFx.trail(inst, ctx, buf)"));

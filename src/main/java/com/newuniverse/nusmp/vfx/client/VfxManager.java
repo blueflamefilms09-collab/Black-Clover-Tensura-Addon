@@ -220,6 +220,7 @@ public final class VfxManager {
         register(new SlashLayer());
         register(new CompassLayer());
         register(new MercuryLayer());
+        register(new com.newuniverse.nusmp.vfx.client.layer.GrimoireArrivalLayer());  // 7.56.0
         register(new com.newuniverse.nusmp.vfx.client.layer.BornMagicLayer());     // 1.16.0
         register(new com.newuniverse.nusmp.vfx.client.layer.CastHoldLayer());      // 1.27.0: the held cast key's one continuous circle
         // 1.35.0: the Zogratis bosses' own effects

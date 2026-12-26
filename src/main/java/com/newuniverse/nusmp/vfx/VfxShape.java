@@ -610,7 +610,9 @@ public enum VfxShape {
     BLOOM_STRIKE, BLOOM_LASH, BLOOM_SPIKES, BLOOM_JAVELIN, BLOOM_VINES, BLOOM_CAGE, BLOOM_WALL, BLOOM_COAT, BLOOM_LEAP, BLOOM_GARDEN,
     BLOOM_THICKET, BLOOM_SCENT, BLOOM_WHIRL, BLOOM_HEAL, BLOOM_SPEAR, BLOOM_TREE, BLOOM_ROSES, BLOOM_QUEEN, BLOOM_SEED, BLOOM_GRAB, BLOOM_STAR_THORN, BLOOM_LAND,
     // ---- a wizard's own spells and mixed magics as 3D bodies, appended after BLOOM_LAND, drawn by vfx.client.layer.BornMagicLayer: like BORN_BEAM .. BORN_RAIN, and the seed also carries both magics (MixParts). Looks only.
-    MIX_BEAM, MIX_NOVA, MIX_WAVE, MIX_RAIN;
+    MIX_BEAM, MIX_NOVA, MIX_WAVE, MIX_RAIN,
+    // ---- 7.56.0: the grimoire that comes from the tower's shelf, made of light, appended after MIX_RAIN, drawn by vfx.client.layer.GrimoireArrivalLayer. followEntity = the player, to = the shelf, power = 1 + the cover's place.
+    GRIMOIRE_ARRIVAL;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

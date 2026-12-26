@@ -1,6 +1,15 @@
 # Changelog
 
-## 7.55.0: The new relics, and a grimoire cannot be copied
+## 7.56.0: The tower's grimoire is made of light
+
+- **FIXED (important):** in 7.55.0 nobody could get a grimoire: the new copy guard also stopped this mod itself. Please skip 7.55.0.
+- **REPLACED:** the grimoire that comes from the tower's shelf was a floating book item. Now it is a particle effect: sparks gather into an open book in the colour of your magic, it flies to you with a trail and turning pages, opens in front of you with the sign of your cover above it (clover with your number of leaves, spade, heart or diamond), and falls apart into sparks that go into you.
+- **NEW:** a page turns when it arrives and a chime rings when it enters you (sounds the game already has).
+- **KEPT:** the old floating book: `tower.grimoireOfLight = false` (server). The books that fly around in the tower, the three roads, the questions and what you get are the same.
+- **ADMIN:** `/multiverse wizard arrival <player> [magic] [cover]` shows only the effect; nothing is given.
+- **COST:** one packet per grimoire to players near, no entity any more. At most 560 sparks for 4 to 6 seconds, half of them far away; the effect budget can leave them out.
+
+## 7.55.0: The new relics, and a grimoire cannot be copied (broken: use 7.56.0)
 
 - **FIXED:** Predator-like skills can no longer take a grimoire. Copy skills of other mods taught it directly and slipped past the old check when the thief already had a grimoire; now only this mod or an operator's command can teach one. It also covers the one Grimoire skill, the forbidden pages and the old Time pages.
 - **FIXED:** the Black Sword Greed no longer devours a grimoire, the Silver Tongue can no longer trade or copy one, and the shop's skill scrolls and the dragon wishes no longer hold the one Grimoire skill.
