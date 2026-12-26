@@ -363,7 +363,7 @@ public final class AvatarPathService {
         switch (order) {
             case FOLLOW -> SubordinateHelper.setFollow(c);
             case HOLD -> SubordinateHelper.setStay(c);
-            case GUARD -> {
+            case GUARD, TRAIN, WORK -> {
                 SubordinateHelper.setWander(c);
                 c.setWanderPos(c.blockPosition());
                 SubordinateHelper.setProtect(c);

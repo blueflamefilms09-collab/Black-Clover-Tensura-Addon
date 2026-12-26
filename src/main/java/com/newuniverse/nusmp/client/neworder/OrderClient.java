@@ -43,19 +43,34 @@ public final class OrderClient {
 
     private static OrderNet.Seal[] empty() { OrderNet.Seal[] s = new OrderNet.Seal[OrderNet.Seals.COUNT]; java.util.Arrays.fill(s, OrderNet.Seal.EMPTY); return s; }
 
+    /** For the client screenshot run: the rule wheel, or the Orders screen. */
+    public static void openForShot(boolean book) { Minecraft.getInstance().setScreen(book ? new OrderBookScreen(Rule.VACUUM) : new OrderWheelScreen()); }
+
     public static void init(IEventBus modBus) {
+        com.newuniverse.nusmp.client.GameRuleSection.register();
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(WHEEL));
         modBus.addListener(SteelLayer::addLayers);
         GiantCopy.init(modBus);
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "order_seals"), (g, d) -> SafeCast.client("neworder.hud", () -> hud(g, d.getGameTimeDeltaPartialTick(true)))));
         OrderNet.clientSeals = s -> { seals = s.seals(); since = now(); };
-        OrderNet.clientFull = f -> { Minecraft mc = Minecraft.getInstance(); if (mc.screen == null && mc.player != null) mc.setScreen(new OrderDropScreen(OrderRules.rule(f.rule()))); };
+        OrderNet.clientFull = f -> { Minecraft mc = Minecraft.getInstance(); if (mc.screen == null && mc.player != null) mc.setScreen(f.rule() < 0 ? new OrderWheelScreen() : new OrderDropScreen(OrderRules.rule(f.rule()))); };
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderNameTagEvent e) -> { if (readsName(e.getEntity())) e.setCanRender(net.neoforged.neoforge.common.util.TriState.TRUE); });
         OrderFooting.init();
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> seals = empty());
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
             Minecraft mc = Minecraft.getInstance();
             while (WHEEL.consumeClick()) if (mc.screen == null && mc.player != null && skill() != null) mc.setScreen(new OrderWheelScreen());
         });
+    }
+
+    /** The toggle passive: foes in sight and in reach show their names (24 blocks, Themis 32). Nothing hidden is given away: not invisible, not sneaking, not behind a wall. */
+    private static boolean readsName(net.minecraft.world.entity.Entity e) {
+        var me = Minecraft.getInstance().player;
+        if (me == null || e == me || !(e instanceof net.minecraft.world.entity.monster.Enemy || e instanceof net.minecraft.world.entity.player.Player) || e.isInvisible() || e.isDiscrete()) return false;
+        ManasSkillInstance i = skill();
+        if (i == null || !i.isToggled()) return false;
+        double reach = i.getSkill() instanceof com.newuniverse.nusmp.skill.NewOrderSkill n && n.isThemis() ? 32 : 24;
+        return me.distanceToSqr(e) <= reach * reach && me.hasLineOfSight(e);
     }
 
     private static long now() { var l = Minecraft.getInstance().level; return l == null ? 0 : l.getGameTime(); }
@@ -126,11 +141,11 @@ public final class OrderClient {
     private static void hud(GuiGraphics g, float partial) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui || mc.screen instanceof OrderWheelScreen) return;
-        boolean any = false;
-        for (int i = 0; i < seals.length; i++) any |= label(i) != null;
-        if (!any || GuiMove.hidden("order_seals")) return;
-        int left = 8, top = g.guiHeight() - 66;
-        boolean moved = GuiMove.apply(g, "order_seals", left, top, 208, 58);
+        int wide = 0;
+        for (int i = 0; i < seals.length; i++) if (label(i) != null) wide += i < OrderRules.GREAT_SLOTS ? 56 : 46;
+        if (wide == 0 || GuiMove.hidden("order_seals")) return;
+        int left = g.guiWidth() - wide - 12, top = g.guiHeight() / 2 - 29;          // the right side: clear of the chat, the hotbar and Tensura's slots
+        boolean moved = GuiMove.apply(g, "order_seals", left, top, wide, 58);
         float x = left + 22, y = top + 20;
         for (int i = 0; i < seals.length; i++) {
             Component text = label(i);

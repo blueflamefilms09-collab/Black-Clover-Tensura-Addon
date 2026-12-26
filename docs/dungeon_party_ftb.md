@@ -17,3 +17,17 @@
 * **Worst case.** Start: one pass over the book and one directory listing of three folders. Running: one loop over the players inside the dungeon every 60 seconds, at most one save per lane per 10 minutes, one check per login. No packet, no entity, no chunk load.
 * **Not built / not proven:** a cap of mobs per lane, forced chunk loading only while players are in the arena, spreading floor building over ticks, and the dimension-per-player realm cells of the brief (`BossRealm`) were not touched. Waypoints, rift tombs and boss records that stored a freed sector's id are not cleaned up one by one: they find no sector and are skipped, like a sector that failed. Nothing was run on a real server; the file handling is covered by the in-game self-test `party.reclaim` on a temporary folder and by `LaneReclaimTest`.
 * Tests: `LaneReclaimTest`, in-game `party.reclaim` (CI smoke prefix `party`).
+
+## 7.50.0: one dungeon for the whole server
+
+**Why.** The old way gave every FTB team and every solo player a private copy of the floors (one lane of the same dimension each, never freed). On a public server the world folder grew with every new visitor.
+
+* **Setting** `[party] oneDungeon` (server, default true, wins over `mode`). false = private copies again, exactly as before. `oneDungeonFloors` (200) caps each of the two roads.
+* **Fresh floors.** A floor nobody stood on for `animeMultiverseFloorRenewMinutes` minutes (game rule, 30, 0 = never) is fresh for the next visitor: guaranteed rooms, chests, puzzles, stairs goals, boss, Gatekeeper door, relic vault, Metal Vessel, Overstay time. A floor that is never empty gets its chests, puzzles and unoccupied rooms back at the same pace; its boss, vault and stairs goals wait until it is empty.
+* **Once per player.** A floor's vault relic, its boss's item and its Metal Vessel go to a player (and the online members of their team) once, as before. The first-clear prize already worked that way.
+* **Teams.** FTB teams still share quests, loot and the leader's arrival floor. They meet other players on the floors.
+* **Old private copies.** Anybody standing in one is sent to the Hub (operators may look around). Nothing is deleted by itself: `/multiverse mega party lanes freeall` says how much they take, `... freeall delete` removes them at the next start, `... freeall archive` moves them to `<world>/dungeon_archive`. Back up first.
+* **Admin.** `/multiverse mega party renew` makes the floor you stand on fresh right now.
+* **Worst case.** Disk: both roads full = 400 floors, about 200 MB for any number of players (estimate from about 0.5 MB per floor). Running: once a second one floor lookup per player inside; a renewal is a few map removals plus, on a boss floor, at most one door and one vault. No packets, no entities, no chunk loads of its own.
+* **Not proven in a game:** a boss floor renewed after a real kill, and two teams on one floor.
+* Tests: `FloorRenewalTest`, in-game `party.one_dungeon`.

@@ -9,8 +9,9 @@ import com.mojang.blaze3d.systems.RenderSystem;
  * Draw order: SOLID -> ALPHA -> WATER -> NEGATIVE -> ADD/FIRE/WIND (glows always land on top).
  */
 public enum VfxBlend {
-    /** Opaque models: no blending, the depth is written, the texture is sampled hard (pixels). Drawn first. */
-    SOLID(-1), ALPHA(0), WATER(1), NEGATIVE(2), ADD(3), FIRE(3), WIND(3);
+    ALPHA(0), WATER(1), NEGATIVE(2), ADD(3), FIRE(3), WIND(3),
+    /** Firm bodies (the followers' big moves): drawn first, and they hide what is behind them. */
+    SOLID(-1);
 
     /** Lower draws first. */
     public final int order;
@@ -18,10 +19,9 @@ public enum VfxBlend {
     VfxBlend(int order) { this.order = order; }
 
     public void apply() {
-        if (this == SOLID) { RenderSystem.disableBlend(); return; }
         RenderSystem.enableBlend();
         switch (this) {
-            case ALPHA, WATER -> RenderSystem.defaultBlendFunc();
+            case ALPHA, WATER, SOLID -> RenderSystem.defaultBlendFunc();
             // Inverts whatever is behind it -> the "anti-magic" look.
             case NEGATIVE -> RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE_MINUS_DST_COLOR,
                     GlStateManager.DestFactor.ONE_MINUS_SRC_COLOR, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);

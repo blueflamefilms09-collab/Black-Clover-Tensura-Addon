@@ -87,7 +87,7 @@ public final class HellblazeSayaLayer extends RenderLayer<AbstractClientPlayer, 
 
     /** Is a sheath drawn for this player now: Hellblaze in the main hand as a katana, the other hand empty, the player visible. */
     static boolean draws(AbstractClientPlayer p) {
-        return UpgradeConfig.hellblazeKatana() && !p.isInvisible() && !p.isSpectator() && p.getOffhandItem().isEmpty() && HellblazeHits.holds(p);
+        return com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicKatanas() && UpgradeConfig.hellblazeKatana() && !p.isInvisible() && !p.isSpectator() && p.getOffhandItem().isEmpty() && HellblazeHits.holds(p);
     }
 
     @Override

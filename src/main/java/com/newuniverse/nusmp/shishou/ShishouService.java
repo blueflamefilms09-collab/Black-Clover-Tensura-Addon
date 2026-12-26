@@ -508,6 +508,7 @@ public final class ShishouService {
         rec.spend(now, r.cost());
         if (r.cooldown() > 0) ShishouLive.COOLDOWNS.start(w, s, now, r.cooldown());
         d.touch();
+        if (!toggledOff) com.newuniverse.nusmp.blackcat.BlackCatBond.swordCast(p);          // Black Cat sword bond: Twin Cast
         ShishouSpeech.say(p, sl, groupOf(s));
         sync(p, rec, now);
     }

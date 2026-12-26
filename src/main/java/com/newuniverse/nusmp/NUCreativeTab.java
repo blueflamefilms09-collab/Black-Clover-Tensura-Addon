@@ -44,7 +44,8 @@ public final class NUCreativeTab {
                 }
                 o.apply(G.GRIM).accept(GrimoireItem.createUnbound(GrimoireCover.FIVE_LEAF, MagicType.ANTI_MAGIC, Devil.LIEBE));
                 o.apply(G.GRIM).accept(GrimoireItem.createUnbound(GrimoireCover.FIVE_LEAF, MagicType.KOTODAMA, Devil.ZAGRED));   // 0.47: creative only
-                for (var it : com.newuniverse.nusmp.item.NUItems.all()) autoTab(it.get(), o).accept(it.get());
+                for (var it : com.newuniverse.nusmp.item.NUItems.all())
+                    if (it != com.newuniverse.nusmp.item.NUItems.CAIRNBREAKER_MAUL) autoTab(it.get(), o).accept(it.get());          // merged into the Golem Maul (owner, 2026-12-24); saved ones keep working
                 for (var egg : com.newuniverse.nusmp.dungeon.floor.goliath.GoliathEntities.spawnEggs()) o.apply(G.EGGS).accept(egg.get());                                 // 1.23.0
                 for (var egg : com.newuniverse.nusmp.dungeon.floor.charybdis.CharybdisEntities.spawnEggs()) o.apply(G.EGGS).accept(egg.get());
                 for (net.minecraft.world.item.Item ci : com.newuniverse.nusmp.charter.CharterItems.all()) o.apply(G.GRIM).accept(ci);                   // 1.25.0: Charter Grimoires

@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * Why: the Merchant is the one place coins turn into goods, so the purchase is decided entirely on the SERVER, from nothing the client says except the id of the offer: the price comes from the
- * shop table (times the server's {@code shop.priceScale}), the stock is the player's own counter for today, the floor lock is their saved deepest floor, and the money is the {@link Currency}
+ * shop table (times the server's {@code shop.priceScale} and the player's social class), the stock is the player's own counter for today, the floor lock is their saved deepest floor, and the money is the {@link Currency}
  * seam's (coins by default, Magic Stones in the old mode). The sender must have a {@link HubMenus.ShopMenu} open next to a living Merchant. The order is: check ({@link ShopRules#decide}), charge,
  * give the goods (into the inventory, or onto the ground at the player's feet when it is full, so a purchase never fails after the coins left), count it, and send the screen a fresh whole
  * picture whatever the verdict, so it can never keep showing something the server just refused. WHY the stock is per player and per world day: the Hub is shared, and a global stock would let one
@@ -22,6 +22,11 @@ public final class ShopService {
     private ShopService() {}
 
     public static boolean on() { return HubConfig.enabled() && HubConfig.get(HubConfig.SHOP_ENABLED); }
+
+    /** The server's price scale times what the player's social class pays (7.24.0): the screen and the purchase both ask here. */
+    static double priceScale(ServerPlayer sp) {
+        return HubConfig.get(HubConfig.PRICE_SCALE) * com.newuniverse.nusmp.mana.Heritage.social(sp, com.newuniverse.nusmp.multiverse.ClassRules.Effect.HUB_PRICE);
+    }
 
     /** A purchase request of the open shop screen. */
     static void buy(ServerPlayer sp, String offerId) {
@@ -35,7 +40,7 @@ public final class ShopService {
         PlayerQuestData d = QuestService.fresh(sp);
         long day = QuestService.today(sp.server);
         ShopTable.Offer offer = HubCatalogs.shop().get(offerId);
-        double scale = HubConfig.get(HubConfig.PRICE_SCALE);
+        double scale = priceScale(sp);
         ShopRules.Verdict v = ShopRules.decide(on(), offer, offer == null ? 0 : d.boughtToday(offer.id(), day), d.maxFloor(), Currency.balance(sp), scale);
         if (v != ShopRules.Verdict.OK) {
             tell(sp, v, offer);
@@ -70,7 +75,7 @@ public final class ShopService {
     public static HubNet.ShopSync stateFor(ServerPlayer sp) {
         PlayerQuestData d = QuestService.fresh(sp);
         long day = QuestService.today(sp.server);
-        double scale = HubConfig.get(HubConfig.PRICE_SCALE);
+        double scale = priceScale(sp);
         List<HubNet.ShopEntry> out = new ArrayList<>();
         if (on()) {
             for (ShopTable.Offer o : HubCatalogs.shop().offers()) {

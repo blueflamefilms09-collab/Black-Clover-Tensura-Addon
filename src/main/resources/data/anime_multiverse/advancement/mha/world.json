@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/themis",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.world.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.world.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_neworder_set_world": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "neworder.set",
+        "arg": "world"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_neworder_set_world"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

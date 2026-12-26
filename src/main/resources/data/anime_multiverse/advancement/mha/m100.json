@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/m75",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.m100.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.m100.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_neworder_deed_m100": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "neworder.deed",
+        "arg": "m100"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_neworder_deed_m100"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -1,8 +1,8 @@
 {
   "replace": false,
   "entries": [
-    "nusmp_tni_compat:library_chests",
-    "nusmp_tni_compat:tower_stone",
-    "nusmp_tni_compat:boss_extras"
+    "anime_multiverse_tni_compat:library_chests",
+    "anime_multiverse_tni_compat:tower_stone",
+    "anime_multiverse_tni_compat:boss_extras"
   ]
 }

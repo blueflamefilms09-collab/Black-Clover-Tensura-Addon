@@ -469,10 +469,10 @@ public final class MindWebScreen extends Screen {
         if (tab == 1) {
             if (v == null) return;
             text(g, "Order", px + 8, y + 16, DIM, 0.7f);
-            String[] orders = {"follow", "hold", "guard", "retreat"};
-            for (int k = 0; k < 4; k++) {
+            String[] orders = {"follow", "hold", "guard", "retreat", "train", "work"};
+            for (int k = 0; k < orders.length; k++) {
                 String o = orders[k];
-                button(g, px + 8 + (k % 2) * 67, y + 25 + (k / 2) * 16, 65, 14, nice(o), v.getString("order").equalsIgnoreCase(o), mx, my, () -> ask("order", sel, o));
+                button(g, px + 8 + (k % 3) * 45, y + 25 + (k / 3) * 16, 43, 14, nice(o), v.getString("order").equalsIgnoreCase(o), mx, my, () -> ask("order", sel, o));
             }
             text(g, "Persona", px + 8, y + 62, DIM, 0.7f);
             String[] personas = {"calm", "proud", "fierce", "quiet"};

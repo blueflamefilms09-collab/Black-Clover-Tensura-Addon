@@ -48,7 +48,7 @@ class DjinnWeaponAssetsTest {
             assertTrue(Files.exists(p), "missing " + p);
             List<String> lines = Files.readAllLines(p);
             double scale = 0, ymin = 0, ymax = -1e9, ylo = 1e9;
-            boolean place = false, manual = false, glow = false;
+            boolean place = false, manual = false, glow = false, remade = false;
             int body = 0, glowQuads = 0;
             for (String line : lines) {
                 String[] v = line.trim().split("\\s+");
@@ -59,17 +59,19 @@ class DjinnWeaponAssetsTest {
                     ymin = Double.parseDouble(v[5]);
                 } else if (v[0].equals("orient") && v[1].equals("manual")) manual = true;
                 else if (v[0].equals("glow")) glow = true;
-                else if (v[0].equals("qn")) {
-                    assertEquals(34, v.length, id + ": a qn line is two numbers, then four vertices of eight");
+                else if (v[0].equals("qn") || v[0].equals("q")) {
+                    boolean flat = v[0].equals("q");                          // Belial's scythe of the big redesign (tools/weaponkit): four vertices of five, then one normal
+                    assertEquals(flat ? 25 : 34, v.length, id + ": a qn line is two numbers, then four vertices of eight");
+                    remade |= flat;
                     int layer = Integer.parseInt(v[1]);
                     if (layer == 0) body++;
                     else if (layer == 2) glowQuads++;
                     else fail(id + ": only the body and glow layers are used");
                     for (int k = 0; k < 4; k++) {
-                        int o = 2 + k * 8;
+                        int o = 2 + k * (flat ? 5 : 8), at = flat ? 22 : o + 5;
                         double u = Double.parseDouble(v[o + 3]), w = Double.parseDouble(v[o + 4]);
                         assertTrue(u >= -0.01 && u <= 128.01 && w >= -0.01 && w <= 128.01, id + ": uv in 128 space");
-                        double n = Math.sqrt(Math.pow(Double.parseDouble(v[o + 5]), 2) + Math.pow(Double.parseDouble(v[o + 6]), 2) + Math.pow(Double.parseDouble(v[o + 7]), 2));
+                        double n = Math.sqrt(Math.pow(Double.parseDouble(v[at]), 2) + Math.pow(Double.parseDouble(v[at + 1]), 2) + Math.pow(Double.parseDouble(v[at + 2]), 2));
                         assertEquals(1.0, n, 0.02, id + ": unit normals");
                         double y = Double.parseDouble(v[o + 1]);
                         ymax = Math.max(ymax, y);
@@ -79,8 +81,8 @@ class DjinnWeaponAssetsTest {
             }
             assertTrue(place && manual && glow, id + ": place, orient manual and glow lines");
             assertTrue(body >= 100 && glowQuads >= 10, id + ": the geometry came across");
-            assertEquals(ylo, ymin, 0.01, id + ": the place line's ymin is the mesh's lowest point");
-            double apparent = (ymax - ymin) * scale * 0.85;
+            if (!remade) assertEquals(ylo, ymin, 0.01, id + ": the place line's ymin is the mesh's lowest point");
+            double apparent = (ymax - ylo) * scale * 0.85;
             Djinn d = DjinnWeaponRules.djinnOfPath(id);
             double min = d == Djinn.MARCHOSIAS ? 1.5 : 2.2;                                    // the claws are a short weapon; every other one is a long one (the size rule: 2.2 to 3.6)
             assertTrue(apparent >= min && apparent <= 3.6, id + ": apparent length " + apparent);

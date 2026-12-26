@@ -9,15 +9,19 @@
     "LevelChunkGuardMixin",
     "ResourceLocationMixin",
     "HumanRaceEvolutionMixin",
+    "BeastfolkRaceEvolutionMixin",
+    "NightmareCosmeticsMixin",
     "HeroWeaponEnchantableMixin",
-    "ChunkMapEmptyMixin"
+    "ChunkMapEmptyMixin",
+    "GameRulesOldNamesMixin"
   ],
   "client": [
     "client.ComingSoonTextMixin",
     "client.ComingSoonTooltipMixin",
     "client.FourKingdomsSlotMixin",
     "client.PlayerModelMixin",
-    "client.OneGrimoireListMixin"
+    "client.OneGrimoireListMixin",
+    "client.AttackIconMixin"
   ],
   "injectors": {
     "defaultRequire": 0

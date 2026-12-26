@@ -1,0 +1,350 @@
+{
+ "jug_idle": {
+  "kind": "geo",
+  "model": "arc_juggernaut",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "FFFFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   420,
+   420
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "3/4",
+    "yaw": 35,
+    "pitch": 8,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   },
+   {
+    "name": "side",
+    "yaw": 90,
+    "pitch": 4,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   }
+  ]
+ },
+ "jug_run": {
+  "kind": "geo",
+  "model": "arc_juggernaut",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "FFFFFFFF",
+  "ages": [
+   3,
+   8
+  ],
+  "tile": [
+   420,
+   420
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "run",
+  "views": [
+   {
+    "name": "3/4",
+    "yaw": 35,
+    "pitch": 8,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   },
+   {
+    "name": "side",
+    "yaw": 90,
+    "pitch": 4,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   }
+  ]
+ },
+ "jug_attack": {
+  "kind": "geo",
+  "model": "arc_juggernaut",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "FFFFFFFF",
+  "ages": [
+   4,
+   8,
+   12
+  ],
+  "tile": [
+   420,
+   420
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "attack",
+  "views": [
+   {
+    "name": "3/4",
+    "yaw": 35,
+    "pitch": 8,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   },
+   {
+    "name": "side",
+    "yaw": 90,
+    "pitch": 4,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   }
+  ]
+ },
+ "jug_cast": {
+  "kind": "geo",
+  "model": "arc_juggernaut",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "FFFFFFFF",
+  "ages": [
+   5
+  ],
+  "tile": [
+   420,
+   420
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "cast",
+  "views": [
+   {
+    "name": "3/4",
+    "yaw": 35,
+    "pitch": 8,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   },
+   {
+    "name": "side",
+    "yaw": 90,
+    "pitch": 4,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   }
+  ]
+ },
+ "jug_cast_big": {
+  "kind": "geo",
+  "model": "arc_juggernaut",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "FFFFFFFF",
+  "ages": [
+   13,
+   16
+  ],
+  "tile": [
+   420,
+   420
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "cast_big",
+  "views": [
+   {
+    "name": "3/4",
+    "yaw": 35,
+    "pitch": 8,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   },
+   {
+    "name": "side",
+    "yaw": 90,
+    "pitch": 4,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   }
+  ]
+ },
+ "jug_transform": {
+  "kind": "geo",
+  "model": "arc_juggernaut",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "FFFFFFFF",
+  "ages": [
+   14
+  ],
+  "tile": [
+   420,
+   420
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "transform",
+  "views": [
+   {
+    "name": "3/4",
+    "yaw": 35,
+    "pitch": 8,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   },
+   {
+    "name": "side",
+    "yaw": 90,
+    "pitch": 4,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   }
+  ]
+ },
+ "jug_death": {
+  "kind": "geo",
+  "model": "arc_juggernaut",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "FFFFFFFF",
+  "ages": [
+   45
+  ],
+  "tile": [
+   420,
+   420
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "death",
+  "views": [
+   {
+    "name": "3/4",
+    "yaw": 35,
+    "pitch": 8,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   },
+   {
+    "name": "side",
+    "yaw": 90,
+    "pitch": 4,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   }
+  ]
+ },
+ "jug_spawn": {
+  "kind": "geo",
+  "model": "arc_juggernaut",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "FFFFFFFF",
+  "ages": [
+   8
+  ],
+  "tile": [
+   420,
+   420
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "spawn",
+  "views": [
+   {
+    "name": "3/4",
+    "yaw": 35,
+    "pitch": 8,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   },
+   {
+    "name": "side",
+    "yaw": 90,
+    "pitch": 4,
+    "target": [
+     0,
+     1.6,
+     0
+    ],
+    "dist": 9.5
+   }
+  ]
+ }
+}

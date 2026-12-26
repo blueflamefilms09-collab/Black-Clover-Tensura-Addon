@@ -19,7 +19,7 @@ The text is **not** shown in chat. The speaker gets one action-bar line, `Heard:
 | Offline recogniser (Vosk) loaded by reflection | `VoskEngine` |
 | The words the recogniser and the matcher know (a swappable provider) | `VocabularySource`, `DefaultVocabulary`, `DbVoice.setVocabularySource` |
 | Gate job, life cycle, voice-thread entry points | `DbVoice`, `DbVoiceProbe` (in `dragonballs/`, reads the ball registry) |
-| Settings | `DbVoiceConfig` (SERVER, `nusmp/nusmp-dbvoice-server.toml`) |
+| Settings | `DbVoiceConfig` (SERVER, `anime_multiverse/dbvoice-server.toml`) |
 | Self-tests | `DbVoiceSelfTests` (prefix `dbvoice.`) |
 | Lang | `tools/lang/dbvoice.json` merged into `en_us.json` |
 
@@ -44,9 +44,9 @@ enough is **unknown until tried with a real voice**.
 Without these steps nothing is recognised (the feature is inert; one info line in the log says so; typed chat and the relay command keep working).
 
 1. Install Simple Voice Chat on the server (mod id `voicechat`; the engine is not even started without it).
-2. Download the Vosk Java library jar (`vosk-0.3.x.jar`) and its `jna` jar and put both into `config/nusmp/vosk-lib/` (setting `voice.libraryPath`), **or** put them on the server's class path some other way.
+2. Download the Vosk Java library jar (`vosk-0.3.x.jar`) and its `jna` jar and put both into `config/anime_multiverse/vosk-lib/` (setting `voice.libraryPath`), **or** put them on the server's class path some other way.
    A jar dropped into `mods/` without a mod descriptor is likely to be refused by NeoForge, which is why the mod looks into its own folder. Vosk's jar carries the native library for Windows, Linux and macOS.
-3. Download a model from https://alphacephei.com/vosk/models (for English: `vosk-model-small-en-us`, about 40 MB) and unpack it so that the model files sit directly in `config/nusmp/vosk-model/` (setting `voice.modelPath`).
+3. Download a model from https://alphacephei.com/vosk/models (for English: `vosk-model-small-en-us`, about 40 MB) and unpack it so that the model files sit directly in `config/anime_multiverse/vosk-model/` (setting `voice.modelPath`).
 4. Restart the server. The log says `[dbvoice] speech recognition is on (Vosk, model ...)`.
 
 Vosk is Apache 2.0; **no Vosk jar and no model is part of this mod's jar**.
@@ -57,19 +57,19 @@ Only **Simple Voice Chat is wired directly.** Plasmo Voice and other voice mods 
 `/multiverse dragonballs say <player> <words...>` (operator, or a command block / plugin running as one). It runs the very same code as the microphone path (online and alive checks, fuzzy matching, the chat rules,
 the `Heard:` line). The gate does not apply to the relay (the operator decides); the normal ritual checks do. It also obeys `voice.enabled`.
 
-## Settings (`nusmp/nusmp-dbvoice-server.toml`, section `voice`)
+## Settings (`anime_multiverse/dbvoice-server.toml`, section `voice`)
 
 | Key | Default | Meaning |
 |---|---|---|
 | `enabled` | true | master switch. false = typed chat only, nothing listens, nothing loads, the relay refuses |
 | `whisperCounts` | true | a whisper in Simple Voice Chat counts as speech |
 | `maxListeners` | 4 | most players listened to at the same moment (0..16); the rest use chat |
-| `modelPath` | `config/nusmp/vosk-model` | the unpacked Vosk model folder |
-| `libraryPath` | `config/nusmp/vosk-lib` | folder for the vosk and jna jars (added to the settings the owner listed) |
+| `modelPath` | `config/anime_multiverse/vosk-model` | the unpacked Vosk model folder |
+| `libraryPath` | `config/anime_multiverse/vosk-lib` | folder for the vosk and jna jars (added to the settings the owner listed) |
 | `matchTolerance` | true | fuzzy matching of what was recognised (false = must be exactly the configured words) |
 | `useGrammar` | true | give the recogniser only the ritual / wish words (added to the settings the owner listed) |
 
-The words themselves stay in `nusmp/nusmp-dragonballs-server.toml` (`earthPhrases`, `superPhrases`). The grammar and the matcher are rebuilt from them (and from the wish tables) about every 10 seconds, so
+The words themselves stay in `anime_multiverse/dragonballs-server.toml` (`earthPhrases`, `superPhrases`). The grammar and the matcher are rebuilt from them (and from the wish tables) about every 10 seconds, so
 a config change is picked up without a restart; the recogniser's model is not reloaded.
 
 ## The gate: who is listened to

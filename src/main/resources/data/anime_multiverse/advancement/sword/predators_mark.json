@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:sword/black_tiger",
+  "display": {
+    "icon": {
+      "id": "minecraft:spider_eye"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.sword.predators_mark.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.sword.predators_mark.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_blackcat_mark": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "blackcat.mark"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_blackcat_mark"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

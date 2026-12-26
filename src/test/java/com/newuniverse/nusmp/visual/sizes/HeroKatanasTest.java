@@ -18,12 +18,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 4.61.0 copies (rule 2), and that the place line and glow tint did not move. Nothing here says how it looks in a game.
  */
 class HeroKatanasTest {
+    /** 7.54.0: the old looks are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
     private static final Path RES = Path.of("src/main/resources/assets/anime_multiverse");
     private static final Path MESHES = RES.resolve("weapon_meshes");
     private static final Path SKINS = RES.resolve("textures/entity/weapon");
     private static final String HELL = "hellblaze_the_demon_sin__katana";
-    private static final List<String> FORMS = List.of("vassal_katana__white_tiger_katana", "vassal_katana__soul_eater_katana", "vassal_katana__siderite_katana",
-            "vassal_katana__sakura_stone_katana", "legendary_sword__wind_king_katana");
+    // soul eater, sakura stone and wind king were remade again with tools/weaponkit (their hero look is in classic_katana; ThinKatanas-style keeps are checked below)
+    private static final List<String> FORMS = List.of("vassal_katana__white_tiger_katana", "vassal_katana__siderite_katana");
     /** The lore each one carries as a real part of the mesh (the painted inlay is in the skin, so it is not a part). */
     private static final java.util.Map<String, List<String>> LORE = java.util.Map.of(
             "vassal_katana__white_tiger_katana", List.of("menuki", "tassel", "kashira_gem"),
@@ -44,7 +46,7 @@ class HeroKatanasTest {
     }
 
     private static Path thin(String id) {
-        return id.equals(HELL) ? MESHES.resolve("up/classic_thin/" + id + ".txt") : MESHES.resolve("classic_thin/" + id + ".txt");
+        return id.equals(HELL) ? OLD.resolve("weapon_meshes/up/classic_thin/" + id + ".txt") : OLD.resolve("weapon_meshes/classic_thin/" + id + ".txt");
     }
 
     private static Path skin(String id, String suffix) {
@@ -52,7 +54,7 @@ class HeroKatanasTest {
     }
 
     private static Path thinSkin(String id, String suffix) {
-        return id.equals(HELL) ? SKINS.resolve("up/classic_thin/" + id + suffix + ".png") : SKINS.resolve("classic_thin/" + id + suffix + ".png");
+        return id.equals(HELL) ? OLD.resolve("textures/entity/weapon/up/classic_thin/" + id + suffix + ".png") : OLD.resolve("textures/entity/weapon/classic_thin/" + id + suffix + ".png");
     }
 
     /** {body quads, glow quads}. */
@@ -131,12 +133,12 @@ class HeroKatanasTest {
 
     @Test
     void the461ThinnedBladesAreTheControl() throws IOException {
-        // the negative control for the two checks above: the meshes of 4.61.0 (kept in classic_thin) fail at least one of them in 5 of the 6 cases (Hellblaze was a katana already, only its guard was wide)
+        // the negative control for the two checks above: the meshes of 4.61.0 (kept in classic_thin) fail at least one of them in all but at most one case (Hellblaze was a katana already, only its guard was wide)
         int fail = 0;
         for (String id : all()) {
             if (bladeOverLength(thin(id)) > 1.0 / 25.0 || outlineOverLength(thin(id)) > 1.0 / 13.0) fail++;
         }
-        assertTrue(fail >= 5, fail + " of 6 old meshes are wide");
+        assertTrue(fail >= all().size() - 1, fail + " of " + all().size() + " old meshes are wide");
     }
 
     @Test
@@ -148,12 +150,12 @@ class HeroKatanasTest {
             for (Path p : keep) if (!Files.isRegularFile(p) || Files.size(p) == 0) missing.add(p.toString());
             assertTrue(!Files.readString(mesh(id)).equals(Files.readString(thin(id))), id + ": the mesh is identical to the 4.61.0 copy");
             if (!id.equals(HELL)) {                                                                       // the file before 4.61.0 stays too (the classicVassalForms setting draws it)
-                for (Path p : new Path[]{MESHES.resolve("classic_vassal/" + id + ".txt"), SKINS.resolve("classic_vassal/" + id + ".png"), SKINS.resolve("classic_vassal/" + id + "_glow.png")})
+                for (Path p : new Path[]{OLD.resolve("weapon_meshes/classic_vassal/" + id + ".txt"), OLD.resolve("textures/entity/weapon/classic_vassal/" + id + ".png"), OLD.resolve("textures/entity/weapon/classic_vassal/" + id + "_glow.png")})
                     if (!Files.isRegularFile(p) || Files.size(p) == 0) missing.add(p.toString());
             }
         }
         for (String id : List.of(HELL + "_lod", "hellblaze_the_demon_sin__saya")) {
-            for (Path p : new Path[]{MESHES.resolve("up/classic_thin/" + id + ".txt"), SKINS.resolve("up/classic_thin/" + id + ".png"), SKINS.resolve("up/classic_thin/" + id + "_glow.png")})
+            for (Path p : new Path[]{OLD.resolve("weapon_meshes/up/classic_thin/" + id + ".txt"), OLD.resolve("textures/entity/weapon/up/classic_thin/" + id + ".png"), OLD.resolve("textures/entity/weapon/up/classic_thin/" + id + "_glow.png")})
                 if (!Files.isRegularFile(p) || Files.size(p) == 0) missing.add(p.toString());
         }
         assertEquals(List.of(), missing, "the 4.61.0 copy of a remodelled hero katana is gone");
@@ -186,6 +188,24 @@ class HeroKatanasTest {
             else if (l.startsWith("q ") || l.startsWith("qn ")) break;
         }
         return new String[]{place, glow, orient, grip};
+    }
+
+    @Test
+    void theWeaponkitRemakesKeepTheOldLookAndTheSameSpot() throws IOException {
+        List<Path> kept = new ArrayList<>();
+        try (var files = Files.list(OLD.resolve("weapon_meshes/classic_katana"))) {
+            files.forEach(kept::add);
+        }
+        assertEquals(17, kept.size());
+        for (Path old : kept) {
+            String name = old.getFileName().toString();
+            assertTrue(Files.isRegularFile(OLD.resolve("textures/entity/weapon/classic_katana/" + name.replace(".txt", ".png"))), name);
+            String id = name.replace(".txt", "");
+            for (String part : List.of("saya", "hilt")) assertTrue(Files.isRegularFile(MESHES.resolve("sheath/" + id + "__" + part + ".txt")), id + " has no sheath " + part);
+            assertTrue(Files.isRegularFile(SKINS.resolve("sheath/" + id + "__saya.png")), id);
+            assertEquals(header(old)[0], header(MESHES.resolve(name))[0], name + ": the place line moved");
+            assertTrue(!Files.readString(old).equals(Files.readString(MESHES.resolve(name))), name);
+        }
     }
 
     @Test

@@ -1,16 +1,16 @@
 {
  "legendary_bow": {
   "tp_left": {
-   "arm": 0.245,
+   "arm": 0.246,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.009
+   "float": 0.019
   },
   "tp_right": {
-   "arm": 0.245,
+   "arm": 0.246,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.009
+   "float": 0.019
   }
  },
  "legendary_bow__arrow_shower": {
@@ -519,114 +519,114 @@
  },
  "legendary_bow_curse": {
   "tp_left": {
-   "arm": 0.255,
+   "arm": 0.264,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.007
+   "float": 0.018
   },
   "tp_right": {
-   "arm": 0.255,
+   "arm": 0.264,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.007
+   "float": 0.018
   }
  },
  "legendary_bow_curse_pull1": {
   "tp_left": {
-   "arm": 0.247,
-   "body": 0.167,
+   "arm": 0.272,
+   "body": 0.179,
    "extra": 0.0,
-   "float": 0.003
+   "float": 0.02
   },
   "tp_right": {
-   "arm": 0.247,
-   "body": 0.245,
+   "arm": 0.272,
+   "body": 0.289,
    "extra": 0.0,
-   "float": 0.003
+   "float": 0.02
   }
  },
  "legendary_bow_curse_pull2": {
   "tp_left": {
-   "arm": 0.242,
-   "body": 0.127,
+   "arm": 0.194,
+   "body": 0.249,
    "extra": 0.0,
-   "float": 0.011
+   "float": 0.019
   },
   "tp_right": {
-   "arm": 0.242,
-   "body": 0.316,
+   "arm": 0.194,
+   "body": 0.27,
    "extra": 0.0,
-   "float": 0.011
+   "float": 0.019
   }
  },
  "legendary_bow_curse_pull3": {
   "tp_left": {
-   "arm": 0.25,
-   "body": 0.106,
+   "arm": 0.206,
+   "body": 0.303,
    "extra": 0.0,
-   "float": 0.011
+   "float": 0.019
   },
   "tp_right": {
-   "arm": 0.25,
-   "body": 0.356,
+   "arm": 0.206,
+   "body": 0.255,
    "extra": 0.0,
-   "float": 0.011
+   "float": 0.019
   }
  },
  "legendary_bow_pull1": {
   "tp_left": {
-   "arm": 0.312,
+   "arm": 0.27,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.007
+   "float": 0.019
   },
   "tp_right": {
-   "arm": 0.312,
+   "arm": 0.27,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.007
+   "float": 0.019
   }
  },
  "legendary_bow_pull2": {
   "tp_left": {
-   "arm": 0.286,
+   "arm": 0.311,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.007
+   "float": 0.019
   },
   "tp_right": {
-   "arm": 0.286,
+   "arm": 0.311,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.007
+   "float": 0.019
   }
  },
  "legendary_bow_pull3": {
   "tp_left": {
-   "arm": 0.274,
+   "arm": 0.368,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.007
+   "float": 0.019
   },
   "tp_right": {
-   "arm": 0.274,
+   "arm": 0.368,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.007
+   "float": 0.019
   }
  },
  "legendary_shield": {
   "tp_left": {
-   "arm": 0.768,
+   "arm": 0.782,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.01
+   "float": 0.092
   },
   "tp_right": {
-   "arm": 0.768,
+   "arm": 0.798,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.01
+   "float": 0.091
   }
  },
  "legendary_shield__chimera_viper_shield": {
@@ -771,16 +771,16 @@
  },
  "legendary_spear": {
   "tp_left": {
-   "arm": 0.251,
+   "arm": 0.23,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.023
+   "float": 0.036
   },
   "tp_right": {
-   "arm": 0.251,
+   "arm": 0.23,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.023
+   "float": 0.036
   }
  },
  "legendary_spear__bruenack": {
@@ -925,16 +925,16 @@
  },
  "legendary_sword": {
   "tp_left": {
-   "arm": 0.129,
+   "arm": 0.174,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.023
+   "float": 0.024
   },
   "tp_right": {
-   "arm": 0.129,
+   "arm": 0.174,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.023
+   "float": 0.024
   }
  },
  "legendary_sword__assassin_sword": {
@@ -1051,16 +1051,16 @@
  },
  "legendary_sword__wind_king_katana": {
   "tp_left": {
-   "arm": 0.262,
+   "arm": 0.264,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.03
+   "float": 0.017
   },
   "tp_right": {
-   "arm": 0.262,
+   "arm": 0.264,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.03
+   "float": 0.017
   }
  },
  "legendary_sword_curse": {
@@ -1077,32 +1077,18 @@
    "float": 0.023
   }
  },
- "sz/vassal_projectile": {
-  "tp_left": {
-   "arm": 0.252,
-   "body": 0.0,
-   "extra": 0.0,
-   "float": 0.019
-  },
-  "tp_right": {
-   "arm": 0.252,
-   "body": 0.0,
-   "extra": 0.0,
-   "float": 0.019
-  }
- },
  "vassal_axe": {
   "tp_left": {
    "arm": 0.258,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.032
+   "float": 0.035
   },
   "tp_right": {
    "arm": 0.258,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.032
+   "float": 0.035
   }
  },
  "vassal_axe__curse_axe": {
@@ -1163,16 +1149,16 @@
  },
  "vassal_book": {
   "tp_left": {
-   "arm": 0.262,
+   "arm": 0.161,
    "body": 0.0,
-   "extra": 0.2,
-   "float": 0.043
+   "extra": 0.195,
+   "float": 0.012
   },
   "tp_right": {
-   "arm": 0.279,
+   "arm": 0.251,
    "body": 0.0,
-   "extra": 0.158,
-   "float": 0.031
+   "extra": 0.2,
+   "float": 0.007
   }
  },
  "vassal_book__animal_needle_book": {
@@ -1233,16 +1219,16 @@
  },
  "vassal_carriage": {
   "tp_left": {
-   "arm": 0.289,
+   "arm": 0.328,
    "body": 0.0,
-   "extra": 0.126,
-   "float": 0.056
+   "extra": 0.107,
+   "float": 0.096
   },
   "tp_right": {
-   "arm": 0.289,
+   "arm": 0.328,
    "body": 0.0,
-   "extra": 0.126,
-   "float": 0.056
+   "extra": 0.107,
+   "float": 0.096
   }
  },
  "vassal_carriage__filolial_carriage": {
@@ -1303,16 +1289,16 @@
  },
  "vassal_chain": {
   "tp_left": {
-   "arm": 0.144,
+   "arm": 0.252,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.025
+   "float": 0.03
   },
   "tp_right": {
-   "arm": 0.144,
+   "arm": 0.252,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.025
+   "float": 0.03
   }
  },
  "vassal_chain__drowsy_chain": {
@@ -1401,16 +1387,16 @@
  },
  "vassal_fan": {
   "tp_left": {
-   "arm": 0.097,
+   "arm": 0.239,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.002
+   "float": 0.02
   },
   "tp_right": {
-   "arm": 0.097,
+   "arm": 0.239,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.002
+   "float": 0.02
   }
  },
  "vassal_hammer": {
@@ -1418,41 +1404,41 @@
    "arm": 0.248,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.03
+   "float": 0.034
   },
   "tp_right": {
    "arm": 0.248,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.03
+   "float": 0.034
   }
  },
  "vassal_harpoon": {
   "tp_left": {
-   "arm": 0.243,
+   "arm": 0.258,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.028
+   "float": 0.033
   },
   "tp_right": {
-   "arm": 0.243,
+   "arm": 0.258,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.028
+   "float": 0.033
   }
  },
  "vassal_instrument": {
   "tp_left": {
-   "arm": 0.249,
+   "arm": 0.333,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.023
+   "float": 0.059
   },
   "tp_right": {
-   "arm": 0.249,
+   "arm": 0.333,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.023
+   "float": 0.059
   }
  },
  "vassal_instrument__grilled_fish_horn": {
@@ -1527,16 +1513,16 @@
  },
  "vassal_katana__sakura_stone_katana": {
   "tp_left": {
-   "arm": 0.24,
+   "arm": 0.248,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.017
   },
   "tp_right": {
-   "arm": 0.24,
+   "arm": 0.248,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.017
   }
  },
  "vassal_katana__siderite_katana": {
@@ -1555,16 +1541,16 @@
  },
  "vassal_katana__soul_eater_katana": {
   "tp_left": {
-   "arm": 0.246,
+   "arm": 0.25,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.017
   },
   "tp_right": {
-   "arm": 0.246,
+   "arm": 0.25,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.017
   }
  },
  "vassal_katana__white_tiger_katana": {
@@ -1583,16 +1569,16 @@
  },
  "vassal_mirror": {
   "tp_left": {
-   "arm": 0.253,
+   "arm": 0.259,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.025
+   "float": 0.023
   },
   "tp_right": {
-   "arm": 0.253,
+   "arm": 0.259,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.025
+   "float": 0.023
   }
  },
  "vassal_mirror__envious_glass": {
@@ -1679,6 +1665,20 @@
    "float": 0.02
   }
  },
+ "vassal_projectile": {
+  "tp_left": {
+   "arm": 0.26,
+   "body": 0.0,
+   "extra": 0.0,
+   "float": 0.017
+  },
+  "tp_right": {
+   "arm": 0.26,
+   "body": 0.0,
+   "extra": 0.0,
+   "float": 0.017
+  }
+ },
  "vassal_projectile__chakram": {
   "tp_left": {
    "arm": 0.195,
@@ -1737,16 +1737,16 @@
  },
  "vassal_scythe": {
   "tp_left": {
-   "arm": 0.261,
+   "arm": 0.262,
    "body": 0.0,
-   "extra": 0.079,
-   "float": 0.057
+   "extra": 0.0,
+   "float": 0.029
   },
   "tp_right": {
-   "arm": 0.261,
+   "arm": 0.262,
    "body": 0.0,
-   "extra": 0.079,
-   "float": 0.057
+   "extra": 0.0,
+   "float": 0.029
   }
  },
  "vassal_scythe__demon_dragon_scythe": {
@@ -1807,15 +1807,15 @@
  },
  "vassal_sewing_set": {
   "tp_left": {
-   "arm": 0.327,
+   "arm": 0.238,
    "body": 0.0,
-   "extra": 0.044,
+   "extra": 0.0,
    "float": 0.012
   },
   "tp_right": {
-   "arm": 0.327,
+   "arm": 0.238,
    "body": 0.0,
-   "extra": 0.044,
+   "extra": 0.0,
    "float": 0.012
   }
  },
@@ -1863,16 +1863,16 @@
  },
  "vassal_staff": {
   "tp_left": {
-   "arm": 0.253,
+   "arm": 0.261,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.028
   },
   "tp_right": {
-   "arm": 0.253,
+   "arm": 0.261,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.028
   }
  },
  "vassal_staff__archmage_staff": {
@@ -1933,16 +1933,16 @@
  },
  "vassal_whip": {
   "tp_left": {
-   "arm": 0.266,
+   "arm": 0.254,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.038
+   "float": 0.027
   },
   "tp_right": {
-   "arm": 0.266,
+   "arm": 0.254,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.038
+   "float": 0.027
   }
  },
  "vassal_whip__hourglass_whip": {

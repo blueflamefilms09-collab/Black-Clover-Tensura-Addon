@@ -1,0 +1,6 @@
+{"name": "Cinder Sage AFTER (proposal): skin, hair, burning robe, last book, censer, hearthwood crook",
+ "skin": "../model/cinder_sage.png",
+ "pose": {"arm_r": [40, 6, 0], "arm_l": [22, 14, 0]},
+ "pieces": [{"geo": "../model/cinder_sage_parts.geo.json", "tex": "../model/cinder_sage_parts.png", "glow": "../model/cinder_sage_parts_glow.png"},
+            {"geo": "../model/cinder_sage_armour.geo.json", "tex": "../model/cinder_sage_armour.png", "glow": "../model/cinder_sage_armour_glow.png"}],
+ "weapons": [{"hand": "r", "mesh": "../model/hearthwood_crook.txt", "tex": "../model/hearthwood_crook.png", "glow": "../model/hearthwood_crook_glow.png", "length": 2.2, "grip": 0.28, "tilt": 44, "twist": -65}]}

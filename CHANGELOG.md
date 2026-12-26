@@ -1,5 +1,334 @@
 # Changelog
 
+## 7.54.0: Classic Looks is now an optional add-on
+
+- **REPLACED:** the old weapon, relic and follower looks are no longer in the main jar. They are in a second jar, `anime-classic-looks`, in the same release. Nothing is deleted.
+- **NEW:** the add-on "Anime Multiverse: Classic Looks" (1,670 old models, skins and effects). Put it next to the main mod and the old-look settings work as before; a server does not need it.
+- **KEPT:** every new look, all skills, damage, items and worlds. Without the add-on an old-look setting shows the new look and says so once in the log.
+- **SETTINGS that need the add-on:** `models.classicHeroWeaponModels`, `models.classicFollowerWeapons`, `vassalForms.classic`, `classicStyleWave2`, `classicStyleWave3`, `classicKatanas`, the Lord weapons' `classicModels`, Greed's old hands, `followers.remade` = off.
+- **COST:** the main mod loads fewer files; nothing new per tick, no packets.
+
+## 7.53.0: Grimoires and Gacha followers, the big update
+
+**Gacha followers**
+- **NEW:** 21 followers have new looks, weapons of their own and standing poses; the bows are held and drawn like an archer's.
+- **NEW:** 104 follower skills have new icons; the Unique and Ultimate ones move, and the ability keys show the moving icon of the attack you scrolled to for three follower skills.
+- **NEW:** the followers' big moves are flowing magic with sounds of their own (Path of Totality, Hollow Firmament, Ragnarok Hunt, Sword Rain, Palace Garden, White Hunt, The Tree Still Stands ...).
+- **REPLACED:** the older looks, icons and effects of those followers. Settings bring them back: `followers.newLooks`, `followers.remade`, `followers.newEffects`, `skillIcons.newFollowerIcons`.
+- **NEW:** game rule `animeMultiverseFollowerTrees` (true): the World-Tree Guardian's tree grows from real blocks for a moment.
+
+**Grimoires**
+- **NEW:** the open book shows the spell you chose, with its own page: every spell of all 105 magics. Mixed books make their own pages.
+- **NEW:** the Briar spells are real 3D models; mixed magics cast named spells built from both parents (all 105 magics).
+- **NEW:** fire and water magics are never mixed in a new grimoire. Advancement "Every Spell Has a Page".
+- **REPLACED:** the flat Briar pieces and the old shapes of the mixed spells. `visual.solidSpells`, `visual.solidMixes`, `visual.spellPages` in `anime_multiverse/grimoire-client.toml` and the server setting `wizard.namedMixedSpells` bring them back.
+
+- **KEPT:** damage, cost, cooldowns, cards, Time Magic, old grimoires in old worlds.
+- **SIZE:** the release jar is packed tighter by the build (`tools/size/shrink_jar.py`): the same files and the same pixels, a smaller download. A jar over 500 MB no longer gets released.
+- **ADMIN:** `/multiverse gacha effect <move>`, `/multiverse gacha card <player> <card>`, `/anime_multiverse grimoire turn <player> <page>`, `/anime_multiverse grimoire book <player>`.
+- **COST:** drawn on the player's computer only: a big follower move at most about 2,000 faces, 12 at once; an open book at most 810. No new packets per tick, nothing new on the server per tick.
+- **CAVEAT:** not in yet: the new look for all spells at the quality of the follower moves (Time Magic, Sealing Magic and three mixed spells exist as films), and the skill kits of the five newest cards. Models, pictures and sounds were made by scripts.
+
+## 7.52.0: The hall has guests
+
+- **NEW:** Miren, Asta and Noelle can wait in Veldanava's hall instead of the dragon. They stand behind the stone table with their hands on it, greet you with a wave, follow your pointer with their head, blink, tap the table, look up at the moon, stretch, and their hair moves. Miren's cards float around her.
+- **NEW:** the hall can offer relics and grimoires, not only skills. Relics show the road they lead to, grimoires their kingdom and magic.
+- **NEW:** the relic vaults of the dungeon use the hall. When a vault shows its relics, everybody inside gets a line in chat, "Open the hall to choose your relic"; touching a pedestal opens the same hall. Which of the four waits there depends on the vault.
+- **NEW:** advancement "They Kept a Stand for You" (dungeon tab): choose a relic in the hall.
+- **REPLACED:** touching a vault's pedestal took its relic at once; now it opens the hall. `relicHall = false` in `anime_multiverse/labyrinth-mega-theme-server.toml` brings the old way back.
+- **KEPT:** the vault's rules: one relic per vault for the whole team, the first choice counts, the others crumble, the catastrophe, the next road. The dragon and his skills after Nameless are the same.
+- **FIXED:** "Great fight!" was too dark to read. The dragon stands a little lower, so his horns are not cut off when he looks up.
+- **ADMIN:** `/multiverse menu hall_miren`, `hall_asta`, `hall_noelle` (skills, really given), `hall_grimoires`, `hall_relics` (a look only, nothing is given, a different host each time); `/multiverse hall_grimoires <players> [veldanava|miren|asta|noelle]` opens the hall with three grimoires and gives the chosen one. Players: `/anime_multiverse_hall` (what the chat line runs).
+- **COST:** one packet of about 200 bytes when a hall opens, one per choice; one small entry per player who has it open; nothing per tick. On the looking player's computer at most about 2,000 squares a frame with a guest, less than with the dragon.
+- **CAVEAT:** grimoires are not handed out anywhere in play yet; the owner decides where. The three guests are the approved skins and models, cut into moving parts by a script. A whole team in one vault was not tested with real players.
+
+## 7.51.0: Veldanava's hall comes alive
+
+- **NEW:** the hall boots up. It starts dark, two eyes open, the candles light one by one, he raises his head and beats his wings open, then the stands rise. 3.7 seconds; a click or any key skips it.
+- **NEW:** he has wings now and does not stand still while you choose: he breathes smoke through his nostrils, drums his claws on the throne, sneezes smoke, shakes his wings, yawns and tilts his head.
+- **NEW:** music and sounds for the hall (own calm loop of 66 seconds, 12 quiet effects). Two buttons at the top right turn each of them on, quiet or off.
+- **NEW:** `/multiverse menu` opens the mod's menus without the fight, item or skill that normally leads to them.
+- **REPLACED:** the Minecraft sounds the hall borrowed before.
+- **KEPT:** the hall's look, its skills, its rules and every setting.
+- **ADMIN:** `/multiverse menu` (a list you can click), `/multiverse menu <name> [player]`, permission 2. 32 menus, for example `veldanava`, `gacha`, `soul_forge`, `beast_will`, `pact`, `meditation`. They are the real menus: what you take or buy in one counts.
+- **SETTINGS:** `hallMusic` and `hallSounds` (0 off, 1 quiet, 2 on) in `anime_multiverse/gachastar-client.toml`.
+- **COST:** only on the computer of the player who has the hall open: at most about 3,300 squares a frame, one music stream. `/multiverse menu` sends one packet of at most 34 bytes. Nothing per tick on the server.
+- **CAVEAT:** pictures, dragon and sounds were made by scripts (Blender for the models). A menu that needs its place or its owner (dungeon map, companion talk, tower questions) is not in the list.
+
+## 7.50.0: One dungeon for the whole server, and one name
+
+- **NEW:** the Mega-Dungeon is one place for everybody. Before, every team and every solo player got a private copy of all floors that was never deleted, so a public server's world folder grew with every new visitor. Now all players walk the same floors, at most 200 on each of the two roads.
+- **NEW:** a floor nobody has stood on for 30 minutes is fresh for the next visitor: rooms, chests, puzzles, stairs goals, boss, door, relic vault. On a floor that is never empty the chests, puzzles and free rooms come back at the same pace.
+- **NEW:** game rule `animeMultiverseFloorRenewMinutes` (30, 0 = never) and server settings `oneDungeon`, `oneDungeonFloors` in `anime_multiverse/labyrinth-mega-party-server.toml`.
+- **REPLACED:** the private copies. `oneDungeon = false` brings them back. The old copies stay on disk until an admin removes them.
+- **REPLACED:** the old name "nusmp" in everything players and admins see: game rules (`nusmpX` is now `animeMultiverseX`), settings files (folder `nusmp` is now `anime_multiverse`), two commands, the balance log and the built-in data pack. Your settings and game rules are carried over at the first start; nothing is reset.
+- **KEPT:** a floor's relic, its boss item and its Metal Vessel go to each player once. Teams still share quests, loot and the leader's floor. Internal save names keep the old word so that old worlds load.
+- **FIXED:** one visual settings file (God Fist upgrade) was moved at every start and lost its values.
+- **ADMIN:** `/multiverse mega party lanes freeall` (says how much the old copies take), `freeall delete` or `freeall archive` (at the next start), `/multiverse mega party renew` (the floor you stand on is fresh now).
+- **COST:** once a second one floor lookup for each player in the dungeon; no packets, no chunk loads. Both roads full: about 200 MB on disk for any number of players (estimate).
+- **CAVEAT:** scripts and command blocks that use the old game rule names must use the new ones. Not tested with real players: a boss floor after its second kill, and two teams on one floor.
+
+## 7.49.0: Veldanava's hall
+
+- **NEW:** after you beat Nameless, King of the Dead, the skill choice opens as a hall: Veldanava stands over the broken throne and holds out 2 to 5 stands, each with one skill. His head and neck follow your mouse, he breathes and blinks, looks at the skill you choose, then lowers his head and hands it to you.
+- **NEW:** the skills fit the difficulty you play on (mode ladder): 2 on Normal, 3 on Trial and Purgatory, 4 on Abyss and Hell, each from its own list. Skills you already have are left out. They are saved: closing the screen or logging in again shows the same ones.
+- **NEW:** great fight: if you did not die in the fight and dealt at least your equal share of his health (alone: just do not die), one more stand holds a skill of the next harder list. On Hell that is Magic Darkness Transform. Advancement "He Stayed to Watch".
+- **NEW:** 11 Tensura skills can be won: Paralysis, Shadow Bind, Darkness Cannon, Corrosion, Black Flame, Hellfire, Gravity Domination, Ultraspeed Regeneration, Infinite Regeneration, Reaper, Magic Darkness Transform.
+- **REPLACED:** the list of 18 skills. Server setting `skillsByDifficulty = false` (`nusmp/nusmp-nameless-boss-server.toml`) brings the old screen and its list back.
+- **KEPT:** one skill for each pick, how many picks a win gives, the sceptre chance, and picks you had not used yet.
+- **FIXED:** a pick was lost when you had too few magicules to learn the skill (Tensura asks magicules for learning). Now you keep it, and the hall tells you.
+- **ADMIN:** `/multiverse nameless_boss grantpick <player> [0-4] [great]` (0 Normal to 4 Hell), `menu <player>`, `clearpicks <player>`.
+- **COST:** one small packet (about 30 bytes) when the hall opens and after each choice; nothing per tick. Only the player looking at it draws it: about 1,700 squares a frame.
+- **CAVEAT:** the hall and the dragon were modelled in Blender by a script. With the mode ladder switched off everybody counts as Normal.
+
+## 7.48.0: The Soul Forge
+
+- **NEW:** using a Soul Forge opens its own screen. Your Unique Skills that have an Ultimate stand on the left with their mastery; you choose which one to change. Three lines of light show what is there and what is missing: mastery, your soul, and the offering.
+- **NEW:** you can give a part of your soul to a Genesis Core on the screen, as long as you carry an empty core (using the core in the hand still works).
+- **NEW:** when everything is there the lines light up and the anvil becomes the button. The light gathers, the hammer falls, violet turns to gold and the Ultimate stands there. Advancement pop-ups wait until you close the screen.
+- **FIXED:** God of Avatars. Its check was the wrong way round since 22 December: a player who met every condition was refused, and a player who did not could get it for the price. Now it needs what it says: Creator of Avatars mastered, every unlock of the Avatar Cloud, 2,000,000 maximum magicules and one avatar that evolved twice. Players who already have the skill keep it.
+- **REPLACED (look only):** the chat lines at the forge. Server setting `soulForgeScreen = false` (`nusmp/nusmp-avatar-soulforge-server.toml`) brings them back.
+- **KEPT:** all prices, offerings and other rules, the hint away from the forge, the old creation screens (still switched off).
+- **CHECKED:** in the real game: missing, soul given, ready, forged, a second skill, the scrolled list, small and tall windows.
+- **CAVEAT:** the pictures were drawn by a script. Not tested: the sounds, the movement, and several players at once.
+- **ADMIN:** `/skilltest forge <player> open` opens the screen anywhere; `/skilltest forge <player>` gives a soul core and the offerings.
+- **COST:** one small packet when the block is used and per press (at most four presses a second); nothing per tick. Only the player with the screen open draws it: about 700 faces a frame.
+
+## 7.47.0: Books after the anime
+
+- **REPLACED (look only):** the covers of 44 named owners' grimoires are drawn after their own books in the anime, and Rades has a thinner book. The left page of every magic is one new engraved drawing; sword, anti-magic, sand, time, dream, ash, cotton and game have new motifs, on the cover too. Client setting `visual.greatCovers = false` (`nusmp/nusmp-grimoire-client.toml`) shows the covers and pages from before, without the light.
+- **NEW:** the metal on a redrawn cover stands up from the leather, and a soft light in the colour of its magic lies round every book.
+- **NEW:** a mixed magic gets a sign of its own, made from both magics. All 5,460 pairs look different. Advancement "A Sign of Its Own".
+- **KEPT:** all magics, spells and pages, the page turning, opening and closing, the shapes of the other books, Julius's spinning book, and the Time Magic effects.
+- **ADMIN:** `/anime_multiverse grimoire book <player> <magic> [second magic]`, `/anime_multiverse grimoire canon <player> <owner>`.
+- **COST:** at most 730 faces for each open book within 24 blocks (28 more than before), and at most 139 MB of book pictures in video memory. No packets, entities or server work.
+- **CAVEAT:** the covers and drawings were made by a script. Not tested: shader packs, many players with open books, and a real graphics card.
+
+## 7.46.0: The new Gacha menu
+
+- **REPLACED (look only):** the Unlimited Gacha menu is new: The Gate, Followers, Prizes and an ability sheet for every card. Blue for the Unique, prism colours for the Ultimate. The guarantees, the rolls left, the magicule and the price of a roll are all on the first page. Client setting `gachaNewMenu = false` (`nusmp/nusmp-gachastar-client.toml`) shows the old menu.
+- **NEW:** a roll from the menu plays a show: the gate spins, a star falls and changes colour up to your best win, then every win steps out. Followers, relics, weapons, cores, Beast Wills and all other modded prizes get it; basic Minecraft items only appear in the results. Click = next, hold or Esc = skip.
+- **NEW:** weapons and other prizes are shown as their real 3D model, turning slowly: a weapon as a hand holds it, a worn relic (cape, hat, coat, necklace, belt) upright. Charms whose model is only small floating bits, and items without a model of their own, show the item as thick as it is in a hand.
+- **NEW:** soft sounds for the gate, the star and each rarity, and music in the menu. Two buttons at the top make the sounds and the music quiet or silent. A roll with the skill key plays the sound of your best win too.
+- **REMOVED:** the yellow "WORK IN PROGRESS" tape on the 30 newer cards. They can be won and collected; their Summon button says "Coming soon" until they have their own looks and skills (server setting `gachaWipCards = false` lets them be summoned now, with the shared looks).
+- **KEPT:** the cards and their art, all odds, prices, limits, guarantees, summon, recall, orders, Open Density, the prize list, and the star and card strip of a roll made with the skill key. `gachaStarReduced = true` skips the show.
+- **CHECKED:** in the real game: every page, every step of the show, 26 prizes, a real ten-roll, small and tall windows.
+- **CAVEAT:** the sounds, the movement and several players at once were not tested in the game.
+- **ADMIN:** `/multiverse gacha show <player> <0-8>` plays the show for one prize of that rarity; nothing is paid or given.
+- **COST:** only the player with the menu open: at most about 3,500 faces per frame and one card picture loaded per frame. No extra packets; the roll packet now also carries the won items (at most ten).
+
+## 7.45.0: Four attuned relics
+
+- **CHANGED:** a player can keep 4 relics attuned at once (it was 3). Dungeon relics can also have 4 attuned, but still only 2 of those work at the same time.
+- **NEW (admin):** the server setting `relics.maxAttuned` (1 to 10) in `nusmp/nusmp-relicpower-server.toml`. 3 is the old limit. Mobs and avatars that carry relics use the same number.
+- **KEPT:** the five-second ritual, `/unattune`, the Unbinding Seal, and the limit of 2 attuned powers with `/meditate`.
+
+## 7.44.0: The new grimoires
+
+- **REPLACED (look only):** the open grimoire is a new book for 105 magics, in nine shapes, with a smooth opening and turning pages. The clover on it follows the leaves: stars for a four-leaf book, smoke for a five-leaf one. Client setting `visual.cloverGrimoires = false` (`nusmp/nusmp-grimoire-client.toml`) shows the older book.
+- **REPLACED (look only):** 72 covers are drawn again, 30 books have colours that fit their magic better, and the stars are brighter. Client setting `visual.greatCovers = false` shows the covers and colours from before.
+- **NEW:** every player's copy of a book has its own wear and small differences. Server setting `uniqueLooks = false` turns it off.
+- **NEW:** client setting `visual.openGrimoireSize` (0.25 to 1.0). The open book is half as big as the full size by default.
+- **KEPT:** all spells, pages, grimoire items, the book at the hip and every older cover.
+- **TESTS:** the check that a Reset Scroll keeps your grimoire now tests the real thing, and a slow download site no longer stops the server test.
+- **ADMIN:** `/multiverse grimoire canon <player> <book>`, `/anime_multiverse grimoire book <player> <magic>`, `/anime_multiverse grimoire condition <player> <pristine|handled|worn|ruined|own>`.
+- **COST:** at most 700 faces for each open book within 24 blocks, and at most 128 book pictures (about 56 MB) in video memory. No packets, entities or server work.
+- **CHECKED:** the real game with TR Nightmares installed: eight books on the hip, opening, turning pages, changing spell and closing, by day and night, in the hand and in the inventory.
+- **CAVEAT:** the shapes were made in Blender, the covers were drawn by a script. Not tested: shader packs, many players with open books, and the book while sitting, swimming or flying.
+
+## 7.43.5: Borrowed avatar skills go back, all of them
+
+- **FIXED:** some skills hand out a second one when they are learned (Seeker gives Law Manipulation, Oppressor gives Gravity Manipulation, Martial Master gives Heavenly Eye). A player who borrowed such a skill from an avatar through Projection or Possession kept that second skill for good, and so did an avatar that got one through Power Lending. Everything the lending added goes back now.
+- **KEPT:** which skills are lent, and skills a player already had before the lending. Extra skills players kept from older versions are not taken away.
+- **TESTS:** the server test tries once more, and saves what every Java process was doing, when the server hangs before its first line. Nothing in the game changes from this.
+- **ADMIN:** nothing new; `/skilltest revoke <player> <skill>` takes an extra skill away by hand.
+- **COST:** two reads of the player's skill list when a lending starts, nothing per tick, nothing extra is sent.
+- **CAVEAT:** checked by the server test, not with a real player in the game.
+
+## 7.43.4: The game starts again next to TR Nightmares
+
+- **FIXED:** 7.43.2 and 7.43.3 stopped the game at start-up when TR Nightmares was installed ("Failed to create mod instance. ModID: tensura"). The moving attack icons and TR Nightmares both took over the same call in Tensura, and only one mod can do that. Ours now works on top of whatever the other mod draws.
+- **FIXED, same kind:** the hook that shortens the skill list for the one Grimoire skill works the same way now, so it cannot clash with another mod like that.
+- **KEPT:** the moving attack icons, their settings, the Grimoire list and everything else.
+- **ADMIN:** nothing new.
+- **COST:** the same as before. Nothing is sent.
+- **CHECKED:** the real game with TR Nightmares 1.0.6.6 and Tensura 2.0.1.5: it starts, the icons move, the skill menu opens. Not checked with every other mod of a big pack.
+
+## 7.43.3: Moving attack icons, and a tail that fits when you crawl
+
+- **REPLACED (approved by the owner):** the ability keys show the moving icon of the attack you scrolled to, for Oath of the First Light, Phoenix Covenant and Pack Alpha (21 attacks). On by default; it takes the place of the still icons of 7.43.2, which were off. Client setting `skillIcons.movingAttackIcons = false` shows the skill's own icon again.
+- **FIXED:** the tip of the Black Cat tail touched the ceiling while crawling in a one block gap; it lies a little lower now, also while swimming and gliding.
+- **KEPT:** the still attack icons show when icon animations are off (`skillIcons.animate = false`). Every other icon, tail pose and setting is the same. The setting `skillIcons.attackIcons` of 7.43.2 is no longer read.
+- **ADMIN:** nothing new; `/skilltest grant <player> dawn_oath_of_first_light` (or `ember_phoenix_covenant`, `winter_pack_alpha`) and `/blackcat race <player> 1..6`.
+- **COST:** each moving icon on the screen uploads one 32 x 32 picture every 3 ticks on the player's own computer. Nothing is sent.
+- **CAVEAT:** the moving icon of these three skills themselves now shows only in the skill menu. How the tail feels in motion and two real players were not tested.
+
+## 7.43.2: Attack icons on the ability keys, as an option
+
+- **NEW, off by default:** the ability keys can show the icon of the attack you scrolled to, for Oath of the First Light, Phoenix Covenant and Pack Alpha (21 attacks). Client setting `skillIcons.attackIcons = true`.
+- **KEPT:** the ability keys show the moving icons, as before.
+- **ADMIN:** `/skilltest grant <player> dawn_oath_of_first_light` (or `ember_phoenix_covenant`, `winter_pack_alpha`) gives a skill to try it with.
+- **COST:** two lookups per ability key a frame on the player's own computer. Nothing is sent.
+- **CAVEAT:** while it is on, the moving icon of these three skills shows only in the skill menu.
+
+## 7.43.1: The Black Cat tail behaves
+
+- **FIXED:** the Black Cat tail jerked, because every extra drawing of the player (the portrait on the display, the inventory) pushed it. It now moves once per game tick.
+- **FIXED:** the tail went through the mount while you ride; it lies over its back now. While you swim, crawl or glide it trails behind you instead of standing straight up.
+- **KEPT:** the models of tail and ears, how they sway, and every setting.
+- **ADMIN:** nothing new; `/blackcat race <player> 1..6` gives a Black Cat to look at.
+- **COST:** one small step per Black Cat within 64 blocks per tick (before: per drawing). Nothing is sent.
+- **NOT DONE / caveats:** seen in the game in still pictures; how the motion feels, crawling and two real players were not tested. With a folded elytra the tail passes through the wings when seen from the side.
+
+## 7.43.0: New looks for 385 weapons and relics, katanas worn on the hip
+
+- **REPLACED (approved by the owner):** the models of 17 katanas, 6 daggers, 5 hammers and 357 other weapons, relics and hand items, about 250 of them with moving parts; bows and crossbows show their draw. Each katana has its own guard and particles that fit it.
+- **REPLACED (names only, the powers are the same):** Black Thunder Awakening is now Black Thunder, Predator's Mark is Predator Mark, Celestial Instinct is Sky Instinct and Sovereign's Domain is Thunder Domain, so Tensura's skill list shows the whole name.
+- **REPLACED (approved by the owner):** two double weapons were merged. The Lizardman Scout's Spear became the Direwolf Fang Spear and the Cairnbreaker Maul the Golem Maul. The ones you already own keep working; they are no longer found or listed.
+- **NEW:** a katana in your hotbar hangs in its sheath on your hip, and other players see it. The sheath is empty while you hold the sword.
+- **CHANGED:** the seven crossbows are held flat, bolt on top.
+- **FIXED:** the moving pieces of the Hammer of Thunderbolts were never drawn. Bianca and the Hyperborean Crossbow showed old colours on the new model.
+- **KEPT:** every old look: client setting `vassalForms.classicKatanas = true` (it also takes the hip sheath away). The Moonblades of 7.40.0 stay. The Vassal Carriage you ride keeps its model; only the item in the hand is new. Damage, engravings, ids and icons are the same.
+- **ADMIN:** nothing new; `/give` shows any weapon.
+- **COST:** server: nine slots checked per player twice a second, one small packet when the katana changes. Client: at most 1,500 faces a weapon, two draws for a sheath, none beyond 32 blocks.
+- **NOT DONE / caveats:** built by Python scripts, not modelled by hand in Blender or Blockbench. Seen in the game in still pictures; movement, the left hand and several players were not tested.
+
+## 7.42.0: Sixteen gacha followers with new looks, effects and icons
+
+- **NEW:** 52 follower moves have an effect of their own, and the follower takes the pose of the move while it plays.
+- **REPLACED (approved by the owner):** the looks of 16 followers (Aurora Maid, Cinder Sage, Clockwork, Crimson Sovereign, Dawnbreaker, Ember Archmage, Fenrir, Gale Lancer, Hollow Star, Last Bulwark, Moonblade, Stonehide, Veil Empress, Void Fletcher, War Doll, Winterfang), with moving hair, capes, wings and weapons; the icons of 104 follower skills, the 38 Unique and Ultimate ones move.
+- **FIXED:** a follower you had just called could hurt itself with Insanity for about four seconds.
+- **KEPT:** every old look, effect and icon. Client settings `followers.newLooks`, `followers.newEffects` and `skillIcons.newFollowerIcons` bring them back. Damage, costs, cooldowns and hit moments are the same, and followers keep the extra health Tensura gives them for their EP.
+- **ADMIN:** `/multiverse gacha card <player> <card>` gives a card and calls its follower; `/multiverse gacha effect <move>` plays an effect without damage or cost.
+- **COST:** server: one packet per cast, one energy sync per call. Client: 8 followers a frame in full (at most 2,700 faces each), 16 reduced, the rest at most 430; 12 effects a frame in full (at most 512 faces each); 104 map lookups a second for the icons.
+- **NOT DONE / caveats:** made by Python and Blender scripts, not modelled by hand. Seen in the game in still pictures; movement and sound were not judged. A player who casts one of these moves gets the effect but not the pose.
+
+## 7.41.0: The Wizard Tower (great tower, three roads, classes) and its people
+
+### The people of the tower (approved by the owner)
+
+- **NEW:** eight mages (water, fire, shadow, stars, plants, wind, sand, lightning) and the Tower Wizard, painted with the avatar character builder. Each of the nine carries a real grimoire of this mod: closed at the hip while they walk, open in the air with turning pages while a mage reads. All eight mages read now (it was three).
+- **ADMIN:** `/multiverse tower mages` lines up all eight in front of you for one minute, `/multiverse tower mages reading` lets them read. `/multiverse wizard spawn` makes the wizard.
+- **REPLACED:** the borrowed looks of the mages and the old look of the wizard, in the small towers and the library too. The client setting `bossLooks.guideNpcLooks = false` brings them back.
+- **KEPT:** names, lines, ways and limits; the older look files, which dungeon people still use; players' own grimoires.
+- **COST:** nine looks of 16 to 33 extra boxes; a reading mage's book at most 760 faces, a closed one at most 420, 94 from 24 blocks, none from 64. Nothing is sent and nothing runs per tick on the server.
+- **NOT DONE / caveats:** painted by a script, not made in Blockbench or Blender. Seen in the game in still pictures (`docs/previews/ingame/tower_*.jpg`); page turning, sound and walking were not seen or heard.
+
+### Fixes
+
+- **FIXED:** Dark Master Staff, Death Gaze, Elder's Spear, Nameless Sceptre and Loki's Scepter were invisible in the hand. A test now finds any weapon that nobody draws.
+
+### The great Grimoire Tower (Wizard Tower, slice 3)
+
+- **NEW:** one giant Grimoire Tower in the Overworld of every new world, 139 blocks high, 420 to 1,250 blocks from the middle. Walk in and the Tower Wizard calls you to your ceremony; walk up the short stairway and it begins. Real windows with glowstone behind them, floating candles, flying books that turn their pages, and up to five mages (Mage A, Mage B, ...) who walk in, read and leave. A hidden chest at the very top holds one single item, one per world. Nobody can break, build or burn anything in it, no monsters appear, players cannot hurt each other in it, and falling inside does no damage. `/multiverse path tower` tells the way. Advancements: A Letter with a Clover Seal, Wipe Your Boots, and a hidden one.
+- **ADMIN:** `/multiverse tower where`, `jump`, `place` (with `confirm`; for old worlds), `forget`, `edit on|off`, `secret` (fills the chest again), `call <player>`. Server settings `tower.mode`, `tower.unbreakable`, `tower.mages`, `tower.secretItem`; client file `nusmp/nusmp-tower-client.toml`.
+- **REPLACED:** the Grimoire Summons now tells the way to the great tower instead of carrying you to the library. `tower.mode = LIBRARY` brings the old way back exactly.
+- **KEPT:** the library (sneak and right-click any Tower Wizard, or the letter in a world without a tower), the small towers (they and the library ruins only stay out of the great tower's place), the three roads, the questions, all saves and ids. Old worlds keep working as before.
+- **COST:** 58 chunks once per world; one check of a one-entry list per block change; at most 5 mages (setting up to 8) while a player is near, never saved; one 9-byte packet when you come near and one when you leave; under 2,100 faces a frame for books and candles, only in the tower. See `docs/wizard_tower.md`.
+- **NOT DONE / caveats:** the tower was seen in pictures made from its real block plan, not in a game; books, candles and mages were not seen moving; frames were not measured; not tried with Lootr. The Mystic, the exam and the new characters are later slices.
+
+### The three roads to a grimoire (Wizard Tower, slice 2)
+
+- **NEW:** the Tower Wizard shows three floating books before anything else. **The Full Trial** is his questions, as before. **The Chosen Path:** pick your magic yourself in an open grimoire with seven bookmarks (Fire, Water, Wind, Earth, Light, Dark, Misc), a search by name and the real grimoires as pictures; class, kingdom, blood and leaves are rolled, and it asks once more before it binds. **Fate:** everything is rolled and it pays a gift: 70 in 100 +10 % mastery for 1 hour of play, 25 in 100 +25 % for 3 hours and one more open page, 5 in 100 +5 % EP for good (once per player). On both short roads 22 in 100 grimoires have four leaves, the rest three, never five. Four advancements (`start/tower_choice`, `path_chosen`, `path_fate`, `fate_big`). Data file `tower/magic_tabs.json` says which magic stands under which bookmark. Details: `docs/tower_choice.md`.
+- **ADMIN:** `/multiverse wizard choice <player>` (shows the screen without waits), `... choice <player> full|fate`, `... choice <player> chosen <magic> [3|4]`, `/multiverse wizard fate <player> [small|medium|big|clear]`.
+- **REPLACED:** nothing is removed; the wizard's talk now opens the three roads first. `tower.choice.enabled = false` brings today's talk back exactly, `tower.fate.gift = false` turns the gifts off.
+- **FIXED:** asking the wizard again while a grimoire was still flying to you could give a second one.
+- **KEPT:** the question screen, its odds, the ceremony, the rebirth rites, all saves and ids.
+- **COST:** one packet of about 2 KB when the wizard is asked and one small one back; nothing per tick; the screen draws under 3,000 quads a frame, 1,430 of them books, for the one player who has it open.
+- **NOT DONE / caveats:** seen in preview pictures made from the real page code, not in a game. The tower, the Mystic and the exam are later slices.
+
+### Social classes that matter (Wizard Tower, slice 1)
+
+- **NEW:** your class counts from the day a grimoire accepts you. New effects: EP gain (Commoner +10 %, Royalty +3 %), magicule and aura regeneration (Noble and Royalty +10 %), hunger (Peasant 15 % slower), Hub prices (Noble +5 %, Royalty -5 %), and Commoner mastery +10 %. Class mastery now also reaches the grimoire and this mod's own masteries (Beast Will, Saiyan forms, weapon forms, lord weapons, devil, Shinso System). Numbers in `data/anime_multiverse/tower/class_rules.json`; settings `class.rework` and `class.strengthPercent` in `nusmp-multiverse-server.toml`; `/multiverse profile class <player>` shows a player's class effects; pointing at a panel of the status screen shows all its lines (the class lines had no room there); docs `docs/social_class.md`; self-test prefix `class.rules`.
+- **REPLACED:** the class numbers of 1.11.0. Peasant: +4 max health is now +10 % max health. Commoner: now pays with 3 % weaker spells. Players without a grimoire no longer get the Commoner bonus. `class.rework = false` brings the old numbers back exactly.
+- **KEPT:** every other class number, the wizard's questions, all saves and ids.
+- **COST:** per player every 40 ticks one lookup (plus four small values for a Peasant); attributes change only when the class, the settings or the data file change; no new packets or entities.
+- **NOT DONE / caveats:** not played in a game. A Peasant below 40 max health has less health than before (20 health: +2 instead of +4). No new advancement. The tower, the exam and the new menus are later slices.
+
+## 7.40.0: avatars finished, six Black Cat evolutions, new Moonblades
+
+**Creator of Avatars**
+- **NEW:** the orders Train (fights monsters near its spot, practises when there are none) and Work (harvests and replants the crops around its spot into its own bag, and tells you when the bag is full).
+- **NEW:** Projection shows the avatar's form on you. Harpy avatars have feathered wings, and seven long hairstyles swing.
+- **REPLACED:** Possession and Projection lend every skill of the body, not only its traits; lent skills no longer count as unlocked. Projection ends as a whole on death or relog. Convergence is on. Far avatars go home after Legion. Body Swap works between dimensions. The bag stacks equal items.
+- **SETTINGS:** server `avatarLendAll`, `avatarJobs`, `avatarConvergence`; client `avatarHarpyWings`, `avatarHairSway`.
+
+**Black Cat race**
+- **NEW:** three more evolutions (Shadow Cat, Storm Tiger, Thunder Sovereign), six in all. The last one needs a True Demon Lord or True Hero; the Celestial Tiger no longer does. Saved players keep their race.
+- **NEW:** one race skill per evolution: Cat Reflex, Shadow Prowl, Predator's Mark, Storm Charge, Celestial Roar, Sovereign's Domain. Three menu entries name the traits the race already had. Nine advancements.
+- **NEW:** a small Shinso corner display (`compactShinso` off brings the old panel back).
+- **REPLACED:** the black thunder effects, the skill icon, ears and tail (they move now), and the sword's dagger form (one blade, one point). With TR Nightmares installed the race wears our ears and tail.
+- **SETTINGS:** `raceSkills`, `replaceNightmaresEars`, `awakeningCustomLook`.
+
+**Gacha followers**
+- **REPLACED:** the Waxing and Waning Moonblades have new models: matching crescent hilts, true curved blades and a softer glow. `models.classicFollowerWeapons` brings the old look back.
+- **FIXED:** a summoned follower no longer disappears on Peaceful.
+
+- **KEPT:** everything else, and every old look named above that has a setting.
+- **FIXED, server test:** the stand-in players of the self-tests looked up to 6 degrees aside, which failed `hero.weapon.bow` now and then.
+- **COST:** Train or Work: one search per 5 seconds per avatar. Harpy wings 326 quads. Black Cat: at most 27 cubes per player in view, 2,000 vertices per thunder effect, one or two small packets a second in the domain. Moonblades: 854 quads (before 1,196).
+- **ADMIN:** `/avatarpath order <number> train|work`; `/blackcat race <player> 1..6`, `ready`, `evolve`, `status`; a game rule per new skill (`nusmpUseCatReflex` and so on); `/skilltest`.
+- **CAVEATS:** movement, sound and two real players were not tested. Arms can pass through braids and twin tails while running. The Moonblades were seen in renders only. TR Nightmares 1.0.6.6 needs Tensura 2.0.1.5; with 2.0.1.0 it crashes while loading.
+
+## 7.39.1: smaller pictures, same look
+
+- **SMALLER:** 4,181 pictures were compressed again without changing a pixel, 17.7 MB saved. Every one was compared with the old picture, including the colours under see-through parts. The Time Magic pictures and 82 pictures other branches are working on were left alone.
+- **FIXED, server test:** `enc.roll` failed now and then because a dungeon squad may grow past the spending limit of its encounter. The dungeon itself plays the same. `hero.weapon.bow` now says what it saw when it fails.
+- **KEPT:** everything else: weapon texture sizes, effects and sounds are untouched.
+- **COST:** none in the game.
+- **TOOL:** `python3 -B tools/optimize_pngs.py` (new `--skip` list; never touches the Time Magic pictures).
+
+## 7.39.0: Black Thunder looks and works right, lag notes in the log
+
+- **FIXED, Blackbolt Step:** it did not move you when you looked down. It now runs level along the ground, climbs one block, and does not start its cooldown if you cannot move.
+- **FIXED, Black Thunder Awakening** is learned without a magicule price.
+- **REPLACED, Black Thunder looks:** the aura, awakening strike, step trail, jump arc and Thunder Fang are real 3D shapes now. The setting `awakeningCustomLook` off brings the old effects back.
+- **NEW, lag notes:** when the server falls under about 13 ticks a second, the log says which worlds and which kinds of creature took the time, for every mod installed. At most once a minute. Setting `lagNotes`.
+- **FIXED:** a false warning in the log about a missing human avatar model.
+- **KEPT:** everything else, including damage numbers and saved worlds.
+- **COST:** Black Thunder: at most 2,000 vertices per effect and one packet a second per awakened player. Lag notes: one flag read per creature tick; while sampling (5 seconds a minute at most) two clock reads per creature.
+- **ADMIN / TESTS:** `/multiverse perf lag` takes a sample now; self-test `avatarpath.load`; `LagNotesTest`.
+- **NOT DONE / caveats:** the new Black Thunder looks were not seen in a real game yet. The lag notes do not fix the lag of 24 December, they show its cause the next time. New ears and tail and more evolution steps for the Black Cat are not in this version.
+
+## 7.38.0: Six more class armours, one Grimoire skill
+
+- **NEW, six class armours** (24 pieces, craftable): Sunvow (cleric: 30% more healing, 25% less damage from the undead), Stillpeak (monk: 6 more bare-hand damage, then 30% on top), Larksong (bard: Speed and Strength for you, your team and your avatars within 8 blocks), Gravebloom (necromancer: each kill gives back 15% health and 5% magicule), Hexbound (warlock: 20% of the damage you take goes back and the attacker is weakened), Cogwright (artificer: digs 25% faster and mends your gear). Two or three pieces give half. Players, avatars and mobs can wear them.
+- **NEW, 6 advancements**, one per set.
+- **NEW, one Grimoire skill:** all your books sit behind a single skill called Grimoire. Its moves are the pages of the open book, plus "Next Book" if you own two or more; taking a grimoire in hand opens it. The books and pages no longer fill up your skill list.
+- **KEPT:** the first 12 class armours; every book, page, mastery, cooldown and saved world. Keys already set to a book still work. The setting `grimoire.oneSkill` off brings the old list back.
+- **COST:** armours: a look at four armour slots per hit, heal and kill, and one small search every 3 seconds for a bard. Grimoire: one lookup every 5 ticks per player.
+- **ADMIN / TESTS:** `/classarmour give <player> <set|all>`, `/skilltest`; self-tests `classarmour.six`, `grimoire.one`.
+- **NOT DONE / caveats:** neither has been seen in a real game yet, and the armour bonuses are untested in play. The Grimoire skill still uses the Forbidden grimoire's icon, and has no advancement yet. A key set to a Grimoire page casts a different spell after Next Book. The armour models were made by a script, not in Blockbench.
+
+## 7.37.0: Black Cat races, New Order's new law, Dogora's own moves
+
+- **NEW, the Black Cat line** (Reincarnated as a Sword): three races, Black Cat, Black Tiger and Black Celestial Tiger Beastkin, with ears, a tail and (last step) gold eyes. Pick Black Cat at the start, or evolve into it from Beastfolk. Traits grow with each step: soft landings, quiet steps, night vision, a hunter's nose, black lightning on melee hits; the last step is immune to lightning.
+- **NEW, Black Thunder Awakening:** the skill of the last step (Awaken, Blackbolt Step, Thunder Fang).
+- **NEW, sword bond:** five buffs while a Black Cat wields the Shinso sword. **NEW, 8 advancements** in the tab "Reincarnated as a Sword".
+- **CHANGED, New Order:** the first ability opens the Rule Wheel, so the 18 rules moved up one mode (a key that held a rule now holds the one before it; pick it again on the wheel). New icons for New Order and Themis; rule markers sit on the right side; the sword in front of your eyes is hidden in first person.
+- **NEW, New Order passives:** half fall damage and knockback (a quarter with Themis), and names over foes in sight that you can switch on. **NEW, 18 advancements** in the tab "My Hero Academia" (they also give squad gold stars).
+- **CHANGED, New Order is on by default:** only the game rule `nusmpNewOrder` decides now; the old server setting no longer counts.
+- **NEW, a game rule for every skill** (`nusmpUse...`, not for grimoires): off means nobody can use that skill, but nobody loses it. All our rules sit under the heading "Multiverse of Anime" in the game rule screen.
+- **CHANGED, your own New Order rings** are hidden in first person (game rule `nusmpOwnRingsFirstPerson` shows them).
+- **REPLACED, Dogora's moves:** 4, 6 and 8 moves of its own with their own looks and unlocks, instead of the shared party moves. **NEW, 2 advancements.** The old moves come back with the setting `dogoraKit` off.
+- **CHANGED, party skills:** moves that are weapon blows or shots need that weapon in hand; buffs and heals never do. Without it you get a message and pay nothing. Setting `partyWeapons`.
+- **KEPT:** everything else, including damage numbers and saved worlds.
+- **COST:** a Black Cat costs at most 26 small cubes in view and one check every 2 seconds; the skill rules one read per rule each second; the weapon rule one check per press.
+- **ADMIN / TESTS:** `/blackcat status | race | deed | evolve | ready`, game rule `nusmpBlackCatFastEvolve`, `/skilltest`; self-tests `blackcat`, `skill.dogora`, `neworder`.
+- **NOT DONE / caveats:** New Order's menus were seen in a real client; its passives, the Black Cat line, the sword bond and Dogora's moves were not. The cat ears and tail were made by a script, not in Blockbench. Dogora's 3D great axe is not built.
+
+## 7.36.0: The Juggernaut hunts whoever stays too long
+
+- **NEW, the Overstay Boss:** stay too long on one floor of the Mega-Dungeon (1 to 100) and the Dungeon notices you. Warnings at 10 and 13 minutes, the Juggernaut at 15 (14 on floors 51 to 100). Resting in a safe room stops the clock for up to 2 minutes; taking the stairs starts it over.
+- **NEW, the Juggernaut** (DanMachi): a bone and claw hunter, a little faster than a sprinting player, eight moves that each show a warning and have an answer. At half health it hides in a shell and comes back faster. Health 3 times the floor's Guardian, hits 1.3 times as hard (floor 10: about 5,000 and 38). It leaves safe rooms alone and never heals.
+- **Three ways out:** take the stairs, last 6 minutes, or kill it. Killing it gives a Juggernaut Heart (nothing dropped it before), and it never comes to that floor again.
+- **NEW, 2 advancements** in the dungeon tab: "Run, Adventurer" and "Wound of the Dungeon".
+- **NEW, avatar looks** (from the Avatars chat): six outfits (cleric, monk, bard, necromancer, warlock, artificer), each with its own headgear; every headgear goes with every outfit and cloth and trim can be recoloured. **FIXED** with it: avatar parts and class armours that leaned the wrong way.
+- **KEPT:** everything else in the dungeon; the stairs still open by themselves after 10 minutes. Off switches: game rule `nusmpOverstayMinutes` 0, or the setting `overstayBoss`.
+- **COST:** one look per second at each floor with players on it, one Juggernaut per floor and six on the whole server; no chunk loading, no blocks changed (`docs/labyrinth/overstay.md`).
+- **ADMIN / TESTS:** `/multiverse mega overstay status | set <minutes> | summon | clear`; self-tests `mega.overstay_boss`, `mega.overstay_timer`; `OverstayTimerTest`.
+- **NOT DONE / caveats:** not played in a real game yet. The model and its movements were made by a script, not in Blockbench. The mod has no player titles, so the title is the name of the advancement. Floors above 100 have no hunter yet.
+
 ## 7.35.4: Every move of a skill can be used
 
 - **FIXED, skills stuck on their first move:** the 27 skills of Allen's party, Creator of Avatars, God of Avatars, Silver-Tongue (and Mephisto) and Client Under Contract could only use their first move; switching moves always went back to it. All their moves can be reached now. The cause was one missing answer in the class all our skills share, so new skills cannot fall into it again.

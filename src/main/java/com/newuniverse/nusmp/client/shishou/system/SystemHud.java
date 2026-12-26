@@ -75,11 +75,69 @@ public final class SystemHud {
         g.pose().popPose();
     }
 
+    private static final ResourceLocation RING = tex("ring_s");
+    private static final int CW = 96, CH = 31;
+
+    private static void small(GuiGraphics g, net.minecraft.client.gui.Font font, String line, float right, float x, float y, int colour) {
+        float k = Math.min(0.75f, (CW - 2) / (float) Math.max(1, font.width(line)));
+        g.pose().pushPose();
+        g.pose().translate(right > 0 ? right - font.width(line) * k : x, y, 0f);
+        g.pose().scale(k, k, 1f);
+        g.drawString(font, line, 0, 0, colour, true);
+        g.pose().popPose();
+    }
+
+    private static void thin(GuiGraphics g, int y, float share, int top, int bottom) {
+        int x = 33, w = CW - x - 1, fw = Math.round(w * Math.max(0f, Math.min(1f, share)));
+        g.fill(x - 1, y - 1, x + w + 1, y + 4, 0xFF8C6A2C);                                            // a thin gold edge, like the ring
+        g.fill(x, y, x + w, y + 3, 0xFF0A1022);
+        if (fw > 0) {
+            g.fillGradient(x, y, x + fw, y + 3, top, bottom);
+            g.fill(x, y, x + fw, y + 1, 0x55FFFFFF);
+        }
+    }
+
+    /** The small display (owner: the panel took too much of the corner): the sword's level (the System's rank without the sword) in the ring, then authority, experience and mana as three thin bars. */
+    private static void compact(GuiGraphics g, Minecraft mc, SystemNet.Hud h) {
+        ShishouNet.Sync s = com.newuniverse.nusmp.client.shishou.ShishouClientState.state();
+        List<String> more = new ArrayList<>();
+        if (s != null) com.newuniverse.nusmp.client.shishou.ShishouHud.rows(mc.font, s, more);
+        int total = CH + more.size() * 8;
+        String id = com.newuniverse.nusmp.client.shishou.ShishouHud.MOVE_ID;
+        int[] spot = com.newuniverse.nusmp.client.hud.HudDock.take(com.newuniverse.nusmp.client.hud.HudDock.Side.RIGHT, g.guiWidth(), g.guiHeight(), CW, total, new int[]{g.guiWidth() - CW - 6, g.guiHeight() - total - 40});
+        if (GuiMove.hidden(id)) return;
+        boolean moved = GuiMove.begin(g, id, spot[0], spot[1], CW, total, spot[0] + CW, spot[1] + total);
+        g.pose().pushPose();
+        g.pose().translate(spot[0], spot[1], 0f);
+        var font = mc.font;
+        g.fill(14, 0, CW, total, 0x800A1022);                                                            // a thin dark sheet, so the letters read over a bright weapon or snow
+        g.fill(5, 4, 23, 23, 0xB00A1022);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        g.blit(RING, 0, 0, 28, 29, 0, 0, 84, 88, 84, 88);
+        String level = String.valueOf(s == null ? h.rank() : s.level());
+        g.drawString(font, level, 14 - font.width(level) / 2, 9, 0xFFEFE589, true);
+        boolean counting = h.releaseSecs() > 0 || h.authoritySecs() > 0;
+        String left = h.releaseSecs() > 0 ? "Release " + h.releaseSecs() + " s" : h.authoritySecs() > 0 ? "Transfer " + h.authoritySecs() + " s" : h.authLocked() ? "Locked" : "Rank " + h.rank();
+        small(g, font, left, 0, 32, 1, counting ? 0xFFFFD37A : h.authLocked() ? 0xFF9FB8D8 : 0xFFE8F4FF);
+        thin(g, 10, h.authority() / (float) AuthorityRules.MAX, h.authLocked() ? 0xFF9FB8D8 : 0xFFFFF3C4, h.authLocked() ? 0xFF56708F : 0xFFE0A030);
+        if (s != null) {
+            boolean low = (s.flags() & ShishouNet.Sync.F_LOW) != 0;
+            small(g, font, String.valueOf(s.mana()), CW - 1, 0, 1, low ? 0xFFFF7A7A : 0xFF6FC0FF);
+            thin(g, 17, s.expShare() / 100f, 0xFFD3A6FF, 0xFF7A3FE0);
+            thin(g, 24, s.maxMana() <= 0 ? 0f : s.mana() / (float) s.maxMana(), low ? 0xFFFF8A8A : 0xFF7FD8FF, low ? 0xFFB02A2A : 0xFF1F5FD8);
+            int y = CH + 1;
+            for (String line : more) { small(g, font, line.startsWith("Ability: ") ? line.substring(9) : line, 0, 1, y, 0xFFCFE6F5); y += 8; }
+        }
+        g.pose().popPose();
+        GuiMove.end(g, moved);
+    }
+
     private static void draw(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         SystemNet.Hud h = hud;
         if (h == null || mc.player == null || mc.level == null || mc.options.hideGui || mc.screen instanceof SystemScreen) return;
         if (mc.level.getGameTime() - at > STALE) { hud = null; return; }
+        if (com.newuniverse.nusmp.client.multiverse.MultiverseClientConfig.get(com.newuniverse.nusmp.client.multiverse.MultiverseClientConfig.COMPACT_SHINSO)) { compact(g, mc, h); return; }
         // one panel (owner): while the sword is held its level, experience, mana, skill and appraisal hang under the System's own bar, in the same frames; the movable id is the sword HUD's
         ShishouNet.Sync s = com.newuniverse.nusmp.client.shishou.ShishouClientState.state();
         List<String> more = new ArrayList<>();

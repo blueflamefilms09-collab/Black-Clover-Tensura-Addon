@@ -145,4 +145,13 @@ class OrderRulesTest {
         assertEquals(0.20, OrderRules.swordShare(false, 0.5)); assertEquals(0.25, OrderRules.swordShare(false, 1.0)); assertEquals(0.30, OrderRules.swordShare(true, 0));
         for (int n = 1; n <= 5; n++) assertTrue(OrderRules.swordGap(n) * n >= 20, "a sword strikes more than once a second");
     }
+
+    @Test
+    void theFirstKeyIsTheWheelAndTheRulesFollowIt() {
+        int last = OrderRules.NEW_ORDER_MODES;                                   // mode 0 = wheel, 1..n = rules
+        org.junit.jupiter.api.Assertions.assertEquals(1, OrderRules.nextKey(0, false, false, 1.0));
+        org.junit.jupiter.api.Assertions.assertEquals(0, OrderRules.nextKey(1, true, false, 1.0));
+        org.junit.jupiter.api.Assertions.assertEquals(last, OrderRules.nextKey(0, true, false, 1.0));
+        org.junit.jupiter.api.Assertions.assertEquals(0, OrderRules.nextKey(last, false, false, 1.0));
+    }
 }

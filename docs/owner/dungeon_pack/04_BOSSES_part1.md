@@ -147,7 +147,7 @@ Part 1 of the boss file. It holds 6 sheets, one of each boss kind, so the owner 
 | 15 min | Warning 3: *"The Dungeon has noticed you."* It hatches 40 blocks away from the party, out of a wall crack (the existing ASH_PULSE). |
 
 - The time counts per party per floor. It pauses in safe rooms for at most 2 minutes per visit, and the time **resets when you take the stairs**.
-- The 15 minutes are a proposal (owner's pick: about 10 minutes per floor, see the research doc). Admins can change it: `nusmpOverstayMinutes`.
+- The 15 minutes are a proposal (owner's pick: about 10 minutes per floor, see the research doc). Admins can change it: `animeMultiverseOverstayMinutes`.
 - **Not before the earned stairs exist:** without them a party could not finish the floor, and the timer would be unfair.
 
 **Look.** A tall lean monster, 3 blocks high, with a bone-white shell (4-tone grey) and red joint cracks with a glow mask. Its arms end in long blade-claws, and it has no face, only a ridge. It moves fast and low.

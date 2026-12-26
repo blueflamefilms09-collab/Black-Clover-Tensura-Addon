@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/say_the_word",
+  "display": {
+    "icon": {
+      "id": "minecraft:arrow"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.return_to_sender.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.return_to_sender.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_neworder_deed_return_to_sender": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "neworder.deed",
+        "arg": "return_to_sender"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_neworder_deed_return_to_sender"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

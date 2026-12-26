@@ -54,9 +54,9 @@ public final class NUSkills {
     public static final DeferredHolder<ManasSkill, PartyHeroSkill> LIMIT_BREAK = SKILLS.register("limit_break", () -> new KrenaSkill(PartyTable.byId("limit_break")));
     public static final DeferredHolder<ManasSkill, PartyHeroSkill> SWORD_SAINT = SKILLS.register("sword_saint", () -> new KrenaSkill(PartyTable.byId("sword_saint")));
     public static final DeferredHolder<ManasSkill, PartyHeroSkill> HEAVENLY_RIDER_EMPEROR = SKILLS.register("heavenly_rider_emperor", () -> new KrenaSkill(PartyTable.byId("heavenly_rider_emperor")));
-    public static final DeferredHolder<ManasSkill, PartyHeroSkill> FULL_MIGHT = SKILLS.register("full_might", () -> new PartyHeroSkill(PartyTable.byId("full_might")));
-    public static final DeferredHolder<ManasSkill, PartyHeroSkill> BERSERK_AXE = SKILLS.register("berserk_axe", () -> new PartyHeroSkill(PartyTable.byId("berserk_axe")));
-    public static final DeferredHolder<ManasSkill, PartyHeroSkill> ANNIHILATION_EMPEROR = SKILLS.register("annihilation_emperor", () -> new PartyHeroSkill(PartyTable.byId("annihilation_emperor")));
+    public static final DeferredHolder<ManasSkill, PartyHeroSkill> FULL_MIGHT = SKILLS.register("full_might", () -> new DogoraSkill(PartyTable.byId("full_might")));
+    public static final DeferredHolder<ManasSkill, PartyHeroSkill> BERSERK_AXE = SKILLS.register("berserk_axe", () -> new DogoraSkill(PartyTable.byId("berserk_axe")));
+    public static final DeferredHolder<ManasSkill, PartyHeroSkill> ANNIHILATION_EMPEROR = SKILLS.register("annihilation_emperor", () -> new DogoraSkill(PartyTable.byId("annihilation_emperor")));
     public static final DeferredHolder<ManasSkill, PartyHeroSkill> SMALL_METEOR = SKILLS.register("small_meteor", () -> new PartyHeroSkill(PartyTable.byId("small_meteor")));
     public static final DeferredHolder<ManasSkill, PartyHeroSkill> GREAT_MAGE = SKILLS.register("great_mage", () -> new PartyHeroSkill(PartyTable.byId("great_mage")));
     public static final DeferredHolder<ManasSkill, PartyHeroSkill> MAGIC_EMPEROR = SKILLS.register("magic_emperor", () -> new PartyHeroSkill(PartyTable.byId("magic_emperor")));

@@ -12,7 +12,10 @@ public final class GrimoireCarry {
     public static final float TRAVEL_TICKS = 12f;
 
     /** One placement of the book. */
-    public record Pose(float right, float up, float forward, float yaw, float pitch, float roll, float scale) {}
+    public record Pose(float right, float up, float forward, float yaw, float pitch, float roll, float scale) {
+        /** The same place on a body {@code k} times as tall. */
+        public Pose sized(float k) { return new Pose(right * k, up * k, forward * k, yaw, pitch, roll, scale * k); }
+    }
 
     /** Dormant: hanging against the right hip / thigh, cover out to the side, slightly tilted, smaller. */
     public static final Pose HIP = new Pose(0.27f, 0.53f, 0.0f, -90f, 0f, -8f, 0.84f);          // 1.27.0: tucked against the torso (was right 0.42, up 0.55; 0.29 had put it out to clear the leg)
@@ -29,6 +32,9 @@ public final class GrimoireCarry {
     public static final Pose HAND = new Pose(0.62f, 0.92f, 0.85f, -20f, 28f, 0f, 1.6f);
     /** Summoned while sneaking. */
     public static final Pose HAND_SNEAK = new Pose(0.62f, 0.72f, 0.85f, -20f, 28f, 0f, 1.6f);
+
+    /** 7.41.0, an NPC that reads: open in the middle, just above both forearms, half as large as a player's summoned book so the face stays free. */
+    public static final Pose READ = new Pose(0f, 1.16f, 0.62f, 0f, 40f, 0f, 0.8f);
 
     private GrimoireCarry() {}
 
@@ -72,7 +78,10 @@ public final class GrimoireCarry {
 
     /** {@link #trip(boolean, float, boolean)} with a smooth crouch amount (0..1) instead of a yes / no. */
     public static Pose trip(boolean toHand, float age, float sneak) {
-        Pose hip = hip(sneak), hand = hand(sneak);
+        return trip(toHand, age, hip(sneak), hand(sneak));
+    }
+
+    public static Pose trip(boolean toHand, float age, Pose hip, Pose hand) {
         float t = travel(age);
         return toHand ? blend(hip, hand, t) : blend(hand, hip, t);
     }

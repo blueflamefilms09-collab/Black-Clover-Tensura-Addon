@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:cogwright"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_cogwright.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_cogwright.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_cogwright_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:cogwright_hood"
+          }
+        ]
+      }
+    },
+    "have_cogwright": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:cogwright"
+          }
+        ]
+      }
+    },
+    "have_cogwright_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:cogwright_leggings"
+          }
+        ]
+      }
+    },
+    "have_cogwright_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:cogwright_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_cogwright_hood"
+    ],
+    [
+      "have_cogwright"
+    ],
+    [
+      "have_cogwright_leggings"
+    ],
+    [
+      "have_cogwright_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

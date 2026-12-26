@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:start/path_fate",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.start.fate_big.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.start.fate_big.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "e_tower_fate_big": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "tower.fate",
+        "arg": "big"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_tower_fate_big"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

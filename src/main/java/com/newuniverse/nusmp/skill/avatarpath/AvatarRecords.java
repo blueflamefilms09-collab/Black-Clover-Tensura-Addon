@@ -39,9 +39,9 @@ public final class AvatarRecords {
         return now + (fastTest ? 60 : AvatarRules.lossSeconds(false)) * 1000L;
     }
 
-    /** What an avatar does while nobody steers it. Train and Work come with growth (slice 4). Saved by name. */
+    /** What an avatar does while nobody steers it. Train and Work are {@link AvatarJobs}. Saved by name, new ones at the end. */
     public enum Order {
-        FOLLOW, HOLD, GUARD, RETREAT;
+        FOLLOW, HOLD, GUARD, RETREAT, TRAIN, WORK;
 
         public Order next() { return values()[(ordinal() + 1) % values().length]; }
 

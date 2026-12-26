@@ -4,7 +4,7 @@ import com.newuniverse.nusmp.NUGameRules;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** SERVER settings of New Order and Themis: nusmp/nusmp-neworder-server.toml. {@code newOrder = false} (the default until the owner has tried it) = the skills stay registered and do nothing. */
+/** SERVER settings of New Order and Themis: anime_multiverse/neworder-server.toml. {@code newOrder = false} (the default until the owner has tried it) = the skills stay registered and do nothing. */
 public final class OrderConfig {
     private OrderConfig() {}
 
@@ -42,8 +42,8 @@ public final class OrderConfig {
         try { return v.get(); } catch (IllegalStateException notLoaded) { return v.getDefault(); }
     }
 
-    /** The setting AND the live game rule {@code nusmpNewOrder}. */
-    public static boolean enabled(Level level) { return get(NEW_ORDER) && NUGameRules.newOrder(level); }
+    /** The setting AND the live game rule {@code animeMultiverseNewOrder}. */
+    public static boolean enabled(Level level) { return NUGameRules.newOrder(level); }   // the game rule alone (owner): the config switch below no longer counts
     public static double power() { return get(POWER); }
     public static double bodyPower() { return get(BODY_POWER); }
     public static boolean bodyGear() { return get(BODY_GEAR); }

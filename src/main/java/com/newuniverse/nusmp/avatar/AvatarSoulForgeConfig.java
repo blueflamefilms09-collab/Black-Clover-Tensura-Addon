@@ -9,8 +9,8 @@ import java.util.Locale;
 /**
  * Why: every number of the Soul Forge (which creation screen opens, whether the Genesis Core still works on its own, the ritual's length, the weight of the
  * taxes, the odds of the awakening) is a balance or taste decision the owner wants to change without a rebuild, so they live in their own server file
- * {@code nusmp/nusmp-avatar-soulforge-server.toml}, section {@code [avatar]}. The lead registers it with
- * {@code modContainer.registerConfig(ModConfig.Type.SERVER, AvatarSoulForgeConfig.SPEC, "nusmp/nusmp-avatar-soulforge-server.toml")}.
+ * {@code anime_multiverse/avatar-soulforge-server.toml}, section {@code [avatar]}. The lead registers it with
+ * {@code modContainer.registerConfig(ModConfig.Type.SERVER, AvatarSoulForgeConfig.SPEC, "anime_multiverse/avatar-soulforge-server.toml")}.
  * Every value is a plain {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading,
  * so the two text switches are checked by hand in their readers and fall back to their defaults on a typo), and every reader goes through {@link #get}, which
  * answers the default while the spec is not loaded yet (tests, early ticks). {@link #rules()} hands the pure code its snapshot.
@@ -19,7 +19,7 @@ public final class AvatarSoulForgeConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.ConfigValue<String> CREATION_UI, CORE_USE;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> OFFERINGS;
-    private static final ModConfigSpec.BooleanValue EVOLVE, AVATARS;
+    private static final ModConfigSpec.BooleanValue EVOLVE, AVATARS, SCREEN;
     private static final ModConfigSpec.DoubleValue SOUL_HEALTH;
     public static final ModConfigSpec.BooleanValue CHOSEN_SKILLS_SECURE, EFFECTS, BOUND_SKILLS;
     public static final ModConfigSpec.IntValue MAX_APTITUDES, RITUAL_SECONDS, MAX_OPEN_MINUTES, BIRTH_TICKS, AWAKENING_EXTRA_CORES, APTITUDE_ROLLS,
@@ -36,6 +36,8 @@ public final class AvatarSoulForgeConfig {
                 .define("coreUse", "forge");
         EVOLVE = b.comment("Unique Skills of this mod become Ultimate only at a Soul Forge: full mastery, a Genesis Core with a part of your own soul, and the skill's offering. false = by themselves at full mastery, as before.")
                 .define("evolveAtForge", true);
+        SCREEN = b.comment("Using a Soul Forge opens its screen: choose the skill, see what is missing, give a part of your soul, forge. false = the old way: the first skill that is ready evolves, and chat lines say what is missing.")
+                .define("soulForgeScreen", true);
         AVATARS = b.comment("The Soul Forge and the Genesis Core still make the old companion Avatars (when the player has no skill to evolve there). Off: Creator of Avatars has taken that over. Avatars that exist stay.")
                 .define("forgeMakesAvatars", false);
         SOUL_HEALTH = b.comment("Health (2 = one heart) that giving a part of your soul to a Genesis Core costs.").defineInRange("soulHealth", 10.0, 0.0, 1000.0);
@@ -87,6 +89,7 @@ public final class AvatarSoulForgeConfig {
     public static boolean coreWorksAlone() { return "item".equals(get(CORE_USE).strip().toLowerCase(Locale.ROOT)); }
 
     public static boolean evolveAtForge() { return get(EVOLVE); }
+    public static boolean screen() { return get(SCREEN); }
     public static boolean makesAvatars() { return get(AVATARS); }
     public static float soulHealth() { return get(SOUL_HEALTH).floatValue(); }
     public static java.util.List<? extends String> offerings() { return get(OFFERINGS); }

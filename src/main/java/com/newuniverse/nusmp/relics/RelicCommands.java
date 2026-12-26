@@ -21,7 +21,7 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * /multiverse relic ...: {@code list [grade]}, {@code info <id>}, {@code grade} (what you wear and what it lifts) and {@code unattune} for everyone;
- * {@code give <player> <id>} and {@code attune} (binds the relic in the main hand at once, within the cap of three) for admins (permission 2).
+ * {@code give <player> <id>} and {@code attune} (binds the relic in the main hand at once, within the server's limit) for admins (permission 2).
  * The node is attached by the multiverse command: {@code RelicCommands.addTo(root)}. The Order's own commands hang below the same "relic" word.
  */
 public final class RelicCommands {
@@ -154,8 +154,8 @@ public final class RelicCommands {
         RelicDef d = Relics.defOf(held);
         if (d == null) return fail(src, "Hold a relic in the main hand.");
         if (Attune.isMine(held, p)) return ok(src, d.cardName() + " was already attuned to you.");
-        if (!Attune.bind(p, held)) return fail(src, "You already have " + AttuneRules.CAP + " relics attuned: let one go first.");
-        return ok(src, d.cardName() + " is now attuned to you (" + Attune.carried(p, null) + " of " + AttuneRules.CAP + ").");
+        if (!Attune.bind(p, held)) return fail(src, "You already have " + RelicPowerConfig.maxAttuned() + " relics attuned: let one go first.");
+        return ok(src, d.cardName() + " is now attuned to you (" + Attune.carried(p, null) + " of " + RelicPowerConfig.maxAttuned() + ").");
     }
 
     /** relics_wear: {@code /multiverse relic show [on|off|toggle]}, for the player who runs it: the server only tells that player's client what to do with its own looks setting. */
@@ -218,7 +218,7 @@ public final class RelicCommands {
 
     private static int grade(CommandSourceStack src, ServerPlayer p) {
         Relics.Loadout lo = Relics.loadoutFresh(p);
-        StringBuilder b = new StringBuilder("Attuned relics: " + Attune.carried(p, null) + " of " + AttuneRules.CAP + ".");
+        StringBuilder b = new StringBuilder("Attuned relics: " + Attune.carried(p, null) + " of " + RelicPowerConfig.maxAttuned() + ".");
         if (Relics.wornList(p).isEmpty()) b.append("\n  You wear or hold no relic.");
         for (Relics.Worn w : Relics.wornList(p)) {
             boolean works = lo.active().stream().anyMatch(a -> a.def() == w.def());

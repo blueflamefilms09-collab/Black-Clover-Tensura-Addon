@@ -38,7 +38,7 @@ import java.util.Set;
  * <li>HUD elements that already place themselves (System window, hero HUD, Djinn panel, boss bar) call {@link #hud} / {@link #begin} at their own anchor, so
  * their positions and the Djinn {@code anchor} option stay as they were.</li>
  * </ul>
- * The numbers come from {@link GuiScaleMath}; the values from {@link GuiScaleOptions} (nusmp/nusmp-gui-client.toml).
+ * The numbers come from {@link GuiScaleMath}; the values from {@link GuiScaleOptions} (anime_multiverse/gui-client.toml).
  */
 public final class GuiScale {
     public static final KeyMapping KEY = new KeyMapping("key.anime_multiverse.gui_size", InputConstants.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_F8, "key.categories.anime_multiverse");
@@ -52,7 +52,7 @@ public final class GuiScale {
 
     /** Call once from the client section of the mod constructor: config, key, config screen button, and the event hooks. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, GuiScaleOptions.SPEC, "nusmp/nusmp-gui-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, GuiScaleOptions.SPEC, "anime_multiverse/gui-client.toml");
         container.registerExtensionPoint(IConfigScreenFactory.class, (IConfigScreenFactory) (c, parent) -> new GuiSizeScreen(parent, c));
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(KEY));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
@@ -66,7 +66,7 @@ public final class GuiScale {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, GuiScale::onScroll);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, GuiScale::onLayerPre);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, GuiScale::onLayerPost);
-        GuiMove.init(modBus, container);                                                    // GUI Move: nusmp/nusmp-gui-layout-client.toml, the edit key, /anime_multiverse gui move
+        GuiMove.init(modBus, container);                                                    // GUI Move: anime_multiverse/gui-layout-client.toml, the edit key, /anime_multiverse gui move
     }
 
     // ---- values ----------------------------------------------------------------------------------------------------------------------------------

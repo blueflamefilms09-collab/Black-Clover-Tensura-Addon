@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.skillicons;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client options of the repainted skill icons: config/nusmp/nusmp-skillicons-client.toml. {@code skillIcons.newStyle} (default true): the icons painted in the Tensura house style; false restores the icons of
+ * Client options of the repainted skill icons: config/anime_multiverse/skillicons-client.toml. {@code skillIcons.newStyle} (default true): the icons painted in the Tensura house style; false restores the icons of
  * 4.4.0 (textures/skill/classic/v440). {@code skillIcons.animate} (default true): the Ultimates play their short loop; false shows the still frame and nothing ticks. Both only change looks, so
  * they are CLIENT configs; the server never reads them.
  */
@@ -12,6 +12,8 @@ public final class SkillIconOptions {
     public static final ModConfigSpec.BooleanValue NEW_STYLE;
     public static final ModConfigSpec.BooleanValue ANIMATE;
     public static final ModConfigSpec.BooleanValue CLASSIC;
+    public static final ModConfigSpec.BooleanValue NEW_FOLLOWER_ICONS;
+    public static final ModConfigSpec.BooleanValue ATTACK_ICONS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -22,6 +24,10 @@ public final class SkillIconOptions {
                 .define("animate", true);
         CLASSIC = b.comment("true = show every skill icon as it looked before the pixel-art redesign of docs/skill_icons_v3.md (textures/skill_old); false (default) = the redesigned icons. Ignored when newStyle is false (that shows the 4.4.0 icons).")
                 .define("classic", false);
+        NEW_FOLLOWER_ICONS = b.comment("true = the redrawn icons of the gacha followers' skills (Unique and Ultimate move unless animate is false); false = the icons they had before.")
+                .define("newFollowerIcons", true);
+        ATTACK_ICONS = b.comment("true = an ability key shows the moving icon of the attack you scrolled to, for the follower skills whose attacks have icons; false = always the skill's own icon.")
+                .define("movingAttackIcons", true);
         b.pop();
         SPEC = b.build();
     }
@@ -41,6 +47,22 @@ public final class SkillIconOptions {
             return CLASSIC.get();
         } catch (IllegalStateException notLoaded) {
             return false;
+        }
+    }
+
+    public static boolean newFollowerIcons() {
+        try {
+            return NEW_FOLLOWER_ICONS.get();
+        } catch (IllegalStateException notLoaded) {
+            return true;
+        }
+    }
+
+    public static boolean attackIcons() {
+        try {
+            return ATTACK_ICONS.get();
+        } catch (IllegalStateException notLoaded) {
+            return true;
         }
     }
 

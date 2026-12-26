@@ -23,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * is above Unique; the source never reaches client classes from common code and every loop is bounded by a cap. Pure: java.nio and Gson only, CWD = repo root.
  */
 class LordFilesTest {
+    /** 7.54.0: the old looks are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
     private static final Path RES = Path.of("src", "main", "resources");
     private static final Path ASSETS = RES.resolve("assets/anime_multiverse");
     private static final Path SRC = Path.of("src", "main", "java", "com", "newuniverse", "nusmp");
@@ -81,10 +83,10 @@ class LordFilesTest {
             Path mesh = ASSETS.resolve("weapon_meshes/" + id + ".txt");
             assertTrue(Files.exists(mesh), id + " mesh");
             List<String> lines = Files.readAllLines(mesh);
-            assertTrue(lines.get(0).contains("Blender"), id + ": not made in Blender: " + lines.get(0));
+            assertTrue(lines.get(0).contains("Blender") || lines.get(0).contains("tools/weaponkit/port_all.py"), id + ": not made in Blender or by the weapon kit: " + lines.get(0));
             long quads = lines.stream().filter(l -> l.startsWith("q ") || l.startsWith("qn ")).count();
             assertTrue(quads > 100 && quads <= 2800, id + " quad lines " + quads);
-            assertTrue(lines.stream().anyMatch(l -> l.startsWith("place ")) && lines.stream().anyMatch(l -> l.startsWith("grip ")), id + " place and grip");
+            assertTrue(lines.stream().anyMatch(l -> l.startsWith("place ")) && lines.stream().anyMatch(l -> l.startsWith("grip ") || l.startsWith("gripxyz ")), id + " place and grip");
             for (String f : List.of(id + ".png", id + "_glow.png")) assertTrue(Files.size(ASSETS.resolve("textures/entity/weapon/" + f)) > 200, f);
             assertTrue(Files.exists(ASSETS.resolve("models/item/" + id + ".json")) && Files.exists(ASSETS.resolve("models/item/" + id + "_icon.json")), id + " models");
             assertTrue(Files.size(ASSETS.resolve("textures/item/" + id + ".png")) > 50, id + " icon");
@@ -99,9 +101,9 @@ class LordFilesTest {
         for (LordRules.Sin s : LordRules.Sin.values()) {
             if (!s.isLord()) continue;
             String id = s.items[0];
-            assertTrue(Files.exists(ASSETS.resolve("weapon_meshes/classic/" + id + ".txt")), id + " classic mesh");
-            assertTrue(Files.exists(ASSETS.resolve("textures/entity/weapon/classic/" + id + ".png")), id + " classic skin");
-            assertTrue(Files.exists(ASSETS.resolve("textures/entity/weapon/classic/" + id + "_glow.png")), id + " classic glow");
+            assertTrue(Files.exists(OLD.resolve("weapon_meshes/classic/" + id + ".txt")), id + " classic mesh");
+            assertTrue(Files.exists(OLD.resolve("textures/entity/weapon/classic/" + id + ".png")), id + " classic skin");
+            assertTrue(Files.exists(OLD.resolve("textures/entity/weapon/classic/" + id + "_glow.png")), id + " classic glow");
         }
     }
 
@@ -144,7 +146,7 @@ class LordFilesTest {
         assertFalse(svc.contains("getAllEntities") || svc.contains("getEntities(") && !svc.contains("MAX_"), "no unbounded entity scan");
         assertTrue(Files.readString(SRC.resolve("lords/LordRules.java")).contains("MAX_TARGETS"), "a target cap exists");
         String cfg = Files.readString(SRC.resolve("lords/LordConfig.java"));
-        assertTrue(cfg.contains("nusmp/nusmp-lords-server.toml"), "a server config for the rules");
-        assertTrue(Files.readString(SRC.resolve("vfx/client/LordVfxConfig.java")).contains("nusmp/nusmp-lords-vfx-client.toml"), "a client config for the looks");
+        assertTrue(cfg.contains("anime_multiverse/lords-server.toml"), "a server config for the rules");
+        assertTrue(Files.readString(SRC.resolve("vfx/client/LordVfxConfig.java")).contains("anime_multiverse/lords-vfx-client.toml"), "a client config for the looks");
     }
 }

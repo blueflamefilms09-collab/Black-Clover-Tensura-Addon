@@ -43,12 +43,14 @@ public final class TreeRestore extends SavedData {
                 new SavedData.Factory<>(TreeRestore::new, TreeRestore::load, null), "nusmp_world_trees");
     }
 
-    /** Schedules a grown tree to be taken back at game time 'due'. */
-    public void add(ServerLevel level, long due, Map<BlockPos, BlockState> placed, Map<BlockPos, BlockState> before) {
+    /** Schedules a grown tree to be taken back at game time 'due'. Run the answer when the tree is already gone: then this list lets go of it. */
+    public Runnable add(ServerLevel level, long due, Map<BlockPos, BlockState> placed, Map<BlockPos, BlockState> before) {
         List<Undo> list = new ArrayList<>();
         for (var e : placed.entrySet()) list.add(new Undo(e.getKey().immutable(), e.getValue(), before.get(e.getKey())));
-        jobs.add(new Job(level.dimension(), due, list));
+        Job job = new Job(level.dimension(), due, list);
+        jobs.add(job);
         setDirty();
+        return () -> { if (jobs.removeIf(j -> j == job)) setDirty(); };
     }
 
     public static void onServerTick(ServerTickEvent.Post e) {

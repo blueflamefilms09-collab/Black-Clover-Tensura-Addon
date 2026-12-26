@@ -43,6 +43,7 @@ public final class MegaSystem {
         com.newuniverse.nusmp.labyrinth.mega.poise.PoiseRegistry.init(modBus);       // 1.107.0: poise / super armor, desperation, telegraphed attacks, the passive dungeon (docs/labyrinth/poise_desperation.md)
         com.newuniverse.nusmp.labyrinth.mega.lockdown.LockdownRegistry.init(modBus);     // 1.107.0: room lockdown (unbreakable barriers until the wave is dead) and the dynamic ambush against bypassing (docs/labyrinth/lockdown_ambush.md)
         com.newuniverse.nusmp.labyrinth.mega.goal.GoalRegistry.init(modBus);             // 7.34.0: no skipping (earned stairs, no flying)
+        com.newuniverse.nusmp.labyrinth.mega.overstay.OverstayRegistry.init(modBus);     // 7.36.0: the Overstay Boss (the Juggernaut)
         var bus = NeoForge.EVENT_BUS;
         com.newuniverse.nusmp.labyrinth.mega.gen.MegaGenRegistry.register(bus);
         com.newuniverse.nusmp.labyrinth.mega.floors.FloorsRegistry.register(bus);
@@ -76,5 +77,6 @@ public final class MegaSystem {
         com.newuniverse.nusmp.labyrinth.mega.poise.PoiseRegistry.register(bus);
         com.newuniverse.nusmp.labyrinth.mega.lockdown.LockdownRegistry.register(bus);
         com.newuniverse.nusmp.labyrinth.mega.goal.GoalRegistry.register(bus);
+        com.newuniverse.nusmp.labyrinth.mega.overstay.OverstayRegistry.register(bus);
     }
 }

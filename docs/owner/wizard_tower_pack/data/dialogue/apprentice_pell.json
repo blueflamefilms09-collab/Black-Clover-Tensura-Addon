@@ -1,0 +1,32 @@
+{
+  "character": "apprentice_pell",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Hello. I am Pell. No book yet. It is fine. Next March, maybe.",
+        "key": "arc.dialogue.apprentice_pell.1",
+        "first": true
+      },
+      {
+        "text": "You again, {player}. Read me something. Anything.",
+        "key": "arc.dialogue.apprentice_pell.2"
+      }
+    ],
+    "hint": [
+      {
+        "text": "The Keeper says a grimoire comes when you grow. So I grow. Slowly. Like a tree.",
+        "key": "arc.dialogue.apprentice_pell.3"
+      },
+      {
+        "text": "Some people get four leaves. Some get none and still go to the exam. I like those better.",
+        "key": "arc.dialogue.apprentice_pell.4"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Good luck. I mean it.",
+        "key": "arc.dialogue.apprentice_pell.5"
+      }
+    ]
+  }
+}

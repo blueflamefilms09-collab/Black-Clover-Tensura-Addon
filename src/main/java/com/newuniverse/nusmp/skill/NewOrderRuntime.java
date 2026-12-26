@@ -53,6 +53,7 @@ public final class NewOrderRuntime {
     private static final String PICKED = "nusmp_order_picked";
 
     static final class Standing {
+        int count;                                     // advancement counters of this one rule
         final Rule rule;
         final int slot;
         final long start;
@@ -162,6 +163,11 @@ public final class NewOrderRuntime {
         NewOrderEffects.start(p, s);
         say(p, s, vague);
         tell(p, o);
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "neworder.set", r.id());
+        if (o.slots[0] != null && o.slots[1] != null) deed(p, "two");
+        if (mastery >= 0.25) deed(p, "m25");
+        if (mastery >= 0.75) deed(p, "m75");
+        if (mastery >= 1.0) deed(p, "m100");
         if (r == Rule.SHOVE) finish(p, o, s);            // done in one stroke: only the seal and the rule rest now
         return true;
     }
@@ -318,17 +324,17 @@ public final class NewOrderRuntime {
         if (i == null || !(i.getSkill() instanceof NewOrderSkill skill)) return;
         Rule r = OrderRules.rule(mode);
         if (drop) { dropSaid(p, r); return; }
-        if (OrderRules.passive(r)) { skill.onPressed(i, p, 0, mode); return; }           // says that it is always active
+        if (OrderRules.passive(r)) { skill.onPressed(i, p, 0, mode + 1); return; }           // says that it is always active
         if (!OrderRules.open(r, skill.themis(), NUSkill.masteryFrac(i))) { no(p, SkillMsg.t("neworder.locked", "You cannot speak this rule yet.")); return; }
         if (shape >= 0 && shape < OrderRules.shapes(r).length && OrderRules.shapeOpen(r, shape, NUSkill.masteryFrac(i))) NewOrderSkill.turn(i, r, shape);
         var ability = TensuraStorages.getAbilityFrom(p);
         if (ability == null) return;
         var keys = ability.getAbilitySlots();
         int put = 0;
-        for (int k = 0; k < keys.size(); k++) if (keys.get(k) != null && !keys.get(k).isEmpty() && keys.get(k).getSkill() == skill) { ability.setAbilitySlot(k, skill, mode); put++; }
+        for (int k = 0; k < keys.size(); k++) if (keys.get(k) != null && !keys.get(k).isEmpty() && keys.get(k).getSkill() == skill) { ability.setAbilitySlot(k, skill, mode + 1); put++; }
         if (put == 0) { no(p, SkillMsg.t("neworder.no_key", "Put %s on an ability key first.", skill.getName())); return; }
         ability.markDirty();
-        SkillUtil.actionbar(p, skill.getModeName(i, mode).copy().withStyle(ChatFormatting.GOLD));
+        SkillUtil.actionbar(p, skill.getModeName(i, mode + 1).copy().withStyle(ChatFormatting.GOLD));
     }
 
     public static String info(ServerPlayer p) {
@@ -378,6 +384,9 @@ public final class NewOrderRuntime {
     }
 
     // ------------------------------------------------------------------ helpers
+    /** For the advancements of New Order (spec_adv.py, tab/mha). */
+    static void deed(ServerPlayer p, String what) { com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "neworder.deed", what); }
+
     static boolean no(ServerPlayer p, Component why) { SkillUtil.fail(p, why); return false; }
 
     static long seconds(long ticks) { return Math.max(1, (ticks + 19) / 20); }

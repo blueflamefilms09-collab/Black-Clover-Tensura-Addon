@@ -103,6 +103,7 @@ public final class SelfTests {
         ready(level, x, z);
         FakePlayer p = FakePlayerFactory.get(level, new GameProfile(id, name));
         p.setPos(x, y, z);
+        faceSouth(p);
         p.setHealth(p.getMaxHealth());
         return p;
     }
@@ -116,7 +117,18 @@ public final class SelfTests {
         ready(level, x, z);
         StandIn p = StandIn.get(level, new GameProfile(id, name));
         p.setPos(x, y, z);
+        faceSouth(p);
         p.setHealth(p.getMaxHealth());
         return p;
+    }
+
+    /** A new player starts turned by a random 0 to 6.28 degrees, and the aim follows the head: a test that only calls {@code setYRot} would still look a little to the side, another way every run. */
+    private static void faceSouth(FakePlayer p) {
+        p.setXRot(0);
+        p.setYRot(0);
+        p.setYBodyRot(0);
+        p.setYHeadRot(0);
+        p.setOldPosAndRot();
+        p.yHeadRotO = p.yBodyRotO = 0;
     }
 }

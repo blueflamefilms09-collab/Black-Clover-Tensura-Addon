@@ -12,7 +12,7 @@ The pack was written in another chat and partly before the owner's decisions of 
 | Djinn core | the Djinn Seal | Same. |
 
 ## Wrong facts in the pack
-- **Threat Match is built** (7.27.0, `labyrinth/mega/enc/ThreatMatch.java`, game rule `nusmpThreatMatch`), and so is the balance log. Slices 0 and 1 of `11_BUILD_ORDER.md` are done.
+- **Threat Match is built** (7.27.0, `labyrinth/mega/enc/ThreatMatch.java`, game rule `animeMultiverseThreatMatch`), and so is the balance log. Slices 0 and 1 of `11_BUILD_ORDER.md` are done.
 - Checked in the code and true: elites start at tier 3 (floor 401), the stairs have no goal today, `FlightGuard` exists and only Lucifero's arena uses it.
 
 ## Still the owner's call
@@ -21,3 +21,4 @@ Everything the pack marks "owner to confirm" that is not in the table above, eve
 ## Built
 
 - 7.34.0: no skipping (file 02): no flying, earned stairs with four of the six goals, squads that are always there, elites from floor 1 (2.5x / 1.3x). Not built from it: three seals, floor puzzle, monster rex, elite traits, elite loot, the Dungeon Master's live monsters 8 to 4, the floor curve. See `docs/labyrinth/no_skipping.md`.
+- 7.36.0: the Overstay Boss (file 04, section 4): the Juggernaut on floors 1 to 100, with the look and the numbers the owner approved ("Build it like this"). Not built from it: hunters for floors above 100, the pause in escape rooms and hidden rooms (they do not exist yet). See `docs/labyrinth/overstay.md`.

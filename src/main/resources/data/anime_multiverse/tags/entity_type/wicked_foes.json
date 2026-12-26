@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:undead",
+    "minecraft:wither",
+    "minecraft:warden",
+    {
+      "id": "#tensura:daemons",
+      "required": false
+    },
+    {
+      "id": "tensura:orc_disaster",
+      "required": false
+    }
+  ]
+}

@@ -81,7 +81,7 @@ public class GuiSizeScreen extends Screen {
         // GUI Move: the sibling of this screen. Sizes are set here, places are set in edit mode (also on the F9 key and /anime_multiverse gui move)
         addRenderableWidget(new ThemedButton(x0 + listW - 100, 5, 100, 15, com.newuniverse.nusmp.client.ui.move.GuiMoveScreen.tr("gui_move.open", "Move GUIs"),
                 b -> minecraft.setScreen(new com.newuniverse.nusmp.client.ui.move.GuiMoveScreen(this))));
-        // 2.x: the alert crest of the great_spirit look has its own place and move screen (also /nusmp_gui_crest)
+        // 2.x: the alert crest of the great_spirit look has its own place and move screen (also /anime_multiverse_alert_crest)
         addRenderableWidget(new ThemedButton(x0 + listW - 204, 5, 100, 15, Component.translatableWithFallback("anime_multiverse.ui.crest.open", "Alert crest"),
                 b -> minecraft.setScreen(new com.newuniverse.nusmp.client.ui.gs.GsCrestScreen(this))));
         int bw = Math.min(100, (listW - 8) / 3);

@@ -4,7 +4,7 @@ Branch `claude/lane-dungeon-storage`. **Options A and B are built (owner's pick)
 
 ## What was built
 
-- **A.** Empty chunks in `mega_dungeon` are no longer saved, and are removed from disk when they become empty. A chunk is kept if it has any block, block entity, tick, structure, drained Tensura magicules or any data the code does not know. Setting `mega.skipEmptyChunks` in `world/serverconfig/nusmp/nusmp-labyrinth-mega-server.toml` (default true; false = the old behaviour).
+- **A.** Empty chunks in `mega_dungeon` are no longer saved, and are removed from disk when they become empty. A chunk is kept if it has any block, block entity, tick, structure, drained Tensura magicules or any data the code does not know. Setting `mega.skipEmptyChunks` in `world/serverconfig/anime_multiverse/labyrinth-mega-server.toml` (default true; false = the old behaviour).
 - **B.** `/multiverse mega prune` (permission 2) reports what can be freed and changes nothing. `/multiverse mega prune confirm` compacts the region files at the next server start; `prune cancel` takes it back. Each file is written beside the old one and then swapped in; an unreadable file is left alone. **Back up the world first.**
 - Code: `labyrinth/mega/EmptyChunks.java`, `mixin/ChunkMapEmptyMixin.java`. Tests: `EmptyChunksTest`, self-test `prune.empty_chunk`.
 
@@ -78,7 +78,7 @@ The cap is `party.maxParties` 64 (up to 256) and `mega.maxSectors` 1000 floors *
 |---|---|---|---|---|
 | **A** | Do not save empty chunks in `mega_dungeon`, and remove the disk entry when a chunk becomes empty. Server setting to turn it off. | about 85-90 % of new growth; also empties cleared pockets | A mixin on chunk saving. Must keep chunks with block entities, mod data or pending ticks. Needs a save/restart test. | small, ~60 lines + test |
 | **B** | One-time compaction of existing worlds at server start: rewrite region files without empty chunks. `/multiverse mega prune` to report first (dry run). | about 90 % of what is already on disk | Rewrites world files: keep the original until the new file is written, take a backup first. Build with A, or the chunks come back. | medium, ~150 lines + test |
-| **C** | **No code:** `laneCleanup = "ARCHIVE"` or `"DELETE"` and `laneIdleHours` in `world/serverconfig/nusmp/nusmp-labyrinth-mega-party-server.toml`. Admin: `/multiverse mega party lanes free <n>`. | all floors of idle parties, at the next start | Their floors, and anything left in them, are gone and rebuilt from the first Landing. ARCHIVE only moves them into `world/dungeon_archive/` (same disk). Not tested by me end to end. | none |
+| **C** | **No code:** `laneCleanup = "ARCHIVE"` or `"DELETE"` and `laneIdleHours` in `world/serverconfig/anime_multiverse/labyrinth-mega-party-server.toml`. Admin: `/multiverse mega party lanes free <n>`. | all floors of idle parties, at the next start | Their floors, and anything left in them, are gone and rebuilt from the first Landing. ARCHIVE only moves them into `world/dungeon_archive/` (same disk). Not tested by me end to end. | none |
 | **D** | **No code:** lower `maxParties` / `maxSectors` / view distance, or `party.mode = "shared"`. | shared: one chain for everyone; view distance 10 to 6: about 30 % (estimate) | Changes how the game plays. | none |
 | E | Floor pool, wipe and regenerate, or never-saved instances. | bounded size | Rewrites progression and travel, players lose floors. Not worth it once A is in. | large |
 

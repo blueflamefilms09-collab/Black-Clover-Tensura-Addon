@@ -31,7 +31,7 @@ public final class CarrierKit {
                 .palette(0x2A2E3C, 0xC8362E, 0xFFB43A).look(Look.GAUNTLETS)
                 .desc("Stark's nanotech copy of the Infinity Gauntlet: it fits any hand and holds all six stones. Socketing stings twice as hard and a Snap through it leaves a burned arm for an hour. Needs the gate of 1 billion base EP.")
                 .act(Act.of("nano_status", "Read the Nano Gauntlet", CarrierActs::status).cooldown(20)));
-        out.accept(RelicDef.of(CarrierRules.SCEPTER_ID, "Loki's Scepter", Grade.GOD, RelicSlot.MAIN_HAND).vessel()
+        out.accept(RelicDef.of(CarrierRules.SCEPTER_ID, "Loki's Scepter", Grade.GOD, RelicSlot.MAIN_HAND).vessel().model3d()
                 .palette(0xC9A24A, 0x3A8BFF, 0xFFD93A).look(Look.STAFF).melee(8.0, 1.6)
                 .engrave("magic_weapon", "severance@2", "magic_interference")
                 .desc("A golden spear-staff with a blade, the conduit of the Mind Stone. Socket the Mind Stone to blast, ward and think with it. It never takes a will.")

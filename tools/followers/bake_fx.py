@@ -1,0 +1,271 @@
+"""Bakes the approved follower effects (docs/owner/art/follower_rework/**, python shapes) into assets/anime_multiverse/follower_fx/<active>.fx.gz, read by vfx/client/follower/FollowerFxData.java.
+
+  python3 -B tools/followers/bake_fx.py            all (needs numpy + pillow)      python3 -B tools/followers/bake_fx.py ribbon_lash   one
+Every shape an effect draws is recorded at every tick and becomes a track of keys; the game slides between the keys. So the game shows the approved shapes themselves, not a rewrite of them. Keys a straight line
+already gives are left out. Units: blocks, the caster at 0,0,0 looking along +z, its right hand at -x."""
+import glob, gzip, importlib.util, io, math, os, struct, subprocess, sys
+import numpy as np
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); ART = os.path.join(ROOT, "docs", "owner", "art", "follower_rework"); OUT = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse", "follower_fx")
+sys.path.insert(0, os.path.join(ART, "_tool"))
+import preview as P
+
+DASH, NEAR, SHARE = 1, 2, 4                              # flags: the effect moves with its caster; its marks sit on allies, not on foes; its marks share the foes there are (a volley)
+TURNS = 16                                               # the file also turns named groups of its follower's look
+FOLLOW = DASH | 8                                        # moves with its caster and turns with the body
+FACE, FACE2, PLATE, BOX, GEM, RING, EYE_RING, BALL, RIM, GLOW, LINE = range(11)
+# active id: (file, target z the preview was drawn for, radius round the target that must not be stretched, flags). Target 0 = round the caster, nothing is moved
+# v3/magic/solids/*: what stays solid of a move whose light is flowing magic now (vfx/client/follower/magic)
+E = {
+    "ribbon_lash": ("aurora_maid/fx_ribbon_lash.py", 11.2, 1.5, 0), "aurora_curtain": ("aurora_maid/fx_aurora_curtain.py", 0, 0, FOLLOW), "aurora_borealis_blessing": ("v3/magic/solids/borealis_blessing_solids.py", 0, 0, FOLLOW | NEAR),
+    "burning_pages": ("cinder_sage/effects/burning_pages.py", 0, 0, SHARE), "pyre_of_the_last_library": ("v3/magic/solids/pyre_of_the_last_library_solids.py", 11, 99, 0), "smoulder_ward": ("cinder_sage/effects/smoulder_ward.py", 0, 0, FOLLOW),
+    "clockface_bulwark": ("clockwork/source/clockface_bulwark.py", 0, 0, FOLLOW), "grand_chime": ("clockwork/source/grand_chime.py", 0, 0, 0), "mainspring_release": ("clockwork/source/mainspring_release.py", 7.2, 99, 0),
+    "sovereign_court_of_blades": ("crimson_sovereign/effects/court_of_blades.py", 0, 0, 0), "sovereign_falling_decree": ("crimson_sovereign/effects/falling_decree.py", 0, 0, 0), "sovereign_gravewalk": ("crimson_sovereign/effects/gravewalk.py", 11, 2, 0),
+    "sovereign_sword_rain": ("v3/magic/solids/sovereign_sword_rain_solids.py", 0, 99, 0),
+    "dawn_aegis_of_morning": ("dawnbreaker/fx_aegis_of_morning.py", 0, 0, FOLLOW), "dawn_eternal_daybreak": ("v3/magic/solids/eternal_daybreak_solids.py", 0, 0, 0), "dawn_judgement_beam": ("v3/magic/solids/judgement_beam_solids.py", 0, 0, 0),
+    "ember_caldera_throne": ("ember_archmage/effects/caldera_throne.py", 0, 0, 0), "ember_cinder_ward": ("ember_archmage/effects/cinder_ward.py", 0, 0, FOLLOW), "ember_great_phoenix_dive": ("ember_archmage/effects/great_phoenix_dive.py", 0, 0, 0),
+    "gleipnir_hunt_leap": ("fenrir/effects/hunt_leap.py", 14, 3.5, 0), "gleipnir_ragnarok_hunt": ("v3/magic/solids/ragnarok_hunt_solids.py", 0, 0, 0), "gleipnir_spectral_lunge": ("fenrir/effects/spectral_lunge.py", 0, 0, 0),
+    "cavalry_charge": ("gale_lancer/effects/cavalry_charge.py", 0, 0, DASH), "gale_spiral": ("gale_lancer/effects/gale_spiral.py", 0, 0, 0), "tempest_impale": ("gale_lancer/effects/tempest_impale.py", 5.2, 4, 0),
+    "hollow_galaxy_rain": ("v3/magic/solids/galaxy_rain_solids.py", 15, 99, 0), "hollow_firmament": ("v3/magic/solids/hollow_firmament_solids.py", 0, 0, 0), "hollow_hollow_sun_pull": ("v3/magic/solids/hollow_sun_pull_solids.py", 15, 99, 0),
+    "hollow_orbit_ring_ward": ("hollow_star/effects/orbit_ring_ward.py", 0, 0, FOLLOW),
+    "bulwark_gate_of_judgement": ("last_bulwark/effects/gate_of_judgement.py", 0, 0, FOLLOW), "bulwark_sigil_shockwave": ("last_bulwark/effects/sigil_shockwave.py", 0, 0, 0), "bulwark_fortress_stands": ("last_bulwark/effects/the_fortress_stands.py", 0, 0, 0),
+    "bulwark_tide_breaker": ("last_bulwark/effects/tide_breaker.py", 0, 0, 0),
+    "eclipse_step": ("moonblade/fx_eclipse_step.py", 0, 0, 0), "lunar_eclipse": ("v3/magic/solids/lunar_eclipse_solids.py", 5.2, 99, 0), "moonlit_waltz": ("moonblade/fx_moonlit_waltz.py", 0, 0, FOLLOW),
+    "avalanche_fall": ("stonehide/effects/avalanche_fall.py", 7.6, 99, 0), "fault_line": ("stonehide/effects/fault_line.py", 0, 0, 0), "monolith_stance": ("stonehide/effects/monolith_stance.py", 0, 0, FOLLOW),
+    "veil_palace_garden": ("v3/magic/solids/veil_palace_garden_solids.py", 0, 0, 0), "veil_petal_arrow_rain": ("veil_empress/effects/petal_arrow_rain.py", 15, 12, 0), "veil_veil_of_light": ("veil_empress/effects/veil_of_light.py", 0, 0, FOLLOW | NEAR),
+    "veil_veil_step": ("veil_empress/effects/veil_step.py", 0, 0, 0),
+    "cosmic_barrage": ("void_fletcher/effects/cosmic_barrage.py", 0, 0, SHARE), "meteor_constellation": ("v3/magic/solids/meteor_constellation_solids.py", 12, 9, 0), "rift_step": ("v3/magic/solids/rift_step_solids.py", 0, 0, 0),
+    "annihilation_glaive": ("war_doll/effects/annihilation_glaive.py", 0, 0, 0), "judgement_lance": ("war_doll/effects/judgement_lance.py", 0, 0, 0), "wing_dive": ("war_doll/effects/wing_dive.py", 0, 0, DASH),
+    "wtree_the_tree_still_stands": ("world_tree_guardian/effects/the_tree_still_stands.py", 0, 0, 0), "totality_path_of_totality": ("eclipse_queen/effects/path_of_totality.py", 0, 0, 0), "heavenpiercer_breach_of_heaven": ("heavenpiercer/effects/breach_of_heaven.py", 0, 0, 0),
+    "primordial_first_fire_breath": ("primordial_dragon/effects/the_first_fire.py", 0, 0, 0), "firstdawn_lotus_of_first_light": ("grace_of_the_first_dawn/effects/lotus_of_first_light.py", 0, 0, NEAR),
+    "winter_hoarfrost_leap": ("winterfang/effects/hoarfrost_leap.py", 8, 4.5, 0), "winter_maw_bite": ("winterfang/effects/maw_bite.py", 10, 99, 0), "winter_white_hunt": ("v3/magic/solids/white_hunt_solids_v2.py", 0, 0, 0),
+}
+# shapes that stand on one foe or ally: (function in the effect file, name of its loop variable, how many places) and the places themselves
+MARKS = {
+    "firstdawn_lotus_of_first_light": "ALLIES", "aurora_borealis_blessing": "ALLIES", "burning_pages": "FOES", "gleipnir_ragnarok_hunt": "FOES", "winter_white_hunt": "FOES", "veil_palace_garden": "FOES", "cosmic_barrage": "FOES", "veil_veil_step": "FOES", "veil_veil_of_light": "ALLY",
+}
+# The few places that ask where the camera is: baked as shapes that are right from every side
+PATCH = {
+    "breach_of_heaven.py": [("        s = 1 if (m.eye - M) @ (T(am, 1, 1) - T(am, 1, 0)) > 0 else -1; L = lambda a, r: T(a, r, TH * 1.1 * s)\n        e = .05; m.face(", "        L = lambda a, r, s=1: T(a, r, TH * 1.1 * s)\n        e = .05; m.face([L(a0 + e * 2, .5, -1), L(a0 + e, r0 * .97, -1), L(a0, r0, -1), L(a0, .06, -1)], SUN, None); m.face(")],
+    "lotus_of_first_light.py": [("        A = V(*A); x = ", "        ally = A; A = V(*A); x = "), ("    # 4 seeds of light", "    ally = None\n    # 4 seeds of light")],      # which ally a shape belongs to
+    "wind.py": [("    side = f if f @ (m.eye - at(95)) > 0 else -f\n    for sg in (1, -1): plate(", "    for side, sg in ((f, 1), (f, -1), (-f, 1), (-f, -1)): plate("), ("m.gem(at(83.2) + side * 1.9 * w", "m.gem(at(83.2) + f * 1.9 * w")],
+    "hollow_firmament.py": [("            near = .36 if sum((m.eye[i] - mid[i]) * o[i] for i in range(3)) > 0 else -.36 ", "            near = -.36 ")],
+    "hollow_sun_pull.py": [("away = norm(add(C, tuple(m.eye), -1)); far = sqrt(sum((C[i] - m.eye[i]) ** 2 for i in range(3))); m.ball(add(C, away, r), r * (1.05 + r / far), LILAC, 1, 1, 1, 16)", "m.rim(C, r, LILAC, 16)")],
+    "orbit_ring_ward.py": [("if m.eye[0] * n[0] + m.eye[1] * n[1] + m.eye[2] * n[2] > sum(foot[i] * n[i] for i in range(3)):", "if True:")],
+    "fx_lunar_eclipse.py": [("e = unit(m.eye - C); m.ring(C, e + V(.05 * sin(q), .05 * cos(q), 0), 1.62 + 1.9 * brk, .08 * g, GOLD, 16, lit=False)", "m.eye_ring(C, 1.62 + 1.9 * brk, .08 * g, GOLD, 16)")],
+    "moon_shapes.py": [("def phase(m, c, r, sun, lit, dark=NIGHT, rows=4):", "def phase(m, c, r, sun, lit, dark=NIGHT, rows=4): return moon(m, c, r, sun, dark=dark, lit=lit, rings=4, segs=6, turn=tau / 12, glow=True)\ndef phase_eye(m, c, r, sun, lit, dark=NIGHT, rows=4):")],
+    "aurora_fx.py": [("    p = np.stack(p); mid = p.mean(0); n = unit(n)\n", "    return m.blend(p, colours, n)\n    p = np.stack(p); mid = p.mean(0); n = unit(n)\n")],
+    "fx.py": [("    k = len(m.quads); m.face(pts, col, n, lit)\n", "    return m.face(pts, col, n, lit, key=(c, rank))\n    k = len(m.quads)\n")],
+}
+PLATE_FN = "def plate(m, pts, colour, lit=True):"
+
+class Rec:
+    """stands in for preview.Fx: same shapes, same names, but they are written down instead of drawn"""
+    across = staticmethod(P.Fx.across); rgba = staticmethod(P.Fx.rgba)
+    def __init__(self, marks): self.shapes, self.marks, self.busy, self.seen = {}, marks, 0, {}
+    @property
+    def eye(self): raise SystemExit("an effect asks for the camera: add it to PATCH")
+    def tint(self, colour, n=None, lit=True): r = self.rgba(colour, .46 + .54 * max(0, P.unit(n) @ P.SUN) if lit and n is not None else 1.); return int(r[3] + .5) << 24 | int(r[0] + .5) << 16 | int(r[1] + .5) << 8 | int(r[2] + .5)
+    def put(self, kind, nums, cols, a=0, b=0):
+        nums = np.concatenate([np.ravel(np.array(x, float)) for x in nums]); assert np.isfinite(nums).all(), (kind, nums)
+        path, mark, f = [], 0, sys._getframe(1)
+        while f.f_code.co_name != "run":
+            if f.f_globals is not globals():
+                path.append((f.f_code.co_name, f.f_lasti, tuple((k, v) for k, v in f.f_locals.items() if type(v) is int and abs(v) < 1000)))
+                if self.marks is not None and not mark: mark = self.mark(f)
+            f = f.f_back
+        key = (kind, a, b, len(cols), *path); n = self.seen[key] = self.seen.get(key, 0) + 1; self.shapes[(key, n)] = (kind, a, b, mark, nums, [c & 0xFFFFFFFF for c in cols])
+    def mark(self, f):
+        """1 + the number of the foe this call belongs to: a local of the effect that IS one of the places, or an index into them"""
+        for v in f.f_locals.values():
+            if isinstance(v, (tuple, list, np.ndarray)) and 2 <= len(v) <= 3 and not isinstance(v[0], (tuple, list, np.ndarray, str)):
+                for i, w in enumerate(self.marks):
+                    if v is w: return i + 1
+        c = f.f_code.co_name
+        if (c, "x") in self.pairs and "x" in f.f_locals and ("z" in f.f_locals or "zz" in f.f_locals):
+            q = (f.f_locals["x"], f.f_locals.get("zz", f.f_locals.get("z")))
+            for i, w in enumerate(self.marks):
+                if all(np.ndim(v) == 0 for v in q) and len(w) == 2 and tuple(w) == q: return i + 1
+        for name in ("i", "j"):
+            if (c, name) in self.pairs and type(f.f_locals.get(name)) is int: return f.f_locals[name] % len(self.marks) + 1
+        return 0
+    pairs = ()
+    def face(self, pts, colour, n=None, lit=True, key=None):
+        p = np.array(pts, float); two = n is None
+        if not two:
+            n = np.array(n, float)
+            if n @ n < 1e-18: two = True
+            elif np.cross(p[2] - p[0], p[3] - p[1]) @ n < 0: p = p[::-1]                     # the winding says which side is outside
+        c = self.tint(colour, n, lit)
+        if key: self.put(FACE, [p, key[0], [key[1]]], [c])
+        else: self.put(FACE2 if two else FACE, [p], [c])
+    def plate(self, pts, colour, lit=True):
+        p = np.array([P.V(x) for x in pts]); n = np.cross(p[2] - p[0], p[3] - p[1])
+        if n @ n > 1e-12: self.put(PLATE, [p], [self.tint(colour, n, lit), self.tint(colour, -n, lit)])
+    def blend(self, pts, colours, n):
+        p = np.stack(pts); n = P.unit(n); k = .62 + .38 * max(0, n @ P.SUN); q = [self.rgba(c, k) for c in colours]; q = [int(r[3] + .5) << 24 | int(r[0] + .5) << 16 | int(r[1] + .5) << 8 | int(r[2] + .5) for r in q]
+        if np.cross(p[2] - p[0], p[3] - p[1]) @ n < 0: p, q = p[::-1], q[::-1]
+        self.put(FACE, [p], q)
+    def box(self, c, ax, ay, az, colour, lit=True):
+        c, A = P.V(c), [P.V(ax), P.V(ay), P.V(az)]
+        if type(self.__dict__.get("face")) is not type(None):                               # the effect changed how a face is shaded (winterfang's cool): six faces with that shade
+            for i in range(3):
+                n, u, v = A[i], A[(i + 1) % 3], A[(i + 2) % 3]
+                for s in (1, -1): self.face([c + s * n - u - v, c + s * n + u - v, c + s * n + u + v, c + s * n - u + v], colour, s * n, lit)
+            return
+        self.put(BOX, [c, *A], [self.tint(colour, s * n, lit) for n in A for s in (1, -1)])
+    def cube(self, c, half, colour, lit=True): self.box(c, (half, 0, 0), (0, half, 0), (0, 0, half), colour, lit)
+    def bar(self, a, b, half, colour, lit=True):
+        a, b = P.V(a), P.V(b); d = (b - a) / 2
+        if d @ d > 1e-6: x, y = self.across(d); self.box((a + b) / 2, d, x * half, y * half, colour, lit)
+    def gem(self, c, up, half, length, colour, turn=0., lit=True):
+        c, u = P.V(c), P.unit(up); x, y = self.across(u); X, Y = (x * math.cos(turn) + y * math.sin(turn)) * half, (-x * math.sin(turn) + y * math.cos(turn)) * half
+        if "face" in self.__dict__:
+            ring = [c - u * length / 6 + q for q in (X, Y, -X, -Y)]
+            for tip in (c + u * length / 2, c - u * length / 2):
+                for k in range(4): p, q = ring[k], ring[(k + 1) % 4]; n = np.cross(q - p, tip - p); n = n if n @ ((p + q) / 2 - c) > 0 else -n; self.face([p, q, tip, tip], colour, n, lit)
+            return
+        ring, cols = [c - u * length / 6 + q for q in (X, Y, -X, -Y)], []
+        for tip in (c + u * length / 2, c - u * length / 2):
+            for k in range(4): p, q = ring[k], ring[(k + 1) % 4]; n = np.cross(q - p, tip - p); cols.append(self.tint(colour, n if n @ ((p + q) / 2 - c) > 0 else -n, lit))
+        self.put(GEM, [c, u * length / 2, X, Y], cols)
+    def ring(self, c, axis, r, thick, colour, segs=20, lit=True):
+        if r > .01 and thick > .001: self.put(RING, [c, P.unit(axis), [r, thick]], [colour], segs, int(lit))
+    def eye_ring(self, c, r, thick, colour, segs): self.put(EYE_RING, [c, [r, thick]], [colour], segs)
+    def ball(self, c, r, colour, middle=1., rim=1., rings=4, segs=14):
+        if r > .01: self.put(BALL, [c, [r, middle, rim]], [colour], segs, rings)
+    def rim(self, c, r, colour, segs):
+        if r > .01: self.put(RIM, [c, [r]], [colour], segs)
+    def glow(self, c, size, colour, strength=1.): self.put(GLOW, [c, [size, strength]], [colour])
+    def glow_line(self, a, b, width, colour, strength=1.): self.put(LINE, [a, b, [width, strength]], [colour])
+
+def load(path):
+    """the effect module, its helpers patched on the way in"""
+    folder = os.path.dirname(path); sys.path.insert(0, folder); used = set()
+    class Finder:
+        def find_spec(self, name, where=None, target=None):
+            f = os.path.join(folder, name + ".py"); return importlib.util.spec_from_file_location(name, f, loader=Loader(name, f)) if os.path.isfile(f) else None
+    class Loader(importlib.machinery.SourceFileLoader):
+        def get_code(self, name):
+            src = open(self.path, encoding="utf8").read(); base = os.path.basename(self.path)
+            for old, new in PATCH.get(base, ()): assert src.count(old) >= 1, (base, old); src = src.replace(old, new); used.add(base)
+            if PLATE_FN in src: src = src.replace(PLATE_FN, PLATE_FN + "\n    return m.plate(pts, colour, lit)")
+            return compile(src, self.path, "exec")
+    sys.meta_path.insert(0, Finder()); name = os.path.basename(path)[:-3]; return importlib.import_module(name)
+
+def euler(r):
+    """preview pose [forward, outward, twist] to a ModelPart's xRot, yRot, zRot (it turns by Rz * Ry * Rx, y down, z back)"""
+    S = np.diag((1., -1., -1.)); R = S @ P.turn(r) @ S; y = math.asin(max(-1, min(1, -R[2, 0])))
+    if abs(R[2, 0]) > .9999: return 0., y, math.atan2(-R[0, 1], R[1, 1])
+    return math.atan2(R[2, 1], R[2, 2]), y, math.atan2(R[1, 0], R[0, 0])
+
+LIMBS = ("arm_r", "arm_l", "leg_r", "leg_l", "head", "body")
+smooth = lambda x: (lambda x: x * x * (3 - 2 * x))(max(0., min(1., x)))
+# what the preview sheet did with the follower itself: (the limbs, turns of its named groups in degrees)
+FOLLOWER = {"primordial_first_fire_breath": lambda e, t: (None, e.turns(t)),
+            "firstdawn_lotus_of_first_light": lambda e, t: (lambda p: ({**p, **{a: [p[a][0], 0, 16 - 3.5 * (p[a][0] - 50) / 27] for a in ("arm_r", "arm_l")}}, {}))(e.pose0(t))}      # both hands stay at the lotus while they lift it
+
+# the staffs stand upright in the hand now: arm and shaft angle at rest. A cast starts and ends there, and the shaft stays upright (62 to 98 degrees) while the arm moves; was = the shaft angle a blow was drawn with; a pose with its own "wrist" uses that.
+# A third number = the twist of the weapon in its look file: the fist then also rolls the shaft, so that the decorated face keeps looking forward (or up, when it is levelled) while the arm turns in
+HOLD = {"ember_archmage": ((44, 0, -48), 49, 42), "cinder_sage": ((46, 8, -24), 60), "war_doll": ((52, 0, -52), 59, 38), "gale_lancer": ((46, 6, -10), 100), "hollow_star": ((62, 10, 0), 100), "fenrir": ((24, 8, 0), 118)}
+def in_fist(tilt, more, roll):
+    """the shaft leans on by `more` degrees after it has rolled round itself: as the xRot, yRot, zRot of a ModelPart, in degrees"""
+    if not roll: return more, 0, 0
+    a, t, o = np.radians((more, tilt, -roll)); X = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]]); u = np.array((0, -math.cos(t), -math.sin(t))); K = np.array([[0, -u[2], u[1]], [u[2], 0, -u[0]], [-u[1], u[0], 0]]); R = X @ (np.eye(3) + math.sin(o) * K + (1 - math.cos(o)) * K @ K)
+    return tuple(math.degrees(x) for x in (math.atan2(R[2, 1], R[2, 2]), math.asin(max(-1, min(1, -R[2, 0]))), math.atan2(R[1, 0], R[0, 0])))
+def staff(card, was=None, low=62, high=98, back=-180):
+    def at(e, t):
+        p, (rest, tilt, *face) = e.pose0(t), HOLD[card]; k = smooth(t / 6) * (1 - smooth((t - e.DURATION + 6) / 6)); arm = [a + (b - a) * k for a, b in zip(rest, (max(back, p["arm_r"][0]), *p["arm_r"][1:]))]; rise = arm[0] + 90 - tilt; hold = p.get("wrist", was)
+        return {**p, "arm_r": arm}, {"weapon": in_fist(tilt, (hold - tilt) * k if hold else rise - max(min(low, rest[0] + 90 - tilt), min(high, rise)), 90 + arm[2] - face[0] if face else 0)}
+    return at
+FOLLOWER |= {"totality_path_of_totality": lambda e, t: (e.pose0(t), e.turns(t)), **{n: staff("ember_archmage") for n in ("ember_caldera_throne", "ember_cinder_ward", "ember_great_phoenix_dive")}, **{n: staff("cinder_sage") for n in ("burning_pages", "pyre_of_the_last_library", "smoulder_ward")},
+             **{n: staff("hollow_star") for n in ("hollow_galaxy_rain", "hollow_firmament", "hollow_hollow_sun_pull", "hollow_orbit_ring_ward")},
+             "judgement_lance": staff("war_doll"), "annihilation_glaive": staff("war_doll", 101), "wing_dive": staff("war_doll", 101), **{n: staff("gale_lancer", 100) for n in ("cavalry_charge", "gale_spiral", "tempest_impale")},
+             **{n: staff("fenrir", None, -10, 112, -30) for n in ("gleipnir_hunt_leap", "gleipnir_ragnarok_hunt", "gleipnir_spectral_lunge")}}      # his two-block sabre: never lower than 10 degrees under level (it would cut the ground), never far back over the head
+
+# the three archers hold, aim and shoot their bows the way _archers/archer.py works out
+ARCHERS = ("heavenpiercer_breach_of_heaven", "cosmic_barrage", "meteor_constellation", "rift_step", "veil_palace_garden", "veil_petal_arrow_rain", "veil_veil_of_light", "veil_veil_step")
+
+def poses(e, n):
+    """per limb the angles at every tick (unwrapped so the game can slide between them), the lift of the whole body, and which worn pieces are away while the effect shows them big"""
+    if not hasattr(e, "pose"): return [], [0.] * (n + 1), []
+    all_ = [e.pose(t) or {} for t in range(n + 1)]; out = []
+    for i, l in enumerate(LIMBS):
+        if not any(l in p for p in all_): continue
+        rows = []
+        for p in all_:
+            r = list(p.get(l, (0, 0, 0))); r = [float(x) for x in r[:3]] + [0.] * (3 - len(r))
+            if l.endswith("_l"): r[1], r[2] = -r[1], -r[2]
+            rows.append(euler(r))
+        out.append((i, np.unwrap(np.array(rows), axis=0)))
+    lift = [float(p["root"][0]) if "root" in p else 0. for p in all_]; H = getattr(e, "HIDE", None); H = None if isinstance(H, int) else H; away = {}      # one effect has a colour of that name
+    for t in range(n + 1):
+        for g in (H(t) if callable(H) else H[2] if H and H[0] <= t <= H[1] else ()): away.setdefault(g, []).append(t)
+    if hasattr(e, "SENT"): away["lantern"] = [t for t in range(n + 1) if e.SENT(t)]
+    return out, lift, [(g, min(v), max(v)) for g, v in away.items() if v]
+
+def keys(rows, tol):
+    """the ticks that must be kept so that straight lines between them stay within tol"""
+    keep, i = [0], 0
+    while i < len(rows) - 1:
+        j = i + 1
+        while j + 1 < len(rows) and j + 1 - i <= 200:
+            k = np.arange(i + 1, j + 1)[:, None]; w = (k - i) / (j + 1 - i)
+            if (np.abs(rows[i] * (1 - w) + rows[j + 1] * w - rows[i + 1:j + 1]) > tol).any(): break
+            j += 1
+        keep.append(j); i = j
+    return keep
+
+def run(e, t, marks, pairs):
+    m = Rec(marks); m.pairs = pairs; e.effect(m, t); return m.shapes
+
+def bake(name):
+    path, z, rigid, flags = E[name]; e = load(os.path.join(ART, path)); n = e.DURATION; marks = None; pairs = (("effect", "i"), ("path", "i"), ("effect", "j"), ("effect", "x")) if name in ("burning_pages", "cosmic_barrage") else (("effect", "x"),)
+    if name in MARKS: marks = getattr(e, MARKS[name]); marks = [marks] if MARKS[name] == "ALLY" else list(marks)
+    if name == "sovereign_sword_rain": z, rigid = -e.STAND[2], 99; move = np.array((0, 0, z))
+    else: move = None
+    if name == "lunar_eclipse": z = float(e.SPOT[2])
+    if name in ARCHERS: sys.path.insert(0, os.path.join(ART, "_archers")); import archer; rows = archer.ready(name, e); FOLLOWER[name] = lambda e, t: rows[int(t)]
+    tracks = {}
+    for t in range(n + 1):
+        for key, (kind, a, b, mark, nums, cols) in run(e, float(t), marks, pairs).items():
+            if move is not None:
+                nums = nums.copy(); k = {FACE: 4, FACE2: 4, PLATE: 4, LINE: 2}.get(kind, 1)
+                for i in range(k): nums[3 * i:3 * i + 3] += move
+                if kind == FACE and len(nums) > 12: nums[12:15] += move
+            tr = tracks.setdefault((key, len(nums)), []); 
+            if tr and tr[-1][-1][0] != t - 1: tr.append([])
+            if not tr: tr.append([])
+            tr[-1].append((t, kind, a, b, mark, nums, cols))
+    turns = {}
+    if name in FOLLOWER:
+        e.pose0 = getattr(e, "pose", None); all_ = [FOLLOWER[name](e, float(t)) for t in range(n + 1)]
+        if all_[0][0]: e.pose = lambda t: all_[t][0]
+        for q in all_[0][1]: turns[q] = np.array([a[1][q] for a in all_], float) if q == "draw" else np.unwrap(np.radians([a[1][q] for a in all_]), axis=0)      # a turn in the model's own space is a ModelPart turn as it stands. "draw" is no turn: how far the bow is drawn 0..1, arrow on the string 0 / 1
+    w = io.BytesIO(); W = lambda f, *v: w.write(struct.pack(">" + f, *v)); limbs, lift, away = poses(e, n)
+    W("Bhffb", 1, n, z, rigid if z else 0, flags | (TURNS if turns else 0)); places = [] if marks is None else [(float(p[0]), float(p[-1] if len(p) != 3 else p[2])) for p in marks]; W("b", len(places)); [W("ff", *p) for p in places]
+    W("b", len(limbs))
+    for i, rows in limbs: W("b", i); [W("hhh", *(int(round(max(-32, min(32, x)) * 1000)) for x in r)) for r in rows]
+    W("b", int(any(lift))); any(lift) and [W("h", int(round(x * 1000))) for x in lift]
+    W("b", len(away)); [(W("b", len(g)), w.write(g.encode()), W("hh", a, b)) for g, a, b in away]
+    if turns: W("b", len(turns)); [(W("b", len(g)), w.write(g.encode()), [W("hhh", *(int(round(x * 1000)) for x in r)) for r in rows]) for g, rows in turns.items()]
+    runs = [r for v in tracks.values() for r in v]; runs.sort(key=lambda r: r[0][0]); W("H", len(runs)); total = 0
+    for r in runs:
+        t0, kind, a, b, mark, nums, cols = r[0]; X = np.stack([q[5] for q in r]); C = np.array([[c >> s & 255 for c in q[6] for s in (24, 16, 8, 0)] for q in r], float)
+        big = max(1e-3, np.abs(X).max()); scale = big / 32000; keep = keys(np.concatenate([X / .006, C / 5], 1), 1.); total += len(keep)
+        W("bbbbbbBhBf", kind, a, b, max(q[4] for q in r), len(nums), len(cols), t0, 0, len(keep), scale)
+        w.write(bytes(r[k][0] - t0 for k in keep)); Q = np.round(X[keep] / scale).astype(int); w.write(np.diff(Q, axis=0, prepend=0).astype("int64").astype(np.uint16).astype(">u2").T.tobytes())       # wraps round on purpose: the reader adds up in 16 bits
+        w.write(np.diff(C[keep].astype(int), axis=0, prepend=0).astype("int64").astype(np.uint8).T.tobytes())
+    os.makedirs(OUT, exist_ok=True); data = gzip.compress(w.getvalue(), 9, mtime=0); open(os.path.join(OUT, name + ".fx.gz"), "wb").write(data)
+    lone = sum(len(r) == 1 for r in runs); print(f"{name:32s} {n:3d} ticks {len(runs):5d} tracks ({lone} of one tick) {total:6d} keys {len(data) // 1024:4d} KB  marks {sorted({q[4] for r in runs for q in r})} limbs {[LIMBS[i] for i, _ in limbs]} away {[a for a, _, _ in away]}", flush=True)
+
+if __name__ == "__main__":
+    names = sys.argv[1:] or list(E)
+    if len(names) == 1: bake(names[0])
+    else:                                                    # one process each: many followers call their helper file the same
+        from concurrent.futures import ThreadPoolExecutor
+        def one(n): r = subprocess.run([sys.executable, "-B", os.path.abspath(__file__), n], capture_output=True, text=True); return n, r
+        bad = 0
+        with ThreadPoolExecutor(6) as pool:
+            for n, r in pool.map(one, names): print(r.stdout.strip() if r.returncode == 0 else f"FAIL {n}: {r.stderr.strip()[-600:]}", flush=True); bad += r.returncode != 0
+        sys.exit(bad > 0)

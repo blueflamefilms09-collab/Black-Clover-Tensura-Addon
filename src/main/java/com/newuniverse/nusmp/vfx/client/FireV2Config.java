@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * The CLIENT config {@code nusmp/nusmp-fire-v2-client.toml} (it only changes what THIS client draws; the dedicated server never registers it and nothing is sent for it):
+ * The CLIENT config {@code anime_multiverse/fire-v2-client.toml} (it only changes what THIS client draws; the dedicated server never registers it and nothing is sent for it):
  * <ul>
  *   <li>{@code vfx.element.fire}: the look of the fire effects. V2 (default) is the anime-cel / volumetric-glow look ({@code FireV2Layer}); V1 is exactly the code before it.</li>
  *   <li>{@code vfx.element.fireReducedFlashes}: for photosensitive players. true drops the hard flash stars and radial speed lines to a soft fade and slows the flip-book to at most three changes a second.</li>
@@ -43,7 +43,7 @@ public final class FireV2Config {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-fire-v2-client.toml");                // a literal, so ConfigFileNamesTest sees the name (it equals FireV2.CONFIG_FILE, pinned by FireV2SourceScanTest)
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/fire-v2-client.toml");                // a literal, so ConfigFileNamesTest sees the name (it equals FireV2.CONFIG_FILE, pinned by FireV2SourceScanTest)
         modBus.addListener((ModConfigEvent.Loading e) -> apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }

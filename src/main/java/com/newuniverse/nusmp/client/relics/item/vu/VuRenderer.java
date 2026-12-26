@@ -90,6 +90,7 @@ public final class VuRenderer {
 
     // ================================================================ loading
     static Entry entry(String meshId) {
+        if (meshId.startsWith("starsplitter_hammer") && com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicKatanas()) return null;   // the old-look switch (not cached: it can flip)
         Entry e = CACHE.get(meshId);
         if (e != null) return e == MISSING ? null : e;
         e = load(meshId);
@@ -161,7 +162,7 @@ public final class VuRenderer {
     private static ResourceLocation rl(String path) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", path); }
 
     /** Does an upgraded mesh exist for this mesh id (and is the flag on)? Cheap after the first call. */
-    public static boolean has(String meshId) { return VuOptions.upgrade() && entry(meshId) != null; }
+    public static boolean has(String meshId) { return VuOptions.upgrade() && !com.newuniverse.nusmp.client.RemadeLooks.on(meshId) && entry(meshId) != null; }
 
     /** The effect data of a weapon id (null when it has none); used by the client tick effects. */
     public static VuSpec specOf(String itemId) {
@@ -172,7 +173,7 @@ public final class VuRenderer {
     // ================================================================ drawing
     /** True when the stack was drawn here; false = the caller draws the old mesh. */
     public static boolean draw(ItemStack stack, String meshId, ItemDisplayContext ctx, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        if (!VuOptions.upgrade()) return false;
+        if (!VuOptions.upgrade() || com.newuniverse.nusmp.client.RemadeLooks.on(meshId)) return false;          // the big redesign: the new plain mesh (its particles stay: specOf)
         Entry e = entry(meshId);
         if (e == null) return false;
         Minecraft mc = Minecraft.getInstance();
@@ -195,7 +196,7 @@ public final class VuRenderer {
 
     /** The inventory slot, when {@code visual.guiModel} is on: the same mesh tilted, no animation groups. */
     public static boolean drawGui(ItemStack stack, String meshId, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        if (!VuOptions.upgrade() || !VuOptions.guiModel()) return false;
+        if (!VuOptions.upgrade() || !VuOptions.guiModel() || com.newuniverse.nusmp.client.RemadeLooks.on(meshId)) return false;
         Entry e = entry(meshId);
         if (e == null) return false;
         pose.pushPose();

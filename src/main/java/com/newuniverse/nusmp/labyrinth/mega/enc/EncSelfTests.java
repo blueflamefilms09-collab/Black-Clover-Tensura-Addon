@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.labyrinth.mega.enc;
 
+import com.newuniverse.nusmp.labyrinth.squad.SquadHook;
 import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
 import com.newuniverse.nusmp.labyrinth.mega.Polarity;
 import com.newuniverse.nusmp.labyrinth.mega.RegionTheme;
@@ -206,7 +207,8 @@ final class EncSelfTests {
             farthest = Math.max(farthest, near);
             kinds.add(Bestiary.id(m.getType()));
         }
-        if (o.spent() > o.budget() + 1e-6) return fail("spent " + o.spent() + " of a budget of " + o.budget());
+        // the budget caps what the entry brings; a squad then grows to its size (SquadBridge) and may pass it
+        if (!SquadHook.on() && o.spent() > o.budget() + 1e-6) return fail("spent " + o.spent() + " of a budget of " + o.budget());
         if (o.mobs().size() > EncConfig.get(EncConfig.MAX_PER_ENCOUNTER)) return fail(o.mobs().size() + " monsters, more than the cap");
         if (EncounterDirector.tracked() < o.mobs().size()) return fail("the Director tracks " + EncounterDirector.tracked() + " of " + o.mobs().size() + " monsters");
         return SelfTests.Result.ok("entry " + o.entry() + " (" + o.band().label() + "): " + o.mobs().size() + " x " + kinds + ", spent " + String.format(Locale.ROOT, "%.1f of %.1f", o.spent(), o.budget())

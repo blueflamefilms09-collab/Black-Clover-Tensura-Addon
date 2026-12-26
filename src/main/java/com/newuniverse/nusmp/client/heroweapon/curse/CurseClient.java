@@ -30,7 +30,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * carries the one deliberate act the owner asked for, accepting the weapon's offer: HOLD Sneak and the Embrace key for three seconds while an offer is open, and
  * the client sends one {@link CurseActPayload} that the server re-checks. A key of its own (default O, listed under the mod's Controls category) is used instead of
  * the hero technique key because holding a technique key would also cast its technique at the first tick and the curse cannot see the core's key state. Every part
- * can be switched off or moved in {@code nusmp/nusmp-heroweapon-curse-client.toml}. Client only: reached from {@code HeroClient.init} and, by name inside a lambda, from
+ * can be switched off or moved in {@code anime_multiverse/heroweapon-curse-client.toml}. Client only: reached from {@code HeroClient.init} and, by name inside a lambda, from
  * the packet registration, so a dedicated server never loads it.
  */
 public final class CurseClient {
@@ -52,7 +52,7 @@ public final class CurseClient {
     /** Called once from {@code HeroClient.init}: the config file, the key, the overlay layer and the tick. */
     public static void init(IEventBus modBus) {
         ModContainer container = HeroWeaponSystem.modContainer();
-        if (container != null) container.registerConfig(ModConfig.Type.CLIENT, CurseClientConfig.SPEC, "nusmp/nusmp-heroweapon-curse-client.toml");
+        if (container != null) container.registerConfig(ModConfig.Type.CLIENT, CurseClientConfig.SPEC, "anime_multiverse/heroweapon-curse-client.toml");
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(EMBRACE));
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "hero_curse_overlay"), CurseOverlay::render));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());

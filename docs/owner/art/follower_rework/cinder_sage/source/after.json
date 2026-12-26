@@ -1,0 +1,129 @@
+{
+ "name": "Cinder Sage AFTER (proposal): today's look kept (shin plates became the skirts), plus hair, crimson half-cloak, burning robe, last book, censer, hearthwood crook",
+ "skin": "../model/cinder_sage.png",
+ "pose": {
+  "arm_r": [46, 8, -24],
+  "arm_l": [4, 4, 0]
+ },
+ "pieces": [
+  {
+   "geo": "../model/cinder_sage_parts.geo.json",
+   "tex": "../model/cinder_sage_parts.png",
+   "glow": "../model/cinder_sage_parts_glow.png"
+  },
+  {
+   "geo": "../model/cinder_sage_armour.geo.json",
+   "tex": "../model/cinder_sage_armour.png",
+   "glow": "../model/cinder_sage_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../model/hearthwood_crook.txt",
+   "tex": "../model/hearthwood_crook.png",
+   "glow": "../model/hearthwood_crook_glow.png",
+   "length": 2.1,
+   "grip": 0.45,
+   "tilt": 60,
+   "twist": 20,
+   "outward": 3
+  }
+ ],
+ "floats": [
+  {
+   "name": "grimoire",
+   "mesh": "../model/last_grimoire",
+   "sheet": "../model/last_library",
+   "scale": 0.9,
+   "at": [18, 28.3, -3.5],
+   "turn": [10, 24, -4],
+   "move": {
+    "sway": [3, 9, 2],
+    "T": 150,
+    "bob": [0, 1.1, 0],
+    "bobT": 90
+   }
+  },
+  {
+   "name": "grimoire",
+   "mesh": "../model/last_leaf",
+   "sheet": "../model/last_library",
+   "scale": 0.9,
+   "at": [18, 28.3, -3.5],
+   "turn": [10, 24, -4],
+   "parent": 0,
+   "leaf": 40,
+   "move": {
+    "T": 110
+   }
+  },
+  {
+   "name": "pages",
+   "at": [0, 17.5, 0],
+   "move": {
+    "spin": [
+     [0.12, 0.9, 0.42],
+     0.9,
+     0
+    ]
+   }
+  },
+  {
+   "name": "pages",
+   "mesh": "../model/burning_page_1",
+   "sheet": "../model/last_library",
+   "ring": [52, 18, -0.5],
+   "turn": [-8, 0, -9],
+   "parent": 2,
+   "move": {
+    "sway": [7, 9, 5],
+    "T": 64,
+    "bob": [0, 0.8, 0],
+    "bobT": 55
+   }
+  },
+  {
+   "name": "pages",
+   "mesh": "../model/burning_page_2",
+   "sheet": "../model/last_library",
+   "ring": [-108, 17.5, 0.3],
+   "turn": [-6, 0, 8],
+   "parent": 2,
+   "move": {
+    "sway": [7, 9, 5],
+    "T": 76,
+    "bob": [0, 0.8, 0],
+    "bobT": 67
+   }
+  },
+  {
+   "name": "pages",
+   "mesh": "../model/burning_page_3",
+   "sheet": "../model/last_library",
+   "ring": [148, 17.5, 0],
+   "turn": [-6, 0, -14],
+   "parent": 2,
+   "move": {
+    "sway": [7, 9, 5],
+    "T": 70,
+    "bob": [0, 0.8, 0],
+    "bobT": 61
+   }
+  },
+  {
+   "name": "pages",
+   "mesh": "../model/burning_page_4",
+   "sheet": "../model/last_library",
+   "ring": [-8, 18.5, -1],
+   "turn": [-4, 0, 12],
+   "parent": 2,
+   "move": {
+    "sway": [7, 9, 5],
+    "T": 56,
+    "bob": [0, 0.8, 0],
+    "bobT": 47
+   }
+  }
+ ]
+}

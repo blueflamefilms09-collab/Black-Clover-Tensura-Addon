@@ -8,7 +8,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Why: one entry point for the 3.74.0 power raise (docs/power_raise.md): the server config {@code nusmp/nusmp-power-server.toml}, the damage hook and the CI self-test {@code power.rules}.
+ * Why: one entry point for the 3.74.0 power raise (docs/power_raise.md): the server config {@code anime_multiverse/power-server.toml}, the damage hook and the CI self-test {@code power.rules}.
  * Safe to call twice; names no client class.
  */
 public final class PowerBoot {
@@ -19,7 +19,7 @@ public final class PowerBoot {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, PowerConfig.SPEC, "nusmp/nusmp-power-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, PowerConfig.SPEC, "anime_multiverse/power-server.toml");
         PowerEvents.register(NeoForge.EVENT_BUS);
         SelfTests.register("power.rules", server -> {
             if (PowerRules.factor(25, 25, 25) != 25.0) return Result.fail("three systems at once multiplied each other");

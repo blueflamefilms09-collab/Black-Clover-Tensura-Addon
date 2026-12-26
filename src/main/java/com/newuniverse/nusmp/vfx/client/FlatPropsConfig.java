@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why (docs/visual/flat_props.md): {@code visual.flatProps} in {@code config/nusmp/nusmp-flatprops-client.toml} (a CLIENT config: it only changes how things look). Off (the default): the flat, pale, single-colour
+ * Why (docs/visual/flat_props.md): {@code visual.flatProps} in {@code config/anime_multiverse/flatprops-client.toml} (a CLIENT config: it only changes how things look). Off (the default): the flat, pale, single-colour
  * cut-outs of swords, axes, shields and paper figures are never drawn; the spells that owned them draw solid models. On: the old cut-outs are drawn again, exactly as before. The value is mirrored into the
  * pure {@link FlatProps} switch when the file loads or reloads; the dedicated server never registers this config.
  *
@@ -22,7 +22,7 @@ public final class FlatPropsConfig {
     private static final ModConfigSpec.BooleanValue HERO_SOLID_PARTS;
     private static final ModConfigSpec.BooleanValue BIG_BOWS;
     private static final ModConfigSpec.DoubleValue BOW_SCALE;
-    private static final ModConfigSpec.BooleanValue SHIELD_STRAPS, CODEX_CONTENTS, WIKI_SEARCH, SYSTEM_FORGE, SYSTEM_MERGED, SYSTEM_EVOLVE, SYSTEM_BOOKS, LADY_SKIN_V2, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT, GACHA_NPC_SKINS, GACHA_NPC_ARMOUR;
+    private static final ModConfigSpec.BooleanValue SHIELD_STRAPS, CODEX_CONTENTS, WIKI_SEARCH, SYSTEM_FORGE, SYSTEM_MERGED, SYSTEM_EVOLVE, SYSTEM_BOOKS, LADY_SKIN_V2, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT, GACHA_NPC_SKINS, GACHA_NPC_ARMOUR, FOLLOWER_LOOKS, FOLLOWER_REMADE, FOLLOWER_EFFECTS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -54,6 +54,11 @@ public final class FlatPropsConfig {
         GACHA_NPC_SKINS = b.comment("The seven UR / SUR Gacha followers (Archmage of Embers, Winterfang, Sovereign of Hollow Stars, The Last Bulwark, Crimson Sovereign, Veil-Dancer Empress, Fenrir) wear their own approved player skins. Off = the old rarity-and-role skins exactly as before.").define("gachaNpcSkins", true);
         GACHA_NPC_ARMOUR = b.comment("The approved armour sets of the seven UR / SUR Gacha followers (drawn on top of their skins). Off = skins without armour.").define("gachaNpcArmour", true);
         b.pop();
+        b.push("followers");
+        FOLLOWER_LOOKS = b.comment("The sixteen gacha followers with a kit wear their new looks (hair, armour, weapon, moving parts). Off = the looks they had before.").define("newLooks", true);
+        FOLLOWER_EFFECTS = b.comment("The 52 kit moves with an effect of their own play it. Off = the stock effects they had before.").define("newEffects", true);
+        FOLLOWER_REMADE = b.comment("(The old look needs the add-on Classic Looks.) The followers' remade weapons, heads, holds, shooting and flowing magic (December 2026). Off = the weapons, poses and effects of their first new looks.").define("remade", true);
+        b.pop();
         SPEC = b.build();
     }
 
@@ -61,12 +66,15 @@ public final class FlatPropsConfig {
 
     /** Client side only: registers the file and keeps the pure switch in step with it. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-flatprops-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/flatprops-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }
 
     static void apply() {
+        try { com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.setRemade(FOLLOWER_REMADE.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.setRemade(true); }
+        try { com.newuniverse.nusmp.client.gacha.FollowerLook.setOn(FOLLOWER_LOOKS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.gacha.FollowerLook.setOn(true); }
+        try { com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.setOn(FOLLOWER_EFFECTS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.setOn(true); }
         try { com.newuniverse.nusmp.client.shishou.system.SystemLook.setForge(SYSTEM_FORGE.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.setForge(true); }
         try { com.newuniverse.nusmp.client.shishou.system.SystemLook.setMerged(SYSTEM_MERGED.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.setMerged(true); }
         try { com.newuniverse.nusmp.client.shishou.system.SystemLook.setEvolveLines(SYSTEM_EVOLVE.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.setEvolveLines(true); }

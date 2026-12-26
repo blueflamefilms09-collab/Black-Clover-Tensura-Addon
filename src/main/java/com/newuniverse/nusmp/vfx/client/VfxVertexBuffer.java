@@ -50,6 +50,8 @@ public final class VfxVertexBuffer {
         boolean listed;
         /** the texture is one of the flat object cut-outs ({@link FlatProps}): its quads are dropped while {@code visual.flatProps} is off. */
         final boolean flat;
+        /** its texture is a height map (the flowing magic of the followers): drawn by {@link FxRenderer#magicShader}. */
+        boolean magic;
 
         Batch(ResourceLocation texture, VfxBlend blend) {
             this.texture = texture;
@@ -139,6 +141,27 @@ public final class VfxVertexBuffer {
     public void quad(ResourceLocation tex, VfxBlend blend, Vector3f p0, Vector3f p1, Vector3f p2, Vector3f p3,
                      float u0, float v0, float u1, float v1, int c0, int c1) {
         quadRaw(tex, blend, p0.x, p0.y, p0.z, p1.x, p1.y, p1.z, p2.x, p2.y, p2.z, p3.x, p3.y, p3.z, u0, v0, u1, v1, c0, c1);
+    }
+
+    /** Four corners from an array (x, y, z each, starting at {@code k}), one flat texel, a colour for each corner. */
+    public void quad(ResourceLocation tex, VfxBlend blend, float[] p, int k, float u, float v, int c0, int c1, int c2, int c3) {
+        if (!hasBudget(4)) return;
+        Batch b = batch(tex, blend);
+        if (b.flat && !FlatProps.drawFlat()) return;
+        activationVertices += 4;
+        b.add(p[k], p[k + 1], p[k + 2], u, v, c0);
+        b.add(p[k + 3], p[k + 4], p[k + 5], u, v, c1);
+        b.add(p[k + 6], p[k + 7], p[k + 8], u, v, c2);
+        b.add(p[k + 9], p[k + 10], p[k + 11], u, v, c3);
+    }
+
+    /** Four corners with a picture corner and a colour each. {@code magic}: the texture is a height map of the flowing magic (a texture is always one or the other). */
+    public void quad(ResourceLocation tex, VfxBlend blend, boolean magic, float[] p, float[] uv, int ku, int[] col, int kc) {
+        if (!hasBudget(4)) return;
+        Batch b = batch(tex, blend);
+        b.magic = magic;
+        activationVertices += 4;
+        for (int i = 0; i < 4; i++) b.add(p[i * 3], p[i * 3 + 1], p[i * 3 + 2], uv[ku + i * 2], uv[ku + i * 2 + 1], col[kc + i]);
     }
 
     /** The same quad from plain floats (no vectors to build): the shapes below use it. */
@@ -281,15 +304,18 @@ public final class VfxVertexBuffer {
             // 1.105.0 (docs/vfx_square_bug.md): every batch sets the whole state it depends on itself (shader, colour modulator, depth, cull, texture, blend), so nothing a draw before it left behind
             // (a modulator, a disabled blend, a texture bound to unit 0) can reach it; the texture goes through the guard (a missing or opaque flat sprite becomes the generated soft circle).
             ResourceLocation tex = guard(b.texture, b.blend);
-            RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+            boolean firm = b.blend == VfxBlend.SOLID;
+            RenderSystem.setShader(b.magic ? () -> FxRenderer.magicShader(firm, b.blend == VfxBlend.ADD) : b.texture == VfxTextures.GLOW_SOFT ? FxRenderer::softShader : GameRenderer::getPositionTexColorShader);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
             RenderSystem.depthMask(b.blend == VfxBlend.SOLID);
             RenderSystem.disableCull();
             RenderSystem.enableDepthTest();
             // not cached on purpose: the aura render types set the same texture to nearest between frames. The pixel textures of the wind style (wmc_*) are sampled hard, as vanilla's particle textures are.
-            Minecraft.getInstance().getTextureManager().getTexture(tex).setFilter(b.blend != VfxBlend.SOLID && !com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false);
+            Minecraft.getInstance().getTextureManager().getTexture(tex).setFilter((b.magic || !firm) && !com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false);
             RenderSystem.setShaderTexture(0, tex);
             b.blend.apply();
+            if (firm && !b.magic) RenderSystem.disableBlend();                                    // opaque models of the grimoire spells
+            if (b.magic) FxRenderer.magicBlend(b.blend);
             BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
             for (int i = 0; i < b.size; i += 6) {
                 modelView.transformPosition(b.data[i], b.data[i + 1], b.data[i + 2], p);

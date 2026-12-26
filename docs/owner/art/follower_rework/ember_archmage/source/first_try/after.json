@@ -1,0 +1,6 @@
+{"name": "Ember Archmage AFTER (proposal): rising hair, floating crown, plume robe, fledgling phoenix",
+ "skin": "../model/ember_archmage.png", "slim": true,
+ "pose": {"arm_r": [38, 24, 0], "arm_l": [30, 22, 0]},
+ "pieces": [{"geo": "../model/ember_archmage_parts.geo.json", "tex": "../model/ember_archmage_parts.png", "glow": "../model/ember_archmage_parts_glow.png"},
+            {"geo": "../model/ember_archmage_armour.geo.json", "tex": "../model/ember_archmage_armour.png", "glow": "../model/ember_archmage_armour_glow.png"}],
+ "weapons": [{"hand": "r", "mesh": "../../weapons/emberwake_staff_v2/model/emberwake_staff.txt", "tex": "../../weapons/emberwake_staff_v2/model/emberwake_staff.png", "glow": "../../weapons/emberwake_staff_v2/model/emberwake_staff_glow.png", "length": 2.3, "grip": 0.42, "tilt": 46, "twist": 0}]}

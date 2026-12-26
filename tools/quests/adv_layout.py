@@ -49,7 +49,9 @@ TABS = [
      "minecraft:enchanted_book", ["skills/first"]),
     ("tab/skills_2", "Skills II", "The next shelf of skills: every one you acquire is written down here.", "minecraft:book", ["skills/shelf_2"]),
     ("tab/skills_3", "Skills III", "The third shelf of skills.", "minecraft:book", ["skills/shelf_3"]),
+    ("tab/mha", "My Hero Academia", "New Order and the law it grows into.", "minecraft:bell", ["mha/say_the_word"]),
     ("tab/skills_4", "Skills IV", "The fourth shelf of skills.", "minecraft:book", ["skills/shelf_4", "skills/shelf_5"]),
+    ("tab/sword", "Reincarnated as a Sword", "A Black Cat girl and the sword that teaches her.", None, ["sword/black_cat"]),
 ]
 
 

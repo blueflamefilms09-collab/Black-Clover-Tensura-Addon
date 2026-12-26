@@ -15,7 +15,7 @@ plane, `z` through it (thickness). `WeaponRenderer` lays mesh y on the item spri
 * the **tip or head points up-forward**, away from the hand, never down and never back at the wielder;
 * **mesh -x is forward** (the sprite's up-left side, where the edge of a vanilla axe is): the cutting edge, the convex side of a crescent, the blade of an
   axe, the hook of a hook sword face -x; the flat, the back, the poll and the spine face +x;
-* a **curved blade** bends like its class: a katana's tip toward its edge (-x), a sabre's, scimitar's and dadao's toward its spine (+x);
+* a **curved blade** bends like its class: a katana's, sabre's, scimitar's and dadao's tip toward its spine (+x);
 * a **symmetric weapon** (a straight sword, a staff, a double-bladed axe) has no handedness: only "tip up" applies.
 
 Where -x ends up on screen (derived from `ItemInHandRenderer`, `ItemInHandLayer` and the model json's display transforms, drawn by
@@ -92,7 +92,7 @@ real meshes) measures the body layer: every quad is clipped into 32 slices along
 * `centroid`: a head-heavy class (axe, spear, staff, club, ...) with its area centroid below 0.30 of its length has its head at the butt: `tip_down`.
   A `place` angle that points down the sprite is `tip_down` for any weapon class.
 * `widest_at`: a pointed class with its widest part above 0.72 of its length gets `tip_suspect` (informational: an ornament near the tip, or a blade held by its point).
-* `curve`: sideways displacement of the tip; a katana bending toward +x or a sabre / dadao bending toward -x by more than 0.05 blocks gets `mirrored` (informational).
+* `curve`: sideways displacement of the tip; a katana, sabre or dadao bending toward -x by more than 0.05 blocks gets `mirrored` (informational).
 
 `head_toward_player` and `tip_down` are **actionable** (fixed offline, fixed at runtime). `mirrored` and `tip_suspect` are informational: the edge side of a
 blade cannot be told from its geometry alone, so a curved blade is never flipped automatically (the Demon-Slasher and Yami's katanas, the Permafrost Sabre

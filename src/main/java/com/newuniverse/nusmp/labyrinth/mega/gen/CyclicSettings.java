@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the owner asked for the anti-dead-end generator behind a switch, {@code generation.cyclic}, ON for new sectors and with the old behaviour still there when
- * it is off. This is that switch and the knobs of the cyclic pass, in their own server config ({@code world/serverconfig/nusmp/nusmp-labyrinth-mega-gen-server.toml},
+ * it is off. This is that switch and the knobs of the cyclic pass, in their own server config ({@code world/serverconfig/anime_multiverse/labyrinth-mega-gen-server.toml},
  * section {@code [generation]}), following the pattern of the other Mega config classes: plain {@code define} / {@code defineInRange} only, every reader goes through
  * {@link #get} (which answers the default while the spec is not loaded yet), and the pure {@link LoopConfig} is built from the values so nothing below this class
  * knows about the config system. The switch is read ONCE per sector, when it is created ({@code Sector.cyclic}); the numbers are read each time a cyclic sector is
@@ -64,11 +64,11 @@ public final class CyclicSettings {
                 .withMaxLinks(get(MAX_LINKS)).withPrune(get(PRUNE)).withOvergrow(get(FILLER_SHARE)).withLookahead(get(LOOKAHEAD)).withBalanceWeight(get(BALANCE_WEIGHT));
     }
 
-    /** Registers the spec as {@code nusmp/nusmp-labyrinth-mega-gen-server.toml}; called once from {@code MegaGenRegistry.init} while the mod is being constructed. */
+    /** Registers the spec as {@code anime_multiverse/labyrinth-mega-gen-server.toml}; called once from {@code MegaGenRegistry.init} while the mod is being constructed. */
     static void register() {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();
-            container.registerConfig(ModConfig.Type.SERVER, SPEC, "nusmp/nusmp-labyrinth-mega-gen-server.toml");
+            container.registerConfig(ModConfig.Type.SERVER, SPEC, "anime_multiverse/labyrinth-mega-gen-server.toml");
         } catch (RuntimeException | LinkageError e) {
             com.mojang.logging.LogUtils.getLogger().warn("[anime_multiverse] The cyclic generation config could not be registered ({}); the defaults apply (generation.cyclic = true)", e.toString());
         }

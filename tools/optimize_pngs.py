@@ -5,7 +5,7 @@ Why: the textures are most of the jar (a jar is a zip and a PNG is already defla
 colour type where that loses nothing (RGBA -> palette when 256 colours or fewer, RGBA -> grey when the image is grey, and so on). Nothing is lossy:
   * the new file is decoded and compared with the old one pixel for pixel, INCLUDING the colour hidden under fully transparent pixels (several glow textures are painted colour-under-alpha,
     so oxipng's alpha clean-up stays off); a mismatch keeps the old file;
-  * a result that is not smaller keeps the old file;
+  * a result that is not smaller keeps the old file; the Time Magic textures are skipped;
   * only safe metadata is stripped.
 
     python3 -B tools/optimize_pngs.py                 # rewrite in place and print the totals
@@ -39,7 +39,8 @@ def work(args):
     path, level, check = args
     try:
         old = open(path, "rb").read()
-        new = oxipng.optimize_from_memory(old, level=level, strip=oxipng.StripChunks.safe(), fix_errors=False, optimize_alpha=False)
+        new = oxipng.optimize_from_memory(old, level=level, strip=oxipng.StripChunks.safe(), fix_errors=False, optimize_alpha=False,
+                                          grayscale_reduction=False)  # Java's ImageIO reads grey files with other brightness values
         if len(new) >= len(old):
             return path, len(old), len(old), "same"
         import io
@@ -61,13 +62,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dir", nargs="?", default=ROOT)
     ap.add_argument("--level", type=int, default=3)
+    ap.add_argument("--skip", help="text file with the paths to leave alone (one per line, from the repo root), such as files another branch is changing")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     a = ap.parse_args()
+    repo = os.path.abspath(os.path.join(HERE, ".."))
+    skip = {os.path.join(repo, x.strip()) for x in open(a.skip)} if a.skip else set()
     files = []
     for d, _, fs in os.walk(a.dir):
         for f in fs:
-            if f.lower().endswith(".png"):
+            # rule 3: the Time Magic textures are never touched
+            if f.lower().endswith(".png") and not (f.startswith("time_") and os.path.basename(d) == "particle") and os.path.abspath(os.path.join(d, f)) not in skip:
                 files.append(os.path.join(d, f))
     files.sort()
     t0 = time.time()

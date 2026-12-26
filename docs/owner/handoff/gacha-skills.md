@@ -1,0 +1,114 @@
+# Gacha follower skills chat (branch claude/lane-gacha-skills)
+
+## Fix: followers on Peaceful
+NEW: nothing. REPLACED: nothing. KEPT: everything.
+FIXED: `GachaFollowerEntity` now stays on Peaceful (`shouldDespawnInPeaceful` = false, like the mod's other summons).
+COST: none. ADMIN: nothing new.
+NOT DONE / CAVEATS: not seen in a game; the old empty test-cast log is not proven to have been caused by this.
+
+## Moonblades remade (owner: "Moonblades approved", gold spikes included)
+NEW: client option `models.classicFollowerWeapons` (anime_multiverse/heroweapon-client.toml, default off) draws the old look; test `ClassicFollowerWeaponsTest`.
+REPLACED: meshes and skins of `waxing_moonblade` and `waning_moonblade` (same ids, stats, engravings, hand placement, Better Combat files).
+KEPT: the old meshes and skins in `weapon_meshes/classic_follower/` and `textures/entity/weapon/classic_follower/`; the inventory icons are unchanged.
+COST: at most 854 quads per sword with glow (before: 1196), no particles, no packets, no server work. Jar about +0.3 MB before packing.
+ADMIN: nothing new; `/give @s anime_multiverse:waxing_moonblade`.
+MADE WITH: Blender 5.3.1 driven by a script (`docs/owner/art/follower_rework/weapons/moonblades_v2/moonblades.py`), not modelled by hand.
+CAVEATS: seen only in offline renders, not in a game or in first person.
+Changelog line for the release: "The Waxing and Waning Moonblades have new models: matching crescent hilts, true curved blades and a softer glow. `models.classicFollowerWeapons` brings the old look back."
+
+## The 16 follower looks and their 52 move effects (owner: "Put them in")
+NEW:
+- `FollowerLook` + `vfx/client/follower/FollowerLookData`, `FollowerLookPose`: skin, hair, armour, own weapon, stance and moving parts of aurora_maid, cinder_sage, clockwork, crimson_sovereign, dawnbreaker, ember_archmage, fenrir, gale_lancer, hollow_star, last_bulwark, moonblade, stonehide, veil_empress, void_fletcher, war_doll, winterfang. Files: `follower_look/<card>.look.gz`, `textures/entity/gacha/look/<card>.png` and `<card>_look.png`, written by `tools/followers/bake_looks.py` from `docs/owner/art/follower_rework/`.
+- `FollowerFxLayer`, `FollowerFxData`, `FollowerFxMesh`, `skill/kit/FollowerFx`: the 52 moves with an effect of their own. Files: `follower_fx/<move>.fx.gz`, written by `tools/followers/bake_fx.py`. The caster also takes the pose of the move, and pieces the effect shows big (wings, halo, throne swords, lantern, crown flames) leave the body meanwhile.
+- Self-test `skill.kit.fx` (covered by the `skill.kit` smoke prefix); tests `FollowerFxTest`, `FollowerLookTest`.
+REPLACED (what is drawn by default; nothing deleted): the look of those 16 followers and the stock effect of those 52 moves.
+KEPT: all old skins, body parts, armour and stock effects. Client options `followers.newLooks` and `followers.newEffects` (the config of `FlatPropsConfig`) bring them back. Damage, cost, cooldown and hit moments are unchanged.
+ADMIN: `/multiverse gacha card <player> <card>` gives a card and calls its follower; `/multiverse gacha effect <move>` plays an effect on your nearest follower (or on you) without damage or cost. No new game rule.
+WORST CASE COST: server: one packet per cast (a volley sent one per target before). Client looks: 8 followers a frame drawn whole (at most 2,700 quads each), 16 more reduced (at most 1,200), all others and those beyond 48 blocks at most 430; 3 draw calls per follower. Client effects: 12 a frame drawn whole (at most 512 faces and 64 lights each), the rest and those beyond 48 blocks one ring. Files about 6.5 MB.
+MERGE: `VfxShape.FOLLOWER_FX` stands after `NEW_ORDER` here; the main line appended five `BLACK_THUNDER_*` shapes at the same place, so FOLLOWER_FX must go after them (nothing stores the number; server and client only need the same jar).
+MADE WITH: the look pieces and effects are script-made (Python and Blender scripts), not modelled by hand in Blockbench.
+CAVEATS: not seen in a running game. A follower holding an item the owner gave shows that item instead of the new weapon; a gifted copy of its very default item stays hidden. Dash effects follow the drawn path, not the server's push. A player casting one of these moves gets the effect but not the body pose. Mastered line moves still draw the unmastered length.
+NOT IN: new icons, new weapon models for the players' items, the hand position fix of the 45 upgraded weapons, the damage moments of the moves.
+Changelog line for the release: "Sixteen gacha followers have new looks with moving hair, capes, wings and weapons, and 52 of their moves have effects of their own. `followers.newLooks` and `followers.newEffects` bring the old ones back."
+
+### After the first run in the real game and a code review (fixes)
+- Seen in a real game client (`[clientshot] [shot-looks]`): all 16 looks front and back and all 52 effects at two moments.
+- Fixed: detail no longer drops while the game is paused or the ticks are frozen; the nearest followers get the full detail (was: the first ones drawn); an effect pushed out by the cap ends its caster's pose at once; a small step back of the
+  server clock no longer ends an effect; the frame plan counts what an effect really draws, so low quality keeps more of them; shapes tied to a foe finish where it died; a player's line, cone and dash follow the look; with
+  `newEffects` off a player's old effects sit where they did before; a plain sword or bow given to a card with a weapon of its own is shown; `/multiverse gacha card` says so when the player has no Gacha skill.
+- `VfxManager.frame()` counts rendered frames, `AbstractVfxLayer.planCost` is the vertex cost the frame plan uses (same numbers as before for every other layer; `ManaMethodSourceScanTest` follows).
+- `EncSelfTests` is the main line's version (its `enc.roll` budget check failed by chance with squads on).
+
+## The green rings and the red flash after calling a follower
+
+Seen in the real game run and followed up with a log (`LookShot.watch`). Neither comes from the new looks or effects.
+
+- **Red flash = a bug, fixed.** `setup()` fills the aura before the follower joins the world; Tensura resets the maximum when it joins, and the mod repaired that only at tick 5. When Tensura's
+  once-a-second check fell into that gap the aura was above the maximum, and Tensura gave the follower Insanity (four seconds, 32 to 66 spiritual damage per hit, two hits). `GachaFollowerEntity.onAddedToLevel` now syncs at
+  once. Cost: one sync per call, no tick work. Self-test: `gacha.sub`. No numbers are changed.
+- **Green rings = Tensura, left as it is.** Instant Regeneration refills the spiritual health of a high-rank follower and draws the rings.
+- Same pattern, not touched (not this lane): `Summons.java` sets the energy of the Summoner's creatures the same way before they join the world.
+- Changelog line: "Called followers no longer hurt themselves with Insanity right after they appear."
+
+**Owner decision (2026-12-25): "Keep the extra health".** Followers keep the health Tensura adds on top for their EP (SUR 10,000, Winterfang 8,213, Archmage of Embers 5,813, Dawnbreaker 5,013, ...). `FollowerStatRules.HP_CAP` (1,024) is only the start value; do not "fix" the higher number.
+
+## The 104 new follower skill icons (owner, 2026-12-25: "Put the icons in")
+
+REPLACED (what is drawn by default; nothing deleted): the icons of 104 follower skills (17 cards). 66 are still; the 38 Unique and Ultimate skills move (16 frames).
+KEPT: every old icon, in `textures/skill/classic/follower/`. Client option `skillIcons.newFollowerIcons = false` (anime_multiverse/skillicons-client.toml) shows them; `skillIcons.animate = false` keeps the new ones still. The 64 px copies in
+`textures/skill/hd/` are read by nothing in the code and are the old art, left as they are.
+FILES: list `skill_icons_followers.json`, strips `textures/skill/anim/<id>_anim.png`, put in by `docs/owner/art/follower_rework/icons/_kit/port_icons.py`. Do not run `tools/kit_icons/forge.py` for these ids: it paints the old pictures again.
+WORST CASE COST: client only. 104 map lookups a second; a moving icon that is on the screen uploads 4 KiB every 3 ticks; an icon nobody looks at uploads nothing (this now holds for the older moving icons too). No packets, no server work.
+TEST: `FollowerIconsTest`; the game pictures are the first ones of `[shot-looks]` (icons_new_1, icons_new_2, icons_old, icons_new_again).
+REDRAWN (owner, 2026-12-25: "Put the redraws in"): 12 icons match the finished looks (Stonehide 2, Last Bulwark 4, Veil Empress 4, Moonblade 2). Source `docs/owner/art/follower_rework/icons/_redraw/`; the first versions stay in each card's folder next to it.
+MADE WITH: script-painted pixel art (Python), no image model.
+MERGE: `SkillIconSwap`, `SkillIconOptions`, `SkillIconIndex`, `AnimatedIconTexture` changed.
+Changelog line: "104 follower skills have new icons; the Unique and Ultimate ones move. `skillIcons.newFollowerIcons` brings the old ones back."
+
+SEEN IN THE GAME (2026-12-25, client run 51721028933): all 104 new icons, the moving ones at three moments, the old ones through the setting and back. Pictures: `docs/owner/art/follower_rework/in_mod/icons_*`. Release v7.35.2-b1967. Later the same day (client run 51724887264): 83 of them in Tensura's skill window and on the ability keys (`icons_places`, `icons_menu`, `icons_keys`).
+**21 of the 104 are drawn by no screen** (nor were the old ones): the wheel attacks `dawn_*` 7, `ember_*` 7, `winter_*` 7. Tensura draws `getSkillIcon()` of the skill, never of its mode.
+**Attack icons on the ability keys (owner, 2026-12-25: "Show the attack icons", "Put them in", then "No. I want the animated one, not the basic ones"): the code is in but OFF by default, the key keeps the moving icon.** MERGE: `anime_multiverse.mixins.json` has one more client line. Changelog line: "Optional, off by default: the ability keys show the icon of the attack you scrolled to for three follower skills (`skillIcons.attackIcons`)." `AttackIconMixin` (client, optional) swaps the icon Tensura draws on a key for the chosen attack's; `SkillIconSwap.attackIcon`; client option
+`skillIcons.attackIcons` (default false = the moving icon, as before). Cost: two lookups per key a frame. Seen in the game (client run 51727063633): all 21 beside the right name (`in_mod/attack_icons.*`). Side effect when it is switched on: every attack of Oath of the First Light, Phoenix Covenant and
+Pack Alpha has an icon, so their own moving icon shows only in the skill menu, no longer on the key.
+
+**Downloads (2026-12-25):** use `v7.35.2-b1991` (moving icons on the keys, build + smoke + client run green). `v7.35.2-b1989` has the still attack icons ON: it was built by accident from a merge commit without `[skip ci]`, before the owner had decided. After a picture commit, put
+`[skip ci]` in the merge message too (`git merge -m "Merge the screenshot commit [skip ci]" FETCH_HEAD`).
+**Jar size:** b1991 is 492,515,723 bytes (469.7 MiB): over the 450 line of rule 16, so the causes have to be looked at before more assets go in.
+
+**Moving attack icons (owner, 2026-12-25: "Animate the attack icons", then "Put them in"): IN, on by default.** This replaces the "off by default" above. 21 strips (16 frames, frametime 3) from `docs/owner/art/follower_rework/icons/_moving_attacks/`, installed by `port_icons.py`; 59 follower icons move now.
+The approved stills stay at `textures/skill/<id>.png` and show when `skillIcons` animations are off. The client option is `skillIcons.movingAttackIcons` (default true). It has a new name because b1991 may have saved `attackIcons = false`. Cost: at most the icons on the screen upload one 32x32 frame every 3 ticks.
+Changelog line: "The ability keys show the moving icon of the attack you scrolled to for three follower skills (`skillIcons.movingAttackIcons`)."
+Seen in the game (client run 51739751893, `in_mod/attack_icons_moving.*`): all 21 move on the keys beside the right name. **Use `v7.35.2-b2001`** (build and smoke green; jar 492,656,785 bytes); it replaces b1991 as the recommended download.
+
+## The 30 newer cards, group 1: looks, weapons and big moves are in the mod (owner: "All five, two legs")
+NEW: the looks and own weapons of `world_tree_guardian`, `eclipse_queen`, `heavenpiercer`, `primordial_dragon` (version A, two legs, Firstfang) and `grace_of_the_first_dawn` in `FollowerLook`, and their five big moves in `FollowerFx` (table 52 -> 57, appended): `wtree_the_tree_still_stands`, `totality_path_of_totality`, `heavenpiercer_breach_of_heaven`, `primordial_first_fire_breath`, `firstdawn_lotus_of_first_light`. An effect file can now also turn named groups of its caster's look (flag 16: the dragon's jaw, wings and tail; the turn of the Heavenpiercer's bow).
+REPLACED (what is drawn by default): the old look of those five followers; `followers.newLooks` = false brings it back.
+KEPT: everything else. Dragon version B (four legs) stays a preview in `docs/owner/art/follower_rework/primordial_dragon/`.
+NOT IN: the kits. The five cards have no damage, cost, icons or advancements yet, so these followers do not cast the moves on their own; the owner sees a table of numbers first. They are still work-in-progress cards: with `gachaWipCards` = true (default) nobody can summon them. When a kit goes in, take its move out of `NO_KIT` in `FollowerFxTest` and `LookShot` and out of the exception in `KitSelfTests.effects()`.
+ADMIN: `gachaWipCards` = false in the server config, then `/multiverse gacha card <player> <card>`; `/multiverse gacha effect <move>` plays a big move on the nearest follower, without damage or cost.
+WORST CASE COST: the same caps as the first 16 (at most 2,700 quads whole, 430 far, 8 whole looks and 12 whole effects a frame; 420 glow quads per look); no new packet, nothing on the server per tick. Files 0.9 MB.
+MADE WITH: script-made pieces, meshes and effects (Python and Blender scripts), not modelled by hand in Blockbench.
+FIXED after the first run in the real game and a review (all 21 looks): faces in one plane no longer flicker (the baker separates them, `Look.part`); the soft lights of the follower effects fade out instead of ending in a hard edge (`VfxTextures.GLOW_SOFT`, drawn with the mod's fx shader; every other effect still uses `GLOW`); the white wings of Grace no longer go dark grey in shade; group turns ease in.
+Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial Dragon and Grace of the First Dawn have new looks, weapons of their own and one big move each. `followers.newLooks` brings the old looks back."
+
+## Found in the real game, fixed (after the idle stances)
+- Idle stances tipped the body over more and more: vanilla never sets `head.zRot`, `body.xRot` and `body.zRot` back. `FollowerLook.Model.setupAnim` does now.
+- Flowing magic turned white before the bright sky. It is blended (one, 1 - alpha) now; `FxRenderer.cover()` lets it hide more of the sky the brighter the day is. Night is as before.
+- Judgement Beam: the solid guard became a rune circle with two horns of sunfire. Borealis Blessing: the threads to the allies are braided light. Old files stay in `follower_fx/first/`.
+- `skill.kit.tree` stands 20 blocks beside the spawn column now (other self-tests ask for the highest block there).
+
+## The last eight weak moves are flowing magic now (12 agents: builder, harsh checker, fixer)
+- Hollow Firmament, Lunar Eclipse, Ragnarok Hunt, White Hunt, Pyre of the Last Library, Meteor Constellation, Sword Rain, Palace Garden (`vfx/client/follower/magic/`). REPLACED looks only: length, hits, limb movement, damage and range are the same. Old files in `follower_fx/first/` (`followers.remade = off`).
+- Worst case in faces, magic and solids together (limit 2600 + 512): 1523, 883, 1289, 1170, 1393, 1390, 1354, 1498. Far away about 40 percent less. No allocation per frame, no new packets, no server work.
+- Six new small pictures (94 KB): `magic_milky, _sigil_moon, _chain, _rime, _crown, _silk`, painted by `tools/followers/magic_textures.py`.
+- Test one: `/multiverse gacha effect <move>`.
+- Ragnarok Hunt (owner's correction): the wolf's head model is unchanged; he now hangs above the centre, turns to the real foe of each blow and breathes out of his mouth. The baked head is hung as one stiff piece (`FollowerFxMesh.hang`, asked by `MagicMoves.hang`). Needs about 17 blocks of open height. Worst case 1308 faces.
+- White Hunt: wolves and fangs modelled in Blender (`v3/magic/models/winter_pack.py/.blend`), drawn by `WhiteHuntPack`, picture `magic_ice` (5 KB). Worst case 1688 faces.
+- A foe that steps close to the caster no longer drops out of the list of marks; only the caster itself does (by entity id).
+- Hollow Firmament (owner's correction): a closed glass ball in the manner of the Time Magic orb, with a ribbon of star runes. `GlassDome` is the shared helper for dome magic; picture `magic_star_runes` (10 KB); worst case 1984 faces. No Time Magic file was changed.
+
+### PAUSED by the owner on 2026-12-26. To do on return
+1. Read the server check of the pause commit, and the pictures of client run 51978963332 (moved wolf, ice wolves: the owner chose "Keep new ice wolves"). Then a client run with the glass ball; show the pictures.
+2. Finish the props in `docs/owner/art/follower_rework/v3/magic/wip_props/` (README there), show before and after, then put them in.
+3. Measure the jar (cap 500 MB, about 499 expected), release with `[smoke] [strict]`.
+4. Still waiting for the owner's ears on the follower sounds. Then the five skill kits with the approved numbers.

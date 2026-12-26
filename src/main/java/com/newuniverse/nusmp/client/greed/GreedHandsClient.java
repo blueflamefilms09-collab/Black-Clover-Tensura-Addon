@@ -28,7 +28,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * draws the second one, the other hand's: in third person a render layer on every player ({@link TwinHandsLayer}, seen by other players too: the main-hand stack is synced by the game), in first person the
  * off-hand's own hand draw ({@link RenderHandEvent} fires for an empty off hand too) with vanilla's own arm and swing transforms. It draws only while the main hand holds one of the two forms and the off hand is
  * EMPTY (a held item there is never covered), and only for the stack the game already syncs: no packet, no state, no allocation per frame (a layer, one item draw). The client setting {@code classicHands}
- * ({@code nusmp/nusmp-greed-client.toml}) restores the old looks (one mesh, one draw). Looks only: the second blow is the server's ({@code GreedForms#offBlow}). Not seen in a running game by its author (see the doc).
+ * ({@code anime_multiverse/greed-client.toml}) restores the old looks (one mesh, one draw). Looks only: the second blow is the server's ({@code GreedForms#offBlow}). Not seen in a running game by its author (see the doc).
  */
 public final class GreedHandsClient {
     private GreedHandsClient() {}
@@ -39,13 +39,13 @@ public final class GreedHandsClient {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("greed");
-        CLASSIC_HANDS = b.comment("true = draw the Black Sword Greed's gauntlets and dual blades the old way (one mesh holding the pair / the double blade, in the main hand only). Only the look changes.").define("classicHands", false);
+        CLASSIC_HANDS = b.comment("(The old look needs the add-on Classic Looks.) true = draw the Black Sword Greed's gauntlets and dual blades the old way (one mesh holding the pair / the double blade, in the main hand only). Only the look changes.").define("classicHands", false);
         b.pop();
         SPEC = b.build();
     }
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-greed-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/greed-client.toml");
         modBus.addListener(GreedHandsClient::addLayers);
         NeoForge.EVENT_BUS.addListener(GreedHandsClient::onRenderHand);
     }
@@ -53,7 +53,7 @@ public final class GreedHandsClient {
     /** The old looks, or the default while the file is not loaded yet. */
     public static boolean classic() {
         try {
-            return CLASSIC_HANDS.get();
+            return com.newuniverse.nusmp.client.ClassicLooks.on(CLASSIC_HANDS.get());
         } catch (IllegalStateException notLoaded) {
             return CLASSIC_HANDS.getDefault();
         }

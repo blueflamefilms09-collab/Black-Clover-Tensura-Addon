@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/summoner_krena_overlord",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_dogora_peerless.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_dogora_peerless.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_party_dogora_move_peerless_slash": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "party.dogora.move",
+        "arg": "peerless_slash"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_party_dogora_move_peerless_slash"
+    ]
+  ],
+  "rewards": {
+    "experience": 80
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/m75",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.not_yours.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.not_yours.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_neworder_deed_not_yours": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "neworder.deed",
+        "arg": "not_yours"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_neworder_deed_not_yours"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

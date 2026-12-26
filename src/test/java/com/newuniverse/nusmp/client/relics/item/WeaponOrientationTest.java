@@ -114,13 +114,11 @@ class WeaponOrientationTest {
         box(v, 4, 6, 30, 60, -0.5f, 0.5f);
         WeaponOrientation.Measures m = WeaponOrientation.measure(v, SC);
         assertTrue(m.curve > 0.05, "curve " + m.curve);
-        assertTrue(WeaponOrientation.detect(m, "katana", 45).contains(WeaponOrientation.Flag.MIRRORED), "a katana's tip bends toward its edge, -x");
-        assertFalse(WeaponOrientation.detect(m, "sabre", 45).contains(WeaponOrientation.Flag.MIRRORED), "a sabre's toward its spine, +x");
+        assertFalse(WeaponOrientation.detect(m, "katana", 45).contains(WeaponOrientation.Flag.MIRRORED), "a katana's tip bends toward its spine, +x (the edge is on the outside)");
         WeaponOrientation.mirrorX(v, m.axisX);
         WeaponOrientation.Measures r = WeaponOrientation.measure(v, SC);
         assertTrue(r.curve < -0.05);
-        assertFalse(WeaponOrientation.detect(r, "katana", 45).contains(WeaponOrientation.Flag.MIRRORED));
-        assertTrue(WeaponOrientation.detect(r, "sabre", 45).contains(WeaponOrientation.Flag.MIRRORED));
+        assertTrue(WeaponOrientation.detect(r, "katana", 45).contains(WeaponOrientation.Flag.MIRRORED));
     }
 
     @Test

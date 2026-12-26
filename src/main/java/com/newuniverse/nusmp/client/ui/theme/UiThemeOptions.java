@@ -5,7 +5,7 @@ import com.newuniverse.nusmp.client.ui.gs.GsSkin;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client options of the menu theme: config/nusmp/nusmp-ui-client.toml. {@code ui.theme} picks the look ("anime": translucent panels, Great-Sage
+ * Client options of the menu theme: config/anime_multiverse/ui-client.toml. {@code ui.theme} picks the look ("anime": translucent panels, Great-Sage
  * text, animated magic circles, the default; "classic": the book and parchment drawing the mod had before, kept as it was; "great_spirit": the
  * anime look with the Parchment-and-Ink / Slime-Crest skins, filigree corners, clover frames, the compile animation, the slime ripple and the alert
  * crest). {@code ui.motion} off keeps the anime look but stops the animation (circles stand still, bars do not shimmer, text appears at once).
@@ -60,7 +60,7 @@ public final class UiThemeOptions {
                 .define("skin", "AUTO", o -> o instanceof String s && (s.equalsIgnoreCase("AUTO") || s.equalsIgnoreCase("B") || s.equalsIgnoreCase("C")));
         GS_NOTICES = b.comment("The alert crest and its notices ('[Notice... Great Sage has ...]'): page openings and a short list of the mod's own messages are mirrored on screen. Chat is never changed or hidden. Off = no crest.")
                 .define("notices", true);
-        b.comment("Where the alert crest sits: a screen corner (TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT) and an offset inward from it in GUI pixels. Set it by dragging the crest on the move screen (/nusmp_gui_crest), not by hand.").push("noticePos");
+        b.comment("Where the alert crest sits: a screen corner (TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT) and an offset inward from it in GUI pixels. Set it by dragging the crest on the move screen (/anime_multiverse_alert_crest), not by hand.").push("noticePos");
         GS_NOTICE_CORNER = b.define("corner", "TOP_RIGHT", o -> o instanceof String s && GsCrestPos.Corner.parse(s).name().equalsIgnoreCase(s.trim().replace('-', '_').replace(' ', '_')));
         GS_NOTICE_X = b.defineInRange("x", 0, -GsCrestPos.MAX_OFFSET, GsCrestPos.MAX_OFFSET);
         GS_NOTICE_Y = b.defineInRange("y", 0, -GsCrestPos.MAX_OFFSET, GsCrestPos.MAX_OFFSET);

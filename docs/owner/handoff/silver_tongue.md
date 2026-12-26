@@ -6,7 +6,7 @@ Nothing here has been seen in a running game: CI compiles, runs the pure tests a
 ## Step 1: rules, settings, art
 NEW
 - `skill/pact/PactRules.java` (the pack's pure maths, unchanged) and `PactRulesTest` (the pack's 58,962 checks, run by JUnit; also run locally).
-- `skill/pact/PactConfig.java` + `PactBoot.java`: SERVER file `nusmp/nusmp-pact-server.toml` with every setting of the pack (`silverTongue`, `pactMaxUsers`, `pactActiveDeals`, `pactActiveDealsUltimate`, `pactMaxShare`, `pactPower`, `pactTricks`, `pactLockEarly`, `pactDebt`, `pactMajin`, `pactGrowthMax`, `pactProtected`, `pactWager`, `pactWagerDaily`, `pactGraceSeconds`, `courtInPvp`).
+- `skill/pact/PactConfig.java` + `PactBoot.java`: SERVER file `anime_multiverse/pact-server.toml` with every setting of the pack (`silverTongue`, `pactMaxUsers`, `pactActiveDeals`, `pactActiveDealsUltimate`, `pactMaxShare`, `pactPower`, `pactTricks`, `pactLockEarly`, `pactDebt`, `pactMajin`, `pactGrowthMax`, `pactProtected`, `pactWager`, `pactWagerDaily`, `pactGraceSeconds`, `courtInPvp`).
 - Pack art copied into resources unchanged: `textures/gui/silver_tongue/*` (scroll parts), `textures/skill/silver_tongue/*` (43 moving icons), `textures/skill/silver_tongue.png` + `mephisto.png` and their strips in `textures/skill/anim/`, `textures/item/pact_contract_*` (the books). `skill_icons.json` got `silver_tongue` and `mephisto` appended (styled + animated).
 KEPT: everything else.
 COST: none yet (no runtime code).

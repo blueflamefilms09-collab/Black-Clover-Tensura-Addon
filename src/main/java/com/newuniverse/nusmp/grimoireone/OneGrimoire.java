@@ -42,7 +42,7 @@ public final class OneGrimoire {
     }
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, SPEC, "nusmp/nusmp-grimoire-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SPEC, "anime_multiverse/grimoire-server.toml");
         NeoForge.EVENT_BUS.addListener(OneGrimoire::onTick);
         SelfTests.register("grimoire.one", OneGrimoire::selfTest);
     }

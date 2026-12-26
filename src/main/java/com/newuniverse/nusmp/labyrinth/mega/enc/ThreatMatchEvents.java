@@ -166,7 +166,7 @@ public final class ThreatMatchEvents {
         Group g = group(p, m);
         double health = ThreatMatch.health(ThreatMatch.ratio(g.power(), floor, m), m);
         List<String> out = new ArrayList<>();
-        if (!on(p.level())) out.add("Threat Match is OFF (threatMatch.enabled, or the game rule nusmpThreatMatch): the numbers below are what it would do.");
+        if (!on(p.level())) out.add("Threat Match is OFF (threatMatch.enabled, or the game rule animeMultiverseThreatMatch): the numbers below are what it would do.");
         out.add(String.format(Locale.ROOT, "%s: %,.0f EP, %,.0f max magicule = power %.2f; party of %d = power %.2f", p.getGameProfile().getName(), BalanceLog.ep(p), BalanceLog.magicule(p), own, members(p).size(), g.power()));
         out.add(String.format(Locale.ROOT, "Floor %d: made for %,.0f EP, expects power %.2f (nobody at or below %,.0f EP is ever matched)", floor, ThreatMatch.recommendedEp(floor, m), ThreatMatch.reference(floor, m), m.guardEp()));
         out.add(String.format(Locale.ROOT, "Monsters last x%.2f, hit this player x%.2f, give %.2f more loot rolls, mind up to +%d", health, ThreatMatch.damage(ThreatMatch.ratio(own, floor, m), m),

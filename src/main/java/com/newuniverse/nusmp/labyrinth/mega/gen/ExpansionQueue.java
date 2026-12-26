@@ -6,6 +6,7 @@ import com.newuniverse.nusmp.labyrinth.mega.FloorMap;
 import com.newuniverse.nusmp.labyrinth.mega.MegaConfig;
 import com.newuniverse.nusmp.labyrinth.mega.MegaData;
 import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
+import com.newuniverse.nusmp.labyrinth.mega.party.PartyService;
 import com.newuniverse.nusmp.labyrinth.mega.MegaGrid;
 import com.newuniverse.nusmp.labyrinth.mega.Polarity;
 import com.newuniverse.nusmp.labyrinth.mega.RegionTheme;
@@ -147,7 +148,7 @@ public final class ExpansionQueue implements Expander {
         MegaData data = MegaData.get(server);
         Sector tail = data.chainTail(party, road);
         if (tail != null) return "the " + road.id() + " road " + ofParty(party) + "already has sector " + tail.id + " (" + tail.state.name() + ")";
-        if (data.sectorCount(party) >= MegaConfig.get(MegaConfig.MAX_SECTORS)) return "the dungeon " + ofParty(party) + "reached maxSectors (" + MegaConfig.get(MegaConfig.MAX_SECTORS) + ")";
+        if (PartyService.floorsCounted(data, party, road) >= PartyService.floorLimit()) return "the dungeon " + ofParty(party) + "reached maxSectors (" + PartyService.floorLimit() + ")";
         if (data.seed == 0L) {
             long seed = Rng.mix(server.overworld().getSeed(), 0x4D454741L);
             data.seed = seed == 0L ? 1L : seed;
@@ -186,7 +187,7 @@ public final class ExpansionQueue implements Expander {
         MinecraftServer server = level.getServer();
         MegaData data = MegaData.get(server);
         boolean slotTaken = data.chainSector(from.party, from.polarity, from.chainIndex + 1) != null;
-        String why = ExpandRule.refusalForNext(rowOf(from), data.sectorCount(from.party), MegaConfig.get(MegaConfig.MAX_SECTORS), slotTaken);
+        String why = ExpandRule.refusalForNext(rowOf(from), PartyService.floorsCounted(data, from.party, from.polarity), PartyService.floorLimit(), slotTaken);
         if (why != null) return why;
         SectorPlanner.Next n = planBehind(data, from);
         if (n == null) return "no room behind the seal of sector " + from.id + " (older sectors are in the way)";
@@ -208,7 +209,7 @@ public final class ExpansionQueue implements Expander {
         MinecraftServer server = level.getServer();
         MegaData data = MegaData.get(server);
         boolean slotTaken = data.chainSector(from.party, from.polarity, from.chainIndex + 1) != null;
-        String why = ExpandRule.refusalForNext(rowOf(from), data.sectorCount(from.party), MegaConfig.get(MegaConfig.MAX_SECTORS), slotTaken);
+        String why = ExpandRule.refusalForNext(rowOf(from), PartyService.floorsCounted(data, from.party, from.polarity), PartyService.floorLimit(), slotTaken);
         if (why != null) return why;
         Sector s = draftFloor(data, from);
         from.nextId = s.id;

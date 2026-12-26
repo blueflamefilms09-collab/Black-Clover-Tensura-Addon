@@ -98,7 +98,7 @@ public final class DbCommands {
     }
 
     /** {@code /dragonwish}: the clickable menu of the summoner. */
-    /** 5.42.1: the whole Dragon Ball system on or off (sets the nusmpDragonBalls game rule, so it survives restarts). */
+    /** 5.42.1: the whole Dragon Ball system on or off (sets the animeMultiverseDragonBalls game rule, so it survives restarts). */
     private static int power(CommandSourceStack src, boolean on) {
         var rule = com.newuniverse.nusmp.NUGameRules.DRAGON_BALLS;
         if (rule == null) { src.sendFailure(Component.literal("The game rule is not registered.")); return 0; }

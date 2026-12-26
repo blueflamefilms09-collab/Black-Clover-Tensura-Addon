@@ -68,7 +68,7 @@ class Wave78AssetsTest {
                 }
             }
             assertTrue(place, id + " has a place line");
-            assertTrue(quads >= 300 && quads <= 3500, id + " body quads " + quads);
+            assertTrue(quads >= 150 && quads <= 3500, id + " body quads " + quads);
             assertTrue(glow > 20, id + " has a glow layer: " + glow);
         }
     }

@@ -104,11 +104,11 @@ class ManaMethodSourceScanTest {
     @Test
     void gameplaySettingsAreServerConfigsAndTheFileNameIsUnique() throws IOException {
         String boot = code(read(METHOD.resolve("ManaMethodBoot.java")));
-        assertTrue(boot.contains("registerConfig(ModConfig.Type.SERVER, ManaMethodConfig.SPEC, \"nusmp/nusmp-mana-method-server.toml\")"));
+        assertTrue(boot.contains("registerConfig(ModConfig.Type.SERVER, ManaMethodConfig.SPEC, \"anime_multiverse/mana-method-server.toml\")"));
         assertFalse(boot.contains("ModConfig.Type.CLIENT"));
         int uses = 0;
         try (Stream<Path> w = Files.walk(SRC)) {
-            for (Path p : (Iterable<Path>) w.filter(x -> x.toString().endsWith(".java"))::iterator) if (code(read(p)).contains("\"nusmp/nusmp-mana-method-server.toml\"")) uses++;
+            for (Path p : (Iterable<Path>) w.filter(x -> x.toString().endsWith(".java"))::iterator) if (code(read(p)).contains("\"anime_multiverse/mana-method-server.toml\"")) uses++;
         }
         assertEquals(1, uses, "the file name is registered once");
         String cfg = code(read(METHOD.resolve("ManaMethodConfig.java")));
@@ -198,8 +198,9 @@ class ManaMethodSourceScanTest {
         String vm = code(read(SRC.resolve("vfx/client/VfxManager.java")));
         assertTrue(vm.contains("register(new RuneWritingLayer())"), "registered with the manager");
         assertTrue(vm.contains("buffer.beginActivation(inst.layer.vertexBudget(inst.shape), inst.layer.hardVertexCap(inst.shape))"), "the buffer is told the layer's hard cap");
-        assertEquals(3, count(vm, "inst.layer.hardVertexCap(inst.shape)"), "the frame plan counts the same cap (estimate and cost)");
+        assertEquals(2, count(vm, "inst.layer.planCost(inst, "), "the frame plan counts one cost (estimate and cost)");
         String ab = code(read(SRC.resolve("vfx/client/AbstractVfxLayer.java")));
+        assertTrue(ab.contains("Math.max(VfxVertexBuffer.MAX_VERTICES_PER_ACTIVATION, hardVertexCap(inst.shape))"), "and that cost is the same cap");
         assertTrue(ab.contains("hardVertexCap(VfxShape shape) { return VfxVertexBuffer.MAX_VERTICES_PER_ACTIVATION; }"), "every other layer stays at 400 vertices");
         String vb = code(read(SRC.resolve("vfx/client/VfxVertexBuffer.java")));
         assertTrue(vb.contains("public static final int MAX_VERTICES_PER_ACTIVATION = 400;") && vb.contains("Math.min(limit, Math.max(MAX_VERTICES_PER_ACTIVATION, hardCap))"), "the shared cap is unchanged, a layer may ask for more only through its own hard cap");

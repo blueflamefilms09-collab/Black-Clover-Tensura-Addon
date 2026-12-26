@@ -1,0 +1,17 @@
+export const meta = {
+  name: 'weapon-owner-fixes-1',
+  description: 'Owner fixes: Moonblades hilt and blade direction',
+  phases: [{ title: 'Fix' }, { title: 'Check' }, { title: 'Refix' }],
+}
+const O = { model: 'opus', effort: 'medium' }
+const OUT = 'docs/owner/art/follower_rework/weapons'
+const RULES = `Repo /home/user/Black-Clover-Tensura-Addon (Minecraft mod, NeoForge 1.21.1). PREVIEW ONLY. Never edit src/ or existing tools, no state-changing git commands, delete nothing you did not make, no paid or uploading tools, no other agents. Another job may still be writing the source folder: copy it into your own _v2 folder first (the _v2 folder may already hold partial work of a stopped run: reuse it) and work only there (temporary files in your own mktemp dir). Keep single runs under about a minute where possible. Style: Minecraft-like low-poly / cube-built with pixel textures. Label renders as offline renders. The weapon mesh convention is in src/main/java/com/newuniverse/nusmp/client/relics/item/WeaponOrientation.java (cutting edge faces -x, tip up).`
+const JOBS = [
+ ['moonblades_v2', `Copy ${OUT}/moonblades to ${OUT}/moonblades_v2 and fix the Waxing and Waning Moonblades. The owner LIKES them; keep the look. Owner's fixes: (1) no eccentric or extra parts that are not needed: remove the floating diamonds/shards and loose wisps, keep blade, crescent guard with small moon, grip, pommel, a restrained glow; (2) blades must face the correct way and have a correct single-edged curved sword shape (sharpened edge on the outside of the curve, spine inside, clean point, no kinks); (3) the hilt must match the side the blade faces: on BOTH swords the solid arc of the crescent guard is on the same side as the cutting edge, like a knuckle guard, in one plane with the blade, with blade, guard, grip and pommel on one line. Tell the pair apart by colour and moon phase, not by a flipped hilt. Check the held pose too: in the main hand and off hand the edges face forward/outward, away from the holder. Pictures: before_after.png (draft now vs fixed, both swords, front and side, with a small arrow marking the cutting edge) and in_hand.png (both held by the Moonblade Dancer figure, front, 3/4, side).`],
+]
+const DONE = { type: 'object', properties: { summary: { type: 'string' }, files: { type: 'array', items: { type: 'string' } }, numbers: { type: 'string' }, problems: { type: 'string' } }, required: ['summary','files','numbers','problems'] }
+const VERDICT = { type: 'object', properties: { pass: { type: 'boolean' }, fixes: { type: 'array', items: { type: 'string' } } }, required: ['pass','fixes'] }
+return await pipeline(JOBS,
+  ([id, job]) => agent(`${RULES}\n${job}\nLook at every render and improve it before you finish.`, { ...O, phase: 'Fix', label: 'fix:' + id, schema: DONE }),
+  async (d, [id, job]) => d && ({ d, v: await agent(`${RULES}\nEdit nothing. This was the task:\n${job}\nOpen the pictures and mesh files in ${OUT}/${id}/ and check each owner point one by one, measuring from the mesh where possible (edge side, guard side, quad count). Fail if any point is not met or it lost the look the owner likes.`, { ...O, phase: 'Check', label: 'check:' + id, schema: VERDICT }) }),
+  (r, [id, job]) => r && r.v && !r.v.pass ? agent(`${RULES}\nTask:\n${job}\nWork directly in ${OUT}/${id}/ (do not copy again). Fix, re-render, look:\n- ${r.v.fixes.join('\n- ')}`, { ...O, phase: 'Refix', label: 'refix:' + id, schema: DONE }) : r)

@@ -1,0 +1,50 @@
+{
+ "name": "Swing check: arms and legs at 45 degrees",
+ "skin": "dawnbreaker.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   45,
+   4,
+   0
+  ],
+  "arm_l": [
+   -45,
+   4,
+   0
+  ],
+  "leg_r": [
+   -45,
+   0,
+   0
+  ],
+  "leg_l": [
+   45,
+   0,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "dawnbreaker_parts.geo.json",
+   "tex": "dawnbreaker_parts.png",
+   "glow": "dawnbreaker_parts_glow.png"
+  },
+  {
+   "geo": "dawnbreaker_armour.geo.json",
+   "tex": "dawnbreaker_armour.png",
+   "glow": "dawnbreaker_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapons/gear_lower_ranks/meshes/sunbrand.txt",
+   "tex": "../weapons/gear_lower_ranks/meshes/sunbrand.png",
+   "glow": "../weapons/gear_lower_ranks/meshes/sunbrand_glow.png",
+   "length": 1.784,
+   "grip": 0.1065,
+   "tilt": 100
+  }
+ ]
+}

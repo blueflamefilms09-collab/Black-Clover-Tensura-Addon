@@ -86,7 +86,7 @@ public final class GrimoireAcceptance {
         GrimoireCover cover = kingdom.coverFor(leaves);
         MagicType magic;
         Devil devil = null;
-        // 0.48: Anti-Magic is event-only (gamerule nusmpAntiMagicEventOnly / config antiMagicEventOnly): an empty soul rolls like any other
+        // 0.48: Anti-Magic is event-only (gamerule animeMultiverseAntiMagicEventOnly / config antiMagicEventOnly): an empty soul rolls like any other
         if (leaves >= 5 && "EMPTY".equals(soul) && !com.newuniverse.nusmp.NUGameRules.antiMagicEventOnly(player.level())) {
             magic = MagicType.ANTI_MAGIC;
             devil = Devil.LIEBE;
@@ -140,6 +140,10 @@ public final class GrimoireAcceptance {
      * player already holds; before, the old grimoire skill was forgotten first and the player was left with none. Now the skills they had are put back and false is returned, with nothing else touched.
      */
     public static boolean grantExactChecked(ServerPlayer player, GrimoireCover cover, MagicType magic, Devil devil) {
+        if (com.newuniverse.nusmp.blackcat.BlackCat.grimoireForbidden(player)) {
+            player.sendSystemMessage(Component.literal("This server does not let the Black Cat line hold a grimoire.").withStyle(ChatFormatting.RED));
+            return false;
+        }
         if (!cover.isForbidden()) devil = null;
         int leaves = cover.tier;
         Skills skills = SkillAPI.getSkillsFrom(player);
@@ -209,6 +213,10 @@ public final class GrimoireAcceptance {
 
     /** 5.52.0: the same, answering whether the skill was really learned (false when a unique-skill rule refused it; then nothing is given). */
     public static boolean grantExtraChecked(ServerPlayer player, GrimoireCover cover, MagicType magic) {
+        if (com.newuniverse.nusmp.blackcat.BlackCat.grimoireForbidden(player)) {
+            player.sendSystemMessage(Component.literal("This server does not let the Black Cat line hold a grimoire.").withStyle(ChatFormatting.RED));
+            return false;
+        }
         Skills skills = SkillAPI.getSkillsFrom(player);
         GrimoireGuard.markLegit(player, true);
         ManasSkillInstance inst = NUSkills.grimoireSkillFor(magic).createDefaultInstance();

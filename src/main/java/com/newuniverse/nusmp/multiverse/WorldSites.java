@@ -24,7 +24,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
  * a player uses is recorded as a tower too, so towers from before this version are found once someone visits them.
  */
 public final class WorldSites extends SavedData {
-    public enum Kind { TOWER, RUINS }
+    public enum Kind { TOWER, RUINS, GREAT_TOWER }                                    // 7.26.0: the one giant tower (wizard.tower.TowerSite)
 
     public record Site(Kind kind, ResourceKey<Level> dimension, BlockPos pos) {}
 
@@ -38,9 +38,12 @@ public final class WorldSites extends SavedData {
         return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(WorldSites::new, WorldSites::load, null), "nusmp_world_sites");
     }
 
-    public static void onServerTick(ServerTickEvent.Post event) {
+    public static void onServerTick(ServerTickEvent.Post event) { flush(event.getServer()); }
+
+    /** What was found since the last tick goes into the list. */
+    public static void flush(MinecraftServer server) {
         if (PENDING.isEmpty()) return;
-        WorldSites ws = get(event.getServer());
+        WorldSites ws = get(server);
         Site s;
         while ((s = PENDING.poll()) != null) ws.add(s);
     }
@@ -49,6 +52,14 @@ public final class WorldSites extends SavedData {
         for (Site o : sites) if (o.kind == s.kind && o.dimension.equals(s.dimension) && o.pos.distSqr(s.pos) < 32 * 32) return;   // same site
         sites.add(s);
         setDirty();
+        com.newuniverse.nusmp.wizard.tower.TowerSite.refresh(sites);
+    }
+
+    /** 7.26.0, admin: forgets a site (nothing in the world changes). */
+    public void forget(Kind kind, BlockPos pos) {
+        if (!sites.removeIf(s -> s.kind == kind && s.pos.equals(pos))) return;
+        setDirty();
+        com.newuniverse.nusmp.wizard.tower.TowerSite.refresh(sites);
     }
 
     /** Nearest known site of this kind in the dimension. */
@@ -75,6 +86,7 @@ public final class WorldSites extends SavedData {
             if (dim == null) continue;
             ws.sites.add(new Site(kind, ResourceKey.create(Registries.DIMENSION, dim), BlockPos.of(c.getLong("Pos"))));
         }
+        com.newuniverse.nusmp.wizard.tower.TowerSite.refresh(ws.sites);
         return ws;
     }
 

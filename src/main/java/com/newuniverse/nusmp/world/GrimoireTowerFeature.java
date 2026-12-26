@@ -33,7 +33,7 @@ public class GrimoireTowerFeature extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = ctx.level();
         RandomSource rand = ctx.random();
         BlockPos o = level.getHeightmapPos(Heightmap.Types.WORLD_SURFACE_WG, ctx.origin());
-        if (!level.getBlockState(o.below()).isSolid() || level.getBlockState(o.below()).getFluidState().isSource()) return false;
+        if (!level.getBlockState(o.below()).isSolid() || level.getBlockState(o.below()).getFluidState().isSource() || com.newuniverse.nusmp.wizard.tower.TowerStructure.isNear(level, o)) return false;
         int r = 5, height = 20 + rand.nextInt(6);
 
         // foundation: fill down to solid ground

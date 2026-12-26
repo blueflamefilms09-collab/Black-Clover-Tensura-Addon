@@ -192,9 +192,9 @@ Unlike Zagred, the Zogratis commands are **not** behind a gamerule or config swi
 
 | Setting | Default | Effect on the Zogratis fights |
 |---|---|---|
-| `/gamerule nusmpGriefBlocks` or server config `griefBlocks` (either one on is enough) | off | Gates all terrain changes (`NUGameRules.griefBlocks`). **Off: effects only**, no block is ever changed. |
-| `/gamerule nusmpPvpHitCapPercent` (config `pvpHitCapPercent`) | 40 | The most one hit may take from a player, as a share of their max health. |
-| `/gamerule nusmpSpellDamagePercent` (config `spellDamagePercent`) | 100 | Global addon spell damage factor, inside `BalanceLaw.damage`. |
+| `/gamerule animeMultiverseGriefBlocks` or server config `griefBlocks` (either one on is enough) | off | Gates all terrain changes (`NUGameRules.griefBlocks`). **Off: effects only**, no block is ever changed. |
+| `/gamerule animeMultiversePvpHitCapPercent` (config `pvpHitCapPercent`) | 40 | The most one hit may take from a player, as a share of their max health. |
+| `/gamerule animeMultiverseSpellDamagePercent` (config `spellDamagePercent`) | 100 | Global addon spell damage factor, inside `BalanceLaw.damage`. |
 
 No `ModConfigSpec` entries were added: every tunable is a `private static final` constant (section 12).
 
@@ -568,7 +568,7 @@ Everything is a constant in code (no config entries). Most numbers live in the t
 | The power steps (health lines, 20/40/60/80/100) | `PowerCurve.GATE_HEALTH` and `GATE_POWER` |
 | What each power means (damage, cooldown, speed, wind-up, regen, Disciples, volley size, ultimate gap, mana) | The arrays `DAMAGE`, `COOLDOWN`, `SPEED`, `WINDUP`, `REGEN`, `DISCIPLES`, `SLOTS`, `ULT_GAP`, `MANA_CAP`, `MANA_REGEN` in `PowerCurve`; `INFINITE_MANA_FROM` for the unbound-mana power; `RAGE_STEP`, `CAP`, `TRANSFORM_TICKS` |
 | A boss's body (health, armor, speed, damage) | `createAttributes()` in `DanteBoss`, `VanicaBoss`, `LuciusBoss`; for Zenon the constants in `ZenonTable` |
-| A boss's overall hit strength | `damageScale()` in each boss class; globally `DamageMath.MAX_VICTIM_FACTOR` and `victimFactor`; server side `/gamerule nusmpPvpHitCapPercent`, `nusmpSpellDamagePercent` |
+| A boss's overall hit strength | `damageScale()` in each boss class; globally `DamageMath.MAX_VICTIM_FACTOR` and `victimFactor`; server side `/gamerule animeMultiversePvpHitCapPercent`, `animeMultiverseSpellDamagePercent` |
 | A move's wind-up, cooldown, range, weight, recovery, power gate | The `Spec` row in `DanteTable`, `VanicaTable`, `ZenonTable`, `LuciusTable` (order = the index the client reads) |
 | A move's base damage | The constants at the top of the same tables (`FIST`, `LANCE`, `SPEAR`, `MOTE`, ...) |
 | Shortest telegraphs, exposure, arena | `ZogratisBoss.MIN_WINDUP`, `MIN_ULTIMATE_WINDUP`, `EXPOSED_BONUS`, `ARENA_RADIUS`, `ABANDON_SECONDS`, `Move.EXPOSED_FROM`, `MoveScheduler.FIRST_ULTIMATE_DELAY`, `REPEAT_LIMIT` |

@@ -27,13 +27,14 @@ public final class OrderBoot {
     public static synchronized void init(net.neoforged.bus.api.IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, OrderConfig.SPEC, "nusmp/nusmp-neworder-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, OrderConfig.SPEC, "anime_multiverse/neworder-server.toml");
         modBus.addListener(OrderNet::registerPayloads);
         OrderSelfTests.register();
         NeoForge.EVENT_BUS.addListener(NewOrderRuntime::onTick);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, NewOrderEffects::onIncoming);
         NeoForge.EVENT_BUS.addListener(NewOrderEffects::onDamaged);
         NeoForge.EVENT_BUS.addListener(NewOrderEffects::onFall);
+        NeoForge.EVENT_BUS.addListener(NewOrderEffects::onKnockback);
         NeoForge.EVENT_BUS.addListener(NewOrderEffects::onHeal);
         NeoForge.EVENT_BUS.addListener(NewOrderEffects::onEffect);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, NewOrderEffects::onTeleport);

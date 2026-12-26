@@ -1,0 +1,75 @@
+# Lane: Relics Redesigns and Upgrades (claude/lane-relics)
+
+- 2026-12-24: brought in the hand-over (handoff/relics_redesigns, katanas, veilbow_brokenbond, OWNER_NOTES) from claude/lane-gacha-skills. Docs/art only. Nothing in the mod changed.
+- Waiting for the owner: which katana is "the Shinso one" (leave `vassal_katana` and `shishou_form_katana` alone until answered), and what to do first.
+- 2026-12-24: owner asked for one generator at the Void Origin katana's quality. `tools/weaponkit/` + `.claude/skills/weapon-look/`; 8 previews in `docs/owner/art/relics_samples/`. Not in the mod. Waiting for the owner's yes.
+- Owner also wants armours at the avatar creator outfits' quality (recent weak ones upgraded). Not started.
+- Owner's "why is the jar almost 500 MB?" passed to the main chat.
+- 2026-12-24: owner likes katana, greatsword, spear, scythe samples. Axe blade fixed; bow redone without spikes (A clean, B one wing), waiting. Staff and dagger not judged yet.
+- 2026-12-24: dagger approved. Staff: original head kept (sideways crescent, round moon, ring) on the new pole. Bow string side fixed (checked in the offline render, not in game). Bow A/B still open. Bows need pull1-3 meshes at port time.
+- 2026-12-24: owner picked bow B. Draw stages pull1-3 built (preview). Better Combat files for the 7 melee samples already exist (ids unchanged). The mod has NO Epic Fight data; owner wants Epic Fight compatible: add data/anime_multiverse/capabilities/weapons/*.json at port time, after checking Epic Fight's format.
+- 2026-12-24: owner corrected Epic Fight -> Better Combat (no Epic Fight work). 17 katana previews in docs/owner/art/relics_katanas (tools/weaponkit/katanas.py), waiting for owner's yes. Better Combat files already exist for all. Not redrawn: white tiger, siderite, void origin (own remakes), shishou_form + vassal_katana (Shinso question open).
+
+## Changelog text: katanas (2026-12-24, owner: "Put the katanas in")
+- REPLACED: models and skins of 15 katanas (Demon Slasher, Bloodbound, Miasma, Hakurou practice, Bokken, Carnage, Crimson Shogun, Shadowsteel, Corpse Eater, Ilmare, Dragon Tooth, Wavebreaker, Soul Eater, Sakura Stone, Wind King).
+- KEPT: old meshes and skins in `classic_katana`, client setting `vassalForms.classicKatanas`. Ids, icons, Better Combat, engravings, balance unchanged.
+- CHANGED: orientation rule, a katana now bends toward its spine. It only flags; vassal, kusanagi, hellblaze katanas still bend the old way.
+- HELD: Kusanagi and Hellblaze (the game draws weapon_meshes/up, ask owner). Shishou and vassal katana (Shinso question).
+- TESTS changed: ThinKatanas body-quad floor 500 -> 120; HeroKatanas no longer holds the three remade forms to the old design.
+- COST: none new server side; same draw path, 260-680 quads per katana. No admin command (looks only).
+- CAVEATS: not seen in a game; no [clientshot] scene yet.
+- 2026-12-24: owner: katanas all looked the same; wants each unique, Demon Slayer style (bendy, chips). New sheet docs/owner/art/relics_katanas2, waiting for yes; then port 16 incl. Kusanagi + Hellblaze (owner: replace both; needs WeaponUpgrade skip unless classicKatanas, saya curve check) and fix katana tests.
+- 2026-12-24 (later): owner: keep miasma (= "Yami's Katana" in lang) wavy, crimson shogun, bokken; rest went too far, stay near the originals. Demon Slasher must match Yami's katana one for one, nothing added (the approved weaponkit sample is superseded). Sheets: docs/owner/art/relics_katanas3 (ORIGINAL vs calmer; Demon Slasher A exact copy, B curve flipped). Waiting. The mod on this branch still has the first weaponkit versions: replace or revert before release.
+- 2026-12-24 16:38: sheets docs/owner/art/relics_katanas4 (16, one visible difference each). Yami's katana and Demon Slasher: WAIT, owner will send a picture of Yami's katana. Miasma (lang 'Yami's Katana') shown unchanged.
+- 2026-12-24 16:41: owner sent a picture of Yami's katana; Demon Slasher built from it (docs/owner/art/relics_katanas5). Owner asked to change sheet-4 #3 and #5: redone (relics_katanas6). All waiting for yes.
+- 2026-12-24 16:44: owner: #11/#13/#14 (sheet 7) fine; every katana needs its own guard; particles must match each sword's element; sakura needs real blossoms. Done in docs/owner/art/relics_katanas9 (+ sheath preview in relics_katanas8: Demon Slasher sheathed on the hip when not held; not wired yet). Waiting for yes before the mod.
+
+## 2026-12-24 16:50: owner said "put them all in"
+- 17 katanas are now the weaponkit looks (own guard + element particles). NEW: every one has a hip sheath (client/KatanaSheathLayer, item/SheathSync; hotbar or main hand). REPLACED: 17 katana looks, Hellblaze's off-hand sheath. KEPT: all old looks via vassalForms.classicKatanas (no hip sheath then).
+- Cost: server 9 slots per player twice a second, one small packet on change; client 2 draws per visible player within 32 blocks, under 1500 quads.
+- Not seen in a game. No admin command needed beyond /give. Changelog line: "Katanas remade, each with its own guard and particles, and worn in a sheath on the hip."
+- Owner: the carry look should apply to ALL weapons: preview in docs/owner/art/relics_carry first.
+- Not done: void origin, vassal_katana, white tiger, siderite, shishou form have no sheath yet (their meshes were not remade here).
+- 2026-12-24 16:55: carry/sheaths are KATANAS ONLY (owner); other weapons' carry waits until all redesigns are done. All 22 katanas have hip sheaths (tools/weaponkit/sheath_others.py for the five old looks). Owner: repetitive/useless relics may be merged, but propose a list first. Redesign batch 1 (five daggers, preview only): docs/owner/art/relics_daggers.
+- 2026-12-24 17:00: daggers: disintegration and goblin fang approved; rimefang (no side spikes), unicorn (round blended horn) and many daggers (redone) waiting.
+- 2026-12-24 17:20: owner approved all five daggers; they are in the mod with the approved Dagger of Betrayal. REPLACED: those six looks (tools/weaponkit/port_daggers.py). KEPT: the old ones in weapon_meshes/classic_relic (setting vassalForms.classicKatanas). The six are excluded from the dagger thickness rule (weapon_sizes.json), and the "at least N daggers" counts in the tests and self-test went down to match. Not seen in game. Changelog: "Six daggers have new looks."
+- Katana server smoke test passed (88891d0c).
+- Merge ideas sent to the owner (nothing merged until they name it): 1) direwolf_fang_spear + lizardman_scouts_spear (identical stats); 2) cairnbreaker_maul + golem_maul (two plain stone mauls; check roster/recipe drops); 3) emberwake_staff + cantors_cinderstaff (two fire staves, weaker case: different users). Saves well under 1 MB.
+- 2026-12-24: owner: "merge spears and mauls". REPLACED: lizardman_scouts_spear -> direwolf_fang_spear, cairnbreaker_maul -> golem_maul (the old two stay registered for saves; not rolled, paid out or listed). Not merged: the two fire staves. Changelog: "Two duplicate weapons were merged into their twins."
+- 2026-12-24: hammers preview (batch 2, not in the mod): docs/owner/art/relics_hammers. Waiting for the owner.
+- 2026-12-24: owner approved all five hammer previews. In the mod: doom_hammer, vanguard_hammer, ignareths_forge_hammer (old looks in classic_relic). HELD: hammer_of_thunderbolts and starsplitter_hammer have animated upgrade meshes (weapon_meshes/up, weapon_meshes_vu) that the preview did not show; asked the owner.
+- Note from the Gacha skills chat (hold audit on claude/lane-gacha-skills 154f649ea, offline measurements): upgraded-look weapons misplaced, some katanas bend toward the edge. My own check: the 17 remade katanas curve the right way; vassal_katana and void_origin_katana (looks unchanged) do not. Nothing changed for this.
+- 2026-12-24: owner: 'add motion to new looks'. Thunderbolts and Starsplitter are in the mod: new hammer + the old moving pieces (tools/weaponkit/motion.py), with new small far-away meshes. Dropped: Thunderbolts' studs/rods/end plates, both old head shapes. classicKatanas shows their old PLAIN models. VuAssetsTest body floor for starsplitter 2500 -> 1300. Not seen in game (motion, veins, star map). Changelog: 'Five hammers have new looks.'
+
+## All 359 remaining weapons, relics and hand items: previews (2026-12-25)
+
+- The owner asked for all of them in one go. Every one has its own hand-written recipe in `tools/weaponkit/all_swords.py`, `all_poles.py`, `all_magic.py`, `all_items.py` (parts in `arms.py`). An automatic repaint was tried and dropped: it only roughened the old paint.
+- Pictures: `docs/owner/art/relics_all/all_new.jpg` (all 359, numbered) and `before_after_1..6.jpg` (what the game shows now next to the new look, same numbers).
+- Run: `python -B tools/weaponkit/all_run.py <model dir> <out dir> --final` (about 20 s); `--ids=a,b` for a quick look. 359 of 359 drawn, at most 1500 quads each (cap in `kit.py`).
+- PREVIEW ONLY: nothing in the mod changed. Not seen in a game; motion, hold and bow draw states are not made yet.
+- Old parts left out on purpose, waiting for the owner's yes: the 23 trophies' crystal (now a block figure of each boss), the face on the Aegis of the Abyss, the Diamond emblem on the Bastion Aegis and the Monolith Shield, the smooth surface of the cores (now pixelled).
+- To port after the yes: keep the old looks behind the classic setting, bow and crossbow pull states, moving parts, the hold tables, tests, smoke.
+
+## 2026-12-25: all 359 redesigns are in the mod (owner: 'Put all 359 in')
+- Port: `python -B tools/weaponkit/port_all.py` (14 s, safe to run again; `--ids=a,b`). New meshes and skins replace the plain files; the look the game had goes to `weapon_meshes/classic_relic` and `textures/entity/weapon/classic_relic`. The list `assets/anime_multiverse/remade_weapons.txt` makes the items that also have an `up` or `vu` upgrade (29) draw the new mesh (`client/RemadeLooks`). `vassalForms.classicKatanas = true` shows every old look again.
+- Moving: 250 have turning pieces, 5 whips keep their swing rig, the drill lance its drill. Bows and crossbows: 60 draw states (string, limbs, arrow or bolt).
+- NEW: `RemadeLooks`, `RemadeWeaponsTest`, the client scene `[shot-relics]`. REPLACED: the 359 looks. KEPT: ids, stats, grips by the hand, Better Combat files, particles, icons, old looks.
+- Fixed on the way: Thunderbolts' moving pieces (24 December) were never drawn, the switch in `WeaponUpgrade` was the wrong way round. Twelve small blades are built thicker and wider than their preview, as a thin blade is a line in the hand. The Vassal Carriage you RIDE keeps its old model (its seats and wheels were made for it); only the hand item is new.
+- Cost: at most 1500 quads per item, no new packets, no server work, one hash lookup per draw. Jar: 5 MB more (485.8 to 490.8 MB on this branch, so about 475 MB on top of 7.41.0).
+- Left out of the old looks, owner said yes: the trophies' crystal, the face on the Aegis of the Abyss, the diamond on the Bastion Aegis and the Monolith Shield, the smooth cores.
+- Tests changed because they measured the old meshes: quad format and count floors (cores, trophies, greed, bat, storm staff, zephyr, shishou, wave 71 and 78, Belial), bow length limit 1.40 -> 1.45, the 12 small blades are checked on their one mesh, Thunderbolts left out of the 1024 skin checks.
+- Changelog text: 'All 359 remaining weapons, relics and hand items have new hand-built looks with moving parts; the old looks are one setting away.'
+- Fixed, older than this lane: Dark Master Staff, Death Gaze, Elder's Spear, Nameless Sceptre and Loki's Scepter were never on the renderer's list, so they were invisible in the hand (seen in the first client run). The scene `[shot-relics]` now also logs every item of the mod that has a 3D model and nobody to draw it.
+- `tools/relics/display_presets.py --apply` was NOT used for the 359: it would also rewrite hand-tuned shields; the new meshes keep the old lengths, so the old first-person presets stay.
+- Checked in the real client (`docs/previews/ingame/relics/`): every one of the 355 items draws, 3 bows drawn (arrow forward), 35 held by armour stands, 1 shield raised. The 4 other ids are form meshes, not items. Not seen: crossbow reload, movement, multiplayer, the old looks behind the setting.
+- Open, older than this lane: loaded crossbows stand upright in first person (limbs vertical; the old meshes had the same axis). The 40 pieces of the ten magic knight robes have a builtin/entity item model and no item renderer (the scene logs INVISIBLE), so in the hand, dropped or framed they probably do not show; armour, not touched here.
+- The server self-test `hero.weapon.bow` ("the line of a shot does not find the husk") fails now and then, here and on other branches; it passed on b52fed91 with the same bow code.
+- `[unit]` in a commit message runs the whole `gradlew build` without a release (clientshot.yml).
+
+## 2026-12-25: crossbows lie flat (owner: 'Lay crossbows flat')
+- Bianca, Bolt Thrower, Crossbow of Swift Death, Dawnpiercer, Hyperborean, Needler and Warlute are held like vanilla's crossbow: limbs level, bolt on top, tip forward. Only the four hand rotations of their item models changed (marked `nusmp_display_preset: manual`), so it counts for the old looks too. Bows unchanged. No cost.
+- `BowDisplayGuardTest`: the old rule "no crossbow is tipped" became "every crossbow lies flat"; other ranged weapons keep the old rule. Client scene: `[shot-crossbows]`.
+- Fixed: Bianca and the Hyperborean Crossbow drew their OLD pull / loaded skins on the new mesh (half an arm missing, wrong colours). Those 16 skins now sit in `classic_relic/` and are used by the old look; `RemadeWeaponsTest` guards it.
+- Changelog text: 'Crossbows are now held flat, bolt on top, like a real crossbow.'
+- `gacha/FollowerFlavour.java` (owner asked, outside this lane): `Map.<String, Lines>ofEntries` / `Map.<String, Perk>ofEntries` instead of guessed types, because javac failed on it at random in one CI run ("inference variable K#1 has incompatible bounds"). Text and behaviour unchanged.
+- `hero.weapon.bow` self-test (failed on and off on this lane only): a new body's head is turned 0 to 6 degrees at random and the aim follows the head. Fix taken line for line from the main version (`SelfTests.player` / `standIn` look straight ahead, `BowSelfTest` says what it sees), so the merge is clean. The bow itself was fine.

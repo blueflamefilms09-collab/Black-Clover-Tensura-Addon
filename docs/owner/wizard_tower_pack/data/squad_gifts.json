@@ -1,0 +1,75 @@
+{
+  "note": "DRAFT. The owner said yes to these numbers as a start on 2026-12-23. Not played. A gift belongs to the squad you picked after the exam (exam.squad), not to player squads (FTB parties).",
+  "setting": "exam.squadGifts",
+  "strength_setting": "exam.squadGiftPercent",
+  "gifts": [
+    {
+      "squad": "golden_dawn",
+      "captain": "William Vangeance",
+      "gift": "Finish a mission in half its time: 1 extra star.",
+      "hook": "MissionBoard.credit, mission done",
+      "extra_stars": 1,
+      "time_share": 0.5
+    },
+    {
+      "squad": "silver_eagle",
+      "captain": "Nozel Silva",
+      "gift": "Beasts of rank A or better count as 3 kills in missions.",
+      "hook": "MissionBoard.credit",
+      "counts_as": 3
+    },
+    {
+      "squad": "crimson_lion_kings",
+      "captain": "Fuegoleon Vermillion",
+      "gift": "Mastery +10 % for 15 minutes after each finished mission.",
+      "hook": "timed modifier on ABILITY_MASTERY_GAIN, as in Heritage",
+      "mastery": 0.1,
+      "minutes": 15
+    },
+    {
+      "squad": "blue_rose_maidens",
+      "captain": "Charlotte Roselei",
+      "gift": "Your missions have half as much time again.",
+      "hook": "MissionBoard.take, Until",
+      "time_multiplier": 1.5
+    },
+    {
+      "squad": "black_bull",
+      "captain": "Yami Sukehiro",
+      "gift": "Below half health your kills count twice in missions.",
+      "hook": "MissionBoard.credit",
+      "counts_as": 2,
+      "health_share": 0.5
+    },
+    {
+      "squad": "aqua_deer",
+      "captain": "Rill Boismortier",
+      "gift": "Once a week you may swap one of the Mystic's tasks for a new one.",
+      "hook": "TowerQuests draw",
+      "swaps_per_week": 1
+    },
+    {
+      "squad": "green_praying_mantis",
+      "captain": "Jack the Ripper",
+      "gift": "Every fourth kill in a mission counts twice.",
+      "hook": "MissionBoard.credit",
+      "every": 4,
+      "counts_as": 2
+    },
+    {
+      "squad": "purple_orca",
+      "captain": "Kaiser Granvorka",
+      "gift": "Hub prices 5 % lower for one day after a finished mission.",
+      "hook": "ShopRules.price scale, adds up with the class",
+      "price": -0.05,
+      "minutes": 20
+    },
+    {
+      "squad": "coral_peacock",
+      "captain": "Dorothy Unsworth",
+      "gift": "The Mystic's coin never costs you marks, tails or not.",
+      "hook": "tower coin",
+      "keeps_marks": true
+    }
+  ]
+}

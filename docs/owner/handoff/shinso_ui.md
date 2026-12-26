@@ -20,8 +20,8 @@ Job (owner, 11 points): the Shinso sword and System windows (`client/shishou/sys
 
 ## Settings and admin commands (rules 21, 23)
 
-Server (`nusmp/nusmp-shishou-server.toml`, `[relic]`): `wheelShowsOnlyUnlocked`, `swordAi`, `systemLadyAi` (all default true).
-Client (`nusmp-flatprops-client.toml`): `systemMergedSkills`, `systemEvolveLines`, `systemLibraryBooks` (default true; off = the old window).
+Server (`anime_multiverse/shishou-server.toml`, `[relic]`): `wheelShowsOnlyUnlocked`, `swordAi`, `systemLadyAi` (all default true).
+Client (`anime_multiverse/flatprops-client.toml`): `systemMergedSkills`, `systemEvolveLines`, `systemLibraryBooks` (default true; off = the old window).
 Commands (`/multiverse shishou system ...`, permission 2): `cast <id>` (any cast, free of Authority and node), `switch sword_ai on|off`, `library learn <book> <skill> | clear | all | rest <seconds> | status`; the existing `node grant|revoke <id>`, `points`, `authority`, `mastery`, `timers`, `status`, `stage` cover the rest.
 
 ## Advancements (rule 24)

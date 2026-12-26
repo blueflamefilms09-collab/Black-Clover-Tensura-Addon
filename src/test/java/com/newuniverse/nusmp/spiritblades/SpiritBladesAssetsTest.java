@@ -45,7 +45,7 @@ class SpiritBladesAssetsTest {
         for (String id : new String[]{SWORD, BOW}) {
             String mesh = read(ASSETS.resolve("weapon_meshes/" + id + ".txt"));
             assertTrue(mesh.lines().anyMatch(l -> l.startsWith("glow ")), id + ": an additive glow skin");
-            assertTrue(mesh.lines().filter(l -> l.startsWith("qn ")).count() > 600, id + ": a real model, hundreds of quads");
+            assertTrue(mesh.lines().filter(l -> l.startsWith("q ")).count() > 300, id + ": a real model, hundreds of quads");
             assertTrue(mesh.lines().anyMatch(l -> l.startsWith("place ")), id + ": placed on the sprite diagonal");
         }
         assertTrue(read(ASSETS.resolve("weapon_meshes/" + SWORD + ".txt")).contains("\ngripxyz "), "the hand holds the wrapped grip: a gripxyz line");

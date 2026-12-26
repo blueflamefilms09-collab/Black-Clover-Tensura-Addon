@@ -1,0 +1,13 @@
+# Owner's words on the weapon previews (2026-12-24)
+- Wavecaller Staff: "Beautiful. Genuinely beautiful." Look approved: do not redesign it.
+- Moonblades: look good. No eccentric or extra parts. Blades must face and be shaped the correct way; the hilt must match the side the blade faces.
+- Emberwake Staff: keep the blazing orb. Not too many particles (lag). Try Minecraft's own fire, shrunk.
+- These rules go for every weapon: correct edge side, hilt matches the blade, no needless parts, few or no particles.
+- Every weapon keeps the hand placement the original had: really in the hand, not floating in front of it, unless it is meant to float. No buggy placements. Not too eccentric, not too heavy.
+- Relics (idea for later, not started): the owner will probably have many relics rebuilt or merged, because some are irrelevant or were only filler. Make a list and ask before removing any (rule 17).
+- Emberwake: KEEP a circle, made of runes that fit fire. The orb (and Time Magic) is only a reference for how magical a staff should feel, NOT for every staff. Runes may float round the centrepiece, the pole, etc. Every staff unique, never repetitive.
+- Remade katanas (White Tiger, Siderite, Void Origin): KEEP the floating sparks. The owner wants them. Do not remove them.
+- Nothing is removed automatically: only what the owner names. "Fewer particles" does not mean none. If a remake leaves out a part of the old weapon, say so and ask.
+- Katanas and relics move to the chat "Relics Redesigns and Upgrades" (docs/owner/handoff/relics_redesigns/README.md).
+- White Tiger katana: "Keep the new look" (no tiger head, claws or tail).
+- Moonblades (moonblades_v2, gold spikes included): "Moonblades approved" to go into the mod.

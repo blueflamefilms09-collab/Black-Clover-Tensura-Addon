@@ -124,4 +124,14 @@ class KitCatalogTest {
             assertEquals(32, img.getHeight(), r.id());
         }
     }
+
+    @Test
+    void aPlayersEffectFollowsTheLookAndStaysAboveTheFloor() {
+        assertEquals(0.0, KitRules.aimSlope(0, 1, 1.62, 3, false), 1e-9);            // level look at a near wall: flat, however near
+        assertEquals(0.0, KitRules.aimSlope(-0.2, 0.98, 0, 8, false), 1e-9);         // looking down at level ground: along it
+        assertEquals(-0.5, KitRules.aimSlope(-0.6, 0.8, -4, 8, false), 1e-9);        // down a slope: to the point
+        assertEquals(0.75, KitRules.aimSlope(0.6, 0.8, 9, 8, false), 1e-9);
+        assertEquals(0.375, KitRules.aimSlope(0.6, 0.8, 9, 8, true), 1e-9);          // a dash climbs no steeper than the caster is thrown
+        assertEquals(1.0, KitRules.aimSlope(1, 0, 9, 0, false), 1e-9);
+    }
 }

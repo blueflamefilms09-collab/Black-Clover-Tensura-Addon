@@ -27,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Relics {
     private Relics() {}
 
-    /** How many ticks a look at a wearer stays good (by default; 1.99.0: the live value is {@link #ttl()}, set by {@code relicScanInterval} in nusmp/nusmp-performance-common.toml). */
+    /** How many ticks a look at a wearer stays good (by default; 1.99.0: the live value is {@link #ttl()}, set by {@code relicScanInterval} in anime_multiverse/performance-common.toml). */
     public static final int TTL = 10;
 
     /** How many ticks a look at a wearer stays good right now: the config's {@code relicScanInterval} (10 by default, as {@link #TTL}). */
@@ -47,6 +47,9 @@ public final class Relics {
     }
 
     public static List<RelicDef> all() { return all; }
+
+    /** Merged into another relic (owner, 2026-12-24): still registered, so saved items keep working, but never rolled, paid out or listed again. Lizardman Scout's Spear -> Direwolf Fang Spear. */
+    public static boolean isRetired(String id) { return "lizardman_scouts_spear".equals(id); }
 
     /** The def with this registry path, or null. */
     public static RelicDef byId(String id) { return id == null ? null : byId.get(id); }
@@ -102,7 +105,7 @@ public final class Relics {
     /** One resistance a worn relic grants. */
     public record Resist(String id, double fraction) {}
 
-    /** What works on an entity right now (equipped, and attuned where needed, at most three attuned): its relics, flags, resistances, EP lift. */
+    /** What works on an entity right now (equipped, and attuned where needed, at most {@code relics.maxAttuned} attuned): its relics, flags, resistances, EP lift. */
     public record Loadout(List<Worn> active, Set<String> flags, List<Resist> resists, double epBonus) {
         public static final Loadout EMPTY = new Loadout(List.of(), Set.of(), List.of(), 0.0);
     }
@@ -261,7 +264,7 @@ public final class Relics {
             needs[i] = worn.get(i).def().needsAttunement() && !worn.get(i).def().isPairLeft();      // 1.29.0: the left half of a pair does not use up a place of its own
             mine[i] = Attune.isMine(worn.get(i).stack(), e);
         }
-        boolean[] ok = AttuneRules.working(needs, mine, AttuneRules.CAP);
+        boolean[] ok = AttuneRules.working(needs, mine, RelicPowerConfig.maxAttuned());
         for (int i = 0; i < n; i++) if (worn.get(i).def().isPairLeft()) ok[i] = !worn.get(i).def().needsAttunement() || mine[i];      // it answers to its own attunement (set together with the right half)
         List<Worn> active = new ArrayList<>(n);
         Set<String> flags = new HashSet<>();

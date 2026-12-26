@@ -1,0 +1,70 @@
+package com.newuniverse.nusmp.skill.icons;
+
+import org.junit.jupiter.api.Test;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.TreeSet;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/** The redrawn follower icons (docs/owner/handoff/gacha-skills.md): each has its new picture and the one before; only the Unique and Ultimate skills move (the owner's rule), with the still picture being a frame of the strip, and the attacks of a Unique (owner, 2026-12-25), which keep the approved still beside the strip. */
+class FollowerIconsTest {
+    private static final Path ASSETS = Path.of("src/main/resources/assets/anime_multiverse");
+
+    private static BufferedImage png(String path) throws Exception {
+        BufferedImage im = ImageIO.read(ASSETS.resolve(path).toFile());
+        assertNotNull(im, path);
+        return im;
+    }
+
+    private static int[] frame(BufferedImage im, int i) { return im.getRGB(0, 32 * i, 32, 32, null, 0, 32); }
+
+    /** The 21 icons that belong to an attack are drawn on the ability key (AttackIconMixin): 7 attacks each of three Unique skills. */
+    @Test
+    void attackIconsBelongToAttacksOfAUnique() throws Exception {
+        var ids = SkillIconIndex.parse(Files.readString(ASSETS.resolve("skill_icons_followers.json"))).styled();
+        Set<String> with = new TreeSet<>();
+        int n = 0;
+        for (var r : com.newuniverse.nusmp.skill.kit.KitCatalog.rows()) if (r.kind() != com.newuniverse.nusmp.skill.kit.KitSpec.Kind.EXTRA)
+            for (var a : r.actives()) if (ids.contains(a.id())) { with.add(r.id()); n++; }
+        assertEquals(Set.of("dawn_oath_of_first_light", "ember_phoenix_covenant", "winter_pack_alpha"), with);
+        assertEquals(21, n);
+        assertTrue(Files.readString(Path.of("src/main/resources/anime_multiverse.mixins.json")).contains("client.AttackIconMixin"));
+    }
+
+    @Test
+    void everyIconIsWholeAndOnlyUniqueAndUltimateMove() throws Exception {
+        var idx = SkillIconIndex.parse(Files.readString(ASSETS.resolve("skill_icons_followers.json")));
+        assertEquals(104, idx.styled().size());
+        Set<String> move = new TreeSet<>(Set.of("tidecallers_dominion"));
+        for (var r : com.newuniverse.nusmp.skill.kit.KitCatalog.rows()) if (r.kind() != com.newuniverse.nusmp.skill.kit.KitSpec.Kind.EXTRA) move.add(r.id());
+        Set<String> attacks = new TreeSet<>();
+        for (var r : com.newuniverse.nusmp.skill.kit.KitCatalog.rows()) if (r.kind() != com.newuniverse.nusmp.skill.kit.KitSpec.Kind.EXTRA)
+            for (var a : r.actives()) if (idx.styled().contains(a.id())) attacks.add(a.id());
+        move.addAll(attacks);
+        assertEquals(59, move.size());
+        assertEquals(move, new TreeSet<>(idx.animated()));
+        for (String id : idx.styled()) {
+            BufferedImage now = png(SkillIconIndex.stillPath(id)), old = png(SkillIconIndex.followerOldPath(id));
+            assertTrue(now.getWidth() == 32 && now.getHeight() == 32 && old.getWidth() == 32 && old.getHeight() == 32, id);
+            assertFalse(Arrays.equals(frame(now, 0), frame(old, 0)), id + " is still the old icon");
+            boolean strip = Files.exists(ASSETS.resolve(SkillIconIndex.stripPath(id)));
+            assertEquals(move.contains(id), strip, id);
+            if (!strip) continue;
+            BufferedImage s = png(SkillIconIndex.stripPath(id));
+            assertTrue(s.getWidth() == 32 && s.getHeight() == 32 * SkillIconIndex.MAX_FRAMES, id);
+            Set<Integer> frames = new TreeSet<>();
+            for (int i = 0; i < SkillIconIndex.MAX_FRAMES; i++) frames.add(Arrays.hashCode(frame(s, i)));
+            assertTrue(frames.size() > 8, id + " hardly moves");
+            if (attacks.contains(id)) continue;
+            boolean found = false;
+            for (int i = 0; i < SkillIconIndex.MAX_FRAMES; i++) found |= Arrays.equals(frame(now, 0), frame(s, i));
+            assertTrue(found, id + ": the still picture is no frame of its strip");
+        }
+    }
+}

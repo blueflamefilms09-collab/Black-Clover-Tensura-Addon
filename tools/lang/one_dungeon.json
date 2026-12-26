@@ -1,0 +1,6 @@
+{
+  "gamerule.animeMultiverseFloorRenewMinutes": "Minutes until a dungeon floor is fresh again",
+  "gamerule.animeMultiverseFloorRenewMinutes.description": "30 by default. The Mega-Dungeon is one place for the whole server: a floor nobody has stood on for this long gets its rooms, chests, puzzles, boss and vault back. 0: never.",
+  "message.anime_multiverse.mega.party.one_dungeon": "The dungeon is one place for everybody now. You are sent back to the Hub; go in again by the gate.",
+  "message.anime_multiverse.mega.crucible.taken_before": "You already took a relic from this floor. Climb on: the next vault is ten floors away."
+}

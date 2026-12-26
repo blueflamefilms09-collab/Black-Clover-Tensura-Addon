@@ -1,0 +1,6 @@
+{"name": "BEFORE: Fenrir, the mod's current files",
+ "skin": "assets:textures/entity/gacha/fenrir.png",
+ "pose": {"arm_r": [24, 8, 0], "arm_l": [14, 8, 0], "leg_r": [-6, 3, 0], "leg_l": [8, 3, 0]},
+ "pieces": [{"geo": "assets:gacha_parts/fenrir.geo.json", "tex": "assets:textures/entity/gacha/fenrir_parts.png"},
+            {"geo": "assets:gacha_armour/fenrir.geo.json", "tex": "assets:textures/entity/gacha/fenrir_armour.png"}],
+ "brokenbond": "old"}

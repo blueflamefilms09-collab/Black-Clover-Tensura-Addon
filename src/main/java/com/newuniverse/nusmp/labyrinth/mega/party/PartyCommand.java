@@ -48,7 +48,11 @@ public final class PartyCommand {
                 .then(Commands.literal("list").executes(ctx -> list(ctx.getSource())))
                 .then(Commands.literal("of").then(Commands.argument("player", GameProfileArgument.gameProfile()).executes(ctx -> of(ctx.getSource(), GameProfileArgument.getGameProfiles(ctx, "player")))))
                 .then(Commands.literal("lanes").executes(ctx -> lanes(ctx.getSource()))
-                        .then(Commands.literal("free").then(Commands.argument("index", IntegerArgumentType.integer(1, 255)).executes(ctx -> free(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "index"))))))
+                        .then(Commands.literal("free").then(Commands.argument("index", IntegerArgumentType.integer(1, 255)).executes(ctx -> free(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "index")))))
+                        .then(Commands.literal("freeall").executes(ctx -> freeAll(ctx.getSource(), null))
+                                .then(Commands.literal("archive").executes(ctx -> freeAll(ctx.getSource(), "ARCHIVE")))
+                                .then(Commands.literal("delete").executes(ctx -> freeAll(ctx.getSource(), "DELETE")))))
+                .then(Commands.literal("renew").executes(ctx -> renew(ctx.getSource())))
                 .then(Commands.literal("tp").then(Commands.argument("index", IntegerArgumentType.integer(0, 255)).executes(ctx -> tp(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "index"), null))
                         .then(Commands.literal("holy").executes(ctx -> tp(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "index"), Polarity.HOLY)))
                         .then(Commands.literal("abyssal").executes(ctx -> tp(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "index"), Polarity.ABYSSAL)))))
@@ -101,6 +105,33 @@ public final class PartyCommand {
         PartyService.Freed f = PartyService.retire(src.getServer(), index);
         if (!f.ok()) return no(src, "lane " + index + " not freed: " + f.why());
         return say(src, "lane " + index + " freed (" + f.keys() + " parties, " + f.sectors() + " sectors forgotten); its files are " + PartyConfig.laneCleanup() + " at the next server start");
+    }
+
+    /** 7.50.0: gives up every private copy at once, for a server that moves to the one shared dungeon. Without a word it only says what would go. */
+    private static int freeAll(CommandSourceStack src, String how) {
+        MinecraftServer server = src.getServer();
+        if (PartyService.instanced()) return no(src, "party.oneDungeon is off, so every party still uses its own copy: nothing was freed");
+        java.util.Map<Integer, Long> bytes = LanePurge.sizes(server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT));
+        java.util.Set<Integer> old = new java.util.TreeSet<>(bytes.keySet());
+        for (Sector s : MegaData.get(server).sectors()) old.add(s.party);
+        old.removeIf(i -> i <= 0);
+        long total = 0L;
+        for (int i : old) total += bytes.getOrDefault(i, 0L);
+        if (how == null) return say(src, old.size() + " old private copies, " + size(total) + " on disk. \"freeall delete\" removes them at the next server start for good, \"freeall archive\" moves them to <world>/dungeon_archive. Make a backup first.");
+        PartyConfig.LANE_CLEANUP.set(how);
+        PartyConfig.LANE_CLEANUP.save();
+        int n = 0;
+        for (int i : old) if (PartyService.retire(server, i).ok()) n++;
+        return say(src, n + " old private copies freed (" + size(total) + "); their files are " + (how.equals("DELETE") ? "deleted" : "archived") + " at the next server start.");
+    }
+
+    /** 7.50.0: makes the floor the admin stands on fresh right now. */
+    private static int renew(CommandSourceStack src) throws CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        Sector s = MegaDungeon.in(p.level()) ? MegaDungeon.sectorAt(p.level(), p.blockPosition()) : null;
+        if (s == null) return no(src, "stand on a floor of the Mega-Dungeon");
+        FloorRenewal.renew(p.serverLevel(), s);
+        return say(src, "floor " + FloorMap.label(s.firstFloor()) + " is fresh again (renewal " + s.renewals + ")");
     }
 
     // ================================================================================================================ of

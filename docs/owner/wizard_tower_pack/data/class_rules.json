@@ -1,0 +1,84 @@
+{
+  "note": "DRAFT. The owner said yes to these numbers as a start on 2026-12-23. Not played.",
+  "only_when_accepted": true,
+  "strength_percent": 100,
+  "roll_percent": {
+    "COMMONER": 45,
+    "PEASANT": 30,
+    "NOBLE": 20,
+    "ROYALTY": 5
+  },
+  "classes": {
+    "COMMONER": {
+      "gets": {
+        "ep_gain": 0.1,
+        "mastery_gain": 0.1,
+        "learning_gain": 0.05
+      },
+      "pays": {
+        "spell_power": 0.97
+      },
+      "today": "learning +5 %, nothing paid"
+    },
+    "PEASANT": {
+      "gets": {
+        "max_health": 0.1,
+        "movement_speed": 0.03,
+        "stars": 1.1,
+        "hunger_use": 0.85
+      },
+      "pays": {
+        "spell_power": 0.96,
+        "spell_cost": 1.05
+      },
+      "today": "+4 health, speed +3 %, stars x1.1, power x0.96, cost x1.05"
+    },
+    "NOBLE": {
+      "gets": {
+        "spell_power": 1.04,
+        "spell_cost": 0.97,
+        "mastery_gain": 0.05,
+        "magicule_and_aura_regen": 0.1
+      },
+      "pays": {
+        "armor": -1,
+        "hub_price": 1.05
+      },
+      "today": "mastery +5 %, armor -1, power x1.04, cost x0.97"
+    },
+    "ROYALTY": {
+      "gets": {
+        "luck": 1,
+        "spell_cost": 0.95,
+        "magicule_and_aura_regen": 0.1,
+        "ep_gain": 0.03,
+        "hub_price": 0.95
+      },
+      "pays": {
+        "max_health": -2,
+        "stars": 0.9
+      },
+      "today": "luck +1, health -2, cost x0.95, stars x0.9"
+    }
+  },
+  "fate": {
+    "small": {
+      "percent": 70,
+      "mastery_gain": 0.1,
+      "hours": 1
+    },
+    "medium": {
+      "percent": 25,
+      "mastery_gain": 0.25,
+      "hours": 3,
+      "extra": "one more unlocked spell page of the player's own magic; if too strong, only the mastery bonus"
+    },
+    "big": {
+      "percent": 5,
+      "ep_gain": 0.05,
+      "permanent": true,
+      "once_per_player": true,
+      "if_already_owned": "medium"
+    }
+  }
+}

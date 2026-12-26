@@ -17,7 +17,7 @@ public final class CompatCatalog {
     /** The mod id of the addon this pack and the codex section are about. */
     public static final String TNI_MODID = "tensuranoindex";
     /** The id of the built-in data pack that {@code CompatPacks} switches on. */
-    public static final String PACK_ID = "nusmp_tni_compat";
+    public static final String PACK_ID = "anime_multiverse_tni_compat";
 
     public enum Kind { REQUIRED, VIA_TENSURA, OPTIONAL, BRIDGE }
 
@@ -48,7 +48,7 @@ public final class CompatCatalog {
             new Entry("iceandfire", "Ice and Fire", Kind.OPTIONAL,
                     "Its creatures are optional ids in the Living Dungeon tags."),
             new Entry(TNI_MODID, "Tensura No Index", Kind.BRIDGE,
-                    "Built-in data pack nusmp_tni_compat: extra loot, boss tags. See the bridge pages."));
+                    "Built-in data pack anime_multiverse_tni_compat: extra loot, boss tags. See the bridge pages."));
 
     /** Every entry, in book order. */
     public static List<Entry> entries() { return ENTRIES; }

@@ -1,0 +1,145 @@
+{
+ "note": "DRAFT. Made from MagicType.java at d9a236353. A magic that is in no tab must fail the build (MagicTabsTest).",
+ "total_in_enum": 105,
+ "never_shown": [
+  "ANTI_MAGIC",
+  "KOTODAMA",
+  "DEMON_BEAST",
+  "CURSE",
+  "DEMON_FIRE",
+  "DEMON_ICE",
+  "DEMON_LIGHT",
+  "DEMON_WATER"
+ ],
+ "hidden_by_setting": {
+  "STORM": "storm.staffOnly"
+ },
+ "names": {
+  "fire": "Fire",
+  "water": "Water",
+  "wind": "Wind",
+  "earth": "Earth",
+  "light": "Light",
+  "dark": "Dark",
+  "misc": "Misc"
+ },
+ "tabs": {
+  "fire": [
+   "FLAME",
+   "EXPLOSION",
+   "MAGMA",
+   "ASH",
+   "SMOKE"
+  ],
+  "water": [
+   "WATER",
+   "ICE",
+   "MERCURY",
+   "MIST",
+   "GEL",
+   "BUBBLE",
+   "ICE_WEDGE",
+   "MUCUS",
+   "SNOW"
+  ],
+  "wind": [
+   "WIND",
+   "STORM",
+   "AIR",
+   "SOUND",
+   "VORTEX",
+   "WING"
+  ],
+  "earth": [
+   "EARTH",
+   "PLANT",
+   "SAND",
+   "STEEL",
+   "TRANSMUTATION",
+   "WORLD_TREE",
+   "BRIAR",
+   "CHERRY_BLOSSOM",
+   "FUNGUS",
+   "CRYSTAL",
+   "CORUNDUM",
+   "BRONZE",
+   "COPPER",
+   "IRON",
+   "GLASS",
+   "MINERAL",
+   "MUD",
+   "POISON_PLANT",
+   "RED_OCHRE",
+   "ROCK",
+   "SANDSTONE",
+   "SHAKUDO",
+   "SPIKE",
+   "TREE",
+   "STONE",
+   "VINE"
+  ],
+  "light": [
+   "STAR",
+   "LIGHT",
+   "LIGHTNING",
+   "SWORD"
+  ],
+  "dark": [
+   "DARK",
+   "SHADOW",
+   "POISON",
+   "EYEBALL",
+   "BLACK_OIL",
+   "SOUL_CORPSE",
+   "SOUL"
+  ]
+ },
+ "misc": {
+  "Play and art": [
+   "CREATION",
+   "COPY",
+   "ILLUSION",
+   "DREAM",
+   "THREAD",
+   "COTTON",
+   "RECOMBINATION",
+   "PAINTING",
+   "DICE",
+   "GAME",
+   "EYE",
+   "BUTOH",
+   "FOOD",
+   "LEGION",
+   "MEMORY",
+   "MODIFICATION",
+   "SONG"
+  ],
+  "Body and blade": [
+   "REINFORCEMENT",
+   "BEAST",
+   "BONE",
+   "BLOOD",
+   "SLASH",
+   "BODY",
+   "CHAIN",
+   "HAIR",
+   "NAIL",
+   "SCALE",
+   "SKIN",
+   "TONGUE"
+  ],
+  "Space and time": [
+   "SPATIAL",
+   "MIRROR",
+   "GRAVITY",
+   "TIME",
+   "SEALING",
+   "COMPASS",
+   "CURSE_WARDING",
+   "BARRIER",
+   "KEY",
+   "PERMEATION",
+   "SWITCHING"
+  ]
+ }
+}

@@ -39,7 +39,7 @@ public final class HeroSolidSelfTests {
         for (String m : new String[]{"legendary_spear", "legendary_bow_pull3", "vassal_harpoon"}) {
             String solid = text("/assets/anime_multiverse/weapon_meshes/" + m + ".txt");
             if (solid == null) return SelfTests.Result.fail(m + " solid mesh is missing");
-            if (!solid.contains("# blender-solid")) return SelfTests.Result.fail(m + " is not the solid mesh");
+            if (!solid.contains("# blender-solid") && !solid.contains("tools/weaponkit/port_all.py")) return SelfTests.Result.fail(m + " is not the solid mesh");
         }
         return SelfTests.Result.ok("aim, budget (" + HeroSolid.MAX_PER_FRAME + "/frame), flight, shapes and meshes ok");
     }

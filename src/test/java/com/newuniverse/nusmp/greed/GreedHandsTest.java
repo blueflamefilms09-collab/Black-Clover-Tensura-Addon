@@ -18,6 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * CWD = repo root.
  */
 class GreedHandsTest {
+    /** 7.54.0: the old looks are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
     private static final Path RES = Path.of("src", "main", "resources");
     private static final Path MESHES = RES.resolve("assets/anime_multiverse/weapon_meshes");
     private static final Path SKINS = RES.resolve("assets/anime_multiverse/textures/entity/weapon");
@@ -84,24 +86,24 @@ class GreedHandsTest {
         assertEquals(l[4], r[4], 0.02f);
         assertEquals(l[2], r[2], 0.02f);
         assertEquals(l[5], r[5], 0.02f);
-        assertTrue(r[3] - r[0] < 30f, "one glove, not the pair (the pair was 50 units wide)");
+        assertTrue(r[3] - r[0] < 40f, "one glove, not the pair (the pair was 50 units wide): " + (r[3] - r[0]));
         assertTrue(Files.exists(SKINS.resolve("black_sword_greed_gauntlets_left.png")) && Files.exists(SKINS.resolve("black_sword_greed_gauntlets_left_glow.png")), "the left glove's skins");
     }
 
     @Test
     void oneSwordPerHandAndTheOldMeshesAreKept() throws IOException {
         float[] one = bbox(MESHES.resolve("black_sword_greed_dual_blades.txt"));
-        assertTrue(quads(MESHES.resolve("black_sword_greed_dual_blades.txt")) < quads(MESHES.resolve("classic/black_sword_greed_dual_blades.txt")) - 100, "the new mesh holds one blade, the old one two");
+        assertTrue(quads(MESHES.resolve("black_sword_greed_dual_blades.txt")) < quads(OLD.resolve("weapon_meshes/classic/black_sword_greed_dual_blades.txt")) - 100, "the new mesh holds one blade, the old one two");
         assertEquals(-one[0], one[3], 0.1f, "the single sword is on its own axis");
         for (String id : new String[]{"black_sword_greed_dual_blades", "black_sword_greed_gauntlets"}) {
-            assertTrue(Files.exists(MESHES.resolve("classic/" + id + ".txt")), "the old mesh of " + id + " is kept");
-            assertTrue(Files.exists(SKINS.resolve("classic/" + id + ".png")) && Files.exists(SKINS.resolve("classic/" + id + "_glow.png")), "the old skins of " + id + " are kept");
+            assertTrue(Files.exists(OLD.resolve("weapon_meshes/classic/" + id + ".txt")), "the old mesh of " + id + " is kept");
+            assertTrue(Files.exists(OLD.resolve("textures/entity/weapon/classic/" + id + ".png")) && Files.exists(OLD.resolve("textures/entity/weapon/classic/" + id + "_glow.png")), "the old skins of " + id + " are kept");
         }
     }
 
     private static int quads(Path file) throws IOException {
         int n = 0;
-        for (String line : Files.readAllLines(file)) if (line.startsWith("qn ")) n++;
+        for (String line : Files.readAllLines(file)) if (line.startsWith("q ") || line.startsWith("qn ")) n++;
         return n;
     }
 
@@ -112,10 +114,10 @@ class GreedHandsTest {
         int quads = 0;
         for (String line : lines) {
             String[] v = line.trim().split("\\s+");
-            if (!v[0].equals("qn")) continue;
+            if (!v[0].equals("q") && !v[0].equals("qn")) continue;
             quads++;
             for (int c = 0; c < 4; c++) {
-                int o = 2 + c * 8;
+                int o = 2 + c * (v[0].equals("q") ? 5 : 8);
                 for (int a = 0; a < 3; a++) {
                     float x = Float.parseFloat(v[o + a]);
                     b[a] = Math.min(b[a], x);

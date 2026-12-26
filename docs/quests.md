@@ -82,6 +82,11 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `page.unlocked` | page id (e.g. thread_trap, paladin_conversion) | multiverse/MasteryPages when a page opens |
 | `mastery.max` | - | mastery bar reaches 100% |
 | `wizard.questionnaire` | - | wizard/Questionnaire finished |
+| `tower.letter` | none | the Grimoire Summons told the way to the great tower (wizard/GrimoireSummonsItem) |
+| `tower.found` | none | the player walked into the great tower's hall (wizard/tower/TowerLife) |
+| `tower.secret` | none | the player opened the hidden chest at the top of the great tower (wizard/tower/TowerLife) |
+| `tower.choice` | full, chosen or fate | the grimoire of the Tower Wizard's choice has arrived (wizard/WizardSystem.settle) |
+| `tower.fate` | small, medium or big | Fate pays its gift (wizard/TowerGift.give) |
 | `relic.obtained` | relic id | first time a relic item is in the player's inventory |
 | `relic.equipped` | - | a relic is worn or wielded |
 | `relic.grade` | grade lower case: normal special rare unique legend god genesis | when a relic of that grade is obtained |
@@ -113,6 +118,8 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `butoh.dance` | - | butoh/ButohDance start |
 | `song.sung` | - | song/SongTicker first pulse |
 | `corpse.raised` | - | corpse/Corpses |
+| `nameless.great` | - | arc/nameless/NamelessReward (a great fight against Nameless was paid) |
+| `hall.relic` | - | hall/HallServer (a relic was chosen in the hall) |
 | `nameless.ascend` | - | arc/nameless/JeanQuest (Jean carries the player to the Floating Island) |
 | `paladin.converted` | - | soul/Paladins |
 | `rouge.saved` | - | thread/RougeFateEvents |
@@ -125,10 +132,13 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `arc.saga_clear` | saga id lower case (elf_reincarnation, spade_raid, wizard_king, seven_deadly_sins, danmachi) | a player's story closes a saga (every boss of it defeated), once per saga: arc/world/ArcWorldCredit.settle |
 | `arc.arena` | boss id lower case | a player is carried into a story arena by the Chronicle Sigil: arc/arena/ArcArenaTravel.enter |
 | `party.krena.move` | move id (e.g. `overlord_sword`) | Krena uses one of her own moves: skill/KrenaSkill |
+| `party.dogora.move` | move id (e.g. `peerless_slash`) | Dogora uses one of his own moves: skill/DogoraSkill |
 | `mode.entered` | step name (`trial`, `purgatory`, `abyss`, `hell`) | A player reaches a step of the mode ladder: modeladder/ModeLadder |
 | `mode.hell_level` | `100` | A player reaches Hell level 100: modeladder/ModeLadder |
 | `mega.stairs_earned` | (none) | A player opens a dungeon floor's sealed stairs by its goal (not by waiting): labyrinth/mega/goal/DungeonGoals |
 | `mega.elite` | (none) | A player defeats a dungeon elite: labyrinth/mega/enc/FloorElite |
+| `mega.overstay_escape` | (none) | A player takes the stairs while the Juggernaut hunts the floor: labyrinth/mega/overstay/OverstayDirector |
+| `mega.overstay_slain` | (none) | The Juggernaut that hunts a floor falls (everybody who fought it): labyrinth/mega/overstay/OverstayDirector |
 
 Keys marked *extra* are not in the original list: `spell.distinct` (counter of distinct magics cast), `grimoire.kingdom`, `arena.victory` with arg `norelic`, and the `boss.phase` argument form `<boss>:<stage>`. Until the Java side fires them the advancements that need them (the `magic/distinct_*` ladder and `challenges/all_magic`, the four kingdom advancements, `challenges/norelic`) cannot be earned; every other advancement and quest works without them.
 

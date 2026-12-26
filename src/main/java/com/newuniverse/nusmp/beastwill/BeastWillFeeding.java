@@ -59,7 +59,7 @@ public final class BeastWillFeeding {
         if (c != null && def != null && BeastWillRules.isWhaleWill(s.active) && s.absorbed < BeastWillRules.MAX_ABSORBED && BeastWillRules.lowerThan(c.rankValue(), def.minRank())) {
             mast *= BeastWillRules.ABSORB_MULT; s.absorbed++; absorbed = true;
         }
-        double gm = prog == null || mast <= 0 ? 0.0 : s.gainMastery(prog, mast, 1.0, p.level().getGameTime());
+        double gm = prog == null || mast <= 0 ? 0.0 : s.gainMastery(prog, mast * com.newuniverse.nusmp.skill.MasteryBoost.classMult(p), 1.0, p.level().getGameTime());
         BeastWillManager.markDirty(p);
         say(p, "The core feeds your will: +" + Math.round(give * 1000) / 10.0 + "% assimilation, +" + Math.round(gm * 1000) / 10.0 + "% mastery" + (absorbed ? " (absorbed " + s.absorbed + "/" + BeastWillRules.MAX_ABSORBED + ")" : "") + ".");
         return true;
