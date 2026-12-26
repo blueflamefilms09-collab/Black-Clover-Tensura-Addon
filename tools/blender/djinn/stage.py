@@ -120,15 +120,16 @@ def load_piece(set_dir, piece, body_mat, glow_mat, root=ASSETS):
     return [quad_object(f"{set_dir}_{piece}_{k}", q, m) for k, q, m in ((0, layers[0], body_mat), (2, layers[2], glow_mat)) if q]
 
 
-def load_weapon(djinn, k):
-    """The Djinn's own weapon from the resources (grip at the origin, tip towards +y), scaled by k, body and glow skins."""
-    qs = []
-    for line in open(os.path.join(ASSETS, "weapon_meshes", "djinn_weapon_" + djinn + ".txt"), encoding="utf8"):
-        if line.startswith("qn "):
-            f = list(map(float, line.split()[2:]))
-            qs.append([(f[i] * k, f[i + 1] * k, f[i + 2] * k, f[i + 3] / 128, f[i + 4] / 128) for i in range(0, 32, 8)])
-    img = lambda s: bpy.data.images.load(os.path.join(ASSETS, "textures", "entity", "weapon", "djinn_weapon_" + djinn + s + ".png"))
-    return [quad_object("weapon_0", qs, material("wb", img(""))), quad_object("weapon_2", qs, material("wg", img("_glow"), additive=True, strength=.55))]
+def load_weapon(djinn, k, new=None):
+    """The Djinn's own weapon from the resources, or the remade one from the folder `new` (grip at the origin, tip towards +y), scaled by k, body and glow skins."""
+    name, qs, gs = "djinn_weapon_" + djinn, [], []
+    for line in open(os.path.join(new or os.path.join(ASSETS, "weapon_meshes"), name + ".txt"), encoding="utf8"):
+        t = line.split()
+        if t[0] not in ("q", "qn"): continue
+        f, n = list(map(float, t[2:])), 8 if t[0] == "qn" else 5                      # qn: a normal per corner; q: one for the quad
+        (gs if new and t[1] == "2" else qs).append([(f[i] * k, f[i + 1] * k, f[i + 2] * k, f[i + 3] / 128, f[i + 4] / 128) for i in range(0, 4 * n, n)])
+    img = lambda s: bpy.data.images.load(os.path.join(new or os.path.join(ASSETS, "textures", "entity", "weapon"), name + s + ".png"))
+    return [quad_object("weapon_0", qs, material("wb", img(""))), quad_object("weapon_2", gs or qs, material("wg", img("_glow"), additive=True, strength=.55))]
 
 
 PIVOT = {"head": (0, 0, 0), "body": (0, 0, 0), "armR": (-5, 2, 0), "armL": (5, 2, 0), "legR": (-1.9, 12, 0), "legL": (1.9, 12, 0)}

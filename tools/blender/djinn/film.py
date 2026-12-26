@@ -9,9 +9,13 @@ from mathutils import Vector
 
 did, mode, newdir, out, *only = sys.argv[sys.argv.index("--") + 1:]
 NEW = mode == "new"
-HALF, FULL, OFF, END = 10, 46, 134, 176
-FPT = 1.5                                                                        # 30 frames a second
-sc = s.reset(640, 720)
+LATER = did not in ("baal", "vinea")                                             # from Amon on: a flight between the turn and the dismissal, remade weapons
+HALF, FULL, OFF, END = (10, 46, 206, 248) if LATER else (10, 46, 134, 176)
+FLY = (132, 196)
+HEAT = (.55, .8, 1)                                                              # the colour of a piece that has just arrived
+FPT = 1 if LATER else 1.5                                                                        # 30 frames a second
+sc = s.reset(*((540, 600) if LATER else (640, 720)))
+if LATER: sc.eevee.taa_render_samples, sc.eevee.use_shadows = 4, False
 tx = os.path.join(s.ASSETS, "textures", "entity", "djinn")
 root, pre, a, g = (newdir, "n_", os.path.join(newdir, did + "_n_armor.png"), os.path.join(newdir, did + "_n_armor_glow.png")) if NEW else (s.ASSETS, "u_", os.path.join(tx, did + "_u_armor.png"), os.path.join(tx, did + "_u_armor_glow.png"))
 body, glow = s.material("b", bpy.data.images.load(a)), s.material("g", bpy.data.images.load(g), additive=True, strength=.95)
@@ -49,13 +53,16 @@ for p in list(s.PLACE) + ["wing_in_l", "wing_in_r", "wing_out_l", "wing_out_r", 
 if NEW:
     if os.path.exists(os.path.join(root, "djinn", pre + did, "drum.txt")):
         for k in range(8): get("drum", str(k))
-P["weapon"] = s.load_weapon(did, 1.03)
+if LATER:
+    for n in os.listdir(os.path.join(root, "djinn", pre + did)):                  # pieces of its own: a cloak, a tail, a gong
+        if n[:-4] not in (*P, "feather", "petal"): get(n[:-4])     # those two are drawn many times: their act loads them
+P["weapon"] = s.load_weapon(did, 1.03, os.path.join(newdir, "weapons") if LATER and NEW else None)
 
 
 def draw(piece, m, f, scale=1., alpha=1., heat=0., gl=1.):
     for o in P[piece]:
         add = o.name.split(".")[0].endswith("_2")
-        s.put(o, m, f, scale, (alpha * gl if add else alpha) if scale > .01 else 0, (heat * .55, heat * .8, heat), add)
+        s.put(o, m, f, scale, (alpha * gl if add else alpha) if scale > .01 else 0, tuple(heat * c for c in HEAT), add)
 
 
 def assembled(minp, delay, t):
@@ -98,12 +105,12 @@ def weapon(t):
 
 
 FX = []                                                                          # (object, t -> (matrix, scale, alpha))
-if NEW: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "act_" + did + ".py"), encoding="utf8").read(), "act_" + did, "exec"))      # the act: ON, new(t, f), effects(), and pose / weapon if it moves its own way
+if NEW: exec(compile("\n".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n + ".py"), encoding="utf8").read() for n in (["act_kit"] if LATER else []) + ["act_" + did]), "act_" + did, "exec"))      # the act: ON, new(t, f), effects(), and pose / weapon if it moves its own way
 
 
 if NEW: effects()
 cam = s.camera(yaw=16, dist=160, height=16, target_z=-5)
-aim = Vector((0, 0, 11))
+aim = Vector((0, 0, 5 if LATER else 11)); DIST = 138 if LATER else 160
 last = int(END * FPT)
 frames = [int(x) for x in only] or range(last)
 for f in frames:
@@ -112,15 +119,16 @@ for f in frames:
     (new if NEW else old)(t, f)
     for o, fn in FX:
         m, k, a = fn(t)
-        s.put(o, m, f, k if a > .01 else 0, a, additive=True)
+        s.put(o, m, f, k if a > .01 else 0, a, additive="plain" not in o)
     turn = clamp((t - FULL - 42) / 40)
-    yaw = math.radians(16 + 360 * (turn * turn * (3 - 2 * turn)))
+    up_, = (lift(t) * .8,) if LATER and NEW else (0,)
+    yaw = math.radians(16 + (38 * math.sin(math.pi * clamp((t - FLY[0] - 8) / (FLY[1] - FLY[0] - 8))) if LATER else 0) + 360 * (turn * turn * (3 - 2 * turn)))
     shake = (lambda q: Vector((math.sin(t * 9) * q, 0, math.cos(t * 11) * q)))(1.1 * clamp(1 - (t - STRIKE) / 7) if NEW and t >= STRIKE else 0)
-    cam.location = Vector((-math.sin(yaw) * 160, -math.cos(yaw) * 160, 20)) + shake
-    cam.rotation_euler = (aim - cam.location + shake).to_track_quat("-Z", "Y").to_euler()
+    cam.location = Vector((-math.sin(yaw) * DIST, -math.cos(yaw) * DIST, 20 + up_)) + shake
+    cam.rotation_euler = (aim + Vector((0, 0, up_)) - cam.location + shake).to_track_quat("-Z", "Y").to_euler()
     cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
 os.makedirs(out, exist_ok=True)
-for f in frames:
+for f in frames[int(os.environ.get("PART", 0))::int(os.environ.get("PARTS", 1))]:              # PART of PARTS: several processes share the pictures
     sc.frame_set(f)
     sc.render.filepath = os.path.join(out, f"{mode}_{f:04d}.png")
     bpy.ops.render.render(write_still=True)

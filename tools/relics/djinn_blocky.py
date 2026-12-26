@@ -12,8 +12,12 @@ SIZE = 256
 PAL = {"navy": ("0b1230", "13204a", "1d3268", "294a8c", "3d66b4"), "iron": ("080a14", "10142a", "191f3a", "252d50", "38426c"), "gold": ("5a3a10", "8f621c", "c4922e", "e8c052", "fdeaa0"),
        "cloth": ("10256a", "18388e", "2350b6", "3370d8", "5a96f0"), "bolt": ("4f9cff", "8cc6ff", "c8e8ff", "ffffff", "ffffff"), "white": ("8fa4c8", "b4c6e2", "d4e2f4", "f0f6ff", "ffffff"),
        "sea": ("0a2c48", "0f4468", "17648f", "2b8cbc", "6cc4e6"), "silk": ("0c4a80", "1566a6", "2486cc", "4aa8e6", "9adcff"), "pearl": ("98a2b4", "c0c8d6", "e0e6ee", "f6f9fc", "ffffff"),
-       "coral": ("b0584e", "d07a68", "eca48c", "f8c8b0", "ffe6d8"), "aqua": ("30c4ff", "7ae2ff", "c0f4ff", "ffffff", "ffffff")}
-GLOWS = {"bolt", "aqua"}
+       "coral": ("b0584e", "d07a68", "eca48c", "f8c8b0", "ffe6d8"), "aqua": ("30c4ff", "7ae2ff", "c0f4ff", "ffffff", "ffffff"),
+       "char": ("1c0e0c", "2e1814", "46241c", "643629", "8a5040"), "red": ("5a120a", "8a1e0e", "b8341a", "dc5a2c", "f49450"), "linen": ("a08e78", "c8b8a2", "e8ddcc", "f8f2e8", "ffffff"), "ram": ("3a2c24", "5e4a3c", "866c56", "b0947a", "d8c4a6"), "fire": ("e8400c", "ff7a1e", "ffb43c", "ffe28a", "ffffff"),
+       "jade": ("0c3632", "17544c", "26766a", "42a792", "7cd8bc"), "mist": ("7ab4a6", "a6d6c8", "cdeee2", "ecfcf6", "ffffff"), "gale": ("3cc890", "7ceab8", "c4ffe4", "ffffff", "ffffff"),
+       "bark": ("2a1c10", "44301c", "644a2c", "876640", "b09060"), "leaf": ("123a14", "1f5a20", "2f7d30", "4fa848", "8cd676"), "petal": ("a83a6a", "d05c8e", "ee8ab4", "fcc0d8", "fff0f6"), "life": ("58d24c", "96f070", "dcffa8", "ffffff", "ffffff"),
+       "wine": ("2e0810", "4c0f1a", "76202a", "a23038", "cc5654"), "hide": ("1c0a14", "301020", "481a2c", "642840", "8a4058"), "bone": ("8a7a66", "b8a68c", "dccdb0", "f2e8d2", "ffffff"), "boom": ("ff2c3c", "ff6a5e", "ffb89c", "ffffff", "ffffff")}
+GLOWS = {"bolt", "aqua", "fire", "gale", "life", "boom"}
 PAL = {k: [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in v] for k, v in PAL.items()}
 
 
@@ -80,6 +84,31 @@ class Set:
         for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
             ln, ang = math.hypot(xb - xa, yb - ya), math.degrees(math.atan2(yb - ya, xb - xa))
             self.box(piece, (xa - w / 3, ya - w / 2, z - w / 2), (xa + ln + w / 3, ya + w / 2, z + w / 2), mat, (("z", ang),), (xa, ya, z))
+
+    def spire(self, piece, at, h, w, ang, mats, axis="z", bend=9, n=4):
+        """A tongue that narrows in n steps and bends as it goes: a flame, a thorn, a horn tip. ang 0 points up; mats run from the root to the tip."""
+        x, y, z = at
+        for k in range(n):
+            ln, ww = h / n, w * (1 - k / n) ** .8 / 2
+            a = ang + bend * k * (1 if k % 2 else -.4)
+            self.box(piece, (x - ww, y - ln - .25, z - ww * .8), (x + ww, y + .25, z + ww * .8), mats[min(len(mats) - 1, k * len(mats) // n)], ((axis, a),), (x, y, z))
+            r = math.radians(a)
+            if axis == "z": x, y = x + math.sin(r) * ln, y - math.cos(r) * ln
+            else: z, y = z - math.sin(r) * ln, y - math.cos(r) * ln
+
+    def fan(self, piece, at, angs, lens, bone, skins, w=.8, r0=1.5, tip=None):
+        """Bones from one joint with a thin stepped skin between them (a bat wing, a leaf). The angles turn from +y (down) towards +x."""
+        x, y, z = at
+        for i, (a, ln) in enumerate(zip(angs, lens)):
+            for k in range(3): self.box(piece, (x - w * (1 - k * .25) / 2, y + ln * k / 3 - .2, z - w * (1 - k * .25) / 2), (x + w * (1 - k * .25) / 2, y + ln * (k + 1) / 3, z + w * (1 - k * .25) / 2), bone, (("z", -a),), at)
+            if tip: self.box(piece, (x - .35, y + ln - .3, z - .35), (x + .35, y + ln + 1.5, z + .35), tip, (("z", -a),), at)
+            if i + 1 == len(angs): break
+            m, half, L = (a + angs[i + 1]) / 2, math.radians(abs(angs[i + 1] - a) / 2), min(ln, lens[i + 1]) * .9
+            n = max(3, round(L / 2.6))
+            for k in range(n):
+                b0, b1 = r0 + (L - r0) * k / n, r0 + (L - r0) * (k + 1) / n
+                ww = (b0 + b1) / 2 * math.tan(half) + .12
+                self.box(piece, (x - ww, y + b0, z - .13), (x + ww, y + b1 + .05, z + .13), skins[min(len(skins) - 1, k * len(skins) // n)], (("z", -m),), at)
 
     def slim(self, piece, x=None, y=None, z=None, k=.45):
         """Pulls everything that stands out from the limb box towards it: k is how much of the thickness stays (the layers keep their order)."""

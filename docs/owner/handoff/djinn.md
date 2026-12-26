@@ -148,3 +148,22 @@ probably no longer runs. Seen in the copy, not tried on the tool itself.
 - KEPT for the tiny-Djinn slice: the tiny Djinn's flat bubbles and snowflakes when it leaves; the Lesser Summon's flat flare.
 - `djinn_render/djinn_full.sh` makes the full copy, runs the tests, and records.
 - The owner's wishes of 2026-12-26 are section 13 of `docs/owner/prompts/djinn_rework_prompt.md`.
+
+## Cloud session, 2026-12-26, branch `claude/djinn-cloud` (from the lane at a4baa51d1)
+The owner said yes to "Film and previews". **Nothing here is in the mod or in a release; it waits for the owner's yes, Djinn by Djinn.**
+
+- **Film of the real client:** the commit token `[shot-djinn-film]` (with `[no-build] [clientshot]`) films every tick of Baal and Vinea and joins them into `docs/previews/ingame/film_<djinn>.mp4`, name on top (`tools/ci/djinn_film.py`).
+- **Previews of Amon, Focalor, Zagan, Zepar** (new armour, remade weapon, arrival, flight, dismissal). Made by scripts and rendered in Blender, not hand-modelled (rules 14/15).
+
+| Djinn | Look | Arrives | Flies | Armour quads | Weapon quads |
+|---|---|---|---|---|---|
+| Amon | charred plate, white cloak, ram horns, braided beard, sun ring | sword driven into the ground, flames climb him, plates cool from red | fire jets from his feet, no wings | 1,674 | 1,092 |
+| Focalor | jade plate, gold jewellery, hair of feathers | glaive spun overhead, a whirlwind lifts him, pieces circle and lock on | 14 loose feathers held by the wind, whirlwind under his feet | 2,274 (+13 x 54 for the repeated feather) | 1,230 |
+| Zagan | bark plate, antlers, blossoms, cape of leaves | staff tapped once, roots climb, a bud opens into each piece | stands on an open flower, no wings | 2,586 (+13 x 54 for the repeated petal) | 1,492 |
+| Zepar | wine-red plate, bone horns, gong on belly and back | three strikes, each ring of sound leaves a layer | bat wings, a ring of sound at every beat | 1,890 | 1,364 |
+
+- Files: `tools/relics/djinn_blocky_<id>.py`, `tools/weaponkit/djinn_four.py`, `tools/blender/djinn/act_kit.py` and `act_<id>.py`, `new_look.py` (stills). Run `djinn_blocky.py <id> <set>`, `djinn_four.py <set>/weapons`, then `film.py -- <id> new <set> <out>`
+  (PART / PARTS split the pictures over several processes). Needs the pip package `bpy` and, on a bare Linux machine, `libegl1`.
+- From the wiki: Amon's white cloth over back and arms and the third eye; Focalor's feathers, jewellery and marks under the eyes; Zepar's horns, bat wings and pot belly. Zagan's page has no written appearance: his look builds on the old set.
+- Before they go into the game: Focalor and Zagan are heavier than Baal (1,494), so they need far-away versions and a frame-time measurement; the effects must fit the 600-quad rule of `MAGIC_VFX_AND_SOUND_RULES.md`. Sounds are not made yet.
+- Weak spots of Baal and Vinea to fix after the owner has seen the film: Baal's own-eyes bolt is one thick ribbon, his worn crackle is hard to see; Vinea's water looks like smooth plastic and her drops like stones, the water arms are thin from far, a stray line under her in flight.
