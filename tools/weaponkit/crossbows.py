@@ -54,6 +54,7 @@ class X(Weapon):
 
     def arm(self, pts, ws, d, c, kind, z=-1.5, glow=0, part="limb", tip=None):
         """Both bow arms, block by block; ws = width at every point."""
+        if ws[0] > 2: self.tip_z = z + (len(pts) - 2) * .17 + (d - (len(pts) - 2) * .35) / 2 - .6
         for s in (1, -1):
             for i, (a, b) in enumerate(zip(pts, pts[1:])):
                 a_, b_ = np.array(a, float), np.array(b, float); e = (b_ - a_) / np.linalg.norm(b_ - a_) * .7
@@ -61,7 +62,11 @@ class X(Weapon):
                 self.beam(part, (s * a_[0], a_[1]), (s * (b_ + e)[0], (b_ + e)[1]), ws[i], d - i * .35, tip[0] if last else c, tip[1] if last else kind, z + i * .17, ws[i + 1], tip[2] if last else glow)
 
     def cord(self, tip, nock, c, glow=0, z=1.2, w0=1.1):
-        for s in (1, -1): self.beam("string", (s * tip[0], tip[1]), (0, nock), w0, w0, c, "plain", z, glow=glow)
+        """Tied to the arm tips at their own height, climbing to z on the rail."""
+        n = len(self.q); low = min(z, self.tip_z)
+        for s in (1, -1): self.beam("string", (s * tip[0], tip[1]), (0, nock), w0, w0, c, "plain", low, glow=glow)
+        for q in self.q[n:]:
+            for v in q[3]: v[2] += (z - low) * (1 - min(1, abs(v[0]) / tip[0]))
 
     def shaft(self, y0, y1, c, head, z, glow=0, w0=1.6):
         self.cube(0, y0, y1, w0, z, z + w0, c, "wood", "bolt"); self.cube(0, y1, y1 + 5, 4.2, z - 1.2, z + 2.8, head, "metal", "bolt", glow, 1, 1); self.cube(0, y0, y0 + 6, 4.6, z + .5, z + 1.1, head, "metal", "bolt", glow)
@@ -113,7 +118,7 @@ def bianca():                                                            # a dwa
     w.cube(0, 56.5, 80, 9, -5, 5, K, "metal"); [w.cube(0, q, q + 2.6, 18, -9, 9, B, "metal") for q in (56, 78)]
     w.cube(0, 80, 97, 15, -6, 6, O); [w.cube(x, 80, 101, 3.6, 5, 8.6, S_, "metal") for x in (-4.6, 0, 4.6)]; w.cube(0, 90, 98, 18, -7, 6.4, K, "metal"); [w.cube(s * 6.6, 92.5, 95.5, 3, 6.2, 7.4, B, "metal") for s in (1, -1)]
     w.cube(0, 98, 114, 5, -7, -4, S_, "metal"); w.cube(0, 114, 124, 5, -7, -4, "D4DCE8", "metal", w1=.8, d1=1)
-    w.arm([(8, 95), (20, 97), (31, 93), (39, 85)], [10, 9.4, 8, 6], 7, S_, "metal", tip=(B, "metal", 0)); w.lock(50, K, B, 6)
+    w.arm([(8, 95), (20, 97), (31, 93), (39, 85)], [10, 9.4, 8, 6], 7, S_, "metal", z=.5, tip=(B, "metal", 0)); w.lock(50, K, B, 6)
     w.cord((38, 86), 60, "D8C8A8", 0, 9.6, 1.5); w.shaft(60, 101, "8A6A42", "D4DCE8", 9.4)
     return w, 124
 
@@ -152,7 +157,7 @@ def needler():                                                           # small
     w.cube(0, 41, 74, 16, -8, 6, P_, "metal"); w.cube(0, 44, 47, 17.4, -8.8, 6.8, L_, "metal"); w.cube(0, 68, 71, 17.4, -8.8, 6.8, L_, "metal"); [w.cube(s * 8, 50, 65, 1.6, -4, 3, V_, "crystal", glow=170) for s in (1, -1)]
     w.cube(0, 74, 86, 19, -7, 5, D, "metal"); w.cube(0, 47, 66, 9, 6, 9.6, D, "metal")
     [w.beam("body", (x, 60), (x * 1.9, 90), 2.2, 2.2, V_, "crystal", 9.2 if i % 2 else 7.4, .5, 200) for i, x in enumerate((-5, 5))]
-    w.arm([(9, 82), (19, 88), (29, 86), (36, 76)], [9, 8, 6, 3], 6, P_, "metal"); [w.beam("limb", (s * x, y), (s * x2, y2), 4, 3, V_, "crystal", 0, .6, 170) for s in (1, -1) for x, y, x2, y2 in ((32, 84, 41, 92),)]
+    w.arm([(9, 82), (19, 88), (29, 86), (36, 76)], [9, 8, 6, 3], 6, P_, "metal", z=.5); [w.beam("limb", (s * x, y), (s * x2, y2), 4, 3, V_, "crystal", 0, .6, 170) for s in (1, -1) for x, y, x2, y2 in ((32, 84, 41, 92),)]
     w.cord((35.5, 77), 50, V_, 210, 9.8); w.lock(46, L_, D, 6); w.shaft(50, 88, L_, V_, 10, 210, 1.5)
     return w, 101
 

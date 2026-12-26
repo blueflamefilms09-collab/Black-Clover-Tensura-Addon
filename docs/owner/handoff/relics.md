@@ -80,3 +80,4 @@
 - NEW client scene `[shot-stands]`: every remade weapon (big batch + katanas, daggers, hammers) held by four armour stands; pictures only in the run's `client-shots` artifact.
 - 2026-12-26 (later): owner: fronts are good, the back halves were all alike except the Warlute; fix that, then put them in. Every crossbow now has its own grip and back end, and all seven are IN THE MOD with their draw states (at most 492 quads). REPLACED: the 25 December crossbow look. KEPT: the old looks (classic_relic), ids, stats, hand rotations, Better Combat files.
 - Changelog text: 'The seven crossbows are rebuilt as real crossbows, each with its own body.'
+- Seen in the real client and fixed: the string of Bianca, Needler and the Warlute floated over the arm tips; it is tied to them now. clientshot.yml: scenes without hero pictures no longer rewrite hero_log.txt.

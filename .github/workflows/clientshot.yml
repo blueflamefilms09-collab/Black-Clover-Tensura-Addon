@@ -112,6 +112,8 @@ jobs:
       - name: Hero weapon contact sheets, committed to this branch (docs/previews/ingame)
         if: always()
         run: |
+          # a scene without hero or system pictures leaves this step's files alone (two runs at once used to clash on hero_log.txt)
+          if ! compgen -G 'run/client/clientshot/hero*.png' >/dev/null && ! compgen -G 'run/client/clientshot/system_*.png' >/dev/null; then exit 0; fi
           python3 - <<'PY'
           import glob, os
           from PIL import Image, ImageDraw
