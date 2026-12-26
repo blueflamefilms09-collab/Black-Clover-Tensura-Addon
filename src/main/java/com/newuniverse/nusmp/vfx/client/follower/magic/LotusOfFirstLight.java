@@ -50,7 +50,7 @@ final class LotusOfFirstLight {
             m.turned(SOFT, true, 0, 0.07f, 0, 0, 1, 0, 40, 0, 1, 0, 0.5f, 0, EVEN);
         }
         float open = ease((t - 11) / 10);
-        m.sign(SIGN_LOTUS, true, 0, 0.09f, 0, 0, 1, 0, r * 0.94f * (0.4f + 0.6f * open), 0.5f - 0.5f * open + t * 0.006f, alpha(GOLD, (0.58f - 0.3f * smooth((t - 18) / 10)) * on));
+        m.sigil(SIGIL_DAWN, 0, 0.09f, 0, 0, 1, 0, r * 0.94f * (0.4f + 0.6f * open), t * 0.012f, 0.03f, open, 0, alpha(GOLD, (0.62f - 0.22f * smooth((t - 18) / 10)) * on), alpha(GOLD, (0.55f - 0.25f * smooth((t - 18) / 10)) * on));
         float s = smooth((t - 15) / 12) * on;                             // the sun's own light lying on the water
         m.sign(SOFT, true, 0, 0.1f, 0, 0, 1, 0, 3.4f, 0, alpha(AMBER, 0.45f * s));
         for (int i = 0, n = m.some(16, 6); i < n; i++) {                  // glints
@@ -167,7 +167,7 @@ final class LotusOfFirstLight {
         }
         float open = smooth((t - 36 - i * 1.5f) / 9), free = smooth((t - 52) / 9);
         if (open > 0) {
-            m.sign(SIGN_LOTUS, true, x, 0.12f, z, 0, 1, 0, 1.15f * open, -t * 0.02f, alpha(GOLD, 0.55f * on));
+            m.sign(SIGIL_DAWN, true, x, 0.12f, z, 0, 1, 0, 1.15f * open, -t * 0.02f, alpha(GOLD, 0.55f * on));
             for (int k = 0, p = all > 2 ? 3 : 6; k < p; k++) { float a = k * 6.2832f / p + i; petal(m, x + cos(a) * (0.35f + 0.4f * free), 0.1f + 0.8f * free, z + sin(a) * (0.35f + 0.4f * free), a, mix(1.2f, 0.45f, open) + free, 0.9f - 0.5f * free, 0.95f * open, 0.32f * open, 0.3f, on, DEEP, ROSE, 4, t * 0.02f, false); }
             m.sprite(SOFT, true, x, 1.1f, z, 1.5f * open, 0, alpha(GOLD, 0.42f * on));
             for (int k = 0; k < 9; k++) { float f = frac(t * 0.035f + rnd(k, 41 + i)), a = k * 2.4f + t * 0.05f; m.sprite(SPARK, true, x + cos(a) * 0.55f, 0.2f + 2.3f * f, z + sin(a) * 0.55f, 0.2f * sin(3.1416f * f), 0, alpha(PALE, on * open)); }

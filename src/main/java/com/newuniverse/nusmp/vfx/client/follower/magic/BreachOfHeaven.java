@@ -5,89 +5,63 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /**
- * Breach of Heaven: an arrow of light is nocked and drawn through a barrel of sky signs, shoots off as a thin lance in wind and vapour, the line it flew along is pulled up and tears open into a long rift of starry light,
- * curtains of light and spears fall out of it, and golden thread sews it shut from both ends.
+ * Breach of Heaven: an arrow of light is nocked and drawn through a barrel of sigils, shoots off as a thin lance in wind and vapour and goes in like a star. Over that spot heaven opens: the clouds are pushed apart in a round,
+ * slowly turning eye, a tower of sigils hangs in it, light falls through and arrows of light rain along the whole line; then the tower folds upward into one star and the clouds go with it.
  */
 final class BreachOfHeaven {
-    private static final int WHITE = 0xFFFFFBEE, PALE = 0xFFFFEFC2, GOLD = 0xFFFFBE46, AMBER = 0xFFE08A22, ICE = 0xFFBFE4FF, AZURE = 0xFF4C9CFF, DEEP = 0xFF2446C8, NIGHT = 0xFF14236A;
-    private static final float X = -0.38f, Y = 1.45f, FIST = 0.57f, SHOT = 14, END = 11.6f, NEAR = 2.2f, FAR = 12.4f;
-    /** The rift is a jagged line of N steps: how far each corner lies off the line, how far it gapes there to one side and to the other, how wide the calm middle is, and where along it the corner is. */
-    private static final int N = 26;
-    private static final float[] OFF = new float[N + 1], HIGH = new float[N + 1], DOWN = new float[N + 1], CALM = new float[N + 1], ALONG = new float[N + 1];
-    static {
-        for (int i = 0; i <= N; i++) {
-            float f = i / (float) N, w = (float) Math.pow(Math.max(0, Math.sin(Math.PI * f)), 0.75);
-            OFF[i] = (rnd(i, 41) - 0.5f) * 0.55f;
-            HIGH[i] = w * (0.6f + 0.6f * rnd(i, 42));
-            DOWN[i] = w * (0.6f + 0.6f * rnd(i, 44));
-            CALM[i] = w * 0.62f;
-            ALONG[i] = i == 0 || i == N ? f : f + (rnd(i, 43) - 0.5f) * 0.9f / N;
-        }
-    }
-    /** Worked out anew every frame (render thread only): the eye, the corners of the rift, the direction across it as you see it, how wide it is open. */
-    private static float ex, ey, ez;
-    private static final float[] RX = new float[N + 1], RZ = new float[N + 1], SX = new float[N + 1], SY = new float[N + 1], SZ = new float[N + 1], VX = new float[N + 1], VY = new float[N + 1], VZ = new float[N + 1], TOP = new float[N + 1], LOW = new float[N + 1], QY = new float[N + 1], QW = new float[N + 1];
+    private static final int WHITE = 0xFFFFFBEE, PALE = 0xFFFFEFC2, GOLD = 0xFFFFBE46, AMBER = 0xFFE08A22, ICE = 0xFFBFE4FF, AZURE = 0xFF4C9CFF, DEEP = 0xFF2446C8, MILK = 0xFFF6EEF0, SHADE = 0xFF8C93BE, DUSK = 0xFF565C92;
+    private static final float TAU = 6.2832f;
+    private static final float X = 0.41f, Y = 1.475f, FIST = 0.66f, SHOT = 14, END = 11.6f;
+    /** The eye in the clouds: how high it hangs, how wide it opens, when it starts to open and to fold up, how high its tower is; it looks down and a little back to the archer. */
+    private static final float HIGH = 7.4f, WIDE = 3.3f, OPEN = 17.8f, FOLD = 38.5f, TALL = 3.1f, NY = 0.955f, NZ = 0.297f;
+    /** The rain covers the whole line. */
+    private static final float NEAR = 2.2f, FAR = 23.2f;
 
     private BreachOfHeaven() {}
 
     static void draw(MagicMesh m, float t) {
         if (t >= 46) return;
-        eye(m);
+        if (t > OPEN) clouds(m, t);
         bow(m, t);
         lance(m, t);
         strike(m, t);
-        if (t > SHOT + 1) {
-            place(t);
-            rift(m, t);
-            thread(m, t);
-            curtains(m, t);
-            spears(m, t);
-            feathers(m, t);
+        if (t > OPEN) {
+            shafts(m, t);
+            gate(m, t);
+            rain(m, t);
         }
-    }
-
-    /** Where you stand: read off one black (so unseen) light under the ground, that the kit pushes away from the eye. */
-    private static void eye(MagicMesh m) {
-        float px = 0, py = -6, pz = -6, back = 6;
-        int q = m.quads() * 12;
-        m.halo(px, py, pz, back, 1, 0x04000000);
-        float[] p = m.pos;
-        float a = p[q + 3] - p[q], b = p[q + 4] - p[q + 1], c = p[q + 5] - p[q + 2], k = Math.max(1e-4f, (float) Math.sqrt(a * a + b * b + c * c) / 2 - 1);
-        ex = px - ((p[q] + p[q + 6]) / 2 - px) / k;
-        ey = py - ((p[q + 1] + p[q + 7]) / 2 - py) / k;
-        ez = pz - ((p[q + 2] + p[q + 8]) / 2 - pz) / k;
     }
 
     // ------------------------------------------------------------------ the draw
     /** The arrow of light in the bow, the string to the drawing hand, feathers of light flowing into it and the barrel of signs. All of it hangs on the line the bow arm points along. */
     private static void bow(MagicMesh m, float t) {
         float arm = (float) Math.toRadians(t < 5 ? mix(34, 128, smooth(t / 5)) : t < SHOT ? mix(128, 90, smooth((t - 7) / 4)) : 90), dy = -cos(arm), dz = sin(arm), uy = dz, uz = -dy;      // dy, dz along the arrow, uy, uz up across it
-        float hy = 1.375f + 0.575f * dy + 0.09f * uy, hz = 0.575f * dz + 0.09f * uz, pull = smooth((t - 6) / 5), on = smooth((t - 2.5f) / 2.5f), loose = t - SHOT;
+        float pull = smooth((t - 6) / 5), reach = mix(0.56f, 0.66f, pull), hx = mix(0.18f, X, pull), hy = 1.375f + reach * dy + 0.1f * uy, hz = reach * dz + 0.1f * uz, on = smooth((t - 2.5f) / 2.5f), loose = t - SHOT;
         if (loose < 0) {
-            float tail = 0.12f + 0.24f * pull, tip = 0.8f, hum = 1 + 0.12f * sin(t * 2.6f) * pull, full = smooth((t - 9) / 4);
+            float tail = 0.16f + 0.44f * pull, tip = 0.8f, hum = 1 + 0.12f * sin(t * 2.6f) * pull, full = smooth((t - 9) / 4);
             float ny = hy - dy * tail, nz = hz - dz * tail;
             for (int s = -1; s <= 1; s += 2) {                         // the string of light, from the horns of the bow to the hand
-                m.point(X, hy - 0.09f * uy - dy * 0.3f + uy * 0.8f * s, hz - 0.09f * uz - dz * 0.3f + uz * 0.8f * s, 0.05f, alpha(GOLD, on));
-                m.point(X + 0.06f, ny, nz, 0.05f, alpha(WHITE, on));
+                m.point(hx + 0.22f * s, hy - dy * (0.16f + 0.11f * pull) + uy * 0.46f * s, hz - dz * (0.16f + 0.11f * pull) + uz * 0.46f * s, 0.05f, alpha(GOLD, on));      // the bow leans over 26 degrees
+                m.point(hx, ny, nz, 0.05f, alpha(WHITE, on));
                 m.ribbon(RIBBON, true, 0.6f, 0);
             }
             for (int k = 0; k < 2; k++) {                              // the shaft: a gold burr round a white thread
-                m.point(X, ny, nz, k == 0 ? 0.13f * hum : 0.05f, alpha(k == 0 ? GOLD : WHITE, on));
-                m.point(X, hy + dy * tip * 0.5f, hz + dz * tip * 0.5f, k == 0 ? 0.17f * hum : 0.06f, alpha(k == 0 ? GOLD : WHITE, on));
-                m.point(X, hy + dy * (tip + 0.35f), hz + dz * (tip + 0.35f), k == 0 ? 0.10f : 0.05f, alpha(k == 0 ? AMBER : WHITE, on));
+                m.point(hx, ny, nz, k == 0 ? 0.13f * hum : 0.05f, alpha(k == 0 ? GOLD : WHITE, on));
+                m.point(hx, hy + dy * tip * 0.5f, hz + dz * tip * 0.5f, k == 0 ? 0.17f * hum : 0.06f, alpha(k == 0 ? GOLD : WHITE, on));
+                m.point(hx, hy + dy * (tip + 0.35f), hz + dz * (tip + 0.35f), k == 0 ? 0.10f : 0.05f, alpha(k == 0 ? AMBER : WHITE, on));
                 m.ribbon(RIBBON, true, 0.8f, -t * 0.12f);
             }
-            if (on > 0) m.shard(X, hy + dy * tip, hz + dz * tip, 0, dy * 0.55f, dz * 0.55f, 0.09f * on * hum, t * 0.05f, alpha(PALE, on));
+            if (on > 0) m.shard(hx, hy + dy * tip, hz + dz * tip, 0, dy * 0.55f, dz * 0.55f, 0.09f * on * hum, t * 0.05f, alpha(PALE, on));
             float run = frac(t * 0.22f), gy = hy + dy * mix(-tail, tip + 0.4f, run), gz = hz + dz * mix(-tail, tip + 0.4f, run);      // light runs along it
-            m.sprite(SPARK, true, X, gy, gz, 0.32f * on, t * 0.1f, alpha(WHITE, on * sin(3.14f * run)));
-            m.light(X, hy + dy * (tip + 0.3f), hz + dz * (tip + 0.3f), 0.5f + 0.55f * full, GOLD, 0.8f * on);
-            if (full > 0) m.sprite(SPARK, true, X, hy + dy * (tip + 0.45f), hz + dz * (tip + 0.45f), (0.7f + 0.15f * sin(t * 3)) * full, 0, alpha(PALE, full));
+            m.sprite(SPARK, true, hx, gy, gz, 0.32f * on, t * 0.1f, alpha(WHITE, on * sin(3.14f * run)));
+            m.light(hx, hy + dy * (tip + 0.3f), hz + dz * (tip + 0.3f), 0.5f + 0.55f * full, GOLD, 0.8f * on);
+            if (full > 0) m.sprite(SPARK, true, hx, hy + dy * (tip + 0.45f), hz + dz * (tip + 0.45f), (0.7f + 0.15f * sin(t * 3)) * full, 0, alpha(PALE, full));
             for (int i = 0; i < 12; i++) {                               // threads of sky wind into the point
                 float e = (t - 0.5f - i * 0.75f) / 6;
                 if (e <= 0 || e >= 1) continue;
                 for (int q = 0; q <= 7; q++) {
                     float g = clamp(e * 1.25f - q * 0.045f), r = 2.3f * (1 - g) * (1 - g), a = i * 2.4f + 4.2f * g, u = tip + 0.3f + 1.9f * (1 - g) * (rnd(i, 1) - 0.2f), v = sin(a) * r;
-                    m.point(X + cos(a) * r, hy + dy * u + uy * v, hz + dz * u + uz * v, 0.10f * (1 - q / 7f), alpha(i % 3 == 0 ? GOLD : i % 3 == 1 ? ICE : AZURE, sin(3.14f * Math.min(1, e * 1.1f)) * (1 - q / 9f)));
+                    m.point(hx + cos(a) * r, hy + dy * u + uy * v, hz + dz * u + uz * v, 0.10f * (1 - q / 7f), alpha(i % 3 == 0 ? GOLD : i % 3 == 1 ? ICE : AZURE, sin(3.14f * Math.min(1, e * 1.1f)) * (1 - q / 9f)));
                 }
                 m.ribbon(RIBBON, true, 0.7f, -t * 0.05f);
             }
@@ -96,8 +70,7 @@ final class BreachOfHeaven {
             float in = ease((t - 4 - i * 1.7f) / 3), go = clamp((loose - 0.3f - i * 0.35f) / (6 + i));
             if (in <= 0 || go >= 1) continue;
             float d = 1.15f + 0.72f * i, r = (0.62f + 0.24f * i) * in * (1 + 0.7f * ease(go)), lock = 1 - smooth((t - 9) / 4), turn = (i % 2 == 0 ? 1 : -1) * (0.35f * i + lock * 1.6f + 1.2f * go), a = in * (1 - go) * (1 - go) * (loose > 0 ? 0.75f : 0.95f);
-            m.sign(SIGN_SKY, true, X, hy + dy * d, hz + dz * d, 0, dy, dz, r, turn, alpha(i % 2 == 0 ? GOLD : AZURE, a));
-            m.sign(SIGN_SKY, true, X, hy + dy * (d + 0.06f), hz + dz * (d + 0.06f), 0, dy, dz, r * 0.52f, -turn * 1.6f, alpha(i % 2 == 0 ? ICE : GOLD, 0.8f * a));
+            m.sigil(SIGIL_HEAVEN, hx, hy + dy * d, hz + dz * d, 0, dy, dz, r, turn, 0.07f, clamp((t - 4 - i * 1.7f) / 3.4f), go, alpha(i % 2 == 0 ? GOLD : AZURE, a), alpha(i % 2 == 0 ? ICE : GOLD, 0.9f * a));
         }
     }
 
@@ -182,164 +155,117 @@ final class BreachOfHeaven {
         }
     }
 
-    // ------------------------------------------------------------------ the rift
-    /** When the thread shuts it at f along its length: both ends first, the middle last. */
-    private static float shut(float f) { return 33 + 7 * (1 - Math.abs(2 * f - 1)); }
+    // ------------------------------------------------------------------ heaven opens
+    private static float open(float t) { return ease((t - OPEN) / 9); }
+    private static float fold(float t) { return smooth((t - FOLD) / 6); }
 
-    private static void place(float t) {
-        for (int i = 0; i <= N; i++) {
-            float f = ALONG[i], z = mix(NEAR, FAR, f), up = smooth((t - pass(z) - 0.6f) / 6), grow = ease((t - pass(z) - 1.2f) / 8), close = smooth((t - shut(f)) / 3), jag = 0.3f + 0.7f * grow, wide = 1.12f * grow * (1 - close), off = 0.5f * OFF[i] * jag;
-            RX[i] = X; QY[i] = mix(Y, 4.55f + 0.35f * sin(f * 3.14f), up); RZ[i] = z;
-            TOP[i] = wide * HIGH[i] + off; LOW[i] = wide * DOWN[i] - off; QW[i] = wide * CALM[i];
+    /**
+     * The clouds round the eye. Three rings of heaped cloud, each turning at its own pace: dark and low outside, white in the middle, golden where the light of the opening falls on them. They are drawn from the far side to the near one,
+     * so they lie over each other like real ones, and they stand up from the plane of the eye, so it has depth from every side.
+     */
+    private static void clouds(MagicMesh m, float t) {
+        float open = open(t), fold = fold(t), on = smooth((t - OPEN) / 3) * (1 - smooth((t - 42) / 3.6f));
+        if (on <= 0) return;
+        float flat = flat(m);
+        for (int k = 0; k < 2; k++) {                                       // haze that binds the heaps together
+            for (int q = 0, n = m.some(16, 8); q < n; q++) { float a = TAU * q / n, r = (WIDE + (k == 0 ? 1.7f : 0.8f)) * (0.22f + 0.78f * open) * (1 - 0.8f * fold), h = fold * TALL * 0.75f, d = sin(a) * r; m.sprite(SOFT, false, X + cos(a) * r, ty(h, d), tz(h, d), (k == 0 ? 2.0f : 1.4f) * (0.4f + 0.6f * open) * (1 - 0.6f * fold), 0, alpha(k == 0 ? DUSK : MILK, (k == 0 ? 0.42f : 0.5f) * on)); }
         }
-        for (int i = 0; i <= N; i++) {
-            int a = Math.max(0, i - 2), b = Math.min(N, i + 2);
-            float dx = RX[b] - RX[a], dy = QY[b] - QY[a], dz = RZ[b] - RZ[a], vx = ex - RX[i], vy = ey - QY[i], vz = ez - RZ[i], l = (float) Math.sqrt(vx * vx + vy * vy + vz * vz) + 1e-4f;
-            VX[i] = vx / l; VY[i] = vy / l; VZ[i] = vz / l;
-            float x = dy * VZ[i] - dz * VY[i], y = dz * VX[i] - dx * VZ[i], z = dx * VY[i] - dy * VX[i];
-            l = (float) Math.sqrt(x * x + y * y + z * z) + 1e-4f;
-            SX[i] = x / l; SY[i] = y / l; SZ[i] = z / l;
-        }
-    }
-
-    /** A point on an edge of the rift for the next ribbon: {@code side} 1 or -1, {@code more} past the edge, {@code near} towards you. */
-    private static void at(MagicMesh m, int i, float side, float more, float near, float half, int argb) {
-        float w = (side > 0 ? TOP[i] : LOW[i]) * side + more;
-        m.point(RX[i] + SX[i] * w + VX[i] * near, QY[i] + SY[i] * w + VY[i] * near, RZ[i] + SZ[i] * w + VZ[i] * near, half, argb);
-    }
-
-    /** A point of its calm middle line. */
-    private static void calm(MagicMesh m, int i, float near, float half, int argb) { m.point(RX[i] + VX[i] * near, QY[i] + VY[i] * near, RZ[i] + VZ[i] * near, half, argb); }
-
-    private static void rift(MagicMesh m, float t) {
-        float end = 1 - smooth((t - 43) / 2.6f);
-        for (int i = 0; i <= N; i += 2) calm(m, i, -1.2f, 0.5f + QW[i] * 2.6f, alpha(AZURE, 0.42f * end * seen(i, t)));      // blue air round it
-        m.ribbon(SOFT, true, 1, 0);
-        for (int i = 0; i <= N; i++) calm(m, i, -0.75f, QW[i] * 2.1f + 0.3f * Math.min(1, QW[i] * 4), alpha(blend(AMBER, DEEP, 0.5f + 0.5f * sin(i * 0.5f)), 0.6f * end));   // its torn, burning lip
-        m.ribbon(FLAME, true, 4, t * 0.02f);
-        for (int k = -1; k <= 1; k += 2) {                                   // the sky behind the sky: firm, so it hides what is behind it. Two bands, each with one jagged edge, so that all of it lies in one plane
-            for (int i = 0; i <= N; i++) { float c = QW[i] * 0.45f * k; m.point(RX[i] + SX[i] * c - VX[i] * 0.3f, QY[i] + SY[i] * c - VY[i] * 0.3f, RZ[i] + SZ[i] * c - VZ[i] * 0.3f, Math.max(0, (k > 0 ? TOP[i] : LOW[i]) - QW[i] * 0.45f) * Math.min(1, QW[i] * 5), blend(NIGHT, DEEP, 0.3f * CALM[i])); }
-            m.ribbon(MOON, false, 5, t * 0.004f);
-        }
-        for (int k = 0; k < 3; k++) {                                       // slow clouds of stars in it and one river of pale gold
-            for (int i = 0; i <= N; i++) calm(m, i, 0.05f + 0.03f * k, QW[i] * (k == 0 ? 1.25f : k == 1 ? 0.95f : 0.55f), alpha(k == 0 ? DEEP : k == 1 ? AZURE : PALE, k == 0 ? 0.75f : k == 1 ? 0.42f : 0.42f));
-            m.ribbon(k == 2 ? RIBBON : FLAME, true, k == 2 ? 2 : 3 + k, k == 1 ? t * 0.012f : -t * 0.016f);
-        }
-        for (int i = 0; i <= N; i++) calm(m, i, 0.12f, QW[i] * 0.95f, alpha(blend(PALE, GOLD, 0.35f), 0.46f));
-        m.ribbon(SOFT, true, 0, 0.5f);
-        for (int s = -1; s <= 1; s += 2) {                                  // the two edges, white hot
-            for (int i = 0; i <= N; i++) at(m, i, s, 0, 0.1f, 0.10f, alpha(blend(GOLD, AMBER, 0.55f), 0.8f * end * seen(i, t)));
-            m.ribbon(RIBBON, true, 5, t * 0.03f * s);
-            for (int i = 0; i <= N; i++) at(m, i, s, 0, 0.12f, 0.02f, alpha(WHITE, end * seen(i, t)));
-            m.ribbon(SOFT, true, 0, 0.5f);
-        }
-        for (int i = 2; i < N - 1; i += 2) {                                 // cracks run on from its corners
-            float g = ease((t - pass(RZ[i]) - 4) / 5) * (1 - smooth((t - shut(i / (float) N) + 2) / 3)), s = i % 4 == 0 ? 1 : -1, l = (0.5f + 0.8f * rnd(i, 51)) * g;
-            if (g <= 0) continue;
-            for (int q = 0; q <= 3; q++) { float o = l * q / 3f, lean = (q % 2 == 0 ? 0.12f : -0.1f) * q; float w = (s > 0 ? TOP[i] : LOW[i]) * s + o * s; m.point(RX[i] + SX[i] * w + VX[i] * 0.1f, QY[i] + SY[i] * w + VY[i] * 0.1f, RZ[i] + SZ[i] * w + lean + o * 0.5f * (rnd(i, 52) - 0.5f), 0.09f * (1 - q / 3.3f), alpha(q < 2 ? PALE : GOLD, g)); }
-            m.ribbon(RIBBON, true, 0.8f, i * 0.3f);
-        }
-        for (int k = 0, n = m.some(34, 12); k < n; k++) {                     // stars
-            int i = 2 + (int) (rnd(k, 61) * (N - 3));
-            float side = (rnd(k, 62) - 0.5f) * 2.1f, w = QW[i], tw = 0.55f + 0.45f * sin(t * (0.3f + 0.4f * rnd(k, 63)) + k);
-            if (w < 0.12f) continue;
-            m.sprite(SPARK, true, RX[i] + SX[i] * w * side + VX[i] * 0.14f, QY[i] + SY[i] * w * side + VY[i] * 0.14f, RZ[i] + SZ[i] * w * side + VZ[i] * 0.14f, (0.12f + 0.26f * rnd(k, 64) * rnd(k, 65)) * (0.7f + 0.5f * tw), 0, alpha(k % 3 == 0 ? PALE : ICE, tw));
-        }
-    }
-
-    /** The tear runs along behind the arrow. */
-    private static float seen(int i, float t) { return clamp((t - pass(RZ[i])) / 1.5f); }
-
-    /** Golden thread crosses the rift from both ends to the middle and pulls it shut; a spark for every stitch. */
-    private static void thread(MagicMesh m, float t) {
-        float end = 1 - smooth((t - 42.5f) / 2.5f);
-        if (t < 29 || end <= 0) return;
-        for (int s = 0; s < 2; s++) {
-            int last = -1;
-            for (int k = 0; k <= N / 2; k++) {
-                int i = s == 0 ? k : N - k;
-                if (t < shut(i / (float) N) - 3.5f) break;
-                at(m, i, k % 2 == 0 ? 1 : -1, (k % 2 == 0 ? 1 : -1) * 0.2f * end, 0.2f, 0.06f, alpha(GOLD, end));
-                last = i;
+        for (int k = 0; k < 3; k++) {
+            int n = m.some(k == 0 ? 20 : k == 1 ? 24 : 26, 11);
+            float far = (float) Math.atan2(m.eye(2) - END, m.eye(0) - X) + 3.1416f, spin = t * (0.012f + 0.004f * k);
+            for (int i = 0; i < n; i++) {
+                float a = far + (i % 2 == 0 ? 1 : -1) * 3.1416f * ((i + 1) / 2) / (n / 2f), own = a - spin;      // the places stay sorted; what is there comes round with the turn
+                float r1 = 0.5f + 0.5f * sin(own * 5 + k * 2), r2 = 0.5f + 0.5f * sin(own * 8 + 1.7f + k), r3 = 0.5f + 0.5f * sin(own * 3 + k * 4.1f), lit = 1 - flat * (0.5f - 0.5f * cos(a - far));      // from outside you see the unlit back of the near side
+                float r = (WIDE + (k == 0 ? 1.75f : k == 1 ? 0.85f : 0.2f) + 0.45f * (r1 - 0.5f)) * (0.22f + 0.78f * open) * (1 - 0.8f * fold), h = (k == 0 ? -0.12f : k == 1 ? 0.22f : 0.05f) + 0.5f * (r2 - 0.4f) + fold * TALL * 0.75f, c = cos(a) * r, d = sin(a) * r;
+                float half = (k == 0 ? 1.35f : k == 1 ? 1.1f : 0.8f) * (0.62f + 0.65f * r3) * (0.45f + 0.55f * open) * (1 - 0.6f * fold);
+                int col = k == 0 ? blend(SHADE, DUSK, r2) : k == 1 ? blend(MILK, SHADE, 0.2f + 0.4f * r1 + 0.25f * (1 - lit)) : blend(blend(SHADE, MILK, 0.55f + 0.45f * lit), 0xFFFFD890, (0.4f + 0.6f * r1) * lit);
+                m.sprite(CLOUD, false, X + c, HIGH + NY * h - NZ * d, END + NZ * h + NY * d, half, own * 2 + k, alpha(col, on * (k == 0 ? 0.72f : k == 1 ? 0.85f : 0.8f)));
             }
-            m.ribbon(RIBBON, true, 3, -t * 0.06f);
-            if (last >= 0) { float w = last % 2 == 0 ? TOP[last] + 0.2f : -LOW[last] - 0.2f; m.sprite(SPARK, true, RX[last] + SX[last] * w, QY[last] + SY[last] * w, RZ[last] + SZ[last] * w, 0.8f * end, t * 0.2f, alpha(WHITE, end)); }
         }
-        for (int k = 0, n = m.some(30, 12); k < n; k++) {                      // sparks jump off the seam where it closes
-            float f = rnd(k, 71), e = (t - shut(f) - 1) / (5 + 2 * rnd(k, 72));
+    }
+
+    /** 1 = you see the eye from the side, 0 = you stand under it. */
+    private static float flat(MagicMesh m) { float s = sq(m.eye(0) - X) + sq(m.eye(2) - END); return (float) Math.sqrt(s / (s + sq(m.eye(1) - HIGH) + 0.01f)); }
+    private static float sq(float x) { return x * x; }
+    /** A place in the tower: {@code h} up its axis, {@code c, d} across it. */
+    private static float ty(float h, float d) { return HIGH + NY * h - NZ * d; }
+    private static float tz(float h, float d) { return END + NZ * h + NY * d; }
+
+    /** The tower in the eye: five sigils over each other, each smaller and higher than the last, thin pillars of light between them and a star at the top. It folds up into that star. */
+    private static void gate(MagicMesh m, float t) {
+        float fold = fold(t), star = smooth((t - OPEN) / 3) * (1 - smooth((t - 43.6f) / 2.2f)), glow = open(t) * (1 - fold), under = 1 - 0.65f * flat(m);
+        for (int q = 0, n = m.some(14, 8); q < n; q++) { float a = TAU * q / n, r = WIDE * (0.2f + 0.78f * open(t)) * (1 - 0.8f * fold), h = 0.05f + fold * TALL * 0.8f, d = sin(a) * r; m.sprite(SOFT, true, X + cos(a) * r, ty(h, d), tz(h, d), 1.0f, 0, alpha(AMBER, 0.2f * star * under)); }      // the lit rim of the clouds
+        for (int i = 0; i < 5; i++) {
+            float in = clamp((t - OPEN - 1 - 1.3f * i) / 5), up = smooth((t - FOLD + 0.5f - i * 0.35f) / 5), h = TALL * (0.02f + i * 0.215f) + (TALL - TALL * (0.02f + i * 0.215f)) * up, r = WIDE * (0.93f - 0.185f * i) * (0.75f + 0.25f * ease(in)) * (1 - up * up);
+            if (in <= 0 || up >= 1) continue;
+            m.sigil(SIGIL_HEAVEN, X, ty(h, 0), tz(h, 0), 0, NY, NZ, r, (i % 2 == 0 ? 1 : -1) * (t * (0.018f + 0.006f * i) + 0.4f * i), 0.1f, in, 0, alpha(i % 2 == 0 ? GOLD : PALE, 0.95f), alpha(i % 2 == 0 ? PALE : GOLD, i < 3 ? 0 : 0.95f));
+        }
+        for (int i = 0; i < 8; i++) {                                           // the pillars, from the wide ring to the star
+            float a = TAU * i / 8 + t * 0.012f, on = clamp((t - OPEN - 4) / 5) * (1 - smooth((t - FOLD) / 4));
+            if (on <= 0) break;
+            for (int q = 0; q <= 5; q++) { float f = q / 5f, r = WIDE * 0.88f * (1 - f) * (1 - 0.25f * f), h = TALL * f; m.point(X + cos(a) * r, ty(h, sin(a) * r), tz(h, sin(a) * r), 0.04f, alpha(blend(AMBER, GOLD, f), on * 0.55f * clamp(on * 6 - 5 * (1 - f)))); }
+            m.ribbon(RIBBON, true, 1, -t * 0.03f);
+        }
+        for (int q = 0; q <= 4; q++) { float f = q / 4f; m.ring(TALL * f, WIDE * 0.86f * (1 - f) * (1 - 0.25f * f) * (1 - fold) + 0.02f, alpha(blend(AMBER, GOLD, f), 0.24f * glow)); }
+        m.turned(SOFT, true, X, HIGH, END, 0, NY, NZ, 16, 0, 0, 0.5f, 0.5f, 0, CORE);      // the light standing in it
+        float x = X, y = ty(TALL, 0), z = tz(TALL, 0), beat = 1 + 0.08f * sin(t * 0.9f), last = sin(3.1416f * smooth((t - 41) / 4.8f));
+        m.sign(SOFT, true, X, ty(0.4f, 0), tz(0.4f, 0), 0, NY, NZ, WIDE * 1.05f, 0, alpha(PALE, 0.3f * glow * under));      // the brightness behind the opening
+        m.light(x, y, z, (1.5f + 1.2f * last) * beat, GOLD, star);
+        m.sprite(SPARK, true, x, y, z, (1.1f * star + 2.4f * last) * beat, 0, alpha(PALE, star));
+        for (int i = 0, n = m.some(18, 8); i < n; i++) {                         // sparks go up with it at the end
+            float e = (t - FOLD - 5 * rnd(i, 21)) / 5;
             if (e <= 0 || e >= 1) continue;
-            int i = Math.round(f * N);
-            float a = rnd(k, 73) * 6.283f, v = 1.3f * ease(e) * (0.4f + rnd(k, 74)), x = RX[i] + cos(a) * v, y = QY[i] + sin(a) * v * 0.7f - 1.8f * e * e, d = 0.16f + 0.2f * (1 - e);
-            m.streak(SPARK, true, x, y, RZ[i] + (rnd(k, 75) - 0.5f) * v, cos(a) * d, sin(a) * d - 0.4f * e, 0, 0.12f * (1 - e * 0.6f), alpha(GOLD, 0.6f * (1 - e) * end), alpha(PALE, (1 - e) * end));
+            float a = rnd(i, 22) * TAU + 2.5f * e, r = WIDE * (0.4f + 0.7f * rnd(i, 23)) * (1 - e) * (1 - e), h = TALL * smooth(e);
+            m.sprite(SPARK, true, X + cos(a) * r, ty(h, sin(a) * r), tz(h, sin(a) * r), 0.28f * sin(3.1416f * e), a, alpha(i % 2 == 0 ? PALE : GOLD, 1));
         }
     }
 
-    // ------------------------------------------------------------------ what falls out of it
-    private static void curtains(MagicMesh m, float t) {
-        for (int k = 0; k < 11; k++) {
-            int i = 3 + k * 2;
-            float on = smooth((t - pass(RZ[i]) - 5) / 6) * (1 - smooth((t - shut(i / (float) N) + 4) / 5)) * (0.65f + 0.35f * sin(t * 0.17f + k * 1.9f));
-            if (on <= 0.02f) continue;
-            float fall = ease((t - pass(RZ[i]) - 5) / 8), foot = mix(QY[i], 0.05f, fall);
-            for (int o = 0; o < 2; o++) {                                      // a soft veil, and brighter folds in it
-              for (int q = 0; q <= 5; q++) {
-                float f = q / 5f, y = mix(QY[i] - LOW[i] * 0.92f, foot, f);
-                m.point(RX[i] + 0.22f * f * sin(t * 0.11f + k + f * 2), y, RZ[i] + 0.3f * f * sin(t * 0.08f + k * 1.3f + f * 2.4f), (o == 0 ? 0.95f : 0.42f) + 0.25f * f, alpha(blend(PALE, AZURE, f * 1.7f), on * (o == 0 ? 0.34f - 0.26f * f : 0.56f - 0.48f * f) * (q == 5 ? 0 : q == 0 ? 0.3f : 1)));
-              }
-              if (o == 0) m.ribbon(SOFT, true, 0, 0.5f); else m.ribbon(FLAME, true, 0.35f, k * 0.17f - t * 0.006f);
-            }
-        }
-        float on = span(t, 19, 26, 34, 42);
-        if (on > 0) {
-            for (int q = 0; q <= 4; q++) m.point(X, 0.05f, mix(NEAR, FAR, q / 4f), 1.7f, alpha(blend(AZURE, GOLD, 0.35f), 0.4f * on));
-            m.blade(SOFT, true, 1, 0, 1, 0, 0);
-        }
-    }
-
-    private static void spears(MagicMesh m, float t) {
-        for (int i = 0; i < 12; i++) {
-            float z = 3.2f + 0.74f * i, x = X + (i % 2 == 0 ? 0.55f : -0.55f) + (rnd(i, 81) - 0.5f) * 0.9f, t0 = 20.5f + 0.85f * i + 0.5f * rnd(i, 82), e = (t - t0) / 2.6f, l = 1.9f + 0.7f * rnd(i, 83);
-            if (e <= 0) continue;
-            float gone = smooth((t - t0 - 6.5f) / 4), sx = (rnd(i, 84) - 0.5f) * 0.2f, sz = -0.16f, k = Math.min(1, e), y = mix(4.0f, 0, k * k), on = Math.min(1, e * 3) * (1 - gone);      // the point; the shaft stands along sx, 1, sz
-            float bx = x + sx * y, bz = z + sz * y, hum = e > 1 ? 0.06f * sin(t * 5) * (1 - clamp(e - 1)) : 0;
-            if (gone < 1) {
-                float from = l * gone;
-                float low = Math.min(4.5f, y + Math.max(0.45f, from)), high = Math.min(4.55f, y + l * (1 + 0.6f * gone)), tail = Math.min(4.6f, high + (e < 1 ? 1.4f : 0.15f));
-                for (int q = 0; q < 2 && high > low; q++) {                    // the shaft, and the light it drags down with it
-                    m.point(bx + sx * low, low, bz + sz * (low - y), q == 0 ? 0.075f : 0.025f, alpha(q == 0 ? GOLD : WHITE, on));
-                    m.point(bx + sx * (high - y) + hum, high, bz + sz * (high - y), q == 0 ? 0.065f : 0.02f, alpha(q == 0 ? AMBER : PALE, on));
-                    m.point(bx + sx * (tail - y) + hum, tail, bz + sz * (tail - y), 0.03f, alpha(AZURE, 0.5f * on));
-                    m.ribbon(RIBBON, true, 1, t * 0.08f + i * 0.3f);
+    /** Light falls through the opening in shafts: from the star, through the eye, down to the ground; each breathes for itself. */
+    private static void shafts(MagicMesh m, float t) {
+        float down = ease((t - OPEN - 4) / 7), end = 1 - smooth((t - FOLD + 1) / 4);
+        if (down <= 0 || end <= 0) return;
+        for (int i = 0; i < 9; i++) {
+            float a = i * 2.4f + t * 0.006f, q = i == 0 ? 0 : 0.35f + 0.5f * rnd(i, 31), c = cos(a) * WIDE * q, d = sin(a) * WIDE * q, y0 = ty(0.3f, d), z0 = tz(0.3f, d), gx = X + c * 1.25f, gz = END + d * 1.7f, breath = 0.6f + 0.4f * sin(t * (0.13f + 0.05f * rnd(i, 32)) + i * 1.9f);
+            for (int k = 0; k < 2; k++) {
+                for (int p = 0; p <= 4; p++) {
+                    float f = p / 4f * down;
+                    m.point(mix(X + c, gx, f), mix(y0, 0.05f, f), mix(z0, gz, f), (k == 0 ? 0.95f : 0.4f) * (0.6f + 0.8f * f), alpha(k == 0 ? blend(PALE, GOLD, 0.3f + 0.5f * f) : WHITE, end * breath * (k == 0 ? 0.24f : 0.3f) * (p == 0 ? 0.2f : p == 4 ? 0 : 1 - 0.6f * f)));
                 }
-                if (y + l < 4.4f) for (int v = -1; v <= 1; v += 2) {                              // two feathers at its end
-                    m.point(bx + sx * l * 0.72f + hum, y + l * 0.72f, bz + sz * l * 0.72f, 0.06f, alpha(GOLD, on)); m.point(bx + sx * l + hum + 0.16f * v, y + l * 1.02f, bz + sz * l + 0.12f * v, 0.1f, alpha(ICE, on));
-                    m.ribbon(LEAF, true, 1, 0);
-                }
-                m.shard(bx + sx * 0.7f, y + 0.7f, bz + sz * 0.7f, -sx * 0.75f, -0.75f, -sz * 0.75f, 0.14f * (1 - gone), i, alpha(GOLD, on));
+                m.ribbon(SOFT, true, 0, 0.5f);
             }
-            float h = (t - t0 - 2.4f) / 8;
-            if (h > 0 && h < 1) {
-                m.sprite(SPARK, true, x, 0.35f, z, 1.5f * (1 - h) * (1 - h), 0, alpha(PALE, 1 - h));
-                m.sprite(SOFT, true, x, 0.3f, z, 1.1f, 0, alpha(GOLD, 0.45f * (1 - h)));
-                m.wave(x, 0.06f, z, 0, 1, 0, 1.25f, h, i % 2 == 0 ? GOLD : ICE);
-                for (int q = 0; q < 4; q++) { float a = q * 1.571f + i, r = 0.9f * ease(h); m.streak(SPARK, true, x + cos(a) * r, 0.1f + 2.2f * h * (1 - h) * (0.5f + rnd(i * 4 + q, 85)), z + sin(a) * r, cos(a) * 0.12f, 0.24f * (1 - 2 * h), sin(a) * 0.12f, 0.09f, alpha(AMBER, 1 - h), alpha(PALE, 1 - h)); }
-            }
+            if (i % 3 == 0) m.sign(SOFT, true, gx, 0.05f, gz, 0, 1, 0, 1.5f, 0, alpha(GOLD, 0.3f * end * breath * down));
         }
     }
 
-    private static void feathers(MagicMesh m, float t) {
-        for (int k = 0, n = m.some(26, 12); k < n; k++) {
-            float f = 0.08f + 0.84f * rnd(k, 91), e = t - 23 - 14 * rnd(k, 92);
-            if (e <= 0) continue;
-            int i = Math.round(f * N);
-            float a = t * 0.16f + k * 2.1f, on = Math.min(1, e / 3) * (1 - smooth((t - 40.5f) / 5)), y = QY[i] - 0.3f - e * (0.09f + 0.06f * rnd(k, 93)) - 0.12f * Math.abs(sin(a)), s = 0.75f * sin(a), l = (0.7f + 0.35f * rnd(k, 94)) * (0.3f + 0.7f * on);
-            if (y < 0.1f) continue;
-            float x = RX[i] + (rnd(k, 95) - 0.5f) * 1.8f + s * 0.5f, z = RZ[i] + s * 0.4f, tilt = 1.1f * cos(a), wide = (0.10f + 0.04f * rnd(k, 96)) * on;
-            for (int q = 0; q <= 4; q++) {                                    // a slim plume that bends as it rocks down
-                float g = q / 4f - 0.5f, b = tilt * (1 - 0.35f * g);
-                m.point(x, y + cos(b) * g * l, z + sin(b) * g * l, wide * (q == 0 ? 0.35f : q == 4 ? 0.5f : 1), alpha(blend(k % 3 == 0 ? AZURE : AMBER, k % 3 == 0 ? ICE : PALE, g + 0.5f), 0.55f + 0.3f * on));
+    /** Arrows of light, from the eye fanned out over the whole line; the volley runs from the archer outward. A small sigil opens where each goes in. */
+    private static void rain(MagicMesh m, float t) {
+        for (int i = 0, n = m.some(26, 14); i < n; i++) {
+            float f = (i + rnd(i, 81) * 0.8f) / n, gz = mix(NEAR, FAR, f), gx = X + (i % 2 == 0 ? 1 : -1) * (0.15f + 0.95f * rnd(i, 82)), born = 23.5f + 11.5f * f + 1.5f * rnd(i, 83), e = (t - born) / 3.2f, gone = smooth((t - born - 5.4f) / 3);
+            if (e <= 0 || gone >= 1) { if (e > 0) hit(m, t, i, gx, gz, born + 2.9f); continue; }
+            float a = rnd(i, 84) * TAU, r = WIDE * 0.7f * rnd(i, 85), sx = X + cos(a) * r, sy = ty(0, sin(a) * r), sz = tz(0, sin(a) * r), dx = gx - sx, dy = -sy, dz = gz - sz, l = (float) Math.sqrt(dx * dx + dy * dy + dz * dz), k = Math.min(1, e * e * 0.35f + e * 0.65f), on = Math.min(1, e * 4) * (1 - gone);
+            dx /= l; dy /= l; dz /= l;
+            float s = l * k - 0.1f, x = sx + dx * s, y = sy + dy * s, z = sz + dz * s, tail = Math.min(s, e < 1 ? 1.5f + 2.4f * e : 1.35f + 2.2f * (1 - clamp((e - 1) * 1.6f)));
+            for (int q = 0; q < 2; q++) {                                        // its trail, gold round white
+                m.point(x - dx * tail, y - dy * tail, z - dz * tail, 0.01f, alpha(q == 0 ? AMBER : PALE, 0.35f * on));
+                m.point(x - dx * tail * 0.4f, y - dy * tail * 0.4f, z - dz * tail * 0.4f, q == 0 ? 0.09f : 0.028f, alpha(q == 0 ? GOLD : WHITE, 0.8f * on));
+                m.point(x, y, z, q == 0 ? 0.11f : 0.04f, alpha(q == 0 ? GOLD : WHITE, on));
+                m.ribbon(RIBBON, true, 1, -t * 0.1f + i * 0.3f);
             }
-            m.ribbon(LEAF, true, 1, 0);
+            m.point(x - dx * 0.55f, y - dy * 0.55f, z - dz * 0.55f, 0.13f, alpha(GOLD, on)); m.point(x + dx * 0.12f, y + dy * 0.12f, z + dz * 0.12f, 0.13f, alpha(WHITE, on)); m.ribbon(LEAF, true, 1, 0);      // the head
+            for (int v = -1; v <= 1; v += 2) {                                     // two feathers of light at the nock
+                m.point(x - dx * 1.0f, y - dy * 1.0f, z - dz * 1.0f, 0.05f, alpha(PALE, on)); m.point(x - dx * 1.45f + 0.17f * v, y - dy * 1.45f, z - dz * 1.45f + 0.1f * v, 0.09f, alpha(i % 3 == 0 ? ICE : GOLD, on)); m.ribbon(LEAF, true, 1, 0);
+            }
+            hit(m, t, i, gx, gz, born + 2.9f);
         }
+    }
+
+    private static void hit(MagicMesh m, float t, int i, float x, float z, float at) {
+        float h = (t - at) / 9;
+        if (h <= 0 || h >= 1) return;
+        float pop = (1 - h) * (1 - h);
+        m.sprite(SPARK, true, x, 0.35f, z, 1.25f * pop * pop, 0, alpha(PALE, 1 - h));
+        m.sprite(SOFT, true, x, 0.25f, z, 0.9f, 0, alpha(GOLD, 0.45f * (1 - h)));
+        m.sign(SIGIL_HEAVEN, true, x, 0.06f + 0.004f * (i % 5), z, 0, 1, 0, 0.35f + 0.55f * ease(h * 3), i + h * (i % 2 == 0 ? 1.2f : -1.2f), alpha(i % 3 == 0 ? ICE : GOLD, 1 - smooth((h - 0.35f) / 0.65f)));
+        for (int q = 0; q < 3; q++) { float a = q * 2.094f + i, r = 0.9f * ease(h); m.streak(SPARK, true, x + cos(a) * r, 0.1f + 2.4f * h * (1 - h) * (0.5f + rnd(i * 4 + q, 86)), z + sin(a) * r, cos(a) * 0.12f, 0.24f * (1 - 2 * h), sin(a) * 0.12f, 0.08f, alpha(AMBER, 1 - h), alpha(PALE, 1 - h)); }
     }
 }

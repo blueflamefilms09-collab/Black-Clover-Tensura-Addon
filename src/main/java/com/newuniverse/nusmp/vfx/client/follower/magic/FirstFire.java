@@ -70,9 +70,9 @@ final class FirstFire {
         float blink = open * (1 - 0.55f * span(t, 21, 22.5f, 23, 25)), h = 1.05f * (1 + 0.55f * ease(burst)), y = 1.55f, z = 1.75f + 0.5f * burst;
         m.sprite(SOFT, true, 0, y, z, 1.1f * h * open, 0, alpha(VIOLET, 0.35f * on * open));
         m.point(0, y + h * blink, z, h, alpha(GOLD, 0.82f * on)); m.point(0, y - h * blink, z, h, alpha(ORANGE, 0.82f * on));
-        m.blade(SIGN_DRAGON, true, 1, 0, 1, 0, 0);
+        m.blade(SIGIL_DRAGON, true, 1, 0, 1, 0, 0);
         m.sprite(SPARK, true, 0, y, z, 0.5f * open * on, 0, alpha(WHITE, 0.6f * on * open));
-        m.sign(SIGN_DRAGON, true, 0, y, z + 0.7f, 0, 0, 1, 0.6f * h * open, -t * 0.06f, alpha(VIOLET, 0.85f * on * open));
+        m.sigil(SIGIL_DRAGON, 0, y, z + 0.7f, 0, 0, 1, 0.66f * h, -t * 0.06f, 0.12f, clamp((t - 9) / 9), burst, alpha(VIOLET, 0.95f), alpha(ORANGE, 0.8f));
     }
 
     /** The streaming heart of it: three turned cones, the burning picture racing outward. */

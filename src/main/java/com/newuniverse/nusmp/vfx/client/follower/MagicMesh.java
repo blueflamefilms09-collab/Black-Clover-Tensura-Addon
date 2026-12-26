@@ -9,7 +9,10 @@ public final class MagicMesh {
     public static final int MAX_QUADS = 2600;
     /** The pictures, textures/particle/magic_*.png. {@link #SOFT} is the plain round light and is not burnt away; {@link #MOON} and {@link #MOON_FACE} are firm surfaces ({@link #firm}): drawn first and hide what is behind them. */
     public static final int FLAME = 0, STREAK = 1, RIBBON = 2, SMOKE = 3, LICK = 4, SPARK = 5, SOFT = 6, SIGN_SUN = 7, SIGN_DRAGON = 8, SIGN_TREE = 9, SIGN_SKY = 10, SIGN_LOTUS = 11, CRACK = 12, LEAF = 13, MOON = 14, MOON_FACE = 15;
-    public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face"};
+    /** The casting sigils, one figure for each school (see {@link #sigil}), a heap of cloud, a spiral galaxy from above, and northern light (it stands up along {@code u}, for {@link #blade}). */
+    public static final int SIGIL_HEAVEN = 16, SIGIL_ECLIPSE = 17, SIGIL_DRAGON = 18, SIGIL_NATURE = 19, SIGIL_DAWN = 20, SIGIL_VOID = 21, SIGIL_FROST = 22, SIGIL_STORM = 23, SIGIL_BOOK = 24, CLOUD = 25, GALAXY = 26, AURORA = 27;
+    public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face",
+        "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora"};
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
     /** The firm pictures: drawn first, without light, and they hide what is behind them. */
@@ -27,7 +30,7 @@ public final class MagicMesh {
     public int places = -1;
 
     private float ex, ey, ez, rx, ry, rz, ux, uy, uz, fade, detail;
-    private float target, rigid, dist, rise;
+    private float target, rigid, dist, rise, held;
     /** The points of the next ribbon (x, y, z, half width, colour), or the rings of the next turned body (how far along its axis, radius, colour). */
     private final float[] px = new float[POINTS], py = new float[POINTS], pz = new float[POINTS], pw = new float[POINTS];
     private final int[] pc = new int[POINTS];
@@ -35,8 +38,8 @@ public final class MagicMesh {
     private float lampX, lampY, lampZ, lampEdge;
     private final float[] row = new float[4 * 2 * POINTS];
     private final float[] ring = new float[4 * 1200];
-    private final int[] ringCol = new int[1200];
-    private final float[] fr = new float[9], w = new float[12];
+    private final int[] ringCol = new int[1200], sigilCol = new int[4];
+    private final float[] fr = new float[9], w = new float[12], sigilUv = new float[8];
 
     public int quads() { return count; }
 
@@ -45,12 +48,18 @@ public final class MagicMesh {
         ex = eyeX; ey = eyeY; ez = eyeZ; rx = rightX; ry = rightY; rz = rightZ; ux = upX; uy = upY; uz = upZ;
         this.fade = clamp(fade); this.detail = clamp(detail);
         count = points = 0;
-        target = 0;
+        target = 0; held = -1;
         return this;
     }
 
     /** Stretches the picture's distance to the real one, as {@link FollowerFxMesh} does with the solids. */
     public void reach(float target, float rigid, float dist, float rise) { this.target = target; this.rigid = rigid; this.dist = dist; this.rise = rise; }
+
+    /** What follows is stretched to the real distance as one stiff piece that hangs at {@code z}, so round things stay round. Below 0 = every point for itself again. */
+    public void hold(float z) { held = z; }
+
+    /** Where you stand, in the caster's frame: 0 x, 1 y, 2 z. */
+    public float eye(int axis) { return axis == 0 ? ex : axis == 1 ? ey : ez; }
 
     /** Fewer pieces far away, never under {@code least}. */
     public int some(int n, int least) { return Math.max(least, Math.round(n * detail)); }
@@ -158,6 +167,41 @@ public final class MagicMesh {
         quad(t, light, row, 0, row, 4, row, 8, row, 12, 0, 0, 1, 0, 1, 1, 0, 1, argb, argb, argb, argb);
     }
 
+    /** Where the three rings of a sigil end, as parts of its half width. */
+    private static final float[] BAND = {1f, 0.805f, 0.595f, 0f};
+
+    /**
+     * A casting sigil at a hand, on the ground or before a target: three rings of one picture (the double ring, the script, the figure) that hang {@code depth} apart along the direction and turn against each other.
+     * {@code drawn} 0..1 writes it line by line round the circle, {@code broken} 0..1 lets it fly apart and burn away. 28 to 52 faces; without the figure ({@code inner} clear) 20 to 42.
+     */
+    public void sigil(int t, float x, float y, float z, float nx, float ny, float nz, float half, float turn, float depth, float drawn, float broken, int outer, int inner) {
+        if (half <= 0.01f || drawn <= 0f || broken >= 1f) return;
+        frame(nx, ny, nz);
+        int n = Math.max(6, Math.round((half < 0.8f ? 7 : 10) * (0.5f + 0.5f * detail))) * 2;
+        float flat = 1f / cos((float) Math.PI / n);
+        for (int k = 0; k < 3; k++) {
+            float pen = clamp(drawn * 1.5f - 0.25f * k) * 1.2f, spin = turn * (k == 0 ? 1f : k == 1 ? -0.7f : 1.6f), way = k == 1 ? -1f : 1f, r0 = BAND[k] * flat, r1 = BAND[k + 1] * flat, up = depth * k;
+            int c = k == 0 ? outer : k == 1 ? outer & 0xFF000000 | blend(outer, inner, 0.5f) & 0xFFFFFF : inner, step = k == 2 ? 2 : 1;
+            for (int i = 0; i < n; i += step) {                              // the figure in the middle is a fan, two of its corners to a face
+                float wild = rnd(i + 31 * k, 97), off = broken * broken * (0.25f + 0.55f * wild) * half, lift = up + broken * depth * 2f * (wild - 0.3f), left = clamp(1f - broken * (1f + 0.6f * wild)), g = TAU * (i + step * 0.5f) / n * way + spin;
+                float bx = (fr[3] * cos(g) + fr[6] * sin(g)) * off + fr[0] * lift, by = (fr[4] * cos(g) + fr[7] * sin(g)) * off + fr[1] * lift, bz = (fr[5] * cos(g) + fr[8] * sin(g)) * off + fr[2] * lift;
+                for (int j = 0; j < 4; j++) {
+                    int at = k == 2 ? Math.max(0, j - 1) : j == 0 || j == 3 ? 0 : 1;
+                    float r = k == 2 ? j == 0 ? 0f : r0 : j < 2 ? r0 : r1, a = TAU * (i + at) / n * way, u = cos(a) * r, v = sin(a) * r, C = cos(a + spin) * r * half, S = sin(a + spin) * r * half;
+                    put(row, j * 4, x + bx + fr[3] * C + fr[6] * S, y + by + fr[4] * C + fr[7] * S, z + bz + fr[5] * C + fr[8] * S);
+                    sigilUv[j * 2] = 0.5f + 0.5f * u; sigilUv[j * 2 + 1] = 0.5f + 0.5f * v;
+                    sigilCol[j] = alpha(c, left * (k == 2 && j == 0 ? clamp(pen) : clamp((pen - (i + at) / (float) n) * 5f)));
+                }
+                if ((sigilCol[0] | sigilCol[1] | sigilCol[2] | sigilCol[3]) >>> 24 < 3) continue;
+                quad(t, true, row, 0, row, 4, row, 8, row, 12, sigilUv[0], sigilUv[1], sigilUv[2], sigilUv[3], sigilUv[4], sigilUv[5], sigilUv[6], sigilUv[7], sigilCol[0], sigilCol[1], sigilCol[2], sigilCol[3]);
+            }
+            if (k < 2 && pen > 0f && pen < 1f) {                               // the point that writes it
+                float g = TAU * pen * way + spin, r = (BAND[k] - 0.1f) * half, C = cos(g) * r, S = sin(g) * r;
+                sprite(SPARK, true, x + fr[0] * up + fr[3] * C + fr[6] * S, y + fr[1] * up + fr[4] * C + fr[7] * S, z + fr[2] * up + fr[5] * C + fr[8] * S, 0.12f + 0.16f * half, g, blend(c, 0xFFFFFFFF, 0.6f));
+            }
+        }
+    }
+
     private final float[] net = new float[4 * 640], netUv = new float[2 * 640];
     private final int[] netCol = new int[640];
     private int nodes;
@@ -200,6 +244,12 @@ public final class MagicMesh {
     public void globe(int tex, boolean light, float x, float y, float z, float r, float spin, int argb, int look) {
         for (int i = 0; i <= 5; i++) { float g = 3.1416f * i / 5; ring(-cos(g) * r, Math.max(0.001f, sin(g) * r), argb); }
         turned(tex, light, x, y, z, 0, 1, 0, light ? 10 : 12, 2, 1, 0, spin, 0, look);
+    }
+
+    /** The half of a ball that you can see: its outline is a clean circle from every side. With {@link #MOON} it is firm. */
+    public void orb(int tex, boolean light, float x, float y, float z, float r, float spin, int argb, int look, int sides) {
+        for (int i = 4; i >= 0; i--) { float g = 0.3927f * i; ring(cos(g) * r, Math.max(0.001f, sin(g) * r), argb); }
+        turned(tex, light, x, y, z, ex - x, ey - y, ez - z, sides, 2, 1, 0, spin, 0, look);
     }
 
     /** The light for {@link #LAMP}: where it comes from, where its edge lies (-1 all lit .. 1 all dark) and the colour of the dark side. */
@@ -267,11 +317,13 @@ public final class MagicMesh {
 
     private void warp(float x, float y, float z) {
         w[0] = x; w[1] = y; w[2] = z;
+        float real = z;
+        if (held >= 0f) z = held;
         if (z <= 0f) return;
         if (target > 0f) {
             float room = Math.max(target - rigid, 1.6f);
             w[1] = y + rise * clamp(z / room);
-            w[2] = z + (dist - target) * clamp((z - 1f) / (room - 1f));
+            w[2] = real + (dist - target) * clamp((z - 1f) / (room - 1f));
         } else if (rise != 0f) w[1] = y + rise * z / Math.max(1f, dist);
     }
 

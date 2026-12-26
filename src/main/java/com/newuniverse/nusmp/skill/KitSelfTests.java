@@ -32,6 +32,7 @@ public final class KitSelfTests {
         registered = true;
         SelfTests.register("skill.kit", KitSelfTests::run);
         SelfTests.register("skill.kit.fx", KitSelfTests::effects);
+        SelfTests.register("skill.kit.tree", KitSelfTests::tree);
     }
 
     /** Every move with an effect of its own names a real move, fits its packet (move, length, caster, all four marks) and has its file in the jar. */
@@ -45,6 +46,26 @@ public final class KitSelfTests {
             if (KitSelfTests.class.getResource("/assets/anime_multiverse/follower_fx/" + m.id() + ".fx.gz") == null) return Result.fail(m.id() + " has no effect file");
         }
         return Result.ok(FollowerFx.moves().size() + " follower effects packed and read back");
+    }
+
+    /** The World-Tree Guardian's real tree: grows on solid ground, not twice for one caster, not without ground, and the ground is as it was. It takes itself back (saved) five seconds later. */
+    private static Result tree(MinecraftServer server) {
+        var level = server.overworld();
+        if (!com.newuniverse.nusmp.NUGameRules.followerTrees(level)) return Result.ok("switched off");
+        var foot = level.getSharedSpawnPos().atY(level.getMaxBuildHeight() - 60);
+        if (!level.hasChunksAt(foot.offset(-20, 0, -20), foot.offset(20, 0, 20))) return Result.ok("spawn is not loaded");
+        var caster = new net.minecraft.world.entity.decoration.ArmorStand(level, foot.getX() + 0.5, foot.getY(), foot.getZ() + 0.5 + 4.2);      // looks along +z, so its back is to the spot
+        if (com.newuniverse.nusmp.gacha.FollowerTree.grow(level, caster, 100)) return Result.fail("a tree grew in the air");
+        var ground = new java.util.HashMap<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState>();
+        for (var p : net.minecraft.core.BlockPos.betweenClosed(foot.offset(-1, -1, -1), foot.offset(1, -1, 1))) { ground.put(p.immutable(), level.getBlockState(p)); level.setBlock(p, net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), 2 | 16); }
+        try {
+            if (!com.newuniverse.nusmp.gacha.FollowerTree.grow(level, caster, 100)) return Result.fail("no tree grew on solid ground");
+            if (!level.getBlockState(foot).isAir()) return Result.fail("the plan of the tree was left standing");
+            if (com.newuniverse.nusmp.gacha.FollowerTree.grow(level, caster, 100)) return Result.fail("one caster grew two trees");
+        } finally {
+            ground.forEach((p, s) -> level.setBlock(p, s, 2 | 16));
+        }
+        return Result.ok("one tree planned, saved and on its way");
     }
 
     private static Result run(MinecraftServer server) {

@@ -21,13 +21,13 @@ import java.util.Map;
 public final class FollowerSounds {
     private FollowerSounds() {}
 
-    public static final List<String> SMALL = List.of("bow_draw", "bow_loose", "tree_grow", "tree_vanish");
+    public static final List<String> SMALL = List.of("bow_draw", "bow_loose", "bow_feather_draw", "bow_feather_loose", "bow_void_draw", "bow_void_loose", "bow_veil_draw", "bow_veil_loose", "tree_vanish");
     private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> EVENTS = new LinkedHashMap<>();
 
     /** Before the registers are attached to the mod bus. */
     public static void init() {
         if (!EVENTS.isEmpty()) return;
-        for (FollowerFx.Move m : FollowerFx.moves()) add(m.id());
+        for (FollowerFx.Move m : FollowerFx.moves()) if (!m.id().equals("wtree_the_tree_goes_home")) add(m.id());      // that one is the end of another move and has "tree_vanish"
         SMALL.forEach(FollowerSounds::add);
     }
 

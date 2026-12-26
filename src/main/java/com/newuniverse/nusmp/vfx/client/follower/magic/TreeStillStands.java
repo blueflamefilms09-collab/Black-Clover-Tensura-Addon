@@ -4,42 +4,21 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
-/** The Tree Still Stands: the shield strikes the ground, a tree sign opens and roots of light run out; the World-Tree grows up behind as a hologram of flowing sap, a dome of leaf-light settles over the friends, falling leaves become small shields, and all of it goes up again as leaves and light. */
+/**
+ * The Tree Still Stands: the shield strikes the ground, a tree sign opens and roots of light run to the place where a real tree of real blocks comes up behind the caster (the server grows it: {@code gacha.FollowerTree}). Light winds up
+ * round the trunk layer by layer with the blocks, the crown flickers while its leaves appear, then a dome of leaf-light settles over the friends and falling leaves become small shields. The tree outlives this effect;
+ * {@link #drawFall} goes with its end.
+ */
 final class TreeStillStands {
-    private static final int DEEP = 0xFF0E4A34, GREEN = 0xFF2E8A4C, LEAFY = 0xFF86C356, LIME = 0xFFCBE27A, GOLD = 0xFFF4C452, PALE = 0xFFFFF3BE, WATER = 0xFF62DDE0;
-    /** Where the tree stands, how high its trunk forks; where the shield bites; the moment it bites; from here on it all lets go. */
-    private static final float TX = 0, TZ = -4.2f, FORK = 5.6f, BX = 0.75f, BZ = 0.75f, HIT = 7.5f, END = 62;
-    private static final int BOUGHS = 9, CLUMPS = 22, LEAVES = 780;
-    /** The clumps of the crown: x, y, z from the foot of the tree, radius. */
-    private static final float[] CLUMP = new float[CLUMPS * 4];
-    /** Every leaf of the crown: x, y, z from the foot of the tree, size, turn, its light 0..1, its clump; dark ones first, so the lit ones lie on top. */
-    private static final float[] LEAF_AT = new float[LEAVES * 7];
-
-    static {
-        for (int i = 0; i < CLUMPS; i++) {
-            float a, r, y, s;
-            if (i < BOUGHS) { a = way(i); r = reach(i); y = tip(i) + 0.5f; s = 1.65f + 0.35f * rnd(i, 31); }
-            else if (i < 17) { a = i * 0.785f + 0.2f; r = 2.9f + 0.6f * rnd(i, 32); y = 10.6f + 0.5f * rnd(i, 33); s = 1.75f; }
-            else { a = i * 1.2566f; r = 1.1f; y = 11.7f + 0.4f * rnd(i, 34); s = 1.6f; }
-            CLUMP[i * 4] = sin(a) * r; CLUMP[i * 4 + 1] = y; CLUMP[i * 4 + 2] = cos(a) * r; CLUMP[i * 4 + 3] = s;
-        }
-        float[][] all = new float[LEAVES][];
-        for (int n = 0; n < LEAVES; n++) {
-            int c = n % CLUMPS;
-            float a = rnd(n, 41) * 6.283f, v = rnd(n, 42) * 1.9f - 0.9f, h = (float) Math.sqrt(1 - Math.min(1, v * v)), r = CLUMP[c * 4 + 3] * (0.72f + 0.34f * rnd(n, 43));
-            float x = CLUMP[c * 4] + sin(a) * h * r * 1.15f, y = CLUMP[c * 4 + 1] + v * r * 0.72f, z = CLUMP[c * 4 + 2] + cos(a) * h * r * 1.15f;
-            all[n] = new float[]{x, y, z, 0.14f + 0.12f * rnd(n, 44), a, clamp(0.3f + 0.36f * v + 0.03f * (y - 9.6f) - 0.022f * x + 0.3f * (rnd(n, 45) - 0.5f)), c};
-        }
-        java.util.Arrays.sort(all, java.util.Comparator.comparingDouble(q -> q[5]));
-        for (int n = 0; n < LEAVES; n++) System.arraycopy(all[n], 0, LEAF_AT, n * 7, 7);
-    }
+    private static final int GREEN = 0xFF2E8A4C, LEAFY = 0xFF86C356, LIME = 0xFFCBE27A, GOLD = 0xFFF4C452, PALE = 0xFFFFF3BE, WATER = 0xFF62DDE0;
+    /** Where the tree stands and about how high it is; where the shield bites; the moment it bites; from here on it all lets go. */
+    private static final float TX = 0, TZ = -4.2f, TOP = 12, BX = 0.75f, BZ = 0.75f, HIT = 7.5f, END = 64;
+    /** When the trunk breaks through, as {@code FollowerTree.BREAK}; its wood takes 16 ticks, its leaves come 14 to 28 ticks after it, both from below. */
+    private static final float BREAK = 12;
+    /** The crown of a large oak: its lowest leaves, its middle, half its width, half its height. */
+    private static final float LOW = 3.5f, MID = 8.3f, WIDE = 5.2f, HIGH = 5.2f;
 
     private TreeStillStands() {}
-
-    private static float way(int i) { return i * 0.698f + 0.25f * (rnd(i, 21) - 0.5f); }
-    private static float reach(int i) { return i % 2 == 0 ? 5.5f + 0.5f * rnd(i, 22) : 4.5f + 0.5f * rnd(i, 22); }
-    private static float tip(int i) { return i % 2 == 0 ? 8.1f + 0.5f * rnd(i, 23) : 9.2f + 0.5f * rnd(i, 23); }
-    private static int shade(float k) { return k < 0.33f ? blend(DEEP, GREEN, k * 3) : k < 0.66f ? blend(GREEN, LEAFY, k * 3 - 1) : blend(LEAFY, PALE, k * 3 - 2); }
 
     static void draw(MagicMesh m, float t) {
         gather(m, t);
@@ -82,18 +61,18 @@ final class TreeStillStands {
 
     /** The sign, the year rings that run outward, and the roots. */
     private static void ground(MagicMesh m, float t) {
-        float on = span(t, HIT, HIT + 3, 64, 76), open = ease((t - HIT) / 12), br = 1 + 0.012f * sin(t * 0.16f);
+        float on = span(t, HIT, HIT + 3, 66, 78), open = ease((t - HIT) / 12), br = 1 + 0.012f * sin(t * 0.16f);
         if (on <= 0) return;
         m.sign(SOFT, true, 0, 0.03f, 0, 0, 1, 0, 9f * open, 0, alpha(GREEN, 0.34f * on));
-        m.sign(SIGN_TREE, true, 0, 0.07f, 0, 0, 1, 0, 5.6f * open * br, t * 0.006f, alpha(GOLD, 0.6f * on * (1 - 0.22f * smooth((t - 36) / 8))));
+        m.sign(SIGN_TREE, true, 0, 0.07f, 0, 0, 1, 0, 5.6f * open * br, t * 0.006f, alpha(GOLD, 0.6f * on * (1 - 0.22f * smooth((t - 42) / 8))));
         m.sign(SIGN_TREE, true, 0, 0.09f, 0, 0, 1, 0, 2.1f * open, -t * 0.014f, alpha(LIME, 0.55f * on));
         for (int k = 0; k < 3; k++) {
             float w = (t - HIT - k * 4.5f) / 15;
             if (w > 0 && w < 1) year(m, k == 0 ? BX : 0, k == 0 ? BZ : 0, (5f + 2f * k) * ease(w), 0.5f, alpha(k == 1 ? LEAFY : GOLD, 0.75f * (1 - w)));
         }
-        float run = ease((t - HIT - 0.5f) / 13), gone = smooth((t - 63) / 11);
-        for (int i = 0; i < 13; i++) {
-            float a = i * 0.483f + 0.3f * rnd(i, 7), len = 6.2f + 2.6f * rnd(i, 8);
+        float run = ease((t - HIT - 0.5f) / 13), gone = smooth((t - 65) / 11);
+        for (int i = 0; i < 10; i++) {
+            float a = i * 0.628f + 0.3f * rnd(i, 7), len = 6.2f + 2.6f * rnd(i, 8);
             root(m, t, BX * (1 - run * 0.6f), BZ * (1 - run * 0.6f), a, len, 0.26f, run, gone, i);
             for (int b = 0; b < 2; b++) {                               // and each one forks twice
                 float f = 0.36f + 0.27f * b, s = (i + b) % 2 == 0 ? 1 : -1, go = clamp((run - f) / (1 - f)), w = wind(i, f);
@@ -123,90 +102,87 @@ final class TreeStillStands {
         m.blade(RIBBON, true, len * 0.35f, -t * 0.06f, c, 0, -s);
     }
 
-    /** How far the tree has come up (0..1 of its height) and how far it has let go. */
-    private static float grown(float t) { return smooth((t - 11) / 17); }
+    /** The moment the wood (or the leaves) of a height appear. */
+    private static float woodAt(float h) { return BREAK + 16 * h / TOP; }
+    private static float leafAt(float h) { return BREAK + 14 + 14 * (h - LOW) / (TOP - LOW); }
 
-    /** What is left at a height when the light leaves the tree from below. */
-    private static float stay(float f, float lost) { return clamp((f - lost * 1.3f) * 4 + 1); }
-
-    private static float girth(float f) { return 0.62f + 1.5f * (1 - f) * (1 - f) * (1 - f) * (1 - f) + 0.55f * f * f * f; }
-
+    /** Light winds up round the trunk just ahead of the wood; every new layer sends out a ring. */
     private static void trunk(MagicMesh m, float t) {
-        float g = clamp(grown(t) * 1.7f), on = (1 - smooth((t - END - 2) / 13)) * smooth(g * 5), br = 1 + 0.02f * sin(t * 0.16f);
-        if (g <= 0 || on <= 0) return;
-        float lost = smooth((t - END) / 14);
-        m.halo(TX, 4.2f * g, TZ, 1.5f, 5.2f * g, alpha(GREEN, 0.34f * on));
-        for (int k = 0; k < 2; k++) {                                   // deep bark, seen through, and sap streaming in it
-            for (int i = 0; i <= 9; i++) {
-                float f = i / 9f * g;
-                m.ring(f * FORK, girth(f) * br * (k == 1 ? 0.92f : 1) * (i == 9 && g < 1 ? 0.2f : 1), alpha(k == 0 ? blend(0xFF103A2A, 0xFF1C5E38, f) : blend(0xFF8A6A2A, 0xFF3A7C38, f), on * stay(f, lost) * (k == 0 ? 0.92f : 0.45f)));
+        float vein = span(t, HIT + 0.5f, HIT + 3, END, END + 9), run = smooth((t - HIT) / (BREAK - HIT));
+        if (vein > 0) for (int k = 0; k < 4; k++) {                      // four thick roots of light, braided, from the shield to the place where it breaks through
+            for (int q = 0; q <= 12; q++) {
+                float f = run * q / 12f, w = sin(f * 3.14f) * (k - 1.5f) * 0.5f + 0.16f * sin(f * 11 + k * 1.6f) * Math.min(1, f * 5);
+                m.point(mix(BX, TX, f) + w, 0.09f + 0.06f * sin(f * 11 + k * 1.6f + 1.57f), mix(BZ, TZ, f) + 0.2f * w, (0.2f - 0.06f * f) * (q == 12 ? 0.3f : 1), alpha(blend(k % 2 == 0 ? GOLD : LIME, GREEN, 0.25f), vein * (0.62f + 0.3f * sin(f * 9 - t * 0.5f + k))));
             }
-            m.turned(STREAK, k > 0, TX, 0, TZ, 0, 1, 0, 13, 2 + k, 1.4f, k == 0 ? 0 : -t * 0.03f, k * 0.31f, 0.45f, k == 1 ? CORE : EVEN);
+            m.blade(RIBBON, true, 1.6f, -t * 0.09f, 1, 0, 0.15f);
         }
-        for (int i = 0; i <= 6; i++) { float f = i / 6f * g; m.ring(f * FORK, girth(f) * br * 1.12f, alpha(blend(GOLD, LEAFY, f), 0.6f * on * stay(f, lost) * (i == 6 ? 0 : i == 5 ? 0.6f : 1))); }
-        plain(m, TX, 0, TZ, 14, RIM);                                   // its outline glows
-        for (int k = 0; k < 11; k++) {                                  // strands of sap wind up from the roots and go over into the boughs
-            boolean river = k == 10;
-            int c = river ? WATER : k % 3 == 0 ? 0xFFE9B23E : k % 3 == 1 ? LEAFY : 0xFF3FA85A;
-            for (int q = 0; q <= 13; q++) {
-                float f = g * q / 13f, a = k * 0.6283f + 0.3f * rnd(k, 71) + f * (1.7f + 0.8f * rnd(k, 72)), foot = Math.max(0, 0.15f - f) * 6.7f, r = girth(f) * 1.05f + 1.5f * foot * foot, run = 0.62f + 0.24f * sin(f * 8 - t * 0.35f + k * 1.7f);
-                m.point(TX + sin(a) * r * br, 0.07f + f * (FORK + 0.5f), TZ + cos(a) * r * br, (0.13f + 0.11f * rnd(k, 73)) * (1 - 0.8f * foot) * (1.15f - 0.4f * f), alpha(c, 0.92f * on * run * stay(f, lost) * Math.min(1, (13.2f - q) * 0.4f) * (q == 0 ? 0.3f : 1)));
+        float e = (t - BREAK + 1) / 10;                                  // the ground opens
+        if (e > 0 && e < 1) {
+            m.light(TX, 0.3f, TZ, 2.4f * (1 - 0.5f * e), GOLD, 1 - e);
+            for (int i = 0; i < 14; i++) {
+                float a = i * 0.449f + 0.3f * rnd(i, 71), d = 0.7f + (0.8f + 1.4f * rnd(i, 72)) * ease(e), y = 0.1f + (2.2f + 2.4f * rnd(i, 73)) * e * (1 - e);
+                m.streak(LICK, true, TX + sin(a) * d, y, TZ + cos(a) * d, sin(a) * 0.45f, 0.6f - 1.1f * e, cos(a) * 0.45f, 0.14f * (1 - e), alpha(GREEN, 1 - e), alpha(PALE, 1 - e));
             }
-            m.ribbon(RIBBON, k % 5 == 0, 2.2f, -t * 0.05f);
         }
-        float up = clamp(grown(t) * 2.1f - 1.1f);
-        if (up <= 0) return;
-        for (int i = 0; i < BOUGHS; i++) {
-            float left = on * (1 - lost);
-            for (int k = 0; k < 2; k++) {                               // the bough: a deep one and the light in it
-                for (int q = 0; q <= 8; q++) {
-                    float f = up * q / 8f;
-                    m.point(boughX(i, f, t), boughY(i, f, t), boughZ(i, f, t), (k == 0 ? 0.42f : 0.26f) * (1 - 0.78f * f) * (0.12f + 0.88f * Math.min(1, (8 - q) * 0.4f + up * up * 0.3f)), alpha(k == 0 ? blend(0xFF1B5A38, GREEN, f) : blend(0xFFE9B23E, LEAFY, f), left * clamp(q * 0.45f + 0.05f) * (k == 0 ? 0.92f : 0.62f + 0.2f * sin(f * 7 - t * 0.35f + i))));
+        float open = span(t, BREAK - 1, BREAK + 2, END - 4, END + 8);
+        if (open > 0) m.sign(CRACK, true, TX, 0.1f, TZ, 0, 1, 0, 2.3f * ease((t - BREAK + 1) / 5), 0.5f, alpha(LIME, 0.6f * open));
+        for (int h = 0; h < 9; h++) {
+            float k = (t - woodAt(h)) / 7;
+            if (k <= 0 || k >= 1) continue;
+            m.sign(SIGN_TREE, true, TX, h + 0.5f, TZ, 0, 1, 0, 1.2f + 0.9f * ease(k), h * 0.4f + t * 0.03f, alpha(h % 2 == 0 ? GOLD : LIME, 0.85f * (1 - k)));
+            m.ring(0, 0.9f + 0.8f * ease(k), alpha(PALE, 0.55f * (1 - k))); m.ring(0, 1.25f + 1.1f * ease(k), alpha(LEAFY, 0));
+            plain(m, TX, h + 0.5f, TZ, 12, EVEN);
+        }
+        float head = (t - BREAK) / 16 * TOP + 1, on = smooth((t - BREAK) / 2) * (1 - smooth((t - 23) / 8));
+        if (on > 0) {
+            for (int k = 0; k < 4; k++) {                                // the strands; when the trunk is done they run out into the crown
+                float reach = Math.min(head, 9.2f), tail = Math.max(0, Math.min(reach - 1, head - 7));
+                for (int q = 0; q <= 15; q++) {
+                    float f = q / 15f, h = mix(tail, reach, f), out = Math.max(0, h - 7.5f), foot = Math.max(0, 1 - h / 1.8f), r = 1.02f + 0.9f * foot * foot + 0.11f * out * out, a = k * 1.571f + h * 0.95f + t * 0.03f;
+                    m.point(TX + sin(a) * r, 0.1f + h, TZ + cos(a) * r, 0.2f * (float) Math.sqrt(4 * f * (1.02f - f)) * (0.45f + 0.55f * f), alpha(blend(k == 3 ? WATER : k % 2 == 0 ? GOLD : LEAFY, PALE, f * f * 0.6f), on * Math.min(1, f * 3) * 0.95f));
                 }
-                m.ribbon(k == 0 ? STREAK : RIBBON, k == 1, 1.5f, -t * 0.04f);
+                m.ribbon(RIBBON, true, 2, -t * 0.08f);
+                float a = k * 1.571f + reach * 0.95f + t * 0.03f, r = 1.02f + 0.11f * Math.max(0, reach - 7.5f) * Math.max(0, reach - 7.5f);
+                m.sprite(SPARK, true, TX + sin(a) * r, 0.1f + reach, TZ + cos(a) * r, 0.42f, t * 0.2f, alpha(PALE, on));
             }
-            for (int b = 0; b < 3; b++) {                               // twigs reach up into the crown
-                float at = 0.42f + 0.2f * b, go = clamp((up - at) / (1 - at));
-                if (go <= 0) continue;
-                float x = boughX(i, at, t), y = boughY(i, at, t), z = boughZ(i, at, t), a = way(i) + (b % 2 == 0 ? 0.75f : -0.75f), l = (1.9f - 0.35f * b) * go;
-                for (int q = 0; q <= 4; q++) { float f = q / 4f; m.point(x + sin(a) * l * f * 0.75f, y + l * (0.35f * f + 0.75f * f * f), z + cos(a) * l * f * 0.75f, 0.15f * (1.05f - f), alpha(blend(0xFFE9B23E, LEAFY, f), left * (q == 0 ? 0.2f : 0.68f))); }
-                m.ribbon(RIBBON, true, 1, -t * 0.05f);
-            }
+        }
+        float calm = span(t, 34, 40, END - 4, END + 8);                  // while it stands a little sap goes on glowing in the bark
+        if (calm > 0) for (int k = 0; k < 2; k++) {
+            for (int q = 0; q <= 11; q++) { float h = q * 0.62f, a = k * 3.1416f + h * 0.75f + 0.6f, foot = Math.max(0, 1 - h / 1.8f); m.point(TX + sin(a) * (0.98f + 0.9f * foot * foot), 0.1f + h, TZ + cos(a) * (0.98f + 0.9f * foot * foot), 0.11f, alpha(k == 0 ? GOLD : LEAFY, calm * Math.min(1, (11 - q) * 0.4f) * (0.45f + 0.35f * sin(h * 1.6f - t * 0.3f)))); }
+            m.ribbon(RIBBON, true, 1.6f, -t * 0.05f);
         }
     }
 
-    private static float boughX(int i, float f, float t) { return TX + sin(way(i) + 0.22f * sin(f * 4 + i)) * mix(0.5f, reach(i), (float) Math.pow(f, 1.2)) + 0.05f * f * sin(t * 0.11f + i); }
-    private static float boughZ(int i, float f, float t) { return TZ + cos(way(i) + 0.22f * sin(f * 4 + i)) * mix(0.5f, reach(i), (float) Math.pow(f, 1.2)); }
-    private static float boughY(int i, float f, float t) { return mix(FORK - 2f, tip(i), (float) Math.pow(f, 0.6)) + 0.08f * f * sin(t * 0.13f + i * 2); }
+    /** Half the width of the crown at a height. */
+    private static float crownAt(float h) { float v = (h - MID) / HIGH; return WIDE * (float) Math.sqrt(Math.max(0.04f, 1 - v * v)); }
 
-    private static float bloom(float t, int c) { float k = clamp((t - 25 - (c < BOUGHS ? c * 0.5f : 3 + (c - BOUGHS) * 0.4f)) / 8) - 1; return 1 + 2.1f * k * k * k + 1.1f * k * k; }     // a little too big, then it settles
-
+    /** Leaf light jumps out of the crown where its leaves appear, a ring of light goes up with them; afterwards it glints now and then. */
     private static void crown(MagicMesh m, float t) {
-        if (t < 25) return;
-        float gone = smooth((t - END) / 13), br = 1 + 0.014f * sin(t * 0.16f + 0.6f);
-        for (int c = 0; c < CLUMPS; c++) {                              // clouds of leaf-light: deep ones carry the shape, soft ones glow in them
-            int o = c * 4;
-            float b = bloom(t, c), x = TX + CLUMP[o] * br, y = CLUMP[o + 1] * br + 2.2f * gone * gone, z = TZ + CLUMP[o + 2] * br, r = CLUMP[o + 3] * b;
-            m.sprite(SMOKE, false, x, y + 0.05f, z, r * 1.28f, c + t * 0.004f, alpha(blend(DEEP, 0xFF1C6B3C, rnd(c, 35)), 0.8f * (1 - gone)));
-            m.sprite(SMOKE, true, x + 0.3f * sin(t * 0.03f + c), y + 0.35f * r, z, r * 1.15f, -c - t * 0.006f, alpha(c % 3 == 0 ? 0xFF4E4422 : 0xFF1E4426, (c < BOUGHS ? 0.78f : 0.68f) * clamp(b) * (1 - gone)));
-            m.sprite(SOFT, true, x, y + 0.2f, z, r * 1.7f, 0, alpha(c < BOUGHS ? GREEN : LEAFY, (0.075f + 0.02f * sin(t * 0.2f + c)) * (1 - gone) * clamp(b)));
+        if (t < 24) return;
+        float up = LOW + (t - BREAK - 14) / 14 * (TOP - LOW), on = span(t, 25, 28, 38, 44);
+        if (on > 0) {
+            float h = Math.min(up, TOP + 0.6f), r = crownAt(h) + 0.5f;
+            m.ring(-0.12f, r * 0.8f, alpha(LEAFY, 0)); m.ring(0, r, alpha(LIME, 0.65f * on)); m.ring(0.12f, r + 0.7f, alpha(GOLD, 0));
+            plain(m, TX, h, TZ, 24, EVEN);
+            m.halo(TX, h - 0.5f, TZ, 1, 3.8f, alpha(LEAFY, 0.3f * on));
         }
-        for (int n = 0, all = m.some(LEAVES, 260), step = LEAVES / all; n < all; n++) {
-            int o = n * step * 7, c = (int) LEAF_AT[o + 6];
-            float b = bloom(t, c), a = LEAF_AT[o + 4], lt = LEAF_AT[o + 5], off = clamp((t - END - 7 * rnd(n, 46) - 0.35f * (12 - LEAF_AT[o + 1])) / 9);
-            if (b <= 0.02f || off >= 1) continue;
-            float cx = CLUMP[c * 4], cy = CLUMP[c * 4 + 1], cz = CLUMP[c * 4 + 2], sway = 0.05f * sin(t * 0.14f + a * 3), u = off * off;
-            float x = cx + (LEAF_AT[o] - cx) * b, y = cy + (LEAF_AT[o + 1] - cy) * b, z = cz + (LEAF_AT[o + 2] - cz) * b, tw = u * 1.1f, X = (x * cos(tw) - z * sin(tw)) * (1 + 0.25f * u), Z = (z * cos(tw) + x * sin(tw)) * (1 + 0.25f * u);
-            float shine = clamp(sin(t * 0.09f - X * 0.35f + LEAF_AT[o + 1] * 0.5f) * 6 - 5);              // now and then light goes through the crown like wind
-            m.sprite(LEAF, false, TX + X * br + sway, y * br + 3.4f * u + sway, TZ + Z * br, LEAF_AT[o + 3] * step(all) * clamp(b * 1.2f) * (1 - u), a * 2 + 0.35f * sin(t * 0.12f + a * 5) + 2 * off, alpha(shade(lt + 0.35f * shine + 0.3f * off), 0.9f - 0.35f * off));
+        for (int n = 0, all = m.some(150, 50); n < all; n++) {
+            float v = rnd(n, 41) * 1.9f - 0.95f, h = MID + v * HIGH, k = (t - leafAt(h) - 2.5f * rnd(n, 42)) / (7 + 5 * rnd(n, 43));
+            if (k <= 0 || k >= 1) continue;
+            float a = rnd(n, 44) * 6.283f + 0.5f * k, r = crownAt(h) * 0.98f + 0.4f + 1.1f * ease(k), x = TX + sin(a) * r, y = h + 0.5f * k - 0.9f * k * k, z = TZ + cos(a) * r;
+            if (n % 3 == 0) m.sprite(SPARK, true, x, y, z, 0.5f * (1 - k), n, alpha(n % 2 == 0 ? PALE : GOLD, 1 - k * k));
+            else m.sprite(LEAF, false, x, y, z, (0.2f + 0.12f * rnd(n, 45)) * Math.min(1, 6 * k * (1 - k) + 0.2f), n + 3 * k, alpha(n % 4 == 1 ? GOLD : n % 2 == 0 ? LIME : LEAFY, 1));
+        }
+        float calm = span(t, 40, 45, END, END + 8);
+        if (calm > 0) for (int n = 0; n < 16; n++) {
+            float k = frac(t / 17 + rnd(n, 46)), life = (float) Math.floor(t / 17 + rnd(n, 46)), a = 6.283f * rnd(n, 47) + life * 2.4f, h = MID + (rnd(n, 48) * 1.7f - 0.8f) * HIGH, r = crownAt(h) + 0.35f;
+            m.sprite(SPARK, true, TX + sin(a) * r, h, TZ + cos(a) * r, 0.38f * calm * Math.max(0, sin(k * 3.1416f * 2.2f)) * (k < 0.4546f ? 1 : 0), n, alpha(n % 2 == 0 ? PALE : LIME, 0.9f));
         }
     }
-
-    private static float step(int all) { return all >= LEAVES ? 1 : 1.4f; }
 
     /** A calm bubble of leaf pattern over everyone, with signs that go round it. */
     private static void dome(MagicMesh m, float t) {
-        float up = smooth((t - 32) / 11), gone = smooth((t - 60) / 11), on = clamp(up * 1.5f) * (1 - gone);
+        float up = smooth((t - 38) / 11), gone = smooth((t - 65) / 11), on = clamp(up * 1.5f) * (1 - gone);
         if (on <= 0) return;
         float r = 5.3f * (1 + 0.008f * sin(t * 0.16f)), h = 0.86f, cz = 0.4f;
         for (int k = 0; k < 2; k++) {                                   // it comes down from its top to the ground: the pattern of a leaf, then plain light along its outline
@@ -218,21 +194,21 @@ final class TreeStillStands {
             else plain(m, 0, 0.05f, cz, 24, RIM);
         }
         year(m, 0, cz, r, 0.4f, alpha(GOLD, 0.6f * on * smooth(up * 4 - 3)));
-        float ring = on * smooth((t - 40) / 5);
+        float ring = on * smooth((t - 46) / 5);
         for (int i = 0; i < 9; i++) {
             float a = i * 0.698f + t * 0.014f, e = 0.62f, x = sin(a) * cos(e), z = cos(a) * cos(e), y = sin(e);
             m.sign(SIGN_TREE, true, x * r * 1.01f, 0.05f + y * r * h, cz + z * r * 1.01f, x, y * 1.15f, z, 0.68f * smooth(ring), -t * 0.03f, alpha(i % 3 == 0 ? LIME : GOLD, 0.7f * ring));
         }
-        float w = (t - 43) / 13;
+        float w = (t - 48) / 13;
         if (w > 0 && w < 1) year(m, 0, cz, r * (1 + 0.6f * ease(w)), 0.7f, alpha(LIME, 0.7f * (1 - w)));
     }
 
     /** Leaves come down out of the crown and turn into a ring of small shields round the friends. */
     private static void shields(MagicMesh m, float t) {
         for (int i = 0; i < 10; i++) {
-            float k = smooth((t - 33 - i * 0.6f) / 11), off = smooth((t - 61 - i * 0.5f) / 9), born = clamp((t - 33 - i * 0.6f) / 3);
+            float k = smooth((t - 38 - i * 0.6f) / 11), off = smooth((t - 65 - i * 0.4f) / 8), born = clamp((t - 38 - i * 0.6f) / 3);
             if (born <= 0 || off >= 1) continue;
-            float a = i * 0.6283f + t * 0.02f + (1 - k) * 1.6f, r = 3.7f - 1.2f * sin(3.14f * k) * (1 - k), y = mix(8.2f, 1.25f, k) + 0.1f * sin(t * 0.17f + i * 2) + 3f * off * off, x = sin(a) * r, z = cos(a) * r - 1.5f * (1 - k), on = born * (1 - off);
+            float a = i * 0.6283f + t * 0.02f + (1 - k) * 1.6f, r = 3.7f - 1.2f * sin(3.14f * k) * (1 - k), y = mix(6.2f, 1.25f, k) + 0.1f * sin(t * 0.17f + i * 2) + 3f * off * off, x = sin(a) * r, z = cos(a) * r - 1.5f * (1 - k), on = born * (1 - off);
             float turn = (1 - k) * 7 + off * 2, sx = cos(a + turn), sz = -sin(a + turn), full = smooth((k - 0.72f) / 0.28f), s = 0.28f + 0.22f * full, nx = sin(a), nz = cos(a);
             for (int q = 0; q < 2; q++) {                               // the shield: a broad leaf standing on its point, a dark rim and a lit face
                 float g = q == 0 ? 1.25f : 0.95f, u = q * 0.012f, wide = s * g * mix(0.9f, 1.25f, full);
@@ -243,27 +219,51 @@ final class TreeStillStands {
             if (full > 0) {
                 m.sign(SIGN_TREE, true, x + nx * 0.06f, y + 0.08f, z + nz * 0.06f, nx, 0, nz, 0.3f * full, t * 0.05f, alpha(PALE, 0.8f * on * full));
                 m.sprite(SOFT, true, x, y, z, 1.0f, 0, alpha(GOLD, 0.22f * on * full));
-                float f = (t - 41.5f - i * 0.6f) / 6; if (f > 0 && f < 1) m.sprite(SPARK, true, x, y, z, 0.9f * (1 - f), 0, alpha(PALE, 1 - f));
+                float f = (t - 46.5f - i * 0.6f) / 6; if (f > 0 && f < 1) m.sprite(SPARK, true, x, y, z, 0.9f * (1 - f), 0, alpha(PALE, 1 - f));
             }
         }
     }
 
-    /** Leaves and motes drift down while it stands, and up when it goes. */
+    /** Leaves and motes drift down out of the crown. */
     private static void fall(MagicMesh m, float t) {
-        float on = span(t, 27, 33, 72, 80);
+        float on = span(t, 32, 38, 70, 80);
         if (on <= 0) return;
-        float lift = Math.max(0, t - END), rise = lift * lift * 0.012f;
-        for (int i = 0, n = m.some(46, 16); i < n; i++) {
-            float k = frac(rnd(i, 51) + t * (0.008f + 0.006f * rnd(i, 52))), a = rnd(i, 53) * 6.283f + t * 0.01f, r = 1.2f + 5.2f * rnd(i, 54), y = 8.2f * (1 - k) + 0.15f + rise * (1 + rnd(i, 55)), s = on * smooth(k * 7) * smooth((1 - k) * 7);
-            float x = sin(a) * r + 0.35f * sin(t * 0.09f + i), z = cos(a) * r - 1.4f + 0.35f * cos(t * 0.08f + i);
+        for (int i = 0, n = m.some(40, 14); i < n; i++) {
+            float k = frac(rnd(i, 51) + t * (0.008f + 0.006f * rnd(i, 52))), a = rnd(i, 53) * 6.283f + t * 0.01f, r = 1.4f + 4.6f * rnd(i, 54), y = 7.4f * (1 - k) + 0.15f, s = on * smooth(k * 7) * smooth((1 - k) * 7);
+            float x = sin(a) * r + 0.35f * sin(t * 0.09f + i), z = cos(a) * r - 2.2f + 0.35f * cos(t * 0.08f + i);
             if (i % 2 == 0) m.sprite(LEAF, false, x, y, z, 0.17f * s, i + 0.8f * sin(t * 0.13f + i), alpha(i % 4 == 0 ? GOLD : LIME, 0.95f));
             else m.sprite(SPARK, true, x, y, z, 0.17f * s, i, alpha(i % 3 == 0 ? PALE : GOLD, 0.6f + 0.4f * sin(t * 0.4f + i * 2)));
         }
-        float go = span(t, END, 67, 71, 80);
-        if (go > 0) for (int i = 0; i < 16; i++) {                       // the last of it: threads of light going up
-            float a = i * 0.3927f + t * 0.03f, r = 1.2f + 3.8f * rnd(i, 61), y = 0.4f + 6f * rnd(i, 62) + lift * (0.22f + 0.2f * rnd(i, 63));
-            for (int q = 0; q <= 4; q++) { float f = q / 4f; m.point(sin(a + f * 0.12f) * r, y + 1.6f * f, cos(a + f * 0.12f) * r - 2, 0.09f * sin(3.14f * f) + 0.01f, alpha(i % 2 == 0 ? GOLD : LIME, go * f)); }
-            m.ribbon(RIBBON, true, 1, -t * 0.06f);
+    }
+
+    /**
+     * The end of the tree, 36 ticks, drawn round its foot at 0,0,0: every layer of blocks that is taken back (from the top, as {@code FollowerTree.fallTick}) goes up as a small burst of leaf light; the last of it sinks into the roots.
+     */
+    static void drawFall(MagicMesh m, float t) {
+        float on = span(t, 0, 4, 28, 36), in = 1 - smooth((t - 22) / 13);
+        m.sign(SIGN_TREE, true, 0, 0.08f, 0, 0, 1, 0, 0.6f + 2.4f * in, -t * 0.03f, alpha(GOLD, 0.75f * on));
+        for (int i = 0; i < 7; i++) {                                    // the roots draw back in
+            float a = i * 0.898f + 0.3f * rnd(i, 81), len = (2.6f + 1.4f * rnd(i, 82)) * in, s = sin(a), c = cos(a);
+            for (int q = 0; q <= 6; q++) { float f = q / 6f, w = 0.25f * sin(f * 7 + i * 2.3f) * f; m.point(s * (0.6f + len * f) + c * w, 0.07f, c * (0.6f + len * f) - s * w, 0.2f * (1.05f - f), alpha(blend(GOLD, GREEN, f), 0.8f * on * (0.7f + 0.3f * sin(f * 9 + t * 0.5f)))); }
+            m.blade(RIBBON, true, 1, t * 0.08f, c, 0, -s);
         }
+        for (int h = 0; h <= (int) TOP; h++) {
+            float k = (t - 1 - 27 * (TOP - h) / TOP) / 9;
+            if (k <= 0 || k >= 1) continue;
+            boolean leafy = h >= LOW;
+            float r = leafy ? crownAt(h) : 0.8f, fade = 1 - k * k;
+            if (h % 2 == 0 || !leafy) {
+                m.ring(0, r * (0.75f + 0.3f * ease(k)), alpha(LIME, 0)); m.ring(0, r * (0.9f + 0.35f * ease(k)), alpha(leafy ? LIME : GOLD, 0.5f * fade)); m.ring(0, r * (1 + 0.45f * ease(k)), alpha(GOLD, 0));
+                plain(m, 0, h + 0.5f, 0, 18, EVEN);
+            }
+            for (int i = 0, n = m.some(leafy ? 15 : 7, 5); i < n; i++) {
+                int id = h * 16 + i;
+                float a = i * 6.283f / n + rnd(id, 83) + 0.9f * k, d = r * (leafy ? 0.35f + 0.65f * (float) Math.sqrt(rnd(id, 84)) : 0.9f) * (1 + 0.25f * ease(k)), y = h + 0.5f + (0.7f + 1.3f * rnd(id, 85)) * ease(k);
+                if (i % 4 == 3) m.sprite(SPARK, true, sin(a) * d, y, cos(a) * d, 0.5f * (1 - k), id, alpha(PALE, fade));
+                else m.sprite(LEAF, false, sin(a) * d, y, cos(a) * d, (0.2f + 0.14f * rnd(id, 86)) * (1 - k * k * k), id + 4 * k, alpha(i % 3 == 0 ? GOLD : i % 3 == 1 ? LIME : LEAFY, 1));
+            }
+        }
+        float e = (t - 27) / 8;                                          // the last light goes into the ground
+        if (e > 0 && e < 1) { m.light(0, 0.8f * (1 - e) + 0.1f, 0, 1.6f * (1 - e * e), GOLD, 1 - e); year(m, 0, 0, 0.4f + 2.6f * ease(e), 0.4f, alpha(LEAFY, 0.7f * (1 - e))); }
     }
 }

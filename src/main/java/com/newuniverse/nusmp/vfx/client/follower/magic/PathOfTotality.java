@@ -69,14 +69,14 @@ final class PathOfTotality {
         }
     }
 
-    /** The sun sign in four rings (the inner two shown by {@code wide}), each a little behind the other, written one after another from tick {@code from}. */
+    /** The eclipse sigil in its three rings (the figure shown by {@code wide}), each a little behind the other, written one after another from tick {@code from}. */
     private static void sign(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float half, float t, float from, float gap, float on, float wide) {
         float l = (float) Math.sqrt(nx * nx + ny * ny + nz * nz), ax, az;
         nx /= l; ny /= l; nz /= l;
         if (Math.abs(ny) > 0.9f) { ax = 1; az = 0; } else { ax = nz; az = -nx; }
         float bx = ny * az, by = nz * ax - nx * az, bz = -ny * ax;
-        for (int b = 0; b < 4; b++) {
-            float r0 = b == 0 ? 0.885f : b == 1 ? 0.705f : b == 2 ? 0.41f : 0, r1 = b == 0 ? 1 : b == 1 ? 0.885f : b == 2 ? 0.705f : 0.41f, k = smooth((t - from - b * 2.6f) / (b == 2 ? 9 : 7));
+        for (int b = 0; b < 3; b++) {
+            float r0 = b == 0 ? 0.805f : b == 1 ? 0.595f : 0, r1 = b == 0 ? 1 : b == 1 ? 0.805f : 0.595f, k = smooth((t - from - b * 2.6f) / (b == 2 ? 9 : 7));
             if (k <= 0) continue;
             int n = m.some(b == 3 ? 18 : 28, 14), dir = b % 2 == 0 ? 1 : -1, c = b == 0 ? GOLD : b == 1 ? PALE : b == 2 ? ROSE : GOLD;
             float turn = dir * (t * (0.012f + 0.006f * b)), d = -gap * b;
@@ -88,7 +88,7 @@ final class PathOfTotality {
                     m.node(x + (ax * sp + bx * cp) * r * half + nx * d, y + by * cp * r * half + ny * d, z + (az * sp + bz * cp) * r * half + nz * d, 0.5f + sa * r * 0.5f, 0.5f - ca * r * 0.5f, e);
                 }
             }
-            m.net(SIGN_SUN, true, 2);
+            m.net(SIGIL_ECLIPSE, true, 2);
             if (k < 0.97f) {                                              // the pen
                 float a = k * 6.2832f * dir + turn, r = (r0 + r1) * 0.5f * half;
                 m.sprite(SPARK, true, x + (ax * sin(a) + bx * cos(a)) * r + nx * d, y + by * cos(a) * r + ny * d + 0.02f, z + (az * sin(a) + bz * cos(a)) * r + nz * d, 0.34f, t * 0.2f, alpha(PALE, on));
@@ -336,8 +336,7 @@ final class PathOfTotality {
         float on = span(t, 54, 62, 78, 85);
         if (on <= 0) return;
         float open = ease((t - 54) / 8);
-        m.sign(SIGN_SUN, true, LX, LY, FROM + 0.35f, 0, 0, 1, 1.25f * open, t * 0.05f, alpha(GOLD, on));
-        m.sign(SIGN_SUN, true, LX, LY, FROM + 0.65f, 0, 0, 1, 0.7f * open, -t * 0.09f, alpha(ROSE, 0.8f * on));
+        m.sigil(SIGIL_ECLIPSE, LX, LY, FROM + 0.5f, 0, 0, 1, 1.25f * open, t * 0.05f, 0.15f, clamp((t - 54) / 8), smooth((t - 78) / 7), alpha(GOLD, on), alpha(ROSE, 0.85f * on));
         float charge = smooth((t - 54) / 9) * (1 - smooth((t - SHOT) / 1.6f));
         if (charge <= 0.02f) return;
         m.facing(SX, SY, SZ, V);

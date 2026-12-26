@@ -48,7 +48,7 @@ GROUPS = {
     "veil_empress": [g("locks", (*H, 3, 6), (0, 0, 3), 64), g("hair", (*H, 7, 14), (4, 0, 2), 72, out=1), g("pearls", (*AH, 7, 8), (4, 0, 7), 40), *two("fan", AH, 9, 16, z=-2, T=90, out=1), g("veil", (*AH, 17, 19), (6, 0, -2), 84, out=1), g("veil", (*AH, 20, 22), (6, 0, 2), 84, 20, out=1),
                      g("bow", (*AB, 3, 4), (2, 0, 0), 58), g("jewel", (*AB, 5, 5), (4, 0, 0), 88, out=1, walk=(3, (.3, 0, 0), 60)), g("skirt", (*RL, 0, 4), (0, 0, -3), 66, out=1), g("skirt", (*LL, 0, 4), (0, 0, 3), 66, 33, out=1), g("train", (*RL, 5, 5), (2, 0, 0), 88, out=1),
                      g("train", (*LL, 5, 5), (2, 0, 0), 88, out=1), g("belt", (*LL, 7, 7), (3, 0, 4), 48), g("sleeve", (*RA, 3, 3), hang=1), g("sleeve", (*LA, 3, 3), hang=1)],
-    "void_fletcher": [*(g("arrow", f"float_arrow_{i}", bob="shaft", bobT=50, bobLate=12 * i) for i in range(4)), g("hair", "sway_hair_r", (5, 0, -3), 64, out=1), g("locks", "sway_lock_l", (0, 0, 3), 60, 6), g("locks", "sway_lock_r", (0, 0, 3), 60, 6),
+    "void_fletcher": [*(g("quiver", f"float_arrow_{i}", bob="shaft", bobT=50, bobLate=12 * i) for i in range(4)), g("hair", "sway_hair_r", (5, 0, -3), 64, out=1), g("locks", "sway_lock_l", (0, 0, 3), 60, 6), g("locks", "sway_lock_r", (0, 0, 3), 60, 6),
                       *(g("cloak", f"sway_cloak_{i}", (3 + i, 0, 0), T, 11 * i, out=1) for i, T in enumerate((70, 80, 90, 76))), g("peak", "sway_peak", (3, 0, 2), 72), g("drape", "sway_drape", (3, 0, 4), 64), g("skirt", "sway_skirt", (2, 0, 0), 80), g("chain", "sway_chain", (4, 0, 6), 60)],
     "war_doll": [*two("wings", B, 0, 9, z=3), *two("wings", B, 10, 19, z=4, late=30, walk="fit"), *two("wings", B, 20, 27, z=4, late=30, walk="fit"), g("halo", (*H, 13, 20), pivot=(0, 34.8, 6.9), spin=("flat", .45, 0)), g("tabard", (*AB, 2, 2), pivot=(0, 11.6, -3.5), walk=(3, (-1.3, 0, 0), 70)),
                  g("tail", (*AB, 3, 4), (4, 0, 0), 48, out=1, pivot=(0, 14.5, 3.2), walk=(3, (1.1, 0, 0), 70)), g("tail", (*AB, 5, 6), (4, 0, 0), 48, 8, out=1, parent=8)],
@@ -124,7 +124,7 @@ class Look:
             d = mid - mid[j]; h = d @ nor[j]
             for i in np.flatnonzero((grp == grp[j]) & (nor @ nor[j] > .999) & (h > -1e-4) & (h < .003) & (np.linalg.norm(d - np.outer(h, nor[j]), axis=1) < 1e-3) & (~solid | (np.arange(len(Q)) == j))): self.quads[i] = (*self.quads[i][:3], self.quads[i][3] + nor[j] * .001 * level[j], *self.quads[i][4:])
         if self.card == "grace_of_the_first_dawn":                                    # white feathers turned from the sun went dark grey in the game: they take a part of the light from above
-            self.quads = [(*q[:6], unit(2 * q[6] + V(0, -1, 0)), q[7]) if self.groups[q[2]]["name"] == "wing" else q for q in self.quads]
+            self.quads = [(*q[:6], unit(2 * q[6] + V(0, -1, 0)), *q[7:]) if self.groups[q[2]]["name"] == "wing" else q for q in self.quads]
     def overlap(self, a, b):
         """do two faces in one plane show different colours in the same place (more than a third of a square pixel)?"""
         P = b[3][0] + GRID[:, :1] * (b[3][1] - b[3][0]) + GRID[:, 1:] * (b[3][3] - b[3][0]); see = []
@@ -139,12 +139,12 @@ class Look:
         self.images.append((key, np.asarray(im.convert("RGBA")) if isinstance(im, Image.Image) else np.asarray(im).astype("uint8"))); return len(self.images) - 1
     def group(self, name, limb, parent=-1, pivot=V(0, 0, 0), sway=(0, 0, 0), T=60, late=0, out=0, bob=(0, 0, 0), bobT=60, bobLate=0, up=0, axis=(0, 1, 0), speed=0, step=0, walk=(0, (0, 0, 0), 0), hang=0, held=0):
         self.groups.append(dict(name=name, limb=LIMBS.index(limb), parent=parent, pivot=pivot, sway=sway, T=T, late=late, out=out, bob=bob, bobT=bobT, bobLate=bobLate, up=up, axis=axis, speed=speed, step=step, walk=walk, hang=hang, held=held)); return len(self.groups) - 1
-    def quad(self, grp, pts, uv, img, n, mode, pulse=0):
-        """pts and n in the pictures' space: blocks, y up, +z forward"""
+    def quad(self, grp, pts, uv, img, n, mode, pulse=0, way=None):
+        """pts and n in the pictures' space: blocks, y up, +z forward; way = how far each corner goes when the bow is drawn"""
         if np.linalg.norm(np.cross(pts[1] - pts[0], pts[3] - pts[0])) + np.linalg.norm(np.cross(pts[1] - pts[2], pts[3] - pts[2])) < 1e-9: return
-        limb = LIMBS[self.groups[grp]["limb"]]; n = unit(n); p = (pts - self.pivot[limb] * (1, 1, -1) / 16 + (n * .002 if mode == 1 else 0)) * FLIP; w = np.cross(p[2] - p[0], p[3] - p[1])
-        if w @ (n * FLIP) < 0: p, uv = p[::-1], uv[::-1]
-        self.quads.append((mode, pulse, grp, p, uv, img, n * FLIP, np.linalg.norm(w) / 2))
+        limb = LIMBS[self.groups[grp]["limb"]]; n = unit(n); p = (pts - self.pivot[limb] * (1, 1, -1) / 16 + (n * .002 if mode == 1 else 0)) * FLIP; w = np.cross(p[2] - p[0], p[3] - p[1]); way = None if way is None else way * FLIP
+        if w @ (n * FLIP) < 0: p, uv, way = p[::-1], uv[::-1], None if way is None else way[::-1]
+        self.quads.append((mode, pulse, grp, p, uv, img, n * FLIP, np.linalg.norm(w) / 2, way))
     def pieces(self):
         cubes, seen, table = [], {}, GROUPS[self.card]
         for d in self.spec["pieces"]:
@@ -202,17 +202,21 @@ class Look:
         y = math.asin(-R[2, 0]); r = np.degrees(V(math.atan2(R[2, 1], R[2, 2]), y, math.atan2(R[1, 0], R[0, 0]))); print("   wing in a stride: turn", r.round(1), "off by at most", round(float(np.linalg.norm(a @ R.T - b, axis=1).max() * 16), 1), "px"); return 3, r / 30, 30
     # ------------------------------------------------ what is in the hands
     def bow(self):
-        """an archer's bow: "away" = where the back of the limbs points (away from the archer), "up" = its upper limb, both in the space of the body while the arm rests; the grip sits in the middle of the fist"""
-        b = self.spec["bow"]; Q, orbit, light = mesh_file(self.at(b["mesh"] + os.environ.get("BOW_STAGE", "") + ".txt")); ys = np.concatenate([q[:, 1] for _, q in mesh_file(self.at(b["mesh"] + ".txt"))[0] if _ < 2]); k = b["length"] / (ys.max() - ys.min())
+        """an archer's bow: "away" = where the back of the limbs points (away from the archer), "up" = its upper limb, both in the space of the body while the arm rests; its middle (mesh 0 0 0: grip and line of the arrow) sits in the middle of
+        the fist. <mesh>.txt = without arrow, _nock.txt = with it (quad for quad the same as _full.txt), _full.txt = fully drawn: the way of every corner between those two is written down too. The arrow is a group of its own"""
+        b = self.spec["bow"]; (Q, orbit, light), full = mesh_file(self.at(b["mesh"] + "_nock.txt")), mesh_file(self.at(b["mesh"] + "_full.txt"))[0]; ys = np.concatenate([q[:, 1] for l, q in mesh_file(self.at(b["mesh"] + ".txt"))[0] if l < 2]); k = b["length"] / (ys.max() - ys.min())
         x = unit(V(*b["away"])); y = V(*b["up"]); y = unit(y - x * (x @ y)); M = self.P.turn(self.spec["pose"]["arm_r"]).T @ np.stack([x, y, np.cross(x, y)], 1); at = V(-5.5 if self.slim else -6, 13, 0) / 16; put = lambda p: p * k @ M.T + at
-        im = Image.open(self.at(b["mesh"] + ".png")); gl = Image.open(self.at(b["mesh"] + "_glow.png")); T, G = self.image("bow", im), self.image("bow_glow", gl); scale = im.width / 128; self.pulses.append(light); pulse = len(self.pulses) - 1; base = self.group("weapon", "arm_r", pivot=at, held=1); turning = {}
-        for l, q in Q:
-            p = put(q[:, :3]); n = np.cross(p[2] - p[0], p[3] - p[1]); grp = base
+        loose = np.zeros(len(Q), bool)
+        for v in (l.split() for l in open(self.at(b["mesh"] + "_nock.txt")) if l.startswith("# part ")): loose[int(v[3]):int(v[3]) + int(v[4])] |= v[2].startswith("arrow") or v[2] in ("fletching", "head_halo")
+        im = Image.open(self.at(b["mesh"] + ".png")); gl = Image.open(self.at(b["mesh"] + "_glow.png")); T, G = self.image("bow", im), self.image("bow_glow", gl); scale = im.width / 128; self.pulses.append(light); pulse = len(self.pulses) - 1
+        base = self.group("weapon", "arm_r", pivot=at, held=1); arrow = self.group("arrow", "arm_r", parent=base, pivot=at, held=1); turning = {}; assert len(Q) == len(full) and loose.any()
+        for (l, q), (_, f), a in zip(Q, full, loose):
+            p = put(q[:, :3]); n = np.cross(p[2] - p[0], p[3] - p[1]); grp = arrow if a else base; way = (f[:, :3] - q[:, :3]) * k @ M.T; way = way if np.abs(way).max() > 1e-5 else None
             if l > 2:
-                if l not in turning: o = orbit[l]; turning[l] = self.group("weapon", "arm_r", parent=base, pivot=put(V(*o[:3])), axis=unit(M @ V(*o[3:6])), speed=o[6], held=1)
-                grp = turning[l]
-            if l != 2: self.solid(grp, p, q[:, 3:5] * scale, T, n, 0, pulse)
-            if l >= 2: self.solid(grp, p, q[:, 3:5] * scale, G, n, 2, pulse)
+                if l not in turning: o = orbit[l]; turning[l] = self.group("weapon_turn", "arm_r", parent=base, pivot=put(V(*o[:3])), axis=unit(M @ V(*o[3:6])), speed=o[6], held=1)
+                grp = turning[l]; way = None                                            # sparks go on circling where the tip was
+            if l != 2: self.solid(grp, p, q[:, 3:5] * scale, T, n, 0, pulse, way)
+            if l >= 2: self.solid(grp, p, q[:, 3:5] * scale, G, n, 2, pulse, way)
     def weapon(self):
         if "bow" in self.spec: return self.bow()
         c, s = self.card, self.spec; W = lambda *p: os.path.join(ART, "weapons", *p)
@@ -250,9 +254,9 @@ class Look:
                 uv = q[:, 3:5] * scale
                 if l != 2 and not (c == "gale_lancer" and l > 2): self.solid(grp, p, uv, T, n, 0, pulse)
                 if l >= 2: self.solid(grp, p, uv, G, n, 2, pulse)
-    def solid(self, grp, p, uv, img, n, mode, pulse):
+    def solid(self, grp, p, uv, img, n, mode, pulse, way=None):
         im = self.images[img][1]; a, b = np.floor(uv.min(0) + 1e-3).astype(int), np.ceil(uv.max(0) - 1e-3).astype(int); r = im[max(0, a[1]):max(b[1], a[1] + 1), max(0, a[0]):max(b[0], a[0] + 1)]
-        if r.size and (r[..., 3] > 25).any() and (mode != 2 or r[..., :3].any()): self.quad(grp, p, uv, img, n, mode, pulse if mode == 2 else 0)
+        if r.size and (r[..., 3] > 25).any() and (mode != 2 or r[..., :3].any()): self.quad(grp, p, uv, img, n, mode, pulse if mode == 2 else 0, way)
     def check(self): assert len(self.quads) < 6000 and len(self.groups) < 64, (self.card, len(self.quads), len(self.groups))
     # ------------------------------------------------ one picture, one file
     def atlas(self):
@@ -276,7 +280,7 @@ class Look:
         self.offset = {i: (np.array(at[i]) - box[i][0]) for i in at}; self.size = W, Hh; return Image.fromarray(im)
     def write(self):
         im = self.atlas(); d = os.path.join(OUT, "textures", "entity", "gacha", "look"); os.makedirs(d, exist_ok=True); im.save(os.path.join(d, self.card + "_look.png"), optimize=True); Image.open(self.at(self.spec["skin"])).convert("RGBA").save(os.path.join(d, self.card + ".png"), optimize=True)
-        o = io.BytesIO(); w = lambda f, *a: o.write(struct.pack(">" + f, *a)); w("bb", 1, self.slim)
+        o = io.BytesIO(); w = lambda f, *a: o.write(struct.pack(">" + f, *a)); w("bb", 2 if "bow" in self.spec else 1, self.slim)
         from bake_fx import euler
         for l in LIMBS:
             r = [float(x) for x in self.spec.get("pose", {}).get(l, (0, 0, 0))]
@@ -292,7 +296,7 @@ class Look:
         w("b", len(runs)); size = V(*self.size)
         for (mode, pulse), qs in sorted(runs.items()):
             qs.sort(key=lambda q: -q[7]); area = np.cumsum([q[7] for q in qs]); cut = lambda s: int(np.searchsorted(area, area[-1] * s) + 1); w("bbHHH", mode, pulse, len(qs), min(len(qs), cut(.97)), min(len(qs), cut(.85), 420))
-            for q in qs: w("bb", q[2], q[0] == 1); w("3b", *(np.round(q[6] * 127).astype(int))); [w("3f2f", *p, *((uv + self.offset[q[5]]) / size)) for p, uv in zip(q[3], q[4])]
+            for q in qs: w("bb", q[2], q[0] == 1); w("3b", *(np.round(q[6] * 127).astype(int))); [w("3f2f", *p, *((uv + self.offset[q[5]]) / size)) for p, uv in zip(q[3], q[4])]; "bow" in self.spec and (w("b", q[8] is not None), q[8] is not None and w("12f", *q[8].ravel()))
         d = os.path.join(OUT, "follower_look"); os.makedirs(d, exist_ok=True); data = gzip.compress(o.getvalue(), 9, mtime=0); open(os.path.join(d, self.card + ".look.gz"), "wb").write(data)
         n = lambda m: sum(q[0] == m for q in self.quads); print(f"{self.card}: {self.cubes} cubes, {n(0)} solid, {n(1)} lit, {n(2)} glow quads, {len(self.groups)} groups, picture {self.size}, {len(data) // 1024} KB")
 

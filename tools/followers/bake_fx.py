@@ -15,17 +15,18 @@ TURNS = 16                                               # the file also turns n
 FOLLOW = DASH | 8                                        # moves with its caster and turns with the body
 FACE, FACE2, PLATE, BOX, GEM, RING, EYE_RING, BALL, RIM, GLOW, LINE = range(11)
 # active id: (file, target z the preview was drawn for, radius round the target that must not be stretched, flags). Target 0 = round the caster, nothing is moved
+# v3/magic/solids/*: what stays solid of a move whose light is flowing magic now (vfx/client/follower/magic)
 E = {
-    "ribbon_lash": ("aurora_maid/fx_ribbon_lash.py", 11.2, 1.5, 0), "aurora_curtain": ("aurora_maid/fx_aurora_curtain.py", 0, 0, FOLLOW), "aurora_borealis_blessing": ("aurora_maid/fx_borealis_blessing.py", 0, 0, FOLLOW | NEAR),
+    "ribbon_lash": ("aurora_maid/fx_ribbon_lash.py", 11.2, 1.5, 0), "aurora_curtain": ("aurora_maid/fx_aurora_curtain.py", 0, 0, FOLLOW), "aurora_borealis_blessing": ("v3/magic/solids/borealis_blessing_solids.py", 0, 0, FOLLOW | NEAR),
     "burning_pages": ("cinder_sage/effects/burning_pages.py", 0, 0, SHARE), "pyre_of_the_last_library": ("cinder_sage/effects/pyre_of_the_last_library.py", 11, 99, 0), "smoulder_ward": ("cinder_sage/effects/smoulder_ward.py", 0, 0, FOLLOW),
     "clockface_bulwark": ("clockwork/source/clockface_bulwark.py", 0, 0, FOLLOW), "grand_chime": ("clockwork/source/grand_chime.py", 0, 0, 0), "mainspring_release": ("clockwork/source/mainspring_release.py", 7.2, 99, 0),
     "sovereign_court_of_blades": ("crimson_sovereign/effects/court_of_blades.py", 0, 0, 0), "sovereign_falling_decree": ("crimson_sovereign/effects/falling_decree.py", 0, 0, 0), "sovereign_gravewalk": ("crimson_sovereign/effects/gravewalk.py", 11, 2, 0),
     "sovereign_sword_rain": ("crimson_sovereign/effects/sword_rain.py", 0, 99, 0),
-    "dawn_aegis_of_morning": ("dawnbreaker/fx_aegis_of_morning.py", 0, 0, FOLLOW), "dawn_eternal_daybreak": ("dawnbreaker/fx_eternal_daybreak.py", 0, 0, 0), "dawn_judgement_beam": ("dawnbreaker/fx_judgement_beam.py", 0, 0, 0),
+    "dawn_aegis_of_morning": ("dawnbreaker/fx_aegis_of_morning.py", 0, 0, FOLLOW), "dawn_eternal_daybreak": ("v3/magic/solids/eternal_daybreak_solids.py", 0, 0, 0), "dawn_judgement_beam": ("v3/magic/solids/judgement_beam_solids.py", 0, 0, 0),
     "ember_caldera_throne": ("ember_archmage/effects/caldera_throne.py", 0, 0, 0), "ember_cinder_ward": ("ember_archmage/effects/cinder_ward.py", 0, 0, FOLLOW), "ember_great_phoenix_dive": ("ember_archmage/effects/great_phoenix_dive.py", 0, 0, 0),
     "gleipnir_hunt_leap": ("fenrir/effects/hunt_leap.py", 14, 3.5, 0), "gleipnir_ragnarok_hunt": ("fenrir/effects/ragnarok_hunt.py", 0, 0, 0), "gleipnir_spectral_lunge": ("fenrir/effects/spectral_lunge.py", 0, 0, 0),
     "cavalry_charge": ("gale_lancer/effects/cavalry_charge.py", 0, 0, DASH), "gale_spiral": ("gale_lancer/effects/gale_spiral.py", 0, 0, 0), "tempest_impale": ("gale_lancer/effects/tempest_impale.py", 5.2, 4, 0),
-    "hollow_galaxy_rain": ("hollow_star/effects/galaxy_rain.py", 15, 99, 0), "hollow_firmament": ("hollow_star/effects/hollow_firmament.py", 0, 0, 0), "hollow_hollow_sun_pull": ("hollow_star/effects/hollow_sun_pull.py", 15, 99, 0),
+    "hollow_galaxy_rain": ("v3/magic/solids/galaxy_rain_solids.py", 15, 99, 0), "hollow_firmament": ("hollow_star/effects/hollow_firmament.py", 0, 0, 0), "hollow_hollow_sun_pull": ("v3/magic/solids/hollow_sun_pull_solids.py", 15, 99, 0),
     "hollow_orbit_ring_ward": ("hollow_star/effects/orbit_ring_ward.py", 0, 0, FOLLOW),
     "bulwark_gate_of_judgement": ("last_bulwark/effects/gate_of_judgement.py", 0, 0, FOLLOW), "bulwark_sigil_shockwave": ("last_bulwark/effects/sigil_shockwave.py", 0, 0, 0), "bulwark_fortress_stands": ("last_bulwark/effects/the_fortress_stands.py", 0, 0, 0),
     "bulwark_tide_breaker": ("last_bulwark/effects/tide_breaker.py", 0, 0, 0),
@@ -33,7 +34,7 @@ E = {
     "avalanche_fall": ("stonehide/effects/avalanche_fall.py", 7.6, 99, 0), "fault_line": ("stonehide/effects/fault_line.py", 0, 0, 0), "monolith_stance": ("stonehide/effects/monolith_stance.py", 0, 0, FOLLOW),
     "veil_palace_garden": ("veil_empress/effects/palace_garden.py", 0, 0, 0), "veil_petal_arrow_rain": ("veil_empress/effects/petal_arrow_rain.py", 15, 12, 0), "veil_veil_of_light": ("veil_empress/effects/veil_of_light.py", 0, 0, FOLLOW | NEAR),
     "veil_veil_step": ("veil_empress/effects/veil_step.py", 0, 0, 0),
-    "cosmic_barrage": ("void_fletcher/effects/cosmic_barrage.py", 0, 0, SHARE), "meteor_constellation": ("void_fletcher/effects/meteor_constellation.py", 12, 9, 0), "rift_step": ("void_fletcher/effects/rift_step.py", 0, 0, 0),
+    "cosmic_barrage": ("void_fletcher/effects/cosmic_barrage.py", 0, 0, SHARE), "meteor_constellation": ("void_fletcher/effects/meteor_constellation.py", 12, 9, 0), "rift_step": ("v3/magic/solids/rift_step_solids.py", 0, 0, 0),
     "annihilation_glaive": ("war_doll/effects/annihilation_glaive.py", 0, 0, 0), "judgement_lance": ("war_doll/effects/judgement_lance.py", 0, 0, 0), "wing_dive": ("war_doll/effects/wing_dive.py", 0, 0, DASH),
     "wtree_the_tree_still_stands": ("world_tree_guardian/effects/the_tree_still_stands.py", 0, 0, 0), "totality_path_of_totality": ("eclipse_queen/effects/path_of_totality.py", 0, 0, 0), "heavenpiercer_breach_of_heaven": ("heavenpiercer/effects/breach_of_heaven.py", 0, 0, 0),
     "primordial_first_fire_breath": ("primordial_dragon/effects/the_first_fire.py", 0, 0, 0), "firstdawn_lotus_of_first_light": ("grace_of_the_first_dawn/effects/lotus_of_first_light.py", 0, 0, NEAR),
@@ -160,13 +161,8 @@ def euler(r):
 
 LIMBS = ("arm_r", "arm_l", "leg_r", "leg_l", "head", "body")
 smooth = lambda x: (lambda x: x * x * (3 - 2 * x))(max(0., min(1., x)))
-def bow_shot(t):
-    """the approved shot stands sideways, which a follower cannot: the bow arm points forward, the other hand draws and lets go at tick 14"""
-    k = smooth(t / 5) * (1 - smooth((t - 30) / 12)); d = smooth((t - 4) / 8) if t < 14 else 1 - smooth((t - 14) / 3); r = smooth((t - 14) / 3) * (1 - smooth((t - 24) / 10))
-    return {"arm_r": [34 + 56 * k, 8 - 8 * k, 0], "arm_l": [-6 + 98 * k - 34 * r, 8 - 8 * k + 34 * r, (52 + 14 * d) * k * (1 - r)]}, {"weapon": (0, 0, BOW_ROLL * k)}
-BOW_ROLL = 88
 # what the preview sheet did with the follower itself: (the limbs, turns of its named groups in degrees)
-FOLLOWER = {"heavenpiercer_breach_of_heaven": lambda e, t: bow_shot(t), "primordial_first_fire_breath": lambda e, t: (None, e.turns(t)),
+FOLLOWER = {"primordial_first_fire_breath": lambda e, t: (None, e.turns(t)),
             "firstdawn_lotus_of_first_light": lambda e, t: (lambda p: ({**p, **{a: [p[a][0], 0, 16 - 3.5 * (p[a][0] - 50) / 27] for a in ("arm_r", "arm_l")}}, {}))(e.pose0(t))}      # both hands stay at the lotus while they lift it
 
 # the staffs stand upright in the hand now: arm and shaft angle at rest. A cast starts and ends there, and the shaft stays upright (62 to 98 degrees) while the arm moves; was = the shaft angle a blow was drawn with; a pose with its own "wrist" uses that.
@@ -186,6 +182,9 @@ FOLLOWER |= {"totality_path_of_totality": lambda e, t: (e.pose0(t), e.turns(t)),
              **{n: staff("hollow_star") for n in ("hollow_galaxy_rain", "hollow_firmament", "hollow_hollow_sun_pull", "hollow_orbit_ring_ward")},
              "judgement_lance": staff("war_doll"), "annihilation_glaive": staff("war_doll", 101), "wing_dive": staff("war_doll", 101), **{n: staff("gale_lancer", 100) for n in ("cavalry_charge", "gale_spiral", "tempest_impale")},
              **{n: staff("fenrir", None, -10, 112, -30) for n in ("gleipnir_hunt_leap", "gleipnir_ragnarok_hunt", "gleipnir_spectral_lunge")}}      # his two-block sabre: never lower than 10 degrees under level (it would cut the ground), never far back over the head
+
+# the three archers hold, aim and shoot their bows the way _archers/archer.py works out
+ARCHERS = ("heavenpiercer_breach_of_heaven", "cosmic_barrage", "meteor_constellation", "rift_step", "veil_palace_garden", "veil_petal_arrow_rain", "veil_veil_of_light", "veil_veil_step")
 
 def poses(e, n):
     """per limb the angles at every tick (unwrapped so the game can slide between them), the lift of the whole body, and which worn pieces are away while the effect shows them big"""
@@ -226,6 +225,7 @@ def bake(name):
     if name == "sovereign_sword_rain": z, rigid = -e.STAND[2], 99; move = np.array((0, 0, z))
     else: move = None
     if name == "lunar_eclipse": z = float(e.SPOT[2])
+    if name in ARCHERS: sys.path.insert(0, os.path.join(ART, "_archers")); import archer; rows = archer.ready(name, e); FOLLOWER[name] = lambda e, t: rows[int(t)]
     tracks = {}
     for t in range(n + 1):
         for key, (kind, a, b, mark, nums, cols) in run(e, float(t), marks, pairs).items():
@@ -241,7 +241,7 @@ def bake(name):
     if name in FOLLOWER:
         e.pose0 = getattr(e, "pose", None); all_ = [FOLLOWER[name](e, float(t)) for t in range(n + 1)]
         if all_[0][0]: e.pose = lambda t: all_[t][0]
-        for q in all_[0][1]: turns[q] = np.unwrap(np.radians([a[1][q] for a in all_]), axis=0)                     # a turn in the model's own space is a ModelPart turn as it stands
+        for q in all_[0][1]: turns[q] = np.array([a[1][q] for a in all_], float) if q == "draw" else np.unwrap(np.radians([a[1][q] for a in all_]), axis=0)      # a turn in the model's own space is a ModelPart turn as it stands. "draw" is no turn: how far the bow is drawn 0..1, arrow on the string 0 / 1
     w = io.BytesIO(); W = lambda f, *v: w.write(struct.pack(">" + f, *v)); limbs, lift, away = poses(e, n)
     W("Bhffb", 1, n, z, rigid if z else 0, flags | (TURNS if turns else 0)); places = [] if marks is None else [(float(p[0]), float(p[-1] if len(p) != 3 else p[2])) for p in marks]; W("b", len(places)); [W("ff", *p) for p in places]
     W("b", len(limbs))

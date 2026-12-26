@@ -6,7 +6,8 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 public final class MagicMoves {
     private MagicMoves() {}
 
-    private static final java.util.Set<String> ALL = java.util.Set.of("totality_path_of_totality", "primordial_first_fire_breath", "heavenpiercer_breach_of_heaven", "wtree_the_tree_still_stands", "firstdawn_lotus_of_first_light");
+    private static final java.util.Set<String> ALL = java.util.Set.of("totality_path_of_totality", "primordial_first_fire_breath", "heavenpiercer_breach_of_heaven", "wtree_the_tree_still_stands", "wtree_the_tree_goes_home", "firstdawn_lotus_of_first_light", 
+            "hollow_galaxy_rain", "hollow_hollow_sun_pull", "dawn_judgement_beam", "dawn_eternal_daybreak", "aurora_borealis_blessing", "rift_step");
 
     public static boolean has(String move) { return ALL.contains(move); }
     public static java.util.Set<String> all() { return ALL; }
@@ -18,7 +19,14 @@ public final class MagicMoves {
             case "primordial_first_fire_breath" -> FirstFire.draw(m, t);
             case "heavenpiercer_breach_of_heaven" -> BreachOfHeaven.draw(m, t);
             case "wtree_the_tree_still_stands" -> TreeStillStands.draw(m, t);
+            case "wtree_the_tree_goes_home" -> TreeStillStands.drawFall(m, t);
             case "firstdawn_lotus_of_first_light" -> LotusOfFirstLight.draw(m, t);
+            case "hollow_galaxy_rain" -> GalaxyRain.draw(m, t);
+            case "hollow_hollow_sun_pull" -> HollowSun.draw(m, t);
+            case "dawn_judgement_beam" -> JudgementBeam.draw(m, t);
+            case "dawn_eternal_daybreak" -> EternalDaybreak.draw(m, t);
+            case "aurora_borealis_blessing" -> BorealisBlessing.draw(m, t);
+            case "rift_step" -> RiftStep.draw(m, t);
             default -> { return false; }
         }
         return true;

@@ -31,7 +31,7 @@ public final class FollowerFx {
             + "bulwark_fortress_stands:64 bulwark_tide_breaker:42 eclipse_step:30 lunar_eclipse:52 moonlit_waltz:40 avalanche_fall:46 fault_line:34 monolith_stance:40 veil_palace_garden:100 "
             + "veil_petal_arrow_rain:84 veil_veil_of_light:70 veil_veil_step:40 cosmic_barrage:46 meteor_constellation:76 rift_step:27 annihilation_glaive:58 judgement_lance:44 wing_dive:34 "
             + "winter_hoarfrost_leap:38 winter_maw_bite:46 winter_white_hunt:80 "
-            + "wtree_the_tree_still_stands:80 totality_path_of_totality:90 heavenpiercer_breach_of_heaven:46 primordial_first_fire_breath:84 firstdawn_lotus_of_first_light:66";
+            + "wtree_the_tree_still_stands:80 totality_path_of_totality:90 heavenpiercer_breach_of_heaven:46 primordial_first_fire_breath:84 firstdawn_lotus_of_first_light:66 wtree_the_tree_goes_home:36";
     public static final int MARKS = 4;
     private static final int BITS = 19, MASK = (1 << BITS) - 1;
 
