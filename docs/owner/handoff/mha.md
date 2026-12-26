@@ -159,3 +159,5 @@ Fire is now an 8-frame billow flipbook and the Frost Grip casing its own 32 px s
 
 ### Fine tune (owner: fire lighter; Frost Grip looked weird; bigger body moves)
 Lighter fire ramp; the grip is one uneven nine-sided ice shell with shards instead of stacked cubes; new path, wall, jet and launch clips (script-written); the jet fires from hand and feet.
+
+### Limbs only (owner): each clip moves only the limb the move uses; Flame Jet fires from the left hand alone; new hchh_grip_feet stomp.

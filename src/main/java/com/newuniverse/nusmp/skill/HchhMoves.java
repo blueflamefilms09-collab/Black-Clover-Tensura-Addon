@@ -152,7 +152,7 @@ public final class HchhMoves {
         GRIPS.put(foe.getUUID(), new Grip(p.getUUID(), foe, p.level().getGameTime() + ticks, full, power, foe.position()));
         foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 9), p);
         if (full) foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 9), p);
-        pose(p, "grip");
+        pose(p, full ? "grip" : "grip_feet");
         sound(p, SoundEvents.PLAYER_HURT_FREEZE, 0.8f);
         fx(p, HeatRules.FX_GRIP, foe.position(), foe.position(), ticks, full ? 2f : 1f, foe.getId());
         SkillUtil.actionbar(p, SkillMsg.t("hchh.gripped", "Frost Grip: held %s s", String.format(java.util.Locale.ROOT, "%.1f", ticks / 20f)));

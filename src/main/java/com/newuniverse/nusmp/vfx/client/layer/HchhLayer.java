@@ -146,13 +146,10 @@ public final class HchhLayer extends AbstractVfxLayer {
                 Vector3f back = new Vector3f((float) -v.x, (float) -v.y, (float) -v.z);
                 if (back.lengthSquared() < 1e-3f) back.set(0, -1, 0);
                 back.normalize();
-                Vector3f side = new Vector3f(back.z, 0, -back.x);
-                if (side.lengthSquared() > 1e-4f) side.normalize(0.45f);
-                Vector3f hand = new Vector3f(at).add(side).add(0, 0.9f, 0), feet = new Vector3f(at).add(0, 0.1f, 0);
-                blast(ctx, buf, hand, back, 2.6f, 0.9f, 0.6f, time, 0.16f, ctx.seg(40, 14), 1f, alpha);
-                blast(ctx, buf, feet, back, 3.5f, 1.3f, 0.9f, time + 3f, 0.16f, ctx.seg(60, 20), 1f, alpha);
-                VfxBloom.glow(ctx, buf, hand, 0.35f, ORANGE, alpha);
-                VfxBloom.glow(ctx, buf, feet, 0.5f, ORANGE, alpha);
+                float yaw = (on instanceof net.minecraft.world.entity.LivingEntity body ? body.yBodyRot : on.getYRot()) * Mth.DEG_TO_RAD;
+                Vector3f hand = new Vector3f(at).add(Mth.cos(yaw) * 0.45f, 0.8f, Mth.sin(yaw) * 0.45f);        // the left hand, the only thing firing
+                blast(ctx, buf, hand, back, 3.5f, 1.2f, 0.9f, time, 0.16f, ctx.seg(80, 28), 1f, alpha);
+                VfxBloom.glow(ctx, buf, hand, 0.45f, ORANGE, alpha);
             }
             case HeatRules.FX_GRIP -> {                                      // ice grows up the foe: crystals round the feet, or a jagged casing to the head
                 float wide = on != null ? on.getBbWidth() * 0.6f : 0.4f, tall = on != null ? on.getBbHeight() : 2f, grow = Math.min(1f, age / 5f);
