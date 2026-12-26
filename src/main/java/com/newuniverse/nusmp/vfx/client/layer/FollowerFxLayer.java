@@ -77,6 +77,8 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
     private final Map<VfxInstance, Cast> running = new HashMap<>();
     private final Vector3f a = new Vector3f(), b = new Vector3f();
     private final float[] quad = new float[12];
+    /** The mark is the caster itself: by its id, not by how near it stands, so that a foe that steps close never drops out of the turn order. */
+    private final boolean[] self = new boolean[FollowerFxMesh.MARKS];
     private int frame, full, flowing;
 
     public static void setOn(boolean v) { on = v; }
@@ -183,7 +185,6 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
             if (d.target > 0) base = spot;
         } else {
             marks(cast, d, base, sin, cos, ctx.partialTick);
-            mesh.play(d, inst.ageTicks(ctx.partialTick), d.target > 0 ? dist : Math.max(1f, dist), (float) way.y);
         }
         boolean magic = cast.magic && near;
         float bx = (float) (base.x - ctx.camPos.x), by = (float) (base.y - ctx.camPos.y), bz = (float) (base.z - ctx.camPos.z);
@@ -194,13 +195,14 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
             flow.reach(d.target, d.rigid, d.target > 0 ? dist : Math.max(1f, dist), (float) way.y);
             flow.places = 0;
             for (int i = 0; i < FollowerFxMesh.MARKS; i++) {
-                float x = mesh.foe[i * 3], y = mesh.foe[i * 3 + 1], z = mesh.foe[i * 3 + 2];
-                if (!mesh.has[i] || x * x + z * z < 0.25f) continue;                          // the caster is among its own allies
+                if (!mesh.has[i] || self[i]) continue;                                         // the caster is among its own allies
                 int k = flow.places++ * 3;
-                flow.place[k] = x; flow.place[k + 1] = y; flow.place[k + 2] = z;
+                flow.place[k] = mesh.foe[i * 3]; flow.place[k + 1] = mesh.foe[i * 3 + 1]; flow.place[k + 2] = mesh.foe[i * 3 + 2];
             }
             MagicMoves.draw(cast.move.id(), flow, inst.ageTicks(ctx.partialTick));
+            MagicMoves.hang(cast.move.id(), mesh);
         }
+        if (near) mesh.play(d, inst.ageTicks(ctx.partialTick), d.target > 0 ? dist : Math.max(1f, dist), (float) way.y);      // after the magic: it may say where the solid shapes hang
         draw(ctx, buf, bx, by, bz, sin, cos, magic);
         if (magic) flow(buf, bx, by, bz, sin, cos);
         cast.used = Math.max(320, buf.activationUsed());
@@ -219,6 +221,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
             Entity e = entity(cast.marks[k]);
             if (e != null) cast.last[k] = e.getPosition(partial);
             mesh.has[i] = cast.last[k] != null;
+            self[i] = cast.marks[k] == cast.inst.payload.followEntity();
             if (!mesh.has[i]) continue;
             Vec3 p = cast.last[k].subtract(base);
             mesh.foe[i * 3] = (float) (p.x * cos - p.z * sin);

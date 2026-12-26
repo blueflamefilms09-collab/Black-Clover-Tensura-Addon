@@ -102,3 +102,6 @@ Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial D
 - Worst case in faces, magic and solids together (limit 2600 + 512): 1523, 883, 1289, 1170, 1393, 1390, 1354, 1498. Far away about 40 percent less. No allocation per frame, no new packets, no server work.
 - Six new small pictures (94 KB): `magic_milky, _sigil_moon, _chain, _rime, _crown, _silk`, painted by `tools/followers/magic_textures.py`.
 - Test one: `/multiverse gacha effect <move>`.
+- Ragnarok Hunt (owner's correction): the wolf's head model is unchanged; he now hangs above the centre, turns to the real foe of each blow and breathes out of his mouth. The baked head is hung as one stiff piece (`FollowerFxMesh.hang`, asked by `MagicMoves.hang`). Needs about 17 blocks of open height. Worst case 1308 faces.
+- White Hunt: wolves and fangs modelled in Blender (`v3/magic/models/winter_pack.py/.blend`), drawn by `WhiteHuntPack`, picture `magic_ice` (5 KB). Worst case 1688 faces.
+- A foe that steps close to the caster no longer drops out of the list of marks; only the caster itself does (by entity id).

@@ -39,9 +39,10 @@ public class Film {
                 float d = across * 1.25f; focal = W / across * d; set(eye, cx - fw[0] * d, cy - fw[1] * d, cz - fw[2] * d); sky();
                 List<Q> q = new ArrayList<>(); dummies(q, a.length > 16 ? a[16] : "", skin); if (tree) BlockTree.draw(q, t, home); look(q, look, pose, fx, t, body, skin, sheet); draw(q);
                 q.clear(); List<Q> late = new ArrayList<>();
+                float hx = home ? BlockTree.X : 0, hz = home ? BlockTree.Z : 0; flow.begin(eye[0] - hx, eye[1], eye[2] - hz, rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); if (fx != null) flow.reach(fx.target, fx.rigid, Math.max(1f, fx.target), 0f); MagicMoves.draw(a[2], flow, t);      // before the solids: it may say where they hang
                 if (fx != null && t < fx.ticks + 1) {
                     for (int i = 0; i < 4; i++) { solid.has[i] = i < fx.places.length / 2; if (solid.has[i]) { solid.foe[i * 3] = fx.places[i * 2]; solid.foe[i * 3 + 1] = 0; solid.foe[i * 3 + 2] = fx.places[i * 2 + 1]; } }
-                    solid.begin(eye[0], eye[1], eye[2], 1f).play(fx, t, Math.max(1f, fx.target), 0f); solid.sort();
+                    solid.begin(eye[0], eye[1], eye[2], 1f); MagicMoves.hang(a[2], solid); solid.play(fx, t, Math.max(1f, fx.target), 0f); solid.sort();
                     for (int pass = 0; pass < 2; pass++) for (int n = 0; n < solid.quads(); n++) { int i = solid.nth(n); boolean full = true; int[] c = new int[4]; float[] v = new float[20]; for (int k = 0; k < 4; k++) { c[k] = solid.col[i * 4 + k]; full &= c[k] >>> 24 >= 250; for (int j = 0; j < 3; j++) v[k * 5 + j] = solid.pos[i * 12 + k * 3 + j]; }
                         if (full == (pass == 0)) q.add(new Q(v, c, null, full ? Mode.SOLID : Mode.SOFT, false, false, 1)); }
                     Tex soft = magic[MagicMesh.SOFT];
@@ -50,7 +51,7 @@ public class Film {
                         else { float[] A = {h[k], h[k + 1], h[k + 2]}, B = {h[k + 3], h[k + 4], h[k + 5]}, D = {B[0] - A[0], B[1] - A[1], B[2] - A[2]}, V = {eye[0] - (A[0] + B[0]) / 2, eye[1] - (A[1] + B[1]) / 2, eye[2] - (A[2] + B[2]) / 2}, w = new float[3]; unit(D); cross(w, D, V); unit(w); float e = s / 2; int col = MagicMesh.alpha(c, .6f * g);
                             late.add(new Q(new float[]{A[0] - D[0] * e - w[0] * e, A[1] - D[1] * e - w[1] * e, A[2] - D[2] * e - w[2] * e, 0, 1, A[0] - D[0] * e + w[0] * e, A[1] - D[1] * e + w[1] * e, A[2] - D[2] * e + w[2] * e, 1, 1, B[0] + D[0] * e + w[0] * e, B[1] + D[1] * e + w[1] * e, B[2] + D[2] * e + w[2] * e, 1, 0, B[0] + D[0] * e - w[0] * e, B[1] + D[1] * e - w[1] * e, B[2] + D[2] * e - w[2] * e, 0, 0}, new int[]{col, col, col, col}, soft, Mode.SOFT, true, true, 1)); } }
                 }
-                float hx = home ? BlockTree.X : 0, hz = home ? BlockTree.Z : 0; flow.begin(eye[0] - hx, eye[1], eye[2] - hz, rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); if (fx != null) flow.reach(fx.target, fx.rigid, Math.max(1f, fx.target), 0f); MagicMoves.draw(a[2], flow, t); most = Math.max(most, flow.quads() + solid.quads());
+                most = Math.max(most, flow.quads() + solid.quads());
                 // the game draws one batch per texture, see-through before light, in the order of their first face
                 LinkedHashMap<Integer, List<Q>> batch = new LinkedHashMap<>();
                 for (int i = 0; i < flow.quads(); i++) { int x = flow.tex[i]; boolean add = flow.add[i]; float[] v = new float[20]; int[] c = new int[4]; for (int k = 0; k < 4; k++) { c[k] = flow.col[i * 4 + k]; v[k * 5 + 3] = flow.uv[i * 8 + k * 2]; v[k * 5 + 4] = flow.uv[i * 8 + k * 2 + 1]; for (int j = 0; j < 3; j++) v[k * 5 + j] = flow.pos[i * 12 + k * 3 + j] + (j == 0 ? hx : j == 2 ? hz : 0); }

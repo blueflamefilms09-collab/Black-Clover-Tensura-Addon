@@ -234,3 +234,36 @@ for i, (wd, lean_) in enumerate(((.62, .0), (.44, .28))):
 row[:, 192:] = np.clip((.62 - rr_) * 9, 0, 1) * (.45 + .3 * np.clip(1 - np.hypot(a_ + .2, b_ + .22) / .5, 0, 1) + .25 * (rr_ > .52)); pic[208:] = row
 save("silk", pic)
 print("ok", sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT) if f.startswith("magic_")))
+# ice with a surface for the wolves and the fangs of White Hunt, in big pixels (4 x 4). Firm: the height is how light it is, and cracks and rims, the highest, light up first. Left: two strips for the tusks (root below); right: eight squares: snowy fur, facet, veined ice, head, leg (paw below), brush of the tail, white, rubble
+def ice(seed=5):
+    G = np.random.RandomState(seed); A = np.zeros((64, 64)); Y, X = np.mgrid[0:16, 0:16]
+    def crack(a, x, y, dx, dy, n, k):
+        for _ in range(n):
+            if 0 <= int(y) < a.shape[0] and 0 <= int(x) < a.shape[1]: a[int(y), int(x)] = max(a[int(y), int(x)], k)
+            x += dx + G.uniform(-.55, .55); y += dy + G.uniform(-.35, .35)
+    def step(a, y, k, *turns):                                                 # a crack without gaps: across, then down
+        x = 0
+        for w, d in turns:
+            for _ in range(w): a[min(15, y), min(15, x)] = k; x += 1
+            for _ in range(d): a[min(15, y), min(15, x)] = k; y += 1
+    def facet(lo, hi, cut): a = np.where(X + Y * .8 < cut, hi, lo) + G.choice((-.05, 0, .05), (16, 16)); return a
+    def rim(a, k, l=.12): a[0], a[:, 0] = np.maximum(a[0], k), np.maximum(a[:, 0], k - .06); a[-1] -= l; a[:, -1] -= l * .6; return a
+    def locks(a, n, lo, hi):                                                    # pointed locks of fur that run down the picture
+        for i in range(n):
+            x, y, l = G.randint(0, 16), G.randint(-4, 12), G.randint(4, 8)
+            for j in range(l):
+                if 0 <= y + j < 16: a[y + j, x % 16] = hi - (hi - lo) * j / l; a[y + j, (x + 1) % 16] = min(a[y + j, (x + 1) % 16], lo) if j > l // 2 else hi - .12
+        return a
+    fur = locks(np.full((16, 16), .95) + G.choice((-.03, 0, .03), (16, 16)), 17, .84, 1.)
+    face = rim(facet(.62, .78, 13), .95); crack(face, 4, 15, .5, -1, 9, .9)
+    vein = facet(.54, .66, 15); step(vein, 3, 1., (3, 1), (2, 3), (4, 2), (3, 1), (4, 0)); step(vein, 9, .92, (2, 2), (4, 1), (2, 3)); vein[2:7, 9] = .92; vein[1, 9:13] = .92; rim(vein, .74, .04)
+    head = rim(facet(.86, .95, 12), 1., .1); leg = np.clip(.60 + .026 * Y, 0, .98) + G.choice((-.05, 0, .05), (16, 16)); leg[:, 0] = .92; leg[:, 15] -= .1; crack(leg, 8, 0, 0, 1, 9, .86)
+    tail = locks(np.full((16, 16), .92) + G.choice((-.04, 0, .04), (16, 16)), 15, .76, 1.); gum = np.clip(.98 - .022 * Y, 0, 1) + G.choice((-.10, -.04, 0, .05), (16, 16))
+    for i, a in enumerate((fur, face, vein, head, leg, tail, np.ones((16, 16)), gum)): A[i // 2 * 16:i // 2 * 16 + 16, 32 + i % 2 * 16:48 + i % 2 * 16] = a
+    for s in range(2):                                                          # a tusk: two faces side by side, clear above, bubbles and cracks in the middle, rime climbing out of the root
+        y, x = np.mgrid[0:64, 0:16]; h = 1 - y / 63; a = np.where((x % 8) + (y % 21) * .33 < 6, .74, .62) + .20 * h ** 2 + G.choice((-.04, 0, .04), (64, 16)); a[:, 0] = a[:, 8] = .96; a[:, 7] -= .10; a[:, 15] -= .10
+        for i in range(5): crack(a, G.randint(1, 15), 60 - i * 11, G.uniform(-.25, .25), -1, 15, .95 - .03 * i)
+        for x_ in range(16): k = 9 + G.randint(0, 9) + (4 if x_ % 8 in (0, 3) else 0); a[64 - k:, x_] = np.maximum(a[64 - k:, x_], .90 + G.choice((0, .06), k)); a[63 - k, x_] = .78
+        A[:, s * 16:s * 16 + 16] = a
+    return np.kron(np.clip(A, .14, 1), np.ones((4, 4)))
+save("ice", ice())

@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.follower.magic;
 
+import com.newuniverse.nusmp.vfx.client.follower.FollowerFxMesh;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 
 /** Which moves have flowing magic over their solid shapes. A move that is not named here is drawn as before. */
@@ -12,6 +13,9 @@ public final class MagicMoves {
 
     public static boolean has(String move) { return ALL.contains(move); }
     public static java.util.Set<String> all() { return ALL; }
+
+    /** Before the solid shapes of this move are played, after {@link #draw} at the same moment: some of them hang where the magic says (the wolf of Ragnarok Hunt turns to the real foes). */
+    public static void hang(String move, FollowerFxMesh solid) { if (move.equals("gleipnir_ragnarok_hunt")) RagnarokHunt.hang(solid); }
 
     /** Adds the magic of a move at a moment (ticks). False = this move has none. */
     public static boolean draw(String move, MagicMesh m, float t) {

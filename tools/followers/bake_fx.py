@@ -38,7 +38,7 @@ E = {
     "annihilation_glaive": ("war_doll/effects/annihilation_glaive.py", 0, 0, 0), "judgement_lance": ("war_doll/effects/judgement_lance.py", 0, 0, 0), "wing_dive": ("war_doll/effects/wing_dive.py", 0, 0, DASH),
     "wtree_the_tree_still_stands": ("world_tree_guardian/effects/the_tree_still_stands.py", 0, 0, 0), "totality_path_of_totality": ("eclipse_queen/effects/path_of_totality.py", 0, 0, 0), "heavenpiercer_breach_of_heaven": ("heavenpiercer/effects/breach_of_heaven.py", 0, 0, 0),
     "primordial_first_fire_breath": ("primordial_dragon/effects/the_first_fire.py", 0, 0, 0), "firstdawn_lotus_of_first_light": ("grace_of_the_first_dawn/effects/lotus_of_first_light.py", 0, 0, NEAR),
-    "winter_hoarfrost_leap": ("winterfang/effects/hoarfrost_leap.py", 8, 4.5, 0), "winter_maw_bite": ("winterfang/effects/maw_bite.py", 10, 99, 0), "winter_white_hunt": ("v3/magic/solids/white_hunt_solids.py", 0, 0, 0),
+    "winter_hoarfrost_leap": ("winterfang/effects/hoarfrost_leap.py", 8, 4.5, 0), "winter_maw_bite": ("winterfang/effects/maw_bite.py", 10, 99, 0), "winter_white_hunt": ("v3/magic/solids/white_hunt_solids_v2.py", 0, 0, 0),
 }
 # shapes that stand on one foe or ally: (function in the effect file, name of its loop variable, how many places) and the places themselves
 MARKS = {

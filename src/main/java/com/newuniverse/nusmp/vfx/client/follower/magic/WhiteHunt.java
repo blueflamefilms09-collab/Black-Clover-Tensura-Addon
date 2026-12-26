@@ -6,7 +6,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /**
  * White Hunt: out of the frost sigil at her feet six threads of cold rise, and each lets one arm of a snow crystal grow over her. When it is whole the blizzard starts, and three ice wolves run in it, their breath streaming behind them.
- * Every foe inside wears a small crystal over its head. In the end the storm is drawn into the crystal and it breaks. The wolves and the fangs round the field are solid (white_hunt_solids.py).
+ * Every foe inside wears a small crystal over its head. In the end the storm is drawn into the crystal and it breaks. The wolves and the jaw round the field have firm bodies ({@link WhiteHuntPack}).
  */
 final class WhiteHunt {
     private static final int WHITE = 0xFFF6FCFF, PALE = 0xFFD6F2FF, ICE = 0xFF8FE4FF, BLUE = 0xFF3FA6EE, DEEP = 0xFF2468D8, NAVY = 0xFF1C3A86;
@@ -26,6 +26,8 @@ final class WhiteHunt {
         m.sigil(SIGIL_FROST, 0, 0.06f, 0, 0, 1, 0, 3.4f, t * 0.025f, 0.12f, t / 8, smooth((t - 13) / 9), ICE, WHITE);
         threads(m, t);
         ground(m, t);
+        WhiteHuntPack.jaw(m, t);
+        for (int k = 0; k < 3; k++) WhiteHuntPack.wolf(m, t, k);
         blizzard(m, t);
         for (int k = 0; k < 3; k++) trail(m, t, k);
         heart(m, t);
@@ -116,10 +118,9 @@ final class WhiteHunt {
         float on = smooth((t - 5) / 9) * (1 - smooth((t - 66) / 11));
         m.ring(0, 6.5f, alpha(BLUE, 0)); m.ring(0, 10.8f, alpha(BLUE, 0.2f * on)); m.ring(0, 12.6f, alpha(DEEP, 0));                  // cold light along the edge
         m.turned(SOFT, true, 0, 0.05f, 0, 0, 1, 0, 24, 0, 0, 0.5f, 0.5f, 0, EVEN);
-        for (int k = 0; k < 16; k++) {                                          // rime smokes at the foot of every fang, and its tip flashes when it is out
-            float a = TAU * k / 16, u = t - 3 - 0.45f * k, g = clamp(u / 5) * (1 - smooth((t - 65) / 10)), big = k % 2 == 1 ? 1 : 0.62f, f = (u - 5) / 7;
+        for (int k = 0; k < 16; k++) {                                          // rime smokes at the foot of every fang
+            float a = TAU * k / 16, u = t - 3 - 0.45f * k, g = clamp(u / 5) * (1 - smooth((t - 65) / 10)), big = k % 2 == 1 ? 1 : 0.62f;
             m.sprite(SMOKE, true, cos(a) * R, 0.35f, sin(a) * R, (1.1f + 0.15f * sin(t * 0.15f + k)) * (0.6f + 0.6f * big), k + t * 0.02f, alpha(BLUE, 0.5f * g));
-            if (f > 0 && f < 1) m.sprite(SPARK, true, cos(a) * (R + 1.38f * big - 3.68f * big), 4.5f * big, sin(a) * (R + 1.38f * big - 3.68f * big), 0.75f * sin(3.1416f * f) * big, 0, ICE);
         }
     }
 
@@ -159,9 +160,6 @@ final class WhiteHunt {
         m.point(x - dx, y, z - dz, tall, argb); m.point(x + dx, y, z + dz, tall, argb); m.ribbon(tex, true, 1, 0);
     }
 
-    /** Where wolf k is at a moment, as in white_hunt_solids.py. */
-    private static float path(float t, int k) { return -0.056f * t + TAU * k / 3 + 0.5f; }
-
     /** What a wolf leaves behind: breath from the jaws along both flanks, a band of rime on the ground, snow thrown up by the paws. */
     private static void trail(MagicMesh m, float t, int k) {
         float from = 12 + 3 * k, on = smooth((t - from - 2) / 6) * (1 - smooth((t - 64 - k) / 7)), g = ease((t - from) / 7);
@@ -169,23 +167,23 @@ final class WhiteHunt {
         for (int o = near ? 0 : 2; o < 4; o++) {                                // on each flank a soft body of breath and the stream in it
             float s = o % 2 == 0 ? 1 : -1;
             for (int q = 0; q <= 15; q++) {
-                float f = q / 15f, back = 20 * f, a = path(Math.max(from + 1, t - back), k) - 0.25f * (1 - clamp(f * 3)), r = 10.1f + s * (0.2f + 0.6f * smooth(f * 4) + 0.5f * f) + 0.25f * sin(f * 5 - t * 0.3f + o % 2) * f, y = 1.95f + 0.35f * f + 0.28f * sin(f * 4.5f - t * 0.26f + o % 2 * 2) * f, w = clamp(f * 9 + 0.25f), wide = across(m, a, r) * clamp((t - from - 1 - back) / 4 + 0.05f);      // only as long as the way it has run
-                m.point(cos(a) * r, y * g, sin(a) * r, (o < 2 ? 0.25f + 1.05f * smooth(f * 1.6f) : 0.14f + 0.72f * smooth(f * 1.7f)) * (0.1f + 0.9f * wide), alpha(o < 2 ? blend(BLUE, DEEP, f) : blend(ICE, BLUE, f), on * w * wide * (1 - f) * (o < 2 ? 0.42f : 0.8f)));
+                float f = q / 15f, back = 20 * f, a = WhiteHuntPack.path(Math.max(from + 1, t - back), k) - 0.25f * (1 - clamp(f * 3)), r = 10.1f + s * (0.5f + 0.45f * smooth(f * 4) + 0.5f * f) + 0.25f * sin(f * 5 - t * 0.3f + o % 2) * f, y = 1.55f + 0.5f * f + 0.28f * sin(f * 4.5f - t * 0.26f + o % 2 * 2) * f, w = clamp(f * 7 + 0.12f) * (0.35f + 0.65f * smooth((f - 0.1f) * 5)), wide = across(m, a, r) * clamp((t - from - 1 - back) / 4 + 0.05f);      // only as long as the way it has run
+                m.point(cos(a) * r, y * g, sin(a) * r, (o < 2 ? 0.25f + 1.05f * smooth(f * 1.6f) : 0.14f + 0.72f * smooth(f * 1.7f)) * (0.1f + 0.9f * wide), alpha(o < 2 ? blend(BLUE, DEEP, f) : blend(ICE, BLUE, f), on * w * wide * (1 - f) * (o < 2 ? 0.36f : 0.66f)));
             }
-            m.blade(o < 2 ? SOFT : RIBBON, true, o < 2 ? 0 : 1.1f, o < 2 ? 0.5f : -t * 0.045f + o * 0.23f, 0.35f * cos(path(t, k)), 1, 0.35f * sin(path(t, k)));
+            m.blade(o < 2 ? SOFT : RIBBON, true, o < 2 ? 0 : 1.1f, o < 2 ? 0.5f : -t * 0.045f + o * 0.23f, 0.35f * cos(WhiteHuntPack.path(t, k)), 1, 0.35f * sin(WhiteHuntPack.path(t, k)));
         }
         for (int q = 0; q <= 8; q++) {                                         // cold light on the ground where it ran
-            float f = q / 8f, a = path(Math.max(from + 1, t - 24 * f), k), w = 1.1f + 0.5f * f;
+            float f = q / 8f, a = WhiteHuntPack.path(Math.max(from + 1, t - 24 * f), k), w = 1.1f + 0.5f * f;
             int c = alpha(blend(ICE, DEEP, f), on * 0.5f * (1 - f) * clamp(f * 6) * clamp((t - from - 1 - 24 * f) / 5));
             m.node(cos(a) * (10.1f - w), 0.06f, sin(a) * (10.1f - w), 0, 0.5f, c); m.node(cos(a) * (10.1f + w), 0.06f, sin(a) * (10.1f + w), 1, 0.5f, c);
         }
         m.net(SOFT, true, 2);
         for (int q = 0, n = m.some(8, 4); q < n; q++) {                         // the paws
-            float e = frac(t * 0.11f + q / (float) n), a = path(t - 9 * e, k) + 0.05f * (q % 3 - 1), r = 10.1f + (q % 2 == 0 ? 0.45f : -0.45f) * (1 + e);
+            float e = frac(t * 0.11f + q / (float) n), a = WhiteHuntPack.path(t - 9 * e, k) + 0.05f * (q % 3 - 1), r = 10.1f + (q % 2 == 0 ? 0.45f : -0.45f) * (1 + e);
             m.sprite(SMOKE, true, cos(a) * r, 0.25f + 0.9f * e, sin(a) * r, 0.35f + 0.8f * e, q + e, alpha(blend(PALE, BLUE, e), on * 0.6f * (1 - e)));
         }
         for (int q = 0, n = m.some(22, 14); q < n && t > 61; q++) {                 // it runs on into the storm: snow closes over the whole length of it from your side, then it is gone and the powder sinks
-            float shut = ease((t - 62 - k - 2.2f * rnd(q, k)) / 3), e = clamp((t - 67 - k - 1.5f * rnd(q, k + 3)) / 6), a = path(t, k), l = -2.6f + 5.1f * ((q * 7) % n + 0.5f) / n, d = (rnd(q, k + 5) - 0.5f) * (0.9f + 2.5f * e);
+            float shut = ease((t - 62 - k - 2.2f * rnd(q, k)) / 3), e = clamp((t - 67 - k - 1.5f * rnd(q, k + 3)) / 6), a = WhiteHuntPack.path(t, k), l = -2.6f + 5.1f * ((q * 7) % n + 0.5f) / n, d = (rnd(q, k + 5) - 0.5f) * (0.9f + 2.5f * e);
             if (shut <= 0 || e >= 1) continue;
             float s = 0.5f + 0.4f * rnd(q, k + 7) + 0.8f * e, x = cos(a) * (10.1f + d) + sin(a) * l * (1 + 0.5f * e), z = sin(a) * (10.1f + d) - cos(a) * l * (1 + 0.5f * e), y = Math.max(0.6f, 0.5f + 1.5f * frac(q * 0.618f) + (l > 1 ? 0.3f : 0) + 0.5f * e);
             m.facing(x, y, z, seen);
