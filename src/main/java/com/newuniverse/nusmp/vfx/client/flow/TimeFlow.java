@@ -80,7 +80,7 @@ final class TimeFlow {
     static void stasis(MagicMesh m, float t, float dur, float r, float cy) {
         if (t < 0 || t >= dur) return;
         float shut = 9, back = clamp((t - dur + 10) / 10), close = ease(t / shut), clang = t < shut ? 0 : clamp(1 - (t - shut) / 7), left = 1 - smooth(back);
-        float yaw = 2.5f + t * 0.012f, tilt = 0.36f;
+        float ex = m.eye(0), ez = m.eye(2), yaw = (len(ex, 0, ez) < r ? 2.5f : (float) Math.atan2(ez, ex)) - 0.4f + 0.25f * sin(t * 0.04f), tilt = 0.36f;      // it leans towards whoever looks, so that they see an open ring from every side; the one in the ball has it still
         for (int part = -1; part <= 1; part += 2) {                                 // the far half of the ribbon lies behind the glass
             strip(m, part, NUMERALS, false, 32, INK, BLUE, 0, cy, 0, sin(tilt) * cos(yaw), cos(tilt), sin(tilt) * sin(yaw), r * 1.2f, r * 1.2f, 0, 2.4f + 3 * back, Math.max(0.03f, smooth((t - 2) / 9) * (1 - smooth(back))), r * 0.12f, 48, t * 0.008f, smooth(left * 4), 0.25f * clang);
             if (part < 0 && close > 0.27f) glass(m, cy, r, close, t, clang, left);
