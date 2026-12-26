@@ -73,3 +73,8 @@
 - Changelog text: 'Crossbows are now held flat, bolt on top, like a real crossbow.'
 - `gacha/FollowerFlavour.java` (owner asked, outside this lane): `Map.<String, Lines>ofEntries` / `Map.<String, Perk>ofEntries` instead of guessed types, because javac failed on it at random in one CI run ("inference variable K#1 has incompatible bounds"). Text and behaviour unchanged.
 - `hero.weapon.bow` self-test (failed on and off on this lane only): a new body's head is turned 0 to 6 degrees at random and the aim follows the head. Fix taken line for line from the main version (`SelfTests.player` / `standIn` look straight ahead, `BowSelfTest` says what it sees), so the merge is clean. The bow itself was fine.
+
+## 2026-12-26: crossbows look weird (owner), previews of a rebuild
+- PREVIEW ONLY, waiting for the owner's yes: `tools/weaponkit/crossbows.py`, picture `docs/owner/art/relics_crossbows/before_after.jpg`. All seven are cube-built like Minecraft's own (stock, trigger, bolt rail, arms, string to the lock), 262 to 364 quads. Same length and hand hold. Left out: the floating sparks, most spikes, the Warlute's two side hooks.
+- To port after the yes: put its `R` into `all_run.RS`, run `port_all.py --ids=...` for the seven, look at the draw states in `[shot-crossbows]`.
+- NEW client scene `[shot-stands]`: every remade weapon (big batch + katanas, daggers, hammers) held by four armour stands; pictures only in the run's `client-shots` artifact.
