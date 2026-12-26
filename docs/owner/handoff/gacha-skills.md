@@ -90,3 +90,9 @@ WORST CASE COST: the same caps as the first 16 (at most 2,700 quads whole, 430 f
 MADE WITH: script-made pieces, meshes and effects (Python and Blender scripts), not modelled by hand in Blockbench.
 FIXED after the first run in the real game and a review (all 21 looks): faces in one plane no longer flicker (the baker separates them, `Look.part`); the soft lights of the follower effects fade out instead of ending in a hard edge (`VfxTextures.GLOW_SOFT`, drawn with the mod's fx shader; every other effect still uses `GLOW`); the white wings of Grace no longer go dark grey in shade; group turns ease in.
 Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial Dragon and Grace of the First Dawn have new looks, weapons of their own and one big move each. `followers.newLooks` brings the old looks back."
+
+## Found in the real game, fixed (after the idle stances)
+- Idle stances tipped the body over more and more: vanilla never sets `head.zRot`, `body.xRot` and `body.zRot` back. `FollowerLook.Model.setupAnim` does now.
+- Flowing magic turned white before the bright sky. It is blended (one, 1 - alpha) now; `FxRenderer.cover()` lets it hide more of the sky the brighter the day is. Night is as before.
+- Judgement Beam: the solid guard became a rune circle with two horns of sunfire. Borealis Blessing: the threads to the allies are braided light. Old files stay in `follower_fx/first/`.
+- `skill.kit.tree` stands 20 blocks beside the spawn column now (other self-tests ask for the highest block there).
