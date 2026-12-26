@@ -10,6 +10,8 @@ Owner, 2026-12-26: the first pictures looked "too AI made", with no real artwork
 
 **7.52.0, on the owner's wish ("Build the other versions with grimoires, relics and characters"):** three guests, Miren, Asta and Noelle (`tools/veldanava_ui/hall/guest.py` cuts their approved skins into parts, `HallScene.guest`, `HallLife.guest`), and the hall for relics and grimoires (`hall/HallServer`). The dungeon's relic vault opens it (chat line or pedestal, setting `relicHall`), one relic per vault as before. Open for the owner: where players should get grimoires in it; whether every team member should get their own relic. Worst case: 5 stands, one packet per opening, no tick work.
 
+Film with sound: `docs/previews/veldanava_menu/veldanava_guests.mp4`.
+
 **Owner's changes, 2026-12-26 (picked from choices):** a nobler, calmer dragon (mouth closed, small fangs, sharper head, clean eyes); more skills on harder difficulties; the strength comes from both the difficulty and how well you fought.
 
 **Rules.** After the kill the server draws the skills for each paid player from the list of that player's mode-ladder step and saves them, so closing the screen or logging in again shows the same ones. The player still takes one skill per pick.

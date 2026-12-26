@@ -118,6 +118,7 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `song.sung` | - | song/SongTicker first pulse |
 | `corpse.raised` | - | corpse/Corpses |
 | `nameless.great` | - | arc/nameless/NamelessReward (a great fight against Nameless was paid) |
+| `hall.relic` | - | hall/HallServer (a relic was chosen in the hall) |
 | `nameless.ascend` | - | arc/nameless/JeanQuest (Jean carries the player to the Floating Island) |
 | `paladin.converted` | - | soul/Paladins |
 | `rouge.saved` | - | thread/RougeFateEvents |

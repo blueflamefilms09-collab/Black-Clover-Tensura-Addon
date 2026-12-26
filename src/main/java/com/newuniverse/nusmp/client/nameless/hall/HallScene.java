@@ -154,7 +154,7 @@ final class HallScene {
             joint(B, W, q * at[3], at[4], at[5]); System.arraycopy(O, 0, J, 0, 3); turn(-15 - 118 * r - 32 * out + breath * .8, q * (7 - 34 * r), yaw * .10, R); part(g + ".arm" + s, col);
             joint(R, J, q * at[6], at[7], at[8]); turn(-47 - 122 * r - 28 * out - 17 * tap, q * (20 - 26 * r) + 20 * wave * Math.sin(t * 9), yaw * .10, R); part(g + ".fore" + s, col);
         }
-        for (int i = 0; i < 5; i++) { double a = (i - 2) * .62; turn(5 * Math.sin(t * .9 + i * 2), 6 * Math.sin(t * 1.1 + i), 14 * Math.sin(t * .7 + i * 1.7), R); O[0] = W[0] + 3.5 * Math.sin(a); O[1] = W[1] - 3.3 * Math.cos(a); O[2] = 5.0 + .75 * Math.abs(i - 2) + .14 * Math.sin(t * 1.4 + i * 1.3) + .9 * give + 1.2 * l.up; part(g + ".card" + i, col); }
+        for (int i = 0; i < 5; i++) { double a = (i - 2) * (.62 + .2 * give); turn(5 * Math.sin(t * .9 + i * 2), 6 * Math.sin(t * 1.1 + i), 14 * Math.sin(t * .7 + i * 1.7), R); O[0] = W[0] + 3.5 * Math.sin(a); O[1] = W[1] - 3.3 * Math.cos(a); O[2] = 5.0 + .75 * Math.abs(i - 2) + .14 * Math.sin(t * 1.4 + i * 1.3) + (i == 2 ? -.8 : .5) * give + 1.2 * l.up; part(g + ".card" + i, col); }
     }
 
     // ---------------------------------------------------------------- the stands
