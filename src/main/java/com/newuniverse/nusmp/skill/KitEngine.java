@@ -310,7 +310,8 @@ public final class KitEngine {
         }
         if (did) {
             if (a.arch() != Arch.GUARD && a.arch() != Arch.HEAL && a.arch() != Arch.BUFF && a.arch() != Arch.CONTROL) selfEffect(caster, a.self(), a.selfTicks(), a.selfAmp());
-            SkillFx.sound(level, caster.position(), sound(a.arch()), 1.0F, 0.9F);
+            if (!com.newuniverse.nusmp.gacha.FollowerSounds.play(level, caster.position(), a.id(), 1.6F)) SkillFx.sound(level, caster.position(), sound(a.arch()), 1.0F, 0.9F);
+            if (a.id().equals("wtree_the_tree_still_stands")) com.newuniverse.nusmp.gacha.FollowerTree.grow(level, caster, Math.max(200, a.selfTicks()));
         }
         return did;
     }

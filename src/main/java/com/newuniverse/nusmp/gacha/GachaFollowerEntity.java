@@ -239,7 +239,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
                     if (d < 36) { if (tickCount % 10 == 0) retreat(target); }                                  // too close: back away, then shoot
                     else if (d <= shootMax) {
                         getNavigation().stop();
-                        if (swing == 0) { swing = 30; level().broadcastEntityEvent(GachaFollowerEntity.this, SHOT); target.hurt(com.newuniverse.nusmp.skill.KitEngine.shot(GachaFollowerEntity.this, c.id()), (float) (dmg * 0.8)); }
+                        if (swing == 0) { swing = 30; level().broadcastEntityEvent(GachaFollowerEntity.this, SHOT); if (c.role() == 2 && level() instanceof net.minecraft.server.level.ServerLevel sl) FollowerSounds.play(sl, position(), "bow_loose", 0.8f); target.hurt(com.newuniverse.nusmp.skill.KitEngine.shot(GachaFollowerEntity.this, c.id()), (float) (dmg * 0.8)); }
                     } else if (tickCount % 10 == 0 && !(order == 1 && distanceToSqr(homeX, homeY, homeZ) > 64)) getNavigation().moveTo(target, 1.2);
                 } else if (role == 4) {                                                                        // a healer stays within 8 blocks of the owner and only strikes what reaches it
                     if (dOwner > 64) { if (tickCount % 10 == 0) getNavigation().moveTo(o, 1.2); }

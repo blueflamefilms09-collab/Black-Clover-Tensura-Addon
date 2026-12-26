@@ -103,6 +103,8 @@ public final class GachaCommand {
         Vec3 look = caster.getLookAngle(), flat = new Vec3(look.x, 0, look.z).normalize();
         List<LivingEntity> marks = p.serverLevel().getEntitiesOfClass(LivingEntity.class, caster.getBoundingBox().inflate(12), e -> e != caster && e != p);
         VfxSpawn.send(p.serverLevel(), FollowerFx.payload(m, caster, look, caster.position().add(flat.scale(8)), m.active() == null ? 8 : Math.max(4, m.active().range()), marks, m.active() == null ? 4f : (float) Math.max(2, m.active().radius())));
+        FollowerSounds.play(p.serverLevel(), caster.position(), m.id(), 1.6f);
+        if (m.id().equals("wtree_the_tree_still_stands")) FollowerTree.grow(p.serverLevel(), caster, 300);
         c.getSource().sendSuccess(() -> Component.literal("Played " + m.id() + " on " + caster.getName().getString() + "."), false);
         return 1;
     }
