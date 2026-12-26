@@ -1,5 +1,18 @@
 # Changelog
 
+## 7.49.0: Veldanava's hall
+
+- **NEW:** after you beat Nameless, King of the Dead, the skill choice opens as a hall: Veldanava stands over the broken throne and holds out 2 to 5 stands, each with one skill. His head and neck follow your mouse, he breathes and blinks, looks at the skill you choose, then lowers his head and hands it to you.
+- **NEW:** the skills fit the difficulty you play on (mode ladder): 2 on Normal, 3 on Trial and Purgatory, 4 on Abyss and Hell, each from its own list. Skills you already have are left out. They are saved: closing the screen or logging in again shows the same ones.
+- **NEW:** great fight: if you did not die in the fight and dealt at least your equal share of his health (alone: just do not die), one more stand holds a skill of the next harder list. On Hell that is Magic Darkness Transform. Advancement "He Stayed to Watch".
+- **NEW:** 11 Tensura skills can be won: Paralysis, Shadow Bind, Darkness Cannon, Corrosion, Black Flame, Hellfire, Gravity Domination, Ultraspeed Regeneration, Infinite Regeneration, Reaper, Magic Darkness Transform.
+- **REPLACED:** the list of 18 skills. Server setting `skillsByDifficulty = false` (`nusmp/nusmp-nameless-boss-server.toml`) brings the old screen and its list back.
+- **KEPT:** one skill for each pick, how many picks a win gives, the sceptre chance, and picks you had not used yet.
+- **CHANGED:** a pick is no longer lost when something refuses to give the skill.
+- **ADMIN:** `/multiverse nameless_boss grantpick <player> [0-4] [great]` (0 Normal to 4 Hell), `menu <player>`, `clearpicks <player>`.
+- **COST:** one small packet (about 30 bytes) when the hall opens and after each choice; nothing per tick. Only the player looking at it draws it: about 1,700 squares a frame.
+- **CAVEAT:** the hall and the dragon were modelled in Blender by a script. With the mode ladder switched off everybody counts as Normal.
+
 ## 7.48.0: The Soul Forge
 
 - **NEW:** using a Soul Forge opens its own screen. Your Unique Skills that have an Ultimate stand on the left with their mastery; you choose which one to change. Three lines of light show what is there and what is missing: mastery, your soul, and the offering.

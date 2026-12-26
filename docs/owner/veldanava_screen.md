@@ -1,12 +1,14 @@
-# Veldanava skill choice: second design (proposal, not built)
+# Veldanava skill choice (built, 7.49.0)
 
 Owner, 2026-12-26: the first pictures looked "too AI made", with no real artwork; the dragon idea is good; too many skills; the skills should match the difficulty the player is on.
 
 **Look.** One 3D scene modelled in Blender (`tools/veldanava_ui/hall/`): Veldanava over the broken throne of the King of the Dead, two to five stands with the skills. The dragon turns to the skill you point at. Names, text and the button are drawn by the game.
 
+**Owner, later on 2026-12-26:** the screen "looks amazing", the dragon looked "buggy", so he was rebuilt as clean cubes and moves live in the game (`client/nameless/hall/`); video in `docs/previews/veldanava_menu/veldanava_dragon.mp4`.
+
 **Owner's changes, 2026-12-26 (picked from choices):** a nobler, calmer dragon (mouth closed, small fangs, sharper head, clean eyes); more skills on harder difficulties; the strength comes from both the difficulty and how well you fought.
 
-**Rules (proposal).** After the kill the server draws the skills for each paid player from the list of that player's mode-ladder step and saves them, so closing the screen or logging in again shows the same ones. The player still takes one skill per pick.
+**Rules.** After the kill the server draws the skills for each paid player from the list of that player's mode-ladder step and saves them, so closing the screen or logging in again shows the same ones. The player still takes one skill per pick.
 
 - How many: 2 on Normal, 3 on Trial and Purgatory, 4 on Abyss and Hell.
 - **Great fight:** one more stand with a skill from the next harder list. My proposal for "great": you did not die in that fight, and you dealt at least your equal share of his health (alone: just do not die). On Hell the extra one is Magic Darkness Transform, which is offered nowhere else.
