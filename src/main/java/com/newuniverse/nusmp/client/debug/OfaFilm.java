@@ -139,7 +139,7 @@ final class OfaFilm {
         clip("10_flame_jet_launch", 70, 24, 2).at(2, p -> survive(p)).at(10, p -> hchh(p, 4, true, false));
         clip("11_warmth", 50, 6, 0).at(10, p -> hchh(p, 5, false, false));
         clip("12_warmth_ring", 70, 14, 0).at(10, p -> hchh(p, 5, true, false));
-        clip("13_overheated_and_rebound_hud", 80, 9, 2).at(2, p -> { com.newuniverse.nusmp.skill.HchhHeat.set(p, -90); foe(p, "^ ^ ^5"); i(p); }).at(30, p -> hchh(p, 3, false, false));
+        clip("13_overheated_and_rebound_hud", 80, 9, 2).at(2, p -> { com.newuniverse.nusmp.skill.HchhHeat.set(p, -90); foe(p, "^ ^ ^5"); i(p); }).at(30, p -> hchh(p, 3, false, false)).at(58, p -> com.newuniverse.nusmp.skill.HchhHeat.set(p, 90));
     }
 
     private static void i(ServerPlayer p) {

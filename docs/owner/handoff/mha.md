@@ -161,3 +161,6 @@ Fire is now an 8-frame billow flipbook and the Frost Grip casing its own 32 px s
 Lighter fire ramp; the grip is one uneven nine-sided ice shell with shards instead of stacked cubes; new path, wall, jet and launch clips (script-written); the jet fires from hand and feet.
 
 ### Limbs only (owner): each clip moves only the limb the move uses; Flame Jet fires from the left hand alone; new hchh_grip_feet stomp.
+
+### Heat bar (owner: looked basic, should be part of Tensura)
+Replaced the lower-left side bar with an extra bar under Tensura's status frame (follows its position and scale). Art by tools/gen_hchh_hud.py (script-made).
