@@ -23,22 +23,24 @@ def slab(w, y0, y1, a, b, c, fn=None, th=2.4, bend=0, glow=None, seg=26, part="b
 
 
 def greed():
-    w = X(601); K, D, L, S_, B = "34363E", "1D1E25", "555963", "D8DCE4", "3E9BFF"
+    w = X(601); K, D, L, S_, B = "312A40", "17121F", "57486E", "E4C8FF", "C04CFF"
     w.gem(3, 8.6, D, L, glow=False); w.cube(0, 6, 8.4, 6.6, -3.3, 3.3, B, "metal", glow=120)                        # round black pommel, blue ring
     w.hold(12, 40); w.cube(0, 8.4, 24, 6.2, -3, 3, K, "metal", w1=5.4); w.cube(0, 24, 40, 5.4, -2.8, 2.8, K, "metal", w1=6.8)
     w.cube(0, 39, 42, 9, -4.2, 4.2, D, "metal"); w.cube(0, 42, 44.4, 7.4, -3.6, 3.6, L, "metal")
-    for s in (1, -1): w.beam("body", (s * 2, 50), (s * 24, 50), 8, 7, D, "metal", -3.5, 5, 0, 5); w.beam("body", (s * 2, 50), (s * 22, 50), 3, 8.2, S_, "metal", -4.1, 2.4, 40, 6.2); w.beam("body", (s * 7, 50), (0, 60 if s > 0 else 40), 4, 5, K, "metal", -2.5, 3)
+    for s in (1, -1): w.beam("body", (s * 2, 50), (s * 24, 50), 8, 7, D, "metal", -3.5, 5, 0, 5); w.beam("body", (s * 2, 50), (s * 22, 50), 3, 8.2, S_, "metal", -4.1, 2.4, 40, 6.2); w.beam("body", (s * 22, 50), (s * 25.4, 50), 5.4, 7.6, B, "crystal", -3.8, 2, 120, 4); w.beam("body", (s * 7, 50), (0, 60 if s > 0 else 40), 4, 5, K, "metal", -2.5, 3)
     w.cube(0, 41, 62, 6.4, -4, 4, D, "metal"); w.cube(0, 40.5, 60.5, 2.8, -4.7, 4.7, S_, "metal", glow=40)            # the silver cross
     w.beam("body", (-4, 60), (4, 63), 3, 8, L, "metal", -4); w.beam("body", (-4, 66), (4, 63.5), 2.6, 7.4, K, "metal", -3.7)
     def paint(x, y):
         a = A(y)
-        if x < -a + 2.1: return "C9CFDA" if x < -a + 1.1 else "9AA1AE"
+        if x < -a + 2.1: return ("FFE2FF", 235) if x < -a + 1.1 else ("D06CFF", 190)
         if y < 104 and abs(x + 1.2 - (y - 66) * .06) < 1.3 * (1 - (y - 66) / 40): return S_                              # the white split at the root
         if 142 < y < 170 and abs(x - 1.2 + (y - 142) * .07) < 1: return B, 210                                            # the blue slit
-        if y > 100 and abs((x + 2) - (y - 135) * .16) < 1.6: return L
+        if y > 100 and abs((x + 2) - (y - 135) * .16) < 1.6: return L, 0
+        v = (y * .9 + 3.1 * math.sin(y * .21) - x * 2.6) % 27                                                                  # purple cracks run through the black, as on the old one
+        if y > 72 and v < 1.4 and x < 5: return ("B63CFF", 200) if v < .8 else ("5A1E86", 90)
         return D if x > 2.2 else K
     ea_ = [(64, 5.4), (70, 6.6), (74, 5.2), (78, 7), (130, 8.2), (156, 9), (172, 7), (184, 3), (192, 0)]; A = lambda y: float(np.interp(y, *zip(*ea_)))
-    slab(w, 64, 192, ea_, [(64, 4), (72, 5.6), (120, 6), (156, 6), (176, 4), (192, 0)], K, paint, 2.3, bend=7, glow=B); return w, 192
+    slab(w, 64, 192, ea_, [(64, 4), (72, 5.6), (120, 6), (156, 6), (176, 4), (192, 0)], K, paint, 2.3, bend=7, glow=B); w.gem(50, 7.4, B, "FFE6FF"); return w, 192
 
 
 def envy():

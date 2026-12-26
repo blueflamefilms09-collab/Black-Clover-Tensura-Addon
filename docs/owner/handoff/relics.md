@@ -88,3 +88,11 @@
 - PREVIEW ONLY: `tools/weaponkit/swords_ref.py`, `docs/owner/art/relics_swords_ref/before_after.jpg`. Greed and Envy after Berserk of Gluttony (berserkofgluttony.fandom.com, English), Ea after Fate (typemoon.fandom.com, English). Deliverance, Flamecutter and the Delver's Longsword have no anime source: they follow their item text.
 - NEXT (owner): redo 157 (a real mace), 155, 161 to 176, sizes after the lore and the owner's relic pictures (zip not in this session or the repo), chains and balls that hang and swing.
 - Changelog text: 'Black Clover weapons have their original looks back.'
+
+### Black Clover weapons after the anime (2026-12-26, PREVIEW ONLY, waits for the owner's yes)
+- Sheets: `docs/owner/art/relics_black_clover/black_clover_1.jpg`, `_2.jpg` (made by `tools/weaponkit/clover_sheet.py`; recipes `clover.py`, clover repair `clover_fix.py`). Python-built meshes, not Blender.
+- Valkyrie Drill Lance: untouched. Elsdocia (both looks): only the clover is replaced, blade and hilt stay.
+- Source, English Black Clover wiki (anime screenshots, study only, not committed): Demon-Destroyer, Demon-Dweller, Licht's pair, Elsdocia, Spirit of Zephyr, Spirit of Euros. Text only: Magna's bat.
+- No wiki picture found, drawn from the squad themes: Wizard King's Vow, Crimson Lion's Flame Lance, Silver Eagle's Galewing Bow, Magic Emperor's Black Halberd, Apprentice's Training Sword.
+- Canon question for the owner: in the anime Spirit of Boreas is a HALBERD and the wind bow is Spirit of Euros. The mod's Boreas stays a bow for now, drawn after Euros.
+- Black Sword Greed: the approved-in-shape new model, now purple again; also waits for a yes.
