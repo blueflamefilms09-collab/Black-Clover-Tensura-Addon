@@ -83,7 +83,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-crossbows]"* ]]; then export CLIENTSHOT_SCENE=crossbows; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-stands]"* ]]; then export CLIENTSHOT_SCENE=stands; fi
           # a hard 30 minute limit: a game that failed to load must not hang the job for an hour
-          timeout --signal=KILL 30m xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
+          timeout --signal=KILL 30m xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
 
       - name: Screenshots as text (base64 JPEG, decode with the SHOT lines)
