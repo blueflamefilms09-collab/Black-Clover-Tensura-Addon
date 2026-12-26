@@ -1,5 +1,19 @@
 # Changelog
 
+## 7.55.0: The new relics, and a grimoire cannot be copied
+
+- **FIXED:** Predator-like skills can no longer take a grimoire. Copy skills of other mods taught it directly and slipped past the old check when the thief already had a grimoire; now only this mod or an operator's command can teach one. It also covers the one Grimoire skill, the forbidden pages and the old Time pages.
+- **FIXED:** the Black Sword Greed no longer devours a grimoire, the Silver Tongue can no longer trade or copy one, and the shop's skill scrolls and the dragon wishes no longer hold the one Grimoire skill.
+- **FIXED:** "A grimoire cannot be taken" is now told to the thief, not to the victim.
+- **REPLACED:** seven relics remade in Blender: Zogratis Hourglass (the sand runs and the glass turns over), Vassal Book, Vassal Fan, Vassal Gauntlet, Viola of Moonlit Spirits, Wisp Lantern, Written Consent.
+- **REPLACED:** 12 Black Clover weapons look like in the anime (both demon swords, Licht's two, Wizard King's Vow, Crimson Lion's Flame Lance, Silver Eagle's Galewing Bow, Magic Emperor's Black Halberd, Apprentice's Training Sword, Magna's Soul Bat, Spirit of Zephyr, Spirit of Boreas), and both Elsdocias have the right clover.
+- **REPLACED:** Black Sword Greed is purple again. Black Gunblade of Envy, Deliverance, Delver's Longsword, Ea and Flamecutter are redrawn; the seven crossbows are rebuilt as real crossbows, each with its own body.
+- **KEPT:** names, damage, abilities, engravings and Better Combat. The Valkyrie Drill Lance has its original look back. The old looks are in the Classic Looks add-on (`classicKatanas`).
+- **SETTING:** `guard.grimoireGuard = false` (server) lets grimoires be copied again.
+- **ADMIN:** nothing new: `/give` for the weapons, `/skilltest grant <player> <skill>` to give a copy skill, `/multiverse grimoire give` still gives grimoires.
+- **COST:** no packets, nothing per tick; one short check only when a player learns a grimoire skill. Hourglass about 370 squares, only for who sees it.
+- **CAVEAT:** a grimoire that was copied before this version stays with its thief if they also have one of their own; an admin can take it with `/skilltest revoke`.
+
 ## 7.54.0: Classic Looks is now an optional add-on
 
 - **REPLACED:** the old weapon, relic and follower looks are no longer in the main jar. They are in a second jar, `anime-classic-looks`, in the same release. Nothing is deleted.

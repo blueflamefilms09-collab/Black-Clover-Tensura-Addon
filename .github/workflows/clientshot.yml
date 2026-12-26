@@ -114,6 +114,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-forge]"* ]]; then export CLIENTSHOT_SCENE=forge; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-veldanava]"* ]]; then export CLIENTSHOT_SCENE=veldanava; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-gacha]"* ]]; then export CLIENTSHOT_SCENE=gacha; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-stands]"* ]]; then export CLIENTSHOT_SCENE=stands; LIMIT=30m; fi
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
           timeout --signal=KILL $LIMIT xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
@@ -122,9 +123,10 @@ jobs:
         if: always()
         run: |
           python3 - <<'PY'
-          import glob, base64, io
+          import glob, base64, io, os
           from PIL import Image
           for p in sorted(glob.glob('run/client/clientshot/*.png')):
+              if os.path.basename(p).startswith('stand_'): continue      # hundreds of pictures: they stay in the artifact
               im = Image.open(p).convert('RGB')
               w, h = im.size
               for tag, box, scale in (('mid', (w // 2 - 200, h // 2 - 180, w // 2 + 200, h // 2 + 180), 2),):
@@ -143,6 +145,8 @@ jobs:
       - name: Hero weapon contact sheets, committed to this branch (docs/previews/ingame)
         if: always()
         run: |
+          # a scene without hero or system pictures leaves this step's files alone (two runs at once used to clash on hero_log.txt)
+          if ! compgen -G 'run/client/clientshot/hero*.png' >/dev/null && ! compgen -G 'run/client/clientshot/system_*.png' >/dev/null; then exit 0; fi
           python3 - <<'PY'
           import glob, os
           from PIL import Image, ImageDraw
