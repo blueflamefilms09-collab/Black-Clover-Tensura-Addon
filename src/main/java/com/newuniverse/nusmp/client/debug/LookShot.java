@@ -73,6 +73,7 @@ final class LookShot {
             server(mc, sp -> {
                 clear();
                 boolean tree = m.id().startsWith("wtree_the_tree");
+                sp.teleportTo(sp.serverLevel(), 0.5, sp.getY(), !tree && m.ticks() >= 50 ? -11.5 : 0.5, 0f, !tree && m.ticks() >= 50 ? -8f : 10f);      // the great moves need room
                 GachaFollowerEntity f = place(sp, owner(m), tree ? 0 : 4, tree ? 15 : 8.5, 90f);
                 LivingEntity foe = EntityType.ARMOR_STAND.create(sp.serverLevel());
                 if (f == null || foe == null) return;
