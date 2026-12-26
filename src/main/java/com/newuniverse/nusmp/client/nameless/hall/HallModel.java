@@ -12,7 +12,7 @@ final class HallModel {
 
     /** Every fixed text; its key is anime_multiverse.veldanava.(name in small letters). */
     enum Word {
-        TITLE("Veldanava"), DIFFICULTY("Your difficulty"), CHOOSE("Choose 1 skill"), MORE("%s choices left"), GREAT("Great fight!"), TAKE("Take it"), YOURS("%s is yours"), ASK("Look at the skills, then choose one."), LATER("Esc: choose later"),
+        TITLE("Veldanava"), DIFFICULTY("Your difficulty"), CHOOSE("Choose 1 skill"), MORE("%s choices left"), GREAT("Great fight!"), TAKE("Take it"), YOURS("%s is yours"), ASK("Look at the skills, then choose one."), LATER("Esc: choose later"), REFUSED("You cannot hold this skill yet. You need more magicules."),
         NORMAL("Normal"), TRIAL("Trial"), PURGATORY("Purgatory"), ABYSS("Abyss"), HELL("Hell");
         final String english;
         Word(String english) { this.english = english; }
@@ -24,5 +24,7 @@ final class HallModel {
 
     List<Skill> skills = List.of();
     int step, picks = 1, pick = -1;
+    /** The server could not give the chosen skill (Tensura asks magicules for learning): the hall says so until another one is chosen. */
+    boolean refused;
     Skill chosen() { return pick >= 0 && pick < skills.size() ? skills.get(pick) : null; }
 }

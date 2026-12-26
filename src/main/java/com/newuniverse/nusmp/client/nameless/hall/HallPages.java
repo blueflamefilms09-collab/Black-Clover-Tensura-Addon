@@ -128,7 +128,7 @@ final class HallPages {
             plate(x, y, w, h, on); if (q.length == 1) say(q[0], x, y, 9, ink, 0, 1, w - 8); else { say(q[0], x, y - 4, 9, ink, 0, 1, w - 8); say(q[1], x, y + 4.2f, 9, ink, 0, 1, w - 8); }
             if (s.great()) say(m.say(Word.GREAT), x, 135 - 2 * scene.zoom, 9, SKY, 0, .8f + .2f * sin(t * 2.4), 80);
         }
-        Skill p = m.chosen(), look = under / 1000 == SKILL ? m.skills.get(under % 1000) : p; say(look == null ? m.say(Word.ASK) : look.text(), 240, textY(), 9, look == null ? GREY : WHITE, 0, 1, 300);
+        Skill p = m.chosen(), look = under / 1000 == SKILL ? m.skills.get(under % 1000) : p; boolean no = m.refused && look != null && look == p; say(look == null ? m.say(Word.ASK) : no ? m.say(Word.REFUSED) : look.text(), 240, textY(), 9, look == null ? GREY : no ? 0xFF8A6A : WHITE, 0, 1, 300);
         if (p != null) { float hot = under == TAKE * 1000 ? 1 : 0; if (hot > 0) k.pic(LIGHT, true, 240 - 60, k.bottom - 36, 120, 37, 0, 0, 128, 128, 0xFFB450, .5f); plate(240, k.bottom - 17.5f, 76, 17, 1); say(m.say(Word.TAKE), 240, k.bottom - 17.5f, 12, mix(GOLD, 0xFFF6DC, hot), 0, 1, 66); }
         float x = k.left + 15; int step = Math.max(0, Math.min(4, m.step)); String name = m.say(HallModel.STEP[step]);
         say(m.say(Word.DIFFICULTY), x, k.bottom - 28.5f, 9, GREY, -1, 1, 130); say(name, x, k.bottom - 16.5f, 12, STEP[step], -1, 1, 90); x += Math.min(90, k.width(name, 12)) + 8;

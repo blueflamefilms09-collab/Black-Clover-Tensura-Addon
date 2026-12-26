@@ -8,6 +8,7 @@ import io.github.manasmods.manascore.skill.api.ManasSkill;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.locale.Language;
@@ -15,6 +16,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.neoforged.neoforge.client.event.ToastAddEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
@@ -42,21 +45,30 @@ public final class HallScreen extends Screen {
 
     /** The server's answer. A pick that was accepted first plays its gift, everything else is shown at once. */
     public void update(NamelessNet.Offer o) {
-        HallModel.Skill c = m.chosen(); boolean mine = askedAt > 0 && c != null && (o.owned() >> c.index() & 1L) != 0; askedAt = -9;
+        HallModel.Skill c = m.chosen(); boolean asked = askedAt > 0, mine = asked && c != null && (o.owned() >> c.index() & 1L) != 0; askedAt = -9;
         if (pages.given >= 0) next = o;
         else if (mine) { next = o; pages.given = now(); sound(SoundEvents.BEACON_POWER_SELECT, 1.1f, 1); sound(SoundEvents.ENDER_DRAGON_GROWL, .6f, .25f); }
-        else if (o.pending() <= 0) onClose(); else take(o);
+        else if (o.pending() <= 0) onClose();
+        else { boolean no = c != null && asked; take(o); if (no) { for (int i = 0; i < m.skills.size(); i++) if (m.skills.get(i).index() == c.index()) m.pick = i; m.refused = m.pick >= 0; sound(SoundEvents.AMETHYST_BLOCK_BREAK, .5f, 1); } }
     }
     private void take(NamelessNet.Offer o) {
         List<HallModel.Skill> l = new ArrayList<>(); int n = o.skills().length;
         for (int i = 0; i < n; i++) { int k = o.skills()[i]; if (k < 0 || k >= NamelessLoot.POOL.size() || (o.owned() >> k & 1L) != 0) continue; var e = NamelessLoot.POOL.get(k); l.add(new HallModel.Skill(k, e.name(), e.blurb(), icon(e.id()), o.great() && i == n - 1)); }
-        m.skills = List.copyOf(l); m.pick = -1; m.step = o.step(); m.picks = o.pending();
+        m.skills = List.copyOf(l); m.pick = -1; m.refused = false; m.step = o.step(); m.picks = o.pending();
     }
     private static String icon(String id) {
         ResourceLocation r = ResourceLocation.tryParse(id); ManasSkill k = r == null ? null : SkillAPI.getSkillRegistry().get(r); ResourceLocation i = k == null ? null : k.getSkillIcon(); return "icon:" + (i == null ? "minecraft:textures/item/enchanted_book.png" : i);
     }
 
+    public static void register() { NeoForge.EVENT_BUS.addListener(HallScreen::onToast); }
+    /** Pop-ups would cover the gift: they wait until the hall is closed. */
+    private static final List<Toast> HELD = new ArrayList<>();
+    private static boolean holding;
+    private static void onToast(ToastAddEvent e) { if (holding) { HELD.add(e.getToast()); e.setCanceled(true); } }
+    @Override public void removed() { holding = false; HELD.forEach(minecraft.getToasts()::addToast); HELD.clear(); super.removed(); }
+
     @Override protected void init() {
+        holding = true;
         s = Math.min(width / ArtInk.W, height / ArtInk.H); ox = (width - ArtInk.W * s) / 2; oy = (height - ArtInk.H * s) / 2;
         pages.k.left = -ox / s; pages.k.top = -oy / s; pages.k.right = ArtInk.W + ox / s; pages.k.bottom = ArtInk.H + oy / s;
         if (!opened) { opened = true; sound(SoundEvents.AMETHYST_BLOCK_RESONATE, .5f, 1); sound(SoundEvents.ENDER_DRAGON_FLAP, .6f, .4f); }
@@ -85,7 +97,7 @@ public final class HallScreen extends Screen {
         if (key == 257 || key == 32) { ask(); return true; }
         return super.keyPressed(key, scan, mods);
     }
-    private void choose(int i) { if (pages.given < 0 && i != m.pick) { m.pick = i; sound(SoundEvents.AMETHYST_BLOCK_CHIME, .8f, 1); } }
+    private void choose(int i) { if (pages.given < 0 && i != m.pick) { m.pick = i; m.refused = false; sound(SoundEvents.AMETHYST_BLOCK_CHIME, .8f, 1); } }
     /** One ask at a time: the next one waits for the answer, or a second. */
     private void ask() { if (pages.given < 0 && m.chosen() != null && now() - askedAt > 1) { askedAt = now(); PacketDistributor.sendToServer(new NamelessNet.Pick(m.chosen().index())); } }
 }
