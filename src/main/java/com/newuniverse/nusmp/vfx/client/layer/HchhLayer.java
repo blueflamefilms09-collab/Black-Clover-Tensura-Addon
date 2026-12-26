@@ -86,15 +86,23 @@ public final class HchhLayer extends AbstractVfxLayer {
         }
     }
 
-    /** The five seen faces of a block of casing ice, corners relative to {@code at}. */
-    private static void box(VfxVertexBuffer buf, Vector3f at, float x0, float y0, float z0, float x1, float y1, float z1, float alpha) {
-        int col = VfxVertexBuffer.withAlpha(0xFFFFFFFF, alpha);
-        float[][] q = {{x0, z0}, {x1, z0}, {x1, z1}, {x0, z1}};
-        for (int f = 0; f < 4; f++) {
-            float[] a = q[f], b = q[(f + 1) % 4];
-            buf.quad(CASE, VfxBlend.ALPHA, new Vector3f(at).add(a[0], y0, a[1]), new Vector3f(at).add(b[0], y0, b[1]), new Vector3f(at).add(b[0], y1, b[1]), new Vector3f(at).add(a[0], y1, a[1]), 0, 0, 1, 1, col, col);
+    /** An uneven nine-sided shell of ice: wide at the foot, drawn in at the shoulders, broken points on top, each facet its own shade. */
+    private static void shell(VfxVertexBuffer buf, Vector3f at, float w, float high, float alpha) {
+        int sides = 9;
+        float[] wide = {1.2f, 0.95f, 0.82f}, up = {0f, 0.45f, 0.82f};
+        Vector3f[][] ring = new Vector3f[3][sides];
+        for (int l = 0; l < 3; l++)
+            for (int k = 0; k < sides; k++) {
+                float a = k * Mth.TWO_PI / sides + (rnd(k, 20 + l) - 0.5f) * 0.35f, r = w * wide[l] * (0.82f + rnd(k, 30 + l) * 0.36f);
+                ring[l][k] = new Vector3f(at).add(Mth.cos(a) * r, high * up[l] * (l == 0 ? 1f : 0.85f + rnd(k, 40 + l) * 0.3f), Mth.sin(a) * r);
+            }
+        for (int k = 0; k < sides; k++) {
+            int m = (k + 1) % sides;
+            int shade = k % 3 == 0 ? 0xFFFFFFFF : k % 3 == 1 ? 0xFFC9E6FF : 0xFFA8D2F8, col = VfxVertexBuffer.withAlpha(shade, alpha * 0.85f);
+            for (int l = 0; l < 2; l++) buf.quad(CASE, VfxBlend.ALPHA, ring[l][k], ring[l][m], ring[l + 1][m], ring[l + 1][k], 0, 0, 1, 1, col, col);
+            Vector3f point = new Vector3f(ring[2][k]).lerp(ring[2][m], 0.5f).add(0, high * (0.1f + rnd(k, 50) * 0.3f), 0);
+            buf.quad(CASE, VfxBlend.ALPHA, ring[2][k], ring[2][m], point, point, 0, 0, 1, 1, col, VfxVertexBuffer.withAlpha(0xFFFFFFFF, alpha));
         }
-        buf.quad(CASE, VfxBlend.ALPHA, new Vector3f(at).add(x0, y1, z0), new Vector3f(at).add(x1, y1, z0), new Vector3f(at).add(x1, y1, z1), new Vector3f(at).add(x0, y1, z1), 0, 0, 1, 1, col, col);
     }
 
     /** Fire needs many sprites: 250 quads (the default 100 cut the blasts off). Still under the frame's own budget. */
@@ -138,11 +146,13 @@ public final class HchhLayer extends AbstractVfxLayer {
                 Vector3f back = new Vector3f((float) -v.x, (float) -v.y, (float) -v.z);
                 if (back.lengthSquared() < 1e-3f) back.set(0, -1, 0);
                 back.normalize();
-                Vector3f from = new Vector3f(at).add(0, 0.5f, 0);
-                blast(ctx, buf, from, back, 3.5f, 1.2f, 0.8f, time, 0.16f, ctx.seg(70, 24), 1f, alpha);
-                buf.beam(ctx, VfxTextures.FLAME, VfxBlend.FIRE, from, new Vector3f(back).mul(1.6f).add(from), 0.5f, 0.1f, ctx.seg(6, 3), -age * 0.2f,
-                        VfxVertexBuffer.withAlpha(HOT, alpha), VfxVertexBuffer.withAlpha(ORANGE, 0));
-                VfxBloom.glow(ctx, buf, from, 0.45f, ORANGE, alpha);
+                Vector3f side = new Vector3f(back.z, 0, -back.x);
+                if (side.lengthSquared() > 1e-4f) side.normalize(0.45f);
+                Vector3f hand = new Vector3f(at).add(side).add(0, 0.9f, 0), feet = new Vector3f(at).add(0, 0.1f, 0);
+                blast(ctx, buf, hand, back, 2.6f, 0.9f, 0.6f, time, 0.16f, ctx.seg(40, 14), 1f, alpha);
+                blast(ctx, buf, feet, back, 3.5f, 1.3f, 0.9f, time + 3f, 0.16f, ctx.seg(60, 20), 1f, alpha);
+                VfxBloom.glow(ctx, buf, hand, 0.35f, ORANGE, alpha);
+                VfxBloom.glow(ctx, buf, feet, 0.5f, ORANGE, alpha);
             }
             case HeatRules.FX_GRIP -> {                                      // ice grows up the foe: crystals round the feet, or a jagged casing to the head
                 float wide = on != null ? on.getBbWidth() * 0.6f : 0.4f, tall = on != null ? on.getBbHeight() : 2f, grow = Math.min(1f, age / 5f);
@@ -156,12 +166,13 @@ public final class HchhLayer extends AbstractVfxLayer {
                     Vector3f tip = new Vector3f(foot).add(Mth.cos(a) * h * 0.35f, h, Mth.sin(a) * h * 0.35f);
                     crystal(buf, foot, tip, (0.07f + rnd(n, 3) * 0.08f) * (full ? 1.3f : 1f), n, solid);
                 }
-                float case_ = full ? tall * 1.1f : Math.min(0.55f, tall * 0.35f);      // a block of ice up to the head, or round the feet
-                float w = (on != null ? on.getBbWidth() : 0.6f) * (full ? 0.85f : 0.7f);
-                box(buf, at, -w, 0, -w, w, case_ * grow, w, solid);
-                for (int n = 0; n < (full ? 6 : 3); n++) {                             // lumps frozen onto it, so it is not one clean cube
-                    float a = n * 2.399963f, h = case_ * (0.2f + rnd(n, 6) * 0.3f) * grow, y = n < 3 ? 0 : case_ * grow - h * 0.6f, x = Mth.cos(a) * w, z = Mth.sin(a) * w, half = w * 0.42f;
-                    box(buf, at, x - half, y, z - half, x + half, y + h, z + half, solid * 0.9f);
+                float high = full ? tall * 1.05f : Math.min(0.55f, tall * 0.35f);       // a jagged shell of ice up to the head, or round the feet
+                float w = (on != null ? on.getBbWidth() : 0.6f) * (full ? 0.95f : 0.85f);
+                shell(buf, at, w, high * grow, solid);
+                if (full) for (int n = 0; n < 6; n++) {                                  // shards breaking out of the shell
+                    float a = n * 2.399963f + 1f, y = high * (0.25f + rnd(n, 6) * 0.55f) * grow;
+                    Vector3f foot = new Vector3f(at).add(Mth.cos(a) * w * 0.7f, y, Mth.sin(a) * w * 0.7f);
+                    crystal(buf, foot, new Vector3f(foot).add(Mth.cos(a) * w * 0.9f, 0.25f + rnd(n, 7) * 0.3f, Mth.sin(a) * w * 0.9f), 0.09f, n, solid);
                 }
                 for (int n = 0; n < 8; n++) {                                  // glints and cold air
                     float a = n * 2.4f, up = Mth.frac(rnd(n, 5) + time * 0.02f);

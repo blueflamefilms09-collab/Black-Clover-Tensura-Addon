@@ -156,3 +156,6 @@ Fire now draws Tensura's animated flame sprites, the mod's flame tongues, glow a
 
 ### Look redo 2 (owner: fire not real enough; Frost Grip must encase, not kill)
 Fire is now an 8-frame billow flipbook and the Frost Grip casing its own 32 px skin, both painted by `tools/gen_hchh_art.py` (script, not an image app). Iron's Spells was studied for technique only; none of its files are in the mod. The effect's 100-quad default cap had been cutting the flames off; it is now 250. Frost Grip no longer damages on grab (design says 4 / 8: changed on the owner's word); a hit on a fully frozen foe still shatters for +6.
+
+### Fine tune (owner: fire lighter; Frost Grip looked weird; bigger body moves)
+Lighter fire ramp; the grip is one uneven nine-sided ice shell with shards instead of stacked cubes; new path, wall, jet and launch clips (script-written); the jet fires from hand and feet.

@@ -136,7 +136,7 @@ final class OfaFilm {
         clip("07_flame_stream", 55, 11, 4).at(3, p -> { foe(p, "^ ^ ^6"); foe(p, "^1 ^ ^8"); }).at(12, p -> hchh(p, 3, false, false));
         clip("08_wall_of_flames", 55, 14, 4).at(3, p -> { foe(p, "^ ^ ^6"); foe(p, "^3 ^ ^6"); foe(p, "^-3 ^ ^6"); }).at(14, p -> hchh(p, 3, true, false));
         clip("09_flame_jet_dash", 55, 16, 6).at(2, p -> survive(p)).at(12, p -> hchh(p, 4, false, false));
-        clip("10_flame_jet_launch", 70, 14, 2).at(2, p -> survive(p)).at(10, p -> hchh(p, 4, true, false));
+        clip("10_flame_jet_launch", 70, 24, 2).at(2, p -> survive(p)).at(10, p -> hchh(p, 4, true, false));
         clip("11_warmth", 50, 6, 0).at(10, p -> hchh(p, 5, false, false));
         clip("12_warmth_ring", 70, 14, 0).at(10, p -> hchh(p, 5, true, false));
         clip("13_overheated_and_rebound_hud", 80, 9, 2).at(2, p -> { com.newuniverse.nusmp.skill.HchhHeat.set(p, -90); foe(p, "^ ^ ^5"); i(p); }).at(30, p -> hchh(p, 3, false, false));

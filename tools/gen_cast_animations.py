@@ -540,12 +540,25 @@ def append_ofa():
 
 # ---- Half-Cold Half-Hot (python tools/gen_cast_animations.py --append-hchh). Right arm is ice, left arm is fire. ----
 HCHH_CLIPS = {
-    "hchh_path": _strike({"right_leg": (-55, 0, 0), "right_arm": (-30, 0, 20)}, {"right_leg": (-10, 0, 0), "right_arm": (15, 0, 40), "left_arm": (10, 0, -25), "head": (15, 0, 0)}, 0.45, 0.65),
-    "hchh_wall": _strike({"right_arm": (20, 0, 15), "left_leg": (-20, 0, 0)}, {"right_arm": (-145, 0, 10), "left_arm": (20, 0, -20), "left_leg": (-35, 0, 0), "right_leg": (30, 0, 0)}, 0.45, 0.70),
+    # crouch, stamp the right foot, then ride low on the ice with the arms out
+    "hchh_path": clip(1.3, False, [(0.00, pose()), (0.15, pose(body=((10, 0, 0), (0, -3, 0)), right_leg=(-65, 0, 0), left_leg=(15, 0, 0), right_arm=(-35, 0, 30), left_arm=(-35, 0, -30))),
+        (0.28, pose(body=((28, 0, 0), (0, -5, 0)), right_leg=(-30, 0, 0), left_leg=(35, 0, 0), right_arm=(40, 0, 60), left_arm=(20, 0, -70), head=(-15, 0, 0))),
+        (1.00, pose(body=((28, 0, 0), (0, -5, 0)), right_leg=(-30, 0, 0), left_leg=(35, 0, 0), right_arm=(45, 0, 70), left_arm=(25, 0, -75), head=(-15, 0, 0))), (1.30, pose(body=(REST, REST)))]),
+    # drop to a knee, hand to the ground, then heave the wall up overhead
+    "hchh_wall": clip(1.0, False, [(0.00, pose()), (0.18, pose(body=((35, 0, 0), (0, -6, 0)), right_arm=(-25, 0, 10), left_arm=(30, 0, -35), right_leg=(-75, 0, 0), left_leg=(40, 0, 0), head=(-25, 0, 0))),
+        (0.40, pose(body=((-12, 0, 0), (0, 2, 0)), right_arm=(-172, 0, 12), left_arm=(30, 0, -40), right_leg=(12, 0, 0), left_leg=(-18, 0, 0), head=(-20, 0, 0))),
+        (0.70, pose(body=((-12, 0, 0), (0, 2, 0)), right_arm=(-172, 0, 12), left_arm=(30, 0, -40), right_leg=(12, 0, 0), left_leg=(-18, 0, 0), head=(-20, 0, 0))), (1.00, pose(body=(REST, REST)))]),
     "hchh_grip": _strike({"right_arm": (-40, 0, 25)}, {"right_arm": (-90, -5, 0), "left_arm": (15, 0, -20), "left_leg": (-25, 0, 0), "right_leg": (22, 0, 0)}, 0.55, 0.75),
     "hchh_stream": _ofa((0.0, {"left_arm": (-30, 0, -20)}), (0.15, {"left_arm": (-92, 8, 0), "right_arm": (15, 0, 25), "left_leg": (-22, 0, -6), "right_leg": (20, 0, 6)}),
                         (1.40, {"left_arm": (-92, 8, 0), "right_arm": (15, 0, 25), "left_leg": (-22, 0, -6), "right_leg": (20, 0, 6)}), (1.60, {})),
-    "hchh_jet": _strike({"left_arm": (-45, 0, -15)}, {"left_arm": (55, 0, -20), "right_arm": (-60, 0, 10), "left_leg": (25, 0, 0), "right_leg": (-20, 0, 0)}, 0.50, 0.70),
+    # dash: thrown forward flat, the left hand and both feet firing behind
+    "hchh_jet": clip(0.8, False, [(0.00, pose(body=((15, 0, 0), (0, -3, 0)), left_arm=(-60, 0, -15), right_leg=(-25, 0, 0), left_leg=(20, 0, 0))),
+        (0.12, pose(body=((50, 0, 0), (0, -1, 0)), left_arm=(75, 0, -25), right_arm=(-100, 0, 8), right_leg=(35, 0, 0), left_leg=(55, 0, 0), head=(-40, 0, 0))),
+        (0.55, pose(body=((50, 0, 0), (0, -1, 0)), left_arm=(75, 0, -25), right_arm=(-100, 0, 8), right_leg=(35, 0, 0), left_leg=(55, 0, 0), head=(-40, 0, 0))), (0.80, pose(body=(REST, REST)))]),
+    # launch: coil deep, then push off with the flames: arms driven down, chest up, one knee tucked
+    "hchh_launch": clip(1.5, False, [(0.00, pose(body=((30, 0, 0), (0, -7, 0)), left_arm=(-55, 0, -20), right_arm=(-55, 0, 20), right_leg=(-60, 0, 0), left_leg=(30, 0, 0))),
+        (0.14, pose(body=((-10, 0, 0), (0, 3, 0)), left_arm=(12, 0, -40), right_arm=(12, 0, 40), right_leg=(-60, 0, 0), left_leg=(25, 0, 0), head=(-20, 0, 0))),
+        (1.10, pose(body=((-6, 0, 0), (0, 2, 0)), left_arm=(18, 0, -55), right_arm=(10, 0, 50), right_leg=(-45, 0, 0), left_leg=(18, 0, 0), head=(-10, 0, 0))), (1.50, pose(body=(REST, REST)))]),
     "hchh_warm": _ofa((0.0, {}), (0.20, {"left_arm": (-55, 45, 0), "right_arm": (-55, -45, 0), "head": (20, 0, 0)}), (0.75, {"left_arm": (-55, 45, 0), "right_arm": (-55, -45, 0), "head": (20, 0, 0)}), (0.95, {})),
 }
 

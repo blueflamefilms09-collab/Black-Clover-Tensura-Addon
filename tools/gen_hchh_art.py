@@ -19,7 +19,7 @@ def noise(x, y, s):
 def fbm(x, y, s):
     return noise(x, y, s) * .55 + noise(x * 2.1, y * 2.1, s + 1) * .3 + noise(x * 4.3, y * 4.3, s + 2) * .15
 
-RAMP = [(.16, (120, 26, 10)), (.30, (206, 52, 8)), (.46, (246, 108, 10)), (.62, (255, 168, 30)), (.78, (255, 222, 92)), (.92, (255, 250, 214))]
+RAMP = [(.10, (214, 76, 14)), (.22, (246, 116, 18)), (.36, (255, 160, 30)), (.50, (255, 200, 58)), (.66, (255, 232, 118)), (.82, (255, 252, 224))]
 
 def ramp(v):
     c = RAMP[0][1]
@@ -43,10 +43,10 @@ for f in range(8):
             heat = body * 1.15 + (turb - .5) * 1.1 - age * .42
             if body <= 0 or heat < .06 or (age > .5 and turb < (age - .5) * .95):
                 continue
-            if heat < .16:
-                fire.putpixel((f * S + x, y), (64, 40, 34, int(190 * (1 - age * .5))))
+            if heat < .11:
+                fire.putpixel((f * S + x, y), (150, 92, 68, int(120 * (1 - age * .5))))
             else:
-                fire.putpixel((f * S + x, y), ramp(heat) + (255 if heat > .3 else 225,))
+                fire.putpixel((f * S + x, y), ramp(heat) + (255 if heat > .22 else 225,))
 fire.save(OUT + 'hchh_fire.png')
 
 ice = Image.new('RGBA', (S, S))
@@ -55,7 +55,7 @@ for x in range(S):
     for y in range(S):
         edge = min(x, y, S - 1 - x, S - 1 - y)
         n = fbm(x / 6, y / 6, 21)
-        if edge < 2 + int(noise(x / 3, y / 3, 33) * 3):          # frosted rim
+        if edge < 1 or (edge < 4 and noise(x / 3, y / 3, 33) > .68):   # patches of frost at the edges
             c = (236, 250, 255, 235) if n > .45 else (188, 230, 255, 220)
         elif n > .62:
             c = (170, 222, 255, 175)

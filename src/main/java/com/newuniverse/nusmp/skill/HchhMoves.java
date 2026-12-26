@@ -211,7 +211,7 @@ public final class HchhMoves {
         }
         p.hurtMarked = true;
         p.getPersistentData().putLong(OfaWhip.GRACE, p.level().getGameTime() + 160);   // the shared no-fall-damage window
-        pose(p, "jet");
+        pose(p, launch ? "launch" : "jet");
         sound(p, SoundEvents.FIRECHARGE_USE, 1.2f);
         fx(p, HeatRules.FX_JET, p.position(), p.position().subtract(look.scale(3)), launch ? 20 : 10, 1f, p.getId());
         return true;
