@@ -50,6 +50,10 @@ final class DjinnShots {
             if (s == 0) { ClientShot.onServer(mc, p, DjinnShots::vessel); return 40; }
             return speed(mc, p, s - 1);
         }
+        if (VIDEO) {                                                                         // the film only, without the still pictures
+            if (s == 0) { ClientShot.onServer(mc, p, DjinnShots::vessel); return 40; }
+            return film(mc, p, s - 1);
+        }
         if (s == 0) { mc.setScreen(new InventoryScreen(p)); return 40; }
         if (s == 1) { ClientShot.shot(mc, "system_djinn_0_seals"); mc.setScreen(null); return 10; }
         int i = (s - 2) / STEPS;
@@ -123,6 +127,7 @@ final class DjinnShots {
             }
             if (s-- == 0) { run(mc, p, "multiverse djinn release", "tp @s 150 -60 150 0 0"); return 40; }
         }
+        if (VIDEO) { mc.options.hideGui = false; return 0; }
         return speed(mc, p, s);
     }
 
