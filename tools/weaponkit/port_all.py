@@ -16,12 +16,13 @@ HOLD = {"vassal_book": (4, -24)}                                         # mesh 
 THIN = {"ackerman_twin_blades": (1.5, 3, 1), "brooch_pin": (1.6, 3, 1), "broodqueens_stinger": (1.8, 3, 1), "contingency_plan": (1.5, 3, 1), "dragon_force_twin_fangs": (1.3, 3, 1), "gate_scavengers_knife": (1.9, 3, 1),
         "genin_academy_kunai": (1.6, 3, .96), "primordial_hearth_blade": (1.4, 3, 1), "requiem_stand_arrow": (1.4, 2.6, 1), "the_stabshroom": (2.1, 3, 1), "thorn_princess_stiletto": (2.9, 3, 1), "vassal_projectile": (1.4, 3, 1)}
 RIG = {"vassal_chain": ("chain", 44, (0, 44)), "rems_morning_star": ("chain", 64, (0, 64)), "vassal_whip": ("lash", 46, None), "starlight_whip": ("lash", 46, None), "anheteps_sunscourge": ("lash", 46, None)}
-#            Black Clover weapons (and its two wind spirits) keep their original look: the owner's word, 2026-12-26. Their recipes stay as previews only.
-ORIGINAL = {"demon_destroyer_sword", "demon_dweller_sword", "licht_destroyer_sword", "licht_dweller_sword", "elsdocia", "elsdocia_legacy", "wizard_kings_vow", "crimson_lions_flame_lance", "silver_eagles_galewing_bow",
-            "magic_emperors_black_halberd", "magnas_soul_bat", "valkyrie_drill_lance", "spirit_of_zephyr", "spirit_of_boreas", "apprentices_training_sword"}
-for _i in ORIGINAL: RS.pop(_i, None)
-from swords_ref import R as REF                                          # remade after the anime; Greed waits for its purple redo
-RS.update({k: v for k, v in REF.items() if k != "black_sword_greed"})
+from swords_ref import R as REF                                          # remade after the anime
+from clover import R as CLOVER                                           # the Black Clover weapons after the anime (owner's yes, 2026-12-26)
+RS.update(REF); RS.update(CLOVER)
+RS.pop("valkyrie_drill_lance", None)                                     # keeps its original look: the owner's word
+#            made in Blender (tools/blender/relic_redo.py) or repaired (clover_fix.py) and put in by port_blender.py
+BLENDER = {"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "zogratis_hourglass", "elsdocia", "elsdocia_legacy"}
+for _i in BLENDER: RS.pop(_i, None)
 kit_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); SPECS = os.path.join(kit_root, "tools/weaponmotion/motion_specs.json")
 
 
@@ -159,7 +160,7 @@ if __name__ == "__main__":
     for i in ids: move(i)
     with get_context("fork").Pool(os.cpu_count()) as pool: got = pool.map(port, ids, 2)
     print(len(got), "written, most quads", max(g[1] for g in got), "| with turning pieces", sum(g[3] > 0 for g in got), "| extra draw states", sum(g[2] - 1 for g in got))
-    open(os.path.join(V.A, "remade_weapons.txt"), "w").write("# The items whose new look (tools/weaponkit/port_all.py) replaces every older one, the up / vu upgrades included, unless vassalForms.classicKatanas is on.\n" + "\n".join(sorted(RS)) + "\n") if not pick else None
+    open(os.path.join(V.A, "remade_weapons.txt"), "w").write("# The items whose new look (tools/weaponkit/port_all.py) replaces every older one, the up / vu upgrades included, unless vassalForms.classicKatanas is on.\n" + "\n".join(sorted(set(RS) | BLENDER)) + "\n") if not pick else None
     rigs = {g[0]: g[4] for g in got if g[4]}
     if rigs:
         t = open(SPECS).read()

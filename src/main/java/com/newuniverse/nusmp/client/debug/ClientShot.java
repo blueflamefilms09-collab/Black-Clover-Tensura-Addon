@@ -369,7 +369,11 @@ public final class ClientShot {
                 stage = 406;
                 wait = 30;
             }
-            case 406 -> { shot(mc, usedName() + "_1"); boolean use = !XBOWS || !RELIC_USED[relicPage].endsWith(LOADED); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
+            case 406 -> {
+                boolean sand = !XBOWS && RELIC_USED[relicPage].equals("zogratis_hourglass");
+                long at = mc.level.getGameTime() % 264;                                         // its first picture is taken while the glass turns over (240 ticks of sand, 24 to turn)
+                if (sand && (at < 249 || at > 253)) { wait = 1; break; }
+                shot(mc, usedName() + "_1"); boolean use = !sand && (!XBOWS || !RELIC_USED[relicPage].endsWith(LOADED)); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
             case 407 -> { shot(mc, usedName() + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 408; wait = 6; }
             case 408 -> {
                 shot(mc, usedName() + "_3");
@@ -953,11 +957,11 @@ public final class ClientShot {
 
     private static String usedName() { return (XBOWS ? "relics_xbow_" : "relics_used_") + RELIC_USED[relicPage].split("\\[")[0] + (XBOWS && RELIC_USED[relicPage].endsWith(LOADED) ? "_loaded" : ""); }
 
-    private static final String[] RELIC_HELD = XBOWS ? XBOW_IDS : new String[]{"legendary_sword", "vassal_claw", "vassal_gauntlet", "black_sword_greed_gauntlets", "vassal_book", "giant_jawblade", "noon_cleaver", "minotaur_kings_labrys", "hammer_of_thunderbolts", "mjolnir",
+    private static final String[] RELIC_HELD = XBOWS ? XBOW_IDS : new String[]{"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "zogratis_hourglass", "demon_destroyer_sword", "demon_dweller_sword", "licht_destroyer_sword", "licht_dweller_sword", "elsdocia", "spirit_of_zephyr", "spirit_of_boreas", "silver_eagles_galewing_bow", "magnas_soul_bat", "crimson_lions_flame_lance", "magic_emperors_black_halberd", "wizard_kings_vow", "apprentices_training_sword", "black_sword_greed", "legendary_sword", "vassal_claw", "vassal_gauntlet", "black_sword_greed_gauntlets", "vassal_book", "giant_jawblade", "noon_cleaver", "minotaur_kings_labrys", "hammer_of_thunderbolts", "mjolnir",
             "valkyrie_drill_lance", "leviathans_crown_trident", "staff_of_moonlight", "nekrathuls_pact_scythe", "efreetis_kusarigama", "thorn_princess_stiletto", "brooch_pin", "genin_academy_kunai", "ackerman_twin_blades", "requiem_stand_arrow",
             "vassal_whip", "rems_morning_star", "starlight_whip", "vassal_chain", "vassal_carriage", "beast_will_core", "core_ss_beast", "trophy_ban", "devil_contract", "windwheel_staff",
             "legendary_shield", "timekeepers_bulwark", "hylian_hero_shield", "aegis_of_the_abyss", "calamity_wave_aegis"};
-    private static final String[] RELIC_USED = XBOWS ? java.util.stream.Stream.of(XBOW_IDS).flatMap(i -> java.util.stream.Stream.of(i, i + LOADED)).toArray(String[]::new) : new String[]{"silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture"};
+    private static final String[] RELIC_USED = XBOWS ? java.util.stream.Stream.of(XBOW_IDS).flatMap(i -> java.util.stream.Stream.of(i, i + LOADED)).toArray(String[]::new) : new String[]{"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "demon_destroyer_sword", "elsdocia", "silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture", "zogratis_hourglass"};
 
     /** The remade ids that are items (some are only the mesh of a weapon form). */
     private static List<String> remadeItems(Minecraft mc) {

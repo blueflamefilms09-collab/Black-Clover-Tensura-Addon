@@ -304,6 +304,7 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
             pose.scale(mesh.scale, mesh.scale, mesh.scale);
             pose.translate(0f, -mesh.ymin, 0f);
         }
+        if (mesh.up != null && mesh.up.sand != null) pose.mulPose(Axis.ZP.rotationDegrees(mesh.up.sand.angle(time)));      // the hourglass turns over about the hand
         PoseStack.Pose p = pose.last();
         com.newuniverse.nusmp.client.upgrade.UpgradeSpec hitSpec = hitSpec(id);
         float hitTone = hitSpec == null ? 0f : com.newuniverse.nusmp.client.upgrade.HellblazeHits.tone(ctx, time, hitSpec.hitTicks);
@@ -503,6 +504,7 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
         float[] shield;                                                          // 1.110.0: {scale, tx, ty, tz} of a shield mesh on vanilla's shield frame (ShieldFrame.fit); null on every other mesh
         String id;                                                               // 1.111.0: the mesh id (the model json and the grip table are found by it)
         GripState grip;                                                          // 1.111.0: where the hand holds this mesh and the shifts that put it there (docs/weapon_grip.md); null = placed the old way
+        float[] fpGrip;                                                          // `fpgrip x y z`: the point held in first person (GripState.firstPerson)
         float[] explicitGrip;                                                    // 1.111.0: `gripxyz x y z`: the mesh states its grip point itself
         boolean gripFlipped;                                                     // 1.111.0: the runtime turned the mesh over along its length (its `grip` line then counts from the other end)
         boolean manual;                                                          // 1.29.0: `orient manual`: hand-tuned, never normalised
@@ -691,6 +693,7 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
                 mesh.gripY = mesh.oy + along * (float) Math.sin(Math.toRadians(mesh.angle));
                 mesh.id = id;
                 if (mesh.shield == null && !HandWrap.isWrapped(id)) mesh.grip = WeaponGrip.resolve(id, mesh.layers[BODY].isEmpty() ? mesh.layers[GLOW] : mesh.layers[BODY], classes(), mesh.gripAt, mesh.gripFlipped, mesh.explicitGrip, mesh.scale);      // 1.111.0 (4.45.0: and the scale, for the hold fit)
+                if (mesh.grip != null) mesh.grip.firstPerson(mesh.fpGrip);
             }
         } catch (Exception ex) {
             LogUtils.getLogger().error("[anime_multiverse] weapon mesh {} failed to load; its icon is used instead", id, ex);
@@ -874,6 +877,8 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
             case "grip" -> {                                                         // 1.34.0: `grip <fraction>`; above 0.5 the mesh has its hilt at the far end (WeaponNormaliser turns it over)
                 if (v.length > 1) mesh.gripAt = Float.parseFloat(v[1]);
             }
+            case "fpgrip" -> mesh.fpGrip = new float[]{Float.parseFloat(v[1]), Float.parseFloat(v[2]), Float.parseFloat(v[3])};
+            case "sand" -> WeaponUpgrade.data(mesh).sand = new HourglassSand(v);        // the Hourglass of the Final Hour: running sand
             case "gripxyz" -> {                                                      // 1.111.0: `gripxyz <x> <y> <z>`: the mesh states its grip point (mesh space); valid for a mesh that is not turned over at load
                 if (v.length > 3) mesh.explicitGrip = new float[]{Float.parseFloat(v[1]), Float.parseFloat(v[2]), Float.parseFloat(v[3])};
             }

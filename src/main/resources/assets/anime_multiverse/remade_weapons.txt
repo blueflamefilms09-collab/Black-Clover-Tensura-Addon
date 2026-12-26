@@ -7,6 +7,7 @@ anheteps_sunscourge
 anneal_blade
 anti_bird_charm
 apprentice_birch_wand
+apprentices_training_sword
 arashs_stella_bow
 astralaria
 astralis_the_eye_of_the_universe
@@ -87,6 +88,7 @@ core_s_standard
 core_ss_ancient
 core_ss_beast
 core_ss_standard
+crimson_lions_flame_lance
 crossbow_of_swift_death
 cultist_sigil_ring
 cyclone_rapier
@@ -98,6 +100,8 @@ deepwatch_harpoon
 deliverance
 delvers_longsword
 delvers_pickaxe
+demon_destroyer_sword
+demon_dweller_sword
 demon_shovel
 devil_bound_sheath
 devil_contract
@@ -118,6 +122,8 @@ ea_sword_of_rupture
 east_blue_cutlass
 efreetis_kusarigama
 elders_spear
+elsdocia
+elsdocia_legacy
 emberwake_staff
 embrasure
 encircled_blade
@@ -165,6 +171,8 @@ leviathan_axe
 leviathans_crown_trident
 lich_dust_pendant
 lich_wand
+licht_destroyer_sword
+licht_dweller_sword
 lightworkers_scepter
 liquid_sword
 lizardman_scouts_spear
@@ -172,8 +180,10 @@ lokis_scepter
 luck_blade
 magebane_longsword
 magebane_shield
+magic_emperors_black_halberd
 magic_tool_spear
 magic_tool_sword
+magnas_soul_bat
 mana_core
 mana_method_rune_stone
 marids_valor
@@ -232,6 +242,7 @@ shishou
 shishou_shield
 shroud_of_margins
 sidras_swearing_sword
+silver_eagles_galewing_bow
 silver_wind_mountain_glaive
 silvered_shortsword
 sorrows_edge
@@ -239,6 +250,8 @@ soul_shatter_blade
 spell_forged_rapier
 spider_sword
 spirit_charm
+spirit_of_boreas
+spirit_of_zephyr
 spotlight
 staff_of_blood_magic
 staff_of_ember_visions
@@ -339,6 +352,7 @@ windcutter
 windwheel_staff
 wisp_lantern
 wisp_staff
+wizard_kings_vow
 wraith_cloak
 written_consent
 zephyrs_sigh

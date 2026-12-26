@@ -9,7 +9,7 @@ import vassal_a as VA, vassal_b as VB
 from vassal_b import box, frame, flat, stroke, ell, dome, glow, prism
 
 SIZE = {"vassal_book": (.62, (-3, 5, 0), (72, 0, 0)), "vassal_fan": (1.05, (0, -8, 0), (72, 0, 0)), "vassal_gauntlet": (0, (0, 0, 0), (0, 0, 0)), "viola_of_moonlit_spirits": (.82, (0, 49, 0), (72, 0, 0)),
-        "wisp_lantern": (.55, (0, 47, 0), (72, 0, 0)), "written_consent": (.6, (0, -17, 3), (72, 0, 0)), "zogratis_hourglass": (.62, (0, 0, 5), (72, 0, 0))}
+        "wisp_lantern": (.55, (0, 47, 0), (72, 0, 0)), "written_consent": (.6, (0, -17, 2.3), (72, 0, 0)), "zogratis_hourglass": (.62, (0, 0, 5), (72, 0, 0))}
 
 
 def place(path, item):

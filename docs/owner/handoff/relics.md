@@ -101,3 +101,12 @@
 - `docs/owner/art/relics_seven/seven_relics.jpg`, `hourglass.gif`. Models: `tools/blender/relic_redo.py` (Blender, bpy). Pictures: `tools/weaponkit/relic_sheet.py`.
 - Left out of the old looks: the fan's rim spikes; the book's plain worn leather; the viola's silver hook and long light swirls (now two small spirits); the lantern's plain orb (now a wisp with a face).
 - Port still needs: the hand poses in `SIZE` as the item models' display entries, and for the hourglass a small client animation (sand slices, stream, 180 degree flip about the hand; parts are named in the mesh file). `pane` quads are light only, so the glass is see-through.
+
+### PORTED on the owner's "Put them all in" (2026-12-26)
+- In the mod now: 12 Black Clover weapons (`port_all.py`, recipes `clover.py`), purple Black Sword Greed, the seven Blender relics and both Elsdocias with the right clover (`port_blender.py`). Old looks in `classic_relic`, shown by `vassalForms.classicKatanas`. Remade list: 358 ids.
+- Elsdocia: the game drew the older upgraded mesh (`weapon_meshes_vu`), not the one shown to the owner; it is on the remade list now, so the approved one is drawn. The upgraded files stay.
+- New mesh lines: `fpgrip x y z` (the point held in first person, `GripState.firstPerson`; lantern, viola, hourglass) and `sand <slices> <first height> <slice height> <run> <flip>` (`client/HourglassSand`, `visual/SandClock`).
+- Hourglass cost: about 370 quads in two draw passes, client only, no allocation per frame, no packets.
+- Vassal Book: its forms share its hand pose, so it leans 60 degrees and keeps the old scale; `hold_audit.py` is clean.
+- Tests changed: RemadeWeaponsTest also reads Blender (`qn`) meshes with their own budget of 2800 quads; the quad counts asked of the soul bat and the two wind spirits are those of the new look.
+- No commands added: `/give` and the existing setting are enough to test a look.
