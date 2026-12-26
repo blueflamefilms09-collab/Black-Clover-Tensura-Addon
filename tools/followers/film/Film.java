@@ -24,6 +24,7 @@ public class Film {
     record Q(float[] p, int[] c, Tex t, Mode mode, boolean add, boolean smooth, float shade) {}
 
     public static void main(String[] a) throws Exception {
+        STANDS = a[2].equals("stand");
         W = Integer.parseInt(a[4]) * SS; H = Integer.parseInt(a[5]) * SS; rgb = new float[W * H * 3]; depth = new float[W * H];
         float yaw = f(a[6]), pitch = f(a[7]), across = f(a[8]), cx = f(a[9]), cy = f(a[10]), cz = f(a[11]), orbit = f(a[12]), from = f(a[13]), to = f(a[14]), step = f(a[15]);
         FollowerLookData look; try (var in = new FileInputStream(L + "follower_look/" + a[0] + ".look.gz")) { look = FollowerLookData.read(in); }
@@ -67,10 +68,12 @@ public class Film {
     static Q lit(float[] v, Tex t, boolean bright, boolean add) { float[] n = new float[3]; cross(n, new float[]{v[5] - v[0], v[6] - v[1], v[7] - v[2]}, new float[]{v[15] - v[0], v[16] - v[1], v[17] - v[2]}); unit(n); if (n[0] * (eye[0] - v[0]) + n[1] * (eye[1] - v[1]) + n[2] * (eye[2] - v[2]) < 0) for (int i = 0; i < 3; i++) n[i] = -n[i];
         float s = bright || add ? 1 : Math.min(1, .4f + .6f * (Math.max(0, dot(n, SUNS[0])) + Math.max(0, dot(n, SUNS[1])))) * .74f; if (bright || add) for (int i = 0; i < 20; i++) if (i % 5 < 3) v[i] += n[i % 5] * .002f; return new Q(v, null, t, add ? Mode.SOFT : Mode.SOLID, add, false, s); }
 
+    /** A <card>_idle file (move "stand"): its angles come on top of the way the follower rests. */
+    static boolean STANDS;
     /** Poses the skin and the worn pieces as the follower renderer does. */
     static void look(List<Q> q, FollowerLookData d, FollowerLookPose p, FollowerFxData fx, float t, List<float[]> body, Tex skin, Tex sheet) {
         float[] l = d.rest.clone(); Arrays.fill(p.cast, 0);
-        if (fx != null && t < fx.ticks + 1) { for (int i = 0; i < 6; i++) if (fx.limb[i] != null) for (int k = 0; k < 3; k++) l[i * 3 + k] = fx.angle(i, k, t); for (int g = 0; g < d.groups(); g++) { float[] r = fx.turns.get(d.name(g)); if (r != null) for (int k = 0; k < 3; k++) p.cast[g * 3 + k] = fx.slide(r, k, t); } }
+        if (fx != null && t < fx.ticks + 1) { for (int i = 0; i < 6; i++) if (fx.limb[i] != null) for (int k = 0; k < 3; k++) l[i * 3 + k] = (STANDS ? l[i * 3 + k] : 0) + fx.angle(i, k, t); for (int g = 0; g < d.groups(); g++) { float[] r = fx.turns.get(d.name(g)); if (r != null) for (int k = 0; k < 3; k++) p.cast[g * 3 + k] = fx.slide(r, k, t); } }
         p.set(d, l, t, 0, true); float lift = fx != null && t < fx.ticks + 1 ? fx.lift(t) : 0;
         float arm = d.slim ? 2.5f : 2; float[][] piv = {{-5, arm, 0}, {5, arm, 0}, {-1.9f, 12, 0}, {1.9f, 12, 0}, {0, 0, 0}, {0, 0, 0}}; float[] r = new float[9];
         for (float[] s : body) { int b = (int) s[0]; FollowerLookPose.euler(r, l[b * 3], l[b * 3 + 1], l[b * 3 + 2]); float[] v = new float[20];

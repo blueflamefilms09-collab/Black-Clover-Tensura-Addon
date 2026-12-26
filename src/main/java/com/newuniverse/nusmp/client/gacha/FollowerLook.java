@@ -92,6 +92,14 @@ public final class FollowerLook {
         String card = e.cardInfo().id();
         return e.sinceShot(partial) >= SHOT_OVER || !FollowerFxLayer.remade() || !ARCHERS.contains(card) || !FollowerGear.ownWeapon(e.cardInfo(), e.getMainHandItem()) ? null : FollowerFxLayer.file(card + "_shoot").getNow(null);
     }
+    /** How a follower stands ({@code <card>_idle}, a loop): added to the way it rests, gone while it walks or casts. */
+    private static FollowerFxData idle(GachaFollowerEntity e) {
+        return !FollowerFxLayer.remade() || !IDS.contains(e.cardInfo().id()) || e.isPassenger() ? null : FollowerFxLayer.file(e.cardInfo().id() + "_idle").getNow(null);
+    }
+    /** Two of the same card do not move as one. */
+    private static float idleTime(GachaFollowerEntity e, FollowerFxData d, float partial) { return ((e.tickCount + e.getId() * 37L) % d.ticks) + partial; }
+    private static float stands(float speed) { return 1f - Math.min(1f, speed * 2.5f); }
+
     /** How much of the pose of a move counts at a moment: it comes and goes within three ticks. */
     private static float share(float t, float ticks) { return Mth.clamp(Math.min(t, ticks - t) / 3f, 0f, 1f); }
 
@@ -119,6 +127,19 @@ public final class FollowerLook {
             rightArm.y = leftArm.y = slim ? 2.5f : 2f;                                              // vanilla puts slim arms half a pixel too high once it moves them
             float hit = attackTime <= 0f ? 0f : Math.min(1f, 5f * Math.min(attackTime, 1f - attackTime)), swing = Mth.cos(walk * 0.6662f + Mth.PI) * speed;
             if (!riding) { arm(rightArm, 0, swing, 1f, age, hit); arm(leftArm, 1, -swing, -1f, age, hit); }
+            FollowerFxData stand = idle(e);
+            float still = stand == null ? 0f : stands(speed) * (1f - hit), rise = 0f;
+            if (still > 0f) {
+                float t = idleTime(e, stand, Mth.frac(age));
+                for (int i = 0; i < FollowerLookData.LIMBS; i++) {
+                    if (stand.limb[i] == null) continue;
+                    ModelPart p = limb(i);
+                    p.xRot += stand.angle(i, 0, t) * still;
+                    p.yRot += stand.angle(i, 1, t) * still;
+                    p.zRot += stand.angle(i, 2, t) * still;
+                }
+                rise = stand.lift(t) * still;
+            }
             FollowerFxLayer.Cast cast = FollowerFxLayer.cast(e.getId());
             FollowerFxData d = cast == null ? shot(e, Mth.frac(age)) : cast.data();
             if (d != null) {
@@ -131,9 +152,9 @@ public final class FollowerLook {
                     p.yRot = Mth.lerp(k, p.yRot, d.angle(i, 1, t));
                     p.zRot = Mth.lerp(k, p.zRot, d.angle(i, 2, t));
                 }
-                float up = d.lift(t) * w * 16f;
-                if (up != 0f) for (int i = 0; i < FollowerLookData.LIMBS; i++) limb(i).y -= up;        // vanilla sets every y again next frame
+                rise = Mth.lerp(w, rise, d.lift(t));
             }
+            if (rise != 0f) for (int i = 0; i < FollowerLookData.LIMBS; i++) limb(i).y -= rise * 16f;    // vanilla sets every y again next frame
             hat.copyFrom(head); jacket.copyFrom(body); rightSleeve.copyFrom(rightArm); leftSleeve.copyFrom(leftArm); rightPants.copyFrom(rightLeg); leftPants.copyFrom(leftLeg);
         }
 
@@ -176,10 +197,12 @@ public final class FollowerLook {
             super.setupRotations(e, pose, bob, yBodyRot, partial, scale);
             FollowerFxLayer.Cast cast = FollowerFxLayer.cast(e.getId());
             FollowerFxData fx = cast == null ? shot(e, partial) : cast.data();
-            float[] root = fx == null ? null : fx.turns.get("root");
-            if (root == null) return;
-            float t = cast == null ? e.sinceShot(partial) : cast.time(partial);
-            pose.mulPose(com.mojang.math.Axis.YP.rotation(fx.slide(root, 1, t) * (cast == null ? e.shotShare(t) : share(t, fx.ticks))));
+            FollowerFxData stand = idle(e);
+            float[] root = fx == null ? null : fx.turns.get("root"), rest = stand == null ? null : stand.turns.get("root");
+            if (root == null && rest == null) return;
+            float t = fx == null ? 0f : cast == null ? e.sinceShot(partial) : cast.time(partial), w = fx == null ? 0f : cast == null ? e.shotShare(t) : share(t, fx.ticks);
+            float yaw = (root == null ? 0f : fx.slide(root, 1, t) * w) + (rest == null ? 0f : stand.slide(rest, 1, idleTime(e, stand, partial)) * stands(e.walkAnimation.speed(partial)) * (1f - w));
+            pose.mulPose(com.mojang.math.Axis.YP.rotation(yaw));
         }
 
         @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return picture(e.cardInfo().id()); }
@@ -238,13 +261,15 @@ public final class FollowerLook {
             FollowerFxLayer.Cast cast = FollowerFxLayer.cast(e.getId());
             FollowerFxData fx = cast == null ? shot(e, partial) : cast.data();
             float t = fx == null ? 0f : cast == null ? e.sinceShot(partial) : cast.time(partial), w = fx == null ? 0f : cast == null ? e.shotShare(t) : share(t, fx.ticks);
-            boolean turns = fx != null && !fx.turns.isEmpty();
-            if (turns) for (int g = 0; g < d.groups(); g++) {
-                float[] r = fx.turns.get(d.name(g));
-                if (r != null) for (int a = 0; a < 3; a++) moved.cast[g * 3 + a] = fx.slide(r, a, t) * w;
+            FollowerFxData stand = detail < 2 ? idle(e) : null;
+            boolean turns = fx != null && !fx.turns.isEmpty(), sways = stand != null && !stand.turns.isEmpty();
+            float at0 = sways ? idleTime(e, stand, partial) : 0f, still = sways ? stands(speed) * (1f - w) : 0f;
+            if (turns || sways) for (int g = 0; g < d.groups(); g++) {
+                float[] r = turns ? fx.turns.get(d.name(g)) : null, s = sways ? stand.turns.get(d.name(g)) : null;
+                for (int a = 0; a < 3; a++) moved.cast[g * 3 + a] = (r == null ? 0f : fx.slide(r, a, t) * w) + (s == null ? 0f : stand.slide(s, a, at0) * still);
             }
             moved.set(d, limb, age, Math.min(1f, speed), detail < 2);
-            if (turns) java.util.Arrays.fill(moved.cast, 0f);
+            if (turns || sways) java.util.Arrays.fill(moved.cast, 0f);
             boolean mine = FollowerGear.ownWeapon(e.cardInfo(), e.getMainHandItem()), other = FollowerGear.ownWeapon(e.cardInfo(), e.getOffhandItem());
             for (int g = 0; g < d.groups(); g++) {
                 float[] m = moved.m;

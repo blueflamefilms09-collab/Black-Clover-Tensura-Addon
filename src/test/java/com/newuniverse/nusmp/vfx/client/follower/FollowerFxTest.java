@@ -51,7 +51,7 @@ class FollowerFxTest {
         assertEquals(57, table.size());
         assertTrue(table.size() <= 64, "the number of the move has 6 bits");
         Set<String> files = new HashSet<>();
-        try (var s = Files.list(DIR)) { s.filter(Files::isRegularFile).map(p -> p.getFileName().toString().replace(".fx.gz", "")).filter(n -> !n.endsWith("_shoot")).forEach(files::add); }
+        try (var s = Files.list(DIR)) { s.filter(Files::isRegularFile).map(p -> p.getFileName().toString().replace(".fx.gz", "")).filter(n -> !n.endsWith("_shoot") && !n.endsWith("_idle")).forEach(files::add); }
         assertEquals(table.keySet(), files);
         StringBuilder rows = new StringBuilder();
         for (String r : List.of("Sr", "Ssr", "Sssr", "Ur", "Sur")) rows.append(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/kit/KitRows" + r + ".java")));
