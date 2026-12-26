@@ -23,5 +23,5 @@ def idle(t):
     up *= 1 - min(1, max(0, (t - 91) / 13)) ** 1.25; jolt = keys(t, (0, 0), (103, 0), (109, 1), (116, -.35), (125, 0), (240, 0))[0]      # the fist comes down, everything jolts once
     head = clicks(t, (140, 1), (150, 2), (170, 1), (180, 0), (190, -1), (200, -2), (220, 0))
     guard = clicks(t, (50, 1), (60, 2)) * (1 - keys(t, (0, 0), (94, 0), (106, 1), (240, 1))[0])
-    return {"arm_r": (-4 - 10.5 * up + 9 * jolt, -2 * up, 5 + .8 * b), "arm_l": (4 - 5 * guard + 5 * jolt, 3, 3 - 1.5 * guard - .6 * b), "leg_r": (2, 6, 6), "leg_l": (-3, -6, -6),
+    return {"arm_r": (-4 - 10.5 * up + 9 * jolt, -2 * up, 5 + .8 * b), "arm_l": (-1 - 5 * guard + 4 * jolt, 3, 3 - 1.5 * guard - .6 * b), "leg_r": (2, 6, 6), "leg_l": (-3, -6, -6),
             "head": (1.2 * up + 6 * jolt, 7 * head, 0), "body": (.5 * b + 1.2 * jolt, 0, 0)}

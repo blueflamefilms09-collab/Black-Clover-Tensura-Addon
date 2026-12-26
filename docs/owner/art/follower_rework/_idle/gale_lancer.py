@@ -1,4 +1,4 @@
-"""Gale Lancer: the spear stands beside him, its foot on the ground, the other arm hangs easy. A gust comes from his left: he lifts his face into it, hair and scarf fly up, he leans on the shaft. Then he rolls the spear once in the fist and stands easy again."""
+"""Gale Lancer: the spear stands beside him, its foot on the ground, the other arm hangs easy. A gust comes from his left: he lifts his face into it and the free hand to feel it, hair and scarf fly up, he leans on the shaft. Then he rolls the spear once in the fist and stands easy again."""
 import math
 import numpy as np
 TICKS = 320
@@ -23,6 +23,6 @@ def planted(foot, y, z, spin=0.):
 def idle(t):
     b = wave(t, 4); gust = hold(t, 50, 85, 125, 170); look = hold(t, 42, 72, 132, 172); roll = hold(t, 205, 230, 248, 280); eye = hold(t, 198, 222, 256, 290); flap = gust * math.sin(t * .55)
     arm, spear = planted((-.21, 1.335, -.50), 14 + 1.2 * wave(t, 1, 40) - 5 * gust, 10 + .5 * b + 3 * gust, 48 * roll)
-    return {"arm_r": arm, "arm_l": mix((1, (-5, 0, -4)), (b, (.6, 0, -1.2)), (gust, (9, 0, -5)), (roll, (-3, 0, 2))), "leg_r": (6, 2, 2.5), "leg_l": (-7, -6, -4),
-            "head": mix((1, (0, -4, 0)), (look, (-8, -13, -3)), (eye, (-3, 13, 3)), (wave(t, 4, 9), (.8, 0, 0))), "body": mix((b, (.5, 0, 0)), (gust, (-1.2, 0, 1.4))),
+    return {"arm_r": arm, "arm_l": mix((1, (-5, 0, -4)), (b, (.6, 0, -1.2)), (gust, (-46, -14, -4)), (flap, (1.5, 0, 0)), (roll, (-3, 0, 2))), "leg_r": (6, 2, 2.5), "leg_l": (-7, -6, -4),
+            "head": mix((1, (0, -4, 0)), (look, (-8, -13, -3)), (eye, (-9, 13, 3)), (wave(t, 4, 9), (.8, 0, 0))), "body": mix((b, (.5, 0, 0)), (gust, (-1.2, 0, 1.4))),
             "turns": {"weapon": spear, "hair": mix((gust, (22, 0, -9)), (flap, (5, 0, 4))), "scarf": mix((gust, (24, 0, -6)), (flap, (6, 0, 4)))}}

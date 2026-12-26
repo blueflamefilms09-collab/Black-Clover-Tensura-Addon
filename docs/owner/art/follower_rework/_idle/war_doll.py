@@ -25,6 +25,6 @@ def clicks(t, a, b, n):  # from 0 to 1 in n short moves with a stop after each
 def idle(t):
     b = wave(t, 4); down = clicks(t, 60, 132, 4) - ease(t, 152, 164); wake = hold(t, 154, 172, 230, 285); look = hold(t, 186, 194, 212, 220) - hold(t, 214, 223, 240, 250)
     arm, halberd = planted((-.12, 1.335, -.03), 58 + .5 * b + 3 * down, 14 + 4 * wake - 1.5 * down, 52)
-    return {"arm_r": arm, "arm_l": mix((1, (-4, 0, -5)), (b, (0, 0, -.8)), (down, (9, 0, 5)), (wake, (-7, 0, -5))), "leg_r": (4, 1, -1.5), "leg_l": (-4, -1, 1.5),
-            "head": mix((down, (12, -3, 6)), (wake, (-4, 0, 0)), (look, (0, 13, 0))), "body": mix((b, (.4, 0, 0)), (down, (1.2, 0, 0)), (wake, (-.8, 0, 0))),
-            "turns": {"weapon": halberd, "wings": mix((down, (-2, 0, 0)), (wake, (6, 0, 0))), "halo": mix((down, (6, 0, 0)), (wake, (-5, 0, 0)))}}
+    return {"arm_r": arm, "arm_l": mix((1, (-4, 0, -5)), (b, (0, 0, -.8)), (down, (15, 0, 6)), (wake, (-7, 0, -5))), "leg_r": (4, 1, -1.5), "leg_l": (-4, -1, 1.5),
+            "head": mix((down, (15, -3, 7)), (wake, (-4, 0, 0)), (look, (0, 13, 0))), "body": mix((b, (.4, 0, 0)), (down, (1.2, 0, 0)), (wake, (-.8, 0, 0))),
+            "turns": {"weapon": halberd, "wings": mix((down, (-1.5, 0, 0)), (wake, (13, 0, 0))), "halo": mix((down, (6, 0, 0)), (wake, (6, 0, 0)))}}
