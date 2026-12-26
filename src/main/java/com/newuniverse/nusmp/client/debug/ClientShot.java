@@ -387,11 +387,15 @@ public final class ClientShot {
                 relicIds = remadeItems(mc);
                 relicIds.addAll(REMADE_EARLIER);
                 relicY = p.getBlockY() + 40;
-                relicRun(mc, p, "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "difficulty peaceful", "gamemode spectator @s", "tp @s 0.5 " + relicY + " 0.5 0 0",
-                        "fill -16 " + (relicY - 9) + " 12 17 " + (relicY + 12) + " 12 minecraft:white_concrete", "fill -16 " + (relicY - 1) + " 2 17 " + (relicY - 1) + " 12 minecraft:light_gray_concrete");
+                relicRun(mc, p, "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "difficulty peaceful", "gamemode spectator @s", "tp @s 3000.5 " + relicY + " 0.5 0 0");                                      // far from the bosses at the spawn
                 relicPage = 0;
+                stage = 423;
+                wait = 200;
+            }
+            case 423 -> {
+                relicRun(mc, p, "fill 2984 " + (relicY - 9) + " 12 3017 " + (relicY + 12) + " 12 minecraft:white_concrete", "fill 2984 " + (relicY - 1) + " 2 3017 " + (relicY - 1) + " 12 minecraft:light_gray_concrete");
                 stage = 421;
-                wait = 80;
+                wait = 60;
             }
             case 421 -> {
                 if (relicPage >= relicIds.size()) System.exit(0);
@@ -401,7 +405,10 @@ public final class ClientShot {
                 java.util.List<String> run = new java.util.ArrayList<>(List.of("kill @e[type=!minecraft:player]"));                // bosses walk in and shoot
                 for (int k = 0; k < 4; k++)
                     run.add(String.format(java.util.Locale.ROOT, "summon minecraft:armor_stand %.2f %d 7.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Invulnerable:1b,Rotation:[%df,0f],Tags:[\"relicshot\"],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:%s\",count:1},{}]}",
-                            0.5 + (small ? new double[]{2.2, .75, -.75, -2.2} : new double[]{3.3, 1.0, -1.0, -3.3})[k], relicY, new int[]{270, 210, 30, 90}[k], id));
+                            3000.5 + (small ? new double[]{2.2, .75, -.75, -2.2} : new double[]{3.3, 1.0, -1.0, -3.3})[k], relicY, new int[]{270, 210, 30, 90}[k], id));
+                run.add(String.format(java.util.Locale.ROOT, "summon minecraft:item_display 3000.5 %.2f 7.5 {Tags:[\"relicshot\"],brightness:{sky:15,block:15},item_display:\"none\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,%s],"
+                        + "right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[%.1ff,%.1ff,%.1ff]},item:{id:\"anime_multiverse:%s\",count:1}}", relicY + (small ? 2.75 : 3.1),
+                        small && !"dagger".equals(weaponClass(mc, id)) && !"crossbow".equals(weaponClass(mc, id)) ? "0f,1f" : "-0.3827f,0.9239f", small ? 1.1 : 1.8, small ? 1.1 : 1.8, small ? 1.1 : 1.8, id));      // the weapon itself, large, lying level
                 relicRun(mc, p, run.toArray(new String[0]));
                 standTries = 0;
                 stage = 422;
