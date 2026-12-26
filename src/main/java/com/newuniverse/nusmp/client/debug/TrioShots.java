@@ -42,7 +42,7 @@ final class TrioShots {
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
 
     /** A fresh target on its spot; the last real page may have thrown it away. */
-    private static void target(Minecraft mc) { run(mc, "kill @e[type=!minecraft:player]", "summon minecraft:villager 200 -60 207 {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}"); }
+    private static void target(Minecraft mc, boolean foe) { run(mc, "kill @e[type=!minecraft:player]", "summon minecraft:" + (foe ? "husk" : "villager") + " 200 -60 207 {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}"); }
 
     private static void cast(Minecraft mc, String what) {
         if (what.contains(":")) { String[] w = what.split(":"); run(mc, "anime_multiverse grimoire show @s " + w[1] + " " + w[2]); return; }
@@ -73,7 +73,7 @@ final class TrioShots {
             mc.resizeDisplay();
             return 80;
         }
-        if (s == 0) { target(mc); return 40; }
+        if (s == 0) { target(mc, false); return 40; }
         if (take >= TAKES.length) { SolidSpells.setFlowing(true); mc.options.setCameraType(CameraType.FIRST_PERSON); return 0; }
         String[] f = TAKES[take].split(" ");
         String what = f[0].replace("old_", "").replace("night_", "");
@@ -82,7 +82,7 @@ final class TrioShots {
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
             run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "tp @s " + (real ? "200 -60 200 0 5" : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
-            if (real) target(mc);
+            if (real) target(mc, what.endsWith(":soul_bind"));                                  // a binding is refused on a villager
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
             if (zone) { run(mc, "gamemode creative @s"); p.getAbilities().flying = true; p.onUpdateAbilities(); }
             pic = 1; at = 0;
