@@ -8,7 +8,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** Time Magic as flowing magic, after the same design as TimeMagicLayer (which stays): glass sphere, white ribbon of Roman numerals, clock face, arrow hands, four-pointed sparkles, gold rain. The ground lies at y 0. Ticks. */
 final class TimeFlow {
     private TimeFlow() {}
-    private static final int WHITE = 0xFFFFFFFF, ICE = 0xFFB4CCFF, BLUE = 0xFF5A82F0, DEEP = 0xFF16205C, VIOLET = 0xFF8C84F5, GOLD = 0xFFFFD86B, AMBER = 0xFFE09030, INK = 0xFF6478E6, STEEL = 0xFFB4C0EC, PEARL = 0xFFFFFFFF;
+    private static final int WHITE = 0xFFFFFFFF, ICE = 0xFFB4CCFF, BLUE = 0xFF5A82F0, DEEP = 0xFF16205C, VIOLET = 0xFF8C84F5, GOLD = 0xFFFFD86B, AMBER = 0xFFE09030, INK = 0xFF6478E6, STEEL = 0xFFB4C0EC, PEARL = 0xFFFFFFFF, FAN = 0xFF4A48C8;
 
     // ------------------------------------------------------------------ shared pieces
     /** An even see-through colour on a body turned round an axis: glass, a disc, a cone of light. */
@@ -38,19 +38,26 @@ final class TimeFlow {
     }
 
     /** The ribbon of numerals on a circle (or a spiral: radius and height may change along it). {@code sweep} turns of it exist, its end is thin and bright while it is being written. */
-    static void numerals(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r0, float r1, float climb, float from, float sweep, float half, int n, float scroll, float left, float glow) { strip(m, NUMERALS, false, 32, INK, BLUE, x, y, z, nx, ny, nz, r0, r1, climb, from, sweep, half, n, scroll, left, glow); }
-    /** Any picture on such a ribbon; {@code tile} = how many half widths long one picture is. */
-    static void strip(MagicMesh m, int tex, boolean light, float tile, int ink, int shine, float x, float y, float z, float nx, float ny, float nz, float r0, float r1, float climb, float from, float sweep, float half, int n, float scroll, float left, float glow) {
+    static void numerals(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r0, float r1, float climb, float from, float sweep, float half, int n, float scroll, float left, float glow) { strip(m, 0, NUMERALS, false, 32, INK, BLUE, x, y, z, nx, ny, nz, r0, r1, climb, from, sweep, half, n, scroll, left, glow); }
+    /** Any picture on such a ribbon; {@code tile} = how many half widths long one picture is. The far side is laid before the near one, so its writing never shows through; {@code part} -1 = only the far side, 1 = only the near one, 0 = both. */
+    static void strip(MagicMesh m, int part, int tex, boolean light, float tile, int ink, int shine, float x, float y, float z, float nx, float ny, float nz, float r0, float r1, float climb, float from, float sweep, float half, int n, float scroll, float left, float glow) {
         axes(nx, ny, nz);
         float rep = Math.max(1, Math.round(TAU * (r0 + r1) * 0.5f / (tile * half)));
         n = Math.max(4, Math.round(n * Math.abs(sweep)));
-        for (int pass = 0; pass < (glow > 0 ? 2 : 1); pass++) {
+        float gx = F[3], gy = F[4], gz = F[5], hx = F[6], hy = F[7], hz = F[8], vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z, seeG = gx * vx + gy * vy + gz * vz, seeH = hx * vx + hy * vy + hz * vz;
+        for (int near = part > 0 ? 1 : 0; near <= (part < 0 ? 0 : 1); near++) for (int pass = 0; pass < (glow > 0 ? 2 : 1); pass++) {
+            boolean open = false;
             for (int i = 0; i <= n; i++) {
+                float am = from + TAU * (i + 0.5f) / n * sweep, ab = am - TAU / n * sweep;
+                boolean next = i < n && (cos(am) * seeG + sin(am) * seeH >= 0) == (near == 1), last = i > 0 && (cos(ab) * seeG + sin(ab) * seeH >= 0) == (near == 1);
+                if (!next && !last) { if (open) { m.net(pass == 0 ? tex : SOFT, light || pass == 1, 2); open = false; } continue; }
+                open = true;
                 float f = i / (float) n * sweep, a = from + TAU * f, r = mix(r0, r1, f), up = climb * f, c = cos(a) * r, s = sin(a) * r, tip = Math.abs(sweep) >= 0.999f && climb == 0 ? 1 : Math.min(1, Math.min(i, n - i) / 2.5f), w = half * (pass == 0 ? 1 : 1.5f) * (0.25f + 0.75f * tip);
                 float px = x + F[3] * c + F[6] * s + F[0] * up, py = y + F[4] * c + F[7] * s + F[1] * up, pz = z + F[5] * c + F[8] * s + F[2] * up; int col = pass == 0 ? alpha(ink, left * (0.5f + 0.5f * tip)) : alpha(shine, glow * left * tip);
                 m.node(px + F[0] * w, py + F[1] * w, pz + F[2] * w, pass == 0 ? scroll + f * rep : 0.5f, pass == 0 ? 0 : 0, col); m.node(px - F[0] * w, py - F[1] * w, pz - F[2] * w, pass == 0 ? scroll + f * rep : 0.5f, 1, col);
+                if (!next) { m.net(pass == 0 ? tex : SOFT, light || pass == 1, 2); open = false; }
             }
-            m.net(pass == 0 ? tex : SOFT, light || pass == 1, 2);
+            if (open) m.net(pass == 0 ? tex : SOFT, light || pass == 1, 2);
         }
     }
 
@@ -73,9 +80,11 @@ final class TimeFlow {
     static void stasis(MagicMesh m, float t, float dur, float r, float cy) {
         if (t < 0 || t >= dur) return;
         float shut = 9, back = clamp((t - dur + 10) / 10), close = ease(t / shut), clang = t < shut ? 0 : clamp(1 - (t - shut) / 7), left = 1 - smooth(back);
-        if (close > 0.27f) glass(m, cy, r, close, t, clang, left);
         float yaw = 2.5f + t * 0.012f, tilt = 0.36f;
-        numerals(m, 0, cy, 0, sin(tilt) * cos(yaw), cos(tilt), sin(tilt) * sin(yaw), r * 1.2f, r * 1.2f, 0, 2.4f + 3 * back, Math.max(0.03f, smooth((t - 2) / 9) * (1 - smooth(back))), r * 0.12f, 48, t * 0.008f, smooth(left * 4), 0.25f * clang);
+        for (int part = -1; part <= 1; part += 2) {                                 // the far half of the ribbon lies behind the glass
+            strip(m, part, NUMERALS, false, 32, INK, BLUE, 0, cy, 0, sin(tilt) * cos(yaw), cos(tilt), sin(tilt) * sin(yaw), r * 1.2f, r * 1.2f, 0, 2.4f + 3 * back, Math.max(0.03f, smooth((t - 2) / 9) * (1 - smooth(back))), r * 0.12f, 48, t * 0.008f, smooth(left * 4), 0.25f * clang);
+            if (part < 0 && close > 0.27f) glass(m, cy, r, close, t, clang, left);
+        }
         for (int i = 0, n = m.some(6, 3); i < n; i++) { float u = rnd(i, 5) * 1.6f - 0.8f, a = 1.2f + i * 2.4f, q = (float) Math.sqrt(1 - u * u), d = r * (0.25f + 0.55f * rnd(i, 6)), w = sin(t * (0.18f + 0.10f * rnd(i, 8)) + i * 1.9f), on = Math.max(0.8f * clang, w > 0 ? w * w * w : 0) * close * left; star4(m, cos(a) * q * d, cy + u * d, sin(a) * q * d, r * (0.20f + 0.14f * rnd(i, 7)), t * 0.01f, on); }
         if (clang > 0) { twinkle(m, 0, cy + r, 0, r * 0.42f, clang); m.halo(0, cy, 0, r * 0.98f, r * 1.12f, alpha(ICE, 0.5f * clang)); }
     }
@@ -103,8 +112,8 @@ final class TimeFlow {
         axes(0, -1, 0);
         for (int i = 0; i < 12; i++) { float d = Math.abs(((min - i) % 12 + 18) % 12 - 6), on = Math.max(clamp(1 - Math.abs(t - 2 - i) / 4), clamp(1 - d / 0.8f) * 0.7f) * left; if (on < 0.04f) continue; hour(i); m.sprite(SOFT, true, D[0] * r * 0.84f, high - 0.12f, D[2] * r * 0.84f, big * 0.15f, 0, alpha(ICE, 0.7f * on)); }
         fan(m, r * 0.63f, min, 2.4f, high - 0.16f, seen, -1);
-        hand(m, false, 0, high - 0.30f, 0, 0, -1, 0, min, r * 0.64f, STEEL, PEARL, seen, 0.35f * seen); hand(m, true, 0, high - 0.22f, 0, 0, -1, 0, hor, r * 0.42f, STEEL, PEARL, seen, 0.25f * seen);
-        if (round > 0 && dur - 72 * round < 45) q = 72; else blades(m, q, big, high, left); if (q > 14 && q < 26) m.light(0, high - 0.4f, 0, r * 0.7f * clamp(1 - Math.abs(q - 16) / 9), ICE, 0.7f * clamp(1 - Math.abs(q - 16) / 9));
+        hand(m, false, 0, high - 0.30f, 0, 0, -1, 0, min, r * 0.64f, STEEL, PEARL, seen, 0); hand(m, true, 0, high - 0.22f, 0, 0, -1, 0, hor, r * 0.42f, STEEL, PEARL, seen, 0);
+        if (round > 0 && dur - 72 * round < 45) q = 72; else blades(m, q, big, high, left); if (q > 14 && q < 26) m.light(0, high - 0.4f, 0, r * 0.7f * clamp(1 - Math.abs(q - 16) / 9), ICE, 0.25f * clamp(1 - Math.abs(q - 16) / 9));
         m.ring(0, big * 0.98f, alpha(AMBER, 0)); m.ring(0, big * 0.99f, alpha(GOLD, 0.8f * open * left)); m.ring(0, big * 1.003f, alpha(AMBER, 0)); plain(m, true, 0, 0.06f, 0, 0, 1, 0, 64, EVEN);
     }
 
@@ -170,7 +179,7 @@ final class TimeFlow {
     /** The fan of light a running hand leaves behind; {@code span} in hours, against its way. */
     private static void fan(MagicMesh m, float r, float at, float span, float y, float on, float up) {
         axes(0, up, 0);
-        for (int i = 0; i <= 10; i++) { float f = i / 10f, q = (1 - f) * (1 - f); hour(at + span * f); m.node(D[0] * r * 0.1f, y, D[2] * r * 0.1f, 0.5f, 0.5f, alpha(ICE, 0.05f * on * q)); m.node(D[0] * r, y, D[2] * r, 0.5f, 0.5f, alpha(ICE, 0.6f * on * q)); }
-        m.net(SOFT, true, 2);
+        for (int i = 0; i <= 10; i++) { float f = i / 10f, q = (1 - f) * (1 - f); hour(at + span * f); m.node(D[0] * r * 0.1f, y, D[2] * r * 0.1f, 0.5f, 0.5f, alpha(FAN, 0.2f * on * q)); m.node(D[0] * r, y, D[2] * r, 0.5f, 0.5f, alpha(FAN, 0.75f * on * q)); }
+        m.net(SOFT, false, 2);
     }
 }

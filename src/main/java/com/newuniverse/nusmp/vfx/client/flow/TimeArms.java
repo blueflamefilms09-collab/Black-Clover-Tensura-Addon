@@ -129,7 +129,8 @@ public final class TimeArms {
             if (HAND.tex[i] != MagicMesh.NUMERALS) continue;                              // the thin lines of light need the world's own shader
             for (int k = 0; k < 4; k++) {
                 int v = i * 12 + k * 3;
-                out.addVertex(ARM, HAND.pos[v], HAND.pos[v + 1], HAND.pos[v + 2]).setColor(HAND.col[i * 4 + k] | 0xFFFFFF).setUv(HAND.uv[i * 8 + k * 2], HAND.uv[i * 8 + k * 2 + 1])
+                out.addVertex(ARM, HAND.pos[v], HAND.pos[v + 1], HAND.pos[v + 2]).setColor(HAND.col[i * 4 + k] | 0xFFFFFF).setUv(-HAND.uv[i * 8 + k * 2], 1 - HAND.uv[i * 8 + k * 2 + 1])      // your own arm points away from you: turned round, so that you can read it
+                       
                         .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(0, 1, 0);
             }
         }

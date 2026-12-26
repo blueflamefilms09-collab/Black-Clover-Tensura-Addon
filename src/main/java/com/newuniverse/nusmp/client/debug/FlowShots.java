@@ -18,9 +18,9 @@ final class FlowShots {
 
     /** what; the ticks at which a picture is taken. "old" = visual.flowingMagic off, "night" = at midnight. */
     private static final String[] TAKES = {
-            "stasis 4 30 66", "clock 9 22 48", "rewind 4 18", "chains 11 21 50", "trinity 14 25 32 36", "starfall 14 30 38", "garden 16 26 34", "front 14 30 38",
-            "accel_walk 16 24 32", "accel_front 20 26", "accel_hand 14 24", "accel_sword 14 24", "barrier 40", "crowd 30",
-            "old_stasis 30", "old_clock 22", "old_rewind 18", "old_accel_front 20", "old_chains 21", "old_trinity 25 32",
+            "stasis 4 30 66", "clock 9 22 48", "rewind 4 18", "chains 11 21 50", "trinity 14 25 33 36", "starfall 14 30 38", "garden 16 26 34", "front 14 30 38",
+            "accel_walk 16 24 32", "accel_front 20 26", "accel_hand 14 24", "accel_sword 14 24", "barrier 40", "barrier_out 40", "crowd 30",
+            "old_stasis 30", "old_clock 22", "old_rewind 18", "old_accel_front 20", "old_chains 21", "old_trinity 25 32", "old_barrier 40", "old_barrier_out 40",
             "night_stasis 30", "night_clock 22", "night_chains 21", "night_trinity 32", "night_starfall 30"};
     private static int step = -1, take, pic, at;
 
@@ -30,7 +30,7 @@ final class FlowShots {
 
     private static void cast(Minecraft mc, Player p, String what) {
         Villager v = mc.level.getEntitiesOfClass(Villager.class, p.getBoundingBox().inflate(16)).stream().findFirst().orElse(null);
-        Vec3 foot = v == null ? p.position().add(0, 0, 7) : v.position(), mid = foot.add(0, 0.98, 0), far = p.position().add(0, 0, 13);
+        Vec3 foot = v == null ? p.position().add(0, 0, 7) : v.position(), mid = foot.add(0, 0.98, 0), far = foot;
         int id = v == null ? -1 : v.getId();
         switch (what) {
             case "stasis" -> play(VfxShape.TIME_STASIS, mid, mid, 70, 1.42f / 0.6f, id, 7);
@@ -38,7 +38,7 @@ final class FlowShots {
             case "rewind" -> play(VfxShape.TIME_REWIND, foot.add(0, 0.05, 0), foot.add(0, 1, 0), 40, 1.6f, -1, 7);
             case "chains" -> play(VfxShape.SEAL_CHAINS, mid, foot, 80, 1.08f, -1, 7);
             case "trinity" -> play(VfxShape.SEAL_TRINITY, mid, foot, 40, 1.2f, -1, 7);
-            case "barrier" -> play(VfxShape.SEAL_CHAINS, p.position(), p.position().add(0, 1, 0), 160, 2.4f, p.getId(), 7);
+            case "barrier", "barrier_out" -> play(VfxShape.SEAL_CHAINS, p.position(), p.position().add(0, 1, 0), 160, 2.4f, p.getId(), 7);
             case "crowd" -> { for (int i = 0; i < 16; i++) { Vec3 c = foot.add((i % 4 - 1.5) * 3.2, 0.98, i / 4 * 3.2); play(VfxShape.TIME_STASIS, c, c, 70, 1.33f / 0.6f, -1, i); } }
             case "starfall" -> mix(far, "FLAME", "STAR");
             case "garden" -> mix(far, "EYE", "BRIAR");
@@ -67,10 +67,10 @@ final class FlowShots {
         if (pic == 0) {                                                                          // set the scene
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
-            boolean arms = what.startsWith("accel"), big = "clock starfall garden front crowd".contains(what);
-            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "tp @s 200 -60 " + (what.equals("accel_walk") ? 190 : big ? 194 : 201) + " 0 " + (big ? -6 : 8),
+            boolean arms = what.startsWith("accel"), big = "clock crowd".contains(what), wide = "starfall garden front".contains(what);
+            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "tp @s 200 -60 " + (what.equals("accel_walk") ? 190 : big ? 194 : wide ? 196 : 201) + " 0 " + (big ? -6 : wide ? -8 : 8),
                     "item replace entity @s weapon.mainhand with " + (what.equals("accel_sword") ? "minecraft:iron_sword" : "air"));
-            mc.options.setCameraType(what.equals("accel_walk") ? CameraType.THIRD_PERSON_BACK : what.equals("accel_front") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
+            mc.options.setCameraType(what.equals("accel_walk") || what.equals("barrier_out") ? CameraType.THIRD_PERSON_BACK : what.equals("accel_front") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
             mc.options.hideGui = !arms || what.equals("accel_walk") || what.equals("accel_front");     // the hand is drawn with the screen's own things only
             pic = 1; at = 0;
             return 25;
