@@ -54,7 +54,22 @@ final class FlowTrios {
     }
 
     /** Memory, Soul, Soul Corpse, Song and Sound wear their attack for a moment at every cast, in place of a magic circle: a small impact round the caster. */
-    static boolean puff(int id) { int g = id / 3; return id % 3 == CAST && g >= MEMORY && g <= SOUND; }
+    static boolean puff(int id) { int g = id / 3; return id % 3 == CAST && (g >= MEMORY && g <= SOUND || ringed(id)); }
+
+    /** Nail and Shakudo: a hammer or a slab would come down on the caster's own head, so at a cast their own ground opens round the feet instead, this small. */
+    static boolean ringed(int id) { int g = id / 3; return id % 3 == CAST && (g == NAIL || g == SHAKUDO); }
+    static final float RING = 1.8f, RING_SCALE = 0.5f;
+
+    /** How much of a face (four corners, seen from the eye at 0) is left: nothing closer than 0.7 blocks, all of it from 1.7 on. A lance that leaves the hand must not fill its caster's view. */
+    static float near(float[] q) {
+        float least = Float.MAX_VALUE;
+        for (int i = 0; i < 12; i += 3) least = Math.min(least, q[i] * q[i] + q[i + 1] * q[i + 1] + q[i + 2] * q[i + 2]);
+        if (least > 64) return 1;                                                               // no face is that long
+        for (int i = 0; i < 12; i += 3) for (int o = i + 3; o < 12; o += 3) {                    // the middles of the sides and of the face: a long face passes the eye with its corners far away
+            float x = (q[i] + q[o]) / 2, y = (q[i + 1] + q[o + 1]) / 2, z = (q[i + 2] + q[o + 2]) / 2; least = Math.min(least, x * x + y * y + z * z);
+        }
+        return least >= 2.89f ? 1 : Math.max(0, (float) Math.sqrt(least) - 0.7f);
+    }
 
     /** Impacts that come out of the ground: their foot is 0.95 of their size below their middle. */
     static boolean stood(int id) { int g = id / 3; return id % 3 == BURST && (g == SOUL || g == SOUL_CORPSE || g == MUD || g == NAIL || g == SHAKUDO); }

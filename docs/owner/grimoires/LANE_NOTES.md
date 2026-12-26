@@ -331,3 +331,12 @@ Owner, after the old / new sheets and films of slices 21 and 22 (typed): "Put al
   fifth detail are measured when they are hooked up.
 - Before the hook-up: `GRAVITY_FX3` is mostly sent at the feet of the target, not at its middle (needs its own height); own colours of the books; other users of these shapes (ultimates, props, kits).
 - Previews: `previews/slice24_{scale,spike,gravity,slash,spatial}.jpg`.
+
+## Slice 23b: groups 2 and 3 seen in the game, repairs
+
+- FIXED: Nail and Shakudo sent their ATTACK at every cast in place of a magic circle, standing still from the caster's feet to the eyes: with solid nails and lances the caster looked into one. `ElementBook.castCircle` now sends it worn (Scale, Spike
+  and Hair too: their older looks now move with the caster), and the client opens a small ring of nails / slabs round the feet (`FlowTrios.ringed`).
+- FIXED: any face of a flowing magic closer than 1.7 blocks to the eye fades, gone at 0.7 (`FlowTrios.near`): the puppeteer's cross, the film and the lances no longer fill the caster's view. Others see them as before.
+- FIXED: Soul Bind shows the ring of souls on its target for the 60 ticks it drains it (`SOUL_FX2`, one more packet a cast); before, nothing was seen between its three pulses.
+- NOT done: `SONG_RING` and `SONG_NOTES` (Harmony) and other older named shapes keep the old flat look; they come with the older named shapes. A volley of nails plays the hammer at every nail that hits, as the old look did.
+- Cost: the distance test only, no allocation; the ring uses a fifth of the detail. Damage, costs, times unchanged.

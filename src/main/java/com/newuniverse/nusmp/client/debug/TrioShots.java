@@ -33,16 +33,16 @@ final class TrioShots {
             "mud.3 7 15", "old_mud.1 12", "old_mud.2 30", "old_mud.3 15", "nail.1 5 10", "nail.2 30", "nail.3 6 15", "old_nail.1 10", "old_nail.2 30", "old_nail.3 15", "shakudo.1 6 12",
             "shakudo.2 30", "shakudo.3 5 13", "old_shakudo.1 12", "old_shakudo.2 30", "old_shakudo.3 13", "transmutation.2.1 30", "transmutation.3.1 7 15", "transmutation.2.2 30",
             "cast:memory:attribute_cut 5 10", "cast:memory:attribute_field 30", "back:memory:attribute_guard 6 14", "cast:soul:attribute_cut 6 12", "cast:soul:attribute_field 30",
-            "back:soul:soul_harvest 30", "cast:soul:soul_bind 10 30", "cast:soul_corpse:attribute_cut 6 12", "cast:soul_corpse:attribute_field 30", "back:soul_corpse:corpse_legion 20",
+            "back:soul:soul_harvest 30", "cast:soul:soul_bind 5 12 30", "cast:soul_corpse:attribute_cut 6 12", "cast:soul_corpse:attribute_field 30", "cast:soul_corpse:corpse_legion 20",
             "cast:song:attribute_cut 6 12", "cast:song:attribute_field 30", "back:song:song_harmony 15", "cast:sound:attribute_cut 5 10", "cast:sound:attribute_field 30",
-            "back:sound:sound_boom 6", "cast:mud:attribute_field 40", "cast:mud:mud_spout 8 16", "front:mud:attribute_guard 8 16", "cast:nail:nail_barrage 5 10", "cast:nail:nail_storm 40",
-            "front:nail:nail_mail 12 30", "cast:nail:nail_pin 8 14", "cast:shakudo:shakudo_lance 6 12", "front:shakudo:shakudo_plate_armor 12 30", "back:shakudo:shakudo_bulwark 14"};
+            "back:sound:sound_boom 6", "cast:mud:attribute_field 40", "cast:mud:mud_spout 8 16", "front:mud:attribute_guard 8 16", "cast:nail:nail_barrage 5 10", "cast:nail:nail_storm 40", "back:nail:nail_storm 6 12",
+            "front:nail:nail_mail 12 30", "cast:nail:nail_pin 8 14", "cast:shakudo:shakudo_lance 3 6 12", "back:shakudo:shakudo_lance 6 12", "front:shakudo:shakudo_plate_armor 12 30", "back:shakudo:shakudo_bulwark 14"};
     private static int step = -1, take, pic, at;
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
 
     /** A fresh target on its spot; the last real page may have thrown it away. */
-    private static void target(Minecraft mc) { run(mc, "kill @e[type=minecraft:villager]", "summon minecraft:villager 200 -60 207 {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}"); }
+    private static void target(Minecraft mc) { run(mc, "kill @e[type=!minecraft:player]", "summon minecraft:villager 200 -60 207 {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}"); }
 
     private static void cast(Minecraft mc, String what) {
         if (what.contains(":")) { String[] w = what.split(":"); run(mc, "anime_multiverse grimoire show @s " + w[1] + " " + w[2]); return; }

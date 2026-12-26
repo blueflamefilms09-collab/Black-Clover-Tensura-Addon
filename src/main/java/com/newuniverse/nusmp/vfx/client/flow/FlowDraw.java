@@ -132,9 +132,11 @@ public final class FlowDraw {
         }
         int kind = FlowTrios.kind(id, inst.payload.color(), inst.seed, worn);
         boolean puff = worn && FlowTrios.puff(id);
-        if (puff) { id += FlowTrios.BURST; len = 0; AT.translation((float) (a.x - cam.x), (float) (a.y + 1 - cam.y), (float) (a.z - cam.z)); }
-        float size = FlowTrios.size(id, inst.payload.power(), inst.duration, len);
-        if (puff) size *= 0.35f;
+        boolean ring = puff && FlowTrios.ringed(id);
+        if (puff) { id += ring ? FlowTrios.ZONE : FlowTrios.BURST; len = 0; AT.translation((float) (a.x - cam.x), (float) (a.y + (ring ? 0 : 1) - cam.y), (float) (a.z - cam.z)); }
+        float size = ring ? FlowTrios.RING : FlowTrios.size(id, inst.payload.power(), inst.duration, len);
+        if (ring) AT.scale(FlowTrios.RING_SCALE);
+        else if (puff) size *= 0.35f;
         else if (worn && id >= FlowTrios.LATER && id % 3 == FlowTrios.BURST) size *= inst.duration <= 16 ? 0.3f : 0.5f;             // on a body: its own size, not three times larger
         if (id % 3 == FlowTrios.BURST) {
             if (kind != FlowTrios.WORN && FlowTrios.stood(id)) AT.setTranslation(AT.m30(), (float) ((worn ? a.y : floor(ctx, a)) - cam.y) + 0.95f * size, AT.m32());
@@ -144,7 +146,8 @@ public final class FlowDraw {
         int nth = puff ? 9 : nth(TRIOS + id);
         double far = Math.min(a.distanceTo(cam), b.distanceTo(cam)) - 3 * size;
         begin(AT, ctx, worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
-        FlowTrios.draw(MESH, id, t, inst.duration, len, size, kind);
+        float pace = ring ? 1.6f : 1;                                                           // a whole field, opened and closed within a cast
+        FlowTrios.draw(MESH, id, t * pace, inst.duration * pace, len, size, kind);
         put(AT, buf);
     }
 
@@ -172,6 +175,9 @@ public final class FlowDraw {
                 at.transformPosition(V.set(MESH.pos[i * 12 + k], MESH.pos[i * 12 + k + 1], MESH.pos[i * 12 + k + 2]));
                 QUAD[k] = V.x; QUAD[k + 1] = V.y; QUAD[k + 2] = V.z;
             }
+            float near = FlowTrios.near(QUAD);
+            if (near < 0.02f) continue;
+            if (near < 1) for (int k = i * 4; k < i * 4 + 4; k++) MESH.col[k] = MESH.col[k] & 0xFFFFFF | (int) ((MESH.col[k] >>> 24) * near) << 24;
             int p = MESH.tex[i];
             buf.quad(FollowerFxLayer.picture(p), MESH.add[i] ? VfxBlend.ADD : MagicMesh.firm(p) ? VfxBlend.SOLID : VfxBlend.ALPHA, p != MagicMesh.SOFT, QUAD, MESH.uv, i * 8, MESH.col, i * 4);
         }

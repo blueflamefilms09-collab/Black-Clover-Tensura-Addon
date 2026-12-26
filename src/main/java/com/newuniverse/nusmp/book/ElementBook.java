@@ -80,6 +80,10 @@ public class ElementBook extends GrimoireBook {
 
     @Override
     public void castCircle(ServerPlayer player, float power) {
+        if (ShakudoKit.mine(magic)) {                                                          // worn, so that a client can tell it from an attack
+            VfxSpawn.sendFollowing(player.serverLevel(), ShakudoKit.fx(magic, 1), player, player.getEyePosition(), color, 22, power);
+            return;
+        }
         if (WikiBooks.isNewAttribute(magic)) {
             vfx(player, VfxShape.WIKI_MAGIC_CAST, player.position().add(0, 0.05, 0), player.getEyePosition(), 22, power);
             return;

@@ -108,6 +108,16 @@ class FlowSpellsTest {
     }
 
     /** A chain that holds somebody for eight seconds flies at once and is still there at the end. */
+    /** What leaves the hand must not fill the view: faces close to the eye go, a long one as well whose corners are far away. */
+    @Test
+    void nothingRightBeforeTheEye() {
+        assertEquals(0, FlowTrios.near(new float[] {-3, -0.1f, 0.4f, 3, -0.1f, 0.4f, 3, 0.1f, 0.4f, -3, 0.1f, 0.4f}));
+        assertEquals(0.5f, FlowTrios.near(new float[] {0, 0, 1.2f, 0, 0, 1.2f, 0, 0, 1.2f, 0, 0, 1.2f}), 0.01f);
+        assertEquals(1, FlowTrios.near(new float[] {-1, -1, 2, 1, -1, 2, 1, 1, 2, -1, 1, 2}));
+        assertEquals(1, FlowTrios.near(new float[] {9, 0, 0, 9, 1, 0, 9, 1, 1, 9, 0, 1}));
+        for (int id = 0; id < FlowTrios.COUNT; id++) assertTrue(!FlowTrios.ringed(id) || FlowTrios.puff(id), "ring: " + id);
+    }
+
     @Test
     void whatHoldsStays() {
         MagicMesh m = new MagicMesh();
