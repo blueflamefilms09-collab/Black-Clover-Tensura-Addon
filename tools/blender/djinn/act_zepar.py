@@ -4,18 +4,19 @@ HITS = (FULL + 4, FULL + 17, FULL + 30); STRIKE, HEAT, COOL = HITS[0], (1, .32, 
 layer = (("greave_r", "greave_l", "belt"), ("chest", "gauntlet_l", "gauntlet_r", "vambrace_l", "vambrace_r", "pauldron_l", "pauldron_r"), ("helm", "crest", "horn_l", "horn_r"))
 ON = {p: HITS[i] + 1 + k * .7 for i, ps in enumerate(layer) for k, p in enumerate(ps)}; ON["ears"] = 999
 WINGS, GONG, LAST = HITS[2] + 6, HITS[2] + 2, OFF + 4
+EVERY = (*HITS, BLAST, LAST)
 GO = {p: 6 + (2 - i) * 7 + k * .5 for i, ps in enumerate(layer) for k, p in enumerate(ps)}; GO["ears"] = 0
 LEAN = 12
-def raised(t): return max([window(t, h - 11, h - 3, 7, 3) for h in HITS] + [window(t, LAST - 11, LAST - 3, 7, 3)])
-def jolt(t): return max([clamp(1 - (t - h) / 6) * (t >= h) for h in (*HITS, LAST)])
+def raised(t): return max([window(t, h - 11, h - 3, 7, 3) for h in (*HITS, LAST)] + [window(t, CHARGE, BLAST - 3, 16, 3)])
+def jolt(t): return max([clamp(1 - (t - h) / 6) * (t >= h) for h in EVERY])
 def pose(limb, t):
     r, e = raised(t), flying(t)
     return limb_pose(limb, t, arm_r=62 * r + 8 * jolt(t) - 26 * e, arm_l=30 * r - 26 * e, out_r=10 * r + 10 * e, out_l=16 * r + 22 * e, nod=-8 * jolt(t) + 5 * r)
-def weapon(t): return s.Matrix.Translation(hand(t) + Vector((0, 1.5 * jolt(t), 0))) @ s.R("Y", 140) @ s.R("X", 4 + 14 * flying(t)) @ s.R("Z", 180)
+def weapon(t): return s.Matrix.Translation(hand(t) + Vector((0, 1.5 * jolt(t), 0))) @ s.R("Y", 140) @ s.R("X", 4 + 14 * flying(t)) @ s.R("Z", 180) @ s.T(0, 3.5, 0)
 
 
 def new(t, f):
-    ringing = max([clamp(1 - (t - h) / 14) * (t >= h) for h in (*HITS, LAST)] + [0])
+    ringing = max([clamp(1 - (t - h) / 14) * (t >= h) for h in EVERY] + [0])
     gl = .8 + .15 * math.sin(t * .12) + .7 * ringing * abs(math.sin(t * 2.4))
     x, y = (t - HALF) / 9, (t - OFF - 32) / 6
     k = 0 if x <= 0 or y >= 1 else ease(clamp(x)) * (1 - clamp(y) ** 2)
@@ -42,7 +43,31 @@ def wave_ring(n, r, w, h):
     return [(m, (b[0], -h * (.35 + .65 * abs(math.sin(i * 1.7) * math.sin(i * .6 + 1))), b[2], b[3], h * (.35 + .65 * abs(math.sin(i * 1.7) * math.sin(i * .6 + 1))), b[5])) for i, (m, b) in enumerate(ring(n, r, w, w, .28))]
 
 
+def titans_fall():
+    """Zepar Fang: a titan's axe made of sound gathers above him, falls when he strikes, and the ground answers in rings as high as he is."""
+    drop = lambda t: smooth((t - BLAST + 6) / 6) ** 2
+    big, rest = s.load_weapon(did, 2, os.path.join(newdir, "weapons")); bpy.data.objects.remove(rest)
+    for o in (big,):
+        for mt, k in ((crimson, 1.03), (coral, 1)):
+            c = o.copy(); c.data = o.data.copy(); c.data.materials.clear(); c.data.materials.append(mt); c.color = (1, 1, 1, 1); bpy.context.scene.collection.objects.link(c)
+            FX.append((c, lambda t, k=k: (s.T(34, -28 + 2 * math.sin(t * .2) * (1 - drop(t)), 12) @ s.R("Z", 150 - 104 * drop(t)), k * (.55 + .45 * ease(clamp((t - CHARGE - 6) / 24))), window(t, CHARGE + 6, BLAST + 1, 20, 9) * .4)))
+        bpy.data.objects.remove(o)
+    for i in range(6): FX.append((solid(wave_ring(32, 10, .3, 1.2), (white, coral, crimson)[i % 3]), lambda t, i=i: (s.T(0, 20 - 14 * i, 0) @ s.R("Y", (8 if i % 2 else -8) * t), 3.6 - 2.4 * smooth((t - CHARGE - 4 - i * 4) / 14), window(t, CHARGE + 4 + i * 4, CHARGE + 17 + i * 4, 4, 4) * .8)))      # the beat gathers
+    for i in range(7): FX.append((solid(wave_ring(56, 10, .3, 2.1 - .18 * i), (white, coral, crimson)[i % 3]), lambda t, i=i: (s.T(0, 22 - 5 * (1 - clamp((t - BLAST - i * 3.4) / 26)), 0) @ s.R("Y", 3 * t), .4 + 7.4 * ease(clamp((t - BLAST - i * 3.4) / 26)), (1 - clamp((t - BLAST - i * 3.4) / 26)) * (.55, .8, .95)[i % 3] * (t > BLAST + i * 3.4))))
+    for i in range(16):
+        a = i * .4; w = .9 if i % 2 else .55; L = rnd.uniform(26, 58)
+        FX.append((boxes("rift", [(5, -.15, -w, L * .6, .15, w), (L * .6, -.12, -w * .5, L, .12, w * .5)], crimson if i % 2 else coral), lambda t, a=a: (s.T(0, 23.8, 0) @ s.R("Y", math.degrees(a)), ease(clamp((t - BLAST) / 6)), window(t, BLAST, BLAST + 26, 1, 14))))
+    stone = s.material("stone", rgb=(.11, .1, .12))
+    for i in range(34):                                                          # slabs of the ground jump at the blow
+        th, r, v, z = rnd.uniform(0, 6.28), rnd.uniform(12, 54), rnd.uniform(1.6, 3.2), rnd.uniform(1, 2.6); b = BLAST + r * .16
+        def fn(t, th=th, r=r, v=v, b=b):
+            q = t - b; y = v * q - .16 * q * q
+            return (s.T(math.cos(th) * r, 24 - y, math.sin(th) * r) @ s.R("Y", th * 57) @ s.R("X", q * 11), 1, 1) if q > 0 and y > 0 else NONE
+        o = boxes("slab", [(-z, -z * .5, -z, z, z * .5, z)], stone); o["plain"] = 1; FX.append((o, fn))
+
+
 def effects():
+    summon(white, crimson); titans_fall()
     for j, h in enumerate(HITS):
         for i, mt in enumerate((white, coral, crimson)):                             # out over the ground: three rings, one behind the other, standing up like a voice print
             FX.append((solid(wave_ring(40, 10, .3, 2.4 - i * .4), mt), lambda t, h=h, i=i: (s.T(0, 22.6, 0) @ s.R("Y", 4 * (t - h)), .35 + 3.1 * ease(clamp((t - h - i * 2.2) / 17)), (1 - clamp((t - h - i * 2.2) / 17)) * (.45, .7, .9)[i] * (t >= h + i * 2.2))))

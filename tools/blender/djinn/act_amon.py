@@ -6,8 +6,8 @@ SUN, CLOAK, PULL = STRIKE + 28, STRIKE + 18, STRIKE + 34
 GO = {p: 4 + (max(ON[q] for q in ON if ON[q] < 900) - v) * .55 if v < 900 else 0 for p, v in ON.items()}
 
 
-def down(t): return smooth((t - STRIKE + 5) / 5) * (1 - smooth((t - PULL) / 9)) + window(t, OFF + 1, OFF + 26, 6, 7)
-def high(t): return window(t, FULL - 6, STRIKE - 4, 7, 5) + window(t, OFF - 7, OFF - 1, 6, 5)
+def down(t): return smooth((t - STRIKE + 5) / 5) * (1 - smooth((t - PULL) / 9)) + window(t, OFF + 1, OFF + 26, 6, 7) + window(t, BLAST - 4, BLAST + 28, 4, 10)
+def high(t): return window(t, FULL - 6, STRIKE - 4, 7, 5) + window(t, OFF - 7, OFF - 1, 6, 5) + window(t, CHARGE, BLAST - 5, 12, 4)
 def pose(limb, t):
     e = flying(t)
     return limb_pose(limb, t, arm_r=72 * down(t) + 160 * high(t) - 18 * e, arm_l=66 * down(t) - 18 * e, out_r=16 * e - 14 * down(t), out_l=20 * e - 30 * down(t), nod=12 * high(t) - 14 * down(t))
@@ -59,7 +59,31 @@ def flame(fn):
         FX.append((o, g))
 
 
+def crown_of_the_sun():
+    """Amon Salos: a sun with a crown of flames grows over the raised sword; he drives it into the ground and it breaks into walls of fire."""
+    top = lambda t: Vector((0, -58, 0)).lerp(Vector((blade(BLAST, 0).x, 20, 0)), smooth((t - BLAST + 5) / 5))
+    size = lambda t: ease(clamp((t - CHARGE - 4) / 30)) * (1 - smooth((t - BLAST) / 4)) * (1 + .04 * math.sin(t * 1.3))
+    for j, (mt, r) in enumerate(((gold, 6.5), (orange, 9), (red, 11.5))):              # a ball in three shells of steps
+        o = solid([(s.R("Y", 45 * q), (-r * w, y * r - r * .16, -r * w, r * w, y * r + r * .16, r * w)) for y, w in ((-.84, .38), (-.5, .66), (-.17, .76), (.17, .76), (.5, .66), (.84, .38)) for q in (0, 1)], mt)
+        FX.append((o, lambda t, j=j: (s.Matrix.Translation(top(t)) @ s.R("Z", 12) @ s.R("Y", t * (5 - 3 * j)), size(t), (.9, .55, .35)[j] * (t > CHARGE + 4))))
+    for i in range(14): flame(lambda t, i=i: (s.Matrix.Translation(top(t)) @ s.R("Z", i * 360 / 14 + t * 1.5) @ s.T(0, -10.5 * size(t), 0), 1.35 * size(t), (t > CHARGE + 4) * (size(t) > .02)))
+    for i in range(24):                                                          # embers of the whole field are drawn up into it
+        th, r0, b = i * 2.4, rnd.uniform(26, 52), CHARGE + 4 + i * 1.1
+        def fn(t, th=th, r0=r0, b=b):
+            q = (t - b) / 13
+            if not 0 < q < 1 or t > BLAST - 4: return NONE
+            p = Vector((math.cos(th + q * 2) * r0, 22, math.sin(th + q * 2) * r0)).lerp(top(t), q * q); return s.Matrix.Translation(p) @ s.R("Y", t * 20), 1, 1
+        FX.append((boxes("ember", [(-.6, -.6, -.6, .6, .6, .6)], (gold, orange)[i % 2]), fn))
+    for h, (n, reach, big, late) in enumerate(((22, 74, 2.6, 0), (16, 48, 2.1, 4), (11, 26, 1.7, 8))):
+        for i in range(n):
+            th = (i + h * .5) * 2 * math.pi / n
+            flame(lambda t, th=th, reach=reach, big=big, late=late: (s.T(math.cos(th) * (6 + reach * ease(clamp((t - BLAST - late) / 26))), 24, math.sin(th) * (6 + reach * ease(clamp((t - BLAST - late) / 26)))), big * smooth((t - BLAST - late) / 4) * (1 - smooth((t - BLAST - late - 14) / 18)), 1. * (BLAST + late < t < BLAST + late + 32)))
+    for i in range(3): FX.append((solid(ring(40, 10, .5, .4), (gold, orange, red)[i]), lambda t, i=i: (s.T(0, 23, 0), .5 + 8.5 * ease(clamp((t - BLAST - i * 3) / 22)), (1 - clamp((t - BLAST - i * 3) / 22)) * (t > BLAST + i * 3))))
+    sparks(46, (gold, orange), BLAST, BLAST + 3, lambda b: (0, 20, 0), lambda: (rnd.uniform(-3.4, 3.4), rnd.uniform(-4.5, -1.2), rnd.uniform(-3.4, 3.4)), 30, .13, (.4, 1.1))
+
+
 def effects():
+    summon(gold, orange); crown_of_the_sun()
     c = blade(STRIKE + 4, 0); cx, cz = c.x, c.z
     for i in range(9):                                                           # the ground cracks open round the blade
         a = i * .7 + rnd.uniform(-.2, .2); pts, x, z = [], 0., 0.

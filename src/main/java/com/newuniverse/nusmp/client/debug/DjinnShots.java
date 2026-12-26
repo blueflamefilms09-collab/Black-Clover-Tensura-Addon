@@ -23,7 +23,8 @@ final class DjinnShots {
     private static final String[] ACTS = {"baal", "vinea"};
     /** CLIENTSHOT_VIDEO=1: a picture of every tick instead, at a quarter of the speed so that none is missed; 20 of them make a second of film. */
     private static final boolean VIDEO = "1".equals(System.getenv("CLIENTSHOT_VIDEO"));
-    private static final int[][] FILM = VIDEO ? new int[][] {everyTick(2, 50), everyTick(3, 90), everyTick(0, 60)} : new int[][] {{2, 3, 7, 16}, {3, 5, 9, 11, 16, 24, 34, 60}, {0, 4, 12, 20, 28, 36}};
+    private static final int[][] FILM = VIDEO ? new int[][] {everyTick(1, 50), everyTick(2, 50), everyTick(3, 90), everyTick(4, 125), everyTick(0, 45)}   // all four stages: the little Djinn, the Half Equip, the Full Equip, the Extreme Magic (3 s of charge, then the blow)
+            : new int[][] {{2, 3, 7, 16}, {3, 5, 9, 11, 16, 24, 34, 60}, {0, 4, 12, 20, 28, 36}};
     /** CLIENTSHOT_VIDEO=speed: only how heavy the acts are, and a picture of each (commit token [shot-djinn-lag]). */
     private static final boolean SPEED = "speed".equals(System.getenv("CLIENTSHOT_VIDEO"));
     private static final String[] VIEWS = {"_front_", "_back_", "_own_"};
@@ -36,11 +37,14 @@ final class DjinnShots {
 
     private static final int STEPS = 14;
     private static int step = -1;
+    /** The Extreme Magic reaches a dozen blocks round the player: its film is taken from further back. */
+    private static boolean far;
 
     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
     static int next(Minecraft mc, Player p) {
         int s = step++;
         if (s < 0) {
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent e) -> { if (far) e.setDistance(14f); });
             mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
             run(mc, p, "gamemode survival @s", "effect give @s minecraft:resistance infinite 4 true", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear");
             ClientShot.onServer(mc, p, sp -> { for (int i = 0; i < 36; i++) sp.getInventory().items.set(i, i < DjinnItems.allSeals().size() ? new ItemStack(DjinnItems.allSeals().get(i).get()) : ItemStack.EMPTY); });
@@ -83,16 +87,16 @@ final class DjinnShots {
             int view = v % VIEWS.length;
             String id = ACTS[v / VIEWS.length], n = "system_djinn_act_" + id + VIEWS[view];
             if (s-- == 0) {
-                run(mc, p, "multiverse djinn reset " + id, "multiverse djinn grant @s " + id + " bind", "multiverse djinn phase 1");
+                run(mc, p, "multiverse djinn reset " + id, "multiverse djinn grant @s " + id + " bind", VIDEO ? "multiverse djinn phase 0" : "multiverse djinn phase 1");
                 if (VIDEO) ClientShot.onServer(mc, p, sp -> sp.server.tickRateManager().setTickRate(5f));
                 mc.options.hideGui = view != 2;                                                  // the own view needs its hands, which hide with the panel
                 mc.options.setCameraType(view == 0 ? CameraType.THIRD_PERSON_FRONT : view == 1 ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
                 return 60;
             }
             for (int[] step : FILM) {
-                if (s-- == 0) { run(mc, p, "multiverse djinn phase " + step[0]); return step[1]; }
+                if (s-- == 0) { far = VIDEO && step[0] == 4; run(mc, p, "multiverse djinn phase " + step[0]); return step[1]; }
                 for (int k = 1; k < step.length; k++) {
-                    if (s-- == 0) { ClientShot.shot(mc, n + (step[0] == 0 ? 4 : step[0]) + "_" + (k < 10 ? "0" : "") + k); return k + 1 < step.length ? step[k + 1] - step[k] : VIDEO ? 1 : 40; }
+                    if (s-- == 0) { ClientShot.shot(mc, n + (step[0] == 0 ? VIDEO ? 5 : 4 : step[0]) + "_" + (k < 10 ? "0" : "") + k); return k + 1 < step.length ? step[k + 1] - step[k] : VIDEO ? 1 : 40; }
                 }
             }
             if (s-- == 0) { run(mc, p, "multiverse djinn release"); return 20; }

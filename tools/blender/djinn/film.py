@@ -10,8 +10,8 @@ from mathutils import Vector
 did, mode, newdir, out, *only = sys.argv[sys.argv.index("--") + 1:]
 NEW = mode == "new"
 LATER = did not in ("baal", "vinea")                                             # from Amon on: a flight between the turn and the dismissal, remade weapons
-HALF, FULL, OFF, END = (10, 46, 206, 248) if LATER else (10, 46, 134, 176)
-FLY = (132, 196)
+HALF, FULL, OFF, END = (62, 142, 390, 432) if LATER else (10, 46, 134, 176)      # from Amon on all four stages of the mod: the little Djinn, the weapon and the Half Equip, the Full Equip, the Extreme Magic
+TINY_IN, TINY_CAST, FLY, CHARGE, BLAST = 6, 32, (228, 290), 300, 338
 HEAT = (.55, .8, 1)                                                              # the colour of a piece that has just arrived
 FPT = 1 if LATER else 1.5                                                                        # 30 frames a second
 sc = s.reset(*((540, 600) if LATER else (640, 720)))
@@ -105,9 +105,11 @@ def weapon(t):
 
 
 FX = []                                                                          # (object, t -> (matrix, scale, alpha))
-if NEW: exec(compile("\n".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n + ".py"), encoding="utf8").read() for n in (["act_kit"] if LATER else []) + ["act_" + did]), "act_" + did, "exec"))      # the act: ON, new(t, f), effects(), and pose / weapon if it moves its own way
+if NEW: exec(compile("\n".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n + ".py"), encoding="utf8").read() for n in (["act_kit", "tiny"] if LATER else []) + ["act_" + did]), "act_" + did, "exec"))      # the act: ON, new(t, f), effects(), and pose / weapon if it moves its own way
 
 
+if NEW and LATER:
+    for i, p in enumerate(("gauntlet_r", "vambrace_r", "pauldron_r", "crest")): ON[p] = HALF + (14 if did == "focalor" else 22) + i * 3          # the Half Equip: the weapon arm and the brow, long before the rest
 if NEW: effects()
 cam = s.camera(yaw=16, dist=160, height=16, target_z=-5)
 aim = Vector((0, 0, 5 if LATER else 11)); DIST = 138 if LATER else 160
@@ -117,15 +119,18 @@ for f in frames:
     t = f / FPT
     for limb, o in who: s.put(o, pose(limb, t), f)
     (new if NEW else old)(t, f)
+    if NEW and LATER: tiny(t, f)
     for o, fn in FX:
         m, k, a = fn(t)
         s.put(o, m, f, k if a > .01 else 0, a, additive="plain" not in o)
     turn = clamp((t - FULL - 42) / 40)
     up_, = (lift(t) * .8,) if LATER and NEW else (0,)
+    near, far = (1 - smooth((t - HALF + 14) / 16), window(t, CHARGE, OFF - 10, 24, 16)) if NEW and LATER else (0, 0)    # close on the little Djinn, far back for the Extreme Magic
+    dist, look = DIST - 78 * near + 120 * far, Vector((-7 * near, 0, 9 * near + 16 * far))
     yaw = math.radians(16 + (38 * math.sin(math.pi * clamp((t - FLY[0] - 8) / (FLY[1] - FLY[0] - 8))) if LATER else 0) + 360 * (turn * turn * (3 - 2 * turn)))
-    shake = (lambda q: Vector((math.sin(t * 9) * q, 0, math.cos(t * 11) * q)))(1.1 * clamp(1 - (t - STRIKE) / 7) if NEW and t >= STRIKE else 0)
-    cam.location = Vector((-math.sin(yaw) * DIST, -math.cos(yaw) * DIST, 20 + up_)) + shake
-    cam.rotation_euler = (aim + Vector((0, 0, up_)) - cam.location + shake).to_track_quat("-Z", "Y").to_euler()
+    shake = (lambda q: Vector((math.sin(t * 9) * q, 0, math.cos(t * 11) * q)))(1.1 * clamp(1 - (t - STRIKE) / 7) if NEW and t >= STRIKE else 0) + (Vector((math.sin(t * 9), 0, math.cos(t * 11))) * 2.6 * clamp(1 - (t - BLAST) / 14) if NEW and LATER and t >= BLAST else Vector())
+    cam.location = Vector((-math.sin(yaw) * dist, -math.cos(yaw) * dist, 20 + up_ + 26 * far)) + look + shake
+    cam.rotation_euler = (aim + look + Vector((0, 0, up_)) - cam.location + shake).to_track_quat("-Z", "Y").to_euler()
     cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
 os.makedirs(out, exist_ok=True)
 for f in frames[int(os.environ.get("PART", 0))::int(os.environ.get("PARTS", 1))]:              # PART of PARTS: several processes share the pictures

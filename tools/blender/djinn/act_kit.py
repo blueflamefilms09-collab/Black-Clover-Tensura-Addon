@@ -13,17 +13,21 @@ def lift(t): return LIFT * flying(t) + 1.3 * math.sin(t * .17) * flying(t)
 def air(t): return s.T(0, 12 - lift(t), 0) @ s.R("X", LEAN * flying(t)) @ s.R("Z", 4 * math.sin(t * .11) * flying(t)) @ s.T(0, -12, 0)
 
 
+HOLD = 46
+def grip(t, arm): return HOLD * window(t, HALF - 6, OFF + 34, 8, 6) * (1 - clamp(abs(arm) / 60))      # the forearm is bent up while it holds the weapon: the shaft crosses the fist instead of running through the arm
+
+
 def limb_pose(limb, t, arm_r=0., arm_l=0., out_r=0., out_l=0., nod=0.):
     """The limb in the air or on the ground; arm_r / arm_l turn the arms forward and up (degrees), out_* away from the body. In flight the legs trail."""
     e, m = flying(t), air(t) @ s.T(*s.PIVOT[limb])
-    if limb == "armR": return m @ s.R("Z", 3 + math.sin(t * .09) * 1.5 + out_r) @ s.R("X", -arm_r + math.sin(t * .067) * 2)
+    if limb == "armR": return m @ s.R("Z", 3 + math.sin(t * .09) * 1.5 + out_r) @ s.R("X", -arm_r - grip(t, arm_r) + math.sin(t * .067) * 2)
     if limb == "armL": return m @ s.R("Z", -3 - math.sin(t * .09) * 1.5 - out_l) @ s.R("X", -arm_l - math.sin(t * .067) * 2)
     if limb == "head": return m @ s.R("X", -nod - LEAN * .7 * e)
     if limb in ("legR", "legL"): return m @ s.R("X", e * ((14 if limb == "legR" else 24) + 3 * math.sin(t * .2)))
     return m
 
 
-def hand(t, side="armR"): return (pose(side, t) @ s.T(-1 if side == "armR" else 1, 10.5, -1)).translation
+def hand(t, side="armR"): return (pose(side, t) @ s.T(-1 if side == "armR" else 1, 8.8, 0)).translation
 def foot(t, side): return (pose(side, t) @ s.T(0, 12, 0)).translation
 
 

@@ -5,13 +5,13 @@ order = ("greave_r", "greave_l", "belt", "chest", "gauntlet_r", "vambrace_r", "p
 ON = {p: TAP + 9 + i * 1.9 for i, p in enumerate(order)}; ON["horn_r"], ON["ears"] = ON["horn_l"], 999
 ARCH, BLOOM = TAP + 30, FLY[0] - 6
 GO = {p: 3 + (len(order) - i) * 1.3 for i, p in enumerate(order)}; GO["ears"] = 0
-tap = lambda t: window(t, HALF + 14, TAP - 3, 10, 3) + window(t, OFF - 9, OFF - 2, 7, 3)              # the staff is lifted, then set down
+tap = lambda t: window(t, CHARGE, BLAST - 3, 14, 3) + window(t, TAP - 26, TAP - 3, 10, 3) + window(t, OFF - 9, OFF - 2, 7, 3)              # the staff is lifted, then set down
 LEAN = 3
 def pose(limb, t):
     e, o = flying(t), window(t, TAP + 4, TAP + 34, 10, 10)
     if limb in ("legR", "legL"): return air(t) @ s.T(*s.PIVOT[limb]) @ s.R("Z", 0)                       # he stands, he does not trail
     return limb_pose(limb, t, arm_r=26 * tap(t) + 14 * o + 10 * e, arm_l=20 * o + 34 * e, out_l=26 * o + 22 * e, nod=9 * o)
-def weapon(t): return s.Matrix.Translation(hand(t)) @ s.R("X", 4 + 8 * flying(t)) @ s.R("Z", 180)
+def weapon(t): return s.Matrix.Translation(hand(t)) @ s.R("X", 4 + 8 * flying(t)) @ s.R("Z", 180) @ s.T(0, 3.5, 0)
 def head_of(t): return (weapon(t) @ s.T(0, 32, 0)).translation
 
 
@@ -43,7 +43,29 @@ def plain(o, fn):
     o["plain"] = 1; FX.append((o, g))
 
 
+def bloom_of_life():
+    """Zagan Genesis: he sets the staff down and one flower as wide as the field opens round him; seeds of light rise from it over everyone who stands in it."""
+    op = lambda t, r: smooth((t - BLAST + 4 - r * 4) / 18) * (1 - smooth((t - BLAST - 36) / 12))
+    up_ = lambda t: ease(clamp((t - BLAST + 14) / 13)) * (1 - smooth((t - BLAST - 38) / 11))
+    for i in range(27):
+        r, n = i // 9, i % 9
+        for o in s.load_piece(pre + did, "petal", body, glow, root):
+            add = o.name.split(".")[0].endswith("_2"); k = (3.5, 2.7, 1.9)[r]
+            if not add: o["plain"] = 1
+            FX.append((o, lambda t, r=r, n=n, k=k, add=add: (s.T(0, 23.4 - r, 0) @ s.R("Y", n * 40 + r * 20) @ s.R("X", -(80 - (79, 68, 54)[r] * op(t, r) + 2 * math.sin(t * .15 + n))) @ s.T(0, 0, -11 + 2 * r) @ s.S(max(k * up_(t), 1e-4)), 1 if up_(t) > .01 else 0, (.8 if add else 1) if up_(t) > .01 else 0)))
+    for i in range(5): FX.append((solid(ring(40, 10, .6, .25, .15), (lime, glowp)[i % 2]), lambda t, i=i: (s.T(0, 23, 0), .5 + 7.5 * ease(clamp((t - BLAST - i * 6) / 26)), (1 - clamp((t - BLAST - i * 6) / 26)) * .9 * (t > BLAST + i * 6))))
+    for i in range(4): FX.append((solid(ring(40, 10, .5, .25, .15), (lime, glowp)[i % 2]), lambda t, i=i: (s.T(0, 23, 0) @ s.R("Y", t * 3), 5.6 - 4.6 * smooth((t - CHARGE - 2 - i * 6) / 15), window(t, CHARGE + 2 + i * 6, CHARGE + 15 + i * 6, 5, 4))))      # the life of the field runs to him first
+    for h in range(3):                                                           # three stems of light wind up over him and open into a crown
+        for k in range(30):
+            u = k / 29; th = h * 2.094 + u * 5; r = 15 * math.sin(math.pi * (.15 + .7 * u)) + 12 * max(0, u - .75) * 4
+            FX.append((boxes("stem", [(-1.5, -.45, -.45, 1.5, .45, .45)] + ([(-.3, -2.6, -1, .3, 0, 1)] if k % 4 == 0 else []), (lime, lime, glowp)[k % 3]), lambda t, u=u, th=th, r=r: (s.T(math.cos(th) * r, 22 - 74 * u, math.sin(th) * r) @ s.R("Y", 90 - math.degrees(th)) @ s.R("Z", 42), back(clamp((t - BLAST - u * 16) / 6)) if t > BLAST + u * 16 else 0, window(t, BLAST + u * 16, BLAST + 32, 3, 12))))
+    for i in range(60):
+        th, r, b = rnd.uniform(0, 6.28), rnd.uniform(8, 58), BLAST + 2 + i * .5; z = rnd.uniform(.35, .8)
+        FX.append((boxes("seedling", [(-z, -z, -z, z, z, z)], (lime, glowp)[i % 3 == 0]), lambda t, th=th, r=r, b=b: (s.T(math.cos(th + (t - b) * .02) * r, 20 - 1.3 * (t - b), math.sin(th + (t - b) * .02) * r) @ s.R("Y", t * 6), 1, window(t, b, b + 14, 4, 9))))
+
+
 def effects():
+    summon(lime, glowp); bloom_of_life()
     tip0 = Vector((weapon(TAP) @ s.T(0, -14, 0)).translation); cx, cz = tip0.x, tip0.z
     grow = lambda t, a: ease(clamp((t - a) / 5)) * (1 - ease(clamp((t - OFF - 14 - (TAP + 40 - a) * .15) / 8)))
     gone = lambda t, a: 1 - ease(clamp((t - (TAP + 34)) / 10))                      # the vines sink into the armour once it is whole

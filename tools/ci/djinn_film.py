@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 NAMES = {'baal': 'BAAL - Lightning', 'vinea': 'VINEA - Water', 'amon': 'AMON - Flame', 'focalor': 'FOCALOR - Wind', 'zagan': 'ZAGAN - Life', 'zepar': 'ZEPAR - Sound'}
 VIEW = {'front': 'from the front', 'back': 'from behind', 'own': 'through your own eyes'}
-STEP = {'2': 'Weapon', '3': 'Armour on', '4': 'Armour off', 'fly': 'Flying'}
+STEP = {'1': '1. Little summon', '2': '2. Weapon and half equip', '3': '3. Full equip', '4': '4. Grand magic', '5': 'Armour off', 'fly': 'Flying'}
 BAR = 60
 
 
@@ -14,7 +14,7 @@ def main(src, out):
     big, small = font(30), font(20)
     shots = {}
     for p in glob.glob(src + '/system_djinn_*.png'):
-        m = re.search(r'djinn_(act|fly)_([a-z_]+)_(front|back|own)_(?:([234])_)?(\d+)\.png$', p)
+        m = re.search(r'djinn_(act|fly)_([a-z_]+)_(front|back|own)_(?:([1-5])_)?(\d+)\.png$', p)
         if m:
             kind, who, view, step, n = m.groups()
             shots.setdefault(who, []).append((kind == 'fly', list(VIEW).index(view), step or 'fly', int(n), p))
