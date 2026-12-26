@@ -8,15 +8,28 @@ from bl_lib import rgb
 import vassal_a as VA, vassal_b as VB
 from vassal_b import box, frame, flat, stroke, ell, dome, glow, prism
 
-SIZE = {"vassal_book": (.80, (0, 6, 0), (90, 0, 0)), "vassal_fan": (1.05, (0, -8, 0), (62, 0, 0)), "vassal_gauntlet": (0, (0, 0, 0), (0, 0, 0)), "viola_of_moonlit_spirits": (1.05, (0, 49, 0), (96, 0, 0)),
-        "wisp_lantern": (.72, (0, 47, 0), (90, 0, 0)), "written_consent": (.62, (0, 2, -2.5), (90, 0, 0)), "zogratis_hourglass": (.66, (0, 0, -9), (90, 0, 0))}
+SIZE = {"vassal_book": (.62, (-3, 5, 0), (72, 0, 0)), "vassal_fan": (1.05, (0, -8, 0), (72, 0, 0)), "vassal_gauntlet": (0, (0, 0, 0), (0, 0, 0)), "viola_of_moonlit_spirits": (.82, (0, 49, 0), (72, 0, 0)),
+        "wisp_lantern": (.55, (0, 47, 0), (72, 0, 0)), "written_consent": (.6, (0, -15.6, 0), (72, 0, 0)), "zogratis_hourglass": (.62, (0, 0, 5), (72, 0, 0))}
 
 
 def place(path, item):
     """Our own place line: the length in blocks and the point the hand holds."""
     L, g, _ = SIZE[item]; lines = open(path).read().split("\n"); ys = [float(v) for l in lines if l[:2] == "qn" for v in l.split()[3::8]]; k = L / (max(ys) - min(ys)) if L else .011993
     lines = [l for l in lines if not l.startswith(("place", "grip"))]; lines[1:1] = ["place 0.50000 0.10000 90.000 %.6f %.3f" % (k, min(ys)), "gripxyz %.3f %.3f %.3f" % g]
+    if item == "zogratis_hourglass": lines = see_through(lines)
     open(path, "w", newline="\n").write("\n".join(lines))
+
+
+def see_through(lines):
+    """Drops the solid copy of the `pane` quads (only their light stays, so the glass is see-through) and rewrites the `# part` index lines."""
+    q = [l for l in lines if l[:2] == "qn"]; name = [""] * len(q)
+    for l in lines:
+        if l.startswith("# part "): _, _, n, f, c = l.split(); name[int(f):int(f) + int(c)] = [n] * int(c)
+    keep = [(n, l) for n, l in zip(name, q) if not (n == "pane" and l[3] == "0")]; runs = []
+    for i, (n, _) in enumerate(keep):
+        if runs and runs[-1][0] == n: runs[-1][2] += 1
+        else: runs.append([n, i, 1])
+    return [l for l in lines if l and l[:2] != "qn" and not l.startswith("# part")] + [l for _, l in keep] + ["# part %s %d %d" % tuple(r) for r in runs] + [""]
 
 
 def done(item, out, glw=("FFFFFF", .12, .55, 1.0), **kw):
@@ -144,7 +157,7 @@ def hourglass(out):
     `rim` is solid; the sand is its own set of parts (sandA0..9 above the neck, sandB0..9 below, stream) so that the game can lower and raise it and turn the whole thing over."""
     bl.reset(24)
     gold = bl.mat("gold", rgb(240, 186, 72), metallic=1, rough=.28, bump="hammer", bstr=.12, bevel=.3); deep = bl.mat("deep", rgb(150, 96, 30), metallic=1, rough=.4, bevel=.2); wood = bl.mat("wood", rgb(84, 50, 26), rough=.5, bump="grain", bstr=.4, groove=rgb(40, 22, 12), gamount=.7, bevel=.2)
-    rim = bl.mat("rim", rgb(168, 210, 240), rough=.15, metallic=.2, bevel=.05); pane = glow("pane", rgb(60, 110, 150), rgb(70, 130, 180), .34); pink = glow("pink", rgb(255, 120, 200), rgb(255, 110, 200), .7, rough=.1); sand = glow("sand", rgb(255, 206, 96), rgb(255, 190, 70), .55, rough=.9); lit = glow("lit", rgb(255, 150, 220), rgb(255, 120, 210), 1.0)
+    rim = bl.mat("rim", rgb(168, 210, 240), rough=.15, metallic=.2, bevel=.05); pane = glow("pane", rgb(60, 110, 150), rgb(70, 130, 180), .34); pink = glow("pink", rgb(255, 120, 200), rgb(255, 110, 200), .7, rough=.1); sand = glow("sand", rgb(232, 168, 62), rgb(255, 160, 40), .16, rough=.9); lit = glow("lit", rgb(255, 150, 220), rgb(255, 120, 210), 1.0)
     for s in (1, -1):
         y = lambda a, b: (min(s * a, s * b), max(s * a, s * b))
         for n, a, b, w, m in (("plate", 15.2, 18, 11.4, gold), ("step", 14, 15.2, 9.4, deep), ("lip", 18, 19, 9.6, deep)): p, q = y(a, b); bl.bevel(box("%s%d" % (n, s), (-w, p, -w), (w, q, w), m), .35)
