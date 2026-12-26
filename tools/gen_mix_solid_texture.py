@@ -76,4 +76,13 @@ def iris(g, r):
     for y in range(16):
         for x in range(16): d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** .5; g[y][x] = 250 if d < 3 else 170 + (x * 5 + y * 3) % 5 * 14 if d < 6.5 else 96
 tile(18, 200, iris); tile(19, 250, None, 3); tile(20, 236, None, 5)
+def fur(g, r):                                           # tufts that hang down, lit at the root and dark at the tip
+    for x in range(16):
+        y = -r.randrange(6)
+        while y < 16:
+            n = r.randrange(4, 8)
+            for k in range(n):
+                if 0 <= y + k < 16: g[y + k][x] = 232 - k * 88 // n + r.randrange(-6, 6)
+            y += n
+tile(21, 200, fur, 21)
 im.save(OUT, optimize=True); print(OUT, os.path.getsize(OUT))

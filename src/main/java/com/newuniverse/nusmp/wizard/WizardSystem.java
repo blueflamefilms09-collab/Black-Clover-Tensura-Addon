@@ -158,7 +158,7 @@ public final class WizardSystem {
         if (alreadyChosen(p)) return;
         var pool = MultiverseConfig.get(MultiverseConfig.ALL_MAGICS) ? MagicFlavors.pool() : GrimoireAcceptance.starterPool(NightmareSouls.soulTypeOf(p));   // 1.16.0: every magic
         var r = Questionnaire.result(pend.sheet(), answers, com.newuniverse.nusmp.rebirth.RebirthWizardHooks.poolFor(p, pool), NUGameRules.forbiddenStart(p.level()),
-                MultiverseConfig.get(MultiverseConfig.DUAL_ATTRIBUTE_CHANCE), p.getRandom());
+                MultiverseConfig.get(MultiverseConfig.DUAL_ATTRIBUTE_CHANCE), MultiverseConfig.get(MultiverseConfig.FIRE_WATER_NEVER_MIX), p.getRandom());
         if (r == null) { say(p, "That is not an answer I asked for."); return; }
         GrimoireCover cover = r.kingdom().coverFor(r.leaves());
         Devil devil = cover.isForbidden() ? GrimoireAcceptance.randomDevil(p.getRandom()) : null;

@@ -12,53 +12,53 @@ import org.joml.Vector3f;
  * motion, the other one grows on it as small bodies and gives the light and the pieces that fly off. 32 bodies, 17 surfaces and 11 motions, so every pair has its own look and both parents can be told from the shapes.
  * Same rules as BriarBloomLayer: solid things are opaque, have depth and hard pixels, never fade (they shrink); only light is flat. All faces come from one 128 x 128 grey texture tinted with the two colours.
  */
-final class BornMagicSolid {
-    private static final ResourceLocation SOLID = VfxTextures.byName("mix_solid"), LIGHTS = VfxTextures.byName("briar_lights_px"), RUNES = VfxTextures.byName("briar_runes_px"), GLOW = VfxTextures.GLOW;
-    private static final int FLASH = 0, SLASH = 1, RING = 2, WHITE = 0xFFFFFFFF, EYE = 17, IRIS = 18, LIT = 19, EDGE = 20;
+class BornMagicSolid {
+    static final ResourceLocation SOLID = VfxTextures.byName("mix_solid"), LIGHTS = VfxTextures.byName("briar_lights_px"), RUNES = VfxTextures.byName("briar_runes_px"), GLOW = VfxTextures.GLOW;
+    static final int FLASH = 0, SLASH = 1, RING = 2, WHITE = 0xFFFFFFFF, EYE = 17, IRIS = 18, LIT = 19, EDGE = 20;
     /** faces of one effect; pieces get simpler near it and stop at it */
     static final int MAX_QUADS = 1200;
-    private static final Vector3f UP = new Vector3f(0, 1, 0);
+    static final Vector3f UP = new Vector3f(0, 1, 0);
 
-    private interface Path { Vector3f at(float t); }
+    interface Path { Vector3f at(float t); }
 
-    private VfxRenderContext ctx;
-    private VfxVertexBuffer buf;
-    private long seed;
-    private float age, D;
-    private int used;
+    VfxRenderContext ctx;
+    VfxVertexBuffer buf;
+    long seed;
+    float age, D;
+    int used;
     /** the frame the pieces are built in: foot o, across x and y, along z; s = size */
-    private final Vector3f o = new Vector3f(), X = new Vector3f(), Y = new Vector3f(), Z = new Vector3f();
-    private float s;
-    private int tile, col, dark;
-    private MixParts.Magic lead, follow;
-    private int leadCol, followCol;
+    final Vector3f o = new Vector3f(), X = new Vector3f(), Y = new Vector3f(), Z = new Vector3f();
+    float s;
+    int tile, col, dark;
+    MixParts.Magic lead, follow;
+    int leadCol, followCol;
 
     static boolean can(VfxInstance inst) { return inst.shape.ordinal() >= VfxShape.MIX_BEAM.ordinal() && inst.shape.ordinal() <= VfxShape.MIX_RAIN.ordinal() && com.newuniverse.nusmp.vfx.SolidSpells.mixes() && MixParts.of(inst.seed, 0) != null; }
 
     // ---------------------------------------------------------------- small helpers
-    private static float cl(float x) { return Mth.clamp(x, 0, 1); }
-    private static float sm(float x) { x = cl(x); return x * x * (3 - 2 * x); }
-    private static float back(float x) { return x <= 0 ? 0 : VfxAnim.easeOutBack(cl(x)); }
-    private static float cub(float x) { return VfxAnim.easeOutCubic(cl(x)); }
-    private float h(int k, int salt) { return ElementFx.hash(seed, k, salt); }
-    private static Vector3f v(Vector3f a) { return new Vector3f(a); }
-    private static Vector3f v(float x, float y, float z) { return new Vector3f(x, y, z); }
-    private static Vector3f mix(Vector3f a, Vector3f b, float t) { return new Vector3f(a).lerp(b, t); }
-    private static int al(int c, float k) { return VfxVertexBuffer.withAlpha(c, cl(k)); }
-    private static Vector3f side(Vector3f t) { return v(t).cross(Math.abs(t.y) > .9f * t.length() ? v(1, 0, 0) : UP).normalize(); }
+    static float cl(float x) { return Mth.clamp(x, 0, 1); }
+    static float sm(float x) { x = cl(x); return x * x * (3 - 2 * x); }
+    static float back(float x) { return x <= 0 ? 0 : VfxAnim.easeOutBack(cl(x)); }
+    static float cub(float x) { return VfxAnim.easeOutCubic(cl(x)); }
+    float h(int k, int salt) { return ElementFx.hash(seed, k, salt); }
+    static Vector3f v(Vector3f a) { return new Vector3f(a); }
+    static Vector3f v(float x, float y, float z) { return new Vector3f(x, y, z); }
+    static Vector3f mix(Vector3f a, Vector3f b, float t) { return new Vector3f(a).lerp(b, t); }
+    static int al(int c, float k) { return VfxVertexBuffer.withAlpha(c, cl(k)); }
+    static Vector3f side(Vector3f t) { return v(t).cross(Math.abs(t.y) > .9f * t.length() ? v(1, 0, 0) : UP).normalize(); }
 
-    private void paint(int tile, int col) { this.tile = tile; this.col = col; dark = VfxVertexBuffer.lerpColor(col, 0xFF100A24, .62f); }
+    void paint(int tile, int col) { this.tile = tile; this.col = col; dark = VfxVertexBuffer.lerpColor(col, 0xFF100A24, .62f); }
 
     /** stands the frame at a foot, looking along an axis */
-    private void frame(Vector3f foot, Vector3f axis, float size, float roll) {
+    void frame(Vector3f foot, Vector3f axis, float size, float roll) {
         o.set(foot); Z.set(axis).normalize(); Vector3f a = side(Z), b = v(Z).cross(a); float c = Mth.cos(roll), n = Mth.sin(roll);
         X.set(a).mul(c).fma(n, b); Y.set(b).mul(c).fma(-n, a); s = size;
     }
-    private Vector3f P(float x, float y, float z) { return v(o).fma(x * s, X).fma(y * s, Y).fma(z * s, Z); }
+    Vector3f P(float x, float y, float z) { return v(o).fma(x * s, X).fma(y * s, Y).fma(z * s, Z); }
 
     // ---------------------------------------------------------------- solid pieces
     /** One face, lit by its own direction. in = a point inside: faces that look away are skipped; null = seen from both sides. */
-    private void quad(Vector3f a, Vector3f b, Vector3f c, Vector3f d, Vector3f in, float shade) {
+    void quad(Vector3f a, Vector3f b, Vector3f c, Vector3f d, Vector3f in, float shade) {
         float ex = c.x - a.x, ey = c.y - a.y, ez = c.z - a.z, fx = d.x - b.x, fy = d.y - b.y, fz = d.z - b.z;
         float nx = ey * fz - ez * fy, ny = ez * fx - ex * fz, nz = ex * fy - ey * fx, l = Mth.sqrt(nx * nx + ny * ny + nz * nz); if (l < 1e-7f || used >= MAX_QUADS) return;
         float mx = (a.x + b.x + c.x + d.x) / 4, my = (a.y + b.y + c.y + d.y) / 4, mz = (a.z + b.z + c.z + d.z) / 4;
@@ -70,7 +70,7 @@ final class BornMagicSolid {
     }
 
     /** a bar with n sides along a path; r0 r1 = its radius at both ends, flat = how much thinner it is one way (1 = round) */
-    private void tube(Path f, int n, int sides, float r0, float r1, float flat, float shade) {
+    void tube(Path f, int n, int sides, float r0, float r1, float flat, float shade) {
         Vector3f[] p = new Vector3f[n + 1], lo = null; for (int i = 0; i <= n; i++) p[i] = f.at((float) i / n);
         Vector3f r = null;
         for (int i = 0; i <= n; i++) {
@@ -83,45 +83,45 @@ final class BornMagicSolid {
             lo = hi;
         }
     }
-    private void bar(Vector3f a, Vector3f b, float r0, float r1, int sides, float shade) { tube(t -> mix(a, b, t), 1, sides, r0, r1, 1, shade); }
+    void bar(Vector3f a, Vector3f b, float r0, float r1, int sides, float shade) { tube(t -> mix(a, b, t), 1, sides, r0, r1, 1, shade); }
     /** a hoop round c in the plane of a and b */
-    private void hoop(Vector3f c, Vector3f a, Vector3f b, float ra, float rb, float thick, int n, float shade) { tube(t -> v(c).fma(Mth.cos(t * Mth.TWO_PI) * ra * s, a).fma(Mth.sin(t * Mth.TWO_PI) * rb * s, b), n, 4, thick, thick, 1, shade); }
+    void hoop(Vector3f c, Vector3f a, Vector3f b, float ra, float rb, float thick, int n, float shade) { tube(t -> v(c).fma(Mth.cos(t * Mth.TWO_PI) * ra * s, a).fma(Mth.sin(t * Mth.TWO_PI) * rb * s, b), n, 4, thick, thick, 1, shade); }
 
-    private void box(float cx, float cy, float cz, float hx, float hy, float hz, float turn, float tilt, float shade) {
+    void box(float cx, float cy, float cz, float hx, float hy, float hz, float turn, float tilt, float shade) {
         float c = Mth.cos(turn), n = Mth.sin(turn), ct = Mth.cos(tilt), st = Mth.sin(tilt); Vector3f[] q = new Vector3f[8];
         for (int i = 0; i < 8; i++) { float x = (i & 1) == 0 ? -hx : hx, y = (i & 2) == 0 ? -hy : hy, z = (i & 4) == 0 ? -hz : hz, y2 = y * ct - z * st, z2 = y * st + z * ct; q[i] = P(cx + x * c - y2 * n, cy + x * n + y2 * c, cz + z2); }
         Vector3f m = P(cx, cy, cz);
         quad(q[0], q[1], q[3], q[2], m, shade); quad(q[4], q[5], q[7], q[6], m, shade); quad(q[0], q[1], q[5], q[4], m, shade); quad(q[2], q[3], q[7], q[6], m, shade); quad(q[0], q[2], q[6], q[4], m, shade); quad(q[1], q[3], q[7], q[5], m, shade);
     }
     /** a box with cut corners: the round thing of this world */
-    private void ball(float cx, float cy, float cz, float r, float turn, float shade) {
+    void ball(float cx, float cy, float cz, float r, float turn, float shade) {
         float a = r * .5f, c = Mth.cos(turn), n = Mth.sin(turn); Vector3f m = P(cx, cy, cz);
         for (int ax = 0; ax < 3; ax++) for (int g = -1; g <= 1; g += 2) { quad(at(m, c, n, ax, g * r, -a, -a), at(m, c, n, ax, g * r, a, -a), at(m, c, n, ax, g * r, a, a), at(m, c, n, ax, g * r, -a, a), m, shade);
             for (int k = -1; k <= 1; k += 2) quad(at(m, c, n, ax, g * r, k * a, -a), at(m, c, n, ax, g * r, k * a, a), at(m, c, n, ax, g * a, k * r, a), at(m, c, n, ax, g * a, k * r, -a), m, shade); }
         for (int i = 0; i < 8; i++) { float x = (i & 1) == 0 ? -1 : 1, y = (i & 2) == 0 ? -1 : 1, z = (i & 4) == 0 ? -1 : 1; Vector3f p = at(m, c, n, 0, x * r, y * a, z * a); quad(p, at(m, c, n, 0, x * a, y * r, z * a), at(m, c, n, 0, x * a, y * a, z * r), p, m, shade); }
     }
-    private Vector3f at(Vector3f m, float c, float n, int ax, float a, float b, float d) {
+    Vector3f at(Vector3f m, float c, float n, int ax, float a, float b, float d) {
         float x = ax == 0 ? a : ax == 1 ? d : b, y = ax == 0 ? b : ax == 1 ? a : d, z = ax == 0 ? d : ax == 1 ? b : a; return v(m).fma((x * c - y * n) * s, X).fma((x * n + y * c) * s, Y).fma(z * s, Z);
     }
     /** a flat shape in the plane of X and Z with thickness: pairs of x, z round its edge; ridge = how far its middle is raised */
-    private void plate(float thick, float ridge, float shade, float cx, float cz, float... e) {
+    void plate(float thick, float ridge, float shade, float cx, float cz, float... e) {
         int n = e.length / 2; Vector3f m = P(cx, 0, cz);
         for (int g = -1; g <= 1; g += 2) { Vector3f top = P(cx, g * (thick + ridge), cz); for (int i = 0; i < n; i += 2) { int j = (i + 1) % n, k = (i + 2) % n; quad(top, P(e[i * 2], g * thick, e[i * 2 + 1]), P(e[j * 2], g * thick, e[j * 2 + 1]), P(e[k * 2], g * thick, e[k * 2 + 1]), m, shade); } }
         int t = tile; tile = t == LIT ? LIT : EDGE; for (int i = 0; i < n; i++) { int j = (i + 1) % n; quad(P(e[i * 2], -thick, e[i * 2 + 1]), P(e[j * 2], -thick, e[j * 2 + 1]), P(e[j * 2], thick, e[j * 2 + 1]), P(e[i * 2], thick, e[i * 2 + 1]), m, shade * 1.06f); } tile = t;
     }
     /** a leaf folded along its rib */
-    private void leaf(Vector3f a, Vector3f b, float w, float shade) {
+    void leaf(Vector3f a, Vector3f b, float w, float shade) {
         Vector3f t = v(b).sub(a); float L = t.length(); if (L < .02f) return; Vector3f sd = side(t), n = v(sd).cross(t).normalize(); if (n.y < 0) n.negate(); w *= s; Vector3f m = mix(a, b, .55f).fma(-.10f * L, n);
         quad(a, mix(a, b, .42f).fma(w * .5f, sd).fma(w * .16f, n), b, m, null, shade); quad(a, mix(a, b, .42f).fma(-w * .5f, sd).fma(w * .16f, n), b, m, null, shade * .9f);
     }
     /** round, with a waist: radii at even steps along Z */
-    private void lathe(float cx, float cy, float z0, float z1, int sides, float shade, float... r) {
+    void lathe(float cx, float cy, float z0, float z1, int sides, float shade, float... r) {
         Vector3f[] lo = null; Vector3f pm = null; for (int i = 0; i < r.length; i++) { float z = Mth.lerp((float) i / (r.length - 1), z0, z1); Vector3f[] hi = new Vector3f[sides]; Vector3f m = P(cx, cy, z);
             for (int j = 0; j < sides; j++) { float a = j * Mth.TWO_PI / sides; hi[j] = P(cx + Mth.cos(a) * r[i], cy + Mth.sin(a) * r[i], z); } if (lo != null) for (int j = 0; j < sides; j++) { int k = (j + 1) % sides; quad(lo[j], lo[k], hi[k], hi[j], mix(pm, m, .5f), shade); } lo = hi; pm = m; }
     }
 
     // ---------------------------------------------------------------- the 32 bodies, each about one block long from its foot (z = 0) to its tip (z = 1)
-    private void body(MixParts.Body b, int k, boolean small) {
+    void body(MixParts.Body b, int k, boolean small) {
         if (used > MAX_QUADS - 70) return;                                // a whole piece or none
         float a = age * .1f + k * 1.7f;
         if (b == MixParts.Body.EYE) face(v(o).fma(.5f * s, Z).negate(), .75f);                               // an eye follows whoever looks at it
@@ -167,20 +167,20 @@ final class BornMagicSolid {
         }
     }
     /** turns the piece round its own middle until it looks along w; how = 0..1 */
-    private void face(Vector3f w, float how) {
+    void face(Vector3f w, float how) {
         if (w.lengthSquared() < 1e-4f) return; Vector3f c = v(o).fma(.5f * s, Z); w.normalize(); Z.lerp(w, how); if (Z.lengthSquared() < 1e-3f) Z.set(w); Z.normalize();
         X.set(side(Z)); Y.set(v(X).cross(Z)); if (Y.y < 0) { Y.negate(); X.negate(); } o.set(c).fma(-.5f * s, Z);
     }
     /** a round petal with a notch, cupped a little */
-    private void petal(Vector3f a, Vector3f b, float w, float shade) {
+    void petal(Vector3f a, Vector3f b, float w, float shade) {
         Vector3f t = v(b).sub(a), sd = side(t), n = v(sd).cross(t).normalize(); if (n.y < 0) n.negate(); w *= s; float L = t.length(); Vector3f notch = mix(a, b, .86f);
         for (int g = -1; g <= 1; g += 2) quad(a, mix(a, b, .58f).fma(g * w * .56f, sd).fma(.10f * L, n), v(b).fma(g * w * .26f, sd).fma(.05f * L, n), notch, null, g > 0 ? shade : shade * .92f);
     }
-    private static float j0(float q, float r) { return r < .15f ? .22f * Mth.cos(q) : 0; }
-    private void eyeLight(Vector3f p, float r) { light(FLASH, p, r * 5 * s, 0, al(VfxVertexBuffer.lerpColor(followCol, WHITE, .4f), .95f)); }
+    static float j0(float q, float r) { return r < .15f ? .22f * Mth.cos(q) : 0; }
+    void eyeLight(Vector3f p, float r) { light(FLASH, p, r * 5 * s, 0, al(VfxVertexBuffer.lerpColor(followCol, WHITE, .4f), .95f)); }
 
     /** the small pieces a surface sheds or bears */
-    private void bit(MixParts.Surface u, Vector3f p, Vector3f ax, float size, float roll) {
+    void bit(MixParts.Surface u, Vector3f p, Vector3f ax, float size, float roll) {
         if (size < .02f) return; frame(p, ax, size, roll);
         switch (u) {
             case THORNS, BRISTLE -> bar(P(0, 0, 0), P(0, 0, 1.2f), .22f, .01f, 4, 1.1f);
@@ -198,21 +198,21 @@ final class BornMagicSolid {
     }
 
     // ---------------------------------------------------------------- light, the only flat part
-    private void light(int cell, Vector3f c, float size, float roll, int col) {
+    void light(int cell, Vector3f c, float size, float roll, int col) {
         size = Math.min(size, c.length() * 1.1f); if ((col >>> 24) < 3) return; float cs = Mth.cos(roll), sn = Mth.sin(roll); Vector3f x = v(ctx.camRight).mul(cs).fma(sn, ctx.camUp).mul(size / 2), y = v(ctx.camUp).mul(cs).fma(-sn, ctx.camRight).mul(size / 2);
         lightQ(cell, v(c).sub(x).sub(y), v(c).add(x).sub(y), v(c).add(x).add(y), v(c).sub(x).add(y), col);
     }
-    private void lightQ(int cell, Vector3f a, Vector3f b, Vector3f c, Vector3f d, int col) { float x = (cell % 2) * .5f + .002f, y = (cell / 2) * .5f + .002f; buf.quad(LIGHTS, VfxBlend.ADD, a, b, c, d, x, y, x + .496f, y + .496f, col, col); }
-    private void flat(int cell, Vector3f c, Vector3f n, float r, float spin, int col) { if ((col >>> 24) < 3) return; VfxPose p = VfxPose.facing(c, n).spin(spin); lightQ(cell, p.point(-r, -r), p.point(r, -r), p.point(r, r), p.point(-r, r), col); }
-    private void glow(Vector3f c, float r, int col, float k) { if (k > .01f) buf.billboard(ctx, GLOW, VfxBlend.ADD, c, r, 0, al(col, k)); }
-    private void ground(Vector3f c, float r, float spin, float k) { if (k <= .01f) return; buf.plane(GLOW, VfxBlend.ADD, VfxPose.ground(v(c).add(0, .05f, 0)), r * 1.2f, al(followCol, .45f * k)); buf.plane(RUNES, VfxBlend.ADD, VfxPose.ground(v(c).add(0, .06f, 0)).spin(spin), r, al(leadCol, .85f * k)); }
+    void lightQ(int cell, Vector3f a, Vector3f b, Vector3f c, Vector3f d, int col) { float x = (cell % 2) * .5f + .002f, y = (cell / 2) * .5f + .002f; buf.quad(LIGHTS, VfxBlend.ADD, a, b, c, d, x, y, x + .496f, y + .496f, col, col); }
+    void flat(int cell, Vector3f c, Vector3f n, float r, float spin, int col) { if ((col >>> 24) < 3) return; VfxPose p = VfxPose.facing(c, n).spin(spin); lightQ(cell, p.point(-r, -r), p.point(r, -r), p.point(r, r), p.point(-r, r), col); }
+    void glow(Vector3f c, float r, int col, float k) { if (k > .01f) buf.billboard(ctx, GLOW, VfxBlend.ADD, c, r, 0, al(col, k)); }
+    void ground(Vector3f c, float r, float spin, float k) { if (k <= .01f) return; buf.plane(GLOW, VfxBlend.ADD, VfxPose.ground(v(c).add(0, .05f, 0)), r * 1.2f, al(followCol, .45f * k)); buf.plane(RUNES, VfxBlend.ADD, VfxPose.ground(v(c).add(0, .06f, 0)).spin(spin), r, al(leadCol, .85f * k)); }
 
     // ---------------------------------------------------------------- two magics, one thing
     /** Long thin bodies carry the other magic as a crown on their tip, the others wear it as a collar round their foot. */
-    private static boolean thin(MixParts.Body b) { return switch (b) { case THREAD, VINE, RIBBON, CHAIN, BOLT, LEAF, DROPLET, TONGUE -> true; default -> false; }; }
+    static boolean thin(MixParts.Body b) { return switch (b) { case THREAD, VINE, RIBBON, CHAIN, BOLT, LEAF, DROPLET, TONGUE -> true; default -> false; }; }
 
     /** The leader's body with the follower growing out of it. foot, axis, size, grown = 0..1, k = which one, small = far or many. */
-    private void grown(Vector3f foot, Vector3f axis, float size, float grown, float roll, int k, boolean small) {
+    void grown(Vector3f foot, Vector3f axis, float size, float grown, float roll, int k, boolean small) {
         float g = back(grown); if (g < .04f) return;
         small |= size / Math.max(1, foot.length()) < .09f || used > MAX_QUADS * .42f;
         MixParts.Surface face = follow == null ? lead.surface() : follow.surface();
@@ -227,27 +227,27 @@ final class BornMagicSolid {
     }
 
     /** The spine that holds an effect together: a cane of the leader with a strand of the follower wound round it. */
-    private void braid(Path f, int n, float r0, float r1, float turns) {
+    void braid(Path f, int n, float r0, float r1, float turns) {
         if (used > MAX_QUADS * .8f) return; s = 1; Z.set(f.at(1)).sub(f.at(0)); if (Z.lengthSquared() < 1e-5f) Z.set(1, 0, 0); Z.normalize(); X.set(side(Z)); Y.set(v(Z).cross(X)); Vector3f x = v(X), y = v(Y);
         paint(lead.surface().ordinal(), leadCol); tube(f, n, 4, r0, r1, 1, .95f); paint(follow == null ? EDGE : follow.surface().ordinal(), followCol);
         tube(t -> { float a = t * turns * Mth.TWO_PI - age * .25f, q = Mth.lerp(t, r0, r1) * 1.9f; return f.at(t).fma(Mth.cos(a) * q, x).fma(Mth.sin(a) * q, y); }, n + n / 2, 3, r0 * .55f, r1 * .55f, 1, 1.1f);
     }
 
     /** Pieces of both thrown out of a point: t = 0..1 of their life. */
-    private void burst(Vector3f c, float t, float r, float size, int n, Vector3f push) {
+    void burst(Vector3f c, float t, float r, float size, int n, Vector3f push) {
         if (t <= 0 || t >= 1) return; float e = cub(t), z = sm((1 - t) * 2.2f); MixParts.Surface u = follow == null ? lead.surface() : follow.surface();
         for (int i = 0; i < n; i++) { float a = Mth.TWO_PI * (i + h(i, 40)) / n, up = .2f + .9f * h(i, 41); Vector3f d = v(Mth.cos(a), up, Mth.sin(a)), p = v(c).fma(r * e * (.5f + .6f * h(i, 42)), d).add(0, -1.6f * t * t * r * .5f, 0); if (push != null) p.fma(e, push);
             boolean mine = i % 3 == 0; paint(EDGE, mine ? leadCol : followCol); bit(mine ? lead.surface() : u, p, v(Mth.cos(a + age * .3f), Mth.sin(age * .4f + i), Mth.sin(a + age * .3f)), size * z * (.7f + .5f * h(i, 43)), age * .3f + i); }
     }
     /** The hit: first the follower strikes outward as bodies of its own, then light and pieces. */
-    private void hit(Vector3f c, float t, float r) {
+    void hit(Vector3f c, float t, float r) {
         if (t <= 0 || t >= 1) return; float e = 1 - t, g = cub(t * 2);
         for (int i = 0; i < 6; i++) { float a = i * Mth.PI / 3 + h(i, 50), y = h(i, 51) * 1.1f - .2f; Vector3f d = v(Mth.cos(a), y, Mth.sin(a)).normalize(); frame(v(c).fma(r * .45f * g, d), d, r * .62f * g * sm(e * 2.4f), i); paint(EDGE, followCol); if (follow != null) body(follow.body(), i, true); else bit(lead.surface(), v(o), d, s, i); }
         light(FLASH, c, r * (2.4f + 1.8f * cub(t * 2)), .4f, al(VfxVertexBuffer.lerpColor(WHITE, followCol, cl(t * 3)), sm(e * 1.3f))); light(RING, c, r * (1 + 2.8f * cub(t)), 0, al(leadCol, e)); glow(c, r * 2.6f, followCol, .5f * e * e); burst(c, t, r * 1.5f, r * .34f, 8, null);
     }
 
     /** What the leader's motion does to its i-th body at a place: moves p, returns the extra roll. */
-    private float move(Vector3f p, Vector3f along, Vector3f across, int i, float amount) {
+    float move(Vector3f p, Vector3f along, Vector3f across, int i, float amount) {
         float t = age * .22f + i * 1.3f;
         switch (lead.motion()) {
             case RISES -> p.add(0, amount * (.35f * cl(age / D) * 2 + .10f * Mth.sin(t * 2)), 0);
@@ -264,11 +264,12 @@ final class BornMagicSolid {
         }
         return 0;
     }
-    private float pulse(int i) { return lead.motion() == MixParts.Motion.PULSES ? 1 + .16f * Mth.sin(age * .8f - i) : 1; }
+    float pulse(int i) { return lead.motion() == MixParts.Motion.PULSES ? 1 + .16f * Mth.sin(age * .8f - i) : 1; }
 
     // ---------------------------------------------------------------- the spells
+    void start(VfxInstance inst, VfxRenderContext c, VfxVertexBuffer b) { ctx = c; buf = b; seed = inst.seed; age = inst.ageTicks(c.partialTick); D = Math.max(8, inst.duration); used = 0; }
     void render(VfxInstance inst, VfxRenderContext c, VfxVertexBuffer b) {
-        ctx = c; buf = b; seed = inst.seed; age = inst.ageTicks(c.partialTick); D = Math.max(8, inst.duration); used = 0;
+        start(inst, c, b);
         MixParts.Magic m0 = MixParts.of(seed, 0), m1 = MixParts.of(seed, 1); boolean first = m1 == null || MixParts.firstLeads(m0, m1);
         lead = first ? m0 : m1; follow = first ? m1 : m0; leadCol = lead.color(); followCol = follow != null ? follow.color() : VfxVertexBuffer.lerpColor(leadCol, WHITE, .5f);
         Vector3f F = c.rel(inst.from(c)), T = c.rel(inst.to(c)); int fl = (int) (seed & 0xFF); if (inst.shape == VfxShape.MIX_BEAM && F.lengthSquared() < 2.6f) F.fma(.38f, c.camRight).fma(-.42f, c.camUp);   // the caster's own view: it leaves the hand, not the eyes
@@ -282,10 +283,10 @@ final class BornMagicSolid {
     }
 
     /** how far the leader's motion bends the spine of a flying effect */
-    private float bend() { return switch (lead.motion()) { case WHIPS -> .55f; case SPIRALS, ORBITS -> .42f; case CRAWLS, DRIFTS -> .32f; case SWEEPS -> .38f; case DARTS, FALLS -> .06f; default -> .18f; }; }
+    float bend() { return switch (lead.motion()) { case WHIPS -> .55f; case SPIRALS, ORBITS -> .42f; case CRAWLS, DRIFTS -> .32f; case SWEEPS -> .38f; case DARTS, FALLS -> .06f; default -> .18f; }; }
 
     /** Lance: a braided spine shoots out, bodies grow out of it, the biggest is its head. */
-    private void lance(Vector3f F, Vector3f T, float p) {
+    void lance(Vector3f F, Vector3f T, float p) {
         Vector3f d = v(T).sub(F), n = v(d).normalize(), x = side(n), y = v(x).cross(n); float L = d.length(), go = cub(age / 5f), end = cl((age - D + 5) / 5f), k = 1 - end, b = bend() * p; float lo = end * end * .9f;
         Path f = t -> { float z = Mth.lerp(t, lo * go, go), w = z * L * .75f - age * .35f, q = b * Mth.sin(Mth.PI * cl(z * 1.05f)); return v(F).fma(z * L, n).fma(q * Mth.sin(w), x).fma(q * Mth.cos(w) * .7f - .10f * p * z, y); };
         braid(f, 16, .03f * p * k + .01f, .17f * p * k + .02f, L * .45f);
@@ -295,11 +296,11 @@ final class BornMagicSolid {
         hit(T, (age - 4) / 10f, 1.15f * p);
     }
     /** a flying body starts small in front of the caster's own eyes and has its full size a few blocks on */
-    private static float room(Vector3f c) { return .12f + .88f * sm((c.length() - 1) / 4.5f); }
-    private float seedTurn() { return h(3, 70) * Mth.TWO_PI; }
+    static float room(Vector3f c) { return .12f + .88f * sm((c.length() - 1) / 4.5f); }
+    float seedTurn() { return h(3, 70) * Mth.TWO_PI; }
 
     /** Orb: one big slow body, bodies of the other magic turning round it on a track, a braid behind it. */
-    private void ball(Vector3f F, Vector3f T, float p) {
+    void ball(Vector3f F, Vector3f T, float p) {
         Vector3f d = v(T).sub(F), n = v(d).normalize(), x = side(n), y = v(x).cross(n); float t = age / D, k = sm((D - age) / 4), L = d.length(), size = 1.15f * p * pulse(0) * k * room(v(F).fma(t, d)), tail = Math.min(t, 2.2f * p / L), b = .5f * bend() * p; Vector3f c = v(F).fma(t, d); if (size < .05f) return;
         final float thick = p * k * room(c); braid(q -> { float z = Mth.lerp(q, t - tail, t), w = z * L * 1.1f, r = b * (1 - q) + .02f; return v(F).fma(z, d).fma(r * Mth.sin(w), x).fma(r * Mth.cos(w), y); }, 10, .02f * p, .14f * thick, 2);
         grown(v(c).fma(-size * .45f, n), n, size, cl(.3f + age / 6f), age * .10f, 0, false);
@@ -309,7 +310,7 @@ final class BornMagicSolid {
     }
 
     /** Spiral: three of these fly at once, each a turning head on a corkscrew braid. */
-    private void screw(Vector3f F, Vector3f T, float p) {
+    void screw(Vector3f F, Vector3f T, float p) {
         Vector3f d = v(T).sub(F), n = v(d).normalize(), x = side(n), y = v(x).cross(n); float t = age / D, k = sm((D - age) / 4), L = d.length(), tail = Math.min(t, 4.2f * p / L), size = 1.9f * p * k * room(v(F).fma(t, d)); Vector3f c = v(F).fma(t, d); if (size < .05f) return;
         final float wide = room(c); Path f = q -> { float z = Mth.lerp(q, t - tail, t), w = z * L * 1.7f, r = .52f * p * k * sm((1 - q) * 3) * wide; return v(F).fma(z, d).fma(r * Mth.cos(w), x).fma(r * Mth.sin(w), y); };
         float thick = p * k * room(c); braid(f, 18, .015f * p, .13f * thick, 3); for (int i = 1; i < 4; i++) { float a = i * 2.1f + age * .2f; Vector3f o = v(x).mul(Mth.cos(a)).fma(Mth.sin(a), y); grown(f.at(i / 4f), v(o).fma(-.5f, n), .62f * thick, 1, a, i, true); }
@@ -317,7 +318,7 @@ final class BornMagicSolid {
     }
 
     /** Nova: a crown of bodies breaks out of the ground on a braided ring, the other magic stands between them. from = the middle on the ground, power = radius. */
-    private void nova(Vector3f F, float R) {
+    void nova(Vector3f F, float R) {
         boolean own = F.x * F.x + F.z * F.z < 1.2f && F.y < 0 && F.y > -2.6f; float end = cl((age - D + 9) / 9f), k = 1 - end; int N = 7; float turn = seedTurn() + (lead.motion() == MixParts.Motion.ORBITS || lead.motion() == MixParts.Motion.SPIRALS ? age * .05f : lead.motion() == MixParts.Motion.SWEEPS ? .35f * Mth.sin(age * .2f) : 0), ring = R * .60f * back((age + 1) / 6f), z = sm(k * 2);
         s = 1; if (z > .05f) { final float rr = ring; braid(t -> { float a = t * Mth.TWO_PI, q = rr * (1 + .05f * Mth.sin(a * 7)); return v(F).add(Mth.cos(a) * q, .10f + .05f * R * Math.abs(Mth.sin(a * 3.5f)), Mth.sin(a) * q); }, 28, .035f * R * z, .035f * R * z, 14); }
         for (int i = 0; i < N; i++) { float a = i * Mth.TWO_PI / N + turn, g = cl((age - 2) / 6f) * sm(k * 2.4f - .2f); Vector3f o = v(Mth.cos(a), 0, Mth.sin(a)), w = v(-Mth.sin(a), 0, Mth.cos(a)), f = v(F).fma(ring, o); float y = f.y; move(f, o, w, i, .05f * R); f.y = lead.motion() == MixParts.Motion.FALLS ? Math.max(y - .05f, f.y) : y - .05f; grown(f, v(o).mul(.50f).add(0, 1, 0), R * (i % 2 == 0 ? .40f : .33f) * pulse(i), g, a, i + 1, i % 2 == 1); }
@@ -328,7 +329,7 @@ final class BornMagicSolid {
     }
 
     /** Wave: three rows break out of the ground one after the other, each wider and taller, each on its own braid. from = the eyes. */
-    private void wave(Vector3f F, Vector3f T, float p) {
+    void wave(Vector3f F, Vector3f T, float p) {
         Vector3f d = v(T).sub(F), n = v(d).normalize(), x = side(n), y = v(x).cross(n); float L = d.length(), t = age / D; boolean level = Math.abs(n.y) < .5f; Vector3f B = level ? v(F).add(0, -1.6f, 0) : v(F).fma(-.8f, y), up = level ? v(UP) : y, on = level ? v(n.x, 0, n.z).normalize() : n;
         for (int r = 0; r < 3; r++) {
             float dist = L * (.26f + .30f * r), born = 1.5f + r * 2.6f, g = cl((age - born) / 4f) * sm((D - age) / (5f - r)), wide = dist * .62f; if (g < .03f) continue; int c = r == 2 ? 4 : 3;
@@ -339,12 +340,12 @@ final class BornMagicSolid {
     }
 
     /** Rain: one body falls, sticks, and the other magic breaks out of it. from = above, to = the ground. */
-    private void rain(Vector3f F, Vector3f T, float p) {
+    void rain(Vector3f F, Vector3f T, float p) {
         float t = cl(age / 5f), k = sm((D - age) / 5f), size = 1.35f * p; Vector3f c = v(F).lerp(T, t * t), d = v(T).sub(F).normalize(); boolean many = false;
         if (t < 1) { grown(v(c).fma(-size, d), d, size, .75f, age * .3f, 0, many); for (int i = 1; i < 4; i++) { paint(EDGE, i % 2 == 0 ? leadCol : followCol); bit(i % 2 == 0 || follow == null ? lead.surface() : follow.surface(), v(c).fma(-size * (1 + .5f * i), d).add(h(i, 5) * .5f - .25f, 0, h(i, 6) * .5f - .25f), v(d).negate(), .30f * p, age + i); } flat(RING, v(c).fma(-size, d), d, .6f * p, 0, al(followCol, .8f)); return; }
         float since = age - 5; Vector3f lean = v(h(0, 8) * .4f - .2f, 1, h(0, 9) * .4f - .2f); grown(v(T).add(0, -.12f, 0), lean, size * k * pulse(0), .75f, 1, 0, many);
         for (int i = 0; i < 4; i++) { float a = i * Mth.HALF_PI + h(1, 7) * 6, g = back((since - i % 2) / 4f) * k; if (g < .04f) continue; Vector3f q = v(Mth.cos(a), .75f, Mth.sin(a)), f = v(T).add(Mth.cos(a) * .22f * p, 0, Mth.sin(a) * .22f * p); paint(EDGE, followCol); if (follow != null) { frame(f, q, .55f * p * g, i); body(follow.body(), i, true); } else bit(lead.surface(), f, q, .42f * p * g, i); }
         float e = since / 9; if (e < 1) { flat(RING, v(T).add(0, .08f, 0), UP, 1.5f * p * cub(e), 0, al(followCol, 1 - e)); light(FLASH, v(T).add(0, .4f * p, 0), 2.2f * p * (1 - e * .5f), i0(), al(WHITE, sm(1 - e))); burst(v(T).add(0, .2f, 0), Math.max(.01f, e), 1.2f * p, .24f * p, 6, null); }
     }
-    private float i0() { return h(1, 9) * 3; }
+    float i0() { return h(1, 9) * 3; }
 }

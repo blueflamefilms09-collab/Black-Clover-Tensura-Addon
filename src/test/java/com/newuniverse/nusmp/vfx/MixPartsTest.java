@@ -57,4 +57,17 @@ class MixPartsTest {
         assertTrue(Files.readString(Path.of(java + "vfx/client/layer/BornMagicSolid.java")).contains("inst.shape.ordinal() >= VfxShape.MIX_BEAM.ordinal()"));
         assertTrue(Files.isRegularFile(Path.of("src/main/resources/assets/anime_multiverse/textures/particle/mix_solid.png")));
     }
+
+    /** The named spells: only magics that are drawn have them, and the picture with their materials is there. */
+    @Test
+    void namedSpellsHaveTheirMaterials() throws Exception {
+        assertTrue(MixParts.named("EYE", "BRIAR") && MixParts.named("STAR", "WATER"));
+        assertFalse(MixParts.named("EYE", null) || MixParts.named("EYE", "GAME"));
+        var img = javax.imageio.ImageIO.read(new java.io.File("src/main/resources/assets/anime_multiverse/textures/particle/mix_stuff.png"));
+        assertEquals(256, img.getWidth());
+        assertEquals(160, img.getHeight());
+        for (int x = 0; x < 64; x++) assertEquals(img.getRGB(x, 96), img.getRGB(x, 128), "water and ice repeat, so they can flow without a seam");
+        String src = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/com/newuniverse/nusmp/vfx/client/layer/BornMagicSpells.java"));
+        for (String m : new String[]{"FLAME", "WATER", "ICE", "LIGHTNING", "STORM", "GRAVITY", "SOUL_CORPSE", "TIME", "STAR", "BRIAR", "EYE", "CHAIN", "SWORD"}) assertTrue(src.contains("case \"" + m + "\""), m);
+    }
 }

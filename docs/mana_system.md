@@ -43,8 +43,10 @@ Code: `wizard/*`, `mana/Heritage.java`, `client/wizard/*`.
 
 **The questionnaire reaches every magic.** The Tower Wizard's nature questions add points to sixteen *flavors* (Hot, Cold, Flow, Gust, Stone, Metal, Gem, Green, Bright, Shade, Soul, Space, Time, Body, Mind, Maker), never to a magic by name. Each attribute carries one or two flavors (`wizard/MagicFlavors.java`); its score is the points of its flavors (shared out, so Glass, which is Gem and Hot, needs both) tilted a little against the rarest attributes. All attributes that can be rolled for a soul are possible; `wizard.allMagics = false` brings back the old four.
 
+**Fire and water never mix** (owner's rule, `wizard.fireAndWaterNeverMix`, default on; false = as before): a magic whose main flavor is Hot (Flame, Explosion, Magma, Ash) is never paired with one whose main flavor is Flow or Cold (Water, Ice, Ice Wedge, Snow, Mist, Mercury, Gel, Bubble, Mucus); the next attribute that fits takes its place (`MagicFlavors.neverMix`). Grimoires that players already have are kept.
+
 **Two attributes fuse.** If a second attribute from different flavors is nearly tied (`wizard.dualAttributeChance`), the mage gets **one fused grimoire**, not two:
-- the pair's blend, if the game has one (`MagicFlavors.blendOf`: Hot + Flow = Glass, Hot + Stone = Magma, Hot + Gust = Explosion, Flow + Stone = Mud, Gust + Stone = Sand, Green + Maker = Cotton as for Charmy, Hot + Maker = Food, ...), is the grimoire's attribute;
+- the pair's blend, if the game has one (`MagicFlavors.blendOf`: Hot + Stone = Magma, Hot + Gust = Explosion, Flow + Stone = Mud, Gust + Stone = Sand, Green + Maker = Cotton as for Charmy, Hot + Maker = Food, ...), is the grimoire's attribute;
 - otherwise a **magic is born** of the pair (`wizard/BornMagic.java`): named from the two (prefix of the first, suffix of the second: Hydro + fire = Hydrofire), drawn in the two parents' colours.
 The grimoire item and skill carry `Fusion = "FLAME:WATER"` (and `BornName`). Its cover is generated from the pair (`grimoire/FusionDesign.java`): blended leather, one parent's metal each, a ring of gems, corner brackets, spine gems.
 

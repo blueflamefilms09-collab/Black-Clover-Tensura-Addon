@@ -166,7 +166,7 @@ public final class GrimoireCommand {
                                                     for (int i = 0; i < 2; i++) for (MagicType t : MagicType.values()) if (t.name().equalsIgnoreCase(n[i])) m[i] = t;
                                                     if (m[0] == null || m[1] == null || m[0] == m[1]) { ctx.getSource().sendFailure(Component.literal("Name two different magics, e.g. eye briar")); return 0; }
                                                     com.newuniverse.nusmp.book.SignatureSpell.show(EntityArgument.getPlayer(ctx, "player"), m[0], m[1]);
-                                                    ctx.getSource().sendSuccess(() -> Component.literal("Showing " + m[0].word + " + " + m[1].word + " (visual.solidMixes in nusmp-grimoire-client.toml chooses the 3D look)"), false);
+                                                    ctx.getSource().sendSuccess(() -> Component.literal("Showing " + m[0].word + " + " + m[1].word + " (visual.solidMixes in nusmp-grimoire-client.toml chooses the 3D look)" + (com.newuniverse.nusmp.wizard.MagicFlavors.neverMix(m[0], m[1]) ? ". Fire and water: no player is given this mix (wizard.fireAndWaterNeverMix)" : "")), false);
                                                     return 1;
                                                 })))))
                         .then(Commands.literal("turn").then(Commands.argument("player", EntityArgument.player())                       // opens a floating grimoire at a spell, to look at its pages; unlocks nothing

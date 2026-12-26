@@ -51,12 +51,14 @@ public class BornMagicLayer extends AbstractVfxLayer {
     }
 
     private final BornMagicSolid solid = new BornMagicSolid();
+    private final BornMagicSpells named = new BornMagicSpells();
 
     @Override public int hardVertexCap(VfxShape s) { return Math.max(super.hardVertexCap(s), 4 * (BornMagicSolid.MAX_QUADS + 60)); }
     @Override public int vertexBudget(VfxShape s) { return Math.max(super.vertexBudget(s), 4 * (BornMagicSolid.MAX_QUADS + 60)); }
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (BornMagicSolid.can(inst) && (inst.seed & com.newuniverse.nusmp.vfx.MixParts.NAMED) != 0) { named.named(inst, ctx, buf); return; }          // a spell with a name of its own
         if (BornMagicSolid.can(inst)) { solid.render(inst, ctx, buf); return; }          // visual.solidMixes: both magics as real 3D bodies
         switch (inst.shape) {
             case BORN_BEAM, MIX_BEAM -> beam(inst, ctx, buf);
