@@ -121,3 +121,9 @@
 - Source: English Black Clover wiki, Spirit of Boreas (chapter 276, episode 172: "shapes a halberd out of condensed wind") and its anime picture. Recipe `clover.boreas`, sheet `boreas_sheet.py`, picture `docs/owner/art/relics_black_clover/spirit_of_boreas_halberd.jpg`; built in Python, not Blender.
 - NOT in the mod. Asked: put it in, numbers (10 damage, 1.0 swings a second, reach +1.25, two-handed), and keep the bow as a new item Spirit of Euros (the wind bow of chapter 305).
 - To port: `R["spirit_of_boreas"]` still builds the bow (`clover.euros`), so a full port changes nothing; item class, model json (no pull states), weapon class, BowSize, ItemStateVariants, engravings, Better Combat file, lore text, SpiritBlades tests and self-tests all change.
+
+### FIX: opened grimoires were half size (owner, 2026-12-26: "they are tiny, fix them back to the normal size")
+- Merged the main branch (7.56.0) into this lane for it. Cause: `visual.openGrimoireSize`, default 0.5 since the clover grimoires (slice 3 of the grimoire lane).
+- REPLACED: by `visual.grimoireOpenSize` (0.25 to 1.5, default 1.0 = the size of the original grimoires). A new name on purpose: the old one is saved as 0.5 in every player's file. Third person: as tall as the original open book, its pages somewhat wider.
+- KEPT: the book at the hip (0.84, never changed), Julius's drum, the new books' look. Same quads as before, client only.
+- Changelog text: 'Opened grimoires are back at their normal size (they were drawn at half size).'
