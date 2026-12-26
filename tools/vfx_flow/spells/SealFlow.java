@@ -12,22 +12,22 @@ final class SealFlow {
     private static final float[] B = new float[9];
 
     // ------------------------------------------------------------------ Seal, Grand Seal, Sealing Chains
-    /** Four seals open round the target, a chain shoots out of each and winds round it; a padlock drops in, snaps shut and jerks everything tight. At the end the lock bursts and the chains burn to gold dust. */
+    /** As SEAL_CHAINS: a seal circle under the target, chains round it, a rune band at the chest, a padlock. New, after Revchi's binding in the anime: four chains shoot out of the circle, wind tightly round the body and pull taut to the ground; the padlock snaps shut and jerks them tight. */
     static void chains(MagicMesh m, float t, float dur, float p) {
         if (t < 0 || t >= dur) return;
         float snap = 18, h = t - snap, end = smooth((t - dur + 11) / 11), left = 1 - end, kick = h < 0 ? 0 : clamp(1 - h / 9), tight = h < 0 ? 0 : ease(h / 2.5f), mid = 0.95f * p;
-        m.sign(SOFT, false, 0, 0.03f, 0, 0, 1, 0, 2.4f * p, 0, alpha(RUST, 0.6f * smooth(t / 6) * left));
-        m.sigil(SIGIL_SEAL, 0, 0.06f, 0, 0, 1, 0, (1.75f - 0.25f * tight) * p, t * 0.012f + 0.5f * tight, 0.03f, clamp(t / 10), end, GOLD, alpha(CREAM, 0.95f));
+        m.sign(SOFT, true, 0, 0.03f, 0, 0, 1, 0, 2.2f * p, 0, alpha(AMBER, 0.30f * smooth(t / 6) * left));
+        m.sigil(SIGIL_SEAL, 0, 0.06f, 0, 0, 1, 0, 1.9f * p, t * 0.02f, 0.02f, clamp(t / 10), end, GOLD, alpha(CREAM, 0.95f));
         for (int i = 0; i < 4; i++) chain(m, i, t, h, tight, left, p, mid);
         // the rune band closes in with them
-        float bandR = p * mix(mix(2.3f, 1.25f, smooth((t - 3) / 12)), 0.98f, tight) * (1 + 0.6f * end), y = mix(mid, 0.40f * p, tight) + 0.04f * p * sin(t * 0.08f);
-        TimeFlow.strip(m, RUNES_SEAL, true, 16, GOLD, AMBER, 0, y, 0, 0.10f * sin(t * 0.04f), 1, 0.10f * cos(t * 0.04f), bandR, bandR, 0, -t * 0.045f, Math.max(0.03f, smooth((t - 2) / 9)), 0.17f * p, 36, 0, left, 0.18f + 0.5f * kick);
+        float bandR = p * mix(1.12f, 0.92f, tight) * (1 + 0.15f * end), y = mid + 0.10f * p + 0.03f * p * sin(t * 0.08f);
+        TimeFlow.strip(m, RUNES_SEAL, true, 16, GOLD, AMBER, 0, y, 0, 0.10f * sin(t * 0.04f), 1, 0.10f * cos(t * 0.04f), bandR, bandR, 0, -t * 0.045f, Math.max(0.03f, smooth((t - 2) / 9)), 0.15f * p, 36, 0, 0.8f * left, 0.35f * kick);
         // the lock hangs in front of the chest, on the side you see
-        float ex = m.eye(0), ez = m.eye(2), l = Math.max(0.01f, len(ex, 0, ez)), out = mix(1.0f, 0.62f, tight) * p, in = ease((t - 9) / 6), swing = 0.16f * sin(t * 0.55f) * (kick + 0.12f);
-        if (t > 9 && end < 0.35f) { float x = ex / l * out, z = ez / l * out, ly = mid + 0.1f * p + 1.4f * p * (1 - in); lock(m, x, ly, z, 0.30f * p * (1 + 0.18f * kick), swing, h < 0 ? 1 : 1 - ease(h / 1.5f), smooth((t - 9) / 3), 0.35f + 0.65f * kick + 0.15f * sin(t * 0.25f)); m.halo(x, ly, z, 0.3f, 0.95f * p, alpha(AMBER, 0.45f * in + 0.5f * kick)); }
+        float ex = m.eye(0), ez = m.eye(2), l = Math.max(0.01f, len(ex, 0, ez)), out = mix(1.0f, 0.60f, tight) * p, in = ease((t - 9) / 6), swing = 0.16f * sin(t * 0.55f) * (kick + 0.12f);
+        if (t > 9 && end < 0.35f) { float x = ex / l * out, z = ez / l * out, ly = mid - 0.22f * p + 1.2f * p * (1 - in); lock(m, x, ly, z, 0.21f * p * (1 + 0.15f * kick), swing, h < 0 ? 1 : 1 - ease(h / 1.5f), smooth((t - 9) / 3), 0.35f + 0.65f * kick + 0.15f * sin(t * 0.25f)); m.halo(x, ly, z, 0.3f, 0.6f * p, alpha(AMBER, 0.3f * in + 0.4f * kick)); }
         if (h >= 0 && h < 11) {
-            float e = h / 11; m.wave(0, 0.12f, 0, 0, 1, 0, 3.0f * p, e, GOLD); m.wave(0, mid, 0, 0, 1, 0, 2.3f * p, clamp(e * 1.3f), CREAM); m.light(ex / l * out, mid, ez / l * out, 1.5f * p * kick, GOLD, kick); m.sign(CRACK, true, 0, 0.07f, 0, 0, 1, 0, 1.9f * p * ease(h / 3), 0.4f, alpha(GOLD, 1 - e));
-            sparks(m, ex / l * out, mid, ez / l * out, p, e, 26, 51);
+            float e = h / 11; ripple(m, 0, 0.08f, 0, 2.6f * p, e, GOLD); m.light(ex / l * out, mid - 0.2f * p, ez / l * out, 1.0f * p * kick, GOLD, 0.8f * kick);
+            sparks(m, ex / l * out, mid, ez / l * out, p, e, 18, 51);
         }
         for (int i = 0, n = m.some(14, 5); i < n; i++) { float k = frac(t * 0.022f + rnd(i, 1)), a = i * 2.4f + t * 0.02f, r = (0.5f + 0.9f * rnd(i, 2)) * p; m.streak(SPARK, true, cos(a) * r, 0.1f + 2.2f * p * k, sin(a) * r, 0, 0.16f, 0, 0.05f, alpha(AMBER, 0.4f * left * (1 - k)), alpha(CREAM, left * smooth(k * 6) * smooth((1 - k) * 4))); }
         if (end > 0) { float e = end; sparks(m, 0, mid, 0, p * 1.2f, e, 40, 77); m.light(0, mid, 0, 1.8f * p * (1 - e), GOLD, 0.8f * (1 - e)); }
@@ -35,26 +35,28 @@ final class SealFlow {
 
     /** One chain: out of its seal, across the air, one and a half times round the body, each at its own height and slant. */
     private static void chain(MagicMesh m, int i, float t, float h, float tight, float left, float p, float mid) {
-        float side = i % 2 == 0 ? 1 : -1, a0 = 0.7f + TAU * i / 4, sy = (i < 2 ? 1.9f : 0.75f) * p, dist = 2.5f * p, sx = cos(a0) * dist, sz = sin(a0) * dist, go = smooth((t - 5 - 0.9f * i) / 8);
-        m.sigil(SIGIL_SEAL, sx, sy, sz, -sx, (mid - sy) * 0.6f, -sz, 0.58f * p, side * t * 0.05f, 0.05f, clamp((t - 0.7f * i) / 6), 1 - left, GOLD, CREAM);
-        if (t > 3 + i && t < 12 + i) m.light(sx, sy, sz, 0.8f * p * clamp(1 - Math.abs(t - 6 - i) / 4), GOLD, 0.8f);
+        float side = i % 2 == 0 ? 1 : -1, a0 = 0.7f + TAU * i / 4, sy = 0.05f, dist = 1.62f * p, sx = cos(a0) * dist, sz = sin(a0) * dist, go = smooth((t - 5 - 0.9f * i) / 8);
+        if (t > 3 + i && t < 14 + i) m.light(sx, sy + 0.1f, sz, 0.5f * p * clamp(1 - Math.abs(t - 7 - i) / 5), GOLD, 0.7f);
         if (go <= 0.02f) return;
-        int n = 44, last = Math.max(2, Math.round(n * go)); float r = p * mix(0.74f, 0.47f, tight) * (1 + 0.04f * sin(t * 0.3f + i) * (1 - tight)), base = p * (0.45f + 0.36f * i), slant = p * 0.20f * side, length = 0; float sag = 0.22f * p * (1 - tight), shake = h >= 0 ? 0.05f * p * clamp(1 - h / 7) : 0;
+        int n = 52, last = Math.max(2, Math.round(n * go)); float r = p * mix(0.66f, 0.43f, tight) * (1 + 0.04f * sin(t * 0.3f + i) * (1 - tight)), base = p * (0.72f + 0.15f * i), slant = p * 0.06f * side, length = 0; float sag = 0.14f * p * (1 - tight), shake = h >= 0 ? 0.05f * p * clamp(1 - h / 7) : 0;
         for (int q = 0; q <= n; q++) {
             float f = q / (float) n * go, x, y, z;
             if (f < 0.3f) { float g = f / 0.3f, s = smooth(g), tx = cos(a0 + side * 1.35f) * r, tz = sin(a0 + side * 1.35f) * r; x = mix(sx, tx, g); z = mix(sz, tz, g); y = mix(sy, base, g) - sag * 4 * g * (1 - g) + shake * sin(q * 2.1f + t * 4) * 4 * g * (1 - g); }
-            else { float g = (f - 0.3f) / 0.7f, a = a0 + side * (1.35f + TAU * 1.45f * g); x = cos(a) * r; z = sin(a) * r; y = base + slant * sin(a + i) + 0.30f * p * (g - 0.3f); }
-            X[q % 40] = x; if (q > 0) length += len(x - LX, y - LY, z - LZ); LX = x; LY = y; LZ = z; P[q * 3] = x; P[q * 3 + 1] = y; P[q * 3 + 2] = z;
+            else { float g = (f - 0.3f) / 0.7f, a = a0 + side * (1.35f + TAU * 1.9f * g); x = cos(a) * r; z = sin(a) * r; y = base + slant * sin(a + i) + 0.10f * p * (g - 0.3f); }
+            if (q > 0) length += len(x - LX, y - LY, z - LZ); LX = x; LY = y; LZ = z; P[q * 3] = x; P[q * 3 + 1] = y; P[q * 3 + 2] = z;
         }
-        float half = 0.075f * p, rep = Math.round(length / (3 * half)), run = frac(t * 0.045f + i * 0.25f);
+        float half = 0.062f * p, rep = Math.round(length / (3 * half)), run = frac(t * 0.045f + i * 0.25f);
         for (int o = 0; o < 2; o++) {
-            for (int q = 0; q <= n; q++) { float f = q / (float) n, pulse = clamp(1 - Math.abs(f - run * 1.2f) * 9); m.point(P[q * 3], P[q * 3 + 1], P[q * 3 + 2], half * (o == 0 ? 2.6f : 1), o == 0 ? alpha(AMBER, left * (0.28f + 0.5f * pulse + (h >= 0 ? 0.5f * clamp(1 - h / 9) : 0))) : alpha(blend(GOLD, WHITE, 0.3f + 0.7f * pulse), left)); }
+            for (int q = 0; q <= n; q++) { float f = q / (float) n, pulse = clamp(1 - Math.abs(f - run * 1.2f) * 9); m.point(P[q * 3], P[q * 3 + 1], P[q * 3 + 2], half * (o == 0 ? 2.6f : 1), o == 0 ? alpha(AMBER, left * (0.14f + 0.45f * pulse + (h >= 0 ? 0.5f * clamp(1 - h / 9) : 0))) : alpha(blend(GOLD, WHITE, 0.15f + 0.7f * pulse), left)); }
             m.ribbon(o == 0 ? SOFT : CHAIN, o == 0, o == 0 ? 0 : rep, o == 0 ? 0.5f : 0);
         }
         if (go < 1) { m.streak(SPARK, true, LX, LY, LZ, 0, 0.01f, 0, 0.2f * p, WHITE, WHITE); m.light(LX, LY, LZ, 0.45f * p, GOLD, 0.9f); }
     }
     private static float LX, LY, LZ;
-    private static final float[] P = new float[45 * 3];
+    private static final float[] P = new float[53 * 3];
+
+    /** A clean thin ring that runs out: no ragged edge. */
+    private static void ripple(MagicMesh m, float x, float y, float z, float r, float open, int argb) { float o = ease(open) * r, w = 0.10f * r * (1 - 0.5f * open); m.ring(0, Math.max(0.01f, o - w), alpha(argb, 0)); m.ring(0, o, alpha(argb, 0.9f * (1 - open))); m.ring(0, o + 0.35f * w, alpha(argb, 0)); TimeFlow.plain(m, true, x, y, z, 0, 1, 0, 48, EVEN); }
 
     /** Sparks of gold that spring from a point and fall. */
     private static void sparks(MagicMesh m, float x, float y, float z, float p, float e, int many, int salt) {
@@ -88,12 +90,10 @@ final class SealFlow {
     }
 
     // ------------------------------------------------------------------ Trinity Seal
-    /** Three great seals rise round the target, light runs between them, they rush together; on the hit they harden into a crystal with the seal in it, which bursts. */
+    /** As SEAL_TRINITY: three seal circles rise round the target, turn, come together and crystallise; clean rings run out, crystals fly. New: light runs between the circles while they charge, the crystal is a real see-through body that breaks. */
     static void trinity(MagicMesh m, float t, float dur, float p) {
         if (t < 0 || t >= dur) return;
         float hit = 24, h = t - hit, rise = ease(t / 8), conv = clamp((t - 10) / 13.5f), end = smooth((t - dur + 7) / 7), left = 1 - end, mid = 1.0f * p; conv = conv * conv * conv;
-        m.sign(SOFT, false, 0, 0.03f, 0, 0, 1, 0, 3.2f * p, 0, alpha(RUST, 0.6f * smooth(t / 6) * left));
-        m.sigil(SIGIL_SEAL, 0, 0.06f, 0, 0, 1, 0, 2.5f * p, -t * 0.02f, 0.02f, clamp(t / 9), end, AMBER, alpha(GOLD, 0.9f));
         float gone = h < 0 ? 1 : 1 - clamp(h / 2);
         if (gone > 0) {
             float r = mix(2.35f, 0.10f, conv) * p, spin = 0.5f + t * 0.03f + 2.2f * conv, y = mix(-0.6f, 1.25f, rise) * p * (1 - 0.2f * conv);
@@ -113,8 +113,7 @@ final class SealFlow {
         if (burst < 1) { crystal(m, 0, 0, 0, 0.98f * p, 2.75f * p * g, 0.3f, 1 - burst, t); for (int i = 0; i < 6; i++) { float a = TAU * i / 6 + 0.5f, q = ease((h - 0.35f * i) / 3); if (q > 0) crystal(m, cos(a) * 1.12f * p, 0, sin(a) * 1.12f * p, (0.20f + 0.10f * rnd(i, 4)) * p, (0.65f + 0.75f * rnd(i, 3)) * p * q, a, 1 - burst, t + 5 * i); } }
         m.sigil(SIGIL_SEAL, 0, mid * 1.15f, 0, m.eye(0), 0, m.eye(2), 0.62f * p * (1.5f - 0.5f * g), t * 0.02f, 0.02f, 1, clamp(burst + end * 0.5f), alpha(WHITE, left), alpha(GOLD, left));
         m.halo(0, mid, 0, 0.8f, 2.4f * p, alpha(AMBER, 0.5f * (1 - burst))); m.light(0, mid, 0, 3.4f * p * (1 - e) * (1 - e), GOLD, 1 - e);
-        if (h < 11) { float w = h / 11; m.wave(0, 0.12f, 0, 0, 1, 0, 4.3f * p, w, GOLD); m.wave(0, mid, 0, 0, 1, 0, 3.2f * p, clamp(w * 1.25f), CREAM); m.sign(CRACK, true, 0, 0.08f, 0, 0, 1, 0, 2.9f * p * ease(h / 3), 0.8f, alpha(GOLD, 1 - w)); sparks(m, 0, mid, 0, 1.7f * p, w, 40, 91); }
-        for (int q = 0; q <= 5 && e < 1; q++) { float f = q / 5f; m.ring(4.6f * p * f, p * (0.95f - 0.55f * f) * (1 - 0.4f * e), alpha(blend(CREAM, AMBER, f), (1 - e) * (1 - f) * 0.8f)); } if (e < 1) m.turned(FLAME, true, 0, 0.05f, 0, 0, 1, 0, 18, 3, 1.2f, -t * 0.12f, t * 0.03f, 0.3f, RIM);
+        if (h < 11) { float w = h / 11; ripple(m, 0, 0.07f, 0, 3.4f * p, w, GOLD); ripple(m, 0, mid, 0, 2.6f * p, clamp(w * 1.25f), CREAM); sparks(m, 0, mid, 0, 1.7f * p, w, 26, 91); }
         if (burst > 0) {
             float b = clamp((t - dur + 7) / 7); m.light(0, mid, 0, 2.2f * p * (1 - b), CREAM, 1 - b);
             for (int i = 0, n = m.some(34, 14); i < n; i++) { float a = i * 2.39996f, u = (i + 0.5f) / n, d = p * (0.7f + 1.7f * ease(b) * (0.5f + 0.7f * rnd(i, 61))), y = Math.max(0.05f, 2.6f * p * u + 0.4f * p * b - 2.2f * p * b * b * (0.4f + 0.6f * rnd(i, 62))), s = i + b * 7 * (0.5f + rnd(i, 63)), k = p * (0.16f + 0.2f * rnd(i, 64)); piece(m, cos(a) * d, y, sin(a) * d, s, k, i % 3 == 0 ? CREAM : GOLD, 1 - b * b); }
