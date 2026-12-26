@@ -121,3 +121,10 @@ ADMIN: `/multiverse gacha card <player> <card>`, `/skilltest`, `/multiverse gach
 WORST CASE COST: as every kit (one cast in 40 ticks per follower, 8 hits, 5 packets, no entity); no new code runs per tick.
 HONEST LIMITS: only the big move of each follower has an effect of its own; the other moves use effects the mod already has. Heals read higher than the table: the engine multiplies them by the rank (x1.5 for SUR, at most 60 percent), as for all SUR kits.
 Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial Dragon and Grace of the First Dawn can be summoned, each with 8 skills, 22 moves and new icons. Guards and plating now really give absorption hearts."
+
+### PAUSED by the owner on 2026-12-26, evening (said in the relics chat: only the grimoire work goes on). To do on return
+1. Commit `90c422dfa`: read server check 52005921161 and client pictures 52005921158 (glass ball, the five followers), show the pictures. The jar build and its tests were skipped by `[no-build]`, so 15 test classes have not run on it.
+2. Finish the props in `docs/owner/art/follower_rework/v3/magic/wip_props/` (README there), show before and after, then put them in.
+3. Hand over to the main chat for release.
+4. Open with the owner: the follower sounds; True Shape (Strength IV, 15 s).
+5. Later: own effects for the other moves of the five new kits; the 25 cards without models.
