@@ -58,7 +58,7 @@ final class GrimoireShots {
                 case 2 -> { ClientShot.shot(mc, n + "1_opening"); return 14; }
                 case 3 -> { ClientShot.shot(mc, n + "2_pages"); return 40; }
                 case 4 -> { ClientShot.shot(mc, n + "3_open"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); return 10; }
-                case 5 -> { ClientShot.shot(mc, n + "4_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(56); return 10; }
+                case 5 -> { ClientShot.shot(mc, n + "4_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); return 10; }
                 case 6 -> { ClientShot.shot(mc, n + "5_own_view"); GrimoireFloatClient.flip(id, false, spell(b, 1)); return 6; }
                 case 7 -> { ClientShot.shot(mc, n + "6_spell_change"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(36); GrimoireFloatClient.receive(id, ItemStack.EMPTY, ""); return 5; }
                 case 8 -> { ClientShot.shot(mc, n + "7_closing"); return 30; }
