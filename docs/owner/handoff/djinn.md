@@ -162,6 +162,7 @@ The owner said yes to "Film and previews". **Nothing here is in the mod or in a 
 | Zagan | bark plate, antlers, blossoms, cape of leaves | staff tapped once, roots climb, a bud opens into each piece | stands on an open flower, no wings | 2,586 (+13 x 54 for the repeated petal) | 1,492 |
 | Zepar | wine-red plate, bone horns, gong on belly and back | three strikes, each ring of sound leaves a layer | bat wings, a ring of sound at every beat | 1,890 | 1,364 |
 
+- Films and sheets: `docs/previews/djinn/preview_<id>.mp4` and `.jpg`.
 - Files: `tools/relics/djinn_blocky_<id>.py`, `tools/weaponkit/djinn_four.py`, `tools/blender/djinn/act_kit.py` and `act_<id>.py`, `new_look.py` (stills). Run `djinn_blocky.py <id> <set>`, `djinn_four.py <set>/weapons`, then `film.py -- <id> new <set> <out>`
   (PART / PARTS split the pictures over several processes). Needs the pip package `bpy` and, on a bare Linux machine, `libegl1`.
 - From the wiki: Amon's white cloth over back and arms and the third eye; Focalor's feathers, jewellery and marks under the eyes; Zepar's horns, bat wings and pot belly. Zagan's page has no written appearance: his look builds on the old set.
