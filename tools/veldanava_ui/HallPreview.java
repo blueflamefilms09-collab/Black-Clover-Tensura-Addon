@@ -23,6 +23,12 @@ public final class HallPreview {
     static HallModel model(String icons, int step) {
         HallModel m = new HallModel(); m.step = step; List<Skill> l = new ArrayList<>(); for (String s : SET[step]) { boolean g = s.startsWith("*"); String[] q = (g ? s.substring(1) : s).split("\\|"); File f = new File(icons, q[0] + ".png"); l.add(new Skill(l.size(), q[1], q[2], "icon:@" + (f.exists() ? f : new File(icons, "reaper.png")), g)); } m.skills = l; return m;
     }
+    /** -Dhall=host,kind shows another host with the lines of ICONS/<kind>.txt: picture|name|text|left corner. */
+    static HallModel other(String icons, HallModel m) {
+        String o = System.getProperty("hall"); if (o == null) return m; m.host = o.charAt(0) - '0'; m.kind = o.charAt(2) - '0'; if (m.kind == 0) return m; List<Skill> l = new ArrayList<>();
+        try { for (String s : java.nio.file.Files.readAllLines(new File(icons, m.kind + ".txt").toPath())) { String[] q = s.split("\\|"); l.add(new Skill(l.size(), q[1], q[2], "icon:@" + q[0], false, null, q[3])); } } catch (IOException e) { throw new RuntimeException(e); }
+        m.skills = l; return m;
+    }
     static HallPages pages(GachaPreview c, HallModel m) { HallPages p = new HallPages(c, m); p.k.left = -c.ox / c.s; p.k.top = -c.oy / c.s; p.k.right = 480 + c.ox / c.s; p.k.bottom = 270 + c.oy / c.s; return p; }
     /** The film: the pointer walks over the stands, rests on some, chooses the third and takes it. Seconds, x, y. */
     static final double[][] WAY = {{0, 240, 120}, {1.2, 240, 120}, {2.4, 60, 150}, {3.2, 60, 150}, {4.8, 420, 150}, {5.6, 420, 150}, {6.8, 100, 60}, {7.4, 100, 60}, {8.4, 146, 175}, {9.1, 146, 175}, {9.9, 194, 175}, {10.6, 194, 175}, {11.4, 240, 172}, {12.3, 240, 172}, {13.1, 334, 172}, {14.0, 334, 172}, {14.8, 240, 172}, {15.6, 240, 172}, {16.4, 240, 252}, {17.2, 240, 252}, {99, 240, 252}};
@@ -40,9 +46,9 @@ public final class HallPreview {
             @Override public void mesh(String t, float[] m, int n, int[] rgb) { if (show[0]) super.mesh(t, m, n, rgb); }
         };
         if (!film) {
-            HallPages p = pages(c, model(a[0], Integer.parseInt(a[5]))); show[0] = false; if (a.length <= 9) p.wake(99); p.draw(99); p.mx = Double.parseDouble(a[6]); p.my = Double.parseDouble(a[7]); p.m.pick = Integer.parseInt(a[8]); double end = a.length > 9 ? 99 + Double.parseDouble(a[9]) : 101.9; for (double t = 99; t < end; t += .05) p.draw(t); show[0] = true; c.quads = c.runs = 0; p.draw(end); write(c, w, h, a[2]); System.out.println(c.quads + " quads, " + c.runs + " draws"); System.exit(0);
+            HallPages p = pages(c, other(a[0], model(a[0], Integer.parseInt(a[5])))); show[0] = false; if (a.length <= 9) p.wake(99); p.draw(99); p.mx = Double.parseDouble(a[6]); p.my = Double.parseDouble(a[7]); p.m.pick = Integer.parseInt(a[8]); double end = a.length > 9 ? 99 + Double.parseDouble(a[9]) : 101.9; for (double t = 99; t < end; t += .05) p.draw(t); show[0] = true; c.quads = c.runs = 0; p.draw(end); write(c, w, h, a[2]); System.out.println(c.quads + " quads, " + c.runs + " draws"); System.exit(0);
         }
-        int first = Integer.parseInt(a[4]), end = Integer.parseInt(a[5]); double fps = Double.parseDouble(a[6]); HallPages p = pages(c, model(a[0], 3)); OutputStream out = new BufferedOutputStream(System.out, 1 << 20); byte[] b = new byte[w * h * 3];
+        int first = Integer.parseInt(a[4]), end = Integer.parseInt(a[5]); double fps = Double.parseDouble(a[6]); HallPages p = pages(c, other(a[0], model(a[0], 3))); OutputStream out = new BufferedOutputStream(System.out, 1 << 20); byte[] b = new byte[w * h * 3];
         int[] at = {0, -1}; p.life.cue = n -> { if (at[0] >= first) System.err.println("CUE " + at[0] / fps + " " + n); }; boolean gave = false;
         for (int f = 0; f < end; f++) { at[0] = f; show[0] = f >= first; at(p, f / fps); if (p.m.pick != at[1]) { at[1] = p.m.pick; if (at[1] >= 0) p.life.cue.accept("choose"); } if (p.given >= 0 != gave) { gave = !gave; if (gave) p.life.cue.accept("gift"); } p.draw(f / fps); if (f < first) continue; for (int i = 0; i < b.length; i++) b[i] = (byte) (int) c.px[i]; out.write(b); }
         out.flush(); System.exit(0);

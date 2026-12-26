@@ -12,3 +12,5 @@ Everything is modelled from cubes in Blender (`bpy` 5.x) by a script. The hall i
 `python3 ../sounds.py` makes the music and every sound.
 
 The skill icons are Tensura's and are not kept here; the game draws them from Tensura.
+
+Guests: `EMPTY=1 python3 hall.py <folder> front 2048 40`, `comp.py <folder>` (needs the back layer, sky.png and moon.png there too), then `guest.py <folder>` writes `guests.png`, `desk.png` and `guests.bin`. `java -Dhall=<host>,<kind> ... HallPreview` shows them (host 1 Miren, 2 Asta, 3 Noelle; kind 0 skills, 1 grimoires, 2 relics; the lines come from `ICONS/<kind>.txt`).

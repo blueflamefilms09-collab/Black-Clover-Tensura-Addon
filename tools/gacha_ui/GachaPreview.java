@@ -52,8 +52,8 @@ public class GachaPreview implements GachaCanvas {
             float d = (X[1] - X[0]) * (Y[2] - Y[0]) - (Y[1] - Y[0]) * (X[2] - X[0]); if (Math.abs(d) < 1e-6) continue;
             for (int y = (int) Math.max(0, Math.min(Y[0], Math.min(Y[1], Y[2]))); y <= Math.min(h - 1, Math.max(Y[0], Math.max(Y[1], Y[2]))); y++) for (int x = (int) Math.max(0, Math.min(X[0], Math.min(X[1], X[2]))); x <= Math.min(w - 1, Math.max(X[0], Math.max(X[1], X[2]))); x++) {
                 float l1 = ((x + .5f - X[0]) * (Y[2] - Y[0]) - (y + .5f - Y[0]) * (X[2] - X[0])) / d, l2 = ((X[1] - X[0]) * (y + .5f - Y[0]) - (Y[1] - Y[0]) * (x + .5f - X[0])) / d, l0 = 1 - l1 - l2; if (l0 < 0 || l1 < 0 || l2 < 0) continue;
-                float e = l0 * m[o[0] + 2] + l1 * m[o[1] + 2] + l2 * m[o[2] + 2]; if (e >= z[y * w + x]) continue; z[y * w + x] = e;
-                int p = q.p[Math.min(q.h - 1, (int) ((l0 * m[o[0] + 4] + l1 * m[o[1] + 4] + l2 * m[o[2] + 4]) * q.h)) * q.w + Math.min(q.w - 1, (int) ((l0 * m[o[0] + 3] + l1 * m[o[1] + 3] + l2 * m[o[2] + 3]) * q.w))], a = (y * w + x) * 3;
+                float e = l0 * m[o[0] + 2] + l1 * m[o[1] + 2] + l2 * m[o[2] + 2]; if (e >= z[y * w + x]) continue;
+                int p = q.p[Math.min(q.h - 1, (int) ((l0 * m[o[0] + 4] + l1 * m[o[1] + 4] + l2 * m[o[2] + 4]) * q.h)) * q.w + Math.min(q.w - 1, (int) ((l0 * m[o[0] + 3] + l1 * m[o[1] + 3] + l2 * m[o[2] + 3]) * q.w))], a = (y * w + x) * 3; if (p >>> 24 == 0) continue; z[y * w + x] = e;
                 px[a] = (p >> 16 & 255) * (rgb[i] >> 16 & 255) / 255f; px[a + 1] = (p >> 8 & 255) * (rgb[i] >> 8 & 255) / 255f; px[a + 2] = (p & 255) * (rgb[i] & 255) / 255f;
             }
         }

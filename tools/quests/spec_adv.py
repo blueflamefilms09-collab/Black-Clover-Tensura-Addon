@@ -410,6 +410,8 @@ add(du + "mega_sector_3", du + "mega_sector", "Three Sectors Deep", "Clear three
     ev("mega.sector_cleared", 3), frame="challenge", xp=300)
 add(du + "mega_crucible", du + "mega_sector", "The Crucible of Choice", "Take a relic from a Crucible. Only one can be taken, and the dungeon answers.",
     "anime_multiverse:relic_pedestal", ev("mega.crucible_choice"), frame="challenge", xp=300)
+add(du + "hall_relic", du + "mega_crucible", "They Kept a Stand for You", "\"Not giving up is my magic! So take the one you will never let go of!\" - Asta. Choose a relic of the dungeon in the hall.",
+    "anime_multiverse:relic_pedestal", ev("hall.relic"), frame="goal", xp=100)
 # 1.55.0: the bidirectional Mega-Dungeon (Floor 0, the two roads, the System, standard gear); appended after the older ones so nothing existing changes
 add(du + "mega_hub", du + "mega", "Floor 0", "Arrive in the Sanctuary Hub: a safe place to build, and the start of both roads.",
     "minecraft:grass_block", ev("mega.hub"), xp=15)

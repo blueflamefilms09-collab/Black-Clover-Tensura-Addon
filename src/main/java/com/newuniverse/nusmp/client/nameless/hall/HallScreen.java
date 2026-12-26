@@ -2,10 +2,18 @@ package com.newuniverse.nusmp.client.nameless.hall;
 
 import com.newuniverse.nusmp.arc.nameless.NamelessLoot;
 import com.newuniverse.nusmp.arc.nameless.NamelessNet;
+import com.newuniverse.nusmp.blackclover.GrimoireCover;
+import com.newuniverse.nusmp.blackclover.GrimoireItem;
+import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.client.gacha.GachaStarConfig;
 import com.newuniverse.nusmp.client.gacha.menu.GachaMenuCanvas;
 import com.newuniverse.nusmp.client.gacha.menu.GachaSounds;
 import com.newuniverse.nusmp.client.ui.art.ArtInk;
+import com.newuniverse.nusmp.hall.HallNet;
+import com.newuniverse.nusmp.hall.HallRules;
+import com.newuniverse.nusmp.relics.RelicCatalog;
+import com.newuniverse.nusmp.relics.RelicDef;
+import com.newuniverse.nusmp.relics.Relics;
 import io.github.manasmods.manascore.skill.api.ManasSkill;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
 import net.minecraft.client.Minecraft;
@@ -32,11 +40,23 @@ public final class HallScreen extends Screen {
     private double askedAt = -9;
     private int over;
 
-    public HallScreen(NamelessNet.Offer o) {
+    public HallScreen(NamelessNet.Offer o) { this(o.host(), HallModel.SKILLS); take(o); }
+    /** Grimoires or relics: the ids of {@link HallNet.Offer}, shown as the real items. */
+    public HallScreen(HallNet.Offer o) {
+        this(o.host(), o.kind()); List<HallModel.Skill> l = new ArrayList<>();
+        for (int i = 0; i < o.ids().size(); i++) { HallModel.Skill s = o.kind() == HallModel.RELICS ? relic(i, o.ids().get(i), o.sides().get(i)) : grimoire(i, o.ids().get(i), o.sides().get(i)); if (s != null) l.add(s); }
+        m.skills = List.copyOf(l);
+    }
+    private static HallModel.Skill relic(int i, String id, String side) { RelicDef d = Relics.byId(id); return d == null ? null : new HallModel.Skill(i, d.cardName(), d.grade().label() + ". " + d.desc(), "", false, RelicCatalog.newStack(d), side.isEmpty() ? null : side); }
+    private static HallModel.Skill grimoire(int i, String id, String side) {
+        int c = id.indexOf(':'); MagicType g; try { g = MagicType.valueOf(id.substring(c + 1)); } catch (IllegalArgumentException e) { return null; }
+        GrimoireCover v = GrimoireCover.byName(id.substring(0, Math.max(0, c)), 3); return new HallModel.Skill(i, v.displayName(), g.displayName() + ". " + v.lore, "", false, GrimoireItem.createUnbound(v, g, null), side.isEmpty() ? null : side);
+    }
+    private HallScreen(int host, int kind) {
         super(Component.translatableWithFallback(HallModel.Word.TITLE.key(), HallModel.Word.TITLE.english));
         for (HallModel.Word w : HallModel.Word.values()) m.words.put(w, Language.getInstance().getOrDefault(w.key(), w.english));
         pages.life.cue = n -> cue(n, n.equals("tap") || n.equals("candle") ? .9f + .2f * (float) Math.random() : 1); m.music = GachaStarConfig.hallMusic(); m.sounds = GachaStarConfig.hallSounds();
-        take(o);
+        m.host = host; m.kind = kind;
     }
 
     private static double now() { return System.nanoTime() / 1e9; }
@@ -49,6 +69,11 @@ public final class HallScreen extends Screen {
         else if (mine) { next = o; pages.given = now(); cue("gift", 1); }
         else if (o.pending() <= 0) onClose();
         else { boolean no = c != null && asked; take(o); if (no) { for (int i = 0; i < m.skills.size(); i++) if (m.skills.get(i).index() == c.index()) m.pick = i; m.refused = m.pick >= 0; cue("refuse", 1); } }
+    }
+    /** The server's answer about grimoires and relics: given, not now, or over (somebody of the team was faster). */
+    public void update(HallNet.Offer o) {
+        askedAt = -9; if (pages.given >= 0) return;
+        if (o.answer() >= 0 && m.chosen() != null && m.chosen().index() == o.answer()) { pages.given = now(); cue("gift", 1); } else if (o.answer() == HallRules.NO) { m.refused = m.pick >= 0; cue("refuse", 1); } else onClose();
     }
     private void take(NamelessNet.Offer o) {
         List<HallModel.Skill> l = new ArrayList<>(); int n = o.skills().length;
@@ -101,5 +126,5 @@ public final class HallScreen extends Screen {
     }
     private void choose(int i) { if (pages.given < 0 && i != m.pick) { m.pick = i; m.refused = false; cue("choose", 1); } }
     /** One ask at a time: the next one waits for the answer, or a second. */
-    private void ask() { if (pages.given < 0 && m.chosen() != null && now() - askedAt > 1) { askedAt = now(); PacketDistributor.sendToServer(new NamelessNet.Pick(m.chosen().index())); } }
+    private void ask() { if (pages.given < 0 && m.chosen() != null && now() - askedAt > 1) { askedAt = now(); PacketDistributor.sendToServer(m.kind == HallModel.SKILLS ? new NamelessNet.Pick(m.chosen().index()) : new HallNet.Pick(m.chosen().index())); } }
 }

@@ -41,6 +41,11 @@ public final class MenuCommand {
     static final List<String> CLIENT = List.of("hub", "codex", "wiki", "compat", "engravings", "kingdoms", "status", "beasts", "gacha_pool", "summoner", "weapon_book", "order_wheel", "order_book", "system_edit", "system_stats", "gui_size", "gui_move");
     static final Map<String, Consumer<ServerPlayer>> SERVER = new TreeMap<>(Map.ofEntries(
             Map.entry("veldanava", p -> { NamelessReward.grant(p, 1, 3, true); NamelessReward.offer(p); }),
+            Map.entry("hall_miren", p -> { NamelessReward.grant(p, 1, 1, false); NamelessReward.offer(p, 1); }),
+            Map.entry("hall_asta", p -> { NamelessReward.grant(p, 1, 2, false); NamelessReward.offer(p, 2); }),
+            Map.entry("hall_noelle", p -> { NamelessReward.grant(p, 1, 0, true); NamelessReward.offer(p, 3); }),
+            Map.entry("hall_grimoires", p -> com.newuniverse.nusmp.hall.HallServer.openGrimoires(p, com.newuniverse.nusmp.hall.HallServer.next(), true)),
+            Map.entry("hall_relics", com.newuniverse.nusmp.hall.HallServer::testRelics),
             Map.entry("gacha", p -> com.newuniverse.nusmp.gacha.GachaService.sendView(p, true)),
             Map.entry("soul_forge", p -> com.newuniverse.nusmp.skill.SoulForgeMenu.open(p, p.blockPosition())),
             Map.entry("meditation", com.newuniverse.nusmp.attune.AttuneService::open),

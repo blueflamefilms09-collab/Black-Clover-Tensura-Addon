@@ -12,7 +12,7 @@ final class HallPages {
     static final int NOTHING = 0, SKILL = 1, TAKE = 2, MUSIC = 3, SOUNDS = 4;
     /** Seconds the skill takes to come down to the player. */
     static final double GIFT = 1.9;
-    private static final Sheet LIGHT = new Sheet("veldanava_menu/light", 264, 128), HALL = new Sheet("veldanava_menu/hall", 512, 288), FRONT = new Sheet("veldanava_menu/front", 512, 288);
+    private static final Sheet LIGHT = new Sheet("veldanava_menu/light", 264, 128), HALL = new Sheet("veldanava_menu/hall", 512, 288), FRONT = new Sheet("veldanava_menu/front", 512, 288), DESK = new Sheet("veldanava_menu/desk", 132, 110);
     private static final int[] ORB = {0, 0, 128, 128}, SPARK = {128, 0, 128, 128};
     private static final int WHITE = 0xE8ECF6, GOLD = 0xFFD67A, GREY = 0xA0A8BE, SKY = 0x96CDFF;
     private static final int[] STEP = {0xD6DEEC, 0x78C8FF, 0xBE82FF, 0xFF7846, 0xFF3838};
@@ -77,29 +77,34 @@ final class HallPages {
         if (opened != opened) opened = t; if (shown != m.skills) { standsAt = shown == null ? Math.min(t, opened) + (t - opened < HallLife.BOOT ? 2.35 : -9) : t; shown = m.skills; }
         if ((mx != lx || my != ly) && last >= 0) moved = t; lx = mx; ly = my; float dt = last < 0 ? 9 : (float) Math.min(.1, t - last); last = t;
         int n = m.skills.size(), under = hit(); float gift = given < 0 ? 0 : (float) (t - given); double since = t - opened;
-        life.step(since, given >= 0); if (rising < .05 && t - standsAt >= .05 && t - standsAt < 1) life.cue.accept("stand"); rising = t - standsAt; int room = mix(0x000000, 0xFFFFFF, life.room);
+        life.guest = m.guest() != null; life.step(since, given >= 0); if (rising < .05 && t - standsAt >= .05 && t - standsAt < 1) life.cue.accept("stand"); rising = t - standsAt; int room = mix(0x000000, 0xFFFFFF, life.room);
         scene.zoom = Math.max(1, Math.max((k.right - k.left) / 512, (k.bottom - k.top) / 288)); float z = scene.zoom;
         rect(k.left, k.top, k.right - k.left, k.bottom - k.top, 0x04050A, 1); k.pic(HALL, false, 240 - 256 * z, 135 - 144 * z, 512 * z, 288 * z, 0, 0, 512, 288, room, 1); sky(t);
-        scene.wings(life, life.room); k.pic(FRONT, false, 240 - 256 * z, 135 - 144 * z, 512 * z, 288 * z, 0, 0, 512, 288, room, 1); fog(t);
-        candles(t, since);
-        for (int i = 0; i < n; i++) { scene.project(standX(i, n), HallScene.SY, 0, at); k.pic(LIGHT, false, at[0] - 40 * z, at[1] - 9 * z, 80 * z, 18 * z, 0, 0, 128, 128, 0x000000, .95f * HallLife.stand(t - standsAt, i)); }
+        String guest = m.guest(); if (guest == null) { scene.wings(life, life.room); front(0, 0, 512, 288, room); fog(t); }
         // where he looks: the pointer; when it rests for a while, the chosen skill; else the player
         double tx = 240, ty = 150;
         if (given >= 0) { tx = gift < .9 ? plateX(Math.max(0, m.pick), Math.max(1, n)) : 240; ty = gift < .9 ? 170 : 250; } else if (t - moved < 3.5 && mx >= k.left) { tx = mx; ty = my; } else if (m.chosen() != null) { tx = plateX(m.pick, n); ty = 175; }
         float nod = given < 0 ? 0 : gift < .5 ? smooth(gift * 2) * .4f : gift < 1.3 ? .4f + .6f * smooth((gift - .5f) * 1.6f) : 1 - smooth((gift - 1.3f) * 1.7f);
         scene.look(t, tx, ty, nod, dt > 5); double b = t % 5.3; boolean blink = life.shut || since > HallLife.BOOT && (b > 5.12 || t % 13.7 > 13.55);
-        scene.begin(); scene.dragon(t, blink, life); if (life.gust) scene.dust(); scene.smoke(t, life);
+        if (guest != null) { scene.begin(); scene.guest(guest, t, blink, life); scene.endGuest(); front(0, 0, 512, 118, room); front(0, 118, 190, 110, room); front(322, 118, 190, 110, room); front(0, 228, 512, 60, room); k.pic(DESK, false, 240 - 66 * z, 135 - 26 * z, 132 * z, 110 * z, 0, 0, 132, 110, room, 1); fog(t); }
+        candles(t, since);
+        for (int i = 0; i < n; i++) { scene.project(standX(i, n), HallScene.SY, 0, at); k.pic(LIGHT, false, at[0] - 40 * z, at[1] - 9 * z, 80 * z, 18 * z, 0, 0, 128, 128, 0x000000, .95f * HallLife.stand(t - standsAt, i)); }
+        scene.begin(); if (guest != null) { scene.guestArms(guest, t, life, nod); scene.endGuest(); } else { scene.dragon(t, blink, life); if (life.gust) scene.dust(); scene.smoke(t, life); }
         for (int i = 0; i < n; i++) {
             float want = i == m.pick ? 1 : under == SKILL * 1000 + i ? .45f : 0; warm[i & 7] += (want - warm[i & 7]) * (1 - (float) Math.exp(-dt * 9)); float w = warm[i & 7];
             float up = HallLife.stand(t - standsAt, i); if (up > .01f) scene.stand(standX(i, n), m.skills.get(i).great(), lift(i, t), 4.4 * (1 - up), mix(0xAEB6C8, 0xFFF4DE, w));
         }
         scene.end();
-        if (!blink) for (int s = -1; s <= 1; s += 2) if (scene.eye(s, at)) orb(at[0], at[1], (7 + 5 * nod + 9 * (1 - life.room)) * z, 0xFFA030, life.eyes * (.30f + .06f * sin(t * 2.3) + .5f * nod + .6f * (1 - life.room)));
+        if (!blink && guest == null) for (int s = -1; s <= 1; s += 2) if (scene.eye(s, at)) orb(at[0], at[1], (7 + 5 * nod + 9 * (1 - life.room)) * z, 0xFFA030, life.eyes * (.30f + .06f * sin(t * 2.3) + .5f * nod + .6f * (1 - life.room)));
         smoke();
         for (int i = 0; i < n; i++) icon(i, n, t, gift);
         motes(t); k.alpha = life.words; shade(); words(t, under, gift); k.alpha = smooth((float) ((since - .4) / .6)); button(0, NOTE, m.music, under == MUSIC * 1000); button(1, SPEAKER, m.sounds, under == SOUNDS * 1000);
         k.alpha = 1;
     }
+    /** A piece of the hall's front half, in the picture's own units. */
+    private void front(int x, int y, int w, int h, int room) { float z = scene.zoom; k.pic(FRONT, false, 240 + (x - 256) * z, 135 + (y - 144) * z, w * z, h * z, x, y, w, h, room, 1); }
+    /** What the stand carries: an icon, or the real item (which cannot fade, so it shrinks). */
+    private void show(Skill s, float x, float y, float size, int tint, float a) { if (s.item() == null) k.icon(s.icon(), x, y, size, tint, a); else if (a > .02f) c.item(s.item(), x, y, size * Math.min(1, .35f + .65f * a)); }
     private float lift(int i, double t) { float w = warm[i & 7]; return .13f * w + .035f * w * sin(t * 2.2); }
 
     /** Behind his wings: stars that twinkle, thin clouds before the moon, now and then a falling star. */
@@ -127,13 +132,13 @@ final class HallPages {
     private void icon(int i, int n, double t, float gift) {
         Skill s = m.skills.get(i); float up = HallLife.stand(t - standsAt, i); if (up <= .01f) return; double x = standX(i, n), y = 3.02 + lift(i, t) - 4.4 * (1 - up); float w = warm[i & 7]; boolean mine = given >= 0 && i == m.pick;
         scene.project(x, HallScene.SY - .3, y, at); float cx = at[0], cy = at[1], r = (float) (.6 * 240 / .72 / at[2] * scene.zoom);
-        if (!mine) { k.icon(s.icon(), cx, cy, 2 * r, mix(0xB4BACA, 0xFFFFFF, Math.max(w, s.great() ? .5f : 0)), (given >= 0 ? 1 - .5f * smooth(gift * 2) : 1) * up); }
+        if (!mine) { show(s, cx, cy, 2 * r, mix(0xB4BACA, 0xFFFFFF, Math.max(w, s.great() ? .5f : 0)), (given >= 0 ? 1 - .5f * smooth(gift * 2) : 1) * up); }
         int hot = s.great() ? 0x6EB4FF : 0xFFB450; orb(cx, cy, r * 2.5f, hot, .42f * w); orb(cx, cy + r * 3.1f, r * 2.2f, hot, .30f * w);
         if (w > .3f && given < 0) for (int j = 0; j < 5; j++) { float q = frac(t * .4 + j * .2 + i * .37); spark(cx + (frac(j * .618) - .5f) * r * 2.8f, cy + r * 1.4f - q * r * 3.2f, 2.4f, hot, w * sin(q * Math.PI)); }
         if (!mine) return;                                                 // the gift: the picture leaves its frame and comes to the player
         float q = smooth((gift - .25f) / 1.1f), big = r * (1 + 1.1f * q), X = cx + (240 - cx) * q, Y = cy + (k.bottom - 74 - cy) * q - 34 * sin(q * Math.PI), out = 1 - smooth((gift - 1.45f) / .4f);
         orb(X, Y, big * 2.6f, hot, .75f * out); if (!calm) { float f = smooth(gift * 5) * (1 - smooth((gift - .2f) * 2)); orb(cx, cy, 70, 0xFFE8B0, .8f * f); }
-        k.icon(s.icon(), X, Y, 2 * big, 0xFFFFFF, out); for (int j = 0; j < 14; j++) { float a = j * TAU / 14 + (float) t * .7f, d = big * (1.2f + .9f * frac(gift * .9 + j * .27)); spark(X + cos(a) * d, Y + sin(a) * d, 3.2f, j % 2 == 0 ? hot : 0xFFFFFF, out * smooth(gift * 2)); }
+        show(s, X, Y, 2 * big, 0xFFFFFF, out); for (int j = 0; j < 14; j++) { float a = j * TAU / 14 + (float) t * .7f, d = big * (1.2f + .9f * frac(gift * .9 + j * .27)); spark(X + cos(a) * d, Y + sin(a) * d, 3.2f, j % 2 == 0 ? hot : 0xFFFFFF, out * smooth(gift * 2)); }
     }
     private static final float[] DUST = new float[30 * 4];
     static { var r = new java.util.Random(5); for (int i = 0; i < DUST.length; i++) DUST[i] = r.nextFloat(); }
@@ -159,20 +164,26 @@ final class HallPages {
         for (int i = 0; i < n; i++) {
             k.alpha = was * off * HallLife.stand(t - standsAt, i); Skill s = m.skills.get(i); float x = plateX(i, n), on = warm[i & 7]; int ink = mix(s.great() ? SKY : WHITE, GOLD, i == m.pick ? 1 : 0); String[] q = two(s.name(), w - 9); float h = n > 3 ? 21 : 13.5f;
             plate(x, y, w, h, on); if (q.length == 1) say(q[0], x, y, 9, ink, 0, 1, w - 8); else { say(q[0], x, y - 4, 9, ink, 0, 1, w - 8); say(q[1], x, y + 4.2f, 9, ink, 0, 1, w - 8); }
-            if (s.great()) say(m.say(Word.GREAT), x, 135 - 2 * scene.zoom, 9, SKY, 0, .8f + .2f * sin(t * 2.4), 80);
+            if (s.great()) { float gy = 135 - 2 * scene.zoom; k.pic(LIGHT, false, x - 48, gy - 11, 96, 22, 0, 0, 128, 128, 0x05070E, .85f); say(m.say(Word.GREAT), x, gy, 10, mix(0xBFE2FF, 0xFFFFFF, .5f + .5f * sin(t * 2.4)), 0, 1, 90); }
         }
-        k.alpha = was * off; Skill p = m.chosen(), look = under / 1000 == SKILL ? m.skills.get(under % 1000) : p; boolean no = m.refused && look != null && look == p; say(look == null ? m.say(Word.ASK) : no ? m.say(Word.REFUSED) : look.text(), 240, textY(), 9, look == null ? GREY : no ? 0xFF8A6A : WHITE, 0, 1, 300);
+        k.alpha = was * off; Skill p = m.chosen(), look = under / 1000 == SKILL ? m.skills.get(under % 1000) : p; boolean no = m.refused && look != null && look == p; String about = look == null ? m.say(m.ask()) : no ? m.say(m.no()) : look.text(); int ink = look == null ? GREY : no ? 0xFF8A6A : WHITE;
+        String[] lines = m.kind == HallModel.SKILLS || k.width(about, 9) <= 300 ? new String[]{about} : half(about); for (int i = 0; i < lines.length; i++) say(lines[i], 240, textY() + (lines.length == 1 ? 0 : i == 0 ? -4.4f : 4.4f), 9, ink, 0, 1, 300);
         if (p != null) { float hot = under == TAKE * 1000 ? 1 : 0; if (hot > 0) k.pic(LIGHT, true, 240 - 60, k.bottom - 36, 120, 37, 0, 0, 128, 128, 0xFFB450, .5f); plate(240, k.bottom - 17.5f, 76, 17, 1); say(m.say(Word.TAKE), 240, k.bottom - 17.5f, 12, mix(GOLD, 0xFFF6DC, hot), 0, 1, 66); }
-        float x = k.left + 15; int step = Math.max(0, Math.min(4, m.step)); String name = m.say(HallModel.STEP[step]);
+        float x = k.left + 15; if (m.kind != HallModel.SKILLS) { if (look != null && look.side() != null) { say(m.say(m.kind == HallModel.RELICS ? Word.ROAD : Word.KINGDOM), x, k.bottom - 28.5f, 9, GREY, -1, 1, 130); say(look.side(), x, k.bottom - 16.5f, 12, m.kind == HallModel.RELICS ? SKY : GOLD, -1, 1, 130); } } else difficulty(x);
+        say(m.picks > 1 ? m.say(Word.MORE, m.picks) : m.say(m.choose()), k.right - 15, k.bottom - 28.5f, 9, WHITE, 1, 1, 130); say(m.say(Word.LATER), k.right - 15, k.bottom - 16.5f, 9, GREY, 1, 1, 130);
+        k.alpha = was; if (given >= 0 && p != null) { float a = smooth((gift - .7f) * 3) * (1 - smooth((gift - 1.6f) / .3f)); say(m.say(Word.YOURS, p.name()), 240, k.bottom - 24, 14, GOLD, 0, a, 300); }
+    }
+    private void difficulty(float x) {
+        int step = Math.max(0, Math.min(4, m.step)); String name = m.say(HallModel.STEP[step]);
         say(m.say(Word.DIFFICULTY), x, k.bottom - 28.5f, 9, GREY, -1, 1, 130); say(name, x, k.bottom - 16.5f, 12, STEP[step], -1, 1, 90); x += Math.min(90, k.width(name, 12)) + 8;
         for (int i = 0; i < 5; i++) for (int e = 1; e >= 0; e--) { float r = (e + 3) * P; for (int j = -3 - e; j <= 3 + e; j++) { float half = (3 + e - Math.abs(j) + .5f) * P; rect(x + i * 8.25f - half + 3, k.bottom - 16.5f + (j - .5f) * P, 2 * half, P, e == 1 ? 0x0A0A10 : i <= step ? STEP[step] : 0x343846, 1); } }
-        say(m.picks > 1 ? m.say(Word.MORE, m.picks) : m.say(Word.CHOOSE), k.right - 15, k.bottom - 28.5f, 9, WHITE, 1, 1, 130); say(m.say(Word.LATER), k.right - 15, k.bottom - 16.5f, 9, GREY, 1, 1, 130);
-        k.alpha = was; if (given >= 0 && p != null) { float a = smooth((gift - .7f) * 3) * (1 - smooth((gift - 1.6f) / .3f)); say(m.say(Word.YOURS, p.name()), 240, k.bottom - 24, 14, GOLD, 0, a, 300); }
+    }
+    private static String[] half(String s) {
+        int best = -1; for (int i = 0; i < s.length(); i++) if (s.charAt(i) == ' ' && (best < 0 || Math.abs(i - s.length() / 2) < Math.abs(best - s.length() / 2))) best = i;
+        return best < 0 ? new String[]{s} : new String[]{s.substring(0, best), s.substring(best + 1)};
     }
     /** A long name in two lines, cut at the space nearest to its middle. */
     private String[] two(String s, float room) {
-        if (m.skills.size() < 4 || k.width(s, 9) <= room || s.indexOf(' ') < 0) return new String[]{s};
-        int best = -1; for (int i = 0; i < s.length(); i++) if (s.charAt(i) == ' ' && (best < 0 || Math.abs(i - s.length() / 2) < Math.abs(best - s.length() / 2))) best = i;
-        return new String[]{s.substring(0, best), s.substring(best + 1)};
+        return m.skills.size() < 4 || k.width(s, 9) <= room ? new String[]{s} : half(s);
     }
 }

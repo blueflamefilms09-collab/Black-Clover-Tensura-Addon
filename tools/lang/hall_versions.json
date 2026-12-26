@@ -1,0 +1,15 @@
+{
+ "anime_multiverse.veldanava.choose_grimoire": "Choose 1 grimoire",
+ "anime_multiverse.veldanava.choose_relic": "Choose 1 relic",
+ "anime_multiverse.veldanava.ask_grimoire": "Look at the grimoires, then choose one.",
+ "anime_multiverse.veldanava.ask_relic": "Look at the relics, then choose one. Your team takes only one.",
+ "anime_multiverse.veldanava.no_grimoire": "This grimoire does not answer you. Choose another one.",
+ "anime_multiverse.veldanava.no_relic": "You cannot take this relic now.",
+ "anime_multiverse.veldanava.kingdom": "Its kingdom",
+ "anime_multiverse.veldanava.road": "The next ten floors",
+ "message.anime_multiverse.hall.prompt": "Open the hall to choose your relic",
+ "message.anime_multiverse.hall.hover": "Click here, or touch a pedestal",
+ "message.anime_multiverse.hall.nothing": "Nothing waits for you in the hall right now.",
+ "advancement.anime_multiverse.dungeon.hall_relic.title": "They Kept a Stand for You",
+ "advancement.anime_multiverse.dungeon.hall_relic.desc": "\"Not giving up is my magic! So take the one you will never let go of!\" - Asta. Choose a relic of the dungeon in the hall."
+}

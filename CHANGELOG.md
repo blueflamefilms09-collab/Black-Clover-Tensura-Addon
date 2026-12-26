@@ -1,5 +1,18 @@
 # Changelog
 
+## 7.52.0: The hall has guests
+
+- **NEW:** Miren, Asta and Noelle can wait in Veldanava's hall instead of the dragon. They stand behind the stone table with their hands on it, greet you with a wave, follow your pointer with their head, blink, tap the table, look up at the moon, stretch, and their hair moves. Miren's cards float around her.
+- **NEW:** the hall can offer relics and grimoires, not only skills. Relics show the road they lead to, grimoires their kingdom and magic.
+- **NEW:** the relic vaults of the dungeon use the hall. When a vault shows its relics, everybody inside gets a line in chat, "Open the hall to choose your relic"; touching a pedestal opens the same hall. Which of the four waits there depends on the vault.
+- **NEW:** advancement "They Kept a Stand for You" (dungeon tab): choose a relic in the hall.
+- **REPLACED:** touching a vault's pedestal took its relic at once; now it opens the hall. `relicHall = false` in `anime_multiverse/labyrinth-mega-theme-server.toml` brings the old way back.
+- **KEPT:** the vault's rules: one relic per vault for the whole team, the first choice counts, the others crumble, the catastrophe, the next road. The dragon and his skills after Nameless are the same.
+- **FIXED:** "Great fight!" was too dark to read. The dragon stands a little lower, so his horns are not cut off when he looks up.
+- **ADMIN:** `/multiverse menu hall_miren`, `hall_asta`, `hall_noelle` (skills, really given), `hall_grimoires`, `hall_relics` (a look only, nothing is given, a different host each time); `/multiverse hall_grimoires <players> [veldanava|miren|asta|noelle]` opens the hall with three grimoires and gives the chosen one. Players: `/anime_multiverse_hall` (what the chat line runs).
+- **COST:** one packet of about 200 bytes when a hall opens, one per choice; one small entry per player who has it open; nothing per tick. On the looking player's computer at most about 2,000 squares a frame with a guest, less than with the dragon.
+- **CAVEAT:** grimoires are not handed out anywhere in play yet; the owner decides where. The three guests are the approved skins and models, cut into moving parts by a script. A whole team in one vault was not tested with real players.
+
 ## 7.51.0: Veldanava's hall comes alive
 
 - **NEW:** the hall boots up. It starts dark, two eyes open, the candles light one by one, he raises his head and beats his wings open, then the stands rise. 3.7 seconds; a click or any key skips it.

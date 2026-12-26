@@ -27,6 +27,9 @@ final class HallLife {
     final float[] claw = new float[6];
     float lift, late, fold, nod, tilt, jaw, blow;
     boolean shut;
+    /** A guest (Miren, Asta, Noelle) instead of the dragon: no wings, smoke or sneezes; both arms up 0 to 1, the right hand waving 0 to 1, the hair in the wind in degrees. */
+    boolean guest;
+    float up, wave, hair;
     private double before = -1;
 
     private static float bump(double x) { return x <= 0 || x >= 1 ? 0 : sin(x * Math.PI); }
@@ -57,8 +60,15 @@ final class HallLife {
             default -> { }
         }
         lift = 2.2f * sin(t * 1.15 - .5) + beat(t) + stir - 42 * (1 - wings); late = 3.4f * sin(t * 1.15 - 1.1) + 1.25f * beat(t - .13) + stirLate - 58 * (1 - wings); fold = 5 + 2.5f * sin(t * .5) + 74 * (1 - wings);
-        if (at(t, .3)) cue.accept("rumble"); for (int i = 0; i < 3; i++) if (at(t, .85 + .24 * i)) cue.accept("candle"); gust = at(t, 1.75) || at(t, 2.95); if (gust) cue.accept("wing"); if (at(t, 2.35)) cue.accept("breath");
-        if (what >= 0) { double s = t - q * LENGTH[what]; if (what == TAP) { for (int r = 0; r < 3; r++) for (int k = 0; k < 3; k++) if (at(t, s + LENGTH[TAP] * (r + .42 + k * .17) / 3.4)) cue.accept("tap"); } else if (what == SNEEZE && at(t, s + LENGTH[SNEEZE] * .43)) cue.accept("sneeze"); else if (what == FLUTTER && at(t, s + .1)) cue.accept("flutter"); else if (what == YAWN && at(t, s + .5)) cue.accept("breath"); }
+        if (guest) guest(t, what, (float) q);
+        if (at(t, .3)) cue.accept("rumble"); for (int i = 0; i < 3; i++) if (at(t, .85 + .24 * i)) cue.accept("candle"); gust = !guest && (at(t, 1.75) || at(t, 2.95)); if (gust) cue.accept("wing"); if (!guest && at(t, 2.35)) cue.accept("breath");
+        if (what >= 0) { double s = t - q * LENGTH[what]; if (what == TAP) { for (int r = 0; r < 3; r++) for (int k = 0; k < 3; k++) if (at(t, s + LENGTH[TAP] * (r + .42 + k * .17) / 3.4)) cue.accept("tap"); } else if (guest) { if (what == YAWN && at(t, s + .4)) cue.accept("flutter"); } else if (what == SNEEZE && at(t, s + LENGTH[SNEEZE] * .43)) cue.accept("sneeze"); else if (what == FLUTTER && at(t, s + .1)) cue.accept("flutter"); else if (what == YAWN && at(t, s + .5)) cue.accept("breath"); }
         before = t;
+    }
+    /** The same moments for a person: a wave when the hall is awake, a look up at the moon, wind in the hair, a long stretch. */
+    private void guest(double t, int what, float q) {
+        float e = what < 0 ? 0 : bump(q), wide = what < 0 ? 0 : smooth(Math.min(1, q * 3.5f)) * smooth(Math.min(1, (1 - q) * 3.5f)); nod = 26 * (1 - head); jaw = blow = up = 0; shut = t < 1.5;
+        wave = smooth((float) ((t - 2.2) / .4)) * (1 - smooth((float) ((t - 3.7) / .45))); hair = 2.5f * sin(t * 1.15 - 1);
+        switch (what) { case SNEEZE -> { nod = -20 * wide; tilt = 5 * wide; } case FLUTTER -> hair += 13 * wide + 5 * wide * sin(t * 6); case YAWN -> { up = wide; nod = -13 * wide; shut = q > .2 && q < .78; } case TAP -> nod = 3 * e; default -> { } }
     }
 }

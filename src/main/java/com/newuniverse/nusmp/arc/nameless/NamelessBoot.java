@@ -20,6 +20,7 @@ public final class NamelessBoot {
         modContainer.registerConfig(ModConfig.Type.SERVER, NamelessConfig.SPEC, "anime_multiverse/nameless-boss-server.toml");   // Nameless: his own server settings file
         modBus.addListener(com.newuniverse.nusmp.multiverse.MenuCommand::registerPayloads);                                // 7.51.0: /multiverse menu
         modBus.addListener(NamelessNet::registerPayloads);                                                              // the Veldanava menu packets
+        com.newuniverse.nusmp.hall.HallServer.init(modBus, NeoForge.EVENT_BUS);                                         // 7.52.0: the hall with grimoires and relics
         JeanQuest.register(NeoForge.EVENT_BUS);                                                                         // Jean du Vix's favour: counts undead put down
         NamelessEvents.register(NeoForge.EVENT_BUS);                                                                    // he forgets a player on logout, death, dimension change and server stop
         NeoForge.EVENT_BUS.addListener(FurnaceCores::onBreak);                                                          // the three furnace cores: breaking them breaks his lock

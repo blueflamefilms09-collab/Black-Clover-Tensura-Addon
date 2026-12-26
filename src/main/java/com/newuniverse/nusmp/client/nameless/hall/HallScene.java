@@ -11,7 +11,7 @@ import java.util.Map;
  */
 final class HallScene {
     static final int NECK = 9;
-    static final String SKIN = "veldanava_menu/parts", WING = "veldanava_menu/wing";
+    static final String SKIN = "veldanava_menu/parts", GUESTS = "veldanava_menu/guests", WING = "veldanava_menu/wing";
     private static final double CY = -20.2, CZ = 3.7, FOCAL = 240 / .72, FL = Math.hypot(20.2, 1.3), FY = 20.2 / FL, FZ = 1.3 / FL;
 
     private final GachaCanvas c;
@@ -47,6 +47,7 @@ final class HallScene {
     }
     void begin() { n = 0; }
     void end() { end(SKIN); }
+    void endGuest() { end(GUESTS); }
     private void end(String skin) { if (n > 0) c.mesh(skin, buf, n, tint); n = 0; }
     private static int rgb(float k) { int v = Math.round(255 * Math.max(0, Math.min(1, k))); return v << 16 | v << 8 | v; }
 
@@ -113,7 +114,7 @@ final class HallScene {
     void dragon(double t, boolean blink, HallLife l) {
         int col = rgb(l.room); double jaw = l.jaw, up = pitch + l.nod, side = -yaw * .10 + l.tilt; claws(l, col);
         breath = Math.sin(t * 1.15); double b = breath * .07, hx = lean;
-        double[][] p = {{0, 5.9, 5.6}, {0, 5.3, 7.6 + b * .4}, {hx * .4, 3.9, 9.3 + b * .8 - dip * .3}, {hx * .9, 1.7, 9.9 + b - dip * .8}, {hx * 1.02, -.2, 9.2 + b - dip}};
+        double[][] p = {{0, 5.9, 5.6}, {0, 5.3, 7.6 + b * .4}, {hx * .4, 3.9, 9.1 + b * .8 - dip * .3}, {hx * .9, 1.7, 9.4 + b - dip * .8}, {hx * 1.02, -.2, 8.6 + b - dip}};
         for (int i = 0; i <= NECK; i++) {
             double q = i / (double) NECK * 4; int s = Math.min((int) q, 3); double f = q - s;
             for (int a = 0; a < 3; a++) pts[i][a] = spline(s == 0 ? 2 * p[0][a] - p[1][a] : p[s - 1][a], p[s][a], p[s + 1][a], s == 3 ? 2 * p[4][a] - p[3][a] : p[s + 2][a], f);
@@ -130,6 +131,30 @@ final class HallScene {
     boolean eye(int side, float[] to) {
         double x = side * 1.2, y = -2.05, z = .28; project(N[0] + H[0] * x + H[1] * y + H[2] * z, N[1] + H[3] * x + H[4] * y + H[5] * z, N[2] + H[6] * x + H[7] * y + H[8] * z, to);
         return side * yaw < 26;
+    }
+
+    // ---------------------------------------------------------------- the guests
+    private final double[] B = new double[9], J = new double[3], W = {0, 1.75, 3.15};
+    /** R and O for something that hangs in the joint {@code (x, y, z)} of what (M, P) describes. */
+    private void joint(double[] M, double[] P, double x, double y, double z) { double a = P[0] + M[0] * x + M[1] * y + M[2] * z, b = P[1] + M[3] * x + M[4] * y + M[5] * z, c = P[2] + M[6] * x + M[7] * y + M[8] * z; O[0] = a; O[1] = b; O[2] = c; }
+    /** Body, head and hair of a guest behind the stone table: drawn before the table. He turns with the pointer, the hair hangs and comes later. */
+    void guest(String g, double t, boolean blink, HallLife l) {
+        float[] at = parts.get(g + ".at"); if (at == null) return; int col = rgb(l.room);
+        breath = Math.sin(t * 1.15); W[0] = lean * .16; W[2] = 3.15 + .035 * breath; turn(-1.2 * breath - 5 * l.up, lean * .7, yaw * .16, B);
+        System.arraycopy(B, 0, R, 0, 9); System.arraycopy(W, 0, O, 0, 3); part(g + ".body", col);
+        joint(B, W, at[0], at[1], at[2]); System.arraycopy(O, 0, N, 0, 3); turn((pitch - 13) * .8 + l.nod + breath * .7, -yaw * .06 + l.tilt, yaw * .82, H); System.arraycopy(H, 0, R, 0, 9);
+        part(g + ".head", col); part(g + (blink ? ".lid" : ".face"), col);
+        for (int s = 0; s < 2; s++) { joint(H, N, (2 * s - 1) * at[9], at[10], at[11]); turn(-l.hair * .8 - 2, (2 * s - 1) * -1.5 - l.hair * .7 + lean * -1.2, yaw * .7, R); part(g + ".tail" + s, col); }
+    }
+    /** His arms, resting on the table, and Miren's cards: drawn after the table. {@code give}: 0 to 1, the hand reaches out with the gift. */
+    void guestArms(String g, double t, HallLife l, double give) {
+        float[] at = parts.get(g + ".at"); if (at == null) return; int col = rgb(l.room);
+        for (int s = 0; s < 2; s++) {
+            int q = 2 * s - 1; double wave = s == 1 ? l.wave : 0, r = Math.max(l.up, wave), out = s == (yaw > 0 ? 1 : 0) ? give : 0, tap = l.claw[s == 0 ? 1 : 4];
+            joint(B, W, q * at[3], at[4], at[5]); System.arraycopy(O, 0, J, 0, 3); turn(-15 - 118 * r - 32 * out + breath * .8, q * (7 - 34 * r), yaw * .10, R); part(g + ".arm" + s, col);
+            joint(R, J, q * at[6], at[7], at[8]); turn(-47 - 122 * r - 28 * out - 17 * tap, q * (20 - 26 * r) + 20 * wave * Math.sin(t * 9), yaw * .10, R); part(g + ".fore" + s, col);
+        }
+        for (int i = 0; i < 5; i++) { double a = (i - 2) * .62; turn(5 * Math.sin(t * .9 + i * 2), 6 * Math.sin(t * 1.1 + i), 14 * Math.sin(t * .7 + i * 1.7), R); O[0] = W[0] + 3.5 * Math.sin(a); O[1] = W[1] - 3.3 * Math.cos(a); O[2] = 5.0 + .75 * Math.abs(i - 2) + .14 * Math.sin(t * 1.4 + i * 1.3) + .9 * give + 1.2 * l.up; part(g + ".card" + i, col); }
     }
 
     // ---------------------------------------------------------------- the stands

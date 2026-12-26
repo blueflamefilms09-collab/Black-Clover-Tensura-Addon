@@ -39,6 +39,20 @@ class HallPagesTest {
         for (String s : new String[]{"head", "jaw", "eye", "lid", "neck0", "neck8", "base", "frame", "base_star", "frame_star"}) assertTrue(HallMesh.parts().containsKey(s) && HallMesh.parts().get(s).length > 0, s);
     }
 
+    @Test void everyGuestIsThereAndAnswers() {
+        for (int h = 1; h < HallModel.HOST.length; h++) for (int kind = 0; kind < 3; kind++) {
+            String g = HallModel.HOST[h]; for (String s : new String[]{"head", "face", "lid", "body", "arm0", "arm1", "fore0", "fore1", "at"}) assertTrue(HallMesh.parts().containsKey(g + "." + s) && HallMesh.parts().get(g + "." + s).length > 0, g + "." + s);
+            Count c = new Count(); HallPages p = pages(c, 3); p.m.host = h; p.m.kind = kind; List<String> heard = new ArrayList<>(); p.life.cue = heard::add; p.mx = 240; p.my = 190; int worst = 0;
+            for (double t = 0; t < 50; t += .05) { c.quads = c.mesh = 0; if (t > 46) p.given = 46; p.m.pick = 1; p.draw(t); worst = Math.max(worst, c.quads + c.mesh); }
+            assertTrue(worst < 2400, g + ": " + worst + " squares in one frame"); assertFalse(heard.contains("sneeze") || heard.contains("breath") || heard.contains("wing"), "a dragon's sounds: " + heard); assertTrue(heard.contains("tap") && heard.contains("stand"));
+        }
+    }
+
+    @Test void theHostsAreTheOnesTheServerNames() {
+        assertEquals(com.newuniverse.nusmp.hall.HallRules.HOSTS, HallModel.HOST.length); assertEquals("miren", HallModel.HOST[com.newuniverse.nusmp.hall.HallRules.MIREN]); assertEquals("asta", HallModel.HOST[com.newuniverse.nusmp.hall.HallRules.ASTA]); assertEquals("noelle", HallModel.HOST[com.newuniverse.nusmp.hall.HallRules.NOELLE]);
+        assertEquals(com.newuniverse.nusmp.hall.HallRules.GRIMOIRES, HallModel.GRIMOIRES); assertEquals(com.newuniverse.nusmp.hall.HallRules.RELICS, HallModel.RELICS);
+    }
+
     @Test void hisHeadFollowsThePointer() {
         Count c = new Count(); HallPages p = pages(c, 3); p.my = 150; p.mx = 240; p.wake(0); p.draw(0);
         p.mx = 20; for (double t = 0; t < 2.5; t += .05) p.draw(t); float l = (c.left + c.right) / 2;

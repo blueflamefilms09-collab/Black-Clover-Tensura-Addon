@@ -70,6 +70,7 @@ public final class CrucibleSelfTests {
     public static void register() {
         SelfTests.register("theme.crucible_flow", CrucibleSelfTests::flow);
         SelfTests.register("theme.single_relic", CrucibleSelfTests::singleRelic);
+        SelfTests.register("theme.hall_relic", CrucibleSelfTests::hallRelic);
         SelfTests.register("theme.catastrophe_undo", CrucibleSelfTests::catastropheUndo);
     }
 
@@ -328,6 +329,24 @@ public final class CrucibleSelfTests {
         check(UniqueLedger.liveIds(r.server).equals(live1) && relicsIn(r.fake).equals(held), "a pick in a RESOLVED vault changed something");
         return SelfTests.Result.ok("offered " + shown + " on " + r.slots.size() + " pedestals; picked " + chosen + " at slot " + k + ": exactly one relic issued and given, the others untouched and "
                 + "their pedestals sealed; one " + kind + " ran " + used + " ticks and ended; vault RESOLVED, listeners told once; second picks refused; next theme " + next.id());
+    }
+
+    // ---------------------------------------------------------------- theme.hall_relic
+    /** 7.52.0: a choice made in the hall follows the vault's rules: a strange stand and a player outside get nothing, one relic is given, a second choice finds the vault over. */
+    private static SelfTests.Result hallRelic(MinecraftServer server) {
+        try (Rig r = Rig.open(server, "hall_relic")) {
+            com.newuniverse.nusmp.labyrinth.mega.party.FloorRenewal.forgetPrizes(r.fake);
+            CrucibleVault.visit(r.level, r.data, r.fake, r.fakeAt, 0); check(Phase.of(r.sector.crucible.phase.name()) == Phase.ROLLED, "the vault is not ROLLED");
+            List<String> shown = r.sector.crucible.offered.stream().filter(x -> !x.isEmpty()).toList(); check(!shown.isEmpty(), "nothing on offer");
+            check(CrucibleHook.fromHall(r.fake, r.sector.id, shown, 77) == CrucibleHook.HallPick.OVER, "stand 77 was not refused");
+            check(CrucibleHook.fromHall(r.fake, r.sector.id + 1L, shown, 0) == CrucibleHook.HallPick.OVER, "the hall of another vault was not refused");
+            double x = r.fake.getX(); r.fake.setPos(x + 400, r.fake.getY(), r.fake.getZ()); check(CrucibleHook.fromHall(r.fake, r.sector.id, shown, 0) == CrucibleHook.HallPick.OVER, "a player outside the vault got an answer"); r.fake.setPos(x, r.fake.getY(), r.fake.getZ());
+            check(relicsIn(r.fake).isEmpty(), "a refused choice gave a relic");
+            int k = shown.size() - 1; check(CrucibleHook.fromHall(r.fake, r.sector.id, shown, k) == CrucibleHook.HallPick.GIVEN, "a legal choice was refused");
+            check(relicsIn(r.fake).equals(List.of(r.sector.crucible.chosen)), "the player holds " + relicsIn(r.fake) + ", chosen was " + r.sector.crucible.chosen);
+            check(CrucibleHook.fromHall(r.fake, r.sector.id, shown, 0) == CrucibleHook.HallPick.OVER, "the vault gave a second relic");
+            return SelfTests.Result.ok("chose " + r.sector.crucible.chosen + " from " + shown + "; everything else refused");
+        }
     }
 
     // ---------------------------------------------------------------- theme.single_relic

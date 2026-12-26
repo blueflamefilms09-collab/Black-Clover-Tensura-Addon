@@ -1,5 +1,6 @@
 """The Veldanava screen's hall and everything in it, made of cubes in Blender.
 hall.py <folder> back|front <width> <samples>: the hall in two layers, the wings beat between them: back = the wall, front = everything else with Veldanava's body (<layer>_r.png, and <layer>_d.png: how far away each point is, for the mist)
+with EMPTY=1 in the environment: the hall without him, for the guests (guest.py)
 hall.py <folder> parts <samples>: the parts that move in the game, their light baked into their own picture: parts.png, wing.png and parts.bin (read by client/nameless/hall/HallMesh)"""
 import sys, os, math, random, struct, bpy, numpy as np
 from mathutils import Matrix, Vector
@@ -105,13 +106,14 @@ def skins(layer=None):          # the wings' stars; in wing.png the left wing ha
         me=bpy.data.meshes.new(n); me.from_pydata([p for q in Q for p in q],[],[tuple(range(i*4,i*4+4)) for i in range(len(Q))]); l=me.uv_layers.new(name='tile'); l.data.foreach_set('uv',[c for q in Q for v in q for c in(v.x*.062+.5,v.z*.062)]); l.active_render=True
         b=me.uv_layers.new(name='bake'); b.data.foreach_set('uv',[c for q in Q for v in q for c in WUV(v)]); me.uv_layers.active=b; me.materials.append(MAT['wing']); o=bpy.data.objects.new(n,me); bpy.context.scene.collection.objects.link(o); yield n,o
 WUV=lambda v:((v.x+17.5)/35,(v.z-.5)/16.5)
-if MODE!='parts':
+if MODE!='parts' and not os.environ.get('EMPTY'):
     P,F,m,g=painted(BODY+WINGS+[D.Cube('f',c.mat,c.c+Vector(D.KNUCKLE[int(c.part[6:])]),c.s,plain=True) for c in D.fingers()],'body'); mesh('body',[f for f in F if f[0].part=='body'],P.shape[1],P.shape[0],m,g)
     mesh('moving',[f for f in F if f[0].part!='body'],P.shape[1],P.shape[0],m,g).visible_camera=False          # what moves only throws its shadow here
     for _,o in skins(): o.visible_camera=False
+if MODE!='parts':
     for m,(v,f,u) in BUF.items():
         me=bpy.data.meshes.new(m); me.from_pydata(v,[],f); l=me.uv_layers.new(); l.data.foreach_set('uv',[c for p in u for c in p]); me.materials.append(MAT[m]); o=bpy.data.objects.new(m,me); bpy.context.scene.collection.objects.link(o); o.visible_camera=(m=='wall')==(MODE=='back')
-    if MODE=='back': bpy.data.objects['body'].visible_camera=False
+    if MODE=='back' and 'body' in bpy.data.objects: bpy.data.objects['body'].visible_camera=False
 # ------------------------------------------------ light: a cold moon behind, warm candles below
 light('AREA',(-3,17,17),(.62,.76,1),5200,7,at=(0,2,7)); light('AREA',(9,15,14),(.5,.66,1),2300,5,at=(2,4,7)); light('AREA',(-9,-12,12),(.55,.68,1),950,7,at=(0,2,6)); light('AREA',(8,-13,7),(1,.74,.5),260,6,at=(0,0,6)); light('POINT',(0,-3.6,4.4),(1,.6,.28),110,.8); light('SPOT',(-7,-11,13.5),(.86,.92,1),3600,1.2,at=(0,-2.5,8.6),spot_size=math.radians(40),spot_blend=.9)
 s=bpy.context.scene; w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.05,.075,.15,1); w.node_tree.nodes['Background'].inputs[1].default_value=.45; 
