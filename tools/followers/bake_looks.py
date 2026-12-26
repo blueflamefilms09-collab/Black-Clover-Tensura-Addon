@@ -6,7 +6,8 @@ import gzip, importlib.util, io, json, math, os, struct, subprocess, sys
 import numpy as np
 from PIL import Image
 sys.dont_write_bytecode = True
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); ART = os.path.join(ROOT, "docs", "owner", "art", "follower_rework"); ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse")
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); ART = os.environ.get("FOLLOWER_ART") or os.path.join(ROOT, "docs", "owner", "art", "follower_rework"); ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse")
+OUT = os.environ.get("FOLLOWER_OUT") or ASSETS      # a try-out writes elsewhere
 sys.path[:0] = [HERE, os.path.join(ART, "_tool")]
 LIMBS = ("arm_r", "arm_l", "leg_r", "leg_l", "head", "body"); V = lambda *a: np.array(a, float)
 unit = lambda v: v / max(1e-12, np.linalg.norm(v)); FLIP = V(1, -1, -1); GRID = np.stack(np.meshgrid(*[np.linspace(.02, .98, 24)] * 2), -1).reshape(-1, 2)
@@ -241,7 +242,7 @@ class Look:
         for i, (x, y) in at.items(): a, b = box[i]; part = self.images[i][1][a[1]:b[1], a[0]:b[0]]; im[y:y + part.shape[0], x:x + part.shape[1]] = part
         self.offset = {i: (np.array(at[i]) - box[i][0]) for i in at}; self.size = W, Hh; return Image.fromarray(im)
     def write(self):
-        im = self.atlas(); d = os.path.join(ASSETS, "textures", "entity", "gacha", "look"); os.makedirs(d, exist_ok=True); im.save(os.path.join(d, self.card + "_look.png"), optimize=True); Image.open(self.at(self.spec["skin"])).convert("RGBA").save(os.path.join(d, self.card + ".png"), optimize=True)
+        im = self.atlas(); d = os.path.join(OUT, "textures", "entity", "gacha", "look"); os.makedirs(d, exist_ok=True); im.save(os.path.join(d, self.card + "_look.png"), optimize=True); Image.open(self.at(self.spec["skin"])).convert("RGBA").save(os.path.join(d, self.card + ".png"), optimize=True)
         o = io.BytesIO(); w = lambda f, *a: o.write(struct.pack(">" + f, *a)); w("bb", 1, self.slim)
         from bake_fx import euler
         for l in LIMBS:
@@ -259,7 +260,7 @@ class Look:
         for (mode, pulse), qs in sorted(runs.items()):
             qs.sort(key=lambda q: -q[7]); area = np.cumsum([q[7] for q in qs]); cut = lambda s: int(np.searchsorted(area, area[-1] * s) + 1); w("bbHHH", mode, pulse, len(qs), min(len(qs), cut(.97)), min(len(qs), cut(.85), 420))
             for q in qs: w("bb", q[2], q[0] == 1); w("3b", *(np.round(q[6] * 127).astype(int))); [w("3f2f", *p, *((uv + self.offset[q[5]]) / size)) for p, uv in zip(q[3], q[4])]
-        d = os.path.join(ASSETS, "follower_look"); os.makedirs(d, exist_ok=True); data = gzip.compress(o.getvalue(), 9, mtime=0); open(os.path.join(d, self.card + ".look.gz"), "wb").write(data)
+        d = os.path.join(OUT, "follower_look"); os.makedirs(d, exist_ok=True); data = gzip.compress(o.getvalue(), 9, mtime=0); open(os.path.join(d, self.card + ".look.gz"), "wb").write(data)
         n = lambda m: sum(q[0] == m for q in self.quads); print(f"{self.card}: {self.cubes} cubes, {n(0)} solid, {n(1)} lit, {n(2)} glow quads, {len(self.groups)} groups, picture {self.size}, {len(data) // 1024} KB")
 
 if __name__ == "__main__":
