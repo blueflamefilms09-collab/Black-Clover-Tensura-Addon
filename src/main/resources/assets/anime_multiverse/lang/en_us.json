@@ -24105,5 +24105,8 @@
   "subtitles.anime_multiverse.follower.bow_draw": "Bow draws",
   "subtitles.anime_multiverse.follower.bow_loose": "Arrow flies",
   "gamerule.animeMultiverseFollowerTrees": "Followers grow real trees",
-  "gamerule.animeMultiverseFollowerTrees.description": "The World-Tree Guardian grows a tree of real blocks for its ultimate move and takes it back afterwards. Off = only the light."
+  "gamerule.animeMultiverseFollowerTrees.description": "The World-Tree Guardian grows a tree of real blocks for its ultimate move and takes it back afterwards. Off = only the light.",
+  "key.anime_multiverse.grimoire_closer": "Open Grimoire: pull closer (hold)",
+  "key.anime_multiverse.grimoire_further": "Open Grimoire: push away (hold)",
+  "anime_multiverse.grimoire.distance": "Grimoire distance: %s%%"
 }

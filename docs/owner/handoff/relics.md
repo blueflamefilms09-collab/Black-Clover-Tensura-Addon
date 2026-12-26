@@ -125,6 +125,11 @@
 - Test it: `/give @s anime_multiverse:spirit_of_boreas`, `/give @s anime_multiverse:spirit_of_euros`. No advancement: the three wind weapons are creative-only (SpiritBladesAssetsTest forbids data files that name them).
 - Changelog text: 'Spirit of Boreas is a giant wind halberd like in the anime (10 damage, slow, long reach, two hands). The old bow is now its own weapon, Spirit of Euros.'
 
+### NEW: pull the open grimoire closer or push it away (owner: "add a way for players to pull and push back how close or how far the grimoire is from their camera")
+- Hold `=` (closer) or `-` (further) while your grimoire is open in first person; rebind under Controls > Multiverse of Anime. 60 % to 300 %, shown over the hotbar, remembered in `anime_multiverse/grimoire-client.toml` (`visual.grimoireDistance`, 1.0 = the old place).
+- The book stays at the same spot of the screen. Client only, no packet; two key checks per tick, one file write when the key is let go. Other players see no difference. Files: `client/grimoire/GrimoireDistance.java`, `GrimoireFloatClient`, `GrimoireCarry.nudge`. Pushed far away the book can go into a wall in front of you.
+- Changelog text: 'Hold = or - to pull your open grimoire closer or push it further away.'
+
 ### FIX: opened grimoires were half size (owner, 2026-12-26: "they are tiny, fix them back to the normal size")
 - Merged the main branch (7.56.0) into this lane for it. Cause: `visual.openGrimoireSize`, default 0.5 since the clover grimoires (slice 3 of the grimoire lane).
 - REPLACED: by `visual.grimoireOpenSize` (0.25 to 1.5, default 1.0 = the size of the original grimoires). A new name on purpose: the old one is saved as 0.5 in every player's file. Third person: as tall as the original open book, its pages somewhat wider.

@@ -15,6 +15,7 @@ public final class GrimoireRevampConfig {
     private static final ModConfigSpec.BooleanValue SKILL_COLOURS;
     private static final ModConfigSpec.BooleanValue CLOVER;
     private static final ModConfigSpec.DoubleValue SIZE;
+    private static final ModConfigSpec.DoubleValue DISTANCE;
     private static final ModConfigSpec.BooleanValue GREAT;
     private static final ModConfigSpec.BooleanValue SPELL_PAGES;
     private static final ModConfigSpec.BooleanValue SOLID;
@@ -38,6 +39,9 @@ public final class GrimoireRevampConfig {
         SIZE = b.comment("How big an open clover grimoire floats in front of its owner, in your own view and in everybody else's: 1.0 (the default) = the size of the original grimoires, 0.5 = half that. "
                 + "The book at the hip keeps its size. Takes effect at once, no restart.")
                 .defineInRange("grimoireOpenSize", 1.0, 0.25, 1.5);
+        DISTANCE = b.comment("How far from your camera your open grimoire floats in first person: 1.0 (the default) = the usual place, smaller = closer, bigger = further away. "
+                + "In the game: hold = or - while the grimoire is open (rebind under Controls). Only your own view changes.")
+                .defineInRange("grimoireDistance", 1.0, 0.6, 3.0);
         GREAT = b.comment("The redrawn grimoires: 72 covers with one great picture round the emblem, fitting colours for the 30 magics whose book colour was made up, brighter stars, and no sparkles drifting out of the pages. "
                 + "Off = the clover grimoires as they were before. Takes effect at once, no restart.")
                 .define("greatCovers", true);
@@ -95,6 +99,16 @@ public final class GrimoireRevampConfig {
     /** {@code visual.grimoireOpenSize} for a clover grimoire, 1 for the looks of before. */
     public static float openSize() {
         try { return clover() ? SIZE.get().floatValue() : 1f; } catch (IllegalStateException notLoaded) { return 1f; }
+    }
+
+    /** {@code visual.grimoireDistance}; 1 while the file is not loaded. */
+    public static float distance() {
+        try { return DISTANCE.get().floatValue(); } catch (IllegalStateException notLoaded) { return 1f; }
+    }
+
+    /** Keeps the place the player chose with the keys. */
+    public static void distance(float to) {
+        try { DISTANCE.set((double) Math.round(to * 100) / 100); SPEC.save(); } catch (RuntimeException notSaved) { /* still applies for this session */ }
     }
 
     /** {@code visual.classicGrimoires}; false while the file is not loaded (the safe default is the new look). */

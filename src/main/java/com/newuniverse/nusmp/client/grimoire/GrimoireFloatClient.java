@@ -141,6 +141,9 @@ public final class GrimoireFloatClient {
 
     private GrimoireFloatClient() {}
 
+    /** This entity's book is out of its holster (and not on its way back). */
+    static boolean isOut(int id) { Entry e = FLOATING.get(id); return e != null && e.vanishAt < 0; }
+
     public static void init() {
         NeoForge.EVENT_BUS.addListener(GrimoireFloatClient::onRender);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
@@ -311,11 +314,11 @@ public final class GrimoireFloatClient {
                 float t = e.vanishAt < 0 || arrived >= 1f ? arrived : 1f - GrimoireCarry.travel(back - close);
                 if (t <= 0.01f) { pose.popPose(); continue; }
                 Vector3f look = camera.getLookVector(), up = camera.getUpVector(), left = camera.getLeftVector();
-                double drop = (1 - t) * 0.9;
+                double drop = (1 - t) * 0.9, far = id == mc.player.getId() ? GrimoireDistance.at(partial) : 1;      // the same spot of the screen, closer or further away
                 // 0.29: the book is 2x bigger, so it sits a little further out, right and down to keep the crosshair clear
-                Vec3 at = cam.add(look.x() * 1.35, look.y() * 1.35, look.z() * 1.35)
-                        .add(-left.x() * 0.75, -left.y() * 0.75, -left.z() * 0.75)
-                        .add(up.x() * (bob - 0.42 - drop), up.y() * (bob - 0.42 - drop), up.z() * (bob - 0.42 - drop));
+                Vec3 at = cam.add(look.x() * 1.35 * far, look.y() * 1.35 * far, look.z() * 1.35 * far)
+                        .add(-left.x() * 0.75 * far, -left.y() * 0.75 * far, -left.z() * 0.75 * far)
+                        .add(up.x() * (bob - 0.42 - drop) * far, up.y() * (bob - 0.42 - drop) * far, up.z() * (bob - 0.42 - drop) * far);
                 pose.translate(at.x - cam.x, at.y - cam.y, at.z - cam.z);
                 pose.mulPose(Axis.YP.rotationDegrees(-camera.getYRot() - 18f + sway));   // covers away from you: you read the pages
                 pose.mulPose(Axis.XP.rotationDegrees(camera.getXRot() * 0.6f + 22f - 40f * (1 - t)));   // 0.36: tilted, pages up at you

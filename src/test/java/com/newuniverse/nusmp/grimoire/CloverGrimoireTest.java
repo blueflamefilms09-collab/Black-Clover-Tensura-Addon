@@ -276,7 +276,7 @@ class CloverGrimoireTest {
     @Test
     void theOldLookIsOneSettingAway() throws Exception {
         String conf = Files.readString(SRC.resolve("grimoire/GrimoireRevampConfig.java")), model = Files.readString(SRC.resolve("client/grimoire/GrimoireBakedModel.java")), fl = Files.readString(SRC.resolve("client/grimoire/GrimoireFloatClient.java"));
-        assertTrue(conf.contains("define(\"cloverGrimoires\", true)") && conf.contains("defineInRange(\"grimoireOpenSize\", 1.0, 0.25, 1.5)"));
+        assertTrue(conf.contains("define(\"cloverGrimoires\", true)") && conf.contains("defineInRange(\"grimoireOpenSize\", 1.0, 0.25, 1.5)") && conf.contains("defineInRange(\"grimoireDistance\", 1.0, 0.6, 3.0)"));
         assertTrue(model.contains("GrimoireRevampConfig.clover()") && model.contains("GrimoireRevampPlan") == false && model.contains("viewFor(GrimoireItem.look(stack).key("), "the model of before is still there");
         assertTrue(fl.contains("GrimoireRevampConfig.clover()") && fl.contains("juliusCylinder(pose"), "Julius keeps his drum");
         assertFalse(Files.readString(SRC.resolve("grimoire/CloverPainter.java")).toLowerCase(Locale.ROOT).contains("net.minecraft"));
