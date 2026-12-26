@@ -168,3 +168,8 @@ The owner said yes to "Film and previews". **Nothing here is in the mod or in a 
 - From the wiki: Amon's white cloth over back and arms and the third eye; Focalor's feathers, jewellery and marks under the eyes; Zepar's horns, bat wings and pot belly. Zagan's page has no written appearance: his look builds on the old set.
 - Before they go into the game: Focalor and Zagan are heavier than Baal (1,494), so they need far-away versions and a frame-time measurement; the effects must fit the 600-quad rule of `MAGIC_VFX_AND_SOUND_RULES.md`. Sounds are not made yet.
 - Weak spots of Baal and Vinea to fix after the owner has seen the film: Baal's own-eyes bolt is one thick ribbon, his worn crackle is hard to see; Vinea's water looks like smooth plastic and her drops like stones, the water arms are thin from far, a stray line under her in flight.
+
+### Four stages (owner, 2026-12-26: every Djinn shows little summon, half equip, full equip, grand magic)
+- Previews of the four and the real-game films of Baal and Vinea go through all of them. `film.py` holds the times, `tiny.py` the little Djinn (the mod's own model and clips), each `act_<id>.py` its grand magic. The arm is bent so the shaft crosses the fist (`act_kit.grip`).
+- Owner likes the arrivals and the quality; Djinns with wings in the source keep them; not every Djinn has to fly (list offered in chat, not confirmed). Concept swaps for the 17 custom ones: `docs/owner/djinn_concepts_proposal.md`, waiting for a yes.
+- Weak: the grand magics of Baal and Vinea are the old effects (flat bubbles and sheets, small zigzag pictures, blank last seconds). The four grand magics are over the 600-quad rule as drawn here and need a light version in the game. No sounds yet.
