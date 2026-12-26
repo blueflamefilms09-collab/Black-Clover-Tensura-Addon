@@ -8,9 +8,9 @@
    shapes, pages and skills stay registered; new ones are added (enum entries only appended at the end, new pages appended last).
    When the owner explicitly asks to replace something, the old version may be removed (keep save compatibility, e.g. leave old
    data component ids registered so old worlds load).
-3. **Do not touch the Time Magic VFX** (`vfx/client/layer/TimeMagicLayer.java`, `textures/particle/time_*.png`,
-   `tools/gen_time_vfx_textures.py`, the Time VFX calls in `book/TimeBook.java`). They are the quality standard the other
-   effects are built to.
+3. **Time Magic VFX may be upgraded, never below their current quality (owner, 2026-12-26; before that: do not touch).** Stay close to the original design and show before and after. The files (`vfx/client/layer/TimeMagicLayer.java`, `textures/particle/time_*.png`,
+   `tools/gen_time_vfx_textures.py`, the Time VFX calls in `book/TimeBook.java`). As they are today they are the minimum quality
+   for the other effects too.
 4. **Bump the version on every change, as MAJOR.MINOR.PATCH** (from 2.0.0 on; before that it was +0.1.0 per change, ending at 1.113.0): a **minor** release for a feature or content release (2.0.0 -> 2.1.0), a **patch** release for fixes only (2.0.0 -> 2.0.1), a **major** release only for a big milestone the owner names (2.x -> 3.0.0). **No part may pass 99 (owner, 4.108.0 era): when the minor would go past .99, roll over to the next major (4.99.x -> 5.0.0, then 5.1.0, ...); the line stood at 4.107.1 and was reset to 5.0.0.** Change it in `gradle.properties` (`mod_version`) and
    `src/main/resources/META-INF/neoforge.mods.toml` (`version`), and update the jar name in README / LIBRARIES.
 5. **Always check whether a request is fully new or a replacement.** Before building anything from a new spec or file, compare
