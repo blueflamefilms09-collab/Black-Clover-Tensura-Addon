@@ -187,4 +187,25 @@ class TowerPageTest {
         page.click(232 + 2 * 408, 590);
         assertEquals(Road.FATE, host.taken);
     }
+
+    /** 7.57.0: an admin can leave one, two or three roads open, in any mix: only those are there, nothing overlaps, and the keys reach every one of them. */
+    @Test
+    void onlyTheOpenRoadsAreShown() throws IOException {
+        for (int mask = 1; mask < 8; mask++) for (double longer : new double[]{1, 1.4}) {
+            List<Road> open = com.newuniverse.nusmp.wizard.TowerChoice.open(mask);
+            assertEquals(Integer.bitCount(mask), open.size());
+            Host host = new Host();
+            TowerPage page = new TowerPage(shelves(), true, true, open, host);
+            assertEquals(open.size(), look(page, longer).books.size());
+            for (int i = 0; i < 3; i++) page.key(GLFW.GLFW_KEY_LEFT, false);
+            for (Road r : open) {
+                host.taken = null;
+                page.key(GLFW.GLFW_KEY_ENTER, false);
+                if (r == Road.CHOSEN) { look(page, longer); page.key(GLFW.GLFW_KEY_ESCAPE, false); assertNull(host.taken); } else assertEquals(r, host.taken);
+                page.key(GLFW.GLFW_KEY_RIGHT, false);
+            }
+        }
+        assertEquals(List.of(Road.FULL), com.newuniverse.nusmp.wizard.TowerChoice.open(com.newuniverse.nusmp.wizard.TowerChoice.mask(false, false, false)), "never no road at all");
+        assertEquals(3, com.newuniverse.nusmp.wizard.TowerChoice.open(0).size(), "an older server sends no mask");
+    }
 }

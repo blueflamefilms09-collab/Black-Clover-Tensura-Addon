@@ -61,7 +61,7 @@ public final class WizardSystem {
     private static final Map<UUID, Long> COMING = new HashMap<>();
     private static final int MAX_FLIGHT_STEPS = 160;
 
-    private static boolean coming(ServerPlayer p) { return p.level().getGameTime() < COMING.getOrDefault(p.getUUID(), 0L); }
+    static boolean coming(ServerPlayer p) { return p.level().getGameTime() < COMING.getOrDefault(p.getUUID(), 0L); }
 
     // ---------------------------------------------------------------- the summons
     private static CompoundTag data(Player p) {
@@ -168,15 +168,19 @@ public final class WizardSystem {
         if (coming(p)) { say(p, "Patience. Your grimoire is on its way."); return; }
         String no = refusal(p);
         if (no != null) { say(p, no); return; }
-        if (MultiverseConfig.get(MultiverseConfig.TOWER_CHOICE)) openRoads(p, wizard.position()); else openSheet(p, wizard.position());
+        if (MultiverseConfig.get(MultiverseConfig.TOWER_CHOICE) && roads() != 1) openRoads(p, wizard.position()); else openSheet(p, wizard.position());      // 7.57.0: with only the Full Trial open there is nothing to choose
     }
+
+    /** 7.57.0: the roads this server offers ({@link TowerChoice#mask}). */
+    static int roads() { return TowerChoice.mask(MultiverseConfig.get(MultiverseConfig.TOWER_ROAD_FULL), MultiverseConfig.get(MultiverseConfig.TOWER_ROAD_CHOSEN), MultiverseConfig.get(MultiverseConfig.TOWER_ROAD_FATE)); }
 
     /** 7.25.0: shows the three roads. Closing the screen loses nothing: speak to the wizard again. */
     static void openRoads(ServerPlayer p, Vec3 where) {
         List<MagicType> offer = offer(p);
         PENDING.put(p.getUUID(), new Pending(null, offer, p.level().getGameTime(), where));
-        say(p, "Three books left their shelves. Take one road. You choose once.");
-        PacketDistributor.sendToPlayer(p, new WizardNet.RoadsPayload(MagicShelves.toTag(offer, MultiverseConfig.get(MultiverseConfig.TOWER_FATE_GIFT), MultiverseConfig.get(MultiverseConfig.LONG_QUESTIONNAIRE))));
+        int open = roads();
+        say(p, switch (TowerChoice.open(open).size()) { case 1 -> "One book left its shelf. This is your road."; case 2 -> "Two books left their shelves. Take one road. You choose once."; default -> "Three books left their shelves. Take one road. You choose once."; });
+        PacketDistributor.sendToPlayer(p, new WizardNet.RoadsPayload(MagicShelves.toTag(offer, MultiverseConfig.get(MultiverseConfig.TOWER_FATE_GIFT), MultiverseConfig.get(MultiverseConfig.LONG_QUESTIONNAIRE), open)));
     }
 
     /** The Full Trial: draws the questions and shows them. */
@@ -214,6 +218,7 @@ public final class WizardSystem {
         PENDING.remove(p.getUUID());
         if (!p.isAlive() || p.position().distanceToSqr(pend.where()) > 20 * 20) { say(p, "Speak to me again."); return; }
         if (alreadyChosen(p)) return;
+        if (road < 0 || road >= Road.values().length || !TowerChoice.open(roads()).contains(Road.values()[road])) { say(p, "That is not a road I offered."); return; }      // 7.57.0: shut by an admin
         if (road == Road.FULL.ordinal()) { openSheet(p, pend.where()); return; }
         MagicType wish = road == Road.CHOSEN.ordinal() ? pend.offer().stream().filter(m -> m.name().equals(magic)).findFirst().orElse(null) : null;
         var r = wish != null || road == Road.FATE.ordinal() ? TowerChoice.result(wish, pend.offer(), p.getRandom()) : null;

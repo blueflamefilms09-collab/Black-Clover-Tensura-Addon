@@ -124,7 +124,7 @@ public final class WishCatalog {
             for (ResourceLocation g : NUSkills.allGrimoireSkillIds()) grimoire.add(g.toString());
             for (ResourceLocation id : SkillAPI.getSkillRegistry().getIds()) {
                 ManasSkill sk = SkillAPI.getSkillRegistry().get(id);
-                if (grimoire.contains(id.toString()) || id.getPath().equals("grimoire") || !teachableKind(id, sk)) continue;
+                if (grimoire.contains(id.toString()) || id.getPath().equals("grimoire") || com.newuniverse.nusmp.blackclover.GrimoireGuard.isCatSkill(id) || !teachableKind(id, sk)) continue;
                 ids.add(id.toString());
                 tr.put(id.toString(), sk.getName().getString());
                 tag.put(id.toString(), skillTier(sk).name());

@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.57.0: Admins choose the ways to a grimoire, and the Black Cat's skills cannot be copied
+
+- **NEW:** admins decide which ways the Tower Wizard offers: The Full Trial (his questions), The Chosen Path (the player picks the magic) and Fate (all rolled). One, two or all three, in any mix. The screen shows only the open ones, and the server refuses a shut one.
+- **ADMIN:** `/multiverse wizard roads` shows what is open. `/multiverse wizard roads full|chosen|fate on|off` opens or shuts one, `/multiverse wizard roads only <road>` leaves just that one, `/multiverse wizard roads all` opens all three. It is saved (server config `tower.choice.full`, `tower.choice.chosen`, `tower.choice.fate`). One road always stays open. With only the Full Trial open the wizard starts his questions at once.
+- **FIXED:** the skills of the Black Cat race (Black Thunder and the nine race skills) cannot be copied, stolen, traded, wished for or bought any more, also not by copy skills of other mods. They still come with the race and an admin can still give them for a test (the race check takes them back from anybody else after 2 seconds, as before).
+- **FIXED:** `/multiverse wizard arrival <player>` without a magic did nothing (it asked for "fire"; the magic is called "flame"). It now suggests the names too.
+- **KEPT:** all three roads are open by default, with the same odds and gifts. `guard.grimoireGuard = false` switches the copy guard off, for grimoires and for the Black Cat.
+- **COST:** nothing per tick; one number more in the packet that opens the screen.
+
 ## 7.56.0: The tower's grimoire is made of light
 
 - **FIXED (important):** in 7.55.0 nobody could get a grimoire: the new copy guard also stopped this mod itself. Please skip 7.55.0.

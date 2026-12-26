@@ -24103,5 +24103,7 @@
   "subtitles.anime_multiverse.follower.bow_draw": "Bow draws",
   "subtitles.anime_multiverse.follower.bow_loose": "Arrow flies",
   "gamerule.animeMultiverseFollowerTrees": "Followers grow real trees",
-  "gamerule.animeMultiverseFollowerTrees.description": "The World-Tree Guardian grows a tree of real blocks for its ultimate move and takes it back afterwards. Off = only the light."
+  "gamerule.animeMultiverseFollowerTrees.description": "The World-Tree Guardian grows a tree of real blocks for its ultimate move and takes it back afterwards. Off = only the light.",
+  "anime_multiverse.tower.sub2": "Two books left their shelves. Take one road. You choose once.",
+  "anime_multiverse.tower.sub1": "One book left its shelf. This is your road."
 }

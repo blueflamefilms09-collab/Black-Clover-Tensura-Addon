@@ -48,6 +48,9 @@ public final class BlackCatSkills {
         return skill;
     }
 
+    /** 7.57.0: one of the race's own skills (Black Thunder too). They belong to the blood: {@code GrimoireGuard} lets nobody copy, steal, trade or buy them. */
+    public static boolean ours(net.minecraft.resources.ResourceLocation id) { return BLACK_THUNDER.getId().equals(id) || ARTS.stream().anyMatch(a -> a.skill().getId().equals(id)); }
+
     /** An entry that only names traits: pressing it does nothing, so a rule for it would do nothing either. */
     public static boolean namesTrait(String id) { return ARTS.stream().anyMatch(a -> a.trait() && a.skill().getId().getPath().equals(id)); }
 

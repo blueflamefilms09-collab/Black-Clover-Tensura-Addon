@@ -33,4 +33,11 @@ class GrimoireGuardRulesTest {
         assertFalse(GrimoireGuardRules.ours("anime_multiverse", "hercules"));
         assertFalse(GrimoireGuardRules.ours("tensura", "grimoire"));
     }
+
+    /** 7.57.0: a Black Cat skill also comes with the race itself, and from nobody else. */
+    @Test
+    void aRaceBringsItsOwnSkills() {
+        assertTrue(GrimoireGuardRules.byRace(Stream.of("io.github.manasmods.manascore.skill.impl.SkillStorage", "io.github.manasmods.tensura.race.RaceHelper")));
+        assertFalse(GrimoireGuardRules.byRace(Stream.of("io.github.manasmods.manascore.skill.impl.SkillStorage", "io.github.manasmods.tensura.ability.SkillHelper", "io.github.manasmods.tensura.entity.magic.beam.PredatorMistProjectile")));
+    }
 }

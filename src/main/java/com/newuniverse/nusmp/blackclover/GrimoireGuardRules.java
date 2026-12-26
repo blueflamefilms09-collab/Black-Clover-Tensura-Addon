@@ -14,6 +14,9 @@ public final class GrimoireGuardRules {
                 || c.startsWith("io.github.manasmods.manascore.") && !c.toLowerCase(java.util.Locale.ROOT).contains("command");
     }
 
+    /** 7.57.0: a race brings its own skills when a player becomes it (ManasCore / Tensura race code). {@code stack}: class names. */
+    static boolean byRace(Stream<String> stack) { return stack.limit(48).anyMatch(c -> c.startsWith("io.github.manasmods.") && c.contains(".race.")); }
+
     /** True when this mod's own code teaches the skill, or a Tensura / ManasCore command (those need an operator). {@code stack}: class names, the innermost first. */
     static boolean given(Stream<String> stack) {
         String[] all = stack.limit(48).toArray(String[]::new);

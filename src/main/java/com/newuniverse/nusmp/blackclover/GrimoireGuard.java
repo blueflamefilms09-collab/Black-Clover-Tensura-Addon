@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.blackclover;
 
+import com.newuniverse.nusmp.blackcat.BlackCatAwakening;
 import com.newuniverse.nusmp.multiverse.MultiverseConfig;
 import com.newuniverse.nusmp.skill.NUSkills;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
@@ -55,22 +56,27 @@ public final class GrimoireGuard {
      * leaves anybody alone who has a grimoire of their own. So a grimoire is only learned when this mod or an admin's Tensura command teaches it. A stack walk, only when a player learns a grimoire skill.
      */
     static dev.architectury.event.EventResult onUnlock(io.github.manasmods.manascore.skill.api.ManasSkillInstance inst, LivingEntity owner) {
-        if (!(owner instanceof ServerPlayer p) || inst == null || !enabled() || !isGrimoireSkill(inst.getSkillId())) return dev.architectury.event.EventResult.pass();
+        if (!(owner instanceof ServerPlayer p) || inst == null || !blocksCopy(inst.getSkillId())) return dev.architectury.event.EventResult.pass();
+        boolean cat = isCatSkill(inst.getSkillId());
+        if (cat && (BlackCatAwakening.brings(p, inst.getSkillId()) || StackWalker.getInstance().walk(s -> GrimoireGuardRules.byRace(s.map(StackWalker.StackFrame::getClassName))))) return dev.architectury.event.EventResult.pass();
         if (StackWalker.getInstance().walk(s -> GrimoireGuardRules.given(s.map(StackWalker.StackFrame::getClassName)))) return dev.architectury.event.EventResult.pass();
-        refused(p);
+        refused(p, cat);
         return dev.architectury.event.EventResult.interruptFalse();
     }
 
-    private static void refused(Player thief) {
-        thief.displayClientMessage(Component.literal("A grimoire cannot be taken. It chose its mage.").withStyle(ChatFormatting.DARK_PURPLE), true);
+    private static void refused(Player thief, boolean cat) {
+        thief.displayClientMessage(Component.literal(cat ? "The Black Cat's power is in the blood. It cannot be taken." : "A grimoire cannot be taken. It chose its mage.").withStyle(ChatFormatting.DARK_PURPLE), true);
     }
 
-    /** For this mod's own ways to take or trade a skill (Greed, the Silver Tongue's deals). */
-    public static boolean blocksCopy(ResourceLocation id) { return enabled() && isGrimoireSkill(id); }
+    /** 7.57.0: the skills of the Black Cat race: they come and go with the race, nobody else gets one. */
+    public static boolean isCatSkill(ResourceLocation id) { return id != null && com.newuniverse.nusmp.skill.BlackCatSkills.ours(id); }
+
+    /** Skills nobody may copy, steal or trade: the grimoires and the Black Cat's. Asked by this mod's own ways to take one too (Greed, the Silver Tongue's deals, the wishes). */
+    public static boolean blocksCopy(ResourceLocation id) { return enabled() && (isGrimoireSkill(id) || isCatSkill(id)); }
 
     /** Should a grimoire skill arriving at {@code target} be refused? (copies, plunder, bestowal, any non-world grant) */
     public static boolean blocks(LivingEntity target, ResourceLocation skillId) {
-        return enabled() && isGrimoireSkill(skillId) && !isLegit(target);
+        return enabled() && (isGrimoireSkill(skillId) && !isLegit(target) || isCatSkill(skillId) && !(target instanceof ServerPlayer p && BlackCatAwakening.brings(p, skillId)));
     }
 
     // ---------------------------------------------------------------- Tensura's skill events
@@ -104,9 +110,9 @@ public final class GrimoireGuard {
                         try {
                             if (!enabled() || a == null || a.length < 4) return pass;
                             Object skill = a[3] instanceof io.github.manasmods.manascore.network.api.util.Changeable<?> c ? c.get() : null;
-                            if (skill instanceof io.github.manasmods.manascore.skill.api.ManasSkill ms
-                                    && isGrimoireSkill(SkillAPI.getSkillRegistry().getKey(ms).map(net.minecraft.resources.ResourceKey::location).orElse(null))) {
-                                if (a[1] instanceof Player thief) refused(thief);
+                            ResourceLocation id = skill instanceof io.github.manasmods.manascore.skill.api.ManasSkill ms ? SkillAPI.getSkillRegistry().getKey(ms).map(net.minecraft.resources.ResourceKey::location).orElse(null) : null;
+                            if (blocksCopy(id)) {
+                                if (a[1] instanceof Player thief) refused(thief, isCatSkill(id));
                                 return refuse;
                             }
                         } catch (RuntimeException ignored) {}

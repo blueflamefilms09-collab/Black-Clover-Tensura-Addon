@@ -20,6 +20,15 @@ public final class TowerChoice {
         public String id() { return name().toLowerCase(Locale.ROOT); }
     }
 
+    /** 7.57.0: the roads an admin left open, one bit per {@link Road}. Never none: with every road shut the Full Trial stays. */
+    public static int mask(boolean full, boolean chosen, boolean fate) { return Math.max(1, (full ? 1 : 0) | (chosen ? 2 : 0) | (fate ? 4 : 0)); }
+
+    /** The open roads of a mask, in their usual order; a mask without a known road means all three (a server from before 7.57.0 sends none). */
+    public static List<Road> open(int mask) {
+        List<Road> out = java.util.Arrays.stream(Road.values()).filter(r -> (mask >> r.ordinal() & 1) != 0).toList();
+        return out.isEmpty() ? List.of(Road.values()) : out;
+    }
+
     /** What Fate pays back. {@code percent} more mastery for {@code hours} of play; the big one is EP for good instead. */
     public enum Gift {
         SMALL(10, 1), MEDIUM(25, 3), BIG(0, 0);

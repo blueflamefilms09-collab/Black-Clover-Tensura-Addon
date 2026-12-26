@@ -53,7 +53,7 @@ public final class MultiverseConfig {
     public static final ModConfigSpec.BooleanValue TOWER_UNBREAKABLE;
     public static final ModConfigSpec.IntValue TOWER_MAGES;
     public static final ModConfigSpec.ConfigValue<String> TOWER_SECRET_ITEM;
-    public static final ModConfigSpec.BooleanValue TOWER_CHOICE, TOWER_FATE_GIFT, TOWER_LIGHT_GRIMOIRE;
+    public static final ModConfigSpec.BooleanValue TOWER_CHOICE, TOWER_FATE_GIFT, TOWER_LIGHT_GRIMOIRE, TOWER_ROAD_FULL, TOWER_ROAD_CHOSEN, TOWER_ROAD_FATE;
     public static final ModConfigSpec.DoubleValue WK_EP_MULT;
     public static final ModConfigSpec.IntValue SUMMONS_MIN_LEVEL, SUMMONS_MIN_MINUTES, WK_MIN_STARS, GRIMOIRE_MIN_EP, ANSWER_LIMIT_MINUTES;
     public static final ModConfigSpec.DoubleValue DUAL_ATTRIBUTE_CHANCE;
@@ -183,6 +183,10 @@ public final class MultiverseConfig {
         b.push("tower");
         TOWER_CHOICE = b.comment("7.25.0: the Tower Wizard first shows three roads to a grimoire: the Full Trial (his questions, as before), the Chosen Path (you pick the magic, the rest is rolled) and Fate (everything is rolled, with a gift). false = only the questions, exactly as before.")
                 .define("choice.enabled", true);
+        TOWER_ROAD_FULL = b.comment("7.57.0: which roads the Tower Wizard offers, one, two or all three (in the game: /multiverse wizard roads). The Full Trial: his questions decide the magic. With all three off the Full Trial stays.")
+                .define("choice.full", true);
+        TOWER_ROAD_CHOSEN = b.comment("The Chosen Path: the player picks the magic.").define("choice.chosen", true);
+        TOWER_ROAD_FATE = b.comment("Fate: everything is rolled.").define("choice.fate", true);
         TOWER_FATE_GIFT = b.comment("Fate pays a gift with the grimoire: 70 in 100 +10 % mastery for 1 hour of play, 25 in 100 +25 % for 3 hours and one more open page, 5 in 100 +5 % EP for good (once per player). false = no gift, and gifts already given stop working while it is off.")
                 .define("fate.gift", true);
         TOWER_LIGHT_GRIMOIRE = b.comment("7.56.0: the grimoire that comes from the tower's shelf is made of light: an open book of sparks in the colour of your magic. false = the floating book item of before. Looks only.")
