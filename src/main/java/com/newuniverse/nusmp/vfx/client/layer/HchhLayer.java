@@ -54,7 +54,7 @@ public final class HchhLayer extends AbstractVfxLayer {
         for (int i = count - 1; i >= 0; i--) {
             float t = (i + part) / count;
             if (t > reached) continue;                                     // the front runs out from the source
-            int n = Mth.floor(run) - i;
+            int n = Math.floorMod(Mth.floor(run) - i, 521);      // small: rnd() loses its randomness on big numbers and the flames line up into streaks
             float wide = 0.1f + t * spread;
             Vector3f c = new Vector3f(dir).mul(t * length).add(from).add((rnd(n, 1) - 0.5f) * wide, (rnd(n, 2) - 0.5f) * wide + t * t * 0.7f, (rnd(n, 3) - 0.5f) * wide);
             flame(ctx, buf, c, (0.2f + grown * (float) Math.sqrt(t)) * (0.7f + rnd(n, 4) * 0.6f), t, n, alpha);
