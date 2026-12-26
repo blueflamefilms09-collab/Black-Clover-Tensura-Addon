@@ -267,3 +267,23 @@ def ice(seed=5):
         A[:, s * 16:s * 16 + 16] = a
     return np.kron(np.clip(A, .14, 1), np.ones((4, 4)))
 save("ice", ice())
+# ---- a band of star runes for GlassDome (MagicMesh.STAR_RUNES): 512 x 64, repeats along u. Ten signs, each a small sky of its own: stars of two sizes, hairlines and bows between them; four-pointed stars part them. Own designs
+def star_runes():
+    k = 4; W, H = 512 * k, 64 * k; im = Image.new("L", (W, H)); d = ImageDraw.Draw(im); n = 10; bow = lambda x, y, m, a, b: [(x + m * np.cos(q), y + m * np.sin(q)) for q in np.linspace(a, b, 24)]
+    P2 = np.pi; RUNES = [   # lines, big stars, small stars; x and y in -1..1, up = +
+        ([[(-.6, -.8), (0, .8), (.6, -.8)], bow(0, -.75, .32, 0, P2)], [(0, .8)], [(-.6, -.8), (.6, -.8)]), ([bow(0, 0, .62, .6, 5.7), [(0, 0), (.62, 0)]], [(0, 0)], [(.52, .36), (.52, -.36)]),
+        ([[(-.6, .7), (-.1, .1), (-.5, -.7)], [(-.1, .1), (.6, .1)]], [(.6, .1)], [(-.6, .7), (-.5, -.7)]), ([[(0, .9), (0, -.9)], bow(0, .1, .55, P2, 2 * P2)], [(0, .9)], [(-.55, .1), (.55, .1)]),
+        ([[(-.6, .7), (.6, .3), (-.6, -.2), (.6, -.7)]], [(-.6, .7)], [(.6, .3), (-.6, -.2), (.6, -.7)]), ([bow(-.1, 0, .75, -1.9, 1.9), bow(-.45, 0, .7, -1.2, 1.2)], [(-.45, 0)], [(-.35, .7), (-.35, -.7)]),
+        ([[(0, .85), (.6, 0), (0, -.85), (-.6, 0), (0, .85)]], [(0, 0)], [(0, .85), (0, -.85)]), ([[(-.6, -.3), (-.1, .2), (.1, -.8), (.6, .75)]], [(.6, .75)], [(-.6, -.3), (-.1, .2), (.1, -.8)]),
+        ([[(-.55, .8), (.55, -.8)], [(.55, .8), (.1, .15)], [(-.55, -.8), (-.1, -.15)]], [(.55, .8)], [(-.55, .8), (-.55, -.8), (.55, -.8)]), ([bow(0, -.25, .5, 0, 2 * P2), [(0, .25), (0, .9)], [(-.35, .6), (.35, .6)]], [(0, -.25)], [(0, .9)])]
+    def star(x, y, m): d.polygon([(x + np.cos(q * P2 / 4) * m * (1 if q % 2 == 0 else .22), y + np.sin(q * P2 / 4) * m * (1 if q % 2 == 0 else .22)) for q in range(8)], fill=255)
+    for y0, w in ((5, 2.2), (59, 2.2), (9.5, .8), (54.5, .8)): d.rectangle([0, (y0 - w / 2) * k, W, (y0 + w / 2) * k], fill=255 if w > 1 else 150)
+    for i, (lines, big, small) in enumerate(RUNES):
+        cx = (i + .5) * W / n; at = lambda p: (cx + p[0] * 17 * k, H / 2 - p[1] * 17 * k)
+        for l in lines: d.line([at(p) for p in l], fill=235, width=int(1.9 * k), joint="curve")
+        for p in small: x, y = at(p); d.ellipse([x - 2.6 * k, y - 2.6 * k, x + 2.6 * k, y + 2.6 * k], fill=255)
+        for p in big: star(*at(p), 7.5 * k)
+        for e in (-W, 0, W): star((i * W / n) + e, H / 2, 6 * k)
+    wide = np.tile(np.asarray(im, float), (1, 3)); f = lambda b: np.asarray(Image.fromarray(wide.astype(np.uint8)).filter(ImageFilter.GaussianBlur(b)).crop((W, 0, 2 * W, H)).resize((512, 64), Image.LANCZOS), float) / 255
+    save("star_runes", np.clip(f(.1) + f(12) * .45, 0, 1))
+star_runes()

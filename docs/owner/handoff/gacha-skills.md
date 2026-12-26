@@ -105,3 +105,10 @@ Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial D
 - Ragnarok Hunt (owner's correction): the wolf's head model is unchanged; he now hangs above the centre, turns to the real foe of each blow and breathes out of his mouth. The baked head is hung as one stiff piece (`FollowerFxMesh.hang`, asked by `MagicMoves.hang`). Needs about 17 blocks of open height. Worst case 1308 faces.
 - White Hunt: wolves and fangs modelled in Blender (`v3/magic/models/winter_pack.py/.blend`), drawn by `WhiteHuntPack`, picture `magic_ice` (5 KB). Worst case 1688 faces.
 - A foe that steps close to the caster no longer drops out of the list of marks; only the caster itself does (by entity id).
+- Hollow Firmament (owner's correction): a closed glass ball in the manner of the Time Magic orb, with a ribbon of star runes. `GlassDome` is the shared helper for dome magic; picture `magic_star_runes` (10 KB); worst case 1984 faces. No Time Magic file was changed.
+
+### PAUSED by the owner on 2026-12-26. To do on return
+1. Read the server check of the pause commit, and the pictures of client run 51978963332 (moved wolf, ice wolves: the owner chose "Keep new ice wolves"). Then a client run with the glass ball; show the pictures.
+2. Finish the props in `docs/owner/art/follower_rework/v3/magic/wip_props/` (README there), show before and after, then put them in.
+3. Measure the jar (cap 500 MB, about 499 expected), release with `[smoke] [strict]`.
+4. Still waiting for the owner's ears on the follower sounds. Then the five skill kits with the approved numbers.
