@@ -96,3 +96,8 @@
 - No wiki picture found, drawn from the squad themes: Wizard King's Vow, Crimson Lion's Flame Lance, Silver Eagle's Galewing Bow, Magic Emperor's Black Halberd, Apprentice's Training Sword.
 - Canon question for the owner: in the anime Spirit of Boreas is a HALBERD and the wind bow is Spirit of Euros. The mod's Boreas stays a bow for now, drawn after Euros.
 - Black Sword Greed: the approved-in-shape new model, now purple again; also waits for a yes.
+
+### Seven relics remade in Blender (2026-12-26, PREVIEW ONLY, waits for the owner's yes)
+- `docs/owner/art/relics_seven/seven_relics.jpg`, `hourglass.gif`. Models: `tools/blender/relic_redo.py` (Blender, bpy). Pictures: `tools/weaponkit/relic_sheet.py`.
+- Left out of the old looks: the fan's rim spikes; the book's plain worn leather; the viola's silver hook and long light swirls (now two small spirits); the lantern's plain orb (now a wisp with a face).
+- Port still needs: the hand poses in `SIZE` as the item models' display entries, and for the hourglass a small client animation (sand slices, stream, 180 degree flip about the hand; parts are named in the mesh file). `pane` quads are light only, so the glass is see-through.

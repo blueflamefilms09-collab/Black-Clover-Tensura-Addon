@@ -9,7 +9,7 @@ import vassal_a as VA, vassal_b as VB
 from vassal_b import box, frame, flat, stroke, ell, dome, glow, prism
 
 SIZE = {"vassal_book": (.62, (-3, 5, 0), (72, 0, 0)), "vassal_fan": (1.05, (0, -8, 0), (72, 0, 0)), "vassal_gauntlet": (0, (0, 0, 0), (0, 0, 0)), "viola_of_moonlit_spirits": (.82, (0, 49, 0), (72, 0, 0)),
-        "wisp_lantern": (.55, (0, 47, 0), (72, 0, 0)), "written_consent": (.6, (0, -15.6, 0), (72, 0, 0)), "zogratis_hourglass": (.62, (0, 0, 5), (72, 0, 0))}
+        "wisp_lantern": (.55, (0, 47, 0), (72, 0, 0)), "written_consent": (.6, (0, -17, 3), (72, 0, 0)), "zogratis_hourglass": (.62, (0, 0, 5), (72, 0, 0))}
 
 
 def place(path, item):
@@ -64,7 +64,7 @@ def gauntlet(out):
     for i, (y, w) in enumerate(((5, 14.9), (12, 14.6), (19, 14.2))): sleeve("plate%d" % i, y, y + 6, w, w - .9, dk if i % 2 else st); sleeve("trim%d" % i, y - .4, y + .7, w + .35, w + .35, gold)
     sleeve("strap", 27.2, 31, 13.4, 13.4, lea); box("buckle", (13.2, 26.6, -3), (14.4, 31.6, 3), gold); box("buckle_in", (13.6, 28, -1.6), (14.7, 30.2, 1.6), dk)
     # the hand: palm block, a plate with the stone on its back, four closed fingers in three joints, thumb along the front
-    bl.bevel(box("palm", (-12, 33, -12), (12, 47, 12), lea), .8); bl.bevel(prism_x("back", [(34, -11), (34, 11), (44, 12), (48, 9), (48, -9), (44, -12)], 11.6, 15.2, st), .4)
+    bl.bevel(box("palm", (-13, 33, -13), (13, 47, 13), lea), .8); bl.bevel(prism_x("back", [(34, -11), (34, 11), (44, 12), (48, 9), (48, -9), (44, -12)], 11.6, 15.2, st), .4)
     bl.lathe("bezel", [(6.4, 14.8), (6.4, 16.4), (5.2, 17)], gold, sides=8, origin=(0, 41, 0), axis="x", caps=(True, True)); bl.lathe("stone", [(5, 16.6), (4.4, 18.2), (2.4, 19.2), (.01, 19.4)], gem, sides=8, origin=(0, 41, 0), axis="x", caps=(False, True))
     for k in range(4):
         z = -11.4 + k * 5.8
@@ -157,7 +157,7 @@ def hourglass(out):
     `rim` is solid; the sand is its own set of parts (sandA0..9 above the neck, sandB0..9 below, stream) so that the game can lower and raise it and turn the whole thing over."""
     bl.reset(24)
     gold = bl.mat("gold", rgb(240, 186, 72), metallic=1, rough=.28, bump="hammer", bstr=.12, bevel=.3); deep = bl.mat("deep", rgb(150, 96, 30), metallic=1, rough=.4, bevel=.2); wood = bl.mat("wood", rgb(84, 50, 26), rough=.5, bump="grain", bstr=.4, groove=rgb(40, 22, 12), gamount=.7, bevel=.2)
-    rim = bl.mat("rim", rgb(168, 210, 240), rough=.15, metallic=.2, bevel=.05); pane = glow("pane", rgb(60, 110, 150), rgb(70, 130, 180), .34); pink = glow("pink", rgb(255, 120, 200), rgb(255, 110, 200), .7, rough=.1); sand = glow("sand", rgb(232, 168, 62), rgb(255, 160, 40), .16, rough=.9); lit = glow("lit", rgb(255, 150, 220), rgb(255, 120, 210), 1.0)
+    rim = bl.mat("rim", rgb(168, 210, 240), rough=.15, metallic=.2, bevel=.05); pane = glow("pane", rgb(60, 110, 150), rgb(70, 130, 180), .34); pink = glow("pink", rgb(255, 120, 200), rgb(255, 110, 200), .7, rough=.1); sand = glow("sand", rgb(250, 192, 80), rgb(255, 176, 56), .32, rough=.9); lit = glow("lit", rgb(255, 150, 220), rgb(255, 120, 210), 1.0)
     for s in (1, -1):
         y = lambda a, b: (min(s * a, s * b), max(s * a, s * b))
         for n, a, b, w, m in (("plate", 15.2, 18, 11.4, gold), ("step", 14, 15.2, 9.4, deep), ("lip", 18, 19, 9.6, deep)): p, q = y(a, b); bl.bevel(box("%s%d" % (n, s), (-w, p, -w), (w, q, w), m), .35)
