@@ -58,10 +58,10 @@ final class MercuryFlow implements FlowTrio {
 
     /** A drop that strikes and throws up a crown of silver; the crown breaks into drops. */
     @Override public void burst(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), up = sin(PI * clamp(e * 1.15f + 0.05f)), open = 0.35f + 1.05f * ease(e * 1.3f), left = 1 - smooth((e - 0.75f) / 0.25f); int teeth = 11, cols = m.some(teeth * 4, teeth * 2), rows = 5;
+        float e = clamp(t / dur), up = sin(PI * clamp(e * 1.15f + 0.05f)), open = 0.35f + 1.05f * ease(e * 1.3f), left = 1 - smooth((e - 0.75f) / 0.25f); int teeth = 11, cols = m.some(teeth * 6, teeth * 2), rows = 7;
         if (up > 0.04f && left > 0.02f) for (int side = 0; side < 2; side++) {
             for (int i = 0; i <= rows; i++) for (int k = 0; k <= cols; k++) {
-                float f = i / (float) rows, a = TAU * k / cols, tooth = 0.5f + 0.5f * cos(a * teeth), hi = p * up * (0.75f + 0.95f * tooth * tooth * (0.7f + 0.3f * sin(a * 3 + 1))), q = p * open * (0.62f + 0.42f * f * f) - side * 0.05f * p * (1 - f), y = -0.35f * p + hi * f, x = cos(a) * q, z = sin(a) * q, bend = 0.9f * f + 0.55f * sin(a * teeth) * f, g = side == 0 ? 1 : -1;
+                float f = i / (float) rows, a = TAU * k / cols, tooth = 0.5f + 0.5f * cos(a * teeth), hi = p * up * (0.75f + 0.95f * tooth * (0.4f + 0.6f * tooth) * (0.7f + 0.3f * sin(a * 3 + 1))), q = p * open * (0.62f + 0.42f * f * f) - side * 0.05f * p * (1 - f), y = -0.35f * p + hi * f, x = cos(a) * q, z = sin(a) * q, bend = 0.9f * f + 0.55f * sin(a * teeth) * f, g = side == 0 ? 1 : -1;
                 m.node(x, y, z, 0.4f, 0.4f, silver(m, x, y, z, (cos(a) - sin(a) * bend * 0.6f) * g, -0.75f * f * g + 0.25f, (sin(a) + cos(a) * bend * 0.6f) * g, left));
             }
             m.net(MOON, false, cols + 1);

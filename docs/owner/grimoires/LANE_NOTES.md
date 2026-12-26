@@ -282,3 +282,21 @@ Owner: "get all magic vfx effect and stuff done first", and after the old / new 
 - **Size of the jar:** no picture added.
 - **Tests:** `FlowSpellsTest` (all sizes, lengths and times the books send). Game pictures: commit tokens `[clientshot] [shot-trio]` (`client/debug/TrioShots`): from the side, beside the older looks, at night, and real pages from the caster's own eyes.
 - Previews (tool, old next to new): `previews/slice20_{chain,chain_special,dark,lightning,mercury,crystal}.jpg`.
+- Fixed after the first game pictures: a chain link never fills the caster's own eyes (`FlowSolids.link` shrinks near the camera); crystal splinters are clear with bright edges instead of white; **Crystal Armor** is armour now (collar, belt and greaves of crystal, face free, breaks at its end: `CrystalFlow.armour`) and no longer a star out of the belly; mercury's splash and drops are rounder; a thin lightning arc keeps at least nine bends. Worst case now: Chain 2253, Lightning 2081, Mercury 2411, Crystal 1262 faces; a fifth of the detail: at most 917. `TrioShots`: a fresh villager before every real page, earlier pictures of Thunder God's Boots.
+
+## Slice 21 (DRAFT, not used by the game yet): the effects of all magics, group 2 (Memory, Soul, Soul Corpse, Song, Sound)
+
+- NEW (drafts, wait for the owner's yes): `MemoryFlow`, `SoulFlow`, `SoulCorpseFlow`, `SongFlow`, `SoundFlow` (`vfx/client/flow`). Nothing calls them.
+  Memory: film that unrolls, photographs that bleach white, everything comes a second time (echo, flashback). Soul: hollow-eyed souls of pale fire. Soul Corpse: five threads and a coffin nail, hands of bone under a turning puppeteer's cross, leaning graves. Song: five brass lines with solid notes, a clef. Sound: rings of pressed air, a wave form, ground that stands in waves.
+- REPLACED: nothing yet. KEPT: colours, sizes, times, damage and costs; the themes of the old layers (film, reels and frames; soul vortex; threads, hands and graves; staff and notes; wave form and equaliser).
+- Cost, worst case, faces (full / half detail / fifth): Memory 472 / 394 / 375, Soul 1935 / 872 / 855, Soul Corpse 1543 / 714 / 703, Song 2166 / 876 / 758, Sound 1529 / 699 / 648. Limit 2600 and 1000 in a crowd. No picture added.
+- Previews, old next to new, from the preview tool: `previews/slice21_{memory,soul,soul_corpse,song,sound}.jpg`.
+- To hook up: rows in `FlowTrios` (`of`, `ALL`, `COLORS`, `size`), the zones in `SolidSpells.stands`, the head of the five layers, `VfxCommand`, `FlowSpellsTest`, scenes in `TrioShots`.
+
+## Slice 22 (DRAFT, not used by the game yet): the effects of all magics, group 3 (Transmutation, Modification, Mud, Nail, Shakudo)
+
+- NEW (drafts, wait for the owner's yes): `TransmutationFlow` (one constructor argument: metal, flowers for Flowering, sand for Quagmire), `ModificationFlow`, `MudFlow`, `NailFlow`, `ShakudoFlow` (`vfx/client/flow`); `FlowSolids.swirl` (climbing lines of light). Nothing calls them.
+  Transmutation: stone turns to brass and jade on the way, plates of ground flip over one by one. Modification: needles sew the target up, claws lift the ground in cut blocks, a block is twisted, cut and pulled apart on threads of light. Mud: a wet clod, a bubbling pit, a spout. Nail: forged nails that stay stuck, a rain of them with red-hot wire along the rim, a hammer that drives the great nail home in three blows. Shakudo: black-violet alloy inlaid with gold, a hall of slabs, broken ground mended with gold.
+- REPLACED: nothing yet. KEPT: colours, sizes, times, damage and costs; the themes of the old layers.
+- Cost, worst case, faces (full / half detail / fifth): Transmutation 1702 / 869 / 562, Modification 926 / 408 / 385, Mud 2294 / 934 / 811, Nail 1531 / 859 / 719, Shakudo 697 / 422 / 367. Limit 2600 and 1000 in a crowd. No picture added.
+- Previews: `previews/slice22_{transmutation,modification,mud,nail,shakudo}.jpg`. To hook up: as slice 21; ROSE and SAND choose the look of Transmutation.

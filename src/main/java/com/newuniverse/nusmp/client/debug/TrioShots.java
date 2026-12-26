@@ -22,11 +22,14 @@ final class TrioShots {
             "old_mercury.1 7", "old_mercury.2 30", "old_mercury.3 12", "old_crystal.1 6", "old_crystal.2 30", "old_crystal.3 5",
             "night_chain.2 30", "night_dark.2 30", "night_lightning.2 31", "night_mercury.2 30", "night_crystal.2 30",
             "cast:chain:kunai_chains 6 10", "cast:chain:scorpio_chain 5 10", "cast:chain:pitless_viper 9 14", "cast:chain:heavy_chain 6 14", "back:chain:chain_cage 30", "front:chain:chain_armament 12 70",
-            "cast:dark:abyssal_pit 40", "back:dark:shadow_embrace 40", "cast:lightning:thunder_lance 5 10", "back:lightning:thunder_boots 30",
+            "cast:dark:abyssal_pit 40", "back:dark:shadow_embrace 40", "cast:lightning:thunder_lance 5 10", "back:lightning:thunder_boots 3 8",
             "cast:mercury:silver_spear 6 11", "cast:mercury:silver_blade 8 13", "cast:crystal:crystal_shards 6 11", "front:crystal:crystal_armor 12 70", "back:crystal:crystal_garden 40"};
     private static int step = -1, take, pic, at;
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
+
+    /** A fresh target on its spot; the last real page may have thrown it away. */
+    private static void target(Minecraft mc) { run(mc, "kill @e[type=minecraft:villager]", "summon minecraft:villager 200 -60 207 {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}"); }
 
     private static void cast(Minecraft mc, String what) {
         if (what.contains(":")) { String[] w = what.split(":"); run(mc, "anime_multiverse grimoire show @s " + w[1] + " " + w[2]); return; }
@@ -53,7 +56,7 @@ final class TrioShots {
             mc.resizeDisplay();
             return 80;
         }
-        if (s == 0) { run(mc, "summon minecraft:villager 200 -60 207 {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}"); return 40; }
+        if (s == 0) { target(mc); return 40; }
         if (take >= TAKES.length) { SolidSpells.setFlowing(true); mc.options.setCameraType(CameraType.FIRST_PERSON); return 0; }
         String[] f = TAKES[take].split(" ");
         String what = f[0].replace("old_", "").replace("night_", "");
@@ -62,6 +65,7 @@ final class TrioShots {
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
             run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "tp @s " + (real ? "200 -60 200 0 5" : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
+            if (real) target(mc);
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
             if (zone) { run(mc, "gamemode creative @s"); p.getAbilities().flying = true; p.onUpdateAbilities(); }
             pic = 1; at = 0;

@@ -53,6 +53,7 @@ final class FlowTrios {
     static void draw(MagicMesh m, int id, float t, float dur, float len, float size, int kind) {
         FlowTrio f = ALL[id / 3]; int part = id % 3;
         if (part == ZONE) { f.zone(m, t, dur, size); return; }
+        if (id == CRYSTAL * 3 + BURST && stays(id, dur)) { ((CrystalFlow) f).armour(m, t, dur, size); return; }
         if (stays(id, dur)) {
             float full = part == CAST ? 16 : 26, hold = full * (part == CAST ? (id / 3 == CHAIN ? 0.80f : 0.64f) : id / 3 == CHAIN ? 0.78f : 0.46f), end = full - (dur - t);
             t = Math.max(Math.min(t, hold), end); dur = full;

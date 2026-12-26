@@ -14,6 +14,7 @@ final class FlowSolids {
 
     /** One link bent from a square bar, flat or on its edge. Only the sides that face you: at most 16 faces. {@code s} 1 = a link of 0.27 blocks. */
     static void link(MagicMesh m, float x, float y, float z, float tx, float ty, float tz, boolean edge, float s, int dark, int light, int shine, float hot, float left) {
+        s *= smooth((len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z) - 0.75f) / 1.1f); if (s < 0.05f) return;       // never a bar of iron across your own eyes
         float half = 0.137f * s, wide = 0.074f * s, bar = 0.021f * s, ax = tz, ay = 0, az = -tx, l = len(ax, ay, az);
         if (l < 0.05f) { ax = 1; az = 0; l = 1; }
         ax /= l; az /= l;
@@ -123,15 +124,17 @@ final class FlowSolids {
     static void drop(MagicMesh m, float x, float y, float z, float vx, float vy, float vz, float r, float left) {
         if (r < 0.012f) return;
         float l = Math.max(1e-4f, len(vx, vy, vz)), tail = r * (1 + Math.min(2.2f, l * 5)); vx /= l; vy /= l; vz /= l;
-        for (int i = 0; i < 5; i++) { float g = PI * i / 4, c = -cos(g), k = c < 0 ? tail : r; X[i] = x + vx * c * k; Y[i] = y + vy * c * k; Z[i] = z + vz * c * k; W[i] = Math.max(0.001f, r * sin(g)); }
-        metal(m, 5, 6, left);
+        int k0 = m.some(100, 0) < 30 ? 5 : 6;
+        for (int i = 0; i < k0; i++) { float g = PI * i / (k0 - 1), c = -cos(g), k = c < 0 ? tail : r; X[i] = x + vx * c * k; Y[i] = y + vy * c * k; Z[i] = z + vz * c * k; W[i] = Math.max(0.001f, r * sin(g)); }
+        metal(m, k0, k0 == 5 ? 5 : 8, left);
+        if (k0 > 5) m.sprite(SPARK, true, x + 0.25f * r, y + 0.75f * r, z + 0.25f * r, r * 1.1f, 0, alpha(0xFFFFFFFF, 0.8f * left));      // the sun in it
     }
 
     // ------------------------------------------------------------------ lightning
     /** A jagged arc between two points; {@code seed} picks its bends, {@code upTo} 0..1 how far it has come. A dark blue sleeve keeps it blue before a bright sky. About 3 faces a bend. */
     static void arc(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, int n, float wild, float half, int seed, float upTo, float on, int deep, int glow, int core) {
         if (on < 0.03f || upTo < 0.04f) return;
-        n = Math.max(3, Math.min(38, m.some(n, 4)));
+        n = Math.max(m.some(100, 0) < 30 ? 3 : Math.min(n, 9), Math.min(38, m.some(n, 4)));
         float dx = x1 - x0, dy = y1 - y0, dz = z1 - z0; axes(dx, dy, dz);
         for (int i = 0; i <= n; i++) {
             float f = upTo * i / n, k = wild * (float) Math.sqrt(Math.max(0, 4 * f * (1 - f))) * (upTo < 1 && i == n ? 0.4f : 1), u = (rnd(i, seed) - 0.5f) * 2 * k, v = (rnd(i, seed + 7) - 0.5f) * 2 * k;
@@ -140,6 +143,31 @@ final class FlowSolids {
         for (int o = 0; o < 4; o++) {
             for (int i = 0; i <= n; i++) m.point(X[i], Y[i], Z[i], half * (o == 0 ? 2.5f : o == 1 ? 8 : o == 2 ? 1.5f : 0.75f) * (0.75f + 0.5f * rnd(i, seed + 3)), alpha(o == 0 ? deep : o == 3 ? core : glow, on * (o == 0 ? 0.75f : o == 1 ? 0.32f : 1)));
             m.ribbon(o < 2 ? SOFT : RIBBON, o != 0, o < 2 ? 0 : 1.5f, 0.5f);
+        }
+    }
+
+    /** A box from its middle and three half sides; only what faces you. */
+    static void box(MagicMesh m, float x, float y, float z, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, int dark, int light, float left) {
+        for (int f = 0; f < 6; f++) {
+            int g = f / 2; float s = f % 2 == 0 ? 1 : -1, nx = s * (g == 0 ? ax : g == 1 ? bx : cx), ny = s * (g == 0 ? ay : g == 1 ? by : cy), nz = s * (g == 0 ? az : g == 1 ? bz : cz), ux = g == 0 ? bx : ax, uy = g == 0 ? by : ay, uz = g == 0 ? bz : az, vx = g == 2 ? bx : cx, vy = g == 2 ? by : cy, vz = g == 2 ? bz : cz;
+            if (nx * (m.eye(0) - x - nx) + ny * (m.eye(1) - y - ny) + nz * (m.eye(2) - z - nz) <= 0) continue;
+            float l = len(nx, ny, nz); int c = alpha(shade(dark, light, nx / l, ny / l, nz / l), left);
+            for (int i = 0; i < 4; i++) { float u = i % 2 == 0 ? -1 : 1, v = i < 2 ? -1 : 1; m.node(x + nx + ux * u + vx * v, y + ny + uy * u + vy * v, z + nz + uz * u + vz * v, 0.4f, 0.4f, c); }
+            m.net(MOON, false, 2);
+        }
+    }
+
+    /** A ring bent from a square bar round the direction n: firm, with light and shade. 4 faces a step. */
+    static void hoop(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, float bar, float high, float turn, int n, int dark, int light, float left) {
+        if (r < 0.02f || left < 0.04f) return;
+        axes(nx, ny, nz); n = Math.max(8, m.some(n, 10));
+        for (int f = 0; f < 4; f++) {
+            for (int i = 0; i <= n; i++) {
+                float a = turn + TAU * i / n, c = cos(a), d = sin(a), ox = F[3] * c + F[6] * d, oy = F[4] * c + F[7] * d, oz = F[5] * c + F[8] * d, up = f == 2 ? 1 : f == 3 ? -1 : 0, o = f == 0 ? 1 : f == 1 ? -1 : 0;
+                int col = alpha(shade(dark, light, ox * o + F[0] * up, oy * o + F[1] * up, oz * o + F[2] * up), left);
+                for (int e = -1; e < 2; e += 2) { float q = r + (f < 2 ? o : e) * bar, h = (f < 2 ? e : up) * high; m.node(x + ox * q + F[0] * h, y + oy * q + F[1] * h, z + oz * q + F[2] * h, 0.4f, 0.4f, col); }
+            }
+            m.net(MOON, false, 2);
         }
     }
 
@@ -162,4 +190,14 @@ final class FlowSolids {
     }
     /** The i-th of n directions spread evenly over a ball: 0 x, 1 y, 2 z. */
     static float way(int i, int n, int axis) { float u = 1 - 2 * (i + 0.5f) / n, s = (float) Math.sqrt(1 - u * u), a = i * 2.39996f; return axis == 1 ? u : axis == 0 ? cos(a) * s : sin(a) * s; }
+
+    /** Lines of light that climb round the middle, wide at one end and thin at the other: the magic between the solid pieces. {@code r0} and {@code r1} the radius below and above. */
+    static void swirl(MagicMesh m, float y, float high, float r0, float r1, int strands, float turn, float wide, int glow, int core, float left) {
+        if (left < 0.04f || high < 0.02f) return;
+        int n = Math.max(8, m.some(18, 8));
+        for (int k = 0; k < strands; k++) for (int o = 0; o < 2; o++) {
+            for (int i = 0; i <= n; i++) { float f = i / (float) n, a = turn + k * TAU / strands + f * 4.2f, q = mix(r0, r1, smooth(f)); m.point(cos(a) * q, y + high * f, sin(a) * q, wide * (o == 0 ? 1 : 0.32f) * sin(PI * Math.min(1, 0.06f + f)), alpha(o == 0 ? glow : core, left * (o == 0 ? 0.55f : 0.95f) * smooth((1 - f) * 3) * smooth(f * 6))); }
+            m.ribbon(RIBBON, true, 0, 0.5f);
+        }
+    }
 }
