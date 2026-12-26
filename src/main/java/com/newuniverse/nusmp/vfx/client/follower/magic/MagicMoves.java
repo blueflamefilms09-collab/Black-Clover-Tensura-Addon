@@ -7,7 +7,8 @@ public final class MagicMoves {
     private MagicMoves() {}
 
     private static final java.util.Set<String> ALL = java.util.Set.of("totality_path_of_totality", "primordial_first_fire_breath", "heavenpiercer_breach_of_heaven", "wtree_the_tree_still_stands", "wtree_the_tree_goes_home", "firstdawn_lotus_of_first_light", 
-            "hollow_galaxy_rain", "hollow_hollow_sun_pull", "dawn_judgement_beam", "dawn_eternal_daybreak", "aurora_borealis_blessing", "rift_step");
+            "hollow_galaxy_rain", "hollow_hollow_sun_pull", "dawn_judgement_beam", "dawn_eternal_daybreak", "aurora_borealis_blessing", "rift_step",
+            "hollow_firmament", "lunar_eclipse", "gleipnir_ragnarok_hunt", "winter_white_hunt", "pyre_of_the_last_library", "meteor_constellation", "sovereign_sword_rain", "veil_palace_garden");
 
     public static boolean has(String move) { return ALL.contains(move); }
     public static java.util.Set<String> all() { return ALL; }
@@ -27,6 +28,14 @@ public final class MagicMoves {
             case "dawn_eternal_daybreak" -> EternalDaybreak.draw(m, t);
             case "aurora_borealis_blessing" -> BorealisBlessing.draw(m, t);
             case "rift_step" -> RiftStep.draw(m, t);
+            case "hollow_firmament" -> HollowFirmament.draw(m, t);
+            case "lunar_eclipse" -> LunarEclipse.draw(m, t);
+            case "gleipnir_ragnarok_hunt" -> RagnarokHunt.draw(m, t);
+            case "winter_white_hunt" -> WhiteHunt.draw(m, t);
+            case "pyre_of_the_last_library" -> PyreOfTheLastLibrary.draw(m, t);
+            case "meteor_constellation" -> MeteorConstellation.draw(m, t);
+            case "sovereign_sword_rain" -> SwordRain.draw(m, t);
+            case "veil_palace_garden" -> PalaceGarden.draw(m, t);
             default -> { return false; }
         }
         return true;

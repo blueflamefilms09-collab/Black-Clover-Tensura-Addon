@@ -248,7 +248,7 @@ def eclipse_step():
     boom(8, -1, (120, 50), .5, (("swing_a", 2, W(r=.8)), ("cloth", -3, W(r=.8))), .3, thud=-8)
     for i, t in enumerate((9, 10, 11)): m.put(c("sword_draw", .02, .3, 1.2 + .12 * i, low=9000), t - 1, -7, .4)
     boom(12, 1, (100, 42), .6, (("sword_draw", 1, W(r=.95, d=1.4, low=9000)), ("thump_a", 0, W(r=.9)), ("swing_b", -3, {})), .5); air(16, -8, 1500, 350, 12, .2); shimmer(494, 13, 28, 9, -12, "minor", .7, 0)
-@move("vault", 1.2, (29,), "Moon swallows sun")
+@move("vault", 1.2, (29,), "The moon turns to blood")
 def lunar_eclipse():
     hum(123.5, 0, 30, -4, "bowl_low", .9, (1, 1.2)); choir(0, 29, -6, .56, .9, low=2000, notes=(1, 1.189)); breath(0, 21, -8, 700, 130, power=.9); m.put(c("grind", 0, 1.1, .45, low=900), 4, -10); bed("torch", 0, 20, -12, .3, .6, low=1800)
     m.strike(c("gong", 0, 3, .55), 21, -9, .5); back("cymbal_rev", 28.6, -12, r=.8)

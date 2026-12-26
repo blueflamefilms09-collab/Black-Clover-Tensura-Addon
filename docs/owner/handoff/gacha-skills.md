@@ -96,3 +96,9 @@ Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial D
 - Flowing magic turned white before the bright sky. It is blended (one, 1 - alpha) now; `FxRenderer.cover()` lets it hide more of the sky the brighter the day is. Night is as before.
 - Judgement Beam: the solid guard became a rune circle with two horns of sunfire. Borealis Blessing: the threads to the allies are braided light. Old files stay in `follower_fx/first/`.
 - `skill.kit.tree` stands 20 blocks beside the spawn column now (other self-tests ask for the highest block there).
+
+## The last eight weak moves are flowing magic now (12 agents: builder, harsh checker, fixer)
+- Hollow Firmament, Lunar Eclipse, Ragnarok Hunt, White Hunt, Pyre of the Last Library, Meteor Constellation, Sword Rain, Palace Garden (`vfx/client/follower/magic/`). REPLACED looks only: length, hits, limb movement, damage and range are the same. Old files in `follower_fx/first/` (`followers.remade = off`).
+- Worst case in faces, magic and solids together (limit 2600 + 512): 1523, 883, 1289, 1170, 1393, 1390, 1354, 1498. Far away about 40 percent less. No allocation per frame, no new packets, no server work.
+- Six new small pictures (94 KB): `magic_milky, _sigil_moon, _chain, _rime, _crown, _silk`, painted by `tools/followers/magic_textures.py`.
+- Test one: `/multiverse gacha effect <move>`.

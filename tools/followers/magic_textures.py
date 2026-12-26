@@ -152,4 +152,85 @@ save("galaxy", g)
 # northern light: v runs along the curtain (it repeats), u goes up it: a sharp bright hem at the bottom, rays of different length that thin out to the top
 h = np.linspace(0, 1, N)[None, :]; ray = even(noise(N, N, 22, 1, 151)[:, :1] * .8 + noise(N, N, 9, 1, 161)[:, :1] + .35 * noise(N, N, 64, 1, 171)[:, :1]); tall = .62 + .38 * even(noise(N, N, 7, 1, 181)[:, :1])
 save("aurora", np.clip(h * 14, 0, 1) * np.clip(1 - h / tall, 0, 1) ** .85 * (.42 + .68 * ray) * (1 + .35 * np.exp(-((h - .07) / .05) ** 2)))
+# the band of the milky way: u runs along it (it repeats), v across: thin heaps of light and a dark lane that branches down its middle. Its stars are single sprites
+yy = (np.arange(M) + .5) / M * 2 - 1; ma, mb, mc = fbm(M, M, 4, 4, 191), fbm(M, M, 5, 6, 201, 5), fbm(M, M, 12, 14, 211, 4); mid = .16 * np.sin(np.arange(M) / M * tau + 1)[None, :] + (ma - .5) * .35; q = yy[:, None] - mid
+g = np.exp(-np.abs(q / .46) ** 1.7) * (.30 + .75 * even(bend(mb, (ma - .5) * 60, (mc - .5) * 50))) * (.72 + .45 * mc); g *= 1 - .8 * np.exp(-((q + (mc - .5) * .5 + .04) / .075) ** 2) * np.clip(ma * 2.4 - .4, 0, 1)
+save("milky", g / g.max() * np.clip((1 - np.abs(yy[:, None])) * 4, 0, 1))
+# moon: the ring carries the eight phases on a thin orbit, the script is crescents and notches, in the middle three sabre moons chase each other round a small full one
+CUTS = [[arc(0, 0, .8, .4, 2.8), arc(-.35, 0, .75, .75, 2.4)], [[(0, .9), (0, -.9)], arc(0, .1, .55, -1.5, 1.5)], [arc(0, 0, .8, 3.5, 5.9), arc(.35, 0, .75, 3.9, 5.5), [(.2, 0), (.8, 0)]], [arc(0, -.1, .6, 1.7, 4.6), [(0, .9), (0, .1)]], [[(-.6, .7), (.6, .7)], arc(0, -.3, .6, -1.2, 1.2), [(0, -.3), (0, -.9)]]]
+s = Sigil(); s.circle(.985, 4); s.circle(.835, 6); s.circle(.905, 4)
+def phase(x, y, a, i):
+    o, t = np.array((np.sin(a), -np.cos(a))), np.array((np.cos(a), np.sin(a))); P = lambda u, v, m=40: tuple(np.array((x, y)) + (t * u + o * v) * m); e = np.cos(np.pi * i / 4); sg = 1 if i <= 4 else -1; w = np.linspace(-np.pi / 2, np.pi / 2, 20)
+    if i: s.d.polygon([P(sg * np.cos(q), np.sin(q)) for q in w] + [P(sg * e * np.cos(q), np.sin(q)) for q in w[::-1]], fill=255)
+s.sat(8, .905, 50, phase); [s.arc(.945, tau * i / 8 + .17, tau * (i + 1) / 8 - .17, 3) for i in range(8)]; G(16, CUTS, 46, s); s.circle(.58, 5); s.circle(.545, 3)
+for i in range(3):
+    a = tau * i / 3; c = s.p(a, .27); c = np.array(c); m1, m2 = .255 * C, .225 * C; f = lambda q, m, d: tuple(c + d + m * np.array((np.sin(q), -np.cos(q)))); d = np.array((np.sin(a + 2.3), -np.cos(a + 2.3))) * .085 * C
+    big = [f(q, m1, 0) for q in np.linspace(0, tau, 80)]; lit = [z for z in big if np.hypot(*(np.array(z) - c - d)) >= m2]; far = max(range(80), key=lambda j: -np.hypot(*(np.array(big[j]) - c - d)) + 0); lit = [big[(far + j) % 80] for j in range(80) if np.hypot(*(np.array(big[(far + j) % 80]) - c - d)) >= m2]
+    ins = [f(q, m2, d) for q in np.linspace(0, tau, 160)]; near = min(range(160), key=lambda j: np.hypot(*(np.array(ins[j]) - np.array(lit[-1])))); step = 1 if np.hypot(*(np.array(ins[(near + 8) % 160]) - c)) < m1 else -1; back = []
+    for j in range(160):
+        z = ins[(near + step * j) % 160]; back.append(z)
+        if j > 10 and np.hypot(*(np.array(z) - np.array(lit[0]))) < 9: break
+    s.d.polygon(lit + back, fill=255)
+s.circle(.10, 5); s.oval(C, C, 26, 5, 255); s.save("moon")
+# ---- Gleipnir: a band of chain for MagicMesh.ribbon, one link from the front and one from the edge to a tile. A tile is 4 wires wide and 6 long; every wire is round, with a dark gap where it passes over another
+def wire(d, k=.5): return np.clip(1 - (d / k) ** 2, 0, 1) ** .5
+Y, X = np.mgrid[0:256, 0:256]; X = ((X + .5) / 256 - .5) * 4; Y = (Y + .5) / 256 * 6; near = lambda c: (Y - c + 3) % 6 - 3
+def oval(c, long, wide): q = np.maximum(np.abs(near(c)) - long, 0); return np.abs(np.hypot(X, q) - wide)
+face = oval(1.5, .95, 1.18); a = wire(face) * (.60 + .40 * wire(face, .2)); a *= 1 - .45 * (np.abs(near(1.5)) < .62) * (np.abs(np.sin(near(1.5) * 7.6)) < .28) * (face < .3)      # signs cut into its long sides
+edge = np.hypot(X, np.maximum(np.abs(near(4.5)) - 1.72, 0)); e = wire(edge, .52) * (.60 + .40 * wire(edge, .18)); a = np.where(edge < .52, e, a * np.clip((edge - .60) * 9, 0, 1)); save("chain", a)
+# one arm of a snow crystal, root at v = 0: ribs with ridges, side arms at 60 degrees with their own twigs, small plates at the ends. It lies in a sixth of a circle (half as wide as .577 of its length), and its height falls to the tip, so that it grows out of the root when its alpha rises
+rib = Image.new("F", (1024, 1024)); d = ImageDraw.Draw(rib); at = lambda x, y: (512 + x / .5774 * 512, y * 1024); T60 = (np.sin(np.pi / 3), np.cos(np.pi / 3)); ribs = [((0, .05), (0, .97), .025)]
+for y0, l in ((.24, .10), (.33, .17), (.43, .235), (.53, .29), (.63, .25), (.72, .185), (.80, .125), (.87, .07)):
+    for s in (-1, 1):
+        ribs.append(((0, y0), (s * T60[0] * l, y0 + T60[1] * l), .0155))
+        for q in np.arange(.075, l - .03, .07):                                              # twigs: one along the arm, one straight out
+            p = (s * T60[0] * q, y0 + T60[1] * q); k = min(.05, (l - q) * .55); ribs += [(p, (p[0], p[1] + k), .0085), (p, (p[0] + s * T60[0] * k * .8, p[1] - T60[1] * k * .8), .0085)]
+for wd, h in ((1.5, .34), (1., .62), (.55, .84), (.22, 1.)):
+    for (a0, b0), (a1, b1), r in ribs: p, q = at(a0, b0), at(a1, b1); w = max(2, int(r * wd * 1024 * 1.5)); d.line([p, q], fill=h, width=w); [d.ellipse([c[0] - w / 2, c[1] - w / 2, c[0] + w / 2, c[1] + w / 2], fill=h) for c in (p, q)]
+    for y0, k in ((.915, .055), (.17, .10)): d.polygon([at(0, y0 - k * wd), at(k * .55 * wd, y0 - k * .1 * wd), at(k * .55 * wd, y0 + k * .3 * wd), at(0, y0 + k * wd), at(-k * .55 * wd, y0 + k * .3 * wd), at(-k * .55 * wd, y0 - k * .1 * wd)], fill=h * (.8 if wd > .5 else .55))
+a = np.asarray(rib.resize((256, 256), Image.BOX)); haze = np.asarray(Image.fromarray(np.uint8(a * 255)).filter(ImageFilter.GaussianBlur(6)), float) / 255; yy = (np.mgrid[0:256, 0:256][0] + .5) / 256; xx = np.abs((np.mgrid[0:256, 0:256][1] + .5) / 128 - 1) * .5774
+save("rime", np.maximum(a, haze * .5) * (1.02 - .52 * np.hypot(xx, yy)) * (xx < yy * .5774 + .004))
+
+# ---- two friezes that repeat along u. They are wrapped as standing bands, or laid down as rings and rosettes (net of MagicMesh)
+class Frieze:
+    """drawn at four times the size, three tiles side by side so nothing breaks at the seam. x 0..1 along the tile, y 0..1 down the picture"""
+    def __init__(s): s.im = Image.new("L", (3 * S, S)); s.d = ImageDraw.Draw(s.im)
+    def line(s, pts, w=8): [s.d.line([((x + k) * S, y * S) for x, y in pts], fill=255, width=w, joint="curve") for k in range(3)]
+    def oval(s, x, y, m, w=6, fill=None): [s.d.ellipse([(x + k) * S - m, y * S - m, (x + k) * S + m, y * S + m], outline=255, width=w, fill=fill) for k in range(3)]
+    def fill(s, pts, c=255): [s.d.polygon([((x + k) * S, y * S) for x, y in pts], fill=c) for k in range(3)]
+    def get(s, soft, glow): f = lambda i: np.asarray(i.resize((768, 256), Image.LANCZOS), float)[:, 256:512] / 255; return np.clip(f(s.im) * .98 + f(s.im.filter(ImageFilter.GaussianBlur(soft))) * glow, 0, 1)
+bez = lambda a, b, c, d, n=20: [tuple((1 - q) ** 3 * np.array(a) + 3 * (1 - q) ** 2 * q * np.array(b) + 3 * (1 - q) * q * q * np.array(c) + q ** 3 * np.array(d)) for q in np.linspace(0, 1, n)]
+# the crown: v 0 .. .62 a band with stones, arches and one tall lily to a tile, with a pearl on a small point between two; v .66 .. 1 the band of the court: swords between two lines and a thorny vine
+s = Frieze(); [s.line([(0, y), (1, y)], w) for y, w in ((.605, 12), (.585, 5), (.485, 5), (.465, 9))]
+for x in (0, .5): s.fill([(x - .10, .535), (x, .50), (x + .10, .535), (x, .57)]); s.oval(x + .25, .535, 20, 6); s.oval(x + .25, .535, 7, 4, 255)
+for b in (-1, 1):
+    X = lambda x: .5 + b * x
+    s.line(bez((X(.5), .30), (X(.40), .44), (X(.22), .47), (X(.10), .30)), 9); s.line(bez((X(.5), .35), (X(.40), .455), (X(.25), .47), (X(.16), .40)), 4)
+    s.line(bez((X(.07), .455), (X(.02), .30), (X(.11), .22), (X(0), .03)), 9)                       # the tall leaf in the middle
+    s.line(bez((X(.045), .30), (X(.12), .13), (X(.27), .12), (X(.25), .235)), 9); s.line(bez((X(.25), .235), (X(.21), .27), (X(.165), .235), (X(.20), .205)), 7)      # the two that roll outward
+s.line([(.5, .10), (.5, .42)], 5); s.line([(.41, .315), (.59, .315)], 10); s.oval(.5, .385, 16, 5, 255); s.oval(0, .245, 34, 7); s.oval(0, .245, 15, 5, 255); s.line([(0, .285), (0, .455)], 7)
+[s.line([(0, y), (1, y)], w) for y, w in ((.685, 5), (.705, 9), (.955, 9), (.975, 5))]
+for x in (0, .5):
+    s.fill([(x, .725), (x + .022, .765), (x + .018, .865), (x - .018, .865), (x - .022, .765)]); s.line([(x - .075, .872), (x + .075, .872)], 10); s.line([(x, .87), (x, .92)], 9); s.oval(x, .928, 11, 5, 255)
+    s.line([(x + .11 + .28 * q, .83 + .055 * np.sin(q * tau)) for q in np.linspace(0, 1, 24)], 7)
+    for q, up in ((.12, 1), (.34, -1), (.62, 1), (.84, -1)): c, y0 = x + .11 + .28 * q, .83 + .055 * np.sin(q * tau); s.fill([(c - .018, y0), (c + .028, y0 - up * .045), (c + .018, y0)])
+save("crown", s.get(11, .42))
+# her silk: v 0 .. .60 cloth in soft folds with small flowers woven in, to .80 the lace of its hem (scallops with a blossom in each); under it a row of four pictures of a quarter each: a blossom, two petals, a pearl
+s = Frieze(); wave_ = lambda x: .765 - .045 * abs(np.sin(x * tau)) ** .8
+s.line([(0, .598), (1, .598)], 8); s.line([(0, .615), (1, .615)], 4); xs = np.linspace(0, 1, 97); s.line([(x, wave_(x) + .02) for x in xs], 11); s.line([(x, wave_(x) - .012) for x in xs], 4)
+def flower(cx, cy, r, w=6, turn=0.):
+    for i in range(5):
+        a = tau * i / 5 + turn; P = lambda q, k: (cx + r * k * np.sin(a + q), cy - r * k * np.cos(a + q)); s.line(bez(P(0, .22), P(-.75, .75), P(-.45, 1.12), P(0, .88)) + bez(P(0, .88), P(.45, 1.12), P(.75, .75), P(0, .22)), w)
+    s.oval(cx, cy, r * S * .17, 4, 255)
+for x in (.25, .75): flower(x, .675, .058, 6); [s.line(bez((x + b * .065, .69), (x + b * .12, .64), (x + b * .17, .65), (x + b * .20, .70)), 5) for b in (-1, 1)]; [s.oval(x + b * .215, .715, 11, 5, 255) for b in (-1, 1)]
+for x, yy in ((.12, .47), (.62, .40), (.38, .25), (.88, .18)): flower(x, yy, .026, 4, x * 9)
+lace = s.get(9, .4); py_, px_ = np.mgrid[0:256, 0:256] / 256.; fold = .5 + .30 * np.sin(px_ * tau * 3 + .7 * np.sin(px_ * tau * 2)) + .20 * np.sin(px_ * tau * 7 + 1); weave = fbm(256, 256, 3, 6, 191)
+cloth = (.34 + .22 * fold ** 1.5 + .10 * weave) * (py_ < .60) + (.20 + .10 * fold) * ((py_ >= .60) & (py_ < np.vectorize(wave_)(px_) + .02)); pic = np.maximum(cloth, lace * .96)
+row = np.zeros((48, 256)); g_ = np.mgrid[0:48, 0:64]; b_, a_ = (g_[0] - 23.5) / 22, (g_[1] - 31.5) / 22; rr_, an = np.hypot(a_, b_), np.arctan2(a_, -b_)
+pet = np.abs(((an / tau * 5 + .5) % 1) - .5) * 2; edge = .60 + .40 * np.cos(pet * np.pi / 2) ** .6 - .10 * np.exp(-(pet / .16) ** 2)
+row[:, 0:64] = np.clip((edge - rr_) * 9, 0, 1) * (.52 + .34 * np.clip(rr_ * 1.2, 0, 1) - .30 * np.exp(-((pet - 1) / .13) ** 2) * (rr_ > .16)) + .55 * np.exp(-(rr_ / .16) ** 2)
+for i, (wd, lean_) in enumerate(((.62, .0), (.44, .28))):
+    ax = a_ - lean_ * (1 - b_ * b_); wide = wd * np.sqrt(np.clip(1 - b_ * b_, 0, 1)) * (.72 - .34 * b_); notch = .22 * np.exp(-(ax / .16) ** 2); row[:, 64 + 64 * i:128 + 64 * i] = np.clip((1 - np.abs(ax) / (wide + 1e-3)) * 3.2, 0, 1) * np.clip((b_ + 1 - notch) * 9, 0, 1) * (.50 + .40 * np.clip(.5 - b_ * .5, 0, 1) - .10 * np.exp(-(ax / .07) ** 2))
+row[:, 192:] = np.clip((.62 - rr_) * 9, 0, 1) * (.45 + .3 * np.clip(1 - np.hypot(a_ + .2, b_ + .22) / .5, 0, 1) + .25 * (rr_ > .52)); pic[208:] = row
+save("silk", pic)
 print("ok", sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT) if f.startswith("magic_")))

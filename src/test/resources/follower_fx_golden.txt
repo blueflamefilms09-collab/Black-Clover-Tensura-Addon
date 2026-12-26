@@ -10,10 +10,6 @@ burning_pages 14 9.0 5.0 -7.0 68 5.67 127.0 2
 burning_pages 14 -14.0 3.0 21.0 77 5.92 129.4 2
 burning_pages 29 9.0 5.0 -7.0 137 10.98 124.7 2
 burning_pages 29 -14.0 3.0 21.0 128 10.44 126.0 2
-pyre_of_the_last_library 21 9.0 5.0 -7.0 219 181.44 72.5 0
-pyre_of_the_last_library 21 -14.0 3.0 21.0 217 170.50 76.7 0
-pyre_of_the_last_library 42 9.0 5.0 -7.0 257 137.15 100.4 2
-pyre_of_the_last_library 42 -14.0 3.0 21.0 254 136.86 99.9 2
 smoulder_ward 18 9.0 5.0 -7.0 286 38.29 90.4 2
 smoulder_ward 18 -14.0 3.0 21.0 284 38.05 91.4 2
 smoulder_ward 37 9.0 5.0 -7.0 287 38.47 90.5 2
@@ -42,10 +38,6 @@ sovereign_gravewalk 15 9.0 5.0 -7.0 134 17.46 95.8 0
 sovereign_gravewalk 15 -14.0 3.0 21.0 133 17.44 88.4 0
 sovereign_gravewalk 30 9.0 5.0 -7.0 130 21.22 98.5 2
 sovereign_gravewalk 30 -14.0 3.0 21.0 132 21.32 97.4 2
-sovereign_sword_rain 30 9.0 5.0 -7.0 192 158.39 82.6 2
-sovereign_sword_rain 30 -14.0 3.0 21.0 191 156.88 83.6 2
-sovereign_sword_rain 60 9.0 5.0 -7.0 140 101.83 81.4 2
-sovereign_sword_rain 60 -14.0 3.0 21.0 142 102.35 82.8 2
 dawn_aegis_of_morning 14 9.0 5.0 -7.0 192 11.90 126.4 2
 dawn_aegis_of_morning 14 -14.0 3.0 21.0 187 11.76 125.8 2
 dawn_aegis_of_morning 29 9.0 5.0 -7.0 160 11.12 124.9 2
@@ -66,10 +58,6 @@ gleipnir_hunt_leap 13 9.0 5.0 -7.0 120 7.13 118.0 0
 gleipnir_hunt_leap 13 -14.0 3.0 21.0 119 7.07 107.0 0
 gleipnir_hunt_leap 26 9.0 5.0 -7.0 182 24.95 94.2 0
 gleipnir_hunt_leap 26 -14.0 3.0 21.0 205 25.59 85.2 0
-gleipnir_ragnarok_hunt 26 9.0 5.0 -7.0 263 555.98 102.1 4
-gleipnir_ragnarok_hunt 26 -14.0 3.0 21.0 262 542.38 105.3 4
-gleipnir_ragnarok_hunt 53 9.0 5.0 -7.0 290 575.46 113.0 4
-gleipnir_ragnarok_hunt 53 -14.0 3.0 21.0 283 527.39 116.0 4
 gleipnir_spectral_lunge 16 9.0 5.0 -7.0 279 182.38 119.2 0
 gleipnir_spectral_lunge 16 -14.0 3.0 21.0 280 194.23 111.9 0
 gleipnir_spectral_lunge 32 9.0 5.0 -7.0 251 149.86 118.3 2
@@ -86,10 +74,6 @@ tempest_impale 15 9.0 5.0 -7.0 248 55.70 118.3 2
 tempest_impale 15 -14.0 3.0 21.0 249 55.83 120.0 2
 tempest_impale 30 9.0 5.0 -7.0 292 24.00 117.3 2
 tempest_impale 30 -14.0 3.0 21.0 290 23.93 115.0 2
-hollow_firmament 26 9.0 5.0 -7.0 240 234.29 172.7 0
-hollow_firmament 26 -14.0 3.0 21.0 243 237.26 174.3 0
-hollow_firmament 53 9.0 5.0 -7.0 273 237.92 169.4 0
-hollow_firmament 53 -14.0 3.0 21.0 282 245.19 169.2 0
 hollow_orbit_ring_ward 16 9.0 5.0 -7.0 223 22.73 150.5 2
 hollow_orbit_ring_ward 16 -14.0 3.0 21.0 224 23.49 148.7 2
 hollow_orbit_ring_ward 32 9.0 5.0 -7.0 223 23.22 151.1 2
@@ -114,10 +98,6 @@ eclipse_step 10 9.0 5.0 -7.0 180 10.58 112.7 2
 eclipse_step 10 -14.0 3.0 21.0 178 10.56 116.6 2
 eclipse_step 20 9.0 5.0 -7.0 143 3.93 146.7 2
 eclipse_step 20 -14.0 3.0 21.0 144 3.87 157.6 2
-lunar_eclipse 17 9.0 5.0 -7.0 108 26.05 110.1 2
-lunar_eclipse 17 -14.0 3.0 21.0 111 28.25 116.6 2
-lunar_eclipse 34 9.0 5.0 -7.0 265 19.99 161.5 2
-lunar_eclipse 34 -14.0 3.0 21.0 263 19.79 161.7 2
 moonlit_waltz 13 9.0 5.0 -7.0 226 39.35 146.8 2
 moonlit_waltz 13 -14.0 3.0 21.0 224 38.93 137.7 2
 moonlit_waltz 26 9.0 5.0 -7.0 234 29.40 141.5 2
@@ -134,10 +114,6 @@ monolith_stance 13 9.0 5.0 -7.0 106 11.44 90.2 2
 monolith_stance 13 -14.0 3.0 21.0 110 11.40 90.5 2
 monolith_stance 26 9.0 5.0 -7.0 94 8.55 92.4 2
 monolith_stance 26 -14.0 3.0 21.0 99 8.71 91.9 2
-veil_palace_garden 33 9.0 5.0 -7.0 275 308.31 128.6 2
-veil_palace_garden 33 -14.0 3.0 21.0 278 310.50 133.9 2
-veil_palace_garden 66 9.0 5.0 -7.0 276 310.19 128.6 2
-veil_palace_garden 66 -14.0 3.0 21.0 277 304.54 134.0 2
 veil_petal_arrow_rain 28 9.0 5.0 -7.0 177 101.75 119.3 2
 veil_petal_arrow_rain 28 -14.0 3.0 21.0 168 103.02 121.5 2
 veil_petal_arrow_rain 56 9.0 5.0 -7.0 262 149.74 131.6 2
@@ -154,10 +130,6 @@ cosmic_barrage 15 9.0 5.0 -7.0 217 5.67 130.9 4
 cosmic_barrage 15 -14.0 3.0 21.0 211 5.75 129.4 4
 cosmic_barrage 30 9.0 5.0 -7.0 140 4.49 111.6 0
 cosmic_barrage 30 -14.0 3.0 21.0 140 4.52 113.1 0
-meteor_constellation 25 9.0 5.0 -7.0 164 44.25 126.2 4
-meteor_constellation 25 -14.0 3.0 21.0 161 43.49 126.8 4
-meteor_constellation 50 9.0 5.0 -7.0 211 83.56 85.9 2
-meteor_constellation 50 -14.0 3.0 21.0 205 80.08 92.1 2
 annihilation_glaive 19 9.0 5.0 -7.0 101 9.72 150.7 2
 annihilation_glaive 19 -14.0 3.0 21.0 99 9.81 145.1 2
 annihilation_glaive 38 9.0 5.0 -7.0 266 101.93 151.3 0
@@ -178,7 +150,3 @@ winter_maw_bite 15 9.0 5.0 -7.0 221 164.17 198.2 2
 winter_maw_bite 15 -14.0 3.0 21.0 219 132.91 201.8 2
 winter_maw_bite 30 9.0 5.0 -7.0 255 124.71 200.0 2
 winter_maw_bite 30 -14.0 3.0 21.0 255 125.56 202.2 2
-winter_white_hunt 26 9.0 5.0 -7.0 265 86.15 178.7 2
-winter_white_hunt 26 -14.0 3.0 21.0 263 83.09 179.5 2
-winter_white_hunt 53 9.0 5.0 -7.0 267 86.23 178.0 2
-winter_white_hunt 53 -14.0 3.0 21.0 262 86.46 178.0 2

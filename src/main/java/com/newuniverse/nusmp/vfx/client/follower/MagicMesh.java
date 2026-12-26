@@ -11,8 +11,14 @@ public final class MagicMesh {
     public static final int FLAME = 0, STREAK = 1, RIBBON = 2, SMOKE = 3, LICK = 4, SPARK = 5, SOFT = 6, SIGN_SUN = 7, SIGN_DRAGON = 8, SIGN_TREE = 9, SIGN_SKY = 10, SIGN_LOTUS = 11, CRACK = 12, LEAF = 13, MOON = 14, MOON_FACE = 15;
     /** The casting sigils, one figure for each school (see {@link #sigil}), a heap of cloud, a spiral galaxy from above, and northern light (it stands up along {@code u}, for {@link #blade}). */
     public static final int SIGIL_HEAVEN = 16, SIGIL_ECLIPSE = 17, SIGIL_DRAGON = 18, SIGIL_NATURE = 19, SIGIL_DAWN = 20, SIGIL_VOID = 21, SIGIL_FROST = 22, SIGIL_STORM = 23, SIGIL_BOOK = 24, CLOUD = 25, GALAXY = 26, AURORA = 27;
+    /** The band of the milky way (it runs along {@code u}), and the sigil of the moon dancer. */
+    public static final int MILKY = 28, SIGIL_MOON = 29;
+    /** A band of chain for {@link #ribbon} (one tile = two links, three times as long as the band's half width), and one arm of a snow crystal, root at {@code v} 0, in a sixth of a circle; it grows out of the root as its alpha rises. */
+    public static final int CHAIN = 30, RIME = 31;
+    /** Two friezes that repeat along u, for {@link #net}: his crown with the band of swords (v 0 to 0.62, 0.66 to 1), and her silk with its lace hem and a row of blossoms under it. */
+    public static final int CROWN = 32, SILK = 33;
     public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face",
-        "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora"};
+        "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk"};
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
     /** The firm pictures: drawn first, without light, and they hide what is behind them. */
@@ -29,7 +35,7 @@ public final class MagicMesh {
     public final float[] place = new float[FollowerFxMesh.MARKS * 3];
     public int places = -1;
 
-    private float ex, ey, ez, rx, ry, rz, ux, uy, uz, fade, detail;
+    private float eyeX, eyeY, eyeZ, ex, ey, ez, rx, ry, rz, ux, uy, uz, fade, detail;
     private float target, rigid, dist, rise, held;
     /** The points of the next ribbon (x, y, z, half width, colour), or the rings of the next turned body (how far along its axis, radius, colour). */
     private final float[] px = new float[POINTS], py = new float[POINTS], pz = new float[POINTS], pw = new float[POINTS];
@@ -45,7 +51,7 @@ public final class MagicMesh {
 
     /** The eye and the directions of the screen in the caster's frame. {@code detail} 1 near, less far away. */
     public MagicMesh begin(float eyeX, float eyeY, float eyeZ, float rightX, float rightY, float rightZ, float upX, float upY, float upZ, float fade, float detail) {
-        ex = eyeX; ey = eyeY; ez = eyeZ; rx = rightX; ry = rightY; rz = rightZ; ux = upX; uy = upY; uz = upZ;
+        this.eyeX = ex = eyeX; this.eyeY = ey = eyeY; this.eyeZ = ez = eyeZ; rx = rightX; ry = rightY; rz = rightZ; ux = upX; uy = upY; uz = upZ;
         this.fade = clamp(fade); this.detail = clamp(detail);
         count = points = 0;
         target = 0; held = -1;
@@ -55,8 +61,8 @@ public final class MagicMesh {
     /** Stretches the picture's distance to the real one, as {@link FollowerFxMesh} does with the solids. */
     public void reach(float target, float rigid, float dist, float rise) { this.target = target; this.rigid = rigid; this.dist = dist; this.rise = rise; }
 
-    /** What follows is stretched to the real distance as one stiff piece that hangs at {@code z}, so round things stay round. Below 0 = every point for itself again. */
-    public void hold(float z) { held = z; }
+    /** What follows is stretched to the real distance as one stiff piece that hangs at {@code z}, so round things stay round. Below 0 = every point for itself again. What turns to the eye is worked out for where the piece really hangs. */
+    public void hold(float z) { held = z; warp(0, 0, 0); ex = eyeX; ey = eyeY - w[1]; ez = eyeZ - w[2]; }
 
     /** Where you stand, in the caster's frame: 0 x, 1 y, 2 z. */
     public float eye(int axis) { return axis == 0 ? ex : axis == 1 ? ey : ez; }
