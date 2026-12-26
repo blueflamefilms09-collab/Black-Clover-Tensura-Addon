@@ -195,8 +195,8 @@ public final class GrimoireFloatClient {
         HIP.put(id, book);
         NPC_SIZE.put(id, size);
         Entry e = FLOATING.get(id);
-        if (reading != (e != null && e.vanishAt < 0)) receive(id, reading ? book : ItemStack.EMPTY);
-        else if (reading && (npc.tickCount + id * 13) % READ_PAGE == 0) flip(id, false);
+        if (reading != (e != null && e.vanishAt < 0)) receive(id, reading ? book : ItemStack.EMPTY, "");
+        else if (reading && (npc.tickCount + id * 13) % READ_PAGE == 0) flip(id, false, "");
     }
 
     private static void tick() {
