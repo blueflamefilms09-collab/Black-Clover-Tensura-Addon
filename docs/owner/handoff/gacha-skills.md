@@ -112,3 +112,12 @@ Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial D
 2. Finish the props in `docs/owner/art/follower_rework/v3/magic/wip_props/` (README there), show before and after, then put them in.
 3. Measure the jar (cap 500 MB, about 499 expected), release with `[smoke] [strict]`.
 4. Still waiting for the owner's ears on the follower sounds. Then the five skill kits with the approved numbers.
+
+## The five newer SUR followers can be used (after the pause)
+NEW: five skill kits, 40 skills with their icons (20 of them move) and 110 moves (`KitRowsSur2`); five "gift" advancements. A card opens by itself as soon as it has a kit (`GachaCards.isWip`), so `gachaWipCards` now only holds back the 25 cards without a model.
+FIXED for every kit: guards and "plating" passives gave no absorption hearts at all, because Minecraft caps them at an attribute that starts at 0. `KitEngine.ward` makes room first (also Pearl Ward, the Tidecaller barrier and the Adept). Older texts that said "Damage Resistance" for plating now say what it gives.
+KEPT: every other card, skill and number.
+ADMIN: `/multiverse gacha card <player> <card>`, `/skilltest`, `/multiverse gacha effect <move>`. Self-test `skill.kit.ready`.
+WORST CASE COST: as every kit (one cast in 40 ticks per follower, 8 hits, 5 packets, no entity); no new code runs per tick.
+HONEST LIMITS: only the big move of each follower has an effect of its own; the other moves use effects the mod already has. Heals read higher than the table: the engine multiplies them by the rank (x1.5 for SUR, at most 60 percent), as for all SUR kits.
+Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial Dragon and Grace of the First Dawn can be summoned, each with 8 skills, 22 moves and new icons. Guards and plating now really give absorption hearts."

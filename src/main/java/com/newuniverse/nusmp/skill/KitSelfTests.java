@@ -33,13 +33,14 @@ public final class KitSelfTests {
         SelfTests.register("skill.kit", KitSelfTests::run);
         SelfTests.register("skill.kit.fx", KitSelfTests::effects);
         SelfTests.register("skill.kit.tree", KitSelfTests::tree);
+        SelfTests.register("skill.kit.ready", KitSelfTests::ready);
     }
 
     /** Every move with an effect of its own names a real move, fits its packet (move, length, caster, all four marks) and has its file in the jar. */
     private static Result effects(MinecraftServer server) {
         int[] ids = {5, 70001, 262143, 12};
         for (FollowerFx.Move m : FollowerFx.moves()) {
-            if (m.active() == null && m.index() < 52) return Result.fail(m.id() + " is in no kit");                 // the five after them wait for their kits
+            if (m.active() == null && !m.id().equals("wtree_the_tree_goes_home")) return Result.fail(m.id() + " is in no kit");      // that one is the end of another move
             var p = FollowerFx.pack(m.index(), net.minecraft.world.phys.Vec3.ZERO, new net.minecraft.world.phys.Vec3(0, 0, 4), m.ticks() + 1, 1f, 9, ids);
             if (FollowerFx.move(p) != m) return Result.fail(m.id() + " comes back as another move");
             for (int i = 0; i < ids.length; i++) if (FollowerFx.mark(p, i) != ids[i]) return Result.fail(m.id() + " loses mark " + i);
@@ -66,6 +67,26 @@ public final class KitSelfTests {
             ground.forEach((p, s) -> level.setBlock(p, s, 2 | 16));
         }
         return Result.ok("one tree planned, saved and on its way");
+    }
+
+    /** Every follower with a kit can be called and holds its whole kit, and a ward really gives its hearts (they were 0 before 26 December). */
+    private static Result ready(MinecraftServer server) {
+        for (Kit k : KitCatalog.ALL) {
+            int card = com.newuniverse.nusmp.gacha.GachaCards.index(k.card());
+            if (card < 0 || com.newuniverse.nusmp.gacha.GachaCards.isWip(card)) return Result.fail(k.card() + " cannot be called");
+            var f = com.newuniverse.nusmp.gacha.GachaEntities.FOLLOWER.get().create(server.overworld());
+            if (f == null) return Result.fail("no follower");
+            f.setup(java.util.UUID.randomUUID(), card, 0, 10000);
+            var held = SkillAPI.getSkillsFrom(f);
+            for (Row r : k.rows()) if (held.getSkill(ResourceLocation.fromNamespaceAndPath("anime_multiverse", r.id())).isEmpty()) return Result.fail(k.card() + " does not hold " + r.id());
+            float had = f.getAbsorptionAmount();
+            KitEngine.ward(f, had + 12f);
+            KitEngine.ward(f, had + 20f);
+            KitEngine.ward(f, had + 6f);
+            if (Math.abs(f.getAbsorptionAmount() - had - 20f) > 0.01f) return Result.fail(k.card() + ": a ward of 20 gave " + (f.getAbsorptionAmount() - had));
+            f.discard();
+        }
+        return Result.ok(KitCatalog.ALL.size() + " followers can be called, hold their kit and take a ward");
     }
 
     private static Result run(MinecraftServer server) {
