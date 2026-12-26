@@ -6,6 +6,11 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 public final class MagicMoves {
     private MagicMoves() {}
 
+    private static final java.util.Set<String> ALL = java.util.Set.of("totality_path_of_totality", "primordial_first_fire_breath", "heavenpiercer_breach_of_heaven", "wtree_the_tree_still_stands", "firstdawn_lotus_of_first_light");
+
+    public static boolean has(String move) { return ALL.contains(move); }
+    public static java.util.Set<String> all() { return ALL; }
+
     /** Adds the magic of a move at a moment (ticks). False = this move has none. */
     public static boolean draw(String move, MagicMesh m, float t) {
         switch (move) {

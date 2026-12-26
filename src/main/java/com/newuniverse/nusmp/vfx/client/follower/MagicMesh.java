@@ -20,6 +20,9 @@ public final class MagicMesh {
     public final byte[] tex = new byte[MAX_QUADS];
     public final boolean[] add = new boolean[MAX_QUADS];
     private int count;
+    /** Where the entities of the cast stand (x, y, z each): foes, or allies of a healing move. -1 of them: a picture without a game, the move uses its own examples. */
+    public final float[] place = new float[FollowerFxMesh.MARKS * 3];
+    public int places = -1;
 
     private float ex, ey, ez, rx, ry, rz, ux, uy, uz, fade, detail;
     private float target, rigid, dist, rise;

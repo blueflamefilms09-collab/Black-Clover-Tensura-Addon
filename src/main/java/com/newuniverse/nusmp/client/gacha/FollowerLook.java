@@ -61,10 +61,11 @@ public final class FollowerLook {
     /** The look of a card, or null when it has none, it is still being read, or the setting is off. */
     static FollowerLookData get(String card) {
         if (!on || !IDS.contains(card)) return null;
-        CompletableFuture<FollowerLookData> f = FILES.get(card);
+        String key = FollowerFxLayer.remade() ? card : "first " + card;
+        CompletableFuture<FollowerLookData> f = FILES.get(key);
         if (f == null) {
-            ResourceLocation at = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "follower_look/" + card + ".look.gz");
             var resources = Minecraft.getInstance().getResourceManager();
+            ResourceLocation at = FollowerFxLayer.asset(resources, "follower_look", card + ".look.gz");
             f = CompletableFuture.supplyAsync(() -> {
                 try (var in = resources.open(at)) {
                     return FollowerLookData.read(in);
@@ -73,12 +74,26 @@ public final class FollowerLook {
                     return null;
                 }
             }, net.minecraft.Util.backgroundExecutor());
-            FILES.put(card, f);
+            FILES.put(key, f);
         }
         return f.getNow(null);
     }
 
-    private static ResourceLocation picture(String name) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/gacha/look/" + name + ".png"); }
+    private static final Map<String, ResourceLocation> NEW = new HashMap<>(), FIRST = new HashMap<>();
+    private static ResourceLocation picture(String name) {
+        return (FollowerFxLayer.remade() ? NEW : FIRST).computeIfAbsent(name, k -> FollowerFxLayer.asset(Minecraft.getInstance().getResourceManager(), "textures/entity/gacha/look", k + ".png"));
+    }
+
+    /** The plain shot of an archer ({@code <card>_shoot}, 60 ticks): 0 the arrow leaves, 14 the next is laid on, 26 drawn, 30 as at 0, 34 to 48 back to rest. The hits come every 30 ticks, so shot follows shot without a seam. */
+    private static final int SHOT_OVER = 48;
+    /** The archers with a shot of their own. */
+    private static final Set<String> ARCHERS = Set.of("void_fletcher", "veil_empress", "heavenpiercer");
+    private static FollowerFxData shot(GachaFollowerEntity e, float partial) {
+        String card = e.cardInfo().id();
+        return e.sinceShot(partial) >= SHOT_OVER || !FollowerFxLayer.remade() || !ARCHERS.contains(card) || !FollowerGear.ownWeapon(e.cardInfo(), e.getMainHandItem()) ? null : FollowerFxLayer.file(card + "_shoot").getNow(null);
+    }
+    /** How much of the pose of a move counts at a moment: it comes and goes within three ticks. */
+    private static float share(float t, float ticks) { return Mth.clamp(Math.min(t, ticks - t) / 3f, 0f, 1f); }
 
     /** The vanilla player model, standing and casting the way the look says. */
     static final class Model extends PlayerModel<GachaFollowerEntity> {
@@ -105,9 +120,9 @@ public final class FollowerLook {
             float hit = attackTime <= 0f ? 0f : Math.min(1f, 5f * Math.min(attackTime, 1f - attackTime)), swing = Mth.cos(walk * 0.6662f + Mth.PI) * speed;
             if (!riding) { arm(rightArm, 0, swing, 1f, age, hit); arm(leftArm, 1, -swing, -1f, age, hit); }
             FollowerFxLayer.Cast cast = FollowerFxLayer.cast(e.getId());
-            FollowerFxData d = cast == null ? null : cast.data();
+            FollowerFxData d = cast == null ? shot(e, Mth.frac(age)) : cast.data();
             if (d != null) {
-                float t = cast.time(Mth.frac(age)), w = Mth.clamp(Math.min(t, d.ticks - t) / 3f, 0f, 1f);
+                float t = cast == null ? e.sinceShot(Mth.frac(age)) : cast.time(Mth.frac(age)), w = cast == null ? e.shotShare(t) : share(t, d.ticks);
                 for (int i = 0; i < FollowerLookData.LIMBS; i++) {
                     if (d.limb[i] == null) continue;
                     float k = i == FollowerFxData.LEG_R || i == FollowerFxData.LEG_L ? w * (1f - Math.min(1f, speed * 2f)) : w;      // a follower that walks while it casts keeps its stride
@@ -155,6 +170,18 @@ public final class FollowerLook {
             render(e, yaw, partial, pose, buffers, light);
         }
 
+        /** The turn of the whole body a move asks for: an archer stands side-on to what it aims at. */
+        @Override
+        protected void setupRotations(GachaFollowerEntity e, PoseStack pose, float bob, float yBodyRot, float partial, float scale) {
+            super.setupRotations(e, pose, bob, yBodyRot, partial, scale);
+            FollowerFxLayer.Cast cast = FollowerFxLayer.cast(e.getId());
+            FollowerFxData fx = cast == null ? shot(e, partial) : cast.data();
+            float[] root = fx == null ? null : fx.turns.get("root");
+            if (root == null) return;
+            float t = cast == null ? e.sinceShot(partial) : cast.time(partial);
+            pose.mulPose(com.mojang.math.Axis.YP.rotation(fx.slide(root, 1, t) * (cast == null ? e.shotShare(t) : share(t, fx.ticks))));
+        }
+
         @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return picture(e.cardInfo().id()); }
     }
 
@@ -170,6 +197,7 @@ public final class FollowerLook {
         private final Matrix4f[] at = new Matrix4f[FollowerLookPose.MAX], limbs = new Matrix4f[FollowerLookData.LIMBS];
         private final boolean[] hidden = new boolean[FollowerLookPose.MAX];
         private final Vector3f v = new Vector3f(), n = new Vector3f();
+        private float pull;
 
         Worn(RenderLayerParent<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> parent, Model model) {
             super(parent);
@@ -208,11 +236,11 @@ public final class FollowerLook {
                 pose.popPose();
             }
             FollowerFxLayer.Cast cast = FollowerFxLayer.cast(e.getId());
-            FollowerFxData fx = cast == null ? null : cast.data();
+            FollowerFxData fx = cast == null ? shot(e, partial) : cast.data();
+            float t = fx == null ? 0f : cast == null ? e.sinceShot(partial) : cast.time(partial), w = fx == null ? 0f : cast == null ? e.shotShare(t) : share(t, fx.ticks);
             boolean turns = fx != null && !fx.turns.isEmpty();
             if (turns) for (int g = 0; g < d.groups(); g++) {
                 float[] r = fx.turns.get(d.name(g));
-                float t = cast.time(partial), w = Mth.clamp(Math.min(t, fx.ticks - t) / 3f, 0f, 1f);
                 if (r != null) for (int a = 0; a < 3; a++) moved.cast[g * 3 + a] = fx.slide(r, a, t) * w;
             }
             moved.set(d, limb, age, Math.min(1f, speed), detail < 2);
@@ -224,8 +252,12 @@ public final class FollowerLook {
                 at[g].set(m[o], m[o + 4], m[o + 8], 0f, m[o + 1], m[o + 5], m[o + 9], 0f, m[o + 2], m[o + 6], m[o + 10], 0f, m[o + 3], m[o + 7], m[o + 11], 1f);
                 limbs[d.limb(g)].mul(at[g], at[g]);
                 hidden[g] = d.held(g) == FollowerLookData.MAIN_HAND && !mine || d.held(g) == FollowerLookData.OFF_HAND && !other;
-                if (fx != null) for (FollowerFxData.Away a : fx.away) if (cast.time(partial) >= a.from() && cast.time(partial) <= a.to() && a.group().equals(d.name(g))) hidden[g] = true;
+                if (fx != null) for (FollowerFxData.Away a : fx.away) if (t >= a.from() && t <= a.to() && a.group().equals(d.name(g))) hidden[g] = true;
             }
+            float[] bow = turns ? fx.turns.get("draw") : null;                                        // how far the string is back, and whether an arrow lies on it
+            pull = bow == null ? 0f : fx.slide(bow, 0, t) * w;
+            boolean arrow = bow != null && w > 0.5f && fx.slide(bow, 1, t) > 0.5f;
+            if (d.bow) for (int g = 0; g < d.groups(); g++) if (!arrow && d.name(g).equals("arrow")) hidden[g] = true;
             ResourceLocation tex = picture(e.cardInfo().id() + "_look");
             int overlay = LivingEntityRenderer.getOverlayCoords(e, 0f);
             for (FollowerLookData.Run r : d.runs) {
@@ -248,8 +280,10 @@ public final class FollowerLook {
                 if (lit) n.set(0f, 1f, 0f);                                                          // straight up: the game's two suns give it their full light
                 else at[g].transformDirection(r.normal[q * 3], r.normal[q * 3 + 1], r.normal[q * 3 + 2], n).normalize();
                 int l = lit ? LightTexture.FULL_BRIGHT : light;
-                for (int k = q * 20, end = k + 20; k < end; k += 5) {
-                    at[g].transformPosition(r.vertex[k], r.vertex[k + 1], r.vertex[k + 2], v);
+                float[] far = pull == 0f || r.pulled == null ? null : r.pulled[q];
+                for (int k = q * 20, end = k + 20, s = 0; k < end; k += 5, s += 3) {
+                    if (far == null) at[g].transformPosition(r.vertex[k], r.vertex[k + 1], r.vertex[k + 2], v);
+                    else at[g].transformPosition(r.vertex[k] + far[s] * pull, r.vertex[k + 1] + far[s + 1] * pull, r.vertex[k + 2] + far[s + 2] * pull, v);
                     vc.addVertex(v.x, v.y, v.z, rgb, r.vertex[k + 3], r.vertex[k + 4], overlay, l, n.x, n.y, n.z);
                 }
             }

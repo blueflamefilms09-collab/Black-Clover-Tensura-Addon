@@ -109,6 +109,28 @@ class FollowerFxTest {
         assertEquals("", String.join("\n", over));
     }
 
+    /** The flowing magic never fills its limit (what comes last would silently be missing), stands on real numbers, and is there for moves that exist. */
+    @Test
+    void theFlowingMagicFits() throws IOException {
+        MagicMesh m = new MagicMesh();
+        Map<String, Integer> table = table();
+        List<String> over = new ArrayList<>();
+        for (String id : com.newuniverse.nusmp.vfx.client.follower.magic.MagicMoves.all()) {
+            assertTrue(table.containsKey(id), id);
+            int most = 0;
+            for (int places = 0; places <= 4; places += 4) for (float t = 0; t < table.get(id) + 1; t += 1) for (int a = 0; a < 3; a++) {
+                m.begin((float) Math.sin(a * 2) * 12, 3, 4 + (float) Math.cos(a * 2) * 12, 1, 0, 0, 0, 1, 0, 1, 1);
+                m.places = places;
+                for (int i = 0; i < places; i++) { m.place[i * 3] = 4 - i * 2; m.place[i * 3 + 2] = 3; }
+                assertTrue(com.newuniverse.nusmp.vfx.client.follower.magic.MagicMoves.draw(id, m, t), id);
+                most = Math.max(most, m.quads());
+                for (int i = 0; i < m.quads() * 12; i++) assertTrue(Float.isFinite(m.pos[i]), id);
+            }
+            if (most >= MagicMesh.MAX_QUADS) over.add(id + " " + most);
+        }
+        assertEquals("", String.join("\n", over));
+    }
+
     /** A target that stands elsewhere: what is drawn at the target goes with it, what is drawn at the hand stays. A mark nobody stands on is not drawn. */
     @Test
     void theEffectEndsOnTheRealTarget() {

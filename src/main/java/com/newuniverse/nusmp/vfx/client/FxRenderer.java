@@ -50,7 +50,7 @@ import java.util.List;
 public final class FxRenderer {
     private FxRenderer() {}
 
-    private static ShaderInstance shader;
+    private static ShaderInstance shader, magic;
     private static final List<Instance> ACTIVE = new ArrayList<>();
     private static final int MAX_ACTIVE = 48;
     private static final PerfProbe.Section RENDER_SECTION = PerfProbe.section("c.fx.render");
@@ -74,9 +74,18 @@ public final class FxRenderer {
         try {
             e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath("anime_multiverse", "fx"), DefaultVertexFormat.POSITION_TEX_COLOR),
                     s -> shader = s);
+            e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath("anime_multiverse", "follower_magic"), DefaultVertexFormat.POSITION_TEX_COLOR),
+                    s -> magic = s);
         } catch (IOException ex) {
             com.mojang.logging.LogUtils.getLogger().error("[anime_multiverse] FX shader failed to load, falling back to the vanilla shader", ex);
         }
+    }
+
+    /** The flowing magic of the followers: the texture is a height map. {@code firm}: a solid body with it as its surface. */
+    static ShaderInstance magicShader(boolean firm) {
+        if (magic == null) return GameRenderer.getPositionTexColorShader();
+        magic.safeGetUniform("Firm").set(firm ? 1f : 0f);
+        return magic;
     }
 
     /** The FX shader standing still: vanilla's position-texture-colour without its cut at a tenth alpha (that one while ours did not load). */

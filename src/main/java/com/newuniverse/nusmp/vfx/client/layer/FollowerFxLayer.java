@@ -14,6 +14,8 @@ import com.newuniverse.nusmp.vfx.client.VfxTextures;
 import com.newuniverse.nusmp.vfx.client.VfxVertexBuffer;
 import com.newuniverse.nusmp.vfx.client.follower.FollowerFxData;
 import com.newuniverse.nusmp.vfx.client.follower.FollowerFxMesh;
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+import com.newuniverse.nusmp.vfx.client.follower.magic.MagicMoves;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -34,13 +36,17 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * The 52 approved effects of the followers' kits (docs/owner/handoff/gacha-skills.md), played from the files tools/followers/bake_fx.py wrote. A file is read off the render thread the first time its move is seen and kept.
+ * The big moves have flowing magic over it ({@link MagicMesh}, at most 2,600 textured faces near the camera; thinned for every one after the first of a frame and by the VFX quality).
  * At most {@link #FULL} effects a frame are drawn whole (512 faces each at the very most, 400 in the approved pictures); the rest, and those beyond 48 blocks, draw one ring.
  */
 public final class FollowerFxLayer extends AbstractVfxLayer {
     private static final Logger LOG = com.mojang.logging.LogUtils.getLogger();
-    private static final int FULL = 12, CAP = (FollowerFxMesh.MAX_QUADS + FollowerFxMesh.MAX_HALOS * 2) * 4;
+    private static final int FULL = 12, CAP = (FollowerFxMesh.MAX_QUADS + FollowerFxMesh.MAX_HALOS * 2 + MagicMesh.MAX_QUADS) * 4;
     private static final double SIMPLE_BEYOND_SQR = 48 * 48;
-    private static volatile boolean on = true;
+    private static volatile boolean on = true, remade = true;
+    /** The pictures of the flowing magic, by their number in {@link MagicMesh}. */
+    private static final ResourceLocation[] PICTURES = new ResourceLocation[MagicMesh.NAMES.length];
+    static { for (int i = 0; i < PICTURES.length; i++) PICTURES[i] = i == MagicMesh.SOFT ? VfxTextures.GLOW_SOFT : ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/" + MagicMesh.NAMES[i] + ".png"); }
 
     /** One cast: its move, its file (when read) and the entities its marks sit on. */
     public static final class Cast {
@@ -53,7 +59,9 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         /** The vertices of its last drawn frame. */
         int used = 1000;
         private final long start;
-        private Cast(FollowerFx.Move move, VfxInstance inst, long start) { this.start = start; this.move = move; this.inst = inst; this.file = file(move.id()); }
+        /** It has flowing magic (the setting is on and the move has one). */
+        final boolean magic;
+        private Cast(FollowerFx.Move move, VfxInstance inst, long start) { this.start = start; this.move = move; this.inst = inst; this.magic = remade && MagicMoves.has(move.id()); this.file = file(move.id()); }
         /** The file, or null while it is being read (or when it is missing: logged once). */
         public FollowerFxData data() { return file.getNow(null); }
         /** Over, or left behind by a change of world (then its effect is no longer ticked). The clock may step back a little: the server corrects a client that ran ahead. */
@@ -65,12 +73,21 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
     private static final Map<Integer, Cast> CASTS = new HashMap<>();
 
     private final FollowerFxMesh mesh = new FollowerFxMesh();
+    private final MagicMesh flow = new MagicMesh();
     private final Map<VfxInstance, Cast> running = new HashMap<>();
     private final Vector3f a = new Vector3f(), b = new Vector3f();
     private final float[] quad = new float[12];
-    private int frame, full;
+    private int frame, full, flowing;
 
     public static void setOn(boolean v) { on = v; }
+    /** {@code followers.remade}: the flowing magic and the new holds. Off = the files from before, in {@code follower_fx/first}. */
+    public static void setRemade(boolean v) { remade = v; }
+    public static boolean remade() { return remade; }
+    /** An asset, or the one it replaced while {@code followers.remade} is off and there was one. */
+    public static ResourceLocation asset(net.minecraft.server.packs.resources.ResourceManager in, String folder, String file) {
+        ResourceLocation first = ResourceLocation.fromNamespaceAndPath("anime_multiverse", folder + "/first/" + file);
+        return !remade && in.getResource(first).isPresent() ? first : ResourceLocation.fromNamespaceAndPath("anime_multiverse", folder + "/" + file);
+    }
 
     /** The newest cast of this entity that is still running, or null. */
     public static Cast cast(int entity) {
@@ -79,10 +96,11 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         return c == null || level == null || c.over(level.getGameTime()) ? null : c;
     }
 
-    private static CompletableFuture<FollowerFxData> file(String id) {
-        return FILES.computeIfAbsent(id, k -> {
-            ResourceLocation at = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "follower_fx/" + k + ".fx.gz");
+    /** A baked move (or the shot of an archer, {@code <card>_shoot}); read off the render thread the first time and kept. */
+    public static CompletableFuture<FollowerFxData> file(String id) {
+        return FILES.computeIfAbsent(remade ? id : "first " + id, k -> {
             var resources = Minecraft.getInstance().getResourceManager();
+            ResourceLocation at = asset(resources, "follower_fx", id + ".fx.gz");
             return CompletableFuture.supplyAsync(() -> {
                 try (var in = resources.open(at)) {
                     return FollowerFxData.read(in);
@@ -100,7 +118,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
     /** What it really drew last (most effects use a third of the cap), or its far ring: 20 pieces of 4 faces. */
     @Override public int planCost(VfxInstance inst, double distance) {
         Cast c = running.get(inst);
-        return distance * distance > SIMPLE_BEYOND_SQR ? 320 : c == null ? 0 : c.used;
+        return distance * distance > SIMPLE_BEYOND_SQR ? 320 : c == null ? 0 : c.magic ? Math.min(c.used, 5000) : c.used;      // one flowing magic always fits, on the lowest quality too
     }
 
     // ------------------------------------------------------------------ the looks from before
@@ -148,7 +166,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         Cast cast = running.get(inst);
         FollowerFxData d = cast == null ? null : cast.data();
         if (d == null) return;
-        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); full = 0; }
+        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); full = flowing = 0; }
         boolean moves = (d.flags & FollowerFxData.FOLLOW) != 0;
         Vec3 base = moves ? inst.from(ctx) : inst.payload.from(), way = inst.payload.to().subtract(inst.payload.from());
         float dist = (float) Math.sqrt(way.x * way.x + way.z * way.z), sin = dist < 1e-3f ? 0f : (float) way.x / dist, cos = dist < 1e-3f ? 1f : (float) way.z / dist;
@@ -158,7 +176,8 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         double cx = ctx.camPos.x - base.x, cy = ctx.camPos.y - base.y, cz = ctx.camPos.z - base.z;
         mesh.begin((float) (cx * cos - cz * sin), (float) cy, (float) (cx * sin + cz * cos), moves && ownEyes(inst) ? 0.35f : 1f);
         Vec3 spot = d.target > 0 ? inst.payload.to() : base;
-        if (Math.min(spot.distanceToSqr(ctx.camPos), base.distanceToSqr(ctx.camPos)) > SIMPLE_BEYOND_SQR || ++full > FULL) {
+        boolean near = Math.min(spot.distanceToSqr(ctx.camPos), base.distanceToSqr(ctx.camPos)) <= SIMPLE_BEYOND_SQR && ++full <= FULL;
+        if (!near) {
             float open = Math.min(1f, inst.ageTicks(ctx.partialTick) / 8f);
             mesh.far(Math.max(1.2f, Math.min(12f, inst.power)) * open, 0.12f, cast.move.rgb());
             if (d.target > 0) base = spot;
@@ -166,7 +185,24 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
             marks(cast, d, base, sin, cos, ctx.partialTick);
             mesh.play(d, inst.ageTicks(ctx.partialTick), d.target > 0 ? dist : Math.max(1f, dist), (float) way.y);
         }
-        draw(ctx, buf, (float) (base.x - ctx.camPos.x), (float) (base.y - ctx.camPos.y), (float) (base.z - ctx.camPos.z), sin, cos);
+        boolean magic = cast.magic && near;
+        float bx = (float) (base.x - ctx.camPos.x), by = (float) (base.y - ctx.camPos.y), bz = (float) (base.z - ctx.camPos.z);
+        if (magic) {
+            Vector3f r = ctx.camRight, u = ctx.camUp;
+            flow.begin((float) (cx * cos - cz * sin), (float) cy, (float) (cx * sin + cz * cos), r.x * cos - r.z * sin, r.y, r.x * sin + r.z * cos, u.x * cos - u.z * sin, u.y, u.x * sin + u.z * cos,
+                    moves && ownEyes(inst) ? 0.35f : 1f, ctx.detail * (flowing++ == 0 ? 1f : 0.4f));
+            flow.reach(d.target, d.rigid, d.target > 0 ? dist : Math.max(1f, dist), (float) way.y);
+            flow.places = 0;
+            for (int i = 0; i < FollowerFxMesh.MARKS; i++) {
+                float x = mesh.foe[i * 3], y = mesh.foe[i * 3 + 1], z = mesh.foe[i * 3 + 2];
+                if (!mesh.has[i] || x * x + z * z < 0.25f) continue;                          // the caster is among its own allies
+                int k = flow.places++ * 3;
+                flow.place[k] = x; flow.place[k + 1] = y; flow.place[k + 2] = z;
+            }
+            MagicMoves.draw(cast.move.id(), flow, inst.ageTicks(ctx.partialTick));
+        }
+        draw(ctx, buf, bx, by, bz, sin, cos, magic);
+        if (magic) flow(buf, bx, by, bz, sin, cos);
         cast.used = Math.max(320, buf.activationUsed());
     }
 
@@ -191,7 +227,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         }
     }
 
-    private void draw(VfxRenderContext ctx, VfxVertexBuffer buf, float bx, float by, float bz, float sin, float cos) {
+    private void draw(VfxRenderContext ctx, VfxVertexBuffer buf, float bx, float by, float bz, float sin, float cos, boolean firm) {
         mesh.sort();
         float v = (OrderMesh.WHITE_ROW + 0.5f) / OrderMesh.ROWS;
         for (int n = 0; n < mesh.quads(); n++) {
@@ -202,7 +238,8 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
                 quad[k + 1] = by + mesh.pos[i * 12 + k + 1];
                 quad[k + 2] = bz - x * sin + z * cos;
             }
-            buf.quad(OrderMesh.SHEET, VfxBlend.ALPHA, quad, 0, 0.375f, v, mesh.col[q], mesh.col[q + 1], mesh.col[q + 2], mesh.col[q + 3]);
+            boolean full = firm && (mesh.col[q] & mesh.col[q + 1] & mesh.col[q + 2] & mesh.col[q + 3]) >>> 24 >= 0xF8;      // under flowing magic a solid part hides what is behind it
+            buf.quad(OrderMesh.SHEET, full ? VfxBlend.SOLID : VfxBlend.ALPHA, quad, 0, 0.375f, v, mesh.col[q], mesh.col[q + 1], mesh.col[q + 2], mesh.col[q + 3]);
         }
         for (int i = 0; i < mesh.halos(); i++) {
             int k = i * 8;
@@ -214,6 +251,20 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
             float ex = (b.x - a.x) * more, ey = (b.y - a.y) * more, ez = (b.z - a.z) * more;
             int col = VfxVertexBuffer.withAlpha(mesh.haloCol[i], 0.6f * strength);
             buf.beam(ctx, VfxTextures.GLOW_SOFT, VfxBlend.ADD, a.sub(ex, ey, ez), b.add(ex, ey, ez), size, size, 1, 0, col, col);
+        }
+    }
+
+    /** The flowing magic: one batch a picture, see-through before light; the firm bodies first of all. */
+    private void flow(VfxVertexBuffer buf, float bx, float by, float bz, float sin, float cos) {
+        for (int i = 0; i < flow.quads(); i++) {
+            for (int k = 0; k < 12; k += 3) {
+                float x = flow.pos[i * 12 + k], z = flow.pos[i * 12 + k + 2];
+                quad[k] = bx + x * cos + z * sin;
+                quad[k + 1] = by + flow.pos[i * 12 + k + 1];
+                quad[k + 2] = bz - x * sin + z * cos;
+            }
+            int t = flow.tex[i];
+            buf.quad(PICTURES[t], flow.add[i] ? VfxBlend.ADD : t == MagicMesh.MOON ? VfxBlend.SOLID : VfxBlend.ALPHA, t != MagicMesh.SOFT, quad, flow.uv, i * 8, flow.col, i * 4);
         }
     }
 

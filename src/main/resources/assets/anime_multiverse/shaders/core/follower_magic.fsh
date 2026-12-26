@@ -4,6 +4,7 @@
 // The same sums stand in tools/followers/film/Film.java.
 uniform sampler2D Sampler0;
 uniform vec4 ColorModulator;
+uniform float Firm;
 
 in vec2 texCoord0;
 in vec4 vertexColor;
@@ -11,8 +12,12 @@ in vec4 vertexColor;
 out vec4 fragColor;
 
 void main() {
-    float left = vertexColor.a, d = texture(Sampler0, texCoord0).a - (1.0 - left);
+    float left = vertexColor.a, high = texture(Sampler0, texCoord0).a, d = high - (1.0 - left);
     if (d <= 0.0) discard;
+    if (Firm > 0.5) {
+        fragColor = vec4(vertexColor.rgb * (0.35 + 0.65 * high), 1.0) * ColorModulator;
+        return;
+    }
     vec3 c = pow(max(vertexColor.rgb, vec3(0.02)), vec3(1.7 - 1.35 * min(d * 1.3, 1.0)));
     c = mix(c, vec3(1.0), smoothstep(0.62, 1.0, d) * 0.7 * max(vertexColor.r, max(vertexColor.g, vertexColor.b)));
     fragColor = vec4(c, smoothstep(0.0, 0.3, d) * min(1.0, 0.35 + left)) * ColorModulator;

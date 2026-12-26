@@ -18,7 +18,8 @@ final class LotusOfFirstLight {
         dew(m, t);
         flower(m, t);
         sun(m, t);
-        for (int i = 0; i < 2; i++) gift(m, t, i);
+        int n = m.places < 0 ? 2 : m.places;
+        for (int i = 0; i < n; i++) gift(m, t, i, n);
         motes(m, t);
     }
 
@@ -150,11 +151,11 @@ final class LotusOfFirstLight {
     }
 
     // ------------------------------------------------------------------ what each ally is given
-    private static void gift(MagicMesh m, float t, int i) {
-        float x = ALLY[i * 2], z = ALLY[i * 2 + 1], go = (t - 26 - i * 1.5f) / 22, on = 1 - smooth((t - 50) / 10);
+    private static void gift(MagicMesh m, float t, int i, int all) {
+        float x = m.places < 0 ? ALLY[i * 2] : m.place[i * 3], z = m.places < 0 ? ALLY[i * 2 + 1] : m.place[i * 3 + 2], go = (t - 26 - i * 1.5f) / 22, on = 1 - smooth((t - 50) / 10);
         if (go <= 0 || on <= 0) return;
         float sy = sunY(t), sz = sunZ(t), a0 = (float) Math.atan2(z - sz, x), head = smooth(go) * 1.35f;
-        for (int k = 0; k < 3; k++) {                                     // three ribbons: down from the sun in one arc, then round and up the ally
+        for (int k = 0; k < (all > 2 ? 1 : 3); k++) {                     // three (one each for three or four allies) ribbons: down from the sun in one arc, then round and up the ally
             int n = m.some(40, 20);
             for (int q = 0; q <= n; q++) {
                 float f = clamp(head - 0.62f * (1 - q / (float) n) - 0.03f * k), h = smooth(f / 0.42f), g = clamp((f - 0.3f) / 0.7f), a = a0 + 3.1416f + k * 2.094f * smooth(f * 2) + g * 11, r = 0.85f * smooth((f - 0.2f) / 0.2f) * (1 - 0.35f * g);
@@ -167,7 +168,7 @@ final class LotusOfFirstLight {
         float open = smooth((t - 36 - i * 1.5f) / 9), free = smooth((t - 52) / 9);
         if (open > 0) {
             m.sign(SIGN_LOTUS, true, x, 0.12f, z, 0, 1, 0, 1.15f * open, -t * 0.02f, alpha(GOLD, 0.55f * on));
-            for (int k = 0; k < 6; k++) { float a = k * 1.0472f + i; petal(m, x + cos(a) * (0.35f + 0.4f * free), 0.1f + 0.8f * free, z + sin(a) * (0.35f + 0.4f * free), a, mix(1.2f, 0.45f, open) + free, 0.9f - 0.5f * free, 0.95f * open, 0.32f * open, 0.3f, on, DEEP, ROSE, 4, t * 0.02f, false); }
+            for (int k = 0, p = all > 2 ? 3 : 6; k < p; k++) { float a = k * 6.2832f / p + i; petal(m, x + cos(a) * (0.35f + 0.4f * free), 0.1f + 0.8f * free, z + sin(a) * (0.35f + 0.4f * free), a, mix(1.2f, 0.45f, open) + free, 0.9f - 0.5f * free, 0.95f * open, 0.32f * open, 0.3f, on, DEEP, ROSE, 4, t * 0.02f, false); }
             m.sprite(SOFT, true, x, 1.1f, z, 1.5f * open, 0, alpha(GOLD, 0.42f * on));
             for (int k = 0; k < 9; k++) { float f = frac(t * 0.035f + rnd(k, 41 + i)), a = k * 2.4f + t * 0.05f; m.sprite(SPARK, true, x + cos(a) * 0.55f, 0.2f + 2.3f * f, z + sin(a) * 0.55f, 0.2f * sin(3.1416f * f), 0, alpha(PALE, on * open)); }
         }
