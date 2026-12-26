@@ -20,7 +20,7 @@ The old Avatar companion system (`avatar/*`, Genesis Core) is untouched. No id r
 ### Admin and settings
 - `/skilltest grant <player> creator_of_avatars` (and the rest of /skilltest).
 - `/avatarpath list`, `/avatarpath name <number> <name>` (own avatars); `/avatarpath admin grant|list|age <seconds>|clear <player>` (level 2).
-- SERVER `nusmp/nusmp-avatars-server.toml`: `avatarsPath` (true), `avatarMaxSlots` (0 = rules), `avatarFastTest` (false).
+- SERVER `anime_multiverse/avatars-server.toml`: `avatarsPath` (true), `avatarMaxSlots` (0 = rules), `avatarFastTest` (false).
 
 ### COST (worst case)
 Slice 1 places: 1, up to 3 at full mastery (the ladder adds the rest in slice 4). Per avatar out: one vanilla-tracked entity and one body save every 5 s (100 players x 3 = 300 bodies = 3 saves a tick). No mod packets, no quads of our own. Key presses: one index look up per loaded level.
@@ -70,7 +70,7 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 **KEPT:** the old Avatar companion system, every existing id.
 
 **Admin:** `/avatarpath admin grant|list|age|clear|karma <player> <points>|unlock <player> <0-9>|evolve <player> <n>|ready <player>`; players: `/avatarpath web|list|name|focus|order|return|do <action> [n] [word]`.
-**Settings** (`nusmp-avatars-server.toml`): avatarLadder, avatarLossDays, avatarProjectSeconds, avatarCloudSlots, avatarPower, avatarPersonaChat, avatarSharedSkills, avatarTraits (plus the earlier ones). Data tags: `avatar_medium/<family>`, `avatar_vessel`, `no_avatar_cloud`.
+**Settings** (`anime_multiverse/avatars-server.toml`): avatarLadder, avatarLossDays, avatarProjectSeconds, avatarCloudSlots, avatarPower, avatarPersonaChat, avatarSharedSkills, avatarTraits (plus the earlier ones). Data tags: `avatar_medium/<family>`, `avatar_vessel`, `no_avatar_cloud`.
 
 **COST (worst case):** at most 3 bodies awake a maker (setting); per body a save every 5 s and one strike every 8 s; once a second a look at each online player's records (9 at most); screen: one packet to one player per click, clicks limited to one in 4 ticks; no chunk loading, no new entity types; 12 particles a strike.
 
@@ -162,7 +162,7 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 **REPLACED (owner asked)**
 - The Soul Forge and the Genesis Core no longer make the old companion Avatars. A mastered Unique Skill of this mod becomes its Ultimate only at a Soul Forge, with a Genesis Core holding a part of your own soul (use the core: 5 hearts) and an offering per skill. This covers New Order, Creator of Avatars, the Dragon Ball and Beast Will pairs and all others of the evolution table.
 
-**KEPT:** old companions already made, their code and ids; `forgeMakesAvatars=true` brings their creation back, `evolveAtForge=false` the evolution by itself (nusmp-avatar-soulforge-server.toml, also `evolutionOfferings`, `soulHealth`).
+**KEPT:** old companions already made, their code and ids; `forgeMakesAvatars=true` brings their creation back, `evolveAtForge=false` the evolution by itself (anime_multiverse/avatar-soulforge-server.toml, also `evolutionOfferings`, `soulHealth`).
 **SETTINGS:** avatarFreeCustomize, avatarSpawnDistance, avatarFarAwake, avatarStarterGear, avatarUseSkills, avatarPickUnique, avatarUniqueLimit, avatarBirthTraits, avatarBirthUniqueChance, avatarEvolveUniqueChance, avatarQuests, avatarFollowPortals; client: avatarPlayerLook.
 **ADMIN:** `/avatarpath admin quest <player> <number> <quest>|complete`, `/avatarpath admin unique <player> <number>`, `/skilltest forge <player>` (soul core and offerings).
 **ADVANCEMENTS (skills tab):** avatar_quest, soul_core, soul_forge_evolved. Written by hand in the generated format.
@@ -233,7 +233,7 @@ Owner's notes: many more outfit types in the D&D manner, hairstyles players real
 Two or three pieces give half; two pieces each of two sets give both halves (night vision comes with two pieces). The tooltip shows the server's numbers. Every number is mine, none was tested in play: judge the balance.
 **REPLACED:** nothing. **CHANGED:** a helmet alone is drawn on an avatar now (it was not). The left arm and leg of the follower armour items are drawn mirrored, as in their approved previews (the mirror flag in their files was ignored).
 **FIXED after the first in-game pictures:** the worn-model library drew a random stand-in (apron, shoes, side locks) over armour that has its own model; it skips the class armours and the follower armour items now (`ArmorItems.isLibraryArmor`).
-**Admin and settings:** `/classarmour give <player> <set|all>`, `/classarmour avatar <player> <number> <set>` (level 2; what the avatar wore is gone). SERVER `nusmp/nusmp-class-armour-server.toml`: `setBonus`, `bonusPercent` (0 to 300), `twoPiecePercent`. Attribute bonuses follow a changed setting when the armour is put on again.
+**Admin and settings:** `/classarmour give <player> <set|all>`, `/classarmour avatar <player> <number> <set>` (level 2; what the avatar wore is gone). SERVER `anime_multiverse/class-armour-server.toml`: `setBonus`, `bonusPercent` (0 to 300), `twoPiecePercent`. Attribute bonuses follow a changed setting when the armour is put on again.
 **Advancements:** `skills/class_armour` and one per set under it, beside the avatars.
 **SAFETY:** Coinveil never doubles gear, trophies, anything with a rarity or its own data, nor drops of players and avatars.
 **COST (worst case):** server: a look at four armour slots per hit, per kill, per mob that looks for a sneaker and per change of armour, plus once a second per player and per avatar; no entities, no packets of its own. Client: at most 50 boxes for a full set (Bloodtusk) and 26 for a sorcerer outfit, only in view; one baked model per set and slot.
@@ -268,12 +268,12 @@ converts each file as it is written; the 75 `pmx_avatar_*` files differ only in 
 | Hexbound | Warlock | 20% of the damage taken goes back, the attacker is weakened for 4 s | 17 | iron, crying obsidian |
 | Cogwright | Artificer | digs 25% faster, worn and held gear mends 2 points every 3 s | 17 | iron, piston |
 
-Two or three pieces give half. **REPLACED:** nothing. **KEPT:** the first 12 sets, unchanged. **Admin and settings:** as before (`/classarmour give <player> <set|all>`, `/classarmour avatar ...`, `nusmp-class-armour-server.toml`). **Advancements:** one per set, and `skills/class_armour` counts them.
+Two or three pieces give half. **REPLACED:** nothing. **KEPT:** the first 12 sets, unchanged. **Admin and settings:** as before (`/classarmour give <player> <set|all>`, `/classarmour avatar ...`, `anime_multiverse/class-armour-server.toml`). **Advancements:** one per set, and `skills/class_armour` counts them.
 **COST (worst case):** server: a look at four armour slots per hit, heal and kill; a bard searches a box of at most 16 blocks around them every 3 s and cheers eight friends at most; no entities, only vanilla effect packets. Client: at most 67 boxes for a full set (Gravebloom).
 **BUILT BY:** script (`make_armours2.py`, `bake_armours.py`), rule 15 fallback, not in Blockbench or Blender. **TESTS:** `ClassArmourFilesTest`, self-tests `classarmour.player`, `.avatar`, `.six`. **CAVEATS:** seen in game pictures on avatars, front and back (system_avatars_44 to 49), and on a player for Gravebloom and Cogwright only; the numbers are untested in play. No version bump or changelog entry.
 
 ## Lag: what was found and what is new
-The owner's log of 2026-12-24 (7.38.0) shows about 3 ticks a second for 91 s (09:20:32 to 09:22:03), but not what caused it. **NEW:** when the server falls under about 13 ticks a second, the log gets a "lag note": time per tick, the slowest worlds and the slowest kinds of entity, of every mod (`perf/LagNotes.java`). Admin: `/multiverse perf lag` takes a sample now (chat and log). Setting: `lagNotes` in `nusmp-performance-common.toml`. **NEW:** self-test `avatarpath.load` measures what one fighting avatar costs per tick and fails above 3 ms. **FIXED:** the log warning about a missing human avatar model.
+The owner's log of 2026-12-24 (7.38.0) shows about 3 ticks a second for 91 s (09:20:32 to 09:22:03), but not what caused it. **NEW:** when the server falls under about 13 ticks a second, the log gets a "lag note": time per tick, the slowest worlds and the slowest kinds of entity, of every mod (`perf/LagNotes.java`). Admin: `/multiverse perf lag` takes a sample now (chat and log). Setting: `lagNotes` in `anime_multiverse/performance-common.toml`. **NEW:** self-test `avatarpath.load` measures what one fighting avatar costs per tick and fails above 3 ms. **FIXED:** the log warning about a missing human avatar model.
 **COST (worst case):** not sampling, one flag read per entity tick; sampling, two clock reads and one map look-up per entity tick for 100 ticks, at most once a minute; no packets, no entities.
 
 ## Finishing the skill: borrowed powers, Train and Work, Convergence (2026-12-24)
@@ -293,7 +293,7 @@ The owner's log of 2026-12-24 (7.38.0) shows about 3 ticks a second for 91 s (09
 - The bag now stacks equal items.
 - A new avatar on its way to its far landing place waits up to 30 s for that land to load (before: 10 s, then another place, so on a slow server it could end up beside you).
 
-**KEPT:** everything else. **SETTINGS** (`nusmp-avatars-server.toml`): `avatarLendAll` (false = traits only, as before), `avatarJobs` (false = the two orders only guard), `avatarConvergence` (takes the place of `avatarNovel`).
+**KEPT:** everything else. **SETTINGS** (`anime_multiverse/avatars-server.toml`): `avatarLendAll` (false = traits only, as before), `avatarJobs` (false = the two orders only guard), `avatarConvergence` (takes the place of `avatarNovel`).
 **ADMIN:** `/avatarpath order <number> train|work`; the rest as before.
 **COST (worst case):** Train or Work: once per 5 s per avatar that is out, one monster search in a 32 block box, or 1,445 block reads and at most 8 crops cut. Legion: at most 12 small chunk tickets for 20 s. Projection: one look packet at the start and end to nearby players. No new entities, nothing per tick.
 **TESTS:** new self-test `avatarpath.wear` (borrowed skills and their return, form, field, training, a real landing far away), `avatarpath.powers` (a far avatar goes home after Legion, Convergence), `avatarpath.order`.

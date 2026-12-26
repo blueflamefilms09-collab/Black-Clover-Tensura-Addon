@@ -26,7 +26,7 @@ The hours count only while you are online. A stronger gift that still runs is no
 
 ## Settings and admin
 
-- **Server settings** (`nusmp-multiverse-server.toml`, section `tower`): `choice.enabled` (true; false = the wizard only asks his questions, exactly as before) and `fate.gift` (true; false = no gift, and gifts already given rest while it is off).
+- **Server settings** (`anime_multiverse/multiverse-server.toml`, section `tower`): `choice.enabled` (true; false = the wizard only asks his questions, exactly as before) and `fate.gift` (true; false = no gift, and gifts already given rest while it is off).
 - `/multiverse wizard choice <player>`: shows the three roads, no summons, no EP needed.
 - `/multiverse wizard choice <player> full` or `fate`, `/multiverse wizard choice <player> chosen <magic> [3|4]`: walks that road at once.
 - `/multiverse wizard fate <player>`: what the player has; `small`, `medium`, `big` give that gift, `clear` forgets all of them.

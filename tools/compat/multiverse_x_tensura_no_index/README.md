@@ -1,4 +1,4 @@
-# Multiverse of Anime x Tensura No Index (data pack `nusmp_tni_compat`)
+# Multiverse of Anime x Tensura No Index (data pack `anime_multiverse_tni_compat`)
 
 A small data pack that joins two mods:
 
@@ -13,7 +13,7 @@ game (see "Honest status").
 ## Install
 
 1. With the Multiverse of Anime jar and Tensura No Index both installed, do nothing: the jar carries this same
-   pack and switches it on by itself (pack id `mod/nusmp_tni_compat`). It is not offered when Tensura No Index
+   pack and switches it on by itself (pack id `mod/anime_multiverse_tni_compat`). It is not offered when Tensura No Index
    is missing.
 2. Without the built-in copy (an older Multiverse jar, or you want to edit it): copy
    `multiverse_x_tensura_no_index.zip` (as it is, do not unzip) into `<world>/datapacks/`, then run `/reload`, or pick
@@ -27,10 +27,10 @@ game (see "Honest status").
 |---|---|---|
 | Chest loot | `loot_modifiers/library_chests.json` + `loot_table/chests/tni_shelf.json` | The chests of our Library Ruins (`anime_multiverse:chests/library_ruins`) and Grimoire Tower (`anime_multiverse:chests/grimoire_tower`) get one extra 25% roll: Phase Dust (1-2), Name Slip or Canalis Relic. |
 | Tower stone | `loot_modifiers/tower_stone.json` + `loot_table/chests/tni_stone.json` | Grimoire Tower chests also have a 3% chance of The Philosopher's Stone. |
-| Boss loot | `loot_modifiers/boss_extras.json` + `loot_table/entities/boss_extras.json` | When one of our eight bosses (tag `nusmp_tni_compat:bosses`) rolls a loot table: 15% Phase Dust (1-4) or Canalis Relic, and 4% The Philosopher's Stone. |
+| Boss loot | `loot_modifiers/boss_extras.json` + `loot_table/entities/boss_extras.json` | When one of our eight bosses (tag `anime_multiverse_tni_compat:bosses`) rolls a loot table: 15% Phase Dust (1-4) or Canalis Relic, and 4% The Philosopher's Stone. |
 | Loot registration | `data/neoforge/loot_modifiers/global_loot_modifiers.json` | Lists the three modifiers. NeoForge only runs a loot modifier that is listed in this file. |
 | Tags | `data/tensura/tags/entity_type/no_max_ep_plunder.json` | Our eight bosses and the seven bosses of Tensura No Index are added to `tensura:no_max_ep_plunder`. |
-| Tag | `data/nusmp_tni_compat/tags/entity_type/bosses.json` | The list of our bosses used by the boss loot condition. |
+| Tag | `data/anime_multiverse_tni_compat/tags/entity_type/bosses.json` | The list of our bosses used by the boss loot condition. |
 
 Our bosses: `anime_multiverse:dante_zogratis`, `vanica_zogratis`, `zenon_zogratis`, `lucius_zogratis`, `devil_avatar`,
 `goliath`, `charybdis_spawn`, `zagred`. Theirs: `tensuranoindex:coronzon`, `fuse_kazakiri`, `sasha_kruschev`,
@@ -74,7 +74,7 @@ active when `anime_multiverse` is loaded. Read against the current mod, it has t
    tag file is ignored.
 5. Its 15 Toaru codex skills have no reader on our side (see above).
 
-This pack does not edit that pack. It replaces the working parts with its own ids (`nusmp_tni_compat:*`) and does
+This pack does not edit that pack. It replaces the working parts with its own ids (`anime_multiverse_tni_compat:*`) and does
 not list the other pack's modifiers, so nothing is rolled twice today. If the other mod later fixes its pack
 (adds the global list and a valid `index_shelf`), chests would get two independent low-chance rolls; that is
 harmless but you may then delete `library_chests.json` from this pack. The boss tag overlap is harmless: tags merge.

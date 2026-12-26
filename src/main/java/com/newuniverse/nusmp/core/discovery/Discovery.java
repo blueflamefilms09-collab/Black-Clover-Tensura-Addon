@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * and, in the client-only block, {@code com.newuniverse.nusmp.client.discovery.DiscoveryClient.init();}.
  * <p>
  * What it does: registers the player attachment and the {@code anime_multiverse:discovery_sync} payload on the mod bus, the server config
- * {@code nusmp/nusmp-discovery-server.toml} (key {@code discovery.showAll}), and the server tracker on the game bus.
+ * {@code anime_multiverse/discovery-server.toml} (key {@code discovery.showAll}), and the server tracker on the game bus.
  * See docs/discovery.md.
  */
 public final class Discovery {
@@ -24,7 +24,7 @@ public final class Discovery {
         done = true;
         DiscoveryAttachments.ATTACHMENTS.register(modBus);
         modBus.addListener(DiscoveryNet::registerPayloads);
-        container.registerConfig(ModConfig.Type.SERVER, DiscoveryConfig.SPEC, "nusmp/nusmp-discovery-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, DiscoveryConfig.SPEC, "anime_multiverse/discovery-server.toml");
         DiscoveryTracker.register(NeoForge.EVENT_BUS);
     }
 }

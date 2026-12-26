@@ -33,6 +33,11 @@ public final class FlowData extends SavedData {
 
     public boolean rewarded(int sectorId) { return rewards.contains(sectorId); }
 
+    /** 7.50.0: the floor was renewed, so it may pay again. */
+    public void forget(int sectorId) {
+        if (rewards.forget(sectorId)) setDirty();
+    }
+
     /** Records that the sector paid this relic and marks the file dirty. True the first time only. */
     public boolean claim(int sectorId, String relicId) {
         boolean first = rewards.claim(sectorId, relicId);

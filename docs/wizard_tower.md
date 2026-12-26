@@ -29,7 +29,7 @@ Land that was already explored has no great tower. The letter then leads to the 
 
 ## Settings
 
-Server, `nusmp-multiverse-server.toml`, section `tower`:
+Server, `anime_multiverse/multiverse-server.toml`, section `tower`:
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -38,7 +38,7 @@ Server, `nusmp-multiverse-server.toml`, section `tower`:
 | `mages` | 5 | 0 to 8 |
 | `secretItem` | `anime_multiverse:forbidden_library_key` | read when the tower is made |
 
-Your own screen, `nusmp/nusmp-tower-client.toml`: `books` (28, 0 to 40) and `candles` (true).
+Your own screen, `anime_multiverse/tower-client.toml`: `books` (28, 0 to 40) and `candles` (true).
 
 ## Admin
 

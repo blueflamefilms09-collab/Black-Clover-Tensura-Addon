@@ -2,7 +2,7 @@
 
 New Order (`new_order`, Unique) and what it grows into, **Themis, Lord of Divine Law** (`themis`, Ultimate, Lord class). Touch a thing, say its name, give it a rule.
 
-**It starts OFF.** Set `newOrder = true` in `serverconfig/nusmp/nusmp-neworder-server.toml`. The live game rule `nusmpNewOrder` must be on too (it is by default).
+**It starts OFF.** Set `newOrder = true` in `serverconfig/anime_multiverse/neworder-server.toml`. The live game rule `animeMultiverseNewOrder` must be on too (it is by default).
 
 The idea of naming a thing and giving it a rule comes from the series. The numbers, the four Themis rules and the name "Themis, Lord of Divine Law" are **ours, not canon**. All writing, icons and effects are our own.
 

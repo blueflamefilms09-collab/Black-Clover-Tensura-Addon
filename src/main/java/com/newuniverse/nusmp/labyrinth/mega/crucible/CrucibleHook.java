@@ -15,6 +15,7 @@ import com.newuniverse.nusmp.relics.RelicDef;
 import com.newuniverse.nusmp.relics.Relics;
 import com.newuniverse.nusmp.relics.order.UniqueLedger;
 import net.minecraft.ChatFormatting;
+import com.newuniverse.nusmp.labyrinth.mega.party.FloorRenewal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -94,6 +95,10 @@ public final class CrucibleHook {
             case EMPTY_SLOT, UNKNOWN_SLOT -> { tell(player, "empty_slot"); return Boolean.FALSE; }
             case PICK -> { }
         }
+        if (!FloorRenewal.mayTake(player, FloorRenewal.Prize.RELIC, s.id)) {
+            player.displayClientMessage(Component.translatableWithFallback("message.anime_multiverse.mega.crucible.taken_before", "You already took a relic from this floor. Climb on: the next vault is ten floors away.").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+            return Boolean.FALSE;
+        }
         MegaData data = MegaData.get(level.getServer());
         ThemeDef theme = ThemeDefs.get(s.theme);
         BlockPos center = CruciblePedestals.center(s);
@@ -144,6 +149,7 @@ public final class CrucibleHook {
                 Component name = stack.getHoverName();
                 if (!player.getInventory().add(stack) && !stack.isEmpty()) Block.popResource(level, player.blockPosition(), stack);
                 delivered = true;
+                FloorRenewal.took(player, FloorRenewal.Prize.RELIC, s.id);
                 try {
                     announce(level, center, player, name, swapped, chosen.id());
                 } catch (RuntimeException chatFailed) {

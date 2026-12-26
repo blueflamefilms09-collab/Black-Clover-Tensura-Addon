@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.client.realm;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** CLIENT looks only (config/nusmp/nusmp-realm-portal-client.toml): {@code realm.frameStyle} draws the realm tears and gates as an End-portal-frame ring; false = the older rift slit. */
+/** CLIENT looks only (config/anime_multiverse/realm-portal-client.toml): {@code realm.frameStyle} draws the realm tears and gates as an End-portal-frame ring; false = the older rift slit. */
 public final class RealmPortalConfig {
     public static final ModConfigSpec SPEC;
     private static final ModConfigSpec.BooleanValue FRAME_STYLE;

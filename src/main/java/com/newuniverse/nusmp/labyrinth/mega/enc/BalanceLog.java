@@ -44,7 +44,7 @@ import java.util.UUID;
 
 /**
  * Why: the balance log the dungeon research asks for FIRST (idea M): without measured numbers every difficulty change is a guess. It records, per floor, how long monsters and bosses live,
- * how much damage players take, how often they die, how long they stay on a floor and how much EP they have, into {@code <world>/nusmp/balance_log.csv} and an in-memory summary.
+ * how much damage players take, how often they die, how long they stay on a floor and how much EP they have, into {@code <world>/anime_multiverse/balance_log.csv} and an in-memory summary.
  * It changes no game number. Cost: one floor read per player in the dungeon per second, one map update per hit on a player and per kill; rows are buffered and written every 30 s.
  * Config {@code [depth] balanceLog} (false = nothing is recorded) and {@code balanceLogMaxMb} (writing stops at that file size). Admin: {@code /multiverse mega balance expect | summary | reset}.
  */
@@ -168,7 +168,7 @@ public final class BalanceLog {
         full = false;
     }
 
-    static Path file(MinecraftServer server) { return server.getWorldPath(LevelResource.ROOT).resolve("nusmp").resolve("balance_log.csv"); }
+    static Path file(MinecraftServer server) { return server.getWorldPath(LevelResource.ROOT).resolve("anime_multiverse").resolve("balance_log.csv"); }
 
     private static void flush(MinecraftServer server) {
         if (PENDING.isEmpty()) return;
@@ -260,7 +260,7 @@ public final class BalanceLog {
     }
 
     static int summary(CommandSourceStack src) {
-        if (!on()) say(src, "the balance log is OFF ([depth] balanceLog in nusmp-labyrinth-mega-depth-server.toml)");
+        if (!on()) say(src, "the balance log is OFF ([depth] balanceLog in anime_multiverse/labyrinth-mega-depth-server.toml)");
         if (FLOORS.isEmpty()) return say(src, "nothing measured since the server started");
         say(src, "measured since start (CSV: " + file(src.getServer()) + "):");
         int shown = 0;

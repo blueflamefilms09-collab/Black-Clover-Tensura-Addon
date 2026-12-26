@@ -155,6 +155,7 @@ public final class DungeonGoals {
     // ---------------------------------------------------------------- the stairs
     static boolean sealed(ServerLevel level, Sector s) {
         if (!asks(level, s) || GoalData.get(level.getServer()).of(s.id).seal != StairsGoal.Seal.CLOSED || plan(level, s).isEmpty()) return false;
+        if (com.newuniverse.nusmp.labyrinth.mega.party.PartyService.oneDungeon()) return true;           // the floors behind were climbed by others; whoever comes now earns the stairs on a fresh floor
         return MegaData.get(level.getServer()).chainSector(s.party, s.polarity, s.chainIndex + 2) == null;   // the floor after the next exists only once a party has been on the next: an old world's climbed floors stay open
     }
 

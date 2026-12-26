@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 3.21.0: {@code visual.jibrilModels} in {@code config/nusmp/nusmp-jibril-client.toml} (a CLIENT config: it only changes how things look). On (the default): the Jibril ultimate draws its real 3D models (the Holy Shackles cuffs
+ * 3.21.0: {@code visual.jibrilModels} in {@code config/anime_multiverse/jibril-client.toml} (a CLIENT config: it only changes how things look). On (the default): the Jibril ultimate draws its real 3D models (the Holy Shackles cuffs
  * and chain, the Spear of Heaven, the halo and law plates, the open tome of law, the command crown). Off: exactly what 3.20.0 drew (the flat sprites). The value is mirrored into the pure {@link JibrilModels} switch when the
  * file loads or reloads, the same way {@link FlatPropsConfig} does; the dedicated server never registers this config.
  */
@@ -29,7 +29,7 @@ public final class JibrilModelsConfig {
 
     /** Client side only: registers the file and keeps the pure switch in step with it. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-jibril-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/jibril-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }

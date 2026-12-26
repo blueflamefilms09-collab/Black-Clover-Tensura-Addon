@@ -82,7 +82,7 @@ public final class NamelessCommand {
         ArcSpawner.Result r = ArcSpawner.summon(sl, NamelessBoss.CHARACTER, pos, ctx.getSource().getRotation().y, List.of(), true);
         return switch (r.outcome()) {
             case SPAWNED -> ok(ctx, "Nameless, King of the Dead, appears.");
-            case DISABLED -> fail(ctx, "The Nameless boss is switched off (nusmp/nusmp-nameless-boss-server.toml: enabled).");
+            case DISABLED -> fail(ctx, "The Nameless boss is switched off (anime_multiverse/nameless-boss-server.toml: enabled).");
             case ALREADY_PRESENT -> fail(ctx, "Another Nameless already stands within " + (int) NamelessBosses.ARENA_CLEARANCE + " blocks of there (one boss per arena).");
             case FAILED -> fail(ctx, "Nameless could not be summoned: " + NamelessConfig.globalCap() + " of him already stand, or there is no room here.");
             default -> fail(ctx, "Nameless could not be summoned (" + r.outcome() + ").");

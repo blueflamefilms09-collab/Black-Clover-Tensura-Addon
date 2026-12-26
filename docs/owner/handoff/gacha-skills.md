@@ -7,7 +7,7 @@ COST: none. ADMIN: nothing new.
 NOT DONE / CAVEATS: not seen in a game; the old empty test-cast log is not proven to have been caused by this.
 
 ## Moonblades remade (owner: "Moonblades approved", gold spikes included)
-NEW: client option `models.classicFollowerWeapons` (nusmp-heroweapon-client.toml, default off) draws the old look; test `ClassicFollowerWeaponsTest`.
+NEW: client option `models.classicFollowerWeapons` (anime_multiverse/heroweapon-client.toml, default off) draws the old look; test `ClassicFollowerWeaponsTest`.
 REPLACED: meshes and skins of `waxing_moonblade` and `waning_moonblade` (same ids, stats, engravings, hand placement, Better Combat files).
 KEPT: the old meshes and skins in `weapon_meshes/classic_follower/` and `textures/entity/weapon/classic_follower/`; the inventory icons are unchanged.
 COST: at most 854 quads per sword with glow (before: 1196), no particles, no packets, no server work. Jar about +0.3 MB before packing.
@@ -55,7 +55,7 @@ Seen in the real game run and followed up with a log (`LookShot.watch`). Neither
 ## The 104 new follower skill icons (owner, 2026-12-25: "Put the icons in")
 
 REPLACED (what is drawn by default; nothing deleted): the icons of 104 follower skills (17 cards). 66 are still; the 38 Unique and Ultimate skills move (16 frames).
-KEPT: every old icon, in `textures/skill/classic/follower/`. Client option `skillIcons.newFollowerIcons = false` (nusmp-skillicons-client.toml) shows them; `skillIcons.animate = false` keeps the new ones still. The 64 px copies in
+KEPT: every old icon, in `textures/skill/classic/follower/`. Client option `skillIcons.newFollowerIcons = false` (anime_multiverse/skillicons-client.toml) shows them; `skillIcons.animate = false` keeps the new ones still. The 64 px copies in
 `textures/skill/hd/` are read by nothing in the code and are the old art, left as they are.
 FILES: list `skill_icons_followers.json`, strips `textures/skill/anim/<id>_anim.png`, put in by `docs/owner/art/follower_rework/icons/_kit/port_icons.py`. Do not run `tools/kit_icons/forge.py` for these ids: it paints the old pictures again.
 WORST CASE COST: client only. 104 map lookups a second; a moving icon that is on the screen uploads 4 KiB every 3 ticks; an icon nobody looks at uploads nothing (this now holds for the older moving icons too). No packets, no server work.

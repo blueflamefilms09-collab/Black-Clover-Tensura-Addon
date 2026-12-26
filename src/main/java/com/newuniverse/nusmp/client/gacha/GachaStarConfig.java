@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.client.gacha;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Why (6.22.0): CLIENT config {@code nusmp/nusmp-gachastar-client.toml}: only changes how the Unlimited Gacha roll is shown, never what it gives. */
+/** Why (6.22.0): CLIENT config {@code anime_multiverse/gachastar-client.toml}: only changes how the Unlimited Gacha roll is shown, never what it gives. */
 public final class GachaStarConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue ANIMATION;

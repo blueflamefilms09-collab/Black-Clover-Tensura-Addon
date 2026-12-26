@@ -4,7 +4,7 @@
 Source of truth: tools/compat/multiverse_x_tensura_no_index/ (README.md + pack.mcmeta + data/).
 Outputs (both deterministic: sorted entries, fixed timestamps, no extra attributes):
   docs/compat/multiverse_x_tensura_no_index.zip                  the drop-in pack for a world's datapacks folder
-  src/main/resources/resourcepacks/nusmp_tni_compat/             the same files (without README.md), shipped in the mod jar and switched on
+  src/main/resources/resourcepacks/anime_multiverse_tni_compat/             the same files (without README.md), shipped in the mod jar and switched on
                                                                  by compat/CompatPacks only when tensuranoindex is loaded
 Usage:  python tools/compat/build_compat_pack.py            build both
         python tools/compat/build_compat_pack.py --check    validate only, write nothing (exit 1 on a problem)
@@ -20,9 +20,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SRC = HERE / "multiverse_x_tensura_no_index"
 ZIP_OUT = ROOT / "docs" / "compat" / "multiverse_x_tensura_no_index.zip"
-JAR_COPY = ROOT / "src" / "main" / "resources" / "resourcepacks" / "nusmp_tni_compat"
+JAR_COPY = ROOT / "src" / "main" / "resources" / "resourcepacks" / "anime_multiverse_tni_compat"
 STAMP = (2024, 1, 1, 0, 0, 0)
-OWN_NS = "nusmp_tni_compat"
+OWN_NS = "anime_multiverse_tni_compat"
 
 
 def files():

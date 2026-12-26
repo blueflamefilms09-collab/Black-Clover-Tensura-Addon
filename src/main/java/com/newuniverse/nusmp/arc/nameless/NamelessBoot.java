@@ -17,7 +17,7 @@ public final class NamelessBoot {
     public static synchronized void init(IEventBus modBus, ModContainer modContainer) {
         if (done) return;
         done = true;
-        modContainer.registerConfig(ModConfig.Type.SERVER, NamelessConfig.SPEC, "nusmp/nusmp-nameless-boss-server.toml");   // Nameless: his own server settings file
+        modContainer.registerConfig(ModConfig.Type.SERVER, NamelessConfig.SPEC, "anime_multiverse/nameless-boss-server.toml");   // Nameless: his own server settings file
         modBus.addListener(NamelessNet::registerPayloads);                                                              // the Veldanava menu packets
         JeanQuest.register(NeoForge.EVENT_BUS);                                                                         // Jean du Vix's favour: counts undead put down
         NamelessEvents.register(NeoForge.EVENT_BUS);                                                                    // he forgets a player on logout, death, dimension change and server stop

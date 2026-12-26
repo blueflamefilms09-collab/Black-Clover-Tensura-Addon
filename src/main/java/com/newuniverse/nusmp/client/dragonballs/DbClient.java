@@ -18,7 +18,7 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * The client half of the Dragon Balls: the Shenron renderer, and the dark sky of a summoning. The darkening is a screen tint (a translucent dark quad before the HUD) plus a darker fog colour, driven by
  * {@link DbSky} (which the server's small packet writes and which expires by itself). It costs one quad and one float compare per frame while a dragon is out and nothing otherwise. A purely visual
- * setting, so it is a CLIENT config ({@code nusmp/nusmp-dragonballs-client.toml}: {@code dragonBalls.skyDarkening}).
+ * setting, so it is a CLIENT config ({@code anime_multiverse/dragonballs-client.toml}: {@code dragonBalls.skyDarkening}).
  */
 public final class DbClient {
     private DbClient() {}
@@ -37,7 +37,7 @@ public final class DbClient {
     private static boolean darkening() { try { return SKY_DARKENING.get(); } catch (Throwable t) { return true; } }
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-dragonballs-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/dragonballs-client.toml");
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(DbBoot.SHENRON.get(), ShenronRenderer::new));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> DbSky.clientTick());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> DbSky.reset());

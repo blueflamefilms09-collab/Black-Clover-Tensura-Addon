@@ -7,10 +7,10 @@ Small slices, one release each, most useful first. Each slice: new vs replaced (
 | 0 | **Balance log** (done: 7.23.0, local commit `20a3664a1`, not pushed, never compiled) | minor | New | `balanceLog = false` | done |
 | 1 | **Threat Match** (research doc section 4) | minor | New | `threatMatch = false` | small: one formula, hooked where monster health and damage are set |
 | 2 | **Floor curve + training cap** (`02` section 1) | minor | Replaces nothing (adds on top) | `floorCurve2 = false` | small |
-| 3 | **Earned stairs**, 6 goals (`02` section 4) | minor | Replaces the free stairs | `nusmpEarnedStairs = false` | medium: StairTravel gate + 6 goal kinds on existing systems |
-| 4 | **No flying** (`09` section 1, reuses `FlightGuard`) | minor | New | `nusmpDungeonNoFlight = false` | small |
+| 3 | **Earned stairs**, 6 goals (`02` section 4) | minor | Replaces the free stairs | `animeMultiverseEarnedStairs = false` | medium: StairTravel gate + 6 goal kinds on existing systems |
+| 4 | **No flying** (`09` section 1, reuses `FlightGuard`) | minor | New | `animeMultiverseDungeonNoFlight = false` | small |
 | 5 | **Guaranteed squads + elites from floor 1** (`05`) | minor | Replaces "elites from 401" and lowers the DM's extra cap 8 to 4 | `guaranteedSquads = false`, `elitesFromFloor1 = false` | medium |
-| 6 | **Overstay timer + the Juggernaut** (`04` part 1 #4) | minor | New (reuses the Juggernaut VFX and heart item) | `nusmpOverstayMinutes = 0` | medium: one boss + a timer |
+| 6 | **Overstay timer + the Juggernaut** (`04` part 1 #4) | minor | New (reuses the Juggernaut VFX and heart item) | `animeMultiverseOverstayMinutes = 0` | medium: one boss + a timer |
 | 7 | **Escape-room engine + safety + the first 4 rooms** (`06` part 1, `09`) | minor | Replaces "puzzles pay normal loot" for puzzle doors; the 29 puzzle types stay as open puzzles | `escapeRooms = false` | large: lock-in, watchdog, logout/restart handling |
 | 8 | **Puzzle door results + Djinn source change** (`08`) | minor | Replaces the random skip-gate rifts and the 3 % vault Seal | `randomRifts = true`, `djinnFromVaults = true` | small |
 | 9 | **Layout V2** (`03`) | minor | Replaces the generator for NEW floors only | `layoutV2 = false` | large |

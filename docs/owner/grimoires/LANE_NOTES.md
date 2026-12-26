@@ -6,7 +6,7 @@ Rejected: a true merge into one skill (every save converted, a second conversion
 
 ## Slice 1: the one skill
 - **NEW:** skill `anime_multiverse:grimoire` (`grimoireone/`), EXTRA type (a Unique one could be refused to a second player), free to learn. Modes = the open book's pages, plus "Next Book" with two or more books. Taking a grimoire in hand opens it.
-- **NEW:** server setting `grimoire.oneSkill` (`nusmp/nusmp-grimoire-server.toml`, default true). false = the skill is taken away and every book is listed again.
+- **NEW:** server setting `grimoire.oneSkill` (`anime_multiverse/grimoire-server.toml`, default true). false = the skill is taken away and every book is listed again.
 - **REPLACED:** nothing removed. The books and `page_*` skills are left out of Tensura's skill list (client mixin) and the hub's Skills tab while the player has the Grimoire skill. Key slots already bound to a book still work and still show.
 - **KEPT:** every old skill id, character spell sets, Ultimates, commands, quests, advancements.
 - **Admin:** the setting above; `/skilltest` covers the new skill; self-test `grimoire.one`.
@@ -27,7 +27,7 @@ Asked for by the owner on 2026-12-24: keep the page turning and the smooth openi
   spell circle. Named owners who share a magic have their own sheets (Mereoleona, Leopold, Magna, Langris, Karna, Floga, Gadjah, Lolopechka). Fusion books carry both parents' covers, cut diagonally.
   All 14 covers have a raised emblem.
 - **NEW:** smooth opening and closing, six pages turning when the book opens, three on a change of spell, a circle and the magic's signs round the book, a flash on a cast.
-- **NEW:** client setting `visual.cloverGrimoires` in `nusmp/nusmp-grimoire-client.toml` (default true). false = the book of before, exactly. `visual.classicGrimoires` still wins over both.
+- **NEW:** client setting `visual.cloverGrimoires` in `anime_multiverse/grimoire-client.toml` (default true). false = the book of before, exactly. `visual.classicGrimoires` still wins over both.
 - **REPLACED (look only, behind that setting):** the one-shape revamp book, its three opening steps, rune ring and halo, for grimoires.
 - **KEPT:** the revamp and classic books and their code, item ids, inventory of magics and colours, cast bursts and flutter motes, Julius's drum, the two codexes, the cheap classic copy for owners 24 to 64 blocks away,
   all Time Magic effects. While a picture is still being painted the book of before is shown for a moment.
@@ -67,7 +67,7 @@ Asked for by the owner on 2026-12-24.
 ## Slice 4: the redrawn covers, in the mod ("Put them in the mod", 2026-12-25)
 
 - **NEW:** command `/anime_multiverse grimoire book <player> <magic>` (permission 2): an unbound three-leaf book of any magic, to look at its cover.
-- **NEW:** client setting `visual.greatCovers` in `nusmp/nusmp-grimoire-client.toml` (default true, takes effect at once). false = the covers, colours, metal, stars and sparkles of slice 3.
+- **NEW:** client setting `visual.greatCovers` in `anime_multiverse/grimoire-client.toml` (default true, takes effect at once). false = the covers, colours, metal, stars and sparkles of slice 3.
   It only counts while the clover grimoires are on, so the older looks keep their older colours.
 - **REPLACED:** 72 of the 113 covers (71 magics and Gadjah's own book): one great picture round the emblem. The old sheets are in `textures/grimoire_clover/old/` (415 KB); `designs.txt` marks the redrawn ones with `great`.
 - **REPLACED:** the made-up book colours of 30 magics (green Snow, teal Mud, purple Tree) by leather, metal and glow after their spell colours (`BookPalette.FITTING`). Only books read them (`bookCover`, `bookTrim`, `bookGlow`):
@@ -117,7 +117,7 @@ The owner: the new books look choppy and pixelated in the inventory and when hel
   leaves its surface on the outline (thorns, frost, drips, sparks, ... 17 kinds). The order of the pair does not matter; all 5,460 pairs come out different.
 - **NEW:** `/anime_multiverse grimoire book <player> <magic> [second magic]` and `/anime_multiverse grimoire canon <player> <owner>` (permission 2). Advancement "A Sign of Its Own" (event `grimoire.fused`).
 - **KEPT:** page turning, opening and closing, the text page, smoke and stars, normal book shapes, Julius's spinning book without a cover, Zagred's design (nobody has a picture of his), Time Magic effects. No magic was removed or renamed.
-- **Back to before:** `visual.greatCovers = false` in `nusmp/nusmp-grimoire-client.toml`: old covers, old pages, flat metal, no light (`textures/grimoire_clover/old/`, 113 sheets).
+- **Back to before:** `visual.greatCovers = false` in `anime_multiverse/grimoire-client.toml`: old covers, old pages, flat metal, no light (`textures/grimoire_clover/old/`, 113 sheets).
 - **Cost:** per open book 28 quads more (8 raised metal, 20 light), 730 at the very most (tested), one draw call more. Pictures are a third taller: 139 MB of video memory at the very most (96 different looks at once, was 128). Painting stays on the background thread.
   Jar about + 2 MB. No server work, no packets, no entities.
 - **Not checked:** shader packs, frame rate with many players, a real graphics card.

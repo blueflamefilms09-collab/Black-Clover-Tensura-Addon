@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.client.ui.gs;
 
 /**
  * Where the alert crest sits: one of the four screen corners plus a free offset from it (inward, in GUI pixels). The player moves it on the
- * crest screen ({@code /nusmp_gui_crest}); the choice is stored in the client config only and never sent anywhere. Pure maths: the same
+ * crest screen ({@code /anime_multiverse_alert_crest}); the choice is stored in the client config only and never sent anywhere. Pure maths: the same
  * place always resolves to a rectangle that lies fully inside the screen, whatever the window or GUI scale is now.
  */
 public final class GsCrestPos {

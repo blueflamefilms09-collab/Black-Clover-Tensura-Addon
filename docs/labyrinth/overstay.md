@@ -27,7 +27,7 @@ From the owner's dungeon pack (`docs/owner/dungeon_pack/04_BOSSES_part1.md`, sec
 
 Spec notes: the pack gives no damage for the spikes (0.35 is ours). The frenzy's warning is 30 ticks instead of 16, because every "ultimate" of this mod's bosses has at least 30.
 
-**Settings:** game rule `nusmpOverstayMinutes` (15, 0 = never; the warnings come at two thirds and thirteen fifteenths of it). Server file `nusmp-labyrinth-mega-depth-server.toml`, section `[noSkipping]`: `overstayBoss` (off switch), `overstayMaxAlive` (6 on the whole server; a party whose time is up waits for a free one, longest wait first). Off in Peaceful.
+**Settings:** game rule `animeMultiverseOverstayMinutes` (15, 0 = never; the warnings come at two thirds and thirteen fifteenths of it). Server file `anime_multiverse/labyrinth-mega-depth-server.toml`, section `[noSkipping]`: `overstayBoss` (off switch), `overstayMaxAlive` (6 on the whole server; a party whose time is up waits for a free one, longest wait first). Off in Peaceful.
 
 **Admin** (permission 2): `/multiverse mega overstay status | set <minutes> | summon | clear`.
 

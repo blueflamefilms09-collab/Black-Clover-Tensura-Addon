@@ -142,6 +142,17 @@ public final class OverstayDirector {
             Room r = s.roomAt(p.blockPosition());
             if (r == null || !r.kind.isSafe()) resting = false;
         }
+        if (com.newuniverse.nusmp.labyrinth.mega.party.PartyService.oneDungeon()) {                // a floor many parties pass through: only the time of those who are here now counts
+            int longest = 0;
+            for (ServerPlayer p : party) {
+                int[] stay = STAY.get(p.getUUID());
+                longest = Math.max(longest, stay == null ? Integer.MAX_VALUE : stay[1]);
+            }
+            if (f.clock.seconds > longest) {
+                f.clock.seconds = longest;
+                f.stage = 0;
+            }
+        }
         f.clock.second(resting);
         int stage = OverstayRules.stage(f.clock.seconds, minutes, floor);
         if (f.stage < 1 && stage >= 1) {

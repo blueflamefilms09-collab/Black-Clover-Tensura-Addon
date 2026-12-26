@@ -76,7 +76,7 @@ public final class OrderDirector {
     /** Every server tick (post). */
     public static void onServerTick(MinecraftServer server) {
         long now = server.overworld().getGameTime();
-        if (!com.newuniverse.nusmp.NUGameRules.godOfOrder(server.overworld())) {         // 1.68.0: the gamerule nusmpGodOfOrder is off: no visit, the one in progress ends, nothing is taken
+        if (!com.newuniverse.nusmp.NUGameRules.godOfOrder(server.overworld())) {         // 1.68.0: the gamerule animeMultiverseGodOfOrder is off: no visit, the one in progress ends, nothing is taken
             if (active != null) finish(server, active);
             for (String id : BOOK.ids()) BOOK.forget(id);
             return;

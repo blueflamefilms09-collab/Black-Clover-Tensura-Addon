@@ -67,7 +67,7 @@ public final class OverstayCommand {
 
     private static String status(ServerLevel level, Sector s, OverstayData.Floor f) {
         int m = OverstayDirector.minutes(level), floor = s.firstFloor();
-        if (m == 0) return "The Overstay Boss is off (setting overstayBoss, game rule nusmpOverstayMinutes 0, or peaceful).";
+        if (m == 0) return "The Overstay Boss is off (setting overstayBoss, game rule animeMultiverseOverstayMinutes 0, or peaceful).";
         if (!OverstayRules.applies(floor)) return "Floor " + floor + " has no Overstay Boss (only floors 1 to " + OverstayRules.LAST_FLOOR + ").";
         JuggernautBoss b = OverstayDirector.live(s.id);
         return "Floor " + floor + ": " + f.clock.seconds + " s here, rested " + f.clock.safe + " of " + OverstayRules.SAFE_BUDGET + " s; warnings at " + OverstayRules.at(1, m, floor) + " and " + OverstayRules.at(2, m, floor)

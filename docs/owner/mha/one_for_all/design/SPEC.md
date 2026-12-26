@@ -304,7 +304,7 @@ Owner's request (voice, 2026-12-24, relayed by the Half-Cold Half-Hot session). 
 | United States of Smash as its own move | the 100% Smash | one button less |
 
 ## 12. Settings, admin, tests
-- Server file `nusmp-oneforall-server.toml`: `oneForAll` (starts off), `power`, `oneHolder`, `holderDays`, `hairDropPercent`, `recoil` (0 to 2), `evolveMinEp`, `passOn`, `embersPercent` (75), `embersFadePerUse` (0.5), `maxClouds`, `flightInPvp`. Game rule `nusmpOneForAll`.
+- Server file `anime_multiverse/oneforall-server.toml`: `oneForAll` (starts off), `power`, `oneHolder`, `holderDays`, `hairDropPercent`, `recoil` (0 to 2), `evolveMinEp`, `passOn`, `embersPercent` (75), `embersFadePerUse` (0.5), `maxClouds`, `flightInPvp`. Game rule `nusmpOneForAll`.
 - `/oneforall info|clear|give|holder|recoil|unlock <player>`; `/skilltest` works with any skill.
 - Advancements: section 13.
 

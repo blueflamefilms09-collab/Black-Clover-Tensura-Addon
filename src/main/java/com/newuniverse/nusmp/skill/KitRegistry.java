@@ -13,7 +13,7 @@ import java.util.Map;
 
 /**
  * Why: registers every skill of the follower kits ({@link KitCatalog}) from its data rows, called once from {@link NUSkills} by one appended line. A new character is a new catalog row and needs no code here.
- * The ids are save keys (an id is never renamed); a registered id is automatically covered by /skilltest and the game rule nusmpAdminSkillTest (docs/owner/admin_skill_testing.md).
+ * The ids are save keys (an id is never renamed); a registered id is automatically covered by /skilltest and the game rule animeMultiverseAdminSkillTest (docs/owner/admin_skill_testing.md).
  */
 public final class KitRegistry {
     private KitRegistry() {}

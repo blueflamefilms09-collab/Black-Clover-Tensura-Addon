@@ -79,7 +79,8 @@ class KiBlastMathTest {
         assertEquals(VfxShape.NEW_ORDER.ordinal() + 1, VfxShape.BLACK_THUNDER_AURA.ordinal(), "the Black Cat lightning shapes are appended after New Order");
         assertEquals(VfxShape.CAT_SOVEREIGN_STRIKE.ordinal() + 1, VfxShape.FOLLOWER_FX.ordinal(), "the follower effects are appended after the Black Cat shapes");
         assertEquals(VfxShape.FOLLOWER_FX.ordinal() + 1, VfxShape.ONE_FOR_ALL.ordinal(), "One For All follows them");
-        assertEquals(VfxShape.ONE_FOR_ALL, v[v.length - 1], "and is the last one");
+        assertEquals(VfxShape.ONE_FOR_ALL.ordinal() + 1, VfxShape.HALF_COLD_HALF_HOT.ordinal(), "Half-Cold Half-Hot follows it");
+        assertEquals(VfxShape.HALF_COLD_HALF_HOT, v[v.length - 1], "and is the last one");
 
         String layer = code("vfx/client/layer/KiLayer.java");
         assertTrue(layer.contains("VfxShape.KI_TRAIL") && layer.contains("KiBlastFx.blast(inst, ctx, buf)") && layer.contains("KiBlastFx.trail(inst, ctx, buf)"));

@@ -31,7 +31,7 @@ import java.util.UUID;
 
 /**
  * The only real ice of Half-Cold Half-Hot. A block is placed only where there is air, water or grass-like cover, after asking claim mods through the normal place event; it is written in a saved
- * list with what was there, so it comes back even after a crash. At most 120 a player, {@code nusmpHchhMaxIce} on the server, 64 melted or grown a tick.
+ * list with what was there, so it comes back even after a crash. At most 120 a player, {@code animeMultiverseHchhMaxIce} on the server, 64 melted or grown a tick.
  */
 public final class HchhIce extends SavedData {
     public static final int PER_PLAYER = 120;

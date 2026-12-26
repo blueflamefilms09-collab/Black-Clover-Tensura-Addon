@@ -25,7 +25,7 @@ import java.util.List;
 /**
  * Why (6.28.0, owner standing rule): admin tools to test and debug ANY skill, past, present or future, on a dedicated server too. Everything is permission level 2 and server side.
  * Commands: /skilltest list [filter] | grant <player> <id> | grant_all <player> [filter] | revoke <player> <id> | cooldowns <player> | refill <player> | mastery <player> <id> <n|max> | check <player> <id>.
- * Game rule nusmpAdminSkillTest (default false): while on, every online operator gets cooldowns cleared and magicule refilled once a second, so any skill can be tried over and over.
+ * Game rule animeMultiverseAdminSkillTest (default false): while on, every online operator gets cooldowns cleared and magicule refilled once a second, so any skill can be tried over and over.
  * Cost: commands run once per use (grant_all is capped at 300); the rule does one pass over an operator's skills (cap 400) once a second per operator; nothing for other players. Works on the registry, so a new skill needs nothing added.
  */
 public final class SkillAdmin {

@@ -4,12 +4,12 @@ From the owner's dungeon pack (`docs/owner/dungeon_pack/`, file 02). Four parts,
 
 | Part | Rule | Off switch |
 |---|---|---|
-| No flying | Nobody flies in the Mega-Dungeon (skills, wings, relics, elytra). A flyer floats down, no fall damage. Creative and spectator may fly. Flight comes back on leaving. | game rule `nusmpDungeonNoFlight`, setting `noFlight` |
-| Earned stairs | The stairs on are sealed until the floor's goal is done. Back is always free. They open by themselves after 10 minutes spent on the floor. Not on boss floors. | game rule `nusmpEarnedStairs`, setting `earnedStairs` |
+| No flying | Nobody flies in the Mega-Dungeon (skills, wings, relics, elytra). A flyer floats down, no fall damage. Creative and spectator may fly. Flight comes back on leaving. | game rule `animeMultiverseDungeonNoFlight`, setting `noFlight` |
+| Earned stairs | The stairs on are sealed until the floor's goal is done. Back is always free. They open by themselves after 10 minutes spent on the floor. Not on boss floors. | game rule `animeMultiverseEarnedStairs`, setting `earnedStairs` |
 | Squads always there | Fixed rooms per floor always hold a squad of the usual size. A room that can seal seals, the others fight with open doors. Beaten rooms stay beaten. | setting `guaranteedSquads` |
 | Elites from floor 1 | The first of those squads are led by an elite: lasts 2.5x longer, hits 1.3x harder, poise bar and desperate phase. | setting `elitesFromFloor1` |
 
-Settings: `nusmp-labyrinth-mega-depth-server.toml`, section `[noSkipping]` (also `eliteHealth`, `eliteDamage`, `stairsOpenAfterMinutes`).
+Settings: `anime_multiverse/labyrinth-mega-depth-server.toml`, section `[noSkipping]` (also `eliteHealth`, `eliteDamage`, `stairsOpenAfterMinutes`).
 
 | Floors | 1-10 | 11-50 | 51-100 | 101-200 | 201-400 | 401-700 | 701+ |
 |---|---|---|---|---|---|---|---|

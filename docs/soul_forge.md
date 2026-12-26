@@ -13,7 +13,7 @@ A Soul Forge turns a mastered Unique Skill into its Ultimate. Price: a Genesis C
 | Preview without the game | `tools/soulforge_ui/ForgePreview.java` |
 | Pictures in the real game | commit token `[clientshot] [shot-forge]` |
 
-- **Settings** (`nusmp/nusmp-avatar-soulforge-server.toml`): `soulForgeScreen` (false = chat lines, the first ready skill evolves), `evolveAtForge`, `soulHealth`, `evolutionOfferings`. Game rule `nusmpSkillEvolution` off = the forge says no.
+- **Settings** (`anime_multiverse/avatar-soulforge-server.toml`): `soulForgeScreen` (false = chat lines, the first ready skill evolves), `evolveAtForge`, `soulHealth`, `evolutionOfferings`. Game rule `animeMultiverseSkillEvolution` off = the forge says no.
 - **Rules on the server:** a press counts only from a living player within reach of a real Soul Forge block (an admin: anywhere), at most every 5 ticks. The client never sends a price or a result.
 - **Texts:** `anime_multiverse.soulforge.*` in the language file; other alphabets are drawn with the game's own font.
 - **Keys:** up / down choose, enter or space works the anvil, Esc closes.

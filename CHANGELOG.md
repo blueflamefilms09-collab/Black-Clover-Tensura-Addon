@@ -1,5 +1,18 @@
 # Changelog
 
+## 7.50.0: One dungeon for the whole server, and one name
+
+- **NEW:** the Mega-Dungeon is one place for everybody. Before, every team and every solo player got a private copy of all floors that was never deleted, so a public server's world folder grew with every new visitor. Now all players walk the same floors, at most 200 on each of the two roads.
+- **NEW:** a floor nobody has stood on for 30 minutes is fresh for the next visitor: rooms, chests, puzzles, stairs goals, boss, door, relic vault. On a floor that is never empty the chests, puzzles and free rooms come back at the same pace.
+- **NEW:** game rule `animeMultiverseFloorRenewMinutes` (30, 0 = never) and server settings `oneDungeon`, `oneDungeonFloors` in `anime_multiverse/labyrinth-mega-party-server.toml`.
+- **REPLACED:** the private copies. `oneDungeon = false` brings them back. The old copies stay on disk until an admin removes them.
+- **REPLACED:** the old name "nusmp" in everything players and admins see: game rules (`nusmpX` is now `animeMultiverseX`), settings files (folder `nusmp` is now `anime_multiverse`), two commands, the balance log and the built-in data pack. Your settings and game rules are carried over at the first start; nothing is reset.
+- **KEPT:** a floor's relic, its boss item and its Metal Vessel go to each player once. Teams still share quests, loot and the leader's floor. Internal save names keep the old word so that old worlds load.
+- **FIXED:** one visual settings file (God Fist upgrade) was moved at every start and lost its values.
+- **ADMIN:** `/multiverse mega party lanes freeall` (says how much the old copies take), `freeall delete` or `freeall archive` (at the next start), `/multiverse mega party renew` (the floor you stand on is fresh now).
+- **COST:** once a second one floor lookup for each player in the dungeon; no packets, no chunk loads. Both roads full: about 200 MB on disk for any number of players (estimate).
+- **CAVEAT:** scripts and command blocks that use the old game rule names must use the new ones. Not tested with real players: a boss floor after its second kill, and two teams on one floor.
+
 ## 7.49.0: Veldanava's hall
 
 - **NEW:** after you beat Nameless, King of the Dead, the skill choice opens as a hall: Veldanava stands over the broken throne and holds out 2 to 5 stands, each with one skill. His head and neck follow your mouse, he breathes and blinks, looks at the skill you choose, then lowers his head and hands it to you.

@@ -186,7 +186,7 @@ Design: `stoneScale = 1 + log10(EP / 1e9)`, capped at 2. **OK**, with two notes:
 | 8 | Cast Back the Stones | **OK** | Canon: Endgame returned them (`Infinity Stones`); comics: Warlock released them, Gamora's Warp World. Use the ledger's lost/revive path (`LedgerRules`). |
 | **ADD** | | | **Thanos's random half** (canon, evil, skip). **Nebula's 24-hour reset** (`Infinity Gauntlet` [MDB]): a "Reset Snap" restoring friends' HP/position to 30 s ago, no world edit. **Destroy the stones** is **not** available: Reed Richards failed (`Infinity Gauntlet` [MDB]). **Never revivable** list. **The Gauntlet is irreparable** in the MCU: design's "repair with Uru" is a **gameplay softening**, fine. |
 
-**Costs.** Design (gauntlet breaks, -50% max HP 1 h, stones dark 24 h, Burned Arm, Tony dies) is **OK** for canon. Keep: broadcast line (**OK**), 5 s held gesture interruptible by stun/bind (**OK**: `Infinity Gauntlet` restraint). Config switch `nusmpSnap` (the design's `nusmp_snap`; repo gamerules are camelCase, e.g. `nusmpPvpHitCapPercent`).
+**Costs.** Design (gauntlet breaks, -50% max HP 1 h, stones dark 24 h, Burned Arm, Tony dies) is **OK** for canon. Keep: broadcast line (**OK**), 5 s held gesture interruptible by stun/bind (**OK**: `Infinity Gauntlet` restraint). Config switch `nusmpSnap` (the design's `nusmp_snap`; repo gamerules are camelCase, e.g. `animeMultiversePvpHitCapPercent`).
 
 ---
 

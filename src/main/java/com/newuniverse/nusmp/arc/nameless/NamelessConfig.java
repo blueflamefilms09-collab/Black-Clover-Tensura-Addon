@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.arc.nameless;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the settings of Nameless, King of the Dead, {@code nusmp/nusmp-nameless-boss-server.toml}, section {@code [nameless_boss]}. All of them change gameplay, so they are SERVER settings
+ * Why: the settings of Nameless, King of the Dead, {@code anime_multiverse/nameless-boss-server.toml}, section {@code [nameless_boss]}. All of them change gameplay, so they are SERVER settings
  * (rule 9). Every reader goes through {@link #get}, which answers the default while the spec is not loaded yet. The difficulty defaults are the owner's "brutal Souls" setting (a hit may take
  * half of a player's health); a server that finds him too hard lowers {@code maxHitPercent} and {@code damageMultiplier} instead of switching him off.
  */

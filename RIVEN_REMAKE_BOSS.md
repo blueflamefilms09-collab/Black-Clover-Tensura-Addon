@@ -220,7 +220,7 @@ Research command, admin only, config-gated, default off:
 
 - `/nusmp riven research <anime> <ability name>`
 - Runs off-thread. May call a configured HTTP endpoint that returns text. The server never loads code from the response.
-- A small compiler turns the text into a candidate JSON skill using only the primitive allow-list, then writes it to `config/nusmp/codex-inbox/`.
+- A small compiler turns the text into a candidate JSON skill using only the primitive allow-list, then writes it to `config/anime_multiverse/codex-inbox/`.
 - An op runs `/nusmp riven accept <id>` to move it into the live codex.
 - If the endpoint is unset, the command tells the op to drop a JSON file in the inbox. That is the supported path for "any anime".
 - Rate-limit, timeout, and a denylist for endpoints. No scan of players is ever sent off-server. Threat scans stay in memory.
@@ -302,7 +302,7 @@ Sync with `RivenStatePayload` (phase, hp fraction, cast id, charge). Do not poll
 
 ## Config
 
-`config/nusmp/nusmp-riven.toml`
+`config/anime_multiverse/riven.toml`
 
 - `enableResearch` default false
 - `researchEndpoint` default empty

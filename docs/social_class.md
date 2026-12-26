@@ -10,7 +10,7 @@ What a class gives and costs. It counts from the day a grimoire accepts you; bef
 | Royalty | luck +1, spells cost 5 % less, magicule and aura regeneration +10 %, EP +3 %, Hub prices -5 % | max health -2, gold stars -10 % |
 
 - **Where the numbers are:** `data/anime_multiverse/tower/class_rules.json` (a datapack can replace it, `/reload` applies it). A bad file writes one line in the log and the built-in numbers are used.
-- **Server settings** (`nusmp-multiverse-server.toml`, section `class`): `rework` (true; false = the old numbers exactly, for everybody) and `strengthPercent` (100; 0 = no effect, 200 = double). A change reaches online players within two seconds.
+- **Server settings** (`anime_multiverse/multiverse-server.toml`, section `class`): `rework` (true; false = the old numbers exactly, for everybody) and `strengthPercent` (100; 0 = no effect, 200 = double). A change reaches online players within two seconds.
 - **Admin:** `/multiverse profile class <player>` shows the class and its effects, `/multiverse profile class <player> <class>` sets it. A player without a grimoire shows "nothing until a grimoire accepts you".
 - **Where a player sees it:** the wizard's message, and the Multiverse status screen: point at the Mana panel.
 - **EP** never raises max magicule by itself: it makes each gain bigger. It works on Tensura's kill gains (`MAGICULE_GAIN`, `AURA_GAIN`) and on this mod's own EP gifts (`TensuraBridge.addBaseEp`), once each.
