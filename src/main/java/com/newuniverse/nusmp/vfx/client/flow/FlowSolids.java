@@ -140,9 +140,9 @@ final class FlowSolids {
             float f = upTo * i / n, k = wild * (float) Math.sqrt(Math.max(0, 4 * f * (1 - f))) * (upTo < 1 && i == n ? 0.4f : 1) * (0.2f + 0.8f * smooth(len(x0 + dx * f - m.eye(0), y0 + dy * f - m.eye(1), z0 + dz * f - m.eye(2)) / 5)), u = (rnd(i, seed) - 0.5f) * 2 * k, v = (rnd(i, seed + 7) - 0.5f) * 2 * k;
             X[i] = x0 + dx * f + F[3] * u + F[6] * v; Y[i] = y0 + dy * f + F[4] * u + F[7] * v; Z[i] = z0 + dz * f + F[5] * u + F[8] * v;
         }
-        float ex = x0 + dx * 0.5f - m.eye(0), ey = y0 + dy * 0.5f - m.eye(1), ez = z0 + dz * 0.5f - m.eye(2), end = Math.abs(ex * dx + ey * dy + ez * dz) / Math.max(1e-4f, len(ex, ey, ez) * len(dx, dy, dz)), side = 1 - 0.8f * smooth((end - 0.7f) / 0.28f);       // seen along its length every glow would lie on the next
+        float ex = x0 + dx * 0.5f - m.eye(0), ey = y0 + dy * 0.5f - m.eye(1), ez = z0 + dz * 0.5f - m.eye(2), end = Math.abs(ex * dx + ey * dy + ez * dz) / Math.max(1e-4f, len(ex, ey, ez) * len(dx, dy, dz)), side = 1 - 0.75f * smooth((end - 0.7f) / 0.28f);       // seen along its length every glow would lie on the next
         for (int o = 0; o < 4; o++) {
-            for (int i = 0; i <= n; i++) { float near = smooth(len(X[i] - m.eye(0), Y[i] - m.eye(1), Z[i] - m.eye(2)) / 4.5f); m.point(X[i], Y[i], Z[i], near * half * (0.45f + 0.55f * side) * (o == 0 ? 2.5f : o == 1 ? 8 * side : o == 2 ? 1.5f : 0.75f) * (0.75f + 0.5f * rnd(i, seed + 3)), alpha(o == 0 ? deep : o == 3 ? core : glow, on * smooth(near * 3) * (o == 0 ? 0.75f : o == 1 ? 0.32f * side : 0.3f + 0.7f * side))); }       // thin beside your own eyes, never a bar of light
+            for (int i = 0; i <= n; i++) { float near = smooth(len(X[i] - m.eye(0), Y[i] - m.eye(1), Z[i] - m.eye(2)) / 3f); m.point(X[i], Y[i], Z[i], near * half * (0.8f + 0.2f * side) * (o == 0 ? 2.5f : o == 1 ? 8 * side : o == 2 ? 1.5f : 0.75f) * (0.75f + 0.5f * rnd(i, seed + 3)), alpha(o == 0 ? deep : o == 3 ? core : glow, on * smooth(near * 6) * (o == 0 ? 0.75f : o == 1 ? 0.32f * side : 0.85f + 0.15f * side))); }       // thin beside your own eyes, never a bar of light
             m.ribbon(o < 2 ? SOFT : RIBBON, o != 0, o < 2 ? 0 : 1.5f, 0.5f);
         }
     }

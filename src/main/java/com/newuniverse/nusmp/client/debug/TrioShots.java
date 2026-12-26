@@ -22,7 +22,7 @@ final class TrioShots {
             "old_mercury.1 7", "old_mercury.2 30", "old_mercury.3 12", "old_crystal.1 6", "old_crystal.2 30", "old_crystal.3 5",
             "night_chain.2 30", "night_dark.2 30", "night_lightning.2 31", "night_mercury.2 30", "night_crystal.2 30",
             "cast:chain:kunai_chains 6 10", "cast:chain:scorpio_chain 5 10", "cast:chain:pitless_viper 9 14", "cast:chain:heavy_chain 6 14", "back:chain:chain_cage 30", "front:chain:chain_armament 12 70",
-            "cast:dark:abyssal_pit 40", "back:dark:shadow_embrace 40", "cast:lightning:thunder_lance 5 10", "back:lightning:thunder_boots 3 8",
+            "cast:dark:abyssal_pit 40", "back:dark:shadow_embrace 40", "cast:lightning:thunder_lance 3 6", "back:lightning:thunder_boots 3 8",
             "cast:mercury:silver_spear 6 11", "cast:mercury:silver_blade 8 13", "cast:crystal:crystal_shards 6 11", "front:crystal:crystal_armor 12 70", "back:crystal:crystal_garden 40"};
     private static int step = -1, take, pic, at;
 
