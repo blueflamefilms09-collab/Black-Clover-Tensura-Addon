@@ -24,12 +24,12 @@ final class TimeFlow {
         float[] al = AL, ha = HA; float fat = small ? 1.7f : 1.25f;
         axes(nx, ny, nz); hour(h);
         float dx = D[0], dy = D[1], dz = D[2]; hour(h + 3); float sx = D[0], sy = D[1], sz = D[2];
-        if (ny < 0) dark = blend(dark, light, 0.75f); float side = (m.eye(0) - x) * F[0] + (m.eye(1) - y) * F[1] + (m.eye(2) - z) * F[2] >= 0 ? 1 : -1;
+        dark = blend(dark, light, ny < 0 ? 0.9f : 0.5f); float side = (m.eye(0) - x) * F[0] + (m.eye(1) - y) * F[1] + (m.eye(2) - z) * F[2] >= 0 ? 1 : -1;
         if (glow > 0) { m.point(x - dx * 0.1f * length, y - dy * 0.1f * length, z - dz * 0.1f * length, 0.16f * length, alpha(ICE, glow)); m.point(x + dx * 1.08f * length, y + dy * 1.08f * length, z + dz * 1.08f * length, 0.16f * length, alpha(ICE, glow)); m.ribbon(SOFT, true, 0, 0.5f); }
         for (int half = -1; half <= 1; half += 2) {
             int c = shade(dark, light, F[0] * side * 0.7f + sx * half * 0.7f, F[1] * side * 0.7f + sy * half * 0.7f, F[2] * side * 0.7f + sz * half * 0.7f) & 0xFFFFFF | (int) (255 * clamp(left)) << 24;
             for (int i = 0; i < al.length; i++) {
-                float a = al[i] * length, w = ha[i] * length * fat, up = (0.012f + 0.22f * ha[i]) * length * fat * side;
+                float a = al[i] * length, w = ha[i] * length * fat, up = 0.012f * length * fat * side;
                 m.node(x + dx * a + sx * w * half, y + dy * a + sy * w * half, z + dz * a + sz * w * half, 0.2f, al[i], c);
                 m.node(x + dx * a + F[0] * up, y + dy * a + F[1] * up, z + dz * a + F[2] * up, 0.4f, al[i], blend(c, light & 0xFFFFFF | c & 0xFF000000, 0.35f));
             }
@@ -114,8 +114,8 @@ final class TimeFlow {
             float a = i * 2.39996f + 0.7f, d = (float) Math.sqrt((i + 0.5f) / n) * r * 0.9f, show = ease((t - 6 - 10 * rnd(i, 31)) / 10), on = left * (0.55f + 0.45f * sin(t * 0.9f + i * 1.9f)); if (show <= 0) continue;
             float cx = cos(a) * d, cz = sin(a) * d, wide = 0.75f + 0.5f * rnd(i, 32), l = Math.max(0.1f, len(m.eye(0), 0, m.eye(2))), ax = m.eye(2) / l, az = -m.eye(0) / l;
             for (int k = 0, q = m.some(6, 3); k < q; k++) {
-                float u = ((k + 0.5f) / q - 0.5f + 0.10f * (rnd(i * 7 + k, 33) - 0.5f)) * 2 * wide, x = cx + ax * u, z = cz + az * u, fall = high * show * (0.72f + 0.28f * rnd(i * 7 + k, 34)), w = 0.034f + 0.034f * rnd(i * 7 + k, 35), glow = on * (0.55f + 0.45f * rnd(i * 7 + k, 36));
-                m.point(x, high - 0.1f, z, w, alpha(0xFFFFD25A, glow)); m.point(x, high - fall * 0.75f, z, w, alpha(0xFFFFC23C, 0.9f * glow)); m.point(x, Math.max(0.05f, high - fall), z, w * 0.6f, alpha(AMBER, 0)); m.ribbon(RIBBON, true, 0.6f, i * 0.37f + k * 0.21f);
+                float u = ((k + 0.5f) / q - 0.5f + 0.10f * (rnd(i * 7 + k, 33) - 0.5f)) * 2 * wide, x = cx + ax * u, z = cz + az * u, fall = high * show * (0.90f + 0.10f * rnd(i * 7 + k, 34)), w = 0.060f + 0.050f * rnd(i * 7 + k, 35), glow = on * (0.7f + 0.3f * rnd(i * 7 + k, 36));
+                m.point(x, high - 0.1f, z, w, alpha(0xFFFFD25A, glow)); m.point(x, high - fall * 0.75f, z, w, alpha(0xFFFFC23C, 0.9f * glow)); m.point(x, Math.max(0.05f, high - fall), z, w * 0.8f, alpha(GOLD, 0.35f * glow)); m.ribbon(SOFT, true, 0, 0.5f); if (k == 0) { m.point(cx, high - 0.1f, cz, wide * 1.1f, alpha(GOLD, 0)); m.point(cx, high - 0.35f * fall, cz, wide * 1.1f, alpha(GOLD, 0.30f * on)); m.point(cx, Math.max(0.05f, high - fall), cz, wide * 1.1f, alpha(GOLD, 0.16f * on)); m.ribbon(SOFT, true, 0, 0.5f); }
                 if (k % 3 == 0 && show > 0.95f) { float g = frac(t * 0.035f + rnd(i * 7 + k, 37)), y = high - fall * g; m.streak(SPARK, true, x, y, z, 0, -0.9f, 0, 0.09f, alpha(GOLD, 0), alpha(WHITE, on * smooth(g * 8) * smooth((1 - g) * 5))); }
             }
         }
