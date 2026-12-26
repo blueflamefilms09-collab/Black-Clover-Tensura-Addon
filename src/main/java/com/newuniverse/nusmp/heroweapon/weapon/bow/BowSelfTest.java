@@ -90,6 +90,7 @@ final class BowSelfTest {
             stack.set(HeroComponents.OWNER.get(), fp.getStringUUID());
             fp.setItemInHand(InteractionHand.MAIN_HAND, stack);
             fp.setYRot(0f);
+            fp.setYHeadRot(0f);                                    // the line of sight follows the head, and the test before leaves it turned
             fp.setXRot(4f);
             List<String> passives = new ArrayList<>(BowIds.PASSIVES);
             HeroForm all = new HeroForm(HeroKind.BOW, "selftest", "Self test", "", 1, List.of(), List.of(), 0, Map.of("attack_damage", 4.0), Map.of(), Map.of(), passives, "base", false, null, 0);
