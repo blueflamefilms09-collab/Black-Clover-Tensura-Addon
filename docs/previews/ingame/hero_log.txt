@@ -1,1 +1,79 @@
-[21:11:13] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was ReincarnationMenu, now InventoryMenu; inventory sent again
+[17:10:27] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was ReincarnationMenu, now InventoryMenu; inventory sent again
+[17:10:50] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none step 1 starts
+[17:10:58] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none step 1: mean frame 20.646172 ms, worst 64.218998 ms, 66 fps
+[17:11:01] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none step 2 starts
+[17:11:09] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none step 2: mean frame 10.246402 ms, worst 19.866509 ms, 91 fps
+[17:11:12] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none step 3 starts
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none step 3: mean frame 9.324883 ms, worst 17.017698 ms, 88 fps
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 83% game
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 4% WeaponRenderer.emitRange:492
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 1% WeaponRenderer.renderByItem:334
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 1% KatanaSheathLayer.draw:68
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 1% WeaponRenderer.emitRange:490
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 1% WeaponRenderer.renderByItem:316
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% WeaponRenderer.renderByItem:337
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% AvatarPathClient.drawInside:70
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% RelicActKeys.renderHud:121
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% ClientShot.shot:1257
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% WeaponRenderer.emitRange:491
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% VuFx.onClientTick:111
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% ThemedMusicEngine.onTick:82
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% WeaponRenderer.renderByItem:290
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% RelicActKeys.renderHud:116
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% HellblazeSayaLayer.render:96
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% 0x00007f50a19bc3d0.accept:-1
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% 0x00007f50a1d69730.render:-1
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% WornTrace.reached:38
+[17:11:20] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] none busy: 0% GiantCopy.render:49
+[17:11:23] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal step 1 starts
+[17:11:31] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal step 1: mean frame 13.122889 ms, worst 60.75967 ms, 77 fps
+[17:11:34] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal step 2 starts
+[17:11:42] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal step 2: mean frame 11.875043 ms, worst 66.196169 ms, 80 fps
+[17:11:45] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal step 3 starts
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal step 3: mean frame 14.555425 ms, worst 47.423299 ms, 63 fps
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 80% game
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 4% WeaponRenderer.emitRange:492
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 1% GfxCanvas.text:20
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 1% DjinnDraw.piece:44
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 1% DjinnDraw.piece:40
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% WeaponRenderer.renderByItem:316
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% GeoDraw.face:154
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% GfxCanvas.fill:17
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% DjinnGui.render:118
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% WeaponRenderer.renderByItem:334
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% GuiColor.mix:10
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% TinyDjinnLayer.draw:264
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% GeoDraw.face:153
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% ClientShot.shot:1257
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% DjinnSolid.begin:42
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% DjinnDraw.emit:75
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% GuiAnim.rnd:56
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% DjinnScreenFx.vignette:122
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% GeoModels.read:86
+[17:11:53] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] baal busy: 0% KatanaSheathLayer.draw:68
+[17:11:56] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea step 1 starts
+[17:12:04] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea step 1: mean frame 10.690576 ms, worst 21.559239 ms, 78 fps
+[17:12:07] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea step 2 starts
+[17:12:15] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea step 2: mean frame 11.211192 ms, worst 15.868699 ms, 81 fps
+[17:12:18] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea step 3 starts
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea step 3: mean frame 13.571649 ms, worst 45.717455 ms, 74 fps
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 75% game
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 6% WeaponRenderer.emitRange:492
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 1% WeaponRenderer.renderByItem:334
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 1% DjinnSolid.begin:42
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 1% DjinnArmorLayer.draw0:182
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 1% GfxCanvas.text:20
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% DjinnSolid.put:160
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% GfxCanvas.fill:17
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% WeaponRenderer.renderByItem:316
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% DjinnSolid.corner:203
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% DjinnDraw.piece:44
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% GeoDraw.face:154
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% TinyDjinnPortrait.draw:69
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% TinyDjinnLayer.drawName:298
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% ClientShot.shot:1257
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% DjinnDraw.emit:75
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% WeaponRenderer.renderByItem:255
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% GeoDraw.paint:58
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% DjinnGui.render:118
+[17:12:26] [Render thread/INFO] [co.ne.nu.cl.de.DjinnShots/]: [djinn speed] vinea busy: 0% KatanaSheathLayer.draw:68
