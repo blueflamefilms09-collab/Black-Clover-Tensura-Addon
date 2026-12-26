@@ -8,6 +8,7 @@ from arms import V
 MESH, SKIN = os.path.join(V.A, "weapon_meshes"), os.path.join(V.A, "textures/entity/weapon")
 SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../blender/relic_redo.py")).read(); SIZE = ast.literal_eval(SRC[SRC.index("SIZE = {") + 7:SRC.index("\n\n\ndef place")])
 FP = {"wisp_lantern": (0, 6, 0), "viola_of_moonlit_spirits": (0, 6, 0), "zogratis_hourglass": (0, -14, 0)}      # held here in first person: they would hang below the screen
+FAN = .52                                                          # first person: the open fan is wide, at .8 it ran off the screen
 RUN = "sand 10 0.6 1.24 240 24"                                          # 12 seconds of sand, then 1.2 seconds to turn over
 
 
@@ -41,7 +42,7 @@ def main(src):
         if i == "vassal_book": D["thirdperson_righthand"]["rotation"] = [60, 0, 0]; open(p, "w", newline="\n").write(json.dumps(d, indent=2) + "\n"); continue      # its other forms share this pose and keep their size (hold_audit.py)
         if L:
             for side in ("righthand", "lefthand"):                               # vanilla mirrors the left entry itself
-                D["thirdperson_" + side] = dict(rotation=list(rot), translation=[0, 0, 0], scale=[1, 1, 1]); D["firstperson_" + side] = dict(rotation=[0, -20, 0], translation=[1.13, 3.2, 1.13], scale=[.8, .8, .8])
+                D["thirdperson_" + side] = dict(rotation=list(rot), translation=[0, 0, 0], scale=[1, 1, 1]); D["firstperson_" + side] = dict(rotation=[0, -20, 0], translation=[1.13, 3.2, 1.13], scale=[FAN if i == "vassal_fan" else .8] * 3)
         else: D["firstperson_righthand"] = dict(rotation=[0, -90, 75], translation=[0, 3, 0], scale=[.9, .9, .9]); D["firstperson_lefthand"] = dict(rotation=[0, -90, 75], translation=[0, 3, 0], scale=[.9, .9, .9])
         D["ground"] = dict(rotation=[0, 0, 0], translation=[0, 3, 0], scale=[.6, .6, .6]); D["fixed"] = dict(rotation=[0, 180, 0], translation=[0, 0, 0], scale=[1, 1, 1])
         open(p, "w", newline="\n").write(json.dumps(d, indent=2 if "\n  " in raw else None) + "\n" * raw.endswith("\n")); print(i, sum(l[:2] == "qn" for l in t), "quads")

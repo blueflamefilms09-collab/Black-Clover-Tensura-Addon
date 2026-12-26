@@ -47,7 +47,7 @@ class RemadeWeaponsTest {
                     }
                     if (dot < -1e-2) inward++;
                 }
-                int most = blender ? 2800 : 1500;                             // 2800: the budget of tools/blender/bl_lib.py
+                int most = id.equals("elsdocia") ? 4300 : blender ? 2800 : 1500;      // 2800: the budget of tools/blender/bl_lib.py; elsdocia is the kept original with a new clover, half of the 9235 quads drawn before
                 if (quads == 0 || quads > most) bad.add(id + s + ": " + quads + " quads (1 to " + most + ")");
                 if (inward > 0) bad.add(id + s + ": " + inward + " quads face inward");
             }
