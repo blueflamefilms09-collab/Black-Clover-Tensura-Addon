@@ -130,17 +130,32 @@ public final class FlowDraw {
             double y = id % 3 == FlowTrios.ZONE ? Math.min(a.y, b.y) : worn ? a.y + 1 : a.y;
             AT.translation((float) (a.x - cam.x), (float) (y - cam.y), (float) (a.z - cam.z));
         }
+        int kind = FlowTrios.kind(id, inst.payload.color(), inst.seed, worn);
+        boolean puff = worn && FlowTrios.puff(id);
+        if (puff) { id += FlowTrios.BURST; len = 0; AT.translation((float) (a.x - cam.x), (float) (a.y + 1 - cam.y), (float) (a.z - cam.z)); }
         float size = FlowTrios.size(id, inst.payload.power(), inst.duration, len);
+        if (puff) size *= 0.35f;
+        else if (worn && id >= FlowTrios.LATER && id % 3 == FlowTrios.BURST) size *= inst.duration <= 16 ? 0.3f : 0.5f;             // on a body: its own size, not three times larger
         if (id % 3 == FlowTrios.BURST) {
-            if (worn) AT.rotateY(t * 0.03f);
+            if (kind != FlowTrios.WORN && FlowTrios.stood(id)) AT.setTranslation(AT.m30(), (float) ((worn ? a.y : floor(ctx, a)) - cam.y) + 0.95f * size, AT.m32());
+            else if (worn) AT.rotateY(t * 0.03f);
             else if (!ctx.level.getBlockState(BlockPos.containing(a.x, a.y - 0.3, a.z)).isAir()) AT.translate(0, 0.45f * Math.min(size, 2.5f), 0);      // sent from the ground: not half under it
         }
-        int nth = nth(TRIOS + id);
+        int nth = puff ? 9 : nth(TRIOS + id);
         double far = Math.min(a.distanceTo(cam), b.distanceTo(cam)) - 3 * size;
         begin(AT, ctx, worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
-        long seed = inst.seed;
-        FlowTrios.draw(MESH, id, t, inst.duration, len, size, seed > 0 && seed <= SolidSpells.CHAIN_DART ? (int) seed : 0);
+        FlowTrios.draw(MESH, id, t, inst.duration, len, size, kind);
         put(AT, buf);
+    }
+
+    /** The ground under a point, at most two blocks down; without any, one block under it. */
+    private static double floor(VfxRenderContext ctx, Vec3 a) {
+        for (int i = 0; i < 3; i++) {
+            BlockPos p = BlockPos.containing(a.x, a.y + 0.1 - i, a.z);
+            var solid = ctx.level.getBlockState(p).getCollisionShape(ctx.level, p);
+            if (!solid.isEmpty() && p.getY() + solid.max(net.minecraft.core.Direction.Axis.Y) <= a.y + 0.6) return p.getY() + solid.max(net.minecraft.core.Direction.Axis.Y);
+        }
+        return a.y - 1;
     }
 
     private static void begin(Matrix4f at, VfxRenderContext ctx, float fade, float detail) {

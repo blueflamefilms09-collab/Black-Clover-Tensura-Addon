@@ -23,7 +23,20 @@ final class TrioShots {
             "night_chain.2 30", "night_dark.2 30", "night_lightning.2 31", "night_mercury.2 30", "night_crystal.2 30",
             "cast:chain:kunai_chains 6 10", "cast:chain:scorpio_chain 5 10", "cast:chain:pitless_viper 9 14", "cast:chain:heavy_chain 6 14", "back:chain:chain_cage 30", "front:chain:chain_armament 12 70",
             "cast:dark:abyssal_pit 40", "back:dark:shadow_embrace 40", "cast:lightning:thunder_lance 3 6", "back:lightning:thunder_boots 3 8",
-            "cast:mercury:silver_spear 6 11", "cast:mercury:silver_blade 8 13", "cast:crystal:crystal_shards 6 11", "front:crystal:crystal_armor 12 70", "back:crystal:crystal_garden 40"};
+            "cast:mercury:silver_spear 6 11", "cast:mercury:silver_blade 8 13", "cast:crystal:crystal_shards 6 11", "front:crystal:crystal_armor 12 70", "back:crystal:crystal_garden 40",
+            // groups 2 and 3
+            "memory.1 6 11", "memory.2 30", "memory.3 5 14", "old_memory.1 11", "old_memory.2 30", "old_memory.3 14", "soul.1 6 12", "soul.2 30", "soul.3 7 15", "old_soul.1 12",
+            "old_soul.2 30", "old_soul.3 15", "soul_corpse.1 6 12", "soul_corpse.2 30", "soul_corpse.3 7 14", "old_soul_corpse.1 12", "old_soul_corpse.2 30", "old_soul_corpse.3 14",
+            "song.1 6 12", "song.2 30", "song.3 7 14", "old_song.1 12", "old_song.2 30", "old_song.3 14", "sound.1 6 11", "sound.2 30", "sound.3 4 10", "old_sound.1 11", "old_sound.2 30",
+            "old_sound.3 10", "transmutation.1 6 12", "transmutation.2 30", "transmutation.3 7 15", "old_transmutation.1 12", "old_transmutation.2 30", "old_transmutation.3 15",
+            "modification.1 5 11", "modification.2 30", "modification.3 6 14", "old_modification.1 11", "old_modification.2 30", "old_modification.3 14", "mud.1 6 12", "mud.2 30",
+            "mud.3 7 15", "old_mud.1 12", "old_mud.2 30", "old_mud.3 15", "nail.1 5 10", "nail.2 30", "nail.3 6 15", "old_nail.1 10", "old_nail.2 30", "old_nail.3 15", "shakudo.1 6 12",
+            "shakudo.2 30", "shakudo.3 5 13", "old_shakudo.1 12", "old_shakudo.2 30", "old_shakudo.3 13", "transmutation.2.1 30", "transmutation.3.1 7 15", "transmutation.2.2 30",
+            "cast:memory:attribute_cut 5 10", "cast:memory:attribute_field 30", "back:memory:attribute_guard 6 14", "cast:soul:attribute_cut 6 12", "cast:soul:attribute_field 30",
+            "back:soul:soul_harvest 30", "cast:soul:soul_bind 10 30", "cast:soul_corpse:attribute_cut 6 12", "cast:soul_corpse:attribute_field 30", "back:soul_corpse:corpse_legion 20",
+            "cast:song:attribute_cut 6 12", "cast:song:attribute_field 30", "back:song:song_harmony 15", "cast:sound:attribute_cut 5 10", "cast:sound:attribute_field 30",
+            "back:sound:sound_boom 6", "cast:mud:attribute_field 40", "cast:mud:mud_spout 8 16", "front:mud:attribute_guard 8 16", "cast:nail:nail_barrage 5 10", "cast:nail:nail_storm 40",
+            "front:nail:nail_mail 12 30", "cast:nail:nail_pin 8 14", "cast:shakudo:shakudo_lance 6 12", "front:shakudo:shakudo_plate_armor 12 30", "back:shakudo:shakudo_bulwark 14"};
     private static int step = -1, take, pic, at;
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
@@ -38,13 +51,17 @@ final class TrioShots {
         VfxShape s = VfxShape.valueOf(switch (w[0]) { case "dark", "lightning" -> w[0].toUpperCase() + "FX_" + (part == 1 ? "CAST" : part == 2 ? "ZONE" : "BURST"); default -> w[0].toUpperCase() + "_FX" + part; });
         Vec3 foot = new Vec3(200, -60, 207), mid = foot.add(0, 0.98, 0);
         switch (part) {
-            case 1 -> play(s, foot.add(6.5, 1.35, 0), mid, 14, 1, w.length > 2 ? w[2].charAt(0) - '0' : 77);
-            case 2 -> play(s, foot, foot.add(0, 1, 0), 80, w[0].equals("mercury") ? 2.3f : 3.4f, 77);
-            default -> play(s, mid, mid, 24, 1, 77);
+            case 1 -> play(s, foot.add(6.5, 1.35, 0), mid, 14, 1, 0, w.length > 2 ? w[2].charAt(0) - '0' : 77);
+            case 2 -> play(s, foot, foot.add(0, 1, 0), 80, SolidSpells.wide(s, 3.4), color(w));
+            default -> play(s, mid, mid, 24, 1, color(w));
         }
     }
 
-    private static void play(VfxShape s, Vec3 from, Vec3 to, int ticks, float power, long seed) { VfxManager.get().spawn(new VfxPayload(s.ordinal(), from, to, 0, ticks, power, -1, seed)); }
+    /** Transmutation's Flowering (1) and Quagmire (2) are told apart by their colour. */
+    private static int color(String[] w) { return w.length < 3 ? 0 : w[2].equals("1") ? 0xFFFF9AD0 : 0xFFE0C080; }
+
+    private static void play(VfxShape s, Vec3 from, Vec3 to, int ticks, float power, int color) { play(s, from, to, ticks, power, color, 77); }
+    private static void play(VfxShape s, Vec3 from, Vec3 to, int ticks, float power, int color, long seed) { VfxManager.get().spawn(new VfxPayload(s.ordinal(), from, to, color, ticks, power, -1, seed)); }
 
     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
     static int next(Minecraft mc, Player p) {
@@ -60,7 +77,7 @@ final class TrioShots {
         if (take >= TAKES.length) { SolidSpells.setFlowing(true); mc.options.setCameraType(CameraType.FIRST_PERSON); return 0; }
         String[] f = TAKES[take].split(" ");
         String what = f[0].replace("old_", "").replace("night_", "");
-        boolean real = what.contains(":"), zone = what.endsWith(".2");
+        boolean real = what.contains(":"), zone = !real && what.split("\\.")[1].equals("2");
         if (pic == 0) {                                                                          // set the scene
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));

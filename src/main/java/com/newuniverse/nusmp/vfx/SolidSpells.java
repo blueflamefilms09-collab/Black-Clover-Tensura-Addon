@@ -28,7 +28,7 @@ public final class SolidSpells {
 
     private static volatile boolean flowing = true;
 
-    /** {@code visual.flowingMagic}: Time, Sealing, Chain, Dark, Lightning, Mercury and Crystal Magic and three named mixed spells as flowing magic (client.flow). */
+    /** {@code visual.flowingMagic}: Time, Sealing, Chain, Dark, Lightning, Mercury, Crystal, Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail and Shakudo Magic and three named mixed spells as flowing magic (client.flow). */
     public static boolean flowing() { return flowing; }
 
     /** Written by the client config only. */
@@ -40,7 +40,11 @@ public final class SolidSpells {
     public static final int MERCURY_BLADE = 1;
 
     /** An area that is built up once and stands: a field sends it once for its whole time, not again at every pulse. */
-    public static boolean stands(VfxShape s) { return s == CHAIN_FX2 || s == DARKFX_ZONE || s == LIGHTNINGFX_ZONE || s == MERCURY_FX2 || s == CRYSTAL_FX2; }
+    public static boolean stands(VfxShape s) { return s == CHAIN_FX2 || s == DARKFX_ZONE || s == LIGHTNINGFX_ZONE || s == MERCURY_FX2 || s == CRYSTAL_FX2
+            || s == MEMORY_FX2 || s == SOUL_FX2 || s == SOUL_CORPSE_FX2 || s == SONG_FX2 || s == SOUND_FX2 || s == TRANSMUTATION_FX2 || s == MODIFICATION_FX2 || s == MUD_FX2 || s == NAIL_FX2 || s == SHAKUDO_FX2; }
+
+    /** The power that shows an area of radius r: these three read two thirds of it. */
+    public static float wide(VfxShape s, double r) { return (float) (s == MERCURY_FX2 || s == TRANSMUTATION_FX2 || s == MODIFICATION_FX2 ? r / 1.5 : r); }
 
     /** One flat piece of before. at: 0 = a line from -> to, 1 = standing at from, 2 = standing at to. ticks 0 = as long as the new shape. power below 0 = that many times the new shape's. color 0 = the new shape's. */
     public record Old(VfxShape shape, int at, int ticks, float power, int color) {}

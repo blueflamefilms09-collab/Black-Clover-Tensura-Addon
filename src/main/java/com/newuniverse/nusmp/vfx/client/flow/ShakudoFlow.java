@@ -78,6 +78,18 @@ final class ShakudoFlow implements FlowTrio {
         for (int i = 0, k = m.some(24, 8); i < k; i++) { float f = frac(t * 0.012f + rnd(i, 6)), a = i * 2.4f + f * 1.5f, q = r * (0.2f + 0.85f * rnd(i, 7)); leaf(m, cos(a) * q, 0.1f + 2.6f * s * f, sin(a) * q, 0.055f * s, i + t * 0.13f, sin(PI * f) * left); }
     }
 
+    /** Shakudo Plate Armor: plates with gold in them close round chest and hips under a golden collar and turn slowly; at the end they swing open and are gone. The middle of the wearer is at 0. */
+    void armour(MagicMesh m, float t, float dur, float p) {
+        float over = clamp((t - dur + 9) / 9), left = 1 - smooth((over - 0.4f) / 0.6f), s = Math.min(1.15f, 0.8f + 0.25f * p);
+        for (int row = 0; row < 2; row++) for (int i = 0; i < 6; i++) {
+            float g = ease((t - 1 - 4 * row - 0.7f * i) / 7), a = (i + 0.5f * row) * TAU / 6 + (row == 0 ? 1 : -1) * t * 0.012f, c = cos(a), d = sin(a), far = 0.56f + 1.0f * (1 - g) + 0.5f * smooth(over), hi = 0.26f * s, wi = 0.21f * s, lean = row == 0 ? 0.06f : -0.22f; if (g < 0.03f) continue;
+            plate(m, c * far, row == 0 ? 0.13f : -0.45f, d * far, c * lean * hi, hi, d * lean * hi, -d * wi, 0, c * wi, c * 0.028f, -lean * 0.028f, d * 0.028f, t * 0.05f + i * 0.17f + row * 0.5f, left * smooth(g * 3));
+        }
+        float ring = ease((t - 6) / 6) * (1 + 0.6f * over); hoop(m, 0, 0.44f, 0, 0, 1, 0, 0.58f * ring, 0.022f, 0.035f, t * 0.03f, 24, DEEP, 0xFFFFDC78, left);
+        if (t < 16) m.light(0, 0, 0, 0.8f, GOLD, 0.7f * (1 - t / 16));
+        for (int i = 0, k = m.some(10, 5); i < k; i++) { float f = frac(t * 0.02f + rnd(i, 6)), a = i * 2.4f + f; leaf(m, cos(a) * 0.75f, -0.9f + 1.6f * f, sin(a) * 0.75f, 0.045f, i + t * 0.13f, sin(PI * f) * left); }
+    }
+
     /** The golem's fist: a slab as heavy as a gate falls on the place, the ground tips up in plates round it and gold runs into every crack. */
     @Override public void burst(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), fall = (float) Math.pow(clamp(e / 0.24f), 2.4f), h = clamp((e - 0.24f) / 0.76f), left = 1 - smooth((e - 0.78f) / 0.22f), foot = -0.95f * p, y = foot + 1.0f * p + 3.4f * p * (1 - fall) + (h > 0 ? 0.10f * p * sin(PI * clamp(h * 5)) : 0), turn = 0.35f, c = cos(turn), d = sin(turn), k = smooth(e * 14);

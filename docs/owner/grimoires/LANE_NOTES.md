@@ -301,3 +301,21 @@ Owner: "get all magic vfx effect and stuff done first", and after the old / new 
 - REPLACED: nothing yet. KEPT: colours, sizes, times, damage and costs; the themes of the old layers.
 - Cost, worst case, faces (full / half detail / fifth): Transmutation 1702 / 869 / 562, Modification 926 / 408 / 385, Mud 2294 / 934 / 811, Nail 1531 / 859 / 719, Shakudo 697 / 422 / 367. Limit 2600 and 1000 in a crowd. No picture added.
 - Previews: `previews/slice22_{transmutation,modification,mud,nail,shakudo}.jpg`. To hook up: as slice 21; ROSE and SAND choose the look of Transmutation.
+
+## Slice 23: groups 2 and 3 IN THE MOD (2026-12-26)
+
+Owner, after the old / new sheets and films of slices 21 and 22 (typed): "Put all ten in".
+
+- **NEW, on:** Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail and Shakudo Magic as flowing magic: attack, area and impact (rows in `FlowTrios`, the ten layers ask `FlowDraw` first).
+- **NEW, not in the films shown to the owner:** `NailFlow.armour` (Nail Mail: nails that hang round the body like scales) and `ShakudoFlow.armour` (Shakudo Plate Armor: plates with gold in them under a golden collar), because the
+  approved impacts would have dropped a hammer or a slab on the caster. Preview `previews/slice23_armour.jpg`.
+- **REPLACED on screen (`visual.flowingMagic` off = back at once, the old code is untouched):** `<MAGIC>_FX1`, `_FX2`, `_FX3` of the ten, in the colours of their grimoire (and Rades's grey, the gold of the Shakudo constructs), or without a colour.
+- **KEPT:** damage, cost, range, cooldowns, hit times. The same shapes in other colours (Zepar's violet, howls and horns of relics and skills) keep the old look.
+- **Changed on the server (looks only):** a lingering field of the ten sends its area once for its whole time in its true radius (`SolidSpells.stands`, `wide`). A binding spell that shows an area puts it on the one it binds, not on its caster
+  (`ElementBook.bind`; Imprint of Ideals, Shakudo's shackle).
+- **On the ground:** the impacts of Soul, Soul Corpse, Mud, Nail and Shakudo look for the floor (at most two blocks down) and stand on it. An impact worn on a body is drawn at body size. The small flash the first five wear at every cast is a small impact now.
+- **Cost, worst case, faces (first of a kind / the next ones / the rest):** Memory 472 / 394 / 375, Soul 1935 / 872 / 855, Soul Corpse 1543 / 712 / 703, Song 2166 / 876 / 740, Sound 1529 / 699 / 580, Transmutation 1702 / 869 / 562,
+  Modification 926 / 408 / 385, Mud 2417 / 878 / 811, Nail 1558 / 858 / 741, Shakudo 697 / 422 / 367. Hard cap 2600 per effect. Fewer packets than before, no entity, no picture added.
+- **Admin:** `/anime_multiverse grimoire show <player> <magic> <page>`; `/anime_multiverse vfx <memory_fx2 .. shakudo_fx3> [power]`.
+- **Tests:** `FlowSpellsTest` (it found a broken corner in Soul Corpse's first moment: a direction of length zero, fixed in `FlowParts.axes`). Game pictures: `[clientshot] [shot-trio]`.
+- **Not checked:** movement, sound and feel, shader packs, several players at once.

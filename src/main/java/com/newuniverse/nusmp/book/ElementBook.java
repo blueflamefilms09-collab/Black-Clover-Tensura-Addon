@@ -183,7 +183,7 @@ public class ElementBook extends GrimoireBook {
             b.castCircle(p, 1f);
             b.vfx(p, VfxShape.MAGIC_CIRCLE, c.add(0, 0.05, 0), c.add(0, 1, 0), ticks, (float) r / 1.6f);
             boolean stands = SolidSpells.stands(shape);
-            float wide = (float) (shape == VfxShape.MERCURY_FX2 ? r / 1.5 : r);            // mercury reads two thirds of the radius
+            float wide = SolidSpells.wide(shape, r);
             if (stands && atAim) b.vfx(p, shape, c, c.add(0, 1, 0), ticks, wide);
             else if (stands) VfxSpawn.sendFollowing(p.serverLevel(), shape, p, p.position().add(0, 1, 0), b.color, ticks, wide);
             SpellRuntime.zone(p.serverLevel(), ticks, interval, age -> {
@@ -246,7 +246,8 @@ public class ElementBook extends GrimoireBook {
             b.hurt(i, p, t, mode, dmg);
             rider.apply(t, p);
             b.castCircle(p, 0.7f);
-            b.vfx(p, shape, p.getEyePosition(), t.getBoundingBox().getCenter(), ticks, 1f);
+            if (SolidSpells.stands(shape)) b.vfx(p, shape, t.position(), t.position().add(0, 1, 0), ticks, SolidSpells.wide(shape, 0.9 + t.getBbWidth()));      // an area holds the one it binds, not its caster
+            else b.vfx(p, shape, p.getEyePosition(), t.getBoundingBox().getCenter(), ticks, 1f);
             return true;
         };
     }

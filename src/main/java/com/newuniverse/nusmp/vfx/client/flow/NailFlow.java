@@ -50,6 +50,18 @@ final class NailFlow implements FlowTrio {
         m.sign(SOFT, false, 0, 0.03f, 0, 0, 1, 0, r * 1.3f, 0, alpha(0xFF241A14, 0.5f * in * left));
     }
 
+    /** Nail Mail: nails fly in one after the other and hang round the body point down, like scales; at the end they drop. The middle of the wearer is at 0. */
+    void armour(MagicMesh m, float t, float dur, float p) {
+        float over = clamp((t - dur + 9) / 9), left = 1 - smooth((over - 0.55f) / 0.45f), s = Math.min(1.15f, 0.8f + 0.25f * p);
+        for (int row = 0; row < 3; row++) for (int i = 0, n = m.some(row == 1 ? 11 : 12, 7); i < n; i++) {
+            float at = t - 1 - 3 * row - 0.5f * i, g = ease(at / 6), a = (i + 0.5f * row) * TAU / n + (row == 1 ? -1 : 1) * t * 0.012f, c = cos(a), d = sin(a), far = (row == 1 ? 0.50f : 0.55f) + 1.3f * (1 - g), y = (row == 0 ? 0.46f : row == 1 ? 0.10f : -0.28f) - 1.1f * over * over * (0.6f + 0.6f * rnd(i, row)); if (at <= 0) continue;
+            nail(m, c * far, y, d * far, c * 0.07f, -0.40f * s, d * 0.07f, 0.040f * s, a, Math.max(1 - smooth((at - 4) / 14), 0.35f + 0.35f * sin(t * 0.13f + i * 1.7f + row)), left);
+            if (g < 0.98f) m.streak(STREAK, true, c * (far + 0.7f), y, d * (far + 0.7f), -c * 0.7f, 0, -d * 0.7f, 0.07f, alpha(EMBER, 0), alpha(HOT, 0.7f * (1 - g)));
+        }
+        if (t < 14) m.light(0, 0, 0, 0.7f, EMBER, 0.7f * (1 - t / 14));
+        if (over > 0) sparks(m, 0, -0.3f, 0, 0.9f, over, 12, 3, HOT, EMBER);
+    }
+
     /** Nail Driver: one great nail set on its point; the hammer comes down once, twice, and the third blow drives it home and throws the small ones out. */
     @Override public void burst(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), left = 1 - smooth((e - 0.82f) / 0.18f), foot = -0.95f * p; int blow = e < 0.18f ? 0 : e < 0.36f ? 1 : e < 0.54f ? 2 : 3; float since = blow == 0 ? 0 : (e - 0.18f * blow) / 0.18f, sunk = (blow == 0 ? 0 : 0.30f * (blow - 1) + 0.30f * ease(since * 4)) * p, top = foot + 2.05f * p - 1.35f * sunk;
