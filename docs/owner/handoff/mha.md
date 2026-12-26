@@ -164,3 +164,5 @@ Lighter fire ramp; the grip is one uneven nine-sided ice shell with shards inste
 
 ### Heat bar (owner: looked basic, should be part of Tensura)
 Replaced the lower-left side bar with an extra bar under Tensura's status frame (follows its position and scale). Art by tools/gen_hchh_hud.py (script-made).
+
+### Owner round: move icons on Tensura keys; heat bar small, bottom right; Flame Jet falls normally into a crouched landing (slow falling removed).

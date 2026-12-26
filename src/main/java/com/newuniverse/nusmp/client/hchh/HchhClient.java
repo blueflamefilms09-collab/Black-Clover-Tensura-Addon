@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
-/** The heat bar, an extra bar under Tensura's: ice grows to the left, fire to the right. Draws only. */
+/** The heat bar, in Tensura's frame style, bottom right: ice grows to the left, fire to the right. Draws only. */
 public final class HchhClient {
     private HchhClient() {}
 
@@ -32,10 +32,9 @@ public final class HchhClient {
         var tag = inst.getOrCreateTag();
         if (com.newuniverse.nusmp.client.ui.move.GuiMove.hidden("hchh_hud")) return;
         int heat = Math.max(-100, Math.min(100, tag.getInt("HchhHeat"))), part = Math.floorMod(tag.getInt("HchhPart"), NAMES.length);
-        // an extra bar of Tensura's own HUD: under its status frame, wherever and however big the player put it
-        var status = io.github.manasmods.tensura.handler.client.OverlayHandler.STATUS_LAYER;
-        float k = status.getWidth() > 0 ? status.getWidth() / 150f : 1f;
-        float left = status.getWidth() > 0 ? status.getPosX() : 2f, top = status.getWidth() > 0 ? status.getBottom() + 1 : 2f;
+        // small, bottom right: clear of Tensura's health, magicule and aura bars; /gui move can put it elsewhere
+        float k = 0.7f;
+        float left = g.guiWidth() - 150 * k - 3, top = g.guiHeight() - 34 * k - 2;
         boolean moved = com.newuniverse.nusmp.client.ui.move.GuiMove.apply(g, "hchh_hud", Math.round(left), Math.round(top), Math.round(150 * k), Math.round(34 * k));
         g.pose().pushPose();
         g.pose().translate(left, top, 0);

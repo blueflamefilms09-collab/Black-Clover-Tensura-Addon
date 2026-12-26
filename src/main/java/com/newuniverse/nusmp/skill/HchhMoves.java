@@ -49,6 +49,7 @@ public final class HchhMoves {
     private static final Map<UUID, Grip> GRIPS = new HashMap<>();       // by the foe
     private static final Map<UUID, Stream> STREAMS = new HashMap<>();   // by the caster
     private static final Map<UUID, Dash> DASHES = new HashMap<>();
+    private static final Map<UUID, Long> LAUNCHES = new HashMap<>();   // by the caster: when a landing can count
 
     private static int stage(double mastery) { return mastery >= 1 ? 2 : mastery >= 0.5 ? 1 : 0; }
 
@@ -204,7 +205,7 @@ public final class HchhMoves {
         Vec3 look = p.getViewVector(1f);
         if (launch) {
             p.setDeltaMovement(look.x * 0.5, 1.35, look.z * 0.5);
-            p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, new int[]{60, 80, 100}[stage(mastery)], 0, false, false));
+            LAUNCHES.put(p.getUUID(), p.level().getGameTime() + 8);        // airborne from here; tick() plays the landing
         } else {
             p.setDeltaMovement(look.scale(new double[]{1.6, 1.9, 2.2}[stage(mastery)]).add(0, 0.15, 0));
             DASHES.put(p.getUUID(), new Dash(p.level().getGameTime() + 8, rain(p, power), mastery, inst, new HashSet<>()));
@@ -245,6 +246,17 @@ public final class HchhMoves {
     // ---------------------------------------------------------------- every tick
     /** Skating: on your own ice you are 60% faster and step up one block. */
     public static void tick(ServerPlayer p) {
+        Long air = LAUNCHES.get(p.getUUID());
+        if (air != null) {
+            long over = p.level().getGameTime() - air;
+            if (over > 200 || p.getAbilities().flying || p.isInWater()) LAUNCHES.remove(p.getUUID());
+            else if (over >= 0 && p.onGround()) {
+                LAUNCHES.remove(p.getUUID());
+                pose(p, "land");
+                sound(p, SoundEvents.FIRECHARGE_USE, 0.7f);
+                fx(p, HeatRules.FX_WARM, p.position(), p.position(), 8, 1f, p.getId());
+            }
+        }
         boolean skating = p.tickCount % 2 == 0 ? HalfColdHalfHotSkill.of(p) != null && p.onGround() && (HchhIce.mine(p, p.blockPosition()) || HchhIce.mine(p, BlockPos.containing(p.getX(), p.getY() - 0.1, p.getZ())))
                 : p.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(SKATE) != null;
         if (p.tickCount % 2 == 0) {
@@ -315,6 +327,7 @@ public final class HchhMoves {
     }
 
     public static void forget(UUID player) {
+        LAUNCHES.remove(player);
         STREAMS.remove(player);
         DASHES.remove(player);
     }

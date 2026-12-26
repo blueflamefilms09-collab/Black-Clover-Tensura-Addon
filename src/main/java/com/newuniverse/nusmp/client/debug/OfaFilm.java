@@ -145,6 +145,10 @@ final class OfaFilm {
     private static void i(ServerPlayer p) {
         var i = com.newuniverse.nusmp.skill.HalfColdHalfHotSkill.of(p);
         if (i == null) return;
+        var ability = io.github.manasmods.tensura.storage.TensuraStorages.getAbilityFrom(p);        // on the keys, so the move icons show
+        int[] moves = {3, 0, 4};
+        for (int k = 0; k < moves.length; k++) ability.setAbilitySlot(k, com.newuniverse.nusmp.skill.NUSkills.HALF_COLD_HALF_HOT.get(), moves[k]);
+        ability.markDirty();
         i.getOrCreateTag().putInt("HchhPart", 3);
         i.markDirty();
     }
