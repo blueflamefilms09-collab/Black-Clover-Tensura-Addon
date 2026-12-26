@@ -61,7 +61,7 @@ public final class HchhClient {
         String state = heat >= 60 ? "OVERHEAT" : heat <= -60 ? "FREEZING" : heat > 0 ? "HOT" : heat < 0 ? "COLD" : "EVEN";
         int tint = heat > 0 ? 0xFFFFA640 : heat < 0 ? 0xFF9CD8FF : 0xFF8CE89A;
         g.drawString(mc.font, NAMES[part], 25, 22, part <= 2 ? 0xFF9CD8FF : 0xFFFFA640, true);
-        String right = heat == 0 ? state : state + " " + Math.abs(heat);
+        String right = state;   // no number: the bar shows the amount, and it ran into the move name
         g.drawString(mc.font, right, 146 - mc.font.width(right), 22, blink ? 0xFFFFFFFF : tint, true);
         g.pose().popPose();
         com.newuniverse.nusmp.client.ui.move.GuiMove.end(g, moved);
