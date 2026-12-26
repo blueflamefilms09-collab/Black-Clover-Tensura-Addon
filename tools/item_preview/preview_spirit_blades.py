@@ -42,15 +42,15 @@ def label(img, text):
 def main():
     pw.W = pw.H = TILE
     os.makedirs(OUT, exist_ok=True)
-    for name, item, dist in (("zephyr", "spirit_of_zephyr", 2.3), ("boreas", "spirit_of_boreas", 1.55)):
+    for name, item, dist in (("zephyr", "spirit_of_zephyr", 2.3), ("boreas", "spirit_of_euros", 1.55)):
         tiles = [label(shot(item, yw, 8, dist), "%s yaw %d" % (name, yw)) for yw in range(0, 360, 45)]
         sheet = np.concatenate([np.concatenate(tiles[:4], 1), np.concatenate(tiles[4:], 1)], 0)
         Image.fromarray((sheet * 255).astype(np.uint8)).save(os.path.join(OUT, "turntable_%s.png" % name))
-    tiles = [label(shot(i, 30, 10, 1.55), t) for i, t in (("spirit_of_boreas", "rest"), ("spirit_of_boreas_pull1", "draw 1/3"), ("spirit_of_boreas_pull2", "draw 2/3"), ("spirit_of_boreas_pull3", "full draw"))]
+    tiles = [label(shot(i, 30, 10, 1.55), t) for i, t in (("spirit_of_euros", "rest"), ("spirit_of_euros_pull1", "draw 1/3"), ("spirit_of_euros_pull2", "draw 2/3"), ("spirit_of_euros_pull3", "full draw"))]
     Image.fromarray((np.concatenate(tiles, 1) * 255).astype(np.uint8)).save(os.path.join(OUT, "bow_draw_stages.png"))
     # the inventory sprites
     icons = []
-    for item in ("spirit_of_zephyr", "spirit_of_boreas"):
+    for item in ("spirit_of_zephyr", "spirit_of_euros"):
         im = Image.open(os.path.join(pw.ASSETS, "textures", "item", item + ".png")).convert("RGBA").resize((160, 160), Image.NEAREST)
         bg = Image.new("RGBA", (176, 176), (139, 139, 139, 255))
         bg.alpha_composite(im, (8, 8))

@@ -119,8 +119,11 @@
 
 ### PREVIEW: Spirit of Boreas as the anime's halberd (owner: "it has to match the anime", 2026-12-26)
 - Source: English Black Clover wiki, Spirit of Boreas (chapter 276, episode 172: "shapes a halberd out of condensed wind") and its anime picture. Recipe `clover.boreas`, sheet `boreas_sheet.py`, picture `docs/owner/art/relics_black_clover/spirit_of_boreas_halberd.jpg`; built in Python, not Blender.
-- NOT in the mod. Asked: put it in, numbers (10 damage, 1.0 swings a second, reach +1.25, two-handed), and keep the bow as a new item Spirit of Euros (the wind bow of chapter 305).
-- To port: `R["spirit_of_boreas"]` still builds the bow (`clover.euros`), so a full port changes nothing; item class, model json (no pull states), weapon class, BowSize, ItemStateVariants, engravings, Better Combat file, lore text, SpiritBlades tests and self-tests all change.
+- PORTED on the owner's "Halberd in, bow as Euros" and "make it bigger": details in `docs/magic/spirit_blades.md` (top). About 3.5 blocks long in the hand.
+- NEW: item `spirit_of_euros` (the bow, unchanged), class `BoreasHalberdItem`, Better Combat file, icon. REPLACED: what `spirit_of_boreas` is (bow -> halberd; bows of that name in old worlds become halberds, the owner knows). KEPT: the spell pages of the same name, Zephyr.
+- `port_all.py`: `LIKE` = a new kind of weapon is placed like another one. The remade list still has 356 ids (euros instead of boreas).
+- Test it: `/give @s anime_multiverse:spirit_of_boreas`, `/give @s anime_multiverse:spirit_of_euros`. No advancement: the three wind weapons are creative-only (SpiritBladesAssetsTest forbids data files that name them).
+- Changelog text: 'Spirit of Boreas is a giant wind halberd like in the anime (10 damage, slow, long reach, two hands). The old bow is now its own weapon, Spirit of Euros.'
 
 ### FIX: opened grimoires were half size (owner, 2026-12-26: "they are tiny, fix them back to the normal size")
 - Merged the main branch (7.56.0) into this lane for it. Cause: `visual.openGrimoireSize`, default 0.5 since the clover grimoires (slice 3 of the grimoire lane).

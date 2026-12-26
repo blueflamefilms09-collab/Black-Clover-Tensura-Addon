@@ -3616,6 +3616,14 @@
   "z": 0.0
  },
  "spirit_of_boreas": {
+  "class": "glaive",
+  "fraction": 0.361,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 82.453,
+  "z": 0.0
+ },
+ "spirit_of_euros": {
   "class": "bow",
   "fraction": 0.477,
   "source": "gripxyz",
@@ -3623,7 +3631,7 @@
   "y": -2.728,
   "z": 0.266
  },
- "spirit_of_boreas_pull1": {
+ "spirit_of_euros_pull1": {
   "class": "bow",
   "fraction": 0.477,
   "source": "gripxyz",
@@ -3631,7 +3639,7 @@
   "y": -2.728,
   "z": 0.266
  },
- "spirit_of_boreas_pull2": {
+ "spirit_of_euros_pull2": {
   "class": "bow",
   "fraction": 0.477,
   "source": "gripxyz",
@@ -3639,7 +3647,7 @@
   "y": -2.728,
   "z": 0.266
  },
- "spirit_of_boreas_pull3": {
+ "spirit_of_euros_pull3": {
   "class": "bow",
   "fraction": 0.477,
   "source": "gripxyz",

@@ -17,6 +17,7 @@ HOLD = {"vassal_book": (4, -24)}                                         # mesh 
 #            small blades: (blade width, thickness, length), or they are a line in the hand (weapon_sizes.json, WeaponSizesTest); the handle keeps its width
 THIN = {"ackerman_twin_blades": (1.5, 3, 1), "brooch_pin": (1.6, 3, 1), "broodqueens_stinger": (1.8, 3, 1), "contingency_plan": (1.5, 3, 1), "dragon_force_twin_fangs": (1.3, 3, 1), "gate_scavengers_knife": (1.9, 3, 1),
         "genin_academy_kunai": (1.6, 3, .96), "primordial_hearth_blade": (1.4, 3, 1), "requiem_stand_arrow": (1.4, 2.6, 1), "the_stabshroom": (2.1, 3, 1), "thorn_princess_stiletto": (2.9, 3, 1), "vassal_projectile": (1.4, 3, 1)}
+LIKE = {"spirit_of_boreas": ("magic_emperors_black_halberd", 1.07)}         # a new kind of weapon: placed and held like that one, this many times as long
 RIG = {"vassal_chain": ("chain", 44, (0, 44)), "rems_morning_star": ("chain", 64, (0, 64)), "vassal_whip": ("lash", 46, None), "starlight_whip": ("lash", 46, None), "anheteps_sunscourge": ("lash", 46, None)}
 from swords_ref import R as REF                                          # remade after the anime
 from clover import R as CLOVER                                           # the Black Clover weapons after the anime (owner's yes, 2026-12-26)
@@ -106,7 +107,7 @@ def arrow(w):
 
 
 def port(i):
-    old = V.load(mesh_of(i)[0]); cls = classes[i]; w, L, held = recipe(i); ly, P, _, _ = old["quads"]; ys = P[ly == 0][..., 1]; f = np.ptp(ys) / L
+    old = V.load(mesh_of(LIKE.get(i, (i,))[0])[0]); cls = classes[i]; w, L, held = recipe(i); ly, P, _, _ = old["quads"]; ys = P[ly == 0][..., 1]; f = np.ptp(ys) / L
     grip = np.array(V.grip_of(old, cls), float); px = (grip[1] - ys.min()) / np.ptp(ys) * L
     if held: px = min((min(max(px, a + (b - a) * .3), b - (b - a) * .3) for a, b in held), key=lambda v: abs(v - px))      # the hand stays on the new handle
     spun = {n for a, b, *_ in getattr(w, "spins", []) for n in range(a, b)}; solid = np.array([v[1] for n, q in enumerate(w.q) if q[1] == 0 and n not in spun for v in q[3]])
@@ -132,6 +133,8 @@ def port(i):
         for q in ids: layer_of[id(w.q[q])] = None if w.q[q][1] == 2 and tuple(np.ravel(w.q[q][4])) in solid else 3 + n      # the turning group draws its own glow
     base = [(q[0], layer_of.get(id(q), q[1]), *q[2:]) for q in w.q]; base = [q for q in base if q[1] is not None]
     if i == "valkyrie_drill_lance": base = [q for q in base if not q[0].startswith("drill")] + [q for q in base if q[0].startswith("drill")]
+    if i in LIKE:                                                         # longer about its middle
+        x, y, a, s, b = old["place"]; k = LIKE[i][1]; m = (px * f + shift[1] - b) * s * (k - 1); t = np.radians(a); old["place"] = (x - m * np.cos(t), y - m * np.sin(t), a, s * k, b)
     states = [""] + [s for s in STATES if os.path.exists(os.path.join(OLD_MESH, i + s + ".txt"))]; most = 0
     for st in states:
         w.q = base; qs = ranged(w, i, st) if cls in ("bow", "crossbow") else base
@@ -159,10 +162,11 @@ def port(i):
 
 if __name__ == "__main__":
     pick = [a[6:].split(",") for a in sys.argv if a.startswith("--ids=")]; ids = [i for i in (pick[0] if pick else sorted(RS)) if i not in KEPT]
-    for i in ids: move(i)
+    for i in ids:
+        if i not in LIKE: move(i)
     with get_context("fork").Pool(os.cpu_count()) as pool: got = pool.map(port, ids, 2)
     print(len(got), "written, most quads", max(g[1] for g in got), "| with turning pieces", sum(g[3] > 0 for g in got), "| extra draw states", sum(g[2] - 1 for g in got))
-    open(os.path.join(V.A, "remade_weapons.txt"), "w").write("# The items whose new look (tools/weaponkit/port_all.py) replaces every older one, the up / vu upgrades included, unless vassalForms.classicKatanas is on.\n" + "\n".join(sorted(set(RS) | BLENDER)) + "\n") if not pick else None
+    open(os.path.join(V.A, "remade_weapons.txt"), "w").write("# The items whose new look (tools/weaponkit/port_all.py) replaces every older one, the up / vu upgrades included, unless vassalForms.classicKatanas is on.\n" + "\n".join(sorted((set(RS) | BLENDER) - set(LIKE))) + "\n") if not pick else None
     rigs = {g[0]: g[4] for g in got if g[4]}
     if rigs:
         t = open(SPECS).read()

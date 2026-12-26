@@ -1,5 +1,11 @@
 # Spirit blades: Spirit of Zephyr (sword) and Spirit of Boreas (bow)
 
+> **2026-12-26, owner: "Halberd in, bow as Euros", "make it bigger".** In the anime Spirit of Boreas is a giant halberd (English Black Clover wiki, chapter 276, episode 172) and the wind bow is
+> Spirit of Euros (chapter 305). So `spirit_of_boreas` is now the halberd `BoreasHalberdItem`: 10 damage, 1.0 swing a second, two hands, `bettercombat:glaive` with +1.25 reach, about 3.5 blocks long
+> in the hand, 1044 quads, a turning hoop, the capped hit sparkles of the sword (still 24 particles a tick at worst over the server), severance 1, barrier_piercing 2, magic_interference 1.
+> The bow described below as Spirit of Boreas is unchanged and is the item `spirit_of_euros` (`EurosBowItem`). A Boreas bow saved in a world becomes the halberd. The mesh is built in Python
+> (`tools/weaponkit/clover.py`, `boreas`), not in Blender. The bow's old look stays in the Classic Looks add-on; the halberd has no older look.
+
 Two creative-display items, the weapons of the Wind Spirit Dive as real things you can hold. They are the owner's answer "yes to #2" (docs/magic/spirit_dives_wind3.md, open question 2):
 the Zephyr sword and the Boreas bow also become items. Prefix of the self-test: `magic.spirit_blades`. Assets: `spirit_of_zephyr`, `spirit_of_boreas`, leaf sprite `spirit_blades_leaf.png`.
 Sources of the look: the owner's Wind pack (the long glowing sword with crossed rings at the hilt; the leaf bow with cross ornaments and an arrow of light), docs/magic/spirit_dives_wind.md and

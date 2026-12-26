@@ -251,7 +251,7 @@ def apprentice():                                                               
 
 
 R = dict(demon_destroyer_sword=destroyer, demon_dweller_sword=dweller, licht_destroyer_sword=lambda: destroyer(True), licht_dweller_sword=lambda: dweller(True), wizard_kings_vow=vow, crimson_lions_flame_lance=lion, silver_eagles_galewing_bow=eagle,
-         magic_emperors_black_halberd=halberd, magnas_soul_bat=bat, spirit_of_zephyr=zephyr, spirit_of_boreas=euros, apprentices_training_sword=apprentice)
+         magic_emperors_black_halberd=halberd, magnas_soul_bat=bat, spirit_of_zephyr=zephyr, spirit_of_boreas=boreas, spirit_of_euros=euros, apprentices_training_sword=apprentice)
 
 if __name__ == "__main__":
     import all_run, compare as CP
