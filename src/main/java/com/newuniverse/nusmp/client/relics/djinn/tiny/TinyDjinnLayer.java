@@ -66,7 +66,7 @@ public final class TinyDjinnLayer {
             this.djinn = djinn;
             this.dark = dark;
             this.actor = new TinyDjinnActor(((owner * 37 + djinn.ordinal() * 11) & 255) / 256f);
-            this.light = TinyDjinnFx.dust(dark ? djinn.color() : djinn.glow(), 0.9f);
+            this.light = TinyDjinnFx.dust(djinn, dark);
         }
     }
 

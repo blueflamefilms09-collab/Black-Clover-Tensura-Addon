@@ -400,7 +400,7 @@ public final class DjinnEngine {
             case DjinnPhaseRules.LESSER -> {
                 s.setPhase(DjinnPhaseRules.LESSER);
                 s.setSpan(now, now + DjinnPhaseRules.LESSER_TICKS);
-                DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
+                if (!DjinnLook.actsItself(d, DarkDjinn.active(s))) DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
                 l.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.4f, 1.3f);
                 p.displayClientMessage(Component.literal(d.displayName() + " answers: a small shape of " + d.affinity().label.toLowerCase() + " at your shoulder.").withColor(d.color()), true);
                 com.newuniverse.nusmp.audio.voice.Voice.djinn(p, d.name(), "summon");                                                       // 1.110.0: the Djinn speaks (spoken line; the text above is shown as before)

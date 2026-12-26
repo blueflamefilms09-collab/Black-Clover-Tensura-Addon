@@ -24,6 +24,8 @@ final class DjinnShots {
     /** CLIENTSHOT_VIDEO=1: a picture of every tick instead, at a quarter of the speed so that none is missed; 20 of them make a second of film. */
     private static final boolean VIDEO = "1".equals(System.getenv("CLIENTSHOT_VIDEO"));
     private static final int[][] FILM = VIDEO ? new int[][] {everyTick(2, 50), everyTick(3, 90), everyTick(0, 60)} : new int[][] {{2, 3, 7, 16}, {3, 5, 9, 11, 16, 24, 34, 60}, {0, 4, 12, 20, 28, 36}};
+    /** CLIENTSHOT_VIDEO=speed: no pictures, only how heavy the acts are. */
+    private static final boolean SPEED = "speed".equals(System.getenv("CLIENTSHOT_VIDEO"));
     private static final String[] VIEWS = {"_front_", "_back_", "_own_"};
 
     private static int[] everyTick(int phase, int ticks) {
@@ -39,9 +41,14 @@ final class DjinnShots {
     static int next(Minecraft mc, Player p) {
         int s = step++;
         if (s < 0) {
+            mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
             run(mc, p, "gamemode survival @s", "effect give @s minecraft:resistance infinite 4 true", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear");
             ClientShot.onServer(mc, p, sp -> { for (int i = 0; i < 36; i++) sp.getInventory().items.set(i, i < DjinnItems.allSeals().size() ? new ItemStack(DjinnItems.allSeals().get(i).get()) : ItemStack.EMPTY); });
             return 80;
+        }
+        if (SPEED) {
+            if (s == 0) { ClientShot.onServer(mc, p, DjinnShots::vessel); return 40; }
+            return speed(mc, p, s - 1);
         }
         if (s == 0) { mc.setScreen(new InventoryScreen(p)); return 40; }
         if (s == 1) { ClientShot.shot(mc, "system_djinn_0_seals"); mc.setScreen(null); return 10; }
@@ -100,19 +107,46 @@ final class DjinnShots {
             }
             for (int view = 0; view < VIEWS.length; view++) {
                 if (s-- == 0) {
+                    mc.options.hideGui = view != 2;
                     mc.options.setCameraType(view == 0 ? CameraType.THIRD_PERSON_BACK : view == 1 ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
                     if (VIDEO) ClientShot.onServer(mc, p, sp -> sp.server.tickRateManager().setTickRate(5f));
                     return 2;
                 }
                 for (int k = 0; k < frames; k++) if (s-- == 0) {
                     if (!p.getAbilities().flying) { p.getAbilities().flying = true; p.onUpdateAbilities(); }
-                    p.setDeltaMovement(0, 0, k < frames / 3 ? 0 : 0.42);                     // first she treads water, then she swims
+                    boolean go = k >= frames / 3;                                             // first she rises and treads water, then she swims; aslant in the front view, so that the body is seen from its side
+                    p.setDeltaMovement(go && view == 1 ? 0.36 : 0, go ? 0 : 0.2, go ? view == 1 ? 0.2 : 0.42 : 0);
                     if (k == 2 * frames / 3 || k == 2 * frames / 3 + 8) p.swing(InteractionHand.MAIN_HAND);
                     ClientShot.shot(mc, "system_djinn_fly_" + id + (view == 0 ? "_back_" : view == 1 ? "_front_" : "_own_") + (k < 10 ? "0" : "") + k);
                     return wait;
                 }
             }
             if (s-- == 0) { run(mc, p, "multiverse djinn release", "tp @s 150 -60 150 0 0"); return 40; }
+        }
+        return speed(mc, p, s);
+    }
+
+    private static long sum, worst;
+
+    /** How heavy it is: mean and worst frame of five seconds with nothing, then of each step of each act (a frame longer than a tick cannot slip through). */
+    private static int speed(Minecraft mc, Player p, int s) {
+        final int n = 160;
+        for (String id : new String[]{"none", ACTS[0], ACTS[1]}) for (int phase = 1; phase <= 3; phase++) {
+            if (s-- == 0) {
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                mc.options.enableVsync().set(false);
+                mc.options.framerateLimit().set(260);
+                ClientShot.onServer(mc, p, sp -> sp.server.tickRateManager().setTickRate(20f));
+                if (phase == 1 && !id.equals("none")) run(mc, p, "multiverse djinn release", "multiverse djinn reset " + id, "multiverse djinn grant @s " + id + " bind");
+                return 60;
+            }
+            for (int k = 0; k < n; k++) if (s-- == 0) {
+                if (k == 0) com.mojang.logging.LogUtils.getLogger().info("[djinn speed] {} step {} starts", id, phase);
+                if (k == 0) { sum = worst = 0; if (!id.equals("none")) run(mc, p, "multiverse djinn phase " + phase); }
+                else { long f = mc.getFrameTimeNs(); sum += f; worst = Math.max(worst, f); }
+                if (k == n - 1) com.mojang.logging.LogUtils.getLogger().info("[djinn speed] {} step {}: mean frame {} ms, worst {} ms, {} fps", id, phase, sum / (n - 1) / 1e6, worst / 1e6, mc.getFps());
+                return 1;
+            }
         }
         mc.options.hideGui = false;
         return 0;

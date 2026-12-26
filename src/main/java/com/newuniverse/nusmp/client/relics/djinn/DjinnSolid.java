@@ -51,6 +51,8 @@ final class DjinnSolid {
     /** A square bar from a to b, {@code w} thick on each side of its line; as light, a soft beam round that line. */
     void bar(boolean glow, int rgb, float alpha, float ax, float ay, float az, float bx, float by, float bz, float w) {
         if (skip(glow, alpha) || w <= 0.005f) return;
+        pose.pose().transformPosition((ax + bx) / 2f, (ay + by) / 2f, (az + bz) / 2f, e);
+        w = Math.min(w, e.length() * (glow ? 0.03f : 0.012f) / scale);      // never a thick beam right before the eyes
         if (light) { beam(rgb, alpha, ax, ay, az, bx, by, bz, w); return; }
         d.set(bx - ax, by - ay, bz - az);
         if (d.lengthSquared() < 1e-6f) return;
