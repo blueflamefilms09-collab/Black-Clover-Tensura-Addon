@@ -51,7 +51,7 @@
 - Skills level up faster: a new setting multiplies mastery gain for almost every skill in the mod (default 3x; 1.0 is the old speed). Devils keep their own setting.
 
 ## 5.21.0
-- All config files now live in one folder: `config/nusmp/` (server files in `serverconfig/nusmp/` of each world). Names and values are unchanged. Old client files are moved automatically; copy edited values of old world server files by hand if you want to keep them.
+- All config files now live in one folder: `config/anime_multiverse/` (server files in `serverconfig/anime_multiverse/` of each world). Names and values are unchanged. Old client files are moved automatically; copy edited values of old world server files by hand if you want to keep them.
 
 ## 5.20.0
 - Layered effects now cover wind, ice, light, fire pillars and eruptions, and lightning arcs.

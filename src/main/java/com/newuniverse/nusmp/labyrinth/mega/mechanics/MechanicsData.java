@@ -52,6 +52,11 @@ public final class MechanicsData extends SavedData {
 
     public int solvedCount() { return solved.size(); }
 
+    /** 7.50.0: the mechanics and puzzles of one floor may be played again (keys "<sector>:..." and "puzzle:<sector>:..."). */
+    public void forgetSector(int sectorId) {
+        if (solved.removeIf(k -> k.startsWith(sectorId + ":") || k.startsWith("puzzle:" + sectorId + ":"))) setDirty();
+    }
+
     public void clearSolved() {
         solved.clear();
         setDirty();

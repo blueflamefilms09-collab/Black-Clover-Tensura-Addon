@@ -18,8 +18,8 @@ import org.lwjgl.glfw.GLFW;
 
 /**
  * The crest move screen: drag the alert crest to where you want it, then Save (or Enter); Reset puts it back in the top-right corner; Test notice
- * shows a sample notice beside it. Opened by the client command {@code /nusmp_gui_crest} or the "Alert crest" button of the GUI Size screen.
- * Client only: the place goes into {@code nusmp/nusmp-ui-client.toml} ({@code ui.greatSpirit.noticePos}) and nothing is sent to the server. The crest is
+ * shows a sample notice beside it. Opened by the client command {@code /anime_multiverse_alert_crest} or the "Alert crest" button of the GUI Size screen.
+ * Client only: the place goes into {@code anime_multiverse/ui-client.toml} ({@code ui.greatSpirit.noticePos}) and nothing is sent to the server. The crest is
  * kept fully on screen at every moment ({@link GsCrestPos}).
  */
 public final class GsCrestScreen extends Screen {
@@ -39,7 +39,7 @@ public final class GsCrestScreen extends Screen {
     /** Registers the command and the tick that opens the screen (a flag, so the chat screen closing cannot swallow it). Called from {@link GsNotices#init}. */
     static void register() {
         NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent e) ->
-                e.getDispatcher().register(Commands.literal("nusmp_gui_crest").executes(c -> {
+                e.getDispatcher().register(Commands.literal("anime_multiverse_alert_crest").executes(c -> {
                     openRequested = true;
                     return Command.SINGLE_SUCCESS;
                 })));

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.enc;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the depth rule, {@code nusmp/nusmp-labyrinth-mega-depth-server.toml}, section {@code [depth]}. Its own file so the rule can be retuned or switched off without touching the
+ * Why: server config of the depth rule, {@code anime_multiverse/labyrinth-mega-depth-server.toml}, section {@code [depth]}. Its own file so the rule can be retuned or switched off without touching the
  * Dungeon Master's switches: a server that finds the deep floors too hard turns {@code strengthScale} down, one that wants the old dumb mobs turns {@code smarts} off, and neither has to
  * touch the encounter tables. Plain {@code define} / {@code defineInRange} only (a list-validated value throws while the server is loading), read through {@link #get}.
  */
@@ -57,14 +57,14 @@ public final class DepthConfig {
                 .defineInRange("xpMax", DepthDropRules.DEFAULTS.xpMax(), 0.0, 20.0);
         DROP_SCALE = b.comment("Multiplies all four of the drop ceilings above. 0 = the deep floors drop what the shallow ones do.")
                 .defineInRange("dropScale", DepthDropRules.DEFAULTS.scale(), 0.0, 10.0);
-        BALANCE_LOG = b.comment("The balance log: records kills, damage taken, deaths and time per floor into <world>/nusmp/balance_log.csv. It changes no game number. false = nothing is recorded.")
+        BALANCE_LOG = b.comment("The balance log: records kills, damage taken, deaths and time per floor into <world>/anime_multiverse/balance_log.csv. It changes no game number. false = nothing is recorded.")
                 .define("balanceLog", true);
         BALANCE_LOG_MAX_MB = b.comment("The balance log stops writing when its file is bigger than this many megabytes.")
                 .defineInRange("balanceLogMaxMb", 20, 1, 1000);
         b.pop();
         ThreatMatch.Params m = ThreatMatch.Params.DEFAULTS;
         b.push("threatMatch");
-        THREAT_MATCH = b.comment("Threat Match: dungeon monsters (not bosses) last longer against a party that is stronger than the floor, hit a player who is stronger than the floor harder, and drop more. It only goes up. false = every player meets the same monsters, as before 7.27.0. Also a game rule: nusmpThreatMatch.")
+        THREAT_MATCH = b.comment("Threat Match: dungeon monsters (not bosses) last longer against a party that is stronger than the floor, hit a player who is stronger than the floor harder, and drop more. It only goes up. false = every player meets the same monsters, as before 7.27.0. Also a game rule: animeMultiverseThreatMatch.")
                 .define("enabled", true);
         MATCH_GUARD_EP = b.comment("A player with this much EP or less is never matched, on any floor.")
                 .defineInRange("guardEp", m.guardEp(), 1000.0, 1.0e9);
@@ -90,13 +90,13 @@ public final class DepthConfig {
                 .defineInRange("eliteHealth", 2.5, 1.0, 20.0);
         ELITE_DAMAGE = b.comment("How many times harder an elite hits. The single-hit ceiling (hitCapShare) still has the last word.")
                 .defineInRange("eliteDamage", 1.3, 1.0, 10.0);
-        EARNED_STAIRS = b.comment("The stairs to the next floor stay sealed until the floor's goal is done (not on boss floors; the way back is always free). false = free stairs, as before. The game rule nusmpEarnedStairs must be on too.")
+        EARNED_STAIRS = b.comment("The stairs to the next floor stay sealed until the floor's goal is done (not on boss floors; the way back is always free). false = free stairs, as before. The game rule animeMultiverseEarnedStairs must be on too.")
                 .define("earnedStairs", true);
         STAIRS_MINUTES = b.comment("Sealed stairs open by themselves after the party has spent this many minutes on the floor.")
                 .defineInRange("stairsOpenAfterMinutes", 10, 1, 120);
-        NO_FLIGHT = b.comment("Players cannot fly in the Mega-Dungeon (creative and spectator can). false = flying is allowed, as before. The game rule nusmpDungeonNoFlight must be on too.")
+        NO_FLIGHT = b.comment("Players cannot fly in the Mega-Dungeon (creative and spectator can). false = flying is allowed, as before. The game rule animeMultiverseDungeonNoFlight must be on too.")
                 .define("noFlight", true);
-        OVERSTAY = b.comment("The Overstay Boss: a party that stays too long on one floor (1 to 100) is warned twice and then hunted by the Juggernaut. false = nobody comes. The game rule nusmpOverstayMinutes sets the minutes (0 = off).")
+        OVERSTAY = b.comment("The Overstay Boss: a party that stays too long on one floor (1 to 100) is warned twice and then hunted by the Juggernaut. false = nobody comes. The game rule animeMultiverseOverstayMinutes sets the minutes (0 = off).")
                 .define("overstayBoss", true);
         OVERSTAY_MAX = b.comment("How many Juggernauts the Overstay Boss may have out on the whole server at once. A party whose time is up while all are out waits for a free one, longest wait first.")
                 .defineInRange("overstayMaxAlive", 6, 1, 32);

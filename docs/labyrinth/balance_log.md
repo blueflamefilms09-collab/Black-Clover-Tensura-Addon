@@ -2,7 +2,7 @@
 
 **What it is:** a recorder. It changes no game number. It is step 1 of `docs/owner/handoff/dungeon_difficulty_research.md`: measure first, then tune.
 
-**What it writes:** `<world>/nusmp/balance_log.csv`, one row per event, written every 30 seconds and when the server stops.
+**What it writes:** `<world>/anime_multiverse/balance_log.csv`, one row per event, written every 30 seconds and when the server stops.
 
 | kind | when | useful columns |
 |---|---|---|
@@ -10,7 +10,7 @@
 | `death` | a player dies in the Mega-Dungeon | floor, who (what killed them), ep / magicule |
 | `floor` | a player leaves a floor (stairs, logout, server stop) | floor, who (player), seconds on the floor, damage_taken, hits_taken, deaths, kills |
 
-**Settings** (`nusmp-labyrinth-mega-depth-server.toml`, section `[depth]`): `balanceLog` (true; false = nothing recorded), `balanceLogMaxMb` (20; writing stops past this size until the file is moved and the server restarts).
+**Settings** (`anime_multiverse/labyrinth-mega-depth-server.toml`, section `[depth]`): `balanceLog` (true; false = nothing recorded), `balanceLogMaxMb` (20; writing stops past this size until the file is moved and the server restarts).
 
 **Admin** (permission 2):
 - `/multiverse mega balance expect <ep> <floor> [magicule]`: the calculated fight with the server's current settings (magicule defaults to the EP). Also prints what was measured on that floor.

@@ -47,8 +47,8 @@ public final class PlayerModelRegistry {
     /** Adds the listener to the mod bus, last in line (the same priority as RemodelRenderers, registered after it). Call from the client block of the mod constructor. */
     public static void init(IEventBus modBus) {
         PlayerAssets.init(modBus);
-        try {                                                          // 1.99.0: config/nusmp/nusmp-playermodel-client.toml (the fallback flag and the level-of-detail distances)
-            net.neoforged.fml.ModLoadingContext.get().getActiveContainer().registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, PlayerModelOptions.SPEC, "nusmp/nusmp-playermodel-client.toml");
+        try {                                                          // 1.99.0: config/anime_multiverse/playermodel-client.toml (the fallback flag and the level-of-detail distances)
+            net.neoforged.fml.ModLoadingContext.get().getActiveContainer().registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, PlayerModelOptions.SPEC, "anime_multiverse/playermodel-client.toml");
         } catch (RuntimeException ex) {
             LOG.error("[anime_multiverse] the player-model client config could not be registered: {}", ex.toString());
         }

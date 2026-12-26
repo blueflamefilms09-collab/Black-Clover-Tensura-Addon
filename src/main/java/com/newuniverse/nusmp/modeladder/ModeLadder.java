@@ -64,7 +64,7 @@ public final class ModeLadder {
     private static final Map<UUID, LadderRules.State> CACHE = new ConcurrentHashMap<>();
 
     public static void init(ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, ModeLadderConfig.SPEC, "nusmp/nusmp-mode-ladder-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, ModeLadderConfig.SPEC, "anime_multiverse/mode-ladder-server.toml");
         var bus = NeoForge.EVENT_BUS;
         bus.addListener(ModeLadder::onPlayerTick);
         bus.addListener(EventPriority.HIGH, ModeLadder::onDamage);

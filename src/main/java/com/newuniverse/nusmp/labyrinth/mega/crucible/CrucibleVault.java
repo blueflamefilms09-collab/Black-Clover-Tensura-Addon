@@ -106,6 +106,9 @@ public final class CrucibleVault {
         MegaData.get(level.getServer()).setDirty();
     }
 
+    /** 7.50.0: the floor was renewed. */
+    public static void renew(ServerLevel level, Sector s) { reset(level, s); }
+
     /** The server is stopping: forget the running catastrophes and the session's housekeeping (what was CHOSEN is resolved at the next start). */
     public static void onServerStopping(ServerStoppingEvent e) {
         CatastropheRunner.clear();

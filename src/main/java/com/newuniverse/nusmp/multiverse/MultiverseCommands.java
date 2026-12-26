@@ -198,7 +198,7 @@ public final class MultiverseCommands {
         var bossNode = Commands.literal("boss").requires(MultiverseCommands::admin)
                 .then(Commands.literal("zagred").executes(ctx -> {
                     if (!com.newuniverse.nusmp.NUGameRules.zagredBoss(ctx.getSource().getLevel()))
-                        return fail(ctx, "The Zagred boss is off. Turn it on with /gamerule nusmpZagredBoss true (or zagredBossEnabled in the server config).");
+                        return fail(ctx, "The Zagred boss is off. Turn it on with /gamerule animeMultiverseZagredBoss true (or zagredBossEnabled in the server config).");
                     var z = com.newuniverse.nusmp.entity.ZagredBossEntity.summon(ctx.getSource().getLevel(), ctx.getSource().getPosition());
                     return z == null ? fail(ctx, "Zagred could not be summoned here.") : ok(ctx, "Zagred descends. The arena is here.");
                 }))

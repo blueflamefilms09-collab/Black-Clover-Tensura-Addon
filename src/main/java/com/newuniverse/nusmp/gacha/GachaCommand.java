@@ -66,7 +66,7 @@ public final class GachaCommand {
         return 1;
     }
 
-    /** 0 = the place decides (default), 1-6 = every density-aware system uses this one. Sets the game rule nusmpDensityOverride. */
+    /** 0 = the place decides (default), 1-6 = every density-aware system uses this one. Sets the game rule animeMultiverseDensityOverride. */
     private static int density(CommandContext<CommandSourceStack> c) {
         int v = IntegerArgumentType.getInteger(c, "value");
         var rule = com.newuniverse.nusmp.NUGameRules.DENSITY_OVERRIDE;

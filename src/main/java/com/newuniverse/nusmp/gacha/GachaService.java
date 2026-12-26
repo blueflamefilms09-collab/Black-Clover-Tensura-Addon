@@ -93,7 +93,7 @@ public final class GachaService {
 
     private static GachaState st(ServerPlayer p) { return GachaData.get(p.getServer()).of(p.getUUID()); }
 
-    /** 6.42.0: the shared rule (density.MagicDensity): the place, the server override (game rule nusmpDensityOverride) and the player's wide switch. */
+    /** 6.42.0: the shared rule (density.MagicDensity): the place, the server override (game rule animeMultiverseDensityOverride) and the player's wide switch. */
     public static int density(ServerPlayer p) {
         return com.newuniverse.nusmp.density.MagicDensity.resolve(place(p), com.newuniverse.nusmp.NUGameRules.densityOverride(p.level()), st(p).meta("wide") != 0L);
     }

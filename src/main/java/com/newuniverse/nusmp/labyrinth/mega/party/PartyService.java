@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.party;
 import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.labyrinth.mega.FloorMap;
 import com.newuniverse.nusmp.labyrinth.mega.MegaData;
+import com.newuniverse.nusmp.labyrinth.mega.MegaConfig;
 import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
 import com.newuniverse.nusmp.labyrinth.mega.MegaGrid;
 import com.newuniverse.nusmp.labyrinth.mega.Polarity;
@@ -50,6 +51,14 @@ public final class PartyService {
         boolean floorModel = FloorMap.isFloorModel(FloorMap.floorsPerSector(FloorsConfig.get(FloorsConfig.PER_SECTOR)));
         return PartyPolicy.instanced(PartyConfig.mode(), floorModel);
     }
+
+    /** 7.50.0: one dungeon for everybody ({@code party.oneDungeon}), with floors that become fresh again ({@link FloorRenewal}). */
+    public static boolean oneDungeon() { return PartyConfig.get(PartyConfig.ONE_DUNGEON) && FloorMap.isFloorModel(FloorMap.floorsPerSector(FloorsConfig.get(FloorsConfig.PER_SECTOR))); }
+
+    /** The floors the size limit counts and the limit itself: a party's floors of both roads against {@code mega.maxSectors}, or in the one dungeon the floors of this road against its own cap. */
+    public static int floorsCounted(MegaData data, int party, Polarity road) { return oneDungeon() ? data.chain(party, road).size() : data.sectorCount(party); }
+
+    public static int floorLimit() { return oneDungeon() ? PartyConfig.get(PartyConfig.FLOORS) : MegaConfig.get(MegaConfig.MAX_SECTORS); }
 
     /** The most parties the lanes are handed out to. */
     public static int maxParties() { return PartyConfig.maxParties(); }

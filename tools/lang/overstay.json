@@ -7,6 +7,6 @@
   "message.anime_multiverse.mega.overstay.left": "The Juggernaut sinks back into the wall. The Dungeon's patience starts over.",
   "message.anime_multiverse.mega.overstay.escaped": "You got away. The Juggernaut cannot follow you through the stairs.",
   "message.anime_multiverse.mega.overstay.slain": "The Juggernaut is dead. The Dungeon leaves you alone on this floor.",
-  "gamerule.nusmpOverstayMinutes": "Minutes until the Juggernaut comes",
-  "gamerule.nusmpOverstayMinutes.description": "15 by default. How long a party may stay on one Mega-Dungeon floor (1 to 100) before the Juggernaut hunts it. 0: never."
+  "gamerule.animeMultiverseOverstayMinutes": "Minutes until the Juggernaut comes",
+  "gamerule.animeMultiverseOverstayMinutes.description": "15 by default. How long a party may stay on one Mega-Dungeon floor (1 to 100) before the Juggernaut hunts it. 0: never."
 }

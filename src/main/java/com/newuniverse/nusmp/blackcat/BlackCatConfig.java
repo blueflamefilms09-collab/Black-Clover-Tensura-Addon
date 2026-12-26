@@ -6,7 +6,7 @@ import io.github.manasmods.manascore.config.api.ManasConfig;
 import io.github.manasmods.tensura.config.race.RaceConfig;
 
 /**
- * Why: the Black Cat line's numbers and switches in one file, {@code config/nusmp/black_cat_race.toml}, read the way Tensura reads its own race numbers (a ManasCore config, loaded before the race registry
+ * Why: the Black Cat line's numbers and switches in one file, {@code config/anime_multiverse/black_cat_race.toml}, read the way Tensura reads its own race numbers (a ManasCore config, loaded before the race registry
  * fills, so the race's attribute modifiers can come from it). A changed stat needs a restart, like Tensura's.
  */
 public class BlackCatConfig extends ManasConfig {
@@ -160,7 +160,7 @@ public class BlackCatConfig extends ManasConfig {
     public StormTiger StormTiger = new StormTiger();
     public ThunderSovereign ThunderSovereign = new ThunderSovereign();
 
-    public String getFileName() { return "nusmp/black_cat_race"; }
+    public String getFileName() { return "anime_multiverse/black_cat_race"; }
 
     public static BlackCatConfig get() { return ConfigRegistry.getConfig(BlackCatConfig.class); }
 

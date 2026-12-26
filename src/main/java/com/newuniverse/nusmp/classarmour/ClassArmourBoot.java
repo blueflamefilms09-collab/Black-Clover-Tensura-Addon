@@ -23,7 +23,7 @@ public final class ClassArmourBoot {
 
     public static void init(IEventBus modBus, ModContainer container) {
         ClassArmourItems.init(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, ClassArmourConfig.SPEC, "nusmp/nusmp-class-armour-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, ClassArmourConfig.SPEC, "anime_multiverse/class-armour-server.toml");
         ClassArmourBonus.register();
         ClassArmourSelfTests.register();
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("classarmour").requires(s -> s.hasPermission(2))

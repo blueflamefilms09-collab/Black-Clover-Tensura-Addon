@@ -10,7 +10,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Why: the companion system is one self-contained feature, so it has one entry point: the single line the mod constructor calls. It registers the server config {@code nusmp/nusmp-companions-server.toml}
+ * Why: the companion system is one self-contained feature, so it has one entry point: the single line the mod constructor calls. It registers the server config {@code anime_multiverse/companions-server.toml}
  * ({@code companions.enabled} and friends), the five payloads, the sample companion (entity type and creative spawn egg), the tastes of the sample companions (at common setup), the game events and the CI self-tests
  * {@code magic.companions.*}. The client half is {@code client.companion.CompanionClient}, called from the client block of the mod constructor. Safe to call twice.
  */
@@ -22,7 +22,7 @@ public final class CompanionBoot {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, CompanionConfig.SPEC, "nusmp/nusmp-companions-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, CompanionConfig.SPEC, "anime_multiverse/companions-server.toml");
         CompanionEntities.init(modBus);
         modBus.addListener(CompanionNet::register);
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(CompanionProfiles::registerAll));

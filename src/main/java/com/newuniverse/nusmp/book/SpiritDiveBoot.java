@@ -5,7 +5,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Spirit Dive remake: the one entry point (a single line of the mod constructor, both sides): the server config {@code nusmp/nusmp-spiritdive-server.toml} ({@link SpiritDiveConfig}), the events of
+ * Spirit Dive remake: the one entry point (a single line of the mod constructor, both sides): the server config {@code anime_multiverse/spiritdive-server.toml} ({@link SpiritDiveConfig}), the events of
  * Fuegoleon's flaming arm ({@link FuegoleonArm}) and the CI self-tests ({@link SpiritDiveSelfTests}). The client half (the painters, the first-person arm, the options) is
  * {@code client.aura.SpiritDiveClient}, called from the client block of the constructor. Safe to call twice.
  */
@@ -17,7 +17,7 @@ public final class SpiritDiveBoot {
     public static synchronized void init(ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, SpiritDiveConfig.SPEC, "nusmp/nusmp-spiritdive-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SpiritDiveConfig.SPEC, "anime_multiverse/spiritdive-server.toml");
         NeoForge.EVENT_BUS.addListener(FuegoleonArm::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(FuegoleonArm::onDeath);
         SpiritDiveSelfTests.register();

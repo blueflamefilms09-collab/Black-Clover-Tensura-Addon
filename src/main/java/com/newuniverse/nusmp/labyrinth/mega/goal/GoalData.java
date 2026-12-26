@@ -29,6 +29,9 @@ public final class GoalData extends SavedData {
 
     Floor of(int sector) { return floors.computeIfAbsent(sector, k -> new Floor()); }
 
+    /** 7.50.0: the floor was renewed. */
+    public static void forgetFloor(MinecraftServer server, int sector) { get(server).forget(sector); }
+
     void forget(int sector) {
         if (floors.remove(sector) != null) setDirty();
     }

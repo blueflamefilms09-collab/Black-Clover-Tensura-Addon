@@ -7,7 +7,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the CLIENT config of Noelle's armour forms ({@code config/nusmp/nusmp-noelle-forms-client.toml}): {@code noelleForms.classicLook} (default false) draws the first Valkyrie Dress (the Water armour
+ * Why: the CLIENT config of Noelle's armour forms ({@code config/anime_multiverse/noelle-forms-client.toml}): {@code noelleForms.classicLook} (default false) draws the first Valkyrie Dress (the Water armour
  * of 1.93.0) instead of the remade Valkyrie / Saint Valkyrie Dress. A look-only setting: nothing on the server depends on it. The value is copied into {@link NoelleFormsOptions} when the config
  * loads or reloads.
  */
@@ -28,7 +28,7 @@ public final class NoelleFormsClientConfig {
 
     /** Registers the file and the reload hook (client only; called from NUSMP in the client block). */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-noelle-forms-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/noelle-forms-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
         modBus.addListener((ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
     }

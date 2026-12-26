@@ -86,7 +86,7 @@ public final class GrimoireAcceptance {
         GrimoireCover cover = kingdom.coverFor(leaves);
         MagicType magic;
         Devil devil = null;
-        // 0.48: Anti-Magic is event-only (gamerule nusmpAntiMagicEventOnly / config antiMagicEventOnly): an empty soul rolls like any other
+        // 0.48: Anti-Magic is event-only (gamerule animeMultiverseAntiMagicEventOnly / config antiMagicEventOnly): an empty soul rolls like any other
         if (leaves >= 5 && "EMPTY".equals(soul) && !com.newuniverse.nusmp.NUGameRules.antiMagicEventOnly(player.level())) {
             magic = MagicType.ANTI_MAGIC;
             devil = Devil.LIEBE;

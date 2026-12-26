@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * VFX wave 2: {@code greed.classicVfx} and {@code devil.classicVfx} in {@code config/nusmp/nusmp-greed-devil-vfx-client.toml} (a CLIENT config: it only changes how things look). Off (the default): the Black Sword
+ * VFX wave 2: {@code greed.classicVfx} and {@code devil.classicVfx} in {@code config/anime_multiverse/greed-devil-vfx-client.toml} (a CLIENT config: it only changes how things look). Off (the default): the Black Sword
  * Greed techniques and the devil combat hits draw their anime shapes (GreedLayer) on top of the old particles. On: the layer draws nothing for them, so only the old particles of 3.96.0 are seen. The values
  * are mirrored into the pure {@link GreedVfx} switches when the file loads or reloads; the dedicated server never registers this config.
  */
@@ -33,7 +33,7 @@ public final class GreedVfxConfig {
 
     /** Client side only: registers the file and keeps the pure switches in step with it. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-greed-devil-vfx-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/greed-devil-vfx-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
         modBus.addListener((ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
     }

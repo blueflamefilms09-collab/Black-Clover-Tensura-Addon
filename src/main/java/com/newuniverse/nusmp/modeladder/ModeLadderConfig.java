@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.modeladder;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the settings of the mode ladder, {@code nusmp/nusmp-mode-ladder-server.toml}, section {@code [modeLadder]}. Gameplay settings, so SERVER (rule 9). {@code enabled = false} is the old game
+ * Why: the settings of the mode ladder, {@code anime_multiverse/mode-ladder-server.toml}, section {@code [modeLadder]}. Gameplay settings, so SERVER (rule 9). {@code enabled = false} is the old game
  * exactly: no damage, growth, drop or weakness change, and the commands only answer that the ladder is off. Every player starts on Normal, which is also the old game.
  */
 public final class ModeLadderConfig {

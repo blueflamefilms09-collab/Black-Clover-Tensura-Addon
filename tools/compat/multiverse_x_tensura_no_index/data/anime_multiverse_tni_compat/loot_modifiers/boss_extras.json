@@ -11,9 +11,9 @@
       "condition": "minecraft:entity_properties",
       "entity": "this",
       "predicate": {
-        "type": "#nusmp_tni_compat:bosses"
+        "type": "#anime_multiverse_tni_compat:bosses"
       }
     }
   ],
-  "table": "nusmp_tni_compat:entities/boss_extras"
+  "table": "anime_multiverse_tni_compat:entities/boss_extras"
 }

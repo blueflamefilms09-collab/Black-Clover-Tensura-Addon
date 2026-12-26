@@ -10,8 +10,8 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * Why: the registration entry of the spoken voices, in the shape of the other builders' registries so the main mod class needs one line each: {@link #init} on the mod bus (the 120 sound
- * events, the payload, the server config {@code nusmp/nusmp-voice-server.toml}) and {@link #register} on the game bus (the per-player clean-up and the self-test {@code audio.voices}). The
- * client half is {@code client/voice/VoiceClient}, whose config {@code nusmp/nusmp-voice-client.toml} is registered from the client block of the mod class.
+ * events, the payload, the server config {@code anime_multiverse/voice-server.toml}) and {@link #register} on the game bus (the per-player clean-up and the self-test {@code audio.voices}). The
+ * client half is {@code client/voice/VoiceClient}, whose config {@code anime_multiverse/voice-client.toml} is registered from the client block of the mod class.
  */
 public final class VoiceBoot {
     private VoiceBoot() {}
@@ -19,7 +19,7 @@ public final class VoiceBoot {
     public static void init(IEventBus modBus, ModContainer container) {
         VoiceSounds.SOUNDS.register(modBus);
         modBus.addListener(VoiceNet::register);
-        container.registerConfig(ModConfig.Type.SERVER, VoiceConfig.SPEC, "nusmp/nusmp-voice-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, VoiceConfig.SPEC, "anime_multiverse/voice-server.toml");
     }
 
     public static void register(IEventBus gameBus) {

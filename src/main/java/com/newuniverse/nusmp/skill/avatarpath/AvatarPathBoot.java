@@ -15,7 +15,7 @@ public final class AvatarPathBoot {
     public static synchronized void init(ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, AvatarPathConfig.SPEC, "nusmp/nusmp-avatars-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, AvatarPathConfig.SPEC, "anime_multiverse/avatars-server.toml");
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onJoin);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onTrack);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onLeave);

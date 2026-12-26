@@ -21,7 +21,7 @@
 
 **Not matched:** bosses, wandering bosses, servants and followers, anything outside the Mega-Dungeon, damage that ignores invulnerability.
 
-**Settings:** `nusmp-labyrinth-mega-depth-server.toml`, section `[threatMatch]`. Game rule `nusmpThreatMatch`.
+**Settings:** `anime_multiverse/labyrinth-mega-depth-server.toml`, section `[threatMatch]`. Game rule `animeMultiverseThreatMatch`.
 
 **Admin** (permission 2): `/multiverse mega balance threat [player] [floor]`; `/multiverse mega balance expect <ep> <floor>` includes the match.
 

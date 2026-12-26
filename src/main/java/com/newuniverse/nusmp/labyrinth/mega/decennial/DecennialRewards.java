@@ -1,5 +1,8 @@
 package com.newuniverse.nusmp.labyrinth.mega.decennial;
 
+import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
+import com.newuniverse.nusmp.labyrinth.mega.Sector;
+import com.newuniverse.nusmp.labyrinth.mega.party.FloorRenewal;
 import com.newuniverse.nusmp.labyrinth.mega.guard.LabyrinthGuardianEntity;
 import com.newuniverse.nusmp.relics.GradeDamageItems;
 import com.newuniverse.nusmp.relics.RelicCatalog;
@@ -53,6 +56,8 @@ final class DecennialRewards {
             String memory = siteKey.isEmpty() ? "l" + p.level() : siteKey;
             if (data.paid(memory)) return;
             ServerPlayer killer = killerOf(g, source, sl);
+            Sector floor = MegaDungeon.sectorAt(sl, g.blockPosition());
+            if (killer != null && floor != null && !FloorRenewal.mayTake(killer, FloorRenewal.Prize.BOSS_ITEM, floor.id)) return;
             if (killer == null) return;                                                   // nobody to credit: the hall keeps its prize for a death that has a killer
             Set<String> taken = new HashSet<>(UniqueLedger.liveIds(server));
             List<DecennialLoot.Candidate> ranked = DecennialLoot.rank(p, catalog(), taken);
@@ -67,6 +72,7 @@ final class DecennialRewards {
                 drop.setGlowingTag(true);
                 sl.addFreshEntity(drop);
                 data.claimLoot(memory);
+                if (floor != null) FloorRenewal.took(killer, FloorRenewal.Prize.BOSS_ITEM, floor.id);
                 Component line = Component.translatableWithFallback("message.anime_multiverse.mega.decennial.loot", "%1$s lets go of %2$s.", g.getName(), stack.getHoverName()).withStyle(ChatFormatting.GOLD);
                 for (ServerPlayer q : sl.players()) if (q.distanceToSqr(g) <= 64.0 * 64.0) q.sendSystemMessage(line);
                 return;

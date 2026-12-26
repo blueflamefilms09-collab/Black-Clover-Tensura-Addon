@@ -32,7 +32,7 @@ public final class GameRuleSection {
             Set<String> ours = new HashSet<>();
             GameRules.visitGameRuleTypes(new GameRules.GameRuleTypeVisitor() {
                 @Override public <T extends GameRules.Value<T>> void visit(GameRules.Key<T> key, GameRules.Type<T> type) {
-                    if (key.getId().startsWith("nusmp") || key.getId().equals("devilSeverOnKill")) ours.add(Component.translatable(key.getDescriptionId()).getString().replace(" ", ""));
+                    if (key.getId().startsWith(com.newuniverse.nusmp.migrate.OldNames.RULE)) ours.add(Component.translatable(key.getDescriptionId()).getString().replace(" ", ""));
                 }
             });
             for (var child : screen.children()) {
