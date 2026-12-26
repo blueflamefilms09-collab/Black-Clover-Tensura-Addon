@@ -153,3 +153,6 @@ Changelog text: "Half-Cold Half-Hot, first part: ice on the right, fire on the l
 
 ### Look redo (owner: "basic", "weird particles", Frost Grip "not ice")
 Fire now draws Tensura's animated flame sprites, the mod's flame tongues, glow and smoke. Frost Grip and the frost run draw faceted crystals with the vanilla ice textures. New blocks `frost_path` (1..8 layers: flat path, smooth ramp) and `frost_spikes` (path edges, wall crest); models and 16 px textures written by script, not made in Blockbench/Blender.
+
+### Look redo 2 (owner: fire not real enough; Frost Grip must encase, not kill)
+Fire is now an 8-frame billow flipbook and the Frost Grip casing its own 32 px skin, both painted by `tools/gen_hchh_art.py` (script, not an image app). Iron's Spells was studied for technique only; none of its files are in the mod. The effect's 100-quad default cap had been cutting the flames off; it is now 250. Frost Grip no longer damages on grab (design says 4 / 8: changed on the owner's word); a hit on a fully frozen foe still shatters for +6.

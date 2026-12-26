@@ -17,14 +17,12 @@ import org.joml.Vector3f;
 import java.util.Set;
 
 /**
- * Half-Cold Half-Hot: real fire and real ice. Fire is Tensura's animated flame sprites, the mod's flame tongues, glow and smoke (as the fire magics are built); ice is solid faceted crystals
- * wearing the vanilla ice textures. At most 90 flames or 40 crystals an effect. The seed is the phase (HeatRules.FX_*). Looks only.
+ * Half-Cold Half-Hot: real fire and real ice. Fire is a dense stream of animated billows (our own 8-frame art, tools/gen_hchh_art.py) that grow as they fly, the young ones glowing;
+ * ice is faceted crystals in the vanilla ice textures and a casing round a frozen foe. At most 250 quads an effect (1,000 vertices). The seed is the phase (HeatRules.FX_*). Looks only.
  */
 public final class HchhLayer extends AbstractVfxLayer {
-    private static final ResourceLocation TONGUE = VfxTextures.byName("fire_tongue"), SMOKE = VfxTextures.byName("flamefx_smoke"), EMBER = VfxTextures.byName("flamefx_ember"),
+    private static final ResourceLocation FIRE = VfxTextures.byName("hchh_fire"), CASE = VfxTextures.byName("hchh_ice_case"), SMOKE = VfxTextures.byName("flamefx_smoke"), EMBER = VfxTextures.byName("flamefx_ember"),
             SNOW = VfxTextures.byName("snow_flake"), GLINT = VfxTextures.byName("snow_glint"), MIST = VfxTextures.byName("snow_puff");
-    private static final ResourceLocation[] LICKS = new ResourceLocation[6];
-    static { for (int i = 0; i < LICKS.length; i++) LICKS[i] = ResourceLocation.fromNamespaceAndPath("tensura", "textures/particle/fire_particle_" + i + ".png"); }
     private static final ResourceLocation[] ICE = {block("packed_ice"), block("blue_ice"), block("ice")};
     private static final int HOT = 0xFFFFE7A0, ORANGE = 0xFFFF8A20, RED = 0xFFD23A0A, ASH = 0xFF3A302C, FROST = 0xFFDFF2FF;
 
@@ -35,20 +33,32 @@ public final class HchhLayer extends AbstractVfxLayer {
 
     private static float rnd(int n, int salt) { return Mth.frac(Mth.sin(n * 12.9898f + salt * 78.233f) * 43758.547f); }
 
-    /** One flame at {@code life} 0..1: white-hot and small, then orange, then red and breaking into smoke. */
+    /** One billow of fire: flipbook frame by {@code life} 0..1, turned by {@code turn}, facing the camera. */
+    private static void billow(VfxRenderContext ctx, VfxVertexBuffer buf, VfxBlend blend, Vector3f c, float size, float life, float turn, int argb) {
+        float cs = Mth.cos(turn) * size * 0.5f, sn = Mth.sin(turn) * size * 0.5f;
+        Vector3f r = new Vector3f(ctx.camRight).mul(cs).add(new Vector3f(ctx.camUp).mul(sn)), u = new Vector3f(ctx.camUp).mul(cs).sub(new Vector3f(ctx.camRight).mul(sn));
+        float u0 = Math.min(7, (int) (life * 8)) / 8f;
+        buf.quad(FIRE, blend, new Vector3f(c).sub(r).sub(u), new Vector3f(c).add(r).sub(u), new Vector3f(c).add(r).add(u), new Vector3f(c).sub(r).add(u), u0, 0, u0 + 0.125f, 1, argb, argb);
+    }
+
+    /** A billow of fire, with a white-hot bloom while young. {@code n} keeps each one's tilt. */
     private static void flame(VfxRenderContext ctx, VfxVertexBuffer buf, Vector3f c, float size, float life, int n, float alpha) {
-        if (life > 0.72f) {
-            float s = (life - 0.72f) / 0.28f;
-            buf.billboard(ctx, SMOKE, VfxBlend.ALPHA, c, size * (1.1f + s), rnd(n, 9) * 6, VfxVertexBuffer.withAlpha(ASH, alpha * 0.4f * (1f - s)));
+        float turn = (rnd(n, 8) - 0.5f) * 1.6f;
+        billow(ctx, buf, VfxBlend.ALPHA, c, size * 1.7f, life, turn, VfxVertexBuffer.withAlpha(0xFFFFFFFF, alpha * (life > 0.7f ? (1f - life) * 3f : 1f)));
+        if (life < 0.4f && n % 2 == 0) billow(ctx, buf, VfxBlend.ADD, c, size, life, turn, VfxVertexBuffer.withAlpha(HOT, alpha * (0.4f - life)));
+    }
+
+    /** A stream of billows from {@code from} along {@code dir}: they swell from a tight white throat into a rolling wall of fire. Drawn oldest first so the young ones sit on top. */
+    private static void blast(VfxRenderContext ctx, VfxVertexBuffer buf, Vector3f from, Vector3f dir, float length, float spread, float grown, float time, float speed, int count, float reached, float alpha) {
+        float run = time * speed * count, part = Mth.frac(run);
+        for (int i = count - 1; i >= 0; i--) {
+            float t = (i + part) / count;
+            if (t > reached) continue;                                     // the front runs out from the source
+            int n = Mth.floor(run) - i;
+            float wide = 0.1f + t * spread;
+            Vector3f c = new Vector3f(dir).mul(t * length).add(from).add((rnd(n, 1) - 0.5f) * wide, (rnd(n, 2) - 0.5f) * wide + t * t * 0.7f, (rnd(n, 3) - 0.5f) * wide);
+            flame(ctx, buf, c, (0.2f + grown * (float) Math.sqrt(t)) * (0.7f + rnd(n, 4) * 0.6f), t, n, alpha);
         }
-        if (life > 0.9f) return;
-        int colour = life < 0.2f ? HOT : life < 0.55f ? ORANGE : RED;
-        float a = alpha * (1f - life * 0.6f), tilt = (rnd(n, 8) - 0.5f) * 1.1f;
-        if (n % 2 == 0) buf.billboard(ctx, TONGUE, VfxBlend.ALPHA, c, size * 2.2f, tilt, VfxVertexBuffer.withAlpha(life < 0.55f ? 0xFFFFFFFF : 0xFFFF9060, a));
-        else {                                                    // Tensura's licks carry their own colours; the sprite fills about a third of its frame
-            buf.billboard(ctx, LICKS[Math.min(5, (int) (life * 6))], VfxBlend.ALPHA, c, size * 3.6f, tilt, VfxVertexBuffer.withAlpha(0xFFFFFFFF, Math.min(1f, a * 1.3f)));
-        }
-        if (n % 5 == 0) VfxBloom.glow(ctx, buf, c, size * 0.45f, colour, a * 0.5f);
     }
 
     private static void embers(VfxRenderContext ctx, VfxVertexBuffer buf, Vector3f from, Vector3f dir, float spread, float time, int count, float alpha) {
@@ -76,6 +86,21 @@ public final class HchhLayer extends AbstractVfxLayer {
         }
     }
 
+    /** The five seen faces of a block of casing ice, corners relative to {@code at}. */
+    private static void box(VfxVertexBuffer buf, Vector3f at, float x0, float y0, float z0, float x1, float y1, float z1, float alpha) {
+        int col = VfxVertexBuffer.withAlpha(0xFFFFFFFF, alpha);
+        float[][] q = {{x0, z0}, {x1, z0}, {x1, z1}, {x0, z1}};
+        for (int f = 0; f < 4; f++) {
+            float[] a = q[f], b = q[(f + 1) % 4];
+            buf.quad(CASE, VfxBlend.ALPHA, new Vector3f(at).add(a[0], y0, a[1]), new Vector3f(at).add(b[0], y0, b[1]), new Vector3f(at).add(b[0], y1, b[1]), new Vector3f(at).add(a[0], y1, a[1]), 0, 0, 1, 1, col, col);
+        }
+        buf.quad(CASE, VfxBlend.ALPHA, new Vector3f(at).add(x0, y1, z0), new Vector3f(at).add(x1, y1, z0), new Vector3f(at).add(x1, y1, z1), new Vector3f(at).add(x0, y1, z1), 0, 0, 1, 1, col, col);
+    }
+
+    /** Fire needs many sprites: 250 quads (the default 100 cut the blasts off). Still under the frame's own budget. */
+    @Override public int hardVertexCap(VfxShape shape) { return 1000; }
+    @Override public int vertexBudget(VfxShape shape) { return 1000; }
+
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         float age = inst.ageTicks(ctx.partialTick), k = Mth.clamp(age / inst.duration, 0f, 1f), time = ctx.level.getGameTime() % 24000 + ctx.partialTick;
@@ -93,29 +118,16 @@ public final class HchhLayer extends AbstractVfxLayer {
                     Vector3f dir = new Vector3f((float) v.x, (float) v.y, (float) v.z), left = new Vector3f(dir.z, 0, -dir.x);
                     if (left.lengthSquared() > 1e-4f) left.normalize();
                     Vector3f hand = new Vector3f(at).add(0, on.getEyeHeight() - 0.35f, 0).add(new Vector3f(left).mul(0.35f)).add(new Vector3f(dir).mul(own ? 1.3f : 0.6f));
-                    int flames = ctx.seg(90, 30);
-                    for (int n = 0; n < flames; n++) {
-                        float t = Mth.frac(n / (float) flames + time * 0.075f), wide = 0.12f + t * 2f;
-                        if (t * inst.power > age * 2.5f) continue;           // the front runs out from the hand
-                        Vector3f c = new Vector3f(dir).mul(t * inst.power).add(hand).add((rnd(n, 1) - 0.5f) * wide, (rnd(n, 2) - 0.5f) * wide + t * t * 0.5f, (rnd(n, 3) - 0.5f) * wide);
-                        flame(ctx, buf, c, (0.16f + t * 0.6f) * (0.75f + rnd(n, 4) * 0.5f), t, n, alpha);
-                    }
-                    Vector3f reach = new Vector3f(dir).mul(Math.min(inst.power, age * 2.5f) * 0.55f);
-                    buf.beam(ctx, VfxTextures.FLAME, VfxBlend.ALPHA, hand, new Vector3f(reach).add(hand), 0.3f, 1.5f, ctx.seg(8, 4), -age * 0.14f,
-                            VfxVertexBuffer.withAlpha(HOT, alpha), VfxVertexBuffer.withAlpha(ORANGE, alpha * 0.2f));
+                    blast(ctx, buf, hand, dir, inst.power, 2.2f, 1.5f, time, 0.075f, ctx.seg(120, 40), age * 2.5f / inst.power, alpha);
                     VfxBloom.glow(ctx, buf, hand, 0.35f, ORANGE, alpha);
                     embers(ctx, buf, hand, new Vector3f(dir).mul(inst.power), 2.5f, time, ctx.seg(20, 6), alpha);
                 } else {                                                    // the wall of flames: tall tongues rising from a fan that runs outward
                     Vector3f dir = new Vector3f(aim).sub(at);
                     float yaw = (float) Math.atan2(dir.z, dir.x), far = Math.min(1f, k * 2.5f) * inst.power;
-                    int flames = ctx.seg(90, 30);
+                    int flames = ctx.seg(130, 50);
                     for (int n = 0; n < flames; n++) {
-                        float a = yaw + (rnd(n, 1) - 0.5f) * 1.75f, r = far * (0.55f + rnd(n, 2) * 0.45f), up = Mth.frac(rnd(n, 3) + time * 0.07f);
-                        flame(ctx, buf, new Vector3f(at).add(Mth.cos(a) * r, 0.25f + up * 2.6f, Mth.sin(a) * r), 0.75f * (1f - up * 0.45f), up, n, alpha);
-                    }
-                    for (int n = 0; n < 12; n++) {                          // standing sheets of fire at the front, the body of the wall
-                        float a = yaw - 0.87f + n * 0.158f, h = 1.9f + Mth.sin(time * 0.5f + n * 2) * 0.35f;
-                        buf.billboard(ctx, TONGUE, VfxBlend.FIRE, new Vector3f(at).add(Mth.cos(a) * far, h * 0.45f, Mth.sin(a) * far), h, 0, VfxVertexBuffer.withAlpha(ORANGE, alpha * 0.85f));
+                        float a = yaw + (rnd(n, 1) - 0.5f) * 1.75f, up = Mth.frac(rnd(n, 3) + time * 0.07f), r = far * (n % 4 == 0 ? rnd(n, 2) : 0.85f + rnd(n, 2) * 0.15f);
+                        flame(ctx, buf, new Vector3f(at).add(Mth.cos(a) * r, 0.3f + up * 2.8f, Mth.sin(a) * r), 1.1f * (1f - up * 0.4f), up, n, alpha);
                     }
                     VfxBloom.glow(ctx, buf, new Vector3f(at).add(Mth.cos(yaw) * far * 0.8f, 0.6f, Mth.sin(yaw) * far * 0.8f), 1.4f, ORANGE, alpha * 0.7f);
                 }
@@ -127,12 +139,7 @@ public final class HchhLayer extends AbstractVfxLayer {
                 if (back.lengthSquared() < 1e-3f) back.set(0, -1, 0);
                 back.normalize();
                 Vector3f from = new Vector3f(at).add(0, 0.5f, 0);
-                int flames = ctx.seg(60, 20);
-                for (int n = 0; n < flames; n++) {
-                    float t = Mth.frac(n / (float) flames + time * 0.16f);
-                    Vector3f c = new Vector3f(back).mul(t * 3f).add(from).add((rnd(n, 1) - 0.5f) * (0.15f + t), (rnd(n, 2) - 0.5f) * (0.15f + t), (rnd(n, 3) - 0.5f) * (0.15f + t));
-                    flame(ctx, buf, c, 0.2f + t * 0.45f, t, n, alpha);
-                }
+                blast(ctx, buf, from, back, 3.5f, 1.2f, 0.8f, time, 0.16f, ctx.seg(70, 24), 1f, alpha);
                 buf.beam(ctx, VfxTextures.FLAME, VfxBlend.FIRE, from, new Vector3f(back).mul(1.6f).add(from), 0.5f, 0.1f, ctx.seg(6, 3), -age * 0.2f,
                         VfxVertexBuffer.withAlpha(HOT, alpha), VfxVertexBuffer.withAlpha(ORANGE, 0));
                 VfxBloom.glow(ctx, buf, from, 0.45f, ORANGE, alpha);
@@ -141,22 +148,20 @@ public final class HchhLayer extends AbstractVfxLayer {
                 float wide = on != null ? on.getBbWidth() * 0.6f : 0.4f, tall = on != null ? on.getBbHeight() : 2f, grow = Math.min(1f, age / 5f);
                 boolean full = inst.power >= 2f;
                 float solid = k > 0.85f ? (1f - k) / 0.15f : 0.92f;
-                int count = full ? 34 : 18;
+                int count = full ? 16 : 14;
                 for (int n = 0; n < count; n++) {
                     float a = n * 2.399963f, lift = full && n >= 14 ? rnd(n, 1) * tall * 0.6f : 0, out = wide * (n % 2 == 0 ? 1f : 1.35f);
                     Vector3f foot = new Vector3f(at).add(Mth.cos(a) * out, lift, Mth.sin(a) * out);
-                    float h = (full ? 0.55f + rnd(n, 2) * tall * 0.45f : 0.3f + rnd(n, 2) * 0.55f) * grow;
+                    float h = (full ? 0.4f + rnd(n, 2) * tall * 0.3f : 0.3f + rnd(n, 2) * 0.45f) * grow;
                     Vector3f tip = new Vector3f(foot).add(Mth.cos(a) * h * 0.35f, h, Mth.sin(a) * h * 0.35f);
                     crystal(buf, foot, tip, (0.07f + rnd(n, 3) * 0.08f) * (full ? 1.3f : 1f), n, solid);
                 }
-                if (full) {                                                  // the casing itself: see-through ice round the body
-                    float w = wide * 1.15f, top = tall * grow * 1.05f;
-                    Vector3f[] q = {new Vector3f(-w, 0, -w), new Vector3f(w, 0, -w), new Vector3f(w, 0, w), new Vector3f(-w, 0, w)};
-                    int skin = VfxVertexBuffer.withAlpha(0xFFCBE8FF, solid * 0.55f);
-                    for (int f = 0; f < 4; f++) {
-                        Vector3f a0 = new Vector3f(at).add(q[f]), b0 = new Vector3f(at).add(q[(f + 1) % 4]);
-                        buf.quad(ICE[2], VfxBlend.ALPHA, a0, b0, new Vector3f(b0).add(0, top, 0), new Vector3f(a0).add(0, top, 0), 0, 0, 1, 1, skin, skin);
-                    }
+                float case_ = full ? tall * 1.1f : Math.min(0.55f, tall * 0.35f);      // a block of ice up to the head, or round the feet
+                float w = (on != null ? on.getBbWidth() : 0.6f) * (full ? 0.85f : 0.7f);
+                box(buf, at, -w, 0, -w, w, case_ * grow, w, solid);
+                for (int n = 0; n < (full ? 6 : 3); n++) {                             // lumps frozen onto it, so it is not one clean cube
+                    float a = n * 2.399963f, h = case_ * (0.2f + rnd(n, 6) * 0.3f) * grow, y = n < 3 ? 0 : case_ * grow - h * 0.6f, x = Mth.cos(a) * w, z = Mth.sin(a) * w, half = w * 0.42f;
+                    box(buf, at, x - half, y, z - half, x + half, y + h, z + half, solid * 0.9f);
                 }
                 for (int n = 0; n < 8; n++) {                                  // glints and cold air
                     float a = n * 2.4f, up = Mth.frac(rnd(n, 5) + time * 0.02f);

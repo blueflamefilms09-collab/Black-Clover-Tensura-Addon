@@ -43,7 +43,7 @@ public final class HchhMoves {
     private static final int ICE_COLOUR = 0xFFBFE4FF, FIRE_COLOUR = 0xFFFF7A1E;
     private static final ResourceLocation SKATE = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "hchh_skate");
 
-    private record Grip(UUID owner, LivingEntity foe, long until, boolean full, float power) {}
+    private record Grip(UUID owner, LivingEntity foe, long until, boolean full, float power, Vec3 at) {}
     private record Stream(long until, int range, float power, double mastery, ManasSkillInstance inst) {}
     private record Dash(long until, float power, double mastery, ManasSkillInstance inst, Set<UUID> burnt) {}
     private static final Map<UUID, Grip> GRIPS = new HashMap<>();       // by the foe
@@ -149,8 +149,7 @@ public final class HchhMoves {
         int[] feet = {40, 40, 60}, all = {20, 30, 40};
         int ticks = BalanceLaw.controlTicks(foe, boss ? 20 : full ? all[stage(mastery)] : feet[stage(mastery)]);
         if (ticks <= 0) return fail(p, "hchh.shrugs", "It shrugs the frost off.");
-        SkillDamage.hit(p, foe, (full ? 8 : 4) * power, mastery, SkillDamage.Kind.ATTACK, inst);
-        GRIPS.put(foe.getUUID(), new Grip(p.getUUID(), foe, p.level().getGameTime() + ticks, full, power));
+        GRIPS.put(foe.getUUID(), new Grip(p.getUUID(), foe, p.level().getGameTime() + ticks, full, power, foe.position()));
         foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 9), p);
         if (full) foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 9), p);
         pose(p, "grip");
@@ -299,6 +298,7 @@ public final class HchhMoves {
             foe.setTicksFrozen(Math.max(foe.getTicksFrozen(), 60));
             Vec3 v = foe.getDeltaMovement();
             foe.setDeltaMovement(0, Math.min(0, v.y), 0);
+            if (g.full() && foe.position().distanceToSqr(g.at()) > 0.04) foe.teleportTo(g.at().x, g.at().y, g.at().z);   // encased: cannot be walked out of
             if (foe instanceof Mob mob) { mob.getNavigation().stop(); if (g.full()) mob.setTarget(null); }
         }
     }
