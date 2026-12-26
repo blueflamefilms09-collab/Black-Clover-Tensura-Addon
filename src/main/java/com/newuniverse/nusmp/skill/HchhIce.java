@@ -40,6 +40,7 @@ public final class HchhIce extends SavedData {
     private record Spot(ResourceKey<Level> dim, BlockPos pos) {}
     private static final class Ice {
         final UUID owner; final BlockState was, placed; long until; long grow;       // grow > 0: not placed yet
+        BlockState turf;                                                             // grass or mycelium under the block: solid ice kills it
         Ice(UUID owner, BlockState was, BlockState placed, long until, long grow) { this.owner = owner; this.was = was; this.placed = placed; this.until = until; this.grow = grow; }
     }
 
@@ -68,7 +69,10 @@ public final class HchhIce extends SavedData {
         if (mine >= PER_PLAYER) data.ice.values().stream().filter(i -> i.owner.equals(p.getUUID())).findFirst().ifPresent(i -> i.until = 0);   // the oldest melts first
         if (data.ice.size() >= max) return false;
         long now = level.getServer().overworld().getGameTime();
-        data.ice.put(at, new Ice(p.getUUID(), level.getBlockState(pos), state, now + delay + (level.dimensionType().ultraWarm() ? ticks / 2 : ticks), now + Math.max(1, delay)));
+        Ice made = new Ice(p.getUUID(), level.getBlockState(pos), state, now + delay + (level.dimensionType().ultraWarm() ? ticks / 2 : ticks), now + Math.max(1, delay));
+        BlockState below = level.getBlockState(pos.below());
+        if (below.getBlock() instanceof net.minecraft.world.level.block.SpreadingSnowyDirtBlock) made.turf = below;
+        data.ice.put(at, made);
         data.setDirty();
         return true;
     }
@@ -88,7 +92,13 @@ public final class HchhIce extends SavedData {
 
     private void restore(MinecraftServer server, Spot at, Ice i) {
         ServerLevel level = server.getLevel(at.dim());
-        if (level != null && i.grow == 0 && level.getBlockState(at.pos()).is(i.placed.getBlock())) level.setBlock(at.pos(), i.was, 3);
+        if (level == null || i.grow != 0) return;
+        regrow(level, at.pos(), i);
+        if (level.getBlockState(at.pos()).is(i.placed.getBlock())) level.setBlock(at.pos(), i.was, 3);
+    }
+
+    private static void regrow(ServerLevel level, BlockPos pos, Ice i) {
+        if (i.turf != null && level.getBlockState(pos.below()).is(Blocks.DIRT)) level.setBlock(pos.below(), i.turf, 3);
     }
 
     /** A tracked block was broken or blown up: put back what was there, drop nothing. True if it was ours. */
@@ -98,6 +108,7 @@ public final class HchhIce extends SavedData {
         Ice i = data.ice.remove(at);
         if (i == null || i.grow != 0) return false;
         level.levelEvent(2001, pos, net.minecraft.world.level.block.Block.getId(i.placed));
+        regrow(level, pos, i);
         level.setBlock(pos, i.was, 3);
         data.setDirty();
         return true;
@@ -136,6 +147,7 @@ public final class HchhIce extends SavedData {
             c.put("was", NbtUtils.writeBlockState(i.was));
             c.put("placed", NbtUtils.writeBlockState(i.placed));
             c.putLong("until", i.until);
+            if (i.turf != null) c.put("turf", NbtUtils.writeBlockState(i.turf));
             list.add(c);
         });
         tag.put("ice", list);
@@ -147,8 +159,9 @@ public final class HchhIce extends SavedData {
         var blocks = lookup.lookupOrThrow(Registries.BLOCK);
         for (Tag t : tag.getList("ice", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
-            data.ice.put(new Spot(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(c.getString("dim"))), BlockPos.of(c.getLong("pos"))),
-                    new Ice(c.getUUID("owner"), NbtUtils.readBlockState(blocks, c.getCompound("was")), NbtUtils.readBlockState(blocks, c.getCompound("placed")), c.getLong("until"), 0));
+            Ice saved = new Ice(c.getUUID("owner"), NbtUtils.readBlockState(blocks, c.getCompound("was")), NbtUtils.readBlockState(blocks, c.getCompound("placed")), c.getLong("until"), 0);
+            if (c.contains("turf")) saved.turf = NbtUtils.readBlockState(blocks, c.getCompound("turf"));
+            data.ice.put(new Spot(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(c.getString("dim"))), BlockPos.of(c.getLong("pos"))), saved);
         }
         return data;
     }
