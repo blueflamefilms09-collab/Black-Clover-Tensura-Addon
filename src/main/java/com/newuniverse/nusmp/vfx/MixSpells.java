@@ -32,10 +32,6 @@ public final class MixSpells {
             CHAIN;Chained;Lash;Net;LINE;7;8
             BRIAR;Thorned;Lash;Garden;LINE;7;4
             SOUL_CORPSE;Deathless;Shade;Grave;SPOT;11;5
-            """;
-
-    /** Drawn, but not cast by any book yet: the owner looks at them first (/anime_multiverse grimoire mix shows them). A line that is approved moves up into TABLE. */
-    private static final String PROPOSED = """
             EXPLOSION;Volatile;Shot;Minefield;SPOT;11;5
             MAGMA;Molten;Bolt;Pool;SPOT;11;6
             MERCURY;Silver;Spear;Rain;LINE;10;1
@@ -130,11 +126,9 @@ public final class MixSpells {
             """;
 
     private static final Map<String, Words> ALL = new HashMap<>();
-    private static final java.util.Set<String> CAST = new java.util.HashSet<>();
 
     static {
-        for (String row : TABLE.strip().split("\n")) CAST.add(row.strip().split(";")[0]);
-        for (String row : (TABLE + PROPOSED).strip().split("\n")) {
+        for (String row : TABLE.strip().split("\n")) {
             String[] f = row.strip().split(";");
             ALL.put(f[0], new Words(f[1], f[2], f[3], Reach.valueOf(f[4]), Integer.parseInt(f[5]), Integer.parseInt(f[6])));
         }
@@ -142,14 +136,8 @@ public final class MixSpells {
 
     public static java.util.Set<String> magics() { return ALL.keySet(); }
 
-    /** the magics whose named spells the owner has approved: only these are cast by a mixed grimoire */
-    public static java.util.Set<String> approved() { return java.util.Collections.unmodifiableSet(CAST); }
-
-    /** Does a book with these two magics cast its named spells? */
-    public static boolean has(String a, String b) { return CAST.contains(a) && CAST.contains(b); }
-
-    /** Are the named spells of this pair drawn, approved or not? */
-    public static boolean drawn(String a, String b) { return b != null && ALL.containsKey(a) && ALL.containsKey(b); }
+    /** Do these two magics have named spells? (No for one magic alone.) */
+    public static boolean has(String a, String b) { return b != null && ALL.containsKey(a) && ALL.containsKey(b); }
 
     /** Does the first magic give the idea of this spell? 0 = the first one's attack, 1 = the second one's, 2 = the area of the one with the clearer shape. */
     public static boolean firstLeads(String a, String b, int slot) {

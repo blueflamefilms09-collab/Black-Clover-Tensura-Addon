@@ -209,16 +209,15 @@ The owner about slice 12: eyelids clip, fire and ice do not look like it, "why d
 - **Open for the owner:** should other opposites never mix either (Light and Dark give Illusion Magic today)?
 - **Not checked:** in a running game, shader packs, many players.
 
-## Slice 14: named spells for the other 91 magics (2026-12-26) - DRAWN, NOT SWITCHED ON until the owner has seen them
-With slice 13 the named spells cover 14 magics; these are the rest, so every mix of the 105 would have three spells with a name and a look of its own. Previews: `previews/slice15_91_attacks.jpg`, `slice15_91_areas.jpg`.
-- **NEW, off for players:** a row for each of the 91 in `vfx/MixSpells.PROPOSED` (names and ideas from the owner's pack, `generator/genomes.tsv`) and a look in `vfx/client/layer/BornMagicForms.java`. A magic is what it is made of (fire, gas, liquid, lava, clear stone, rope, light, thing) plus one of 14 ways to attack and 11 ways to fill an area; what makes it that magic is drawn for it: grass blocks, chessmen, dice, cakes and bread, bells, notes and a drum, mushrooms, a stone circle, soldiers, sheep, doors of dark, plates with runes, panes of memory. Three grey tiles more in `particle/mix_stuff.png` (17 -> 20 KB).
-- **To switch on (after the owner's yes):** move the rows of `PROPOSED` to `TABLE`. Nothing else: names on the pages, casting, damage timing and the self-test `magic.mixed_named` follow. One magic at a time is possible.
-- **REPLACED:** nothing yet. When on: the lance, orb, nova ... forms of every pair, as in slice 13; `wizard.namedMixedSpells = false` brings them back.
+## Slice 14: named spells for the other 91 magics (2026-12-26) - ON (owner, after seeing the pictures and the film: "Switch on all 91")
+With slice 13 the named spells cover 14 magics; these are the rest, so every mix of the 105 has three spells with a name and a look of its own. Previews: `previews/slice15_91_attacks.jpg`, `slice15_91_areas.jpg`.
+- **NEW, on:** a row for each of the 91 in `vfx/MixSpells.TABLE` (names and ideas from the owner's pack, `generator/genomes.tsv`) and a look in `vfx/client/layer/BornMagicForms.java`. A magic is what it is made of (fire, gas, liquid, lava, clear stone, rope, light, thing) plus one of 14 ways to attack and 11 ways to fill an area; what makes it that magic is drawn for it: grass blocks, chessmen, dice, cakes and bread, bells, notes and a drum, mushrooms, a stone circle, soldiers, sheep, doors of dark, plates with runes, panes of memory. Three grey tiles more in `particle/mix_stuff.png` (17 -> 20 KB).
+- **REPLACED:** the lance, orb, nova, wave, rain and spiral of every mix that slice 13 did not reach. Only a book with one magic (its Signature Spell) casts those now. SERVER setting `wizard.namedMixedSpells = false` brings them back for all. Mixed books players already have change too; how a spell hits follows its new form.
 - **KEPT:** the 14, the six old forms, damage, cost, cooldown. Time Magic's own files are untouched.
-- **Admin:** `/anime_multiverse grimoire mix <player> <magic> <magic>` now plays and names the spells of any two magics, and says when a pair is not switched on for players.
+- **Admin:** `/anime_multiverse grimoire mix <player> <magic> <magic>` now plays and names the spells of any two magics.
 - **Looked at:** each of the 91 as the leading magic with two or three partners and as the second magic with an attack and an area, one picture each. Not all 5,460 pairs.
 - **Cost, worst case:** same hard cap, 1,200 faces for one effect; measured with the costliest partner (Chain) the areas reach at most 1,176 and the attacks 987. One effect packet per cast, no entity, no new packet, same range and budget rules. Jar + 40 KB at most.
-- **Test:** `MixPartsTest`: all 105 have a row, a look and three different names per pair; none of the 91 is cast before it is approved.
+- **Test:** `MixPartsTest`: all 105 have a row, a look and three different names per pair. Self-test `magic.mixed_named` casts all three spells of each of the 105 at a foe on a real server (315 casts).
 - **Not checked:** in a running game, shader packs, many players.
 
 ## Survey: existing spells whose effect does not fit their name (2026-12-26, from reading the code, nothing changed)

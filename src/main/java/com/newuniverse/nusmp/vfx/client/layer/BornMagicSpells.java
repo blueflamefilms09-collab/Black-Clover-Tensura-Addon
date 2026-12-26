@@ -330,7 +330,7 @@ class BornMagicSpells extends BornMagicSolid {
 
     /** Is this a named spell of a mixed book? The server chooses that (wizard.namedMixedSpells), so visual.solidMixes does not matter here. */
     static boolean is(VfxInstance inst) { return inst.shape.ordinal() >= com.newuniverse.nusmp.vfx.VfxShape.MIX_BEAM.ordinal() && inst.shape.ordinal() <= com.newuniverse.nusmp.vfx.VfxShape.MIX_RAIN.ordinal() && (inst.seed & MixParts.NAMED) != 0 && MixParts.of(inst.seed, 0) != null && MixParts.of(inst.seed, 1) != null
-            && com.newuniverse.nusmp.vfx.MixSpells.drawn(MixParts.of(inst.seed, 0).id(), MixParts.of(inst.seed, 1).id()); }
+            && com.newuniverse.nusmp.vfx.MixSpells.has(MixParts.of(inst.seed, 0).id(), MixParts.of(inst.seed, 1).id()); }
 
     // ---------------------------------------------------------------- the spells. a = whose idea, b = what it is made of or wears
     void named(VfxInstance inst, VfxRenderContext c, VfxVertexBuffer b) {
