@@ -267,14 +267,18 @@ Owner (typed): "Put them in the mod". The looks are those of slices 16 to 18 wit
 - **Changed after looking at the real game (day and night):** the far half of a numeral ribbon showed through the near one; daylight drowned the clock hands (light behind them -> a darker fan); the splinters of the Trinity Seal were plain white against the sky -> gold glass; numerals on your own arm stood on their head; the Sealing Barrier hid its caster behind giant chains and a padlock bigger than they are -> `SealFlow.ward`: three chains turn wide round the caster, low rune band, eyes free (1769 faces). The ribbon of Chrono Stasis could be seen edge-on as one flat band -> it leans towards whoever looks, so it is an open ring from every side (owner's yes, 2026-12-26). Pictures: `previews/slice19_time.jpg`, `slice19_seal.jpg`, `slice19_mixed.jpg`.
 - **Not done:** real enemy projectiles are still removed at once under the clock (no hang and fly back); the small cast orbit of Sealing; the attacks (not areas) of the three pairs; all other magics (paused on the owner's word).
 
-## Slice 20 (DRAFT, not in the game yet): the effects of all magics, group 1
+## Slice 20: the effects of all magics, group 1 (Chain, Dark, Lightning, Mercury, Crystal), IN THE MOD (2026-12-26)
 
-Owner: "get all magic vfx effect and stuff done first". Group 1 = Chain, Dark, Lightning, Mercury, Crystal. Each magic gets three drawings (attack, area, impact) that its spells already ask for.
-The drawings wait for the owner's yes. **Nothing calls them yet**: `ChainFlow`, `DarkFlow`, `LightningFlow`, `MercuryFlow`, `CrystalFlow` (`vfx/client/flow`, on `FlowTrio` and `FlowSolids`).
+Owner: "get all magic vfx effect and stuff done first", and after the old / new sheets and the film (typed): "Put them in the mod".
 
-- NEW (drafts): the 15 drawings above, and three ends for a chain: snake heads (Pitless Viper), iron ball (Heavy Chain), heavy point (Scorpio Chain).
-- REPLACED: nothing yet. When approved, the old three shapes of each magic stay behind `flowingMagic = false`.
-- KEPT: colours, sizes, lengths, damage and costs.
-- Cost: most faces at once 2127 (Chain area) before the change to the thinner far version; the limit is 2600. No pictures added, so the jar does not grow.
-- Previews, old next to new: `previews/slice20_{chain,chain_special,dark,lightning,mercury,crystal}.jpg`. They come from the preview tool, not from the game.
-- Not done: hooking them up, the test at every size and distance, pictures in the game.
+- **NEW, on:** `ChainFlow`, `DarkFlow`, `LightningFlow`, `MercuryFlow`, `CrystalFlow` (three drawings each: attack, area, impact; `vfx/client/flow`, on `FlowTrio` and `FlowSolids`), `FlowTrios` (which shape, which colours, how large, what stays), hooked up in `FlowDraw`. Three ends for a chain: snake heads (Pitless Viper), iron ball (Heavy Chain), heavy point (Scorpio Chain); the kind travels in the seed of the effect, no new packet.
+- **NEW, admin:** `/anime_multiverse grimoire show <player> <magic> <page>` casts any page of any magic at once, without grimoire, cost, cooldown or learning (it is the real spell: it hits). `/anime_multiverse vfx <chain_fx1 .. crystal_fx3> [power]` puts areas and impacts on the spot you look at.
+- **REPLACED on screen (`visual.flowingMagic` off = back at once, the old code is untouched):** `CHAIN_FX1-3`, `DARKFX_CAST/ZONE/BURST`, `LIGHTNINGFX_CAST/ZONE/BURST`, `MERCURY_FX1-3`, `CRYSTAL_FX1-3`, in the colour of their grimoire, without a colour, or in the colours of Revchi (chain) and Mars (crystal). The flat flipbook over dark and lightning impacts is left out with the new look, and so is the separate spear body of the mercury spells (the new spear is the body; the Silver Blade keeps its sword).
+- **KEPT:** every damage number, cost, range, cooldown and hit time. Gold, pink, white and green chains or bolts of weapons, relics and other characters. Gloom Cloak (an attack shape worn as a cloak).
+- **Changed on the server (looks only):** a lingering field (`ElementBook.field`) whose area stands sends its picture once for the whole time in its true radius, not again at every pulse (it would be built up twice a second). Fewer packets than before. The warning of Crystal's falling strike is as wide as the strike.
+- **Things that last:** a chain that holds somebody flies at once and then stays tight; Chain Armament and Crystal Armor stay on the body until they end.
+- **Lightning is blue** as in the approved pictures. The Lightning grimoire's own colour is yellow, so its spells were yellow in the game before.
+- **Cost, worst case, faces (first of a kind / the next ones / the rest):** chain attack 1382 / 1371 / 128, area 2253 / 2240 / 910, impact 1561 / 1545 / 519; dark 328 / 1160 / 574 at most; lightning 792 / 2081 / 890; mercury 705 / 1310 / 1366; crystal 176 / 1046 / 404. Hard cap 2600 per effect. "The next ones" are the 2nd to 5th attack and the 2nd and 3rd area or impact; 40 percent of the detail beyond 32 blocks, 20 percent beyond 64. No entity, no new packet, no allocation per frame in the drawing.
+- **Size of the jar:** no picture added.
+- **Tests:** `FlowSpellsTest` (all sizes, lengths and times the books send). Game pictures: commit tokens `[clientshot] [shot-trio]` (`client/debug/TrioShots`): from the side, beside the older looks, at night, and real pages from the caster's own eyes.
+- Previews (tool, old next to new): `previews/slice20_{chain,chain_special,dark,lightning,mercury,crystal}.jpg`.

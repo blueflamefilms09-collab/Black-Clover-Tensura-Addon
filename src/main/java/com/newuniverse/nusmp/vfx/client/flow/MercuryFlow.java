@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.flow;
 
+import com.newuniverse.nusmp.vfx.SolidSpells;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 
 import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
@@ -22,7 +23,7 @@ final class MercuryFlow implements FlowTrio {
         float form = Math.min(3, 0.2f * dur), arrive = 0.66f * dur, go = clamp((t - form) / (arrive - form)), h = t - arrive, l = Math.min(2.3f * p, 0.7f * L + 0.4f), head = Math.max(0.3f * p, L * go);
         if (t < form) { float k = smooth(t / form); for (int i = 0; i < 6; i++) { float q = 0.8f * p * (1 - k); drop(m, way(i, 6, 0) * q, way(i, 6, 1) * q, way(i, 6, 2) * q, -way(i, 6, 0) * 0.2f, -way(i, 6, 1) * 0.2f, -way(i, 6, 2) * 0.2f, 0.09f * p, 1); } drop(m, 0, 0, 0, 0.1f, 0, 0, 0.20f * p * k + 0.02f, 1); return; }
         if (h < 0) {
-            float pull = smooth((t - form) / 3), len = l * (0.25f + 0.75f * pull); spear(m, head - len, 0, 0, len, 0, 0, 0.23f * p, 1 - pull, t, 1);
+            float pull = smooth((t - form) / 3), len = l * (0.25f + 0.75f * pull); if (kind != SolidSpells.MERCURY_BLADE) spear(m, head - len, 0, 0, len, 0, 0, 0.23f * p, 1 - pull, t, 1);
             m.sprite(SPARK, true, head, 0, 0, 0.16f * p, t * 0.3f, GLINT);
         }
         int n = m.some(11, 4);

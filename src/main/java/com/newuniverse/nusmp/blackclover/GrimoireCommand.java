@@ -37,6 +37,12 @@ public final class GrimoireCommand {
         return 1;
     }
 
+    /** The grimoire of a magic, by its name ("chain"), or null. */
+    private static com.newuniverse.nusmp.book.GrimoireBook bookOf(String magic) {
+        for (var h : NUSkills.BOOKS) if (h.getId().getPath().equalsIgnoreCase("book_" + magic)) return h.get();
+        return null;
+    }
+
     public static void register(RegisterCommandsEvent event) {
         // Players: accept a devil contract (only while holding a Devil Contract).
         event.getDispatcher().register(Commands.literal("devilpact").then(Commands.literal("accept")
@@ -168,6 +174,26 @@ public final class GrimoireCommand {
                                                     com.newuniverse.nusmp.book.SignatureSpell.show(EntityArgument.getPlayer(ctx, "player"), m[0], m[1]);
                                                     ctx.getSource().sendSuccess(() -> Component.literal("Showing " + m[0].word + " + " + m[1].word + (com.newuniverse.nusmp.vfx.MixSpells.has(m[0].name(), m[1].name()) ? ": " + String.join(", ", com.newuniverse.nusmp.vfx.MixSpells.name(m[0].name(), m[1].name(), 0), com.newuniverse.nusmp.vfx.MixSpells.name(m[0].name(), m[1].name(), 1), com.newuniverse.nusmp.vfx.MixSpells.name(m[0].name(), m[1].name(), 2)) + ", then the six old forms" : "") + " (visual.solidMixes in anime_multiverse/grimoire-client.toml chooses the 3D look of the old forms)" + (com.newuniverse.nusmp.wizard.MagicFlavors.neverMix(m[0], m[1]) ? ". Fire and water: no player is given this mix (wizard.fireAndWaterNeverMix)" : "")), false);
                                                     return 1;
+                                                })))))
+                        .then(Commands.literal("show").then(Commands.argument("player", EntityArgument.player())                       // casts any page of any magic at once: no grimoire, cost, cooldown or learning. It is the real spell: it hits
+                                .then(Commands.argument("magic", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(MagicType.values()).map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                        .then(Commands.argument("page", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                                .suggests((c, b) -> { var k = bookOf(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "magic")); for (int m = 0; k != null && m < k.familyCount(); m++) b.suggest(k.page(m).id()); return b.buildFuture(); })
+                                                .executes(ctx -> {
+                                                    ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
+                                                    String page = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "page");
+                                                    var k = bookOf(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "magic"));
+                                                    for (int m = 0; k != null && m < k.familyCount(); m++) {
+                                                        var pg = k.page(m);
+                                                        if (!pg.id().equalsIgnoreCase(page)) continue;
+                                                        final int mode = m;
+                                                        boolean ok = com.newuniverse.nusmp.core.magic.profile.SafeCast.run(k.magicId(), p.level().getGameTime(), p, () -> pg.cast().cast(k, k.createDefaultInstance(), p, mode));
+                                                        ctx.getSource().sendSuccess(() -> Component.literal((ok ? "Showing " : "Nothing to aim at for ") + pg.name()), false);
+                                                        return ok ? 1 : 0;
+                                                    }
+                                                    ctx.getSource().sendFailure(Component.literal("No such magic or page."));
+                                                    return 0;
                                                 })))))
                         .then(Commands.literal("turn").then(Commands.argument("player", EntityArgument.player())                       // opens a floating grimoire at a spell, to look at its pages; unlocks nothing
                                 .then(Commands.argument("page", com.mojang.brigadier.arguments.StringArgumentType.word())

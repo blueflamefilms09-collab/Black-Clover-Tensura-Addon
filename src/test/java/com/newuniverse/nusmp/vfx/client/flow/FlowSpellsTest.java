@@ -58,6 +58,60 @@ class FlowSpellsTest {
         assertTrue(most(FlowSpells.STASIS, 0.2f) <= 420, "sixteen balls at once (Grigora)");
     }
 
+    /** Ticks, power, length: what the books, their fifteen new pages and the bosses send, from the smallest to the largest. */
+    private static final float[][] CASTS = {{8, 0.9f, 3.6f}, {6, 1.6f, 9}, {14, 0.6f, 20}, {12, 1.6f, 6.5f}, {24, 0.9f, 38}, {60, 1, 12}, {160, 1, 16}, {14, 2, 22}, {8, 0.6f, 0.4f}};
+    private static final float[][] ZONES = {{24, 2.2f, 0}, {60, 5, 0}, {100, 8, 0}, {400, 0.7f, 0}, {76, 12, 0}};
+    private static final float[][] BURSTS = {{10, 0.2f, 0}, {20, 0.8f, 0}, {30, 2, 0}, {24, 1.3f, 0}, {400, 1, 0}, {40, 3, 0}};
+
+    private static int mostTrio(int id, float detail) {
+        MagicMesh m = new MagicMesh();
+        int most = 0;
+        for (float[] w : id % 3 == 0 ? CASTS : id % 3 == 1 ? ZONES : BURSTS) for (int kind = 0; kind < (id == 0 ? 4 : 1); kind++) for (float[] e : EYES) {
+            int here = 0;
+            float l = (float) Math.sqrt(e[0] * e[0] + e[2] * e[2]), size = FlowTrios.size(id, w[1], w[0], w[2]);
+            for (float t = 0; t < w[0]; t += w[0] > 100 ? 3.1f : 0.6f) {
+                m.begin(e[0], e[1], e[2], e[2] / l, 0, -e[0] / l, 0, 1, 0, 1, detail);
+                FlowTrios.draw(m, id, t, w[0], w[2], size, kind);
+                here = Math.max(here, m.quads());
+                for (int i = 0; i < m.quads() * 12; i++) if (!(Math.abs(m.pos[i]) < 200)) throw new AssertionError(id + " at " + t + ": " + m.pos[i]);
+            }
+            assertTrue(here > 10, id + " shows something in " + w[0] + " ticks");
+            most = Math.max(most, here);
+        }
+        return most;
+    }
+
+    @Test
+    void wholeMagicsStayUnderTheLimit() {
+        StringBuilder all = new StringBuilder();
+        for (int id = 0; id < FlowTrios.COUNT; id++) {
+            int first = mostTrio(id, 1), next = mostTrio(id, 0.5f), crowd = mostTrio(id, 0.2f);
+            all.append(id).append(' ').append(first).append(' ').append(next).append(' ').append(crowd).append('\n');
+            assertTrue(first < MagicMesh.MAX_QUADS, all.toString());
+            assertTrue(crowd <= 1000, all.toString());
+        }
+        System.out.print(all);
+    }
+
+    @Test
+    void aWholeMagicKeepsToItsOwnColours() {
+        int[] books = {0xFFC0C8E0, 0xFF5B3A8A, 0xFFFFE14A, 0xFFC8E8FF, 0xFFA0E0FF};
+        for (int id = 0; id < FlowTrios.COUNT; id++) {
+            assertTrue(FlowTrios.takes(id, 0, false) && FlowTrios.takes(id, books[id / 3], false), "its book: " + id);
+            assertEquals(id % 3 != FlowTrios.CAST, FlowTrios.takes(id, 0, true), "worn: " + id);
+            assertTrue(!FlowTrios.takes(id, 0xFFD94A8C, false), "a pink chain keeps its look: " + id);
+        }
+        assertEquals(FlowTrios.COUNT, java.util.Arrays.stream(com.newuniverse.nusmp.vfx.VfxShape.values()).mapToInt(FlowTrios::of).filter(i -> i >= 0).distinct().count());
+    }
+
+    /** A chain that holds somebody for eight seconds flies at once and is still there at the end. */
+    @Test
+    void whatHoldsStays() {
+        MagicMesh m = new MagicMesh();
+        for (float t : new float[]{30, 80, 150}) { m.begin(6, 4, 11, 1, 0, 0, 0, 1, 0, 1, 1); FlowTrios.draw(m, 0, t, 160, 12, 1, 0); assertTrue(m.quads() > 300, "the chain at " + t); }
+        for (float t : new float[]{40, 200, 390}) { m.begin(6, 4, 11, 1, 0, 0, 0, 1, 0, 1, 1); FlowTrios.draw(m, 2, t, 400, 0, 1, 0); assertTrue(m.quads() > 300, "the chain coat at " + t); }
+    }
+
     @Test
     void onlyTheThreeApprovedPairs() {
         assertEquals(FlowSpells.STARFALL, FlowSpells.mixed("STAR", "FLAME"));
@@ -71,7 +125,7 @@ class FlowSpellsTest {
     void picturesAndSwitch() throws Exception {
         for (int i = MagicMesh.SIGIL_STAR; i <= MagicMesh.RUNES_SEAL; i++) assertTrue(Files.exists(Path.of("src/main/resources/assets/anime_multiverse/textures/particle/" + MagicMesh.NAMES[i] + ".png")), MagicMesh.NAMES[i]);
         String layers = "src/main/java/com/newuniverse/nusmp/vfx/client/layer/";
-        for (String l : new String[]{"TimeMagicLayer", "ArcaneSpellLayer", "BornMagicLayer"}) assertTrue(Files.readString(Path.of(layers + l + ".java")).contains("if (FlowDraw.render(inst, ctx, buf)) return;"), l + " asks visual.flowingMagic first and keeps its older look");
+        for (String l : new String[]{"TimeMagicLayer", "ArcaneSpellLayer", "BornMagicLayer", "ChainLayer", "DarkFxLayer", "LightningFxLayer", "MercuryLayer", "CrystalLayer"}) assertTrue(Files.readString(Path.of(layers + l + ".java")).contains("if (FlowDraw.render(inst, ctx, buf)) return;"), l + " asks visual.flowingMagic first and keeps its older look");
         assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/grimoire/GrimoireRevampConfig.java")).contains("define(\"flowingMagic\", true)"));
     }
 }

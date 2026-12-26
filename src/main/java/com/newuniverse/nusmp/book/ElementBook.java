@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.book;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.blackclover.TimeStop;
+import com.newuniverse.nusmp.vfx.SolidSpells;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import com.newuniverse.nusmp.prop.MagicProps;
@@ -181,10 +182,14 @@ public class ElementBook extends GrimoireBook {
             double r = radius * size(i, p);
             b.castCircle(p, 1f);
             b.vfx(p, VfxShape.MAGIC_CIRCLE, c.add(0, 0.05, 0), c.add(0, 1, 0), ticks, (float) r / 1.6f);
+            boolean stands = SolidSpells.stands(shape);
+            float wide = (float) (shape == VfxShape.MERCURY_FX2 ? r / 1.5 : r);            // mercury reads two thirds of the radius
+            if (stands && atAim) b.vfx(p, shape, c, c.add(0, 1, 0), ticks, wide);
+            else if (stands) VfxSpawn.sendFollowing(p.serverLevel(), shape, p, p.position().add(0, 1, 0), b.color, ticks, wide);
             SpellRuntime.zone(p.serverLevel(), ticks, interval, age -> {
                 Vec3 at = atAim ? c : p.position();
                 for (LivingEntity t : around(p, at, r)) { b.hurt(i, p, t, mode, dmg); rider.apply(t, p); }
-                b.vfx(p, shape, at, at.add(0, 1, 0), Math.max(10, interval + 6), (float) r / 3f);
+                if (!stands) b.vfx(p, shape, at, at.add(0, 1, 0), Math.max(10, interval + 6), (float) r / 3f);
             });
             return true;
         };

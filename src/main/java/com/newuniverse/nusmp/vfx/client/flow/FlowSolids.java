@@ -39,7 +39,7 @@ final class FlowSolids {
     static void chain(MagicMesh m, int n, float s, int most, int dark, int light, int shine, float run, float hot, float left) {
         float all = 0; for (int i = 1; i < n; i++) all += len(X[i] - X[i - 1], Y[i] - Y[i - 1], Z[i] - Z[i - 1]);
         if (all < 0.05f || left < 0.03f) return;
-        if (m.some(100, 20) < 55) { for (int i = 0; i < n; i++) m.point(X[i], Y[i], Z[i], 0.075f * s, alpha(light, left)); m.ribbon(CHAIN, false, Math.round(all / (0.225f * s)), 0); return; }
+        if (m.some(100, 20) < 45) { for (int i = 0; i < n; i++) m.point(X[i], Y[i], Z[i], 0.075f * s, alpha(light, left)); m.ribbon(CHAIN, false, Math.round(all / (0.225f * s)), 0); return; }
         s = Math.max(s, all / (0.215f * most));
         float pitch = 0.215f * s, need = pitch * 0.5f, walked = 0; int k = 0;
         for (int i = 1; i < n; i++) {

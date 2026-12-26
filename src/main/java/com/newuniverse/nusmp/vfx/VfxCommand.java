@@ -40,6 +40,8 @@ public final class VfxCommand {
             case TIME_ACCEL -> { VfxSpawn.sendFollowing(player.serverLevel(), shape, player, player.position().add(0, 1, 0), 0, 0, power); return 1; }
             case SEAL_CHAINS -> { VfxSpawn.send(player.serverLevel(), shape, target.add(0, 0.9, 0), target, 0, 0, power); return 1; }      // Sealing Magic: on the spot you look at, as on a target there
             case SEAL_TRINITY -> { VfxSpawn.send(player.serverLevel(), shape, target.add(0, 0.9, 0), target, 0, 0, 1.13f * power); return 1; }
+            case CHAIN_FX2, DARKFX_ZONE, LIGHTNINGFX_ZONE, CRYSTAL_FX2, MERCURY_FX2 -> { VfxSpawn.send(player.serverLevel(), shape, target, target.add(0, 1, 0), 0, 80, (shape == VfxShape.MERCURY_FX2 ? 2.4f : 3.5f) * power); return 1; }      // areas: 3.5 blocks where you look
+            case CHAIN_FX3, DARKFX_BURST, LIGHTNINGFX_BURST, CRYSTAL_FX3, MERCURY_FX3 -> { VfxSpawn.send(player.serverLevel(), shape, target.add(0, 1, 0), target.add(0, 1, 0), 0, 26, power); return 1; }
             // elements: travelling spells go from in front of you to where you look; ground spells sit where you look
             case FIRE_LION, FIRE_SPEAR, WATER_DRAGON, WIND_GALE -> { VfxSpawn.send(player.serverLevel(), shape, eye.add(player.getLookAngle().scale(1.5)), target, 0, 0, power); return 1; }
             case FIRE_PILLAR, FIRE_BURST, WATER_BURST -> { VfxSpawn.send(player.serverLevel(), shape, target, target.add(0, 1, 0), 0, 0, power); return 1; }

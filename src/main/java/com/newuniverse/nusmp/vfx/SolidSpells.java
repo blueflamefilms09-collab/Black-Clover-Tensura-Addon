@@ -28,11 +28,19 @@ public final class SolidSpells {
 
     private static volatile boolean flowing = true;
 
-    /** {@code visual.flowingMagic}: Time Magic, Sealing Magic and three named mixed spells as flowing magic (client.flow). */
+    /** {@code visual.flowingMagic}: Time, Sealing, Chain, Dark, Lightning, Mercury and Crystal Magic and three named mixed spells as flowing magic (client.flow). */
     public static boolean flowing() { return flowing; }
 
     /** Written by the client config only. */
     public static void setFlowing(boolean value) { flowing = value; }
+
+    /** What hangs at the end of a chain: sent as the seed of CHAIN_FX1 (a random seed is never this small). */
+    public static final int CHAIN_VIPER = 1, CHAIN_BALL = 2, CHAIN_DART = 3;
+    /** Seed of MERCURY_FX1: the body that flies is a Silver Blade of its own, only its liquid tail is drawn. */
+    public static final int MERCURY_BLADE = 1;
+
+    /** An area that is built up once and stands: a field sends it once for its whole time, not again at every pulse. */
+    public static boolean stands(VfxShape s) { return s == CHAIN_FX2 || s == DARKFX_ZONE || s == LIGHTNINGFX_ZONE || s == MERCURY_FX2 || s == CRYSTAL_FX2; }
 
     /** One flat piece of before. at: 0 = a line from -> to, 1 = standing at from, 2 = standing at to. ticks 0 = as long as the new shape. power below 0 = that many times the new shape's. color 0 = the new shape's. */
     public record Old(VfxShape shape, int at, int ticks, float power, int color) {}

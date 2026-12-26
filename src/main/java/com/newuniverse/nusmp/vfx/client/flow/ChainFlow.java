@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.flow;
 
+import com.newuniverse.nusmp.vfx.SolidSpells;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 
 import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
@@ -10,10 +11,10 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 final class ChainFlow implements FlowTrio {
     private static final int DARK = 0xFF1B1E27, STEEL = 0xFF8A93A6, SHINE = 0xFFFFFFFF, GLOW = 0xFFB4C8FF, IRON = 0xFF14161D, GREY = 0xFF5A6070, SMOKY = 0xFF8D93A3;
     /** What hangs at the end. */
-    static final int BLADE = 0, VIPER = 1, BALL = 2, DART = 3;
+    static final int BLADE = 0, VIPER = SolidSpells.CHAIN_VIPER, BALL = SolidSpells.CHAIN_BALL, DART = SolidSpells.CHAIN_DART;
 
     @Override public void cast(MagicMesh m, float t, float dur, float L, float p, int kind) {
-        int many = kind == VIPER ? 4 : kind == BLADE ? 3 : 1;
+        int many = kind == VIPER ? 2 : kind == BLADE && p > 0.95f ? 3 : 1;                 // the viper strikes from five sides, a volley of kunai is five chains
         float arrive = 0.6f * dur, go = clamp(t / arrive); go = go * (1.6f - 0.6f * go);
         float left = 1 - smooth((t - dur * 0.84f) / (dur * 0.16f)), h = t - arrive, taut = smooth(h / (0.12f * dur)), size = (kind == BALL ? 1.25f : kind == DART ? 1.7f : kind == VIPER ? 1.35f : many == 3 ? 1.3f : 1.5f) * p;
         if (left <= 0) return;
