@@ -24,6 +24,7 @@ final class JudgementBeam {
         blade(m, t, by, bz, dy, dz, len, w, th);
         if (t > 28) sparks(m, t);
         float hilt = 1 - smooth((t - 40) / 12);
+        if (t < 52) guard(m, t, by, bz, dy, dz, up, d, hilt);
         m.light(0, by, bz, (1.6f + 1.2f * d) * hilt * up, SUN, 0.75f * hilt);
     }
 
@@ -53,6 +54,20 @@ final class JudgementBeam {
         if (dy > 0.9f) m.sprite(SPARK, true, 0, by + dy * len, bz + dz * len, 1.3f, 0, alpha(PALE, clamp(t / 6)));
     }
 
+    /** The hilt: the sigil of the dawn stands across the blade, and two horns of sunfire sweep from it towards the point. */
+    private static void guard(MagicMesh m, float t, float by, float bz, float dy, float dz, float up, float d, float hilt) {
+        float g = (1 + 0.75f * d) * up, a = hilt * up, uy = dz, uz = -dy;                              // u: up from the flat of the blade
+        m.sigil(SIGIL_DAWN, 0, by, bz, 0, dy, dz, 1.75f * g, t * 0.05f, 0.35f, clamp(t / 9), clamp((t - 40) / 12), alpha(SUN, a), alpha(PALE, a));
+        for (int s = -1; s <= 1; s += 2) for (int k = 0; k < 4; k++) {
+            float beat = 1 + 0.08f * sin(t * 0.7f + s + k * 1.7f), wide = k == 0 ? 0.62f : k == 1 ? 0.4f : k == 2 ? 0.2f : 0.09f;
+            for (int q = 0, n = m.some(10, 6); q <= n; q++) {
+                float f = q / (float) n, x = s * g * (0.25f + 2.9f * sin(1.5f * f)), along = g * (-0.75f * sin(3.1416f * f * 0.8f) + 2.1f * f * f), lift = g * 0.12f * sin(f * 9 - t * 0.5f + k) * f;
+                m.point(x, by + dy * along + uy * lift, bz + dz * along + uz * lift, g * wide * beat * (1 - f * f * 0.93f) * (0.45f + 0.55f * smooth(f * 5)), alpha(k == 0 ? ORANGE : k == 1 ? SUN : k == 2 ? PALE : WHITE, a * (k == 0 ? 0.6f : 0.8f)));
+            }
+            m.ribbon(k < 2 ? FLAME : k == 2 ? STREAK : SOFT, true, k == 3 ? 0 : 1.3f, k == 3 ? 0.5f : -t * (0.05f + 0.02f * k));
+        }
+    }
+
     private static void gather(MagicMesh m, float t, float by, float bz, float len) {
         float on = span(t, 0, 4, 11, 15);
         for (int i = 0; i < 12; i++) {
@@ -71,7 +86,7 @@ final class JudgementBeam {
                 float s = Math.max(13, Math.min(t, 20) - 0.42f * (10 - q)), d = fall(s), el = 1.5708f * (1 - d), len = 8.5f + (LEN - 10.1f) * d, f = q / 10f;
                 m.point(0, 1.9f * (1 - d) + 0.45f + sin(el) * len * at, 0.9f + 0.7f * d + cos(el) * len * at, len * 0.13f * (0.4f + 0.6f * f), alpha(k == 0 ? ORANGE : k == 1 ? SUN : PALE, on * f * (k == 0 ? 0.95f : 0.8f)));
             }
-            m.ribbon(STREAK, true, 1.1f, t * 0.05f);
+            m.ribbon(FLAME, true, 1.4f, t * 0.05f);
         }
     }
 

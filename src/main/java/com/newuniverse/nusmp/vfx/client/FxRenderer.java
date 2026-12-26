@@ -82,10 +82,21 @@ public final class FxRenderer {
     }
 
     /** The flowing magic of the followers: the texture is a height map. {@code firm}: a solid body with it as its surface. */
-    static ShaderInstance magicShader(boolean firm) {
+    static ShaderInstance magicShader(boolean firm, boolean light) {
         if (magic == null) return GameRenderer.getPositionTexColorShader();
         magic.safeGetUniform("Firm").set(firm ? 1f : 0f);
+        magic.safeGetUniform("Cover").set(light ? cover() : -1f);
         return magic;
+    }
+
+    /** The light batches of the flowing magic are blended (one, 1 - alpha), so that they keep their colour before a bright sky. */
+    static void magicBlend(VfxBlend blend) {
+        if (magic != null && blend == VfxBlend.ADD) RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+    }
+
+    private static float cover() {
+        var level = Minecraft.getInstance().level;
+        return level == null || !level.dimensionType().hasSkyLight() ? 0f : 0.9f * Math.clamp((level.getSkyDarken(1f) - 0.3f) / 0.6f, 0f, 1f);        // getSkyDarken: 0.2 at night, 1 at noon
     }
 
     /** The FX shader standing still: vanilla's position-texture-colour without its cut at a tenth alpha (that one while ours did not load). */

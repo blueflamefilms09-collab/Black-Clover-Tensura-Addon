@@ -52,8 +52,8 @@ public final class KitSelfTests {
     private static Result tree(MinecraftServer server) {
         var level = server.overworld();
         if (!com.newuniverse.nusmp.NUGameRules.followerTrees(level)) return Result.ok("switched off");
-        var foot = level.getSharedSpawnPos().atY(level.getMaxBuildHeight() - 60);
-        if (!level.hasChunksAt(foot.offset(-20, 0, -20), foot.offset(20, 0, 20))) return Result.ok("spawn is not loaded");
+        var foot = level.getSharedSpawnPos().atY(level.getMaxBuildHeight() - 60).offset(20, 0, 20);                       // beside the spot the other tests stand on: they ask for its highest block
+        if (!level.hasChunksAt(foot.offset(-10, 0, -10), foot.offset(10, 0, 10))) return Result.ok("spawn is not loaded");
         var caster = new net.minecraft.world.entity.decoration.ArmorStand(level, foot.getX() + 0.5, foot.getY(), foot.getZ() + 0.5 + 4.2);      // looks along +z, so its back is to the spot
         if (com.newuniverse.nusmp.gacha.FollowerTree.grow(level, caster, 100)) return Result.fail("a tree grew in the air");
         var ground = new java.util.HashMap<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState>();

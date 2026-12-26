@@ -5,6 +5,8 @@
 uniform sampler2D Sampler0;
 uniform vec4 ColorModulator;
 uniform float Firm;
+// light (blended ONE, 1 - alpha): how much of what is behind it gives way. 0 = pure light, for the night; more by day, or it would only turn the bright sky white. Below 0 = an ordinary see-through picture.
+uniform float Cover;
 
 in vec2 texCoord0;
 in vec4 vertexColor;
@@ -20,5 +22,6 @@ void main() {
     }
     vec3 c = pow(max(vertexColor.rgb, vec3(0.02)), vec3(1.7 - 1.35 * min(d * 1.3, 1.0)));
     c = mix(c, vec3(1.0), smoothstep(0.62, 1.0, d) * 0.7 * max(vertexColor.r, max(vertexColor.g, vertexColor.b)));
-    fragColor = vec4(c, smoothstep(0.0, 0.3, d) * min(1.0, 0.35 + left)) * ColorModulator;
+    float a = smoothstep(0.0, 0.3, d) * min(1.0, 0.35 + left);
+    fragColor = (Cover < 0.0 ? vec4(c, a) : vec4(c * a, a * Cover)) * ColorModulator;
 }

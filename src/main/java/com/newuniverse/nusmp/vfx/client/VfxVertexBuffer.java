@@ -305,7 +305,7 @@ public final class VfxVertexBuffer {
             // (a modulator, a disabled blend, a texture bound to unit 0) can reach it; the texture goes through the guard (a missing or opaque flat sprite becomes the generated soft circle).
             ResourceLocation tex = guard(b.texture, b.blend);
             boolean firm = b.blend == VfxBlend.SOLID;
-            RenderSystem.setShader(b.magic ? () -> FxRenderer.magicShader(firm) : b.texture == VfxTextures.GLOW_SOFT ? FxRenderer::softShader : GameRenderer::getPositionTexColorShader);
+            RenderSystem.setShader(b.magic ? () -> FxRenderer.magicShader(firm, b.blend == VfxBlend.ADD) : b.texture == VfxTextures.GLOW_SOFT ? FxRenderer::softShader : GameRenderer::getPositionTexColorShader);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
             RenderSystem.depthMask(firm);
             RenderSystem.disableCull();
@@ -314,6 +314,7 @@ public final class VfxVertexBuffer {
             Minecraft.getInstance().getTextureManager().getTexture(tex).setFilter(!com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false);
             RenderSystem.setShaderTexture(0, tex);
             b.blend.apply();
+            if (b.magic) FxRenderer.magicBlend(b.blend);
             BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
             for (int i = 0; i < b.size; i += 6) {
                 modelView.transformPosition(b.data[i], b.data[i + 1], b.data[i + 2], p);

@@ -124,6 +124,7 @@ public final class FollowerLook {
         @Override
         public void setupAnim(GachaFollowerEntity e, float walk, float speed, float age, float headYaw, float headPitch) {
             super.setupAnim(e, walk, speed, age, headYaw, headPitch);
+            head.zRot = body.xRot = body.zRot = 0f;                                                  // vanilla leaves these as the last follower had them: what is added below would pile up
             rightArm.y = leftArm.y = slim ? 2.5f : 2f;                                              // vanilla puts slim arms half a pixel too high once it moves them
             float hit = attackTime <= 0f ? 0f : Math.min(1f, 5f * Math.min(attackTime, 1f - attackTime)), swing = Mth.cos(walk * 0.6662f + Mth.PI) * speed;
             if (!riding) { arm(rightArm, 0, swing, 1f, age, hit); arm(leftArm, 1, -swing, -1f, age, hit); }

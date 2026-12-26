@@ -81,6 +81,14 @@
       "values": [
         0.0
       ]
+    },
+    {
+      "name": "Cover",
+      "type": "float",
+      "count": 1,
+      "values": [
+        -1.0
+      ]
     }
   ]
 }
