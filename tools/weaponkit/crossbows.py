@@ -66,6 +66,10 @@ class X(Weapon):
     def shaft(self, y0, y1, c, head, z, glow=0, w0=1.6):
         self.cube(0, y0, y1, w0, z, z + w0, c, "wood", "bolt"); self.cube(0, y1, y1 + 5, 4.2, z - 1.2, z + 2.8, head, "metal", "bolt", glow, 1, 1); self.cube(0, y0, y0 + 6, 4.6, z + .5, z + 1.1, head, "metal", "bolt", glow)
 
+    def hold(self, y0, y1):
+        """Where the hand goes, without drawing the corded grip (port_all reads it from Weapon.grip)."""
+        n = len(self.q); self.grip(y0, y1, 8, ("808080", "808080"), ("808080",) * 3); del self.q[n:]
+
     def lock(self, y, c, c2, z=5):
         """Trigger, guard and the nut the string rests on."""
         self.cube(0, y - 2, y + 3, 5, z - 1, z + 2, c, "metal"); self.cube(0, y - 13, y - 11, 1.8, -13, -5, c2, "metal"); self.cube(0, y - 13, y + 1, 2, -13.5, -12, c, "metal"); self.cube(0, y, y + 1.6, 2, -13, -4, c, "metal")
@@ -73,7 +77,10 @@ class X(Weapon):
 
 def dawnpiercer():                                                       # the classic crossbow: honey wood, a heavy sun-gold prod with rays, a sun on the lock
     w = X(1); O, D, G, H = "8A5A2C", "5E3A1C", "E2A92E", "FFE27A"
-    w.cube(0, 0, 15, 11, -9, 5, D); w.cube(0, 0, 3, 12, -10, 6, G, "metal"); w.cube(0, 15, 28, 9, -6, 4.5, O); w.grip(28, 44, 9.5, (lt(D, .2), D), (dk(D, .4), "A8322A", "D8604A"))
+    # a hunter's stock: carved wood that drops in steps to a crescent of gold, smooth leather with gold rings
+    for k, (y0, y1, wd, z0, z1) in enumerate(((4, 11, 10.5, -17, 1), (11, 18, 10, -14, 2.5), (18, 26, 9, -10, 3.6))): w.cube(0, y0, y1, wd, z0, z1, D if k % 2 == 0 else O)
+    w.cube(0, 0, 4, 11.6, -18, 2, G, "metal"); w.cube(0, -3, 0, 11.6, -18, -13, G, "metal"); w.cube(0, -3, 0, 11.6, -3, 2, G, "metal"); [w.cube(s * 5.3, 7, 15, 1.2, -9, -2, H, "metal", glow=70) for s in (1, -1)]
+    w.hold(28, 43); w.cube(0, 26, 44, 8.6, -6.6, 4, "8C2C24", "plain"); [w.cube(0, q, q + 1.8, 9.6, -7.2, 4.6, G, "metal") for q in (26, 34, 42.4)]
     w.cube(0, 44, 92, 10, -5, 4, O); w.cube(0, 46, 90, 3, 4, 5, D); [w.cube(s * 3.6, 46, 92, 2, 4, 6, G, "metal") for s in (1, -1)]
     w.cube(0, 60, 64, 11.4, -5.6, 5.2, G, "metal"); w.cube(0, 84, 97, 15, -6, 5, G, "metal"); w.cube(0, 97, 101, 8, -4, 4, H, "metal", glow=70); w.lock(52, G, D)
     w.arm([(6, 91), (19, 95), (31, 93), (41, 85), (46, 75)], [9, 8.4, 7.4, 6, 4], 6, G, "metal", tip=(H, "metal", 110))
@@ -84,7 +91,9 @@ def dawnpiercer():                                                       # the c
 
 def hyperborean():                                                       # slim slate frame, long recurve arms of ice, a string of blue light
     w = X(2); S_, K, I, E_ = "5C6C84", "37435A", "8CD4F4", "D4F6FF"
-    w.cube(0, 0, 5, 7, -9, 4, K, "metal"); w.cube(0, 5, 26, 4, 0, 4, S_, "metal"); w.cube(0, 5, 24, 4, -8, -5, S_, "metal"); w.cube(0, 22, 28, 7, -8, 4, K, "metal"); w.grip(28, 44, 7.6, ("4A5A74", "2E3A50"), ("1E2A3E", "3E6A9A", "7FB4DC"))
+    # no stock at all: an open fork of ice and steel, white fur where the hand goes
+    [w.beam("body", (s * 2.5, 27), (s * 11, 6), 3.4, 4, S_, "metal", -3) for s in (1, -1)]; w.cube(0, 13, 16, 16, -2.4, .8, "B8C8DC", "metal"); [w.beam("body", (s * 11, 7), (s * 8, -7), 4.4, 5, I, "crystal", -3.4, .8, 110) for s in (1, -1)]; w.cube(0, 16, 25, 3.4, -2, 1.6, I, "crystal", glow=130, w1=1)
+    w.hold(28, 43); w.cube(0, 25, 44, 6.4, -4.6, 3.4, K, "metal"); [w.cube(0, q, q + 5, 8.6 + k % 2, -6 - k % 2 * .5, 4.6, "E4EAF2" if k % 2 else "C6D0DE", "bone") for k, q in enumerate((27, 32, 37))]
     w.cube(0, 44, 94, 7, -4, 3.5, S_, "metal"); [w.cube(s * 2.8, 46, 94, 1.4, 3.5, 5, "B8C8DC", "metal") for s in (1, -1)]; w.cube(0, 66, 76, 8.4, -4.8, 4.2, K, "metal"); w.cube(0, 69, 73, 9, -2, 2, I, "crystal", glow=130)
     w.cube(0, 88, 97, 12, -5, 4.4, K, "metal"); w.cube(0, 97, 110, 5, -2.5, 2.5, I, "crystal", glow=110, w1=1.2, d1=1.2); w.lock(52, "B8C8DC", K, 4.2)
     w.arm([(5, 92), (15, 89), (26, 81), (35, 71), (41, 68), (47, 73)], [7, 6.6, 6, 5, 4, 2.4], 5, I, "crystal", glow=60)
@@ -95,7 +104,9 @@ def hyperborean():                                                       # slim 
 
 def bianca():                                                            # a dwarven repeater: broad oak and steel, a six-chamber drum, short thick arms, a bayonet
     w = X(3); O, S_, K, B = "7A4C28", "98A2B4", "4C5464", "D09A3A"
-    w.cube(0, 0, 18, 13, -11, 6, O); w.cube(0, 0, 4, 14, -12, 7, K, "metal"); w.cube(0, 18, 27, 10, -7, 5, O); w.grip(27, 42, 10.5, ("8A5A34", "5A3820"), ("2E2018", "6A4A30", "9A7450"))
+    # dwarven ironwork: a riveted pipe, a big D-handle to brace against, a winding crank on the side
+    w.cube(0, 0, 5, 26, -4.4, 3, K, "metal"); [w.cube(s * 10.6, 5, 17, 4.6, -4, 2.6, S_, "metal") for s in (1, -1)]; w.cube(0, 1, 4, 14, -5.4, 4, O); w.cube(0, 16, 22, 26, -5.4, 4, K, "metal"); [w.cube(x, 18, 20.4, 2.4, 3.8, 4.9, B, "metal") for x in (-9.6, 0, 9.6)]
+    w.hold(26, 40); w.cube(0, 22, 42, 9, -5.6, 4, O); w.cube(0, 22, 25, 11, -6.6, 5, S_, "metal"); w.cube(0, 39, 42, 11, -6.6, 5, S_, "metal"); w.cube(10, 48, 52, 7, -2, 2, K, "metal"); w.cube(13.4, 38, 52, 2.4, -2, 2, S_, "metal"); w.cube(17, 37.4, 41.4, 7, -2.2, 2.2, O)
     w.cube(0, 42, 58, 15, -7, 6, S_, "metal"); [w.cube(s * 5, 44, 47, 2.6, 6, 7, B, "metal") for s in (1, -1)]
     for k in range(6):                                                    # the drum: six chambers round an axle
         a = math.radians(60 * k + 30); x, z = 8.6 * math.cos(a), 8.6 * math.sin(a); w.cube(x, 58, 78, 7.6, z - 3.8, z + 3.8, K if k % 2 else S_, "metal"); w.cube(x, 77.6, 78.6, 3.4, z - 1.7, z + 1.7, "1C2028", "plain")
@@ -109,7 +120,10 @@ def bianca():                                                            # a dwa
 
 def thrower():                                                           # an arcane launcher: navy and gold, two rails with force between them, crystal wings
     w = X(4); N, K, G, F = "2C3E68", "1B2744", "D9A93F", "58E8FF"
-    w.cube(0, 0, 16, 10, -8, 5, N, "metal"); w.cube(0, 0, 3, 11.4, -9, 6, G, "metal"); w.cube(0, 6, 11, 11, -4, 2, F, "crystal", glow=150); w.cube(0, 16, 27, 8, -5, 4, K, "metal"); w.grip(27, 43, 9, ("3A4C78", "24324E"), ("121A30", "8A6A2A", "D9A93F"))
+    # a power cell: one big crystal in a gold cage, the grip a stack of navy discs
+    w.cube(0, -7, -2, 17, -8.5, 7, N, "metal"); w.cube(0, -8.4, -7, 11, -5.5, 4, G, "metal"); w.cube(0, 17, 23, 17, -8.5, 7, N, "metal"); [w.cube(s * 7, -2, 17, 2.6, z, z + 2.6, G, "metal") for s in (1, -1) for z in (-7.6, 3.6)]
+    w.cube(0, 7.5, 15, 9.5, -5.5, 4, F, "crystal", glow=170, w1=2.4, d1=2.4); w.beam("body", (0, 7.5), (0, 0), 9.5, 9.5, F, "crystal", -5.5, 2.4, 170, 2.4)
+    w.hold(26, 42); w.cube(0, 23, 43, 6, -3.8, 2.8, G, "metal"); [w.cube(0, q, q + 2.8, 9.4 - k % 2 * 1.2, -5.6, 4.4, N if k % 2 == 0 else K, "metal") for k, q in enumerate((24.4, 28.2, 32, 35.8, 39.6))]
     w.cube(0, 43, 60, 13, -7, 6, N, "metal"); [w.cube(0, q, q + 2.4, 14.4, -7.8, 6.8, G, "metal") for q in (43, 58)]; w.cube(0, 47, 56, 6, 5.6, 8.6, F, "crystal", glow=200)
     [w.cube(s * 5.6, 60, 104, 4.4, -4, 5, N, "metal") for s in (1, -1)]; [w.cube(s * 5.6, 98, 106, 5.6, -5, 6, G, "metal") for s in (1, -1)]; w.cube(0, 60, 98, 3, -1, 1.6, F, "crystal", glow=170)
     [w.cube(0, q, q + 2, 15, -4.6, 5.6, G, "metal") for q in (72, 84)]
@@ -120,7 +134,9 @@ def thrower():                                                           # an ar
 
 def swift():                                                             # the reaper's: black frame, arms like two scythe blades swept back, a skull at the muzzle
     w = X(5); K, D, B, R_ = "322C38", "1C1820", "D8CCB4", "FF3546"
-    w.cube(0, 0, 12, 8, -10, 5, D, "metal"); w.cube(0, 0, 14, 4, -13, -8, K, "metal", w1=3, d1=2); w.cube(0, 12, 28, 6.4, -5, 4, K, "metal"); w.grip(28, 44, 8, ("4A2430", "2A141C"), ("140C10", "7A1C28", "C03444"))
+    # a spine: vertebrae growing thinner toward a bone hook, no wood anywhere
+    for k in range(6): q = 38.5 - k * 5.4; wd = 9.6 - k * .7; w.cube(0, q, q + 3.6, wd, -5 - k * .9, 3.6 - k * 1.1, B, "bone"); w.cube(0, q - 1.8, q, wd * .55, -3.6 - k * .9, 2 - k * 1.1, D, "metal"); [w.beam("body", (s * wd * .45, q + 2), (s * (wd * .5 + 4.4), q - 2.4), 2.4, 2, B, "bone", -1.6 - k, .8) for s in (1, -1) if k > 1]; w.cube(0, q + .8, q + 2.6, 2, 3.4 - k * 1.1, 5.4 - k * 1.1, B, "bone")
+    w.hold(28, 43); w.beam("body", (0, 11), (0, 1), 5, 5, "8C8494", "metal", -11, 4, 0, 6); w.beam("body", (0, 3), (0, -8), 3.4, 6, "8C8494", "metal", -14, 1, 0, 1.4); w.cube(0, 5, 9, 5.6, -10, -7, R_, "crystal", glow=200)
     w.cube(0, 44, 88, 8, -5, 4, K, "metal"); w.cube(0, 48, 88, 2.4, 4, 4.8, R_, "plain", glow=190); [w.cube(0, q, q + 3, 10.6, -5.8, 5, B, "bone") for q in (58, 66, 74)]
     w.cube(0, 88, 100, 13, -6, 7, B, "bone"); w.cube(0, 100, 104, 9, -6, 1, B, "bone"); [w.cube(s * 3.3, 93, 97, 3.4, 6.4, 7.3, "1A0A0E", "plain") for s in (1, -1)]; [w.cube(s * 3.3, 94, 96, 1.6, 7.1, 7.8, R_, "plain", glow=230) for s in (1, -1)]; [w.cube(x, 104, 106.5, 1.7, -5, -1, B, "bone") for x in (-3, 0, 3)]
     w.arm([(6, 91), (18, 98), (31, 96), (41, 85), (46, 70), (45, 58)], [7, 8.6, 9, 8, 5.6, 1.4], 4, "8C8494", "metal"); w.arm([(8, 95.5), (18, 102.6), (32, 100.6), (44.5, 87)], [1.4, 1.8, 1.8, 1.4], 4.8, R_, "plain", -1.9, 200)
@@ -130,7 +146,9 @@ def swift():                                                             # the r
 
 def needler():                                                           # small and nasty: a fat purple body, a fan of needles on top, short thorned arms
     w = X(6); P_, D, L_, V_ = "5A2E94", "34185C", "B4A6D0", "EA9CFF"
-    w.cube(0, 0, 14, 12, -9, 5, D, "metal"); w.cube(0, 2, 5, 13.4, -10, 6, L_, "metal"); w.cube(0, 14, 26, 9, -6, 4.6, P_, "metal"); w.grip(26, 41, 10, ("6A4A94", "3E2466"), ("1E1036", "4A2A7A", "9A7AC8"))
+    # a wasp: thin waist for the hand, fat ringed abdomen, a glowing stinger
+    for k, (y0, y1, wd, z0, z1) in enumerate(((3, 7, 9, -6, 3), (7, 12, 15, -9, 5), (12, 18, 19, -11, 6.4), (18, 23, 15, -9, 5))): w.cube(0, y0, y1, wd, z0, z1, (D, P_)[k % 2], "metal"); w.cube(0, y1 - 1.2, y1, wd + 1, z0 - .5, z1 + .5, L_, "metal")
+    w.beam("body", (0, 3), (0, -12), 5, 5, V_, "crystal", -4, .6, 190, .8); w.hold(26, 40); w.cube(0, 23, 41, 7, -5, 3.6, D, "metal"); [w.cube(0, q, q + 2, 8.6, -5.8, 4.4, P_, "metal") for q in (26, 31, 36)]
     w.cube(0, 41, 74, 16, -8, 6, P_, "metal"); w.cube(0, 44, 47, 17.4, -8.8, 6.8, L_, "metal"); w.cube(0, 68, 71, 17.4, -8.8, 6.8, L_, "metal"); [w.cube(s * 8, 50, 65, 1.6, -4, 3, V_, "crystal", glow=170) for s in (1, -1)]
     w.cube(0, 74, 86, 19, -7, 5, D, "metal"); w.cube(0, 47, 66, 9, 6, 9.6, D, "metal")
     [w.beam("body", (x, 60), (x * 1.9, 90), 2.2, 2.2, V_, "crystal", 9.2 if i % 2 else 7.4, .5, 200) for i, x in enumerate((-5, 5))]

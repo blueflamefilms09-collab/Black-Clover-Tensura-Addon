@@ -78,3 +78,5 @@
 - PREVIEW ONLY, waiting for the owner's yes: `tools/weaponkit/crossbows.py`, picture `docs/owner/art/relics_crossbows/before_after.jpg`. All seven are cube-built like Minecraft's own (stock, trigger, bolt rail, arms, string to the lock), 262 to 364 quads. Same length and hand hold. Left out: the floating sparks, most spikes, the Warlute's two side hooks.
 - To port after the yes: put its `R` into `all_run.RS`, run `port_all.py --ids=...` for the seven, look at the draw states in `[shot-crossbows]`.
 - NEW client scene `[shot-stands]`: every remade weapon (big batch + katanas, daggers, hammers) held by four armour stands; pictures only in the run's `client-shots` artifact.
+- 2026-12-26 (later): owner: fronts are good, the back halves were all alike except the Warlute; fix that, then put them in. Every crossbow now has its own grip and back end, and all seven are IN THE MOD with their draw states (at most 492 quads). REPLACED: the 25 December crossbow look. KEPT: the old looks (classic_relic), ids, stats, hand rotations, Better Combat files.
+- Changelog text: 'The seven crossbows are rebuilt as real crossbows, each with its own body.'

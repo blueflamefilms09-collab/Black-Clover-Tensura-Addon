@@ -185,42 +185,42 @@
  },
  "bianca": {
   "class": "crossbow",
-  "fraction": 0.28,
+  "fraction": 0.244,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 27.562,
+  "y": 25.816,
   "z": 0.0
  },
  "bianca_charged": {
   "class": "crossbow",
-  "fraction": 0.262,
+  "fraction": 0.244,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 27.562,
+  "y": 25.816,
   "z": 0.0
  },
  "bianca_pull1": {
   "class": "crossbow",
-  "fraction": 0.281,
+  "fraction": 0.244,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 27.562,
+  "y": 25.816,
   "z": 0.0
  },
  "bianca_pull2": {
   "class": "crossbow",
-  "fraction": 0.281,
+  "fraction": 0.244,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 27.562,
+  "y": 25.816,
   "z": 0.0
  },
  "bianca_pull3": {
   "class": "crossbow",
-  "fraction": 0.281,
+  "fraction": 0.244,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 27.562,
+  "y": 25.816,
   "z": 0.0
  },
  "black_axe_of_sloth": {
@@ -393,26 +393,26 @@
  },
  "bolt_thrower": {
   "class": "crossbow",
-  "fraction": 0.262,
+  "fraction": 0.334,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -8.673,
+  "y": -5.026,
   "z": -3.4
  },
  "bolt_thrower_charged": {
   "class": "crossbow",
-  "fraction": 0.262,
+  "fraction": 0.334,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -8.673,
+  "y": -5.026,
   "z": -3.4
  },
  "bolt_thrower_spent": {
   "class": "crossbow",
-  "fraction": 0.296,
+  "fraction": 0.342,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -8.673,
+  "y": -5.026,
   "z": -3.4
  },
  "bond_thread": {
@@ -809,26 +809,26 @@
  },
  "crossbow_of_swift_death": {
   "class": "crossbow",
-  "fraction": 0.258,
+  "fraction": 0.354,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -11.637,
+  "y": -5.587,
   "z": -3.0
  },
  "crossbow_of_swift_death_charged": {
   "class": "crossbow",
-  "fraction": 0.258,
+  "fraction": 0.354,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -11.637,
+  "y": -5.587,
   "z": -3.0
  },
  "crossbow_of_swift_death_spent": {
   "class": "crossbow",
-  "fraction": 0.258,
+  "fraction": 0.354,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -11.637,
+  "y": -5.587,
   "z": -3.0
  },
  "cultist_sigil_ring": {
@@ -865,42 +865,42 @@
  },
  "dawnpiercer_crossbow": {
   "class": "crossbow",
-  "fraction": 0.275,
+  "fraction": 0.319,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -20.824,
+  "y": -17.046,
   "z": 0.0
  },
  "dawnpiercer_crossbow_charged": {
   "class": "crossbow",
-  "fraction": 0.262,
+  "fraction": 0.322,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -20.824,
+  "y": -17.046,
   "z": 0.0
  },
  "dawnpiercer_crossbow_pull1": {
   "class": "crossbow",
-  "fraction": 0.275,
+  "fraction": 0.321,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -20.824,
+  "y": -17.046,
   "z": 0.0
  },
  "dawnpiercer_crossbow_pull2": {
   "class": "crossbow",
-  "fraction": 0.276,
+  "fraction": 0.321,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -20.824,
+  "y": -17.046,
   "z": 0.0
  },
  "dawnpiercer_crossbow_pull3": {
   "class": "crossbow",
-  "fraction": 0.276,
+  "fraction": 0.322,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -20.824,
+  "y": -17.046,
   "z": 0.0
  },
  "dead_blade": {
@@ -2097,42 +2097,42 @@
  },
  "hyperborean_crossbow": {
   "class": "crossbow",
-  "fraction": 0.229,
+  "fraction": 0.338,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 10.457,
+  "y": 23.302,
   "z": 0.0
  },
  "hyperborean_crossbow_charged": {
   "class": "crossbow",
-  "fraction": 0.23,
+  "fraction": 0.338,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 10.457,
+  "y": 23.302,
   "z": 0.0
  },
  "hyperborean_crossbow_pull1": {
   "class": "crossbow",
-  "fraction": 0.229,
+  "fraction": 0.338,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 10.457,
+  "y": 23.302,
   "z": 0.0
  },
  "hyperborean_crossbow_pull2": {
   "class": "crossbow",
-  "fraction": 0.23,
+  "fraction": 0.338,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 10.457,
+  "y": 23.302,
   "z": 0.0
  },
  "hyperborean_crossbow_pull3": {
   "class": "crossbow",
-  "fraction": 0.23,
+  "fraction": 0.338,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 10.457,
+  "y": 23.302,
   "z": 0.0
  },
  "ignareths_forge_hammer": {
@@ -3057,42 +3057,42 @@
  },
  "needler": {
   "class": "crossbow",
-  "fraction": 0.283,
+  "fraction": 0.379,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -9.184,
+  "y": 0.005,
   "z": 2.38
  },
  "needler_charged": {
   "class": "crossbow",
-  "fraction": 0.262,
+  "fraction": 0.402,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -9.184,
+  "y": 0.005,
   "z": 2.38
  },
  "needler_pull1": {
   "class": "crossbow",
-  "fraction": 0.284,
+  "fraction": 0.389,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -9.184,
+  "y": 0.005,
   "z": 2.38
  },
  "needler_pull2": {
   "class": "crossbow",
-  "fraction": 0.285,
+  "fraction": 0.397,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -9.184,
+  "y": 0.005,
   "z": 2.38
  },
  "needler_pull3": {
   "class": "crossbow",
-  "fraction": 0.286,
+  "fraction": 0.405,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -9.184,
+  "y": 0.005,
   "z": 2.38
  },
  "nekrathuls_pact_scythe": {
@@ -6601,42 +6601,42 @@
  },
  "warlute": {
   "class": "crossbow",
-  "fraction": 0.333,
+  "fraction": 0.324,
   "source": "gripxyz",
   "x": -0.897,
-  "y": -25.095,
+  "y": -17.788,
   "z": 0.538
  },
  "warlute_charged": {
   "class": "crossbow",
-  "fraction": 0.303,
+  "fraction": 0.316,
   "source": "gripxyz",
   "x": -0.897,
-  "y": -25.095,
+  "y": -17.788,
   "z": 0.538
  },
  "warlute_pull1": {
   "class": "crossbow",
-  "fraction": 0.334,
+  "fraction": 0.326,
   "source": "gripxyz",
   "x": -0.897,
-  "y": -25.095,
+  "y": -17.788,
   "z": 0.538
  },
  "warlute_pull2": {
   "class": "crossbow",
-  "fraction": 0.334,
+  "fraction": 0.327,
   "source": "gripxyz",
   "x": -0.897,
-  "y": -25.095,
+  "y": -17.788,
   "z": 0.538
  },
  "warlute_pull3": {
   "class": "crossbow",
-  "fraction": 0.334,
+  "fraction": 0.328,
   "source": "gripxyz",
   "x": -0.897,
-  "y": -25.095,
+  "y": -17.788,
   "z": 0.538
  },
  "warmages_longsword": {
