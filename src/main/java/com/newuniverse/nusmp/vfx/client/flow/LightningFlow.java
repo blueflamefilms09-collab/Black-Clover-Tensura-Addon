@@ -22,11 +22,11 @@ final class LightningFlow implements FlowTrio {
 
     /** A bolt that leaps to the target, splits on its way, and bites into what it hits. */
     @Override public void cast(MagicMesh m, float t, float dur, float L, float p, int kind) {
-        float arrive = Math.min(4, 0.3f * dur), go = clamp(t / arrive), h = t - arrive, left = 1 - smooth((t - 0.55f * dur) / (0.45f * dur)); int roll = (int) (t / 2), bends = Math.max(7, Math.min(30, Math.round(L * 1.5f / Math.max(0.7f, p)))); if (left <= 0) return;
-        float flick = h < 0 ? 1 : (roll % 3 == 2 ? 0.55f : 1) * left, wild = Math.min(0.55f * p, 0.10f * L + 0.12f);
+        float arrive = Math.min(4, 0.3f * dur), go = clamp(t / arrive), h = t - arrive, left = 1 - smooth((t - 0.55f * dur) / (0.45f * dur)); int roll = (int) (t / 2), bends = Math.max(12, Math.min(34, Math.round(L * 2 / clamp(0.6f + 0.2f * p)))); if (left <= 0) return;
+        float flick = h < 0 ? 1 : (roll % 3 == 2 ? 0.55f : 1) * left, wild = Math.min(0.45f * p, 0.06f * L + 0.10f);
         arc(m, 0, 0, 0, L, 0, 0, bends, wild, 0.052f * p, roll * 31 + 3, go, flick);
-        for (int o = 0; o < 2; o++) arc(m, 0, 0, 0, L, 0, 0, bends * 2 / 3, wild * 1.8f, 0.022f * p, roll * 17 + 50 + o, go, 0.8f * flick);
-        for (int b = 0, n = m.some(5, 2); b < n; b++) { float f = 0.12f + 0.8f * rnd(b + roll, 71); if (f > go) continue; float a = rnd(b + roll, 72) * TAU, q = p * (0.6f + 0.9f * rnd(b + roll, 73)); arc(m, L * f, 0, 0, Math.min(L * f + 0.9f * q, L * 1.02f), cos(a) * q, sin(a) * q, 6, 0.16f * q, 0.024f * p, roll * 11 + b, 1, 0.9f * flick); }
+        for (int o = 0; o < 2; o++) arc(m, 0, 0, 0, L, 0, 0, bends * 4 / 5, wild * 1.6f, 0.022f * p, roll * 17 + 50 + o, go, 0.8f * flick);
+        for (int b = 0, n = m.some(5, 2); b < n; b++) { float f = 0.12f + 0.8f * rnd(b + roll, 71); if (f > go) continue; float a = rnd(b + roll, 72) * TAU, q = p * (0.6f + 0.9f * rnd(b + roll, 73)); arc(m, L * f, 0, 0, Math.min(L * f + 0.9f * q, L * 1.02f), cos(a) * q, sin(a) * q, 8, 0.16f * q, 0.024f * p, roll * 11 + b, 1, 0.9f * flick); }
         ball(m, 0, 0, 0, 0.20f * p * clamp(1 - t / (0.5f * dur)), t, 3, 2, 1);
         if (h < 0) ball(m, L * go, 0, 0, 0.17f * p, t, 9, 2, 1);
         else {
