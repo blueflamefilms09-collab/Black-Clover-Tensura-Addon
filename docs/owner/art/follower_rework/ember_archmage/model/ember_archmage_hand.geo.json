@@ -1,0 +1,109 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.ember_archmage_hand",
+    "texture_width": 32,
+    "texture_height": 16
+   },
+   "bones": [
+    {
+     "name": "armorRightArm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7.2,
+        7.7,
+        -1.95
+       ],
+       "size": [
+        3,
+        2,
+        3
+       ],
+       "inflate": 0.12,
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -7.2,
+        6.75,
+        -2.05
+       ],
+       "size": [
+        3,
+        1,
+        1
+       ],
+       "inflate": -0.02,
+       "uv": [
+        12,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -7.2,
+        6.75,
+        -0.95
+       ],
+       "size": [
+        3,
+        1,
+        1
+       ],
+       "inflate": -0.02,
+       "uv": [
+        20,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -7.2,
+        6.75,
+        0.15
+       ],
+       "size": [
+        3,
+        1,
+        1
+       ],
+       "inflate": -0.02,
+       "uv": [
+        12,
+        2
+       ]
+      },
+      {
+       "origin": [
+        -4.2,
+        7.1,
+        -1.85
+       ],
+       "size": [
+        1,
+        2,
+        1
+       ],
+       "inflate": 0.05,
+       "uv": [
+        20,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

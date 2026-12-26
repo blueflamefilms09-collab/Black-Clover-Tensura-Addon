@@ -10,7 +10,14 @@ public final class NamelessClient {
 
     public static void init() {
         NamelessNet.clientOffer = NamelessClient::onOffer;
+        com.newuniverse.nusmp.hall.HallNet.clientOffer = NamelessClient::onHall;
         HallScreen.register();
+        com.newuniverse.nusmp.client.ui.MenuDoors.register();
+    }
+
+    private static void onHall(com.newuniverse.nusmp.hall.HallNet.Offer o) {
+        Minecraft mc = Minecraft.getInstance();
+        if (o.answer() == com.newuniverse.nusmp.hall.HallRules.LOOK) mc.setScreen(new HallScreen(o)); else if (mc.screen instanceof HallScreen h) h.update(o);
     }
 
     private static void onOffer(NamelessNet.Offer o) {

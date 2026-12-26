@@ -1,0 +1,16 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="All rights reserved"
+
+[[mods]]
+modId="anime_multiverse_classic"
+version="${version}"
+displayName="Anime Multiverse: Classic Looks"
+description='''The old weapon, relic and follower looks of Anime Multiverse. Only players who switch on a "classic" setting need it; a server does not.'''
+
+[[dependencies.anime_multiverse_classic]]
+modId="anime_multiverse"
+type="required"
+versionRange="[7.54.0,)"
+ordering="AFTER"
+side="BOTH"

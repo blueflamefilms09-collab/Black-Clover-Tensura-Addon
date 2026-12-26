@@ -240,7 +240,7 @@ public final class WizardSystem {
         if (pend == null || expired(p.level().getGameTime(), pend.at(), limit) || p.position().distanceToSqr(pend.where()) > 20 * 20) { say(p, pend != null && expired(p.level().getGameTime(), pend.at(), limit) ? "You took too long. Speak to me again." : "Speak to me again."); return; }
         if (alreadyChosen(p)) return;
         var r = Questionnaire.result(pend.sheet(), answers, offer(p), NUGameRules.forbiddenStart(p.level()),
-                MultiverseConfig.get(MultiverseConfig.DUAL_ATTRIBUTE_CHANCE), p.getRandom());
+                MultiverseConfig.get(MultiverseConfig.DUAL_ATTRIBUTE_CHANCE), MultiverseConfig.get(MultiverseConfig.FIRE_WATER_NEVER_MIX), p.getRandom());
         if (r == null) { say(p, "That is not an answer I asked for."); return; }
         finish(p, r, pend.where(), Road.FULL, pend.sheet().longMode());
     }
@@ -261,14 +261,19 @@ public final class WizardSystem {
         }
         ItemStack visual = GrimoireItem.create(p, cover, r.primary(), devil);
         COMING.put(p.getUUID(), sl.getGameTime() + 2 * MAX_FLIGHT_STEPS + 20);
-        flight(sl, p, com.newuniverse.nusmp.wizard.tower.TowerLife.shelf(p, where), visual, () -> {
+        flight(sl, p, com.newuniverse.nusmp.wizard.tower.TowerLife.shelf(p, where), visual, cover, r.primary(), () -> {
             COMING.remove(p.getUUID());
             if (arrive(p, r, cover, devil)) settle(p, r, road);
         });
     }
 
     // ---------------------------------------------------------------- the book floats to you
-    private static void flight(ServerLevel sl, ServerPlayer p, Vec3 from, ItemStack visual, Runnable arrive) {
+    private static void flight(ServerLevel sl, ServerPlayer p, Vec3 from, ItemStack visual, GrimoireCover cover, com.newuniverse.nusmp.blackclover.MagicType magic, Runnable arrive) {
+        if (MultiverseConfig.get(MultiverseConfig.TOWER_LIGHT_GRIMOIRE)) {
+            int ticks = light(p, from, cover, magic);
+            SpellRuntime.later(sl, ticks, () -> { if (p.isAlive()) arrive.run(); });
+            return;
+        }
         ItemEntity book = new ItemEntity(sl, from.x, from.y, from.z, visual);
         book.setNoGravity(true);
         book.setNeverPickUp();
@@ -276,6 +281,17 @@ public final class WizardSystem {
         sl.addFreshEntity(book);
         sl.playSound(null, BlockPos.containing(from), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1.4f, 0.7f);
         step(sl, p, book, arrive, 0);
+    }
+
+    /** 7.56.0: the grimoire of light, one packet to who is near and three sounds; nothing is given here. How many ticks it takes. */
+    static int light(ServerPlayer p, Vec3 from, GrimoireCover cover, com.newuniverse.nusmp.blackclover.MagicType magic) {
+        ServerLevel sl = p.serverLevel();
+        int ticks = ArrivalShape.duration(from.distanceTo(p.position()));
+        VfxSpawn.sendFollowing(sl, VfxShape.GRIMOIRE_ARRIVAL, p, from, BornMagic.colorOf(magic), ticks, 1 + cover.ordinal());
+        sl.playSound(null, BlockPos.containing(from), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1.4f, 0.7f);
+        SpellRuntime.later(sl, ticks - ArrivalShape.HOVER, () -> sl.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.2f, 0.8f));
+        SpellRuntime.later(sl, ticks - ArrivalShape.DISSOLVE, () -> sl.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.4f, 0.9f));
+        return ticks;
     }
 
     private static void step(ServerLevel sl, ServerPlayer p, ItemEntity book, Runnable arrive, int i) {

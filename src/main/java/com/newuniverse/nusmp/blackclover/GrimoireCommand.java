@@ -157,6 +157,27 @@ public final class GrimoireCommand {
                                             GrimoirePages.grant(p, skill);
                                             return 1;
                                         }))))
+                        .then(Commands.literal("mix").then(Commands.argument("player", EntityArgument.player())                        // shows the six forms two magics make together; no damage, nothing is learned
+                                .then(Commands.argument("first", com.mojang.brigadier.arguments.StringArgumentType.word()).suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(MagicType.values()).map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                        .then(Commands.argument("second", com.mojang.brigadier.arguments.StringArgumentType.word()).suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(MagicType.values()).map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                                .executes(ctx -> {
+                                                    String[] n = {com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "first"), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "second")};
+                                                    MagicType[] m = new MagicType[2];
+                                                    for (int i = 0; i < 2; i++) for (MagicType t : MagicType.values()) if (t.name().equalsIgnoreCase(n[i])) m[i] = t;
+                                                    if (m[0] == null || m[1] == null || m[0] == m[1]) { ctx.getSource().sendFailure(Component.literal("Name two different magics, e.g. eye briar")); return 0; }
+                                                    com.newuniverse.nusmp.book.SignatureSpell.show(EntityArgument.getPlayer(ctx, "player"), m[0], m[1]);
+                                                    ctx.getSource().sendSuccess(() -> Component.literal("Showing " + m[0].word + " + " + m[1].word + (com.newuniverse.nusmp.vfx.MixSpells.has(m[0].name(), m[1].name()) ? ": " + String.join(", ", com.newuniverse.nusmp.vfx.MixSpells.name(m[0].name(), m[1].name(), 0), com.newuniverse.nusmp.vfx.MixSpells.name(m[0].name(), m[1].name(), 1), com.newuniverse.nusmp.vfx.MixSpells.name(m[0].name(), m[1].name(), 2)) + ", then the six old forms" : "") + " (visual.solidMixes in anime_multiverse/grimoire-client.toml chooses the 3D look of the old forms)" + (com.newuniverse.nusmp.wizard.MagicFlavors.neverMix(m[0], m[1]) ? ". Fire and water: no player is given this mix (wizard.fireAndWaterNeverMix)" : "")), false);
+                                                    return 1;
+                                                })))))
+                        .then(Commands.literal("turn").then(Commands.argument("player", EntityArgument.player())                       // opens a floating grimoire at a spell, to look at its pages; unlocks nothing
+                                .then(Commands.argument("page", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(com.newuniverse.nusmp.book.GrimoireSummon.pagesOf(EntityArgument.getPlayer(c, "player")), b))
+                                        .executes(ctx -> {
+                                            String page = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "page");
+                                            if (!com.newuniverse.nusmp.book.GrimoireSummon.turnTo(EntityArgument.getPlayer(ctx, "player"), page)) { ctx.getSource().sendFailure(Component.literal("No floating grimoire with the page '" + page + "'.")); return 0; }
+                                            ctx.getSource().sendSuccess(() -> Component.literal("The grimoire turns to " + page), true);
+                                            return 1;
+                                        }))))
                         .then(Commands.literal("spirit").then(Commands.literal("release")
                                 .then(Commands.argument("spirit", com.mojang.brigadier.arguments.StringArgumentType.word())
                                         .suggests((c, b) -> { for (String n : new String[]{"Salamander", "Undine", "Sylph", "Gnome"}) b.suggest(n); return b.buildFuture(); })

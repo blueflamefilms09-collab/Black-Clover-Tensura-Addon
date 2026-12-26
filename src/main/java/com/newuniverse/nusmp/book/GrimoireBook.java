@@ -260,7 +260,7 @@ public abstract class GrimoireBook extends Skill {
             if (usable(instance, entity, m)) { next = m; break; }
         }
         // switching spells while the grimoire is summoned flips its pages (server tells everyone watching)
-        if (next != mode && entity instanceof ServerPlayer sp) GrimoireSummon.onSpellSwitch(sp, summonMagic(), reverse);
+        if (next != mode && entity instanceof ServerPlayer sp) GrimoireSummon.onSpellSwitch(sp, summonMagic(), getModeId(instance, next), reverse);
         return next;
     }
 
@@ -303,6 +303,7 @@ public abstract class GrimoireBook extends Skill {
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int keyNumber, int mode) {
         if (!(entity instanceof ServerPlayer p)) return;
         if (!instant(mode)) {
+            GrimoireSummon.onCast(p, this, getModeId(instance, mode));
             instance.getOrCreateTag().putInt("ChargeMode", mode);
             instance.getOrCreateTag().putInt("PressMode", mode + 1);      // 4.29.2: the page the key went down on (+1, 0 = none): scrolling to another page while the key is held must not cast on release
             instance.getOrCreateTag().putInt("ChargeTicks", 0);
@@ -569,6 +570,11 @@ public abstract class GrimoireBook extends Skill {
 
     // ---------------------------------------------------------------- VFX helpers
     public void vfx(ServerPlayer p, VfxShape shape, Vec3 from, Vec3 to, int ticks, float power) {
+        if (shape != null) vfx(p, shape, color, from, to, ticks, power);              // null = the spell brings its own picture (BriarArts.with)
+    }
+
+    /** The same in another colour than the book's. */
+    public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power) {
         VfxSpawn.send(p.serverLevel(), shape, com.newuniverse.nusmp.mana.zone.ZoneCast.fromOverride(p, com.newuniverse.nusmp.sylph.SylphCasting.origin(p, com.newuniverse.nusmp.undine.UndineCasting.origin(p, com.newuniverse.nusmp.firecast.FireCasting.origin(p, from)))), to, color, ticks, power);      // fire casting: a spell's own start moves to the emitter (the ball, the fist, the Salamander's mouth)
     }
 

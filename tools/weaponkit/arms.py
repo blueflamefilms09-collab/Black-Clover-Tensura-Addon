@@ -416,17 +416,6 @@ def bow(seed, limb, c, k=3.6, glow=None, string="E8F0FF", grip="5A3A22", fit=GOL
     w.arrow = (string, glow or string); return w, 200
 
 
-def xbow(seed, c, limb, fit=IRONC, span=46, glow=None, bolt="E8F0FF", kind="taper", mote=None, lore=None, extra=None, L=120, sweep=14, bk=4):
-    w = Weapon(seed); w.pole(20, 96, 9, c, lt(c, .3), dk(c, .5), part="stock"); w.grip(24, 46, 10, (lt(c, .5), c), (dk(c, .6), dk(c, .2), lt(c, .3)))
-    curve(w, [(0, 30), (-3, 14), (-9, 2)], 7, c, "even", th=4, seg=7); w.band(92, 9, 13, M(fit)); w.band(50, 5, 12, M(fit)); w.band(74, 4, 11.5, M(fit))
-    for s in (1, -1):
-        w.blade([(s * 3, 98), (s * span * .55, 100), (s * span, 98 - sweep)], W(kind, bk), edge="a", th=2.4, seg=12, pal=C(limb), hamon=1.2, glow=glow, lore=lore, part="limb", motes=4 if mote else 0, mote=ico(*mote) if mote else None)
-        curve(w, [(s * span, 98 - sweep), (0, 62)], .5, "D8E0F0", "even", None, .5, 2, part="string")
-    curve(w, [(0, 62), (0, 108)], 1.1, WOOD, "even", None, 1.2, 3, z=5, part="bolt"); blade(w, 106, 120, 3.4, bolt, "horn", glow=glow or bolt, z=5, seg=4, part="bolt")
-    if extra: extra(w)
-    return w, L
-
-
 def orb(w, y, r, c, x=0, hi=None): w.orb(y, r, c, hi or lt(c, .75), dk(c, .45), x=x)
 
 

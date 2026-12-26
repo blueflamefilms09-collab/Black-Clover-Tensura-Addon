@@ -60,6 +60,24 @@ public final class TowerCommands {
         return Commands.literal("fate").then(player);
     }
 
+    /** {@code /multiverse wizard arrival <player> [magic] [cover]}: only the picture of the grimoire coming from the shelf; nothing is given. */
+    public static LiteralArgumentBuilder<CommandSourceStack> arrival() {
+        return Commands.literal("arrival").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> show(ctx, "FIRE", "FOUR_LEAF"))
+                .then(Commands.argument("magic", StringArgumentType.word()).executes(ctx -> show(ctx, StringArgumentType.getString(ctx, "magic"), "FOUR_LEAF"))
+                        .then(Commands.argument("cover", StringArgumentType.word())
+                                .suggests((c, b) -> { for (var v : com.newuniverse.nusmp.blackclover.GrimoireCover.values()) b.suggest(v.name().toLowerCase(java.util.Locale.ROOT)); return b.buildFuture(); })
+                                .executes(ctx -> show(ctx, StringArgumentType.getString(ctx, "magic"), StringArgumentType.getString(ctx, "cover"))))));
+    }
+
+    private static int show(CommandContext<CommandSourceStack> ctx, String magic, String cover) throws CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
+        MagicType m = MagicType.lookup(magic);
+        if (m == null) return tell(ctx, p, "cannot be shown \"" + magic + "\": there is no such magic", false);
+        var look = net.minecraft.world.phys.Vec3.directionFromRotation(0, p.getYRot());
+        WizardSystem.light(p, p.position().add(look.scale(11)).add(look.z * 4, 7, -look.x * 4), com.newuniverse.nusmp.blackclover.GrimoireCover.byName(cover.toUpperCase(java.util.Locale.ROOT), 3), m);
+        return tell(ctx, p, "sees a grimoire of light come (nothing is given)", true);
+    }
+
     private static int walk(CommandContext<CommandSourceStack> ctx, Road road, String magic, int leaves) throws CommandSyntaxException {
         ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
         MagicType wish = magic == null ? null : MagicType.lookup(magic);

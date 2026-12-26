@@ -79,12 +79,14 @@ public final class NamelessReward {
     static void clear(ServerPlayer p) { data(p).remove(KEY); data(p).remove(OFFERS); }
 
     /** Sends the menu to the player when they have a pick pending (no-op otherwise). */
-    public static void offer(ServerPlayer p) {
+    public static void offer(ServerPlayer p) { offer(p, 0); }
+    /** The same with another host in the hall. */
+    public static void offer(ServerPlayer p, int host) {
         int n = pending(p);
         if (n <= 0) return;
         if (!NamelessConfig.skillsByDifficulty()) { NamelessNet.send(p, new NamelessNet.Offer(n, ownedMask(p), availableMask() & (1L << NamelessLoot.OLD_POOL) - 1, 0, false, new int[0])); return; }
         int[] o = current(p); if (o.length < 3) { p.sendSystemMessage(Component.literal("Veldanava has nothing left to teach you: you already know every skill in his hall.").withStyle(net.minecraft.ChatFormatting.DARK_PURPLE)); NamelessNet.send(p, new NamelessNet.Offer(0, ownedMask(p), availableMask(), 0, false, new int[0])); return; }      // an open hall closes
-        NamelessNet.send(p, new NamelessNet.Offer(n, ownedMask(p), availableMask(), o[0], o[1] != 0, java.util.Arrays.copyOfRange(o, 2, o.length)));
+        NamelessNet.send(p, new NamelessNet.Offer(n, ownedMask(p), availableMask(), o[0], o[1] != 0, java.util.Arrays.copyOfRange(o, 2, o.length), host));
     }
 
     /** The kill is paid: each qualifying fighter gets the picks and rolls for the sceptre. Returns how many players were paid. */
@@ -103,7 +105,7 @@ public final class NamelessReward {
     }
 
     /** Adds picks with the difficulty they were won on; the skills are drawn when the hall opens for that pick. */
-    static void grant(ServerPlayer p, int picks, int step, boolean great) {
+    public static void grant(ServerPlayer p, int picks, int step, boolean great) {
         int had = pending(p), now = NamelessLoot.addPending(had, picks); ListTag l = offers(p); while (l.size() > had) l.remove(l.size() - 1);
         while (l.size() < had) l.add(new IntArrayTag(new int[]{step(p), 0})); for (int i = had; i < now; i++) l.add(new IntArrayTag(new int[]{step, great ? 1 : 0}));
         data(p).put(OFFERS, l); setPending(p, now);

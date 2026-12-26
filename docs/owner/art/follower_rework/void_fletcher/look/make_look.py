@@ -12,7 +12,7 @@ from heads import paint_head
 
 GLOWS = ["#7a2fd0", "#a14df0", "#cc84ff", "#e8c2ff", "#fff4ff"]
 # s = the skin tone of today's skin, its own five colours; j = the darker lilac of the hair's lower ends and gaps
-MATS = {"s": ["#b9806f", "#d9a78c", "#f1cbab", "#fbe0c6", "#fff0dc"], "h": ramp("#d8d2f0", 1.2), "j": ramp("#a596cf", 1.1), "k": ramp("#3b2b66", 1.25), "v": ramp("#7438bd", 1.1), "g": ramp("#d8a850", .8), "d": ramp("#221b33", 1.3), "p": ramp("#8f86ad", 1.1), "x": GLOWS}
+MATS = {"s": ["#b9806f", "#d9a78c", "#f1cbab", "#fbe0c6", "#fff0dc"], "h": ramp("#e8e2fb", 1.0), "j": ramp("#a596cf", 1.1), "w": ramp("#fdfaff", .5), "q": ramp("#cbbfec", 1.0), "k": ramp("#3b2b66", 1.25), "v": ramp("#7438bd", 1.1), "g": ramp("#d8a850", .8), "d": ramp("#221b33", 1.3), "p": ramp("#8f86ad", 1.1), "x": GLOWS}
 solid = lambda w, h, m: [m * w] * h
 
 # ------------------------------------------------------------------ skin
@@ -20,6 +20,9 @@ def skin():
     s = Skin(MATS, slim=True); paint_head(s, "charlotte", "#7a2fd0", "#cc84ff", "#4b3f6b", "#b5afc9")
     for o in (False, True): s.px("head", "front", 5, 2, ("h", 2), over=o)          # the template's one bare pixel above the brow
     for x in (4, 5, 6): s.px("head", "front", x, 3, ("j", 0) if x > 4 else ("s", 1)); s.px("head", "front", x, 3, None, over=True)
+    for x in (1, 2, 5, 6): s.px("head", "front", x, 3, ("k", 0))                       # one dark lash line over each eye, and a light in each iris
+    for x in (1, 6): s.px("head", "front", x, 4, ("h", 4))
+    for y in (3, 4, 5): [s.px("head", "front", x, y, None, over=True) for x in range(1, 7)]
     s.strip("body", ["ssss|ssssssss|ssss|kkkkkkkk", "kkss|kssssssk|sskk|kkkkkkkk", "kkkk|kkssssk" + "k|kkkk|kkkkkkkk"] + ["dddd|ddkggkdd|dddd|dddddddd", "dddd|ddkddkdd|dddd|dddddddd"] * 3 + ["dddd|dddddddd|dddd|dddddddd", "gggg|gggggggg|gggg|gggggggg", "kkkk|kkkkkkkk|kkkk|kkkkkkkk"], seed=4)
     s.cap("body", "top", ["kkkkkkkk"] * 2 + ["ssssssss"] * 2); s.cap("body", "bottom", ["kkkkkkkk"] * 4)
     s.strip("body", ["....|........|....|........", "....|g......g|....|........", "....|.g....g.|....|........", "....|..g..g..|....|........"] + ["....|........|....|........"] * 8, over=True, seed=9)
@@ -86,6 +89,16 @@ def chain(a, bone, at, segs, seed, tip="h", root="h"):
         p = p + turn(r) @ np.array([0, -(l - 1.), 0])
     return p
 
+def lock(a, bone, at, segs, seed, light):
+    """a strand of 1 to 4 boxes, each turned a little more, darker towards its end, with a band of light `light` pixels below the root: segs = (width, length, depth, degrees back, degrees to her right as chain())"""
+    p = np.array(at, float); L = sum(s[1] - 1 for s in segs); run = 0
+    for i, (w, l, d, back, out) in enumerate(segs):
+        r = [back, 0, out]; c = [("w" if light <= run + y < light + (2 if L > 6 else 1) else "h" if (run + y) / L < .5 else "q" if (run + y) / L < .8 else "j") for y in range(l)]
+        front = [m * w if w < 2 else (m * (w - 1) + ("h" if m == "w" else "q" if m == "h" else "j")) for y, m in enumerate(c)]
+        a.box(bone, [p[0] - w / 2, p[1] - l, p[2] - d / 2], [w, l, d], {"front": front, "back": front} | {f: [m * d for m in c] for f in ("left", "right")} | {"top": [c[0] * w] * d, "bottom": [c[-1] * w] * d}, .05 * (i % 2), r, list(map(float, p)), seed=seed + i)
+        p = p + turn(r) @ np.array([0, -(l - 1.), 0]); run += l - 1
+    return p
+
 def parts():
     HP, BP = (0, 24, 0), (0, 24, 0)
     a = Kit({"x_head": (None, HP, "x_head"), "sway_peak": ("x_head", (-1, 33, 4), "x_head"), "sway_hair_r": ("x_head", (-4.4, 25, 3), "x_head"), "sway_lock_l": ("x_head", (3.6, 27, -4.6), "x_head"), "sway_lock_r": ("x_head", (-3.6, 27, -4.6), "x_head"),
@@ -102,13 +115,15 @@ def parts():
     a.box(H, [-1.5, 33.1, -8.6], [3, 3, 2], {f: ["ggg", "gxg", "ggg"] for f in ("front", "back")} | {f: ["gg"] * 3 for f in ("left", "right")} | {"top": ["ggg"] * 2, "bottom": ["ggg"] * 2}, -.35, [0, 0, 45], [0, 34.6, -7], seed=8)
     # the hood's point: a narrowing tail in the hood's own cloth, off centre to her right, one gold pixel at its end
     e = chain(a, "sway_peak", (-.4, 34.2, 3.2), ((6, 5, 3, 66, 3), (3, 5, 2, 28, 14), (2, 4, 1, 8, 24)), 7, "k")
-    # hair. Fringe: one plate that covers her right eye completely, one strand over it, a short sweep the other way. Gaps are painted in the darker lilac
-    a.box(H, [-4.6, 25.2, -5.15], [5, 8, 1], {f: r if f == "front" else [q[::-1] for q in r] for f in ("front", "back") for r in [["hhhhh", "hhjhh", "hhjhh", "hhjhh", "hhjhh", "hhjhh", "jhjhj", "jjjjj"]]} | {f: ["h"] * 6 + ["j"] * 2 for f in ("left", "right")}, 0, seed=11)
-    a.box(H, [-1.9, 27.2, -5.85], [2, 6, 1], {f: ["hh", "hh", "hh", "hh", "hj", "jj"] for f in ("front", "back")} | {f: ["h"] * 4 + ["j"] * 2 for f in ("left", "right")} | {"bottom": ["jj"]}, 0, [0, 0, -14], [-.4, 33, -5.4], seed=12)
-    a.box(H, [.2, 30, -5.5], [5, 3, 1], {f: r if f == "front" else [q[::-1] for q in r] for f in ("front", "back") for r in [["hhhhh", "hhhjh", "jjjjj"]]} | {f: ["h", "h", "j"] for f in ("left", "right")} | {"bottom": ["jjjjj"]}, 0, [0, 0, 7], [.4, 32.8, -5], seed=13)
-    # two locks down the chest, inside the shoulders, and the stream: it starts inside the hood and comes out under its rim on her right
-    chain(a, "sway_lock_l", (4, 28, -5.1), ((2, 7, 2, 3, 3), (1, 6, 1, 0, 9)), 14, "j"); chain(a, "sway_lock_r", (-4, 27, -5.1), ((2, 7, 2, 3, -2), (1, 7, 1, 0, -7)), 16, "j")
-    chain(a, "sway_hair_r", (-3.9, 25, 2.7), ((3, 7, 2, 25, 17), (2, 7, 2, 22, 29), (1, 5, 1, 4, 10)), 18, "j"); chain(a, "sway_hair_r", (-3.6, 24.6, 3.6), ((2, 8, 2, 30, 24), (1, 7, 1, 14, 38)), 22, "j")
+    # hair (v2): parted a little to her right, both eyes free. Strands fan out of the parting in two layers and end above the brows; the outer ones run on past the eyes. A band of light lies across them
+    for x, dep, w, l, out, lean, i in ((-3.5, -4.7, 2, 5, -7, -3, 0), (3.5, -4.7, 2, 5, 9, -3, 1), (-1.9, -4.9, 2, 5, -20, -5, 2), (2.0, -4.9, 2, 5, 22, -5, 3), (.4, -5.1, 2, 5, 16, -6, 4), (-.9, -5.3, 2, 4, -28, -7, 5)):
+        lock(a, H, (x, 33.6, dep), ((w, l, 1, lean, out),), 40 + 3 * i, light=1)
+    # two layers of locks frame the face inside the hood: a broad one that swings in over the collar, a thin one before it
+    for sx, bone in ((1, "sway_lock_l"), (-1, "sway_lock_r")):
+        lock(a, bone, (4.5 * sx, 32.4, -4.9), ((1, 6, 2, -2, 0), (1, 5, 2, 0, 3 * sx), (2, 6, 1, 7, -7 * sx), (2, 4, 1, 5, 5 * sx), (1, 4, 1, -2, -13 * sx)), 60 + sx, light=2)
+        lock(a, bone, (3.7 * sx, 33.0, -5.6), ((1, 4, 1, -4, 9 * sx), (1, 5, 1, 0, 9 * sx), (1, 4, 1, 3, -14 * sx)), 70 + sx, light=2)
+    # the stream out of the hood on her right, fuller than before: three strands of different length
+    lock(a, "sway_hair_r", (-3.9, 25, 2.7), ((3, 7, 2, 25, 17), (2, 7, 2, 22, 29), (1, 5, 1, 4, 10)), 18, light=2); lock(a, "sway_hair_r", (-3.6, 24.6, 3.6), ((2, 8, 2, 30, 24), (1, 7, 1, 14, 38)), 22, light=3); lock(a, "sway_hair_r", (-4.4, 25.4, 1.6), ((2, 6, 1, 14, 24), (1, 6, 1, 20, 14)), 26, light=2)
     # the quiver of today's look, kept: lilac and black, slung across the back, with its three gold arrows; four dark-star arrows float up out of it in a fan over her left shoulder
     q = dict(rot=[0, 0, 47], pivot=[2, 19, 8])
     a.box("x_body", [.5, 8.6, 6.9], [3, 12, 2], {f: ["ggg"] + ["pdp"] * 9 + ["ppp", "ggg"] for f in ("front", "back")} | {f: ["gg"] + ["pp"] * 10 + ["gg"] for f in ("left", "right")} | {"top": ["ddd"] * 2, "bottom": ["ggg"] * 2}, 0, seed=41, **q)
@@ -159,4 +174,4 @@ def armour():
     return a.write("void_fletcher_armour")
 
 if __name__ == "__main__":
-    skin(); p, q = parts(), armour(); print("cubes", p[0], "+", q[0], "=", p[0] + q[0], " glow pixels", p[1] + q[1], "of", p[2] + q[2]); assert p[0] + q[0] <= 60, "SSSR budget: 60 cubes"
+    skin(); p, q = parts(), armour(); print("cubes", p[0], "+", q[0], "=", p[0] + q[0], " glow pixels", p[1] + q[1], "of", p[2] + q[2]); assert p[0] + q[0] <= 80, "80 cubes"

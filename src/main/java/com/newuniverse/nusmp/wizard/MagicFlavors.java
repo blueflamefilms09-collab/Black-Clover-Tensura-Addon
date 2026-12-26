@@ -18,7 +18,7 @@ import java.util.Set;
  *       flavors. Every attribute that can be rolled for a soul (all but Anti-Magic, Kotodama, Curse and the devil-only Demon magics)
  *       is reachable, not just Fire, Water, Wind and Earth.</li>
  *   <li><b>Hybrids.</b> When two attributes from different flavors are nearly tied, the mage does not get two grimoires: the pair
- *       fuses. If the two flavors have a well-known blend (Fire and Water give Glass, Plant and Making give Cotton as for Charmy, Fire
+ *       fuses. If the two flavors have a well-known blend (Plant and Making give Cotton as for Charmy, Fire
  *       and Earth give Magma ...) the grimoire is that attribute's book, with the fused pair written on it; otherwise it is the main
  *       attribute's book with the other attribute fused in. Either way the grimoire gets a Signature Spell built from both parents
  *       (book.SignatureSpell).</li>
@@ -110,6 +110,16 @@ public final class MagicFlavors {
         for (Flavor x : flavors(a)) for (Flavor y : flavors(b)) if (x == y) return true;
         return false;
     }
+
+    /**
+     * The owner's rule: a magic of fire and a magic of water never mix (Flame, Explosion, Magma and Ash against Water, Ice, Snow, Mist, Mercury ...). The main flavor decides, so Storm Magic, which only
+     * carries some rain, still mixes with fire. Server setting wizard.fireAndWaterNeverMix.
+     */
+    public static boolean neverMix(MagicType a, MagicType b) { return fire(a) && water(b) || water(a) && fire(b); }
+
+    private static boolean fire(MagicType m) { return main(m) == Flavor.HOT; }
+
+    private static boolean water(MagicType m) { return main(m) == Flavor.FLOW || main(m) == Flavor.COLD; }
 
     /** The attribute's main flavor. */
     public static Flavor main(MagicType m) { Flavor[] f = FLAVORS.get(m); return f == null || f.length == 0 ? null : f[0]; }

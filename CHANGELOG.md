@@ -1,5 +1,83 @@
 # Changelog
 
+## 7.56.0: The tower's grimoire is made of light
+
+- **FIXED (important):** in 7.55.0 nobody could get a grimoire: the new copy guard also stopped this mod itself. Please skip 7.55.0.
+- **REPLACED:** the grimoire that comes from the tower's shelf was a floating book item. Now it is a particle effect: sparks gather into an open book in the colour of your magic, it flies to you with a trail and turning pages, opens in front of you with the sign of your cover above it (clover with your number of leaves, spade, heart or diamond), and falls apart into sparks that go into you.
+- **NEW:** a page turns when it arrives and a chime rings when it enters you (sounds the game already has).
+- **KEPT:** the old floating book: `tower.grimoireOfLight = false` (server). The books that fly around in the tower, the three roads, the questions and what you get are the same.
+- **ADMIN:** `/multiverse wizard arrival <player> [magic] [cover]` shows only the effect; nothing is given.
+- **COST:** one packet per grimoire to players near, no entity any more. At most 560 sparks for 4 to 6 seconds, half of them far away; the effect budget can leave them out.
+
+## 7.55.0: The new relics, and a grimoire cannot be copied (broken: use 7.56.0)
+
+- **FIXED:** Predator-like skills can no longer take a grimoire. Copy skills of other mods taught it directly and slipped past the old check when the thief already had a grimoire; now only this mod or an operator's command can teach one. It also covers the one Grimoire skill, the forbidden pages and the old Time pages.
+- **FIXED:** the Black Sword Greed no longer devours a grimoire, the Silver Tongue can no longer trade or copy one, and the shop's skill scrolls and the dragon wishes no longer hold the one Grimoire skill.
+- **FIXED:** "A grimoire cannot be taken" is now told to the thief, not to the victim.
+- **REPLACED:** seven relics remade in Blender: Zogratis Hourglass (the sand runs and the glass turns over), Vassal Book, Vassal Fan, Vassal Gauntlet, Viola of Moonlit Spirits, Wisp Lantern, Written Consent.
+- **REPLACED:** 12 Black Clover weapons look like in the anime (both demon swords, Licht's two, Wizard King's Vow, Crimson Lion's Flame Lance, Silver Eagle's Galewing Bow, Magic Emperor's Black Halberd, Apprentice's Training Sword, Magna's Soul Bat, Spirit of Zephyr, Spirit of Boreas), and both Elsdocias have the right clover.
+- **REPLACED:** Black Sword Greed is purple again. Black Gunblade of Envy, Deliverance, Delver's Longsword, Ea and Flamecutter are redrawn; the seven crossbows are rebuilt as real crossbows, each with its own body.
+- **KEPT:** names, damage, abilities, engravings and Better Combat. The Valkyrie Drill Lance has its original look back. The old looks are in the Classic Looks add-on (`classicKatanas`).
+- **SETTING:** `guard.grimoireGuard = false` (server) lets grimoires be copied again.
+- **ADMIN:** nothing new: `/give` for the weapons, `/skilltest grant <player> <skill>` to give a copy skill, `/multiverse grimoire give` still gives grimoires.
+- **COST:** no packets, nothing per tick; one short check only when a player learns a grimoire skill. Hourglass about 370 squares, only for who sees it.
+- **CAVEAT:** a grimoire that was copied before this version stays with its thief if they also have one of their own; an admin can take it with `/skilltest revoke`.
+
+## 7.54.0: Classic Looks is now an optional add-on
+
+- **REPLACED:** the old weapon, relic and follower looks are no longer in the main jar. They are in a second jar, `anime-classic-looks`, in the same release. Nothing is deleted.
+- **NEW:** the add-on "Anime Multiverse: Classic Looks" (1,670 old models, skins and effects). Put it next to the main mod and the old-look settings work as before; a server does not need it.
+- **KEPT:** every new look, all skills, damage, items and worlds. Without the add-on an old-look setting shows the new look and says so once in the log.
+- **SETTINGS that need the add-on:** `models.classicHeroWeaponModels`, `models.classicFollowerWeapons`, `vassalForms.classic`, `classicStyleWave2`, `classicStyleWave3`, `classicKatanas`, the Lord weapons' `classicModels`, Greed's old hands, `followers.remade` = off.
+- **COST:** the main mod loads fewer files; nothing new per tick, no packets.
+
+## 7.53.0: Grimoires and Gacha followers, the big update
+
+**Gacha followers**
+- **NEW:** 21 followers have new looks, weapons of their own and standing poses; the bows are held and drawn like an archer's.
+- **NEW:** 104 follower skills have new icons; the Unique and Ultimate ones move, and the ability keys show the moving icon of the attack you scrolled to for three follower skills.
+- **NEW:** the followers' big moves are flowing magic with sounds of their own (Path of Totality, Hollow Firmament, Ragnarok Hunt, Sword Rain, Palace Garden, White Hunt, The Tree Still Stands ...).
+- **REPLACED:** the older looks, icons and effects of those followers. Settings bring them back: `followers.newLooks`, `followers.remade`, `followers.newEffects`, `skillIcons.newFollowerIcons`.
+- **NEW:** game rule `animeMultiverseFollowerTrees` (true): the World-Tree Guardian's tree grows from real blocks for a moment.
+
+**Grimoires**
+- **NEW:** the open book shows the spell you chose, with its own page: every spell of all 105 magics. Mixed books make their own pages.
+- **NEW:** the Briar spells are real 3D models; mixed magics cast named spells built from both parents (all 105 magics).
+- **NEW:** fire and water magics are never mixed in a new grimoire. Advancement "Every Spell Has a Page".
+- **REPLACED:** the flat Briar pieces and the old shapes of the mixed spells. `visual.solidSpells`, `visual.solidMixes`, `visual.spellPages` in `anime_multiverse/grimoire-client.toml` and the server setting `wizard.namedMixedSpells` bring them back.
+
+- **KEPT:** damage, cost, cooldowns, cards, Time Magic, old grimoires in old worlds.
+- **SIZE:** the release jar is packed tighter by the build (`tools/size/shrink_jar.py`): the same files and the same pixels, a smaller download. A jar over 500 MB no longer gets released.
+- **ADMIN:** `/multiverse gacha effect <move>`, `/multiverse gacha card <player> <card>`, `/anime_multiverse grimoire turn <player> <page>`, `/anime_multiverse grimoire book <player>`.
+- **COST:** drawn on the player's computer only: a big follower move at most about 2,000 faces, 12 at once; an open book at most 810. No new packets per tick, nothing new on the server per tick.
+- **CAVEAT:** not in yet: the new look for all spells at the quality of the follower moves (Time Magic, Sealing Magic and three mixed spells exist as films), and the skill kits of the five newest cards. Models, pictures and sounds were made by scripts.
+
+## 7.52.0: The hall has guests
+
+- **NEW:** Miren, Asta and Noelle can wait in Veldanava's hall instead of the dragon. They stand behind the stone table with their hands on it, greet you with a wave, follow your pointer with their head, blink, tap the table, look up at the moon, stretch, and their hair moves. Miren's cards float around her.
+- **NEW:** the hall can offer relics and grimoires, not only skills. Relics show the road they lead to, grimoires their kingdom and magic.
+- **NEW:** the relic vaults of the dungeon use the hall. When a vault shows its relics, everybody inside gets a line in chat, "Open the hall to choose your relic"; touching a pedestal opens the same hall. Which of the four waits there depends on the vault.
+- **NEW:** advancement "They Kept a Stand for You" (dungeon tab): choose a relic in the hall.
+- **REPLACED:** touching a vault's pedestal took its relic at once; now it opens the hall. `relicHall = false` in `anime_multiverse/labyrinth-mega-theme-server.toml` brings the old way back.
+- **KEPT:** the vault's rules: one relic per vault for the whole team, the first choice counts, the others crumble, the catastrophe, the next road. The dragon and his skills after Nameless are the same.
+- **FIXED:** "Great fight!" was too dark to read. The dragon stands a little lower, so his horns are not cut off when he looks up.
+- **ADMIN:** `/multiverse menu hall_miren`, `hall_asta`, `hall_noelle` (skills, really given), `hall_grimoires`, `hall_relics` (a look only, nothing is given, a different host each time); `/multiverse hall_grimoires <players> [veldanava|miren|asta|noelle]` opens the hall with three grimoires and gives the chosen one. Players: `/anime_multiverse_hall` (what the chat line runs).
+- **COST:** one packet of about 200 bytes when a hall opens, one per choice; one small entry per player who has it open; nothing per tick. On the looking player's computer at most about 2,000 squares a frame with a guest, less than with the dragon.
+- **CAVEAT:** grimoires are not handed out anywhere in play yet; the owner decides where. The three guests are the approved skins and models, cut into moving parts by a script. A whole team in one vault was not tested with real players.
+
+## 7.51.0: Veldanava's hall comes alive
+
+- **NEW:** the hall boots up. It starts dark, two eyes open, the candles light one by one, he raises his head and beats his wings open, then the stands rise. 3.7 seconds; a click or any key skips it.
+- **NEW:** he has wings now and does not stand still while you choose: he breathes smoke through his nostrils, drums his claws on the throne, sneezes smoke, shakes his wings, yawns and tilts his head.
+- **NEW:** music and sounds for the hall (own calm loop of 66 seconds, 12 quiet effects). Two buttons at the top right turn each of them on, quiet or off.
+- **NEW:** `/multiverse menu` opens the mod's menus without the fight, item or skill that normally leads to them.
+- **REPLACED:** the Minecraft sounds the hall borrowed before.
+- **KEPT:** the hall's look, its skills, its rules and every setting.
+- **ADMIN:** `/multiverse menu` (a list you can click), `/multiverse menu <name> [player]`, permission 2. 32 menus, for example `veldanava`, `gacha`, `soul_forge`, `beast_will`, `pact`, `meditation`. They are the real menus: what you take or buy in one counts.
+- **SETTINGS:** `hallMusic` and `hallSounds` (0 off, 1 quiet, 2 on) in `anime_multiverse/gachastar-client.toml`.
+- **COST:** only on the computer of the player who has the hall open: at most about 3,300 squares a frame, one music stream. `/multiverse menu` sends one packet of at most 34 bytes. Nothing per tick on the server.
+- **CAVEAT:** pictures, dragon and sounds were made by scripts (Blender for the models). A menu that needs its place or its owner (dungeon map, companion talk, tower questions) is not in the list.
+
 ## 7.50.0: One dungeon for the whole server, and one name
 
 - **NEW:** the Mega-Dungeon is one place for everybody. Before, every team and every solo player got a private copy of all floors that was never deleted, so a public server's world folder grew with every new visitor. Now all players walk the same floors, at most 200 on each of the two roads.

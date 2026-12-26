@@ -88,7 +88,7 @@ class CloverGrimoireTest {
             count[0] = 0;
             CloverDraw.Sink sink = (l, x, y, z, u, v, nx, ny, nz, a) -> { count[0]++; assertTrue(u >= 0 && u <= 1 && v >= 0 && v <= 1 && !Float.isNaN(x + y + z), body); };
             draw.book(sink, mesh, new CloverDraw.Front(body, "BLACK_MAGIC", 0, 0, 1, true), 1);
-            draw.glow(sink, mesh.body(body), 1, -1, 2.4f, 1);
+            draw.glow(sink, mesh, body, 1, 300, 120, -200, 2.4f, 1);
             for (int k = 0; k < CloverPose.MAX_LEAVES; k++) draw.leaf(sink, mesh.body(body), 1, .1f + k * .15f);
             draw.circle(sink, CloverDraw.Layer.HALO, mesh.body(body), 1, 18, .02f, 0, 1);
             draw.circle(sink, CloverDraw.Layer.LIGHT, mesh.body(body), 1, 13, .44f, 30, 1);
@@ -187,8 +187,8 @@ class CloverGrimoireTest {
         assertEquals("flame", a.name());
         assertEquals("water", e.name());
         int[] f = CloverPainter.paint(sheet("flame"), sheet("water"), two, a, e);
-        int left = f[30 * CloverPainter.W + 14], right = f[130 * CloverPainter.W + 112];
-        assertTrue((left >> 16 & 255) > (left & 255) && (right & 255) > (right >> 16 & 255), "fire above, water below: " + Integer.toHexString(left) + " " + Integer.toHexString(right));
+        int leather = f[140 * CloverPainter.W + 22], border = f[30 * CloverPainter.W + 8];
+        assertTrue((leather >> 16 & 255) > 2 * (leather & 255) && (border & 255) > (border >> 16 & 255), "red leather in a blue border: " + Integer.toHexString(leather) + " " + Integer.toHexString(border));
     }
 
     @Test
@@ -281,4 +281,53 @@ class CloverGrimoireTest {
         assertTrue(fl.contains("GrimoireRevampConfig.clover()") && fl.contains("juliusCylinder(pose"), "Julius keeps his drum");
         assertFalse(Files.readString(SRC.resolve("grimoire/CloverPainter.java")).toLowerCase(Locale.ROOT).contains("net.minecraft"));
     }
+
+    /** The glow runs round the book as it is seen, from every side, closed and open: a closed ring outside the covers, behind them, never a box of its own. */
+    @Test
+    void theGlowFollowsTheOutline() {
+        CloverMesh mesh = CloverMesh.get();
+        CloverDraw draw = new CloverDraw();
+        for (String body : mesh.bodies().keySet()) for (float open : new float[]{0, .5f, 1}) for (int side = 0; side < 12; side++) {
+            double yaw = side * Math.PI / 6 + .05, pitch = (side % 3 - 1) * .6;
+            float ex = 8 + (float) (Math.sin(yaw) * Math.cos(pitch)) * 60, ey = 8 + (float) Math.sin(pitch) * 60, ez = 8 + (float) (Math.cos(yaw) * Math.cos(pitch)) * 60;
+            float[] f = {(8 - ex) / 60, (8 - ey) / 60, (8 - ez) / 60}, span = {0, 0, -1e9f, 1e9f, 0, 0};           // widest dot of the book, of the light; farthest dot of the book, nearest of the light; dots of light; of them at the outer edge
+            CloverDraw.Sink sink = (l, x, y, z, u, v, nx, ny, nz, a) -> {
+                float dx = x - ex, dy = y - ey, dz = z - ez, d = dx * f[0] + dy * f[1] + dz * f[2], k = 60 / d, px = dx * k - f[0] * 60, py = dy * k - f[1] * 60, pz = dz * k - f[2] * 60, r = (float) Math.sqrt(px * px + py * py + pz * pz);
+                assertFalse(Float.isNaN(r), body);
+                if (l == CloverDraw.Layer.BOOK) { span[0] = Math.max(span[0], r); span[2] = Math.max(span[2], d); }
+                else { span[1] = Math.max(span[1], r); span[3] = Math.min(span[3], d); span[4]++; if (a == 0) span[5]++; }
+            };
+            draw.book(sink, mesh, new CloverDraw.Front(body, "THREE_LEAF", 0, 0, 0, false), open);
+            draw.glow(sink, mesh, body, open, ex, ey, ez, 2, 1);
+            String where = body + " open " + open + " from " + side;
+            assertTrue(span[3] >= span[2], where + ": the light lies in front of the book");
+            assertTrue(span[1] > span[0] + .8f && span[1] < span[0] + 3.2f, where + ": book " + span[0] + ", light " + span[1]);
+            assertTrue(span[4] <= 2 * 48 * 4 && span[5] == span[4] / 4, where + ": it fades out all the way round");
+        }
+    }
+
+    /** Every pair of magics gets one designed book, the same whichever comes first, in colours that can be told apart. */
+    @Test
+    void aMixedMagicHasACoverOfItsOwn() throws Exception {
+        List<String> all = names("blackclover/MagicType.java");
+        for (String a : all) for (String b : all) if (a.compareTo(b) < 0) {
+            CloverDesign d = CloverDesign.of(BookLook.resolve("THREE_LEAF", a, null, 0, a + ":" + b));
+            assertEquals(d, CloverDesign.of(BookLook.resolve("THREE_LEAF", b, null, 0, b + ":" + a)));
+            assertTrue(Math.abs(light(d.cover()) - light(d.second())) >= .12, a + ":" + b + " border and leather look the same");
+            assertTrue(d.size() > 0 && d.great());
+        }
+        Set<Integer> seen = new HashSet<>();
+        for (String other : List.of("WATER", "ICE", "SWORD", "PLANT", "SHADOW", "LIGHT", "STAR", "STEEL")) {
+            byte[] f = fine("flame"), o = fine(other.toLowerCase(java.util.Locale.ROOT));
+            boolean lead = SymbolMaker.plan("FLAME", other).leader().equals("FLAME");
+            byte[] made = CoverMaker.sheet(lead ? f : o, lead ? o : f, lead ? new String[]{"FLAME", other} : new String[]{other, "FLAME"}, false);
+            int w = CloverPainter.W * 2, metal = 0;
+            byte[] front = new byte[256 * 320];
+            for (int y = 0; y < 320; y++) for (int x = 0; x < 256; x++) { front[y * 256 + x] = made[y * w + x]; if (made[y * w + x] == 1) metal++; }
+            assertTrue(metal > 9000 && metal < 40000, other + ": metal " + metal);
+            assertTrue(seen.add(Arrays.hashCode(front)), other);
+        }
+    }
+
+    private static double light(int c) { return ((c >> 16 & 255) * .30 + (c >> 8 & 255) * .59 + (c & 255) * .11) / 255; }
 }

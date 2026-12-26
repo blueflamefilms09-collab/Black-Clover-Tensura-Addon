@@ -77,12 +77,14 @@ def body():
     for s in(-1,1):
         C('scale',(s*1.75,4.35,4.7),(1.2,.7,2.2)); C('scale',(s*2.75,5.0,4.7),(1.9,2.2,2.3)); C('blue',(s*2.85,4.95,5.75),(1.9,2.3,.5),E3(0,s*8,0)); C('gold',(s*2.9,3.78,5.68),(1.8,.12,.18),E3(0,s*8,0),plain=True); a,b=V(s*3.0,4.6,4.5),V(s*3.3,2.2,3.75); C('scale',(a+b)/2,(1.3,(b-a).length*1.1,1.4),frame(b-a)); a,b=V(s*3.25,2.3,3.85),V(s*2.5,.1,4.05); C('scale',(a+b)/2,(1.05,(b-a).length*1.1,1.0),frame(b-a))
         C('gold',(s*3.7,2.9,4.6),(.3,.9,.3),E3(-30,0,0),plain=True); C('blue',(s*2.42,-.2,4.12),(1.3,1.1,.42)); C('scale',(s*2.42,-.25,3.85),(1.4,1.2,.4)); C('gold',(s*2.42,-.72,4.2),(1.34,.1,.12),plain=True)
-        for k in range(3): x=s*2.42+(k-1)*.46; C('scale',(x,-.98,3.9),(.36,.5,.4),plain=True); C('scale',(x,-1.18,3.55),(.32,.3,.5),plain=True); C('claw',(x,-1.24,3.08),(.2,.2,.5),plain=True)
     return o
+# the fingers move in the game; each lies around its knuckle
+KNUCKLE=[(s*2.42+(k-1)*.46,-.78,3.98) for s in(-1,1) for k in range(3)]
+def fingers(): return [Cube(f'finger{i}',m,c,z,plain=True) for i in range(6) for m,c,z in(('scale',(0,-.2,-.08),(.36,.5,.4)),('scale',(0,-.4,-.43),(.32,.3,.5)),('claw',(0,-.46,-.9),(.2,.2,.5)))]
 def seen(c,q):
     """a face that never turns to the viewer needs no picture"""
     n=(q[1]-q[0]).cross(q[3]-q[0]); n=-n.normalized(); return n.y<.8
-def atlas(cubes,W=256,pad=1,seed=3):
+def atlas(cubes,W=512,pad=1,seed=3):
     """paints and packs every face; returns the picture and per face: cube, corners, uv in pixels"""
     rng=np.random.default_rng(seed); F=[]
     for c in cubes:

@@ -3,4 +3,4 @@
  "pose": {"arm_r": [24, 8, 0], "arm_l": [14, 8, 0], "leg_r": [-6, 3, 0], "leg_l": [8, 3, 0]},
  "pieces": [{"geo": "../model/fenrir_parts.geo.json", "tex": "../model/fenrir_parts.png", "glow": "../model/fenrir_parts_glow.png"},
             {"geo": "../model/fenrir_armour.geo.json", "tex": "../model/fenrir_armour.png", "glow": "../model/fenrir_armour_glow.png"}],
- "brokenbond": "new"}
+ "weapons": [{"hand": "r", "mesh": "../weapon/brokenbond_greatfang.txt", "tex": "../weapon/brokenbond_greatfang.png", "glow": "../weapon/brokenbond_greatfang_glow.png", "length": 2.05, "grip": 0.1551, "tilt": 118, "twist": 0}]}

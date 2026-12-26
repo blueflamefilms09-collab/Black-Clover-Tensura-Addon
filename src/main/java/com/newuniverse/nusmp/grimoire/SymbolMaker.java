@@ -14,7 +14,7 @@ import java.util.Map;
  * Works on sheets of levels (see {@link CloverPainter}); the drawings stand in the foot of each sheet, painted by tools/blender/grimoire_plates.py. Pure: no game classes.
  */
 public final class SymbolMaker {
-    /** How the second drawing joins the first: on its brow, looking out from behind it, in its heart, as its other half, circling it, budding from it. */
+    /** How the second drawing joins the first: in the freest place beside it, looking out from behind it, in its heart, as its other half across a curved seam, circling it, in the three freest places round it. */
     public enum Way { CROWN, BEHIND, HEART, HALVES, CIRCLE, BUDS }
 
     /** What a pair's sign is made of. */
@@ -59,34 +59,46 @@ public final class SymbolMaker {
     }
 
     /** The first half's sheet with the pair's own sign on its left page; the sheet itself where the drawings are missing. In the result 3 is the wash of the first half's colour (5 in the shade, 6 in the light) and 4 of the second's (7, 8). */
-    static byte[] page(byte[] a, byte[] b, String nameA, String nameB) {
+    static byte[] page(byte[] a, byte[] b, String nameA, String nameB) { return empty(a, CloverPainter.scale(a)) || empty(b, CloverPainter.scale(a)) ? a : draw(a, b, nameA, nameB, true); }
+
+    /** The sign alone, at the top left of an empty sheet (its middle where {@link #page} has it), with the levels of a page. */
+    static byte[] sign(byte[] a, byte[] b, String nameA, String nameB) {
+        byte[] page = draw(a, b, nameA, nameB, false);
+        int s = CloverPainter.scale(a), w = CloverPainter.W * s;
+        byte[] out = new byte[page.length];
+        for (int y = 0; y < L[3] * s; y++) System.arraycopy(page, (L[1] * s + y) * w + L[0] * s, out, y * w, L[2] * s);
+        return out;
+    }
+
+    private static byte[] draw(byte[] a, byte[] b, String nameA, String nameB, boolean framed) {
         int s = CloverPainter.scale(a);
-        if (empty(a, s) || empty(b, s)) return a;
         Plan p = plan(nameA, nameB);
         boolean aLeads = p.leader.equals(nameA);
         byte[] lead = aLeads ? a : b, follow = aLeads ? b : a, out = a.clone();
         Ink k = new Ink(out, s, aLeads ? WASH : WASH_B, aLeads ? WASH_B : WASH);
-        k.frame((p.seed >>> 8 & 1) == 0 ? lead : follow, lead, follow);
-        float half = BIG[2] / 2f, m = MEDIUM[2] / 2f;
-        boolean flip = (p.seed >>> 9 & 1) == 0;
-        float side = flip ? -1 : 1;
-        switch (p.way == Way.HALVES && !k.fit(lead, follow) ? Way.CROWN : p.way) {
-            case CROWN -> { k.stamp(lead, BIG, CX - side * 3, CY + 4, false, false, 0); k.surface(p, lead, CX - side * 3, CY + 4); k.stamp(follow, MEDIUM, CX + side * 15, CY - 16, true, false, 2); }
+        if (framed) k.frame((p.seed >>> 8 & 1) == 0 ? lead : follow, lead, follow);
+        else k.bare();
+        float side = (p.seed >>> 9 & 1) == 0 ? -1 : 1;
+        switch (p.way) {
+            case CROWN -> {
+                float way = k.free(lead, -Math.PI / 2, 9, null), c = (float) Math.cos(way), d = (float) Math.sin(way);
+                k.stamp(lead, BIG, CX - c * 4, CY - d * 4, false, false, 0); k.surface(p, lead, CX - c * 4, CY - d * 4); k.stamp(follow, MEDIUM, CX + c * 20, CY + d * 20, true, false, 2);
+            }
             case BEHIND -> {
                 for (int i = -1; i <= 1; i++) k.stamp(follow, MEDIUM, CX + i * 19, CY - 15 - (i == 0 ? 6 : 0), true, i < 0, 1);
                 k.stamp(lead, BIG, CX, CY + 5, false, false, 2); k.surface(p, lead, CX, CY + 5);
             }
             case HEART -> { k.stamp(lead, BIG, CX, CY, false, false, 0); k.surface(p, lead, CX, CY); k.stamp(follow, MEDIUM, CX, CY + 2, true, false, 2); }
-            case HALVES -> k.halves(lead, follow, side, p);
+            case HALVES -> { k.seam(side); k.stamp(lead, MEDIUM, CX - side * 12.5f, CY - 7, false, false, 1); k.stamp(follow, MEDIUM, CX + side * 12.5f, CY + 7, true, false, 1); }
             case CIRCLE -> {
-                k.stamp(lead, BIG, CX, CY, false, false, 0); k.surface(p, lead, CX, CY);
-                int n = 6 + (p.seed >>> 10 & 1) * 2;
-                for (int i = 0; i < n; i++) { double t = Math.PI * 2 * (i + .5) / n; k.stamp(follow, SMALL, CX + 26.5f * (float) Math.cos(t), CY + 26.5f * (float) Math.sin(t), true, i % 2 == 1, 1); }
+                int n = 6 + (p.seed >>> 10 & 1);
+                for (int i = 0; i < n; i++) { double t = Math.PI * 2 * i / n - Math.PI / 2; k.stamp(follow, SMALL, CX + 23.5f * (float) Math.cos(t), CY + 23.5f * (float) Math.sin(t), true, Math.cos(t) < -.01, 0); }
+                k.stamp(lead, MEDIUM, CX, CY, false, false, 1);
             }
             case BUDS -> {
                 k.stamp(lead, BIG, CX, CY, false, false, 0); k.surface(p, lead, CX, CY);
-                int n = 5 + (p.seed >>> 10 & 1);
-                for (int i = 0; i < n; i++) { float[] q = k.rim(lead, Math.PI * (-.5 + 2.0 * i / n)); k.stamp(follow, SMALL, CX + q[0] * .88f, CY + q[1] * .88f, true, i % 2 == 1, 1); }
+                float[] taken = {99, 99, 99};
+                for (int i = 0; i < 3; i++) { float t = taken[i] = k.free(lead, -Math.PI / 2, 4, taken); k.stamp(follow, SMALL, CX + 24 * (float) Math.cos(t), CY + 24 * (float) Math.sin(t), true, Math.cos(t) < 0, 1); }
             }
         }
         return out;
@@ -95,7 +107,7 @@ public final class SymbolMaker {
     /** A level of a drawing in one of the two washes. */
     private static int tone(int v, byte wash) { return v == WASH ? wash : (v == SHADE || v == LIT) && wash == WASH_B ? v + 2 : v; }
 
-    private static boolean empty(byte[] sheet, int s) {
+    static boolean empty(byte[] sheet, int s) {
         for (int y = 0; y < BIG[3] * s; y++) for (int x = 0; x < BIG[2] * s; x++) if (at(sheet, s, BIG, x, y) != 0) return false;
         return true;
     }
@@ -111,6 +123,8 @@ public final class SymbolMaker {
         Ink(byte[] out, int s, byte wash, byte washB) { this.out = out; this.s = s; this.wash = wash; this.washB = washB; }
 
         private void set(int x, int y, int v) { if (x >= 0 && y >= 0 && x < L[2] * s && y < L[3] * s) out[(L[1] * s + y) * CloverPainter.W * s + L[0] * s + x] = (byte) v; }
+
+        void bare() { for (int y = 0; y < L[3] * s; y++) for (int x = 0; x < L[2] * s; x++) set(x, y, 0); }
 
         /** The page of one of the two, its drawing taken out, the small signs in the corners shared between them. */
         void frame(byte[] page, byte[] lead, byte[] follow) {
@@ -135,32 +149,25 @@ public final class SymbolMaker {
             }
         }
 
-        /** True if both drawings are there along most of the middle line, so their halves really meet. */
-        boolean fit(byte[] lead, byte[] follow) {
-            int w = BIG[2] * s, both = 0, any = 0;
-            for (int y = 0; y < w; y++) {
-                boolean one = false, two = false;
-                for (int x = w / 2 - 6 * s; x < w / 2 + 6 * s; x++) { one |= at(lead, s, BIG, x, y) >= BARE; two |= at(follow, s, BIG, x, y) >= BARE; }
-                if (one || two) any++;
-                if (one && two) both++;
+        /** The direction where a drawing leaves most room, so that a second one hides little of it; a little rather near {@code wish}, {@code taken} = ones already used. */
+        float free(byte[] sheet, double wish, float pull, float[] taken) {
+            float best = 0, least = Float.MAX_VALUE;
+            for (int i = 0; i < 16; i++) {
+                double a = Math.PI * 2 * i / 16 - Math.PI;
+                boolean used = false;
+                if (taken != null) for (float t : taken) used |= t < 9 && Math.cos(a - t) > .1;
+                if (used) continue;
+                float full = 0, cx = BIG[2] / 2f + 19 * (float) Math.cos(a), cy = BIG[3] / 2f + 19 * (float) Math.sin(a);
+                for (int y = -10; y <= 10; y += 2) for (int x = -10; x <= 10; x += 2) if (at(sheet, s, BIG, Math.round((cx + x) * s), Math.round((cy + y) * s)) != 0) full++;
+                full -= pull * (float) Math.cos(a - wish);
+                if (full < least) { least = full; best = (float) a; }
             }
-            return both > any * .85f;
+            return best;
         }
 
-        /** One half of each, grown together along a crooked seam. */
-        void halves(byte[] lead, byte[] follow, float side, Plan p) {
-            int w = BIG[2] * s, x0 = Math.round(CX * s - w / 2f), y0 = Math.round(CY * s - w / 2f);
-            for (int y = 0; y < w; y++) {
-                float seam = w / 2f + s * (3.2f * (float) Math.sin(y / (float) s * .42f + (p.seed & 7)) + 1.4f * (float) Math.sin(y / (float) s * 1.1f));
-                boolean any = false;
-                for (int x = 0; x < w; x++) {
-                    boolean one = (x - seam) * side < 0;
-                    int v = Math.abs(x - seam) < 1.6f * s ? 0 : at(one ? lead : follow, s, BIG, x, y);
-                    any |= at(lead, s, BIG, x, y) != 0 || at(follow, s, BIG, x, y) != 0;
-                    if (v != 0) set(x0 + x, y0 + y, v == BARE ? 0 : tone(v, one ? wash : washB));
-                }
-                if (any) for (int i = 0; i < Math.max(1, s); i++) set(x0 + Math.round(seam) + i, y0 + y, INK);
-            }
+        /** The curved line between two halves. */
+        void seam(float side) {
+            for (int i = 0; i <= 90; i++) { float t = i / 45f - 1; dot(CX + side * 15 * (float) Math.sin(Math.PI * t) * -.62f + side * t * 9, CY - t * 28.5f, .75f, INK); }
         }
 
         /** The farthest dot of the big drawing in a direction, from its middle. */

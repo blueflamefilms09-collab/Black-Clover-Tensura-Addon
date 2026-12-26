@@ -91,8 +91,8 @@ def loader_gaps(path):
     return ([f"bones {', '.join(odd)}"] if odd else []) + (["turned bones"] if any(any(b.get("rotation", ())) for b in B) else []) + (["per-face UV"] if any(isinstance(c.get("uv"), dict) for b in B for c in b["cubes"]) else [])
 
 class Follower:
-    """spec: {"name", "skin", "slim", "scale", "pose": {limb: [forward, outward, twist]}, "pieces": [{"geo", "tex", "glow"?}], "weapons": [{"hand": "r", "tilt": 70, "twist": 0, ... geo+tex(+glow), or mesh+tex(+glow)+length+grip}]}
-    Paths are relative to the json file, or "assets:..." for the mod's own files (read only). A weapon geo: grip at 0,0,0, tip up +y, 16 units = 1 block. A weapon mesh: weapon_meshes/*.txt, length in blocks, grip = share of it below the hand."""
+    """spec: {"name", "skin", "slim", "scale", "pose": {limb: [forward, outward, twist]}, "pieces": [{"geo", "tex", "glow"?}], "weapons": [{"hand": "r", "tilt": 70, "twist": 0, "at": [x, y, z]?, ... geo+tex(+glow), or mesh+tex(+glow)+length+grip}]}
+    Paths are relative to the json file, or "assets:..." for the mod's own files (read only). A weapon geo: grip at 0,0,0, tip up +y, 16 units = 1 block. A weapon mesh: weapon_meshes/*.txt, length in blocks, grip = share of it below the hand. at = the middle of the fist in pixels, y up, front +z (default: the bare hand)."""
     def __init__(self, path):
         s = json.load(open(path, encoding="utf8")); base = os.path.dirname(os.path.abspath(path)); self.name, self.scale, self.pose = s["name"], s.get("scale", 1), s.get("pose", {}); self.parts, self.cubes = [], 0
         at = lambda p: os.path.join(ASSETS, p[7:]) if p.startswith("assets:") else os.path.join(base, p); img = lambda d, k: Image.open(at(d[k])).convert("RGBA") if d.get(k) else None
@@ -102,7 +102,7 @@ class Follower:
             for w in loader_gaps(at(p["geo"])): print(f"warning: {p['geo']}: {w}: drawn here, but not by the game's GachaBodyParts loader (STANDARD.md, port)")
             for n, q in self.geo(at(p["geo"]), img(p, "tex"), img(p, "glow")): self.add(n, *q)
         for w in s.get("weapons", []):
-            hand = "arm_" + w.get("hand", "r"); H = V(PIVOT[hand]) * (1, 1, -1) / 16 + (0, -.55, .02); a, c = math.radians(w.get("tilt", 70)), math.radians(w.get("twist", 0))
+            hand = "arm_" + w.get("hand", "r"); H = V(*w["at"]) / 16 if "at" in w else V(PIVOT[hand]) * (1, 1, -1) / 16 + (0, -.55, .02); a, c = math.radians(w.get("tilt", 70)), math.radians(w.get("twist", 0))
             tip, edge = V(0, math.cos(a), math.sin(a)), V(0, -math.sin(a), math.cos(a)); side = np.cross(edge, tip); e = edge * math.cos(c) + side * math.sin(c); M = np.stack([-e, tip, np.cross(-e, tip)], 1)       # mesh -x is the edge, +y the tip
             if "mesh" in w: self.mesh(at(w["mesh"]), img(w, "tex"), img(w, "glow"), w["length"], w.get("grip", .2), lambda p, M=M, H=H: p @ M.T + H, hand)
             else:

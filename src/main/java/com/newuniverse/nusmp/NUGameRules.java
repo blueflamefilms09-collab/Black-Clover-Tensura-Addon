@@ -19,7 +19,7 @@ public final class NUGameRules {
     private NUGameRules() {}
 
     public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST, OFA_POSES, HCHH_ICE_BLOCKS, HCHH_HEAT_PENALTY,
-            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER, THREAT_MATCH, EARNED_STAIRS, DUNGEON_NO_FLIGHT, BLACK_CAT_FAST_EVOLVE;
+            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER, THREAT_MATCH, EARNED_STAIRS, FOLLOWER_TREES, DUNGEON_NO_FLIGHT, BLACK_CAT_FAST_EVOLVE;
     public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, HCHH_MAX_ICE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT, OVERSTAY_MINUTES, FLOOR_RENEW_MINUTES;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
 
@@ -45,6 +45,7 @@ public final class NUGameRules {
 
     public static java.util.Collection<GameRules.Key<GameRules.BooleanValue>> skillSwitches() { return SKILL_SWITCHES.values(); }
 
+    public static boolean followerTrees(Level l) { return rule(l, FOLLOWER_TREES, true); }
     /** True (default): only one player holds One For All at a time. */
     public static boolean ofaOneHolder(Level l) { return rule(l, OFA_ONE_HOLDER, true); }
 
@@ -54,6 +55,7 @@ public final class NUGameRules {
         if (ZAGRED_BOSS != null) return;
         GameRules.Category c = GameRules.Category.MISC;
         ADMIN_SKILL_TEST = GameRules.register("animeMultiverseAdminSkillTest", c, GameRules.BooleanValue.create(false));   // 6.28.0: true = operators get cooldowns cleared and magicule refilled each second (skill testing)
+        FOLLOWER_TREES = GameRules.register("animeMultiverseFollowerTrees", c, GameRules.BooleanValue.create(true));   // false = the World-Tree Guardian's tree of real blocks does not grow (its light still does)
         SKILL_ANNOUNCE = GameRules.register("animeMultiverseSkillAnnounce", c, GameRules.BooleanValue.create(true));   // 6.58.0: true = every player is told when someone first acquires an OP skill (skill.OpSkills)
         ZAGRED_BOSS = GameRules.register("animeMultiverseZagredBoss", c, GameRules.BooleanValue.create(false));
         KOTODAMA_BOSS_REWARD = GameRules.register("animeMultiverseKotodamaBossReward", c, GameRules.BooleanValue.create(false));

@@ -15,9 +15,13 @@ import com.newuniverse.nusmp.grimoire.BookMake;
 import com.newuniverse.nusmp.grimoire.BookPalette;
 import com.newuniverse.nusmp.grimoire.CloverDesign;
 import com.newuniverse.nusmp.grimoire.CloverDraw;
+import com.newuniverse.nusmp.grimoire.CloverLeaves;
 import com.newuniverse.nusmp.grimoire.CloverMesh;
 import com.newuniverse.nusmp.grimoire.CloverPainter;
 import com.newuniverse.nusmp.grimoire.CloverPose;
+import com.newuniverse.nusmp.grimoire.GrimoireRevampConfig;
+import com.newuniverse.nusmp.grimoire.SpellPage;
+import com.newuniverse.nusmp.grimoire.SpellSign;
 import com.newuniverse.nusmp.perf.PerfEpoch;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -61,6 +65,8 @@ final class CloverBooks {
 
     static final int CAPACITY = 96, FINE = 24;
     static final long KEEP_MS = 5000;
+    /** Pictures of open spells at most (768 x 512, 2 MB each with their smaller sizes); further open books show the common pages of their magic. */
+    static final int SPELLS = 16;
     /** The soft cloud every glow and every puff of dark is drawn with (tools/blender/grimoire_designs.py). */
     private static final ResourceLocation AURA = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/grimoire_aura.png");
     private static final Logger LOG = LogUtils.getLogger();
@@ -68,17 +74,38 @@ final class CloverBooks {
     private static final ArrayDeque<ResourceLocation> FREE = new ArrayDeque<>();      // names are used again, so the render types made from them stay few
     private static final CloverDraw DRAW = new CloverDraw();
     private static final Pen PEN = new Pen();
+    private static final org.joml.Matrix4f BACK = new org.joml.Matrix4f();
+    private static final org.joml.Vector3f EYE = new org.joml.Vector3f();
     private static int names, epoch = -1;
     @Nullable private static Job job;
 
     /** The one picture that is being painted. */
     private record Job(Key key, CompletableFuture<NativeImage[]> image) {}
 
+    /** The two pages of one spell in one book. {@code texture} null: there is no picture of this spell, the book shows its common pages. */
+    private static final class Spell {
+        @Nullable ResourceLocation texture;
+        @Nullable RenderType type;
+        long seen;
+    }
+
+    private record SpellKey(Key book, String page) {}
+
+    private record SpellJob(SpellKey key, CompletableFuture<NativeImage[]> image) {}
+
+    private static final LinkedHashMap<SpellKey, Spell> SPELL_PAGES = new LinkedHashMap<>(32, .75f, true);
+    private static int spellPictures;
+    @Nullable private static SpellJob spellJob;
+    /** The handwriting, read by the first page that is painted (background thread). */
+    @Nullable private static volatile SpellPage.Letters letters;
+    @Nullable private static SpellSign.Index signs;
+
     /** What a picture depends on: the look and how this owner's book was made and treated. */
     private record Key(BookLook look, BookMake make) {}
 
     /** One look, ready to draw. */
     static final class Book {
+        final Key key;
         final CloverDraw.Front front;
         final CloverMesh.Body body;
         final int glow, rank;
@@ -89,8 +116,9 @@ final class CloverBooks {
         final boolean sigil;
         private long seen;
 
-        Book(@Nullable CloverDraw.Front front, @Nullable CloverMesh.Body body, BookLook look, @Nullable ResourceLocation texture) {
-            this.front = front; this.body = body; this.glow = look.glowColor(); stars = new int[]{look.glowColor(), BookPalette.mix(look.glowColor(), 0xFFFFFF, .5f), BookPalette.mix(look.glowColor(), look.trimColor(), .5f)}; rank = BookMake.rank(look.emblem()); sigil = CloverDesign.sigil(look); this.texture = texture;
+        Book(Key key, @Nullable CloverDraw.Front front, @Nullable CloverMesh.Body body, @Nullable ResourceLocation texture) {
+            BookLook look = key.look;
+            this.key = key; this.front = front; this.body = body; this.glow = look.glowColor(); stars = new int[]{look.glowColor(), BookPalette.mix(look.glowColor(), 0xFFFFFF, .5f), BookPalette.mix(look.glowColor(), look.trimColor(), .5f)}; rank = BookMake.rank(look.emblem()); sigil = CloverDesign.sigil(look); this.texture = texture;
             solid = texture == null ? null : RenderType.entityCutoutNoCull(texture);
             light = texture == null ? null : SafeAdditive.emissive(texture);
         }
@@ -146,6 +174,7 @@ final class CloverBooks {
         BOOKS.clear();
         if (job != null) drop(job);
         job = null;
+        clearSpells();
     }
 
     private static void drop(Job old) { old.image.thenAccept(sizes -> { if (sizes != null) for (NativeImage img : sizes) img.close(); }); }
@@ -154,15 +183,134 @@ final class CloverBooks {
     private static Book finish(Key key, @Nullable NativeImage[] sizes, long now) {
         CloverDesign d = CloverDesign.of(key.look);
         String shape = d == null ? null : key.make.body(d);
-        ResourceLocation name = null;
-        if (sizes != null) {
-            name = FREE.poll();
-            if (name == null) name = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "grimoire_clover/s" + names++);
-            Minecraft.getInstance().getTextureManager().register(name, new Picture(sizes));
-        }
-        Book b = new Book(d == null ? null : d.front(shape, key.look.emblem()), d == null ? null : CloverMesh.get().body(shape), key.look, name);
+        ResourceLocation name = sizes == null ? null : register(sizes);
+        Book b = new Book(key, d == null ? null : d.front(shape, key.look.emblem()), d == null ? null : CloverMesh.get().body(shape), name);
         b.seen = now;
         return b;
+    }
+
+    private static ResourceLocation register(NativeImage[] sizes) {
+        ResourceLocation name = FREE.poll();
+        if (name == null) name = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "grimoire_clover/s" + names++);
+        Minecraft.getInstance().getTextureManager().register(name, new Picture(sizes));
+        return name;
+    }
+
+    // ---------------------------------------------------------------- the pages of a spell (visual.spellPages)
+    /** What to draw the pages of this spell with, or the book's own picture: no spell, no picture of it, not painted yet, or too many books open at once. */
+    private static RenderType page(Book b, String id) {
+        if (id.isEmpty() || !GrimoireRevampConfig.spellPages()) return b.solid;
+        long now = System.currentTimeMillis();
+        if (spellJob != null && spellJob.image.isDone()) {
+            NativeImage[] sizes = spellJob.image.join();
+            Spell done = SPELL_PAGES.get(spellJob.key);
+            if (sizes != null && done != null) { done.texture = register(sizes); done.type = RenderType.entityCutoutNoCull(done.texture); }
+            else if (sizes != null) { for (NativeImage img : sizes) img.close(); spellPictures--; }
+            else spellPictures--;
+            spellJob = null;
+        }
+        SpellKey key = new SpellKey(b.key, id);
+        Spell s = SPELL_PAGES.get(key);
+        if (s == null) {
+            String magic = b.key.look.magic().toLowerCase(java.util.Locale.ROOT);
+            boolean drawn = !magic.isEmpty() && ResourceLocation.isValidPath(id) && there("blank/" + magic);
+            SpellSign.Plan plan = drawn ? SpellSign.plan(signs(), b.key.look, id, CloverBooks::there) : null;
+            drawn = plan != null && there(plan.file());
+            if (drawn && (spellJob != null || spellPictures >= SPELLS && !spellRoom(now))) return b.solid;
+            if (SPELL_PAGES.size() > 512) clearSpells();                                 // spells without a picture cost one entry each
+            SPELL_PAGES.put(key, s = new Spell());
+            if (drawn) {
+                String title = title(b.key.look.magic(), id);
+                spellPictures++;
+                spellJob = new SpellJob(key, CompletableFuture.supplyAsync(() -> paint(key, magic, title, plan), Util.backgroundExecutor()));
+            }
+        }
+        s.seen = now;
+        return s.type == null ? b.solid : s.type;
+    }
+
+    /** Gives back the picture nobody has looked at for the longest time, if that is over a second. */
+    private static boolean spellRoom(long now) {
+        for (var it = SPELL_PAGES.values().iterator(); it.hasNext(); ) {
+            Spell s = it.next();
+            if (s.texture == null) continue;
+            if (now - s.seen < 1000) return false;
+            it.remove();
+            free(s);
+            return true;
+        }
+        return false;
+    }
+
+    private static void free(Spell s) {
+        if (s.texture == null) return;
+        Minecraft.getInstance().getTextureManager().release(s.texture);
+        FREE.add(s.texture);
+        spellPictures--;
+    }
+
+    private static void clearSpells() {
+        SPELL_PAGES.values().forEach(CloverBooks::free);
+        SPELL_PAGES.clear();
+        if (spellJob != null) spellJob.image.thenAccept(sizes -> { if (sizes != null) for (NativeImage img : sizes) img.close(); });
+        spellJob = null;
+        spellPictures = 0;
+        letters = null;
+        signs = null;
+    }
+
+    private static ResourceLocation file(String name) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/grimoire_pages/" + name); }
+
+    private static boolean there(String name) { return Minecraft.getInstance().getResourceManager().getResource(file(name + ".png")).isPresent(); }
+
+    /** Which spell has which shape (pages.txt); read once until the pictures are thrown away. */
+    private static SpellSign.Index signs() {
+        if (signs != null) return signs;
+        try (var in = Minecraft.getInstance().getResourceManager().openAsReader(file("pages.txt"))) { return signs = new SpellSign.Index(in.lines().toList()); }
+        catch (java.io.IOException | RuntimeException ex) {
+            LOG.error("[anime_multiverse] grimoire_pages/pages.txt is broken: only the spells with a picture of their own have one", ex);
+            return signs = new SpellSign.Index(java.util.List.of());
+        }
+    }
+
+    /** The name of a spell as its book calls it. */
+    private static String title(String magic, String id) {
+        var book = com.newuniverse.nusmp.skill.NUSkills.bookFor(com.newuniverse.nusmp.blackclover.MagicType.byName(magic));
+        if (book != null) for (var p : book.pages()) if (p.id().equals(id)) return p.name();
+        return id.replace('_', ' ');
+    }
+
+    /** Background thread: both pages of a spell in every size, big first, or null if a file is broken. */
+    @Nullable
+    private static NativeImage[] paint(SpellKey key, String magic, String title, SpellSign.Plan plan) {
+        BookLook look = key.book.look;
+        try {
+            SpellPage.Letters hand = letters;
+            if (hand == null) {
+                try (InputStream in = Minecraft.getInstance().getResourceManager().open(file("letters.txt")); NativeImage img = read("letters")) {
+                    byte[] grey = new byte[img.getWidth() * img.getHeight()];
+                    for (int i = 0; i < grey.length; i++) grey[i] = (byte) img.getPixelRGBA(i % img.getWidth(), i / img.getWidth());
+                    letters = hand = new SpellPage.Letters(grey, img.getWidth(), new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().toList());
+                }
+            }
+            byte[] sheet = SpellPage.compose(levels("blank/" + magic), SpellSign.picture(plan, levels(plan.file()), key.page), hand, title, BookMake.rank(look.emblem()) == 5);
+            return sizes(CloverPainter.pages(sheet, look, CloverDesign.of(look), key.book.make), SpellPage.W, 5);
+        } catch (Exception | LinkageError ex) {
+            LOG.error("[anime_multiverse] could not paint the page of {} {}", look.magic(), key.page, ex);
+            return null;
+        }
+    }
+
+    private static NativeImage read(String name) throws java.io.IOException {
+        try (InputStream in = Minecraft.getInstance().getResourceManager().open(file(name + ".png"))) { return NativeImage.read(in); }
+    }
+
+    private static byte[] levels(String name) throws java.io.IOException {
+        try (NativeImage img = read(name)) {
+            byte[] out = new byte[img.getWidth() * img.getHeight()];
+            for (int i = 0; i < out.length; i++) out[i] = SpellPage.level(img.getPixelRGBA(i % img.getWidth(), i / img.getWidth()) & 255);
+            return out;
+        }
     }
 
     /**
@@ -211,20 +359,24 @@ final class CloverBooks {
             if (a == null) return null;
             int[] px = CloverPainter.paint(a, b, look, d, b == null ? null : second, key.make);
             int w = CloverPainter.W * CloverPainter.scale(a);
-            NativeImage[] sizes = new NativeImage[w > CloverPainter.W ? 5 : 4];              // the smallest region stays 3 dots wide and starts on a whole dot, so no colour runs into the next one
-            for (int l = 0; l < sizes.length; l++) {
-                if (l > 0) { px = CloverPainter.smaller(px, w); w /= 2; }
-                NativeImage img = sizes[l] = new NativeImage(w, px.length / w, false);
-                for (int i = 0; i < px.length; i++) {
-                    int p = px[i];
-                    img.setPixelRGBA(i % w, i / w, p & 0xFF00FF00 | p >> 16 & 255 | (p & 255) << 16);      // ARGB -> the image's ABGR
-                }
-            }
-            return sizes;
+            return sizes(px, w, w > CloverPainter.W ? 5 : 4);              // the smallest region stays 3 dots wide and starts on a whole dot, so no colour runs into the next one
         } catch (Exception | LinkageError ex) {
             LOG.error("[anime_multiverse] could not paint the grimoire of {}", look.magic(), ex);
             return null;
         }
+    }
+
+    private static NativeImage[] sizes(int[] px, int w, int count) {
+        NativeImage[] sizes = new NativeImage[count];
+        for (int l = 0; l < count; l++) {
+            if (l > 0) { px = CloverPainter.smaller(px, w); w /= 2; }
+            NativeImage img = sizes[l] = new NativeImage(w, px.length / w, false);
+            for (int i = 0; i < px.length; i++) {
+                int p = px[i];
+                img.setPixelRGBA(i % w, i / w, p & 0xFF00FF00 | p >> 16 & 255 | (p & 255) << 16);      // ARGB -> the image's ABGR
+            }
+        }
+        return sizes;
     }
 
     /** A design sheet as levels ({@link CloverPainter#level}), or null if it is missing or has another size; {@code fine} false = never bigger than {@link CloverPainter#W} x {@link CloverPainter#H}. */
@@ -303,14 +455,20 @@ final class CloverBooks {
         private VertexConsumer out;
         private PoseStack.Pose pose;
         private int r = 255, g = 255, b = 255, light;
+        /** Which parts of a book go out: 1 all but its two pages, 2 the left page, 4 the right one; {@link #own}: with the picture of a spell, not the book's. */
+        private int parts = 7;
+        private boolean own;
 
         Pen to(VertexConsumer out, PoseStack.Pose pose, int rgb, int light) {
+            parts = 7; own = false;
             this.out = out; this.pose = pose; this.light = light; r = rgb >> 16 & 255; g = rgb >> 8 & 255; b = rgb & 255;
             return this;
         }
 
         @Override
         public void vertex(CloverDraw.Layer layer, float x, float y, float z, float u, float v, float nx, float ny, float nz, float alpha) {
+            if (parts != 7 && (parts >> CloverPainter.side(u, v) & 1) == 0) return;
+            if (own) { u = CloverPainter.pageU(u); v = CloverPainter.pageV(v); }
             out.addVertex(pose, x, y, z).setColor(r, g, b, Math.max(0, Math.min(255, (int) (alpha * 255)))).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, nx, ny, nz);
         }
     }
@@ -320,47 +478,64 @@ final class CloverBooks {
         CloverDraw.closed(PEN.to(buffers.getBuffer(b.solid), pose, 0xFFFFFF, light), CloverMesh.get(), b.front);
     }
 
-    /** The open book and the pages in the air. {@code pose} is in model units; {@code leafAge} = ticks since each page began to turn, {@code leafBack} = it turns the other way. */
-    static void book(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, float[] leafAge, boolean[] leafBack, int light) {
-        Pen pen = PEN.to(buffers.getBuffer(b.solid), pose, 0xFFFFFF, light);
-        DRAW.book(pen, CloverMesh.get(), b.front, open);
-        for (int k = 0; k < leafAge.length; k++) {
-            float t = leafAge[k] / CloverPose.LEAF;
-            DRAW.leaf(pen, b.body, open, leafBack[k] ? 1 - t : t);
+    /** The pictures one open book is drawn with on this frame: its own first, then those of the spells on its pages. */
+    private static final RenderType[] SHEETS = new RenderType[2 + 2 * CloverPose.MAX_LEAVES + 1];
+    private static final RenderType[] FRONTS = new RenderType[CloverPose.MAX_LEAVES], REARS = new RenderType[CloverPose.MAX_LEAVES];
+    private static int sheets;
+
+    private static RenderType sheet(Book b, String id) {
+        RenderType t = page(b, id);
+        for (int i = 0; i < sheets; i++) if (SHEETS[i] == t) return t;
+        return SHEETS[sheets++] = t;
+    }
+
+    /** The open book and the pages in the air, once for each picture on it (mostly two: the book's and the spell's). {@code pose} is in model units. */
+    static void book(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, CloverLeaves leaves, int light) {
+        SHEETS[0] = b.solid; sheets = 1;
+        RenderType left = sheet(b, leaves.left), right = sheet(b, leaves.right);
+        for (int k = 0; k < CloverPose.MAX_LEAVES; k++) { FRONTS[k] = sheet(b, leaves.front[k]); REARS[k] = sheet(b, leaves.rear[k]); }
+        for (int i = 0; i < sheets; i++) {
+            RenderType now = SHEETS[i];
+            Pen pen = PEN.to(buffers.getBuffer(now), pose, 0xFFFFFF, light);
+            pen.own = i > 0;
+            pen.parts = (i == 0 ? 1 : 0) | (left == now ? 2 : 0) | (right == now ? 4 : 0);
+            if (pen.parts != 0) DRAW.book(pen, CloverMesh.get(), b.front, open);
+            for (int k = 0; k < CloverPose.MAX_LEAVES; k++) {
+                float t = leaves.age[k] / CloverPose.LEAF;
+                pen.parts = (REARS[k] == now ? 2 : 0) | (FRONTS[k] == now ? 4 : 0);
+                if (pen.parts != 0) DRAW.leaf(pen, b.body, open, leaves.back[k] ? 1 - t : t);
+            }
         }
+        PEN.parts = 7; PEN.own = false;
     }
 
     /**
-     * The magic round the open book: halo, the signs drifting up, the air of its rank; for a sigil magic also its spell circle and the flash of it on a cast.
+     * The magic round the open book: the light on its outline (the round halo with the old covers), the air of its rank; for a sigil magic also its spell circle and the flash of it on a cast.
      * @param gather how far the magic has gathered (0..1), {@code flare} the flash of a cast (0..1), {@code self} your own book in first person: smaller and fainter, the view stays clear
      */
     static void magic(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, float gather, float flare, float now, int id, boolean self) {
         if (gather <= .01f) return;
         int full = LightTexture.FULL_BRIGHT;
         float r = self ? CloverDraw.RADIUS_SELF : CloverDraw.RADIUS, dim = self ? .55f : 1;
-        DRAW.circle(PEN.to(buffers.getBuffer(SafeAdditive.emissive(AURA)), pose, b.glow, full), CloverDraw.Layer.HALO, b.body, open, r * CloverDraw.HALO + 2 * flare, .02f, 0, dim * gather * (b.rank == 3 ? .6f : 1) * (.34f + .05f * (float) Math.sin(now * .12f) + .3f * flare));
+        if (!BookPalette.fitted) DRAW.circle(PEN.to(buffers.getBuffer(SafeAdditive.emissive(AURA)), pose, b.glow, full), CloverDraw.Layer.HALO, b.body, open, r * CloverDraw.HALO + 2 * flare, .02f, 0, dim * gather * (b.rank == 3 ? .6f : 1) * (.34f + .05f * (float) Math.sin(now * .12f) + .3f * flare));
         Pen pen = PEN.to(buffers.getBuffer(b.light), pose, 0xFFFFFF, full);
         if (b.sigil) {
             DRAW.circle(pen, CloverDraw.Layer.LIGHT, b.body, open, r * (gather + .12f * (float) Math.sin(Math.PI * gather)) + 1.6f * flare, .62f, now * 1.2f + 40 * flare, dim * gather * (.72f + .28f * flare));
             DRAW.flash(pen, 4 + 5 * (1 - flare), -now * 2, dim * .85f * flare);
         }
-        aura(b, pose, buffers, open, now, id, 1, gather * (self ? BookPalette.fitted && b.rank != 5 ? .9f : .7f : 1));
-    }
-
-    /** Which side of the closed book the viewer does not see: 1 its front, -1 its back (the viewer is the origin). */
-    private static int away(PoseStack.Pose pose) {
-        org.joml.Matrix4f m = pose.pose();
-        float x = 8 * (m.m00() + m.m10() + m.m20()) + m.m30(), y = 8 * (m.m01() + m.m11() + m.m21()) + m.m31(), z = 8 * (m.m02() + m.m12() + m.m22()) + m.m32();
-        return x * m.m20() + y * m.m21() + z * m.m22() > 0 ? 1 : -1;
+        aura(b, pose, buffers, open, now, id, 1, flare, gather * (self ? BookPalette.fitted && b.rank != 5 ? .9f : .7f : 1));
     }
 
     /**
      * The air round a book by its rank: a few faint stars for three leaves (open only), circling stars for four, creeping dark for five. Stars wear the magic's own colour in three tones.
-     * {@code k} 1 = the open book, less = the closed one at the hip.
+     * {@code k} 1 = the open book, less = the closed one at the hip; {@code flare} the flash of a cast on the outline.
      */
-    static void aura(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, float now, int id, float k, float alpha) {
+    static void aura(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, float now, int id, float k, float flare, float alpha) {
         int full = LightTexture.FULL_BRIGHT, half = k < 1 ? 2 : 1;
-        if (BookPalette.fitted) DRAW.glow(PEN.to(buffers.getBuffer(SafeAdditive.emissive(AURA)), pose, b.glow, full), b.body, open, away(pose), (half == 2 ? 1.6f : 2.2f) + .2f * (float) Math.sin(now * .07f + id), .42f * alpha);      // the magic shines softly round its book
+        if (BookPalette.fitted) {                                                             // the magic shines softly on the outline of its book, as the viewer (the origin) sees it
+            org.joml.Vector3f eye = pose.pose().invertAffine(BACK).getTranslation(EYE);
+            DRAW.glow(PEN.to(buffers.getBuffer(SafeAdditive.emissive(AURA)), pose, b.glow, full), CloverMesh.get(), b.front.body(), open, eye.x, eye.y, eye.z, (half == 2 ? 1.6f : 2.2f) + .2f * (float) Math.sin(now * .07f + id) + 1.4f * flare, (.5f + .3f * flare) * alpha);
+        }
         if (b.rank == 5) {
             VertexConsumer dark = buffers.getBuffer(SafeAdditive.emissive(AURA));
             DRAW.smoke(PEN.to(dark, pose, 0x08040C, full), b.body, open, CloverDraw.PUFFS / half, id, now, k, alpha, false);

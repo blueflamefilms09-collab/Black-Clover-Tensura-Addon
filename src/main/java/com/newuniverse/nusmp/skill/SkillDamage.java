@@ -6,8 +6,10 @@ import com.newuniverse.nusmp.skill.rules.UltimateClass;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.tensura.ability.TensuraSkill;
 import io.github.manasmods.tensura.damage.TensuraDamageTypes;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -27,6 +29,15 @@ final class SkillDamage {
 
     /** A hit from the caster through the skill's Tensura source. Returns the damage actually dealt to the target's health (0 if it was refused). */
     static float hit(ServerPlayer caster, LivingEntity target, double raw, double masteryFrac, Kind kind, ManasSkillInstance instance) {
+        return hit(caster, target, raw, masteryFrac, kind, null, instance);
+    }
+
+    /** The same with an element of its own (a follower kit's move): Tensura's damage type {@code type}. */
+    static float hit(ServerPlayer caster, LivingEntity target, double raw, double masteryFrac, ResourceKey<DamageType> type, ManasSkillInstance instance) {
+        return hit(caster, target, raw, masteryFrac, Kind.MAGIC, type, instance);
+    }
+
+    private static float hit(ServerPlayer caster, LivingEntity target, double raw, double masteryFrac, Kind kind, ResourceKey<DamageType> type, ManasSkillInstance instance) {
         if (caster == null || target == null || !target.isAlive() || raw <= 0 || !SkillTargets.isAimable(caster, target)) return 0f;
         double scaled = raw * NUConfig.DM_DAMAGE_MULT.get();
         // Ultimate classes: a classified skill takes the class-capped scaling (the SERVER switch ultimateClasses.classDamage off, or a null class, is the plain law inside BalanceLaw)
@@ -34,7 +45,8 @@ final class SkillDamage {
         float dmg = BalanceLaw.damage(caster, target, (float) scaled, masteryFrac, cls);
         if (dmg <= 0f) return 0f;
         float before = target.getHealth();
-        target.hurt(source(caster, kind, instance), dmg);
+        boolean own = type != null && instance != null && NUConfig.TENSURA_SKILL_DAMAGE_SOURCE.get() && instance.getSkill() instanceof TensuraSkill;
+        target.hurt(own ? ((TensuraSkill) instance.getSkill()).createSource(instance, caster, type, 0) : source(caster, kind, instance), dmg);
         return Math.max(0f, before - target.getHealth());
     }
 
@@ -62,7 +74,10 @@ final class SkillDamage {
 
     /** A MAGIC hit of this class while the Tensura source is on (Tensura magic, as a grimoire hit is): Nen keeps such hits from counting as blows, as it did with the vanilla source. */
     static boolean isSkillMagic(DamageSource source) {
-        return NUConfig.TENSURA_SKILL_DAMAGE_SOURCE.get() && source.is(TensuraDamageTypes.MAGIC_GENERIC);
+        if (!NUConfig.TENSURA_SKILL_DAMAGE_SOURCE.get()) return false;
+        if (source.is(TensuraDamageTypes.MAGIC_GENERIC)) return true;
+        ManasSkillInstance by = (Object) source instanceof io.github.manasmods.tensura.damage.TensuraDamageSource t ? t.tensura$getAbilityInstance() : null;
+        return by != null && (by.getSkill() instanceof KitUniqueSkill || by.getSkill() instanceof KitExtraSkill);      // a kit's move keeps counting as magic whatever its element
     }
 
     static DamageSource source(ServerPlayer caster, Kind kind) {

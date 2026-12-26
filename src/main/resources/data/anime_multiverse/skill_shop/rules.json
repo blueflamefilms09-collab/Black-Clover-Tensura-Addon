@@ -21,6 +21,7 @@
  ],
  "skip": [
   "forbidden_magic",
+  "grimoire",
   "new_order",
   "themis",
   "one_for_all",

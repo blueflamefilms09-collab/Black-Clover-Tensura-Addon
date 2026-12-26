@@ -5,7 +5,7 @@ DURATION, MOMENTS, SIZE, CENTER, YAW = 100, (9, 52, 87), 30, (0, 1.2, 0), -24
 VIEWS = {9: (-24, 20, 29, (0, .6, 0)), 52: (-24, 20, 29, (0, .6, 0)), 87: (-24, 20, 29, (0, .6, 0))}; CLOSE = {52: (-16, 13, 10, (0, 1.9, .6))}
 R, RIM, CRACKS = 12., 14, 7
 
-def pose(t): k, b = ease(t / 8), ease((t - 78) / 8); return {"arm_r": [18 + 74 * k - 60 * b, 6 + 10 * k, 0], "arm_l": [10 + 60 * k - 50 * b, 14 + 24 * k, 0]}
+def pose(t): k, b = ease(t / 8), ease((t - 78) / 8); return {"arm_r": [18 + 74 * k - 60 * b, 6 + 10 * k, -14], "arm_l": [10 + 60 * k - 50 * b, 14 + 24 * k, 0]}
 def crack(i):
     """five points: middle, and half width; uneven on purpose"""
     a = i * tau / CRACKS + .35; g = (-1) ** i; return [(V(cos(a + w) * r, 0, sin(a + w) * r), z * (1 + .25 * sin(i * 3.7 + r))) for r, w, z in ((1.5, 0, .34), (4.1, .17 * g, .44), (6.3, -.03 * g, .2), (8.6, .13 * g, .3), (11.1, -.02 * g, .05))]

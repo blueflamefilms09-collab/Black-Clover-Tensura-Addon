@@ -23,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * is above Unique; the source never reaches client classes from common code and every loop is bounded by a cap. Pure: java.nio and Gson only, CWD = repo root.
  */
 class LordFilesTest {
+    /** 7.54.0: the old looks are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
     private static final Path RES = Path.of("src", "main", "resources");
     private static final Path ASSETS = RES.resolve("assets/anime_multiverse");
     private static final Path SRC = Path.of("src", "main", "java", "com", "newuniverse", "nusmp");
@@ -99,9 +101,9 @@ class LordFilesTest {
         for (LordRules.Sin s : LordRules.Sin.values()) {
             if (!s.isLord()) continue;
             String id = s.items[0];
-            assertTrue(Files.exists(ASSETS.resolve("weapon_meshes/classic/" + id + ".txt")), id + " classic mesh");
-            assertTrue(Files.exists(ASSETS.resolve("textures/entity/weapon/classic/" + id + ".png")), id + " classic skin");
-            assertTrue(Files.exists(ASSETS.resolve("textures/entity/weapon/classic/" + id + "_glow.png")), id + " classic glow");
+            assertTrue(Files.exists(OLD.resolve("weapon_meshes/classic/" + id + ".txt")), id + " classic mesh");
+            assertTrue(Files.exists(OLD.resolve("textures/entity/weapon/classic/" + id + ".png")), id + " classic skin");
+            assertTrue(Files.exists(OLD.resolve("textures/entity/weapon/classic/" + id + "_glow.png")), id + " classic glow");
         }
     }
 

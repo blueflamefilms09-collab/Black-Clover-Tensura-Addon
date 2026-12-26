@@ -19,7 +19,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * binding a creative grimoire). All of those go through {@link GrimoireAcceptance#grantExact}, which marks the player as the
  * rightful owner.
  *
- * <p>Three layers: Tensura's plunder and learning events are cancelled for grimoire skills (see {@link #blocks}); every 5 s a
+ * <p>Four layers: nobody but this mod or an admin teaches one (7.55.0, {@link #onUnlock}); Tensura's plunder and learning events are cancelled for grimoire skills (see {@link #blocks}); every 5 s a
  * player holding a grimoire skill they were never given loses it again; and grimoire skills taken from a player stay with them.
  * Players who already held a grimoire when 0.39 first saw them are grandfathered in.
  */
@@ -45,7 +45,28 @@ public final class GrimoireGuard {
 
     public static boolean isLegit(LivingEntity e) { return e instanceof Player p && persisted(p).getBoolean(LEGIT); }
 
-    public static boolean isGrimoireSkill(ResourceLocation id) { return id != null && NUSkills.allGrimoireSkillIds().contains(id); }
+    /** The grimoires, the one Grimoire skill that stands in front of them, their forbidden pages and the old Time pages. */
+    public static boolean isGrimoireSkill(ResourceLocation id) {
+        return id != null && GrimoireGuardRules.ours(id.getNamespace(), id.getPath()) && (id.getPath().equals("grimoire") || id.getPath().equals("forbidden_magic") || id.getPath().startsWith("page_") || NUSkills.allGrimoireSkillIds().contains(id));
+    }
+
+    /**
+     * 7.55.0: the one gate every new skill passes (ManasCore's unlock event). Copy skills of other mods (Imitator, Artist and the like) teach a skill directly, without Tensura's plunder event, and the 5 s check
+     * leaves anybody alone who has a grimoire of their own. So a grimoire is only learned when this mod or an admin's Tensura command teaches it. A stack walk, only when a player learns a grimoire skill.
+     */
+    static dev.architectury.event.EventResult onUnlock(io.github.manasmods.manascore.skill.api.ManasSkillInstance inst, LivingEntity owner) {
+        if (!(owner instanceof ServerPlayer p) || inst == null || !enabled() || !isGrimoireSkill(inst.getSkillId())) return dev.architectury.event.EventResult.pass();
+        if (StackWalker.getInstance().walk(s -> GrimoireGuardRules.given(s.map(StackWalker.StackFrame::getClassName)))) return dev.architectury.event.EventResult.pass();
+        refused(p);
+        return dev.architectury.event.EventResult.interruptFalse();
+    }
+
+    private static void refused(Player thief) {
+        thief.displayClientMessage(Component.literal("A grimoire cannot be taken. It chose its mage.").withStyle(ChatFormatting.DARK_PURPLE), true);
+    }
+
+    /** For this mod's own ways to take or trade a skill (Greed, the Silver Tongue's deals). */
+    public static boolean blocksCopy(ResourceLocation id) { return enabled() && isGrimoireSkill(id); }
 
     /** Should a grimoire skill arriving at {@code target} be refused? (copies, plunder, bestowal, any non-world grant) */
     public static boolean blocks(LivingEntity target, ResourceLocation skillId) {
@@ -62,6 +83,7 @@ public final class GrimoireGuard {
      * Tensura cannot break loading; the 5 s check still covers anything that slips past.
      */
     public static void registerTensuraHooks() {
+        io.github.manasmods.manascore.skill.api.SkillEvents.UNLOCK_SKILL.register((inst, owner, message) -> onUnlock(inst, owner));
         try {
             Class<?> events = Class.forName("io.github.manasmods.tensura.event.TensuraSkillEvents");
             Class<?> plunder = Class.forName("io.github.manasmods.tensura.event.TensuraSkillEvents$SkillPlunderEvent");
@@ -76,7 +98,7 @@ public final class GrimoireGuard {
                 java.lang.reflect.Type arg = pt.getActualTypeArguments()[0];
                 Object listener;
                 if (arg == plunder) {
-                    // plunder(Entity plunderer, Entity target, boolean, Changeable<ManasSkill> skill)
+                    // plunder(Entity victim, Entity thief, boolean steal, Changeable<ManasSkill> skill)
                     listener = java.lang.reflect.Proxy.newProxyInstance(plunder.getClassLoader(), new Class<?>[]{plunder}, (proxy, m, a) -> {
                         if (m.getDeclaringClass() == Object.class) return objectMethod(proxy, m, a);
                         try {
@@ -84,8 +106,7 @@ public final class GrimoireGuard {
                             Object skill = a[3] instanceof io.github.manasmods.manascore.network.api.util.Changeable<?> c ? c.get() : null;
                             if (skill instanceof io.github.manasmods.manascore.skill.api.ManasSkill ms
                                     && isGrimoireSkill(SkillAPI.getSkillRegistry().getKey(ms).map(net.minecraft.resources.ResourceKey::location).orElse(null))) {
-                                if (a[0] instanceof Player thief) thief.displayClientMessage(Component.literal(
-                                        "A grimoire cannot be taken. It chose its mage.").withStyle(ChatFormatting.DARK_PURPLE), true);
+                                if (a[1] instanceof Player thief) refused(thief);
                                 return refuse;
                             }
                         } catch (RuntimeException ignored) {}

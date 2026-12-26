@@ -15,14 +15,6 @@
   ],
   "file": "cinder_sage_parts"
  },
- "pages": {
-  "bone": "x_body",
-  "cubes": [
-   0,
-   5
-  ],
-  "file": "cinder_sage_parts"
- },
  "train_right": {
   "bone": "armorBody",
   "cubes": [

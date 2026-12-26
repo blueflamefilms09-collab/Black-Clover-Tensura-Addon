@@ -9,7 +9,7 @@ The owner: "the ones that are based off the characters should match the actual c
 
 | Book | What it looks like there |
 |---|---|
-| Asta | soot-black and brown, torn edges, cracks and peeling leather, dark five-leaf |
+| Asta | soot-black and brown, torn edges, cracks and peeling leather, five-leaf (in the anime nearly as dark as the cover; here worn brown on the owner's wish, so the leaves can be counted) |
 | Yuno | olive green, gold garland, honeysuckle in the corners and on the sides |
 | Noelle | pale blue, gold scrolls and a braid at the spine |
 | Yami | violet, blue silk clouds with trailing smoke |

@@ -1,0 +1,36 @@
+package com.newuniverse.nusmp.blackclover;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** 7.55.0: only this mod and an operator's command teach a grimoire. */
+class GrimoireGuardRulesTest {
+    private static boolean given(String... teacher) {
+        return GrimoireGuardRules.given(Stream.concat(Stream.of("com.newuniverse.nusmp.blackclover.GrimoireGuard", "dev.architectury.event.EventFactory$2", "com.google.common.reflect.AbstractInvocationHandler", "jdk.proxy2.$Proxy9",
+                "io.github.manasmods.manascore.skill.impl.SkillStorage"), Stream.of(teacher)));
+    }
+
+    @Test
+    void copySkillsAreRefusedAndOurOwnGiftsPass() {
+        assertTrue(given("com.newuniverse.nusmp.blackclover.GrimoireAcceptance", "net.minecraft.server.MinecraftServer"));
+        assertTrue(given("io.github.manasmods.tensura.ability.SkillHelper", "io.github.manasmods.tensura.command.AbilityCommand"), "an operator's Tensura command");
+        assertFalse(given("io.github.manasmods.tensura.ability.SkillHelper", "io.github.manasmods.tensura.entity.magic.beam.PredatorMistProjectile"), "Predator");
+        assertFalse(given("com.github.other.imitator.ImitatorSkillGrantHelper", "net.minecraft.server.level.ServerPlayer"), "another mod's copy skill");
+        assertFalse(given("io.github.manasmods.tensura.ability.SkillHelper", "io.github.manasmods.tensura.ability.skill.unique.UsurperSkill", "com.newuniverse.nusmp.avatar.cast.AvatarCast"),
+                "a copy skill cast through this mod");
+        assertFalse(given());
+        assertTrue(GrimoireGuardRules.given(Stream.of("com.newuniverse.nusmp.blackclover.GrimoireGuard", "some.other.eventbus.Carrier", "io.github.manasmods.manascore.skill.impl.SkillStorage", "com.newuniverse.nusmp.blackclover.GrimoireAcceptance")),
+                "7.55.0: a class that only carries the event is not the teacher");
+    }
+
+    @Test
+    void theOneGrimoireAndItsPagesCount() {
+        for (String id : new String[]{"grimoire", "grimoire_magic", "book_fire", "page_stolen_time", "forbidden_magic"}) assertTrue(GrimoireGuardRules.ours("anime_multiverse", id), id);
+        assertFalse(GrimoireGuardRules.ours("anime_multiverse", "hercules"));
+        assertFalse(GrimoireGuardRules.ours("tensura", "grimoire"));
+    }
+}

@@ -13,7 +13,7 @@ What was missing today: hair as cubes, something of his own (book, censer, pages
 |---|---|---|---|
 | Hair | 10 | crown cap, three fringe strands set into it, two uneven side locks from the temple, crimson and gold tie, three lengths that fall close to the back. Dark roots, light tips | script (`skin_kit.py`), fallback |
 | Beard | 3 | side whiskers, middle, point: three depths, stepped, ends above the first visible clasp | script, fallback |
-| Torn pages | 6 | three real pages, each in two bent halves: one just caught, one half burnt, one last scrap | script, fallback |
+| What is left of his library | 0 cubes, 277 quads | the last grimoire, open and burning at one corner, over his left shoulder, with a leaf that turns to and fro; four burning pages round him (one of them black with gold signs) | Blender (`make_library.py`, `model/last_library.blend`) |
 | Crimson half-cloak | 3 | left side only: shoulder, side, long back length | script, fallback |
 | Bell sleeve, right and left | 2 | cut open in front, so that the striped sleeve and the cuff stay visible | script, fallback |
 | Skirts | 2 | walk with the legs, carry the red and gold band of today | script, fallback |
@@ -37,7 +37,8 @@ No piece was made in Blockbench (not installed here).
 | tail | sways back and to the side, each length later than the one before | 5 degrees | 64 ticks |
 | train_right, train_left | breathe outward, each at its own phase | 3 to 6 degrees | 70 and 90 ticks |
 | half_cloak | as the train, wider when the arm lifts | 5 degrees | 76 ticks |
-| pages | circle him slowly, bob | 360 degrees, 1 pixel | 400 and 50 ticks |
+| grimoire | hovers, turns a little; its leaf goes from side to side. Taken away while Burning Pages opens the book over his hand | 9 and 40 degrees, 1.1 pixels | 150, 90 and 110 ticks |
+| pages | circle him on a round that is low in front and high behind, clear of staff, book and cloak; each flutters and bobs. Taken away during the moves, where his lifted cloak would cut through them | 360 degrees | 400 ticks |
 | censer | swings from its chains | 6 degrees | 44 ticks |
 | beard | follows the head late | 3 degrees | 60 ticks |
 | coal and sparks in the crook | `orbit` lines of the mesh file | 1.5 and -3 degrees a tick | always |

@@ -10,6 +10,7 @@ final class HallShots {
 
     private static int step = -1;
     private static boolean asked;
+    private static int boot;
 
     private static void run(Minecraft mc, Player p, String... commands) {
         var s = mc.getSingleplayerServer();
@@ -17,12 +18,29 @@ final class HallShots {
     }
     private static final String N = "multiverse nameless_boss ";
 
+    /** Every guest and every kind of gift once: awake with the second stand chosen, and the first of them also in his wave; the last one gives his (test) gift. */
+    private static final String[] DOORS = {"hall_miren", "hall_asta", "hall_noelle", "hall_grimoires", "hall_relics"};
+    private static int guests(Minecraft mc, Player p, int s) {
+        int d = s / 5; if (d >= DOORS.length) { ClientShot.say("hall: closed after the test gift: " + !(mc.screen instanceof HallScreen)); return 0; }
+        if (s % 5 == 0) { mc.setScreen(null); run(mc, p, N + "clearpicks @s", "multiverse menu " + DOORS[d]); return 64; }
+        if (!(mc.screen instanceof HallScreen m)) { ClientShot.say("hall: " + DOORS[d] + " is not open"); return 0; }
+        String name = "hall_1" + d + "_" + DOORS[d].substring(5);
+        switch (s % 5) {
+            case 1 -> { ClientShot.shot(mc, name + "_wave"); return 40; }
+            case 2 -> { m.keyPressed(262, 0, 0); m.keyPressed(262, 0, 0); return 90; }
+            case 3 -> { ClientShot.shot(mc, name); if (d < 3) return 4; m.keyPressed(257, 0, 0); return 24; }
+            default -> { if (d >= 3) ClientShot.shot(mc, name + "_gift"); return 60; }
+        }
+    }
+
     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
     static int next(Minecraft mc, Player p) {
         int s = step++;
-        if (s == -1) { run(mc, p, "gamemode survival @s", "time set midnight", N + "clearpicks @s", N + "grantpick @s 3 great"); return 80; }
-        if (s == 7) { ClientShot.say("hall: closed after the last pick: " + !(mc.screen instanceof HallScreen)); run(mc, p, N + "grantpick @s 0", N + "grantpick @s 4 great"); return 60; }
-        if (s == 11) { ClientShot.say("hall: closed after everything: " + !(mc.screen instanceof HallScreen)); return 0; }
+        if (s == -1) { run(mc, p, "gamemode survival @s", "time set midnight", N + "clearpicks @s", "multiverse menu veldanava"); return 22; }
+        if (s == 0 && mc.screen instanceof HallScreen m && boot < 4) { ClientShot.shot(mc, "hall_00_wakes_" + ++boot); step--; if (boot == 4) m.keyPressed(265, 0, 0); return boot == 4 ? 70 : 16; }
+        if (s == 7) { ClientShot.say("hall: closed after the last pick: " + !(mc.screen instanceof HallScreen)); run(mc, p, N + "grantpick @s 0", N + "grantpick @s 4 great"); return 130; }
+        if (s == 11) { ClientShot.say("hall: closed after everything: " + !(mc.screen instanceof HallScreen)); step = 20; return 10; }
+        if (s >= 20) return guests(mc, p, s - 20);
         if (!(mc.screen instanceof HallScreen m)) { ClientShot.say("hall: the screen is not open at step " + s); return 0; }
         switch (s) {
             case 0 -> { ClientShot.shot(mc, "hall_01_abyss"); m.keyPressed(262, 0, 0); return 50; }

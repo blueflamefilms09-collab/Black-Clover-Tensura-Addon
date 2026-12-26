@@ -23,7 +23,7 @@ public final class LordVfxConfig {
         b.push("lords");
         CLASSIC = b.comment("true: the Lord weapons and Greed's hunger show no drawn effect (only the old particle puff). false: each weapon draws its own arts, decree, strained state and level-up. Looks only.")
                 .define("classicVfx", false);
-        CLASSIC_MODELS = b.comment("true: the four Lord weapons (Black Axe of Sloth, Gunblade of Envy, Spear of Vanity, Seifort) are drawn with their old 3D models and skins (weapon_meshes/classic). false: the new Blender models. Looks only.")
+        CLASSIC_MODELS = b.comment("(The old look needs the add-on Classic Looks.) true: the four Lord weapons (Black Axe of Sloth, Gunblade of Envy, Spear of Vanity, Seifort) are drawn with their old 3D models and skins (weapon_meshes/classic). false: the new Blender models. Looks only.")
                 .define("classicModels", false);
         STATUS_BAR = b.comment("true: the Tensura status menu shows a mastery bar for each Lord weapon you carry (and Greed's Half-Starved mastery) below the skill bars. Looks only.")
                 .define("statusMasteryBar", true);
@@ -42,7 +42,7 @@ public final class LordVfxConfig {
 
     /** True when the four Lord weapons draw their old models (the file is not loaded yet: false). */
     public static boolean classicModels() {
-        try { return CLASSIC_MODELS.get(); } catch (IllegalStateException | NullPointerException notLoaded) { return false; }
+        try { return com.newuniverse.nusmp.client.ClassicLooks.on(CLASSIC_MODELS.get()); } catch (IllegalStateException | NullPointerException notLoaded) { return false; }
     }
 
     /** True when the status menu shows the mastery bars. */

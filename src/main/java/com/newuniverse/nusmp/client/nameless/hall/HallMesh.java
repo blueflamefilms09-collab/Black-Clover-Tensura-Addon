@@ -10,19 +10,19 @@ import java.util.Map;
 final class HallMesh {
     private HallMesh() {}
 
-    static final String FILE = "/assets/anime_multiverse/veldanava_menu/parts.bin";
+    private static final String[] FILES = {"parts", "guests"};
     private static Map<String, float[]> parts;
 
     /** Empty when the file cannot be read: the hall is then shown without its dragon, the skills still work. */
     static Map<String, float[]> parts() {
         if (parts != null) return parts;
         Map<String, float[]> m = new HashMap<>();
-        try (var raw = HallMesh.class.getResourceAsStream(FILE)) {
+        for (String file : FILES) try (var raw = HallMesh.class.getResourceAsStream("/assets/anime_multiverse/veldanava_menu/" + file + ".bin")) {
             if (raw != null) {
                 DataInputStream in = new DataInputStream(new BufferedInputStream(raw));
                 for (int n = in.readInt(); n > 0; n--) { String name = in.readUTF(); float[] f = new float[in.readInt() * 20]; for (int i = 0; i < f.length; i++) f[i] = in.readFloat(); m.put(name, f); }
             }
-        } catch (IOException e) { m.clear(); }
+        } catch (IOException e) { /* that file's parts stay away */ }
         return parts = m;
     }
 }

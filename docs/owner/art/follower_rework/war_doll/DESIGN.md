@@ -158,3 +158,6 @@ Not built or rendered. Quads are targets. No move repeats another one's main sha
 - Rebuild from `source/`: `python3 -B build_look.py`, `<python with bpy> -B make_halberd.py`, `python3 -B look_sheet.py <out.png>` (same for `closeups.py`, `silhouette_sheet.py`, `walk_check.py`, `hand_sheet.py`, `weapon_sheet.py`), `python3 -B render_effect.py ../effects/<move>.py <out.png>`. `make_halberd.py` needs `../weapons/gear_lower_ranks/source`.
 
 **New:** hair, wings, halo, tails, core, three effects. **Replaced if approved:** skin and armour piece (old ones stay behind a setting), halberd model, diamond sword, three stock effects. **Kept:** colours, slim arms, all armour parts in the table above, kit numbers.
+
+## The hold, second round
+The weapon stands upright in the fist: values in `source/look_after.json` (length, grip, tilt, twist, pose), the same angles in HOLD of `tools/followers/bake_fx.py`. The halberd is 14 units longer in the shaft than the shipped one and its navy wrap sits where her fist closes (`source/make_halberd.py`, Blender module).

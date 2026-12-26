@@ -4,8 +4,8 @@
  "slim": true,
  "pose": {
   "arm_r": [
-   24,
-   6,
+   21,
+   20,
    0
   ],
   "arm_l": [
@@ -14,7 +14,6 @@
    0
   ]
  },
- "veilbow": "new",
  "pieces": [
   {
    "geo": "../model/veil_empress_parts.geo.json",
@@ -25,5 +24,19 @@
    "tex": "../model/veil_empress_armour.png",
    "glow": "../model/veil_empress_armour_glow.png"
   }
- ]
+ ],
+ "bow": {
+  "mesh": "../weapon/veilbow",
+  "length": 1.55,
+  "away": [
+   -0.42,
+   -0.36,
+   0.85
+  ],
+  "up": [
+   0.14,
+   1,
+   0.42
+  ]
+ }
 }
