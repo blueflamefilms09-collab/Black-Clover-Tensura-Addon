@@ -158,3 +158,9 @@ Not built or rendered yet; quads are targets. No two moves share a main shape.
 - Rebuild everything: `sh source/run.sh` (about 2 to 3 minutes; `run.sh look` for the look alone).
 
 **New:** mane, jaws, broken collar, torn chain, paws, glow mask, three effects. **Replaced if approved:** skin, parts, armour piece and three stock effects (old ones stay behind a setting). **Kept:** colours, marks, claws, belt, irons, tail idea, weapon item, kit numbers.
+
+## 8. Third version (2026-12-26): face free, big weapon
+
+- **Fur:** cheek fur starts behind the eye line; the mane is a collar behind the ears and shingles down the back. Every lock is solid blocks that narrow to a one-pixel tip (`mane_kit.tuft(..., solid=True)`), no cut-out blades. 168 cubes, about 900 quads without the weapon.
+- **Weapon:** `weapon/brokenbond_greatfang` (538 quads, made in Blender's Python module by `weapon/make_greatfang.py`): a fang-sabre 2.05 blocks long. It replaces the relic's Brokenbond in his hand only; `../weapons` and the players' relic are untouched. Numbers in sections 2, 6 and 7 above about cubes and the Brokenbond are those of the first version.
+- **Hold:** the "weapons" list of `source/after.json`; `source/sheet.py` moves it 1 px outward into the middle of the fist. The arm carries less of the walk swing (0.3), and his three moves turn the sabre so that it never cuts the ground.

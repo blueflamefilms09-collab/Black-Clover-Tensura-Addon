@@ -4,6 +4,7 @@ DURATION, MOMENTS, SIZE, CENTER, YAW = 64, (11, 32, 48), 20.0, (0, 2.4, 9.4), -5
 C, AREA = (0, 0, 11.0), 7.0                                        # the spot (reach 12) and the hit radius of the kit row
 OAK, WINE, PLUM, KERB = 0xFF6B4632, 0xFF9C2C30, 0xFF6E5768, 0xFF463840
 
+HIDE = (3, DURATION, ("pages",))                                  # the circling pages are among those that fly in the fire: his lifted cloak would sweep through them
 def pose(t): k, s = ease(t / 9), fall((t - 18) / 5); return {"arm_r": [18 + 62 * k - 50 * s, 6 + 10 * k, 0], "arm_l": [10 + 100 * k - 35 * s, 14, 0]}
 
 def shelf(m, i, t):

@@ -23,6 +23,7 @@ public final class FollowerFxMesh {
     private int halos;
 
     private float ex, ey, ez, fade;
+    private float[] from, to;
     private float target, rigid, dist, rise;
     private float[] places;
     /** Where each mark really is, in the caster's frame; {@code has} false = nobody there, its shapes are left out. */
@@ -40,14 +41,30 @@ public final class FollowerFxMesh {
         ex = eyeX; ey = eyeY; ez = eyeZ;
         this.fade = Math.max(0f, Math.min(1f, fade));
         count = halos = 0;
+        from = to = null;
         return this;
+    }
+
+    /** Hangs the whole effect elsewhere, as one stiff piece: from the frame it was baked in to the one it has now (both: a point 0-2, right 3-5, up 6-8, forward 9-11). Call it between {@link #begin} and {@link #play}. */
+    public FollowerFxMesh hang(float[] from, float[] to) { this.from = from; this.to = to; return this; }
+
+    /** The point at {@code p[i]} from frame {@code a} to frame {@code b}. */
+    private static void carry(float[] p, int i, float[] a, float[] b) {
+        float x = p[i] - a[0], y = p[i + 1] - a[1], z = p[i + 2] - a[2], r = x * a[3] + y * a[4] + z * a[5], u = x * a[6] + y * a[7] + z * a[8], f = x * a[9] + y * a[10] + z * a[11];
+        for (int k = 0; k < 3; k++) p[i + k] = b[k] + r * b[3 + k] + u * b[6 + k] + f * b[9 + k];
     }
 
     /** {@code dist} = how far the real target is (level), {@code rise} = how much higher it stands. */
     public void play(FollowerFxData d, float time, float dist, float rise) {
         if (time < 0 || time >= d.ticks + 1 || fade <= 0.01f) return;
         target = d.target; rigid = d.rigid; this.dist = dist; this.rise = rise; places = d.places;
+        float x = ex, y = ey, z = ez;
+        if (to != null) { put(x, y, z); carry(v, 12, to, from); ex = v[12]; ey = v[13]; ez = v[14]; }      // your eye as the baked piece sees it: what looks away and what lies in front stays right
         for (Track t : d.at[(int) time]) shape(t, time - t.start);
+        if (to == null) return;
+        ex = x; ey = y; ez = z;
+        for (int i = 0; i < count * 12; i += 3) carry(pos, i, from, to);
+        for (int i = 0; i < halos; i++) { carry(halo, i * 8, from, to); if (haloLine[i]) carry(halo, i * 8 + 3, from, to); }
     }
 
     /** Far to near: the n-th face to draw. Call {@link #sort} first. */

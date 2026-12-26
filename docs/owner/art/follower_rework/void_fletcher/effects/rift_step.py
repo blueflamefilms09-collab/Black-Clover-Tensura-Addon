@@ -27,7 +27,7 @@ def effect(m, t):
     for i in range(6):                                                            # steps: panes of torn night, a lit cut edge on each; they tip over and fall behind her
         z = .7 + i * 1.02; t0 = 7 + i; k = ease((t - t0) / 3); drop = clamp((t - t0 - 6) / 7); s = 1 if i % 2 else -1; y = .5 + .6 * sin(pi * (i + .5) / 6) - drop * drop * 1.1
         if k > 0 and drop < 1 and y > .05: r = .34 * k * (1 - drop * .6); u = drop * 1.4 * s; x = (cos(u), sin(u), .25 * s); m.box((.26 * s, y, z), tuple(v * r for v in x), tuple(v * .035 for v in (-sin(u), cos(u), 0)), (-.25 * s * r * .8, 0, r * .8), CLOTH); m.box((.26 * s, y + .04, z), tuple(v * r * .7 for v in x), (0, .012, 0), (-.05 * s, 0, r * .16), LIT, lit=False)
-    if 9 <= t < 15: p = .9 + (FAR - 2.2) * (t - 9) / 6; arrow(m, (0, 1.35, p + .8), (0, .02, 1), 1.9, 1, TIP); spike(m, (0, 1.35, p - .9), (0, 0, -1), .13, 2.2, FIRE, pi / 4)      # what is seen of her in between
+    if 9 <= t < 15: p = .9 + (FAR - 2.2) * (t - 9) / 6; arrow(m, (.45, 1.44, p + .8), (0, 0, 1), 1.9, 1, TIP); spike(m, (.45, 1.44, p - .9), (0, 0, -1), .13, 2.2, FIRE, pi / 4)      # what is seen of her in between
     k = clamp((t - 14) / 12)
     if 0 < k < 1:                                                                 # the exit dazzles 1.5 blocks round her: short thorns stand up out of the ground at that distance, scraps of cloth fly
         q = ease(k * 4) * (1 - ease((k - .55) / .45))

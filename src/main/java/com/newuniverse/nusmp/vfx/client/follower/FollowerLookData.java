@@ -31,6 +31,8 @@ public final class FollowerLookData {
         public boolean[] bright;
         public float[] normal;       // 3 a quad
         public float[] vertex;       // x y z u v, four times a quad
+        /** How far each corner goes when the bow is fully drawn (12 a quad), null for a quad that stays; the whole array is null for a look without a bow. */
+        public float[][] pulled;
     }
     static final class Group {
         String name;
@@ -47,10 +49,13 @@ public final class FollowerLookData {
     public final float[] swing = new float[2], out = new float[2];
     Group[] groups;
     public Run[] runs;
+    /** It holds a bow whose string can be drawn. */
+    public boolean bow;
 
     public static FollowerLookData read(InputStream raw) throws IOException {
         try (DataInputStream in = new DataInputStream(new BufferedInputStream(new GZIPInputStream(raw), 1 << 15))) {
-            if (in.readByte() != 1) throw new IOException("unknown follower look version");
+            int version = in.readByte();
+            if (version != 1 && version != 2) throw new IOException("unknown follower look version");
             FollowerLookData d = new FollowerLookData();
             d.slim = in.readBoolean();
             fill(in, d.rest);
@@ -100,6 +105,7 @@ public final class FollowerLookData {
                     r.bright[q] = in.readBoolean();
                     for (int k = 0; k < 3; k++) r.normal[q * 3 + k] = in.readByte() / 127f;
                     for (int k = 0; k < 20; k++) r.vertex[q * 20 + k] = in.readFloat();
+                    if (version == 2 && in.readBoolean()) { if (r.pulled == null) r.pulled = new float[r.count][]; r.pulled[q] = fill(in, new float[12]); d.bow = true; }
                 }
             }
             return d;

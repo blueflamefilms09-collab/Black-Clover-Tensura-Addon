@@ -1,0 +1,19 @@
+--- a/tools/followers/bake_fx.py
++++ b/tools/followers/bake_fx.py
+@@ -169,6 +169,16 @@
+ FOLLOWER = {"heavenpiercer_breach_of_heaven": lambda e, t: bow_shot(t), "primordial_first_fire_breath": lambda e, t: (None, e.turns(t)),
+             "firstdawn_lotus_of_first_light": lambda e, t: (lambda p: ({**p, **{a: [p[a][0], 0, 16 - 3.5 * (p[a][0] - 50) / 27] for a in ("arm_r", "arm_l")}}, {}))(e.pose0(t))}      # both hands stay at the lotus while they lift it
+ 
++# the staffs stand upright in the hand now: arm and shaft angle at rest. A cast starts and ends there, and the shaft stays upright (62 to 98 degrees) while the arm moves; was = the shaft angle a blow was drawn with; a pose with its own "wrist" uses that
++HOLD = {"ember_archmage": ((44, 0, -40), 56), "cinder_sage": ((46, 8, -24), 60), "war_doll": ((42, 0, -40), 58), "gale_lancer": ((46, 6, -10), 100)}
++def staff(card, was=None):
++    def at(e, t):
++        p, (rest, tilt) = e.pose0(t), HOLD[card]; k = smooth(t / 6) * (1 - smooth((t - e.DURATION + 6) / 6)); arm = [a + (b - a) * k for a, b in zip(rest, p["arm_r"])]; rise = arm[0] + 90 - tilt; hold = p.get("wrist", was)
++        return {**p, "arm_r": arm}, {"weapon": ((hold - tilt) * k if hold else rise - max(62, min(98, rise)), 0, 0)}
++    return at
++FOLLOWER |= {"totality_path_of_totality": lambda e, t: (e.pose0(t), e.turns(t)), **{n: staff("ember_archmage") for n in ("ember_caldera_throne", "ember_cinder_ward", "ember_great_phoenix_dive")}, **{n: staff("cinder_sage") for n in ("burning_pages", "pyre_of_the_last_library", "smoulder_ward")},
++             "judgement_lance": staff("war_doll"), "annihilation_glaive": staff("war_doll", 101), "wing_dive": staff("war_doll", 101), **{n: staff("gale_lancer", 100) for n in ("cavalry_charge", "gale_spiral", "tempest_impale")}}
++
+ def poses(e, n):
+     """per limb the angles at every tick (unwrapped so the game can slide between them), the lift of the whole body, and which worn pieces are away while the effect shows them big"""
+     if not hasattr(e, "pose"): return [], [0.] * (n + 1), []

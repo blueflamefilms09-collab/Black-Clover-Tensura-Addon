@@ -1,0 +1,101 @@
+--- a/tools/followers/magic_textures.py
++++ b/tools/followers/magic_textures.py
+@@ -233,4 +233,98 @@
+     ax = a_ - lean_ * (1 - b_ * b_); wide = wd * np.sqrt(np.clip(1 - b_ * b_, 0, 1)) * (.72 - .34 * b_); notch = .22 * np.exp(-(ax / .16) ** 2); row[:, 64 + 64 * i:128 + 64 * i] = np.clip((1 - np.abs(ax) / (wide + 1e-3)) * 3.2, 0, 1) * np.clip((b_ + 1 - notch) * 9, 0, 1) * (.50 + .40 * np.clip(.5 - b_ * .5, 0, 1) - .10 * np.exp(-(ax / .07) ** 2))
+ row[:, 192:] = np.clip((.62 - rr_) * 9, 0, 1) * (.45 + .3 * np.clip(1 - np.hypot(a_ + .2, b_ + .22) / .5, 0, 1) + .25 * (rr_ > .52)); pic[208:] = row
+ save("silk", pic)
++# ---- the surfaces of the great props (number 36: swords of Sword Rain, columns of the Palace Garden, bookcases of the Pyre): one atlas of 128 x 128 big pixels. Rows that are used along their whole width repeat along u.
++# docs/owner/art/follower_rework/v3/magic/models/props.py reads PROP_AT and PROP_ROW out of this file.
++PROP_AT = {"flat": (0, 0, 128, 10), "bevel": (0, 10, 128, 6), "rune": (0, 16, 128, 6), "flute": (0, 22, 128, 10), "vein": (0, 32, 128, 10), "vine": (0, 42, 128, 10), "wood": (0, 52, 128, 12), "ember": (0, 64, 128, 10), "gilt": (0, 74, 128, 16),
++           "spine": (0, 90, 64, 16), "crest": (64, 90, 24, 16), "rose": (88, 90, 16, 16), "leaf": (104, 90, 24, 16),
++           "panel": (0, 106, 32, 22), "gold": (32, 106, 32, 11), "cornice": (32, 117, 32, 11), "marble": (64, 106, 24, 11), "egg": (64, 117, 24, 11), "grip": (88, 106, 16, 11), "gem": (88, 117, 11, 11), "paper": (99, 117, 13, 11), "lily": (104, 106, 11, 11), "sprig": (115, 106, 13, 11), "plain": (112, 117, 16, 11)}
++# the books of a shelf from left to right: (wide, high) in pixels, 0 high = a gap
++PROP_ROW = ((11, 14), (9, 12), (13, 16), (8, 11), (10, 13), (12, 15), (4, 0), (11, 12), (9, 15), (13, 13), (8, 16), (11, 14), (9, 12))
++def props():
++    A = np.zeros((128, 128)); rs = np.random.RandomState(36); grain = lambda h, w, fy, fx, s: fbm(h, w, fy, fx, s, 3)
++    def put(n, a): x, y, w, h = PROP_AT[n]; A[y:y + h, x:x + w] = np.clip(a, 0, 1)
++    def tile(n): return np.zeros((PROP_AT[n][3], PROP_AT[n][2]))
++    def art(rows, key): return np.array([[key[c] for c in r] for r in rows], float)
++    # steel: grain along the blade, a sunk fuller with lit lips up to the point, there only a ridge
++    g = .74 + .16 * grain(10, 128, 5, 8, 361) + .05 * (rs.rand(10, 128) > .9); prof = np.array([.0, .02, .10, .24, -.62, -.66, .24, .08, .02, .0])[:, None]; body = g + prof * (np.arange(128) < 100)
++    ridge = g + np.array([-.02, -.02, 0, .02, .16, .22, .0, -.06, -.06, -.04])[:, None]; a = np.where(np.arange(128) < 100, body, ridge); a[3:7, 100] = .5; put("flat", a)
++    b = np.array([.40, .46, .54, .66, .92, 1.])[:, None] + .16 * (grain(6, 128, 2, 20, 362) - .5); nick = rs.rand(128); b[5, nick > .93] = .5; b[4, nick > .975] = .55; b[1:4] -= .10 * (rs.rand(3, 128) > .86); put("bevel", b)
++    # his runes, cut into the fuller: straight strokes on a thin line
++    r = np.zeros((6, 128)); r[2:4] = .34; r[1] = r[4] = .10
++    SIGNS = (".#..|####|.#..|.#.#|.##.|.#..", "#..#|.##.|.#..|.##.|#..#|#...", "..#.|.###|#.#.|..#.|..##|..#.", ".#..|#.#.|...#|..#.|.#..|####", "#.#.|#.#.|.#..|.##.|.#.#|.#..", ".##.|#..#|..#.|.#..|.##.|#..#", "#...|.#..|####|..#.|..#.|...#")
++    for k in range(17): r[:, 3 + 7 * k:7 + 7 * k] = np.maximum(r[:, 3 + 7 * k:7 + 7 * k], art(SIGNS[(k * 3 + k // 7) % 7].split("|"), {".": 0, "#": .66}))
++    put("rune", r)
++    # marble: two flutes, each a lit edge, a deep groove, a soft far wall; fine grey veins in the stone
++    st = grain(10, 128, 2, 6, 363); vein = np.clip(1 - np.abs(bend(st, rs.rand(10, 128) * 0, np.zeros((10, 128))) - .5) * 16, 0, 1); f = np.array([1., .92, .66, .74, .92, 1., .92, .66, .74, .92])[:, None]; put("flute", f + .10 * (st - .5) - .16 * vein)
++    v = np.zeros((10, 128))
++    for s, w in ((1, .62), (5, .52)):
++        q = np.random.RandomState(s)
++        ys = q.uniform(1, 8.5, 12); ys = np.interp(np.arange(128) * 12 / 128, np.arange(13), np.r_[ys, ys[0]])
++        for i in range(128):
++            y = int(ys[i]); y2 = int(ys[(i + 1) % 128]); lo, hi = min(y, y2), max(y, y2); v[lo:hi + 1, i] = np.maximum(v[lo:hi + 1, i], w)
++        for i in q.randint(0, 128, 9):                                                  # side veins
++            y = int(ys[i]); d = q.choice((-1, 1))
++            for k in range(q.randint(3, 8)): yy = y + d * (k + 1); 0 <= yy < 10 and v.__setitem__((yy, (i + k) % 128), max(v[yy, (i + k) % 128], .46 - .04 * k))
++    soft = sum(np.roll(np.pad(v, 1, mode="constant"), (i, j), (0, 1))[1:-1, 1:-1] for i in (-1, 0, 1) for j in (-1, 0, 1)) / 9; put("vein", np.maximum(v, soft * .5))
++    # a stem with thorns and leaves; what is not painted is a hole
++    a = np.zeros((10, 128)); stem = 4.5 + 1.2 * np.sin(np.arange(128) * tau / 32)
++    for i in range(128): y = int(stem[i]); a[y, i] = .62; a[y + 1, i] = .42
++    LEAFS = ("..##...", ".#o##..", "##oo##.", ".###o##", "...####", ".....##"); L = art(LEAFS, {".": 0, "#": .72, "o": .98})
++    for k in range(16):
++        i = k * 8 + 1; up = k % 2 == 0; l = L if up else L[::-1]; y = int(stem[i + 3]) - 4 if up else int(stem[i + 3]) + 1
++        for yy in range(6):
++            for xx in range(7):
++                if l[yy, xx] and 0 <= y + yy < 10: a[y + yy, (i + xx) % 128] = l[yy, xx]
++    put("vine", a)
++    # old oak: long grain in boards of six pixels, knots, a groove between the boards
++    a = .62 + .34 * grain(12, 128, 6, 4, 364) + .10 * (np.sin(np.arange(128) * .22 + 6 * grain(12, 128, 3, 2, 365)) > .8); a[5] -= .34; a[11] -= .34; a[0] += .12; a[6] += .12
++    for i, y in ((20, 3), (77, 8), (110, 2)): a[y - 1:y + 2, i:i + 4] -= .16; a[y, i + 1:i + 3] = .28
++    put("wood", np.clip(a, .16, 1))
++    # glowing cracks that creep through it; the corner's alpha decides how far
++    n = bend(fbm(10, 128, 2, 12, 366), 3 * noise(10, 128, 2, 9, 368), 3 * noise(10, 128, 3, 9, 367)); c = np.clip(1 - np.abs(n - .5) * 9, 0, 1); put("ember", np.clip(c * (.55 + .6 * fbm(10, 128, 2, 5, 369)) + .22 * (fbm(10, 128, 2, 6, 370) > .62), 0, 1))
++    # books: eight backs with raised bands, rounded by light and shade
++    a = np.zeros((16, 64))
++    for k in range(8):
++        s = np.tile(np.array([.52, .78, .94, 1., .92, .80, .64, .40]), (16, 1)) * (.86 + .14 * rs.rand(16, 8)); bands = ((3, 12), (2, 7, 13), (4,), (3, 5, 11, 13), (6, 9), (2, 13), (4, 8, 12), (3, 10))[k]
++        for y in bands: s[y] = np.minimum(1, s[y] * 1.25); s[min(15, y + 1)] *= .62
++        s[0] *= .7; s[15] *= .6; a[:, k * 8:k * 8 + 8] = s
++    put("spine", a)
++    a = np.zeros((16, 128)); x = 0                                                      # their gold, for the whole shelf at once: bands, a title, a little sign
++    for k, (w, h) in enumerate(PROP_ROW):
++        if h:
++            t = 16 - h; lines = ((1, h - 3), (2, 4, h - 4), (1, h - 2), (2, h - 5, h - 3))[k % 4]
++            for y in lines: a[t + y, x + 1:x + w - 1] = .56
++            m = x + w // 2; y = t + h // 2
++            if k % 3 == 0: a[y - 1:y + 2, m] = .66; a[y, m - 1:m + 2] = .66
++            elif k % 3 == 1: a[y - 1, m - 2:m + 2] = .52; a[y + 1, m - 1:m + 1] = .46
++            else: a[y - 2, m] = a[y + 2, m] = a[y, m - 2] = a[y, m + 1] = .62; a[y - 1, m - 1] = a[y - 1, m] = .5
++        x += w
++    put("gilt", a)
++    # the crown's lilies over a beaded band (points up), a single lily, an acanthus leaf, a rose from above, a sprig: cut out
++    K = {".": 0, "1": .40, "2": .58, "3": .78, "4": .96}
++    put("crest", art(("...........4............", "..........434...........", "..........434...........", "....4.....434.....4.....", "...434...43334...434....", "...434..4.434.4..434....", "4.43334.33434.33.43334.4", "3.3.4.3..3434...3.4.3..3", "34.343.4.434..4..343.443", "33434334343433434334343.", "233333332333333233333332", "444444444444444444444444", "222222222222222222222222", "332233223322332233223322", "222222222222222222222222", "111111111111111111111111"), K))
++    lily = art((".....4.....", "....434....", "....434....", ".44.434.44.", "4334434433.", "43.4334.34.", "4..3434..4.", "...3434....", "..444444...", "...2332....", "....22....."), K); put("lily", lily)
++    put("leaf", art(("...44..........44.......", "..4334...44...4334...44.", ".433334.4334.433334.4334", ".433234433344332334333.4", ".433234332344332343323..", "..33234332333233233323..", "..333233323332332333233.", "33.332332333233233323333", "33333233233323323332333.", ".3333323323332332333333.", ".333332332333233233333..", "..33333232332323233333..", "..2333323233232323333...", "...22333232323233322....", "...222333232323332222...", "...111222222222222111..."), K))
++    q = np.mgrid[0:16, 0:16] - 7.5; rr = np.hypot(*q); an = np.arctan2(q[0], q[1]); edge = 7.7 - 1.1 * (np.cos(an * 5) < -.35); sp = .5 + .5 * np.cos(an * 2.5 + rr * 1.75); a = np.where(rr < edge, .50 + .46 * sp + .06 * (rr / 7), 0); a = np.where(rr < 1.4, .42, a); a = np.where((rr > edge - 1.1) & (rr < edge), .98, a); put("rose", a)
++    put("sprig", art((".....4.......", "....434......", "....4344.....", ".44.434.44...", "43344344334..", ".4333333334..", "..43333334...", "4443334444.44", "433333333343.", ".44433334444.", "....32......."), K))
++    # a carved door: frame, sunk field, a lozenge with a flame in it
++    a = np.full((22, 32), .74) + .12 * (grain(22, 32, 3, 8, 371) - .5) * 2; a[0] = a[:, 0] = .95; a[-1] = a[:, -1] = .36; a[3, 3:29] = .30; a[3:19, 3] = .30; a[18, 3:29] = .96; a[3:19, 28] = .96; a[4:18, 4:28] -= .16; yy, xx = np.mgrid[0:22, 0:32]; d = np.abs(xx - 15.5) / 10.5 + np.abs(yy - 10.5) / 6.5; a[(d < 1) & (d > .80)] = .96; a[(d <= .80) & (d > .62)] = .32; d2 = np.abs(xx - 15.5) / 5 + np.abs(yy - 10.5) / 3; a[d2 < 1] = .92; a[d2 < .4] = .5
++    for cx, cy in ((6, 6), (25, 6), (6, 15), (25, 15)): a[cy - 1:cy + 1, cx - 1:cx + 1] = .95; a[cy, cx] = .4
++    put("panel", a)
++    a = np.full((11, 32), .74) + .16 * (rs.rand(11, 32) - .5); a[0] = 1; a[1] = .9; a[2] = .42; a[8] = .42; a[9] = .95; a[10] = .55
++    for i in range(32): a[5 + int(round(1.6 * np.sin(i * tau / 16))), i] = 1; a[min(7, 6 + int(round(1.6 * np.sin(i * tau / 16)))), i] = .46; a[5 - int(round(1.6 * np.sin(i * tau / 16))), i] = .96
++    put("gold", a)
++    a = np.full((11, 32), .70) + .12 * (rs.rand(11, 32) - .5); a[0] = 1; a[1] = .84; a[2] = .36
++    for i in range(32): a[3:8, i] = (.92, .92, .92, .62, .24, .24, .24, .5)[i % 8]; a[8, i] = .34; a[9, i] = (.95, .8, .5, .8)[i % 4]
++    a[10] = .5; put("cornice", a)
++    st = fbm(11, 24, 2, 3, 372); put("marble", .88 + .16 * (st - .5) - .20 * np.clip(1 - np.abs(st - .5) * 14, 0, 1))
++    a = np.full((11, 24), .9); a[0] = 1; a[1] = .66; a[9] = .66; a[10] = .96
++    for i, r in enumerate(("61000016", "16011061", "16111161", "16111161", "16211261", "61622616", "66166166")): a[2 + i] = np.tile([{"0": .97, "1": .92, "2": .80, "6": .60}[c] for c in r], 3)
++    put("egg", a)
++    put("grip", np.array([[(.98, .82, .60, .36, .22)[(i + 2 * j) % 5] if (i + 2 * j) // 5 % 4 else (1., .95, .7, .5, .3)[(i + 2 * j) % 5] for i in range(16)] for j in range(11)]))
++    q = np.mgrid[0:11, 0:11]; d = np.abs(q[0] - 5) + np.abs(q[1] - 5); put("gem", np.where(d == 6, 1, np.where(d < 3, .98, np.where(q[0] + q[1] < 10, .82, .56))))
++    a = np.tile((.95, .74, .88, .66, .92, .78, .60, .90, .72, .94, .68)[:11], (13, 1)).T + .05 * (rs.rand(11, 13) - .5); a[:, 0] = a[:, -1] = .3; put("paper", a)
++    put("plain", .80 + .18 * (fbm(11, 16, 3, 4, 373) - .5))
++    return np.kron(np.clip(A, 0, 1), np.ones((2, 2)))
++save("props", props())
+ print("ok", sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT) if f.startswith("magic_")))
