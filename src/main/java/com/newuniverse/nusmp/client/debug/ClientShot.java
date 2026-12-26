@@ -387,7 +387,7 @@ public final class ClientShot {
                 relicIds = remadeItems(mc);
                 relicIds.addAll(REMADE_EARLIER);
                 relicY = p.getBlockY() + 40;
-                relicRun(mc, p, "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "difficulty peaceful", "gamemode spectator @s", "tp @s 3000.5 " + relicY + " 0.5 0 0");                                      // far from the bosses at the spawn
+                relicRun(mc, p, "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule nusmpGodOfOrder false", "difficulty peaceful", "gamemode spectator @s", "tp @s 3000.5 " + relicY + " 0.5 0 0");                                      // four of one relic would call the God of Order
                 relicPage = 0;
                 stage = 423;
                 wait = 200;
@@ -408,7 +408,7 @@ public final class ClientShot {
                             3000.5 + (small ? new double[]{2.2, .75, -.75, -2.2} : new double[]{3.3, 1.0, -1.0, -3.3})[k], relicY, new int[]{270, 210, 30, 90}[k], id));
                 run.add(String.format(java.util.Locale.ROOT, "summon minecraft:item_display 3000.5 %.2f 7.5 {Tags:[\"relicshot\"],brightness:{sky:15,block:15},item_display:\"none\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,%s],"
                         + "right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[%.1ff,%.1ff,%.1ff]},item:{id:\"anime_multiverse:%s\",count:1}}", relicY + (small ? 2.75 : 3.1),
-                        small && !"dagger".equals(weaponClass(mc, id)) && !"crossbow".equals(weaponClass(mc, id)) ? "0f,1f" : "-0.3827f,0.9239f", small ? 1.1 : 1.8, small ? 1.1 : 1.8, small ? 1.1 : 1.8, id));      // the weapon itself, large, lying level
+                        small && !"dagger".equals(weaponClass(mc, id)) && !"crossbow".equals(weaponClass(mc, id)) ? "0f,1f" : small || "bow".equals(weaponClass(mc, id)) ? "-0.3827f,0.9239f" : "-0.9239f,0.3827f", small ? 1.1 : 1.8, small ? 1.1 : 1.8, small ? 1.1 : 1.8, id));      // the weapon itself, large; long ones lie level so they fit
                 relicRun(mc, p, run.toArray(new String[0]));
                 standTries = 0;
                 stage = 422;
