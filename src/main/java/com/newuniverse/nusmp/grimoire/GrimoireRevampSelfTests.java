@@ -23,6 +23,7 @@ public final class GrimoireRevampSelfTests {
         SelfTests.register("visual.grimoire_revamp", server -> run());
         SelfTests.register("visual.spell_pages", GrimoireRevampSelfTests::spellPages);
         SelfTests.register("magic.briar_solid", GrimoireRevampSelfTests::briar);
+        SelfTests.register("magic.mixed_named", GrimoireRevampSelfTests::named);
         SelfTests.register("magic.mixed_solid", GrimoireRevampSelfTests::mixed);
     }
 
@@ -92,6 +93,42 @@ public final class GrimoireRevampSelfTests {
             foe.discard();
         }
         return cast == 18 ? SelfTests.Result.ok(cast + " mixed spells cast") : SelfTests.Result.fail("only " + cast + " of 18 cast");
+    }
+
+    /** The three named spells of every magic that has them, with the next one as its partner: each is cast and hurts the foe it is aimed at. */
+    private static SelfTests.Result named(net.minecraft.server.MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel level = server.overworld();
+        net.minecraft.server.level.ServerPlayer p = SelfTests.standIn(level, "mixed_named", 104.5, 200, 72.5);
+        p.setYRot(0);
+        p.setXRot(0);
+        var book = com.newuniverse.nusmp.skill.NUSkills.BOOK_BRIAR.get();
+        var all = com.newuniverse.nusmp.vfx.MixSpells.magics().stream().sorted().map(com.newuniverse.nusmp.blackclover.MagicType::byName).toList();
+        var foe = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        foe.setNoAi(true);
+        foe.setNoGravity(true);
+        level.addFreshEntity(foe);
+        int cast = 0;
+        try {
+            for (int i = 0; i < all.size(); i++) {
+                var a = all.get(i);
+                var b = all.get((i + 1) % all.size());
+                if (!com.newuniverse.nusmp.book.SignatureSpell.named(a, b)) return SelfTests.Result.fail(a + " + " + b + " have no named spells");
+                for (int slot = 0; slot < 3; slot++) {
+                    foe.removeAllEffects();
+                    foe.setPos(104.5, 200, slot == 2 ? 92.5 : 76.5);
+                    foe.setHealth(foe.getMaxHealth());
+                    foe.invulnerableTime = 0;
+                    com.newuniverse.nusmp.book.SignatureSpell.performNamed(book, p, slot, a, b, 8f, true);
+                    if (foe.getHealth() >= foe.getMaxHealth()) return SelfTests.Result.fail(com.newuniverse.nusmp.vfx.MixSpells.name(a.name(), b.name(), slot) + " did not hurt the foe");
+                    cast++;
+                }
+            }
+        } catch (RuntimeException e) {
+            return SelfTests.Result.fail("threw " + e);
+        } finally {
+            foe.discard();
+        }
+        return SelfTests.Result.ok(cast + " named spells cast, every one hurt the foe");
     }
 
     /** Every picture of a spell belongs to a page that exists, and both packets carry the page (docs/owner/grimoires/LANE_NOTES.md, slices 9 and 10). */

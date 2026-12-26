@@ -58,7 +58,7 @@ public class BornMagicLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
-        if (BornMagicSolid.can(inst) && (inst.seed & com.newuniverse.nusmp.vfx.MixParts.NAMED) != 0) { named.named(inst, ctx, buf); return; }          // a spell with a name of its own
+        if (BornMagicSpells.is(inst)) { named.named(inst, ctx, buf); return; }          // a spell with a name of its own
         if (BornMagicSolid.can(inst)) { solid.render(inst, ctx, buf); return; }          // visual.solidMixes: both magics as real 3D bodies
         switch (inst.shape) {
             case BORN_BEAM, MIX_BEAM -> beam(inst, ctx, buf);

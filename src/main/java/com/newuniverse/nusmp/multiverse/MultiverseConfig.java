@@ -47,7 +47,7 @@ public final class MultiverseConfig {
     public static final ModConfigSpec.DoubleValue WK_EP_MULT;
     public static final ModConfigSpec.IntValue SUMMONS_MIN_LEVEL, SUMMONS_MIN_MINUTES, WK_MIN_STARS, GRIMOIRE_MIN_EP, ANSWER_LIMIT_MINUTES;
     public static final ModConfigSpec.DoubleValue DUAL_ATTRIBUTE_CHANCE;
-    public static final ModConfigSpec.BooleanValue FIRE_WATER_NEVER_MIX;
+    public static final ModConfigSpec.BooleanValue FIRE_WATER_NEVER_MIX, NAMED_MIXED_SPELLS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -163,6 +163,7 @@ public final class MultiverseConfig {
                 .defineInRange("wizardKingEpMultiplier", 1.5, 1.0, 1000.0);
         DUAL_ATTRIBUTE_CHANCE = b.comment("When two magic attributes are nearly tied in the questionnaire, the chance the mage gets both (a second grimoire).").defineInRange("dualAttributeChance", 0.5, 0.0, 1.0);
         FIRE_WATER_NEVER_MIX = b.comment("Fire magics (Flame, Explosion, Magma, Ash) and water magics (Water, Ice, Snow, Mist, ...) never mix in a new grimoire. false = they may, as before. Grimoires that players already have are kept.").define("fireAndWaterNeverMix", true);
+        NAMED_MIXED_SPELLS = b.comment("The three own spells of a grimoire with two magics are spells with a name (e.g. Eye + Briar: Thorned Glare, Watching Lash, Watching Garden). false = the forms of before (Lance, Nova, Wave, Orb, Rain, Spiral).").define("namedMixedSpells", true);
         b.pop();
         SPEC = b.build();
     }

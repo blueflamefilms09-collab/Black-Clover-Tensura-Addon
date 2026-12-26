@@ -61,8 +61,15 @@ class MixPartsTest {
     /** The named spells: only magics that are drawn have them, and the picture with their materials is there. */
     @Test
     void namedSpellsHaveTheirMaterials() throws Exception {
-        assertTrue(MixParts.named("EYE", "BRIAR") && MixParts.named("STAR", "WATER"));
-        assertFalse(MixParts.named("EYE", null) || MixParts.named("EYE", "GAME"));
+        assertTrue(MixSpells.has("EYE", "BRIAR") && !MixSpells.has("EYE", null));
+        assertEquals("Watching Lash", MixSpells.name("BRIAR", "EYE", 0));
+        assertEquals("Thorned Glare", MixSpells.name("BRIAR", "EYE", 1));
+        assertEquals("Watching Garden", MixSpells.name("BRIAR", "EYE", 2));
+        assertEquals("Watching Garden", MixSpells.name("EYE", "BRIAR", 2), "the area does not ask who came first");
+        for (String a : MixSpells.magics()) for (String b : MixSpells.magics()) if (!a.equals(b)) {
+            assertNotNull(MixParts.of(MixParts.bits(a, b), 0), a);
+            assertEquals(3, java.util.Set.of(MixSpells.name(a, b, 0), MixSpells.name(a, b, 1), MixSpells.name(a, b, 2)).size(), a + b);
+        }
         var img = javax.imageio.ImageIO.read(new java.io.File("src/main/resources/assets/anime_multiverse/textures/particle/mix_stuff.png"));
         assertEquals(256, img.getWidth());
         assertEquals(160, img.getHeight());

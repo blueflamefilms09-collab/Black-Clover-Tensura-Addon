@@ -203,7 +203,7 @@ final class BornMagicSpells extends BornMagicSolid {
             case FIRE -> burn(t -> f.at(t * g), n * 4, w * 3.4f, 1, 0);
             case WATER -> { water(t -> f.at(t * g), n * 2, t -> w * 1.7f, .9f, len); drops(t -> f.at(t * g), n * 2, w * 4, .07f, 1); }
             case ICE -> { for (int i = 0; i < n; i++) { float t = (i + .5f) / n; if (t < g) { float a = i * 2.4f; Vector3f z = v(f.at(Math.min(1, t + .03f))).sub(f.at(t)).normalize(), x = side(z), y = v(z).cross(x); shards(f.at(t), v(x).mul(Mth.cos(a)).fma(Mth.sin(a), y).fma(.5f, z), w * 5.2f, 3, cl((g - t) * 6), i); } } mist(f.at(g * .6f), len * .5f, w * 6, 6, 1, 0xFFE4F4FF); }
-            case BOLT, STORM -> { for (int i = 0; i < 3; i++) { float a = rnd((int) (age / 2) + i * 7, 71) * .7f * g, b = Math.min(g, a + .25f + .2f * i); zap(f.at(a), f.at(b), .022f, 0xFF6AD8FF, 2, i); } }
+            case BOLT, STORM -> { for (int i = 0; i < 3; i++) { float a = rnd((int) (age / 2) + i * 7, 71) * .7f * g, b = Math.min(g, a + .25f + .2f * i); zap(f.at(a), f.at(b), .022f, 0xFF6AD8FF, 2, i); } if (m == Stuff.STORM) for (int i = 0; i < 2; i++) cloud(f.at(g * (.45f + .5f * i)).add(0, w * 1.6f, 0), .22f + w * 1.8f, .10f + w * .5f, .22f + w * 1.8f, 7, .26f + w * 1.4f, 0xFF3C4664, 0xFFB4C0D8, sm(g * 3)); }
             case CHAIN -> { Vector3f z = v(f.at(1)).sub(f.at(0)).normalize(), x = side(z), y = v(z).cross(x); chain(t -> { float a = t * len * 2.6f; return f.at(t * g).fma(Mth.cos(a) * w * 2.6f, x).fma(Mth.sin(a) * w * 2.6f, y); }, n * 5, w * 1.7f); }
             case STAR -> { for (int i = 0; i < n * 3; i++) { float t = rnd(i, 81) * g, tw = Mth.sin(age * .5f + i * 2); spr(SPARK, VfxBlend.ADD, f.at(t).add((rnd(i, 82) - .5f) * w * 7, (rnd(i, 83) - .5f) * w * 7, (rnd(i, 84) - .5f) * w * 7), w * 4 * Math.abs(tw), .4f * i, al(HOT, .95f)); } }
             case SOUL -> burn(t -> f.at(t * g), n * 2, w * 3, .8f, SOUL);
@@ -216,7 +216,10 @@ final class BornMagicSpells extends BornMagicSolid {
     private void crest(Stuff m, Vector3f p, Vector3f ax, float size, float g, int k) {
         float q = back(g); if (q < .04f) return; Vector3f to = v(p).negate(); to.y *= .5f; to.normalize();
         switch (m) {
-            case EYE -> rose(p, v(ax).normalize().fma(1.1f, to), size * .5f * q, cl(g * 2 - 1) * blink(k), true, 0xFFE0709A);
+            case EYE -> { if (briar()) rose(p, v(ax).normalize().fma(1.1f, to), size * .5f * q, cl(g * 2 - 1) * blink(k), true, 0xFFE0709A); else eye(p, size * .46f * q, v(ax).normalize().fma(1.6f, to), cl(g * 2 - 1) * blink(k), 0xFFFF3A8A, 0xFF7A2A54, false); }
+            case BEAST -> { int fc = followCol, lc = leadCol; followCol = leadCol = 0xFFB07038; frame(v(p).fma(-.35f * size, v(ax).normalize()), ax, size * 1.25f * q, 0); paint(21, 0xFFB07038); body(MixParts.Body.BEAST, k, false); followCol = fc; leadCol = lc; }
+            case GRAVITY -> weight(p, size * .42f * q);
+            case STORM -> cloud(p, size * .5f, size * .2f, size * .5f, 7, size * .6f, 0xFF3C4664, 0xFFB4C0D8, q);
             case THORN -> rose(p, v(ax).normalize().fma(.7f, to), size * .5f * q, g, false, 0xFFC8264A);
             case ICE -> shards(p, ax, size * 1.3f, 5, g, k);
             case FIRE -> burn(t -> v(p).add(0, t * size * .2f, 0), 7, size * .8f, q, 0);
@@ -230,6 +233,7 @@ final class BornMagicSpells extends BornMagicSolid {
             default -> { }
         }
     }
+    private boolean briar() { return stuff(lead) == Stuff.THORN || stuff(follow) == Stuff.THORN; }
     private float blink(int k) { float t = Mth.frac(age * .023f + k * .37f); return t > .93f ? Math.abs(t - .965f) / .035f : 1; }
 
     /** what a material does where it strikes */
@@ -241,9 +245,14 @@ final class BornMagicSpells extends BornMagicSolid {
             case ICE -> { for (int i = 0; i < 9; i++) { float a = i * 2.4f, y = rnd(i, 94) * 1.1f - .1f; Vector3f d = v(Mth.cos(a), y, Mth.sin(a)); crystal(v(c).fma(r * .12f, d), d, r * (.8f + .5f * rnd(i, 95)) * back(t * 5) * sm(k * 4), r * .15f); } mist(c, r * 1.4f, r, 7, k * 1.6f, 0xFFE8F6FF); }
             case BOLT, STORM -> { for (int i = 0; i < 6; i++) { float a = i * Mth.PI / 3 + (int) (age / 2); zap(c, v(c).add(Mth.cos(a) * r * 1.3f, (rnd(i + (int) age, 7) - .2f) * r, Mth.sin(a) * r * 1.3f), .035f * k * r + .008f, 0xFF6AD8FF, 2, i); } light(FLASH, c, r * 3 * k, .3f, al(WHITE, k)); if (m == Stuff.STORM) cloud(c, r * e, r * .3f, r * e, 9, r * .7f, 0xFF4A5470, 0xFFA8B4CC, sm(k * 3)); }
             case SOUL -> { for (int i = 11; i >= 0; i--) { float a = i * 2.4f; billow(v(c).add(Mth.cos(a) * r * e, r * (.3f + 1.4f * t) * rnd(i, 96), Mth.sin(a) * r * e), r * .55f, cl(t + .1f * rnd(i, 97)), i, .85f, SOUL); } }
-            case GRAVITY -> { s = 1; paint(LIT, VIOLET); float q = r * 1.7f * (1 - sm(t * 1.2f)); if (q > .05f) { hoop(v(c), v(1, 0, 0), v(0, 0, 1), q, q, .035f * r, 18, 1); hoop(v(c).add(0, .25f * r, 0), v(1, 0, 0), v(0, 0, 1), q * .7f, q * .7f, .03f * r, 16, 1); } rubble(c, r * e, r * .22f * sm(k * 3), 9, -.3f * t); }
+            case GRAVITY -> { s = 1; paint(LIT, VIOLET); float q = r * 1.7f * (1 - sm(t * 1.2f)); if (q > .05f) { hoop(v(c), v(1, 0, 0), v(0, 0, 1), q, q, .035f * r, 18, 1); hoop(v(c).add(0, .25f * r, 0), v(1, 0, 0), v(0, 0, 1), q * .7f, q * .7f, .03f * r, 16, 1); } weight(c, r * .45f * back(t * 5) * sm(k * 3)); rubble(c, r * e, r * .22f * sm(k * 3), 9, -.3f * t); }
             case STAR -> { for (int i = 0; i < 16; i++) { float a = i * 2.4f, y = rnd(i, 98) * 2 - .6f; spr(SPARK, VfxBlend.ADD, v(c).add(Mth.cos(a) * r * 1.3f * e, y * r * e, Mth.sin(a) * r * 1.3f * e), r * .6f * k, i, al(HOT, 1)); } light(FLASH, c, r * 3 * k, 0, al(HOT, k)); }
             case TIME -> clock(v(c).add(0, 0, 0), v(c).negate(), r * back(t * 4) * sm(k * 3), .97f + t * .06f, 1);
+            case BLADE -> { for (int i = 0; i < 6; i++) { float a = i * Mth.PI / 3 + .4f; Vector3f d = v(Mth.cos(a), .55f + .3f * (i % 2), Mth.sin(a)).normalize(); blade(v(c).fma(r * (2.1f - .85f * e), d), v(d).negate(), r * 1.35f * sm(k * 4), i); } }
+            case THORN -> { for (int i = 0; i < 6; i++) { float a = i * Mth.PI / 3 + .2f; Vector3f d = v(Mth.cos(a), 0, Mth.sin(a)); final float q = r * 1.25f * back(t * 4) * sm(k * 3); if (q < .05f) continue; cane(u -> v(c).fma(q * u, d).add(0, q * (1.1f * u - 1.2f * u * u), 0), 6, .075f * r, .02f, 0, 1); } crest(Stuff.THORN, v(c).add(0, .25f * r, 0), v(UP), .9f * r, cl(t * 4) * sm(k * 3), 2); }
+            case CHAIN -> { for (int j = 0; j < 2; j++) { float q = r * (1.45f - .65f * e), h = (j - .5f) * .7f * r, w = j == 0 ? .3f : -.3f; chain(u -> { float a = u * Mth.TWO_PI + age * .1f; return v(c).add(Mth.cos(a) * q, h + w * q * Mth.cos(a), Mth.sin(a) * q); }, 13, .24f * r * sm(k * 4)); } }
+            case EYE -> { Vector3f p = v(c).add(0, 1.45f * r, 0); eye(p, .42f * r * back(t * 4) * sm(k * 4), v(p).negate(), sm(t * 6), 0xFFFF3A8A, 0xFF7A2A54, true); }
+            case BEAST -> { claw(c, t, r * 1.2f, 0xFFFFE0B8); burst(c, t, r * 1.2f, r * .2f, 9, null); }
             default -> burst(c, t, r * 1.2f, r * .2f, 9, null);
         }
     }
@@ -251,38 +260,104 @@ final class BornMagicSpells extends BornMagicSolid {
     /** ground pressed into slabs that tilt toward the middle */
     private void crater(Vector3f c, float R, float g) { if (g < .03f) return; for (int i = 0; i < 12; i++) { float a = i * Mth.PI / 6, q = R * (.80f + .12f * (i % 2)); pose(v(c).add(Mth.cos(a) * q, .02f + .05f * R * g, Mth.sin(a) * q), v(-Mth.cos(a), -.55f * g, -Mth.sin(a)), R * .30f); paint(MixParts.Surface.CRACKS.ordinal(), i % 3 == 0 ? 0xFF7A5C3E : 0xFF8C6C48); box(0, 0, 0, .72f, .16f, .55f, .1f * (i % 3 - 1), 0, 1); paint(MixParts.Surface.MOSS.ordinal(), 0xFF5E8E44); box(0, .19f, 0, .72f, .05f, .55f, .1f * (i % 3 - 1), 0, 1.05f); } }
 
-    /** over an area the magic with a shape leads and the other one goes into it */
-    private static int rank(Stuff m) { return switch (m) { case STORM -> 0; case STAR -> 1; case BEAST -> 2; case BLADE -> 3; case THORN -> 4; case SOUL -> 5; case ICE -> 6; case EYE -> 7; default -> 8; }; }
+    // ---------------------------------------------------------------- the other magic as itself: beside an attack, and round an area
+    /** Goes with something that flies along f. head = how far it has come, R = how thick that thing is, L = the length of the way. */
+    private void escort(Stuff m, Path f, float head, float R, float k, float L) {
+        if (k < .05f || head < .02f) return; Vector3f z = v(f.at(1)).sub(f.at(0)); if (z.lengthSquared() < 1e-6f) return; z.normalize(); Vector3f x = side(z), y = v(z).cross(x); int n = Math.max(3, Math.round(L * head * 1.6f));
+        Path wind = t -> { float a = t * head * L * 2.2f - age * .12f; return f.at(t * head).fma(Mth.cos(a) * R, x).fma(Mth.sin(a) * R, y); };
+        switch (m) {
+            case FIRE -> burn(t -> f.at(t * head), n * 4, .30f + R * .6f, k, 0);
+            case WATER -> { water(wind, Math.min(22, n * 2), t -> .075f * k, .95f, L); water(t -> f.at(t * head).mul(2).sub(wind.at(t)), Math.min(22, n * 2), t -> .06f * k, .95f, L); drops(wind, n * 2, .4f, .08f, k); }
+            case ICE -> { for (int i = 0; i < Math.min(8, n); i++) { float t = (i + .5f) / Math.min(8, n); Vector3f p = wind.at(t), d = v(p).sub(f.at(t * head)); if (d.lengthSquared() < 1e-6f) d.set(y); shards(f.at(t * head).fma(R * .6f, v(d).normalize()), v(d).normalize().fma(.6f, z), .55f * k, 3, 1, i); } mist(f.at(head * .7f), 1.2f, .7f, 5, k, 0xFFE4F4FF); }
+            case BOLT, STORM -> { for (int i = 0; i < 3; i++) { float a = rnd((int) (age / 2) + i * 7, 71) * .6f, b = Math.min(1, a + .3f + .1f * i); zap(wind.at(a), wind.at(b), .034f * k, 0xFF6AD8FF, 3, i); } if (m == Stuff.STORM) for (int i = 0; i < 3; i++) cloud(f.at(head * (.25f + .32f * i)).add(0, R + .22f, 0), .5f, .16f, .5f, 8, .52f, 0xFF3C4664, 0xFFB4C0D8, k); }
+            case STAR -> { for (int i = 0; i < 5; i++) { float t = Mth.frac(i / 5f + age * .03f), a = i * 2.4f + age * .2f; crest(m, f.at(t * head).fma(Mth.cos(a) * (R + .15f), x).fma(Mth.sin(a) * (R + .15f), y), v(UP), .46f, k * sm(t * 6) * sm((1 - t) * 6), i); } }
+            case SOUL -> { burn(wind, n * 2, .42f, .85f * k, SOUL); for (int g = -1; g <= 1; g += 2) hand(f.at(head).fma(g * (R + .12f), x).fma(-.35f, z), v(z).fma(-g * .18f, x), 1.05f * k, .2f + .2f * Mth.sin(age * .5f), g * .3f + 3.1f, BONE); }
+            case THORN -> { cane(wind, Math.min(22, n * 3), .070f * k, .045f * k, 0, 1); for (int i = 0; i < 3; i++) crest(m, wind.at(.25f + .32f * i), v(wind.at(.25f + .32f * i)).sub(f.at((.25f + .32f * i) * head)).add(0, .01f, 0), .46f, k, i); }
+            case CHAIN -> chain(wind, Math.min(46, (int) (n * 3.4f)), .20f * k);
+            case BLADE -> { for (int i = 0; i < 5; i++) { float t = Math.max(0, head - .07f * i), a = i * 2.51f + age * .10f; blade(f.at(t).fma(Mth.cos(a) * (R + .22f), x).fma(Mth.sin(a) * (R + .22f), y).fma(-.8f, z), z, 1.45f * k, a); } }
+            case TIME -> { for (int i = 0; i < 2; i++) { float at = .34f + .36f * i; gate(f.at(at), z, (R + .50f) * back((head - at) * 7) * k); } }
+            case EYE -> { for (int i = 0; i < 3; i++) { float t = Math.max(0, head - .08f - .22f * i), a = i * 2.1f + .9f; Vector3f p = f.at(t).fma(Mth.cos(a) * (R + .26f), x).fma(Mth.sin(a) * (R + .26f), y); crest(m, p, z, .66f, k, i); } }
+            case BEAST -> { Vector3f p = f.at(head).fma(.25f, z); wolf(p, z, 1.3f * k, age * .75f, .7f, 0xFFB07038, true); }
+            case GRAVITY -> { s = 1; for (int i = 0; i < 4; i++) { float t = Mth.frac(i / 4f + age * .05f) * head; paint(LIT, VIOLET); hoop(f.at(t), x, y, (R + .35f) * k, (R + .35f) * k, .030f, 14, 1); } weight(f.at(head), (.20f + R * .3f) * k); }
+        }
+    }
+    /** a dial that stands across the way: what flies goes through it */
+    private void gate(Vector3f c, Vector3f n, float r) {
+        if (r < .06f) return; pose(c, n, 1); Vector3f x = v(X), y = v(Y); paint(MixParts.Surface.GLINT.ordinal(), GOLD); hoop(c, x, y, r, r, .055f, 16, 1.05f); hoop(c, x, y, r * .78f, r * .78f, .022f, 14, 1);
+        for (int i = 0; i < 12; i++) { float a = i * Mth.PI / 6; Vector3f d = v(x).mul(Mth.cos(a)).fma(Mth.sin(a), y); bar(v(c).fma(r * (i % 3 == 0 ? .74f : .84f), d), v(c).fma(r * .97f, d), i % 3 == 0 ? .05f : .028f, i % 3 == 0 ? .05f : .028f, 3, 1.1f); }
+        for (int j = 0; j < 2; j++) { float a = -age * (j == 0 ? .22f : .04f) + 1; Vector3f d = v(x).mul(Mth.cos(a)).fma(Mth.sin(a), y); paint(EDGE, 0xFFFFE8A8); bar(v(c).fma(-.12f * r, d), v(c).fma(r * (j == 0 ? .74f : .5f), d), .045f, .012f, 3, 1.1f); }
+    }
+    /** Stands on the ground round something, or round a whole area. */
+    private void round(Stuff m, Vector3f C, float R, float k) {
+        if (k < .05f) return; boolean wide = R > 2.2f; Path rim = t -> v(C).add(Mth.cos(t * Mth.TWO_PI) * R, .08f, Mth.sin(t * Mth.TWO_PI) * R);
+        switch (m) {
+            case FIRE -> burn(rim, wide ? 46 : 26, wide ? .62f : .5f, k, 0);
+            case WATER -> { for (int i = 0; i < 2; i++) { float t = Mth.frac(age * .04f + i / 2f), q = R * (.45f + .65f * t); water(u -> v(C).add(Mth.cos(u * Mth.TWO_PI) * q, .07f, Mth.sin(u * Mth.TWO_PI) * q), wide ? 26 : 18, u -> (wide ? .15f : .11f) * k * Mth.sin(Mth.PI * t), .92f, R * 3); } for (int i = 0; i < 5; i++) splash(rim.at(Mth.frac(i * .382f + (int) (age * .08f + i * .2f) * .17f)), .8f, Mth.frac(age * .08f + i * .2f), k); }
+            case ICE -> { for (int i = 0; i < 7; i++) { Vector3f p = rim.at(i / 7f + .05f), d = v(p).sub(C).normalize().mul(.45f).add(0, 1, 0); shards(p, d, (wide ? .95f : .7f) * (.8f + .4f * r(i, 17)), 3, k, i); } mist(C, R * 1.2f, wide ? 1.0f : .7f, 7, k, 0xFFE4F4FF); }
+            case BOLT, STORM -> { for (int i = 0; i < 6; i++) { Vector3f a = rim.at(i / 6f), b = rim.at((i + 1) / 6f); if (rnd((int) (age / 2) + i * 3, 12) > .35f) zap(a, b, .035f * k, 0xFF6AD8FF, 3, i); if (i % 2 == (int) (age / 3) % 2) zap(a, v(C).add(0, .5f, 0), .022f * k, 0xFF6AD8FF, 1, i + 8); } if (m == Stuff.STORM) cloudRing(v(C).add(0, wide ? 2.6f : .35f, 0), R * (wide ? .8f : 1.05f), .2f, wide ? 9 : 7, wide ? .9f : .55f, k); }
+            case GRAVITY -> { crater(C, R * .95f, k); s = 1; for (int i = 0; i < 3; i++) { float q = Mth.frac(age * .06f + i / 3f), e = R * (1.05f - .45f * q); paint(LIT, VIOLET); hoop(v(C).add(0, .2f + (wide ? 3 : 2) * (1 - q), 0), v(1, 0, 0), v(0, 0, 1), e, e, .035f, 18, 1); } rubble(v(C).add(0, .3f, 0), R * .8f, .20f * k, 8, .5f + .2f * Mth.sin(age * .2f)); }
+            case STAR -> { for (int i = 0; i < 6; i++) crest(m, rim.at(i / 6f + age * .012f).add(0, .7f + .35f * Mth.sin(age * .15f + i), 0), v(UP), wide ? .75f : .55f, k, i); }
+            case SOUL -> { for (int i = 0; i < 6; i++) { Vector3f p = rim.at(i / 6f + .08f), d = v(C).sub(p).normalize().mul(.35f).add(0, 1, 0); hand(v(p).add(0, -.3f, 0), d, (wide ? 1.5f : 1.1f) * k, .3f + .35f * Mth.sin(age * .28f + i), i * 1.9f, i % 3 == 0 ? 0xFFB8C8A0 : BONE); } mist(C, R * 1.3f, wide ? 1.0f : .7f, 8, k * 1.2f, SOUL); }
+            case THORN -> { for (int i = 0; i < 6; i++) { Vector3f p = rim.at(i / 6f), d = v(p).sub(C).normalize(), w = v(-d.z, 0, d.x); float h = (wide ? 1.7f : 1.25f) * k; cane(t -> v(p).add(0, h * t, 0).fma(h * .55f * Mth.sin(t * 2.7f), w).fma(-.35f * h * t * t, d), 7, .10f * k, .03f, 0, 1); if (i % 2 == 0) crest(m, v(p).add(0, h, 0).fma(h * .23f, w).fma(-.35f * h, d), v(UP), wide ? .75f : .55f, k, i); } }
+            case CHAIN -> { for (int j = 0; j < (wide ? 1 : 2); j++) { float h = wide ? .55f : .45f + .75f * j; chain(t -> { float a = t * Mth.TWO_PI + age * .03f; return v(C).add(Mth.cos(a) * R, h + .18f * Mth.sin(a * 6), Mth.sin(a) * R); }, wide ? 46 : 20, (wide ? .30f : .20f) * k); } }
+            case BLADE -> { for (int i = 0; i < 7; i++) { Vector3f p = rim.at(i / 7f + .03f), d = v(p).sub(C).normalize().mul(.28f).add(0, 1, 0).normalize(); float len = (wide ? 1.9f : 1.4f); blade(v(p).fma(len * (1.05f * k - .1f), d), v(d).negate(), len, i + .4f); } }
+            case TIME -> { if (wide) dial(C, R * k, age * .035f); else gate(v(C).add(0, stuff(lead) == Stuff.GRAVITY ? 1.0f : .12f, 0), v(0, 1, .01f), R * k); }
+            case EYE -> { for (int i = 0; i < (wide ? 5 : 3); i++) { float a = i * Mth.TWO_PI / (wide ? 5 : 3) + age * .02f; Vector3f p = v(C).add(Mth.cos(a) * R * .85f, (wide ? 1.9f : 1.5f) + .12f * Mth.sin(age * .1f + i), Mth.sin(a) * R * .85f), in = v(C).sub(p).normalize(); crest(m, p, in, wide ? .95f : .62f, k, i); } }
+            case BEAST -> { int n = wide ? 3 : 2; for (int i = 0; i < n; i++) { float a = i * Mth.TWO_PI / n + age * .085f; wolf(v(C).add(Mth.cos(a) * R, .72f, Mth.sin(a) * R), v(-Mth.sin(a), 0, Mth.cos(a)), 1.2f * k, age * .55f + i, .3f, 0xFFB07038, true); } }
+        }
+    }
+
+    /** Is this a named spell of a mixed book? The server chooses that (wizard.namedMixedSpells), so visual.solidMixes does not matter here. */
+    static boolean is(VfxInstance inst) { return inst.shape.ordinal() >= com.newuniverse.nusmp.vfx.VfxShape.MIX_BEAM.ordinal() && inst.shape.ordinal() <= com.newuniverse.nusmp.vfx.VfxShape.MIX_RAIN.ordinal() && (inst.seed & MixParts.NAMED) != 0 && MixParts.of(inst.seed, 0) != null && MixParts.of(inst.seed, 1) != null
+            && com.newuniverse.nusmp.vfx.MixSpells.has(MixParts.of(inst.seed, 0).id(), MixParts.of(inst.seed, 1).id()); }
 
     // ---------------------------------------------------------------- the spells. a = whose idea, b = what it is made of or wears
     void named(VfxInstance inst, VfxRenderContext c, VfxVertexBuffer b) {
-        start(inst, c, b); ice = false; ghost = false; MixParts.Magic m0 = MixParts.of(seed, 0), m1 = MixParts.of(seed, 1); int slot = (int) (seed & 3); if (m1 == null) m1 = m0; boolean first = slot == 2 ? rank(stuff(m0)) <= rank(stuff(m1)) : slot % 2 == 0; MixParts.Magic a = first ? m0 : m1, w = first ? m1 : m0; lead = a; follow = w; leadCol = a.color(); followCol = w.color();
+        start(inst, c, b); ice = false; ghost = false; MixParts.Magic m0 = MixParts.of(seed, 0), m1 = MixParts.of(seed, 1); int slot = (int) (seed & 3); boolean first = com.newuniverse.nusmp.vfx.MixSpells.firstLeads(m0.id(), m1.id(), slot); MixParts.Magic a = first ? m0 : m1, w = first ? m1 : m0; lead = a; follow = w; leadCol = a.color(); followCol = w.color();
         Vector3f F = c.rel(inst.from(c)), T = c.rel(inst.to(c)); if (slot < 2 && F.lengthSquared() < 2.6f) F.fma(.38f, c.camRight).fma(-.42f, c.camUp); Stuff A = stuff(a), B = stuff(w);
         if (slot < 2) switch (A) {
             case THORN, CHAIN -> lash(F, T, A, B); case EYE -> glare(T, B); case WATER -> javelin(F, T, B); case STAR -> shot(F, T, B); case STORM -> fork(F, T, B); case GRAVITY -> press(T, B); case BLADE -> slash(F, T, B); case BOLT -> strike(T, B);
             case BEAST, SOUL -> pounce(F, T, A, B); case TIME -> skip(T, B); case ICE -> needles(F, T, B); case FIRE -> lance(F, T, B);
         } else switch (A) {
-            case STORM -> front(F, inst.power, B); case STAR -> fall(F, inst.power, B); case BEAST -> pack(F, inst.power, B); default -> garden(F, inst.power, A, B);
+            case STORM -> front(F, inst.power, B); case STAR -> fall(F, inst.power, B); case BEAST -> pack(F, inst.power, B); case GRAVITY -> well(F, inst.power, B); case TIME -> still(F, inst.power, B); case CHAIN -> net(F, inst.power, B); default -> garden(F, inst.power, A, B);
         }
     }
+
+    /** does it flow or cling (true), or is it a thing of its own (false)? */
+    private static boolean material(Stuff m) { return switch (m) { case FIRE, WATER, ICE, BOLT, STORM, SOUL, STAR -> true; default -> false; }; }
 
     /** a whip: it uncoils toward the target, cracks, and is pulled back */
     private void lash(Vector3f F, Vector3f T, Stuff A, Stuff B) {
         Vector3f d = v(T).sub(F), n = v(d).normalize(), x = side(n), y = v(x).cross(n); if (y.y < 0) y.negate(); float L = d.length(), g = cub(age / 7) * (1 - sm((age - D + 6) / 6)), sw = 1 - sm((age - 2) / 6); if (g < .04f) return;
         Path f = t -> { float z = t * g; return v(F).fma(z * L, n).fma(Mth.sin(z * 5.2f - age * .75f) * (.14f + .42f * sw) * Mth.sin(Mth.PI * Math.min(1, z * .5f + .1f)), x).fma(Mth.sin(z * 7.5f - age * .9f) * (.12f + .30f * sw) * z + .75f * Mth.sin(Mth.PI * z) * (.35f + .65f * sw), y); };
         if (A == Stuff.THORN) cane(f, 18, .085f, .035f, 4); else chain(f, 26, .20f);
-        float w = A == Stuff.THORN ? .075f : .09f; if (B == Stuff.EYE || B == Stuff.THORN) for (int i = 0; i < 4; i++) { float t = .22f + .19f * i; crest(B, f.at(t).add(0, .16f, 0), v(UP), .42f, cl((age - 5 - i * 1.6f) / 5) * sm((D - age) / 5), i); } else if (B != Stuff.SOUL) dress(B, f, w, 1, L * g);
+        float w = A == Stuff.THORN ? .075f : .09f; if (B == Stuff.EYE || B == Stuff.THORN) for (int i = 0; i < 4; i++) { float t = .22f + .19f * i; crest(B, f.at(t).add(0, .16f, 0), v(UP), .42f, cl((age - 5 - i * 1.6f) / 5) * sm((D - age) / 5), i); } else if (material(B)) { if (B != Stuff.SOUL) dress(B, f, w, 1, L * g); } else if (B != Stuff.BEAST) escort(B, f, 1, .12f, g, L * g);
         Vector3f tip = f.at(1), ax = v(tip).sub(f.at(.93f)); if (ax.lengthSquared() < 1e-6f) ax.set(n);
-        if (B == Stuff.SOUL) { hand(v(tip).fma(-.15f, n), ax, 1.25f, age < 8 ? .1f : .85f, 0, BONE); burn(f, 9, .30f, .7f, SOUL); } else crest(B, tip, v(ax).fma(.3f, UP), B == Stuff.EYE ? .85f : .8f, cl(age / 5), 7);
-        impact(B == Stuff.EYE || B == Stuff.CHAIN ? Stuff.THORN : B, T, (age - 7) / 12, .9f);
+        if (B == Stuff.SOUL) { hand(v(tip).fma(-.15f, n), ax, 1.25f, age < 8 ? .1f : .85f, 0, BONE); burn(f, 9, .30f, .7f, SOUL); } else if (B == Stuff.BEAST || B == Stuff.BLADE) crest(B, tip, ax, B == Stuff.BLADE ? 1.3f : 1.15f, cl(age / 3) * g, 7); else if (B != Stuff.TIME && B != Stuff.GRAVITY) crest(B, tip, v(ax).fma(.3f, UP), B == Stuff.EYE ? .85f : .8f, cl(age / 5), 7);
+        impact(B == Stuff.EYE && A == Stuff.THORN ? A : B, T, (age - 7) / 12, .9f);
     }
 
     /** an eye opens over the target, thorns (or what the other magic has) shut on it from above and below like lids */
     private void glare(Vector3f T, Stuff B) {
         float g = back(age / 6) * sm((D - age) / 5), shut = sm((age - 9) / 4) * (1 - sm((age - D + 8) / 5)); Vector3f c = v(T).add(0, 2.05f, 0), to = v(c).negate(); to.y -= .6f * to.length(); eye(c, .58f * g, to, cl((age - 2) / 5) * (1 - shut * .55f), 0xFFFF3A8A, 0xFF7A2A54, true); glow(c, 2.2f, followCol, .22f * g);
         Vector3f floor = v(T).add(0, -1.15f, 0); if (age > 3) for (int j = 0; j < 8; j++) { float a = j * Mth.PI / 4 + .3f, gr = back((age - 3 - (j % 3) * .7f) / 5) * sm((D - age) / 4); if (gr < .05f) continue; Vector3f o2 = v(Mth.cos(a), 0, Mth.sin(a)), w = v(-Mth.sin(a), 0, Mth.cos(a)); Path p = t -> { float q = t * gr; return v(floor).fma(1.05f + .95f * Mth.sin(q * 2.2f) * (1 - .55f * shut) - (1.0f * shut) * q * q, o2).fma(.35f * shut * q * q, w).add(0, 2.05f * q, 0); };
-            if (B == Stuff.THORN) cane(p, 9, .115f, .02f, 0, 1); else if (B == Stuff.ICE) { Vector3f b0 = p.at(0); crystal(b0, v(p.at(1)).sub(b0), v(p.at(1)).sub(b0).length(), .16f); } else crest(B, p.at(.7f), v(p.at(1)).sub(p.at(0)), .7f, gr, j); }
-        impact(B == Stuff.THORN ? Stuff.EYE : B, T, (age - 12) / 10, .9f); if (age > 11 && age < 17) light(FLASH, T, 3 * (1 - (age - 11) / 6), 0, al(followCol, .9f));
+            if (B == Stuff.THORN) cane(p, 9, .115f, .02f, 0, 1); else if (B == Stuff.ICE) { Vector3f b0 = p.at(0); crystal(b0, v(p.at(1)).sub(b0), v(p.at(1)).sub(b0).length(), .16f); } else if (B == Stuff.BLADE) { Vector3f t1 = p.at(1), b0 = p.at(.35f); blade(v(b0).fma(-.35f, v(t1).sub(b0)), v(t1).sub(b0), 1.7f * gr, j); } }
+        if (B != Stuff.THORN && B != Stuff.ICE && B != Stuff.BLADE) round(B, floor, 1.45f - .35f * shut, back((age - 3) / 5) * sm((D - age) / 4));
+        if (B != Stuff.THORN && B != Stuff.BLADE) impact(B, T, (age - 12) / 10, .9f); if (age > 11 && age < 17) light(FLASH, T, 3 * (1 - (age - 11) / 6), 0, al(followCol, .9f));
+    }
+
+    /** everything is pulled to one point: the ball hangs over the pressed ground, the other magic stands round it */
+    private void well(Vector3f C, float R, Stuff B) {
+        float k = back(age / 8) * sm((D - age) / 8); if (k < .04f) return; weight(v(C).add(0, 2.1f, 0), .85f * k); round(Stuff.GRAVITY, C, R * .9f, k); round(B, C, R * .72f, k);
+    }
+    /** a zone where time stands: a dial over the whole ground, a clock over it, and the other magic hanging still */
+    private void still(Vector3f C, float R, Stuff B) {
+        float k = back(age / 7) * sm((D - age) / 7); if (k < .04f) return; dial(C, R * .95f * k, age * .012f); Vector3f p = v(C).add(0, 2.7f, 0); clock(p, v(p).negate(), .85f * k, age * .05f, 1); round(B, C, R * .72f, k);
+    }
+    /** chains pulled tight across the area, from post to post */
+    private void net(Vector3f C, float R, Stuff B) {
+        float k = back(age / 7) * sm((D - age) / 7); if (k < .04f) return; for (int i = 0; i < 6; i++) { float a = i * Mth.PI / 3, b = a + Mth.TWO_PI / 3, h = .45f + .12f * (i % 2); Vector3f p = v(C).add(Mth.cos(a) * R * .95f, h, Mth.sin(a) * R * .95f), q = v(C).add(Mth.cos(b) * R * .95f, h, Mth.sin(b) * R * .95f); paint(MixParts.Surface.RUST.ordinal(), IRON); s = 1; bar(v(p).add(0, -h, 0), v(p).add(0, .35f * k, 0), .11f * k, .07f * k, 4, 1); chain(t -> mix(p, q, t).add(0, -.18f * Mth.sin(Mth.PI * t), 0), 13, .30f * k); }
+        round(B, C, R * .72f, k);
     }
 
     /** things break out of the ground in rings, the nearest first */
@@ -290,14 +365,14 @@ final class BornMagicSpells extends BornMagicSolid {
         float end = sm((D - age) / 8); if (B == Stuff.ICE) mist(C, R * 1.05f, 1.0f, 12, end, 0xFFE4F4FF); Vector3f[] top = new Vector3f[9];
         for (int i = 0; i < 9; i++) { boolean inner = i < 3; float a = inner ? i * Mth.TWO_PI / 3 + .5f : (i - 3) * Mth.PI / 3 + .2f, q = R * (inner ? .40f : .78f) * (.92f + .16f * r(i, 11)), g = back((age - (inner ? 1 : 4) - r(i, 12) * 3) / 6) * end; Vector3f o2 = v(Mth.cos(a), 0, Mth.sin(a)), w = v(-Mth.sin(a), 0, Mth.cos(a)), f = v(C).fma(q, o2), lean = v(o2).mul(.32f).add(0, 1, 0).fma((r(i, 13) - .5f) * .5f, w); top[i] = v(f).add(0, .1f, 0); if (g < .04f) continue; float h = R * (inner ? .38f : .30f) * (.85f + .4f * r(i, 14)); rubble(f, .22f, .12f * g, 3, .05f);
             switch (A) {
-                case THORN -> { Path p = t -> v(f).fma(h * t * g, v(0, 1, 0)).fma(h * .75f * g * Mth.sin(t * 2.6f), w).fma(h * .35f * t * t * g, o2); cane(p, 7, .10f, .035f, 0, 1); top[i] = p.at(1); if (B == Stuff.ICE) { shards(p.at(.5f), lean, .42f, 3, g, i); shards(top[i], v(UP), .5f, 4, g, i); } else if (i % 2 == 0) crest(B, top[i], v(o2).mul(.3f).add(0, .6f, 0), B == Stuff.EYE ? .95f : .7f, cl((age - 9 - i * .6f) / 5) * end, i); else if (B == Stuff.EYE || B == Stuff.THORN) crest(Stuff.THORN, top[i], v(UP), .55f, g, i); else dress(B, p, .05f, g, h); }
+                case THORN -> { Path p = t -> v(f).fma(h * t * g, v(0, 1, 0)).fma(h * .75f * g * Mth.sin(t * 2.6f), w).fma(h * .35f * t * t * g, o2); cane(p, 7, .10f, .035f, 0, 1); top[i] = p.at(1); if (B == Stuff.ICE) { shards(p.at(.5f), lean, .42f, 3, g, i); shards(top[i], v(UP), .5f, 4, g, i); } else if (B == Stuff.EYE && i % 2 == 0) crest(B, top[i], v(o2).mul(.3f).add(0, .6f, 0), .95f, cl((age - 9 - i * .6f) / 5) * end, i); else if (B != Stuff.FIRE) crest(Stuff.THORN, top[i], v(UP), .55f, g, i); else dress(B, p, .05f, g, h); }
                 case BLADE -> { float len = h * 1.35f; Vector3f u = v(lean).normalize(), hilt = v(f).fma(len * (1.05f * g - .10f), u); blade(hilt, v(u).negate(), len, i + .4f); top[i] = v(hilt).fma(.05f, u); }
                 case SOUL -> { hand(v(f).add(0, -.35f * h, 0), lean, h * 1.35f * g, .25f + .35f * Mth.sin(age * .28f + i), i * 1.9f, i % 3 == 0 ? 0xFFB8C8A0 : BONE); top[i] = P(0, 0, .55f); }
-                default -> { crest(A, A == Stuff.ICE ? v(f) : v(f).add(0, h * .4f, 0), lean, h, g, i); if (A == Stuff.ICE && B == Stuff.THORN && i % 2 == 0) crest(B, v(f).add(0, h * .9f, 0), v(UP), .7f, g, i); top[i] = v(f).add(0, h * .8f, 0); }
+                default -> { crest(A, A == Stuff.ICE ? v(f) : v(f).add(0, h * (A == Stuff.EYE ? .9f : .4f), 0), lean, h * (A == Stuff.EYE ? .8f : 1), g, i); top[i] = v(f).add(0, h * .8f, 0); }
             } }
-        if (B == Stuff.CHAIN) for (int i = 3; i < 9; i++) { Vector3f p = top[i], q = top[3 + (i - 2) % 6]; chain(t -> mix(p, q, t).add(0, -.34f * Mth.sin(Mth.PI * t), 0), 14, .17f * end); }
+        if (B == Stuff.CHAIN && (A == Stuff.SOUL || A == Stuff.BLADE)) for (int i = 3; i < 9; i++) { Vector3f p = top[i], q = top[3 + (i - 2) % 6]; chain(t -> mix(p, q, t).add(0, -.34f * Mth.sin(Mth.PI * t), 0), 14, .17f * end); }
         if (B == Stuff.BOLT && end > .3f && age > 5) for (int i = 0; i < 9; i++) { int st = (int) (age / 2) * 5 + i * 7, p = Math.floorMod(st, 9), q = 3 + Math.floorMod(st * 3 + i, 6); if (p != q) zap(top[p], top[q], .030f, 0xFF6AD8FF, 2, i); if (i < 4) spr(SPARK, VfxBlend.ADD, top[p], .7f, i, al(0xFFBFF0FF, .9f)); }
-        if (B == Stuff.FIRE) for (int i = 0; i < 9; i++) crest(B, top[i], v(UP), .7f, end, i); if (A == Stuff.SOUL) mist(C, R * 1.0f, 1.1f, 10, end * 1.3f, SOUL);
+        if (B == Stuff.FIRE) for (int i = 0; i < 9; i++) crest(B, top[i], v(UP), .7f, end, i); if (B != Stuff.FIRE && B != Stuff.BOLT && !(B == Stuff.EYE && A == Stuff.THORN) && !(B == Stuff.ICE && A == Stuff.THORN) && !(B == Stuff.CHAIN && (A == Stuff.SOUL || A == Stuff.BLADE))) round(B, C, R * .98f, back((age - 4) / 7) * end); if (A == Stuff.SOUL) mist(C, R * 1.0f, 1.1f, 10, end * 1.3f, SOUL);
     }
 
     /** a hard spear of water; the other magic rides in it */
@@ -306,7 +381,7 @@ final class BornMagicSpells extends BornMagicSolid {
         Path f = t -> { float z = Mth.lerp(t, tail * go, go); return v(F).fma(z * L, n).fma(.10f * Mth.sin(z * 9 - age * .6f), x).fma(.08f * Mth.cos(z * 8 - age * .5f), y); }; float k = sm((D - age) / 5);
         if (go < 1 || age < 9) water(f, 18, t -> (.10f + .20f * sm(t * 1.3f)) * (t > .80f ? Math.max(.02f, (1 - t) * 5) : 1) * k * (1 + .0f * t), .95f, L); else water(f, 16, t -> (.10f + .16f * t) * k, .92f, L);
         for (int i = 0; i < 2; i++) { int I = i; water(t -> { float a = t * 9 - age * .55f + I * Mth.PI, q = .34f * (.4f + .6f * t) * (1 - sm(t * 6 - 5) * .9f); return f.at(t).fma(Mth.cos(a) * q, x).fma(Mth.sin(a) * q, y); }, 18, t -> .055f * k, .95f, L); } drops(f, 16, .7f, .085f, k);
-        if (B == Stuff.STAR) for (int i = 0; i < 5; i++) { float t = Mth.frac(i / 5f + age * .05f), a = i * 2.4f + age * .3f; Vector3f p = f.at(t).fma(Mth.cos(a) * .42f, x).fma(Mth.sin(a) * .42f, y); crest(B, p, v(UP), .42f, k, i); } else dress(B, f, .10f, 1, L * go);
+        if (B == Stuff.STAR) for (int i = 0; i < 5; i++) { float t = Mth.frac(i / 5f + age * .05f), a = i * 2.4f + age * .3f; Vector3f p = f.at(t).fma(Mth.cos(a) * .42f, x).fma(Mth.sin(a) * .42f, y); crest(B, p, v(UP), .42f, k, i); } else escort(B, f, 1, .44f, k, L * go);
         impact(Stuff.WATER, T, (age - 6) / 13, 1.0f); impact(B, T, (age - 7) / 11, .9f);
     }
 
@@ -314,23 +389,23 @@ final class BornMagicSpells extends BornMagicSolid {
     private void shot(Vector3f F, Vector3f T, Stuff B) {
         Vector3f d = v(T).sub(F), n = v(d).normalize(), x = side(n), y = v(x).cross(n); float L = d.length(), t = cl(age / 12), k = 1 - sm((age - 12) / 5); Vector3f c = v(F).fma(t, d);
         if (t < 1 || k > .05f) { float tl = Math.min(t, .55f); Path f = q -> { float z = t - tl * (1 - q), a = z * L * 1.6f - age * .4f; return v(F).fma(z, d).fma(.16f * Mth.cos(a) * (1 - q), x).fma(.16f * Mth.sin(a) * (1 - q), y); };
-            if (B == Stuff.WATER) { water(f, 16, q -> (.03f + .26f * q) * k, .95f, L * tl); for (int i = 0; i < 2; i++) { int I = i; water(q -> { float a = q * 7 - age * .5f + I * Mth.PI, w = .42f * q; return f.at(q).fma(Mth.cos(a) * w, x).fma(Mth.sin(a) * w, y); }, 14, q -> .05f * k, .95f, L * tl); } drops(f, 18, .8f, .08f, k); } else dress(B, f, .13f, 1, L * tl); }
+            if (B == Stuff.WATER) { water(f, 16, q -> (.03f + .26f * q) * k, .95f, L * tl); for (int i = 0; i < 2; i++) { int I = i; water(q -> { float a = q * 7 - age * .5f + I * Mth.PI, w = .42f * q; return f.at(q).fma(Mth.cos(a) * w, x).fma(Mth.sin(a) * w, y); }, 14, q -> .05f * k, .95f, L * tl); } drops(f, 18, .8f, .08f, k); } else if (material(B)) dress(B, f, .13f, 1, L * tl); else if (B == Stuff.CHAIN || B == Stuff.THORN) { if (B == Stuff.CHAIN) chain(f, Math.max(3, (int) (L * tl * 4)), .24f * k); else cane(f, 14, .03f, .10f, 3); } else escort(B, u -> v(F).fma(u, d), t, .55f, k, L); }
         if (t < 1) { Vector3f h = v(c).negate().normalize(); s = 1; frame(v(c).fma(-.62f, v(UP)), UP, 1.24f, 0); Y.set(h).fma(-h.y, UP).normalize(); X.set(v(Y).cross(Z)); float a = age * .35f; Vector3f z = v(Z).mul(Mth.cos(a)).fma(Mth.sin(a), X), xx = v(X).mul(Mth.cos(a)).fma(-Mth.sin(a), Z); Z.set(z); X.set(xx); o.set(c).fma(-.5f * s, Z); paint(MixParts.Surface.GLINT.ordinal(), 0xFFFFD85A); body(MixParts.Body.STAR, 0, false); spr(SPARK, VfxBlend.ADD, v(c).mul(.96f), 1.9f + .2f * Mth.sin(age), age * .06f, al(HOT, .55f)); glow(c, 1.6f, HOT, .35f); }
         impact(B, T, (age - 11) / 14, 1.25f); impact(Stuff.STAR, T, (age - 11) / 11, 1.1f);
     }
 
     /** stars drop out of the sky one after the other on an area, each landing in the other magic */
     private void fall(Vector3f C, float R, Stuff B) {
-        for (int i = 0; i < 9; i++) { float a = i * 2.4f + r(0, 5) * 6, q = R * Mth.sqrt((i + .4f) / 9), born = i * 2.6f, t = (age - born) / 7; if (t <= 0) continue; Vector3f g = v(C).add(Mth.cos(a) * q, .05f, Mth.sin(a) * q), top = v(g).add(-2.6f, 7.5f, 0); if (t < 1) { Vector3f c = mix(top, g, t * t * .4f + t * .6f), up = v(top).sub(g).normalize(); float sz = .62f; Path f = u -> v(c).fma(u * Math.min(2.6f, t * 5), up); if (B == Stuff.WATER) water(f, 7, u -> .16f * (1 - u), .92f, 2.6f); else dress(B, f, .08f, 1, 2);
-                pose(c, v(c).negate(), 1); Vector3f z = v(Y).mul(Mth.cos(age * .4f + i)).fma(Mth.sin(age * .4f + i), X), x = v(z).cross(Z), y = v(Z); Z.set(z); X.set(x); Y.set(y); s = sz; o.set(c).fma(-.5f * s, Z); paint(MixParts.Surface.GLINT.ordinal(), 0xFFFFD85A); body(MixParts.Body.STAR, i, false); spr(SPARK, VfxBlend.ADD, c, 1.3f, i, al(HOT, .8f)); } else { impact(B, g, (age - born - 7) / 12, .75f); if (B != Stuff.STAR) impact(Stuff.STAR, g, (age - born - 7) / 8, .5f); } }
-        if (B == Stuff.WATER) { float k = sm(age / 12) * sm((D - age) / 6); for (int i = 0; i < 3; i++) { float t = Mth.frac(age * .05f + i / 3f), q = R * (.25f + .85f * t); s = 1; water(u -> { float a = u * Mth.TWO_PI; return v(C).add(Mth.cos(a) * q, .06f, Mth.sin(a) * q); }, 26, u -> .13f * k * Mth.sin(Mth.PI * t), .9f, 9); } }
+        for (int i = 0; i < 9; i++) { float a = i * 2.4f + r(0, 5) * 6, q = R * Mth.sqrt((i + .4f) / 9), born = i * 2.6f, t = (age - born) / 7; if (t <= 0) continue; Vector3f g = v(C).add(Mth.cos(a) * q, .05f, Mth.sin(a) * q), top = v(g).add(-2.6f, 7.5f, 0); if (t < 1) { Vector3f c = mix(top, g, t * t * .4f + t * .6f), up = v(top).sub(g).normalize(); float sz = .62f; Path f = u -> v(c).fma(u * Math.min(2.6f, t * 5), up); if (B == Stuff.WATER) water(f, 7, u -> .16f * (1 - u), .92f, 2.6f); else if (material(B) || B == Stuff.CHAIN || B == Stuff.THORN) dress(B, f, .08f, 1, 2); else streak(v(c), f.at(1), .5f, VfxBlend.ADD, al(HOT, .8f), al(HOT, 0));
+                pose(c, v(c).negate(), 1); Vector3f z = v(Y).mul(Mth.cos(age * .4f + i)).fma(Mth.sin(age * .4f + i), X), x = v(z).cross(Z), y = v(Z); Z.set(z); X.set(x); Y.set(y); s = sz; o.set(c).fma(-.5f * s, Z); paint(MixParts.Surface.GLINT.ordinal(), 0xFFFFD85A); body(MixParts.Body.STAR, i, false); spr(SPARK, VfxBlend.ADD, c, 1.3f, i, al(HOT, .8f)); } else { if (material(B)) impact(B, g, (age - born - 7) / 12, .75f); if (B != Stuff.STAR) impact(Stuff.STAR, g, (age - born - 7) / 9, material(B) ? .5f : .8f); } }
+        if (!material(B)) round(B, C, R * .9f, back(age / 8) * sm((D - age) / 6)); if (B == Stuff.WATER) { float k = sm(age / 12) * sm((D - age) / 6); for (int i = 0; i < 3; i++) { float t = Mth.frac(age * .05f + i / 3f), q = R * (.25f + .85f * t); s = 1; water(u -> { float a = u * Mth.TWO_PI; return v(C).add(Mth.cos(a) * q, .06f, Mth.sin(a) * q); }, 26, u -> .13f * k * Mth.sin(Mth.PI * t), .9f, 9); } }
     }
 
     /** lightning thrown from the hand out of a small cloud */
     private void fork(Vector3f F, Vector3f T, Stuff B) {
         float k = sm((D - age) / 5), go = cl(age / 3); Vector3f d = v(T).sub(F), tip = v(F).fma(go, d), x = side(v(d).normalize()); cloud(F, .55f, .28f, .55f, 11, .62f * room(F), 0xFF3C4664, 0xFFB4C0D8, back(age / 4) * sm((D - age) / 6));
         if (k > .1f && age < 13) { zap(F, tip, .075f * k, 0xFF4AA8FF, 6, 1); for (int i = -1; i <= 1; i += 2) zap(v(F).fma(.3f, d), v(tip).fma(i * 1.2f * go, x).add(0, .5f * i, 0), .035f * k, 0xFF4AA8FF, 3, 2 + i); }
-        if (B == Stuff.GRAVITY) { for (int i = 0; i < 5; i++) { float t = Mth.frac(i / 5f + age * .09f); if (t > go || k < .05f) continue; Vector3f n = v(d).normalize(), y = v(n).cross(x); s = 1; paint(LIT, VIOLET); hoop(v(F).fma(t, d), x, y, (.62f - .36f * t) * k, (.62f - .36f * t) * k, .030f, 12, 1); } weight(v(T), .62f * back((age - 3) / 4) * sm((D - age) / 5)); } else dress(B, t -> v(F).fma(t * go, d), .08f, k, d.length());
+        if (B == Stuff.GRAVITY) { for (int i = 0; i < 5; i++) { float t = Mth.frac(i / 5f + age * .09f); if (t > go || k < .05f) continue; Vector3f n = v(d).normalize(), y = v(n).cross(x); s = 1; paint(LIT, VIOLET); hoop(v(F).fma(t, d), x, y, (.62f - .36f * t) * k, (.62f - .36f * t) * k, .030f, 12, 1); } weight(v(T), .62f * back((age - 3) / 4) * sm((D - age) / 5)); } else escort(B, t -> v(F).fma(t, d), go, .42f, k, d.length());
         impact(Stuff.STORM, T, (age - 3) / 12, 1.1f); impact(B, T, (age - 4) / 14, 1.1f);
     }
     /** a ball of weight: black, a bright rim, light bent round it in rings, dust falling in */
@@ -343,7 +418,7 @@ final class BornMagicSpells extends BornMagicSolid {
     /** a sphere of weight comes down on the target and presses the ground in */
     private void press(Vector3f T, Stuff B) {
         float g = back(age / 6) * sm((D - age) / 5), t = sm((age - 7) / 6); Vector3f floor = v(T).add(0, -1.1f, 0), c = v(floor).add(0, Mth.lerp(t * t, 4.3f, 1.35f), 0); float r = .85f * g;
-        if (B == Stuff.STORM && g > .1f) { cloudRing(c, r * 1.95f, r * .62f, 22, r * 1.05f, g); } weight(c, r); if (B == Stuff.STORM && g > .4f) for (int i = 0; i < 4; i++) { float a = i * Mth.HALF_PI + (int) (age / 3); zap(v(c).add(Mth.cos(a) * r * 1.2f, -.3f * r, Mth.sin(a) * r * 1.2f), v(floor).add(Mth.cos(a) * 1.3f, .05f, Mth.sin(a) * 1.3f), .040f, 0xFF6AB8FF, 2, i); } else if (B != Stuff.STORM) crest(B, v(c).add(0, r, 0), v(UP), r, g, 0);
+        if (B == Stuff.STORM && g > .1f) { cloudRing(c, r * 1.95f, r * .62f, 22, r * 1.05f, g); } weight(c, r); if (B == Stuff.STORM && g > .4f) for (int i = 0; i < 4; i++) { float a = i * Mth.HALF_PI + (int) (age / 3); zap(v(c).add(Mth.cos(a) * r * 1.2f, -.3f * r, Mth.sin(a) * r * 1.2f), v(floor).add(Mth.cos(a) * 1.3f, .05f, Mth.sin(a) * 1.3f), .040f, 0xFF6AB8FF, 2, i); } else if (B != Stuff.STORM) round(B, floor, 2.05f, g);
         crater(floor, 2.0f, t * sm((D - age) / 5)); for (int i = 0; i < 3; i++) { float q = Mth.frac(age * .10f + i / 3f); s = 1; paint(LIT, VIOLET); if (t > .2f && g > .3f) hoop(v(floor).add(0, .15f + 2.2f * (1 - q), 0), v(1, 0, 0), v(0, 0, 1), 1.7f - .5f * q, 1.7f - .5f * q, .028f, 18, 1); } rubble(v(floor).add(0, .2f, 0), 2.3f * t, .20f * t * sm((D - age) / 5), 8, .5f * Mth.sin(Mth.PI * cl((age - 9) / 9)));
     }
     /** a belt of cloud that turns round something */
@@ -356,7 +431,7 @@ final class BornMagicSpells extends BornMagicSolid {
     private void front(Vector3f C, float R, Stuff B) {
         float g = sm(age / 8), k = g * sm((D - age) / 8), top = 5.2f; Vector3f c = v(C).add(0, top, 0); if (k < .03f) return; boolean heavy = B == Stuff.GRAVITY; rain(C, R * .92f, top - .3f, heavy ? 95 : 80, k, heavy ? 0xFFC0B4FF : 0xFFB8DCFF, heavy);
         cloud(c, R * 1.05f, .62f, R * 1.05f, 46, 2.5f, heavy ? 0xFF2E2A4E : 0xFF39435E, heavy ? 0xFF9A94BC : 0xFFB4C0D6, k); int st = (int) (age / 5); if (age % 5 < 3 && k > .5f) { float a = rnd(st, 65) * Mth.TWO_PI, q = R * .7f * rnd(st, 66); Vector3f p = v(C).add(Mth.cos(a) * q, 0, Mth.sin(a) * q); zap(v(p).add(.4f, top - .4f, 0), p, .065f, 0xFF6AB8FF, 6, st); impact(Stuff.BOLT, p, .2f + (age % 5) * .1f, .6f); glow(c, R * 1.4f, 0xFF8AB8FF, .35f); }
-        if (heavy) { weight(v(c).add(0, -.55f, 0), .62f * k); crater(C, R * .88f, k); rubble(v(C).add(0, .1f, 0), R * .6f, .16f * k, 7, .06f); } else if (B != Stuff.WATER) for (int i = 0; i < 6; i++) { float t = Mth.frac(age * .06f + i / 6f), a = i * 2.4f; crest(B, v(C).add(Mth.cos(a) * R * .6f, top * (1 - t), Mth.sin(a) * R * .6f), v(0, -1, 0), .6f, k, i); }
+        if (heavy) { weight(v(c).add(0, -.55f, 0), .62f * k); crater(C, R * .88f, k); rubble(v(C).add(0, .1f, 0), R * .6f, .16f * k, 7, .06f); } else round(B, C, R * .85f, k);
     }
 
     /** a beast (or a corpse) leaps at the target and bites; time lets its past selves hang in the air */
@@ -365,7 +440,7 @@ final class BornMagicSpells extends BornMagicSolid {
         float t = cl((age - 1) / 11), k = sm(age / 3) * sm((D - age) / 4), bite = sm((age - 9) / 3); if (k < .03f) return; Vector3f fw = v(p.at(Math.min(1, t + .04f))).sub(p.at(t - .04f)); if (t >= 1) fw.set(n);
         if (B == Stuff.TIME) { ghost = true; for (int i = 0; i < 3; i++) { float q = .10f + .27f * i; if (q > t - .12f) break; Vector3f e = p.at(q); wolfOrCorpse(A, B, e, v(p.at(q + .04f)).sub(p.at(q - .04f)), 1.45f * sm((D - age) / 4), q * 8, .3f, 0xFFFFC850); } ghost = false; Vector3f c = v(T).add(0, 1.75f, 0); clock(c, v(c).negate(), .78f * back((age - 2) / 5) * sm((D - age) / 4), t < 1 ? .55f + .45f * t : 1.0f + (age - 12) * .004f, 1); }
         else if (B == Stuff.CHAIN) { Vector3f e = v(p.at(t)); chain(u -> mix(F, e, u).add(.0f, -.55f * Mth.sin(Mth.PI * u) * (1 - t * .6f), 0), Math.max(3, (int) (L * t * 3.4f)), .19f); }
-        Vector3f c = p.at(t); wolfOrCorpse(A, B, c, fw, 1.45f * k, 1.2f + t * 5, t < .5f ? .35f + t : 1 - .75f * bite, 0xFFB07038); if (B == Stuff.FIRE) { jet(u -> p.at(Math.max(0, t - .45f * u)), 0, 1, .3f, .5f, .62f, 26, .06f, k, 0); burn(u -> v(c).add(0, .22f, 0).fma((u - .5f) * 1.5f, v(fw).normalize()), 14, .46f, k, 0); } else if (B != Stuff.TIME && B != Stuff.CHAIN) dress(B, u -> v(p.at(Math.max(0, t - .32f * (1 - u)))), .14f, 1, 2.5f);
+        Vector3f c = p.at(t); wolfOrCorpse(A, B, c, fw, 1.45f * k, 1.2f + t * 5, t < .5f ? .35f + t : 1 - .75f * bite, 0xFFB07038); if (B == Stuff.FIRE) { jet(u -> p.at(Math.max(0, t - .45f * u)), 0, 1, .3f, .5f, .62f, 26, .06f, k, 0); burn(u -> v(c).add(0, .22f, 0).fma((u - .5f) * 1.5f, v(fw).normalize()), 14, .46f, k, 0); } else if (B != Stuff.TIME && B != Stuff.CHAIN) { Path w = u -> v(p.at(Math.max(0, t - .42f * (1 - u)))); if (B == Stuff.BEAST) wolf(v(c).add(0, -.55f, 0).fma(-.9f, v(fw).normalize()), fw, 1.1f * k, 1.2f + t * 5, .6f, 0xFFB07038, true); else if (B == Stuff.TIME || B == Stuff.CHAIN) { } else escort(B, w, 1, .62f, k, 3.2f); }
         if (A == Stuff.SOUL) jet(u -> p.at(Math.max(0, t - .5f * u)), 0, 1, .3f, .7f, .55f, 18, .08f, .75f * k, SOUL);
         if (age > 11) { claw(T, (age - 11) / 6, 1.1f, B == Stuff.TIME ? HOT : 0xFFD8FFF0); impact(B == Stuff.TIME ? Stuff.STAR : A == Stuff.SOUL ? Stuff.SOUL : B, T, (age - 11) / 10, .8f); }
     }
@@ -378,13 +453,13 @@ final class BornMagicSpells extends BornMagicSolid {
     /** the blow lands late: a clock stands over the target, and when its hand reaches twelve the other magic strikes */
     private void skip(Vector3f T, Stuff B) {
         float hit = 15, g = back(age / 5) * sm((D - age) / 5), t = cl(age / hit); Vector3f c = v(T).add(0, .55f, 0), to = v(T).negate(); to.y *= .3f; to.normalize(); Vector3f w = v(c).fma(-.95f, to).add(0, .35f, 0); clock(w, to, 1.55f * g, age < hit ? sm(t) : 1, 1); spr(SPARK, VfxBlend.ADD, v(w).fma(.2f, to).add(0, 1.5f * g, 0), 1.6f * sm((age - hit + 2) / 2) * sm((D - age) / 6), 0, al(HOT, 1));
-        if (B == Stuff.BEAST) { float a = cl((age - hit + 5) / 6); if (a > 0) { Vector3f sd = v(UP).cross(to).normalize(), p = v(T).fma(-1.5f + .5f * a, sd).fma(.55f, to).add(0, .1f + .3f * Mth.sin(a * 3), 0); wolf(p, v(sd).fma(-.25f, to), 1.35f * back(a * 1.2f) * sm((D - age) / 4), 1.5f + a * 3, a < .7f ? 1 : .2f, 0xFFB07038, true); } } else if (age > hit) crest(B, T, v(UP), 1.2f, cl((age - hit) / 4) * sm((D - age) / 4), 0);
-        if (age > hit) { claw(T, (age - hit) / 7, 1.35f, HOT); impact(Stuff.STAR, T, (age - hit) / 10, .9f); }
+        if (B == Stuff.BEAST) { float a = cl((age - hit + 5) / 6); if (a > 0) { Vector3f sd = v(UP).cross(to).normalize(), p = v(T).fma(-1.5f + .5f * a, sd).fma(.55f, to).add(0, .1f + .3f * Mth.sin(a * 3), 0); wolf(p, v(sd).fma(-.25f, to), 1.35f * back(a * 1.2f) * sm((D - age) / 4), 1.5f + a * 3, a < .7f ? 1 : .2f, 0xFFB07038, true); } } else if (age > hit) round(B, v(T).add(0, -1.15f, 0), 1.35f, back((age - hit) / 4) * sm((D - age) / 4));
+        if (age > hit) { if (B == Stuff.BEAST) { claw(T, (age - hit) / 7, 1.35f, HOT); impact(Stuff.STAR, T, (age - hit) / 10, .9f); } else impact(B, T, (age - hit) / 13, 1.25f); }
     }
     /** beasts circle an area on the rim of a dial */
     private void pack(Vector3f C, float R, Stuff B) {
         float g = back(age / 7) * sm((D - age) / 7); if (g < .04f) return; if (B == Stuff.TIME) { dial(C, R * .95f * g, age * .035f); } for (int i = 0; i < 4; i++) { float a = i * Mth.HALF_PI + age * .085f; Vector3f f = v(-Mth.sin(a), 0, Mth.cos(a)); if (B == Stuff.TIME) { ghost = true; float b = a - .42f; wolf(v(C).add(Mth.cos(b) * R * .78f, .80f, Mth.sin(b) * R * .78f), v(-Mth.sin(b), 0, Mth.cos(b)), 1.3f * g, age * .55f + i - 1.2f, .2f, 0xFFFFC850, true); ghost = false; } wolf(v(C).add(Mth.cos(a) * R * .78f, .80f + .08f * Mth.sin(age * .55f + i), Mth.sin(a) * R * .78f), f, 1.35f * g, age * .55f + i, .3f + .3f * Mth.sin(age * .3f + i), 0xFFB07038, true); }
-        if (B == Stuff.FIRE) for (int i = 0; i < 4; i++) { float a0 = i * Mth.HALF_PI + age * .085f; burn(u -> { float a = a0 - .45f + .6f * u; return v(C).add(Mth.cos(a) * R * .78f, .55f + .65f * u, Mth.sin(a) * R * .78f); }, 16, .55f, g, 0); } else if (B != Stuff.TIME) dress(B, t -> { float a = t * Mth.TWO_PI; return v(C).add(Mth.cos(a) * R * .5f, .15f, Mth.sin(a) * R * .5f); }, .12f, g, R * 3);
+        if (B == Stuff.FIRE) for (int i = 0; i < 4; i++) { float a0 = i * Mth.HALF_PI + age * .085f; burn(u -> { float a = a0 - .45f + .6f * u; return v(C).add(Mth.cos(a) * R * .78f, .55f + .65f * u, Mth.sin(a) * R * .78f); }, 16, .55f, g, 0); } else if (B != Stuff.TIME) round(B, C, R * 1.06f, g);
     }
     /** a clock lying on the ground: rim, twelve marks, two hands. All of it stands a little proud of the grass */
     private void dial(Vector3f C, float R, float hour) {
@@ -396,26 +471,26 @@ final class BornMagicSpells extends BornMagicSolid {
     private void slash(Vector3f F, Vector3f T, Stuff B) {
         Vector3f d = v(T).sub(F), n = v(d).normalize(), x = side(n), y = v(x).cross(n); if (y.y < 0) y.negate(); float t = cl(age / 9), k = sm((D - age) / 4); Vector3f[] tip = new Vector3f[5];
         for (int i = 0; i < 5; i++) { float u = (i - 2) / 2f, lag = Math.abs(u) * .13f, q = cl(t * 1.15f - lag), z = 1.45f; Vector3f c = v(F).fma(q, d).fma(u * 1.15f * sm(q * 3), v(y).mul(.8f).fma(.6f, x)), ax = v(n).fma(u * .22f * (1 - q), y); float grow = back(age / 3 - Math.abs(u) * .5f) * k; tip[i] = v(c); if (grow < .05f) continue; blade(v(c).fma(-1.1f * z, v(ax).normalize()), ax, z * grow, i * .5f + .8f); tip[i] = P(0, 0, .6f); Vector3f tl = P(0, 0, .05f), en = v(tl).fma(-1.7f * Math.min(1, q * 3) * sm((1 - q) * 5), n); streak(tl, en, .22f, VfxBlend.ADD, al(followCol, .75f), al(followCol, 0)); }
-        if (B == Stuff.BOLT) { if (k > .2f) for (int i = 0; i < 4; i++) { zap(tip[i], tip[i + 1], .035f, 0xFF6AD8FF, 2, i); zap(tip[i], v(tip[i]).fma(-1.6f, n).fma((rnd(i + (int) (age / 2), 3) - .5f) * 1.2f, y), .022f, 0xFF6AD8FF, 1, 9 + i); } } else for (int i = 0; i < 5; i += 2) { Vector3f p = tip[i]; dress(B, u -> v(p).fma(-1.6f * (1 - u), n), .09f, k, 1.6f); }
+        if (B == Stuff.BOLT) { if (k > .2f) for (int i = 0; i < 4; i++) { zap(tip[i], tip[i + 1], .035f, 0xFF6AD8FF, 2, i); zap(tip[i], v(tip[i]).fma(-1.6f, n).fma((rnd(i + (int) (age / 2), 3) - .5f) * 1.2f, y), .022f, 0xFF6AD8FF, 1, 9 + i); } } else if (!material(B)) escort(B, u -> v(F).fma(u, d), t, .85f, k, d.length()); else for (int i = 0; i < 5; i += 2) { Vector3f p = tip[i]; dress(B, u -> v(p).fma(-1.6f * (1 - u), n), .09f, k, 1.6f); }
         impact(B, T, (age - 8) / 12, 1.15f); if (age > 8) claw(T, (age - 8) / 7, 1.2f, followCol);
     }
     /** one bolt out of the sky, and what it carries strikes with it */
     private void strike(Vector3f T, Stuff B) {
         Vector3f floor = v(T).add(0, -1.15f, 0), top = v(floor).add(.7f, 8.5f, 0); float t = cl((age - 2) / 4), k = sm((D - age) / 6), e = t * t; cloud(v(top).add(-.4f, .1f, 0), 1.9f, .4f, 1.9f, 18, 1.5f, 0xFF3A4462, 0xFFB4C0D8, sm(age / 3) * sm((D - age) / 7));
-        if (B == Stuff.BLADE) { float L = 3.4f, sink = .22f; Vector3f end = v(floor).add(0, -sink * L, 0), pt = mix(v(top), end, e); blade(v(pt).add(0, L * 1.12f, 0), v(0, -1, 0), L * sm(age / 2) * k, .5f); Vector3f h = v(pt).add(0, L * 1.1f, 0); if (k > .2f) { zap(top, h, .07f, 0xFF4AB8FF, 4, 0); if (t >= 1) for (int i = 0; i < 3; i++) zap(h, v(floor).add((rnd(i + (int) (age / 2), 4) - .5f) * .8f, .3f, (rnd(i + (int) (age / 2), 5) - .5f) * .8f), .032f, 0xFF6AD8FF, 3, 3 + i); } } else { if (k > .2f) zap(top, mix(top, floor, e), .09f, 0xFF4AB8FF, 8, 0); if (t >= 1) crest(B, v(floor).add(0, .4f, 0), v(UP), 1.3f, cl((age - 6) / 4) * k, 0); }
+        if (B == Stuff.BLADE) { float L = 3.4f, sink = .22f; Vector3f end = v(floor).add(0, -sink * L, 0), pt = mix(v(top), end, e); blade(v(pt).add(0, L * 1.12f, 0), v(0, -1, 0), L * sm(age / 2) * k, .5f); Vector3f h = v(pt).add(0, L * 1.1f, 0); if (k > .2f) { zap(top, h, .07f, 0xFF4AB8FF, 4, 0); if (t >= 1) for (int i = 0; i < 3; i++) zap(h, v(floor).add((rnd(i + (int) (age / 2), 4) - .5f) * .8f, .3f, (rnd(i + (int) (age / 2), 5) - .5f) * .8f), .032f, 0xFF6AD8FF, 3, 3 + i); } } else { if (k > .2f) zap(top, mix(top, floor, e), .09f, 0xFF4AB8FF, 8, 0); if (t >= 1) { round(B, floor, 1.5f, back((age - 6) / 4) * k); impact(B, v(floor).add(0, .9f, 0), (age - 6) / 13, 1.15f); } }
         if (t >= 1) { for (int i = 0; i < 7; i++) { float a = i * Mth.TWO_PI / 7 + (int) (age / 3) * .7f; if (age < D - 8) zap(v(floor).add(0, .1f, 0), v(floor).add(Mth.cos(a) * 2.1f, .06f, Mth.sin(a) * 2.1f), .032f, 0xFF6AD8FF, 2, i); } rubble(floor, 1.0f, .20f * k, 9, .35f * Mth.sin(Mth.PI * cl((age - 6) / 8))); if (age < 14) light(FLASH, v(floor).add(0, .5f, 0), 5 * (1 - (age - 6) / 8), .3f, al(0xFFD8F4FF, 1 - (age - 6) / 8)); }
     }
 
     /** a volley of clear ice points */
     private void needles(Vector3f F, Vector3f T, Stuff B) {
         Vector3f d = v(T).sub(F), n = v(d).normalize(), x = side(n), y = v(x).cross(n); float L = d.length(); for (int i = 0; i < 9; i++) { float a = i * 2.4f, w = i == 0 ? 0 : .30f + .42f * r(i, 15), t = (age - 3 - i * .55f) / 7, g = back((age - i * .3f) / 4) * sm((D - age) / 5); if (g < .05f) continue; Vector3f off = v(x).mul(Mth.cos(a) * w).fma(Mth.sin(a) * w, y), c = v(F).fma(cl(t), d).fma(.35f + .75f * sm(t * 2), off).fma(.6f, n); boolean stuck = t >= 1; float len = 1.35f * g; crystal(v(c).fma(-len, n), n, len, .115f * g);
-            if (!stuck) { streak(v(c).fma(-len * .8f, n), v(c).fma(-len - 1.4f * cl(t * 3), n), .16f, VfxBlend.ADD, al(0xFFB8E4FF, .7f), al(0xFFB8E4FF, 0)); if (B == Stuff.FIRE) burn(u -> v(c).fma(-len * (1.6f - u), n), 5, .30f, 1, 0); else if (i % 3 == 0) dress(B, u -> v(c).fma(-len * (1.7f - u), n), .055f, g, 1.6f); } else if (i % 2 == 0) spr(SPARK, VfxBlend.ADD, v(c).fma(-.2f, n), .6f * Math.abs(Mth.sin(age * .4f + i)), i, al(WHITE, 1)); }
-        impact(Stuff.ICE, T, (age - 10) / 16, 1.0f); mist(T, 1.6f, 1.1f, 6, sm((age - 9) / 4) * sm((D - age) / 6), 0xFFE8F6FF); if (B == Stuff.THORN && age > 10) for (int i = 0; i < 4; i++) { float a = i * Mth.HALF_PI + .6f, g = back((age - 10 - i * .6f) / 5) * sm((D - age) / 5); if (g < .05f) continue; Vector3f o2 = v(Mth.cos(a), 0, Mth.sin(a)); cane(u -> v(T).add(0, -1.05f, 0).fma(1.1f * (1 - u * u * .85f) * 1, o2).add(0, 2.1f * u * g, 0), 6, .06f, .025f, 2); crest(Stuff.THORN, v(T).add(0, -1.05f + 2.1f * g, 0).fma(.18f, o2), v(o2).add(0, .8f, 0), .5f, g, i); } else if (B != Stuff.THORN) impact(B, T, (age - 11) / 12, .9f);
+            if (!stuck) { streak(v(c).fma(-len * .8f, n), v(c).fma(-len - 1.4f * cl(t * 3), n), .16f, VfxBlend.ADD, al(0xFFB8E4FF, .7f), al(0xFFB8E4FF, 0)); if (B == Stuff.FIRE) burn(u -> v(c).fma(-len * (1.6f - u), n), 5, .30f, 1, 0); else if (i % 3 == 0 && material(B)) dress(B, u -> v(c).fma(-len * (1.7f - u), n), .055f, g, 1.6f); } else if (i % 2 == 0) spr(SPARK, VfxBlend.ADD, v(c).fma(-.2f, n), .6f * Math.abs(Mth.sin(age * .4f + i)), i, al(WHITE, 1)); }
+        if (!material(B) && age < 13) escort(B, u -> v(F).fma(u, d), cl((age - 3) / 8), .75f, sm(age / 3) * sm((13 - age) / 2), L); impact(Stuff.ICE, T, (age - 10) / 16, 1.0f); mist(T, 1.6f, 1.1f, 6, sm((age - 9) / 4) * sm((D - age) / 6), 0xFFE8F6FF); if (B == Stuff.THORN && age > 10) for (int i = 0; i < 4; i++) { float a = i * Mth.HALF_PI + .6f, g = back((age - 10 - i * .6f) / 5) * sm((D - age) / 5); if (g < .05f) continue; Vector3f o2 = v(Mth.cos(a), 0, Mth.sin(a)); cane(u -> v(T).add(0, -1.05f, 0).fma(1.1f * (1 - u * u * .85f) * 1, o2).add(0, 2.1f * u * g, 0), 6, .06f, .025f, 2); crest(Stuff.THORN, v(T).add(0, -1.05f + 2.1f * g, 0).fma(.18f, o2), v(o2).add(0, .8f, 0), .5f, g, i); } else if (B != Stuff.THORN) impact(B, T, (age - 11) / 12, .9f);
     }
     /** a narrow jet of fire that burns through a line; the other magic goes with it */
     private void lance(Vector3f F, Vector3f T, Stuff B) {
         Vector3f d = v(T).sub(F); float go = cl(age / 6) * 1.02f, tail = sm((age - D + 9) / 9); Path f = t -> v(F).fma(t, d); if (B == Stuff.BEAST) { float t = cl(age / 9); Vector3f c = v(F).fma(t * .86f, d).add(0, .55f * Mth.sin(Mth.PI * t) - .1f, 0); wolf(c, d, 1.5f * sm(age / 2) * sm((D - age) / 5), 1.2f + t * 5, t < .8f ? 1 : .3f, 0xFFFF8A2A, false); jet(f, tail, Math.min(go, t), .25f, .55f, .70f, 60, .10f, 1, 0); burn(u -> v(c).add(0, .18f, 0).fma((u - .55f) * 1.5f / d.length(), d), 16, .52f, sm((D - age) / 5), 0); }
-        else { jet(f, tail, go, .08f, .7f, .85f, 90, .085f, 1, 0); dress(B, f, .10f, go, d.length()); }
+        else { jet(f, tail, go, .08f, .7f, .85f, 90, .085f, 1, 0); escort(B, f, Math.min(1, go), .62f, sm((D - age) / 6), d.length()); if (B != Stuff.TIME) impact(B, v(T).fma(-.4f, v(d).normalize()), (age - 8) / 14, 1.1f); }
         impact(Stuff.FIRE, T, (age - 7) / 15, 1.35f); glow(T, 2.4f, 0xFFFF8A20, .4f * sm((age - 6) / 3) * sm((D - age) / 6));
     }
 }

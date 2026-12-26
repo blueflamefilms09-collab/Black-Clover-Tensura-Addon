@@ -70,12 +70,8 @@ public final class MixParts {
 
     public static final long MASK = 0xFFFF00L;
 
-    /** The style bit of a named spell (client.layer.BornMagicSpells); the two lowest bits say which one: 0 and 1 fly at a target, 2 covers an area. Not cast by any spell yet: the owner decides first. */
+    /** The style bit of a named spell (MixSpells, client.layer.BornMagicSpells); the two lowest bits say which one: 0 and 1 fly at a target, 2 covers an area. */
     public static final int NAMED = 128;
-    private static final java.util.Set<String> WITH_SPELLS = java.util.Set.of("FLAME", "WATER", "ICE", "LIGHTNING", "STORM", "GRAVITY", "SOUL_CORPSE", "TIME", "STAR", "BRIAR", "EYE", "CHAIN", "SWORD", "BEAST");
-
-    /** Do both magics have named spells drawn for them? */
-    public static boolean named(String a, String b) { return b != null && WITH_SPELLS.contains(a) && WITH_SPELLS.contains(b); }
 
     /** The first (0) or second (1) magic written in a seed, or null. */
     public static Magic of(long seed, int which) {
