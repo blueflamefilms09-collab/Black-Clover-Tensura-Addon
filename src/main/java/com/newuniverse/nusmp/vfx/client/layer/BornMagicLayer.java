@@ -51,7 +51,7 @@ public class BornMagicLayer extends AbstractVfxLayer {
     }
 
     private final BornMagicSolid solid = new BornMagicSolid();
-    private final BornMagicSpells named = new BornMagicSpells();
+    private final BornMagicSpells named = new BornMagicForms();
 
     @Override public int hardVertexCap(VfxShape s) { return Math.max(super.hardVertexCap(s), 4 * (BornMagicSolid.MAX_QUADS + 60)); }
     @Override public int vertexBudget(VfxShape s) { return Math.max(super.vertexBudget(s), 4 * (BornMagicSolid.MAX_QUADS + 60)); }

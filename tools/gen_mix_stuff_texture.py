@@ -83,6 +83,11 @@ for x in range(S):
 for x in range(S):                                       # after-images: every second pixel is a hole, so a ghost has clean edges and no see-through muddle
     for y in range(S):
         if (x + y) % 2 == 0: k = 215 + 40 * (hsh(x, y, 65) > .5); im.putpixel((128 + x, 96 + y), (k, k, k, 255))
+for x in range(S):                                       # for magics in their own colour: a grey liquid, a grey crystal, and lava (dark crust, glowing cracks); 64 rows, repeating every 32
+    for y in range(64):
+        a = im.getpixel((x, 96 + y)); k = {222: 255, 132: 205, 74: 150, 40: 112}[a[0]]; im.putpixel((160 + x, 96 + y), (k, k, k, 240))
+        im.putpixel((224 + x, 96 + y), {222: (74, 26, 20, 255), 132: (150, 44, 14, 255), 74: (255, 132, 24, 255), 40: (255, 214, 92, 255)}[a[0]])
+        if y < 32: b = im.getpixel((32 + x, 96 + y)); k = min(255, b[1] + 12); im.putpixel((192 + x, 96 + y), (k, k, k, min(255, b[3] + 45)))
 im.save(OUT, optimize=True); print(os.path.getsize(OUT), "bytes")
 p = im.load(); full = lambda f: sum(1 for x in range(S) for y in range(S) if p[f * S + x, y][3])
 assert full(0) > 300 and full(7) < full(0) * .7 and all(p[x, 96] == p[x, 128] for x in range(64)), "fire breaks up, water and ice repeat"

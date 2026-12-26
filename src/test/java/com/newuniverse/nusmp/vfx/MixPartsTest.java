@@ -70,6 +70,14 @@ class MixPartsTest {
             assertNotNull(MixParts.of(MixParts.bits(a, b), 0), a);
             assertEquals(3, java.util.Set.of(MixSpells.name(a, b, 0), MixSpells.name(a, b, 1), MixSpells.name(a, b, 2)).size(), a + b);
         }
+        assertEquals(105, MixSpells.magics().size());
+        String forms = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/vfx/client/layer/BornMagicForms.java"));
+        for (String m : MixSpells.magics()) {
+            if (MixSpells.approved().contains(m)) continue;
+            assertFalse(MixSpells.has(m, "EYE"), m + " waits for the owner's yes");
+            assertTrue(MixSpells.drawn(m, "EYE"), m);
+            assertTrue(java.util.regex.Pattern.compile("[;\"]\\s*" + m + " [A-Z]+ [A-Z]+ [A-Z]+").matcher(forms).find(), m + " has no look");
+        }
         var img = javax.imageio.ImageIO.read(new java.io.File("src/main/resources/assets/anime_multiverse/textures/particle/mix_stuff.png"));
         assertEquals(256, img.getWidth());
         assertEquals(160, img.getHeight());

@@ -186,7 +186,7 @@ public final class SignatureSpell {
                 fx(VfxShape.MIX_BEAM, eye.add(look.scale(1.2)), eye.add(look.scale(22)), a, b, 30, 2.4f, 8, p),
                 fx(VfxShape.MIX_RAIN, ground.add(0, 9, 0), ground, a, b, 14, 1.8f, 0, p),
                 fx(VfxShape.MIX_BEAM, eye.add(look.scale(0.8)), eye.add(look.scale(19)), a, b, 22, 1.1f, 16, p)));
-        if (MixSpells.has(a.name(), b.name())) {                                     // the named spells of this pair first
+        if (MixSpells.drawn(a.name(), b.name())) {                                   // the named spells of this pair first
             Vec3 at = eye.add(look.scale(9)).add(0, -0.45, 0);
             forms.addAll(0, java.util.List.of(fx(VfxShape.MIX_BEAM, eye.add(look.scale(0.6)), at, a, b, 30, 1.2f, MixParts.NAMED, p), fx(VfxShape.MIX_BEAM, eye.add(look.scale(0.6)), at, a, b, 30, 1.2f, MixParts.NAMED | 1, p),
                     fx(VfxShape.MIX_NOVA, ground, ground.add(0, 1, 0), a, b, 46, 4.6f, MixParts.NAMED | 2, p)));

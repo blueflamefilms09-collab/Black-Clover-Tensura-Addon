@@ -102,7 +102,7 @@ public final class GrimoireRevampSelfTests {
         p.setYRot(0);
         p.setXRot(0);
         var book = com.newuniverse.nusmp.skill.NUSkills.BOOK_BRIAR.get();
-        var all = com.newuniverse.nusmp.vfx.MixSpells.magics().stream().sorted().map(com.newuniverse.nusmp.blackclover.MagicType::byName).toList();
+        var all = com.newuniverse.nusmp.vfx.MixSpells.approved().stream().sorted().map(com.newuniverse.nusmp.blackclover.MagicType::byName).toList();
         var foe = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
         foe.setNoAi(true);
         foe.setNoGravity(true);
