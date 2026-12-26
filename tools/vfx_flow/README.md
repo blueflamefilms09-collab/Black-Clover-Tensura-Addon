@@ -1,0 +1,4 @@
+# Flowing spells (draft, not in the mod)
+Three named mixed spells redrawn at the quality of the gacha followers' magic. Seen by the owner as a film only; nothing here is compiled into the jar.
+- `spells/`: the drawings (package `com.newuniverse.nusmp.vfx.client.flow`). They need `MagicMesh` and the shader `follower_magic` of branch `claude/lane-gacha-skills`; do not copy those classes, they come with that branch's release. Two more pictures have to be appended to `MagicMesh.NAMES`: `SIGIL_STAR` (34) and `SIGIL_THORN` (35).
+- `film/`: `stage.py` makes the film tool out of that branch's `tools/followers/film/Film.java` (saved as `Film_ref.java`), `sigils.py` paints the two sigils with the pen of its `magic_textures.py`, `shot.sh` = stills, `film.sh` + `join.py` = film. The paths in them point to a scratch folder.

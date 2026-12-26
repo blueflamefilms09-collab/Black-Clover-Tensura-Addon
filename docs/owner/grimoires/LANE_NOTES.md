@@ -225,3 +225,11 @@ With slice 13 the named spells cover 14 magics; these are the rest, so every mix
 - **Same common puff as everybody (`WIKI_MAGIC_*`), nothing of their own:** Thorn Dart (Vine), Mud Ball, Mud Wave (Mud), Mucus Shot (Mucus), Splinter Shot, Heartwood Charge (Tree), Venom Thorn (Poison Plant).
 - **The effect of another magic:** Steel Spikes (earth spikes), Blazing Steel Shot and Returning Lance (a thread, no steel and no lance), Crushing Weight (earth spikes), Gravity Well (a space rift), Time Reversal on the Living (a ring of water), Life Exchange (a thread), Initiative (the shards of Kotodama), Temple Shuffle (a space rift).
 - Left out on purpose: Time Magic (its effects are not to be touched), and spells of characters, whose effect is another file of the same element.
+
+## Slice 16: the quality of the follower magic for all magics (2026-12-26) - DRAFT, NOT IN THE MOD
+Owner, in this chat: "Yes, start the upgrade" (asked: first three test spells, then Time and Sealing Magic, then the others in groups; films first, old looks behind a setting, no change of damage or cost). The wish came through the follower skills chat: every magic at the quality of the follower attacks, close to its own design; Time Magic may go above its present look, never below. This is the owner's yes for touching the Time Magic look, but only with a film old next to new first; the present files stay.
+- **Drawn, waiting for the owner's look:** Burning Starfall (Star + Flame), Watching Garden (Briar + Eye), Heavy Front (Storm + Gravity). Sources and film tool in `tools/vfx_flow/` (outside the build), film `previews/slice16_three_flowing.mp4`, picture `slice16_three_flowing.jpg`.
+- **Same as now:** range 4.6 and the hits at 8, 20 and 32 ticks. New: the picture lasts 58 ticks instead of 46 (the fade), no damage in it.
+- **Worst case faces at once:** 1522 / 2373 / 1543 (now 222 / 850 / 519; the limit of `MagicMesh` is 2600, ours today 1200). Needs fewer pieces far away and a cap on how many are drawn whole at once, like the followers have (12).
+- **Blocked until merged:** `MagicMesh` and the shader come with the release of `claude/lane-gacha-skills`.
+- **Not checked:** a real game, daylight, shader packs. Only these three areas exist, not the attacks of these pairs and not the other mixes.
