@@ -20,6 +20,8 @@ RIG = {"vassal_chain": ("chain", 44, (0, 44)), "rems_morning_star": ("chain", 64
 ORIGINAL = {"demon_destroyer_sword", "demon_dweller_sword", "licht_destroyer_sword", "licht_dweller_sword", "elsdocia", "elsdocia_legacy", "wizard_kings_vow", "crimson_lions_flame_lance", "silver_eagles_galewing_bow",
             "magic_emperors_black_halberd", "magnas_soul_bat", "valkyrie_drill_lance", "spirit_of_zephyr", "spirit_of_boreas", "apprentices_training_sword"}
 for _i in ORIGINAL: RS.pop(_i, None)
+from swords_ref import R as REF                                          # remade after the anime; Greed waits for its purple redo
+RS.update({k: v for k, v in REF.items() if k != "black_sword_greed"})
 kit_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); SPECS = os.path.join(kit_root, "tools/weaponmotion/motion_specs.json")
 
 

@@ -257,10 +257,10 @@
  },
  "black_gunblade_of_envy": {
   "class": "longsword",
-  "fraction": 0.145,
+  "fraction": 0.148,
   "source": "gripxyz",
   "x": 4.42,
-  "y": 19.719,
+  "y": 19.909,
   "z": 0.0
  },
  "black_gunblade_of_envy_coil": {
@@ -929,18 +929,18 @@
  },
  "deliverance": {
   "class": "longsword",
-  "fraction": 0.085,
+  "fraction": 0.123,
   "source": "gripxyz",
   "x": -0.001,
-  "y": 11.642,
+  "y": 14.179,
   "z": -0.005
  },
  "delvers_longsword": {
   "class": "longsword",
-  "fraction": 0.139,
+  "fraction": 0.134,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 16.246,
+  "y": 16.408,
   "z": 0.0
  },
  "delvers_pickaxe": {
@@ -1729,10 +1729,10 @@
  },
  "ea_sword_of_rupture": {
   "class": "longsword",
-  "fraction": 0.12,
+  "fraction": 0.143,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 13.089,
+  "y": 14.787,
   "z": 0.0
  },
  "east_blue_cutlass": {
@@ -1865,10 +1865,10 @@
  },
  "flamecutter": {
   "class": "longsword",
-  "fraction": 0.147,
+  "fraction": 0.129,
   "source": "gripxyz",
   "x": 0.194,
-  "y": 17.526,
+  "y": 16.143,
   "z": 0.0
  },
  "fortune_die": {
