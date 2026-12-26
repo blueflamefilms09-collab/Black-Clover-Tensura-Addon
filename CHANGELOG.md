@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.57.1: Grimoires are their normal size again
+
+- **FIXED:** an open grimoire is twice as big again, the size grimoires had before the new books came in 7.44.0. This counts for your own view, for how others see your book, and for characters who hold one.
+- **REPLACED:** the client setting `visual.openGrimoireSize` is now `visual.grimoireOpenSize` (0.25 to 1.0, normal = 1.0, file `anime_multiverse/grimoire-client.toml`). The new name is on purpose: every player's file still had the half size saved under the old one.
+- **KEPT:** the book on the belt, in the hand and in a slot. Those always had the size of the original grimoires.
+- **COST:** none for the server. An open book draws its full number of stars or smoke again (at most 36 faces).
+
 ## 7.57.0: Admins choose the ways to a grimoire, and the Black Cat's skills cannot be copied
 
 - **NEW:** admins decide which ways the Tower Wizard offers: The Full Trial (his questions), The Chosen Path (the player picks the magic) and Fate (all rolled). One, two or all three, in any mix. The screen shows only the open ones, and the server refuses a shut one.

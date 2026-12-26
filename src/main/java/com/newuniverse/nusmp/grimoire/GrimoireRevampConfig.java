@@ -34,9 +34,9 @@ public final class GrimoireRevampConfig {
         CLOVER = b.comment("The clover grimoires: every magic has its own book (shape, leather, cover, spine, handwriting, page picture and spell circle), it opens and closes smoothly and its pages really turn. "
                 + "Off = the grimoires as they were before (one book shape with a sigil, opening in three steps). classicGrimoires wins over this. Takes effect at once, no restart.")
                 .define("cloverGrimoires", true);
-        SIZE = b.comment("How big an open clover grimoire floats in front of its owner, in your own view and in everybody else's: 0.5 (the default) = as big as it hangs at the hip, 1.0 = twice that, as it was at first. "
+        SIZE = b.comment("How big an open clover grimoire floats in front of its owner, in your own view and in everybody else's: 1.0 (the default) = the normal size grimoires always had, 0.5 = as small as it hangs at the hip. "
                 + "The book at the hip keeps its size. Takes effect at once, no restart.")
-                .defineInRange("openGrimoireSize", 0.5, 0.25, 1.0);
+                .defineInRange("grimoireOpenSize", 1.0, 0.25, 1.0);      // 7.57.1: a new name, because 0.5 is saved in every player's file under the old one (openGrimoireSize)
         GREAT = b.comment("The redrawn grimoires: 72 covers with one great picture round the emblem, fitting colours for the 30 magics whose book colour was made up, brighter stars, and no sparkles drifting out of the pages. "
                 + "Off = the clover grimoires as they were before. Takes effect at once, no restart.")
                 .define("greatCovers", true);
@@ -91,9 +91,9 @@ public final class GrimoireRevampConfig {
     /** For the CI pictures too: the books from before the clover ones, to compare. */
     public static void showClover(boolean on) { CLOVER.set(on); }
 
-    /** {@code visual.openGrimoireSize} for a clover grimoire, 1 for the looks of before. */
+    /** {@code visual.grimoireOpenSize} for a clover grimoire, 1 for the looks of before. */
     public static float openSize() {
-        try { return clover() ? SIZE.get().floatValue() : 1f; } catch (IllegalStateException notLoaded) { return .5f; }
+        try { return clover() ? SIZE.get().floatValue() : 1f; } catch (IllegalStateException notLoaded) { return 1f; }
     }
 
     /** {@code visual.classicGrimoires}; false while the file is not loaded (the safe default is the new look). */
