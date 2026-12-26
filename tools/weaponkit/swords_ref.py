@@ -73,14 +73,14 @@ def glyph(H, W_, seed):
     for y in range(H):
         for x in range(W_): a[y, x, :3] = mix(rgb("1C0A0E"), BLACK, .35 * ((x * 3 + y * 5) % 7 == 0))
     for k in range(2):                                                     # bold lines: a straight run, a slant, a straight run
-        x, y, d = 2 + k * (W_ // 2), 1, 0
+        lo = 1 + k * (W_ // 2); x, y, d = lo + 1, 1, 0
         while y < H - 1:
             for _ in range(int(R.integers(3, 6)) if d else int(R.integers(5, 10))):
                 for o in (0, 1):
                     j = int(x) + o
                     if y < H - 1 and 0 <= j < W_: a[int(y), j, :3] = rgb("FF6A70" if o == 0 else "E01E34"); g[int(y), j] = [*rgb("FF2A3C"), 225]
-                y += 1; x = min(W_ - 3, max(1, x + d))
-            d = 0 if d else (1 if R.random() < .5 else -1)
+                y += 1; x += d; d = 0 if d and not lo <= x + d <= lo + W_ // 2 - 2 else d
+            d = 0 if d else (1 if x < lo + W_ // 4 - 1 else -1)
             if R.random() < .35: y += 2
     a[0, :, :3] = a[-1, :, :3] = rgb("4A1218"); return a, g
 
@@ -103,7 +103,6 @@ def ea():
     slab(w, 38, 78, [(38, -14), (50, -3), (62, 6), (78, 5)], [(38, 23), (48, 20), (62, 14), (78, 7)], G, shell(0, True), 5.6, seg=10, part="shell", rim="5E4618")
     slab(w, 53, 97, [(53, 4), (57, 13), (66, 12), (82, 8), (97, 1)], [(53, 23), (56, 22), (70, 14), (86, 9), (97, 4)], G, shell(3), 8.6, seg=12, part="shell", rim="5E4618")
     slab(w, 70, 116, [(70, 10), (76, 11), (90, 8.4), (104, 4), (116, -5)], [(70, 16), (76, 14), (92, 10), (106, 9), (116, 7)], H_, shell(8), 10, seg=12, part="shell", rim="5E4618")
-    for z in (8.6, -9.8): w.cube(1.6, 86, 95, 6, z, z + 1.2, B, "crystal", w1=3)
     return w, 192
 
 
