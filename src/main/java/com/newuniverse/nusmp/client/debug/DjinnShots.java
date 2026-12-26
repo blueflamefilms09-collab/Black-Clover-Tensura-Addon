@@ -144,12 +144,52 @@ final class DjinnShots {
                 if (k == 0) com.mojang.logging.LogUtils.getLogger().info("[djinn speed] {} step {} starts", id, phase);
                 if (k == 0) { sum = worst = 0; if (!id.equals("none")) run(mc, p, "multiverse djinn phase " + phase); }
                 else { long f = mc.getFrameTimeNs(); sum += f; worst = Math.max(worst, f); }
+                if (k == 0 && phase == 1) record();
                 if (k == n - 1) com.mojang.logging.LogUtils.getLogger().info("[djinn speed] {} step {}: mean frame {} ms, worst {} ms, {} fps", id, phase, sum / (n - 1) / 1e6, worst / 1e6, mc.getFps());
+                if (k == n - 1 && phase == 3) busiest(id);
                 return 1;
             }
         }
         mc.options.hideGui = false;
         return 0;
+    }
+
+    private static jdk.jfr.Recording recording;
+
+    private static void record() {
+        recording = new jdk.jfr.Recording();
+        recording.enable("jdk.ExecutionSample").withPeriod(java.time.Duration.ofMillis(10));
+        recording.enable("jdk.NativeMethodSample").withPeriod(java.time.Duration.ofMillis(10));
+        recording.start();
+    }
+
+    /** Which of the mod's own lines the render thread was in since {@link #record}, busiest first; "game" is everything without one. */
+    private static void busiest(String id) {
+        var log = com.mojang.logging.LogUtils.getLogger();
+        try {
+            java.nio.file.Path file = java.nio.file.Path.of("djinn_speed_" + id + ".jfr");
+            recording.stop();
+            recording.dump(file);
+            recording.close();
+            java.util.Map<String, Integer> hits = new java.util.HashMap<>();
+            int all = 0;
+            for (var e : jdk.jfr.consumer.RecordingFile.readAllEvents(file)) {
+                var thread = e.hasField("sampledThread") ? e.getThread("sampledThread") : null;
+                if (thread == null || !"Render thread".equals(thread.getJavaName()) || e.getStackTrace() == null) continue;
+                String at = "game";
+                for (var f : e.getStackTrace().getFrames()) {
+                    String type = f.getMethod().getType().getName();
+                    if (type.startsWith("com.newuniverse.")) { at = type.substring(type.lastIndexOf('.') + 1) + "." + f.getMethod().getName() + ":" + f.getLineNumber(); break; }
+                }
+                hits.merge(at, 1, Integer::sum);
+                all++;
+            }
+            final int total = Math.max(1, all);
+            hits.entrySet().stream().sorted((x, y) -> y.getValue() - x.getValue()).limit(20)
+                    .forEach(h -> log.info("[djinn speed] {} busy: {}% {}", id, h.getValue() * 100 / total, h.getKey()));
+        } catch (Exception ex) {
+            log.error("[djinn speed] {} not profiled", id, ex);
+        }
     }
 
     /** A free vessel, attuned, in the main hand. */

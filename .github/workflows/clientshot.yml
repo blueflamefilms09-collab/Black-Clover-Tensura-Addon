@@ -105,7 +105,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-crossbows]"* ]]; then export CLIENTSHOT_SCENE=crossbows; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-cattail]"* ]]; then export CLIENTSHOT_SCENE=cattail; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-grimoires]"* ]]; then export CLIENTSHOT_SCENE=grimoires; fi
-          if [[ "$COMMIT_MESSAGE" == *"[shot-djinn]"* ]]; then export CLIENTSHOT_SCENE=djinn; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-djinn]"* ]]; then export CLIENTSHOT_SCENE=djinn; LIMIT=45m; fi
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
           timeout --signal=KILL $LIMIT xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
@@ -164,7 +164,7 @@ jobs:
               Image.open(p).convert('RGB').save('docs/previews/ingame/' + os.path.basename(p)[:-4] + '.jpg', quality=88)
               print('system shot', p)
           PY
-          grep -E "clientshot\] hero|clientshot\] server menu|\[CHAT\].*(hero|Legendary|Vassal|Bound|Released|summon)|anime_multiverse.*heroweapon|WeaponRenderer|MeshCap" client.log | cut -c1-600 | head -400 > docs/previews/ingame/hero_log.txt || true
+          grep -E "djinn speed|clientshot\] hero|clientshot\] server menu|\[CHAT\].*(hero|Legendary|Vassal|Bound|Released|summon)|anime_multiverse.*heroweapon|WeaponRenderer|MeshCap" client.log | cut -c1-600 | head -400 > docs/previews/ingame/hero_log.txt || true
           if ls docs/previews/ingame/*.jpg >/dev/null 2>&1; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
