@@ -4,8 +4,8 @@
  "slim": true,
  "pose": {
   "arm_r": [
-   34,
-   8,
+   46,
+   24,
    0
   ],
   "arm_l": [
@@ -26,16 +26,18 @@
    "glow": "look/void_fletcher_armour_glow.png"
   }
  ],
- "weapons": [
-  {
-   "hand": "r",
-   "mesh": "weapon/nightfalls_reach.txt",
-   "tex": "weapon/nightfalls_reach.png",
-   "glow": "weapon/nightfalls_reach_glow.png",
-   "length": 1.35,
-   "grip": 0.5,
-   "tilt": -95,
-   "twist": 0
-  }
- ]
+ "bow": {
+  "mesh": "weapon/nightfalls_reach",
+  "length": 1.55,
+  "away": [
+   -0.78,
+   0,
+   0.62
+  ],
+  "up": [
+   -0.3,
+   1,
+   0.16
+  ]
+ }
 }

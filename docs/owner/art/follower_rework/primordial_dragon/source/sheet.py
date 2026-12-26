@@ -18,6 +18,9 @@ class Dragon(P.Follower):
     def add(self, name, q, glow=None, place=None):
         k = len(self.parts); super().add(name, q, glow, place)
         if getattr(self, "now", None): self.owner.update({id(self.parts[i][1]): self.now for i in range(k, len(self.parts))})
+    def mesh(self, path, tex, glow, length, grip, place, hand):
+        """Firstfang lies under the palm, where the claws close, not inside the arm: 1.8 pixels lower than the shared tool puts a weapon"""
+        super().mesh(path, tex, glow, length, grip, (lambda p: place(p) - np.array((0, 1.8 / 16, 0))) if hand.startswith("arm") else place, hand)
     def moved(self, turns):
         """turns = {bone: degrees about x, y, z of the model}; children go with their parents. Returns the parts in that pose"""
         F = np.array((1, 1, -1)) / 16; M = {}

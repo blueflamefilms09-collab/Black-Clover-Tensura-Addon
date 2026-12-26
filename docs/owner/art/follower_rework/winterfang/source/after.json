@@ -1,6 +1,7 @@
 {
- "name": "AFTER (proposal A, human face): Winterfang",
+ "name": "AFTER (v2, wolf head): Winterfang",
  "skin": "../model/winterfang.png",
+ "skin_glow": "../model/winterfang_glow.png",
  "pose": {
   "arm_r": [
    24,
@@ -42,7 +43,7 @@
    "tex": "../model/rimefang_dagger.png",
    "glow": "../model/rimefang_dagger_glow.png",
    "length": 0.75,
-   "grip": 0.12,
+   "grip": 0.26,
    "tilt": 100
   },
   {
@@ -51,7 +52,7 @@
    "tex": "../model/rimefang_dagger.png",
    "glow": "../model/rimefang_dagger_glow.png",
    "length": 0.75,
-   "grip": 0.12,
+   "grip": 0.26,
    "tilt": 100
   }
  ]

@@ -21,15 +21,15 @@ def depth(a, b):
     return best
 box = lambda o, s: np.array([np.array(o, float) + np.array(s) * k for k in itertools.product((0, 1), repeat=3)])
 bad = 0
-for v in ("", "_wolf"):
-    P, A = boxes(f"winterfang{v}_parts.geo.json"), boxes("winterfang_armour.geo.json"); head, tail = P["x_head"], P["x_body"]; n = 28
-    braid, tie = head[n:n + 4], [head[n - 1], head[n - 7 + 3]]; assert abs(braid[3][:, 1].min() - 15.5) < .5 and abs(tie[0][:, 1].min() - 15.7) < .6, "piece order changed"
+for v in ("",):
+    P, A = boxes(f"winterfang{v}_parts.geo.json"), boxes("winterfang_armour.geo.json"); head, tail = P["x_head"], P["x_body"]; n = 58
+    braid, back = head[n:n + 3], head[n - 11:n]; assert len(head) == n + 3 and abs(braid[2][:, 1].min() - 15.5) < .5, "piece order changed"
     arm, leg = {"R": (-5, 22, 0), "L": (5, 22, 0)}, {"Right": (-2, 12, 0), "Left": (2, 12, 0)}; worst = {}
     def test(name, xs, ys): d = max(depth(a, b) for a in xs for b in ys); worst[name] = max(worst.get(name, -99), d)
     for a in range(-45, 46, 5):
         r = [turn(p, a, "x", arm["R"]) for p in A["armorRightArm"] + [box((-8, 12, -2), (4, 12, 4))]]; test("braid and right arm", braid, r)
         q = {s: [turn(p, k * a, "x", leg[s]) for p in A[f"armor{s}Leg"] + A[f"armor{s}Boot"] + [box((-4 if k > 0 else 0, 0, -2), (4, 12, 4))]] for s, k in (("Right", 1), ("Left", -1))}
         test("cloth halves and the other leg", q["Right"][:1], q["Left"]) ; test("cloth halves and the other leg", q["Left"][:1], q["Right"]); test("cloth and its own shin and boot", q["Right"][:1], q["Right"][2:5]); test("cloth and its own shin and boot", q["Left"][:1], q["Left"][2:5])
-    for a in range(-26, 27, 4): test("pink tie and tail", tie, [turn(p, a, "y", (0, 12, 3.5)) for p in tail])
+    for a in range(-26, 27, 4): test("mane and tail", back, [turn(p, a, "y", (0, 12, 3.5)) for p in tail])
     for k, d in worst.items(): print(f"winterfang{v}: {k}: {'apart by at least ' + format(-d, '.1f') if d <= 0 else 'overlap ' + format(d, '.2f')} px"); bad += d > .3
 sys.exit("pieces cut through each other" if bad else 0)

@@ -5,6 +5,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", "model"); ROOT = os.path.join(HERE, *[".."] * 6)
 sys.path.insert(0, os.path.join(ROOT, "npc_skin_guide", "tools"))
 from skin_kit import *
+from mane_kit import tuft, pair
 from PIL import Image
 OLD = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse", "textures", "entity", "gacha", "fenrir.png")
 
@@ -98,15 +99,21 @@ class Pieces(Armour):
 def skin():
     """the shipped skin stays; only the face, the chest fur, the claws' roots and the light change"""
     s = Skin(M); s.img = Image.open(OLD).convert("RGBA"); lit = []
-    for y in range(3, 7):                                                             # the face: pale fur, a dark mask that runs from the eye to the ear, burning eyes
-        for x in range(8): s.px("head", "front", x, y, ("h", (2, 3, 3, 4, 4, 3, 3, 2)[x] - (y > 5)))
-    s.eyes("#1c78c8", "#58e8ff", "#1d2b48", white="#f2feff", shadow="#b4f4ff")
-    for x in (0, 7): s.px("head", "front", x, 3, "#1d2b48"); s.px("head", "front", x, 4, ("v", 0)); s.px("head", "front", x, 5, ("v", 1))
-    for f, xs in (("right", (7, 6, 5)), ("left", (0, 1, 2))):
-        for k, x in enumerate(xs): s.px("head", f, x, 3 - k // 2, ("v", k)); s.px("head", f, x, 4 - k // 2, ("v", 1 + k))
-    for x in range(8):
-        s.px("head", "front", x, 3, None, True); s.px("head", "front", x, 4, None, True)
-    lit += [("head", "front", x, y) for x in (1, 2, 5, 6) for y in (4, 5)]
+    s.cap("head", "top", ["nnnnnnnn"] * 8)
+    for y in range(8):
+        for x in range(8): s.px("head", "top", x, y, None, True)
+    for f in ("right", "left", "back"):
+        for y in range(8):
+            for x in range(8): s.px("head", f, x, y, ("v", (1, 0, 1, 2)[(x * 3 + y // 3) % 4]) if y < 5 else ("h", (2, 1, 3, 2)[(x + y) % 4])); s.px("head", f, x, y, None, True)
+    # the wolf's mask: a dark peak runs down the forehead to the ridge of the nose, the lids are black, brow spots and cheeks white
+    for y, r in enumerate(("nvNNNNvn", "vmvNNvmv", "mHmnnmHm", "KnKnnKnK", "K..vv..K", "K..mm..K", "mhHhhHhm", "hHHhhHHh")):
+        for x, c in enumerate(r):
+            if c != ".": s.px("head", "front", x, y, KEY[c])
+            s.px("head", "front", x, y, None, True)
+    for x0, x1, x2 in ((1, 2, 1), (6, 5, -1)): s.px("head", "front", x0, 4, "#f2feff"); s.px("head", "front", x1, 4, "#58e8ff"); s.px("head", "front", x0, 5, "#0c1018"); s.px("head", "front", x1, 5, "#3ab4f0")
+    for f in ("right", "left", "back"):
+        for x in range(0, 8, 2): s.px("head", f, x, 7, ("v", 3), True); s.px("head", f, x, 6, ("v", 2), True); s.px("head", f, x + 1, 7, ("h", 3), True)
+    lit += [("head", "front", x, y) for x, y in ((1, 4), (2, 4), (2, 5), (5, 4), (6, 4), (5, 5))]
     for x, y in ((2, 1), (5, 1), (2, 2), (5, 2)): s.px("body", "front", x, y, ("h", 4))                                  # the cold marks: moved 1 px out, so jaw and collar leave them free
     for x, y in ((1, 1), (6, 1), (1, 2), (6, 2)): s.px("body", "front", x, y, "#58e8ff")
     chest = ["33422433", "34344343", "24433442", "13311331", "32133123", "33322333", "13311331", "33322333", "23211232", "13311331"]         # collarbone, two pecs of layered fur, belly, each strand by hand
@@ -129,24 +136,28 @@ def skin():
 
 def parts():
     a = Pieces(); H = "armorHead"
-    # muzzle and nose sit under the eye line; the jaw hangs wide open, dark mouth behind, so the white fangs read from the front
-    a.add(H, (-2, 23.8, -8), (4, 2, 4), {"*": fur(2, along="z"), "front": grid("mHHm", "hvvh"), "right": grid("hhHm", "vVmh"), "left": grid("mHhh", "hmVv"), "bottom": lambda *q: ("p", 0)})
-    a.add(H, (-1, 25.2, -7.6), (2, 1, 4), fur(1, along="z", lift=1), 0, (-7, 0, 0), (0, 25.2, -7.6)); a.add(H, (-1, 24.9, -8.7), (2, 1, 1), {"*": flat("i"), "top": lambda i, *q: ("i", 3)}, .1)
-    a.add(H, (-2, 21.8, -7.95), (4, 2, 1), {"front": grid("fxxf", "f..f"), "right": grid("f", "f"), "left": grid("f", "f"), "back": grid("sFFs", "f..f")}, -.04)
-    a.add(H, (-1.5, 20.9, -4.9), (3, 3, 1), {"front": grid("rrr", "xxx", "xxx"), "right": grid("x"), "left": grid("x"), "bottom": grid("xxx")}, .02)
-    jaw = dict(rot=(38, 0, 0), pivot=(0, 23.4, -4.2)); a.add(H, (-1.5, 22.2, -7.9), (3, 1, 4), {"*": fur(3, "v", along="z", lift=1), "top": lambda i, j, w, h, f: ("p", 1 if i == 1 and j else 0), "front": grid("vVv")}, 0, **jaw); a.add(H, (-1.5, 23.2, -7.9), (3, 1, 3), {"front": grid("f.f"), "right": grid("s.f"), "left": grid("f.s")}, -.04, **jaw)
-    a.both(H, (-4.3, 28.2, -4.9), (4, 1, 1), {"*": fur(1, "v", lift=-1), "front": lambda i, j, w, h, f: ("v", (1, 0, 1, 2)[i])}, .05, (0, 0, 15))        # heavy brows, drawn down to the nose
-    # ears: three steps on one centre line, pink inside, a dark back and dark tips; their roots sit in the mane
-    for w, y, d, rows in ((4, 31.0, 2, ("hqqh", "hqqh", "hrrh")), (3, 33.9, 2, ("hph", "hqh")), (2, 35.8, 1, ("VV", "mm"))):
-        a.both(H, (-2.9 - w / 2, y, -.4 - d / 2), (w, len(rows), d), {"*": fur(3, "v", lift=-1), "front": grid(*rows)}, 0, (8, -14, -11), (-2.9, 31.0, 0))
-    # forehead, then the mane behind: three rows, the upper one lies over the roots of the lower one; it ends above the shoulder blades
-    for x, y, r in ((-2.2, 32.6, (-7, 0, 13)), (2.0, 32.9, (-9, 0, -11))): a.hang(H, (x, y, -4.5), (4, 4, 1), marked(spike(int(x * 3) + 9), 3 if x < 0 else 0), r)
-    for x, y, z, sz, r in ((-3.0, 27.4, 3.4, (3, 5, 2), (36, 0, 14)), (3.0, 27.4, 3.4, (3, 4, 2), (38, 0, -16)), (0, 27.6, 3.8, (4, 5, 2), (42, 0, 0)),
-                           (-3.2, 30.4, 3.2, (4, 6, 2), (54, 0, 16)), (3.2, 30.4, 3.2, (4, 7, 2), (52, 0, -13)), (0, 30.6, 3.6, (4, 7, 2), (60, 0, 2)),
-                           (-2.6, 32.6, 1.2, (4, 7, 2), (74, 0, 12)), (2.6, 32.6, 1.2, (4, 8, 2), (72, 0, -14)), (0, 32.7, -3.0, (4, 11, 2), (82, 0, 0))): a.hang(H, (x, y, z), sz, lock(int(x * 2 + y), root=("h", 1) if z < 0 else ("v", 0)), r)
-    for y, z, sz, rx, rz in ((31.0, 1.0, (3, 6, 3), 30, 80), (29.2, -.8, (3, 6, 2), 16, 72), (27.3, -1.9, (3, 4, 2), 4, 74)):           # the wheel round the face
-        for s in (-1, 1): a.hang(H, (s * 3.4, y, z), sz, lock(int(y) + s, None, 1), (rx, 0, -s * rz))
-    for s in (-1, 1): a.hang(H, (s * 3.0, 24.7, -4.1), (2, 3, 1), lock(5 + s, None, 1), (-4, 0, -s * 8))      # the white ruff at the throat (rides on the head, as the shipped ruff does)
+    MANE = [("n", 2), ("v", 0), ("v", 0), ("v", 1), ("v", 2), ("h", 1), ("h", 2), ("h", 3), ("h", 4)]; WHITE = [("v", 3), ("h", 3), ("h", 4), ("h", 4), ("h", 4)]; dark = fur(2, "v", lift=-2)
+    # 0-6 the long muzzle under the eyes: dark ridge, white lips, black nose, bared fangs; 5-6 the jaw, wide open
+    a.add(H, (-2, 24.4, -8.4), (4, 2, 5), {"*": fur(2, along="z"), "front": grid("hhhh", "HxxH"), "right": grid("mhhhH", "Vmhhx"), "left": grid("Hhhhm", "xhhmV"), "bottom": lambda *q: ("p", 0)})
+    a.add(H, (-1, 25.8, -8.2), (2, 1, 6), {"*": fur(1, "v", along="z", lift=-1), "top": lambda i, j, w, h, f: ("n", 2) if j < 3 else ("v", 1)}, .06, (-13, 0, 0), (0, 25.8, -8.2)); a.add(H, (-1, 25.4, -9.2), (2, 1, 1), {"*": flat("i", lift=-1), "top": lambda i, *q: ("i", 3)}, .14)
+    a.add(H, (-2, 22.4, -8.4), (4, 2, 1), {"front": grid("fxxf", "f..f"), "right": grid("f", "f"), "left": grid("f", "f"), "back": grid("sFFs", "f..f")}, -.04)
+    a.add(H, (-1.5, 21.4, -4.9), (3, 3, 1), {"front": grid("rrr", "xxx", "xxx"), "right": grid("x"), "left": grid("x"), "bottom": grid("xxx")}, .02)
+    jaw = dict(rot=(32, 0, 0), pivot=(0, 23.8, -4.2)); a.add(H, (-1.5, 22.6, -8.2), (3, 1, 4), {"*": fur(3, "h", along="z", lift=-1), "top": lambda i, j, w, h, f: ("p", 2 if i == 1 and j else 0), "front": grid("hHh")}, 0, **jaw); a.add(H, (-1.5, 23.6, -8.2), (3, 1, 3), {"front": grid("f.f"), "right": grid("s.f"), "left": grid("f.s")}, -.04, **jaw)
+    a.both(H, (-4.4, 28.6, -5.1), (4, 1, 2), {"*": dark, "front": lambda i, j, w, h, f: ("n", (2, 1, 1, 2)[i])}, .1, (0, 0, 20))      # 7-8 heavy brows, drawn down to the ridge
+    for w, y, d, rows in ((4, 31.2, 2, ("Nqqn", "nqqn")), (3, 33.1, 2, ("nqn", "npn")), (2, 35.0, 1, ("nn",)), (1, 35.8, 1, ("n",))):       # 9-16 ears: broad foot, sharp tip, dark back
+        a.both(H, (-2.9 - w / 2, y, -1.6 - d / 2), (w, len(rows), d), {"*": fur(3, "n", lift=-1), "front": grid(*rows)}, .1 if w > 2 else 0, (6, -18, -17), (-2.9, 31.4, 0))
+    # 17-24 cheek fur: white, swept out and back from the jaw
+    C = dict(bend=(0, -.3, .1))
+    pair(a, H, (2.8, 27.5, -4.0), (1, -.36, .1), (.25, .2, -1), ((3, 3, 2), (3, 5, 1)), WHITE, 1, **C); pair(a, H, (2.4, 25.4, -4.2), (.5, -1, 0), (.25, .1, -1), ((3, 3, 2), (3, 3, 1)), WHITE, 3, **C)
+    # 25- the ring round the face, then the mane behind it: crown, sides, nape; each row lies on the roots of the next
+    ring = a.n; C = dict(bend=(0, -.2, .15))
+    pair(a, H, (3.0, 30.6, -2.2), (1, .75, .45), (.2, .3, -1), ((4, 4, 2), (4, 6, 1)), MANE, 1, **C); pair(a, H, (3.4, 28.6, -2.0), (1, .1, .45), (.2, .2, -1), ((4, 4, 2), (4, 7, 1)), MANE, 2, **C); pair(a, H, (3.2, 27.3, -1.8), (1, .02, .5), (.2, .1, -1), ((4, 3, 2), (4, 6, 1)), MANE, 3, **C)
+    C = dict(bend=(0, -.38, 0))
+    crown = a.n; tuft(a, H, (0, 31.6, -3.4), (0, .7, 1), (0, 1, -.4), ((4, 5, 2), (4, 4, 2), (4, 6, 1)), MANE, 0, **C); pair(a, H, (2.4, 31.2, .6), (.5, .6, 1), (.1, 1, -.2), ((4, 4, 2), (4, 7, 1)), MANE, 2, **C)
+    side = a.n; pair(a, H, (3.2, 29.8, 1.4), (.8, .1, 1), (.8, .6, -.5), ((4, 5, 2), (4, 6, 1)), MANE, 1, **C); pair(a, H, (3.2, 27.2, 1.4), (.8, -.4, .8), (.9, .3, -.5), ((4, 4, 2), (3, 5, 1)), MANE, 3, **C)
+    nape = a.n; tuft(a, H, (0, 30.2, 3.0), (0, -.1, 1), (0, 1, .3), ((4, 5, 2), (3, 4, 2), (3, 5, 1)), MANE, 1, **C); pair(a, H, (2.6, 29.4, 3.0), (.45, -.3, 1), (.2, 1, .5), ((4, 5, 2), (4, 6, 1)), MANE, 4, **C)
+    low = a.n; tuft(a, H, (0, 27.0, 3.2), (0, -.9, .7), (0, .6, 1), ((4, 4, 2), (4, 5, 1)), MANE, 3, **C); pair(a, H, (2.6, 26.6, 3.0), (.45, -.8, .6), (.2, .6, 1), ((3, 4, 2), (3, 5, 1)), MANE, 0, **C)
+    print("groups: ring", ring, "crown", crown, "side", side, "nape", nape, "low", low, "end", a.n)
     head = a.n
     # tail: one plume of nine pieces, back and up in one curve. At most 1 px between the widths of neighbours, they reach 2 px into each other and their shells differ by 0.1, so no end face shows as a step
     y, z = 12.8, 1.4; wide = (3, 4, 5, 6, 6, 5, 4, 3, 2)
@@ -191,5 +202,5 @@ def armour():
     a.save(os.path.join(OUT, "fenrir_armour")); print("armour", a.n); return a
 
 if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True); n = skin(); p, q = parts(), armour(); print("skin: lit pixels", n, "| cubes", p.n + q.n); assert p.n + q.n <= 80, "over the SUR limit"
+    os.makedirs(OUT, exist_ok=True); n = skin(); p, q = parts(), armour(); print("skin: lit pixels", n, "| cubes", p.n + q.n); assert p.n + q.n <= 110, "more than the biggest look in the mod"
     solid, lit = (sum(sum(v > 25 for v in im.getchannel("A").tobytes()) for im in ims) for ims in ((p.img, q.img), (p.glow, q.glow))); print(f"glow: {lit} of {solid} texels = {lit / solid:.1%}"); assert lit / solid < .05

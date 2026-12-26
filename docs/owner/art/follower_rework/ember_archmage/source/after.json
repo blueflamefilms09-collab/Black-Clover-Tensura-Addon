@@ -4,9 +4,9 @@
  "slim": true,
  "pose": {
   "arm_r": [
-   18,
-   2,
-   0
+   44,
+   0,
+   -40
   ],
   "arm_l": [
    -8,
@@ -33,9 +33,9 @@
    "tex": "staff_snapshot/emberwake_staff.png",
    "glow": "staff_snapshot/emberwake_staff_glow.png",
    "length": 1.654,
-   "grip": 0.0987,
-   "tilt": 103,
-   "twist": 0
+   "grip": 0.46,
+   "tilt": 56,
+   "twist": 30
   }
  ]
 }

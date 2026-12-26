@@ -8,7 +8,7 @@ SUN, R, LANE, LENS = (0, 3.7, -2.3), 2.7, 1.95, [2.4 + 1.8 * i for i in range(5)
 LX, FROM, SHOT = -.36, .45, 36; HIT = lambda z: SHOT + 1 + z * .45                      # the light leaves the sceptre at tick 36 and passes each moon in turn
 ROWS = ((0, .40, 1.), (.57, .17, .82), (-.57, .17, .82), (.87, .13, .5), (-.87, .13, .5))     # a round disc in five blocks: height, half height, half width
 
-def pose(t): k = ease(t / 10); c = ease((t - 32) / 4) * (1 - smooth((t - 54) / 10)); return {"arm_r": [34 + 106 * k * (1 - c) + 40 * c, 34 - 22 * k, -15 * (1 - k)], "arm_l": [58 + 32 * k, 30 + 24 * k, 0]}
+from sceptre_cast import pose, turns                                                       # her movement and the sceptre in her fist, by keyframes
 def frame(yaw, roll):
     """x, y, n of a disc that looks along n; yaw turns it about the up axis, roll in its own plane"""
     a, b = (cos(yaw), 0, -sin(yaw)), (0, 1, 0); return add(mul(a, cos(roll)), b, sin(roll)), add(mul(b, cos(roll)), a, -sin(roll)), (sin(yaw), 0, cos(yaw))

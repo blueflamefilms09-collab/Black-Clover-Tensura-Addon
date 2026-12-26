@@ -3,9 +3,9 @@
  "skin": "../model/cinder_sage.png",
  "pose": {
   "arm_r": [
-   18,
-   6,
-   0
+   46,
+   8,
+   -24
   ],
   "arm_l": [
    4,
@@ -32,9 +32,9 @@
    "tex": "../model/hearthwood_crook.png",
    "glow": "../model/hearthwood_crook_glow.png",
    "length": 2.1,
-   "grip": 0.381,
-   "tilt": 103,
-   "twist": 0,
+   "grip": 0.45,
+   "tilt": 60,
+   "twist": 20,
    "outward": 3
   }
  ]

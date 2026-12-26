@@ -42,8 +42,8 @@
    "mesh": "../weapon/firstfang.txt",
    "tex": "../weapon/firstfang.png",
    "glow": "../weapon/firstfang_glow.png",
-   "length": 2.15,
-   "grip": 0.19,
+   "length": 2.0,
+   "grip": 0.1860,
    "tilt": 88
   }
  ]
