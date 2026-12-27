@@ -633,5 +633,14 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - KEPT: damage, cost, range, colours. No new packets; the steel lance has 9 faces more.
 - NOT DONE: sounds of their own for these magics; nothing tried with several players.
 
+- REPAIRED after slice 48: a wrong class path in `SkillAnime2Grim` stopped the build of cddfeb66a; 4f8264049 has it right.
+
+## Slice 49: drafts of Glass, Fungus, Key, Gel and Iron (NOT in the mod, waits for the owner)
+- Drafts `drafts/{Glass,Fungus,Key,Gel,Iron}Flow.java.txt`; they need the new `profile`, `turn` and `lathe` of `drafts/FlowSolids_slice49.java.txt` (put them into `FlowSolids`, keep the rest of it). Old next to new: `previews/slice49_*.jpg`.
+- Source: English Black Clover wiki (texts and pictures, study only): Hamon Caseus (Verre Fleur, Verre Epee, Le Chateau de Verre), En Ringard (Running, Talking, Heavy and Towering Mr. Mushroom), Conrad Leto (keys, Janus Abigail), Sally (Sticky Salamander), Gareth and Yosuga (Iron Bullet, Immovable Guardian Deity, Iron God of War).
+- Changed on purpose: Key glows cyan like in the anime (was yellow and violet); Iron's area is the Guardian Deity (was a bell), its impact the God of War's fist (was an anvil).
+- COST, most faces first / next / rest: Glass 1378/708/708, Fungus 2204/1035/897, Key 1716/985/979, Gel 2152/859/742, Iron 2074/974/842.
+- Drawn by code in the effects engine, not in Blender: they live one or two seconds and change shape while they play.
+
 ## Status 2026-12-27
-- NEXT: the pictures of slice 48, then the next five magics. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava.
+- NEXT: the pictures of slice 48; the owner's answer to slice 49; then Shadow, Poison, Mirror, Earth, Sword. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava.
