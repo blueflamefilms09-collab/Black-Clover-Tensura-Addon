@@ -4,7 +4,7 @@
   "maxPerFloor": 3,
   "minSpan": 13,
   "bypassSeconds": 420,
-  "repeatDecay": 0.3,
+  "repeatDecay": 0.0,
   "familyDecay": 0.6,
   "likeBoost": 2.5,
   "dislikeCut": 0.4,

@@ -29,9 +29,8 @@ final class LookShot {
 
     private static final List<Entity> OUT = new ArrayList<>();      // server thread only
     private static List<String> cards;
-    /** The moves of the followers that have a look but no kit yet. */
-    private static final java.util.Map<String, String> NO_KIT = new java.util.TreeMap<>(java.util.Map.of("wtree_the_tree_still_stands", "world_tree_guardian", "wtree_the_tree_goes_home", "world_tree_guardian", "totality_path_of_totality", "eclipse_queen",
-            "heavenpiercer_breach_of_heaven", "heavenpiercer", "primordial_first_fire_breath", "primordial_dragon", "firstdawn_lotus_of_first_light", "grace_of_the_first_dawn"));
+    /** The effects that are no move of a kit. */
+    private static final java.util.Map<String, String> NO_KIT = new java.util.TreeMap<>(java.util.Map.of("wtree_the_tree_goes_home", "world_tree_guardian"));
     /** The skill icons, the skill window and the ability keys first: seen and approved, so they are left out unless they change (10 minutes). */
     private static final boolean ICONS = false;
     private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress"};

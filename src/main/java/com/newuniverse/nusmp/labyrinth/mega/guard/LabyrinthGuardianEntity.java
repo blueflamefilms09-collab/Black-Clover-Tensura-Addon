@@ -187,8 +187,8 @@ public class LabyrinthGuardianEntity extends FloorWardenEntity implements Budget
 
     /** Makes this the boss of {@code sector} (null: a plain threat-1 test Guardian), calling from {@code anchor} (the altar, or null) and rescales it. */
     public void configure(Sector sector, BlockPos anchor) {
-        floorNo = sector == null ? 1 : sector.lastFloor();
-        decennialLevel = sector == null ? 0 : DecennialRules.levelOfFloor(sector.lastFloor());                                // 1.99.0: the Decennial boss of this level, if the roster has one
+        floorNo = sector == null ? 1 : sector.familyFloor();
+        decennialLevel = sector == null ? 0 : DecennialRules.levelOfFloor(sector.familyFloor());                                // 1.99.0: the Decennial boss of this level, if the roster has one
         configure(sector == null ? -1 : sector.id, sector == null ? 1 : com.newuniverse.nusmp.labyrinth.mega.FloorMap.threat(sector.lastFloor()),   // 1.55.0: the decennial boss stands on the sector's LAST floor, so it is as tough as that floor's monsters and then some
                  sector == null ? RegionTheme.GRAVITY : sector.theme, anchor,
                 sector == null ? null : FloorMap.label(sector.lastFloor()));

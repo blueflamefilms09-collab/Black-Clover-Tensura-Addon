@@ -46,7 +46,7 @@ final class PartySelfTests {
         SelfTests.register("party.book", PartySelfTests::book);
         SelfTests.register("party.resolve", PartySelfTests::resolve);
         SelfTests.register("party.guard", PartySelfTests::guard);
-        SelfTests.register("party.chains", PartySelfTests::chains);
+        SelfTests.register("party.chains", SelfTests.twoRoads(PartySelfTests::chains));
         SelfTests.register("party.loot", PartySelfTests::loot);
         SelfTests.register("party.reclaim", PartySelfTests::reclaim);
         SelfTests.register("party.one_dungeon", PartySelfTests::oneDungeon);

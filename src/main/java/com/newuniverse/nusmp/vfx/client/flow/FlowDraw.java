@@ -30,7 +30,7 @@ public final class FlowDraw {
     /** The yellow of the Time grimoire: its spells; Sealing Magic comes in the colours of SealTint. The chains and clocks of other skills, in other colours, keep their look. */
     private static final int TIME_BOOK = 0xF5D76E, SLASH_BOOK = 0x48FF7A;
 
-    private static final MagicMesh MESH = new MagicMesh();
+    static final MagicMesh MESH = new MagicMesh();
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f();
     private static final Vector3f EYE = new Vector3f(), RIGHT = new Vector3f(), UP = new Vector3f(), V = new Vector3f();
     private static final float[] QUAD = new float[12];
@@ -165,7 +165,7 @@ public final class FlowDraw {
     }
 
     /** The ground under a point, at most two blocks down; without any, {@code none} blocks under it. */
-    private static double floor(VfxRenderContext ctx, Vec3 a, double none) {
+    static double floor(VfxRenderContext ctx, Vec3 a, double none) {
         for (int i = 0; i < 3; i++) {
             BlockPos p = BlockPos.containing(a.x, a.y + 0.1 - i, a.z);
             var solid = ctx.level.getBlockState(p).getCollisionShape(ctx.level, p);
@@ -174,7 +174,7 @@ public final class FlowDraw {
         return a.y - none;
     }
 
-    private static void begin(Matrix4f at, VfxRenderContext ctx, float fade, float detail) {
+    static void begin(Matrix4f at, VfxRenderContext ctx, float fade, float detail) {
         at.invertAffine(BACK);
         BACK.getTranslation(EYE);
         BACK.transformDirection(ctx.camRight, RIGHT).normalize();
@@ -182,7 +182,7 @@ public final class FlowDraw {
         MESH.begin(EYE.x, EYE.y, EYE.z, RIGHT.x, RIGHT.y, RIGHT.z, UP.x, UP.y, UP.z, fade, detail);
     }
 
-    private static void put(Matrix4f at, VfxVertexBuffer buf) { put(at, buf, true); }
+    static void put(Matrix4f at, VfxVertexBuffer buf) { put(at, buf, true); }
 
     /** {@code hides}: firm faces hide what is behind them; if not, they can be seen through (a solid face has no transparency). */
     private static void put(Matrix4f at, VfxVertexBuffer buf, boolean hides) {

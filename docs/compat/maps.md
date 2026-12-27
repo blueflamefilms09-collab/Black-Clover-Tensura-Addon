@@ -138,6 +138,8 @@ Every layer registered by the mod was read.
 | anime_multiverse:hero_hud, hero_curse_overlay | bottom left; curse overlay is full screen | no |
 | anime_multiverse:relic_hud | bottom right | no |
 | anime_multiverse:djinn_hud | full-screen effects | no |
+| anime_multiverse:frost_path | ICE | existing |
+| anime_multiverse:frost_spikes | ICE | existing |
 | boss bar (`ModBossBarOverlay`, replaces the vanilla boss layer) | top centre | no |
 
 Result: **no layer was changed.** `MapHudAvoid` exists for the layers that will default to top-right in the future and for a player-chosen opt-in; the

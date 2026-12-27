@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -46,6 +47,10 @@ public final class RiddleStoneBlockEntity extends BlockEntity {
     private int savedProgress;
     private boolean savedSolved;
     private long savedLock;
+    /** Set on an answer stone ({@link HiddenAnswers}): the puzzle stone it belongs to, and which part of the answer it carries. */
+    private BlockPos answers;
+    private int part, parts;
+    private List<BlockPos> stones = List.of();
 
     public RiddleStoneBlockEntity(BlockPos pos, BlockState blockState) { super(TrapRegistry.RIDDLE_STONE_BE.get(), pos, blockState); }
 
@@ -59,6 +64,31 @@ public final class RiddleStoneBlockEntity extends BlockEntity {
     }
 
     // ---------------------------------------------------------------- reading the stone
+    BlockPos answers() { return answers; }
+
+    void carve(BlockPos home, int[] sequence, int i, int of) {
+        answers = home.immutable();
+        rawSequence = sequence.clone();
+        state = null;
+        part = i;
+        parts = of;
+        setChanged();
+    }
+
+    List<BlockPos> answerStones(ServerLevel sl) { 
+        stones = HiddenAnswers.place(sl, this);
+        setChanged();
+        return stones;
+    }
+
+    private MutableComponent signs(MutableComponent line, int[] seq, int from, int to) {
+        for (int i = from; i < to; i++) {
+            line.append(Component.literal(i == from ? " " : ", "));
+            line.append(Component.translatable("label.anime_multiverse.sigil." + PuzzleState.COLOUR_NAMES[seq[i]]).withStyle(COLOUR_FORMAT[seq[i]], ChatFormatting.BOLD));
+        }
+        return line;
+    }
+
     /** A right click on the stone: tells the player the target sequence in colour (or that the door is already open). */
     public void read(ServerPlayer player) {
         if (!DndConfig.get(DndConfig.PUZZLES)) {
@@ -66,16 +96,21 @@ public final class RiddleStoneBlockEntity extends BlockEntity {
             return;
         }
         PuzzleState s = state();
+        if (answers != null) {
+            int[] cut = PuzzleState.slice(s.length(), part, parts);
+            MutableComponent piece = signs(Component.translatable("message.anime_multiverse.puzzle.answer_part", part + 1, parts).withStyle(ChatFormatting.GRAY), s.sequence(), cut[0], cut[1]);
+            player.sendSystemMessage(piece);
+            player.displayClientMessage(piece, true);
+            if (level instanceof ServerLevel sl) RukhFx.burst(sl, Vec3.atCenterOf(worldPosition).add(0, 0.8, 0), RukhFx.Alignment.LIGHT, 4);
+            return;
+        }
         if (s.solved()) {
             player.displayClientMessage(Component.translatable("message.anime_multiverse.puzzle.done").withStyle(ChatFormatting.GREEN), true);
             return;
         }
-        MutableComponent line = Component.translatable("message.anime_multiverse.puzzle.riddle").withStyle(ChatFormatting.GRAY);
-        int[] seq = s.sequence();
-        for (int i = 0; i < seq.length; i++) {
-            line.append(Component.literal(i == 0 ? " " : ", "));
-            line.append(Component.translatable("label.anime_multiverse.sigil." + PuzzleState.COLOUR_NAMES[seq[i]]).withStyle(COLOUR_FORMAT[seq[i]], ChatFormatting.BOLD));
-        }
+        int hidden = level instanceof ServerLevel here ? answerStones(here).size() : 0;
+        MutableComponent line = hidden > 0 ? Component.translatable("message.anime_multiverse.puzzle.hidden", hidden).withStyle(ChatFormatting.GRAY)
+                : signs(Component.translatable("message.anime_multiverse.puzzle.riddle").withStyle(ChatFormatting.GRAY), s.sequence(), 0, s.length());
         player.sendSystemMessage(line);
         if (level instanceof ServerLevel sl) RukhFx.burst(sl, Vec3.atCenterOf(worldPosition).add(0, 0.8, 0), RukhFx.Alignment.LIGHT, 4);
         player.displayClientMessage(line, true);
@@ -109,6 +144,7 @@ public final class RiddleStoneBlockEntity extends BlockEntity {
                 RukhFx.burst(sl, Vec3.atCenterOf(worldPosition).add(0, 0.8, 0), RukhFx.Alignment.LIGHT, 12);
                 sl.playSound(null, worldPosition, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0f, 1.2f);
                 int opened = openDoors(sl);
+                HiddenAnswers.remove(sl, worldPosition, stones);
                 player.displayClientMessage(Component.translatable(opened > 0 ? "message.anime_multiverse.puzzle.solved" : "message.anime_multiverse.puzzle.solved_nodoor").withStyle(ChatFormatting.GREEN), true);
                 break;
             case WRONG:
@@ -161,6 +197,12 @@ public final class RiddleStoneBlockEntity extends BlockEntity {
         tag.putInt("progress", s.progress());
         tag.putBoolean("solved", s.solved());
         tag.putLong("lockedUntil", s.lockedUntil());
+        if (answers != null) {
+            tag.putLong("answers", answers.asLong());
+            tag.putInt("part", part);
+            tag.putInt("parts", parts);
+        }
+        if (!stones.isEmpty()) tag.putLongArray("stones", stones.stream().mapToLong(BlockPos::asLong).toArray());
     }
 
     @Override
@@ -177,6 +219,10 @@ public final class RiddleStoneBlockEntity extends BlockEntity {
         savedProgress = tag.getInt("progress");
         savedSolved = tag.getBoolean("solved");
         savedLock = tag.getLong("lockedUntil");
+        answers = tag.contains("answers") ? BlockPos.of(tag.getLong("answers")) : null;
+        part = tag.getInt("part");
+        parts = Math.max(1, tag.getInt("parts"));
+        stones = java.util.Arrays.stream(tag.getLongArray("stones")).mapToObj(BlockPos::of).toList();
         state = null;                                                                  // rebuilt lazily from the fields above
     }
 }

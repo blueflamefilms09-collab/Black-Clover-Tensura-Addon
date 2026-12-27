@@ -63,6 +63,7 @@ final class WeaponUpgrade {
         UpgradeSpec spec;
         ResourceLocation veinsTex;
         final List<Orbit> orbits = new ArrayList<>();
+        HourglassSand sand;                                                      // its layers 3 and up are the slices of sand, not turning groups
         WeaponRenderer.Mesh lod, lodDark;
     }
 
@@ -233,6 +234,10 @@ final class WeaponUpgrade {
         if (d == null) return;
         VfxQuality q = PerfSettings.vfxQuality();
         UpgradeSpec s = d.spec;
+        if (d.sand != null) {
+            d.sand.draw(d.orbits, mesh, pose.last(), buffers, light, overlay, time, q != VfxQuality.LOW);
+            return;
+        }
         if (!d.orbits.isEmpty()) {
             float turn = s == null || UpgradeConfig.orbits() && s.idles("orbit_parts") ? time : 0f;      // ART-2: a plain mesh with `orbit` lines (no upgrade spec) always turns                  // off: the groups stand still at their start angle
             float k =com.newuniverse.nusmp.client.relics.item.VariantRules.pulse(time, mesh.glowSpeed, mesh.glowMin, mesh.glowMax, 1f);

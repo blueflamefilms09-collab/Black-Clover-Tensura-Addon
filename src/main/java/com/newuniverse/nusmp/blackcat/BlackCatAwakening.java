@@ -73,6 +73,13 @@ public final class BlackCatAwakening {
         return skills == null ? null : skills.getSkill(BlackCatSkills.BLACK_THUNDER.getId()).orElse(null);
     }
 
+    /** 7.57.0: does this player's own rank bring this Black Cat skill? */
+    public static boolean brings(ServerPlayer p, net.minecraft.resources.ResourceLocation id) {
+        int rank = BlackCat.rankOf(p);
+        if (BlackCatSkills.BLACK_THUNDER.getId().equals(id)) return BlackCatRules.step(rank) == 3;
+        return BlackCatSkills.ARTS.stream().anyMatch(a -> a.skill().getId().equals(id) && rank >= a.rank());
+    }
+
     /** The skills follow the race: each rank has its own and those before it, everyone else none. */
     static void reconcile(ServerPlayer p) {
         try {
@@ -128,7 +135,7 @@ public final class BlackCatAwakening {
         AttributeInstance speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.addOrUpdateTransientModifier(new AttributeModifier(SPEED, c.awakeningSpeed, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         arcs(p);
-        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), VfxShape.BLACK_THUNDER_BURST, p.position(), p.position().add(Vec3.directionFromRotation(0, p.getYRot())), VIOLET, 36, 1.0F);
+        if (c.awakeningCustomLook) VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.BLACK_THUNDER_BURST, p, p.position().add(Vec3.directionFromRotation(0, p.getYRot())), VIOLET, 80, 1.0F);
         sound(p, 1.4F);
     }
 

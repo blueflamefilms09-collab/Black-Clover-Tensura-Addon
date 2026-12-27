@@ -18,9 +18,9 @@ public final class DepthConfig {
     public static final ModConfigSpec.BooleanValue THREAT_MATCH;         // 7.27.0: Threat Match (ThreatMatchEvents)
     public static final ModConfigSpec.DoubleValue MATCH_SHARE, MATCH_HEALTH_CAP, MATCH_DAMAGE_SHARE, MATCH_DAMAGE_CAP, MATCH_DROP_SHARE, MATCH_GUARD_EP, MATCH_EP_PER_FLOOR;
 
-    public static final ModConfigSpec.BooleanValue GUARANTEED_SQUADS, ELITES, EARNED_STAIRS, NO_FLIGHT, OVERSTAY;   // 7.34.0: no skipping (goal.DungeonGoals, goal.DungeonFlight, lockdown.GuaranteedSquads, FloorElite)
+    public static final ModConfigSpec.BooleanValue GUARANTEED_SQUADS, ELITES, KEY_EVERY_FLOOR, EARNED_STAIRS, NO_FLIGHT, OVERSTAY;   // 7.34.0: no skipping (goal.DungeonGoals, goal.DungeonFlight, lockdown.GuaranteedSquads, FloorElite)
     public static final ModConfigSpec.DoubleValue ELITE_HEALTH, ELITE_DAMAGE;
-    public static final ModConfigSpec.IntValue STAIRS_MINUTES, OVERSTAY_MAX;
+    public static final ModConfigSpec.IntValue STAIRS_MINUTES, KEY_MOVES, OVERSTAY_MAX;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -94,6 +94,10 @@ public final class DepthConfig {
                 .define("earnedStairs", true);
         STAIRS_MINUTES = b.comment("Sealed stairs open by themselves after the party has spent this many minutes on the floor.")
                 .defineInRange("stairsOpenAfterMinutes", 10, 1, 120);
+        KEY_EVERY_FLOOR = b.comment("Every floor with sealed stairs asks for its Floor Key, on top of the floor's other goal. false = the key is one of the four goals a floor may ask for, as before.")
+                .define("keyOnEveryFloor", true);
+        KEY_MOVES = b.comment("The Floor Key moves to another room after this many minutes (never while somebody stands within 16 blocks of it). 0 = it stays where it is, as before.")
+                .defineInRange("keyMovesEveryMinutes", 2, 0, 60);
         NO_FLIGHT = b.comment("Players cannot fly in the Mega-Dungeon (creative and spectator can). false = flying is allowed, as before. The game rule animeMultiverseDungeonNoFlight must be on too.")
                 .define("noFlight", true);
         OVERSTAY = b.comment("The Overstay Boss: a party that stays too long on one floor (1 to 100) is warned twice and then hunted by the Juggernaut. false = nobody comes. The game rule animeMultiverseOverstayMinutes sets the minutes (0 = off).")

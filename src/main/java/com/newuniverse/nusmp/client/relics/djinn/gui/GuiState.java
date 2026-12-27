@@ -15,6 +15,12 @@ public final class GuiState {
     /** The Maso lockout and the Extreme Magic cooldown, ticks left and the longest they run. */
     public float lockLeft, lockMax = 6000f, coolLeft, coolMax = 12000f;
     public boolean dark;
+    /** The Djinn is lent by its owner (a household member): it goes no further than its weapon. */
+    public boolean lent;
+    /** Draw the bars as they were before they had names (config style UNNAMED_BARS). */
+    public boolean unnamedBars;
+    /** What the "next phase" key is called on this keyboard. */
+    public String key = "J";
     /** 1 right after an Extreme Magic strikes, fading to 0. */
     public float pulse;
     /** Ticks since the panel was first shown for this Djinn (the summon intro); big when over. */

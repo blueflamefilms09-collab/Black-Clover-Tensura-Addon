@@ -80,6 +80,10 @@ class KiBlastMathTest {
         assertEquals(VfxShape.CAT_SOVEREIGN_STRIKE.ordinal() + 1, VfxShape.FOLLOWER_FX.ordinal(), "the follower effects are appended after the Black Cat shapes");
         assertEquals(VfxShape.FOLLOWER_FX.ordinal() + 1, VfxShape.BLUE_ROSE_PARADISE.ordinal(), "the 3D Briar spells follow the follower effects");
         assertEquals(VfxShape.BLUE_ROSE_PARADISE.ordinal() + 23, VfxShape.MIX_BEAM.ordinal(), "the mixed magics follow the 23 Briar shapes");
+        assertEquals(VfxShape.MIX_RAIN.ordinal() + 1, VfxShape.GRIMOIRE_ARRIVAL.ordinal(), "the grimoire of light (7.56.0) follows the mixed magics");
+        assertEquals(VfxShape.GRIMOIRE_ARRIVAL.ordinal() + 1, VfxShape.ONE_FOR_ALL.ordinal(), "One For All follows them");
+        assertEquals(VfxShape.ONE_FOR_ALL.ordinal() + 1, VfxShape.HALF_COLD_HALF_HOT.ordinal(), "Half-Cold Half-Hot follows it");
+        assertEquals(VfxShape.HALF_COLD_HALF_HOT.ordinal() + 1, VfxShape.THUNDER_GLOVES.ordinal(), "the Thunder God's gloves and boots follow it");
         assertEquals(VfxShape.THUNDER_BOOTS.ordinal() + 4, VfxShape.SEAL_BOX.ordinal(), "the four closed seals follow the gloves and boots");
         assertEquals(VfxShape.SEAL_BOX.ordinal() + 15, VfxShape.STORM_FX3.ordinal(), "Sand, Mist, Magma, Explosion and Storm Magic follow the seals");
         assertEquals(VfxShape.STORM_FX3, v[v.length - 1], "and they are the last ones");

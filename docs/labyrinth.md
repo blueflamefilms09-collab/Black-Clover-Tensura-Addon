@@ -70,6 +70,8 @@ Why one config file for it: `anime_multiverse/labyrinth-dnd-server.toml` holds e
 
 ## The Mega-Dungeon (1.54.0) and its two roads (1.55.0)
 
+**Since 7.64.0 it is one road** (`floors.oneRoad`, default true): floors 1 to 200, both Hub gates lead to it, no lock. `Sector.family()` (holy or abyssal, from the floor's theme) decides the monsters, boss, hazards and music; `Sector.polarity` is only the road. What follows describes the two roads, which `floors.oneRoad = false` brings back.
+
 The Spire above stays registered, but the default dungeon is now ONE persistent dimension, `anime_multiverse:mega_dungeon`, built from vanilla blocks as a tightly packed tabletop-style layout of sectors that grows when a sector's Labyrinth Guardian is cleared. 1.55.0 puts Floor 0 (a safe, buildable Sanctuary Hub, its own dimension `anime_multiverse:sanctuary`) in front of it and splits the growth into two roads: Holy floors +1, +2 ... and Abyssal floors -1, -2 ..., with a Directional Lock once a road is chosen. Where to read:
 
 | What | Document |

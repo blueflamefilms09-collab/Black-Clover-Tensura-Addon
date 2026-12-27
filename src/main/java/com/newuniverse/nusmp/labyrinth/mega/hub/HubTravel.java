@@ -129,7 +129,7 @@ public final class HubTravel {
             leaveToOverworld(p);
             return true;
         }
-        Polarity road = HubLayout.polarityOf(kind);
+        Polarity road = com.newuniverse.nusmp.labyrinth.mega.OneRoad.road(HubLayout.polarityOf(kind));     // one road: both gates lead to it
         if (!MegaDungeon.mayEnter(p, road)) return false;                // the lock says why
         return MegaDungeon.enterChain(p, road);
     }

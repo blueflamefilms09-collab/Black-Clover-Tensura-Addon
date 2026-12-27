@@ -53,7 +53,7 @@ Asked for by the owner on 2026-12-24.
   royalty 70/24/6/0, noble 45/34/16/5, commoner 25/38/27/10, peasant 8/24/40/28, devil books 30/18/22/30. A four-leaf-rank book is never worse than handled. Looks only, no power.
 - **NEW:** the air round a book goes by rank and never covers it (a test checks that). Three leaves: three faint stars, open book only. Four-leaf rank (four-leaf, two spades, two hearts, five-sided diamond, legend):
   eight circling stars open, four at the hip. Five-leaf rank (five-leaf, three spades, black magic): a wreath of dark smoke. Stars wear three tones of the magic's own colour and use the star of the Shishou weapon.
-- **NEW:** client setting `visual.openGrimoireSize` (0.25 to 1.0, default 0.5): the open book is half as big. 1.0 = the size of slice 2. The book at the hip keeps its size.
+- **NEW:** client setting `visual.openGrimoireSize` (0.25 to 1.0, default 0.5): the open book is half as big. 1.0 = the size of slice 2. The book at the hip keeps its size. **7.57.1 (owner: "tiny"): the setting is now `visual.grimoireOpenSize`, default 1.0 = the normal size.**
 - **REPLACED:** the spell circle behind every open book: only sealing, time and curse-warding magic keep it. The magic signs that drifted out of the open pages: now the stars. The five-leaf emblem: five separate leaves
   on pale ground. The stems of the three-, four- and five-leaf emblems now grow out of the leaves.
 - **KEPT:** page turning, opening and closing, Julius's drum, the named characters' books as they were drawn, Time Magic effects.
@@ -609,3 +609,8 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
   - Ice: a row of fangs / Cage of Infinite Hail / Ice Funeral, a ball of needles that shatters. Plant (Mimosa Vermillion): vines with a bud that opens and fires / a garden of big flowers / one giant flower that closes and opens. Steel (Klaus Lunettes): the turning lance / a riveted castle wall / a steel coffin. Smoke (Lotus Whomalt): a rolling arm of smoke / Smoke Prison / Smoke Binding Cross Prison. Snow (Fragil Tormenta, Neige): a wave of snow / Miniature Garden with little snowmen / Snow Lime Rock. English wiki texts and pictures were studied, none are in the repo.
   - Most faces first / next / rest: Ice 1281/675/555, Plant 2178/986/826, Steel 2088/1264/976, Smoke 1824/944/784, Snow 2268/1198/982.
   - Hook up: Ice, Plant, Smoke, Snow have shapes of their own (`ICE_FX1-3` ...); Steel shares EARTHFAM_* with Earth, Mineral, Rock, Red Ochre, Sandstone and Stone and needs shapes of its own (as `ElementFlow` does).
+
+## Slice 46: main line 7.64.0 merged into this lane (owner 2026-12-27: "Push everything you have so far into the main chat.")
+- For the main chat: everything of slices 37 to 45 is in this branch on top of f18e7cce8 (7.64.0), so taking it over needs no conflict work. Version and CHANGELOG are the main line's, untouched.
+- Conflicts, both sides kept: `VfxShape` (the main line's three shapes first, then THUNDER_GLOVES .. STORM_FX3), `VfxManager`, `FlowDraw.put`, `KiBlastMathTest`, SMOKE_EXPECT (+ `magic.seal_colors`, `magic.element_flow`).
+- Ice, Plant, Steel, Smoke and Snow: the owner said "Put all five in" the same day; they are still drafts here and come with the next slice.

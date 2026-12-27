@@ -1149,16 +1149,16 @@
  },
  "vassal_book": {
   "tp_left": {
-   "arm": 0.161,
+   "arm": 0.157,
    "body": 0.0,
-   "extra": 0.195,
-   "float": 0.012
+   "extra": 0.172,
+   "float": 0.055
   },
   "tp_right": {
-   "arm": 0.251,
+   "arm": 0.18,
    "body": 0.0,
-   "extra": 0.2,
-   "float": 0.007
+   "extra": 0.0,
+   "float": 0.04
   }
  },
  "vassal_book__animal_needle_book": {
@@ -1169,10 +1169,10 @@
    "float": 0.044
   },
   "tp_right": {
-   "arm": 0.094,
+   "arm": 0.169,
    "body": 0.0,
-   "extra": 0.193,
-   "float": 0.03
+   "extra": 0.2,
+   "float": 0.029
   }
  },
  "vassal_book__library_tome": {
@@ -1183,10 +1183,10 @@
    "float": 0.029
   },
   "tp_right": {
-   "arm": 0.167,
+   "arm": 0.324,
    "body": 0.0,
-   "extra": 0.129,
-   "float": 0.021
+   "extra": 0.136,
+   "float": 0.02
   }
  },
  "vassal_book__pipe_book": {
@@ -1197,10 +1197,10 @@
    "float": 0.011
   },
   "tp_right": {
-   "arm": 0.282,
+   "arm": 0.189,
    "body": 0.0,
-   "extra": 0.121,
-   "float": 0.009
+   "extra": 0.119,
+   "float": 0.01
   }
  },
  "vassal_book__revised_edition": {
@@ -1211,10 +1211,10 @@
    "float": 0.021
   },
   "tp_right": {
-   "arm": 0.138,
+   "arm": 0.182,
    "body": 0.0,
-   "extra": 0.123,
-   "float": 0.008
+   "extra": 0.125,
+   "float": 0.005
   }
  },
  "vassal_carriage": {
@@ -1387,16 +1387,16 @@
  },
  "vassal_fan": {
   "tp_left": {
-   "arm": 0.239,
+   "arm": 0.159,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.02
+   "float": 0.007
   },
   "tp_right": {
-   "arm": 0.239,
+   "arm": 0.159,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.02
+   "float": 0.007
   }
  },
  "vassal_hammer": {

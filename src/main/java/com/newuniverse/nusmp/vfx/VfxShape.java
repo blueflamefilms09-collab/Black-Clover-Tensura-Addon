@@ -611,7 +611,16 @@ public enum VfxShape {
     BLOOM_THICKET, BLOOM_SCENT, BLOOM_WHIRL, BLOOM_HEAL, BLOOM_SPEAR, BLOOM_TREE, BLOOM_ROSES, BLOOM_QUEEN, BLOOM_SEED, BLOOM_GRAB, BLOOM_STAR_THORN, BLOOM_LAND,
     // ---- a wizard's own spells and mixed magics as 3D bodies, appended after BLOOM_LAND, drawn by vfx.client.layer.BornMagicLayer: like BORN_BEAM .. BORN_RAIN, and the seed also carries both magics (MixParts). Looks only.
     MIX_BEAM, MIX_NOVA, MIX_WAVE, MIX_RAIN,
-    // ---- Thunder God's Gloves and Boots worn on the followed body (docs/owner/grimoires/LANE_NOTES.md), appended after MIX_RAIN, drawn by vfx.client.layer.LightningFxLayer. visual.flowingMagic = false plays LIGHTNINGFX_ZONE for the gloves and nothing for the boots, as before.
+    // ---- 7.56.0: the grimoire that comes from the tower's shelf, made of light, appended after MIX_RAIN, drawn by vfx.client.layer.GrimoireArrivalLayer. followEntity = the player, to = the shelf, power = 1 + the cover's place.
+    GRIMOIRE_ARRIVAL,
+
+    // ---- One For All (docs/owner/mha/one_for_all), appended after NEW_ORDER, drawn by vfx.client.layer.OfaLayer: the seed is the phase (skill.ofa.OfaRules.FX_*). Looks only.
+    ONE_FOR_ALL,
+
+    // ---- Half-Cold Half-Hot (docs/owner/mha/half_cold_half_hot), drawn by vfx.client.layer.HchhLayer: the seed is the phase (skill.hchh.HeatRules.FX_*). Looks only.
+    HALF_COLD_HALF_HOT,
+
+    // ---- Thunder God's Gloves and Boots worn on the followed body (docs/owner/grimoires/LANE_NOTES.md), appended after HALF_COLD_HALF_HOT, drawn by vfx.client.layer.LightningFxLayer. visual.flowingMagic = false plays LIGHTNINGFX_ZONE for the gloves and nothing for the boots, as before.
     THUNDER_GLOVES, THUNDER_BOOTS,
     // ---- Sealing Magic that closes something in, appended after THUNDER_BOOTS, drawn by vfx.client.layer.ArcaneSpellLayer: Trinity Seal as three boxes crushed to a point (the blow at tick 24), the Sealing Barrier as a chained orb
     // (worn), Seal as an orb, Grand Seal as a box. from = the middle of the target, to = the ground under it; power 1 = as tall as a player; the colour is one of seal.SealTint. visual.flowingMagic = false plays SEAL_TRINITY / SEAL_CHAINS as before.

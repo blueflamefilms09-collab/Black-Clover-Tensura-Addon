@@ -118,6 +118,17 @@ public final class AlignmentRules {
         return true;
     }
 
+    /**
+     * The two roads become one: the depth of the old Abyssal road counts on it, and nobody is locked any more. True when it changed something (the second call never does). The old Abyssal depth
+     * stays written down.
+     */
+    public static boolean joinRoads(PlayerDungeonAlignment s) {
+        boolean changed = s.raiseDeepest(Polarity.HOLY, s.deepestAbyssal());
+        if (s.locked()) { s.unlock(); changed = true; }
+        if (s.chosen() == Polarity.ABYSSAL) { s.choose(Polarity.HOLY); changed = true; }
+        return changed;
+    }
+
     /** Operator or new world: forgets everything (no road, open, nothing reached). */
     public static void reset(PlayerDungeonAlignment s) { s.clear(); }
 

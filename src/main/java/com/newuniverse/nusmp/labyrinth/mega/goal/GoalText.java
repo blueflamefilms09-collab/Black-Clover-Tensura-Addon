@@ -21,6 +21,7 @@ public final class GoalText {
     public static final String SEALED = put("sealed", "Sealed: %1$s (%2$s, %3$s blocks). Opens by itself in %4$s min.");
     public static final String HUNT = put("hunt", "defeat the Marked elite");
     public static final String KEY = put("key", "find the Floor Key");
+    public static final String KEY_MOVED = put("key.moved", "The Floor Key slips away to another room.");
     public static final String HOLD = put("hold", "hold the marked room for %s more seconds");
     public static final String SQUADS = put("squads", "beat monster squads (%1$s of %2$s)");
     public static final String HOLDING = put("holding", "Holding the room: %s seconds left");

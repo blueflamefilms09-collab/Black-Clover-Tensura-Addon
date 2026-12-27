@@ -65,7 +65,7 @@ public final class MechanicsDirector {
             boolean big = Math.min(r.box.getXSpan(), r.box.getZSpan()) >= 9;
             rooms.add(new Planner.RoomInfo(r.id, r.kind.folder(), eligibleKind(r) && big));
         }
-        return new Planner.FloorInfo(s.firstFloor(), s.polarity, s.theme.id(), s.seed, s.isBossFloor(), arena, rooms);
+        return new Planner.FloorInfo(s.firstFloor(), s.family(), s.theme.id(), s.seed, s.isBossFloor(), arena, rooms);
     }
 
     /** The (cached) plan of a sector; empty when the library is not loaded. */

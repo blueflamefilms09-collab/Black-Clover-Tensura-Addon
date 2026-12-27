@@ -160,4 +160,10 @@ class DepthRulesTest {
         assertEquals(-1, DepthRules.softest(List.of()));
         assertEquals(0.0, DepthRules.softness(-4.0, -1.0), 1e-9);
     }
+
+    /** A mob that has never called, sped up or switched may do so at once: the old start value overflowed and blocked all three for good. */
+    @Test
+    void neverIsLongAgo() {
+        for (long now : new long[]{0L, 24_000L, 5_000_000_000L}) assertTrue(now - DepthRules.NEVER > 200L, "at " + now);
+    }
 }

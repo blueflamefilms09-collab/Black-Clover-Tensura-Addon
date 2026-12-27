@@ -1,0 +1,15 @@
+{
+  "message.anime_multiverse.mega.system.floor.family.holy": "A HOLY FLOOR: the way on climbs UP",
+  "message.anime_multiverse.mega.system.floor.family.abyssal": "AN ABYSSAL FLOOR: the way on climbs UP",
+  "message.anime_multiverse.mega.mfl.one_road": "The two roads have become one, and your depth was kept. Enter the dungeon through any gate of the Sanctuary.",
+  "message.anime_multiverse.mega.mfl.cmd.here.family": "Family: %s. The dungeon has %s.",
+  "message.anime_multiverse.mega.mfl.cmd.family.no": "Stand on a floor of the Mega-Dungeon and say holy or abyssal.",
+  "message.anime_multiverse.mega.mfl.cmd.family.ok": "Floor %s is of the %s family now.",
+  "advancement.anime_multiverse.dungeon.mega_one_road.title": "Two Roads, One Stair",
+  "advancement.anime_multiverse.dungeon.mega_one_road.desc": "\"Holy, unholy, who cares? It is all just the next floor, and I am not stopping!\" - Asta. Clear a holy floor and an abyssal floor.",
+  "advancement.anime_multiverse.dungeon.mega_holy.title": "Into the Light",
+  "advancement.anime_multiverse.dungeon.mega_holy.desc": "Clear a holy floor of the Mega-Dungeon.",
+  "advancement.anime_multiverse.dungeon.mega_abyssal.title": "Into the Dark",
+  "advancement.anime_multiverse.dungeon.mega_abyssal.desc": "Clear an abyssal floor of the Mega-Dungeon.",
+  "advancement.anime_multiverse.dungeon.mega_hub.desc": "Arrive in the Sanctuary Hub: a safe place to build, and the start of the dungeon."
+}

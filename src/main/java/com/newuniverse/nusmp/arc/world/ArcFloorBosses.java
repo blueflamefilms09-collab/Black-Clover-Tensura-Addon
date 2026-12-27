@@ -99,13 +99,13 @@ public final class ArcFloorBosses {
             MinecraftServer server = sl.getServer();
             if (server == null || sector == null || !ArcConfig.floorBosses()) return null;
             int floor = sector.lastFloor();
-            List<ArcCharacter> standing = ArcRoster.floorBosses(floor, sector.polarity);
+            List<ArcCharacter> standing = ArcRoster.floorBosses(floor, sector.family());
             if (!ArcConfig.tierBosses() || com.newuniverse.nusmp.arc.tier.TierBoss.liveCount() >= ArcConfig.tierBossMax()) {   // 3.33.0: the Tier List switch and cap
                 standing = standing.stream().filter(x -> x.saga() != com.newuniverse.nusmp.arc.ArcSaga.TIER_LIST).toList();
             }
             if (standing.isEmpty()) return null;
             List<ServerPlayer> party = partyNear(sl, altar);
-            FloorBossChoice.Request req = new FloorBossChoice.Request(MegaData.get(server).seed, sector.id, floor, sector.polarity,
+            FloorBossChoice.Request req = new FloorBossChoice.Request(MegaData.get(server).seed, sector.id, floor, sector.family(),
                     sector.theme == null ? "" : sector.theme.id(), ArcConfig.floorBossChance(), true, standing, c -> ArcStory.gateOpen(party, c));
             ArcCharacter c = FloorBossChoice.choose(req);
             if (c == null) return null;

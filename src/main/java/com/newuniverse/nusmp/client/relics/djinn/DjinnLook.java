@@ -5,6 +5,8 @@ package com.newuniverse.nusmp.client.relics.djinn;
  * (the shared rig it had first, its own unique look, the Dark Djinn look), the colour maths of the dark variants, the per-Djinn motion and
  * particle tables, and how many particles a tick's share of a rate spawns.
  *
+ * <p>{@link #NEW} {@code djinn/n_<id>/} (tools/relics/djinn_blocky.py) is the remade blocky armour; a light Djinn that has one wears it, unless {@code djinnLookClassic} is on.
+ *
  * <p>Three mesh sets exist per Djinn: {@link #BASE} {@code djinn/<id>/} (the old shared rig, kept as the fallback), {@link #UNIQUE}
  * {@code djinn/u_<id>/} and {@link #DARK} {@code djinn/d_<id>/}. A Djinn is drawn from ONE set: the first of the preferred chain whose marker piece
  * exists, so a piece a set leaves out on purpose (Baal has no halo, Sitri no tail) is never filled in from an older set.
@@ -12,7 +14,7 @@ package com.newuniverse.nusmp.client.relics.djinn;
 public final class DjinnLook {
     private DjinnLook() {}
 
-    public static final int BASE = 0, UNIQUE = 1, DARK = 2, BONE = 3;
+    public static final int BASE = 0, UNIQUE = 1, DARK = 2, BONE = 3, NEW = 4, KINDS = 5;
 
     private static final int[] CHAIN_DARK = {DARK, UNIQUE, BASE}, CHAIN_LIGHT = {UNIQUE, BASE};
     /** 4.24.1: the same chains with the white bone-dragon set ({@link #BONE}, the canon Belial) tried first. */
@@ -40,11 +42,11 @@ public final class DjinnLook {
     public static final String MARKER_PIECE = "chest";
 
     /** The mesh directory under assets/anime_multiverse/djinn/. */
-    public static String dir(String id, int kind) { return kind == DARK ? "d_" + id : kind == UNIQUE ? "u_" + id : kind == BONE ? id + "_bone" : id; }
+    public static String dir(String id, int kind) { return kind == DARK ? "d_" + id : kind == UNIQUE ? "u_" + id : kind == BONE ? id + "_bone" : kind == NEW ? "n_" + id : id; }
 
     /** The armour skin (and with {@code glow} its additive twin) of a set: textures/entity/djinn/&lt;id&gt;[_u|_d]_armor[_glow].png. */
     public static String skinPath(String id, int kind, boolean glow) {
-        return "textures/entity/djinn/" + id + (kind == DARK ? "_d" : kind == UNIQUE ? "_u" : kind == BONE ? "_bone" : "") + "_armor" + (glow ? "_glow" : "") + ".png";
+        return "textures/entity/djinn/" + id + (kind == DARK ? "_d" : kind == UNIQUE ? "_u" : kind == BONE ? "_bone" : kind == NEW ? "_n" : "") + "_armor" + (glow ? "_glow" : "") + ".png";
     }
 
     /** The additive body-art overlay: the dark one, the Djinn's own pattern, or (the first look) the shared rune. */

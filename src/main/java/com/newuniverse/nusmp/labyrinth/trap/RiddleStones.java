@@ -21,7 +21,7 @@ final class RiddleStones {
         for (BlockPos p : BlockPos.betweenClosed(lo, hi)) {
             if (!level.getBlockState(p).is(TrapRegistry.RIDDLE_STONE.get())) continue;
             BlockEntity be = level.getBlockEntity(p);
-            if (!(be instanceof RiddleStoneBlockEntity r)) continue;
+            if (!(be instanceof RiddleStoneBlockEntity r) || r.answers() != null) continue;       // an answer stone of another room is no puzzle
             double d = p.distSqr(from);
             if (d < bestD) {
                 bestD = d;

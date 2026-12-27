@@ -70,7 +70,7 @@ public final class BlackCatArts {
         return c.enabled && c.raceSkills ? BlackCat.rankOf(p) : 0;
     }
 
-    /** Has the player's rank this skill, and is its own game rule (animeMultiverseUse...) on? */
+    /** Has the player's rank this skill, and is the skill allowed on the server? */
     private static boolean has(ServerPlayer p, DeferredHolder<ManasSkill, BlackCatArtSkill> skill) {
         int rank = rank(p);
         return rank > 0 && BlackCatSkills.ARTS.stream().anyMatch(a -> a.skill() == skill && rank >= a.rank()) && NUGameRules.skillOn(p.level(), skill.getId());

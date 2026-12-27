@@ -20,6 +20,7 @@ import java.util.UUID;
 /**
  * {@code /multiverse djinn ...}. Players: {@code status}, {@code bind [main|off|slot <n>] [djinn]} (1.101.0), {@code release}, {@code share <player>}, {@code unshare <player>}, {@code accept},
  * {@code leave}. Admins (permission 2): {@code status <player>}, {@code ledger}, {@code grant <player> <djinn> [bind]}, {@code reset <djinn>},
+ * {@code trust <player> <0-100>}, {@code assim <player> <0-100>}, {@code cooldowns clear <player>} (the Lesser, Extreme and Full Equip waits),
  * {@code phase <0-4>} (the phase for yourself, no price), {@code dark <on|off> [player]} (the Dark Djinn, no price). Attach with {@code DjinnCommand.addTo(root)} on the {@code multiverse} node.
  */
 public final class DjinnCommand {
@@ -81,6 +82,31 @@ public final class DjinnCommand {
                     ServerPlayer t = EntityArgument.getPlayer(ctx, "player");
                     return ok(ctx, t.getName().getString() + ": " + DjinnEngine.repair(t));
                 })))
+                .then(Commands.literal("trust").requires(DjinnCommand::admin).then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("value", IntegerArgumentType.integer(0, 100)).executes(ctx -> {
+                            ServerPlayer t = EntityArgument.getPlayer(ctx, "player");
+                            DjinnState s = DjinnState.of(t);
+                            if (!s.owns()) return fail(ctx, t.getName().getString() + " owns no Djinn.");
+                            s.setTrust(IntegerArgumentType.getInteger(ctx, "value"));
+                            return ok(ctx, t.getName().getString() + ": trust " + s.trust() + ".");
+                        }))))
+                .then(Commands.literal("assim").requires(DjinnCommand::admin).then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("value", IntegerArgumentType.integer(0, 100)).executes(ctx -> {
+                            ServerPlayer t = EntityArgument.getPlayer(ctx, "player");
+                            DjinnState s = DjinnState.of(t);
+                            if (s.active() == null) return fail(ctx, t.getName().getString() + " carries no Djinn.");
+                            s.setAssimilation(IntegerArgumentType.getInteger(ctx, "value"));
+                            return ok(ctx, t.getName().getString() + ": assimilation " + (int) s.assimilation() + ".");
+                        }))))
+                .then(Commands.literal("cooldowns").requires(DjinnCommand::admin).then(Commands.literal("clear")
+                        .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
+                            ServerPlayer t = EntityArgument.getPlayer(ctx, "player");
+                            DjinnState s = DjinnState.of(t);
+                            s.setLesserReadyAt(0);
+                            s.setExtremeReadyAt(0);
+                            s.setLockoutUntil(0);
+                            return ok(ctx, t.getName().getString() + ": every Djinn wait is cleared.");
+                        }))))
                 .then(Commands.literal("dark").requires(DjinnCommand::admin)
                         .then(Commands.literal("on").executes(ctx -> dark(ctx, ctx.getSource().getPlayerOrException(), true))
                                 .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> dark(ctx, EntityArgument.getPlayer(ctx, "player"), true))))

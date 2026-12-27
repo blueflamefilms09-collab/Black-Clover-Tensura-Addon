@@ -49,6 +49,6 @@ public final class ClientAlignment {
     /** Is the road closed to this player? The same question as {@code AlignmentRules.mayEnter}, answered from the last packet (free before the first one). */
     public static boolean mayEnter(Polarity road) {
         Snapshot s = current;
-        return AlignmentRules.mayEnter(s.chosen(), s.locked(), road, true);
+        return com.newuniverse.nusmp.labyrinth.mega.OneRoad.on() || AlignmentRules.mayEnter(s.chosen(), s.locked(), road, true);
     }
 }

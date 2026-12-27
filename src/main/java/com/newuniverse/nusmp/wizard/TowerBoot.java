@@ -71,6 +71,8 @@ public final class TowerBoot {
                 if (book.isEmpty() || GrimoirePages.magicOf(book.get()) != r.primary() || wish != null && r.primary() != wish) return Result.fail("the road " + road.id() + " gave another magic");
                 if (!WizardSystem.alreadyChosen(p) || WizardSystem.force(p, Road.FATE, null, 0) == null) return Result.fail("a second grimoire was not refused");
             }
+            String shut = shutRoads(p, level);
+            if (shut != null) return Result.fail(shut);
             if (!MultiverseConfig.get(MultiverseConfig.TOWER_FATE_GIFT)) return Result.ok("the three roads end with a grimoire; gifts skipped: tower.fate.gift is off");
             double mastery = Heritage.socialMastery(p), ep = Heritage.epGain(p);
             var book = GrimoirePages.grimoireOf(p).orElseThrow();
@@ -87,6 +89,24 @@ public final class TowerBoot {
             return Result.ok("the three roads end with a grimoire, a second one is refused, and the three gifts do what they say");
         } finally {
             wipe(p);
+        }
+    }
+
+    /** 7.57.0: a road an admin shut is refused by the server, whatever the screen sends. The settings are put back (and never written to the file here). */
+    private static String shutRoads(ServerPlayer p, ServerLevel level) {
+        var road = MultiverseConfig.TOWER_ROAD_FATE;
+        boolean was = MultiverseConfig.get(road), full = MultiverseConfig.get(MultiverseConfig.TOWER_ROAD_FULL);
+        try {
+            road.set(false);
+            MultiverseConfig.TOWER_ROAD_FULL.set(true);
+            wipe(p);
+            WizardSystem.openRoads(p, p.position());
+            WizardSystem.choose(p, Road.FATE.ordinal(), "");
+            return WizardSystem.coming(p) ? "a road that is shut gave a grimoire" : null;
+        } finally {
+            road.set(was);
+            MultiverseConfig.TOWER_ROAD_FULL.set(full);
+            WizardSystem.arrive(p, TowerChoice.withLeaves(TowerChoice.result(null, MagicFlavors.pool(), RandomSource.create(7L)), 3), com.newuniverse.nusmp.blackclover.GrimoireCover.THREE_LEAF, null);
         }
     }
 

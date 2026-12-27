@@ -93,8 +93,8 @@ public final class CastAnimClient {
 
     private static GeoAnim.Clip clip(GeoAnim a, String name) { return a == null || name == null ? null : a.clip(name); }
 
-    /** The pose of one clip at an age: [bone 0 body, 1 left arm, 2 right arm, 3 left leg, 4 right leg][x, y, z rotation in radians, position y in pixels]. */
-    private static final String[] BONES = {"body", "left_arm", "right_arm", "left_leg", "right_leg"};
+    /** The pose of one clip at an age: [bone 0 body, 1 left arm, 2 right arm, 3 left leg, 4 right leg, 5 head][x, y, z rotation in radians, position y in pixels]. */
+    private static final String[] BONES = {"body", "left_arm", "right_arm", "left_leg", "right_leg", "head"};
 
     private static float[][] sample(GeoAnim.Clip c, float ticksSince) {
         float[][] out = new float[BONES.length][4];
@@ -158,6 +158,7 @@ public final class CastAnimClient {
         // Body parts are separate roots in vanilla's player model, so rotating the torso alone creates visible gaps at the joints.
         m.leftLeg.xRot += v[3][0] * w; m.leftLeg.yRot += v[3][1] * w; m.leftLeg.zRot += v[3][2] * w;
         m.rightLeg.xRot += v[4][0] * w; m.rightLeg.yRot += v[4][1] * w; m.rightLeg.zRot += v[4][2] * w;
+        m.head.xRot += v[5][0] * w;                                                     // a headbutt nods on top of the look
         m.rightSleeve.copyFrom(m.rightArm);
         m.leftSleeve.copyFrom(m.leftArm);
         m.rightPants.copyFrom(m.rightLeg);

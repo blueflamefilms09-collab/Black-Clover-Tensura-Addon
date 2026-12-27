@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/say_the_word",
+  "display": {
+    "icon": {
+      "id": "minecraft:blue_ice"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.hchh.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.hchh.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_half_cold_half_hot": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "half_cold_half_hot"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_half_cold_half_hot"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}
