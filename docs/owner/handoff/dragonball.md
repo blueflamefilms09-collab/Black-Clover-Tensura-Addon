@@ -130,7 +130,7 @@ Pre-existing: `gen_advancements.py` stops on `bosses/veldanava_great` (unknown i
 
 ## Slice 3c: race skills
 NEW: 13 passive race skills (`SaiyanTraitSkills`, numbers in `SaiyanTraits`), kept along the branch; 13 advancements `dragonball/step_*`. Setting `traits` in `saiyan_races.toml`. They only work on a Saiyan (test with `/saiyan tree set`, or `/saiyan race on` plus `/skilltest grant`).
-Icons: 32 px, drawn by a script (no image model used). Preview `docs/previews/saiyan_race_skills.png`.
+Icons: repainted after the owner rejected the first set: one own look per Saiyan, framed, 12-frame loops (`tools/saiyan/gen_race_skill_icons.py`, strips in `textures/skill/extra`, listed in `IconStrip.EXTRA`). Original warriors; no image model. Preview `docs/previews/saiyan_race_skills.png`.
 Cost: 13 skill lookups per hit by or on a Saiyan; no tick work, no packets.
 Not checked in a game: that Tensura removes the old branch's skills on a race change.
 TO DO: skills you press; forms by branch; old stages; branch change.
