@@ -1,5 +1,7 @@
 # Lane AVATARS: Creator of Avatars (hand-over text for main)
 
+**Status, 2026-12-27 (paused).** Done: everything the owner asked for in this lane, the redrawn small menu icons included, on top of 7.64.0 (code at 0b91428df). Half done: the checks of 0b91428df (build, smoke, shot were running at the pause; the last full local test run was stopped). Next step: read those three results, look at the new Powers tab and God web pictures, then tell main the final sha.
+
 Branch `claude/lane-avatars`. Brief: `avatars_path/` (OWNER_SPEC.md wins over AVATARS_PATH.md). God of Avatars is NOT built (waits for main's word).
 
 ## Slice 1: records and bodies
