@@ -19,7 +19,7 @@ import java.util.Set;
 
 /** Sand, Mist, Magma, Explosion, Storm and Steel Magic (SAND_FX1 .. STEEL_FX3), drawn by {@link FlowDraw}. visual.flowingMagic off = the general shapes their books borrowed before, sent on from here. */
 public final class ElementFlowLayer extends AbstractVfxLayer {
-    @Override public Set<VfxShape> shapes() { return EnumSet.range(VfxShape.SAND_FX1, VfxShape.STEEL_FX3); }
+    @Override public Set<VfxShape> shapes() { Set<VfxShape> s = EnumSet.range(VfxShape.SAND_FX1, VfxShape.STORM_FX3); s.addAll(EnumSet.range(VfxShape.STEEL_FX1, VfxShape.STEEL_FX3)); return s; }
     @Override public int defaultDuration(VfxShape s) { return s.name().endsWith("1") ? 14 : s.name().endsWith("2") ? 80 : 26; }
     @Override public int defaultColor(VfxShape s) {
         return switch (s) {

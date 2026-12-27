@@ -134,6 +134,7 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `arc.arena` | boss id lower case | a player is carried into a story arena by the Chronicle Sigil: arc/arena/ArcArenaTravel.enter |
 | `party.krena.move` | move id (e.g. `overlord_sword`) | Krena uses one of her own moves: skill/KrenaSkill |
 | `party.dogora.move` | move id (e.g. `peerless_slash`) | Dogora uses one of his own moves: skill/DogoraSkill |
+| `party.cecile.move` | move id (e.g. `twin_meteor`) | Cecile uses one of her own moves: skill/CecileSkill |
 | `mode.entered` | step name (`extra`, `hell`, `heaven`; with threeModes off `trial`, `purgatory`, `abyss`, `hell`) | A player reaches a step of the mode ladder: modeladder/ModeLadder |
 | `mode.hell_level` | `100` | A player reaches Hell level 100: modeladder/ModeLadder |
 | `mega.stairs_earned` | (none) | A player opens a dungeon floor's sealed stairs by its goal (not by waiting): labyrinth/mega/goal/DungeonGoals |

@@ -552,7 +552,7 @@ def _pixels(img, px, out):
 
 
 def finish(item_id, glow=("FFFFFF", 0.12, 0.5, 1.0), header_from=None, smooth=38.0, skin=512, bake=1024, out_mesh=None, out_skin=None,
-           preview=None, write=True, deform=None, extra_meshes=None, budget=QUAD_BUDGET, cage=0.45, uv_weights=None):
+           preview=None, write=True, deform=None, extra_meshes=None, budget=QUAD_BUDGET, cage=0.45, uv_weights=None, glow_samples=None):
     """Joins every object of the scene into the weapon, unwraps it, bakes its skin and glow skin with Cycles and writes the mod's files.
 
     header_from: a mesh file whose `place` line is reused (the weapon keeps its length and grip, so it keeps its place in the hand).
@@ -605,6 +605,8 @@ def finish(item_id, glow=("FFFFFF", 0.12, 0.5, 1.0), header_from=None, smooth=38
     bpy.ops.object.bake(type="COMBINED", **kw)
     for n in nodes:
         n.image = gimg
+    if glow_samples:                                                         # flat light needs few samples
+        sc.cycles.samples = glow_samples
     bpy.ops.object.bake(type="EMIT", **kw)
     atlas = ml.Atlas(skin)
     atlas.img = _pixels(img, bake, skin)

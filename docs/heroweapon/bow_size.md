@@ -47,7 +47,7 @@ Third person = mesh length x 0.9 x factor; first person = mesh length x 0.68 x f
 | `divine_mercy` | relic | 1.200 | 1.08 | **1.35** | 0.82 | **1.02** | x1.25 / x1.25 | 1.200 to 1.200 |
 | `embrasure` | relic | 1.200 | 1.08 | **1.35** | 0.82 | **1.02** | x1.25 / x1.25 | 1.200 to 1.200 |
 | `silver_eagles_galewing_bow` | relic | 1.200 | 1.08 | **1.35** | 0.82 | **1.02** | x1.25 / x1.25 | 1.200 to 1.200 |
-| `spirit_of_boreas` | relic | 1.200 | 1.08 | **1.35** | 0.82 | **1.02** | x1.25 / x1.25 | 1.200 to 1.200 |
+| `spirit_of_euros` | relic | 1.200 | 1.08 | **1.35** | 0.82 | **1.02** | x1.25 / x1.25 | 1.200 to 1.200 |
 | `starforged_aeon_bow` | relic | 1.200 | 1.08 | **1.35** | 0.82 | **1.02** | x1.25 / x1.25 | 1.200 to 1.200 |
 | `the_dragons_spirit` | relic | 1.200 | 1.08 | **1.35** | 0.82 | **1.02** | x1.25 / x1.25 | 1.200 to 1.200 |
 | `the_reaver` | relic | 1.200 | 1.08 | **1.35** | 0.82 | **1.02** | x1.25 / x1.25 | 1.200 to 1.200 |

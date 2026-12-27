@@ -82,7 +82,7 @@ public final class GripState {
         boolean left = ctx == TP_LEFT || ctx == FP_LEFT, fp = ctx >= FP_RIGHT;
         GripMath.Display d = display(ctx);
         float[] t = fp ? GripMath.firstPersonTarget(d, left) : GripMath.handPoint(d, left);
-        float[] grip = fp && firstPerson != null ? firstPerson : this.grip;
+        float[] grip = fp && firstPerson != null ? left ? new float[]{firstPerson[0], firstPerson[1], -firstPerson[2]} : firstPerson : this.grip;      // the left hand holds it mirrored: inward is the other side
         float[] s = GripMath.shift(place, grip, t);
         if (!fp) {
             if (samples != null) makeHold(place);

@@ -78,12 +78,12 @@ final class AvatarJobs {
         else if (far != null) c.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(far, 1, 1));
     }
 
-    private static boolean ripe(BlockState s) {
+    static boolean ripe(BlockState s) {
         return s.getBlock() instanceof CropBlock crop ? crop.isMaxAge(s) : s.getBlock() instanceof NetherWartBlock && s.getValue(NetherWartBlock.AGE) == NetherWartBlock.MAX_AGE;
     }
 
     /** Claims and protections see an ordinary block break by the maker. One seed of the harvest goes back into the ground. */
-    private static boolean harvest(CloneEntity c, ServerLevel level, BlockPos at, BlockState state, ServerPlayer maker) {
+    static boolean harvest(CloneEntity c, ServerLevel level, BlockPos at, BlockState state, ServerPlayer maker) {
         if (!level.mayInteract(maker, at) || NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, at, state, maker)).isCanceled()) return false;
         ItemStack seed = state.getBlock().getCloneItemStack(level, at, state);
         boolean sown = false;

@@ -25,7 +25,7 @@ public final class AvatarPathBoot {
         NeoForge.EVENT_BUS.addListener(AvatarCombat::incoming);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW, AvatarCombat::limit);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) -> {
-            if (e.getServer().getTickCount() % 10 == 0) AvatarLanding.tick(e.getServer());
+            if (e.getServer().getTickCount() % 10 == 0) { AvatarLanding.tick(e.getServer()); AvatarGrudge.tick(e.getServer()); }
             if (e.getServer().getTickCount() % 100 == 0 && AvatarPathConfig.enabled()) {
                 AvatarLanding.awake(e.getServer());
                 AvatarPossession.look(e.getServer());
@@ -38,6 +38,9 @@ public final class AvatarPathBoot {
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> AvatarExtras.drop(e.getEntity()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (!e.isEndConquered()) AvatarExtras.drop(e.getEntity()); });
+        NeoForge.EVENT_BUS.addListener(AvatarCombat::aim);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.OnDatapackSyncEvent e) -> { if (e.getPlayer() == null) AvatarBook.forget(); });
+        AvatarGrudge.register();
         AvatarGod.register();
         AvatarPossession.register();                                     // also before onStopping: everyone is home before bodies are saved
         AvatarFocus.register();                                          // before onStopping: focus ends, then the bodies are saved

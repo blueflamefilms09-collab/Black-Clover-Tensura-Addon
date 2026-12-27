@@ -102,7 +102,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
     public static CompletableFuture<FollowerFxData> file(String id) {
         return FILES.computeIfAbsent(remade ? id : "first " + id, k -> {
             var resources = Minecraft.getInstance().getResourceManager();
-            ResourceLocation at = asset(resources, "follower_fx", id + ".fx.gz");
+            ResourceLocation at = asset(resources, id.startsWith("party_") ? "party_fx" : "follower_fx", id + ".fx.gz");
             return CompletableFuture.supplyAsync(() -> {
                 try (var in = resources.open(at)) {
                     return FollowerFxData.read(in);
@@ -114,7 +114,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         });
     }
 
-    @Override public Set<VfxShape> shapes() { return Set.of(VfxShape.FOLLOWER_FX); }
+    @Override public Set<VfxShape> shapes() { return Set.of(VfxShape.FOLLOWER_FX, VfxShape.PARTY_FX); }
     @Override public int hardVertexCap(VfxShape shape) { return CAP; }
     @Override public int vertexBudget(VfxShape shape) { return CAP; }
     /** What it really drew last (most effects use a third of the cap), or its far ring: 20 pieces of 4 faces. */

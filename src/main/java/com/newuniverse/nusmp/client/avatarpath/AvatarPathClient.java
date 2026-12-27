@@ -30,6 +30,7 @@ public final class AvatarPathClient {
             e.register(MAKE);
             e.register(MENU);
         });
+        AvatarStage.init();
         AvatarPathNet.clientFocus = id -> entity = id;
         AvatarPathNet.clientLook = look -> {
             if (!look.race().isEmpty()) AvatarCloneRenderer.LOOKS.put(look.entity(), look);
@@ -60,13 +61,14 @@ public final class AvatarPathClient {
             entity = -1;
             AvatarCloneRenderer.LOOKS.clear();
             AvatarWardrobe.trim(0);
+            AvatarStage.clear();
             AvatarPuppet.forget(true);
         });
     }
 
     /** A player inside an avatar is drawn as that avatar. */
     private static void drawInside(net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) {
-        if (e.getEntity() instanceof AvatarPuppet) return;
+        if (e.getEntity() instanceof AvatarPuppet || AvatarStage.before) return;
         AvatarPathNet.Look look = AvatarCloneRenderer.LOOKS.get(e.getEntity().getId());
         if (look == null || !AvatarPuppet.usable()) return;
         if (AvatarPuppet.of(e.getEntity(), look).draw(e.getEntity().getScale(), 0, e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight())) e.setCanceled(true);

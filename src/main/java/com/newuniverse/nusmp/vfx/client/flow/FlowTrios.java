@@ -7,7 +7,7 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
  * Which shapes a {@link FlowTrio} draws, how large, and what is done with the ones that last: a chain that holds somebody for eight seconds flies as fast as any other and then stays. Approved by the owner as films first.
  * No Minecraft class is named: the tests run it. Render thread only.
  */
-final class FlowTrios {
+public final class FlowTrios {
     private FlowTrios() {}
 
     static final int CAST = 0, ZONE = 1, BURST = 2;
@@ -66,11 +66,12 @@ final class FlowTrios {
             case BUBBLE_FX1 -> 72; case BUBBLE_FX2 -> 73; case BUBBLE_FX3 -> 74;
             case COPPER_FX1 -> 75; case COPPER_FX2 -> 76; case COPPER_FX3 -> 77;
             case PAINTING_FX1 -> 78; case PAINTING_FX2 -> 79; case PAINTING_FX3 -> 80;
+            case STEEL_FX1 -> 96; case STEEL_FX2 -> 97; case STEEL_FX3 -> 98;
             case ICE_FX1 -> 99; case ICE_FX2 -> 100; case ICE_FX3 -> 101;
             case PLANT_FX1 -> 102; case PLANT_FX2 -> 103; case PLANT_FX3 -> 104;
             case SMOKE_FX1 -> 105; case SMOKE_FX2 -> 106; case SMOKE_FX3 -> 107;
             case SNOW_FX1 -> 108; case SNOW_FX2 -> 109; case SNOW_FX3 -> 110;
-            default -> { int e = s.ordinal() - VfxShape.SAND_FX1.ordinal(); yield e >= 0 && e < 18 ? ELEMENTS * 3 + e : -1; }
+            default -> { int e = s.ordinal() - VfxShape.SAND_FX1.ordinal(); yield e >= 0 && e < 15 ? ELEMENTS * 3 + e : -1; }
         };
     }
 
@@ -92,7 +93,7 @@ final class FlowTrios {
     static final float RING = 1.8f, RING_SCALE = 0.5f;
 
     /** How much of a face (four corners, seen from the eye at 0) is left: nothing closer than 0.7 blocks, all of it from 1.7 on. A lance that leaves the hand must not fill its caster's view. */
-    static float near(float[] q) {
+    public static float near(float[] q) {
         float least = Float.MAX_VALUE;
         for (int i = 0; i < 12; i += 3) least = Math.min(least, q[i] * q[i] + q[i + 1] * q[i + 1] + q[i + 2] * q[i + 2]);
         if (least > 64) return 1;                                                               // no face is that long

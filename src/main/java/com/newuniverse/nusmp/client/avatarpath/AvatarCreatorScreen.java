@@ -45,9 +45,10 @@ public final class AvatarCreatorScreen extends Screen {
     private String family = "HUMAN", essence = "";
     private final boolean fromMenu;
     private int hair, eyes, size = 100, build = 100, weapon, tab, skillPage, abilityPage, racePage, left, top;
+    private int armed = -1;
     private AvatarLooks.Style style = AvatarLooks.Style.NONE;
     /** The rows of the two looks tabs, by the name the server knows them by. */
-    private static final String[] BODY_ROWS = {"cut", "hair", "eyes", "height", "build"}, CLOTH_ROWS = {"outfit", "main", "trim", "hat", "weapon"};
+    private static final String[] BODY_ROWS = {"cut", "hair", "eyes", "height", "build"}, CLOTH_ROWS = {"outfit", "main", "trim", "hat", "weapon", "quality"};
     private final Set<String> picks = new LinkedHashSet<>();
     private EditBox name;
     private String typed = "";
@@ -110,6 +111,7 @@ public final class AvatarCreatorScreen extends Screen {
         hair = v.getInt("hair");
         eyes = v.getInt("eyes");
         style = AvatarLooks.Style.of(v.getIntArray("style"));
+        if (armed != v.getInt("weapon")) weapon = armed = v.getInt("weapon");      // a choice not given yet stays
         size = v.getInt("size");
         build = v.getInt("build");
         picks.clear();
@@ -132,7 +134,7 @@ public final class AvatarCreatorScreen extends Screen {
         top = (int) ((height - H * scale) / 2);
         name = new EditBox(font, 128, 30, 104, 14, Component.literal("Name"));
         name.setMaxLength(24);
-        name.setHint(Component.literal("Name it"));
+        name.setHint(Component.literal("Name, or auto"));
         name.setValue(text);
     }
 
@@ -192,7 +194,7 @@ public final class AvatarCreatorScreen extends Screen {
     private void button(GuiGraphics g, int x, int y, int w, int h, String label, boolean on, int mx, int my, Runnable run) {
         boolean over = mx >= x && mx < x + w && my >= y && my < y + h;
         box(g, x, y, w, h, 3, on ? 0x7078DEFF : over ? 0x4078DEFF : 0x60000000, on || over ? RIM : RIM2);
-        centred(g, label, x + w / 2, y + (h - 6) / 2, TEXT, 0.7f);
+        centred(g, label, x + w / 2, y + (h - 6) / 2, TEXT, Math.min(0.7f, (w - 6f) / font.width(label)));   // a long word shrinks to its button
         buttons.add(new Btn(x, y, w, h, run));
     }
 
@@ -279,12 +281,11 @@ public final class AvatarCreatorScreen extends Screen {
             var body = state.getBoolean("painted") ? AvatarCloneRenderer.paint(family) : null;
             for (int k = 0; k < rows.length; k++) {
                 String row = rows[k];
-                boolean weapons = row.equals("weapon"), on = custom || weapons;
-                if (weapons && !fresh) continue;                       // it is only born with one
-                int y = 44 + k * 15;
+                boolean weapons = row.equals("weapon") || row.equals("quality"), on = custom || weapons;
+                int y = 43 + k * 13;
                 if (on) {
-                    button(g, 245, y, 14, 13, "<", false, mx, my, () -> change(row, -1));
-                    button(g, 357, y, 14, 13, ">", false, mx, my, () -> change(row, 1));
+                    button(g, 245, y, 14, 12, "<", false, mx, my, () -> change(row, -1));
+                    button(g, 357, y, 14, 12, ">", false, mx, my, () -> change(row, 1));
                 }
                 centred(g, label(row), 304, y + 3, on ? TEXT : DIM, 0.7f);
                 if (body == null) continue;
@@ -296,7 +297,9 @@ public final class AvatarCreatorScreen extends Screen {
                     default -> { }
                 }
             }
-            if (!custom) centred(g, "Unlock Customize (ladder step 6) to change", 308, 118, RED, 0.5f);
+            if (tab == 3 && !fresh && weapon != v.getInt("weapon"))
+                button(g, 130, 170, 100, 13, "Give it: " + String.format(Locale.ROOT, "%,d", Math.max(500, weaponPrice())) + " magicule", true, mx, my, () -> ask("arm", number, String.valueOf(weapon)));
+            if (!custom) centred(g, "Unlock Customize (ladder step 6) to change", 308, 120, RED, 0.5f);
         } else if (tab == 2) {
             ListTag all = state.getList("essences", Tag.TAG_COMPOUND);
             button(g, 245, 44, 126, 12, "None", essence.isEmpty(), mx, my, () -> essence = "");
@@ -349,7 +352,7 @@ public final class AvatarCreatorScreen extends Screen {
             int medium = race.getInt("medium");
             long ep = race.getLong("ep");
             var what = medium > 0 ? medium() : null;
-            String need = String.format(Locale.ROOT, "%,d magicule", state.getLong("cost")) + (what != null ? ", " + medium + "x " + what.getDescription().getString() + " in off hand" : "") + (ep > 0 ? String.format(Locale.ROOT, ", %,d EP", ep) : "");
+            String need = String.format(Locale.ROOT, "%,d magicule", state.getLong("cost") + weaponPrice()) + (what != null ? ", " + medium + "x " + what.getDescription().getString() + " in off hand" : "") + (ep > 0 ? String.format(Locale.ROOT, ", %,d EP", ep) : "");
             text(g, font.plainSubstrByWidth(need, what != null ? 340 : 368), what != null ? 26 : 10, 206, race.getBoolean("ok") ? DIM : RED, 0.65f);
             if (what != null) item(g, font, what, medium, 9, 206, 0.9f);
             if (!family.equals("HUMAN") && !custom) text(g, "Other races need Customize (ladder step 6).", 26, 215, RED, 0.65f);
@@ -411,8 +414,16 @@ public final class AvatarCreatorScreen extends Screen {
             case "main" -> "Cloth: " + AvatarLooks.CLOTH_NAMES[style.main()];
             case "trim" -> "Trim: " + AvatarLooks.CLOTH_NAMES[style.trim()];
             case "hat" -> "Hat: " + AvatarLooks.HAT_NAMES[style.hat()];
-            default -> "Weapon: " + AvatarLooks.WEAPONS[weapon];
+            case "quality" -> "Quality: " + AvatarLooks.QUALITIES[AvatarLooks.weaponTier(weapon)] + (weaponPrice() > 0 ? String.format(Locale.ROOT, " (+%,d)", weaponPrice()) : "");
+            default -> "Weapon: " + AvatarLooks.WEAPONS[AvatarLooks.weaponType(weapon)];
         };
+    }
+
+    /** What the chosen quality costs on top. */
+    private long weaponPrice() {
+        long[] prices = state.getLongArray("weaponPrices");
+        int tier = AvatarLooks.weaponTier(weapon);
+        return tier < prices.length ? prices[tier] : 0;
     }
 
     private void change(String row, int by) {
@@ -426,8 +437,9 @@ public final class AvatarCreatorScreen extends Screen {
             case "eyes" -> choice = eyes = Math.floorMod(eyes + by, AvatarLooks.EYE_NAMES.length);
             case "height" -> size = sizes[choice = Math.floorMod(Math.max(0, java.util.Arrays.binarySearch(sizes, size)) + by, sizes.length)];
             case "build" -> build = sizes[choice = Math.floorMod(Math.max(0, java.util.Arrays.binarySearch(sizes, build)) + by, sizes.length)];
-            default -> {
-                weapon = Math.floorMod(weapon + by, AvatarLooks.WEAPONS.length);
+            default -> {                                               // an avatar that is already born gets it with "Give it"
+                boolean quality = row.equals("quality");
+                weapon = AvatarLooks.weapon(AvatarLooks.weaponType(weapon) + (quality ? 0 : by), AvatarLooks.weaponTier(weapon) + (quality ? by : 0));
                 return;
             }
         }

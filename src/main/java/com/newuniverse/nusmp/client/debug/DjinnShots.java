@@ -41,12 +41,14 @@ final class DjinnShots {
     private static int step = -1;
     /** The Extreme Magic reaches a dozen blocks round the player: its film is taken from further back. */
     private static boolean far;
+    /** Past the 24 blocks at which the light version of the armour takes over, through a long lens. */
+    private static boolean away;
 
     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
     static int next(Minecraft mc, Player p) {
         int s = step++;
         if (s < 0) {
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent e) -> { if (far) e.setDistance(17f); });
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent e) -> { if (away || far) e.setDistance(away ? 26f : 17f); });
             mc.options.fovEffectScale().set(0.0);                                            // rooted and charging must not zoom the picture
             mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
             run(mc, p, "gamemode survival @s", "effect give @s minecraft:resistance infinite 4 true", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", "time set 12900", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule nusmpGodOfOrder false", "weather clear");
@@ -132,6 +134,10 @@ final class DjinnShots {
                     ClientShot.shot(mc, "system_djinn_fly_" + id + (view == 0 ? "_back_" : view == 1 ? "_front_" : "_own_") + (k < 10 ? "0" : "") + k);
                     return wait;
                 }
+            }
+            if (!VIDEO) for (int side = 0; side < 2; side++) {
+                if (s-- == 0) { away = true; mc.options.hideGui = true; mc.options.fov().set(30); mc.options.setCameraType(side == 0 ? CameraType.THIRD_PERSON_FRONT : CameraType.THIRD_PERSON_BACK); p.setDeltaMovement(0, 0, 0); return 20; }
+                if (s-- == 0) { ClientShot.shot(mc, "system_djinn_far_" + id + "_" + side); away = false; mc.options.fov().set(70); return 2; }
             }
             if (s-- == 0) { run(mc, p, "multiverse djinn release", "tp @s 150 -60 150 0 0"); return 40; }
         }

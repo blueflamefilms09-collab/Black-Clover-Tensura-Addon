@@ -27,10 +27,13 @@ public final class MagicMesh {
     public static final int PROPS = 42;
     /** The Black Thunder Awakening (client.flow.ThunderAwakening): its sigil, the tiger's fur (firm) and the stripes over it, a bolt that burns along both edges, a tuft of its mane. */
     public static final int THUNDER_SIGIL = 43, FUR = 44, STRIPE = 45, BOLT = 46, TUFT = 47;
+    /** The avatar skill (client.avatar): the loom, the twins and the web of selves, and cloth of light that repeats at every edge. */
+    public static final int SIGIL_LOOM = 48, SIGIL_TWINS = 49, SIGIL_SELVES = 50, WEAVE = 51;
     public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face",
         "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk", "magic_ice", "magic_star_runes",
         "magic_sigil_star", "magic_sigil_thorn", "magic_sigil_clock", "magic_numerals", "magic_sigil_seal", "magic_runes_seal", "magic_props",
-        "thunder_sigil", "thunder_fur", "thunder_stripe", "thunder_bolt", "thunder_tuft"};
+        "thunder_sigil", "thunder_fur", "thunder_stripe", "thunder_bolt", "thunder_tuft",
+        "magic_sigil_loom", "magic_sigil_twins", "magic_sigil_selves", "magic_weave"};
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
     /** The firm pictures: drawn first, without light, and they hide what is behind them. */
@@ -80,6 +83,7 @@ public final class MagicMesh {
     public float eye(int axis) { return axis == 0 ? ex : axis == 1 ? ey : ez; }
 
     /** Fewer pieces far away, never under {@code least}. */
+    public float detail() { return detail; }
     public int some(int n, int least) { return Math.max(least, Math.round(n * detail)); }
 
     // ------------------------------------------------------------------ shapes

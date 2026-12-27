@@ -56,6 +56,25 @@ public final class AvatarPathNet {
 
     public static volatile java.util.function.Consumer<Look> clientLook;
 
+    /** One effect of the skill ({@link AvatarShow}): the main body, the two ends, the other bodies by entity id, and the looks of those that are not in the world. */
+    public record Show(int kind, int main, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 to, int[] others, java.util.List<Look> looks, long seed) implements CustomPacketPayload {
+        public static final Type<Show> TYPE = new Type<>(id("avatar_show"));
+        public static final StreamCodec<FriendlyByteBuf, Show> STREAM_CODEC = StreamCodec.of((buf, p) -> {
+            buf.writeByte(p.kind());
+            buf.writeVarInt(p.main());
+            buf.writeVec3(p.from());
+            buf.writeVec3(p.to());
+            buf.writeVarIntArray(p.others());
+            buf.writeCollection(p.looks(), Look.STREAM_CODEC::encode);
+            buf.writeLong(p.seed());
+        }, buf -> new Show(buf.readByte(), buf.readVarInt(), buf.readVec3(), buf.readVec3(), buf.readVarIntArray(AvatarShow.MOST),
+                buf.readCollection(FriendlyByteBuf.limitValue(java.util.ArrayList::new, AvatarShow.MOST), Look.STREAM_CODEC::decode), buf.readLong()));
+        @Override public Type<Show> type() { return TYPE; }
+    }
+
+    /** Set by the client. */
+    public static volatile java.util.function.Consumer<Show> clientShow;
+
     public record Focus(int entity) implements CustomPacketPayload {
         public static final Type<Focus> TYPE = new Type<>(id("avatar_focus"));
         public static final StreamCodec<FriendlyByteBuf, Focus> STREAM_CODEC = StreamCodec.of((buf, p) -> buf.writeVarInt(p.entity()), buf -> new Focus(buf.readVarInt()));
@@ -115,6 +134,7 @@ public final class AvatarPathNet {
         r.playToServer(Create.TYPE, Create.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) AvatarActions.create(p, payload); }));
         r.playToServer(Act.TYPE, Act.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) AvatarActions.run(p, payload.action(), payload.number(), payload.word()); }));
         r.playToClient(Look.TYPE, Look.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (clientLook != null) clientLook.accept(payload); }));
+        r.playToClient(Show.TYPE, Show.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (clientShow != null) clientShow.accept(payload); }));
         r.playToClient(Web.TYPE, Web.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (clientWeb != null) clientWeb.accept(payload.state(), payload.open()); }));
         r.playToClient(Focus.TYPE, Focus.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { IntConsumer c = clientFocus; if (c != null) c.accept(payload.entity()); }));
     }

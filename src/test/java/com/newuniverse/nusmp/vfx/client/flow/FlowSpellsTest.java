@@ -246,6 +246,12 @@ class FlowSpellsTest {
         assertTrue(low[0] > -0.05f && low[1] < -0.5f, low[0] + " on the ground, " + low[1] + " in the air");
     }
 
+    /** The avatar and party effects lie between Storm and Steel in the list: this magic must not take them. */
+    @Test void othersShapesStayOthers() {
+        for (VfxShape s : new VfxShape[]{VfxShape.AVATAR_FX, VfxShape.PARTY_FX}) assertEquals(-1, FlowTrios.of(s), s.name());
+        for (int p = 0; p < 3; p++) assertEquals(FlowTrios.STEEL * 3 + p, FlowTrios.of(ElementFlow.of("STEEL", p)));
+    }
+
     /** A puff the eye stands in has no hard edge: it is not drawn at all; from two and a half of its sizes on it is all there. */
     @Test void aPuffAroundTheEyeIsNotDrawn() {
         com.newuniverse.nusmp.vfx.client.follower.MagicMesh m = new com.newuniverse.nusmp.vfx.client.follower.MagicMesh();
