@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -259,6 +260,20 @@ class GripTableTest {
         onTheScreen("spirit_of_boreas", 158);
         onTheScreen("buster_sword", 54);
         for (String id : new String[]{"doom_hammer", "familia_smiths_mace", "mjolnir", "sage_forge_hammer", "starsplitter_hammer", "the_legacy", "the_librarians_maul", "time_hammer", "vanguard_hammer", "vassal_hammer"}) onTheScreen(id, Float.NaN);
+    }
+
+    /** The Starsplitter is drawn from its animated Genesis mesh: that one must be the same hammer, held at the same points. */
+    @Test
+    void theAnimatedStarsplitterIsTheNewHammer() throws IOException {
+        Mesh plain = meshes().stream().filter(x -> x.id().equals("starsplitter_hammer") && !x.vu()).findFirst().orElseThrow();
+        Mesh vu = meshes().stream().filter(x -> x.key().equals("vu/starsplitter_hammer")).findFirst().orElseThrow();
+        assertArrayEquals(GripState.box(plain.body()), GripState.box(vu.body()), .01f);
+        assertArrayEquals(plain.place(), vu.place(), 1e-5f);
+        assertArrayEquals(plain.explicit(), table().point("starsplitter_hammer"), .01f);
+        String dir = "src/main/resources/assets/anime_multiverse/";
+        String[] fp = new String[2];
+        for (int i = 0; i < 2; i++) fp[i] = Files.readAllLines(Path.of(dir + (i == 0 ? "weapon_meshes" : "weapon_meshes_vu") + "/starsplitter_hammer.txt")).stream().filter(l -> l.startsWith("fpgrip ")).findFirst().orElseThrow();
+        assertEquals(fp[0], fp[1]);
     }
 
     private static void onTheScreen(String id, float from) throws IOException {

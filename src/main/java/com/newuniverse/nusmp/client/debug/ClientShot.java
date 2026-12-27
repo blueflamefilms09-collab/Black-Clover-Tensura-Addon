@@ -379,6 +379,7 @@ public final class ClientShot {
                 boolean sand = !XBOWS && RELIC_USED[relicPage].equals("zogratis_hourglass");
                 long at = mc.level.getGameTime() % 264;                                         // its first picture is taken while the glass turns over (240 ticks of sand, 24 to turn)
                 if (sand && (at < 249 || at > 253)) { wait = 1; break; }
+                mc.getToasts().clear(); mc.gui.getChat().clearMessages(false);
                 shot(mc, usedName() + "_1"); boolean use = !sand && (XBOWS || relicPage >= LEAPS) && (!XBOWS || !RELIC_USED[relicPage].endsWith(LOADED)); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 607; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
             case 607 -> { shot(mc, usedName() + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 608; wait = 6; }
             case 608 -> {

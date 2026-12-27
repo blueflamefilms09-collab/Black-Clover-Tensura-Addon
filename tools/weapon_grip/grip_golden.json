@@ -6505,18 +6505,18 @@
  },
  "vu/starsplitter_hammer": {
   "class": "hammer",
-  "fraction": 0.25,
+  "fraction": 0.232,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 45.135,
+  "y": 18.957,
   "z": 0.0
  },
  "vu/starsplitter_hammer_lod": {
   "class": "hammer",
-  "fraction": 0.264,
+  "fraction": 0.204,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 45.135,
+  "y": 18.957,
   "z": 0.0
  },
  "vu/sword_of_the_first_dawn": {
