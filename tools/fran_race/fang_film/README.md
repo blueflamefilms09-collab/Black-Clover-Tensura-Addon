@@ -1,4 +1,4 @@
-# Film of the new Black Thunder Fang (a draft, nothing of it is in the mod)
+# Film of the Black Thunder Fang without the game
 
-`ThunderFang.java` is the effect; `CatFilm.java` and `Cat.java` are the renderer of `../awakening_film` with a stand-in foe. Compile them with the mod's `MagicMesh`, `ThunderTiger` and `ThunderAwakening` (there `X`, `Y`, `Z`, `crook` and `bolt` opened to the package),
-textures and `parts.txt`, `skin.png` as for the awakening, then `film2.sh`.
+`CatFilm.java` and `Cat.java` are the renderer of `../awakening_film` with a stand-in foe (`-Dlow=true`: a wide, low one; `-Down=true`: the cat's own eyes). Compile them with the mod's own `MagicMesh`, `ThunderTiger`, `ThunderAwakening` and
+`ThunderFang`; textures, `parts.txt` and `skin.png` as for the awakening, then `shot.sh` (stills) or `film2.sh`.

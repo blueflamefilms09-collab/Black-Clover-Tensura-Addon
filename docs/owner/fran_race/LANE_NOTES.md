@@ -133,8 +133,13 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - Film from before it was built: `docs/owner/fran_race/awakening_film.mp4`; `tools/fran_race/awakening_film/` now runs the mod's own classes.
 - `4bc99a09f` (jar build and screenshot run take libraries from Google's copy) is still not merged into main.
 
-## Draft, waiting for the owner's yes: new look of Black Thunder Fang (nothing of it is in the mod)
-- Film `docs/owner/fran_race/fang_film.mp4`, stills `fang_film_stills.jpg`, sources `tools/fran_race/fang_film/`. Drawn outside the game with a stand-in foe.
-- Lightning leaps from the claw; storm gathers over and under the foe as a jaw; four long fangs are outlined by lightning and fill from the root; they snap shut (tick 7.5), pump three beats, tear loose (21) and splinter (31); bite marks crackle until the foe can heal again.
-- **If yes:** REPLACED (look only) `BLACK_THUNDER_FANG`; the older look stays with `visual.flowingMagic` off; damage 30, 5 s without healing, 12 s wait unchanged. At most 2,176 faces (limit 2,600), about 60 for the marks. Needs the effect to follow the foe, a crowd version, a sound, the arm's thrust.
-- **Open question:** the damage lands at the press, the jaws shut 0.35 s later.
+## Black Thunder Fang in its new look (owner's yes to the preview film `docs/owner/fran_race/fang_film.mp4`)
+- **NEW:** `vfx/client/flow/ThunderFang.java` (four long fangs in a jaw of storm, outlined by lightning, filled from the root; shut at tick 7.5, three beats, torn loose at 21, gone at 31; bite marks on chest and back until the foe can heal again). It follows the foe,
+  turns the marks with its body, fits its size (a spider to a giant) and goes out when the foe dies or turns invisible. The claw arm is thrown forward (seen by others and in third person). Sound `black_cat.fang` with subtitle (`tools/fran_race/gen_fang_sound.py`).
+  `StormFogMixin`: far clouds now go dark with the sky too (the game set the fog colour anew right before the clouds, so the awakening's first try did nothing). `ThunderFangTest`, recording token `[shot-blackcat-fang]`.
+- **REPLACED (look only):** `BLACK_THUNDER_FANG`. Damage 30 at the press, 5 s without healing and 12 s wait are unchanged; the jaws shut 0.35 s after the press on purpose.
+- **KEPT:** the older tiger head with `visual.flowingMagic` off; the borrowed slash with `awakeningCustomLook` off.
+- **Cost, worst case:** 2,176 faces for the first bite in a frame, 1,232 for the next two, 934 for the rest, 60 for the marks (400 vertices planned); one packet a bite, as before (it carries the foe's and the cat's id). No new server work. The light dims by at most 30 % for
+  1.5 s within 16 blocks.
+- **Admin:** nothing new needed: `/blackcat race <player> <rank>`, `/skilltest` for the waits.
+- **Not done:** the hand in first person does not strike; the sound was measured, not heard; two real players untested.

@@ -35,11 +35,11 @@ final class ThunderAwakening {
     }
 
     // ------------------------------------------------------------------ lightning
-    private static final float[] X = new float[24], Y = new float[24], Z = new float[24];
+    static final float[] X = new float[24], Y = new float[24], Z = new float[24];
     private static float kink(float f, int seed) { int i = (int) Math.floor(f); float k = f - i; return mix(rnd(i, seed), rnd(i + 1, seed), k) - 0.5f; }
     /** Bends the path in X, Y, Z (n points) into a bolt: big slow bends that swim, small kinks that jump every other tick. {@code tied}: the far end stays where it is. */
-    private static void crook(int n, float amp, int seed, float t, boolean tied) { crook(n, amp, amp, seed, t, tied); }
-    private static void crook(int n, float amp, float high, int seed, float t, boolean tied) {
+    static void crook(int n, float amp, int seed, float t, boolean tied) { crook(n, amp, amp, seed, t, tied); }
+    static void crook(int n, float amp, float high, int seed, float t, boolean tied) {
         int j = (int) (t / 2);
         for (int i = 0; i < n; i++) {
             float f = i / (n - 1f), e = Math.min(1, f * 5) * (tied ? Math.min(1, (1 - f) * 5) : 1) * amp;
@@ -47,7 +47,7 @@ final class ThunderAwakening {
         }
     }
     /** Black in the middle, burning along both edges. {@code from}..{@code to} of the path is there, the ends are thin. */
-    private static void bolt(MagicMesh m, int n, float half, float from, float to, float on, float t, int edge) {
+    static void bolt(MagicMesh m, int n, float half, float from, float to, float on, float t, int edge) {
         if (on <= 0.02f || to <= from) return;
         for (int pass = 0; pass < 2; pass++) {
             for (int i = 0; i < n; i++) {

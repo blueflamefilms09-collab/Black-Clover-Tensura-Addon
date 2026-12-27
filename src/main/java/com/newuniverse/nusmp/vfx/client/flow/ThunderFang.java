@@ -8,27 +8,30 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /**
  * Black Thunder Fang. 0 lightning leaps from the cat's claw to the foe and up and down past it; 2 black storm gathers over and under the foe as a jaw, lightning draws the outline of four long fangs and they fill with tooth from the root;
  * {@link #SNAP} they snap shut through the foe; three beats pump lightning down into it; {@link #RIP} they tear loose and splinter. The bite marks stay and crackle until {@code last}: as long as the foe cannot heal.
- * Stage: the foe's feet at 0, the cat at -z, sizes for a foe two blocks high. No Minecraft class.
+ * Stage: the foe's feet at 0, the cat at -z, sizes for a foe two blocks high ({@link #tall}, {@link #deep} fit it to others). At most 2600 faces, about 60 once the fangs are gone, no allocation per frame, no Minecraft class
+ * (tools/fran_race/fang_film draws it without the game). Render thread only.
  */
 final class ThunderFang {
     static final float SNAP = 7.5f, RIP = 21, GONE = 31;
     private static final int IVORY = 0xFFF6EEDC, AMBER = 0xFFC9A98C, GUM = 0xFF0C0718, WINE = 0xFF2A1248;
+    /** How high the foe stands on this stage (2 = a person), how far it reaches forward from its middle, and how far it has turned since; where the claw is and how large next to the foe. Set before {@link #draw}. */
+    static float tall = 2, deep = 0.3f, turn, clawX = -0.34f, clawY = 1.25f, clawZ = -2.5f, claw = 1;
     private ThunderFang() {}
 
-    /** {@code own}: seen through the cat's own eyes, where the first bolt and the flash would cover everything. */
-    static void draw(MagicMesh m, float t, float reach, float last, boolean own) {
-        cast(m, t, reach, own);
+    /** {@code last}: when the foe can heal again. {@code own}: seen through the cat's or the foe's own eyes, where the first bolt and the flash would cover everything. */
+    static void draw(MagicMesh m, float t, float last, boolean own) {
+        cast(m, t, own);
         if (t < GONE) {
             float grown = ease((t - 3.2f) / 3.4f), back = MagicMesh.span(t, 4.5f, 6.4f, 6.6f, SNAP), shut = clamp((t - 6.6f) / (SNAP - 6.6f)), beat = beat(t), rip = smooth((t - RIP) / 5), burst = clamp((t - RIP - 2.5f) / (GONE - RIP - 2.5f));
             shut = shut * shut;
             float jolt = t < SNAP ? 0 : 0.05f * (float) Math.exp(-(t - SNAP) * 0.35f) * sin(t * 5.3f);
-            float over = mix(3.05f, 2.36f, shut) + 0.30f * back - 0.10f * beat + jolt + 0.35f * rip, under = mix(-0.62f, 0.02f, shut) - 0.12f * back + 0.06f * beat - 0.30f * rip, pull = -0.55f * rip;
+            float len = 0.35f + 0.325f * tall, front = -(deep - 0.3f) * 1.5f, over = tall + mix(1.05f, 0.36f, shut) + 0.30f * back - 0.10f * beat + jolt + 0.35f * rip, under = mix(-0.55f, 0.08f, shut) - 0.12f * back + 0.06f * beat - 0.30f * rip, pull = -0.55f * rip;
             jaw(m, t, over, 0.22f + pull, 1, grown, burst);
-            jaw(m, t, under, -0.30f + pull, -1, grown, burst);
+            jaw(m, t, under + 0.10f, front - 0.30f + pull, -1, grown, burst);
             for (int k = -1; k <= 1; k += 2) {
-                fang(m, t, k, 0.47f, over, 0.24f + pull, -1, 1.62f, 0.215f, grown, beat, burst, true);
-                fang(m, t, k, 0.33f, under, -0.34f + pull, 1, 1.22f, 0.165f, grown, beat, burst, true);
-                if (m.some(10, 1) > 3) for (int i = 0; i < 2; i++) { fang(m, t, k * (i + 1) * 4, 0.10f + 0.155f * i, over, 0.42f - 0.06f * i + pull, -1, 0.40f - 0.03f * i, 0.075f, grown, beat, burst, false); fang(m, t, k * (i + 1) * 5, 0.07f + 0.12f * i, under, -0.52f + 0.05f * i + pull, 1, 0.34f, 0.062f, grown, beat, burst, false); }
+                fang(m, t, k, 0.47f, over, 0.24f + pull, -1, 1.62f * len, 0.215f, grown, beat, burst, true);
+                fang(m, t, k, 0.33f, under, front - 0.34f + pull, 1, 1.22f * len, 0.165f, grown, beat, burst, true);
+                if (m.some(10, 1) > 3) for (int i = 0; i < 2; i++) { fang(m, t, k * (i + 1) * 4, 0.10f + 0.155f * i, over, 0.42f - 0.06f * i + pull, -1, 0.40f - 0.03f * i, 0.075f, grown, beat, burst, false); fang(m, t, k * (i + 1) * 5, 0.07f + 0.12f * i, under, front - 0.52f + 0.05f * i + pull, 1, 0.34f, 0.062f, grown, beat, burst, false); }
             }
         }
         bite(m, t, own ? 0.45f : 1);
@@ -39,15 +42,15 @@ final class ThunderFang {
     private static float beat(float t) { float b = 0; for (int i = 0; i < 3; i++) { float q = t - 10.5f - 3.4f * i; if (q > -0.8f) b = Math.max(b, q < 0 ? 1 + q / 0.8f : (float) Math.exp(-q * 0.9f)); } return t > RIP ? 0 : b; }
 
     // ------------------------------------------------------------------ from the claw to the foe
-    private static void cast(MagicMesh m, float t, float reach, boolean own) {
+    private static void cast(MagicMesh m, float t, boolean own) {
         if (t > 9) return;
-        float hx = own ? -0.62f : -0.34f, hy = own ? 0.95f : 1.25f, hz = (own ? 0.75f : 0.5f) - reach, head = clamp(t / 2.2f), tail = clamp((t - 4) / 4);
+        float hx = clawX, hy = clawY, hz = clawZ, head = clamp(t / 2.2f), tail = clamp((t - 4) / 4);
         for (int i = 0; i < 4; i++) {
-            float up = i % 2 == 0 ? 2.95f : 0.05f, k = i < 2 ? -1 : 1;
+            float up = i % 2 == 0 ? tall + 0.95f : 0.05f, k = i < 2 ? -1 : 1;
             for (int j = 0; j < 16; j++) { float f = j / 15f, g = f * f * (3 - 2 * f); X[j] = mix(hx, 0.45f * k, g) + (own ? 0.15f : 0.35f) * k * sin(PI * f); Y[j] = mix(hy, up, g); Z[j] = mix(hz, i % 2 == 0 ? 0.2f : -0.3f, f); }
-            crook(16, 0.20f, 0.14f, 20 + i * 9, t, true); bolt(m, 16, own ? 0.05f : 0.12f, tail, head, 1, t, i % 2 == 0 ? HOT : LILAC);
+            crook(16, 0.20f, 0.14f, 20 + i * 9, t, true); bolt(m, 16, (own ? 0.05f : 0.12f) * claw, tail, head, 1, t, i % 2 == 0 ? HOT : LILAC);
         }
-        m.light(hx, hy, hz, own ? 0.3f : 0.7f, VIOLET, 1 - clamp((t - 1) / 5));
+        m.light(hx, hy, hz, (own ? 0.3f : 0.7f) * claw, VIOLET, 1 - clamp((t - 1) / 5));
     }
 
     // ------------------------------------------------------------------ the jaw: black storm the teeth grow from
@@ -56,17 +59,17 @@ final class ThunderFang {
         if (on <= 0) return;
         m.halo(0, y, z, 0.9f, 1.25f, alpha(VIOLET, 0.34f * on));
         for (int pass = 0; pass < 2; pass++) {                                                  // the gum, a thick black bow with a burning lip
-            for (int i = 0; i <= 14; i++) { float u = i / 7f - 1, w = 0.10f * sin(u * 6 + t * 0.5f) * 0.4f; m.point(0.74f * u, y + side * (0.10f - 0.16f * u * u) + w * 0.4f, z + 0.26f * (1 - u * u) - 0.06f, (pass == 0 ? 0.19f : 0.24f) * (1 - 0.45f * u * u) * on, pass == 0 ? alpha(GUM, on) : alpha(blend(VIOLET, LILAC, 0.4f), 0.55f * on)); }
+            for (int i = 0; i <= 14; i++) { float u = i / 7f - 1, w = 0.10f * sin(u * 6 + t * 0.5f) * 0.4f; m.point(0.74f * u, y + side * (0.10f - 0.16f * u * u) + w * 0.4f, z + 0.26f * (1 - u * u) - 0.06f, (pass == 0 ? 0.19f : 0.24f) * (side > 0 ? 1 : 1.25f) * (1 - 0.45f * u * u) * on, pass == 0 ? alpha(GUM, on) : alpha(blend(VIOLET, LILAC, 0.4f), 0.55f * on)); }
             m.ribbon(pass == 0 ? RIBBON : BOLT, pass == 1, 2, t * 0.06f);
         }
         for (int i = 0, n = m.some(13, 6); i < n; i++) {                                        // black fire that streams away from the bite
-            float u = 2 * (i + 0.5f) / n - 1, len = (0.42f + 0.40f * rnd(i, 7)) * on * (0.8f + 0.25f * sin(t * 0.6f + i * 1.7f)), wave = t * 0.55f + i * 1.3f, x = 0.72f * u, y0 = y + side * (0.12f - 0.16f * u * u), z0 = z + 0.20f * (1 - u * u);
+            float u = 2 * (i + 0.5f) / n - 1, len = (0.42f + 0.40f * rnd(i, 7)) * on * (0.8f + 0.25f * sin(t * 0.6f + i * 1.7f)), wave = t * 0.55f + i * 1.3f, x = 0.72f * u, y0 = y + side * (0.12f - 0.16f * u * u), rise = side > 0 ? len : 0.30f * len, z0 = z + 0.20f * (1 - u * u);
             for (int pass = 0; pass < 2; pass++) {
-                for (int q = 0; q <= 4; q++) { float f = q / 4f; m.point(x + 0.35f * u * f + 0.10f * f * sin(wave - 3 * f), y0 + side * len * f, z0 - 0.42f * len * f * f + 0.08f * f * sin(wave * 0.8f), pass == 0 ? 0.17f : 0.20f, pass == 0 ? alpha(blend(GUM, WINE, f), on) : alpha(blend(VIOLET, 0xFFB57CFF, f), on * 0.42f * (0.35f + 0.65f * f))); }
+                for (int q = 0; q <= 4; q++) { float f = q / 4f; m.point(x + 0.35f * u * f + 0.10f * f * sin(wave - 3 * f), y0 + rise * f, z0 - (side > 0 ? 0.42f * len * f * f : 0.75f * len * f) + 0.08f * f * sin(wave * 0.8f), pass == 0 ? 0.17f : 0.20f, pass == 0 ? alpha(blend(GUM, WINE, f), on) : alpha(blend(VIOLET, 0xFFB57CFF, f), on * 0.42f * (0.35f + 0.65f * f))); }
                 m.ribbon(TUFT, pass == 1, 1, 0);
             }
         }
-        for (int i = 0, n = m.some(9, 4); i < n; i++) { float a = i * 2.4f + t * 0.10f * side, u = 2 * rnd(i, 9) - 1; m.sprite(i % 2 == 0 ? CLOUD : SMOKE, false, 0.85f * u, y + side * (0.30f + 0.28f * rnd(i, 10)), z + 0.25f * sin(a), 0.42f + 0.22f * rnd(i, 11), a, alpha(blend(NIGHT, STORM, rnd(i, 12)), 0.60f * on)); }
+        for (int i = 0, n = m.some(9, 4); i < n; i++) { float a = i * 2.4f + t * 0.10f * side, u = 2 * rnd(i, 9) - 1; m.sprite(i % 2 == 0 ? CLOUD : SMOKE, false, 0.85f * u, side > 0 ? y + 0.30f + 0.28f * rnd(i, 10) : Math.max(0.24f, y + 0.16f + 0.12f * rnd(i, 10)), z + 0.25f * sin(a) - (side > 0 ? 0 : 0.30f), (0.42f + 0.22f * rnd(i, 11)) * (side > 0 ? 1 : 0.55f), a, alpha(blend(NIGHT, STORM, rnd(i, 12)), 0.60f * on)); }
     }
 
     // ------------------------------------------------------------------ a fang
@@ -122,11 +125,11 @@ final class ThunderFang {
 
     // ------------------------------------------------------------------ the bite
     private static void bite(MagicMesh m, float t, float glare) {
-        float q = t - SNAP;
+        float q = t - SNAP, mid = 0.575f * tall, z0 = -(deep - 0.3f);
         if (q < 0) return;
         float flash = 1 - clamp(q / 4.5f);
-        if (flash > 0) { m.light(0, 1.15f, -0.45f, 2.1f * (0.4f + 0.6f * glare), VIOLET, flash * glare); m.sprite(SPARK, true, 0, 1.15f, -0.5f, 1.7f * glare * (0.6f + 0.4f * flash), 0.3f + q * 0.05f, alpha(HOT, flash * flash)); }
-        for (int i = 0; i < 2; i++) { float p = (q - i * 1.6f) / 7; if (p > 0 && p < 1) m.wave(0, 1.15f, -0.1f, 0, 0.25f, -1, 1.9f + 0.7f * i, p, alpha(i == 0 ? LILAC : VIOLET, glare)); }
+        if (flash > 0) { m.light(0, mid, z0 - 0.45f, 2.1f * (0.4f + 0.6f * glare), VIOLET, flash * glare); m.sprite(SPARK, true, 0, mid, z0 - 0.5f, 1.7f * glare * (0.6f + 0.4f * flash), 0.3f + q * 0.05f, alpha(HOT, flash * flash)); }
+        for (int i = 0; i < 2; i++) { float p = (q - i * 1.6f) / 7; if (p > 0 && p < 1) m.wave(0, mid, -0.1f, 0, 0.25f, -1, 1.9f + 0.7f * i, p, alpha(i == 0 ? LILAC : VIOLET, glare)); }
         float dust = clamp(q / 11);
         if (dust < 1) for (int i = 0, n = m.some(10, 5); i < n; i++) { float a = TAU * i / n + rnd(i, 71), r = 0.5f + 1.3f * ease(dust) * (0.7f + 0.4f * rnd(i, 72)); m.sprite(SMOKE, false, cos(a) * r, 0.18f + 0.35f * dust, sin(a) * r, 0.30f + 0.45f * dust, a, alpha(STORM, 0.6f * (1 - dust))); }
         for (int b = 0; b < 4; b++) {                                                           // the bite and each beat throw bolts out of the foe
@@ -134,29 +137,30 @@ final class ThunderFang {
             if (s < 0 || tail >= 1) continue;
             for (int i = 0, n = m.some(b == 0 ? 7 : 4, 2); i < n; i++) {
                 float a = TAU * (i + 0.7f * rnd(i + b * 9, 74)) / n, up = rnd(i + b * 9, 75) - 0.35f, far = (b == 0 ? 1.9f : 1.2f) * (0.7f + 0.5f * rnd(i + b * 9, 76));
-                for (int k = 0; k < 10; k++) { float f = k / 9f; X[k] = cos(a) * (0.2f + far * f); Y[k] = Math.max(0.08f, 1.15f + up * far * f * 1.2f - 0.5f * f * f); Z[k] = sin(a) * (0.2f + far * f) - 0.1f; }
+                for (int k = 0; k < 10; k++) { float f = k / 9f; X[k] = cos(a) * (0.2f + far * f); Y[k] = Math.max(0.08f, mid + up * far * f * 1.2f - 0.5f * f * f); Z[k] = sin(a) * (0.2f + far * f) - 0.1f; }
                 crook(10, 0.26f, 0.18f, 160 + i * 9 + b * 41, t, false); bolt(m, 10, 0.11f, tail, head, 1 - 0.6f * tail, t, blend(LILAC, HOT, 1 - clamp(s / 3)));
             }
         }
         float torn = t - RIP - 1;                                                               // tearing loose: four rents that flare and go out
         if (torn > 0 && torn < 9) for (int i = 0; i < 4; i++) {
-            float x = (i % 2 == 0 ? -1 : 1) * (i < 2 ? 0.30f : 0.20f), y0 = i < 2 ? 1.45f : 0.75f, y1 = i < 2 ? 0.95f : 1.10f, to = clamp(torn / 2.5f), on = 1 - smooth((torn - 3) / 6);
-            for (int pass = 0; pass < 2; pass++) { for (int k = 0; k <= 8; k++) { float f = k / 8f * to; m.point(x + 0.10f * Math.signum(x) * sin(PI * f), mix(y0, y1, f), -0.22f - 0.35f * f, 0.075f * sin(PI * (0.08f + 0.88f * k / 8f)) * (pass == 0 ? 0.6f : 1.2f), pass == 0 ? alpha(NIGHT, on) : alpha(HOT, on)); } m.ribbon(pass == 0 ? RIBBON : BOLT, pass == 1, 1, 0); }
+            float x = (i % 2 == 0 ? -1 : 1) * (i < 2 ? 0.30f : 0.20f), y0 = (i < 2 ? 0.725f : 0.375f) * tall, y1 = (i < 2 ? 0.475f : 0.55f) * tall, to = clamp(torn / 2.5f), on = 1 - smooth((torn - 3) / 6);
+            for (int pass = 0; pass < 2; pass++) { for (int k = 0; k <= 8; k++) { float f = k / 8f * to; m.point(x + 0.10f * Math.signum(x) * sin(PI * f), mix(y0, y1, f), z0 - 0.22f - 0.35f * f, 0.075f * sin(PI * (0.08f + 0.88f * k / 8f)) * (pass == 0 ? 0.6f : 1.2f), pass == 0 ? alpha(NIGHT, on) : alpha(HOT, on)); } m.ribbon(pass == 0 ? RIBBON : BOLT, pass == 1, 1, 0); }
         }
     }
 
     /** What the bite leaves: four black punctures with a burning rim, lightning that jumps from one to the next. They are there exactly as long as the foe cannot heal. */
     private static final float[][] HOLES = {{-0.29f, 1.30f}, {0.29f, 1.30f}, {0.19f, 0.86f}, {-0.19f, 0.86f}};
     private static void wounds(MagicMesh m, float t, float last) {
-        float on = smooth((t - RIP) / 4) * (1 - smooth((t - last + 10) / 10)), z = -0.17f;
+        float on = smooth((t - RIP) / 4) * (1 - smooth((t - last + 10) / 10)), z = 0.17f + 2.3f * (deep - 0.3f), c = cos(turn), d = sin(turn);
         if (on <= 0) return;
-        for (int s = -1; s <= 1; s += 2) for (int i = 0; i < 4; i++) {                            // both sides: it went right through
-            float throb = 0.75f + 0.25f * sin(t * 0.42f + i), x = HOLES[i][0], y = HOLES[i][1];
-            m.sign(SOFT, true, x, y, z * s * -1, 0, 0, s, 0.24f, 0, alpha(VIOLET, on * throb)); m.sign(SOFT, false, x, y, z * s * -1.03f, 0, 0, s, 0.125f, 0, alpha(NIGHT, on)); m.sign(SOFT, false, x, y, z * s * -1.05f, 0, 0, s, 0.09f, 0, alpha(NIGHT, on)); m.sign(CRACK, true, x, y, z * s * -1.07f, 0, 0, s, 0.17f * throb, i * 1.7f, alpha(HOT, on * throb));
+        for (int s = -1; s <= 1; s += 2) for (int i = 0; i < 4; i++) {                            // chest and back, they turn with it: it went right through
+            float throb = 0.75f + 0.25f * sin(t * 0.42f + i), x = HOLES[i][0], y = HOLES[i][1] * tall / 2, nx = d * s, nz = c * s;
+            m.sign(SOFT, true, c * x + nx * z, y, nz * z - d * x, nx, 0, nz, 0.24f, 0, alpha(VIOLET, on * throb)); m.sign(SOFT, false, c * x + nx * z * 1.03f, y, nz * z * 1.03f - d * x, nx, 0, nz, 0.125f, 0, alpha(NIGHT, on));
+            m.sign(SOFT, false, c * x + nx * z * 1.05f, y, nz * z * 1.05f - d * x, nx, 0, nz, 0.09f, 0, alpha(NIGHT, on)); m.sign(CRACK, true, c * x + nx * z * 1.07f, y, nz * z * 1.07f - d * x, nx, 0, nz, 0.17f * throb, i * 1.7f, alpha(HOT, on * throb));
         }
         for (int i = 0; i < 2; i++) {
-            int b = (int) (t / 4 + i * 0.5f) * 3 + i, a = (int) (rnd(b, 81) * 4), c = (a + 1 + (int) (rnd(b, 82) * 3)) % 4; float p = frac(t / 4 + i * 0.5f), side = rnd(b, 83) < 0.65f ? -1 : 1;
-            for (int k = 0; k < 8; k++) { float f = k / 7f; X[k] = mix(HOLES[a][0], HOLES[c][0], f); Y[k] = mix(HOLES[a][1], HOLES[c][1], f); Z[k] = side * (0.18f + 0.13f * sin(PI * f)); }
+            int b = (int) (t / 4 + i * 0.5f) * 3 + i, a = (int) (rnd(b, 81) * 4), e = (a + 1 + (int) (rnd(b, 82) * 3)) % 4; float p = frac(t / 4 + i * 0.5f), side = rnd(b, 83) < 0.65f ? 1 : -1;
+            for (int k = 0; k < 8; k++) { float f = k / 7f, x = mix(HOLES[a][0], HOLES[e][0], f), q = side * (z + 0.01f + 0.13f * sin(PI * f)); X[k] = c * x + d * q; Y[k] = mix(HOLES[a][1], HOLES[e][1], f) * tall / 2; Z[k] = c * q - d * x; }
             crook(8, 0.09f, 0.07f, 300 + b % 60, t, true); bolt(m, 8, 0.058f, clamp(p * 2 - 1), clamp(p * 3), on, t, i == 0 ? HOT : LILAC);
         }
     }

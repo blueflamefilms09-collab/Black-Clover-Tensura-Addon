@@ -27,7 +27,7 @@ public class CatFilm {
                 float wide = across, my = cy; if (CAM) { float near = 1 - MagicMesh.smooth((t - 3) / 13), end = MagicMesh.smooth((t - 62) / 13); wide = m(m(across, across * .60f, near), across * .46f, end); my = m(m(cy, cy * .62f, near), 1.25f, end); }
                 float d = wide * 1.25f; focal = W / wide * d; set(eye, cx - fw[0] * d, my - fw[1] * d, cz - fw[2] * d); sky();
                 List<Q> q = new ArrayList<>(); Cat.claw = 1.55f * MagicMesh.smooth(t / 2) * (1 - MagicMesh.smooth((t - 22) / 8)) + 0.25f * MagicMesh.span(t, 5, 6.5f, 6.6f, 7.5f); if (!Boolean.getBoolean("own")) Cat.draw(q, 100 + t); for (Q z : q) for (int k = 0; k < 4; k++) z.p()[k * 5 + 2] -= REACH; foe(q, t); draw(q); q.clear();
-                flow.begin(eye[0], eye[1], eye[2], rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); ThunderFang.draw(flow, t, REACH, 100, Boolean.getBoolean("own")); if (flow.quads() > most) { most = flow.quads(); when = t; }
+                flow.begin(eye[0], eye[1], eye[2], rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); boolean own = Boolean.getBoolean("own"); float K = LOW ? 1.75f : 1; ThunderFang.tall = LOW ? .5f : 2; ThunderFang.deep = LOW ? .4f : .3f; ThunderFang.clawX = (own ? -.62f : -.34f) / K; ThunderFang.clawY = (own ? .95f : 1.25f) / K; ThunderFang.clawZ = ((own ? .75f : .5f) - REACH) / K; ThunderFang.claw = 1 / K; ThunderFang.draw(flow, t, 100, own); if (LOW) for (int i = 0; i < flow.quads() * 12; i++) flow.pos[i] *= K; if (flow.quads() > most) { most = flow.quads(); when = t; }
                 LinkedHashMap<Integer, List<Q>> batch = new LinkedHashMap<>();
                 for (int i = 0; i < flow.quads(); i++) { int x = flow.tex[i]; boolean add = flow.add[i]; float[] v = new float[20]; int[] c = new int[4]; for (int k = 0; k < 4; k++) { c[k] = flow.col[i * 4 + k]; v[k * 5 + 3] = flow.uv[i * 8 + k * 2]; v[k * 5 + 4] = flow.uv[i * 8 + k * 2 + 1]; for (int j = 0; j < 3; j++) v[k * 5 + j] = flow.pos[i * 12 + k * 3 + j]; }
                     batch.computeIfAbsent(x * 2 + (add ? 1 : 0), z -> new ArrayList<>()).add(new Q(v, c, magic[x], x == MagicMesh.SOFT ? Mode.SOFT : Mode.MAGIC, add, true, 1)); }
@@ -40,11 +40,11 @@ public class CatFilm {
     }
     /** The head alone, to judge the sculpture. */
     static void head(MagicMesh m, float t) { float o = t >= 50 ? 1 : 0; ThunderTiger.pose(0, 2, 0, 1.5f, 0, 0, 0.06f + 0.70f * o); ThunderTiger.draw(m, t, 1, 0.8f, o, 1); }
-    static final float REACH = 3;
+    static final float REACH = 3; static final boolean LOW = Boolean.getBoolean("low");
     /** A stand-in foe two blocks high: it is thrown back by the bite, and red while it hurts. */
     static void foe(List<Q> q, float t) {
         float hurt = MagicMesh.span(t, 7.4f, 7.6f, 12, 18), jolt = t < 7.5f ? 0 : .10f * (float) Math.exp(-(t - 7.5f) * .2f), sh = jolt * MagicMesh.sin(t * 4);
-        float[][] b = {{-.25f, 1.41f, -.25f, .25f, 1.9f, .25f, 0}, {-.25f, .70f, -.125f, .25f, 1.41f, .125f, 1}, {-.49f, .70f, -.12f, -.25f, 1.41f, .12f, 0}, {.25f, .70f, -.12f, .49f, 1.41f, .12f, 0}, {-.24f, 0, -.12f, -.005f, .70f, .12f, 2}, {.005f, 0, -.12f, .24f, .70f, .12f, 2}}; int[] col = {0xFF6E9A5B, 0xFF3A8C94, 0xFF44428C};
+        float[][] b = LOW ? new float[][]{{-.25f, .35f, -.75f, .25f, .85f, -.25f, 0}, {-.4f, .3f, -.25f, .4f, .85f, .65f, 0}, {-1, 0, -.35f, -.4f, .45f, .35f, 2}, {.4f, 0, -.35f, 1, .45f, .35f, 2}} : new float[][]{{-.25f, 1.41f, -.25f, .25f, 1.9f, .25f, 0}, {-.25f, .70f, -.125f, .25f, 1.41f, .125f, 1}, {-.49f, .70f, -.12f, -.25f, 1.41f, .12f, 0}, {.25f, .70f, -.12f, .49f, 1.41f, .12f, 0}, {-.24f, 0, -.12f, -.005f, .70f, .12f, 2}, {.005f, 0, -.12f, .24f, .70f, .12f, 2}}; int[] col = {0xFF6E9A5B, 0xFF3A8C94, 0xFF44428C};
         for (float[] v : b) solid(q, v[0] + sh, v[1], v[2] + jolt, v[3] + sh, v[4], v[5] + jolt, MagicMesh.blend(col[(int) v[6]], 0xFFD03A3A, .55f * hurt));
         for (int k = -1; k <= 1; k += 2) solid(q, k * .12f - .06f + sh, 1.62f, -.262f + jolt, k * .12f + .06f + sh, 1.69f, -.25f + jolt, 0xFF15151A);
     }
