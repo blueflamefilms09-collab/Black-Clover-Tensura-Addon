@@ -58,7 +58,7 @@ public final class BookPalette {
             case "DARK" -> 0x4A1650; case "SHADOW" -> 0x34343F; case "POISON" -> 0x6F8E33;
             case "SPATIAL" -> 0x4A3A7E; case "MIRROR" -> 0x6A62C2; case "GRAVITY" -> 0x3D2462;
             case "TIME" -> 0xE2D6B8; case "SEALING" -> 0x2C4FA8;
-            case "REINFORCEMENT" -> 0xC09A48; case "BEAST" -> 0xB89466; case "BONE" -> 0x8E8E96; case "BLOOD" -> 0x6E0A14;
+            case "BEAST" -> 0xB89466; case "BONE" -> 0x8E8E96; case "BLOOD" -> 0x6E0A14;
             case "CREATION" -> 0xE6E0D0; case "COPY" -> 0x5F6A80; case "ILLUSION" -> 0x8E4AB0; case "DREAM" -> 0xE69CC8;
             case "ANTI_MAGIC" -> 0x1C1918;
             case "STEEL" -> 0x8FA3B4; case "THREAD" -> 0xB28CC4;
@@ -122,7 +122,7 @@ public final class BookPalette {
             case "DARK" -> 0xA04CFF; case "SHADOW" -> 0x6A5AA8; case "POISON" -> 0xB4E040;
             case "SPATIAL" -> 0xB070FF; case "MIRROR" -> 0xC0F0FF; case "GRAVITY" -> 0x8A4CD0;
             case "TIME" -> 0xE8C050; case "SEALING" -> 0xFF5A78;
-            case "REINFORCEMENT" -> 0xFFC040; case "BEAST" -> 0xFFB060; case "BONE" -> 0xF0EAD0; case "BLOOD" -> 0xE0182C;
+            case "BEAST" -> 0xFFB060; case "BONE" -> 0xF0EAD0; case "BLOOD" -> 0xE0182C;
             case "CREATION" -> 0xFFFFFF; case "COPY" -> 0xA0B0D0; case "ILLUSION" -> 0xD070FF; case "DREAM" -> 0xFFA8E0;
             case "ANTI_MAGIC" -> 0xB01020;
             case "STEEL" -> 0xB8C4D8; case "THREAD" -> 0xFF4060;

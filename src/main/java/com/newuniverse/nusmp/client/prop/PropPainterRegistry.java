@@ -58,7 +58,6 @@ final class PropPainterRegistry {
         ScaleBalancePainter.register();      // Scale casting: the floating balance scale
         SpikePropPainter.register();
         NailPropPainter.register();
-        HairPropPainter.register();
         SongRebuildPropPainter.register();       // 1.93.0: Song, Sound, Soul, Soul Corpse and Memory
         SoundRebuildPropPainter.register();
         SoulRebuildPropPainter.register();

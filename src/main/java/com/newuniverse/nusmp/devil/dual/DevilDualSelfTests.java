@@ -354,6 +354,7 @@ public final class DevilDualSelfTests {
     private static Result icons(MinecraftServer server) {
         int magics = 0, devils = 0;
         for (com.newuniverse.nusmp.blackclover.MagicType m : com.newuniverse.nusmp.blackclover.MagicType.values()) {
+            if (m.removed()) continue;
             String key = m.name().toLowerCase(java.util.Locale.ROOT);
             if (!com.newuniverse.nusmp.skill.icons.EmblemComposer.validKey(key) || !has(com.newuniverse.nusmp.skill.icons.EmblemComposer.magicPath(key))) return Result.fail("no emblem for the grimoire magic " + m);
             magics++;

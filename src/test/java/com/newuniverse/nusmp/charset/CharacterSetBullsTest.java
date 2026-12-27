@@ -107,7 +107,7 @@ class CharacterSetBullsTest {
                 l.addAll(ids(read(SRC.resolve("seal/SecreSeals.java"))));
                 return l;
             }
-            case "book_poison": return ids(between(read(b.resolve("ElementBooks.java")), "public static GrimoireBook poison()", "public static GrimoireBook reinforcement()"));
+            case "book_poison": return ids(between(read(b.resolve("ElementBooks.java")), "public static GrimoireBook poison()", "public static GrimoireBook beast()"));
             case "book_shadow": return ids(between(read(b.resolve("ElementBooks.java")), "public static GrimoireBook shadow()", "public static GrimoireBook poison()"));
             case "book_transmutation": return constants(read(b.resolve("TransmutationRules.java")));
             case "book_recombination": return constants(read(b.resolve("RecombinationRules.java")));

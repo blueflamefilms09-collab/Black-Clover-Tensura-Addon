@@ -21,7 +21,28 @@ public final class MagicKeys {
      * constants can never shift it. Anything listed here that is not an enum constant is caught by the audit.
      */
     public static final Set<String> RESTRICTED = Collections.unmodifiableSet(new LinkedHashSet<>(java.util.List.of(
-            "ANTI_MAGIC", "KOTODAMA", "DEMON_BEAST", "CURSE", "DEMON_FIRE", "DEMON_ICE", "DEMON_LIGHT", "DEMON_WATER")));
+            "ANTI_MAGIC", "KOTODAMA", "DEMON_BEAST", "CURSE", "DEMON_FIRE", "DEMON_ICE", "DEMON_LIGHT", "DEMON_WATER",
+            "HAIR", "SKIN", "TONGUE", "REINFORCEMENT",      // removed by the owner: see SUCCESSOR
+            "ILLUSION")));                                  // no new books until the owner picks what replaces it; books that exist keep working
+
+    /**
+     * The magics the owner had removed, and the magic a grimoire of theirs from an older world becomes. The names stay in the MagicType enum (the ordinals are saved in item
+     * models and packets) but nothing else of them is left: every reader of a saved name goes through {@link #successor}.
+     */
+    public static final java.util.Map<String, String> SUCCESSOR = java.util.Map.of("HAIR", "THREAD", "SKIN", "BODY", "TONGUE", "BODY", "REINFORCEMENT", "BEAST");
+
+    public static boolean isRemoved(String id) { return SUCCESSOR.containsKey(enumKey(id)); }
+
+    /** The name itself, or the magic that took over from a removed one. */
+    public static String successor(String name) { return name == null ? null : SUCCESSOR.getOrDefault(name, name); }
+
+    /** The same for the two parents of a fused grimoire ("FLAME:HAIR"); empty when both end up as one magic. */
+    public static String successorPair(String fusion) {
+        String[] p = fusion == null ? new String[0] : fusion.split(":");
+        if (p.length != 2) return fusion;
+        String a = successor(p[0]), b = successor(p[1]);
+        return a.equals(b) ? "" : a + ":" + b;
+    }
 
     /** The one book whose registry id is not "book_" + the lower-case constant name (the Flame book is "book_fire"). */
     private static String bookException(String key) { return "FLAME".equals(key) ? "book_fire" : null; }

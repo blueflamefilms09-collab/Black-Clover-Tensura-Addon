@@ -174,7 +174,7 @@ class Pages15RulesTest {
     @Test
     void thePlanCoversEveryBookOnceInEightBatchesAndMatchesTheDoc() throws IOException {
         List<String> all = Pages15Plan.allBooks();
-        assertEquals(106, all.size());
+        assertEquals(102, all.size());
         assertEquals(new HashSet<>(all).size(), all.size());
         int sum = 0;
         for (int b = 1; b <= Pages15Plan.BATCHES; b++) {
@@ -182,7 +182,7 @@ class Pages15RulesTest {
             assertFalse(Pages15Plan.nameOf(b).isEmpty());
             sum += Pages15Plan.booksOf(b).size();
         }
-        assertEquals(106, sum);
+        assertEquals(102, sum);
         assertEquals(0, Pages15Plan.batchOf("book_nowhere"));
         assertEquals(0, Pages15Plan.batchOf(null));
         assertEquals("", Pages15Plan.nameOf(0));

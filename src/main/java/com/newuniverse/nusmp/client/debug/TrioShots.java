@@ -46,7 +46,16 @@ final class TrioShots {
             "cast:spike:spike_snare 20", "cast:gravity:gravity_sphere 4 8 16", "cast:gravity:gravity_well 40", "cast:gravity:crushing_weight 10 18", "back:gravity:demon_king 40",
             "back:gravity:weightless_burst 12", "cast:slash:slash_wave 4 8", "back:slash:death_scythe 8 20", "back:slash:lunatic_slash 10", "cast:slash:adaptive_edge 6 16",
             "back:slash:reaper_field 30", "cast:spatial:space_cut 5 10", "cast:spatial:unopening_red_room 30", "cast:spatial:gate_strike 5 14", "back:spatial:dimensional_armour 8 16",
-            "cast:spatial:dimension_collapse 30 56"};
+            "cast:spatial:dimension_collapse 30 56",
+            // group 5
+            "blood.1 6 11", "blood.2 40", "blood.3 7 14", "old_blood.1 11", "old_blood.2 40", "old_blood.3 12", "air.1 6 11", "air.2 40", "air.3 7 14", "old_air.1 11", "old_air.2 40",
+            "old_air.3 12", "black_oil.1 6 11", "black_oil.2 40", "black_oil.3 7 14", "old_black_oil.1 11", "old_black_oil.2 40", "old_black_oil.3 12", "briar.1 6 11", "briar.2 40",
+            "briar.3 7 14", "old_briar.1 11", "old_briar.2 40", "old_briar.3 12", "bubble.1 6 11", "bubble.2 40", "bubble.3 7 14", "old_bubble.1 11", "old_bubble.2 40", "old_bubble.3 12",
+            "copper.1 6 11", "copper.2 40", "copper.3 7 14", "old_copper.1 11", "old_copper.2 40", "old_copper.3 12", "painting.1 6 11", "painting.2 40", "painting.3 7 14",
+            "old_painting.1 11", "old_painting.2 40", "old_painting.3 12", "cast:blood:blood_whip 5 10", "cast:blood:crimson_rain 40", "cast:air:attribute_bolt 5 10",
+            "cast:air:attribute_field 40", "cast:black_oil:tar_pit 40", "back:black_oil:oil_slide 8 16", "cast:bubble:bubble_strike 5 12", "cast:bubble:bubble_trap 20",
+            "back:bubble:bubble_barrier 20", "cast:copper:copper_strike 5 11", "cast:copper:conduction_field 40", "back:copper:copper_plating 12", "cast:painting:brushstroke 5 12",
+            "cast:painting:deux_tempetes 8 20"};
     private static int step = -1, take, pic, at;
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
@@ -94,7 +103,7 @@ final class TrioShots {
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
             run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "tp @s " + (real ? "200 -60 200 0 5" : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
-            if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room"));                                  // a binding is refused on a villager
+            if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room") || what.endsWith(":bubble_trap"));                                  // a binding is refused on a villager
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
             if (zone) { run(mc, "gamemode creative @s"); p.getAbilities().flying = true; p.onUpdateAbilities(); }
             pic = 1; at = 0;

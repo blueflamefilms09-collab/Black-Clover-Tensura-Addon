@@ -144,6 +144,7 @@ public abstract class GrimoireBook extends Skill {
                 l.add(com.newuniverse.nusmp.mana.zone.TrueMagic.page());                 // 1.99.0: True Magic (Mana Method): the real element from a rune array, natural attributes only, same late-game gate
                 l.addAll(com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.pages());   // 3.0.0: the spirit control pages (Summon / Release, Combat Mode, the spirit's abilities), appended after everything; hidden unless a spirit of this magic answers the player
                 l.addAll(com.newuniverse.nusmp.mana.method.ManaMethodPages.pages());       // Mana Method: the Mana Method pages (Flame, Water, Wind, Earth and True Magic Rune), appended after the spirit pages; late-game gate, see usable
+                l.addAll(CraftedSpells.pages());                                          // the four crafted Reinforcement spells, last; hidden until the player wrote them
             }
             c = new PageCache(version, fifteen, ultimate, l);
             cache = c;
@@ -238,6 +239,7 @@ public abstract class GrimoireBook extends Skill {
         if (isSpiritPage(mode)) return com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.usable(this, i, e, page(mode).id());      // 3.0.0: shown only while a spirit of this book's magic answers the player (asked after the Mana Zone gate)
         if (isStore(mode)) return com.newuniverse.nusmp.anim.WeaponStore.allowed(this);      // 5.86.0: only Sword Magic and Anti-Magic store weapons
         if (isDrawWeapon(mode)) return com.newuniverse.nusmp.anim.WeaponStore.allowed(this) || com.newuniverse.nusmp.anim.WeaponStore.hasStored(i);
+        if (page(mode) != null && CraftedSpells.isPage(page(mode).id())) return CraftedSpells.usable(i, e, page(mode).id());
         if (instant(mode)) return true;
         if (page(mode) != null && page(mode).id().equals(STRIKE_ID)) return true;      // 1.5.0: Mana Strike, in every grimoire
         if (page(mode) != null && SignatureSpell.isSig(page(mode).id()))                // 1.16.0: the Signature Spell for every wizard, the born spells for a fused book
@@ -770,6 +772,7 @@ public abstract class GrimoireBook extends Skill {
         }
         manaSense(p);
         com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.sync(this, i, p);      // 3.0.0: the SpiritUi tag that names the spirit pages (only a change is written)
+        CraftedSpells.sync(i, p);
         tickBook(i, p);
     }
 

@@ -25,7 +25,7 @@ public final class Pages15Plan {
         Map<String, Integer> m = new LinkedHashMap<>();
         // Batch 1: Flame, Lightning, Star and Thread
         m.put("book_explosion", 1); m.put("book_storm", 1); m.put("book_thread", 1);
-        m.put("book_magma", 1); m.put("book_sword", 1); m.put("book_reinforcement", 1);
+        m.put("book_magma", 1); m.put("book_sword", 1);
         m.put("book_fire", 1); m.put("book_star", 1); m.put("book_lightning", 1);
         m.put("book_demon_fire", 1);
         // Batch 2: Water, Ice, Fluids and Art
@@ -65,9 +65,9 @@ public final class Pages15Plan {
         m.put("book_beast", 7); m.put("book_body", 7); m.put("book_fungus", 7);
         m.put("book_demon_beast", 7);
         // Batch 8: Seal, Transform and Body
-        m.put("book_sealing", 8); m.put("book_skin", 8); m.put("book_tongue", 8);
+        m.put("book_sealing", 8);
         m.put("book_switching", 8); m.put("book_recombination", 8); m.put("book_transmutation", 8);
-        m.put("book_butoh", 8); m.put("book_modification", 8); m.put("book_hair", 8);
+        m.put("book_butoh", 8); m.put("book_modification", 8);
         m.put("book_nail", 8); m.put("book_scale", 8); m.put("book_spike", 8);
         m.put("book_chain", 8); m.put("book_barrier", 8);
         OWNER = Collections.unmodifiableMap(m);

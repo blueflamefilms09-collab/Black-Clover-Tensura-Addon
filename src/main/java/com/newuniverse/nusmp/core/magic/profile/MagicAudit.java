@@ -151,7 +151,7 @@ public final class MagicAudit {
         Integer cd = guard(p::safeCooldownTicks);
         if (cp == null || cp.isNaN() || cp < 0 || cd == null || cd < 0) add(out, Severity.ERROR, id, "BAD_SAFE_NUMBERS", "safe cost / cooldown defaults are missing or negative");
 
-        if (probe == null || p.isMerged()) return;
+        if (probe == null || p.isMerged() || MagicKeys.isRemoved(id)) return;       // a removed magic has no icon and no texts any more
 
         // ---- everything outside the profile
         if (!icon.isBlank() && !probe.hasResource(icon))

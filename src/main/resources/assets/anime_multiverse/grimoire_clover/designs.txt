@@ -23,7 +23,6 @@ mirror crystal metal great
 gravity cord night
 time bound calf
 sealing plate calf great
-reinforcement plate calf great
 beast bark hide great
 bone bone shell
 blood silk blotch great
@@ -75,7 +74,6 @@ bubble silk silk great
 ice_wedge crystal frost great
 legion plate hide great
 air tall cloud great
-hair cord hide great
 memory tall night great
 mineral crystal stone great
 modification plate metal
@@ -89,7 +87,6 @@ rock bound stone great
 sandstone bound stone
 scale bone shell great
 shakudo plate night great
-skin torn hide great
 smoke cord cloud great
 snow silk frost great
 song tall silk great
@@ -98,7 +95,6 @@ soul silk night
 sound tall calf great
 spike bone shell great
 switching plate silk
-tongue bone hide great
 tree bark hide great
 stone bound stone great
 vine tall moss great

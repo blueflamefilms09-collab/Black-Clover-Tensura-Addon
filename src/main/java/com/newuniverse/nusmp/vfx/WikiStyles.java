@@ -44,7 +44,7 @@ public final class WikiStyles {
 
     private static Entry e(String name, Group group) { return new Entry(name, group); }
 
-    /** Index = the numeric style (keep this order: it is also the order of the texture files and of the shape variations). */
+    /** Index = the numeric style (keep this order, and the rows of the removed Hair, Skin and Tongue: it is also the order of the texture files and of the shape variations). */
     private static final Entry[] TABLE = {
             e("AIR", Group.MOTES),            // 0
             e("HAIR", Group.TRAILS),          // 1

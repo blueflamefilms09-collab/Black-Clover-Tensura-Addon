@@ -146,7 +146,6 @@
     "magic": [
       "LIGHT",
       "SWORD",
-      "REINFORCEMENT",
       "STEEL",
       "DEMON_LIGHT"
     ],
@@ -166,8 +165,7 @@
   "resonance": [
     "LIGHT",
     "SWORD",
-    "STEEL",
-    "REINFORCEMENT"
+    "STEEL"
   ],
   "collapse_seconds": 150,
   "weight": 8,
