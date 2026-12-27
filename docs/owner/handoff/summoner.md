@@ -245,5 +245,5 @@ NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/T
 - All 37 Cecile and Dogora moves cast and hit in the client (docs/previews/ingame/party_cecile.jpg, party_dogora.jpg). Admin test: commit tokens `[clientshot] [shot-party]`.
 - Faint or near-invisible, to be rebuilt: Cecile Store Magic, Sharpened Mind; Dogora Berserk Heavy Blow, Peerless Slash, Fighting Spirit and Emperor Might, Formation Breaker, Molten Hide, Dual Axes.
 - Owner asked (voice/text): new icons for Summoner, Summoner of Beginnings and all party skills, and party effects at the gacha follower / new grimoire quality.
-- Icons: preview only, `tools/party/gen_icons.py` (`--apply` writes them), docs/previews/party_icons.png. The heroes' looks are our own design (no wiki source for them). Waiting for the owner's yes.
-- Effects: not started. Start with Cecile, then Dogora, one hero at a time.
+- Icons: applied (owner: "Use icons, start Cecile"). `python tools/party/gen_icons.py --apply` regenerates them.
+- Effects: Cecile done (`python -B tools/party/gen_fx.py`, preview docs/previews/party_fx_cecile.png, server setting partyMagic=false for the old ones). New: VfxShape.PARTY_FX, skill/PartyFx, party_fx/*. Cost: one packet a cast, at most 444 faces, follower layer caps. Next: Dogora.

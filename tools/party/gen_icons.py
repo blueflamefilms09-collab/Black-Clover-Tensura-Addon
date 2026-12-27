@@ -167,6 +167,18 @@ def main():
         d.text((x + 6, y + 138), iid, fill=(235, 235, 235))
         if apply:
             im.save(old)
+            strip = os.path.join(TEX, "anim", iid + "_anim.png")
+            if os.path.exists(strip):                     # the moving version: a glint crosses the new icon, 12 frames as before
+                out = Image.new("RGBA", (32, 384))
+                for f in range(12):
+                    fr = im.copy(); px = fr.load()
+                    for yy in range(2, 30):
+                        for xx in range(2, 30):
+                            if 0 <= xx + yy - f * 8 < 4:
+                                r, g, b, al = px[xx, yy]
+                                px[xx, yy] = (min(255, r + 70), min(255, g + 70), min(255, b + 70), al)
+                    out.paste(fr, (0, f * 32))
+                out.save(strip)
     os.makedirs(os.path.join(ROOT, "docs/previews"), exist_ok=True)
     sh.save(os.path.join(ROOT, "docs/previews/party_icons.png"))
     print(len(ids), "icons")

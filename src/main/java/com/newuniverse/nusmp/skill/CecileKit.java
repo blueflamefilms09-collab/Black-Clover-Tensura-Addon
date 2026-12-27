@@ -52,4 +52,21 @@ public final class CecileKit {
 
     /** The mastery fraction a move needs (0 = from the start). */
     public static double unlockAt(Move m) { return m.num("mastery", 0.0); }
+
+    /** The baked effect of a move (assets .../party_fx, tools/party/gen_fx.py), or null. */
+    public static String magic(String move) {
+        String name = switch (move) {
+            case "meteor", "great_meteor", "twin_meteor", "star_spark", "star_veil", "mana_ring", "abyss" -> move;
+            case "fire_bolt", "bolt_fire" -> "fire";
+            case "bolt_ice" -> "ice";
+            case "bolt_lightning" -> "lightning";
+            case "bolt_light" -> "light";
+            case "bolt_wind" -> "wind";
+            case "arcane_chain" -> "chain";
+            case "store_magic" -> "store";
+            case "sharpened_mind" -> "mind";
+            default -> null;
+        };
+        return name == null ? null : "party_cecile_" + name;
+    }
 }

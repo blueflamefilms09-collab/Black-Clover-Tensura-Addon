@@ -59,6 +59,12 @@ public class CecileSkill extends PartyHeroSkill {
         Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f), at = p.position().add(0, 1, 0), feet = p.position();
         Vec3 end = eye.add(look.scale(14));
         var lvl = p.serverLevel();
+        String own = CecileKit.magic(mv.id());
+        if (own != null && NUConfig.partyMagic()) {
+            boolean placed = own.endsWith("meteor");                                        // thrown at a place; the bolts fly their full length
+            PartyFx.send(p, own, placed ? DMUtil.lookPoint(p, mv.num("target", 30)) : p.position().add(look.scale(14)));
+            return;
+        }
         switch (mv.id()) {
             case "meteor", "twin_meteor", "great_meteor" -> {
                 Vec3 t = DMUtil.lookPoint(p, mv.num("target", 30)), sky = t.add(-6, 16, -6);

@@ -618,7 +618,10 @@ public enum VfxShape {
     ONE_FOR_ALL,
 
     // ---- Half-Cold Half-Hot (docs/owner/mha/half_cold_half_hot), drawn by vfx.client.layer.HchhLayer: the seed is the phase (skill.hchh.HeatRules.FX_*). Looks only.
-    HALF_COLD_HALF_HOT;
+    HALF_COLD_HALF_HOT,
+
+    // ---- party effects in the follower effects' format (skill.PartyFx, tools/party/gen_fx.py), drawn by FollowerFxLayer: the seed is the move. Looks only; server setting partyMagic.
+    PARTY_FX;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();
