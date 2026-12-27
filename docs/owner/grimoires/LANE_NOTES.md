@@ -551,3 +551,13 @@ Built after those pictures (WAITING for the owner's yes, not in the mod):
 - Faces, worst case seen in the preview tool: two blades 344; two gloves and two boots with lightning under 1,500 (slice 37: 1,552 and 2,160). No entities, no packets of their own.
 - Previews `previews/slice38_*`. Drafts, WAITING for the owner's yes. Not checked: first person, a real game.
 - Slice 35/36 build `b0d76c0a5` is released: v7.54.0-b2201, build and server smoke test green, jar 429,989,631 bytes.
+
+## Slice 39: the worn pieces are IN THE MOD (owner, 2026-12-27: "Put them in the mod")
+
+- **REPLACED**: Forearm Blades and Edge Guard (Slash): the two flat lights beside the body became the green blades on the arms; the short shimmer after every other Slash spell is the same blades for three seconds (`armour_policy.json`), Jack's own flourish too. Thunder God's Gloves: the ring of lightning round the body for 20 s became the gloves on the hands.
+- **NEW**: Thunder God's Boots are worn for the 5 s in which the stored charge waits. Shapes `THUNDER_GLOVES`, `THUNDER_BOOTS`, appended last.
+- **KEPT**: all damage, cost, wait and buffs. The old looks come back with the client setting `visual.flowingMagic = false`. The shape `SLASH_BLADES` of relics, bosses and other skills in other colours keeps its look.
+- **How**: `MagicWear` reads the Blender models once (`assets/anime_multiverse/magic_wear/*.txt`, 93 KB together); `TimeArms` gives the frames of arms AND legs from the posed player model, other bodies get the swing of their walk; over a chestplate or boots the pieces are 42 percent wider so that the armour does not hide them; casting again does not make a piece grow a second time; in first person the pieces are drawn with the hand (light halos are left out there).
+- **Cost** (`FlowSpellsTest`): blades 344 faces, gloves under 900, boots under 700 for the nearest wearer; for the fourth wearer on 344, 530, 430. One packet per cast to players nearby, no entities, no work per tick on the server, no allocation per frame.
+- **Admin**: `/anime_multiverse vfx slash_blades | thunder_gloves | thunder_boots` puts them on without a spell.
+- Models made in Blender: all three (`tools/blender/magic_wear.py`).

@@ -2,6 +2,8 @@ package com.newuniverse.nusmp.vfx.client.layer;
 
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
+import com.newuniverse.nusmp.vfx.client.flow.TimeArms;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
@@ -64,13 +66,18 @@ public class SlashCompassMercuryLayer extends AbstractVfxLayer {
         };
     }
 
+    @Override public void onSpawn(VfxInstance inst) { if (inst.shape == VfxShape.SLASH_BLADES) TimeArms.start(inst); }
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         // 3D Compass Magic (docs/magic/compass_3d.md): with visual.compass3d on (the default) the one 3D compass and its 3D props are the Compass look; the flat effects below are kept and drawn when it is off
         if ((inst.shape == VfxShape.COMPASS_ARRAY || inst.shape == VfxShape.COMPASS_NEEDLE || inst.shape == VfxShape.COMPASS_LOCK)
                 && com.newuniverse.nusmp.compass3d.CompassVisualConfig.compass3d()) return;
         switch (inst.shape) {
-            case SLASH_BLADES -> blades(inst, ctx, buf);
+            case SLASH_BLADES -> { if (!FlowDraw.render(inst, ctx, buf)) blades(inst, ctx, buf); }
             case SLASH_WAVE -> wave(inst, ctx, buf);
             case SLASH_SCYTHE -> scythe(inst, ctx, buf);
             case COMPASS_ARRAY -> array(inst, ctx, buf);

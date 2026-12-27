@@ -37,7 +37,8 @@ public final class VfxCommand {
             case TIME_STASIS -> { VfxSpawn.send(player.serverLevel(), shape, target.add(0, 1, 0), target.add(0, 1, 0), 0, 0, 2f * power); return 1; }
             case TIME_CLOCK -> { VfxSpawn.send(player.serverLevel(), shape, target, target.add(0, 6 + 6 * power, 0), 0, 0, 12f * power); return 1; }
             case TIME_REWIND -> { VfxSpawn.send(player.serverLevel(), shape, target, target.add(0, 1, 0), 0, 0, 1.6f * power); return 1; }
-            case TIME_ACCEL -> { VfxSpawn.sendFollowing(player.serverLevel(), shape, player, player.position().add(0, 1, 0), 0, 0, power); return 1; }
+            case TIME_ACCEL, THUNDER_GLOVES, THUNDER_BOOTS -> { VfxSpawn.sendFollowing(player.serverLevel(), shape, player, player.position().add(0, 1, 0), 0, 0, power); return 1; }
+            case SLASH_BLADES -> { VfxSpawn.sendFollowing(player.serverLevel(), shape, player, player.position().add(0, 1, 0), 0xFF48FF7A, 0, power); return 1; }
             case SEAL_CHAINS -> { VfxSpawn.send(player.serverLevel(), shape, target.add(0, 0.9, 0), target, 0, 0, power); return 1; }      // Sealing Magic: on the spot you look at, as on a target there
             case SEAL_TRINITY -> { VfxSpawn.send(player.serverLevel(), shape, target.add(0, 0.9, 0), target, 0, 0, 1.13f * power); return 1; }
             case CHAIN_FX2, DARKFX_ZONE, LIGHTNINGFX_ZONE, CRYSTAL_FX2, MERCURY_FX2,

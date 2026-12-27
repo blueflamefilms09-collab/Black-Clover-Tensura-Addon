@@ -7,7 +7,7 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
  * No Minecraft class is named: the tests run it.
  */
 public enum FlowSpells {
-    STARFALL, GARDEN, FRONT, STASIS, CLOCK, REWIND, ACCEL, ACCEL_LEFT, ACCEL_RIGHT, CHAINS, TRINITY;
+    STARFALL, GARDEN, FRONT, STASIS, CLOCK, REWIND, ACCEL, ACCEL_LEFT, ACCEL_RIGHT, CHAINS, TRINITY, SCYTHE_LEFT, SCYTHE_RIGHT, GLOVE_LEFT, GLOVE_RIGHT, BOOT_LEFT, BOOT_RIGHT;
 
     /** Mixed spells burn out for a while after their last hit at tick 32: the server's 46 ticks would cut that off. */
     public static final int MIXED_TICKS = 60;
@@ -33,6 +33,12 @@ public enum FlowSpells {
             case ACCEL_RIGHT -> TimeFlow.accel(m, t, dur, -1);
             case CHAINS -> { if (high == 0) SealFlow.chains(m, t, dur, size); else SealFlow.ward(m, t, dur, size); }
             case TRINITY -> SealFlow.trinity(m, t, dur, size);
+            case SCYTHE_LEFT -> MagicWear.fin(m, t, dur, 1);
+            case SCYTHE_RIGHT -> MagicWear.fin(m, t, dur, -1);
+            case GLOVE_LEFT -> MagicWear.glove(m, t, dur, 1);
+            case GLOVE_RIGHT -> MagicWear.glove(m, t, dur, -1);
+            case BOOT_LEFT -> MagicWear.boot(m, t, dur, 1);
+            case BOOT_RIGHT -> MagicWear.boot(m, t, dur, -1);
         }
     }
 

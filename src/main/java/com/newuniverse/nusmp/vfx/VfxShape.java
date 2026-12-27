@@ -610,7 +610,9 @@ public enum VfxShape {
     BLOOM_STRIKE, BLOOM_LASH, BLOOM_SPIKES, BLOOM_JAVELIN, BLOOM_VINES, BLOOM_CAGE, BLOOM_WALL, BLOOM_COAT, BLOOM_LEAP, BLOOM_GARDEN,
     BLOOM_THICKET, BLOOM_SCENT, BLOOM_WHIRL, BLOOM_HEAL, BLOOM_SPEAR, BLOOM_TREE, BLOOM_ROSES, BLOOM_QUEEN, BLOOM_SEED, BLOOM_GRAB, BLOOM_STAR_THORN, BLOOM_LAND,
     // ---- a wizard's own spells and mixed magics as 3D bodies, appended after BLOOM_LAND, drawn by vfx.client.layer.BornMagicLayer: like BORN_BEAM .. BORN_RAIN, and the seed also carries both magics (MixParts). Looks only.
-    MIX_BEAM, MIX_NOVA, MIX_WAVE, MIX_RAIN;
+    MIX_BEAM, MIX_NOVA, MIX_WAVE, MIX_RAIN,
+    // ---- Thunder God's Gloves and Boots worn on the followed body (docs/owner/grimoires/LANE_NOTES.md), appended after MIX_RAIN, drawn by vfx.client.layer.LightningFxLayer. visual.flowingMagic = false plays LIGHTNINGFX_ZONE for the gloves and nothing for the boots, as before.
+    THUNDER_GLOVES, THUNDER_BOOTS;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

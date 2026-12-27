@@ -19,6 +19,8 @@ final class FlowShots {
     /** what; the ticks at which a picture is taken. "old" = visual.flowingMagic off, "night" = at midnight. */
     private static final String[] TAKES = {
             "stasis 4 30 66", "clock 9 22 48", "rewind 4 18", "chains 11 21 50", "trinity 14 25 33 36", "starfall 14 30 38", "garden 16 26 34", "front 14 30 38",
+            "scythe_walk 16 24 32", "scythe_front 20 26", "scythe_hand 14 24", "scythe_sword 14 24", "old_scythe_front 20",
+            "gear_walk 16 24 32", "gear_front 20 26", "gear_hand 14 24", "gear_sword 14 24", "gear_mail_front 20", "scythe_mail_front 20",
             "accel_walk 16 24 32", "accel_front 20 26", "accel_hand 14 24", "accel_sword 14 24", "barrier 40", "barrier_out 40", "crowd 30",
             "old_stasis 30", "old_clock 22", "old_rewind 18", "old_accel_front 20", "old_chains 21", "old_trinity 25 32", "old_barrier 40", "old_barrier_out 40",
             "night_stasis 30", "night_clock 22", "night_chains 21", "night_trinity 32", "night_starfall 30"};
@@ -43,11 +45,16 @@ final class FlowShots {
             case "starfall" -> mix(far, "FLAME", "STAR");
             case "garden" -> mix(far, "EYE", "BRIAR");
             case "front" -> mix(far, "STORM", "GRAVITY");
+            case "scythe_walk", "scythe_front", "scythe_hand", "scythe_sword" -> play(VfxShape.SLASH_BLADES, p.position(), p.position().add(0, 1, 0), 60, 1, p.getId(), 7);
+            case "scythe_mail_front" -> play(VfxShape.SLASH_BLADES, p.position(), p.position().add(0, 1, 0), 60, 1, p.getId(), 7);
+            case "gear_walk", "gear_front", "gear_hand", "gear_sword", "gear_mail_front" -> { play(VfxShape.THUNDER_GLOVES, p.position(), p.position().add(0, 1, 0), 60, 1, p.getId(), 7); play(VfxShape.THUNDER_BOOTS, p.position(), p.position().add(0, 1, 0), 60, 1, p.getId(), 7); }
             default -> play(VfxShape.TIME_ACCEL, p.position(), p.position().add(0, 1, 0), 60, 1, p.getId(), 7);
         }
     }
 
     private static void mix(Vec3 c, String a, String b) { play(VfxShape.MIX_NOVA, c, c.add(0, 1, 0), 46, 4.6f, -1, MixParts.bits(a, b) | MixParts.NAMED | 2); }
+
+    private static boolean arms(String what) { return what.startsWith("accel") || what.startsWith("scythe") || what.startsWith("gear"); }
 
     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
     static int next(Minecraft mc, Player p) {
@@ -67,17 +74,18 @@ final class FlowShots {
         if (pic == 0) {                                                                          // set the scene
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
-            boolean arms = what.startsWith("accel"), big = "clock crowd".contains(what), wide = "starfall garden front".contains(what);
-            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "tp @s 200 -60 " + (what.equals("accel_walk") ? 190 : big ? 194 : wide ? 196 : 201) + " 0 " + (big ? -6 : wide ? -8 : 8),
-                    "item replace entity @s weapon.mainhand with " + (what.equals("accel_sword") ? "minecraft:iron_sword" : "air"));
-            mc.options.setCameraType(what.equals("accel_walk") || what.equals("barrier_out") ? CameraType.THIRD_PERSON_BACK : what.equals("accel_front") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
-            mc.options.hideGui = !arms || what.equals("accel_walk") || what.equals("accel_front");     // the hand is drawn with the screen's own things only
+            boolean arms = arms(what), big = "clock crowd".contains(what), wide = "starfall garden front".contains(what);
+            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "tp @s 200 -60 " + (what.endsWith("_walk") ? 190 : big ? 194 : wide ? 196 : 201) + " 0 " + (big ? -6 : wide ? -8 : 8),
+                    "item replace entity @s weapon.mainhand with " + (what.endsWith("_sword") ? "minecraft:iron_sword" : "air"),
+                    "item replace entity @s armor.chest with " + (what.contains("mail") ? "minecraft:iron_chestplate" : "air"), "item replace entity @s armor.feet with " + (what.contains("mail") ? "minecraft:iron_boots" : "air"));
+            mc.options.setCameraType(what.endsWith("_walk") || what.equals("barrier_out") ? CameraType.THIRD_PERSON_BACK : what.endsWith("_front") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
+            mc.options.hideGui = !arms || what.endsWith("_walk") || what.endsWith("_front");     // the hand is drawn with the screen's own things only
             pic = 1; at = 0;
             return 25;
         }
         if (at == 0) {
             cast(mc, p, what);
-            mc.options.keyUp.setDown(what.equals("accel_walk"));
+            mc.options.keyUp.setDown(what.endsWith("_walk"));
         } else {
             ClientShot.shot(mc, "system_flow_" + (take < 10 ? "0" : "") + take + "_" + f[0] + "_t" + at);
             ClientShot.say("flow: " + f[0] + " at " + at + ", " + mc.getFps() + " frames a second");
@@ -85,7 +93,7 @@ final class FlowShots {
         }
         if (pic >= f.length) { mc.options.keyUp.setDown(false); take++; pic = 0; return 5; }
         int to = Integer.parseInt(f[pic]), wait = to - at;
-        if (what.equals("accel_front") || pic == 2 && what.startsWith("accel") && !what.equals("accel_walk")) p.swing(InteractionHand.MAIN_HAND);
+        if (what.endsWith("_front") || pic == 2 && arms(what) && !what.endsWith("_walk")) p.swing(InteractionHand.MAIN_HAND);
         at = to;
         return wait;
     }

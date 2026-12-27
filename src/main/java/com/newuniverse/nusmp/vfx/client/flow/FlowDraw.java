@@ -27,7 +27,7 @@ public final class FlowDraw {
 
     public static final int CAP = MagicMesh.MAX_QUADS * 4;
     /** The yellow of the Time grimoire and the gold of the Sealing one: their spells. The chains and clocks of other skills, in other colours, keep their look. */
-    private static final int TIME_BOOK = 0xF5D76E, SEAL_BOOK = 0xE8C26A;
+    private static final int TIME_BOOK = 0xF5D76E, SEAL_BOOK = 0xE8C26A, SLASH_BOOK = 0x48FF7A;
 
     private static final MagicMesh MESH = new MagicMesh();
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f();
@@ -39,13 +39,15 @@ public final class FlowDraw {
 
     /** The shapes that have a flowing look. */
     public static boolean has(VfxShape s) {
-        return switch (s) { case TIME_STASIS, TIME_CLOCK, TIME_REWIND, TIME_ACCEL, SEAL_CHAINS, SEAL_TRINITY, MIX_NOVA -> SolidSpells.flowing(); default -> FlowTrios.of(s) >= 0 && SolidSpells.flowing(); };
+        return switch (s) { case TIME_STASIS, TIME_CLOCK, TIME_REWIND, TIME_ACCEL, SEAL_CHAINS, SEAL_TRINITY, MIX_NOVA, SLASH_BLADES, THUNDER_GLOVES, THUNDER_BOOTS -> SolidSpells.flowing(); default -> FlowTrios.of(s) >= 0 && SolidSpells.flowing(); };
     }
 
     /** Is this effect drawn here? */
     public static boolean takes(VfxInstance inst) {
         if (!has(inst.shape)) return false;
         if (inst.shape == VfxShape.MIX_NOVA) return mixed(inst.payload) != null;
+        if (inst.shape == VfxShape.THUNDER_GLOVES || inst.shape == VfxShape.THUNDER_BOOTS) return inst.payload.followEntity() >= 0;
+        if (inst.shape == VfxShape.SLASH_BLADES) return inst.payload.followEntity() >= 0 && (inst.color & 0xFFFFFF) == SLASH_BOOK;     // relics and bosses borrow the shape in other colours
         if (inst.shape == VfxShape.TIME_STASIS && inst.duration < 10) return false;     // the quick trail of small balls behind Lucius: over before the glass could close
         int trio = FlowTrios.of(inst.shape);
         if (trio >= 0 && trio % 3 == FlowTrios.CAST && inst.duration > 60 && !FlowTrios.stays(trio, inst.duration)) return false;      // Herd of Red Beasts: a bolt that stands for five seconds is no bolt
@@ -88,6 +90,7 @@ public final class FlowDraw {
                 if (inst.payload.followEntity() >= 0) { TimeArms.render(inst, ctx, buf, t); return true; }
                 spell = FlowSpells.ACCEL; at = a.y == b.y ? a.subtract(0, 1, 0) : at;
             }
+            case SLASH_BLADES, THUNDER_GLOVES, THUNDER_BOOTS -> { TimeArms.render(inst, ctx, buf, t); return true; }
             case SEAL_CHAINS -> { spell = FlowSpells.CHAINS; high = inst.payload.followEntity() >= 0 ? 1 : 0; }      // the one that follows is the barrier
             case SEAL_TRINITY -> spell = FlowSpells.TRINITY;
             default -> { spell = mixed(inst.payload); at = a; }
