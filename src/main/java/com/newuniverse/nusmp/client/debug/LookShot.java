@@ -33,7 +33,7 @@ final class LookShot {
     private static final java.util.Map<String, String> NO_KIT = new java.util.TreeMap<>(java.util.Map.of("wtree_the_tree_goes_home", "world_tree_guardian"));
     /** The skill icons, the skill window and the ability keys first: seen and approved, so they are left out unless they change (10 minutes). */
     private static final boolean ICONS = false;
-    private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress", "thornbow", "nightfall_huntress", "mistwalker", "abyss_harpooner"};
+    private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress", "thornbow", "nightfall_huntress", "mistwalker", "abyss_harpooner", "ravenshot"};
     private static int step = -1, part, bow;
 
     /** One step; returns the ticks to wait before the next, or -1 when the scene is over. */

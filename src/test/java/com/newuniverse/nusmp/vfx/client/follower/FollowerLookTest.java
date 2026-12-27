@@ -31,7 +31,7 @@ class FollowerLookTest {
         src = src.substring(src.indexOf("IDS = Set.of("), src.indexOf("WHOLE ="));
         Set<String> named = new HashSet<>();
         for (var m = java.util.regex.Pattern.compile("\"([a-z_]+)\"").matcher(src); m.find(); ) named.add(m.group(1));
-        assertEquals(39, named.size());
+        assertEquals(46, named.size());
         assertEquals(named, all().keySet());
         for (String id : named) assertTrue(Files.exists(PICTURES.resolve(id + ".png")) && Files.exists(PICTURES.resolve(id + "_look.png")), id);
     }
