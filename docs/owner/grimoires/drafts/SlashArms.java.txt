@@ -1,0 +1,58 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
+import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Forearm Blades: a scythe of mana grown out of each forearm. In the frame of an arm: the end of the hand at 0, the shoulder up along y, the front of the arm along z, outwards = side * x. */
+public final class SlashArms {
+    private static final int DEEP = 0xFF06381A, GLASS = 0xFF1FA84C, GREEN = 0xFF48FF7A, PALE = 0xFFC8FFD6, WHITE = 0xFFFFFFFF;
+    private static final float[] P = new float[6];
+
+    /** The middle line of the blade at f: 0-2 the place, 3-5 along it. It leaves the forearm under the elbow, runs past the hand and bends back like the blade of a scythe. */
+    private static void line(float f, float grow, float side) {
+        float a = 0.10f + 1.75f * f * f * 0.62f + 0.42f * f, r = 1.70f * grow;                 // the angle it has turned by
+        float y = 0.60f, z = 0.09f; int n = 12; float df = f / n;
+        for (int i = 0; i < n; i++) { float g = (i + 0.5f) * df, b = 0.10f + 1.08f * g * g + 0.42f * g; y -= cos(b) * r * df; z -= sin(b) * r * df; }
+        P[0] = side * (0.160f + 0.08f * f); P[1] = y; P[2] = z; P[3] = 0.05f * side; P[4] = -cos(a); P[5] = -sin(a);
+    }
+
+    private static float wide(float f, float grow) { return 0.34f * grow * (f < 0.14f ? 0.35f + 0.65f * smooth(f / 0.14f) : (float) Math.pow(1 - (f - 0.14f) / 0.86f, 0.78f)); }
+
+    public static void draw(MagicMesh m, float t, float dur, int side) {
+        float left = 1 - smooth((t - dur + 8) / 8), grow = ease(t / 7f) * (0.35f + 0.65f * left); if (left < 0.03f) return;
+        int n = m.some(28, 14);
+        // the blade, both sides of it: a dark back with barbs, a hard ridge, then the ground part down to a white edge on the hollow side, as on a scythe
+        for (int part = 0; part < 4; part++) {
+            int way = part < 2 ? 1 : -1; boolean ground = part % 2 == 1;
+            for (int i = 0; i <= n; i++) {
+                float f = i / (float) n, w = wide(f, grow), h = way * 0.030f * (1 - 0.8f * f); line(f, grow, side); float by = -P[5], bz = P[4], rq = 0.10f * w;
+                float barb = f > 0.10f && f < 0.80f ? 0.075f * grow * (1 - (f * 7) % 1) * (1 - 0.6f * f) : 0;
+                float q = ground ? 0.55f * w : -0.45f * w - barb;
+                m.node(P[0] + h, P[1] + by * rq, P[2] + bz * rq, 0.5f, 0.5f, alpha(ground ? blend(GLASS, GREEN, 0.35f + 0.5f * f) : blend(DEEP, GLASS, 0.55f), left * 0.96f));
+                m.node(P[0], P[1] + by * q, P[2] + bz * q, 0.5f, 0.5f, alpha(ground ? WHITE : DEEP, left));
+            }
+            m.net(SOFT, false, 2);
+        }
+        // the ground edge catches the light; a gleam runs down it
+        for (int o = 0; o < 2; o++) {
+            for (int i = 0; i <= n; i++) { float f = i / (float) n; line(f, grow, side); float w = wide(f, grow), run = clamp(1 - Math.abs(f * 1.4f - (t * 0.045f + side * 0.2f) % 1.6f) * 6);
+                m.point(P[0], P[1] - P[5] * 0.56f * w, P[2] + P[4] * 0.56f * w, (o == 0 ? 0.040f : 0.010f) * (1 - 0.6f * f) * (1 + run), alpha(o == 0 ? GREEN : WHITE, left * (o == 0 ? 0.30f + 0.45f * run : 0.8f))); }
+            m.ribbon(STREAK, true, 1, 0);
+        }
+        // it grows out of the arm: a band of the same mana holds it, with a spur back over the elbow and small thorns
+        for (int b = 0; b < 2; b++) {
+            float y = b == 0 ? 0.50f : 0.24f, h = 0.020f, r = 0.136f, on = 0.95f * left * clamp(grow * 2);
+            for (int i = 0; i <= 4; i++) { float x = (i == 0 || i == 3 || i == 4 ? side : -side) * r, z = (i % 4 < 2 ? 1 : -1) * r, w = i == 0 || i == 3 || i == 4 ? 1.7f : 1;
+                m.node(x, y + h * w, z, 0.5f, 0.5f, alpha(GLASS, on)); m.node(x * 1.12f, y, z * 1.12f, 0.5f, 0.5f, alpha(GREEN, on)); m.node(x, y - h * w, z, 0.5f, 0.5f, alpha(DEEP, on)); }
+            m.net(SOFT, false, 3);
+        }
+        for (int i = 0; i < 3; i++) {
+            float y = 0.56f - 0.15f * i, s = grow * (i == 0 ? 0.42f : 0.20f - 0.03f * i), l = i == 0 ? 0.92f : 0.35f, o = i == 0 ? 0.20f : 0.75f, z = i == 0 ? -0.42f : 0.55f;
+            point3(m, side * 0.13f, y, i == 0 ? -0.02f : 0.10f, side * o * s, l * s, z * s, s * 0.17f, s * 0.15f, 0.3f, 0.6f, 5, 0, DEEP, GREEN, left);
+        }
+        m.light(side * 0.16f, 0.45f, 0, 0.30f, GREEN, 0.35f * left * (0.8f + 0.2f * sin(t * 0.35f)));
+    }
+}

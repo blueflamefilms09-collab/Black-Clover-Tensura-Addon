@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.book;
 
 import com.newuniverse.nusmp.blackclover.GrimoirePages;
 import com.newuniverse.nusmp.book.pages15.Pages15Kit;
-import com.newuniverse.nusmp.book.pages15.Pages15Kit.Tier;
+import com.newuniverse.nusmp.book.pages15.Pages15Rules.Tier;
 import com.newuniverse.nusmp.quests.NusmpEvents;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
