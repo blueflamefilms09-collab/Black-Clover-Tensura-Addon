@@ -35,6 +35,9 @@ final class PartyShots {
         add(out, "krena_extra", NUSkills.LIMIT_BREAK, 4, "minecraft:netherite_sword");
         add(out, "krena_unique", NUSkills.SWORD_SAINT, 6, "minecraft:netherite_sword");
         add(out, "krena_ult", NUSkills.HEAVENLY_RIDER_EMPEROR, 8, "minecraft:netherite_sword");
+        add(out, "keel_extra", NUSkills.DROPS_OF_GOD, 3, "anime_multiverse:emberwake_staff");
+        add(out, "keel_unique", NUSkills.SAINT, 5, "anime_multiverse:emberwake_staff");
+        add(out, "keel_ult", NUSkills.HOLY_EMPEROR, 5, "anime_multiverse:emberwake_staff");
         return out.toArray(Cast[]::new);
     }
 
@@ -45,7 +48,7 @@ final class PartyShots {
     /** Ticks to wait before the next call, or 0 when every picture is taken. */
     static int next(Minecraft mc, Player p) {
         if (casts == null) {
-            casts = java.util.Arrays.stream(build()).filter(c -> c.name().startsWith("krena")).toArray(Cast[]::new);
+            casts = java.util.Arrays.stream(build()).filter(c -> c.name().startsWith("keel")).toArray(Cast[]::new);
             mc.options.hideGui = true;                       // no chat, titles or held shield over the picture
             mc.options.setCameraType(CameraType.FIRST_PERSON);   // the camera is a stand beside the player, see side()
             ClientShot.onServer(mc, p, sp -> {

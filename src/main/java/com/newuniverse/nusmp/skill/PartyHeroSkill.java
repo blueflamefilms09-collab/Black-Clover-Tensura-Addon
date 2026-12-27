@@ -97,7 +97,10 @@ public class PartyHeroSkill extends NUSkill {
     /** A move the shared code does not know: true/false = done/nothing happened, null = run the shared move. */
     protected Boolean custom(ManasSkillInstance instance, ServerPlayer p, Move mv) { return null; }
     /** The cast look; {@code spot} = where a move thrown at a place was aimed. */
-    protected void fx(ServerPlayer p, Move mv, Vec3 spot) { SkillUtil.castVfx(p, 0xFF000000 | (def.hero().hashCode() & 0xFFFFFF) | 0x404040); }
+    protected void fx(ServerPlayer p, Move mv, Vec3 spot) {
+        if (NUConfig.partyMagic() && PartyFx.sendOwn(p, def.hero(), mv, spot)) return;
+        SkillUtil.castVfx(p, 0xFF000000 | (def.hero().hashCode() & 0xFFFFFF) | 0x404040);
+    }
 
     // ------------------------------------------------------------------------------------------------------- the passives (the skill's toggle in the Tensura menu, like the Veldanava skills)
     @Override public boolean canBeToggled(ManasSkillInstance instance, LivingEntity entity) { return def.passives().length > 0; }

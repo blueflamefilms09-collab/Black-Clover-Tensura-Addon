@@ -748,6 +748,198 @@ def kr_wyrm(m, t):
     flames(m, spot, 1.6, 3.0 * a * rise, t, 16, (ORANGE, HOT, FIRE), .34 * a); debris(m, spot, clamp((t - 6) / 18) if 6 < t < 24 else 0, 4, 12, 5, .24)
 
 
+# ---------------------------------------------------------------- Keel: the Saint. Warm gold, white, herb green; drops, haloes, walls of light
+HERB, HERB2, PETAL = 0xFF50C868, 0xFF2E8A48, 0xFFFFB8D0
+
+
+def drop(m, c, k, col=GOLD):
+    if k <= .03: return
+    c = V(c); m.gem(c + (0, .28 * k, 0), UP, .17 * k, .8 * k, col, 0, False); m.ball(c, .17 * k, col, 1, .9, 3, 8); m.glow(c, .55 * k, col, .8)
+
+
+def cross(m, c, k, col=WHITE, th=.2):
+    c = V(c)
+    m.gem(c, UP, th * k, 2.2 * k, col, 0, False); m.gem(c + (0, .3 * k, 0), (1, 0, 0), th * k, 1.4 * k, col, 0, False)
+
+
+def halo(m, c, r, a, col=GILT):
+    band(m, c, UP, r * .82 * a, r * a, col, 20); band(m, c, UP, r * 1.12 * a, r * 1.18 * a, CREAM, 20)
+
+
+def motes(m, t, n, r, h, cols, a, size=.09, speed=.045):
+    for i in range(n):
+        an = tau * rnd(i, 1) + t * .03; rr = r * (.25 + .75 * rnd(i, 2)); y = ((t * speed + rnd(i, 3)) % 1)
+        m.gem((cos(an) * rr, h * y, sin(an) * rr), UP, size * a * (1 - y), size * 5 * a * (1 - y * .5), cols[i % len(cols)], an, False)
+
+
+def wings(m, c, k, t, col=CREAM, col2=GILT):
+    c = V(c)
+    for sg in (1, -1):
+        for i in range(7):
+            lift = .75 - i * .22 + .08 * sin(t * .2); d = V(P.unit((sg, lift, -.15))); root = c + V(sg * .25, .35 - i * .12, -.35)
+            m.gem(root + d * (1.0 - i * .06) * k, d, .15 * k, (2.0 - i * .14) * k, (col, col2)[i % 2], i, False)
+
+
+def ke_tear(m, t):
+    a = life(t, 30); y = 3.6 - 2.4 * clamp(t / 10) ** 2
+    if t < 11: drop(m, (0, y, 0), 1.2)
+    b = (t - 10) / 14
+    if 0 <= b < 1:
+        for k in range(3):
+            q = clamp(b - k * .15); band(m, (0, .08, 0), UP, 2.2 * out(q) - .2 * (1 - q), 2.2 * out(q), (GILT, CREAM, GILT)[k], 22) if q > 0 else None
+        burst(m, (0, 1.2, 0), b, 1.6, (GILT, CREAM), 10, 1.0); m.glow((0, 1.2, 0), 1.8 * (1 - b), GILT, .9)
+    motes(m, t, 12, 1.1, 2.4, (GILT, CREAM), a)
+
+
+def ke_drops(m, t):
+    a = life(t, 44)
+    for i in range(5):
+        an = tau * i / 5 + t * .08; fall_ = clamp((t - i * 1.5) / 14)
+        if fall_ < 1: drop(m, (cos(an) * 1.3 * (1 - fall_ * .7), 4.2 - 3.0 * fall_ ** 2, sin(an) * 1.3 * (1 - fall_ * .7)), a)
+    g = life(t - 12, 32)
+    if g > 0:
+        halo(m, (0, 2.8, 0), .8, g); wings(m, (0, 1.2, 0), g, t); flames(m, (0, 0, 0), .8, 2.6 * g, t, 12, (CREAM, GILT, SUN), .18 * g); m.glow((0, 1.3, 0), 2.0 * g, SUN, .7)
+    sigil(m, (0, .06, 0), UP, 2.0 * a, GILT, t, CREAM, 6)
+
+
+def ke_dawn(m, t):
+    a = life(t, 26); c = V(0, 2.4 + .5 * out(t / 12), -.6)
+    band(m, c, FWD, .45 * a, .62 * a, ORANGE, 12, 0, .5); band(m, c, FWD, 0.0, .42 * a, GILT, 10, 0, .5) if a > .1 else None
+    for i in range(7):
+        an = pi * (i + .5) / 7; d = V(cos(an), sin(an), 0); m.gem(c + d * (1.0 + .12 * sin(t * .5 + i)) * a, d, .07 * a, .7 * a, (GILT, CREAM)[i % 2], 0, False)
+    motes(m, t, 14, .9, 2.0, (CREAM, GILT, PETAL), a); m.glow(c, 1.2 * a, GILT, .7); band(m, (0, .06, 0), UP, .9 * a, 1.0 * a, GILT, 20)
+
+
+def ke_heal(m, t):
+    a = life(t, 26)
+    for i in range(7):
+        an = tau * i / 7 + t * .09; y = (t * .055 + rnd(i, 2)) % 1; cross(m, (cos(an) * .95, .3 + 2.2 * y, sin(an) * .95), .24 * a * (1 - y * .6), (MINT, GILT, WHITE)[i % 3], .22)
+    sigil(m, (0, .06, 0), UP, 1.4 * a, HERB, t, MINT, 4); m.glow((0, 1.2, 0), 1.4 * a, LEAF, .55)
+
+
+def ke_purify(m, t):
+    a = life(t, 24, 5)
+    for k in range(3):
+        y = (t * .08 + k / 3) % 1; band(m, (0, .1 + 2.4 * y, 0), UP, (1.05 - .15 * y) * a - .09, (1.05 - .15 * y) * a, (WHITE, SKY, CREAM)[k], 22)
+    for i in range(10):                                                            # what clings to them is pushed off and fades
+        q = clamp((t - rnd(i, 1) * 8) / 14); an = tau * i / 10
+        if 0 < q < 1: m.gem((cos(an) * (.4 + 2.0 * q), .4 + 1.6 * rnd(i, 2) + q * .5, sin(an) * (.4 + 2.0 * q)), (cos(an), .4, sin(an)), .12 * (1 - q), .4, (VOID, DEEP)[i % 2], i, False)
+    motes(m, t, 12, .8, 2.6, (WHITE, SKY), a, .06, .07); m.glow((0, 1.2, 0), 1.2 * a, SKY, .45)
+
+
+def ke_cleanse(m, t):
+    a = (t - 2) / 20
+    if 0 <= a < 1:
+        r = 12 * out(a); band(m, (0, .1, 0), UP, r - .9 * (1 - a), r, WHITE, 36); band(m, (0, .5, 0), UP, r * .9 - .3 * (1 - a), r * .9, SKY, 32)
+        for i in range(24):
+            an = tau * i / 24; m.gem((cos(an) * r * .96, .3 + 1.6 * sin(pi * a), sin(an) * r * .96), UP, .14 * (1 - a), 1.1 * (1 - a), (WHITE, CREAM)[i % 2], an, False)
+    k = life(t, 24, 6); cross(m, (0, 3.0, 0), .75 * k, WHITE); m.glow((0, 3.0, 0), 1.8 * k, SKY, .8); motes(m, t, 14, 2.5, 2.6, (WHITE, SKY), k)
+
+
+def dome(m, r, a, t, col, col2, ribs=10):
+    if a <= .03: return
+    for i in range(ribs):
+        an = tau * i / ribs + t * .02; last = V(cos(an) * r * a, .05, sin(an) * r * a)
+        for k in (1, 2, 3, 4):
+            el = pi / 2 * k / 4; p = V(cos(an) * cos(el) * r * a, sin(el) * r * a * 1.05 + .05, sin(an) * cos(el) * r * a); m.bar(last, p, .035, col, False); last = p
+    for el in (.0, .5, 1.0): band(m, (0, sin(el) * r * a * 1.05 + .06, 0), UP, cos(el) * r * a - .07, cos(el) * r * a, col2, 20)
+
+
+def ke_sanctuary(m, t):
+    a = life(t, 48, 8); dome(m, 2.2, out(t / 9) * (1 - clamp((t - 40) / 8)), t, GILT, CREAM)
+    sigil(m, (0, .06, 0), UP, 2.3 * a, GILT, t, CREAM, 8); halo(m, (0, 2.75, 0), .5, a); motes(m, t, 14, 1.8, 2.2, (CREAM, GILT), a); m.glow((0, 1.2, 0), 2.0 * a, GILT, .35)
+
+
+def ke_wall(m, t):
+    a = life(t, 48, 8); up = out(t / 8)
+    for i in range(8):                                                             # eight panes of light stand up round her
+        an = tau * i / 8 + t * .015; d = V(cos(an), 0, sin(an)); side = V(-d[2], 0, d[0]); c = d * 2.0; h = 2.3 * up * (1 - clamp((t - 40) / 8)); w = .62
+        if h < .1: continue
+        pts = [c - side * w, c + side * w, c + side * w + V(0, h * .82, 0), c + V(0, h, 0), c - side * w + V(0, h * .82, 0)]
+        for p, q in zip(pts, pts[1:] + pts[:1]): m.bar(p, q, .045, GILT, False)
+        cross(m, c + (0, h * .5, 0), .3 * a, CREAM, .2)
+    band(m, (0, .08, 0), UP, 1.9 * a, 2.15 * a, GILT, 32); m.glow((0, 1.1, 0), 2.2 * a, GILT, .3)
+
+
+def pillar(m, c, t, start, r, h, col, col2):
+    q = (t - start) / 11
+    if not 0 <= q < 1: return
+    c = V(c); w = r * (1 - q) * (1 if q > .1 else q * 10); top = h * (1 - out(q * 3))
+    m.bar(c + (0, top, 0), c + (0, h, 0), w * .55, WHITE, False)
+    for i in range(4):
+        an = tau * i / 4 + t * .4; o = V(cos(an), 0, sin(an)) * w; m.bar(c + o + (0, top, 0), c + o + (0, h, 0), w * .12, col, False)
+    if q > .3: band(m, c + (0, .08, 0), UP, r * 3.2 * out(q), r * 3.8 * out(q), col2, 16); m.glow(c + (0, .8, 0), r * 3 * (1 - q), col, .9)
+
+
+def ke_smite(m, t):
+    pillar(m, (0, 0, 0), t, 6, .8, 9, SUN, GILT)
+    for i in range(6):
+        an = tau * i / 6; pillar(m, (cos(an) * 4.6, 0, sin(an) * 4.6), t, 1 + i * 1.1, .42, 7, GILT, CREAM)
+    a = (t - 8) / 12
+    if 0 <= a < 1: band(m, (0, .1, 0), UP, 6 * out(a) - .6 * (1 - a), 6 * out(a), GILT, 30); burst(m, (0, .5, 0), a, 4.0, (SUN, GILT), 14, .9)
+
+
+def ke_break(m, t):
+    a = (t - 2) / 16
+    k = life(t, 22, 6); sigil(m, (0, .07, 0), UP, 3.0 * k, CREAM, t * 2, GILT, 4)
+    if 0 <= a < 1:
+        for arm in range(4):                                                       # a cross of light breaks out of the ground
+            d = V(cos(tau * arm / 4), 0, sin(tau * arm / 4))
+            for i in range(8):
+                z = .8 + i * .7; age = a * 1.8 - i * .09
+                if 0 < age < 1: m.gem(d * z + (0, .9 * sin(pi * age), 0), UP, .22 * (1 - age), 2.4 * sin(pi * age), (SUN, GILT, WHITE)[i % 3], i, False)
+        r = 6 * out(a); band(m, (0, .1, 0), UP, r - .7 * (1 - a), r, WHITE, 30); burst(m, (0, .8, 0), a, 3.6, (WHITE, GILT, SKY), 14, 1.0)
+    cross(m, (0, 3.0, 0), .8 * k, SUN); m.glow((0, 3.0, 0), 1.6 * k, GILT, .9)
+
+
+def petals(m, t, n, r, h, a, cols=(PETAL, CREAM, MINT)):
+    for i in range(n):
+        an = tau * rnd(i, 1) + t * .025; rr = r * math.sqrt(rnd(i, 2)); y = h * (1 - ((t * .025 + rnd(i, 3)) % 1))
+        x, z = cos(an) * rr, sin(an) * rr; spin = t * .2 + i; u, v = V(cos(spin), .3, sin(spin)) * .13 * a, V(-sin(spin), -.2, cos(spin)) * .07 * a
+        p = V(x, y, z); m.face([p + u, p + v, p - u, p - v], cols[i % len(cols)], None, False)
+
+
+def ke_blessing(m, t):
+    a = life(t, 44)
+    for k in range(3):
+        q = (t - k * 6) / 22
+        if 0 <= q < 1: r = 12 * out(q); band(m, (0, .1, 0), UP, r - .6 * (1 - q), r, (HERB, GILT, MINT)[k], 34)
+    halo(m, (0, 3.0, 0), .9, a, GILT); petals(m, t, 36, 7, 4.5, a); sigil(m, (0, .06, 0), UP, 2.2 * a, HERB, t, GILT, 6); m.glow((0, 1.5, 0), 1.6 * a, LEAF, .5)
+
+
+def plant(m, p, k, i, t):
+    if k <= .05: return
+    p = V(p); h = (.55 + .5 * rnd(i, 4)) * k; m.bar(p, p + (0, h, 0), .025, HERB2, False)
+    for j in range(2):
+        an = tau * j / 2 + i; d = V(P.unit((cos(an), .45 + .1 * sin(t * .2 + i), sin(an)))); m.gem(p + V(0, h * (.35 + .2 * j), 0) + d * .2 * k, d, .08 * k, .44 * k, (HERB, LEAF)[j % 2], an, True)
+    if i % 2: m.gem(p + V(0, h + .12, 0), UP, .15 * k, .3 * k, (PETAL, CREAM, GILT)[i % 3], i, False)
+
+
+def ke_garden(m, t):
+    a = life(t, 48, 8)
+    band(m, (0, .07, 0), UP, 7.6 * out(t / 12) * a, 8 * out(t / 12) * a, HERB, 40); sigil(m, (0, .05, 0), UP, 3.0 * a, HERB2, t, MINT, 6)
+    for i in range(12):                                                            # the herbs come up from the middle outwards
+        an = i * 2.39996; r = .9 + 6.4 * math.sqrt((i + .5) / 12); plant(m, (cos(an) * r, 0, sin(an) * r), out((t - r * 1.3) / 8) * a, i, t)
+    petals(m, t, 14, 6, 3.2, a, (MINT, CREAM, GILT)); m.glow((0, 1.0, 0), 2.4 * a, LEAF, .4)
+
+
+def ke_cure(m, t):
+    a = life(t, 36, 8); c = V(0, 5.0, 0)
+    cross(m, c, 1.5 * out(t / 7) * a, WHITE, .17); halo(m, c + (0, -.2, 0), 1.6, out(t / 7) * a); m.glow(c, 3.0 * a, SUN, .8)
+    for i in range(44):                                                            # healing rain
+        an = tau * rnd(i, 1); r = 9 * math.sqrt(rnd(i, 2)); y = 4.6 * (1 - ((t * .07 + rnd(i, 3)) % 1))
+        if t > 6: m.gem((cos(an) * r, y, sin(an) * r), UP, .05 * a, .65 * a, (WHITE, CREAM, MINT)[i % 3], 0, False)
+    q = (t - 8) / 20
+    if 0 <= q < 1: band(m, (0, .1, 0), UP, 11 * out(q) - .8 * (1 - q), 11 * out(q), CREAM, 34)
+
+
+def ke_prayer(m, t):
+    a = life(t, 48, 10)
+    pillar(m, (0, 0, -.2), t * .5, 0, .55, 10, SUN, GILT)
+    wings(m, (0, 1.5, 0), 1.6 * out(t / 14) * a, t, WHITE, CREAM); halo(m, (0, 3.1, 0), .8, a)
+    sigil(m, (0, .06, 0), UP, 3.2 * a, GILT, t * .6, WHITE, 8); motes(m, t, 26, 3.4, 4.5, (WHITE, GILT), a, .09, .02); m.glow((0, 1.6, 0), 2.6 * a, SUN, .55)
+
+
 # id: (function, ticks, target z (0 = round the caster), rigid radius round the target, flags)
 F = B.FOLLOW
 FX = {
@@ -780,6 +972,20 @@ FX = {
     "party_krena_dimension_cut": (kr_dimension, 21, 0, 0, 0),
     "party_krena_karma_flight": (kr_karma, 24, 0, 0, 0),
     "party_krena_wyrm_call": (kr_wyrm, 36, 12, 99, 0),
+    "party_keel_tear": (ke_tear, 30, 0, 0, F),
+    "party_keel_dawn_touch": (ke_dawn, 26, 0, 0, F),
+    "party_keel_purify": (ke_purify, 24, 0, 0, F),
+    "party_keel_drops": (ke_drops, 44, 0, 0, F),
+    "party_keel_heal": (ke_heal, 26, 0, 0, F),
+    "party_keel_sanctuary": (ke_sanctuary, 48, 0, 0, F),
+    "party_keel_radiant_smite": (ke_smite, 22, 0, 0, 0),
+    "party_keel_blessing": (ke_blessing, 44, 0, 0, 0),
+    "party_keel_cleanse": (ke_cleanse, 24, 0, 0, 0),
+    "party_keel_holy_wall": (ke_wall, 48, 0, 0, F),
+    "party_keel_undead_break": (ke_break, 22, 0, 0, 0),
+    "party_keel_herb_garden": (ke_garden, 48, 0, 0, 0),
+    "party_keel_cure_all": (ke_cure, 36, 0, 0, 0),
+    "party_keel_last_prayer": (ke_prayer, 48, 0, 0, F),
 }
 
 B.OUT = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse", "party_fx")
@@ -795,7 +1001,7 @@ def preview(hero):
         for i, q in enumerate((.25, .45, .65, .82)):
             t = int(n * q); far = z or (5 if "abyss" in name else 0)
             tall = "meteor" in name or "exploding" in name
-            wide = 17 if any(w in name for w in ("war_roar", "blast_break", "peerless", "exploding", "breaker", "rider_dive", "wyrm", "dimension", "karma", "guard", "overlord")) else 0
+            wide = 17 if any(w in name for w in ("war_roar", "blast_break", "peerless", "exploding", "breaker", "rider_dive", "wyrm", "dimension", "karma", "guard", "overlord", "smite", "blessing", "cleanse", "garden", "cure", "undead", "prayer")) else 0
             view = P.View(300, 220, -62, 12, wide or ((19 if tall else 14) if far else 6.5), (0, 4.5 if tall else 1.4, far * .55 if far != 5 else 4), P.DUSK)
             m = P.Fx(view.eye); fn(m, t); peak[name] = max(peak.get(name, 0), len(m.quads) + len(m.halos))
             view.quad(np.array([(-.3, 0, -.3), (.3, 0, -.3), (.3, 1.8, -.3), (-.3, 1.8, -.3)], float), None, None, 1, "solid", np.tile(V(210, 190, 230, 255), (4, 1)))
@@ -810,4 +1016,4 @@ def preview(hero):
 
 if __name__ == "__main__":
     for k in FX: B.bake(k)
-    preview("cecile"); preview("dogora"); preview("krena")
+    preview("cecile"); preview("dogora"); preview("krena"); preview("keel")
