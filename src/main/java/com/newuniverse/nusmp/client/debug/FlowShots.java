@@ -82,7 +82,7 @@ final class FlowShots {
         if (s == 0) { run(mc, "summon minecraft:villager 200 -60 206 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f]}"); return 40; }
         if (take >= TAKES.length) { SolidSpells.setFlowing(true); mc.options.keyUp.setDown(false); mc.options.setCameraType(CameraType.FIRST_PERSON); return 0; }
         String[] f = TAKES[take].split(" ");
-        String what = f[0].replace("old_", "").replace("night_", "").replace("bluegold_", "").replace("blue_", "").replace("silver_", "");
+        String what = f[0].replaceFirst("^(old|night|bluegold|blue|silver)_", "");
         if (pic == 0) {                                                                          // set the scene
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
