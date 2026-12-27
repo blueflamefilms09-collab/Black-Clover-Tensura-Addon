@@ -1058,6 +1058,607 @@ def belial(c):
     c.recipe(P.WEAPON["hollow_sword"], HAND[0] + 4, HAND[1] - 0.5, 0)
 
 
+# ---- the mod's own Djinn: no page of the wiki tells their looks, so the body comes from the Goetia and the concept proposed in docs/owner/djinn_concepts_proposal.md
+def held(c, name):
+    c.recipe(P.WEAPON[name], HAND[0] + 4, HAND[1] - 0.5, 0)
+
+
+def orbit(c, bone, n, r, y, size, sw, lift=0.0, start=0.0, squash=0.8):
+    """Blocks that hang in a ring round the body, each tilted its own way."""
+    for k in range(n):
+        a = start + 2 * math.pi * k / n
+        x, z, yy, s = math.cos(a) * r, math.sin(a) * r * squash, y + lift * (-1) ** k, size * (0.75 + 0.5 * ((k * 7) % 5) / 5)
+        c.cube(bone, (x - s / 2, yy - s / 2, z - s / 2), (s, s, s), sw[k % len(sw)], rot=(25 * k % 90, 40 * k % 90, 15 * k % 90), pivot=(x, yy, z))
+
+
+def hoop(c, bone, at, r, n, w, sw, a0=0.0, a1=360.0, gap=1.0, wz=None):
+    """A ring that stands upright, facing front, from a0 to a1 degrees (0 = the model's left, 90 = up)."""
+    for k in range(n):
+        a, b = (math.radians(a0 + (a1 - a0) * (k + q) / n) for q in (0, gap))
+        c.seg(bone, (at[0] + math.cos(a) * r, at[1] + math.sin(a) * r, at[2]), (at[0] + math.cos(b) * r, at[1] + math.sin(b) * r, at[2]), w, sw, wz=wz or w * 0.7, over=0.2)
+
+
+@djinn
+def marchosias(c):
+    """The she-wolf with wings (Goetia); concept Beast: a wolf's head, a thick white ruff, claws, a brush of a tail."""
+    head(c, "sly", brow="hair", mouth=None, marks=((6, 14, "cloth"), (7, 13, "cloth"), (8, 12, "cloth")))
+    muzzle(c, 3.4, "skin", "white", y=6.6, w=4.8)
+    beast_ears(c, 5.6, 3.6, 16)
+    torso(c, "slim", claws="bone", pads=None, bracer="cloth", marks=((3, 3, "cloth"), (4, 4, "cloth"), (3, 6, "cloth")))
+    for z, n, r, ln, sw in ((-0.4, 11, 4.2, 4.6, "white"), (2.4, 9, 3.6, 5.4, "hair")):                # the ruff
+        for k in range(n):
+            a = 2 * math.pi * (k + 0.25) / n
+            c.seg("scarf", (math.cos(a) * r * 0.8, 5.8, math.sin(a) * r * 0.6), (math.cos(a) * (r + ln * 0.62), 4.0 - ln * 0.3, math.sin(a) * (r + ln * 0.42)), 2.4, sw, wz=1.4)
+    locks(c, ((1.2, 15.0, -3.2, 2.8, 18.6, 0.4, 2.6), (3.0, 15.2, 1.0, 5.4, 16.6, 5.4, 2.8), (4.6, 13.6, 2.0, 7.6, 9.2, 5.4, 3.0), (3.6, 12.4, 3.8, 6.4, 5.0, 7.6, 3.2), (1.2, 13, 4.4, 2.0, 2.6, 8.4, 3.4)))
+    hair_cap(c, 9.0)
+    for s in SIDES:
+        feather_wing(c, "back", s, (s * 2.0, 3.6, 3.6), n=6, a0=128, a1=34, length=14.5, w=2.8, sw="cloth", tip="hair")
+        c.cube(P.sb("ear", s), (s * 4.8 - 0.4, 15.6, -0.9), (0.8, 1.6, 0.8), "gold")
+    necklace(c, 3.6, 2.4, 5.4, -4.6)
+    belt(c, 6.2, 4.6)
+    c.cube("hair", (-3.6, 14.5, -4.4), (7.2, 1.3, 9.0), "hair")
+    beast_tail(c, "skin", None, ((5.2, 4.6), (4.6, 4.4), (4.4, 4.2), (3.2, 3.6)), tip="white")
+    for b, y, r, ln, sw in (("tail3", -9.6, 2.0, 5.0, "hair"), ("tail4", -13.0, 1.8, 5.0, "white")):
+        for k in range(6):
+            a = 2 * math.pi * k / 6
+            c.seg(b, (math.cos(a) * r, y, math.sin(a) * r), (math.cos(a) * (r + 1.0), y - ln, math.sin(a) * (r + 1.0)), 2.0, sw)
+    held(c, "claws")
+
+
+@djinn
+def sitri(c):
+    """The leopard-headed prince with griffin's wings (Goetia); concept Sun: a leopard's face, a disc with rays behind him, white and gold."""
+    spots = tuple((x, y, "wood") for x, y in ((5, 2), (7, 3), (8, 6), (8, 12), (6, 14), (3, 2)))
+    head(c, "calm", brow=None, mouth=None, marks=spots)
+    muzzle(c, 1.6, "skin", "white", y=6.8, w=5.0, teeth=False)
+    beast_ears(c, 2.8, 3.0, 20)
+    torso(c, "slim", claws="gold", waist="cloth2", sleeve="cloth2", marks=((4, 2, "wood"), (3, 5, "wood"), (6, 4, "wood")))
+    hoop(c, "back", (0, 11, 5.8), 8.2, 14, 1.7, "gold")
+    for k in range(14):
+        a = 2 * math.pi * (k + 0.5) / 14
+        ln = 14.6 if k % 2 else 12.0
+        c.seg("back", (math.cos(a) * 9.2, 11 + math.sin(a) * 9.2, 5.9), (math.cos(a) * ln, 11 + math.sin(a) * ln, 5.9), 1.6 if k % 2 else 1.1, "petal" if k % 2 else "gold", wz=0.7)
+    for k in range(-2, 3):
+        c.seg("crown", (k * 1.9, 14.6, -3.4), (k * 2.5, 18.6 - abs(k) * 1.1, -3.6), 1.3, "gold", wz=0.8)
+    c.cube("crown", (-5.3, 14.0, -4.9), (10.6, 1.4, 9.4), "gold")
+    c.cube("crown", (-1.0, 15.0, -5.3), (2.0, 2.0, 1.0), "gem", rot=(0, 0, 45), pivot=(0, 16, -5))
+    for s in SIDES:
+        c.cube("hair", (s * 5.4 - 0.9, 4.8, -3.0), (1.8, 9.4, 6.0), "cloth2")                          # a cloth over the back of the head, as a pharaoh wears it
+        c.cube("hair", (s * 5.4 - 1.0, 4.4, -3.1), (2.0, 1.2, 6.2), "gold")
+        c.cube(P.sb("arm", s), (s * 5.6 - 1.8, 2.0, -1.8), (3.6, 0.9, 3.6), "gold")
+    c.cube("hair", (-5.2, 4.6, 2.4), (10.4, 10.2, 2.6), "cloth2")
+    c.cube("body", (-4.6, 4.0, -3.3), (9.2, 1.9, 6.4), "gold")                                         # the broad collar
+    c.cube("body", (-3.6, 2.8, -3.2), (7.2, 1.2, 1.0), "petal")
+    c.cube("body", (-0.9, 3.4, -3.8), (1.8, 1.8, 0.8), "gem")
+    belt(c, 6.4, 4.8, sash="gold")
+    hanging(c, SKIRT, "cloth2", "petal", 0.0, 1.1)
+    held(c, "bow")
+
+
+@djinn
+def bifron(c):
+    """The one who moves the dead and lights candles over them (Goetia); concept Echo: everything twice, a second face, a second pair of arms, afterimages."""
+    head(c, "lit", brow=None, mouth="line", marks=((4, 12, "glow"), (4, 13, "glow"), (4, 15, "glow")))
+    torso(c, "slim", waist="cloth", claws="silver", bracer="silver", pads="silver")
+    for s in SIDES:                                                                                   # two more faces, half gone, looking to both sides
+        c.cube("hair", (s * 6.6 - 1.4, 6.8, -3.6), (2.8, 7.6, 7.4), "skin2")
+        c.cube("hair", (s * 8.0 - 0.3, 10.4, -2.6), (0.6, 1.4, 1.6), "glow")
+        c.cube("hair", (s * 8.0 - 0.3, 10.4, 0.6), (0.6, 1.4, 1.6), "glow")
+        c.cube("hair", (s * 8.0 - 0.3, 7.8, -1.4), (0.6, 0.7, 2.8), "black")
+        c.chain(P.sb("horn", s), [(s * 3.0, 14.6, -2.4), (s * 4.4, 18.4, -2.8), (s * 3.2, 22.4, -4.2)], 1.8, 0.9, "iron")
+        c.chain(P.sb("horn", s), [(s * 5.6, 14.0, 0.0), (s * 8.4, 17.4, 0.4), (s * 8.6, 21.4, -0.6)], 1.6, 0.8, "cloth2")
+        for k, (dx, dy) in enumerate(((4.6, 1.6), (7.2, 3.6))):                                        # arms that lag behind
+            x = s * (5.4 + dx)
+            c.seg("back", (s * 4.4, 4.0, 2.6 + k), (x, 2.0 + dy, 3.4 + k), 2.2 - 0.4 * k, "cloth2" if k else "skin2")
+            c.seg("back", (x, 2.0 + dy, 3.4 + k), (x + s * 2.0, 6.4 + dy, 1.2 + k), 2.0 - 0.4 * k, "cloth2" if k else "skin2")
+            for q in (-1, 0, 1):
+                c.seg("back", (x + s * 2.0 + q * 0.7, 6.4 + dy, 1.0 + k), (x + s * 2.0 + q * 1.3, 8.6 + dy, 0.2 + k), 0.6, "glow", over=0)
+    c.cube("hair", (-5.2, 14.6, -4.4), (10.4, 1.6, 9.0), "iron")
+    hair_cap(c, 7.0)
+    for k in range(3):
+        c.seg("hair", ((k - 1) * 3.2, 9, 4.8), ((k - 1) * 4.2, -1.0 - 2 * (k == 1), 7.2), 3.2, "hair" if k % 2 else "hair2", wz=1.4)
+    c.cube("body", (-3.2, 1.6, -3.0), (6.4, 3.4, 0.8), "iron")
+    c.cube("body", (-1.0, 2.2, -3.4), (2.0, 2.0, 0.7), "gem", rot=(0, 0, 45), pivot=(0, 3.2, -3))
+    belt(c, 6.4, 4.8)
+    for b, y, r in (("tail1", -5.6, 4.4), ("tail2", -9.6, 4.0), ("tail3", -13.2, 3.4)):                # rings that ripple out
+        for k in range(8):
+            a, d = 2 * math.pi * (k + 0.2) / 8, 2 * math.pi * (k + 0.9) / 8
+            c.seg(b, (math.cos(a) * r, y, math.sin(a) * r), (math.cos(d) * r, y, math.sin(d) * r), 0.6, "accent", over=0)
+    robe(c, trim=None, end="cloth2", wide=0.9)
+    held(c, "storm_glaive")
+
+
+@djinn
+def bael(c):
+    """The first king (Goetia: heads of a man, a cat and a toad); concept Gravity: a heavy, round-shouldered king, stones that hang round him, a broken crown afloat."""
+    head(c, "stern", brow="hair", mouth="line", marks=((7, 12, "gold"), (7, 13, "gold"), (8, 13, "gold")))
+    torso(c, "buff", claws=None, pads=None, bracer="gold", waist="cloth", fore="skin")
+    c.cube("brow", (-3.4, 3.4, -5.6), (6.8, 3.6, 2.2), "hair")
+    c.cube("brow", (-2.2, 0.8, -5.5), (4.4, 3.0, 1.8), "hair2")
+    c.cube("brow", (-1.3, -1.0, -5.4), (2.6, 2.0, 1.4), "gold")
+    for s in SIDES:
+        c.cube("brow", (s * 4.8 - 0.8, 6.2, -5.0), (1.6, 6.0, 2.2), "hair")
+        a = P.sb("arm", s)
+        c.cube(a, (s * 6.6 - 2.9, 3.6, -3.0), (5.8, 3.2, 6.0), "wood")                                 # shoulders of stone
+        c.cube(a, (s * 7.0 - 2.4, 6.2, -2.4), (4.8, 1.8, 4.8), "gold")
+        c.cube(a, (s * 6.9 - 1.0, 4.4, -3.5), (2.0, 1.6, 0.8), "gem")
+        c.seg("cape", (s * 2.2, 5.6, 3.2), (s * 4.8, -9.6, 6.6), 4.8, "cloth", wz=1.0)
+        c.seg("cape", (s * 3.4, 6.0, 3.0), (s * 6.0, 5.0, 3.6), 3.4, "white", wz=2.6)
+        c.chain(P.sb("ear", s), [(s * 4.8, 10.6, 0), (s * 6.8, 11.2, 0.4)], 2.0, 1.4, "skin", 0.6)
+    c.seg("cape", (0, 5.6, 3.6), (0, -11.0, 7.0), 4.4, "crimson", wz=1.0)
+    locks(c, ((1.4, 15.2, -4.0, 5.2, 12.8, -4.8, 2.4), (4.8, 14, 0.6, 6.4, 6.4, 1.6, 2.8), (3.4, 14, 3.6, 4.8, 3.6, 5.6, 3.6), (1.2, 14, 4.2, 1.6, 2.6, 6.2, 3.2)))
+    hair_cap(c)
+    for k in range(7):                                                                                # the crown hangs over him in pieces
+        a = 2 * math.pi * k / 7
+        x, z = math.cos(a) * 5.4, math.sin(a) * 5.0
+        h = 5.4 if k % 2 else 3.8
+        c.cube("crown", (x - 1.3, 18.2 + 0.7 * (k % 3), z - 0.6), (2.6, h, 1.2), "gold", rot=(0, 90 - math.degrees(a), 6 * (-1) ** k), pivot=(x, 19, z))
+        c.cube("crown", (x - 0.5, 19.0 + 0.7 * (k % 3), z - 0.8), (1.0, 1.0, 1.6), "gem", rot=(0, 90 - math.degrees(a), 0), pivot=(x, 19, z))
+    orbit(c, "acc", 7, 12.6, 3.0, 3.0, ("wood", "iron", "bone"), 2.6, 0.4)
+    c.cube("body", (-0.6, 1.6, -3.3), (1.2, 3.4, 0.6), "gold")
+    belt(c, 7.2, 5.2, sash="crimson")
+    for b, y, n, w in (("tail1", -5.4, 5, 3.0), ("tail2", -9.6, 4, 2.6), ("tail3", -13.2, 3, 2.2), ("tail4", -16.6, 2, 1.7)):        # below the belt he is rock that never falls
+        orbit(c, b, n, w * 0.8, y, w * 1.2, ("wood", "iron"), 0.8, y)
+    held(c, "claymore")
+
+
+@djinn
+def shax(c):
+    """The stork that steals sight and hearing (Goetia; here the dove); concept Silence: eyes bound, a veil on the mouth, folded white wings, no colour."""
+    head(c, "closed", brow=None, mouth=None, third=True)
+    c.cube("brow", (-5.3, 9.2, -4.9), (10.6, 2.4, 9.6), "cloth")                                      # the band over the eyes
+    c.cube("brow", (-4.2, 5.4, -5.1), (8.4, 3.0, 0.9), "cloth")                                        # and over the mouth
+    c.cube("brow", (-0.35, 5.8, -5.4), (0.7, 2.2, 0.5), "black")
+    torso(c, "slim", top="cloth", waist="cloth", sleeve="cloth2", fore="cloth2", claws=None, pads="silver", bracer="silver")
+    locks(c, ((1.0, 15.3, -4.6, 5.0, 12.4, -5.4, 2.6), (4.6, 14.8, -2.4, 6.2, 9.4, -3.0, 2.4), (4.8, 14, 0.8, 6.4, 8.0, 1.8, 2.8), (3.4, 14, 3.6, 4.8, 7.0, 5.4, 3.4), (1.2, 14, 4.2, 1.6, 6.4, 6.0, 3.2)), ("white", "hair"))
+    hair_cap(c, 9.0)
+    for s in SIDES:
+        c.seg("hair", (s * 4.6, 10.4, 4.4), (s * 8.4, 4.4, 8.0), 1.8, "cloth2", wz=0.6)                # ends of the band
+        feather_wing(c, "back", s, (s * 1.8, 5.4, 3.4), n=7, a0=170, a1=52, length=16.5, w=3.0, sw="white", tip="feather")
+        for k in range(4):                                                                            # small wings at the head cover his ears
+            a = math.radians(30 + 28 * k)
+            c.seg(P.sb("ear", s), (s * 5.2, 10.6, 0), (s * (5.2 + math.sin(a) * 6.0), 10.6 + math.cos(a) * 6.0, 2.2), 2.0, "white", wz=0.5)
+        c.cube(P.sb("arm", s), (s * 5.6 - 1.9, -3.2, -1.9), (3.8, 3.6, 3.8), "cloth")
+    c.cube("body", (-0.8, -2.8, -3.0), (1.6, 8.6, 0.7), "silver")
+    c.cube("body", (-0.8, 2.6, -3.3), (1.6, 1.6, 0.7), "gem")
+    c.cube("body", (-3.3, -3.4, -2.6), (6.6, 1.3, 5.2), "silver")
+    hanging(c, SKIRT, "cloth", "cloth2", 0.0, 1.1)
+    for k in range(5):
+        c.seg("tail4", ((k - 2) * 0.5, -17.0, 0.6), ((k - 2) * 1.8, -21.6 + abs(k - 2) * 0.7, 1.4), 1.6, "white", wz=0.5)
+    for k in range(6):                                                                                # feathers that never land
+        a = 2 * math.pi * k / 6 + 0.4
+        c.cube("acc", (math.cos(a) * 11 - 0.5, 1 + 9 * ((k * 3) % 5) / 5, math.sin(a) * 9 - 0.2), (1.0, 2.8, 0.4), "feather", rot=(20 * k, 30 * k, 35), pivot=(math.cos(a) * 11, 2, math.sin(a) * 9))
+    held(c, "fans")
+
+
+@djinn
+def buer(c):
+    """The healer whose legs make a wheel (Goetia, as drawn in the Dictionnaire Infernal: a lion's head, five legs round it); concept Renewal: he is the hub of a wheel."""
+    head(c, "calm", brow="hair", mouth="smile", marks=((7, 11, "glow"), (8, 12, "glow")))
+    c.cube("brow", (-2.4, 3.2, -5.3), (4.8, 3.4, 1.8), "hair")
+    torso(c, "buff", claws=None, pads="gold", bracer="vine", marks=((4, 3, "glow"), (5, 4, "glow")))
+    for r, z, n, sw in ((5.0, -1.4, 13, "hair"), (4.8, 2.0, 12, "leaf")):                              # a mane of leaves
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            if math.sin(a) < -0.75:
+                continue
+            c.seg("hair", (math.cos(a) * r, 10.8 + math.sin(a) * r, z), (math.cos(a) * (r + 3.4), 10.8 + math.sin(a) * (r + 3.4), z + 1.6), 2.8, sw, wz=1.2)
+    c.cube("hair", (-4.8, 6.6, 3.2), (9.6, 8.8, 2.2), "hair")
+    hoop(c, "back", (0, 1, 7.0), 12.4, 20, 1.8, "wood")                                                # the wheel
+    hoop(c, "back", (0, 1, 7.0), 6.4, 12, 1.0, "gold")
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        c.seg("back", (math.cos(a) * 1.4, 1 + math.sin(a) * 1.4, 7.0), (math.cos(a) * 12.4, 1 + math.sin(a) * 12.4, 7.0), 1.0, "wood", wz=0.8)
+        c.seg("back", (math.cos(a) * 12.8, 1 + math.sin(a) * 12.8, 7.0), (math.cos(a + 0.2) * 15.4, 1 + math.sin(a + 0.2) * 15.4, 7.0), 2.0, "leaf" if k % 2 else "petal", wz=0.7)
+    for s in SIDES:
+        c.chain(P.sb("ear", s), [(s * 4.8, 11.4, -1.6), (s * 7.6, 12.0, -1.4)], 1.8, 1.0, "skin", 0.6)
+    necklace(c, 5.6, 2.2, 6.6, -3.2)
+    belt(c, 7.2, 5.2, sash="leaf")
+    hanging(c, SKIRT, "leaf", "vine", 0.6, 1.15)
+    c.cube("hair", (-5.2, 14.5, -4.0), (10.4, 1.6, 8.8), "leaf")
+    held(c, "wheel_staff")
+
+
+@djinn
+def andrealphus(c):
+    """The peacock who teaches the stars (Goetia); concept Stars: a fan of peacock feathers whose eyes are stars, a crest, night-blue robes."""
+    head(c, "sly", brow="hair", mouth="smile", marks=((6, 12, "glow"), (7, 11, "glow"), (8, 10, "cloth2")))
+    c.cube("brow", (-0.9, 9.0, -5.8), (1.8, 1.3, 1.6), "gold")
+    torso(c, "slim", waist="cloth", claws=None, sleeve="cloth")
+    locks(c, ((1.2, 15.2, -4.4, 5.8, 12.6, -5.2, 2.4), (4.8, 14, 0.2, 6.6, 6.0, 1.0, 2.8), (3.2, 14, 3.6, 4.6, 2.8, 5.8, 3.6), (1.2, 14, 4.2, 1.6, 1.6, 6.4, 3.2)))
+    hair_cap(c)
+    for n, ln, z in ((9, 18.0, 5.6), (8, 12.6, 4.6)):                                                  # the fan
+        for k in range(n):
+            a = math.radians(-100 + 200 * (k + 0.0) / (n - 1))
+            d = lambda q: (math.sin(a) * q, 2 + math.cos(a) * q, z + q * 0.04)
+            c.seg("back", d(1.5), d(ln * 0.72), 1.5, "leaf" if n == 9 else "cloth2", wz=0.4)
+            c.seg("back", d(ln * 0.72), d(ln), 3.0, "cloth2", wz=0.5)
+            q = d(ln * 0.88)
+            c.cube("back", (q[0] - 1.0, q[1] - 1.0, q[2] - 0.6), (2.0, 2.0, 0.6), "cloth", rot=(0, 0, 45 - math.degrees(a)), pivot=q)
+            c.cube("back", (q[0] - 0.5, q[1] - 0.5, q[2] - 0.8), (1.0, 1.0, 0.5), "glow", rot=(0, 0, 45 - math.degrees(a)), pivot=q)
+    for k in range(-2, 3):                                                                            # the crest
+        e = (k * 2.4, 21.6 - abs(k) * 0.9, -1.4)
+        c.seg("crown", (k * 0.7, 15.0, -2.6), e, 0.6, "gold", over=0)
+        c.cube("crown", (e[0] - 0.8, e[1] - 0.6, e[2] - 0.8), (1.6, 1.6, 1.6), "gem" if k % 2 == 0 else "cloth2", rot=(0, 0, 45), pivot=e)
+    c.cube("crown", (-5.3, 13.8, -4.9), (10.6, 1.1, 9.4), "gold")
+    necklace(c, 5.6, 2.2, 5.6, -2.7)
+    belt(c, 6.4, 4.8, sash="cloth2")
+    robe(c, end="cloth2")
+    for b, y, n, r in (("tail1", -5.2, 5, 4.0), ("tail2", -9.4, 4, 3.3), ("tail3", -13.0, 3, 2.4)):    # stars on the robe
+        orbit(c, b, n, r, y, 0.9, ("glow", "gold"), 0.9, y, 0.76)
+    held(c, "star_lance")
+
+
+@djinn
+def kimaris(c):
+    """The black rider (Goetia: a warrior on a black horse); concept Shadow: a horse's skull for a helm, a torn cloak, eyes in the dark, a shadow with hands of its own."""
+    head(c, "lit", brow=None, mouth="line")
+    torso(c, "buff", top="iron", waist="iron", claws="crimson", sleeve="iron", fore="iron", pads=None, bracer="crimson")
+    c.cube("brow", (-3.2, 12.6, -7.4), (6.4, 3.4, 4.6), "bone")                                        # the skull, worn over the brow
+    c.cube("brow", (-2.2, 11.6, -12.4), (4.4, 3.4, 5.4), "bone")
+    c.cube("brow", (-1.8, 10.8, -12.0), (3.6, 1.0, 4.4), "wood")
+    c.cube("hair", (-5.3, 7.4, -1.6), (10.6, 8.8, 6.8), "black")
+    c.cube("hair", (-5.4, 14.6, -4.6), (10.8, 1.8, 6.0), "bone")
+    for s in SIDES:
+        c.cube("brow", (s * 2.6 - 0.8, 13.4, -7.7), (1.6, 1.6, 1.8), "black")
+        c.cube("brow", (s * 2.6 - 0.4, 13.8, -7.9), (0.8, 0.8, 0.6), "glow")
+        c.cube("brow", (s * 1.4 - 0.4, 13.6, -12.7), (0.8, 0.9, 0.8), "black")
+        c.seg(P.sb("ear", s), (s * 3.6, 15.6, -1.4), (s * 4.8, 20.0, -0.6), 1.9, "bone", wz=1.2)
+        c.cube("hair", (s * 5.2 - 0.7, 6.2, -4.4), (1.4, 6.6, 4.0), "black")
+        a = P.sb("arm", s)
+        c.cube(a, (s * 6.4 - 2.5, 4.4, -2.7), (5.0, 2.4, 5.4), "iron")
+        c.seg(a, (s * 7.0, 6.4, 0), (s * 10.2, 9.6, 0.8), 1.5, "crimson")
+        for k in range(3):
+            c.seg("cape", (s * (1.4 + 1.6 * k), 5.8, 3.4), (s * (2.0 + 3.0 * k), -11.4 + 3.0 * k, 7.0 + k * 0.4), 2.9, "black" if k % 2 else "cloth", wz=0.7)
+        c.chain("back", [(s * 3.0, -2.0, 7.0), (s * 10.6, 1.0, 5.6), (s * 13.4, 8.6, 3.4)], 2.8, 2.2, "shadow", 0.6)       # the shadow's arms
+        for q in range(4):
+            c.seg("back", (s * 13.4 + (q - 1.5) * 0.7, 8.6, 3.2), (s * 13.4 + (q - 1.5) * 1.9, 13.0 - abs(q - 1.5), 1.2), 0.9, "shadow")
+    for k in range(6):                                                                                # a horse's mane down the neck
+        c.seg("hair", (0, 16.4 - 1.8 * k, -2.0 + 1.6 * k if k < 4 else 5.0), (0, 18.6 - 2.6 * k, 1.8 + 1.7 * k if k < 4 else 9.4), 2.2, "hair" if k % 2 else "cloth2", wz=2.8)
+    c.cube("body", (-1.0, 1.8, -3.5), (2.0, 2.0, 0.8), "gem", rot=(0, 0, 45), pivot=(0, 2.8, -3))
+    c.cube("scarf", (-5.2, 4.6, -3.2), (10.4, 1.7, 6.6), "crimson")
+    belt(c, 7.0, 5.0, sash="crimson")
+    hanging(c, SKIRT, "black", "cloth", 0.2, 1.3, 0.5)
+    held(c, "pennon_lance")
+
+
+@djinn
+def amdusias(c):
+    """The unicorn whose trumpets are heard and never seen (Goetia); concept Music: one long horn, strings between his hair, notes and staves round him."""
+    head(c, "calm", brow="white", mouth="smile", third=False, marks=((7, 11, "accent"), (8, 11, "accent"), (7, 12, "accent")))
+    torso(c, "slim", top="cloth", waist="cloth", claws=None, sleeve="cloth2", fore="skin")
+    c.cube("body", (-1.6, -2.8, -2.8), (3.2, 8.6, 0.7), "cloth2")
+    for k in range(3):
+        c.cube("body", (-0.5, 0.0 + 1.9 * k, -3.2), (1.0, 1.0, 0.6), "gold")
+    for k in range(5):                                                                                # the horn, a spiral of two tones
+        w = 2.3 - 0.42 * k
+        c.cube("crown", (-w / 2, 13.2 + 2.3 * k, -5.4 - 1.0 * k - w / 2), (w, 2.7, w), "bone" if k % 2 == 0 else "gold", rot=(-22, 18 * k, 0), pivot=(0, 13.2 + 2.3 * k, -5.4 - 1.0 * k))
+    for s in SIDES:
+        c.chain(P.sb("ear", s), [(s * 4.4, 13.6, -0.4), (s * 7.4, 16.0, 0), (s * 8.4, 18.4, 0.4)], 2.2, 1.2, "skin", 0.5)
+        c.seg("scarf", (s * 2.2, 5.4, -2.8), (s * 4.6, 7.6, -2.6), 2.6, "white", wz=1.0)
+        c.cube(P.sb("arm", s), (s * 5.6 - 1.8, -2.4, -1.8), (3.6, 1.6, 3.6), "white")
+    locks(c, ((1.0, 15.4, -4.4, 5.6, 13.0, -5.2, 2.6), (4.6, 14.8, -2.6, 7.4, 8.0, -3.0, 2.6), (4.8, 14, 0.6, 9.0, 2.0, 1.4, 2.8), (3.4, 14, 3.6, 8.0, -4.4, 5.8, 3.2), (1.4, 14, 4.2, 3.0, -7.0, 7.4, 3.4)), ("white", "hair"))
+    hair_cap(c)
+    for k in range(5):                                                                                # five lines of music bent round his back
+        for q in range(8):
+            a, d = (math.radians(200 - 220 * (q + t) / 8) for t in (0, 1))
+            c.seg("back", (math.cos(a) * 12, -1 + 1.5 * k + 0.9 * math.sin(q), 1 + math.sin(a) * 9), (math.cos(d) * 12, -1 + 1.5 * k + 0.9 * math.sin(q + 1), 1 + math.sin(d) * 9), 0.32, "accent", over=0)
+    for k in range(6):
+        a = math.radians(190 - 200 * k / 5)
+        x, y, z = math.cos(a) * 12, 0 + 1.5 * ((k * 2) % 5), 1 + math.sin(a) * 9
+        c.cube("acc", (x - 0.9, y - 0.7, z - 0.5), (1.8, 1.4, 1.0), "black", rot=(0, 90 - math.degrees(a), 0), pivot=(x, y, z))
+        c.cube("acc", (x + 0.5, y, z - 0.2), (0.5, 4.2, 0.4), "black", rot=(0, 90 - math.degrees(a), 0), pivot=(x, y, z))
+    belt(c, 6.4, 4.8, sash="cloth2")
+    hanging(c, SKIRT, "cloth", "cloth2", 0.5, 1.15)
+    held(c, "horn_rapier")
+
+
+def shard(c, bone, a, b, w, sw="ice"):
+    """A crystal: a square bar turned on its edge, with a thinner tip."""
+    m = tuple(a[i] + (b[i] - a[i]) * 0.66 for i in range(3))
+    c.seg(bone, a, m, w, sw)
+    c.seg(bone, m, b, w * 0.55, sw)
+
+
+@djinn
+def decarabia(c):
+    """The star in a circle (Goetia: he comes as a star, the pentagram); here the star crab; concept Crystal: a shell of shards, a five-point star on the back, pincers."""
+    head(c, "wide", brow=None, mouth="smile", marks=((7, 12, "glow"), (6, 13, "glow"), (8, 13, "glow")))
+    torso(c, "stout", claws=None, pads=None, bracer=None, waist="cloth2")
+    for k in range(3):
+        c.cube("body", (-3.6 + 0.3 * k, -2.2 + 2.0 * k, -5.4 + 0.2 * k), (7.2 - 0.6 * k, 0.5, 0.6), "wood")
+    c.cube("hair", (-5.8, 12.6, -5.2), (11.6, 3.4, 10.6), "cloth")                                     # the shell as a cap
+    c.cube("hair", (-4.8, 15.6, -4.2), (9.6, 1.8, 8.6), "cloth")
+    c.cube("hair", (-5.4, 7.4, 1.4), (10.8, 5.6, 4.2), "cloth")
+    for k in range(5):                                                                                # shards grow out of it
+        shard(c, "crown", ((k - 2) * 2.1, 16.4 - abs(k - 2) * 0.4, -1.0 + (k % 2)), ((k - 2) * 4.0, 24.0 - abs(k - 2) * 2.0, 0.6 + (k % 2)), 2.0 - 0.2 * abs(k - 2), "ice")
+    for k in range(5):                                                                                # the star
+        a = math.pi / 2 + 2 * math.pi * k / 5
+        shard(c, "back", (0, 3.5, 6.4), (math.cos(a) * 14.0, 3.5 + math.sin(a) * 14.0, 6.4), 3.0, "petal")
+        c.cube("back", (math.cos(a) * 14.0 - 0.7, 2.8 + math.sin(a) * 14.0, 5.7), (1.4, 1.4, 1.4), "gem")
+        b = a + math.pi / 5
+        shard(c, "back", (0, 3.5, 6.0), (math.cos(b) * 8.0, 3.5 + math.sin(b) * 8.0, 6.0), 2.0, "ice")
+    for s in SIDES:
+        c.chain(P.sb("horn", s), [(s * 2.2, 15.4, -4.6), (s * 3.2, 18.8, -6.0)], 0.9, 0.9, "wood")
+        c.cube(P.sb("horn", s), (s * 3.2 - 0.9, 18.4, -6.9), (1.8, 1.8, 1.8), "gem")
+        a = P.sb("arm", s)
+        c.cube(a, (s * 6.2 - 2.2, 3.6, -2.4), (4.4, 3.2, 4.8), "cloth")
+        shard(c, a, (s * 6.8, 6.4, 0), (s * 9.8, 11.0, 0.8), 1.7, "ice")
+        for k in range(3):                                                                            # small legs under the shell
+            y = -4.4 - 3.6 * k
+            c.chain("tail%d" % (k + 1), [(s * 1.8, y, 0.6), (s * (7.2 - 1.2 * k), y + 1.8, 0.4), (s * (8.6 - 1.6 * k), y - 3.0, -0.8)], 1.5, 0.9, "cloth")
+    necklace(c, 5.6, 1.6, 6.4, -3.6)
+    beast_tail(c, "cloth", None, ((6.4, 4.4), (5.0, 4.2), (3.6, 4.0), (2.0, 4.6)), tip="ice")
+    for k in range(3):
+        c.cube("tail%d" % (k + 1), (-2.4 + 0.6 * k, -6.0 - 3.8 * k, -3.2 + 0.7 * k), (4.8 - 1.2 * k, 2.4, 0.8), "cloth2")
+    held(c, "pincers")
+
+
+@djinn
+def seere(c):
+    """The prince on a winged horse who goes anywhere in the blink of an eye (Goetia); concept Motion: swept back as if always running, streaks behind him, winged heels."""
+    head(c, "wide", brow="hair", mouth="smile", marks=((7, 12, "accent"), (8, 12, "accent"), (6, 13, "accent"), (7, 13, "accent")))
+    torso(c, "slim", claws=None, pads="gold", bracer="gold", waist="cloth2")
+    c.seg("body", (3.0, 5.6, -2.6), (-2.8, -2.6, -2.5), 2.4, "cloth", wz=0.7)
+    for s in SIDES:
+        for k in range(4):                                                                            # hair blown straight back
+            y = 15.0 - 2.2 * k
+            c.seg("hair", (s * (1.6 + 1.1 * k), y, -3.4 + 1.2 * k), (s * (3.0 + 1.4 * k), y + 3.4 - 1.0 * k, 8.4 + 1.2 * (k % 2)), 2.7, "hair" if k % 2 else "white", wz=2.0)
+        for k in range(3):                                                                            # wings at the temples
+            c.seg(P.sb("ear", s), (s * 5.0, 10.6 + k * 1.1, -1.6), (s * (8.6 + k * 0.8), 12.6 + k * 2.4, 4.4 - k * 0.8), 1.8, "white", wz=0.5)
+        for k in range(3):                                                                            # and at the wrists
+            c.seg(P.sb("arm", s), (s * 7.0, -1.6 + 0.8 * k, 0.6), (s * (9.0 + 0.8 * k), 0.6 + 1.9 * k, 4.8), 1.5, "white", wz=0.4)
+        c.seg("scarf", (s * 1.8, 5.6, 2.2), (s * 4.6, 6.8, 9.0), 2.8, "cloth", wz=0.8)
+        c.seg("scarf", (s * 4.6, 6.8, 9.0), (s * 6.8, 4.6, 15.6), 2.2, "cloth2", wz=0.6)
+        for k, (y, ln) in enumerate(((8.6, 8.0), (3.2, 11.0), (-1.2, 7.0))):                             # speed lines
+            c.seg("acc", (s * (8.6 + 1.4 * (k % 2)), y, 2.0), (s * (9.6 + 1.4 * (k % 2)), y + 0.6, 2.0 + ln), 0.5, "glow", over=0)
+    hair_cap(c, 9.0, "white")
+    c.cube("scarf", (-3.6, 4.7, -3.0), (7.2, 2.0, 6.0), "cloth")
+    c.cube("crown", (-5.2, 13.6, -4.8), (10.4, 0.9, 7.6), "gold")
+    c.cube("crown", (-0.8, 13.2, -5.2), (1.6, 1.8, 0.8), "gem")
+    belt(c, 6.2, 4.6, sash=None)
+    for b, y, n, r, ln, w in (("tail1", -3.2, 7, 2.6, 5.4, 2.2), ("tail2", -7.2, 6, 2.2, 5.0, 2.0), ("tail3", -10.8, 5, 1.7, 5.0, 1.7), ("tail4", -14.4, 4, 1.1, 5.0, 1.3)):    # a skirt that streams behind
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            c.seg(b, (math.cos(a) * r, y, math.sin(a) * r * 0.8), (math.cos(a) * r, y - ln * 0.88, math.sin(a) * r * 0.8 + ln * 0.5), w, "cloth2" if k % 2 else "wind", wz=0.9)
+    c.cube("hair", (-5.2, 14.5, -4.5), (10.4, 1.6, 9.4), "white")
+    held(c, "sabre")
+
+
+@djinn
+def andromalius(c):
+    """The judge with a great serpent in his hand (Goetia); concept Balance: half light, half dark, a pair of scales over his shoulders, the snake round him."""
+    c.cube("head", (-5, 6, -4.5), (10, 9, 9), "skin", art={"front": halved})
+    for s in SIDES:
+        c.cube("lids", (1 if s > 0 else -3.5, 9.5, -4.66), (2.5, 1.5, 0.16), "skin2")
+    torso(c, "slim", top="cloth", waist="cloth", claws=None, sleeve="cloth", fore="cloth", pads="gold", bracer="gold")
+    for s, sw in ((1, "black"), (-1, "white")):                                                        # one half dark, one half light
+        c.cube("body", (0 if s > 0 else -3.6, 1.2, -3.0), (3.6, 4.6, 0.6), sw)
+        c.cube("body", (0 if s > 0 else -2.6, -2.8, -2.4), (2.6, 4.0, 0.5), sw)
+        c.cube("hair", (0.05 if s > 0 else -5.75, 7.0, -1.6), (5.7, 9.4, 7.0), sw)                       # a hood in two colours
+        c.cube("hair", (0.05 if s > 0 else -5.75, 14.6, -5.1), (5.7, 1.9, 4.0), sw)
+        c.cube("hair", (s * 5.3 - 0.6, 6.4, -4.9), (1.2, 9.2, 3.4), sw)
+        c.cube(P.sb("arm", s), (s * 5.6 - 1.9, -3.4, -1.9), (3.8, 5.0, 3.8), sw)
+        c.seg("cape", (s * 2.0, 5.4, 3.2), (s * 3.4, -9.6, 6.2), 4.0, sw, wz=0.8)
+        dy = 1.4 * s                                                                                   # the scales: the beam tips to one side
+        e = (s * 11.6, 11.4 - dy, 4.4)
+        c.seg("acc", (0, 11.4, 4.8), e, 0.9, "gold")
+        for q in (-1, 1):
+            c.seg("acc", e, (e[0] + q * 2.4, e[1] - 6.4, e[2]), 0.3, "gold", over=0)
+        c.cube("acc", (e[0] - 2.8, e[1] - 7.2, e[2] - 2.6), (5.6, 0.9, 5.2), "gold")
+        c.cube("acc", (e[0] - 1.3, e[1] - 6.2, e[2] - 1.3), (2.6, 2.6, 2.6), "gem" if s < 0 else "shadow", rot=(0, 45, 0), pivot=(e[0], e[1] - 5, e[2]))
+        hanging_side = [("tail1", -3.2, 5.6, 2.4), ("tail2", -7.6, 5.0, 1.9), ("tail3", -11.4, 4.6, 1.3), ("tail4", -14.8, 5.0, 0.7)]
+        for b, y, ln, r in hanging_side:
+            for k in range(3):
+                a = math.radians(-60 + 60 * k)
+                x = s * math.cos(a) * r
+                c.seg(b, (x, y, math.sin(a) * r), (x * 1.1, y - ln, math.sin(a) * r * 1.1), 2.1 if r > 1 else 1.5, sw, wz=1.6)
+    c.seg("acc", (0, 9.0, 5.4), (0, 21.0, 5.0), 1.1, "gold")
+    c.cube("acc", (-1.1, 20.2, 4.0), (2.2, 2.2, 2.0), "gem", rot=(0, 0, 45), pivot=(0, 21.3, 5))
+    belt(c, 6.4, 4.8, sash="gold")
+    pts = [(math.cos(t) * r, y, math.sin(t) * r * 0.9) for t, r, y in ((0.4, 4.2, -9.0), (1.6, 4.6, -7.6), (2.8, 4.8, -6.2), (4.0, 4.8, -4.8), (5.2, 4.8, -3.0), (6.2, 5.0, -0.6), (7.0, 4.8, 2.6))]
+    c.chain("tail1", pts, 1.0, 2.0, "scale")                                                           # the serpent winds up to his shoulder
+    c.seg("body", pts[-1], (7.8, 8.6, 0.6), 1.9, "scale")
+    c.seg("body", (7.8, 8.4, 0.6), (9.0, 9.0, -3.0), 2.4, "scale", wz=1.8)
+    c.cube("body", (7.8, 9.4, -2.2), (0.6, 0.6, 0.8), "glow")
+    c.cube("body", (9.4, 9.4, -2.2), (0.6, 0.6, 0.8), "glow")
+    held(c, "spear_eye")
+
+
+@djinn
+def haagenti(c):
+    """The winged bull who turns metal to gold (Goetia); concept Metal: a bull's head, plates of bronze, molten gold that runs down him and drips."""
+    head(c, "stern", brow="hair", mouth=None, marks=((6, 13, "gold"), (7, 14, "gold")))
+    muzzle(c, 3.0, "skin", "skin2", y=6.2, w=6.4, teeth=False)
+    hoop(c, "brow", (0, 6.6, -8.2), 1.5, 6, 0.6, "gold", 180, 360)                                      # the ring in his nose
+    torso(c, "buff", claws=None, fore="skin", pads=None, bracer="gold")
+    for s in SIDES:
+        c.chain(P.sb("horn", s), [(s * 4.4, 13.4, -1.0), (s * 9.0, 14.0, -1.4), (s * 12.0, 17.0, -3.0), (s * 11.8, 21.0, -5.0)], 3.0, 1.2, "bone")
+        c.cube(P.sb("horn", s), (s * 6.4 - 0.7, 11.8, -2.9), (1.4, 3.8, 3.8), "gold")
+        c.seg(P.sb("horn", s), (s * 11.8, 20.4, -4.8), (s * 11.4, 22.8, -6.0), 1.0, "gold")
+        c.chain(P.sb("ear", s), [(s * 4.8, 10.8, 0.4), (s * 8.4, 9.4, 1.0)], 2.4, 1.6, "skin", 0.5)
+        a = P.sb("arm", s)
+        c.cube(a, (s * 6.5 - 2.7, 4.0, -2.9), (5.4, 3.0, 5.8), "petal")
+        c.cube(a, (s * 6.9 - 2.3, 6.4, -2.4), (4.6, 1.5, 4.8), "gold")
+        for k in range(3):                                                                            # rivets
+            c.cube(a, (s * 6.5 - 1.9 + 1.5 * k, 4.8, -3.2), (0.8, 0.8, 0.5), "gold")
+        for k in range(4):                                                                            # wings of beaten plates
+            t = math.radians(118 - 26 * k)
+            c.seg("back", (s * 2.6, 3.4, 3.4 + 0.3 * k), (s * (2.6 + math.sin(t) * 13), 3.4 + math.cos(t) * 13, 5.0 + 0.3 * k), 3.2, "petal" if k % 2 else "gold", wz=0.6)
+        c.seg("body", (s * 2.6, 1.4, -3.0), (s * 2.2, -1.8, -2.8), 1.0, "gem", wz=0.6)                  # molten gold
+    c.cube("body", (-4.6, 1.2, -3.5), (9.2, 4.2, 1.2), "petal")
+    c.cube("body", (-1.4, 1.8, -4.0), (2.8, 2.8, 0.8), "gold")
+    c.cube("body", (-0.8, 2.4, -4.3), (1.6, 1.6, 0.6), "gem")
+    locks(c, ((1.2, 15.0, -4.0, 2.6, 17.8, -3.0, 2.8), (3.4, 15.0, -1.0, 4.6, 17.0, 1.2, 2.8), (3.6, 14, 3.0, 5.0, 6.4, 5.8, 3.6), (1.2, 14, 4.0, 1.6, 4.6, 6.6, 3.2)))
+    c.cube("hair", (-5.2, 9.0, 0.4), (10.4, 6.6, 4.8), "hair")
+    belt(c, 7.2, 5.2, sash="petal")
+    for b, y, r, n, ln in (("tail1", -3.4, 2.6, 6, 4.4), ("tail2", -7.0, 2.1, 5, 4.4), ("tail3", -10.8, 1.5, 4, 4.2)):     # plates that overlap, gold running between
+        hanging(c, ((b, y, n, r, ln, 2.9),), "petal", "wood", 0.0, 1.1)
+        for k in range(3):
+            a = 2 * math.pi * k / 3 + y
+            c.seg(b, (math.cos(a) * r * 1.3, y - 0.6, math.sin(a) * r * 1.2), (math.cos(a) * r * 1.4, y - ln - 0.8, math.sin(a) * r * 1.3), 0.8, "gem")
+    for k, (y, w) in enumerate(((-15.0, 2.2), (-17.6, 1.6), (-20.0, 1.0))):
+        c.cube("tail4", (-w / 2, y - w, -w / 2), (w, w * 1.3, w), "gem" if k else "gold")
+    held(c, "cleaver")
+
+
+@djinn
+def furcas(c):
+    """The cruel old knight with a long beard (Goetia); concept Ice: a beard of icicles, a helm with a crest of ice, plate white with frost, a cloak of snow."""
+    head(c, "stern", brow="white", mouth=None, marks=((7, 12, "white"), (8, 13, "white"), (6, 13, "white")))
+    torso(c, "buff", top="silver", waist="silver", claws="ice", sleeve="silver", fore="silver", pads=None, bracer="ice")
+    c.cube("brow", (-4.0, 4.4, -5.6), (8.0, 3.2, 2.0), "white")
+    c.cube("brow", (-2.4, 7.0, -5.3), (4.8, 1.0, 1.0), "white")
+    for k in range(5):
+        c.seg("brow", ((k - 2) * 1.6, 5.4, -5.0), ((k - 2) * 1.5, -2.4 + abs(k - 2) * 1.9, -5.4), 1.7, "ice" if k % 2 else "white", wz=1.4)
+    c.cube("hair", (-5.5, 13.4, -5.0), (11, 3.0, 10.4), "silver")                                      # the helm
+    c.cube("hair", (-5.4, 7.0, 0.4), (10.8, 7.0, 5.0), "silver")
+    c.cube("hair", (-0.8, 12.0, -5.5), (1.6, 3.4, 0.8), "silver")
+    for k in range(5):
+        shard(c, "crown", (0, 15.8 - 0.8 * max(0, k - 2), -3.6 + 2.0 * k), (0, 22.4 - 0.9 * k, -4.4 + 3.4 * k), 2.0, "ice")
+    for s in SIDES:
+        c.cube("hair", (s * 5.2 - 0.6, 6.6, -4.8), (1.2, 7.4, 5.6), "silver")
+        for k in range(3):
+            shard(c, P.sb("ear", s), (s * 5.4, 12.6 - 1.6 * k, 0), (s * (10.4 - 1.4 * k), 16.6 - 2.8 * k, 2.4), 1.7, "ice")
+        a = P.sb("arm", s)
+        c.cube(a, (s * 6.4 - 2.5, 4.0, -2.7), (5.0, 2.8, 5.4), "silver")
+        for k in (-1, 0, 1):
+            shard(c, a, (s * (6.4 + 0.9 * k), 6.4, 0.4 * k), (s * (7.4 + 2.0 * k), 10.6 - abs(k), 0.8 * k), 1.5, "ice")
+        for k in range(3):
+            c.seg("cape", (s * (1.2 + 1.6 * k), 5.6, 3.4), (s * (2.0 + 2.6 * k), -10.0 + 2.4 * k, 6.8), 2.9, "cloth2" if k % 2 else "white", wz=0.8)
+    c.cube("scarf", (-5.6, 4.8, -3.3), (11.2, 1.8, 7.0), "white")
+    c.cube("body", (-1.0, 1.6, -3.4), (2.0, 2.0, 0.8), "gem", rot=(0, 0, 45), pivot=(0, 2.6, -3))
+    belt(c, 7.0, 5.0, sash="cloth")
+    hanging(c, SKIRT[:2], "silver", "cloth", 0.0, 1.2)
+    for b, y, n, r, ln in (("tail3", -10.8, 6, 1.6, 6.0), ("tail4", -14.6, 4, 0.9, 7.0)):
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            shard(c, b, (math.cos(a) * r, y, math.sin(a) * r), (math.cos(a) * r * 0.8, y - ln * (0.7 + 0.3 * (k % 2)), math.sin(a) * r * 0.8), 1.7, "ice")
+    held(c, "halberd")
+
+
+@djinn
+def balam(c):
+    """The king with three heads, bull, man and ram, who tells past, present and future (Goetia); concept Fate: three faces, threads that run from his fingers to a spindle."""
+    head(c, "closed", brow="hair", mouth="line", marks=((3, 12, "glow"), (3, 14, "glow"), (3, 16, "glow")))
+    torso(c, "buff", waist="cloth", claws=None, bracer="gold", pads="gold")
+    for s in SIDES:                                                                                   # bull and ram look to the sides
+        c.cube("hair", (s * 7.0 - 2.0, 6.6, -3.4), (4.0, 7.4, 7.0), "skin2")
+        c.cube("hair", (s * 10.0 - 1.6, 6.8, -2.0), (3.2, 3.2, 4.2), "skin2")
+        c.cube("hair", (s * 11.7 - 0.3, 8.6, -1.4), (0.6, 0.9, 3.0), "black")
+        for z in (-2.6, 1.6):
+            c.cube("hair", (s * 9.0 - 0.25, 10.8, z), (0.5, 1.2, 1.5), "glow")
+    for z in (-3.0, 3.4):                                                                             # the bull's horns
+        c.chain("horn_l", [(7.0, 13.4, z), (8.4, 15.2, z * 1.8), (11.0, 17.6, z * 1.7)], 1.7, 0.9, "bone")
+    for z in (-3.2, 3.6):                                                                             # the ram's
+        c.chain("horn_r", [(-7.0, 13.6, z), (-6.6, 15.0, z * 1.7), (-7.8, 12.6, z * 2.1), (-9.4, 10.6, z * 1.9), (-10.4, 12.0, z * 1.6)], 2.0, 1.0, "wood")
+    hoop(c, "crown", (0, 18.4, 0), 3.0, 10, 0.9, "gold")                                                # a crown that is a wheel of fate
+    for k in range(5):
+        a = math.pi / 2 + 2 * math.pi * k / 5
+        c.seg("crown", (0, 18.4, 0), (math.cos(a) * 4.8, 18.4 + math.sin(a) * 4.8, 0), 0.6, "gold", over=0)
+        c.cube("crown", (math.cos(a) * 4.8 - 0.6, 18.4 + math.sin(a) * 4.8 - 0.6, -0.6), (1.2, 1.2, 1.2), "gem")
+    c.cube("crown", (-5.2, 14.4, -4.8), (10.4, 1.4, 9.6), "gold")
+    c.cube("hair", (-5.0, 7.0, 3.6), (10, 8, 2.0), "hair")
+    ends = [(9.0, -8.6, -6.0), (11.6, 1.0, -6.4), (8.0, 4.4, -8.4), (13.2, -3.4, -3.0), (6.8, -12.2, -4.4)]
+    for k, e in enumerate(ends):                                                                       # threads from the left hand, each with its end
+        c.seg("acc", (5.7, -4.4, -1.4), e, 0.28, "glow", over=0)
+        c.cube("acc", (e[0] - 0.7, e[1] - 0.7, e[2] - 0.7), (1.4, 1.4, 1.4), ("gold", "gem", "bone")[k % 3], rot=(0, 45, 45), pivot=e)
+    c.seg("scarf", (4.2, 5.8, -2.8), (-3.4, -2.8, -2.9), 2.8, "cloth2", wz=0.7)
+    for s in SIDES:
+        c.seg("scarf", (s * 3.0, 5.6, 3.0), (s * 5.4, -7.4, 6.0), 3.6, "cloth2", wz=0.8)
+    necklace(c, 5.8, 2.0, 6.6, -3.3)
+    belt(c, 7.2, 5.2, sash="cloth2")
+    hanging(c, SKIRT, "cloth", "cloth2", 0.5, 1.15)
+    held(c, "flame_trident")
+
+
+@djinn
+def camio(c):
+    """The thrush who becomes a man with a sharp sword (Goetia; here the crow); concept Illusion: a crow's beak and cloak of feathers, half of him coming apart into crows."""
+    head(c, "lit", brow=None, mouth=None, third=True)
+    c.cube("brow", (-1.8, 8.4, -8.0), (3.6, 2.6, 3.8), "iron")                                          # the beak
+    c.cube("brow", (-1.2, 7.8, -11.0), (2.4, 2.4, 3.4), "iron")
+    c.cube("brow", (-0.7, 6.8, -12.4), (1.4, 2.2, 1.8), "iron")
+    torso(c, "slim", waist="cloth", claws="iron", sleeve="black", pads=None, bracer="silver")
+    c.cube("hair", (-5.5, 7.0, -1.4), (11, 9.2, 6.8), "black")
+    c.cube("hair", (-5.6, 14.4, -5.0), (11.2, 1.8, 4.0), "black")
+    for k in range(-2, 3):
+        c.seg("crown", (k * 1.8, 15.6, -1.0), (k * 2.8, 20.4 - abs(k) * 1.0, 3.4), 2.0, "black" if k % 2 else "cloth2", wz=0.7)
+    for s in SIDES:
+        c.cube("hair", (s * 5.3 - 0.6, 7.6, -4.6), (1.2, 7.6, 3.6), "black")
+        for r, (n, y, ln) in enumerate(((5, 5.8, 5.4), (5, 4.6, 8.0))):                                 # a collar of feathers
+            for k in range(n):
+                a = math.radians(-50 + 38 * k)
+                c.seg("scarf", (s * math.cos(a) * 3.6, y, math.sin(a) * 2.8), (s * math.cos(a) * (3.6 + ln * 0.66), y - ln * 0.62, math.sin(a) * (2.8 + ln * 0.42)), 2.4, "black" if (k + r) % 2 else "cloth2", wz=0.6)
+    feather_wing(c, "back", 1, (2.0, 4.2, 3.6), n=7, a0=150, a1=24, length=16, w=2.8, sw="black", tip="cloth2")       # one wing whole
+    for k, (x, y, z, q) in enumerate(((-7.6, 6.4, 4.2, 1.2), (-11.0, 9.6, 3.4, 1.0), (-13.6, 4.4, 2.4, 1.0), (-10.4, 0.4, 5.0, 0.9), (-15.4, 11.6, 0.8, 0.8), (-13.0, 15.4, 3.0, 0.7))):   # the other is crows
+        c.cube("acc", (x - 1.0 * q, y - 0.8 * q, z - 1.6 * q), (2.0 * q, 1.6 * q, 3.4 * q), "black")
+        c.cube("acc", (x - 0.7 * q, y + 0.2 * q, z - 2.8 * q), (1.4 * q, 1.4 * q, 1.5 * q), "black")
+        c.cube("acc", (x - 0.3 * q, y + 0.5 * q, z - 3.8 * q), (0.6 * q, 0.5 * q, 1.1 * q), "gold")
+        for t in SIDES:
+            c.seg("acc", (x, y, z), (x + t * 3.6 * q, y + (2.2 if k % 2 else -1.4) * q, z + 0.8), 2.0 * q, "cloth2", wz=0.4)
+    c.cube("body", (-0.9, 1.4, -2.9), (1.8, 1.8, 0.8), "gem", rot=(0, 0, 45), pivot=(0, 2.3, -2.6))
+    belt(c, 6.2, 4.6, sash=None)
+    for b, y, n, r, ln, w in (("tail1", -3.2, 8, 2.8, 5.8, 2.3), ("tail2", -7.4, 7, 2.3, 5.4, 2.1), ("tail3", -11.0, 5, 1.6, 5.2, 1.9), ("tail4", -14.6, 4, 0.9, 6.0, 1.6)):
+        for k in range(n):
+            a = 2 * math.pi * k / n + y
+            c.seg(b, (math.cos(a) * r, y, math.sin(a) * r * 0.85), (math.cos(a) * r * 1.35, y - ln, math.sin(a) * r * 1.2), w, "black" if k % 2 else "cloth2", wz=0.6)
+    held(c, "quill_staff")
+
+
+@djinn
+def murmur(c):
+    """The soldier on a vulture whom two trumpeters announce (Goetia: he makes the dead answer); concept Soul: a skull mask, drums on his back, pale souls that rise from him."""
+    head(c, "lit", brow=None, mouth=None, third=False)
+    c.cube("brow", (-4.6, 7.0, -5.3), (9.2, 8.6, 1.0), "bone", art={"front": skull})
+    c.cube("brow", (-3.2, 5.0, -5.2), (6.4, 2.2, 1.2), "bone")
+    for k in range(5):
+        c.cube("brow", (-2.7 + 1.2 * k, 6.2, -5.6), (0.8, 1.2, 0.6), "white")
+    torso(c, "buff", claws="bone", pads="bone", bracer="wood", marks=tuple((x, y, "white") for y in (3, 5, 7) for x in (1, 2, 3, 4, 5)))
+    locks(c, ((1.0, 15.4, -3.6, 3.4, 19.4, -1.0, 1.9), (3.4, 15.2, -2.0, 7.4, 17.6, 1.0, 1.9), (4.8, 13.8, -0.6, 8.6, 8.4, 0.6, 1.8), (4.6, 13.4, 1.8, 7.6, 3.4, 4.4, 1.8), (3.2, 14, 3.8, 5.2, 0.6, 7.0, 1.8), (1.2, 14, 4.4, 1.8, -1.4, 7.8, 1.8)))
+    hair_cap(c, 9.0)
+    for s in SIDES:
+        for x, y, z in ((8.4, 8.8, 0.6), (7.4, 4.2, 4.2), (5.1, 1.4, 6.8)):
+            c.cube("hair", (s * x - 1.1, y, z - 1.1), (2.2, 0.9, 2.2), "gold")
+        c.seg("scarf", (s * 3.4, 5.4, -3.0), (s * -2.0, -2.4, -2.9), 1.4, "wood", wz=0.7)
+    for k in range(5):                                                                                # a ring of drums, as a thunder god carries
+        a = math.radians(-20 + 55 * k)
+        x, y = math.cos(a) * 11.0, 3.0 + math.sin(a) * 11.0
+        c.cube("back", (x - 2.2, y - 2.2, 4.8), (4.4, 4.4, 2.6), "cloth", rot=(0, 0, 45 + math.degrees(a)), pivot=(x, y, 6))
+        c.cube("back", (x - 1.8, y - 1.8, 4.4), (3.6, 3.6, 0.6), "bone", rot=(0, 0, 45 + math.degrees(a)), pivot=(x, y, 6))
+        c.cube("back", (x - 0.7, y - 0.7, 4.2), (1.4, 1.4, 0.4), "accent", rot=(0, 0, 45 + math.degrees(a)), pivot=(x, y, 6))
+    hoop(c, "back", (0, 3.0, 6.4), 11.0, 14, 0.8, "gold", -20, 200)
+    for k in range(4):                                                                                # souls: a small pale head with a trail
+        a = 0.6 + 2 * math.pi * k / 4
+        x, z, y = math.cos(a) * 9.5, math.sin(a) * 7.5 - 1, -4.0 + 3.2 * (k % 3)
+        c.cube("acc", (x - 1.3, y, z - 1.3), (2.6, 2.6, 2.6), "white", rot=(0, 90 - math.degrees(a) + 180, 0), pivot=(x, y, z))
+        c.seg("acc", (x, y + 0.6, z), (x * 0.86, y - 4.6, z * 0.86 + 0.8), 1.6, "glow", wz=1.2)
+        for q in SIDES:
+            c.cube("acc", (x + q * 0.7 - 0.35, y + 1.1, z - 1.5), (0.7, 0.8, 0.4), "black")
+    belt(c, 7.2, 5.2)
+    hanging(c, SKIRT, "cloth", "cloth2", 0.3, 1.15)
+    held(c, "drum_mace")
+
+
+def skull(b, g, p):
+    h, w = b.shape[:2]
+    ink = np.array((30, 18, 44))
+    for s in (0, 1):
+        for x in range(2, 7):
+            for y in range(6, 11):
+                if (x, y) in ((2, 6), (6, 6), (6, 10), (2, 10)):
+                    continue
+                xx = w // 2 + x if s else w // 2 - 1 - x
+                dot(b, xx, y, ink)
+                if 3 <= x <= 4 and 7 <= y <= 8:
+                    dot(b, xx, y, np.array(p["glow"]))
+                    dot(g, xx, y, np.array(p["glow"]) * 0.9)
+        for y in (12, 13, 14):
+            dot(b, w // 2 + (1 if y == 14 else 0) if s else w // 2 - 1 - (1 if y == 14 else 0), y, ink)
+        for y in range(1, 5):
+            dot(b, w // 2 + (y % 2) + 4 * s - 2, y, np.array(p["accent"]))
+
+
 LOOK = {  # skin, and what differs from the old table
     "baal": ("5F8FD6", dict(hair="1E2740", cloth="2A4C9C", cloth2="E8E4F4", wing="2B3C74", accent="3C8CFF", glow="BFE4FF", eye="FFE27A")),
     "amon": ("6FA0DE", dict(hair="FFFFFF", cloth="FFFBF0", cloth2="C8462A", accent="FF5A14", glow="FFB05A", eye="FF9A2E")),
@@ -1078,6 +1679,23 @@ LOOK = {  # skin, and what differs from the old table
     "alloces": ("5C94DC", dict(hair="E8892B", cloth="A83A1E", cloth2="FFE0A0", petal="F0A0A0", accent="E8892B", glow="FFF0B0", eye="FFD23A")),
     "glasya_labolas": ("4E74B8", dict(hair="241A24", cloth="A00000", cloth2="E0B0A0", accent="C01818", glow="FF9090", eye="FF5A3A")),
     "belial": ("A8B4E8", dict(hair="D8C8DC", cloth="5A0E2A", cloth2="FF9AB4", accent="D0204E", glow="FF7096", eye="FF4A78")),
+    "marchosias": ("6F8CC4", dict(hair="5A1A14", cloth="B83A20", cloth2="F0B080", petal="E08A90", accent="E23A22", glow="FFA878", eye="FFD060")),
+    "sitri": ("7FB0E4", dict(hair="F0D890", cloth="E0B030", cloth2="FFF8E4", petal="FFE070", accent="FFE070", glow="FFFFFF", eye="FFB830")),
+    "bifron": ("7A74CC", dict(hair="2E2068", cloth="4A2CB8", cloth2="9C86FF", accent="9A78FF", glow="D2C2FF", eye="D2C2FF")),
+    "bael": ("5A7CB4", dict(hair="3A2A1E", cloth="7A1428", cloth2="C9A227", accent="C9A227", glow="FFF0A0", eye="FFD850")),
+    "shax": ("94A8D4", dict(hair="D4D6E4", cloth="4A4C68", cloth2="ECECF6", accent="8E8EA8", glow="F0F0FF", eye="C8C8E8")),
+    "buer": ("6CAAD0", dict(hair="7A9A2C", cloth="5A8A28", cloth2="C8E870", petal="F0C850", vine="6A7A34", accent="9CCC3B", glow="F4FFC0", eye="D8F060")),
+    "andrealphus": ("6C9CF0", dict(hair="16286A", cloth="1A3AA0", cloth2="38B8C8", accent="2F6FDB", glow="D8ECFF", eye="A8D4FF")),
+    "kimaris": ("56608C", dict(hair="2A1E30", cloth="3A2444", cloth2="6A3A6A", accent="8A2A48", glow="FF6A8A", eye="FF6A8A")),
+    "amdusias": ("A8ACEC", dict(hair="F0D0F4", cloth="9A4CC4", cloth2="F8E4FF", accent="D58AF0", glow="FFE3FF", eye="FF9CF0")),
+    "decarabia": ("78B8DC", dict(hair="B87840", cloth="C87A3C", cloth2="F4E0B0", petal="F0C860", accent="E0B45A", glow="FFF4C8", eye="FFC850")),
+    "seere": ("9CC8F0", dict(hair="F0ECC8", cloth="C8B060", cloth2="FFFCEC", accent="4C84C0", glow="FFFFFF", eye="90E0A0")),
+    "andromalius": ("8CA0DC", dict(hair="1A1A50", cloth="4A50B4", cloth2="E4E8FF", accent="2B2B6B", glow="9CA8FF", eye="9CA8FF")),
+    "haagenti": ("5C86B0", dict(hair="3A2414", cloth="6A4020", cloth2="B87333", petal="B8682C", accent="B87333", glow="FFB84A", eye="FFC04A")),
+    "furcas": ("8CB4DC", dict(hair="F0F4F8", cloth="4A6A94", cloth2="C8DCF0", accent="AAB7C8", glow="E4F6FF", eye="8CE0FF")),
+    "balam": ("6E92CC", dict(hair="5A2A14", cloth="A04818", cloth2="F0B060", accent="D1622A", glow="FFE0A0", eye="FFE0A0")),
+    "camio": ("6A84B4", dict(hair="10141C", cloth="1E2A3C", cloth2="46587A", accent="2A3340", glow="A0C8FF", eye="A0C8FF")),
+    "murmur": ("6E74B8", dict(hair="C8A8E8", cloth="4A2878", cloth2="A070D8", accent="8A50D0", glow="E8C8FF", eye="E8C8FF")),
 }
 
 
