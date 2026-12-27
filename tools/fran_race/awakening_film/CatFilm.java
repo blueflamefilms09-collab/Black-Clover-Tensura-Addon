@@ -1,4 +1,6 @@
-import cat.*;
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.nio.file.*;
@@ -16,26 +18,28 @@ public class CatFilm {
     public static void main(String[] a) throws Exception {
         W = Integer.parseInt(a[1]) * SS; H = Integer.parseInt(a[2]) * SS; rgb = new float[W * H * 3]; depth = new float[W * H];
         float yaw = f(a[3]), pitch = f(a[4]), across = f(a[5]), cx = f(a[6]), cy = f(a[7]), cz = f(a[8]), orbit = f(a[9]), from = f(a[11]), to = f(a[12]), step = f(a[13]); DAY = f(a[10]); COVER = 0.9f * DAY; boolean alone = a.length > 14;
-        Tex[] magic = new Tex[ThunderMesh.NAMES.length]; for (int i = 0; i < magic.length; i++) { File g = new File("tex/" + ThunderMesh.NAMES[i] + ".png"); magic[i] = of(ImageIO.read(g)); }
-        Cat.load(); ThunderMesh flow = new ThunderMesh(); int most = 0; float when = 0;
+        Tex[] magic = new Tex[MagicMesh.NAMES.length]; for (int i = 0; i < magic.length; i++) { File g = new File("tex/" + MagicMesh.NAMES[i] + ".png"); magic[i] = of(ImageIO.read(g)); }
+        Cat.load(); MagicMesh flow = new MagicMesh(); int most = 0; float when = 0;
         try (var out = new BufferedOutputStream(new FileOutputStream(a[0]), 1 << 20)) {
             for (float t = from; t <= to + 1e-3; t += step) {
-                DIM = 1 - (DAY > 0 ? 0.62f : 0.55f) * (alone ? 0 : Awakening.gloom(t));
+                DIM = 1 - (DAY > 0 ? 0.62f : 0.55f) * (alone ? 0 : ThunderAwakening.gloom(t));
                 double y = Math.toRadians(yaw + orbit * ((t - from) / Math.max(1, to - from) - .5f)), p = Math.toRadians(pitch); set(fw, (float) (Math.sin(y) * Math.cos(p)), (float) -Math.sin(p), (float) (-Math.cos(y) * Math.cos(p))); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw);
-                float wide = across, my = cy; if (CAM) { float near = 1 - ThunderMesh.smooth((t - 3) / 13), end = ThunderMesh.smooth((t - 62) / 13); wide = m(m(across, across * .60f, near), across * .46f, end); my = m(m(cy, cy * .62f, near), 1.25f, end); }
+                float wide = across, my = cy; if (CAM) { float near = 1 - MagicMesh.smooth((t - 3) / 13), end = MagicMesh.smooth((t - 62) / 13); wide = m(m(across, across * .60f, near), across * .46f, end); my = m(m(cy, cy * .62f, near), 1.25f, end); }
                 float d = wide * 1.25f; focal = W / wide * d; set(eye, cx - fw[0] * d, my - fw[1] * d, cz - fw[2] * d); sky();
                 List<Q> q = new ArrayList<>(); if (!alone) Cat.draw(q, t); draw(q); q.clear();
-                flow.begin(eye[0], eye[1], eye[2], rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); if (alone) Tests.head(flow, t); else Awakening.draw(flow, t); if (flow.quads() > most) { most = flow.quads(); when = t; }
+                flow.begin(eye[0], eye[1], eye[2], rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); if (alone) head(flow, t); else { ThunderAwakening.draw(flow, t, 0, 0, 0); ThunderAwakening.aura(flow, t, MagicMesh.smooth((t - ThunderAwakening.AURA) / 8), false); } if (flow.quads() > most) { most = flow.quads(); when = t; }
                 LinkedHashMap<Integer, List<Q>> batch = new LinkedHashMap<>();
                 for (int i = 0; i < flow.quads(); i++) { int x = flow.tex[i]; boolean add = flow.add[i]; float[] v = new float[20]; int[] c = new int[4]; for (int k = 0; k < 4; k++) { c[k] = flow.col[i * 4 + k]; v[k * 5 + 3] = flow.uv[i * 8 + k * 2]; v[k * 5 + 4] = flow.uv[i * 8 + k * 2 + 1]; for (int j = 0; j < 3; j++) v[k * 5 + j] = flow.pos[i * 12 + k * 3 + j]; }
-                    batch.computeIfAbsent(x * 2 + (add ? 1 : 0), z -> new ArrayList<>()).add(new Q(v, c, magic[x], x == ThunderMesh.SOFT ? Mode.SOFT : Mode.MAGIC, add, true, 1)); }
-                for (int g = 0; g < magic.length; g++) if (ThunderMesh.firm(g)) { List<Q> firm = batch.remove(g * 2); if (firm != null) for (Q z : firm) q.add(new Q(z.p(), z.c(), z.t(), Mode.FIRM, false, true, 1)); }
+                    batch.computeIfAbsent(x * 2 + (add ? 1 : 0), z -> new ArrayList<>()).add(new Q(v, c, magic[x], x == MagicMesh.SOFT ? Mode.SOFT : Mode.MAGIC, add, true, 1)); }
+                for (int g = 0; g < magic.length; g++) if (MagicMesh.firm(g)) { List<Q> firm = batch.remove(g * 2); if (firm != null) for (Q z : firm) q.add(new Q(z.p(), z.c(), z.t(), Mode.FIRM, false, true, 1)); }
                 for (var e : batch.entrySet()) if (e.getKey() % 2 == 0) q.addAll(e.getValue()); for (var e : batch.entrySet()) if (e.getKey() % 2 == 1) q.addAll(e.getValue());
                 draw(q); write(out);
             }
         }
         System.out.println("most faces at once: " + most + " at " + when);
     }
+    /** The head alone, to judge the sculpture. */
+    static void head(MagicMesh m, float t) { float o = t >= 50 ? 1 : 0; ThunderTiger.pose(0, 2, 0, 1.5f, 0, 0, 0.06f + 0.70f * o); ThunderTiger.draw(m, t, 1, 0.8f, o, 1); }
     static void sky() {
         IntStream.range(0, H).parallel().forEach(y -> { for (int x = 0; x < W; x++) { float a = (x + .5f - W / 2f) / focal, b = (y + .5f - H / 2f) / focal, dx = fw[0] + rt[0] * a - up[0] * b, dy = fw[1] + rt[1] * a - up[1] * b, dz = fw[2] + rt[2] * a - up[2] * b; int i = y * W + x; float k = Math.max(0, Math.min(1, dy * 2.2f + .12f)), D = DAY;
             float r = m(60, 192, D) + (m(18, 122, D) - m(60, 192, D)) * k, g = m(56, 216, D) + (m(20, 168, D) - m(56, 216, D)) * k, c = m(86, 255, D) + (m(40, 255, D) - m(86, 255, D)) * k; depth[i] = Float.MAX_VALUE;

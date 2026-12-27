@@ -23,13 +23,16 @@ public final class MagicMesh {
     public static final int STAR_RUNES = 35;
     /** The named grimoire spells, Time and Sealing Magic (client.flow): three sigils, the clock face, and two bands for {@link #node} that repeat along {@code u} (Roman numerals 16 times as long as high, seal runes 8 times). */
     public static final int SIGIL_STAR = 36, SIGIL_THORN = 37, SIGIL_CLOCK = 38, NUMERALS = 39, SIGIL_SEAL = 40, RUNES_SEAL = 41;
+    /** The Black Thunder Awakening (client.flow.ThunderAwakening): its sigil, the tiger's fur (firm) and the stripes over it, a bolt that burns along both edges, a tuft of its mane. */
+    public static final int THUNDER_SIGIL = 42, FUR = 43, STRIPE = 44, BOLT = 45, TUFT = 46;
     public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face",
         "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk", "magic_ice", "magic_star_runes",
-        "magic_sigil_star", "magic_sigil_thorn", "magic_sigil_clock", "magic_numerals", "magic_sigil_seal", "magic_runes_seal"};
+        "magic_sigil_star", "magic_sigil_thorn", "magic_sigil_clock", "magic_numerals", "magic_sigil_seal", "magic_runes_seal",
+        "thunder_sigil", "thunder_fur", "thunder_stripe", "thunder_bolt", "thunder_tuft"};
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
     /** The firm pictures: drawn first, without light, and they hide what is behind them. */
-    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == ICE; }
+    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == ICE || tex == FUR; }
     private static final int POINTS = 65;
     private static final float TAU = (float) (Math.PI * 2);
 
@@ -345,6 +348,9 @@ public final class MagicMesh {
     private void quad(int t, boolean light, float[] a, int i, float[] b, int j, float[] c, int k, float[] d, int l, float u0, float v0, float u1, float v1, float u2, float v2, float u3, float v3, int c0, int c1, int c2, int c3) {
         raw(t, light, a[i], a[i + 1], a[i + 2], b[j], b[j + 1], b[j + 2], c[k], c[k + 1], c[k + 2], d[l], d[l + 1], d[l + 2], u0, v0, u1, v1, u2, v2, u3, v3, c0, c1, c2, c3);
     }
+
+    /** One free face: four corners x, y, z, u, v in {@code q} and their colours. */
+    public void face(int t, boolean light, float[] q, int[] c) { raw(t, light, q[0], q[1], q[2], q[5], q[6], q[7], q[10], q[11], q[12], q[15], q[16], q[17], q[3], q[4], q[8], q[9], q[13], q[14], q[18], q[19], c[0], c[1], c[2], c[3]); }
 
     private void raw(int t, boolean light, float x0, float y0, float z0, float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3,
                      float u0, float v0, float u1, float v1, float u2, float v2, float u3, float v3, int c0, int c1, int c2, int c3) {

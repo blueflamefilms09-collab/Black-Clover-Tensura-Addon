@@ -120,11 +120,15 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
   somebody without a race alone. Now it learns for free, is a Human, and every reset that runs also has to remove an ordinary Tensura skill (Strength), or the test fails. Result on a server: the grimoire is kept and switched off by all three resets;
   with the protection broken on purpose the test fails. Test code only: the protection itself was right and is unchanged.
 
-## Draft, waiting for the owner's yes: new look of the Black Thunder Awakening (nothing of it is in the mod)
-- Film: `docs/owner/fran_race/awakening_film.mp4` (dusk, day, from behind; full speed), stills `awakening_film_stills.jpg`. Sources and how to run them: `tools/fran_race/awakening_film/`.
-- Drawn outside the game with a stand-in skin; ears, tail and gold eyes are the mod's own rank 5 parts. Story (5 s): claw-and-storm sigil writes itself, six black bolts feed it, the tiger climbs out of a storm, roars, burns away into the aura.
-- **If yes:** REPLACED (look only) BLACK_THUNDER_BURST and BLACK_THUNDER_AURA; the present look stays behind a setting; damage, cost, cooldown unchanged. Build it on `MagicMesh` (now on main), not on the copy the film uses.
-- **Cost (measured in the film):** at most 2,493 faces at the roar (cap 2,600), about 580 for the aura; five new pictures. Still to do for the mod: fewer faces far away, no array per tuft, the darkening of the sky (in the film it is part of the sky, not of the effect),
-  the cat's pose (needs the player animation), a real roar sound, client pictures by day and night.
-- **Seen in the film and fixed:** storm clouds blown outward passed through the view of bystanders at the roar; the tiger was hollow from behind.
+## Black Thunder Awakening, the new look (the owner said "Build this Awakening" after the film)
+- **NEW:** sound `black_cat.awaken` (5 s, made by `tools/fran_race/gen_awakening_sound.py`, nothing recorded or bought): storm, six strikes, the growl that swells, the roar, the pour. The world goes darker for everybody within 56 blocks
+  (full within 32) while the storm gathers, less at night. The cat's arms gather and are thrown open at the roar. Clips in the real client: `[clientshot] [shot-blackcat-film]`.
+- **REPLACED (look only):** `BLACK_THUNDER_BURST` and `BLACK_THUNDER_AURA`: `vfx/client/flow/ThunderAwakening` (sigil, strikes, twister, roar, pour, aura), `ThunderTiger` (the sculpted head), `ThunderFlow` (where it stands, room, light, arms, sound), on `MagicMesh`.
+  The server sends the burst for 80 ticks instead of 36 and fixes the place; damage, cost, cooldown and the length of the state are unchanged.
+- **KEPT:** the older look, with client setting `visual.flowingMagic` off; the server setting `awakeningCustomLook` off = Tensura's effects as before.
+- **How it behaves:** the tiger stays where it was called, its lightning runs after a cat that moves on; under a low ceiling all of it shrinks (down to 40%); in first person it plays a few blocks ahead, turned so that the face shows, nearer when a wall is close.
+- **Cost, worst case:** server: one packet per awakening and one per second for the aura (as before), players within 96 blocks. Client: at most 2,411 faces for the first awakening of a frame, 1,539 each for the next two, 1,467 for each further one,
+  less from 32 and 56 blocks away, all inside the perf budget (`planCost`); aura 568 faces for the first four, less for the rest (292), 203 in your own eyes; four block looks once per awakening; one screen-wide quad while it is dark. Checked by `ThunderAwakeningTest`.
+- **Admin:** `/blackcat race @s 6` gives the skill, `/blackcat ready @s` ends its wait, `/skilltest` covers it; nothing new was needed.
+- Film from before it was built: `docs/owner/fran_race/awakening_film.mp4`; `tools/fran_race/awakening_film/` now runs the mod's own classes.
 - `4bc99a09f` (jar build and screenshot run take libraries from Google's copy) is still not merged into main.

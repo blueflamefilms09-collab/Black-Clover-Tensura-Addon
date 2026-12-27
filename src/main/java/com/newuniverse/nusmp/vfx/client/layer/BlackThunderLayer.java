@@ -7,6 +7,8 @@ import com.newuniverse.nusmp.vfx.client.VfxBlend;
 import com.newuniverse.nusmp.vfx.client.VfxInstance;
 import com.newuniverse.nusmp.vfx.client.VfxRenderContext;
 import com.newuniverse.nusmp.vfx.client.VfxVertexBuffer;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
+import com.newuniverse.nusmp.vfx.client.flow.ThunderFlow;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
@@ -17,10 +19,12 @@ import java.util.Set;
 /**
  * Why: Fran's black lightning, built like New Order: solid lit blocks (black, with a violet edge and real glow round them) through {@link OrderMesh}, and one beast, {@link BlackThunderTiger}. The awakening calls it up
  * behind her, the Fang is its bite; the CAT_ shapes are the race skills ({@code blackcat.BlackCatArts}). Cost: at most {@link OrderMesh#MAX_QUADS} solid faces and {@link #GLOWS} glow faces for one effect ({@link #CAP} vertices); at most {@link #FULL} effects a frame are drawn whole,
- * the rest and those beyond 48 blocks draw one bolt.
+ * the rest and those beyond 48 blocks draw one bolt. The awakening and its aura are flowing magic ({@link ThunderFlow}) unless {@code visual.flowingMagic} is off.
  */
 public final class BlackThunderLayer extends AbstractVfxLayer {
     public static final int GLOWS = 100, CAP = (OrderMesh.MAX_QUADS + GLOWS) * 4, FULL = 8;
+    /** The older awakening is over sooner than the one the server times now. */
+    private static final int BURST = 36;
     private static final ResourceLocation SOLID = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/black_thunder_solid.png");
     private static final int CORE = 0xFF1B1030, RIM = BlackThunderTiger.RIM, HOT = 0xFFE9D4FF, GOLD = 0xFFFFC02E;
     private static final double SIMPLE_BEYOND_SQR = 48 * 48;
@@ -39,16 +43,19 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
                 VfxShape.CAT_REFLEX, VfxShape.CAT_SHADOW_PROWL, VfxShape.CAT_PREDATOR_MARK, VfxShape.CAT_STORM_CHARGE, VfxShape.CAT_CELESTIAL_ROAR, VfxShape.CAT_SOVEREIGN_DOMAIN, VfxShape.CAT_SOVEREIGN_STRIKE);
     }
 
-    @Override public int hardVertexCap(VfxShape shape) { return CAP; }
-    @Override public int vertexBudget(VfxShape shape) { return CAP; }
+    @Override public int hardVertexCap(VfxShape shape) { return ThunderFlow.takes(shape) ? FlowDraw.CAP : CAP; }
+    @Override public int vertexBudget(VfxShape shape) { return hardVertexCap(shape); }
+    @Override public int planCost(VfxInstance inst, double distance) { return ThunderFlow.takes(inst.shape) ? ThunderFlow.planCost(inst.shape, distance) : super.planCost(inst, distance); }
+    @Override public void onSpawn(VfxInstance inst) { ThunderFlow.spawn(inst); }
     @Override public int defaultColor(VfxShape shape) { return RIM; }
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (ThunderFlow.render(inst, ctx, buf)) return;
         int now = System.identityHashCode(ctx);                             // one context per frame
         if (now != frame) { frame = now; full = 0; }
         float age = inst.ageTicks(ctx.partialTick), p = inst.power;
-        Vector3f a = ctx.rel(inst.from(ctx)), b = ctx.rel(inst.to(ctx));
+        Vector3f a = ctx.rel(inst.shape == VfxShape.BLACK_THUNDER_BURST ? inst.payload.from() : inst.from(ctx)), b = ctx.rel(inst.shape == VfxShape.BLACK_THUNDER_BURST ? inst.payload.to() : inst.to(ctx));
         long beat = inst.seed * 31 + (long) (age / 3);                     // a new path every three ticks: long enough to be seen
         glows = 0;
         mesh.begin(1f);
@@ -57,7 +64,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
             bolt(a, still ? new Vector3f(a).add(0, 2, 0) : b, 0.07f, 0.3f, 3, beat, 1f);
         } else switch (inst.shape) {
             case BLACK_THUNDER_AURA -> aura(a, facing(inst, ctx, a, b), age, inst.duration, p, beat);
-            case BLACK_THUNDER_BURST -> burst(a, facing(inst, ctx, a, b), age, inst.duration, p, beat, inst.seed);
+            case BLACK_THUNDER_BURST -> { if (age < BURST) burst(a, facing(inst, ctx, a, b), age, BURST, p, beat, inst.seed); }
             case BLACK_THUNDER_STEP -> step(a, b, age, inst.duration, p, beat, inst.seed);
             case BLACK_THUNDER_FANG -> fang(a, b, age, inst.duration, p, beat, inst.seed);
             case BLACK_THUNDER_ARC -> arc(a, b, age, inst.duration, p, beat, inst.seed);
@@ -556,7 +563,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
 
     /** The level way the body looks, else from the first point to the second. */
     private static Vector3f facing(VfxInstance inst, VfxRenderContext ctx, Vector3f a, Vector3f b) {
-        float yaw = inst.followYaw(ctx);
+        float yaw = inst.shape == VfxShape.BLACK_THUNDER_BURST ? Float.NaN : inst.followYaw(ctx);        // the tiger stays where it was called up
         Vector3f d = Float.isNaN(yaw) ? new Vector3f(b).sub(a) : new Vector3f(-Mth.sin(yaw * Mth.DEG_TO_RAD), 0, Mth.cos(yaw * Mth.DEG_TO_RAD));
         d.y = 0;
         return d.lengthSquared() < 1e-4f ? new Vector3f(0, 0, 1) : d.normalize();

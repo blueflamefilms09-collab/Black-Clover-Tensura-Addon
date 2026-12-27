@@ -1,21 +1,27 @@
-package cat;
+package com.newuniverse.nusmp.vfx.client.flow;
 
-import static cat.ThunderMesh.*;
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /**
- * The Black Thunder Awakening, 100 ticks. 0 a sigil of claws and bolts writes itself under the cat, ring by ring, while storm clouds gather and the light goes; 9 black lightning strikes its six seats one after another and runs
- * into the middle like something liquid; 24 the pool gives birth to the tiger, it climbs out of a twister of storm; 44 it roars: the sigil bursts, waves and bolts run out over the ground; 58 it burns away and pours into the cat, and that lightning stays as the aura.
- * No allocation per frame apart from the mane's scratch; at most 2600 faces.
+ * The Black Thunder Awakening, {@link #TICKS} ticks. 0 a sigil of claws and bolts writes itself under the cat, ring by ring, while storm clouds gather and the light goes; 9 black lightning strikes its six seats one after another and
+ * runs into the middle like something liquid; 24 the pool gives birth to the tiger, it climbs out of a twister of storm; 44 it roars: the sigil bursts, waves and bolts run out over the ground; 57 it burns away and pours into the cat,
+ * wherever it has gone by then, and that lightning stays as {@link #aura}. At most 2600 faces, no allocation per frame, no Minecraft class (tools/fran_race/awakening_film draws it without the game). {@link ThunderFlow} puts it into the world.
  */
-public final class Awakening {
+final class ThunderAwakening {
     static final int NIGHT = 0xFF05030B, STORM = 0xFF16102A, VIOLET = 0xFF8A3DFF, LILAC = 0xFFC79BFF, HOT = 0xFFF0E2FF, GOLD = 0xFFFFC21E;
     static final float TAU = 6.2831853f, PI = 3.14159265f, R = 3.1f, ROAR = 44;
-    private Awakening() {}
+    static final int TICKS = 80;
+    /** When the lightning has reached the cat. */
+    static final float AURA = 58;
+    private ThunderAwakening() {}
 
     /** How dark the sky is, 0..1. */
-    public static float gloom(float t) { return smooth(t / 14) * (1 - 0.92f * smooth((t - 52) / 22)); }
+    static float gloom(float t) { return smooth(t / 14) * (1 - smooth((t - 52) / 24)); }
 
-    public static void draw(ThunderMesh m, float t) {
+    /** {@code x, y, z}: where the cat is by now, seen from where it stood. */
+    static void draw(MagicMesh m, float t, float x, float y, float z) {
         float storm = smooth((t - 2) / 14) * (1 - smooth((t - 45) / 12));
         ground(m, t);
         clouds(m, t, storm);
@@ -23,8 +29,7 @@ public final class Awakening {
         twister(m, t);
         tiger(m, t);
         roar(m, t);
-        pour(m, t);
-        aura(m, t, smooth((t - 58) / 8));
+        pour(m, t, x, y, z);
     }
 
     // ------------------------------------------------------------------ lightning
@@ -40,7 +45,7 @@ public final class Awakening {
         }
     }
     /** Black in the middle, burning along both edges. {@code from}..{@code to} of the path is there, the ends are thin. */
-    private static void bolt(ThunderMesh m, int n, float half, float from, float to, float on, float t, int edge) {
+    private static void bolt(MagicMesh m, int n, float half, float from, float to, float on, float t, int edge) {
         if (on <= 0.02f || to <= from) return;
         for (int pass = 0; pass < 2; pass++) {
             for (int i = 0; i < n; i++) {
@@ -52,12 +57,12 @@ public final class Awakening {
     }
 
     // ------------------------------------------------------------------ the ground
-    private static void ground(ThunderMesh m, float t) {
+    private static void ground(MagicMesh m, float t) {
         float on = smooth(t / 6), broken = smooth((t - ROAR) / 11), full = smooth((t - 12) / 22), hit = t < ROAR ? 0 : 1 - clamp((t - ROAR) / 9);
         m.sign(SOFT, false, 0, 0.03f, 0, 0, 1, 0, R * 1.75f, 0, alpha(NIGHT, 0.80f * on * (1 - smooth((t - 50) / 14))));
         m.sign(SOFT, true, 0, 0.04f, 0, 0, 1, 0, R * (1.15f + 0.9f * hit), 0, alpha(VIOLET, (0.22f + 0.33f * full + 0.6f * hit) * on * (1 - smooth((t - 50) / 14))));
-        m.sigil(SIGIL, 0, 0.07f, 0, 0, 1, 0, R, t * 0.011f, 0.05f, clamp(t / 17), broken, blend(LILAC, HOT, 0.5f * full), blend(VIOLET, GOLD, 0.75f * full));
-        m.sigil(SIGIL, 0, 0.06f, 0, 0, 1, 0, R, t * 0.011f, 0.05f, clamp(t / 17), broken, alpha(VIOLET, 0.9f), alpha(VIOLET, 0.6f * (1 - full)));
+        m.sigil(THUNDER_SIGIL, 0, 0.07f, 0, 0, 1, 0, R, t * 0.011f, 0.05f, clamp(t / 17), broken, blend(LILAC, HOT, 0.5f * full), blend(VIOLET, GOLD, 0.75f * full));
+        m.sigil(THUNDER_SIGIL, 0, 0.06f, 0, 0, 1, 0, R, t * 0.011f, 0.05f, clamp(t / 17), broken, alpha(VIOLET, 0.9f), alpha(VIOLET, 0.6f * (1 - full)));
         float pool = smooth((t - 17) / 9) * (1 - smooth((t - 40) / 7));                      // what has run together in the middle: a black pool with a burning shore
         if (pool > 0) {
             for (int pass = 0; pass < 2; pass++) { for (int i = 0; i <= 28; i++) { float a = TAU * i / 28, r = 1.35f * pool * (1 + 0.10f * sin(a * 3 + t * 0.4f) + 0.06f * sin(a * 5 - t * 0.6f)); m.node(cos(a) * r * (pass == 0 ? 0 : 0.80f), 0.10f, sin(a) * r * (pass == 0 ? 0 : 0.80f), i / 7f, t * 0.03f, pass == 0 ? NIGHT : alpha(LILAC, 0)); } for (int i = 0; i <= 28; i++) { float a = TAU * i / 28, r = 1.35f * pool * (1 + 0.10f * sin(a * 3 + t * 0.4f) + 0.06f * sin(a * 5 - t * 0.6f)); m.node(cos(a) * r, 0.10f, sin(a) * r, i / 7f, t * 0.03f + 0.5f, pass == 0 ? alpha(NIGHT, 0.75f) : LILAC); } m.net(pass == 0 ? RIBBON : FLAME, pass == 1, 29); }
@@ -67,7 +72,7 @@ public final class Awakening {
     }
 
     /** Storm clouds: a dark ring that turns in over the sigil, lit from inside. */
-    private static void clouds(ThunderMesh m, float t, float on) {
+    private static void clouds(MagicMesh m, float t, float on) {
         if (on <= 0) return;
         int n = m.some(26, 12);
         float blown = ease((t - ROAR) / 14), out = 1 + 0.35f * blown;                       // the roar blows them up and away, never down into anybody's view
@@ -80,7 +85,7 @@ public final class Awakening {
 
     // ------------------------------------------------------------------ the strikes that feed the sigil
     private static final int[] ORDER = {0, 3, 1, 4, 2, 5};
-    private static void strike(ThunderMesh m, int i, float t) {
+    private static void strike(MagicMesh m, int i, float t) {
         float born = 9 + 2.6f * ORDER[i], q = t - born, a = TAU * i / 6 + t * 0.011f, sx = sin(a) * R * 0.89f, sz = cos(a) * R * 0.89f;
         if (q < 0 || t > 40) return;
         float down = clamp(q / 1.6f), on = 1 - smooth((q - 7) / 5), flash = 1 - clamp(q / 4), sway = 1.9f + 0.5f * rnd(i, 21);
@@ -101,7 +106,7 @@ public final class Awakening {
     }
 
     /** The storm it climbs out of: black bands and light that wind up from the pool to the clouds. */
-    private static void twister(ThunderMesh m, float t) {
+    private static void twister(MagicMesh m, float t) {
         float up = ease((t - 21) / 13), on = up * (1 - smooth((t - 41) / 7));
         if (t < 21 || on <= 0) return;
         for (int i = 0; i < 9; i++) {
@@ -119,16 +124,16 @@ public final class Awakening {
     // ------------------------------------------------------------------ the tiger
     static final float HX = 0, HY = 4.05f, HZ = -0.55f;
     private static float open(float t) { return smooth((t - 42.5f) / 3) * (1 - smooth((t - 58) / 5)); }
-    private static void tiger(ThunderMesh m, float t) {
+    private static void tiger(MagicMesh m, float t) {
         if (t < 23 || t > 72) return;
-        float rise = smooth((t - 24) / 14), back = ThunderMesh.span(t, 37, 42, 42.5f, 45.5f), thrust = smooth((t - 42.5f) / 3) * (1 - 0.6f * smooth((t - 56) / 8)), shake = open(t) * 0.035f, left = smooth((t - 23) / 8) * (1 - smooth((t - 59) / 11));
+        float rise = smooth((t - 24) / 14), back = MagicMesh.span(t, 37, 42, 42.5f, 45.5f), thrust = smooth((t - 42.5f) / 3) * (1 - 0.6f * smooth((t - 56) / 8)), shake = open(t) * 0.035f, left = smooth((t - 23) / 8) * (1 - smooth((t - 59) / 11));
         float y = mix(0.4f, HY, rise) + 0.25f * back + 0.06f * sin(t * 0.18f), z = HZ - 0.45f * back + 0.75f * thrust, open = open(t);
-        Tiger.pose(HX + shake * sin(t * 5.1f), y + shake * sin(t * 6.3f), z, mix(0.55f, 1.62f, rise) * (1 + 0.05f * thrust), 0.55f * (1 - rise) + 0.42f * back - 0.10f * thrust + shake * sin(t * 4.3f), 0.10f * sin(t * 0.15f) * (1 - thrust), 0.08f + 0.70f * open);
+        ThunderTiger.pose(HX + shake * sin(t * 5.1f), y + shake * sin(t * 6.3f), z, mix(0.55f, 1.62f, rise) * (1 + 0.05f * thrust), 0.55f * (1 - rise) + 0.42f * back - 0.10f * thrust + shake * sin(t * 4.3f), 0.10f * sin(t * 0.15f) * (1 - thrust), 0.08f + 0.70f * open);
         m.halo(HX, y, z, 1.8f, 4.2f, alpha(VIOLET, (0.30f + 0.40f * open) * left));
-        for (int i = 0; i < 7; i++) { float a = TAU * i / 7 + t * 0.05f; m.sprite(SMOKE, false, HX + cos(a) * 1.7f, y - 0.2f + sin(a) * 1.5f, z - 1.4f, 1.5f, a, alpha(STORM, 0.55f * left)); }
-        Tiger.draw(m, t, left, clamp((t - 31) / 9) * (0.75f + 0.25f * sin(t * 0.5f)) + 0.35f * open, open, smooth((t - 33) / 5));
-        for (int i = 0; i < 4; i++) {                                                           // bolts that jump off its mane
-            float a = TAU * (i + rnd((int) (t / 3), 51 + i)) / 4;
+        for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = TAU * i / n + t * 0.05f; m.sprite(SMOKE, false, HX + cos(a) * 1.7f, y - 0.2f + sin(a) * 1.5f, z - 1.4f, 1.5f, a, alpha(STORM, 0.55f * left)); }
+        ThunderTiger.draw(m, t, left, clamp((t - 31) / 9) * (0.75f + 0.25f * sin(t * 0.5f)) + 0.35f * open, open, smooth((t - 33) / 5));
+        for (int i = 0, n = m.some(4, 1); i < n; i++) {                                         // bolts that jump off its mane
+            float a = TAU * (i + rnd((int) (t / 3), 51 + i)) / n;
             if (rnd((int) (t / 3), 61 + i) < 0.35f) continue;
             for (int k = 0; k < 8; k++) { float f = k / 7f; X[k] = HX + cos(a) * (1.1f + 1.5f * f); Y[k] = y + sin(a) * (1.1f + 1.3f * f); Z[k] = z - 0.5f - 0.6f * f; }
             crook(8, 0.36f, 130 + i * 9, t, false); bolt(m, 8, 0.15f, 0, 1.0f, left * rise, t, LILAC);
@@ -136,7 +141,7 @@ public final class Awakening {
     }
 
     // ------------------------------------------------------------------ the roar
-    private static void roar(ThunderMesh m, float t) {
+    private static void roar(MagicMesh m, float t) {
         float q = t - ROAR;
         if (q < 0 || q > 24) return;
         float my = HY - 0.75f, mz = HZ + 2.6f, dy = -0.24f, dz = 0.97f;
@@ -150,8 +155,8 @@ public final class Awakening {
         for (int i = 0; i < 2; i++) { float p = (q - i * 3.5f) / 12; if (p > 0 && p < 1) m.wave(0, 0.14f + 0.1f * i, 0, 0, 1, 0, 8.5f, p, i == 0 ? LILAC : VIOLET); }
         float dust = clamp(q / 15);
         for (int i = 0, n = m.some(20, 10); i < n && dust < 1; i++) { float a = TAU * i / n + rnd(i, 71), r = 1.5f + 5.2f * ease(dust) * (0.8f + 0.3f * rnd(i, 72)); m.sprite(SMOKE, false, cos(a) * r, 0.35f + 0.8f * dust * rnd(i, 73), sin(a) * r, 0.7f + 1.0f * dust, a + dust, alpha(STORM, 0.55f * (1 - dust))); }
-        for (int i = 0; i < 9; i++) {                                                           // bolts that race out over the ground
-            float a = TAU * (i + 0.6f * rnd(i, 74)) / 9, far = 5.5f + 3 * rnd(i, 75), head = clamp((q - 0.5f * rnd(i, 76)) / 4.5f), tail = clamp((q - 3) / 8);
+        for (int i = 0, n = m.some(9, 5); i < n; i++) {                                         // bolts that race out over the ground
+            float a = TAU * (i + 0.6f * rnd(i, 74)) / n, far = 5.5f + 3 * rnd(i, 75), head = clamp((q - 0.5f * rnd(i, 76)) / 4.5f), tail = clamp((q - 3) / 8);
             for (int k = 0; k < 13; k++) { float f = k / 12f; X[k] = cos(a) * (0.6f + far * f); Y[k] = 0.16f + 0.3f * sin(PI * f) * rnd(i, 77); Z[k] = sin(a) * (0.6f + far * f); }
             crook(13, 0.55f, 160 + i * 9, t, false); for (int k = 0; k < 13; k++) Y[k] = Math.max(0.08f, Y[k]);
             bolt(m, 13, 0.24f, tail, head, 1 - smooth((q - 6) / 6), t, blend(LILAC, HOT, 1 - clamp(q / 5)));
@@ -159,26 +164,29 @@ public final class Awakening {
     }
 
     /** It burns away and what it was made of runs down into the cat. */
-    private static void pour(ThunderMesh m, float t) {
+    private static void pour(MagicMesh m, float t, float tx, float ty, float tz) {
         float q = t - 57;
         if (q < 0 || q > 16) return;
-        for (int i = 0; i < 7; i++) {
-            float b = q - i * 0.7f, head = clamp(b / 6), tail = clamp((b - 5) / 6), a = TAU * i / 7, turn = (1.1f + 0.4f * rnd(i, 81)) * (i % 2 == 0 ? 1 : -1);
-            for (int k = 0; k < 14; k++) { float f = k / 13f, r = mix(1.5f, 0.18f, f) + 0.7f * sin(PI * f), g = a + turn * TAU * 0.4f * f + t * 0.10f; X[k] = cos(g) * r; Y[k] = mix(4.3f, 1.0f, f * f * 0.4f + f * 0.6f); Z[k] = sin(g) * r + mix(-0.3f, 0, f); }
+        for (int i = 0, n = m.some(7, 4); i < n; i++) {
+            float b = q - i * 0.7f, head = clamp(b / 6), tail = clamp((b - 5) / 6), a = TAU * i / n, turn = (1.1f + 0.4f * rnd(i, 81)) * (i % 2 == 0 ? 1 : -1);
+            for (int k = 0; k < 14; k++) { float f = k / 13f, r = mix(1.5f, 0.18f, f) + 0.7f * sin(PI * f), g = a + turn * TAU * 0.4f * f + t * 0.10f; X[k] = cos(g) * r + tx * f; Y[k] = mix(4.3f, 1.0f, f * f * 0.4f + f * 0.6f) + ty * f; Z[k] = sin(g) * r + mix(-0.3f, 0, f) + tz * f; }
             crook(14, 0.16f, 240 + i * 7, t, true); bolt(m, 14, 0.17f, tail, head, 1, t, i % 3 == 0 ? LILAC : VIOLET);
         }
-        m.light(0, 1.1f, 0.0f, 1.9f, VIOLET, 0.9f * sin(PI * clamp(q / 16)));
+        m.light(tx, 1.1f + ty, tz, 1.9f, VIOLET, 0.9f * sin(PI * clamp(q / 16)));
     }
 
     /** What stays: lightning that crawls over the cat, black tongues with a violet rim, and now and then a bolt that finds the ground. */
-    private static void aura(ThunderMesh m, float t, float on) {
+    static void aura(MagicMesh m, float t, float on, boolean own) {
         if (on <= 0) return;
-        m.halo(0, 1.05f, 0, 0.7f, 1.7f, alpha(VIOLET, 0.34f * on)); m.sign(SOFT, true, 0, 0.05f, 0, 0, 1, 0, 1.5f, 0, alpha(VIOLET, 0.40f * on));
+        if (own) {                                                                              // through your own eyes: two thin bolts at the edges of the view, and what is below the chest
+            for (int s = -1; s <= 1; s += 2) { for (int k = 0; k < 10; k++) { float f = k / 9f; X[k] = s * (1.20f + 0.15f * f); Y[k] = 0.60f + 0.75f * f; Z[k] = 0.95f + 0.10f * f; } crook(10, 0.13f, 0.06f, 280 + s, t, false); bolt(m, 10, 0.030f, 0, 1, on, t, LILAC); }
+        } else m.halo(0, 1.05f, 0, 0.7f, 1.7f, alpha(VIOLET, 0.34f * on));
+        m.sign(SOFT, true, 0, 0.05f, 0, 0, 1, 0, 1.5f, 0, alpha(VIOLET, 0.40f * on));
         for (int i = 0, n = m.some(30, 10); i < n; i++) {                                         // black fire that licks up along the body, thin and quick, violet only at its rim
-            float life = t * (0.075f + 0.03f * rnd(i, 90)) + rnd(i, 91), f = frac(life), a = i * 2.4f + (int) life * 1.9f, h = rnd(i + (int) life * 31, 92), r = 0.30f + 0.10f * h + 0.05f * f, y = 0.02f + 1.25f * h + 0.45f * f, s = on * smooth(f * 4) * (1 - f * f), w = 0.135f + 0.08f * rnd(i, 93), tall = 0.50f + 0.45f * rnd(i, 89);
+            float life = t * (0.075f + 0.03f * rnd(i, 90)) + rnd(i, 91), f = frac(life), a = i * 2.4f + (int) life * 1.9f, h = rnd(i + (int) life * 31, 92), r = 0.30f + 0.10f * h + 0.05f * f, y = 0.02f + 1.25f * h + 0.45f * f, s = on * smooth(f * 4) * (1 - f * f), w = 0.135f + 0.08f * rnd(i, 93), tall = 0.50f + 0.45f * rnd(i, 89); if (own && y + tall > 1.05f) continue;
             for (int pass = 0; pass < 2; pass++) { for (int k = 0; k <= 5; k++) { float g = k / 5f, b = a + 0.5f * g * sin(t * 0.45f + i * 1.7f - g * 3), q = r * (1 + 0.5f * sin(PI * g) - 0.35f * g); m.point(cos(b) * q * 1.15f, y + tall * g, sin(b) * q * 0.9f, w * (pass == 0 ? 1.0f : 1.5f) * (0.55f + 0.45f * sin(PI * Math.min(1, g * 1.4f + 0.2f))), pass == 0 ? alpha(0xFF120722, 0.92f * s * smooth(g * 5 + 0.3f)) : alpha(blend(VIOLET, LILAC, g * 0.6f), 0.74f * s * smooth(g * 5 + 0.1f))); } m.ribbon(LICK, pass == 1, -1, 0); }
         }
-        for (int i = 0; i < 5; i++) {                                                           // it winds round the body
+        if (!own) for (int i = 0, n = m.some(5, 3); i < n; i++) {                                                 // it winds round the body
             float way = i % 2 == 0 ? 1 : -1, b = t / 7 + rnd(i, 94), a0 = TAU * rnd((int) b + i * 9, 95), y0 = 0.05f + 0.55f * rnd((int) b + i * 9, 96), p = frac(b);
             for (int k = 0; k < 20; k++) { float f = k / 19f, a = a0 + way * 3.6f * f, w = 0.44f + 0.12f * sin(PI * f); X[k] = cos(a) * w; Y[k] = y0 + 1.35f * f; Z[k] = sin(a) * w * 0.85f; }
             crook(20, 0.15f, 0.07f, 300 + i * 7, t, false); bolt(m, 20, 0.062f, clamp(p * 1.6f - 0.6f), clamp(p * 2.2f), on, t, i % 2 == 0 ? HOT : LILAC);

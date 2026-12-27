@@ -1,4 +1,6 @@
-import java.io.File; import java.nio.file.*; import java.util.*; import javax.imageio.ImageIO; import cat.ThunderMesh;
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import java.io.File; import java.nio.file.*; import java.util.*; import javax.imageio.ImageIO; import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 /** The Black Cat (rank 5 parts of the mod) in a plain stand-in skin, posed for the awakening: gathers, throws the arms open at the roar, stands in the storm. */
 class Cat {
     record Bone(String n, float[] p, float rot, List<float[]> cubes) {}
@@ -19,7 +21,7 @@ class Cat {
         for (int i = 0; i < 6; i++) { float[] o = new float[20]; for (int k = 0; k < 4; k++) { put(o, k, p[i][k * 3], p[i][k * 3 + 1], p[i][k * 3 + 2], piv, rx, rz, upper); o[k * 5 + 3] = (t[i][0] + (k == 1 || k == 2 ? t[i][2] : 0)) / 64; o[k * 5 + 4] = (t[i][1] + (k > 1 ? t[i][3] : 0)) / 64; } q.add(new CatFilm.Q(o, col == 0 ? null : new int[]{col, col, col, col}, col == 0 ? skin : null, CatFilm.Mode.SOLID, false, false, sh[i] * (.72f + .28f * day) * dim)); }
     }
     static void draw(List<CatFilm.Q> q, float t) {
-        float gather = ThunderMesh.smooth(t / 12) * (1 - ThunderMesh.smooth((t - 41) / 4)), burst = ThunderMesh.smooth((t - 42) / 3.5f) * (1 - ThunderMesh.smooth((t - 62) / 12)), stay = ThunderMesh.smooth((t - 62) / 12), tremble = gather * ThunderMesh.smooth((t - 18) / 14) * .025f * s(t * 4);
+        float gather = MagicMesh.smooth(t / 12) * (1 - MagicMesh.smooth((t - 41) / 4)), burst = MagicMesh.smooth((t - 42) / 3.5f) * (1 - MagicMesh.smooth((t - 62) / 12)), stay = MagicMesh.smooth((t - 62) / 12), tremble = gather * MagicMesh.smooth((t - 18) / 14) * .025f * s(t * 4);
         lift = 0; crouch = 1.2f * gather + .5f * stay; lean = .30f * gather - .20f * burst + .05f * stay; float head = .32f * gather - .55f * burst, arm = .55f * gather + .35f * burst - .10f * stay + tremble, out = .20f + .30f * gather + 1.05f * burst + .10f * stay + tremble; float bend = .22f * gather + .10f * stay, wide = .10f * gather + .16f * burst + .08f * stay;
         float[] H = {0, 24, 0}, B = {0, 12, 0}; box(q, -4, 24, -4, 8, 8, 8, 0, 0, H, head, 0, true, 0); box(q, -4, 12, -2, 8, 12, 4, 16, 16, B, 0, 0, true, 0);
         box(q, -8, 12, -2, 4, 12, 4, 40, 16, new float[]{-5, 22, 0}, arm, -out, true, 0); box(q, 4, 12, -2, 4, 12, 4, 32, 48, new float[]{5, 22, 0}, arm, out, true, 0);
