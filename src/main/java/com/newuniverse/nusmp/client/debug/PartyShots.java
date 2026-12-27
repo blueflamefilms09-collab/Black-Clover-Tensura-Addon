@@ -66,7 +66,7 @@ final class PartyShots {
                 e.setMagicule(EnergyHelper.getMaxMagicule(sp));
                 e.markDirty();
                 var skills = SkillAPI.getSkillsFrom(sp);
-                if (skills.getSkill(c.skill().getId()).isEmpty()) skills.learnSkill(c.skill().get().createDefaultInstance());
+                if (skills.getSkill(c.skill().getId()).isEmpty()) skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(c.skill().get()), net.minecraft.network.chat.Component.literal("Screenshot test"));
                 var inst = skills.getSkill(c.skill().getId()).orElse(null);
                 if (inst == null) { ClientShot.say("party: " + c.name() + " could not be learned"); return; }
                 inst.setMastery(inst.getMaxMastery());
