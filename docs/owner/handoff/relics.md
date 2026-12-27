@@ -135,3 +135,7 @@
 - REPLACED: by `visual.grimoireOpenSize` (0.25 to 1.5, default 1.0 = the size of the original grimoires). A new name on purpose: the old one is saved as 0.5 in every player's file. Third person: as tall as the original open book, its pages somewhat wider.
 - KEPT: the book at the hip (0.84, never changed), Julius's drum, the new books' look. Same quads as before, client only.
 - Changelog text: 'Opened grimoires are back at their normal size (they were drawn at half size).'
+
+### PREVIEW: Buster Sword (owner: "needs a little fine tuning and redoing")
+- `tools/weaponkit/swords_ref.py`, `buster` (python-built mesh, not Blender), 686 quads, NOT in the mod until the owner says yes. After Final Fantasy VII: slanted chisel point, bevelled bright edge, bolted guard, two materia in real holes, long red grip. Same size and grip as now. Picture: `docs/previews/relics/buster_sword_new.jpg`.
+- Spirit of Boreas: in first person the whole head is on the screen now (display translation only).

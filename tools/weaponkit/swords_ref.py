@@ -174,6 +174,46 @@ def delver():
     slab(w, 50, 190, fa, fb, S_, paint, 2.7); return w, 192
 
 
+# waits for the owner's yes: add buster_sword=buster to R to port it
+def buster():                                                                   # Final Fantasy VII: a flat steel slab, slanted chisel point, bright bevelled edge, bolted hand guard, two materia holes, red wrapped two-hand grip
+    w = X(67); E, B, T, Z = -14, 13, 200, 2.1; low = 176; y0 = 53                  # cutting side, back, top of the point, half thickness, top of the straight edge
+    top = lambda x: low + (x - E) * (T - low) / (B - E)
+    bev = 6.0; ix = E + bev; it = lambda x: top(x) - 7.5                             # the flat starts here, the edge slopes away from it
+    holes = ((3.2, 65.0, "2FE08A", "D8FFE8", "0E7A48"), (3.2, 79.0, "FFA63C", "FFF0C8", "A85A10"))
+    H, W = T - y0, B - E; a = np.zeros((H * 1, W, 4)); a[..., 3] = 255
+    R = np.random.default_rng(67); streak = R.random((H // 29 + 2, W)).repeat(29, 0); streak = np.stack([np.roll(streak[:, j], j * 11 % 29) for j in range(W)], 1)
+    for i in range(H):
+        for j in range(W):
+            x, y = E + j + .5, T - i - .5; d = min(x - E, (top(x) - y) * .75); v = rgb("8D96A6")
+            if d < 1.2: v = rgb("FFFFFF")
+            elif d < bev - 1: v = mix(rgb("F4F8FF"), rgb("CBD5E4"), (d - 1) / 5)
+            elif d < bev: v = rgb("5C6474")                                       # the grind line
+            else:
+                v = mix(v, rgb("727A8B"), .4 * (streak[i, j] > .7)); v = mix(v, rgb("B4BECE"), .35 * (streak[i, j] < .1))      # rolled steel, long streaks
+                if x > B - 1.2: v = rgb("C3CCDA")
+                elif x > B - 2.4: v = rgb("626A7A")
+            for k, (hx, hy, *_c) in enumerate(holes):
+                q = math.hypot(x - hx, y - hy)
+                if q < 3.4: a[i, j, 3] = 0
+                elif q < 4.7: v = rgb("D5DCE8") if y > hy - x + hx else rgb("4A5160")
+            a[i, j, :3] = v
+    for (cx, cy), n in (((-7, 121), 5), ((-6, 150), 4), ((6, 170), 6)):              # honest dents and scratches of a used sword
+        for k in range(n): i, j = int(T - cy - k), int(cx - E + k * .6); a[i, j, :3] = rgb("565E6E"); a[i, j + 1, :3] = rgb("D0D8E4")
+    at = w.alloc(a); uv = lambda p: (at[0] + min(W - .02, max(.02, p[0] - E)), at[1] + min(H - .02, max(.02, T - p[1])))
+    def f(p, out): w.quad("blade", p, [uv(v) for v in p], out, 0)
+    for s in (1, -1):
+        z = s * Z
+        f([(ix, y0, z), (B, y0, z), (B, it(B), z), (ix, it(ix), z)], (0, 0, s))
+        f([(E, y0, 0), (ix, y0, z), (ix, it(ix), z), (E, low, 0)], (-.4, 0, s)); f([(E, low, 0), (ix, it(ix), z), (B, it(B), z), (B, T, 0)], (-.2, .5, s))
+    f([(B, y0, -Z), (B, y0, Z), (B, it(B), Z), (B, it(B), -Z)], (1, 0, 0)); f([(B, it(B), -Z), (B, it(B), Z), (B, T, 0), (B, T, 0)], (1, 0, 0))
+    for hx, hy, c, hi, lo in holes: w.orb(hy, 3.3, c, hi, lo, x=hx, part="materia")
+    M, HI, LO = "7C8596", "C8D0DE", "454C5A"
+    w.cube(0, 42, 54, 32, -4.2, 4.2, M, "metal", part="guard"); w.cube(0, 52.6, 55, 33.4, -4.9, 4.9, HI, "metal", part="guard"); w.cube(0, 41, 43.4, 33.4, -4.9, 4.9, LO, "metal", part="guard")
+    for k in range(6): w.cube(-12.5 + 5 * k, 46.6, 49.8, 3, -5.3, 5.3, "DCE3EE", "metal", part="bolt")
+    w.cube(0, 38, 41.5, 9, -3.6, 3.6, M, "metal", part="collar"); w.grip(5, 38, 6.4, ("7A1A20", "5E1218"), ("5E1016", "A3262E", "C94A4A")); w.cube(0, 0, 5.4, 8, -3.6, 3.6, M, "metal", part="pommel"); w.cube(0, -1.4, 1, 6, -2.6, 2.6, HI, "metal", part="pommel")
+    return w, T
+
+
 R = dict(black_gunblade_of_envy=envy, black_sword_greed=greed, deliverance=deliverance, delvers_longsword=delver, ea_sword_of_rupture=ea, flamecutter=flamecutter)
 NAMES = dict(black_gunblade_of_envy="15. Black Gunblade of Envy", black_sword_greed="17. Black Sword Greed", deliverance="18. Deliverance", delvers_longsword="19. Delver's Longsword", ea_sword_of_rupture="20. Ea, Sword of Rupture", flamecutter="21. Flamecutter")
 
