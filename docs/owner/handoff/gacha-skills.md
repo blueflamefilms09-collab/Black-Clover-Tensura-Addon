@@ -136,3 +136,14 @@ WORST CASE COST (sampled): 1800, 1873 and 1743 faces, no allocation per frame, n
 MADE WITH: Blender by script (`v3/magic/models/props.py`, `props.blend`).
 Game rule names for the 40 new skills added (server check 52007962644 green).
 Changelog line: "Sword Rain, Palace Garden and the Pyre of the Last Library have real throne swords, rose columns and bookcases."
+
+## Eighteen of the 25 locked followers have their looks (owner: "Put all 18 in", 2026-12-27)
+NEW: skin, hair, armour, own weapon and idle stance for Hearthguard, Thornbow, Dusk Acolyte, Ironvine, Sparkwright, Mistwalker (SR), Abyss Harpooner, Stormcaller Regent, Phoenix Vestal, Obsidian Juggernaut, Shadow Ronin, Starforge Artificer (SSSR), Dragonbane Templar, Tempest Archon, Verdant Oracle, Nightfall Huntress, Titan of Ash, Celestial Lancer (UR). Thornbow, Nightfall Huntress, Mistwalker (crossbow) and Abyss Harpooner have a shot of their own.
+CHANGED after the preview: Mistwalker's crossbow lies flat, Sparkwright's coil towers are slim, the phoenix of the Phoenix Vestal beats its wings.
+REPLACED (what is drawn by default): the plain look of those eighteen; `followers.newLooks` = false brings it back.
+KEPT: every other look, card and number.
+NOT IN: the kits. The cards stay locked (`gachaWipCards` = true, default) until they have one; there are no new icons, effects or advancements yet. Seven SSR looks wait for the owner's yes.
+ADMIN: `gachaWipCards` = false, then `/multiverse gacha card <player> <card>`.
+WORST CASE COST: the caps of the first 21 (at most 2,700 quads whole, 430 far, 8 whole looks a frame); nothing on the server, no new packet.
+MADE WITH: weapons by script in Blender's Python module; skins, hair and armour by script (skin_kit); nothing in Blockbench.
+Changelog line: "Eighteen more followers have their real looks, weapons and idle stances. They can be summoned once their skills are finished."

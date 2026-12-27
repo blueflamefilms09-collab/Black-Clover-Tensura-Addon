@@ -33,14 +33,14 @@ final class LookShot {
     private static final java.util.Map<String, String> NO_KIT = new java.util.TreeMap<>(java.util.Map.of("wtree_the_tree_goes_home", "world_tree_guardian"));
     /** The skill icons, the skill window and the ability keys first: seen and approved, so they are left out unless they change (10 minutes). */
     private static final boolean ICONS = false;
-    private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress"};
+    private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress", "thornbow", "nightfall_huntress", "mistwalker", "abyss_harpooner"};
     private static int step = -1, part, bow;
 
     /** One step; returns the ticks to wait before the next, or -1 when the scene is over. */
     static int next(Minecraft mc) {
         if (cards == null) {
             cards = KitCatalog.ALL.stream().map(k -> k.card()).filter(c -> GachaCards.index(c) >= 0).collect(java.util.stream.Collectors.toCollection(ArrayList::new));
-            for (String c : NO_KIT.values()) if (!cards.contains(c)) cards.add(c);
+            for (var c : GachaCards.ALL) if (!cards.contains(c.id()) && com.newuniverse.nusmp.client.gacha.FollowerLook.has(c.id())) cards.add(c.id());       // looks whose cards are still locked
             if (!ICONS) { icons = 6; menuStep = -1; }
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             mc.options.hideGui = true;

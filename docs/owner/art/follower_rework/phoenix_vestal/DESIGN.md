@@ -21,7 +21,7 @@ Together 75 cubes (limit 75). Glow on 0.5 % of the pieces. `skin_check.py` with 
 **Rebuild:** `weapon/make_phoenix.py` (Python with bpy), then `source/build_look.py`, then `source/sheets.py`.
 
 **Weak points:**
-- The phoenix does not beat its wings: the weapon format turns only whole rings. Beating wings need Java or wings as cubes.
+- The phoenix beats its wings in the mod (`flap` in `tools/followers/bake_looks.py`: each wing is a group of its own, 13 degrees, 34 ticks). The still pictures here show them at rest.
 - The bowl hangs on the right arm only. Both arms must move together, or the left hand leaves it. If an arm swings free, the wide sleeve turns with it like a board (see the 45 degree picture from behind).
 - The handles are inside the fists, so in play the hands seem to hold the rim of the bowl.
 - Seen from the front, the bowl and wings cover most of the breast of the robe.
