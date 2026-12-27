@@ -19,7 +19,7 @@ import java.util.UUID;
 /**
  * A new avatar begins its life far away: one chunk about {@code avatarSpawnDistance} blocks off is asked for (it loads or generates in the background), and the avatar is put on its ground.
  * Avatars that are out far from their maker keep a small piece of world awake around them so they go on living.
- * Cost: at most one chunk request per landing at a time, 4 tries of at most 30 s (a slow server needs more than 10 s for new land); far avatars: a 3 x 3 awake area each, never more than {@code avatarFarAwake} on the whole server, renewed every 5 s while the maker is online.
+ * Cost: at most one chunk request per landing at a time, 4 tries of at most 30 s (a slow server needs more than 10 s for new land); far avatars: a 5 x 5 awake area each at most (3 x 3 when busy or not living on their own), never more than {@code avatarFarAwake} on the whole server, renewed every 5 s while the maker is online.
  */
 final class AvatarLanding {
     private AvatarLanding() {}
@@ -134,6 +134,11 @@ final class AvatarLanding {
         level.getChunkSource().addRegionTicket(TICKET, at, 3, id);
     }
 
+    /** The land on the other side of a portal, asked for before somebody steps through: 5 x 5 chunks for 10 s. */
+    static void open(ServerLevel level, BlockPos at, UUID id) {
+        level.getChunkSource().addRegionTicket(TICKET, new ChunkPos(at), 3, id);
+    }
+
     /** One chunk stays loaded for 10 s. */
     static void hold(ServerLevel level, BlockPos at, UUID id) {
         level.getChunkSource().addRegionTicket(TICKET, new ChunkPos(at), 1, id);
@@ -151,7 +156,7 @@ final class AvatarLanding {
                 CloneEntity c = AvatarPathService.body(server, p.getUUID(), i);
                 BlockPos at = c != null ? c.blockPosition() : BlockPos.of(i.pos);
                 if (level == null || (level == p.level() && at.closerThan(p.blockPosition(), 64))) continue;
-                keep(level, new ChunkPos(at), i.id);
+                level.getChunkSource().addRegionTicket(TICKET, new ChunkPos(at), i.order == AvatarRecords.Order.FREE && !AvatarHands.strained(level) ? 4 : 3, i.id);
                 left--;
             }
         }

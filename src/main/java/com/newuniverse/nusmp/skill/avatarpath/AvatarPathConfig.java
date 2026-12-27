@@ -11,8 +11,10 @@ public final class AvatarPathConfig {
     private static final ModConfigSpec.IntValue MAX_SLOTS, AWAKE, FOCUS_RANGE, LOSS_DAYS, PROJECT_SECONDS, CLOUD_SLOTS;
     private static final ModConfigSpec.DoubleValue POWER;
     private static final ModConfigSpec.BooleanValue PERSONA_CHAT, PICK_ANY, NOVEL, LEND_ALL, JOBS, PAINTED, FREE, KIT, SKILLS, UNIQUES, BIRTH_TRAIT, QUESTS, PORTAL;
-    private static final ModConfigSpec.IntValue DISTANCE, FAR_AWAKE, UNIQUE_LIMIT;
-    private static final ModConfigSpec.DoubleValue BIRTH_UNIQUE, EVOLVE_UNIQUE;
+    private static final ModConfigSpec.IntValue DISTANCE, FAR_AWAKE, UNIQUE_LIMIT, FREE_AFTER, EXPLORERS, ROAM, GRUDGE_MINUTES;
+    private static final ModConfigSpec.DoubleValue BIRTH_UNIQUE, EVOLVE_UNIQUE, GRUDGE_CHANCE;
+    private static final ModConfigSpec.BooleanValue LIFE, NEEDS, WORLD_WORK, NETHER, GRUDGE, ARTS, SKILL_GUARD;
+    private static final ModConfigSpec.ConfigValue<java.util.List<? extends Number>> WEAPON_PRICES;
     private static final ModConfigSpec.ConfigValue<java.util.List<? extends Long>> LADDER;
     private static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> SHARED, TRAITS;
 
@@ -44,8 +46,8 @@ public final class AvatarPathConfig {
         TRAITS = b.comment("Personal traits a new avatar may be born with (from the 500,000 step; three to choose from at 1,100,000).").defineListAllowEmpty("avatarTraits", tensura(
                 "self_regeneration", "strength", "steel_strength", "strengthen_body", "thought_acceleration", "water_breathing", "eye_of_truth", "farsight", "sense_heat_source", "cold_resistance", "coercion"), () -> "tensura:strength", o -> o instanceof String);
         FREE = b.comment("Race, looks and any starting race of other mods are free to choose from the first avatar. false = the old rules: the Customize step, existence points and a medium first.").define("avatarFreeCustomize", true);
-        DISTANCE = b.comment("A new avatar wakes up about this many blocks away from you. 0 = beside you, as before.").defineInRange("avatarSpawnDistance", 1000, 0, 10_000);
-        FAR_AWAKE = b.comment("Most far-away avatars on the whole server that keep a 3 x 3 chunk area awake around them while their maker is online. 0 = they sleep when nobody is near.").defineInRange("avatarFarAwake", 16, 0, 64);
+        DISTANCE = b.comment("A new avatar wakes up about this many blocks away from you. 0 = beside you.").defineInRange("avatarBirthDistance", 0, 0, 10_000);
+        FAR_AWAKE = b.comment("Most far-away avatars on the whole server that keep the chunks around them awake (5 x 5 for one that lives on its own, 3 x 3 for the others and whenever the server is busy) while their maker is online. 0 = they sleep when nobody is near.").defineInRange("avatarFarAwake", 16, 0, 64);
         KIT = b.comment("New avatars are born with a weapon and some food.").define("avatarStarterGear", true);
         SKILLS = b.comment("Avatars use their race's, trait and lent skills in fights and keep helpful passives on. false = weapon and signature strike only.").define("avatarUseSkills", true);
         UNIQUES = b.comment("You may lend your Unique Skills to avatars.").define("avatarPickUnique", true);
@@ -55,6 +57,19 @@ public final class AvatarPathConfig {
         EVOLVE_UNIQUE = b.comment("Chance that an avatar wins a random Unique Skill when it evolves.").defineInRange("avatarEvolveUniqueChance", 0.5, 0, 1);
         QUESTS = b.comment("Avatars ask to see places; the quest completes by itself when they are there.").define("avatarQuests", true);
         PORTAL = b.comment("Avatars ordered to follow you go through portals with you.").define("avatarFollowPortals", true);
+        LIFE = b.comment("Avatars live on their own when told to, or when left alone: they gather, build a home, mine, craft, farm, fish, cook, brew, enchant and explore. false = they only keep their orders, as before.").define("avatarLife", true);
+        FREE_AFTER = b.comment("Minutes an avatar on Follow or Guard waits, with its maker in the world but not near, before it starts living on its own.").defineInRange("avatarFreeAfterMinutes", 5, 1, 1440);
+        NEEDS = b.comment("Avatars grow hungry, tired, bored and lonely and see to it themselves.").define("avatarNeeds", true);
+        WORLD_WORK = b.comment("Avatars may dig and place blocks. They also need the mobGriefing rule and their maker's right to build there.").define("avatarWorldWork", true);
+        NETHER = b.comment("Avatars may build a portal at home and travel to the Nether.").define("avatarNether", true);
+        EXPLORERS = b.comment("Most avatars on the whole server that may be exploring at once (new land is what costs a server most).").defineInRange("avatarExplorers", 3, 0, 32);
+        ROAM = b.comment("How far from home an exploring avatar goes, in blocks.").defineInRange("avatarRoam", 500, 64, 5000);
+        GRUDGE = b.comment("An avatar that held something against its maker from birth, and is then left alone far too long, may hunt them.").define("avatarGrudge", true);
+        GRUDGE_CHANCE = b.comment("Chance that a new avatar holds something against its maker (its personality raises or lowers it).").defineInRange("avatarGrudgeChance", 0.2, 0, 1);
+        GRUDGE_MINUTES = b.comment("Minutes such an avatar must have been left alone, with its maker in the world, before it turns on them.").defineInRange("avatarGrudgeMinutes", 120, 1, 100_000);
+        ARTS = b.comment("Avatars know battlewills, and some can summon.").define("avatarArts", true);
+        SKILL_GUARD = b.comment("Nobody can copy, steal or devour the skills of an avatar.").define("avatarSkillGuard", true);
+        WEAPON_PRICES = b.comment("Magicule price of a weapon by quality: plain, fine, master, legendary.").defineList("avatarWeaponPrices", java.util.List.of(0, 5_000, 50_000, 500_000), () -> 0, o -> o instanceof Number n && n.longValue() >= 0);
         b.pop();
         SPEC = b.build();
     }
@@ -93,6 +108,26 @@ public final class AvatarPathConfig {
     public static boolean personaChat() { return get(PERSONA_CHAT); }
     public static java.util.List<? extends String> shared() { return get(SHARED); }
     public static java.util.List<? extends String> traits() { return get(TRAITS); }
+
+    public static boolean life() { return get(LIFE); }
+    public static int freeAfterMinutes() { return get(FREE_AFTER); }
+    public static boolean needs() { return get(NEEDS); }
+    public static boolean worldWork() { return get(WORLD_WORK); }
+    public static boolean nether() { return get(NETHER); }
+    public static int explorers() { return get(EXPLORERS); }
+    public static int roam() { return get(ROAM); }
+    public static boolean grudge() { return get(GRUDGE); }
+    public static double grudgeChance() { return get(GRUDGE_CHANCE); }
+    public static int grudgeMinutes() { return get(GRUDGE_MINUTES); }
+    public static boolean arts() { return get(ARTS); }
+    public static boolean skillGuard() { return get(SKILL_GUARD); }
+
+    /** Magicule price of a weapon choice, by its quality. */
+    public static double weaponPrice(int weapon) {
+        java.util.List<? extends Number> l = get(WEAPON_PRICES);
+        int tier = AvatarLooks.weaponTier(weapon);
+        return tier < l.size() ? l.get(tier).doubleValue() : 0;
+    }
 
     public static long price(AvatarRules.Unlock u) {
         java.util.List<? extends Number> l = get(LADDER);

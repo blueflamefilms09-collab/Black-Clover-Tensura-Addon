@@ -97,6 +97,7 @@ public final class AvatarPossession {
         AvatarRoster roster = AvatarRoster.get(p.server);
         if (possessing(p) || !p.isAlive() || p.isSpectator()) return false;
         if (!i.out) { AvatarPathService.say(p, "need_out", "%s must be out beside you.", i.name); return false; }
+        if (i.mind.hunting) { AvatarPathService.say(p, "refuses", "%s does not listen to you any more.", i.name); return false; }
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         if (o.projectUntil > 0) AvatarExtras.end(p, o);
         AvatarFocus.end(p.server, p.getUUID(), null);

@@ -99,10 +99,11 @@ public final class AvatarActions {
             }
             case "make" -> {
                 String key = AvatarRaces.find(word);
-                if (key != null) AvatarPathSkillOps.makeFamily(p, instance, key, price -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.spend(instance, p, price), () -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.practice(instance, p), one -> { });
+                if (key != null) AvatarPathSkillOps.makeFamily(p, instance, key, price -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.spend(instance, p, price), () -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.practice(instance, p), 0, one -> { });
             }
             default -> {
                 if (i == null) break;
+                if (i.mind.hunting) { AvatarPathService.say(p, "refuses", "%s does not listen to you any more.", i.name); break; }
                 if (i.lost() || (i.pendingUntil > 0 && !action.equals("vessel"))) {
                     AvatarPathService.say(p, "lost", "%s is gone (%s).", i.name, AvatarPathService.state(i, System.currentTimeMillis()));
                     break;
@@ -132,6 +133,19 @@ public final class AvatarActions {
                     case "evolve" -> AvatarGrowth.evolve(p, i, false, word);
                     case "quest" -> { if (AvatarPathConfig.quests()) AvatarQuests.assign(p.server, i); }
                     case "trait" -> AvatarGrowth.takeTrait(p, i, parse(word));
+                    case "arm" -> {
+                        CloneEntity c = AvatarPathService.body(p.server, p.getUUID(), i);
+                        int code = Math.max(0, parse(word)), weapon = AvatarLooks.weapon(AvatarLooks.weaponType(code), AvatarLooks.weaponTier(code));
+                        if (c == null) { AvatarPathService.say(p, "need_out", "%s must be out beside you.", i.name); break; }
+                        double price = Math.max(500, AvatarPathConfig.weaponPrice(weapon));
+                        if (!com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.spend(instance, p, price)) { AvatarPathService.say(p, "no_magicule", "Not enough magicule: %s needed.", Math.round(price)); break; }
+                        i.weapon = weapon;
+                        AvatarKit.arm(c, i.family, weapon);
+                        i.mind.please(3);
+                        AvatarArts.learn(c, i);
+                        AvatarPathService.snapshot(c, i);
+                        AvatarPathService.say(p, "armed", "%s now carries: %s", i.name, c.getMainHandItem().getHoverName());
+                    }
                     case "vessel" -> AvatarPathService.vessel(p, i);
                     case "send" -> AvatarExtras.send(p, i);
                     case "take" -> AvatarExtras.take(p, i, parse(word));
@@ -161,7 +175,7 @@ public final class AvatarActions {
         int strength = essence == null ? 0 : essence.strength(p);
         if (essence != null && strength == 0) { AvatarPathService.tell(p, essence.needs()); send(p, false); return; }
         if (key != null) AvatarPathSkillOps.makeFamily(p, instance, key, price -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.spend(instance, p, price),
-                        () -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.practice(instance, p), i -> {
+                        () -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.practice(instance, p), AvatarPathConfig.weaponPrice(c.weapon()), i -> {
             choices(p, i, c, custom);
             if (essence == null) return;
             i.essence = essence.name();
@@ -186,7 +200,7 @@ public final class AvatarActions {
             if (AvatarLooks.isSize(c.size())) i.size = c.size();
             if (AvatarLooks.isSize(c.build())) i.build = c.build();
         }
-        i.weapon = Math.floorMod(c.weapon(), AvatarLooks.WEAPONS.length);
+        i.weapon = AvatarLooks.weapon(AvatarLooks.weaponType(c.weapon()), AvatarLooks.weaponTier(c.weapon()));
         List<String> mine = AvatarGrowth.pickable(p);
         i.chosen = true;
         c.skills().stream().filter(mine::contains).distinct().forEach(id -> { if (AvatarGrowth.roomFor(i, id)) i.skills.add(id); });
@@ -271,6 +285,17 @@ public final class AvatarActions {
                 a.putString("where", c.level().dimension().location().getPath() + " " + (int) Math.sqrt(c.distanceToSqr(p)) + " m");
             }
             see(p, c, i, a);
+            AvatarMind m = i.mind;
+            a.putString("first", m.first.displayName);
+            a.putString("second", m.second.displayName);
+            a.putString("feeling", m.feeling());
+            a.putBoolean("hunting", m.hunting);
+            a.putInt("weapon", i.weapon);
+            a.putIntArray("drives", m.drives.clone());
+            a.putIntArray("needs", new int[]{(int) m.needs[0], (int) m.needs[1], (int) m.needs[2], (int) m.needs[3]});
+            a.putInt("level", m.level());
+            a.putString("busy", AvatarLife.doing(i));
+            if (m.hasHome()) a.putString("home", AvatarHouse.NAMES[m.homeStyle] + ", " + net.minecraft.core.BlockPos.of(m.home).toShortString() + (m.built < AvatarHouse.plan(m.homeStyle).size() ? " (" + m.built * 100 / AvatarHouse.plan(m.homeStyle).size() + "%)" : ""));
             AvatarEssence of = AvatarEssence.of(i.essence);
             a.putString("familyName", of == null ? AvatarRaces.name(i.family) : of.title);
             AvatarQuests.Quest q = AvatarQuests.of(i.quest);
@@ -301,6 +326,9 @@ public final class AvatarActions {
         t.put("uniques", list(mine.stream().filter(id -> AvatarGrowth.unique(io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry().get(net.minecraft.resources.ResourceLocation.parse(id)))).toList()));
         t.putBoolean("second", AvatarPathConfig.birthTraits() || o.bought.contains(AvatarRules.Unlock.SECOND));
         t.putBoolean("traitChoice", o.bought.contains(AvatarRules.Unlock.TRAIT_CHOICE));
+        long[] prices = new long[AvatarLooks.QUALITIES.length];
+        for (int k = 0; k < prices.length; k++) prices[k] = Math.round(AvatarPathConfig.weaponPrice(AvatarLooks.weapon(0, k)));
+        t.putLongArray("weaponPrices", prices);
         t.putLong("cost", Math.round(AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), o.god)));
         t.put("defaults", list(mine.stream().filter(id -> AvatarPathConfig.shared().contains(id)).toList()));
         ListTag races = new ListTag();

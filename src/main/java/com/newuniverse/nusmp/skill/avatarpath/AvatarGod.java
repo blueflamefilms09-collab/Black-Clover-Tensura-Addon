@@ -148,7 +148,7 @@ public final class AvatarGod {
     }
 
     private static boolean able(AvatarRoster.Individual i) {
-        return i != null && !i.lost() && i.pendingUntil <= 0 && !i.possessed;
+        return i != null && !i.lost() && i.pendingUntil <= 0 && !i.possessed && !i.mind.hunting;
     }
 
     private static ServerLevel level(MinecraftServer server, String dimension) {

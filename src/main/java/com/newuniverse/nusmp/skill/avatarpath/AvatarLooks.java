@@ -38,7 +38,13 @@ public final class AvatarLooks {
     public static final int[] SIZES = {85, 92, 100, 108, 115};
 
     /** What an avatar is born holding; choice 0 is its race's own weapon (AvatarKit). */
-    public static final String[] WEAPONS = {"Own", "Long Sword", "Katana", "Great Sword", "Spear", "Dagger", "Axe", "Scythe", "Bow"};
+    public static final String[] WEAPONS = {"Own", "Long Sword", "Katana", "Great Sword", "Spear", "Dagger", "Axe", "Scythe", "Bow", "Staff", "Wand", "Short Sword", "Hammer"};
+    /** How well it is made. A choice carries both: the kind in the low five bits, the quality above them. */
+    public static final String[] QUALITIES = {"Plain", "Fine", "Master", "Legendary"};
+
+    public static int weapon(int type, int tier) { return Math.floorMod(type, WEAPONS.length) | Math.floorMod(tier, QUALITIES.length) << 5; }
+    public static int weaponType(int weapon) { return (weapon & 31) % WEAPONS.length; }
+    public static int weaponTier(int weapon) { return (weapon >> 5 & 31) % QUALITIES.length; }
 
     public static boolean isSize(int size) {
         for (int s : SIZES) if (s == size) return true;

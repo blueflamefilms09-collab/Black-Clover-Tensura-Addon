@@ -119,7 +119,8 @@ final class AvatarNether {
         BlockPos there = !down && m.portal != 0 ? BlockPos.of(m.portal) : to.getWorldBorder().clampToBounds(portal.getX() * scale, portal.getY(), portal.getZ() * scale);
         AvatarLanding.open(to, there, i.id);
         for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) if (to.getChunkSource().getChunkNow((there.getX() >> 4) + x, (there.getZ() >> 4) + z) == null) { j.age--; return true; }
-        BlockPos arrive = to.getPortalForcer().findClosestPortalPosition(there, down, to.getWorldBorder()).filter(p -> p.closerThan(there, down ? 16 : 64)).orElse(null);
+        BlockPos arrive = !down && to.getBlockState(there).is(Blocks.NETHER_PORTAL) ? there : null;                  // the way home is known: no search
+        if (arrive == null) arrive = to.getPortalForcer().findClosestPortalPosition(there, down, to.getWorldBorder()).filter(p -> p.closerThan(there, down ? 16 : 64)).orElse(null);
         if (arrive == null) arrive = to.getPortalForcer().createPortal(there, m.homeTurn % 2 == 0 ? Direction.Axis.X : Direction.Axis.Z).map(r -> r.minCorner).orElse(null);
         if (arrive == null) return false;
         lastTrip = now;
@@ -137,7 +138,7 @@ final class AvatarNether {
         j.heading = null;
         j.search = null;
         j.todo.clear();
-        if (down) AvatarAwards.give(maker, "avatar_nether");
+        if (down) com.newuniverse.nusmp.quests.NusmpEvents.fire(maker, "avatarpath.nether");
         else {
             m.netherPortal = 0;
             m.run(Need.FUN, 80);

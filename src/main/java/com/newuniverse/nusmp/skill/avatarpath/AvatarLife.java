@@ -312,7 +312,7 @@ final class AvatarLife {
         if (nether && m.netherPortal != 0) { j.start(Goal.NETHER); j.phase = 3; return; }                // it was away when the world stopped: carry on
         boolean done = home && m.built >= AvatarHouse.plan(m.homeStyle).size();
         want.put(Goal.EAT, food < 80 && b.food > 0 ? 0.5 + (100 - food) / 40 : 0);
-        want.put(Goal.SLEEP, rest < 25 ? 4 : night && rest < 75 ? 2 : 0);
+        want.put(Goal.SLEEP, rest < 25 ? 4.0 : night && rest < 75 ? 2 : 0);
         if (land && b.free > 1 && level.dimensionType().natural()) {
             want.put(Goal.WOOD, b.wood() < 24 ? 3 : !done && b.wood() < 160 ? 1.6 : b.wood() < 64 ? 0.5 : 0);
             want.put(Goal.MINE, !b.pick ? 0 : b.cobble < 24 ? 2 : m.need(Need.FOOD) < 40 || c.getHealth() < c.getMaxHealth() * 0.6f ? 0 : home ? 1 : 0.6);
@@ -325,11 +325,11 @@ final class AvatarLife {
         want.put(Goal.HUNT, c.getHealth() < c.getMaxHealth() * 0.7f ? 0 : b.food < 24 ? 1.3 : m.aggressive() ? 0.9 : 0.35);
         want.put(Goal.FISH, b.rod ? b.food < 24 ? 1.2 : 0.6 : 0);
         want.put(Goal.COOK, (b.raw > 0 || b.ore > 0 || home && b.food > 0) && fire(level, m, c) != null ? b.raw > 0 || b.ore > 2 ? 1.8 : 0.5 : 0);
-        want.put(Goal.STORE, home && done && (b.surplus > 24 || b.free < 5) ? 2 : 0);
+        want.put(Goal.STORE, home && done && (b.surplus > 24 || b.free < 5) ? 2.0 : 0);
         want.put(Goal.ENCHANT, home && b.lapis > 0 && b.enchantable && m.level() >= 3 && standing(level, m, AvatarHouse.Role.ENCHANT) != null ? 1.6 : 0);
         want.put(Goal.BREW, home && (b.bottles > 0 || has(c, s -> water(s))) && standing(level, m, AvatarHouse.Role.BREW) != null ? 1.3 : 0);
         want.put(Goal.EXPLORE, night && m.drive(AvatarMind.Drive.BOLD) < 60 || !explorer(j) ? 0 : 0.5);
-        want.put(Goal.NETHER, AvatarPathConfig.nether() && done && !nether && b.pickGrade >= 2 && b.food >= 20 && c.getArmorValue() >= 10 && level.getServer().isNetherEnabled()
+        want.put(Goal.NETHER, AvatarPathConfig.nether() && done && !nether && b.pickGrade >= 2 && b.food >= 20 && c.getArmorValue() >= 10 && level.getServer().getLevel(Level.NETHER) != null
                 && (m.portal != 0 || AvatarKit.count(c, Items.OBSIDIAN) >= 10 && (has(c, s -> s.is(Items.FLINT_AND_STEEL)) || AvatarKit.count(c, Items.FLINT) > 0 && b.iron > 0)) ? 1.2 : 0);
         want.put(Goal.VISIT, maker.level() == level && maker.distanceToSqr(c) < 300 * 300 && m.bond > -20 ? 0.3 + (100 - m.need(Need.COMPANY)) / 100 : 0);
         want.replaceAll((g, v) -> j.tired.getOrDefault(g, 0L) > level.getGameTime() ? 0 : v);
@@ -928,7 +928,7 @@ final class AvatarLife {
         j.count++;
         if (!fix && ++m.built >= plan.size()) {
             say(maker, i, "home", "My %s is finished. Come and see it some time: %s %s %s.", AvatarHouse.NAMES[m.homeStyle], at.getX(), at.getY(), at.getZ());
-            AvatarAwards.give(maker, "avatar_home");
+            com.newuniverse.nusmp.quests.NusmpEvents.fire(maker, "avatarpath.home");
             m.run(Need.FUN, 30);
         }
         return !fix || j.count < 8;

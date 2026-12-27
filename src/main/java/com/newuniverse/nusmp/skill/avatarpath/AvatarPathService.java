@@ -141,7 +141,7 @@ public final class AvatarPathService {
         AvatarRoster.Individual i = new AvatarRoster.Individual();
         i.id = UUID.randomUUID();
         i.birth = o.nextBirth++;
-        i.name = AvatarRecords.cleanName(p.getGameProfile().getName() + " " + i.birth);
+        i.name = AvatarMind.name(new java.util.Random(p.getRandom().nextLong()), AvatarRaces.family(key).name(), o.avatars.values().stream().map(a -> a.name).toList());
         CloneEntity c = BodyDoubleSkill.summonClone(instance, p, p.level(), magicule, magicule, CloneEntity.CopySkill.NONE, at);
         c.removeAllEffects();
         i.family = key;
@@ -163,6 +163,11 @@ public final class AvatarPathService {
         i.out = true;
         AvatarGrowth.share(p, c, i);
         AvatarGrowth.birthTrait(p, c, o, i);
+        List<String> gifts = new java.util.ArrayList<>(i.traits);
+        gifts.addAll(i.skills);
+        i.mind = AvatarMind.roll(new java.util.Random(p.getRandom().nextLong()), AvatarRaces.family(key).name(), AvatarLooks.OUTFITS[Math.floorMod(i.style.outfit(), AvatarLooks.OUTFITS.length)], gifts,
+                AvatarLooks.WEAPONS[AvatarLooks.weaponType(i.weapon)], AvatarPathConfig.grudgeChance());
+        AvatarArts.learn(c, i);
         dress(c, i);
         applyOrder(c, i);
         o.avatars.put(i.id, i);
@@ -214,7 +219,7 @@ public final class AvatarPathService {
     }
 
     static boolean deploy(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Individual i, ServerLevel level, Vec3 at) {
-        if (i.possessed) return false;
+        if (i.possessed || i.out && i.mind.hunting) return false;
         CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), level);
         c.load(i.body.copy());
         c.setUUID(UUID.randomUUID());
@@ -233,7 +238,9 @@ public final class AvatarPathService {
             i.out = false;
             return false;
         }
+        AvatarGrudge.own(c, i, p);
         AvatarGrowth.share(p, c, i);
+        AvatarArts.learn(c, i);
         applyOrder(c, i);
         dress(c, i);
         snapshot(c, i);
@@ -260,6 +267,10 @@ public final class AvatarPathService {
 
     /** The loaded body of a record, or null (stored, or in an unloaded chunk). One index look up per level. */
     public static CloneEntity body(MinecraftServer server, UUID owner, AvatarRoster.Individual i) {
+        return i.mind.hunting ? null : loaded(server, owner, i);                    // one that hunts its maker answers to nobody
+    }
+
+    static CloneEntity loaded(MinecraftServer server, UUID owner, AvatarRoster.Individual i) {
         if (i.entity == null) return null;
         for (ServerLevel level : server.getAllLevels())
             if (level.getEntity(i.entity) instanceof CloneEntity c && matches(c, owner, i)) return c;
@@ -280,6 +291,7 @@ public final class AvatarPathService {
 
     /** Stores the avatar whole, wherever it is. An unloaded body is stored from its last save; the copy left behind is refused when it loads. */
     public static void dismiss(MinecraftServer server, UUID owner, AvatarRoster.Individual i) {
+        if (i.mind.hunting) return;
         CloneEntity c = body(server, owner, i);
         if (c != null) {
             AvatarFocus.leaving(server, c);
@@ -368,6 +380,11 @@ public final class AvatarPathService {
                 c.setWanderPos(c.blockPosition());
                 SubordinateHelper.setProtect(c);
             }
+            case FREE -> {
+                SubordinateHelper.setWander(c);
+                c.setWanderPos(c.blockPosition());
+                SubordinateHelper.setProtect(c);
+            }
             case RETREAT -> {
                 SubordinateHelper.setFollow(c);
                 SubordinateHelper.setPassive(c);
@@ -413,6 +430,7 @@ public final class AvatarPathService {
         i.resume = null;
         CloneEntity c = body(server, owner, i);
         if (c != null && !c.isStatic()) {
+            if (c.isSleeping()) c.stopSleeping();
             applyOrder(c, i);
         }
         AvatarRoster.get(server).setDirty();
@@ -426,7 +444,9 @@ public final class AvatarPathService {
         AvatarGod.forget(server, owner);
         int n = 0;
         for (AvatarRoster.Individual i : AvatarRoster.list(roster.owner(owner, System.currentTimeMillis()))) {
+            i.mind.hunting = false;
             if (i.out) dismiss(server, owner, i);
+            AvatarLife.forget(i.id);
             n++;
         }
         roster.clear(owner);
