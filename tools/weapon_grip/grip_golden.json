@@ -473,10 +473,10 @@
  },
  "buster_sword": {
   "class": "greatsword",
-  "fraction": 0.082,
+  "fraction": 0.088,
   "source": "gripxyz",
   "x": -0.003,
-  "y": 13.645,
+  "y": 14.159,
   "z": -0.0
  },
  "butcher_cleaver": {

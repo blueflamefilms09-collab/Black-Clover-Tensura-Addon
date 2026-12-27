@@ -174,7 +174,7 @@ def delver():
     slab(w, 50, 190, fa, fb, S_, paint, 2.7); return w, 192
 
 
-# waits for the owner's yes: add buster_sword=buster to R to port it
+# Final Fantasy VII, put in on the owner's yes (2026-12-27)
 def buster():                                                                   # Final Fantasy VII: a flat steel slab, slanted chisel point, bright bevelled edge, bolted hand guard, two materia holes, red wrapped two-hand grip
     w = X(67); E, B, T, Z = -14, 13, 200, 2.1; low = 176; y0 = 53                  # cutting side, back, top of the point, half thickness, top of the straight edge
     top = lambda x: low + (x - E) * (T - low) / (B - E)
@@ -214,8 +214,8 @@ def buster():                                                                   
     return w, T
 
 
-R = dict(black_gunblade_of_envy=envy, black_sword_greed=greed, deliverance=deliverance, delvers_longsword=delver, ea_sword_of_rupture=ea, flamecutter=flamecutter)
-NAMES = dict(black_gunblade_of_envy="15. Black Gunblade of Envy", black_sword_greed="17. Black Sword Greed", deliverance="18. Deliverance", delvers_longsword="19. Delver's Longsword", ea_sword_of_rupture="20. Ea, Sword of Rupture", flamecutter="21. Flamecutter")
+R = dict(buster_sword=buster, black_gunblade_of_envy=envy, black_sword_greed=greed, deliverance=deliverance, delvers_longsword=delver, ea_sword_of_rupture=ea, flamecutter=flamecutter)
+NAMES = dict(buster_sword="67. Buster Sword", black_gunblade_of_envy="15. Black Gunblade of Envy", black_sword_greed="17. Black Sword Greed", deliverance="18. Deliverance", delvers_longsword="19. Delver's Longsword", ea_sword_of_rupture="20. Ea, Sword of Rupture", flamecutter="21. Flamecutter")
 
 def turned(m, k, w, h, deg):
     """The weapon alone, upright, turned about its own length."""
