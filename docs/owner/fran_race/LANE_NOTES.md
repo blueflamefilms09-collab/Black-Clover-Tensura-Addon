@@ -132,3 +132,9 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Admin:** `/blackcat race @s 6` gives the skill, `/blackcat ready @s` ends its wait, `/skilltest` covers it; nothing new was needed.
 - Film from before it was built: `docs/owner/fran_race/awakening_film.mp4`; `tools/fran_race/awakening_film/` now runs the mod's own classes.
 - `4bc99a09f` (jar build and screenshot run take libraries from Google's copy) is still not merged into main.
+
+## Draft, waiting for the owner's yes: new look of Black Thunder Fang (nothing of it is in the mod)
+- Film `docs/owner/fran_race/fang_film.mp4`, stills `fang_film_stills.jpg`, sources `tools/fran_race/fang_film/`. Drawn outside the game with a stand-in foe.
+- Lightning leaps from the claw; storm gathers over and under the foe as a jaw; four long fangs are outlined by lightning and fill from the root; they snap shut (tick 7.5), pump three beats, tear loose (21) and splinter (31); bite marks crackle until the foe can heal again.
+- **If yes:** REPLACED (look only) `BLACK_THUNDER_FANG`; the older look stays with `visual.flowingMagic` off; damage 30, 5 s without healing, 12 s wait unchanged. At most 2,176 faces (limit 2,600), about 60 for the marks. Needs the effect to follow the foe, a crowd version, a sound, the arm's thrust.
+- **Open question:** the damage lands at the press, the jaws shut 0.35 s later.

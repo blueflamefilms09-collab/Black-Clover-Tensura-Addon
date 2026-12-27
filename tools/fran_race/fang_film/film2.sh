@@ -1,0 +1,8 @@
+unset JAVA_TOOL_OPTIONS; W=1280; H=720; C="-cp cls:/home/user/Black-Clover-Tensura-Addon/build/classes/java/main com.newuniverse.nusmp.vfx.client.flow.CatFilm"
+one() { for p in "0 14.5" "15 29.5" "30 59.5"; do echo "$1 $2 $p $3"; done; }
+{ one side false "-55 7 7.4 0 1.7 -0.9 0 1"; one front false "-140 10 7 0 1.7 -0.9 0 0"; one own true "180 0 3.0 0 1.62 0 0 0.6"; } | xargs -P 4 -L 1 bash -c 'java -Down=$1 '"$C"' part_$0_$(printf %05.1f $2).rgb '"$W $H"' $4 $5 $6 $7 $8 $9 ${10} ${11} $2 $3 0.5 2>/dev/null | sed "s/^/$0 $2: /"'
+for n in side front own; do cat part_${n}_*.rgb > $n.rgb; rm part_${n}_*.rgb
+ ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s ${W}x$H -r 40 -i $n.rgb -c:v libx264 -crf 14 -pix_fmt yuv420p $n.mp4 & ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s ${W}x$H -r 40 -i $n.rgb -vf "trim=end_frame=70,setpts=3*PTS" -r 40 -c:v libx264 -crf 14 -pix_fmt yuv420p ${n}_slow.mp4 & wait; rm $n.rgb; done
+F=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf; i=0; rm -f list.txt
+for x in "own|Your own eyes, full speed" "own_slow|Your own eyes, slow" "side|From the side, full speed" "side_slow|From the side, slow" "front|At night, full speed" "front_slow|At night, slow"; do n=${x%%|*}; ffmpeg -y -loglevel error -i $n.mp4 -vf "drawtext=fontfile=$F:text='${x#*|}':fontsize=28:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=10:x=(w-tw)/2:y=h-60" -c:v libx264 -crf 17 -pix_fmt yuv420p c_$n.mp4; echo "file c_$n.mp4" >> list.txt; done
+ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy -movflags +faststart fang_film.mp4; ffprobe -v error -show_entries format=duration,size -of csv=p=0 fang_film.mp4
