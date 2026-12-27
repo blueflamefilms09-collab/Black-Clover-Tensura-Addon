@@ -498,9 +498,10 @@ public final class MindWebScreen extends Screen {
             }
             text(g, "Persona", px + 8, y + 74, DIM, 0.7f);
             String[] personas = {"calm", "proud", "fierce", "quiet"};
+            int[] at = {35, 58, 84, 115, 141};                      // each button as wide as its word
             for (int k = 0; k < 4; k++) {
                 String o = personas[k];
-                button(g, px + 40 + k * 25, y + 72, 24, 11, nice(o), v.getString("persona").equalsIgnoreCase(o), mx, my, () -> ask("persona", sel, o));
+                button(g, px + at[k], y + 72, at[k + 1] - at[k] - 1, 11, nice(o), v.getString("persona").equalsIgnoreCase(o), mx, my, () -> ask("persona", sel, o));
             }
             mind(g, v, px, y + 90);
             if (v.getString("state").equals("dying")) button(g, px + 8, y + 172, 132, 15, "Give a vessel (off hand)", true, mx, my, () -> ask("vessel", sel, ""));

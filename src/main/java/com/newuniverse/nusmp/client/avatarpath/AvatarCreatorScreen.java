@@ -134,7 +134,7 @@ public final class AvatarCreatorScreen extends Screen {
         top = (int) ((height - H * scale) / 2);
         name = new EditBox(font, 128, 30, 104, 14, Component.literal("Name"));
         name.setMaxLength(24);
-        name.setHint(Component.literal("Name (or it picks one)"));
+        name.setHint(Component.literal("Name, or auto"));
         name.setValue(text);
     }
 
