@@ -1,7 +1,7 @@
 """Worn pieces of magic, modelled in Blender after stills of the anime: the forearm fin of Slash Magic, Thunder God's Gloves and Boots.
-Run: bvenv/bin/python tools/blender/magic_wear.py <out folder> [fin glove boot]
+Run: bvenv/bin/python tools/blender/magic_wear.py <out folder> [blade glove boot fin]
 Frame: end of the hand / sole at 0, shoulder / hip along +y, front +z, outwards +x (the game mirrors the other side). One line per face:
-kind, then 4 corners of x y z rrggbb. Kinds: S solid, G light (added), O opal glass, F flame sleeve (moves), I inlay (pulses)."""
+kind, then 4 corners of x y z rrggbb. Kinds: S solid, O opal glass, F flame sleeve, B blade (own colours), L lightning body (coloured by the game), V a line of lightning (4 points, width).
 import bpy, bmesh, math, random, sys
 from mathutils import Vector as V, noise
 
@@ -10,12 +10,13 @@ def srgb(c): c = max(0, min(1, c)); return 12.92 * c if c <= .0031308 else 1.055
 def lin(h): return [((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 if int(h[i:i + 2], 16) > 10 else int(h[i:i + 2], 16) / 255 / 12.92 for i in (0, 2, 4)]
 
 class Piece:
-    def __init__(self, name): self.name = name; self.v = []; self.f = []; self.m = []; self.mats = []
+    def __init__(self, name): self.name = name; self.v = []; self.f = []; self.m = []; self.mats = []; self.tone = {}
     def mat(self, kind, color):
         if (kind, color) not in self.mats: self.mats.append((kind, color))
         return self.mats.index((kind, color))
     def face(self, pts, kind, color):
         i = len(self.v); self.v += [V(p) for p in pts]; self.f.append(list(range(i, i + len(pts)))); self.m.append(self.mat(kind, color))
+    def paint(self, pts, kind, tones): self.face(pts, kind, 'D3D6B8'); self.tone[len(self.f) - 1] = [(V(a), b) for a, b in zip(pts, tones)]
     def loft(self, rings, kind, colors, close=True, cap0=False, cap1=False):
         """faces between rings of points; colors: one, or a function (ring, side)"""
         c = colors if callable(colors) else lambda r, s: colors
@@ -49,12 +50,17 @@ class Piece:
         with open(f'{out}/{self.name}.txt', 'w') as o:
             for p in me.polygons:
                 kind, color = self.mats[p.material_index]; li = list(p.loop_indices); li += [li[-1]] * (4 - len(li)); row = [kind]
+                own = None
+                if p.index in self.tone:                                                                               # the corner nearest to it gives the colour: Blender may have turned the face round
+                    q = self.tone[p.index]; own = [''.join('%02X' % round(srgb(c) * 255) for c in min(q, key=lambda e: (e[0] - me.vertices[me.loops[i].vertex_index].co).length)[1]) for i in li]
+                if own: o.write(' '.join([kind] + [w for i, q in zip(li, own) for w in ('%.4f %.4f %.4f' % tuple(me.vertices[me.loops[i].vertex_index].co), q)]) + '\n'); n += 1; continue
                 own = ''.join('%02X' % round(srgb(c) * 255) for c in lin(color))
                 avg = [sum(lit.data[i].color[k] for i in set(li)) / len(set(li)) for k in range(3)]                       # flat, clean faces: mostly the light of the whole face
                 for i in li:
                     c = me.vertices[me.loops[i].vertex_index].co; a = lit.data[i].color
-                    row += ['%.4f %.4f %.4f' % tuple(c), own if kind in 'GFIE' else ''.join('%02X' % round(srgb(lerp(lerp(avg[k], a[k], .35), lin(color)[k], GLOWS)) * 255) for k in range(3))]
+                    row += ['%.4f %.4f %.4f' % tuple(c), own if kind in 'GFIEL' else ''.join('%02X' % round(srgb(lerp(lerp(avg[k], a[k], .35), lin(color)[k], GLOWS)) * 255) for k in range(3))]
                 o.write(' '.join(row) + '\n'); n += 1
+            for pts, w in getattr(self, 'lines', ()): o.write(' '.join(['V'] + ['%.4f %.4f %.4f %06X' % (*q, round(w * 100)) for q in pts]) + '\n')
         print(self.name, n, 'faces')
 
 def light(sky=(.80, .94, 1), power=1.0):
@@ -77,36 +83,56 @@ def spline(p, n):
 BACK = [(285, 680), (400, 612), (560, 548), (700, 487), (800, 405), (848, 320), (840, 230), (800, 155), (745, 100)]
 EDGE = [(1135, 900), (1215, 780), (1265, 660), (1282, 540), (1262, 430), (1205, 330), (1110, 250), (960, 165), (745, 100)]
 def fin():
-    p = Piece('slash_fin'); random.seed(7); foot, tall = .74, 1.22
+    p = Piece('slash_fin'); foot, tall = .47, 1.42
     def at(px, off=0):
         x, y = px[0] - 285, px[1] - 680; a = (.968 * x + .2506 * y) / 878; h = (.2506 * x - .968 * y) / 878
-        a = lerp(a, .46 + (a - .46) * 1.12, min(1, h * 2))
-        return V((.112 + h * foot * tall, .665 - a * foot, off))
-    N, M = 17, 10; back, edge = spline([(*q, 0) for q in BACK], N), spline([(*q, 0) for q in EDGE], N)
-    base = ['CFCFB2', 'CBCDAC', 'D2D1B8', 'C8CDAA']; flecks = ['B4DB9E', 'BEDDA8', 'DCC6AC', 'BFC8D4', 'AFD89A', 'D6D8AC', 'C4DDB0', 'B9DCA4']
+        a = lerp(a, .46 + (a - .46) * 1.14, min(1, h * 2))
+        return V((.115 + h * foot * tall, .545 - a * foot, off))
+    Q = (0, .14, .30, .46, .62, .77, .89, .955, 1); N, M = 16, len(Q) - 1; back, edge = spline([(*q, 0) for q in BACK], N), spline([(*q, 0) for q in EDGE], N)
+    plain, green, rose, blue = (V(lin(c)) for c in ('D3D6B8', 'A6E08E', 'E6C7AE', 'BCCBE4'))
+    def tone(q):                                                                                                       # soft, washed colours in the middle, as in mother of pearl
+        i, j = q; f, g = i / N, Q[j]; mid = max(0, 1 - abs(g - .5) * 2) * max(0, min(1, 5 * f, 3.2 * (.95 - f))); n = [.5 + noise.noise(V((f * 7 + k * 9, g * 5, k * 4.0))) for k in range(3)]
+        c = plain.lerp(green, .95 * mid * max(0, min(1, n[0] * 1.5 - .1))); c = c.lerp(rose, .8 * mid * max(0, n[1] - .5) * 2.2); c = c.lerp(blue, .8 * mid * max(0, n[2] - .5) * 2.2)
+        return V((.97, 1, .92)) if j >= M - 1 else c * (.86 if j == 0 else 1)
     for way in (1, -1):
-        g = [[at(back[i].lerp(edge[i], (j / M) if j < M else 1), way * .023 * (1 - i / N) ** .6 * min(1, 4 * (j / M) * (1 - j / M) + .10)) for j in range(M + 1)] for i in range(N + 1)]
         for i in range(N):
             for j in range(M):
-                mid = 1 - max(abs((j + .5) / M - .52) * 1.9, abs((i + .5) / N - .40) * 1.9)                                      # the flecks sit in the middle, the rim stays plain
-                c = lambda: random.choice(flecks) if random.random() < mid * 1.25 else random.choice(base)
-                q = [g[i][j], g[i][j + 1], g[i + 1][j + 1], g[i + 1][j]]
-                if i == N - 1: p.face([g[i][j], g[i][j + 1], g[N][0]], 'O', c())
-                elif mid > .12: k = random.random() < .5; p.face([q[0], q[1], q[2 + k]], 'O', c()); p.face([q[k], q[2], q[3]], 'O', c())
-                else: p.face(q, 'O', c())
-    def rim(line, other, w0, w1, kind, color, sgn, near=0):
+                q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
+                pts = [at(back[a].lerp(edge[a], Q[b]), way * .017 * (1 - a / N) ** .6 * (4 * Q[b] * (1 - Q[b])) ** .5) for a, b in q]
+                p.paint(pts, 'O', [tone(k) for k in q])
+    for line, other, w in ((back, edge, .011), (edge, back, .007)):                                                   # the fine dark outline
         for i in range(N):
             f = []
             for k in (i, i + 1):
-                o = at(line[k].lerp(other[k], .02)) - at(line[k]) if k < N else V((0, 0, 0)); o = o.normalized() * sgn if o.length > 1e-6 else o; t = 1 - k / N * .8
-                f.append((at(line[k], near) + o * w0 * t, at(line[k], near) + o * w1 * t))
-            p.face([f[0][0], f[1][0], f[1][1], f[0][1]], kind, color)
-    rim(back, edge, 0, .015, 'S', '3A4433', -1); rim(edge, back, 0, .009, 'S', '3A4433', -1)                      # the fine dark outline
-    for z in (.014, -.014): rim(edge, back, 0, .024, 'E', 'FBFFF2', 1, z)                                             # the ground edge: a thin bright line on the hand side
-    h = .1285; ring = [(-h, -h), (-h / 3, -h), (h / 3, -h), (h, -h), (h, -h / 3), (h, h / 3), (h, h), (h / 3, h), (-h / 3, h), (-h, h), (-h, h / 3), (-h, -h / 3)]
-    ring = [V((a[0], 0, a[1])).lerp(V((b[0], 0, b[1])), k) for a, b in zip(ring, ring[1:] + ring[:1]) for k in (0, .5)]
-    def row(y, wild, o): return [r * o + V((0, y + wild * (random.random() * .8 + .2 if s % 2 else -random.random() * .3), 0)) for s, r in enumerate(ring)]
-    p.loft([row(.075, -.15, 1.005), row(.13, 0, 1.0), row(.32, 0, 1.0), row(.54, 0, 1.0), row(.575, .17, 1.005)], 'F', '7CF968')   # the glowing forearm with torn ends
+                o = at(line[k]) - at(line[k].lerp(other[k], .02)) if k < N else V((0, 0, 0)); o = o.normalized() if o.length > 1e-6 else o
+                f.append((at(line[k]), at(line[k]) + o * w * (1 - k / N * .7)))
+            p.face([f[0][0], f[1][0], f[1][1], f[0][1]], 'S', '46523C')
+    h = .1285; ring = [(-h, -h), (0, -h), (h, -h), (h, 0), (h, h), (0, h), (-h, h), (-h, 0)]
+    p.loft([[V((x, y, z)) for x, z in ring] for y in (.03, .11, .32, .53, .60)], 'F', '7CF968')                          # the glowing forearm, it fades out at both ends
+    p.bake(OUT)
+
+def blade():
+    """Forearm Blades: a green scythe on the outside of the forearm. It leaves the arm under the elbow, runs past the hand and bends FORWARD, sharp on the front."""
+    p = Piece('slash_blade'); n, long = 24, 1.06; deep, glass, green, pale, white = (V(lin(c)) for c in ('06381A', '1FA84C', '48FF7A', 'C8FFD6', 'FFFFFF')); rows = []; y, z = .60, -.035
+    def ang(f): return .06 + 1.02 * f * f + .34 * f
+    for i in range(n + 1):
+        f = i / n; w = .235 * (lerp(.45, 1, min(1, f / .16)) if f < .16 else max(0, 1 - (f - .16) / .84) ** .72); a = ang(f); d = V((0, math.sin(a), math.cos(a))); c = V((.158 + .035 * f, y, z)); h = V((.024 * (1 - .8 * f), 0, 0))
+        barb = .042 * (1 - (i % 4) / 4) * (1 - .6 * f) if 2 < i < 20 else 0
+        back, mid, low, edge = c - d * (.42 * w + barb), c - d * .05 * w, c + d * .36 * w, c + d * .58 * w; body = deep.lerp(glass, .75 + .25 * f)
+        rows.append([(back, deep), (mid + h, body), (low + h * .55, green.lerp(pale, .45)), (edge, white), (low - h * .55, green.lerp(pale, .45)), (mid - h, body)])
+        b = ang(f + .5 / n); y -= math.cos(b) * long / n; z += math.sin(b) * long / n
+    for r, q in zip(rows, rows[1:]):
+        for k in range(6): c = [r[k], r[(k + 1) % 6], q[(k + 1) % 6], q[k]]; p.paint([e[0] for e in c], 'B', [e[1] for e in c])
+    for k in range(1, 5, 2): c = [rows[0][0], rows[0][k], rows[0][k + 1], rows[0][(k + 2) % 6]]; p.paint([e[0] for e in c], 'B', [e[1] for e in c])
+    for y, h in ((.47, .020), (.23, .018)):                                                                            # two bands hold it
+        r = .1285; ring = [(-r, -r), (r, -r), (r, r), (-r, r)]; rings = [[(V((x * k, y + g, z * k)), t) for x, z in ring] for g, k, t in ((h, 1, glass), (0, 1.09, green), (-h, 1, deep))]
+        for a, b in zip(rings, rings[1:]):
+            for k in range(4): c = [a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]]; p.paint([e[0] for e in c], 'B', [e[1] for e in c])
+    a = V((.150, .57, -.03)); path = [a, a + V((.015, .10, -.05)), a + V((.035, .22, -.13))]                             # the spur back over the elbow
+    for i in range(2):
+        def ring(k): w = (.036, .024, .0008)[k]; return [(path[k] + V(q) * w, t) for q, t in (((.6, 0, 0), green), ((0, 0, 1), pale), ((-.6, 0, 0), green), ((0, 0, -1), glass))]
+        a, b = ring(i), ring(i + 1)
+        for k in range(4): c = [a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]]; p.paint([e[0] for e in c], 'B', [e[1] for e in c])
     p.bake(OUT)
 
 # ---------------------------------------------------------------- Lightning: plates
@@ -126,52 +152,50 @@ def lame(p, y0, y1, a, b, up=(0, 0, 0, 0), down=(0, 0, 0, 0), c=WHITE, d=PALE, r
 def inlay(p, pts, color=CYAN):
     for q in pts: p.face(q, 'I', color)
 
-def patch(p, x, pts, color=CYAN):
-    """an angular blue patch between the plates: points (y, z) on a ridge that falls off to both sides"""
-    c = V((x + .004, sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)))
-    for a, b in zip(pts, pts[1:] + pts[:1]): p.face([c, V((x - abs(a[1]) * .16, *a)), V((x - abs(b[1]) * .16, *b))], 'I', color)
+def crown(p, rows, teeth, kind='L'):
+    """a sleeve of light round a limb; its upper rim is torn into uneven bolts. rows: (y, half width x, half width z)"""
+    n = 16
+    def r(y, hx, hz):
+        o = []
+        for k in range(n):
+            side = k // 4; u = ((k % 4) / 3 * 2 - 1) * .965; dx, dz = ((1, 0), (0, 1), (-1, 0), (0, -1))[side]; w, l = (hx, hz) if dx else (hz, hx)
+            o.append(V((dx * w - dz * u * l, y, dz * w + dx * u * l)))
+        return o
+    rows = [q for a, b in zip(rows, rows[1:]) for q in (a, tuple((c + d) / 2 for c, d in zip(a, b)))] + [rows[-1]]; rings = [r(*q) for q in rows]; top = rings[-1]; tip = [q + V((q.x * .10, teeth[k % len(teeth)], q.z * .10)) for k, q in enumerate(top)]
+    p.loft(rings + [tip], kind, WHITE)
+def bolt(p, path, widths, thick=.6, up=(1, 0, 0)): p.horn(path, widths, thick, 'L', WHITE, up=up)
+def vein(p, pts, w):
+    """a line of lightning that is drawn anew all the time: four points, the width in the colour"""
+    p.lines.append((pts, w))
 
 def glove():
-    """back of the hand and tall cuff point to +x, thumb to +z; the game turns the whole piece so that the back of the hand looks forward"""
-    p = Piece('thunder_glove')
-    p.loft([ring(.10, .131, .131), ring(.56, .134, .134)], 'S', CYAN)
-    lame(p, .40, .60, .176, .196, up=(.22, .13, .08, .13), down=(-.05, -.02, 0, -.02), ridge=1.17)
-    lame(p, .27, .43, .166, .190, up=(.06, .04, .02, .04), down=(-.05, -.02, 0, -.02), ridge=1.15)
-    lame(p, .145, .30, .150, .176, up=(.06, .04, .02, .04), down=(-.04, 0, 0, 0), ridge=1.13)
-    H = [ring(.170, .134, .150), ring(.115, .152, .182, 1.08), ring(.03, .156, .198, 1.07), ring(-.06, .140, .200, 1.05), ring(-.115, .090, .175)]
-    p.loft(H, 'S', lambda r, s: WHITE if s % 3 == 0 else PALE if s % 3 == 1 else SHADE, cap1=True)
-    patch(p, .230, [(.60, .0), (.52, .050), (.47, .022), (.44, .045), (.40, .0), (.45, -.030), (.49, -.052), (.53, -.030)])
-    patch(p, .212, [(.385, -.01), (.34, .048), (.29, .018), (.265, .0), (.31, -.046), (.345, -.022)])
-    patch(p, .172, [(.115, .0), (.06, .055), (.01, .020), (-.035, .0), (.02, -.052), (.07, -.030)])
-    for k, z in enumerate((-.150, -.052, .052, .150)):
-        l = (.88, 1.0, 1.05, .95)[k]; s = z * .62; a = V((.070, -.075, z * .95)); b = a + V((.062, -.105 * l, s * .32)); c = b + V((.012, -.115 * l, s * .30)); d = c + V((-.034, -.165 * l, s * .22)); e = d + V((-.105, -.165 * l, s * .10))
-        p.horn([a + V((.030, .115, 0)), a + V((.064, .035, 0)), a + V((.048, -.030, 0)), a + V((.020, -.050, 0))], (.012, .056, .054, .030), .9, 'S', WHITE)
-        p.horn([a, a.lerp(b, .18), b], (.044, .056, .046), 1.0, 'S', WHITE, dark=SHADE); p.horn([b.lerp(a, .14), b, c], (.040, .056, .045), 1.0, 'S', WHITE, dark=SHADE)
-        p.horn([c.lerp(b, .15), c, c.lerp(d, .45) + V((.014, 0, 0)), d, e], (.036, .064, .058, .038, .001), .80, 'S', WHITE, dark=PALE)
-    a = V((.02, .055, .170)); b = a + V((.010, -.085, .125)); c = b + V((-.012, -.130, .050)); e = c + V((-.090, -.185, -.020))
-    p.horn([a, a.lerp(b, .2), b], (.046, .062, .048), 1, 'S', WHITE, dark=SHADE); p.horn([b.lerp(a, .15), b, c.lerp(b, .3), c, e], (.040, .062, .060, .040, .001), .85, 'S', WHITE, dark=PALE)
+    """back of the hand to +x, thumb to +z; the game turns the piece so that the back of the hand looks forward"""
+    p = Piece('thunder_glove'); p.lines = []
+    crown(p, [(.10, .134, .138), (.22, .136, .138), (.36, .146, .148), (.47, .150, .152)], (.05, .17, .02, .09, .03, .12, .01, .07))
+    crown(p, [(-.060, .100, .128), (-.030, .132, .150), (.04, .143, .156), (.13, .140, .146)], (.02, .08, .01, .05, .02, .06, .01, .04))
+    p.loft([[V((x, -.056, z)) for x, z in ((.112, -.139), (.112, .139), (-.112, .139), (-.112, -.139))], [V((x, -.085, z)) for x, z in ((.05, -.08), (.05, .08), (-.05, .08), (-.05, -.08))]], 'L', WHITE, cap1=True)
+    for k, z in enumerate((-.112, -.038, .038, .112)):
+        l = (.85, 1.0, 1.04, .92)[k]; s = z * .5; a = V((.060, -.035, z)); b = a + V((.042, -.075 * l, s * .3)); c = b + V((.006, -.060 * l, s * .3)); d = c + V((-.022, -.085 * l, s * .2)); e = d + V((-.060, -.085 * l, s * .1))
+        bolt(p, [a, b], (.030, .034), .95); bolt(p, [b, c, d, e], (.024, .039, .026, .001), .85); vein(p, [a + V((.02, .20, 0)), a + V((.045, .02, 0)), c + V((.03, 0, 0)), e], .9)
+    a = V((.01, .055, .135)); b = a + V((.004, -.055, .070)); c = b + V((-.008, -.060, .030)); e = c + V((-.055, -.105, -.010))
+    bolt(p, [a, b], (.034, .036), .95); bolt(p, [b, c, e], (.026, .038, .001), .85); vein(p, [a + V((0, .14, 0)), a, b + V((.02, 0, .02)), e], .8)
+    vein(p, [(.165, .62, .02), (.160, .44, -.05), (.155, .27, .05), (.152, .10, -.02)], 1.5); vein(p, [(0, .50, .165), (.04, .38, .165), (-.05, .24, .160), (.02, .10, .165)], 1); vein(p, [(0, .50, -.165), (-.04, .36, -.165), (.05, .22, -.160), (0, .06, -.165)], 1)
     p.bake(OUT)
 
 def boot():
-    p = Piece('thunder_boot')
-    p.loft([ring(.05, .1275, .1275), ring(.52, .129, .129)], 'S', CYAN)
-    lame(p, .335, .52, .140, .150, up=(.06, .0, .03, .03), down=(-.02, -.06, -.02, 0), ridge=1.08)                       # the shin in two plates
-    lame(p, .180, .365, .132, .144, up=(.03, .03, .02, .03), down=(0, -.03, 0, 0), ridge=1.08)
-    for x, z, dx, dz, h, w in ((.112, .128, .085, .050, .37, .066), (-.080, .134, .012, .055, .33, .050), (.130, -.070, .085, -.055, .30, .058), (-.080, -.122, .010, -.070, .25, .048)):    # tall points that flare round the knee
-        p.horn([(x * .98, .36, z * .98), (x * 1.09, .48, z * 1.09), (x + dx * .7, .48 + h * .5, z + dz * .75), (x + dx * .95, .48 + h, z + dz * .6)], (.034, w, w * .62, .001), .40, 'S', WHITE, dark=PALE, up=(x, 0, z))
-    z = [(.0, .515, .040), (.036, .445, .034), (-.026, .395, .030), (.030, .330, .027), (-.020, .275, .022), (.014, .225, .017), (.0, .175, .004)]
-    inlay(p, [[(a[0] - a[2], a[1], .186 if a[1] > .3 else .178), (a[0] + a[2], a[1], .186 if a[1] > .3 else .178), (b[0] + b[2], b[1], .186 if b[1] > .3 else .178), (b[0] - b[2], b[1], .186 if b[1] > .3 else .178)] for a, b in zip(z, z[1:])], CYAN)
-    lame(p, .110, .190, .130, .166, up=(.110, .120, .06, .120), ridge=1.20)                                                # the ring of points at the ankle
-    for sx in (1, -1): p.horn([(sx * .10, .13, .10), (sx * .125, .17, .155), (sx * (.165 if sx > 0 else .124), .27, .215)], (.020, .044, .001), .5, 'S', WHITE, dark=PALE, up=(sx, 0, 1))
-    foot = [(.128, .130, .138, -.012), (.085, .136, .178, .035), (.012, .138, .205, .065), (.0, .128, .195, .065)]
-    p.loft([ring(y, hx, hz, 1.0, cz=cz) for y, hx, hz, cz in foot], 'S', lambda r, s: WHITE if s % 3 == 0 else PALE if s % 3 == 1 else SHADE, cap1=True)
+    p = Piece('thunder_boot'); p.lines = []
+    crown(p, [(.10, .128, .134), (.20, .129, .134), (.34, .135, .138), (.43, .138, .142)], (.03, .10, .01, .06, .02, .08, .01, .05))
+    for x, z, h in ((.100, .110, .25), (-.080, .118, .22), (.110, -.080, .20), (-.080, -.105, .17)):                        # bolts that flare round the knee: they bend like lightning
+        n = V((x, 0, z)).normalized(); q = V((x * 1.12, .36, z * 1.12)); s = V((-n.z, 0, n.x))
+        bolt(p, [q, q + V((0, .09, 0)) + n * .020, q + V((0, .09 + h * .42, 0)) + n * .050 + s * .022, q + V((0, .09 + h * .52, 0)) + n * .036 - s * .008, q + V((0, .09 + h, 0)) + n * .070 + s * .010], (.030, .042, .025, .023, .001), .5, up=(x, 0, z))
+    crown(p, [(.012, .134, .150), (.07, .136, .152), (.12, .132, .146)], (.02, .09, .01, .05, .02, .07, .01, .05))
     def sole(z, w, h, y=0): return [V((w, y, z)), V((w * .70, y + h * .60, z)), V((0, y + h, z)), V((-w * .70, y + h * .60, z)), V((-w, y, z))]
-    p.loft([sole(.10, .140, .160), sole(.21, .134, .143), sole(.295, .124, .127), sole(.36, .109, .113), sole(.435, .090, .096, .004), sole(.55, .056, .068, .012), sole(.72, .001, .002, .060)], 'S', lambda r, s: SHADE if s == 4 else WHITE if s in (1, 2) else PALE)   # the long pointed toe
-    p.loft([sole(.21, .142, .152), sole(.30, .131, .134)], 'S', WHITE); p.loft([sole(.36, .116, .120), sole(.44, .095, .104, .004)], 'S', WHITE)
-    p.horn([(0, .06, -.13), (0, .08, -.20), (0, .16, -.31)], (.044, .036, .001), .8, 'S', WHITE, dark=PALE)
-    inlay(p, [[(0, .172, .235), (.026, .150, .30), (0, .128, .40), (-.026, .150, .30)]])
+    p.loft([sole(.09, .134, .145), sole(.20, .126, .122), sole(.31, .092, .092), sole(.40, .054, .060, .010), sole(.52, .001, .002, .042)], 'L', WHITE)
+    bolt(p, [(0, .05, -.13), (0, .07, -.18), (0, .13, -.24)], (.036, .028, .001), .8)
+    vein(p, [(.02, .47, .165), (-.045, .36, .160), (.045, .25, .160), (0, .14, .175)], 1.6); vein(p, [(0, .14, .175), (.03, .15, .22), (-.02, .115, .32), (0, .045, .52)], 1.2)
+    vein(p, [(.165, .50, .02), (.150, .34, -.05), (.155, .20, .05), (.150, .04, -.04)], 1); vein(p, [(0, .46, -.165), (.05, .32, -.160), (-.04, .18, -.160), (0, .10, -.22)], 1)
     for q in p.v: q.x = max(q.x, -.1262)
     p.bake(OUT)
 
 OUT = sys.argv[1]; GLOWS = .42                                                                          # made of light: this much of the colour needs no lamp
-for name in sys.argv[2:] or ['fin', 'glove', 'boot']: light(*(((.95, .97, .90), 1.0) if name == 'fin' else ())); globals()[name]()
+for name in sys.argv[2:] or ['blade', 'glove', 'boot']: light(*(((.95, .97, .90), 1.0) if name == 'fin' else ())); globals()[name]()

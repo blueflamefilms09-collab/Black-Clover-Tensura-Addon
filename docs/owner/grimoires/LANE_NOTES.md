@@ -543,3 +543,11 @@ Built after those pictures (WAITING for the owner's yes, not in the mod):
 - **Gloves**: bigger forearm and hand, thicker white claws, angular blue patches, two thick bolts and four thin ones. **Boots**: two shin plates, taller points, longer and slimmer toe, few thin bolts so that the boot stays visible.
 - Faces: fin 774, glove 447, boot 323. Worst case seen in the preview tool: two fins 1,552; two gloves and two boots together with lightning under 2,160.
 - Previews `previews/slice37_*`. Still drafts, WAITING for the owner's yes. In the mod the fin needs a lighter version for far players (the third and later one must stay under 1,000 faces).
+
+## Slice 38: third version of the worn pieces (owner, 2026-12-27: "Still needs changes"; "They're just too big ... I liked the original one you had, like two or so videos back ... the gauntlets look ginormous ... they just need to be like smaller")
+
+- **Blades**: back to the GREEN scythe of slice 34 (the pale fin of slices 36 and 37 is out; its model stays in the tool as `fin`). Modelled in Blender now (`blade`), about 40 percent shorter, on the outside of the forearm, turned round: the sharp white side and the tip look FORWARD (slice 34 had them backward), without the torn lines along the edge.
+- **Gloves and boots**: hugging the arm and leg (half width .134 to .152 on an arm of .125) and made of light, not of plates: no baked metal shading, white hot currents run through electric blue, uneven bolts as the rim, lines of lightning into every claw that are drawn anew all the time.
+- Faces, worst case seen in the preview tool: two blades 344; two gloves and two boots with lightning under 1,500 (slice 37: 1,552 and 2,160). No entities, no packets of their own.
+- Previews `previews/slice38_*`. Drafts, WAITING for the owner's yes. Not checked: first person, a real game.
+- Slice 35/36 build `b0d76c0a5` is released: v7.54.0-b2201, build and server smoke test green, jar 429,989,631 bytes.
