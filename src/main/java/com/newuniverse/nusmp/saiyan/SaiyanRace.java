@@ -20,7 +20,7 @@ final class SaiyanRace {
         if (SaiyanPhaseConfig.realRace() && s.raceStage >= SaiyanRaceRules.DIVINE) return true;
         SaiyanManager.Run r = SaiyanManager.peekRun(sp);
         SaiyanForms.Form f = r == null ? null : SaiyanFormEngine.active(r);
-        return f != null && f.branch() == SaiyanForms.Branch.GOD;
+        return f != null && (f.branch() == SaiyanForms.Branch.GOD || f == SaiyanForms.ULTRA_EGO);
     }
 
     /** The stage this Saiyan would be at now (the saved stage with the server's numbers). */

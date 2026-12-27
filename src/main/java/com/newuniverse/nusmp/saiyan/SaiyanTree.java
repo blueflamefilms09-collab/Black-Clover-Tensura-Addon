@@ -2,7 +2,6 @@ package com.newuniverse.nusmp.saiyan;
 
 import java.util.List;
 import java.util.Set;
-import java.util.Map;
 import java.util.LinkedHashSet;
 
 /**
@@ -76,20 +75,29 @@ public final class SaiyanTree {
         return humansOnly && link && !"tensura:human".equals(race) ? Entry.NOT_HUMAN : Entry.OK;
     }
 
-    private static final Map<String, List<String>> OPENS = Map.of(
-            "saiyan", List.of("kaioken", "false_super_saiyan"),
-            "elite_saiyan", List.of("super_saiyan"),
-            "super_saiyan_blood", List.of("super_saiyan_full_power", "super_saiyan_2", "super_saiyan_3"),
-            "primal_saiyan", List.of("super_saiyan_4"),
-            "primal_king", List.of("super_full_power_super_saiyan_4", "super_saiyan_4_limit_breaker"),
-            "divine_saiyan", List.of("super_saiyan_god", "super_saiyan_blue", "perfected_super_saiyan_blue", "super_saiyan_blue_kaioken"),
-            "ultra_instinct_saiyan", List.of("ultra_instinct_sign", "perfected_ultra_instinct", "true_ultra_instinct"),
-            "half_saiyan", List.of("super_saiyan", "super_saiyan_2"));
+    private static List<String> opens(String step) {
+        return switch (step) {
+            case "saiyan" -> List.of("kaioken", "false_super_saiyan");
+            case "elite_saiyan" -> List.of("super_saiyan");
+            case "super_saiyan_blood" -> List.of("super_saiyan_full_power", "super_saiyan_2", "super_saiyan_3");
+            case "primal_saiyan" -> List.of("super_saiyan_4");
+            case "primal_king" -> List.of("super_full_power_super_saiyan_4", "super_saiyan_4_limit_breaker");
+            case "divine_saiyan" -> List.of("super_saiyan_god", "super_saiyan_blue", "perfected_super_saiyan_blue", "super_saiyan_blue_kaioken");
+            case "ultra_instinct_saiyan" -> List.of("ultra_instinct_sign", "perfected_ultra_instinct", "true_ultra_instinct");
+            case "half_saiyan" -> List.of("super_saiyan", "super_saiyan_2");
+            case "legendary_saiyan" -> List.of("legendary_super_saiyan");
+            case "true_legendary" -> List.of("legendary_super_saiyan_full_power");
+            case "ultra_ego_saiyan" -> List.of("ultra_ego");
+            case "hidden_potential_saiyan" -> List.of("ultimate_saiyan");
+            case "beast_saiyan" -> List.of("beast");
+            default -> List.of();
+        };
+    }
 
     /** The forms this step and the ones before it on its branch open; empty for an unknown step. */
     public static Set<String> forms(String id) {
         Set<String> out = new LinkedHashSet<>();
-        for (Node n = of(id); n != null; n = of(n.parent())) out.addAll(OPENS.getOrDefault(n.id(), List.of()));
+        for (Node n = of(id); n != null; n = of(n.parent())) out.addAll(opens(n.id()));
         return out;
     }
 

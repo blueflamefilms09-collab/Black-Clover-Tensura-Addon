@@ -189,7 +189,7 @@ public final class SaiyanStage2SelfTests {
         if (GokuRules.nextStage(0, 100, 0, 6, 30) != GokuRules.ROCK || GokuRules.nextStage(1, 110, 100, 6, 30) != GokuRules.SCISSORS || GokuRules.nextStage(2, 120, 110, 6, 30) != GokuRules.PAPER
                 || GokuRules.nextStage(1, 102, 100, 6, 30) != 0 || GokuRules.nextStage(1, 200, 100, 6, 30) != GokuRules.ROCK || GokuRules.nextStage(3, 140, 120, 6, 30) != GokuRules.ROCK) return Result.fail("the Rock Scissors Paper chain moved");
 
-        if (SaiyanForms.ALL.size() != 16) return Result.fail("the form roster is not the owner's chart minus the apes (16 forms)");
+        if (SaiyanForms.ALL.size() != 21) return Result.fail("the form roster is not the chart's 16 forms and the tree's 5");
         Set<String> ids = new HashSet<>();
         for (SaiyanForms.Form f : SaiyanForms.ALL) {
             if (!ids.add(f.id()) || f.id().contains("ape") || f.id().contains("oozaru")) return Result.fail("a duplicate or ape form: " + f.id());
@@ -207,7 +207,7 @@ public final class SaiyanStage2SelfTests {
                 || SaiyanForms.strainPenalty(100.0) > 0.4 + 1.0e-9) return Result.fail("the Kaio-ken strain rules moved");
         if (!(SaiyanForms.effect(1.0) > SaiyanForms.effect(0.0)) || !(SaiyanForms.drainFactor(1.0) < SaiyanForms.drainFactor(0.0))) return Result.fail("mastery does not strengthen and cheapen a form");
         for (SaiyanForms.Form f : SaiyanForms.ALL) if (SaiyanConfig.formDamage(f) < 0.0 || SaiyanConfig.formDefense(f) < 0.0 || SaiyanConfig.formDrain(f) < 0.0 || SaiyanConfig.formMinBp(f) < SaiyanRules.START_BP) return Result.fail("the config of the form " + f.id() + " is out of bounds");
-        return Result.ok("the Ultimate registry is Saiyan-only, the awakening requirements, the Kamehameha and Rock Scissors Paper numbers, the 16-form roster (no ape, parents exist, codes round-trip), the Goku gate, the Ultra Instinct dodges, Kaio-ken strain and mastery all hold");
+        return Result.ok("the Ultimate registry is Saiyan-only, the awakening requirements, the Kamehameha and Rock Scissors Paper numbers, the 21-form roster (no ape, parents exist, codes round-trip), the Goku gate, the Ultra Instinct dodges, Kaio-ken strain and mastery all hold");
     }
 
     // ================================================================== a stand-in: the awakening, the forms, the Kamehameha and the combo
