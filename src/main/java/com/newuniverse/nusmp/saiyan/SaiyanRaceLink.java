@@ -55,6 +55,13 @@ final class SaiyanRaceLink {
     /** True if the player's Tensura race is the Saiyan race. */
     static boolean holdsRace(Player p) { return saiyan(current(p)); }
 
+    /** The forms the player's tree step opens; empty when the tree does not decide (not on a step, tree or setting off). */
+    static java.util.Set<String> branchForms(Player p) {
+        if (!enabled() || !SaiyanTreeConfig.enabled() || !SaiyanTreeConfig.get().formsByBranch) return java.util.Set.of();
+        ResourceLocation race = current(p);
+        return saiyan(race) ? SaiyanTree.forms(race.getPath()) : java.util.Set.of();
+    }
+
     private static boolean saiyan(ResourceLocation race) { return race != null && SaiyanTree.isSaiyanRace(race.toString()); }
 
     /** {@link SaiyanManager#setSaiyan} changed the flag: the race follows. */

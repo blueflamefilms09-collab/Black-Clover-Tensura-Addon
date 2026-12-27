@@ -114,7 +114,7 @@ final class SaiyanFormEngine {
             msg(p, "form_locked", f, true);
             return false;
         }
-        if (f.goku() && !GokuAbilities.isGoku(s)) {
+        if (f.goku() && !GokuAbilities.isGoku(s) && !SaiyanRaceLink.branchForms(p).contains(f.id())) {
             msg(p, "form_goku", f, true);
             return false;
         }
@@ -225,8 +225,9 @@ final class SaiyanFormEngine {
     /** Every five seconds: forms whose conditions are all met become the Saiyan's for good. */
     static void unlockCheck(ServerPlayer p, SaiyanState s, SaiyanManager.Run r) {
         SaiyanForms.Progress pr = s.progress();
+        java.util.Set<String> branch = SaiyanRaceLink.branchForms(p);
         for (SaiyanForms.Form f : SaiyanForms.ALL) {
-            if (s.unlocked.contains(f.id()) || !SaiyanForms.meets(f, SaiyanConfig.formMinBp(f), pr)) continue;
+            if (s.unlocked.contains(f.id()) || !SaiyanTree.unlocks(branch, f.id(), GokuAbilities.isGoku(s), SaiyanForms.meets(f, SaiyanConfig.formMinBp(f), pr))) continue;
             if (s.unlock(f.id())) {
                 r.dirty = true;
                 msg(p, "form_unlocked", f, false);

@@ -220,9 +220,12 @@ public final class SaiyanCommands {
         SaiyanForms.Progress pr = s.progress();
         SaiyanManager.Run r = SaiyanManager.runOf(p);
         StringBuilder sb = new StringBuilder("Forms (Base is always yours; active: " + (r.form.isEmpty() ? "Base" : r.form) + ", selected: " + (s.selectedForm.isEmpty() ? "none" : s.selectedForm) + ")");
+        java.util.Set<String> branch = SaiyanRaceLink.branchForms(p);
         for (SaiyanForms.Form f : SaiyanForms.ALL) {
             sb.append("\n ").append(f.id()).append(" - ");
             if (s.unlocked.contains(f.id())) sb.append("unlocked, mastery ").append(pct(s.mastery(f.id()))).append("%");
+            else if (!SaiyanTree.unlocks(branch, f.id(), GokuAbilities.isGoku(s), true)) sb.append("locked: not on your branch of the Saiyan tree");
+            else if (branch.contains(f.id())) sb.append("yours in a moment");
             else sb.append("locked: ").append(String.join(", ", SaiyanForms.missing(f, SaiyanConfig.formMinBp(f), pr)));
         }
         return say(c, sb.toString());

@@ -134,3 +134,8 @@ Icons: repainted after the owner rejected the first set: one own look per Saiyan
 Cost: 13 skill lookups per hit by or on a Saiyan; no tick work, no packets.
 Not checked in a game: that Tensura removes the old branch's skills on a race change.
 TO DO: skills you press; forms by branch; old stages; branch change.
+
+## Slice 3d: forms by branch
+CHANGED: the tree step opens forms (`SaiyanTree.forms`), at once and kept along the branch; God, Blue, Ultra Instinct no longer need the Son Goku Ultimate there. Other branches stay locked for new unlocks; unlocked forms stay. Son Goku holders can still earn any form the old way. `formsByBranch = false` in `saiyan_races.toml` restores the old rules. Admin: `/saiyan tree set`, `/saiyan forms`.
+Cost: one race lookup per 5 s unlock check and per form entry. Not seen in a game.
+TO DO: new forms (Legendary, Legendary Full Power, Ultra Ego, Ultimate, Beast) with their looks; skills you press; old stages; branch change.

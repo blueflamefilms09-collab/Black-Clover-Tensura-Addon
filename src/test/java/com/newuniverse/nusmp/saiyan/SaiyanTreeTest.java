@@ -34,6 +34,19 @@ class SaiyanTreeTest {
         for (SaiyanTree.Deed d : SaiyanTree.Deed.values()) assertTrue(lang.contains("\"" + d.lang() + "\""), d.name());
     }
     @Test
+    void formsFollowTheBranch() {
+        var ids = SaiyanForms.ALL.stream().map(SaiyanForms.Form::id).collect(java.util.stream.Collectors.toSet());
+        for (var n : SaiyanTree.ALL) assertTrue(ids.containsAll(SaiyanTree.forms(n.id())), n.id());
+        assertTrue(SaiyanTree.forms("ultra_ego_saiyan").contains("super_saiyan_blue"));
+        assertTrue(!SaiyanTree.forms("primal_king").contains("super_saiyan_blue"));
+        var elite = SaiyanTree.forms("elite_saiyan");
+        assertTrue(SaiyanTree.unlocks(elite, "super_saiyan", false, false));
+        assertTrue(!SaiyanTree.unlocks(elite, "super_saiyan_4", false, true));
+        assertTrue(SaiyanTree.unlocks(elite, "super_saiyan_4", true, true));                  // Son Goku keeps the old way
+        assertTrue(SaiyanTree.unlocks(java.util.Set.of(), "super_saiyan", false, true));      // no branch: the old way
+    }
+
+    @Test
     void raceSkillsChangeDamage() {
         var none = java.util.Set.<String>of();
         assertEquals(1.0, SaiyanTraits.dealt(none, 0.1, true, true, 9999), 1e-9);

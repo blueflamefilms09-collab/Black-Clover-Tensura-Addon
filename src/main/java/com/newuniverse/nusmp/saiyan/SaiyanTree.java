@@ -1,6 +1,9 @@
 package com.newuniverse.nusmp.saiyan;
 
 import java.util.List;
+import java.util.Set;
+import java.util.Map;
+import java.util.LinkedHashSet;
 
 /**
  * The Saiyan race tree the owner approved (docs/owner/handoff/dragonball_race_tree.md). Pure: no game type, unit-tested. Every node is a real Tensura race with id {@code anime_multiverse:<id>};
@@ -71,6 +74,31 @@ public final class SaiyanTree {
     public static Entry entry(boolean already, boolean humansOnly, boolean link, String race) {
         if (already) return Entry.ALREADY;
         return humansOnly && link && !"tensura:human".equals(race) ? Entry.NOT_HUMAN : Entry.OK;
+    }
+
+    private static final Map<String, List<String>> OPENS = Map.of(
+            "saiyan", List.of("kaioken", "false_super_saiyan"),
+            "elite_saiyan", List.of("super_saiyan"),
+            "super_saiyan_blood", List.of("super_saiyan_full_power", "super_saiyan_2", "super_saiyan_3"),
+            "primal_saiyan", List.of("super_saiyan_4"),
+            "primal_king", List.of("super_full_power_super_saiyan_4", "super_saiyan_4_limit_breaker"),
+            "divine_saiyan", List.of("super_saiyan_god", "super_saiyan_blue", "perfected_super_saiyan_blue", "super_saiyan_blue_kaioken"),
+            "ultra_instinct_saiyan", List.of("ultra_instinct_sign", "perfected_ultra_instinct", "true_ultra_instinct"),
+            "half_saiyan", List.of("super_saiyan", "super_saiyan_2"));
+
+    /** The forms this step and the ones before it on its branch open; empty for an unknown step. */
+    public static Set<String> forms(String id) {
+        Set<String> out = new LinkedHashSet<>();
+        for (Node n = of(id); n != null; n = of(n.parent())) out.addAll(OPENS.getOrDefault(n.id(), List.of()));
+        return out;
+    }
+
+    /**
+     * Whether a form becomes the Saiyan's. An empty {@code branch} (no tree step, or the setting off) is the old way: its requirements ({@code meets}). On a branch the step's forms come at once
+     * and no others, except that a Son Goku Ultimate holder can still earn any form the old way.
+     */
+    public static boolean unlocks(Set<String> branch, String form, boolean goku, boolean meets) {
+        return branch.contains(form) || (branch.isEmpty() || goku) && meets;
     }
 
     public static List<Node> next(String id) { return ALL.stream().filter(n -> n.parent().equals(id)).toList(); }
