@@ -624,3 +624,7 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - COST: most faces first / next / rest: Ice 1281/675/555, Plant 2178/986/826, Steel 2088/1264/976, Smoke 1824/944/784, Snow 2268/1198/982; the rings at most 400. No new entity, no new packet; Frozen Ground sends 1 packet instead of 5, the Frost Crystal 3 instead of 10.
 - ADMIN: `/anime_multiverse vfx steel_fx1|steel_fx2|steel_fx3` (and ice, plant, smoke, snow), `/anime_multiverse grimoire show <player> <magic> <page>`. Self-test `magic.element_flow` casts 30 spells of ten magics.
 - NOT DONE: no sounds of their own; ivy blocks, snow golem, smoke clones and the healing flower prop are the older models.
+
+## Status 2026-12-27 (paused: the main chat passed on the owner's "tell them to pause for now")
+- DONE: slices 1 to 47 are pushed. HALF DONE: slice 47 (bfee78cd3) has only been checked by the local tests; its build, server test and game pictures were still running and nobody has looked at them.
+- NEXT: read those results, look at every picture, fix, then the next five magics. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava.
