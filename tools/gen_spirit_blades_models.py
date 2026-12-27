@@ -34,7 +34,7 @@ from new197_legend import glow_parts, fuller_pair                          # noq
 REPO = os.path.abspath(os.path.join(_TOOLS, ".."))
 GAME_ASSETS = os.path.join(REPO, "src", "main", "resources", "assets", "anime_multiverse")
 SWORD_ID = "spirit_of_zephyr"
-BOW_ID = "spirit_of_boreas"
+BOW_ID = "spirit_of_euros"      # it was called spirit_of_boreas until the halberd (tools/weaponkit/clover.py, boreas) took that name
 
 MINT = (150, 238, 204)
 PALE = (232, 255, 244)

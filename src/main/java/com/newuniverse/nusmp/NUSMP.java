@@ -263,6 +263,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.summon.grimoire.GrimoireKey.init(modEventBus);                                   // the Summoner grimoire key (B)
             com.newuniverse.nusmp.client.grimoire.GrimoireShelfClient.init(modEventBus);
             com.newuniverse.nusmp.client.grimoire.GrimoireFloatClient.init();
+            com.newuniverse.nusmp.client.grimoire.GrimoireDistance.init(modEventBus);
             com.newuniverse.nusmp.client.mode.ModeArmorClient.init(modEventBus);
             com.newuniverse.nusmp.client.mode.ModeArmorWindV2Config.init(modEventBus, modContainer);                           // Wind Spirit Dive overlay v2 (Yuno): anime_multiverse/modearmor-client.toml (modeArmor.windLook = V2 | CLASSIC)
             com.newuniverse.nusmp.vfx.client.WindMcConfig.init(modEventBus, modContainer);                                      // Wind pixel look (Slash, Emperor, Gale / Gust Lane, Ring): anime_multiverse/wind-mc-client.toml (vfx.element.wind = MC_C | V1)

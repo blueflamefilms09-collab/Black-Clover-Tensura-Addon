@@ -1401,16 +1401,16 @@
  },
  "vassal_hammer": {
   "tp_left": {
-   "arm": 0.248,
+   "arm": 0.246,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.034
+   "float": 0.031
   },
   "tp_right": {
-   "arm": 0.248,
+   "arm": 0.246,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.034
+   "float": 0.031
   }
  },
  "vassal_harpoon": {

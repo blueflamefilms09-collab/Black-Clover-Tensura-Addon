@@ -248,7 +248,7 @@ def class_rows():
     if re.search(r'^    "%s": "[^"]*",' % ID, text, re.M):
         text = re.sub(r'^    "%s": "[^"]*",' % ID, row, text, flags=re.M)
     else:
-        text = re.sub(r'(^    "spirit_of_boreas": "bow",)', lambda mt: mt.group(1) + "\n" + row, text, count=1, flags=re.M)
+        text = re.sub(r'(^    "spirit_of_euros": "bow",)', lambda mt: mt.group(1) + "\n" + row, text, count=1, flags=re.M)
     open(game, "w", encoding="utf-8", newline="").write(text)
     tools = os.path.join(ROOT, "tools", "relics", "weapon_classes.json")
     text = open(tools, encoding="utf-8", newline="").read()
@@ -256,7 +256,7 @@ def class_rows():
     if '"%s": {' % ID in text:
         text = re.sub(r'    "%s": \{\s*"class": "[^"]*"\s*\},' % ID, lambda mt: block, text)
     else:
-        text = re.sub(r'(    "spirit_of_boreas": \{\s*"class": "bow"\s*\},)', lambda mt: mt.group(1) + "\n" + block, text, count=1)
+        text = re.sub(r'(    "spirit_of_euros": \{\s*"class": "bow"\s*\},)', lambda mt: mt.group(1) + "\n" + block, text, count=1)
     open(tools, "w", encoding="utf-8", newline="").write(text)
 
 

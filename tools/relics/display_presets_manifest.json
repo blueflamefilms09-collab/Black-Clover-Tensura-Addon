@@ -2079,6 +2079,11 @@
     {
       "id": "spirit_of_boreas",
       "action": "keep",
+      "length_blocks": 4.164
+    },
+    {
+      "id": "spirit_of_euros",
+      "action": "keep",
       "length_blocks": 0.831
     },
     {

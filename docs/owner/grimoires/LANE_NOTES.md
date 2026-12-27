@@ -54,6 +54,7 @@ Asked for by the owner on 2026-12-24.
 - **NEW:** the air round a book goes by rank and never covers it (a test checks that). Three leaves: three faint stars, open book only. Four-leaf rank (four-leaf, two spades, two hearts, five-sided diamond, legend):
   eight circling stars open, four at the hip. Five-leaf rank (five-leaf, three spades, black magic): a wreath of dark smoke. Stars wear three tones of the magic's own colour and use the star of the Shishou weapon.
 - **NEW:** client setting `visual.openGrimoireSize` (0.25 to 1.0, default 0.5): the open book is half as big. 1.0 = the size of slice 2. The book at the hip keeps its size. **7.57.1 (owner: "tiny"): the setting is now `visual.grimoireOpenSize`, default 1.0 = the normal size.**
+  2026-12-26 (owner: "they are tiny, fix them back to the normal size"): replaced by `visual.grimoireOpenSize` (0.25 to 1.5, default 1.0 = the original size); the new name so that saved files with 0.5 do not keep the books small.
 - **REPLACED:** the spell circle behind every open book: only sealing, time and curse-warding magic keep it. The magic signs that drifted out of the open pages: now the stars. The five-leaf emblem: five separate leaves
   on pale ground. The stems of the three-, four- and five-leaf emblems now grow out of the leaves.
 - **KEPT:** page turning, opening and closing, Julius's drum, the named characters' books as they were drawn, Time Magic effects.

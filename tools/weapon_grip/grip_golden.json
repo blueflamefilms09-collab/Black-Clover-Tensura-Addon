@@ -473,10 +473,10 @@
  },
  "buster_sword": {
   "class": "greatsword",
-  "fraction": 0.082,
+  "fraction": 0.088,
   "source": "gripxyz",
   "x": -0.003,
-  "y": 13.645,
+  "y": 14.159,
   "z": -0.0
  },
  "butcher_cleaver": {
@@ -1644,7 +1644,7 @@
   "fraction": 0.19,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -40.8,
+  "y": -39.585,
   "z": 0.0
  },
  "dragon_force_twin_fangs": {
@@ -1857,10 +1857,10 @@
  },
  "familia_smiths_mace": {
   "class": "hammer",
-  "fraction": 0.2,
+  "fraction": 0.219,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 12.173,
+  "y": 21.413,
   "z": 0.0
  },
  "flamecutter": {
@@ -3017,10 +3017,10 @@
  },
  "mjolnir": {
   "class": "hammer",
-  "fraction": 0.278,
+  "fraction": 0.331,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 5.788,
+  "y": 16.635,
   "z": 0.0
  },
  "monolith_shield": {
@@ -3356,7 +3356,7 @@
   "fraction": 0.215,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 27.282,
+  "y": 32.841,
   "z": 0.0
  },
  "sanguine_regalia": {
@@ -3616,6 +3616,14 @@
   "z": 0.0
  },
  "spirit_of_boreas": {
+  "class": "glaive",
+  "fraction": 0.361,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 82.453,
+  "z": 0.0
+ },
+ "spirit_of_euros": {
   "class": "bow",
   "fraction": 0.477,
   "source": "gripxyz",
@@ -3623,7 +3631,7 @@
   "y": -2.728,
   "z": 0.266
  },
- "spirit_of_boreas_pull1": {
+ "spirit_of_euros_pull1": {
   "class": "bow",
   "fraction": 0.477,
   "source": "gripxyz",
@@ -3631,7 +3639,7 @@
   "y": -2.728,
   "z": 0.266
  },
- "spirit_of_boreas_pull2": {
+ "spirit_of_euros_pull2": {
   "class": "bow",
   "fraction": 0.477,
   "source": "gripxyz",
@@ -3639,7 +3647,7 @@
   "y": -2.728,
   "z": 0.266
  },
- "spirit_of_boreas_pull3": {
+ "spirit_of_euros_pull3": {
   "class": "bow",
   "fraction": 0.477,
   "source": "gripxyz",
@@ -3753,10 +3761,10 @@
  },
  "starsplitter_hammer": {
   "class": "hammer",
-  "fraction": 0.221,
+  "fraction": 0.232,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 39.677,
+  "y": 18.957,
   "z": 0.0
  },
  "stegosaurus_greatsword": {
@@ -3913,10 +3921,10 @@
  },
  "the_legacy": {
   "class": "hammer",
-  "fraction": 0.209,
+  "fraction": 0.21,
   "source": "gripxyz",
   "x": 0.032,
-  "y": 25.956,
+  "y": 14.684,
   "z": -0.036
  },
  "the_librarians_maul": {
@@ -3924,7 +3932,7 @@
   "fraction": 0.196,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 30.33,
+  "y": 30.392,
   "z": 0.0
  },
  "the_lumberjack": {
@@ -4068,7 +4076,7 @@
   "fraction": 0.234,
   "source": "gripxyz",
   "x": 0.726,
-  "y": 15.383,
+  "y": 16.643,
   "z": 0.21
  },
  "timekeepers_bulwark": {
@@ -5660,7 +5668,7 @@
   "fraction": 0.226,
   "source": "gripxyz",
   "x": -1.016,
-  "y": 27.288,
+  "y": 27.019,
   "z": -1.998
  },
  "vassal_axe": {
@@ -5868,7 +5876,7 @@
   "fraction": 0.217,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 34.593,
+  "y": 36.777,
   "z": 0.0
  },
  "vassal_harpoon": {
@@ -6497,18 +6505,18 @@
  },
  "vu/starsplitter_hammer": {
   "class": "hammer",
-  "fraction": 0.25,
+  "fraction": 0.232,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 45.135,
+  "y": 18.957,
   "z": 0.0
  },
  "vu/starsplitter_hammer_lod": {
   "class": "hammer",
-  "fraction": 0.264,
+  "fraction": 0.204,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 45.135,
+  "y": 18.957,
   "z": 0.0
  },
  "vu/sword_of_the_first_dawn": {

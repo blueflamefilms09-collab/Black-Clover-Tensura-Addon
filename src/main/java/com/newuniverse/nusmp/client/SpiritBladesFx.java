@@ -29,7 +29,7 @@ public final class SpiritBladesFx {
     private static final float[] LEAF_OUT = new float[SpiritBladesFxMath.FIELDS];
 
     /** Is this item (by registry path) one of the two blades, and are the leaves on? */
-    public static boolean applies(String id) { return ON && ("spirit_of_zephyr".equals(id) || "spirit_of_boreas".equals(id)); }
+    public static boolean applies(String id) { return ON && ("spirit_of_zephyr".equals(id) || "spirit_of_boreas".equals(id) || "spirit_of_euros".equals(id)); }
 
     /** The leaves, after the main glow. {@code pose} is the pose the body was drawn with (mesh space). */
     public static void extras(PoseStack pose, MultiBufferSource buffers, WeaponRenderer.Mesh mesh, float time) {
