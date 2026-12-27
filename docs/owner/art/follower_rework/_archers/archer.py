@@ -1,4 +1,4 @@
-"""How the three archer followers hold, aim and shoot their bows. bake_fx.py takes the poses of their moves from here (move), and
+"""How the archer followers with a bow hold, aim and shoot their bows. bake_fx.py takes the poses of their moves from here (move), and
   python3 -B archer.py <card> [out folder]     writes <card>_shoot.fx.gz, the shot of the everyday attack (the game starts it when a hit lands)
 World: blocks or pixels, follower at 0 0 0, foe along +z, its right hand at -x. "root" turns the whole follower about y (its right shoulder goes towards the foe), the rest are limb angles [forward, outward, twist] of _tool/preview.py.
 Three things meet in one point: the middle of the bow, the middle of the fist and the line of the arrow. The arrow line is given (straight at the target), aim() finds the two arms and the turn of the body that belong to it."""
@@ -11,7 +11,9 @@ V = lambda *a: np.array(a, float); unit = lambda v: v / max(1e-9, np.linalg.norm
 # spec file, slim arms, degrees the bow leans over when it is aimed, how far the arrow passes beside the middle of the body and above the shoulders (pixels), colours of the shot
 CARDS = {"heavenpiercer": ("source/after.json", False, 26, 6.6, 1.6, (0xFFFFD66E, 0xFFFFAA32, 0xFFFFFCE6)),
          "void_fletcher": ("after.json", True, 26, 7.3, 1.6, (0xFFD696FF, 0xFF9650FF, 0xFFFAF0FF)),
-         "veil_empress": ("source/after.json", True, 24, 6.4, 1.4, (0xFFFF96C4, 0xFFFF69A5, 0xFFFFF0F6))}
+         "veil_empress": ("source/after.json", True, 24, 6.4, 1.4, (0xFFFF96C4, 0xFFFF69A5, 0xFFFFF0F6)),
+         "thornbow": ("source/after.json", True, 0, 7., 1.5, (0xFFA9D2FF, 0xFF5A9BE8, 0xFFF2F8FF)),
+         "nightfall_huntress": ("source/after.json", True, 0, 7.6, 1.4, (0xFFFFE49A, 0xFFD3B264, 0xFFFFFAE4))}
 STRING, FULL = 8., 30.                                                       # mesh units from the grip to the string: at rest, fully drawn (make_bows.py)
 LIMBS = ("arm_r", "arm_l", "leg_r", "leg_l", "head", "body"); S = np.diag((1., -1., -1.))
 def rot(ax, d): c, s = math.cos(math.radians(d)), math.sin(math.radians(d)); i, j = [(1, 2), (2, 0), (0, 1)][ax]; R = np.eye(3); R[i, i] = R[j, j] = c; R[i, j], R[j, i] = -s, s; return R
@@ -65,7 +67,7 @@ class Archer:
         limbs = {"arm_r": bow, "arm_l": q["left"], "head": q["head"] + V(1.5 * kick, 0, 0), "leg_r": q["legs"][0], "leg_l": q["legs"][1], "body": self.rest["body"]}
         return {n: [float(x) for x in v] for n, v in limbs.items()}, {"weapon": e, "root": (0., float(turn), 0.), "draw": (float(f), float(arrow), 0.)}
     # ------------------------------------------------ the shot
-    fetch = property(lambda self: {"heavenpiercer": V(168, 26, 0), "void_fletcher": V(196, 14, 0), "veil_empress": V(26, 62, 0)}[self.card])      # where the free hand gets the next arrow: light out of the sky, one of the arrows that float at her shoulder, petals swept up from her side
+    fetch = property(lambda self: {"heavenpiercer": V(168, 26, 0), "void_fletcher": V(196, 14, 0), "veil_empress": V(26, 62, 0), "thornbow": V(-52, 30, 0), "nightfall_huntress": V(150, 48, 0)}[self.card])      # where the free hand gets the next arrow: light out of the sky, one of the arrows that float at her shoulder, petals swept up from her side, the quiver low on the back, the ring of the eclipse behind the shoulders
     def shoot(self, t):
         t = float(t); ease_, lower = smooth((t - 34) / 5), smooth((t - 39) / 9)                                # no new shot: let the string down, then lower the bow
         g = 1 - smooth((t - 4) / 9) if t < 14 else smooth((t - 15.5) / 10.5) * (1 - ease_)                     # how far arms and body stand in the full draw
