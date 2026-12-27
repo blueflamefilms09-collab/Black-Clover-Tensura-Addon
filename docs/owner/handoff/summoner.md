@@ -247,3 +247,8 @@ NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/T
 - Owner asked (voice/text): new icons for Summoner, Summoner of Beginnings and all party skills, and party effects at the gacha follower / new grimoire quality.
 - Icons: applied (owner: "Use icons, start Cecile"). `python tools/party/gen_icons.py --apply` regenerates them.
 - Effects: Cecile done (`python -B tools/party/gen_fx.py`, preview docs/previews/party_fx_cecile.png, server setting partyMagic=false for the old ones). New: VfxShape.PARTY_FX, skill/PartyFx, party_fx/*. Cost: one packet a cast, at most 444 faces, follower layer caps. Next: Dogora.
+
+## Paused (2026-12-27, owner, relayed by the main chat)
+- Done: Cecile's kit, 32 new icons (owner approved), Cecile's new effects, party screenshot scene. Code to merge: 33906c999.
+- Half done: screenshot retake of Cecile's effects (camera too close: meteors and fire/ice bolts fall outside the picture; use `hideGui`, stand farther back, later shot for meteors).
+- Next: that retake, then Dogora's effects, then the other friends.
