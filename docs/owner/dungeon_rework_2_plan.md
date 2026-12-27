@@ -59,7 +59,7 @@ Every group gets its own body, armour, weapon and idle movement, and fights by r
 Every step is a release of its own that can be played.
 
 1. One road: merge Holy and Abyssal, carry over progress, key on every floor. **(built in 7.64.0, setting `floors.oneRoad`)**
-2. Forks with safe, hard and cursed paths, their signs, loot and penalties.
+2. Forks with safe, hard and cursed paths, their signs, loot and penalties. **(built in 7.67.0, setting `noSkipping.paths`, see `docs/labyrinth/paths.md`; not in it: the extra puzzle of a hard path, the time-limit curse, a relic chance)**
 3. Hidden clues for the five old puzzles, then the first five new kinds.
 4. Monster group 1 (pictures first), then groups 2 to 4.
 5. The other five new puzzle kinds and the escape rooms.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.67.0: safe, hard and cursed paths in the dungeon
+
+- **NEW:** at the stairs of a floor you choose how to go on. Click a line in the chat, or wait 15 seconds for the safe path. The paths meet again at every boss floor.
+  - **Safe:** the next floor as before.
+  - **Hard:** an elite leads every squad, and each chest you open rolls once more for gear. Until the next boss floor is behind you, all healing is 25 % weaker.
+  - **Cursed** (1 floor in 4, 1 in 2 on Hell or Heaven): an elite leads every squad, and each chest rolls twice more and as a treasure chest. Until the next boss floor is behind you, you carry one curse, named before you choose: wounds do not close by themselves, magicules come back half as fast, or monsters notice you from further away.
+- **NEW:** two advancements, The Long Way Down and Signed in Blood.
+- **KEPT:** every monster, chest and number of the safe path. The old way: `noSkipping.paths = false` in `labyrinth-mega-depth-server.toml` (`pathWeakerHealing` and `pathWatchedRange` are there too).
+- **ADMIN:** `/multiverse mega path status|clear <player>`, `/multiverse mega path set <player> safe|hard|cursed [wounds|drained|watched]`.
+- **COST:** no new monsters, entities or packets; two small reads a second a player in the dungeon, and one line a second for a player standing on the stairs.
+- **NOT IN IT YET:** the extra puzzle of a hard path, relics from cursed chests, and a screen of its own for the choice.
+
 ## 7.66.0: living avatars, new Djinn weapons and armours, Cecile's own kit
 
 - **NEW:** avatars live by themselves like players. They have a mind, needs, a personality, a home, a job, potions, enchanting and trips to the Nether, and they can hold a grudge that ends in hunting their maker. Three advancements. Seven effects of their own.
