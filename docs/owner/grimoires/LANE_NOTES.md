@@ -369,3 +369,13 @@ Owner, after the old / new sheets and the film (typed), to "Should the five new 
 - **Shared:** the wet body of Mud moved from `MudFlow` to `FlowWet`, Blood uses it too; Mud looks the same.
 - **Cost, faces (first / next / rest):** Ash 2148 / 827 / 527, Barrier 936 / 724 / 306, Beast 2023 / 1295 / 977, Blood 2220 / 1000 / 898, Bone 2297 / 947 / 497. Hard cap 2600.
 - **After the yes:** rows 20 to 24 in `FlowTrios`, the five layers, own colours only (Vanica, Zenon, Vetto and the relics decide by colour), worn uses (Ash circle, Barrier Armour, Rhino Shield), the ground under Ash and Bone, `TrioShots`.
+
+## Slice 26: the effects of all magics, group 6 (Air, Black Oil, Body, Briar, Bronze), DRAFTS, NOT SWITCHED ON (2026-12-27)
+
+- **NEW, drawn, no caller yet:** `AirFlow`, `BlackOilFlow`, `BodyFlow`, `BriarFlow`, `BronzeFlow`; old next to new: `previews/slice26_*.jpg`.
+  Air: a pressed bullet with bow waves, a clear dome with scarves of wind, a ball that bursts into curls. Black Oil: a magenta drop bound in tar, a pool with a rim of tar and floating candle flames, pillars of tar. Body: a fist on an arm of
+  muscle, a beating cable of muscle with heat and steam, fists to all sides. Briar: a braided thorn whip with a blue rose that winds round the target, a hedge of looping briars, the Corpse-Hunting Briar Tree. Bronze: the spiked cannonball,
+  shields out of molten seams with three running lizards, the shooting star with wings of bronze feathers.
+- **Cost, faces (first / next / rest):** Air 1776 / 546 / 470, Black Oil 2124 / 814 / 765, Body 2220 / 788 / 759, Briar 2203 / 528 / 522, Bronze 1688 / 683 / 628. Hard cap 2600. No entities, no packets, no new files in the jar but the classes.
+- **After the yes:** rows in `FlowTrios`, the five layers, own colours only, worn uses (`AirBook.castCircle`, the air armour, `BlackOilArts`, `BronzeArts`), the ground under Black Oil, Body and Briar, `TrioShots`.
+- **Repair (in the mod):** the puddle that is left of Mud's splash still flickered in the game: the splash's two skins came to lie at the same height. They keep a small gap now (`FlowWet.crown`). The Red Room was seen in the game: walls of red glass, clearly red.

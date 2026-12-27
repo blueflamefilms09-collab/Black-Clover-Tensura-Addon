@@ -47,10 +47,10 @@ final class FlowWet {
     static void crown(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float reach, float high, float e, int teeth, int salt, float left) {
         if (e <= 0 || e >= 1 || left < 0.04f) return;
         x += 0.04f * reach * nx; y += 0.04f * reach * ny; z += 0.04f * reach * nz;           // when it lies down again it lies on the ground, not in it
-        axes(nx, ny, nz); float ax = F[0], ay = F[1], az = F[2], bx = F[3], by = F[4], bz = F[5], cx = F[6], cy = F[7], cz = F[8], g = ease(e * 1.5f), up = high * sin(PI * clamp(e * 1.05f + 0.04f)) * 1.5f, open = 0.35f + 0.65f * g; int cols = m.some(teeth * 4, teeth * 2), rows = 5;
-        for (int side = 0; side < 2; side++) {
+        axes(nx, ny, nz); float ax = F[0], ay = F[1], az = F[2], bx = F[3], by = F[4], bz = F[5], cx = F[6], cy = F[7], cz = F[8], g = ease(e * 1.5f), up = high * sin(PI * clamp(e * 1.05f + 0.04f)) * 1.5f, open = 0.35f + 0.65f * g, flat = 0.05f * reach * (1 - clamp(up / high)); int cols = m.some(teeth * 4, teeth * 2), rows = 5;
+        for (int side = 0; side < 2; side++) {                                                 // lying flat, the two skins keep a gap ({@code flat}) or they tear each other
             for (int i = 0; i <= rows; i++) for (int k = 0; k <= cols; k++) {
-                float f = i / (float) rows, a = TAU * (k % cols) / cols, tooth = 0.5f + 0.5f * cos(a * teeth), wild = 0.75f + 0.25f * sin(a * 3 + salt), h = up * wild * (0.45f + 0.75f * tooth * tooth) * (f - 0.22f * f * f), o = reach * open * (0.42f + 0.58f * (float) Math.pow(f, 1.4f)) * (0.9f + 0.1f * wild) * (1 - (side == 0 ? 0 : 0.10f * (1 - f))), c = cos(a), d = sin(a), s = side == 0 ? 1 : -1, tilt = 0.9f * f - 0.3f, wave = -0.6f * sin(a * teeth) * f;
+                float f = i / (float) rows, a = TAU * (k % cols) / cols, tooth = 0.5f + 0.5f * cos(a * teeth), wild = 0.75f + 0.25f * sin(a * 3 + salt), h = up * wild * (0.45f + 0.75f * tooth * tooth) * (f - 0.22f * f * f) + side * flat, o = reach * open * (0.42f + 0.58f * (float) Math.pow(f, 1.4f)) * (0.9f + 0.1f * wild) * (1 - (side == 0 ? 0 : 0.10f * (1 - f))), c = cos(a), d = sin(a), s = side == 0 ? 1 : -1, tilt = 0.9f * f - 0.3f, wave = -0.6f * sin(a * teeth) * f;
                 float ox = bx * c + cx * d, oy = by * c + cy * d, oz = bz * c + cz * d, qx = cx * c - bx * d, qy = cy * c - by * d, qz = cz * c - bz * d, px = x + ox * o + ax * h, py = y + oy * o + ay * h, pz = z + oz * o + az * h;
                 m.node(px, py, pz, 0.4f, 0.4f, wet(m, px, py, pz, s * (ox - ax * tilt - qx * wave), s * (oy - ay * tilt - qy * wave) + 0.25f, s * (oz - az * tilt - qz * wave), left));
             }
