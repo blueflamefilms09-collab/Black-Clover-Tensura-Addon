@@ -55,7 +55,7 @@ public final class FollowerFx {
     public static List<Move> moves() { return MOVES; }
     public static Move of(String active) { return BY_ID.get(active); }
     /** The move a packet is about, or null when it names none (a newer server). */
-    public static Move move(VfxPayload p) { int i = (int) (p.seed() & 63); return i < MOVES.size() ? MOVES.get(i) : null; }
+    public static Move move(VfxPayload p) { if (p.shape() == VfxShape.PARTY_FX.ordinal()) return com.newuniverse.nusmp.skill.PartyFx.move(p.seed()); int i = (int) (p.seed() & 63); return i < MOVES.size() ? MOVES.get(i) : null; }
     /** The low bits of the id of mark {@code n}, 0 = none. */
     public static int mark(VfxPayload p, int n) { return n == 0 ? p.color() & MASK : (int) (p.seed() >>> 6 + (n - 1) * BITS) & MASK; }
     public static boolean is(Entity e, int mark) { return mark != 0 && (e.getId() & MASK) == mark; }

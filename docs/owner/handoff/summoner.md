@@ -237,3 +237,13 @@ PartyHeroSkill had no `nextMode`, so the mode wheel never left the first move (a
 ## Dogora's own kit (party plan, owner: "Build Dogora's kit")
 NEW: `DogoraKit`/`DogoraSkill` (4/6/8 moves, unlocks, 2/4/6 % cost, a look per move), `DogoraKitTest`, self-test `skill.dogora`, advancements `followers/summoner_dogora_peerless`/`_kagutsuchi`, setting `dogoraKit` (false = old shared moves). REPLACED (behind the setting): his shared template moves. KEPT: ids, passives.
 Simplified from the plan: Fighting Spirit is +20 % damage and no knockback (no damage-taken conversion); Kagutsuchi sets hit foes alight and turns fire into healing (no burning ground); Dual Axes adds a half-strength second hit on skill hits only. NOT built: 3D great axe and Kagutsuchi models, engravings, Better Combat file. Cost: one foe query per cast; buffs are one saved number each; up to 3 hits per foe per Unique hit with Dual Axes (16 foes cap). Admin: `/skilltest`, the setting. Not compiled locally, not played.
+
+## Cecile's own kit (party plan, owner: "continue")
+NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/Twin Meteor, Abyss, Element Bolt wheel; bolts 1 % cost, meteors 8 %), `CecileKitTest`, self-test `skill.cecile`, advancements `summoner_cecile_twin`/`_abyss`, setting `cecileKit`, screenshot scene `[shot-party]` (PartyShots, Cecile and Dogora). REPLACED (behind the setting): her template moves. Simplified: Great Meteor falls at once (no 3 s warning); Store Magic is the shared x3 (no standing still). NOT built: staff model, engraving. Effects use the mod's shared shapes, not the follower quality bar yet.
+
+## Cecile in the real game, icons and effects (2026-12-27)
+- All 37 Cecile and Dogora moves cast and hit in the client (docs/previews/ingame/party_cecile.jpg, party_dogora.jpg). Admin test: commit tokens `[clientshot] [shot-party]`.
+- Faint or near-invisible, to be rebuilt: Cecile Store Magic, Sharpened Mind; Dogora Berserk Heavy Blow, Peerless Slash, Fighting Spirit and Emperor Might, Formation Breaker, Molten Hide, Dual Axes.
+- Owner asked (voice/text): new icons for Summoner, Summoner of Beginnings and all party skills, and party effects at the gacha follower / new grimoire quality.
+- Icons: applied (owner: "Use icons, start Cecile"). `python tools/party/gen_icons.py --apply` regenerates them.
+- Effects: Cecile done (`python -B tools/party/gen_fx.py`, preview docs/previews/party_fx_cecile.png, server setting partyMagic=false for the old ones). New: VfxShape.PARTY_FX, skill/PartyFx, party_fx/*. Cost: one packet a cast, at most 444 faces, follower layer caps. Next: Dogora.

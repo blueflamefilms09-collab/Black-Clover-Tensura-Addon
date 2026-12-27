@@ -629,7 +629,9 @@ public enum VfxShape {
     // shapes these books borrowed and keeps the borrowed one in the seed for visual.flowingMagic = false. SAND_MAGIC and MIST_MAGIC stay for bosses, weapons and other skills.
     SAND_FX1, SAND_FX2, SAND_FX3, MIST_FX1, MIST_FX2, MIST_FX3, MAGMA_FX1, MAGMA_FX2, MAGMA_FX3, EXPLOSION_FX1, EXPLOSION_FX2, EXPLOSION_FX3, STORM_FX1, STORM_FX2, STORM_FX3,
     // ---- The seven effects of Creator of Avatars / God of Avatars (docs/owner/handoff/avatars.md), drawn by vfx.client.layer.AvatarFxLayer; sent with their bodies in AvatarPathNet.Show. Looks only.
-    AVATAR_FX;
+    AVATAR_FX,
+    // ---- party effects in the follower effects' format (skill.PartyFx, tools/party/gen_fx.py), drawn by FollowerFxLayer: the seed is the move. Looks only; server setting partyMagic.
+    PARTY_FX;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

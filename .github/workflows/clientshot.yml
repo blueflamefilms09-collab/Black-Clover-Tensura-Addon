@@ -110,6 +110,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-held]"* ]]; then export CLIENTSHOT_SCENE=held; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-tower]"* ]]; then export CLIENTSHOT_SCENE=tower; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat]"* ]]; then export CLIENTSHOT_SCENE=blackcat; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-party]"* ]]; then export CLIENTSHOT_SCENE=party; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-film]"* ]]; then export CLIENTSHOT_SCENE=blackcatfilm; LIMIT=45m; fi      # the awakening tick by tick, joined into films below
           LIMIT=20m
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-fang]"* ]]; then export CLIENTSHOT_SCENE=blackcatfang; LIMIT=30m; fi      # the Black Thunder Fang, the same way
