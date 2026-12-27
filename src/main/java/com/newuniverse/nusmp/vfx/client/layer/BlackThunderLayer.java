@@ -49,7 +49,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
     @Override public void onSpawn(VfxInstance inst) { ThunderFlow.spawn(inst); }
     @Override public int defaultColor(VfxShape shape) { return RIM; }
     /** The server lets these follow somebody for the new look; the older one stays where it began. */
-    private static boolean still(VfxShape s) { return s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_FANG; }
+    private static boolean still(VfxShape s) { return s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_ARC; }
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
@@ -69,7 +69,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
             case BLACK_THUNDER_BURST -> { if (age < BURST) burst(a, facing(inst, ctx, a, b), age, BURST, p, beat, inst.seed); }
             case BLACK_THUNDER_STEP -> { if (age < STEP) step(a, b, age, STEP, p, beat, inst.seed); }
             case BLACK_THUNDER_FANG -> { if (age < FANG) fang(a, b, age, FANG, p, beat, inst.seed); }
-            case BLACK_THUNDER_ARC -> arc(a, b, age, inst.duration, p, beat, inst.seed);
+            case BLACK_THUNDER_ARC -> { float until = p > 1.5f ? 10 : 8; if (age < until) arc(a, b, age, until, p, beat, inst.seed); }
             case CAT_REFLEX -> reflex(a, b, age, inst.duration, p, inst.seed);
             case CAT_SHADOW_PROWL -> prowl(a, facing(inst, ctx, a, b), age, inst.duration, p, inst.seed);
             case CAT_PREDATOR_MARK -> mark(a, age, inst.duration, p);

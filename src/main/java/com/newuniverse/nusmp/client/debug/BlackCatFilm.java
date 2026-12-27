@@ -13,12 +13,12 @@ import net.minecraft.world.entity.player.Player;
 
 import java.io.File;
 
-/** The Black Thunder Awakening (commit token [shot-blackcat-film]) the Black Thunder Fang ([shot-blackcat-fang]) or the Blackbolt Step ([shot-blackcat-step]) in the real game, every tick a picture in clientshot/film/NAME; the workflow joins them into videos. The game runs at 4 ticks a second meanwhile. CI only, client only. */
+/** The Black Thunder Awakening (commit token [shot-blackcat-film]) the Black Thunder Fang ([shot-blackcat-fang]) the Blackbolt Step ([shot-blackcat-step]) or the jumping lightning ([shot-blackcat-pounce]) in the real game, every tick a picture in clientshot/film/NAME; the workflow joins them into videos. The game runs at 4 ticks a second meanwhile. CI only, client only. */
 final class BlackCatFilm {
     private BlackCatFilm() {}
 
     /** name; time of the day; the camera beside the player (left, up, ahead), or "own" eyes; commands first, separated by a bar. */
-    private static final boolean BITE = "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")), DASH = "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE"));
+    private static final boolean BITE = "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")), DASH = "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")), JUMP = "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")), FIGHT = BITE || DASH || JUMP;
     private static final String FOE = "summon minecraft:%s ~ ~ ~3 {NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:[\"shot\"],attributes:[{id:\"minecraft:generic.max_health\",base:500}],Health:500f}";
     private static final String[][] FANG = {
             {"1_fang_own_eyes", "noon", "own", foe("husk")},
@@ -39,14 +39,24 @@ final class BlackCatFilm {
             {"6_step_to_a_wall_own_eyes", "noon", "own", "fill ~-3 ~ ~4 ~3 ~ ~12 minecraft:air", "fill ~-4 ~ ~6 ~4 ~4 ~6 minecraft:smooth_stone"},
             {"7_step_in_the_air", "noon", "9 3 -1", "fill ~-4 ~ ~6 ~4 ~4 ~6 minecraft:air", "tp @s ~ ~4 ~ 0 -25"},
             {"8_step_older_look", "noon", "8 3 0.5", foe("husk", "~0.75 ~ ~4.2"), foe("husk", "~-0.85 ~ ~6")}};
-    private static final String[][] CLIPS = DASH ? DASHES : BITE ? FANG : new String[][]{
+    private static final String SWORD = "item replace entity @s weapon.mainhand with anime_multiverse:shishou", RESET = "multiverse shishou reset", TWO = "~ ~ ~2.2";      // a sword from a command becomes the player's own when the world has none
+    private static final String[][] JUMPS = {
+            {"1_jump_side_noon", "noon", "5 2 0", foe("husk", TWO), foe("husk", "~0.3 ~ ~4.9")},
+            {"2_jump_own_eyes", "noon", "own", foe("husk", TWO), foe("husk", "~2.2 ~ ~3.6")},
+            {"3_sword_three_jumps_noon", "noon", "4.5 3.4 5", RESET, SWORD, foe("husk", TWO), foe("husk", "~2.6 ~ ~3.4"), foe("husk", "~-2.6 ~ ~3.6"), foe("spider", "~0.3 ~ ~5.6")},
+            {"4_sword_three_jumps_night", "midnight", "-3.2 3 -3.5", RESET, SWORD, foe("husk", TWO), foe("husk", "~2.6 ~ ~3.4"), foe("husk", "~-2.6 ~ ~3.6"), foe("husk", "~0.3 ~ ~5.6")},
+            {"5_storm_charge_let_go", "noon", "4.5 2 -0.5", foe("husk", "~ ~ ~2.8")},
+            {"6_storm_charge_own_eyes", "noon", "own", foe("husk", "~ ~ ~2.8")},
+            {"7_jump_to_a_ravager", "noon", "6.5 3 0", foe("husk", TWO), foe("ravager", "~ ~ ~5")},
+            {"8_jump_older_look", "noon", "5 2 0", foe("husk", TWO), foe("husk", "~0.3 ~ ~4.9")}};
+    private static final String[][] CLIPS = JUMP ? JUMPS : DASH ? DASHES : BITE ? FANG : new String[][]{
             {"1_front_noon", "noon", "5.5 3.2 11"},
             {"2_behind_dusk", "13000", "4.5 3.4 -10"},
             {"3_own_eyes_noon", "noon", "own"},
             {"4_front_night", "midnight", "-5.5 3 11"},
             {"5_low_ceiling", "noon", "4 1.8 7", "fill ~-9 ~3 ~-9 ~9 ~3 ~14 minecraft:smooth_stone"},
             {"6_older_look", "noon", "5.5 3.2 11", "fill ~-9 ~3 ~-9 ~9 ~3 ~14 minecraft:air"}};
-    private static final int BEFORE = 4, TICKS = DASH ? 56 : 116;
+    private static final int BEFORE = 4, TICKS = DASH || JUMP ? 56 : 116;
     private static int clip, t = -2;
     private static net.minecraft.world.phys.Vec3 stood;
 
@@ -58,6 +68,15 @@ final class BlackCatFilm {
         ClientShot.onServer(mc, p, sp -> SkillAPI.getSkillsFrom(sp).getSkill(BlackCatSkills.BLACK_THUNDER.getId()).ifPresentOrElse(i -> BlackCatAwakening.press(sp, i, mode), () -> ClientShot.say("blackcatfilm: the player does NOT have the skill")));
     }
 
+    /** A real blow at the nearest foe. The first one of a clip lets the Storm Charges go. */
+    private static void blow(Minecraft mc, Player p) {
+        ClientShot.onServer(mc, p, sp -> sp.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, sp.getBoundingBox().inflate(4), m -> m.getTags().contains("shot")).stream().min(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(sp))).ifPresentOrElse(m -> {
+            sp.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
+            sp.attack(m);
+            ClientShot.say("blackcatfilm: blow with " + sp.getMainHandItem() + (com.newuniverse.nusmp.shishou.ShishouService.holding(sp) ? " (bonded)" : "") + ", hurt " + sp.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, sp.getBoundingBox().inflate(9), x -> x.hurtTime > 0).size());
+        }, () -> ClientShot.say("blackcatfilm: HAS NO FOE")));
+    }
+
     /** One step; returns the ticks to wait before the next one (0 = the very next tick), -1 when every clip is on disk. */
     static int next(Minecraft mc, Player p) {
         if (clip >= CLIPS.length) { SolidSpells.setFlowing(true); mc.setCameraEntity(p); return -1; }
@@ -66,21 +85,21 @@ final class BlackCatFilm {
             mc.setScreen(null);
             mc.setCameraEntity(p);
             mc.options.hideGui = true;
-            run(mc, p, "tick rate 20", "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", BITE || DASH ? "difficulty normal" : "difficulty peaceful", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s 6", "time set " + c[1]);
+            run(mc, p, "tick rate 20", "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", FIGHT ? "difficulty normal" : "difficulty peaceful", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s 6", "time set " + c[1]);
             ClientShot.onServer(mc, p, BlackCat::calmForShot);
             ClientShot.onServer(mc, p, BlackCat::readyForShot);
             SolidSpells.setFlowing(!c[0].endsWith("older_look"));
-            if (BITE || DASH) press(mc, p, 0);                                                       // the Fang needs the awakening; its storm is over before the clip begins
+            if (FIGHT) press(mc, p, 0);                                                       // the Fang needs the awakening; its storm is over before the clip begins
             t = -1;
-            return clip == 0 ? 160 : BITE || DASH ? 110 : 60;
+            return clip == 0 ? 160 : FIGHT ? 110 : 60;
         }
         if (t == -1) {
             for (int i = 3; i < c.length; i++) run(mc, p, c[i]);
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             if (!c[2].equals("own")) {
                 String[] at = c[2].split(" ");
-                double dx = Double.parseDouble(at[0]), dy = Double.parseDouble(at[1]), dz = Double.parseDouble(at[2]), look = BITE || DASH ? 1.4 : dy < 2 ? 1.5 : 2.9;
-                double mid = BITE ? 2 : DASH ? 4 : 0;
+                double dx = Double.parseDouble(at[0]), dy = Double.parseDouble(at[1]), dz = Double.parseDouble(at[2]), look = FIGHT ? 1.4 : dy < 2 ? 1.5 : 2.9;
+                double mid = BITE ? 2 : DASH ? 4 : JUMP ? 3 : 0;
                 dz -= mid;                                                              // it looks at a place between the cat and the foe
                 float yaw = (float) Math.toDegrees(Math.atan2(dx, -dz)), pitch = (float) Math.toDegrees(Math.atan2(dy - look, Math.sqrt(dx * dx + dz * dz)));
                 ArmorStand cam = new ArmorStand(mc.level, p.getX() + dx, p.getY() + dy - 1.7775, p.getZ() + dz + mid);
@@ -93,9 +112,10 @@ final class BlackCatFilm {
             run(mc, p, "tick rate 4");
             mc.gui.getChat().clearMessages(false);
             t = 0;
-            return 3;
+            return JUMP ? 25 : 3;                                                              // time for the sword to know its wielder
         }
-        if (t == BEFORE) { stood = p.position(); press(mc, p, BITE ? 2 : DASH ? 1 : 0); }
+        if (t == BEFORE) { stood = p.position(); if (JUMP) blow(mc, p); else press(mc, p, BITE ? 2 : DASH ? 1 : 0); }
+        if (JUMP && t == BEFORE + 22) blow(mc, p);                                              // a second blow: the lightning of a real fight
         if (DASH && t == BEFORE + 3) ClientShot.say("blackcatfilm: " + c[0] + " moved " + p.position().subtract(stood) + ", hit " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(12), m -> m.hurtTime > 0).size());
         if (BITE && t == BEFORE + 2) {
             var foes = mc.level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(6));

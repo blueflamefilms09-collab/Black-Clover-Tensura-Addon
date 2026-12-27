@@ -124,7 +124,7 @@ final class ThunderStep {
 
     // ------------------------------------------------------------------ claws
     /** Three rents side by side, drawn from {@code 0} to {@code to}: a curve from upper left to lower right (or the other way), hollow black with a white-hot edge. */
-    private static void claws(MagicMesh m, float x, float y, float z, float size, int way, float to, float from, float on, float tip) {
+    static void claws(MagicMesh m, float x, float y, float z, float size, int way, float to, float from, float on, float tip) {
         if (on <= 0 || to <= from) return;
         for (int c = -1; c <= 1; c++) for (int pass = 0; pass < 2; pass++) {
             for (int i = 0; i <= 10; i++) {

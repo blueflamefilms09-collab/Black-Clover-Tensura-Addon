@@ -154,3 +154,12 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
   entities along the way, once a step. No new server work.
 - **Admin:** nothing new needed: `/blackcat race <player> <rank>`, `/skilltest` for the waits.
 - **Not done:** the hand in first person does not strike; the sound was measured, not heard; two real players untested.
+
+## The jumping lightning in its new look (owner's yes to the preview film `docs/owner/fran_race/pounce_film.mp4`)
+- **NEW:** `vfx/client/flow/ThunderPounce.java`: out of the foe that was hit a small panther of black lightning leaps to the next one, lands on it after 4 ticks and claws it, its trail burns off until tick 14. It goes to where that foe is by then, fits the space between them, and its marks fit the
+  foe. Storm Charge lets go with the same shape: a larger panther from the cat to the foe (in your own eyes from the lower right). `ThunderPounceTest`, recording token `[shot-blackcat-pounce]`.
+- **REPLACED (look only):** `BLACK_THUNDER_ARC`. The blow still lands at once; 6 damage to one foe within 3 blocks, 12 to three within 4 with the sword bond, and Storm Charge's damage are unchanged.
+- **KEPT:** the older bolt with `visual.flowingMagic` off; the borrowed arc with `awakeningCustomLook` off.
+- **Cost, worst case:** 434 faces for each of the first three pounces in a frame, 294 for the next five, 244 for the rest, for 14 ticks (planned 1,800 vertices, 900 past 32 blocks); one packet for each foe it jumps to, as before (at most 3, never more than 8). No new server work, no block looks.
+- **Admin:** nothing new needed: `/blackcat race <player> <rank>`, `/skilltest` for the waits.
+- **Not done:** it has no sound of its own; two real players untested.

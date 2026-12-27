@@ -190,7 +190,9 @@ public final class BlackCatAwakening {
         target.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(r), t -> t != target && foe(p, t) && t.distanceToSqr(target) <= r * r)
                 .stream().sorted(Comparator.comparingDouble(t -> t.distanceToSqr(target))).limit(blade ? Math.min(8, c.thunderBladeTargets) : 1).forEach(t -> {
                     t.hurt(p.damageSources().indirectMagic(p, p), (float) hit);
-                    VfxSpawn.send((ServerLevel) t.level(), look(VfxShape.BLACK_THUNDER_ARC, VfxShape.FX_LIGHTNING_ARC), target.getBoundingBox().getCenter(), t.getBoundingBox().getCenter(), VIOLET, 8, 1.0F);
+                    Vec3 from = target.getBoundingBox().getCenter(), to = t.getBoundingBox().getCenter();
+                    if (c.awakeningCustomLook) pounce(p, from, t, 1.0F);
+                    else VfxSpawn.send((ServerLevel) t.level(), VfxShape.FX_LIGHTNING_ARC, from, to, VIOLET, 8, 1.0F);
                 });
         return (float) (amount * (1 + c.awakeningMelee) + hit);
     }
@@ -227,7 +229,10 @@ public final class BlackCatAwakening {
         BlackThunderSkill.rest(instance, 2, c.fangWaitSeconds * 20);
     }
 
-    private static VfxShape look(VfxShape custom, VfxShape old) { return BlackCatConfig.get().awakeningCustomLook ? custom : old; }
+    /** A panther of black lightning jumps from there to that foe and goes with it. */
+    static void pounce(ServerPlayer p, Vec3 from, LivingEntity t, float power) {
+        VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.BLACK_THUNDER_ARC.ordinal(), from, t.getBoundingBox().getCenter(), VIOLET, 14, power, t.getId(), p.getRandom().nextLong()));
+    }
 
     /** Black arcs that follow the player (a power above 1.5 draws this shape black). */
     private static void arcs(ServerPlayer p) {
