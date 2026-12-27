@@ -240,3 +240,10 @@ Simplified from the plan: Fighting Spirit is +20 % damage and no knockback (no d
 
 ## Cecile's own kit (party plan, owner: "continue")
 NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/Twin Meteor, Abyss, Element Bolt wheel; bolts 1 % cost, meteors 8 %), `CecileKitTest`, self-test `skill.cecile`, advancements `summoner_cecile_twin`/`_abyss`, setting `cecileKit`, screenshot scene `[shot-party]` (PartyShots, Cecile and Dogora). REPLACED (behind the setting): her template moves. Simplified: Great Meteor falls at once (no 3 s warning); Store Magic is the shared x3 (no standing still). NOT built: staff model, engraving. Effects use the mod's shared shapes, not the follower quality bar yet.
+
+## Cecile in the real game, icons and effects (2026-12-27)
+- All 37 Cecile and Dogora moves cast and hit in the client (docs/previews/ingame/party_cecile.jpg, party_dogora.jpg). Admin test: commit tokens `[clientshot] [shot-party]`.
+- Faint or near-invisible, to be rebuilt: Cecile Store Magic, Sharpened Mind; Dogora Berserk Heavy Blow, Peerless Slash, Fighting Spirit and Emperor Might, Formation Breaker, Molten Hide, Dual Axes.
+- Owner asked (voice/text): new icons for Summoner, Summoner of Beginnings and all party skills, and party effects at the gacha follower / new grimoire quality.
+- Icons: preview only, `tools/party/gen_icons.py` (`--apply` writes them), docs/previews/party_icons.png. The heroes' looks are our own design (no wiki source for them). Waiting for the owner's yes.
+- Effects: not started. Start with Cecile, then Dogora, one hero at a time.
