@@ -22,7 +22,8 @@
     "client.PlayerModelMixin", "client.PlayerRendererMixin", "client.ItemInHandLayerMixin",
     "client.OneGrimoireListMixin",
     "client.AttackIconMixin",
-    "client.StormCloudMixin"
+    "client.StormCloudMixin",
+    "client.StormFogMixin"
   ],
   "injectors": {
     "defaultRequire": 0

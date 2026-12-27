@@ -13,12 +13,23 @@ import net.minecraft.world.entity.player.Player;
 
 import java.io.File;
 
-/** The Black Thunder Awakening in the real game, every tick a picture in clientshot/film/NAME (commit token [shot-blackcat-film]); the workflow joins them into videos. The game runs at 4 ticks a second meanwhile. CI only, client only. */
+/** The Black Thunder Awakening (commit token [shot-blackcat-film]) or the Black Thunder Fang ([shot-blackcat-fang]) in the real game, every tick a picture in clientshot/film/NAME; the workflow joins them into videos. The game runs at 4 ticks a second meanwhile. CI only, client only. */
 final class BlackCatFilm {
     private BlackCatFilm() {}
 
     /** name; time of the day; the camera beside the player (left, up, ahead), or "own" eyes; commands first, separated by a bar. */
-    private static final String[][] CLIPS = {
+    private static final boolean BITE = "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE"));
+    private static final String FOE = "summon minecraft:%s ~ ~ ~3 {NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:[\"shot\"],attributes:[{id:\"minecraft:generic.max_health\",base:500}],Health:500f}";
+    private static final String[][] FANG = {
+            {"1_fang_own_eyes", "noon", "own", foe("husk")},
+            {"2_fang_side_noon", "noon", "4.6 2.3 0.4", foe("husk")},
+            {"3_fang_behind_night", "midnight", "-3.2 2.8 -2.6", foe("husk")},
+            {"4_fang_spider", "noon", "4.6 2.3 0.4", foe("spider"), "tp @s ~ ~ ~ 0 25"},
+            {"5_fang_ravager", "noon", "6.4 3.2 -0.5", foe("ravager")},
+            {"6_fang_foe_runs", "noon", "5.5 2.8 -0.5", foe("husk")},
+            {"7_fang_older_look", "noon", "4.6 2.3 0.4", foe("husk")}};
+    private static String foe(String kind) { return String.format(FOE, kind); }
+    private static final String[][] CLIPS = BITE ? FANG : new String[][]{
             {"1_front_noon", "noon", "5.5 3.2 11"},
             {"2_behind_dusk", "13000", "4.5 3.4 -10"},
             {"3_own_eyes_noon", "noon", "own"},
@@ -32,6 +43,10 @@ final class BlackCatFilm {
         ClientShot.onServer(mc, p, sp -> { for (String c : commands) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), c); });
     }
 
+    private static void press(Minecraft mc, Player p, int mode) {
+        ClientShot.onServer(mc, p, sp -> SkillAPI.getSkillsFrom(sp).getSkill(BlackCatSkills.BLACK_THUNDER.getId()).ifPresentOrElse(i -> BlackCatAwakening.press(sp, i, mode), () -> ClientShot.say("blackcatfilm: the player does NOT have the skill")));
+    }
+
     /** One step; returns the ticks to wait before the next one (0 = the very next tick), -1 when every clip is on disk. */
     static int next(Minecraft mc, Player p) {
         if (clip >= CLIPS.length) { SolidSpells.setFlowing(true); mc.setCameraEntity(p); return -1; }
@@ -40,21 +55,23 @@ final class BlackCatFilm {
             mc.setScreen(null);
             mc.setCameraEntity(p);
             mc.options.hideGui = true;
-            run(mc, p, "tick rate 20", "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s 6", "time set " + c[1]);
+            run(mc, p, "tick rate 20", "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", BITE ? "difficulty normal" : "difficulty peaceful", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s 6", "time set " + c[1]);
             ClientShot.onServer(mc, p, BlackCat::calmForShot);
             ClientShot.onServer(mc, p, BlackCat::readyForShot);
             SolidSpells.setFlowing(!c[0].endsWith("older_look"));
+            if (BITE) press(mc, p, 0);                                                         // the Fang needs the awakening; its storm is over before the clip begins
             t = -1;
-            return clip == 0 ? 160 : 60;
+            return clip == 0 ? 160 : BITE ? 110 : 60;
         }
         if (t == -1) {
             for (int i = 3; i < c.length; i++) run(mc, p, c[i]);
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             if (!c[2].equals("own")) {
                 String[] at = c[2].split(" ");
-                double dx = Double.parseDouble(at[0]), dy = Double.parseDouble(at[1]), dz = Double.parseDouble(at[2]), look = dy < 2 ? 1.5 : 2.9;
+                double dx = Double.parseDouble(at[0]), dy = Double.parseDouble(at[1]), dz = Double.parseDouble(at[2]), look = BITE ? 1.4 : dy < 2 ? 1.5 : 2.9;
+                if (BITE) dz -= 2;                                                              // it looks at a place between the cat and the foe
                 float yaw = (float) Math.toDegrees(Math.atan2(dx, -dz)), pitch = (float) Math.toDegrees(Math.atan2(dy - look, Math.sqrt(dx * dx + dz * dz)));
-                ArmorStand cam = new ArmorStand(mc.level, p.getX() + dx, p.getY() + dy - 1.7775, p.getZ() + dz);
+                ArmorStand cam = new ArmorStand(mc.level, p.getX() + dx, p.getY() + dy - 1.7775, p.getZ() + dz + (BITE ? 2 : 0));
                 cam.moveTo(cam.getX(), cam.getY(), cam.getZ(), yaw, pitch);
                 cam.setYHeadRot(yaw);
                 cam.yHeadRotO = yaw;
@@ -66,7 +83,12 @@ final class BlackCatFilm {
             t = 0;
             return 3;
         }
-        if (t == BEFORE) ClientShot.onServer(mc, p, sp -> SkillAPI.getSkillsFrom(sp).getSkill(BlackCatSkills.BLACK_THUNDER.getId()).ifPresentOrElse(i -> BlackCatAwakening.press(sp, i, 0), () -> ClientShot.say("blackcatfilm: the player does NOT have the skill")));
+        if (t == BEFORE) press(mc, p, BITE ? 2 : 0);
+        if (BITE && t == BEFORE + 2) {
+            var foes = mc.level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(6));
+            ClientShot.say("blackcatfilm: " + c[0] + (foes.isEmpty() ? " HAS NO FOE" : " foe " + foes.get(0).getType() + " health " + foes.get(0).getHealth()));
+        }
+        if (c[0].endsWith("foe_runs") && t > BEFORE + 6 && t < 70) run(mc, p, "execute as @e[tag=shot] at @s run tp @s ~0.09 ~ ~0.05 ~4 ~");
         File dir = new File(mc.gameDirectory, "clientshot/film/" + c[0]);
         dir.mkdirs();
         try (var image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {

@@ -1,5 +1,19 @@
 # Changelog
 
+## 7.65.0: the Black Thunder Fang and more flowing magic
+
+- **REPLACED (looks only):** the Black Thunder Fang is two jaws of black lightning that open over the foe, bite and rip, and leave marks for as long as the foe cannot heal. It has a sound of its own.
+- **REPLACED (looks only):** Sand, Mist, Magma, Explosion and Storm Magic are flowing 3D magic, each with an attack, an area and an impact of its own.
+- **REPLACED (looks only):** Sealing Magic closes things in: Trinity Seal is three boxes crushed to a point, the Sealing Barrier a chained orb, Seal an orb, Grand Seal and Forbidden Seal Art a clear box.
+- **REPLACED (looks only):** Slash Magic's blades sit on the arms, and Thunder God's Gloves are worn on the hands (modelled in Blender).
+- **NEW:** Thunder God's Boots are worn while the stored charge waits.
+- **NEW:** `/sealcolor` for every player: gold, blue, blue and gold or blue and silver for their own Sealing Magic. Everybody sees the caster's colour.
+- **FIXED:** the far clouds go dark with the sky during the Black Thunder Awakening.
+- **KEPT:** every damage, cost and wait. The client setting `visual.flowingMagic = false` brings all the older looks back. Bosses, weapons and other skills that borrow sand, mist, storm or seal shapes keep their look.
+- **ADMIN:** `/anime_multiverse vfx sand_fx1` .. `storm_fx3`, `slash_blades`, `thunder_gloves`, `thunder_boots`, `seal_star`, `seal_ward`, `seal_orb`, `seal_box`; `/anime_multiverse grimoire sealcolor <player> <color>`.
+- **COST:** no entities and nothing new per tick on the server. The Fang is one packet a bite and at most 2,600 faces; the five magics at most about 2,140 faces for the first effect of a frame and less for the next; a field is one packet instead of one per pulse.
+- **NOT CHECKED:** nobody has heard the Fang's sound, and several real players at once were not tested.
+
 ## 7.64.0: one giant dungeon
 
 The first step of the dungeon rework (`docs/owner/dungeon_rework_2_plan.md`).

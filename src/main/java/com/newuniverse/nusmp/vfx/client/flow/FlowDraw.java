@@ -158,8 +158,8 @@ public final class FlowDraw {
         }
         int nth = puff ? 9 : nth(TRIOS + id);
         double far = Math.min(a.distanceTo(cam), b.distanceTo(cam)) - 3 * size;
-        boolean inside = id / 3 >= FlowTrios.ELEMENTS && id % 3 == FlowTrios.BURST && Minecraft.getInstance().options.getCameraType().isFirstPerson() && a.distanceToSqr(cam) < 2.25 * size * size;      // the caster's own blast: they see through it
-        begin(AT, ctx, inside ? 0.22f : worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
+        boolean inside = id / 3 >= FlowTrios.ELEMENTS && id % 3 == FlowTrios.BURST && a.distanceToSqr(cam) < 2.25 * size * size;      // the eye stands in the blast (the caster's own, or the camera behind them): they see through it
+        begin(AT, ctx, inside ? Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 0.22f : 0.4f : worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
         float pace = ring ? 1.6f : 1;                                                           // a whole field, opened and closed within a cast
         FlowTrios.draw(MESH, id, t * pace, inst.duration * pace, len, size, kind);
         put(AT, buf, !inside);

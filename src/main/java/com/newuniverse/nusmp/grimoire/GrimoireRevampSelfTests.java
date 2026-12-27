@@ -41,6 +41,7 @@ public final class GrimoireRevampSelfTests {
             var book = com.newuniverse.nusmp.skill.NUSkills.bookFor(com.newuniverse.nusmp.blackclover.MagicType.valueOf(w[0]));
             if (book == null) return SelfTests.Result.fail(w[0] + " has no book");
             var inst = book.createDefaultInstance();
+            com.newuniverse.nusmp.book.pages15.Pages15Kit.forget(p.getUUID());                                       // a player holds two fields at a time: each magic starts with none
             for (int k = 1; k < w.length; k++) {
                 int at = -1;
                 for (int m = 0; m < book.pages().size(); m++) if (book.page(m).id().equals(w[k])) at = m;

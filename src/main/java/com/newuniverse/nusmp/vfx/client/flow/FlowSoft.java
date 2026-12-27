@@ -23,7 +23,8 @@ final class FlowSoft {
         for (int row = 0; row < 3; row++) for (int k = 0; k <= 8; k++) {
             float a = k % 8 * TAU / 8, q = row == 0 ? 0 : row == 1 ? 0.58f : 1, wob = 1 + 0.16f * sin(a * 3 + seed * 1.7f + t * 0.09f) + 0.10f * sin(a * 2 - seed - t * 0.06f), c = cos(a) * q, s = sin(a) * q, o = (float) Math.sqrt(1 - q * q);
             float ny = G[4] * c + G[7] * s + G[1] * o, up = (G[4] * c + G[7] * s) * r * wob + G[1] * o * r * 0.6f;
-            m.node(x + (G[3] * c + G[6] * s) * r * wob + G[0] * o * r * 0.6f, y + (up < 0 ? up * low : up), z + (G[5] * c + G[8] * s) * r * wob + G[2] * o * r * 0.6f, 0.5f, 0.5f, alpha(blend(dark, light, clamp(0.45f + 0.62f * ny)), row == 0 ? thick : row == 1 ? thick * (up < 0 ? 0.22f + 0.60f * low : 0.82f) : 0));
+            float out = row == 2 && up < 0 ? -up * (1 - low) * 0.9f : 0;                               // the rim on the ground lies before the bulge, not hidden behind it
+            m.node(x + (G[3] * c + G[6] * s) * r * wob + G[0] * (o * r * 0.6f + out), y + (up < 0 ? up * low : up), z + (G[5] * c + G[8] * s) * r * wob + G[2] * (o * r * 0.6f + out), 0.5f, 0.5f, alpha(blend(dark, light, clamp(0.45f + 0.62f * ny)), row == 0 ? thick : row == 1 ? thick * (up < 0 ? 0.10f + 0.72f * low : 0.82f) : 0));
         }
         m.net(SOFT, false, 9);
     }
@@ -37,8 +38,8 @@ final class FlowSoft {
         if (thick < 0.02f) return;
         for (int i = 0; i < n; i++) {
             int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float dx = X[b] - X[a], dy = Y[b] - Y[a], dz = Z[b] - Z[a]; m.facing(X[i], Y[i], Z[i], G);
-            float sx = dy * G[2] - dz * G[1], sy = dz * G[0] - dx * G[2], sz = dx * G[1] - dy * G[0], l = Math.max(1e-5f, len(sx, sy, sz)), seen = thick * A[i] * clear(m, X[i], Y[i], Z[i], W[i]); sx /= l; sy /= l; sz /= l;
-            for (int k = -2; k <= 2; k++) { float u = k * 0.5f, o = (float) Math.sqrt(1 - u * u); m.node(X[i] + (sx * u + G[0] * o * 0.6f) * W[i], Y[i] + (sy * u + G[1] * o * 0.6f) * W[i], Z[i] + (sz * u + G[2] * o * 0.6f) * W[i], 0.5f, 0.5f, alpha(blend(dark, light, clamp(0.45f + 0.62f * (sy * u + G[1] * o))), seen * (k == 0 ? 1 : k == 2 || k == -2 ? 0 : 0.85f))); }
+            float sx = dy * G[2] - dz * G[1], sy = dz * G[0] - dx * G[2], sz = dx * G[1] - dy * G[0], l = Math.max(1e-5f, len(sx, sy, sz)), seen = thick * A[i] * clear(m, X[i], Y[i], Z[i], W[i]) * smooth(1.8f * l / Math.max(1e-5f, len(dx, dy, dz)) - 0.3f) * clamp((Y[i] - floor) / (0.8f * W[i] + 0.01f)); sx /= l; sy /= l; sz /= l;      // gone where it points at the eye (it would fold) and where the ground cuts it
+            for (int k = -2; k <= 2; k++) { float u = k * 0.5f, o = (float) Math.sqrt(1 - u * u); m.node(X[i] + (sx * u + G[0] * o * 0.6f) * W[i], Math.max(floor, Y[i] + (sy * u + G[1] * o * 0.6f) * W[i]), Z[i] + (sz * u + G[2] * o * 0.6f) * W[i], 0.5f, 0.5f, alpha(blend(dark, light, clamp(0.45f + 0.62f * (sy * u + G[1] * o))), seen * (k == 0 ? 1 : k == 2 || k == -2 ? 0 : 0.85f))); }
         }
         m.net(SOFT, false, 5);
     }
