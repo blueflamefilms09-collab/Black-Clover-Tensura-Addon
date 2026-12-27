@@ -61,10 +61,10 @@ for A, spot, r, root in ((mask(HIND), (50, 82), 11, (0, 58)), (mask(FORE), (61, 
     for j in range(H):
         for i in range(W):
             if A[j, i] < .5: continue
-            far = math.hypot(i - root[0], (j - root[1])) / 95; a = math.atan2(j - root[1], i + 6); e = D[j, i]; c = mix(hexc("#ffe9bc"), hexc("#f3a050"), min(1, far * 1.5)); vein = abs((a * 5.1 / 1.0) % 1 - .5) < .06 + .02 / max(.1, far)
-            if vein: c = mix(c, hexc("#a8584a"), .55)
-            if .60 < far + .03 * sin(a * 21) < .66: c = mix(c, hexc("#8a4a5c"), .7)
-            if e <= 9: c = mix(c, hexc("#6a4a8c"), .75 if e > 4 else .35)
+            far = math.hypot(i - root[0], (j - root[1])) / 95; a = math.atan2(j - root[1], i + 6); e = D[j, i]; c = mix(hexc("#fff3d2"), hexc("#eebf86"), min(1, far * 1.4)); vein = abs((a * 5.1 / 1.0) % 1 - .5) < .06 + .02 / max(.1, far)
+            if vein: c = mix(c, hexc("#c08a78"), .40)
+            if .60 < far + .03 * sin(a * 21) < .66: c = mix(c, hexc("#a87a94"), .60)
+            if e <= 9: c = mix(c, hexc("#6a4a8c"), .50 if e > 4 else .25)
             if e <= 2: c = hexc("#ffeccb") if (i + j) % 4 else hexc("#c79ad0")
             d = math.hypot(i - spot[0], j - spot[1])
             if d < r: c = hexc("#4a2c5c") if d > r - 2 else hexc("#ffd070") if d > r - 4.4 else hexc("#3a3a88") if d > r - 7 else hexc("#dff0ff")

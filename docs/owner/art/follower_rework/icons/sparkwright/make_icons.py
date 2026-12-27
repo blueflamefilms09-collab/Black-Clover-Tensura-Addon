@@ -53,14 +53,11 @@ def genius(f):                                           # the goggles drop over
 
 
 # ---------------------------------------------------------------- the six attacks of the wheel: 16 frames
-def twin_coils(f):                                       # two coil towers screw out of the ground (0-2), arcs climb between them three times (3-11), a clap (12), they sink a little
-    s = scene("Unique", f, mid=(16, 12)); g = (.45, .7, .92, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, .85, .6, .45)[f]; top = 28 - 20 * g; p = Pen(); p.rect(0, 26.6, 32, 32, (70, 66, 84)); p.rect(0, 26.6, 32, 27.6, (130, 128, 150)); s.put(p); u = ((f - 2) % 3) / 2 if 2 <= f <= 10 else None
-    s.paste(foe(16, 27.6, hurt=(0, .15, .35)[(f - 2) % 3] if u is not None else .8 if f == 11 else 0, arms=(2.3, 2.5) if 2 <= f <= 11 else (.6, .8)))
-    for x in (7, 25): coil(s, x, 28, top, 6.4, 3.6)
-    if u is not None:
-        for k in (0, 1):
-            v = u - .42 * k
-            if v > -.2: y = 25 - max(0, v) * (24 - top + 3); p = Pen(); arc(p, 8, y, 24, y, f * 7 + k, 2, 3.2 if k == 0 else 1.8, SPARK if k == 0 else CYAN); s.put(p)
+def twin_coils(f):                                       # two coil towers screw out of the ground (0-1), a thick arc climbs between them three times (1-9) and the foe stands in it, a clap (11), they sink a little
+    s = scene("Unique", f, mid=(16, 12)); g = (.45, .8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, .85, .6, .45)[f]; top = 28 - 19 * g; p = Pen(); p.rect(0, 26.6, 32, 32, (70, 66, 84)); p.rect(0, 26.6, 32, 27.6, (130, 128, 150)); s.put(p); k = (f - 1) % 3 if 1 <= f <= 9 else None
+    s.paste(foe(16, 29, hurt=.4 if k == 1 else .8 if f == 11 else 0, arms=(2.3, 2.5) if 1 <= f <= 11 else (.6, .8)))
+    for x in (6.4, 25.6): coil(s, x, 28, top, 5, 3.6)
+    if k is not None: y = (24, 16, top - 1.6)[k]; p = Pen(); arc(p, 8, y, 24, y, 21, 2, 3.4, SPARK); s.put(p)
     if f == 11: p = Pen(); burst(p, 16, 10, 11, SPARK, 9, .2); s.put(p)
     return finish(s)
 
@@ -122,24 +119,15 @@ def short_circuit(f):                                    # copper lines draw the
     return finish(s)
 
 
-def spring_boots(f):                                     # boots press a coil spring flat (0-4), it lets go (5) and throws them up and off (6-8), the spring still swings (9-11), they come down on it again
-    s = scene("Unique", f, mid=(18, 12)); p = Pen(); p.rect(0, 27, 32, 32, (70, 66, 84)); p.rect(0, 27, 32, 28, (130, 128, 150)); s.put(p)
-    H = (8, 6.6, 5.2, 4.2, 3.6, 8, 10, 14, 15.4, 12.6, 14.4, 13, 13.6, 12, 10.4, 9)[f]; lean = {5: 2, 6: 4.4, 7: 4, 8: 1, 9: 2.4, 10: 1.2, 11: 1.8}.get(f, .6); by = {6: -1.6, 7: -7, 8: -13, 9: -22, 10: -28, 11: -18, 12: -9, 13: -2}.get(f, 0); X = 14
-    if 5 <= f <= 8:
-        p = Pen(); [p.line([(x, 28), (x + lean * .5, 17 + 3 * (i % 2))], (255, 210, 120), 1) for i, x in enumerate((5, 24, 27.6))]; s.put(p, False)
-    n = 3; pts = [(X + lean * u - 1.4 + 5.8 * cos(tau * n * u), 27.4 - (H - 1.4) * u + 1.1 * sin(tau * n * u), sin(tau * n * u) < 0) for u in [i / 80 for i in range(81)]]
-    for front in (0, 1):
-        p = Pen(); run = []
-        for x, y, b in pts + [(0, 0, None)]:
-            if b is not None and (not b) == bool(front): run.append((x, y))
-            else:
-                if len(run) > 1: p.line(run, dim(STEEL_, .5) if not front else dim(STEEL_, .15), 1.7 if front else 1.2); front and p.line([(a, c - .4) for a, c in run], W, .8)
-                run = []
-        s.put(p, bool(front))
-    p = Pen(); p.poly([(X - 7.4 + lean, 27.4 - H), (X + 5 + lean, 27.4 - H), (X + 5 + lean, 25.4 - H), (X - 7.4 + lean, 25.4 - H)], SPARK); s.put(p)
-    for o, c in ((3.4, dim(COPPER, .35)), (-1.4, COPPER)):    # two boots
-        x, y = X + lean + o + (-by * .3 if by else 0), 25 - H + by; p = Pen(); p.limb([(x - 1, y - 6), (x - 2.4, y - 13)], (222, 196, 154) if c == COPPER else (150, 128, 104), 4.4); p.poly([(x - 4.4, y - 8), (x + 1.6, y - 8), (x + 1.8, y - 4.4), (x + 6.6, y - 3), (x + 6.8, y), (x - 4.4, y)], c); p.poly([(x - 4.4, y - 8), (x - 2.6, y - 8), (x - 2.6, y - .8), (x - 4.4, y - .8)], lit(c, .5)); p.rect(x - 4.8, y - 1.3, x + 7, y + .3, SOOT); p.rect(x - 4.8, y - 8.8, x + 2, y - 7.2, BRASS); p.rect(x - 4.2, y - 5, x + 1.8, y - 4, BRASS); s.put(p)
-    if f in (5, 6): p = Pen(); burst(p, X + lean - 1, 26 - H, 5 - (f - 5) * 1.6, SPARK, 9, .3); s.put(p)
+def spring_boots(f):                                     # one big boot presses a coil spring flat (0-4), it lets go (5) and shoots the boot up (6-8), the spring swings and carries it down again
+    s = scene("Unique", f, mid=(16, 14)); H = (8.6, 7, 5.4, 4.4, 4.4, 8, 10.4, 13, 11.6, 9.6, 8.4, 9.4, 10.4, 10, 9.4, 9)[f]; p = Pen(); p.rect(0, 27, 32, 32, (70, 66, 84)); p.rect(0, 27, 32, 28, (130, 128, 150)); s.put(p); X, y = 15, 27 - H
+    n = 3; st = (H - 1) / n; p = Pen()
+    for i in range(n): a = 26.4 - st * i; p.line([(X + 6, a - st * .5), (X - 6, a - st)], dim(STEEL_, .55), 1.7)
+    s.put(p)
+    for i in range(n): a = 26.4 - st * i; p = Pen(); q = [(X - 6, a), (X, a - st * .1), (X + 6, a - st * .5)]; p.line(q, dim(STEEL_, .2), 2.4); p.line([(u, v - .5) for u, v in q], W, 1); s.put(p)
+    p = Pen(); p.poly([(X - 6, y - 13), (X + 2.6, y - 13), (X + 2.8, y - 7.4), (X + 8.6, y - 5.6), (X + 10.4, y - 3), (X + 10.4, y - .8), (X - 6, y - .8)], COPPER); p.poly([(X - 6, y - 13), (X - 3.4, y - 13), (X - 3.4, y - 1), (X - 6, y - 1)], lit(COPPER, .45)); p.poly([(X + 4, y - 4), (X + 10.4, y - 3), (X + 10.4, y - .8), (X + 2, y - .8)], dim(COPPER, .3))
+    p.rect(X - 6.8, y - 13.4, X + 3.4, y - 10.4, BRASS); p.rect(X - 6.8, y - 13.4, X + 3.4, y - 12.4, lit(BRASS, .6)); p.rect(X - 6, y - 7.6, X + 3, y - 5.8, BRASS); p.rect(X - 6.8, y - 2, X + 11.2, y + .4, SOOT); s.put(p)
+    if f in (5, 6, 7): p = Pen(); [p.line([(x, 27 - 2 * (f - 5)), (x, 20 - 2 * (f - 5))], (255, 210, 120), 1.4) for x in (5.6, 26)]; s.put(p)
     return finish(s)
 
 
@@ -169,11 +157,11 @@ def overcharged_orb(f):                                  # the ball is fed far t
 
 ICONS = [("sparkwright_test_discharge", "Test Discharge", "Extra", "Both gauntlets are held out and a thick bolt leaves between them.", test_discharge),
          ("sparkwright_unlicensed_genius", "Unlicensed Genius", "Unique", "Goggles down, lightning jumps between their coils. Wakes five passives and holds six attacks.", genius),
-         ("sparkwright_twin_coils", "Twin Coils", "Unique", "Attack. Two coil towers rise and arcs climb between them.", twin_coils),
+         ("sparkwright_twin_coils", "Twin Coils", "Unique", "Attack. Two coil towers rise and a thick arc climbs between them over the foe.", twin_coils),
          ("sparkwright_magnet_trick", "Magnet Trick", "Unique", "Attack. A big magnet hums and pulls nuts, nails and the foe up to it.", magnet_trick),
          ("sparkwright_loose_screws", "Loose Screws", "Unique", "Attack. A charged brass screw bores into the foe and pops.", loose_screws),
          ("sparkwright_short_circuit", "Short Circuit", "Unique", "Attack. Copper lines run out, meet, and every node blows its fuse.", short_circuit),
-         ("sparkwright_spring_boots", "Spring Boots", "Unique", "Attack. A pressed coil spring lets go under their boots.", spring_boots),
+         ("sparkwright_spring_boots", "Spring Boots", "Unique", "Attack. A pressed coil spring lets go under one big boot.", spring_boots),
          ("sparkwright_overcharged_orb", "Overcharged Orb", "Unique", "Attack, the big one. The ball is fed until the gauges are red, shrinks to a dot, and goes off.", overcharged_orb)]
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else HERE; done = []

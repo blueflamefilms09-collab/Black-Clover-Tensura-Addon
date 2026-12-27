@@ -138,21 +138,21 @@ def heron(f):                                            # a grey heron of mist 
     return finish(s)
 
 
-def fogline_shot(f):                                     # all fog is drawn into one line at eye height (0-4), one silver bolt goes through it (5-7), the line splits open like a cut in the weather and rain falls out of it (7-11), it closes
-    s = scene("Unique", f, (40, 56, 74), (16, 24, 38), rain=0); Y = 13.6; g = ease(span(f, -1, 4)); t = tau * s.t; o = ease(span(f, 4.4, 7.4)) * (1 - ease(span(f, 11, 15)))
-    th = 9 - 5.4 * g if f < 11 else 3.6 + 5.4 * span(f, 11, 16)
-    p = Pen(); puffs(p, [(x + 1.4 * sin(t + x), Y - 4.6 * o - .5 * th * (i % 2) + .4 * cos(t + x * 2), th) for i, x in enumerate(range(0, 34, 4))]); puffs(p, [(x + 1.4 * sin(t + x + 2), Y + 4.6 * o + .5 * th * (i % 2) + .4 * cos(t + x), th) for i, x in enumerate(range(2, 36, 4))], mix(FOG, (120, 146, 164), .35)); s.put(p)
-    if o > .15:                                          # the cut: a bright lens-shaped slit, darkness inside, rain out of it
-        top = [(1 + 30 * i / 12, Y - 5.4 * o * sin(pi * i / 12) ** .6) for i in range(13)]; bot = [(1 + 30 * i / 12, Y + 5.4 * o * sin(pi * i / 12) ** .6) for i in range(13)]; p = Pen(); p.poly(top + bot[::-1], W); q = lambda e: [(16 + (x - 16) * .93, Y + (y - Y) * .7) for x, y in e]; p.poly(q(top) + q(bot)[::-1], (18, 40, 78)); s.put(p)
-        d = ImageDraw.Draw(s.im); r = random.Random(3)
-        for i in range(17): x, v = r.randrange(4, 28), r.randrange(24); y = round(Y) + (v + f * 4) % 24; y < Y + 16 * o + 2 and d.line((x, y, x, y + 2), fill=(150, 206, 240) if i % 3 else W)
-    if f <= 5:                                           # sight ring at the muzzle
-        p = Pen(); R = 8 * (.6 + .4 * g); q = [(9.6 + sin(tau * i / 24) * R, Y - cos(tau * i / 24) * R) for i in range(25)]; p.line(q, SILVER, 1.5); a0 = t * 2
-        for i in range(4): a = a0 + tau * i / 4; p.line([(9.6 + sin(a) * R * .72, Y - cos(a) * R * .72), (9.6 + sin(a) * R * 1.3, Y - cos(a) * R * 1.3)], (120, 220, 255), 1.4)
+def fogline_shot(f):                                     # the fog lies down in one line across the picture (0-4), one great silver bolt tears it open from left to right (5-7), dark rainy sky shows through the cut (8-11), it closes
+    s = scene("Unique", f, (24, 42, 74), (14, 22, 42), rain=0); Y = 16; t = tau * s.t; g = ease(span(f, -1, 4)); o = (0, 0, 0, 0, .2, .7, 1, 1, 1, 1, .9, .7, .45, .2, 0, 0)[f]; th = 13 - 2.6 * g if f < 12 else 10.4 + 2.6 * span(f, 12, 16)
+    d = ImageDraw.Draw(s.im); r = random.Random(3)
+    for i in range(12): x, v = r.randrange(4, 28), r.randrange(24); d.line((x, 4 + (v + f * 4) % 24, x, 6 + (v + f * 4) % 24), fill=(70, 110, 160))
+    open_ = lambda x: 7.4 * o * sin(pi * max(0, min(1, x / 32))) ** .5
+    for sg in (-1, 1):                                   # the two lips of the fog: flat, three calm tones, one scalloped outer edge
+        p = Pen(); out = [(x, Y + sg * (th + .9 * sin(x * .8 + t + sg))) for x in range(0, 33)]; inn = [(x, Y + sg * open_(x)) for x in range(32, -1, -1)]; p.poly(out + inn, (112, 136, 158) if sg > 0 else FOG)
+        if sg < 0: p.poly([(x, y + 1.4) for x, y in out] + [(x, y + 4) for x, y in out[::-1]], (222, 230, 236))
+        [p.line([(u, Y + sg * v), (u + 6, Y + sg * v)], (96, 118, 140) if sg > 0 else (222, 230, 236), 1.2) for u, v in (((f * 1.5 + 3 + 4 * sg) % 38 - 6, 9.4), ((f * 1.5 + 21 + 4 * sg) % 38 - 6, 9.6))]
+        if o > .1: p.line([(x, y + sg * .7) for x, y in inn], W, 1.4)
         s.put(p)
-    if 1 <= f <= 7:
-        x = (0, 13, 14, 14.6, 13, 20, 27.6, 40)[f]; bolt_(s, x, Y, 13, 1.5)
-        if f in (5, 6, 7): p = Pen(); p.poly([(0, Y - 1), (x - 11, Y - .8), (x - 11, Y + .8), (0, Y + 1)], (120, 220, 255)); s.put(p)
+    x = {1: 10, 2: 11, 3: 11, 4: 9, 5: 22, 6: 28, 7: 37}.get(f)
+    if x:                                                # the bolt: long shaft, broad silver head, short dark vanes
+        p = Pen(); p.line([(x - 22, Y), (x - 7, Y)], WOOD, 2.6); p.line([(x - 22, Y - .7), (x - 7, Y - .7)], lit(WOOD, .4), .9); [p.poly([(x - 16, Y), (x - 18, Y + 3.4 * k), (x - 22.6, Y + 3.4 * k), (x - 20.6, Y)], c) for k, c in ((-1, (120, 220, 255)), (1, (60, 140, 200)))]; s.put(p)
+        p = Pen(); p.poly([(x, Y), (x - 9, Y - 4.8), (x - 7, Y)], W); p.poly([(x, Y), (x - 9, Y + 4.8), (x - 7, Y)], (150, 170, 194)); s.put(p)
     return finish(s)
 
 
@@ -163,7 +163,7 @@ ICONS = [("mistwalker_rain_bolt", "Rain-Soaked Bolt", "Extra", "A crossbow bolt 
          ("mistwalker_reed_step", "Reed Step", "Unique", "Attack. Rings spread under the step and cattails shoot up beside it.", reed_step),
          ("mistwalker_three_drops", "Three Drops", "Unique", "Attack. Three heavy drops tremble, stretch into bolts and fly.", three_drops),
          ("mistwalker_heron_strike", "Heron Strike", "Unique", "Attack. A grey heron of mist stands up, looks, and stabs down once.", heron),
-         ("mistwalker_fogline_shot", "Fogline Shot", "Unique", "Attack, the big one. A silver bolt goes through one line of fog and the line splits open.", fogline_shot)]
+         ("mistwalker_fogline_shot", "Fogline Shot", "Unique", "Attack, the big one. A great silver bolt tears one line of fog open.", fogline_shot)]
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else HERE; done = []
     for sid, name, kind, line, fn in ICONS: fr = save(out, sid, kind, fn); done.append((sid, name, kind, line, fr)); print(sid, kind, len(fr), f"{moves(fr):.0%} moves" if len(fr) > 1 else "")

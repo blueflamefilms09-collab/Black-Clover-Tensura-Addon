@@ -58,15 +58,16 @@ def hammer(s, x, y, a=0, k=1):                           # the head at (x, y): i
     q = rot(x, y, a); P = lambda pts: [q(u * k, v * k) for u, v in pts]; p = Pen(); p.limb(P([(0, -4), (0, -18)]), WOOD, 2.6 * k); p.line(P([(-1.2, -8), (1.2, -8)]), IRON, 1.6 * k); s.put(p); p = Pen()
     p.poly(P([(-8, -4.4), (8, -4.4), (8, 4.4), (-8, 4.4)]), IRON); p.poly(P([(-8, -4.4), (8, -4.4), (8, -2.6), (-8, -2.6)]), lit(IRON, .6)); p.poly(P([(-8, 2.8), (8, 2.8), (8, 4.4), (-8, 4.4)]), dim(IRON)); p.poly(P([(-4.4, -3), (4.4, -3), (4.4, 3.2), (-4.4, 3.2)]), BRICK)
     p.poly(P([(-2.6, 2.4), (-3, -1), (-1.2, .4), (0, -2.6), (1.2, .4), (3, -1), (2.6, 2.4)]), COPPER); s.put(p)
-def brick_by_brick(f):                                   # the hammer lands (0), one brick after another jumps out of the ground round it (1-9), they drop and crumble (10-12), the hammer goes up again
-    s = scene("Unique", f, mid=(16, 24)); y = (18, 19, 19, 19, 19, 19, 19, 19, 19, 19, 18, 16, 12, 8, 7, 11)[f]; back, front = [], []; n = 9
-    p = Pen(); p.oval(16, 23, 11.4, (70, 34, 30), 4.6); p.oval(16, 23, 9.6, (232, 96, 34) if f < 9 else (120, 50, 34), 3.6); p.oval(16, 23, 7.8, (58, 30, 30), 2.8); s.put(p)
-    for i in range(n):
-        a = tau * (i + .5) / n; u = (f - .2 - i * .42) / 9; h = 12 * sin(pi * u) ** .7 if 0 < u < 1 else 0
-        if h: (back if cos(a) > 0 else front).append((16 + sin(a) * 9.8, 23.6 - cos(a) * 3.4 - h))
-    [brick(s, *q) for q in back]; hammer(s, 16, y, 0, .8); [brick(s, *q) for q in front]
-    if f in (0, 15): p = Pen(); burst(p, 16, 24, 7 if f == 0 else 4, HOT, 8); s.put(p)
-    if 10 <= f <= 13: p = Pen(); chunks(p, 5, 9, 16, 22, (f - 9) / 5, BRICK, 1.4, 11, 6); s.put(p)
+def brick_by_brick(f):                                   # the hammer lands (0), four big bricks jump out of the ground to both sides (1-9), they drop and crumble (10-12), the hammer goes up again
+    s = scene("Unique", f, mid=(16, 24)); y = (18, 20, 20, 20, 20, 20, 20, 20, 20, 20, 19, 16, 12, 8, 9, 13)[f]; hot = f < 11
+    p = Pen(); p.rect(0, 25.4, 32, 32, (70, 40, 38)); p.rect(0, 25.4, 32, 26.6, HOT if hot else (120, 66, 52)); p.poly([(9, 25.4), (23, 25.4), (20, 28), (12, 28)], YEL if hot else (90, 50, 44)); s.put(p)
+    for sx in (-1, 1):
+        for near in (0, 1):
+            u = (f - .4 - near * .8) / 10
+            if 0 < u < 1: brick(s, 16 + sx * ((3 if near else 7) + 2.6 * pop(u * 1.6)) - .6, 24 - (17 if near else 10) * sin(pi * u) ** .6, 6.4, 3.8, BRICK, .3)
+    hammer(s, 16, y, 0, .8)
+    if f in (0, 15): p = Pen(); burst(p, 16, 25, 7 if f == 0 else 3, HOT, 8); s.put(p)
+    if 10 <= f <= 13: p = Pen(); chunks(p, 5, 8, 16, 22, (f - 9) / 5, BRICK, 1.6, 12, 6); s.put(p)
     return finish(s)
 
 
@@ -149,7 +150,7 @@ def fireside_stand(f):                                   # a fireplace with mant
 
 ICONS = [("hearthguard_open_grate", "Open the Grate", "Extra", "The grate of the shield stands open and house fire rolls out over the floor.", open_grate),
          ("hearthguard_keeper_of_the_hearth", "Keeper of the Hearth", "Unique", "They look at us over their own fire. Wakes five passives and holds six attacks.", keeper),
-         ("hearthguard_brick_by_brick", "Brick by Brick", "Unique", "Attack. The hammer lands and a ring of hot bricks jumps up one after another.", brick_by_brick),
+         ("hearthguard_brick_by_brick", "Brick by Brick", "Unique", "Attack. The hammer lands and four big bricks jump out of the ground.", brick_by_brick),
          ("hearthguard_coal_scuttle", "Coal Scuttle", "Unique", "Attack. The iron scuttle tips and throws glowing coals.", coal_scuttle),
          ("hearthguard_mind_the_door", "Mind the Door", "Unique", "Attack. A burning house door runs the foe over.", mind_the_door),
          ("hearthguard_chimney_smoke", "Chimney Smoke", "Unique", "Attack. A crooked chimney grows and its smoke rolls over the rim.", chimney_smoke),

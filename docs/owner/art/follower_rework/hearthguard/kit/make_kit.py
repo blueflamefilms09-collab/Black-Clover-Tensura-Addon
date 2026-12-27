@@ -73,7 +73,7 @@ IRON, WARM = V(1, 1, 1), V(1.15, 1.02, .9); O = V(0, -.95, 0); rows = ((.17, 0.,
 def rim(r, y, z, tip, i, f=1.): a = T * i / n + math.pi / 2; c, s = math.cos(a), math.sin(a); k = max(0, s) ** 2; return O + V(c * r * f, y + tip * k * .75, (s * r + z + tip * k * 1.5) * f)
 for j, (p, q) in enumerate(zip(rows, rows[1:])):
     for i in range(n):
-        f = [rim(*p, i + 1), rim(*p, i), rim(*q, i), rim(*q, i + 1)]; quad(f, tex("copper", .2, q[1] - p[1], i * 5, 10 * j, 30), V(.62, .66, .78) * (1 + .1 * j), METAL)
+        f = [rim(*p, i + 1), rim(*p, i), rim(*q, i), rim(*q, i + 1)]; quad(f, tex("iron", .2, q[1] - p[1], i * 5, 10 * j, 30), V(1.12, 1.06, 1.04) * (1 + .12 * j), METAL)
         if j: quad([rim(*p, i, .93), rim(*p, i + 1, .93), rim(*q, i + 1, .95), rim(*q, i, .95)], tex("black", .2, .16, i * 5), V(.8, .7, .66))
 for i in range(n): quad([rim(*rows[3], i + 1), rim(*rows[3], i), rim(*rows[3], i, .95), rim(*rows[3], i + 1, .95)], tex("gold", .2, .05), W, METAL); quad([rim(.33, .40, .03, .1, i + 1, 1.03), rim(.33, .40, .03, .1, i, 1.03), rim(.35, .45, .03, .13, i, 1.03), rim(.35, .45, .03, .13, i + 1, 1.03)], tex("gold", .2, .05), W, METAL)
 hoop(8, ((.21, -.07), (.14, .0)), "iron", kind=METAL, c=O); lid(8, .25, .24, "coal", c=O)

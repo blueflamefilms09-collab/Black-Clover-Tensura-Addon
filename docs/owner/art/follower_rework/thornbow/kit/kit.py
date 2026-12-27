@@ -74,16 +74,18 @@ rnd = lambda *a: (math.sin(sum(x * y for x, y in zip(a, (12.9898, 78.233, 37.719
 W, H, D = .80, 2.4, .46
 def bush(u, v, w):
     """u, w -1..1, v 0..1 -> a place on the rounded box, pushed in and out"""
-    q = V(u, 0, w); m = max(abs(u), abs(w)); q = q * mix(1, m / max(1e-6, math.hypot(u, w)), .38); top = 1 - .22 * max(0, v - .7) / .3; lump = 1 + .20 * (rnd(round(u * 3), round(v * 8), round(w * 3)) - .5) + .10 * math.sin(v * 9 + u * 3 + w); return V(q[0] * W * top * lump, .06 + (H - .06) * v + (.10 * rnd(u, w) - .13 * (u * u + w * w)) * (v > .98), q[2] * D * top * lump)
+    q = V(u, 0, w); m = max(abs(u), abs(w)); q = q * mix(1, m / max(1e-6, math.hypot(u, w)), .72); top = 1 - .42 * (max(0, v - .5) / .5) ** 2; lump = 1 + .20 * (rnd(round(u * 3), round(v * 8), round(w * 3)) - .5) + .10 * math.sin(v * 9 + u * 3 + w); return V(q[0] * W * top * lump, .06 + (H - .06) * v + (.10 * rnd(u, w) - .13 * (u * u + w * w)) * (v > .98), q[2] * D * top * lump)
 def skin(f, nu, nv, wide, high):
     for i in range(nu):
         for j in range(nv):
-            u0, u1, v0, v1 = i / nu, (i + 1) / nu, j / nv, (j + 1) / nv; c = lambda v: WHITE * (.58 + .42 * v) if high > 1.5 else WHITE * 1.; quad([f(u0, v0), f(u1, v0), f(u1, v1), f(u0, v1)], cell("hedge", u0 * wide / 2.4, 1 - v1 * high / 2.4, u1 * wide / 2.4, 1 - v0 * high / 2.4), [c(v0), c(v0), c(v1), c(v1)])
+            u0, u1, v0, v1 = i / nu, (i + 1) / nu, j / nv, (j + 1) / nv; c = lambda v: WHITE * (.74 + .34 * v) if high > 1.5 else WHITE * 1.; quad([f(u0, v0), f(u1, v0), f(u1, v1), f(u0, v1)], cell("hedge", u0 * wide / 2.4, 1 - v1 * high / 2.4, u1 * wide / 2.4, 1 - v0 * high / 2.4), [c(v0), c(v0), c(v1), c(v1)])
 skin(lambda a, b: bush(2 * a - 1, b, 1), 3, 4, 1.6, 2.4); skin(lambda a, b: bush(1 - 2 * a, b, -1), 3, 4, 1.6, 2.4); skin(lambda a, b: bush(1, b, 1 - 2 * a), 2, 4, .95, 2.4); skin(lambda a, b: bush(-1, b, 2 * a - 1), 2, 4, .95, 2.4); skin(lambda a, b: bush(2 * a - 1, 1, 1 - 2 * b), 3, 2, 1.6, .95)
 part = 1
-for x0, x1, z, k in ((-.72, .02, .20, 0), (-.05, .72, -.16, .5), (-.40, .46, .02, .25)): quad([V(x0, 2.10, z), V(x1, 2.10, z), V(x1, 2.62 + k * .2, z * 1.3), V(x0, 2.62, z * 1.3)], cell("fringe", k * .5, 0, k * .5 + .75, 1), WHITE, LEAF)
+for x0, x1, z, k in ((-.72, .02, .20, 0), (-.05, .72, -.16, .5), (-.40, .46, .02, .25)): quad([V(x0, 2.10, z), V(x1, 2.10, z), V(x1, 2.62 + k * .2, z * 1.3), V(x0, 2.62, z * 1.3)], cell("fringe"), WHITE, LEAF)
 for s in (1, -1):
-    for y0, z in ((.35, .1), (1.15, -.12)): p = [V(s * W * .92, y0, z), V(s * W * .92, y0 + .95, z), V(s * (W + .30), y0 + .95, z * 1.6), V(s * (W + .30), y0, z * 1.6)]; c = cell("fringe", .1, .1, .9, 1); quad([p[0], p[3], p[2], p[1]], [c[1], c[2], c[3], c[0]], WHITE * .92, LEAF)
+    for y0, z in ((.35, .1), (1.15, -.12)): p = [V(s * W * .92, y0, z), V(s * W * .92, y0 + .95, z), V(s * (W + .30), y0 + .95, z * 1.6), V(s * (W + .30), y0, z * 1.6)]; c = cell("fringe"); quad([p[0], p[3], p[2], p[1]], [c[1], c[2], c[3], c[0]], WHITE * .92, LEAF)
+for i in range(14):                                                               # sprigs that stand out of it on all sides, so its outline is never a wall
+    a = i * 2.4; v = .30 + .66 * rnd(i, 3); f = bush(math.cos(a), v, math.sin(a)); o = unit(V(math.cos(a) / W, .25 + .9 * (v > .8), math.sin(a) / D)); blade("leaf", f - o * .06, unit(o + V(.5 * (rnd(i, 1) - .5), .35, .5 * (rnd(i, 2) - .5))), unit(np.cross(o, V(0, 1, .3 * (rnd(i, 4) - .5)))), .40 + .12 * rnd(i, 5), .19, -.05)
 part = 2; stem("bark", [V(-.3, -.1, 0), V(-.26, .3, 0)], lambda k: .07, 4); stem("bark", [V(.3, -.1, .05), V(.34, .3, .05)], lambda k: .06, 4, 30)
 done("HEDGE")
 # ------------------------------------------------------------------ the thistle: a stalk with spiny leaves, the closed head with its purple tuft, and the head that has burst and is full of silver down
@@ -98,14 +100,13 @@ def spines(k0=0):
 hoop("bract", 8, BULB, 0, 1); spines(); part = 1
 hoop("tuft", 8, ((.34, .84), (.47, 1.20), (.70, 1.62)), .5, 1, LEAF); hoop("tuft", 6, ((.20, .90), (.24, 1.35), (.36, 1.80)), 0, 1, LEAF, V(1, .92, 1.) * 1.); hoop("tuft", 8, ((.36, .82), (.66, 1.08), (.98, 1.28)), 0, 1, LEAF, V(.86, .80, .92)); done("HEAD")
 hoop("bract", 8, ((.10, 0), (.46, .12), (.68, .36), (.80, .62), (.98, .80)), 0, 1, LEAF); spines(); part = 1; hoop("down", 8, ((.44, .30), (.60, .62), (.80, .92)), .5, 1, LEAF); hoop("down", 6, ((.16, .30), (.24, .66), (.34, 1.02)), 0, 1, LEAF); done("HUSK")
-# ------------------------------------------------------------------ berries: a bunch for the open hand, and a single one
-def berry(c, r, n=6, m=3, kind=GEM):
+# ------------------------------------------------------------------ berries: a bunch for the open hand (the small ones on the wreaths are cut-outs of the sheet, "round")
+def berry(c, r, n=8, m=4, kind=MATTE):
     for i in range(m):
         for k in range(n):
             q = lambda a, b: V(c) + V(math.cos(tau * a / n) * math.sin(math.pi * b / m), -math.cos(math.pi * b / m), -math.sin(tau * a / n) * math.sin(math.pi * b / m)) * r; quad([q(k, i), q(k + 1, i), q(k + 1, i + 1), q(k, i + 1)], cell("berry", .10 + .8 * (k % 3) / 3, 1 - (i + 1) / m, .10 + .8 * (k % 3 + 1) / 3, 1 - i / m), WHITE, kind)
 for c, r in (((0, .10, 0), .115), ((.17, .09, .05), .10), ((-.15, .09, .08), .105), ((.03, .09, -.17), .10), ((-.06, .24, -.03), .10), ((.10, .23, -.02), .09)): berry(c, r)
 part = 1; blade("leaf", (.05, .04, .05), (.8, .25, .7), (.7, 0, -.8), .42, .17, -.03); blade("leaf", (-.05, .04, -.05), (-.9, .2, -.3), (-.3, 0, .9), .42, .17, -.03); blade("rust", (0, .04, -.05), (.35, .25, -.9), (-.9, 0, -.35), .36, .15, -.03); done("BERRIES")
-berry((0, 0, 0), .5, 5, 2); done("BERRY")
 
 # ------------------------------------------------------------------ into Blender: one object each with its unwrapping, the shade of joints and corners baked, the scene saved
 bpy.ops.wm.read_factory_settings(use_empty=True)

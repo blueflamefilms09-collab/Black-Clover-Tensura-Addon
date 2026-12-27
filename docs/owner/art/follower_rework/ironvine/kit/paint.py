@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 OUT = sys.argv[1]; R = np.random.RandomState(11); tau = 2 * math.pi
 hx = lambda h: np.array([h >> 16 & 255, h >> 8 & 255, h & 255], float)
 def ramp(cols, v): cols = [hx(c) for c in cols]; return cols[max(0, min(len(cols) - 1, int(v)))]
-STEEL = (0x3E4A5A, 0x5C6B7E, 0x8493A6, 0xAFBCCB, 0xD6E0EA, 0xF6FBFF); PATINA = (0x1E3F40, 0x2F5F5C, 0x468479, 0x69A898, 0x97CDBC, 0xCDEFE2); BARK = (0x27323A, 0x3A4A52, 0x54676C, 0x748C8C, 0x9DB8B2, 0xCFE4DC); EARTH = (0x3A2A20, 0x533C2C, 0x6E523C, 0x8A6A4E)
+STEEL = (0x3E4A5A, 0x5C6B7E, 0x8493A6, 0xAFBCCB, 0xD6E0EA, 0xF6FBFF); PATINA = (0x1E3F40, 0x2F5F5C, 0x468479, 0x69A898, 0x97CDBC, 0xCDEFE2); BARK = (0x27323A, 0x3A4A52, 0x54676C, 0x748C8C, 0x9DB8B2, 0xCFE4DC); EARTH = (0x2A251F, 0x3B332A, 0x4D4337, 0x625647)
 im = np.zeros((128, 128, 4))
 def put(x0, y0, w, h, f):
     n = R.rand(h, w)

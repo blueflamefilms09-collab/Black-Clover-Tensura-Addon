@@ -80,22 +80,14 @@ def nine_candles(f):                                     # nine candles in a rin
 
 
 HAND = ["..D.D....", ".DDDD.D..", ".DDDDDD.D", ".DDDDDDDD", "..DDDDDD.", "..DDDDD..", "...DDDD..", "...DDDD..", "...DDDD.."]
-def long_shadow(f):                                      # the last sun stands behind the crook, its shadow runs out towards us (0-5), hands of dusk rise from it (4-6), grasp (7-10) and sink
-    s = scene("Unique", f, (72, 40, 108), (238, 128, 78), 4); g = ease(span(f, -2, 4.6)) * (1 - ease(span(f, 11.4, 15.6))); hy = ease(span(f, 2.6, 5.6)) * (1 - ease(span(f, 10, 13.4))); p = Pen(); p.oval(12, 14.4, 10, (255, 150, 70)); p.oval(12, 14.4, 8.2, (255, 206, 104)); p.oval(12, 13.4, 5.6, PALE); s.put(p, False)
-    p = Pen(); p.rect(0, 14.6, 32, 32, (196, 104, 78)); p.rect(0, 14.6, 32, 16, (255, 190, 110)); p.rect(0, 20, 32, 24, (160, 78, 78)); p.rect(0, 24, 32, 32, (124, 58, 76)); s.put(p, False); V, L = (52, 24, 84), 14.4 * g
-    p = Pen()                                            # the shadow: the crook laid along the ground, wider towards us, gold at its rim
-    for w, c in ((1.2, (255, 206, 104)), (0, V)):
-        p.poly([(15 - w * .5, 15), (17 + w * .5, 15), (17 + .22 * L + w, 15 + L * .62), (15 - .22 * L - w, 15 + L * .62)], c)
-        if g > .4: k = (g - .4) / .6; p.line([(16 + 4 * sin(-1.5 + v * .5 * k) * 2 * g + 0, 15 + L * .8 + 2.8 * cos(-1.5 + v * .5 * k) * -1.2 * g + 1.2) for v in range(8)], c, 3.6 * g + 1.6 * w)
-    s.put(p, False)
-    crook(s, [(14.6, 17), (14.6, 9), (15.4, 5), (18.2, 3.8), (21.6, 4.4), (22.4, 6.6)], 1.9, (60, 36, 62), (110, 70, 80)); lantern(s, 22.6, 11.6, 5, 1)
-    if hy > .05:
-        for sx in (-1, 1):                               # two hands of dusk
-            rows = HAND; rows = [r[::-1] for r in rows] if sx < 0 else rows; X = 16 + sx * (8.6 - (f in (7, 9)) * 1.6) - 4.5; Y = 29 - 13 * hy + (f % 2 if 7 <= f <= 10 else 0); im = Image.new("RGBA", (32, 32)); px(im, rows + [rows[-1]] * 6, X, Y, {"D": (92, 50, 138)}); q = im.load()
-            for y in range(1, 32):
-                for x in range(1, 31):
-                    if q[x, y][:3] == (92, 50, 138) and q[x - 1, y][:3] == K and q[x, y][3]: q[x, y] = (178, 116, 206, 255)
-            s.paste(im)
+def long_shadow(f):                                      # the great last sun stands on the edge of the land with the crook in front of it; the shadow of the crook runs out towards us (0-6), sways, and draws back
+    s = scene("Unique", f, (72, 40, 108), (238, 128, 78), 4); g = ease(span(f, -2, 5)) * (1 - ease(span(f, 10.4, 15.6))); G = 17; V = (58, 26, 92); sw = .8 * sin(tau * s.t * 2)
+    p = Pen(); p.oval(16, 13.6 + g, 11, (255, 150, 70)); p.oval(16, 13.6 + g, 9.4, (255, 214, 116)); p.oval(16, 13.6 + g, 6.4, PALE); s.put(p, False)
+    p = Pen(); p.rect(0, G, 32, 32, (214, 112, 78)); p.rect(0, G, 32, G + 1, (255, 204, 124)); p.rect(0, 23, 32, 32, (186, 88, 78)); s.put(p, False)
+    if g > .1:                                           # the same crook, laid along the ground: wider and wider towards us
+        L = 9.6 * g; at = lambda u, v: (16 + u * (1 + 1.1 * v * g) + sw * v, G + L * v); p = Pen()
+        q = [at(-3, 0), at(-3, .6), at(-2.2, .84), at(.4, .98), at(3.4, .84), at(4, .56), at(2.6, .36)]; p.line(q, V, 1.6 + 1.1 * g); s.put(p, False)
+    c = (46, 26, 58); q = [(13, G + 1), (13, 9.4), (13.8, 6.6), (16.4, 5), (19.4, 6), (20.8, 8.8), (19.6, 11.6), (17.6, 12)]; p = Pen(); p.line(q, c, 2.1); s.put(p)
     return finish(s)
 
 
@@ -154,7 +146,7 @@ ICONS = [("dusk_moth_light", "Moth Light", "Extra", "A great moth of warm light 
          ("dusk_last_light_of_evening", "Last Light of Evening", "Unique", "Their crescent lantern swings beside them. Wakes five passives and holds six attacks.", last_light),
          ("dusk_shepherds_hook", "Shepherd's Hook", "Unique", "Attack. A giant crook of light goes round two foes and draws them off.", shepherds_hook),
          ("dusk_nine_candles", "Nine Candles", "Unique", "Attack. Nine candles are lit one after another and flare together.", nine_candles),
-         ("dusk_long_shadow", "Long Shadow", "Unique", "Attack. The crook's shadow runs out and hands of dusk rise from it.", long_shadow),
+         ("dusk_long_shadow", "Long Shadow", "Unique", "Attack. The crook stands before the last sun and its shadow runs out towards us.", long_shadow),
          ("dusk_lullaby", "Lamplighter's Lullaby", "Unique", "Attack. Two notes that are lamps sway while lines of music wind past.", lullaby),
          ("dusk_stole_of_mercy", "Stole of Mercy", "Unique", "Attack. The bands of the stole wrap round them like a cocoon.", stole_of_mercy),
          ("dusk_lantern_of_dusk", "Lantern of Dusk", "Unique", "Attack, the big one. A great crescent lantern is lit and its rings of light spread.", lantern_of_dusk)]

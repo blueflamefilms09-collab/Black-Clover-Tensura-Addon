@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 OUT = sys.argv[1]; tau = 2 * math.pi; R = np.random.RandomState(11)
 # where a thing lies on the sheet: x, y, wide, high. The three stems run round the sheet along x
 AT = {"bark": (0, 0, 256, 16), "green": (0, 16, 256, 16), "root": (0, 32, 256, 16), "petal": (0, 48, 48, 48), "heart": (48, 48, 32, 32), "leaf": (80, 48, 48, 48), "rust": (128, 48, 48, 48), "berry": (176, 48, 16, 16), "thorn": (192, 48, 16, 16), "wood": (208, 48, 48, 16), "ice": (176, 64, 16, 16),
-      "hedge": (0, 96, 64, 64), "fringe": (64, 96, 64, 32), "tuft": (128, 96, 64, 48), "bract": (64, 128, 64, 32), "spine": (192, 96, 32, 64), "seed": (0, 160, 48, 48), "petal2": (48, 160, 48, 48), "soil": (96, 160, 32, 32), "down": (128, 160, 64, 48)}
+      "hedge": (0, 96, 64, 64), "fringe": (64, 96, 64, 32), "tuft": (128, 96, 64, 48), "bract": (64, 128, 64, 32), "spine": (192, 96, 32, 64), "seed": (0, 160, 48, 48), "petal2": (48, 160, 48, 48), "soil": (96, 160, 32, 32), "down": (128, 160, 64, 48), "round": (0, 208, 16, 16)}
 
 def sigil():
     N = 1024; im = Image.new("L", (N, N)); d = ImageDraw.Draw(im); c = N / 2; P = lambda r, a: (c + math.cos(a) * r * c, c + math.sin(a) * r * c)
@@ -89,12 +89,13 @@ paint("leaf", leaf((0x24481E, 0x32602A, 0x457C34, 0x5F9A42, 0x82B955), 0xB4D37C)
 paint("berry", lambda x, y, w, h: (ramp((0x5C0C18, 0x8A1220, 0xB81C2C, 0xDC3440, 0xF2636A, 0xFFD8D0), max(0, min(.99, 1.02 - math.hypot(x / 15 - .34, y / 15 - .30) * 1.15))), .8 + .2 * ((x * 7 + y * 5) % 4 / 3)))
 paint("thorn", lambda x, y, w, h: (ramp((0x5A1E18, 0x7E3222, 0xA85234, 0xD08A58, 0xF0CFA0), .95 - y / 16 + .12 * ((x // 3) % 2)), .9))
 nw = noise(48, 16, 6, 2, 41); paint("wood", lambda x, y, w, h: (ramp((0x4A2A1E, 0x6A3E2C, 0x8A5840, 0xA87656), nw[y, x]), .75 + .25 * nw[y, x]))
+paint("round", lambda x, y, w, h: (ramp((0x5C0C18, 0x8A1220, 0xB81C2C, 0xDC3440, 0xF2636A, 0xFFD8D0), max(0, min(.99, 1.02 - math.hypot(x / 15 - .34, y / 15 - .30) * 1.15))), 1 if math.hypot(x - 7.5, y - 7.5) < 7.7 else 0))
 paint("ice", lambda x, y, w, h: (ramp((0x5A9BE8, 0x7FB4E8, 0xA9D2FF, 0xD8ECFF, 0xF6FBFF), max(0, min(.99, .5 + (8 - y) / 20 + .2 * ((x // 4) % 2)))), 1))
 # the hedge: leaves in three depths, each with a lit edge and a vein; dark holes between them
 def leaves(w, h, n, seed, fringe=False):
     r = np.random.RandomState(seed); im = np.zeros((h, w, 4)); pal = (((0x14290F, 0x1D3A16, 0x264A1C),), ((0x264A1C, 0x35642A, 0x457C34),), ((0x3D7030, 0x569140, 0x7FB452),))
     if not fringe: im[..., :3] = hexc(0x142812); im[..., 3] = 170
-    for d in range(3):
+    for d in range(1 if fringe else 0, 3):
         for _ in range(n):
             x, y, a, s = r.rand() * w, r.rand() * h, r.rand() * tau, 3.4 + 2.2 * r.rand(); c = pal[d][0]
             if fringe: y = h - abs(r.normal()) * h * (.36 + .10 * d) if d < 2 else h - r.rand() ** 1.4 * h * .62
@@ -103,10 +104,10 @@ def leaves(w, h, n, seed, fringe=False):
                     p, q = (i * math.cos(a) + j * math.sin(a)) / s, (-i * math.sin(a) + j * math.cos(a)) / (s * .62); e = p * p + q * q * (1 + .7 * p)
                     if e > 1: continue
                     X, Y = int(x + i) % w, int(y + j)
-                    if fringe and not 0 <= Y < h: continue
+                    if fringe and (not 0 <= Y < h or not 0 <= int(x + i) < w or Y < h * (1 - math.sin(math.pi * (X + .5) / w) ** .6) + 1.5 * math.sin(X * 1.3)): continue          # a heap of leaves that runs out on both sides, no straight cut
                     Y %= h; im[Y, X, :3] = hexc(c[1] if abs(q) < .16 else c[2] if q < 0 else c[0] if e > .62 else c[1]); im[Y, X, 3] = 150 + 35 * d
     return im
-x, y, w, h = AT["hedge"]; S[y:y + h, x:x + w] = leaves(64, 64, 95, 51); x, y, w, h = AT["fringe"]; S[y:y + h, x:x + w] = leaves(64, 32, 34, 52, True)
+x, y, w, h = AT["hedge"]; S[y:y + h, x:x + w] = leaves(64, 64, 95, 51); x, y, w, h = AT["fringe"]; S[y:y + h, x:x + w] = leaves(64, 32, 44, 52, True)
 for bx, by in ((9, 14), (13, 17), (40, 44), (44, 41), (52, 9), (22, 52)):                          # red berries in it
     for j in range(4):
         for i in range(4):
@@ -138,4 +139,6 @@ ns = noise(32, 32, 2, 2, 71); paint("soil", lambda x, y, w, h: (ramp((0x2C1D14, 
 nd = [((.70 + .30 * R.rand()) * (1 if k % 3 == 1 else .82 if k % 3 == 0 else .30), R.rand()) for k in range(64)]                      # loose silver hairs with air between them, a white tip on each
 paint("down", lambda x, y, w, h: None if 1 - (y + .5) / h > nd[x][0] else (hexc(0xFFFFFF) if 1 - (y + 2.5) / h > nd[x][0] else ramp((0x8C86A8, 0xB4B4D0, 0xDCE2F2, 0xF6FAFF), .30 * nd[x][1] + .75 * (1 - y / h)), .8))
 if __name__ == "__main__":
+    for _ in range(24):                                                       # the clear pixels take the colour beside them, or the smoothing of the picture draws a black line round every cut-out
+        clear = S[..., 3] == 0; known = (~clear | (S[..., :3].sum(-1) > 0)).astype(float); near = [(0, 1), (0, -1), (1, 0), (-1, 0)]; n = sum(np.roll(known, k, (0, 1)) for k in near); c = sum(np.roll(S[..., :3] * known[..., None], k, (0, 1)) for k in near); take = clear & (known == 0) & (n > 0); S[take, :3] = c[take] / n[take][:, None]
     sigil(); Image.fromarray(S.clip(0, 255).astype(np.uint8), "RGBA").save(os.path.join(OUT, "magic_kit_thornbow.png"))

@@ -77,7 +77,7 @@ final class IronvineMoves {
     private static final float BX = 0, BY = 1.72f, BZ = 8.05f, NY = 0.90f, NZ = -0.436f;
     /** Its five rings of petals from the heart outward: how many, how far each opens, how large, how far from the middle. */
     private static final int[] PETALS = {3, 4, 5, 5, 6};
-    private static final float[] OPEN = {0.10f, 0.36f, 0.70f, 1.04f, 1.36f}, SIZE = {1.20f, 1.32f, 1.50f, 1.55f, 1.78f}, FROM = {0.10f, 0.15f, 0.20f, 0.24f, 0.27f};
+    private static final float[] OPEN = {0.10f, 0.34f, 0.64f, 0.93f, 1.20f}, SIZE = {1.20f, 1.32f, 1.50f, 1.55f, 1.78f}, FROM = {0.10f, 0.15f, 0.20f, 0.24f, 0.27f};
 
     /** The thrust sends a bud of iron along a line of light; on the spot it opens petal by petal, red-hot at the rims, bursts its heat out as petals of light, cools to steel and comes apart; one leaf stays in the air a little longer. */
     private static void ironBloom(MagicMesh m, float t) {
@@ -110,17 +110,19 @@ final class IronvineMoves {
             m.ribbon(k == 0 ? FLAME : RIBBON, true, k == 0 ? 3 : 2, -t * 0.15f);
         }
         for (int s = 0; s < 2; s++) {                                          // two tendrils wind along it and open behind its head
-            for (int q = 0, n = m.some(34, 16); q <= n; q++) { float f = q / (float) n * head, old = clamp((e - f * 2.6f) / 9), a = f * 14 + s * 3.14f - t * 0.12f, r = 0.10f + 0.26f * ease(old); m.point(mix(sx, BX, f) + cos(a) * r, mix(sy, BY + 0.2f, f) + sin(a) * r, mix(1, BZ, f), 0.06f, alpha(s == 0 ? MINT : STEEL, left * (1 - 0.4f * old))); }
+            for (int q = 0, n = m.some(34, 16); q <= n; q++) { float f = q / (float) n * head, old = clamp((e - f * 2.6f) / 9), a = f * 10 + s * 3.14f - t * 0.12f, r = 0.10f + 0.26f * ease(old); m.point(mix(sx, BX, f) + cos(a) * r, mix(sy, BY + 0.2f, f) + sin(a) * r, mix(1, BZ, f), 0.06f, alpha(s == 0 ? MINT : STEEL, left * (1 - 0.4f * old))); }
             m.ribbon(RIBBON, true, 5, 0);
         }
         float hx = mix(sx, BX, head), hy = mix(sy, BY + 0.2f, head), hz = mix(1, BZ, head), on = 1 - smooth((t - 11) / 3);
         m.sprite(SPARK, true, hx, hy, hz, 1.1f * on, 0, alpha(PALE, on)); m.light(hx, hy, hz, 0.9f, MINT, 0.7f * on);
     }
 
+    /** The jolt that goes through the iron when the heat leaves it. */
+    private static float burst(float t) { return span(t, 21.2f, 22.2f, 22.6f, 30); }
     private static float loose(float t, int k, int i) { return clamp((t - 44 - (4 - k) * 1.5f - 1.6f * rnd(i, k + 3)) / 9); }
 
     private static void rose(MagicMesh m, float t) {
-        float born = ease((t - 10) / 4.5f), warm = smooth((t - 9.5f) / 2) * (1 - smooth((t - 25) / 15)), hum = 1 + 0.02f * sin(t * 1.7f) * warm;
+        float born = ease((t - 10) / 4.5f), warm = smooth((t - 9.5f) / 2) * (1 - smooth((t - 25) / 15)), hum = 1 + 0.02f * sin(t * 1.7f) * warm + 0.05f * burst(t);
         if (born <= 0) return;
         for (int k = 0; k < 5; k++) {
             float o = clamp((t - 13.2f - (4 - k) * 0.9f) / 8.5f), open = o >= 1 ? 1 : mix(smooth(o), ease(o), 0.4f) + 0.07f * sin(3.1416f * o) * o, tilt = mix(-0.02f - 0.055f * k, OPEN[k], open), size = SIZE[k] * (0.32f + 0.68f * born) * mix(0.80f - 0.02f * k, 1, open) * hum, from = FROM[k] * (0.35f + 0.65f * born) * mix(0.75f, 1, open);
@@ -129,7 +131,7 @@ final class IronvineMoves {
                 float u = loose(t, k, i);
                 if (u >= 1) continue;
                 float a = TAU * (i + 0.5f * (k % 2)) / PETALS[k] + k * 0.4f + 0.5f * (1 - open) * (k % 2 == 0 ? 1 : -1), ox = cos(a), q = sin(a), oy = -NZ * q, oz = NY * q, off = from + 0.40f * ease(u), up = 0.05f * k * -1 + 0.25f * u;      // o lies across the way it looks
-                lean(m, d, BX + ox * off, BY + NY * up + oy * off, BZ + NZ * up + oz * off, 0, NY, NZ, ox, oy, oz, tilt + 0.16f * u, size * (1 - 0.12f * u), 0.74f * warm * clamp(1 - u * 2), Math.max(0.62f * warm * (1 - 0.10f * k), clamp(u * 1.6f)), u > 0 ? PALE : RED, u * u);
+                lean(m, d, BX + ox * off, BY + NY * up + oy * off, BZ + NZ * up + oz * off, 0, NY, NZ, ox, oy, oz, tilt + 0.16f * u + 0.05f * k * burst(t), size * (1 - 0.12f * u), 0.74f * warm * clamp(1 - u * 2), Math.max(0.62f * warm * (1 - 0.10f * k), clamp(u * 1.6f)), u > 0 ? PALE : RED, u * u);
             }
         }
         float in = warm * smooth((t - 14) / 6);
@@ -165,16 +167,29 @@ final class IronvineMoves {
 
     /** Full bloom: the heat leaves the iron as a ring of petals of light that open wide, turn over and burn away; a wave on the ground shows how far it cuts. */
     private static void heat(MagicMesh m, float t) {
-        float e = (t - 21.4f) / 17;
+        float e = (t - 21) / 17;
         if (e <= 0 || e >= 1) return;
         float f = (1 - e) * (1 - e), cy = BY + 0.55f, cz = BZ - 0.25f;
-        m.sprite(SPARK, true, BX, cy + 0.5f, cz, 3.6f * f * f, 0, alpha(GLOWING, f)); m.halo(BX, cy + 0.4f, cz, 0.8f, 3.2f, alpha(EMBER, 0.5f * f * f));
+        m.halo(BX, cy + 0.4f, cz, 0.8f, 3.4f, alpha(EMBER, 0.55f * f * f)); m.light(BX, cy + 0.35f, cz, 0.9f, GLOWING, 0.8f * f * f);
         m.wave(BX, 0.10f, 8, 0, 1, 0, 4.3f, clamp(e * 1.25f), EMBER); m.wave(BX, 0.14f, 8, 0, 1, 0, 3.6f, clamp(e * 1.25f - 0.12f), MINT);
-        for (int i = 0, n = m.some(12, 8); i < n; i++) {
-            float a = TAU * i / n + 0.2f * rnd(i, 5), go = ease(e * (0.85f + 0.3f * rnd(i, 6))), r = 1.1f + 3.0f * go, ox = cos(a), oz = sin(a), y = cy + 0.2f + (1.1f + 0.9f * rnd(i, 7)) * go - 2.2f * e * e, l = 1.15f * (1 - 0.35f * e), w = 0.40f * (1 - 0.5f * e), roll = (rnd(i, 8) - 0.5f) * 1.6f + 1.4f * e, sx = -oz * cos(roll), sy = sin(roll), sz = ox * cos(roll);
-            for (int q = 0; q <= 5; q++) { float g = q / 5f, b = r - l * 0.5f + l * g; m.point(BX + ox * b, y + 0.16f * sin(3.1416f * g) - 0.15f * g * g, cz + oz * b, w * 1.25f, alpha(blend(i % 2 == 0 ? EMBER : RED, i % 2 == 0 ? GLOWING : EMBER, g), clamp(1.25f * (1 - e)) * (0.5f + 0.5f * g))); }
-            m.blade(LEAF, true, 1, 0, sx, sy, sz);
-            m.streak(SPARK, true, BX + ox * (r + 0.7f), y + 0.1f, cz + oz * (r + 0.7f), ox * 0.6f, 0.1f - e * 0.5f, oz * 0.6f, 0.12f, alpha(EMBER, 0), alpha(GLOWING, 1 - e));
+        float fast = clamp(e * 2.4f), thin = (1 - fast) * (1 - fast);
+        for (int i = 0, n = m.some(16, 9); i < n && thin > 0; i++) {              // needles of light, all ways at once
+            float a = TAU * i / n + 0.3f * rnd(i, 9), up = 0.10f + 1.05f * rnd(i, 10), c = cos(up), ox = cos(a) * c, oy = sin(up), oz = sin(a) * c, r = 0.9f + 3.4f * ease(fast), l = 2.4f * (1 - 0.6f * fast);
+for (int q = 0; q <= 3; q++) { float g = q / 3f, b = r - l * (1 - g); m.point(BX + ox * b, cy + oy * b, cz + oz * b, q == 1 ? 0.03f : q == 2 ? 0.055f : 0.002f, alpha(blend(EMBER, i % 3 == 0 ? WHITE : GLOWING, g), thin * g)); }
+            m.ribbon(SOFT, true, 0, 0.5f);
+        }
+        float grown = ease(e * 2.8f), out = 1 - smooth((e - 0.25f) / 0.75f);
+        for (int ring = 0; ring < 2; ring++) for (int i = 0; i < 7; i++) {         // a second rose, of light alone, opens out of the iron one: seven wide petals low, seven steep ones over them; it grows past it and thins out
+            float a = TAU * (i + 0.5f * ring) / 7 + 0.25f * e * (ring == 0 ? 1 : -1), ox = cos(a), oz = sin(a), up = (ring == 0 ? 0.75f : 1.20f) - 0.45f * grown, l = (ring == 0 ? 2.3f : 2.0f) * (0.35f + 0.65f * grown), r0 = (ring == 0 ? 0.45f : 0.20f) + (ring == 0 ? 1.7f : 1.1f) * grown * grown, y0 = cy - 0.15f + 0.9f * grown * grown, w = (ring == 0 ? 0.62f : 0.50f) * (0.4f + 0.6f * grown);
+            for (int k = 0; k < 2; k++) {
+                float x = r0, y = y0;
+                for (int q = 0; q <= 6; q++) {
+                    float g = q / 6f, bend = up - (ring == 0 ? 1.0f : 0.45f) * g * g, fat = (float) Math.pow(Math.max(0, sin(3.1416f * (0.03f + 0.967f * (float) Math.pow(g, 1.25)))), 0.7);
+                    m.point(BX + ox * x, y, cz + oz * x, w * (k == 0 ? 1 : 0.9f) * fat + 0.004f, alpha(k == 0 ? blend(RED, GLOWING, g * g) : EMBER, out * (k == 0 ? 0.45f + 0.5f * g : 0.75f)));
+                    x += cos(bend) * l / 6; y += sin(bend) * l / 6;
+                }
+                m.blade(k == 0 ? RIBBON : SOFT, k == 0, k == 0 ? 0.6f : 0, k == 0 ? 0.1f * i : 0.5f, -oz, 0, ox);
+            }
         }
     }
 
@@ -189,8 +204,8 @@ final class IronvineMoves {
         }
         float e = clamp((t - 47) / 17), on = smooth((t - 45) / 3), end = smooth((t - 64) / 5.5f), s = sin(e * 11), x = 0.35f + 0.55f * s * (1 - e * 0.5f), y = 0.07f + 3.1f * (1 - e) * (1 + 0.06f * cos(e * 22)), z = 7.5f + 0.3f * cos(e * 7), roll = 0.75f * cos(e * 11) * (1 - e * e);
         if (end >= 1) return;
-        float cr = cos(roll), sr = sin(roll), h = 0.62f * on;
-        Props.thing(m, KIT_IRONVINE, IronvineModels.LEAF, x - 0.3f * cr, y - 0.3f * sr, z, cr, sr, 0, 0, 0, 1, h, -9, 99, 0, end, PALE, end * end);
+        float cr = cos(roll), sr = sin(roll), h = 1.05f * on;
+        Props.thing(m, KIT_IRONVINE, IronvineModels.LEAF, x - 0.5f * cr, y - 0.5f * sr, z, cr, sr, 0, 0, 0, 1, h, -9, 99, 0, end, PALE, end * end);
         m.sprite(SOFT, true, x, y, z, 0.55f, 0, alpha(MINT, 0.35f * on * (1 - end)));
     }
 
@@ -207,12 +222,12 @@ final class IronvineMoves {
             if (e <= 0 || e >= life) continue;
             float u = e / life, left = 1 - u * u, dim = beside(m, TX[i], TY[i]), head = clamp(e / 1.5f), end = i == 2 ? 7.0f : 6.3f, z0 = mix(1.1f, 3.6f, smooth((u - 0.25f) / 0.75f)), z1 = mix(1.6f, end, ease(head)), big = i == 2 ? 1.25f : 1;
             for (int k = 0; k < 3; k++) {                                         // the needle: thick a third of the way, a hair at both ends
-                for (int q = 0; q <= 8; q++) { float f = q / 8f, z = mix(z0, z1, f), r = (float) Math.pow(Math.max(0, sin(3.1416f * (0.04f + 0.96f * (float) Math.pow(f, 0.7)))), 0.8) * (k == 0 ? 0.26f : k == 1 ? 0.10f : 0.035f) * big * (0.35f + 0.65f * left); m.point(tx(i, z), ty(i, z), z, r + 0.006f, alpha(k == 0 ? TEAL : k == 1 ? STEEL : WHITE, left * dim * (k == 0 ? 0.65f : 1))); }
+                for (int q = 0; q <= 8; q++) { float f = q / 8f, z = mix(z0, z1, f), r = (float) Math.pow(Math.max(0, sin(3.1416f * (0.04f + 0.96f * (float) Math.pow(f, 0.7)))), 0.8) * (k == 0 ? 0.24f : k == 1 ? 0.07f : 0.03f) * big * (0.35f + 0.65f * left); m.point(tx(i, z), ty(i, z), z, r + 0.006f, alpha(k == 0 ? TEAL : k == 1 ? STEEL : WHITE, left * dim * (k == 0 ? 0.65f : 1))); }
                 m.ribbon(k == 0 ? FLAME : k == 1 ? RIBBON : SOFT, true, k == 0 ? 2.5f : k == 1 ? 1.5f : 0, k == 2 ? 0.5f : -t * 0.22f);
             }
             int n = m.some(40, 18);
             for (int s = 0; s < 2; s++) {                                         // the tendril; it opens as it dies
-                for (int q = 0; q <= n; q++) { float f = q / (float) n, z = mix(1.5f, z1, f), a = z * 3.3f * (i == 1 ? -1 : 1) + 3.14f * s, r = big * (0.10f + 0.05f * sin(3.14f * f) + 0.24f * ease(u) * f); m.point(tx(i, z) + cos(a) * r, ty(i, z) + sin(a) * r, z, s == 0 ? 0.05f : 0.03f, alpha(s == 0 ? MINT : STEEL, left * Math.min(1, dim * 1.8f) * clamp((1 - f) * 8 + 0.3f))); }
+                for (int q = 0; q <= n; q++) { float f = q / (float) n, z = mix(1.5f, z1, f), a = z * 3.3f * (i == 1 ? -1 : 1) + 3.14f * s, r = big * (0.10f + 0.05f * sin(3.14f * f) + 0.24f * ease(u) * f); m.point(tx(i, z) + cos(a) * r, ty(i, z) + sin(a) * r, z, s == 0 ? 0.034f : 0.022f, alpha(s == 0 ? MINT : STEEL, left * Math.min(1, dim * 1.8f) * clamp((1 - f) * 8 + 0.3f))); }
                 m.ribbon(RIBBON, true, 5, 0);
             }
             for (int q = 0; q < 9; q++) {                                         // thorns, one after another behind the head
@@ -225,7 +240,7 @@ final class IronvineMoves {
             if (star > 0) {
                 float go = clamp((e - 1.2f) / (life - 1.8f));
                 m.halo(x, y, end, 0.4f, 1.0f * big, alpha(TEAL, 0.55f * star));
-                m.sprite(SPARK, true, x, y, end, 1.25f * big * star, 0.3f * i, alpha(WHITE, star)); m.sprite(SPARK, true, x, y, end, 0.8f * big * star, 0.785f + 0.3f * i, alpha(MINT, star));
+                m.sprite(SPARK, true, x, y, end, 0.95f * big * star, 0.3f * i, alpha(WHITE, star)); m.sprite(SPARK, true, x, y, end, 0.6f * big * star, 0.785f + 0.3f * i, alpha(MINT, star));
                 hoop(m, x, y, end, (0.15f + 0.75f * ease(go)) * big, 0.045f * clamp(go * 5) * (1 - go), alpha(MINT, 1 - go));
                 for (int q = 0; q < 6; q++) { float a = q * 1.047f + i, c = cos(a), s = sin(a), r = (0.2f + 0.8f * ease(go)) * big; m.streak(SPARK, true, x + c * r, y + s * r - 0.4f * go * go, end - 0.2f * go, c * 0.3f, s * 0.3f, -0.1f, 0.10f, alpha(TEAL, 0), alpha(PALE, 1 - go)); }
             }
@@ -244,6 +259,9 @@ final class IronvineMoves {
 
     // ------------------------------------------------------------------ Basket Guard
     private static final int CANES = 5;
+    /** They cross at every multiple of this height; leaves sit on the first, third and fourth of them. */
+    private static final float CROSS = 0.15f;
+    private static final int[] ROW = {1, 3, 4};
     /** The outline of the basket: how wide it is at the height f (0 the ground, 1 the knot over the head). */
     private static float wide(float f, float open) { return 0.98f + 0.62f * sin(3.1416f * Math.min(1, f * 0.93f + 0.06f)) - 0.86f * smooth((f - 0.62f) / 0.38f) + open * (0.25f + 1.75f * f * f); }
     private static float tall(float f, float open) { return 2.78f * f * (1 - 0.30f * open * f); }
@@ -256,23 +274,23 @@ final class IronvineMoves {
         for (int s = 0; s < 2; s++) for (int i = 0; i < CANES; i++) {
             float up = ease((t - 1.2f - 0.55f * i - 0.3f * s) / 8.5f);
             if (up <= 0 || end >= 1) continue;
-            for (int q = 0; q <= 12; q++) { float f = q / 12f * up, a = cane(s, i, f * (1 - 0.45f * open)), r = wide(f, spring) * tight + (weave(f, i, s) * 0.06f); link(cos(a) * r, tall(f, spring) - 0.9f * end * end, sin(a) * r, (0.070f - 0.028f * f) * (q == 12 && up < 1 ? 0.4f : 1) * (1 - 0.8f * end)); }
-            vine(m, 4, 0, 1 - end);
+            for (int q = 0; q <= 16; q++) { float f = q / 16f * up, a = cane(s, i, f * (1 - 0.45f * open)), r = wide(f, spring) * tight + weave(f, s) * 0.055f; link(cos(a) * r, tall(f, spring) - 0.9f * end * end, sin(a) * r, (0.066f - 0.028f * f) * (q == 16 && up < 1 ? 0.4f : 1) * (1 - 0.8f * end)); }
+            vine(m, 3, 0, 1 - end);
             if (up < 1) { float a = cane(s, i, up), r = wide(up, 0); m.sprite(SPARK, true, cos(a) * r, tall(up, 0), sin(a) * r, 0.30f, 0, alpha(PALE, 1 - up * up * up)); }
         }
         for (int row = 1; row <= 3; row++) for (int i = 0; i < CANES; i++) {      // the leaves at the crossings, row by row
-            float f = row * 0.25f - 0.10f, a = TAU * (i + 0.5f * (row % 2)) / CANES, in = clamp((t - 7.6f - 1.5f * row - 0.35f * i) / 3), r = wide(f, spring) * tight + 0.05f, c = cos(a), d = sin(a), pop = ease(in) + 0.25f * sin(3.1416f * in) * (1 - in);
+            float f = ROW[row - 1] * CROSS, a = cane(0, i, f * (1 - 0.45f * open)), in = clamp((t - 7.6f - 1.5f * row - 0.35f * i) / 3), r = wide(f, spring) * tight + 0.05f, c = cos(a), d = sin(a), pop = ease(in) + 0.25f * sin(3.1416f * in) * (1 - in);
             if (in <= 0 || end >= 1) continue;
             float flash = span(t, 11.2f, 12.2f, 12.5f, 17);
             lean(m, IronvineModels.LEAF, c * r, tall(f, spring) - 0.9f * end * end, d * r, 0, 1, 0, c, 0, d, 0.30f + 0.35f * pop + 0.4f * spring, 0.58f * pop, 0, Math.max(0.75f * flash, end), PALE, end * end);
             float glint = 1 - Math.abs(frac((t - 13) * 0.045f - i / (float) CANES - row * 0.1f) - 0.5f) * 14;                 // a glint goes round it while it stands
-            if (flash > 0.02f || glint > 0) m.sprite(SPARK, true, c * (r + 0.12f), tall(f, spring) + 0.12f, d * (r + 0.12f), 0.42f * Math.max(flash, t > 13 && t < 34 ? glint * 0.8f : 0), 0.2f, alpha(WHITE, 0.95f));
+            if (flash > 0.02f || glint > 0) m.sprite(SPARK, true, c * (r + 0.12f), tall(f, spring) + 0.12f, d * (r + 0.12f), 0.30f * Math.max(flash, t > 13 && t < 34 ? glint * 0.8f : 0), 0.2f, alpha(WHITE, 0.95f));
         }
         float bud = ease((t - 9) / 3.5f) * (1 - smooth((t - 33.5f) / 2.5f));
-        if (bud > 0) Props.thing(m, KIT_IRONVINE, IronvineModels.RIVET, 0, tall(1, 0) - 0.02f, 0, 0, 0, 1, -1, 0, 0, 1.15f * bud, -9, 99, 0, 0.7f * span(t, 11, 12, 12.5f, 17), PALE, 0);
+        if (bud > 0) Props.thing(m, KIT_IRONVINE, IronvineModels.RIVET, 0, tall(1, 0) - 0.10f, 0, 0, 0, 1, -1, 0, 0, 1.15f * bud, -9, 99, 0, 0.7f * span(t, 11, 12, 12.5f, 17), PALE, 0);
         float knot = span(t, 8, 12, 33, 36), lap = t * 0.05f;
         if (knot > 0) for (int k = 0; k < 2; k++) {                               // two threads of light run through the weave
-            for (int q = 0, n = m.some(26, 14); q <= n; q++) { float f = q / (float) n, a = lap * (k == 0 ? 1 : -1) * 2 + f * 5.2f * (k == 0 ? 1 : -1), h = 0.12f + 0.62f * f; m.point(cos(a) * (wide(h, 0) + 0.02f), tall(h, 0), sin(a) * (wide(h, 0) + 0.02f), 0.05f, alpha(k == 0 ? MINT : PALE, 0.8f * knot * sin(3.1416f * f))); }
+            for (int q = 0, n = m.some(26, 14); q <= n; q++) { float f = q / (float) n, a = lap * (k == 0 ? 1 : -1) * 2 + f * 6.6f * (k == 0 ? 1 : -1), h = 0.08f + 0.80f * f; m.point(cos(a) * (wide(h, 0) + 0.02f), tall(h, 0), sin(a) * (wide(h, 0) + 0.02f), 0.022f * sin(3.1416f * f) + 0.002f, alpha(k == 0 ? MINT : PALE, 0.8f * knot * sin(3.1416f * f))); }
             m.ribbon(RIBBON, true, 3, t * 0.08f);
         }
         float hit = (t - 11.6f) / 8;
@@ -282,7 +300,7 @@ final class IronvineMoves {
     }
     private static float cane(int s, int i, float f) { return TAU * i / CANES + (s == 0 ? 1 : -1) * f * TAU * 0.5f * 1.3333f; }
     /** Over one, under the next. */
-    private static float weave(float f, int i, int s) { return cos(f * 3.1416f * 8f) * (s == 0 ? 1 : -1); }
+    private static float weave(float f, int s) { return cos(f * 3.1416f / CROSS) * (s == 0 ? 1 : -1); }
 
     // ------------------------------------------------------------------ Trellis Step
     private static final float[] PANEL = {2.3f, 4.7f, 7.1f}, THROUGH = {8.3f, 9.9f, 12.25f};
@@ -352,19 +370,20 @@ final class IronvineMoves {
             for (int q = 0; q <= 6; q++) { float f = q / 6f, l = 0.25f + 2.9f * f, a = open * s; m.point(-sin(a) * l * ny, SY + sin(a) * l * nx + 0.03f, SZ + cos(a) * l, 0.075f, alpha(WHITE, glint * clamp(1 - Math.abs(f - frac(t * 0.13f) * 1.3f) * 4))); }
             m.ribbon(RIBBON, true, 1, 0);
         }
-        float e = (t - 10.9f) / 11;
-        if (e <= 0 || e >= 1) return;
-        float f0 = (1 - e) * (1 - e);
-        for (int s = -1; s <= 1; s += 2) for (int k = 0; k < 3; k++) {             // the way of the two points: broad arcs that meet
-            float l = 3.15f - 0.55f * k, close = ease((t - 10.8f) / 1.3f);
-            for (int q = 0; q <= 9; q++) { float f = q / 9f, a = s * 0.92f * (1 - f * close), r = l * (1 + 0.10f * e); m.point(-sin(a) * r * ny, SY + sin(a) * r * nx, SZ + cos(a) * r, (0.30f - 0.07f * k) * f * clamp((1 - f) * 4 + 0.05f) * (1 - 0.6f * e) + 0.01f, alpha(k == 0 ? TEAL : k == 1 ? MINT : STEEL, f0 * f)); }
+        float swing = (t - 10.8f) / 7;
+        if (swing > 0 && swing < 1) for (int s = -1; s <= 1; s += 2) for (int k = 0; k < 3; k++) {      // the way of the two points: broad arcs that end on the blades
+            float l = 3.15f - 0.55f * k, way = clamp((0.90f - open) / 0.90f), old = (1 - swing) * (1 - swing);
+            for (int q = 0; q <= 9; q++) { float f = q / 9f, a = s * mix(0.90f, open, f), r = l * (1 + 0.06f * swing); m.point(-sin(a) * r * ny, SY + sin(a) * r * nx, SZ + cos(a) * r, (0.30f - 0.07f * k) * way * f * clamp((1 - f) * 4 + 0.05f) + 0.004f, alpha(k == 0 ? TEAL : k == 1 ? MINT : STEEL, old * way * f)); }
             m.ribbon(k == 0 ? FLAME : RIBBON, true, 1.3f, t * 0.05f + k * 0.3f);
         }
+        float e = (t - 11.7f) / 11;
+        if (e <= 0 || e >= 1) return;
+        float f0 = (1 - e) * (1 - e);
         float far = 1.6f + 4.4f * ease(e * 2.2f), z = SZ + 0.6f;                   // the cut itself: one bright line along the middle, crossed by a second
         for (int k = 0; k < 2; k++) { for (int q = 0; q <= 8; q++) { float f = q / 8f; m.point(0, SY + 0.05f * sin(3.1416f * f), mix(z, z + far - 1.4f, f), (k == 0 ? 0.26f : 0.06f) * sin(3.1416f * (0.03f + 0.94f * f)) * (0.3f + 0.7f * f0), alpha(k == 0 ? MINT : WHITE, 1 - e * e)); } m.ribbon(k == 0 ? FLAME : RIBBON, true, 2, -t * 0.1f); }
         float bx = SZ + 2.7f, hx = 1.35f * ease(e * 3);
         for (int k = 0; k < 2; k++) { for (int q = 0; q <= 8; q++) { float f = q / 4f - 1; m.point(hx * f * nx * 0.9f, SY + hx * f * ny * 0.9f, bx, (k == 0 ? 0.17f : 0.045f) * (1 - f * f) * (0.3f + 0.7f * f0) + 0.005f, alpha(k == 0 ? MINT : WHITE, 1 - e * e)); } m.ribbon(RIBBON, true, 1.6f, t * 0.1f); }
-        m.sprite(SPARK, true, 0, SY, bx, 2.3f * f0 * f0, 0.3f, alpha(WHITE, f0)); m.halo(0, SY, bx, 0.5f, 1.5f, alpha(TEAL, 0.5f * f0));
+        m.sprite(SPARK, true, 0, SY, bx, 1.35f * f0 * f0 * smooth(e * 14), 0.3f, alpha(PALE, f0)); m.halo(0, SY, bx, 0.5f, 1.5f, alpha(TEAL, 0.5f * f0));
         for (int i = 0, n = m.some(9, 5); i < n; i++) {                            // clippings
             float a = rnd(i, 1) * TAU, s = 11 * e, v = 0.10f + 0.10f * rnd(i, 2), x = cos(a) * v * s, y = SY + (0.12f + 0.10f * rnd(i, 3)) * s - 0.022f * s * s, zz = bx - 0.9f + 1.8f * rnd(i, 4) + sin(a) * v * s * 0.6f, b = i + s * 0.35f, cb = cos(b), sb = sin(b);
             Props.thing(m, KIT_IRONVINE, IronvineModels.LEAF, x, Math.max(0.06f, y), zz, cb, sb * 0.8f, sb * 0.6f, -sb, cb * 0.8f, cb * 0.6f, 0.26f, -9, 99, 0, e, PALE, e * e);
@@ -390,14 +409,14 @@ final class IronvineMoves {
         float dx = x - EX, dz = z - EZ, l = Math.max(0.5f, (float) Math.sqrt(dx * dx + dz * dz)), sx = -dz / l, sz = dx / l, head = clamp((t - 6.2f) / 7.2f), end = smooth((t - 35) / 9.5f), side = (i % 2 == 0 ? 1 : -1) * 0.13f * Math.min(l, 5);
         head = mix(head, head * head, 0.35f);
         if (head <= 0 || end >= 1) return;
-        int n = 13;
-        for (int q = 0; q <= n; q++) { float f = q / (float) n * head, b = creep(f) * side, h = 0.035f + 0.10f * sin(f * l * 2.6f + i) * clamp(f * 8); link(EX + dx * f + sx * b, y * f + h - 0.12f * end, EZ + dz * f + sz * b, (0.075f - 0.02f * f) * (q == n ? 0.4f : 1) * (1 - 0.6f * end)); }
-        vine(m, 4, 0, 1 - end);
+        int n = 12;
+        for (int q = 0; q <= n; q++) { float f = q / (float) n * head, b = creep(f) * side, h = 0.035f + 0.10f * sin(f * l * 1.2f + i) * clamp(f * 8); link(EX + dx * f + sx * b, y * f + h - 0.12f * end, EZ + dz * f + sz * b, (0.075f - 0.02f * f) * (q == n ? 0.4f : 1) * (1 - 0.6f * end)); }
+        vine(m, 3, 0, 1 - end);
         for (int k = 0; k < 2; k++) {                                            // light under the ground, running ahead
-            for (int q = 0; q <= 12; q++) { float f = head * q / 12f, b = creep(f) * side; m.point(EX + dx * f + sx * b, y * f + 0.07f, EZ + dz * f + sz * b, k == 0 ? 0.30f : 0.05f, alpha(k == 0 ? TEAL : PALE, (1 - end) * (k == 0 ? 0.55f : 0.9f) * (head < 1 ? 0.25f + 0.75f * (float) Math.pow(q / 12f, 2) : 1 - 0.75f * smooth((t - 14) / 8)))); }
+            for (int q = 0; q <= 10; q++) { float f = head * q / 10f, b = creep(f) * side; m.point(EX + dx * f + sx * b, y * f + 0.07f, EZ + dz * f + sz * b, k == 0 ? 0.30f : 0.028f, alpha(k == 0 ? TEAL : PALE, (1 - end) * (k == 0 ? 0.55f : 0.9f) * (head < 1 ? 0.25f + 0.75f * (float) Math.pow(q / 10f, 2) : 1 - 0.75f * smooth((t - 14) / 8)))); }
             m.ribbon(k == 0 ? FLAME : RIBBON, true, l * 0.5f, -t * 0.1f);
         }
-        for (int q = 0, c = m.some(Math.min(9, (int) (l * 1.4f)), 5); q < c; q++) {      // the earth lifts over it and sinks back
+        for (int q = 0, c = m.some(Math.min(8, (int) (l * 1.2f)), 5); q < c; q++) {      // the earth lifts over it and sinks back
             float f = (q + 0.6f) / c, late = (head - f) * 9, b = creep(f) * side + (q % 2 == 0 ? 0.16f : -0.16f), up = smooth(late * 1.6f) * (1 - 0.55f * smooth(late * 0.25f)) * (1 - end), a = q * 2.1f + i, r = 0.28f * up, ca = cos(a), sa = sin(a), tip = (q % 2 == 0 ? 0.45f : -0.45f);
             if (up <= 0.02f) continue;
             float ux = sx * tip, uz = sz * tip, uy = (float) Math.sqrt(1 - tip * tip), hx = ca, hz = sa, hy = -(ux * ca + uz * sa) / uy, hl = 1 / len(hx, hy, hz);
@@ -411,12 +430,12 @@ final class IronvineMoves {
         float c = cos(turn), s = sin(turn);                                       // it screws itself up out of the ground
         Props.thing(m, KIT_IRONVINE, IronvineModels.SPIKE, x + lx * h, y + h, z, lx, ly, 0, c * ly, -c * lx, s, big, -h / big, 99, 0, 0.8f * f * f, PALE, 0);
         if (f > 0) {
-            for (int k = 0; k < 2; k++) m.streak(k == 0 ? FLAME : RIBBON, true, x, y + 0.05f, z, lx * 3.6f, 3.7f * up, 0, (k == 0 ? 0.55f : 0.10f) * f, alpha(k == 0 ? TEAL : WHITE, f), alpha(MINT, 0));
+            for (int k = 0; k < 2; k++) m.streak(k == 0 ? FLAME : RIBBON, true, x, y + 0.05f, z, lx * 3.6f, 3.7f * up, 0, (k == 0 ? 0.50f : 0.05f) * f, alpha(k == 0 ? TEAL : WHITE, f), alpha(MINT, 0));
             m.sprite(SPARK, true, x + lx * 3.2f, y + 3.3f * up, z, 1.2f * f * f, 0, alpha(WHITE, f)); m.wave(x, y + 0.09f, z, 0, 1, 0, 1.5f, 1 - f, MINT);
-            for (int q = 0; q < 4; q++) { float a = q * 1.571f + i, r = 0.2f + 0.16f * e, w = y + 0.25f + 0.34f * e - 0.045f * e * e; if (w > y) Props.thing(m, KIT_IRONVINE, IronvineModels.CLOD, x + cos(a) * r, w, z + sin(a) * r, cos(a + e * 0.4f), sin(a + e * 0.4f), 0, -sin(a + e * 0.4f), cos(a + e * 0.4f), 0, 0.62f * clamp(f * 3), -9, 99, 0, 0, PALE, 0); }
+            for (int q = 0; q < 3; q++) { float a = q * 2.094f + i, r = 0.2f + 0.16f * e, w = y + 0.25f + 0.34f * e - 0.045f * e * e; if (w > y) Props.thing(m, KIT_IRONVINE, IronvineModels.CLOD, x + cos(a) * r, w, z + sin(a) * r, cos(a + e * 0.4f), sin(a + e * 0.4f), 0, -sin(a + e * 0.4f), cos(a + e * 0.4f), 0, 0.62f * clamp(f * 3), -9, 99, 0, 0, PALE, 0); }
         }
         for (int q = 0; q < 2 && end < 1; q++) {                                  // tendrils of light climb it and stay a while
-            for (int k = 0; k <= 12; k++) { float g = k / 12f * up, a = g * 8 + q * 3.14f + t * 0.05f, r = 0.46f * (1 - 0.75f * g); m.point(x + cos(a) * r + lx * 3.2f * g, y + 3.2f * g - sink, z + sin(a) * r, 0.04f, alpha(q == 0 ? MINT : TEAL, (1 - end) * (1 - smooth(e / 13)))); }
+            for (int k = 0; k <= 10; k++) { float g = k / 10f * up, a = g * 7 + q * 3.14f + t * 0.05f, r = 0.46f * (1 - 0.75f * g); m.point(x + cos(a) * r + lx * 3.2f * g, y + 3.2f * g - sink, z + sin(a) * r, 0.022f, alpha(q == 0 ? MINT : TEAL, (1 - end) * (1 - smooth(e / 13)))); }
             m.ribbon(RIBBON, true, 3, -t * 0.06f);
         }
     }
@@ -424,13 +443,13 @@ final class IronvineMoves {
 
     // ------------------------------------------------------------------ Wreath of Blades
     /** How far out the wreath is. */
-    private static float reach(float t) { return t < 17.5f ? mix(0.75f, 4.0f, ease((t - 4) / 5.2f)) : mix(4.0f, 1.15f, smooth((t - 17.5f) / 8)); }
+    private static float reach(float t) { return t < 19 ? mix(0.75f, 4.0f, ease((t - 4) / 5.2f)) : mix(4.0f, 1.15f, smooth((t - 19) / 9)); }
 
     /** A laurel wreath of steel leaves flies out from the waist, stands still while its leaves flash one after another, and comes home turning the other way; it closes round them and burns away leaf by leaf. */
     private static void wreath(MagicMesh m, float t) {
         if (t >= 42) return;
-        float grow = ease((t - 1) / 4), r = reach(t), y = 1.02f + 0.10f * sin(t * 0.25f) * clamp((t - 9) / 3) + 0.35f * smooth((t - 25) / 7), out = 1 - ease((t - 4) / 7), home = smooth((t - 17.5f) / 3) * (1 - smooth((t - 24) / 5));
-        float turn = 4.6f * ease((t - 3) / 8) + 0.02f * t - 5.2f * smooth((t - 17.5f) / 9), end = clamp((t - 30) / 11), size = grow * mix(0.36f, 1.0f, smooth((r - 0.7f) / 3.2f)), speed = Math.max(out * clamp((t - 3) / 2), home);
+        float grow = ease((t - 1) / 4), r = reach(t), y = 1.02f + 0.10f * sin(t * 0.25f) * clamp((t - 9) / 3) + 0.35f * smooth((t - 25) / 7), out = 1 - ease((t - 4) / 7), home = smooth((t - 19) / 3) * (1 - smooth((t - 25.5f) / 4.5f));
+        float turn = 4.6f * ease((t - 3) / 8) + 0.02f * t - 5.2f * smooth((t - 19) / 9.5f), end = clamp((t - 30) / 11), size = grow * mix(0.36f, 1.0f, smooth((r - 0.7f) / 3.2f)), speed = Math.max(out * clamp((t - 3) / 2), home);
         m.sigil(SIGN_IRONVINE, 0, 0.05f, 0, 0, 1, 0, 4.1f, 0.016f * t, 0.03f, clamp(t / 7.5f), clamp((t - 25) / 10), alpha(TEAL, 0.75f), 0);
         if (grow <= 0) return;
         int n = 15;

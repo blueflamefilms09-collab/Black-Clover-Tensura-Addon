@@ -10,13 +10,13 @@ ramp = lambda s: [hexc(int(x, 16)) for x in s.split()]
 RED, STEEL, BRASS, IRON, COPPER, CREAM, GLASS = map(ramp, ("5a0f1c 8c1824 c02a2e e0483c ff8a68", "4c5468 747e92 a2acbc ccd4de f4f8fc", "5e3a18 966024 cc9238 f0c05c fff0b4", "1e1a24 332d38 4e4852 706a74 98929a", "5a2616 8e4422 c66a34 ee9a58 ffd8a0", "8e8478 bcb09c e0d6be f4ecd8 ffffff", "2c4a8c 4c7ec8 86bcf0 c0e6ff ffffff"))
 A = np.zeros((128, 128, 3))
 def tile(x, y, w, h, c, edge=True, along=0, wear=6):
-    """a worked plate: lit along its upper edge, dark along the lower one, calm in between, a few scratches"""
+    """a worked plate: lit along its upper edge, dark along the lower one, calm in between, a few scratches (not the brass: polished, one soft shine, or it looks like wood)"""
     B = np.empty((h, w, 3)); B[:] = c[2]
     B[R.rand(h, w) < .10] = c[2] * .9 + c[1] * .1
     if edge: B[: max(1, h // 8)] = c[3]; B[-max(1, h // 8):] = c[1]; B[h // 4: h // 4 + max(1, h // 8)] = c[3] * .6 + c[2] * .4
     for _ in range(wear): i, j, n = R.randint(2, h - 1), R.randint(0, max(1, w - 4)), R.randint(2, 5); B[i, j:j + n] = c[3] if R.rand() < .6 else c[1]
     A[y:y + h, x:x + w] = B
-tile(0, 0, 64, 16, RED, wear=9); tile(64, 0, 32, 16, STEEL); tile(96, 0, 32, 16, BRASS); tile(0, 16, 32, 16, IRON); tile(32, 16, 32, 16, COPPER)
+tile(0, 0, 64, 16, RED, wear=9); tile(64, 0, 32, 16, STEEL); tile(96, 0, 32, 16, BRASS); A[0:16, 96:128] = np.array([BRASS[i] for i in (3, 4, 3, 3, 3, 3, 2, 2, 3, 3, 2, 2, 2, 2, 1, 1)])[:, None]; tile(0, 16, 32, 16, IRON); tile(32, 16, 32, 16, COPPER)
 for i in range(16): A[16 + i, 64:96] = COPPER[(3, 2, 1, 0)[i % 4]]                                        # windings, one after the other
 for i in range(16): A[16 + i, 96:112] = CREAM[(4, 3, 3, 2, 2, 1, 2, 3, 4, 3, 3, 2, 2, 1, 1, 0)[i]]            # porcelain with a groove
 for j in range(16): A[16:32, 112 + j] = GLASS[(1, 2, 4, 4, 3, 2, 2, 1, 1, 2, 3, 2, 2, 1, 1, 0)[j]]

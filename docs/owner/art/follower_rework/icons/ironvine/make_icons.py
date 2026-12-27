@@ -48,57 +48,43 @@ def riposte(f):                                          # three thrusts that lo
 
 
 # ---------------------------------------------------------------- Unique row: 16 frames
-def iron_garden(f):                                      # they raise the bare arm: a vine of green iron winds up round it and opens its leaves over the fist (0-7), it stands, and winds back
-    s = scene("Unique", f, mid=(12, 13)); g = .4 + .6 * ease(span(f, 0, 5.6)) * (1 - ease(span(f, 10.6, 15.6))); up = round(ease(span(f, 0, 3)) * (1 - ease(span(f, 12, 15))) * 5)
-    face(s, 3, 6, f in (13, 14), .8 if f in (6, 7) else 0); X = 24; y0 = 15 - up; n = 40; at = lambda v: (X + 4 * sin(v * tau * 2.3), 33 - (24 + up) * v); lim = int(n * g * .8)
-    def coil(front):
-        p = Pen(); run = []
-        for i in range(lim + 1):
-            if (cos(i / n * tau * 2.3) > 0) == front and i < lim: run.append(at(i / n))
-            else: len(run) > 1 and vine(p, run, 2.5, VINE if front else dim(VINE, .4)); run = []
-        s.put(p)
-    coil(False); p = Pen(); p.poly([(X - 2.4, y0 + 6), (X + 2.4, y0 + 6), (X + 4, 33), (X - 4, 33)], TEAL); p.poly([(X + .6, y0 + 6), (X + 2.4, y0 + 6), (X + 4, 33), (X + 1, 33)], dim(TEAL)); p.rect(X - 3, y0 + 5, X + 3, y0 + 7, IRON); s.put(p)
-    px(s.im, ["..S.S...", "S.S.S.S.", "S.S.S.S.", "SSSSSSs.", ".SSLSSss", ".SSSSss.", "..SSss.."] if 3 <= f <= 12 else [".S.S.S..", ".S.S.SS.", ".SSSSSS.", "SSSLSSs.", ".SSSSss.", "..SSss.."], X - 4, y0 - (2 if 3 <= f <= 12 else 1), {"S": SKIN, "s": dim(SKIN, .35), "L": lit(SKIN, .3)}); coil(True)
-    p = Pen()
-    for v, a in ((.2, -2.2), (.38, 2.1), (.56, -2.3), (.7, 2.3)):
-        z = max(0, min(1, (g * .8 - v) * 6)); q = at(v)
-        if z > .1: leaf(p, q[0] + sin(a) * 1.4, q[1], a, 4.8 * z, (120, 190, 156))
-    s.put(p)
+def iron_garden(f):                                      # they raise the bare arm: bands of green iron vine wind up round it (0-6) and open three leaves, it stands, and winds back
+    s = scene("Unique", f, mid=(12, 13)); g = ease(span(f, -1, 5.6)) * (1 - ease(span(f, 10.6, 15.6))); up = round(ease(span(f, 0, 3)) * (1 - ease(span(f, 12, 15))) * 5); grn = (104, 184, 140)
+    face(s, 2, 6, f in (13, 14), .8 if f in (6, 7) else 0); top = 9 - up; rows = ["..S.S.S.", "S.S.S.S.", "S.SSSSS.", "SSSLLSSs", ".SSLLSSs", "..SSSSs."] if 3 <= f <= 12 else ["........", "..S.S.S.", "S.SSSSS.", "SSSLLSSs", ".SSLLSSs", "..SSSSs."]
+    for y in range(top + 6, 32): h = 32 - y; w = [((h + x // 2) % 6) for x in range(5)]; rows.append(".." + "".join(("k", "G", "l")[b] if b < 3 and 2 < h < 4 + 17 * g else "s" if x > 2 else "S" for x, b in enumerate(w)) + ".")
+    px(s.im, rows, 20, top, {"S": lit(SKIN, .12), "s": dim(SKIN, .3), "L": lit(SKIN, .4), "l": LEAF, "G": grn, "k": (30, 44, 48)})
+    for y, r in ((24, 1), (18, 0)):
+        if 32 - y < 2 + 17 * g: px(s.im, ["..LL", ".LLG", "GGG.", "g..."] if r else ["LL..", "GLL.", ".GGG", "...g"], 27 if r else 18, y, {"L": LEAF, "G": grn, "g": dim(VINE, .3)})
     return finish(s)
 
 
 # ---------------------------------------------------------------- the six attacks of the wheel: 16 frames
-def basket_guard(f):                                     # the rapier stands upright; iron vines weave a basket round it knot by knot (0-5), it turns and shines (6-10), springs open (11-13)
-    s = scene("Unique", f, mid=(16, 16)); g = (.3, .45, .6, .75, .9, 1, 1, 1, 1, 1, 1, 1, .8, .5, .3, .25)[f]; o = (0,) * 11 + (.25, .5, .3, .1, 0); o = o[f]; tw = f * tau / 6 / 16 * 2
-    prof = lambda v: 11 * sin(pi * (.16 + .74 * v)) ** .7 * (1 + o * v * 1.2); H = lambda v: 27 - 22.4 * v
-    if g > .85: p = Pen(); p.oval(16, 16.4, 9.8, (44, 92, 98), 10.6); p.oval(16, 16.4, 6.6, (78, 146, 140), 7.6); s.put(p, False)
-    rapier(s, 16, 22.4, pi, 18, 1); q = Pen()             # six iron ribs like a birdcage, only the front three are drawn, and one green vine that winds up round them
-    for i in range(6):
-        a = (tau * i / 6 + tw) % tau
-        if cos(a) > .12: p = Pen(); vine(p, [(16 + prof(v) * sin(a), H(v)) for v in [g * k / 14 for k in range(15)]], 2, IRON); s.put(p)
-    for lap in (0, 1):
-        run = [(16 + prof(v) * cos(u), H(v) + 1.5 * sin(u)) for u, v in [(pi * k / 12, .2 + .36 * lap + .16 * k / 12) for k in range(13)] if v <= g]
-        if len(run) > 2: p = Pen(); vine(p, run, 2.2, (92, 176, 122)); s.put(p)
-    p = Pen()
-    for v, u in ((.3, 1), (.62, -1), (.93, 1)):
-        if v < g + .05: leaf(p, 16 + prof(v) * u * .8, H(v), 1.9 * u, 5, LEAF)
-    s.put(p); ring_ = Pen(); vine(ring_, [(9.6, 28), (16, 29), (22.4, 28)], 2.4, IRON); s.put(ring_)
+def basket_guard(f):                                     # bars of iron grow up round a golden heart and close over it (0-5), a blow glances off (7-8), the heart beats on, the basket opens again (12-15)
+    s = scene("Unique", f, mid=(16, 16)); g = (.25, .4, .58, .76, .92, 1, 1, 1, 1, 1, 1, 1, .85, .6, .4, .25)[f]; o = (0,) * 12 + (.12, .24, .2, .06); hit = -1 if f == 7 else 0; X = 16 + hit
+    bar = lambda r: [(X + r * (1 + o[f] * v) * sin(pi * (.24 + .76 * v)) ** .55 if v < .999 else X, 24 - 17.4 * v) for v in [g * k / 16 for k in range(17)]]
+    for r in (-6, 6): p = Pen(); p.line(bar(r), dim(IRON, .3), 1.6); s.put(p)
+    big = f in (2, 6, 7, 10, 14); heart = ["..HH...HH..", ".HWWG.HGGG.", "HWWGGHGGGGG", "HWGGGGGGGGD", "HGGGGGGGGGD", ".GGGGGGGGD.", "..GGGGGGD..", "...GGGGD...", "....GGD....", ".....D....."] if big else ["..HH.HH..", ".HWGHGGG.", "HWGGGGGGD", "HGGGGGGGD", ".GGGGGGD.", "..GGGGD..", "...GGD...", "....D...."]
+    px(s.im, heart, X - (5 if big else 4), 11 if big else 12, {"H": lit(GOLD, .5), "W": W, "G": GOLD, "D": (206, 124, 40)})
+    for r in (-10.6, 10.6): p = Pen(); vine(p, bar(r), 2.6, IRON); s.put(p)
+    p = Pen(); p.poly([(X - 9.6, 22), (X + 9.6, 22), (X + 7.4, 28), (X - 7.4, 28)], dim(VINE)); [p.poly([(X - 9.6 + i * 4.8, 22), (X - 7 + i * 4.8, 22), (X - 5.4 + i * 4.2, 28), (X - 8 + i * 4.2, 28)], (104, 184, 140)) for i in range(4)]; s.put(p)
+    p = Pen(); vine(p, [(X - 10.4, 22.4), (X + 10.4, 22.4)], 2.4, SILVER); s.put(p)  # the woven foot of the basket
+    if g == 1: p = Pen(); leaf(p, X - .6, 7.6, pi + 1.1, 7, (104, 184, 140), .5); leaf(p, X + .6, 7.6, pi - 1.1, 7, (104, 184, 140), .5); s.put(p); p = Pen(); p.oval(X, 7, 1.7, SILVER); s.put(p)
+    if f in (7, 8): p = Pen(); burst(p, 25.6, 13, 5.4 if f == 7 else 3.4, RIM, 6, .3); s.put(p)
     return finish(s)
 
 
-def trellis_step(f):                                     # an iron trellis shoots up (0-1), they lunge in with the rapier (2-4), one cut (5), it falls apart along the cut in diamonds (6-10), the next panel rises
-    s = scene("Unique", f, (120, 82, 92), (30, 22, 44)); up = {10: 24, 11: 19, 12: 13, 13: 7, 14: 2, 15: 0}.get(f, 0); lay = Pen()
-    for i in range(-3, 5): x = 4 + i * 9.6; lay.line([(x, 3), (x + 27, 30)], dim(IRON, .25), 2.1); lay.line([(x + 27, 3), (x, 30)], IRON, 2.1); lay.line([(x + 26.6, 2.6), (x - .4, 29.6)], lit(IRON, .7), .7)
-    lay.rect(3, 3, 32, 5.6, IRON); lay.rect(3, 3, 32, 4, SILVER); im = shrink(lay.im); im = tint(im, (44, 34, 62), .5) if 3 <= f <= 9 else im     # the panel steps back so the duelist reads
-    fall = f - 4 if 5 <= f <= 9 else 0
-    x = {1: -4, 2: 2, 3: 7, 4: 9, 5: 11, 6: 12, 7: 14, 8: 18, 9: 25, 10: 34}.get(f)
-    if fall <= 0: s.paste(im, 0, up)
-    else: A, B = halves(im, 25, 7); s.paste(A, -fall * .9, -1.8 * fall - (0 if fall < 2 else (fall - 1) ** 2)); s.paste(B, fall * .4, 2.2 * fall + 1.1 * fall * fall)
-    if f in (4, 5): p = Pen(); cut(p, 16, 16, 2.1, 36, 5 if f == 4 else 3.4, (190, 255, 232), 0); s.put(p)
-    if 6 <= f <= 10:
-        r = random.Random(6); u = (f - 5) / 6
-        for i in range(5): X, Y, z = r.uniform(5, 28), r.uniform(5, 20), 2.5 * (1 - .4 * u); Y += 22 * u * u * r.uniform(.7, 1.2); p = Pen(); p.poly([(X, Y - z * 1.3), (X + z, Y), (X, Y + z * 1.3), (X - z, Y)], SILVER); p.poly([(X, Y + z * 1.3), (X + z, Y), (X, Y - z * 1.3)], dim(IRON, .2)); s.put(p)
-    if x is not None: body, h = figure(DUEL, x, 28, s.t, arms=(-1.2, (1.4, 1.7)), legs=(-.9, .9) if f >= 4 else (-.4, .5), lean=1, front=(1,)); s.paste(body); rapier(s, h[1][0] + 1.6, h[1][1], 1.75, 12, .7, False)
+def trellis_step(f):                                     # a garden trellis stands in the way (0-1), they dash through (2-4), one cut (5), it slides apart along the cut (6-9), the next one rises
+    s = scene("Unique", f, (120, 82, 92), (30, 22, 44)); up = {10: 21, 11: 16, 12: 11, 13: 6, 14: 2}.get(f, 0); green = (92, 172, 130); p = Pen()
+    for x in range(-19, 32, 8): p.line([(x, 4), (x + 24, 28)], dim(green, .4), 2)
+    for x in range(-11, 48, 8): p.line([(x, 4), (x - 24, 28)], green, 2); p.line([(x - .4, 3.6), (x - 24.4, 27.6)], lit(green, .5), .7)
+    hold = p.im; m = Pen(); m.rect(5, 5, 27, 29, W); hold.putalpha(ImageChops.multiply(hold.split()[3], m.im.split()[3])); lay = shrink(hold); p = Pen()
+    for q, c in (([(5.6, 30), (5.6, 5.6)], SILVER), ([(26.4, 30), (26.4, 5.6)], dim(IRON, .2)), ([(5.6, 5.6), (26.4, 5.6)], SILVER)): p.line(q, dim(IRON, .35), 3); p.line(q, c, 2)
+    lay.alpha_composite(shrink(p.im)); gap = (0, .9, 1.8, 3, 4.6)[f - 5] if 5 <= f <= 9 else 0
+    if f < 5 or f > 9: s.paste(lay, 0, up)
+    else:
+        A, B = halves(lay, 25, 6); s.paste(A, -1.5 * gap, -1.2 * gap); s.paste(B, 1.5 * gap, 1.2 * gap + .3 * gap * gap * (f > 7))
+        if f < 9: p = Pen(); cut(p, 16, 15.6, 2.12, 38, (6, 3.8, 2.6, 1.4)[f - 5], (150, 255, 214), 0); s.put(p)
+    if 2 <= f <= 4: x = (1, 12, 25)[f - 2]; body, h = figure(DUEL, x, 28, s.t, arms=(-1.2, (1.4, 1.7)), legs=(-.9, .9), lean=1, front=(1,)); s.paste(body); rapier(s, h[1][0] + 1.6, h[1][1], 1.75, 12, .7, False)
     return finish(s)
 
 
@@ -115,32 +101,28 @@ def garden_shears(f):                                    # two leaves of iron on
     return finish(s)
 
 
-def creeping_runner(f):                                  # a ridge runs under the earth towards the foe (0-4), a twisted iron spike shoots up and throws it (5-8), stands with open leaves, sinks back
-    s = scene("Unique", f, (112, 72, 88), (26, 18, 40), (18, 10)); G = 24; h = (0, 0, 0, 0, 0, 10, 21, 21.4, 21, 21, 20.6, 20, 17, 11, 5, 0)[f]; X = 12
-    fx, fy, ro = (X, G, 0) if f <= 4 else ((X + 3, 18, 12), (X + 9, 17, 34), (X + 11.4, 17, 60), (X + 14, 20, 90), (X + 19, 24, 130))[f - 5] if f <= 9 else (X + max(0, 15 - f) * 5.4, G, 0)
-    if f <= 9 or f >= 12: s.paste(foe(fx, fy + 1, rot=-ro, hurt=.7 if f == 5 else 0, arms=(1.2, 1.4) if f < 5 or f > 9 else (2.6, 2.7)))
-    if h:
-        for k in (0, 1):
-            p = Pen(); q = [(X + (1 - v) * 2.7 * sin(v * 9 + pi * k), G + 3 - (h + 3) * v) for v in [i / 24 for i in range(25)]]; vine(p, q, 3 if k else 2.6, IRON if k else VINE); s.put(p)
-        p = Pen(); p.poly([(X - 1.8, G - h + 4), (X, G - h - 3), (X + 1.8, G - h + 4)], SILVER); p.poly([(X, G - h + 4), (X, G - h - 3), (X + 1.8, G - h + 4)], dim(IRON, .15)); z = ease(span(f, 4.6, 6.4)) * (1 - ease(span(f, 12, 14)))
-        if z > .1: [leaf(p, X + sx * 1.6, G - h * v, sx * b, l * z, LEAF) for sx, v, b, l in ((-1, .3, 2.1, 7.4), (1, .44, 2.1, 7), (-1, .62, 2.3, 6), (1, .74, 2.4, 5))]
-        s.put(p)
-    p = Pen(); hx = -6 + 4.5 * f if f <= 4 else X; pts = [(3, G)]
-    for x in range(3, 31): pts.append((x, G + .6 - (5 * max(0, 1 - abs(x - hx) / 5) if f <= 4 else 2.6 * max(0, 1 - abs(abs(x - X) - 3) / 3)) - (1.6 if f <= 4 and x < hx - 3 else 0) - (1.2 if 5 <= f < 13 and x < X - 4 else 0)))
-    p.poly(pts + [(32, 32), (0, 32)], (112, 74, 58)); p.poly([(x, y + 2.4) for x, y in pts] + [(32, 32), (0, 32)], (76, 48, 50)); s.put(p); tip = hx if f <= 4 else X; p = Pen(); vine(p, [(x, G + 5.4 + .8 * sin(x * .8 - f)) for x in range(0, max(2, int(tip) + 1))] + ([(X, G + 3)] if f > 4 else []), 2, VINE); s.put(p)
-    if f in (4, 5, 6): p = Pen(); chunks(p, 3, 6, X, G - 1, (f - 3) / 5, (150, 100, 70), 1.5, 9, 9); s.put(p)
+def creeping_runner(f):                                  # a ridge runs under the earth towards the foe (0-4), one great twisted spike of iron breaks out and throws it (5-7), stands with a vine round its foot, sinks back
+    s = scene("Unique", f, (112, 72, 88), (26, 18, 40), (16, 12)); G = 25; h = (0, 0, 0, 0, 0, 12, 21, 21.6, 21, 21, 21, 21, 17, 11, 5, 0)[f]; X = 15
+    if f <= 5 or f >= 13: s.paste(foe(X + (0 if f < 5 else 7 if f == 5 else (15 - f) * 7), G + 1 - 8 * (f == 5), rot=-26 if f == 5 else 0, hurt=.6 if f == 5 else 0))
+    if h:                                                # the spike: a bent horn, lit left side, dark right side, grooves that twist round it
+        w = lambda v: 6 * (1 - v) ** .75 + .1; cx = lambda v: X - 2 + 7 * v ** 2.2; y = lambda v: G + 3 - (h + 3) * v; V = [i / 24 for i in range(25)]; p = Pen()
+        p.poly([(cx(v) - w(v), y(v)) for v in V] + [(cx(v) + w(v), y(v)) for v in V[::-1]], IRON); p.poly([(cx(v) + w(v) * .25, y(v)) for v in V] + [(cx(v) + w(v), y(v)) for v in V[::-1]], dim(IRON, .4)); p.poly([(cx(v) - w(v), y(v)) for v in V] + [(cx(v) - w(v) * .4, y(v)) for v in V[::-1]], W)
+        [p.line([(cx(v) - w(v), y(v) + .6), (cx(v + .1) + w(v + .1), y(v + .1))], (58, 62, 92), 1.1) for v in (.42, .6, .76)]; s.put(p); p = Pen(); vine(p, [(cx(.2) - w(.2) - .8, y(.2) + 1), (cx(.32) + w(.32) + .8, y(.32))], 2.4, (92, 176, 122)); s.put(p)
+        z = ease(span(f, 4.6, 6)) * (1 - ease(span(f, 12, 14)))
+        if z > .1: p = Pen(); leaf(p, cx(.32) + w(.32), y(.32), 2.2, 7 * z, (120, 200, 150), .6); s.put(p)
+    p = Pen(); hx = -4 + 5 * f if f <= 4 else X - 1; pts = [(3, G)]
+    for x in range(3, 31): pts.append((x, G + 1 - (5 * max(0, 1 - abs(x - hx) / 5) if f <= 4 else 3.4 * max(0, 1 - abs(abs(x - X + 1) - 7) / 3.4) * (h > 0))))
+    p.poly(pts + [(32, 32), (0, 32)], (150, 98, 70)); p.poly([(x, y_ + 2) for x, y_ in pts] + [(32, 32), (0, 32)], (92, 56, 52)); s.put(p)
+    if f in (5, 6): p = Pen(); [p.box(X + u * (f - 3.6) * 2.2, G - 5 - 2.4 * (f - 4) + abs(u) * .8, 2.4, 2.4, (150, 98, 70), 1) for u in (-4, 3)]; s.put(p)
     return finish(s)
 
 
-def wreath_of_blades(f):                                 # a laurel of steel leaves spins out from a small ring (0-5), stops wide, its leaves flash one after another (6-9), and it comes back
-    s = scene("Unique", f); g = ease(span(f, -.6, 5.2)) * (1 - ease(span(f, 9.4, 15.4))); R = 4.6 + 5 * g; ro = 2.6 * g + (0 if f < 6 else .06 * min(4, f - 6)); n = 8
-    if .2 < g < .95:                                     # cut lines trail behind it
-        p = Pen(); [slash(p, 16, 16, R + 3.4, b - ro, b + 1.3 - ro, 2.6, RIM) for b in (0, tau / 3, 2 * tau / 3)]; s.put(p)
-    p = Pen(); vine(p, [(16 + sin(tau * i / 32) * R, 16 - cos(tau * i / 32) * R) for i in range(33)], 1.8, VINE); s.put(p)
-    for ins in (1, 0):
-        for i in range(n):
-            a = tau * (i + .5 * ins) / n + ro; X, Y = 16 + sin(a) * R, 16 - cos(a) * R; fl = 6 <= f <= 9 and (f - 6) * 2 <= i < (f - 6) * 2 + 2; p = Pen(); dirn = pi - a - (.95 if not ins else 2.3); leaf(p, X, Y, dirn, (8.6 if not ins else 6) * (.6 + .4 * g), W if fl else (VINE if ins else IRON), .5); s.put(p)
-    p = Pen(); k = (3.4, 2.6, 3.8, 3)[f % 4] * (1 if g > .5 else .7); burst(p, 16, 16, k, RIM, 4); s.put(p)
+def wreath_of_blades(f):                                 # seven leaves of steel spin out from a small ring of vine (0-5), stop wide and flash one after another (6-9), and come back
+    s = scene("Unique", f, (84, 54, 82)); g = ease(span(f, -.6, 5.2)) * (1 - ease(span(f, 9.4, 15.4))); R = 2.6 + 1.6 * g; ro = 2.6 * g + (0 if f < 6 else .06 * min(4, f - 6)); n = 7
+    for i in range(n):                                   # every leaf leans the same way: lit half, dark half
+        a = tau * i / n + ro; ln = 5.4 + 4.4 * g; at = lambda r, t: (16 + sin(a + t) * r, 16 - cos(a + t) * r); fl = 6 <= f <= 9 and (f - 6) * 2 <= i < (f - 6) * 2 + 2; spine = [at(R, 0), at(R + ln * .5, .1), at(R + ln, .42)]
+        p = Pen(); p.poly([at(R, 0), at(R + ln * .5, .48), at(R + ln, .42), at(R + ln * .5, .1)], W if fl else dim(IRON, .3)); p.poly([at(R, 0), at(R + ln * .3, -.42), at(R + ln * .62, -.14), at(R + ln, .42), at(R + ln * .5, .1)], W if fl else SILVER); s.put(p)
+    p = Pen(); q = [(16 + sin(tau * i / 32) * R, 16 - cos(tau * i / 32) * R) for i in range(33)]; vine(p, q, 2.4, (104, 184, 140)); s.put(p)
     return finish(s)
 
 
@@ -165,11 +147,11 @@ def iron_bloom(f):                                       # the thrust draws a bu
 
 ICONS = [("ironvine_riposte", "Thorn Riposte", "Extra", "Three thrusts that look like one, a star where each ends.", riposte),
          ("ironvine_the_iron_garden", "The Iron Garden", "Unique", "A vine of green iron winds up their raised arm. Wakes five passives and holds six attacks.", iron_garden),
-         ("ironvine_basket_guard", "Basket Guard", "Unique", "Attack. Iron vines weave a basket round the upright rapier.", basket_guard),
-         ("ironvine_trellis_step", "Trellis Step", "Unique", "Attack. They lunge through an iron trellis and it falls apart in diamonds.", trellis_step),
+         ("ironvine_basket_guard", "Basket Guard", "Unique", "Attack. Bars of iron close over a golden heart like a basket.", basket_guard),
+         ("ironvine_trellis_step", "Trellis Step", "Unique", "Attack. They dash through a garden trellis and one cut parts it.", trellis_step),
          ("ironvine_garden_shears", "Garden Shears", "Unique", "Attack. Two leaves of iron open round the foe and snap shut.", garden_shears),
-         ("ironvine_creeping_runner", "Creeping Runner", "Unique", "Attack. A runner creeps under the earth and shoots up as a twisted spike.", creeping_runner),
-         ("ironvine_wreath_of_blades", "Wreath of Blades", "Unique", "Attack. A laurel of steel leaves spins out wide and comes back.", wreath_of_blades),
+         ("ironvine_creeping_runner", "Creeping Runner", "Unique", "Attack. A runner creeps under the earth and breaks out as one great twisted spike.", creeping_runner),
+         ("ironvine_wreath_of_blades", "Wreath of Blades", "Unique", "Attack. Seven leaves of steel spin out from a ring of vine and come back.", wreath_of_blades),
          ("ironvine_iron_bloom", "Iron Bloom", "Unique", "Attack, the big one. A rose of iron opens at the point with red-hot edges and bursts.", iron_bloom)]
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else HERE; done = []

@@ -13,6 +13,6 @@ Look: fog blue rim, grey-green rain background, a drop between reeds in the corn
 | `mistwalker_reed_step.png` | Reed Step | Unique, 16 frames | Attack. Rings spread under the step and cattails shoot up beside it. |
 | `mistwalker_three_drops.png` | Three Drops | Unique, 16 frames | Attack. Three heavy drops tremble, stretch into bolts and fly. |
 | `mistwalker_heron_strike.png` | Heron Strike | Unique, 16 frames | Attack. A grey heron of mist stands up, looks, and stabs down once. |
-| `mistwalker_fogline_shot.png` | Fogline Shot | Unique, 16 frames | Attack, the big one. A silver bolt goes through one line of fog and the line splits open. |
+| `mistwalker_fogline_shot.png` | Fogline Shot | Unique, 16 frames | Attack, the big one. A great silver bolt tears one line of fog open. |
 
 Moving icons: 32x512 strip, frametime 3. The still picture of each is frame 6 (counted from 0).

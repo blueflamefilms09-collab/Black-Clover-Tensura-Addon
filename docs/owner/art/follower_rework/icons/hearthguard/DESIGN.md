@@ -8,7 +8,7 @@ Look: ember orange rim, dark brick background, iron rivets in the corners. From 
 |---|---|---|---|
 | `hearthguard_open_grate.png` | Open the Grate | Extra, still | The grate of the shield stands open and house fire rolls out over the floor. |
 | `hearthguard_keeper_of_the_hearth.png` | Keeper of the Hearth | Unique, 16 frames | They look at us over their own fire. Wakes five passives and holds six attacks. |
-| `hearthguard_brick_by_brick.png` | Brick by Brick | Unique, 16 frames | Attack. The hammer lands and a ring of hot bricks jumps up one after another. |
+| `hearthguard_brick_by_brick.png` | Brick by Brick | Unique, 16 frames | Attack. The hammer lands and four big bricks jump out of the ground. |
 | `hearthguard_coal_scuttle.png` | Coal Scuttle | Unique, 16 frames | Attack. The iron scuttle tips and throws glowing coals. |
 | `hearthguard_mind_the_door.png` | Mind the Door | Unique, 16 frames | Attack. A burning house door runs the foe over. |
 | `hearthguard_chimney_smoke.png` | Chimney Smoke | Unique, 16 frames | Attack. A crooked chimney grows and its smoke rolls over the rim. |

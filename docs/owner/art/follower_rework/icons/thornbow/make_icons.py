@@ -86,17 +86,19 @@ def three_roses(f):                                      # three arrows strike (
     return finish(s)
 
 
-def snare_root(f):                                       # a foe's legs from close by: two loops of root stand up wide (0-3), close like a noose and tighten (4-6), it tugs (7-10), they let go
-    s = scene("Unique", f, mid=(16, 14)); p = Pen(); p.rect(0, 25, 32, 32, (92, 62, 46)); p.rect(0, 25, 32, 26.2, (140, 96, 60)); s.put(p); C, c = (214, 88, 80), (190, 134, 82)
-    t = ease(span(f, 1.4, 5.4)) * (1 - ease(span(f, 11.6, 15))); tug = {7: 1, 8: -1, 9: 1, 10: -1}.get(f, 0)
-    loops = [(20.6 - .6 * t, 12 - 3.6 * t, 3.6 - .8 * t, .26 * (.3 + .7 * t)), (15.4 - 1.4 * t, 10.6 - 2.8 * t, 3.2 - .8 * t, -.3 * (.3 + .7 * t))]
-    def half(i, a, b, col, w): y, r, ry, k = loops[i]; p = Pen(); q = [(16 + tug * .5 + r * cos(tau * v / 32), y + ry * sin(tau * v / 32) + k * r * cos(tau * v / 32)) for v in range(a, b + 1)]; briar(p, q, w, 5, col, 2.8, i); s.put(p)
-    p = Pen(); [p.limb(q, dim(c, .25), 3) for q in ([(2.6, 30), (3, 24), (16 - loops[0][1], 19)], [(29.6, 30), (29, 20), (16 + loops[1][1], 13)])]; s.put(p)
-    [half(i, 16, 32, dim(c, .4), 2.6) for i in (0, 1)]
-    for x in (11, 21):                                   # two horned-shade legs with claws
-        X = x + (16 - x) * .22 * t; k = tug * .7; p = Pen(); p.poly([(X - 3 + k, 0), (X + 3 + k, 0), (X + 2.4, 24), (X - 2.6, 24)], C); p.poly([(X + 1 + k, 0), (X + 3 + k, 0), (X + 2.4, 24), (X + .8, 24)], dim(C)); p.poly([(X - 2.6, 22), (X + 2.6, 22), (X + 3, 27.8), (X - 5, 27.8), (X - 4.6, 24.6)], C); p.poly([(X - 5, 26.4), (X + 3, 26.4), (X + 3, 27.8), (X - 5, 27.8)], dim(C)); [p.rect(X - 5 + v, 26.2, X - 3.8 + v, 27.8, BONE) for v in (0, 2.6, 5.2)]; s.put(p)
-    [half(i, 0, 16, c, 3) for i in (0, 1)]
-    p = Pen(); leaf(p, 16 - loops[0][1], 18, 3.6, 6); leaf(p, 16 + loops[1][1] - 1, 11.4, 2.6, 6); s.put(p)
+def snare_root(f):                                       # one big clawed foot from close by: two thick loops of root come up out of the ground wide (0-3), close like a noose (4-6), it tugs (7-10), they let go and sink
+    s = scene("Unique", f, mid=(16, 14)); t = ease(span(f, 1.4, 5.4)) * (1 - ease(span(f, 11.6, 15))); tug = {7: 1.6, 8: -1.6, 9: 1.6, 10: -1.6}.get(f, 0); C, c = (214, 88, 80), (190, 134, 82)
+    p = Pen(); p.rect(0, 25.6, 32, 32, (92, 62, 46)); p.rect(0, 25.6, 32, 26.8, (140, 96, 60)); s.put(p)
+    loops = [(17 + 7.4 * (1 - t), 11 - 4 * t, 1.6), (9.8 + 11 * (1 - t), 10 - 3.6 * t, -1.6)]
+    def half(i, back):
+        y, r, k = loops[i]; q = [(16 + tug * .5 + r * cos(pi * v / 16), y + (-1 if back else 1) * 2 * sin(pi * v / 16) + k * cos(pi * v / 16)) for v in range(17)]; p = Pen(); p.line(q, dim(c, .5), 4 if not back else 3)
+        if not back: p.line([(x - .2, v - .5) for x, v in q], c, 2.6); p.line([(x - .3, v - 1.2) for x, v in q], lit(c, .5), .8); [p.poly([(16 + tug * .5 + r * u - 1.4, y + 1 + k * u), (16 + tug * .5 + r * u, y - 4 + k * u), (16 + tug * .5 + r * u + 1.4, y + 1 + k * u)], lit(c, .5)) for u in (-.45, .45)]
+        s.put(p)
+    [half(i, True) for i in (0, 1)]; k = tug; p = Pen()
+    p.poly([(11 + k, 0), (21 + k, 0), (20.4, 21), (21, 28), (7, 28), (7.4, 24.4), (11.4, 21)], C); p.poly([(17.4 + k, 0), (21 + k, 0), (20.4, 21), (21, 28), (17, 28)], dim(C)); p.poly([(11 + k, 0), (12.8 + k, 0), (13, 21), (11.4, 21)], lit(C, .4)); s.put(p)
+    p = Pen(); [p.poly([(x - 1.5, 25.4), (x + 1.5, 25.4), (x - .6, 28.6)], BONE) for x in (8.6, 13, 17.4)]; s.put(p)
+    [half(i, False) for i in (0, 1)]
+    p = Pen(); y, r, _ = loops[1]; leaf(p, 16 + tug * .5 + r, y - 1, 2.3, 6.4, w=.6); s.put(p)
     return finish(s)
 
 
@@ -131,23 +133,16 @@ def thistledown(f):                                      # the thistle swells (0
     return finish(s)
 
 
-def berry_poultice(f):                                   # a hand full of red berries (0-2), it presses (3-5), warm red juice winds up out of it in a spiral (5-11) and sinks in; new berries
-    s = scene("Unique", f, mid=(16, 12)); sq = ease(span(f, 2, 5)) * (1 - ease(span(f, 11, 14))); n = 28 * ease(span(f, 3, 6)); fade = ease(span(f, 9, 13))
-    q = []
-    for i in range(33): v = i / 32; a = .6 + v * tau * 1.7 + s.t * tau; q.append((16 + sin(a) * (4.6 + 6 * v), 19 - 15 * v + cos(a) * (1.4 + 1.6 * v), cos(a) > 0, v))
-    def juice(front):
-        p = Pen()
-        for i in range(32):
-            if q[i][2] == front and n * fade * 1.2 <= i < n * 1.15: w = 3.4 - 1.6 * q[i][3]; p.line([q[i][:2], q[i + 1][:2]], BERRY if front else (128, 20, 48), w)
-        for i in range(32):
-            if front and q[i][2] and n * fade * 1.2 <= i < n * 1.15: p.line([(q[i][0], q[i][1] - .7), (q[i + 1][0], q[i + 1][1] - .7)], (255, 140, 130), 1)
-        s.put(p)
-    juice(False)
-    k = 1 - .45 * sq; new = 1 if f < 11 else .3 + .7 * span(f, 11, 15); p = Pen(); leaf(p, 14, 19 + 2 * sq, 3.9, 7 * new); leaf(p, 18, 19 + 2 * sq, 2.4, 7 * new); s.put(p)
-    for x, y in ((11.6, 17), (20.4, 17), (16, 14.6), (13.6, 20), (18.6, 20)): p = Pen(); p.ball(16 + (x - 16) * (1 - .1 * sq), 21 + (y - 21) * k, 3.4 * k ** .5 * new, BERRY); s.put(p)
-    p = Pen(); c = SKIN; g = 1.8 * sq                    # the cupped hand: thumb left, four fingers right, bracer below
-    p.limb([(8, 25), (6 + g, 21), (6.6 + g * 1.3, 17.6)], c, 3.6); [p.limb([(20 + i * .8, 26), (24.4 - i * .1, 23.6 - i * 1.3), (25.4 - g + .2 * i, 20.4 - i * 1.5 + g * .5)], mix(c, dim(c), .16 * i), 3) for i in (2, 1, 0)]; s.put(p)
-    p = Pen(); p.poly([(7, 23), (12, 24.6), (20, 24.6), (25, 23), (21, 29), (11, 29)], c); p.poly([(12, 26), (20, 26), (25, 23), (21, 29), (11, 29)], dim(c, .22)); p.rect(9.4, 27.4, 22.6, 32, LEATHER); s.put(p); juice(True)
+def berry_poultice(f):                                   # a hand full of red berries (0-1), it presses (2-4), a heart of warm red juice swells up out of it (5-7), beats, sinks into the hand (11-12); new berries
+    s = scene("Unique", f, mid=(16, 12)); h = (0, 0, 0, .35, .6, .85, 1, 1, .94, 1, .94, .6, .3, 0, 0, 0)[f]; new = 1 - span(f, 1, 4) if f < 8 else span(f, 11, 14); H = (16, 21 - 9 * h)
+    if h:                                                # the heart, with the green star of a berry on top
+        R = 8.4 * h; p = Pen(); q = [(H[0] + R * 1.05 * sin(a) ** 3, H[1] - R * (13 * cos(a) - 5 * cos(2 * a) - 2 * cos(3 * a) - cos(4 * a)) / 15.6) for a in [tau * i / 40 for i in range(40)]]; p.poly(q, dim(BERRY, .35)); p.poly([(H[0] - .7 + (x - H[0]) * .86, H[1] - .7 + (y - H[1]) * .86) for x, y in q], BERRY); p.oval(H[0] - R * .5, H[1] - R * .42, R * .3, (255, 140, 130)); p.oval(H[0] - R * .55, H[1] - R * .5, R * .15, W); s.put(p)
+        if h > .8: p = Pen(); [leaf(p, H[0], H[1] - R * .34, a, 5.4, w=.55) for a in (pi - 1.1, pi + 1.1)]; s.put(p)
+    if new > .1:
+        for x, y in ((11.6, 17), (20.4, 17), (16, 14.6), (13.6, 20), (18.6, 20)): p = Pen(); p.ball(16 + (x - 16), 22 + (y - 21) * new, 3.4 * new ** .5, BERRY); s.put(p)
+    p = Pen(); c = SKIN                                  # the cupped hand: thumb left, four fingers right, bracer below
+    p.limb([(8, 25), (6, 21.6), (6.4, 19)], c, 3.4); [p.limb([(20 + i * .8, 26), (24.4 - i * .1, 23.6 - i * 1.2), (25.4 + .2 * i, 21.4 - i * 1.2)], mix(c, dim(c), .16 * i), 3) for i in (1, 0)]; s.put(p)
+    p = Pen(); p.poly([(7, 23), (12, 24.6), (20, 24.6), (25, 23), (21, 29), (11, 29)], c); p.poly([(12, 26), (20, 26), (25, 23), (21, 29), (11, 29)], dim(c, .22)); p.rect(9.4, 27.4, 22.6, 32, LEATHER); s.put(p)
     return finish(s)
 
 
@@ -171,10 +166,10 @@ def bramble_volley(f):                                   # thorn arrows hail dow
 ICONS = [("thornbow_briar_shot", "Briar Shot", "Extra", "An arrow with a briar growing round it like a corkscrew.", briar_shot),
          ("thornbow_walker_of_the_hedge", "Walker of the Hedge", "Unique", "The hedge parts and there they are. Wakes five passives and holds six attacks.", hedge_walker),
          ("thornbow_three_wild_roses", "Three Wild Roses", "Unique", "Attack. Three arrows strike, a white wild rose opens at each.", three_roses),
-         ("thornbow_snare_root", "Snare Root", "Unique", "Attack. Loops of root close like a noose round the foe's legs.", snare_root),
+         ("thornbow_snare_root", "Snare Root", "Unique", "Attack. Two thick loops of root close like a noose round a clawed foot.", snare_root),
          ("thornbow_hedge_gap", "Hedge Gap", "Unique", "Attack. A hedge opens like a curtain and they fly through.", hedge_gap),
          ("thornbow_thistledown", "Thistledown", "Unique", "Attack. A thistle swells, bursts, and its down drifts away.", thistledown),
-         ("thornbow_berry_poultice", "Berry Poultice", "Unique", "Attack. Berries are pressed in the hand, warm red juice winds up out of it.", berry_poultice),
+         ("thornbow_berry_poultice", "Berry Poultice", "Unique", "Attack. Berries are pressed in the hand and a heart of red juice swells up out of it.", berry_poultice),
          ("thornbow_bramble_volley", "Bramble Volley", "Unique", "Attack, the big one. Thorn arrows fall and arches of bramble close over the foe.", bramble_volley)]
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else HERE; done = []
