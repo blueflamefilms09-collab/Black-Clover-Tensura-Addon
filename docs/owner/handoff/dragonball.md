@@ -143,3 +143,6 @@ TO DO: new forms (Legendary, Legendary Full Power, Ultra Ego, Ultimate, Beast) w
 ## Slice 3e: the tree's five forms
 NEW: Legendary Super Saiyan, Legendary Full Power, Ultra Ego (god ki), Ultimate, Beast. Each opens at its step only (flag `saiyan_tree`, never granted). Own aura colour, hair colour, numbers in the server config; hair reuses the existing Blender shapes (no new model). Admin: `/saiyan tree set`, `/saiyan forms`.
 Cost: inside the existing look budgets. Not seen in a game.
+
+## Paused (2026-12-27)
+Done: tree, three ways in, race skills and icons, forms by step, the five new forms. Half done: the five forms' unit run was stopped before it finished (nothing uncommitted). Next: run the full tests and check the smoke run of a7907c90a, then skills you press, old stages, branch change.
