@@ -298,6 +298,7 @@ public class PartyHeroSkill extends NUSkill {
             if (mv.has("poison")) e.addEffect(new MobEffectInstance(MobEffects.POISON, dur + 60, 0));
             if (mv.has("blind")) e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0));
             if (mv.has("freeze")) { int t = e.getMaxHealth() > 200f ? 10 : 40; e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, t, 6)); any = true; }
+            if (mv.has("knock")) { Vec3 away = e.position().subtract(p.position()).normalize().scale(1.2); e.push(away.x, 0.35, away.z); e.hurtMarked = true; }
             if (mv.has("lift")) { e.push(0, 0.7, 0); e.hurtMarked = true; }
             if (mv.has("pull")) { Vec3 to = p.position().subtract(e.position()).normalize().scale(1.1); e.push(to.x, 0.2, to.z); e.hurtMarked = true; }
             if (mv.has("breakshield")) { e.removeEffect(MobEffects.ABSORPTION); e.removeEffect(MobEffects.DAMAGE_RESISTANCE); }

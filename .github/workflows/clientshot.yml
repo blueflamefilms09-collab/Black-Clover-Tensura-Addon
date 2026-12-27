@@ -106,6 +106,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-held]"* ]]; then export CLIENTSHOT_SCENE=held; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-tower]"* ]]; then export CLIENTSHOT_SCENE=tower; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat]"* ]]; then export CLIENTSHOT_SCENE=blackcat; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-party]"* ]]; then export CLIENTSHOT_SCENE=party; fi
           LIMIT=20m
           if [[ "$COMMIT_MESSAGE" == *"[shot-ofafilm]"* ]]; then export CLIENTSHOT_SCENE=ofafilm; LIMIT=45m; fi    # One For All move by move, recorded frame by frame
           if [[ "$COMMIT_MESSAGE" == *"[shot-hchhfilm]"* ]]; then export CLIENTSHOT_SCENE=hchhfilm; LIMIT=45m; fi

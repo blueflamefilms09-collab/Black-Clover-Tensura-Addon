@@ -606,6 +606,7 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.RemovedSkillsSelfTests.register();
         com.newuniverse.nusmp.skill.DbSkillSelfTests.register();                                  // 3.56.0
         com.newuniverse.nusmp.skill.BeastSkillSelfTests.register();                               // 3.58.0
+        com.newuniverse.nusmp.skill.CecileSelfTests.register();
         com.newuniverse.nusmp.skill.DogoraSelfTests.register();
         com.newuniverse.nusmp.skill.KrenaSelfTests.register();                                    // Krena's own kit
         com.newuniverse.nusmp.skill.WeaponSkills.init();                                          // weapon skills (docs/weapon_skills.md): the grant hooks and the self-test weapon.skills

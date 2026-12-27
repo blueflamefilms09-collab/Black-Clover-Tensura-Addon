@@ -1,0 +1,86 @@
+package com.newuniverse.nusmp.client.debug;
+
+import com.newuniverse.nusmp.skill.NUSkills;
+import com.newuniverse.nusmp.skill.PartyHeroSkill;
+import io.github.manasmods.manascore.skill.api.SkillAPI;
+import io.github.manasmods.tensura.storage.TensuraStorages;
+import io.github.manasmods.tensura.util.EnergyHelper;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
+/**
+ * Commit token [shot-party] (owner rule 28): every move of Cecile's and Dogora's kits cast at a standing husk, one picture each, and the log says whether the cast landed (its cooldown started).
+ * Client debug only (-Pclientshot).
+ */
+final class PartyShots {
+    private PartyShots() {}
+
+    private record Cast(String name, DeferredHolder<?, PartyHeroSkill> skill, int mode, String item) {}
+
+    private static Cast[] casts;
+    private static int i;
+    private static boolean pressed;
+
+    private static Cast[] build() {
+        var out = new java.util.ArrayList<Cast>();
+        add(out, "cecile_extra", NUSkills.SMALL_METEOR, 4, "anime_multiverse:emberwake_staff");
+        add(out, "cecile_unique", NUSkills.GREAT_MAGE, 7, "anime_multiverse:emberwake_staff");
+        add(out, "cecile_ult", NUSkills.MAGIC_EMPEROR, 8, "anime_multiverse:emberwake_staff");
+        add(out, "dogora_extra", NUSkills.FULL_MIGHT, 4, "minecraft:netherite_axe");
+        add(out, "dogora_unique", NUSkills.BERSERK_AXE, 6, "minecraft:netherite_axe");
+        add(out, "dogora_ult", NUSkills.ANNIHILATION_EMPEROR, 8, "minecraft:netherite_axe");
+        return out.toArray(Cast[]::new);
+    }
+
+    private static void add(java.util.List<Cast> out, String name, DeferredHolder<?, PartyHeroSkill> skill, int modes, String item) {
+        for (int m = 0; m < modes; m++) out.add(new Cast(name + "_" + m, skill, m, item));
+    }
+
+    /** Ticks to wait before the next call, or 0 when every picture is taken. */
+    static int next(Minecraft mc, Player p) {
+        if (casts == null) {
+            casts = build();
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            ClientShot.onServer(mc, p, sp -> {
+                for (String c : new String[]{"time set 13000", "weather clear", "effect give @s minecraft:resistance infinite 4", "effect give @s minecraft:night_vision infinite", "tp @s ~ ~ ~ 0 12"})
+                    sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), c);
+            });
+            return 40;
+        }
+        if (i >= casts.length) return 0;
+        Cast c = casts[i];
+        if (!pressed) {
+            mc.gui.getChat().clearMessages(false);
+            mc.getToasts().clear();
+            ClientShot.onServer(mc, p, sp -> {
+                var cmd = sp.createCommandSourceStack().withPermission(2).withSuppressedOutput();
+                var run = sp.server.getCommands();
+                run.performPrefixedCommand(cmd, "kill @e[tag=shot]");
+                run.performPrefixedCommand(cmd, "kill @e[type=item]");
+                run.performPrefixedCommand(cmd, "item replace entity @s weapon.mainhand with " + c.item());
+                run.performPrefixedCommand(cmd, "item replace entity @s weapon.offhand with minecraft:shield");
+                run.performPrefixedCommand(cmd, "execute at @s rotated ~ 0 run summon minecraft:husk ^ ^ ^5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"shot\"],attributes:[{id:\"minecraft:generic.max_health\",base:1000}],Health:1000f}");
+                var e = TensuraStorages.getExistenceFrom(sp);
+                e.setMagicule(EnergyHelper.getMaxMagicule(sp));
+                e.markDirty();
+                var skills = SkillAPI.getSkillsFrom(sp);
+                if (skills.getSkill(c.skill().getId()).isEmpty()) skills.learnSkill(c.skill().get().createDefaultInstance());
+                var inst = skills.getSkill(c.skill().getId()).orElse(null);
+                if (inst == null) { ClientShot.say("party: " + c.name() + " could not be learned"); return; }
+                inst.setMastery(inst.getMaxMastery());
+                inst.setCoolDown(0, c.mode());
+                c.skill().get().onPressed(inst, sp, 0, c.mode());
+                inst.markDirty();
+                ClientShot.say("party: " + c.name() + " " + c.skill().get().getModeId(inst, c.mode()) + (inst.onCoolDown(c.mode()) ? " CAST" : " DID NOT CAST"));
+            });
+            pressed = true;
+            return 7;
+        }
+        ClientShot.shot(mc, "party_" + c.name());
+        pressed = false;
+        i++;
+        return 30;
+    }
+}
