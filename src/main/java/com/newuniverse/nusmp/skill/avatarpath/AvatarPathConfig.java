@@ -46,7 +46,7 @@ public final class AvatarPathConfig {
         TRAITS = b.comment("Personal traits a new avatar may be born with (from the 500,000 step; three to choose from at 1,100,000).").defineListAllowEmpty("avatarTraits", tensura(
                 "self_regeneration", "strength", "steel_strength", "strengthen_body", "thought_acceleration", "water_breathing", "eye_of_truth", "farsight", "sense_heat_source", "cold_resistance", "coercion"), () -> "tensura:strength", o -> o instanceof String);
         FREE = b.comment("Race, looks and any starting race of other mods are free to choose from the first avatar. false = the old rules: the Customize step, existence points and a medium first.").define("avatarFreeCustomize", true);
-        DISTANCE = b.comment("A new avatar wakes up about this many blocks away from you. 0 = beside you.").defineInRange("avatarBirthDistance", 0, 0, 10_000);
+        DISTANCE = b.comment("A new avatar wakes up about this many blocks away from you. 0 = beside you.").defineInRange("avatarBirthBlocksAway", 0, 0, 10_000);
         FAR_AWAKE = b.comment("Most far-away avatars on the whole server that keep the chunks around them awake (5 x 5 for one that lives on its own, 3 x 3 for the others and whenever the server is busy) while their maker is online. 0 = they sleep when nobody is near.").defineInRange("avatarFarAwake", 16, 0, 64);
         KIT = b.comment("New avatars are born with a weapon and some food.").define("avatarStarterGear", true);
         SKILLS = b.comment("Avatars use their race's, trait and lent skills in fights and keep helpful passives on. false = weapon and signature strike only.").define("avatarUseSkills", true);
