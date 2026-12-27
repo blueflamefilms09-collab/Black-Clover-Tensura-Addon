@@ -421,3 +421,27 @@ Owner, after the old / new sheets and the film (typed), to "Should the five new 
 - **Bone** (Zenon): the user's own bones. They sprout from the body, join, branch and stretch far; bone splinters shot out of a hole in the palm; a bone sword coated in space; armour and weapons out of his own bones (owner).
 - **Bronze** (Sekke): a see-through ball with peaks round himself, and a larger one with a cannon in front and balls at its sides; a dark bronze lizard that crawls out of the grimoire; a winged bronze bike on two balls. Owner: shields and constructs.
 - **Painting** stays as it is (owner: paint that comes up out of the ground is cool); wanted: better looking summons and weapons, and more damage (table first).
+
+## Slices 30-32: thirteen magics drawn again from how they work in the anime (NOT in the mod, waiting for the owner's yes)
+
+The owner said no to the first drafts of these thirteen: they did not match the anime. Redrawn from stills and spell pages:
+
+| Magic | What it does now | Faces near (attack / area / impact) |
+|---|---|---|
+| Light | Licht's: sword of judgment, arrows of judgment raining, starburst of the lamp | 367 / 1901 / 668 |
+| Dice | dice are thrown and hop; the numbers that come up are what counts | 938 / 2207 / 2077 |
+| Compass | a needle that bends its way to the target; a dial that catches spells and sends them back | 823 / 1599 / 797 |
+| Cherry Blossom | petals only: streams, a blizzard, a clone of petals | 1940 / 2130 / 2268 |
+| World Tree | roots and a great tree built of log and leaf cubes | 903 / 1779 / 1197 |
+| Bone | Zenon: bones come out of the body, hold, stab and slide back in | 2126 / 2206 / 1714 |
+| Barrier | Jester: violet honeycomb, as cannon, dome and shell | 1074 / 1392 / 1022 |
+| Ash | Zora: a trap that swallows a spell and throws it back bigger | 738 / 1901 / 1357 |
+| Beast | he becomes the beast; giant crescent slashes | 1193 / 2227 / 2281 |
+| Bronze | Sekke: bronze shields, a cannon, a dome | 1328 / 1832 / 1442 |
+| Dance (Butoh) | bands like a soap film, bubbles, the Sea God's shaft of light; no water blades, no pink silk | 1342 / 1712 / 1718 |
+| Body | Dante: flesh in round lumps that grows back; a hole in the palm that fires | 1582 / 688 / 2254 |
+| Copy | two books, the writing runs from one into the other; a plain bolt | 205 / 522 / 316 |
+
+Pictures: `previews/slice30_*` to `slice32_*`. Code drafts: `drafts/*.java.txt` (package `vfx.client.flow`; they replace the unused drafts of the same names there; the moonlight LightFlow stays, renamed, for Karna's moon spells). Seen only in the workbench in daylight, not in the game.
+In the pages the OLD rows of Light, Dice, Compass, World Tree and Copy show the shared FX shapes, which were only a dot of glow; Light, Dice, Compass and World Tree books have older shapes of their own as well.
+Before hooking up: Light only by the Light book's colour (LIGHT_BLADE / LIGHT_FLARE are shared), Barrier only 6AD0FF, Bone not B48CFF (Dainsleif), Ash sends r / 1.5.
