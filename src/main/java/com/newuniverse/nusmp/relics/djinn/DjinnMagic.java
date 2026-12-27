@@ -212,8 +212,9 @@ final class DjinnMagic {
         double R = x.radius(), prog = Math.min(1.0, age / (double) DjinnPhaseRules.EXTREME_CHARGE);
         DjinnFx.ring(l, c, R, d.color(), (int) (R * 5), 0.12);
         DjinnFx.ring(l, c, Math.max(1.0, R * prog), d.glow(), (int) (R * 4 * Math.max(0.3, prog)), 0.22);
-        if (age == 0 || age == 32) Fx.ring(l, c, R * 0.6, d.glow());
-        if (age == 0) DjinnFx.mesh(l, d, DjinnLook.Moment.ZONE, c, null, R);                                                              // 3.75.0: the element's field under the spell while it charges
+        boolean acts = DjinnLook.actsItself(d, r.dark);                       // the client draws the spell itself; the marks and the reach stay
+        if (!acts && (age == 0 || age == 32)) Fx.ring(l, c, R * 0.6, d.glow());
+        if (!acts && age == 0) DjinnFx.mesh(l, d, DjinnLook.Moment.ZONE, c, null, R);                                                              // 3.75.0: the element's field under the spell while it charges
         switch (x.shape()) {
             case BOLTS -> { for (Vec3 pt : r.points) DjinnFx.ring(l, pt, 1.6, prog > 0.6 ? d.glow() : d.color(), 12, 0.15); }
             case COLUMNS -> { for (Vec3 pt : r.points) DjinnFx.ring(l, pt, 2.6, prog > 0.6 ? d.glow() : d.color(), 16, 0.15); }
@@ -225,7 +226,7 @@ final class DjinnMagic {
                 DjinnFx.line(l, c.subtract(side).add(0, 0.2, 0), end.subtract(side).add(0, 0.2, 0), DjinnFx.dust(d.color(), 1.1f), 24);
             }
             case VORTEX -> {
-                for (int arm = 0; arm < 3; arm++)
+                for (int arm = 0; arm < 3 && !acts; arm++)
                     for (int i = 0; i < 8; i++) {
                         double rr = R * (1.0 - i / 9.0), a = age * 0.25 + arm * 2.0944 + i * 0.5;
                         DjinnFx.themed(l, d.affinity(), c.x + Math.cos(a) * rr, c.y + 0.3 + i * 0.35, c.z + Math.sin(a) * rr, 1, 0, 0, 0, 0);
@@ -252,6 +253,7 @@ final class DjinnMagic {
             case IMPLODE -> DjinnFx.ring(l, c, Math.max(1.0, R * (1.0 - prog) + 1.0), d.glow(), 28, 0.3);
             default -> { }
         }
+        if (acts) return;
         DjinnFx.themed(l, d.affinity(), p.getX(), p.getY() + 1.0, p.getZ(), 6, 0.4, 0.8, 0.4, 0.03);
         DjinnFx.tinted(l, d.glow(), p.getX(), p.getY() + 2.0, p.getZ(), 4, 0.3, 0.5, 0.3, 0.0);
         if (age % 20 == 0) sound(l, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, 2.2f, 0.6f + (float) prog);
@@ -319,13 +321,15 @@ final class DjinnMagic {
     private static void burst(ServerPlayer p, DjinnEngine.Run r, double shove, double lift, boolean wave) {
         ServerLevel l = p.serverLevel();
         Djinn d = r.djinn;
-        DjinnFx.mesh(l, d, DjinnLook.Moment.IMPACT, r.centre.add(0, 0.6, 0), null, d.extreme().radius() * 0.4);                 // 3.75.0: the element's own blast
+        boolean acts = DjinnLook.actsItself(d, r.dark);
+        if (!acts) DjinnFx.mesh(l, d, DjinnLook.Moment.IMPACT, r.centre.add(0, 0.6, 0), null, d.extreme().radius() * 0.4);                 // 3.75.0: the element's own blast
         double R = d.extreme().radius();
         Vec3 c = r.centre;
         for (LivingEntity t : DjinnTargets.foesNear(p, c, R)) {
             double dist = Math.sqrt(t.distanceToSqr(c.x, c.y, c.z));
             if (hit(p, r, t, 1.0 - 0.4 * Math.min(1.0, dist / R), 1)) push(t, c, shove * (wave ? 1.0 : 1.0 - 0.3 * dist / R), lift);
         }
+        if (acts) return;
         for (int k = 1; k <= 3; k++) DjinnFx.ring(l, c, R * k / 3.0, k == 3 ? d.glow() : d.color(), (int) (R * 4 * k / 2.0), 0.25 * k);
         com.newuniverse.nusmp.particle.rukh.RukhFx.spray(l, com.newuniverse.nusmp.particle.rukh.RukhFx.Alignment.LIGHT, c.x, c.y + 1, c.z, 1, 0, 0, 0, 0);
         com.newuniverse.nusmp.particle.rukh.RukhFx.spray(l, com.newuniverse.nusmp.particle.rukh.RukhFx.Alignment.LIGHT, c.x, c.y + 0.8, c.z, wave ? 80 : 6, R * 0.35, 0.6, R * 0.35, 0.1);
@@ -336,8 +340,9 @@ final class DjinnMagic {
     private static void bolt(ServerPlayer p, DjinnEngine.Run r, Vec3 at) {
         ServerLevel l = p.serverLevel();
         Djinn d = r.djinn;
-        DjinnFx.mesh(l, d, DjinnLook.Moment.STRIKE, at, null, 3.0);                                                                // 3.75.0: a pillar, a bolt, roots ... of the element
         for (LivingEntity t : DjinnTargets.foesNear(p, at, 3.0)) hit(p, r, t, 0.7, 2);
+        if (DjinnLook.actsItself(d, r.dark)) return;
+        DjinnFx.mesh(l, d, DjinnLook.Moment.STRIKE, at, null, 3.0);                                                                // 3.75.0: a pillar, a bolt, roots ... of the element
         DjinnFx.column(l, at.x, at.y, at.y + 16, at.z, com.newuniverse.nusmp.particle.rukh.RukhParticles.light(), 32);
         DjinnFx.column(l, at.x, at.y, at.y + 12, at.z, DjinnFx.dust(d.glow(), 1.6f), 24);
         com.newuniverse.nusmp.particle.rukh.RukhFx.spray(l, com.newuniverse.nusmp.particle.rukh.RukhFx.Alignment.LIGHT, at.x, at.y + 0.5, at.z, 1, 0, 0, 0, 0);
@@ -360,7 +365,8 @@ final class DjinnMagic {
     private static void vortex(ServerPlayer p, DjinnEngine.Run r) {
         ServerLevel l = p.serverLevel();
         Djinn d = r.djinn;
-        DjinnFx.mesh(l, d, DjinnLook.Moment.ZONE, r.centre, null, d.extreme().radius());
+        boolean acts = DjinnLook.actsItself(d, r.dark);
+        if (!acts) DjinnFx.mesh(l, d, DjinnLook.Moment.ZONE, r.centre, null, d.extreme().radius());
         double R = d.extreme().radius();
         Vec3 c = r.centre;
         for (LivingEntity t : DjinnTargets.foesNear(p, c, R)) {
@@ -370,6 +376,7 @@ final class DjinnMagic {
             t.setDeltaMovement(t.getDeltaMovement().add(pull.x, 0.85, pull.z));
             t.hurtMarked = true;
         }
+        if (acts) return;
         for (int arm = 0; arm < 4; arm++)
             for (int i = 0; i < 14; i++) {
                 double rr = R * (1.0 - i / 15.0), a = arm * Math.PI / 2 + i * 0.55;
@@ -413,6 +420,7 @@ final class DjinnMagic {
             a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 140, 1, true, false));
             com.newuniverse.nusmp.particle.rukh.RukhFx.spray(l, com.newuniverse.nusmp.particle.rukh.RukhFx.Alignment.LIGHT, a.getX(), a.getY() + 1, a.getZ(), 12, 0.4, 0.6, 0.4, 0.05);
         }
+        if (DjinnLook.actsItself(d, r.dark)) return;
         for (int k = 1; k <= 3; k++) DjinnFx.ring(l, c, R * k / 3.0, k == 3 ? d.glow() : d.color(), (int) (R * 3 * k), 0.25 * k);
         com.newuniverse.nusmp.particle.rukh.RukhFx.spray(l, com.newuniverse.nusmp.particle.rukh.RukhFx.Alignment.LIGHT, c.x, c.y + 1, c.z, 90, R * 0.4, 0.9, R * 0.4, 0.05);
         sound(l, p.blockPosition(), SoundEvents.TOTEM_USE, 1.6f, 1.2f);

@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.client.relics.djinn;
 
 import com.newuniverse.nusmp.client.relics.djinn.DjinnMeshes.Piece;
+import com.newuniverse.nusmp.relics.djinn.Djinn;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -171,7 +172,7 @@ final class DjinnActBaal extends DjinnAct {
             a.set(tip.x + 16f * noise(s), -130f, tip.z + 10f * noise(s + 1));
             zig(x, s + 2, a, tip, 18, 4.5f, i < 2 ? 0.6f : 0.42f, alpha);
             float ax = a.x, ay = a.y, az = a.z;
-            for (int j = 0, forks = x.count(6); j < forks; j++) {              // branches that split off all the way down
+            for (int j = 0, forks = x.count(4); j < forks; j++) {              // branches that split off all the way down
                 float k = 0.12f + 0.78f * (j + 0.5f) / forks;
                 a.set(ax, ay, az).lerp(tip, k);
                 b.set(a).add(noise(s + 60 + j) * 34f, 12f + 16f * (1f - k), noise(s + 80 + j) * 26f);
@@ -187,7 +188,7 @@ final class DjinnActBaal extends DjinnAct {
         }
         if (st >= 0f && st < 6f) zig(x, 1500 + (int) st * 30, tip, fist, 7, 2.2f, 0.3f, 1f);
         arcs(x, c.half, 1f, 14f, 9, 2000, true);
-        arcs(x, st, 1f, 32f, 30, 3000, false);
+        arcs(x, st, 1f, 32f, 20, 3000, false);
         arcs(x, c.off, 2f, 28f, 20, 5000, false);
 
         float sigil = Math.max(clamp(c.full / 5f) * (1f - clamp((st - 24f) / 10f)), clamp(c.off / 4f) * (1f - clamp((c.off - 28f) / 5f)) * 0.8f);
@@ -211,7 +212,7 @@ final class DjinnActBaal extends DjinnAct {
             x.ring(true, BLUE, 1f - st / 12f, 22.8f, r, 1.4f, 24, 0f);
         }
         if (own) sparks(x, st, 20, 7000, tip.x, tip.y * 0.6f, tip.z * 1.5f, 1.2f);      // out in front, not in the eyes
-        else sparks(x, st, 34, 7000, tip.x * 0.4f, 2f, 0f, 2.4f);
+        else sparks(x, st, 22, 7000, tip.x * 0.4f, 2f, 0f, 2.4f);
         if (!own) sparks(x, last - 30f, 12, 8000, fist.x, fist.y, fist.z, 1.3f);
         float born = c.half >= 0f ? clamp(1.3f - c.half / 7f) : 0f;               // the lance is drawn out of a spark, and all of it ends in one
         float ball = 0.9f * born * born + (st < 0f ? 0.8f * clamp((c.full - 1f) / 5f) : 0f) + 1.5f * clamp((last - 6f) / 14f) * (1f - clamp((last - 28f) / 3f));
@@ -223,5 +224,78 @@ final class DjinnActBaal extends DjinnAct {
                 M.rotateXYZ(0.8f, 0.6f, 0.8f);
             }
         }
+    }
+
+    // ================================================================ Baal Bolg: Judgement of Thunder
+    /** Where bolt i of the nine falls, in sixteenths of a block: the same golden spiral, from the same start, as the server's DjinnMagic.points with the caster's id for its seed. */
+    private static void mark(int i, double start, Vector3f out) {
+        double r = 16 * (3.0 + (Djinn.BAAL.extreme().radius() - 4.0) * Math.sqrt((i + 0.5) / 9.0)), a = start + i * Math.PI * (3.0 - Math.sqrt(5.0));
+        out.set((float) (Math.cos(a) * r), 24f, (float) (Math.sin(a) * r));
+    }
+
+    private int seedOf = Integer.MIN_VALUE;
+    private double start;
+
+    @Override void grand(DjinnSolid x, float since, int seed) {
+        if (seed != seedOf) { seedOf = seed; start = net.minecraft.util.RandomSource.create(seed).nextDouble() * Math.PI * 2; }
+        float t = since + CHARGE, lit = window(t, 0f, CHARGE + 34f, 14f, 12f), sky = -215f;
+        // the storm: dark blocks of cloud wheel together over the field, lit from inside
+        float clouds = window(t, 2f, CHARGE + 34f, 22f, 12f);
+        for (int i = 0, all = x.count(14); i < all && clouds > 0.02f; i++) {
+            float ring = i % 3, th = i * 2.4f + t * (0.02f - 0.004f * ring), r = (40f + 62f * ring) * (2f - clouds), z = 26f + 8f * noise(i + 5), y = sky + 9f * noise(i + 30) + ring * 7f;
+            float flick = Math.max(0f, noise(i * 31 + (int) (t / 3f)) - 0.55f) * 2f * Math.min(1f, t / 30f);
+            M.translation(cos(th) * r, y, sin(th) * r).rotateY(-th);
+            x.box(false, flick > 0.2f ? 0x8FA6D8 : i % 2 == 0 ? 0x3A4058 : 0x2B3046, clouds, M, -z, -7f, -z * 0.7f, z, 7f, z * 0.7f);
+        }
+        // his eight-point star runs out over the ground
+        float reach = 200f * ease(clamp(t / 34f)), turn = t * 0.5f * RAD;
+        for (int i = 0; i < 2; i++) x.hoop(i == 0 ? PALE : BLUE, lit, 0f, 23.4f, 0f, reach * (i == 0 ? 1f : 0.86f), 5f, 30);
+        for (int i = 0; i < 16 && lit > 0.01f; i++) {
+            float at = turn + (i / 2 * 45f + 22.5f) * RAD, z = (i % 2 == 0 ? 0.21f : -0.21f) * reach, cs = cos(at), sn = sin(at);
+            x.cut();
+            for (int k = 0; k < 2; k++) { float q = (k == 0 ? 0.15f : 0.8f) * reach, zz = k == 0 ? z : 0f; x.band(cs * q + sn * zz, 23.4f, sn * q - cs * zz, -sn * 3f, 0f, cs * 3f, PALE, lit * 0.8f); }
+        }
+        for (int i = 0; i < 9; i++) {
+            mark(i, start, a);
+            float s = since - i * 4f, mx = a.x, mz = a.z;                          // the server strikes the marks one after another, four ticks apart
+            if (s < 0f) {                                                      // a leader reaches for the cloud from every mark, longer and longer
+                float grow = smooth((t - 14f - i * 2f) / 34f);
+                if (grow <= 0.05f || noise(i * 17 + (int) (t / 2f)) < 0.1f) continue;
+                leader(x, 4000 + i * 50 + (int) (t / 2f) * 7, mx, 24f, mz, mx, 24f - 62f * grow, mz, 5, 5f, 0.7f, grow);
+                continue;
+            }
+            if (s < 7f) {                                                      // the bolt: thick as a trunk, twice, and its branches
+                float fade = 1f - smooth((s - 2f) / 5f), again = s > 1.6f && s < 2.4f ? 0.25f : 1f;
+                int roll = 6000 + i * 211 + (s < 2.2f ? 0 : 90);
+                a.set(mx + 40f * noise(roll), sky, mz + 40f * noise(roll + 1));
+                b.set(mx, 24f, mz);
+                fork(x, roll + 2, a, b, 10, 14f, 3.4f * again, fade, 0.25f);
+                float ax = a.x, az = a.z;
+                for (int j = 0; j < x.count(2); j++) {
+                    float k = 0.3f + 0.22f * j;
+                    a.set(lerp(ax, mx, k), lerp(sky, 24f, k), lerp(az, mz, k));
+                    b.set(a).add(70f * noise(roll + 40 + j), 62f, 70f * noise(roll + 50 + j));
+                    fork(x, roll + 60 + j * 20, a, b, 5, 8f, 1.4f * again, fade * 0.9f, 0.85f);
+                }
+                a.set(mx, 14f, mz);
+                x.flare(HOT, fade, a, 70f);
+            }
+            if (s < 18f) {                                                     // the ground lights up and cracks
+                float q = s / 18f;
+                x.hoop(HOT, 1f - q, mx, 23f, mz, 8f + 52f * ease(q), 6f * (1f - q) + 1f, 14);
+                for (int k = 0; k < 4; k++) {
+                    float at = k * 1.5708f + i, len = 44f * ease(clamp(s / 4f));
+                    x.cut();
+                    for (int m = 0; m < 4; m++) { float u = m / 3f, w = at + 0.35f * noise(i * 40 + k * 4 + m); x.band(mx + cos(w) * len * u, 23.6f, mz + sin(w) * len * u, -sin(w) * 1.8f * (1f - u * 0.8f), 0f, cos(w) * 1.8f * (1f - u * 0.8f), m < 2 ? HOT : BLUE, 1f - q); }
+                }
+                for (int k = 0, all = x.count(3); k < all; k++) spark(x, 7000 + i * 60 + k * 7, s, 16f, mx, 22f, mz, 4.5f, 6f, 0.3f, 1.7f, k % 2 == 0 ? HOT : PALE);
+            }
+        }
+    }
+
+    private void leader(DjinnSolid x, int seed, float ax, float ay, float az, float bx, float by, float bz, int n, float amp, float w, float alpha) {
+        a.set(ax, ay, az);
+        b.set(bx, by, bz);
+        fork(x, seed, a, b, n, amp, w, alpha, 0.7f);
     }
 }

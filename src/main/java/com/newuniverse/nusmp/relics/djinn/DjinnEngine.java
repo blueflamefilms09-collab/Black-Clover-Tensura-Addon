@@ -443,7 +443,7 @@ public final class DjinnEngine {
     /** The element's own sound for a step of an acted equip, moving with the player; false for a Djinn that has none. */
     private static boolean actSound(ServerPlayer p, DjinnState s, Djinn d, String step) {
         if (!DjinnLook.actsItself(d, DarkDjinn.active(s))) return false;
-        p.serverLevel().playSound(null, p, com.newuniverse.nusmp.sound.NUSounds.DJINN_ACTS.get(d.id() + "_" + step).get(), SoundSource.PLAYERS, 1.0f, 1.0f);
+        p.serverLevel().playSound(null, p, com.newuniverse.nusmp.sound.NUSounds.DJINN_ACTS.get(d.id() + "_" + step).get(), SoundSource.PLAYERS, step.equals("charge") || step.equals("strike") ? 3.0f : 1.0f, 1.0f);      // an Extreme Magic is heard three times as far
         return true;
     }
 
@@ -760,14 +760,15 @@ public final class DjinnEngine {
         r.centre = p.position();
         Vec3 look = p.getLookAngle().multiply(1, 0, 1);
         r.dir = look.lengthSqr() < 1.0E-4 ? new Vec3(0, 0, 1) : look.normalize();
-        r.points = DjinnMagic.points(d, r.centre, r.dir, p.getRandom());
+        r.points = DjinnMagic.points(d, r.centre, r.dir, net.minecraft.util.RandomSource.create(p.getId()));      // the client draws its bolts on the same marks (client DjinnActBaal)
         r.hits.clear();
         s.setExtremeReadyAt(now + DjinnPhaseRules.EXTREME_COOLDOWN);
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, DjinnPhaseRules.EXTREME_CHARGE + 4, 4, true, false));
-        DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
+        boolean acts = DjinnLook.actsItself(d, r.dark);                       // its own picture and sound (client DjinnGrand)
+        if (!acts) DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
         if (p.connection != null) com.newuniverse.nusmp.anim.CastAnim.play(p, com.newuniverse.nusmp.relics.djinn.weapon.DjinnAnim.EXTREME_CHARGE);   // 5.25.0: both arms rise and the body gathers
-        DjinnFx.magiExtreme(p.serverLevel(), r.centre, d);
-        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 3.0f, 0.5f);
+        if (!acts) DjinnFx.magiExtreme(p.serverLevel(), r.centre, d);
+        if (!actSound(p, s, d, "charge")) p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 3.0f, 0.5f);
         DjinnFx.bar(p, 64, d.extreme().name(), d.glow());
         p.sendSystemMessage(Component.literal("Extreme Magic: " + d.extreme().name() + ". " + d.extreme().blurb() + " Three seconds.").withColor(d.color()));
         if (d == Djinn.BELIAL && BelialCanon.on()) p.sendSystemMessage(Component.translatable("belial.chant.zauto").withColor(d.color()));                // the incantation of Belior Zauto
@@ -783,6 +784,7 @@ public final class DjinnEngine {
         if (age < DjinnPhaseRules.EXTREME_CHARGE + (long) r.step * 4) return;
         DjinnMagic.fire(p, r, r.step);
         if (r.step == 0) {
+            actSound(p, s, r.djinn, "strike");
             if (p.connection != null) com.newuniverse.nusmp.anim.CastAnim.play(p, com.newuniverse.nusmp.relics.djinn.weapon.DjinnAnim.EXTREME_RELEASE);   // 5.25.0: the arms come down as it strikes
             r.pulse = 20;
             sync(p, s, r, now, true);

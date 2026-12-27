@@ -66,7 +66,7 @@ final class DjinnSolid {
             c[i * 3 + 1] = (i < 4 ? ay : by) + u.y * su + v.y * sv;
             c[i * 3 + 2] = (i < 4 ? az : bz) + u.z * su + v.z * sv;
         }
-        emit(rgb, alpha);
+        emit(rgb, alpha, 2);                                                // a bar's two ends are too small to see
     }
 
     void bar(boolean glow, int rgb, float alpha, Vector3f a, Vector3f b, float w) { bar(glow, rgb, alpha, a.x, a.y, a.z, b.x, b.y, b.z, w); }
@@ -80,7 +80,7 @@ final class DjinnSolid {
             c[i * 3 + 1] = e.y;
             c[i * 3 + 2] = e.z;
         }
-        emit(rgb, alpha);
+        emit(rgb, alpha, 0);
     }
 
     /** A small block; as light, a soft round glow about its middle. */
@@ -162,7 +162,7 @@ final class DjinnSolid {
 
     // ================================================================ water
     /** Corners of one row: x y z, then r g b a. */
-    private static final int ROW = 49;
+    private static final int ROW = 50;
     private float[] last = new float[ROW * 7], row = new float[ROW * 7];
     private int rows, at, lastAt;
     private final Vector3f c0 = new Vector3f(), w = new Vector3f(), t = new Vector3f(), side = new Vector3f(), up = new Vector3f();
@@ -182,7 +182,7 @@ final class DjinnSolid {
         if (side.lengthSquared() < 1e-5f) side.set(t.z, t.x, t.y).fma(-(t.z * t.x + t.x * t.y + t.y * t.z), t);
         side.normalize();
         t.cross(side, up);
-        int sides = detail < 0.6f ? 5 : detail < 0.9f ? 6 : 8;
+        int sides = detail < 0.6f ? 4 : detail < 0.9f ? 5 : 6;
         for (int i = 0; i <= sides; i++) {
             float a = (i % sides) * 6.2832f / sides, k = r * scale * (1f + 0.14f * DjinnAct.sin(a * 2f + flow * 0.8f));
             n.set(side).mul(DjinnAct.cos(a)).fma(DjinnAct.sin(a), up);
@@ -235,10 +235,150 @@ final class DjinnSolid {
 
     private static float lerp(float a, float b, float k) { return DjinnAct.lerp(a, b, k); }
 
+    // ================================================================ flame, wind, roots, sound: rows in plain colours
+    private final Vector3f f0 = new Vector3f(), f1 = new Vector3f(), f2 = new Vector3f(), f3 = new Vector3f();
+
+    /** True in the pass that adds light, false in the solid one. */
+    boolean light() { return light; }
+
+    /** The next corner of a row in one colour: solid with this alpha, or that much light. */
+    void dot(float x, float y, float z, int rgb, float alpha) {
+        pose.pose().transformPosition(x, y, z, w);
+        float k = Math.max(0f, Math.min(1f, alpha)), m = light ? k : 1f;
+        int o = at++ * 7;
+        row[o] = w.x; row[o + 1] = w.y; row[o + 2] = w.z; row[o + 3] = (rgb >> 16 & 255) * m; row[o + 4] = (rgb >> 8 & 255) * m; row[o + 5] = (rgb & 255) * m; row[o + 6] = light ? 255f : 255f * k;
+    }
+
+    private static int mix(int a, int b, float k) {
+        k = Math.max(0f, Math.min(1f, k));
+        return (int) lerp(a >> 16 & 255, b >> 16 & 255, k) << 16 | (int) lerp(a >> 8 & 255, b >> 8 & 255, k) << 8 | (int) lerp(a & 255, b & 255, k);
+    }
+
+    private static final float[] FLAME = {0.66f, 1f, 0.8f, 0.46f, 0.02f};
+    static final int GOLD = 0xFFD873, ORANGE = 0xFF7A1C, RED = 0xD8240A;
+
+    /** A flame from its root to root + (dx, dy, dz): a gold heart in an orange body whose tip runs out red. It licks to both sides by itself. 32 quads. */
+    void flame(float x, float y, float z, float dx, float dy, float dz, float r, float flick, float alpha) {
+        if (alpha <= 0.02f || r <= 0.02f) return;
+        f0.set(dx, dy, dz);
+        float len = f0.length();
+        if (len < 0.05f) return;
+        f0.div(len);
+        f1.set(Math.abs(f0.y) < 0.9f ? 0f : 1f, Math.abs(f0.y) < 0.9f ? 1f : 0f, 0f).cross(f0).normalize();
+        f0.cross(f1, f2);
+        len *= 1f + 0.16f * DjinnAct.sin(flick * 1.7f) + 0.08f * DjinnAct.sin(flick * 2.9f);
+        float wide = light ? r * 1.25f : r * 0.78f;
+        cut();
+        for (int k = 0; k < 5; k++) {
+            float u = k / 4f, lick = u * r * 1.1f, px = DjinnAct.sin(flick + u * 4.2f) * lick, py = DjinnAct.cos(flick * 0.8f + u * 3.4f) * lick, q = wide * FLAME[k];
+            int rgb = light ? mix(ORANGE, RED, u * 1.2f) : u < 0.5f ? mix(GOLD, ORANGE, u * 2f) : mix(ORANGE, RED, u * 2f - 1f);
+            float a = alpha * (light ? 0.75f * (1f - u * 0.8f) : 0.96f - 0.6f * u * u);
+            for (int i = 0; i <= 4; i++) {
+                float th = (i & 3) * 1.5708f + flick * 0.35f + u * 0.9f, cs = DjinnAct.cos(th) * q + px, sn = DjinnAct.sin(th) * q + py;
+                dot(x + f0.x * len * u + f1.x * cs + f2.x * sn, y + f0.y * len * u + f1.y * cs + f2.y * sn, z + f0.z * len * u + f1.z * cs + f2.z * sn, rgb, a);
+            }
+            endRow();
+        }
+    }
+
+    /** The next slice of a round root or stem, shaded from above; as light, a plain glow of that colour. */
+    void tube(Vector3f mid, Vector3f dir, float r, int sides, int rgb, float alpha) {
+        f0.set(dir).normalize();
+        if (rows == 0) f3.set(Math.abs(f0.y) < 0.9f ? 0f : 1f, Math.abs(f0.y) < 0.9f ? 1f : 0f, 0f);
+        f3.fma(-f3.dot(f0), f0);
+        if (f3.lengthSquared() < 1e-5f) f3.set(f0.y, f0.z, f0.x).fma(-(f0.y * f0.x + f0.z * f0.y + f0.x * f0.z), f0);
+        f3.normalize();
+        f0.cross(f3, f2);
+        for (int i = 0; i <= sides; i++) {
+            float th = (i % sides) * 6.2832f / sides, cs = DjinnAct.cos(th), sn = DjinnAct.sin(th), nx = f3.x * cs + f2.x * sn, ny = f3.y * cs + f2.y * sn, nz = f3.z * cs + f2.z * sn;
+            dot(mid.x + nx * r, mid.y + ny * r, mid.z + nz * r, light ? rgb : mix(0, rgb, 0.72f - 0.28f * ny + 0.1f * nx), alpha);
+        }
+        endRow();
+    }
+
+    /** The next slice of a band of wind or light: bright along its middle, nothing at both edges. (ax, ay, az) reaches from the middle to an edge. */
+    void band(float x, float y, float z, float ax, float ay, float az, int rgb, float alpha) {
+        dot(x - ax, y - ay, z - az, rgb, 0f);
+        dot(x, y, z, rgb, light ? alpha * 0.8f : alpha * 0.7f);
+        dot(x + ax, y + ay, z + az, rgb, 0f);
+        endRow();
+    }
+
+    /** A soft ring lying flat at height y round (x, z): two quads a side. */
+    void hoop(int rgb, float alpha, float x, float y, float z, float r, float w, int sides) {
+        if (alpha <= 0.02f) return;
+        cut();
+        sides = Math.min(48, count(sides));
+        for (int i = 0; i <= sides; i++) {
+            float th = (i % sides) * 6.2832f / sides, cs = DjinnAct.cos(th), sn = DjinnAct.sin(th);
+            band(x + cs * r, y, z + sn * r, cs * w, 0f, sn * w, rgb, alpha);
+        }
+    }
+
+    /** A ring of sound: standing bars, high and low like the picture of a voice. One quad a bar. */
+    void voice(int rgb, float alpha, float x, float y, float z, float r, float high, int bars, float turn) {
+        if (alpha <= 0.02f) return;
+        bars = count(bars);
+        for (int i = 0; i < bars; i++) {
+            float th = turn + i * 6.2832f / bars, half = Math.min(2.2f / bars, 0.75f / r), h = high * (0.3f + 0.7f * Math.abs(DjinnAct.sin(i * 1.7f) * DjinnAct.sin(i * 0.6f + 1f)));
+            float x0 = x + DjinnAct.cos(th - half) * r, z0 = z + DjinnAct.sin(th - half) * r, x1 = x + DjinnAct.cos(th + half) * r, z1 = z + DjinnAct.sin(th + half) * r;
+            cut();
+            if (light) {                                                       // a soft glow, wider and taller than the bar in it
+                float gx = (x1 - x0) * 0.9f, gz = (z1 - z0) * 0.9f;
+                for (int k = -1; k <= 1; k++) { dot(x0 - gx, y + k * h * 1.5f, z0 - gz, rgb, k == 0 ? alpha * 0.55f : 0f); dot(x1 + gx, y + k * h * 1.5f, z1 + gz, rgb, k == 0 ? alpha * 0.55f : 0f); endRow(); }
+                continue;
+            }
+            dot(x0, y - h, z0, rgb, alpha); dot(x1, y - h, z1, rgb, alpha); endRow();
+            dot(x0, y + h, z0, rgb, alpha); dot(x1, y + h, z1, rgb, alpha); endRow();
+        }
+    }
+
+    /** A small bright square that always faces the camera: a spark, a seed. One quad. */
+    void mote(float x, float y, float z, float r, int rgb, float alpha) {
+        if (r <= 0.01f || alpha <= 0.02f) return;
+        pose.pose().transformPosition(x, y, z, c0);
+        n.set(c0).negate().normalize();
+        u.set(0f, 1f, 0f);
+        if (Math.abs(n.y) > 0.9f) u.set(1f, 0f, 0f);
+        u.cross(n).normalize();
+        n.cross(u, v);
+        float q = r * scale * (light ? 2.2f : 1f), k = Math.min(1f, alpha) * (light ? 0.45f : 1f), m = light ? k : 1f, a = light ? 255f : 255f * k;
+        float cr = (rgb >> 16 & 255) * m, cg = (rgb >> 8 & 255) * m, cb = (rgb & 255) * m;
+        put(c0.x + u.x * q, c0.y + u.y * q, c0.z + u.z * q, cr, cg, cb, a);
+        put(c0.x + v.x * q, c0.y + v.y * q, c0.z + v.z * q, cr, cg, cb, a);
+        put(c0.x - u.x * q, c0.y - u.y * q, c0.z - u.z * q, cr, cg, cb, a);
+        put(c0.x - v.x * q, c0.y - v.y * q, c0.z - v.z * q, cr, cg, cb, a);
+    }
+
+    /** A leaf or a petal in the space of {@code m}: from its stalk at 0 to its tip at -h, folded a little along its middle. One quad, solid only. */
+    void leaf(Matrix4f m, float half, float h, int rgb, float alpha) {
+        if (light || alpha <= 0.02f) return;
+        int dark = mix(0, rgb, 0.72f);
+        cut();
+        for (int i = 0; i < 4; i++) {
+            m.transformPosition(i == 1 ? half : i == 3 ? -half : 0f, i == 0 ? 0f : i == 2 ? -h : -h * 0.55f, i == 1 || i == 3 ? -half * 0.5f : 0f, e);
+            pose.pose().transformPosition(e.x, e.y, e.z, w);
+            int q = i == 0 || i == 3 ? dark : rgb;
+            put(w.x, w.y, w.z, q >> 16 & 255, q >> 8 & 255, q & 255, 255f * Math.min(1f, alpha));
+        }
+    }
+
+    /** For the tests: the same shapes into any buffer, without the game's render types. */
+    static DjinnSolid measure(PoseStack pose, VertexConsumer into, boolean light) {
+        ONE.light = light;
+        ONE.pose = pose.last();
+        ONE.scale = ONE.pose.pose().transformDirection(1f, 0f, 0f, ONE.d).length();
+        ONE.detail = 1f;
+        ONE.rows = 0;
+        ONE.out = into;
+        return ONE;
+    }
+
     // ================================================================ blocks
-    private void emit(int rgb, float alpha) {
+    private void emit(int rgb, float alpha, int first) {
         int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255, a = (int) (255 * Math.min(1f, alpha));
-        for (int[] f : FACES) {
+        for (int side = first; side < 6; side++) {
+            int[] f = FACES[side];
             int p = f[0] * 3, q = f[1] * 3, s = f[3] * 3;
             d.set(c[q] - c[p], c[q + 1] - c[p + 1], c[q + 2] - c[p + 2]);
             e.set(c[s] - c[p], c[s + 1] - c[p + 1], c[s + 2] - c[p + 2]);

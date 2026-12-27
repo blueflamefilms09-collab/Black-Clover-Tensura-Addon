@@ -20,7 +20,8 @@ import java.util.Map;
  * <p>Used only while the remade armour ({@link DjinnLook#NEW}) is the set being drawn; everything else keeps {@link DjinnArmorLayer}'s shared assembling. Render thread only (the scratch objects are shared).
  */
 abstract class DjinnAct {
-    private static final Map<Djinn, DjinnAct> ACTS = new EnumMap<>(Map.of(Djinn.BAAL, new DjinnActBaal(), Djinn.VINEA, new DjinnActVinea()));
+    private static final Map<Djinn, DjinnAct> ACTS = new EnumMap<>(Map.of(Djinn.BAAL, new DjinnActBaal(), Djinn.VINEA, new DjinnActVinea(),
+            Djinn.AMON, new DjinnActAmon(), Djinn.FOCALOR, new DjinnActFocalor(), Djinn.ZAGAN, new DjinnActZagan(), Djinn.ZEPAR, new DjinnActZepar()));
 
     static DjinnAct of(Djinn d) { return ACTS.get(d); }
 
@@ -190,11 +191,11 @@ abstract class DjinnAct {
 
     // ================================================================ drawing
     /** Where the pieces go: the layer's pose scaled to model pixels, and which of them a boss look already wears. */
-    static final class Pieces {
+    static class Pieces {
         PoseStack pose;
         MultiBufferSource buffers;
         Djinn d;
-        int light, hide;
+        int light, hide, heatRgb;
         float glow;
 
         void put(Piece p, Matrix4f m, float k, float alpha, float heat, float glowK) {
@@ -207,7 +208,7 @@ abstract class DjinnAct {
             pose.mulPose(m);
             pose.scale(k, k, k);
             DjinnDraw.piece(pose, buffers, d, p, false, light, alpha, glow * glowK);
-            if (heat > 0.02f) DjinnDraw.heat(pose, buffers, d, p, Math.min(1f, heat) * alpha);
+            if (heat > 0.02f) DjinnDraw.heat(pose, buffers, d, p, Math.min(1f, heat) * alpha, heatRgb);
             pose.popPose();
         }
     }
@@ -227,9 +228,11 @@ abstract class DjinnAct {
         g.light = light;
         g.hide = hide;
         g.glow = glow;
+        g.heatRgb = heatRgb();
         for (Piece p : WORN) {
             if (!detail && (p == Piece.CREST || p == Piece.EARS)) continue;
             Piece k = key(p, mainRight);
+            if (!on.containsKey(k)) continue;                                // this Djinn has no such piece
             if (arrived(k, c) > 0f) plate(g, p, arrived(k, c), leaving(k, c), BODY.of(p), c);
         }
         if (c.full > 0f) back(g, c, detail, beat, fold);
@@ -253,6 +256,32 @@ abstract class DjinnAct {
 
     /** True for a Djinn that has no wings and swims through the air. */
     boolean swims() { return false; }
+
+    /** True for a Djinn with its own way of flying: {@link #fly} poses it and {@link Body#swim} tells how far it has gone over into it. */
+    boolean flies() { return swims(); }
+
+    /** How far a flying body leans over, in degrees, at {@code pace} 0 to 1. */
+    float lean(float pace) { return 10f + 66f * pace; }
+
+    /** The limbs of a flying body; {@code w}: how far it flies, its pace, the clock of its strokes. */
+    void fly(PlayerModel<?> m, float[] w, boolean right) { DjinnActClient.swimPose(m, w, right); }
+
+    /** How far the act lifts the body off the ground, in model pixels. */
+    float rise(Clock c) { return 0f; }
+
+    /** The colour the plates glow in while they are hot. */
+    int heatRgb() { return 0x8CCCFF; }
+
+    // ================================================================ the Extreme Magic
+    /** Ticks before the strike ({@code DjinnPhaseRules.EXTREME_CHARGE}) and how long the picture lasts after it. */
+    static final float CHARGE = 60f;
+    static final float AFTER = 54f;
+
+    /** The size of the Extreme Magic's picture: 1 = {@link #grand}'s units are sixteenths of a block. */
+    float grandScale() { return 1f; }
+
+    /** The Extreme Magic, standing in the world where it was cast (y down, the ground at 24, x and z the world's): {@code b} = ticks since the strike, -60 while it charges. {@code seed}: the caster's entity id. */
+    abstract void grand(DjinnSolid x, float b, int seed);
 
     /** Solid blocks first, light over them. {@code near}: close enough for {@link #worn}. */
     final void element(PoseStack pose, MultiBufferSource buffers, Clock c, boolean own, boolean near) {
@@ -295,5 +324,13 @@ abstract class DjinnAct {
         h *= 0x85EBCA6B;
         h ^= h >>> 13;
         return (h & 0xFFFF) / 32767.5f - 1f;
+    }
+
+    /** A loose spark thrown from a point, {@code age} ticks old: up and out, then down with weight. */
+    static void spark(DjinnSolid x, int s, float age, float life, float ox, float oy, float oz, float speed, float up, float fall, float r, int rgb) {
+        if (age < 0f || age >= life) return;
+        float y = oy - up * (0.65f + 0.35f * noise(s + 1)) * age + fall * age * age;
+        if (y > 23.7f) return;
+        x.mote(ox + noise(s) * speed * age, y, oz + noise(s + 2) * speed * age, r * (1f - age / life) * (0.8f + 0.4f * noise(s + 3)), rgb, 1f);
     }
 }

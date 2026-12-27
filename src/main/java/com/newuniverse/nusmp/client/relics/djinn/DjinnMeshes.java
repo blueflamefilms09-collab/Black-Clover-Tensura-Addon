@@ -45,7 +45,9 @@ public final class DjinnMeshes {
         /** One of the eight thunder drums on the wheel of the remade Baal, drawn by its own act. */
         DRUM,
         /** A swimming fin, worn on both feet by the remade Vinea, drawn by her own act. */
-        FIN;
+        FIN,
+        /** The pieces only their own acts draw: Amon's cloak in two lengths, one of Focalor's fourteen loose feathers, one of the fourteen petals and the heart of the flower Zagan stands on, Zepar's tail. */
+        CLOAK_A, CLOAK_B, FEATHER, PETAL, HEART, TAIL;
 
         public String file() { return name().toLowerCase(); }
     }

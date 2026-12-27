@@ -60,10 +60,10 @@ final class DjinnDraw {
     private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
 
     /** The piece's plates once more in plain light: the heat it arrives and leaves with. */
-    static void heat(PoseStack pose, MultiBufferSource buffers, Djinn d, DjinnMeshes.Piece piece, float k) {
+    static void heat(PoseStack pose, MultiBufferSource buffers, Djinn d, DjinnMeshes.Piece piece, float k, int rgb) {
         float[] q = DjinnMeshes.get(d, piece, false).body;
         if (q.length == 0) return;
-        emit(buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(WHITE)), pose.last(), q, FULL, (int) (140 * k), (int) (204 * k), (int) (255 * k), 255);
+        emit(buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(WHITE)), pose.last(), q, FULL, (int) ((rgb >> 16 & 255) * k), (int) ((rgb >> 8 & 255) * k), (int) ((rgb & 255) * k), 255);
     }
 
     private static void emit(VertexConsumer vc, PoseStack.Pose last, float[] q, int light, int r, int g, int b, int a) {

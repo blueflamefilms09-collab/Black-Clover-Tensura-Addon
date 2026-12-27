@@ -45,7 +45,10 @@ public final class DjinnActClient {
     public static void pose(PlayerModel<?> m, LivingEntity e) {
         if (ownEyes(e)) return;                                             // the own-view hand borrows this model: it must not keep the turned arm
         float[] w = swim(e, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
-        if (w[0] > 0f) swimPose(m, w, e.getMainArm() == HumanoidArm.RIGHT);
+        if (w[0] > 0f) {
+            DjinnAct f = DjinnAct.of(DjinnClientState.of(e.getId()));
+            if (f != null) f.fly(m, w, e.getMainArm() == HumanoidArm.RIGHT);
+        }
         if (m.attackTime > 0f) return;
         DjinnAct a = playing(e);
         if (a != null) a.pose(m, CLOCK, e.getMainArm() == HumanoidArm.RIGHT);
@@ -62,7 +65,7 @@ public final class DjinnActClient {
         if (mc.level == null) return STILL;
         Snap s = DjinnClientState.of(e.getId());
         DjinnAct a = s.phase() >= 3 ? DjinnAct.of(s) : null;
-        boolean on = a != null && a.swims() && !e.isInWater() && !e.isPassenger() && !e.isFallFlying() && (e instanceof LocalPlayer p ? p.getAbilities().flying : !e.onGround());
+        boolean on = a != null && a.flies() && !e.isInWater() && !e.isPassenger() && !e.isFallFlying() && (e instanceof LocalPlayer p ? p.getAbilities().flying : !e.onGround());
         float[] w = SWIM.get(e.getId());
         if (w == null) {
             if (!on) return STILL;
@@ -79,20 +82,24 @@ public final class DjinnActClient {
         return w;
     }
 
-    /** How far the body leans over, in degrees: nearly upright when it treads water, flat when it swims fast. */
+    /** How far Vinea's body leans over, in degrees: nearly upright when it treads water, flat when it swims fast. */
     private static float lean(float[] w) { return w[0] * (10f + 66f * w[1]); }
 
     /** PlayerRenderer, after its own turns: the whole body lies down round its middle. */
     public static void lean(LivingEntity e, PoseStack pose, float partial) {
+        DjinnAct a = playing(e);
+        if (a != null) pose.translate(0f, a.rise(CLOCK) / 17f, 0f);
         float[] w = swim(e, partial);
         if (w[0] <= 0f) return;
+        a = DjinnAct.of(DjinnClientState.of(e.getId()));
+        if (a == null) return;
         pose.translate(0f, 0.9f, 0f);
-        pose.mulPose(Axis.XP.rotationDegrees(-lean(w)));
+        pose.mulPose(Axis.XP.rotationDegrees(-w[0] * a.lean(w[1])));
         pose.translate(0f, -0.9f, 0f);
     }
 
     /** The trident is held out ahead, the other arm pulls, the legs beat. */
-    private static void swimPose(PlayerModel<?> m, float[] w, boolean right) {
+    static void swimPose(PlayerModel<?> m, float[] w, boolean right) {
         float k = w[0], s = w[1], q = w[2], side = right ? 1f : -1f, kick = (0.16f + 0.26f * s) * Mth.sin(q * 2f);
         turn(m.rightLeg, kick, 0f, 0.05f, k);
         turn(m.leftLeg, -kick, 0f, -0.05f, k);
@@ -108,7 +115,7 @@ public final class DjinnActClient {
         m.leftSleeve.copyFrom(m.leftArm);
     }
 
-    private static void turn(ModelPart p, float x, float y, float z, float k) {
+    static void turn(ModelPart p, float x, float y, float z, float k) {
         p.xRot += (x - p.xRot) * k;
         p.yRot += (y - p.yRot) * k;
         p.zRot += (z - p.zRot) * k;

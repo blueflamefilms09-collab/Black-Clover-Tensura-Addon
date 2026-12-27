@@ -41,6 +41,7 @@ public final class DjinnClientState {
         long now = mc.level.getGameTime();
         Snap old = BY_ENTITY.get(p.entity());
         Djinn dj = Djinn.byOrdinal(p.djinn() - 1);
+        DjinnGrand.hear(mc.level.getEntity(p.entity()), p.entity(), dj, p.phase(), p.pulse(), (p.flags() & 8) != 0, now);
         boolean same = old != null && old.phase() == p.phase() && old.djinn() == dj;
         long since = same ? old.since() : now;
         int prev = same ? old.prev() : old == null ? 0 : old.phase();
@@ -74,5 +75,5 @@ public final class DjinnClientState {
         return s.djinn() != null && s.phase() >= 2 ? s.djinn().glow() : 0;
     }
 
-    public static void clear() { BY_ENTITY.clear(); }
+    public static void clear() { BY_ENTITY.clear(); DjinnGrand.clear(); }
 }

@@ -73,8 +73,8 @@ final class DjinnActVinea extends DjinnAct {
     private void stream(DjinnSolid x, float t, int n, float gap, float life, float w, Path path) {
         if (t <= 0f || t >= life + n * gap) return;
         x.cut();
-        int step = x.detail < 0.6f ? 2 : 1;
-        for (int k = 0; k <= n; k += step) {
+        int step = x.detail < 0.6f ? 3 : 2;
+        for (int k = 0; k <= n; k = k == 0 ? 1 : k + step) {
             float age = t - k * gap;
             if (age < 0f) break;
             if (age >= life) continue;
@@ -100,13 +100,14 @@ final class DjinnActVinea extends DjinnAct {
             case PAULDRON_L, VAMBRACE_L, GAUNTLET_L -> { x0 = -1f; x1 = 3f; lo = piece == Piece.PAULDRON_L ? -3f : piece == Piece.VAMBRACE_L ? 3f : 7.5f; hi = piece == Piece.PAULDRON_L ? 3f : piece == Piece.VAMBRACE_L ? 8.5f : 11f; }
             default -> { return; }
         }
-        for (int j = 0; j < 2; j++) {
+        if (x.light()) return;                                                  // their glint is too small to see
+        for (int j = 0, bands = ofHalf(piece) ? 2 : 1; j < bands; j++) {
             float s = (arrived + 5f - j * 1.5f) / 11f;
             if (s <= 0f || s >= 1f) continue;
             float w = j == 0 ? 0.36f : 0.5f, rx = (x1 - x0) / 2f + 1.1f, rz = z + 1.1f, alpha = Math.min(1f, Math.min(s * 5f, (1f - s) * 4f)) * 0.9f;
             M.set(BODY.of(piece)).translate((x0 + x1) / 2f, lerp(hi, lo, smooth(s)), 0f).rotateY(8f * sin(now) * RAD).scale(1.25f - 0.2f * smooth(s));
             x.cut();
-            for (int i = 0, turns = x.count(20); i <= turns; i++) {            // a round band of water, swaying as it slides
+            for (int i = 0, turns = x.count(11); i <= turns; i++) {            // a round band of water, swaying as it slides
                 float th = i * 6.2832f / turns, sway = 0.6f * sin(th * 3f + now * 0.5f + j);
                 M.transformPosition(cos(th) * rx * 1.22f, sway, sin(th) * rz * 1.22f, p);
                 M.transformDirection(-sin(th) * rx, 0f, cos(th) * rz, d);
@@ -117,7 +118,7 @@ final class DjinnActVinea extends DjinnAct {
 
     /** Drops thrown off the streams, falling back with weight. */
     private void drops(DjinnSolid x, float t, float from, float to, int n, int seed) {
-        if (t < from || t > to + 18f) return;
+        if (t < from || t > to + 18f || x.light()) return;
         for (int i = 0, all = x.count(n); i < all; i++) {
             int s = seed + i * 7;
             float age = t - lerp(from, to, noise(s) * 0.5f + 0.5f);
@@ -128,7 +129,7 @@ final class DjinnActVinea extends DjinnAct {
             d.set(cos(th + 0.9f) * 0.7f, -0.65f + 0.45f * noise(s + 3) + 0.14f * age, sin(th + 0.9f) * 0.7f).normalize();
             a.set(cos(th) * 10f + cos(th + 0.9f) * 0.7f * age, y, sin(th) * 10f + sin(th + 0.9f) * 0.7f * age);
             x.cut();
-            for (int j = 0; j < 4; j++) x.water(p.set(a).fma((j - 1.5f) * r * 1.3f, d), d, j == 0 || j == 3 ? 0.02f : j == 1 ? r * 0.6f : r, 0.95f, i, 0.3f);      // a drop, drawn out along its fall
+            for (int j = 0; j < 3; j++) x.water(p.set(a).fma((j - 1.2f) * r * 1.6f, d), d, j == 1 ? r : 0.02f, 0.95f, i, 0.3f);      // a drop, drawn out along its fall
         }
     }
 
@@ -156,7 +157,7 @@ final class DjinnActVinea extends DjinnAct {
 
     /** One arm of water from behind a shoulder: it rises, bends outward and curls; in a blow it whips forward past the player, its tip last. */
     private void waterArm(DjinnSolid x, float now, float side, float size, boolean own) {
-        int n = x.count(20);
+        int n = x.count(16);
         x.cut();
         if (own) a.set(side * 17f, 17f, -2f); else a.set(side * 2.6f, 4f, 3.2f);
         float blow = BODY.lash - (side > 0f ? 0f : 0.1f);
@@ -211,7 +212,7 @@ final class DjinnActVinea extends DjinnAct {
         float wave = (c.full - BEND - 36f) / 18f;                              // the armour is whole: the tide falls outward, a low wave that curls over and breaks
         if (wave > 0f && wave < 1f) {
             float r = 13f + 24f * ease(wave), alpha = Math.min(0.95f, (1f - wave) * 2.4f), high = 11f * sin((float) Math.PI * Math.min(1f, wave * 0.8f + 0.2f)), over = 0.3f + 0.7f * wave;
-            int turns = Math.min(48, x.count(48));
+            int turns = Math.min(48, x.count(22));
             x.cut();
             for (int k = 0; k <= 6; k++) {                                     // from the foot up the face to the lip
                 float q = k / 6f, bend = q * (1.2f + 1.5f * over), out = q * q * high * 0.75f * over;
@@ -222,7 +223,60 @@ final class DjinnActVinea extends DjinnAct {
                 x.endRow();
             }
         }
-        drops(x, c.full, BEND, BEND + 40f, 46, 9000);
+        drops(x, c.full, BEND, BEND + 40f, 14, 9000);
         drops(x, c.off, 6f, 30f, 24, 9500);
+    }
+
+    // ================================================================ Vinea Zalg: The Drowning Sea
+    @Override float grandScale() { return 2.4f; }
+
+    /** A ring of standing water round the caster, {@code high} at its crest, leaning outward by {@code over} (0 upright, 1 breaking). */
+    private void wall(DjinnSolid x, float r, float high, float over, float alpha, float t, int sides) {
+        if (alpha <= 0.02f || high <= 0.2f) return;
+        int turns = Math.min(46, x.count(sides));
+        x.cut();
+        for (int k = 0; k <= 6; k++) {
+            float q = k / 6f, bend = q * (1.15f + 1.5f * over), out = q * q * high * 0.8f * over;
+            for (int i = 0; i <= turns; i++) {
+                float th = (i % turns) * 6.2832f / turns, h = high * (1f + 0.16f * sin(th * 5f + t * 0.12f) + 0.1f * sin(th * 11f - t * 0.2f)), cs = cos(th), sn = sin(th);
+                x.sheet(cs * (r + out), 24f - h * sin(bend), sn * (r + out), cs * cos(bend), -0.35f - 0.5f * q, sn * cos(bend), alpha, th * 7f + q * 6f - t * 0.45f, k < 5 ? 0.08f * q : 0.95f);
+            }
+            x.endRow();
+        }
+    }
+
+    @Override void grand(DjinnSolid x, float b, int seed) {
+        float t = b + CHARGE;
+        // the sea comes up out of the ground: rings run inward, and a wall of water rises round the caster
+        for (int i = 0; i < 5; i++) {
+            float s = t - 2f - i * 10f;
+            x.hoop(i % 2 == 0 ? DEEP : FOAM, window(s, 0f, 16f, 5f, 5f), 0f, 23.4f, 0f, 92f - 74f * smooth(s / 20f), 3f, 30);
+        }
+        x.pool(DEEP, window(t, 6f, CHARGE + 26f, 20f, 16f) * 0.6f, 23.3f, 100f);
+        float rise = ease(clamp((t - 14f) / 42f)), gone = b / 34f;
+        if (b < 0f) wall(x, 15f - 2f * smooth((b + 10f) / 10f), 46f * rise * (1f + 0.12f * smooth((b + 10f) / 10f)), 0f, Math.min(1f, (t - 14f) / 8f), t, 34);
+        else if (gone < 1f) wall(x, 15f + 82f * ease(gone), 50f * (1f - gone * 0.55f) * (1f - smooth((gone - 0.75f) / 0.25f)), 0.25f + 0.75f * smooth(gone * 1.6f), Math.min(1f, (1f - gone) * 4f), t, 46);
+        // two sea serpents wind up inside it and dive with the strike
+        for (int h = 0; h < 2; h++) {
+            float half = h * 3.1416f, s = t - 16f - h * 3f;
+            if (b < 10f) stream(x, s, 26, 0.75f, 66f, 3.1f * (1f - smooth(b / 9f)), (age, o) -> {
+                float th = age * 0.17f + half, r = 23f - 6f * smooth(age / 40f);
+                o.set(cos(th) * r, 26f - 74f * smooth(age / 46f), sin(th) * r);
+            });
+        }
+        if (b > 0f && b < 30f) {                                               // foam runs behind the wave, and spray hangs over it
+            float r = 15f + 82f * ease(gone);
+            for (int i = 0; i < 3; i++) x.hoop(FOAM, (1f - b / 30f) * 0.8f, 0f, 23f, 0f, Math.max(4f, r - 9f - i * 11f), 4f, 28);
+        }
+        for (int i = 0, all = x.count(30); i < all; i++) {
+            float th = i * 2.4f, age = b - 2f - i * 16f / all, r0 = 18f + 60f * ease(clamp((b - age) / 34f));
+            if (age <= 0f || age >= 22f) continue;
+            float y = 24f - 40f - 1.4f * age + 0.16f * age * age;
+            if (y < 23f) x.mote(cos(th) * (r0 + 1.6f * age), y, sin(th) * (r0 + 1.6f * age), 0.9f * (1f - age / 22f), FOAM, 0.9f);
+        }
+        for (int i = 0, all = x.count(20); i < all && b < 0f; i++) {           // drops are lifted off the ground towards the wall
+            float q = (t / 24f + i / (float) all) % 1f, th = i * 2.4f;
+            x.mote(cos(th) * (60f - 42f * q), 23f - 34f * q * q, sin(th) * (60f - 42f * q), 0.6f * sin(q * 3.14f) * rise, FOAM, 0.9f);
+        }
     }
 }

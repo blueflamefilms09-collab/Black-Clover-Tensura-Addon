@@ -69,7 +69,7 @@ class DjinnActTest {
         String json = Files.readString(ASSETS.resolve("sounds.json"));
         for (Djinn d : Djinn.values()) {
             if (DjinnAct.of(d) == null) continue;
-            for (String step : new String[]{"half", "full", "off"}) {
+            for (String step : new String[]{"half", "full", "off", "charge", "strike"}) {
                 assertTrue(json.contains("\"djinn." + d.id() + "_" + step + "\""), d.id() + " " + step);
                 assertTrue(Files.size(ASSETS.resolve("sounds/djinn/" + d.id() + "_" + step + ".ogg")) < 64 * 1024, "one light sound a step");
             }
@@ -102,17 +102,80 @@ class DjinnActTest {
             int quads = 0;
             for (Piece p : Piece.values()) {
                 Path f = ASSETS.resolve("djinn/n_" + d.id() + "/" + p.file() + ".txt");
-                boolean worn = a.on.containsKey(p) || (a.swims() ? p == Piece.FIN : p.file().startsWith("wing_")) || p == Piece.BACKDROP;
+                boolean worn = a.on.containsKey(p) || p == Piece.BACKDROP || switch (d) {
+                    case VINEA -> p == Piece.FIN;
+                    case AMON -> p == Piece.CLOAK_A || p == Piece.CLOAK_B;
+                    case FOCALOR -> p == Piece.FEATHER;
+                    case ZAGAN -> p == Piece.PETAL || p == Piece.HEART;
+                    case ZEPAR -> p == Piece.TAIL || p.file().startsWith("wing_");
+                    default -> p.file().startsWith("wing_");
+                };
                 assertTrue(!worn || Files.exists(f), "missing " + f);
                 if (!Files.exists(f)) continue;
                 for (String line : Files.readAllLines(f)) {
                     if (!line.startsWith("qn ")) continue;
                     assertEquals(34, line.trim().split("\\s+").length, f.toString());
-                    quads += p == Piece.DRUM ? 8 : p == Piece.FIN ? 2 : 1;
+                    quads += p == Piece.DRUM ? 8 : p == Piece.FIN ? 2 : p == Piece.FEATHER || p == Piece.PETAL ? 14 : 1;
                 }
             }
-            assertTrue(quads > 500 && quads < 2600, d.id() + " draws " + quads);
+            assertTrue(quads > 500 && quads < 3300, d.id() + " draws " + quads);
             for (boolean glow : new boolean[]{false, true}) assertEquals(256, ImageIO.read(ASSETS.resolve(DjinnLook.skinPath(d.id(), DjinnLook.NEW, glow)).toFile()).getWidth());
         }
+    }
+
+    /** Draws nothing: counts the quads, and stops at the first corner that is no number or lies absurdly far away. */
+    private static final class Counter implements com.mojang.blaze3d.vertex.VertexConsumer {
+        int corners;
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer addVertex(float x, float y, float z) {
+            assertTrue(Math.abs(x) < 900 && Math.abs(y) < 900 && Math.abs(z) < 900, x + " " + y + " " + z);
+            corners++;
+            return this;
+        }
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer setColor(int r, int g, int b, int a) { return this; }
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer setUv(float u, float v) { return this; }
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer setUv1(int u, int v) { return this; }
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer setUv2(int u, int v) { return this; }
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer setNormal(float x, float y, float z) { return this; }
+    }
+
+    private static int quads(java.util.function.Consumer<DjinnSolid> shape) {
+        Counter n = new Counter();
+        for (boolean light : new boolean[]{false, true}) shape.accept(DjinnSolid.measure(new com.mojang.blaze3d.vertex.PoseStack(), n, light));
+        return n.corners / 4;
+    }
+
+    @Test
+    void noMomentOfAnActIsHeavy() {
+        StringBuilder table = new StringBuilder();
+        int worst = 0;
+        for (Djinn d : Djinn.values()) {
+            DjinnAct a = DjinnAct.of(d);
+            if (a == null) continue;
+            assertEquals(0, quads(x -> a.grand(x, DjinnAct.AFTER, 1234)), d.id() + ": nothing is left when the picture ends");
+            table.append('\n').append(d.id()).append(": Extreme Magic");
+            for (int t = -60, top = 0; t <= DjinnAct.AFTER; t++) {
+                float b = t + 0.4f;
+                int q = quads(x -> a.grand(x, b, 1234));
+                worst = Math.max(worst, q);
+                if ((top = Math.max(top, q)) == q || t % 10 == 0) table.append(' ').append(t).append('=').append(q);
+            }
+            for (int[] ph : new int[][]{{2, 1}, {3, 2}, {0, 3}, {0, 2}, {2, 3}, {4, 3}}) {      // on the ground, then flying and striking a blow with it all on
+                int top = 0, at = 0;
+                for (int t = 0; t < 90; t++) {
+                    Clock c = new Clock().set(ph[0], ph[1], t + 0.4f, 500f);
+                    c.now = 777 + t;
+                    DjinnAct.BODY.plain(a, c, true);
+                    DjinnAct.BODY.swim = ph[0] == 4 ? 1f : 0f;
+                    DjinnAct.BODY.pace = 1f;
+                    DjinnAct.BODY.lash = ph[0] == 4 ? 0.4f : 0f;
+                    int q = quads(x -> { a.element(x, c, false); a.worn(x, c, false); });
+                    if (q > top) { top = q; at = t; }
+                }
+                worst = Math.max(worst, top);
+                table.append("\n   step ").append(ph[1]).append(" to ").append(ph[0]).append(": ").append(top).append(" at ").append(at);
+            }
+        }
+        System.out.println(table);
+        assertTrue(worst <= 1400, table.toString());
     }
 }

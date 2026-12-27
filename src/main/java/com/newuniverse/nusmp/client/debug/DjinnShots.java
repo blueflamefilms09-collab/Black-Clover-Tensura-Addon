@@ -18,13 +18,13 @@ import net.minecraft.world.item.ItemStack;
 final class DjinnShots {
     private DjinnShots() {}
 
-    private static final String[] DJINNS = {"baal", "amon", "vinea"};
+    private static final String[] DJINNS = System.getenv("CLIENTSHOT_DJINNS") == null ? new String[]{"baal", "amon", "vinea"} : new String[0];      // CLIENTSHOT_DJINNS=amon,zepar: only the acts of these
     /** The equips that are acted out: what to do, then the ticks after it at which a picture is taken. */
-    private static final String[] ACTS = {"baal", "vinea"};
+    private static final String[] ACTS = System.getenv("CLIENTSHOT_DJINNS") == null ? new String[]{"baal", "vinea", "amon", "focalor", "zagan", "zepar"} : System.getenv("CLIENTSHOT_DJINNS").split(",");
     /** CLIENTSHOT_VIDEO=1: a picture of every tick instead, at a quarter of the speed so that none is missed; 20 of them make a second of film. */
     private static final boolean VIDEO = "1".equals(System.getenv("CLIENTSHOT_VIDEO"));
     private static final int[][] FILM = VIDEO ? new int[][] {everyTick(1, 50), everyTick(2, 50), everyTick(3, 90), everyTick(4, 125), everyTick(0, 45)}   // all four stages: the little Djinn, the Half Equip, the Full Equip, the Extreme Magic (3 s of charge, then the blow)
-            : new int[][] {{2, 3, 7, 16}, {3, 5, 9, 11, 16, 24, 34, 60}, {0, 4, 12, 20, 28, 36}};
+            : new int[][] {{2, 3, 7, 16}, {3, 5, 9, 11, 16, 24, 34, 60}, {4, 30, 56, 63, 70, 82, 96}, {0, 4, 12, 20, 28, 36}};
     /** CLIENTSHOT_VIDEO=speed: only how heavy the acts are, and a picture of each (commit token [shot-djinn-lag]). */
     private static final boolean SPEED = "speed".equals(System.getenv("CLIENTSHOT_VIDEO"));
     private static final String[] VIEWS = {"_front_", "_back_", "_own_"};
@@ -58,6 +58,7 @@ final class DjinnShots {
             if (s == 0) { ClientShot.onServer(mc, p, DjinnShots::vessel); return 40; }
             return film(mc, p, s - 1);
         }
+        if (s == 0 && DJINNS.length == 0) { ClientShot.onServer(mc, p, DjinnShots::vessel); return 40; }
         if (s == 0) { mc.setScreen(new InventoryScreen(p)); return 40; }
         if (s == 1) { ClientShot.shot(mc, "system_djinn_0_seals"); mc.setScreen(null); return 10; }
         int i = (s - 2) / STEPS;
@@ -94,9 +95,9 @@ final class DjinnShots {
                 return 60;
             }
             for (int[] step : FILM) {
-                if (s-- == 0) { far = VIDEO && step[0] == 4; run(mc, p, "multiverse djinn phase " + step[0]); return step[1]; }
+                if (s-- == 0) { far = step[0] == 4; run(mc, p, "multiverse djinn phase " + step[0]); return step[1]; }
                 for (int k = 1; k < step.length; k++) {
-                    if (s-- == 0) { ClientShot.shot(mc, n + (step[0] == 0 ? VIDEO ? 5 : 4 : step[0]) + "_" + (k < 10 ? "0" : "") + k); return k + 1 < step.length ? step[k + 1] - step[k] : VIDEO ? 1 : 40; }
+                    if (s-- == 0) { ClientShot.shot(mc, n + (step[0] == 0 ? 5 : step[0]) + "_" + (k < 10 ? "0" : "") + k); return k + 1 < step.length ? step[k + 1] - step[k] : VIDEO ? 1 : 40; }
                 }
             }
             if (s-- == 0) { run(mc, p, "multiverse djinn release"); return 20; }
@@ -140,7 +141,7 @@ final class DjinnShots {
     /** How heavy it is: mean and worst frame of five seconds with nothing, then of each step of each act (a frame longer than a tick cannot slip through). */
     private static int speed(Minecraft mc, Player p, int s) {
         final int n = 160;
-        for (String id : new String[]{"none", ACTS[0], ACTS[1]}) for (int phase = 1; phase <= 3; phase++) {
+        for (String id : java.util.stream.Stream.concat(java.util.stream.Stream.of("none"), java.util.Arrays.stream(ACTS)).toList()) for (int phase = 1; phase <= 4; phase++) {
             if (s-- == 0) {
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
                 mc.options.enableVsync().set(false);
@@ -156,7 +157,7 @@ final class DjinnShots {
                 if (k == 0 && phase == 1) record();
                 if (k == n - 1) com.mojang.logging.LogUtils.getLogger().info("[djinn speed] {} step {}: mean frame {} ms, worst {} ms, {} fps", id, phase, sum / (n - 1) / 1e6, worst / 1e6, mc.getFps());
                 if (k == n - 1) ClientShot.shot(mc, "system_djinn_lag_" + id + "_" + phase);
-                if (k == n - 1 && phase == 3) busiest(id);
+                if (k == n - 1 && phase == 4) busiest(id);
                 return 1;
             }
         }

@@ -9597,5 +9597,221 @@
         "attenuation_distance": 24
       }
     ]
+  },
+  "djinn.baal_charge": {
+    "subtitle": "subtitles.anime_multiverse.djinn.baal_charge",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/baal_charge",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.baal_strike": {
+    "subtitle": "subtitles.anime_multiverse.djinn.baal_strike",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/baal_strike",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.vinea_charge": {
+    "subtitle": "subtitles.anime_multiverse.djinn.vinea_charge",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/vinea_charge",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.vinea_strike": {
+    "subtitle": "subtitles.anime_multiverse.djinn.vinea_strike",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/vinea_strike",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.amon_half": {
+    "subtitle": "subtitles.anime_multiverse.djinn.amon_half",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/amon_half",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.amon_full": {
+    "subtitle": "subtitles.anime_multiverse.djinn.amon_full",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/amon_full",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "djinn.amon_off": {
+    "subtitle": "subtitles.anime_multiverse.djinn.amon_off",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/amon_off",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.amon_charge": {
+    "subtitle": "subtitles.anime_multiverse.djinn.amon_charge",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/amon_charge",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.amon_strike": {
+    "subtitle": "subtitles.anime_multiverse.djinn.amon_strike",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/amon_strike",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.focalor_half": {
+    "subtitle": "subtitles.anime_multiverse.djinn.focalor_half",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/focalor_half",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.focalor_full": {
+    "subtitle": "subtitles.anime_multiverse.djinn.focalor_full",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/focalor_full",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "djinn.focalor_off": {
+    "subtitle": "subtitles.anime_multiverse.djinn.focalor_off",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/focalor_off",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.focalor_charge": {
+    "subtitle": "subtitles.anime_multiverse.djinn.focalor_charge",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/focalor_charge",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.focalor_strike": {
+    "subtitle": "subtitles.anime_multiverse.djinn.focalor_strike",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/focalor_strike",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.zagan_half": {
+    "subtitle": "subtitles.anime_multiverse.djinn.zagan_half",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/zagan_half",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.zagan_full": {
+    "subtitle": "subtitles.anime_multiverse.djinn.zagan_full",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/zagan_full",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "djinn.zagan_off": {
+    "subtitle": "subtitles.anime_multiverse.djinn.zagan_off",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/zagan_off",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.zagan_charge": {
+    "subtitle": "subtitles.anime_multiverse.djinn.zagan_charge",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/zagan_charge",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.zagan_strike": {
+    "subtitle": "subtitles.anime_multiverse.djinn.zagan_strike",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/zagan_strike",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.zepar_half": {
+    "subtitle": "subtitles.anime_multiverse.djinn.zepar_half",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/zepar_half",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.zepar_full": {
+    "subtitle": "subtitles.anime_multiverse.djinn.zepar_full",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/zepar_full",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "djinn.zepar_off": {
+    "subtitle": "subtitles.anime_multiverse.djinn.zepar_off",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/zepar_off",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.zepar_charge": {
+    "subtitle": "subtitles.anime_multiverse.djinn.zepar_charge",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/zepar_charge",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "djinn.zepar_strike": {
+    "subtitle": "subtitles.anime_multiverse.djinn.zepar_strike",
+    "sounds": [
+      {
+        "name": "anime_multiverse:djinn/zepar_strike",
+        "attenuation_distance": 24
+      }
+    ]
   }
 }
