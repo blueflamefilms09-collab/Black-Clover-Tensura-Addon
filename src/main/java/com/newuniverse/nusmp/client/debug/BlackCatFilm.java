@@ -55,7 +55,7 @@ final class BlackCatFilm {
             mc.setScreen(null);
             mc.setCameraEntity(p);
             mc.options.hideGui = true;
-            run(mc, p, "tick rate 20", "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s 6", "time set " + c[1]);
+            run(mc, p, "tick rate 20", "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", BITE ? "difficulty normal" : "difficulty peaceful", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s 6", "time set " + c[1]);
             ClientShot.onServer(mc, p, BlackCat::calmForShot);
             ClientShot.onServer(mc, p, BlackCat::readyForShot);
             SolidSpells.setFlowing(!c[0].endsWith("older_look"));
@@ -84,6 +84,10 @@ final class BlackCatFilm {
             return 3;
         }
         if (t == BEFORE) press(mc, p, BITE ? 2 : 0);
+        if (BITE && t == BEFORE + 2) {
+            var foes = mc.level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(6));
+            ClientShot.say("blackcatfilm: " + c[0] + (foes.isEmpty() ? " HAS NO FOE" : " foe " + foes.get(0).getType() + " health " + foes.get(0).getHealth()));
+        }
         if (c[0].endsWith("foe_runs") && t > BEFORE + 6 && t < 70) run(mc, p, "execute as @e[tag=shot] at @s run tp @s ~0.09 ~ ~0.05 ~4 ~");
         File dir = new File(mc.gameDirectory, "clientshot/film/" + c[0]);
         dir.mkdirs();
