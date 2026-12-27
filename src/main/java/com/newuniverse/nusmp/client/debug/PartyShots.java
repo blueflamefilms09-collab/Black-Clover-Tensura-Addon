@@ -22,6 +22,7 @@ final class PartyShots {
     private static Cast[] casts;
     private static int i;
     private static boolean pressed, late;
+    private static net.minecraft.world.phys.Vec3 home;
 
     private static Cast[] build() {
         var out = new java.util.ArrayList<Cast>();
@@ -61,6 +62,9 @@ final class PartyShots {
             ClientShot.onServer(mc, p, sp -> {
                 var cmd = sp.createCommandSourceStack().withPermission(2).withSuppressedOutput();
                 var run = sp.server.getCommands();
+                // back to the start: with the camera elsewhere the client never tells the server it fell after a dash
+                if (home == null) home = sp.position();
+                sp.connection.teleport(home.x, home.y, home.z, 0, 0);
                 run.performPrefixedCommand(cmd, "kill @e[tag=shot]");
                 run.performPrefixedCommand(cmd, "kill @e[type=item]");
                 run.performPrefixedCommand(cmd, "item replace entity @s weapon.mainhand with " + c.item());
