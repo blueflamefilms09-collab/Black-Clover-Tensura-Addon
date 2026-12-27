@@ -154,3 +154,8 @@
 - `client/motion/HangMath.java`: gravity, links that keep their length, a heavy ball. Nothing calls it yet. The old `SwingMath` springs have no gravity. Worst case per weapon and frame: 4 substeps x 11 passes x 6 links, no allocation; it is meant to run under SwingRuntime's caps (48 holders, 24 blocks). The ball passes through the ground, the arm and the haft (no collision).
 - To do after the yes: a `hang` line in the mesh read by SwingRig, SwingRuntime.prepare placing the bones from HangMath, the port (`LORE`, `FP`), a game test. The chain is modelled the way it hangs in the vanilla hand (`DOWN`).
 - Film: `maces.py <dir> x.png rems_morning_star --next --hand`, then `hang_strip.py` (its class path needs HangMath, SwingMath and `Strip.java`).
+
+### PAUSED 2026-12-27 (owner's word, passed on by the main chat)
+- Done: everything above marked as ported, up to the ten hammers and maces (server smoke green on 5c9737363).
+- Half done: 169 to 174 and 176 are previews waiting for the owner's yes; HangMath is written and tested but nothing calls it.
+- Next: send the owner the game pictures of 162 to 167 (run 52146587976, artifact client-shots, relics_used_<id>_1/2/3.png; look at each first), then port the seven after the yes.
