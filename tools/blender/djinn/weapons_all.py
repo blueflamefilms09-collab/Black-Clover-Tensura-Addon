@@ -101,10 +101,11 @@ def zagan(w):                                                                   
             a = 6.2832 * k / n + q; c, z = math.cos(a), math.sin(a); w.leaf((c * 1.1, 28.4, z * 1.1), (c * l, y, z * l), 2.0 if n > 5 else 1.5, .3, mat, None, bow=0, n=5, face=0)
     w.turned([(.8, 28.5), (1.3, 31), (1.0, 34), (.1, 36)], li, 6)
     for k in range(5): a = 1.2566 * k + .6; w.leaf((math.cos(a) * 1.4, 28, math.sin(a) * 1.4), (math.cos(a) * 5.0, 26.4, math.sin(a) * 5.0), 1.0, .2, lf, None, n=3)
+    lt = glow((255, 214, 70), (255, 236, 140), .8)
     w.orbit("orb_petals", (0, 33, 0), (.16, 1, 0), 1.6)                          # loose petals and pollen ride the breath of the blossom
     for k in range(5): a = k * 1.2566; c, z = math.cos(a), math.sin(a); y = 30.4 + (k * 2 % 5) * 1.7; w.leaf((c * 8.0, y, z * 8.0), (c * 8.6 - z * 3.6, y + 1.3, z * 8.6 + c * 3.6), 1.25, .2, pt, None, bow=.3, n=3)
     w.orbit("orb_pollen", (0, 33, 0), (-.2, 1, .12), -2.2)
-    for k in range(6): a = k * 1.0472 + .4; w.mote((7.0 * math.cos(a), 29.6 + (k * 5 % 6) * 1.6, 7.0 * math.sin(a)), .5, li, 1.3)
+    for k in range(6): a = k * 1.0472 + .4; w.mote((7.0 * math.cos(a), 29.6 + (k * 5 % 6) * 1.6, 7.0 * math.sin(a)), .5, lt, 1.3)
 
 
 def zepar(w):                                                                    # a war axe: one great crescent, a pick behind, a ram's skull between them, a bell below
@@ -193,10 +194,11 @@ def crocell(w):                                                                 
     w.part("rime")
     for y, a in ((17.5, .3), (19.6, 2.2), (21.4, 4.2), (0, 1.0), (-2.6, 3.4)): c, z = math.cos(a), math.sin(a); w.tube("rime", [(c * .8, y, z * .8), (c * 2.5, y + 2.4, z * 2.5)], [.75, .03], ice, 5, sub=1)
     w.part("butt"); shard(0, -9, 0, -12.7, 1.3)
+    lt = glow((90, 200, 255), (160, 232, 255), .8)
     w.orbit("orb_shards", (0, 33, 0), (.2, 1, 0), 1.8)                           # splinters of ice hang about the crystal, frost light between them
     for k in range(6): a = k * 1.0472; c, z = math.cos(a), math.sin(a); y = 31 + (k * 5 % 6) * 1.1; shard(c * 7.4, y - 1.9, c * 7.7, y + 2.3, .62, z * 7.4, z * 7.7)
     w.orbit("orb_frost", (0, 33, 0), (-.16, 1, .14), -2.4)
-    for k in range(6): a = k * 1.0472 + .5; w.mote((6.2 * math.cos(a), 29.4 + (k * 5 % 6) * 1.8, 6.2 * math.sin(a)), .42, li, 2.0)
+    for k in range(6): a = k * 1.0472 + .5; w.mote((6.2 * math.cos(a), 29.4 + (k * 5 % 6) * 1.8, 6.2 * math.sin(a)), .42, lt, 2.0)
 
 
 def vassago(w):                                                                  # a scythe: an anglerfish bites the great blade whose inner curve cuts, the lure hangs behind
@@ -304,11 +306,12 @@ def dantalion(w):                                                               
     for y in (27.4, 31.6, 38.2, 42.4): w.tube("rib", [(1.25 * math.cos(a / 12 * 6.2832), y, -1.0 + 1.25 * math.sin(a / 12 * 6.2832)) for a in range(13)], .3, gold, 4, sub=1, cap=False)
     w.part("blade"); w.leaf((0, 42.6, -.6), (.6, 46.9, -.6), 1.2, .3, m("quill", (228, 220, 246), metallic=.1, rough=.5, dark=.4), gold, bow=.5, n=5)
     w.part("mark"); w.tube("mark", [(.7, 28.2, .9), (1.4, 25.2, 1.7), (.8, 22.0, 1.5), (1.8, 19.0, 1.6)], [.5, .75, .65, .05], bl, 4, flat=.25, sub=3)
+    lt = glow((168, 92, 255), (206, 150, 255), .8)
     w.orbit("orb_circle", (0, 21.2, 0), (0, 1, 0), 2)                            # the circle he reads from turns round the staff, letters of light drift about the book
-    w.ring(21.0, 3.6, .3, li); w.ring(21.0, 5.0, .3, li, 24)
-    for k in range(6): a = k * 1.0472; c, z = math.cos(a), math.sin(a); w.tube("ray", [(c * 3.8, 21, z * 3.8), (c * 5.1, 21, z * 5.1)], .2, li, 4, sub=1); w.mote((c * 6.1, 21, z * 6.1), .32, li, 1.8)
+    w.ring(21.0, 3.6, .3, lt); w.ring(21.0, 5.0, .3, lt, 24)
+    for k in range(6): a = k * 1.0472; c, z = math.cos(a), math.sin(a); w.tube("ray", [(c * 3.8, 21, z * 3.8), (c * 5.1, 21, z * 5.1)], .2, lt, 4, sub=1); w.mote((c * 6.1, 21, z * 6.1), .32, lt, 1.8)
     w.orbit("orb_letters", (0, 35, 0), (.22, 1, .1), -1.5)
-    for k, (r, y) in enumerate(((12.4, 31), (12.0, 38), (12.8, 41), (12.2, 34.5))): a = k * 1.5708; w.mote((r * math.cos(a), y, r * math.sin(a)), .55, li, 1.9)
+    for k, (r, y) in enumerate(((12.4, 31), (12.0, 38), (12.8, 41), (12.2, 34.5))): a = k * 1.5708; w.mote((r * math.cos(a), y, r * math.sin(a)), .55, lt, 1.9)
     return {"book": 1.7}
 
 
@@ -445,10 +448,11 @@ def buer(w):                                                                    
     for x, y0, y1 in ((-4.4, 33.4, 29.4), (-7.2, 35, 32)): w.tube("stalk", [(x, y0, 0), (x - .2, y1, 0)], .2, gr, 4, sub=1); w.turned([(.15, y1 - 1.9), (.8, y1 - 1.3), (.75, y1 - .3), (.3, y1 + .3)], li, 6, x=x - .2)
     w.part("butt")
     for k in range(3): a = 2.094 * k; w.tube("root", [(math.cos(a) * .6, -9.4, math.sin(a) * .6), (math.cos(a) * 1.4, -11, math.sin(a) * 1.4), (math.cos(a) * .4, -12.6, math.sin(a) * .4)], [.65, .5, .05], wd, 5, sub=2)
+    lt = glow((170, 255, 80), (214, 255, 150), .8)
     w.orbit("orb_leaves", (-.8, 36, 0), (.12, 1, 0), 1.6)                        # healing leaves and seed lights circle the crook
     for k in range(4): a = k * 1.5708; c, z = math.cos(a), math.sin(a); y = 30.6 + (k * 3 % 4) * 3.0; w.leaf((-.8 + c * 10.6, y, z * 10.6), (-.8 + c * 10.8 - z * 3.8, y + 1.4, z * 10.8 + c * 3.8), 1.25, .2, lf, gold, bow=.3, n=3)
     w.orbit("orb_seeds", (-.8, 36, 0), (-.15, 1, .1), -2.2)
-    for k in range(6): a = k * 1.0472 + .5; w.mote((-.8 + 9.4 * math.cos(a), 30 + (k * 5 % 6) * 2.4, 9.4 * math.sin(a)), .55, li, 1.3)
+    for k in range(6): a = k * 1.0472 + .5; w.mote((-.8 + 9.4 * math.cos(a), 30 + (k * 5 % 6) * 2.4, 9.4 * math.sin(a)), .55, lt, 1.3)
 
 
 def andrealphus(w):                                                              # a star lance: a fluted blue spire, a peacock's train of steel eyes swept back over the hand
@@ -620,9 +624,10 @@ def murmur(w):                                                                  
         w.tube("teeth", [(-1.0, 40, g * 2.3), (0, 40, g * 2.6), (1.0, 40, g * 2.3)], .4, ir, 4, True, sub=1)
     for k in range(6): a = k * 1.0472 + .52; w.tube("crown", [(math.cos(a) * 2.3, 44.4, math.sin(a) * 2.3), (math.cos(a) * 3.0, 48.2, math.sin(a) * 3.0)], [.6, .05], br, 4, sub=1)
     w.part("butt"); w.turned([(1.3, -9.8), (2.1, -10.8), (1.7, -12.4), (.4, -13.1)], br, 6)
+    lt = glow((190, 90, 255), (222, 150, 255), .8)
     w.orbit("orb_souls", (0, 45.6, 0), (.14, 1, 0), 2.2)                           # the souls he calls circle the skull, their tails behind them
     for k in range(4):
-        a = k * 1.5708; f = lambda q, r, y: (r * math.cos(a - q), y, r * math.sin(a - q)); y = 45.4 + (k % 2) * 1.2; w.tube("soul", [f(-.06, 7.2, y), f(.06, 7.2, y + .1), f(.3, 7.1, y + .2), f(.62, 6.8, y - .2), f(.95, 6.6, y + .4)], [.3, .8, .62, .34, .03], li, 6, sub=2)
+        a = k * 1.5708; f = lambda q, r, y: (r * math.cos(a - q), y, r * math.sin(a - q)); y = 45.4 + (k % 2) * 1.2; w.tube("soul", [f(-.06, 7.2, y), f(.06, 7.2, y + .1), f(.3, 7.1, y + .2), f(.62, 6.8, y - .2), f(.95, 6.6, y + .4)], [.3, .8, .62, .34, .03], lt, 6, sub=2)
 
 
 if __name__ == "__main__":

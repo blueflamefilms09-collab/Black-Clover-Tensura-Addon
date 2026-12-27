@@ -202,3 +202,5 @@ The owner said yes to "Film and previews". **Nothing here is in the mod or in a 
 - Tools: `tools/blender/djinn/weapon_kit.py`, `weapons_all.py <out> [ids]` (DRAFT=1 is a quick bake), `weapon_look.py`, `weapon_sheet.py`, then `port_weapons.py <out> <ids>` and `tools/weapon_grip/grip_table.py --write`.
 - Cost: 415 to 1,067 quads per weapon, one 512 skin and one glow skin (the old ones were up to 1024), no new draw calls, entities or packets.
 - Not done: seen in the real game.
+- **Nine redone, second round** (owner: Amon must look like fire, Furfur smaller): `player_weapons_nine_redone.jpg`. **Turning parts** (preview `turning_parts.mp4`, made by `weapon_spin.py`): Amon, Dantalion, Zagan, Buer, Crocell, Murmur use the game's own `orbit` lines (layer 3 and up); no new code, packets or entities. Four of them (Zagan, Buer, Crocell, Murmur) are in the mod WITHOUT turning parts until the yes.
+- **When the yes comes**: `port_weapons.py` for the nine and those four, `grip_table.py --write`, and `DjinnWeaponAssetsTest` must allow (1) layers named by an `orbit` line, (2) Furfur at 1.4 blocks (the owner asked for a small horn; the rule says 2.2).
