@@ -17,7 +17,7 @@ import java.util.Map;
  * Why: every Djinn's equip acts out its own element instead of one shared fly-in (the owner's rule). One subclass per Djinn holds the approved film of {@code tools/blender/djinn/act_<id>.py}: when each
  * plate arrives and leaves, how the arms move, what the element does. All numbers are game ticks and model pixels (y down, -z the front), the same as in the film, so the two can be compared line by line.
  *
- * <p>Used only while the remade armour ({@link DjinnLook#NEW}) is the set being drawn; everything else keeps {@link DjinnArmorLayer}'s shared assembling. Render thread only (the scratch objects are shared).
+ * <p>Used only while a remade armour ({@link DjinnLook#remade}) is the set being drawn; everything else keeps {@link DjinnArmorLayer}'s shared assembling. Render thread only (the scratch objects are shared).
  */
 abstract class DjinnAct {
     private static final Map<Djinn, DjinnAct> ACTS = new EnumMap<>(Map.of(Djinn.BAAL, new DjinnActBaal(), Djinn.VINEA, new DjinnActVinea(),
@@ -28,7 +28,7 @@ abstract class DjinnAct {
     /** The act this state is played with, or null: a Dark Djinn, the classic look and a Djinn without an act keep the shared assembling. */
     static DjinnAct of(Snap s) {
         DjinnAct a = s.djinn() == null || s.dark() ? null : ACTS.get(s.djinn());
-        return a != null && DjinnMeshes.setOf(s.djinn(), false) == DjinnLook.NEW ? a : null;
+        return a != null && DjinnLook.remade(DjinnMeshes.setOf(s.djinn(), false)) ? a : null;
     }
 
     // ================================================================ the clock

@@ -85,10 +85,17 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             draw0(pose, buffers, light, p, m, s, partial);
         } finally {
             hideMask = 0;
+            DjinnDraw.far = false;
         }
     }
 
     private static int hideMask;
+
+    /** Wearers one frame draws in full besides the player's own body (half as many at a low effect quality); the rest get the light version of their pieces, as everyone beyond {@link #DETAIL2} does. */
+    // shortcut: first come, first served, not the nearest first; sort by distance if a crowd ever shows the light version close by
+    static final int FULL_WEARERS = 4;
+    /** Counted since the last frame's entities were done ({@link DjinnActClient#onLevel}). */
+    static int fullWearers;
 
     private static void draw0(PoseStack pose, MultiBufferSource buffers, int light, LivingEntity p, PlayerModel<?> m, Snap s, float partial) {
         Minecraft mc = Minecraft.getInstance();
@@ -99,6 +106,7 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
         double dist2 = mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(p.getX(), p.getY(), p.getZ());
         if (dist2 > FAR2) return;
         boolean detail = dist2 < DETAIL2;
+        DjinnDraw.far = !detail || p != mc.player && ++fullWearers > (int) (FULL_WEARERS * com.newuniverse.nusmp.perf.PerfSettings.vfxQuality().detail);
         boolean dark = s.dark();
         DjinnLook.Style st = DjinnLook.style(d.ordinal());
         long gt = mc.level.getGameTime();

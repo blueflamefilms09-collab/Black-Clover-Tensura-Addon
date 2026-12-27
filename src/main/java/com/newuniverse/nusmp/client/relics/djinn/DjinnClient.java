@@ -99,7 +99,7 @@ public final class DjinnClient {
     /** The same ring for a Dark Djinn is black rukh: black-violet dust and ink instead of the Djinn's light. */
     static void burst(int entityId, Djinn d, boolean up, boolean dark) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || !dark && DjinnAct.of(d) != null && DjinnMeshes.setOf(d, false) == DjinnLook.NEW) return;      // its own act is the burst
+        if (mc.level == null || !dark && DjinnAct.of(d) != null && DjinnLook.remade(DjinnMeshes.setOf(d, false))) return;      // its own act is the burst
         Entity en = mc.level.getEntity(entityId);
         if (en == null) return;
         Alignment al = Alignment.of(dark);

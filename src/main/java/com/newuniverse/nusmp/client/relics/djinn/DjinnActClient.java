@@ -147,6 +147,7 @@ public final class DjinnActClient {
     /** First person: the game draws no body, so the bolts and the water are drawn round the player's place here. */
     static void onLevel(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
+        DjinnArmorLayer.fullWearers = 0;
         LocalPlayer p = Minecraft.getInstance().player;
         if (p == null || p.isInvisible() || p.isSpectator() || !ownEyes(p)) return;
         float partial = e.getPartialTick().getGameTimeDeltaPartialTick(false);
