@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.labyrinth.mega.system;
 
+import com.newuniverse.nusmp.labyrinth.mega.OneRoad;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -38,8 +39,9 @@ public final class FloorCardLines {
         String dir = tr.get(c.up() ? FloorInfoText.DIR_UP : FloorInfoText.DIR_DOWN, c.up() ? "UP" : "DOWN");
         String label = c.floor() > 0 ? "+" + c.floor() : Integer.toString(c.floor());
         out.add(new Line(Kind.TITLE, tr.get(FloorInfoText.TITLE, "FLOOR %1$s  -  %2$s", label, dir)));
-        out.add(new Line(Kind.SUB, tr.get(c.floor() > 0 ? FloorInfoText.ROAD_HOLY : FloorInfoText.ROAD_ABYSSAL, c.floor() > 0
-                ? "HOLY ROAD: the way on climbs UP" : "ABYSSAL ROAD: the way on descends DOWN")));
+        boolean holy = OneRoad.looksHoly(c.themeId(), c.floor());
+        if (OneRoad.on()) out.add(new Line(Kind.SUB, holy ? tr.get(FloorInfoText.FAMILY_HOLY, "A HOLY FLOOR: the way on climbs UP") : tr.get(FloorInfoText.FAMILY_ABYSSAL, "AN ABYSSAL FLOOR: the way on climbs UP")));
+        else out.add(new Line(Kind.SUB, holy ? tr.get(FloorInfoText.ROAD_HOLY, "HOLY ROAD: the way on climbs UP") : tr.get(FloorInfoText.ROAD_ABYSSAL, "ABYSSAL ROAD: the way on descends DOWN")));
         switch (c.reasonKind()) {
             case FORWARD -> out.add(new Line(Kind.NOTE, tr.get(FloorInfoText.NOTE_FORWARD, "You go %1$s, to floor %2$s.", dir, label)));
             case BACK -> out.add(new Line(Kind.NOTE, tr.get(FloorInfoText.NOTE_BACK, "You go back %1$s, to floor %2$s.", dir, label)));

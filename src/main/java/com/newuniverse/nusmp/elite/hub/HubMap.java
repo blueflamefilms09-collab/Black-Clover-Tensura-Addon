@@ -58,7 +58,7 @@ public final class HubMap {
         BlockPos arrival = sector.arrival != null ? sector.arrival : sector.entry;
         BlockPos exit = sector.stairForward;
         int first = sector.firstFloor();
-        String road = sector.polarity.id();
+        String road = sector.family().id();
         return MapView.build(sources, sector.edges, floor, first, road, maxRooms, id -> memory.visited(sector.id, id),
                 arrival.getX(), arrival.getZ(), exit != null, exit == null ? 0 : exit.getX(), exit == null ? 0 : exit.getZ());
     }

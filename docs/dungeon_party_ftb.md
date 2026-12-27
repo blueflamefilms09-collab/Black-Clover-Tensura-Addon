@@ -22,7 +22,7 @@
 
 **Why.** The old way gave every FTB team and every solo player a private copy of the floors (one lane of the same dimension each, never freed). On a public server the world folder grew with every new visitor.
 
-* **Setting** `[party] oneDungeon` (server, default true, wins over `mode`). false = private copies again, exactly as before. `oneDungeonFloors` (200) caps each of the two roads.
+* **Setting** `[party] oneDungeon` (server, default true, wins over `mode`). false = private copies again, exactly as before. `oneDungeonFloors` (200) caps each of the two roads (since 7.64.0 there is one road, so 200 floors in all).
 * **Fresh floors.** A floor nobody stood on for `animeMultiverseFloorRenewMinutes` minutes (game rule, 30, 0 = never) is fresh for the next visitor: guaranteed rooms, chests, puzzles, stairs goals, boss, Gatekeeper door, relic vault, Metal Vessel, Overstay time. A floor that is never empty gets its chests, puzzles and unoccupied rooms back at the same pace; its boss, vault and stairs goals wait until it is empty.
 * **Once per player.** A floor's vault relic, its boss's item and its Metal Vessel go to a player (and the online members of their team) once, as before. The first-clear prize already worked that way.
 * **Teams.** FTB teams still share quests, loot and the leader's arrival floor. They meet other players on the floors.

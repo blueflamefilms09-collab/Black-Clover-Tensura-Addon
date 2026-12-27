@@ -1,5 +1,19 @@
 # Changelog
 
+## 7.64.0: one giant dungeon
+
+The first step of the dungeon rework (`docs/owner/dungeon_rework_2_plan.md`).
+
+- **REPLACED:** the Holy and the Abyssal road are one road now, floors 1 to 200. Both gates of the Sanctuary lead to it, and nobody is locked to a side any more.
+- **NEW:** holy and abyssal floors are mixed. Every ten floors draw one of all 27 looks, and the monsters, the boss, the hazards and the music follow that look.
+- **NEW:** nobody loses depth. Your depth is the deeper of your two old ones. When the one road is shorter than your old Abyssal depth, it grows by itself, floor by floor, while you are online. Whoever stood on the old Abyssal road is brought out and told so.
+- **CHANGED:** the Floor Key is on every floor whose stairs are sealed, next to the floor's other goal (`keyOnEveryFloor`; the stairs still open by themselves after ten minutes).
+- **CHANGED:** the "Reach floor -10" quests ask for an abyssal floor at that depth or deeper, "+10" for a holy one. The two road advancements are for clearing a floor of each kind. New advancement: Two Roads, One Stair.
+- **KEPT:** `floors.oneRoad = false` in the server config brings the two roads back. Floors that exist stay as they were built; only new floors are mixed.
+- **ADMIN:** `/multiverse mega floors here` also says which family a floor is, `/multiverse mega floors family <holy|abyssal>` changes it (its monsters and boss, not its look).
+- **COST:** nothing new per tick. Every ten seconds one look at the players online, and at most one floor queued by it.
+- **NOT YET:** forks with safe, hard and cursed paths, new puzzles, new monster looks and bosses.
+
 ## 7.63.0: Black Thunder Awakening, five more followers, and seven magics in flowing 3D
 
 **Black Cat**

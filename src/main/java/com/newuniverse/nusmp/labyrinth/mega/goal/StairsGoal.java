@@ -43,6 +43,15 @@ public final class StairsGoal {
         return List.copyOf(all.subList(0, Math.min(count(floor), all.size())));
     }
 
+    /** {@link #plan(long, int, Set)}, and with {@code key} the floor key is always one of the goals (the last one, when the draw did not hold it) on a floor that has a place for it. */
+    public static List<Kind> plan(long seed, int floor, Set<Kind> possible, boolean key) {
+        List<Kind> p = plan(seed, floor, possible);
+        if (!key || !possible.contains(Kind.KEY) || p.contains(Kind.KEY)) return p;
+        List<Kind> out = new ArrayList<>(p);
+        out.add(Kind.KEY);
+        return List.copyOf(out);
+    }
+
     /** The first goal that is not done, or null. */
     public static Kind next(List<Kind> plan, int done) {
         for (Kind k : plan) if ((done & k.bit()) == 0) return k;

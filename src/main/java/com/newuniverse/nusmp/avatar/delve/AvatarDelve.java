@@ -70,7 +70,7 @@ public final class AvatarDelve {
     /** The dungeon's level, or null when the server does not have it (switched off, or not loaded). */
     public static ServerLevel dungeon(MinecraftServer server) { return MegaDungeon.level(server); }
 
-    static Polarity road() { return AvatarAiConfig.delveAbyssal() ? Polarity.ABYSSAL : Polarity.HOLY; }
+    static Polarity road() { return com.newuniverse.nusmp.labyrinth.mega.OneRoad.road(AvatarAiConfig.delveAbyssal() ? Polarity.ABYSSAL : Polarity.HOLY); }
 
     private static boolean playable(Sector s) { return s.state != Sector.State.GENERATING && s.state != Sector.State.FAILED; }
 

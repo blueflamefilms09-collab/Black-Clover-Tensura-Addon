@@ -424,12 +424,14 @@ add(du + "mega_crucible", du + "mega_sector", "The Crucible of Choice", "Take a 
 add(du + "hall_relic", du + "mega_crucible", "They Kept a Stand for You", "\"Not giving up is my magic! So take the one you will never let go of!\" - Asta. Choose a relic of the dungeon in the hall.",
     "anime_multiverse:relic_pedestal", ev("hall.relic"), frame="goal", xp=100)
 # 1.55.0: the bidirectional Mega-Dungeon (Floor 0, the two roads, the System, standard gear); appended after the older ones so nothing existing changes
-add(du + "mega_hub", du + "mega", "Floor 0", "Arrive in the Sanctuary Hub: a safe place to build, and the start of both roads.",
+add(du + "mega_hub", du + "mega", "Floor 0", "Arrive in the Sanctuary Hub: a safe place to build, and the start of the dungeon.",
     "minecraft:grass_block", ev("mega.hub"), xp=15)
-add(du + "mega_holy", du + "mega_hub", "The Holy Road", "Clear the first floor of the Holy road. From now on the Abyssal road is closed to you.",
+add(du + "mega_holy", du + "mega_hub", "Into the Light", "Clear a holy floor of the Mega-Dungeon.",
     "minecraft:bell", ev("mega.aligned", arg="holy"), xp=40)
-add(du + "mega_abyssal", du + "mega_hub", "The Abyssal Road", "Clear the first floor of the Abyssal road. From now on the Holy road is closed to you.",
+add(du + "mega_abyssal", du + "mega_hub", "Into the Dark", "Clear an abyssal floor of the Mega-Dungeon.",
     "minecraft:echo_shard", ev("mega.aligned", arg="abyssal"), xp=40)
+add(du + "mega_one_road", du + "mega_abyssal", "Two Roads, One Stair", "\"Holy, unholy, who cares? It is all just the next floor, and I am not stopping!\" - Asta. Clear a holy floor and an abyssal floor.",
+    "minecraft:compass", _crit("all", ev("mega.aligned", 1, "holy", name="holy")["list"] + ev("mega.aligned", 1, "abyssal", name="abyssal")["list"]), frame="goal", xp=150)
 add(du + "mega_decennial", du + "mega_hub", "Ten Floors", "Reach floor +10 or floor -10 of the Mega-Dungeon.",
     "minecraft:nether_star", _crit("any", ev("mega.floor", 1, "+10", name="floor_up_10")["list"] + ev("mega.floor", 1, "-10", name="floor_down_10")["list"]), frame="goal", xp=100)
 add(du + "mega_system", du + "mega_holy", "The System", "Finish a quest that the System gives you on a Holy floor.",

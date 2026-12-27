@@ -40,7 +40,7 @@ public final class StairSelfTests {
 
     public static void register() {
         SelfTests.register("stairs.layout", StairSelfTests::layout);
-        SelfTests.register("stairs.travel", StairSelfTests::travel);
+        SelfTests.register("stairs.travel", SelfTests.twoRoads(StairSelfTests::travel));
     }
 
     private static SelfTests.Result fail(String detail) { return SelfTests.Result.fail(detail); }

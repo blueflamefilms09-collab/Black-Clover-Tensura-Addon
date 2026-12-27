@@ -241,7 +241,7 @@ public final class EncounterDirector {
         if (sector == null) return Outcome.of(Kind.OUTSIDE, "the party stands between two sectors");
         if (exposed.isEmpty()) return Outcome.of(Kind.SAFE_ZONE, "the party is in a safe zone or a boss room: the Dungeon Master does not roll");
         if (sector.state == Sector.State.GENERATING || sector.state == Sector.State.FAILED || sector.rooms.isEmpty()) return Outcome.of(Kind.NOT_READY, "sector " + sector.id + " is not ready");
-        EncounterTable table = EncData.table(sector.theme, sector.polarity);
+        EncounterTable table = EncData.table(sector.theme, sector.family());
         if (table.entries().isEmpty()) return Outcome.of(Kind.NO_ENTRY, "the encounter table of " + sector.theme.id() + " is empty");
         if (level.getDifficulty() == Difficulty.PEACEFUL && !(force != null && force.allowPeaceful())) return Outcome.of(Kind.PEACEFUL, "the world is Peaceful: the monsters would vanish at once");
         if (!admin) {
@@ -403,7 +403,7 @@ public final class EncounterDirector {
                     factionOf.put(c.id(), used);
                 }
             }
-            EncounterRoll.Pick fp = FoundryEncounters.pick(sector.polarity, sector.theme.id(), foundryFloor, spec.kind() == EncounterTable.Kind.FACTION ? factionOf.getOrDefault(pick == null ? "" : pick.entity(), nativeFaction) : null, rnd);   // Mob Foundry: sometimes a foundry mob of this floor's tier and road instead
+            EncounterRoll.Pick fp = FoundryEncounters.pick(sector.family(), sector.theme.id(), foundryFloor, spec.kind() == EncounterTable.Kind.FACTION ? factionOf.getOrDefault(pick == null ? "" : pick.entity(), nativeFaction) : null, rnd);   // Mob Foundry: sometimes a foundry mob of this floor's tier and road instead
             if (fp != null) { pick = fp; factionOf.put(fp.entity(), FoundryEncounters.factionOf(fp.entity())); }
             picks.add(pick);
             if (pick != null) costOf.put(pick.entity(), pick.cost());
@@ -769,7 +769,7 @@ public final class EncounterDirector {
             return out;
         }
         Room room = sector.roomAt(player.blockPosition());
-        EncounterTable table = EncData.table(sector.theme, sector.polarity);
+        EncounterTable table = EncData.table(sector.theme, sector.family());
         List<ServerPlayer> ps = new ArrayList<>();
         StringBuilder names = new StringBuilder();
         for (ServerPlayer p : party) {
@@ -871,7 +871,7 @@ public final class EncounterDirector {
         else g.add(Sanctuary.is(room.kind) ? EncGates.block("room", room.kind.name().toLowerCase(java.util.Locale.ROOT) + " " + room.id + " is a safe or boss room: the Dungeon Master leaves it alone; walk out of it")
                 : EncGates.pass("room", room.kind.name().toLowerCase(java.util.Locale.ROOT) + " " + room.id + " (template " + room.template + ")"));
         g.add(level.getDifficulty() == Difficulty.PEACEFUL ? EncGates.block("difficulty", "Peaceful: monsters would vanish at once") : EncGates.pass("difficulty", level.getDifficulty().getKey()));
-        EncounterTable table = EncData.table(sector.theme, sector.polarity);
+        EncounterTable table = EncData.table(sector.theme, sector.family());
         if (table.entries().isEmpty()) g.add(EncGates.block("table", "'" + table.id() + "' has no entries (loaded tables: " + EncData.tableNames() + "; a table that failed to parse is named in the log as [anime_multiverse] <file>: <problem>)"));
         else if (!table.id().equals(sector.theme.id())) g.add(EncGates.warn("table", "no table for the theme '" + sector.theme.id() + "': this sector borrows '" + table.id() + "' (" + table.entries().size() + " entries; " + EncData.tableNames().size() + " tables loaded)"));
         else g.add(EncGates.pass("table", table.id() + ", " + table.entries().size() + " entries (" + EncData.tableNames().size() + " tables loaded)"));
@@ -950,7 +950,7 @@ public final class EncounterDirector {
             Sector sector = MegaDungeon.sectorAt(level, cells.get(0));
             if (sector == null) return Outcome.of(Kind.OUTSIDE, "the cells are in no sector");
             if (sector.state == Sector.State.GENERATING || sector.state == Sector.State.FAILED || sector.rooms.isEmpty()) return Outcome.of(Kind.NOT_READY, "sector " + sector.id + " is not ready");
-            EncounterTable table = EncData.table(sector.theme, sector.polarity);
+            EncounterTable table = EncData.table(sector.theme, sector.family());
             if (table.entries().isEmpty()) return Outcome.of(Kind.NO_ENTRY, "the encounter table of " + sector.theme.id() + " is empty");
             long now = level.getGameTime();
             View v = view(level, sector, ps, table, now);

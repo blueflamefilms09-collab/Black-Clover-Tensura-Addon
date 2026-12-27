@@ -3,6 +3,8 @@
   "message.anime_multiverse.mega.system.floor.dir.up": "UP",
   "message.anime_multiverse.mega.system.floor.dir.down": "DOWN",
   "message.anime_multiverse.mega.system.floor.road.holy": "HOLY ROAD: the way on climbs UP",
+  "message.anime_multiverse.mega.system.floor.family.holy": "A HOLY FLOOR: the way on climbs UP",
+  "message.anime_multiverse.mega.system.floor.family.abyssal": "AN ABYSSAL FLOOR: the way on climbs UP",
   "message.anime_multiverse.mega.system.floor.road.abyssal": "ABYSSAL ROAD: the way on descends DOWN",
   "message.anime_multiverse.mega.system.floor.note.arrive": "You arrive on floor %1$s.",
   "message.anime_multiverse.mega.system.floor.note.forward": "You go %1$s, to floor %2$s.",

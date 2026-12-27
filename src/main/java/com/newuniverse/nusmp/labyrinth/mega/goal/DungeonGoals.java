@@ -91,7 +91,7 @@ public final class DungeonGoals {
             }
         }
         if (!keyPlaces(s).isEmpty()) can.add(StairsGoal.Kind.KEY);
-        return StairsGoal.plan(s.seed, s.firstFloor(), can);
+        return StairsGoal.plan(s.seed, s.firstFloor(), can, DepthConfig.get(DepthConfig.KEY_EVERY_FLOOR));
     }
 
     /**
