@@ -1,7 +1,7 @@
 """Worn pieces of magic, modelled in Blender after stills of the anime: the forearm fin of Slash Magic, Thunder God's Gloves and Boots.
 Run: bvenv/bin/python tools/blender/magic_wear.py <out folder> [blade glove boot fin]
 Frame: end of the hand / sole at 0, shoulder / hip along +y, front +z, outwards +x (the game mirrors the other side). One line per face:
-kind, then 4 corners of x y z rrggbb. Kinds: S solid, O opal glass, F flame sleeve, B blade (own colours), L lightning body (coloured by the game), V a line of lightning (4 points, width).
+kind, then 4 corners of x y z rrggbb. Kinds: S solid, O opal glass, F flame sleeve, B blade (own colours), L lightning body (coloured by the game), V a line of lightning (4 points, width)."""
 import bpy, bmesh, math, random, sys
 from mathutils import Vector as V, noise
 
