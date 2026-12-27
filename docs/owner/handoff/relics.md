@@ -138,4 +138,4 @@
 
 ### PORTED: Buster Sword (owner: "needs a little fine tuning and redoing")
 - `tools/weaponkit/swords_ref.py`, `buster` (python-built mesh, not Blender), 686 quads, in the mod since the owner's "Put Buster Sword in". REPLACED: only the first remake's mesh and skin; the original stays in the Classic Looks add-on. Changelog text: 'The Buster Sword looks like the real one.' After Final Fantasy VII: slanted chisel point, bevelled bright edge, bolted guard, two materia in real holes, long red grip. Same size and grip as now. Picture: `docs/previews/relics/buster_sword_new.jpg`.
-- Spirit of Boreas: in first person the whole head is on the screen now (display translation only).
+- Spirit of Boreas: in first person the whole head is on the screen now (an `fpgrip` line in its mesh, `FP` in port_all.py; a display translation does nothing here, the game pins the grip to the hand).

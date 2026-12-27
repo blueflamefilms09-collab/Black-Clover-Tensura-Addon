@@ -252,4 +252,26 @@ class GripTableTest {
         assertTrue(off.isEmpty(), "the Java finder and tools/weapon_grip/grip_lib.py disagree: " + off);
         assertTrue(compared > 400, "compared " + compared);
     }
+
+    /** A first-person hold point off the shaft (the Boreas halberd) brings the whole head onto a 16:9 screen, the same in both hands. */
+    @Test
+    void theBoreasHalberdsHeadIsOnTheScreenInBothHands() throws IOException {
+        Mesh m = meshes().stream().filter(x -> x.key().equals("spirit_of_boreas") || x.id().equals("spirit_of_boreas") && !x.vu()).findFirst().orElseThrow();
+        float[] e = m.explicit(), p = m.place(), hold = null;
+        for (String l : Files.readAllLines(Path.of("src/main/resources/assets/anime_multiverse/weapon_meshes/spirit_of_boreas.txt")))
+            if (l.startsWith("fpgrip ")) { String[] v = l.split(" "); hold = new float[]{Float.parseFloat(v[1]), Float.parseFloat(v[2]), Float.parseFloat(v[3])}; }
+        assertNotNull(hold);
+        GripState st = new GripState(new GripFinder.Grip(e[0], e[1], e[2], .5f, GripFinder.Source.values()[0]), displays(m.id()), GripState.box(m.body())).firstPerson(hold);
+        double half = Math.tan(Math.toRadians(35)) * 16 / 9;
+        for (int ctx = GripState.FP_RIGHT; ctx <= GripState.FP_LEFT; ctx++) {
+            float[] s = st.shift(ctx, p[0], p[1], p[2], p[3], p[4]);
+            for (float[] v : m.body()) {
+                if (v[1] < 158) continue;
+                float[] c = GripMath.cubePoint(p[0], p[1], p[2], p[3], p[4], v[0], v[1], v[2]);
+                float[] q = GripMath.camera(st.display(ctx), ctx == GripState.FP_LEFT, c[0] + s[0], c[1] + s[1], c[2] + s[2]);
+                double x = q[0] / -q[2] / half * (ctx == GripState.FP_LEFT ? -1 : 1);
+                assertTrue(q[2] < 0 && x > .3 && x < .95, "hand " + ctx + ": the head reaches " + x);
+            }
+        }
+    }
 }

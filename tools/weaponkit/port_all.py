@@ -18,6 +18,7 @@ HOLD = {"vassal_book": (4, -24)}                                         # mesh 
 THIN = {"ackerman_twin_blades": (1.5, 3, 1), "brooch_pin": (1.6, 3, 1), "broodqueens_stinger": (1.8, 3, 1), "contingency_plan": (1.5, 3, 1), "dragon_force_twin_fangs": (1.3, 3, 1), "gate_scavengers_knife": (1.9, 3, 1),
         "genin_academy_kunai": (1.6, 3, .96), "primordial_hearth_blade": (1.4, 3, 1), "requiem_stand_arrow": (1.4, 2.6, 1), "the_stabshroom": (2.1, 3, 1), "thorn_princess_stiletto": (2.9, 3, 1), "vassal_projectile": (1.4, 3, 1)}
 LIKE = {"spirit_of_boreas": ("magic_emperors_black_halberd", 1.07)}         # a new kind of weapon: placed and held like that one, this many times as long
+FP = {"spirit_of_boreas": (0, 82.453, -40)}                              # held here in your own view, so the whole head is on the screen
 RIG = {"vassal_chain": ("chain", 44, (0, 44)), "rems_morning_star": ("chain", 64, (0, 64)), "vassal_whip": ("lash", 46, None), "starlight_whip": ("lash", 46, None), "anheteps_sunscourge": ("lash", 46, None)}
 from swords_ref import R as REF                                          # remade after the anime
 from clover import R as CLOVER                                           # the Black Clover weapons after the anime (owner's yes, 2026-12-26)
@@ -138,7 +139,7 @@ def port(i):
     states = [""] + [s for s in STATES if os.path.exists(os.path.join(OLD_MESH, i + s + ".txt"))]; most = 0
     for st in states:
         w.q = base; qs = ranged(w, i, st) if cls in ("bow", "crossbow") else base
-        out = ["# made by tools/weaponkit/port_all.py", "place %.5f %.5f %.3f %.6f %.3f" % tuple(old["place"]), "gripxyz %.3f %.3f %.3f" % tuple(grip), "orient manual",
+        out = ["# made by tools/weaponkit/port_all.py", "place %.5f %.5f %.3f %.6f %.3f" % tuple(old["place"]), "gripxyz %.3f %.3f %.3f" % tuple(grip), *(["fpgrip %g %g %g" % FP[i]] if i in FP else []), "orient manual",
                "glow FFFFFF " + ("0.20 0.75 1.0" if st == "_charged" else "0.12 0.45 1.0")] + header + ["part grip"] * (i == "valkyrie_drill_lance"); parts, drilled = [], False
         for n, (part, layer, _, p, uv) in enumerate(qs):
             if part.startswith("drill") and not drilled: out.append("part drill"); drilled = True
