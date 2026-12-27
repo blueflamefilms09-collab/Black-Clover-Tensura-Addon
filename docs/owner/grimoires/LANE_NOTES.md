@@ -462,10 +462,10 @@ General: look at how each magic's own spells work and upgrade the effects of tho
 | Modification | changes the own body: a boost in one thing and a nerf in another; perhaps better as an item ("modification magic upgrade"); must not summon things in front |
 | Memory | likes the pictures; would only show memories; probably not kept |
 | Song | singing (perhaps with voice chat, or every ability plays a real song), healing; Song and Dance (Butoh) buff each other within some blocks |
-| Sound | likes it; should work like Musica in Seven Deadly Sins ("Wings Club" as heard, to be checked with the owner) |
+| Sound | likes it; should work like Musa's magic in Winx Club: music that moves, hits and lifts as waves and notes |
 | Soul Corpse | Rades: raising the undead; effects liked |
 | Soul | Lucius: changes the magic in a person; has to look and work like his |
-| Body | debuffing the body |
+| Body | debuffing the body; the new drawing (flesh that grows back) does not show that, so Body is drawn once more |
 | Bronze | summons real bronze things |
 | Light | must look like Light Magic, not moonlight (new drawing in slice 30) |
 | Dice | summon dice and throw them, with a real item |
