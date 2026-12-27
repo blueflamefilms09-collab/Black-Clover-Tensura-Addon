@@ -139,3 +139,10 @@
 ### PORTED: Buster Sword (owner: "needs a little fine tuning and redoing")
 - `tools/weaponkit/swords_ref.py`, `buster` (python-built mesh, not Blender), 686 quads, in the mod since the owner's "Put Buster Sword in". REPLACED: only the first remake's mesh and skin; the original stays in the Classic Looks add-on. Changelog text: 'The Buster Sword looks like the real one.' After Final Fantasy VII: slanted chisel point, bevelled bright edge, bolted guard, two materia in real holes, long red grip. Same size and grip as now. Picture: `docs/previews/relics/buster_sword_new.jpg`.
 - Spirit of Boreas: in first person the whole head is on the screen now (an `fpgrip` line in its mesh, `FP` in port_all.py; a display translation does nothing here, the game pins the grip to the hand).
+
+### PREVIEW: ten hammers and maces (owner: "start on the maces without the zip", "internet search like Skyrim mods")
+- `tools/weaponkit/maces.py` (python-built meshes, not Blender), numbers 155, 157, 161 to 168. NOT in the mod until the owner says yes. Pictures: `docs/owner/art/relics_hammers/maces_new.jpg`, `maces_in_hand.jpg`. At most 1150 quads each.
+- Shapes studied from the Elder Scrolls wiki's pictures of the Skyrim maces and warhammers and the God of War wiki's Mjolnir (study only, not committed). No picture of the Vassal Hammer was found, so 168 follows its original here.
+- Sizes to ask about: `LORE` in the file (157 1.6 -> 1.1 blocks, 161 1.9 -> 1.0, 163 1.6 -> 2.4, 164 1.5 -> 1.9, the rest about as now). Looks only: reach and damage do not change.
+- When ported: pass LORE as the length, let the clock hands of 166 turn (`w.spins`), check first person (`FP` in port_all.py) and the Better Combat files.
+- Still open: 169 to 174 and 176 (chains and a ball that hang and swing).
