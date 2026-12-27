@@ -55,7 +55,8 @@ public final class FollowerFx {
     public static List<Move> moves() { return MOVES; }
     public static Move of(String active) { return BY_ID.get(active); }
     /** The move a packet is about, or null when it names none (a newer server). */
-    public static Move move(VfxPayload p) { int i = (int) (p.seed() & 63); return i < MOVES.size() ? MOVES.get(i) : null; }
+    public static Move move(VfxPayload p) { int i = (int) (p.seed() & 63) | p.color() >>> BITS << 6;      // the rest of the number sits above mark 0 in the colour
+        return i < MOVES.size() ? MOVES.get(i) : null; }
     /** The low bits of the id of mark {@code n}, 0 = none. */
     public static int mark(VfxPayload p, int n) { return n == 0 ? p.color() & MASK : (int) (p.seed() >>> 6 + (n - 1) * BITS) & MASK; }
     public static boolean is(Entity e, int mark) { return mark != 0 && (e.getId() & MASK) == mark; }
@@ -81,9 +82,9 @@ public final class FollowerFx {
     }
 
     public static VfxPayload pack(int index, Vec3 from, Vec3 to, int ticks, float power, int caster, int[] id) {
-        long seed = index;
+        long seed = index & 63;
         for (int i = 1; i < MARKS; i++) seed |= (long) (id[i] & MASK) << 6 + (i - 1) * BITS;
-        return new VfxPayload(VfxShape.FOLLOWER_FX.ordinal(), from, to, id[0] & MASK, ticks, power, caster, seed);
+        return new VfxPayload(VfxShape.FOLLOWER_FX.ordinal(), from, to, id[0] & MASK | index >> 6 << BITS, ticks, power, caster, seed);
     }
 
     /** What the same cast looked like before: the stock shape of the move in the colour of its card. {@code marks} = where the marked entities stand (the volley drew a line to each),

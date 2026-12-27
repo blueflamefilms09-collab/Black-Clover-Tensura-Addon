@@ -257,7 +257,8 @@ public final class KitEngine {
             }
             case GUARD -> {
                 float ab = KitRules.absorb(a, rankMult);
-                for (LivingEntity w : allies(caster, owner, 0)) {
+                List<LivingEntity> warded = allies(caster, owner, a.range() > a.radius() ? range : 0);      // a guard that reaches farther than it pushes covers the friends within its range
+                for (LivingEntity w : warded) {
                     ward(w, ab);
                     selfEffect(w, a.self(), a.selfTicks(), a.selfAmp());
                 }
@@ -266,7 +267,7 @@ public final class KitEngine {
                     if (n++ >= KitRules.MAX_HITS) break;
                     shove(foe, foe.position().subtract(pos), Math.max(0.5, a.knock()), 0.15);
                 }
-                if (!own(level, a, caster, aim, look, point, range, allies(caster, owner, 0), (float) Math.max(2.0, radius))) fxFollowing(level, shape(a), caster, rgbc, 40, (float) Math.max(2.0, radius));
+                if (!own(level, a, caster, aim, look, point, range, warded, (float) Math.max(2.0, radius))) fxFollowing(level, shape(a), caster, rgbc, 40, (float) Math.max(2.0, radius));
             }
             case HEAL -> {
                 double share = KitRules.healShare(a, rankMult);
