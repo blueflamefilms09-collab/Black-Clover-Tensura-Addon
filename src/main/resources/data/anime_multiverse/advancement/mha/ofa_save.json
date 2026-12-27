@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/ofa_whip",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.ofa_save.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.ofa_save.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_ofa_deed_save": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "ofa.deed",
+        "arg": "save"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_ofa_deed_save"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -32,6 +32,8 @@ class GrimoireGuardRulesTest {
         for (String id : new String[]{"grimoire", "grimoire_magic", "book_fire", "page_stolen_time", "forbidden_magic"}) assertTrue(GrimoireGuardRules.ours("anime_multiverse", id), id);
         assertFalse(GrimoireGuardRules.ours("anime_multiverse", "hercules"));
         assertFalse(GrimoireGuardRules.ours("tensura", "grimoire"));
+        for (String id : new String[]{"one_for_all", "one_for_all_plus_ultra", "last_embers", "half_cold_half_hot"}) assertTrue(GrimoireGuardRules.quirk("anime_multiverse", id), id);
+        assertFalse(GrimoireGuardRules.quirk("anime_multiverse", "new_order"));
     }
 
     /** 7.57.0: a Black Cat skill also comes with the race itself, and from nobody else. */

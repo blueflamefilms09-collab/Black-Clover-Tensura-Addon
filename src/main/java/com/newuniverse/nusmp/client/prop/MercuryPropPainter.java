@@ -45,6 +45,7 @@ public final class MercuryPropPainter {
         float k = smooth(age / 3f) * smooth((maxL - age) / 3f);
         if (k <= 0.01f) return;
         boolean spear = e.param() == 1;
+        if (spear && com.newuniverse.nusmp.vfx.SolidSpells.flowing()) return;           // visual.flowingMagic draws the spear itself (MercuryFlow)
         double vx = e.getX() - e.xo, vy = e.getY() - e.yo, vz = e.getZ() - e.zo;
         pose.pushPose();
         pose.translate(0f, 0.25f, 0f);

@@ -574,8 +574,11 @@ public abstract class GrimoireBook extends Skill {
     }
 
     /** The same in another colour than the book's. */
-    public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power) {
-        VfxSpawn.send(p.serverLevel(), shape, com.newuniverse.nusmp.mana.zone.ZoneCast.fromOverride(p, com.newuniverse.nusmp.sylph.SylphCasting.origin(p, com.newuniverse.nusmp.undine.UndineCasting.origin(p, com.newuniverse.nusmp.firecast.FireCasting.origin(p, from)))), to, color, ticks, power);      // fire casting: a spell's own start moves to the emitter (the ball, the fist, the Salamander's mouth)
+    public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power) { vfx(p, shape, color, from, to, ticks, power, p.serverLevel().random.nextLong()); }
+
+    /** The same with a seed that says something (SolidSpells.CHAIN_VIPER). */
+    public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power, long seed) {
+        VfxSpawn.send(p.serverLevel(), new com.newuniverse.nusmp.vfx.VfxPayload(shape.ordinal(), com.newuniverse.nusmp.mana.zone.ZoneCast.fromOverride(p, com.newuniverse.nusmp.sylph.SylphCasting.origin(p, com.newuniverse.nusmp.undine.UndineCasting.origin(p, com.newuniverse.nusmp.firecast.FireCasting.origin(p, from)))), to, color, ticks, power, -1, seed));      // fire casting: a spell's own start moves to the emitter (the ball, the fist, the Salamander's mouth)
     }
 
     /** Spinning magic circle under the caster in this book's color (every cast). */

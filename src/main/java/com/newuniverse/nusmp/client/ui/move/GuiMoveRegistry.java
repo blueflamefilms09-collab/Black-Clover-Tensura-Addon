@@ -134,6 +134,8 @@ public final class GuiMoveRegistry {
         hud("beastwill_hud", "Beast Will HUD", How.LAYER, new Place(0, false, true, 0, 0), 6, 176, 150, "client/beastwill/BeastWillClient.java");
         hud("devil_hud", "Devil Contract HUD", How.LAYER, new Place(1, false, true, 0, 0), 6, 164, 92, "client/devil/DevilClient.java");
         hud("order_seals", "New Order seals", How.BEGIN, BL, 8, 208, 58, "client/neworder/OrderClient.java");
+        hud("ofa_hud", "One For All display", How.BEGIN, TL, 8, 112, 28, "client/ofa/OfaHud.java", "client/ofa/OfaClient.java");
+        hud("hchh_hud", "Half-Cold Half-Hot heat bar", How.BEGIN, BL, 44, 120, 63, "client/hchh/HchhClient.java");
         hud("saiyan_hud", "Saiyan HUD", How.LAYER, BR, 6, 150, 64, "client/saiyan/SaiyanClient.java");
         hud("doubles_stack", "Real Double stack", How.LAYER, new Place(0, false, false, 0, 124), 6, 116, 82, "client/doublesui/DoublesClient.java", "client/doublesui/DoublesOverlay.java");
         // ---------------- panels of screens (centred by default)
@@ -161,6 +163,7 @@ public final class GuiMoveRegistry {
         fixed("client/ui/codex/WikiBookScreen.java", "the searchable wiki book: a centred reader opened by the Wiki book, not a HUD");
         fixed("client/gacha/GachaPoolScreen.java", "the list of everything the Gacha can spin: a full-screen browser opened from the Gacha screen, not a HUD");
         fixed("client/summoner/SummonerScreen.java", "the Summoner card hand: a full-screen menu opened by a command, not a HUD");
+        fixed("client/ofa/OfaScreen.java", "the One For All screen: a centred full-window menu scaled to fit, so there is nothing to move");
         fixed("client/neworder/OrderWheelScreen.java", "the rule wheel of New Order: a full-screen ring opened by its key, scaled to the window, not a HUD");
         fixed("client/neworder/OrderDropScreen.java", "the drop question of New Order: a centred full-screen choice that closes once answered, not a HUD");
         fixed("client/wizard/TowerChoiceScreen.java", "the Tower Wizard's three roads and the book of magics: a full-screen page scaled to the window, not a HUD");

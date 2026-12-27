@@ -102,6 +102,13 @@ public final class DiveFirstPerson {
         pose.pushPose();
         float side = arm == HumanoidArm.LEFT ? -1f : 1f;
         float swing = e.getSwingProgress(), equip = e.getEquipProgress();
+        place(pose, side, swing, equip);
+        draw(pose, e.getMultiBufferSource(), e.getPackedLight(), p, arm);
+        pose.popPose();
+    }
+
+    /** Moves the pose to where the arm of an empty hand would be (copied from ItemInHandRenderer.renderPlayerArm). {@code side} 1 = the right arm. */
+    public static void place(PoseStack pose, float side, float swing, float equip) {
         float f1 = Mth.sqrt(swing);
         float f2 = -0.3f * Mth.sin(f1 * (float) Math.PI), f3 = 0.4f * Mth.sin(f1 * ((float) Math.PI * 2f)), f4 = -0.4f * Mth.sin(swing * (float) Math.PI);
         pose.translate(side * (f2 + 0.64000005f), f3 + -0.6f + equip * -0.6f, f4 + -0.71999997f);
@@ -114,8 +121,6 @@ public final class DiveFirstPerson {
         pose.mulPose(Q.rotationX(200f * DEG));
         pose.mulPose(Q.rotationY(side * -135f * DEG));
         pose.translate(side * 5.6f, 0f, 0f);
-        draw(pose, e.getMultiBufferSource(), e.getPackedLight(), p, arm);
-        pose.popPose();
     }
 
     /** The armour of one arm, in the arm's own frame (the pose is at the player model's arm pivot, as for the game's own hand draw). */

@@ -244,4 +244,138 @@ Owner said (typed): keep the numerals of the anime; the bottom looked "really fi
 - Cost: at most 1867 faces (stasis), 1070 (clock), 265 (rewind), 355 (acceleration), 823 (seal chains), 620 (trinity) of 2600 allowed. Grigora can show 16 stasis balls at once: needs the reduced ball before it goes into the mod.
 - Not done: in-game version (waits for `MagicMesh` and its shader on main, behind a client setting that restores today's look), daylight, shaders, the cast orbit of Sealing. Then all other magics in groups.
 - Films: `previews/slice17_time.mp4`, `previews/slice17_seal.mp4` (left the effect in the game, right the new one, then a close-up at half speed), `.jpg` = still sheets.
-- **PAUSED here on the owner's word (2026-12-26):** "once you give me the new reworked of sealing and time magic and like the other magics you did start, just go in and pause your stuff and we'll come back to other magics later." Next when they are back: their verdict on these two, then the in-game version, then the other magics.
+- **PAUSED here on the owner's word (2026-12-26):** "once you give me the new reworked of sealing and time magic and like the other magics you did start, just go in and pause your stuff and we'll come back to other magics later." **Both looks approved (typed, 2026-12-26: "Use both looks").** Next when they are back: the in-game version of the three flowing spells, Time and Sealing (as soon as `MagicMesh` and its shader are on main; behind a client setting that restores today's look), then the other magics.
+
+## Slice 18 (film only, not in the mod): owner's four corrections to slice 17
+Typed 2026-12-26: "ceiling magic for the chains part should be 3D chains"; time acceleration: only the rotating ribbon "closer to the body or like on the arms themselves. That is it ... it rotates. As they get like a speed boost"; Chrono Anastasis: "I believe in the show it just stops swords or something"; Trinity Seal: "why is it a crystal? It's supposed to be like a box."
+- **REPLACED (drafts only):** flat chain picture -> solid links bent from a square bar, every second one turned so they hook together (far away: the flat one); acceleration dial and two ribbons -> version A one ribbon round the chest, version B one round each arm, spin grows for 45 ticks, then stays steady; Anastasis gold threads -> 64 swords of light that fall, stop dead with the hands (tick 16 to 28) and fly back up into the clock as the hands run back; Trinity crystal -> clear box, each of the three seals shuts one pair of walls, one ring of writing round it, shut exactly at the hit (tick 24).
+- **KEPT:** clock face, numerals, hands, ground line, the three circles, seal circle, rune band, lock; every damage number, time and range.
+- **Research (English wiki):** https://blackclover.fandom.com/wiki/Chrono_Anastasis and the page of episode 93: Licht drops his Arrows of Judgment, the spell "stops and erases" them; it rewinds time in the area. The gold lines in the anime picture are those arrows. The mod's page already deletes enemy projectiles under the clock, mends blocks and heals allies, so no rule changes. https://blackclover.fandom.com/wiki/Trinity_Seal_Magic : three mages, rings of writing that close round the target and crystallise mana, no box. The clear cube is https://blackclover.fandom.com/wiki/Eternal_Prison (Secre), which the mod already has (`SEAL_CUBE`). The owner asked for the box on Trinity Seal, so it gets one, in gold, with the ring of writing of the anime.
+- The swords in the film are part of the effect. In the game, real enemy projectiles are still removed at once by the server; letting them hang and fly back would be a later step.
+- Cost: chains 2280 faces at most in the test pictures (cap 2600), clock 1330, trinity 560, acceleration 146. Films: `previews/slice18_time.mp4`, `previews/slice18_seal.mp4`.
+- **Owner's pick (typed, 2026-12-26): "Ribbon on the arms"** = version B for Time Acceleration. In the game it has to follow the swinging arms of the player model, not stand still beside the body as in the film. Version A stays in the draft code only. Lane is paused again. `MagicMesh` is now on `claude/new-session-hn036o` (seen 2026-12-26), so the in-game version is no longer blocked: merge that branch first, then build it behind a client setting.
+
+## Slice 19: Time Magic, Sealing Magic and three mixed spells as flowing magic, IN THE MOD (2026-12-26)
+Owner (typed): "Put them in the mod". The looks are those of slices 16 to 18 with the four corrections.
+- **NEW, on:** `vfx/client/flow/` (`FlowSpells`, `TimeFlow`, `SealFlow`, `BurningStarfall`, `WatchingGarden`, `HeavyFront`, `FlowParts` = the drawing, no Minecraft in it; `FlowDraw` puts it in the world; `TimeArms` = the ribbons on the arms), six pictures `particle/magic_{sigil_star,sigil_thorn,sigil_clock,numerals,sigil_seal,runes_seal}.png` (200 KB), CLIENT setting `visual.flowingMagic` (`config/anime_multiverse/grimoire-client.toml`, takes effect at once).
+- **REPLACED on screen (off = back at once, the old code is untouched):** `TIME_STASIS`, `TIME_CLOCK`, `TIME_REWIND`, `TIME_ACCEL`, `SEAL_CHAINS`, `SEAL_TRINITY`, and the area of Star + Flame, Briar + Eye, Storm + Gravity.
+- **KEPT:** damage, cost, range, hit times (8, 20, 32 ticks), packets. The mixed areas are shown for 60 ticks instead of 46 (they burn out, no damage in it). The same shapes in other colours (Merlin's violet, Rhya, the green briar prison, relics, weapons, Revchi) and Lucius's trail of 6-tick balls keep the old look. Lucius's and Merlin's Time Magic in the magic's own colour gets the new one.
+- **Time Acceleration:** a player's ribbons use the arms of the model as posed in that frame; other bodies get a walk swing; first person shows it on the arm, also with an item in the hand. "Borrowed Second" now follows its caster (picture only).
+- **Cost, worst case:** faces of the first of a kind / the 2nd and 3rd / every further one: stasis 1867 / 482 / 331, clock 1332 / 816 / 649, chains 2305 / 747 / 699, garden 2373 / 1621 / 1410, the rest below 1550; half the detail beyond 32 blocks, a quarter beyond 64; hard cap 2600. No new packet, no entity, nothing on the server, no allocation per frame.
+- **Admin:** `/anime_multiverse vfx <time_stasis|time_clock|time_rewind|time_accel|seal_chains|seal_trinity> [power]` (the two seals now stand on the spot you look at); `/anime_multiverse grimoire mix <player> flame star`.
+- **Tests:** `FlowSpellsTest`. Real game pictures: commit tokens `[clientshot] [shot-flow]` (`client/debug/FlowShots`).
+- **Changed after looking at the real game (day and night):** the far half of a numeral ribbon showed through the near one; daylight drowned the clock hands (light behind them -> a darker fan); the splinters of the Trinity Seal were plain white against the sky -> gold glass; numerals on your own arm stood on their head; the Sealing Barrier hid its caster behind giant chains and a padlock bigger than they are -> `SealFlow.ward`: three chains turn wide round the caster, low rune band, eyes free (1769 faces). The ribbon of Chrono Stasis could be seen edge-on as one flat band -> it leans towards whoever looks, so it is an open ring from every side (owner's yes, 2026-12-26). Pictures: `previews/slice19_time.jpg`, `slice19_seal.jpg`, `slice19_mixed.jpg`.
+- **Not done:** real enemy projectiles are still removed at once under the clock (no hang and fly back); the small cast orbit of Sealing; the attacks (not areas) of the three pairs; all other magics (paused on the owner's word).
+
+## Slice 20: the effects of all magics, group 1 (Chain, Dark, Lightning, Mercury, Crystal), IN THE MOD (2026-12-26)
+
+Owner: "get all magic vfx effect and stuff done first", and after the old / new sheets and the film (typed): "Put them in the mod".
+
+- **NEW, on:** `ChainFlow`, `DarkFlow`, `LightningFlow`, `MercuryFlow`, `CrystalFlow` (three drawings each: attack, area, impact; `vfx/client/flow`, on `FlowTrio` and `FlowSolids`), `FlowTrios` (which shape, which colours, how large, what stays), hooked up in `FlowDraw`. Three ends for a chain: snake heads (Pitless Viper), iron ball (Heavy Chain), heavy point (Scorpio Chain); the kind travels in the seed of the effect, no new packet.
+- **NEW, admin:** `/anime_multiverse grimoire show <player> <magic> <page>` casts any page of any magic at once, without grimoire, cost, cooldown or learning (it is the real spell: it hits). `/anime_multiverse vfx <chain_fx1 .. crystal_fx3> [power]` puts areas and impacts on the spot you look at.
+- **REPLACED on screen (`visual.flowingMagic` off = back at once, the old code is untouched):** `CHAIN_FX1-3`, `DARKFX_CAST/ZONE/BURST`, `LIGHTNINGFX_CAST/ZONE/BURST`, `MERCURY_FX1-3`, `CRYSTAL_FX1-3`, in the colour of their grimoire, without a colour, or in the colours of Revchi (chain) and Mars (crystal). The flat flipbook over dark and lightning impacts is left out with the new look, and so is the separate spear body of the mercury spells (the new spear is the body; the Silver Blade keeps its sword).
+- **KEPT:** every damage number, cost, range, cooldown and hit time. Gold, pink, white and green chains or bolts of weapons, relics and other characters. Gloom Cloak (an attack shape worn as a cloak).
+- **Changed on the server (looks only):** a lingering field (`ElementBook.field`) whose area stands sends its picture once for the whole time in its true radius, not again at every pulse (it would be built up twice a second). Fewer packets than before. The warning of Crystal's falling strike is as wide as the strike.
+- **Things that last:** a chain that holds somebody flies at once and then stays tight; Chain Armament and Crystal Armor stay on the body until they end.
+- **Lightning is blue** as in the approved pictures. The Lightning grimoire's own colour is yellow, so its spells were yellow in the game before.
+- **Cost, worst case, faces (first of a kind / the next ones / the rest):** chain attack 1382 / 1371 / 128, area 2253 / 2240 / 910, impact 1561 / 1545 / 519; dark 328 / 1160 / 574 at most; lightning 792 / 2081 / 890; mercury 705 / 1310 / 1366; crystal 176 / 1046 / 404. Hard cap 2600 per effect. "The next ones" are the 2nd to 5th attack and the 2nd and 3rd area or impact; 40 percent of the detail beyond 32 blocks, 20 percent beyond 64. No entity, no new packet, no allocation per frame in the drawing.
+- **Size of the jar:** no picture added.
+- **Tests:** `FlowSpellsTest` (all sizes, lengths and times the books send). Game pictures: commit tokens `[clientshot] [shot-trio]` (`client/debug/TrioShots`): from the side, beside the older looks, at night, and real pages from the caster's own eyes.
+- Previews (tool, old next to new): `previews/slice20_{chain,chain_special,dark,lightning,mercury,crystal}.jpg`.
+- First build with group 1: pre-release `v7.54.0-b2163` (commit `370afdc15`; build, server smoke test and game pictures green).
+- Fixed after the first game pictures: a chain link never fills the caster's own eyes (`FlowSolids.link` shrinks near the camera); crystal splinters are clear with bright edges instead of white; **Crystal Armor** is armour now (collar, belt and greaves of crystal, face free, breaks at its end: `CrystalFlow.armour`) and no longer a star out of the belly; mercury's splash and drops are rounder; a thin lightning arc keeps at least nine bends. After the second pictures: lightning is thin and calm beside the caster's eyes and hardly glows when seen along its length (`FlowSolids.arc`), an attack bolt has at least 12 bends; mercury's crown has eight rounded lobes instead of eleven sharp teeth. The collar of Crystal Armor lies flat so it never crosses the face; the caster's own chain runs out of the picture instead of ending in the air. Worst case now: Chain 2253, Lightning 2081, Mercury 2126, Crystal 1262 faces; a fifth of the detail: at most 917. `TrioShots`: a fresh villager before every real page, earlier pictures of Thunder God's Boots.
+
+## Slice 21 (DRAFT, not used by the game yet): the effects of all magics, group 2 (Memory, Soul, Soul Corpse, Song, Sound)
+
+- NEW (drafts, wait for the owner's yes): `MemoryFlow`, `SoulFlow`, `SoulCorpseFlow`, `SongFlow`, `SoundFlow` (`vfx/client/flow`). Nothing calls them.
+  Memory: film that unrolls, photographs that bleach white, everything comes a second time (echo, flashback). Soul: hollow-eyed souls of pale fire. Soul Corpse: five threads and a coffin nail, hands of bone under a turning puppeteer's cross, leaning graves. Song: five brass lines with solid notes, a clef. Sound: rings of pressed air, a wave form, ground that stands in waves.
+- REPLACED: nothing yet. KEPT: colours, sizes, times, damage and costs; the themes of the old layers (film, reels and frames; soul vortex; threads, hands and graves; staff and notes; wave form and equaliser).
+- Cost, worst case, faces (full / half detail / fifth): Memory 472 / 394 / 375, Soul 1935 / 872 / 855, Soul Corpse 1543 / 714 / 703, Song 2166 / 876 / 758, Sound 1529 / 699 / 648. Limit 2600 and 1000 in a crowd. No picture added.
+- Previews, old next to new, from the preview tool: `previews/slice21_{memory,soul,soul_corpse,song,sound}.jpg`.
+- To hook up: rows in `FlowTrios` (`of`, `ALL`, `COLORS`, `size`), the zones in `SolidSpells.stands`, the head of the five layers, `VfxCommand`, `FlowSpellsTest`, scenes in `TrioShots`.
+
+## Slice 22 (DRAFT, not used by the game yet): the effects of all magics, group 3 (Transmutation, Modification, Mud, Nail, Shakudo)
+
+- NEW (drafts, wait for the owner's yes): `TransmutationFlow` (one constructor argument: metal, flowers for Flowering, sand for Quagmire), `ModificationFlow`, `MudFlow`, `NailFlow`, `ShakudoFlow` (`vfx/client/flow`); `FlowSolids.swirl` (climbing lines of light). Nothing calls them.
+  Transmutation: stone turns to brass and jade on the way, plates of ground flip over one by one. Modification: needles sew the target up, claws lift the ground in cut blocks, a block is twisted, cut and pulled apart on threads of light. Mud: a wet clod, a bubbling pit, a spout. Nail: forged nails that stay stuck, a rain of them with red-hot wire along the rim, a hammer that drives the great nail home in three blows. Shakudo: black-violet alloy inlaid with gold, a hall of slabs, broken ground mended with gold.
+- REPLACED: nothing yet. KEPT: colours, sizes, times, damage and costs; the themes of the old layers.
+- Cost, worst case, faces (full / half detail / fifth): Transmutation 1702 / 869 / 562, Modification 926 / 408 / 385, Mud 2294 / 934 / 811, Nail 1531 / 859 / 719, Shakudo 697 / 422 / 367. Limit 2600 and 1000 in a crowd. No picture added.
+- Previews: `previews/slice22_{transmutation,modification,mud,nail,shakudo}.jpg`. To hook up: as slice 21; ROSE and SAND choose the look of Transmutation.
+
+## Slice 23: groups 2 and 3 IN THE MOD (2026-12-26)
+
+Owner, after the old / new sheets and films of slices 21 and 22 (typed): "Put all ten in".
+
+- **NEW, on:** Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail and Shakudo Magic as flowing magic: attack, area and impact (rows in `FlowTrios`, the ten layers ask `FlowDraw` first).
+- **NEW, not in the films shown to the owner:** `NailFlow.armour` (Nail Mail: nails that hang round the body like scales) and `ShakudoFlow.armour` (Shakudo Plate Armor: plates with gold in them under a golden collar), because the
+  approved impacts would have dropped a hammer or a slab on the caster. Preview `previews/slice23_armour.jpg`.
+- **REPLACED on screen (`visual.flowingMagic` off = back at once, the old code is untouched):** `<MAGIC>_FX1`, `_FX2`, `_FX3` of the ten, in the colours of their grimoire (and Rades's grey, the gold of the Shakudo constructs), or without a colour.
+- **KEPT:** damage, cost, range, cooldowns, hit times. The same shapes in other colours (Zepar's violet, howls and horns of relics and skills) keep the old look.
+- **Changed on the server (looks only):** a lingering field of the ten sends its area once for its whole time in its true radius (`SolidSpells.stands`, `wide`). A binding spell that shows an area puts it on the one it binds, not on its caster
+  (`ElementBook.bind`; Imprint of Ideals, Shakudo's shackle).
+- **On the ground:** the impacts of Soul, Soul Corpse, Mud, Nail and Shakudo look for the floor (at most two blocks down) and stand on it. An impact worn on a body is drawn at body size. The small flash the first five wear at every cast is a small impact now.
+- **Cost, worst case, faces (first of a kind / the next ones / the rest):** Memory 472 / 394 / 375, Soul 1935 / 872 / 855, Soul Corpse 1543 / 712 / 703, Song 2166 / 876 / 740, Sound 1529 / 699 / 580, Transmutation 1702 / 869 / 562,
+  Modification 926 / 408 / 385, Mud 2417 / 878 / 811, Nail 1558 / 858 / 741, Shakudo 697 / 422 / 367. Hard cap 2600 per effect. Fewer packets than before, no entity, no picture added.
+- **Admin:** `/anime_multiverse grimoire show <player> <magic> <page>`; `/anime_multiverse vfx <memory_fx2 .. shakudo_fx3> [power]`.
+- **Tests:** `FlowSpellsTest` (it found a broken corner in Soul Corpse's first moment: a direction of length zero, fixed in `FlowParts.axes`). Game pictures: `[clientshot] [shot-trio]`.
+- **Not checked:** movement, sound and feel, shader packs, several players at once.
+
+## Slice 24: the effects of all magics, group 4 (Scale, Spike, Gravity, Slash, Spatial), IN THE MOD (2026-12-27)
+
+Owner, after the old / new sheets and the film (typed), to "Should the five new looks of group 4 go into the mod?": "Yes, and keep working".
+
+- **NEW, on:** `ScaleFlow`, `SpikeFlow`, `GravityFlow`, `SlashFlow`, `SpatialFlow` (rows in `FlowTrios`, the five layers ask `FlowDraw` first) and `FlowSolids.rock` (a torn piece of rock instead of a cube).
+  Scale: a dragon's tail of overlapping scales, a hide that grows over the ground and bristles in waves, a coat of scales that is shed. Spike: spikes that burst out of spikes, a garden that stabs up, a crown. Gravity: a black ball that
+  bends light and drags stones in, rings of weight that come down on the field, everything drawn to one point and then pressed flat. Slash: curved blades with a ridge and a white edge, whirling blades that cut the ground, a flurry of
+  cuts that opens all at once. Spatial: gates with a night sky in them, a tear that runs from gate to gate, splinters of space.
+- **NEW, not in the film shown to the owner:** `ScaleFlow.armour` (Scale Mail: four rows of overlapping scales on the body) and `SpikeFlow.armour` (Spike Armor: three closed bands of stone with spikes). Before, both spells showed the impact on
+  their wearer. Preview `previews/slice24_armour.jpg`.
+- **REPLACED on screen (`visual.flowingMagic` off = back at once, the old code is untouched):** `<MAGIC>_FX1`, `_FX2`, `_FX3` of the five, in the colours of their grimoire or without a colour.
+- **KEPT:** damage, cost, range, cooldowns, hit times. The same shapes in other colours (the slashes of Zarick, Zuta, the Examiner and Sinbad, the teal and black gates of the Golden Dawn) keep the old look, and so do the older named shapes
+  (`SLASH_WAVE`, `SPATIAL_RIFT`, `GRAVITY_WELL`, `GRAVITY_LANES`, `GRAVITY_IMPACT`, ...).
+- **Changed on the server (looks only):** a nova, and the hit of a bolt, that show an AREA of a flowing magic (Razor Flurry, Weightless Burst, Archangel Shootdown) now send its true radius; before, a third of it.
+- **On the ground:** the impacts of Spike and Gravity look for the floor (at most two blocks down). An area opened at chest height by a bolt stands on the ground under it.
+- **Cost, worst case, faces (first of a kind / the next ones / the rest):** Scale 1943 / 878 / 295, Spike 2173 / 1215 / 961, Gravity 1369 / 743 / 538, Slash 835 / 418 / 385, Spatial 1553 / 839 / 601. Hard cap 2600 per effect. No packet, entity or
+  picture added.
+- **Admin:** `/anime_multiverse grimoire show <player> <magic> <page>`; `/anime_multiverse vfx <scale_fx2 .. spatial_fx3> [power]`.
+- **Tests:** `FlowSpellsTest`. Game pictures: `[clientshot] [shot-trio]`, with `[trio:scale|spike]` only the takes that have one of the words.
+- **Not checked:** movement, sound and feel, shader packs, several players at once.
+
+## Slice 23b: groups 2 and 3 seen in the game, repairs
+
+- FIXED: Nail and Shakudo sent their ATTACK at every cast in place of a magic circle, standing still from the caster's feet to the eyes: with solid nails and lances the caster looked into one. `ElementBook.castCircle` now sends it worn (Scale, Spike
+  and Hair too: their older looks now move with the caster), and the client opens a small ring of nails / slabs round the feet (`FlowTrios.ringed`).
+- FIXED: any face of a flowing magic closer than 1.7 blocks to the eye fades, gone at 0.7 (`FlowTrios.near`): the puppeteer's cross, the film and the lances no longer fill the caster's view. Others see them as before.
+- NEW: Soul Bind shows the ring of souls on its target for the 60 ticks it drains it (`SOUL_FX2`, one more packet a cast); before, there was only a short flight of souls at each of its three pulses. The spell takes enemies only, so the pictures use a husk.
+- NOT done: `SONG_RING` and `SONG_NOTES` (Harmony) and other older named shapes keep the old flat look; they come with the older named shapes. A volley of nails plays the hammer at every nail that hits, as the old look did.
+- Cost: the distance test only, no allocation; the ring uses a fifth of the detail. Damage, costs, times unchanged.
+
+## Slice 24b: group 4 seen in the game, repairs (2026-12-27)
+
+- FIXED: magic circles on the ground were torn into strips where they lie on the grass (z-fighting; seen under the caster of Dimensional Armour and Death Scythe). `VfxVertexBuffer.flush` now draws every see-through effect with vanilla's own decal
+  offset (`polygonOffset(-1, -10)`), so all flat circles of the mod profit. Firm bodies are drawn as before.
+- FIXED: Unopening Red Room was not red: its cube had the violet of the book. It is sent in red now (`WikiSpells.redRoom`); the other senders of `SPACE_CUBE` keep their colours. The first game picture showed that the colour alone was
+  not enough: `ArcaneSpellLayer2.cube` now gives the red one full walls of red glass and red beams (18 faces more).
+- FIXED: the splash of Mud lay in the ground at its end and was torn the same way (`FlowWet.crown` lifts it a little; Blood uses it too).
+- OPEN, needs the owner: the Red Room shows two sets of gates (the four golden gates it always had, and the gates of the new area). Spike Lance and Scale Dragon Tail are so large that they cover part of the caster's own view.
+- Cost: no packet, no face more.
+
+## Slice 25: the effects of all magics, group 5 (Ash, Barrier, Beast, Blood, Bone), DRAFTS, NOT SWITCHED ON (2026-12-27)
+
+- **NEW, drawn, no caller yet:** `AshFlow`, `BarrierFlow`, `BeastFlow`, `BloodFlow`, `BoneFlow`; old next to new: `previews/slice25_*.jpg`.
+  Ash: a coal that drags billows of ash and smothers its target, a burnt field with embers in its cracks and charred trees, branches that close like a trap. Barrier: frames that line up like a barrel for a ram of light, a dome of thick
+  hexagonal panes that flies together, panes that snap shut round the body and burst. Beast: a head with jaws, fangs and a mane of beast-fire, fangs out of the ground with three beasts running their rounds, a paw that tears and a roar.
+  Blood: a jet with a hardened point that turns into thorns, the Blood Cage (a red cell on ropes over a pool), a cell that bursts into hooked whips. Bone: three arms of bone twisted into one lance, a cage of ribs, arms with claws to all sides.
+- **Shared:** the wet body of Mud moved from `MudFlow` to `FlowWet`, Blood uses it too; Mud looks the same.
+- **Cost, faces (first / next / rest):** Ash 2148 / 827 / 527, Barrier 936 / 724 / 306, Beast 2023 / 1295 / 977, Blood 2220 / 1000 / 898, Bone 2297 / 947 / 497. Hard cap 2600.
+- **After the yes:** rows 20 to 24 in `FlowTrios`, the five layers, own colours only (Vanica, Zenon, Vetto and the relics decide by colour), worn uses (Ash circle, Barrier Armour, Rhino Shield), the ground under Ash and Bone, `TrioShots`.
+
+## Slice 26: the effects of all magics, group 6 (Air, Black Oil, Body, Briar, Bronze), DRAFTS, NOT SWITCHED ON (2026-12-27)
+
+- **NEW, drawn, no caller yet:** `AirFlow`, `BlackOilFlow`, `BodyFlow`, `BriarFlow`, `BronzeFlow`; old next to new: `previews/slice26_*.jpg`.
+  Air: a pressed bullet with bow waves, a clear dome with scarves of wind, a ball that bursts into curls. Black Oil: a magenta drop bound in tar, a pool with a rim of tar and floating candle flames, pillars of tar. Body: a fist on an arm of
+  muscle, a beating cable of muscle with heat and steam, fists to all sides. Briar: a braided thorn whip with a blue rose that winds round the target, a hedge of looping briars, the Corpse-Hunting Briar Tree. Bronze: the spiked cannonball,
+  shields out of molten seams with three running lizards, the shooting star with wings of bronze feathers.
+- **Cost, faces (first / next / rest):** Air 1776 / 546 / 470, Black Oil 2124 / 814 / 765, Body 2220 / 788 / 759, Briar 2203 / 528 / 522, Bronze 1688 / 683 / 628. Hard cap 2600. No entities, no packets, no new files in the jar but the classes.
+- **After the yes:** rows in `FlowTrios`, the five layers, own colours only, worn uses (`AirBook.castCircle`, the air armour, `BlackOilArts`, `BronzeArts`), the ground under Black Oil, Body and Briar, `TrioShots`.
+- **Repair (in the mod):** the puddle that is left of Mud's splash still flickered in the game: the splash's two skins came to lie at the same height. They keep a small gap now (`FlowWet.crown`). The Red Room was seen in the game: walls of red glass, clearly red.

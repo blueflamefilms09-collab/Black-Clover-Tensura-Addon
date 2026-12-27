@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/say_the_word",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.ofa.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.ofa.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_one_for_all": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "one_for_all"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_one_for_all"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

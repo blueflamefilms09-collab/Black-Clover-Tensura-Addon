@@ -95,7 +95,7 @@ final class TimeFlow {
     /** As TIME_CLOCK: the great face opens, its hands sweep back, gold light rains from it, a thin gold line on the ground marks how far it reaches. New: the dial is written hour by hour, solid hands with a fan of light behind them, glints that run down the threads. */
     static void clock(MagicMesh m, float t, float dur, float big, float high) {
         if (t < 0 || t >= dur) return;
-        float end = smooth((t - dur + 15) / 15), left = 1 - end, open = ease(t / 20), r = Math.max(0.05f, big * open), min = 26 - t * 0.3056f, hor = 2.1f - t * 0.0255f, seen = smooth((t - 2) / 6) * left;
+        float end = smooth((t - dur + 15) / 15), left = 1 - end, open = ease(t / 20), r = Math.max(0.05f, big * open), back = t < 16 ? 0.35f * t : t < 28 ? 5.6f : 5.6f + 1.5f * (t - 28), min = 26 - back * 0.3056f, hor = 2.1f - back * 0.0255f, seen = smooth((t - 2) / 6) * left;
         for (int i = 0; i < 4; i++) m.ring(0, Math.max(0.01f, r * (i == 0 ? 0 : i == 1 ? 0.60f : i == 2 ? 0.93f : 1)), alpha(i < 2 ? 0xFF7C7EE8 : 0xFF9C9CF5, left * (i < 2 ? 0.74f : 0.84f))); plain(m, false, 0, high + 0.12f, 0, 0, -1, 0, 48, EVEN);
         m.sign(SOFT, true, 0, high + 0.2f, 0, 0, -1, 0, r * 1.5f, 0, alpha(0xFF9C9CF5, 0.35f * left));
         m.sigil(SIGIL_CLOCK, 0, high, 0, 0, -1, 0, r, 0, 0, clamp(t / 13), 0, alpha(PEARL, left), 0);
@@ -104,21 +104,31 @@ final class TimeFlow {
         for (int i = 0; i < 12; i++) { float d = Math.abs(((min - i) % 12 + 18) % 12 - 6), on = Math.max(clamp(1 - Math.abs(t - 2 - i) / 4), clamp(1 - d / 0.8f) * 0.7f) * left; if (on < 0.04f) continue; hour(i); m.sprite(SOFT, true, D[0] * r * 0.84f, high - 0.12f, D[2] * r * 0.84f, big * 0.15f, 0, alpha(ICE, 0.7f * on)); }
         fan(m, r * 0.63f, min, 2.4f, high - 0.16f, seen, -1);
         hand(m, false, 0, high - 0.30f, 0, 0, -1, 0, min, r * 0.64f, STEEL, PEARL, seen, 0.35f * seen); hand(m, true, 0, high - 0.22f, 0, 0, -1, 0, hor, r * 0.42f, STEEL, PEARL, seen, 0.25f * seen);
-        rain(m, t, r, high, left);
+        blades(m, t, big, high, left); if (t > 14 && t < 26) m.light(0, high - 0.4f, 0, r * 0.7f * clamp(1 - Math.abs(t - 16) / 9), ICE, 0.7f * clamp(1 - Math.abs(t - 16) / 9));
         m.ring(0, big * 0.98f, alpha(AMBER, 0)); m.ring(0, big * 0.99f, alpha(GOLD, 0.8f * open * left)); m.ring(0, big * 1.003f, alpha(AMBER, 0)); plain(m, true, 0, 0.06f, 0, 0, 1, 0, 64, EVEN);
     }
 
-    /** The curtains of gold light of now, every line its own thread that flickers; glints run down them. */
-    private static void rain(MagicMesh m, float t, float r, float high, float left) {
-        for (int i = 0, n = m.some(36, 14); i < n; i++) {
-            float a = i * 2.39996f + 0.7f, d = (float) Math.sqrt((i + 0.5f) / n) * r * 0.9f, show = ease((t - 6 - 10 * rnd(i, 31)) / 10), on = left * (0.55f + 0.45f * sin(t * 0.9f + i * 1.9f)); if (show <= 0) continue;
-            float cx = cos(a) * d, cz = sin(a) * d, wide = 0.75f + 0.5f * rnd(i, 32), l = Math.max(0.1f, len(m.eye(0), 0, m.eye(2))), ax = m.eye(2) / l, az = -m.eye(0) / l;
-            for (int k = 0, q = m.some(6, 3); k < q; k++) {
-                float u = ((k + 0.5f) / q - 0.5f + 0.10f * (rnd(i * 7 + k, 33) - 0.5f)) * 2 * wide, x = cx + ax * u, z = cz + az * u, fall = high * show * (0.90f + 0.10f * rnd(i * 7 + k, 34)), w = 0.060f + 0.050f * rnd(i * 7 + k, 35), glow = on * (0.7f + 0.3f * rnd(i * 7 + k, 36));
-                m.point(x, high - 0.1f, z, w, alpha(0xFFFFD25A, glow)); m.point(x, high - fall * 0.75f, z, w, alpha(0xFFFFC23C, 0.9f * glow)); m.point(x, Math.max(0.05f, high - fall), z, w * 0.8f, alpha(GOLD, 0.35f * glow)); m.ribbon(SOFT, true, 0, 0.5f); if (k == 0) { m.point(cx, high - 0.1f, cz, wide * 1.1f, alpha(GOLD, 0)); m.point(cx, high - 0.35f * fall, cz, wide * 1.1f, alpha(GOLD, 0.30f * on)); m.point(cx, Math.max(0.05f, high - fall), cz, wide * 1.1f, alpha(GOLD, 0.16f * on)); m.ribbon(SOFT, true, 0, 0.5f); }
-                if (k % 3 == 0 && show > 0.95f) { float g = frac(t * 0.035f + rnd(i * 7 + k, 37)), y = high - fall * g; m.streak(SPARK, true, x, y, z, 0, -0.9f, 0, 0.09f, alpha(GOLD, 0), alpha(WHITE, on * smooth(g * 8) * smooth((1 - g) * 5))); }
-            }
+    /** What the spell undoes, as in the anime (Licht's Arrows of Judgment): swords of light rain down, stop dead in the air when the hands stop, then fly back up into the clock and are gone as the hands run backwards. */
+    private static void blades(MagicMesh m, float t, float r, float high, float left) {
+        for (int i = 0, n = m.some(64, 24); i < n; i++) {
+            float a = i * 2.39996f + 0.7f, d = (float) Math.sqrt((i + 0.5f) / n) * r * 0.9f, stop = Math.max(1.2f, high * (0.16f + 0.66f * rnd(i, 41))), late = 5 * rnd(i, 42), size = 1.45f + 0.5f * rnd(i, 43), y, v;
+            float land = 16, up = 28 + 14 * rnd(i, 44);
+            if (t < land) { float f = clamp((t - late) / (land - late)); if (f <= 0) continue; y = mix(high + 7, stop, 1 - (1 - f) * (1 - f * 0.4f)); v = -(1 - f); }
+            else if (t < up) { y = stop + 0.03f * sin(t * 2.3f + i); v = 0; }
+            else { float f = t - up; y = stop + 0.012f * f * f * (1 + 0.6f * rnd(i, 45)); v = clamp(f / 14); }
+            float on = left * clamp((high - 0.2f - y) / 1.6f + (t < land ? 1 : 0)) * smooth((t - late) / 3); if (on <= 0.02f) continue;
+            blade(m, cos(a) * d, y, sin(a) * d, i * 1.3f, size, on);
+            if (Math.abs(v) > 0.04f) m.streak(SOFT, true, cos(a) * d, y + (v < 0 ? 0.9f * size : -0.1f), sin(a) * d, 0, v < 0 ? 4.5f * -v : -3.0f * v, 0, 0.07f * size, alpha(0xFFFFD25A, 0.85f * on), alpha(GOLD, 0));
+            else if (t < 26) m.halo(cos(a) * d, y + 0.3f, sin(a) * d, 0.1f, 0.55f * size, alpha(ICE, 0.55f * on * clamp(1 - (t - land) / 8)));
         }
+    }
+    /** One sword of light, point down: a four-sided blade with a bright edge, a cross guard and a grip. */
+    private static void blade(MagicMesh m, float x, float y, float z, float turn, float s, float on) {
+        float c = cos(turn), e = sin(turn);
+        for (int row = 0; row < 3; row++) for (int k = 0; k < 5; k++) { float w = (row == 2 ? 0.004f : row == 1 ? 0.060f : 0.068f) * s, u = k % 4 == 0 ? w : k == 2 ? -w : 0, v = k == 1 ? w * 0.42f : k == 3 ? -w * 0.42f : 0; m.node(x + c * u - e * v, y + (row == 0 ? 0.55f : row == 1 ? -0.55f : -0.80f) * s, z + e * u + c * v, 0.4f, 0.4f, alpha(k % 2 == 0 ? 0xFFFFFBE0 : 0xFFFFC84A, on)); }
+        m.net(MOON, false, 5);
+        for (int q = 0; q < 3; q++) { float gx = q == 1 ? -e : c, gz = q == 1 ? c : e, w = q == 2 ? 0.032f * s : 0.24f * s, lo = q == 2 ? 0.58f : 0.53f, hi = q == 2 ? 0.88f : 0.61f; if (q == 1) w = 0.05f * s; for (int k = 0; k < 4; k++) m.node(x + gx * (k < 2 ? -w : w), y + (k % 2 == 0 ? lo : hi) * s, z + gz * (k < 2 ? -w : w), 0.4f, 0.4f, alpha(q == 2 ? 0xFFFFD25A : 0xFFFFF3B8, on)); m.net(MOON, false, 2); }
+        m.streak(SOFT, true, x, y + 0.6f * s, z, 0, -1.4f * s, 0, 0.24f * s, alpha(0xFFFFC23C, 0.60f * on), alpha(0xFFFFC23C, 0.35f * on));
     }
 
     // ------------------------------------------------------------------ Time Reversal, Time Acceleration
@@ -131,16 +141,17 @@ final class TimeFlow {
         for (int i = 0, n = m.some(18, 6); i < n; i++) { float q = frac(t * (0.030f + 0.015f * rnd(i, 1)) + rnd(i, 2)), o = 1 - q, a = i * 2.4f + 1.1f * q, d = r * (0.15f + 1.0f * o), on = smooth(q * 5) * smooth(o * 5) * left; m.streak(SPARK, true, cos(a) * d, 0.25f + 1.3f * rnd(i, 3), sin(a) * d, cos(a) * 0.22f, 0, sin(a) * 0.22f, 0.05f, alpha(WHITE, on), alpha(BLUE, 0.3f * on)); }
     }
 
-    /** As TIME_ACCEL: the dial with racing hands and two ribbons that whirl forward. New: at the feet instead of through the waist, a few speed lines on the ribbons' circles. */
-    static void accel(MagicMesh m, float t, float dur, float r) {
+    /** Time Acceleration as the owner asked for it: nothing but the ribbon of numerals, close to the body, spinning faster and faster. {@code arms}: one winds round each arm instead of one round the chest. */
+    static void accel(MagicMesh m, float t, float dur, boolean arms) {
         if (t < 0 || t >= dur) return;
-        float left = 1 - smooth((t - dur + 10) / 10), open = ease(t / 5), at = 2 + t * 1.05f;
-        dial(m, t, r * open, left, at, 4 + t * 0.0875f, -3.4f);
-        for (int k = 0; k < 2; k++) {
-            float y = 0.45f + k, w = k == 0 ? 0.12f : -0.12f, q = r * (0.85f - 0.1f * k) * open; belt(m, t, y, w, q, 0.11f * r, 1, 0.06f + 0.03f * k, left);
-            axes(sin(w), cos(w), 0);
-            for (int s = 0, n = m.some(4, 2); s < n; s++) { float a0 = -t * (0.42f + 0.1f * k) + s * TAU / n, d = q * 1.10f, up = (rnd(s + 9 * k, 2) - 0.5f) * 0.24f; for (int i = 0; i <= 8; i++) { float f = i / 8f, g = a0 + 1.0f * f, c = cos(g) * d, e = sin(g) * d; m.point(F[3] * c + F[6] * e + F[0] * up, y + F[4] * c + F[7] * e + F[1] * up, F[5] * c + F[8] * e + F[2] * up, 0.018f * (1 - 0.7f * f), alpha(blend(WHITE, BLUE, f), 0.85f * left * open * (1 - f))); } m.ribbon(SOFT, true, 0, 0.5f); }
-        }
+        float left = 1 - smooth((t - dur + 8) / 8), on = Math.max(0.03f, smooth(t / 6) * smooth(left * 1.2f)), u = Math.min(t, 45), turn = t * 0.16f + 0.0065f * u * u + (t - u) * 0.013f * u;   // faster and faster, then steady: the boost lasts up to 220 ticks
+        if (!arms) { float w = 0.13f; numerals(m, 0, 1.10f, 0, sin(w), cos(w), 0.05f, 0.64f, 0.64f, 0, -turn, on, 0.085f, 44, 0, smooth(left * 4), 0); streaks(m, 0, 1.10f, 0, sin(w), cos(w), 0.05f, 0.70f, 0.10f, turn * 1.25f, 3, left * on); return; }
+        for (int k = -1; k <= 1; k += 2) { float x = k * 0.375f; numerals(m, x, 0.84f, 0, 0, 1, 0, 0.215f, 0.215f, 0.215f, -turn * 1.5f * k, 2.2f * on, 0.066f, 26, 0, smooth(left * 4), 0); streaks(m, x, 1.08f, 0, 0, 1, 0, 0.26f, 0.22f, turn * 1.9f, 2, left * on); }
+    }
+    /** Thin speed lines that race along with a ribbon. */
+    private static void streaks(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, float spread, float turn, int n, float on) {
+        axes(nx, ny, nz);
+        for (int s = 0; s < n; s++) { float up = (rnd(s + 3, 2) * 2 - 1) * spread; for (int i = 0; i <= 8; i++) { float f = i / 8f, g = -turn + s * TAU / n + 1.1f * f, c = cos(g) * r, e = sin(g) * r; m.point(x + F[3] * c + F[6] * e + F[0] * up, y + F[4] * c + F[7] * e + F[1] * up, z + F[5] * c + F[8] * e + F[2] * up, 0.013f * (1 - 0.7f * f), alpha(blend(WHITE, BLUE, f), 0.9f * on * (1 - f))); } m.ribbon(SOFT, true, 0, 0.5f); }
     }
 
     /** A level ribbon round the caster; it runs out in the first ticks. */

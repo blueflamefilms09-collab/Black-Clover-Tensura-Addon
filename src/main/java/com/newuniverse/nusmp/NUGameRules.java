@@ -18,12 +18,12 @@ import net.minecraft.world.level.Level;
 public final class NUGameRules {
     private NUGameRules() {}
 
-    public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST,
+    public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST, OFA_POSES, HCHH_ICE_BLOCKS, HCHH_HEAT_PENALTY,
             FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER, THREAT_MATCH, EARNED_STAIRS, FOLLOWER_TREES, DUNGEON_NO_FLIGHT, BLACK_CAT_FAST_EVOLVE;
-    public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT, OVERSTAY_MINUTES, FLOOR_RENEW_MINUTES;
+    public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, HCHH_MAX_ICE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT, OVERSTAY_MINUTES, FLOOR_RENEW_MINUTES;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
 
-    private static GameRules.Key<GameRules.BooleanValue> OWN_RINGS;
+    private static GameRules.Key<GameRules.BooleanValue> OWN_RINGS, OFA_ONE_HOLDER;
     private static final java.util.Map<net.minecraft.resources.ResourceLocation, GameRules.Key<GameRules.BooleanValue>> SKILL_SWITCHES = new java.util.LinkedHashMap<>();
 
     /** "sword_saint" -> "animeMultiverseUseSwordSaint". */
@@ -46,6 +46,9 @@ public final class NUGameRules {
     public static java.util.Collection<GameRules.Key<GameRules.BooleanValue>> skillSwitches() { return SKILL_SWITCHES.values(); }
 
     public static boolean followerTrees(Level l) { return rule(l, FOLLOWER_TREES, true); }
+    /** True (default): only one player holds One For All at a time. */
+    public static boolean ofaOneHolder(Level l) { return rule(l, OFA_ONE_HOLDER, true); }
+
     public static boolean ownRings(Level l) { return rule(l, OWN_RINGS, false); }
 
     public static void init() {
@@ -73,6 +76,11 @@ public final class NUGameRules {
         PVP_HIT_CAP_PERCENT = GameRules.register("animeMultiversePvpHitCapPercent", c, GameRules.IntegerValue.create(PVP_CAP_DEFAULT));
         SPELL_DAMAGE_PERCENT = GameRules.register("animeMultiverseSpellDamagePercent", c, GameRules.IntegerValue.create(DAMAGE_DEFAULT));
         SPELL_COOLDOWN_PERCENT = GameRules.register("animeMultiverseSpellCooldownPercent", c, GameRules.IntegerValue.create(COOLDOWN_DEFAULT));
+        OFA_ONE_HOLDER = GameRules.register("animeMultiverseOneForAllOneHolder", c, GameRules.BooleanValue.create(true));
+        OFA_POSES = GameRules.register("animeMultiverseOneForAllPoses", c, GameRules.BooleanValue.create(true));   // false = no body moves, as before
+        HCHH_ICE_BLOCKS = GameRules.register("animeMultiverseHchhIceBlocks", c, GameRules.BooleanValue.create(true));   // false = Half-Cold Half-Hot places no real ice
+        HCHH_HEAT_PENALTY = GameRules.register("animeMultiverseHchhHeatPenalty", c, GameRules.BooleanValue.create(true));   // false = no effects in the cold and hot zones
+        HCHH_MAX_ICE = GameRules.register("animeMultiverseHchhMaxIce", c, GameRules.IntegerValue.create(2000));   // real ice blocks on the whole server
         NEW_ORDER = GameRules.register("animeMultiverseNewOrder", c, GameRules.BooleanValue.create(true));   // New Order / Themis: false = the skills do nothing (the server setting newOrder must be on too)
         THREAT_MATCH = GameRules.register("animeMultiverseThreatMatch", c, GameRules.BooleanValue.create(true));   // 7.27.0: false = dungeon monsters are the same for every player (the server setting threatMatch.enabled must be on too)
         EARNED_STAIRS = GameRules.register("animeMultiverseEarnedStairs", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = dungeon stairs are never sealed (the server setting noSkipping.earnedStairs must be on too)

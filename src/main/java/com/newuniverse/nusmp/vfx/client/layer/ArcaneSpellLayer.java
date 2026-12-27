@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 import com.newuniverse.nusmp.vfx.RobloxMath;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
@@ -84,8 +85,13 @@ public class ArcaneSpellLayer extends AbstractVfxLayer {
         if (inst.shape == VfxShape.SPACE_PORTAL && SpatialPortalLayer.active()) SpatialPortalLayer.onTick(inst);
     }
 
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCost(distance) : Math.min(400, super.planCost(inst, distance)); }
+
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // Sealing Magic; visual.flowingMagic off = what follows
         switch (inst.shape) {
             case THREAD_WEB -> web(inst, ctx, buf);
             case THREAD_STRINGS -> strings(inst, ctx, buf);

@@ -1,5 +1,35 @@
 # Changelog
 
+## 7.60.0: twenty more magics as flowing 3D magic
+
+- **REPLACED (look only):** the attack, the area and the impact of twenty magics: Chain, Dark, Lightning, Mercury, Crystal, Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail, Shakudo, Scale, Spike, Gravity, Slash and Spatial.
+- **REPLACED (look only):** Crystal Armor, Nail Mail, Shakudo Plate Armor, Scale Mail and Spike Armor are worn on the body now. Lightning spells of the grimoire are blue instead of yellow. The Unopening Red Room has walls of red glass.
+- **KEPT:** damage, cost, range, cooldowns and hit times. The same shapes in the colours of other characters, weapons and relics keep their look. Client setting `visual.flowingMagic = false` (`anime_multiverse/grimoire-client.toml`) brings every old look back at once.
+- **FIXED:** magic circles on the ground are no longer torn by the grass (all see-through effects). An effect close to your own eyes fades instead of filling the screen.
+- **NEW, ADMIN:** `/anime_multiverse grimoire show <player> <magic> <page>` casts any page at once, without a grimoire, cost or cooldown (it is the real spell: it hits). `/anime_multiverse vfx <chain_fx1 .. spatial_fx3> [power]`.
+- **COST:** at most 2,600 faces for the first of a kind, less for the next ones and with the distance. No entity and no picture added; a lingering field sends its area once instead of at every pulse. Soul Bind sends one packet more per cast.
+- **NOT DONE:** older named shapes (Harmony's ring and notes and others) keep their flat look. Spike Lance and Scale Dragon Tail cover part of the caster's own view. The Red Room shows two sets of gates.
+
+## 7.59.0: One For All and Half-Cold Half-Hot
+
+- **NEW: One For All** (Unique): power from 5 to 100%, Full Cowl, the Smash chain, Air Force and kicks; the quirks open with mastery: Blackwhip (10%), Float (25%), Danger Sense (40%), Smokescreen (55%), Fa Jin (70%) and Gearshift (90%). Mastered, it evolves into **Plus Ultra** with Overdrive and the Deku Overlay. Its own screen (key O), a small display, body moves and advancements in the My Hero Academia tab.
+- **How to get it:** any boss drops the Strand of Hair at 1% while nobody holds the skill. One player holds it at a time (14 days without a login frees it). The holder hands it on with `/ofa pass <friend>` and `/ofa accept`, and keeps Last Embers.
+- **NEW: Half-Cold Half-Hot** (Unique, first part): Ice Path, Ice Wall, Frost Grip, Flame Stream, Flame Jet and Warmth, with a body heat bar between ice and fire. Real ice that melts again. Only an admin can give it so far.
+- **NEW:** neither skill can be copied, stolen, devoured, traded or wished for, and the shop does not sell them (config `guard.grimoireGuard`, the same as for grimoires and the Black Cat).
+- **REPLACED:** nothing. **KEPT:** everything else.
+- **ADMIN:** `/skilltest grant <player> one_for_all`, `/skilltest grant <player> half_cold_half_hot`, `/oneforall info|power|give`, `/shoto heat|info|melt`. Game rules `animeMultiverseUseOneForAll`, `animeMultiverseUseHalfColdHalfHot` (false = the skill does nothing), `animeMultiverseOneForAllOneHolder`, `animeMultiverseOneForAllPoses`, `animeMultiverseHchhIceBlocks`, `animeMultiverseHchhHeatPenalty`, `animeMultiverseHchhMaxIce` (2,000 blocks on the whole server).
+- **COST:** a press is one search and a few small packets; at most 20 smoke clouds and 2,000 ice blocks on the whole server.
+- **NOT DONE:** no own sounds yet for One For All; Blackwhip swing, the named Overdrive combos; for Half-Cold Half-Hot the passives, Heaven-Piercing Wall, Heatwave, Phosphor and a way for players to get it.
+
+## 7.58.0: Time Magic, Sealing Magic and three mixed spells as flowing 3D magic
+
+- **REPLACED (look only):** Chrono Stasis (a glass ball with a ribbon of numerals), Chrono Anastasis (the clock in the sky, swords of light that stop and fly back up), Time Reversal, Time Acceleration (ribbons of numerals on both arms, also in your own view), the Sealing chains (real 3D links and a padlock), the Sealing Barrier (three turning chains) and the Trinity Seal (a clear box that breaks like glass).
+- **REPLACED (look only):** the area of three mixed spells: Burning Starfall (Star + Flame), Watching Garden (Briar + Eye) and Heavy Front (Storm + Gravity).
+- **KEPT:** damage, cost, range and hit times. Time Magic in other colours (Merlin, Rhya, relics, weapons) keeps its look. Client setting `visual.flowingMagic = false` (`anime_multiverse/grimoire-client.toml`) brings every old look back at once.
+- **ADMIN:** `/anime_multiverse vfx <time_stasis|time_clock|time_rewind|time_accel|seal_chains|seal_trinity> [power]`; `/anime_multiverse grimoire mix <player> flame star`.
+- **COST:** nothing on the server and no new packet. At most 2,600 faces for the first of a kind, less for more of them and with the distance.
+- **NOT DONE:** real enemy projectiles still vanish at once under the clock; the attacks (not the areas) of the three mixed spells keep their old look.
+
 ## 7.57.1: Grimoires are their normal size again
 
 - **FIXED:** an open grimoire is twice as big again, the size grimoires had before the new books came in 7.44.0. This counts for your own view, for how others see your book, and for characters who hold one.
