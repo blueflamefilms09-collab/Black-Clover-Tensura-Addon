@@ -18,11 +18,13 @@ HOLD = {"vassal_book": (4, -24)}                                         # mesh 
 THIN = {"ackerman_twin_blades": (1.5, 3, 1), "brooch_pin": (1.6, 3, 1), "broodqueens_stinger": (1.8, 3, 1), "contingency_plan": (1.5, 3, 1), "dragon_force_twin_fangs": (1.3, 3, 1), "gate_scavengers_knife": (1.9, 3, 1),
         "genin_academy_kunai": (1.6, 3, .96), "primordial_hearth_blade": (1.4, 3, 1), "requiem_stand_arrow": (1.4, 2.6, 1), "the_stabshroom": (2.1, 3, 1), "thorn_princess_stiletto": (2.9, 3, 1), "vassal_projectile": (1.4, 3, 1)}
 LIKE = {"spirit_of_boreas": ("magic_emperors_black_halberd", 1.07)}         # a new kind of weapon: placed and held like that one, this many times as long
-FP = {"spirit_of_boreas": (0, 82.453, -40), "buster_sword": (-.003, 22, -32)}                              # held here in your own view, so the whole weapon head is on the screen
+FP = {"spirit_of_boreas": (0, 82.453, -40), "buster_sword": (-.003, 22, -32),
+      "doom_hammer": (17.06, -39.59, -17.06), "familia_smiths_mace": (0.0, 20.8, -9.89), "mjolnir": (19.52, 15.39, 0.0), "sage_forge_hammer": (39.72, 32.84, -39.72), "starsplitter_hammer": (108.76, 99.03, 0.0), "the_legacy": (56.22, 33.35, -28.13), "the_librarians_maul": (52.11, 39.08, -8.69), "time_hammer": (61.33, 16.64, -14.94), "vanguard_hammer": (24.2, 27.02, -14.61), "vassal_hammer": (37.24, 36.78, -27.93)}                              # held here in your own view, so the whole weapon head is on the screen
 RIG = {"vassal_chain": ("chain", 44, (0, 44)), "rems_morning_star": ("chain", 64, (0, 64)), "vassal_whip": ("lash", 46, None), "starlight_whip": ("lash", 46, None), "anheteps_sunscourge": ("lash", 46, None)}
 from swords_ref import R as REF                                          # remade after the anime
 from clover import R as CLOVER                                           # the Black Clover weapons after the anime (owner's yes, 2026-12-26)
-RS.update(REF); RS.update(CLOVER)
+from maces import R as MACES, LORE                                       # the ten hammers and maces, at their lore sizes (owner's yes, 2026-12-27)
+RS.update(REF); RS.update(CLOVER); RS.update(MACES)
 RS.pop("valkyrie_drill_lance", None)                                     # keeps its original look: the owner's word
 #            made in Blender (tools/blender/relic_redo.py) or repaired (clover_fix.py) and put in by port_blender.py
 BLENDER = {"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "zogratis_hourglass", "elsdocia", "elsdocia_legacy"}
@@ -109,6 +111,7 @@ def arrow(w):
 
 def port(i):
     old = V.load(mesh_of(LIKE.get(i, (i,))[0])[0]); cls = classes[i]; w, L, held = recipe(i); ly, P, _, _ = old["quads"]; ys = P[ly == 0][..., 1]; f = np.ptp(ys) / L
+    if i in LORE: f = LORE[i] / old["place"][3] / V.gl.read_display(A.display(i), "thirdperson_righthand")[2] / L
     grip = np.array(V.grip_of(old, cls), float); px = (grip[1] - ys.min()) / np.ptp(ys) * L
     if held: px = min((min(max(px, a + (b - a) * .3), b - (b - a) * .3) for a, b in held), key=lambda v: abs(v - px))      # the hand stays on the new handle
     spun = {n for a, b, *_ in getattr(w, "spins", []) for n in range(a, b)}; solid = np.array([v[1] for n, q in enumerate(w.q) if q[1] == 0 and n not in spun for v in q[3]])

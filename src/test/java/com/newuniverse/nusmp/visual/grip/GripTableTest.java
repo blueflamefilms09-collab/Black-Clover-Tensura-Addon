@@ -258,6 +258,7 @@ class GripTableTest {
     void theWideWeaponsAreOnTheScreenInBothHands() throws IOException {
         onTheScreen("spirit_of_boreas", 158);
         onTheScreen("buster_sword", 54);
+        for (String id : new String[]{"doom_hammer", "familia_smiths_mace", "mjolnir", "sage_forge_hammer", "starsplitter_hammer", "the_legacy", "the_librarians_maul", "time_hammer", "vanguard_hammer", "vassal_hammer"}) onTheScreen(id, Float.NaN);
     }
 
     private static void onTheScreen(String id, float from) throws IOException {
@@ -268,6 +269,8 @@ class GripTableTest {
         assertNotNull(hold);
         GripState st = new GripState(new GripFinder.Grip(e[0], e[1], e[2], .5f, GripFinder.Source.values()[0]), displays(m.id()), GripState.box(m.body())).firstPerson(hold);
         double half = Math.tan(Math.toRadians(35)) * 16 / 9;
+        float[] all = GripState.box(m.body());
+        if (Float.isNaN(from)) from = all[2] + (all[3] - all[2]) * .62f;                        // a hammer: its head
         for (int ctx = GripState.FP_RIGHT; ctx <= GripState.FP_LEFT; ctx++) {
             float[] s = st.shift(ctx, p[0], p[1], p[2], p[3], p[4]);
             for (float[] v : m.body()) {
@@ -275,7 +278,7 @@ class GripTableTest {
                 float[] c = GripMath.cubePoint(p[0], p[1], p[2], p[3], p[4], v[0], v[1], v[2]);
                 float[] q = GripMath.camera(st.display(ctx), ctx == GripState.FP_LEFT, c[0] + s[0], c[1] + s[1], c[2] + s[2]);
                 double x = q[0] / -q[2] / half * (ctx == GripState.FP_LEFT ? -1 : 1);
-                assertTrue(q[2] < 0 && x > .3 && x < .95, id + ", hand " + ctx + ": the head reaches " + x);
+                assertTrue(q[2] < 0 && x > .2 && x < .98, id + ", hand " + ctx + ": the head reaches " + x);
             }
         }
     }

@@ -99,6 +99,7 @@ def doom_hammer():
     for x in (-10, 10):
         for y in (94, 118): w.relief(12.5, [[(x - 1.2, y), (x + 1.2, y)]], 2.4, "8A8498", h=1)
     w.tube("y", 0, 120.5, 124, 6, 4.6, L_); w.tube("y", 0, 124, 140, 3.2, .3, "D8481A", "steel", "spike", 90)
+    w.q = [(*q[:3], [np.array(v) * (-1, 1, -1) for v in q[3]], *q[4:]) for q in w.q]      # owner: the flat face strikes, the claw points back
     return w, 140
 
 
@@ -261,7 +262,7 @@ def vassal_hammer():
 
 
 R = dict(doom_hammer=doom_hammer, familia_smiths_mace=familia_smiths_mace, mjolnir=mjolnir, sage_forge_hammer=sage_forge_hammer, starsplitter_hammer=starsplitter_hammer, the_legacy=the_legacy, the_librarians_maul=the_librarians_maul, time_hammer=time_hammer, vanguard_hammer=vanguard_hammer, vassal_hammer=vassal_hammer)
-# length in the hand, in blocks (a player is 1.8): a real one-handed mace is about 0.55 m and a war hammer 1.2 to 1.5 m; drawn a little bigger, as Minecraft's own swords are. A proposal until the owner says yes
+# length in the hand, in blocks (a player is 1.8): a real one-handed mace is about 0.55 m and a war hammer 1.2 to 1.5 m; drawn a little bigger, as Minecraft's own swords are. The owner's yes: 2026-12-27
 LORE = dict(doom_hammer=1.6, familia_smiths_mace=1.1, mjolnir=1.0, sage_forge_hammer=1.6, starsplitter_hammer=2.4, the_legacy=1.9, the_librarians_maul=1.7, time_hammer=1.6, vanguard_hammer=1.5, vassal_hammer=1.5)
 NUMBER = dict(zip(R, (155, 157, 161, 162, 163, 164, 165, 166, 167, 168)))
 
