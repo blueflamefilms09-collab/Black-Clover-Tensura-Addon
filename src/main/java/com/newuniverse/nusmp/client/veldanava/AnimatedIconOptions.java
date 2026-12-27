@@ -16,7 +16,7 @@ public final class AnimatedIconOptions {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("icons");
-        STYLE = b.comment("How the Ultimate skill icons (Sandalphon, Israfil, Jibril, Solomon, Hercules) are drawn: ANIMATED = the animated icons, STILL = the new art as one still frame, CLASSIC = the old 32 px sprites.")
+        STYLE = b.comment("How the Ultimate skill icons (Sandalphon, Israfil, Jibril, Solomon, Hercules) are drawn: ANIMATED = the animated icons, STILL = the new art as one still frame, CLASSIC = the old sprites (also the old Creator of Avatars and God of Avatars icons).")
                 .defineEnum("ultimateStyle", Style.ANIMATED);
         b.pop();
         SPEC = b.build();

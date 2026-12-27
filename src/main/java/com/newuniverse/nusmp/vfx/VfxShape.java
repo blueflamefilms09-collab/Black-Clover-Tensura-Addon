@@ -627,7 +627,9 @@ public enum VfxShape {
     SEAL_STAR, SEAL_WARD, SEAL_ORB, SEAL_BOX,
     // ---- Sand, Mist, Magma, Explosion and Storm Magic, appended after SEAL_BOX, drawn by vfx.client.layer.ElementFlowLayer: attack (from -> to), area (power = radius), impact, for each. ElementFlow picks them for the
     // shapes these books borrowed and keeps the borrowed one in the seed for visual.flowingMagic = false. SAND_MAGIC and MIST_MAGIC stay for bosses, weapons and other skills.
-    SAND_FX1, SAND_FX2, SAND_FX3, MIST_FX1, MIST_FX2, MIST_FX3, MAGMA_FX1, MAGMA_FX2, MAGMA_FX3, EXPLOSION_FX1, EXPLOSION_FX2, EXPLOSION_FX3, STORM_FX1, STORM_FX2, STORM_FX3;
+    SAND_FX1, SAND_FX2, SAND_FX3, MIST_FX1, MIST_FX2, MIST_FX3, MAGMA_FX1, MAGMA_FX2, MAGMA_FX3, EXPLOSION_FX1, EXPLOSION_FX2, EXPLOSION_FX3, STORM_FX1, STORM_FX2, STORM_FX3,
+    // ---- The seven effects of Creator of Avatars / God of Avatars (docs/owner/handoff/avatars.md), drawn by vfx.client.layer.AvatarFxLayer; sent with their bodies in AvatarPathNet.Show. Looks only.
+    AVATAR_FX;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

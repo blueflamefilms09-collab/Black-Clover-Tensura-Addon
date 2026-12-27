@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.client.avatarpath;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import com.newuniverse.nusmp.client.veldanava.AnimatedIconOptions;
 import com.newuniverse.nusmp.client.veldanava.AnimatedIconTexture;
 import java.io.IOException;
 import com.newuniverse.nusmp.skill.avatarpath.AvatarPathNet;
@@ -144,9 +145,18 @@ public final class MindWebScreen extends Screen {
         }
     }
 
-    /** The pictures are 64 px strips with an .mcmeta, which the game cuts to one frame on a plain blit, so each is shown through the animated texture. */
+    /** The old hexagon pictures (icon style CLASSIC in icons-client.toml). */
+    private static boolean classic() { return AnimatedIconOptions.style() == AnimatedIconOptions.Style.CLASSIC; }
+
+    /** The holder behind a picture, in the shape of the picture: a square frame, a hexagon for the old ones. */
+    private static void holder(GuiGraphics g, int x, int y, int r, int color) {
+        if (classic()) hex(g, x, y, r, color);
+        else cut(g, x - r, y - r, 2 * r, 2 * r, 1, color);
+    }
+
+    /** The pictures are strips with an .mcmeta, which the game cuts to one frame on a plain blit, so each is shown through the animated texture. */
     private void icon(GuiGraphics g, String name, int x, int y, int size) {
-        ResourceLocation at = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/avatars_path/" + name + ".png");
+        ResourceLocation at = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/avatars_path/" + (classic() ? "classic/" : "") + name + ".png");
         var textures = minecraft.getTextureManager();
         if (!(textures.getTexture(at, null) instanceof AnimatedIconTexture)) {
             try (var in = minecraft.getResourceManager().open(at)) {
@@ -231,8 +241,8 @@ public final class MindWebScreen extends Screen {
             int x = cx + (int) (rx * Math.cos(a)), y = cy + (int) (ry * Math.sin(a));
             if (n >= avatars.size()) {
                 thread(g, cx, cy, x, y, 0x60849CB8, 1, 3, false);
-                hex(g, x, y, 10, 0xFF2A3A52);
-                hex(g, x, y, 9, INK);
+                holder(g, x, y, 10, 0xFF2A3A52);
+                holder(g, x, y, 9, INK);
                 centred(g, "+", x, y - 4, DIM, 1f);
                 buttons.add(new Btn(x - 10, y - 10, 20, 20, () -> minecraft.setScreen(new AvatarCreatorScreen(state, 0, true))));
                 continue;
@@ -250,12 +260,12 @@ public final class MindWebScreen extends Screen {
                 case "stored" -> thread(g, cx, cy, x, y, 0x8078DEFF, 1, 2, false);
                 default -> thread(g, cx, cy, x, y, RED, 1, 0, true);
             }
-            if (n + 1 == sel) hex(g, x, y, 16, 0x9078DEFF);
-            int size = places > 9 ? 20 : 28;                          // twelve places need smaller crystals
+            int size = places > 9 ? 20 : 28;                          // twelve places need smaller pictures
+            if (n + 1 == sel) holder(g, x, y, classic() ? 16 : size / 2 + 2, 0xB078DEFF);
             icon(g, "race_" + icon(v.getString("family")), x - size / 2, y - size / 2, size);
-            if (!st.equals("out") && !st.equals("focus")) g.fill(x - 10, y - 10, x + 11, y + 11, st.equals("stored") ? 0x70050A16 : 0x90500010);
-            centred(g, v.getString("name"), x, y + 14, TEXT, 0.6f);
-            if (places <= 9) centred(g, v.getString("line"), x, y + 20, st.equals("lost") || st.equals("dying") ? RED : DIM, 0.55f);
+            if (!st.equals("out") && !st.equals("focus")) g.fill(x - size / 2, y - size / 2, x + size / 2, y + size / 2, st.equals("stored") ? 0x70050A16 : 0x90500010);
+            centred(g, v.getString("name"), x, y + size / 2 + 3, TEXT, 0.6f);
+            if (places <= 9) centred(g, v.getString("line"), x, y + size / 2 + 9, st.equals("lost") || st.equals("dying") ? RED : DIM, 0.55f);
             int number = n + 1;
             buttons.add(new Btn(x - 14, y - 14, 28, 34, () -> {
                 naming = null;                                          // a half typed name belongs to the one it was opened for
@@ -263,10 +273,16 @@ public final class MindWebScreen extends Screen {
                 ask("select", number, "");
             }));
         }
-        hex(g, cx, cy, 21, RIM);
-        hex(g, cx, cy, 19, INK);
-        icon(g, "mind_hub", cx - 14, cy - 17, 28);
-        centred(g, "YOU", cx, cy + 10, TEXT, 0.6f);
+        if (classic()) {
+            hex(g, cx, cy, 21, RIM);
+            hex(g, cx, cy, 19, INK);
+            icon(g, "mind_hub", cx - 14, cy - 17, 28);
+            centred(g, "YOU", cx, cy + 10, TEXT, 0.6f);
+        } else {
+            holder(g, cx, cy, 18, RIM);
+            icon(g, "mind_hub", cx - 16, cy - 16, 32);
+            centred(g, "YOU", cx, cy + 21, TEXT, 0.6f);
+        }
 
         // the ladder: nine knots
         int got = state.getInt("bought"), ly = H - 27;
@@ -389,6 +405,28 @@ public final class MindWebScreen extends Screen {
         if (!v.getString("quest").isEmpty()) text(g, "Wish: " + v.getString("quest"), px + 8, line + 31, ACC, 0.55f);
     }
 
+    private static final String[] NEEDS = {"Food", "Rest", "Fun", "Company"}, DRIVES = {"Bold", "Curious", "Diligent", "Greedy", "Social", "Gentle"};
+    private static final int[] NEED_COLORS = {0xFFE09A4A, 0xFF6AA8F0, 0xFF9ADC6A, 0xFFE08AC0};
+
+    /** Who it is, what it needs and what it is at. */
+    private void mind(GuiGraphics g, CompoundTag v, int px, int y) {
+        boolean hunting = v.getBoolean("hunting");
+        text(g, v.getString("first") + " and " + v.getString("second").toLowerCase(Locale.ROOT) + ", level " + v.getInt("level"), px + 8, y, TEXT, 0.65f);
+        text(g, hunting ? "It is hunting you!" : v.getString("feeling"), px + 8, y + 8, hunting ? RED : ACC, 0.65f);
+        int[] needs = v.getIntArray("needs"), drives = v.getIntArray("drives");
+        for (int k = 0; k < Math.min(NEEDS.length, needs.length); k++) {
+            int x = px + 8 + (k % 2) * 67, at = y + 18 + (k / 2) * 11;
+            text(g, NEEDS[k], x, at, DIM, 0.55f);
+            g.fill(x + 27, at, x + 64, at + 4, 0x90000000);
+            g.fill(x + 27, at, x + 27 + 37 * Math.clamp(needs[k], 0, 100) / 100, at + 4, needs[k] < 25 ? RED : NEED_COLORS[k]);
+        }
+        for (int k = 0; k < Math.min(DRIVES.length, drives.length); k++)
+            text(g, DRIVES[k] + " " + drives[k], px + 8 + (k % 3) * 45, y + 41 + (k / 3) * 7, DIM, 0.55f);
+        text(g, font.plainSubstrByWidth("Now: " + (v.getString("busy").isEmpty() ? v.getString("doing").isEmpty() ? nice(v.getString("order")) : v.getString("doing") : v.getString("busy")), 215), px + 8, y + 58, TEXT, 0.6f);
+        text(g, font.plainSubstrByWidth(v.getString("home").isEmpty() ? "It has no home yet." : v.getString("home"), 235), px + 8, y + 66, DIM, 0.55f);
+        text(g, "Live free: it makes its own life until you call it.", px + 8, y + 74, DIM, 0.5f);
+    }
+
     private void panel(GuiGraphics g, ListTag avatars, int sel, int mx, int my) {
         int px = 228, py = 12, pw = W - 12 - px, ph = H - 24;
         box(g, px, py, pw, ph, 7, GLASS, RIM);
@@ -405,15 +443,15 @@ public final class MindWebScreen extends Screen {
             if (v == null) return;
             for (int k = 0; k < powers.length; k++) {
                 String mode = String.valueOf(6 + k);
-                button(g, px + 23, y + 12 + k * 15, 117, 13, powers[k], false, mx, my, () -> { ask("power", sel, mode); onClose(); });
-                icon(g, powers[k].toLowerCase(Locale.ROOT).replace(' ', '_'), px + 8, y + 12 + k * 15, 13);
+                button(g, px + 25, y + 13 + k * 18, 115, 14, powers[k], false, mx, my, () -> { ask("power", sel, mode); onClose(); });
+                icon(g, powers[k].toLowerCase(Locale.ROOT).replace(' ', '_'), px + 6, y + 12 + k * 18, 16);
             }
-            icon(g, "power_lending", px + 126, y + 88, 14);
-            text(g, "Lend it the race power of:", px + 8, y + 92, DIM, 0.65f);
+            icon(g, "power_lending", px + 124, y + 103, 16);
+            text(g, "Lend it the race power of:", px + 8, y + 109, DIM, 0.65f);
             for (int k = 0, row = 0; k < avatars.size() && row < 8; k++) {
                 if (k + 1 == sel) continue;
                 String from = String.valueOf(k + 1);
-                button(g, px + 8 + (row % 2) * 67, y + 101 + (row / 2) * 14, 65, 12, avatars.getCompound(k).getString("name"), false, mx, my, () -> ask("lend", sel, from));
+                button(g, px + 8 + (row % 2) * 67, y + 120 + (row / 2) * 14, 65, 12, avatars.getCompound(k).getString("name"), false, mx, my, () -> ask("lend", sel, from));
                 row++;
             }
             return;
@@ -469,18 +507,20 @@ public final class MindWebScreen extends Screen {
         if (tab == 1) {
             if (v == null) return;
             text(g, "Order", px + 8, y + 16, DIM, 0.7f);
-            String[] orders = {"follow", "hold", "guard", "retreat", "train", "work"};
+            String[] orders = {"follow", "hold", "guard", "retreat", "train", "work", "free"};
             for (int k = 0; k < orders.length; k++) {
                 String o = orders[k];
-                button(g, px + 8 + (k % 3) * 45, y + 25 + (k / 3) * 16, 43, 14, nice(o), v.getString("order").equalsIgnoreCase(o), mx, my, () -> ask("order", sel, o));
+                button(g, px + 8 + (k % 3) * 45, y + 25 + (k / 3) * 16, 43, 14, o.equals("free") ? "Live free" : nice(o), v.getString("order").equalsIgnoreCase(o), mx, my, () -> ask("order", sel, o));
             }
-            text(g, "Persona", px + 8, y + 62, DIM, 0.7f);
+            text(g, "Persona", px + 8, y + 75, DIM, 0.6f);
             String[] personas = {"calm", "proud", "fierce", "quiet"};
+            int[] at = {35, 58, 84, 115, 141};                      // each button as wide as its word
             for (int k = 0; k < 4; k++) {
                 String o = personas[k];
-                button(g, px + 8 + (k % 2) * 67, y + 71 + (k / 2) * 16, 65, 14, nice(o), v.getString("persona").equalsIgnoreCase(o), mx, my, () -> ask("persona", sel, o));
+                button(g, px + at[k], y + 72, at[k + 1] - at[k] - 1, 11, nice(o), v.getString("persona").equalsIgnoreCase(o), mx, my, () -> ask("persona", sel, o));
             }
-            if (v.getString("state").equals("dying")) button(g, px + 8, y + 112, 132, 16, "Give a vessel (off hand)", true, mx, my, () -> ask("vessel", sel, ""));
+            mind(g, v, px, y + 90);
+            if (v.getString("state").equals("dying")) button(g, px + 8, y + 172, 132, 15, "Give a vessel (off hand)", true, mx, my, () -> ask("vessel", sel, ""));
             return;
         }
         if (v != null) {

@@ -123,6 +123,38 @@ public final class AvatarPathService {
         return last;
     }
 
+    /** A place to stand {@code far} blocks from {@code from} along the flat direction {@code way}, up to two blocks higher or lower; null when there is none. At most 5 look ups. */
+    static Vec3 stand(ServerPlayer p, net.minecraft.server.level.ServerLevel level, Vec3 from, Vec3 way, double far) {
+        AABB box = p.getType().getDimensions().makeBoundingBox(Vec3.ZERO);
+        for (int dy : new int[]{0, 1, -1, 2, -2}) {
+            BlockPos b = BlockPos.containing(from.x + way.x * far, from.y + 0.1 + dy, from.z + way.z * far);
+            Vec3 v = Vec3.atBottomCenterOf(b);
+            if (level.isLoaded(b) && !level.getBlockState(b.below()).getCollisionShape(level, b.below()).isEmpty() && level.getFluidState(b).isEmpty() && level.noCollision(box.move(v))) return v;
+        }
+        return null;
+    }
+
+    /** Where a new avatar is born: a few steps in front of its maker, so that they see it happen; else any free spot beside them. */
+    static Vec3 birth(ServerPlayer p) {
+        Vec3 look = Vec3.directionFromRotation(0, p.getYRot());
+        for (int far = 4; far >= 2; far--) for (int turn : new int[]{0, 1, -1}) {
+            Vec3 at = stand(p, p.serverLevel(), p.position(), look.yRot(turn * 0.6f), far);
+            if (at != null && p.level().clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(), at.add(0, 1.4, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) return at;
+        }
+        return spot(p);
+    }
+
+    /** For the admin's eyes and the screenshot run. */
+    public static String lifeOf(AvatarRoster.Individual i) { return AvatarLife.describe(i); }
+    public static BlockPos homeOf(AvatarRoster.Individual i) { return i.mind.hasHome() ? BlockPos.of(i.mind.home) : null; }
+
+    static void face(CloneEntity c, Vec3 to) {
+        float yaw = (float) Math.toDegrees(Math.atan2(-(to.x - c.getX()), to.z - c.getZ()));
+        c.setYRot(yaw);
+        c.setYBodyRot(yaw);
+        c.setYHeadRot(yaw);
+    }
+
     /** Makes the body and its record. The magicule price is already paid; it becomes the avatar's own. */
     public static AvatarRoster.Individual make(ServerPlayer p, ManasSkillInstance instance, Vec3 at, double magicule) {
         return make(p, instance, at, magicule, AvatarRules.Family.HUMAN);
@@ -141,7 +173,7 @@ public final class AvatarPathService {
         AvatarRoster.Individual i = new AvatarRoster.Individual();
         i.id = UUID.randomUUID();
         i.birth = o.nextBirth++;
-        i.name = AvatarRecords.cleanName(p.getGameProfile().getName() + " " + i.birth);
+        i.name = AvatarMind.name(new java.util.Random(p.getRandom().nextLong()), AvatarRaces.family(key).name(), o.avatars.values().stream().map(a -> a.name).toList());
         CloneEntity c = BodyDoubleSkill.summonClone(instance, p, p.level(), magicule, magicule, CloneEntity.CopySkill.NONE, at);
         c.removeAllEffects();
         i.family = key;
@@ -163,6 +195,11 @@ public final class AvatarPathService {
         i.out = true;
         AvatarGrowth.share(p, c, i);
         AvatarGrowth.birthTrait(p, c, o, i);
+        List<String> gifts = new java.util.ArrayList<>(i.traits);
+        gifts.addAll(i.skills);
+        i.mind = AvatarMind.roll(new java.util.Random(p.getRandom().nextLong()), AvatarRaces.family(key).name(), AvatarLooks.OUTFITS[Math.floorMod(i.style.outfit(), AvatarLooks.OUTFITS.length)], gifts,
+                AvatarLooks.WEAPONS[AvatarLooks.weaponType(i.weapon)], AvatarPathConfig.grudgeChance());
+        AvatarArts.learn(c, i);
         dress(c, i);
         applyOrder(c, i);
         o.avatars.put(i.id, i);
@@ -214,7 +251,7 @@ public final class AvatarPathService {
     }
 
     static boolean deploy(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Individual i, ServerLevel level, Vec3 at) {
-        if (i.possessed) return false;
+        if (i.possessed || i.out && i.mind.hunting) return false;
         CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), level);
         c.load(i.body.copy());
         c.setUUID(UUID.randomUUID());
@@ -233,7 +270,9 @@ public final class AvatarPathService {
             i.out = false;
             return false;
         }
+        AvatarGrudge.own(c, i, p);
         AvatarGrowth.share(p, c, i);
+        AvatarArts.learn(c, i);
         applyOrder(c, i);
         dress(c, i);
         snapshot(c, i);
@@ -260,6 +299,10 @@ public final class AvatarPathService {
 
     /** The loaded body of a record, or null (stored, or in an unloaded chunk). One index look up per level. */
     public static CloneEntity body(MinecraftServer server, UUID owner, AvatarRoster.Individual i) {
+        return i.mind.hunting ? null : loaded(server, owner, i);                    // one that hunts its maker answers to nobody
+    }
+
+    static CloneEntity loaded(MinecraftServer server, UUID owner, AvatarRoster.Individual i) {
         if (i.entity == null) return null;
         for (ServerLevel level : server.getAllLevels())
             if (level.getEntity(i.entity) instanceof CloneEntity c && matches(c, owner, i)) return c;
@@ -280,6 +323,7 @@ public final class AvatarPathService {
 
     /** Stores the avatar whole, wherever it is. An unloaded body is stored from its last save; the copy left behind is refused when it loads. */
     public static void dismiss(MinecraftServer server, UUID owner, AvatarRoster.Individual i) {
+        if (i.mind.hunting) return;
         CloneEntity c = body(server, owner, i);
         if (c != null) {
             AvatarFocus.leaving(server, c);
@@ -368,6 +412,11 @@ public final class AvatarPathService {
                 c.setWanderPos(c.blockPosition());
                 SubordinateHelper.setProtect(c);
             }
+            case FREE -> {
+                SubordinateHelper.setWander(c);
+                c.setWanderPos(c.blockPosition());
+                SubordinateHelper.setProtect(c);
+            }
             case RETREAT -> {
                 SubordinateHelper.setFollow(c);
                 SubordinateHelper.setPassive(c);
@@ -413,6 +462,7 @@ public final class AvatarPathService {
         i.resume = null;
         CloneEntity c = body(server, owner, i);
         if (c != null && !c.isStatic()) {
+            if (c.isSleeping()) c.stopSleeping();
             applyOrder(c, i);
         }
         AvatarRoster.get(server).setDirty();
@@ -426,7 +476,9 @@ public final class AvatarPathService {
         AvatarGod.forget(server, owner);
         int n = 0;
         for (AvatarRoster.Individual i : AvatarRoster.list(roster.owner(owner, System.currentTimeMillis()))) {
+            i.mind.hunting = false;
             if (i.out) dismiss(server, owner, i);
+            AvatarLife.forget(i.id);
             n++;
         }
         roster.clear(owner);

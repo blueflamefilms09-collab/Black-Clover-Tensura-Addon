@@ -7,7 +7,7 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
  * Which shapes a {@link FlowTrio} draws, how large, and what is done with the ones that last: a chain that holds somebody for eight seconds flies as fast as any other and then stays. Approved by the owner as films first.
  * No Minecraft class is named: the tests run it. Render thread only.
  */
-final class FlowTrios {
+public final class FlowTrios {
     private FlowTrios() {}
 
     static final int CAST = 0, ZONE = 1, BURST = 2;
@@ -85,7 +85,7 @@ final class FlowTrios {
     static final float RING = 1.8f, RING_SCALE = 0.5f;
 
     /** How much of a face (four corners, seen from the eye at 0) is left: nothing closer than 0.7 blocks, all of it from 1.7 on. A lance that leaves the hand must not fill its caster's view. */
-    static float near(float[] q) {
+    public static float near(float[] q) {
         float least = Float.MAX_VALUE;
         for (int i = 0; i < 12; i += 3) least = Math.min(least, q[i] * q[i] + q[i + 1] * q[i + 1] + q[i + 2] * q[i + 2]);
         if (least > 64) return 1;                                                               // no face is that long

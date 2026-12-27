@@ -327,6 +327,7 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.HchhLayer());
         // Sand, Mist, Magma, Explosion and Storm Magic: SAND_FX1 .. STORM_FX3, appended after SEAL_BOX; visual.flowingMagic = false plays the general shapes their books used before.
         register(new com.newuniverse.nusmp.vfx.client.layer.ElementFlowLayer());
+        register(new com.newuniverse.nusmp.vfx.client.layer.AvatarFxLayer());
     }
 
     public void register(AbstractVfxLayer layer) { for (VfxShape s : layer.shapes()) layers.put(s, layer); }

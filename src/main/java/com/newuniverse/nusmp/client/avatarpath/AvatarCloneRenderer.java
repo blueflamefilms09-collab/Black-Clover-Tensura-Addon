@@ -49,6 +49,7 @@ public final class AvatarCloneRenderer extends CloneRenderer {
 
     @Override
     public void render(CloneEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (AvatarStage.draw(e, yaw, partial, pose, buffers, light)) return;
         AvatarPathNet.Look look = LOOKS.get(e.getId());
         if (look != null && !look.race().isEmpty() && AvatarPuppet.usable()) {
             if (AvatarPuppet.of(e, look).draw(e.getHeight() * e.getScale(), yaw, partial, pose, buffers, light)) {
@@ -60,6 +61,9 @@ public final class AvatarCloneRenderer extends CloneRenderer {
         if (body == null) super.render(e, yaw, partial, pose, buffers, light);
         else (body.slim() ? slim : wide).render(e, yaw, partial, pose, buffers, light);
     }
+
+    @Override
+    protected float getShadowRadius(CloneEntity e) { return AvatarStage.unborn(e) ? 0 : super.getShadowRadius(e); }
 
     /** The creation screen's body (a negative id, never a real entity) wears no name tag. */
     @Override

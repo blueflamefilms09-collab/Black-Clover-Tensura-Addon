@@ -41,12 +41,16 @@ final class AvatarPuppet extends RemotePlayer {
     AvatarPathNet.Look look;
     private String race = "";
     private LivingEntity source;
-    private int stepped = -1;
+    private int stepped = -1, blows, lastSwing;
+    /** This blow is drawn by Better Combat, not by the vanilla swing. */
+    private boolean combat;
 
     private AvatarPuppet(ClientLevel level, String name) {
         super(level, new GameProfile(UUID.randomUUID(), name));
         getEntityData().set(DATA_PLAYER_MODE_CUSTOMISATION, (byte) 0x7F);       // every part of the skin is shown
     }
+
+    int sourceId() { return source == null ? -1 : source.getId(); }
 
     static boolean usable() { return !broken && AvatarLookConfig.playerLook(); }
 
@@ -56,6 +60,7 @@ final class AvatarPuppet extends RemotePlayer {
         if (p == null || p.level() != level) {
             p = new AvatarPuppet(level, src.getName().getString().isBlank() ? "Avatar" : src.getName().getString().substring(0, Math.min(16, src.getName().getString().length())));
             ALL.put(src.getId(), p);
+            AvatarSwings.share(p, src);
         }
         p.look = look;
         p.source = src;
@@ -120,7 +125,13 @@ final class AvatarPuppet extends RemotePlayer {
         if (stepped != s.tickCount) {
             stepped = s.tickCount;
             walkAnimation.update(s.walkAnimation.speed(), 1);
+            int now = s.swinging ? Math.max(0, s.swingTime) + 1 : 0;               // 0 = no blow
+            boolean starts = now > 0 && (lastSwing == 0 || now < lastSwing);
+            lastSwing = now;
+            boolean theirs = AvatarSwings.step(this, s, starts, starts ? blows++ : blows);
+            if (starts || !theirs) combat = theirs;
         }
+        if (combat) { attackAnim = oAttackAnim = 0; swinging = false; }
         boolean painted = body() != null;
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             if (slot == EquipmentSlot.BODY) continue;

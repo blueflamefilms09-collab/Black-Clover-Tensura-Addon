@@ -18,8 +18,8 @@ public final class IconStrip {
     public static final List<String> EXTRA = List.of("sharingan", "mangekyo_sharingan", "kamui", "forge_lord", "forge_anvil", "shinso_system", "system_lady", "silver_tongue", "mephisto", "creator_of_avatars", "god_of_avatars", "new_order", "themis", "one_for_all", "half_cold_half_hot");
     /** Every icon the game animates: {@link #IDS} then {@link #EXTRA}. */
     public static final List<String> ALL = java.util.stream.Stream.concat(IDS.stream(), EXTRA.stream()).toList();
-    /** The skills that had an icon before 3.17.0 (their old sprite is kept as {@code <id>_classic.png}); Solomon and Hercules had none. */
-    public static final List<String> WITH_CLASSIC = List.of("sandalphon", "israfil", "jibril");
+    /** The skills that had an icon before 3.17.0 or whose icon was redrawn later (their old sprite is kept as {@code <id>_classic.png}); Solomon and Hercules had none. */
+    public static final List<String> WITH_CLASSIC = List.of("sandalphon", "israfil", "jibril", "creator_of_avatars", "god_of_avatars");
 
     public static final int DEFAULT_FRAMETIME = 2;
     /** More frames than this is not a strip we draw (the shipped ones have 32). */
