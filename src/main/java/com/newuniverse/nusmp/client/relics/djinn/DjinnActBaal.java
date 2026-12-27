@@ -244,8 +244,8 @@ final class DjinnActBaal extends DjinnAct {
         for (int i = 0, all = x.count(14); i < all && clouds > 0.02f; i++) {
             float ring = i % 3, th = i * 2.4f + t * (0.02f - 0.004f * ring), r = (30f + 52f * ring) * (2f - clouds), z = 46f + 12f * noise(i + 5), y = sky + (i % 4) * 5f;
             float flick = Math.max(0f, noise(i * 31 + (int) (t / 3f)) - 0.55f) * 2f * Math.min(1f, t / 30f);
-            M.translation(cos(th) * r, y, sin(th) * r).rotateY(-th);
-            x.box(false, flick > 0.35f ? 0x8FA6D8 : i % 2 == 0 ? 0x3A4058 : 0x2B3046, clouds, M, -z, -4f, -z * 0.6f, z, 4f, z * 0.6f);      // wide flat slabs that overlap, as clouds here do
+            M.translation(cos(th) * r, y, sin(th) * r);
+            x.box(false, flick > 0.35f ? 0x8FA6D8 : i % 2 == 0 ? 0x3A4058 : 0x2B3046, clouds, M, -z, -5f, -z * 0.7f, z, 5f, z * 0.7f);      // wide flat slabs, all square to the world and overlapping, as clouds here are
         }
         // his eight-point star runs out over the ground
         float reach = 200f * ease(clamp(t / 34f)), turn = t * 0.5f * RAD;

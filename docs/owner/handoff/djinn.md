@@ -2,6 +2,19 @@
 
 Brief: `docs/owner/prompts/djinn_rework_prompt.md` (section 11 wins). Base: 7.44.0. 
 
+## Newest: cloud chat, 2026-12-27 (branch `claude/djinn-cloud`)
+
+- **Owner, typed in the Djinn chat:** "you can go on and input them into the mod" about Amon, Focalor, Zagan and Zepar, with sounds. They are in the code of this branch. Not merged, no version line, no release:
+  that is the main chat's step.
+- NEW: armour, arrival, dismissal, way of flying and 24 sounds of these four; grand magics of all six (Baal, Vinea too), drawn by `DjinnGrand`. REPLACED: their weapon meshes. KEPT: the old ones (`classic_relic`, `djinnLookClassic`).
+- Seen in a real game: all of it, pictures in `docs/previews/djinn_grand_magic_6.jpg`. Your own eyes: anything of your own grand magic within 5 blocks fades, so the field stays visible.
+- Shared fix: themed particles that sink into the ground keep their light instead of turning black (`FxParticle`).
+- Worst case: 1,396 quads for one Djinn, tested on every tick of the grand magic. 1,481 tests passed (Djinn, relic, particle, fx, safety, source scans); the whole suite was not run.
+- NOT measured: frame rate on a graphics card. NOT tried: several players. Sounds checked for size and level only, not by ear.
+- PREVIEW ONLY: a third look for all 36 tiny Djinns (`tools/tiny_djinn/mini.py`, `docs/previews/tiny_djinn/v3/all36.png`). Waits for the owner's yes, then it is wired in `TinyDjinnAssets` with the old figures behind `djinnLookClassic`.
+  Looks of Baal, Zepar, Paimon, Dantalion's fan and Glasya-Labolas's ogre tribe come from search results that quote the English Magi wiki (its pages refuse automated reading); the Japanese search had no looks. For
+  Furfur, Gusion, Alloces, Belial and the 17 custom ones no look was found: they follow the old legends of the name and `docs/owner/djinn_concepts_proposal.md`.
+
 ## Latest, for the cloud chat "Djinn research and rework" (2026-12-26)
 
 This branch is a shared work bench: `claude/lane-djinn`. The owner allowed pushes to GitHub, **but not into the mod**: do not merge it into the main or release branch, and

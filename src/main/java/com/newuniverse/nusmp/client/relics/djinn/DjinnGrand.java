@@ -65,6 +65,7 @@ final class DjinnGrand {
         if (mc.level == null) return;
         float partial = e.getPartialTick().getGameTimeDeltaPartialTick(false);
         Vec3 eye = e.getCamera().getPosition();
+        int own = e.getCamera().isDetached() ? -1 : e.getCamera().getEntity().getId();
         MultiBufferSource.BufferSource buffers = null;
         for (Cast c : CASTS) {
             if (c.act == null) continue;
@@ -82,6 +83,7 @@ final class DjinnGrand {
             for (int pass = 0; pass < 2; pass++) {
                 DjinnSolid x = DjinnSolid.begin(pose, buffers, pass == 1);
                 if (far > NEAR) x.detail *= (float) (1.0 - 0.5 * (far - NEAR) / (FAR - NEAR));
+                if (c.id == own) x.clear = 5f;
                 c.act.grand(x, b, c.id);
             }
             pose.popPose();

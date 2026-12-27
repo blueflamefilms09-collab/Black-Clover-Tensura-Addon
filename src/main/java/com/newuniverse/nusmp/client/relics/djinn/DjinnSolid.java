@@ -30,11 +30,14 @@ final class DjinnSolid {
     /** The player's effect quality: 0.5, 0.75 or 1. */
     float detail = 1f;
     private float scale = 1f;
+    /** Blocks within which a picture fades out before the eyes, so that whoever casts it still sees the field; 0 = never. */
+    float clear;
 
     private DjinnSolid() {}
 
     static DjinnSolid begin(PoseStack pose, MultiBufferSource buffers, boolean light) {
         ONE.light = light;
+        ONE.clear = 0f;
         ONE.pose = pose.last();
         ONE.scale = ONE.pose.pose().transformDirection(1f, 0f, 0f, ONE.d).length();
         ONE.detail = PerfSettings.vfxQuality().detail;
@@ -157,8 +160,15 @@ final class DjinnSolid {
 
     /** One corner in the pose's own space, full bright; the normal points up, so the game's own shading leaves the colour alone. */
     private void put(float x, float y, float z, float r, float g, float b, float a) {
+        if (clear > 0f) {
+            float k = seen(x, y, z);
+            if (light) { r *= k; g *= k; b *= k; } else a *= k;
+        }
         out.addVertex(x, y, z).setColor((int) r, (int) g, (int) b, (int) a).setUv(0.5f, 0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(0f, 1f, 0f);
     }
+
+    /** How much of a corner at x, y, z (camera space) is left so near the eyes. */
+    private float seen(float x, float y, float z) { return Math.clamp(((float) Math.sqrt(x * x + y * y + z * z) - 0.5f) / clear, 0f, 1f); }
 
     // ================================================================ water
     /** Corners of one row: x y z, then r g b a. */
@@ -366,6 +376,7 @@ final class DjinnSolid {
     /** For the tests: the same shapes into any buffer, without the game's render types. */
     static DjinnSolid measure(PoseStack pose, VertexConsumer into, boolean light) {
         ONE.light = light;
+        ONE.clear = 0f;
         ONE.pose = pose.last();
         ONE.scale = ONE.pose.pose().transformDirection(1f, 0f, 0f, ONE.d).length();
         ONE.detail = 1f;
@@ -388,7 +399,8 @@ final class DjinnSolid {
             else pose.normal().transform(n).normalize();
             for (int i : f) {
                 pose.pose().transformPosition(c[i * 3], c[i * 3 + 1], c[i * 3 + 2], e);
-                out.addVertex(e.x, e.y, e.z).setColor(r, g, b, a).setUv(0.5f, 0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(n.x, n.y, n.z);
+                float k = clear > 0f ? seen(e.x, e.y, e.z) : 1f, l = light ? k : 1f;
+                out.addVertex(e.x, e.y, e.z).setColor((int) (r * l), (int) (g * l), (int) (b * l), light ? a : (int) (a * k)).setUv(0.5f, 0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(n.x, n.y, n.z);
             }
         }
     }

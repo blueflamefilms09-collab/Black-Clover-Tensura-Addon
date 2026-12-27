@@ -145,7 +145,7 @@ final class DjinnActAmon extends DjinnAct {
             float u = k / 3f;
             for (int i = 0; i <= sides; i++) {
                 int j = i % sides;
-                float th = j * 6.2832f / sides + 0.08f * sin(t * 0.9f + j * 2.1f) * u, tall = high * (j % 2 == 0 ? 1f : 0.42f) * (0.72f + 0.2f * sin(t * 1.3f + j * 1.9f) + 0.16f * noise(j + 77)), q = r + u * high * 0.16f;
+                float th = j * 6.2832f / sides + (0.08f * sin(t * 0.9f + j * 2.1f) + 5f * u / sides) * u, tall = high * (j % 2 == 0 ? 1f : 0.34f) * (0.72f + 0.2f * sin(t * 1.3f + j * 1.9f) + 0.16f * noise(j + 77)), q = r + u * high * 0.16f;
                 x.dot(cx + cos(th) * q, 24f - tall * u, cz + sin(th) * q, k == 0 ? DjinnSolid.GOLD : k == 1 ? 0xFFA030 : k == 2 ? DjinnSolid.ORANGE : DjinnSolid.RED, alpha * (k == 3 ? 0.12f : x.light() ? 0.6f : 0.92f - 0.12f * k));
             }
             x.endRow();
@@ -199,11 +199,11 @@ final class DjinnActAmon extends DjinnAct {
     @Override float grandScale() { return 2.5f; }
 
     @Override void grand(DjinnSolid x, float b, int seed) {
-        float t = b + CHARGE, fall = smooth((b + 6f) / 6f), size = ease(clamp((t - 5f) / 46f)) * (1f - smooth(b / 4f)) * (1f + 0.04f * sin(t * 1.3f)), y = lerp(-52f, 18f, fall * fall);
+        float t = b + CHARGE, fall = smooth((b + 6f) / 6f), size = ease(clamp((t - 5f) / 46f)) * (1f - smooth(b / 4f)) * (1f + 0.04f * sin(t * 1.3f)), y = lerp(-40f, 14f, fall * fall);
         if (size > 0.02f) {                                                    // a sun with a crown of flames grows over the field, and is thrown down
             for (int shell = 0; shell < 2; shell++) {
                 if (x.light() != (shell == 1)) continue;
-                float r = (shell == 0 ? 7.6f : 10.5f) * size;
+                float r = (shell == 0 ? 13f : 17f) * size;
                 int sides = 10;
                 x.cut();
                 for (int k = 0; k <= 7; k++) {
@@ -216,8 +216,8 @@ final class DjinnActAmon extends DjinnAct {
                 }
             }
             for (int i = 0, all = x.count(12); i < all; i++) {
-                float th = i * 6.2832f / all + t * 0.026f, cs = cos(th), sn = sin(th), r = 6.6f * size, len = (9f + 3f * noise(i + 5)) * size;
-                x.flame(cs * r, y + sn * r, 2f * noise(i) * size, cs * len, sn * len, 0f, 2.7f * size, t * 1.2f + i * 1.9f, 1f);
+                float th = i * 6.2832f / all + t * 0.026f, cs = cos(th), sn = sin(th), r = 11.4f * size, len = (13f + 5f * noise(i + 5)) * size;
+                x.flame(cs * r, y + sn * r, 2f * noise(i) * size, cs * len, sn * len, 0f, 4.2f * size, t * 1.2f + i * 1.9f, 1f);
             }
             x.pool(DjinnSolid.ORANGE, size * 0.5f, 23.4f, 90f);
             a.set(0f, y, 0f);
