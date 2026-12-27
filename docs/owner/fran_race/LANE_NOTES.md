@@ -143,3 +143,14 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
   1.5 s within 16 blocks.
 - **Admin:** nothing new needed: `/blackcat race <player> <rank>`, `/skilltest` for the waits.
 - **Not done:** the hand in first person does not strike; the sound was measured, not heard; two real players untested.
+
+## Blackbolt Step in its new look (owner's yes to the preview film `docs/owner/fran_race/step_film.mp4`)
+- **NEW:** `vfx/client/flow/ThunderStep.java`: a black cat shadow with gold eyes stays behind and falls apart, the bolt runs from paw print to paw print, every foe that was hit is clawed (the marks go with it and fit its size), a slide with three slashes at the end, the prints
+  cool until tick 26. The prints lie on the ground that is there (one block up or down); with none in reach it runs on air. In your own eyes lightning tears past and the slashes stand where you look, nearer when a wall is close. The cat has no body for its three ticks as lightning
+  (drawing only: it can be hit) and lands low with the right claw thrown. Sound `black_cat.step` with subtitle (`tools/fran_race/gen_step_sound.py`). `ThunderStepTest`, recording token `[shot-blackcat-step]`.
+- **REPLACED (look only):** `BLACK_THUNDER_STEP`. 8 blocks, 10 damage, 4 targets, 3 s wait are unchanged; the server still moves the cat and deals the blow at the press.
+- **KEPT:** the older bolt with `visual.flowingMagic` off; the borrowed spear with `awakeningCustomLook` off.
+- **Cost, worst case:** 2,388 faces for the first step in a frame, 1,485 for the next two, 1,359 for the rest, for 26 ticks; one packet a step, as before (it lasts 26 ticks instead of 12 and carries the cat's id). On each client that sees it: seven block looks and one search for
+  entities along the way, once a step. No new server work.
+- **Admin:** nothing new needed: `/blackcat race <player> <rank>`, `/skilltest` for the waits.
+- **Not done:** the hand in first person does not strike; the sound was measured, not heard; two real players untested.

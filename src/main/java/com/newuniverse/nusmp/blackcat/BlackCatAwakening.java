@@ -205,7 +205,8 @@ public final class BlackCatAwakening {
         for (LivingEntity t : hit.subList(0, Math.min(c.stepTargets, hit.size()))) t.hurt(p.damageSources().indirectMagic(p, p), (float) c.stepDamage);
         p.teleportTo(to.x, to.y, to.z);
         p.fallDistance = 0;
-        VfxSpawn.send(p.serverLevel(), look(VfxShape.BLACK_THUNDER_STEP, VfxShape.LIGHTNING_SPEAR), from.add(0, 0.9, 0), to.add(0, 0.9, 0), VIOLET, 12, 1.2F);
+        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.BLACK_THUNDER_STEP.ordinal(), from.add(0, 0.9, 0), to.add(0, 0.9, 0), VIOLET, 26, 1.2F, -1, p.getId()));      // the seed says who steps
+        else VfxSpawn.send(p.serverLevel(), VfxShape.LIGHTNING_SPEAR, from.add(0, 0.9, 0), to.add(0, 0.9, 0), VIOLET, 12, 1.2F);
         sound(p, 1.8F);
         BlackThunderSkill.rest(instance, 1, c.stepWaitSeconds * 20);
     }

@@ -24,7 +24,7 @@ import java.util.Set;
 public final class BlackThunderLayer extends AbstractVfxLayer {
     public static final int GLOWS = 100, CAP = (OrderMesh.MAX_QUADS + GLOWS) * 4, FULL = 8;
     /** The older awakening and Fang are over sooner than the server times the new ones. */
-    private static final int BURST = 36, FANG = 18;
+    private static final int BURST = 36, FANG = 18, STEP = 12;
     private static final ResourceLocation SOLID = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/black_thunder_solid.png");
     private static final int CORE = 0xFF1B1030, RIM = BlackThunderTiger.RIM, HOT = 0xFFE9D4FF, GOLD = 0xFFFFC02E;
     private static final double SIMPLE_BEYOND_SQR = 48 * 48;
@@ -67,7 +67,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
         } else switch (inst.shape) {
             case BLACK_THUNDER_AURA -> aura(a, facing(inst, ctx, a, b), age, inst.duration, p, beat);
             case BLACK_THUNDER_BURST -> { if (age < BURST) burst(a, facing(inst, ctx, a, b), age, BURST, p, beat, inst.seed); }
-            case BLACK_THUNDER_STEP -> step(a, b, age, inst.duration, p, beat, inst.seed);
+            case BLACK_THUNDER_STEP -> { if (age < STEP) step(a, b, age, STEP, p, beat, inst.seed); }
             case BLACK_THUNDER_FANG -> { if (age < FANG) fang(a, b, age, FANG, p, beat, inst.seed); }
             case BLACK_THUNDER_ARC -> arc(a, b, age, inst.duration, p, beat, inst.seed);
             case CAT_REFLEX -> reflex(a, b, age, inst.duration, p, inst.seed);
