@@ -160,7 +160,7 @@ L = {
 
 STAFFS = ("eclipse_queen", "ember_archmage", "war_doll", "gale_lancer", "cinder_sage", "hollow_star", "fenrir",
           "hearthguard", "dusk_acolyte", "ironvine", "sparkwright", "mistwalker", "abyss_harpooner", "stormcaller_regent", "phoenix_vestal", "obsidian_juggernaut", "shadow_ronin", "starforge_artificer", "dragonbane_templar", "tempest_archon", "titan_of_ash", "celestial_lancer", "emberwing_knight", "sunpetal_cleric", "granite_warden", "tempest_dancer", "runebound_scholar")
-TWO = ("sunpetal_cleric", "granite_warden", "tempest_dancer", "runebound_scholar")      # something else in each hand: the left one is the group "weapon_l" and turns about its own fist                       # their weapon can be turned in the fist by a move (turns "weapon"), and what circles it goes along
+TWO = ("hearthguard", "sparkwright", "stormcaller_regent", "sunpetal_cleric", "granite_warden", "tempest_dancer", "runebound_scholar")      # something else in each hand: the left one is the group "weapon_l" and turns about its own fist                       # their weapon can be turned in the fist by a move (turns "weapon"), and what circles it goes along
 
 def module(card, path):
     """the preview script as a module, with its command line switched off: only its classes and patches are wanted"""
@@ -191,7 +191,7 @@ class Look:
         """the two sides of a piece without thickness lie in one plane and would flicker through each other: each moves out by a thirtieth of a pixel, and the light painted on it goes along"""
         Q = self.quads; mid = np.array([q[3].mean(0) for q in Q]); nor = np.array([q[6] for q in Q]); area = np.array([q[7] for q in Q]); grp = np.array([q[2] for q in Q]); solid = np.array([q[0] == 0 for q in Q]); out = set()
         for i in np.flatnonzero(solid):
-            if not (solid & (grp == grp[i]) & (nor @ nor[i] < (-.9 if self.card == "emberwing_knight" else -.999)) & (np.abs(area - area[i]) < (5e-6 if self.card in ("shadow_ronin", "emberwing_knight", *TWO) else 1e-6)) & (np.abs(mid - mid[i]).max(1) < 1e-5)).any(): continue
+            if not (solid & (grp == grp[i]) & (nor @ nor[i] < (-.9 if self.card == "emberwing_knight" else -.999)) & (np.abs(area - area[i]) < (5e-6 if self.card in ("shadow_ronin", "emberwing_knight", *TWO[3:]) else 1e-6)) & (np.abs(mid - mid[i]).max(1) < 1e-5)).any(): continue
             d = mid - mid[i]; h = d @ nor[i]; out |= set(np.flatnonzero((grp == grp[i]) & (nor @ nor[i] > .999) & (h > -1e-4) & (h < .003) & (np.linalg.norm(d - np.outer(h, nor[i]), axis=1) < 1e-3)))
         for i in out: self.quads[i] = (*Q[i][:3], Q[i][3] + Q[i][6] * .002, *Q[i][4:])
         # sides of two boxes in one plane, looking the same way: the later box is the detail and lies a sixtieth of a pixel higher
