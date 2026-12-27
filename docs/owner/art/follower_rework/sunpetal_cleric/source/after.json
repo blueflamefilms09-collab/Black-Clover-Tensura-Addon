@@ -39,7 +39,8 @@
    "glow": "../weapon/sunflower_staff_glow.png",
    "length": 2.35,
    "grip": 0.3581,
-   "tilt": 60
+   "tilt": 60,
+   "twist": -40
   },
   {
    "hand": "l",

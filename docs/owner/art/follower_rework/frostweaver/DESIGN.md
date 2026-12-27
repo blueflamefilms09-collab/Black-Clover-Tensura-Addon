@@ -4,11 +4,11 @@
 Pictures: `look_before_after.png`, `look_details.png`, `weapon.png`.
 
 ## What comes from the card
-A tall crown of ice needles; very long pale blue hair parted in the middle with one loose strand on the forehead and a braid on their left; calm violet eyes; a big mantle of white fur; a high violet collar with a gold edge and a brooch; wide sleeves with violet lining; a gold belt clasp with a crystal; one hand above and one hand below a huge snowflake, with threads of ice from the fingers.
+A crown of seven ice needles on a band of ice; very long pale blue hair parted in the middle and a braid on their left; calm violet eyes; a big mantle of white fur; a high violet collar with a gold edge and a brooch; wide sleeves with violet lining; a gold belt clasp with a crystal; one hand above and one hand beside a huge snowflake, both to be seen from the front, with threads of ice from the fingers.
 
 **From the roster, not the card:** the robe is white with ice violet (on the card it is dark plum; dark violet and gold already belong to Hollow Star and Void Fletcher). The hair ends in icicles and the cape is woven of frost threads. The dark plum stays as the middle of the robe and as lining, the gold only as thin edges.
 
-**Left out:** the hanging chains with crystals (tried; they looked like loose squares over the skirt), hair flying out sideways (tried twice; it read as a second pair of arms), the eight points of the brooch (now one gold diamond).
+**Left out:** the loose strand on the forehead (it hung between the eyes), the hanging chains with crystals (tried; they looked like loose squares over the skirt), hair flying out sideways (tried twice; it read as a second pair of arms), the eight points of the brooch (now one gold diamond).
 
 ## Colours
 White fur and coat `dedaf0` to `fcfbff`, ice violet `7d6cc4` to `d0c7f8`, deep violet `2c1c50` to `7354b8`, frozen blue hair `547499` to `eef9fd`, a little pale gold.
@@ -17,10 +17,10 @@ White fur and coat `dedaf0` to `fcfbff`, ice violet `7d6cc4` to `d0c7f8`, deep v
 | Part | Size | Made with |
 |---|---|---|
 | Skin 64 x 64, the guide's "folgen" head, face repainted by hand | base skin | script (`skin_kit.py`) |
-| Crown 14, hair 20, earring 1, fur mantle 10, thread cape 5 | 50 cubes | script |
+| Crown 15, hair 19, earring 1, fur mantle 10, thread cape 5 | 50 cubes | script |
 | Collar, brooch, belt, clasp, robe, sleeves | 15 cubes; **65 together** (limit 65) | script |
-| Glow (light facets of crown, icicles, cape ends, crystals) | 5.4 % of the painted pixels of the cubes | script |
-| Snowflake loom | **1290 quads** (limit 1500), 1.09 blocks high | **geometry made in Blender 5.3 through its Python module** (`weapon/make_loom.py`, `.blend` kept), colours painted by script |
+| Glow (light facets of crown, icicles, cape ends, crystals) | 5.0 % of the painted pixels of the cubes | script |
+| Snowflake loom | **1290 quads** (limit 1500), 1.04 blocks high | **geometry made in Blender 5.3 through its Python module** (`weapon/make_loom.py`, `.blend` kept), colours painted by script |
 
 "Script" is the rule 15 fallback. Nothing was made in Blockbench, and nobody modelled by hand in the Blender window. `skin_check.py` with `--geo`: 0 FAIL.
 
@@ -33,6 +33,7 @@ See `source/groups.txt`: eleven groups (hair in two lengths, two side lengths, b
 ## Weak points, honestly
 - Only seen in offline renders. Light, glow and motion in the game can differ.
 - **The loom belongs to the right arm.** The left threads only stay on the left hand while both arms move as one; attack poses need that rule too.
+- The crown band and needles add about half a block of height.
 - From the front the loom hides the belt and part of the chest, as on the card. The robe is best seen in the tile without it.
 - The raised right hand points at the viewer, so from the front it is a plain block inside the sleeve. Single fingers cannot be shown on this body.
 - From the side the fur is broad and rather flat; the tufts show mostly at the lower edge.

@@ -39,7 +39,7 @@ def skin():
     for x, m in enumerate("LS....SL"):                                                 # fringe on the hat layer: parted in the middle, long at the temples
         for y in range(3 if x in (1, 6) else 5 if x in (0, 7) else 0): F(x, y, (m if y else "M", 2), True)
     for x, y, c in ((2, 2, "#6d86ac"), (1, 2, "#8ba3c4"), (1, 3, "#39345f"), (2, 3, "#2b2148"), (1, 4, "#cfc9ea"), (2, 4, "#5b3fb0"), (1, 5, "#ffffff"), (2, 5, "#a58cf6"), (0, 3, ("s", 1))): F(x, y, c); F(7 - x, y, c)      # slate brows, a dark lid, calm violet eyes
-    for x in (3, 4): F(x, 7, ("s", 1)); F(x, 5, ("s", 4)); F(x, 4, ("s", 4))
+    for x in (3, 4): F(x, 6, "#b9808f"); F(x, 5, ("s", 4)); F(x, 4, ("s", 4))
     # robe: deep violet in front with a line of gold at the edges, white coat round the sides and back, dark waist
     r = "wwww|wlvvvvlw|wwww|wwwwwwww"; s.strip("body", ["vvvv|vvvvvvvv|vvvv|vvvvvvvv"] * 2 + [r] * 7 + ["kkkk|kkkkkkkk|kkkk|kkkkkkkk"] * 3, seed=11, folds=.2)
     s.cap("body", "top", ["vvvvvvvv"] * 4); s.cap("body", "bottom", ["kkkkkkkk"] * 4)
@@ -107,11 +107,12 @@ def parts():
     # ---- crown: seven needles of ice on a ring round the head, a cut diamond at the foot of each, the middle one the tallest
     def cut(rows): return lambda w, h, d: {f: [c * w for c in q] for f, q in (("front", rows[0](h)), ("back", rows[1](h)), ("right", rows[1](h)), ("left", rows[0](h)))} | {"top": ["4" * w] * d, "bottom": ["1" * w] * d}
     needle = cut((lambda h: "5" * 2 + "4" * (h - 2), lambda h: "4" + "3" * 2 + "2" * (h - 3))); foot = cut((lambda h: "4433"[:h], lambda h: "3221"[:h]))
-    for x, z, n, lean in ((0, -4.7, 9, 0), (-2.9, -4.3, 7, -.08), (2.9, -4.3, 7, .08), (-4.8, -1.8, 6, -.14), (4.8, -1.8, 6, .14), (-4.8, 1.8, 5, -.18), (4.8, 1.8, 5, .18)):
-        p = (x, 31.4, z); u = np.array([lean, 1, -.05]); q = np.array(p) + u * 4; f = (1, 0, -1); a.strap(H, q, p, 2, 2, foot, f, over=0, inflate=-.1 if not x else -.36, seed=3)
+    for x, z, n, lean in ((0, -5.2, 6, 0), (-3.1, -4.9, 4, -.08), (3.1, -4.9, 4, .08), (-5.1, -2.0, 4, -.14), (5.1, -2.0, 4, .14), (-5.1, 1.8, 3, -.18), (5.1, 1.8, 3, .18)):
+        p = (x, 31.4, z); u = np.array([lean, 1, -.05]); q = np.array(p) + u * 3; f = (1, 0, -1); a.strap(H, q, p, 2, 2, foot, f, over=0, inflate=-.1 if not x else -.36, seed=3)
         a.strap(H, q + u * n, q - u * .5, 1, 1, needle, f, over=0, inflate=.05 if not x else -.14, seed=3)
-    # ---- fringe: parted in the middle, one thin loose strand between the brows as on the card, the temples longer
-    for p, q, w, t, i in (((-1.6, 32.4, -4.4), (-4.7, 27.9, -4.9), 2, "light", 0), ((1.6, 32.4, -4.4), (4.8, 28.2, -4.9), 2, "light", 0), ((-.4, 32.3, -4.6), (.5, 29.2, -5.0), 1, "mid", 0)): a.strap(H, p, q, w, 1, lock(t, i, w > 1, q[0] > 0), seed=2)
+    a.one(H, [-5, 30.9, -5], [10, 1, 10], {k: ["2343234323"] for k in ("front", "back", "left", "right")} | {"bottom": ["2" * 10] + ["2........2"] * 8 + ["2" * 10]}, .35, seed=3)      # the band of ice that carries the needles
+    # ---- fringe: parted in the middle; the temples longer
+    for p, q, w, t, i in (((-1.6, 32.4, -4.4), (-5.0, 28.8, -4.9), 2, "light", 0), ((1.6, 32.4, -4.4), (5.0, 29.0, -4.9), 2, "light", 0)): a.strap(H, p, q, w, 1, lock(t, i, w > 1, q[0] > 0), seed=2)
     for s in (-1, 1): a.strap(H, (s * 4.5, 32.2, -3.0), (s * 5.0, 22.4, -4.2), 2, 2, lock("mid", 3, True, s > 0), (s * .5, 0, -1), seed=4)
     # ---- the back: five frozen lengths over the mantle, inner and outer ones at different depths, then five longer ones that fan out and end in icicles
     for i, (x0, x1, x2, w, w2, t, end) in enumerate(((-3.6, -5.6, -9.0, 3, 2, "mid", 5.6), (-1.9, -2.6, -4.4, 3, 3, "light", 1.8), (0, .2, .4, 3, 2, "mid", 4.4), (1.9, 2.8, 4.8, 3, 3, "light", .8), (3.6, 5.8, 9.6, 3, 2, "mid", 6.6))):
@@ -126,9 +127,9 @@ def parts():
     # ---- the mantle of white fur: broad over both shoulders, open in front of the throat
     B = "x_body"
     for s in (-1, 1):
-        a.strap(B, (s * 3.6, 25.4, 0), (s * 9.6, 22.4, 0), 9, 4, fur(1 + s), (s * .5, 1, 0), seed=40)
+        a.strap(B, (s * 4.4, 24.2, .4), (s * 9.8, 21.8, .4), 9, 4, fur(1 + s), (s * .5, 1, 0), seed=40)
         a.strap(B, (s * 8.2, 24.6, 0), (s * 11.0, 17.0, 0), 8, 2, fur(3 + s), (s, .4, 0), seed=41); a.strap(B, (s * 8.0, 20.8, 0), (s * 10.8, 13.8, 0), 6, 2, lambda w, h, d, s=s: {**fur(6 + s)(w, h, d), "top": None}, (s, .4, 0), seed=44)
-        a.strap(B, (s * 5.6, 25.0, -3.6), (s * 5.2, 17.4, -4.6), 6, 2, fur(4 + s), (0, .2, -1), seed=42); a.strap(B, (s * 4.8, 25.2, 3.6), (s * 5.6, 16.4, 5.0), 8, 2, fur(5 + s), (0, .2, 1), seed=43)
+        a.strap(B, (s * 5.8, 23.6, -3.6), (s * 5.4, 16.6, -4.6), 6, 2, fur(4 + s), (0, .2, -1), seed=42); a.strap(B, (s * 4.8, 25.2, 3.6), (s * 5.6, 16.4, 5.0), 8, 2, fur(5 + s), (0, .2, 1), seed=43)
     # ---- cape of frost threads: five open woven strips, knotted every few rows, each thread ends in an icicle
     def weave(m):
         def art(w, h, d):

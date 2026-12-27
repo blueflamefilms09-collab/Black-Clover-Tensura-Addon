@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 import preview as P, archer as A
 V = P.V; SPEC = json.load(open(os.path.join(HERE, "after.json"))); BOW = os.path.join(HERE, SPEC["bow"]["mesh"]); LENGTH = SPEC["bow"]["length"]; FIST = V(-5.5, 13, 0) / 16
-A.CARDS["ravenshot"] = ("source/after.json", True, 14, 7.0, 1.5, (0xFFB478FF, 0xFF8A45E0, 0xFFF0DCFF))      # the bow leans 14 degrees while it is aimed, so that it clears the hair
+A.CARDS["ravenshot"] = ("source/after.json", True, 0, 7.6, 1.4, (0xFFB478FF, 0xFF8A45E0, 0xFFF0DCFF))      # no lean: they aim with an upright bow
 def mesh(stage=""):
     ys = [float(x) for l in open(BOW + ".txt") if l[:4] in ("q 0 ", "q 1 ") for x in l.split()[3:22:5]]; k = LENGTH / (max(ys) - min(ys)); rows = [l.split() for l in open(BOW + stage + ".txt")]; hi = next(float(v[4]) for v in rows if v and v[0] == "glow")
     tex, glow = (np.asarray(Image.open(BOW + e + ".png").convert("RGBA"), float) for e in ("", "_glow")); out = []
@@ -39,15 +39,15 @@ VIEWS = (("front", 0, 5), ("three-quarter", 35, 14), ("right side", 90, 5), ("ba
 if __name__ == "__main__":
     a = sys.argv[1:]; OUT = a[0] if a else os.path.join(HERE, ".."); do = a[1:] or ("look", "details", "weapon"); new = rest(); low = {"arm_r": [0, 6, 0]}; made = "Skin, hair, feathers, raven and clothes script-made; the bow modelled in the Blender Python module."
     if "look" in do:
-        now = P.Follower(os.path.join(HERE, "before.json")); C = (0, 1.08, 0)
-        row = lambda f, foot: P.sheet([(l, tile(f, 520, 600, y, p, 2.15, C)) for l, y, p in VIEWS], 4, f.name, foot); r = [row(now, "No cubes, no bow of their own. Same camera and scale below."), row(new, f"{new.cubes} cubes on top of the skin (limit 65), bow {new.weapon_quads} quads (limit 1500).  " + made)]
+        now = P.Follower(os.path.join(HERE, "before.json")); C = (0, 1.2, 0)
+        row = lambda f, foot: P.sheet([(l, tile(f, 520, 600, y, p, 2.45, C)) for l, y, p in VIEWS] + [("bow in the hand" if f is new else "hands", tile(f, 520, 600, 24, 6, 1.35, (-.3, 1.0, .1)))], 5, f.name, foot); r = [row(now, "No cubes, no bow of their own. Same camera and scale below."), row(new, f"{new.cubes} cubes on top of the skin (limit 65), bow {new.weapon_quads} quads (limit 1500).  " + made)]
         o = Image.new("RGB", (r[0].width, r[0].height * 2)); o.paste(r[0], (0, 0)); o.paste(r[1], (0, r[0].height)); o.save(os.path.join(OUT, "look_before_after.png"))
     if "details" in do:
         aim = drawn(); W = {"arm_r": [45, 0, 0], "arm_l": [-45, 0, 0], "leg_r": [-45, 0, 0], "leg_l": [45, 0, 0]}; X = {k: [-v[0], 0, 0] for k, v in W.items()}; T = lambda f, *a, **k: tile(f, 520, 520, *a, **k)
-        P.sheet([("face", T(new, 0, 3, 1.0, (0, 1.68, 0), low, bow=False)), ("face, their right", T(new, 38, 8, 1.15, (0, 1.68, 0), low, bow=False)), ("face, their left, and the raven", T(new, -42, 8, 1.3, (.12, 1.68, 0), low, bow=False)),
-                 ("back: the cloak of raven feathers", T(new, 180, 8, 2.1, (0, 1.1, 0), low, bow=False)), ("fist in the middle of the grip, front", T(new, 4, 4, 1.0, (-.5, .95, .3))), ("fist on the grip, their right", T(new, 74, 6, 1.0, (-.5, .95, .3))),
-                 ("belts, gem, quiver at the hip", T(new, -40, 6, 1.3, (.1, .72, 0), low, bow=False)), ("drawn: upright bow, arrow on the middle line", T(aim, -90, 4, 2.3, (0, 1.2, .25))), ("drawn, from the front", T(aim, -28, 6, 2.3, (0, 1.2, .1))),
-                 ("arms and legs at 45 degrees", T(new, -40, 8, 2.4, (0, 1.1, 0), W, bow=False)), ("45 degrees, other way", T(new, 40, 8, 2.4, (0, 1.1, 0), X, bow=False)), ("from above, their left", T(new, -125, 32, 2.2, (0, 1.1, 0), low, bow=False))], 3, "Ravenshot (proposal): close views", "The drawn pose comes from _archers/archer.py, the way the other archers shoot.").save(os.path.join(OUT, "look_details.png"))
+        P.sheet([("face", T(new, 0, 3, 1.0, (0, 1.68, 0), low, bow=False)), ("face, their right", T(new, 38, 8, 1.15, (0, 1.68, 0), low, bow=False)), ("face, their left, and the raven", T(new, -42, 8, 1.55, (.2, 1.82, 0), low, bow=False)),
+                 ("back: the cloak of raven feathers", T(new, 180, 8, 2.5, (0, 1.22, 0), low, bow=False)), ("fist in the middle of the grip, front", T(new, 4, 4, 1.0, (-.5, .95, .3))), ("fist on the grip, their right", T(new, 74, 6, 1.0, (-.5, .95, .3))),
+                 ("belts, gem, quiver at the hip", T(new, -40, 6, 1.3, (.1, .72, 0), low, bow=False)), ("drawn: upright bow, arrow on the middle line", T(aim, -90, 4, 2.6, (0, 1.25, .25))), ("drawn, from the front", T(aim, -28, 6, 2.6, (0, 1.25, .1))),
+                 ("arms and legs at 45 degrees", T(new, -40, 8, 2.6, (0, 1.2, 0), W, bow=False)), ("45 degrees, other way", T(new, 40, 8, 2.6, (0, 1.2, 0), X, bow=False)), ("from above, their left", T(new, -125, 32, 2.6, (0, 1.2, 0), low, bow=False))], 3, "Ravenshot (proposal): close views", "The drawn pose comes from _archers/archer.py, the way the other archers shoot.").save(os.path.join(OUT, "look_details.png"))
     if "weapon" in do:
         B = [("side", bare("", 640, 860, 0, 0, 1.5)), ("three-quarter", bare("", 640, 860, 40, 8, 1.5)), ("from the front (the foe's view)", bare("", 640, 860, -90, 0, 1.5)), ("raven head, close", bare("", 640, 560, 14, 6, .55, (-.05, .78, 0))), ("full draw, arrow with raven feathers", bare("_pull3", 640, 560, 0, 0, 2.2)), ("in the hand", tile(new, 640, 560, 50, 6, 2.1, (-.2, 1.05, .2)))]
         o = Image.new("RGB", (1920, 860 + 560 + 66), (18, 20, 28)); d = P.ImageDraw.Draw(o); d.text((12, 8), "Twin Omen, Ravenshot's bow (proposal)", (255, 205, 90), P.font(18))

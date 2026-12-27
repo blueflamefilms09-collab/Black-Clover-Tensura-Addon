@@ -12,22 +12,22 @@ from heads import paint_head
 
 LIGHT = ["#ffcf5c", "#ffe08a", "#fff0b8", "#fffbe6"]                                      # rune light: the glow mask takes these colours and nothing else
 MATS = {"s": ["#7c4634", "#a0633f", "#c08254", "#d79c6c", "#eab888"], "h": ["#1b1b49", "#2a2c72", "#3b419b", "#5660c2", "#8890ea"],
-        "p": ["#241029", "#3d1a3d", "#582650", "#743564", "#924d7c"], "k": ["#150c1e", "#20142c", "#2d1e3b", "#3e2b4c", "#543f62"], "g": ["#6a3c17", "#a36a23", "#d39b36", "#f0c65e", "#ffeaa0"],
+        "p": ["#26103a", "#40205a", "#5c2f78", "#7a4296", "#9c62b4"], "k": ["#150c1e", "#20142c", "#2d1e3b", "#3e2b4c", "#543f62"], "g": ["#6a3c17", "#a36a23", "#d39b36", "#f0c65e", "#ffeaa0"],
         "w": ["#8d82ab", "#b3a9cb", "#d6cee4", "#ece7f3", "#fbf8ff"], "v": ["#3c2278", "#5a36a6", "#7d55cf", "#a582ea", "#d0b8fb"]}
 flat = lambda c: [c] * 5
 for l, c in {"D": "#1b1b49", "M": "#2a2c72", "L": "#3b419b", "S": "#5660c2", "O": "#8890ea", "1": "#6a3c17", "2": "#a36a23", "3": "#d39b36", "4": "#f0c65e", "5": "#ffeaa0",
-             "x": LIGHT[2], "y": LIGHT[0], "z": LIGHT[3], "V": "#a582ea", "W": "#d0b8fb", "U": "#5a36a6", "P": "#582650", "Q": "#3d1a3d", "R": "#743564", "K": "#20142c", "N": "#d6cee4", "B": "#b3a9cb", "F": "#fbf8ff"}.items(): MATS[l] = flat(c)
+             "x": LIGHT[2], "y": LIGHT[0], "z": LIGHT[3], "V": "#a582ea", "W": "#d0b8fb", "U": "#5a36a6", "P": "#5c2f78", "Q": "#40205a", "R": "#7a4296", "K": "#20142c", "N": "#d6cee4", "B": "#b3a9cb", "F": "#fbf8ff"}.items(): MATS[l] = flat(c)
 
 # ------------------------------------------------------------------ skin
 def skin():
     s = Skin(MATS); paint_head(s, "folgen", "#a8620c", "#ffc83c", "#15143a"); F = lambda x, y, c, o=False: s.px("head", "front", x, y, c, over=o)
     for y in range(8):
-        for x in range(8): F(x, y, ("h", 1 + (x % 3 == 1)) if y < 2 or (x in (0, 7) and y < 4) else ("s", 2 if x in (0, 7) or y == 7 else 3)); F(x, y, None, True)
+        for x in range(8): F(x, y, ("h", 1 + (x % 3 == 1)) if y < 2 or (x in (0, 7) and y < 4) else ("s", 2 if x in (0, 7) else 3)); F(x, y, None, True)
     for x in (0, 1, 2, 4, 5, 6, 7): F(x, 0, ("h", 2 + x % 2), True)
     for x in (0, 7): F(x, 1, ("h", 2), True); F(x, 2, ("h", 1), True)
     for a, b in ((1, 2), (6, 5)):                                                           # calm gold eyes under a dark lash, a friendly crooked smile
         F(a, 3, "#15143a"); F(b, 3, "#15143a"); F(a, 4, "#e8dfee"); F(b, 4, "#a8620c"); F(a, 5, "#fffaf0"); F(b, 5, "#ffc83c")
-    for x, y, l in ((3, 7, 0), (4, 7, 0), (2, 6, 0), (5, 6, 0)): F(x, y, ("s", l))
+    for x, y, l in ((3, 7, 1), (4, 7, 1), (2, 6, 1), (5, 7, 2)): F(x, y, ("s", l))
     for f in ("right", "left", "back"):
         for x in range(8):
             for y in range(8):
@@ -108,28 +108,28 @@ def parts():
     for i, (p, q, w, t, c, fl) in enumerate((((-.1, 33.0, -4.1), (-2.0, 30.2, -5.3), 2, "light", 2, True), ((-1.8, 33.0, -4.0), (-4.5, 29.4, -5.2), 2, "mid", 2, True), ((-3.2, 32.6, -3.6), (-6.0, 27.6, -4.7), 2, "light", 3, True),
                                              ((1.2, 33.0, -4.1), (3.0, 30.5, -5.3), 2, "light", 2, False), ((2.8, 32.8, -3.9), (5.9, 29.2, -4.8), 2, "mid", 3, False))): a.strap(H, p, q, w, 1, strand(t, 1, c, fl), (q[0] * .08, .2, -1), seed=i)
     # ---- crown: two broad locks combed back from the parting
-    for s, w, t in ((-1, 5, "mid"), (1, 4, "light")): a.strap(H, (s * 2.2 + .3, 32.7, -4.4), (s * 1.9, 32.8, 4.0), w, 1, strand(t, 3), (s * .16, 1, 0), seed=9)
-    a.strap(H, (.3, 33.3, -4.2), (0, 33.4, 3.6), 3, 1, strand("light", 2), (0, 1, 0), seed=10)
-    for s, y in ((-1, 30.6), (1, 31.4)): a.strap("sway_back", (s * 1.6, 33.2, 3.2), (s * 4.0, y, 7.0), 2, 1, strand("light", 1, 2, s < 0), (s * .3, 1, .3), seed=11)
+    for s, w, t in ((-1, 5, "mid"), (1, 4, "light")): a.strap(H, (s * 2.2 + .3, 32.6, -4.4), (s * 1.9, 33.6, 4.2), w, 1, strand(t, 3), (s * .16, 1, 0), seed=9)
+    a.strap(H, (.3, 33.1, -4.2), (0, 34.5, 3.8), 3, 1, strand("light", 2), (0, 1, 0), seed=10)
+    for s, y in ((-1, 30.6), (1, 31.4)): a.strap("sway_back", (s * 1.6, 33.8, 2.8), (s * 4.0, y, 7.6), 2, 1, strand("light", 1, 2, s < 0), (s * .3, 1, .3), seed=11)
     # ---- wild tips over the ears, long locks before the shoulders
-    for s in (-1, 1): a.strap(H, (s * 4.3, 32.0, -.6), (s * 6.4, 26.4, .8 + s * .3), 3, 1, strand("mid", 2, 3, s < 0), (s, .2, -.15), seed=12)
-    for s, y in ((-1, 20.2), (1, 18.6)): a.strap("sway_locks", (s * 4.6, 30.6, -3.6), (s * 5.2, 25.4, -4.5), 2, 1, strand("dark", 0, 0), (s * .5, 0, -1), seed=14); a.strap("sway_locks", (s * 5.2, 25.6, -4.5), (s * 4.7, y, -4.9), 2, 1, strand("mid", 1, 3, s < 0), (s * .5, 0, -1), seed=15)
-    # ---- the back: three layered lengths, a low bun behind their left ear with an ivory pin, two loose ends
-    for x, x1, y, t in ((-3.1, -4.2, 20.5, "mid"), (-.6, -1.2, 18.6, "light"), (2.4, 2.2, 21.5, "mid")): a.strap("sway_back", (x, 32.2, 4.2), (x1, y, 5.6), 3, 1, strand(t, 4, 3, x < 0), (0, 0, 1), seed=18)
+    for s in (-1, 1): a.strap(H, (s * 4.3, 32.2, -1.2), (s * 6.8, 26.6, -.8), 3, 1, strand("light", 2, 3, s < 0), (s, .2, -.15), seed=12); a.strap(H, (s * 4.2, 32.4, 1.6), (s * 7.0, 24.4, 3.4), 3, 1, strand("mid", 3, 3, s > 0), (s, .2, .25), seed=13)
+    for s, y in ((-1, 20.2), (1, 18.6)): a.strap("sway_locks", (s * 4.6, 30.6, -3.6), (s * 5.4, 25.4, -4.5), 2, 1, strand("mid", 3, 0), (s * .5, 0, -1), seed=14); a.strap("sway_locks", (s * 5.4, 25.6, -4.5), (s * 4.5, y, -5.1), 2, 1, strand("light", 1, 3, s < 0), (s * .5, 0, -1), seed=15)
+    # ---- the back: three layered lengths that swing out at the ends, a flick at the crown, a low bun behind their left ear with an ivory pin, two loose ends
+    for x, x1, y, z, t in ((-3.1, -5.4, 20.0, 7.6, "mid"), (-.6, -1.6, 17.4, 8.4, "light"), (2.4, 2.4, 21.5, 6.4, "mid")): a.strap("sway_back", (x, 32.4, 3.9), (x1, y, z), 3, 1, strand(t, 4, 3, x < 0), (0, 0, 1), seed=18)
+    a.strap("sway_back", (-1.0, 34.6, 2.8), (-1.6, 28.6, 8.4), 3, 1, strand("light", 1, 2, True), (0, .5, 1), seed=19)
     knot = {"front": ["MLLM", "LSOL", "LOSL", "MLLM"], "back": ["MLLM", "LSOL", "LOSL", "MLLM"], "left": ["MLM", "LSL", "LSL", "MLM"], "right": ["MLM", "LSL", "LSL", "MLM"], "top": ["LSSL"] * 3, "bottom": ["DMMD"] * 3}
     B = "sway_bun"; a.one(B, [.8, 23.6, 5.4], [4, 4, 3], knot, .1, [0, 0, 40], [2.8, 25.6, 6.9], seed=20)
     a.strap(B, (2.8, 26.4, 4.7), (4.0, 24.6, 9.1), 3, 3, lambda w, h, d: {f: v for f, v in four(lambda q, b: ["vvv"[:q] if y == 0 else "MLM"[:q] if y % 2 else "LSL"[:q] for y in range(b)], w, h, d, "S").items()}, (0, 1, 0), over=-2, inflate=.1, seed=21)
     a.strap(B, (6.9, 29.4, 6.4), (-.9, 23.4, 8.0), 1, 1, lambda w, h, d: four(lambda q, b: ["4", "5"] + ["F"] * (b - 3) + ["N"], 1, h, 1, "4"), (0, 0, 1), over=0, seed=22)
     a.strap(B, (3.2, 24.2, 7.0), (6.0, 15.6, 7.8), 2, 1, strand("light", 2, 3), (0, 0, 1), seed=23); a.strap(B, (2.0, 24.0, 7.2), (1.8, 14.4, 7.6), 2, 1, strand("mid", 3, 3, True), (0, 0, 1), seed=24)
-    # ---- the gold monocle on their left eye, and its chain
-    a.one(H, [0, 25, -5.2], [4, 4, 1], sheet([".54.", "4..5", "4..4", ".44."], 1), -.3, seed=25)
-    a.strap("sway_monocle", (4.0, 26.6, -4.8), (3.9, 22.2, -4.6), 1, 1, lambda w, h, d: four(lambda q, b: ["4" if y % 2 else "2" for y in range(b)], 1, h, 1, "4"), over=0, inflate=-.2, seed=26)
+    # ---- the gold monocle on their left eye (half rim: the eye and its lash stay free), and its chain
+    a.one(H, [0, 25, -5.2], [4, 4, 1], sheet(["....", "...5", "...4", ".54."], 1), -.3, seed=25)
+    a.strap("sway_monocle", (3.9, 26.0, -4.8), (3.9, 22.2, -4.6), 1, 1, lambda w, h, d: four(lambda q, b: ["4" if y % 2 else "2" for y in range(b)], 1, h, 1, "4"), over=0, inflate=-.2, seed=26)
     # ---- the rune band: written by the quill, it leaves their right shoulder, goes round the back and once round the body
-    runes = (["..4..", ".4x4.", "4xKx4", ".4x4.", "..4.."], ["..4..", ".4K4.", "4xxx4", ".4K4.", "..4.."], ["..4..", ".4x4.", "4KxK4", ".4x4.", "..4.."])
-    n = 10
+    n, step = 7, 45; Y = (21.6, 18.8, 15.9, 12.8, 10.3, 9.2, 9.0)      # the heights pass under the hand and the strap of the book; each cube is a diamond of rune light on its piece of the gold thread, so the thread has no gaps
     for i in range(n):
-        f = math.radians(98 + 30 * i); r = 11.6 + .5 * math.sin(f); c = np.array([-r * math.sin(f), 21.2 - 1.5 * i, -r * math.cos(f)]); t = np.array([-math.cos(f) * r * math.radians(30), -1.5, math.sin(f) * r * math.radians(30)]); o = np.array([-math.sin(f), 0, -math.cos(f)]); up = np.cross(t, o); up *= np.sign(up[1]) / np.linalg.norm(up)
-        rows = runes[i // 2 % 3] if i % 2 == 0 else ["4544544"]; h, w = len(rows), len(rows[0]); a.strap(("float_rune_high", "float_rune_mid", "float_rune_low")[min(2, i * 3 // n)], c + up * h / 2, c - up * h / 2, w, 1, lambda w, hh, d, rows=rows: sheet(rows, d), o, over=0, inflate=-.25, seed=30)
+        f = math.radians(110 + step * i); r = 11.6; c = np.array([-r * math.sin(f), Y[i], -r * math.cos(f)]); d = r * math.radians(step); t = np.array([-math.cos(f) * d, (Y[min(n - 1, i + 1)] - Y[max(0, i - 1)]) / (min(n - 1, i + 1) - max(0, i - 1)), math.sin(f) * d]); o = np.array([-math.sin(f), 0, -math.cos(f)]); up = np.cross(t, o); up *= np.sign(up[1]) / np.linalg.norm(up)
+        rows = ["....44....", "...4xy4...", "444x" + ("11", "1y", "y1")[i % 3] + "x444", "...3yx3...", "....33...."]; a.strap(("float_rune_high", "float_rune_mid", "float_rune_low")[min(2, i * 3 // n)], c + up * 2.5, c - up * 2.5, 10, 1, lambda w, hh, d, rows=rows: sheet(rows, d), o, over=0, inflate=-.05, seed=30)
     return a.save(ID + "_parts")
 
 def armour():
@@ -144,7 +144,7 @@ def armour():
     for s in (-1, 1):
         o = -9.4 if s < 0 else 4.4; pv = [s * 4.4, 24.6, 0]; r = [0, 0, -s * 9]
         a.one(T, [o, 24.3, -3], [5, 1, 6], {f: ["5" + "4" * (w - 2) + "5"] for f, w in (("front", 5), ("back", 5), ("left", 6), ("right", 6))} | {"top": ["44444", "4PPP4", "4P5P4", "4P5P4", "4PPP4", "44444"], "bottom": ["22222"] * 6}, .5, r, pv, seed=5)
-        cord = lambda w, h, sh: ["".join(("333" if (x + sh) % 2 else "545")[y % 3] if y < h - (x * 2 + sh) % 3 else "." for x in range(w)) for y in range(h)]
+        cord = lambda w, h, sh: ["".join(("121" if (x + sh) % 2 else "545")[y % 3] if y < h - (x * 2 + sh) % 3 else "." for x in range(w)) for y in range(h)]
         a.one(T, [o, 20.1, -3], [5, 4, 6], {"front": cord(5, 4, 0), "back": cord(5, 4, 1), "left": cord(6, 4, 1), "right": cord(6, 4, 0)}, .3, r, pv, seed=6)
     # ---- short shoulder cape at the back, gold lined
     for s in (-1, 1): a.strap("sway_cape", (s * 2.5, 24.4, 2.9), (s * 4.4, 13.4, 5.4), 5, 1, tail("P", "3", [2, 1, 0, 0, 1] if s < 0 else [1, 0, 0, 1, 2], ((1, 3), (2, 3), (3, 3), (2, 4), (2, 2)), "l" if s > 0 else "r"), (s * .12, 0, 1), seed=8)
@@ -163,7 +163,7 @@ def armour():
     # ---- on one side only: the violet sash; on the other the little star globe on its chain, with a tassel at the buckle
     a.strap("sway_sash", (2.4, 12.6, -3.9), (3.4, 3.4, -5.7), 3, 1, lambda w, h, d: sheet(["4V4"] + ["UVU"] * (h - 5) + ["4V4", "UVU", ".VU", "..U"], d, "V"), seed=24)
     a.strap("sway_sash", (0, 11.2, -4.0), (0, 4.2, -4.7), 1, 1, lambda w, h, d: four(lambda q, b: ["4", "5", "4"] + ["V"] * (b - 5) + ["U", "U"], 1, h, 1, "4"), inflate=.05, seed=25)
-    S = "sway_sphere"; c = [-5.6, 6.6, -5.2]; a.strap(S, (-4.2, 11.6, -3.6), (-5.6, 9.4, -5.0), 1, 1, lambda w, h, d: four(lambda q, b: ["4" if y % 2 else "2" for y in range(b)], 1, h, 1, "4"), over=0, inflate=-.1, seed=27)
+    S = "sway_sphere"; c = [-5.6, 5.4, -5.2]; a.strap(S, (-4.2, 11.6, -3.6), (-5.6, 8.2, -5.0), 1, 1, lambda w, h, d: four(lambda q, b: ["4" if y % 2 else "2" for y in range(b)], 1, h, 1, "4"), over=0, inflate=-.1, seed=27)
     orb = ["UVU", "VWV", "UVU"]; a.one(S, [c[0] - 1.5, c[1] - 1.5, c[2] - 1.5], [3, 3, 3], {f: orb for f in ("front", "back", "left", "right", "top", "bottom")}, -.15, [0, 45, 0], c, seed=28)
     ring = [".4444."] + ["4....4"] * 4 + [".3333."]
     for r in ([0, 20, 20], [0, 110, -20]): a.one(S, [c[0] - 3, c[1] - 3, c[2] - .5], [6, 6, 1], sheet(ring, 1), -.25, r, c, seed=29)

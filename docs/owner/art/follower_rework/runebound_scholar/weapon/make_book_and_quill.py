@@ -10,7 +10,7 @@ code = open(SRC, encoding="utf8").read()
 for a, b in (('{"veilbow": veilbow, "brokenbond": brokenbond}[wid]()', "DESIGNS[wid]()"), ("docs/owner/art/follower_rework/weapons/veilbow_brokenbond/src_tools/build.py", "docs/owner/art/follower_rework/runebound_scholar/weapon/make_book_and_quill.py")): assert a in code; code = code.replace(a, b)
 K = {"__name__": "kit", "__file__": SRC, "DESIGNS": {}}; exec(compile(code, SRC, "exec"), K); TMP = K["OUT"] = tempfile.mkdtemp(dir=os.environ.get("TMPDIR")); K["BUDGET"] = 1100
 bl, np, material, tag, box, rect, octa, grade, halo, aura_strip = (K[n] for n in ("bl", "np", "material", "tag", "box", "rect", "octa", "grade", "halo", "aura_strip"))
-K["AURA"]["rune"] = (255, 214, 120); GOLD = ("6a3c17", "a36a23", "d39b36", "f0c65e", "ffeaa0"); PLUM = ("1d0d22", "341634", "4e2047", "6b2f5c", "8a4672")
+K["AURA"]["rune"] = (255, 214, 120); GOLD = ("6a3c17", "a36a23", "d39b36", "f0c65e", "ffeaa0"); PLUM = ("1e0d2e", "361a4c", "50286a", "6e3a88", "8f54a6")
 HX, HY = 23, 15                                                                         # half width and half height of the open book
 
 GLYPH = (("101", "111", "010"), ("110", "011", "110"), ("111", "010", "101"), ("011", "110", "010"), ("101", "010", "111"), ("010", "111", "101"))
@@ -77,12 +77,6 @@ def book():
     # ---- the hand strap under the spine: the hand is pushed through it (4 x 4 pixels = 8 x 8 units, with the sleeve's air round it)
     for x in (-5.0, 5.0): box("strap", (x, -5, -5.2), (1.2, 5, 10.8), strapm, along=(0, 0, 1))
     box("strap", (0, -5, -10.6), (11.2, 5, 1.2), strapm, along=(1, 0, 0)); box("buckle", (5.2, -5, -4.6), (1.8, 6.2, 3.6), gold)
-    # ---- one leaf has folded itself into a bird and lifts off (the card's birds; a single one)
-    bird = material("bird", ("e8b64c", "ffe08a", "fff3c8", "fffdf2"), lambda P, n, d, s: -1.1 * (d < .8), glow=.16, edge=0, grain=0); O = Vector((-9, 2, 26)); tri = lambda *p: tuple(Vector(q) for q in p)
-    B = {"body": [(0, 7.5, .5), (2.2, 0, 0), (0, -8.5, 3.4), (-2.2, 0, 0), (0, 0, 2.2), (0, 0, -2.4)], "wing_r": [(1.2, 2.6, 1.4), (13.5, -2.5, 8.2), (1.2, -3.2, 1.4), (4.5, 0, 2.2)], "wing_l": [(-1.2, 2.6, 1.4), (-11.5, -3.5, 10.6), (-1.2, -3.2, 1.4), (-4.2, 0, 2.6)], "neck": [(0, 6.6, .9), (0, 11.4, 5.8), (1.1, 5.2, 1.2), (-1.1, 5.2, 1.2)], "beak": [(0, 11.4, 5.8), (0, 14.2, 4.6), (.8, 10.8, 4.6), (-.8, 10.8, 4.6)]}
-    FA = {"body": [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (1, 0, 5), (2, 1, 5), (3, 2, 5), (0, 3, 5)], "w": [(0, 1, 3), (1, 2, 3), (0, 2, 1), (0, 3, 2)]}
-    for k, v in B.items(): o = bl.obj("bird", [tuple(Vector(p) + O) for p in v], FA["body" if k == "body" else "w"], bird, "bird"); bl.outward(o); tag(o, (1, 0, .4) if "wing" in k else (0, 1, 0))
-    halo("bird_halo", tuple(O + Vector((0, 0, 2))), 9, "rune", .22, planes="y")
     return dict(height=1., place="0.9 0.9 0", gripxyz=(0., 0., 0.), glow="FFF2CC 0.06 0.55 0.90", stages={}, grip=.5)
 
 def quill():

@@ -34,7 +34,7 @@ def skin():
             elif x in (0, 7, 3, 4): F(x, y, ("s", 2 if x in (0, 7) else 3))
     for x, y in ((0, 0), (2, 0), (3, 0), (5, 0), (6, 0), (7, 0), (4, 1), (5, 1), (6, 1), (7, 1), (7, 2), (5, 2), (0, 1)): F(x, y, ("D" if (x + y) % 2 else "C", 2), over=True)                        # the fringe falls to their left and stays above the brow
     for x in (1, 2, 5, 6): F(x, 3, "#2a1218")
-    F(0, 2, ("h", 1)); F(1, 2, ("h", 2)); F(6, 2, ("h", 2)); F(7, 2, ("h", 1)); F(2, 3, "#3b1a1c"); F(5, 3, "#3b1a1c"); F(3, 6, ("s", 1)); F(4, 6, ("s", 1))                                         # pale brows drawn down, a firm mouth
+    F(0, 2, ("h", 1)); F(1, 2, ("h", 2)); F(6, 2, ("h", 2)); F(7, 2, ("h", 1)); F(2, 3, "#3b1a1c"); F(5, 3, "#3b1a1c"); F(3, 6, "#7e3230"); F(4, 6, "#7e3230")                                         # pale brows drawn down, a firm mouth
     # body: a dark fitted suit under the plate, closed to the throat with a gold line
     U = "uuuu|uuuuuuuu|uuuu|uuuuuuuu"; K = "kkkk|kkkkkkkk|kkkk|kkkkkkkk"
     s.strip("body", [K, "kkkk|kkGkkGkk|kkkk|kkkkkkkk"] + [K] * 5 + [U] * 3 + ["bbbb|bbbbbbbb|bbbb|bbbbbbbb"] * 2, seed=11, folds=.12)
@@ -89,7 +89,9 @@ def plume(miss, flip=False, short=False):
                 else: l = 2 if end - y == 1 else l
                 R[y][x] = str(l)
         return ["".join(r[::-1] if flip else r) for r in R]
-    return lambda w, h, d: sheet(fn(w, h), d, "5")
+    def art(w, h, d):                                                                    # the edges close with the nearest pixel of the row: seen from the side the burnt end is solid, not an open frame
+        f = sheet(fn(w, h), d, "5"); return f | {"right": [(r.lstrip(".") or ".")[0] * d for r in f["front"]], "left": [(r.rstrip(".") or ".")[-1] * d for r in f["front"]]}
+    return art
 def torn(m, inn, miss, holes=(), hem=True):
     """hanging cloth with a torn, still glowing end; the back (outside) in m, the inside in inn"""
     def fn(q):

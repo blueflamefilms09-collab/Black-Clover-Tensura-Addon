@@ -4,8 +4,8 @@ import json, math, os, sys
 sys.dont_write_bytecode = True
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-ARM_R, ARM_L = [76, 6, 14], [42, 4, 24]                     # forward, outward, inward turn: the right hand above, the left one below, as on the card
-CENTRE, UNIT = np.array([.3, 15.2, 12.8]), .235               # the middle of the snowflake in pixels; pixels in one unit of the mesh
+ARM_R, ARM_L = [78, 6, 2], [46, 4, -4]                     # forward, outward, inward turn: the right hand above, the left one below, as on the card
+CENTRE, UNIT = np.array([.3, 14.8, 12.8]), .225               # the middle of the snowflake in pixels; pixels in one unit of the mesh
 V = lambda *a: np.array(a, float)
 def turn(deg):
     """the same as preview.turn"""

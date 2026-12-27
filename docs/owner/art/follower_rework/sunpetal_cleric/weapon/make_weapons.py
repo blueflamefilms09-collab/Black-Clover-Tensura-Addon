@@ -87,9 +87,9 @@ def jug():
     # a gold sunflower in relief on both sides, and two leaves on the shoulder beside it
     for sg in (1, -1):
         for k in range(9):                                 # each petal is a flat pyramid: four faces, no back
-            t = D(40 * k); o = bl.obj("petal", [(0, 1.6, 0), (1.5, 4.6, .3), (0, 8.2, 0), (-1.5, 4.6, .3), (0, 4.4, .9)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], m["petal_low"], "emblem"); grade(o, lambda p: min(1, max(0, (p.y - 1.6) / 6.6))); bl.move(o, rot=(-24, 0, 0)); bl.move(o, rot=(0, 0, 40 * k)); bl.move(o, (.4, cy - .8, 10.1)); tag(o, (-S(t), C(t), 0))
+            t = D(40 * k); o = bl.obj("petal", [(0, 1.2, 0), (1.35, 3.9, .3), (0, 6.8, 0), (-1.35, 3.9, .3), (0, 3.8, .9)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], m["petal_low"], "emblem"); grade(o, lambda p: min(1, max(0, (p.y - 1.2) / 5.6))); bl.move(o, rot=(-13, 0, 0)); bl.move(o, rot=(0, 0, 40 * k)); bl.move(o, (.4, cy - .8, 10.3)); tag(o, (-S(t), C(t), 0))
             sg > 0 or bl.move(o, scale=(1, 1, -1))
-        o = box("amber", (.4, cy - .8, sg * 9.8), (2.8, 2.8, 1.8), m["ember"], rot=(0, 0, 45)); o["part"] = "emblem"
+        o = box("amber", (.4, cy - .8, sg * 10.3), (2.8, 2.8, 1.8), m["ember"], rot=(0, 0, 45)); o["part"] = "emblem"
         for x, r in ((-6.6, 38), (7.4, -30)): o = leaf("spray", 4.6, 2.2, m["sepal"], "emblem", curl=-.05, rows=((0, .3), (.5, 1.))); bl.move(o, rot=(-32, 0, r)); bl.move(o, (x * .82, cy + 4.0, 6.6)); sg > 0 or bl.move(o, scale=(1, 1, -1)); tag(o)
     # the golden water: one thick stream with a bright heart, a thin one beside it, and three drops that have just left it
     dn = Vector((-S(D(POUR)), -C(D(POUR)), 0)); fw = Vector((-C(D(POUR)), S(D(POUR)), 0)); o0 = Vector((a[4][0], a[4][1], 0)) + dn * 3.6; W = lambda f, d, z=0.: o0 + fw * f + dn * d + Vector((0, 0, z))

@@ -12,11 +12,12 @@ strand, sheet, four, swap = hp.strand, hp.sheet, hp.four, hp.swap
 
 AMETHYST = ["#9a50f0", "#b478ff", "#cc9cff", "#e4c8ff", "#fbf0ff"]                       # the one light on them: the cut stones and the raven's eye; the glow mask takes this row and nothing else
 flat = lambda **k: {n: [c] * 5 for n, c in k.items()}
-MATS = {"s": ["#a87c86", "#cda49f", "#e8c8bc", "#f5dfd2", "#fdf2ea"], "h": ["#110d19", "#1c1627", "#292036", "#3b2f50", "#54446e"], "k": ["#130f1b", "#1d1729", "#2b2239", "#3c3150", "#53456b"],
+MATS = {"s": ["#a87c80", "#cda298", "#ecccbd", "#f6ddcf", "#fdf0e8"], "h": ["#110d19", "#1c1627", "#292036", "#3b2f50", "#54446e"], "k": ["#130f1b", "#1d1729", "#2b2239", "#3c3150", "#53456b"],
         "p": ["#2a113c", "#3e1a55", "#56296f", "#71398c", "#9156ae"], "g": ["#6b431a", "#a06f28", "#d8a648", "#f0cd74", "#fff0b4"], "c": AMETHYST,
-        **flat(D="#191425", M="#292139", L="#3b3153", S="#5c4e80", O="#8c7eb6"),                       # hair: black with a violet shine
-        **{str(i + 1): [c] * 5 for i, c in enumerate(("#100c18", "#191423", "#231c30", "#332a47", "#4d4072", "#7a66ab"))},   # raven feathers, dark to sheen
-        **flat(B="#5c536c", N="#938aa8", G="#d8a648", Y="#f0cd74", E=AMETHYST[1], W=AMETHYST[4])}
+        **flat(D="#14101d", M="#1f192c", L="#2e2640", S="#463a64", O="#6b5c94"),                       # hair: black with a violet shine
+        **{str(i + 1): [c] * 5 for i, c in enumerate(("#100c18", "#191423", "#2a2239", "#362c4b", "#4d4072", "#7a66ab"))},   # raven feathers, dark to sheen
+        **flat(a="#0f111b", b="#181d2e", d="#252d47", e="#38456c", f="#5a6ea2"),                              # the bird itself: blue-black like a real raven, so that it stands off the violet cloak and hair
+        **flat(B="#6d6680", N="#a9a2ba", G="#d8a648", Y="#f0cd74", E=AMETHYST[1], W=AMETHYST[4])}
 hp.MATS, hp.OUT, hp.LIGHT, hp.CRYSTAL = MATS, OUT, [], AMETHYST
 
 # ------------------------------------------------------------------ skin
@@ -25,11 +26,11 @@ def skin():
     face = ["hhhhhhhh", "hhhhhhhh", "hssssssh", "ssssssss", "ssssssss", "ssssssss", "ssssssss", "ssssssss"]                                  # parted on their right, swept to their left; the cube locks follow the same line
     for y, r in enumerate(face):
         for x, m in enumerate(r):
-            F(x, y, None, True); 1 < y and y not in (3, 4, 5) and F(x, y, (m, (2 if x in (0, 7) or y == 7 else 3) if m == "s" else 1))
-            if y in (3, 4, 5) and x in (0, 3, 4, 7): F(x, y, (m, 2 if x in (0, 7) else 3))
+            F(x, y, None, True); 1 < y and y not in (3, 4, 5) and F(x, y, (m, (2 if y == 7 and x in (0, 7) else 3) if m == "s" else 1))
+            if y in (3, 4, 5) and x in (0, 3, 4, 7): F(x, y, (m, 3))
     for x, y in ((3, 2), (4, 2), (5, 2), (6, 2)): F(x, y, ("s", 2))                                    # shadow of the fringe
     for a, b in ((1, 2), (6, 5)): F(a, 3, "#1a1026"); F(b, 3, "#3a2444"); F(a, 4, "#fbf6ff"); F(b, 4, "#5a2a9a"); F(a, 5, "#e8dcf0"); F(b, 5, "#b478ff")
-    for x, c in ((3, "#a85c6c"), (4, "#a85c6c"), (5, "#c98a8c")): F(x, 6, c)            # a small knowing smile, up at one corner
+    for x, c in ((3, "#b8707a"), (4, "#b8707a"), (5, "#dba9a2")): F(x, 6, c)            # a small knowing smile, up at one corner
     for x in range(8): F(x, 0, ("h", 2 + x % 2), True)
     # body: black leather bodice with a gold-edged neckline, a plum cloth wound round the waist
     body = ["kkkk|kkkkkkkk|kkkk|kkkkkkkk", "kkkk|kkkkkkkk|kkkk|kkkkkkkk", "kkkk|kkkkkkkk|kkkk|kkkkkkkk", "kkkk|kkkkkkkk|kkkk|kkkkkkkk", "kkkk|kkkkkkkk|kkkk|kkkkkkkk", "kkkk|kkkkkkkk|kkkk|kkkkkkkk", "kkpp|pkkkkkkk|kkkk|kkkkkkkk", "kppp|pppkkkkk|kkkk|kkkkkkkk", "pppp|pppppkkk|kkkk|kkkkkkpp", "pppp|pppppppp|kkpp|pppppppp"] + ["kkkk|kkkkkkkk|kkkk|kkkkkkkk"] * 2
@@ -51,7 +52,7 @@ def skin():
 def plumes(n=2, tone=0, flip=False, first=0):
     """one piece covered with real raven feathers, n side by side, in staggered rows that lie over each other like on a bird: each feather has a pale leading edge, a dark quill, a dark far edge and a leaf point with a violet shine.
     The lowest row ends in free points of different length. tone 0 lies underneath and is darkest"""
-    e, v, d, tip = ("3114", "3215", "4325")[tone]
+    e, v, d, tip = ("3112", "4213", "5314", "fbad")[tone]
     def fn(a, b):
         R = [["."] * a for _ in range(b)]; k = a / n; step = 4; rows = max(1, round(b / step))
         for i in range(rows):                                                            # from the lowest row up: the upper ones cover the lower ones
@@ -63,8 +64,7 @@ def plumes(n=2, tone=0, flip=False, first=0):
                     cut = 0 if w < 3 else {3: (1, 0, 1), 4: (2, 0, 0, 1)}[min(w, 4)][min(x, 3)]
                     for y in range(max(0, z - step - 3), z - cut):
                         c = e if x == 0 else d if x == w - 1 else v
-                        if x == w // 2 and y < z - cut - 2: c = d
-                        if y == z - cut - 1 and x < w - 1: c = tip if x == w // 2 or tone else e
+                        if y == z - cut - 1 and x < w - 1: c = tip if x == w // 2 else e
                         R[y][x0 + x] = c
         for x in range(a): R[0][x] = d
         return ["".join(r[::-1] if flip else r) for r in R]
@@ -86,7 +86,7 @@ def cloth(m, inn, miss, marks=(), trim="g"):
 def parts():
     HP = (0, 24, 0); a = hp.Kit({"x_head": (None, HP, ""), "sway_hair": ("x_head", (0, 31, 4), ""), "sway_locks": ("x_head", (0, 31, -3), ""), "sway_wisps": ("x_head", (4.6, 29, 1), ""), "sway_earring": ("x_head", (-4.5, 26, -.4), ""),
         "x_body": (None, HP, ""), "sway_cloak_low": ("x_body", (0, 16, 4), ""), "sway_cloak_mid": ("x_body", (0, 20.5, 3.6), ""), "sway_cloak_top": ("x_body", (0, 24.5, 3), ""), "sway_ruff": ("x_body", (4, 24.6, -2.8), ""),
-        "raven": ("x_body", (9, 26, .2), ""), "raven_head": ("raven", (10.6, 31, -1), ""), "raven_wing_r": ("raven", (8.6, 31, -1.8), ""), "raven_wing_l": ("raven", (10.8, 31, 1.2), ""), "raven_tail": ("raven", (7.7, 27.6, 1.2), ""),
+        "raven": ("x_body", (9.1, 23.6, .2), ""), "raven_skull": ("raven", (11.2, 30, -1.5), ""), "raven_wing_r": ("raven", (9.2, 29.6, -2.9), ""), "raven_wing_l": ("raven", (12, 29.6, 1), ""), "raven_tail": ("raven", (7, 25.6, 1.8), ""),
         "x_arm_r": (None, (-5, 21.5, 0), ""), "sway_pinion_r": ("x_arm_r", (-5, 24.5, 0), ""), "x_arm_l": (None, (5, 21.5, 0), ""), "sway_pinion_low": ("x_arm_l", (6, 21, 0), ""), "sway_pinion_top": ("x_arm_l", (5, 25, 0), "")}); H = "x_head"
     # ---- hair: parted on their right, falling to both sides from the parting; the fringe is swept across the brow to their left and past the eye, chin-long all round, the ends turn out in the wind
     for i, (p, q, t, c, s) in enumerate((((-2.0, 33.0, -4.3), (1.4, 30.2, -5.2), "light", 2, 1), ((-.9, 33.2, -4.2), (3.6, 29.8, -5.0), "mid", 2, 0), ((.6, 33.0, -4.0), (5.3, 28.0, -4.8), "light", 3, 1), ((-2.2, 33.0, -4.2), (-3.9, 30.4, -4.9), "mid", 2, 0), ((-3.0, 32.7, -3.9), (-5.0, 27.2, -4.5), "light", 2, 0))): a.strap(H, p, q, 2, 1, strand(t, bool(s), c, q[0] < 0), (.12 * q[0], .2, -1), seed=2 + i)
@@ -104,15 +104,16 @@ def parts():
     a.strap("sway_ruff", (3.4, 24.9, -2.7), (4.9, 14.0, -3.9), 5, 1, plumes(2, 1, True, 1), (.15, 0, -1), seed=40)
     for p, q, n, w in (((5.8, 21.4, -2.8), (7.0, 13.8, -4.4), (.2, 0, -1), 5), ((7.4, 22.4, 0), (10.6, 13.6, 0), (1, .3, 0), 6), ((5.8, 21.4, 2.8), (7.0, 13.4, 4.6), (.2, 0, 1), 5)): a.strap("sway_pinion_low", p, q, w, 1, plumes(2, 0, n[2] > 0, 0), n, seed=42)
     for p, q, n, w in (((4.7, 25.0, -2.0), (9.4, 18.8, -4.6), (.5, .5, -1), 5), ((4.6, 25.4, .2), (12.0, 19.8, .4), (.7, 1, 0), 6), ((4.7, 25.0, 2.2), (9.6, 18.6, 5.0), (.5, .5, 1), 5)): a.strap("sway_pinion_top", p, q, w, 1, plumes(2, 2, n[2] > 0, 0), n, seed=46)
-    for z, z2, q in ((-1.2, -.6, 21.4), (1.7, 1.0, 20.6)): a.strap("sway_pinion_r", (-4.4, 25.2, z), (-10.6, q, z * 1.9), 5, 1, plumes(2, 2 if z < 0 else 1, z > 0, 0), (-.8, 1, z2 * .6), seed=50)
-    # ---- the raven on their left shoulder: one real little bird, half as tall as the head
-    R, f = "raven", np.array((.80, 0, -.60)); L = np.array((.60, 0, .80)); at = lambda u, y, l=0: tuple(np.array((9.0, y - .5, .2)) + f * u + L * l)                       # f = where the bird looks (forward and out, so that it shows its side to whoever stands before them), L = its left
-    a.strap(R, at(1.7, 31.4), at(-1.6, 26.6), 3, 3, lambda w, h, d: four(lambda q, b: ["454", "343", "434", "343", "232", "232"][:b], w, h, d, "3"), tuple(f), seed=54, inflate=.2)
-    side = lambda m: ["454", "3E3" , "343"]; a.strap("raven_head", at(2.6, 33.4), at(2.6, 30.4), 3, 3, lambda w, h, d: {"front": ["454", "343", "343"], "back": ["343", "232", "232"], "left": ["544", "E43", "433"], "right": ["445", "34E", "334"], "top": ["343", "454", "454"], "bottom": ["222"] * 3}, tuple(f), over=0, seed=55, inflate=.25)
-    a.strap("raven_head", at(5.4, 32.6), at(5.4, 30.6), 1, 3, lambda w, h, d: {"left": ["NNN", "B.."], "right": ["NNN", "..B"], "front": ["N", "B"], "top": ["N", "N", "N"], "bottom": ["B", "B", "B"]}, tuple(f), over=0, seed=56)
-    for s, b in ((-1, "raven_wing_r"), (1, "raven_wing_l")): a.strap(b, at(.9, 31.4, 1.9 * s), at(-4.2, 26.4, 2.9 * s), 4, 1, plumes(2, 2, s > 0), tuple(L * s + (0, .3, 0)), seed=57)
-    a.strap("raven_tail", at(-1.6, 27.6), at(-5.6, 24.8), 3, 1, plumes(1, 1), tuple(-f + (0, .9, 0)), seed=59)
-    a.strap(R, at(.2, 27.0), at(.2, 25.0), 3, 1, lambda w, h, d: {"front": ["B.B", "B.B"], "back": ["B.B", "B.B"], "left": ["B", "B"], "right": ["B", "B"]}, tuple(f), over=0, seed=60)
+    for z, z2, q in ((-1.2, -.6, 21.4), (1.7, 1.0, 20.6)): a.strap("sway_pinion_r", (-4.4, 25.2, z), (-9.4, q - 2.4, z * 1.9), 5, 1, plumes(2, 2 if z < 0 else 1, z > 0, 0), (-.8, 1, z2 * .6), seed=50)
+    # ---- the raven on their left shoulder: one real little bird that sits, chest up, wings folded over the tail
+    R, f = "raven", np.array((.80, 0, -.60)); L = np.array((.60, 0, .80)); at = lambda u, y, l=0: tuple(np.array((9.1, y - 2.4, .2)) + f * u + L * l)                       # f = where the bird looks (forward and out, so that it shows its side to whoever stands before them), L = its left
+    a.strap(R, at(1.9, 32.6), at(-2.0, 27.4), 4, 4, lambda w, h, d: four(lambda q, b: ["dedd", "dbdd", "bdbd", "dbdb", "bbdb", "babb", "abab", "aaaa"][:b], w, h, d, "b"), tuple(f), seed=54, over=0)
+    a.strap("raven_skull", at(2.9, 35.2), at(2.9, 32.2), 3, 3, lambda w, h, d: {"front": ["ded", "bdb", "bdb"], "back": ["bdb", "bab", "bab"], "left": ["fee", "Ede", "bbd"], "right": ["eef", "edE", "dbb"], "top": ["ded", "efe", "ded"], "bottom": ["aaa"] * 3}, tuple(f), over=0, seed=55, inflate=.15)
+    a.strap("raven_skull", at(5.5, 34.2), at(5.5, 32.2), 1, 2, lambda w, h, d: {"left": ["NN", "BB"], "right": ["NN", "BB"], "front": ["N", "B"], "top": ["N"] * 2, "bottom": ["B"] * 2}, tuple(f), over=0, seed=56, inflate=.1)
+    a.strap("raven_skull", at(7.0, 33.9), at(7.0, 32.9), 1, 2, lambda w, h, d: four(lambda q, b: ["N" * q], w, h, d, "B"), tuple(f), over=0, seed=56, inflate=-.15)                              # the hooked tip of the beak
+    for s, b in ((-1, "raven_wing_r"), (1, "raven_wing_l")): a.strap(b, at(1.9, 32.4, 2.4 * s), at(-5.2, 26.4, 1.7 * s), 5, 1, plumes(2, 3, s < 0), tuple(L * s + (0, .12, 0)), seed=57)
+    a.strap("raven_tail", at(-2.6, 28.2), at(-7.0, 24.0), 3, 1, plumes(1, 3), tuple(-f + (0, .9, 0)), seed=59)
+    a.strap(R, at(.2, 28.0), at(.2, 25.0), 3, 1, lambda w, h, d: {"front": ["B.B"] * h, "back": ["B.B"] * h, "left": ["B"] * h, "right": ["B"] * h}, tuple(f), over=0, seed=60)
     return a.save("ravenshot_parts")
 
 def armour():
@@ -120,16 +121,15 @@ def armour():
         "armorRightArm": (None, (-5, 21.5, 0), ""), "armorLeftArm": (None, (5, 21.5, 0), ""), "armorRightBoot": (None, (-2, 12, 0), ""), "armorLeftBoot": (None, (2, 12, 0), "")}); T = "armorBody"
     band = lambda w, h: ["g" * w, "kkggkk" if w == 6 else "k" * w, "kkggkk" if w == 6 else "k" * w]
     a.one(T, [-3, 22.4, -2.5], [6, 3, 5], four(band, 6, 3, 5), .15, seed=3)                                                      # the high collar
-    a.one(T, [2.6, 18.6, -5.4], [4, 4, 1], {f: ["gggg", "gkkg", "gkkg", "gggg"] for f in ("front", "back")} | {f: ["g"] * 4 for f in ("left", "right")} | {f: ["gggg"] for f in ("top", "bottom")}, .1, [0, 0, 45], [4.6, 20.6, -4.9], seed=5)
-    a.one(T, [3.6, 19.6, -5.9], [2, 2, 1], "c", .1, [0, 0, 45], [4.6, 20.6, -5.4], seed=6)                                      # the amethyst brooch that holds the cloak
-    a.strap("sway_chain", (4.2, 18.6, -4.9), (1.2, 13.4, -4.2), 1, 1, lambda w, h, d: four(lambda q, b: ["g" if y % 2 else "k" for y in range(b - 1)] + ["Y"], 1, h, 1, "g"), inflate=-.15, seed=7)
-    buckle = lambda x: lambda w, h: (["k" * x + "ggg" + "k" * (w - x - 3), "k" * x + "gkg" + "k" * (w - x - 3), "k" * x + "ggg" + "k" * (w - x - 3)] if w == 8 else ["kkkk"] * 3)[:h]
+    for z, r_, art in ((-4.9, 0, ["GgG", "ggg", "GgG"]), (-5.4, 45, ["gYg", "YEY", "gYg"])): a.one(T, [3.1, 19.1, z], [3, 3, 1], {f: art for f in ("front", "back")} | {f: ["g"] * 3 for f in ("left", "right")} | {f: ["ggg"] for f in ("top", "bottom")}, .1, [0, 0, r_], [4.6, 20.6, z + .5], seed=5)     # the star brooch with its amethyst that holds the cloak
+    a.strap("sway_chain", (4.0, 18.4, -4.6), (1.2, 13.4, -4.2), 1, 1, lambda w, h, d: four(lambda q, b: ["g" if y % 2 else "k" for y in range(b - 1)] + ["Y"], 1, h, 1, "g"), inflate=-.15, seed=7)
+    buckle = lambda x: lambda w, h: (["k" * x + "ggg" + "k" * (w - x - 3), "kgkgkgkg"[:x] + "gkg" + "k" * (w - x - 3), "k" * x + "ggg" + "k" * (w - x - 3)] if w == 8 else ["kkkk", "kgkg", "kkkk"])[:h]
     a.one(T, [-4, 12.4, -2], [8, 2, 4], four(lambda w, h: ["kkkggkkk", "kkkggkkk"] if w == 8 else ["kkkk"] * 2, 8, 2, 4), .45, seed=9); a.one(T, [-4, 9.8, -2], [8, 3, 4], four(buckle(4), 8, 3, 4, "k"), .75, [0, 0, 7], [0, 11, 0], seed=10)
-    a.one("sway_gem", [-3.0, 6.6, -4.5], [3, 3, 1], {f: ["ggg", "gcg", "ggg"] for f in ("front", "back")} | {f: ["g"] * 3 for f in ("left", "right")} | {f: ["ggg"] for f in ("top", "bottom")}, -.1, [0, 0, 45], [-1.5, 8.1, -4], seed=11)
+    a.one("sway_gem", [-3.0, 5.4, -4.7], [3, 5, 1], {f: [".g.", "gEg", "EWE", "gEg", ".g."] for f in ("front", "back")} | {f: [".", "g", "E", "g", "."] for f in ("left", "right")} | {f: ["..."] for f in ("top", "bottom")}, 0, seed=11)      # the long amethyst drop that hangs from the belt
     # ---- the skirt: a long embroidered plum front on their left, a short one on their right that leaves the strapped thigh free, sides and a train
     star = ((2, 2), (1, 3), (3, 3), (2, 4))
     a.strap("sway_skirt_front", (2.1, 11.8, -2.9), (3.0, 1.8, -4.4), 5, 1, cloth("p", "k", [3, 2, 1, 0, 1], star), (.05, 0, -1), seed=14)
-    a.strap("sway_skirt_front", (-2.5, 11.8, -2.9), (-3.8, 5.6, -4.0), 4, 1, cloth("k", "p", [0, 1, 2, 3]), (-.1, 0, -1), seed=15)
+    a.strap("sway_skirt_front", (-2.5, 11.8, -2.9), (-3.8, 5.6, -4.0), 4, 1, cloth("p", "k", [0, 1, 2, 3]), (-.1, 0, -1), seed=15)
     a.strap("sway_skirt_side", (4.4, 11.8, 0), (6.2, 2.4, .4), 5, 1, cloth("k", "p", [1, 0, 0, 1, 2]), (1, 0, 0), seed=16)
     a.strap("sway_skirt_side", (-4.4, 11.8, .4), (-6.0, 3.4, 1.0), 5, 1, cloth("p", "k", [2, 1, 0, 0, 1]), (-1, 0, 0), seed=17)
     # ---- the quiver at their left hip: black leather, gold rim and foot, arrows with raven feathers

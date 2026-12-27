@@ -40,7 +40,7 @@ def loom():
     tag(bl.loft("heart", [bl.ring(y, bl.circle(r, 6)) for y, r in ((-4.4, .1), (0, 3.2), (4.4, .1))], core, part="heart")); bl.move(bpy.data.objects["heart"], rot=(90, 0, 0))
     halo("heart_halo", (0, 0, 0), 15, "violet", .42, planes="z"); halo("heart_glow", (0, 0, 0), 7, "frost", .5, planes="zx")
     # eight threads: one from every finger of the two hands, each to its own knot on the flake
-    for hand, goals in (("r", ((-60, 32), (-60, 22), (0, 26), (0, 33))), ("l", ((180, 33), (180, 24), (120, 30), (60, 30)))):
+    for hand, goals in (("r", ((-60, 32), (-60, 22), (0, 26), (0, 33))), ("l", ((180, 24), (120, 23), (120, 32), (60, 31)))):
         for i, (a, r) in enumerate(goals):
             p = Vector(finger(hand, i)); q = at(a, r); side = Vector((0, 0, 1)).cross(q - p).normalized(); bend = 1.1 * (i - 1.5) * (1 if hand == "r" else -1)
             m = (p + q) / 2 + side * bend + Vector((0, 0, 1.5)); path = bl.smooth_path([p, m, q], 3); tag(bl.sweep("thread", path, rect(.55, .55), thread, part="thread", caps=(False, False)), (q - p).normalized())

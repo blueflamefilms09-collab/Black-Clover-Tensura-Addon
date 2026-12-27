@@ -79,11 +79,13 @@ def cloth(body="23432", tip=(1, 0, 0, 1), trim="", inside="1", eye=False):
         return ["".join(r) for r in R]
     def art(w, h, d): o, i = fn(w, h, True), [r[::-1] for r in fn(w, h, False)]; return {"front": o, "back": i, "right": [r[0] * d for r in o], "left": [r[-1] * d for r in o], "top": [o[0]] * d}
     return art
-RING = [".xyyyyx.", "x......x", *["y......y"] * 4, "x......x", ".xyyyyx."]
+GEM = lambda R: {"top": R, "bottom": [r.replace("x", "d").replace("y", "e") for r in R]}
+RING = (((7, 1, 5), {**GEM(["yy...yy", *["y.....y"] * 3, "yy...yy"]), "front": ["yy...yy"], "back": ["yy...yy"], "left": ["yyyyy"], "right": ["yyyyy"]}), ((5, 1, 7), {**GEM(["yyyyy", *["....."] * 5, "yyyyy"]), "front": ["yyyyy"], "back": ["yyyyy"], "left": ["x.....x"], "right": ["x.....x"]}))      # one ring, closed all round, corners cut: two crossed cubes
 
+WIND = (((-6.4, 38.7, 9.2), (-1, .1, .1)), ((-13.7, 23.6, 11.2), (.05, -1, 0)))                       # middle and direction of the hair there
 def parts():
     HP = (0, 24, 0); a = Kit({"x_head": (None, HP, ""), "sway_tail": ("x_head", (0, 33, 4.5), ""), "sway_tail_low": ("sway_tail", (-13.4, 32.5, 10), ""), "sway_locks": ("x_head", (0, 31, -4), ""), "sway_tassel": ("x_head", (-3.4, 32.6, 4.6), ""), "sway_earrings": ("x_head", (0, 26, 0), ""),
-             **{f"float_ring_{i}": ("sway_tail" if i < 2 else "sway_tail_low", c, "") for i, c in enumerate(((-4.8, 38.9, 9.0), (-13.2, 33.4, 10.0), (-13.8, 20.6, 11.0)))}}); H = "x_head"
+             **{f"float_ring_{i}": (("sway_tail", "sway_tail_low")[i], WIND[i][0], "") for i in (0, 1)}}); H = "x_head"
     # ---- fringe: swept to their left from a parting over the right eye, ends above the brows; a long thin lock beside each cheek
     for i, (p, q, w, t, c, fl) in enumerate((((-1.4, 32.5, -4.4), (-3.7, 29.6, -5.0), 2, "mid", 2, False), ((-.2, 32.6, -4.5), (.9, 30.0, -5.1), 3, "light", 2, True), ((2.2, 32.6, -4.4), (3.8, 29.0, -5.0), 2, "mid", 2, True))): a.strap(H, p, q, w, 1, strand(t, False, c, fl), seed=i + 2)
     for s, y in ((-1, 23.6), (1, 21.6)): a.strap("sway_locks", (s * 4.3, 32.0, -3.6), (s * 5.1, 26.6, -4.1), 2, 1, strand("mid"), (s * .7, 0, -1), seed=8); a.strap("sway_locks", (s * 5.0, 27.2, -4.1), (s * 5.7, y, -4.4), 1, 1, strand("light"), (s * .7, 0, -1), seed=9)
@@ -102,9 +104,9 @@ def parts():
         for j in range(len(w)):
             end = j == len(w) - 1; tw = np.radians(35 * j + (0 if sd == 30 else 90)); a.strap(T if j < 4 else U, pts[j], pts[j + 1], w[j], 1 if end or w[j] == 3 else 2, strand(tones[j], j in (2, 4), 4 if end else 0, sd == 40), (-.5 * np.cos(tw), .4, 1), over=1.0, seed=sd)
     a.strap(T, (-9.6, 38.6, 9.2), (-16.4, 38.4, 9.8), 2, 1, strand("mid", False, 4), (0, .5, 1), seed=50)
-    # ---- three rings of wind round the tail: the only thing on the body that gives light
-    for i, (c, d) in enumerate((((-4.8, 38.9, 9.0), (-1, .45, .3)), ((-13.2, 33.4, 10.0), (-.35, -1, .1)), ((-13.8, 20.6, 11.0), (.05, -1, .1)))):
-        n = 8; a.one(f"float_ring_{i}", [c[0] - n / 2, c[1] - .5, c[2] - n / 2], [n, 1, n], {"top": RING, "bottom": RING, **{f: [".xyyyyx."] for f in ("front", "back", "left", "right")}}, 0, euler(frame(d, (.2, .1, -1))), list(c), seed=60)
+    # ---- two closed rings of wind round the tail: the only thing on the body that gives light
+    for i, (c, d) in enumerate(WIND):
+        for n, art in RING: a.one(f"float_ring_{i}", [c[0] - n[0] / 2, c[1] - .5, c[2] - n[2] / 2], n, art, .3, euler(frame(d, (0, .4, 1))), list(c), seed=60)
     return a.save("tempest_dancer_parts")
 
 def armour():

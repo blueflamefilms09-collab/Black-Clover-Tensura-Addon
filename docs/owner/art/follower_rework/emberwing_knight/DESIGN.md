@@ -13,13 +13,13 @@ Nothing here is in the mod. All pictures are offline renders, not pictures from 
 | Skin 64 x 64, slim arms | 32 colours, head template "folgen" | script (`skin_kit.py`) |
 | Hair, ear wing, eye light, wings (`_parts`) | 41 cubes | script-made (fallback), not Blockbench, not Blender |
 | Scarf, plate, belt, sash, hip plates, boots (`_armour`) | 24 cubes | script-made (fallback) |
-| Together | 65 cubes (limit 65), glow on 4.2 % of the pieces' texels | |
+| Together | 65 cubes (limit 65), glow on 4.7 % of the pieces' texels | |
 | Sword "Cinderflow", 2.15 blocks | 1118 quads with its glow copies (limit 1500), no loose particles | real Blender 5.3.1 as a Python module, driven by script; colours painted by script |
 
 `skin_check.py` with `--geo`: 0 FAIL. Moving groups: `source/groups.txt` (both wings, scarf in three parts, sash, hip plates, shoulder cloth).
 
 **Weak points, honestly**
-- Seen exactly from the side, the feathers are thin and their burnt ends look like small open frames.
+- The feathers' side edges are closed down to the end, so from the side they are solid. From the front or back a few of these edges show as hair-thin lines below the burnt ends, and between the views as small loose flakes of ember.
 - The curls are 16 turned cubes; close up they read as soft blocks more than as ringlets.
 - The orange scarf end lies between orange wings, so from behind it stands out less than on the card.
 - The wings are about 2.8 blocks wide and may touch walls or other followers.

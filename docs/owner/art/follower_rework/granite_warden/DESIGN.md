@@ -4,7 +4,7 @@
 Pictures: `look_before_after.png`, `look_details.png`, `weapon.png`.
 
 ## What comes from the card
-Dark weathered face with a broad nose, angry white brows and violet eyes; a plum cloth hood with a gold edge (the card shows cloth, not a stone helm); a huge pale beard with two thick braids, gold rings and loose ends; white fur on the shoulders; stone tiles over a wide belly; gold belt with a mountain clasp; plum tabard with a gold diamond and a second cloth beside it; skirt of stone shingles; stone gauntlets; a hewn stone hammer with gold bands and a crystal-filled crack; a stone shield with a crystal ring and a roaring gold lion.
+Dark weathered face with a broad nose, angry white brows and violet eyes; a plum cloth hood with a gold edge (the card shows cloth, not a stone helm); a huge pale beard with a bright moustache, two thick braids, gold rings and loose ends; white fur on the shoulders; stone tiles over a wide belly; gold belt with a mountain clasp; plum tabard with a gold diamond and a second cloth beside it; skirt of stone shingles; stone gauntlets; a hewn stone hammer with gold bands and a crystal-filled crack; a stone shield with a crystal ring and a roaring gold lion.
 My own: the crystals growing out of the shoulder stones (taller on their right; asked for in the roster), the mountain sign on the hood's back, the crystals on top of the hammer, a round shield instead of the card's many-cornered one (roster).
 
 ## Colours
@@ -25,7 +25,11 @@ The script-made parts are the fallback of rule 15: neither the Blender nor the B
 ## In the hands
 The haft goes through the right fist with the pommel below it, the striking face looks forward. The left fist closes round the leather bar on the shield's back. `source/after.json` has the form of `hollow_star`; the mod's baker was tried on it with the lines of `source/groups.txt` (output to a temporary folder) and read everything: 15 groups, 7 of them moving parts.
 
+## Changed in the review
+The eyes stand free now: the side locks of the beard were moved down and out, brown skin lies beside the whites, the violet is brighter. The moustache is a shape of its own, and every turn of the braids has a dark groove, so the beard no longer reads as a grey block.
+
 ## Honest weak points
+- From straight ahead the braids are short plump turns; the twist is clearest close up.
 - The model is not shorter than the others: the player body cannot shrink its legs here, so "dwarf" comes from width, beard and hood only.
 - The shield covers their left chest and part of one braid from the front. Seen from their right front, the hammer head stands beside the hood and hides its edge.
 - The hammer leans 32 degrees outward inside its mesh file, so that it clears the head. As an item for players it needs a straight copy (`LEAN = 0` in `make_weapons.py`).

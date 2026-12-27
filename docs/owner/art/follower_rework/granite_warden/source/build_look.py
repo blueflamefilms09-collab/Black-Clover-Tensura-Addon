@@ -25,12 +25,12 @@ def skin():
             for y in range(8): s.px("head", f, x, y, ("p", 1 if f != "front" else 0)); s.px("head", f, x, y, None, over=True)
     for y in range(1, 8):                                                        # brown weathered face, wrinkles over the nose, hollow cheeks
         for x in range(8): F(x, y, ("s", 1 if x in (0, 7) or y == 1 else 2))
-    for x, y, l in ((2, 1, 2), (5, 1, 2), (3, 2, 3), (4, 2, 3), (3, 3, 1), (4, 3, 1), (1, 6, 3), (6, 6, 3), (0, 3, 1), (7, 3, 1)): F(x, y, ("s", l))
-    for a, b in ((1, 2), (6, 5)): F(a, 3, "#2a1712"); F(b, 3, "#2a1712"); F(a, 4, "#ffffff"); F(b, 4, "#7a35dd"); F(a, 5, "#cfc4d8"); F(b, 5, "#cd98ff")
+    for x, y, l in ((2, 1, 2), (5, 1, 2), (3, 2, 3), (4, 2, 3), (3, 3, 1), (4, 3, 1), (1, 6, 3), (6, 6, 3), (1, 2, 3), (6, 2, 3), (2, 2, 3), (5, 2, 3), (0, 3, 1), (7, 3, 1)): F(x, y, ("s", l))
+    for a, b in ((1, 2), (6, 5)): F(a, 3, "#2a1712"); F(b, 3, "#2a1712"); F(a, 4, "#ffffff"); F(b, 4, "#8a3cf0"); F(a, 5, "#efe8f6"); F(b, 5, "#d8aaff")
     for x in range(8):                                                           # the beard starts on the skin, so no gap opens under the cubes
         F(x, 7, ("b", (1, 2, 3, 2, 2, 3, 2, 1)[x]))
-        if x in (0, 7): [F(x, y, ("b", 1 + y % 2)) for y in (5, 6)]
-    for x, y in ((0, 4), (0, 5), (0, 6), (0, 7), (7, 4), (7, 5), (7, 6), (7, 7), (1, 7), (6, 7), (2, 7), (5, 7)): s.px("head", "front", x, y, ("b", 3 - y % 2), over=True)
+        if x in (0, 7): [F(x, y, ("b", 1 + y % 2)) for y in (6,)]                       # brown skin stays beside the eyes
+    for x, y in ((0, 6), (0, 7), (7, 6), (7, 7), (1, 7), (6, 7), (2, 7), (5, 7)): s.px("head", "front", x, y, ("b", 3 - y % 2), over=True)
     for f in ("right", "left"):                                                  # grey hair over the ears in the shadow of the hood
         for x in range(8):
             near = x > 3 if f == "right" else x < 4
@@ -97,9 +97,12 @@ def lock(tone=0, tip=0, flip=False, shine=False):
     return fn
 def knot(k):
     """one turn of a braid: the strand runs slantwise over it"""
-    P = ["5542", "5421", "4213", "2134"]                                           # light strand on top, its shadow, the next strand coming from the other side
-    def f(a, b): return [(P[y % 4] if k % 2 else P[y % 4][::-1])[:a] for y in range(b)]
+    P = ["3455", "2345", "1344", "1234"]                                           # one plump lobe: light on its outer shoulder, a dark groove where it dives under the next one
+    def f(a, b): R = [P[min(3, y)] for y in range(b - 1)] + ["1111"]; return [(q if k % 2 else q[::-1])[:a] for q in R]
     return lambda w, h, d: six(f(w, h), f(d, h), None, ["4" * w] * d, ["1" * w] * d)
+def whisker(w, h, d):
+    """half a moustache: bright on top, one dark line below, ends in a point"""
+    R = ["5" * w if y < h - 1 else "5" + "." * (w - 1) for y in range(h)]; return thin(R, d, "5") | {"left": ["1" * d] * h, "right": ["1" * d] * h}
 def ring(w, h, d): f = lambda a: ["I" * a, "".join("JF"[x % 2] for x in range(a)), "G" * a][:h]; return six(f(w), f(d), None, ["H" * w] * d, ["G" * w] * d)
 def fur(k=0, w0=0):
     """white-beige fur in tufts: ragged lower edge, darker towards the root of every tuft"""
@@ -156,15 +159,15 @@ def parts():
         a.strap(H, (s * -.3, 35.9, -5.6), (s * 6.7, 30.8, -5.6), 2, 1, rim(s > 0), (0, 0, -1), .1); a.strap(H, (s * 6.3, 31.6, -5.5), (s * 7.3, 22.8, -4.9), 2, 1, rim(s > 0), (0, 0, -1), .1)
     a.strap(H, (0, 35.4, 5.3), (0, 22.4, 7.4), 12, 1, swap(hood(None, True, True)), (0, 0, -1))
     # ---- face: bushy brows, a broad nose, a moustache that leaves the mouth's shadow free
-    for s in (-1, 1): a.strap(H, (s * .8, 29.1, -4.7), (s * 4.6, 30.3, -4.6), 1, 1, lock(1), (0, 0, -1), .1); a.strap(H, (s * .3, 24.7, -5.8), (s * 5.4, 22.9, -5.9), 2, 2, lock(1, 2, s < 0), (0, 0, -1))
+    for s in (-1, 1): a.strap(H, (s * .8, 29.1, -4.7), (s * 4.6, 30.3, -4.6), 1, 1, lock(1), (0, 0, -1), .1); a.strap(H, (s * .1, 24.7, -6.9), (s * 4.9, 20.7, -8.9), 2, 2, whisker, (0, 0, -1))
     a.one(H, [-1, 25.3, -5.8], [2, 2, 2], lambda w, h, d: six(["no", "ml"], ["nm", "lk"], None, ["nn"] * 2, ["kk"] * 2))
     # ---- the beard: a full block from the cheeks, locks that spread to both sides, one long lock in the middle, two thick braids with gold rings and loose ends
-    a.one(W, [-4, 19.2, -6.2], [8, 5, 3], lambda w, h, d: lock(0)(w, h, d))
+    a.one(W, [-4, 19.2, -6.2], [8, 5, 3], lambda w, h, d: lock(2)(w, h, d))
     for s in (-1, 1):
-        a.strap(W, (s * 4.4, 27.2, -4.3), (s * 5.6, 18.6, -5.4), 3, 2, lock(0, 3, s < 0), (s * .4, 0, -1)); a.strap(W, (s * 3.6, 22.6, -5.4), (s * 5.8, 14.2, -5.2), 3, 1, lock(2, 3, s < 0), (s * .3, 0, -1))
-    a.strap(W, (0, 22.8, -6.6), (0, 14.9, -6.6), 3, 1, lock(0, 3, None))
+        a.strap(W, (s * 5.3, 27.4, -4.1), (s * 6.0, 18.6, -5.6), 2, 2, lock(0, 3, s < 0), (s * .4, 0, -1)); a.strap(W, (s * 3.6, 22.6, -5.4), (s * 5.8, 14.2, -5.2), 3, 1, lock(2, 3, s < 0), (s * .3, 0, -1))
+    a.strap(W, (0, 23.2, -6.9), (0, 13.4, -7.4), 3, 1, lock(2, 4, None))
     for s, b in ((-1, "sway_braid_r"), (1, "sway_braid_l")):
-        P = [(2.4, 24.4), (3.5, 21.7), (2.5, 19.1), (3.3, 16.6)]
+        P = [(2.5, 23.4), (3.5, 21.0), (2.5, 18.6), (3.3, 16.2)]
         for i in range(3): a.strap(b, (s * P[i][0], P[i][1], -7.0), (s * P[i + 1][0], P[i + 1][1], -7.1), 4, 3, knot(i + (s > 0)), inflate=(.2, .1, -.1)[i])
         a.one(b, [s * 3.1 - 2, 14.0, -9.1], [4, 3, 4], ring, .15); a.strap(b, (s * 3.1, 14.2, -7.0), (s * 3.6, 7.6, -7.4), 4, 3, lock(1, 3, None), inflate=-.1)
     # ---- fur over both shoulders, chest side and back

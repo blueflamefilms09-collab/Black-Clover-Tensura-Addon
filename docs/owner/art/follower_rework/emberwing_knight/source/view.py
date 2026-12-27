@@ -18,7 +18,7 @@ def swordsheet():
 if __name__ == "__main__":
     f = P.Follower(AFTER); n = f"{f.cubes} cubes on top of the skin (limit 65), sword {f.weapon_quads} quads (limit 1500).  Skin and pieces script-made, sword modelled in Blender's Python module."; VIEWS = (("front", 0, 5), ("three-quarter", 35, 14), ("right side", 90, 5), ("back", 180, 5))
     if "quick" in sys.argv: P.sheet([(l, tile(f, 480, 560, y, p, 2.9, C)) for l, y, p in VIEWS] + [("face", tile(f, 480, 560, 0, 3, 1.0, (0, 1.72, 0), None, False)), ("face left", tile(f, 480, 560, -40, 10, 1.3, (0, 1.65, 0), None, False)), ("their left, behind", tile(f, 480, 560, -140, 20, 2.9, C)), ("chest", tile(f, 480, 560, -12, 4, 1.3, (0, .95, 0), None, False))], 4, "quick", n).save(os.path.join(os.environ["TMPDIR"], "quick.png")); sys.exit()
-    what = sys.argv[1:] or ["look", "details", "weapon"]; row = lambda f, foot: P.sheet([(l, tile(f, 560, 600, y, p, 3.4, (-.28 * (y == 0), 1.12, 0))) for l, y, p in VIEWS], 4, f.name, foot)
+    what = sys.argv[1:] or ["look", "details", "weapon"]; row = lambda f, foot: P.sheet([(l, tile(f, 560, 600, y, p, 3.4, (-.28 * (y == 0), 1.12, 0))) for l, y, p in VIEWS] + [("sword in the hand" if f.cubes else "hands", tile(f, 560, 600, 20, 8, 2.1, (-.75, .75, .3)))], 5, f.name, foot)
     if "look" in what:
         a, b = row(P.Follower(os.path.join(HERE, "before.json")), "The shared SSR warrior skin, no pieces of their own. Same camera and scale below."), row(f, n)
         o = Image.new("RGB", (a.width, a.height + b.height)); o.paste(a, (0, 0)); o.paste(b, (0, a.height)); o.save(os.path.join(OUT, "look_before_after.png"))

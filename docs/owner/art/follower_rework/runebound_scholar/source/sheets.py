@@ -7,8 +7,8 @@ import numpy as np
 from PIL import Image
 V = P.V; OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, ".."); WHAT = sys.argv[2] if len(sys.argv) > 2 else "look weapon"
 NOTE = "Skin, hair, clothes and rune band script-made; book and quill modelled in the Blender Python module."
-POSE = {"arm_r": [66, 30, 0], "arm_l": [44, 20, 0]}
-HOLD = {"book": dict(hand="l", point=(0, -5, 0), at=(6, 13, 2.75), tilt=180, twist=-90), "quill": dict(hand="r", point=(0, 0, 0), at=(-6, 13.1, 0), tilt=52, twist=200)}      # point = the point of the mesh that sits at `at` (pixels, hanging arm, front +z)
+POSE = {"arm_r": [66, 30, 0], "arm_l": [42, 20, 0]}
+HOLD = {"book": dict(hand="l", point=(0, -5, 0), at=(6, 13, 2.75), tilt=156, twist=-90), "quill": dict(hand="r", point=(0, 0, 0), at=(-6, 13.1, 0), tilt=52, twist=200)}      # point = the point of the mesh that sits at `at` (pixels, hanging arm, front +z)
 UNIT = {"book": 1 / 33, "quill": 1 / 50}                      # blocks a mesh unit
 def spec():
     W = []
@@ -35,7 +35,7 @@ if __name__ == "__main__":
     if "look" in WHAT:
         VW = (("front", 0, 5), ("three-quarter", 35, 14), ("right side", 90, 5), ("back", 180, 5), ("weapon in hand", -32, 24)); b = P.Follower(os.path.join(HERE, "before.json")); row = lambda g, t: P.sheet([(l, tile(g, 600, 600, y, p, 3.25, C)) for l, y, p in VW], 5, g.name, t); A, B = row(b, "No cubes, no weapon of their own. Same camera and scale below."), row(f, foot)
         o = Image.new("RGB", (A.width, A.height + B.height)); o.paste(A, (0, 0)); o.paste(B, (0, A.height)); o.save(os.path.join(OUT, "look_before_after.png"))
-        T = [("face", tile(f, 600, 520, 8, 4, .95, (0, 1.72, .2))), ("face, from their left", tile(f, 600, 520, -28, 6, 1.05, (0, 1.70, .1))), ("back", tile(f, 600, 520, 160, 12, 1.9, (0, 1.2, 0))), ("quill in the fist", tile(f, 600, 520, 30, 8, .9, (-.68, 1.12, .6))),
+        T = [("face", tile(f, 600, 520, 8, 4, .95, (0, 1.72, .2))), ("face, from their left", tile(f, 600, 520, -28, 6, 1.05, (0, 1.70, .1))), ("back", tile(f, 600, 520, 160, 12, 1.9, (0, 1.2, 0))), ("quill in the fist", tile(f, 600, 520, 78, 4, 1.15, (-.45, 1.05, .45))),
              ("arms down 45 degrees back, legs 45 degrees", tile(f, 600, 520, 40, 8, 2.5, C, {"arm_r": [-45, 8, 0], "arm_l": [45, 6, 0], "leg_r": [45, 0, 0], "leg_l": [-45, 0, 0]})), ("the other way, from behind", tile(f, 600, 520, 215, 8, 2.5, C, {"arm_r": [45, 8, 0], "arm_l": [20, 6, 0], "leg_r": [-45, 0, 0], "leg_l": [45, 0, 0]})), ("the hand through the strap under the book", tile(f, 600, 520, -60, -30, 1.0, (.55, .98, .5))), ("belt, star globe and sash", tile(f, 600, 520, 28, 4, 1.2, (-.05, .5, .3)))]
         P.sheet(T, 4, "Runebound Scholar: details", foot).save(os.path.join(OUT, "look_details.png"))
     if "weapon" in WHAT:

@@ -147,13 +147,13 @@ def armour():
     # ---- the copper coil on their right hip, with its bent pipe into the belt
     coil = four(lambda w, h: ["q" * w if y % 2 else "Q" * w for y in range(h)], 3, 5, 3, "c"); P = [-6.6, 12, 2.6]; R = [0, 0, 6]
     one(B, [-7.9, 6.4, 1.2], [3, 5, 3], coil, .3, R, P, seed=26); one(B, [-8.4, 11.0, .7], [4, 1, 4], "i", .05, R, P, seed=27, lift=-1); a.strap(B, (-6.4, 11.6, 2.6), (-4.6, 14.6, 2.6), 1, 1, plain("i"), over=0, seed=28, inflate=.15)
-    # ---- the pack of two coil towers: a riveted copper box on the back, a wound copper core, a wide brass ring and a steel ball on each. They lean out past the mane, so they are part of the outline
+    # ---- the pack of two coil towers: a riveted copper box on the back, a slim post wound with copper and a small steel ball on each (a 2 wide core through a 3 wide disc: stepped, so it looks round). They lean out past the mane, so they are part of the outline
     box = ["ccccccccc", "cllllllic", "clkkkkklc", "clllllllc", "clkkkkklc", "clllllllc", "cilllllic", "ccccccccc"]                  # a vent with two slots, steel rivets
     one(B, [-4.5, 13.6, 3.2], [9, 8, 3], {"back": box, "front": ["l" * 9] * 8, "left": ["ccc"] + ["clc"] * 6 + ["ccc"], "right": ["ccc"] + ["clc"] * 6 + ["ccc"], "top": ["c" * 9] * 3, "bottom": ["l" * 9] * 3}, .1, seed=30)
-    wound = lambda w, h, d: four(lambda p, q: ["q" * p if y % 2 else "Q" * p for y in range(q)], w, h, d, "c"); ring = lambda w, h, d: four(lambda p, q: ["O" * p, "c" * p], w, h, d, "c")
+    wound = lambda w, h, d: four(lambda p, q: ["q" * p if y % 2 else "Q" * p for y in range(q)], w, h, d, "c")
     for s in (-1, 1):
-        top, foot = np.array((s * 11.6, 32.0, 7.2)), np.array((s * 4.4, 17.6, 4.3)); up = (top - foot) / np.linalg.norm(top - foot)
-        a.strap(B, top, foot, 4, 4, wound, over=0, seed=31); a.strap(B, top + up * 1.2, top - up * .8, 7, 7, ring, over=0, inflate=.1, seed=32); a.strap(B, top + up * 2.6, top + up * 1.6, 3, 3, plain("i"), over=0, inflate=.3, seed=33, lift=1)
+        top, foot = np.array((s * 11.6, 32.0, 7.2)), np.array((s * 2.8, 17.6, 4.4)); up = (top - foot) / np.linalg.norm(top - foot)
+        a.strap(B, top, foot, 2, 2, wound, over=0, seed=31); a.strap(B, top + up * 2.0, top + up * 1.0, 3, 3, plain("i"), over=0, inflate=.2, seed=32); a.strap(B, top + up * 3.0, top, 2, 2, plain("i"), over=0, inflate=.15, seed=33, lift=1)
     return a.save(ID + "_armour")
 
 if __name__ == "__main__":

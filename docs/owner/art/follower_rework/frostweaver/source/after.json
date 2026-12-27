@@ -4,14 +4,14 @@
  "slim": false,
  "pose": {
   "arm_r": [
-   76,
+   78,
    6,
-   14
+   2
   ],
   "arm_l": [
-   42,
+   46,
    4,
-   24
+   -4
   ]
  },
  "pieces": [
@@ -32,14 +32,14 @@
    "mesh": "../weapon/snowflake_loom.txt",
    "tex": "../weapon/snowflake_loom.png",
    "glow": "../weapon/snowflake_loom_glow.png",
-   "length": 1.0869,
+   "length": 1.0406,
    "grip": 0.5,
-   "tilt": 75.0,
-   "twist": 98.5,
+   "tilt": 79.0,
+   "twist": 85.0,
    "at": [
-    -0.894,
-    9.495,
-    -3.856
+    2.67,
+    10.03,
+    -4.663
    ]
   }
  ]
