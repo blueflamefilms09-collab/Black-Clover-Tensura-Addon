@@ -34,9 +34,6 @@ public final class SelfTests {
 
     /** One self-test. Throw freely: {@link #run} turns an exception into a failed result. */
     @FunctionalInterface
-    /** The same test with the dungeon set to two roads: for the tests of the rules that only exist there. */
-    public static Test twoRoads(Test t) { return server -> OneRoad.asChecked(false, () -> t.run(server)); }
-
     public interface Test {
         Result run(MinecraftServer server) throws Exception;
     }
@@ -49,6 +46,9 @@ public final class SelfTests {
     }
 
     public static synchronized List<String> keys() { return new ArrayList<>(TESTS.keySet()); }
+
+    /** The same test with the dungeon set to two roads: for the tests of the rules that only exist there. */
+    public static Test twoRoads(Test t) { return server -> OneRoad.asChecked(false, () -> t.run(server)); }
 
     /** Runs one test; never throws. An unknown key is a failure. */
     public static Result run(String key, MinecraftServer server) {
