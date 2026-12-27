@@ -581,3 +581,10 @@ Seen in the game pictures of slice 39: the cuff of a sleeve came through the glo
 - SEEN in the real client: claws curl inwards (empty hands and sword); every seal, old next to new; all four colours (`previews/slice42_game_*.jpg`). The two blue-and-gold scenes were empty the first time: the picture run cut "old_" out of "bluegold_" (`FlowShots`), the game itself was right.
 - FIXED: the jar build of 25d0552bf failed on `SkillAnime2VfxAssetTest` (the Sealing book had its own copy of the shared circle and burst). Now `GrimoireBook.colorFor(player)` gives the colour and the shared code sends them. No change in looks, cost or numbers.
 - Local check: about 72 test classes need the game and only run in CI; before a push, look through them for texts of the changed files as well.
+
+## Slice 43: five more magics drawn, NOT in the mod yet (waits for the owner's yes): Sand, Mist, Magma, Explosion, Storm
+Pictures `previews/slice43_*.jpg` (old next to new), film `previews/slice43_five_magics.mp4`, code `drafts/<Name>Flow.java.txt` + shared `drafts/FlowSoft.java.txt` (soft puffs, soft tubes, ghosts, lumps of fire).
+- Sand (Alecdora Sandler, English wiki): packed spear / whirling dune / armoured gauntlets that press. Mist (Nebra Silva, English wiki): a hand of mist with water bullets / Illusion Vortex, a low dome with mist copies / Sealing Spectral Hands. Magma, Explosion, Storm have no page on the English wiki: drawn after their spells in the book (Magma Geyser, Supervolcano; Delayed Charge, Volatile Ground, Megaton Crater; Squall Front, Thundercloud, Storm Maelstrom).
+- Found: Sand and Mist send ONE look for every spell (at most 14 flat glow dots). Storm's book sends the Fairy Tail storm shapes with a random seed, and the seed decides what is drawn, so a spell can draw next to nothing.
+- Hook up by new shapes or by the book's own colour only (D8B878, C8D2E0, E0451A, FF8C1A, 96D7FF): SAND_MAGIC / MIST_MAGIC / STORM_* / FLAME_* are also sent by bosses, Fairy Tail storms and other skills, which keep their look.
+- Most faces (first / next / rest): Sand 1038/553/475, Mist 1098/768/768, Magma 1464/946/920, Explosion 1797/958/870, Storm 1897/1096/818.
