@@ -379,3 +379,14 @@ Owner, after the old / new sheets and the film (typed), to "Should the five new 
 - **Cost, faces (first / next / rest):** Air 1776 / 546 / 470, Black Oil 2124 / 814 / 765, Body 2220 / 788 / 759, Briar 2203 / 528 / 522, Bronze 1688 / 683 / 628. Hard cap 2600. No entities, no packets, no new files in the jar but the classes.
 - **After the yes:** rows in `FlowTrios`, the five layers, own colours only, worn uses (`AirBook.castCircle`, the air armour, `BlackOilArts`, `BronzeArts`), the ground under Black Oil, Body and Briar, `TrioShots`.
 - **Repair (in the mod):** the puddle that is left of Mud's splash still flickered in the game: the splash's two skins came to lie at the same height. They keep a small gap now (`FlowWet.crown`). The Red Room was seen in the game: walls of red glass, clearly red.
+
+## Slice 27: the effects of all magics, group 7 (Bubble, Butoh, Cherry Blossom, Compass, Copper), DRAFTS, NOT SWITCHED ON (2026-12-27)
+
+- **NEW, drawn, no caller yet:** `BubbleFlow`, `ButohFlow`, `CherryFlow`, `CompassFlow`, `CopperFlow`; old next to new: `previews/slice27_*.jpg`.
+  Bubble: a soap bubble that swallows the target and pops, a dome of soap skin in foam, a pop into many bubbles. Butoh: water crescents with silk sleeves, a dancing whirlpool with curling waves, a turning splash. Cherry Blossom: a flight of
+  real petals, a grove that grows, one blossom that opens and lets its petals go. Compass: a needle out of a small compass and a rose in the target's back, a great dial with a sweeping needle, eight needles that fire at once. Copper: a slug
+  that unrolls a wire and winds it round the target, a field of plates and coiled rods with arcs, a springing coil that discharges.
+- **FOUND:** Compass Magic never had effects: `CompassLayer` is a placeholder that draws one dot of glow. The same placeholder stands in for Dice, Imitation (Copy), Light, Painting and World Tree (all cast by spells) and Kotodama (its three shapes are not cast by anything). They are the next group.
+- **CHANGED DRAFT:** Bronze's burst has shorter spikes and longer wing feathers (`previews/slice26_bronze.jpg`).
+- **Cost, faces (first / next / rest), dearest move:** Bubble 2263 / 910 / 753, Butoh 2104 / 1038 / 956, Cherry Blossom 2202 / 708 / 496, Compass 2284 / 632 / 561, Copper 1548 / 865 / 697. Hard cap 2600. No entities, no packets, no new files in the jar but the classes.
+- **After the yes:** rows in `FlowTrios`, the layers, own colours only, worn and following uses (`BubbleArts`, `ButohArts`, `ButohDash`, `CherryBlossomArts`, `CopperArts`), `TrioShots`.
