@@ -45,7 +45,7 @@ final class PartyShots {
             mc.options.hideGui = true;                       // no chat, titles or held shield over the picture
             mc.options.setCameraType(CameraType.FIRST_PERSON);   // the camera is a stand beside the player, see side()
             ClientShot.onServer(mc, p, sp -> {
-                for (String c : new String[]{"time set 13000", "weather clear", "effect give @s minecraft:resistance infinite 4 true", "effect give @s minecraft:night_vision infinite 0 true", "tp @s ~ ~ ~ 0 12"})
+                for (String c : new String[]{"time set 13000", "weather clear", "effect give @s minecraft:resistance infinite 4 true", "effect give @s minecraft:night_vision infinite 0 true", "tp @s ~ ~ ~ 0 0"})
                     sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), c);
             });
             return 40;

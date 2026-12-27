@@ -248,7 +248,7 @@ NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/T
 - Icons: applied (owner: "Use icons, start Cecile"). `python tools/party/gen_icons.py --apply` regenerates them.
 - Effects: Cecile done (`python -B tools/party/gen_fx.py`, preview docs/previews/party_fx_cecile.png, server setting partyMagic=false for the old ones). New: VfxShape.PARTY_FX, skill/PartyFx, party_fx/*. Cost: one packet a cast, at most 444 faces, follower layer caps. Next: Dogora.
 
-## Paused (2026-12-27, owner, relayed by the main chat)
+## Effects progress (2026-12-27, resumed by the owner)
 - Done: Cecile's kit, 32 new icons (owner approved), Cecile's new effects, party screenshot scene. Code to merge: 33906c999.
-- Half done: screenshot retake of Cecile's effects (camera too close: meteors and fire/ice bolts fall outside the picture; use `hideGui`, stand farther back, later shot for meteors).
-- Next: that retake, then Dogora's effects, then the other friends.
+- Dogora's effects done too (build and server test green at 0ed51916f); screenshot retake running for the flat ground moves.
+- Next: the other friends' effects, one hero at a time (Krena first).

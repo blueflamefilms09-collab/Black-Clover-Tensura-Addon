@@ -83,7 +83,7 @@ public class DogoraSkill extends PartyHeroSkill {
         Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f), at = p.position().add(0, 1, 0), feet = p.position();
         var lvl = p.serverLevel();
         if (NUConfig.partyMagic()) {                                                        // the baked effects; thrown ones end at the move's reach
-            PartyFx.send(p, DogoraKit.magic(mv.id(), def.tier()), p.position().add(look.scale(mv.id().equals("ground_cleave") ? mv.range() : 4)));
+            PartyFx.send(p, DogoraKit.magic(mv.id(), def.tier()), p.position().add(new Vec3(look.x, 0, look.z).normalize().scale(mv.id().equals("ground_cleave") ? mv.range() : 4)));   // flat: axe blows run along the ground
             return;
         }
         switch (mv.id()) {
