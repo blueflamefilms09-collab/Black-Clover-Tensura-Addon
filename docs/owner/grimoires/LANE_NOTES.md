@@ -349,3 +349,21 @@ Owner, after the old / new sheets and the film (typed), to "Should the five new 
 - NEW: Soul Bind shows the ring of souls on its target for the 60 ticks it drains it (`SOUL_FX2`, one more packet a cast); before, there was only a short flight of souls at each of its three pulses. The spell takes enemies only, so the pictures use a husk.
 - NOT done: `SONG_RING` and `SONG_NOTES` (Harmony) and other older named shapes keep the old flat look; they come with the older named shapes. A volley of nails plays the hammer at every nail that hits, as the old look did.
 - Cost: the distance test only, no allocation; the ring uses a fifth of the detail. Damage, costs, times unchanged.
+
+## Slice 24b: group 4 seen in the game, repairs (2026-12-27)
+
+- FIXED: magic circles on the ground were torn into strips where they lie on the grass (z-fighting; seen under the caster of Dimensional Armour and Death Scythe). `VfxVertexBuffer.flush` now draws every see-through effect with vanilla's own decal
+  offset (`polygonOffset(-1, -10)`), so all flat circles of the mod profit. Firm bodies are drawn as before.
+- FIXED: Unopening Red Room was not red: its cube had the violet of the book. It is sent in red now (`WikiSpells.redRoom`); the other senders of `SPACE_CUBE` keep their colours.
+- OPEN, needs the owner: the Red Room shows two sets of gates (the four golden gates it always had, and the gates of the new area). Spike Lance and Scale Dragon Tail are so large that they cover part of the caster's own view.
+- Cost: no packet, no face more.
+
+## Slice 25: the effects of all magics, group 5 (Ash, Barrier, Beast, Blood, Bone), DRAFTS, NOT SWITCHED ON (2026-12-27)
+
+- **NEW, drawn, no caller yet:** `AshFlow`, `BarrierFlow`, `BeastFlow`, `BloodFlow`, `BoneFlow`; old next to new: `previews/slice25_*.jpg`.
+  Ash: a coal that drags billows of ash and smothers its target, a burnt field with embers in its cracks and charred trees, branches that close like a trap. Barrier: frames that line up like a barrel for a ram of light, a dome of thick
+  hexagonal panes that flies together, panes that snap shut round the body and burst. Beast: a head with jaws, fangs and a mane of beast-fire, fangs out of the ground with three beasts running their rounds, a paw that tears and a roar.
+  Blood: a jet with a hardened point that turns into thorns, the Blood Cage (a red cell on ropes over a pool), a cell that bursts into hooked whips. Bone: three arms of bone twisted into one lance, a cage of ribs, arms with claws to all sides.
+- **Shared:** the wet body of Mud moved from `MudFlow` to `FlowWet`, Blood uses it too; Mud looks the same.
+- **Cost, faces (first / next / rest):** Ash 2148 / 827 / 527, Barrier 936 / 724 / 306, Beast 2023 / 1295 / 977, Blood 2220 / 1000 / 898, Bone 2297 / 947 / 497. Hard cap 2600.
+- **After the yes:** rows 20 to 24 in `FlowTrios`, the five layers, own colours only (Vanica, Zenon, Vetto and the relics decide by colour), worn uses (Ash circle, Barrier Armour, Rhino Shield), the ground under Ash and Bone, `TrioShots`.
