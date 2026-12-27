@@ -17,7 +17,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 final class PartyShots {
     private PartyShots() {}
 
-    private record Cast(String name, DeferredHolder<?, PartyHeroSkill> skill, int mode, String item) {}
+    private record Cast(String name, DeferredHolder<io.github.manasmods.manascore.skill.api.ManasSkill, PartyHeroSkill> skill, int mode, String item) {}
 
     private static Cast[] casts;
     private static int i;
@@ -34,7 +34,7 @@ final class PartyShots {
         return out.toArray(Cast[]::new);
     }
 
-    private static void add(java.util.List<Cast> out, String name, DeferredHolder<?, PartyHeroSkill> skill, int modes, String item) {
+    private static void add(java.util.List<Cast> out, String name, DeferredHolder<io.github.manasmods.manascore.skill.api.ManasSkill, PartyHeroSkill> skill, int modes, String item) {
         for (int m = 0; m < modes; m++) out.add(new Cast(name + "_" + m, skill, m, item));
     }
 
