@@ -162,6 +162,8 @@ public final class ThunderFlow {
         RenderSystem.enableCull(); RenderSystem.depthMask(true); RenderSystem.enableDepthTest(); RenderSystem.disableBlend();
         view.popMatrix(); RenderSystem.applyModelViewMatrix();
         RenderSystem.restoreProjectionMatrix();
+        float[] fog = RenderSystem.getShaderFogColor();                                            // what the game draws after this (far clouds, rain) fades into the dark as well; it sets the colour anew every frame
+        RenderSystem.setShaderFogColor(fog[0] * (1 - dark) + 0.02f * dark, fog[1] * (1 - dark) + 0.01f * dark, fog[2] * (1 - dark) + 0.04f * dark);
     }
 
     /** After every other animation: the cat draws its arms in while the storm gathers and throws them open at the roar. A blow in progress keeps its own swing. */
