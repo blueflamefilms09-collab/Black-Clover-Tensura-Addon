@@ -60,4 +60,10 @@ final class SmokeFlow implements FlowTrio {
         for (int i = 0, k = m.some(3, 2); i < k; i++) { float a = i * TAU / k + 1; curl(m, cos(a) * p * (0.9f + blow), foot + 0.45f * p, sin(a) * p * (0.9f + blow), cos(a) * 0.9f, 0.55f, sin(a) * 0.9f, 1.5f * p * in, 0.15f * p, t * 0.09f + i, 0.6f * left); }
         if (blow > 0 && blow < 1) ripple(m, 0, foot + 0.4f * p, 0, 0, 1, 0, 2.4f * p, blow * 1.3f, PALE);
     }
+    /** At a cast: smoke rolls low round the feet. */
+    @Override public void armour(MagicMesh m, float t, float dur, float r) {
+        float on = smooth(t / 4) * (1 - smooth((t - dur + 10) / 10)), s = 0.24f + 0.10f * r;
+        for (int i = 0, n = m.some(8, 5); i < n; i++) { float a = i * TAU / n - t * 0.05f, q = r * (0.55f + 0.45f * ease(t / dur)); billow(m, cos(a) * q, s * (0.45f + 0.25f * (i % 2)), sin(a) * q, s * (0.8f + 0.4f * rnd(i, 1)), 0.8f * on, 0.3f + 0.5f * rnd(i, 2), i, t); }
+        for (int i = 0, n = m.some(3, 2); i < n; i++) { float a = i * TAU / n + 1 - t * 0.05f; curl(m, cos(a) * r * 0.8f, 0.2f, sin(a) * r * 0.8f, cos(a) * 0.5f, 0.85f, sin(a) * 0.5f, 0.9f * s + 0.5f, 0.07f, i * 2 + t * 0.1f, 0.5f * on); }
+    }
 }

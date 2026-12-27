@@ -30,12 +30,14 @@ public final class GrimoireRevampSelfTests {
         SelfTests.register("magic.element_flow", GrimoireRevampSelfTests::elementFlow);
     }
 
-    /** Sand, Mist, Magma, Explosion, Storm: an attack, an area and an impact of each book are cast on the server with their own pictures. */
+    /** Sand, Mist, Magma, Explosion, Storm, Steel, Ice, Plant, Smoke, Snow: an attack, an area and an impact of each book are cast on the server with their own pictures. */
     private static SelfTests.Result elementFlow(net.minecraft.server.MinecraftServer server) {
         var p = SelfTests.standIn(server.overworld(), "element_flow", 148.5, 200, 72.5);
         int cast = 0;
         for (String[] w : new String[][]{{"SAND", "sand_bullets", "sandstorm", "dust_veil"}, {"MIST", "vapor_lance", "sea_of_fog", "mist_doubles"}, {"MAGMA", "lava_whip", "eruption", "supervolcano"},
-                {"EXPLOSION", "cluster_bomb", "shockwave_ring", "megaton_crater"}, {"STORM", "squall_front", "tempest_ring", "storm_maelstrom"}}) {
+                {"EXPLOSION", "cluster_bomb", "shockwave_ring", "megaton_crater"}, {"STORM", "squall_front", "tempest_ring", "storm_maelstrom"},
+                {"STEEL", "steel_needle", "lance_downpour", "steel_plating"}, {"ICE", "ice_needle", "cage_of_infinite_hail", "ice_funeral"}, {"PLANT", "seed_bloom", "petal_storm", "healing_bloom"},
+                {"SMOKE", "attribute_bolt", "attribute_field", "attribute_guard"}, {"SNOW", "attribute_bolt", "attribute_field", "whiteout"}}) {
             var book = com.newuniverse.nusmp.skill.NUSkills.bookFor(com.newuniverse.nusmp.blackclover.MagicType.valueOf(w[0]));
             if (book == null) return SelfTests.Result.fail(w[0] + " has no book");
             var inst = book.createDefaultInstance();
@@ -46,7 +48,7 @@ public final class GrimoireRevampSelfTests {
                 cast++;
             }
         }
-        return SelfTests.Result.ok(cast + " spells of five magics cast");
+        return SelfTests.Result.ok(cast + " spells of ten magics cast");
     }
 
     /** Sealing Magic: gold until a player picks another colour, each player their own, and the barrier is cast in every colour. */

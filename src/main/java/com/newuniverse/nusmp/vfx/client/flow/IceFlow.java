@@ -70,4 +70,9 @@ final class IceFlow implements FlowTrio {
         for (int i = 0, k = m.some(9, 5); i < k; i++) { float a = i * TAU / k; puff(m, cos(a) * p * (0.7f + 1.1f * ease(b)), foot + 0.25f * p, sin(a) * p * (0.7f + 1.1f * ease(b)), p * (0.35f + 0.25f * b), FOG0, FOG1, 0.45f * smooth(e * 6) * (1 - b), i, t); }
         if (b > 0) { ripple(m, 0, 0, 0, 0, 1, 0, 2.3f * p, b * 1.7f, PALE); m.light(0, 0, 0, 1.8f * p, COLD, clamp(1 - b * 4)); }
     }
+    /** Crystal Ice Shield: clear blades of ice stand in a ring round the one who wears it and turn slowly. */
+    @Override public void armour(MagicMesh m, float t, float dur, float r) {
+        float on = ease(t / 8) * (1 - smooth((t - dur + 9) / 8)); if (on < 0.03f) return;
+        for (int i = 0, n = m.some(11, 6); i < n; i++) { float a = i * TAU / n + t * 0.03f, q = 0.35f + 0.80f * r, hi = (0.75f + 0.45f * r) * (i % 2 == 0 ? 1 : 0.68f) * on; fang(m, cos(a) * q, 0.10f + 0.05f * sin(t * 0.1f + i), sin(a) * q, cos(a) * 0.16f * hi, hi, sin(a) * 0.16f * hi, 0.13f + 0.04f * r, i, 1); }
+    }
 }

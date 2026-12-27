@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.layer;
 
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
 import net.minecraft.resources.ResourceLocation;
@@ -36,6 +37,7 @@ public class PlantLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = the look below
         switch (inst.shape) {
             case PLANT_FX1 -> cast(inst, ctx, buf);
             case PLANT_FX2 -> zone(inst, ctx, buf);
@@ -134,4 +136,8 @@ public class PlantLayer extends AbstractVfxLayer {
         TreeFx.debris(buf, ctx, inst, LEAF, new Vector3f(c).add(0, 0.8f * pw, 0), 6, 2.0f * pw, 0.26f * pw, Mth.clamp((p - 0.15f) / 0.85f, 0, 1), age, TreeFx.WHITE, 50, true);
         TreeFx.drift(buf, ctx, inst, MOTE, VfxBlend.ADD, c, 8, 1.6f * pw, 3.0f * pw, 0.22f * pw, age, 0.02f, gold, fade, 70);
     }
+
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
 }

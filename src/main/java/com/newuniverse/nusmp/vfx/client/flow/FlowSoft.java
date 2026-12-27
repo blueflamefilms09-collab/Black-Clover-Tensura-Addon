@@ -18,14 +18,19 @@ final class FlowSoft {
     /** A heap of mist: half a ball that bulges towards you. 16 faces. */
     static void puff(MagicMesh m, float x, float y, float z, float r, int dark, int light, float thick, int seed, float t) {
         if (r < 0.01f || (thick *= clear(m, x, y, z, r)) < 0.02f) return;
-        m.facing(x, y, z, G);
+        if (y > floor - r) y = Math.max(y, floor + 0.3f * r);
+        m.facing(x, y, z, G); float low = clamp((y - floor) / (1.26f * r));                         // the ground must not cut it with a hard line: its lower half ends on the ground
         for (int row = 0; row < 3; row++) for (int k = 0; k <= 8; k++) {
             float a = k % 8 * TAU / 8, q = row == 0 ? 0 : row == 1 ? 0.58f : 1, wob = 1 + 0.16f * sin(a * 3 + seed * 1.7f + t * 0.09f) + 0.10f * sin(a * 2 - seed - t * 0.06f), c = cos(a) * q, s = sin(a) * q, o = (float) Math.sqrt(1 - q * q);
-            float ny = G[4] * c + G[7] * s + G[1] * o;
-            m.node(x + (G[3] * c + G[6] * s) * r * wob + G[0] * o * r * 0.6f, y + (G[4] * c + G[7] * s) * r * wob + G[1] * o * r * 0.6f, z + (G[5] * c + G[8] * s) * r * wob + G[2] * o * r * 0.6f, 0.5f, 0.5f, alpha(blend(dark, light, clamp(0.45f + 0.62f * ny)), row == 0 ? thick : row == 1 ? thick * 0.82f : 0));
+            float ny = G[4] * c + G[7] * s + G[1] * o, up = (G[4] * c + G[7] * s) * r * wob + G[1] * o * r * 0.6f;
+            m.node(x + (G[3] * c + G[6] * s) * r * wob + G[0] * o * r * 0.6f, y + (up < 0 ? up * low : up), z + (G[5] * c + G[8] * s) * r * wob + G[2] * o * r * 0.6f, 0.5f, 0.5f, alpha(blend(dark, light, clamp(0.45f + 0.62f * ny)), row == 0 ? thick : row == 1 ? thick * (up < 0 ? 0.22f + 0.60f * low : 0.82f) : 0));
         }
         m.net(SOFT, false, 9);
     }
+
+    /** The height of the ground in the drawing that runs; {@link #AIR} = there is none. */
+    static final float AIR = -1000;
+    static float floor = AIR;
 
     /** An arm of it through the first {@code n} points of X, Y, Z with the half widths W and the thickness {@link #A}. 4 faces a step. */
     static void tube(MagicMesh m, int n, int dark, int light, float thick) {
@@ -66,5 +71,17 @@ final class FlowSoft {
             int cold = blend(0xFF241E1D, smoke, clamp(0.40f + 0.60f * dy)); m.node(x + dx * wob, y + dy * wob, z + dz * wob, 0.4f, 0.4f, h < 0.22f ? blend(cold, heat(0.25f), clamp(h / 0.22f) * 0.8f) : heat(h));
         }
         m.net(MOON, false, 11);
+    }
+
+    /** A firm uneven heap, half a ball turned to you, with a lit top and a dark foot. 24 faces, 12 when small. */
+    static void heap(MagicMesh m, float x, float y, float z, float r, float flat, int dark, int light, int seed) {
+        if (r < 0.01f) return;
+        m.facing(x, y, z, G); int n = r < 0.14f ? 6 : 8, rows = r < 0.14f ? 2 : 3;
+        for (int row = 0; row <= rows; row++) for (int k = 0; k <= n; k++) {
+            float a = k % n * TAU / n + seed, e = row / (float) rows * PI / 2, q = sin(e), o = cos(e), c = cos(a) * q, s = sin(a) * q, dx = G[3] * c + G[6] * s + G[0] * o, dy = G[4] * c + G[7] * s + G[1] * o, dz = G[5] * c + G[8] * s + G[2] * o;
+            float w = r * (1 + 0.07f * (sin(3.1f * dx + seed * 1.7f) + sin(2.7f * dy - seed * 2.3f) + sin(3.3f * dz + seed)));
+            m.node(x + dx * w, y + dy * w * flat, z + dz * w, 0.4f, 0.4f, blend(dark, light, clamp(0.42f + 0.66f * dy + 0.18f * dx)));
+        }
+        m.net(MOON, false, n + 1);
     }
 }

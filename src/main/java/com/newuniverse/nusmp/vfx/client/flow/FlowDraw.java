@@ -127,6 +127,7 @@ public final class FlowDraw {
         float t = inst.ageTicks(ctx.partialTick), len = 0;
         boolean worn = inst.payload.followEntity() >= 0;
         if (id == FlowTrios.MAGMA * 3 + FlowTrios.BURST && Math.abs(b.x - a.x) + Math.abs(b.z - a.z) > 2.5) a = b = a.add(b).scale(0.5);      // Eruption, Lava Flow: the volcano stands on the middle of the line
+        if (id / 3 > FlowTrios.STEEL && id % 3 == FlowTrios.BURST && !worn && Math.abs(b.x - a.x) + Math.abs(b.z - a.z) > 2.5) id += FlowTrios.CAST - FlowTrios.BURST;      // an impact sent along a line starts in the caster's eye: their attack instead
         if (id % 3 == FlowTrios.CAST) {
             double near = a.distanceTo(cam);
             if (near < 1.6 && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {      // many pages start in the caster's eye: their own view shows it leaving the hand
@@ -149,7 +150,7 @@ public final class FlowDraw {
         float size = ring ? FlowTrios.RING : FlowTrios.size(id, inst.payload.power(), inst.duration, len);
         if (ring) AT.scale(FlowTrios.RING_SCALE);
         else if (puff) size *= 0.35f;
-        else if (worn && id >= FlowTrios.LATER && id % 3 == FlowTrios.BURST) size *= inst.duration <= 16 ? 0.3f : 0.5f;             // on a body: its own size, not three times larger
+        else if (worn && id >= FlowTrios.LATER && id % 3 == FlowTrios.BURST) size = id / 3 > FlowTrios.STEEL ? Math.max(0.9f, size * 0.5f) : size * (inst.duration <= 16 ? 0.3f : 0.5f);             // on a body: its own size, not three times larger
         if (id % 3 == FlowTrios.BURST) {
             if (kind != FlowTrios.WORN && FlowTrios.stood(id)) AT.setTranslation(AT.m30(), (float) ((worn ? a.y : floor(ctx, a, 1)) - cam.y) + 0.95f * size, AT.m32());
             else if (worn) AT.rotateY(t * 0.03f);

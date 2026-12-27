@@ -17,9 +17,9 @@ import net.minecraft.world.phys.Vec3;
 import java.util.EnumSet;
 import java.util.Set;
 
-/** Sand, Mist, Magma, Explosion and Storm Magic (SAND_FX1 .. STORM_FX3), drawn by {@link FlowDraw}. visual.flowingMagic off = the general shapes their books borrowed before, sent on from here. */
+/** Sand, Mist, Magma, Explosion, Storm and Steel Magic (SAND_FX1 .. STEEL_FX3), drawn by {@link FlowDraw}. visual.flowingMagic off = the general shapes their books borrowed before, sent on from here. */
 public final class ElementFlowLayer extends AbstractVfxLayer {
-    @Override public Set<VfxShape> shapes() { return EnumSet.range(VfxShape.SAND_FX1, VfxShape.STORM_FX3); }
+    @Override public Set<VfxShape> shapes() { return EnumSet.range(VfxShape.SAND_FX1, VfxShape.STEEL_FX3); }
     @Override public int defaultDuration(VfxShape s) { return s.name().endsWith("1") ? 14 : s.name().endsWith("2") ? 80 : 26; }
     @Override public int defaultColor(VfxShape s) {
         return switch (s) {
@@ -27,6 +27,7 @@ public final class ElementFlowLayer extends AbstractVfxLayer {
             case MIST_FX1, MIST_FX2, MIST_FX3 -> 0xFFC8D2E0;
             case MAGMA_FX1, MAGMA_FX2, MAGMA_FX3 -> 0xFFE0451A;
             case EXPLOSION_FX1, EXPLOSION_FX2, EXPLOSION_FX3 -> 0xFFFF8C1A;
+            case STEEL_FX1, STEEL_FX2, STEEL_FX3 -> 0xFFB8C2CC;
             default -> 0xFF96D7FF;
         };
     }

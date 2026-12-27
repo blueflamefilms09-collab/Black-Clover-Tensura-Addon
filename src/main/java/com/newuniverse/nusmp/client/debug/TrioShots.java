@@ -64,7 +64,18 @@ final class TrioShots {
             "cast:mist:vapor_lance 6 12", "cast:mist:mist_prison 12 26", "back:mist:concealing_fog 40", "cast:mist:concealing_fog 40", "back:mist:mist_doubles 20",
             "cast:magma:lava_whip 6 11", "cast:magma:magma_pool 40", "cast:magma:eruption 8 15", "cast:magma:supervolcano 12", "back:magma:supervolcano 12",
             "cast:explosion:cluster_bomb 6 11", "cast:explosion:chain_detonation 20", "cast:explosion:megaton_crater 6 11", "back:explosion:carpet_blast 14 24", "cast:explosion:shockwave_ring 8",
-            "cast:storm:squall_front 6 12", "back:storm:thundercloud 40", "cast:storm:storm_maelstrom 8 16", "back:storm:tempest_ring 10", "cast:storm:tempest_ring 10", "back:sand:sand_wall 20"};
+            "cast:storm:squall_front 6 12", "back:storm:thundercloud 40", "cast:storm:storm_maelstrom 8 16", "back:storm:tempest_ring 10", "cast:storm:tempest_ring 10", "back:sand:sand_wall 20",
+            // Ice, Plant, Steel, Smoke, Snow
+            "ice.1 6 11", "ice.2 40", "ice.3 7 14", "old_ice.1 9", "old_ice.2 40", "old_ice.3 12",
+            "plant.1 6 11", "plant.2 40", "plant.3 7 14", "old_plant.1 9", "old_plant.2 40", "old_plant.3 12",
+            "steel.1 6 11", "steel.2 40", "steel.3 7 14", "old_steel.1 9", "old_steel.2 40", "old_steel.3 12",
+            "smoke.1 6 11", "smoke.2 40", "smoke.3 7 14", "old_smoke.1 9", "old_smoke.2 40", "old_smoke.3 12",
+            "snow.1 6 11", "snow.2 40", "snow.3 7 14", "old_snow.1 9", "old_snow.2 40", "old_snow.3 12",
+            "cast:ice:ice_needle 5 10", "cast:ice:cage_of_infinite_hail 40", "back:ice:ice_funeral 10 24", "cast:ice:ice_prison 12 40", "cast:ice:jotunns_ice_floe 14 30", "back:ice:frozen_ground 40", "cast:ice:endless_ice_fangs 8",
+            "cast:plant:seed_bloom 6 12", "back:plant:petal_storm 10 60", "cast:plant:healing_bloom 6 14", "back:plant:blossom_dress 10", "back:plant:hundred_flowers 60", "cast:plant:ivy_barrier 40",
+            "cast:steel:steel_needle 5 10", "cast:steel:lance_downpour 40", "cast:steel:steel_coffin 12 26", "back:steel:steel_plating 30", "cast:steel:returning_lance 6 12", "back:steel:lance_vault 26",
+            "cast:smoke:attribute_bolt 6 12", "cast:smoke:attribute_field 40", "back:smoke:attribute_guard 10", "cast:smoke:degenerate_kings_smoke_prison 14 40", "cast:smoke:coiling_serpent 14 40", "back:smoke:smoke_wave 14",
+            "cast:snow:attribute_bolt 6 12", "cast:snow:attribute_field 40", "back:snow:attribute_guard 10", "back:snow:whiteout 12 30", "cast:snow:frost_crystal 50"};
     private static int step = -1, take, pic, at;
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
@@ -112,7 +123,7 @@ final class TrioShots {
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
             run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "tp @s " + (real ? "200 -60 200 0 5" : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
-            if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room") || what.endsWith(":bubble_trap") || what.endsWith(":quicksand_tomb") || what.endsWith(":mist_prison"));                                  // a binding is refused on a villager
+            if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room") || what.endsWith(":bubble_trap") || what.endsWith(":quicksand_tomb") || what.endsWith(":mist_prison") || what.endsWith(":ice_prison") || what.endsWith(":steel_coffin") || what.endsWith("_smoke_prison") || what.endsWith(":coiling_serpent"));                                  // a binding is refused on a villager
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
             if (zone) { run(mc, "gamemode creative @s"); p.getAbilities().flying = true; p.onUpdateAbilities(); }
             pic = 1; at = 0;

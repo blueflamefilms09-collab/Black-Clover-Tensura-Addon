@@ -28,7 +28,7 @@ public final class SolidSpells {
 
     private static volatile boolean flowing = true;
 
-    /** {@code visual.flowingMagic}: Time, Sealing, Chain, Dark, Lightning, Mercury, Crystal, Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail, Shakudo, Scale, Spike, Gravity, Slash, Spatial, Blood, Air, Black Oil, Briar, Bubble, Copper, Painting, Sand, Mist, Magma, Explosion and Storm Magic and three named mixed spells as flowing magic (client.flow). */
+    /** {@code visual.flowingMagic}: Time, Sealing, Chain, Dark, Lightning, Mercury, Crystal, Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail, Shakudo, Scale, Spike, Gravity, Slash, Spatial, Blood, Air, Black Oil, Briar, Bubble, Copper, Painting, Sand, Mist, Magma, Explosion, Storm, Ice, Plant, Steel, Smoke and Snow Magic and three named mixed spells as flowing magic (client.flow). */
     public static boolean flowing() { return flowing; }
 
     /** Written by the client config only. */
@@ -44,10 +44,11 @@ public final class SolidSpells {
             || s == MEMORY_FX2 || s == SOUL_FX2 || s == SOUL_CORPSE_FX2 || s == SONG_FX2 || s == SOUND_FX2 || s == TRANSMUTATION_FX2 || s == MODIFICATION_FX2 || s == MUD_FX2 || s == NAIL_FX2 || s == SHAKUDO_FX2
             || s == SCALE_FX2 || s == SPIKE_FX2 || s == GRAVITY_FX2 || s == SLASH_FX2 || s == SPATIAL_FX2
             || s == BLOOD_FX2 || s == AIR_FX2 || s == BLACK_OIL_FX2 || s == BRIAR_FX2 || s == BUBBLE_FX2 || s == COPPER_FX2 || s == PAINTING_FX2
-            || s == SAND_FX2 || s == MIST_FX2 || s == MAGMA_FX2 || s == EXPLOSION_FX2 || s == STORM_FX2; }
+            || s == SAND_FX2 || s == MIST_FX2 || s == MAGMA_FX2 || s == EXPLOSION_FX2 || s == STORM_FX2
+            || s == STEEL_FX2 || s == ICE_FX2 || s == PLANT_FX2 || s == SMOKE_FX2 || s == SNOW_FX2; }
 
     /** The power that shows an area of radius r: these read two thirds of it. */
-    public static float wide(VfxShape s, double r) { return (float) (s == MERCURY_FX2 || s == TRANSMUTATION_FX2 || s == MODIFICATION_FX2 || s == AIR_FX2 ? r / 1.5 : r); }
+    public static float wide(VfxShape s, double r) { return (float) (s == MERCURY_FX2 || s == TRANSMUTATION_FX2 || s == MODIFICATION_FX2 || s == AIR_FX2 || s == SMOKE_FX2 || s == SNOW_FX2 ? r / 1.5 : r); }
 
     /** One flat piece of before. at: 0 = a line from -> to, 1 = standing at from, 2 = standing at to. ticks 0 = as long as the new shape. power below 0 = that many times the new shape's. color 0 = the new shape's. */
     public record Old(VfxShape shape, int at, int ticks, float power, int color) {}
