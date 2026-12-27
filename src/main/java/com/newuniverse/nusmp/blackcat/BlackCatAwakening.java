@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.blackcat;
 import com.newuniverse.nusmp.NUSMP;
 import com.newuniverse.nusmp.skill.BlackCatSkills;
 import com.newuniverse.nusmp.skill.BlackThunderSkill;
+import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -218,7 +219,8 @@ public final class BlackCatAwakening {
         t.hurt(p.damageSources().indirectMagic(p, p), (float) c.fangDamage);
         NO_HEAL.put(t.getUUID(), p.level().getGameTime() + c.fangHealStopSeconds * 20L);
         Vec3 mid = t.getBoundingBox().getCenter(), side = p.getViewVector(1.0F).cross(new Vec3(0, 1, 0)).normalize().scale(0.6);
-        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), VfxShape.BLACK_THUNDER_FANG, p.getEyePosition(), mid, VIOLET, 18, (float) Math.max(0.8, Math.min(2, t.getBbHeight() / 1.8)));
+        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.BLACK_THUNDER_FANG.ordinal(), p.getEyePosition(), mid, VIOLET, Math.clamp(c.fangHealStopSeconds * 20L, 32, 600),
+                (float) Math.max(0.8, Math.min(2, t.getBbHeight() / 1.8)), t.getId(), p.getId()));                    // it stays on the foe, its marks as long as it cannot heal; the seed says who bites
         else VfxSpawn.send(p.serverLevel(), VfxShape.DARK_SLASH_DIMENSION, mid.add(side).add(0, 0.9, 0), mid.subtract(side).add(0, -0.9, 0), VIOLET, 10, 0.8F);
         sound(p, 0.8F);
         BlackThunderSkill.rest(instance, 2, c.fangWaitSeconds * 20);
