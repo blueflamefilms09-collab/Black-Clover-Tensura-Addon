@@ -390,3 +390,14 @@ Owner, after the old / new sheets and the film (typed), to "Should the five new 
 - **CHANGED DRAFT:** Bronze's burst has shorter spikes and longer wing feathers (`previews/slice26_bronze.jpg`).
 - **Cost, faces (first / next / rest), dearest move:** Bubble 2263 / 910 / 753, Butoh 2104 / 1038 / 956, Cherry Blossom 2202 / 708 / 496, Compass 2284 / 632 / 561, Copper 1548 / 865 / 697. Hard cap 2600. No entities, no packets, no new files in the jar but the classes.
 - **After the yes:** rows in `FlowTrios`, the layers, own colours only, worn and following uses (`BubbleArts`, `ButohArts`, `ButohDash`, `CherryBlossomArts`, `CopperArts`), `TrioShots`.
+
+## Slice 28: the effects of all magics, group 8 (Light, Dice, Copy, Painting, World Tree), DRAFTS, NOT SWITCHED ON (2026-12-27)
+
+- **FOUND:** `LightLayer`, `DiceFxLayer`, `ImitationLayer`, `PaintingLayer` and `WorldTreeLayer` are the same placeholder as `CompassLayer`: one dot of glow. `KotodamaFxLayer` too, but no spell casts its shapes.
+- **NEW, drawn, no caller yet:** `LightFlow` (moon, red and gold), `DiceFlow`, `ImitationFlow`, `PaintingFlow`, `WorldTreeFlow`; old next to new: `previews/slice28_*.jpg`.
+  Light: crescents that fly, a moon over a wide shaft of light, a full moon that breaks into crescents. Dice: two dice that clap together on the target, a craps table with rolling dice, a great die that bursts into a handful. Copy: a lance and
+  two pale doubles that throw it again, a ring of pages that write themselves with walking doubles, six doubles that step out of one. Painting: three braided strokes from a great brush, a palette with riding brushes, a splash of every colour.
+  World Tree: braided roots that drink the target's mana, trunks that close to a roof of leaves, roots that rear up and burst into leaf.
+- **Cost, faces (first / next / rest), dearest move:** Light 1718 / 725 / 523, Dice 2195 / 647 / 369, Copy 831 / 344 / 260, Painting 2160 / 870 / 690, World Tree 2257 / 850 / 608. Hard cap 2600. No entities, no packets, no new files in the jar but the classes.
+- **After the yes, at the hook-up:** the five layers; Light only gets moon white and moon red from `CharacterArtsGold`, and `LIGHT_FX2` of Lunatic Crisis is a ray from eye to end, not a place; `WORLD_TREE_FX1` of Great Tree Mistilteinn is sent as a
+  place (power 6.3, 130 ticks) and must be drawn as one; `RhyaBoss` sends Copy in the colour of the copied magic; `DICE_FX1` and `DICE_FX3` are also sent at the caster's feet; Painting, Dice and Copy fields repeat, check that they do not stack.
