@@ -137,7 +137,7 @@ class Weapon(A.Kit):
         """Bakes the skin and writes djinn_weapon_<id>.txt, .png and _glow.png, exactly as long as the mesh it replaces."""
         idn = "djinn_weapon_" + did; old = os.path.join(MESHES, "classic_relic", idn + ".txt"); old = old if os.path.exists(old) else os.path.join(MESHES, idn + ".txt")
         place = next([float(c) for c in ln.split()[1:]] for ln in open(old) if ln.startswith("place "))
-        mesh, atlas, _ = B.finish(idn, skin=skin, bake=bake, write=False, budget=99999, cage=.35, smooth=24, uv_weights=weights, glow=glow)
+        mesh, atlas, _ = B.finish(idn, skin=skin, bake=bake, write=False, budget=99999, cage=.35, smooth=24, uv_weights=weights, glow=glow, glow_samples=1)
         mesh.place(*place); os.makedirs(out, exist_ok=True); f = os.path.join(out, idn + ".txt")
         mesh.write_txt(f, atlas, normals="vertex", comment="modelled and baked in Blender (tools/blender/djinn/weapons_all.py)")
         lines = [ln for ln in open(f).read().split("\n") if not ln.startswith(("grip ", "gripxyz "))]

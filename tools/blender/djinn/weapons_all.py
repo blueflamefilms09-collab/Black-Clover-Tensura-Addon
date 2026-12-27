@@ -135,14 +135,15 @@ def vepar(w):                                                                   
     for s in (-1, 1): w.tube("cap", [(s * 8.4, 15.4, 0), (s * 9, 15.4, 0), (s * 10.2, 15.3, 0)], [1.25, 1.25, .7], gold, 8, sub=1)
     w.part("blade")
     for s in (-1, 1):
-        w.blade([(0, 46), (s * 5.4, 45), (s * 9.6, 40.4), (s * 10.8, 33.4)], [(0, 40.6), (s * 4.6, 40), (s * 7.4, 37), (s * 8.4, 33.0)], 1.3, te, ed, n=10, tip=.02, bev=.3, core=(li, .56, .68, .1, .9, "runes"))
+        w.blade([(0, 46), (s * 5.4, 45), (s * 9.6, 40.4), (s * 10.8, 33.4)], [(0, 40.6), (s * 4.6, 40), (s * 7.4, 37), (s * 8.4, 33.0)], 1.3, te, ed, n=10, tip=.02, bev=.3, core=(li, .56, .68, .1, .9, "vein"))
         w.blade([(s * 12.6, 38.6), (s * 13, 34), (s * 11.6, 28.4)], [(s * 5.4, 34.4), (s * 7.4, 32), (s * 11.6, 28.4)], 1.0, st, ed, True, n=7, bev=.24)
     w.part("crown"); w.turned([(2.6, 39.6), (3.0, 42), (2.4, 45.6), (1.3, 47), (.05, 49.4)], gold, 8, squash=.8)
     w.part("ring"); w.tube("ring", [(1.9 * math.cos(t / 10 * 6.2832), -22.9 + 1.9 * math.sin(t / 10 * 6.2832), 0) for t in range(11)], .42, ir, 6, sub=1, cap=False); w.collar(-21.6, 1.2, 1.7, gold)
     w.part("chain")
-    for i in range(16):                                                          # links lie on the shank, each turned against the next
-        a, y = i * .72, 20.6 + i * 1.05; c, z = math.cos(a), math.sin(a); r = 2.25 + i * .02
-        w.tube("link", [(r * c - z * .9, y - .25, r * z + c * .9), (r * 1.12 * c, y + .3, r * 1.12 * z), (r * c + z * .9, y + .75, r * z - c * .9)], .46, ir, 5, sub=1)
+    for i in range(13):                                                          # closed links on a spiral round the shank, flat and upright in turn
+        a, y = i * .8, 20.8 + i * 1.3; n = (math.cos(a), 0, math.sin(a)); q = math.hypot(2.25 * .8, 1.3); t = (-n[2] * 1.8 / q, 1.3 / q, n[0] * 1.8 / q)
+        b = (-n[2] * 1.3 / q, -1.8 / q, n[0] * 1.3 / q); u = n if i % 2 else b; r = 2.45 if i % 2 else 2.2
+        w.tube("link", [(r * n[0] + t[0] * h + u[0] * k, y + t[1] * h + u[1] * k, r * n[2] + t[2] * h + u[2] * k) for h, k in ((-1.35, 0), (-.8, .7), (.8, .7), (1.35, 0), (.8, -.7), (-.8, -.7), (-1.35, 0))], .3, ir, 4, sub=1, cap=False)
 
 
 def agares(w):                                                                   # a harpoon: barbs swept back, driven out of a crocodile's jaws, its line coiled on the haft
@@ -154,7 +155,7 @@ def agares(w):                                                                  
     for s in (-1, 1):
         w.blade([(s * 2.4, 24.6), (s * 3.3, 28), (s * 2.9, 32.6), (s * 1.7, 35)], [(s * .5, 25.4), (s * 1.4, 28.6), (s * 1.5, 32), (s * 1.7, 35)], 1.35, grn, grn, n=6, bev=.3, spine=1.0)
         for i in range(4): w.tube("tooth", [(s * (1.6 - i * .02), 28 + i * 1.6, .7), (s * .75, 28.3 + i * 1.6, .8)], [.42, .04], bn, 4, sub=1); w.tube("tooth", [(s * (1.6 - i * .02), 28 + i * 1.6, -.7), (s * .75, 28.3 + i * 1.6, -.8)], [.42, .04], bn, 4, sub=1)
-        w.gem((s * 2.6, 25.4, 1.7), .5, li, (s * .5, 0, 1)); w.gem((s * 2.6, 25.4, -1.7), .5, li, (s * .5, 0, -1))
+        for g in (1, -1): w.gem((s * 1.45, 24.4, g * 1.6), .62, li, (s * .45, 0, g), long=.8)
     w.part("blade"); w.turned([(.75, 26), (.7, 40)], st, 6); w.blade([(-1.2, 37), (-1.9, 40.5), (0, 50)], [(1.2, 37), (1.9, 40.5), (0, 50)], .9, st, ed, True, n=7, core=(li, .42, .58, .05, .7, "line"))
     for s in (-1, 1): w.blade([(s * .5, 44), (s * 3.6, 40.4), (s * 6.2, 34.4)], [(s * .5, 39.6), (s * 2.6, 38), (s * 6.2, 34.4)], .65, st, ed, n=7)
     w.part("butt"); w.turned([(1.0, -13), (1.7, -13.8), (1.2, -15), (.05, -16)], gold, 6)
@@ -178,13 +179,17 @@ def crocell(w):                                                                 
 
 def vassago(w):                                                                  # a scythe: the inner curve cuts; anglerfish spines on its back, the lure hangs behind
     dk, sil, st, ed, li, fin = m("haft", (66, 78, 150), dark=.3), m("silver", (150, 166, 206)), steel((84, 108, 190)), edge(), glow((80, 140, 255), (214, 230, 255)), m("fin", (44, 70, 168), rough=.4, dark=.3)
+    bone = horn((224, 226, 230))
     w.part("haft"); w.tube("haft", [(0, -11, 0), (.7, 0, 0), (0, 14, 0), (-.7, 28, 0), (0, 38, 0)], [1.0, 1.05, 1.05, 1.1, 1.4], dk, 8, sub=3); w.grip(-.4, 9.6, 1.35, hide((30, 32, 62)), sil, 5)
-    w.part("blade"); w.blade([(-1, 35.4), (-7.4, 36.6), (-14, 33.6), (-19.6, 27.6), (-23.6, 18.6)], [(-1, 40.6), (-8, 41.8), (-15.4, 37.4), (-20.6, 29.8), (-23.6, 18.6)], .95, st, ed, n=16, bev=.36, core=(li, .6, .72, .05, .86, "runes"))
+    w.part("blade"); w.blade([(-1, 35.4), (-7.4, 36.6), (-14, 33.6), (-19.6, 27.6), (-23.6, 18.6)], [(-1, 40.6), (-8, 41.8), (-15.4, 37.4), (-20.6, 29.8), (-23.6, 18.6)], .95, st, ed, n=16, bev=.36, core=(li, .6, .72, .05, .86, "vein"))
     w.part("spines")
     for x, y, tx, ty in ((-5, 40.6, -3.2, 42.9), (-9.6, 40.2, -8.8, 42.9), (-14, 37.4, -14.4, 41), (-17.6, 33.6, -19, 36.8)): w.blade([(x - 1.2, y - .6), (tx, ty)], [(x + 1.4, y), (tx, ty)], .45, fin, sil, n=2)
-    w.part("jaw"); w.turned([(1.6, 33.6), (2.5, 35.2), (2.7, 39), (1.9, 41.4), (.6, 42.4)], dk, 8); w.collar(32.4, 1.4, 2.0, sil)
-    for g in (1, -1): w.gem((-1.4, 38.6, g * 2.1), .85, li, (-.3, 0, g))
-    for i in range(3): w.tube("tooth", [(-2.0 - i * 1.3, 35.6 + i * .2, 0), (-2.2 - i * 1.3, 33.0 + i * .5, 0)], [.5, .04], horn((224, 226, 230)), 5, sub=1)
+    w.part("jaw"); w.turned([(1.6, 32.8), (2.7, 34.6), (3.1, 38), (2.3, 41), (.6, 42.6)], dk, 8, squash=.85); w.collar(32.2, 1.4, 2.0, sil)
+    w.blade([(1, 40.4), (-3.4, 40.8), (-7.6, 40.6)], [(1, 42.6), (-3.6, 42.9), (-7.6, 40.6)], 1.9, dk, dk, n=5, bev=.3); w.blade([(1.4, 31.8), (-3.4, 30.8), (-7.8, 33.2)], [(1.4, 35), (-3.2, 33.8), (-7.8, 33.2)], 1.9, dk, dk, n=5, bev=.3)
+    w.leaf((2.2, 36.6, 0), (6.4, 35.2, 0), 2.4, .4, fin, sil, n=3)
+    for g in (1, -1): w.gem((-1.0, 38.9, g * 2.35), 1.0, li, (-.3, 0, g), long=.9)
+    for g in (1, -1):
+        for i in range(4): w.tube("tooth", [(-2.2 - i * 1.4, 33.4, g * 1.25), (-2.5 - i * 1.4, 36.0 - i * .25, g * 1.35)], [.5, .04], bone, 4, sub=1); w.tube("tooth", [(-2.6 - i * 1.3, 41.0, g * 1.25), (-2.9 - i * 1.3, 38.8 + i * .2, g * 1.35)], [.45, .04], bone, 4, sub=1)
     w.part("lure"); w.tube("lure", [(1.4, 40, 0), (4.4, 41.6, 0), (5.2, 38.4, 0), (4.6, 34.6, 0)], [.5, .4, .32, .25], sil, 5, sub=3); w.turned([(.2, 32), (.95, 33), (.75, 34), (.2, 34.7)], li, 6, x=4.6)
     w.part("butt"); w.blade([(-.8, -10.4), (-1.8, -12.4), (.2, -14.3)], [(1.0, -10.4), (.8, -12.4), (.2, -14.3)], .6, st, ed, n=4); w.collar(-11.2, 1.2, 1.5, sil)
 
@@ -565,5 +570,5 @@ def murmur(w):                                                                  
 if __name__ == "__main__":
     out, draft = sys.argv[1], os.environ.get("DRAFT")
     for i in sys.argv[2:] or BOX:
-        w = Weapon(3 if draft else 10); globals()[i](w); y0, y1, g = BOX[i]
+        w = Weapon(3 if draft else 5); globals()[i](w); y0, y1, g = BOX[i]
         w.done(i, out, (0, g, 0), **(dict(skin=384, bake=384) if draft else {}))
