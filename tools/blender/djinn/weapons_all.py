@@ -196,17 +196,17 @@ def vassago(w):                                                                 
 
 def furfur(w):                                                                   # a war horn swung like a club: hollow bell, silver bands, a stag's antler on its back
     pu, sil, li, bn, dk = m("horn", (108, 74, 160), rough=.4, metallic=.1, ribs=2.4, dark=.3), m("silver", (196, 190, 214)), glow((190, 120, 255), (246, 230, 255)), horn((216, 200, 172)), m("inside", (34, 22, 52), metallic=0, rough=.9)
-    P = [(.4, -8.6, 0), (.4, -2, 0), (0, 6, 0), (-1.6, 14, 0), (-5, 22, 0), (-9.4, 28.4, 0)]
+    P = [(.4, -8.6, 0), (.4, -2, 0), (0, 7, 0), (-1.6, 17.2, 0), (-5, 27.4, 0), (-9.4, 36.0, 0)]
     w.part("horn"); w.tube("horn", P, [1.15, 1.35, 1.8, 2.5, 3.6, 5.2], pu, 10, sub=2, cap=False)
-    w.part("bell"); d = (-.6, .8); mouth = lambda r, t: [((-9.4 + d[0] * t) + d[1] * r * math.cos(a / 10 * 6.2832), (28.4 + d[1] * t) - d[0] * r * math.cos(a / 10 * 6.2832), r * math.sin(a / 10 * 6.2832)) for a in range(10)]
+    w.part("bell"); d = (-.6, .8); mouth = lambda r, t: [((-9.4 + d[0] * t) + d[1] * r * math.cos(a / 10 * 6.2832), (36.0 + d[1] * t) - d[0] * r * math.cos(a / 10 * 6.2832), r * math.sin(a / 10 * 6.2832)) for a in range(10)]
     from mathutils import Vector as V
     w.solid([[V(p) for p in mouth(r, t)] for r, t in ((5.0, -.6), (5.9, .2), (6.3, 1.6), (5.5, 1.8), (4.0, -1.6), (.1, -4.0))], [sil, dk], lambda k: 0, caps=(False, True))
-    w.gem((-9.4 + d[0] * -1.4, 28.4 + d[1] * -1.4, 0), 1.7, li, (d[0], d[1], 0))
+    w.gem((-9.4 + d[0] * -1.4, 36.0 + d[1] * -1.4, 0), 1.7, li, (d[0], d[1], 0))
     w.part("grip"); w.grip(-8, .4, 1.5, hide((50, 34, 70)), sil, 5)
     for y, r, x in ((.6, 2.0, .3), (9.4, 2.7, -.5)): w.collar(y, 1.3, r, sil, 10, x)
     w.part("mouthpiece"); w.turned([(1.2, -8.4), (1.0, -9.4), (1.9, -10.6), (1.6, -11.1)], sil, 8, x=.4)
-    w.part("antler"); w.tube("beam", [(1.0, 8.6, 0), (4.4, 12, 0), (5.8, 18, 0), (4.6, 24.4, 0), (5.6, 30, 0)], [1.0, .95, .85, .65, .04], bn, 6, sub=3)
-    for a, b in (((4.6, 12.4), (9.0, 14.6)), ((5.7, 18), (10.2, 21.6)), ((4.7, 23.6), (1.4, 28.4))): w.tube("tine", [(*a, 0), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - .5, 0), (*b, 0)], [.75, .55, .04], bn, 5, sub=2)
+    w.part("antler"); w.tube("beam", [(1.0, 8.6, 0), (4.4, 12, 0), (5.8, 20, 0), (4.6, 29.4, 0), (5.6, 37.6, 0)], [1.0, .95, .85, .65, .04], bn, 6, sub=3)
+    for a, b in (((4.6, 12.4), (9.0, 14.6)), ((5.7, 20), (10.2, 24.4)), ((4.7, 28.6), (1.6, 34.4))): w.tube("tine", [(*a, 0), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - .5, 0), (*b, 0)], [.75, .55, .04], bn, 5, sub=2)
     w.part("strap"); w.tube("strap", [(.4, 11, 1.8), (2.4, 6, 2.4), (1.2, 1.4, 1.6)], .35, hide((74, 44, 60)), 5, sub=3)
 
 

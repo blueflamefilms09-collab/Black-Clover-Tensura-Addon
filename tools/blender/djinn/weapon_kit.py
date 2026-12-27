@@ -33,6 +33,21 @@ def curve(pts, n, raw=False):
     return [Vector([float(np.interp(t, s, [p[c] for p in P])) for c in range(3)]) for t in np.linspace(0, s[-1], n + 1)]
 
 
+def tidy(path):
+    """Drops the slivers at a blade's point (no area, so no normal) and gives a corner without a normal its face's one."""
+    out = []
+    for l in open(path):
+        v = l.split()
+        if v and v[0] == "qn":
+            q = [[float(x) for x in v[2 + k * 8:10 + k * 8]] for k in range(4)]; a, b = ([q[i][k] - q[j][k] for k in range(3)] for i, j in ((2, 0), (3, 1)))
+            n = (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]); m = math.hypot(*n)
+            if m < 2e-3: continue
+            if any(math.hypot(*c[5:]) < .98 for c in q):
+                l = "qn %s " % v[1] + "  ".join(" ".join(v[2 + k * 8:7 + k * 8] + (v[7 + k * 8:10 + k * 8] if math.hypot(*c[5:]) >= .98 else ["%.4f" % (x / m) for x in n])) for k, c in enumerate(q)) + "\n"
+        out.append(l)
+    open(path, "w").writelines(out)
+
+
 class Weapon(A.Kit):
     def __init__(self, samples=10):
         A.start(samples); super().__init__(); self.at = 0; self.name = "body"
@@ -140,6 +155,7 @@ class Weapon(A.Kit):
         mesh, atlas, _ = B.finish(idn, skin=skin, bake=bake, write=False, budget=99999, cage=.35, smooth=24, uv_weights=weights, glow=glow, glow_samples=1)
         mesh.place(*place); os.makedirs(out, exist_ok=True); f = os.path.join(out, idn + ".txt")
         mesh.write_txt(f, atlas, normals="vertex", comment="modelled and baked in Blender (tools/blender/djinn/weapons_all.py)")
+        tidy(f)
         lines = [ln for ln in open(f).read().split("\n") if not ln.startswith(("grip ", "gripxyz "))]
         lines.insert(2, "gripxyz %.3f %.3f %.3f" % tuple(grip)); open(f, "w", newline="\n").write("\n".join(lines))
         from PIL import Image
