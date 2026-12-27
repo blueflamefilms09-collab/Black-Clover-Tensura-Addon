@@ -603,6 +603,17 @@ public class NamelessBoss extends ArcBoss {
         }
     }
 
+    private final java.util.Set<UUID> fell = new java.util.HashSet<>();
+    /** A player died while he stood: no great fight for them (only fighters are remembered, at most 16). */
+    void fell(UUID id) { if (dealt.containsKey(id)) fell.add(id); }
+
+    /** The fighters whose fight was great (see NamelessLoot.great). */
+    java.util.Set<UUID> greatFighters() {
+        java.util.Set<UUID> out = new java.util.HashSet<>(); int n = 0; for (double d : dealt.values()) if (NamelessLoot.qualifies(d, getMaxHealth())) n++;
+        for (var e : dealt.entrySet()) if (NamelessLoot.great(e.getValue(), getMaxHealth(), n, fell.contains(e.getKey()))) out.add(e.getKey());
+        return out;
+    }
+
     /** The players who qualify for his reward, resolved to online players (called once, at his death). */
     java.util.List<ServerPlayer> rewardFighters() {
         java.util.List<ServerPlayer> out = new java.util.ArrayList<>();
@@ -621,7 +632,7 @@ public class NamelessBoss extends ArcBoss {
     void payOnce() {
         if (paid || !(level() instanceof ServerLevel sl)) return;
         paid = true;
-        NamelessReward.pay(rewardFighters(), sl.random::nextDouble);
+        NamelessReward.pay(rewardFighters(), greatFighters(), sl.random::nextDouble);
     }
 
     private void finishLast() {

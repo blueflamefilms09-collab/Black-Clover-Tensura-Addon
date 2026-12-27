@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
  * Why: the CI server smoke test of the real Tensura Saiyan race (prefix {@code db.phase2.tensura}, inside the existing {@code db.phase2} smoke prefix).
  * <ul>
  * <li>{@code db.phase2.tensura.rules}: {@code anime_multiverse:saiyan} is in ManasCore's race registry, is a Tensura {@code DefaultRace} with the numbers of {@link SaiyanRaceRules}, has no evolution, survives
- * a save and a load of its instance, and (setting on) is in Tensura's starting-race list after {@link SaiyanRaceLink#listInMenu}.</li>
+ * a save and a load of its instance, and (setting on) is NOT in Tensura's starting-race list after {@link SaiyanRaceLink#listInMenu}.</li>
  * <li>{@code db.phase2.tensura.player}: on a stand-in: the flag on sets the race; Tensura setting Human clears the flag; Tensura setting the Saiyan race sets the flag; the flag off takes the race away.
  * Not exercised (said so) when the stand-in has no ManasCore race storage. Nothing is spawned.</li>
  * </ul>
@@ -52,14 +52,11 @@ public final class SaiyanRaceSelfTests {
         ManasRaceInstance back = ManasRaceInstance.fromNBT(inst.toNBT());
         if (!SaiyanRaces.id().equals(back.getRaceId())) return Result.fail("the race did not survive a save and a load");
         String menu;
-        if (SaiyanRaceLink.enabled() && SaiyanPhaseConfig.listInRaceMenu()) {
-            SaiyanRaceLink.listInMenu();
-            ReincarnationConfig cfg = ConfigRegistry.getConfig(ReincarnationConfig.class);
-            if (cfg == null || !cfg.Races.startingRaces.contains(SaiyanRaceRules.RACE_ID)) return Result.fail("the Saiyan is not in Tensura's starting-race list");
-            menu = "listed in Tensura's race menu";
-        } else {
-            menu = "menu listing is off on this server";
-        }
+        SaiyanRaceLink.listInMenu();
+        ReincarnationConfig cfg = ConfigRegistry.getConfig(ReincarnationConfig.class);
+        boolean want = SaiyanRaceLink.enabled() && SaiyanPhaseConfig.listInRaceMenu() && SaiyanPhaseConfig.pickAtStart();
+        if (cfg == null || cfg.Races.startingRaces.contains(SaiyanRaceRules.RACE_ID) != want) return Result.fail("the Saiyan is wrongly " + (want ? "missing from" : "in") + " Tensura's starting-race list");
+        menu = want ? "listed in Tensura's race menu (old setting)" : "not in Tensura's race menu";
         return Result.ok("anime_multiverse:saiyan is registered as a Tensura DefaultRace with the Saiyan numbers, survives a save, " + menu + "; phase.race.tensuraRace = " + SaiyanRaceLink.enabled());
     }
 

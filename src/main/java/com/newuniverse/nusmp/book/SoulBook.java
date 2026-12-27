@@ -191,6 +191,7 @@ public final class SoulBook extends ElementBook {
             });
         }
         b.castCircle(p, 1f);
+        VfxSpawn.sendFollowing(level, VfxShape.SOUL_FX2, t, t.position().add(0, 1, 0), TEAL, 60, 0.7f + t.getBbWidth());      // the souls hold it as long as it is drained
         VfxSpawn.send(level, VfxShape.SOUL_FX1, p.getEyePosition(), t.getBoundingBox().getCenter(), TEAL, 14, 1.0f);
         return true;
     }

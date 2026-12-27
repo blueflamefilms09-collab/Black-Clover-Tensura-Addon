@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.avatar.inventory;
 
 import com.newuniverse.nusmp.avatar.AvatarEntity;
 import com.newuniverse.nusmp.relics.Attune;
-import com.newuniverse.nusmp.relics.AttuneRules;
+import com.newuniverse.nusmp.relics.RelicPowerConfig;
 import com.newuniverse.nusmp.relics.MobRelicsConfig;
 import com.newuniverse.nusmp.relics.RelicComponents2;
 import com.newuniverse.nusmp.relics.RelicDef;
@@ -35,7 +35,7 @@ public final class AvatarRelicBridge {
         RelicDef d = s == null || s.isEmpty() ? null : Relics.defOf(s);
         if (d == null || !d.needsAttunement() || d.isPairLeft()) return;
         if (Attune.owner(s) != null && !a.getUUID().equals(Attune.owner(s))) return;      // bound to somebody else already: it simply does not work for the Avatar
-        if (attunedCount(a, s) < AttuneRules.CAP) s.set(RelicComponents2.ATTUNED.get(), a.getUUID());
+        if (attunedCount(a, s) < RelicPowerConfig.maxAttuned()) s.set(RelicComponents2.ATTUNED.get(), a.getUUID());
     }
 
     /** A relic is leaving the Avatar: the bond to it is cut, so the relic is free to attune to a player again (what taking it back from the mob does). */

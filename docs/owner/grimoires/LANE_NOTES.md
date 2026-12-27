@@ -6,7 +6,7 @@ Rejected: a true merge into one skill (every save converted, a second conversion
 
 ## Slice 1: the one skill
 - **NEW:** skill `anime_multiverse:grimoire` (`grimoireone/`), EXTRA type (a Unique one could be refused to a second player), free to learn. Modes = the open book's pages, plus "Next Book" with two or more books. Taking a grimoire in hand opens it.
-- **NEW:** server setting `grimoire.oneSkill` (`nusmp/nusmp-grimoire-server.toml`, default true). false = the skill is taken away and every book is listed again.
+- **NEW:** server setting `grimoire.oneSkill` (`anime_multiverse/grimoire-server.toml`, default true). false = the skill is taken away and every book is listed again.
 - **REPLACED:** nothing removed. The books and `page_*` skills are left out of Tensura's skill list (client mixin) and the hub's Skills tab while the player has the Grimoire skill. Key slots already bound to a book still work and still show.
 - **KEPT:** every old skill id, character spell sets, Ultimates, commands, quests, advancements.
 - **Admin:** the setting above; `/skilltest` covers the new skill; self-test `grimoire.one`.
@@ -27,7 +27,7 @@ Asked for by the owner on 2026-12-24: keep the page turning and the smooth openi
   spell circle. Named owners who share a magic have their own sheets (Mereoleona, Leopold, Magna, Langris, Karna, Floga, Gadjah, Lolopechka). Fusion books carry both parents' covers, cut diagonally.
   All 14 covers have a raised emblem.
 - **NEW:** smooth opening and closing, six pages turning when the book opens, three on a change of spell, a circle and the magic's signs round the book, a flash on a cast.
-- **NEW:** client setting `visual.cloverGrimoires` in `nusmp/nusmp-grimoire-client.toml` (default true). false = the book of before, exactly. `visual.classicGrimoires` still wins over both.
+- **NEW:** client setting `visual.cloverGrimoires` in `anime_multiverse/grimoire-client.toml` (default true). false = the book of before, exactly. `visual.classicGrimoires` still wins over both.
 - **REPLACED (look only, behind that setting):** the one-shape revamp book, its three opening steps, rune ring and halo, for grimoires.
 - **KEPT:** the revamp and classic books and their code, item ids, inventory of magics and colours, cast bursts and flutter motes, Julius's drum, the two codexes, the cheap classic copy for owners 24 to 64 blocks away,
   all Time Magic effects. While a picture is still being painted the book of before is shown for a moment.
@@ -53,7 +53,7 @@ Asked for by the owner on 2026-12-24.
   royalty 70/24/6/0, noble 45/34/16/5, commoner 25/38/27/10, peasant 8/24/40/28, devil books 30/18/22/30. A four-leaf-rank book is never worse than handled. Looks only, no power.
 - **NEW:** the air round a book goes by rank and never covers it (a test checks that). Three leaves: three faint stars, open book only. Four-leaf rank (four-leaf, two spades, two hearts, five-sided diamond, legend):
   eight circling stars open, four at the hip. Five-leaf rank (five-leaf, three spades, black magic): a wreath of dark smoke. Stars wear three tones of the magic's own colour and use the star of the Shishou weapon.
-- **NEW:** client setting `visual.openGrimoireSize` (0.25 to 1.0, default 0.5): the open book is half as big. 1.0 = the size of slice 2. The book at the hip keeps its size.
+- **NEW:** client setting `visual.openGrimoireSize` (0.25 to 1.0, default 0.5): the open book is half as big. 1.0 = the size of slice 2. The book at the hip keeps its size. **7.57.1 (owner: "tiny"): the setting is now `visual.grimoireOpenSize`, default 1.0 = the normal size.**
 - **REPLACED:** the spell circle behind every open book: only sealing, time and curse-warding magic keep it. The magic signs that drifted out of the open pages: now the stars. The five-leaf emblem: five separate leaves
   on pale ground. The stems of the three-, four- and five-leaf emblems now grow out of the leaves.
 - **KEPT:** page turning, opening and closing, Julius's drum, the named characters' books as they were drawn, Time Magic effects.
@@ -67,7 +67,7 @@ Asked for by the owner on 2026-12-24.
 ## Slice 4: the redrawn covers, in the mod ("Put them in the mod", 2026-12-25)
 
 - **NEW:** command `/anime_multiverse grimoire book <player> <magic>` (permission 2): an unbound three-leaf book of any magic, to look at its cover.
-- **NEW:** client setting `visual.greatCovers` in `nusmp/nusmp-grimoire-client.toml` (default true, takes effect at once). false = the covers, colours, metal, stars and sparkles of slice 3.
+- **NEW:** client setting `visual.greatCovers` in `anime_multiverse/grimoire-client.toml` (default true, takes effect at once). false = the covers, colours, metal, stars and sparkles of slice 3.
   It only counts while the clover grimoires are on, so the older looks keep their older colours.
 - **REPLACED:** 72 of the 113 covers (71 magics and Gadjah's own book): one great picture round the emblem. The old sheets are in `textures/grimoire_clover/old/` (415 KB); `designs.txt` marks the redrawn ones with `great`.
 - **REPLACED:** the made-up book colours of 30 magics (green Snow, teal Mud, purple Tree) by leather, metal and glow after their spell colours (`BookPalette.FITTING`). Only books read them (`bookCover`, `bookTrim`, `bookGlow`):
@@ -92,3 +92,290 @@ Asked for by the owner on 2026-12-24.
 - The owner sent the research pack a second time. Against the first one only wording changed: it now says the owner approved the look of the Star + Briar mix ("Star Thorn"), as the model for how a mix shows both parents. That is the pack's word; confirm it with the owner before building the mixes. Covers, pages, emblems, spells and code are identical.
 - Third round ("Redraw the others too"): 60 more magics and Gadjah's own book redrawn as great covers (`l_great_*`), 72 books with the first 11. The other covers keep their drawing. Previews: `previews/slice4_covers_more_1..5.jpg`.
 - Found: 30 magics have no entry in `BookPalette`, so their books get a made-up colour in the game (green Snow, teal Mud, purple Tree). The fix gives them leather, metal and glow after the spell colours in `WikiBooks`, and holds the lighter metal for pale books. In the mod since 2026-12-25 (`BookPalette.FITTING`).
+
+## Slice 5: sharp books at every size (fix)
+
+The owner: the new books look choppy and pixelated in the inventory and when held, compared to the first ones. Two causes, both fixed:
+
+- The painted pictures had no smaller sizes, so a book in a slot, at the hip or far away showed only every third or fourth dot of its cover. `CloverBooks.Picture` now gives the game five sizes of every picture (each the mean of
+  the one before) and reads between them. The render types ask for the old hard filter on every bind; the texture keeps its own.
+- The covers were 128 x 160 dots, too coarse for a book held in front of your face. Every sheet is drawn at twice that now (same drawings, `FINE = 2` in `tools/blender/grimoire_designs.py`), and the painter takes both sizes.
+- NEW: nothing in the game's rules. REPLACED: the sheets of `textures/grimoire_clover/` by the same drawings, twice as fine. KEPT: `old/` and `visual.greatCovers = false` (those books keep the old, coarse size, but shrink cleanly too).
+- Cost: still one picture painted at a time on a background thread (about 40 ms instead of 10). Video memory: the first 32 looks 2.4 MB each, the other 96 0.6 MB each, 135 MB at the very most (was 56 MB). Jar + 0.9 MB. No server work, no packets.
+- Admin: `/anime_multiverse grimoire book <player> <magic>` as before.
+- Seen in the game (client screenshot run on the first half of this slice): clean in the inventory next to the books of before, sharp in the hand. Not seen: shader packs, a real graphics card.
+- Also in this slice: in a slot the closed book is 14 % bigger and turned 15 degrees more to you, and its emblem is half as big again, so the leaves can be counted.
+
+## Slice 6: books after the anime, page symbols, symbol generator ("Put all three in", 2026-12-25)
+
+- **REPLACED:** the covers of 44 named owners by books drawn after their own in the anime, see CANON_BOOKS.md (`tools/blender/grimoire_canon.py`, up to six colours each). Redrawn a third time after the owner's "you're just skimming": Asta is soot-black
+  and in tatters, Karna has no straps, Rades has a thin book (new body `thin` in `mesh.txt`, for him alone), Gadjah, Fuegoleon, Lemiel, Mars and most others are laid out as in their picture.
+- **REPLACED:** the near-black five-leaf on Asta's own book by a worn brown one (owner: "Make it a bit brighter"). Only his book.
+- **NEW:** the metal of a redrawn cover stands up from the leather (chains, vines, frames, bones), and the leaves stand on it. In a slot it lies flat, there it would be thinner than a dot.
+- **NEW:** a soft light round every book, behind it, in the colour of its magic; 32 owners have the light the anime shows (`BookPalette.OWNER_GLOW`).
+- **REPLACED:** the left page of all magics: one engraved drawing with light and shade (`tools/blender/grimoire_plates.py`). New drawings: sword, anti-magic, sand (dunes), time (hourglass), dream (dream catcher), ash, cotton, game. Those eight wear them on the cover too.
+- **NEW:** `grimoire/SymbolMaker.java` + `grimoire_clover/signs.txt`: the sign of a mixed magic, made while the book is painted. The more solid magic leads and is the body, the other joins it (crown, behind, heart, halves, circle, buds; slice 7 reworked them) and
+  leaves its surface on the outline (thorns, frost, drips, sparks, ... 17 kinds). The order of the pair does not matter; all 5,460 pairs come out different.
+- **NEW:** `/anime_multiverse grimoire book <player> <magic> [second magic]` and `/anime_multiverse grimoire canon <player> <owner>` (permission 2). Advancement "A Sign of Its Own" (event `grimoire.fused`).
+- **KEPT:** page turning, opening and closing, the text page, smoke and stars, normal book shapes, Julius's spinning book without a cover, Zagred's design (nobody has a picture of his), Time Magic effects. No magic was removed or renamed.
+- **Back to before:** `visual.greatCovers = false` in `anime_multiverse/grimoire-client.toml`: old covers, old pages, flat metal, no light (`textures/grimoire_clover/old/`, 113 sheets).
+- **Cost:** per open book 28 quads more (8 raised metal, 20 light), 730 at the very most (tested), one draw call more. Pictures are a third taller: 139 MB of video memory at the very most (96 different looks at once, was 128). Painting stays on the background thread.
+  Jar about + 2 MB. No server work, no packets, no entities.
+- **Not checked:** shader packs, frame rate with many players, a real graphics card.
+- **Not done:** the four sizes as a choice, new pages per spell, holders, page unlocks in dungeons, effects of mixed magics.
+
+## Slice 7: the light follows the book, designed covers for mixed magics (2026-12-25)
+
+- **REPLACED:** the light round a book was a flat rectangle behind it ("a weird box around it"). `CloverDraw.glow` now works out the outline of the covers as the viewer sees them, closed, open and on the way, and the light starts there. Behind the book, never on it.
+  The older round halo cut through the spine of an open book and washed it out: it is only drawn with the old covers now, and its flash on a cast is on the outline.
+- **REPLACED:** the cover of a mixed magic was its parents' two covers cut on the diagonal ("looks so bad"). `grimoire/CoverMaker.java` designs one book per pair: the more solid magic's leather, a border inlaid in the other one's colour with a ribbon of its kind
+  (17 surfaces: lightning, waves, leaves, cut stones, a key pattern, ...) and its small sign in the corners, the pair's own sign in metal and enamel in a medallion (6 shapes, 3 wreaths), the clover in a boss of its own, a matching back and spine.
+  Rules: one deep leather, one inlay clearly lighter or darker, one metal, bright colours only as enamel. All 5,460 pairs are tested for colours that can be told apart. The same pair has the same book whichever magic comes first. Always straight corners.
+- **REPLACED:** four of the six ways two drawings join (`SymbolMaker`): the second one looks for the freest place beside the first instead of a fixed one, circles leave the middle clear, halves are two whole drawings across a curved seam.
+- **KEPT:** everything else; the books of single magics and named owners only get the new light. `visual.greatCovers = false` still brings back the old covers and no light. Admin: `/anime_multiverse grimoire book <player> <magic> <second magic>`.
+- **Cost:** the light is at most 96 quads per book (was 20), 810 quads for an open book at the very most (tested); its outline takes about 20 microseconds per book and frame and allocates nothing. The halo's 20 quads are gone. No new pictures, no server work, no packets; jar unchanged.
+- Client screenshot run: the grimoire scene is taken in full HD now.
+
+## Slice 8: a page per spell (samples, waiting for the owner; nothing of it is in the mod)
+
+- Nine drawings: Leo Rugiens, Exploding Fireball, Calidos Brachium; Sea Dragon's Roar, Sea Dragon's Cradle, Valkyrie Dress; Dark Cloaked Avidya Slash, Black Hole, Dark Cloaked Dimension Slash. Picture: `previews/slice8_spell_pages_samples.jpg`.
+- Left the spell in the engraved style of slice 6, right its name in readable cursive over the writing the owner wants to keep. Drawn from the spells' names and effects in the mod, not traced from anime pictures.
+- Made by `tools/grimoire_revamp/spell_pages/`, painted by the mod's own `CloverPainter.page` at twice the detail of today's pages (384 x 512 dots a page).
+
+## Slice 9: a page per spell, Fire, Water, Dark, Wind and Anti-Magic (2026-12-25)
+
+- **NEW:** an open book shows the spell its owner has chosen: 82 pictures (Fire 21, Water 17, Dark 15, Wind 21, Anti-Magic 8), each in the page style the owner approved (slice 8), with its name in cursive on the right. In a devil's book the name is in signs nobody can read.
+  Changing the spell turns the book to it with the page turning of before: the old spell goes over with the first page, the new one arrives with the last. Everybody near sees the same pages. A book opens where its owner left it.
+  Previews: `previews/slice9_open_books.jpg`, `previews/slice9_all_spells.jpg`.
+- **NEW:** `/anime_multiverse grimoire turn <player> <page>` (permission 2): opens a floating grimoire at a spell to look at it; unlocks nothing. Advancement "Every Spell Has a Page" (event `grimoire.turned`). Self-test `visual.spell_pages`.
+- **REPLACED:** nothing. **KEPT:** the pages of before for every spell without a picture (all other magics, and the pages every book shares), the page turning, opening and closing, Julius's spinning book, Time Magic. Damage and costs were not touched.
+- **Back to before:** `visual.spellPages = false` in `anime_multiverse/grimoire-client.toml`; takes effect at once.
+- **How:** `tools/grimoire_revamp/spell_pages/` (`main_magics.py` the drawings, `export.py` writes them), `grimoire/SpellPage` (puts a page together), `grimoire/CloverLeaves` (which spell lies where while pages turn), `CloverBooks` (pictures), `GrimoireSummon` (who has which page open).
+  Drawn by our own script from the spells' names and effects, not traced. The handwriting is the font Dancing Script (Open Font License, text next to it).
+- **Cost, worst case:** jar + 0.55 MB. Network: at most one small packet (page name, under 30 bytes) per player every 2 ticks, only while that player changes spells, only to players who see them; no work per tick beyond one comparison. No entities.
+  Video memory: at most 16 spell pages at once, 2 MB each = 34 MB; further open books show the common pages. Painting a page takes 35 to 80 ms on a background thread, one at a time; until then the common page is there. Quads: the same as before (each page is drawn with its own picture, one more draw call per picture on the book, mostly one).
+- **Not checked:** shader packs, a real graphics card, several players at once. The mod's client and the network code compile only in CI.
+- **Next:** the other magics.
+
+## Slice 10: a page for every spell of all 105 magics, and pages that mixed books make themselves (2026-12-25)
+
+- **NEW:** every spell the mod had on 2026-12-25 (4,834) has a page in the style the owner approved. The 82 drawings of slice 9 stay; every other spell gets one from the page generator (`grimoire/SpellSign`): a shape chosen by what the spell is called
+  (about 170 things in 20 arrangements, 686 pictures), dressed in what its magic is made of: something grows from the outline (flames, thorns, drips, frost, bolts, ... 28 kinds) and a grain runs through the colour (waves, bricks, wood, cracks, ... 18 kinds).
+  No two spells of one book have the same picture. All 105 magics have empty pages of their own (frame, corner signs, circle, handwriting). Previews: `previews/slice10_other_magics.jpg`.
+- **NEW:** in a mixed book the other magic grows out of the spell, in its own colour: an ice lance with bolts, a smoke snake that drips blood, a wave on fire. The drawings of slice 9 do that too. Preview: `previews/slice10_mixed_books.jpg`.
+- **REPLACED:** the paper of a devil's book is a little lighter on spell pages and its stains keep off the writing, because the names could not be made out. Self-test `visual.spell_pages` now counts all magics (fails under 95 %) and logs the spells without a picture.
+- **KEPT:** the drawings of slice 9, the text page, the page turning, the common pages (a spell added later has them until it gets a line). No spell, damage or cost was touched, and no magic was reworked: this only changes what the pages show.
+- **Back to before:** `visual.spellPages = false` in `anime_multiverse/grimoire-client.toml`. Admin: `/anime_multiverse grimoire book <player> <magic> [second magic]`, then `/anime_multiverse grimoire turn <player> <page>`.
+- **For a new spell:** add `MAGIC page Name` to `tools/grimoire_revamp/spell_pages/spell_names.txt` (the self-test logs what is missing), run `assign.py`, then `export.py signs`; `by_hand.txt` overrules the words. `SpellSignTest` says what is wrong.
+- **Cost, worst case:** as slice 9: at most 16 spell pages in memory (34 MB), one painted at a time on a background thread, dressing adds a few milliseconds to it. The list (60 KB) is read once. No server work, packets, entities or quads more. Jar + 3.2 MB (packed with `pack.py` after `export.py`, not a dot changed). Jar of this branch about 493 MB, limit 500 MB.
+- **Not checked:** shader packs, a real graphics card, several players at once.
+
+## Slice 11: every Briar spell as a real 3D model (2026-12-25)
+The look is the owner's own pack (`effects/briar_3d`, its films are the quality the rest of the magic is built to). Preview, before next to after: `previews/slice11_briar_3d.jpg`.
+- **NEW:** 19 spells draw as solid models: canes with four sides, thorns, folded leaves, roses with 14 to 24 petals (`vfx/client/layer/BriarBloomLayer.java`, `BriarArt.java`, five textures, 148 KB). 22 shapes appended after `NEW_ORDER`: one per spell, the landing of Briar Leap (`BLOOM_LAND`), and three no spell uses yet (`BLOOM_SEED`, `BLOOM_GRAB`, `BLOOM_STAR_THORN`). `VfxBlend.SOLID`: opaque, writes depth, hard pixels; every other blend works as before.
+- **REPLACED:** the flat Briar pieces of these spells: Briar Strike, Thorn Lash, Creeping Vines, Bleeding Thorn Wall, Rose Scent, Thorn Reflect, Briar Leap, Briar Garden, Corpse-Hunting Briar Tree, Queen of Briars, Rose Garden Bloom, Thorn Spike Row, Thorn Javelin, Bramble Cage, Briar Whirl, Healing Rose, Wild Rose Thicket, Blue Rose Paradise, Scarlet-Braided Battle Spear. `visual.solidSpells = false` in `anime_multiverse/grimoire-client.toml` plays the old pieces again (`SolidSpells.old`), without a restart.
+- **KEPT:** damage, cost, cooldowns, reach and when a blow lands. `BRIAR_FX1/2/3` stay for everything else that uses them.
+- **Not the same as in the films:** the thorns of Briar Leap come up where the player lands, not where they aimed, because the blow is there. In the caster's own view the crown and collar of the Queen and the top ring of Thorn Reflect are left out, and the spear flies beside the eye: they stood in front of the lens.
+- **Thorn Javelin** bursts a second time in the picture 20 ticks after it hits. That burst does no damage: it would be a balance change, so the owner decides.
+- **Admin:** `/skilltest` gives the book; self-test `magic.briar_solid` casts all 19 at a foe.
+- **Cost, worst case:** one spell draws at most 1,315 faces (Blue Rose Paradise from inside), hard limit 1,400; most stay under 600. Packets per cast: 1 to 3 as before or fewer (Rose Garden Bloom 1 instead of 7, Wild Rose Thicket 1 instead of 6 pictures); Creeping Vines one for each foe, at most 5; Queen of Briars 1 + at most 6. No entities. All through the existing packet budget, range and distance culling.
+- **Not checked:** shader packs, a real graphics card, a fight with many players.
+
+## Slice 12: mixed magics in 3D, built from both parents (2026-12-25) - SWITCHED OFF until the owner says yes
+The owner: "eye magic and like briar magic, and it became some weird thing. Like you need to actually make it so the different VFFX actually merge together to make new ones". Preview: `previews/slice12_mixes.jpg` (before next to after); the films were sent in the chat.
+- **NEW:** a generator that builds the six forms (lance, nova, wave, orb, rain, spiral) of the Signature, Fusion and Born spells from the parts of both magics (`vfx/MixParts.java`: 32 bodies, 17 surfaces, 11 motions, a colour for each of the 105 magics, from the owner's pack `generator/genomes.tsv`; `vfx/client/layer/BornMagicSolid.java`). The more solid magic gives the big body and the motion, the other one grows on it as a collar or a crown, winds round the spine, and gives the hit. Order never matters: Eye + Briar = Briar + Eye. A wizard with one magic gets the same forms in that magic alone. One 4 KB texture (`tools/gen_mix_solid_texture.py`).
+- **REPLACED (only when `visual.solidMixes` is on, CLIENT, default off for now):** the two-coloured sparks and rings, which were the same for every pair. Off = those, unchanged.
+- **KEPT:** damage, cost, cooldown, reach, timing and names. Lucius, the tower and the ultimates still use the old `BORN_*` shapes: they send a random seed, so only the new `MIX_*` shapes (appended last) are read as two magics.
+- **Admin:** `/anime_multiverse grimoire mix <player> <magic> <magic>` plays the six forms in front of the player, no damage. `/anime_multiverse grimoire book <player> <magic> <magic>` gives the book. Self-test `magic.mixed_solid` casts all six forms with a pair, the pair turned round and one magic alone.
+- **Cost, worst case:** no new packet and no longer packet (both magics ride in 16 bits of the seed that were random before). One effect draws at most 1,200 body faces and about 50 of light (measured on 18 pairs with the heaviest bodies: lance 1,021, nova 1,242, wave 1,102, orb 391, spiral 560 and three at once, rain 338 and up to five at once). No entities. Existing range, budget and distance rules.
+- **Test pins moved:** `KiBlastMathTest` (which shape is the last one) and `WindMcSourceScanTest` (the line that keeps pixel textures sharp) were written for the code before slice 11 and stopped its build; they now check the new order and the new line.
+- **Not checked:** all 5,460 pairs by eye (all 32 bodies were looked at, and about a dozen pairs), shader packs, a real graphics card, a fight with many players. The names and spell texts of the pack are not used: names stay as they are.
+
+## Holders for the book: proposal, not in the mod (2026-12-25)
+Six designs made in Blender by `tools/blender/grimoire_holders.py`: `previews/holders_proposal.jpg`. The owner chooses which go in.
+Second round after the owner's notes ("clips popping off", "chains", "on its side", each holder its own way of sitting): `tools/blender/grimoire_holders2.py`, `previews/holders2_proposal.jpg` (top closed, below open), film in the chat. Belt cradle, shoulder strap, satchel, back straps, chest chains with padlocks, thigh case on its side; every clip, claw and lock has a hinge that opens before the book flies out. 136 to 219 faces each, chains 780. Not in the mod yet.
+
+## Slice 13: mixed magics as spells with a name, and fire and water never mix (2026-12-26)
+The owner about slice 12: eyelids clip, fire and ice do not look like it, "why does time magic have chains", "Rain doesn't even look like Rain", water looks "like blocks", lightning and sword "should show lightning and actual swords"; "try to build around their actual like what they're called and their description"; "some magics just should never mix. Like that should be a rule".
+- **NEW, on:** the rule. Fire magics (Flame, Explosion, Magma, Ash) and water magics (Water, Ice, Ice Wedge, Snow, Mist, Mercury, Gel, Bubble, Mucus) are never paired in a new grimoire (`MagicFlavors.neverMix`, `Questionnaire.result`); the next attribute that fits takes the place. SERVER setting `wizard.fireAndWaterNeverMix` in `anime_multiverse/multiverse-server.toml`, default true, false = as before. Fire + water used to give Glass or Mist Magic: those two still come up by themselves. Books players already have are kept. Test `NeverMixTest`.
+- **REPLACED, on (owner 2026-12-26: "Use the named spells"):** the three pages of a mixed grimoire (`signature_spell`, `born_spell_2`, `born_spell_3`) no longer cast the wizard's lance, orb, nova ... when both magics are among the 14 that are drawn. They cast three named spells: the attack of each magic done with the other one, and an area spell of the more solid one. SERVER setting `wizard.namedMixedSpells` in `anime_multiverse/multiverse-server.toml`, default true, false = the old forms. Pairs with one of the other 91 magics keep the old forms until those are drawn and shown.
+- **How they are built:** words, order and way of hitting in `vfx/MixSpells.java` (names and ideas from the owner's pack, `generator/genomes.tsv`), drawing in `vfx/client/layer/BornMagicSpells.java`, materials in `particle/mix_stuff.png` (17 KB, `tools/gen_mix_stuff_texture.py`), casting in `SignatureSpell.performNamed`. The 14: Flame, Water, Ice, Lightning, Storm, Gravity, Soul Corpse, Time, Star, Briar, Eye, Chain, Sword, Beast.
+- **How they hit:** an attack reaches 16 blocks and hurts when the picture arrives: some along the whole way, the others 2.5 blocks round the end. The area spell covers 4.6 blocks, 20 blocks away at most, and looks for foes three times. A foe is hurt once per cast. The damage per hit, the riders, the cost and the cooldown are the old ones; who is hit follows the new form.
+- **Looked at:** all 267 spells of the 89 allowed pairs, one picture each (`previews/slice14_all_attacks.jpg`, `slice14_all_areas.jpg`). In the first round the second magic was missing or hidden in about a third of them (Beast never showed, Gravity and Time had no area spell of their own); each magic now has its own way to go with a flying spell (`escort`), to stand round an area (`round`) and to burst.
+- **KEPT:** the six forms of slice 12 (for all other pairs, and for everybody with the setting off), damage, cost, cooldown. Time Magic's own effects and files are untouched: the clock is drawn here.
+- **Admin:** `/anime_multiverse grimoire mix <player> <magic> <magic>` plays the three named spells first (both magics among the 14) and writes their names in the chat, then the six forms; it also says when a pair is fire and water.
+- **Cost, worst case:** one effect at most 1,200 faces (hard cap; measured over all 267 spells, every 3 ticks: attacks at most 879, areas at most 1,158), one effect packet per cast as before, no entity, same range and budget rules. On the server: one ray to the ground and at most three searches for foes near one point per cast. The rule is one comparison when the questionnaire is read.
+- **Test:** `MixPartsTest` (names, order, three different names per pair), self-test `magic.mixed_named` (all three slots must hurt the foe, on a real server).
+- **Open for the owner:** should other opposites never mix either (Light and Dark give Illusion Magic today)?
+- **Not checked:** in a running game, shader packs, many players.
+
+## Slice 14: named spells for the other 91 magics (2026-12-26) - ON (owner, after seeing the pictures and the film: "Switch on all 91")
+With slice 13 the named spells cover 14 magics; these are the rest, so every mix of the 105 has three spells with a name and a look of its own. Previews: `previews/slice15_91_attacks.jpg`, `slice15_91_areas.jpg`.
+- **NEW, on:** a row for each of the 91 in `vfx/MixSpells.TABLE` (names and ideas from the owner's pack, `generator/genomes.tsv`) and a look in `vfx/client/layer/BornMagicForms.java`. A magic is what it is made of (fire, gas, liquid, lava, clear stone, rope, light, thing) plus one of 14 ways to attack and 11 ways to fill an area; what makes it that magic is drawn for it: grass blocks, chessmen, dice, cakes and bread, bells, notes and a drum, mushrooms, a stone circle, soldiers, sheep, doors of dark, plates with runes, panes of memory. Three grey tiles more in `particle/mix_stuff.png` (17 -> 20 KB).
+- **REPLACED:** the lance, orb, nova, wave, rain and spiral of every mix that slice 13 did not reach. Only a book with one magic (its Signature Spell) casts those now. SERVER setting `wizard.namedMixedSpells = false` brings them back for all. Mixed books players already have change too; how a spell hits follows its new form.
+- **KEPT:** the 14, the six old forms, damage, cost, cooldown. Time Magic's own files are untouched.
+- **Admin:** `/anime_multiverse grimoire mix <player> <magic> <magic>` now plays and names the spells of any two magics.
+- **Looked at:** each of the 91 as the leading magic with two or three partners and as the second magic with an attack and an area, one picture each. Not all 5,460 pairs.
+- **Cost, worst case:** same hard cap, 1,200 faces for one effect; measured with the costliest partner (Chain) the areas reach at most 1,176 and the attacks 987. One effect packet per cast, no entity, no new packet, same range and budget rules. Jar + 40 KB at most.
+- **Test:** `MixPartsTest`: all 105 have a row, a look and three different names per pair. Self-test `magic.mixed_named` casts all three spells of each of the 105 at a foe on a real server (315 casts).
+- **Not checked:** in a running game, shader packs, many players.
+
+## Survey: existing spells whose effect does not fit their name (2026-12-26, from reading the code, nothing changed)
+723 pages were read; 567 name their effect in the spell itself, the other 156 build it in a helper and are still to be read. The clear cases, for the owner to say yes or no to:
+- **Same common puff as everybody (`WIKI_MAGIC_*`), nothing of their own:** Thorn Dart (Vine), Mud Ball, Mud Wave (Mud), Mucus Shot (Mucus), Splinter Shot, Heartwood Charge (Tree), Venom Thorn (Poison Plant).
+- **The effect of another magic:** Steel Spikes (earth spikes), Blazing Steel Shot and Returning Lance (a thread, no steel and no lance), Crushing Weight (earth spikes), Gravity Well (a space rift), Time Reversal on the Living (a ring of water), Life Exchange (a thread), Initiative (the shards of Kotodama), Temple Shuffle (a space rift).
+- Left out on purpose: Time Magic (its effects are not to be touched), and spells of characters, whose effect is another file of the same element.
+
+## Slice 16: the quality of the follower magic for all magics (2026-12-26) - DRAFT, NOT IN THE MOD
+Owner, in this chat: "Yes, start the upgrade" (asked: first three test spells, then Time and Sealing Magic, then the others in groups; films first, old looks behind a setting, no change of damage or cost). The wish came through the follower skills chat: every magic at the quality of the follower attacks, close to its own design; Time Magic may go above its present look, never below. This is the owner's yes for touching the Time Magic look, but only with a film old next to new first; the present files stay.
+- **Drawn, waiting for the owner's look:** Burning Starfall (Star + Flame), Watching Garden (Briar + Eye), Heavy Front (Storm + Gravity). Sources and film tool in `tools/vfx_flow/` (outside the build), film `previews/slice16_three_flowing.mp4`, picture `slice16_three_flowing.jpg`.
+- **Same as now:** range 4.6 and the hits at 8, 20 and 32 ticks. New: the picture lasts 58 ticks instead of 46 (the fade), no damage in it.
+- **Worst case faces at once:** 1522 / 2373 / 1543 (now 222 / 850 / 519; the limit of `MagicMesh` is 2600, ours today 1200). Needs fewer pieces far away and a cap on how many are drawn whole at once, like the followers have (12).
+- **Blocked until merged:** `MagicMesh` and the shader come with the release of `claude/lane-gacha-skills`.
+- **Not checked:** a real game, daylight, shader packs. Only these three areas exist, not the attacks of these pairs and not the other mixes.
+
+## Slice 17 (film only, not in the mod): Time Magic and Sealing Magic, same design, better quality
+Owner said (typed): keep the numerals of the anime; the bottom looked "really finicky", "the orb buildup is cool"; "compare it from the like already existing version in game to the new version ... as similar to the original as possible. With just the upgraded quality"; also research how chain magic works in the anime (`CHAIN_STUDY.md`). The first draft (flames, rings and shock waves on the ground, spiral ribbon, seals in the air) was thrown out for that reason.
+- **Kept from `TimeMagicLayer`** (its files are untouched): places, sizes, colours, speeds, length, the ribbon XII to XI in blue on white, the dial with minute marks, arrow hands with a crossbar, gold threads, thin gold line on the ground, small sparkles, nothing under the glass ball.
+- **Better:** everything drawn four times as sharp; the ball is a real ball that builds up from the ground and shuts at the top; ribbons run out and off; the dial is written; solid hands with a fan of light behind them; every rain thread is its own line with glints; ball highlight.
+- **Different on purpose:** the acceleration dial lies at the feet (today it cuts through the waist and the upper ribbon floats over the head).
+- **Sealing, kept from `SEAL_CHAINS` / `SEAL_TRINITY`:** gold seal circle on the ground, rune band at the chest, chains round the body; three circles that meet and crystallise. **Better:** chains with real links that come out of the circle, wind tight round the body and pull taut to the ground (Revchi's binding), a solid padlock that snaps shut; a see-through crystal that breaks.
+- Sources: English Black Clover wiki, https://blackclover.fandom.com/wiki/Chrono_Stasis , https://blackclover.fandom.com/wiki/Chrono_Anastasis and the chain pages in `CHAIN_STUDY.md`. The anime's own ribbon (white numerals big and small, mixed with C D L M, on pale blue) is painted too, `magic_numerals_anime.png` by `film/sigils2.py`, not used.
+- Cost: at most 1867 faces (stasis), 1070 (clock), 265 (rewind), 355 (acceleration), 823 (seal chains), 620 (trinity) of 2600 allowed. Grigora can show 16 stasis balls at once: needs the reduced ball before it goes into the mod.
+- Not done: in-game version (waits for `MagicMesh` and its shader on main, behind a client setting that restores today's look), daylight, shaders, the cast orbit of Sealing. Then all other magics in groups.
+- Films: `previews/slice17_time.mp4`, `previews/slice17_seal.mp4` (left the effect in the game, right the new one, then a close-up at half speed), `.jpg` = still sheets.
+- **PAUSED here on the owner's word (2026-12-26):** "once you give me the new reworked of sealing and time magic and like the other magics you did start, just go in and pause your stuff and we'll come back to other magics later." **Both looks approved (typed, 2026-12-26: "Use both looks").** Next when they are back: the in-game version of the three flowing spells, Time and Sealing (as soon as `MagicMesh` and its shader are on main; behind a client setting that restores today's look), then the other magics.
+
+## Slice 18 (film only, not in the mod): owner's four corrections to slice 17
+Typed 2026-12-26: "ceiling magic for the chains part should be 3D chains"; time acceleration: only the rotating ribbon "closer to the body or like on the arms themselves. That is it ... it rotates. As they get like a speed boost"; Chrono Anastasis: "I believe in the show it just stops swords or something"; Trinity Seal: "why is it a crystal? It's supposed to be like a box."
+- **REPLACED (drafts only):** flat chain picture -> solid links bent from a square bar, every second one turned so they hook together (far away: the flat one); acceleration dial and two ribbons -> version A one ribbon round the chest, version B one round each arm, spin grows for 45 ticks, then stays steady; Anastasis gold threads -> 64 swords of light that fall, stop dead with the hands (tick 16 to 28) and fly back up into the clock as the hands run back; Trinity crystal -> clear box, each of the three seals shuts one pair of walls, one ring of writing round it, shut exactly at the hit (tick 24).
+- **KEPT:** clock face, numerals, hands, ground line, the three circles, seal circle, rune band, lock; every damage number, time and range.
+- **Research (English wiki):** https://blackclover.fandom.com/wiki/Chrono_Anastasis and the page of episode 93: Licht drops his Arrows of Judgment, the spell "stops and erases" them; it rewinds time in the area. The gold lines in the anime picture are those arrows. The mod's page already deletes enemy projectiles under the clock, mends blocks and heals allies, so no rule changes. https://blackclover.fandom.com/wiki/Trinity_Seal_Magic : three mages, rings of writing that close round the target and crystallise mana, no box. The clear cube is https://blackclover.fandom.com/wiki/Eternal_Prison (Secre), which the mod already has (`SEAL_CUBE`). The owner asked for the box on Trinity Seal, so it gets one, in gold, with the ring of writing of the anime.
+- The swords in the film are part of the effect. In the game, real enemy projectiles are still removed at once by the server; letting them hang and fly back would be a later step.
+- Cost: chains 2280 faces at most in the test pictures (cap 2600), clock 1330, trinity 560, acceleration 146. Films: `previews/slice18_time.mp4`, `previews/slice18_seal.mp4`.
+- **Owner's pick (typed, 2026-12-26): "Ribbon on the arms"** = version B for Time Acceleration. In the game it has to follow the swinging arms of the player model, not stand still beside the body as in the film. Version A stays in the draft code only. Lane is paused again. `MagicMesh` is now on `claude/new-session-hn036o` (seen 2026-12-26), so the in-game version is no longer blocked: merge that branch first, then build it behind a client setting.
+
+## Slice 19: Time Magic, Sealing Magic and three mixed spells as flowing magic, IN THE MOD (2026-12-26)
+Owner (typed): "Put them in the mod". The looks are those of slices 16 to 18 with the four corrections.
+- **NEW, on:** `vfx/client/flow/` (`FlowSpells`, `TimeFlow`, `SealFlow`, `BurningStarfall`, `WatchingGarden`, `HeavyFront`, `FlowParts` = the drawing, no Minecraft in it; `FlowDraw` puts it in the world; `TimeArms` = the ribbons on the arms), six pictures `particle/magic_{sigil_star,sigil_thorn,sigil_clock,numerals,sigil_seal,runes_seal}.png` (200 KB), CLIENT setting `visual.flowingMagic` (`config/anime_multiverse/grimoire-client.toml`, takes effect at once).
+- **REPLACED on screen (off = back at once, the old code is untouched):** `TIME_STASIS`, `TIME_CLOCK`, `TIME_REWIND`, `TIME_ACCEL`, `SEAL_CHAINS`, `SEAL_TRINITY`, and the area of Star + Flame, Briar + Eye, Storm + Gravity.
+- **KEPT:** damage, cost, range, hit times (8, 20, 32 ticks), packets. The mixed areas are shown for 60 ticks instead of 46 (they burn out, no damage in it). The same shapes in other colours (Merlin's violet, Rhya, the green briar prison, relics, weapons, Revchi) and Lucius's trail of 6-tick balls keep the old look. Lucius's and Merlin's Time Magic in the magic's own colour gets the new one.
+- **Time Acceleration:** a player's ribbons use the arms of the model as posed in that frame; other bodies get a walk swing; first person shows it on the arm, also with an item in the hand. "Borrowed Second" now follows its caster (picture only).
+- **Cost, worst case:** faces of the first of a kind / the 2nd and 3rd / every further one: stasis 1867 / 482 / 331, clock 1332 / 816 / 649, chains 2305 / 747 / 699, garden 2373 / 1621 / 1410, the rest below 1550; half the detail beyond 32 blocks, a quarter beyond 64; hard cap 2600. No new packet, no entity, nothing on the server, no allocation per frame.
+- **Admin:** `/anime_multiverse vfx <time_stasis|time_clock|time_rewind|time_accel|seal_chains|seal_trinity> [power]` (the two seals now stand on the spot you look at); `/anime_multiverse grimoire mix <player> flame star`.
+- **Tests:** `FlowSpellsTest`. Real game pictures: commit tokens `[clientshot] [shot-flow]` (`client/debug/FlowShots`).
+- **Changed after looking at the real game (day and night):** the far half of a numeral ribbon showed through the near one; daylight drowned the clock hands (light behind them -> a darker fan); the splinters of the Trinity Seal were plain white against the sky -> gold glass; numerals on your own arm stood on their head; the Sealing Barrier hid its caster behind giant chains and a padlock bigger than they are -> `SealFlow.ward`: three chains turn wide round the caster, low rune band, eyes free (1769 faces). The ribbon of Chrono Stasis could be seen edge-on as one flat band -> it leans towards whoever looks, so it is an open ring from every side (owner's yes, 2026-12-26). Pictures: `previews/slice19_time.jpg`, `slice19_seal.jpg`, `slice19_mixed.jpg`.
+- **Not done:** real enemy projectiles are still removed at once under the clock (no hang and fly back); the small cast orbit of Sealing; the attacks (not areas) of the three pairs; all other magics (paused on the owner's word).
+
+## Slice 20: the effects of all magics, group 1 (Chain, Dark, Lightning, Mercury, Crystal), IN THE MOD (2026-12-26)
+
+Owner: "get all magic vfx effect and stuff done first", and after the old / new sheets and the film (typed): "Put them in the mod".
+
+- **NEW, on:** `ChainFlow`, `DarkFlow`, `LightningFlow`, `MercuryFlow`, `CrystalFlow` (three drawings each: attack, area, impact; `vfx/client/flow`, on `FlowTrio` and `FlowSolids`), `FlowTrios` (which shape, which colours, how large, what stays), hooked up in `FlowDraw`. Three ends for a chain: snake heads (Pitless Viper), iron ball (Heavy Chain), heavy point (Scorpio Chain); the kind travels in the seed of the effect, no new packet.
+- **NEW, admin:** `/anime_multiverse grimoire show <player> <magic> <page>` casts any page of any magic at once, without grimoire, cost, cooldown or learning (it is the real spell: it hits). `/anime_multiverse vfx <chain_fx1 .. crystal_fx3> [power]` puts areas and impacts on the spot you look at.
+- **REPLACED on screen (`visual.flowingMagic` off = back at once, the old code is untouched):** `CHAIN_FX1-3`, `DARKFX_CAST/ZONE/BURST`, `LIGHTNINGFX_CAST/ZONE/BURST`, `MERCURY_FX1-3`, `CRYSTAL_FX1-3`, in the colour of their grimoire, without a colour, or in the colours of Revchi (chain) and Mars (crystal). The flat flipbook over dark and lightning impacts is left out with the new look, and so is the separate spear body of the mercury spells (the new spear is the body; the Silver Blade keeps its sword).
+- **KEPT:** every damage number, cost, range, cooldown and hit time. Gold, pink, white and green chains or bolts of weapons, relics and other characters. Gloom Cloak (an attack shape worn as a cloak).
+- **Changed on the server (looks only):** a lingering field (`ElementBook.field`) whose area stands sends its picture once for the whole time in its true radius, not again at every pulse (it would be built up twice a second). Fewer packets than before. The warning of Crystal's falling strike is as wide as the strike.
+- **Things that last:** a chain that holds somebody flies at once and then stays tight; Chain Armament and Crystal Armor stay on the body until they end.
+- **Lightning is blue** as in the approved pictures. The Lightning grimoire's own colour is yellow, so its spells were yellow in the game before.
+- **Cost, worst case, faces (first of a kind / the next ones / the rest):** chain attack 1382 / 1371 / 128, area 2253 / 2240 / 910, impact 1561 / 1545 / 519; dark 328 / 1160 / 574 at most; lightning 792 / 2081 / 890; mercury 705 / 1310 / 1366; crystal 176 / 1046 / 404. Hard cap 2600 per effect. "The next ones" are the 2nd to 5th attack and the 2nd and 3rd area or impact; 40 percent of the detail beyond 32 blocks, 20 percent beyond 64. No entity, no new packet, no allocation per frame in the drawing.
+- **Size of the jar:** no picture added.
+- **Tests:** `FlowSpellsTest` (all sizes, lengths and times the books send). Game pictures: commit tokens `[clientshot] [shot-trio]` (`client/debug/TrioShots`): from the side, beside the older looks, at night, and real pages from the caster's own eyes.
+- Previews (tool, old next to new): `previews/slice20_{chain,chain_special,dark,lightning,mercury,crystal}.jpg`.
+- First build with group 1: pre-release `v7.54.0-b2163` (commit `370afdc15`; build, server smoke test and game pictures green).
+- Fixed after the first game pictures: a chain link never fills the caster's own eyes (`FlowSolids.link` shrinks near the camera); crystal splinters are clear with bright edges instead of white; **Crystal Armor** is armour now (collar, belt and greaves of crystal, face free, breaks at its end: `CrystalFlow.armour`) and no longer a star out of the belly; mercury's splash and drops are rounder; a thin lightning arc keeps at least nine bends. After the second pictures: lightning is thin and calm beside the caster's eyes and hardly glows when seen along its length (`FlowSolids.arc`), an attack bolt has at least 12 bends; mercury's crown has eight rounded lobes instead of eleven sharp teeth. The collar of Crystal Armor lies flat so it never crosses the face; the caster's own chain runs out of the picture instead of ending in the air. Worst case now: Chain 2253, Lightning 2081, Mercury 2126, Crystal 1262 faces; a fifth of the detail: at most 917. `TrioShots`: a fresh villager before every real page, earlier pictures of Thunder God's Boots.
+
+## Slice 21 (DRAFT, not used by the game yet): the effects of all magics, group 2 (Memory, Soul, Soul Corpse, Song, Sound)
+
+- NEW (drafts, wait for the owner's yes): `MemoryFlow`, `SoulFlow`, `SoulCorpseFlow`, `SongFlow`, `SoundFlow` (`vfx/client/flow`). Nothing calls them.
+  Memory: film that unrolls, photographs that bleach white, everything comes a second time (echo, flashback). Soul: hollow-eyed souls of pale fire. Soul Corpse: five threads and a coffin nail, hands of bone under a turning puppeteer's cross, leaning graves. Song: five brass lines with solid notes, a clef. Sound: rings of pressed air, a wave form, ground that stands in waves.
+- REPLACED: nothing yet. KEPT: colours, sizes, times, damage and costs; the themes of the old layers (film, reels and frames; soul vortex; threads, hands and graves; staff and notes; wave form and equaliser).
+- Cost, worst case, faces (full / half detail / fifth): Memory 472 / 394 / 375, Soul 1935 / 872 / 855, Soul Corpse 1543 / 714 / 703, Song 2166 / 876 / 758, Sound 1529 / 699 / 648. Limit 2600 and 1000 in a crowd. No picture added.
+- Previews, old next to new, from the preview tool: `previews/slice21_{memory,soul,soul_corpse,song,sound}.jpg`.
+- To hook up: rows in `FlowTrios` (`of`, `ALL`, `COLORS`, `size`), the zones in `SolidSpells.stands`, the head of the five layers, `VfxCommand`, `FlowSpellsTest`, scenes in `TrioShots`.
+
+## Slice 22 (DRAFT, not used by the game yet): the effects of all magics, group 3 (Transmutation, Modification, Mud, Nail, Shakudo)
+
+- NEW (drafts, wait for the owner's yes): `TransmutationFlow` (one constructor argument: metal, flowers for Flowering, sand for Quagmire), `ModificationFlow`, `MudFlow`, `NailFlow`, `ShakudoFlow` (`vfx/client/flow`); `FlowSolids.swirl` (climbing lines of light). Nothing calls them.
+  Transmutation: stone turns to brass and jade on the way, plates of ground flip over one by one. Modification: needles sew the target up, claws lift the ground in cut blocks, a block is twisted, cut and pulled apart on threads of light. Mud: a wet clod, a bubbling pit, a spout. Nail: forged nails that stay stuck, a rain of them with red-hot wire along the rim, a hammer that drives the great nail home in three blows. Shakudo: black-violet alloy inlaid with gold, a hall of slabs, broken ground mended with gold.
+- REPLACED: nothing yet. KEPT: colours, sizes, times, damage and costs; the themes of the old layers.
+- Cost, worst case, faces (full / half detail / fifth): Transmutation 1702 / 869 / 562, Modification 926 / 408 / 385, Mud 2294 / 934 / 811, Nail 1531 / 859 / 719, Shakudo 697 / 422 / 367. Limit 2600 and 1000 in a crowd. No picture added.
+- Previews: `previews/slice22_{transmutation,modification,mud,nail,shakudo}.jpg`. To hook up: as slice 21; ROSE and SAND choose the look of Transmutation.
+
+## Slice 23: groups 2 and 3 IN THE MOD (2026-12-26)
+
+Owner, after the old / new sheets and films of slices 21 and 22 (typed): "Put all ten in".
+
+- **NEW, on:** Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail and Shakudo Magic as flowing magic: attack, area and impact (rows in `FlowTrios`, the ten layers ask `FlowDraw` first).
+- **NEW, not in the films shown to the owner:** `NailFlow.armour` (Nail Mail: nails that hang round the body like scales) and `ShakudoFlow.armour` (Shakudo Plate Armor: plates with gold in them under a golden collar), because the
+  approved impacts would have dropped a hammer or a slab on the caster. Preview `previews/slice23_armour.jpg`.
+- **REPLACED on screen (`visual.flowingMagic` off = back at once, the old code is untouched):** `<MAGIC>_FX1`, `_FX2`, `_FX3` of the ten, in the colours of their grimoire (and Rades's grey, the gold of the Shakudo constructs), or without a colour.
+- **KEPT:** damage, cost, range, cooldowns, hit times. The same shapes in other colours (Zepar's violet, howls and horns of relics and skills) keep the old look.
+- **Changed on the server (looks only):** a lingering field of the ten sends its area once for its whole time in its true radius (`SolidSpells.stands`, `wide`). A binding spell that shows an area puts it on the one it binds, not on its caster
+  (`ElementBook.bind`; Imprint of Ideals, Shakudo's shackle).
+- **On the ground:** the impacts of Soul, Soul Corpse, Mud, Nail and Shakudo look for the floor (at most two blocks down) and stand on it. An impact worn on a body is drawn at body size. The small flash the first five wear at every cast is a small impact now.
+- **Cost, worst case, faces (first of a kind / the next ones / the rest):** Memory 472 / 394 / 375, Soul 1935 / 872 / 855, Soul Corpse 1543 / 712 / 703, Song 2166 / 876 / 740, Sound 1529 / 699 / 580, Transmutation 1702 / 869 / 562,
+  Modification 926 / 408 / 385, Mud 2417 / 878 / 811, Nail 1558 / 858 / 741, Shakudo 697 / 422 / 367. Hard cap 2600 per effect. Fewer packets than before, no entity, no picture added.
+- **Admin:** `/anime_multiverse grimoire show <player> <magic> <page>`; `/anime_multiverse vfx <memory_fx2 .. shakudo_fx3> [power]`.
+- **Tests:** `FlowSpellsTest` (it found a broken corner in Soul Corpse's first moment: a direction of length zero, fixed in `FlowParts.axes`). Game pictures: `[clientshot] [shot-trio]`.
+- **Not checked:** movement, sound and feel, shader packs, several players at once.
+
+## Slice 24: the effects of all magics, group 4 (Scale, Spike, Gravity, Slash, Spatial), IN THE MOD (2026-12-27)
+
+Owner, after the old / new sheets and the film (typed), to "Should the five new looks of group 4 go into the mod?": "Yes, and keep working".
+
+- **NEW, on:** `ScaleFlow`, `SpikeFlow`, `GravityFlow`, `SlashFlow`, `SpatialFlow` (rows in `FlowTrios`, the five layers ask `FlowDraw` first) and `FlowSolids.rock` (a torn piece of rock instead of a cube).
+  Scale: a dragon's tail of overlapping scales, a hide that grows over the ground and bristles in waves, a coat of scales that is shed. Spike: spikes that burst out of spikes, a garden that stabs up, a crown. Gravity: a black ball that
+  bends light and drags stones in, rings of weight that come down on the field, everything drawn to one point and then pressed flat. Slash: curved blades with a ridge and a white edge, whirling blades that cut the ground, a flurry of
+  cuts that opens all at once. Spatial: gates with a night sky in them, a tear that runs from gate to gate, splinters of space.
+- **NEW, not in the film shown to the owner:** `ScaleFlow.armour` (Scale Mail: four rows of overlapping scales on the body) and `SpikeFlow.armour` (Spike Armor: three closed bands of stone with spikes). Before, both spells showed the impact on
+  their wearer. Preview `previews/slice24_armour.jpg`.
+- **REPLACED on screen (`visual.flowingMagic` off = back at once, the old code is untouched):** `<MAGIC>_FX1`, `_FX2`, `_FX3` of the five, in the colours of their grimoire or without a colour.
+- **KEPT:** damage, cost, range, cooldowns, hit times. The same shapes in other colours (the slashes of Zarick, Zuta, the Examiner and Sinbad, the teal and black gates of the Golden Dawn) keep the old look, and so do the older named shapes
+  (`SLASH_WAVE`, `SPATIAL_RIFT`, `GRAVITY_WELL`, `GRAVITY_LANES`, `GRAVITY_IMPACT`, ...).
+- **Changed on the server (looks only):** a nova, and the hit of a bolt, that show an AREA of a flowing magic (Razor Flurry, Weightless Burst, Archangel Shootdown) now send its true radius; before, a third of it.
+- **On the ground:** the impacts of Spike and Gravity look for the floor (at most two blocks down). An area opened at chest height by a bolt stands on the ground under it.
+- **Cost, worst case, faces (first of a kind / the next ones / the rest):** Scale 1943 / 878 / 295, Spike 2173 / 1215 / 961, Gravity 1369 / 743 / 538, Slash 835 / 418 / 385, Spatial 1553 / 839 / 601. Hard cap 2600 per effect. No packet, entity or
+  picture added.
+- **Admin:** `/anime_multiverse grimoire show <player> <magic> <page>`; `/anime_multiverse vfx <scale_fx2 .. spatial_fx3> [power]`.
+- **Tests:** `FlowSpellsTest`. Game pictures: `[clientshot] [shot-trio]`, with `[trio:scale|spike]` only the takes that have one of the words.
+- **Not checked:** movement, sound and feel, shader packs, several players at once.
+
+## Slice 23b: groups 2 and 3 seen in the game, repairs
+
+- FIXED: Nail and Shakudo sent their ATTACK at every cast in place of a magic circle, standing still from the caster's feet to the eyes: with solid nails and lances the caster looked into one. `ElementBook.castCircle` now sends it worn (Scale, Spike
+  and Hair too: their older looks now move with the caster), and the client opens a small ring of nails / slabs round the feet (`FlowTrios.ringed`).
+- FIXED: any face of a flowing magic closer than 1.7 blocks to the eye fades, gone at 0.7 (`FlowTrios.near`): the puppeteer's cross, the film and the lances no longer fill the caster's view. Others see them as before.
+- NEW: Soul Bind shows the ring of souls on its target for the 60 ticks it drains it (`SOUL_FX2`, one more packet a cast); before, there was only a short flight of souls at each of its three pulses. The spell takes enemies only, so the pictures use a husk.
+- NOT done: `SONG_RING` and `SONG_NOTES` (Harmony) and other older named shapes keep the old flat look; they come with the older named shapes. A volley of nails plays the hammer at every nail that hits, as the old look did.
+- Cost: the distance test only, no allocation; the ring uses a fifth of the detail. Damage, costs, times unchanged.
+
+## Slice 24b: group 4 seen in the game, repairs (2026-12-27)
+
+- FIXED: magic circles on the ground were torn into strips where they lie on the grass (z-fighting; seen under the caster of Dimensional Armour and Death Scythe). `VfxVertexBuffer.flush` now draws every see-through effect with vanilla's own decal
+  offset (`polygonOffset(-1, -10)`), so all flat circles of the mod profit. Firm bodies are drawn as before.
+- FIXED: Unopening Red Room was not red: its cube had the violet of the book. It is sent in red now (`WikiSpells.redRoom`); the other senders of `SPACE_CUBE` keep their colours. The first game picture showed that the colour alone was
+  not enough: `ArcaneSpellLayer2.cube` now gives the red one full walls of red glass and red beams (18 faces more).
+- FIXED: the splash of Mud lay in the ground at its end and was torn the same way (`FlowWet.crown` lifts it a little; Blood uses it too).
+- OPEN, needs the owner: the Red Room shows two sets of gates (the four golden gates it always had, and the gates of the new area). Spike Lance and Scale Dragon Tail are so large that they cover part of the caster's own view.
+- Cost: no packet, no face more.
+
+## Slice 25: the effects of all magics, group 5 (Ash, Barrier, Beast, Blood, Bone), DRAFTS, NOT SWITCHED ON (2026-12-27)
+
+- **NEW, drawn, no caller yet:** `AshFlow`, `BarrierFlow`, `BeastFlow`, `BloodFlow`, `BoneFlow`; old next to new: `previews/slice25_*.jpg`.
+  Ash: a coal that drags billows of ash and smothers its target, a burnt field with embers in its cracks and charred trees, branches that close like a trap. Barrier: frames that line up like a barrel for a ram of light, a dome of thick
+  hexagonal panes that flies together, panes that snap shut round the body and burst. Beast: a head with jaws, fangs and a mane of beast-fire, fangs out of the ground with three beasts running their rounds, a paw that tears and a roar.
+  Blood: a jet with a hardened point that turns into thorns, the Blood Cage (a red cell on ropes over a pool), a cell that bursts into hooked whips. Bone: three arms of bone twisted into one lance, a cage of ribs, arms with claws to all sides.
+- **Shared:** the wet body of Mud moved from `MudFlow` to `FlowWet`, Blood uses it too; Mud looks the same.
+- **Cost, faces (first / next / rest):** Ash 2148 / 827 / 527, Barrier 936 / 724 / 306, Beast 2023 / 1295 / 977, Blood 2220 / 1000 / 898, Bone 2297 / 947 / 497. Hard cap 2600.
+- **After the yes:** rows 20 to 24 in `FlowTrios`, the five layers, own colours only (Vanica, Zenon, Vetto and the relics decide by colour), worn uses (Ash circle, Barrier Armour, Rhino Shield), the ground under Ash and Bone, `TrioShots`.
+
+## Slice 26: the effects of all magics, group 6 (Air, Black Oil, Body, Briar, Bronze), DRAFTS, NOT SWITCHED ON (2026-12-27)
+
+- **NEW, drawn, no caller yet:** `AirFlow`, `BlackOilFlow`, `BodyFlow`, `BriarFlow`, `BronzeFlow`; old next to new: `previews/slice26_*.jpg`.
+  Air: a pressed bullet with bow waves, a clear dome with scarves of wind, a ball that bursts into curls. Black Oil: a magenta drop bound in tar, a pool with a rim of tar and floating candle flames, pillars of tar. Body: a fist on an arm of
+  muscle, a beating cable of muscle with heat and steam, fists to all sides. Briar: a braided thorn whip with a blue rose that winds round the target, a hedge of looping briars, the Corpse-Hunting Briar Tree. Bronze: the spiked cannonball,
+  shields out of molten seams with three running lizards, the shooting star with wings of bronze feathers.
+- **Cost, faces (first / next / rest):** Air 1776 / 546 / 470, Black Oil 2124 / 814 / 765, Body 2220 / 788 / 759, Briar 2203 / 528 / 522, Bronze 1688 / 683 / 628. Hard cap 2600. No entities, no packets, no new files in the jar but the classes.
+- **After the yes:** rows in `FlowTrios`, the five layers, own colours only, worn uses (`AirBook.castCircle`, the air armour, `BlackOilArts`, `BronzeArts`), the ground under Black Oil, Body and Briar, `TrioShots`.
+- **Repair (in the mod):** the puddle that is left of Mud's splash still flickered in the game: the splash's two skins came to lie at the same height. They keep a small gap now (`FlowWet.crown`). The Red Room was seen in the game: walls of red glass, clearly red.

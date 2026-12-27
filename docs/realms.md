@@ -18,7 +18,7 @@
 - **Bosses:** the Witch Queen sits in her hall, north of the village plaza; the Spawn of Charybdis lairs on the temple's northern dais. Each stands again an hour after it fell. Their deaths grant the arcs' boss advancements.
 
 ## Numbers (all in `RealmRules`, tested)
-Tear life 6,000 ticks, gate life 12,000, at most 24 tears, one roll per player per 3,600 ticks (chance 0.35), tears at least 48 blocks apart, enter radius 1.6, build at most 60,000 blocks. Settings in `nusmp/nusmp-realms-server.toml`.
+Tear life 6,000 ticks, gate life 12,000, at most 24 tears, one roll per player per 3,600 ticks (chance 0.35), tears at least 48 blocks apart, enter radius 1.6, build at most 60,000 blocks. Settings in `anime_multiverse/realms-server.toml`.
 
 ## Worst-case cost (rule 11)
 Per second: at most 24 tears, one particle burst each, one distance check per tear and player. Per player per 3 minutes: one roll. Per realm per 5 seconds, only with a player inside: one boss check. Once per world per realm: one build (about 20 chunks, flag-2 block writes, saved before it starts). No new packet, no per-tick work, state keyed by UUID and dropped on logout, per-player maps capped at 512.

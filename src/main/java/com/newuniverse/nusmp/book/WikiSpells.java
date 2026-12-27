@@ -380,7 +380,7 @@ public final class WikiSpells {
         Vec3 c = t.position();
         int ticks = BalanceLaw.controlTicks(t, 100);
         b.castCircle(p, 1f);
-        b.vfx(p, VfxShape.SPACE_CUBE, c, c.add(0, 1, 0), ticks, 1.5f);
+        send(p, VfxShape.SPACE_CUBE, c, c.add(0, 1, 0), 0xFFFF2A3C, ticks, 1.5f);                 // the Red Room is red
         SpellRuntime.zone(p.serverLevel(), ticks, 1, age -> {
             if (t.isAlive() && t.position().distanceToSqr(c) > 1.6 * 1.6) t.teleportTo(c.x, c.y, c.z);
         });

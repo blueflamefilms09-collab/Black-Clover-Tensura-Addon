@@ -23,9 +23,28 @@
 - Old/legacy sprite folders (`textures/skill_old`, any `*_old`): needs a check that nothing still references them, then a yes.
 - Lossy options (not done): 8-bit palette for weapon_vu textures, downscale 1024px weapon textures to 512px, lower ogg bitrate.
 
+- **Add-on ideas (owner asked 2026-12-26; nothing moved before a yes).** The jar is about 497 MB of 500. (1) "Classic Looks" resource pack: the old looks of remade weapons and relics (`weapon_meshes/classic*`, `textures/entity/weapon/classic*`, `skill_old`), about 85 MB in the jar, drawn only when somebody turns on an old-look setting; the ridden Vassal Carriage uses `classic_relic/vassal_carriage` and stays. (2) My Hero Academia as its own add-on (owner's idea): New Order, One For All, Half-Cold Half-Hot; frees only about 1 MB, but lets it release on its own.
+
 ## Queued (owner, 2026-12-16)
 - FULL UI REDESIGN: all screens and tabs of the mod get a higher-quality look (use Forge GUI art after the owner approves credits; a local research session will supply references). Not started.
 - Admin tools for everything new (CLAUDE.md rule 23). Game rules: all `nusmp...` in `NUGameRules`, listed by `/multiverse rules`.
 - 14 allies are drawn with the plain default skin since they became player-shaped (found 2026-12-24): village_elder, village_herbalist, village_broomwright, village_apprentice, village_akimo, village_elvira, village_samantha, village_domina, seabed_gifso, seabed_kahono, seabed_kianto, seabed_zio, seabed_citizen, genos. The eight village people have their own finished models in the jar (`arc_village_*`), Kahono and Kiato have approved looks (`bc_kahono`, `bc_kiato`). Needs the owner's yes on each look; the ids are listed in `PlayerModelSelfTests.WAITING_FOR_A_LOOK`.
 - Some arc bosses (Royal Knights Examiner, Megicula, Zarick, ...; the self-test `bossdrops2.tables` lists them all) have no signature drop of their own and pay the default boss table. Needs item designs (found 2026-12-24).
 - Anti-Magic: the eight older pages cost Aura, the seven added later (Dispelling Thrust, Black Sweep, Black Guard, Causality Break, Black Slash Barrage, Dweller Flight, Magic-Negating Barrier) cost magicules. Owner decides whether they move to Aura (found 2026-12-24).
+
+## Owner's requests of 2026-12-26 (open)
+
+- **Three difficulties instead of five:** Normal, Extra, then Hell or Heaven, each with upsides and downsides. Numbers proposed to the owner; not built before a yes.
+- **One-dungeon redesign:** one road of 200 floors (no separate Holy and Abyssal roads), easy and hard paths, better loot on hard paths but penalties to go on. The single shared copy is done (7.50.0); the road itself is not.
+- **Relic rooms replaced by the hall menu:** a chat line "Open Veldanava's menu" after the boss, every party member picks for themselves, picks are saved. The hall may also hold grimoires and relics, with other characters in the background and idle movement.
+- **Witch bosses and Sea Temple people remade** (armour, magic, attacks, combat), and both dimensions raised to a top quality look.
+- **Portals redone** (Witches' Forest, Sea Temple, dungeon): round, End portal mixed with Nether portal, no crafting. Picture first.
+- **Own biomes** in the Overworld that hold those portals, like Tensura's; the forest around the labyrinth tree is the model for the witch forest.
+- **Mana areas merged into one:** found 2026-12-26: `density/MagicDensity` (1 to 6, Gacha rarity cap) and `mana/ManaLaw.density` (1.0 to 3.0, spells and Djinn, with the regions of `grand_magic_zones/*.json`) do not know each other: the Mega-Dungeon is 6 for the Gacha and 1.0 for spells, the Witches' Forest dimension is 2 and 1.0. Proposed: one place value, tier = 1 + (density - 1) / 0.4, each side reads the higher of the two. Changes balance, so it waits for the owner's yes.
+- **Every future dragon** (mob, boss, follower) uses Veldanava's dragon from `tools/veldanava_ui/hall/dragon.py` as its base; the hall is the quality standard for skill menus.
+
+## Moved out of the main jar (owner, 2026-12-26: "Move old looks out")
+The old weapon, relic and follower looks (every `classic*` folder of `weapon_meshes*` and `textures/entity/weapon`, and the followers' `first` folders) live in `src/classic` and are built as the optional add-on
+`anime-classic-looks-<version>.jar` (7.54.0, `client/ClassicLooks.java`). Nothing is deleted. New old-look copies go there too, never into `src/main` (`ClassicLooksTest` fails the build otherwise); scripts in
+`tools/blender` that still name the old folders wrote their copies long ago. Still in the main jar, could follow later: the upgraded looks from before the big redesign (`up`, `weapon_vu`: about 13 MB of skins; server tests read them),
+the old skill icons, the old devil bodies and the old voices of Sinbad and Goku.

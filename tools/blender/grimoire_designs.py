@@ -1,11 +1,12 @@
 """The designs of the clover grimoires: one sheet per magic (cover, back, two pages, spine, spell circle), drawn from one signature sign per magic.
 
-A sheet is 256 x 448, four grey levels, no colour: 0 nothing, 1 (85) the engraving / the ink, 2 (170) the page's ruling, 3 (255) a sunk, darker field. The mod's CloverPainter colours it with the
+A sheet is 512 x 896 (two dots per unit of the boxes below), four grey levels, no colour: 0 nothing, 1 (85) the engraving / the ink, 2 (170) the page's ruling, 3 (255) a sunk, darker field. The mod's CloverPainter colours it with the
 book's own leather, metal and glow, so one sheet serves every cover, every fusion and every owner. All of it is drawn here; the wiki's pictures were studied, never copied.
     python tools/blender/grimoire_designs.py            # writes textures/grimoire_clover/<magic>.png and grimoire_clover/designs.txt
     python tools/blender/grimoire_designs.py --contact OUT.png
 """
 import math
+import multiprocessing
 import os
 import random
 import sys
@@ -17,6 +18,7 @@ W, H = 256, 448
 FRONT, BACK, PAGE_L, PAGE_R, SPINE, CIRCLE = (0, 0, 128, 160), (128, 0, 128, 160), (0, 160, 96, 128), (96, 160, 96, 128), (192, 160, 40, 160), (0, 320, 128, 128)
 MOTE = (128, 320, 24, 24)
 SS = 5
+FINE = 2                                 # dots of a sheet per unit of the boxes above, each way
 TAU = 2 * math.pi
 # half width, half height, half thickness of the page block, board, corner cut
 SHAPE = {"bound": (5.3, 6.7, 1.45, .46, .12), "tall": (4.75, 7.1, 1.15, .36, .15), "torn": (5.3, 6.8, 1.25, .44, 0), "silk": (5.35, 6.5, .85, .30, 1.0), "cord": (5.0, 6.8, 1.0, .28, .05),
@@ -43,8 +45,9 @@ def curl(x, y, r0, r1, a0, turns, n=34):
 class Sheet:
     """One region of a sheet, supersampled. Drawing units run from the middle, x right, y UP."""
 
-    def __init__(self, box, hw, hh):
-        self.w, self.h = box[2], box[3]
+    def __init__(self, box, hw, hh, over=None):
+        SS = over or globals()["SS"]
+        self.w, self.h, self.ss = round(box[2] * FINE), round(box[3] * FINE), SS
         self.im = Image.new("L", (self.w * SS, self.h * SS), 0)
         self.d = ImageDraw.Draw(self.im)
         self.lo = Image.new("L", self.im.size, 0)          # the parts of a picture that lie deeper
@@ -53,7 +56,7 @@ class Sheet:
         self.k = (self.kx + self.ky) / 2
 
     def px(self, p):
-        return self.w * SS / 2 + p[0] * self.kx, self.h * SS / 2 - p[1] * self.ky
+        return self.w * self.ss / 2 + p[0] * self.kx, self.h * self.ss / 2 - p[1] * self.ky
 
     def done(self):
         return np.asarray(self.im.resize((self.w, self.h), Image.BOX)) > 112
@@ -67,6 +70,16 @@ class Sheet:
 
     def low(self):
         return np.asarray(self.lo.resize((self.w, self.h), Image.BOX)) > 112
+
+
+class Layer:
+    """One more ink on a region: a pen draws on it as on the sheet itself."""
+
+    def __init__(self, sh):
+        self.kx, self.ky, self.k, self.px, self.w, self.h, self.ss = sh.kx, sh.ky, sh.k, sh.px, sh.w, sh.h, sh.ss
+        self.im = Image.new("L", sh.im.size, 0); self.d = ImageDraw.Draw(self.im)
+
+    done = Sheet.done
 
 
 class Pen:
@@ -103,7 +116,7 @@ class Pen:
                 m = max(1, int(math.hypot(bx - ax, by - ay) / 2))
                 for j in range(m + 1):
                     t = (i + j / m) / n
-                    r = max(.42 * SS, (w + (w1 - w) * t) * self.z * self.sh.k * self.fat / 2)
+                    r = max(.40 * self.sh.ss * FINE, (w + (w1 - w) * t) * self.z * self.sh.k * self.fat / 2)
                     x, y = ax + (bx - ax) * j / m, ay + (by - ay) * j / m
                     self.sh.d.ellipse((x - r, y - r, x + r, y + r), fill=v)
 
@@ -571,6 +584,7 @@ class Cover:
         BORDER[border](q, hw - .5, hh - .5)
         self.sunk = []
         self.one, self.four = Pen(sh), q
+        self.two, self.tri, self.qua, self.qui, self.dark = [Pen(Layer(sh)) for _ in range(5)]      # the named owners' covers: up to four more colours, and dark lines over them
         self.halves = Pen(sh, mirror=((1, 1), (-1, 1)))
         self.i = .5 if border in ("line", "none", "crack") else .95      # how far the border reaches in
 
@@ -1650,21 +1664,29 @@ def circle(p, f, n):
     p.d(0, 0, 4.35, 0); p.o(0, 0, 4.4, .16); f(Pen(p.sh, 0, 0, 0, 3.3, fat=.55))
 
 
+AGAIN = "sword anti_magic sand time dream ash cotton game".split()        # signs the owner sent back: the cover takes the new drawing of the page
+
+
 def sheet(name, sgn, d):
+    if PROPOSED:
+        import grimoire_plates as gp
+        SIGN.update({k: gp.PLATE[k] for k in AGAIN})
     body, _, border, layout, kw, hand, n = d
     hw, hh = SHAPE[body][:2]
-    out = np.zeros((H, W), np.uint8)
-    def region(box, a): out[box[1]:box[1] + box[3], box[0]:box[0] + box[2]] = a
+    out = np.zeros((H * FINE, W * FINE), np.uint8)
+    def region(box, a): out[box[1] * FINE:(box[1] + box[3]) * FINE, box[0] * FINE:(box[0] + box[2]) * FINE] = a
     for box, front in ((FRONT, True), (BACK, False)):
+        if name.startswith("canon_"): hw, hh = 5.3, 6.7     # an owner's cover is measured on one grid, whatever book it is laid on
         sh = Sheet(box, hw, hh)
-        a = np.zeros((box[3], box[2]), np.uint8)
+        a = np.zeros((box[3] * FINE, box[2] * FINE), np.uint8)
         if layout:
             c = Cover(sh, sgn, hw, hh, border, front)
             LAYOUT[layout](c, **kw)
-            y, x = np.mgrid[0:box[3], 0:box[2]]
+            y, x = np.mgrid[0:box[3] * FINE, 0:box[2] * FINE]
             r = np.hypot((x + .5) / sh.w * 2 * hw - hw, (y + .5) / sh.h * 2 * hh - hh)
             for q in c.sunk: a[r < q] = 3
             a[sh.low()] = 3
+            a[c.two.sh.done()] = 2; a[c.tri.sh.done()] = 4; a[c.qua.sh.done()] = 5; a[c.qui.sh.done()] = 6; a[c.dark.sh.done()] = 3
             a[sh.done()] = 1
             if not front and c.sunk:                       # no emblem on the back: the magic's sign stands in its place
                 q = Sheet(box, hw, hh); SIGN[sgn](Pen(q, z=1.15)); a[q.done()] = 1
@@ -1677,36 +1699,67 @@ def sheet(name, sgn, d):
         region(box, a)
     fw, fh = 4.9, 4.9 * 128 / 96
     for box, right in ((PAGE_L, False), (PAGE_R, True)):
-        a = np.zeros((box[3], box[2]), np.uint8)
+        a = np.zeros((box[3] * FINE, box[2] * FINE), np.uint8)
         sh = Sheet(box, fw, fh); ruling(Pen(sh, mirror=((1, 1), (-1, 1), (1, -1), (-1, -1))), body, border); a[sh.done()] = 2
         sh = Sheet(box, fw, fh); script(Pen(sh), hand, name) if right else picture(Pen(sh), SIGN[sgn], name, n); a[sh.done()] = 1
+        if PROPOSED and not right:
+            a[a == 1] = 0; a = gp.left_page(name, sgn, a)
+            for b, pic in gp.stamps(sgn): region(b, pic)
         region(box, a)
+    hh = SHAPE[body][1]
     sh = Sheet(SPINE, 40 / 24, hh); spine(Pen(sh), SIGN[sgn], body, hh); region(SPINE, sh.done().astype(np.uint8))
     sh = Sheet(CIRCLE, 10, 10); circle(Pen(sh), SIGN[sgn], n); region(CIRCLE, sh.done().astype(np.uint8))
     sh = Sheet(MOTE, 1.2, 1.2); SIGN[sgn](Pen(sh, z=1.05)); region(MOTE, sh.done().astype(np.uint8))
     return out
 
 
+PROPOSED = True                          # the owners' own books and the engraved page signs (the owner said yes, 2026-12-25); False = the sheets of before
+
+
 def all_books():
     for m, d in D.items(): yield m, m, d
-    for c, (s, d) in CANON.items(): yield "canon_" + c, s, d
+    import grimoire_canon as gc
+    own = gc.BOOK if PROPOSED else {}
+    LAYOUT.update(gc.CANON_LAYOUT)
+    for c, (s, d) in CANON.items():
+        if c not in own: yield "canon_" + c, s, d
+    for c, b in own.items(): yield "canon_" + c, b[0], b[1]
+
+
+def extra(name, d):
+    """What designs.txt says after body and leather."""
+    import grimoire_canon as gc
+    id = name[6:] if name.startswith("canon_") else None
+    if PROPOSED and id in gc.BOOK:
+        body, (dx, dy, z) = gc.BOOK[id][1][0], gc.BOOK[id][3]
+        return " %s %s %.2f %.2f %.2f" % ("great" if id in CANON else "own", " ".join("-" if c is None else "%06x" % c for c in gc.BOOK[id][2]), dx * SHAPE[body][0] / 5.3, dy * SHAPE[body][1] / 6.7, z)
+    return " great" if str(d[3]).startswith("great_") else ""
+
+
+GREY = (0, 85, 170, 255, 30, 60, 115)      # how a level is written in the picture (CloverPainter.level)
+
+
+def one(job):
+    n, s, d, td = job
+    Image.fromarray(np.array(GREY, np.uint8)[sheet(n, s, d)]).save(os.path.join(td, n + ".png"), optimize=True)
 
 
 def main():
     root = os.path.join(os.path.dirname(__file__), "..", "..", "src", "main", "resources", "assets", "anime_multiverse")
+    if sys.argv[1:2] == ["--propose"]: root = os.path.join(sys.argv[2], "assets", "anime_multiverse")
     if sys.argv[1:2] == ["--contact"]:
         only = sys.argv[3:]
         cols = 12; bs = [b for b in all_books() if not only or b[0] in only]
         o = Image.new("L", (cols * 134, math.ceil(len(bs) / cols) * 178), 60); dr = ImageDraw.Draw(o)
         for i, (n, s, d) in enumerate(bs):
-            a = sheet(n, s, d)[:160, :128]; o.paste(Image.fromarray(np.choose(a, (30, 230, 130, 0)).astype(np.uint8)), (i % cols * 134, i // cols * 178)); dr.text((i % cols * 134 + 2, i // cols * 178 + 162), n, fill=255)
+            a = sheet(n, s, d)[:160 * FINE:FINE, :128 * FINE:FINE]; o.paste(Image.fromarray(np.choose(a, (30, 230, 130, 0)).astype(np.uint8)), (i % cols * 134, i // cols * 178)); dr.text((i % cols * 134 + 2, i // cols * 178 + 162), n, fill=255)
         o.save(sys.argv[2]); return
     td = os.path.join(root, "textures", "grimoire_clover"); os.makedirs(td, exist_ok=True); os.makedirs(os.path.join(root, "grimoire_clover"), exist_ok=True)
     with open(os.path.join(root, "grimoire_clover", "designs.txt"), "w") as fh:
-        fh.write("# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover, the one of before is textures/grimoire_clover/old/<book>.png]\n")
-        for n, s, d in all_books():
-            Image.fromarray((sheet(n, s, d) * 85).astype(np.uint8)).save(os.path.join(td, n + ".png"), optimize=True)
-            fh.write("%s %s %s%s\n" % (n, d[0], d[1], " great" if str(d[3]).startswith("great_") else ""))
+        fh.write("# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover; own = drawn after the owner's book; all but own keep their sheet of before in textures/grimoire_clover/old]  [leather  metal  second  third  fourth  fifth colour  leaves  (- = none or as ever)  place and size of the leaves]\n")
+        for n, s, d in all_books(): fh.write("%s %s %s%s\n" % (n, d[0], d[1], extra(n, d)))
+    with multiprocessing.get_context("fork").Pool(4) as pool: pool.map(one, [(n, s, d, td) for n, s, d in all_books()], 4)
+    if sys.argv[1:2] == ["--propose"]: return
     Image.fromarray(aura(), "RGBA").save(os.path.join(root, "textures", "entity", "grimoire_aura.png"), optimize=True)
 
 
@@ -1722,4 +1775,5 @@ def aura():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.modules["grimoire_designs"] = sys.modules["__main__"]
     main()

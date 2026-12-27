@@ -20,6 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** The baked follower effects: every move has its file, the game's player draws what the approved pictures drew, and no effect passes the limit of faces. */
 class FollowerFxTest {
     private static final Path DIR = Path.of("src/main/resources/assets/anime_multiverse/follower_fx");
+    /** Their followers have a look and this one move, and no kit yet: take the name out when its kit goes in. */
+    private static final Set<String> NO_KIT = Set.of("wtree_the_tree_still_stands", "totality_path_of_totality", "heavenpiercer_breach_of_heaven", "primordial_first_fire_breath", "firstdawn_lotus_of_first_light", "wtree_the_tree_goes_home");
     private static final Map<String, FollowerFxData> READ = new HashMap<>();
 
     private static FollowerFxData data(String id) {
@@ -46,16 +48,28 @@ class FollowerFxTest {
     @Test
     void everyMoveHasItsFileItsLengthAndItsRow() throws IOException {
         Map<String, Integer> table = table();
-        assertEquals(52, table.size());
+        assertEquals(58, table.size());
         assertTrue(table.size() <= 64, "the number of the move has 6 bits");
         Set<String> files = new HashSet<>();
-        try (var s = Files.list(DIR)) { s.forEach(p -> files.add(p.getFileName().toString().replace(".fx.gz", ""))); }
+        try (var s = Files.list(DIR)) { s.filter(Files::isRegularFile).map(p -> p.getFileName().toString().replace(".fx.gz", "")).filter(n -> !n.endsWith("_shoot") && !n.endsWith("_idle")).forEach(files::add); }
         assertEquals(table.keySet(), files);
         StringBuilder rows = new StringBuilder();
         for (String r : List.of("Sr", "Ssr", "Sssr", "Ur", "Sur")) rows.append(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/kit/KitRows" + r + ".java")));
         for (var e : table.entrySet()) {
-            assertTrue(rows.indexOf("a(\"" + e.getKey() + "\"") >= 0, "no active " + e.getKey());
+            assertTrue(rows.indexOf("a(\"" + e.getKey() + "\"") >= 0 || NO_KIT.contains(e.getKey()), "no active " + e.getKey());
             assertEquals(e.getValue(), data(e.getKey()).ticks, e.getKey());
+        }
+    }
+
+    /** What the setting for the earlier looks brings back: only files that have a newer one beside them. */
+    @Test
+    void theFirstFilesStillRead() throws IOException {
+        for (String dir : List.of("follower_fx", "follower_look", "textures/entity/gacha/look")) try (var s = Files.list(Path.of("src/classic/resources/assets/anime_multiverse", dir, "first"))) {
+            for (Path p : s.toList()) {
+                assertTrue(Files.exists(DIR.resolveSibling(dir).resolve(p.getFileName())), p.toString());
+                if (dir.equals("follower_fx")) try (var in = Files.newInputStream(p)) { assertTrue(FollowerFxData.read(in).ticks > 0, p.toString()); }
+                if (dir.equals("follower_look")) try (var in = Files.newInputStream(p)) { assertTrue(FollowerLookData.read(in).groups() > 0, p.toString()); }
+            }
         }
     }
 
@@ -103,6 +117,28 @@ class FollowerFxTest {
                 for (int i = 0; i < m.quads() * 12; i++) assertTrue(Float.isFinite(m.pos[i]), id);
             }
             if (most > 420 || halos >= FollowerFxMesh.MAX_HALOS) over.add(id + " " + most + " faces " + halos + " lights");
+        }
+        assertEquals("", String.join("\n", over));
+    }
+
+    /** The flowing magic never fills its limit (what comes last would silently be missing), stands on real numbers, and is there for moves that exist. */
+    @Test
+    void theFlowingMagicFits() throws IOException {
+        MagicMesh m = new MagicMesh();
+        Map<String, Integer> table = table();
+        List<String> over = new ArrayList<>();
+        for (String id : com.newuniverse.nusmp.vfx.client.follower.magic.MagicMoves.all()) {
+            assertTrue(table.containsKey(id), id);
+            int most = 0;
+            for (int places = 0; places <= 4; places += 4) for (float t = 0; t < table.get(id) + 1; t += 1) for (int a = 0; a < 3; a++) {
+                m.begin((float) Math.sin(a * 2) * 12, 3, 4 + (float) Math.cos(a * 2) * 12, 1, 0, 0, 0, 1, 0, 1, 1);
+                m.places = places;
+                for (int i = 0; i < places; i++) { m.place[i * 3] = 4 - i * 2; m.place[i * 3 + 2] = 3; }
+                assertTrue(com.newuniverse.nusmp.vfx.client.follower.magic.MagicMoves.draw(id, m, t), id);
+                most = Math.max(most, m.quads());
+                for (int i = 0; i < m.quads() * 12; i++) assertTrue(Float.isFinite(m.pos[i]), id);
+            }
+            if (most >= MagicMesh.MAX_QUADS) over.add(id + " " + most);
         }
         assertEquals("", String.join("\n", over));
     }

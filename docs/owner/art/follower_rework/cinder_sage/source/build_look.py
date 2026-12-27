@@ -62,11 +62,7 @@ def parts():
     # the tied tail: crimson cord with a gold ring at the back of the crown, three lengths that fall close to the back, no two alike
     box(H, [-1.5, 28.6, 4.2], [3, 2, 3], {f: ["rrr", "ggg"] for f in ("front", "back", "left", "right")} | {"top": ["rrr"] * 3, "bottom": ["rrr"] * 3}, .2, [-14, 0, 0], [0, 29, 4], seed=12, lift=1)
     group(a, "tail", H, lambda: (hair([-1.4, 18.4, 4.5], [3, 11, 2], lock(3, 11, 2, 2, True), 0, [-2, 0, 2], [0, 29, 5.4]), hair([-2.7, 21.2, 4.4], [2, 8, 1], lock(2, 8, 1, 1, True), .05, [2, 0, 9], [-1, 29, 5]), hair([.7, 16.6, 4.8], [2, 12, 1], lock(2, 12, 1, 1, True), .05, [3, 0, -9], [1, 29, 5])))
-    # three torn pages, each two pieces with a curl between them: a whole one just caught, a half one, a last scrap
-    n = lambda *r: {"front": list(r), "back": [q[::-1] for q in r], "left": ["q" if q[-1] != "." else "." for q in r], "right": ["q" if q[0] != "." else "." for q in r]}
-    def page(p, w, up, lo, r, curl): x, y, z = p; box(B, [x - w / 2, y - .25, z], [w, len(up), 1], n(*up), -.3, r, p, seed=20); box(B, [x - w / 2, y - len(lo) + .25, z], [w, len(lo), 1], n(*lo), -.3, [r[0] + curl, r[1], r[2]], p, seed=21)
-    group(a, "pages", B, lambda: (page([14.5, 28, -2], 6, ["qqqqqq", "qttttt", "qqqqqq", "qttttq"], ["qqqqqq", "qtttqk", "qqqqke", "qqkke."], [-12, 20, -9], 38),
-                                  page([-15, 29.5, 1], 5, [".qqqq", "tttqq", "qqqqq"], ["ttttk", "kqqke", ".xke."], [10, -28, 14], -42), page([15.5, 14, 5], 4, ["qqqk", "tttk"], ["kqke", ".xe."], [-16, 30, 18], 46)))
+    # the three torn pages that stood here are made in Blender now: make_library.py, placed by after.json (the slabs: _first_looks/cinder_sage/source/build_look.py)
     a.save(os.path.join(OUT, "cinder_sage_parts"), kit=True); [g.update(file="cinder_sage_parts", bone=Armour.KIT[g["bone"]]) for g in GROUPS.values()]; return a
 
 # shipped cube (bone, number) -> new bone and how far it goes up. Pixels stay the same.

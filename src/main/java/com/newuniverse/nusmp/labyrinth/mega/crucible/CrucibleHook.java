@@ -15,6 +15,7 @@ import com.newuniverse.nusmp.relics.RelicDef;
 import com.newuniverse.nusmp.relics.Relics;
 import com.newuniverse.nusmp.relics.order.UniqueLedger;
 import net.minecraft.ChatFormatting;
+import com.newuniverse.nusmp.labyrinth.mega.party.FloorRenewal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -77,6 +78,11 @@ public final class CrucibleHook {
             return null;
         }
         if (!ThemeConfig.get(ThemeConfig.CRUCIBLE_ENABLED)) return null;
+        if (hallFor(player, s)) return Boolean.FALSE;                               // 7.52.0: the relics are looked at and chosen in the hall
+        return safely(level, s, slots, slot, player);
+    }
+
+    private static Boolean safely(ServerLevel level, Sector s, List<BlockPos> slots, int slot, ServerPlayer player) {
         try {
             return pick(level, s, slots, slot, player);
         } catch (RuntimeException | LinkageError e) {          // 5.28.4: a missing class of another mod in a relic hook must not take the server down
@@ -84,6 +90,32 @@ public final class CrucibleHook {
             return Boolean.FALSE;                                                   // fail closed: never fall through to the old pick with a preview in the pedestal
         }
     }
+
+    // ---------------------------------------------------------------- the hall (hall.HallServer)
+    /** What became of a choice made in the hall. OVER: this vault has nothing (left) for this player, the hall closes. */
+    public enum HallPick { GIVEN, NO, OVER }
+
+    /** Opens the hall when this vault still shows its relics and this player may take one; false = the pedestal answers itself (setting relicHall off, a relic of this floor already taken, a machine). */
+    private static boolean hallFor(ServerPlayer player, Sector s) {
+        return ThemeConfig.get(ThemeConfig.RELIC_HALL) && s.crucible.phase == Sector.Crucible.Phase.ROLLED && FloorRenewal.mayTake(player, FloorRenewal.Prize.RELIC, s.id) && com.newuniverse.nusmp.hall.HallServer.vault(player, s);
+    }
+    /** The vault this player stands in, or null. */
+    private static Sector vaultOf(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level) || !MegaDungeon.in(level) || !ThemeConfig.get(ThemeConfig.CRUCIBLE_ENABLED)) return null;
+        Sector s = MegaDungeon.sectorAt(level, player.blockPosition()); return s != null && CruciblePedestals.inBox(s, player.blockPosition()) ? s : null;
+    }
+    /** For the line in chat: true when the hall opened. */
+    public static boolean openHall(ServerPlayer player) { Sector s = vaultOf(player); return s != null && hallFor(player, s); }
+
+    /** The choice made in the hall: the player still stands in that vault, the relic is still on offer; then exactly the same steps as a touch of the pedestal. */
+    public static HallPick fromHall(ServerPlayer player, long sector, List<String> shown, int index) {
+        Sector s = vaultOf(player); if (s == null || s.id != sector || s.crucible.phase != Sector.Crucible.Phase.ROLLED) return HallPick.OVER;
+        List<BlockPos> slots = CruciblePedestals.ordered(s); int slot = com.newuniverse.nusmp.hall.HallRules.slot(shown, index, s.crucible.offered); if (slot < 0 || slot >= slots.size()) return HallPick.OVER;
+        if (Boolean.TRUE.equals(safely(player.serverLevel(), s, slots, slot, player))) return HallPick.GIVEN;
+        return s.crucible.phase == Sector.Crucible.Phase.ROLLED ? HallPick.NO : HallPick.OVER;
+    }
+    /** Where a relic leads, or nothing when the roads are kept secret (setting showRoads). */
+    public static String road(String relicId) { return ThemeConfig.get(ThemeConfig.SHOW_ROADS) ? NextTheme.describe(NextTheme.roadOfRelic(relicId)) : ""; }
 
     private static Boolean pick(ServerLevel level, Sector s, List<BlockPos> slots, int slot, ServerPlayer player) {
         Sector.Crucible c = s.crucible;
@@ -93,6 +125,10 @@ public final class CrucibleHook {
             case TOO_LATE -> { tell(player, "too_late"); return Boolean.FALSE; }
             case EMPTY_SLOT, UNKNOWN_SLOT -> { tell(player, "empty_slot"); return Boolean.FALSE; }
             case PICK -> { }
+        }
+        if (!FloorRenewal.mayTake(player, FloorRenewal.Prize.RELIC, s.id)) {
+            player.displayClientMessage(Component.translatableWithFallback("message.anime_multiverse.mega.crucible.taken_before", "You already took a relic from this floor. Climb on: the next vault is ten floors away.").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+            return Boolean.FALSE;
         }
         MegaData data = MegaData.get(level.getServer());
         ThemeDef theme = ThemeDefs.get(s.theme);
@@ -144,6 +180,7 @@ public final class CrucibleHook {
                 Component name = stack.getHoverName();
                 if (!player.getInventory().add(stack) && !stack.isEmpty()) Block.popResource(level, player.blockPosition(), stack);
                 delivered = true;
+                FloorRenewal.took(player, FloorRenewal.Prize.RELIC, s.id);
                 try {
                     announce(level, center, player, name, swapped, chosen.id());
                 } catch (RuntimeException chatFailed) {

@@ -73,6 +73,8 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `grimoire.received` | magic id lower case (what the Java side sends) | ceremony / altar grant (multiverse/Ceremony) |
 | `grimoire.kingdom` | clover, spade, heart or diamond (extra key requested by the data side) | same moment as grimoire.received, one event per grant (extra key) |
 | `grimoire.opened` | - | grimoire GUI open (GrimoireItem) |
+| `grimoire.fused` | magic id of the grimoire | two attributes fused into one grimoire (GrimoireAcceptance.applyFusion) |
+| `grimoire.turned` | magic id of the grimoire | the open grimoire turns to another spell (GrimoireSummon.flip) |
 | `ceremony.completed` | - | multiverse/Ceremony after the grimoire is handed over |
 | `spell.cast` | magic id = MagicType name lower case (flame, black_oil, world_tree ...) | GrimoireBook.castPage success path |
 | `spell.cast.signature` | magic id | same, when the page is a signature page |
@@ -116,6 +118,8 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `butoh.dance` | - | butoh/ButohDance start |
 | `song.sung` | - | song/SongTicker first pulse |
 | `corpse.raised` | - | corpse/Corpses |
+| `nameless.great` | - | arc/nameless/NamelessReward (a great fight against Nameless was paid) |
+| `hall.relic` | - | hall/HallServer (a relic was chosen in the hall) |
 | `nameless.ascend` | - | arc/nameless/JeanQuest (Jean carries the player to the Floating Island) |
 | `paladin.converted` | - | soul/Paladins |
 | `rouge.saved` | - | thread/RougeFateEvents |

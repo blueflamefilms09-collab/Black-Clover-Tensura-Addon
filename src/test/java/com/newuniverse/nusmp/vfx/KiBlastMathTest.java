@@ -78,8 +78,13 @@ class KiBlastMathTest {
         assertEquals(VfxShape.WAVE_AURA.ordinal() + 1, VfxShape.NEW_ORDER.ordinal(), "New Order (7.11.0) is appended after the Wavecaller shapes (6.14.0 / 6.15.0)");
         assertEquals(VfxShape.NEW_ORDER.ordinal() + 1, VfxShape.BLACK_THUNDER_AURA.ordinal(), "the Black Cat lightning shapes are appended after New Order");
         assertEquals(VfxShape.CAT_SOVEREIGN_STRIKE.ordinal() + 1, VfxShape.FOLLOWER_FX.ordinal(), "the follower effects are appended after the Black Cat shapes");
-        assertEquals(VfxShape.FOLLOWER_FX.ordinal() + 1, VfxShape.KI3_AURA.ordinal(), "the solid Ki aura is appended after the follower effects");
-        assertEquals(VfxShape.KI3_AURA, v[v.length - 1], "and it is the last one");
+        assertEquals(VfxShape.FOLLOWER_FX.ordinal() + 1, VfxShape.BLUE_ROSE_PARADISE.ordinal(), "the 3D Briar spells follow the follower effects");
+        assertEquals(VfxShape.BLUE_ROSE_PARADISE.ordinal() + 23, VfxShape.MIX_BEAM.ordinal(), "the mixed magics follow the 23 Briar shapes");
+        assertEquals(VfxShape.MIX_RAIN.ordinal() + 1, VfxShape.GRIMOIRE_ARRIVAL.ordinal(), "the grimoire of light (7.56.0) follows the mixed magics");
+        assertEquals(VfxShape.GRIMOIRE_ARRIVAL.ordinal() + 1, VfxShape.ONE_FOR_ALL.ordinal(), "One For All follows them");
+        assertEquals(VfxShape.ONE_FOR_ALL.ordinal() + 1, VfxShape.HALF_COLD_HALF_HOT.ordinal(), "Half-Cold Half-Hot follows it");
+        assertEquals(VfxShape.HALF_COLD_HALF_HOT.ordinal() + 1, VfxShape.KI3_AURA.ordinal(), "the solid Ki aura is appended after it");
+        assertEquals(VfxShape.KI3_AURA, v[v.length - 1], "and is the last one");
 
         String layer = code("vfx/client/layer/KiLayer.java");
         assertTrue(layer.contains("VfxShape.KI_TRAIL") && layer.contains("KiBlastFx.blast(inst, ctx, buf)") && layer.contains("KiBlastFx.trail(inst, ctx, buf)"));

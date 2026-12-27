@@ -248,7 +248,7 @@ Registered from `MegaGenRegistry.init` with `SelfTests.register`; each runs in w
 
 ## 10. Config
 
-`nusmp/nusmp-labyrinth-mega-server.toml`, section `[mega]` (the contract's `MegaConfig`; this builder appended `genBudgetMs`):
+`anime_multiverse/labyrinth-mega-server.toml`, section `[mega]` (the contract's `MegaConfig`; this builder appended `genBudgetMs`):
 
 | Key | Default | Used here for |
 |---|---|---|

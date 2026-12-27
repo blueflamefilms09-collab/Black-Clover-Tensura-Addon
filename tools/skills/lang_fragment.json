@@ -284,5 +284,7 @@
   "anime_multiverse.skill.mode.unlimited_gacha.roll": "Roll",
   "anime_multiverse.skill.mode.unlimited_gacha.summon": "Summon",
   "anime_multiverse.skill.mode.unlimited_gacha.collection": "Collection",
-  "anime_multiverse.skill.mode.unlimited_gacha.recall": "Recall"
+  "anime_multiverse.skill.mode.unlimited_gacha.recall": "Recall",
+  "anime_multiverse.skill.half_cold_half_hot": "Half-Cold Half-Hot",
+  "anime_multiverse.skill.half_cold_half_hot.description": "Unique. Right side ice, left side fire. Tap uses the move, hold makes it bigger, sneak and press uses the other side's twin. Ice moves chill your body, fire moves heat it: stay near the middle for a bonus, or lean one way and hit back with the other side for a Rebound. Moves: Ice Path, Ice Wall, Frost Grip, Flame Stream (hold at 25%: Wall of Flames), Flame Jet, Warmth."
 }

@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the rank Mana Cores (docs/mana_cores.md) are one self-contained feature, so one entry point: the single line the mod constructor calls (next to {@code BeastWillBoot.init}). It registers the 24 items, the server
- * config {@code nusmp/nusmp-manacore-server.toml}, the game events, {@code /manacore} and the CI self-tests {@code manacore.*}. Safe to call twice. The client half (the 3D models) is separate and names nothing here.
+ * config {@code anime_multiverse/manacore-server.toml}, the game events, {@code /manacore} and the CI self-tests {@code manacore.*}. Safe to call twice. The client half (the 3D models) is separate and names nothing here.
  */
 public final class ManaCoreBoot {
     private ManaCoreBoot() {}
@@ -18,7 +18,7 @@ public final class ManaCoreBoot {
         if (done) return;
         done = true;
         ManaCoreItems.REGISTER.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, ManaCoreConfig.SPEC, "nusmp/nusmp-manacore-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, ManaCoreConfig.SPEC, "anime_multiverse/manacore-server.toml");
         ManaCoreEvents.register(NeoForge.EVENT_BUS);
         ManaCoreCommands.register(NeoForge.EVENT_BUS);
         ManaCoreSelfTests.register();

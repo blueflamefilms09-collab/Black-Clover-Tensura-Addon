@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 
 /**
  * Why: Silver Tongue and Mephisto (docs/owner/silver_tongue_pack/SILVER_TONGUE.md) are one self-contained feature, so they have one entry point: the single line the mod constructor calls. It registers the SERVER
- * config {@code nusmp/nusmp-pact-server.toml} ({@link PactConfig}), the four contract books, the login / logout / respawn hooks, the one server sweep every 5 seconds, the no-violence rule, the {@code /pact} admin
+ * config {@code anime_multiverse/pact-server.toml} ({@link PactConfig}), the four contract books, the login / logout / respawn hooks, the one server sweep every 5 seconds, the no-violence rule, the {@code /pact} admin
  * command and the self-tests. The skills themselves are in NUSkills. Safe to call twice.
  */
 public final class PactBoot {
@@ -38,7 +38,7 @@ public final class PactBoot {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, PactConfig.SPEC, "nusmp/nusmp-pact-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, PactConfig.SPEC, "anime_multiverse/pact-server.toml");
         ITEMS.register(modBus);
         PactSounds.SOUNDS.register(modBus);
         modBus.addListener(PactNet::registerPayloads);

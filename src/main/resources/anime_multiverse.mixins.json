@@ -12,7 +12,8 @@
     "BeastfolkRaceEvolutionMixin",
     "NightmareCosmeticsMixin",
     "HeroWeaponEnchantableMixin",
-    "ChunkMapEmptyMixin"
+    "ChunkMapEmptyMixin",
+    "GameRulesOldNamesMixin"
   ],
   "client": [
     "client.ComingSoonTextMixin",

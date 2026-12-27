@@ -25,7 +25,7 @@ import java.util.List;
  * <li>flag on ({@code /saiyan race on}, {@link SaiyanManager#setSaiyan}): the race the player had is remembered (player data, key {@link #PREV}) and the Saiyan race is set. Flag off: the remembered race (else Human) is set back.</li>
  * <li>Tensura sets the Saiyan race (race menu, command, scroll): the flag goes on. Tensura takes the player out of the Saiyan race: the flag goes off.</li>
  * <li>login: a flagged Saiyan without the race gets it; a holder of the race without the flag gets the flag (a missed event, or a world from before).</li>
- * <li>server start: the Saiyan is added once to Tensura's starting-race list, so it shows in the race menu ({@link #listInMenu}).</li>
+ * <li>server start: the Saiyan is taken out of Tensura's starting-race list ({@link #listInMenu}).</li>
  * </ul>
  * Every Tensura call is wrapped: a failure is logged and the flag path goes on. Server thread only; the one static is a re-entrancy guard (our own race change fires {@code SET_RACE} again), not player state.
  * Cost: one race lookup per flag change, login or race change; one list check per server start. No tick work.
@@ -133,20 +133,21 @@ final class SaiyanRaceLink {
     }
 
     /**
-     * Server start: puts the Saiyan into Tensura's STARTING race list (the menu a new player picks from). Tensura reads that list from its reincarnation config FILE (it is re-read from the file whenever the config is
-     * synced to a client, so a change in memory alone is lost), so the list is changed and the file saved, once; nothing happens if the id is already there. Removing it by hand later is respected with
-     * {@code phase.race.listInRaceMenu = false}. A failure is only logged.
+     * Server start: keeps the Saiyan OUT of Tensura's starting-race list (owner: nobody picks Saiyan at the start) and takes it out of a config an older version wrote it into. Only with
+     * {@code phase.race.pickAtStart = true} (and tensuraRace, listInRaceMenu) is it listed, as before. Tensura re-reads the list from its config FILE, so the file is saved; only when it changes.
+     * Players who already are Saiyans are not touched. A failure is only logged.
      */
     static void listInMenu() {
-        if (!enabled() || !SaiyanPhaseConfig.listInRaceMenu()) return;
         try {
             ReincarnationConfig cfg = ConfigRegistry.getConfig(ReincarnationConfig.class);
             if (cfg == null || cfg.Races == null) return;
-            List<String> now = SaiyanRaceRules.withMenuEntry(cfg.Races.startingRaces, SaiyanRaceRules.RACE_ID);
+            boolean want = enabled() && SaiyanPhaseConfig.listInRaceMenu() && SaiyanPhaseConfig.pickAtStart();
+            List<String> now = want ? SaiyanRaceRules.withMenuEntry(cfg.Races.startingRaces, SaiyanRaceRules.RACE_ID)
+                    : SaiyanRaceRules.withoutMenuEntry(cfg.Races.startingRaces, SaiyanRaceRules.RACE_ID);
             if (now == cfg.Races.startingRaces) return;
             cfg.Races.startingRaces = now;
             cfg.save();
-            LOG.info("Saiyan race link: {} added to Tensura's starting-race list.", SaiyanRaceRules.RACE_ID);
+            LOG.info("Saiyan race link: {} {} Tensura's starting-race list.", SaiyanRaceRules.RACE_ID, want ? "added to" : "taken out of");
         } catch (RuntimeException | LinkageError e) {
             LOG.warn("Saiyan race link: Tensura's race menu list was not changed ({})", e.toString());
         }

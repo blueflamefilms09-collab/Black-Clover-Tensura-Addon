@@ -1,0 +1,29 @@
+package com.newuniverse.nusmp.skill.kit;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Every follower with a kit has an element, the exceptions name real moves, and fire is fire. */
+class FollowerElementTest {
+    @Test
+    void theTableNamesRealCardsAndMoves() {
+        Set<String> moves = new HashSet<>();
+        for (KitSpec.Kit k : KitCatalog.ALL) {
+            assertTrue(FollowerElement.cards().contains(k.card()), k.card());
+            for (KitSpec.Active a : k.allActives()) { moves.add(a.id()); assertEquals(FollowerElement.of(k.card(), a.id()), FollowerElement.ofMove(a.id()), a.id()); }
+        }
+        for (String m : FollowerElement.moves()) assertTrue(moves.contains(m), m);
+    }
+
+    @Test
+    void movesDoWhatTheyLookLike() {
+        assertEquals(FollowerElement.FIRE, FollowerElement.ofMove("ember_meteor_rain"));
+        assertEquals(FollowerElement.LIGHTNING, FollowerElement.ofMove("gleipnir_lightning_maw"));
+        assertEquals(FollowerElement.ICE, FollowerElement.ofMove("gleipnir_ice_spear_rain"));
+        assertEquals(FollowerElement.MAGIC, FollowerElement.ofMove("no_such_move"));
+    }
+}

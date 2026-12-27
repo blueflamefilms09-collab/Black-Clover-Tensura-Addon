@@ -31,7 +31,7 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
     /** card id -> approved Blockbench character (6.12.0); the card id stays the saved one, the files carry the new name. */
     private static final Map<String, String> MODEL_FILE = Map.of("tidecaller", "wavecaller");
     private final Map<String, Cube> custom = new HashMap<>();
-    private final FollowerLook.Renderer wideLook, slimLook;     // the sixteen looks of the follower rework
+    private final FollowerLook.Renderer wideLook, slimLook;     // the looks of the follower rework
     private final Skin wideSkin, slimSkin;     // the approved base skins of the seven UR / SUR followers (GachaNpcLook)
 
     public GachaFollowerRenderer(EntityRendererProvider.Context ctx) {

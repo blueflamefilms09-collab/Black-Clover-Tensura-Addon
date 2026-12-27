@@ -5,7 +5,7 @@ import net.neoforged.fml.config.ModConfig;
 
 /**
  * Why: the character spell sets (docs/magic/character_spells.md) are one self-contained feature, so they have one entry point: the single line the mod constructor calls. It registers the server
- * config {@code nusmp/nusmp-character-spells-server.toml} ({@code magic.characterSpellSets}) and the CI self-test {@code magic.character_spells}. Safe to call twice.
+ * config {@code anime_multiverse/character-spells-server.toml} ({@code magic.characterSpellSets}) and the CI self-test {@code magic.character_spells}. Safe to call twice.
  */
 public final class CharacterSetBoot {
     private CharacterSetBoot() {}
@@ -15,7 +15,7 @@ public final class CharacterSetBoot {
     public static synchronized void init(ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, CharacterSetConfig.SPEC, "nusmp/nusmp-character-spells-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, CharacterSetConfig.SPEC, "anime_multiverse/character-spells-server.toml");
         CharacterSetSelfTests.register();
         CharacterSetGoldSelfTests.register();      // builder gold: magic.character_spells_gold (docs/magic/character_spells_gold.md)
         CharacterRestSelfTests.register();      // the squad captains / Spade / Heart / Diamond / Seabed sets (magic.character_spells_rest)

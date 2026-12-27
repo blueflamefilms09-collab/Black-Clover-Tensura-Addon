@@ -62,7 +62,7 @@ public final class SkillIconSwap {
 
     /** Client block of the mod class: the config, the reload listener, the once-a-second check. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SkillIconOptions.SPEC, "nusmp/nusmp-skillicons-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SkillIconOptions.SPEC, "anime_multiverse/skillicons-client.toml");
         modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener((ResourceManagerReloadListener) SkillIconSwap::reload));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> onClientTick());
     }
@@ -173,8 +173,12 @@ public final class SkillIconSwap {
         }
     }
 
+    private static final ResourceLocation[] HCHH_MOVES = java.util.stream.Stream.of("ice_path", "ice_wall", "frost_grip", "flame_stream", "flame_jet", "warmth")
+            .map(id -> ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/hchh/" + id + ".png")).toArray(ResourceLocation[]::new);
+
     /** The icon of the attack that {@code mode} of a follower skill stands for, or null when it has none (or the setting is off). Two lookups per ability key a frame, no allocation. */
     public static ResourceLocation attackIcon(io.github.manasmods.manascore.skill.api.ManasSkill skill, int mode) {
+        if (skill instanceof com.newuniverse.nusmp.skill.HalfColdHalfHotSkill) return HCHH_MOVES[Math.floorMod(mode, HCHH_MOVES.length)];
         return skill instanceof com.newuniverse.nusmp.skill.KitUniqueSkill kit && SkillIconOptions.attackIcons() ? followerAt.get(kit.attack(mode).id()) : null;
     }
 

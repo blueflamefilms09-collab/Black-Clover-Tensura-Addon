@@ -25,7 +25,7 @@ import java.util.List;
 /**
  * Why (6.28.0, owner standing rule): admin tools to test and debug ANY skill, past, present or future, on a dedicated server too. Everything is permission level 2 and server side.
  * Commands: /skilltest list [filter] | grant <player> <id> | grant_all <player> [filter] | revoke <player> <id> | cooldowns <player> | refill <player> | mastery <player> <id> <n|max> | check <player> <id>.
- * Game rule nusmpAdminSkillTest (default false): while on, every online operator gets cooldowns cleared and magicule refilled once a second, so any skill can be tried over and over.
+ * Game rule animeMultiverseAdminSkillTest (default false): while on, every online operator gets cooldowns cleared and magicule refilled once a second, so any skill can be tried over and over.
  * Cost: commands run once per use (grant_all is capped at 300); the rule does one pass over an operator's skills (cap 400) once a second per operator; nothing for other players. Works on the registry, so a new skill needs nothing added.
  */
 public final class SkillAdmin {
@@ -66,7 +66,11 @@ public final class SkillAdmin {
                     ServerPlayer p = EntityArgument.getPlayer(c, "player");
                     com.newuniverse.nusmp.skill.SoulForgeEvolution.supply(p);
                     return say(c, "Gave a soul core and the offerings. Mastered Unique Skills: " + com.newuniverse.nusmp.skill.SoulForgeEvolution.waiting(p), true);
-                })))
+                }).then(Commands.literal("open").executes(c -> {
+                    ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                    boolean on = com.newuniverse.nusmp.skill.SoulForgeMenu.open(p, p.blockPosition());
+                    return say(c, on ? "Opened the Soul Forge screen. Away from a forge its buttons work only for an admin." : "The Soul Forge screen is off here (evolveAtForge, soulForgeScreen or the skill evolution game rule).", on);
+                }))))
                 .then(Commands.literal("check").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("id", StringArgumentType.word())
                         .executes(c -> check(c, EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "id")))))));
     }

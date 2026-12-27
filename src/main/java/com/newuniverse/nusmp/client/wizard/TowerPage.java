@@ -58,9 +58,12 @@ final class TowerPage {
     private final List<Shelf> shelves;
     private final boolean gift, longTrial;
     private final List<String> tabs;
+    /** 7.57.0: the roads this server left open, one to three. */
+    private final List<Road> open;
 
     private boolean picking, asking;
-    private int road = 1, tab, row;
+    /** {@code road}: the place in {@link #open} of the road that is looked at. */
+    private int road, tab, row;
     private MagicType pick;
     private String query = "";
 
@@ -74,7 +77,11 @@ final class TowerPage {
     private List<Object> rows = List.of();
     private int cols = 3;
 
-    TowerPage(List<Shelf> shelves, boolean gift, boolean longTrial, Host host) {
+    TowerPage(List<Shelf> shelves, boolean gift, boolean longTrial, Host host) { this(shelves, gift, longTrial, List.of(Road.values()), host); }
+
+    TowerPage(List<Shelf> shelves, boolean gift, boolean longTrial, List<Road> open, Host host) {
+        this.open = open;
+        road = open.size() / 2;
         this.shelves = shelves;
         this.gift = gift;
         this.longTrial = longTrial;
@@ -176,10 +183,10 @@ final class TowerPage {
         if (asking) {
             if (enter) bind(); else if (esc) ask(false);
         } else if (!picking) {
-            if (enter) take(Road.values()[road]);
+            if (enter) take(open.get(road));
             else if (esc) host.close();
             else if (k == GLFW.GLFW_KEY_LEFT) look(Math.max(0, road - 1));
-            else if (k == GLFW.GLFW_KEY_RIGHT) look(Math.min(2, road + 1));
+            else if (k == GLFW.GLFW_KEY_RIGHT) look(Math.min(open.size() - 1, road + 1));
             else return false;
         } else switch (k) {
             case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER -> ask(true);
@@ -208,7 +215,7 @@ final class TowerPage {
         if (x == mx && y == my) return;
         mx = x;
         my = y;
-        if (!picking && y > 90 && y < 640) for (int i = 0; i < 3; i++) if (Math.abs(x - roadX(i)) < 190) look(i);
+        if (!picking && y > 90 && y < 640) for (int i = 0; i < open.size(); i++) if (Math.abs(x - roadX(i)) < 190) look(i);
     }
 
     void wheel(double by) {
@@ -233,15 +240,15 @@ final class TowerPage {
         for (int i = 0; i < marks.size(); i++) marks.get(i).draw(c);
     }
 
-    private static int roadX(int i) { return 232 + i * 408; }
+    private int roadX(int i) { return W / 2 + (2 * i - open.size() + 1) * (open.size() == 2 ? 240 : 204); }
 
     private void roads(TowerCanvas m) {
         center(m, host.word("title"), W / 2, 20, 3.6f, 0xFFECB0, 1100);
-        center(m, host.word("sub"), W / 2, 68, 1.85f, 0xE8D6B4, 1100);
-        for (int i = 0; i < 3; i++) {
-            Road r = Road.values()[i];
+        center(m, host.word(open.size() == 3 ? "sub" : "sub" + open.size()), W / 2, 68, 1.85f, 0xE8D6B4, 1100);
+        for (int i = 0; i < open.size(); i++) {
+            Road r = open.get(i);
             boolean on = i == road;
-            int cx = roadX(i), light = LIGHTS[i], n = i;
+            int cx = roadX(i), light = LIGHTS[r.ordinal()], n = r.ordinal(), at = i;
             marks.add(c -> c.part(Part.BEAM, cx - 120, 92, 240, 280, false, (on ? 0x34 : 0x18) << 24 | light));
             marks.add(c -> c.part(Part.GLOW, cx - 170, 66, 340, 340, false, (on ? 0x80 : 0x38) << 24 | light));
             marks.add(c -> c.part(Part.RING, cx - 134, 339, 268, 54, false, (on ? 0xE6 : 0x6E) << 24 | light));
@@ -258,8 +265,8 @@ final class TowerPage {
             center(m, host.word(r == Road.FULL && !longTrial ? "full.time_short" : key + ".time"), cx, 465, 1.75f, DIM, 330);
             wrap(m, host.word(key + ".what"), cx, 493, 1.95f, 26, INK, 310, 2, true);
             center(m, host.word(r == Road.FATE && !gift ? "fate.no_gift" : key + ".odds"), cx, 551, 1.8f, GOOD, 330);
-            spots.add(new Spot(cx - 190, 90, 380, 550, () -> look(n)));
-            button(m, cx - 110, 576, 220, host.word("take"), on, () -> { look(n); take(r); });
+            spots.add(new Spot(cx - 190, 90, 380, 550, () -> look(at)));
+            button(m, cx - 110, 576, 220, host.word("take"), on, () -> { look(at); take(r); });
         }
         center(m, host.word("keys"), W / 2, 662, 1.75f, 0xECDCBE, 1200);
     }

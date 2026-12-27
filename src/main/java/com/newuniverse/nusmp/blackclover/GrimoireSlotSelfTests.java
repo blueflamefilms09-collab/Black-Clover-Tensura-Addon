@@ -22,6 +22,38 @@ public final class GrimoireSlotSelfTests {
     public static void register() {
         SelfTests.register("slot.rules", s -> rules());
         SelfTests.register("slot.slot", GrimoireSlotSelfTests::slot);
+        SelfTests.register("slot.no_copy", GrimoireSlotSelfTests::noCopy);
+    }
+
+    /** 7.55.0: Tensura's own teaching helper (what Predator, Usurper and other mods' copy skills call) cannot teach a grimoire, not even to a mage with a grimoire of their own; this mod still can. */
+    private static Result noCopy(MinecraftServer server) {
+        if (!GrimoireGuard.enabled()) return Result.ok("the guard is switched off in the server config (guard.grimoireGuard = false); nothing to check");
+        var sl = server.overworld();
+        var at = sl.getSharedSpawnPos().above(3);
+        var p = SelfTests.standIn(sl, "grimoire_no_copy", at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
+        var fire = com.newuniverse.nusmp.skill.NUSkills.BOOK_FIRE;
+        var stolen = java.util.List.of(com.newuniverse.nusmp.skill.NUSkills.BOOK_WIND, com.newuniverse.nusmp.skill.NUSkills.PAGE_STOLEN_TIME, com.newuniverse.nusmp.skill.NUSkills.GRIMOIRE,
+                com.newuniverse.nusmp.skill.BlackCatSkills.BLACK_THUNDER, com.newuniverse.nusmp.skill.BlackCatSkills.SHADOW_PROWL,
+                com.newuniverse.nusmp.skill.NUSkills.ONE_FOR_ALL, com.newuniverse.nusmp.skill.NUSkills.HALF_COLD_HALF_HOT);
+        try {
+            if (!skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(fire.get()))) return Result.fail("this mod could not teach a grimoire itself");
+            GrimoireGuard.markLegit(p, true);
+            for (var h : stolen) {
+                io.github.manasmods.tensura.ability.SkillHelper.learnSkill(p, com.newuniverse.nusmp.skill.FreeLearn.of(h.get()));
+                if (skills.getSkill(h.getId()).isPresent()) return Result.fail(h.getId() + " was copied");
+            }
+            var control = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tensura", "strength");
+            skills.forgetSkill(control);
+            io.github.manasmods.tensura.ability.SkillHelper.learnSkill(p, com.newuniverse.nusmp.skill.FreeLearn.of(io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry().get(control)));
+            boolean other = skills.getSkill(control).isPresent();
+            skills.forgetSkill(control);
+            return other ? Result.ok("three grimoire skills, two Black Cat skills and two quirks refused, an ordinary skill still learned, the own grimoire kept") : Result.fail("the control skill was not learned, so the refusals prove nothing");
+        } finally {
+            skills.forgetSkill(fire.getId());
+            for (var h : stolen) skills.forgetSkill(h.getId());
+            GrimoireGuard.markLegit(p, false);
+        }
     }
 
     private static Result rules() {

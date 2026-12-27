@@ -16,11 +16,13 @@ import org.junit.jupiter.api.Test;
  * have its classic mesh and both classic skins (body and glow), the classic mesh must still be a valid mesh, and both versions must stay inside the budgets (5000 quad lines, 350 KB of skins).
  */
 class ClassicVassalFilesTest {
+    /** 7.54.0: the old looks are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
     private static final Path ASSETS = Path.of("src/main/resources/assets/anime_multiverse");
     private static final Path MESHES = ASSETS.resolve("weapon_meshes");
-    private static final Path CLASSIC = MESHES.resolve("classic_vassal");
+    private static final Path CLASSIC = OLD.resolve("weapon_meshes/classic_vassal");
     private static final Path SKINS = ASSETS.resolve("textures/entity/weapon");
-    private static final Path CLASSIC_SKINS = SKINS.resolve("classic_vassal");
+    private static final Path CLASSIC_SKINS = OLD.resolve("textures/entity/weapon/classic_vassal");
 
     private static List<String> remodelled() throws IOException {
         List<String> ids = new ArrayList<>();

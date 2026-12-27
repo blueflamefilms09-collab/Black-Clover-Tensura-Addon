@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the one entry point of the core system (the bond sync, the loan of the weapon into the hand, the input handler and the dispatcher, the restrictions, the
- * experience rule, the item behaviour, the config {@code nusmp/nusmp-heroweapon-server.toml}, the self-tests {@code hero.bond}, {@code hero.use}, {@code hero.rules}),
+ * experience rule, the item behaviour, the config {@code anime_multiverse/heroweapon-server.toml}, the self-tests {@code hero.bond}, {@code hero.use}, {@code hero.rules}),
  * called once from {@code HeroWeaponSystem.init} on both sides. It registers the core's own config file (so the shared start-up never needs a
  * {@code registerConfig} line for it), the four payloads on the mod bus, and the listeners of the bond, the loan, the fights and the restrictions on the game bus
  * (they ignore the client's copy of a player). Safe to call twice.
@@ -28,7 +28,7 @@ public final class HeroCore {
     public static synchronized void init(IEventBus modBus, ModContainer modContainer) {
         if (done) return;
         done = true;
-        modContainer.registerConfig(ModConfig.Type.SERVER, HeroConfig.SPEC, "nusmp/nusmp-heroweapon-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, HeroConfig.SPEC, "anime_multiverse/heroweapon-server.toml");
         com.newuniverse.nusmp.heroweapon.skill.Dur.source(HeroConfig::durationScale);          // the one reader of heroweapon.durationScale (the client reads the synced copy)
         modBus.addListener(HeroNet::register);
         HeroBondEvents.register(NeoForge.EVENT_BUS);

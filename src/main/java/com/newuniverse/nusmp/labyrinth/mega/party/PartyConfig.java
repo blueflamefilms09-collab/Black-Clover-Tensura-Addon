@@ -4,7 +4,7 @@ import com.newuniverse.nusmp.labyrinth.mega.MegaGrid;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the dungeon parties (1.58.0), {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-party-server.toml}, section {@code [party]}. Its own file (the pattern of
+ * Why: server config of the dungeon parties (1.58.0), {@code world/serverconfig/anime_multiverse/labyrinth-mega-party-server.toml}, section {@code [party]}. Its own file (the pattern of
  * {@code DndConfig}, {@code HubConfig} and {@code MegaConfig}) so no two builders edit one spec and a server owner who wants the dungeon as it was before parties flips one
  * word: {@code mode = "shared"}. Every value is a plain {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is
  * still loading, so the mode is a string that {@link PartyPolicy.Mode#parse} reads leniently) and every reader goes through {@link #get}, which answers the default while the
@@ -15,12 +15,19 @@ public final class PartyConfig {
     public static final ModConfigSpec.ConfigValue<String> MODE;
     public static final ModConfigSpec.IntValue MAX_PARTIES;
     public static final ModConfigSpec.BooleanValue USE_FTB_TEAMS, GUARD, OPS_BYPASS, TEAM_INHERITS_LANE, LEADER_LEVEL, SHARE_LOOT;
-    public static final ModConfigSpec.IntValue SHARE_RADIUS, LANE_IDLE_HOURS;
+    public static final ModConfigSpec.IntValue SHARE_RADIUS, LANE_IDLE_HOURS, FLOORS;
+    public static final ModConfigSpec.BooleanValue ONE_DUNGEON;
     public static final ModConfigSpec.ConfigValue<String> LANE_CLEANUP;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("party");
+        ONE_DUNGEON = b.comment("7.50.0: true (default) = ONE dungeon for the whole server. Everybody walks the same floors, so the world folder stops growing with every new player. A floor nobody has stood on for",
+                        "a while (game rule animeMultiverseFloorRenewMinutes, 30) is fresh again (rooms, chests, puzzles, stairs goals, boss, vault); a floor's relic, its boss item and its Metal Vessel go to each player once. It wins over \"mode\" below.",
+                        "false = the \"mode\" below decides: a private copy of the floors for every team and every solo player, as before.")
+                .define("oneDungeon", true);
+        FLOORS = b.comment("7.50.0: with oneDungeon, the most floors each of the two roads gets (a floor is about 0.5 MB in the world folder, so 200 floors on both roads are about 200 MB, for any number of players).")
+                .defineInRange("oneDungeonFloors", 200, 10, 5000);
         MODE = b.comment("\"party\" (default): the Mega-Dungeon is instanced. Every party (an FTB Team, or a single player without one) gets its own Holy and Abyssal chain of floors on its own lane,",
                         "and only that party ever stands in it; the Hub stays one shared town. \"shared\": everybody is party 0 and walks the same floors, the way the dungeon worked before 1.58.0.",
                         "Parties are only separated in the floor model (floors.perSector = 1); with the old ten-floor sectors the dungeon stays shared whatever this says.")
@@ -66,7 +73,7 @@ public final class PartyConfig {
     }
 
     /** The configured mode ({@code party} unless the file says {@code shared}). */
-    public static PartyPolicy.Mode mode() { return PartyPolicy.Mode.parse(get(MODE)); }
+    public static PartyPolicy.Mode mode() { return get(ONE_DUNGEON) ? PartyPolicy.Mode.SHARED : PartyPolicy.Mode.parse(get(MODE)); }
 
     public static LaneReclaim.Mode laneCleanup() { return LaneReclaim.Mode.parse(get(LANE_CLEANUP)); }
 

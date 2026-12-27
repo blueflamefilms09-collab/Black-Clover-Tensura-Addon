@@ -27,7 +27,7 @@ import java.util.Map;
  *   <li>{@code release <id>}: the valid copy of a relic is declared lost (it can be issued or found again; the old copy becomes a duplicate if it shows up)</li>
  *   <li>{@code summon <player> <id>}: the God of Order is sent to a player for a relic, at once, whether or not a duplicate exists</li>
  *   <li>1.68.0 {@code unique ...}: the list of what is and is not one world only (see {@link UniqueRules}): {@code list}, {@code show <id>}, {@code set <id> one_world|many}, {@code reset <id>},
- *       {@code reset_all}, {@code grade <grade> one_world|many}, {@code all one_world|many}. The gamerule {@code nusmpGodOfOrder} (default true) keeps the God away altogether.</li>
+ *       {@code reset_all}, {@code grade <grade> one_world|many}, {@code all one_world|many}. The gamerule {@code animeMultiverseGodOfOrder} (default true) keeps the God away altogether.</li>
  * </ul>
  */
 public final class RelicOrderCommand {
@@ -233,7 +233,7 @@ public final class RelicOrderCommand {
         ServerPlayer target = EntityArgument.getPlayer(ctx, "player");
         String id = StringArgumentType.getString(ctx, "id");
         if (!com.newuniverse.nusmp.NUGameRules.godOfOrder(ctx.getSource().getServer().overworld())) {
-            ctx.getSource().sendFailure(Component.literal("The God of Order is switched off by the gamerule nusmpGodOfOrder."));
+            ctx.getSource().sendFailure(Component.literal("The God of Order is switched off by the gamerule animeMultiverseGodOfOrder."));
             return 0;
         }
         RelicDef def = Relics.byId(id);

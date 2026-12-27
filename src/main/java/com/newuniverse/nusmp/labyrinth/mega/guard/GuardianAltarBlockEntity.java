@@ -79,6 +79,10 @@ public class GuardianAltarBlockEntity extends BlockEntity {
     }
 
     private void tick(ServerLevel sl) {
+        if (state == State.DONE && com.newuniverse.nusmp.labyrinth.mega.party.PartyService.oneDungeon()) {
+            Sector renewed = MegaDungeon.sectorAt(sl, worldPosition);
+            if (renewed != null && renewed.renewals > 0 && renewed.state == Sector.State.ACTIVE) reset(sl, null, sl.getGameTime());   // 7.50.0: the floor was made fresh, so its boss may come again
+        }
         if (state == State.DONE) return;                                                   // permanent, except for the re-forge a click asks for
         long now = sl.getGameTime();
         Sector sector = MegaDungeon.sectorAt(sl, worldPosition);

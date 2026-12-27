@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.layer;
 
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
 import net.minecraft.resources.ResourceLocation;
@@ -38,6 +39,9 @@ public class SpatialFxLayer extends AbstractVfxLayer {
     public int defaultDuration(VfxShape s) { return switch (s) { case SPATIAL_FX1 -> 16; case SPATIAL_FX2 -> 80; default -> 28; }; }
 
     @Override public int defaultColor(VfxShape s) { return 0xFFB088FF; }
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : Math.min(400, super.planCost(inst, distance)); }
 
     @Override
     public void onSpawn(VfxInstance inst) {
@@ -46,6 +50,7 @@ public class SpatialFxLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = what follows
         switch (inst.shape) {
             case SPATIAL_FX1 -> cast(inst, ctx, buf);
             case SPATIAL_FX2 -> field(inst, ctx, buf);

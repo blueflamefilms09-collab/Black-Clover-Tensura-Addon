@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.skill.avatarpath;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** SERVER settings of Creator of Avatars ({@code nusmp/nusmp-avatars-server.toml}): gameplay, so the server owner decides. */
+/** SERVER settings of Creator of Avatars ({@code anime_multiverse/avatars-server.toml}): gameplay, so the server owner decides. */
 public final class AvatarPathConfig {
     private AvatarPathConfig() {}
 

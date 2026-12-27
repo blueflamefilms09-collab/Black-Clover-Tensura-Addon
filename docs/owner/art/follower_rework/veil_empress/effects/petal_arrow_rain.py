@@ -8,7 +8,7 @@ WAVES = ((35, (-4.5, 0, 12.5)), (46, (4.0, 0, 18.5)), (57, (.5, 0, 12.5)))      
 stage = lambda t: ("", "_pull1", "_pull2", "_pull3")[int(min(3, max(0, t / 3)))] if t < 14 else ""
 def pose(t): k = ease(t / 6) * (1 - ease((t - 24) / 10)); return {"arm_r": [24 + 104 * k, 6 * (1 - k), 5 * k], "arm_l": [6 + 116 * k, 8 * (1 - k), 30 * k]}
 def effect(m, t):
-    end = clamp((t - 70) / 13); hand = (-.2, 1.95, .75)
+    end = clamp((t - 70) / 13); hand = (.38, 1.86, .62)
     if t < 14:                                                  # she draws: petals of light run to the nock
         for k in range(8): q = clamp(t / 13 - k * .04); petal(m, polar(hand, k * 2.4 + t * .12, 1.9 * (1 - ease(q)) + .12, .9 * sin(k * 1.9) * (1 - q)), .24 * min(1, t / 4), t * .2 + k, k, (PINK, BLUSH)[k & 1], False)
         m.glow(hand, .45 * ease(t / 12), 0xFFFFA8C4, .5)

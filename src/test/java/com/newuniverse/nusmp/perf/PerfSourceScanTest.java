@@ -366,8 +366,8 @@ class PerfSourceScanTest {
         for (String key : new String[]{"vfxQuality", "maxParticlesPerTick", "auraLodNear", "auraLodFar", "entityScanInterval", "relicScanInterval", "packetRefreshTicks", "maxEffectPacketsPerTick", "enabled"})
             assertTrue(cfg.contains("\"" + key + "\""), "config key missing: " + key);
         String boot = read("perf/PerfBoot.java");
-        assertTrue(boot.contains("nusmp/nusmp-performance-common.toml"));
-        assertTrue(read("client/perf/PerfClient.java").contains("nusmp/nusmp-performance-client.toml"));
+        assertTrue(boot.contains("anime_multiverse/performance-common.toml"));
+        assertTrue(read("client/perf/PerfClient.java").contains("anime_multiverse/performance-client.toml"));
         String main = read("NUSMP.java");
         assertTrue(main.contains("perf.PerfBoot.init(") && main.contains("client.perf.PerfClient.init("), "NUSMP does not wire the performance pass");
         assertTrue(boot.contains("PerfSelfTests.register()") && read("perf/PerfSelfTests.java").contains("\"perf.core\""));

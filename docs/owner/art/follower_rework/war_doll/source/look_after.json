@@ -4,9 +4,9 @@
  "slim": true,
  "pose": {
   "arm_r": [
-   26,
-   4,
-   -8
+   52,
+   0,
+   -52
   ],
   "arm_l": [
    8,
@@ -42,10 +42,10 @@
    "mesh": "../weapon/seraph_wing_halberd.txt",
    "tex": "../weapon/seraph_wing_halberd.png",
    "glow": "../weapon/seraph_wing_halberd_glow.png",
-   "length": 1.85,
-   "grip": 0.224,
-   "tilt": 101,
-   "twist": 0
+   "length": 2.19,
+   "grip": 0.411,
+   "tilt": 59,
+   "twist": 38
   }
  ]
 }

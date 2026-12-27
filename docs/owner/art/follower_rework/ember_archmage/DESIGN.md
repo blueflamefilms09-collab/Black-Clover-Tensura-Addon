@@ -138,3 +138,6 @@ Written designs only. No effect file and no render yet.
 From `source/`: `python3 -B build_look.py`, `python3 -B render_look.py`, `python3 -B closeups.py`, `python3 -B motion.py`, `python3 -B compare.py`, `python3 -B render_effects.py`, `python3 -B check_clipping.py`. To take a newer staff first: `python3 -B staff_snapshot/snapshot.py`, then put the printed length and grip into `after.json`.
 With `STEP=4` `render_effects.py` counts roughly and faster.
 `source/first_try/` holds the design from before the pause (other skin, bare leg, new armour). It is not proposed, because it dropped most of the shipped armour.
+
+## The hold, second round
+The weapon stands upright in the fist: values in `source/after.json` (length, grip, tilt, twist, pose), the same angles in HOLD of `tools/followers/bake_fx.py`. Her right hand now comes out of the sleeve (`source/build_hand.py`, script cubes); `at` = the middle of that fist. The sleeve is unchanged.

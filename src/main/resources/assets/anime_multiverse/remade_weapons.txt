@@ -316,7 +316,6 @@ trophy_vetto
 twin_hook_swords
 twin_swords_of_deflection
 valkarins_stormlance
-valkyrie_drill_lance
 vassal_axe
 vassal_book
 vassal_carriage

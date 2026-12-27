@@ -112,7 +112,7 @@ public final class Batch4 {
             Vec3 at = c.aim(24);
             double r = Math.min(8.0, radius * c.size());
             c.circle(0.8f);
-            c.fx(warn, at.add(0, 0.05, 0), at.add(0, 1, 0), dl + 10, (float) (r / 1.6));
+            c.fx(warn, at.add(0, 0.05, 0), at.add(0, 1, 0), dl + 10, (float) (warn == VfxShape.CRYSTAL_FX2 ? r : r / 1.6));
             c.later(dl, () -> {
                 for (LivingEntity e : c.foes(at, r)) {
                     c.hit(e);

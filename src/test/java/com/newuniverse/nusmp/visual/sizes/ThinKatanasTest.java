@@ -19,6 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Data tests over the REAL mesh files listed under {@code thin_katanas} in weapon_sizes.json: each one is thin, is not thickened again, keeps its old copies (rule 2) and stays inside the budgets.
  */
 class ThinKatanasTest {
+    /** 7.54.0: the old looks are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
     private static final Path RES = Path.of("src/main/resources/assets/anime_multiverse");
     private static final Path MESHES = RES.resolve("weapon_meshes");
     private static final Path SKINS = RES.resolve("textures/entity/weapon");
@@ -89,7 +91,7 @@ class ThinKatanasTest {
         // the negative control for the check above: the thickened copies the game drew until now (kept in classic_vassal) fail it
         int broad = 0, total = 0;
         for (String id : thin()) {
-            Path old = RES.resolve("weapon_meshes_sz/classic_vassal/" + id + ".txt");
+            Path old = OLD.resolve("weapon_meshes_sz/classic_vassal/" + id + ".txt");
             if (!Files.exists(old)) continue;
             WeaponSizeRule.Measure m = WeaponSizeRule.measure(Files.readAllLines(old));
             total++;
@@ -102,12 +104,12 @@ class ThinKatanasTest {
     void everyThinKatanaKeepsItsOldMeshAndSkins() throws IOException {
         List<String> missing = new ArrayList<>();
         for (String id : thin()) {
-            List<Path> keep = new ArrayList<>(List.of(MESHES.resolve("classic_vassal/" + id + ".txt"), SKINS.resolve("classic_vassal/" + id + ".png")));
-            if (!NEVER_GLOWED.contains(id)) keep.add(SKINS.resolve("classic_vassal/" + id + "_glow.png"));
+            List<Path> keep = new ArrayList<>(List.of(OLD.resolve("weapon_meshes/classic_vassal/" + id + ".txt"), OLD.resolve("textures/entity/weapon/classic_vassal/" + id + ".png")));
+            if (!NEVER_GLOWED.contains(id)) keep.add(OLD.resolve("textures/entity/weapon/classic_vassal/" + id + "_glow.png"));
             for (Path p : keep) {
                 if (!Files.isRegularFile(p) || Files.size(p) == 0) missing.add(p.toString());
             }
-            assertTrue(!Files.readString(MESHES.resolve(id + ".txt")).equals(Files.readString(MESHES.resolve("classic_vassal/" + id + ".txt"))), id + ": the mesh is identical to the classic copy");
+            assertTrue(!Files.readString(MESHES.resolve(id + ".txt")).equals(Files.readString(OLD.resolve("weapon_meshes/classic_vassal/" + id + ".txt"))), id + ": the mesh is identical to the classic copy");
         }
         assertEquals(List.of(), missing, "the old copy of a rebuilt katana is gone");
     }

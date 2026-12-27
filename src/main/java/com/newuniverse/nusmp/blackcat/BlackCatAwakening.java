@@ -73,6 +73,13 @@ public final class BlackCatAwakening {
         return skills == null ? null : skills.getSkill(BlackCatSkills.BLACK_THUNDER.getId()).orElse(null);
     }
 
+    /** 7.57.0: does this player's own rank bring this Black Cat skill? */
+    public static boolean brings(ServerPlayer p, net.minecraft.resources.ResourceLocation id) {
+        int rank = BlackCat.rankOf(p);
+        if (BlackCatSkills.BLACK_THUNDER.getId().equals(id)) return BlackCatRules.step(rank) == 3;
+        return BlackCatSkills.ARTS.stream().anyMatch(a -> a.skill().getId().equals(id) && rank >= a.rank());
+    }
+
     /** The skills follow the race: each rank has its own and those before it, everyone else none. */
     static void reconcile(ServerPlayer p) {
         try {

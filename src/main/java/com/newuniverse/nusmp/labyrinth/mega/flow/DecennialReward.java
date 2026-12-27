@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.labyrinth.mega.flow;
 
+import com.newuniverse.nusmp.labyrinth.mega.party.FloorRenewal;
 import com.newuniverse.nusmp.labyrinth.mega.FloorMap;
 import com.newuniverse.nusmp.labyrinth.mega.MegaData;
 import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
@@ -96,6 +97,7 @@ public final class DecennialReward {
             if (gate(sector, server) != null) return;
             ServerPlayer killer = killerOf(dead, e.getSource(), level);
             if (killer == null) return;                                                       // nobody to credit: the sector keeps its reward for a death that has a killer
+            if (!FloorRenewal.mayTake(killer, FloorRenewal.Prize.VESSEL, sector.id)) return;
             Grant g = grant(level, sector, false);
             if (g.status() == Status.NONE_LEFT) {
                 killer.sendSystemMessage(Component.translatableWithFallback("message.anime_multiverse.mega.mfw.vessel.none",
@@ -106,6 +108,7 @@ public final class DecennialReward {
                 drop.setInvulnerable(true);                                                    // it cannot burn, drown in lava or be blown up
                 drop.setGlowingTag(true);                                                      // and it can be found in the dark of the arena
                 e.getDrops().add(drop);
+                FloorRenewal.took(killer, FloorRenewal.Prize.VESSEL, sector.id);
                 announce(level, killer, sector, g, dead, true);
             }
         } catch (RuntimeException ex) {

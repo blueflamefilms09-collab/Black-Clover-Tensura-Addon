@@ -4,7 +4,7 @@ From the owner's Elf pack (docs/design/all_packs, Black Clover arc 8). **Built i
 
 **Elf Soul:** each player has one hidden roll at first login (`realms.elfSoulChance`, 8%); a sleeping soul wakes at the Glow. An awakened defender's pressure meter fills with damage taken (percent of max health); at 100 the elf takes over for 15 s (Strength II, Speed II, Resistance I) and by default hits only monsters (`realms.elfPvp` lets it hit players). Bond = permanent +6% move speed, -5% attack damage (reapplied at login); Release = a keepsake (Totem of Undying).
 
-Settings (server, `nusmp-realms-server.toml`): `realms.elfEvent` (true), `realms.elfPvp` (false), `realms.elfSoulChance` (0.08).
+Settings (server, `anime_multiverse/realms-server.toml`): `realms.elfEvent` (true), `realms.elfPvp` (false), `realms.elfSoulChance` (0.08).
 
 **Shadow Palace (5.48.0):** dimension `anime_multiverse:shadow_palace`, a void with the Tree of Life: ten sphere rooms (Malkuth to Keter, 18-block inner radius, glass-free blackstone shell, crying-obsidian accents) joined by 22 lift tubes (the canon paths). In a tube you are carried along it in the direction you look (sneak flips it) and set down on a pad in the far room. Falling below y=5 returns you to the entrance. Da'at (an 11th room with two tubes) forms only after five rooms are cleared. In the event, PALACE moves the defenders in; each room spawns 3 elf guards (80 HP, no drops, max 24 alive) when entered; clearing five rooms opens Da'at and Patolli appears there; FINALE puts Zagred at Keter. `realms.elfPalace` (true) turns it off (old stage fight). Op command `/multiverse elves palace` visits it. The build (about 100k blocks) runs once, 3000 blocks/tick, started at the invitation.
 

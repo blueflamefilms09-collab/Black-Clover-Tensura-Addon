@@ -147,6 +147,14 @@ public final class DecennialData extends SavedData {
     }
 
     // ---------------------------------------------------------------- the memory of who has paid
+    /** 7.50.0: the floor of this hall was renewed: its boss may be fought and may pay again (the hall mends itself when the new boss arrives). */
+    public void renew(int sectorId) {
+        String key = keyOfSector(sectorId);
+        Site s = sites.get(key);
+        if (s != null) s.defeated = false;
+        if (paid.remove(key) | s != null) setDirty();
+    }
+
     /** True the first time a hall's boss claims its item. */
     public boolean claimLoot(String key) {
         boolean first = paid.add(key);

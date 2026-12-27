@@ -53,6 +53,10 @@ add(st + "first_grimoire", "root", "A Grimoire of Your Own", "\"A grimoire choos
     "anime_multiverse:grimoire", ev("grimoire.received"), xp=10)
 add(st + "open_book", st + "first_grimoire", "Open the Cover", "\"Come on, open it! I want to see what is written in there!\" - Asta. Open your grimoire and read its first pages.",
     "anime_multiverse:grimoire_summons", ev("grimoire.opened"), xp=5)
+add(st + "own_sign", st + "open_book", "A Sign of Its Own", "\"Two magics in one book? Then its page must draw a sign nobody has ever seen.\" - the Tower Wizard. Receive a grimoire in which two magics have fused, and look at its page.",
+    "anime_multiverse:grimoire", ev("grimoire.fused"), xp=20)
+add(st + "spell_page", st + "open_book", "Every Spell Has a Page", "\"The pages turn by themselves to the spell I need. It is as if the book were listening.\" - Yuno. Change your spell while your grimoire is open and watch it turn to that page.",
+    "anime_multiverse:grimoire", ev("grimoire.turned"), xp=10)
 add(st + "ceremony", st + "first_grimoire", "The Acceptance Ceremony",
     "\"At fifteen, the grimoire chooses you.\" - the Tower priest. Take part in the Grimoire Acceptance Ceremony and let a grimoire choose you.",
     "anime_multiverse:grimoire_altar", ev("ceremony.completed"), frame="goal", xp=30)
@@ -251,6 +255,8 @@ add(bo + "elder_zombie_spearer", bo + "nameless_ascend", "The Elder's Chains", "
     "anime_multiverse:elders_spear", boss_kill("elder_zombie_spearer"), frame="goal", xp=200)
 add(bo + "ogre_zombie", bo + "nameless_ascend", "Horn and Hunger", "\"Do not let him hit you twice. Do not let him hit you once, if you can help it.\" - Jean du Vix. Defeat the Ogre Zombie.",
     "minecraft:bone", boss_kill("ogre_zombie"), frame="goal", xp=200)
+add(bo + "veldanava_great", bo + "nameless_lich", "He Stayed to Watch", "\"You did not fall, and you did not hide. Come closer. This one I do not show to everyone.\" - Veldanava. Beat Nameless in a great fight, so that Veldanava holds out one more skill.",
+    "minecraft:dragon_head", ev("nameless.great"), frame="challenge", xp=300)
 add(bo + "nameless_sceptre", bo + "nameless_lich", "The Hollow Sovereign's Sceptre", "\"A sceptre of bone and violet fire... it hums with every soul it ever took.\" - Jean du Vix. Take the Hollow Sovereign's Sceptre from the fallen lich.",
     "anime_multiverse:nameless_sceptre", have("anime_multiverse:nameless_sceptre"), frame="challenge", xp=400)
 add(bo + "triad", bo + "dante_zogratis", "The Dark Triad Falls", "\"Three heads, one fall. The Dark Triad is no more.\" - the Wizard King. Defeat Dante, Vanica and Zenon.", "anime_multiverse:charter_grimoire_dante",
@@ -406,6 +412,8 @@ add(du + "mega_sector_3", du + "mega_sector", "Three Sectors Deep", "Clear three
     ev("mega.sector_cleared", 3), frame="challenge", xp=300)
 add(du + "mega_crucible", du + "mega_sector", "The Crucible of Choice", "Take a relic from a Crucible. Only one can be taken, and the dungeon answers.",
     "anime_multiverse:relic_pedestal", ev("mega.crucible_choice"), frame="challenge", xp=300)
+add(du + "hall_relic", du + "mega_crucible", "They Kept a Stand for You", "\"Not giving up is my magic! So take the one you will never let go of!\" - Asta. Choose a relic of the dungeon in the hall.",
+    "anime_multiverse:relic_pedestal", ev("hall.relic"), frame="goal", xp=100)
 # 1.55.0: the bidirectional Mega-Dungeon (Floor 0, the two roads, the System, standard gear); appended after the older ones so nothing existing changes
 add(du + "mega_hub", du + "mega", "Floor 0", "Arrive in the Sanctuary Hub: a safe place to build, and the start of both roads.",
     "minecraft:grass_block", ev("mega.hub"), xp=15)
@@ -865,6 +873,40 @@ for _p, _from, _title, _desc, _icon, _crit_, _frame in [
     ("eight", "themis", "Room for Eight", "\"Behind me. All of you.\" Keep 8 friends safe with Sanctuary.", "minecraft:golden_apple", ev("neworder.deed", 1, "eight"), "challenge"),
 ]:
     add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60, "challenge": 150}[_frame])
+
+# One For All (first piece). Events: "ofa.deed|<what>" (skill.OneForAllSkill).
+for _p, _from, _title, _desc, _icon, _crit_, _frame in [
+    ("ofa", "say_the_word", "Handed the Torch", "\"This power is for saving people.\" Get One For All.", "minecraft:blaze_powder", ev("skill.acquired", 1, "one_for_all"), "goal"),
+    ("ofa_cowl", "ofa", "Lines of Light", "\"All over the body, all the time.\" Turn on Full Cowl.", "minecraft:glowstone_dust", ev("ofa.deed", 1, "cowl"), "task"),
+    ("ofa_sore", "ofa", "That Hurt", "\"Too much. Far too much.\" Get your first Sore Arm.", "minecraft:bone", ev("ofa.deed", 1, "sore"), "task"),
+    ("ofa_head", "ofa", "Head First", "\"No arms? Use your head.\" Beat a foe with the headbutt.", "minecraft:iron_helmet", ev("ofa.deed", 1, "head"), "task"),
+    ("ofa_wall", "ofa", "Through the Wall", "\"SMASH!\" Punch a foe into a wall.", "minecraft:cobblestone", ev("ofa.deed", 1, "wall"), "task"),
+    ("ofa_whip", "ofa", "Loose Threads", "\"It just burst out of me!\" Use Blackwhip.", "minecraft:lead", ev("ofa.deed", 1, "whip"), "task"),
+    ("ofa_save", "ofa_whip", "Got You", "\"I have got you. You are safe now.\" Catch a falling friend with Blackwhip.", "minecraft:feather", ev("ofa.deed", 1, "save"), "goal"),
+    ("ofa_float", "ofa", "Off the Ground", "\"Her power. It is holding me up.\" Use Float.", "minecraft:phantom_membrane", ev("ofa.deed", 1, "float"), "task"),
+    ("ofa_sense", "ofa", "Bad Feeling", "\"Something is coming. I can feel it.\" Dodge with Danger Sense.", "minecraft:bell", ev("ofa.deed", 1, "sense"), "goal"),
+    ("ofa_smoke", "ofa", "Now You See Me", "\"You will not see me coming.\" Use Smokescreen.", "minecraft:purple_dye", ev("ofa.deed", 1, "smoke"), "task"),
+    ("ofa_fajin", "ofa", "Wound Up", "\"Store it, then let it all out.\" Use Fa Jin.", "minecraft:blaze_powder", ev("ofa.deed", 1, "fajin"), "task"),
+    ("ofa_gear", "ofa", "Shift Up", "\"Second gear. Keep up if you can.\" Use Gearshift.", "minecraft:clock", ev("ofa.deed", 1, "gear"), "task"),
+    ("ofa_return", "ofa", "Return to Sender", "\"You dropped these.\" Send caught shots back with Gearshift.", "minecraft:arrow", ev("ofa.deed", 1, "return"), "goal"),
+    ("ofa_evolve", "ofa_gear", "Past the Limit", "\"Plus... ULTRA!\" Evolve One For All.", "minecraft:nether_star", ev("skill.acquired", 1, "one_for_all_plus_ultra"), "challenge"),
+    ("ofa_hair", "ofa", "An Odd Snack", "\"Eat this.\" Eat the Strand of Hair.", "anime_multiverse:strand_of_hair", ev("ofa.deed", 1, "hair"), "task"),
+    ("ofa_passed", "ofa_gear", "Your Turn", "\"You're next.\" Pass One For All on.", "minecraft:totem_of_undying", ev("ofa.deed", 1, "passed"), "goal"),
+    ("ofa_handed", "ofa_passed", "Handed Down", "\"I'll carry it.\" Receive One For All from another player.", "minecraft:book", ev("ofa.deed", 1, "handed"), "goal"),
+    ("ofa_embers", "ofa_passed", "Last Spark", "\"Burn out bright.\" Use up Last Embers.", "minecraft:coal", ev("ofa.deed", 1, "embers"), "challenge"),
+    ("ofa_overdrive", "ofa", "Overdrive", "\"One hundred and twenty percent.\" Use Overdrive.", "minecraft:fire_charge", ev("ofa.deed", 1, "overdrive"), "goal"),
+    ("ofa_overlay", "ofa", "Still Moving", "\"My body may stop. It won't.\" Use Deku Overlay.", "minecraft:vine", ev("ofa.deed", 1, "overlay"), "goal"),
+]:
+    add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60, "challenge": 150}[_frame])
+
+# Half-Cold Half-Hot (first part). Events: "hchh.deed|<move or rebound>" (skill.HalfColdHalfHotSkill).
+for _p, _from, _title, _desc, _icon, _crit_, _frame in [
+    ("hchh", "say_the_word", "Two Halves", "\"It's my power, not his.\" Get Half-Cold Half-Hot.", "minecraft:blue_ice", ev("skill.acquired", 1, "half_cold_half_hot"), "goal"),
+    ("hchh_path", "hchh", "Ice Rink", "\"Keep up.\" Skate out on an Ice Path.", "minecraft:ice", ev("hchh.deed", 1, "ice_path"), "task"),
+    ("hchh_grip", "hchh", "Cold Feet", "\"You're not going anywhere.\" Hold a foe with Frost Grip.", "minecraft:powder_snow_bucket", ev("hchh.deed", 1, "frost_grip"), "task"),
+    ("hchh_rebound", "hchh", "The Other Side Too", "\"It's your power, isn't it?\" Land a Rebound.", "minecraft:fire_charge", ev("hchh.deed", 1, "rebound"), "goal"),
+]:
+    add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60}[_frame])
 
 import adv_layout  # noqa: E402  4.101.0: split the one tall tree over themed tabs (ADV_LAYOUT=classic keeps the old single tree)
 import spec_blackcat  # noqa: E402  Black Cat lane: the Reincarnated as a Sword tab

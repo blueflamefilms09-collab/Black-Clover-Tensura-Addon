@@ -7,7 +7,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the CLIENT config of the Saiyan form looks ({@code config/nusmp/nusmp-saiyan-look-client.toml}, 3.69.0): {@code saiyan.looks} (default true) draws the eyes, flame aura, armour and charge-up of a
+ * Why: the CLIENT config of the Saiyan form looks ({@code config/anime_multiverse/saiyan-look-client.toml}, 3.69.0): {@code saiyan.looks} (default true) draws the eyes, flame aura, armour and charge-up of a
  * transformed Saiyan; false restores the old look (only the server's motes). {@code saiyan.armour}, {@code saiyan.chargeUp} and {@code saiyan.fullDetail} switch single parts off for slow computers.
  * {@code saiyan.hair} (default true) draws the form's own Blender hair on the head; false is the old no-hair look. {@code saiyan.tail3d} (default true) draws the Blender tail on the Super Saiyan 4 forms; false draws
  * the old camera-facing ribbon (3.x look).
@@ -90,7 +90,7 @@ public final class SaiyanLookClientConfig {
 
     /** Registers the file and the reload hook (client only; called from NUSMP in the client block). */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-saiyan-look-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/saiyan-look-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
         modBus.addListener((ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
         SaiyanHairDraw.init(modBus);

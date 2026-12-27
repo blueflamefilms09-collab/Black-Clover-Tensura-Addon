@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** The compatibility data pack (the copy shipped in the jar): valid JSON, 1.21 folder names, optional ids, our own loot tables, our own bosses. */
 class CompatPackTest {
-    private static final Path PACK = Path.of("src/main/resources/resourcepacks/nusmp_tni_compat");
+    private static final Path PACK = Path.of("src/main/resources/resourcepacks/anime_multiverse_tni_compat");
     private static final Path SOURCE = Path.of("tools/compat/multiverse_x_tensura_no_index");
     private static final Path OUR_LOOT = Path.of("src/main/resources/data/anime_multiverse/loot_table");
 
@@ -72,16 +72,16 @@ class CompatPackTest {
         Set<String> listed = new HashSet<>();
         for (JsonElement e : list.getAsJsonArray("entries")) listed.add(e.getAsString());
         Set<String> present = new HashSet<>();
-        try (Stream<Path> s = Files.list(PACK.resolve("data/nusmp_tni_compat/loot_modifiers"))) {
-            for (Path p : s.toList()) present.add("nusmp_tni_compat:" + p.getFileName().toString().replace(".json", ""));
+        try (Stream<Path> s = Files.list(PACK.resolve("data/anime_multiverse_tni_compat/loot_modifiers"))) {
+            for (Path p : s.toList()) present.add("anime_multiverse_tni_compat:" + p.getFileName().toString().replace(".json", ""));
         }
         assertEquals(present, listed);
         for (String id : listed) {
-            JsonObject m = read(PACK.resolve("data/nusmp_tni_compat/loot_modifiers/" + id.substring(id.indexOf(':') + 1) + ".json"));
+            JsonObject m = read(PACK.resolve("data/anime_multiverse_tni_compat/loot_modifiers/" + id.substring(id.indexOf(':') + 1) + ".json"));
             assertEquals("neoforge:add_table", m.get("type").getAsString());
             String table = m.get("table").getAsString();
-            assertTrue(table.startsWith("nusmp_tni_compat:"), "only its own tables: " + table);
-            assertTrue(Files.exists(PACK.resolve("data/nusmp_tni_compat/loot_table/" + table.substring(table.indexOf(':') + 1) + ".json")), table);
+            assertTrue(table.startsWith("anime_multiverse_tni_compat:"), "only its own tables: " + table);
+            assertTrue(Files.exists(PACK.resolve("data/anime_multiverse_tni_compat/loot_table/" + table.substring(table.indexOf(':') + 1) + ".json")), table);
             assertTrue(m.has("neoforge:conditions"), "gated on the other mod: " + id);
         }
     }
@@ -89,7 +89,7 @@ class CompatPackTest {
     @Test
     void targetedLootTablesExistInOurData() throws IOException {
         Set<String> targets = new HashSet<>();
-        for (Path p : jsons(PACK.resolve("data/nusmp_tni_compat/loot_modifiers"))) collect(read(p), "loot_table_id", targets);
+        for (Path p : jsons(PACK.resolve("data/anime_multiverse_tni_compat/loot_modifiers"))) collect(read(p), "loot_table_id", targets);
         assertFalse(targets.isEmpty());
         for (String t : targets) {
             assertTrue(t.startsWith("anime_multiverse:"), t);
@@ -109,14 +109,14 @@ class CompatPackTest {
     @Test
     void otherModItemsAreOnlyInOwnLootTablesAndAreTheFourVerifiedOnes() throws IOException {
         Set<String> items = new HashSet<>();
-        for (Path p : jsons(PACK.resolve("data/nusmp_tni_compat/loot_table"))) collect(read(p), "name", items);
+        for (Path p : jsons(PACK.resolve("data/anime_multiverse_tni_compat/loot_table"))) collect(read(p), "name", items);
         assertEquals(Set.of("tensuranoindex:phase_dust", "tensuranoindex:name_slip", "tensuranoindex:canalis_relic", "tensuranoindex:relic_philosophers_stone"), items);
     }
 
     @Test
     void lootChancesAreLow() throws IOException {
         List<Double> chances = new ArrayList<>();
-        for (Path p : jsons(PACK.resolve("data/nusmp_tni_compat/loot_table"))) collectChance(read(p), chances);
+        for (Path p : jsons(PACK.resolve("data/anime_multiverse_tni_compat/loot_table"))) collectChance(read(p), chances);
         assertFalse(chances.isEmpty());
         for (double c : chances) assertTrue(c > 0 && c <= 0.25, "chance " + c);
     }
@@ -131,7 +131,7 @@ class CompatPackTest {
 
     @Test
     void ourBossTagIsTheBossRegistryPlusZagredAndAllIdsAreOptional() throws IOException {
-        JsonArray values = read(PACK.resolve("data/nusmp_tni_compat/tags/entity_type/bosses.json")).getAsJsonArray("values");
+        JsonArray values = read(PACK.resolve("data/anime_multiverse_tni_compat/tags/entity_type/bosses.json")).getAsJsonArray("values");
         Set<String> ids = new HashSet<>();
         for (JsonElement v : values) {
             JsonObject o = v.getAsJsonObject();

@@ -24,6 +24,8 @@ public final class RewardLog {
     /** Loads an entry from saved data without the once-only check being an event (a repeated sector keeps its first relic). */
     public void restore(int sectorId, String relicId) { given.putIfAbsent(sectorId, relicId == null ? "" : relicId); }
 
+    public boolean forget(int sectorId) { return given.remove(sectorId) != null; }
+
     public boolean contains(int sectorId) { return given.containsKey(sectorId); }
 
     /** The relic the sector paid, or null if it has not paid. */

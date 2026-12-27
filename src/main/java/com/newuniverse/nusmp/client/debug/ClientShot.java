@@ -183,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1600 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -353,7 +353,7 @@ public final class ClientShot {
             }
             case 602 -> { if (relicOld) { shot(mc, "relics_old_looks"); stage = 615; wait = 10; break; } shot(mc, String.format(java.util.Locale.ROOT, "relics_page%02d", ++relicPage)); stage = 601; wait = 2; }
             case 603 -> {
-                if (relicPage * 5 >= RELIC_HELD.length) { relicRun(mc, p, "kill @e[tag=relicshot]", "clear @s", "gamerule nusmpGodOfOrder false", "item replace entity @s inventory.0 with minecraft:arrow 64"); relicPage = 0; stage = 605; wait = 20; break; }
+                if (relicPage * 5 >= RELIC_HELD.length) { relicRun(mc, p, "kill @e[tag=relicshot]", "clear @s", "gamerule animeMultiverseGodOfOrder false", "item replace entity @s inventory.0 with minecraft:arrow 64"); relicPage = 0; stage = 605; wait = 20; break; }
                 java.util.List<String> run = new java.util.ArrayList<>(List.of("kill @e[tag=relicshot]"));
                 for (int k = 0; k < 5 && relicPage * 5 + k < RELIC_HELD.length; k++)
                     run.add(String.format(java.util.Locale.ROOT, "summon minecraft:armor_stand %.2f %d 5.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[250f,0f],Tags:[\"relicshot\"],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:%s\",count:1},{}]}",
@@ -375,7 +375,11 @@ public final class ClientShot {
                 stage = 606;
                 wait = 30;
             }
-            case 606 -> { shot(mc, usedName() + "_1"); boolean use = !XBOWS || !RELIC_USED[relicPage].endsWith(LOADED); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 607; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
+            case 606 -> {
+                boolean sand = !XBOWS && RELIC_USED[relicPage].equals("zogratis_hourglass");
+                long at = mc.level.getGameTime() % 264;                                         // its first picture is taken while the glass turns over (240 ticks of sand, 24 to turn)
+                if (sand && (at < 249 || at > 253)) { wait = 1; break; }
+                shot(mc, usedName() + "_1"); boolean use = !sand && (!XBOWS || !RELIC_USED[relicPage].endsWith(LOADED)); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 607; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
             case 607 -> { shot(mc, usedName() + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 608; wait = 6; }
             case 608 -> {
                 shot(mc, usedName() + "_3");
@@ -409,6 +413,53 @@ public final class ClientShot {
                 wait = 40;
             }
             case 615 -> { com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(false); System.exit(0); }
+            // ---- every remade weapon in the hands of four armour stands: left side, front, back, right side (commit token [shot-stands]); the pictures stay in the run's client-shots artifact
+            case 1320 -> {
+                keepClear(mc);
+                mc.getWindow().setWindowed(1920, 1080);
+                mc.options.hideGui = true;
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                relicIds = remadeItems(mc);
+                relicIds.addAll(REMADE_EARLIER);
+                relicY = p.getBlockY() + 40;
+                relicRun(mc, p, "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule animeMultiverseGodOfOrder false", "difficulty peaceful", "gamemode spectator @s", "tp @s 3000.5 " + relicY + " 0.5 0 0");                                      // four of one relic would call the God of Order
+                relicPage = 0;
+                stage = 1323;
+                wait = 200;
+            }
+            case 1323 -> {
+                relicRun(mc, p, "fill 2984 " + (relicY - 9) + " 12 3017 " + (relicY + 12) + " 12 minecraft:white_concrete", "fill 2984 " + (relicY - 1) + " 2 3017 " + (relicY - 1) + " 12 minecraft:light_gray_concrete");
+                stage = 1321;
+                wait = 60;
+            }
+            case 1321 -> {
+                if (relicPage >= relicIds.size()) System.exit(0);
+                String id = relicIds.get(relicPage);
+                boolean small = SMALL_CLASSES.contains(weaponClass(mc, id));                            // a dagger is looked at from closer than a greatsword
+                mc.options.fov().set(small ? 32 : 46);
+                java.util.List<String> run = new java.util.ArrayList<>(List.of("kill @e[type=!minecraft:player]"));                // bosses walk in and shoot
+                for (int k = 0; k < 4; k++)
+                    run.add(String.format(java.util.Locale.ROOT, "summon minecraft:armor_stand %.2f %d 7.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Invulnerable:1b,Rotation:[%df,0f],Tags:[\"relicshot\"],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:%s\",count:1},{}]}",
+                            3000.5 + (small ? new double[]{2.2, .75, -.75, -2.2} : new double[]{3.3, 1.0, -1.0, -3.3})[k], relicY, new int[]{270, 210, 30, 90}[k], id));
+                run.add(String.format(java.util.Locale.ROOT, "summon minecraft:item_display 3000.5 %.2f 7.5 {Tags:[\"relicshot\"],brightness:{sky:15,block:15},item_display:\"none\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,%s],"
+                        + "right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[%.1ff,%.1ff,%.1ff]},item:{id:\"anime_multiverse:%s\",count:1}}", relicY + (small ? 2.75 : 3.1),
+                        small && !"dagger".equals(weaponClass(mc, id)) && !"crossbow".equals(weaponClass(mc, id)) ? "0f,1f" : small || "bow".equals(weaponClass(mc, id)) ? "-0.3827f,0.9239f" : "-0.9239f,0.3827f", small ? 1.1 : 1.8, small ? 1.1 : 1.8, small ? 1.1 : 1.8, id));      // the weapon itself, large; long ones lie level so they fit
+                relicRun(mc, p, run.toArray(new String[0]));
+                standTries = 0;
+                stage = 1322;
+                wait = 8;
+            }
+            case 1322 -> {
+                int ready = 0;
+                for (var en : mc.level.entitiesForRendering())
+                    if (en instanceof net.minecraft.world.entity.decoration.ArmorStand s && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getMainHandItem().getItem()).getPath().equals(relicIds.get(relicPage))) ready++;
+                if (ready != 4 && ++standTries < 20) { wait = 3; break; }
+                if (ready != 4) say("stands: " + relicIds.get(relicPage) + " held by " + ready + " of 4");
+                shot(mc, "stand_" + relicIds.get(relicPage));
+                relicPage++;
+                stage = 1321;
+                wait = 1;
+            }
             case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
@@ -525,7 +576,65 @@ public final class ClientShot {
             case 515 -> { shot(mc, "tower_14_reading_near"); towerCmd(mc, p, "kill @e[type=!minecraft:player]", "multiverse wizard spawn", "tp @s ~ ~ ~-3 0 0"); stage = 512; wait = 30; }
             case 512 -> { shot(mc, "tower_11_wizard_front"); towerCmd(mc, p, "tp @s ~3 ~ ~3 90 0"); stage = 513; wait = 20; }
             case 513 -> { shot(mc, "tower_12_wizard_side"); towerCmd(mc, p, "tp @s ~-3 ~ ~3 180 0"); stage = 514; wait = 20; }
-            case 514 -> { shot(mc, "tower_13_wizard_back"); stage = 99; wait = 10; }
+            case 514 -> { shot(mc, "tower_13_wizard_back"); towerCmd(mc, p, "kill @e[type=!minecraft:player]", "time set midnight", "tp @s ~ ~ ~ 0 -8", "multiverse wizard arrival @s flame four_leaf"); stage = 516; wait = 14; }
+            case 516 -> { shot(mc, "tower_15_light_gathers"); stage = 517; wait = 22; }                    // 7.56.0: the grimoire of light
+            case 517 -> { shot(mc, "tower_16_light_flies"); stage = 518; wait = 24; }
+            case 518 -> { shot(mc, "tower_17_light_opens"); stage = 519; wait = 22; }
+            case 519 -> { shot(mc, "tower_18_light_enters"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); towerCmd(mc, p, "multiverse wizard arrival @s water heart"); stage = 1400; wait = 64; }
+            case 1400 -> { shot(mc, "tower_19_light_from_behind"); towerCmd(mc, p, "multiverse wizard roads", "multiverse wizard choice @s"); stage = 1500; wait = 40; }
+            case 1500 -> { shot(mc, "tower_20_roads_three"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads full off", "multiverse wizard choice @s"); stage = 1501; wait = 40; }      // 7.57.0: the roads an admin left open
+            case 1501 -> { shot(mc, "tower_21_roads_two"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads only chosen", "multiverse wizard choice @s"); stage = 1502; wait = 40; }
+            case 1502 -> { shot(mc, "tower_22_roads_one"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads all"); stage = 99; wait = 20; }
+            case 900 -> {                                                                    // One For All: Full Cowl and the Smash chain (commit token [shot-ofa])
+                onServer(mc, p, sp -> {
+                    var cmd = sp.createCommandSourceStack().withPermission(2);
+                    for (String c : new String[]{"gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "difficulty easy", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "attribute @s tensura:max_magicule base set 100000000", "skilltest grant @s one_for_all"}) sp.server.getCommands().performPrefixedCommand(cmd, c);
+                    var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(sp);
+                    if (ex != null) { ex.setMagicule(1.0e8); ex.markDirty(); }
+                    var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+                    if (i == null) { say("ofa: the skill was not granted"); return; }
+                    i.setMastery(i.getMaxMastery());
+                    com.newuniverse.nusmp.skill.OneForAllSkill.setPower(i, sp, 45);
+                    i.setToggled(true); ((com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill()).onToggleOn(i, sp); i.markDirty();
+                });
+                stage = "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : 901; wait = 60;
+            }
+            case 950 -> { if (mc.options.chatVisibility().get() != net.minecraft.world.entity.player.ChatVisiblity.HIDDEN) mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN); if (OfaFilm.tick(mc, p)) stage = 99; }
+            case 901 -> { mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN); mc.setScreen(null); mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 902; wait = 30; }
+            case 902 -> { shot(mc, "ofa_1_full_cowl"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 903; wait = 10; }
+            case 903 -> { smash(mc, p, 0); stage = 904; wait = 5; }
+            case 904 -> { mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shot(mc, "ofa_2_punch"); stage = 905; wait = 80; }
+            case 905 -> { smash(mc, p, 0); stage = 906; wait = 5; }
+            case 906 -> { mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shot(mc, "ofa_3_kick"); stage = 907; wait = 80; }
+            case 907 -> { smash(mc, p, 12); stage = 908; wait = 5; }
+            case 908 -> { shot(mc, "ofa_4_air_force"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 909; wait = 80; }
+            case 909 -> { smash(mc, p, 0); stage = 910; wait = 5; }
+            case 910 -> { shot(mc, "ofa_5_first_person"); stage = 911; wait = 90; }                      // the whips too: from behind, the body hides them
+            case 911 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); whipFoe(mc, p); stage = 912; wait = 40; }                                 // the foe first, so the client has it before the press
+            case 912 -> { whip(mc, p, false); stage = 913; wait = 8; }
+            case 913 -> { say("ofa: client sees zombies " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(48)).size()); shot(mc, "ofa_6_whip_pull"); stage = 914; wait = 260; }
+            case 914 -> { whipFoe(mc, p); stage = 915; wait = 40; }
+            case 915 -> { whip(mc, p, true); stage = 916; wait = 20; }
+            case 916 -> { say("ofa: client sees zombies " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(48)).size()); shot(mc, "ofa_7_whip_hold"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 917; wait = 90; }
+            case 917 -> { mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shot(mc, "ofa_8_float_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 918; wait = 30; }
+            case 918 -> { shot(mc, "ofa_9_float_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(10); stage = 919; wait = 20; }
+            case 919 -> { onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL)); floatPart(mc, p, 0); onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "kill @e[type=zombie]")); stage = 920; wait = 40; }
+            case 920 -> { shot(mc, "ofa_10_hover"); floatPart(mc, p, 12); stage = 921; wait = 4; }
+            case 921 -> { shot(mc, "ofa_11_dash"); mc.options.setCameraType(CameraType.FIRST_PERSON); sense(mc, p); stage = 922; wait = 22; }
+            case 922 -> { hit(mc, p); stage = 923; wait = 4; }
+            case 923 -> { shot(mc, "ofa_12_sense_warn"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 924; wait = 4; }
+            case 924 -> { shot(mc, "ofa_13_sense_dodge"); smoke(mc, p, 0); stage = 925; wait = 40; }
+            case 925 -> { shot(mc, "ofa_14_smoke"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 926; wait = 10; }
+            case 926 -> { shot(mc, "ofa_15_smoke_inside"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); smoke(mc, p, 12); stage = 927; wait = 40; }
+            case 927 -> { shot(mc, "ofa_16_full_blast"); onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE)); stage = 928; wait = 260; }
+            case 928 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); faJin(mc, p); stage = 929; wait = 32; }
+            case 929 -> { shot(mc, "ofa_17_fajin"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); gear(mc, p, 3, 0); mc.options.keyUp.setDown(true); stage = 930; wait = 12; }       // running, so a trailing effect would show
+            case 930 -> { shot(mc, "ofa_18_gear"); mc.options.keyUp.setDown(false); gear(mc, p, 0, 12); stage = 931; wait = 6; }
+            case 931 -> { shot(mc, "ofa_19_shift"); evolve(mc, p, "drive"); stage = 932; wait = 45; }
+            case 932 -> { shot(mc, "ofa_20_overdrive"); evolve(mc, p, "overlay"); stage = 933; wait = 14; }
+            case 933 -> { shot(mc, "ofa_21_overlay"); com.newuniverse.nusmp.client.ofa.OfaShot.open(mc); stage = 934; wait = 20; }
+            case 934 -> { shot(mc, "ofa_22_screen"); mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 935; wait = 10; }
+            case 935 -> { shot(mc, "ofa_23_display"); stage = 99; wait = 10; }
             case 520 -> {      // items that were invisible in the hand (commit token [shot-held])
                 mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); towerCmd(mc, p, "gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "clear @s", "kill @e[type=!minecraft:player]", "fill ~-12 200 ~-12 ~12 200 ~12 minecraft:smooth_stone", "tp @s ~ 201 ~ 0 0"); stage = 521; wait = 60; }
             case 521 -> { towerCmd(mc, p, "summon minecraft:armor_stand ~4.5 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:dark_master_staff\",count:1},{}]}", "summon minecraft:armor_stand ~2.7 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:death_gaze\",count:1},{}]}", "summon minecraft:armor_stand ~0.9 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:elders_spear\",count:1},{}]}", "summon minecraft:armor_stand ~-0.9 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:nameless_sceptre\",count:1},{}]}", "summon minecraft:armor_stand ~-2.7 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:lokis_scepter\",count:1},{}]}", "summon minecraft:armor_stand ~-4.5 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:black_bull_robe\",count:1},{}]}"); stage = 522; wait = 40; }
@@ -583,7 +692,12 @@ public final class ClientShot {
             case 728 -> { shot(mc, "cattail_21_crawl"); tailMove = "crawlback"; stage = 729; wait = 10; }
             case 729 -> { shot(mc, "cattail_22_crawl_back"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
             case 800 -> { int w = GrimoireShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the clover grimoires (commit token [shot-grimoires])
-            case 900 -> { int w = DragonBallShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // Goku, the Saiyans, the character skills and the dragons (commit token [shot-dragonball])
+            case 1000 -> { int w = GachaShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the new Gacha menu (commit token [shot-gacha])
+            case 1200 -> { int w = HallShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }       // the Veldanava hall (commit token [shot-veldanava])
+            case 1350 -> { int w = TrioShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }       // whole magics: attack, area, impact and real casts (commit token [shot-trio])
+            case 1300 -> { int w = FlowShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }       // Time and Sealing Magic as flowing magic (commit token [shot-flow])
+            case 1100 -> { int w = ForgeShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the Soul Forge screen (commit token [shot-forge])
+            case 1600 -> { int w = DragonBallShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // Goku, the Saiyans, the character skills and the dragons (commit token [shot-dragonball])
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -1091,7 +1205,8 @@ public final class ClientShot {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
-                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder")
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder") && !mc.screen.getClass().getPackageName().endsWith(".client.ofa") && !(mc.screen instanceof com.newuniverse.nusmp.client.gacha.menu.GachaMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.nameless.hall.HallScreen)
+                && !(mc.screen instanceof com.newuniverse.nusmp.client.wizard.TowerChoiceScreen)
                 && !LookShot.keeps(mc.screen) && !DragonBallShots.keepScreen) mc.setScreen(null);
     }
 
@@ -1112,7 +1227,23 @@ public final class ClientShot {
     }
 
     private static List<String> relicIds = List.of();
-    private static int relicPage, relicY;
+    private static int relicPage, relicY, standTries;
+    private static final List<String> SMALL_CLASSES = List.of("dagger", "handitem", "wand", "handaxe", "shield", "crossbow");
+    private static com.google.gson.JsonObject weaponClasses;
+
+    private static String weaponClass(Minecraft mc, String id) {
+        if (weaponClasses == null)
+            try (var in = mc.getResourceManager().openAsReader(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "weapon_classes.json"))) {
+                weaponClasses = com.google.gson.JsonParser.parseReader(in).getAsJsonObject().getAsJsonObject("weapons");
+            } catch (java.io.IOException ex) { weaponClasses = new com.google.gson.JsonObject(); say("stands: no weapon classes, " + ex); }
+        return weaponClasses.has(id) ? weaponClasses.get(id).getAsString() : "";
+    }
+
+    /** Remade before the big batch, so not in remade_weapons.txt. */
+    private static final List<String> REMADE_EARLIER = List.of("bloodbound_katana", "corpse_eater", "demon_slasher_katana", "dragon_tooth_blade_red", "hakurou_school_practice_katana", "hellblaze_the_demon_sin",
+            "ilmare_gin_the_starlight_silver", "katana_of_carnage", "katana_of_the_crimson_shogun", "kusanagi_the_grass_cutter", "miasma_infused_katana", "selection_hopefuls_bokken", "shadowsteel_katana", "wavebreaker",
+            "dagger_of_betrayal", "disintegration_dagger", "goblin_fang_dagger", "rimefang_dagger", "the_dagger_of_many_daggers", "unicorn_dagger", "doom_hammer", "hammer_of_thunderbolts", "ignareths_forge_hammer",
+            "starsplitter_hammer", "vanguard_hammer");
     private static boolean relicOld;
     /** The commit token [shot-crossbows]: the same scene with only the crossbows, held by stands and by the player, empty and loaded. */
     private static final boolean XBOWS = "crossbows".equals(System.getenv("CLIENTSHOT_SCENE"));
@@ -1121,11 +1252,11 @@ public final class ClientShot {
 
     private static String usedName() { return (XBOWS ? "relics_xbow_" : "relics_used_") + RELIC_USED[relicPage].split("\\[")[0] + (XBOWS && RELIC_USED[relicPage].endsWith(LOADED) ? "_loaded" : ""); }
 
-    private static final String[] RELIC_HELD = XBOWS ? XBOW_IDS : new String[]{"legendary_sword", "vassal_claw", "vassal_gauntlet", "black_sword_greed_gauntlets", "vassal_book", "giant_jawblade", "noon_cleaver", "minotaur_kings_labrys", "hammer_of_thunderbolts", "mjolnir",
+    private static final String[] RELIC_HELD = XBOWS ? XBOW_IDS : new String[]{"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "zogratis_hourglass", "demon_destroyer_sword", "demon_dweller_sword", "licht_destroyer_sword", "licht_dweller_sword", "elsdocia", "spirit_of_zephyr", "spirit_of_boreas", "silver_eagles_galewing_bow", "magnas_soul_bat", "crimson_lions_flame_lance", "magic_emperors_black_halberd", "wizard_kings_vow", "apprentices_training_sword", "black_sword_greed", "legendary_sword", "vassal_claw", "vassal_gauntlet", "black_sword_greed_gauntlets", "vassal_book", "giant_jawblade", "noon_cleaver", "minotaur_kings_labrys", "hammer_of_thunderbolts", "mjolnir",
             "valkyrie_drill_lance", "leviathans_crown_trident", "staff_of_moonlight", "nekrathuls_pact_scythe", "efreetis_kusarigama", "thorn_princess_stiletto", "brooch_pin", "genin_academy_kunai", "ackerman_twin_blades", "requiem_stand_arrow",
             "vassal_whip", "rems_morning_star", "starlight_whip", "vassal_chain", "vassal_carriage", "beast_will_core", "core_ss_beast", "trophy_ban", "devil_contract", "windwheel_staff",
             "legendary_shield", "timekeepers_bulwark", "hylian_hero_shield", "aegis_of_the_abyss", "calamity_wave_aegis"};
-    private static final String[] RELIC_USED = XBOWS ? java.util.stream.Stream.of(XBOW_IDS).flatMap(i -> java.util.stream.Stream.of(i, i + LOADED)).toArray(String[]::new) : new String[]{"silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture"};
+    private static final String[] RELIC_USED = XBOWS ? java.util.stream.Stream.of(XBOW_IDS).flatMap(i -> java.util.stream.Stream.of(i, i + LOADED)).toArray(String[]::new) : new String[]{"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "demon_destroyer_sword", "elsdocia", "silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture", "zogratis_hourglass"};
 
     /** The remade ids that are items (some are only the mesh of a weapon form). */
     private static List<String> remadeItems(Minecraft mc) {
@@ -1246,6 +1377,230 @@ public final class ClientShot {
         com.newuniverse.nusmp.client.multiverse.MultiverseClientConfig.COMPACT_SHINSO.set(compact);
         com.newuniverse.nusmp.client.shishou.ShishouClientState.onSync(new com.newuniverse.nusmp.shishou.ShishouNet.Sync(7, 348, 348, 0, 0, 0, 40));
         com.newuniverse.nusmp.shishou.system.SystemNet.clientHud.accept(new com.newuniverse.nusmp.shishou.system.SystemNet.Hud(1, 5, 10000, false, 60, 0, 0));
+    }
+
+    /** A zombie that stands still 3 blocks ahead, then the skill key held for {@code held} ticks. */
+    private static void smash(Minecraft mc, net.minecraft.world.entity.player.Player p, int held) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var cmd = sp.createCommandSourceStack().withPermission(2);
+            sp.server.getCommands().performPrefixedCommand(cmd, "kill @e[type=zombie]");
+            sp.server.getCommands().performPrefixedCommand(cmd, "execute at @s rotated ~ 0 run summon zombie ^ ^ ^3 {NoAI:1b,PersistenceRequired:1b}");
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            i.setCoolDown(0, 0);
+            skill.onPressed(i, sp, 0, 0);
+            if (held > 0) skill.onHeld(i, sp, held, 0);
+            skill.onRelease(i, sp, held, 0, 0);
+            i.markDirty();
+            say("ofa: smash held " + held);
+        });
+    }
+
+    /** Float: a tap (held 0, hover) or a hold (dash). */
+    private static void floatPart(Minecraft mc, net.minecraft.world.entity.player.Player p, int held) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            i.setCoolDown(0, 2);
+            skill.onPressed(i, sp, 0, 2);
+            if (held > 0) skill.onHeld(i, sp, held, 2);
+            skill.onRelease(i, sp, held, 0, 2);
+            i.markDirty();
+            say("ofa: float held " + held + " flying " + sp.getAbilities().flying);
+        });
+    }
+
+    /** Danger Sense on, then a live zombie 4 blocks ahead. */
+    private static void sense(Minecraft mc, net.minecraft.world.entity.player.Player p) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            i.getOrCreateTag().putBoolean("OfaSense", true);
+            i.markDirty();
+            sp.getAbilities().flying = false;
+            sp.onUpdateAbilities();
+            var cmd = sp.server.getCommands();
+            var src = sp.createCommandSourceStack().withPermission(4).withSuppressedOutput();
+            sp.setXRot(10);
+            cmd.performPrefixedCommand(src, "execute at @s rotated ~ 0 run summon zombie ^4 ^ ^1 {NoAI:1b,ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1}]}");
+        });
+    }
+
+    /** A real mob attack from that zombie: with Danger Sense on it is dodged and the bolt shows. */
+    private static void hit(Minecraft mc, net.minecraft.world.entity.player.Player p) {
+        onServer(mc, p, sp -> {
+            var near = sp.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(16));
+            if (near.isEmpty()) { say("ofa: sense no zombie"); return; }
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            var src = sp.damageSources().mobAttack(near.getFirst());
+            say("ofa: sense state on " + (i != null && i.getOrCreateTag().getBoolean("OfaSense")) + " toggled " + (i != null && i.isToggled()) + " inv " + sp.getAbilities().invulnerable + " immune " + sp.isInvulnerableTo(src) + " time " + sp.invulnerableTime + " effects " + sp.getActiveEffects());
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> spy = e -> say("ofa: sense event canceled " + e.isCanceled() + " amount " + e.getAmount() + " by " + e.getSource().getEntity());
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true, net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, spy);
+            say("ofa: sense flags entity " + sp.isInvulnerable() + " dimension " + sp.isChangingDimension());
+            sp.setInvulnerable(false);                                      // the screenshot player is left immune; a real player is not
+            sp.hasChangedDimension();
+            say("ofa: sense immune now " + sp.isInvulnerableTo(src));
+            sp.invulnerableTime = 0;
+            boolean hurt = sp.hurt(sp.damageSources().mobAttack(near.getFirst()), 4);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(spy);
+            say("ofa: sense hit hurt " + hurt + " health " + sp.getHealth() + " dodge rest " + sp.getPersistentData().getLong("nusmp_ofa_dodge") + " mode " + sp.gameMode.getGameModeForPlayer());
+        });
+    }
+
+    /** Smokescreen: a tap (held 0) or Full Blast. */
+    private static void smoke(Minecraft mc, net.minecraft.world.entity.player.Player p, int held) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            i.setCoolDown(0, 4);
+            skill.onPressed(i, sp, 0, 4);
+            if (held > 0) skill.onHeld(i, sp, held, 4);
+            skill.onRelease(i, sp, held, 0, 4);
+            i.markDirty();
+            var zombies = sp.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(16));
+            say("ofa: smoke held " + held + " zombies " + zombies.size() + " blind " + zombies.stream().filter(z -> z.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS)).count());
+        });
+    }
+
+    /** Eight real crouches. */
+    private static void faJin(Minecraft mc, net.minecraft.world.entity.player.Player p) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            for (int n = 0; n < 8; n++) {
+                sp.setShiftKeyDown(true);
+                com.newuniverse.nusmp.skill.OfaFaJin.tick(sp);
+                sp.setShiftKeyDown(false);
+                com.newuniverse.nusmp.skill.OfaFaJin.tick(sp);
+            }
+            say("ofa: fajin charge " + sp.getPersistentData().getInt("nusmp_ofa_fajin"));
+        });
+    }
+
+    /** Gearshift: {@code taps} gears up, then a hold of {@code held} ticks on a still zombie. */
+    private static void gear(Minecraft mc, net.minecraft.world.entity.player.Player p, int taps, int held) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            var cmd = sp.getServer().getCommands();
+            var src = sp.createCommandSourceStack().withPermission(4).withSuppressedOutput();
+            if (held > 0) {
+                cmd.performPrefixedCommand(src, "kill @e[type=zombie]");
+                sp.setYRot(0); sp.setXRot(5);
+                cmd.performPrefixedCommand(src, "execute at @s rotated ~ 0 run summon zombie ^ ^ ^7 {NoAI:1b,ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1}]}");
+            }
+            for (int n = 0; n < Math.max(1, taps); n++) {
+                i.setCoolDown(0, 6);
+                if (held > 0) break;
+                skill.onPressed(i, sp, 0, 6);
+                skill.onRelease(i, sp, 0, 0, 6);
+            }
+            if (held > 0) {
+                skill.onPressed(i, sp, 0, 6);
+                skill.onHeld(i, sp, held, 6);
+                skill.onRelease(i, sp, held, 0, 6);
+            }
+            i.markDirty();
+            var z = sp.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(16));
+            say("ofa: gear " + sp.getPersistentData().getInt("nusmp_ofa_gear") + " held " + held + " slowed " + z.stream().filter(o -> o.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN)).count());
+        });
+    }
+
+    /** Evolve, then Overdrive or Deku Overlay. */
+    private static void evolve(Minecraft mc, net.minecraft.world.entity.player.Player p, String what) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp);
+            var cmd = sp.getServer().getCommands();
+            var src = sp.createCommandSourceStack().withPermission(4).withSuppressedOutput();
+            cmd.performPrefixedCommand(src, "kill @e[type=zombie]");
+            sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            if (skills.getSkill(com.newuniverse.nusmp.skill.NUSkills.ONE_FOR_ALL_PLUS_ULTRA.getId()).isEmpty()) {
+                skills.learnSkill(com.newuniverse.nusmp.skill.NUSkills.ONE_FOR_ALL_PLUS_ULTRA.get().createDefaultInstance(), net.minecraft.network.chat.Component.empty());
+                skills.forgetSkill(com.newuniverse.nusmp.skill.NUSkills.ONE_FOR_ALL.getId());
+            }
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            i.setCoolDown(0, 1);
+            i.setCoolDown(0, 6);
+            sp.setShiftKeyDown(true);
+            if (what.equals("drive")) {
+                for (int n = 0; n < 16; n++) {
+                    sp.setShiftKeyDown(true);
+                    com.newuniverse.nusmp.skill.OfaFaJin.tick(sp);
+                    sp.setShiftKeyDown(false);
+                    com.newuniverse.nusmp.skill.OfaFaJin.tick(sp);
+                }
+                sp.setShiftKeyDown(true);
+                skill.onPressed(i, sp, 0, 6);
+                skill.onHeld(i, sp, 12, 6);
+            } else {
+                skill.onPressed(i, sp, 0, 1);
+                skill.onHeld(i, sp, 12, 1);
+                cmd.performPrefixedCommand(src, "execute at @s rotated ~ 0 run summon zombie ^ ^ ^5 {NoAI:1b,ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1}]}");
+            }
+            sp.setShiftKeyDown(false);
+            i.markDirty();
+            say("ofa: evolved " + what + " gear " + sp.getPersistentData().getInt("nusmp_ofa_gear") + " overlay " + sp.getPersistentData().contains("nusmp_ofa_overlay") + " drive " + sp.getPersistentData().contains("nusmp_ofa_drive"));
+        });
+    }
+
+    /** A still zombie 8 blocks ahead. */
+    private static void whipFoe(Minecraft mc, net.minecraft.world.entity.player.Player p) {
+        p.setXRot(5);
+        onServer(mc, p, sp -> {
+            var cmd = sp.createCommandSourceStack().withPermission(2);
+            sp.server.getCommands().performPrefixedCommand(cmd, "kill @e[type=zombie]");
+            sp.setXRot(5);
+            sp.server.getCommands().performPrefixedCommand(cmd, "execute at @s rotated ~ 0 run summon zombie ^ ^ ^8 {NoAI:1b,PersistenceRequired:1b}");
+        });
+    }
+
+    /** Blackwhip: a tap (pull), or sneak and press (hold). */
+    private static void whip(Minecraft mc, net.minecraft.world.entity.player.Player p, boolean hold) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            i.setCoolDown(0, 1);
+            sp.setShiftKeyDown(hold);
+            skill.onPressed(i, sp, 0, 1);
+            if (!hold) skill.onRelease(i, sp, 0, 0, 1);
+            sp.setShiftKeyDown(false);
+            i.markDirty();
+            var seen = new StringBuilder();
+            for (var z : sp.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(48)))
+                seen.append(String.format(" [dz %.1f %.1f %.1f hp %.0f]", z.getX() - sp.getX(), z.getY() - sp.getY(), z.getZ() - sp.getZ(), z.getHealth()));
+            say("ofa: whip " + (hold ? "hold" : "pull") + " yaw " + (int) sp.getYRot() + " pitch " + (int) sp.getXRot() + " held " + sp.getPersistentData().getInt("nusmp_ofa_hold")
+                    + " grace " + sp.getPersistentData().contains(com.newuniverse.nusmp.skill.OfaWhip.GRACE) + " zombies" + seen);
+        });
     }
 
     static void shot(Minecraft mc, String name) {

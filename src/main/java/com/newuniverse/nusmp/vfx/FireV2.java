@@ -13,7 +13,7 @@ import java.util.Locale;
  * is the pillar plus a defensive flame vortex round it; Wild Bursting Flame is a ground circle of flame with fireballs launched in every direction; the sun-lion sigil of the Flame Zone and the charge sigil of
  * the Flame Cast are kept exactly as they were.
  *
- * <p>Two CLIENT options (file {@code nusmp/nusmp-fire-v2-client.toml}, mirrors that only the client writes; the dedicated server never reads them and nothing is sent over the network for them):
+ * <p>Two CLIENT options (file {@code anime_multiverse/fire-v2-client.toml}, mirrors that only the client writes; the dedicated server never reads them and nothing is sent over the network for them):
  * {@code vfx.element.fire} = {@link Style#V2} (default) or {@link Style#V1} (exactly the old code for every shape, rule 2) and {@code vfx.element.fireReducedFlashes} (default false; true drops the hard
  * flash stars and radial rays to a soft fade and slows the flip-book to at most three changes a second).
  *
@@ -31,7 +31,7 @@ public final class FireV2 {
     }
 
     public static final Style DEFAULT_STYLE = Style.V2;
-    public static final String CONFIG_FILE = "nusmp/nusmp-fire-v2-client.toml";
+    public static final String CONFIG_FILE = "anime_multiverse/fire-v2-client.toml";
     /** The config path of the look: table {@code vfx.element}, key {@code fire}. */
     public static final String CONFIG_PATH = "vfx.element.fire";
     /** The config path of the photosensitivity option: table {@code vfx.element}, key {@code fireReducedFlashes}. */

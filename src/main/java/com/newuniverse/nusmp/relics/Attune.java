@@ -38,9 +38,9 @@ public final class Attune {
         return n;
     }
 
-    /** Binds the stack to the player if they have room; false when three are already attuned. */
+    /** Binds the stack to the player if they have room; false when the limit is already reached. */
     public static boolean bind(ServerPlayer p, ItemStack stack) {
-        if (!AttuneRules.canAttune(carried(p, stack))) return false;
+        if (!AttuneRules.canAttune(carried(p, stack), RelicPowerConfig.maxAttuned())) return false;
         stack.set(RelicComponents2.ATTUNED.get(), p.getUUID());
         bindPartner(p, stack, p.getUUID());
         com.newuniverse.nusmp.quests.QuestHooks.relicEquipped(p, stack);

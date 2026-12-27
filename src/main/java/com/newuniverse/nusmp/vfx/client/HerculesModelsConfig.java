@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 3.20.0: {@code visual.herculesModels} in {@code config/nusmp/nusmp-hercules-client.toml} (a CLIENT config: it only changes how things look). On (the default): the Hercules ultimate draws its real 3D models (the Titan's hand
+ * 3.20.0: {@code visual.herculesModels} in {@code config/anime_multiverse/hercules-client.toml} (a CLIENT config: it only changes how things look). On (the default): the Hercules ultimate draws its real 3D models (the Titan's hand
  * and the fist, the hurled boulder, the rock chunks, the laurel crown and ring). Off: exactly what 3.19.0 drew (the flat sprites). The value is mirrored into the pure {@link HerculesModels} switch when the file
  * loads or reloads, the same way {@link FlatPropsConfig} does; the dedicated server never registers this config.
  */
@@ -29,7 +29,7 @@ public final class HerculesModelsConfig {
 
     /** Client side only: registers the file and keeps the pure switch in step with it. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-hercules-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/hercules-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }

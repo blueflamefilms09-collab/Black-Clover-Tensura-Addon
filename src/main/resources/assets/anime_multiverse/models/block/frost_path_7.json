@@ -1,0 +1,71 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:translucent",
+ "textures": {
+  "particle": "anime_multiverse:block/frost_path",
+  "ice": "anime_multiverse:block/frost_path"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#ice",
+     "uv": [
+      0,
+      2,
+      16,
+      16
+     ],
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#ice",
+     "uv": [
+      0,
+      2,
+      16,
+      16
+     ],
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#ice",
+     "uv": [
+      0,
+      2,
+      16,
+      16
+     ],
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#ice",
+     "uv": [
+      0,
+      2,
+      16,
+      16
+     ],
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#ice"
+    },
+    "down": {
+     "texture": "#ice",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}
