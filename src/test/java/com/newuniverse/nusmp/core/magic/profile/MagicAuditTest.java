@@ -61,11 +61,11 @@ class MagicAuditTest {
 
     @Test
     void aCompleteWorldIsClean() {
-        MagicAudit.Report r = MagicAudit.run(restrictedToo("FLAME", "WATER"), complete("FLAME", "WATER", "ANTI_MAGIC", "KOTODAMA", "DEMON_BEAST", "CURSE",
-                "DEMON_FIRE", "DEMON_ICE", "DEMON_LIGHT", "DEMON_WATER"), 10);
+        List<MagicProfile> all = restrictedToo("FLAME", "WATER");
+        MagicAudit.Report r = MagicAudit.run(all, complete(all.stream().map(MagicProfile::id).toArray(String[]::new)), all.size());
         assertTrue(r.clean(), r.lines().toString());
         assertEquals(0, r.warnings(), r.lines().toString());
-        assertEquals(10, r.checked());
+        assertEquals(all.size(), r.checked());
     }
 
     @Test
