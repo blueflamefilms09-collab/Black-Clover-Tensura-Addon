@@ -42,9 +42,9 @@ final class PartyShots {
     static int next(Minecraft mc, Player p) {
         if (casts == null) {
             casts = build();
-            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            mc.options.setCameraType(CameraType.FIRST_PERSON);   // the camera is a stand beside the player, see side()
             ClientShot.onServer(mc, p, sp -> {
-                for (String c : new String[]{"time set 13000", "weather clear", "effect give @s minecraft:resistance infinite 4", "effect give @s minecraft:night_vision infinite", "tp @s ~ ~ ~ 0 12"})
+                for (String c : new String[]{"time set 13000", "weather clear", "effect give @s minecraft:resistance infinite 4 true", "effect give @s minecraft:night_vision infinite 0 true", "tp @s ~ ~ ~ 0 12"})
                     sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), c);
             });
             return 40;
@@ -61,7 +61,9 @@ final class PartyShots {
                 run.performPrefixedCommand(cmd, "kill @e[type=item]");
                 run.performPrefixedCommand(cmd, "item replace entity @s weapon.mainhand with " + c.item());
                 run.performPrefixedCommand(cmd, "item replace entity @s weapon.offhand with minecraft:shield");
-                run.performPrefixedCommand(cmd, "execute at @s rotated ~ 0 run summon minecraft:husk ^ ^ ^5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"shot\"],attributes:[{id:\"minecraft:generic.max_health\",base:1000}],Health:1000f}");
+                run.performPrefixedCommand(cmd, "execute at @s rotated ~ 0 run summon minecraft:husk ^ ^ ^3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"shot\"],attributes:[{id:\"minecraft:generic.max_health\",base:1000}],Health:1000f}");
+                var max = sp.getAttribute(io.github.manasmods.tensura.registry.attribute.TensuraAttributes.MAX_MAGICULE);
+                if (max != null) max.setBaseValue(1_000_000);                                                  // a fresh player cannot afford the big moves
                 var e = TensuraStorages.getExistenceFrom(sp);
                 e.setMagicule(EnergyHelper.getMaxMagicule(sp));
                 e.markDirty();
@@ -75,12 +77,24 @@ final class PartyShots {
                 inst.markDirty();
                 ClientShot.say("party: " + c.name() + " " + c.skill().get().getModeId(inst, c.mode()) + (inst.onCoolDown(c.mode()) ? " CAST" : " DID NOT CAST"));
             });
+            side(mc, p);
             pressed = true;
             return 7;
         }
+        mc.gui.getChat().clearMessages(false);
         ClientShot.shot(mc, "party_" + c.name());
         pressed = false;
         i++;
         return 30;
+    }
+
+    /** Side view (the player faces +Z): from behind, the player's own body hides the target and the effects. */
+    private static void side(Minecraft mc, Player p) {
+        var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, p.getX() - 7, p.getY() + 0.4, p.getZ() + 2);
+        cam.setYRot(-90);
+        cam.yRotO = cam.yBodyRot = cam.yBodyRotO = cam.yHeadRotO = -90;
+        cam.setYHeadRot(-90);
+        cam.xo = cam.xOld = cam.getX(); cam.yo = cam.yOld = cam.getY(); cam.zo = cam.zOld = cam.getZ();
+        mc.setCameraEntity(cam);
     }
 }
