@@ -40,6 +40,8 @@ public final class VfxCommand {
             case TIME_ACCEL, THUNDER_GLOVES, THUNDER_BOOTS -> { VfxSpawn.sendFollowing(player.serverLevel(), shape, player, player.position().add(0, 1, 0), 0, 0, power); return 1; }
             case SLASH_BLADES -> { VfxSpawn.sendFollowing(player.serverLevel(), shape, player, player.position().add(0, 1, 0), 0xFF48FF7A, 0, power); return 1; }
             case SEAL_CHAINS -> { VfxSpawn.send(player.serverLevel(), shape, target.add(0, 0.9, 0), target, 0, 0, power); return 1; }      // Sealing Magic: on the spot you look at, as on a target there
+            case SEAL_STAR, SEAL_ORB, SEAL_BOX -> { VfxSpawn.send(player.serverLevel(), shape, target.add(0, 0.9, 0), target, com.newuniverse.nusmp.seal.SealColor.of(player).argb(), 0, 1.13f * power); return 1; }      // in the colour you picked (/sealcolor)
+            case SEAL_WARD -> { VfxSpawn.sendFollowing(player.serverLevel(), shape, player, player.position().add(0, 1, 0), com.newuniverse.nusmp.seal.SealColor.of(player).argb(), 0, 2.4f * power); return 1; }
             case SEAL_TRINITY -> { VfxSpawn.send(player.serverLevel(), shape, target.add(0, 0.9, 0), target, 0, 0, 1.13f * power); return 1; }
             case CHAIN_FX2, DARKFX_ZONE, LIGHTNINGFX_ZONE, CRYSTAL_FX2, MERCURY_FX2,
                  MEMORY_FX2, SOUL_FX2, SOUL_CORPSE_FX2, SONG_FX2, SOUND_FX2, TRANSMUTATION_FX2, MODIFICATION_FX2, MUD_FX2, NAIL_FX2, SHAKUDO_FX2, SCALE_FX2, SPIKE_FX2, GRAVITY_FX2, SLASH_FX2, SPATIAL_FX2,

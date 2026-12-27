@@ -23,8 +23,30 @@ class FlowSpellsTest {
             case ACCEL, ACCEL_LEFT, ACCEL_RIGHT -> new float[][]{{40, 1, 0}, {220, 1, 0}, {10, 1, 0}};
             case CHAINS -> new float[][]{{80, 1, 0}, {20, 0.8f, 0}, {160, 2.4f, 1}, {60, 2.4f, 0}, {100, 4.4f, 0}};
             case TRINITY -> new float[][]{{40, 1.13f, 0}, {40, 4, 0}};
+            case SEAL_STAR -> new float[][]{{40, 1.13f, 0}, {40, 1, 0}, {40, 4, 0}};
+            case SEAL_WARD -> new float[][]{{160, 2.4f, 0}, {40, 2.4f, 0}};
+            case SEAL_ORB, SEAL_BOX -> new float[][]{{100, 1, 0}, {20, 0.8f, 0}, {60, 4.4f, 0}};
             default -> new float[][]{{60, 1, 0}};
         };
+    }
+
+    /** The four colours of Sealing Magic: known again from the colour that is sent, the same shape in each, blue seals without a trace of gold and back to gold after them. */
+    @Test
+    void everySealComesInFourColours() {
+        MagicMesh m = new MagicMesh();
+        for (FlowSpells s : new FlowSpells[]{FlowSpells.CHAINS, FlowSpells.SEAL_STAR, FlowSpells.SEAL_WARD, FlowSpells.SEAL_ORB, FlowSpells.SEAL_BOX}) {
+            int[] faces = new int[4], sums = new int[4];
+            for (var tint : com.newuniverse.nusmp.seal.SealTint.values()) {
+                int k = tint.ordinal();
+                assertEquals(k, com.newuniverse.nusmp.seal.SealTint.of(tint.argb()));
+                m.begin(4.6f, 2.6f, 5.6f, 0.77f, 0, -0.63f, 0, 1, 0, 1, 1);
+                s.draw(m, 15, s == FlowSpells.SEAL_STAR ? 40 : 100, s == FlowSpells.SEAL_WARD ? 2.4f : 1, 0, k);
+                faces[k] = m.quads(); sums[k] = java.util.Arrays.hashCode(java.util.Arrays.copyOf(m.col, m.quads() * 4));
+                if (k == 1) for (int i = 0; i < m.quads() * 4; i++) assertTrue((m.col[i] & 255) + 24 >= (m.col[i] >> 16 & 255), s + ": gold in a blue seal, " + Integer.toHexString(m.col[i]));
+            }
+            for (int k = 1; k < 4; k++) { assertEquals(faces[0], faces[k], s + " in colour " + k); for (int j = 0; j < k; j++) assertTrue(sums[j] != sums[k], s + ": colours " + j + " and " + k + " are the same"); }
+        }
+        assertEquals(-1, com.newuniverse.nusmp.seal.SealTint.of(0xFFB0BEC5));
     }
 
     private static int most(FlowSpells s, float detail) {

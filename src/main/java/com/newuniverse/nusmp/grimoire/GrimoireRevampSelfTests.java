@@ -26,6 +26,24 @@ public final class GrimoireRevampSelfTests {
         SelfTests.register("magic.mixed_named", GrimoireRevampSelfTests::named);
         SelfTests.register("magic.mixed_solid", GrimoireRevampSelfTests::mixed);
         SelfTests.register("magic.crafted_spells", GrimoireRevampSelfTests::crafted);
+        SelfTests.register("magic.seal_colors", GrimoireRevampSelfTests::sealColors);
+    }
+
+    /** Sealing Magic: gold until a player picks another colour, each player their own, and the barrier is cast in every colour. */
+    private static SelfTests.Result sealColors(net.minecraft.server.MinecraftServer server) {
+        var p = SelfTests.standIn(server.overworld(), "seal_colors", 140.5, 200, 72.5);
+        var other = SelfTests.standIn(server.overworld(), "seal_colors_other", 144.5, 200, 72.5);
+        if (com.newuniverse.nusmp.seal.SealColor.of(p) != com.newuniverse.nusmp.seal.SealTint.GOLD) return SelfTests.Result.fail("not gold before a colour was picked");
+        var book = com.newuniverse.nusmp.skill.NUSkills.BOOK_SEALING.get();
+        var inst = book.createDefaultInstance();
+        for (var t : com.newuniverse.nusmp.seal.SealTint.values()) {
+            com.newuniverse.nusmp.seal.SealColor.set(p, t);
+            if (com.newuniverse.nusmp.seal.SealColor.of(p) != t) return SelfTests.Result.fail(t + " was not kept");
+            for (int m = 0; m < book.pages().size(); m++) if (book.page(m).id().equals("seal_barrier") && !book.page(m).cast().cast(book, inst, p, m)) return SelfTests.Result.fail("the barrier was not cast in " + t);
+        }
+        if (com.newuniverse.nusmp.seal.SealColor.of(other) != com.newuniverse.nusmp.seal.SealTint.GOLD) return SelfTests.Result.fail("one player's colour reached another");
+        com.newuniverse.nusmp.seal.SealColor.set(p, com.newuniverse.nusmp.seal.SealTint.GOLD);
+        return SelfTests.Result.ok("four colours kept per player, the barrier cast in each");
     }
 
     /** The four crafted Reinforcement spells (last in every book, shown only to a player who wrote them, castable, craftable), and the books of the removed magics: gone, their owners get the next magic. */

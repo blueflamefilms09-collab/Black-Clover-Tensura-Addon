@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.flow;
 
+import com.newuniverse.nusmp.seal.SealTint;
 import com.newuniverse.nusmp.vfx.MixParts;
 import com.newuniverse.nusmp.vfx.SolidSpells;
 import com.newuniverse.nusmp.vfx.VfxPayload;
@@ -26,8 +27,8 @@ public final class FlowDraw {
     private FlowDraw() {}
 
     public static final int CAP = MagicMesh.MAX_QUADS * 4;
-    /** The yellow of the Time grimoire and the gold of the Sealing one: their spells. The chains and clocks of other skills, in other colours, keep their look. */
-    private static final int TIME_BOOK = 0xF5D76E, SEAL_BOOK = 0xE8C26A, SLASH_BOOK = 0x48FF7A;
+    /** The yellow of the Time grimoire: its spells; Sealing Magic comes in the colours of SealTint. The chains and clocks of other skills, in other colours, keep their look. */
+    private static final int TIME_BOOK = 0xF5D76E, SLASH_BOOK = 0x48FF7A;
 
     private static final MagicMesh MESH = new MagicMesh();
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f();
@@ -39,7 +40,7 @@ public final class FlowDraw {
 
     /** The shapes that have a flowing look. */
     public static boolean has(VfxShape s) {
-        return switch (s) { case TIME_STASIS, TIME_CLOCK, TIME_REWIND, TIME_ACCEL, SEAL_CHAINS, SEAL_TRINITY, MIX_NOVA, SLASH_BLADES, THUNDER_GLOVES, THUNDER_BOOTS -> SolidSpells.flowing(); default -> FlowTrios.of(s) >= 0 && SolidSpells.flowing(); };
+        return switch (s) { case TIME_STASIS, TIME_CLOCK, TIME_REWIND, TIME_ACCEL, SEAL_CHAINS, SEAL_TRINITY, MIX_NOVA, SLASH_BLADES, THUNDER_GLOVES, THUNDER_BOOTS, SEAL_STAR, SEAL_WARD, SEAL_ORB, SEAL_BOX -> SolidSpells.flowing(); default -> FlowTrios.of(s) >= 0 && SolidSpells.flowing(); };
     }
 
     /** Is this effect drawn here? */
@@ -49,11 +50,12 @@ public final class FlowDraw {
         if (inst.shape == VfxShape.THUNDER_GLOVES || inst.shape == VfxShape.THUNDER_BOOTS) return inst.payload.followEntity() >= 0;
         if (inst.shape == VfxShape.SLASH_BLADES) return inst.payload.followEntity() >= 0 && (inst.color & 0xFFFFFF) == SLASH_BOOK;     // relics and bosses borrow the shape in other colours
         if (inst.shape == VfxShape.TIME_STASIS && inst.duration < 10) return false;     // the quick trail of small balls behind Lucius: over before the glass could close
+        if (inst.shape.ordinal() >= VfxShape.SEAL_STAR.ordinal() && inst.shape.ordinal() <= VfxShape.SEAL_BOX.ordinal()) return true;      // cast from a merged book, in a colour of its own: gold
         int trio = FlowTrios.of(inst.shape);
         if (trio >= 0 && trio % 3 == FlowTrios.CAST && inst.duration > 60 && !FlowTrios.stays(trio, inst.duration)) return false;      // Herd of Red Beasts: a bolt that stands for five seconds is no bolt
         if (trio >= 0) return FlowTrios.takes(trio, inst.payload.color(), inst.payload.followEntity() >= 0);
         int c = inst.color & 0xFFFFFF;
-        return inst.payload.color() == 0 || c == (inst.shape.name().startsWith("SEAL") ? SEAL_BOOK : TIME_BOOK);
+        return inst.payload.color() == 0 || (inst.shape.name().startsWith("SEAL") ? SealTint.of(c) >= 0 : c == TIME_BOOK);
     }
 
     /** The mixed spell an area effect stands for, or null. */
@@ -93,19 +95,24 @@ public final class FlowDraw {
             case SLASH_BLADES, THUNDER_GLOVES, THUNDER_BOOTS -> { TimeArms.render(inst, ctx, buf, t); return true; }
             case SEAL_CHAINS -> { spell = FlowSpells.CHAINS; high = inst.payload.followEntity() >= 0 ? 1 : 0; }      // the one that follows is the barrier
             case SEAL_TRINITY -> spell = FlowSpells.TRINITY;
+            case SEAL_STAR -> spell = FlowSpells.SEAL_STAR;
+            case SEAL_WARD -> spell = FlowSpells.SEAL_WARD;
+            case SEAL_ORB -> spell = FlowSpells.SEAL_ORB;
+            case SEAL_BOX -> spell = FlowSpells.SEAL_BOX;
             default -> { spell = mixed(inst.payload); at = a; }
         }
         AT.translation((float) (at.x - ctx.camPos.x), (float) (at.y - ctx.camPos.y), (float) (at.z - ctx.camPos.z)).scale(spell.scale(inst.power));
-        draw(spell, AT, ctx, buf, t, inst.duration, size, high, FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f);
+        draw(spell, AT, ctx, buf, t, inst.duration, size, high, FollowerFxLayer.ownEyes(inst) && spell != FlowSpells.SEAL_WARD ? 0.35f : 1f, Math.max(0, SealTint.of(inst.payload.color())));      // the barrier opens up by itself for the one inside
         return true;
     }
 
     /** One spell in the frame {@code at} (from its own space to the camera's place in the world). */
-    static void draw(FlowSpells spell, Matrix4f at, VfxRenderContext ctx, VfxVertexBuffer buf, float t, float dur, float size, float high, float fade) {
+    static void draw(FlowSpells spell, Matrix4f at, VfxRenderContext ctx, VfxVertexBuffer buf, float t, float dur, float size, float high, float fade) { draw(spell, at, ctx, buf, t, dur, size, high, fade, 0); }
+    private static void draw(FlowSpells spell, Matrix4f at, VfxRenderContext ctx, VfxVertexBuffer buf, float t, float dur, float size, float high, float fade, int tint) {
         int nth = nth(spell.ordinal());
         double far = Math.sqrt(at.m30() * at.m30() + at.m31() * at.m31() + at.m32() * at.m32()) - 4 * size;
         begin(at, ctx, fade, ctx.detail * (nth == 0 ? 1f : nth < 3 ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.5f : 0.25f));
-        spell.draw(MESH, t, dur, size, high);
+        spell.draw(MESH, t, dur, size, high, tint);
         put(at, buf);
     }
 

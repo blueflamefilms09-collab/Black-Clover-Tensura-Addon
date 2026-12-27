@@ -562,14 +562,17 @@ Built after those pictures (WAITING for the owner's yes, not in the mod):
 - **Admin**: `/anime_multiverse vfx slash_blades | thunder_gloves | thunder_boots` puts them on without a spell.
 - Models made in Blender: all three (`tools/blender/magic_wear.py`).
 
-## Slice 40: sealing redraw, DRAFT, waiting for the owner's yes (owner, 2026-12-27; paused and started again the same day)
-NOT in the mod. Files: `drafts/sealing/` (SealBoxes = the effects, SealFlow.patch = the lock takes colours, the rest = picture tool), pictures `previews/slice40_sealing_colours.jpg`, `slice40_sealing_steps.jpg`, film `slice40_sealing.mp4`.
-- Owner's wish: seals are orbs or boxes, not only chains. Sealing Chains keeps its chains. Trinity Seal = three overlapping boxes, a cool shape, crushed until it vanishes. Sealing Barrier = golden orb like the time bubble with chains wrapped round it. Colours for Sealing Magic only: gold, blue, blue + gold, blue + silver, if possible chosen by the player.
-- Drawn, most faces at once: `trinity` 505, `ward` = barrier 2387 (2280 seen from inside), `one` = one box for Grand Seal / Forbidden Seal Art 200, `orb` for Seal 1116, each in the four colours.
-- To build it: new shapes after THUNDER_BOOTS, setting `visual.flowingMagic` off = old look; relics, bosses, whips and kits that send SEAL_CHAINS / SEAL_TRINITY keep theirs.
-- Asked: do they go in, and which colour rule.
+## Slice 40: Sealing Magic closes things in, in the colour each player picks (owner's yes 2026-12-27: "Yes, players pick colour")
+Pictures: `previews/slice40_sealing_colours.jpg`, `slice40_sealing_steps.jpg`, film `slice40_sealing.mp4`.
+- REPLACED (visual.flowingMagic off = the older look): Trinity Seal = three overlapping boxes, locked into a star, crushed to a point at the blow (SEAL_STAR); Sealing Barrier = an orb like the time bubble with three chains and locks round it, thin from inside (SEAL_WARD); Seal = an orb with three bands of script (SEAL_ORB); Grand Seal and Forbidden Seal Art = one clear box (SEAL_BOX). The four shapes stand after THUNDER_BOOTS. Drawn by `flow/SealBoxes`.
+- NEW: `/sealcolor` for every player: gold (as before), blue, blue_gold, blue_silver; without a word it lists the four to click, and the first seal a player casts tells them once. Kept by the server with the player, through death (`seal/SealColor`, `seal/SealTint`); everybody sees the colour of the one who casts. It colours the whole Sealing book: the four above, Sealing Chains, the circle of the cast, the pages of the fifteen. Books merged with Sealing wear it on the spells above.
+- KEPT: Sealing Chains keeps its chains; Secre's own spells keep their blue, Sigil Combo its rolled colours; relics, bosses, whips and kits that send SEAL_CHAINS / SEAL_TRINITY in other colours keep their look; every number (damage, time, reach) is untouched.
+- Cost: as many effects sent as before (one per target, or one for the barrier), nothing per tick. Most faces: star 521, barrier 2280, orb 1314, box 304; a third or fifth of it from the second on in a frame, far away less.
+- Admin: `/anime_multiverse vfx seal_star | seal_ward | seal_orb | seal_box` (in your own colour), `/anime_multiverse grimoire sealcolor <player> <color>`, `/anime_multiverse grimoire show <player> sealing <page>`.
+- Tests: FlowSpellsTest (limits, four colours), KiBlastMathTest (order), self-test `magic.seal_colors`; scenes in `[shot-flow]`: crush, orb, box, ward, ward_out, ward_front, blue_*, bluegold_*, silver_*.
 
 ## Slice 41: no cloth shows through the gloves and boots (fix)
 Seen in the game pictures of slice 39: the cuff of a sleeve came through the glove at the wrist, the sole of the shoe through the boot when a leg swings back (the boot had no sole under the heel).
 - FIXED: `MagicWear.fit` wears the glove 13% and the boot shaft 16% wider up to its narrow part (claws and toe keep their size), the sole lies under the shoe; the boot has a sole face (`tools/blender/magic_wear.py`, `thunder_boot.txt`). Cost: 1 face more per boot, worked out once when the model is read.
+- FIXED (owner: "the claws aren't facing inwards like they should be in first person"): in your own view the gloves are turned half round (`TimeArms.hand`), palms and claws towards each other, thumbs up; before / after `previews/slice41_claws_first_person.jpg`. Seen by others: unchanged.
 - KEPT: size of claws, toes and flares, colours, timing. Test: `FlowSpellsTest.noClothShowsThroughGlovesAndBoots`.

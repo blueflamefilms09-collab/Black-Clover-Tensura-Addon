@@ -171,6 +171,7 @@ public final class TimeArms {
         float ox = part.xRot, oy = part.yRot, oz = part.zRot;
         part.xRot = part.yRot = part.zRot = 0;
         limb(pose, part, right ? -1 : 1, kind, null, ARM);                              // no armour is drawn on your own hand
+        if (kind == GLOVES) ARM.rotateY(Mth.PI);                                         // before your own eyes the front of the arm points at the other arm: palms and claws face each other, thumbs up
         part.xRot = ox; part.yRot = oy; part.zRot = oz;
         if (gear) {                                                                     // what turns to the eye needs to know where it is: the picture of the hand is drawn from 0,0,0
             ARM.invertAffine(BACK).getTranslation(EYE);
