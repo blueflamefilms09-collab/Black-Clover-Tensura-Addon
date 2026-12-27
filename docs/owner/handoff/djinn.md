@@ -217,3 +217,6 @@ The owner said yes to "Film and previews". **Nothing here is in the mod or in a 
 - Done: the 36 little summons, the 36 player weapons and the staffs' turning parts; main 7.64.0 merged in, the old weapon looks moved to `src/classic`; the Blender armours of Amon, Focalor, Zagan and Zepar wired in.
 - Half done: the real-game picture run of the four armours was stopped for the pause. Seen: Amon, Focalor and Zagan from the front, from behind and in the acts (`docs/previews/djinn_armour/in_game_amon_focalor_zagan.jpg`). NOT seen: Zepar in the game, the flights with the new sets, the light version from far away, the set on a boss; no frame time measured.
 - Next step: run the scene for `CLIENTSHOT_DJINNS=zepar,amon,focalor,zagan` (it ends with the flights, `system_djinn_far_*` and the frame-time part), look at it, then Baal's own Blender armour (preview shown, no answer yet) and the other 31 armours in batches, previews first.
+
+## 2026-12-27: the four sets seen in the game (main chat, 7.66.0)
+- `[shot-djinn]` on the merged code: Zepar, the flights, first person and the light far version of all four look right (`docs/previews/djinn_armour/in_game_four_sets_7_66.jpg`). Mean frame 9.5 to 9.9 ms in the first two steps of the speed part, 11.5 to 12.9 in the third, 13.6 to 17.6 in the fourth. Still not seen: a set on a boss.
