@@ -21,7 +21,7 @@ final class HallModel {
     enum Word {
         TITLE("Veldanava"), DIFFICULTY("Your difficulty"), CHOOSE("Choose 1 skill"), MORE("%s choices left"), GREAT("Great fight!"), TAKE("Take it"), YOURS("%s is yours"), ASK("Look at the skills, then choose one."), LATER("Esc: choose later"), REFUSED("You cannot hold this skill yet. You need more magicules."),
         CHOOSE_GRIMOIRE("Choose 1 grimoire"), CHOOSE_RELIC("Choose 1 relic"), ASK_GRIMOIRE("Look at the grimoires, then choose one."), ASK_RELIC("Look at the relics, then choose one. Your team takes only one."), NO_GRIMOIRE("This grimoire does not answer you. Choose another one."), NO_RELIC("You cannot take this relic now."), KINGDOM("Its kingdom"), ROAD("The next ten floors"),
-        NORMAL("Normal"), TRIAL("Trial"), PURGATORY("Purgatory"), ABYSS("Abyss"), HELL("Hell");
+        NORMAL("Normal"), TRIAL("Trial"), PURGATORY("Extra"), ABYSS("Abyss"), HELL("Hell / Heaven");
         final String english;
         Word(String english) { this.english = english; }
         String key() { return "anime_multiverse.veldanava." + name().toLowerCase(Locale.ROOT); }

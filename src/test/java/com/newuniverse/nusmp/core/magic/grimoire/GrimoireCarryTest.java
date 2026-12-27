@@ -112,10 +112,9 @@ class GrimoireCarryTest {
         assertEquals(SpellArchetype.DEBUFF, SpellArchetype.archetypeOf(ult));
         assertTrue(SpellArchetype.isUltimate(ult));
         assertFalse(SpellArchetype.isUltimate(SpellArchetype.packSeed(12, SpellArchetype.DEBUFF)));
-        // every magic has all three icons on disk
+        // every magic has all three icons on disk (the four removed ones have none any more)
         String[] magics = {"flame", "explosion", "magma", "water", "ice", "mercury", "mist", "wind", "star", "storm", "earth", "plant", "sand",
-                "light", "lightning", "sword", "dark", "shadow", "poison", "spatial", "mirror", "gravity", "time", "sealing", "reinforcement",
-                "beast", "bone", "blood", "creation", "copy", "illusion", "dream", "anti_magic", "steel", "thread",
+                "light", "lightning", "sword", "dark", "shadow", "poison", "spatial", "mirror", "gravity", "time", "sealing",                 "beast", "bone", "blood", "creation", "copy", "illusion", "dream", "anti_magic", "steel", "thread",
                 "transmutation", "ash", "cotton", "recombination", "painting", "world_tree", "dice", "slash", "compass", "kotodama", "game",
                 "demon_beast", "body", "eye", "eyeball", "curse", "curse_warding", "demon_fire", "demon_ice", "demon_light", "demon_water", "barrier", "key", "chain", "butoh", "briar", "cherry_blossom", "fungus", "food", "crystal", "corundum", "bronze", "copper", "iron", "black_oil", "gel", "glass", "bubble", "ice_wedge", "legion"};
         for (String m : magics) {
@@ -162,5 +161,15 @@ class GrimoireCarryTest {
         assertTrue(GrimoireCarry.READ.up() < 1.4f && GrimoireCarry.READ.scale() < GrimoireCarry.HAND.scale());
         assertEquals(GrimoireCarry.HIP, GrimoireCarry.trip(true, 0f, GrimoireCarry.HIP, GrimoireCarry.READ));
         assertEquals(GrimoireCarry.READ.up(), GrimoireCarry.trip(true, GrimoireCarry.TRAVEL_TICKS, GrimoireCarry.HIP, GrimoireCarry.READ).up(), 1e-4);
+    }
+
+    @Test
+    void theKeysMoveTheOpenBookInsideTheirLimitsAndNeverStick() {
+        assertTrue(GrimoireCarry.nudge(1f, 1) > 1f && GrimoireCarry.nudge(1f, -1) < 1f);
+        float d = GrimoireCarry.NEAREST;
+        for (int i = 0; i < 60; i++) d = GrimoireCarry.nudge(d, 1);
+        assertEquals(GrimoireCarry.FURTHEST, d, "all the way out within three seconds");
+        for (int i = 0; i < 60; i++) d = GrimoireCarry.nudge(d, -1);
+        assertEquals(GrimoireCarry.NEAREST, d, "and all the way back in");
     }
 }

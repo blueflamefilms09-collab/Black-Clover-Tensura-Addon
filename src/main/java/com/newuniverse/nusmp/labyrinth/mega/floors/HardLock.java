@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.labyrinth.mega.floors;
 
+import com.newuniverse.nusmp.labyrinth.mega.OneRoad;
 import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.labyrinth.gate.LabyrinthTravel;
 import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
@@ -37,6 +38,7 @@ public final class HardLock {
         if (p == null || p.isSpectator()) return false;
         ServerLevel level = p.serverLevel();
         if (!MegaDungeon.in(level)) return false;
+        if (OneRoad.on()) return MegaDungeon.polarityAt(level, p.blockPosition()) == Polarity.ABYSSAL && !LockPolicy.allows(p, Polarity.ABYSSAL);
         PlayerDungeonAlignment a = AlignmentAttachments.get(p);
         if (!a.locked()) return false;
         if (!FloorsConfig.get(FloorsConfig.HARD_LOCK) || !FloorsConfig.get(FloorsConfig.LOCK_ENABLED)) return false;
@@ -54,7 +56,8 @@ public final class HardLock {
             if (last != null && now >= last && now - last < COOLDOWN) return false;
             LAST.put(p.getUUID(), now);
             Polarity here = MegaDungeon.polarityAt(p.level(), p.blockPosition());
-            if (FloorsText.real(p)) {
+            if (OneRoad.on()) new LockPolicy().mayEnter(p, here);                       // says that the roads are one now
+            else if (FloorsText.real(p)) {
                 p.sendSystemMessage(FloorsText.text("cast_out", "You stand on the %s, but you are bound to the %s. The dungeon casts you out.", FloorsText.road(here), FloorsText.road(AlignmentAttachments.get(p).chosen()))
                         .withStyle(ChatFormatting.DARK_PURPLE));
             }

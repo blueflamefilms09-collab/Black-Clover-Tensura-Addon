@@ -125,7 +125,8 @@ public final class SystemSync {
         boolean inMega = MegaDungeon.in(level);
         int floor = inMega ? SystemQuests.currentFloor(level, p) : 0;
         if (inMega && floor == 0) floor = SystemQuests.lastFloor(p);
-        Polarity polarity = Polarity.ofFloor(floor);
+        Polarity polarity = inMega ? MegaDungeon.familyAt(level, p.blockPosition()) : null;
+        if (polarity == null) polarity = Polarity.ofFloor(floor);
         boolean active = SystemConfig.enabled() && inMega && floor != 0 && SystemQuests.covers(floor);
         if (!active) return SystemNet.Sync.hidden();
         SystemState st = SystemQuests.state(p);

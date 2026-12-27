@@ -51,9 +51,9 @@
         0.45
       ],
       "scale": [
-        0.675,
-        0.675,
-        0.675
+        0.56,
+        0.56,
+        0.56
       ]
     },
     "firstperson_lefthand": {
@@ -68,9 +68,9 @@
         0.45
       ],
       "scale": [
-        0.675,
-        0.675,
-        0.675
+        0.56,
+        0.56,
+        0.56
       ]
     },
     "ground": {
@@ -144,7 +144,7 @@
   },
   "nusmp_display_preset": {
     "length_blocks": 1.765,
-    "scale": 0.675,
+    "scale": 0.56,
     "rule": "tools/relics/display_presets.py"
   }
 }

@@ -21,11 +21,11 @@ public final class WikiBooks {
     private WikiBooks() {}
 
     private static final Set<MagicType> NEW_ATTRIBUTES = EnumSet.of(
-            MagicType.AIR, MagicType.HAIR, MagicType.MEMORY, MagicType.MINERAL, MagicType.MODIFICATION, MagicType.MUCUS,
+            MagicType.AIR, MagicType.MEMORY, MagicType.MINERAL, MagicType.MODIFICATION, MagicType.MUCUS,
             MagicType.MUD, MagicType.NAIL, MagicType.PERMEATION, MagicType.POISON_PLANT, MagicType.RED_OCHRE, MagicType.ROCK,
-            MagicType.SANDSTONE, MagicType.SCALE, MagicType.SHAKUDO, MagicType.SKIN, MagicType.SMOKE, MagicType.SNOW,
+            MagicType.SANDSTONE, MagicType.SCALE, MagicType.SHAKUDO, MagicType.SMOKE, MagicType.SNOW,
             MagicType.SONG, MagicType.SOUL_CORPSE, MagicType.SOUL, MagicType.SOUND, MagicType.SPIKE, MagicType.SWITCHING,
-            MagicType.TONGUE, MagicType.TREE, MagicType.STONE, MagicType.VINE, MagicType.VORTEX, MagicType.WING);
+            MagicType.TREE, MagicType.STONE, MagicType.VINE, MagicType.VORTEX, MagicType.WING);
 
     public static Set<MagicType> newAttributes() { return NEW_ATTRIBUTES; }
     public static boolean isNewAttribute(MagicType magic) { return NEW_ATTRIBUTES.contains(magic); }
@@ -57,7 +57,6 @@ public final class WikiBooks {
     public static int color(MagicType magic) {
         return switch (magic) {
             case AIR -> 0xFF9FE8FF;
-            case HAIR -> 0xFFFF6E9A;
             case MEMORY -> 0xFFBCA8FF;
             case MINERAL -> 0xFF78A8C8;
             case MODIFICATION -> 0xFFFF9B58;
@@ -71,7 +70,6 @@ public final class WikiBooks {
             case SANDSTONE -> 0xFFD5A76C;
             case SCALE -> 0xFF63BDB5;
             case SHAKUDO -> 0xFF6E4946;
-            case SKIN -> 0xFFE1A995;
             case SMOKE -> 0xFF82788F;
             case SNOW -> 0xFFE7F7FF;
             case SONG -> 0xFFFFB4E8;
@@ -80,7 +78,6 @@ public final class WikiBooks {
             case SOUND -> 0xFF70C8F0;
             case SPIKE -> 0xFF9BA8B9;
             case SWITCHING -> 0xFFFFD260;
-            case TONGUE -> 0xFFE66C70;
             case TREE -> 0xFF477D39;
             case STONE -> 0xFF8F8C86;
             case VINE -> 0xFF6DB743;

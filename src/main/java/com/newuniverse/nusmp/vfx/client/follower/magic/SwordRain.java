@@ -6,11 +6,11 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /**
  * Sword Rain: a royal seal is written into the sky and his crown stands up out of it in lines of light. Twelve small seals open round it and a throne sword slides out of each, one by one; in three beats they shoot down,
- * then the crown itself comes down over them and bursts into a ring of lilies. The swords are solid (docs/owner/art/follower_rework/v3/magic/solids/sovereign_sword_rain_solids.py works out the same places).
+ * then the crown itself comes down over them and bursts into a ring of lilies. The swords are the throne swords of {@link Props}; the baked file holds only the pose.
  */
 final class SwordRain {
     private static final int HOT = 0xFFFFF0E4, PALE = 0xFFFFDFA6, GOLD = 0xFFFFB648, AMBER = 0xFFE07A22, VEIN = 0xFFFF1C26, BLOOD = 0xFFC80A18, WINE = 0xFF5E0A26, NIGHT = 0xFF14040C;
-    private static final float TAU = 6.2832f, R = 12, CZ = 13, HIGH = 10, SEAT = 3.75f, LEAN = 0.36f, FALL = 60, HIT = 69;
+    private static final float TAU = 6.2832f, R = 12, CZ = 13, HIGH = 10, SEAT = 3.75f, LEAN = 0.36f, FALL = 60, HIT = 69, SUNK = 1.05f;
     /** Parts of the crown picture: lilies over the band (point to foot), and the band of swords and thorns. */
     private static final float TIP = 0.008f, FOOT = 0.622f, TOP = 0.67f, LOW = 0.99f;
     /** Where the seal is now: its middle and the sine and cosine of its lean. Render thread only, set at the start of a frame. */
@@ -106,12 +106,25 @@ final class SwordRain {
     }
 
     // ------------------------------------------------------------------ the swords
+    /** The sword itself: it slides out of its seal as far as {@code out}, waits, draws back a little, shoots down along its line, stands in the ground, and burns away when the crown has landed. */
+    private static void blade(MagicMesh m, float t, int k) {
+        float born = 5 + 1.9f * k, off = off(k), u = clamp((t - 71 - k * 5 % 12 * 0.5f) / 10);
+        if (t <= born || u >= 1) return;
+        float ca = cos(angle(k)), sa = sin(angle(k)), x0 = ca * SEAT, y0 = HIGH - sin(LEAN) * sa * SEAT, z0 = CZ + cos(LEAN) * sa * SEAT, dx = ca * far(k) - x0, dy = -y0, dz = CZ + sa * far(k) - z0, l = (float) Math.sqrt(dx * dx + dy * dy + dz * dz), f = clamp((t - off) / 9), long_ = k % 4 == 0 ? 5.2f : 4.6f;
+        dx /= l; dy /= l; dz /= l; f *= f;
+        float wait = long_ * (0.70f * ease((t - born) / 8) - 0.10f * ease((t - off + 5) / 4)), tip = mix(wait, l + SUNK, f), sx = -sa - dx * (-sa * dx + ca * dz), sy = -dy * (-sa * dx + ca * dz), sz = ca - dz * (-sa * dx + ca * dz), sl = (float) Math.sqrt(sx * sx + sy * sy + sz * sz);
+        m.hold(CZ);
+        Props.sword(m, t, k, x0 + dx * tip, y0 + dy * tip, z0 + dz * tip, -dx, -dy, -dz, sx / sl, sy / sl, sz / sl, long_, tip >= long_ ? 99 : tip, u);
+        m.hold(-1);
+    }
+
     /** When sword k leaves its seal; it lands nine ticks later. */
     private static float off(int k) { return 27 + (k % 3) * 9 + (k / 3) * 0.9f; }
     private static float angle(int k) { return 1.07f + k * 2.618f; }
     private static float far(int k) { return k % 2 == 1 ? 6.6f + (k * 5 % 12) * 0.24f : 1.5f + (k * 5 % 12) * 0.2f; }
 
     private static void sword(MagicMesh m, float t, int k) {
+        blade(m, t, k);
         float born = 3.5f + 1.9f * k, off = off(k), a = angle(k), ca = cos(a), sa = sin(a), s0 = sin(LEAN), c0 = cos(LEAN);
         float x0 = ca * SEAT, y0 = HIGH - s0 * sa * SEAT, z0 = CZ + c0 * sa * SEAT, x1 = ca * far(k), z1 = CZ + sa * far(k), dx = x1 - x0, dy = -y0, dz = z1 - z0, l = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
         dx /= l; dy /= l; dz /= l;

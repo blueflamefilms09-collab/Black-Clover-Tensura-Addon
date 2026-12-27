@@ -245,7 +245,6 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.ScaleLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.SpikeLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.NailLayer());
-        register(new com.newuniverse.nusmp.vfx.client.layer.HairLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.SongFxLayer());          // 1.93.0: the rebuilt Song, Sound, Soul, Soul Corpse and Memory effects (FX1 cast, FX2 zone, FX3 impact)
         register(new com.newuniverse.nusmp.vfx.client.layer.SoundFxLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.SoulFxLayer());
@@ -326,6 +325,9 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.OfaLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.HchhLayer());
+        // Sand, Mist, Magma, Explosion and Storm Magic: SAND_FX1 .. STORM_FX3, appended after SEAL_BOX; visual.flowingMagic = false plays the general shapes their books used before.
+        register(new com.newuniverse.nusmp.vfx.client.layer.ElementFlowLayer());
+        register(new com.newuniverse.nusmp.vfx.client.layer.AvatarFxLayer());
     }
 
     public void register(AbstractVfxLayer layer) { for (VfxShape s : layer.shapes()) layers.put(s, layer); }

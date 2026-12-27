@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.labyrinth.mega.travel;
 
+import com.newuniverse.nusmp.labyrinth.mega.OneRoad;
 import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.labyrinth.gate.LabyrinthTravel;
 import com.newuniverse.nusmp.labyrinth.mega.FloorMap;
@@ -183,8 +184,9 @@ public final class MegaTravel {
         int best = Math.max(0, t.getInt(landingKey(road)));
         if (t.contains(LANDING_KEY)) {
             Sector s = data.sector(t.getInt(LANDING_KEY));
-            if (s != null && s.polarity == road) best = Math.max(best, s.chainIndex);
+            if (s != null && (s.polarity == road || OneRoad.on())) best = Math.max(best, s.chainIndex);
         }
+        if (OneRoad.on()) best = Math.max(best, t.getInt(LANDING_ABYSSAL));             // what was climbed on the old second road counts on the one road
         return best;
     }
 
@@ -243,8 +245,9 @@ public final class MegaTravel {
 
     /** Called every server tick: releases the players whose sector 0 is ready, tells the others how far it is, drops the ones who left. */
     public static void tick(MinecraftServer server) {
-        if (WAITING.isEmpty()) return;
         int now = server.getTickCount();
+        if (now % CATCH_UP_EVERY == 0) catchUp(server);
+        if (WAITING.isEmpty()) return;
         if (now % CHECK_EVERY != 0) return;
         try {
             ServerLevel mega = MegaDungeon.level(server);
@@ -283,6 +286,32 @@ public final class MegaTravel {
         } catch (Throwable t) {
             LOG.error("[anime_multiverse] The Mega-Dungeon waiting list failed: {}", t.toString(), t);
             WAITING.clear();
+        }
+    }
+
+    /** Ticks between two looks at whether the one road is still shorter than somebody's old Abyssal depth. */
+    private static final int CATCH_UP_EVERY = 200;
+
+    /**
+     * Nobody loses depth when two roads become one: while a player is online whose old Abyssal depth lies beyond the end of the one road, the road grows by one floor per look, in the ordinary queue,
+     * up to the dungeon's cap. A world where nobody was on the Abyssal road never gets past the first line of the loop.
+     */
+    private static void catchUp(MinecraftServer server) {
+        if (!OneRoad.on() || !MegaConfig.get(MegaConfig.EXPANSION) || ExpansionQueue.get().progress() >= 0f) return;
+        try {
+            ServerLevel mega = MegaDungeon.level(server);
+            if (mega == null) return;
+            MegaData data = MegaData.get(server);
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                int old = p.getPersistentData().getInt(LANDING_ABYSSAL);
+                if (old <= 0) continue;
+                int party = PartyService.knownParty(p);
+                Sector tail = party < 0 ? null : data.chainTail(party, Polarity.HOLY);
+                if (tail == null || tail.chainIndex >= old || tail.nextId >= 0 || !SectorGenerator.playable(tail)) continue;
+                if (ExpansionQueue.get().tryNext(mega, tail) == null) return;
+            }
+        } catch (RuntimeException e) {
+            LOG.warn("[anime_multiverse] The one road could not catch up: {}", e.toString());
         }
     }
 

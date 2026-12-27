@@ -38,8 +38,6 @@ public final class ShakudoSelfTests {
                 List.of("spike_eruption", "spike_wall", "spike_urchin", "spike_armor", "spike_impaling_field")));
         SelfTests.register("magic.nail_rebuild", s -> check(s, MagicType.NAIL, PropKind.NAIL_1, PropKind.NAIL_2,
                 List.of("nail_barrage", "nail_driver", "nail_mail", "nail_pin", "nail_storm")));
-        SelfTests.register("magic.hair_rebuild", s -> check(s, MagicType.HAIR, PropKind.HAIR_1, PropKind.HAIR_2,
-                List.of("hair_lash", "hair_bind", "hair_cocoon", "hair_weave", "hair_mane")));
     }
 
     private static Result check(MinecraftServer server, MagicType m, PropKind k1, PropKind k2, List<String> added) {

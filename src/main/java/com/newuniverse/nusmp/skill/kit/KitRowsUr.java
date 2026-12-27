@@ -37,7 +37,7 @@ final class KitRowsUr {
         Row oath = unique("dawn_oath_of_first_light", "Oath of the First Light",
                 "A knight's oath sworn at sunrise. One toggle wakes eight passives together: Radiant Plate, Sunblood, Banner of Dawn, Holy Edge, Feathered Fall, Unbroken Vigil, Dawn Sense and Sunforged. "
                         + "Seven actives wait on the wheel: Sunlance Volley, Radiant Smite, Solar Flare, Rally of Dawn, Lightbringer's Verdict, Morning Star Dive and the domain Eternal Daybreak.",
-                List.of(p("dawn_radiant_plate", "Radiant Plate", "White-gold plate that turns blows aside: Damage Resistance.", PLATING, 1, 0),
+                List.of(p("dawn_radiant_plate", "Radiant Plate", "White-gold plate that turns blows aside: absorption hearts that grow back.", PLATING, 1, 0),
                         p("dawn_sunblood", "Sunblood", "The sun mends him: Regeneration.", REGENERATE, 0, 0),
                         p("dawn_banner_of_dawn", "Banner of Dawn", "Allies within eight blocks of him slowly regenerate.", AURA_ALLY_REGEN, 0, 8),
                         p("dawn_holy_edge", "Holy Edge", "His strikes carry the weight of the sun: Strength.", MIGHT, 0, 0),
@@ -61,7 +61,7 @@ final class KitRowsUr {
                                 .reach(0, 12).hurt(0.5, 8).foe(SLOW, 300, 1).own(STRENGTH, 300, 1).shape("DIVINE_PILLAR")));
         Row judgement = ultimate("dawn_dawnlight_judgement", "Dawnlight Judgement",
                 "The sun itself answers the knight. One toggle wakes two passives: Dawnlight Armour and Sunborne Heart. Three actives wait on the wheel: Judgement Beam, Sunrise Reckoning and Solar Crown.",
-                List.of(p("dawn_dawnlight_armour", "Dawnlight Armour", "The light hardens into a second skin: strong Damage Resistance.", PLATING, 2, 0),
+                List.of(p("dawn_dawnlight_armour", "Dawnlight Armour", "The light hardens into a second skin: many absorption hearts that grow back.", PLATING, 2, 0),
                         p("dawn_sunborne_heart", "Sunborne Heart", "A heart that burns like dawn: Regeneration II.", REGENERATE, 1, 0)),
                 List.of(a("dawn_judgement_beam", "Judgement Beam", "The greatsword raised, a beam of sunrise falls along a wide lane and burns everything in it.", LINE, 900, 4800)
                                 .reach(24, 3.5).hurt(4.5, 8).shove(0.8).foe(BLIND, 60, 0).shape("DIVINE_RAY"),
@@ -96,7 +96,7 @@ final class KitRowsUr {
                         p("ember_fire_feeds", "Fire Feeds", "Flame strengthens her: Resistance.", RESISTANCE, 0, 0),
                         p("ember_molten_mind", "Molten Mind", "A mind like a forge: she works faster (Haste).", QUICKHANDS, 0, 0),
                         p("ember_cinder_trail", "Cinder Trail", "She moves like a spark in the wind: Speed.", SWIFTNESS, 0, 0),
-                        p("ember_heat_haze", "Heat Haze", "The shimmering air turns blows aside: Damage Resistance.", PLATING, 0, 0),
+                        p("ember_heat_haze", "Heat Haze", "The shimmering air turns blows aside: absorption hearts that grow back.", PLATING, 0, 0),
                         p("ember_searing_gaze", "Searing Gaze", "Her gold eyes mark every foe within sixteen blocks.", AURA_GLOW, 0, 16)),
                 List.of(a("ember_pyre_lance", "Pyre Lance", "A beam of white-hot fire along a long line that ignites what it touches.", LINE, 220, 200)
                                 .reach(20, 0.9).hurt(2.0, 4).foe(BURN, 100, 0).shape("FIRE_SPIRAL"),
@@ -167,7 +167,7 @@ final class KitRowsUr {
                                 .reach(0, 12).hurt(0.4, 8).foe(SLOW, 300, 1).own(SPEED, 300, 2).shape("ICE_FX3")));
         Row maw = ultimate("winter_fimbulwinter_maw", "Fimbulwinter Maw",
                 "The winter that ends the world, in the shape of a wolf. One toggle wakes two passives: Fimbul Pelt and Maw's Hunger. Three actives wait on the wheel: Maw Bite, Eternal Frost and Winter's Judgement.",
-                List.of(p("winter_fimbul_pelt", "Fimbul Pelt", "A pelt of eternal frost: strong Damage Resistance.", PLATING, 2, 0),
+                List.of(p("winter_fimbul_pelt", "Fimbul Pelt", "A pelt of eternal frost: many absorption hearts that grow back.", PLATING, 2, 0),
                         p("winter_maws_hunger", "Maw's Hunger", "The great wolf feeds her strength back: Regeneration II.", REGENERATE, 1, 0)),
                 List.of(a("winter_maw_bite", "Maw Bite", "A giant spectral wolf head rises out of the snow at the target and bites down, freezing everything in it.", BURST, 950, 5000)
                                 .reach(18, 8).hurt(4.5, 8).foe(SLOW, 100, 4).shove(0.5).shape("ICE_FX3"),

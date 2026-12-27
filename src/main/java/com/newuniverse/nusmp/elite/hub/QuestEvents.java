@@ -45,9 +45,9 @@ public final class QuestEvents {
     /** Registers the dungeon's floor callbacks (mod init). */
     public static void registerFloorListener() {
         MegaDungeon.addFloorListener(new FloorListener() {
-            @Override public void onFloorEntered(ServerPlayer player, int floor, int previous) { QuestService.onFloorEntered(player, floor); }
+            @Override public void onFloorEntered(ServerPlayer player, int floor, int previous) { QuestService.onFloorEntered(player, MegaDungeon.familyFloor(player, floor)); }
 
-            @Override public void onFloorCleared(ServerPlayer player, int floor) { QuestService.onFloorCleared(player, floor); }
+            @Override public void onFloorCleared(ServerPlayer player, int floor) { QuestService.onFloorCleared(player, MegaDungeon.familyFloor(player, floor)); }
         });
     }
 
@@ -69,7 +69,7 @@ public final class QuestEvents {
     static KillFact factOf(ServerLevel level, LivingEntity dead) {
         if (dead instanceof FoundryMobEntity f) {
             if (f.isMinion()) return null;
-            int floor = f.floor() != 0 ? f.floor() : MegaDungeon.floorAt(level, dead.blockPosition());
+            int floor = f.floor() != 0 ? f.floor() : MegaDungeon.familyFloorAt(level, dead.blockPosition());
             return new KillFact(f.tier(), f.road().id(), f.faction(), true, false, floor);
         }
         LootRules.Kind kind = LootVictims.kindOf(dead);
@@ -78,9 +78,9 @@ public final class QuestEvents {
         int floor;
         if (boss) {
             LootVictims.Site site = LootVictims.guardianSite(level, dead);
-            floor = site == null ? MegaDungeon.floorAt(level, dead.blockPosition()) : site.floor();
+            floor = site == null ? MegaDungeon.familyFloorAt(level, dead.blockPosition()) : site.floor();
         } else {
-            floor = MegaDungeon.floorAt(level, dead.blockPosition());
+            floor = MegaDungeon.familyFloorAt(level, dead.blockPosition());
         }
         if (floor == 0) return null;
         return KillFact.onFloor(floor, FactionRegistry.factionOf(dead), false, boss || dead.getTags().contains(LabyrinthGuardianEntity.SECTOR_TAG));

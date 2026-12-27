@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.labyrinth.mega.floors;
 
+import com.newuniverse.nusmp.labyrinth.mega.OneRoad;
 import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.labyrinth.mega.AlignmentPolicy;
 import com.newuniverse.nusmp.labyrinth.mega.Polarity;
@@ -43,6 +44,7 @@ public final class LockPolicy implements AlignmentPolicy {
     /** Would the lock let this player take the road? No message, no sound, no state change: the question alone (the self-tests and the command use it). */
     public static boolean allows(ServerPlayer player, Polarity polarity) {
         if (player == null || polarity == null) return true;
+        if (OneRoad.on()) return polarity == Polarity.HOLY || player.isCreative();       // the second road is closed for good; a creative admin may still look at its old floors
         if (!FloorsConfig.get(FloorsConfig.LOCK_ENABLED)) return true;
         if (bypasses(player)) return true;
         PlayerDungeonAlignment a = AlignmentAttachments.get(player);
@@ -60,6 +62,10 @@ public final class LockPolicy implements AlignmentPolicy {
         if (last != null && now >= last && now - last < SPEAK_EVERY) return;
         SPOKEN.put(player.getUUID(), now);
         if (!FloorsText.real(player)) return;
+        if (OneRoad.on()) {
+            player.sendSystemMessage(FloorsText.text("one_road", "The two roads have become one, and your depth was kept. Enter the dungeon through any gate of the Sanctuary.").withStyle(ChatFormatting.DARK_PURPLE));
+            return;
+        }
         Polarity own = AlignmentAttachments.get(player).chosen();
         player.sendSystemMessage(FloorsText.text("refused", "The %s will not open for you: you are bound to the %s. The way back to Floor 0 is always open.", FloorsText.road(wanted), FloorsText.road(own))
                 .withStyle(ChatFormatting.DARK_PURPLE));

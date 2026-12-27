@@ -142,7 +142,7 @@ class UltimatePagesTest {
         int n = 0;
         while (m.find()) {
             String t = m.group(1);
-            if (built.contains(t) || t.equals("TIME")) continue;
+            if (built.contains(t) || t.equals("TIME") || com.newuniverse.nusmp.core.magic.profile.MagicKeys.isRemoved(t)) continue;
             assertTrue(audit.contains("| `" + t + "` |"), "the audit proposes no Ultimate for " + t);
             n++;
         }

@@ -178,6 +178,7 @@ public final class AvatarExtras {
         }
         o.projected.addAll(AvatarGrowth.lend(p, i, c));
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, AvatarPathService.look(p.getId(), i));
+        AvatarShow.project(p);
         o.projectedFrom.add(i.id.toString());
         AvatarRoster.get(p.server).setDirty();
         NusmpEvents.fire(p, "avatarpath.unlock", "projected");

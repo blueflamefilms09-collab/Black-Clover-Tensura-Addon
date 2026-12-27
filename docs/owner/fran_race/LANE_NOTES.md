@@ -113,9 +113,56 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
     lending added goes back (`AvatarGrowth.gained`, also used by the avatars' Power Lending); the test always lends Seeker, so it covers this every time. Checked on two servers with the same test: old code fails, new code passes. Skills a player
     already kept from before the fix are not taken away. Cost: two walks over the skill list per use of the power, nothing per tick.
   - **The server that never starts (`boot`, 6 runs): cause found, it is not the mod.** The game was never launched: Gradle was still downloading libraries and Maven Central answered "429 Too Many Requests". Proven for the last two runs; the four older
-    ones look the same. `smoke.yml` now uses Google's public copy of Maven Central (`tools/ci/central_mirror.gradle`) and saves its downloads per branch. `build.yml` and `clientshot.yml` still use Maven Central directly (`docs/labyrinth/mega_ci.md`).
+    ones look the same. `smoke.yml` now uses Google's public copy of Maven Central (`tools/ci/central_mirror.gradle`) and saves its downloads per branch. `build.yml` (jar and release) and `clientshot.yml` use the same copy (`docs/labyrinth/mega_ci.md`).
   - **Already fixed by the other lanes, none has come back since:** `avatarpath.load`, `tower.choice`, `magic.soul_corpse_cast` (a stand-in is born with a random amount of magicules, sometimes too few to learn the skill), `avatarpath.wear` "never arrived" /
     "landed only 1 block away" (slow land, open water), `enc.roll` (a squad may pass the encounter's budget), `lag-note`.
 - **Fixed, a check that always passed without testing (`skill.reset_guard`, the Reset Scroll protection):** the stand-in had too few magicules to learn the grimoire, so no scroll was ever tried; it also had no race, and Tensura's scroll leaves
   somebody without a race alone. Now it learns for free, is a Human, and every reset that runs also has to remove an ordinary Tensura skill (Strength), or the test fails. Result on a server: the grimoire is kept and switched off by all three resets;
   with the protection broken on purpose the test fails. Test code only: the protection itself was right and is unchanged.
+
+## Black Thunder Awakening, the new look (the owner said "Build this Awakening" after the film)
+- **NEW:** sound `black_cat.awaken` (5 s, made by `tools/fran_race/gen_awakening_sound.py`, nothing recorded or bought): storm, six strikes, the growl that swells, the roar, the pour. The world goes darker for everybody within 56 blocks
+  (full within 32) while the storm gathers, less at night. The cat's arms gather and are thrown open at the roar. Clips in the real client: `[clientshot] [shot-blackcat-film]`.
+- **REPLACED (look only):** `BLACK_THUNDER_BURST` and `BLACK_THUNDER_AURA`: `vfx/client/flow/ThunderAwakening` (sigil, strikes, twister, roar, pour, aura), `ThunderTiger` (the sculpted head), `ThunderFlow` (where it stands, room, light, arms, sound), on `MagicMesh`.
+  The server sends the burst for 80 ticks instead of 36 and fixes the place; damage, cost, cooldown and the length of the state are unchanged.
+- **KEPT:** the older look, with client setting `visual.flowingMagic` off; the server setting `awakeningCustomLook` off = Tensura's effects as before.
+- **How it behaves:** the tiger stays where it was called, its lightning runs after a cat that moves on; under a low ceiling all of it shrinks (down to 40%); in first person it plays a few blocks ahead, turned and bowed so that the face shows, nearer when a wall is close. The game's own clouds go dark too (`StormCloudMixin`, client).
+- **Cost, worst case:** server: one packet per awakening and one per second for the aura (as before), players within 96 blocks. Client: at most 2,411 faces for the first awakening of a frame, 1,539 each for the next two, 1,467 for each further one,
+  less from 32 and 56 blocks away, all inside the perf budget (`planCost`); aura 568 faces for the first four, less for the rest (292), 203 in your own eyes; four block looks once per awakening; one screen-wide quad while it is dark. Checked by `ThunderAwakeningTest`.
+- **Admin:** `/blackcat race @s 6` gives the skill, `/blackcat ready @s` ends its wait, `/skilltest` covers it; nothing new was needed.
+- Film from before it was built: `docs/owner/fran_race/awakening_film.mp4`; `tools/fran_race/awakening_film/` now runs the mod's own classes.
+- `4bc99a09f` (jar build and screenshot run take libraries from Google's copy) is still not merged into main.
+
+## Black Thunder Fang in its new look (owner's yes to the preview film `docs/owner/fran_race/fang_film.mp4`)
+- **NEW:** `vfx/client/flow/ThunderFang.java` (four long fangs in a jaw of storm, outlined by lightning, filled from the root; shut at tick 7.5, three beats, torn loose at 21, gone at 31; bite marks on chest and back until the foe can heal again). It follows the foe,
+  turns the marks with its body, fits its size (a spider to a giant) and goes out when the foe dies or turns invisible. The claw arm is thrown forward (seen by others and in third person). Sound `black_cat.fang` with subtitle (`tools/fran_race/gen_fang_sound.py`).
+  `StormFogMixin`: far clouds now go dark with the sky too (the game set the fog colour anew right before the clouds, so the awakening's first try did nothing). `ThunderFangTest`, recording token `[shot-blackcat-fang]`.
+- **REPLACED (look only):** `BLACK_THUNDER_FANG`. Damage 30 at the press, 5 s without healing and 12 s wait are unchanged; the jaws shut 0.35 s after the press on purpose.
+- **KEPT:** the older tiger head with `visual.flowingMagic` off; the borrowed slash with `awakeningCustomLook` off.
+- **Cost, worst case:** 2,176 faces for the first bite in a frame, 1,232 for the next two, 934 for the rest, 60 for the marks (400 vertices planned); one packet a bite, as before (it carries the foe's and the cat's id). No new server work. The light dims by at most 30 % for
+  1.5 s within 16 blocks.
+- **Admin:** nothing new needed: `/blackcat race <player> <rank>`, `/skilltest` for the waits.
+- **Not done:** the hand in first person does not strike; the sound was measured, not heard; two real players untested.
+
+## Blackbolt Step in its new look (owner's yes to the preview film `docs/owner/fran_race/step_film.mp4`)
+- **NEW:** `vfx/client/flow/ThunderStep.java`: a black cat shadow with gold eyes stays behind and falls apart, the bolt runs from paw print to paw print, every foe that was hit is clawed (the marks go with it and fit its size), a slide with three slashes at the end, the prints
+  cool until tick 26. The prints lie on the ground that is there (one block up or down); with none in reach it runs on air. In your own eyes lightning tears past and the slashes stand where you look, nearer when a wall is close. The cat has no body for its three ticks as lightning
+  (drawing only: it can be hit) and lands low with the right claw thrown. Sound `black_cat.step` with subtitle (`tools/fran_race/gen_step_sound.py`). `ThunderStepTest`, recording token `[shot-blackcat-step]`.
+- **REPLACED (look only):** `BLACK_THUNDER_STEP`. 8 blocks, 10 damage, 4 targets, 3 s wait are unchanged; the server still moves the cat and deals the blow at the press.
+- **KEPT:** the older bolt with `visual.flowingMagic` off; the borrowed spear with `awakeningCustomLook` off.
+- **Cost, worst case:** 2,388 faces for the first step in a frame, 1,485 for the next two, 1,359 for the rest, for 26 ticks; one packet a step, as before (it lasts 26 ticks instead of 12 and carries the cat's id). On each client that sees it: seven block looks and one search for
+  entities along the way, once a step. No new server work.
+- **Admin:** nothing new needed: `/blackcat race <player> <rank>`, `/skilltest` for the waits.
+- **Not done:** the hand in first person does not strike; the sound was measured, not heard; two real players untested.
+
+## The jumping lightning in its new look (owner's yes to the preview film `docs/owner/fran_race/pounce_film.mp4`)
+- **NEW:** `vfx/client/flow/ThunderPounce.java`: out of the foe that was hit a small panther of black lightning leaps to the next one, lands on it after 4 ticks and claws it, its trail burns off until tick 14. It goes to where that foe is by then, fits the space between them, and its marks fit the
+  foe. Storm Charge lets go with the same shape: a larger panther from the cat to the foe (in your own eyes from the lower right). `ThunderPounceTest`, recording token `[shot-blackcat-pounce]`.
+- **REPLACED (look only):** `BLACK_THUNDER_ARC`. The blow still lands at once; 6 damage to one foe within 3 blocks, 12 to three within 4 with the sword bond, and Storm Charge's damage are unchanged.
+- **KEPT:** the older bolt with `visual.flowingMagic` off; the borrowed arc with `awakeningCustomLook` off.
+- **Cost, worst case:** 434 faces for each of the first three pounces in a frame, 294 for the next five, 244 for the rest, for 14 ticks (planned 1,800 vertices, 900 past 32 blocks); one packet for each foe it jumps to, as before (at most 3, never more than 8). No new server work, no block looks.
+- **Admin:** nothing new needed: `/blackcat race <player> <rank>`, `/skilltest` for the waits.
+- **Not done:** it has no sound of its own; two real players untested.
+
+### Blackbolt Step, after the first real-game recording
+- **FIXED (your own view only):** the preview was drawn with a 44 degree view and the game's is about 90 to 100, so the three slashes came out at about a fifth of the approved size. They now stand nearer (1.5 blocks at most) and fill about a third of the view, as in the film. Gone from your own view: two columns of dark smoke and the ground ring, which only smeared the lower edge. Others still see the ring. Fewer faces than before, nothing else changed.

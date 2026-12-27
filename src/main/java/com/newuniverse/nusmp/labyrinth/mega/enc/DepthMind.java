@@ -39,18 +39,18 @@ final class DepthMind extends Goal {
     // memory
     private LivingEntity lastTarget;
     private Vec3 lastPos;
-    private long lastSeen = Long.MIN_VALUE;
+    private long lastSeen = DepthRules.NEVER;
     // alert
-    private long alertedAt = Long.MIN_VALUE;
+    private long alertedAt = DepthRules.NEVER;
     private LivingEntity alertedFor;
     // regroup
     private boolean regroupUsed, regrouping;
     private long regroupSince;
     // close down
     private double lastDistance = -1.0;
-    private long boostedAt = Long.MIN_VALUE;
+    private long boostedAt = DepthRules.NEVER;
     // hunter
-    private long switchedAt = Long.MIN_VALUE;
+    private long switchedAt = DepthRules.NEVER;
 
     DepthMind(Mob mob, int mind) {
         this.mob = mob;
@@ -179,7 +179,11 @@ final class DepthMind extends Goal {
         List<Mob> near = level.getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(r), m -> m != mob && GearDrops.hostile(m) && m.isAlive() && m.getTarget() == null
                 && !BossIdentity.isBoss(m) && !m.getTags().contains(WandererDirector.TAG));
         near.sort(Comparator.comparingDouble(m -> m.distanceToSqr(mob)));
-        for (int i = 0; i < Math.min(near.size(), 10); i++) MobSteer.aim(near.get(i), foe);
+        for (int i = 0; i < Math.min(near.size(), 10); i++) {
+            MobSteer.aim(near.get(i), foe);
+            DepthMind called = GoalAccess.find(near.get(i), DepthMind.class);
+            if (called != null) called.alertedFor = foe;               // it answers a call, it does not pass it on: one alarm must not wake the floor
+        }
     }
 
     // ---------------------------------------------------------------- 3 flank
@@ -217,6 +221,7 @@ final class DepthMind extends Goal {
     // ---------------------------------------------------------------- 6 hunter
     private void hunter(ServerLevel level, long now) {
         if (now - switchedAt < 100) return;
+        switchedAt = now - 80;                                        // looked: again in a second at the earliest, in five after a switch
         double r = followRange();
         List<Player> seen = new ArrayList<>(level.getEntitiesOfClass(Player.class, mob.getBoundingBox().inflate(r), p -> fair(level, p) && mob.hasLineOfSight(p)));
         if (seen.size() < 2) return;                                  // one player in sight: nothing to choose

@@ -54,6 +54,9 @@ public final class AvatarRoster extends SavedData {
         public String dimension = "";
         public long pos;
 
+        /** Who it is, how it feels and what it has built. */
+        public AvatarMind mind = new AvatarMind();
+
         /** The order it takes up again once healed, while it retreats on its own; null = none. */
         public AvatarRecords.Order resume;
 
@@ -65,7 +68,7 @@ public final class AvatarRoster extends SavedData {
         public String quest = "";
         public long questAt;
         public int questsDone;
-        /** What it was chosen to be born holding; only read at birth. */
+        /** The weapon chosen for it: kind and quality ({@link AvatarLooks#weapon}). */
         public int weapon;
         /** The beast it was shaped around (AvatarEssence, "" = none), and from a heart (2) or lesser parts (1); the strength is only read at birth. */
         public String essence = "";
@@ -169,6 +172,8 @@ public final class AvatarRoster extends SavedData {
                 a.putString("essence", i.essence);
                 a.putLong("questAt", i.questAt);
                 a.putInt("questsDone", i.questsDone);
+                a.putInt("weapon", i.weapon);
+                a.put("mind", i.mind.save());
                 avatars.add(a);
             }
             t.put("avatars", avatars);
@@ -245,6 +250,9 @@ public final class AvatarRoster extends SavedData {
                 i.essence = a.getString("essence");
                 i.questAt = a.getLong("questAt");
                 i.questsDone = a.getInt("questsDone");
+                i.weapon = a.getInt("weapon");
+                // one from before minds: it gets a character of its own, but holds nothing against anybody
+                i.mind = a.contains("mind") ? AvatarMind.load(a.getCompound("mind")) : AvatarMind.roll(new java.util.Random(i.id.getLeastSignificantBits()), i.family, AvatarLooks.OUTFITS[Math.floorMod(i.style.outfit(), AvatarLooks.OUTFITS.length)], i.traits, "", 0);
                 o.avatars.put(i.id, i);
             }
             r.owners.put(t.getUUID("owner"), o);

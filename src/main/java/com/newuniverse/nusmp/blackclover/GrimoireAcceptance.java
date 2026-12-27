@@ -106,7 +106,7 @@ public final class GrimoireAcceptance {
     public static List<MagicType> starterPool(String soul) {
         List<MagicType> starters = new java.util.ArrayList<>();
         for (String s : com.newuniverse.nusmp.multiverse.MultiverseConfig.get(com.newuniverse.nusmp.multiverse.MultiverseConfig.STARTER_MAGICS)) {
-            try { MagicType t = MagicType.valueOf(s.trim().toUpperCase()); if (t != MagicType.ANTI_MAGIC && t != MagicType.KOTODAMA && !starters.contains(t)) starters.add(t); }   // 0.47: Kotodama is never rolled
+            try { MagicType t = MagicType.valueOf(s.trim().toUpperCase()); if (t != MagicType.ANTI_MAGIC && t != MagicType.KOTODAMA && !t.removed() && !starters.contains(t)) starters.add(t); }   // 0.47: Kotodama is never rolled
             catch (IllegalArgumentException ignored) {}
         }
         if (starters.isEmpty()) starters.addAll(List.of(MagicType.FLAME, MagicType.WATER, MagicType.WIND, MagicType.EARTH));

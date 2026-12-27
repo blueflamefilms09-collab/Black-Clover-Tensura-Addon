@@ -123,6 +123,28 @@ class DjinnActTest {
         }
     }
 
+    @Test
+    void theBlenderArmourFitsTheActsAndHasALightVersion() throws Exception {
+        for (Djinn d : new Djinn[]{Djinn.AMON, Djinn.FOCALOR, Djinn.ZAGAN, Djinn.ZEPAR}) {
+            int near = 0, far = 0;
+            for (Piece p : Piece.values()) {
+                Path f = ASSETS.resolve("djinn/b_" + d.id() + "/" + p.file() + ".txt");
+                assertEquals(Files.exists(ASSETS.resolve("djinn/n_" + d.id() + "/" + p.file() + ".txt")), Files.exists(f), "the same pieces as the blocky set: " + f);
+                if (!Files.exists(f)) continue;
+                DjinnMeshes.Data m;
+                try (var in = Files.newBufferedReader(f)) { m = DjinnMeshes.parse(in, DjinnLook.BLENDER); }
+                assertFalse(m.isEmpty(), f.toString());
+                assertTrue(m.bodyFar % 32 == 0 && m.glowFar % 32 == 0 && m.bodyFar <= m.body.length && m.glowFar <= m.glow.length, f.toString());
+                int n = p == Piece.FEATHER || p == Piece.PETAL ? 14 : 1;
+                near += (m.body.length + m.glow.length) / 32 * n;
+                far += (m.bodyFar + m.glowFar) / 32 * n;
+            }
+            System.out.println(d.id() + ": " + near + " quads, far away " + far);
+            assertTrue(near > 3000 && near <= 6000 && far < near * 0.6f, d.id() + " draws " + near + ", far away " + far);
+            for (boolean glow : new boolean[]{false, true}) assertEquals(768, ImageIO.read(ASSETS.resolve(DjinnLook.skinPath(d.id(), DjinnLook.BLENDER, glow)).toFile()).getWidth());
+        }
+    }
+
     /** Draws nothing: counts the quads, and stops at the first corner that is no number or lies absurdly far away. */
     private static final class Counter implements com.mojang.blaze3d.vertex.VertexConsumer {
         int corners;

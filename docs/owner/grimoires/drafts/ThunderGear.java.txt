@@ -1,0 +1,56 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
+import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Luck's Thunder God's Gloves and Boots: plates of hard lightning on hand and foot. In the frame of a limb: its end at 0, up along y, its front along z, outwards = side * x. */
+public final class ThunderGear {
+    private static final int NIGHT = 0xFF0A1E78, DEEP = 0xFF1450DC, BLUE = 0xFF46B4FF, CYAN = 0xFFA8F0FF, WHITE = 0xFFFFFFFF;
+    private static final float[] SQ = {1, 1, 1, -1, -1, -1, -1, 1, 1, 1};
+
+    /** One plate round the limb, eight-sided: from y0 (half width a) to y1 (half width b), bright on its lower rim. {@code push} moves it forward; {@code slim}: the side that stays inside the limb's own width, so two boots do not grow into each other. */
+    private static void plate(MagicMesh m, float y0, float a, float y1, float b, float push, float cut, float on, int slim) {
+        for (int i = 0; i <= 8; i++) {
+            int k = i / 2 % 4, o = i % 2; float cx = SQ[k * 2], cz = SQ[k * 2 + 1], nx = SQ[k * 2 + 2], nz = SQ[k * 2 + 3];
+            float f = o == 0 ? cut : 1 - cut, x = cx + (nx - cx) * f, z = cz + (nz - cz) * f, l = 0.35f + 0.35f * (x * 0.45f + z * 0.75f) + 0.2f;
+            float A = x * slim > 0.1f ? Math.min(a, 0.1255f) : a, B = x * slim > 0.1f ? Math.min(b, 0.1235f) : b;
+            m.node(x * A, y0, z * a + push, 0.5f, 0.5f, alpha(blend(NIGHT, BLUE, clamp(l + 0.25f)), on));
+            m.node(x * (A + (B - A) * 0.82f) * (B < b ? 1 : 1.02f), y0 + (y1 - y0) * 0.82f, z * (a + (b - a) * 0.82f) * 1.02f + push, 0.5f, 0.5f, alpha(blend(NIGHT, DEEP, clamp(l + 0.35f)), on));
+            m.node(x * B * (B < b ? 1 : 1.05f), y1, z * b * 1.05f + push, 0.5f, 0.5f, alpha(blend(CYAN, WHITE, clamp(l)), on));
+        }
+        m.net(SOFT, false, 3);
+    }
+
+    /** Small arcs that find a new way every two ticks, round the limb. */
+    private static void crawl(MagicMesh m, float t, int side, float y0, float y1, float r, float on) {
+        int roll = (int) (t / 2);
+        for (int i = 0, n = m.some(4, 2); i < n; i++) {
+            int s = roll * 5 + i * 11 + side; float a = rnd(s, 1) * TAU, b = a + 1.3f + rnd(s, 2), u = mix(y0, y1, rnd(s, 3)), v = mix(y0, y1, rnd(s, 4));
+            FlowSolids.arc(m, cos(a) * r, u, sin(a) * r, cos(b) * r * 1.15f, v, sin(b) * r * 1.15f, 6, 0.06f, 0.011f, s, 1, on, DEEP, BLUE, WHITE);
+        }
+    }
+
+    public static void glove(MagicMesh m, float t, float dur, int side) {
+        float left = 1 - smooth((t - dur + 6) / 6), g = ease(t / 6f), on = left * clamp(g * 1.5f); if (on < 0.03f) return;
+        plate(m, 0.50f, 0.135f, 0.27f, 0.185f, 0, 0.18f, on, 0); plate(m, 0.31f, 0.150f, 0.13f, 0.178f, 0.004f, 0.18f, on, 0); plate(m, 0.16f, 0.158f, -0.035f, 0.168f, 0.008f, 0.22f, on, 0);
+        for (int i = 0; i < 3; i++) { float s = g * (i == 1 ? 0.40f : 0.27f), z = (i - 1) * 0.13f; point3(m, side * 0.15f, 0.30f, z, side * 0.42f * s, s, -0.25f * s + z * 0.8f, s * 0.20f, s * 0.13f, 0.2f, 0.75f, 5, 0, NIGHT, 0xFF1E78FF, on); }     // the crown of the cuff, back past the elbow
+        for (int i = 0; i < 4; i++) { float x = (i - 1.5f) * 0.082f, s = g * (i == 0 || i == 3 ? 0.27f : 0.33f); point3(m, x, 0.00f, 0.13f, x * 0.7f, -s, s * 0.35f, 0.050f, 0.045f, 0.35f, 0.75f, 5, 0, NIGHT, 0xFF1E78FF, on); }                         // claws
+        point3(m, -side * 0.15f, 0.06f, 0.06f, -side * 0.05f, -0.20f * g, 0.13f * g, 0.045f, 0.04f, 0.3f, 0.75f, 5, 0, NIGHT, 0xFF1E78FF, on);                                                                                                          // the thumb
+        for (int i = 0; i <= 4; i++) { float x = i / 4f * 2 - 1; for (int k = 0; k < 2; k++) m.node(x * 0.150f, -0.022f, (k * 2 - 1) * 0.150f, 0.5f, 0.5f, alpha(blend(NIGHT, DEEP, 0.3f + 0.4f * k), on)); }
+        m.net(SOFT, false, 2);                                                                                       // the palm
+        crawl(m, t, side, -0.10f, 0.55f, 0.20f, on);
+        m.light(0, 0.10f, 0.05f, 0.42f, BLUE, 0.45f * on * (0.8f + 0.2f * sin(t * 0.9f + side)));
+    }
+
+    public static void boot(MagicMesh m, float t, float dur, int side) {
+        float left = 1 - smooth((t - dur + 6) / 6), g = ease(t / 6f), on = left * clamp(g * 1.5f); if (on < 0.03f) return;
+        plate(m, 0.20f, 0.150f, 0.47f, 0.190f, 0, 0.18f, on, -side); plate(m, 0.24f, 0.150f, 0.10f, 0.165f, 0, 0.18f, on, -side); plate(m, 0.13f, 0.155f, 0.005f, 0.172f, 0.012f, 0.18f, on, -side);
+        for (int i = 0; i < 3; i++) { float x = (i - 1) * 0.10f, s = g * (i == 1 ? 0.30f : 0.22f); point3(m, x, 0.05f, 0.14f, x * 0.4f, 0.10f * s, s, 0.060f, 0.050f, 0.25f, 0.75f, 5, 0, NIGHT, 0xFF1E78FF, on); }                                       // toes
+        for (int i = 0; i < 3; i++) { float s = g * (0.46f - 0.10f * i); point3(m, side * 0.16f, 0.38f - 0.12f * i, -0.06f, side * 0.45f * s, 0.55f * s, -0.80f * s, s * 0.17f, s * 0.12f, 0.35f, 0.75f, 5, 0, NIGHT, 0xFF1E78FF, on); }                    // a wing of bolts at the ankle
+        crawl(m, t, side, 0.02f, 0.50f, 0.20f, on);
+        m.light(0, 0.15f, 0, 0.42f, BLUE, 0.40f * on * (0.8f + 0.2f * sin(t * 0.8f + side)));
+    }
+}

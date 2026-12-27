@@ -40,7 +40,7 @@ class AdvancementDataTest {
 
     /** The event keys of the contract (docs/quests.md, the "event key" table). A key used in an advancement must be in this set. */
     private static final Set<String> EVENT_KEYS = Set.of(
-            "skill.acquired", "grimoire.received", "grimoire.kingdom", "grimoire.opened", "grimoire.fused", "grimoire.turned", "ceremony.completed", "spell.cast", "spell.cast.signature", "spell.distinct",
+            "skill.acquired", "grimoire.received", "grimoire.kingdom", "grimoire.opened", "grimoire.fused", "grimoire.turned", "ceremony.completed", "spell.cast", "spell.cast.signature", "spell.crafted", "spell.distinct",
             "gacha.summon", "gacha.trust", "summoner.grimoire", "summoner.fuse", "summoner.awaken", "summoner.art", "summoner.verdict", "summoner.echo", "summoner.astrel", "shop.skill_scroll", "follower.gift", "follower.sworn", "page.unlocked", "mastery.max", "wizard.questionnaire", "tower.choice", "tower.fate", "tower.letter", "tower.found", "tower.secret", "relic.obtained", "relic.equipped", "relic.grade", "miren.meet", "miren.trial", "miren.duel", "miren.skin",
             "relic.forged", "relic.socketed", "relic.tier", "relic.djinn_bound", "relic.unique_ledger",
             "labyrinth.entered", "labyrinth.warden_defeated", "labyrinth.vault_opened", "labyrinth.seal_opened", "dungeon.entered",
@@ -298,6 +298,6 @@ class AdvancementDataTest {
     @Test
     void theMagicBranchHasOneAdvancementPerFamily() throws IOException {
         long casts = files().stream().filter(p -> id(p).startsWith("anime_multiverse:magic/cast_")).count();
-        assertEquals(105, casts, "one cast advancement per magic family (105)");
+        assertEquals(101, casts, "one cast advancement per magic family (101)");
     }
 }

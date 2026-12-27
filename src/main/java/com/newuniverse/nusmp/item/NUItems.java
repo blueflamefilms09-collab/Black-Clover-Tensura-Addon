@@ -106,6 +106,9 @@ public final class NUItems {
     public static final DeferredItem<Item> SKILL_SCROLL = ITEMS.register("skill_scroll", () -> new com.newuniverse.nusmp.skillshop.SkillScrollItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON), com.newuniverse.nusmp.skillshop.SkillScrollItem.Kind.COMMON));
     public static final DeferredItem<Item> SKILL_SCROLL_UNIQUE = ITEMS.register("skill_scroll_unique", () -> new com.newuniverse.nusmp.skillshop.SkillScrollItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE), com.newuniverse.nusmp.skillshop.SkillScrollItem.Kind.UNIQUE));
     public static final DeferredItem<Item> SKILL_SCROLL_ULTIMATE = ITEMS.register("skill_scroll_ultimate", () -> new com.newuniverse.nusmp.skillshop.SkillScrollItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant(), com.newuniverse.nusmp.skillshop.SkillScrollItem.Kind.ULTIMATE));
+    // the four crafted Reinforcement spells: a page per metal, written into the player's grimoire (book.CraftedSpells)
+    public static final java.util.List<DeferredItem<Item>> REINFORCEMENT_PAGES = java.util.Arrays.stream(com.newuniverse.nusmp.book.CraftedSpells.Metal.values())
+            .map(m -> ITEMS.<Item>register(m.itemId(), () -> new com.newuniverse.nusmp.book.CraftedSpells.PageItem(new Item.Properties().stacksTo(16).rarity(Rarity.values()[m.ordinal()]), m))).toList();
     public static final DeferredItem<Item> MAGIC_STONE = ITEMS.register("magic_stone", () -> new com.newuniverse.nusmp.mana.MagicStoneItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));   // 1.5.0: negative mana
     public static final DeferredItem<Item> HEART_OF_WORDS = ITEMS.register("heart_of_words", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));
     public static final DeferredItem<RelicItem> GALE_FEATHER = relic("gale_feather", RelicItem.Kind.GALE_FEATHER, Rarity.EPIC);          // 0.100: Sylph's drop
@@ -220,6 +223,7 @@ public final class NUItems {
         l.add(BUTCHER_CLEAVER);                                                                   // 1.19.0
         l.add(GRIMOIRE_SUMMONS);                                                                  // 1.6.0
         l.add(MAGIC_STONE);                                                                       // 1.5.0
+        l.addAll(REINFORCEMENT_PAGES);
         l.add(MAGIC_KEY);
         return l;
     }

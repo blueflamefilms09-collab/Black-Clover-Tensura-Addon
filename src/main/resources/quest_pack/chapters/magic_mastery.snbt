@@ -522,7 +522,7 @@
 				{
 					id: "281B5B6344C25B5D"
 					type: "advancement"
-					advancement: "anime_multiverse:magic/cast_reinforcement"
+					advancement: "anime_multiverse:magic/cast_body"
 					criterion: ""
 				}
 			]
@@ -544,12 +544,6 @@
 			}
 			dependencies: ["7061FBDC6B83D7AF"]
 			tasks: [
-				{
-					id: "61A4A5D3631019D6"
-					type: "advancement"
-					advancement: "anime_multiverse:magic/cast_reinforcement"
-					criterion: ""
-				}
 				{
 					id: "19CE0ACCF735B937"
 					type: "advancement"
@@ -581,27 +575,9 @@
 					criterion: ""
 				}
 				{
-					id: "3DC0BF3EE6D032CD"
-					type: "advancement"
-					advancement: "anime_multiverse:magic/cast_skin"
-					criterion: ""
-				}
-				{
 					id: "646518DC3A52F7DA"
 					type: "advancement"
 					advancement: "anime_multiverse:magic/cast_nail"
-					criterion: ""
-				}
-				{
-					id: "7CF8296930D30C74"
-					type: "advancement"
-					advancement: "anime_multiverse:magic/cast_hair"
-					criterion: ""
-				}
-				{
-					id: "7FD3916AF15B45F4"
-					type: "advancement"
-					advancement: "anime_multiverse:magic/cast_tongue"
 					criterion: ""
 				}
 			]
@@ -1055,12 +1031,6 @@
 					id: "2E2B2F60A8927880"
 					type: "advancement"
 					advancement: "anime_multiverse:magic/cast_dream"
-					criterion: ""
-				}
-				{
-					id: "24AEEB146C129D45"
-					type: "advancement"
-					advancement: "anime_multiverse:magic/cast_illusion"
 					criterion: ""
 				}
 				{

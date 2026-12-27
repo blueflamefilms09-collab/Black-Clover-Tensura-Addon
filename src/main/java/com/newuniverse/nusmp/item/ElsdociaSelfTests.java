@@ -30,7 +30,7 @@ public final class ElsdociaSelfTests {
     }
 
     private static Result lineage(MinecraftServer server) throws Exception {
-        if (com.newuniverse.nusmp.blackclover.MagicType.values().length != ElsdociaRules.TOTAL_MAGICS) return Result.fail("the magic count is " + com.newuniverse.nusmp.blackclover.MagicType.values().length);
+        if (com.newuniverse.nusmp.blackclover.MagicType.values().length - com.newuniverse.nusmp.core.magic.profile.MagicKeys.SUCCESSOR.size() != ElsdociaRules.TOTAL_MAGICS) return Result.fail("the magic count is " + com.newuniverse.nusmp.blackclover.MagicType.values().length);
         ServerLevel level = server.overworld();
         ServerPlayer a = SelfTests.player(level, "elsd_a", 0, 100, 0), b = SelfTests.player(level, "elsd_b", 2, 100, 0), c = SelfTests.player(level, "elsd_c", 4, 100, 0);
         ItemStack s = new ItemStack(NUItems.ELSDOCIA.get());

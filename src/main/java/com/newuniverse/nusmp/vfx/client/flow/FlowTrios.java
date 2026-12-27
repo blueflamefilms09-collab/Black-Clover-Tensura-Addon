@@ -7,15 +7,20 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
  * Which shapes a {@link FlowTrio} draws, how large, and what is done with the ones that last: a chain that holds somebody for eight seconds flies as fast as any other and then stays. Approved by the owner as films first.
  * No Minecraft class is named: the tests run it. Render thread only.
  */
-final class FlowTrios {
+public final class FlowTrios {
     private FlowTrios() {}
 
     static final int CAST = 0, ZONE = 1, BURST = 2;
     private static final int CHAIN = 0, DARK = 1, LIGHTNING = 2, MERCURY = 3, CRYSTAL = 4, MEMORY = 5, SOUL = 6, SOUL_CORPSE = 7, SONG = 8, SOUND = 9, TRANSMUTATION = 10, MODIFICATION = 11, MUD = 12, NAIL = 13, SHAKUDO = 14,
-            SCALE = 15, SPIKE = 16, GRAVITY = 17, SLASH = 18, SPATIAL = 19;
+            SCALE = 15, SPIKE = 16, GRAVITY = 17, SLASH = 18, SPATIAL = 19,
+            BLOOD = 20, AIR = 21, BLACK_OIL = 22, BRIAR = 23, BUBBLE = 24, COPPER = 25, PAINTING = 26;
+    /** Sand, Mist, Magma, Explosion, Storm: shapes nobody else sends, so any colour is theirs. */
+    static final int ELEMENTS = 27, MAGMA = 29;
     private static final FlowTrio[] ALL = {new ChainFlow(), new DarkFlow(), new LightningFlow(), new MercuryFlow(), new CrystalFlow(),
             new MemoryFlow(), new SoulFlow(), new SoulCorpseFlow(), new SongFlow(), new SoundFlow(), new TransmutationFlow(TransmutationFlow.METAL), new ModificationFlow(), new MudFlow(), new NailFlow(), new ShakudoFlow(),
-            new ScaleFlow(), new SpikeFlow(), new GravityFlow(), new SlashFlow(), new SpatialFlow()};
+            new ScaleFlow(), new SpikeFlow(), new GravityFlow(), new SlashFlow(), new SpatialFlow(),
+            new BloodFlow(), new AirFlow(), new BlackOilFlow(), new BriarFlow(), new BubbleFlow(), new CopperFlow(), new PaintingFlow(),
+            new SandFlow(), new MistFlow(), new MagmaFlow(), new ExplosionFlow(), new StormFlow()};
     private static final FlowTrio FLOWERS = new TransmutationFlow(TransmutationFlow.FLOWERS), SAND = new TransmutationFlow(TransmutationFlow.SAND);
     /** From here on (Memory ...) a worn impact is drawn at the size of a body. */
     static final int LATER = MEMORY * 3;
@@ -25,7 +30,8 @@ final class FlowTrios {
     /** The grimoire's colour and those of the bosses with the same magic. Gold chains, pink chains and white bolts of other skills keep their look. */
     private static final int[][] COLORS = {{0xC0C8E0, 0x6E7A8C, 0xD4DCE8}, {0x5B3A8A}, {0xFFE14A}, {0xC8E8FF, 0xC9D1DB}, {0xA0E0FF, 0xA48CE8, 0xE6F4FF},
             {0xBCA8FF}, {0x72D9CC}, {0x6C7899, 0x9AA8E8, 0x6A7298}, {0xFFB4E8}, {0x70C8F0}, {0x7AF0D8, ROSE, DUNE}, {0xFF9B58}, {0x8A593D}, {0xC7B9A6}, {0x6E4946, 0xE6B450},
-            {0x63BDB5}, {0x9BA8B9}, {0x7A3CC8, 0xB45AFF}, {0x48FF7A}, {0xB088FF}};
+            {0x63BDB5}, {0x9BA8B9}, {0x7A3CC8, 0xB45AFF}, {0x48FF7A}, {0xB088FF},
+            {0xB01020, 0xE0182C}, {0x9FE8FF, 0xB8F2FF}, {0x40E0A0, 0xFF2D9A}, {0x8AFF4A, 0xF0E9A8}, {0xA0D8FF}, {0xFF9A4A}, {0x3A7BFF}};
 
     /** Magic * 3 + part, or -1. */
     static int of(VfxShape s) {
@@ -50,13 +56,20 @@ final class FlowTrios {
             case GRAVITY_FX1 -> 51; case GRAVITY_FX2 -> 52; case GRAVITY_FX3 -> 53;
             case SLASH_FX1 -> 54; case SLASH_FX2 -> 55; case SLASH_FX3 -> 56;
             case SPATIAL_FX1 -> 57; case SPATIAL_FX2 -> 58; case SPATIAL_FX3 -> 59;
-            default -> -1;
+            case BLOOD_FX1 -> 60; case BLOOD_FX2 -> 61; case BLOOD_FX3 -> 62;
+            case AIR_FX1 -> 63; case AIR_FX2 -> 64; case AIR_FX3 -> 65;
+            case BLACK_OIL_FX1 -> 66; case BLACK_OIL_FX2 -> 67; case BLACK_OIL_FX3 -> 68;
+            case BRIAR_FX1 -> 69; case BRIAR_FX2 -> 70; case BRIAR_FX3 -> 71;
+            case BUBBLE_FX1 -> 72; case BUBBLE_FX2 -> 73; case BUBBLE_FX3 -> 74;
+            case COPPER_FX1 -> 75; case COPPER_FX2 -> 76; case COPPER_FX3 -> 77;
+            case PAINTING_FX1 -> 78; case PAINTING_FX2 -> 79; case PAINTING_FX3 -> 80;
+            default -> { int e = s.ordinal() - VfxShape.SAND_FX1.ordinal(); yield e >= 0 && e < 15 ? ELEMENTS * 3 + e : -1; }
         };
     }
 
     static boolean takes(int id, int color, boolean worn) {
         if (worn && id % 3 == CAST && !puff(id)) return false;                                          // Gloom Cloak: something that flies, worn as a cloak
-        if (color == 0) return true;
+        if (color == 0 || id / 3 >= ELEMENTS) return true;
         for (int c : COLORS[id / 3]) if (c == (color & 0xFFFFFF)) return true;
         return false;
     }
@@ -72,7 +85,7 @@ final class FlowTrios {
     static final float RING = 1.8f, RING_SCALE = 0.5f;
 
     /** How much of a face (four corners, seen from the eye at 0) is left: nothing closer than 0.7 blocks, all of it from 1.7 on. A lance that leaves the hand must not fill its caster's view. */
-    static float near(float[] q) {
+    public static float near(float[] q) {
         float least = Float.MAX_VALUE;
         for (int i = 0; i < 12; i += 3) least = Math.min(least, q[i] * q[i] + q[i + 1] * q[i + 1] + q[i + 2] * q[i + 2]);
         if (least > 64) return 1;                                                               // no face is that long
@@ -83,7 +96,7 @@ final class FlowTrios {
     }
 
     /** Impacts that come out of the ground: their foot is 0.95 of their size below their middle. */
-    static boolean stood(int id) { int g = id / 3; return id % 3 == BURST && (g == SOUL || g == SOUL_CORPSE || g == MUD || g == NAIL || g == SHAKUDO || g == SPIKE || g == GRAVITY); }
+    static boolean stood(int id) { int g = id / 3; return id % 3 == BURST && (g == SOUL || g == SOUL_CORPSE || g == MUD || g == NAIL || g == SHAKUDO || g == SPIKE || g == GRAVITY || g >= BLOOD); }
 
     static final int WORN = 100;
     /** What {@link #draw} is told besides the numbers: which of the magic's looks, or that somebody wears it. */
@@ -95,14 +108,14 @@ final class FlowTrios {
     }
 
     /** Longer than a flight or an impact: it stays until its time is over. */
-    static boolean stays(int id, float dur) { int g = id / 3, part = id % 3; return part == CAST ? dur > 34 && (g == CHAIN || g == MERCURY || g == TRANSMUTATION || g == MODIFICATION) : part == BURST && dur > 60 && (g == CHAIN || g == CRYSTAL); }
+    static boolean stays(int id, float dur) { int g = id / 3, part = id % 3; return part == CAST ? dur > 34 && (g == CHAIN || g == MERCURY || g == TRANSMUTATION || g == MODIFICATION || g == BLACK_OIL || g == BRIAR || g == COPPER || g == PAINTING) : part == BURST && dur > 60 && (g == CHAIN || g == CRYSTAL); }
 
     /** The size the drawing is asked for. {@code power}: as the server sent it. Every magic but Dark and Lightning is shown larger than it is sent since 0.57 (VfxInstance.scaleFor). */
     static float size(int id, float power, float dur, float len) {
         int g = id / 3; boolean large = g != DARK && g != LIGHTNING; if (power <= 0) power = 1;
         return switch (id % 3) {
             case CAST -> Math.max(0.3f, Math.min(Math.min(3, power * (large ? 1.5f : 1)), 0.3f * len + 0.5f));
-            case ZONE -> Math.max(0.7f, Math.min(14, power * (g == MERCURY || g == TRANSMUTATION || g == MODIFICATION ? 1.5f : 1)));     // the true radius: these are sent as two thirds of it (SolidSpells.wide)
+            case ZONE -> Math.max(0.7f, Math.min(14, power * (g == MERCURY || g == TRANSMUTATION || g == MODIFICATION || g == AIR ? 1.5f : 1)));     // the true radius: these are sent as two thirds of it (SolidSpells.wide)
             default -> stays(id, dur) ? power * (g == CRYSTAL ? 0.6f : 1) : Math.max(0.25f, Math.min(3.5f, power * (large ? 2 : 1)));
         };
     }

@@ -41,7 +41,7 @@ final class KitRowsSur {
         Row cosmos = unique("hollow_cosmos", "Hollow Cosmos",
                 "The cosmos in her hollow chest. One toggle wakes eight passives together: Voidlight Veil, Star Sense, Gravity Wake, Hollow Chest, Vacuum Lungs, Starlit Orbits, Cosmic Resistance and Entropy Touch. "
                         + "Seven actives wait on the wheel: Black Hole, Meteor Swarm, Singularity Lance, Star Tether, Eclipse, Nova Collapse and the domain Hollow Firmament.",
-                List.of(p("hollow_voidlight_veil", "Voidlight Veil", "A veil of void light turns blows aside: Damage Resistance.", PLATING, 1, 0),
+                List.of(p("hollow_voidlight_veil", "Voidlight Veil", "A veil of void light turns blows aside: absorption hearts that grow back.", PLATING, 1, 0),
                         p("hollow_star_sense", "Star Sense", "Foes within sixteen blocks show up as star dots.", AURA_GLOW, 0, 16),
                         p("hollow_gravity_wake", "Gravity Wake", "Gravity lets go of her: slow falling.", FEATHER, 0, 0),
                         p("hollow_hollow_chest", "Hollow Chest", "The hollow drinks magic and gives it back: Haste.", QUICKHANDS, 0, 0),
@@ -70,7 +70,7 @@ final class KitRowsSur {
                         p("hollow_void_tolerance", "Void Tolerance", "Darkness and void cannot hurt her: Resistance.", RESISTANCE, 0, 0),
                         p("hollow_constellation_memory", "Constellation Memory", "The stars remember her moves: Haste II.", QUICKHANDS, 1, 0),
                         p("hollow_starlit_grace", "Starlit Grace", "She sees by starlight: night vision.", NIGHT_SIGHT, 0, 0),
-                        p("hollow_gravitic_stability", "Gravitic Stability", "Gravity holds her steady: Damage Resistance.", PLATING, 0, 0)),
+                        p("hollow_gravitic_stability", "Gravitic Stability", "Gravity holds her steady: absorption hearts that grow back.", PLATING, 0, 0)),
                 List.of(a("hollow_starfall_beam", "Starfall Beam", "Three vertical star beams strike down a line one after another.", LINE, 240, 320)
                                 .reach(22, 1.2).hurt(2.6, 3).shape("STAR_CONJ"),
                         a("hollow_rift_gate", "Rift Gate", "Two rifts open: she and her allies near her gain Speed to cross the field.", BUFF, 200, 800)
@@ -126,7 +126,7 @@ final class KitRowsSur {
         Row gate = unique("bulwark_unbroken_gate", "Unbroken Gate",
                 "The gate that does not break. One toggle wakes eight passives together: Fortress Plate, Immovable, Guardian's Aggro, Intercept, Sigil Regeneration, Shield Mastery, Last Stand and Scars of Siege. "
                         + "Seven actives wait on the wheel: Bulwark Bash, Gate of Judgement, Bannerstorm, Siege Breaker, Rampart, Retaliation Pulse and the domain The Fortress Stands.",
-                List.of(p("bulwark_fortress_plate", "Fortress Plate", "Battered plate that shrugs blows off: strong Damage Resistance.", PLATING, 2, 0),
+                List.of(p("bulwark_fortress_plate", "Fortress Plate", "Battered plate that shrugs blows off: many absorption hearts that grow back.", PLATING, 2, 0),
                         p("bulwark_immovable", "Immovable", "Nothing moves him: Resistance.", RESISTANCE, 1, 0),
                         p("bulwark_guardians_aggro", "Guardian's Aggro", "Foes within ten blocks of him hit with less force.", AURA_WEAK, 0, 10),
                         p("bulwark_intercept", "Intercept", "Allies within six blocks of him recover as he takes the blows.", AURA_ALLY_REGEN, 0, 6),
@@ -152,7 +152,7 @@ final class KitRowsSur {
                 "The warden of the wall. One toggle wakes five passives together: Warden's Toll, Stoneward, Bastion Reach, Dusk Vigil and Rubble Step. "
                         + "Five actives wait on the wheel: Barricade Line, Guardian's Vow, Shatter Ground, Siege Horn and Tide-Breaker.",
                 List.of(p("bulwark_wardens_toll", "Warden's Toll", "Every blow he turns away sharpens the next: Strength II.", MIGHT, 1, 0),
-                        p("bulwark_stoneward", "Stoneward", "Stone-hard skin: Damage Resistance.", PLATING, 1, 0),
+                        p("bulwark_stoneward", "Stoneward", "Stone-hard skin: absorption hearts that grow back.", PLATING, 1, 0),
                         p("bulwark_bastion_reach", "Bastion Reach", "Allies within four blocks of him are shielded and recover.", AURA_ALLY_REGEN, 0, 4),
                         p("bulwark_dusk_vigil", "Dusk Vigil", "A watch kept in the dark: night vision.", NIGHT_SIGHT, 0, 0),
                         p("bulwark_rubble_step", "Rubble Step", "Rubble and webs do not hold him: Speed.", SWIFTNESS, 0, 0)),
@@ -168,7 +168,7 @@ final class KitRowsSur {
                                 .reach(0, 8).hurt(4.0, 8).shove(0.9).shape("BOSS_STONE_FISSURE")));
         Row wallU = ultimate("bulwark_wall_that_does_not_fall", "The Wall That Does Not Fall",
                 "A colossal gate sigil rises behind him. One toggle wakes two passives: Eternal Plate and Gate Heart. Three actives wait on the wheel: Gate Sigil, Sigil Shockwave and Wall's Challenge.",
-                List.of(p("bulwark_eternal_plate", "Eternal Plate", "Plate that has never broken: strong Damage Resistance.", PLATING, 2, 0),
+                List.of(p("bulwark_eternal_plate", "Eternal Plate", "Plate that has never broken: many absorption hearts that grow back.", PLATING, 2, 0),
                         p("bulwark_gate_heart", "Gate Heart", "The gate keeps him standing: Regeneration III.", REGENERATE, 2, 0)),
                 List.of(a("bulwark_gate_sigil", "Gate Sigil", "A giant gate sigil: he and every ally near him take almost no damage.", BUFF, 1100, 6000)
                                 .reach(0, 12).own(RESIST, 300, 3).shape("JUDGMENT_FIELD"),
@@ -215,7 +215,7 @@ final class KitRowsSur {
                         p("sovereign_bloodlust_edge", "Bloodlust Edge", "Every kill quickens his hands: Haste II.", QUICKHANDS, 1, 0),
                         p("sovereign_crimson_mist", "Crimson Mist", "The mist closes his wounds: Regeneration.", REGENERATE, 0, 0),
                         p("sovereign_blade_mastery", "Blade Mastery", "A master of the greatsword: Strength II.", MIGHT, 1, 0),
-                        p("sovereign_black_plate", "Black Plate", "Black plate and crimson trim: Damage Resistance II.", PLATING, 1, 0),
+                        p("sovereign_black_plate", "Black Plate", "Black plate and crimson trim: absorption hearts that grow back.", PLATING, 1, 0),
                         p("sovereign_crown_of_thorns", "Crown of Thorns", "The crown bites back: Resistance.", RESISTANCE, 0, 0),
                         p("sovereign_commanding_voice", "Commanding Voice", "Allies within twelve blocks of him fight on and recover.", AURA_ALLY_REGEN, 0, 12),
                         p("sovereign_red_eyed_sight", "Red-Eyed Sight", "His red eyes mark every foe within sixteen blocks.", AURA_GLOW, 0, 16)),
@@ -239,7 +239,7 @@ final class KitRowsSur {
                 List.of(p("sovereign_oath_bound", "Oath-Bound", "Allies within sixteen blocks of him share his strength to recover.", AURA_ALLY_REGEN, 0, 16),
                         p("sovereign_bleed_mastery", "Bleed Mastery", "Wounds he opens run deeper: Strength.", MIGHT, 0, 0),
                         p("sovereign_sovereigns_will", "Sovereign's Will", "No fear, no charm, no command can bend him: Resistance III.", RESISTANCE, 2, 0),
-                        p("sovereign_blood_armor", "Blood Armor", "Blood hardens into armour: strong Damage Resistance.", PLATING, 2, 0),
+                        p("sovereign_blood_armor", "Blood Armor", "Blood hardens into armour: many absorption hearts that grow back.", PLATING, 2, 0),
                         p("sovereign_sword_recall", "Sword Recall", "His swords come home quickly: Haste.", QUICKHANDS, 0, 0)),
                 List.of(a("sovereign_thousand_cut", "Thousand Cut", "Twelve slashes in a heartbeat on one foe.", LINE, 220, 400)
                                 .reach(5, 1.0).hurt(3.5, 1).shape("SLASH_FX3"),
@@ -253,7 +253,7 @@ final class KitRowsSur {
                                 .reach(0, 12).hurt(0.3, 8).foe(WEAK, 120, 2).shape("CMD_CHAINS")));
         Row swords = ultimate("sovereign_ten_thousand_swords_crown", "Ten Thousand Swords Crown",
                 "The crown of blades grows over the whole field. One toggle wakes two passives: Crown of Ten Thousand and Rain Sovereign. Three actives wait on the wheel: Sword Rain, Crown Storm and Blade Throne.",
-                List.of(p("sovereign_crown_of_ten_thousand", "Crown of Ten Thousand", "Ten thousand blades guard him: strong Damage Resistance.", PLATING, 2, 0),
+                List.of(p("sovereign_crown_of_ten_thousand", "Crown of Ten Thousand", "Ten thousand blades guard him: many absorption hearts that grow back.", PLATING, 2, 0),
                         p("sovereign_rain_sovereign", "Rain Sovereign", "He swings like the rain falls: Strength III.", MIGHT, 2, 0)),
                 List.of(a("sovereign_sword_rain", "Sword Rain", "Swords fall over a huge area for several heartbeats.", BURST, 1200, 5600)
                                 .reach(20, 12).hurt(4.6, 8).shape("DARK_SLASH_WILD"),
@@ -296,7 +296,7 @@ final class KitRowsSur {
         Row lake = unique("veil_mirror_lake_court", "Mirror-Lake Court",
                 "The court on the mirror-still lake. One toggle wakes eight passives together: Gossamer Veil, Mirror Walk, Moonlight Eyes, Thorned Petals, Silvered Aura, Lightfoot, Draw Mastery and Weave of Light. "
                         + "Seven actives wait on the wheel: Light-Woven Volley, Rose Thorn Snare, Silver Veil Dance, Moonbeam Arrow, Pearl Rain, Mirror Lake and the domain Palace Garden of Veils.",
-                List.of(p("veil_gossamer_veil", "Gossamer Veil", "Layers of veil turn blows aside: Damage Resistance.", PLATING, 0, 0),
+                List.of(p("veil_gossamer_veil", "Gossamer Veil", "Layers of veil turn blows aside: absorption hearts that grow back.", PLATING, 0, 0),
                         p("veil_mirror_walk", "Mirror Walk", "She walks lightly over water: slow falling.", FEATHER, 0, 0),
                         p("veil_moonlit_sight", "Moonlight Eyes", "She sees clearly by moonlight: night vision.", NIGHT_SIGHT, 0, 0),
                         p("veil_thorned_petals", "Thorned Petals", "Her arrows carry rose thorns: Strength.", MIGHT, 0, 0),
@@ -324,7 +324,7 @@ final class KitRowsSur {
                 List.of(p("veil_petal_trail", "Petal Trail", "A trail of petals under her feet: Speed.", SWIFTNESS, 0, 0),
                         p("veil_coronet_pearl", "Coronet Pearl", "The crown pearl keeps her mind quick: Haste.", QUICKHANDS, 0, 0),
                         p("veil_silken_resilience", "Silken Resilience", "Silk that magic cannot tear: Resistance II.", RESISTANCE, 1, 0),
-                        p("veil_hundred_veil", "Hundred-Veil", "A hundred veils take the blows: Damage Resistance II.", PLATING, 1, 0),
+                        p("veil_hundred_veil", "Hundred-Veil", "A hundred veils take the blows: absorption hearts that grow back.", PLATING, 1, 0),
                         p("veil_rose_scent", "Rose Scent", "Foes within six blocks of her grow dreamy and weak.", AURA_WEAK, 0, 6)),
                 List.of(a("veil_veil_cage", "Veil Cage", "Ribbons wrap one foe and hold it.", CONTROL, 170, 440)
                                 .reach(18, 1.5).hurt(0.5, 1).foe(SLOW, 60, 4).shape("THREAD_COCOON"),
@@ -348,7 +348,7 @@ final class KitRowsSur {
                                 .reach(0, 10).hurt(3.5, 8).shove(1.2).shape("CHERRY_BLOSSOM_FX1")));
         Row moon = ultimate("veil_moonlit_empress", "Veil of the Moonlit Empress",
                 "Veils of moonlight wrap everyone near her. One toggle wakes two passives: Empress Veil and Moon Grace. Three actives wait on the wheel: Veil of Light, Moonlit Mending and Empress Stun.",
-                List.of(p("veil_empress_veil", "Empress Veil", "The empress's veils turn everything aside: strong Damage Resistance.", PLATING, 2, 0),
+                List.of(p("veil_empress_veil", "Empress Veil", "The empress's veils turn everything aside: many absorption hearts that grow back.", PLATING, 2, 0),
                         p("veil_moon_grace", "Moon Grace", "The grace of the moon: Regeneration III.", REGENERATE, 2, 0)),
                 List.of(a("veil_veil_of_light", "Veil of Light", "Veils of light wrap her and her allies: they take almost no damage.", BUFF, 1000, 5600)
                                 .reach(0, 12).own(RESIST, 120, 3).shape("MIRROR_FX2"),
@@ -384,7 +384,7 @@ final class KitRowsSur {
                 List.of(p("gleipnir_shackle_fury", "Shackle Fury", "He hits harder the more he is hurt: Strength II.", MIGHT, 1, 0),
                         p("gleipnir_frost_mane", "Frost Mane", "A mane of frost: Resistance.", RESISTANCE, 0, 0),
                         p("gleipnir_primal_senses", "Primal Senses", "He smells every foe within sixteen blocks.", AURA_GLOW, 0, 16),
-                        p("gleipnir_storm_fur", "Storm Fur", "Sparks in his fur turn blows aside: Damage Resistance.", PLATING, 0, 0),
+                        p("gleipnir_storm_fur", "Storm Fur", "Sparks in his fur turn blows aside: absorption hearts that grow back.", PLATING, 0, 0),
                         p("gleipnir_unleashed_gait", "Unleashed Gait", "Unchained, he runs like a storm: Speed II.", SWIFTNESS, 1, 0),
                         p("gleipnir_broken_links", "Broken Links", "No chain can hold him: Jump Boost II.", LEAPING, 1, 0),
                         p("gleipnir_giants_hide", "Giant's Hide", "The hide of a giant wolf: Resistance II.", RESISTANCE, 1, 0),
@@ -409,7 +409,7 @@ final class KitRowsSur {
                 List.of(p("gleipnir_hungry_maw", "Hungry Maw", "Every bite feeds him: Regeneration.", REGENERATE, 0, 0),
                         p("gleipnir_winters_hunter", "Winter's Hunter", "Prey slowed by frost falls fast: Strength.", MIGHT, 0, 0),
                         p("gleipnir_beast_instinct", "Beast Instinct", "He feels every blow before it lands: Speed.", SWIFTNESS, 0, 0),
-                        p("gleipnir_hide_of_the_ancient", "Hide of the Ancient", "An ancient hide that no single blow breaks: strong Damage Resistance.", PLATING, 2, 0),
+                        p("gleipnir_hide_of_the_ancient", "Hide of the Ancient", "An ancient hide that no single blow breaks: many absorption hearts that grow back.", PLATING, 2, 0),
                         p("gleipnir_roar_aura", "Roar Aura", "Foes within eight blocks cower and hit weaker.", AURA_WEAK, 0, 8)),
                 List.of(a("gleipnir_gjallar_howl", "Gjallar Howl", "Two waves of howl that daze every foe around him.", NOVA, 180, 600)
                                 .reach(0, 12).hurt(0.6, 8).foe(SLOW, 30, 4).shape("SOUND_FX1"),
@@ -423,7 +423,7 @@ final class KitRowsSur {
                                 .reach(18, 4).hurt(0.6, 3).foe(SLOW, 40, 4).shape("CHAIN_FX3")));
         Row breaks = ultimate("gleipnir_gleipnir_breaks", "Gleipnir Breaks",
                 "The chain snaps and the wolf is free. One toggle wakes two passives: Unchained Hide and Fang of Fimbul. Three actives wait on the wheel: Spectral Fenrir Lunge, Chain Snap Nova and Fenrir Unleashed.",
-                List.of(p("gleipnir_unchained_hide", "Unchained Hide", "Free of the chain, nothing hurts him: strong Damage Resistance.", PLATING, 2, 0),
+                List.of(p("gleipnir_unchained_hide", "Unchained Hide", "Free of the chain, nothing hurts him: many absorption hearts that grow back.", PLATING, 2, 0),
                         p("gleipnir_fang_of_fimbul", "Fang of Fimbul", "Fangs of the winter without end: Strength III.", MIGHT, 2, 0)),
                 List.of(a("gleipnir_spectral_lunge", "Spectral Fenrir Lunge", "A giant spectral Fenrir lunges along a wide lane and bites shut.", LINE, 1100, 5400)
                                 .reach(24, 4).hurt(5.0, 8).foe(SLOW, 100, 4).shape("ICE_FX3"),

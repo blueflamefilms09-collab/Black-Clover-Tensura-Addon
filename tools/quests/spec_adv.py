@@ -8,7 +8,7 @@ Branches (folders): start, magic, spells, arcs, bosses, relics, weapons, dungeon
 from spec_lib import _crit
 from spec_lib import (Spec, ev, ev_any, ev_all, tick, impossible, have, killed, boss_kill, dimension, talk, effect, consume, slug,
                       _crit)
-from spec_magic import MAGICS, RESTRICTED, BRANCHES
+from spec_magic import MAGICS, RESTRICTED, WITHDRAWN, BRANCHES
 
 S = Spec()
 add = S.add
@@ -139,15 +139,20 @@ for gid, gname, gicon, blurb in GROUPS:
         "Cast a signature page of any magic of the %s." % gname, gicon,
         ev_any(*[("spell.cast.signature", m) for m, _ in fams]), frame="goal", xp=40)
     add("magic/master_" + gid, "magic/signature_" + gid, gname + ": All Magics",
-        "Cast every magic of the %s at least once (%d in all)." % (gname, len(fams)), gicon,
-        ev_all(*[("spell.cast", m) for m, _ in fams]), frame="challenge", xp=150 + 10 * len(fams))
+        "Cast every magic of the %s at least once (%d in all)." % (gname, len([m for m, _ in fams if m not in WITHDRAWN])), gicon,
+        ev_all(*[("spell.cast", m) for m, _ in fams if m not in WITHDRAWN]), frame="challenge", xp=150 + 10 * len(fams))
 for n, ttl, desc, fr, xp in [(5, "Five Kinds of Magic", "Cast five different magics.", "task", 20),
                              (10, "Ten Kinds of Magic", "Cast ten different magics.", "goal", 40),
                              (25, "Two-and-Twenty-Five", "Cast twenty-five different magics.", "goal", 80),
                              (50, "Half a Hundred", "Cast fifty different magics.", "challenge", 200),
-                             (105, "Every Magic There Is", "Cast all 105 magics of the Multiverse.", "challenge", 1000)]:
+                             (105, "Every Magic There Is", "Cast a hundred different magics.", "challenge", 1000)]:
     add("magic/distinct_%d" % n, "magic/awakening", ttl, desc, "minecraft:nether_star" if n >= 50 else "minecraft:enchanted_book",
-        ev("spell.distinct", n), frame=fr, xp=xp)
+        ev("spell.distinct", min(n, 100)), frame=fr, xp=xp)                       # distinct_105 keeps its id; since the owner had magics removed it asks for 100
+# the crafted Reinforcement spells (book.CraftedSpells): "spell.crafted" <metal> when a page is written into the grimoire
+add("magic/crafted_iron", "magic/awakening", "Muscle Magic", "\"I trained my body because I had no magic. You get both!\" - Asta. Craft an Iron Reinforcement Page and write it into your grimoire.",
+    "anime_multiverse:reinforcement_page_iron", ev("spell.crafted", 1, "iron"), xp=20)
+add("magic/crafted_hihiirokane", "magic/crafted_iron", "Surpass Your Limits", "\"Surpass your limits. Right here, right now!\" - Yami. Write Hihi'irokane Reinforcement into your grimoire.",
+    "anime_multiverse:reinforcement_page_hihiirokane", ev("spell.crafted", 1, "hihiirokane"), frame="challenge", xp=150)
 
 # the nine mastery branches used by the quest chapter "Magic Mastery": one signature and one all-casts advancement each
 NAME = {m: n for m, n, _ in MAGICS}
@@ -156,8 +161,8 @@ for bid, btitle, bicon, bblurb, bfams in BRANCHES:
         "Cast a signature page of any magic in this branch (%s)." % bblurb, bicon,
         ev_any(*[("spell.cast.signature", m) for m in bfams]), frame="goal", xp=40)
     add("magic/branch_%s_all" % bid, "magic/branch_%s_signature" % bid, btitle + ": Every Magic",
-        "Cast each of the %d magics of this branch at least once (%s)." % (len(bfams), ", ".join(NAME[m] for m in bfams[:4]) + ", ..."),
-        bicon, ev_all(*[("spell.cast", m) for m in bfams]), frame="challenge", xp=100 + 8 * len(bfams))
+        "Cast each of the %d magics of this branch at least once (%s)." % (len([m for m in bfams if m not in WITHDRAWN]), ", ".join(NAME[m] for m in [m for m in bfams if m not in WITHDRAWN][:4]) + ", ..."),
+        bicon, ev_all(*[("spell.cast", m) for m in bfams if m not in WITHDRAWN]), frame="challenge", xp=100 + 8 * len(bfams))
 
 # =============================================================================================================== spells
 sp = "spells/"
@@ -419,12 +424,14 @@ add(du + "mega_crucible", du + "mega_sector", "The Crucible of Choice", "Take a 
 add(du + "hall_relic", du + "mega_crucible", "They Kept a Stand for You", "\"Not giving up is my magic! So take the one you will never let go of!\" - Asta. Choose a relic of the dungeon in the hall.",
     "anime_multiverse:relic_pedestal", ev("hall.relic"), frame="goal", xp=100)
 # 1.55.0: the bidirectional Mega-Dungeon (Floor 0, the two roads, the System, standard gear); appended after the older ones so nothing existing changes
-add(du + "mega_hub", du + "mega", "Floor 0", "Arrive in the Sanctuary Hub: a safe place to build, and the start of both roads.",
+add(du + "mega_hub", du + "mega", "Floor 0", "Arrive in the Sanctuary Hub: a safe place to build, and the start of the dungeon.",
     "minecraft:grass_block", ev("mega.hub"), xp=15)
-add(du + "mega_holy", du + "mega_hub", "The Holy Road", "Clear the first floor of the Holy road. From now on the Abyssal road is closed to you.",
+add(du + "mega_holy", du + "mega_hub", "Into the Light", "Clear a holy floor of the Mega-Dungeon.",
     "minecraft:bell", ev("mega.aligned", arg="holy"), xp=40)
-add(du + "mega_abyssal", du + "mega_hub", "The Abyssal Road", "Clear the first floor of the Abyssal road. From now on the Holy road is closed to you.",
+add(du + "mega_abyssal", du + "mega_hub", "Into the Dark", "Clear an abyssal floor of the Mega-Dungeon.",
     "minecraft:echo_shard", ev("mega.aligned", arg="abyssal"), xp=40)
+add(du + "mega_one_road", du + "mega_abyssal", "Two Roads, One Stair", "\"Holy, unholy, who cares? It is all just the next floor, and I am not stopping!\" - Asta. Clear a holy floor and an abyssal floor.",
+    "minecraft:compass", _crit("all", ev("mega.aligned", 1, "holy", name="holy")["list"] + ev("mega.aligned", 1, "abyssal", name="abyssal")["list"]), frame="goal", xp=150)
 add(du + "mega_decennial", du + "mega_hub", "Ten Floors", "Reach floor +10 or floor -10 of the Mega-Dungeon.",
     "minecraft:nether_star", _crit("any", ev("mega.floor", 1, "+10", name="floor_up_10")["list"] + ev("mega.floor", 1, "-10", name="floor_down_10")["list"]), frame="goal", xp=100)
 add(du + "mega_system", du + "mega_holy", "The System", "Finish a quest that the System gives you on a Holy floor.",
@@ -538,7 +545,7 @@ add(ch + "paladins_5", ch + "root", "An Army of Souls", "Convert five souls into
     ev("paladin.converted", 5), frame="goal", xp=100)
 add(ch + "corpses_10", ch + "root", "Necromancer", "Raise ten soul corpses.", "minecraft:wither_skeleton_skull", ev("corpse.raised", 10),
     frame="goal", xp=100)
-add(ch + "all_magic", ch + "root", "Master of Every Magic", "Cast all 105 magics.", "minecraft:nether_star", ev("spell.distinct", 105),
+add(ch + "all_magic", ch + "root", "Master of Every Magic", "Cast a hundred different magics.", "minecraft:nether_star", ev("spell.distinct", 100),
     frame="challenge", xp=1000)
 add(ch + "genesis_relic", ch + "root", "Genesis in Hand", "Hold a relic of Genesis grade.", "minecraft:nether_star", ev("relic.grade", 1, "genesis"),
     frame="challenge", xp=500)
@@ -548,13 +555,17 @@ add(ch + "lucius_all_stages", ch + "root", "Three Stages, One Life", "Push Luciu
     AND(ev("boss.phase", 1, "lucius:2"), ev("boss.phase", 1, "lucius:3")), frame="challenge", xp=400)
 # 7.10.0: the mode ladder (modeladder.ModeLadder fires mode.entered with the step's name once per player)
 add(ch + "mode_trial", ch + "root", "The First Trial", "\"Pain is the price of every step up.\" - the Gatekeeper. Climb from Normal to the Trial step of the mode ladder.",
-    "minecraft:iron_sword", ev("mode.entered", 1, "trial"), frame="goal", xp=50)
+    "minecraft:iron_sword", ev("mode.entered", 1, "trial"), frame="goal", hidden=True, xp=50)
 add(ch + "mode_purgatory", ch + "mode_trial", "Purgatory", "\"Here the weak burn away and the strong are tempered.\" - the Gatekeeper. Climb to Purgatory.",
-    "minecraft:blaze_powder", ev("mode.entered", 1, "purgatory"), frame="goal", xp=100)
+    "minecraft:blaze_powder", ev("mode.entered", 1, "purgatory"), frame="goal", hidden=True, xp=100)
 add(ch + "mode_abyss", ch + "mode_purgatory", "Into the Abyss", "\"Look down long enough and it looks back.\" - the Gatekeeper. Climb to the Abyss.",
-    "minecraft:sculk_catalyst", ev("mode.entered", 1, "abyss"), frame="goal", xp=200)
-add(ch + "mode_hell", ch + "mode_abyss", "Welcome to Hell", "\"Slow at the start, no last level, strongest in the end.\" - the Gatekeeper. Climb to Hell, the top of the mode ladder.",
+    "minecraft:sculk_catalyst", ev("mode.entered", 1, "abyss"), frame="goal", hidden=True, xp=200)
+add(ch + "mode_hell", ch + "mode_extra", "Welcome to Hell", "\"Slow at the start, no last level, strongest in the end.\" - the Gatekeeper. Climb to Hell, the top of the mode ladder.",
     "minecraft:wither_skeleton_skull", ev("mode.entered", 1, "hell"), frame="challenge", xp=500)
+add(ch + "mode_extra", ch + "root", "More Than Ordinary", "\"Normal was only the waiting room.\" - the Gatekeeper. Reach the Extra difficulty.",
+    "minecraft:iron_sword", ev("mode.entered", 1, "extra"), frame="goal", xp=50)
+add(ch + "mode_heaven", ch + "mode_extra", "The Narrow Gate", "\"Heaven forgives a wound. It does not forgive a fall.\" - the Gatekeeper. Reach the Heaven difficulty.",
+    "minecraft:feather", ev("mode.entered", 1, "heaven"), frame="challenge", xp=500)
 add(ch + "mode_hell_100", ch + "mode_hell", "Strongest in the End", "\"So you are still standing. Then Hell has nothing left to teach you.\" - the Gatekeeper. Reach level 100 on the Hell step.",
     "minecraft:nether_star", ev("mode.hell_level", 1, "100"), frame="challenge", hidden=True, xp=1000)
 
@@ -662,9 +673,17 @@ add(fo + "first", None, "Unlimited Gacha", "\"Nothing is promised, and everythin
     "minecraft:amethyst_shard", ev_any(*[("gacha.summon", c[0]) for c in FOLLOWERS[:NEW_FROM]]), xp=20)
 add(fo + "first_new", None, "New Arrivals", "\"More came through the gate than anyone counted.\" - the Unlimited Gacha. Call one of the thirty newer followers.",
     "minecraft:nether_star", ev_any(*[("gacha.summon", c[0]) for c in FOLLOWERS[NEW_FROM:]]), xp=20)
+NEW_GIFTS = {   # the newer followers that have a kit: the first gift stands between the call and the oath, so the tab gets no new row
+    "world_tree_guardian": "\"A ring for every year I kept my word. This one is yours.\"",
+    "eclipse_queen": "\"Stand in my shadow long enough, and it learns your name.\"",
+    "heavenpiercer": "\"I gave the sky an arrow. I can spare you a feather.\"",
+    "primordial_dragon": "\"I do not share my hoard. Take it before I think again.\"",
+    "grace_of_the_first_dawn": "\"Hold out your hands. The morning is not heavy.\"",
+}
 for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
     add(fo + cid, fo + ("first" if n_ < NEW_FROM else "first_new"), "Called: " + nm, line + " Call " + nm + " to your side.", ic, ev("gacha.summon", 1, cid), xp=15)
-    add(fo + cid + "_sworn", fo + cid, "Sworn: " + nm, line + " Earn " + nm + "'s full trust (Sworn) and receive every skill it can gift.", ic,
+    if cid in NEW_GIFTS: add(fo + "gift_" + cid, fo + cid, nm + "'s Gift", NEW_GIFTS[cid] + " - %s. Be given a skill by %s." % (("the " + nm,) * 2), "minecraft:amethyst_shard", ev("follower.gift", 1, cid), xp=20)
+    add(fo + cid + "_sworn", fo + ("gift_" if cid in NEW_GIFTS else "") + cid, "Sworn: " + nm, line + " Earn " + nm + "'s full trust (Sworn) and receive every skill it can gift.", ic,
         ev("gacha.trust", 1, cid + ":5"), frame="goal", xp=60)
 
 

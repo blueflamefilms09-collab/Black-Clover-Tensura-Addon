@@ -70,7 +70,7 @@ public final class BlackCatArts {
         return c.enabled && c.raceSkills ? BlackCat.rankOf(p) : 0;
     }
 
-    /** Has the player's rank this skill, and is its own game rule (animeMultiverseUse...) on? */
+    /** Has the player's rank this skill, and is the skill allowed on the server? */
     private static boolean has(ServerPlayer p, DeferredHolder<ManasSkill, BlackCatArtSkill> skill) {
         int rank = rank(p);
         return rank > 0 && BlackCatSkills.ARTS.stream().anyMatch(a -> a.skill() == skill && rank >= a.rank()) && NUGameRules.skillOn(p.level(), skill.getId());
@@ -173,7 +173,7 @@ public final class BlackCatArts {
         float damage = (float) (s.charges * BlackCatConfig.get().stormChargeDamage);
         if (s.charges >= BlackCatConfig.get().stormChargeMax) NusmpEvents.fire(p, "blackcat.charge");
         s.charges = 0;
-        VfxSpawn.send(p.serverLevel(), VfxShape.BLACK_THUNDER_ARC, p.position().add(0, 1, 0), t.getBoundingBox().getCenter(), VIOLET, 10, 1.6F);
+        BlackCatAwakening.pounce(p, p.position().add(0, 1, 0), t, 1.6F);
         sound(p, SoundEvents.LIGHTNING_BOLT_IMPACT, 0.4F, 1.7F);
         return damage;
     }

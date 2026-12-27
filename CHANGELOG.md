@@ -1,5 +1,86 @@
 # Changelog
 
+## 7.66.0: living avatars, new Djinn weapons and armours, Cecile's own kit
+
+- **NEW:** avatars live by themselves like players. They have a mind, needs, a personality, a home, a job, potions, enchanting and trips to the Nether, and they can hold a grudge that ends in hunting their maker. Three advancements. Seven effects of their own.
+- **REPLACED:** a new avatar is born 2 to 4 blocks in front of its maker (`avatarBirthBlocksAway` = 1000 is the old way); the icons of Creator of Avatars and God of Avatars (the old ones stay under icon style CLASSIC).
+- **REPLACED (looks only):** all 36 player Djinn weapons and the 36 little Djinn summons, and the full sets of Amon, Focalor, Zagan and Zepar, modelled in Blender. Old looks: `vassalForms.classicKatanas`, `djinnLookClassic`, `djinnLook.djinnBlockyArmour`.
+- **NEW:** Cecile has moves of her own (4, 7 or 8 of them: five elemental bolts, Small, Great and Twin Meteor, Abyss), with rebuilt effects and two advancements. Old: server settings `cecileKit` and `partyMagic` = false.
+- **REPLACED:** the icons of Summoner, Summoner of Beginnings and the 30 party skills.
+- **REPLACED (looks only):** ten hammers and maces and the Buster Sword.
+- **REPLACED:** Spirit of Boreas is the anime's wind halberd (10 damage, slow, long reach, two hands). **NEW:** its old bow is a weapon of its own, Spirit of Euros. A bow called Spirit of Boreas in an old world becomes the halberd.
+- **NEW:** hold = or - to pull your open grimoire closer or push it away; open grimoires can be up to 1.5 times as big (`visual.grimoireOpenSize`).
+- **REPLACED (looks only):** the Black Cat's Blackbolt Step leaves a shadow cat behind and runs on burning paw prints, and her jumping lightning is a panther that leaps from foe to foe. The step has a sound of its own.
+- **KEPT:** every other damage, cost and wait.
+- **ADMIN:** `/avatarpath admin effect <player> <create|possess|project|swap|legion|converge|god>`, `stock|free|hurry|mind|hunt|peace|summon <player> <n>`, `bond|neglect|needs <player> <n> <value>`, `grudge <player> <n> <grudge>`, `weapon <player> <n> <weapon> <1-4>`; `/skilltest grant <player> <skill>` for Cecile; `/blackcat race <player> <rank>`.
+- **COST:** avatars as before at most 3 awake bodies a maker (setting), asleep while the maker is offline. A Blender Djinn set up close is at most about 5,850 faces, about half beyond 24 blocks or from the fifth wearer in a frame, none beyond 48 blocks. Blackbolt Step at most 2,338 faces for 26 ticks, one packet; Cecile's effects one packet a cast, at most 444 faces.
+- **NOT CHECKED:** several real players at once; how the new sounds are to the ear; Dogora's effects are still the old ones.
+
+## 7.65.0: the Black Thunder Fang and more flowing magic
+
+- **REPLACED (looks only):** the Black Thunder Fang is two jaws of black lightning that open over the foe, bite and rip, and leave marks for as long as the foe cannot heal. It has a sound of its own.
+- **REPLACED (looks only):** Sand, Mist, Magma, Explosion and Storm Magic are flowing 3D magic, each with an attack, an area and an impact of its own.
+- **REPLACED (looks only):** Sealing Magic closes things in: Trinity Seal is three boxes crushed to a point, the Sealing Barrier a chained orb, Seal an orb, Grand Seal and Forbidden Seal Art a clear box.
+- **REPLACED (looks only):** Slash Magic's blades sit on the arms, and Thunder God's Gloves are worn on the hands (modelled in Blender).
+- **NEW:** Thunder God's Boots are worn while the stored charge waits.
+- **NEW:** `/sealcolor` for every player: gold, blue, blue and gold or blue and silver for their own Sealing Magic. Everybody sees the caster's colour.
+- **FIXED:** the far clouds go dark with the sky during the Black Thunder Awakening.
+- **KEPT:** every damage, cost and wait. The client setting `visual.flowingMagic = false` brings all the older looks back. Bosses, weapons and other skills that borrow sand, mist, storm or seal shapes keep their look.
+- **ADMIN:** `/anime_multiverse vfx sand_fx1` .. `storm_fx3`, `slash_blades`, `thunder_gloves`, `thunder_boots`, `seal_star`, `seal_ward`, `seal_orb`, `seal_box`; `/anime_multiverse grimoire sealcolor <player> <color>`.
+- **COST:** no entities and nothing new per tick on the server. The Fang is one packet a bite and at most 2,600 faces; the five magics at most about 2,140 faces for the first effect of a frame and less for the next; a field is one packet instead of one per pulse.
+- **NOT CHECKED:** nobody has heard the Fang's sound, and several real players at once were not tested.
+
+## 7.64.0: one giant dungeon
+
+The first step of the dungeon rework (`docs/owner/dungeon_rework_2_plan.md`).
+
+- **REPLACED:** the Holy and the Abyssal road are one road now, floors 1 to 200. Both gates of the Sanctuary lead to it, and nobody is locked to a side any more.
+- **NEW:** holy and abyssal floors are mixed. Every ten floors draw one of all 27 looks, and the monsters, the boss, the hazards and the music follow that look.
+- **NEW:** nobody loses depth. Your depth is the deeper of your two old ones. When the one road is shorter than your old Abyssal depth, it grows by itself, floor by floor, while you are online. Whoever stood on the old Abyssal road is brought out and told so.
+- **CHANGED:** the Floor Key is on every floor whose stairs are sealed, next to the floor's other goal (`keyOnEveryFloor`; the stairs still open by themselves after ten minutes).
+- **CHANGED:** the "Reach floor -10" quests ask for an abyssal floor at that depth or deeper, "+10" for a holy one. The two road advancements are for clearing a floor of each kind. New advancement: Two Roads, One Stair.
+- **KEPT:** `floors.oneRoad = false` in the server config brings the two roads back. Floors that exist stay as they were built; only new floors are mixed.
+- **ADMIN:** `/multiverse mega floors here` also says which family a floor is, `/multiverse mega floors family <holy|abyssal>` changes it (its monsters and boss, not its look).
+- **COST:** nothing new per tick. Every ten seconds one look at the players online, and at most one floor queued by it.
+- **NOT YET:** forks with safe, hard and cursed paths, new puzzles, new monster looks and bosses.
+
+## 7.63.0: Black Thunder Awakening, five more followers, and seven magics in flowing 3D
+
+**Black Cat**
+- **REPLACED (look only):** the Black Thunder Awakening is a full scene now: the sky darkens, a sigil opens, a thunder tiger of fur and lightning rises and runs into you, and black lightning stays on your body. Damage, wait and length are the same.
+- **NEW:** a sound of its own for the awakening.
+
+**Gacha**
+- **NEW:** World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial Dragon and Grace of the First Dawn can be summoned, each with 8 skills, 22 moves and new icons (22 of the 47 cards are usable). Five new advancements.
+- **REPLACED (look only):** Sword Rain, Palace Garden and the Pyre of the Last Library have real throne swords, rose columns and bookcases.
+- **FIXED:** guards and plating of the followers gave no absorption hearts at all; they do now.
+
+**Grimoires**
+- **REPLACED (look only):** Blood, Air, Black Oil, Briar, Bubble, Copper and Painting Magic have the new flowing 3D look. Their areas are drawn at the size that really hurts.
+- **REPLACED:** Reinforcement is no grimoire any more. It is four spells you craft (Iron, Magisteel, Adamantite, Hihi'irokane): four ingots in the corners, four magic crystals on the sides, paper in the middle; use the page to write the spell into your own book. Two new advancements.
+- **REMOVED (owner's wish):** Tongue, Hair and Skin Magic. At login a Hair book becomes Thread, a Tongue or Skin book becomes Body, a Reinforcement book becomes Beast with all four crafted spells. Cover, leaves, pages and mastery stay, and you get one Sigil of Affinity to pick another magic.
+- **CHANGED:** no new Illusion books are given; the ones players have keep working.
+
+- **KEPT:** `visual.flowingMagic = false` (`anime_multiverse/grimoire-client.toml`) brings the older looks of the seven magics and of the awakening back, `followers.remade = false` those of the three follower moves.
+- **ADMIN:** `/anime_multiverse grimoire crafted <player> give|take <iron|magisteel|adamantite|hihiirokane|all>`, `/multiverse gacha card <player> <card>`, `/multiverse gacha effect <move>`, `/blackcat race <player> <rank>`.
+- **COST:** at most 2,600 faces for the first big effect of a kind, less for the next ones and with the distance. No new work per tick on the server.
+- **CAVEATS:** nobody has listened to the awakening's sound yet; far clouds stay bright while the sky darkens; the four crafted spells still use the old aura.
+
+## 7.62.0: three difficulties, skills switched by series, and a dungeon that makes you search
+
+- **REPLACED:** the five steps of the mode ladder are three difficulties now: Normal, Extra, and then Hell or Heaven, which you choose with a click in the chat after beating a strong boss. Hell is the hardest, with double drops and growth that never ends. Heaven hits less hard and grows steadily, but gives fewer drops and a death costs half of your progress there. Trial, Purgatory and Abyss count as Extra. The numbers come in slowly over 20 minutes. (Setting `threeModes = false` brings the five steps back.)
+- **NEW:** very strong skills move their owner to Extra, Hell or Heaven by themselves (game rule `animeMultiverseModeSkillPush`; the lists are in `mode-ladder-server.toml`). You cannot step below a skill you hold.
+- **NEW:** game rules `animeMultiverseModes` (difficulties on or off) and `animeMultiverseStartMode` (new players start on 0 Normal, 1 Extra, 2 Hell, 3 Heaven, 4 random).
+- **REPLACED:** the game rule for every single skill is gone. There is one rule a series (`animeMultiverseSkillsBlackClover`, `...DragonBall`, `...Naruto`, and nine more) under its own heading in the rule screen. A skill that was switched off stays off.
+- **NEW:** switch many skills off at once: the server setting `skillSwitches.disabledSkills` takes skills and whole series, and `/multiverse skills` shows and changes it in the game.
+- **NEW:** the Floor Key of the Mega-Dungeon moves to another room every two minutes, unless somebody is close to it (`keyMovesEveryMinutes`, 0 = never).
+- **NEW:** the stone beside a plate puzzle is blank. Its answer is carved, in two parts, on stones hidden in other rooms of the floor (`hiddenAnswers`, false = as before).
+- **REPLACED:** which puzzle room you meet. The rooms with 29 kinds of puzzles come most now, the plate rooms are rare, and no kind comes twice on a floor. Only floors built from now on.
+- **FIXED:** rifts opened all the time, because every player rolled for one on the same shared floor. A floor rolls once every 15 minutes now (`rollMinutes`, 0 = as before).
+- **FIXED:** clever dungeon monsters never called for help, never sprinted and never switched to the weakest player (a number overflow). One call no longer wakes the whole floor.
+- **NEW:** advancements "More Than Ordinary" (Extra) and "The Narrow Gate" (Heaven).
+- **Admin:** `/multiverse mode set <player> <normal|extra|hell|heaven>`, `/multiverse skills`, `/multiverse mega goal key`, `/multiverse mega goal answers`.
+
 ## 7.61.0: six Djinns act out their element, Shinso fights on his own
 
 *Also has everything of 7.60.0 (twenty more magics as flowing 3D magic), which never got a download of its own.*

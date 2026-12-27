@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
- * Why: batch 8 of "15 spells for every grimoire" (Seal, Transform and Body) writes 94 pages for 14 books and extends the sets of four characters (Secre, Henry, Grey, Kiato). Nothing can be played here, so
+ * Why: batch 8 of "15 spells for every grimoire" (Seal, Transform and Body) writes 69 pages for 11 books and extends the sets of four characters (Secre, Henry, Grey, Kiato). Nothing can be played here, so
  * the batch is pinned by reading its real files: every book of the batch gets at least the pages the plan asks for, ids and tiers obey {@link Pages15Rules}, the lang fragment, the armour-policy file and the
  * doc cover every page, the pages stay bounded (no entity, no block, no client class, and Recombination Magic never goes through a kit cast whose effect would spawn a prop), every book of the batch reaches
  * 15 visible pages in its basic grimoire and every character set of the batch reaches 15 (the page counter script is run when python3 is there), and the four set files parse and name only pages that exist.
@@ -44,9 +44,9 @@ class Pages15Batch8Test {
     /** Book -> pages the plan (docs/magic/page_counts.md section 8) asks batch 8 for at least. */
     private static final Map<String, Integer> MINIMUM = new LinkedHashMap<>();
     static {
-        MINIMUM.put("book_sealing", 10); MINIMUM.put("book_skin", 10); MINIMUM.put("book_tongue", 10); MINIMUM.put("book_switching", 10);
+        MINIMUM.put("book_sealing", 10); MINIMUM.put("book_switching", 10);
         MINIMUM.put("book_recombination", 9); MINIMUM.put("book_transmutation", 8); MINIMUM.put("book_butoh", 6); MINIMUM.put("book_modification", 5);
-        MINIMUM.put("book_hair", 5); MINIMUM.put("book_nail", 5); MINIMUM.put("book_scale", 5); MINIMUM.put("book_spike", 5);
+        MINIMUM.put("book_nail", 5); MINIMUM.put("book_scale", 5); MINIMUM.put("book_spike", 5);
         MINIMUM.put("book_chain", 3); MINIMUM.put("book_barrier", 3);
     }
     /** Character -> {book, entries the set file must have at least}. */
@@ -102,7 +102,7 @@ class Pages15Batch8Test {
     void everyBookOfTheBatchGetsAtLeastThePagesThePlanAsksForAndNothingElse() throws IOException {
         Map<String, Integer> per = new LinkedHashMap<>();
         for (Page p : pages()) per.merge(p.book(), 1, Integer::sum);
-        assertEquals(MINIMUM.keySet(), per.keySet(), "the batch writes pages for exactly its 14 books");
+        assertEquals(MINIMUM.keySet(), per.keySet(), "the batch writes pages for exactly its 11 books");
         for (var e : MINIMUM.entrySet()) assertTrue(per.get(e.getKey()) >= e.getValue(), e.getKey() + " has " + per.get(e.getKey()) + " new pages, the plan asks for " + e.getValue());
         for (String book : per.keySet()) assertEquals(8, Pages15Plan.batchOf(book), book + " belongs to batch 8");
     }

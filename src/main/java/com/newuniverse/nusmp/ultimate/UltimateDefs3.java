@@ -59,8 +59,6 @@ final class UltimateDefs3 {
                     d(slow(100, 2), weak(200, 2), new Debuff("minecraft:glowing", 300, 0)), 0, 0, 1.1, 0.0, 20.0f, 6.0f, 3.6f, "LEGION_FX2", "LEGION_FX3", "LEGION_FX3"),
             new UltimateDef("ultimate_air", "book_air", "AIR", "Ultimate Air Magic: Pressure Collapse", "air", "original", 130, 18.0, 36.0f,
                     d(weak(240, 2), slow(80, 1), new Debuff("minecraft:nausea", 100, 0)), 0, 0, -1.4, 0.0, 18.0f, 5.4f, 3.2f, "AIR_FX2", "AIR_FX3", "AIR_FX3"),
-            new UltimateDef("ultimate_hair", "book_hair", "HAIR", "Ultimate Hair Magic: Thousand Strand Binding", "hair", "original", 150, 14.0, 28.0f,
-                    d(slow(180, 2), weak(160, 1), fatigue(160, 1)), 0, 0, -0.7, 0.0, 14.0f, 4.2f, 6.0f, "HAIR_FX2", "HAIR_FX3", "HAIR_FX2"),
             new UltimateDef("ultimate_memory", "book_memory", "MEMORY", "Ultimate Memory Magic: Total Recall Erasure", "memory", "original", 190, 20.0, 14.0f,
                     d(fatigue(300, 3), weak(300, 2), new Debuff("minecraft:nausea", 160, 0)), 0, 0, 0.0, 0.0, 20.0f, 6.0f, 3.6f, "MEMORY_FX2", "MEMORY_FX3", "MEMORY_FX3"),
             new UltimateDef("ultimate_mineral", "book_mineral", "MINERAL", "Ultimate Mineral Magic: Vein Eruption", "mineral", "original", 170, 15.0, 42.0f,

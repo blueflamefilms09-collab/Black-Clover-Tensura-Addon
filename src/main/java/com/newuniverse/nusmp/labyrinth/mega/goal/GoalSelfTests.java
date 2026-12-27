@@ -25,6 +25,7 @@ final class GoalSelfTests {
     static void register() {
         SelfTests.register("mega.goal", GoalSelfTests::goal);
         SelfTests.register("mega.flight", GoalSelfTests::flight);
+        SelfTests.register("mega.answers", GoalSelfTests::answers);
     }
 
     private static SelfTests.Result fail(String d) { return SelfTests.Result.fail(d); }
@@ -56,6 +57,11 @@ final class GoalSelfTests {
         if (!plan.equals(DungeonGoals.plan(level, s))) return fail("the goals of a floor change from one look to the next");
         if (!DungeonGoals.mayPass(level, p, s)) return fail("a stand-in is stopped at the stairs, which would break stairs.travel");
         try {
+            if (DungeonGoals.keyPlaces(s).size() > 1) {
+                var first = DungeonGoals.keyAt(level, s);
+                DungeonGoals.moveKey(level, s);
+                if (first.equals(DungeonGoals.keyAt(level, s))) return fail("the floor key did not move");
+            }
             GoalData.Floor f = GoalData.get(server).of(s.id);
             f.seconds = limit - 1;
             DungeonGoals.second(level, s, List.of(p));
@@ -68,7 +74,33 @@ final class GoalSelfTests {
         } finally {
             DungeonGoals.restart(level, s);
         }
-        return SelfTests.Result.ok("elite numbers hold; floor " + s.firstFloor() + " asks " + plan + ", " + squads.size() + " squad rooms, key at " + DungeonGoals.keyAt(s) + "; it seals, wears out, is earned and restarts");
+        return SelfTests.Result.ok("elite numbers hold; floor " + s.firstFloor() + " asks " + plan + ", " + squads.size() + " squad rooms, key at " + DungeonGoals.keyPlaces(s) + "; it seals, wears out, is earned and restarts");
+    }
+
+    /** The answer of a plate puzzle is hidden on other stones of the floor, the plates still find their own stone, and the stones go away again. */
+    private static SelfTests.Result answers(MinecraftServer server) {
+        ServerLevel level = SelfTests.mega(server);
+        if (level == null) return fail("no mega dimension");
+        for (Sector s : MegaData.get(server).sectors()) {
+            if (!s.isFloor() || DungeonGoals.keyPlaces(s).isEmpty()) continue;
+            var at = DungeonGoals.keyPlaces(s).get(0);
+            var was = level.getBlockState(at);
+            if (!was.isAir()) continue;
+            try {
+                com.newuniverse.nusmp.dungeon.DungeonGuard.internal(() -> level.setBlock(at, com.newuniverse.nusmp.labyrinth.trap.TrapRegistry.RIDDLE_STONE.get().defaultBlockState(), 3));
+                var stones = com.newuniverse.nusmp.labyrinth.trap.HiddenAnswers.near(level, at);
+                if (stones == null) return fail("the puzzle stone was not found");
+                if (stones.isEmpty()) return SelfTests.Result.ok("no other room on floor " + s.firstFloor() + " fits an answer stone: the stone tells it itself");
+                if (!stones.equals(com.newuniverse.nusmp.labyrinth.trap.HiddenAnswers.near(level, at))) return fail("a second look moved the answers");
+                for (var b : stones) if (s.roomAt(b) == s.roomAt(at)) return fail("an answer stands in the puzzle's own room");
+                com.newuniverse.nusmp.labyrinth.trap.HiddenAnswers.clear(level, at);
+                for (var b : stones) if (!level.getBlockState(b).isAir()) return fail("an answer stone was left behind at " + b);
+                return SelfTests.Result.ok(stones.size() + " answer stones in other rooms of floor " + s.firstFloor() + ", gone when solved");
+            } finally {
+                com.newuniverse.nusmp.dungeon.DungeonGuard.internal(() -> level.setBlock(at, was, 3));
+            }
+        }
+        return SelfTests.Result.ok("skipped: no floor stands to try it on");
     }
 
     private static SelfTests.Result flight(MinecraftServer server) {

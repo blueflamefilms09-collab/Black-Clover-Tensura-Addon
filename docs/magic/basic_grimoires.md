@@ -123,7 +123,6 @@ The VFX is deliberately one layer short of the character tier (2 to 3 layers aga
 | `book_sand` | 5 | 5 | - |
 | `book_shadow` | 13 | 5 | - |
 | `book_poison` | 7 | 4 | - |
-| `book_reinforcement` | 5 | 5 | - |
 | `book_beast` | 8 | 8 | 3 |
 | `book_bone` | 5 | 4 | - |
 | `book_blood` | 7 | 5 | - |
@@ -559,16 +558,6 @@ The VFX is deliberately one layer short of the character tier (2 to 3 layers aga
 | `curse_workers_neighbor` | Curse-Worker's Neighbor | mid | character signature | hidden: exclusive to gordon (set) |
 | `verbotenes_obst` | Verbotenes Obst | mid | character signature | hidden: exclusive to gordon (set) |
 | `poison_clouds_abode` | Poison Cloud's Abode | zone | character signature | hidden: exclusive to gordon (set) |
-
-### `book_reinforcement` (5 family pages, 5 shown to a basic grimoire)
-
-| Page | Name | Tier | Basis | Status |
-|---|---|---|---|---|
-| `iron_fist` | Iron Fist | starter | mod's own page, no anime spell of that name (kept) | kept (mode 0, never hidden) |
-| `mana_reinforcement` | Mana Reinforcement | mid | mod's own page, no anime spell of that name (kept) | kept |
-| `full_body` | Full Body Reinforcement | signature | mod's own page, no anime spell of that name (kept) | kept |
-| `palm_strike` | Palm Strike | starter | mod's own page, no anime spell of that name (kept) | kept |
-| `titan_stomp` | Titan Stomp | zone | mod's own page, no anime spell of that name (kept) | kept |
 
 ### `book_beast` (8 family pages, 8 shown to a basic grimoire)
 

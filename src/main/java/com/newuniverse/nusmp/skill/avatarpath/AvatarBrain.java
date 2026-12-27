@@ -27,7 +27,7 @@ final class AvatarBrain {
 
     private static final class Mind {
         int target, ignored;
-        long since, ignoredUntil, nextCast;
+        long since, ignoredUntil, nextCast, nextCall;
         float health;
         final Map<ResourceLocation, Long> ready = new HashMap<>();
     }
@@ -54,6 +54,10 @@ final class AvatarBrain {
         boolean sees = c.hasLineOfSight(t);
         if (c.getHealth() < c.getMaxHealth() * 0.5f && cast(c, m, c, SkillRoles.Role.HEAL, now)) return;
         if (sees && cast(c, m, t, SkillRoles.Role.BUFF, now)) return;
+        if (sees && far > 3 && far < 24 && now >= m.nextCall && t.getMaxHealth() >= 30) {
+            m.nextCall = now + (AvatarArts.call(c, t) ? AvatarArts.SUMMON_EVERY : 100);
+            if (m.nextCall > now + 100) { m.nextCast = now + AvatarArts.SUMMON_HOLD; return; }
+        }
         if (sees && far <= 20 && cast(c, m, t, SkillRoles.Role.ATTACK, now)) return;
         if (sees && far > 4 && far < 10 && c.onGround() && !c.usingRangedWeapon() && c.getRandom().nextInt(5) == 0) {
             Vec3 to = t.position().subtract(c.position()).multiply(1, 0, 1).normalize();
@@ -64,7 +68,7 @@ final class AvatarBrain {
 
     /** Should it stop: a target it may not hurt, or one it has neither hurt nor been hurt by for 10 seconds. It then leaves that one alone for as long. */
     private static boolean release(CloneEntity c, Mind m, LivingEntity t, long now) {
-        if (!t.isAlive() || t.isRemoved() || !AvatarCombat.mayHurt(c.getServer(), AvatarCombat.owner(c), t)) return true;
+        if (!t.isAlive() || t.isRemoved() || !AvatarCombat.mayHurt(c, t)) return true;
         boolean hitMe = c.getLastHurtByMob() == t && c.tickCount - c.getLastHurtByMobTimestamp() < EVERY * 2;
         if (t.getId() == m.ignored && now < m.ignoredUntil && !hitMe) return true;
         if (t.getId() != m.target) {
@@ -84,7 +88,7 @@ final class AvatarBrain {
     /** Uses one ready skill of that kind. */
     private static boolean cast(CloneEntity c, Mind m, LivingEntity at, SkillRoles.Role role, long now) {
         List<ResourceLocation> kit = SkillAPI.getSkillsFrom(c).getLearnedSkills().stream().map(ManasSkillInstance::getSkillId)
-                .filter(id -> SkillRoles.role(id.toString()) == role && now >= m.ready.getOrDefault(id, 0L)).toList();
+                .filter(id -> AvatarArts.role(id.toString()) == role && now >= m.ready.getOrDefault(id, 0L)).toList();
         if (kit.isEmpty()) return false;
         ResourceLocation used = TensuraCaster.cast(c, at, kit, role == SkillRoles.Role.ATTACK ? 20 : 5);
         if (used == null) return false;

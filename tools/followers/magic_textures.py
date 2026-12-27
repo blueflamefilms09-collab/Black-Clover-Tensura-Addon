@@ -287,3 +287,123 @@ def star_runes():
     wide = np.tile(np.asarray(im, float), (1, 3)); f = lambda b: np.asarray(Image.fromarray(wide.astype(np.uint8)).filter(ImageFilter.GaussianBlur(b)).crop((W, 0, 2 * W, H)).resize((512, 64), Image.LANCZOS), float) / 255
     save("star_runes", np.clip(f(.1) + f(12) * .45, 0, 1))
 star_runes()
+# ---- the surfaces of the great props (number 42: swords of Sword Rain, columns of the Palace Garden, bookcases of the Pyre): one atlas of 256 x 256 pixels, each drawn as four so that it stays sharp from near; places are counted in 128ths. The only picture of the magic with colours.
+# Rows that are used along their whole width repeat along u. docs/owner/art/follower_rework/v3/magic/models/props.py reads PROP_AT and PROP_BOOKS out of this file. The shader takes the colours only for firm bodies (follower_magic.fsh).
+PROP_AT = {"flat": (0, 0, 128, 10), "bevel": (0, 10, 128, 4), "rune": (0, 14, 128, 7), "flute": (0, 21, 128, 10), "vein": (0, 31, 128, 7), "vine": (0, 38, 128, 10), "wood": (0, 48, 128, 12), "ember": (0, 60, 128, 8), "books": (0, 68, 128, 30),
+           "leaf": (0, 98, 12, 16), "crest": (12, 98, 24, 16), "rose": (36, 98, 16, 16), "seal": (52, 98, 20, 16), "panel": (72, 98, 26, 16), "lily": (98, 98, 11, 16), "grip": (109, 98, 12, 16), "plain": (121, 98, 7, 16),
+           "gold": (0, 114, 32, 10), "cornice": (32, 114, 32, 10), "egg": (64, 114, 24, 10), "marble": (88, 114, 20, 10), "gem": (108, 114, 10, 10), "paper": (118, 114, 10, 10), "wave": (0, 124, 128, 4)}
+# four shelves of books, each 128 pixels wide and 30 high: volumes that belong together (how wide each is; how high; binding; gilding). No binding = a gap, gilding -1 = some books lying on each other
+PROP_BOOKS = ((((10, 10, 10), 27, 0, 0), ((14,), 22, 4, 1), ((9, 11), 29, 2, 2), ((24,), 16, 3, -1), ((11, 11), 25, 1, 3), ((13,), 28, 5, 1), ((5,), 0, 0, 0)),
+              (((12, 12), 24, 4, 3), ((8, 8, 8), 28, 3, 2), ((6,), 0, 0, 0), ((15,), 30, 0, 1), ((10, 10), 21, 6, 0), ((9, 9, 9), 26, 2, 3), ((12,), 29, 1, 2)),
+              (((13,), 29, 5, 2), ((9, 9, 9), 23, 1, 0), ((12, 12), 28, 6, 1), ((22,), 13, 0, -1), ((10, 10), 26, 4, 2), ((14,), 30, 3, 3), ((8,), 21, 2, 1)),
+              (((26,), 19, 5, -1), ((11, 11), 28, 0, 2), ((9, 9), 24, 6, 3), ((7,), 0, 0, 0), ((14,), 27, 2, 1), ((8, 8, 8), 30, 4, 0), ((9, 8), 22, 3, 2)))
+def props():
+    A = np.zeros((256, 256)); C = np.ones((256, 256, 3)); rs = np.random.RandomState(36); grain = lambda h, w, fy, fx, s: fbm(h, w, fy, fx, s, 3); hx = lambda c: np.array([c >> 16 & 255, c >> 8 & 255, c & 255]) / 255
+    def put(n, a):                                                                   # a height only: the corner gives the colour
+        x, y, w, h = PROP_AT[n]; k = 2 * h // a.shape[0]; A[2 * y:2 * y + 2 * h, 2 * x:2 * x + 2 * w] = np.clip(np.kron(a, np.ones((k, k))), 0, 1)
+    def dye(n, f, mask=None):                                                       # a surface with its own colours, so that rgb * (.35 + .65 * height) gives them back
+        x, y, w, h = PROP_AT[n]; f = np.clip(f, 0, 1); a = .5 + .5 * f.max(2); s = np.s_[2 * y:2 * y + 2 * h, 2 * x:2 * x + 2 * w]; f = np.clip(f / (.35 + .65 * a)[..., None], 0, 1)
+        if mask is not None:                                                         # the colour goes on into the holes, or the edges would be white
+            for _ in range(3):
+                for d, ax in ((1, 0), (-1, 0), (1, 1), (-1, 1)): r, m = np.roll(f, d, ax), np.roll(known, d, ax) if _ else np.roll(mask, d, ax); known = known if _ or (d, ax) != (1, 0) else mask.copy(); g = m & ~known; f[g] = r[g]; known = known | g
+            a = a * mask
+        A[s] = a; C[s] = f
+    def mask(rows, k=2): return np.kron(np.array([[c != "." for c in r] for r in rows]), np.ones((k, k))) > 0
+    
+    def cut_(m): p = np.pad(m.astype(float), 1); return np.clip(p[1:-1, 1:-1] * 2 - p[:-2, 1:-1] - p[1:-1, :-2], 0, 1), np.clip(p[1:-1, 1:-1] * 2 - p[2:, 1:-1] - p[1:-1, 2:], 0, 1)      # the edges that look to the light, and those that look away
+    def carve(m, base, light, dark):                                                # a raised shape: lit from above on the left
+        li, da = cut_(m); f = np.tile(hx(base), (*m.shape, 1)); f[da > 0] = hx(dark); f[li > 0] = hx(light); return f
+    tone = lambda a, b, k: hx(a) + (hx(b) - hx(a)) * np.asarray(k)[..., None]
+    # steel with a dark fuller, and his signs in it, each clear for itself
+    prof = np.array([.70, .74, .82, 1.] + [0.] * 12 + [1., .84, .72, .66]); st = grain(20, 256, 4, 10, 361); f = tone(0x59606F, 0xE4EAF6, np.clip(prof[:, None] + .20 * (st - .5), 0, 1)); f[4:16] = tone(0x1E060C, 0x4A1019, np.array([0, .2, .5, .7, .8, .9, .9, .8, .7, .6, .8, 1.]))[:, None]; f[15] = hx(0x6A2630)
+    ridge = tone(0x59606F, 0xE4EAF6, np.clip(np.array([.62, .64, .66, .7, .74, .78, .82, .88, .95, 1., .42, .46, .5, .54, .58, .6, .6, .58, .56, .54])[:, None] + .16 * (st - .5), 0, 1)); f[:, 206:] = ridge[:, 206:]
+    for i in range(206, 216): d = i - 206; f[4 + d // 2 + 1:16 - d // 2 - 1, i] = f[4 + d // 2 + 1:16 - d // 2 - 1, 200]
+    SIGNS = (("..#...", "#####.", "..#..#", "..#..#", "..####"), ("#....#", ".#..#.", "..##..", "..##..", "######"), ("######", "#.....", "#.##..", "#..#..", "####.."), (".####.", "#....#", "..##..", "#....#", ".####."), ("##....", ".##..#", "..####", ".##..#", "##...."), ("#.#.#.", "#.#.#.", "######", "..#...", "..#..."), ("...###", "...#..", "######", "#..#..", "#..###"), ("#....#", "##..##", "#.##.#", "#....#", "#....#"))
+    glow = np.zeros((14, 256))
+    for k, s in enumerate(SIGNS):
+        x0 = 16 + 23 * k; m = mask(s); f[5:15, x0:x0 + 12][m] = hx(0xF01424); f[5:15, x0:x0 + 12][cut_(m)[0] > 0] = hx(0xFF5A46); glow[2:12, x0:x0 + 12][m] = 1; q = x0 + 16; f[9:11, q:q + 3] = hx(0xB01020); glow[6:8, q:q + 3] = .7
+    dye("flat", f); soft = np.asarray(Image.fromarray(np.uint8(255 * glow)).filter(ImageFilter.GaussianBlur(2)), float) / 255; put("rune", np.clip(.40 * soft + .16 * glow, 0, .5))
+    b = np.array([.34, .40, .47, .54, .60, .70, .96, 1.])[:, None] + .16 * (grain(8, 256, 2, 30, 362) - .5); nick = rs.rand(256); b[7, nick > .95] = .55; b[6, nick > .98] = .55; put("bevel", b)
+    # marble: two round flutes on every side, a lit edge between them; thin pale veins in the stone
+    g = np.array([1., 1., .74, .50, .36, .34, .46, .64, .86, 1.]); f = tone(0xA98C94, 0xFFFBF7, np.tile(np.r_[g, g][:, None], (1, 256))); s = grain(20, 256, 2, 7, 363); f *= (1 - .10 * np.clip(1 - np.abs(s - .5) * 22, 0, 1) - .05 * s)[..., None]; dye("flute", f)
+    v = np.zeros((14, 256)); q = np.random.RandomState(8); ys = q.uniform(2, 11, 16); ys = np.interp(np.arange(257) * 16 / 256, np.arange(17), np.r_[ys, ys[0]]).astype(int)          # rose light in a crack of the marble, with small side cracks
+    for i in range(256):
+        lo, hi = sorted((ys[i], ys[(i + 1) % 256])); v[lo:hi + 1, i] = .56
+        if i % 43 == 7:
+            for k in range(q.randint(5, 14)): yy = ys[i] + (1 if i % 2 else -1) * (k * 2 // 3 + 1); 0 <= yy < 14 and v.__setitem__((yy, (i + k) % 256), max(v[yy, (i + k) % 256], .50 - .02 * k))
+    side = (v > 0) & (v < .55); core = v > .55; f = np.tile(hx(0xF07FA4), (14, 256, 1)); f[side] = hx(0xE0A0B0); dye("vein", f, v > 0)
+    # a rose vine: a stem with thorns, on both sides leaves with a light rib
+    f = np.zeros((20, 256, 3)); m = np.zeros((20, 256), bool); stem = np.round(9 + 2.2 * np.sin(np.arange(256) * tau / 64)).astype(int); L = (".....##..", "...####..", "..######.", ".######o.", ".####oo#.", "####o###.", "##oo####.", "#o#####..", "o####....")
+    LK = {"#": 0x4E8A46, "o": 0xA8D48A}
+    for k in range(16):
+        i = 16 * k + 3; up = k % 2 == 0; y = stem[(i) % 256] - 9 if up else stem[i % 256] + 2; l = L if up else L[::-1]
+        for yy, r in enumerate(l):
+            for xx, c in enumerate(r):
+                if c != "." and 0 <= y + yy < 20: p = (y + yy, (i + xx) % 256); m[p] = True; f[p] = hx(LK[c]) * (1.12 if up == (yy < 4) else .86)
+    for i in range(256):
+        y = stem[i]; m[y:y + 2, i] = True; f[y, i] = hx(0x7E9A4C); f[y + 1, i] = hx(0x3C5A2E)
+        if i % 16 == 14: s = -1 if i % 32 == 14 else 2; m[y + s, i] = True; f[y + s, i] = hx(0xC07A5A)
+    dye("vine", f, m)
+    # old oak: long grain in boards of six pixels, knots, a groove between the boards
+    a = .62 + .34 * grain(12, 128, 6, 4, 364) + .10 * (np.sin(np.arange(128) * .22 + 6 * grain(12, 128, 3, 2, 365)) > .8); a[5] -= .34; a[11] -= .34; a[0] += .12; a[6] += .12
+    for i, y in ((20, 3), (77, 8), (110, 2)): a[y - 1:y + 2, i:i + 4] -= .16; a[y, i + 1:i + 3] = .28
+    put("wood", np.clip(a, .16, 1))
+    # the glowing net of cracks in burning wood: thin lines first, wider as the corner's alpha rises
+    q = np.random.RandomState(12); P = np.stack([q.uniform(0, 16, 60), q.uniform(0, 256, 60)], 1); P = np.concatenate([P + (i * 16, j * 256) for i in (-1, 0, 1) for j in (-1, 0, 1)]); yy, xx = np.mgrid[0:16, 0:256] + .5; d = np.sort(np.hypot((yy[..., None] - P[:, 0]) * 1.25, xx[..., None] - P[:, 1]), 2); d = d[..., 1] - d[..., 0]; put("ember", np.clip(1 - d / 4.4, 0, 1) * (.62 + .38 * fbm(16, 256, 2, 14, 369)))
+    # the books. Backs rounded by light and shade, raised bands, worn gold
+    BIND = (0x9E2A34, 0x5C3C74, 0x2F6654, 0xA87434, 0x33508A, 0x7C3626, 0x56663A); GILT, OLD_ = hx(0xF2C35A), hx(0xA9742C); f = np.zeros((60, 256, 3)); m = np.zeros((60, 256), bool)
+    for r, row in enumerate(PROP_BOOKS):
+        x = 128 * (r % 2); bottom = 30 * (r // 2) + 30; assert sum(sum(w) for w, *_ in row) == 128
+        for (ws, h, c, how) in row:
+            for n, w in enumerate(ws):
+                s = np.s_[bottom - h:bottom, x:x + w]
+                if h and how < 0:                                                    # lying: from the lowest to the highest, a little shorter each
+                    k = max(2, round(h / 5.5)); e = np.linspace(0, h, k + 1).astype(int)
+                    for j in range(k):
+                        y1, y0 = bottom - e[j], bottom - e[j + 1]; a0, a1 = x + (0, 1, 3)[j % 3], x + w - (0, 2, 1)[j % 3]; t = np.linspace(1.05, .55, y1 - y0)[:, None, None]; f[y0:y1, a0:a1] = hx(BIND[(c + 2 * j) % 7]) * t; m[y0:y1, a0:a1] = True
+                        for g in (a0 + 3, a1 - 5): f[y0:y1, g:g + 2] = GILT * np.clip(t[:, :, 0:1], .6, 1)
+                        f[(y0 + y1) // 2, a0 + 8:a1 - 8] = OLD_
+                elif h:
+                    sh = np.interp(np.arange(w), (0, 1, 3, w * .55, w - 2, w - 1), (.45, .78, 1.08, 1., .66, .36)); t = np.tile(hx(BIND[c]), (h, w, 1)) * (1 + .10 * (rs.rand(h, w, 1) - .5)); gold = np.zeros((h, w), bool); u = w - 1
+                    for y in ((2, 4, h - 4), (3, h - 7, h - 3), (2, 8, h - 9, h - 3), (4, h - 5))[how]: gold[y, 1:u] = True; t[min(h - 1, y + 1), 1:u] *= .6
+                    y = h // 2 - 1; mid = w // 2
+                    if how == 0: t[7:12, 1:u] = hx(BIND[(c + 3) % 7]) * .8; gold[8, 3:u - 2] = gold[10, 4:u - 3] = True; gold[h - 8 - n % 2, mid - 1:mid + 1] = True
+                    elif how == 1: gold[y - 3:y + 4, mid] = gold[y - 2:y + 3, mid - 1] = True; gold[y, mid - 3:mid + 3] = True; gold[y, mid - 1:mid + 1] = False
+                    elif how == 2: t[4:8, 1:u] = hx(0x2A1A1C); gold[5, 3:u - 2] = True; gold[y, mid - 2:mid + 2] = gold[y + 2, mid - 1:mid + 1] = True
+                    else: gold[y - 2:y + 3, mid - 2] = gold[y - 2:y + 3, mid + 1] = gold[y - 2, mid - 2:mid + 2] = gold[y + 2, mid - 2:mid + 2] = True
+                    t[gold] = (GILT * np.where(rs.rand(h, w) < .16, .62, 1.)[..., None])[gold]; t[0] *= .8; t[-1] *= .6; f[s] = t * sh[None, :, None]; m[s] = True
+                x += w
+    dye("books", f, m)
+    # one leaf of acanthus: lobes that reach up on both sides of a light rib
+    A_ = (".......ooooo", ".....oo####r", "....o######r", "....####d##r", ".....dd#d##r", "..oo...dd##r", ".o###o..d##r", "o######o.##r", "####d###o##r", ".dd##dd####r", "....d##dd##r", ".oo...d#d##r", "o###oo.dd##r", "######o.d##r", "####d##o.##r", ".dd##d##o##r", "...dd#dd###r", ".oo..ddd###r", "o###oo..d##r", "######oo.##r", "###d####o##r", ".dd##dd####r", "...dd##dd##r", "..oo..dddd#r", ".o##oo..d##r", ".#####oo.##r", ".####d##o##r", "..dd##dd###r", "....dd#dd##r", "......dd###r", ".......####r", ".......####r")
+    LK = {"o": 0xFFFFFF, "#": 0xEADAD4, "d": 0xA98A8C, "r": 0xFFF8F0, ".": 0}; g = [r + r[::-1] for r in A_]; m = np.array([[c != "." for c in r] for r in g]); f = np.array([[hx(LK[c]) for c in r] for r in g]); dye("leaf", f, m)
+    # three lilies on a beaded band, for his guard; one lily for her crown
+    LILY = (".......#", "......##", "......##", ".....###", ".....###", ".....###", ".###..##", "#####.##", "##.##.##", "#..###.#", "....##.#", "....####", "...#####", "....####", ".......#", "......##", ".....###", "....####")
+    fl = np.array([[c != "." for c in r + r[::-1]] for r in LILY]); m = np.zeros((32, 48), bool); m[4:22, :16] = m[4:22, 32:] = fl; m[0:22, 16:32] = fl[[0, 1, 2, 2, 3, 4, *range(5, 18), 17, 17, 17]]; m[22:] = True; f = carve(m, 0xF0B440, 0xFFF0A8, 0xA8661E); f[22:] = hx(0xD9982E); f[22:24] = hx(0xFFE896); f[24] = hx(0x7E4A18); f[30:] = hx(0x8E561C); f[29] = hx(0xFFE08A)
+    for i in range(0, 48, 8): f[25:29, i + 2:i + 6] = hx(0xB01828); f[25:27, i + 2:i + 4] = hx(0xFF6A5A)
+    dye("crest", f, m)
+    m = mask(tuple(r + r[::-1] for r in ("..........#", ".........##", ".........##", "........###", "........###", ".......####", ".......####", ".......####", ".......####", "........###", "..###...###", ".#####..###", "######..###", "##..###..##", "#....##..##", "#....###.##", ".....###.##", "......##.##", "....#######", "....#######", "......#####", ".....###.##", "....###..##", "....##..###", ".......####", "......#####", "....#######", "...########", "...########", "...########", "..#########", "..#########")), 1); f = carve(m, 0xF0B440, 0xFFF0A8, 0xA8661E); f[18][m[18]] = hx(0xFFE896); f[19][m[19]] = hx(0xC07A24); f[4:16, 10:12] = hx(0xFFDC7C); dye("lily", f, m)
+    q = np.mgrid[0:16, 0:16] - 7.5; rr = np.hypot(*q); an = np.arctan2(q[0], q[1]); edge = 7.7 - 1.1 * (np.cos(an * 5) < -.35); sp = .5 + .5 * np.cos(an * 2.5 + rr * 1.75); a = np.where(rr < edge, .50 + .46 * sp + .06 * (rr / 7), 0); a = np.where(rr < 1.4, .42, a); a = np.where((rr > edge - 1.1) & (rr < edge), .98, a); put("rose", a)
+    # the library's seal: a burning book, carved and gilded, on a sunk oval field
+    oak, oakl, oakd = 0x8A5830, 0xC08850, 0x4A2C18; yy, xx = np.mgrid[0:32, 0:40]; o = np.hypot((xx - 19.5) / 18.5, (yy - 15.5) / 14.5); f = tone(oak, oakd, .30 * grain(32, 40, 8, 3, 375)); f[o < 1] = hx(oakl); f[(o < 1) & ((xx - 19.5) + (yy - 15.5) < 0) & (o > .93)] = hx(0xE0AC6A); f[o < .88] = hx(oakd); f[o < .82] = hx(0x5E3820)
+    m = mask((".........#..........", ".........##.........", "........###.........", "......#.####........", "......######.#......", "......#######.......", ".......#####........", "........###.........", "...#####....#####...", "..#######..#######..", "..#######..#######..", "..#######..#######..", "..#######..#######..", "...######..######...", "........####........", "....................")[:16]); g = carve(m, 0xE0A040, 0xFFE9A0, 0x8A5018); g[:14] = np.where((g[:14] == hx(0xE0A040)).all(-1)[..., None], hx(0xF07A2C), g[:14]); f[m] = g[m]
+    for y in (20, 23): f[y, 7:16] = f[y, 24:33] = hx(0x9A6424)
+    f[0] = hx(oakl); f[-1] = hx(oakd); dye("seal", f)
+    # a carved door that stands: frame, sunk field, a tall flame in an arch
+    a = np.full((52, 32), .74) + .20 * (grain(52, 32, 3, 9, 371) - .5); a[:2] = 1; a[:, :2] = .95; a[-2:] = .40; a[:, -2:] = .42; a[6:46, 5:27] = .50 + .10 * grain(40, 22, 3, 6, 374); a[6, 5:27] = a[6:46, 5] = a[7, 5:27] = .26; a[45, 5:27] = a[6:46, 26] = .98
+    m = mask(("......#......", "......##.....", ".....###.....", ".....####....", "..#..####....", "..##.#####...", "..########.#.", ".#########.##", ".############", "#############", "#############", ".###########.", "..#########..")); m = np.pad(m, ((13, 13), (3, 3))); li, da = cut_(m); a[m] = .82; a[da > 0] = .36; a[li > 0] = 1; h = np.zeros_like(m); h[29:37, 13:18] = h[31:37, 11:20] = h[25:29, 14:17] = h[22:25, 15:16] = True; a[h] = .46
+    for cy, cx in ((9, 8), (9, 21), (41, 8), (41, 21)): a[cy:cy + 3, cx:cx + 3] = .92; a[cy + 2, cx:cx + 3] = .34
+    put("panel", a[::-1].T)                                                          # it lies in the picture: its length runs along u, from the foot
+    yy, xx = np.mgrid[0:20, 0:64]; a = np.interp(yy, (0, 1, 2, 3, 4, 14, 15, 16, 18, 19), (1, .98, .84, .44, .86, .62, .36, .95, .74, .42)); d = np.maximum(np.abs(xx % 16 - 7.5), np.abs(yy - 9.5)); a[d < 2] = .98; a[(d < 2) & (yy > 9)] = .74; a[(yy == 12) & (d < 3)] = .44; put("gold", a)      # rims, a sunk field, studs
+    a = np.full((10, 32), .70) + .12 * (rs.rand(10, 32) - .5); a[0] = 1; a[1] = .84; a[2] = .36
+    for i in range(32): a[3:7, i] = (.92, .92, .92, .62, .24, .24, .24, .5)[i % 8]; a[7, i] = .34; a[8, i] = (.95, .8, .5, .8)[i % 4]
+    a[9] = .5; put("cornice", a)
+    st = fbm(10, 20, 2, 3, 372); put("marble", .92 + .10 * (st - .5) - .08 * np.clip(1 - np.abs(st - .5) * 14, 0, 1))
+    yy, xx = np.mgrid[0:20, 0:48]; X = xx % 16; a = np.full((20, 48), .80); d = np.hypot((X - 7.5) / 5.2, (yy - 9) / 6.2); a[d < 1.28] = .50; a[d < 1.02] = .90; a[(d < 1.02) & (d > .74) & (X - 7.5 + yy - 9 < 0)] = 1; a[(d < 1.02) & (d > .70) & (X - 7.5 + yy - 9 > 2)] = .70; a[(np.minimum(X, 15 - X) < 1) & (yy > 5) & (yy < 14)] = .98; a[:2] = 1; a[2] = .94; a[3] = .52; a[16] = .54; a[17:] = .97; a[19] = .70; put("egg", a)
+    put("grip", np.array([[(.98, .82, .60, .36, .22)[(i + 2 * j) % 5] if (i + 2 * j) // 5 % 4 else (1., .95, .7, .5, .3)[(i + 2 * j) % 5] for i in range(12)] for j in range(16)]))
+    a = np.tile(np.linspace(.96, .66, 10)[:, None], (1, 10)); a[:, 0] = a[:, -1] = 1; a[2:6, 2:4] = 1; a[6, 2] = 1; a[7:, 6:9] -= .12; put("gem", a)
+    a = np.tile((.95, .74, .88, .66, .92, .78, .60, .90, .72, .94), (10, 1)).T + .05 * (rs.rand(10, 10) - .5); a[:, 0] = a[:, -1] = .3; put("paper", a)
+    put("plain", .80 + .18 * (fbm(16, 7, 3, 2, 373) - .5))
+    w = ("################", "................", "....######......", "..##......##....", ".#...####...#...", "#...#...#....#..", "#...##.......###", "################"); put("wave", np.array([[1. if c == "#" else .55 for c in r] * 16 for r in w]))      # a running wave
+    o = np.dstack([np.round(C * 63) * 255 / 63, np.round(A * 63) * 255 / 63]); Image.fromarray(np.kron(np.uint8(np.round(o)), np.ones((2, 2, 1), np.uint8))).save(os.path.join(OUT, "magic_props.png"), optimize=True)
+props()

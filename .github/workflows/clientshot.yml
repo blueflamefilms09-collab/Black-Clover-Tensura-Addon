@@ -24,7 +24,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew && ./gradlew build --continue --no-daemon --console=plain
+      - run: |
+          mkdir -p ~/.gradle/init.d && cp tools/ci/central_mirror.gradle ~/.gradle/init.d/      # Maven Central refuses the shared CI machines (429)
+          chmod +x gradlew && ./gradlew build --continue --no-daemon --console=plain
       - if: always()
         run: ls -l build/libs
 
@@ -91,6 +93,7 @@ jobs:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           chmod +x gradlew
+          mkdir -p ~/.gradle/init.d && cp tools/ci/central_mirror.gradle ~/.gradle/init.d/      # Maven Central refuses the shared CI machines (429)
           mkdir -p run/client
           printf 'onboardAccessibility:false\nguiScale:2\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nfullscreen:false\n' > run/client/options.txt
           export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe MESA_GL_VERSION_OVERRIDE=4.5 MESA_GLSL_VERSION_OVERRIDE=450 ALSOFT_DRIVERS=null
@@ -101,18 +104,24 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-pact]"* ]]; then export CLIENTSHOT_SCENE=pact; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-avatarfx]"* ]]; then export CLIENTSHOT_SCENE=avatarfx; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-neworder]"* ]]; then export CLIENTSHOT_SCENE=neworder; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-ofa]"* ]]; then export CLIENTSHOT_SCENE=ofa; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-held]"* ]]; then export CLIENTSHOT_SCENE=held; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-tower]"* ]]; then export CLIENTSHOT_SCENE=tower; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat]"* ]]; then export CLIENTSHOT_SCENE=blackcat; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-party]"* ]]; then export CLIENTSHOT_SCENE=party; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-film]"* ]]; then export CLIENTSHOT_SCENE=blackcatfilm; LIMIT=45m; fi      # the awakening tick by tick, joined into films below
           LIMIT=20m
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-fang]"* ]]; then export CLIENTSHOT_SCENE=blackcatfang; LIMIT=30m; fi      # the Black Thunder Fang, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-step]"* ]]; then export CLIENTSHOT_SCENE=blackcatstep; LIMIT=30m; fi      # the Blackbolt Step, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-pounce]"* ]]; then export CLIENTSHOT_SCENE=blackcatpounce; LIMIT=30m; fi      # the jumping lightning, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-ofafilm]"* ]]; then export CLIENTSHOT_SCENE=ofafilm; LIMIT=45m; fi    # One For All move by move, recorded frame by frame
           if [[ "$COMMIT_MESSAGE" == *"[shot-hchhfilm]"* ]]; then export CLIENTSHOT_SCENE=hchhfilm; LIMIT=45m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-looks]"* ]]; then export CLIENTSHOT_SCENE=looks; LIMIT=45m; fi      # 16 looks and 52 move effects: more pictures, more time
           if [[ "$COMMIT_MESSAGE" == *"[shot-relics]"* ]]; then export CLIENTSHOT_SCENE=relics; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-crossbows]"* ]]; then export CLIENTSHOT_SCENE=crossbows; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-djinnarms]"* ]]; then export CLIENTSHOT_SCENE=djinnarms; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-cattail]"* ]]; then export CLIENTSHOT_SCENE=cattail; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-grimoires]"* ]]; then export CLIENTSHOT_SCENE=grimoires; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-forge]"* ]]; then export CLIENTSHOT_SCENE=forge; fi

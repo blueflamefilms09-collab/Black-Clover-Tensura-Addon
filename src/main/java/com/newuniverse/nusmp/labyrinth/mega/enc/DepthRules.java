@@ -105,6 +105,9 @@ public final class DepthRules {
 
     public static int mind(int depth) { return mind(depth, parseRaw(DEFAULT_MIND_FLOORS)); }
 
+    /** "It never happened": far in the past, yet {@code now - NEVER} does not overflow. Long.MIN_VALUE did, so the alarm, the burst of speed and the hunt for the weakest never ran. */
+    public static final long NEVER = Long.MIN_VALUE / 4;
+
     /** Ticks between two mind passes: 20 for a mind of 0, down to 4 for the deepest; a sharper mind reacts sooner. */
     public static int thinkEvery(int mind) { return Math.max(4, 20 - 3 * Math.max(0, mind)); }
 

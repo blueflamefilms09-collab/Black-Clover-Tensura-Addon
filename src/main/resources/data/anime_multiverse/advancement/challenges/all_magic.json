@@ -16,17 +16,17 @@
     "hidden": false
   },
   "criteria": {
-    "e_spell_distinct_105": {
+    "e_spell_distinct_100": {
       "trigger": "anime_multiverse:event",
       "conditions": {
         "key": "spell.distinct",
-        "count": 105
+        "count": 100
       }
     }
   },
   "requirements": [
     [
-      "e_spell_distinct_105"
+      "e_spell_distinct_100"
     ]
   ],
   "rewards": {

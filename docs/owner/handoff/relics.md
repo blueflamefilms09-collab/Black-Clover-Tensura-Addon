@@ -116,3 +116,46 @@
 - Look: branch `claude/lane-gacha-skills`, `docs/owner/art/follower_rework/v3/magic/`. Disliked: blocky, copy-paste pictures. Liked: slow build-ups piece by piece, a real outcome, things in the right place. Do not copy its classes here; they come with that lane's release.
 - Seen in the real client (run 51978425368, unit + smoke green): `docs/owner/art/relics_seven/in_game.jpg`. The fan is .52 in first person. Elsdocia has its own quad limit in RemadeWeaponsTest (4277 now, 9235 drawn before).
 - Size: this port adds about 3.4 MB compressed; last measured jar 490.8 MB, so about 494 of 500. Free space losslessly before the maces and chain weapons.
+
+### PREVIEW: Spirit of Boreas as the anime's halberd (owner: "it has to match the anime", 2026-12-26)
+- Source: English Black Clover wiki, Spirit of Boreas (chapter 276, episode 172: "shapes a halberd out of condensed wind") and its anime picture. Recipe `clover.boreas`, sheet `boreas_sheet.py`, picture `docs/owner/art/relics_black_clover/spirit_of_boreas_halberd.jpg`; built in Python, not Blender.
+- PORTED on the owner's "Halberd in, bow as Euros" and "make it bigger": details in `docs/magic/spirit_blades.md` (top). About 3.5 blocks long in the hand.
+- NEW: item `spirit_of_euros` (the bow, unchanged), class `BoreasHalberdItem`, Better Combat file, icon. REPLACED: what `spirit_of_boreas` is (bow -> halberd; bows of that name in old worlds become halberds, the owner knows). KEPT: the spell pages of the same name, Zephyr.
+- `port_all.py`: `LIKE` = a new kind of weapon is placed like another one. The remade list still has 356 ids (euros instead of boreas).
+- Test it: `/give @s anime_multiverse:spirit_of_boreas`, `/give @s anime_multiverse:spirit_of_euros`. No advancement: the three wind weapons are creative-only (SpiritBladesAssetsTest forbids data files that name them).
+- Changelog text: 'Spirit of Boreas is a giant wind halberd like in the anime (10 damage, slow, long reach, two hands). The old bow is now its own weapon, Spirit of Euros.'
+
+### NEW: pull the open grimoire closer or push it away (owner: "add a way for players to pull and push back how close or how far the grimoire is from their camera")
+- Hold `=` (closer) or `-` (further) while your grimoire is open in first person; rebind under Controls > Multiverse of Anime. 60 % to 300 %, shown over the hotbar, remembered in `anime_multiverse/grimoire-client.toml` (`visual.grimoireDistance`, 1.0 = the old place).
+- The book stays at the same spot of the screen. Client only, no packet; two key checks per tick, one file write when the key is let go. Other players see no difference. Files: `client/grimoire/GrimoireDistance.java`, `GrimoireFloatClient`, `GrimoireCarry.nudge`. Pushed far away the book can go into a wall in front of you.
+- Changelog text: 'Hold = or - to pull your open grimoire closer or push it further away.'
+
+### FIX: opened grimoires were half size (owner, 2026-12-26: "they are tiny, fix them back to the normal size")
+- Merged the main branch (7.56.0) into this lane for it. Cause: `visual.openGrimoireSize`, default 0.5 since the clover grimoires (slice 3 of the grimoire lane).
+- REPLACED: by `visual.grimoireOpenSize` (0.25 to 1.5, default 1.0 = the size of the original grimoires). A new name on purpose: the old one is saved as 0.5 in every player's file. Third person: as tall as the original open book, its pages somewhat wider.
+- KEPT: the book at the hip (0.84, never changed), Julius's drum, the new books' look. Same quads as before, client only.
+- Changelog text: 'Opened grimoires are back at their normal size (they were drawn at half size).'
+
+### PORTED: Buster Sword (owner: "needs a little fine tuning and redoing")
+- `tools/weaponkit/swords_ref.py`, `buster` (python-built mesh, not Blender), 686 quads, in the mod since the owner's "Put Buster Sword in". REPLACED: only the first remake's mesh and skin; the original stays in the Classic Looks add-on. Changelog text: 'The Buster Sword looks like the real one.' After Final Fantasy VII: slanted chisel point, bevelled bright edge, bolted guard, two materia in real holes, long red grip. Same size and grip as now. Picture: `docs/previews/relics/buster_sword_new.jpg`.
+- Spirit of Boreas: in first person the whole head is on the screen now (an `fpgrip` line in its mesh, `FP` in port_all.py; a display translation does nothing here, the game pins the grip to the hand).
+
+### PORTED: ten hammers and maces (owner: "start on the maces without the zip", "internet search like Skyrim mods")
+- `tools/weaponkit/maces.py` (python-built meshes, not Blender), numbers 155, 157, 161 to 168. In the mod since the owner's yes (2026-12-27), 155 turned so the flat face strikes. REPLACED: only the earlier remakes' meshes and skins; the originals stay in the Classic Looks add-on. Changelog text: 'Ten hammers and maces have new models at the size of their stories.' Pictures: `docs/owner/art/relics_hammers/maces_new.jpg`, `maces_in_hand.jpg`. At most 1150 quads each.
+- Shapes studied from the Elder Scrolls wiki's pictures of the Skyrim maces and warhammers and the God of War wiki's Mjolnir (study only, not committed). No picture of the Vassal Hammer was found, so 168 follows its original here.
+- Sizes, approved: `LORE` in the file (157 1.6 -> 1.1 blocks, 161 1.9 -> 1.0, 163 1.6 -> 2.4, 164 1.5 -> 1.9, the rest about as now). Looks only: reach and damage do not change.
+- The clock hands of 166 turn. First person: `tools/weaponkit/first_person_fit.py` finds the hold point (`FP` in port_all.py) that keeps a wide head on the screen; Mjolnir is .56 there (was .675). Tested by GripTableTest. Better Combat files unchanged.
+- Game pictures: the Starsplitter still showed its older look, because the game draws its animated Genesis mesh (weapon_meshes_vu) first. `tools/weaponkit/motion_star.py` puts the new hammer on that mesh and keeps the meteors, star map, gravity ring, sparks and chain (grown 1.72 times with the head). VuMesh and WeaponGrip.forVu now read `fpgrip` too. Run motion_star.py after every port of 163. Worst case: 554 quads where the old body had 516; no new entities or packets.
+- Still open: 169 to 174 and 176 (chains and a ball that hang and swing).
+
+### PREVIEW, waiting for the owner's yes: 169 to 174 and 176 (owner: "One 169 all the way through literally 176", "the ball actually like hanging")
+- `tools/weaponkit/maces2.py` (python-built meshes, not Blender); pictures `docs/owner/art/relics_hammers/chain_new.jpg`, `chain_in_hand.jpg`, `rems_ball_swing.jpg`. Nothing in the game shows them yet. 175 Magna's Soul Bat is Black Clover and stays out.
+- Rem's ball follows the anime clip on the Re:Zero wiki (study only, not committed). No picture was found for the Lightworker's Scepter, Demon Shovel and Club of Rot: they follow the mod's own old looks.
+- `client/motion/HangMath.java`: gravity, links that keep their length, a heavy ball. Nothing calls it yet. The old `SwingMath` springs have no gravity. Worst case per weapon and frame: 4 substeps x 11 passes x 6 links, no allocation; it is meant to run under SwingRuntime's caps (48 holders, 24 blocks). The ball passes through the ground, the arm and the haft (no collision).
+- To do after the yes: a `hang` line in the mesh read by SwingRig, SwingRuntime.prepare placing the bones from HangMath, the port (`LORE`, `FP`), a game test. The chain is modelled the way it hangs in the vanilla hand (`DOWN`).
+- Film: `maces.py <dir> x.png rems_morning_star --next --hand`, then `hang_strip.py` (its class path needs HangMath, SwingMath and `Strip.java`).
+
+### PAUSED 2026-12-27 (owner's word, passed on by the main chat)
+- Done: everything above marked as ported, up to the ten hammers and maces (server smoke green on 5c9737363).
+- Half done: 169 to 174 and 176 are previews waiting for the owner's yes; HangMath is written and tested but nothing calls it.
+- Next: send the owner the game pictures of 162 to 167 (run 52146587976, artifact client-shots, relics_used_<id>_1/2/3.png; look at each first), then port the seven after the yes.

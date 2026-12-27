@@ -46,7 +46,25 @@ final class TrioShots {
             "cast:spike:spike_snare 20", "cast:gravity:gravity_sphere 4 8 16", "cast:gravity:gravity_well 40", "cast:gravity:crushing_weight 10 18", "back:gravity:demon_king 40",
             "back:gravity:weightless_burst 12", "cast:slash:slash_wave 4 8", "back:slash:death_scythe 8 20", "back:slash:lunatic_slash 10", "cast:slash:adaptive_edge 6 16",
             "back:slash:reaper_field 30", "cast:spatial:space_cut 5 10", "cast:spatial:unopening_red_room 30", "cast:spatial:gate_strike 5 14", "back:spatial:dimensional_armour 8 16",
-            "cast:spatial:dimension_collapse 30 56"};
+            "cast:spatial:dimension_collapse 30 56",
+            // group 5
+            "blood.1 6 11", "blood.2 40", "blood.3 7 14", "old_blood.1 11", "old_blood.2 40", "old_blood.3 12", "air.1 6 11", "air.2 40", "air.3 7 14", "old_air.1 11", "old_air.2 40",
+            "old_air.3 12", "black_oil.1 6 11", "black_oil.2 40", "black_oil.3 7 14", "old_black_oil.1 11", "old_black_oil.2 40", "old_black_oil.3 12", "briar.1 6 11", "briar.2 40",
+            "briar.3 7 14", "old_briar.1 11", "old_briar.2 40", "old_briar.3 12", "bubble.1 6 11", "bubble.2 40", "bubble.3 7 14", "old_bubble.1 11", "old_bubble.2 40", "old_bubble.3 12",
+            "copper.1 6 11", "copper.2 40", "copper.3 7 14", "old_copper.1 11", "old_copper.2 40", "old_copper.3 12", "painting.1 6 11", "painting.2 40", "painting.3 7 14",
+            "old_painting.1 11", "old_painting.2 40", "old_painting.3 12", "cast:blood:blood_whip 5 10", "cast:blood:crimson_rain 40", "cast:air:attribute_bolt 5 10",
+            "cast:air:attribute_field 40", "cast:black_oil:tar_pit 40", "back:black_oil:oil_slide 8 16", "cast:bubble:bubble_strike 5 12", "cast:bubble:bubble_trap 20",
+            "back:bubble:bubble_barrier 20", "cast:copper:copper_strike 5 11", "cast:copper:conduction_field 40", "back:copper:copper_plating 12", "cast:painting:brushstroke 5 12",
+            "cast:painting:deux_tempetes 8 20",
+            // Sand, Mist, Magma, Explosion, Storm
+            "sand.1 6 11", "sand.2 40", "sand.3 7 14", "old_sand.1 9", "old_sand.2 40", "old_sand.3 12", "mist.1 6 11", "mist.2 40", "mist.3 7 14", "old_mist.1 9", "old_mist.2 40", "old_mist.3 12",
+            "magma.1 6 11", "magma.2 40", "magma.3 7 14", "old_magma.1 9", "old_magma.2 40", "old_magma.3 12", "explosion.1 6 11", "explosion.2 26 40", "explosion.3 5 9 16", "old_explosion.1 9",
+            "old_explosion.2 40", "old_explosion.3 12", "storm.1 6 11", "storm.2 40", "storm.3 8 15", "old_storm.1 9", "old_storm.2 40", "old_storm.3 12",
+            "cast:sand:sand_bullets 5 10", "cast:sand:sandstorm 40", "cast:sand:quicksand_tomb 12 26 44", "back:sand:dust_veil 20",
+            "cast:mist:vapor_lance 6 12", "cast:mist:mist_prison 12 26", "back:mist:concealing_fog 40", "cast:mist:concealing_fog 40", "back:mist:mist_doubles 20",
+            "cast:magma:lava_whip 6 11", "cast:magma:magma_pool 40", "cast:magma:eruption 8 15", "cast:magma:supervolcano 12", "back:magma:supervolcano 12",
+            "cast:explosion:cluster_bomb 6 11", "cast:explosion:chain_detonation 20", "cast:explosion:megaton_crater 6 11", "back:explosion:carpet_blast 14 24", "cast:explosion:shockwave_ring 8",
+            "cast:storm:squall_front 6 12", "back:storm:thundercloud 40", "cast:storm:storm_maelstrom 8 16", "back:storm:tempest_ring 10", "cast:storm:tempest_ring 10", "back:sand:sand_wall 20"};
     private static int step = -1, take, pic, at;
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
@@ -94,7 +112,7 @@ final class TrioShots {
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
             run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "tp @s " + (real ? "200 -60 200 0 5" : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
-            if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room"));                                  // a binding is refused on a villager
+            if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room") || what.endsWith(":bubble_trap") || what.endsWith(":quicksand_tomb") || what.endsWith(":mist_prison"));                                  // a binding is refused on a villager
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
             if (zone) { run(mc, "gamemode creative @s"); p.getAbilities().flying = true; p.onUpdateAbilities(); }
             pic = 1; at = 0;

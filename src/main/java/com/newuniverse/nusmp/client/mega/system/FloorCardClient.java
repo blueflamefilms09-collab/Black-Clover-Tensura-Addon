@@ -124,7 +124,7 @@ public final class FloorCardClient {
                 cached = FloorCardLines.compose(card, FloorCardClient::tr, KEY.getTranslatedKeyMessage().getString(), true);
                 cachedFor = card;
             }
-            int road = card.floor() > 0 ? 1 : 2;
+            int road = com.newuniverse.nusmp.labyrinth.mega.OneRoad.looksHoly(card.themeId(), card.floor()) ? 1 : 2;
             FloorCardLayout.Frame f = layout.layout(cached, tr(SystemText.HEADER, "[ SYSTEM ]"), road, g.guiWidth(), g.guiHeight(), SystemClientConfig.alpha(), fade, time);
             com.newuniverse.nusmp.client.ui.move.GuiMove.report("floor_card", f.x(), f.y(), f.w(), f.h());          // GUI Move: where the report is drawn (the layer hook moves it)
             for (Op op : f.ops()) {

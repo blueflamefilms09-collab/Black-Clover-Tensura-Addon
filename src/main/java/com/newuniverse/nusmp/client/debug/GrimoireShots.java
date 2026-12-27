@@ -17,7 +17,7 @@ final class GrimoireShots {
     private GrimoireShots() {}
 
     private static final String[] BOOKS = {"fuegoleon", "yuno", "asta", "mars", "julius", "FLAME:WATER", "ICE:LIGHTNING", "EYE:BRIAR"};
-    private static int step = -1;
+    private static int step = -1, near;
 
     /** Fills the inventory with 36 of the redrawn books, from number {@code from} on: the named owners' first, then the magics'. */
     private static void great(Player p, int from) {
@@ -58,8 +58,19 @@ final class GrimoireShots {
                 case 2 -> { ClientShot.shot(mc, n + "1_opening"); return 14; }
                 case 3 -> { ClientShot.shot(mc, n + "2_pages"); return 40; }
                 case 4 -> { ClientShot.shot(mc, n + "3_open"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); return 10; }
-                case 5 -> { ClientShot.shot(mc, n + "4_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(56); return 10; }
-                case 6 -> { ClientShot.shot(mc, n + "5_own_view"); GrimoireFloatClient.flip(id, false, spell(b, 1)); return 6; }
+                case 5 -> { ClientShot.shot(mc, n + "4_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); return 10; }
+                case 6 -> {
+                    ClientShot.shot(mc, n + new String[]{"5_own_view", "8_pulled_in", "9_pushed_away"}[near]);
+                    if (book == 0 && near < 2) {                                 // the first book also as near and as far as the keys = and - can bring it
+                        com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.distance(near++ == 0 ? 0.6f : 2f);
+                        step--;
+                        return 10;
+                    }
+                    near = 0;
+                    com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.distance(1f);
+                    GrimoireFloatClient.flip(id, false, spell(b, 1));
+                    return 6;
+                }
                 case 7 -> { ClientShot.shot(mc, n + "6_spell_change"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(36); GrimoireFloatClient.receive(id, ItemStack.EMPTY, ""); return 5; }
                 case 8 -> { ClientShot.shot(mc, n + "7_closing"); return 30; }
                 default -> { if (book == 2) mc.player.connection.sendCommand("time set midnight"); return 5; }
@@ -89,7 +100,27 @@ final class GrimoireShots {
             case 4 -> { ClientShot.shot(mc, "system_grim_9_great_b_off"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showGreatCovers(true); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showClover(false); return 60; }
             case 5 -> { ClientShot.shot(mc, "system_grim_9_great_b_classic"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showClover(true); mc.setScreen(null); return 60; }      // the first books of the mod, to compare
             case 6 -> { ClientShot.shot(mc, "system_grim_9_hand_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.options.fov().set(70); return 15; }
-            default -> { ClientShot.shot(mc, "system_grim_9_hand_own"); return 0; }
+            case 7 -> {                                                              // the four crafted Reinforcement spells: the items, their pages in a book, the strongest one cast
+                ClientShot.shot(mc, "system_grim_9_hand_own");
+                for (int i = 0; i < 36; i++) p.getInventory().items.set(i, i < 4 ? new ItemStack(com.newuniverse.nusmp.item.NUItems.REINFORCEMENT_PAGES.get(i).get()) : ItemStack.EMPTY);
+                mc.player.connection.sendCommand("anime_multiverse grimoire crafted @s give all");
+                mc.setScreen(new InventoryScreen(p));
+                return 40;
+            }
+            case 8 -> { ClientShot.shot(mc, "system_grim_10_crafted_items"); mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); return 5; }
+            case 9, 10, 11, 12 -> {
+                int k = s - 10 * BOOKS.length - 9;
+                if (k > 0) ClientShot.shot(mc, "system_grim_10_crafted_page_" + k);
+                GrimoireFloatClient.receive(id, GrimoireItem.createUnbound(GrimoireCover.FOUR_LEAF, MagicType.FLAME, null), com.newuniverse.nusmp.book.CraftedSpells.Metal.values()[k].pageId());
+                return k == 0 ? 80 : 50;
+            }
+            case 13 -> {
+                ClientShot.shot(mc, "system_grim_10_crafted_page_4");
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                mc.player.connection.sendCommand("anime_multiverse grimoire show @s FLAME reinforce_hihiirokane");
+                return 12;
+            }
+            default -> { ClientShot.shot(mc, "system_grim_10_crafted_cast"); return 0; }
         }
     }
 }

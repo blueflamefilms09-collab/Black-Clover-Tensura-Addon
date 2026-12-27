@@ -50,7 +50,7 @@ class LadderRulesTest {
         s = new LadderRules.State(0, 1, 0, true, 0);
         assertFalse(LadderRules.canClimb(s, 0), "admin cap");
         assertTrue(LadderRules.canClimb(s, 4));
-        s = LadderRules.climb(s);
+        s = LadderRules.enter(s, LadderRules.above(s.step(), false, false), 0);
         assertEquals(1, s.step());
         assertFalse(s.seal(), "the seal is spent");
         assertFalse(LadderRules.earnsSeal(new LadderRules.State(4, 1, 0, false, 0), true, 1e9, 1), "nothing above Hell");
@@ -81,7 +81,37 @@ class LadderRulesTest {
     void namesParse() {
         assertEquals(LadderRules.HELL, LadderRules.parse("hell"));
         assertEquals(LadderRules.TRIAL, LadderRules.parse("1"));
-        assertEquals(-1, LadderRules.parse("heaven"));
+        assertEquals(-1, LadderRules.parse("limbo"));
         assertEquals("Purgatory", LadderRules.name(2));
+    }
+
+    @Test
+    void threeDifficultiesAndTheSkillsThatPush() {
+        assertEquals(LadderRules.EXTRA, LadderRules.as(LadderRules.ABYSS, true), "an old step becomes Extra");
+        assertEquals(LadderRules.HELL, LadderRules.as(LadderRules.HELL, true));
+        assertEquals(LadderRules.EXTRA, LadderRules.above(LadderRules.NORMAL, true, true));
+        assertEquals(LadderRules.HEAVEN, LadderRules.above(LadderRules.EXTRA, true, true));
+        assertEquals(LadderRules.HELL, LadderRules.above(LadderRules.EXTRA, true, false));
+        assertEquals(-1, LadderRules.above(LadderRules.HEAVEN, true, false));
+        assertEquals(LadderRules.EXTRA, LadderRules.below(LadderRules.HEAVEN));
+        assertEquals(LadderRules.NORMAL, LadderRules.below(LadderRules.EXTRA));
+        assertEquals(LadderRules.EXTRA, LadderRules.pushed(0, true, false, false, 4));
+        assertEquals(LadderRules.HELL, LadderRules.pushed(LadderRules.EXTRA, false, true, true, 4));
+        assertEquals(LadderRules.HEAVEN, LadderRules.pushed(LadderRules.HEAVEN, false, true, false, 4), "who is up there stays");
+        assertEquals(LadderRules.EXTRA, LadderRules.pushed(0, false, true, false, 3), "the admin cap holds");
+        assertEquals(0, LadderRules.pushed(0, true, true, true, 0));
+        assertEquals(0, LadderRules.pushed(0, false, false, false, 4));
+    }
+
+    @Test
+    void newNumbersComeInSlowlyAndHeavenCharges() {
+        long now = 1_000_000L;
+        LadderRules.State s = LadderRules.enter(LadderRules.State.FRESH, LadderRules.HELL, now);
+        assertEquals(1.0, LadderRules.taken(s, now), 1e-9);
+        assertEquals(1.75, LadderRules.taken(s, now + LadderRules.EASE_MS / 2), 1e-9);
+        assertEquals(2.5, LadderRules.taken(LadderRules.add(s, 50), now + LadderRules.EASE_MS * 2), 1e-9);
+        assertEquals(2.5, LadderRules.taken(new LadderRules.State(LadderRules.HELL, 1, 0, false, 0), now), 1e-9, "an old save has the full numbers at once");
+        assertEquals(50, LadderRules.death(new LadderRules.State(LadderRules.HEAVEN, 1, 100, false, 0)).points());
+        assertEquals(100, LadderRules.death(new LadderRules.State(LadderRules.EXTRA, 1, 100, false, 0)).points());
     }
 }

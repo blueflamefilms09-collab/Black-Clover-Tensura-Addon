@@ -20,10 +20,30 @@ final class AvatarKit {
 
     private static final String OWN = "nusmpAvatarKit";
 
-    /** Each choice of {@link AvatarLooks#WEAPONS} after the first: the Tensura item and the vanilla one that stands in for it. */
-    private static final String[][] ITEMS = {{}, {"tensura:iron_long_sword", "minecraft:iron_sword"}, {"tensura:iron_katana", "minecraft:iron_sword"},
-            {"tensura:iron_great_sword", "minecraft:iron_axe"}, {"tensura:iron_spear", "minecraft:iron_sword"}, {"tensura:iron_kodachi", "minecraft:iron_sword"},
-            {"minecraft:iron_axe", "minecraft:iron_axe"}, {"tensura:iron_scythe", "minecraft:iron_hoe"}, {"tensura:short_bow", "minecraft:bow"}};
+    /** Each choice of {@link AvatarLooks#WEAPONS} after the first, by quality from plain to legendary, then what stands in for one that is not there. {@code *} = Tensura's metal of that quality. */
+    private static final String[][] ITEMS = {{}, {"*long_sword"}, {"*katana"}, {"*great_sword"}, {"*spear"}, {"*kodachi"}, {"*axe"}, {"*scythe"},
+            {"tensura:short_bow", "tensura:long_bow", "tensura:war_bow", "tensura:war_spider_bow", "minecraft:bow"},
+            {"tensura:low_magic_staff", "tensura:medium_magic_staff", "tensura:high_magic_staff", "anime_multiverse:cantors_cinderstaff"},
+            {"anime_multiverse:apprentice_birch_wand", "anime_multiverse:wand_of_bubbles", "anime_multiverse:wand_o_wisp", "anime_multiverse:wand_of_the_wisdom_king"}, {"*short_sword"},
+            {"minecraft:mace", "anime_multiverse:familia_smiths_mace", "anime_multiverse:cairnbreaker_maul", "anime_multiverse:doom_hammer"}};
+    private static final String[] METAL = {"iron", "low_magisteel", "high_magisteel", "adamantite"};
+
+    /** The item of a choice at a quality; the next lower quality when there is none. */
+    static Item item(int type, int tier) {
+        String[] row = ITEMS[type];
+        boolean metal = row[0].startsWith("*");
+        for (int k = tier; k >= 0; k--) {
+            Item it = item(metal ? "tensura:" + METAL[k] + "_" + row[0].substring(1) : row[Math.min(k, row.length - 1)]);
+            if (it != null) return it;
+        }
+        Item last = item(metal ? "minecraft:iron_" + row[0].substring(1) : row[row.length - 1]);
+        return last != null ? last : Items.IRON_SWORD;
+    }
+
+    private static Item item(String id) {
+        Item it = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+        return it == Items.AIR ? null : it;
+    }
 
     private static int own(AvatarRules.Family f) {
         return switch (f) {
@@ -36,14 +56,6 @@ final class AvatarKit {
             case WIGHT, DAEMON -> 7;
             case ELF, HARPY -> 8;
         };
-    }
-
-    private static Item item(String... ids) {
-        for (String id : ids) {
-            Item it = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
-            if (it != Items.AIR) return it;
-        }
-        return Items.IRON_SWORD;
     }
 
     private static ItemStack mine(ItemStack s) {
@@ -60,8 +72,18 @@ final class AvatarKit {
 
     /** {@code choice} 0 = the race's own weapon. */
     static ItemStack weapon(String key, int choice) {
-        int k = choice > 0 && choice < ITEMS.length ? choice : own(AvatarRaces.family(key));
-        return mine(new ItemStack(item(ITEMS[k])));
+        int type = AvatarLooks.weaponType(choice);
+        return mine(new ItemStack(item(type > 0 ? type : own(AvatarRaces.family(key)), AvatarLooks.weaponTier(choice))));
+    }
+
+    /** Puts a new weapon into its hand; the old one goes into its bag. */
+    static void arm(CloneEntity c, String key, int choice) {
+        ItemStack weapon = weapon(key, choice), old = c.getMainHandItem().copy();
+        c.setItemSlot(EquipmentSlot.MAINHAND, weapon);
+        AvatarPathService.syncGear(c);
+        if (!old.isEmpty() && own(old)) old.remove(DataComponents.CUSTOM_DATA);          // the new one is now the one it prefers
+        if (!old.isEmpty() && !store(c, old)) c.spawnAtLocation(old);
+        if (weapon.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem && count(c, Items.ARROW) == 0) store(c, mine(new ItemStack(Items.ARROW, 64)));
     }
 
     static void give(CloneEntity c, String key, int choice) {

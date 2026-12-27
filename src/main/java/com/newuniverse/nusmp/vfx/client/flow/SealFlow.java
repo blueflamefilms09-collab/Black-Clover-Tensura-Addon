@@ -8,7 +8,14 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** Sealing Magic as flowing magic, after the same design as ArcaneSpellLayer + ArcaneSpellSealFx (which stay): gold seal circles, chains that close, a padlock, three circles that turn into a crystal. The target stands at 0,0,0; {@code p} 1 = as tall as a player. Ticks. */
 final class SealFlow {
     private SealFlow() {}
-    private static final int GOLD = 0xFFFFB646, AMBER = 0xFFE07E1C, RUST = 0xFF7A3A10, CREAM = 0xFFFFE2A0, WHITE = 0xFFFFFFFF, BRASS = 0xFFF2C25A, BRONZE = 0xFF7C4E1C, STEEL = 0xFFF0E0BC, DARK = 0xFF1C1008;
+    private static final int WHITE = 0xFFFFFFFF, DARK = 0xFF1C1008;
+    /** The four colours of Sealing Magic, as SealTint: gold, blue (Secre's), blue with gold metal, blue with silver metal. Light, the glow behind it, palest light; metal in shade, metal in light, the glow of the metal, the bow of a lock. */
+    private static final int[][] INKS = {{0xFFFFB646, 0xFFE07E1C, 0xFFFFE2A0, 0xFF7C4E1C, 0xFFF2C25A, 0xFFE07E1C, 0xFFF0E0BC}, {0xFF4A9CFF, 0xFF1F5CE8, 0xFFCDE8FF, 0xFF153A8C, 0xFF6CB4FF, 0xFF1F5CE8, 0xFFCDE8FF},
+            {0xFF4A9CFF, 0xFF1F5CE8, 0xFFCDE8FF, 0xFF7C4E1C, 0xFFF2C25A, 0xFFE07E1C, 0xFFF0E0BC}, {0xFF4A9CFF, 0xFF1F5CE8, 0xFFCDE8FF, 0xFF5A6478, 0xFFF0F4FA, 0xFF8FB8E8, 0xFFF0F4FA}};
+    static int GOLD, AMBER, CREAM, BRONZE, BRASS, RIM_GLOW, STEEL;
+    static { ink(0); }
+    /** The colours of what is drawn next. Render thread only. */
+    static void ink(int look) { int[] c = INKS[look]; GOLD = c[0]; AMBER = c[1]; CREAM = c[2]; BRONZE = c[3]; BRASS = c[4]; RIM_GLOW = c[5]; STEEL = c[6]; }
     private static final float[] B = new float[9];
 
     // ------------------------------------------------------------------ Seal, Grand Seal, Sealing Chains
@@ -110,18 +117,19 @@ final class SealFlow {
 
     // ------------------------------------------------------------------ the padlock
     /** A solid padlock that faces you, leaning by {@code swing}; {@code open} lifts its shackle and turns it aside. */
-    private static void lock(MagicMesh m, float x, float y, float z, float s, float swing, float open, float on, float glow) {
+    static void lock(MagicMesh m, float x, float y, float z, float s, float swing, float open, float on, float glow) { lock(m, x, y, z, s, swing, open, on, glow, BRONZE, BRASS, CREAM, STEEL, GOLD); }
+    static void lock(MagicMesh m, float x, float y, float z, float s, float swing, float open, float on, float glow, int dark, int light, int shine, int bow, int lamp) {
         float ex = m.eye(0) - x, ez = m.eye(2) - z, l = Math.max(0.01f, len(ex, 0, ez)), c = cos(swing), d = sin(swing); ex /= l; ez /= l;
         B[6] = ex; B[7] = 0; B[8] = ez; B[0] = ez * c; B[1] = d; B[2] = -ex * c; B[3] = -ez * d; B[4] = c; B[5] = ex * d;
         // the shackle: legs into the body, a round bow over them
         float up = s * (0.62f + 0.55f * open);
         for (int i = 0; i <= 12; i++) { float f = i / 12f, u, v; if (i <= 2) { u = -0.52f; v = -0.6f + 0.5f * i / 2f * 1.2f; } else if (i >= 10) { u = 0.52f; v = (open > 0.5f ? 0.05f : -0.6f + 0.6f * (12 - i) / 2f); if (open > 0.5f && i > 10) v -= 0.12f * (i - 10); } else { float g = PI * (i - 3) / 6f; u = -0.52f * cos(g); v = 0.02f + 0.62f * sin(g); } put(i, x, y, z, u * s, v * s + up, -0.02f * s); W[i] = 0.135f * s; }
-        stem(m, 13, 8, alpha(BRONZE, 1), STEEL, GOLD, 0, 0);
-        box(m, x, y, z, 0, 0, 0, 0.86f * s, 0.68f * s, 0.26f * s, BRONZE, BRASS); box(m, x, y, z, 0, 0, 0.03f * s, 0.74f * s, 0.56f * s, 0.28f * s, BRASS, CREAM);
-        for (int q = 0; q < 4; q++) box(m, x, y, z, (q % 2 == 0 ? -0.72f : 0.72f) * s, (q < 2 ? -0.54f : 0.54f) * s, 0.06f * s, 0.10f * s, 0.10f * s, 0.27f * s, BRONZE, GOLD);
+        stem(m, 13, 8, alpha(dark, 1), bow, light, 0, 0);
+        box(m, x, y, z, 0, 0, 0, 0.86f * s, 0.68f * s, 0.26f * s, dark, light); box(m, x, y, z, 0, 0, 0.03f * s, 0.74f * s, 0.56f * s, 0.28f * s, light, shine);
+        for (int q = 0; q < 4; q++) box(m, x, y, z, (q % 2 == 0 ? -0.72f : 0.72f) * s, (q < 2 ? -0.54f : 0.54f) * s, 0.06f * s, 0.10f * s, 0.10f * s, 0.27f * s, dark, light);
         // the keyhole: a dark round and wedge, light in it
-        for (int k = 0; k < 2; k++) { float f = 0.335f * s + 0.004f, w = k == 0 ? 1.45f : 1; int col = k == 0 ? BRONZE : blend(DARK, 0xFFFFB030, clamp(glow)); for (int i = 0; i <= 12; i++) { float a = TAU * i / 12; node(m, x, y, z, 0, 0.12f * s, f + 0.006f * k, col); node(m, x, y, z, cos(a) * 0.17f * s * w, 0.12f * s + sin(a) * 0.17f * s * w, f + 0.006f * k, col); } m.net(MOON, false, 2); node(m, x, y, z, -0.07f * s * w, 0.10f * s, f + 0.006f * k, col); node(m, x, y, z, 0.07f * s * w, 0.10f * s, f + 0.006f * k, col); node(m, x, y, z, -0.14f * s * w, -0.32f * s * (0.9f + 0.1f * w), f + 0.006f * k, col); node(m, x, y, z, 0.14f * s * w, -0.32f * s * (0.9f + 0.1f * w), f + 0.006f * k, col); m.net(MOON, false, 2); }
-        m.sprite(SOFT, true, x + ex * 0.4f * s, y, z + ez * 0.4f * s, 0.55f * s, 0, alpha(GOLD, 0.55f * glow));
+        for (int k = 0; k < 2; k++) { float f = 0.335f * s + 0.004f, w = k == 0 ? 1.45f : 1; int col = k == 0 ? dark : blend(DARK, lamp, clamp(glow)); for (int i = 0; i <= 12; i++) { float a = TAU * i / 12; node(m, x, y, z, 0, 0.12f * s, f + 0.006f * k, col); node(m, x, y, z, cos(a) * 0.17f * s * w, 0.12f * s + sin(a) * 0.17f * s * w, f + 0.006f * k, col); } m.net(MOON, false, 2); node(m, x, y, z, -0.07f * s * w, 0.10f * s, f + 0.006f * k, col); node(m, x, y, z, 0.07f * s * w, 0.10f * s, f + 0.006f * k, col); node(m, x, y, z, -0.14f * s * w, -0.32f * s * (0.9f + 0.1f * w), f + 0.006f * k, col); node(m, x, y, z, 0.14f * s * w, -0.32f * s * (0.9f + 0.1f * w), f + 0.006f * k, col); m.net(MOON, false, 2); }
+        m.sprite(SOFT, true, x + ex * 0.4f * s, y, z + ez * 0.4f * s, 0.55f * s, 0, alpha(lamp, 0.55f * glow));
     }
     private static void put(int i, float x, float y, float z, float u, float v, float w) { X[i] = x + B[0] * u + B[3] * v + B[6] * w; Y[i] = y + B[1] * u + B[4] * v + B[7] * w; Z[i] = z + B[2] * u + B[5] * v + B[8] * w; }
     private static void node(MagicMesh m, float x, float y, float z, float u, float v, float w, int c) { m.node(x + B[0] * u + B[3] * v + B[6] * w, y + B[1] * u + B[4] * v + B[7] * w, z + B[2] * u + B[5] * v + B[8] * w, 0.4f, 0.4f, c); }
