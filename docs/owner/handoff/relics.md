@@ -147,3 +147,10 @@
 - The clock hands of 166 turn. First person: `tools/weaponkit/first_person_fit.py` finds the hold point (`FP` in port_all.py) that keeps a wide head on the screen; Mjolnir is .56 there (was .675). Tested by GripTableTest. Better Combat files unchanged.
 - Game pictures: the Starsplitter still showed its older look, because the game draws its animated Genesis mesh (weapon_meshes_vu) first. `tools/weaponkit/motion_star.py` puts the new hammer on that mesh and keeps the meteors, star map, gravity ring, sparks and chain (grown 1.72 times with the head). VuMesh and WeaponGrip.forVu now read `fpgrip` too. Run motion_star.py after every port of 163. Worst case: 554 quads where the old body had 516; no new entities or packets.
 - Still open: 169 to 174 and 176 (chains and a ball that hang and swing).
+
+### PREVIEW, waiting for the owner's yes: 169 to 174 and 176 (owner: "One 169 all the way through literally 176", "the ball actually like hanging")
+- `tools/weaponkit/maces2.py` (python-built meshes, not Blender); pictures `docs/owner/art/relics_hammers/chain_new.jpg`, `chain_in_hand.jpg`, `rems_ball_swing.jpg`. Nothing in the game shows them yet. 175 Magna's Soul Bat is Black Clover and stays out.
+- Rem's ball follows the anime clip on the Re:Zero wiki (study only, not committed). No picture was found for the Lightworker's Scepter, Demon Shovel and Club of Rot: they follow the mod's own old looks.
+- `client/motion/HangMath.java`: gravity, links that keep their length, a heavy ball. Nothing calls it yet. The old `SwingMath` springs have no gravity. Worst case per weapon and frame: 4 substeps x 11 passes x 6 links, no allocation; it is meant to run under SwingRuntime's caps (48 holders, 24 blocks). The ball passes through the ground, the arm and the haft (no collision).
+- To do after the yes: a `hang` line in the mesh read by SwingRig, SwingRuntime.prepare placing the bones from HangMath, the port (`LORE`, `FP`), a game test. The chain is modelled the way it hangs in the vanilla hand (`DOWN`).
+- Film: `maces.py <dir> x.png rems_morning_star --next --hand`, then `hang_strip.py` (its class path needs HangMath, SwingMath and `Strip.java`).

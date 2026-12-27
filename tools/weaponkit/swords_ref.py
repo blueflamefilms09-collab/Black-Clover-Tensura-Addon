@@ -219,7 +219,7 @@ NAMES = dict(buster_sword="67. Buster Sword", black_gunblade_of_envy="15. Black 
 
 def turned(m, k, w, h, deg):
     """The weapon alone, upright, turned about its own length."""
-    ly, Q, _, _ = m["quads"]; q = Q[ly == 0].reshape(-1, 3); c = (q.min(0) + q.max(0)) / 2; f = 1 / np.ptp(q[:, 1]); a = math.radians(deg); T = np.array(((math.cos(a), 0, math.sin(a)), (0, 1, 0), (-math.sin(a), 0, math.cos(a))))
+    ly, Q, _, _ = m["quads"]; q = Q[ly == 0].reshape(-1, 3); c = (q.min(0) + q.max(0)) / 2; f = 1 / max(np.ptp(q[:, 1]), np.ptp(q[:, 0]) * h / w); a = math.radians(deg); T = np.array(((math.cos(a), 0, math.sin(a)), (0, 1, 0), (-math.sin(a), 0, math.cos(a))))
     s = V.Scene(w, h, np.array((0, 1e-3, 3.0)), (0, 0, 0), 20, (.36, .39, .46), up=(0, 1, 0)); V.put(s, m, k, lambda p, d: p @ T.T if d else ((p - c) * f) @ T.T); return s.image()
 
 

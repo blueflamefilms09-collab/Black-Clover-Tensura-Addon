@@ -1,6 +1,6 @@
 """Hammers and maces, second remake (owner, 2026-12-27: "an actual mace", shapes after the maces and warhammers of Skyrim, sizes after the lore).
 Every one has its own head, shaft and end piece and keeps what its original was known by. L = its own length in skin pixels, LORE = its length in blocks.
-python -B maces.py <model dir> <sheet.png> [ids] [--hand]     a look at them, alone or in the hand at their LORE size"""
+python -B maces.py <model dir> <sheet.png> [ids] [--hand] [--next]     a look at them, alone or in the hand at their LORE size (--next: maces2.py)"""
 import math, os, sys
 from crossbows import *
 
@@ -16,6 +16,8 @@ def paint(h, n, c, kind, seed):
             elif kind == "wood": v = mix(b, lo, .4) if (x * 5 + seed) % 4 == 0 else b; v = mix(v, hi, .22) if (y + x * 7) % 13 == 0 else v
             elif kind == "wrap": v = (mix(b, hi, .3), b, b, mix(b, lo, .75))[(y + x) % 4]
             elif kind == "cord": v = (mix(b, hi, .35), b, mix(b, lo, .7))[y % 3]
+            elif kind == "sheet": v = mix(b, hi, .22) if blot[y, x] > .84 else mix(b, lo, .22) if blot[y, x] < .16 else b
+            elif kind == "bark": v = mix(b, lo, .5) if (x * 3 + y // 5 + seed) % 5 == 0 else mix(b, hi, .2) if blot[y, x] > .8 else b
             elif kind == "pages": v = mix(b, lo, .35) if x % 2 else b
             if kind in ("steel", "stone") and h > 4 and n > 4:
                 if y == 0 or x == 0: v = mix(v, hi, .75)
@@ -272,6 +274,7 @@ if __name__ == "__main__":
     import json, all_run
     from swords_ref import turned
     from PIL import Image, ImageDraw, ImageFont
+    if "--next" in sys.argv: from maces2 import R, LORE, NUMBER
     out, png = sys.argv[1:3]; only = sys.argv[3].split(",") if len(sys.argv) > 3 and sys.argv[3][0] != "-" else list(R); all_run.RS.update(R); os.makedirs(out, exist_ok=True); F_ = lambda n: ImageFont.load_default(n)
     lang = json.load(open(os.path.join(V.A, "lang/en_us.json"))); W_, H_ = (680, 640) if "--hand" in sys.argv else (560, 720)
     def build(i, size):
@@ -281,12 +284,18 @@ if __name__ == "__main__":
         try: return all_run.build(i, out)
         finally: all_run.export = real
     def held(i):
-        import compare as CP
+        import compare as CP; low = i in ("rems_morning_star", "aurora_tonic_tray")
         m, q = build(i, LORE[i]); ly, P, _, _ = V.load(all_run.mesh_of(i)[0])["quads"]; o = V.load(all_run.mesh_of(i)[0]); now = np.ptp(P[ly == 0][..., 1]) * o["place"][3] * V.gl.read_display(A.display(i), "thirdperson_righthand")[2]
-        im = Image.new("RGB", (W_, H_ + 90), (16, 18, 26)); im.paste(CP.hand(m, os.path.join(out, i), i, W_, H_, yaw=125, dist=6.2, target=(.1, 1.15, -1.0), bg=(.36, .39, .46), bright=1), (0, 0)); d = ImageDraw.Draw(im)
+        im = Image.new("RGB", (W_, H_ + 90), (16, 18, 26)); im.paste(CP.hand(m, os.path.join(out, i), i, W_, H_, arm=18 if low else 38, yaw=125, dist=6.2, target=(.1, 1.15, -1.0), bg=(.36, .39, .46), bright=1), (0, 0)); d = ImageDraw.Draw(im)
         d.text((12, H_ + 6), "%d. %s" % (NUMBER[i], lang["item.anime_multiverse." + i]), font=F_(32), fill="white"); d.text((12, H_ + 46), "%.1f blocks long (now %.1f)" % (LORE[i], now), font=F_(28), fill=(255, 214, 110)); return im
+    def upright(m, i):
+        """The tray and the hanging ball are shown the way they hang in the hand."""
+        if i not in ("rems_morning_star", "aurora_tonic_tray"): return m
+        from maces2 import DOWN
+        a = math.atan2(-DOWN[0], -DOWN[1]); T = np.array(((math.cos(a), math.sin(a), 0), (-math.sin(a), math.cos(a), 0), (0, 0, 1)))
+        return dict(m, quads=tuple(q @ T if getattr(q, "shape", (0,))[-1] == 3 else q for q in m["quads"]))
     def cell(i):
-        m, q = all_run.build(i, out); print(i, q, flush=True); k = os.path.join(out, i); im = Image.new("RGB", (W_, H_ + 50), (16, 18, 26)); im.paste(turned(m, k, W_, H_, 28), (0, 0)); d = ImageDraw.Draw(im)
+        m, q = all_run.build(i, out); print(i, q, flush=True); k = os.path.join(out, i); m = upright(m, i); im = Image.new("RGB", (W_, H_ + 50), (16, 18, 26)); im.paste(turned(m, k, W_, H_, 28), (0, 0)); d = ImageDraw.Draw(im)
         d.text((12, H_ + 6), "%d. %s" % (NUMBER[i], lang["item.anime_multiverse." + i]), font=F_(32), fill="white"); return im
     cell = held if "--hand" in sys.argv else cell
     with Pool(4) as p: c = p.map(cell, only)
