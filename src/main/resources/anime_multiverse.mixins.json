@@ -21,7 +21,8 @@
     "client.FourKingdomsSlotMixin",
     "client.PlayerModelMixin", "client.PlayerRendererMixin", "client.ItemInHandLayerMixin",
     "client.OneGrimoireListMixin",
-    "client.AttackIconMixin"
+    "client.AttackIconMixin",
+    "client.StormCloudMixin"
   ],
   "injectors": {
     "defaultRequire": 0
