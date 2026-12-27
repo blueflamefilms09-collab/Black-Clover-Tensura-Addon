@@ -75,6 +75,7 @@ public final class BlackCatClient {
         });
         // Shadow Prowl: vanilla invisibility leaves armour and held items in the air, so a Black Cat nobody may see is not drawn at all (you still see your own faint self)
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre r) -> {
+            if (com.newuniverse.nusmp.vfx.client.flow.ThunderFlow.gone(r.getEntity(), r.getPartialTick())) { r.setCanceled(true); return; }      // Blackbolt Step: three ticks as lightning
             var me = Minecraft.getInstance().player;
             if (STEPS.getOrDefault(r.getEntity().getUUID(), 0) >= 2 && me != null && r.getEntity() != me && r.getEntity().isInvisibleTo(me)) r.setCanceled(true);
         });

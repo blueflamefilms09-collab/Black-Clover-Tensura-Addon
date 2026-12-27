@@ -173,7 +173,7 @@ public final class BlackCatArts {
         float damage = (float) (s.charges * BlackCatConfig.get().stormChargeDamage);
         if (s.charges >= BlackCatConfig.get().stormChargeMax) NusmpEvents.fire(p, "blackcat.charge");
         s.charges = 0;
-        VfxSpawn.send(p.serverLevel(), VfxShape.BLACK_THUNDER_ARC, p.position().add(0, 1, 0), t.getBoundingBox().getCenter(), VIOLET, 10, 1.6F);
+        BlackCatAwakening.pounce(p, p.position().add(0, 1, 0), t, 1.6F);
         sound(p, SoundEvents.LIGHTNING_BOLT_IMPACT, 0.4F, 1.7F);
         return damage;
     }
