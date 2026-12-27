@@ -119,3 +119,12 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Fixed, a check that always passed without testing (`skill.reset_guard`, the Reset Scroll protection):** the stand-in had too few magicules to learn the grimoire, so no scroll was ever tried; it also had no race, and Tensura's scroll leaves
   somebody without a race alone. Now it learns for free, is a Human, and every reset that runs also has to remove an ordinary Tensura skill (Strength), or the test fails. Result on a server: the grimoire is kept and switched off by all three resets;
   with the protection broken on purpose the test fails. Test code only: the protection itself was right and is unchanged.
+
+## Draft, waiting for the owner's yes: new look of the Black Thunder Awakening (nothing of it is in the mod)
+- Film: `docs/owner/fran_race/awakening_film.mp4` (dusk, day, from behind; full speed), stills `awakening_film_stills.jpg`. Sources and how to run them: `tools/fran_race/awakening_film/`.
+- Drawn outside the game with a stand-in skin; ears, tail and gold eyes are the mod's own rank 5 parts. Story (5 s): claw-and-storm sigil writes itself, six black bolts feed it, the tiger climbs out of a storm, roars, burns away into the aura.
+- **If yes:** REPLACED (look only) BLACK_THUNDER_BURST and BLACK_THUNDER_AURA; the present look stays behind a setting; damage, cost, cooldown unchanged. Build it on `MagicMesh` (now on main), not on the copy the film uses.
+- **Cost (measured in the film):** at most 2,493 faces at the roar (cap 2,600), about 580 for the aura; five new pictures. Still to do for the mod: fewer faces far away, no array per tuft, the darkening of the sky (in the film it is part of the sky, not of the effect),
+  the cat's pose (needs the player animation), a real roar sound, client pictures by day and night.
+- **Seen in the film and fixed:** storm clouds blown outward passed through the view of bystanders at the roar; the tiger was hollow from behind.
+- `4bc99a09f` (jar build and screenshot run take libraries from Google's copy) is still not merged into main.
