@@ -212,3 +212,8 @@ The owner said yes to "Film and previews". **Nothing here is in the mod or in a 
 - Size: about 2.9 MB of skins, 4 MB of mesh text (packed in the jar). Skin 768 (baked at 1536).
 - Test: `DjinnActTest.theBlenderArmourFitsTheActsAndHasALightVersion`. Pictures: `[shot-djinn]` now also takes `system_djinn_far_<id>_0/1` (the light version from 26 blocks).
 - Sources: Amon, Focalor and Zepar from `docs/sinbad_boss_lore.md` (Magi); Zagan has no written look there, his builds on the set the owner liked.
+
+## 2026-12-27: PAUSED (owner, through the main chat: push what there is, then pause)
+- Done: the 36 little summons, the 36 player weapons and the staffs' turning parts; main 7.64.0 merged in, the old weapon looks moved to `src/classic`; the Blender armours of Amon, Focalor, Zagan and Zepar wired in.
+- Half done: the real-game picture run of the four armours was stopped for the pause. Seen: Amon, Focalor and Zagan from the front, from behind and in the acts (`docs/previews/djinn_armour/in_game_amon_focalor_zagan.jpg`). NOT seen: Zepar in the game, the flights with the new sets, the light version from far away, the set on a boss; no frame time measured.
+- Next step: run the scene for `CLIENTSHOT_DJINNS=zepar,amon,focalor,zagan` (it ends with the flights, `system_djinn_far_*` and the frame-time part), look at it, then Baal's own Blender armour (preview shown, no answer yet) and the other 31 armours in batches, previews first.
