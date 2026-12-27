@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.vfx.client.flow;
 
+import com.newuniverse.nusmp.vfx.ElementFlow;
+import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 import org.junit.jupiter.api.Test;
 
@@ -118,7 +120,9 @@ class FlowSpellsTest {
     @Test
     void aWholeMagicKeepsToItsOwnColours() {
         int[] books = {0xFFC0C8E0, 0xFF5B3A8A, 0xFFFFE14A, 0xFFC8E8FF, 0xFFA0E0FF, 0xFFBCA8FF, 0xFF72D9CC, 0xFF6C7899, 0xFFFFB4E8, 0xFF70C8F0, 0xFF7AF0D8, 0xFFFF9B58, 0xFF8A593D, 0xFFC7B9A6, 0xFF6E4946, 0xFF63BDB5, 0xFF9BA8B9, 0xFF7A3CC8, 0xFF48FF7A, 0xFFB088FF, 0xFFB01020, 0xFF9FE8FF, 0xFF40E0A0, 0xFF8AFF4A, 0xFFA0D8FF, 0xFFFF9A4A, 0xFF3A7BFF};
-        for (int id = 0; id < FlowTrios.COUNT; id++) {
+        assertEquals(FlowTrios.ELEMENTS, books.length);
+        for (int id = FlowTrios.ELEMENTS * 3; id < FlowTrios.COUNT; id++) assertTrue(FlowTrios.takes(id, 0xFFD94A8C, false), "a shape of its own comes in the colour of any book: " + id);
+        for (int id = 0; id < FlowTrios.ELEMENTS * 3; id++) {
             assertTrue(FlowTrios.takes(id, 0, false) && FlowTrios.takes(id, books[id / 3], false), "its book: " + id);
             assertEquals(id % 3 != FlowTrios.CAST || FlowTrios.puff(id), FlowTrios.takes(id, 0, true), "worn: " + id);
             assertTrue(!FlowTrios.takes(id, 0xFFD94A8C, false), "a pink chain keeps its look: " + id);
@@ -128,6 +132,33 @@ class FlowSpellsTest {
         assertEquals(FlowTrios.WORN, FlowTrios.kind(41, 0xFFC7B9A6, 77, true));
         assertEquals(FlowTrios.WORN, FlowTrios.kind(50, 0xFF9BA8B9, 77, true));
         assertEquals(FlowTrios.COUNT, java.util.Arrays.stream(com.newuniverse.nusmp.vfx.VfxShape.values()).mapToInt(FlowTrios::of).filter(i -> i >= 0).distinct().count());
+    }
+
+    /** Sand, Mist, Magma, Explosion and Storm: which picture a page gets, and the older one kept in the seed. */
+    @Test
+    void fiveElementsPickTheirPicture() {
+        for (String magic : new String[]{"SAND", "MIST", "MAGMA", "EXPLOSION", "STORM"}) {
+            for (int part = 0; part < 3; part++) {
+                VfxShape own = ElementFlow.of(magic, part);
+                assertEquals(magic + "_FX" + (part + 1), own.name());
+                assertEquals(part, ElementFlow.part(magic, own, part > 0, false));
+                assertEquals(part == ElementFlow.AREA, com.newuniverse.nusmp.vfx.SolidSpells.stands(own));
+                assertEquals(VfxShape.FIRE_PILLAR, ElementFlow.before(own, ElementFlow.seed(VfxShape.FIRE_PILLAR, 20)));
+                assertTrue(FlowTrios.of(ElementFlow.before(own, 77)) < 0 && ElementFlow.every(77) == 0, "a seed that says nothing: " + own);
+            }
+            assertEquals(ElementFlow.ATTACK, ElementFlow.part(magic, VfxShape.FLAME_TRAIL, false, false));
+            assertEquals(-1, ElementFlow.part(magic, VfxShape.MAGIC_CIRCLE, true, true));
+            assertEquals(-1, ElementFlow.part(magic, VfxShape.STORM_BOLT, false, false));
+        }
+        assertEquals(20, ElementFlow.every(ElementFlow.seed(VfxShape.WIND_RING, 20)));
+        assertEquals(ElementFlow.AREA, ElementFlow.part("SAND", VfxShape.SAND_MAGIC, true, true), "Dust Veil");
+        assertEquals(ElementFlow.IMPACT, ElementFlow.part("SAND", VfxShape.EARTH_SPIKES, true, false), "Desert Coffin");
+        assertEquals(ElementFlow.AREA, ElementFlow.part("SAND", VfxShape.EARTH_SPIKES, false, false), "Sand Wall");
+        assertEquals(ElementFlow.AREA, ElementFlow.part("MIST", VfxShape.MIRROR_PANE, false, false), "Mist Doubles");
+        assertEquals(ElementFlow.IMPACT, ElementFlow.part("MAGMA", VfxShape.EARTH_SPIKES, false, true), "Eruption");
+        assertEquals(ElementFlow.IMPACT, ElementFlow.part("STORM", VfxShape.STORM_CLOUD, true, false), "Storm Maelstrom");
+        assertNull(ElementFlow.of("FLAME", 0));
+        assertEquals(-1, ElementFlow.part("FLAME", VfxShape.FLAME_TRAIL, false, false), "Flame keeps its look");
     }
 
     /** A chain that holds somebody for eight seconds flies at once and is still there at the end. */
@@ -164,7 +195,7 @@ class FlowSpellsTest {
         for (String l : new String[]{"TimeMagicLayer", "ArcaneSpellLayer", "BornMagicLayer", "ChainLayer", "DarkFxLayer", "LightningFxLayer", "MercuryLayer", "CrystalLayer",
                 "MemoryFxLayer", "SoulFxLayer", "SoulCorpseFxLayer", "SongFxLayer", "SoundFxLayer", "TransmutationLayer", "ModificationLayer", "MudLayer", "NailLayer", "ShakudoLayer",
                 "ScaleLayer", "SpikeLayer", "GravityLayer", "SlashRipFxLayer", "SpatialFxLayer",
-                "BloodLayer", "AirLayer", "BlackOilLayer", "BriarLayer", "BubbleLayer", "CopperLayer", "PaintingLayer"}) assertTrue(Files.readString(Path.of(layers + l + ".java")).contains("if (FlowDraw.render(inst, ctx, buf)) return;"), l + " asks visual.flowingMagic first and keeps its older look");
+                "BloodLayer", "AirLayer", "BlackOilLayer", "BriarLayer", "BubbleLayer", "CopperLayer", "PaintingLayer", "ElementFlowLayer"}) assertTrue(Files.readString(Path.of(layers + l + ".java")).contains("if (FlowDraw.render(inst, ctx, buf)) return;"), l + " asks visual.flowingMagic first and keeps its older look");
         assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/grimoire/GrimoireRevampConfig.java")).contains("define(\"flowingMagic\", true)"));
     }
 

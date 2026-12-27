@@ -126,6 +126,7 @@ public final class FlowDraw {
         Vec3 a = inst.from(ctx), b = inst.to(ctx), cam = ctx.camPos;
         float t = inst.ageTicks(ctx.partialTick), len = 0;
         boolean worn = inst.payload.followEntity() >= 0;
+        if (id == FlowTrios.MAGMA * 3 + FlowTrios.BURST && Math.abs(b.x - a.x) + Math.abs(b.z - a.z) > 2.5) a = b = a.add(b).scale(0.5);      // Eruption, Lava Flow: the volcano stands on the middle of the line
         if (id % 3 == FlowTrios.CAST) {
             double near = a.distanceTo(cam);
             if (near < 1.6 && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {      // many pages start in the caster's eye: their own view shows it leaving the hand
@@ -156,7 +157,8 @@ public final class FlowDraw {
         }
         int nth = puff ? 9 : nth(TRIOS + id);
         double far = Math.min(a.distanceTo(cam), b.distanceTo(cam)) - 3 * size;
-        begin(AT, ctx, worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
+        boolean inside = id / 3 >= FlowTrios.ELEMENTS && id % 3 == FlowTrios.BURST && Minecraft.getInstance().options.getCameraType().isFirstPerson() && a.distanceToSqr(cam) < size * size;      // the caster's own blast: they see through it
+        begin(AT, ctx, inside || worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
         float pace = ring ? 1.6f : 1;                                                           // a whole field, opened and closed within a cast
         FlowTrios.draw(MESH, id, t * pace, inst.duration * pace, len, size, kind);
         put(AT, buf);

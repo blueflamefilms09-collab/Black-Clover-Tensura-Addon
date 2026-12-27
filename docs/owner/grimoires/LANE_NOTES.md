@@ -582,9 +582,19 @@ Seen in the game pictures of slice 39: the cuff of a sleeve came through the glo
 - FIXED: the jar build of 25d0552bf failed on `SkillAnime2VfxAssetTest` (the Sealing book had its own copy of the shared circle and burst). Now `GrimoireBook.colorFor(player)` gives the colour and the shared code sends them. No change in looks, cost or numbers.
 - Local check: about 72 test classes need the game and only run in CI; before a push, look through them for texts of the changed files as well.
 
-## Slice 43: five more magics drawn, NOT in the mod yet (waits for the owner's yes): Sand, Mist, Magma, Explosion, Storm
-Pictures `previews/slice43_*.jpg` (old next to new), film `previews/slice43_five_magics.mp4`, code `drafts/<Name>Flow.java.txt` + shared `drafts/FlowSoft.java.txt` (soft puffs, soft tubes, ghosts, lumps of fire).
+## Slice 43: five more magics drawn: Sand, Mist, Magma, Explosion, Storm (shown 2026-12-27, owner: "Put all five in", see slice 44)
+Pictures `previews/slice43_*.jpg` (old next to new), film `previews/slice43_five_magics.mp4`, code `vfx/client/flow/<Name>Flow.java` + shared `FlowSoft.java` (soft puffs, soft tubes, ghosts, lumps of fire).
 - Sand (Alecdora Sandler, English wiki): packed spear / whirling dune / armoured gauntlets that press. Mist (Nebra Silva, English wiki): a hand of mist with water bullets / Illusion Vortex, a low dome with mist copies / Sealing Spectral Hands. Magma, Explosion, Storm have no page on the English wiki: drawn after their spells in the book (Magma Geyser, Supervolcano; Delayed Charge, Volatile Ground, Megaton Crater; Squall Front, Thundercloud, Storm Maelstrom).
 - Found: Sand and Mist send ONE look for every spell (at most 14 flat glow dots). Storm's book sends the Fairy Tail storm shapes with a random seed, and the seed decides what is drawn, so a spell can draw next to nothing.
 - Hook up by new shapes or by the book's own colour only (D8B878, C8D2E0, E0451A, FF8C1A, 96D7FF): SAND_MAGIC / MIST_MAGIC / STORM_* / FLAME_* are also sent by bosses, Fairy Tail storms and other skills, which keep their look.
 - Most faces (first / next / rest): Sand 1038/553/475, Mist 1098/768/768, Magma 1464/946/920, Explosion 1797/958/870, Storm 1897/1096/818.
+
+## Slice 44: Sand, Mist, Magma, Explosion and Storm Magic in the mod (owner's yes 2026-12-27: "Put all five in")
+- REPLACED (visual.flowingMagic off = exactly the shape each page used before, a field pulsing as before): the effects of these five books. 15 new shapes `SAND_FX1` .. `STORM_FX3` at the end of `VfxShape`. No page was changed: `vfx/ElementFlow` picks attack, area or impact from how a spell is sent (it goes somewhere / it is a field / it stands), and the older shape travels in the seed.
+- Special cases: Mist and a Sand spell round its caster (Dust Veil, Chilling Haze, Mist Cloak) open the area, not the hands; binds (Mist Prison, Quicksand Tomb) hold their target in the hands for as long as it is held; Eruption and Lava Flow raise the volcano on the middle of their line; Mist Doubles, Sand Mirage and Sand Wall open the area; Sand Cyclone draws its true radius.
+- In first person the caster sees through a blast they stand in themselves (Supervolcano, Tempest Ring, Shockwave Ring).
+- KEPT: every number; Tensura's own projectiles (Sand Spear, Steam Ball, Magma Bullet, Lava Lance, Heat Sphere, Storm Lance ...); STORM_BOLT, Area Helix, Vortex Shield; the coats of Blast Ward, Obsidian Crust and Rain Curtain; SAND_MAGIC / MIST_MAGIC / STORM_* / FLAME_* of bosses, weapons and other skills.
+- CHANGED with it: Sand and Mist show a real magic circle and healing ring where every shape used to become glow dots.
+- Cost: a field is one packet instead of one per pulse, everything else as many as before. Most faces first / next / rest: Sand 1038/553/475, Mist 1098/768/768, Magma 1464/946/920, Explosion 1797/958/870, Storm 1897/1096/818; less from 32 blocks on.
+- Admin: `/anime_multiverse vfx sand_fx1` .. `storm_fx3`, `/anime_multiverse grimoire show <player> <magic> <page>`. Tests: `FlowSpellsTest.fiveElementsPickTheirPicture`, limits, self-test `magic.element_flow`; scenes in `[shot-trio]` `[trio:sand|mist|magma|explosion|storm]`.
+- Not done: no sounds of their own; several players at once not tested.

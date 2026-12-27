@@ -322,6 +322,8 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.NewOrderLayer());
         // The 52 approved effects of the Gacha followers' kits, played from baked files (docs/owner/handoff/gacha-skills.md).
         register(new com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer());
+        // Sand, Mist, Magma, Explosion and Storm Magic: SAND_FX1 .. STORM_FX3, appended after SEAL_BOX; visual.flowingMagic = false plays the general shapes their books used before.
+        register(new com.newuniverse.nusmp.vfx.client.layer.ElementFlowLayer());
     }
 
     public void register(AbstractVfxLayer layer) { for (VfxShape s : layer.shapes()) layers.put(s, layer); }

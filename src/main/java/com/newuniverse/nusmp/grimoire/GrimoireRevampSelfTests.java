@@ -27,6 +27,26 @@ public final class GrimoireRevampSelfTests {
         SelfTests.register("magic.mixed_solid", GrimoireRevampSelfTests::mixed);
         SelfTests.register("magic.crafted_spells", GrimoireRevampSelfTests::crafted);
         SelfTests.register("magic.seal_colors", GrimoireRevampSelfTests::sealColors);
+        SelfTests.register("magic.element_flow", GrimoireRevampSelfTests::elementFlow);
+    }
+
+    /** Sand, Mist, Magma, Explosion, Storm: an attack, an area and an impact of each book are cast on the server with their own pictures. */
+    private static SelfTests.Result elementFlow(net.minecraft.server.MinecraftServer server) {
+        var p = SelfTests.standIn(server.overworld(), "element_flow", 148.5, 200, 72.5);
+        int cast = 0;
+        for (String[] w : new String[][]{{"SAND", "sand_bullets", "sandstorm", "dust_veil"}, {"MIST", "vapor_lance", "sea_of_fog", "mist_doubles"}, {"MAGMA", "lava_whip", "eruption", "supervolcano"},
+                {"EXPLOSION", "cluster_bomb", "shockwave_ring", "megaton_crater"}, {"STORM", "squall_front", "tempest_ring", "storm_maelstrom"}}) {
+            var book = com.newuniverse.nusmp.skill.NUSkills.bookFor(com.newuniverse.nusmp.blackclover.MagicType.valueOf(w[0]));
+            if (book == null) return SelfTests.Result.fail(w[0] + " has no book");
+            var inst = book.createDefaultInstance();
+            for (int k = 1; k < w.length; k++) {
+                int at = -1;
+                for (int m = 0; m < book.pages().size(); m++) if (book.page(m).id().equals(w[k])) at = m;
+                if (at < 0 || !book.page(at).cast().cast(book, inst, p, at)) return SelfTests.Result.fail(w[0] + ": " + w[k] + (at < 0 ? " is not in its book" : " was not cast"));
+                cast++;
+            }
+        }
+        return SelfTests.Result.ok(cast + " spells of five magics cast");
     }
 
     /** Sealing Magic: gold until a player picks another colour, each player their own, and the barrier is cast in every colour. */
