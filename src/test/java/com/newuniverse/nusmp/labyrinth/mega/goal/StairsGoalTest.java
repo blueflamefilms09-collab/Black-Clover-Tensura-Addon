@@ -78,4 +78,16 @@ class StairsGoalTest {
         GoalText.all().forEach((k, v) -> assertEquals(v, frag.get(k) == null ? null : frag.get(k).getAsString(), k));
         for (String k : frag.keySet()) assertEquals(frag.get(k), lang.get(k), k);
     }
+
+    @Test
+    void theKeyMovesAndNeverStaysPut() {
+        for (long seed : new long[]{0L, 7L, -99L}) {
+            assertEquals(0, StairsGoal.keyPlace(seed, 0, 5));
+            assertEquals(0, StairsGoal.keyPlace(seed, 4, 1));
+            for (int h = 0; h < 40; h++) {
+                int a = StairsGoal.keyPlace(seed, h, 5), b = StairsGoal.keyPlace(seed, h + 1, 5);
+                assertTrue(a >= 0 && a < 5 && a != b, "hop " + h + ": " + a + " then " + b);
+            }
+        }
+    }
 }

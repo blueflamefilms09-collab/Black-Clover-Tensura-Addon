@@ -103,4 +103,7 @@ public final class PuzzleState {
         this.progress = solved ? sequence.length : Math.max(0, Math.min(progress, sequence.length - 1));
         this.lockedUntil = Math.max(0L, lockedUntil);
     }
+
+    /** The part of an answer of {@code length} signs that stone {@code i} of {@code parts} carries: {@code {from, to}}. Pure. */
+    static int[] slice(int length, int i, int parts) { return new int[]{length * i / parts, length * (i + 1) / parts}; }
 }

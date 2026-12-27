@@ -7,6 +7,7 @@ import java.util.List;
 /** Server config: world/serverconfig/anime_multiverse/server.toml */
 public final class NUConfig {
     public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> DISABLED_SKILLS;
 
     // Summoner
     public static final ModConfigSpec.IntValue SUMMON_MAX;
@@ -434,6 +435,12 @@ public final class NUConfig {
         TRANSFORM_RESET_ON_DEATH = b.comment("Every transformation, form, mode armour and look of a player ends when the player dies and nothing resumes in the new body (core.xform.TransformGuard: persistent form flags, form modifiers, the render layers and the form skills' own switches are cleared on death and again on respawn).",
                         "false = the old behaviour exactly: the guard does nothing, each system keeps what it did on its own.")
                 .define("resetOnDeath", true);
+        b.pop();
+
+        b.push("skillSwitches");
+        DISABLED_SKILLS = b.comment("Skills nobody can use on this server; nobody loses them. An entry is a skill id (\"sharingan\") or a whole series: black_clover, dragon_ball, naruto, my_hero_academia, danmachi, hell_mode, tensura,",
+                        "reincarnated_as_a_sword, berserk_of_gluttony, gacha, system, other. In the game: /multiverse skills off|on <skill or series>. The game rules animeMultiverseSkills... switch a series too.")
+                .defineListAllowEmpty("disabledSkills", java.util.List.of(), () -> "", o -> o instanceof String);
         b.pop();
 
         SPEC = b.build();

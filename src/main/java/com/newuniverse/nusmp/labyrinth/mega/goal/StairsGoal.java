@@ -53,6 +53,13 @@ public final class StairsGoal {
         return next(plan, done) == null ? Seal.EARNED : seconds >= limitSeconds ? Seal.TIME : Seal.CLOSED;
     }
 
+    /** Which of {@code n} places the floor key is at after {@code hop} moves: the first one to begin with, and never the same one twice in a row. */
+    public static int keyPlace(long seed, int hop, int n) {
+        int at = 0;
+        if (n > 1) for (int h = 1; h <= hop; h++) at = (at + 1 + (int) Math.floorMod(SquadRooms.mix(seed ^ 0x4B4559L, h), (long) (n - 1))) % n;
+        return at;
+    }
+
     /** The compass direction of an offset: n, ne, e, se, s, sw, w or nw (north is minus z). */
     public static String direction(double dx, double dz) {
         String[] names = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
