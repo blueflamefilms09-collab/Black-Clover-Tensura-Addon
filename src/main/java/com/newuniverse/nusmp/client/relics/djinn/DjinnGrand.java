@@ -22,6 +22,7 @@ final class DjinnGrand {
     private static final class Cast {
         DjinnAct act;
         double x, y, z;
+        float yaw;
         int id;
         long start, blast;
     }
@@ -50,6 +51,7 @@ final class DjinnGrand {
         free.x = e.getX();
         free.y = e.getY();
         free.z = e.getZ();
+        free.yaw = e.getYRot();
         free.start = now;
         free.blast = -1;
     }
@@ -84,6 +86,8 @@ final class DjinnGrand {
                 DjinnSolid x = DjinnSolid.begin(pose, buffers, pass == 1);
                 if (far > NEAR) x.detail *= (float) (1.0 - 0.5 * (far - NEAR) / (FAR - NEAR));
                 if (c.id == own) x.clear = 5f;
+                DjinnAct.OWN = c.id == own;
+                DjinnAct.YAW = c.yaw;
                 c.act.grand(x, b, c.id);
             }
             pose.popPose();

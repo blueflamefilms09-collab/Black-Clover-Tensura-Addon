@@ -167,60 +167,111 @@ final class DjinnActZepar extends DjinnAct {
     }
 
     // ================================================================ Zepar Fang: Titan's Fall
+    private static final int BRONZE = 0xE0A83C, OLD = 0xA8701E, SHINE = 0xFFE08A, WOOD = 0x5A1C22, IRON = 0x3A1218;
     @Override float grandScale() { return 2.2f; }
 
-    /** A titan's axe made of sound, its butt at the origin of {@link #M} and its head 78 up. About 40 quads in each pass. */
-    private void axe(DjinnSolid x, float alpha) {
+    /** The titan's axe, its butt at the origin of {@link #M} and its head at -x: he strikes the gong with its flat back. */
+    private static void axe(DjinnSolid x, float alpha) {
         if (alpha <= 0.02f) return;
-        x.cut();
-        for (int k = 0; k < 3; k++) {
-            M.transformPosition(0f, k == 0 ? 0f : k == 1 ? -44f : -90f, 0f, a);
-            M.transformDirection(0f, -1f, 0f, d);
-            x.tube(a, d, k == 2 ? 0.7f : 1.9f, 5, x.light() ? CRIMSON : CORAL, alpha * (x.light() ? 0.5f : 0.85f));
+        for (int k = 0; k < 7; k++) part(x, k % 2 == 0 ? CRIMSON : CORAL, alpha, -5f - 9.4f * k, 0f, 0f, 4.7f, k % 2 == 0 ? 1.7f : 2.1f, k % 2 == 0 ? 1.7f : 2.1f);
+        part(x, SHINE, alpha, -66f, 0f, 0f, 5f, 4f, 5.4f);
+        for (int k = -4; k <= 4; k++) {                                        // the blade, a crescent of steps
+            float v = k / 4f, out = 15f - 6f * v * v;
+            part(x, CRIMSON, alpha, -66f + 4.6f * k, 4f + out * 0.5f, 0f, 2.3f, out * 0.5f, 1.7f);
+            part(x, WHITE, alpha, -66f + 4.6f * k, 4f + out + 1.4f, 0f, 2.3f, 1.6f, 1f);
         }
-        for (int face = -1; face <= 1; face += 2) {                            // a crescent, thick at the haft and thin at its edge, seen from both sides
-            x.cut();
-            for (int row = 0; row < 3; row++) {
-                for (int i = 0; i <= 10; i++) {
-                    float u = i / 10f - 0.5f, th = u * 2.5f, r = row == 0 ? 6f : row == 1 ? 21f : 31f + 3f * Math.abs(u), yy = -72f - sin(th) * r * (row == 0 ? 0.5f : 1f);
-                    M.transformPosition(cos(th) * r * 0.95f, yy, face * (row == 0 ? 2.2f : row == 1 ? 1.3f : 0f), a);
-                    x.dot(a.x, a.y, a.z, row == 2 ? WHITE : row == 1 ? CORAL : CRIMSON, alpha * (x.light() ? 0.42f : 0.8f));
-                }
-                x.endRow();
-            }
+        part(x, BRONZE, alpha, -66f, -7f, 0f, 3f, 4f, 3f);
+    }
+
+    /** One block of what stands at {@link #M}. */
+    private static void part(DjinnSolid x, int rgb, float alpha, float px, float py, float pz, float hx, float hy, float hz) { x.block(rgb, alpha, M2.set(M).translate(px, py, pz), hx, hy, hz); }
+
+    /** The gong of a giant in its frame, its middle at the origin of {@link #M}, {@code swing} radians to and fro. About 290 quads. */
+    private static void gong(DjinnSolid x, float alpha, float swing, float heat, float t) {
+        if (alpha <= 0.02f) return;
+        for (int side = -1; side <= 1; side += 2) {                            // two posts with feet, a beam with raised ends
+            part(x, WOOD, alpha, side * 43f, 4f, 0f, 3f, 44f, 3f);
+            part(x, IRON, alpha, side * 43f, 45f, 0f, 6f, 3f, 11f);
+            part(x, BRONZE, alpha, side * 43f, 20f, 0f, 3.6f, 2f, 3.6f);
+            part(x, BRONZE, alpha, side * 43f, -24f, 0f, 3.6f, 2f, 3.6f);
+            part(x, WOOD, alpha, side * 53f, -46f, 0f, 6f, 2.6f, 3.4f);
+            part(x, BRONZE, alpha, side * 60f, -51f, 0f, 2.6f, 5f, 3f);
         }
+        part(x, WOOD, alpha, 0f, -43f, 0f, 50f, 3f, 3.6f);
+        part(x, IRON, alpha, 0f, -47.5f, 0f, 44f, 1.6f, 5f);
+        M.translate(0f, -40f, 0f).rotateX(swing).translate(0f, 40f, 0f);
+        for (int side = -1; side <= 1; side += 2) part(x, CRIMSON, alpha, side * 15f, -35f, 0f, 1f, 6f, 1f);      // the ropes
+        for (int k = -5; k <= 5; k++) {                                        // the disc, a round of steps
+            float w = (float) Math.sqrt(1f - k * k / 33f) * 31f;
+            part(x, glow(k % 2 == 0 ? BRONZE : 0xD69A30, heat), alpha, 0f, k * 5.6f, 0f, w, 2.85f, 1.6f);
+        }
+        for (int i = 0, all = 24; i < all; i++) {                              // its rim, and the ring of nails inside
+            float th = i * 6.2832f / all;
+            M2.set(M).rotateZ(th).translate(32.5f, 0f, 0f);
+            x.block(glow(i % 2 == 0 ? OLD : 0x8C5A16, heat), alpha, M2, 2.6f, 4.4f, 3.4f);
+            if (i % 2 == 0) x.block(glow(SHINE, heat), alpha, M2.translate(-12f, 0f, 0f), 1.6f, 1.6f, 3f);
+        }
+        M.rotateZ(0.7854f);
+        part(x, glow(OLD, heat), alpha, 0f, 0f, 0f, 10f, 10f, 2.6f);
+        M.rotateZ(0.7854f);
+        part(x, glow(BRONZE, heat), alpha, 0f, 0f, 0f, 9f, 9f, 4f);
+        part(x, glow(SHINE, heat), alpha, 0f, 0f, 0f, 5.5f, 5.5f, 5.4f);
+    }
+
+    /** Struck metal lights up. */
+    private static int glow(int rgb, float k) {
+        int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
+        return (int) (r + (255 - r) * k) << 16 | (int) (g + (240 - g) * k) << 8 | (int) (b + (215 - b) * k);
     }
 
     @Override void grand(DjinnSolid x, float b, int seed) {
-        float t = b + CHARGE, drop = smooth((b + 7f) / 7f);
-        drop *= drop;
-        M.translation(-54f, 22f - 26f * (1f - drop), 0f).rotateZ((-14f + 78f * drop) * RAD).scale(0.45f + 0.55f * ease(clamp((t - 6f) / 34f)));      // it stands beside him, then falls across the field
-        M.translate(0f, 1.6f * sin(t * 0.2f) * (1f - drop), 0f);
-        axe(x, window(t, 6f, CHARGE + 3f, 20f, 9f));
-        for (int i = 0; i < 6; i++) {                                          // the beat gathers
-            float s = t - 6f - i * 8f;
-            x.voice(i % 3 == 0 ? WHITE : i % 3 == 1 ? CORAL : CRIMSON, window(s, 0f, 13f, 4f, 4f), 0f, 20f - 12f * i, 0f, 40f - 28f * smooth(s / 14f), 3.4f, 32, (i % 2 == 0 ? -0.14f : 0.14f) * t);
+        float t = b + CHARGE, here = window(t, 4f, CHARGE + 32f, 14f, 14f), z = OWN ? -92f : 36f, y = -23f, rise = 74f * (1f - ease(clamp((t - 4f) / 22f)));
+        x.seal(CRIMSON, WHITE, window(t, 2f, CHARGE - 4f, 10f, 6f), 88f, t * 0.01f, ease(clamp(t / 26f)));
+        // the gong rises out of the ground behind him (before him, for his own eyes), and a titan's axe draws back beside it
+        float ring = b < 0f ? 0f : (float) Math.exp(-b * 0.06f), swing = 0.34f * ring * sin(b * 0.55f), heat = b < 0f ? 0f : clamp(1f - b / 16f);
+        M.translation(sin(YAW * RAD) * z, y + rise, -cos(YAW * RAD) * z).rotateY(-YAW * RAD);
+        gongAt.set(M);
+        gong(x, here, swing, heat, t);
+        float pull = 1.15f * smooth((t - 22f) / 24f) + 0.25f * smooth((b + 12f) / 6f), hit = smooth((b + 5f) / 5f), front = OWN ? -1f : 1f;
+        M.set(gongAt).translate(66f, 0f, front * 12f).rotateY(front * (pull * (1f - hit * hit) + 0.5f * smooth((b - 3f) / 14f)));
+        axe(x, window(t, 18f, CHARGE + 12f, 14f, 12f));
+        for (int i = 0; i < 5; i++) {                                          // the beat gathers over him
+            float s = t - 6f - i * 9f;
+            x.voice(i % 3 == 0 ? WHITE : i % 3 == 1 ? CORAL : CRIMSON, window(s, 0f, 13f, 4f, 4f), 0f, 22f, 0f, 78f - 62f * smooth(s / 14f), 4f, 36, (i % 2 == 0 ? -0.08f : 0.08f) * t);
         }
         x.pool(CRIMSON, window(b, 0f, 4f, 1f, 20f), 23.3f, 90f);
         if (b < 0f) return;
-        for (int i = 0; i < 4; i++) {                                          // the ground answers in rings as high as he is
-            float q = (b - i * 5f) / 28f;
-            if (q > 0f && q < 1f) x.voice(i % 3 == 0 ? WHITE : i % 3 == 1 ? CORAL : CRIMSON, 1f - q, 0f, 22f - 5f * q, 0f, 5f + 76f * ease(q), (12f - 1.6f * i) * (1f - 0.5f * q), 64, b * 0.05f);
-        }
-        for (int i = 0, all = x.count(14); i < all; i++) {                     // rifts
-            float th = i * 6.2832f / all + 0.15f * noise(i + 30), len = (46f + 22f * noise(i + 50)) * ease(clamp(b / 6f)), al = window(b, 0f, 24f, 1f, 18f), w = i % 2 == 0 ? 1.7f : 1f;
-            if (al <= 0.02f) break;
-            x.cut();
-            for (int k = 0; k < 4; k++) {
-                float u = k / 3f, q = th + 0.09f * noise(i * 5 + k) * k;
-                x.band(cos(q) * (4f + len * u), 23.7f, sin(q) * (4f + len * u), -sin(q) * w * (1f - u * 0.9f), 0f, cos(q) * w * (1f - u * 0.9f), i % 2 == 0 ? CRIMSON : CORAL, al);
+        for (int i = 0; i < 3; i++) {                                          // the tone leaves the disc in standing rings
+            float q = (b - i * 5f) / 20f;
+            if (q <= 0f || q >= 1f) continue;
+            float r = 12f + 46f * ease(q), go = front * 66f * q;
+            int all = x.count(24);
+            for (int k = 0; k < all; k++) {
+                M.set(gongAt).translate(0f, 0f, go).rotateZ(k * 6.2832f / all + b * 0.03f).translate(r, 0f, 0f);
+                x.block(i == 0 ? WHITE : i == 1 ? CORAL : CRIMSON, 1f - q, M, (3f + 4f * DjinnSolid.loud(k)) * (1f - 0.4f * q), Math.min(3f, r * 0.11f), 1f);
             }
         }
-        for (int i = 0, all = x.count(24); i < all; i++) {                     // slabs of the ground jump at the blow
-            float th = 3.14f * noise(i * 3 + 200), r = 34f + 22f * noise(i * 3 + 201), q = b - r * 0.16f, y = (2.4f + 0.8f * noise(i * 3 + 202)) * q - 0.16f * q * q, z = 1.8f + 0.8f * noise(i + 260);
-            if (q <= 0f || y <= 0f) continue;
-            M.translation(cos(th) * r, 24f - y, sin(th) * r).rotateY(th).rotateX(q * 11f * RAD);
-            x.box(false, i % 2 == 0 ? 0x4A444C : 0x37323A, 1f, M, -z, -z * 0.5f, -z, z, z * 0.5f, z);
+        for (int i = 0; i < 4; i++) {                                          // and the ground answers in rings as high as he is
+            float q = (b - 3f - i * 5f) / 28f;
+            if (q > 0f && q < 1f) x.voice(i % 3 == 0 ? WHITE : i % 3 == 1 ? CORAL : CRIMSON, 1f - q * q, 0f, 22f - 5f * q, 0f, 6f + 78f * ease(q), (12f - 1.6f * i) * (1f - 0.5f * q), 40, b * 0.05f);
+        }
+        for (int i = 0, all = x.count(12); i < all; i++) {                     // rifts
+            float th = i * 6.2832f / all + 0.15f * noise(i + 30), len = (46f + 22f * noise(i + 50)) * ease(clamp(b / 6f)), al = window(b, 0f, 24f, 1f, 18f), w = i % 2 == 0 ? 1.3f : 0.8f;
+            if (al <= 0.02f) break;
+            a.set(cos(th) * 6f, 23.7f, sin(th) * 6f);
+            d.set(cos(th) * len * 0.6f, 23.7f, sin(th) * len * 0.6f);
+            x.link(i % 2 == 0 ? CRIMSON : CORAL, al, a, d, w, w * 0.4f);
+            float q = th + 0.12f * noise(i + 80);
+            a.set(cos(q) * len, 23.7f, sin(q) * len);
+            x.link(i % 2 == 0 ? CRIMSON : CORAL, al, d, a, w * 0.5f, w * 0.3f);
+        }
+        for (int i = 0, all = x.count(26); i < all; i++) {                     // slabs of the ground jump at the blow
+            float th = 3.14f * noise(i * 3 + 200), r = 34f + 22f * noise(i * 3 + 201), q = b - r * 0.16f, h = (2.4f + 0.8f * noise(i * 3 + 202)) * q - 0.16f * q * q, s = 2.2f + 1f * noise(i + 260);
+            if (q <= 0f || h <= 0f) continue;
+            M.translation(cos(th) * r, 24f - h, sin(th) * r).rotateY(th).rotateX(q * 11f * RAD);
+            x.block(i % 3 == 0 ? 0x6A9A44 : i % 3 == 1 ? 0x7A5A3C : 0x6A666C, 1f, M, s, s * 0.6f, s);
         }
     }
+
+    private final Matrix4f gongAt = new Matrix4f();
 }

@@ -238,23 +238,16 @@ final class DjinnActBaal extends DjinnAct {
 
     @Override void grand(DjinnSolid x, float since, int seed) {
         if (seed != seedOf) { seedOf = seed; start = net.minecraft.util.RandomSource.create(seed).nextDouble() * Math.PI * 2; }
-        float t = since + CHARGE, lit = window(t, 0f, CHARGE + 34f, 14f, 12f), sky = -215f;
+        float t = since + CHARGE, lit = window(t, 0f, CHARGE + 34f, 14f, 12f), sky = -160f;
         // the storm: dark blocks of cloud wheel together over the field, lit from inside
         float clouds = window(t, 2f, CHARGE + 34f, 22f, 12f);
-        for (int i = 0, all = x.count(14); i < all && clouds > 0.02f; i++) {
-            float ring = i % 3, th = i * 2.4f + t * (0.02f - 0.004f * ring), r = (30f + 52f * ring) * (2f - clouds), z = 46f + 12f * noise(i + 5), y = sky + (i % 4) * 5f;
-            float flick = Math.max(0f, noise(i * 31 + (int) (t / 3f)) - 0.55f) * 2f * Math.min(1f, t / 30f);
+        for (int i = 0, all = x.count(47); i < all && clouds > 0.02f; i++) {   // heaps of square cloud: small and dark below, wide and paler above
+            float u = (i + 0.5f) / all, th = i * 2.4f + t * (0.012f - 0.006f * u), r = 168f * (float) Math.sqrt(u) * (1.6f - 0.6f * clouds), z = (22f + 7f * noise(i + 5)) * (i % 3 == 0 ? 1.5f : 1f), y = sky - (i % 3 == 0 ? 13f : 0f) + 7f * noise(i + 90) - 16f * u;
+            float flick = noise(i * 31 + (int) (t / 3f));
             M.translation(cos(th) * r, y, sin(th) * r);
-            x.box(false, flick > 0.35f ? 0x8FA6D8 : i % 2 == 0 ? 0x3A4058 : 0x2B3046, clouds, M, -z, -5f, -z * 0.7f, z, 5f, z * 0.7f);      // wide flat slabs, all square to the world and overlapping, as clouds here are
+            x.block(flick > 0.8f && t > 14f ? 0xA9C6FF : i % 3 == 0 ? 0x565E7C : i % 3 == 1 ? 0x343A54 : 0x242840, clouds, M, z, 7f + 3f * noise(i + 40), z * 0.8f);
         }
-        // his eight-point star runs out over the ground
-        float reach = 200f * ease(clamp(t / 34f)), turn = t * 0.5f * RAD;
-        for (int i = 0; i < 2; i++) x.hoop(i == 0 ? PALE : BLUE, lit, 0f, 23.4f, 0f, reach * (i == 0 ? 1f : 0.86f), 5f, 30);
-        for (int i = 0; i < 16 && lit > 0.01f; i++) {
-            float at = turn + (i / 2 * 45f + 22.5f) * RAD, z = (i % 2 == 0 ? 0.21f : -0.21f) * reach, cs = cos(at), sn = sin(at);
-            x.cut();
-            for (int k = 0; k < 2; k++) { float q = (k == 0 ? 0.15f : 0.8f) * reach, zz = k == 0 ? z : 0f; x.band(cs * q + sn * zz, 23.4f, sn * q - cs * zz, -sn * 3f, 0f, cs * 3f, PALE, lit * 0.8f); }
-        }
+        x.seal(BLUE, 0xD6E8FF, lit, 196f, t * 0.5f * RAD, ease(clamp(t / 34f)));      // his eight-point star runs out over the ground
         for (int i = 0; i < 9; i++) {
             mark(i, start, a);
             float s = since - i * 4f, mx = a.x, mz = a.z;                          // the server strikes the marks one after another, four ticks apart
@@ -269,13 +262,13 @@ final class DjinnActBaal extends DjinnAct {
                 int roll = 6000 + i * 211 + (s < 2.2f ? 0 : 90);
                 a.set(mx + 40f * noise(roll), sky, mz + 40f * noise(roll + 1));
                 b.set(mx, 24f, mz);
-                fork(x, roll + 2, a, b, 10, 14f, 3.4f * again, fade, 0.25f);
+                strike(x, roll + 2, a, b, 10, 16f, 4.6f * again, fade);
                 float ax = a.x, az = a.z;
                 for (int j = 0; j < x.count(2); j++) {
                     float k = 0.3f + 0.22f * j;
                     a.set(lerp(ax, mx, k), lerp(sky, 24f, k), lerp(az, mz, k));
                     b.set(a).add(70f * noise(roll + 40 + j), 62f, 70f * noise(roll + 50 + j));
-                    fork(x, roll + 60 + j * 20, a, b, 5, 8f, 1.4f * again, fade * 0.9f, 0.85f);
+                    strike(x, roll + 60 + j * 20, a, b, 5, 12f, 2f * again, fade * 0.9f);
                 }
                 a.set(mx, 14f, mz);
                 x.flare(HOT, fade, a, 70f);
@@ -297,5 +290,19 @@ final class DjinnActBaal extends DjinnAct {
         a.set(ax, ay, az);
         b.set(bx, by, bz);
         fork(x, seed, a, b, n, amp, w, alpha, 0.7f);
+    }
+
+    /** A great bolt of blocks, white hot, bent sharply at every joint, in a blue glow. */
+    private void strike(DjinnSolid x, int seed, Vector3f from, Vector3f to, int n, float amp, float w, float alpha) {
+        if (alpha <= 0.02f) return;
+        p.set(from);
+        for (int i = 1; i <= n; i++) {
+            q.set(from).lerp(to, i / (float) n);
+            if (i < n) q.add((i % 2 == 0 ? 1f : -1f) * amp * (0.6f + 0.4f * noise(seed + i * 3)), noise(seed + i * 3 + 1) * amp * 0.4f, noise(seed + i * 3 + 2) * amp);
+            float thick = w * (1f - 0.45f * i / n);
+            x.link(i % 3 == 0 ? 0xCFE2FF : 0xFFFFFF, alpha, p, q, thick * 0.8f, thick * 0.8f);
+            x.bar(true, BLUE, alpha, p, q, thick * 3f);
+            p.set(q);
+        }
     }
 }

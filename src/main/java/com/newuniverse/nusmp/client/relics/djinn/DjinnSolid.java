@@ -264,30 +264,25 @@ final class DjinnSolid {
         return (int) lerp(a >> 16 & 255, b >> 16 & 255, k) << 16 | (int) lerp(a >> 8 & 255, b >> 8 & 255, k) << 8 | (int) lerp(a & 255, b & 255, k);
     }
 
-    private static final float[] FLAME = {0.66f, 1f, 0.8f, 0.46f, 0.02f};
+    private static final float[] FLAME = {0.86f, 0.98f, 0.72f, 0.46f, 0.22f};
+    private static final int[] FIRE = {0xFFF07A, 0xFFCC34, 0xFF961A, 0xFF5812, 0xDE2A0C};
     static final int GOLD = 0xFFD873, ORANGE = 0xFF7A1C, RED = 0xD8240A;
 
-    /** A flame from its root to root + (dx, dy, dz): a gold heart in an orange body whose tip runs out red. It licks to both sides by itself. 32 quads. */
+    /** A flame from its root to root + (dx, dy, dz): a gold heart in an orange body whose tip runs out red. It licks to both sides by itself. Five blocks. */
     void flame(float x, float y, float z, float dx, float dy, float dz, float r, float flick, float alpha) {
-        if (alpha <= 0.02f || r <= 0.02f) return;
+        if (light || alpha <= 0.02f || r <= 0.02f) return;
         f0.set(dx, dy, dz);
         float len = f0.length();
         if (len < 0.05f) return;
         f0.div(len);
         f1.set(Math.abs(f0.y) < 0.9f ? 0f : 1f, Math.abs(f0.y) < 0.9f ? 1f : 0f, 0f).cross(f0).normalize();
         f0.cross(f1, f2);
-        len *= 1f + 0.16f * DjinnAct.sin(flick * 1.7f) + 0.08f * DjinnAct.sin(flick * 2.9f);
-        float wide = light ? r * 1.25f : r * 0.78f;
-        cut();
+        len *= 1f + 0.2f * DjinnAct.sin(flick * 1.7f) + 0.08f * DjinnAct.sin(flick * 2.9f);
         for (int k = 0; k < 5; k++) {
-            float u = k / 4f, lick = u * r * 1.1f, px = DjinnAct.sin(flick + u * 4.2f) * lick, py = DjinnAct.cos(flick * 0.8f + u * 3.4f) * lick, q = wide * FLAME[k];
-            int rgb = light ? mix(ORANGE, RED, u * 1.2f) : u < 0.5f ? mix(GOLD, ORANGE, u * 2f) : mix(ORANGE, RED, u * 2f - 1f);
-            float a = alpha * (light ? 0.75f * (1f - u * 0.8f) : 0.96f - 0.6f * u * u);
-            for (int i = 0; i <= 4; i++) {
-                float th = (i & 3) * 1.5708f + flick * 0.35f + u * 0.9f, cs = DjinnAct.cos(th) * q + px, sn = DjinnAct.sin(th) * q + py;
-                dot(x + f0.x * len * u + f1.x * cs + f2.x * sn, y + f0.y * len * u + f1.y * cs + f2.y * sn, z + f0.z * len * u + f1.z * cs + f2.z * sn, rgb, a);
-            }
-            endRow();
+            float u = (k + 0.5f) / 5f, lick = u * r * 0.9f, px = DjinnAct.sin(flick + u * 3.2f) * lick, py = DjinnAct.cos(flick * 0.8f + u * 3.4f) * lick;
+            bm.set(f1.x, f1.y, f1.z, 0f, f0.x, f0.y, f0.z, 0f, f2.x, f2.y, f2.z, 0f, x + f0.x * len * u + f1.x * px + f2.x * py, y + f0.y * len * u + f1.y * px + f2.y * py, z + f0.z * len * u + f1.z * px + f2.z * py, 1f);
+            bm.rotateY(r * 7f + k * 0.12f);
+            block(FIRE[k], alpha, bm, r * FLAME[k], len * 0.115f, r * FLAME[k]);
         }
     }
 
@@ -314,34 +309,30 @@ final class DjinnSolid {
         endRow();
     }
 
-    /** A soft ring lying flat at height y round (x, z): two quads a side. */
+    /** A ring of blocks lying flat at height y round (x, z). */
     void hoop(int rgb, float alpha, float x, float y, float z, float r, float w, int sides) {
-        if (alpha <= 0.02f) return;
-        cut();
+        if (light || alpha <= 0.02f) return;
         sides = Math.min(48, count(sides));
-        for (int i = 0; i <= sides; i++) {
-            float th = (i % sides) * 6.2832f / sides, cs = DjinnAct.cos(th), sn = DjinnAct.sin(th);
-            band(x + cs * r, y, z + sn * r, cs * w, 0f, sn * w, rgb, alpha);
+        float half = r * (float) Math.tan(Math.PI / sides) * 0.9f, h = Math.min(w * 0.3f, half);
+        for (int i = 0; i < sides; i++) {
+            float th = i * 6.2832f / sides;
+            block(rgb, alpha, bm.translation(x + DjinnAct.cos(th) * r, y, z + DjinnAct.sin(th) * r).rotateY(-th), w * 0.5f, h, half);
         }
     }
 
-    /** A ring of sound: standing bars, high and low like the picture of a voice. One quad a bar. */
+    /** A ring of sound: standing bars, high and low like the picture of a voice. */
     void voice(int rgb, float alpha, float x, float y, float z, float r, float high, int bars, float turn) {
-        if (alpha <= 0.02f) return;
+        if (light || alpha <= 0.02f) return;
         bars = count(bars);
+        float half = Math.min(2.4f / bars, 1.6f / r) * r, deep = Math.max(0.3f, half * 0.4f);
         for (int i = 0; i < bars; i++) {
-            float th = turn + i * 6.2832f / bars, half = Math.min(2.2f / bars, 0.75f / r), h = high * (0.3f + 0.7f * Math.abs(DjinnAct.sin(i * 1.7f) * DjinnAct.sin(i * 0.6f + 1f)));
-            float x0 = x + DjinnAct.cos(th - half) * r, z0 = z + DjinnAct.sin(th - half) * r, x1 = x + DjinnAct.cos(th + half) * r, z1 = z + DjinnAct.sin(th + half) * r;
-            cut();
-            if (light) {                                                       // a soft glow, wider and taller than the bar in it
-                float gx = (x1 - x0) * 0.9f, gz = (z1 - z0) * 0.9f;
-                for (int k = -1; k <= 1; k++) { dot(x0 - gx, y + k * h * 1.5f, z0 - gz, rgb, k == 0 ? alpha * 0.55f : 0f); dot(x1 + gx, y + k * h * 1.5f, z1 + gz, rgb, k == 0 ? alpha * 0.55f : 0f); endRow(); }
-                continue;
-            }
-            dot(x0, y - h, z0, rgb, alpha); dot(x1, y - h, z1, rgb, alpha); endRow();
-            dot(x0, y + h, z0, rgb, alpha); dot(x1, y + h, z1, rgb, alpha); endRow();
+            float th = turn + i * 6.2832f / bars;
+            block(rgb, alpha, bm.translation(x + DjinnAct.cos(th) * r, y, z + DjinnAct.sin(th) * r).rotateY(-th), deep, high * loud(i), half);
         }
     }
+
+    /** How high bar i of a voice stands, 0.3 to 1. */
+    static float loud(int i) { return 0.3f + 0.7f * Math.abs(DjinnAct.sin(i * 1.7f) * DjinnAct.sin(i * 0.6f + 1f)); }
 
     /** A small bright square that always faces the camera: a spark, a seed. One quad. */
     void mote(float x, float y, float z, float r, int rgb, float alpha) {
@@ -386,6 +377,66 @@ final class DjinnSolid {
     }
 
     // ================================================================ blocks
+    private final Matrix4f bm = new Matrix4f(), tm = new Matrix4f();
+    private final Vector3f mid = new Vector3f();
+    private final Vector3f[] axes = {new Vector3f(), new Vector3f(), new Vector3f()};
+
+    /** A block round the origin of {@code m}, hx, hy, hz to each side, lit from above like every block here. Solid only; the sides nobody can see are left out, so it costs three quads at most. */
+    void block(int rgb, float alpha, Matrix4f m, float hx, float hy, float hz) {
+        if (light || alpha <= 0.02f || hx <= 0.005f || hy <= 0.005f || hz <= 0.005f) return;
+        pose.pose().mul(m, tm);
+        tm.getTranslation(mid);
+        tm.transformDirection(hx, 0f, 0f, axes[0]);
+        tm.transformDirection(0f, hy, 0f, axes[1]);
+        tm.transformDirection(0f, 0f, hz, axes[2]);
+        float a = 255f * Math.min(1f, alpha);
+        for (int i = 0; i < 3; i++) {
+            Vector3f p = axes[i], q = axes[(i + 1) % 3], s = axes[(i + 2) % 3];
+            float on = p.dot(mid), size = p.lengthSquared(), k = on + size < 0f ? 1f : on - size > 0f ? -1f : 0f;
+            if (k == 0f || size < 1e-10f) continue;
+            float inv = k / (float) Math.sqrt(size), up = p.y * inv, shade = 0.9f + 0.1f * up - 0.1f * Math.abs(p.x * inv), r = (rgb >> 16 & 255) * shade, g = (rgb >> 8 & 255) * shade, b = (rgb & 255) * shade;
+            for (int n = 0; n < 4; n++) {
+                float u = n == 0 || n == 3 ? -1f : 1f, v = n < 2 ? -1f : 1f;
+                put(mid.x + p.x * k + q.x * u + s.x * v, mid.y + p.y * k + q.y * u + s.y * v, mid.z + p.z * k + q.z * u + s.z * v, r, g, b, a);
+            }
+        }
+    }
+
+    /** A block that reaches from a to b, w thick to one side and h to the other. */
+    void link(int rgb, float alpha, Vector3f a, Vector3f b, float w, float h) {
+        if (light) return;
+        f0.set(b).sub(a);
+        float len = f0.length();
+        if (len < 0.01f) return;
+        f0.div(len);
+        f1.set(Math.abs(f0.y) < 0.9f ? 0f : 1f, Math.abs(f0.y) < 0.9f ? 1f : 0f, 0f).cross(f0).normalize();
+        f0.cross(f1, f2);
+        block(rgb, alpha, bm.set(f1.x, f1.y, f1.z, 0f, f0.x, f0.y, f0.z, 0f, f2.x, f2.y, f2.z, 0f, (a.x + b.x) / 2f, (a.y + b.y) / 2f, (a.z + b.z) / 2f, 1f), w, len / 2f, h);
+    }
+
+    /** Solomon's seal under a great magic: two rings, the eight-point star and its runes, all of blocks. {@code grow} 0 to 1 lays it out from the middle. About 330 quads. */
+    void seal(int rgb, int pale, float alpha, float r, float turn, float grow) {
+        if (light || alpha <= 0.02f || grow <= 0.02f) return;
+        r *= grow;
+        float w = r * 0.014f;
+        hoop(pale, alpha, 0f, 23.5f, 0f, r, w * 3f, 40);
+        hoop(rgb, alpha, 0f, 23.6f, 0f, r * 0.8f, w * 2f, 32);
+        for (int i = 0; i < 16; i++) {                                         // each point of the star is two bars that lean together
+            float at = turn + (i / 2) * 0.7854f, s = i % 2 == 0 ? 0.3061f : -0.3061f;
+            f3.set(DjinnAct.cos(at) * r * 0.8f, 23.6f, DjinnAct.sin(at) * r * 0.8f);
+            w0.set(DjinnAct.cos(at + s * 1.283f) * r * 0.433f, 23.6f, DjinnAct.sin(at + s * 1.283f) * r * 0.433f);
+            link(pale, alpha, w0, f3, w, w);
+        }
+        for (int i = 0, all = count(16); i < all; i++) {                       // the runes between the rings, up and down like letters
+            float th = -turn * 1.5f + i * 6.2832f / all;
+            bm.translation(DjinnAct.cos(th) * r * 0.9f, 23.4f, DjinnAct.sin(th) * r * 0.9f).rotateY(-th);
+            block(i % 3 == 0 ? pale : rgb, alpha, bm, r * 0.05f, w * 0.7f, w * 1.1f);
+            block(i % 2 == 0 ? pale : rgb, alpha, bm.translate(i % 2 == 0 ? r * 0.03f : -r * 0.03f, 0f, w * 2.4f), w * 1.1f, w * 0.7f, w * 2.2f);
+        }
+    }
+
+    private final Vector3f w0 = new Vector3f();
+
     private void emit(int rgb, float alpha, int first) {
         int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255, a = (int) (255 * Math.min(1f, alpha));
         for (int side = first; side < 6; side++) {

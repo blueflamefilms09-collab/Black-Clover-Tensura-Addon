@@ -8,10 +8,11 @@ Brief: `docs/owner/prompts/djinn_rework_prompt.md` (section 11 wins). Base: 7.44
   that is the main chat's step.
 - NEW: armour, arrival, dismissal, way of flying and 24 sounds of these four; grand magics of all six (Baal, Vinea too), drawn by `DjinnGrand`. REPLACED: their weapon meshes. KEPT: the old ones (`classic_relic`, `djinnLookClassic`).
 - Seen in a real game: all of it, pictures in `docs/previews/djinn_grand_magic_6.jpg`. Your own eyes: anything of your own grand magic within 5 blocks fades, so the field stays visible.
+- 2026-12-27, later: the owner found the grand magics worse in the game than in the films. Cause: the port drew smooth ribbons instead of the films' glowing blocks, and Baal and Vinea had lost their magic circle. REPLACED: all but Zagan's are drawn from blocks again (`DjinnSolid.block`, `link`, `seal`): Amon a block sun and block flames, Focalor seven tornadoes that become one (no more spirals), Zepar a giant gong struck by the titan's axe, Baal a cloud and block bolts, Vinea a block sea with two sea dragons. Film: `docs/previews/djinn_grand_magic_6.mp4` (`CLIENTSHOT_VIDEO=grand`).
 - Shared fix: themed particles that sink into the ground keep their light instead of turning black (`FxParticle`).
 - Worst case: 1,396 quads for one Djinn, tested on every tick of the grand magic. 1,481 tests passed (Djinn, relic, particle, fx, safety, source scans); the whole suite was not run.
 - NOT measured: frame rate on a graphics card. NOT tried: several players. Sounds checked for size and level only, not by ear.
-- PREVIEW ONLY: a third look for all 36 tiny Djinns (`tools/tiny_djinn/mini.py`, `docs/previews/tiny_djinn/v3/all36.png`). Waits for the owner's yes, then it is wired in `TinyDjinnAssets` with the old figures behind `djinnLookClassic`.
+- PREVIEW ONLY: a third look for all 36 tiny Djinns (`tools/tiny_djinn/mini.py`, `docs/previews/tiny_djinn/v3/all36.png`). Their hand-held weapons were redone on the owner's wish (`tools/tiny_djinn/arms.py`, `weapons_1.jpg`, `weapons_2.jpg`). Waits for the owner's yes, then it is wired in `TinyDjinnAssets` with the old figures behind `djinnLookClassic`.
   Looks of Baal, Zepar, Paimon, Dantalion's fan and Glasya-Labolas's ogre tribe come from search results that quote the English Magi wiki (its pages refuse automated reading); the Japanese search had no looks. For
   Furfur, Gusion, Alloces, Belial and the 17 custom ones no look was found: they follow the old legends of the name and `docs/owner/djinn_concepts_proposal.md`.
 

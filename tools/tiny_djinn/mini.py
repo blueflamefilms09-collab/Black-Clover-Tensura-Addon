@@ -16,6 +16,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import arms as A           # noqa: E402
 import tdlib as L          # noqa: E402
 import tdparts as P        # noqa: E402
 
@@ -407,7 +408,7 @@ def baal(c):
         c.cube(b, (-w / 2 + 0.8, y, -w / 2 + 0.1), (w - 1.6, h, 0.4), "bone")
         c.seg(b, (0, y + h * 0.7, w / 2), (0, y + h, w / 2 + 2.2), 1.0, "gold", wz=1.2)
     c.chain("tail4", [(0, -14, 0.4), (1.6, -16.4, 0), (-1.2, -17.2, 0), (0.8, -20.6, 0)], 1.8, 0.8, "bolt")
-    c.recipe(P.WEAPON["lance"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -446,7 +447,7 @@ def amon(c):
         for k in range(n):
             a = 2 * math.pi * k / n + y
             c.seg(b, (math.cos(a) * r, y, math.sin(a) * r), (math.cos(a) * r * 0.8, y - ln, math.sin(a) * r * 0.8), 2.2 if n > 3 else 1.6, "fire")
-    c.recipe(P.WEAPON["firesword"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -475,7 +476,7 @@ def vinea(c):
         c.seg("tail1", (s * 2.8, -4.0, 0), (s * 5.4, -7.4, 1.0), 2.0, "water", wz=0.5)
         c.chain("tail4", [(0, -14.2, 0), (s * 3.0, -16.6, 0.4), (s * 6.8, -17.6, 1.2)], 3.0, 2.2, "water", 0.3)
     c.seg("tail4", (0, -14.4, 0), (0, -17.6, 0.3), 2.2, "water", wz=0.6)
-    c.recipe(P.WEAPON["trident"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -503,7 +504,7 @@ def focalor(c):
         for k in range(n):                                                                            # a skirt of long feathers
             a = 2 * math.pi * (k + 0.5) / n
             c.seg(b, (math.cos(a) * r, y, math.sin(a) * r * 0.8), (math.cos(a) * r * 1.35, y - ln, math.sin(a) * r * 1.1), w, "feather" if k % 2 else "cloth", wz=0.7)
-    c.recipe(P.WEAPON["glaive"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -540,7 +541,7 @@ def zagan(c):
             c.seg(b, (math.cos(a) * r, y, math.sin(a) * r), (math.cos(a2) * r * 0.75, y - ln, math.sin(a2) * r * 0.75), w, "vine" if k % 3 else "wood")
         a = y * 1.3
         c.seg(b, (math.cos(a) * r, y - 1.6, math.sin(a) * r), (math.cos(a) * (r + 3), y - 0.2, math.sin(a) * (r + 3)), 1.9, "leaf", wz=0.5)
-    c.recipe(P.WEAPON["bloom_staff"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 def mask(b, g, p):
@@ -597,7 +598,7 @@ def zepar(c):
     c.chain("tail2", [(0, -5.0, 3.6), (1.2, -8.0, 6.4), (3.4, -9.0, 8.4)], 1.4, 1.1, "skin")         # an imp's tail
     c.chain("tail3", [(3.4, -9.0, 8.4), (6.0, -7.4, 9.0), (7.0, -4.4, 9.0)], 1.0, 0.8, "skin")
     c.seg("tail4", (7.0, -4.6, 9.0), (7.4, -0.8, 9.0), 2.6, "cloth", wz=0.8)
-    c.recipe(P.WEAPON["axe"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 # ---- the second six
@@ -668,7 +669,7 @@ def paimon(c):
         for k in range(n):                                                                            # a skirt that turns into a whirl
             a = 2 * math.pi * k / n + y
             c.seg(b, (math.cos(a) * r, y, math.sin(a) * r), (math.cos(a + 0.8) * r * 1.1, y - ln, math.sin(a + 0.8) * r * 1.1), w, "cloth2" if k % 2 else "wind", wz=0.8)
-    c.recipe(P.WEAPON["moon_glaive"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -702,7 +703,7 @@ def valefor(c):
         c.cube("tail2", (x - 0.8, -8.8, z - 0.9), (1.6, 1.6, 0.6), "gold")
         c.cube("tail2", (x - 0.3, -11.6, z - 0.8), (0.6, 3.0, 0.5), "gold")
         c.cube("tail2", (x, -11.6, z - 0.8), (1.1, 0.6, 0.5), "gold")
-    c.recipe(P.WEAPON["daggers"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -733,7 +734,7 @@ def vepar(c):
     for b, y, h, w, sw in (("tail1", -7.4, 5.0, 6.0, "cloth"), ("tail2", -11.0, 4.4, 5.4, "bone"), ("tail3", -14.4, 4.0, 4.2, "cloth"), ("tail4", -17.6, 3.8, 2.6, "bone")):      # a moth's ringed body
         c.cube(b, (-w / 2, y, -w / 2), (w, h, w), sw)
         c.cube(b, (-w / 2 - 0.3, y + h - 1.6, -w / 2 - 0.3), (w + 0.6, 0.8, w + 0.6), "petal")
-    c.recipe(P.WEAPON["anchor"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -755,7 +756,7 @@ def agares(c):
     necklace(c, 5.4, 1.6, 6.8, -3.4)
     belt(c, 7.2, 5.2)
     beast_tail(c, "scale", "bone", ((6.2, 5.0), (5.0, 4.8), (3.6, 4.4), (2.2, 4.2)))
-    c.recipe(P.WEAPON["harpoon"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -786,7 +787,7 @@ def crocell(c):
         for k in range(n):                                                                            # a hanging cluster of icicles
             a = 2 * math.pi * k / n + y
             c.seg(b, (math.cos(a) * r, y, math.sin(a) * r), (math.cos(a) * r * 0.9, y - ln * (0.8 + 0.3 * (k % 2)), math.sin(a) * r * 0.9), w, "ice" if k % 2 else "cloth", wz=w * 0.8)
-    c.recipe(P.WEAPON["crystal_staff"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 def halved(b, g, p):
@@ -823,7 +824,7 @@ def vassago(c):
     necklace(c, 5.4, 2.0, 5.6, -3.0)
     belt(c, 8.6, 5.4, sash="cloth")
     c.cube("tail2", (-3.2, -7.6, -2.4), (6.4, 0.8, 4.8), "gold")
-    c.recipe(P.WEAPON["scythe"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 # ---- Djinn of the anime whose looks no readable page describes: the common look of a Djinn (blue skin, third eye, gold) and what their name stands for
@@ -864,7 +865,7 @@ def furfur(c):
         for k in range(8):
             a, d = 2 * math.pi * k / 8, 2 * math.pi * (k + 0.8) / 8
             c.seg(b, (math.cos(a) * r, y, math.sin(a) * r), (math.cos(d) * r, y + 0.7 * (-1) ** k, math.sin(d) * r), 0.6, "accent", over=0)
-    c.recipe(P.WEAPON["horn"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -893,7 +894,7 @@ def barbatos(c):
     c.seg("scarf", (4.6, 6.0, -3.0), (-3.4, -2.4, -2.8), 1.4, "wood", wz=0.6)
     belt(c, 7.2, 5.2, sash="leaf")
     hanging(c, SKIRT, "vine", "cloth", 0.2, 1.1)
-    c.recipe(P.WEAPON["antler_bow"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -921,7 +922,7 @@ def gusion(c):
     belt(c, 6.4, 4.8, sash="cloth2")
     robe(c, trim="silver", end="water")
     hanging(c, (("tail4", -15.4, 6, 1.6, 4.4, 1.6),), "water", "wind", 0.8)
-    c.recipe(P.WEAPON["mirror_rapier"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 def small_face(kind):
@@ -965,7 +966,7 @@ def dantalion(c):
         c.cube("acc", (x - 2.0, y, z - 0.5), (4.0, 5.0, 1.0), sw, art={"front": MASKS[kind]}, rot=(0, 0, 10 * (-1) ** k), pivot=(x, y, z))
     belt(c, 7.0, 4.8, sash="cloth2")
     hanging(c, SKIRT, "cloth", "cloth2", 0.0, 1.15)
-    c.recipe(P.WEAPON["tome_staff"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 MASKS = {k: small_face(k) for k in ("laugh", "weep")}
@@ -998,7 +999,7 @@ def alloces(c):
     for k in range(7):
         a = 2 * math.pi * k / 7
         c.seg("tail4", (math.cos(a) * 0.6, -14.8, math.sin(a) * 0.6), (math.cos(a) * 2.4, -19.6 + (k % 2), math.sin(a) * 2.4), 1.8, "fire")
-    c.recipe(P.WEAPON["lion_sword"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -1027,7 +1028,7 @@ def glasya_labolas(c):
     c.cube("body", (-1.4, -4.4, -3.6), (2.8, 2.6, 0.9), "gold")
     c.cube("body", (-0.8, -3.9, -3.9), (1.6, 1.6, 0.5), "gem")
     hanging(c, SKIRT, "cloth", "black", 0.1, 1.2)
-    c.recipe(P.WEAPON["claws"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 @djinn
@@ -1055,12 +1056,16 @@ def belial(c):
     c.cube("tail1", (-1.4, -9.0, -1.2), (2.8, 6.0, 2.4), "fire")
     c.cube("tail2", (-1.0, -12.4, -0.9), (2.0, 5.0, 1.8), "fire")
     hanging(c, (("tail1", -3.2, 7, 3.0, 6.0, 2.0), ("tail2", -7.6, 6, 2.6, 5.2, 1.7), ("tail3", -11.4, 5, 2.0, 5.0, 1.4), ("tail4", -14.6, 4, 1.2, 5.0, 1.0)), "cloth", "black", 0.2, 1.05, 0.5)
-    c.recipe(P.WEAPON["hollow_sword"], HAND[0] + 4, HAND[1] - 0.5, 0)
+    held(c)
 
 
 # ---- the mod's own Djinn: no page of the wiki tells their looks, so the body comes from the Goetia and the concept proposed in docs/owner/djinn_concepts_proposal.md
-def held(c, name):
-    c.recipe(P.WEAPON[name], HAND[0] + 4, HAND[1] - 0.5, 0)
+def held(c):
+    """The Djinn's own weapon in the right hand (arms.py); a pair of claws sits on both."""
+    d = c.spec["id"].replace("tinydjinn_", "")
+    A.WEAPON[d](A.Arm(c, HAND))
+    if d in A.BOTH:
+        A.WEAPON[d](A.Arm(c, (-HAND[0], HAND[1], HAND[2]), "hand_l"))
 
 
 def orbit(c, bone, n, r, y, size, sw, lift=0.0, start=0.0, squash=0.8):
@@ -1102,7 +1107,7 @@ def marchosias(c):
         for k in range(6):
             a = 2 * math.pi * k / 6
             c.seg(b, (math.cos(a) * r, y, math.sin(a) * r), (math.cos(a) * (r + 1.0), y - ln, math.sin(a) * (r + 1.0)), 2.0, sw)
-    held(c, "claws")
+    held(c)
 
 
 @djinn
@@ -1132,7 +1137,7 @@ def sitri(c):
     c.cube("body", (-0.9, 3.4, -3.8), (1.8, 1.8, 0.8), "gem")
     belt(c, 6.4, 4.8, sash="gold")
     hanging(c, SKIRT, "cloth2", "petal", 0.0, 1.1)
-    held(c, "bow")
+    held(c)
 
 
 @djinn
@@ -1165,7 +1170,7 @@ def bifron(c):
             a, d = 2 * math.pi * (k + 0.2) / 8, 2 * math.pi * (k + 0.9) / 8
             c.seg(b, (math.cos(a) * r, y, math.sin(a) * r), (math.cos(d) * r, y, math.sin(d) * r), 0.6, "accent", over=0)
     robe(c, trim=None, end="cloth2", wide=0.9)
-    held(c, "storm_glaive")
+    held(c)
 
 
 @djinn
@@ -1199,7 +1204,7 @@ def bael(c):
     belt(c, 7.2, 5.2, sash="crimson")
     for b, y, n, w in (("tail1", -5.4, 5, 3.0), ("tail2", -9.6, 4, 2.6), ("tail3", -13.2, 3, 2.2), ("tail4", -16.6, 2, 1.7)):        # below the belt he is rock that never falls
         orbit(c, b, n, w * 0.8, y, w * 1.2, ("wood", "iron"), 0.8, y)
-    held(c, "claymore")
+    held(c)
 
 
 @djinn
@@ -1228,7 +1233,7 @@ def shax(c):
     for k in range(6):                                                                                # feathers that never land
         a = 2 * math.pi * k / 6 + 0.4
         c.cube("acc", (math.cos(a) * 11 - 0.5, 1 + 9 * ((k * 3) % 5) / 5, math.sin(a) * 9 - 0.2), (1.0, 2.8, 0.4), "feather", rot=(20 * k, 30 * k, 35), pivot=(math.cos(a) * 11, 2, math.sin(a) * 9))
-    held(c, "fans")
+    held(c)
 
 
 @djinn
@@ -1256,7 +1261,7 @@ def buer(c):
     belt(c, 7.2, 5.2, sash="leaf")
     hanging(c, SKIRT, "leaf", "vine", 0.6, 1.15)
     c.cube("hair", (-5.2, 14.5, -4.0), (10.4, 1.6, 8.8), "leaf")
-    held(c, "wheel_staff")
+    held(c)
 
 
 @djinn
@@ -1286,7 +1291,7 @@ def andrealphus(c):
     robe(c, end="cloth2")
     for b, y, n, r in (("tail1", -5.2, 5, 4.0), ("tail2", -9.4, 4, 3.3), ("tail3", -13.0, 3, 2.4)):    # stars on the robe
         orbit(c, b, n, r, y, 0.9, ("glow", "gold"), 0.9, y, 0.76)
-    held(c, "star_lance")
+    held(c)
 
 
 @djinn
@@ -1319,7 +1324,7 @@ def kimaris(c):
     c.cube("scarf", (-5.2, 4.6, -3.2), (10.4, 1.7, 6.6), "crimson")
     belt(c, 7.0, 5.0, sash="crimson")
     hanging(c, SKIRT, "black", "cloth", 0.2, 1.3, 0.5)
-    held(c, "pennon_lance")
+    held(c)
 
 
 @djinn
@@ -1350,7 +1355,7 @@ def amdusias(c):
         c.cube("acc", (x + 0.5, y, z - 0.2), (0.5, 4.2, 0.4), "black", rot=(0, 90 - math.degrees(a), 0), pivot=(x, y, z))
     belt(c, 6.4, 4.8, sash="cloth2")
     hanging(c, SKIRT, "cloth", "cloth2", 0.5, 1.15)
-    held(c, "horn_rapier")
+    held(c)
 
 
 def shard(c, bone, a, b, w, sw="ice"):
@@ -1391,7 +1396,7 @@ def decarabia(c):
     beast_tail(c, "cloth", None, ((6.4, 4.4), (5.0, 4.2), (3.6, 4.0), (2.0, 4.6)), tip="ice")
     for k in range(3):
         c.cube("tail%d" % (k + 1), (-2.4 + 0.6 * k, -6.0 - 3.8 * k, -3.2 + 0.7 * k), (4.8 - 1.2 * k, 2.4, 0.8), "cloth2")
-    held(c, "pincers")
+    held(c)
 
 
 @djinn
@@ -1422,7 +1427,7 @@ def seere(c):
             a = 2 * math.pi * k / n
             c.seg(b, (math.cos(a) * r, y, math.sin(a) * r * 0.8), (math.cos(a) * r, y - ln * 0.88, math.sin(a) * r * 0.8 + ln * 0.5), w, "cloth2" if k % 2 else "wind", wz=0.9)
     c.cube("hair", (-5.2, 14.5, -4.5), (10.4, 1.6, 9.4), "white")
-    held(c, "sabre")
+    held(c)
 
 
 @djinn
@@ -1462,7 +1467,7 @@ def andromalius(c):
     c.seg("body", (7.8, 8.4, 0.6), (9.0, 9.0, -3.0), 2.4, "scale", wz=1.8)
     c.cube("body", (7.8, 9.4, -2.2), (0.6, 0.6, 0.8), "glow")
     c.cube("body", (9.4, 9.4, -2.2), (0.6, 0.6, 0.8), "glow")
-    held(c, "spear_eye")
+    held(c)
 
 
 @djinn
@@ -1499,7 +1504,7 @@ def haagenti(c):
             c.seg(b, (math.cos(a) * r * 1.3, y - 0.6, math.sin(a) * r * 1.2), (math.cos(a) * r * 1.4, y - ln - 0.8, math.sin(a) * r * 1.3), 0.8, "gem")
     for k, (y, w) in enumerate(((-15.0, 2.2), (-17.6, 1.6), (-20.0, 1.0))):
         c.cube("tail4", (-w / 2, y - w, -w / 2), (w, w * 1.3, w), "gem" if k else "gold")
-    held(c, "cleaver")
+    held(c)
 
 
 @djinn
@@ -1534,7 +1539,7 @@ def furcas(c):
         for k in range(n):
             a = 2 * math.pi * k / n
             shard(c, b, (math.cos(a) * r, y, math.sin(a) * r), (math.cos(a) * r * 0.8, y - ln * (0.7 + 0.3 * (k % 2)), math.sin(a) * r * 0.8), 1.7, "ice")
-    held(c, "halberd")
+    held(c)
 
 
 @djinn
@@ -1569,7 +1574,7 @@ def balam(c):
     necklace(c, 5.8, 2.0, 6.6, -3.3)
     belt(c, 7.2, 5.2, sash="cloth2")
     hanging(c, SKIRT, "cloth", "cloth2", 0.5, 1.15)
-    held(c, "flame_trident")
+    held(c)
 
 
 @djinn
@@ -1603,7 +1608,7 @@ def camio(c):
         for k in range(n):
             a = 2 * math.pi * k / n + y
             c.seg(b, (math.cos(a) * r, y, math.sin(a) * r * 0.85), (math.cos(a) * r * 1.35, y - ln, math.sin(a) * r * 1.2), w, "black" if k % 2 else "cloth2", wz=0.6)
-    held(c, "quill_staff")
+    held(c)
 
 
 @djinn
@@ -1637,7 +1642,7 @@ def murmur(c):
             c.cube("acc", (x + q * 0.7 - 0.35, y + 1.1, z - 1.5), (0.7, 0.8, 0.4), "black")
     belt(c, 7.2, 5.2)
     hanging(c, SKIRT, "cloth", "cloth2", 0.3, 1.15)
-    held(c, "drum_mace")
+    held(c)
 
 
 def skull(b, g, p):

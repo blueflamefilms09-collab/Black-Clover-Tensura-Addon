@@ -140,7 +140,9 @@ class DjinnActTest {
 
     private static int quads(java.util.function.Consumer<DjinnSolid> shape) {
         Counter n = new Counter();
-        for (boolean light : new boolean[]{false, true}) shape.accept(DjinnSolid.measure(new com.mojang.blaze3d.vertex.PoseStack(), n, light));
+        com.mojang.blaze3d.vertex.PoseStack aside = new com.mojang.blaze3d.vertex.PoseStack();
+        aside.translate(150f, 120f, -260f);                                    // seen from outside and above, where three sides of a block show
+        for (boolean light : new boolean[]{false, true}) shape.accept(DjinnSolid.measure(aside, n, light));
         return n.corners / 4;
     }
 

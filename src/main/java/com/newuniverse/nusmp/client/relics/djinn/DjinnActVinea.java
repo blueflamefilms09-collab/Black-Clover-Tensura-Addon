@@ -248,22 +248,16 @@ final class DjinnActVinea extends DjinnAct {
     @Override void grand(DjinnSolid x, float b, int seed) {
         float t = b + CHARGE;
         // the sea comes up out of the ground: rings run inward, and a wall of water rises round the caster
-        for (int i = 0; i < 5; i++) {
-            float s = t - 2f - i * 10f;
-            x.hoop(i % 2 == 0 ? DEEP : FOAM, window(s, 0f, 16f, 5f, 5f), 0f, 23.4f, 0f, 92f - 74f * smooth(s / 20f), 3f, 30);
-        }
+        x.seal(DEEP, 0xD8F6FF, window(t, 2f, CHARGE - 5f, 10f, 5f), 92f, t * 0.01f, ease(clamp(t / 26f)));
         x.pool(DEEP, window(t, 6f, CHARGE + 26f, 20f, 16f) * 0.6f, 23.3f, 100f);
         float rise = ease(clamp((t - 14f) / 42f)), gone = b / 34f;
-        if (b < 0f) wall(x, 15f - 2f * smooth((b + 10f) / 10f), 46f * rise * (1f + 0.12f * smooth((b + 10f) / 10f)), 0f, Math.min(1f, (t - 14f) / 8f), t, 34);
-        else if (gone < 1f) wall(x, 15f + 82f * ease(gone), 50f * (1f - gone * 0.55f) * (1f - smooth((gone - 0.75f) / 0.25f)), 0.25f + 0.75f * smooth(gone * 1.6f), Math.min(1f, (1f - gone) * 4f), t, 46);
-        // two sea serpents wind up inside it and dive with the strike
-        for (int h = 0; h < 2; h++) {
-            float half = h * 3.1416f, s = t - 16f - h * 3f;
-            if (b < 10f) stream(x, s, 26, 0.75f, 66f, 3.1f * (1f - smooth(b / 9f)), (age, o) -> {
-                float th = age * 0.17f + half, r = 23f - 6f * smooth(age / 40f);
-                o.set(cos(th) * r, 26f - 74f * smooth(age / 46f), sin(th) * r);
-            });
+        if (b < 0f) surge(x, 24f - 5f * smooth((b + 10f) / 10f), 44f * rise * (1f + 0.25f * smooth((b + 10f) / 10f)), 0.15f, 0.72f * Math.min(1f, (t - 14f) / 8f), t, 22);
+        else if (gone < 1f) {                                                  // the strike: two seas, one behind the other, roll out to the edge
+            surge(x, 20f + 76f * ease(gone), 58f * (1f - gone * 0.5f) * (1f - smooth((gone - 0.72f) / 0.28f)), 0.35f + 0.65f * smooth(gone * 1.6f), Math.min(0.94f, (1f - gone) * 4f), t, 32);
+            float late = clamp((b - 7f) / 30f);
+            if (late > 0f && late < 1f) surge(x, 10f + 56f * ease(late), 30f * smooth(late * 6f) * (1f - smooth((late - 0.6f) / 0.4f)), 0.5f, Math.min(0.9f, (1f - late) * 4f), t + 40f, 20);
         }
+        for (int h = 0; h < 2; h++) serpent(x, t - 14f - h * 4f, h * 3.1416f, window(t, 14f + h * 4f, CHARGE + 6f, 6f, 6f), smooth((b + 3f) / 9f));      // two sea dragons wind up round it and dive with the strike
         if (b > 0f && b < 30f) {                                               // foam runs behind the wave, and spray hangs over it
             float r = 15f + 82f * ease(gone);
             for (int i = 0; i < 3; i++) x.hoop(FOAM, (1f - b / 30f) * 0.8f, 0f, 23f, 0f, Math.max(4f, r - 9f - i * 11f), 4f, 28);
@@ -278,5 +272,64 @@ final class DjinnActVinea extends DjinnAct {
             float q = (t / 24f + i / (float) all) % 1f, th = i * 2.4f;
             x.mote(cos(th) * (60f - 42f * q), 23f - 34f * q * q, sin(th) * (60f - 42f * q), 0.6f * sin(q * 3.14f) * rise, FOAM, 0.9f);
         }
+    }
+
+    private static final int[] SEA = {0x1240A8, 0x1C64D2, 0x3C98EE};
+
+    /** A wall of the sea made of blocks: dark at its foot, light at its crest, foam that curls over by {@code over} and runs down its face. About 15 quads a column. */
+    private static void surge(DjinnSolid x, float r, float high, float over, float alpha, float t, int n) {
+        if (alpha <= 0.02f || high <= 0.5f || x.light()) return;
+        n = x.count(n);
+        for (int i = 0; i < n; i++) {
+            float th = i * 6.2832f / n, half = r * 3.1416f / n * 1.04f, h = high * (0.82f + 0.13f * sin(t * 0.22f + i * 0.8f) + 0.13f * noise(i + 400)), low = 0f;
+            for (int k = 0; k < 3; k++) {
+                float top = h * (k == 0 ? 0.42f : k == 1 ? 0.76f : 1f), lean = over * k * k * 3.2f;
+                M.translation(cos(th) * (r + lean), 24f - (low + top) / 2f, sin(th) * (r + lean)).rotateY(-th);
+                x.block(SEA[(k + (noise(i * 3 + k) > 0.55f ? 1 : 0)) % 3 == 0 && k > 0 ? 2 : k], alpha, M, 4.5f - k * 0.5f, (top - low) / 2f, half);
+                low = top;
+            }
+            float out = r + over * (16f + 4f * noise(i + 60));
+            M.translation(cos(th) * out, 24f - h - 1.2f + over * 2f, sin(th) * out).rotateY(-th);
+            x.block(0xF2FCFF, alpha, M, 5f, 2.1f, half * 0.96f);
+            M.translate(5.6f, 3.4f + 1.6f * sin(t * 0.4f + i * 1.7f), 0f);
+            if (over > 0.2f) x.block(0xCDEFFF, alpha, M, 1.6f, 3.2f * over, half * 0.7f);
+            if (i % 2 == 0) {                                                  // foam that slides down its face
+                float q = (t * 0.03f + 0.5f * noise(i + 90) + 0.5f) % 1f;
+                M.translation(cos(th) * (r + 5f), 24f - h * (0.8f - 0.7f * q), sin(th) * (r + 5f)).rotateY(-th);
+                x.block(0xBFE8FF, alpha * (1f - q), M, 0.6f, h * 0.09f, half * 0.35f);
+            }
+        }
+    }
+
+    /** A sea dragon of blocks: jaws, horns, a mane of foam, and a body that thins out behind it. About 85 quads. */
+    private void serpent(DjinnSolid x, float s, float half, float alpha, float dive) {
+        if (alpha <= 0.02f || s <= 0f || x.light()) return;
+        int n = x.count(20);
+        for (int k = 0; k <= n; k++) {
+            swim(s - k * 1.15f * 20f / n, half, dive, p);
+            if (k > 0 && p.y < 26f) {
+                float w = 4.6f * (1f - 0.75f * k / n);
+                x.link(k % 3 == 0 ? 0x2F86E6 : 0x1B5CC8, alpha, p, was, w, w);
+                if (k % 2 == 1) { M.translation(p).translate(0f, -w * 1.3f, 0f).rotateY(k); x.block(0xDDF6FF, alpha, M, w * 0.35f, w * 0.6f, w * 0.35f); }
+            }
+            was.set(p);
+        }
+        swim(s, half, dive, p);
+        swim(s + 1.5f, half, dive, d);
+        d.sub(p).normalize();
+        M.translation(p).rotateY((float) Math.atan2(d.x, d.z)).rotateX(-(float) Math.asin(clamp((d.y + 1f) / 2f) * 2f - 1f));      // its nose is +z
+        x.block(0x2F86E6, alpha, M2.set(M).translate(0f, 0f, 3f), 5.4f, 4.6f, 6f);
+        x.block(0x3C98EE, alpha, M2.set(M).translate(0f, -1f, 12f), 3.6f, 2f, 5f);
+        x.block(0x1B5CC8, alpha, M2.set(M).translate(0f, 3.4f, 10f).rotateX(-0.35f), 3f, 1.2f, 5f);
+        for (int side = -1; side <= 1; side += 2) {
+            x.block(0xFFF2A8, alpha, M2.set(M).translate(side * 5f, -2f, 6f), 0.9f, 1.1f, 1.4f);
+            x.block(0xF2FCFF, alpha, M2.set(M).translate(side * 3.4f, -7f, -3f).rotateX(0.7f), 0.9f, 4.6f, 0.9f);
+            x.block(0xBFE8FF, alpha, M2.set(M).translate(side * 6.6f, 0f, -3f).rotateY(side * 0.5f), 0.7f, 3.8f, 4f);
+        }
+    }
+
+    private static void swim(float age, float half, float dive, Vector3f out) {
+        float a = Math.max(0f, age), th = a * 0.13f + half, r = 38f - 8f * smooth(a / 40f) + 46f * dive, up = 66f * smooth(a / 44f);
+        out.set(cos(th) * r, 26f - up * (1f - dive * dive) - 3f * sin(a * 0.3f), sin(th) * r);
     }
 }
