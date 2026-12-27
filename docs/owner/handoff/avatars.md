@@ -331,6 +331,8 @@ All in `docs/previews/avatar_looks/styles/`, drawn by script (rule 15 fallback, 
 ### REPLACED
 - A new avatar is born 2 to 4 blocks in front of its maker (was: up to 1,000 blocks away). `avatarBirthBlocksAway` 1000 restores the old way. The setting has a new name (was `avatarBirthDistance`), so worlds whose settings file still says 1000 get the fix too.
 
+- The icons of Creator of Avatars and God of Avatars: moving pixel icons in the frame style of the follower icons (`tools/avatar/skill_icons.py`, scripted pixel art; before and after in `docs/previews/avatar_icons/`). Creator: the maker's hands weave an avatar out of light and it wakes. God: a crowned maker with burning eyes, five souls circling on the halo. The old pictures stay: icon style CLASSIC in `icons-client.toml`. The small button icons (make avatar, avatar cloud) still have the old hexagon look.
+
 ### KEPT
 Damage, costs, cooldowns, every id and every saved avatar. Old saved weapons read as plain quality.
 
@@ -346,7 +348,7 @@ Damage, costs, cooldowns, every id and every saved avatar. Old saved weapons rea
 - Client: at most 2,340 faces for one effect near, 1,130 far away, 14 bodies of light, 3 effects at once, bodies of light none beyond 48 blocks.
 
 ### TESTS
-`AvatarMindTest`, `AvatarScenesTest`; smoke `avatarpath.free/grudge/arms/show`; pictures `[shot-avatarfx]`.
+`AvatarMindTest`, `AvatarScenesTest`; smoke `avatarpath.free/grudge/arms/show` (`free` builds a house and proves that every job, from eating to hunting, leaves something in the world or the bag); pictures `[shot-avatarfx]`.
 
 ### CAVEATS
 - Other mods (Farmer's Delight, Tide, Apotheosis, Better Combat) were read, not run together with this build.

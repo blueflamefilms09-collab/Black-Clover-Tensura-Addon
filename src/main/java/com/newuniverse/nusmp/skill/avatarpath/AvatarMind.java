@@ -358,7 +358,7 @@ public final class AvatarMind {
 
     // ------------------------------------------------------------------ a name of its own
     private static final String[][] SOUNDS = {
-            {"Ka", "Ren", "Ai", "Shi", "Yo", "Ha", "Mi", "Ta", "No", "Su", "Ei", "Ko"}, {"ri", "ko", "ma", "ne", "ya", "to", "ra", "shi", "mi", "na"}, {"", "", "n", "ka", "ro", "ki", "to", "ne"},
+            {"Ka", "Ren", "Ai", "Shin", "Yo", "Ha", "Mi", "Ta", "Nao", "Su", "Ei", "Ko"}, {"ri", "ko", "ma", "ne", "ya", "to", "ra", "shi", "mi", "na"}, {"", "", "n", "ka", "ro", "ki", "ta", "ne"},
             {"Gor", "Rag", "Mok", "Bur", "Dag", "Kru", "Zug", "Tor", "Hak", "Vor"}, {"a", "o", "u", "ba", "ga", "ru", "zo"}, {"k", "sh", "g", "mar", "tan", "dur", "rok", "n"},
             {"Ael", "Lua", "Sere", "Ily", "Thal", "Eri", "Nae", "Vey", "Syl", "Ori"}, {"la", "ri", "ne", "thi", "va", "lia", "ra"}, {"", "s", "n", "el", "th", "wen", "ne"},
             {"Mor", "Vel", "Zae", "Noc", "Bal", "Rav", "Ash", "Xan", "Lil", "Cor"}, {"a", "ze", "ri", "tha", "vi", "lo", "mo"}, {"th", "s", "x", "ne", "dris", "gor", "ria"}};

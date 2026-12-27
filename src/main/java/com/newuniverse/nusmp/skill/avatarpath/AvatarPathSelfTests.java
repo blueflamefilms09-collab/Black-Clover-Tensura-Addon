@@ -468,7 +468,7 @@ final class AvatarPathSelfTests {
         AvatarRoster.get(s).clear(p.getUUID());
         var all = new net.minecraft.world.phys.AABB(base).inflate(half + 8, 30, half + 8);
         try {
-            for (var b : net.minecraft.core.BlockPos.betweenClosed(base.offset(-half, -3, -half), base.offset(half, -1, half)))
+            for (var b : net.minecraft.core.BlockPos.betweenClosed(base.offset(-half, -10, -half), base.offset(half, -1, half)))
                 level.setBlock(b, (b.getY() == base.getY() - 1 ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : net.minecraft.world.level.block.Blocks.STONE).defaultBlockState(), 2);
             var creator = NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
             creator.getOrCreateTag().putBoolean("NoMagiculeCost", true);
@@ -483,7 +483,7 @@ final class AvatarPathSelfTests {
             skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
             p.getInventory().clearContent();
             level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, all).forEach(net.minecraft.world.entity.Entity::discard);
-            for (var b : net.minecraft.core.BlockPos.betweenClosed(base.offset(-half - 2, -6, -half - 2), base.offset(half + 2, 24, half + 2))) if (!level.getBlockState(b).isAir()) level.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
+            for (var b : net.minecraft.core.BlockPos.betweenClosed(base.offset(-half - 2, -12, -half - 2), base.offset(half + 2, 24, half + 2))) if (!level.getBlockState(b).isAir()) level.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
         }
     }
 
@@ -508,17 +508,85 @@ final class AvatarPathSelfTests {
             int stands = 0, walls = 0;
             for (var part : plan) if (!AvatarHouse.late(part.role())) { walls++; if (!c.level().getBlockState(AvatarLife.world(m, part.x(), part.y(), part.z())).isAir()) stands++; }
             if (stands < walls * 0.9) return Result.fail("only " + stands + " of " + walls + " parts of the house stand");
-            StringBuilder did = new StringBuilder();
             for (AvatarMind.Goal g : AvatarMind.Goal.values()) {
                 if (g == AvatarMind.Goal.NETHER || g == AvatarMind.Goal.EXPLORE) continue;                        // both leave the meadow
-                int came;
-                try { came = AvatarLife.trial(c, i, p, g, 40, () -> false); } catch (RuntimeException e) { return Result.fail(g + " threw " + e + " at " + (e.getStackTrace().length > 0 ? e.getStackTrace()[0] : "?")); }
+                try { AvatarLife.trial(c, i, p, g, 40, () -> false); } catch (RuntimeException e) { return Result.fail(g + " threw " + e + " at " + (e.getStackTrace().length > 0 ? e.getStackTrace()[0] : "?")); }
                 if (!c.isAlive()) return Result.fail("it died of " + g);
-                did.append(g.name().toLowerCase(java.util.Locale.ROOT)).append(' ').append(came).append(' ');
             }
+            String idle = work(c, i, p);
+            if (!idle.isEmpty()) return Result.fail("nothing came of: " + idle + "(" + AvatarLife.stuck(c, i) + ")");
             i.name = "Free";
-            return Result.ok(AvatarHouse.NAMES[m.homeStyle] + " of " + plan.size() + " parts, " + stands + "/" + walls + " standing; " + did + "in " + (System.nanoTime() - t0) / 1_000_000 + " ms");
+            return Result.ok(AvatarHouse.NAMES[m.homeStyle] + " of " + plan.size() + " parts, " + stands + "/" + walls + " standing; every job came to something; in " + (System.nanoTime() - t0) / 1_000_000 + " ms");
         });
+    }
+
+    /** Gives it what each job needs and looks at what came of it in the world and in its bag. Returns the jobs that came to nothing. */
+    private static String work(CloneEntity c, AvatarRoster.Individual i, net.minecraft.server.level.ServerPlayer p) {
+        var level = (net.minecraft.server.level.ServerLevel) c.level();
+        var m = i.mind;
+        var home = net.minecraft.core.BlockPos.of(m.home);
+        var mid = p.blockPosition();
+        var far = mid.offset(home.getX() > mid.getX() ? -17 : 17, 0, home.getZ() > mid.getZ() ? -17 : 17);            // the corner away from the house
+        for (var part : AvatarHouse.plan(m.homeStyle)) {
+            var block = switch (part.role()) { case BREW -> net.minecraft.world.level.block.Blocks.BREWING_STAND; case ENCHANT -> net.minecraft.world.level.block.Blocks.ENCHANTING_TABLE; case CHEST -> net.minecraft.world.level.block.Blocks.CHEST; case FURNACE -> net.minecraft.world.level.block.Blocks.FURNACE; case TABLE -> net.minecraft.world.level.block.Blocks.CRAFTING_TABLE; default -> null; };
+            if (block != null) level.setBlock(AvatarLife.world(m, part.x(), part.y(), part.z()), block.defaultBlockState(), 2);
+        }
+        StringBuilder idle = new StringBuilder();
+        java.util.function.BiConsumer<AvatarMind.Goal, java.util.function.BooleanSupplier> job = (g, done) -> {
+            AvatarLife.trial(c, i, p, g, 260, done);
+            if (!done.getAsBoolean()) idle.append(g).append(' ');
+        };
+        java.util.function.Consumer<Object[]> bag = all -> {
+            for (int n = 0; n < c.inventory.getContainerSize(); n++) if (c.getSlotFromId(n) == null) c.inventory.setItem(n, ItemStack.EMPTY);
+            for (int n = 0; n < all.length; n += 2) AvatarKit.store(c, new ItemStack((net.minecraft.world.item.Item) all[n], (int) all[n + 1]));
+            AvatarPathService.syncGear(c);
+        };
+        java.util.function.Predicate<java.util.function.Predicate<ItemStack>> has = t -> { for (int n = 0; n < c.inventory.getContainerSize(); n++) if (t.test(c.inventory.getItem(n))) return true; return false; };
+
+        bag.accept(new Object[]{Items.COOKED_BEEF, 8});
+        m.run(AvatarMind.Need.FOOD, -80);
+        job.accept(AvatarMind.Goal.EAT, () -> m.need(AvatarMind.Need.FOOD) > 50);
+        m.run(AvatarMind.Need.REST, -90);
+        job.accept(AvatarMind.Goal.SLEEP, () -> m.need(AvatarMind.Need.REST) > 40);
+        c.stopSleeping();
+        AvatarPathService.applyOrder(c, i);
+        bag.accept(new Object[]{Items.OAK_LOG, 32, Items.COBBLESTONE, 64, Items.IRON_INGOT, 16, Items.COAL, 8});
+        job.accept(AvatarMind.Goal.CRAFT, () -> has.test(s -> s.getItem() instanceof net.minecraft.world.item.PickaxeItem) && has.test(s -> s.is(Items.BUCKET)));
+        bag.accept(new Object[]{Items.BEEF, 8, Items.COAL, 8});
+        job.accept(AvatarMind.Goal.COOK, () -> has.test(s -> s.is(Items.COOKED_BEEF)));
+        bag.accept(new Object[]{Items.LAPIS_LAZULI, 16, Items.IRON_PICKAXE, 1});
+        m.xp = 6000;
+        job.accept(AvatarMind.Goal.ENCHANT, () -> has.test(ItemStack::isEnchanted));
+        bag.accept(new Object[]{Items.WATER_BUCKET, 1, Items.GLASS_BOTTLE, 3, Items.NETHER_WART, 4, Items.SUGAR, 4, Items.BLAZE_POWDER, 4});
+        job.accept(AvatarMind.Goal.BREW, () -> has.test(s -> s.getOrDefault(net.minecraft.core.component.DataComponents.POTION_CONTENTS, net.minecraft.world.item.alchemy.PotionContents.EMPTY).is(net.minecraft.world.item.alchemy.Potions.SWIFTNESS)));
+        bag.accept(new Object[]{Items.ROTTEN_FLESH, 64, Items.FEATHER, 64, Items.FEATHER, 64});
+        int full = 0;
+        for (int n = 0; n < c.inventory.getContainerSize(); n++) full += c.inventory.getItem(n).getCount();
+        int before = full;
+        job.accept(AvatarMind.Goal.STORE, () -> { int now = 0; for (int n = 0; n < c.inventory.getContainerSize(); n++) now += c.inventory.getItem(n).getCount(); return now < before; });
+        bag.accept(new Object[]{Items.WATER_BUCKET, 1, Items.IRON_HOE, 1, Items.WHEAT_SEEDS, 32, Items.IRON_SHOVEL, 1});
+        job.accept(AvatarMind.Goal.FARM, () -> { int n = 0; for (var b : net.minecraft.core.BlockPos.betweenClosed(home.offset(-20, -2, -20), home.offset(20, 3, 20))) if (level.getBlockState(b).is(net.minecraft.world.level.block.Blocks.WHEAT)) n++; return n > 4; });
+        bag.accept(new Object[]{Items.IRON_PICKAXE, 1, Items.TORCH, 16});
+        job.accept(AvatarMind.Goal.MINE, () -> AvatarKit.count(c, Items.COBBLESTONE) > 5);
+
+        bag.accept(new Object[]{Items.IRON_AXE, 1});
+        c.teleportTo(far.getX() + 0.5, far.getY(), far.getZ() + 0.5);
+        var tree = far.offset(0, 0, 3);
+        for (var b : net.minecraft.core.BlockPos.betweenClosed(tree.offset(-1, 3, -1), tree.offset(1, 5, 1))) level.setBlock(b, net.minecraft.world.level.block.Blocks.OAK_LEAVES.defaultBlockState(), 2);
+        for (int y = 0; y < 5; y++) level.setBlock(tree.above(y), net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState(), 2);
+        job.accept(AvatarMind.Goal.WOOD, () -> level.getBlockState(tree.above(4)).isAir() && AvatarKit.count(c, Items.OAK_LOG) > 3);
+        for (int x = 0; x < 3; x++) level.setBlock(far.offset(x, 0, -3), net.minecraft.world.level.block.Blocks.SWEET_BERRY_BUSH.defaultBlockState().setValue(net.minecraft.world.level.block.SweetBerryBushBlock.AGE, 3), 2);
+        job.accept(AvatarMind.Goal.FORAGE, () -> AvatarKit.count(c, Items.SWEET_BERRIES) > 1);
+        for (var b : net.minecraft.core.BlockPos.betweenClosed(far.offset(-4, -3, -2), far.offset(-1, -1, 2))) level.setBlock(b, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState(), 2);
+        bag.accept(new Object[]{Items.FISHING_ROD, 1});
+        float knew = m.xp;
+        job.accept(AvatarMind.Goal.FISH, () -> m.xp > knew);
+        for (int n = 0; n < 5; n++) { var cow = net.minecraft.world.entity.EntityType.COW.create(level); cow.moveTo(far.getX() + 3, far.getY(), far.getZ() - 1 + n * 0.4); level.addFreshEntity(cow); }
+        bag.accept(new Object[]{Items.IRON_SWORD, 1});
+        job.accept(AvatarMind.Goal.HUNT, () -> c.getTarget() instanceof net.minecraft.world.entity.animal.Cow);
+        c.setTarget(null);
+        level.getEntitiesOfClass(net.minecraft.world.entity.animal.Cow.class, c.getBoundingBox().inflate(40)).forEach(net.minecraft.world.entity.Entity::discard);
+        return idle.toString();
     }
 
     /** Hunting cuts the bond, peace ties it again, and nobody takes an avatar's skills. */

@@ -451,7 +451,7 @@ final class AvatarLife {
             boolean on = act(c, (ServerLevel) c.level(), i, i.mind, j, maker);
             if (j.goal == null) break;
             if (!on) j.start(g);
-            for (int k = 0; k < 10 && c.isAlive(); k++) { c.tickCount++; c.tick(); }
+            for (int k = 0; k < 10 && c.isAlive(); k++) { c.tickCount++; c.tick(); if (c.fishing != null) c.fishing.tick(); }
         }
         int came = j.count;
         j.goal = null;

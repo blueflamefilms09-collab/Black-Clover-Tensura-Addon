@@ -867,8 +867,11 @@ public final class ClientShot {
             case 114 -> { shot(mc, "system_avatars_12_create_skills"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::open); stage = 115; wait = 30; }
             case 115 -> { avatarTab(mc, 2); stage = 104; wait = 15; }
             case 104 -> { shot(mc, "system_avatars_2_skills"); avatarTab(mc, 1); stage = 105; wait = 15; }
-            case 105 -> { shot(mc, "system_avatars_3_orders"); mc.setScreen(null); avatarScene(mc, p, sp -> { com.newuniverse.nusmp.skill.avatarpath.AvatarGod.evolve(sp); AvatarShots.open(sp); }); stage = 106; wait = 40; }
-            case 106 -> { shot(mc, "system_avatars_4_god"); avatarTab(mc, 3); stage = 117; wait = 15; }
+            case 105 -> { shot(mc, "system_avatars_3_orders"); skillPage(mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType.UNIQUE, "creator_of_avatars"); stage = 166; wait = 40; }
+            case 166 -> { shot(mc, "system_avatars_59_icon_creator"); mc.setScreen(null); avatarScene(mc, p, sp -> { com.newuniverse.nusmp.skill.avatarpath.AvatarGod.evolve(sp); AvatarShots.open(sp); }); stage = 106; wait = 40; }
+            case 106 -> { shot(mc, "system_avatars_4_god"); skillPage(mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType.ULTIMATE, "god_of_avatars"); stage = 167; wait = 40; }
+            case 167 -> { shot(mc, "system_avatars_60_icon_god"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::open); stage = 168; wait = 30; }
+            case 168 -> { avatarTab(mc, 3); stage = 117; wait = 15; }
             case 117 -> { shot(mc, "system_avatars_13_cloud"); avatarScene(mc, p, AvatarShots::maker); stage = 118; wait = 30; }
             case 118 -> { mc.getToasts().clear(); shot(mc, "system_avatars_14_create_god"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::open); stage = 119; wait = 30; }
             case 119 -> { avatarTab(mc, 4); stage = 107; wait = 15; }
