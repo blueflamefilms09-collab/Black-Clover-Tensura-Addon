@@ -9,17 +9,21 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, os.path.join(s.ROOT, "tools", "weapon_grip")); argv, sys.argv = sys.argv[sys.argv.index("--") + 1:], ["x"]
 import hold_audit as H
 
-src, out, ids = argv[0], argv[1], argv[2:]
+src, out, ids = argv[0], argv[1], argv[2:]; TICK, FILM = 0, int(os.environ.get("FILM", 0))     # FILM=n: n pictures of the turning parts, one every 2 ticks
 os.makedirs(out, exist_ok=True)
 
 
 def quads(i):
-    lay, head = {0: [], 2: []}, {}
+    lay, head, orb = {0: [], 2: []}, {}, {}
     for ln in open(os.path.join(src, f"djinn_weapon_{i}.txt")):
         t = ln.split()
         if t and t[0] in ("place", "gripxyz"): head[t[0]] = [float(c) for c in t[1:]]
-        if t and t[0] in ("q", "qn") and t[1] in "02":
-            n = 8 if t[0] == "qn" else 5; f = [float(c) for c in t[2:]]; lay[int(t[1])].append([f[k * n:k * n + 5] for k in range(4)])
+        if t and t[0] == "orbit": orb[t[1]] = [float(c) for c in t[2:]]
+        if t and t[0] in ("q", "qn"):
+            n = 8 if t[0] == "qn" else 5; f = [float(c) for c in t[2:]]; q = [f[k * n:k * n + 5] for k in range(4)]
+            if t[1] in orb:                                                        # a turning part as it stands at TICK (its glow is drawn with it)
+                o = orb[t[1]]; M = Matrix.Translation(o[:3]) @ Matrix.Rotation(np.radians(o[7] + o[6] * TICK), 4, Vector(o[3:6])) @ Matrix.Translation([-c for c in o[:3]]); q = [[*(M @ Vector(v[:3])), *v[3:]] for v in q]; lay[2].append(q)
+            lay[0 if t[1] in orb else int(t[1])].append(q)
     return head, lay
 
 
@@ -50,6 +54,13 @@ def box(b, mat):
 
 
 for i in ids:
+    if FILM:
+        part = os.environ.get("PART", "0/1").split("/")
+        for k in range(int(part[0]), FILM, int(part[1])):
+            TICK = k * 2; head, lay = quads(i); P = np.array([v[1] for q in lay[0] for v in q]); top = P.max(); sc = s.reset(560, 720); sc.eevee.taa_render_samples = 8
+            draw(i, lay, lambda p: np.stack([p[:, 0], -(p[:, 1] - (top - 15)), -p[:, 2]], 1)); s.camera(196, 12, 0, 70, 50)
+            sc.render.filepath = os.path.join(out, "%s_f%03d.png" % (i, k)); bpy.ops.render.render(write_still=True)
+        continue
     head, lay = quads(i)
     # ---- the weapon alone, from its flat side
     sc = s.reset(560, 1150); sc.eevee.taa_render_samples = 12

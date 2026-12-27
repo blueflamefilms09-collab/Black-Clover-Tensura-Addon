@@ -6,7 +6,7 @@ import armour_kit as A
 from weapon_kit import Weapon
 
 BOX = {"baal": (-11.5, 48, 8.1), "amon": (-10.1, 49.5, -4.2), "vinea": (-12.2, 49, 8), "focalor": (-10, 49, 9.5), "zagan": (-12.6, 39.7, 8.3), "zepar": (-13.9, 41.6, 0), "paimon": (-12.2, 48, 7.7),
-       "valefor": (-25.3, 21.9, -1.7), "vepar": (-25.2, 49.4, -6.6), "agares": (-16, 50, 5.8), "crocell": (-12.7, 44, 10), "vassago": (-14.3, 42.9, 4.6), "furfur": (-11.1, 41.1, -4), "barbatos": (-30.8, 30.8, 0),
+       "valefor": (-25.3, 21.9, -1.7), "vepar": (-25.2, 49.4, -6.6), "agares": (-16, 50, 5.8), "crocell": (-12.7, 44, 10), "vassago": (-14.3, 42.9, 4.6), "furfur": (-8.7, 23.4, -1.6), "barbatos": (-30.8, 30.8, 0),
        "gusion": (-24.3, 33.6, -13.6), "dantalion": (-12.7, 46.9, 11.2), "alloces": (-11.7, 53.5, -4), "glasya_labolas": (-20.6, 30.4, -9.5), "belial": (-20.2, 54.5, -11), "marchosias": (-12.6, 17.8, 0), "sitri": (-31.8, 31.8, 0),
        "bifron": (-28.5, 47, 4), "bael": (-12.3, 54.5, -5), "shax": (-24.3, 24.3, -17), "buer": (-12.6, 46.8, 11.2), "andrealphus": (-14.8, 61, 4), "kimaris": (-16.7, 62, 3), "amdusias": (-10.7, 42.9, -4.8),
        "decarabia": (-10.9, 30.5, -4.5), "seere": (-29.3, 38.5, -22), "andromalius": (-13.6, 55, 9), "haagenti": (-17, 36.5, -9), "furcas": (-16.4, 53, 6.5), "balam": (-12.7, 58, 10.6), "camio": (-12.6, 48.4, 11.8),
@@ -35,15 +35,28 @@ def baal(w):                                                                    
     for s in (-1, 1): w.tube("horn", [(s * 1.4, 24.6, 0), (s * 3.8, 23.6, 0), (s * 5.2, 20.6, 0), (s * 4.6, 18, 0)], [.8, .7, .5, .04], bn, 6, sub=3)
 
 
-def amon(w):                                                                     # a black greatsword with a molten heart; ram horns guard the hand, a flame claw holds the pommel stone
-    blk, ed, gold, li, bn = steel((74, 60, 62)), edge((244, 178, 104)), m("gold", GOLD), glow((255, 110, 24), (255, 214, 120)), horn((92, 66, 48), 1.0)
+def amon(w):                                                                     # a sword on fire: a black blade with a molten heart, wrapped in three layers of flame; ram horns guard the hand
+    blk, hot, gold, li, bn = steel((62, 48, 50)), glow((255, 150, 50), (255, 206, 110), 1.0), m("gold", GOLD), glow((255, 130, 24), (255, 226, 130)), horn((92, 66, 48), 1.0)
+    red, ora, yel = glow((226, 44, 8), (255, 84, 16), .8), glow((255, 104, 14), (255, 150, 34), 1.2), glow((255, 176, 40), (255, 226, 120), 1.5)
     w.part("grip"); w.grip(-8, .2, 1.15, hide((112, 26, 18)), gold, 5)
-    w.part("guard"); w.turned([(1.6, -.2), (2.5, .8), (2.5, 2.2), (1.7, 3.2)], gold, 8, squash=.75)
-    for s in (-1, 1): w.tube("horn", [(s * 1.8, 1.4, 0), (s * 5, 2.6, 0), (s * 7.6, 1.4, .3), (s * 7.4, -1.8, .8), (s * 5.2, -2.2, 1.2), (s * 5.2, -.6, 1.4)], [1.35, 1.25, 1.05, .8, .5, .05], bn, 7, sub=3)
-    w.part("blade"); w.blade([(-2.6, 2.8), (-3.6, 9), (-3.2, 20), (-4.4, 32), (-4.8, 41), (-1, 49.5)], [(2.6, 2.8), (2.5, 9), (2.2, 20), (2.0, 32), (2.4, 41), (-1, 49.5)], 1.0, blk, ed, n=16, bev=.36, core=(li, .46, .62, .02, .9, "vein"), back=gold)
+    w.part("guard"); w.turned([(1.6, -.2), (2.7, .8), (2.7, 2.2), (1.9, 3.4)], gold, 8, squash=.8)
+    for s in (-1, 1): w.tube("horn", [(s * 1.8, 1.4, 0), (s * 5, 2.6, 0), (s * 7.6, 1.4, .3), (s * 7.4, -1.8, .8), (s * 5.2, -2.2, 1.2), (s * 5.2, -.6, 1.4)], [1.35, 1.25, 1.05, .8, .5, .05], bn, 6, sub=2)
+    for g in (1, -1): w.gem((0, 1.6, g * 2.0), 1.0, li, (0, 0, g))
+    w.part("blade"); w.blade([(-1.9, 2.8), (-2.6, 12), (-2.4, 24), (-2.9, 33), (-.6, 42.4)], [(1.9, 2.8), (1.9, 12), (1.6, 24), (1.4, 33), (-.6, 42.4)], 1.35, blk, hot, True, n=14, bev=.26, core=(li, .38, .62, .02, .9, "vein"))
+    w.part("flame")                                                              # three layers of tongues: red outside, orange, yellow on the steel; each bellies out and rises toward the point
+    for mat, th, W, L, out, belly, y0, y1, n, shift in ((red, .3, 1.9, 15.5, 7.4, .5, 2.6, 35, 4, 0), (ora, .55, 1.6, 13, 5.0, .7, 3.0, 35, 4, 3.6), (yel, .85, 1.1, 10, 3.4, .6, 3.6, 35, 3, 1.2)):
+        for q in (-1, 1):
+            for k in range(n):
+                y = y0 + (y1 - y0) * (k + (.45 if q > 0 else 0)) / n + shift * .5; u = 1 - .35 * (y - 3) / 34; l = L * (1 + .18 * math.sin(k * 2.4 + q + shift))
+                w.leaf((-.2 + q * .9, y), (-.3 + q * out * u, min(y + l, 48)), W * u, th, mat, None, bow=q * belly * u, n=3)
+    for x, y, w_, th, mat, bow in ((-1.7, 49.5, 2.5, .3, red, .9), (-.5, 47.4, 1.7, .55, ora, -.6), (-.9, 45.2, 1.1, .85, yel, .4)): w.leaf((-.4, 34), (x, y), w_, th, mat, None, bow=bow, n=4)
     w.part("pommel"); w.gem((0, -9.1, .62), .95, li, long=1.0); w.gem((0, -9.1, -.62), .95, li, (0, 0, -1))
-    for s in (-1, 1): w.tube("flame", [(s * 1.0, -7.8, 0), (s * 1.9, -9, 0), (s * .7, -10.1, 0)], [.6, .55, .05], gold, 5, sub=3)
+    for s in (-1, 1): w.tube("flame", [(s * 1.0, -7.8, 0), (s * 1.9, -9, 0), (s * .7, -10.1, 0)], [.6, .55, .05], gold, 5, sub=2)
     w.collar(-8.4, .9, 1.45, gold)
+    w.orbit("orb_fire", (-.4, 20, 0), (0, 1, 0), 5)                              # tongues of fire climb round the steel, sparks fly off it
+    for k in range(4): a = k * 1.5708; c, z = math.cos(a), math.sin(a); y = 6 + k * 8; r = 4.2; w.leaf((-.4 + c * r, y, z * r), (-.4 + c * (r + .4) - z * 3.0, y + 6.4, z * (r + .4) + c * 3.0), 1.05, .2, ora if k % 2 else yel, None, bow=.7, n=3)
+    w.orbit("orb_sparks", (-.4, 26, 0), (.1, 1, .06), -4)
+    for k in range(4): a = k * 1.5708; w.mote((-.4 + 6.4 * math.cos(a), 12 + (k * 3 % 4) * 9, 6.4 * math.sin(a)), .36, yel, 1.5)
 
 
 def vinea(w):                                                                    # a trident of breaking waves, sea-dragon fins under the prongs
@@ -88,6 +101,10 @@ def zagan(w):                                                                   
             a = 6.2832 * k / n + q; c, z = math.cos(a), math.sin(a); w.leaf((c * 1.1, 28.4, z * 1.1), (c * l, y, z * l), 2.0 if n > 5 else 1.5, .3, mat, None, bow=0, n=5, face=0)
     w.turned([(.8, 28.5), (1.3, 31), (1.0, 34), (.1, 36)], li, 6)
     for k in range(5): a = 1.2566 * k + .6; w.leaf((math.cos(a) * 1.4, 28, math.sin(a) * 1.4), (math.cos(a) * 5.0, 26.4, math.sin(a) * 5.0), 1.0, .2, lf, None, n=3)
+    w.orbit("orb_petals", (0, 33, 0), (.16, 1, 0), 1.6)                          # loose petals and pollen ride the breath of the blossom
+    for k in range(5): a = k * 1.2566; c, z = math.cos(a), math.sin(a); y = 30.4 + (k * 2 % 5) * 1.7; w.leaf((c * 8.0, y, z * 8.0), (c * 8.6 - z * 3.6, y + 1.3, z * 8.6 + c * 3.6), 1.25, .2, pt, None, bow=.3, n=3)
+    w.orbit("orb_pollen", (0, 33, 0), (-.2, 1, .12), -2.2)
+    for k in range(6): a = k * 1.0472 + .4; w.mote((7.0 * math.cos(a), 29.6 + (k * 5 % 6) * 1.6, 7.0 * math.sin(a)), .5, li, 1.3)
 
 
 def zepar(w):                                                                    # a war axe: one great crescent, a pick behind, a ram's skull between them, a bell below
@@ -176,6 +193,10 @@ def crocell(w):                                                                 
     w.part("rime")
     for y, a in ((17.5, .3), (19.6, 2.2), (21.4, 4.2), (0, 1.0), (-2.6, 3.4)): c, z = math.cos(a), math.sin(a); w.tube("rime", [(c * .8, y, z * .8), (c * 2.5, y + 2.4, z * 2.5)], [.75, .03], ice, 5, sub=1)
     w.part("butt"); shard(0, -9, 0, -12.7, 1.3)
+    w.orbit("orb_shards", (0, 33, 0), (.2, 1, 0), 1.8)                           # splinters of ice hang about the crystal, frost light between them
+    for k in range(6): a = k * 1.0472; c, z = math.cos(a), math.sin(a); y = 31 + (k * 5 % 6) * 1.1; shard(c * 7.4, y - 1.9, c * 7.7, y + 2.3, .62, z * 7.4, z * 7.7)
+    w.orbit("orb_frost", (0, 33, 0), (-.16, 1, .14), -2.4)
+    for k in range(6): a = k * 1.0472 + .5; w.mote((6.2 * math.cos(a), 29.4 + (k * 5 % 6) * 1.8, 6.2 * math.sin(a)), .42, li, 2.0)
 
 
 def vassago(w):                                                                  # a scythe: an anglerfish bites the great blade whose inner curve cuts, the lure hangs behind
@@ -193,22 +214,21 @@ def vassago(w):                                                                 
     w.part("butt"); w.blade([(-.8, -10.4), (-1.8, -12.4), (.2, -14.3)], [(1.0, -10.4), (.8, -12.4), (.2, -14.3)], .6, st, ed, n=4); w.collar(-11.2, 1.2, 1.5, sil)
 
 
-def furfur(w):                                                                   # a war horn swung like a club: it rises from the hand, the bell up and forward; silver bands with thunder let in
-    pu, sil, li, dk = m("horn", (108, 74, 160), rough=.4, metallic=.1, ribs=2.4, dark=.3), m("silver", (196, 190, 214)), glow((190, 120, 255), (246, 230, 255)), m("inside", (34, 22, 52), metallic=0, rough=.9)
+def furfur(w):                                                                   # a war horn the hand can carry: it curls up from the fist, the bell forward; silver bands with thunder let in
+    pu, sil, li, dk = m("horn", (108, 74, 160), rough=.4, metallic=.1, ribs=1.8, dark=.3), m("silver", (196, 190, 214)), glow((190, 120, 255), (246, 230, 255)), m("inside", (34, 22, 52), metallic=0, rough=.9)
     from mathutils import Vector as V
-    P = [(.4, -8.6, 0), (.2, -2, 0), (0, 7, 0), (1.2, 16.4, 0), (4.4, 26, 0), (9.6, 34.6, 0)]
-    w.part("horn"); w.tube("horn", P, [1.15, 1.35, 1.8, 2.6, 3.7, 5.2], pu, 10, sub=3, cap=False)
-    w.part("bell"); d = (.52, .854); ring = lambda r, t, n=10: [(9.6 + d[0] * t + d[1] * r * math.cos(a / n * 6.2832), 34.6 + d[1] * t - d[0] * r * math.cos(a / n * 6.2832), r * math.sin(a / n * 6.2832)) for a in range(n)]
-    w.solid([[V(p) for p in ring(r, t)] for r, t in ((5.0, -.6), (5.9, .2), (6.5, 1.6), (5.6, 1.9), (4.0, -1.6), (.1, -4.0))], [sil, dk], lambda k: 0, caps=(False, True))
-    w.gem((9.6 - d[0] * 1.4, 34.6 - d[1] * 1.4, 0), 1.7, li, (d[0], d[1], 0))
-    w.part("grip"); w.grip(-8, .4, 1.5, hide((50, 34, 70)), sil, 5)
-    w.part("band"); w.collar(.6, 1.3, 2.0, sil, 10, .2)
+    P = [(.6, -6.6, 0), (.1, -2, 0), (0, 4, 0), (1.6, 10, 0), (5.4, 15.2, 0), (10.6, 18.4, 0)]; B, d = P[-1], (.86, .51)
+    w.part("horn"); w.tube("horn", P, [.9, 1.15, 1.5, 2.15, 3.0, 4.0], pu, 10, sub=3, cap=False)
+    ring = lambda r, t, n=10: [(B[0] + d[0] * t + d[1] * r * math.cos(a / n * 6.2832), B[1] + d[1] * t - d[0] * r * math.cos(a / n * 6.2832), r * math.sin(a / n * 6.2832)) for a in range(n)]
+    w.part("bell"); w.solid([[V(p) for p in ring(r, t)] for r, t in ((3.8, -.6), (4.6, .2), (5.1, 1.3), (4.4, 1.6), (3.2, -1.2), (.1, -3.0))], [sil, dk], lambda k: 0, caps=(False, True))
+    w.gem((B[0] - d[0], B[1] - d[1], 0), 1.35, li, (d[0], d[1], 0))
+    w.part("grip"); w.grip(-5.6, 1.6, 1.4, hide((50, 34, 70)), sil, 5)
     def band(at, t, r, wide):                                                    # a ring square to the horn, a line of light in its middle
         n = V((-t[1], t[0], 0)); t = V((*t, 0)); at = V(at); w.solid([[at + t * h + n * q * math.cos(a / 10 * 6.2832) + V((0, 0, q * math.sin(a / 10 * 6.2832))) for a in range(10)] for q, h in ((r * .9, -wide), (r, -wide * .6), (r, wide * .6), (r * .9, wide))], [sil], lambda k: 0)
-        w.tube("light", [at + n * (r + .05) * math.cos(a / 20 * 6.2832) + V((0, 0, (r + .05) * math.sin(a / 20 * 6.2832))) for a in range(21)], .22, li, 4, True, sub=1, cap=False)
-    band((.5, 12.6, 0), (.12, .993), 2.75, 1.0); band((3.5, 23.8, 0), (.34, .94), 3.95, 1.2)
-    w.part("mouthpiece"); w.turned([(1.2, -8.4), (1.0, -9.4), (1.9, -10.6), (1.6, -11.1)], sil, 8, x=.4)
-    w.part("strap"); w.tube("strap", [(.8, 11.4, 2.6), (3.4, 6.6, 1.8), (1.6, 1.6, 1.6)], .35, hide((74, 44, 60)), 5, sub=3)
+        w.tube("light", [at + n * (r + .05) * math.cos(a / 20 * 6.2832) + V((0, 0, (r + .05) * math.sin(a / 20 * 6.2832))) for a in range(21)], .2, li, 4, True, sub=1, cap=False)
+    w.part("band"); w.collar(1.8, 1.1, 1.85, sil, 10, .0); band((1.0, 8.4, 0), (.28, .96), 2.35, .75); band((4.5, 14.3, 0), (.66, .75), 3.15, .9)
+    w.part("mouthpiece"); w.turned([(1.0, -6.4), (.85, -7.2), (1.6, -8.2), (1.3, -8.7)], sil, 8, x=.6)
+    w.part("strap"); w.tube("strap", [(2.0, 8.2, 1.9), (4.0, 3.4, 1.4), (1.2, -4.6, 1.2)], .3, hide((74, 44, 60)), 5, sub=4)
 
 
 def barbatos(w):                                                                 # a hunter's recurve bow of grown wood: belly away from the archer, string on the archer's side
@@ -284,6 +304,11 @@ def dantalion(w):                                                               
     for y in (27.4, 31.6, 38.2, 42.4): w.tube("rib", [(1.25 * math.cos(a / 12 * 6.2832), y, -1.0 + 1.25 * math.sin(a / 12 * 6.2832)) for a in range(13)], .3, gold, 4, sub=1, cap=False)
     w.part("blade"); w.leaf((0, 42.6, -.6), (.6, 46.9, -.6), 1.2, .3, m("quill", (228, 220, 246), metallic=.1, rough=.5, dark=.4), gold, bow=.5, n=5)
     w.part("mark"); w.tube("mark", [(.7, 28.2, .9), (1.4, 25.2, 1.7), (.8, 22.0, 1.5), (1.8, 19.0, 1.6)], [.5, .75, .65, .05], bl, 4, flat=.25, sub=3)
+    w.orbit("orb_circle", (0, 21.2, 0), (0, 1, 0), 2)                            # the circle he reads from turns round the staff, letters of light drift about the book
+    w.ring(21.0, 3.6, .3, li); w.ring(21.0, 5.0, .3, li, 24)
+    for k in range(6): a = k * 1.0472; c, z = math.cos(a), math.sin(a); w.tube("ray", [(c * 3.8, 21, z * 3.8), (c * 5.1, 21, z * 5.1)], .2, li, 4, sub=1); w.mote((c * 6.1, 21, z * 6.1), .32, li, 1.8)
+    w.orbit("orb_letters", (0, 35, 0), (.22, 1, .1), -1.5)
+    for k, (r, y) in enumerate(((12.4, 31), (12.0, 38), (12.8, 41), (12.2, 34.5))): a = k * 1.5708; w.mote((r * math.cos(a), y, r * math.sin(a)), .55, li, 1.9)
     return {"book": 1.7}
 
 
@@ -420,6 +445,10 @@ def buer(w):                                                                    
     for x, y0, y1 in ((-4.4, 33.4, 29.4), (-7.2, 35, 32)): w.tube("stalk", [(x, y0, 0), (x - .2, y1, 0)], .2, gr, 4, sub=1); w.turned([(.15, y1 - 1.9), (.8, y1 - 1.3), (.75, y1 - .3), (.3, y1 + .3)], li, 6, x=x - .2)
     w.part("butt")
     for k in range(3): a = 2.094 * k; w.tube("root", [(math.cos(a) * .6, -9.4, math.sin(a) * .6), (math.cos(a) * 1.4, -11, math.sin(a) * 1.4), (math.cos(a) * .4, -12.6, math.sin(a) * .4)], [.65, .5, .05], wd, 5, sub=2)
+    w.orbit("orb_leaves", (-.8, 36, 0), (.12, 1, 0), 1.6)                        # healing leaves and seed lights circle the crook
+    for k in range(4): a = k * 1.5708; c, z = math.cos(a), math.sin(a); y = 30.6 + (k * 3 % 4) * 3.0; w.leaf((-.8 + c * 10.6, y, z * 10.6), (-.8 + c * 10.8 - z * 3.8, y + 1.4, z * 10.8 + c * 3.8), 1.25, .2, lf, gold, bow=.3, n=3)
+    w.orbit("orb_seeds", (-.8, 36, 0), (-.15, 1, .1), -2.2)
+    for k in range(6): a = k * 1.0472 + .5; w.mote((-.8 + 9.4 * math.cos(a), 30 + (k * 5 % 6) * 2.4, 9.4 * math.sin(a)), .55, li, 1.3)
 
 
 def andrealphus(w):                                                              # a star lance: a fluted blue spire, a peacock's train of steel eyes swept back over the hand
@@ -591,6 +620,9 @@ def murmur(w):                                                                  
         w.tube("teeth", [(-1.0, 40, g * 2.3), (0, 40, g * 2.6), (1.0, 40, g * 2.3)], .4, ir, 4, True, sub=1)
     for k in range(6): a = k * 1.0472 + .52; w.tube("crown", [(math.cos(a) * 2.3, 44.4, math.sin(a) * 2.3), (math.cos(a) * 3.0, 48.2, math.sin(a) * 3.0)], [.6, .05], br, 4, sub=1)
     w.part("butt"); w.turned([(1.3, -9.8), (2.1, -10.8), (1.7, -12.4), (.4, -13.1)], br, 6)
+    w.orbit("orb_souls", (0, 45.6, 0), (.14, 1, 0), 2.2)                           # the souls he calls circle the skull, their tails behind them
+    for k in range(4):
+        a = k * 1.5708; f = lambda q, r, y: (r * math.cos(a - q), y, r * math.sin(a - q)); y = 45.4 + (k % 2) * 1.2; w.tube("soul", [f(-.06, 7.2, y), f(.06, 7.2, y + .1), f(.3, 7.1, y + .2), f(.62, 6.8, y - .2), f(.95, 6.6, y + .4)], [.3, .8, .62, .34, .03], li, 6, sub=2)
 
 
 if __name__ == "__main__":

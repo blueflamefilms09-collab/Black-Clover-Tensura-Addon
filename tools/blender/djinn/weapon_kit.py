@@ -33,26 +33,50 @@ def curve(pts, n, raw=False):
     return [Vector([float(np.interp(t, s, [p[c] for p in P])) for c in range(3)]) for t in np.linspace(0, s[-1], n + 1)]
 
 
-def tidy(path):
-    """Drops the slivers at a blade's point (no area, so no normal) and gives a corner without a normal its face's one."""
-    out = []
-    for l in open(path):
+def tidy(path, orbits=()):
+    """Drops the slivers at a blade's point (no area, so no normal) and gives a corner without a normal its face's one.
+    orbits: {part: (at, axis, degrees a tick)}, parts that turn in the game (WeaponRenderer's `orbit` groups: layer 3 and up, their glow is drawn with them)."""
+    lines = open(path).read().rstrip("\n").split("\n"); names, runs = {}, []
+    for l in lines:
+        if l.startswith("# part "): n, i, c = l.split()[2:]; names.update({k: n for k in range(int(i), int(i) + int(c))})
+    out, qi, kept = [], -1, 0
+    for l in lines:
+        if l.startswith("# part "): continue
         v = l.split()
         if v and v[0] == "qn":
+            qi += 1; name = names.get(qi, "")
             q = [[float(x) for x in v[2 + k * 8:10 + k * 8]] for k in range(4)]; a, b = ([q[i][k] - q[j][k] for k in range(3)] for i, j in ((2, 0), (3, 1)))
             n = (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]); m = math.hypot(*n)
             if m < 2e-3: continue
+            if name in orbits:
+                if v[1] == "2": continue
+                v[1] = str(3 + list(orbits).index(name)); l = " ".join(v)
             if any(math.hypot(*c[5:]) < .98 for c in q):
-                l = "qn %s " % v[1] + "  ".join(" ".join(v[2 + k * 8:7 + k * 8] + (v[7 + k * 8:10 + k * 8] if math.hypot(*c[5:]) >= .98 else ["%.4f" % (x / m) for x in n])) for k, c in enumerate(q)) + "\n"
+                l = "qn %s " % v[1] + "  ".join(" ".join(v[2 + k * 8:7 + k * 8] + (v[7 + k * 8:10 + k * 8] if math.hypot(*c[5:]) >= .98 else ["%.4f" % (x / m) for x in n])) for k, c in enumerate(q))
+            if not runs or runs[-1][0] != name: runs.append([name, kept, 0])
+            runs[-1][2] += 1; kept += 1
         out.append(l)
-    open(path, "w").writelines(out)
+    at = next(i for i, l in enumerate(out) if l.startswith("qn ")); out[at:at] = ["orbit %d %g %g %g %g %g %g %g 0 1" % (3 + i, *o[0], *o[1], o[2]) for i, o in enumerate(orbits.values() if orbits else ())]
+    open(path, "w", newline="\n").write("\n".join(out + ["# part %s %d %d" % tuple(r) for r in runs if r[0]]) + "\n")
 
 
 class Weapon(A.Kit):
     def __init__(self, samples=10):
-        A.start(samples); super().__init__(); self.at = 0; self.name = "body"
+        A.start(samples); super().__init__(); self.at = 0; self.name = "body"; self.orbits = {}
 
     def part(self, name): self.name = name
+
+    def orbit(self, name, at, axis, speed):
+        """Everything drawn from here to the next part() turns about axis through at, speed degrees a tick."""
+        n = math.hypot(*axis); self.name = name; self.orbits[name] = (at, [c / n for c in axis], speed)
+
+    def mote(self, at, r, mat, long=1.6):
+        """A small eight-sided light."""
+        x, y, z = at; self.turned([(.02, y - r * long), (r, y), (.02, y + r * long)], mat, 4, x, z, flat=True)
+
+    def ring(self, y, r, wide, mat, n=20, th=.18):
+        """A flat hoop lying round the haft."""
+        self.solid([[Vector((q * math.cos(a / n * 6.28319), y + h, q * math.sin(a / n * 6.28319))) for q, h in ((r, -th), (r + wide, -th), (r + wide, th), (r, th))] for a in range(n + 1)], [mat], lambda k: 0, caps=(False, False))
 
     def solid(self, rings, mats, face_mat, caps=(True, True), detail=False, flat=False):
         """Skins rings of points; face_mat(k) picks the material (an index into mats) of the k-th side."""
@@ -163,7 +187,7 @@ class Weapon(A.Kit):
         else: d = lo[1] - place[4]; place = [place[0] + d * place[3] / math.sqrt(2), place[1] + d * place[3] / math.sqrt(2), place[2], place[3], lo[1]]      # the same spot, named by the mesh's own lowest point
         mesh.place(*place); os.makedirs(out, exist_ok=True); f = os.path.join(out, idn + ".txt")
         mesh.write_txt(f, atlas, normals="vertex", comment="modelled and baked in Blender (tools/blender/djinn/weapons_all.py)")
-        tidy(f)
+        tidy(f, self.orbits)
         lines = [ln for ln in open(f).read().split("\n") if not ln.startswith(("grip ", "gripxyz "))]
         lines.insert(2, "gripxyz %.3f %.3f %.3f" % tuple(grip)); open(f, "w", newline="\n").write("\n".join(lines))
         from PIL import Image
