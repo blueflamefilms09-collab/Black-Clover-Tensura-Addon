@@ -195,3 +195,10 @@ The owner said yes to "Film and previews". **Nothing here is in the mod or in a 
 - **Player armour, PREVIEW ONLY, one sample (Baal)**: owner, 2026-12-27: "make the player versions in blender and of AAA souls like quality" (this goes before the blocky style note of rule 14 for these armours). `tools/blender/djinn/armour_kit.py` (plates, scales, horns, bake), `armour_baal.py` (recipe), `armour_look.py` (renders). 4,096 quads, one 1024 skin of 1.1 MB. `docs/previews/djinn_armour/baal_blender_sample.jpg`.
 - **Rule from the owner**: the 19 anime Djinns keep element and look of Magi; only the 17 custom ones may get new concepts, at the same tier.
 - **Size**: 36 armours at 1.1 MB are about 40 MB in the jar at a 1024 skin, about 10 MB at 512. The owner has to choose.
+
+### Later on 2026-12-27: player weapons made anew in Blender (replaces the weapon preview above, which the owner turned down)
+- **In the mod: 27 of 36** (all but amon, paimon, valefor, vassago, furfur, gusion, dantalion, glasya_labolas, marchosias). Solid blades, cutting edge on mesh -x (forward in the hand), bow strings on the archer's side, a hilt of its own for each. The old looks are in `weapon_meshes/classic_relic` and `textures/entity/weapon/classic_relic`, shown by `vassalForms.classicKatanas`. The `_dark` twins are unchanged. No damage, reach or cooldown was touched.
+- **The other nine** are redesigned after the owner's notes and wait for a yes as a preview (`docs/previews/djinn_weapons/player_weapons_nine_redone.jpg`).
+- Tools: `tools/blender/djinn/weapon_kit.py`, `weapons_all.py <out> [ids]` (DRAFT=1 is a quick bake), `weapon_look.py`, `weapon_sheet.py`, then `port_weapons.py <out> <ids>` and `tools/weapon_grip/grip_table.py --write`.
+- Cost: 415 to 1,067 quads per weapon, one 512 skin and one glow skin (the old ones were up to 1024), no new draw calls, entities or packets.
+- Not done: seen in the real game.

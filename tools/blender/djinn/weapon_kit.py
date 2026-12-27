@@ -148,11 +148,19 @@ class Weapon(A.Kit):
         if rib:
             for g in (1, -1): self.tube("rib", [m + q * g * (t + .03) for m, t in rb], [w * .16 * (1 - i / n * .8) for i in range(n + 1)], rib, 4, True, sub=1)
 
+    @staticmethod
+    def old_length(path):
+        ys = [float(v[3 + k * n]) for v in (l.split() for l in open(path)) if v and v[0] in ("q", "qn") for n in ((len(v) - 2) // 4 if v[0] == "qn" else 5,) for k in range(4)]
+        return max(ys) - min(ys)
+
     def done(self, did, out, grip, glow=("FFFFFF", .1, .7, 1.0), skin=512, bake=1024, weights=None):
         """Bakes the skin and writes djinn_weapon_<id>.txt, .png and _glow.png, exactly as long as the mesh it replaces."""
         idn = "djinn_weapon_" + did; old = os.path.join(MESHES, "classic_relic", idn + ".txt"); old = old if os.path.exists(old) else os.path.join(MESHES, idn + ".txt")
         place = next([float(c) for c in ln.split()[1:]] for ln in open(old) if ln.startswith("place "))
         mesh, atlas, _ = B.finish(idn, skin=skin, bake=bake, write=False, budget=99999, cage=.35, smooth=24, uv_weights=weights, glow=glow, glow_samples=1)
+        lo, hi = mesh.bbox()                                                     # a new length: the same scale, laid in the middle of the item's cube again
+        if abs(hi[1] - lo[1] - self.old_length(old)) > 2.5: place[4] = lo[1]; place[0] = place[1] = .5 - (hi[1] - lo[1]) * place[3] / math.sqrt(8)
+        else: d = lo[1] - place[4]; place = [place[0] + d * place[3] / math.sqrt(2), place[1] + d * place[3] / math.sqrt(2), place[2], place[3], lo[1]]      # the same spot, named by the mesh's own lowest point
         mesh.place(*place); os.makedirs(out, exist_ok=True); f = os.path.join(out, idn + ".txt")
         mesh.write_txt(f, atlas, normals="vertex", comment="modelled and baked in Blender (tools/blender/djinn/weapons_all.py)")
         tidy(f)

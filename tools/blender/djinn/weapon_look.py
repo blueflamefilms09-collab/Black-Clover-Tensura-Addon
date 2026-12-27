@@ -33,7 +33,7 @@ def draw(i, lay, fn):
 
 def hold(i, head, arm):
     """mesh points -> model space of the player, as ItemInHandLayer does it."""
-    d = H.base_json("djinn_weapon_" + i)["display"]["thirdperson_righthand"]; disp = (d["rotation"], d["translation"], d["scale"][0]); g = np.array([head["gripxyz"]])
+    d = H.base_json("djinn_weapon_" + i)["display"]["thirdperson_righthand"]; disp = ([0, -90, 135] if i == "marchosias" else d["rotation"], d["translation"], d["scale"][0]); g = np.array([head["gripxyz"]])
     r, t, sc = H.entry(disp, False)
     def fn(P):
         c = (H.to_cube(head["place"], P) - H.to_cube(head["place"], g)) @ (sc * r.T)      # the grip point lies in the hand's origin
@@ -54,7 +54,8 @@ for i in ids:
     # ---- the weapon alone, from its flat side
     sc = s.reset(560, 1150); sc.eevee.taa_render_samples = 12
     P = np.array([[v[:3] for v in q] for q in lay[0]]).reshape(-1, 3); lo, hi = P.min(0), P.max(0); c = (lo + hi) / 2
-    draw(i, lay, lambda p: np.stack([p[:, 0] - c[0], -(p[:, 1] - c[1]), -p[:, 2]], 1))                 # seen with -x on the left
+    f = -1 if i == "marchosias" else 1                                    # a gauntlet shows the back of its hand
+    draw(i, lay, lambda p: np.stack([f * (p[:, 0] - c[0]), -(p[:, 1] - c[1]), -f * p[:, 2]], 1))                 # seen with -x on the left
     cam = s.camera(200, 0, 0, -12, 60); cam.data.type = "ORTHO"; cam.data.ortho_scale = max(hi[1] - lo[1], (hi[0] - lo[0]) * 1150 / 560) * 1.06
     sc.render.filepath = os.path.join(out, i + "_a.png"); bpy.ops.render.render(write_still=True)
     # ---- in the hand
