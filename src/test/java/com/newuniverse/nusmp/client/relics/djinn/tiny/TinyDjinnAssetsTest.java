@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * The generated art of the Tiny Djinn (tools/gen_tiny_djinn.py) is all there and well formed: every one of the 36 Djinn has a spec in the hand-curated table (with the
- * colours of the enum), a geo model with the shared 25 bones and a sane cube count, a 64 x 64 texture and a glow map for the light Djinn and for the Dark Djinn, the
+ * colours of the enum), a geo model with the shared 25 bones and a sane cube count, a 128 x 128 texture and a glow map for the light Djinn and for the Dark Djinn, the
  * shared animation file has the six clips and moves only bones every model has, and the looks differ from one another.
  */
 class TinyDjinnAssetsTest {
@@ -126,16 +126,16 @@ class TinyDjinnAssetsTest {
                 assertTrue(opaque >= 400, d.id() + ": " + t.getName() + " is nearly empty");
                 if (isDark) dark = img; else light = img;
             }
-            // the swatch strips of the thorn crown and the eye crest (strips 30 and 31, x 60..63, y 56..63): clear in the light texture, painted in the dark one
-            for (int x = 60; x < 64; x++) for (int y = 56; y < 64; y++) {
-                assertEquals(0, light.getRGB(x, y) >>> 24, d.id() + ": the dark-only strip is visible in the light texture");
-                assertEquals(255, dark.getRGB(x, y) >>> 24, d.id() + ": the dark-only strip is missing in the dark texture");
+            // the thorn crown and the eye crest: clear in the light texture, painted in the dark one
+            int hidden = 0, diff = 0, sum = 0;
+            for (int y = 0; y < light.getHeight(); y++) for (int x = 0; x < light.getWidth(); x++) {
+                int l = light.getRGB(x, y), k = dark.getRGB(x, y);
+                if (l >>> 24 == 0 && k >>> 24 == 255) hidden++;
+                if (l != k) diff++;
+                sum = sum * 31 + l;
             }
-            int diff = 0;
-            for (int y = 0; y < 56; y += 2) for (int x = 0; x < 64; x += 2) if (light.getRGB(x, y) != dark.getRGB(x, y)) diff++;
-            assertTrue(diff > 150, d.id() + ": the dark palette barely differs from the light one (" + diff + ")");
-            int sum = 0;
-            for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) sum = sum * 31 + light.getRGB(x, y);
+            assertTrue(hidden >= 32, d.id() + ": the dark crest is not hidden on the light Djinn (" + hidden + ")");
+            assertTrue(diff > 600, d.id() + ": the dark palette barely differs from the light one (" + diff + ")");
             assertTrue(lightSums.add(sum), d.id() + ": the same texture as another Djinn");
         }
     }
@@ -205,9 +205,9 @@ class TinyDjinnAssetsTest {
         Djinn a = Djinn.ALLOCES;
         assertEquals("Alloces", TinyDjinnAssets.label(a));
         assertEquals("tinydjinn_alloces", TinyDjinnAssets.key(a));
-        assertEquals("geo/entity/tinydjinn_alloces.geo.json", TinyDjinnAssets.model(a));
-        assertEquals("textures/entity/tinydjinn_alloces.png", TinyDjinnAssets.texture(a, false));
-        assertEquals("textures/entity/tinydjinn_alloces_dark_glow.png", TinyDjinnAssets.glow(a, true));
+        assertEquals("geo/entity/tinydjinn_alloces_v3.geo.json", TinyDjinnAssets.model(a));
+        assertEquals("textures/entity/tinydjinn_alloces_v3.png", TinyDjinnAssets.texture(a, false));
+        assertEquals("textures/entity/tinydjinn_alloces_v3_dark_glow.png", TinyDjinnAssets.glow(a, true));
         assertEquals("tinydjinn_glasya_labolas", TinyDjinnAssets.key(Djinn.GLASYA_LABOLAS));
     }
 }

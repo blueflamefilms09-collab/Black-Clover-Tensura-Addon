@@ -119,6 +119,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-looks]"* ]]; then export CLIENTSHOT_SCENE=looks; LIMIT=45m; fi      # 16 looks and 52 move effects: more pictures, more time
           if [[ "$COMMIT_MESSAGE" == *"[shot-relics]"* ]]; then export CLIENTSHOT_SCENE=relics; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-crossbows]"* ]]; then export CLIENTSHOT_SCENE=crossbows; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-djinnarms]"* ]]; then export CLIENTSHOT_SCENE=djinnarms; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-cattail]"* ]]; then export CLIENTSHOT_SCENE=cattail; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-grimoires]"* ]]; then export CLIENTSHOT_SCENE=grimoires; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-forge]"* ]]; then export CLIENTSHOT_SCENE=forge; fi
