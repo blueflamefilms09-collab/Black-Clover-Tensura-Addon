@@ -95,7 +95,7 @@ class FlowSpellsTest {
 
     @Test
     void aWholeMagicKeepsToItsOwnColours() {
-        int[] books = {0xFFC0C8E0, 0xFF5B3A8A, 0xFFFFE14A, 0xFFC8E8FF, 0xFFA0E0FF, 0xFFBCA8FF, 0xFF72D9CC, 0xFF6C7899, 0xFFFFB4E8, 0xFF70C8F0, 0xFF7AF0D8, 0xFFFF9B58, 0xFF8A593D, 0xFFC7B9A6, 0xFF6E4946, 0xFF63BDB5, 0xFF9BA8B9, 0xFF7A3CC8, 0xFF48FF7A, 0xFFB088FF};
+        int[] books = {0xFFC0C8E0, 0xFF5B3A8A, 0xFFFFE14A, 0xFFC8E8FF, 0xFFA0E0FF, 0xFFBCA8FF, 0xFF72D9CC, 0xFF6C7899, 0xFFFFB4E8, 0xFF70C8F0, 0xFF7AF0D8, 0xFFFF9B58, 0xFF8A593D, 0xFFC7B9A6, 0xFF6E4946, 0xFF63BDB5, 0xFF9BA8B9, 0xFF7A3CC8, 0xFF48FF7A, 0xFFB088FF, 0xFFB01020, 0xFF9FE8FF, 0xFF40E0A0, 0xFF8AFF4A, 0xFFA0D8FF, 0xFFFF9A4A, 0xFF3A7BFF};
         for (int id = 0; id < FlowTrios.COUNT; id++) {
             assertTrue(FlowTrios.takes(id, 0, false) && FlowTrios.takes(id, books[id / 3], false), "its book: " + id);
             assertEquals(id % 3 != FlowTrios.CAST || FlowTrios.puff(id), FlowTrios.takes(id, 0, true), "worn: " + id);
@@ -141,7 +141,8 @@ class FlowSpellsTest {
         String layers = "src/main/java/com/newuniverse/nusmp/vfx/client/layer/";
         for (String l : new String[]{"TimeMagicLayer", "ArcaneSpellLayer", "BornMagicLayer", "ChainLayer", "DarkFxLayer", "LightningFxLayer", "MercuryLayer", "CrystalLayer",
                 "MemoryFxLayer", "SoulFxLayer", "SoulCorpseFxLayer", "SongFxLayer", "SoundFxLayer", "TransmutationLayer", "ModificationLayer", "MudLayer", "NailLayer", "ShakudoLayer",
-                "ScaleLayer", "SpikeLayer", "GravityLayer", "SlashRipFxLayer", "SpatialFxLayer"}) assertTrue(Files.readString(Path.of(layers + l + ".java")).contains("if (FlowDraw.render(inst, ctx, buf)) return;"), l + " asks visual.flowingMagic first and keeps its older look");
+                "ScaleLayer", "SpikeLayer", "GravityLayer", "SlashRipFxLayer", "SpatialFxLayer",
+                "BloodLayer", "AirLayer", "BlackOilLayer", "BriarLayer", "BubbleLayer", "CopperLayer", "PaintingLayer"}) assertTrue(Files.readString(Path.of(layers + l + ".java")).contains("if (FlowDraw.render(inst, ctx, buf)) return;"), l + " asks visual.flowingMagic first and keeps its older look");
         assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/grimoire/GrimoireRevampConfig.java")).contains("define(\"flowingMagic\", true)"));
     }
 }

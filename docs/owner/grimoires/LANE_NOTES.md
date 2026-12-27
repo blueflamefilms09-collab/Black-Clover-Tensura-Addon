@@ -401,3 +401,23 @@ Owner, after the old / new sheets and the film (typed), to "Should the five new 
 - **Cost, faces (first / next / rest), dearest move:** Light 1718 / 725 / 523, Dice 2195 / 647 / 369, Copy 831 / 344 / 260, Painting 2160 / 870 / 690, World Tree 2257 / 850 / 608. Hard cap 2600. No entities, no packets, no new files in the jar but the classes.
 - **After the yes, at the hook-up:** the five layers; Light only gets moon white and moon red from `CharacterArtsGold`, and `LIGHT_FX2` of Lunatic Crisis is a ray from eye to end, not a place; `WORLD_TREE_FX1` of Great Tree Mistilteinn is sent as a
   place (power 6.3, 130 ticks) and must be drawn as one; `RhyaBoss` sends Copy in the colour of the copied magic; `DICE_FX1` and `DICE_FX3` are also sent at the caster's feet; Painting, Dice and Copy fields repeat, check that they do not stack.
+
+## Slice 29: seven new magics' effects IN THE MOD: Blood, Air, Black Oil, Briar, Bubble, Copper, Painting (2026-12-27)
+
+- **Owner's yes (typed):** "You can go on and input them to the mod"; Air, Briar, Painting, Copper, Bubble "amazing / perfect", Black Oil "good". **Held back by the owner:** Butoh, Light, Copy, Cherry Blossom, World Tree, Dice, Compass, Beast, Body, Bronze, and then
+  Ash, Barrier and Bone ("not every single magic functions the same"): their drafts stay unused and are drawn again after how the magic works in the anime.
+- **NEW:** `FlowTrios` 20 to 26; the attack, area and impact of these seven play the new 3D look. Painting had only a dot of glow before.
+- **REPLACED:** nothing removed; `visual.flowingMagic = false` (CLIENT) brings the older looks back. Areas are drawn at their true radius. A sender with a colour of its own (Charlotte's blue briars, a boss) keeps the older look.
+- **FIXED:** `ElementBook` asks which shape a magic really draws before it decides whether an area stands: Blood's (and Shakudo's, Scale's, Spike's, Nail's) fields were sent again at every pulse with a third of their radius; now once, for the whole time, at the radius that
+  hurts. Fewer packets. Herd of Red Beasts keeps its older look: a bolt that stands still for five seconds is no bolt.
+- **Side effect:** with `visual.solidSpells` off, Briar's pages play their older pieces, and those are drawn with the new look unless `visual.flowingMagic` is off too.
+- **Cost, faces (first / next / rest), dearest move:** Blood 2220 / 1000 / 898, Air 1776 / 546 / 470, Black Oil 2124 / 814 / 765, Briar 2203 / 528 / 522, Bubble 2263 / 910 / 753, Copper 1548 / 865 / 697, Painting 2160 / 870 / 690. Hard cap 2600. No entity, no new packet, no new file in the jar but classes.
+- **Admin:** `/multiverse vfx` takes the areas and impacts of the seven; `anime_multiverse grimoire show <player> <magic> <page>` casts a page. Damage, costs, times unchanged. No advancements: no new content.
+
+### How the held-back magics work (English Black Clover wiki, for the redraw)
+
+- **Ash** (Zora): traps. A magic circle set beforehand in the air, on a thing or on oneself swallows a spell and sends it back doubled, then is gone; streams of ash join allies and show them the traps; streams from the hands drain mana; balls of packed ash dull the senses.
+- **Barrier** (Jester): honeycomb walls of small hexagons, resized, reshaped, moved; formed into swords, arrows and cannons that fire beams; bandages; old barriers drawn back into the body.
+- **Bone** (Zenon): the user's own bones. They sprout from the body, join, branch and stretch far; bone splinters shot out of a hole in the palm; a bone sword coated in space; armour and weapons out of his own bones (owner).
+- **Bronze** (Sekke): a see-through ball with peaks round himself, and a larger one with a cannon in front and balls at its sides; a dark bronze lizard that crawls out of the grimoire; a winged bronze bike on two balls. Owner: shields and constructs.
+- **Painting** stays as it is (owner: paint that comes up out of the ground is cool); wanted: better looking summons and weapons, and more damage (table first).

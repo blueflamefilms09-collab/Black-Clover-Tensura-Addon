@@ -48,6 +48,7 @@ public final class FlowDraw {
         if (inst.shape == VfxShape.MIX_NOVA) return mixed(inst.payload) != null;
         if (inst.shape == VfxShape.TIME_STASIS && inst.duration < 10) return false;     // the quick trail of small balls behind Lucius: over before the glass could close
         int trio = FlowTrios.of(inst.shape);
+        if (trio >= 0 && trio % 3 == FlowTrios.CAST && inst.duration > 60 && !FlowTrios.stays(trio, inst.duration)) return false;      // Herd of Red Beasts: a bolt that stands for five seconds is no bolt
         if (trio >= 0) return FlowTrios.takes(trio, inst.payload.color(), inst.payload.followEntity() >= 0);
         int c = inst.color & 0xFFFFFF;
         return inst.payload.color() == 0 || c == (inst.shape.name().startsWith("SEAL") ? SEAL_BOOK : TIME_BOOK);
