@@ -600,7 +600,7 @@ def kr_flying(m, t):
 
 
 def kr_phoenix(m, t):
-    front = 1 + 11 * out((t - 1) / 10); fade = 1 - clamp((t - 15) / 7)
+    front = -11 + 11 * out((t - 1) / 10); fade = 1 - clamp((t - 15) / 7)
     if t < 1 or fade <= 0: return
     body = V(0, 1.35, front)
     sword(m, body + (0, 0, 1.3), FWD, 1.0 * fade, HOT, ORANGE)
@@ -610,7 +610,7 @@ def kr_phoenix(m, t):
             root = body + V(sg * span * .55, .15 + flap * i * .12, -.25 * i); d = V(P.unit((sg * 1, flap, -.75)))
             m.gem(root + d * .5, d, .17 * fade * (1 - i * .06), (1.7 - i * .08) * fade, (HOT, ORANGE, FIRE, RED)[min(3, i // 2)], i, False)
     for i in range(14):
-        q = (i + 1) / 14; p = V((rnd(i, t // 2) - .5) * .8, 1.2 + (rnd(i, t // 2 + 1) - .5) * .7, front - q * min(front, 7)); m.gem(p, FWD, .2 * (1 - q) * fade, 1.1, (HOT, ORANGE, RED)[i % 3], i, False)
+        q = (i + 1) / 14; p = V((rnd(i, t // 2) - .5) * .8, 1.2 + (rnd(i, t // 2 + 1) - .5) * .7, front - q * min(front + 12, 7)); m.gem(p, FWD, .2 * (1 - q) * fade, 1.1, (HOT, ORANGE, RED)[i % 3], i, False)
     m.glow(body, 1.5 * fade, ORANGE, 1); cracks(m, (0, .05, front - 2), 1.6 * fade, ORANGE, 6, 2, .07)
 
 
@@ -679,15 +679,15 @@ def kr_mount(m, t):
 
 
 def kr_charge(m, t):
-    front = 1 + 11 * out((t - 1) / 8); fade = 1 - clamp((t - 11) / 5)
+    front = -11 + 11 * out((t - 1) / 8); fade = 1 - clamp((t - 11) / 5)
     if t < 1 or fade <= 0: return
     c = V(0, 1.3, front)
     sword(m, c + (0, 0, 1.8), FWD, 1.7 * fade, CREAM, GILT)
     for k in range(4):                                                             # a spear point of force, cones of light behind it
         z = front - k * 1.2; r = .35 + .33 * k
-        if z > .5: band(m, (0, 1.3, z), FWD, r - .12 * fade, r, (WHITE, CREAM, GILT, ORANGE)[k], 14, t * .5 * (1 if k % 2 else -1), .85)
+        if z > -11: band(m, (0, 1.3, z), FWD, r - .12 * fade, r, (WHITE, CREAM, GILT, ORANGE)[k], 14, t * .5 * (1 if k % 2 else -1), .85)
     for i in range(14):
-        an = tau * rnd(i, 1); r = .5 + 1.2 * rnd(i, 2); z = front - 1 - rnd(i, 3) * min(front, 7); m.gem((cos(an) * r, 1.3 + sin(an) * r, z), FWD, .045 * fade, 1.8 * fade, (CREAM, GILT)[i % 2], i, False)
+        an = tau * rnd(i, 1); r = .5 + 1.2 * rnd(i, 2); z = front - 1 - rnd(i, 3) * min(front + 12, 7); m.gem((cos(an) * r, 1.3 + sin(an) * r, z), FWD, .045 * fade, 1.8 * fade, (CREAM, GILT)[i % 2], i, False)
     m.glow(c, 1.6 * fade, GILT, 1)
 
 
@@ -769,13 +769,13 @@ FX = {
     "party_krena_wind_step": (kr_step, 13, 0, 0, 0),
     "party_krena_true_slash": (kr_true, 11, 0, 0, 0),
     "party_krena_flying_sword": (kr_flying, 19, 12, 2, 0),
-    "party_krena_phoenix_break": (kr_phoenix, 22, 12, 2, 0),
+    "party_krena_phoenix_break": (kr_phoenix, 22, 0, 0, 0),
     "party_krena_healing_sword": (kr_healing, 26, 0, 0, F),
     "party_krena_overlord_sword": (kr_overlord, 22, 0, 0, 0),
     "party_krena_guard_break": (kr_guard, 15, 0, 0, 0),
     "party_krena_dragon_aura": (kr_aura, 44, 0, 0, F),
     "party_krena_mount_dragon": (kr_mount, 20, 0, 0, F),
-    "party_krena_super_charge": (kr_charge, 16, 12, 2, 0),
+    "party_krena_super_charge": (kr_charge, 16, 0, 0, 0),
     "party_krena_rider_dive": (kr_dive, 23, 12, 99, 0),
     "party_krena_dimension_cut": (kr_dimension, 21, 0, 0, 0),
     "party_krena_karma_flight": (kr_karma, 24, 0, 0, 0),

@@ -77,8 +77,8 @@ public class DogoraSkill extends PartyHeroSkill {
 
     /** Each move has its own look (shared effect shapes, sent through the VFX budget to nearby players). */
     @Override
-    protected void fx(ServerPlayer p, Move mv) {
-        if (!NUConfig.dogoraKit()) { super.fx(p, mv); return; }
+    protected void fx(ServerPlayer p, Move mv, Vec3 spot) {
+        if (!NUConfig.dogoraKit()) { super.fx(p, mv, spot); return; }
         com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "party.dogora.move", mv.id());   // fx runs only after a move landed: the advancements read this
         Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f), at = p.position().add(0, 1, 0), feet = p.position();
         var lvl = p.serverLevel();
@@ -102,7 +102,7 @@ public class DogoraSkill extends PartyHeroSkill {
             case "molten_hide" -> SkillFx.follow(lvl, VfxShape.FIRE_SPIRAL, p, at, 0xFFFF6010, 30, 0.8f);
             case "kagutsuchi" -> SkillFx.follow(lvl, VfxShape.FIRE_PILLAR, p, at, 0xFFFFF0D0, 40, 1.0f);
             case "dual_axes" -> SkillFx.follow(lvl, VfxShape.SPIRIT_AURA, p, at, 0xFFFFA040, 30, 0.8f);
-            default -> super.fx(p, mv);
+            default -> super.fx(p, mv, spot);
         }
     }
 }

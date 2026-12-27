@@ -70,10 +70,12 @@ public class PartyHeroSkill extends NUSkill {
         Component lock = locked(instance, p, mv);
         if (lock != null) { SkillUtil.fail(p, lock); return; }
         if (!payFor(instance, p, m)) return;
+        // measured before the hit: a foe this cast kills can no longer be looked up, and its meteor would land far behind it
+        Vec3 spot = mv.num("target", 0) > 0 ? PartyFx.strikePoint(p, mv.num("target", 30)) : p.position();
         Boolean own = custom(instance, p, mv);
         if (!(own != null ? own : run(this, instance, p, mv))) { SkillUtil.fail(p, SkillMsg.t("party.nothing", "Nothing to use it on.")); return; }
         cooldown(instance, m, Math.max(PartyTable.MIN_COOLDOWN, mv.cooldown()) * 20);
-        fx(p, mv);
+        fx(p, mv, spot);
         grow(instance, p, 0.5 + 0.5 * def.tier());
     }
 
@@ -94,8 +96,8 @@ public class PartyHeroSkill extends NUSkill {
     protected boolean payFor(ManasSkillInstance instance, ServerPlayer p, int mode) { return pay(instance, p, mode, 60.0 + 20.0 * def.tier()); }
     /** A move the shared code does not know: true/false = done/nothing happened, null = run the shared move. */
     protected Boolean custom(ManasSkillInstance instance, ServerPlayer p, Move mv) { return null; }
-    /** The cast look. */
-    protected void fx(ServerPlayer p, Move mv) { SkillUtil.castVfx(p, 0xFF000000 | (def.hero().hashCode() & 0xFFFFFF) | 0x404040); }
+    /** The cast look; {@code spot} = where a move thrown at a place was aimed. */
+    protected void fx(ServerPlayer p, Move mv, Vec3 spot) { SkillUtil.castVfx(p, 0xFF000000 | (def.hero().hashCode() & 0xFFFFFF) | 0x404040); }
 
     // ------------------------------------------------------------------------------------------------------- the passives (the skill's toggle in the Tensura menu, like the Veldanava skills)
     @Override public boolean canBeToggled(ManasSkillInstance instance, LivingEntity entity) { return def.passives().length > 0; }

@@ -22,7 +22,7 @@ final class PartyShots {
     private static Cast[] casts;
     private static int i;
     private static boolean pressed, late;
-    private static net.minecraft.world.phys.Vec3 home;
+    private static net.minecraft.world.phys.Vec3 home, camHome;
 
     private static Cast[] build() {
         var out = new java.util.ArrayList<Cast>();
@@ -100,7 +100,8 @@ final class PartyShots {
 
     /** Side view (the player faces +Z): from behind, the player's own body hides the target and the effects. */
     private static void side(Minecraft mc, Player p) {
-        var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, p.getX() - 12, p.getY() + 0.6, p.getZ() + 5);
+        if (camHome == null) camHome = p.position();   // the start, not where a dash left her
+        var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, camHome.x - 12, camHome.y + 0.6, camHome.z + 5);
         cam.setYRot(-90);
         cam.yRotO = cam.yBodyRot = cam.yBodyRotO = cam.yHeadRotO = -90;
         cam.setYHeadRot(-90);
