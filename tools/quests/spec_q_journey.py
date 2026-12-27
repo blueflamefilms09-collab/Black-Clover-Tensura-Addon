@@ -200,8 +200,8 @@ def relics(reg):
     c.q("djinn", "A Djinn Answers", (4, 5), "anime_multiverse:djinn_seal_baal", "mile", "Bind a Djinn",
         "A Legend relic, or above, can serve as a metal vessel. Bind a Djinn into one.", deps=["grade_legend"],
         tasks=[T.adv("relics/djinn")])
-    c.q("seals", "Twelve Seals of the Djinn", (5, 5), "anime_multiverse:djinn_seal_paimon", "boss", "All twelve",
-        "Carry all twelve Djinn seals: Amon, Baal, Bifron, Focalor, Furfur, Marchosias, Paimon, Sitri, Vassago, Vinea, Zagan, Zepar.",
+    c.q("seals", "The First Twelve Seals", (5, 5), "anime_multiverse:djinn_seal_paimon", "boss", "The first twelve",
+        "Carry the first twelve Djinn seals: Amon, Baal, Bifron, Focalor, Furfur, Marchosias, Paimon, Sitri, Vassago, Vinea, Zagan, Zepar.",
         deps=["djinn"], tasks=[T.adv("relics/djinn_seals")], rewards=[R.xp(400), R.loot("legend_trophy")], optional=True)
     c.q("pair", "A Matched Pair", (3, 6.5), "anime_multiverse:twin_hook_swords", "mile", "Right hand and left",
         "Pair relics are two weapons that are one relic: they come together, the world holds one pair, and the bonus works only with a half in "

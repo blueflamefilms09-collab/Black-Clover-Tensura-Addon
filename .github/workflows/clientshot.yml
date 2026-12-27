@@ -121,6 +121,9 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-flow]"* ]]; then export CLIENTSHOT_SCENE=flow; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-trio]"* ]]; then export CLIENTSHOT_SCENE=trio; LIMIT=30m; fi
           if [[ "$COMMIT_MESSAGE" =~ \[trio:([a-z_|]+)\] ]]; then export CLIENTSHOT_ONLY="${BASH_REMATCH[1]}"; fi      # with [shot-trio]: only the takes with one of these words in them, e.g. [trio:soul_bind|mud]
+          if [[ "$COMMIT_MESSAGE" == *"[shot-djinn]"* ]]; then export CLIENTSHOT_SCENE=djinn; LIMIT=45m; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-djinn-lag]"* ]]; then export CLIENTSHOT_SCENE=djinn CLIENTSHOT_VIDEO=speed; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-djinn-film]"* ]]; then export CLIENTSHOT_SCENE=djinn CLIENTSHOT_VIDEO=1; LIMIT=45m; fi      # a picture of every tick, joined into films below
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
           timeout --signal=KILL $LIMIT xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
@@ -135,6 +138,18 @@ jobs:
             ffmpeg -loglevel error -y -framerate 20 -pattern_type glob -i "$d/f*.png" -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='$title':fontsize=34:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=12:x=(w-tw)/2:y=24,format=yuv420p" -c:v libx264 -crf 23 "$d.mp4" && rm -rf "$d"
           done
           ls -l
+
+      - name: Djinn films (docs/previews/ingame/film_<djinn>.mp4), only for the token [shot-djinn-film]
+        if: contains(github.event.head_commit.message, '[shot-djinn-film]')
+        run: |
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python3 tools/ci/djinn_film.py run/client/clientshot docs/previews/ingame
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/previews/ingame/film_*.mp4
+          git commit -m "Djinn films from the real client [skip ci]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin HEAD:"${GITHUB_REF_NAME}"
 
       - name: Screenshots as text (base64 JPEG, decode with the SHOT lines)
         if: always()
@@ -198,7 +213,7 @@ jobs:
               im.save('docs/previews/ingame/' + os.path.basename(p)[:-4] + '.jpg', quality=88)
               print('system shot', p)
           PY
-          grep -E "clientshot\] hero|clientshot\] server menu|\[CHAT\].*(hero|Legendary|Vassal|Bound|Released|summon)|anime_multiverse.*heroweapon|WeaponRenderer|MeshCap" client.log | cut -c1-600 | head -400 > docs/previews/ingame/hero_log.txt || true
+          grep -E "djinn speed|clientshot\] hero|clientshot\] server menu|\[CHAT\].*(hero|Legendary|Vassal|Bound|Released|summon)|anime_multiverse.*heroweapon|WeaponRenderer|MeshCap" client.log | cut -c1-600 | head -400 > docs/previews/ingame/hero_log.txt || true
           if ls docs/previews/ingame/*.jpg >/dev/null 2>&1; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

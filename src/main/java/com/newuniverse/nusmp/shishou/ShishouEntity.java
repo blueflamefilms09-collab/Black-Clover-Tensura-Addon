@@ -51,7 +51,7 @@ public class ShishouEntity extends PathfinderMob {
     private boolean expectedRemoval, dormantPending;
     private int strikeCooldown, attackTicks;
     private ServerPlayer ownerCache;
-    private long ownerCacheTick = Long.MIN_VALUE;
+    private long ownerCacheTick = ShishouRules.NEVER;
     private BlockPos groundSpot;
     private final ShishouCooldowns ownCooldowns = new ShishouCooldowns();
     private static final UUID SELF_KEY = new UUID(0x5155L, 0x5348L);
@@ -218,7 +218,7 @@ public class ShishouEntity extends PathfinderMob {
     public ServerPlayer owner() {
         if (ownerUuid == null || !(level() instanceof ServerLevel sl)) return null;
         long now = sl.getGameTime();
-        if (now - ownerCacheTick >= 20L || ownerCache != null && ownerCache.isRemoved()) {
+        if (ShishouRules.ownerLookupDue(now, ownerCacheTick) || ownerCache != null && ownerCache.isRemoved()) {
             ownerCacheTick = now;
             net.minecraft.server.MinecraftServer s = sl.getServer();
             ownerCache = s == null ? null : s.getPlayerList().getPlayer(ownerUuid);
@@ -411,8 +411,8 @@ public class ShishouEntity extends PathfinderMob {
     // ---------------------------------------------------------------- the loyalty throw
     private static final int LOYAL_OUT_TICKS = 15, LOYAL_HITS = 8;
     private static final double LOYAL_SPEED = 1.6, LOYAL_MAX_STEP = 3.0;                       // the step is also the length of the box he searches
-    private boolean loyal, loyalBack;
-    private int loyalTicks;
+    private boolean loyal, loyalBack, hunting;                                                   // hunting: let go in mid air, he fights on his own and flies home when nothing is left
+    private int loyalTicks, idleTicks;
     private float loyalDamage;
     private Vec3 loyalDir = Vec3.ZERO;
     private final java.util.Set<Integer> loyalStruck = new java.util.HashSet<>();
@@ -440,7 +440,10 @@ public class ShishouEntity extends PathfinderMob {
             boolean hit = wall.getType() != net.minecraft.world.phys.HitResult.Type.MISS;
             if (hit) to = wall.getLocation().subtract(loyalDir.scale(0.3));
             loyalBlows(sl, o, from, to);
-            if (hit || loyalTicks >= LOYAL_OUT_TICKS) { loyalBack = true; loyalTicks = 0; loyalStruck.clear(); }
+            if (hit || loyalTicks >= LOYAL_OUT_TICKS) {
+                if (ShishouConfig.throwHunts() && (order != ShishouPet.Order.FOLLOW || ShishouGoals.scan(this, sl, sl.getGameTime()) != null)) letGo();
+                else { loyalBack = true; loyalTicks = 0; loyalStruck.clear(); }
+            }
         } else {
             Vec3 home = o.position().add(0.0, 1.0, 0.0), way = home.subtract(from);
             double d = way.length();
@@ -458,6 +461,25 @@ public class ShishouEntity extends PathfinderMob {
         if (tickCount % 3 == 0) trail(sl);
     }
 
+    /** The end of the way out with a foe near: his own mind takes over (the goals pick and strike). */
+    private void letGo() {
+        loyal = false;
+        hunting = true;
+        idleTicks = 0;
+        loyalStruck.clear();
+        setNoAi(false);
+        beginCharge();
+    }
+
+    /** Nothing left to fight: straight home into the slot he left. */
+    private void flyHome() {
+        beginLoyal(Vec3.ZERO, loyalDamage);
+        hunting = false;
+        loyalBack = true;
+        loyalTicks = 0;
+        loyalStruck.clear();
+    }
+
     private void loyalBlows(ServerLevel sl, ServerPlayer o, Vec3 from, Vec3 to) {
         for (LivingEntity t : ShishouTargets.inPath(sl, this, o, from, to)) {
             if (loyalStruck.size() >= LOYAL_HITS) return;
@@ -471,6 +493,10 @@ public class ShishouEntity extends PathfinderMob {
             if ((tickCount + getId()) % 20 == 0) ShishouService.bodyUpkeep(this, sl, sl.getGameTime());
             if (!isRemoved()) loyalTick(sl);
             return;
+        }
+        if (hunting) {
+            idleTicks = getTarget() == null && order == ShishouPet.Order.FOLLOW && owner() != null ? idleTicks + 1 : 0;
+            if (idleTicks >= ShishouRules.THROWN_IDLE_TICKS) { flyHome(); return; }
         }
         long now = sl.getGameTime();
         if (strikeCooldown > 0) strikeCooldown--;
@@ -557,6 +583,7 @@ public class ShishouEntity extends PathfinderMob {
         if (ownerUuid != null) tag.putUUID("Owner", ownerUuid);
         tag.putInt("PetOrder", order.ordinal());
         tag.putBoolean("Loyal", loyal);
+        tag.putBoolean("Hunting", hunting);
     }
 
     @Override
@@ -568,6 +595,7 @@ public class ShishouEntity extends PathfinderMob {
         int s = tag.getInt("State");
         if (s == ShishouRules.STATE_DORMANT) makeDormant();
         else setState(ShishouRules.STATE_IDLE);
+        hunting = tag.getBoolean("Hunting");
         if (tag.getBoolean("Loyal")) { beginLoyal(Vec3.ZERO, 0f); loyalBack = true; }               // saved in mid flight: he comes straight home
     }
 }

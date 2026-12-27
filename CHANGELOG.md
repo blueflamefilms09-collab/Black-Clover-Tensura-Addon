@@ -1,5 +1,22 @@
 # Changelog
 
+## 7.61.0: six Djinns act out their element, Shinso fights on his own
+
+*Also has everything of 7.60.0 (twenty more magics as flowing 3D magic), which never got a download of its own.*
+
+- **NEW:** Amon (fire), Focalor (wind), Zagan (plants) and Zepar (sound) have new armour, an own arrival, dismissal and way of flying, and 24 sounds of their own. Baal (lightning) and Vinea (water) get their new armour, acts and sounds too.
+- **NEW:** the grand magic of all six is drawn as solid 3D: Amon drops a block sun and drawn flames, Focalor's tornadoes become one, Zepar strikes a giant gong, Baal calls bolts from a storm cloud, Vinea raises a foaming sea, Zagan opens a flower. Your own view stays clear: whatever is within 5 blocks of your eyes fades.
+- **NEW:** advancement "Every Voice Answers" for all 36 Djinn seals (no XP yet).
+- **REPLACED:** the weapon models of Amon, Focalor, Zagan and Zepar; the flat pictures, bubbles and snowflakes round these six. The Djinn panel names its bars (Magicules, Strain, Trust), says the next step, is about half as big and sits above the hotbar.
+- **REPLACED (text):** "Twelve Seals of the Djinn" is now "The First Twelve Seals" (same advancement).
+- **KEPT:** damage, costs, waits and timings; every other Djinn and every Dark Djinn; the old armour (`djinnLookClassic`), the old weapon models (in the Classic Looks add-on, with its katana and relic switch), the old panel (`style = "UNNAMED_BARS"` or `"CLASSIC"`).
+- **FIXED:** the time a Djinn was carried towards trust is kept at a change of form. Themed particles that sink into the ground no longer turn black.
+- **FIXED:** the thrown Shinso (Telekinesis) hung in midair. A thrown sword never found its wielder (a number overflow in the lookup), so it could not fight, follow or fly home. Swords stuck in a world fly home after the update.
+- **REPLACED:** his throw. He still hits what is in his path; when a foe is near he now stays out, goes for the one with the highest EP, fights until none is left and flies back into your hand five seconds later. With nobody to fight he comes straight back as before. While he is out, the Telekinesis slot calls him back. Old behaviour: `throwHunts = false`. His damage is unchanged.
+- **ADMIN:** `/djinn trust <player> <0-100>`, `/djinn assim <player> <0-100>`, `/djinn cooldowns clear <player>`.
+- **COST:** at most 1,400 faces for the act or grand magic of one Djinn, half the detail far away, nothing beyond 128 blocks; no entity and no new packet.
+- **NOT IN YET:** the new look of the 36 tiny Djinns. Frame rate on a real graphics card and several players at once were not measured.
+
 ## 7.60.0: twenty more magics as flowing 3D magic
 
 - **REPLACED (look only):** the attack, the area and the impact of twenty magics: Chain, Dark, Lightning, Mercury, Crystal, Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail, Shakudo, Scale, Spike, Gravity, Slash and Spatial.

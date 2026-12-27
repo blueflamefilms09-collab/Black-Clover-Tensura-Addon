@@ -100,10 +100,10 @@
 	"quest.020B70DE7A998001.quest_subtitle": "Grade 2 of 7"
 	"quest.020B70DE7A998001.title": "Special Grade"
 	"quest.0214DA5A23791502.quest_desc": [
-		"Carry all twelve Djinn seals: Amon, Baal, Bifron, Focalor, Furfur, Marchosias, Paimon, Sitri, Vassago, Vinea, Zagan, Zepar."
+		"Carry the first twelve Djinn seals: Amon, Baal, Bifron, Focalor, Furfur, Marchosias, Paimon, Sitri, Vassago, Vinea, Zagan, Zepar."
 	]
-	"quest.0214DA5A23791502.quest_subtitle": "All twelve"
-	"quest.0214DA5A23791502.title": "Twelve Seals of the Djinn"
+	"quest.0214DA5A23791502.quest_subtitle": "The first twelve"
+	"quest.0214DA5A23791502.title": "The First Twelve Seals"
 	"quest.02A18319D8526753.quest_desc": [
 		"Every soul has a nature: Flame, Water, Wind, Earth, Light, Darkness, Space, Time, Battle, Fantasy, or Empty. Cast at least one magic of each soul to see how far your own nature reaches."
 	]
@@ -1134,9 +1134,9 @@
 	"quest.525C1D214745A32C.quest_desc": ["Carry the Spirit Lord skill."]
 	"quest.525C1D214745A32C.quest_subtitle": "The skill itself"
 	"quest.525C1D214745A32C.title": "Spirit Lord"
-	"quest.52B39607661D111F.quest_desc": ["Carry all twelve Djinn seals."]
-	"quest.52B39607661D111F.quest_subtitle": "All twelve"
-	"quest.52B39607661D111F.title": "Twelve Seals of the Djinn"
+	"quest.52B39607661D111F.quest_desc": ["Carry the first twelve Djinn seals."]
+	"quest.52B39607661D111F.quest_subtitle": "The first twelve"
+	"quest.52B39607661D111F.title": "The First Twelve Seals"
 	"quest.52D84D4A7EB85132.quest_desc": ["Kill five basilisks of the dungeon."]
 	"quest.52D84D4A7EB85132.quest_subtitle": "Five basilisks"
 	"quest.52D84D4A7EB85132.title": "Basilisk Hunt"
