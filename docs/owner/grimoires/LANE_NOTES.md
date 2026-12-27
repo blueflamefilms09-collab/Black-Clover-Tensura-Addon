@@ -445,3 +445,30 @@ The owner said no to the first drafts of these thirteen: they did not match the 
 Pictures: `previews/slice30_*` to `slice32_*`. Code drafts: `drafts/*.java.txt` (package `vfx.client.flow`; they replace the unused drafts of the same names there; the moonlight LightFlow stays, renamed, for Karna's moon spells). Seen only in the workbench in daylight, not in the game.
 In the pages the OLD rows of Light, Dice, Compass, World Tree and Copy show the shared FX shapes, which were only a dot of glow; Light, Dice, Compass and World Tree books have older shapes of their own as well.
 Before hooking up: Light only by the Light book's colour (LIGHT_BLADE / LIGHT_FLARE are shared), Barrier only 6AD0FF, Bone not B48CFF (Dainsleif), Ash sends r / 1.5.
+
+## Owner's wishes per magic (typed, 2026-12-27). Not built yet unless it says so
+
+General: look at how each magic's own spells work and upgrade the effects of those; mostly just the effects. A few magics may have several kinds (Spatial above all; Lightning, Dark). A magic may hand out a real item to cast with, as Painting gives easel and brush (Dice: dice; Game), and that item must not face the wrong way or look odd. Magics that show nothing but plain glowing/star particles are broken and have to be fixed.
+
+| Magic | The owner's words, shortened |
+|---|---|
+| Chain, Dark, Mercury, Crystal | looks stay ("amazing", "really good"); Dark should also have other looks (Nacht's shadow kind) |
+| Lightning | several styles: the Heart Kingdom user; Luck with worn lightning pieces that give buffs, plus blasts |
+| Air, Briar, Black Oil, Spike, Gravity, Nail, Mud | good; Mud only some attacks to make sense |
+| Scale | looks good, "doesn't function like that" |
+| Slash | the slashes are better than before; the player must have real scythes on the arms, like Jack |
+| Spatial | several kinds: portals (Finral) and carving space out (Langris) |
+| Transmutation | Grey: first only changes the own body / looks, later learns to transmute what is touched or pointed at |
+| Modification | changes the own body: a boost in one thing and a nerf in another; perhaps better as an item ("modification magic upgrade"); must not summon things in front |
+| Memory | likes the pictures; would only show memories; probably not kept |
+| Song | singing (perhaps with voice chat, or every ability plays a real song), healing; Song and Dance (Butoh) buff each other within some blocks |
+| Sound | likes it; should work like Musica in Seven Deadly Sins ("Wings Club" as heard, to be checked with the owner) |
+| Soul Corpse | Rades: raising the undead; effects liked |
+| Soul | Lucius: changes the magic in a person; has to look and work like his |
+| Body | debuffing the body |
+| Bronze | summons real bronze things |
+| Light | must look like Light Magic, not moonlight (new drawing in slice 30) |
+| Dice | summon dice and throw them, with a real item |
+| Shakudo | the owner does not know what it is: a dark copper-gold alloy from Japan |
+
+Found while checking: the FX shapes of Light, Dice, Compass, Copy, World Tree and Kotodama were never drawn: their layers are stubs that show one dot of glow. The new drawings of slices 30 to 32 replace five of them; Kotodama is still open.
