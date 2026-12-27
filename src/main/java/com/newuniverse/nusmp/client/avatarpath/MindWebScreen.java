@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.client.avatarpath;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import com.newuniverse.nusmp.client.veldanava.AnimatedIconOptions;
 import com.newuniverse.nusmp.client.veldanava.AnimatedIconTexture;
 import java.io.IOException;
 import com.newuniverse.nusmp.skill.avatarpath.AvatarPathNet;
@@ -144,9 +145,18 @@ public final class MindWebScreen extends Screen {
         }
     }
 
-    /** The pictures are 64 px strips with an .mcmeta, which the game cuts to one frame on a plain blit, so each is shown through the animated texture. */
+    /** The old hexagon pictures (icon style CLASSIC in icons-client.toml). */
+    private static boolean classic() { return AnimatedIconOptions.style() == AnimatedIconOptions.Style.CLASSIC; }
+
+    /** The holder behind a picture, in the shape of the picture: a square frame, a hexagon for the old ones. */
+    private static void holder(GuiGraphics g, int x, int y, int r, int color) {
+        if (classic()) hex(g, x, y, r, color);
+        else cut(g, x - r, y - r, 2 * r, 2 * r, 1, color);
+    }
+
+    /** The pictures are strips with an .mcmeta, which the game cuts to one frame on a plain blit, so each is shown through the animated texture. */
     private void icon(GuiGraphics g, String name, int x, int y, int size) {
-        ResourceLocation at = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/avatars_path/" + name + ".png");
+        ResourceLocation at = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/avatars_path/" + (classic() ? "classic/" : "") + name + ".png");
         var textures = minecraft.getTextureManager();
         if (!(textures.getTexture(at, null) instanceof AnimatedIconTexture)) {
             try (var in = minecraft.getResourceManager().open(at)) {
@@ -231,8 +241,8 @@ public final class MindWebScreen extends Screen {
             int x = cx + (int) (rx * Math.cos(a)), y = cy + (int) (ry * Math.sin(a));
             if (n >= avatars.size()) {
                 thread(g, cx, cy, x, y, 0x60849CB8, 1, 3, false);
-                hex(g, x, y, 10, 0xFF2A3A52);
-                hex(g, x, y, 9, INK);
+                holder(g, x, y, 10, 0xFF2A3A52);
+                holder(g, x, y, 9, INK);
                 centred(g, "+", x, y - 4, DIM, 1f);
                 buttons.add(new Btn(x - 10, y - 10, 20, 20, () -> minecraft.setScreen(new AvatarCreatorScreen(state, 0, true))));
                 continue;
@@ -250,12 +260,12 @@ public final class MindWebScreen extends Screen {
                 case "stored" -> thread(g, cx, cy, x, y, 0x8078DEFF, 1, 2, false);
                 default -> thread(g, cx, cy, x, y, RED, 1, 0, true);
             }
-            if (n + 1 == sel) hex(g, x, y, 16, 0x9078DEFF);
-            int size = places > 9 ? 20 : 28;                          // twelve places need smaller crystals
+            int size = places > 9 ? 20 : 28;                          // twelve places need smaller pictures
+            if (n + 1 == sel) holder(g, x, y, classic() ? 16 : size / 2 + 2, 0xB078DEFF);
             icon(g, "race_" + icon(v.getString("family")), x - size / 2, y - size / 2, size);
-            if (!st.equals("out") && !st.equals("focus")) g.fill(x - 10, y - 10, x + 11, y + 11, st.equals("stored") ? 0x70050A16 : 0x90500010);
-            centred(g, v.getString("name"), x, y + 14, TEXT, 0.6f);
-            if (places <= 9) centred(g, v.getString("line"), x, y + 20, st.equals("lost") || st.equals("dying") ? RED : DIM, 0.55f);
+            if (!st.equals("out") && !st.equals("focus")) g.fill(x - size / 2, y - size / 2, x + size / 2, y + size / 2, st.equals("stored") ? 0x70050A16 : 0x90500010);
+            centred(g, v.getString("name"), x, y + 17, TEXT, 0.6f);
+            if (places <= 9) centred(g, v.getString("line"), x, y + 23, st.equals("lost") || st.equals("dying") ? RED : DIM, 0.55f);
             int number = n + 1;
             buttons.add(new Btn(x - 14, y - 14, 28, 34, () -> {
                 naming = null;                                          // a half typed name belongs to the one it was opened for
@@ -263,10 +273,16 @@ public final class MindWebScreen extends Screen {
                 ask("select", number, "");
             }));
         }
-        hex(g, cx, cy, 21, RIM);
-        hex(g, cx, cy, 19, INK);
-        icon(g, "mind_hub", cx - 14, cy - 17, 28);
-        centred(g, "YOU", cx, cy + 10, TEXT, 0.6f);
+        if (classic()) {
+            hex(g, cx, cy, 21, RIM);
+            hex(g, cx, cy, 19, INK);
+            icon(g, "mind_hub", cx - 14, cy - 17, 28);
+            centred(g, "YOU", cx, cy + 10, TEXT, 0.6f);
+        } else {
+            holder(g, cx, cy, 18, RIM);
+            icon(g, "mind_hub", cx - 16, cy - 16, 32);
+            centred(g, "YOU", cx, cy + 21, TEXT, 0.6f);
+        }
 
         // the ladder: nine knots
         int got = state.getInt("bought"), ly = H - 27;
@@ -428,7 +444,7 @@ public final class MindWebScreen extends Screen {
             for (int k = 0; k < powers.length; k++) {
                 String mode = String.valueOf(6 + k);
                 button(g, px + 23, y + 12 + k * 15, 117, 13, powers[k], false, mx, my, () -> { ask("power", sel, mode); onClose(); });
-                icon(g, powers[k].toLowerCase(Locale.ROOT).replace(' ', '_'), px + 8, y + 12 + k * 15, 13);
+                icon(g, powers[k].toLowerCase(Locale.ROOT).replace(' ', '_'), px + 7, y + 11 + k * 15, 14);
             }
             icon(g, "power_lending", px + 126, y + 88, 14);
             text(g, "Lend it the race power of:", px + 8, y + 92, DIM, 0.65f);
