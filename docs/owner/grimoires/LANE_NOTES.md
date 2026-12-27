@@ -354,7 +354,9 @@ Owner, after the old / new sheets and the film (typed), to "Should the five new 
 
 - FIXED: magic circles on the ground were torn into strips where they lie on the grass (z-fighting; seen under the caster of Dimensional Armour and Death Scythe). `VfxVertexBuffer.flush` now draws every see-through effect with vanilla's own decal
   offset (`polygonOffset(-1, -10)`), so all flat circles of the mod profit. Firm bodies are drawn as before.
-- FIXED: Unopening Red Room was not red: its cube had the violet of the book. It is sent in red now (`WikiSpells.redRoom`); the other senders of `SPACE_CUBE` keep their colours.
+- FIXED: Unopening Red Room was not red: its cube had the violet of the book. It is sent in red now (`WikiSpells.redRoom`); the other senders of `SPACE_CUBE` keep their colours. The first game picture showed that the colour alone was
+  not enough: `ArcaneSpellLayer2.cube` now gives the red one full walls of red glass and red beams (18 faces more).
+- FIXED: the splash of Mud lay in the ground at its end and was torn the same way (`FlowWet.crown` lifts it a little; Blood uses it too).
 - OPEN, needs the owner: the Red Room shows two sets of gates (the four golden gates it always had, and the gates of the new area). Spike Lance and Scale Dragon Tail are so large that they cover part of the caster's own view.
 - Cost: no packet, no face more.
 

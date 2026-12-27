@@ -46,6 +46,7 @@ final class FlowWet {
     /** A crown of it: one torn sheet that leaps out in a ring round n, thick at its foot, with drops that come loose from its teeth. {@code e} 0..1. */
     static void crown(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float reach, float high, float e, int teeth, int salt, float left) {
         if (e <= 0 || e >= 1 || left < 0.04f) return;
+        x += 0.04f * reach * nx; y += 0.04f * reach * ny; z += 0.04f * reach * nz;           // when it lies down again it lies on the ground, not in it
         axes(nx, ny, nz); float ax = F[0], ay = F[1], az = F[2], bx = F[3], by = F[4], bz = F[5], cx = F[6], cy = F[7], cz = F[8], g = ease(e * 1.5f), up = high * sin(PI * clamp(e * 1.05f + 0.04f)) * 1.5f, open = 0.35f + 0.65f * g; int cols = m.some(teeth * 4, teeth * 2), rows = 5;
         for (int side = 0; side < 2; side++) {
             for (int i = 0; i <= rows; i++) for (int k = 0; k <= cols; k++) {
