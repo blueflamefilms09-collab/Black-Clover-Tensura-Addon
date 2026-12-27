@@ -511,3 +511,8 @@ The numbers are those of four pages of the old book. They can be worn together, 
   magic and checks that every picture it asks for is loaded.
 - The exchange at login used a priced `learnSkill`: a player with few magicules lost the old book and got none. It is free now, the old book goes last, and a unique-skill rule that refuses the first magic gives the next free one.
 - `magic.mana_method.access` and `MagicKeysTest` still described the book before the crafted spells.
+
+## Slice 35: Luck's Thunder God's Gloves and Boots (preview only, waiting for the owner's yes)
+
+- `previews/slice35_luck_gear.jpg`, `drafts/ThunderGear.java.txt`: plates of hard lightning with claws on both hands, plates with toe claws and bolt spikes on both feet, small arcs over them. Meant for the pages
+  `thunder_gods_gloves` (gloves) and `thunder_boots` (boots), which already give the buffs; numbers untouched. At most 750 faces for all four. Hands go through `TimeArms`, as in `drafts/slash_arms.patch`; the legs need the same for the leg parts.
