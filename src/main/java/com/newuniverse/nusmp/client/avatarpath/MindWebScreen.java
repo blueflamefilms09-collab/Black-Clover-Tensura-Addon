@@ -264,8 +264,8 @@ public final class MindWebScreen extends Screen {
             if (n + 1 == sel) holder(g, x, y, classic() ? 16 : size / 2 + 2, 0xB078DEFF);
             icon(g, "race_" + icon(v.getString("family")), x - size / 2, y - size / 2, size);
             if (!st.equals("out") && !st.equals("focus")) g.fill(x - size / 2, y - size / 2, x + size / 2, y + size / 2, st.equals("stored") ? 0x70050A16 : 0x90500010);
-            centred(g, v.getString("name"), x, y + 17, TEXT, 0.6f);
-            if (places <= 9) centred(g, v.getString("line"), x, y + 23, st.equals("lost") || st.equals("dying") ? RED : DIM, 0.55f);
+            centred(g, v.getString("name"), x, y + size / 2 + 3, TEXT, 0.6f);
+            if (places <= 9) centred(g, v.getString("line"), x, y + size / 2 + 9, st.equals("lost") || st.equals("dying") ? RED : DIM, 0.55f);
             int number = n + 1;
             buttons.add(new Btn(x - 14, y - 14, 28, 34, () -> {
                 naming = null;                                          // a half typed name belongs to the one it was opened for
@@ -443,15 +443,15 @@ public final class MindWebScreen extends Screen {
             if (v == null) return;
             for (int k = 0; k < powers.length; k++) {
                 String mode = String.valueOf(6 + k);
-                button(g, px + 23, y + 12 + k * 15, 117, 13, powers[k], false, mx, my, () -> { ask("power", sel, mode); onClose(); });
-                icon(g, powers[k].toLowerCase(Locale.ROOT).replace(' ', '_'), px + 7, y + 11 + k * 15, 14);
+                button(g, px + 25, y + 13 + k * 18, 115, 14, powers[k], false, mx, my, () -> { ask("power", sel, mode); onClose(); });
+                icon(g, powers[k].toLowerCase(Locale.ROOT).replace(' ', '_'), px + 6, y + 12 + k * 18, 16);
             }
-            icon(g, "power_lending", px + 126, y + 88, 14);
-            text(g, "Lend it the race power of:", px + 8, y + 92, DIM, 0.65f);
+            icon(g, "power_lending", px + 124, y + 103, 16);
+            text(g, "Lend it the race power of:", px + 8, y + 109, DIM, 0.65f);
             for (int k = 0, row = 0; k < avatars.size() && row < 8; k++) {
                 if (k + 1 == sel) continue;
                 String from = String.valueOf(k + 1);
-                button(g, px + 8 + (row % 2) * 67, y + 101 + (row / 2) * 14, 65, 12, avatars.getCompound(k).getString("name"), false, mx, my, () -> ask("lend", sel, from));
+                button(g, px + 8 + (row % 2) * 67, y + 120 + (row / 2) * 14, 65, 12, avatars.getCompound(k).getString("name"), false, mx, my, () -> ask("lend", sel, from));
                 row++;
             }
             return;
