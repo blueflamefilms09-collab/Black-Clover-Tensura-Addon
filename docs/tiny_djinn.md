@@ -187,3 +187,9 @@ python3 -B tools/gen_tiny_djinn.py --check
 python3 -B tools/tiny_djinn/preview.py             # docs/previews/tiny_djinn/
 python3 -B tools/tiny_djinn/make_doc.py            # this page
 ```
+
+## The figures after Magi (`_v3`)
+
+All 36 little Djinn were made again: full-size faces, forms after Magi for the ones from the series, each with a small weapon in hand. Source: `tools/tiny_djinn/mini.py` (weapons: `arms.py`), files
+`tinydjinn_<id>_v3` (one 128 x 128 skin each for light and dark, at most 175 cubes, about 2.8 MB together). `djinnLookClassic` brings the first figures back; those files stay. Nothing about how many are
+drawn, how far, or what is sent changed.
