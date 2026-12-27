@@ -12,6 +12,7 @@ import com.newuniverse.nusmp.vfx.client.VfxInstance;
 import com.newuniverse.nusmp.vfx.client.VfxManager;
 import com.newuniverse.nusmp.vfx.client.VfxRenderContext;
 import com.newuniverse.nusmp.vfx.client.VfxVertexBuffer;
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 import com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
@@ -20,9 +21,11 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -35,8 +38,8 @@ import java.util.Map;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.smooth;
 
 /**
- * Puts {@link ThunderAwakening} into the world for {@code BlackThunderLayer}: where it stands, how much room it has, the darkened light, the cat's arms and the sound. {@code visual.flowingMagic} off = the layer draws its older look.
- * Cost: at most 2,600 faces for the first awakening of a frame, half the detail for the next two, a fifth for the rest; about 580 for an aura (the first four), then less; both less with the distance. Render thread only.
+ * Puts {@link ThunderAwakening}, {@link ThunderFang}, {@link ThunderStep} and {@link ThunderPounce} into the world for {@code BlackThunderLayer}: where it stands, how much room it has, the darkened light, the cat's arms and the sound. {@code visual.flowingMagic} off = the layer draws its older look.
+ * Cost: at most 2,600 faces for the first awakening of a frame, half the detail for the next two, a fifth for the rest; about 580 for an aura (the first four), then less; both less with the distance. A bite counts like an awakening for its 31 ticks and is about 60 faces after that; a step counts like one for its 26. A pounce is about 430 faces for 14 ticks (the first three of a frame), then less. Render thread only.
  */
 public final class ThunderFlow {
     private ThunderFlow() {}
@@ -46,25 +49,98 @@ public final class ThunderFlow {
     /** The aura an entity wears: its newest packet, since when, and when it was last drawn. */
     private static final class Worn { VfxInstance inst; float since, seen = -100; }
 
+    /** One bite: where the foe's feet are (its last place if it is gone), which way the cat struck, how large the fangs are for this foe, where the claw was (in the stage's own measure), and when the marks go out. */
+    private static final class Bite {
+        final VfxInstance inst; final float yaw, scale, tall, deep, raised, clawX, clawY, clawZ;
+        Vec3 at; float turn, last;
+        Bite(VfxInstance inst, Entity foe) {
+            Vec3 eye = inst.payload.from(), mid = inst.payload.to(), way = mid.subtract(eye);
+            float high = foe == null ? 1.8f * inst.payload.power() : foe.getBbHeight(), wide = foe == null ? 0.6f : foe.getBbWidth();
+            this.inst = inst; at = mid.subtract(0, high / 2, 0); last = inst.duration;
+            yaw = (float) Math.atan2(way.x, way.z);
+            scale = Math.clamp(Math.max(high / 2, wide / 0.8f), 0.45f, 3f);
+            tall = Math.clamp(high / scale, 0.5f, 2f); deep = Math.clamp(wide / 2 / scale, 0.3f, 0.4f);
+            raised = Math.max(0, high / 2 - scale);                                                 // a giant is bitten round its middle
+            boolean mine = eyes((int) inst.seed);
+            float reach = (float) way.horizontalDistance(), side = mine ? 0.62f : 0.34f, down = mine ? 0.67f : 0.37f, out = mine ? 0.75f : 0.5f;
+            clawX = -side / scale; clawY = (float) (eye.y - down - at.y - raised) / scale; clawZ = (out - reach) / scale;
+        }
+        /** The cat's or the foe's own eyes. */
+        static boolean own(VfxInstance inst) { return eyes((int) inst.seed) || eyes(inst.payload.followEntity()); }
+        private static boolean eyes(int id) {
+            Minecraft mc = Minecraft.getInstance();
+            return mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && mc.getCameraEntity().getId() == id;
+        }
+    }
+
+    /** One Blackbolt Step: from the feet to the feet, the ground under every print (looked for once), the room for the slashes, and whom the bolt went through. */
+    private static final class Step {
+        final VfxInstance inst; final Vec3 from; final float yaw, far, rise, room, tilt; final boolean landed, own;
+        final float[] floor = new float[5], when = new float[4], size = new float[4]; final Entity[] foes = new Entity[4]; final Vec3[] at = new Vec3[4]; int hits;
+        Step(ClientLevel level, VfxInstance inst) {
+            this.inst = inst; from = inst.payload.from().subtract(0, 0.9, 0);
+            Vec3 to = inst.payload.to().subtract(0, 0.9, 0), way = to.subtract(from);
+            Entity cat = level.getEntity((int) inst.seed);
+            own = Bite.eyes((int) inst.seed);
+            far = (float) way.horizontalDistance(); rise = (float) way.y;
+            yaw = far > 0.05f || cat == null ? (float) Math.atan2(way.x, way.z) : -(float) Math.toRadians(cat.getYRot());
+            int n = ThunderStep.count((float) way.length());
+            for (int i = 0; i < n; i++) {
+                Vec3 p = from.add(way.scale((i + 0.75) / (n + 0.2)));
+                double down = free(level, p.add(0, 1.05, 0), new Vec3(0, -1, 0), 2.35, -1);
+                floor[i] = down < 0 ? Float.NaN : (float) (p.y + 1.05 - down - from.y);
+            }
+            landed = free(level, to.add(0, 0.5, 0), new Vec3(0, -1, 0), 0.8, -1) >= 0;
+            tilt = own ? -(float) Math.toRadians(Math.clamp(cat.getXRot(), -80f, 80f)) : 0;
+            Vec3 look = new Vec3(Math.sin(yaw) * Math.cos(tilt), Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt));
+            float ahead = own ? 3.2f : 1.25f;
+            room = Math.max(0.5f, (float) free(level, to.add(0, own ? 1.62 : 1.15, 0), look, ahead + 0.3, ahead + 0.3) - 0.3f);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(1.5), e -> e != cat && e.hurtTime > 0)) {      // the blow was told to the client right before the step
+                Vec3 mid = e.getBoundingBox().getCenter();
+                double f = Math.clamp(mid.subtract(from).dot(way) / Math.max(0.01, way.lengthSqr()), 0, 1);
+                if (hits == 4 || mid.distanceTo(from.add(way.scale(f)).add(0, 0.9, 0)) > 2.5 + e.getBbWidth()) continue;
+                when[hits] = ThunderStep.LAND * (float) f; size[hits] = Math.clamp(e.getBbHeight() / 1.8f, 0.5f, 2f); at[hits] = mid; foes[hits++] = e;
+            }
+        }
+    }
+
     private static final Map<Integer, Stage> STAGES = new HashMap<>();
     private static final Map<Integer, Worn> WORN = new HashMap<>();
-    private static final SoundEvent SOUND = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.awaken"));
+    /** By the cat that bites (the payload's seed is its id): it has one bite at a time. */
+    private static final Map<Integer, Bite> BITES = new HashMap<>();
+    /** By the cat that steps, the same way. */
+    private static final Map<Integer, Step> STEPS = new HashMap<>();
+    private static final SoundEvent SOUND = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.awaken")), FANG = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.fang")), DASH = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.step"));
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f(), FLAT = new Matrix4f();
     private static final Vector3f CAT = new Vector3f();
-    private static final float OWN_TURN = 2.45f, OWN_BOW = 0.45f, DARK = 0.52f;
-    private static int frame, stages, auras;
+    private static final float OWN_TURN = 2.45f, OWN_BOW = 0.45f, DARK = 0.52f, BITE_DARK = 0.30f;
+    private static int frame, stages, auras, bites, steps, pounces;
 
-    public static boolean takes(VfxShape s) { return (s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_AURA) && SolidSpells.flowing(); }
-    public static void clear() { STAGES.clear(); WORN.clear(); }
-    public static int planCost(VfxShape s, double distance) { return s == VfxShape.BLACK_THUNDER_BURST ? FlowDraw.planCost(distance) : distance > 48 ? 700 : 2400; }
+    public static boolean takes(VfxShape s) { return (s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_AURA || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_STEP || s == VfxShape.BLACK_THUNDER_ARC) && SolidSpells.flowing(); }
+    public static void clear() { STAGES.clear(); WORN.clear(); BITES.clear(); STEPS.clear(); }
+    public static int planCost(VfxInstance inst, double distance) { return inst.shape == VfxShape.BLACK_THUNDER_ARC ? distance > 32 ? 900 : 1800 : inst.shape == VfxShape.BLACK_THUNDER_FANG && inst.age() > ThunderFang.GONE ? 400 : inst.shape != VfxShape.BLACK_THUNDER_AURA ? FlowDraw.planCost(distance) : distance > 48 ? 700 : 2400; }
 
     public static void spawn(VfxInstance inst) {
         ClientLevel level = Minecraft.getInstance().level;
-        if (level == null || !takes(inst.shape)) return;
+        if (level == null || !takes(inst.shape) || inst.shape == VfxShape.BLACK_THUNDER_ARC) return;      // a pounce keeps nothing: several run at once
         int id = inst.payload.followEntity();
         if (inst.shape == VfxShape.BLACK_THUNDER_AURA) {
             WORN.values().removeIf(w -> w.inst.done());
             WORN.computeIfAbsent(id, k -> new Worn()).inst = inst;
+            return;
+        }
+        if (inst.shape == VfxShape.BLACK_THUNDER_FANG) {
+            BITES.values().removeIf(b -> b.inst.done());
+            Bite b = new Bite(inst, level.getEntity(id));
+            BITES.put((int) inst.seed, b);
+            level.playLocalSound(b.at.x, b.at.y + 1, b.at.z, FANG, SoundSource.PLAYERS, 1.4f, 1f, false);
+            return;
+        }
+        if (inst.shape == VfxShape.BLACK_THUNDER_STEP) {
+            STEPS.values().removeIf(s -> s.inst.done());
+            STEPS.put((int) inst.seed, new Step(level, inst));
+            Vec3 at = inst.payload.to();
+            level.playLocalSound(at.x, at.y, at.z, DASH, SoundSource.PLAYERS, 1.2f, 1f, false);
             return;
         }
         STAGES.values().removeIf(s -> s.inst.done());
@@ -90,7 +166,10 @@ public final class ThunderFlow {
     /** Draws the effect and says so, or false = the layer draws its older look. */
     public static boolean render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (!takes(inst.shape)) return false;
-        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); stages = auras = 0; }
+        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); stages = auras = bites = steps = pounces = 0; }
+        if (inst.shape == VfxShape.BLACK_THUNDER_FANG) { bite(inst, ctx, buf); return true; }
+        if (inst.shape == VfxShape.BLACK_THUNDER_STEP) { step(inst, ctx, buf); return true; }
+        if (inst.shape == VfxShape.BLACK_THUNDER_ARC) { pounce(inst, ctx, buf); return true; }
         int id = inst.payload.followEntity();
         Stage s = STAGES.get(id);
         boolean own = FollowerFxLayer.ownEyes(inst);
@@ -110,12 +189,76 @@ public final class ThunderFlow {
         FlowDraw.put(AT, buf);
         return true;
     }
+    /** It goes where the foe goes; the marks turn with its body, and go out when it dies or leaves. */
+    private static void bite(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        Bite b = BITES.get((int) inst.seed);
+        if (b == null || b.inst != inst) return;
+        float t = inst.ageTicks(ctx.partialTick);
+        Entity foe = ctx.level.getEntity(inst.payload.followEntity());
+        if (foe != null) b.at = foe.getPosition(ctx.partialTick);
+        if (foe instanceof LivingEntity e) b.turn = -(float) Math.toRadians(Mth.rotLerp(ctx.partialTick, e.yBodyRotO, e.yBodyRot)) - b.yaw;
+        if (foe == null || !foe.isAlive() || foe.isInvisible()) b.last = Math.min(b.last, Math.max(t, ThunderFang.RIP) + 10);
+        AT.translation((float) (b.at.x - ctx.camPos.x), (float) (b.at.y + b.raised - ctx.camPos.y), (float) (b.at.z - ctx.camPos.z)).rotateY(b.yaw).scale(b.scale);
+        int nth = t > ThunderFang.GONE ? 0 : bites++;
+        FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth == 0 ? 1f : nth < 3 ? 0.5f : 0.2f) * far(b.at.distanceTo(ctx.camPos)));
+        ThunderFang.tall = b.tall; ThunderFang.deep = b.deep; ThunderFang.turn = b.turn; ThunderFang.clawX = b.clawX; ThunderFang.clawY = b.clawY; ThunderFang.clawZ = b.clawZ; ThunderFang.claw = 1 / b.scale;
+        ThunderFang.draw(FlowDraw.MESH, t, b.last, Bite.own(inst));
+        FlowDraw.put(AT, buf);
+    }
+    /** The way stays where it was run; only the claw marks go with those who were hit. */
+    private static void step(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        Step s = STEPS.get((int) inst.seed);
+        if (s == null || s.inst != inst) return;                                                    // stepped again: the newer one is drawn
+        double sin = Math.sin(s.yaw), cos = Math.cos(s.yaw);
+        for (int i = 0; i < s.hits; i++) {
+            Entity e = s.foes[i];
+            if (!e.isRemoved()) s.at[i] = e.getPosition(ctx.partialTick).add(0, e.getBbHeight() / 2, 0);
+            Vec3 d = s.at[i].subtract(s.from);
+            ThunderStep.HIT[i * 5] = (float) (d.x * cos - d.z * sin); ThunderStep.HIT[i * 5 + 1] = (float) d.y; ThunderStep.HIT[i * 5 + 2] = (float) (d.x * sin + d.z * cos);
+            ThunderStep.HIT[i * 5 + 3] = s.size[i]; ThunderStep.HIT[i * 5 + 4] = s.when[i];
+        }
+        ThunderStep.hits = s.hits; ThunderStep.far = s.far; ThunderStep.rise = s.rise; ThunderStep.room = s.room; ThunderStep.tilt = s.tilt; ThunderStep.landed = s.landed;
+        ThunderStep.steps = ThunderStep.count((float) Math.hypot(s.far, s.rise));
+        System.arraycopy(s.floor, 0, ThunderStep.FLOOR, 0, 5);
+        AT.translation((float) (s.from.x - ctx.camPos.x), (float) (s.from.y - ctx.camPos.y), (float) (s.from.z - ctx.camPos.z)).rotateY(s.yaw);
+        int nth = steps++;
+        double d = Math.min(s.from.distanceTo(ctx.camPos), inst.payload.to().distanceTo(ctx.camPos));
+        FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth == 0 ? 1f : nth < 3 ? 0.5f : 0.2f) * far(d));
+        ThunderStep.draw(FlowDraw.MESH, inst.ageTicks(ctx.partialTick), s.own && Bite.eyes((int) inst.seed));
+        FlowDraw.put(AT, buf);
+    }
+    /** From the place of the blow to the foe it jumps to, wherever that one is thrown. Out of your own body (Storm Charge) it starts ahead of your eyes, low on the right. */
+    private static void pounce(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        Vec3 from = inst.payload.from(), to = inst.payload.to();
+        Entity foe = ctx.level.getEntity(inst.payload.followEntity());
+        if (foe != null) to = foe.getPosition(ctx.partialTick).add(0, foe.getBbHeight() / 2, 0);
+        if (Minecraft.getInstance().options.getCameraType().isFirstPerson() && from.distanceToSqr(ctx.camPos) < 1.5) {
+            Vec3 way = to.subtract(from), right = new Vec3(-way.z, 0, way.x).normalize();
+            from = from.add(way.scale(Math.min(0.5, 0.9 / Math.max(0.1, way.length())))).add(right.scale(0.45)).add(0, -0.25, 0);
+        }
+        Vec3 way = to.subtract(from);
+        float far = (float) way.horizontalDistance();
+        ThunderPounce.far = far; ThunderPounce.rise = (float) way.y; ThunderPounce.which = (int) (inst.seed & 7);
+        ThunderPounce.size = Math.min(1.35f * (float) Math.sqrt(inst.payload.power()), 0.45f + 0.45f * (float) way.length());
+        ThunderPounce.foe = foe == null ? 1 : Math.clamp(foe.getBbHeight() / 1.8f, 0.5f, 2f);
+        AT.translation((float) (from.x - ctx.camPos.x), (float) (from.y - ctx.camPos.y), (float) (from.z - ctx.camPos.z)).rotateY((float) Math.atan2(way.x, way.z));
+        int nth = pounces++;
+        FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth < 3 ? 1f : nth < 8 ? 0.5f : 0.2f) * far(to.distanceTo(ctx.camPos)));
+        ThunderPounce.draw(FlowDraw.MESH, inst.ageTicks(ctx.partialTick));
+        FlowDraw.put(AT, buf);
+    }
+    /** For its three ticks as lightning the cat has no body (BlackCatClient). */
+    public static boolean gone(Entity e, float partial) {
+        Step s = STEPS.isEmpty() ? null : STEPS.get(e.getId());
+        return s != null && SolidSpells.flowing() && s.inst.ageTicks(partial) < ThunderStep.LAND - 0.3f;
+    }
     private static float far(double d) { return d < 32 ? 1f : d < 56 ? 0.5f : 0.25f; }
 
     /** One a second is sent; the clock of the world joins them without a jump, and only the newest is drawn. */
     private static void aura(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf, Worn w, Stage s, boolean own) {
         if (w == null || w.inst != inst) return;
         if (s != null && !s.inst.done() && s.inst.ageTicks(ctx.partialTick) < ThunderAwakening.AURA) return;      // the tiger has not come down yet
+        if (ctx.level.getEntity(inst.payload.followEntity()) instanceof Entity e && gone(e, ctx.partialTick)) return;
         float now = ctx.level.getGameTime() % 24000 + ctx.partialTick;
         if (Math.abs(now - w.seen) > 10) w.since = now;
         w.seen = now;
@@ -130,17 +273,19 @@ public final class ThunderFlow {
         FlowDraw.put(AT, buf);
     }
 
-    /** How much of the light is gone for somebody at {@code cam}, 0..{@link #DARK}. */
+    /** How much of the light is gone for somebody at {@code cam}, 0..{@link #DARK}. A bite takes a little of it, only close by. */
     private static float dark(Vec3 cam, float partial) {
         ClientLevel level = Minecraft.getInstance().level;
-        if (STAGES.isEmpty() || level == null || !SolidSpells.flowing()) return 0;
+        if (STAGES.isEmpty() && BITES.isEmpty() || level == null || !SolidSpells.flowing()) return 0;
         float dark = 0;
         for (Stage s : STAGES.values()) if (!s.inst.done()) dark = Math.max(dark, ThunderAwakening.gloom(s.inst.ageTicks(partial)) * Math.clamp((float) (56 - s.ground.distanceTo(cam)) / 24, 0f, 1f));
-        return dark * DARK * (0.5f + 0.5f * Math.clamp((level.getSkyDarken(1f) - 0.2f) / 0.6f, 0f, 1f));
+        dark *= DARK;
+        for (Bite b : BITES.values()) if (b.inst.age() < 32) dark = Math.max(dark, BITE_DARK * MagicMesh.span(b.inst.ageTicks(partial), 1, 6, 20, 32) * Math.clamp((float) (16 - b.at.distanceTo(cam)) / 8, 0f, 1f));
+        return dark * (0.5f + 0.5f * Math.clamp((level.getSkyDarken(1f) - 0.2f) / 0.6f, 0f, 1f));
     }
     /** The clouds of the game are drawn after the dark sheet: they take their share here (StormCloudMixin). */
     public static Vec3 clouds(Vec3 color, float partial) {
-        float dark = STAGES.isEmpty() ? 0 : dark(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition(), partial);
+        float dark = STAGES.isEmpty() && BITES.isEmpty() ? 0 : dark(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition(), partial);
         return dark < 0.01f ? color : color.scale(1 - dark);
     }
 
@@ -162,13 +307,23 @@ public final class ThunderFlow {
         RenderSystem.enableCull(); RenderSystem.depthMask(true); RenderSystem.enableDepthTest(); RenderSystem.disableBlend();
         view.popMatrix(); RenderSystem.applyModelViewMatrix();
         RenderSystem.restoreProjectionMatrix();
-        float[] fog = RenderSystem.getShaderFogColor();                                            // what the game draws after this (far clouds, rain) fades into the dark as well; it sets the colour anew every frame
+        fog(dark);
+    }
+    /** The game sets the fog colour anew every frame, and once more right before the clouds (StormFogMixin): what it draws after the sheet, far clouds and rain, fades into the dark as well. */
+    public static void cloudFog(float partial) {
+        float dark = dark(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition(), partial);
+        if (dark >= 0.01f) fog(dark);
+    }
+    private static void fog(float dark) {
+        float[] fog = RenderSystem.getShaderFogColor();
         RenderSystem.setShaderFogColor(fog[0] * (1 - dark) + 0.02f * dark, fog[1] * (1 - dark) + 0.01f * dark, fog[2] * (1 - dark) + 0.04f * dark);
     }
 
     /** After every other animation: the cat draws its arms in while the storm gathers and throws them open at the roar. A blow in progress keeps its own swing. */
     public static void pose(PlayerModel<?> m, Entity e) {
-        if (STAGES.isEmpty() || m.attackTime > 0) return;
+        if (STAGES.isEmpty() && BITES.isEmpty() && STEPS.isEmpty() || m.attackTime > 0) return;
+        claw(m, e);
+        slash(m, e);
         Stage s = STAGES.get(e.getId());
         Minecraft mc = Minecraft.getInstance();
         if (s == null || s.inst.done() || !SolidSpells.flowing() || e == mc.player && mc.options.getCameraType().isFirstPerson()) return;      // the own-view hand borrows this model
@@ -179,5 +334,29 @@ public final class ThunderFlow {
         m.leftArm.xRot += (arm - m.leftArm.xRot) * k; m.leftArm.yRot *= 1 - k; m.leftArm.zRot += (-out - m.leftArm.zRot) * k;
         m.head.xRot += 0.32f * gather - 0.55f * burst;
         m.hat.copyFrom(m.head); m.rightSleeve.copyFrom(m.rightArm); m.leftSleeve.copyFrom(m.leftArm);
+    }
+
+    /** The right claw is thrown at the foe, jerks as the jaws shut, and sinks again. */
+    private static void claw(PlayerModel<?> m, Entity e) {
+        Bite b = BITES.get(e.getId());
+        Minecraft mc = Minecraft.getInstance();
+        if (b == null || b.inst.age() > 30 || !SolidSpells.flowing() || e == mc.player && mc.options.getCameraType().isFirstPerson()) return;
+        float t = b.inst.ageTicks(mc.getTimer().getGameTimeDeltaPartialTick(false)), k = smooth(t / 2) * (1 - smooth((t - 22) / 8));
+        m.rightArm.xRot += (-1.55f - 0.25f * MagicMesh.span(t, 5, 6.5f, 6.6f, 7.5f) + m.head.xRot - m.rightArm.xRot) * k; m.rightArm.yRot += (m.head.yRot - m.rightArm.yRot) * k; m.rightArm.zRot *= 1 - k;
+        m.rightSleeve.copyFrom(m.rightArm);
+    }
+
+    /** It lands low, the right claw through its slash, and stands up again. Every number here is set anew by the game each frame. */
+    private static void slash(PlayerModel<?> m, Entity e) {
+        Step s = STEPS.get(e.getId());
+        Minecraft mc = Minecraft.getInstance();
+        if (s == null || s.inst.done() || !SolidSpells.flowing() || e == mc.player && mc.options.getCameraType().isFirstPerson()) return;
+        float t = s.inst.ageTicks(mc.getTimer().getGameTimeDeltaPartialTick(false)), k = smooth((t - 2.2f) / 0.8f) * (1 - smooth((t - 9) / 9)), low = s.landed ? k : 0;
+        m.rightArm.xRot += (-1.7f - m.rightArm.xRot) * k; m.rightArm.yRot *= 1 - k; m.rightArm.zRot *= 1 - k;
+        m.leftArm.xRot += (0.5f - m.leftArm.xRot) * k; m.leftArm.zRot += (-0.45f - m.leftArm.zRot) * k;
+        m.body.xRot += (0.5f - m.body.xRot) * low; m.body.y += (3.2f - m.body.y) * low; m.head.y += (4.2f - m.head.y) * low;
+        m.rightArm.y += (5.2f - m.rightArm.y) * low; m.leftArm.y += (5.2f - m.leftArm.y) * low;
+        m.rightLeg.z += (4 - m.rightLeg.z) * low; m.leftLeg.z += (4 - m.leftLeg.z) * low; m.rightLeg.y += (12.2f - m.rightLeg.y) * low; m.leftLeg.y += (12.2f - m.leftLeg.y) * low;
+        m.hat.copyFrom(m.head); m.jacket.copyFrom(m.body); m.rightSleeve.copyFrom(m.rightArm); m.leftSleeve.copyFrom(m.leftArm); m.rightPants.copyFrom(m.rightLeg); m.leftPants.copyFrom(m.leftLeg);
     }
 }

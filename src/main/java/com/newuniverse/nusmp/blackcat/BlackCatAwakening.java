@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.blackcat;
 import com.newuniverse.nusmp.NUSMP;
 import com.newuniverse.nusmp.skill.BlackCatSkills;
 import com.newuniverse.nusmp.skill.BlackThunderSkill;
+import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -189,7 +190,9 @@ public final class BlackCatAwakening {
         target.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(r), t -> t != target && foe(p, t) && t.distanceToSqr(target) <= r * r)
                 .stream().sorted(Comparator.comparingDouble(t -> t.distanceToSqr(target))).limit(blade ? Math.min(8, c.thunderBladeTargets) : 1).forEach(t -> {
                     t.hurt(p.damageSources().indirectMagic(p, p), (float) hit);
-                    VfxSpawn.send((ServerLevel) t.level(), look(VfxShape.BLACK_THUNDER_ARC, VfxShape.FX_LIGHTNING_ARC), target.getBoundingBox().getCenter(), t.getBoundingBox().getCenter(), VIOLET, 8, 1.0F);
+                    Vec3 from = target.getBoundingBox().getCenter(), to = t.getBoundingBox().getCenter();
+                    if (c.awakeningCustomLook) pounce(p, from, t, 1.0F);
+                    else VfxSpawn.send((ServerLevel) t.level(), VfxShape.FX_LIGHTNING_ARC, from, to, VIOLET, 8, 1.0F);
                 });
         return (float) (amount * (1 + c.awakeningMelee) + hit);
     }
@@ -204,7 +207,8 @@ public final class BlackCatAwakening {
         for (LivingEntity t : hit.subList(0, Math.min(c.stepTargets, hit.size()))) t.hurt(p.damageSources().indirectMagic(p, p), (float) c.stepDamage);
         p.teleportTo(to.x, to.y, to.z);
         p.fallDistance = 0;
-        VfxSpawn.send(p.serverLevel(), look(VfxShape.BLACK_THUNDER_STEP, VfxShape.LIGHTNING_SPEAR), from.add(0, 0.9, 0), to.add(0, 0.9, 0), VIOLET, 12, 1.2F);
+        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.BLACK_THUNDER_STEP.ordinal(), from.add(0, 0.9, 0), to.add(0, 0.9, 0), VIOLET, 26, 1.2F, -1, p.getId()));      // the seed says who steps
+        else VfxSpawn.send(p.serverLevel(), VfxShape.LIGHTNING_SPEAR, from.add(0, 0.9, 0), to.add(0, 0.9, 0), VIOLET, 12, 1.2F);
         sound(p, 1.8F);
         BlackThunderSkill.rest(instance, 1, c.stepWaitSeconds * 20);
     }
@@ -218,13 +222,17 @@ public final class BlackCatAwakening {
         t.hurt(p.damageSources().indirectMagic(p, p), (float) c.fangDamage);
         NO_HEAL.put(t.getUUID(), p.level().getGameTime() + c.fangHealStopSeconds * 20L);
         Vec3 mid = t.getBoundingBox().getCenter(), side = p.getViewVector(1.0F).cross(new Vec3(0, 1, 0)).normalize().scale(0.6);
-        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), VfxShape.BLACK_THUNDER_FANG, p.getEyePosition(), mid, VIOLET, 18, (float) Math.max(0.8, Math.min(2, t.getBbHeight() / 1.8)));
+        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.BLACK_THUNDER_FANG.ordinal(), p.getEyePosition(), mid, VIOLET, Math.clamp(c.fangHealStopSeconds * 20L, 32, 600),
+                (float) Math.max(0.8, Math.min(2, t.getBbHeight() / 1.8)), t.getId(), p.getId()));                    // it stays on the foe, its marks as long as it cannot heal; the seed says who bites
         else VfxSpawn.send(p.serverLevel(), VfxShape.DARK_SLASH_DIMENSION, mid.add(side).add(0, 0.9, 0), mid.subtract(side).add(0, -0.9, 0), VIOLET, 10, 0.8F);
         sound(p, 0.8F);
         BlackThunderSkill.rest(instance, 2, c.fangWaitSeconds * 20);
     }
 
-    private static VfxShape look(VfxShape custom, VfxShape old) { return BlackCatConfig.get().awakeningCustomLook ? custom : old; }
+    /** A panther of black lightning jumps from there to that foe and goes with it. */
+    static void pounce(ServerPlayer p, Vec3 from, LivingEntity t, float power) {
+        VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.BLACK_THUNDER_ARC.ordinal(), from, t.getBoundingBox().getCenter(), VIOLET, 14, power, t.getId(), p.getRandom().nextLong()));
+    }
 
     /** Black arcs that follow the player (a power above 1.5 draws this shape black). */
     private static void arcs(ServerPlayer p) {

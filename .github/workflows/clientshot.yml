@@ -110,13 +110,18 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-held]"* ]]; then export CLIENTSHOT_SCENE=held; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-tower]"* ]]; then export CLIENTSHOT_SCENE=tower; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat]"* ]]; then export CLIENTSHOT_SCENE=blackcat; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-party]"* ]]; then export CLIENTSHOT_SCENE=party; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-film]"* ]]; then export CLIENTSHOT_SCENE=blackcatfilm; LIMIT=45m; fi      # the awakening tick by tick, joined into films below
           LIMIT=20m
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-fang]"* ]]; then export CLIENTSHOT_SCENE=blackcatfang; LIMIT=30m; fi      # the Black Thunder Fang, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-step]"* ]]; then export CLIENTSHOT_SCENE=blackcatstep; LIMIT=30m; fi      # the Blackbolt Step, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-pounce]"* ]]; then export CLIENTSHOT_SCENE=blackcatpounce; LIMIT=30m; fi      # the jumping lightning, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-ofafilm]"* ]]; then export CLIENTSHOT_SCENE=ofafilm; LIMIT=45m; fi    # One For All move by move, recorded frame by frame
           if [[ "$COMMIT_MESSAGE" == *"[shot-hchhfilm]"* ]]; then export CLIENTSHOT_SCENE=hchhfilm; LIMIT=45m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-looks]"* ]]; then export CLIENTSHOT_SCENE=looks; LIMIT=45m; fi      # 16 looks and 52 move effects: more pictures, more time
           if [[ "$COMMIT_MESSAGE" == *"[shot-relics]"* ]]; then export CLIENTSHOT_SCENE=relics; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-crossbows]"* ]]; then export CLIENTSHOT_SCENE=crossbows; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-djinnarms]"* ]]; then export CLIENTSHOT_SCENE=djinnarms; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-cattail]"* ]]; then export CLIENTSHOT_SCENE=cattail; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-grimoires]"* ]]; then export CLIENTSHOT_SCENE=grimoires; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-forge]"* ]]; then export CLIENTSHOT_SCENE=forge; fi

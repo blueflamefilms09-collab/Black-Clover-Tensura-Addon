@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.vfx.client.flow;
 
+import com.newuniverse.nusmp.vfx.ElementFlow;
+import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 import org.junit.jupiter.api.Test;
 
@@ -23,8 +25,30 @@ class FlowSpellsTest {
             case ACCEL, ACCEL_LEFT, ACCEL_RIGHT -> new float[][]{{40, 1, 0}, {220, 1, 0}, {10, 1, 0}};
             case CHAINS -> new float[][]{{80, 1, 0}, {20, 0.8f, 0}, {160, 2.4f, 1}, {60, 2.4f, 0}, {100, 4.4f, 0}};
             case TRINITY -> new float[][]{{40, 1.13f, 0}, {40, 4, 0}};
+            case SEAL_STAR -> new float[][]{{40, 1.13f, 0}, {40, 1, 0}, {40, 4, 0}};
+            case SEAL_WARD -> new float[][]{{160, 2.4f, 0}, {40, 2.4f, 0}};
+            case SEAL_ORB, SEAL_BOX -> new float[][]{{100, 1, 0}, {20, 0.8f, 0}, {60, 4.4f, 0}};
             default -> new float[][]{{60, 1, 0}};
         };
+    }
+
+    /** The four colours of Sealing Magic: known again from the colour that is sent, the same shape in each, blue seals without a trace of gold and back to gold after them. */
+    @Test
+    void everySealComesInFourColours() {
+        MagicMesh m = new MagicMesh();
+        for (FlowSpells s : new FlowSpells[]{FlowSpells.CHAINS, FlowSpells.SEAL_STAR, FlowSpells.SEAL_WARD, FlowSpells.SEAL_ORB, FlowSpells.SEAL_BOX}) {
+            int[] faces = new int[4], sums = new int[4];
+            for (var tint : com.newuniverse.nusmp.seal.SealTint.values()) {
+                int k = tint.ordinal();
+                assertEquals(k, com.newuniverse.nusmp.seal.SealTint.of(tint.argb()));
+                m.begin(4.6f, 2.6f, 5.6f, 0.77f, 0, -0.63f, 0, 1, 0, 1, 1);
+                s.draw(m, 15, s == FlowSpells.SEAL_STAR ? 40 : 100, s == FlowSpells.SEAL_WARD ? 2.4f : 1, 0, k);
+                faces[k] = m.quads(); sums[k] = java.util.Arrays.hashCode(java.util.Arrays.copyOf(m.col, m.quads() * 4));
+                if (k == 1) for (int i = 0; i < m.quads() * 4; i++) assertTrue((m.col[i] & 255) + 24 >= (m.col[i] >> 16 & 255), s + ": gold in a blue seal, " + Integer.toHexString(m.col[i]));
+            }
+            for (int k = 1; k < 4; k++) { assertEquals(faces[0], faces[k], s + " in colour " + k); for (int j = 0; j < k; j++) assertTrue(sums[j] != sums[k], s + ": colours " + j + " and " + k + " are the same"); }
+        }
+        assertEquals(-1, com.newuniverse.nusmp.seal.SealTint.of(0xFFB0BEC5));
     }
 
     private static int most(FlowSpells s, float detail) {
@@ -96,7 +120,9 @@ class FlowSpellsTest {
     @Test
     void aWholeMagicKeepsToItsOwnColours() {
         int[] books = {0xFFC0C8E0, 0xFF5B3A8A, 0xFFFFE14A, 0xFFC8E8FF, 0xFFA0E0FF, 0xFFBCA8FF, 0xFF72D9CC, 0xFF6C7899, 0xFFFFB4E8, 0xFF70C8F0, 0xFF7AF0D8, 0xFFFF9B58, 0xFF8A593D, 0xFFC7B9A6, 0xFF6E4946, 0xFF63BDB5, 0xFF9BA8B9, 0xFF7A3CC8, 0xFF48FF7A, 0xFFB088FF, 0xFFB01020, 0xFF9FE8FF, 0xFF40E0A0, 0xFF8AFF4A, 0xFFA0D8FF, 0xFFFF9A4A, 0xFF3A7BFF};
-        for (int id = 0; id < FlowTrios.COUNT; id++) {
+        assertEquals(FlowTrios.ELEMENTS, books.length);
+        for (int id = FlowTrios.ELEMENTS * 3; id < FlowTrios.COUNT; id++) assertTrue(FlowTrios.takes(id, 0xFFD94A8C, false), "a shape of its own comes in the colour of any book: " + id);
+        for (int id = 0; id < FlowTrios.ELEMENTS * 3; id++) {
             assertTrue(FlowTrios.takes(id, 0, false) && FlowTrios.takes(id, books[id / 3], false), "its book: " + id);
             assertEquals(id % 3 != FlowTrios.CAST || FlowTrios.puff(id), FlowTrios.takes(id, 0, true), "worn: " + id);
             assertTrue(!FlowTrios.takes(id, 0xFFD94A8C, false), "a pink chain keeps its look: " + id);
@@ -106,6 +132,33 @@ class FlowSpellsTest {
         assertEquals(FlowTrios.WORN, FlowTrios.kind(41, 0xFFC7B9A6, 77, true));
         assertEquals(FlowTrios.WORN, FlowTrios.kind(50, 0xFF9BA8B9, 77, true));
         assertEquals(FlowTrios.COUNT, java.util.Arrays.stream(com.newuniverse.nusmp.vfx.VfxShape.values()).mapToInt(FlowTrios::of).filter(i -> i >= 0).distinct().count());
+    }
+
+    /** Sand, Mist, Magma, Explosion and Storm: which picture a page gets, and the older one kept in the seed. */
+    @Test
+    void fiveElementsPickTheirPicture() {
+        for (String magic : new String[]{"SAND", "MIST", "MAGMA", "EXPLOSION", "STORM"}) {
+            for (int part = 0; part < 3; part++) {
+                VfxShape own = ElementFlow.of(magic, part);
+                assertEquals(magic + "_FX" + (part + 1), own.name());
+                assertEquals(part, ElementFlow.part(magic, own, part > 0, false));
+                assertEquals(part == ElementFlow.AREA, com.newuniverse.nusmp.vfx.SolidSpells.stands(own));
+                assertEquals(VfxShape.FIRE_PILLAR, ElementFlow.before(own, ElementFlow.seed(VfxShape.FIRE_PILLAR, 20)));
+                assertTrue(FlowTrios.of(ElementFlow.before(own, 77)) < 0 && ElementFlow.every(77) == 0, "a seed that says nothing: " + own);
+            }
+            assertEquals(ElementFlow.ATTACK, ElementFlow.part(magic, VfxShape.FLAME_TRAIL, false, false));
+            assertEquals(-1, ElementFlow.part(magic, VfxShape.MAGIC_CIRCLE, true, true));
+            assertEquals(-1, ElementFlow.part(magic, VfxShape.STORM_BOLT, false, false));
+        }
+        assertEquals(20, ElementFlow.every(ElementFlow.seed(VfxShape.WIND_RING, 20)));
+        assertEquals(ElementFlow.AREA, ElementFlow.part("SAND", VfxShape.SAND_MAGIC, true, true), "Dust Veil");
+        assertEquals(ElementFlow.IMPACT, ElementFlow.part("SAND", VfxShape.EARTH_SPIKES, true, false), "Desert Coffin");
+        assertEquals(ElementFlow.AREA, ElementFlow.part("SAND", VfxShape.EARTH_SPIKES, false, false), "Sand Wall");
+        assertEquals(ElementFlow.AREA, ElementFlow.part("MIST", VfxShape.MIRROR_PANE, false, false), "Mist Doubles");
+        assertEquals(ElementFlow.IMPACT, ElementFlow.part("MAGMA", VfxShape.EARTH_SPIKES, false, true), "Eruption");
+        assertEquals(ElementFlow.IMPACT, ElementFlow.part("STORM", VfxShape.STORM_CLOUD, true, false), "Storm Maelstrom");
+        assertNull(ElementFlow.of("FLAME", 0));
+        assertEquals(-1, ElementFlow.part("FLAME", VfxShape.FLAME_TRAIL, false, false), "Flame keeps its look");
     }
 
     /** A chain that holds somebody for eight seconds flies at once and is still there at the end. */
@@ -142,7 +195,45 @@ class FlowSpellsTest {
         for (String l : new String[]{"TimeMagicLayer", "ArcaneSpellLayer", "BornMagicLayer", "ChainLayer", "DarkFxLayer", "LightningFxLayer", "MercuryLayer", "CrystalLayer",
                 "MemoryFxLayer", "SoulFxLayer", "SoulCorpseFxLayer", "SongFxLayer", "SoundFxLayer", "TransmutationLayer", "ModificationLayer", "MudLayer", "NailLayer", "ShakudoLayer",
                 "ScaleLayer", "SpikeLayer", "GravityLayer", "SlashRipFxLayer", "SpatialFxLayer",
-                "BloodLayer", "AirLayer", "BlackOilLayer", "BriarLayer", "BubbleLayer", "CopperLayer", "PaintingLayer"}) assertTrue(Files.readString(Path.of(layers + l + ".java")).contains("if (FlowDraw.render(inst, ctx, buf)) return;"), l + " asks visual.flowingMagic first and keeps its older look");
+                "BloodLayer", "AirLayer", "BlackOilLayer", "BriarLayer", "BubbleLayer", "CopperLayer", "PaintingLayer", "ElementFlowLayer"}) assertTrue(Files.readString(Path.of(layers + l + ".java")).contains("if (FlowDraw.render(inst, ctx, buf)) return;"), l + " asks visual.flowingMagic first and keeps its older look");
         assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/grimoire/GrimoireRevampConfig.java")).contains("define(\"flowingMagic\", true)"));
+    }
+
+    /** The second layer of a skin stands a quarter pixel off the limb (2.25 / 16 from its middle, 0.25 / 16 under the shoe): gloves and boots lie outside it on every side, and the sole under it. */
+    @Test
+    void noClothShowsThroughGlovesAndBoots() {
+        for (MagicWear w : new MagicWear[]{MagicWear.GLOVE, MagicWear.BOOT}) {
+            w.read();
+            for (int side = 0; side < 4; side++) for (float y = 0.03f; y < 0.42f; y += 0.013f) for (float a = -0.135f; a <= 0.136f; a += 0.03f)
+                assertTrue(out(w, side % 2 * 2, 1, side < 2 ? 1 : -1, a, y) > 0.1407f, (w == MagicWear.BOOT ? "boot" : "glove") + " side " + side + " at " + a + ", " + y + ": " + out(w, side % 2 * 2, 1, side < 2 ? 1 : -1, a, y));
+        }
+        for (float x = -0.13f; x <= 0.13f; x += 0.02f) for (float z = -0.13f; z <= 0.13f; z += 0.02f) assertTrue(out(MagicWear.BOOT, 1, 2, -1, x, z) > 0.0157f, "sole at " + x + ", " + z + ": " + out(MagicWear.BOOT, 1, 2, -1, x, z));
+    }
+
+    /** How far out along {@code sign * axis} the outermost face over the point (a, b) lies; b runs along axis {@code up}, a along the one left. */
+    private static float out(MagicWear w, int axis, int up, int sign, float a, float b) {
+        int across = 3 - axis - up; float far = -9;
+        for (int i = 0; i < w.kind.length; i++) for (int h = 0; h < 2 && w.kind[i] == 'L'; h++) {
+            int p = i * 12, q = p + 3 + h * 3, r = q + 3;
+            float ax = w.at[p + across], ay = w.at[p + up], bx = w.at[q + across] - ax, by = w.at[q + up] - ay, cx = w.at[r + across] - ax, cy = w.at[r + up] - ay, d = bx * cy - by * cx;
+            if (Math.abs(d) < 1e-9f) continue;
+            float u = ((a - ax) * cy - (b - ay) * cx) / d, v = (bx * (b - ay) - by * (a - ax)) / d;
+            if (u >= -1e-3f && v >= -1e-3f && u + v <= 1.001f) far = Math.max(far, sign * (w.at[p + axis] * (1 - u - v) + w.at[q + axis] * u + w.at[r + axis] * v));
+        }
+        return far;
+    }
+
+    /** A puff the eye stands in has no hard edge: it is not drawn at all; from two and a half of its sizes on it is all there. */
+    @Test void aPuffAroundTheEyeIsNotDrawn() {
+        com.newuniverse.nusmp.vfx.client.follower.MagicMesh m = new com.newuniverse.nusmp.vfx.client.follower.MagicMesh();
+        int[] faces = new int[2], most = new int[2];
+        for (int k = 0; k < 2; k++) {
+            m.begin(0, 0, k == 0 ? 2.3f : 5f, 1, 0, 0, 0, 1, 0, 1, 1);
+            FlowSoft.puff(m, 0, 0, 0, 2, 0xFF808080, 0xFFFFFFFF, 0.8f, 1, 0);
+            faces[k] = m.quads();
+            for (int i = 0; i < faces[k] * 4; i++) most[k] = Math.max(most[k], m.col[i] >>> 24);
+        }
+        assertEquals(0, faces[0]);
+        assertTrue(faces[1] > 0 && most[1] >= 200, faces[1] + " faces, " + most[1]);
     }
 }

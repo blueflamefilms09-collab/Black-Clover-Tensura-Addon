@@ -9668,5 +9668,7 @@
   "djinn.zepar_off": {"subtitle": "subtitles.anime_multiverse.djinn.zepar_off", "sounds": [{"name": "anime_multiverse:djinn/zepar_off", "attenuation_distance": 24}]},
   "djinn.zepar_charge": {"subtitle": "subtitles.anime_multiverse.djinn.zepar_charge", "sounds": [{"name": "anime_multiverse:djinn/zepar_charge", "attenuation_distance": 24}]},
   "djinn.zepar_strike": {"subtitle": "subtitles.anime_multiverse.djinn.zepar_strike", "sounds": [{"name": "anime_multiverse:djinn/zepar_strike", "attenuation_distance": 24}]},
-  "black_cat.awaken": {"subtitle": "subtitles.anime_multiverse.black_cat.awaken", "sounds": [{"name": "anime_multiverse:black_cat/awaken", "stream": true, "attenuation_distance": 32}]}
+  "black_cat.awaken": {"subtitle": "subtitles.anime_multiverse.black_cat.awaken", "sounds": [{"name": "anime_multiverse:black_cat/awaken", "stream": true, "attenuation_distance": 32}]},
+  "black_cat.fang": {"subtitle": "subtitles.anime_multiverse.black_cat.fang", "sounds": [{"name": "anime_multiverse:black_cat/fang", "attenuation_distance": 24}]},
+  "black_cat.step": {"subtitle": "subtitles.anime_multiverse.black_cat.step", "sounds": [{"name": "anime_multiverse:black_cat/step", "attenuation_distance": 24}]}
 }

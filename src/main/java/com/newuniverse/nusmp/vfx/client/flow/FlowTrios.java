@@ -14,10 +14,13 @@ public final class FlowTrios {
     private static final int CHAIN = 0, DARK = 1, LIGHTNING = 2, MERCURY = 3, CRYSTAL = 4, MEMORY = 5, SOUL = 6, SOUL_CORPSE = 7, SONG = 8, SOUND = 9, TRANSMUTATION = 10, MODIFICATION = 11, MUD = 12, NAIL = 13, SHAKUDO = 14,
             SCALE = 15, SPIKE = 16, GRAVITY = 17, SLASH = 18, SPATIAL = 19,
             BLOOD = 20, AIR = 21, BLACK_OIL = 22, BRIAR = 23, BUBBLE = 24, COPPER = 25, PAINTING = 26;
+    /** Sand, Mist, Magma, Explosion, Storm: shapes nobody else sends, so any colour is theirs. */
+    static final int ELEMENTS = 27, MAGMA = 29;
     private static final FlowTrio[] ALL = {new ChainFlow(), new DarkFlow(), new LightningFlow(), new MercuryFlow(), new CrystalFlow(),
             new MemoryFlow(), new SoulFlow(), new SoulCorpseFlow(), new SongFlow(), new SoundFlow(), new TransmutationFlow(TransmutationFlow.METAL), new ModificationFlow(), new MudFlow(), new NailFlow(), new ShakudoFlow(),
             new ScaleFlow(), new SpikeFlow(), new GravityFlow(), new SlashFlow(), new SpatialFlow(),
-            new BloodFlow(), new AirFlow(), new BlackOilFlow(), new BriarFlow(), new BubbleFlow(), new CopperFlow(), new PaintingFlow()};
+            new BloodFlow(), new AirFlow(), new BlackOilFlow(), new BriarFlow(), new BubbleFlow(), new CopperFlow(), new PaintingFlow(),
+            new SandFlow(), new MistFlow(), new MagmaFlow(), new ExplosionFlow(), new StormFlow()};
     private static final FlowTrio FLOWERS = new TransmutationFlow(TransmutationFlow.FLOWERS), SAND = new TransmutationFlow(TransmutationFlow.SAND);
     /** From here on (Memory ...) a worn impact is drawn at the size of a body. */
     static final int LATER = MEMORY * 3;
@@ -60,13 +63,13 @@ public final class FlowTrios {
             case BUBBLE_FX1 -> 72; case BUBBLE_FX2 -> 73; case BUBBLE_FX3 -> 74;
             case COPPER_FX1 -> 75; case COPPER_FX2 -> 76; case COPPER_FX3 -> 77;
             case PAINTING_FX1 -> 78; case PAINTING_FX2 -> 79; case PAINTING_FX3 -> 80;
-            default -> -1;
+            default -> { int e = s.ordinal() - VfxShape.SAND_FX1.ordinal(); yield e >= 0 && e < 15 ? ELEMENTS * 3 + e : -1; }
         };
     }
 
     static boolean takes(int id, int color, boolean worn) {
         if (worn && id % 3 == CAST && !puff(id)) return false;                                          // Gloom Cloak: something that flies, worn as a cloak
-        if (color == 0) return true;
+        if (color == 0 || id / 3 >= ELEMENTS) return true;
         for (int c : COLORS[id / 3]) if (c == (color & 0xFFFFFF)) return true;
         return false;
     }

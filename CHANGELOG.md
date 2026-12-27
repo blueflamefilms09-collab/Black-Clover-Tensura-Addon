@@ -1,5 +1,35 @@
 # Changelog
 
+## 7.66.0: living avatars, new Djinn weapons and armours, Cecile's own kit
+
+- **NEW:** avatars live by themselves like players. They have a mind, needs, a personality, a home, a job, potions, enchanting and trips to the Nether, and they can hold a grudge that ends in hunting their maker. Three advancements. Seven effects of their own.
+- **REPLACED:** a new avatar is born 2 to 4 blocks in front of its maker (`avatarBirthBlocksAway` = 1000 is the old way); the icons of Creator of Avatars and God of Avatars (the old ones stay under icon style CLASSIC).
+- **REPLACED (looks only):** all 36 player Djinn weapons and the 36 little Djinn summons, and the full sets of Amon, Focalor, Zagan and Zepar, modelled in Blender. Old looks: `vassalForms.classicKatanas`, `djinnLookClassic`, `djinnLook.djinnBlockyArmour`.
+- **NEW:** Cecile has moves of her own (4, 7 or 8 of them: five elemental bolts, Small, Great and Twin Meteor, Abyss), with rebuilt effects and two advancements. Old: server settings `cecileKit` and `partyMagic` = false.
+- **REPLACED:** the icons of Summoner, Summoner of Beginnings and the 30 party skills.
+- **REPLACED (looks only):** ten hammers and maces and the Buster Sword.
+- **REPLACED:** Spirit of Boreas is the anime's wind halberd (10 damage, slow, long reach, two hands). **NEW:** its old bow is a weapon of its own, Spirit of Euros. A bow called Spirit of Boreas in an old world becomes the halberd.
+- **NEW:** hold = or - to pull your open grimoire closer or push it away; open grimoires can be up to 1.5 times as big (`visual.grimoireOpenSize`).
+- **REPLACED (looks only):** the Black Cat's Blackbolt Step leaves a shadow cat behind and runs on burning paw prints, and her jumping lightning is a panther that leaps from foe to foe. The step has a sound of its own.
+- **KEPT:** every other damage, cost and wait.
+- **ADMIN:** `/avatarpath admin effect <player> <create|possess|project|swap|legion|converge|god>`, `stock|free|hurry|mind|hunt|peace|summon <player> <n>`, `bond|neglect|needs <player> <n> <value>`, `grudge <player> <n> <grudge>`, `weapon <player> <n> <weapon> <1-4>`; `/skilltest grant <player> <skill>` for Cecile; `/blackcat race <player> <rank>`.
+- **COST:** avatars as before at most 3 awake bodies a maker (setting), asleep while the maker is offline. A Blender Djinn set up close is at most about 5,850 faces, about half beyond 24 blocks or from the fifth wearer in a frame, none beyond 48 blocks. Blackbolt Step at most 2,338 faces for 26 ticks, one packet; Cecile's effects one packet a cast, at most 444 faces.
+- **NOT CHECKED:** several real players at once; how the new sounds are to the ear; Dogora's effects are still the old ones.
+
+## 7.65.0: the Black Thunder Fang and more flowing magic
+
+- **REPLACED (looks only):** the Black Thunder Fang is two jaws of black lightning that open over the foe, bite and rip, and leave marks for as long as the foe cannot heal. It has a sound of its own.
+- **REPLACED (looks only):** Sand, Mist, Magma, Explosion and Storm Magic are flowing 3D magic, each with an attack, an area and an impact of its own.
+- **REPLACED (looks only):** Sealing Magic closes things in: Trinity Seal is three boxes crushed to a point, the Sealing Barrier a chained orb, Seal an orb, Grand Seal and Forbidden Seal Art a clear box.
+- **REPLACED (looks only):** Slash Magic's blades sit on the arms, and Thunder God's Gloves are worn on the hands (modelled in Blender).
+- **NEW:** Thunder God's Boots are worn while the stored charge waits.
+- **NEW:** `/sealcolor` for every player: gold, blue, blue and gold or blue and silver for their own Sealing Magic. Everybody sees the caster's colour.
+- **FIXED:** the far clouds go dark with the sky during the Black Thunder Awakening.
+- **KEPT:** every damage, cost and wait. The client setting `visual.flowingMagic = false` brings all the older looks back. Bosses, weapons and other skills that borrow sand, mist, storm or seal shapes keep their look.
+- **ADMIN:** `/anime_multiverse vfx sand_fx1` .. `storm_fx3`, `slash_blades`, `thunder_gloves`, `thunder_boots`, `seal_star`, `seal_ward`, `seal_orb`, `seal_box`; `/anime_multiverse grimoire sealcolor <player> <color>`.
+- **COST:** no entities and nothing new per tick on the server. The Fang is one packet a bite and at most 2,600 faces; the five magics at most about 2,140 faces for the first effect of a frame and less for the next; a field is one packet instead of one per pulse.
+- **NOT CHECKED:** nobody has heard the Fang's sound, and several real players at once were not tested.
+
 ## 7.64.0: one giant dungeon
 
 The first step of the dungeon rework (`docs/owner/dungeon_rework_2_plan.md`).

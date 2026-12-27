@@ -94,6 +94,15 @@ public final class GrimoireCarry {
         return current < target ? Math.min(target, current + step) : Math.max(target, current - step);
     }
 
+    /** How close and how far a player can hold the open book in their own view, times the usual place. */
+    public static final float NEAREST = 0.6f, FURTHEST = 3f;
+
+    /** One tick of pushing the book away (way 1) or pulling it in (way -1): 3 % a tick, whole percents, inside the limits. */
+    public static float nudge(float distance, int way) {
+        int step = way * Math.max(1, Math.round(distance * 3f));
+        return Math.max(NEAREST, Math.min(FURTHEST, (Math.round(distance * 100) + step) / 100f));
+    }
+
     private static float clamp01(float v) { return v < 0f ? 0f : Math.min(v, 1f); }
 
     static float lerp(float a, float b, float t) { return a + (b - a) * t; }

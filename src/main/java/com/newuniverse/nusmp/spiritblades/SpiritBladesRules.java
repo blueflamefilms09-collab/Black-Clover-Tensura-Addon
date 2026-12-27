@@ -4,8 +4,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Why: the numbers and decisions of the two Wind Spirit blades (Spirit of Zephyr, Spirit of Boreas) in one pure class (no game class), so a test can pin every cap. The blades are creative-display
- * items with no special magic: the sword is a netherite-level sword whose hits throw a few leaf-green sparkles, the bow is a vanilla bow whose arrows leave a short glowing trail. Both effects are
+ * Why: the numbers and decisions of the three Wind Spirit weapons (Spirit of Zephyr, Spirit of Boreas, Spirit of Euros) in one pure class (no game class), so a test can pin every cap. The blades are creative-display
+ * items with no special magic: the sword is a netherite-level sword and the halberd a slow, heavy one; their hits throw a few leaf-green sparkles, the bow is a vanilla bow whose arrows leave a short glowing trail. Both effects are
  * drawn from the server with ordinary particle packets that only reach players near the spot, and both are capped here: bursts per tick over the whole server, one burst per attacker every few
  * ticks, particles per burst, arrows trailed per owner and over the server, how long and how often an arrow is trailed. Nothing here allocates per tick beyond the particle call itself.
  */
@@ -15,6 +15,8 @@ public final class SpiritBladesRules {
     // ---------------------------------------------------------------- the sword
     /** The sword's numbers: the base damage added to netherite's (3 + 4 = 7, a netherite sword's) and the attack speed modifier (-2.4 = 1.6 swings a second, a netherite sword's). */
     public static final float SWORD_BASE_DAMAGE = 3.0f, SWORD_SPEED = -2.4f;
+    /** The halberd's numbers (the owner's): 5 + netherite's 4 + the hand's 1 = 10 damage, and -3.0 = 1.0 swing a second. */
+    public static final float HALBERD_BASE_DAMAGE = 5.0f, HALBERD_SPEED = -3.0f;
     /** Sparkles in one hit burst, bursts per server tick (all attackers together) and the least ticks between two bursts of one attacker. */
     public static final int HIT_PARTICLES = 6, HIT_BURSTS_PER_TICK = 4, HIT_GAP_TICKS = 4;
 

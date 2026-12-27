@@ -28,6 +28,8 @@ public final class VuMesh {
     public static final int FLOATS = 8;                                                   // x y z u v nx ny nz per vertex
 
     public float ox, oy, angle, scale = 1f, ymin;
+    /** `fpgrip x y z`: the point held in first person (GripState.firstPerson); null = the grip. */
+    public float[] fpGrip;
     public int glowRgb = 0xFFFFFF;
     public float glowSpeed = 0.14f, glowMin = 0.45f, glowMax = 1f;
     public String skin = "", lod = "";
@@ -87,6 +89,7 @@ public final class VuMesh {
                     m.glowMin = Float.parseFloat(v[3]);
                     m.glowMax = Float.parseFloat(v[4]);
                 }
+                case "fpgrip" -> m.fpGrip = new float[]{Float.parseFloat(v[1]), Float.parseFloat(v[2]), Float.parseFloat(v[3])};
                 case "skin" -> m.skin = v[1];
                 case "lod" -> m.lod = v[1];
                 case "fl" -> m.flares.add(new Flare(Float.parseFloat(v[1]), Float.parseFloat(v[2]), Float.parseFloat(v[3]), Float.parseFloat(v[4]), Integer.parseInt(v[5], 16),

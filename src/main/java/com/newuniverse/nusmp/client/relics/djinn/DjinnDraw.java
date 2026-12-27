@@ -22,6 +22,8 @@ final class DjinnDraw {
 
     private static final Vector3f POS = new Vector3f(), NRM = new Vector3f();
     static final int FULL = LightTexture.FULL_BRIGHT;
+    /** Draw the light version of the pieces (render thread only; {@link DjinnArmorLayer} sets it for one wearer and clears it). */
+    static boolean far;
 
     static void piece(PoseStack pose, MultiBufferSource buffers, Djinn d, DjinnMeshes.Piece piece, int light, float alpha, float glow) {
         piece(pose, buffers, d, piece, false, light, alpha, glow);
@@ -37,11 +39,11 @@ final class DjinnDraw {
         if (m.isEmpty()) return;
         if (alpha > 0.02f && m.body.length > 0) {
             RenderType type = alpha >= 0.98f ? RenderType.entityCutoutNoCull(DjinnMeshes.skin(d, m.kind)) : RenderType.entityTranslucent(DjinnMeshes.skin(d, m.kind));
-            emit(buffers.getBuffer(type), pose.last(), m.body, light, 255, 255, 255, (int) (255 * Math.min(1f, alpha)));
+            emit(buffers.getBuffer(type), pose.last(), m.body, far ? m.bodyFar : m.body.length, light, 255, 255, 255, (int) (255 * Math.min(1f, alpha)));
         }
         if (glow > 0.02f && alpha > 0.02f && m.glow.length > 0) {
             int v = (int) (255 * Math.min(1f, glow * alpha));
-            emit(buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(DjinnMeshes.glowSkin(d, m.kind))), pose.last(), m.glow, FULL, v, v, v, 255);
+            emit(buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(DjinnMeshes.glowSkin(d, m.kind))), pose.last(), m.glow, far ? m.glowFar : m.glow.length, FULL, v, v, v, 255);
         }
     }
 
@@ -54,22 +56,22 @@ final class DjinnDraw {
         DjinnMeshes.Data m = DjinnMeshes.get(d, piece, dark);
         if (m.glow.length == 0) return;
         int r = (int) (((rgb >> 16) & 255) * strength), g = (int) (((rgb >> 8) & 255) * strength), b = (int) ((rgb & 255) * strength);
-        emit(buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(DjinnMeshes.glowSkin(d, m.kind))), pose.last(), m.glow, FULL, Math.min(255, r), Math.min(255, g), Math.min(255, b), 255);
+        emit(buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(DjinnMeshes.glowSkin(d, m.kind))), pose.last(), m.glow, far ? m.glowFar : m.glow.length, FULL, Math.min(255, r), Math.min(255, g), Math.min(255, b), 255);
     }
 
     private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
 
     /** The piece's plates once more in plain light: the heat it arrives and leaves with. */
     static void heat(PoseStack pose, MultiBufferSource buffers, Djinn d, DjinnMeshes.Piece piece, float k, int rgb) {
-        float[] q = DjinnMeshes.get(d, piece, false).body;
-        if (q.length == 0) return;
-        emit(buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(WHITE)), pose.last(), q, FULL, (int) ((rgb >> 16 & 255) * k), (int) ((rgb >> 8 & 255) * k), (int) ((rgb & 255) * k), 255);
+        DjinnMeshes.Data m = DjinnMeshes.get(d, piece, false);
+        if (m.body.length == 0) return;
+        emit(buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(WHITE)), pose.last(), m.body, far ? m.bodyFar : m.body.length, FULL, (int) ((rgb >> 16 & 255) * k), (int) ((rgb >> 8 & 255) * k), (int) ((rgb & 255) * k), 255);
     }
 
-    private static void emit(VertexConsumer vc, PoseStack.Pose last, float[] q, int light, int r, int g, int b, int a) {
+    private static void emit(VertexConsumer vc, PoseStack.Pose last, float[] q, int n, int light, int r, int g, int b, int a) {
         Matrix4f pm = last.pose();
         Matrix3f nm = last.normal();
-        for (int i = 0; i < q.length; i += 8) {
+        for (int i = 0; i < n; i += 8) {
             pm.transformPosition(q[i], q[i + 1], q[i + 2], POS);
             nm.transform(q[i + 5], q[i + 6], q[i + 7], NRM).normalize();
             vc.addVertex(POS.x, POS.y, POS.z).setColor(r, g, b, a).setUv(q[i + 3], q[i + 4]).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light)

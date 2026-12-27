@@ -727,6 +727,11 @@ add(SU + "dogora_peerless", SU + "krena_overlord", "No One Beside It", "\"One sw
     "minecraft:blaze_powder", ev("party.dogora.move", 1, "peerless_slash"), frame="goal", xp=80)
 add(SU + "dogora_kagutsuchi", SU + "krena_rider", "The Fire God's Axe", "\"It burns. Good.\" - Dogora. Wake Kagutsuchi.",
     "minecraft:fire_charge", ev("party.dogora.move", 1, "kagutsuchi"), frame="challenge", xp=150)
+# Cecile's own kit (docs/owner/summoner_pack/party/cecile.md). Event (server): party.cecile.move <move id>, fired by CecileSkill. Hung under Dogora's two, so the tab gets no new row.
+add(SU + "cecile_twin", SU + "dogora_peerless", "Two Stars Falling", "\"One was a warning.\" - Cecile. Call the Twin Meteor.",
+    "minecraft:fire_charge", ev("party.cecile.move", 1, "twin_meteor"), frame="goal", xp=80)
+add(SU + "cecile_abyss", SU + "dogora_kagutsuchi", "Into the Abyss", "\"Do not look down. I mean it, Allen.\" - Cecile. Open the Abyss.",
+    "minecraft:ender_eye", ev("party.cecile.move", 1, "abyss"), frame="challenge", xp=150)
 # Miren, the Cardless (lane MIREN, rule 24): same tab, hung under the last leaf so the tab stays within the 32-row limit (AdvancementLayoutTest). Events (server): miren.meet, miren.trial <1|2|3>, miren.duel, miren.skin.
 MI = "followers/miren_"
 add(MI + "meet", SU + "astrel", "Miren, the Cardless", "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",

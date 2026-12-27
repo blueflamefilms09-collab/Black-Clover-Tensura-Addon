@@ -95,6 +95,9 @@ public abstract class GrimoireBook extends Skill {
     /** The glow colour of this book's chant circle (a merged book blends its parents'). */
     public int colorNow() { return color; }
 
+    /** The colour this player's spells of the book are sent in (Sealing Magic: the one they picked). */
+    protected int colorFor(ServerPlayer p) { return color; }
+
     /** 1.27.0: changes whenever the book's family pages change (a merged book whose definition changed); fixed for every other book, so their page list is built once. */
     protected int pagesVersion() { return 0; }
 
@@ -572,7 +575,7 @@ public abstract class GrimoireBook extends Skill {
 
     // ---------------------------------------------------------------- VFX helpers
     public void vfx(ServerPlayer p, VfxShape shape, Vec3 from, Vec3 to, int ticks, float power) {
-        if (shape != null) vfx(p, shape, color, from, to, ticks, power);              // null = the spell brings its own picture (BriarArts.with)
+        if (shape != null) vfx(p, shape, colorFor(p), from, to, ticks, power);              // null = the spell brings its own picture (BriarArts.with)
     }
 
     /** The same in another colour than the book's. */
@@ -585,12 +588,12 @@ public abstract class GrimoireBook extends Skill {
 
     /** Spinning magic circle under the caster in this book's color (every cast). */
     public void castCircle(ServerPlayer p, float power) {
-        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.MAGIC_CIRCLE, p, p.position().add(0, 1, 0), color, 24, power);
+        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.MAGIC_CIRCLE, p, p.position().add(0, 1, 0), colorFor(p), 24, power);
     }
 
     /** Circle burst on impact. */
     public void impact(ServerPlayer p, Vec3 at, float power) {
-        VfxSpawn.send(p.serverLevel(), VfxShape.MAGIC_CIRCLE_EXPLOSION, at, at.add(0, 1, 0), color, 20, power);
+        VfxSpawn.send(p.serverLevel(), VfxShape.MAGIC_CIRCLE_EXPLOSION, at, at.add(0, 1, 0), colorFor(p), 20, power);
     }
 
     /** Element index for the spirit effects: 0 fire, 1 water, 2 wind, 3 earth. */

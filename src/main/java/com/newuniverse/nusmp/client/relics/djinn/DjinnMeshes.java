@@ -55,8 +55,16 @@ public final class DjinnMeshes {
     /** One piece's quads: {@code body} (lit) and {@code glow} (additive), each 32 floats a quad, and the set ({@link DjinnLook#BASE} ...) they came from (which skin they use). */
     public static final class Data {
         public final float[] body, glow;
+        /** How many floats of each a wearer far away is drawn with: all, or of a Blender piece the largest quads ({@link #FAR_SHARE} of its surface). */
+        public final int bodyFar, glowFar;
         public final int kind;
-        Data(float[] body, float[] glow, int kind) { this.body = body; this.glow = glow; this.kind = kind; }
+        Data(float[] body, float[] glow, int kind) {
+            this.body = body;
+            this.glow = glow;
+            this.kind = kind;
+            bodyFar = far(body, kind);
+            glowFar = far(glow, kind);
+        }
         static final Data EMPTY = new Data(new float[0], new float[0], DjinnLook.BASE);
         public boolean isEmpty() { return body.length == 0 && glow.length == 0; }
     }
@@ -143,11 +151,15 @@ public final class DjinnMeshes {
         EXISTS.clear();
     }
 
+    private static final int[] REMADE = {DjinnLook.BLENDER, DjinnLook.NEW}, BLOCKY = {DjinnLook.NEW};
+
     /** The set a Djinn is drawn from: the first of {@link DjinnLook#chain} whose marker piece exists ({@link DjinnLook#BASE} if none does). */
     public static int setOf(Djinn d, boolean dark) {
         int i = dark ? 1 : 0, cached = SET[i][d.ordinal()];
         if (cached >= 0) return cached;
-        if (!dark && !DjinnLookConfig.classic() && exists("djinn/" + DjinnLook.dir(d.id(), DjinnLook.NEW) + "/" + DjinnLook.MARKER_PIECE + ".txt")) return SET[i][d.ordinal()] = DjinnLook.NEW;
+        if (!dark && !DjinnLookConfig.classic())
+            for (int kind : DjinnLookConfig.blockyArmour() ? BLOCKY : REMADE)
+                if (exists("djinn/" + DjinnLook.dir(d.id(), kind) + "/" + DjinnLook.MARKER_PIECE + ".txt")) return SET[i][d.ordinal()] = kind;
         boolean bone = d == Djinn.BELIAL && com.newuniverse.nusmp.relics.djinn.BelialCanon.on();   // 4.24.1: the white bone dragon, only while the canon Belial is on
         int found = DjinnLook.pickSet(dark, bone, kind -> exists("djinn/" + DjinnLook.dir(d.id(), kind) + "/" + DjinnLook.MARKER_PIECE + ".txt"));
         return SET[i][d.ordinal()] = found;
@@ -160,7 +172,7 @@ public final class DjinnMeshes {
         Data cached = row[p.ordinal()];
         if (cached != null) return cached;
         int kind = setOf(d, dark);
-        if (kind == DjinnLook.NEW && p == Piece.WEAPON) kind = DjinnLook.UNIQUE;               // the remade armour keeps the Djinn's own weapon
+        if (DjinnLook.remade(kind) && p == Piece.WEAPON) kind = DjinnLook.UNIQUE;               // the remade armour keeps the Djinn's own weapon
         Data data = load(DjinnLook.dir(d.id(), kind) + "/" + p.file(), kind);
         row[p.ordinal()] = data;
         return data;
@@ -170,29 +182,54 @@ public final class DjinnMeshes {
         try {
             Optional<Resource> res = Minecraft.getInstance().getResourceManager().getResource(rl("djinn/" + key + ".txt"));
             if (res.isEmpty()) return Data.EMPTY;
-            List<float[]> body = new ArrayList<>(), glow = new ArrayList<>();
-            try (BufferedReader in = MeshText.reader(res.get())) {
-                String line;
-                while ((line = in.readLine()) != null) {
-                    if (!line.startsWith("qn ")) continue;
-                    String[] v = line.trim().split("\\s+");
-                    int layer = Integer.parseInt(v[1]);
-                    float[] q = new float[32];
-                    for (int k = 0; k < 4; k++) {
-                        int o = 2 + k * 8, w = k * 8;
-                        for (int j = 0; j < 8; j++) q[w + j] = Float.parseFloat(v[o + j]);
-                        q[w + 3] /= 128f;
-                        q[w + 4] /= 128f;
-                    }
-                    if (layer == 0) body.add(q);
-                    else if (layer == 2) glow.add(q);
-                }
-            }
-            return new Data(flatten(body), flatten(glow), kind);
+            try (BufferedReader in = MeshText.reader(res.get())) { return parse(in, kind); }
         } catch (Exception ex) {
             if (WARNED.put(key, Boolean.TRUE) == null) LogUtils.getLogger().error("[anime_multiverse] Djinn armour piece {} failed to load; it is not drawn", key, ex);
             return Data.EMPTY;
         }
+    }
+
+    static Data parse(BufferedReader in, int kind) throws java.io.IOException {
+        List<float[]> body = new ArrayList<>(), glow = new ArrayList<>();
+        String line;
+        while ((line = in.readLine()) != null) {
+            if (!line.startsWith("qn ")) continue;
+            String[] v = line.trim().split("\\s+");
+            int layer = Integer.parseInt(v[1]);
+            float[] q = new float[32];
+            for (int k = 0; k < 4; k++) {
+                int o = 2 + k * 8, w = k * 8;
+                for (int j = 0; j < 8; j++) q[w + j] = Float.parseFloat(v[o + j]);
+                q[w + 3] /= 128f;
+                q[w + 4] /= 128f;
+            }
+            if (layer == 0) body.add(q);
+            else if (layer == 2) glow.add(q);
+        }
+        if (kind == DjinnLook.BLENDER) {                                          // the largest first, so that far away the front part of the array is enough
+            java.util.Comparator<float[]> bySize = java.util.Comparator.comparingDouble(q -> -area(q, 0));
+            body.sort(bySize);
+            glow.sort(bySize);
+        }
+        return new Data(flatten(body), flatten(glow), kind);
+    }
+
+    static final float FAR_SHARE = 0.85f;
+
+    private static int far(float[] quads, int kind) {
+        if (kind != DjinnLook.BLENDER) return quads.length;
+        double all = 0, sum = 0;
+        for (int i = 0; i < quads.length; i += 32) all += area(quads, i);
+        int n = 0;
+        while (n < quads.length && sum < all * FAR_SHARE) { sum += area(quads, n); n += 32; }
+        return n;
+    }
+
+    /** The surface of the quad at {@code i}: half the cross product of its diagonals. */
+    private static double area(float[] q, int i) {
+        double ax = q[i + 16] - q[i], ay = q[i + 17] - q[i + 1], az = q[i + 18] - q[i + 2], bx = q[i + 24] - q[i + 8], by = q[i + 25] - q[i + 9], bz = q[i + 26] - q[i + 10];
+        double x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx;
+        return Math.sqrt(x * x + y * y + z * z) / 2;
     }
 
     private static float[] flatten(List<float[]> quads) {

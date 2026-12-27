@@ -162,4 +162,14 @@ class GrimoireCarryTest {
         assertEquals(GrimoireCarry.HIP, GrimoireCarry.trip(true, 0f, GrimoireCarry.HIP, GrimoireCarry.READ));
         assertEquals(GrimoireCarry.READ.up(), GrimoireCarry.trip(true, GrimoireCarry.TRAVEL_TICKS, GrimoireCarry.HIP, GrimoireCarry.READ).up(), 1e-4);
     }
+
+    @Test
+    void theKeysMoveTheOpenBookInsideTheirLimitsAndNeverStick() {
+        assertTrue(GrimoireCarry.nudge(1f, 1) > 1f && GrimoireCarry.nudge(1f, -1) < 1f);
+        float d = GrimoireCarry.NEAREST;
+        for (int i = 0; i < 60; i++) d = GrimoireCarry.nudge(d, 1);
+        assertEquals(GrimoireCarry.FURTHEST, d, "all the way out within three seconds");
+        for (int i = 0; i < 60; i++) d = GrimoireCarry.nudge(d, -1);
+        assertEquals(GrimoireCarry.NEAREST, d, "and all the way back in");
+    }
 }
