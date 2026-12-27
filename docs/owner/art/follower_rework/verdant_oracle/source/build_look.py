@@ -27,9 +27,9 @@ def skin():
         for y in range(5): s.px("head", "front", x, y, ("h", 3 - (y > 3)), over=True)
     # calm, half-lidded eyes: brow, a gilded lid, a long dark lash, under it white and a leaf-green iris
     for a, b in ((1, 2), (6, 5)):
-        F(a, 2, ("h", 3)); F(b, 2, ("h", 3)); F(a, 3, "#e0b56e"); F(b, 3, "#e0b56e"); F(a, 4, "#3a2414"); F(b, 4, "#5e3a20"); F(a, 5, "#fffbe8"); F(b, 5, "#5fb83a")
+        F(a, 2, ("h", 3)); F(b, 2, ("h", 3)); F(a, 3, "#e0b56e"); F(b, 3, "#e0b56e"); F(a, 4, "#3a2414"); F(b, 4, "#85522f"); F(a, 5, "#fffbe8"); F(b, 5, "#5fb83a")
     F(0, 5, "#3a2414"); F(7, 5, "#3a2414"); F(1, 6, ("s", 4)); F(6, 6, ("s", 4))       # the light freckles of the card
-    F(3, 6, "#94523a"); F(4, 6, "#94523a"); F(3, 2, ("s", 4)); F(4, 2, ("s", 4))
+    F(3, 6, "#b0604a"); F(4, 6, "#b0604a"); F(3, 2, ("s", 4)); F(4, 2, ("s", 4))
     # gown: dark green bodice with gold vine lines, high collar; the shoulders stay free, chest and belly are covered
     E = "eeee|eeeeeeee|eeee|eeeeeeee"; s.strip("body", ["eeee|eeesseee|eeee|eeeeeeee"] + [E] * 11, seed=11, folds=.18); s.cap("body", "top", ["ssssssss"] * 4); s.cap("body", "bottom", ["eeeeeeee"] * 4)
     N = "....|........|....|........"
@@ -71,7 +71,8 @@ def vine(flower=False, up="456"):
     d, m, t = up; P = [f"..3..", f".{m}3{m}.", f"{t}{m}3{m}{t}", f"{t}{d}A{d}{t}"]
     def fn(w, h, dd):
         R = [P[y % 4] for y in range(h - 3)] + [f".{m}3{m}.", f".{t}{m}..", f"..{t}.."]
-        if flower: R[5:8] = ["..W..", ".WoW.", "..W.."]
+        if flower:
+            for y in flower: R[y:y + 3] = [".WVW.", "WVoVW", ".WVW."]                    # two white flowers on the twig
         return sheet(R, dd)
     return fn
 def bark(w, h, d): return hp.four(lambda q, b: [("CBA" if q > 2 else "CB" if q > 1 else "C" if y % 3 else "B")[:q] if y < b - 1 else "C" * q for y in range(b)], w, h, d, "C")
@@ -102,14 +103,14 @@ def parts():
         # the crown of the head, combed to both sides from the parting
         for z, t in ((-2.3, MD), (2.0, DK)): a.strap(H, (s * -.3, 35.0, z), (s * 5.4, 31.6, z * 1.1), 4, 1, lock(t, 0, f, 1), (s * .5, 1, 0), seed=3)
         # hair at the back of the head, on the head; from the shoulders down it hangs on the body
-        for (p, q, m, e), w, t in ((((1.8, 32.4, 3.9), (1.8, 23.2, 5.2), (1.9, 12.4, 6.7), (2.1, .8, 9.2)), 4, (DK, MD, LT)), (((4.6, 31.6, 3.0), (5.2, 23.2, 4.7), (6.0, 12.6, 6.2), (7.2, 1.6, 8.8)), 4, (MD, MD, LT))):
+        for (p, q, m, e), w, t in ((((1.6, 32.4, 4.3), (1.8, 23.2, 6.6), (2.2, 12.4, 8.8), (3.4, 1.8, 11.2)), 4, (DK, MD, LT)), (((2.6, 31.6, 3.2), (2.7, 23.2, 4.6), (2.9, 12.6, 5.8), (3.3, 1.6, 7.2)), 6, (DK, DK, DK))):
             c = lambda v: (s * v[0], *v[1:]); n = (s * (w > 9), 0, 1); a.strap(H, c(p), c(q), w, 1, lock(t[0], 0, f, 1), (s * .2, 0, 1), seed=5); a.strap("sway_fall", c(q), c(m), w, 1, lock(t[1], 0, f), (s * .2, .1, 1), seed=6); a.strap("sway_fall_end", c(m), c(e), w, 1, lock(t[2], 4, f), (s * .2, .1, 1), seed=7)
         for (p, q, m, e), w, t in ((((4.9, 31.4, .8), (7.0, 24.0, 2.8), (9.0, 13.4, 4.6), (10.8, 3.0, 7.0)), 4, (DK, MD, LT)), (((4.9, 32.0, 1.6), (8.4, 25.0, 3.4), (12.2, 15.6, 5.0), (14.4, 5.0, 7.0)), 4, (MD, LT, TIP))):
             c = lambda v: (s * v[0], *v[1:]); n = (s * .7, .2, -1); a.strap(H, c(p), c(q), w, 1, lock(t[0], 0, f, 1), n, seed=8); a.strap("sway_side_" + r, c(q), c(m), w, 1, lock(t[1], 0, f), n, seed=9); a.strap(f"sway_side_{r}_end", c(m), c(e), w, 1, lock(t[2], 4, f), n, seed=10)
         a.strap("sway_locks", (s * 4.5, 31.4, -4.0), (s * 5.0, 22.6 + s * .6, -4.7), 2, 1, lock(LT, 3, f, 3), (s * .6, 0, -1), seed=11)
         # willow twigs that hang from the wreath, and two on the long hair behind
         a.strap("sway_vines_" + r, (s * 6.4, 31.0, -1.6), (s * 8.6, 18.4 - s, -3.0), 5, 0, vine(False, "456"), (s * .45, 0, -1), seed=12); a.strap("sway_vines_" + r, (s * 6.6, 31.6, 1.0), (s * 12.0, 20.6 + s, 1.4), 5, 0, vine(False, "567"), (s * .4, .3, -1), seed=13)
-        a.strap("sway_fall", (s * 3.9, 23.6, 6.2), (s * 5.4, 11.4 + s, 7.8), 5, 0, vine(True, "567"), (s * .2, 0, 1), seed=14)
+        a.strap("sway_fall", (s * 4.8, 24.4, 6.4), (s * 7.6, 9.8 + 1.5 * s, 10.6), 5, 1, vine((2, 9) if s < 0 else (6,), "567"), (s * .2, 0, 1), seed=14)
         # small deer antlers
         a.strap(H, (s * 3.4, 32.0, .2), (s * 6.8, 34.6, .4), 2, 2, bark, (0, 0, -1), inflate=-.1, seed=15); a.strap(H, (s * 6.6, 34.0, .4), (s * 9.0, 39.6, .9), 1, 1, bark, (0, 0, -1), inflate=.2, seed=16)
         a.strap(H, (s * 5.4, 34.0, .2), (s * 5.0, 38.0, -.7), 1, 1, bark, (0, 0, -1), inflate=.05, seed=17); a.strap(H, (s * 7.6, 36.2, .6), (s * 11.2, 38.2, .2), 1, 1, bark, (0, 0, -1), inflate=.05, seed=18)

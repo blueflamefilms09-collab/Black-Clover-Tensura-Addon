@@ -19,7 +19,7 @@ def staff():
     deep = material("deep", ("5a3312", "7d4c18", "a96f22", "d2922c", "f2c24e"), edge=.8, grain=0)
     dark = material("dark", ("0c0e22", "141836", "1f2550", "2e3670", "4a549a"), edge=.7, grain=.35)
     wrap = material("wrap", ("131640", "1e2466", "2c3693", "3f4dbb", "f2c24e"), lambda P, n, d, s: np.where((np.floor(P[..., 1] + P[..., 0] + 60) % 6) < 1, 2.4, -.4), edge=0, grain=.4)
-    cloud = material("cloud", ("9a9ccb", "c3c6e6", "e4e7f7", "f8f9ff", "ffffff"), lambda P, n, d, s: np.full(d.shape, .7), grain=0, edge=.3, glow=.15)
+    cloud = material("cloud", ("9a9ccb", "c3c6e6", "e4e7f7", "f8f9ff", "ffffff"), lambda P, n, d, s: np.full(d.shape, .7), grain=0, edge=.3, glow=.45)
     light = material("light", ("8fc0ff", "cfe6ff", "ffffff"), glow=.7, edge=0, grain=0)
     # the eye: rings of one storm, a white-hot middle, a pale ring, blue, a navy rim; a few forks of lightning cross the blue
     def iris(c, r):

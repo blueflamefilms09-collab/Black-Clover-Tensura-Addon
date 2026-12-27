@@ -36,7 +36,7 @@ for i in range(6):
 k.lathe([(-3.4, .8), (-2.8, 2.4), (-1.8, 2.8), (-1.2, 2.0)], gold, "knot", 8)
 # the sprout: one clean stem in a soft bend, two big leaves, a small third one lower, a folded bud between them
 S = [(0, 9.4, 0), (.4, 11.2, .1), (.7, 13.0, .1), (.4, 14.6, 0)]; k.tube(S, lambda t: 1.35 - .35 * t, stem, "stem", 6)
-leaf((.4, 14.0, 0), (1, 0, .42), 36, 22, 11, -9, "leaf_big"); leaf((.3, 13.4, 0), (-1, 0, .46), 26, 20, 10, -8, "leaf_wide"); leaf((.7, 11.6, .5), (.45, 0, 1), 10, 9, 5.6, -8, "leaf_small", True, 0)
+leaf((.4, 14.0, 0), (1, 0, .42), 24, 17, 9.5, -9, "leaf_big"); leaf((.3, 13.4, 0), (-1, 0, .46), 14, 15.5, 8.5, -7, "leaf_wide"); leaf((.7, 11.6, .5), (.45, 0, 1), 10, 9, 5.6, -8, "leaf_small", True, 0)
 k.shard((.4, 17.0, 0), 1.3, 3.2, root, "bud", (0, 45, 0))
 # three roots of light that run down between the hands, each ends in a drop
 for x, z, L in ((.2, .6, 11.0), (-1.7, -.5, 7.2), (1.9, -.3, 5.8)):

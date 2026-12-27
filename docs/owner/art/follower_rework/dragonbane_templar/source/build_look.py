@@ -78,8 +78,8 @@ def sheet(rows, d, top=None): return {"front": rows, "back": [r[::-1] for r in r
 def lame(w, h, d, m="p", rim="g", top=None):
     """one band of plate: a gold rim below, a line of light above comes from the kit's shading"""
     f = lambda a: [m * a] * (h - 1) + [rim * a]; return six(f(w), f(d), w, d, top or m, "d")
-TILE = ("1231", "2112")                                                                       # small overlapping scales: a low zigzag, one light pixel on each
-def scales(x, y): r = y // 2; return TILE[y % 2][(x + 2 * (r % 2)) % 4]
+TILE = ("1331", "1221", "2002")                                                               # overlapping scales, four wide and three high: light middle, body, deep shadow under the point where the next row starts
+def scales(x, y): r = y // 3; return TILE[y % 3][(x + 2 * (r % 2)) % 4]
 def hide(rag=None, inner="1", hem=None):
     """dragon hide: scales outside (back face), dark lining inside; rag = how many pixels each column is torn off"""
     def fn(w, h, d):
@@ -112,18 +112,18 @@ def strand(tone="mid", cut=0, flip=False):
     return fn
 
 def sail():
-    """the torn wing fin of the helm, 14 x 14, root at the lower left: three gilded fingers from one wrist, dark green skin between them"""
+    """the torn wing fin of the helm, 9 x 9 (drawn on a 14 grid and scaled), root at the lower left: three gilded fingers from one wrist, dark green skin between them"""
     from PIL import ImageDraw
-    n, k = 14, 8; W = (3.0, .7); tips = [(13.6, 6.0), (11.0, 11.6), (6.2, 13.7)]; mid = [(9.6, 1.6), (8.8, 5.6), (5.6, 7.0)]; notch = [(10.4, 8.0), (7.6, 10.4), (3.4, 11.0)]
-    im = Image.new("L", (n * k, n * k)); ImageDraw.Draw(im).polygon([(x * k, y * k) for x, y in (W, mid[0], tips[0], notch[0], tips[1], notch[1], tips[2], notch[2], (.6, 13.6))], fill=255); m = np.asarray(im, float).reshape(n, k, n, k).mean((1, 3)) > 110
+    n, k, f = 9, 8, 9 / 14; sc = lambda P: [(x * f, y * f) for x, y in P]; W = (3.0, .7); tips = [(13.6, 6.0), (11.0, 11.6), (6.2, 13.7)]; mid = [(9.6, 1.6), (8.8, 5.6), (5.6, 7.0)]; notch = [(10.4, 8.0), (7.6, 10.4), (3.4, 11.0)]; W = (3 * f, .7 * f); tips, mid, notch = sc(tips), sc(mid), sc(notch)
+    im = Image.new("L", (n * k, n * k)); ImageDraw.Draw(im).polygon([(x * k, y * k) for x, y in (W, mid[0], tips[0], notch[0], tips[1], notch[1], tips[2], notch[2], (.6 * f, 13.6 * f))], fill=255); m = np.asarray(im, float).reshape(n, k, n, k).mean((1, 3)) > 110
     R = [["2" if m[y, x] else "." for x in range(n)] for y in range(n)]
     for y in range(n):
         for x in range(n):
-            if R[y][x] == "2": R[y][x] = "3" if y < 5 and x < 8 else "1" if (y + 1 < n and not m[y + 1, x]) else "2"
-    for x, y in ((7, 8), (8, 8), (8, 7), (4, 10), (10, 5)): R[y][x] = "."                                                                   # old holes
+            if R[y][x] == "2": R[y][x] = "3" if y < 3 and x < 5 else "1" if (y + 1 < n and not m[y + 1, x]) else "2"
+    for x, y in ((5, 5),): R[y][x] = "."                                                                   # old holes
     for t, c in zip(tips, mid):
         for u in np.linspace(0, 1, 60):
-            x, y = ((1 - u) ** 2 * a + 2 * u * (1 - u) * b + u * u * e for a, b, e in zip(W, c, t)); R[min(n - 1, int(y))][min(n - 1, int(x))] = "y" if u > .85 else "b" if t is tips[0] else "t"
+            x, y = ((1 - u) ** 2 * a + 2 * u * (1 - u) * b + u * u * e for a, b, e in zip(W, c, t)); R[min(n - 1, int(y))][min(n - 1, int(x))] = "y" if u > .85 else "b" if t is tips[0] else "4"
     return ["".join(r) for r in R]
 
 def parts():
@@ -140,8 +140,8 @@ def parts():
     S = sail()
     for s, b in ((-1, "sway_sail_r"), (1, "sway_sail_l")):
         u = np.array((s * .86, -.30, .40)); u /= np.linalg.norm(u); v = np.array((s * .50, 1, .22)); v -= u * (u @ v); v /= np.linalg.norm(v); root = np.array((s * 4.7, 29.8, .8)); nrm = np.cross(u, v) * s; nrm = nrm if nrm[2] < 0 else -nrm
-        lo = root + u * 6.6; hi = lo + v * 13.4; wrist = hi + u * (3 - 7)
-        a.strap(b, hi, lo, 14, 1, lambda w, h, d, s=s: sheet([r if s > 0 else r[::-1] for r in (S + ["." * 14] * 2)[:h]], d, ".") , nrm, seed=9, inflate=-.2)
+        lo = root + u * 4.1; hi = lo + v * 8.4; wrist = hi + u * (1.95 - 4.5)
+        a.strap(b, hi, lo, 9, 1, lambda w, h, d, s=s: sheet([r if s > 0 else r[::-1] for r in (S + ["." * 9] * 2)[:h]], d, ".") , nrm, seed=9, inflate=-.2)
         a.strap(b, wrist + v * .8, root + u * .6, 1, 1, lambda w, h, d: six(["b"] * (h - 2) + ["y"] * 2, ["c"] * (h - 2) + ["y"] * 2, w, d, "y"), nrm, seed=10, inflate=.25)
     # ---- silver hair out from under the skull, blown towards their right; a short full beard, the mouth stays free
     for i, (p, q, w, t, c) in enumerate((((-3.4, 30, 4.6), (-6.0, 22.4, 7.0), 3, "mid", 3), ((-.6, 30, 4.9), (-2.0, 21.4, 7.2), 4, "light", 3), ((2.6, 30, 4.7), (2.6, 22.0, 6.8), 3, "mid", 3), ((1.2, 29.6, 4.4), (-.2, 21.6, 6.0), 3, "dark", 2))): a.strap("sway_hair", p, q, w, 1, strand(t, c, True), (0, 0, 1), seed=20 + i)

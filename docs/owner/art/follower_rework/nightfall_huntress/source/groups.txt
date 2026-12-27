@@ -4,4 +4,4 @@
     "nightfall_huntress": ("source/after.json", None, (.3, 1), (0, 0)),
 # line for CARDS in _archers/archer.py (cant 0: the bow is aimed upright)
     "nightfall_huntress": ("source/after.json", True, 0, 7.6, 1.4, (0xFFFFE49A, 0xFFD3B264, 0xFFFFFAE4)),
-# idle stance: weight on the left leg, chin low, still as a wolf in cover; every few seconds one ear turns to a sound and the head follows it, the upright bow stays at their side and never swings.
+# idle stance: weight on the left leg, chin low, still as a wolf in cover; every few seconds one ear turns to a sound and the head follows it; the bow arm stays raised to their right with the bow upright (that lift keeps its lower horn off the ground), so in idle and walk that arm must not swing.

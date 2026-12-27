@@ -1,4 +1,4 @@
-"""Titan of Ash (UR tank): skin 64x64, head pieces (statue face, crown of broken rock, stone curls, ash smoke) and stone armour, robe and open hand. PREVIEW ONLY; writes ../model/ and groups.txt. Needs pillow, numpy.
+"""Titan of Ash (UR tank): skin 64x64, head pieces (statue face, stone beard, upright crown of broken rock, stone locks) and stone armour, robe and open hand. PREVIEW ONLY; writes ../model/ and groups.txt. Needs pillow, numpy.
 Script-made with npc_skin_guide/tools/skin_kit.py (the rule 15 fallback): NOT Blender, NOT Blockbench. One texel = one model unit = one skin pixel.   python3 -B build_look.py"""
 import json, math, os, sys
 sys.dont_write_bytecode = True
@@ -9,7 +9,7 @@ from skin_kit import *; from heads import paint_head
 # s pale weathered stone, d deep stone, r robe of stone folds, b pale bronze, c the faded red cloth of the card, a ash smoke, e the pale light (glow mask)
 M = {"s": ["#3b3435", "#645a58", "#8b7f7a", "#b0a49c", "#d6ccc2"], "d": ["#211c20", "#38312f", "#524846", "#6e625e", "#8c7f78"], "r": ["#2c2526", "#443936", "#5f514b", "#7d6c63", "#a08f83"],
      "b": ["#4b3421", "#7d5c33", "#b08b51", "#d6b478", "#f3deac"], "c": ["#401f20", "#64302c", "#8a443a", "#a95f4e", "#c4866f"], "a": ["#352f32", "#544b4a", "#776c69", "#9b8f89", "#c0b5ac"],
-     "e": ["#b9772f", "#eeb457", "#ffdc90", "#fff0c4", "#fffcec"]}
+     "e": ["#b98f52", "#f0cf8a", "#ffe6ae", "#fff3d0", "#fffcec"]}
 h3 = lambda a, b, s: (((int(a) * 73856093 ^ int(b) * 19349663 ^ int(s) * 83492791) & 0xffffffff) * 2654435761 >> 13) % 997 / 997
 lim = lambda v: max(0, min(4, int(v)))
 
@@ -50,11 +50,12 @@ def ragged(seed, crumble=4, m="c"):
     g = fold(seed, m)
     def f(i, j, w, h): t = int(h3(i, seed, 1) * crumble); left = h - 1 - j; return None if left < t else (m, 1) if left == t else ("d", 1) if h3(i, j // 2, seed + 4) > .93 and j > 2 else g(i, j, w, h)
     return f
-PUFF = ((3, 3, 4, 3, 2), (2, 3, 3, 2, 1), (2, 2, 2, 1, 1), (1, 1, 1, 0, 0))
-def smoke(seed, base=0, lit=False):
-    """ash cloud: round puffs, lit from above, dark in between; here and there the light below shines through"""
+def carved(seed, tip=0, base=2):
+    """chiselled hair: deep grooves between rounded strands that swing a pixel now and then; tip = how many rows of the lower end are broken off"""
     def f(i, j, w, h):
-        k = j // 4; u = i + 3 * (k % 2) + seed; v = PUFF[j % 4][u % 5]; return ("e", 1) if v == 0 and lit and h3(i, j, seed) > .82 else ("a", lim(v + base - (h3(u // 5, k, seed) > .75)))
+        left = h - 1 - j; torn = int(h3(i, seed, 1) * (tip + .99)) if tip else 0
+        if left < torn: return None
+        return "a", lim(base + (1, 0, -1)[(i + seed + (j // 5) % 2) % 3] + (left - torn < 2 and tip > 0) - (h3(i, j // 3, seed) > .92))
     return f
 def strip(seed, m="d"):                                                                                            # a tongue of the war skirt: bronze rim, a stud, a pointed end
     def f(i, j, w, h):
@@ -97,10 +98,10 @@ class Pieces(Armour):
 def skin():
     s = Skin({**{k: M[k] for k in "drbce"}, "h": M["a"], "s": M["s"]}); paint_head(s, "folgen", "#eeb457", "#fff0c4", "#211c20", "#eeb457")      # fixed head; hair = grey stone curls, skin = pale stone
     F = lambda x, y, c, over=False: s.px("head", "front", x, y, c, over)
-    face = ("ssssssss", "ssssssss", "SSSSSSSS", "dddddddd", "dEeSSeEd", "sssSSsss", "SSDDDDSS", "sSSSSSSs")                 # brow, sockets with small lit eyes, nose, a closed mouth that points down, jaw
+    face = ("ssssssss", "sSSSSSSs", "SSSSSSSS", "dddssddd", "dEeSSeEd", "sSSSSSSs", "ssDDDDss", "sSSSSSSs")                 # forehead, brow, sockets with small lit eyes, nose, a closed mouth, jaw
     for y, line in enumerate(face):
         for x, m in enumerate(line):
-            if y > 1: F(x, y, {"S": ("s", 3), "s": ("s", 2), "d": ("d", 0), "D": ("d", 1), "E": ("e", 1), "e": ("e", 4)}[m])
+            if y > 0: F(x, y, {"S": ("s", 3), "s": ("s", 2), "d": ("d", 0), "D": ("d", 1), "E": ("e", 1), "e": ("e", 4)}[m])
     for x, y, c in ((0, 5, ("s", 1)), (7, 5, ("s", 1)), (2, 6, ("d", 2)), (5, 6, ("d", 2)), (1, 7, ("s", 1)), (6, 5, ("s", 1)), (0, 7, ("s", 1)), (7, 7, ("s", 1))): F(x, y, c)
     for x in (1, 2, 5, 6): F(x, 2, None, True) if s.img.getpixel((40 + x, 10))[3] else None
     for n, p in enumerate(("body", "arm_r", "arm_l", "leg_r", "leg_l")):
@@ -127,23 +128,24 @@ def skin():
 
 def parts():
     a = Pieces("parts"); H = "armorHead"
-    # ---- the statue's face: dark sockets with the light deep inside, a brow ledge, a straight nose, a heavy jaw
+    # ---- the statue's face: dark sockets with the light deep inside, a brow ledge, a straight nose, cheekbones
     a.add(H, (-4, 27, -4.2), (8, 2, 1), {"front": lambda i, j, w, h: ("d", 0) if j == 0 or i in (0, 7) else None if i in (3, 4) else ("e", 4 if i in (2, 5) else 2)})
-    a.add(H, (-4.5, 28.4, -5.2), (9, 1, 2), rock(11, "s", 3)); a.bar(H, (0, 28.8, -4.3), (0, 26.6, -5.0), 2, 1, rock(3, "s", 3)); a.add(H, (-2, 23.7, -4.7), (4, 1, 1), rock(8, "s", 3), .1)
-    # ---- crown of broken rock: a stone hoop, ten slabs of uneven height, the tallest in front and at their right
-    a.add(H, (-5, 30, -5), (10, 2, 10), {**{f: lambda i, j, w, h: ("b", 2 + (i % 4 == 1) - (i % 7 == 6)) if j == 1 else rock(5, "d", 3)(i, j, w, h) for f in ("front", "back", "left", "right")}, "*": rock(6, "d")}, .1)
-    for k, (p, q, w, d) in enumerate((((-.6, 30.6, -4.6), (-1.0, 38.2, -5.4), 4, 2), ((-4.0, 30.6, -4.0), (-5.6, 35.4, -4.8), 3, 3), ((2.6, 30.6, -4.6), (3.0, 34.6, -5.2), 3, 2), ((4.8, 30.6, -3.4), (6.0, 36.6, -4.0), 2, 3), ((-4.8, 30.6, .6), (-7.2, 37.4, .8), 2, 5),
-                                      ((4.9, 30.6, 1.2), (6.6, 34.4, 1.6), 2, 5), ((-3.0, 30.6, 4.7), (-3.8, 35.2, 5.8), 4, 2), ((1.8, 30.6, 4.7), (2.4, 36.4, 6.2), 5, 2))):
-        a.bar(H, q, p, w, d, rock(30 + 3 * k, "s", 3 - (k % 4 == 3), lit=k in (0, 4)))
-    # ---- hair: chiselled curls at the temples, three heavy locks on the neck
-    for sx in (-1, 1): a.bar(H, (sx * 4.7, 30, -2.8), (sx * 5.5, 24.4 + (sx > 0), -3.7), 2, 2, smoke(3 + sx, 1), inf=.1); a.bar(H, (sx * 4.8, 30, .8), (sx * 5.9, 22.8, 1.4), 2, 4, smoke(6 + sx), inf=.1)
-    a.group("hair", H, lambda: [a.bar(H, p, q, w, 2, smoke(12 + 2 * k), (0, 0, 1)) for k, (p, q, w) in enumerate((((-3, 30.4, 4.6), (-4.4, 20.6, 5.8), 4), ((3, 30.4, 4.6), (4.2, 21.4, 5.8), 4), ((0, 30.4, 5.0), (0, 18.8, 6.8), 4)))], "sway=(1.5, 0, 1), T=120, out=1")
-    # ---- the ash that never stops rising out of the crown: ever smaller puffs that drift back over their left shoulder
-    P = ([((.5, 34.5, 1), (8, 5, 8), 8), ((-4.4, 37.2, 2.6), (5, 4, 6), 26), ((4.8, 37.6, 1.6), (6, 5, 6), -14), ((0, 38.8, 4.2), (6, 5, 6), 38), ((.4, 37.6, -1.8), (5, 4, 4), -22)],
-         [((2, 42, 4.6), (8, 6, 7), 16), ((-3.8, 41.6, 6.2), (6, 5, 6), 34), ((7.8, 42.2, 5.0), (6, 5, 6), -14), ((4.6, 45.6, 6.4), (7, 5, 6), -30), ((-1.4, 45.4, 7.8), (5, 4, 5), 12), ((10.0, 45.8, 8.2), (4, 4, 5), 24)],
-         [((6.4, 48.8, 9.0), (6, 5, 6), 12), ((11.4, 49.2, 11.0), (5, 4, 5), -20), ((2.0, 49.0, 10.2), (4, 4, 4), 34), ((9.4, 52.0, 12.6), (5, 4, 4), 26), ((13.2, 53.0, 14.4), (3, 3, 3), -10)])
-    for k, (cs, how) in enumerate(zip(P, ("sway=(1.5, 0, 1.5), T=110, pivot=(0, 32, 0)", "sway=(2.5, 0, 2.5), T=110, late=14, pivot=(1.5, 39, 3), parent={p}", "sway=(4, 0, 4), T=110, late=28, pivot=(5.5, 45, 7), parent={p}"))):
-        a.group("smoke", H, lambda: [a.add(H, [c[i] - z[i] / 2 for i in range(3)], z, smoke(21 + 5 * k + 3 * n, (1, 1, 0, 1, 0, 1)[n] if k else 1, True), 0, ((-14, 6, -22, 10)[n % 4], t, (-8, 12, -3, -16, 7)[n % 5])) for n, (c, z, t) in enumerate(cs)], how)
+    for sx in (-1, 1): a.bar(H, (sx * 4.6, 29.9, -4.6), (sx * .3, 29.2, -4.9), 1, 2, rock(11 + sx, "s", 3))
+    a.bar(H, (0, 29.4, -4.3), (0, 26.2, -5.0), 2, 1, rock(3, "s", 3))
+    # ---- the beard: a moustache over the closed mouth, three slabs of carved strands down to the chest, broken off below, and the jaw
+    for sx in (-1, 1): a.bar(H, (sx * .5, 26.3, -4.8), (sx * 4.2, 24.9, -4.9), 1, 1, carved(4, 0, 4), (0, 0, -1), .15)
+    a.bar(H, (0, 25.0, -4.5), (0, 15.8, -5.7), 4, 2, carved(9, 3, 3)); a.bar(H, (-2.9, 25.4, -4.2), (-2.7, 18.4, -5.3), 3, 2, carved(13, 3, 2), (-.2, 0, -1)); a.bar(H, (2.9, 25.4, -4.2), (2.7, 17.2, -5.3), 3, 2, carved(17, 3, 2), (.2, 0, -1))
+    for sx in (-1, 1): a.bar(H, (sx * 5.1, 28.6, -2.7), (sx * 4.8, 21.4 - (sx > 0), -4.1), 2, 3, carved(20 + sx, 2, 2), (sx * .5, 0, -1))
+    # ---- crown of broken rock, upright: a bronze-bound stone hoop, eight tall slabs of uneven height with pale light in the cracks, five short ones broken off in front of them
+    a.add(H, (-5, 31, -5), (10, 2, 10), {**{f: lambda i, j, w, h: ("b", 2 + (i % 4 == 1) - (i % 7 == 6)) if j == 1 else rock(5, "d", 3)(i, j, w, h) for f in ("front", "back", "left", "right")}, "*": rock(6, "d")}, .3)
+    a.add(H, (-4, 33, -4), (8, 3, 8), rock(9, "d", 1))
+    for k, (x, z, top, w, d, lx, lz) in enumerate(((-1.2, -4.4, 41.4, 4, 3, -.1, -.3), (2.6, -4.3, 37.8, 3, 3, .3, -.4), (-4.6, -3.0, 38.2, 3, 3, -.5, -.3), (4.9, -2.4, 40.0, 2, 4, .3, 0), (-4.9, 1.6, 40.6, 2, 4, -.3, .1), (4.8, 2.6, 36.8, 2, 4, .4, .2), (-2.4, 4.5, 37.4, 5, 2, -.2, .5), (2.4, 4.5, 41.0, 4, 2, .1, .5))):
+        a.bar(H, (x + lx, top, z + lz), (x, 32.4, z), w, d, rock(30 + 3 * k, "s", 3 - (k % 3 == 2), lit=True))
+    for x, z, y0, y1, w, d in ((-.9, -4.7, 41, 44.6, 2, 2), (-4.2, -3.2, 38, 39.8, 2, 2), (4.9, -1.6, 39.6, 42.0, 2, 2), (-4.9, 1.0, 40.2, 42.8, 2, 2), (1.8, 4.6, 40.6, 43.4, 2, 2), (3.0, -4.7, 37.4, 39.4, 2, 2)): a.bar(H, (x * 1.03, y1, z), (x, y0, z), w, d, rock(90 + int(x * 7), "s", 3))
+    for k, (x, z, top, w, d) in enumerate(((-3.0, -5.7, 36.0, 2, 2), (1.0, -5.9, 36.8, 2, 2), (5.0, -5.0, 35.4, 2, 2), (-6.0, -.6, 36.4, 2, 3), (6.0, .6, 35.2, 2, 3))): a.bar(H, (x * 1.08, top, z * 1.06), (x, 31.6, z), w, d, rock(60 + 5 * k, "s", 1 + k % 2))
+    # ---- hair: carved locks at the temples, three heavy ones on the neck
+    for sx in (-1, 1): a.bar(H, (sx * 4.8, 31, .6), (sx * 5.6, 22.6, 1.4), 2, 5, carved(6 + sx, 2, 1), (sx, 0, 0), .1)
+    a.group("hair", H, lambda: [a.bar(H, p, q, w, 2, carved(12 + 2 * k, 3, 1 + (k == 2)), (0, 0, 1)) for k, (p, q, w) in enumerate((((-3, 31, 4.6), (-4.4, 20.6, 5.8), 4), ((3, 31, 4.6), (4.2, 21.4, 5.8), 4), ((0, 31, 5.0), (0, 18.8, 6.8), 4)))], "sway=(1.5, 0, 1), T=120, out=1")
     a.save(kit=True); return a
 
 UP = 60                                                                                                                  # degrees their right arm is lifted at rest; the open hand is built for it
@@ -153,7 +155,7 @@ def armour():
     a.add(B, (-4.5, 12, -2.5), (9, 12, 5), scales(2, "d"), .15); a.add(B, (-3.5, 13.6, -3.5), (7, 5, 1), plate(41, "s", (2, 1, 0, 0, 0, 1, 2), 2), 0, (4, 0, 0))
     a.add(B, (-5.4, 17.4, -4.1), (5, 6, 1), plate(43, "s", (0, 1, 0, 1, 2), 3), 0, (3, 6, -5)); a.add(B, (.4, 17.4, -4.1), (5, 6, 1), plate(45, "s", (2, 1, 0, 0, 1), 3), 0, (3, -6, 5))
     a.add(B, (-5, 22.4, -3.5), (10, 2, 7), {"*": rock(47, "s", 2), **{f: plate(47 + k, "s", (0,), 2) for k, f in enumerate(("front", "back", "left", "right"))}}, .1)
-    a.add(B, (-8.2, 18.8, -5.4), (5, 5, 1), WHEEL, .1, (0, 14, 0)); a.add(B, (3.2, 18.8, -5.4), (5, 5, 1), WHEEL, -.1, (0, -14, 0))
+    a.add(B, (-9.0, 18.8, -5.2), (5, 5, 1), WHEEL, .1, (0, 14, 0)); a.add(B, (4.0, 18.8, -5.2), (5, 5, 1), WHEEL, -.1, (0, -14, 0))
     a.bar(B, (4.8, 20, -3.9), (-4.6, 12.4, -3.8), 2, 1, fold(3, "r", 0, 3))                                                         # belt strap, across to their right hip
     a.group("sash", B, lambda: [a.bar(B, p, q, w, 1, art, (-.2, 0, -1)) for p, q, w, art in (((-5.7, 19.6, -4.7), (-6.0, 13.0, -5.2), 3, fold(5, "c")), ((-6.0, 13.6, -5.0), (-7.4, 7.4, -5.8), 4, fold(8, "c")), ((-7.3, 8.0, -5.5), (-9.6, 2.6, -5.6), 4, ragged(9, 5)))], "sway=(-4, 0, -3), T=74, out=1, pivot=(-5.7, 19.6, -4.7), walk=(1, (-.5, 0, 0), 60)")
     a.add(B, (-5, 11, -3), (10, 2, 6), lambda i, j, w, h: ("b", 4 if i % 3 == 1 and j == 0 else 2 - (j == h - 1)), .1); a.add(B, (-2, 10.4, -4.1), (4, 3, 1), rows(["bBBb", "BeEB", "bBBb"], flat("b", 1)), .1)
@@ -187,7 +189,7 @@ def groups(P):
     for a in P:
         for n, bone, i, j, how in a.moves: out.append(f'g("{n}", (*{name[bone]}, {i}, {j}), {how.format(p=len(out) - 1)})'); assert (a.file == "parts") == (bone == "armorHead")
     return '    "titan_of_ash": [' + ", ".join(out) + "],\n"
-IDLE = 'Idle stance: planted like a column, feet a little apart, breath of 1 degree in 6 seconds; the open right hand stays lifted (rest pose arm_r 60 forward, 30 out) and only the smoke is never still; swing for the L table: (.15, .2), the keep barely moves.\n'
+IDLE = 'Idle stance: planted like a column, feet a little apart, breath of 1 degree in 6 seconds; the open right hand stays lifted (rest pose arm_r 58 forward, 44 out) and only the ragged robe and the red sash stir; swing for the L table: (.15, .2), the keep barely moves.\n'
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True); skin(); P = parts(), armour(); n = [p.n for p in P]; solid, lit = (sum(v > 25 for p in P for v in getattr(p, k).getchannel("A").tobytes()) for k in ("img", "glow"))

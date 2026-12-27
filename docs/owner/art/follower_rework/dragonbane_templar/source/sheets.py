@@ -5,8 +5,8 @@ f, old = P.Follower(os.path.join(HERE, "after.json")), P.Follower(os.path.join(H
 FOOT = f"{f.cubes} cubes on top of the skin (limit 85), sword {f.weapon_quads} quads (limit 1500). Skin, hair, armour and cloak script-made; the sword modelled in Blender (Python module)."
 def row(who, title, foot, w=560, h=500):
     t = []
-    for l, yaw, pitch in (("front", 0, 5), ("three-quarter", 35, 14), ("right side", 90, 5), ("back", 180, 5)): v = P.View(w, h, yaw, pitch, 3.35, ({0: -.55, 35: -.25, 180: -.3}.get(yaw, 0), 1.3, .3 if yaw == 90 else 0)); who.draw(v); t.append((l, v.image()))
-    return P.sheet(t, 4, title, foot)
+    for l, yaw, pitch in (("front", 0, 5), ("three-quarter", 35, 14), ("right side", 90, 5), ("back", 180, 5), ("weapon in hand", 62, 8)): v = P.View(w, h, yaw, pitch, 3.35, ({0: -.55, 35: -.25, 180: -.3, 62: -.1}.get(yaw, 0), 1.3, .3 if yaw == 90 else 0)); who.draw(v); t.append((l, v.image()))
+    return P.sheet(t, 5, title, foot)
 def one(l, yaw, pitch, across, c, pose=None, s=520): v = P.View(s, s, yaw, pitch, across, c); f.draw(v, pose); return l, v.image()
 low = {"arm_r": [10, 8, 0]}; swung = {"arm_r": [45, 8, 0], "arm_l": [-45, 8, 0], "leg_r": [-45, 0, 0], "leg_l": [45, 0, 0]}; other = {"arm_r": [-40, 8, 0], "arm_l": [45, 8, 0], "leg_r": [45, 0, 0], "leg_l": [-45, 0, 0]}
 fist = P.turn(f.pose["arm_r"]) @ P.V(0, -.55, 0) + P.V(-5, 22, 0) / 16

@@ -37,10 +37,10 @@ def skin():
     # brows, eyes of white light in a dark lid, a firm mouth, a close-trimmed white beard along the jaw (painted, nothing hangs)
     for a, b in ((1, 2), (6, 5)):
         F(a, 3, "#2a1512"); F(b, 3, "#2a1512"); F(a, 4, "#ffffff"); F(b, 4, BOLT[1]); F(a, 2, ("3", 2)); F(b, 2, ("2", 2))
-    F(0, 4, BOLT[0]); F(7, 4, BOLT[0]); F(3, 6, ("s", 1)); F(4, 6, ("s", 1)); F(3, 5, ("s", 2)); F(4, 5, ("s", 2))
+    F(0, 4, ("s", 1)); F(7, 4, ("s", 1)); F(3, 6, ("s", 1)); F(4, 6, ("s", 1)); F(3, 5, ("s", 2)); F(4, 5, ("s", 2))
     for x in range(8): F(x, 7, ("23433432"[x], 2))
     for x in (0, 7): F(x, 6, ("2", 2)); F(x, 5, ("1", 2))
-    for x in (1, 6): F(x, 6, ("3", 2))
+    for x in (1, 6): F(x, 6, ("s", 2)); F(x, 5, ("s", 2))
     for f, xs in (("right", (7, 6, 5)), ("left", (0, 1, 2))):
         for i, x in enumerate(xs): s.px("head", f, x, 7, (str(3 - i), 2)); s.px("head", f, x, 6, (str(2 - min(i, 1)), 2)) if i < 2 else None
     for f, m in (("right", 7), ("left", 0)):                                   # the lightning on the temples
@@ -112,44 +112,48 @@ def cloth(m, inn, miss, clouds=(), hem="8"):
     return art
 
 def parts():
-    HP = (0, 24, 0); RING = (0, 37.4, 1.0)
-    a = Kit({"x_head": (None, HP, ""), "sway_hair_root": ("x_head", (1, 31, 4.5), ""), "sway_hair_mid": ("sway_hair_root", (8, 33, 9), ""), "sway_hair_low": ("x_head", (0, 28, 5), ""), "sway_braids": ("x_head", (0, 28, -3.5), ""), "sway_earrings": ("x_head", (0, 27, 0), ""), "float_crown": ("x_head", RING, "")}); H = "x_head"
+    HP = (0, 24, 0); RING = (0, 36.2, .6)
+    a = Kit({"x_head": (None, HP, ""), "sway_hair_root": ("x_head", (1, 31, 4.5), ""), "sway_hair_mid": ("sway_hair_root", (8, 33, 9), ""), "sway_hair_low": ("x_head", (0, 28, 5), ""), "sway_braids": ("x_head", (0, 28, -3.5), ""), "sway_earrings": ("x_head", (0, 27, 0), ""), "float_crown": ("x_head", RING, ""), "float_drums": ("x_head", (0, 42, 11), "")}); H = "x_head"
     # ---- light: the eyes, a jagged streak of gold lightning; it runs on over the temples as paint on the skin
-    a.one(H, [-4, 26, -4], [8, 3, 1], {"front": ["........", "XYX..XYX", "X......X"]}, .05)
+    a.one(H, [-4, 26, -4], [8, 3, 1], {"front": ["........", ".YX..XY.", "........"]}, .05)
     # ---- hair: four locks combed off the brow, each rising into the wind and falling back
-    for x, w, t, up, y in ((-3.2, 3, 0, 33.8, 31.7), (-1.0, 3, 1, 34.8, 32.1), (1.4, 3, 2, 35.2, 32.2), (3.4, 3, 1, 34.2, 31.8)):
+    for x, w, t, up, y in ((-3.2, 3, 0, 33.2, 31.7), (-1.0, 3, 1, 34.0, 32.1), (1.4, 3, 2, 34.3, 32.2), (3.4, 3, 1, 33.5, 31.8)):
         a.strap(H, (x, y, -4.6), (x * .95 + .6, up, -.6), w, 1, strand(t, 1), (0, 1, -.3), over=.9, seed=2); a.strap(H, (x * .95 + .6, up + .1, -.8), (x * .7 + 1.6, up - 1.2, 5.6), w, 2, strand(t), (0, 1, 0), over=.9, seed=3)
-    for p, q, w, t, c in (((-.8, 32.9, -4.4), (-4.0, 30.0, -5.0), 2, 1, 2), ((.4, 33.0, -4.5), (4.0, 30.3, -5.1), 3, 2, 3), ((3.0, 32.6, -4.3), (5.6, 28.4, -4.7), 2, 1, 3)): a.strap(H, p, q, w, 1, strand(t, 1, c, q[0] > 0), (q[0] * .06, .3, -1), seed=4)
+    for p, q, w, t, c in (((-.8, 32.9, -4.4), (-4.0, 30.0, -5.0), 2, 1, 0), ((.4, 33.0, -4.5), (4.0, 30.3, -5.1), 3, 2, 3), ((3.0, 32.6, -4.3), (5.6, 28.4, -4.7), 2, 1, 0)): a.strap(H, p, q, w, 1, strand(t, 1, c, q[0] > 0), (q[0] * .06, .3, -1), seed=4)
     for s in (-1, 1): a.strap(H, (s * 4.4, 31.2, -4.0), (s * 5.2, 28.4, 4.6), 3, 1, strand(0 if s < 0 else 1, 2, 2, s > 0), (s, .35, 0), seed=5)
     R, M = "sway_hair_root", "sway_hair_mid"
     # the storm mane: four long locks torn to their left by one gust, each with a wave in it and a curled end
-    for t, ws, p in ((2, (4, 4, 3, 3, 2), [(.8, 33.6, 4.6), (5.0, 37.6, 7.4), (10.4, 38.2, 9.4), (15.4, 35.8, 10.4), (20.0, 35.4, 10.4), (24.6, 38.0, 10.0)]),
-                     (1, (4, 5, 4, 3, 2), [(1.0, 31.6, 5.0), (6.0, 33.4, 8.4), (11.2, 31.6, 10.4), (16.0, 28.6, 11.2), (20.4, 27.8, 11.0), (24.8, 29.8, 10.8)]),
-                     (0, (4, 4, 3, 2), [(.6, 29.4, 5.2), (5.0, 29.0, 9.2), (9.4, 25.6, 11.6), (13.4, 22.0, 12.2), (18.4, 20.6, 12.0)]),
-                     (1, (3, 3, 3, 2), [(-1.4, 33.4, 4.6), (-2.6, 38.6, 7.2), (1.6, 41.8, 9.6), (6.6, 42.6, 10.6), (9.8, 40.6, 10.8)])):
+    for t, ws, p in ((2, (5, 5, 4, 3, 2), [(.8, 32.6, 4.4), (4.6, 34.8, 8.6), (9.0, 34.2, 12.4), (13.4, 31.0, 14.6), (17.4, 30.4, 15.8), (21.0, 33.0, 16.4)]),
+                     (1, (5, 5, 4, 3, 2), [(1.0, 31.0, 4.8), (4.8, 31.2, 9.0), (8.4, 27.8, 12.0), (11.2, 23.4, 13.4), (15.0, 20.8, 14.4), (19.0, 21.6, 14.8)]),
+                     (0, (5, 4, 2), [(.6, 29.4, 5.0), (3.6, 27.0, 9.0), (6.8, 21.0, 11.4), (10.6, 15.4, 12.6)]),
+                     (2, (3, 2), [(9.6, 34.4, 12.0), (13.2, 36.8, 13.6), (17.0, 36.6, 14.8)]),                                  # two side locks fork off the big ones, so the mane frays instead of ending in arms
+                     (1, (3, 2), [(8.6, 28.6, 12.2), (13.0, 27.2, 14.0), (17.4, 26.0, 15.4)])):
         n = len(ws)
-        for j in range(n): a.strap(R if j < 2 else M, p[j], p[j + 1], ws[j], 1 if j == n - 1 else 2, strand(t, 1 if j == 1 else -1, 3 if j == n - 1 else 0, True), (-.25, .55, 1), over=1.1, seed=7)
+        for j in range(n): a.strap(R if j < 2 and n > 2 else M, p[j], p[j + 1], ws[j], 1 if j == n - 1 else 2, strand(t, 1 if j == 1 else -1, 0, True), (-.35, .7, 1), over=1.1, seed=7)
     L = "sway_hair_low"                                                       # what the wind has not caught: under-hair down the back
     for x, q, t, w, my, mz in ((-2.8, (-5.6, 15.4, 6.6), 0, 3, 23.0, 5.8), (-.2, (-1.2, 11.4, 8.8), 1, 4, 21.6, 7.4), (3.0, (4.6, 14.4, 7.6), 0, 4, 22.8, 6.2)): m = (x * 1.2, my, mz); a.strap(L, (x, 30.2, 4.4), m, w, 2, strand(t, 5 if t else 2), (x * .1, 0, 1), seed=8); a.strap(L, m, q, w, 1, strand(t, -1, 4, x > 0), (x * .1, 0, 1), over=1.2, seed=9)
     # ---- two thin braids beside the face with gold cuffs, gold hoops in the ears
     br = lambda w, h, d: four(lambda q, b: ["88"[:q] if y in (b - 4, 3) else "66"[:q] if y == b - 3 else ("32" if y // 2 % 2 else "13")[:q] for y in range(b)], w, h, d, "2")
-    for s, q in ((-1, (-5.4, 18.4, -4.2)), (1, (5.9, 19.6, -4.4))): a.strap("sway_braids", (s * 4.8, 28.6, -3.4), q, 2, 1, br, seed=10)
+    for s, q in ((-1, (-6.4, 17.6, -3.4)), (1, (6.7, 19.0, -3.6))): a.strap("sway_braids", (s * 5.0, 28.0, -1.8), q, 2, 1, br, seed=10)
     hoop = ["888", "8.8", "868"]
     for s in (-1, 1): a.one("sway_earrings", [s * 4.9 - .5, 23.6, -1.2], [1, 3, 3], {"right": hoop, "left": hoop, "front": ["8", "8", "6"], "back": ["8", "8", "6"]}, -.1)
-    fly = [(3.2, 28.4, 4.8), (8.4, 26.2, 9.6), (13.6, 23.0, 12.6), (19.4, 23.6, 13.2)]                                   # and a third braid that the wind has taken
+    fly = [(4.4, 28.4, 3.6), (8.8, 25.6, 6.6), (12.6, 22.0, 8.8), (17.4, 21.6, 10.0)]                                   # and a third braid that the wind has taken
     for j in range(3): a.strap(R if j == 0 else M, fly[j], fly[j + 1], 2, 2 - (j == 2), br, (-.25, .55, 1), over=.6, seed=11 + j)
-    # ---- the broken crown: a ring of marble ruins with gold points, and between them the three storm drums of the card; nothing touches the head
-    cx, cy, cz = RING; r = 7.6
-    ruin = ["99999", "mmmmm", "mmcmm", "m.mc.", "...m."]; spire = ["..9..", "..8..", ".98..", ".987.", "99877"]
-    for i in range(3):
-        t = math.radians(120 * i); n = (math.sin(t), 0, -math.cos(t)); yaw = math.degrees(math.atan2(n[0], -n[2])); c = [cx + n[0] * r, cy, cz + n[2] * r]
-        a.one("float_crown", [c[0] - 2.5, cy - 3, c[2] - 1], [5, 5, 2], sheet(ruin, 2, "m"), .15, [0, yaw, 0], c); a.one("float_crown", [c[0] - 2.5, cy + 2, c[2] - .5], [5, 5, 1], sheet(spire, 1), .1, [0, yaw, 0], c)
-    # a storm drum: two boxes turned 45 degrees against each other, each painted only on the middle of its sides, make one round drum: gold hoops, blue body with gold studs, a pale skin with the blue swirl
-    side = lambda q, b: [".999.", ".MNM.", ".N8N.", ".787."]
-    for i in range(3):
-        t = math.radians(60 + 120 * i); n = np.array((math.sin(t), 0, -math.cos(t))); c = np.array(RING) + n * (r + .5) + (0, .6, 0); F = frame(-(n * .85 + np.array((0, 1, 0)) * .6), n); T = np.array([[1, 0, 1], [0, 2 ** .5, 0], [-1, 0, 1]]) / 2 ** .5
-        face = [".888.", "8mLL8", "8LNm8", "8LLm8", ".888."]; rim = [".888.", "8...8", "8...8", "8...8", ".888."]
-        for E, top, inf in ((F, face, .5), (F @ T, rim, .52)): a.one("float_crown", list(c - (2.5, 2, 2.5)), [5, 4, 5], four(side, 5, 4, 5) | {"top": top, "bottom": top}, inf, euler(E), list(c))
+    # ---- the broken crown: five pieces of one marble and gold ring, each broken off at another height; it circles above the hair and touches nothing
+    cx, cy, cz = RING; r = 6.7
+    ruins = (["...9...", "..989..", ".m888m.", "mmmcmmm", "mmcLcmm", "9999999", "7777777"], [".......", "mm.....", "mmm..m.", "mmmc.mm", "mmcmmm.", "999999.", "77777.."], ["....m..", "...mmm.", "m.mmcm.", "mmmcmmm", "mmcmmmm", "9999999", ".777777"],
+             ["..m....", ".mmm...", ".mcmm..", "mmmcm.m", "mmmmcmm", "9999999", "777777."], [".......", ".....mm", ".m..mmm", "mm.cmmm", ".mmmcmm", ".999999", "..77777"])
+    for i, art in enumerate(ruins):
+        t = math.radians(72 * i); n = (math.sin(t), 0, -math.cos(t)); yaw = math.degrees(math.atan2(n[0], -n[2])); c = [cx + n[0] * r, cy + (0, .5, -.3, .4, -.2)[i], cz + n[2] * r]
+        a.one("float_crown", [c[0] - 3.5, c[1], c[2] - 1], [7, 7, 2], sheet(art, 2, "m"), .05, euler(frame((-n[0] * .16, -1, -n[2] * .16), n)), c, lift=1)
+    # ---- the three storm drums of the card in an arch behind the crown, lightning running from drum to drum. Two boxes turned 45 degrees against each other make one round drum: gold hoops, blue body, a pale skin with the two gold commas
+    side = lambda q, b: ["..999..", "..MNM..", "..N8N..", "..888.."]; D = ((-9.8, 43.2, 10.6), (0, 48.4, 11.4), (9.8, 43.2, 10.6))
+    face = ["..999..", ".977m9.", "977mmm9", "97mm779", "9mmm779", ".9m779.", "..999.."]; rim = ["..999..", ".......", "9.....9", "9.....9", "9.....9", ".......", "..999.."]      # seven wide with three painted: a true octagon
+    for c, lean in zip(D, (-.35, 0, .35)):
+        c = np.array(c); F = frame(-np.array((lean * .6, -.25, -1.)), (0, 1, 0)); T = np.array([[1, 0, 1], [0, 2 ** .5, 0], [-1, 0, 1]]) / 2 ** .5
+        for E, top, inf in ((F, face, -.4), (F @ T, rim, -.38)): a.one("float_drums", list(c - (3.5, 2, 3.5)), [7, 4, 7], four(side, 7, 4, 7) | {"top": top, "bottom": top}, inf, euler(E), list(c))
+    bolt = ["....C", "..CCD", ".DC..", "..DC.", "CC..."]
+    for s in (-1, 1): c = [s * 5.0, 46.0, 11.0]; a.one("float_drums", [c[0] - 2.5, c[1] - 2.5, c[2] - .5], [5, 5, 1], sheet(bolt if s < 0 else [q[::-1] for q in bolt], 1), -.1, [0, 0, 0], c)
     return a.save("tempest_archon_parts")
 
 def armour():
@@ -157,20 +161,20 @@ def armour():
              "armorRightArm": (None, (-5, 22, 0), ""), "armorLeftArm": (None, (5, 22, 0), "")}); T = "armorBody"
     # ---- the toga: two white folds from their left shoulder to the right hip in front, one and down the back, over the blue shirt
     fold = lambda w, h, d: sheet(["8" + "w" * (w - 1)] * h, d, "w"); back = lambda w, h, d: sheet(["w" * (w - 1) + "8"] * h, d, "w")
-    a.strap(T, (3.4, 24.2, -2.5), (-2.8, 12.0, -2.9), 5, 1, fold, (0, .1, -1), seed=3); a.strap(T, (.6, 23.8, -2.3), (-4.2, 15.0, -2.6), 3, 1, lambda w, h, d: sheet(["w" * w] * h, d, "w"), (0, .1, -1), seed=4, lift=-1); a.strap(T, (3.2, 24.2, 2.5), (-3.2, 12.0, 2.9), 5, 1, back, (0, 0, 1), seed=5)
+    a.strap(T, (3.4, 24.2, -2.5), (-2.8, 12.0, -2.9), 5, 1, fold, (0, .1, -1), seed=3, lift=1); a.strap(T, (.6, 23.8, -2.3), (-4.2, 15.0, -2.6), 3, 1, lambda w, h, d: sheet(["w" * w] * h, d, "w"), (0, .1, -1), seed=4); a.strap(T, (3.2, 24.2, 2.5), (-3.2, 12.0, 2.9), 5, 1, back, (0, 0, 1), seed=5)
     # ---- the collar of gold discs with its blue stones
-    neck = ["88888888", "78.NN.87", ".78LL87.", "..7887.."]; a.one(T, [-4, 19.4, -3.9], [8, 4, 1], sheet(neck, 1, "g"), .12, [-4, 0, 0], [0, 24, -3.4])
+    neck = ["98.88.89", "78MNNM87", ".78LL87.", "..7887.."]; a.one(T, [-4, 19.4, -3.9], [8, 4, 1], sheet(neck, 1, "g"), .12, [-4, 0, 0], [0, 24, -3.4])
     # ---- belt, the sun with the storm-blue stone, two chains with gold tassels
     belt = lambda q, h: ["g" * q, "b" * q, "b" * q, "g" * q]; a.one(T, [-4, 10, -2], [8, 4, 4], four(belt, 8, 4, 4), .75, seed=6)
     sun = ["....9....", ".9..9..9.", "..98889..", "..87778..", "998777899", "..87778..", "..98889..", ".9..9..9.", "....9...."]; a.one(T, [-4.5, 7.6, -4.4], [9, 9, 1], sheet(sun, 1), .05); a.one(T, [-1.5, 10.6, -5.0], [3, 3, 1], sheet(["LDL", "MCL", "NML"], 1, "M"), -.2)
-    for x, y, z in ((-3.6, 5.4, -4.9), (-1.2, 3.6, -5.3)):
-        a.strap("sway_tassels", (x + .4, 10.6, -4.2), (x, y, z), 1, 1, lambda w, h, d: four(lambda q, b: ["8" if k % 2 else "6" for k in range(b)], w, h, d), over=0, inflate=-.12); a.one("sway_tassels", [x - 1, y - 4, z - 1], [2, 4, 2], four(lambda q, b: ["99", "66", "87", "78"], 2, 4, 2, "7"), .1)
+    for x, y, z in ((-4.6, 7.0, -4.8), (-2.6, 5.0, -5.2)):
+        a.strap("sway_tassels", (x + .4, 10.6, -4.2), (x, y, z), 1, 1, lambda w, h, d: four(lambda q, b: ["8" if k % 2 else "6" for k in range(b)], w, h, d), over=0, inflate=-.12); a.one("sway_tassels", [x - 1, y - 3, z - 1], [2, 3, 2], four(lambda q, b: ["66", "98", "87"], 2, 3, 2, "7"), -.1)
     # ---- the skirt: a blue middle cloth with the gold cloud, white cloths beside it, blue at the hips
     cl = [(1, 2), (2, 2), (3, 2), (4, 2), (1, 3), (4, 3), (2, 4), (3, 4), (0, 1), (5, 1)]
     a.strap("sway_front", (0, 11.6, -2.7), (0, 1.0, -3.9), 6, 1, cloth("b", "k", [2, 1, 0, 0, 1, 2], cl), seed=10)
-    for s in (-1, 1): a.strap("sway_front", (s * 3.6, 11.8, -2.5), (s * 5.4, 1.6, -4.2), 4, 1, cloth("w", "w", [3, 2, 1, 0] if s < 0 else [0, 1, 2, 3], [(1, 3), (2, 3)]), (s * .4, 0, -1), seed=12 + s); a.strap("sway_front", (s * 4.4, 11.8, .2), (s * 7.4, 1.8, .6), 5, 1, cloth("b", "k", [1, 0, 0, 1, 2], [(1, 2), (2, 2), (3, 2), (1, 3), (3, 4), (2, 4)]), (s, .2, 0), seed=15 + s)
+    for s in (-1, 1): a.strap("sway_front", (s * 3.6, 11.8, -2.5), (s * 5.4, 1.6, -4.2), 4, 1, cloth("w", "w", [3, 2, 1, 0] if s < 0 else [0, 1, 2, 3], [(1, 3), (2, 3)]), (s * .4, 0, -1), seed=12 + s, lift=1); a.strap("sway_front", (s * 4.4, 11.8, .2), (s * 7.4, 1.8, .6), 5, 1, cloth("b", "k", [1, 0, 0, 1, 2], [(1, 2), (2, 2), (3, 2), (1, 3), (3, 4), (2, 4)]), (s, .2, 0), seed=15 + s)
     # ---- the train behind, white between blue
-    for x, x1, m, z in ((-3.2, -5.6, "w", 0), (0, -.4, "b", .5), (3.2, 5.0, "w", 0)): a.strap("sway_train", (x, 12, 2.6 + z), (x1, 1.0, 6.6 + z), 5, 1, cloth(m, "k" if m == "b" else "w", [2, 1, 0, 1, 2], [(1, 2), (2, 3), (3, 2)]), (x1 * .05, 0, 1), seed=20)
+    for x, x1, m, z in ((-3.2, -5.6, "w", 0), (0, -.4, "b", .5), (3.2, 5.0, "w", 0)): a.strap("sway_train", (x, 12, 2.6 + z), (x1, 1.0, 6.6 + z), 5, 1, cloth(m, "k" if m == "b" else "w", [2, 1, 0, 1, 2], [(1, 2), (2, 3), (3, 2)]), (x1 * .05, 0, 1), seed=20, lift=int(m == "w"))
     # ---- the great blue mantle over their left shoulder, two lengths, blown outward, with the gold cloud border of the card
     big = [(0, 2), (1, 2), (2, 3), (3, 4), (3, 5), (2, 5), (1, 4), (4, 2), (5, 2), (5, 3)]
     for p, q, e, w, n in (((3.6, 24.6, 3.0), (6.4, 14.0, 6.6), (10.6, 4.0, 9.4), 6, (.2, .2, 1)), ((8.0, 24.0, 2.6), (12.2, 14.8, 5.4), (17.6, 7.0, 7.4), 6, (.5, .3, 1))):

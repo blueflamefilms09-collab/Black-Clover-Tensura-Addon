@@ -13,7 +13,7 @@ LEAN, OUTWARD, FACE = 22, 8, 30                                                 
 N, HALF = 11, 84.; STEP = 2 * HALF / N; Y0, Y1 = -13.4, 8.6                                    # facets of the wall, half its arc, foot and walk of the tower
 R = lambda y: 9.5 - 1.0 * (y - Y0) / (Y1 - Y0)
 on = lambda deg, r, y: (r * math.sin(math.radians(deg)), y, r * math.cos(math.radians(deg)))
-BR = "2c1b17 5a3a22 8a6034 b98a4a dcb673 f8e6b6"
+BR = "2a1a18 573a28 865d36 b4864c d8ae6a f5e0ae"
 CRACK = [(38, 10.4), (43, 7.6), (35, 5.6), (42, 3), (33, .6), (39, -2.4), (31, -5.4), (36, -8)]                     # degrees, height
 
 class Bronze(Mat):
@@ -24,13 +24,13 @@ def marks(joints, course=4., seam=0.):
     def f(P, n):
         a = np.degrees(np.arctan2(P[:, 0], P[:, 2])); y = P[:, 1]; side = abs(n[1]) < .5; out = np.zeros(len(P), bool) + (side and n[0] * P[:, 0].mean() + n[2] * P[:, 2].mean() > 0)
         if joints:
-            row = np.floor((y - Y0) / course); fy = (y - Y0) - row * course; fa = ((a + 200 + (row % 2) * STEP) % (2 * STEP)); yield out & ((fy < .5) | (fa < 3.4)), "5a3a22", 0; yield out & (fy >= .5) & (fy < 1.) & (fa >= 3.4), "dcb673", 0
-            yield out & (((fa > 6.8) & (fa < 10.2)) | (fa > 2 * STEP - 3.4)) & (((fy > 1.) & (fy < 1.5)) | ((fy > course - 1.) & (fy < course - .5))), "f8e6b6", 0       # the rivets of each plate
-        yield out & (noise(P, .55, 5) > .88) & (y < 0), "5a3a22", 0                              # soot and pits towards the foot
+            row = np.floor((y - Y0) / course); fy = (y - Y0) - row * course; fa = ((a + 200 + (row % 2) * STEP) % (2 * STEP)); yield out & ((fy < .5) | (fa < 3.4)), "573a28", 0; yield out & (fy >= .5) & (fy < 1.) & (fa >= 3.4), "d8ae6a", 0
+            yield out & (((fa > 6.8) & (fa < 10.2)) | (fa > 2 * STEP - 3.4)) & (((fy > 1.) & (fy < 1.5)) | ((fy > course - 1.) & (fy < course - .5))), "f5e0ae", 0       # the rivets of each plate
+        yield out & (noise(P, .55, 5) > .88) & (y < 0), "573a28", 0                              # soot and pits towards the foot
         d = np.full(len(P), 99.)
         for (a0, y0), (a1, y1) in zip(CRACK, CRACK[1:]):
             p, q = np.array([a0 * .157, y0]), np.array([a1 * .157, y1]); X = np.stack([a * .157, y], 1); t = np.clip((X - p) @ (q - p) / ((q - p) @ (q - p)), 0, 1); d = np.minimum(d, np.hypot(*(X - p - t[:, None] * (q - p)).T))
-        yield out & (d < .85), "f8e6b6", 0; yield out & (d < .52), "1a1114", 0
+        yield out & (d < .85), "f5e0ae", 0; yield out & (d < .52), "1a1114", 0
     def g(P, n): return list(f(P, n))
     return g
 

@@ -96,20 +96,20 @@ def parts():
     for i, (p, q, w, t, c, f) in enumerate((((-.6, 32.9, -4.7), (-1.7, 29.1, -5.0), 2, "light", 2, False), ((1.4, 32.9, -4.7), (1.9, 29.4, -5.0), 2, "mid", 2, True), ((-2.6, 32.7, -4.6), (-3.8, 28.4, -4.9), 2, "mid", 2, False), ((3.0, 32.7, -4.6), (3.9, 28.4, -4.9), 2, "light", 2, True))): a.strap(H, p, q, w, 1, lock(t, False, c, f), (0, 0, -1), seed=i + 4)
     # ---- the bob: cheek locks, two falls over each ear and three behind, every end flicks outward at the jaw
     for s in (-1, 1):
-        f = s > 0; a.strap(H, (s * 4.5, 31.8, -3.7), (s * 4.9, 24.4, -4.5), 2, 1, lock("light", True, 3, f), (s * .5, 0, -1), seed=9)
+        f = s > 0; a.strap(H, (s * 4.9, 31.8, -3.5), (s * 5.5, 24.6, -4.2), 2, 1, lock("light", True, 3, f), (s * .5, 0, -1), seed=9)
         a.strap(H, (s * 4.5, 32.6, -1.7), (s * 6.0, 26.4, -2.2), 3, 1, lock("light", True), (s, .2, 0), seed=10); a.strap(H, (s * 5.9, 27.0, -2.3), (s * 8.4, 24.9, -3.0), 3, 1, lock("light", False, 2, f), (s, 1.4, 0), seed=11)
         a.strap(H, (s * 4.5, 32.6, 1.8), (s * 6.0, 26.0, 2.0), 4, 1, lock("mid", True), (s, .2, 0), seed=12); a.strap(H, (s * 5.9, 26.6, 2.2), (s * 8.0, 24.4, 3.4), 4, 1, lock("light", False, 2, not f), (s, 1.4, 0), seed=13)
         a.strap("sway_back", (s * 2.9, 32.6, 4.5), (s * 3.4, 25.6, 6.0), 4, 1, lock("mid", True), (0, .1, 1), seed=14); a.strap("sway_back", (s * 3.3, 26.2, 5.8), (s * 4.6, 23.0, 8.4), 4, 1, lock("light", False, 3, f), (0, 1, 1), seed=15)
     a.strap("sway_back", (0, 32.9, 4.8), (0, 23.4, 6.8), 3, 1, lock("light", True, 2), (0, .1, 1), seed=16)
     # ---- wind: loose locks blown out to their right, as on the card, and one curl on top
     for p, q, w, t, c in (((-4.8, 30.0, 2.4), (-9.6, 27.8, 4.0), 3, "mid", 0), ((-9.2, 27.8, 4.0), (-14.0, 29.4, 5.0), 2, "light", 3), ((-5.6, 27.2, 3.4), (-11.4, 25.4, 6.0), 2, "light", 3)): a.strap("sway_wind", p, q, w, 1, lock(t, c == 0, c), (0, .5, -1), seed=20, over=1)
-    for p, q, c in (((.4, 32.8, -1.6), (-1.6, 35.8, -2.2), 0), ((-1.4, 35.6, -2.2), (-4.8, 35.4, -2.8), 0)): a.strap("sway_ahoge", p, q, 1, 1, lock("light"), (0, .3, -1), seed=24)
+    for p, q, c in (((.4, 32.8, -1.6), (-.8, 35.0, -2.0), 0), ((-.7, 34.8, -2.0), (-3.0, 35.8, -2.6), 0)): a.strap("sway_ahoge", p, q, 1, 1, lock("light"), (0, .3, -1), seed=24)
     # ---- the gold diadem over the hair, a sapphire kite in the middle
     for s in (-1, 1): a.strap(H, (0, 30.6, -5.7), (s * 5.7, 31.5, -4.2), 1, 1, lambda w, h, d: ring4(lambda q, b: [("G" if y % 2 else "H") * q for y in range(b)], w, h, d, "G"), (0, 0, -1), seed=26)
     a.one(H, [-1.5, 29.4, -6.3], [3, 4, 1], sheet([".G.", "GEG", "GFG", ".H."], 1), 0, seed=27)
-    # ---- wings of cut crystal at the temples: a gold sun with a sapphire, three feathers up and back
+    # ---- wings of cut crystal at the temples: a gold sun with a sapphire, four short feathers up and back
     for s, b in ((-1, "sway_wing_r"), (1, "sway_wing_l")):
-        for i, (o, q, w, t) in enumerate((((5.6, 31.4, -1.8), (8.0, 42.0, 1.4), 3, "r"), ((6.3, 31.0, -1.4), (11.2, 40.0, 2.2), 3, "q"), ((6.7, 30.4, -1.0), (13.0, 36.6, 2.8), 3, "r"), ((6.6, 29.8, -.6), (11.6, 32.8, 2.6), 2, "q"))): a.strap(b, (s * o[0], *o[1:]), (s * q[0], *q[1:]), w, 1, plume(s > 0, t), (s * .3, 0, -1), seed=30)
+        for i, (o, q, w, t) in enumerate((((6.0, 30.6, -1.9), (7.5, 37.2, .2), 3, "r"), ((6.4, 30.4, -1.4), (9.6, 36.0, .8), 3, "q"), ((6.6, 30.0, -.9), (11.0, 33.9, 1.4), 3, "r"), ((6.4, 29.4, -.4), (10.8, 31.4, 1.8), 3, "q"))): a.strap(b, (s * o[0], *o[1:]), (s * q[0], *q[1:]), w, 1, plume(s > 0, t), (s * .3, 0, -1), seed=30)
         a.one(b, [s * 6.1 - 1.5, 28.6, -2.8], [3, 3, 1], sheet([".G.", "GEG", ".H."], 1), .1, [0, s * -20, 0], [s * 6.1, 30, -2.3], seed=31)
     return a.save("celestial_lancer_parts")
 

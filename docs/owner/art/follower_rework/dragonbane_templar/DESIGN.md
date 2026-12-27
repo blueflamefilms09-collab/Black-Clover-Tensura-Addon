@@ -20,6 +20,8 @@ Together 85 cubes (limit 85). Rebuild: `weapon/make_sword.py` (Blender Python), 
 
 **Movement** (`source/groups.txt`): cloak in two lengths, the two helm fins, hair, beard, tabard, belt end. The line was tried in the mod's baker in a temporary folder and bakes without an error; the movement itself has not been seen.
 
+**Review round:** the helm fins were cut to about two thirds in each direction, with green skin between the bones, because they read as wings; the cloak has larger overlapping scales; a fifth view shows the sword from its edge.
+
 **Weak points**
 - With a leg swung back a full 45 degrees the boot comes through the still cloak. The group lifts the cloak with the stride, but that must be checked in the game.
 - The guard and blade cover part of the shoulder beast from exactly the front; it shows best from their right side and from a three-quarter view.

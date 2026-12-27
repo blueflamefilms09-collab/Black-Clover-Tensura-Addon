@@ -14,7 +14,7 @@ LIGHT = ["#ffdf8a", "#ffeeb8", "#fffbe6"]                                       
 MATS = {"s": ["#a5695a", "#cf9480", "#eebb9f", "#fcd9bf", "#ffeedd"], "h": ["#15111d", "#211a2c", "#32283f", "#4a3d5a", "#71618a"],
         "v": ["#120e20", "#1c1631", "#2a2149", "#3c3166", "#584a88"], "l": ["#17121b", "#251d2b", "#362b3d", "#4d3f53", "#6d5c72"], "g": ["#7a4a18", "#b4782a", "#e4a83e", "#ffcf68", "#fff0b4"],
         "m": ["#4b4660", "#6d6784", "#918ba8", "#b8b2c9", "#e2deec"], "f": ["#6d6478", "#8f8698", "#b5adbd", "#d6d0da", "#f0ecf2"], "k": ["#0f0c15", "#17131f", "#201a2a", "#2d2539", "#3f344e"]}
-for l, c in {"D": "#17131f", "M": "#251e30", "L": "#362b45", "S": "#54466c", "O": "#7d6c9a", "x": LIGHT[0], "y": LIGHT[1], "z": LIGHT[2], "e": "#51436a", "q": "#33283b", "Q": "#211a28", "u": "#2f2552", "U": "#1f1838", "w": "#d3963a"}.items(): MATS[l] = [c] * 5      # flat: hair from dark to shine, light, torn edges
+for l, c in {"D": "#181422", "M": "#282238", "L": "#3a3151", "S": "#5c507e", "O": "#897cb0", "x": LIGHT[0], "y": LIGHT[1], "z": LIGHT[2], "e": "#6a5058", "q": "#3d2d36", "Q": "#281d24", "u": "#3b2e6a", "U": "#281f4a", "w": "#d3963a", "t": "#d29a84", "T": "#eebb9f"}.items(): MATS[l] = [c] * 5      # flat: hair from dark to shine, light, torn edges
 
 # ------------------------------------------------------------------ skin
 LASH, BROW, WHITE = "#1b1526", "#2a2236", "#f6f0f4"
@@ -24,8 +24,7 @@ def skin():
         for x in range(8):
             F(x, y, ("h", 1 + (x % 3 == 1)) if y < 2 else ("s", 2 if x in (0, 7) or y == 7 or y == 2 else 3)); F(x, y, None, over=True)
     for (x, y), c in {(5, 3): LASH, (6, 3): LASH, (5, 4): "#b8700e", (6, 4): "#c9bfd0", (5, 5): "#ffc93c", (6, 5): WHITE, (3, 6): ("s", 1), (4, 6): ("s", 1)}.items(): F(x, y, c)     # their left eye: dark lash, gold, white; a short firm mouth
-    for x, y in ((0, 3), (1, 3), (2, 3), (3, 3), (0, 4), (1, 4), (2, 4), (0, 5), (1, 5), (2, 5), (4, 2), (5, 2), (6, 1)): F(x, y, ("k", 2 if y < 4 else 1))      # the eye patch, its strap goes up over the brow
-    F(1, 4, "#e0ac4c")                                               # its small gold star
+    for x, y in ((0, 3), (1, 3), (2, 3), (0, 4), (1, 4), (2, 4), (0, 5), (1, 5), (2, 5)): F(x, y, "#c98a32" if y == 3 else "#4a3b80" if x == 1 else "#33285c")      # a violet eye patch with a gold rim over their right eye
     for x, y in ((1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (0, 1), (2, 1), (5, 1), (7, 1), (0, 2), (7, 2), (7, 3)): F(x, y, ("h", 3 if y == 0 else 2), over=True)
     # body: a silver mail shirt, violet cowl on top, two belts, dark trousers
     M = "mmmm|mmmmmmmm|mmmm|mmmmmmmm"; s.strip("body", ["vvvv|vvvvvvvv|vvvv|vvvvvvvv"] * 2 + [M] * 7 + ["llll|llllllll|llll|llllllll"] * 3, seed=3, folds=0); s.cap("body", "top", ["vvvvvvvv"] * 4); s.cap("body", "bottom", ["llllllll"] * 4)
@@ -104,30 +103,27 @@ def parts():
     for s in (-1, 1): a.one(H, [-6 if s < 0 else 0, 34.0, -5.6], [6, 1, 10], roof(s > 0), 0, [0, 0, s * 21], [0, 34.6, 0], seed=5)
     brim = lambda s: lambda w, h, d: {"front": ["wv" if s > 0 else "vw"] * h, "back": ["vv"] * h, "left": ["vv" if s > 0 else "ww"] * h, "right": ["ww" if s > 0 else "vv"] * h, "top": ["ww"] * 2, "bottom": ["ww"] * 2}
     for s in (-1, 1): a.strap(H, (s * 5.2, 33.0, -4.9), (s * 6.0, 28.4, -5.1), 2, 2, brim(s), over=.8, seed=7); a.strap(H, (s * 6.0, 28.8, -5.0), (s * 4.9, 23.6, -4.2), 2, 2, brim(s), seed=8)
-    a.strap(H, (0, 34.4, 4.0), (0, 27.0, 7.4), 6, 3, lambda w, h, d: four(lambda q, b: ["v" * q] * (b - 1) + [("v.vv.v" if q > 3 else "vv.")[:q]], w, h, d, "v"), (0, 0, -1), seed=9)       # the empty point of the hood hangs behind the head
-    # ---- wolf ears: three steps to a dark tip, pale fur inside
+    a.strap(H, (0, 34.4, 4.0), (0, 27.0, 7.4), 6, 3, lambda w, h, d: four(lambda q, b: ["v" * q] * (b - 1) + [("v.vv.v" if q > 3 else "vv.")[:q]], w, h, d, "v") | {"back": ["vvvvvv", "vvggvv", "vggvvv", "vggvvg", "vggggg", "vvgggv"] + ["vvvvvv"] * (h - 7) + ["v.vv.v"]}, (0, 0, -1), seed=9)       # the empty point of the hood hangs behind the head, a gold moon on it
+    # ---- wolf ears: short and broad, two steps to a small dark tip, pale fur inside
     for s, b in ((-1, "sway_ear_r"), (1, "sway_ear_l")):
-        r, pv = [-6, s * 8, s * 13], [s * 3.8, 33, -.6]; X = lambda x, w: s * x - w / 2
-        fur = lambda w, h, d: four(lambda q, b: ["".join("MLMDML"[x] if y else "L" for x in range(q)) for y in range(b)], w, h, d, "M")
-        for x, y, w, h, d in ((3.9, 32.6, 6, 3, 3), (4.1, 35.4, 5, 3, 2), (4.5, 38.2, 3, 2, 2)): a.one(b, [X(x, w), y, -1.6], [w, h, d], fur(w, h, d), 0, r, pv)
-        a.one(b, [X(5.0, 2), 40, -1.1], [2, 2, 1], sheet(["MD", "MD"] if s > 0 else ["DM", "DM"], 1, "M"), -.1, r, pv, seed=10)
-        a.one(b, [X(4.0, 4), 33.4, -2.1], [4, 6, 1], sheet([".f..", ".ff.", ".ff.", "ffff", "ffff", "f.ff"] if s < 0 else ["..f.", ".ff.", ".ff.", "ffff", "ffff", "ff.f"], 1), -.05, r, pv, seed=11)
+        r, pv = [-6, s * 10, s * 11], [s * 3.8, 33, -.6]; X = lambda x, w: s * x - w / 2
+        fur = lambda w, h, d: four(lambda q, b: ["".join("LMDDML"[x if x < q - 1 else 5] if y else "S" if x in (0, q - 1) else "L" for x in range(q)) for y in range(b)], w, h, d, "M")
+        for x, y, w, h, d in ((3.7, 32.6, 6, 2, 2), (4.2, 34.5, 4, 2, 2), (4.8, 36.4, 2, 2, 1)): a.one(b, [X(x, w), y, -1.4], [w, h, d], fur(w, h, d), 0, r, pv)
+        a.one(b, [X(4.0, 4), 32.9, -1.9], [4, 4, 1], sheet(["f..." if s < 0 else "...f", ".ff.", ".ff.", "fff." if s < 0 else ".fff"], 1), -.05, r, pv, seed=11)
     # ---- hair: a swept fringe that stays above the brows, two locks out of the hood over the shoulders
     for p, q, w, t, c, fl in (((-1.6, 32.8, -4.6), (-3.6, 28.6, -5.2), 3, "light", 2, False), ((.8, 32.8, -4.7), (-1.2, 29.6, -5.3), 2, "mid", 2, False), ((1.8, 32.8, -4.6), (4.2, 28.4, -5.1), 3, "light", 3, True)): a.strap(H, p, q, w, 1, strand(t, True, c, fl), seed=2)
     for s, b, low in ((-1, "sway_locks_r", 0), (1, "sway_locks_l", 2.2)):
         a.strap(b, (s * 4.1, 29.6, -4.7), (s * 4.7, 22.8, -5.2), 2, 1, strand("mid", True, 0, s > 0), (s * .3, 0, -1), seed=4); a.strap(b, (s * 4.7, 23.0, -5.2), (s * 3.9, 15.4 - low, -4.6), 2, 1, strand("light", False, 3, s > 0), (s * .3, 0, -1), over=1, seed=5)
-    a.one("sway_locks_r", [-5.6, 20.2, -6.0], [2, 1, 2], "g", .1, seed=6)                                       # one gold ring round the right lock
     # ---- the long wild hair: single locks from under the hood, fanned out by the wind
     for s, b in ((-1, "sway_hair_r"), (1, "sway_hair_l")):
         k = 0 if s < 0 else 1
         for t, w, pts in (("mid", (4, 4, 3), [(1.7, 26.6, 5.0), (2.4, 18.6, 6.2), (3.6 + k, 11.6, 6.4), (3.0 + 2 * k, 6.0 + k, 6.0)]), ("light", (3, 3), [(4.2, 26.4, 4.2), (7.6, 18.8, 5.8), (9.6 + k, 12.0 - 1.5 * k, 6.2)]), ("dark", (3, 2), [(5.0, 26.0, 2.8), (8.8, 20.4, 4.6), (12.0 + k, 15.4 + 1.6 * k, 5.6)])):
             for j in range(len(w)): a.strap(b, (s * pts[j][0], *pts[j][1:]), (s * pts[j + 1][0], *pts[j + 1][1:]), w[j], 2 if j == 0 else 1, strand(t, j == 0, 4 if j == len(w) - 1 else 0, s > 0), (s * .25, .2, 1), over=1.2, seed=20 + j)
-    # ---- the eclipse: a thin ring behind the shoulders, one half in full light, with the bead of the diamond ring where the sun comes back
+    # ---- the eclipse: a thin ring behind the shoulders, one half in full light, a little broader there like the last sliver of the sun
     n, R, C = 14, 13.0, (0, 25.4, 8.4); L = 2 * R * math.tan(math.pi / n)
     for i in range(n):
         t = 360 / n * i + 128.5; c = [C[0] + R * math.sin(math.radians(t)), C[1] + R * math.cos(math.radians(t)), C[2]]; lit = abs(i - 7) <= 2; ln = round(L); m = "x" if lit else "g"
-        a.one("float_eclipse", [c[0] - ln / 2, c[1] - .5, c[2] - .5], [ln, 1, 1], {"front": [m * ln], "back": [m * ln], "top": ["g" * ln], "bottom": ["g" * ln], "left": ["g"], "right": ["g"]}, 0, [0, 0, round(t, 3)], c, seed=30)
-    t = math.radians(308.5); c = [C[0] + R * math.sin(t), C[1] + R * math.cos(t), C[2]]; a.one("float_eclipse", [c[0] - 1, c[1] - 1, c[2] - 1], [2, 2, 2], "z", .2, [0, 0, 45 - 51.5 + 45], c, seed=31)
+        a.one("float_eclipse", [c[0] - ln / 2, c[1] - .5, c[2] - .5], [ln, 1, 1], {"front": [m * ln], "back": [m * ln], "top": ["g" * ln], "bottom": ["g" * ln], "left": ["g"], "right": ["g"]}, (.32, .24, .12, 0)[min(3, abs(i - 7))], [0, 0, round(t, 3)], c, seed=30)
     return a.save(ID + "_parts")
 
 def armour():
@@ -138,7 +134,7 @@ def armour():
     har = ["Q......Q", "QQ....QQ", ".qw..wq.", "..qwwq..", "...qq...", "........", "qqqqqqqq", "QwQQQQwQ", "qqqqqqqq", "........", "........", "........"]
     a.one(T, [-4, 12, -2], [8, 12, 4], {"front": har, "back": ["llllllll"] * 2 + ["l......l", ".l....l.", "..l..l..", "...ll...", "qqqqqqqq", "QQQQQQQQ", "qqqqqqqq"] + ["........"] * 3, "left": ["...."] * 6 + ["qqqq", "QQQQ", "qqqq"] + ["...."] * 3, "right": ["...."] * 6 + ["qqqq", "QQQQ", "qqqq"] + ["...."] * 3}, .4, seed=4, lift=1)
     belt = lambda w: ["Q" * w, "q" * w, "Q" * w]; a.one(T, [-4, 10.6, -2], [8, 3, 4], {f: belt(8 if f in ("front", "back") else 4) for f in ("front", "back", "left", "right")} | {"top": ["llllllll"] * 4, "bottom": ["llllllll"] * 4}, .75, [0, 0, -5], [0, 12, 0], seed=13)
-    a.one(T, [-2.5, 9.4, -4.1], [5, 5, 1], sheet(["g...g", "g...g", "g.y.g", "gg.gg", ".ggg."], 1), .1, [0, 0, 0], [0, 11.9, -3.6], seed=14, lift=1)
+    a.one(T, [-2.5, 9.6, -4.6], [5, 5, 1], sheet([".gg..", "gg...", "gg..g", "ggggg", ".ggg."], 1), .1, [0, 0, 0], [0, 11.9, -3.6], seed=14, lift=1)
     a.strap("sway_charm", (-3.6, 10.6, -3.7), (-4.4, 5.6, -4.3), 1, 1, lambda w, h, d: four(lambda q, b: ["g" if y % 2 else "l" for y in range(b - 2)] + ["g", "x"], 1, h, 1, "x"), inflate=-.12, seed=17, lift=1)
     # ---- their left shoulder: a mantle of torn leather in two rows, held by a gold clasp; their right shoulder: one plain cap
     for i, (p, q, w, n, ms) in enumerate((((5.4, 23.2, -2.6), (7.0, 15.4, -4.2), 4, (.2, .1, -1), (2, 0, 1, 3)), ((7.6, 23.2, 0), (10.6, 14.6, -.4), 5, (1, .25, 0), (3, 1, 0, 2, 1)), ((5.4, 23.2, 2.6), (7.2, 14.8, 4.2), 4, (.2, .1, 1), (0, 2, 1, 3)))): a.strap("sway_shoulder", p, q, w, 1, rag("q", ms), n, seed=60 + i)
@@ -146,13 +142,14 @@ def armour():
     a.one(T, [2.6, 20.8, -4.3], [3, 3, 1], {"front": [".g.", "gyg", ".g."], "back": [".g.", "ggg", ".g."]}, .1, [0, 0, 0], [4, 22, -3.8], seed=9, lift=1)
     cap = lambda w, h: ["l" * w, "l" * w, "g" * w]; a.one("armorRightArm", [-8, 21.2, -2], [4, 3, 4], four(cap, 4, 3, 4, "l"), .45, [0, 0, 8], [-6, 23, 0], seed=64, lift=1)
     # ---- cape: four long torn strips under the hair
-    for i, (x0, x1, y1, w, m, ms) in enumerate(((-3.4, -5.6, 4.4, 4, "u", (3, 1, 2, 0)), (-1.2, -1.8, 1.8, 4, "q", (1, 0, 2, 1)), (1.4, 2.0, 2.6, 4, "u", (0, 2, 1, 3)), (3.8, 6.4, 5.0, 5, "q", (0, 1, 3, 1, 4)))): a.strap("sway_cape", (x0, 22.8, 2.9 + .3 * (i % 2)), (x1, y1, 5.8 - .5 * abs(i - 1.5)), w, 1, outside(rag(m, ms)), (x1 * .05, 0, -1), seed=70 + i)
+    for i, (x0, x1, y1, w, m, ms) in enumerate(((-3.4, -5.6, 4.4, 4, "u", (3, 1, 2, 0)), (-1.2, -1.8, 1.8, 4, "q", (1, 0, 2, 1)), (1.4, 2.0, 2.6, 4, "u", (0, 2, 1, 3)), (3.8, 6.4, 5.0, 5, "q", (0, 1, 3, 1, 4)))): a.strap("sway_cape", (x0, 22.8, 2.9 + .3 * (i % 2)), (x1, y1, 5.8 - .5 * abs(i - 1.5)), w, 1, outside(rag(m, ms, "w" if m == "u" else "e")), (x1 * .05, 0, -1), seed=70 + i)
     # ---- skirt: a gold-cut middle strip and torn sides, open over the legs
-    a.strap("sway_skirt_front", (.4, 11.4, -3.2), (.9, 2.8, -4.2), 4, 1, rag("u", (2, 0, 1, 3), "w"), seed=20)
+    a.strap("sway_skirt_front", (.4, 10.6, -3.2), (.9, 2.6, -4.2), 4, 1, rag("u", (2, 0, 1, 3), "g"), seed=20)
     for i, (b, p, q, w, n, m, ms) in enumerate((("sway_skirt_front", (-3.4, 11.4, -2.9), (-5.2, 5.2, -4.2), 4, (-.35, 0, -1), "q", (3, 1, 0, 2)), ("sway_skirt_front", (3.8, 11.4, -2.8), (5.8, 4.0, -4.2), 4, (.35, 0, -1), "q", (0, 2, 1, 3)),
           ("sway_skirt_back", (-4.9, 11.6, .4), (-7.2, 3.4, .9), 5, (-1, 0, .1), "u", (2, 0, 1, 3, 1)), ("sway_skirt_back", (4.9, 11.6, .4), (7.4, 4.4, .9), 5, (1, 0, .1), "u", (1, 3, 0, 1, 2)))): a.strap(b, p, q, w, 1, rag(m, ms), n, seed=22 + i)
     # ---- bracers with a gold star, violet cloth that hangs from the right one, thigh plate, boots
     for s, b in ((-1, "armorRightArm"), (1, "armorLeftArm")): a.one(b, [-7 if s < 0 else 4, 13.2, -2], [3, 5, 4], four(lambda w, h: ["g" * w, "l" * w, "lgl" if w < 4 else "lggl", "l" * w, "g" * w], 3, 5, 4, "l"), .45, seed=40, lift=1)
+    a.one("armorRightArm", [-7, 12, -2], [3, 2, 4], {"front": ["qqq", "TTT"], "back": ["qqq", "ttt"], "left": ["qqqq", "TtTt"], "right": ["qqqq", "TtTt"], "bottom": ["TTT", "ttt", "TTT", "ttt"]}, .5, seed=41, lift=1)      # the fingers, closed round the grip
     a.strap("sway_sleeve", (-6.0, 16.6, 2.6), (-6.4, 10.2, 5.4), 3, 1, rag("u", (2, 0, 1)), (0, 0, 1), seed=43)
     a.strap("armorLeftLeg", (3.6, 11.0, -2.3), (4.0, 6.6, -2.7), 3, 1, lambda w, h, d: sheet((["ggg", "glg", "lyl", "glg", ".g."] + ["..."] * h)[:h], d, "g"), (.3, 0, -1), seed=45, lift=1)
     for s, c in ((-1, "armorRightBoot"), (1, "armorLeftBoot")): a.one(c, [-4 if s < 0 else 0, 0, -2], [4, 6, 4], {"front": ["gllg", "lggl", "llll", "lggl", "llll", "llll"], "back": ["gggg"] + ["llll"] * 5, "left": ["gggg"] + ["llll"] * 5, "right": ["gggg"] + ["llll"] * 5, "bottom": ["llll"] * 4}, .4, seed=44, lift=1)

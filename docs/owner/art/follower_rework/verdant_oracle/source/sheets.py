@@ -18,8 +18,8 @@ def bare(f, w, h, yaw, pitch, across, c):
 def stack(name, *rows): o = P.Image.new("RGB", (max(r.width for r in rows), sum(r.height for r in rows)), (18, 20, 28)); [o.paste(r, (0, sum(q.height for q in rows[:i]))) for i, r in enumerate(rows)]; o.save(os.path.join(OUT, name)); print(name, o.size)
 if __name__ == "__main__":
     want = sys.argv[1:] or ["look", "details", "weapon"]; hold(); new = P.Follower(os.path.join(HERE, "after.json")); C = (0, 1.27, 0); HAND = (0, 1.1, .43)
-    VIEWS = (("front", 0, 5), ("three-quarter", 35, 12), ("right side", 90, 5), ("back", 180, 5)); note = f"{new.cubes} cubes on top of the skin (limit 85), seed {new.weapon_quads} quads (limit 1500). Skin, hair and gown script-made; the seed made in the Blender Python module."
-    row = lambda f, foot, n=4: P.sheet([(l, tile(f, 520, 600, y, p, 2.75, C)) for l, y, p in VIEWS[:n]], n, f.name, foot)
+    VIEWS = (("front", 0, 5), ("three-quarter", 35, 12), ("right side", 90, 5), ("back", 180, 5), ("the seed on both palms", 28, 24)); note = f"{new.cubes} cubes on top of the skin (limit 85), seed {new.weapon_quads} quads (limit 1500). Skin, hair and gown script-made; the seed made in the Blender Python module."
+    row = lambda f, foot, n=5: P.sheet([(l, tile(f, 520, 600, y, p, 2.75, C)) for l, y, p in VIEWS[:n]], n, f.name, foot)
     if "quick" in want: stack(os.environ["QUICK"], row(new, note), P.sheet([("face", tile(new, 693, 560, 0, 3, 1.3, (0, 1.72, 0))), ("hands", tile(new, 693, 560, 25, 14, 1.4, HAND)), ("hands side", tile(new, 694, 560, 90, 5, 1.4, HAND))], 3, "", ""))
     if "look" in want: stack("look_before_after.png", row(P.Follower(os.path.join(HERE, "before.json")), "No cubes and nothing of their own in the hands. Same camera and scale below."), row(new, note))
     W = {"arm_r": [45, 0, 0], "arm_l": [-45, 0, 0], "leg_r": [-45, 0, 0], "leg_l": [45, 0, 0]}; X = {k: [-v[0], 0, 0] for k, v in W.items()}

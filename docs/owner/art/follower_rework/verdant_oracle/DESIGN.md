@@ -16,7 +16,7 @@ Leaf greens in seven flat steps for hair and twigs, a cooler dark green for the 
 | Part | Count | Limit |
 |---|---|---|
 | Cubes on the skin | 85 (62 hair, wreath, flowers, antlers, ears; 23 gown and sleeves) | 85 |
-| Firstleaf, the seed | 779 quads (518 body, 261 glow), 1.05 blocks from the drops to the leaf tips | 1500 |
+| Firstleaf, the seed | 779 quads (518 body, 261 glow), 0.95 blocks from the drops to the leaf tips | 1500 |
 | Moving groups | 13 (`source/groups.txt`) | |
 | skin_check.py with --geo | skin and both cube pieces ok, 0 FAIL | |
 
@@ -32,8 +32,9 @@ Build again: `python3 -B source/build_look.py`, `weapon/make_seed.py` with the B
 ## Honest weak points
 - From straight ahead the white flowers and sleeves look light grey: the game's light on a figure takes about a quarter off faces that look forward.
 - The eyes are two pixels wide each. The face reads as calm and a little serious, not as smiling.
-- Seen from the front the sprout's leaves cover the neck and collar, and from a low camera the chin.
-- The willow twigs are sheets without thickness: from exactly the side they are a thin line.
+- Seen from the front the sprout's leaves cover the collar; the leaves were made smaller and lower so that the chin stays free.
+- The four willow twigs beside the face are sheets without thickness: from exactly the side they are a thin line. The two flowering ones behind are one pixel thick.
+- Behind, two dark lengths hang under two lighter ones that stand off, and the flowering twigs hang free of them; at the cube limit there is no room for more strands.
 - The seed hangs on the right arm. Both arms must keep the hold (no walk swing), as with the Grace; a move that lifts only one arm takes the seed with it.
 - At a 45 degree leg swing the gown opens between the legs, because each half goes with its own leg.
 - The hair is wide (about 1.8 blocks) and will go through walls in narrow rooms.

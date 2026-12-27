@@ -32,8 +32,8 @@
    "mesh": "../weapon/firstleaf.txt",
    "tex": "../weapon/firstleaf.png",
    "glow": "../weapon/firstleaf_glow.png",
-   "length": 1.0512,
-   "grip": 0.3972,
+   "length": 0.9518,
+   "grip": 0.4387,
    "tilt": 32,
    "twist": 132,
    "at": [
