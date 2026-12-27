@@ -64,7 +64,7 @@ class SkillIconsV2Test {
         Map<String, List<String>> sets = manifest();
         assertEquals(Arrays.asList("A-grimoire", "A-buff", "A-ultimate", "A-sym", "B-grimoire"), new ArrayList<>(sets.keySet()), "sets");
         for (String k : new String[] {"A-grimoire", "A-buff", "A-ultimate", "A-sym"}) assertEquals(29, sets.get(k).size(), k);
-        assertEquals(30, sets.get("B-grimoire").size(), "B-grimoire");
+        assertEquals(27, sets.get("B-grimoire").size(), "B-grimoire");
     }
 
     @Test

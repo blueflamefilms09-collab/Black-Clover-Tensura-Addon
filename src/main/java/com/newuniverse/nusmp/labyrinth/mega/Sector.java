@@ -34,6 +34,8 @@ public final class Sector {
      * Holy one, so nothing changes for an old world). Set by the generator at creation.
      */
     public Polarity polarity = Polarity.HOLY;
+    /** The floor's family (its monsters, bosses, hazards, music) when it is not the road's own: set for floors built while the dungeon is one road, null for every older floor. */
+    public Polarity family;
     /** 1.55.0: the 0-based index of this sector within its polarity's chain; for a 1.54.0 save (one chain) it equals {@link #id}. Set by the generator at creation. */
     public int chainIndex;
     /** 1.55.0: how many floors this sector spans ({@link FloorMap#DEFAULT_PER_REGION}); saved so a config change never renumbers a sector that already exists. */
@@ -102,6 +104,10 @@ public final class Sector {
      */
     public boolean cyclic;
 
+    /** 7.50.0 (one dungeon): how often this floor was made fresh again, and the game time somebody last stood on it (0 = not recorded). */
+    public int renewals;
+    public long seenAt, renewedAt;
+
     public final Crucible crucible = new Crucible();
 
     public Sector(int id) {
@@ -114,6 +120,12 @@ public final class Sector {
 
     /** The signed number of this sector's last floor (the Guardian's arena, the decennial floor). */
     public int lastFloor() { return FloorMap.lastFloor(polarity, chainIndex, perRegion); }
+
+    /** The family of this floor: whose monsters, bosses and hazards live here. On an older floor that is its road. */
+    public Polarity family() { return family != null ? family : polarity; }
+
+    /** {@link #lastFloor()} with the sign of the family: which boss, loot side and quest this floor counts for. */
+    public int familyFloor() { return OneRoad.signed(lastFloor(), family()); }
 
     /** Is this sector one floor (the floor model), with stairs, rather than a band of {@link #perRegion} floors? */
     public boolean isFloor() { return FloorMap.isFloorModel(perRegion); }
@@ -204,8 +216,12 @@ public final class Sector {
         t.putString("theme", theme.id());
         t.putInt("threat", threat);
         t.putString("pol", polarity.id());
+        if (family != null) t.putString("fam", family.id());
         t.putInt("chain", chainIndex);
         t.putInt("fpr", perRegion);
+        if (renewals != 0) t.putInt("renewals", renewals);
+        if (seenAt != 0L) t.putLong("seen", seenAt);
+        if (renewedAt != 0L) t.putLong("renewed", renewedAt);
         if (party != 0) t.putInt("party", party);                       // party 0 is the legacy lane: left out, so the save of a world without parties is byte for byte what it was
         t.putString("state", state.name());
         t.putLong("seed", seed);
@@ -249,6 +265,7 @@ public final class Sector {
         s.threat = Math.max(1, t.getInt("threat"));
         Polarity pol = Polarity.fromId(t.getString("pol"));
         s.polarity = pol == null ? Polarity.HOLY : pol;
+        s.family = Polarity.fromId(t.getString("fam"));
         s.chainIndex = t.contains("chain") ? Math.max(0, t.getInt("chain")) : s.id;
         s.perRegion = t.contains("fpr") ? Math.max(1, t.getInt("fpr")) : FloorMap.DEFAULT_PER_REGION;
         s.party = t.contains("party") ? Math.max(0, Math.min(MegaGrid.MAX_PARTIES - 1, t.getInt("party"))) : 0;     // no saved value (every world before 1.58.0) = the shared lane
@@ -286,6 +303,9 @@ public final class Sector {
         if (t.contains("sbk")) s.stairBack = BlockPos.of(t.getLong("sbk"));
         if (t.contains("sfw")) s.stairForward = BlockPos.of(t.getLong("sfw"));
         if (t.contains("sfp")) s.stairForwardPad = BlockPos.of(t.getLong("sfp"));
+        s.renewals = t.getInt("renewals");
+        s.seenAt = t.getLong("seen");
+        s.renewedAt = t.getLong("renewed");
         s.cyclic = t.getBoolean("cyc");                                 // no saved value (every sector before 1.83.0) = the old generator
         if (t.contains("crucible")) s.crucible.load(t.getCompound("crucible"));
         return s;

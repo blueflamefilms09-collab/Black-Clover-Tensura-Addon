@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.floors;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the floors and the Directional Lock, {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-floors-server.toml}, section {@code [floors]}.
+ * Why: server config of the floors and the Directional Lock, {@code world/serverconfig/anime_multiverse/labyrinth-mega-floors-server.toml}, section {@code [floors]}.
  * Its own file (the pattern of {@code MegaConfig} and {@code DndConfig}) so this builder's switches never share a spec with another builder's, and an
  * owner who dislikes the lock can turn it off without touching anything else of the Mega-Dungeon. Every value is a plain {@code define} /
  * {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading) and every reader goes through
@@ -12,7 +12,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class FloorsConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue LOCK_ENABLED, HARD_LOCK, OPS_BYPASS;
+    public static final ModConfigSpec.BooleanValue ONE_ROAD, LOCK_ENABLED, HARD_LOCK, OPS_BYPASS;
     public static final ModConfigSpec.IntValue LOCK_AT_FLOOR, PER_REGION, PER_SECTOR, TRACK_EVERY_TICKS;
     /** How the rooms of a sector are cut into floors: "even" (default) or "arena" (the design brief's rule); see {@code FloorBands.Strategy}. */
     public static final ModConfigSpec.ConfigValue<String> BANDING;
@@ -22,6 +22,8 @@ public final class FloorsConfig {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("floors");
+        ONE_ROAD = b.comment("7.64.0: the dungeon is ONE road (floors 1, 2, 3 ...) that mixes holy and abyssal floors; every gate leads to it, nobody is locked to a side, and a player's depth is the deeper of their two old depths. false = the old Holy and Abyssal roads (then lockEnabled and the keys below count again). Floors that exist keep their look either way.")
+                .define("oneRoad", true);
         LOCK_ENABLED = b.comment("The Directional Lock: once a player has cleared floor lockAtFloor of the Holy road (+) or the Abyssal road (-), the opposite road is closed to them (the way back to Floor 0 stays open). false = both roads are always open and nobody is ever locked.")
                 .define("lockEnabled", true);
         LOCK_AT_FLOOR = b.comment("How deep the first road must be cleared before it locks: 1 = clearing Floor +1 or -1 (the owner's rule), 3 = the lock closes when floor 3 is cleared, and until then both roads can still be tried. A floor is cleared by moving on from it to a deeper one.")
@@ -40,6 +42,7 @@ public final class FloorsConfig {
                 .defineInRange("trackEveryTicks", 10, 5, 100);
         b.pop();
         SPEC = b.build();
+        com.newuniverse.nusmp.labyrinth.mega.OneRoad.source(() -> get(ONE_ROAD));
     }
 
     private FloorsConfig() {}

@@ -75,6 +75,8 @@ Everything else is the mod's own trigger `anime_multiverse:event` (implemented i
 | `devil.union` | - | 2 | 1 | devil union |
 | `dungeon.entered` | - | 2 | 1 | enter the dungeon by any door (no longer fired since the Living Dungeon was removed in 1.58.0; the criterion stays in the advancement so saved progress counts) |
 | `dungeon.floor_boss` | goliath or charybdis | 4 | 1 | floor boss dies |
+| `grimoire.fused` | magic id of the grimoire | 1 | 1 | two attributes fused into one grimoire (GrimoireAcceptance.applyFusion) |
+| `grimoire.turned` | magic id of the grimoire | 1 | 1 | the open grimoire turns to another spell (GrimoireSummon.flip) |
 | `grimoire.kingdom` | clover, spade, heart or diamond (extra key requested by the data side) | 8 | 1 | same moment as grimoire.received, one event per grant (extra key) |
 | `grimoire.opened` | - | 1 | 1 | grimoire GUI open (GrimoireItem) |
 | `grimoire.received` | magic id lower case (what the Java side sends) | 3 | 1, 5 | ceremony / altar grant (multiverse/Ceremony) |
@@ -110,6 +112,7 @@ Everything else is the mod's own trigger `anime_multiverse:event` (implemented i
 | `song.sung` | - | 2 | 1 | song/SongTicker first pulse |
 | `spell.cast` | magic id = MagicType name lower case (flame, black_oil, world_tree ...) | 426 | 1, 3, 25, 50, 500 | GrimoireBook.castPage success path |
 | `spell.cast.signature` | magic id | 214 | 1, 10, 50 | same, when the page is a signature page |
+| `spell.crafted` | metal | 2 | iron, hihiirokane | a crafted Reinforcement page is written into the grimoire (`book/CraftedSpells`) |
 | `spell.distinct` | - | 6 | 5, 10, 25, 50, 105 | fired once the first time a player casts a magic id never cast before; the counter is the number of distinct magics (extra key) |
 | `spirit.contract` | - | 2 | 1 | spirit contract signed |
 | `squad.captain` | - | 1 | 1 | multiverse/Squads |

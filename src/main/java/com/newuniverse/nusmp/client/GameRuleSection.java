@@ -29,10 +29,10 @@ public final class GameRuleSection {
     private static void arrange(ScreenEvent.Init.Post event) {
         if (!(event.getScreen() instanceof EditGameRulesScreen screen)) return;
         try {
-            Set<String> ours = new HashSet<>();
+            Set<String> ours = new HashSet<>(), series = new HashSet<>();
             GameRules.visitGameRuleTypes(new GameRules.GameRuleTypeVisitor() {
                 @Override public <T extends GameRules.Value<T>> void visit(GameRules.Key<T> key, GameRules.Type<T> type) {
-                    if (key.getId().startsWith("nusmp") || key.getId().equals("devilSeverOnKill")) ours.add(Component.translatable(key.getDescriptionId()).getString().replace(" ", ""));
+                    if (key.getId().startsWith(com.newuniverse.nusmp.migrate.OldNames.RULE)) (key.getId().startsWith("animeMultiverseSkills") ? series : ours).add(Component.translatable(key.getDescriptionId()).getString().replace(" ", ""));
                 }
             });
             for (var child : screen.children()) {
@@ -41,9 +41,13 @@ public final class GameRuleSection {
                 List<Object> mine = new ArrayList<>();
                 for (Object row : rows) if (ours.contains(label(row))) mine.add(row);
                 if (mine.isEmpty()) return;
-                Object heading = heading(screen, Component.literal("Multiverse of Anime").withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW));
+                List<Object> skills = new ArrayList<>();
+                for (Object row : rows) if (series.contains(label(row))) skills.add(row);
                 rows.removeAll(mine);
-                mine.add(0, heading);
+                rows.removeAll(skills);
+                mine.add(0, heading(screen, Component.literal("Multiverse of Anime").withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW)));
+                skills.add(0, heading(screen, Component.literal("Multiverse of Anime: skills by series").withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW)));
+                mine.addAll(skills);
                 rows.addAll(0, mine);
             }
         } catch (ReflectiveOperationException | RuntimeException failed) {

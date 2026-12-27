@@ -46,6 +46,9 @@ public final class FloorsCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> command() {
         return Commands.literal("floors").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("here").executes(ctx -> here(ctx.getSource())))
+                .then(Commands.literal("family").then(Commands.argument("side", StringArgumentType.word())
+                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(new String[] {"holy", "abyssal"}, builder))
+                        .executes(ctx -> family(ctx.getSource(), StringArgumentType.getString(ctx, "side")))))
                 .then(Commands.literal("player").then(Commands.argument("target", EntityArgument.player())
                         .executes(ctx -> show(ctx.getSource(), EntityArgument.getPlayer(ctx, "target")))))
                 .then(Commands.literal("set").then(Commands.argument("target", EntityArgument.player())
@@ -90,9 +93,21 @@ public final class FloorsCommand {
         int floor = r.floor != 0 ? r.floor : s.firstFloor();
         ok(src, text("here.line", "Floor %s: band %s of %s, %s, sector %s (chain index %s), room #%s (%s), threat %s.",
                 FloorsText.floor(floor), FloorMap.band(floor, s.perRegion), s.perRegion, FloorsText.road(s.polarity), s.id, s.chainIndex, r.id, r.kind.name().toLowerCase(Locale.ROOT), FloorMap.threat(floor)));
+        ok(src, text("here.family", "Family: %s. The dungeon has %s.", s.family().id(), com.newuniverse.nusmp.labyrinth.mega.OneRoad.on() ? "one road" : "two roads"));
         if (r.floor == 0) ok(src, text("here.unnumbered", "This room has no floor number yet (the sector was never numbered): run floors assign %s.", s.id));
         if (FloorMap.isDecennial(floor, s.perRegion)) ok(src, text("here.boss", "This is a boss floor (the last of its sector)."));
         return ok(src, text("here.tracker", "The tracker has you on floor %s.", FloorsText.floor(FloorTracker.currentFloor(p))));
+    }
+
+    /** Changes whose monsters, bosses and hazards live on the floor the operator stands on (its look stays; what already spawned stays too). */
+    private static int family(CommandSourceStack src, String word) throws CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        Polarity side = Polarity.fromId(word.trim().toLowerCase(Locale.ROOT));
+        Sector s = MegaDungeon.in(p.serverLevel()) ? MegaDungeon.sectorAt(p.serverLevel(), p.blockPosition()) : null;
+        if (side == null || s == null) return fail(src, text("family.no", "Stand on a floor of the Mega-Dungeon and say holy or abyssal."));
+        s.family = side;
+        MegaData.get(src.getServer()).setDirty();
+        return ok(src, text("family.ok", "Floor %s is of the %s family now.", FloorsText.floor(s.firstFloor()), side.id()));
     }
 
     // ---------------------------------------------------------------- a player's state

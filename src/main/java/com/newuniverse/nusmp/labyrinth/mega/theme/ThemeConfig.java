@@ -5,17 +5,17 @@ import com.newuniverse.nusmp.relics.Grade;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Region Themes and the Crucible of Choice, {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-theme-server.toml}, section
+ * Why: server config of the Region Themes and the Crucible of Choice, {@code world/serverconfig/anime_multiverse/labyrinth-mega-theme-server.toml}, section
  * {@code [theme]}. Its own spec (the pattern of {@code DndConfig} and {@code MegaConfig}) so this builder's switches never edit another builder's
  * file, and so an owner who finds the catastrophes too harsh or too soft can retune them without a mod update: nothing here could be balanced in a
  * game before it shipped, so every number a player feels (flood length and strength, collapse damage, spirit strength and patience) is a key. Plain
  * {@code define} / {@code defineInRange} only (never {@code defineInList}: a list-validated value throws while the server is still loading) and every
  * reader goes through {@link #get}, which answers the default while the spec is not loaded yet (a processor can run before SERVER configs are read).
- * The lead registers it with {@code modContainer.registerConfig(ModConfig.Type.SERVER, ThemeConfig.SPEC, "nusmp/nusmp-labyrinth-mega-theme-server.toml")}.
+ * The lead registers it with {@code modContainer.registerConfig(ModConfig.Type.SERVER, ThemeConfig.SPEC, "anime_multiverse/labyrinth-mega-theme-server.toml")}.
  */
 public final class ThemeConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue CRUCIBLE_ENABLED, AMBIENT_ENABLED, SHOW_ROADS;
+    public static final ModConfigSpec.BooleanValue CRUCIBLE_ENABLED, AMBIENT_ENABLED, SHOW_ROADS, RELIC_HALL;
     public static final ModConfigSpec.IntValue OFFER_COUNT, FLOOD_SECONDS, SPIRIT_MINUTES, COLLAPSE_SECONDS;
     public static final ModConfigSpec.ConfigValue<String> MIN_GRADE;
     public static final ModConfigSpec.DoubleValue FLOOD_AMPLIFIER_PER_THREAT, COLLAPSE_DAMAGE, COLLAPSE_DAMAGE_PER_THREAT, SPIRIT_HEALTH_PER_THREAT, SPIRIT_DAMAGE_PER_THREAT;
@@ -34,6 +34,9 @@ public final class ThemeConfig {
         SHOW_ROADS = b.comment("When a vault's relics appear, tell the people inside which road each one leads to (the theme of the next ten floors), and tell them again when one is taken.",
                         "false = they choose blind and only learn the road from what the next region looks like.")
                 .define("showRoads", true);
+        RELIC_HALL = b.comment("7.52.0: touching a pedestal of a vault, or the line in chat, opens the hall (Veldanava, Miren, Asta or Noelle) with the vault's relics on stands, and the choice is made there. The rules are the same: one relic per vault, the first choice counts.",
+                        "false = as before: touching a pedestal takes its relic at once.")
+                .define("relicHall", true);
         FLOOD_SECONDS = b.comment("How long the toxic magicule flood lasts (it ends sooner when nobody is left in the vault).")
                 .defineInRange("floodSeconds", 30, 5, 300);
         FLOOD_AMPLIFIER_PER_THREAT = b.comment("Magicule sickness level of the flood = round((threat - 1) * this), at most 4. 0 = always level 0 (the flood only slows).")

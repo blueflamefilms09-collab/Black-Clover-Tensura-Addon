@@ -86,7 +86,7 @@ public final class GrimoireAcceptance {
         GrimoireCover cover = kingdom.coverFor(leaves);
         MagicType magic;
         Devil devil = null;
-        // 0.48: Anti-Magic is event-only (gamerule nusmpAntiMagicEventOnly / config antiMagicEventOnly): an empty soul rolls like any other
+        // 0.48: Anti-Magic is event-only (gamerule animeMultiverseAntiMagicEventOnly / config antiMagicEventOnly): an empty soul rolls like any other
         if (leaves >= 5 && "EMPTY".equals(soul) && !com.newuniverse.nusmp.NUGameRules.antiMagicEventOnly(player.level())) {
             magic = MagicType.ANTI_MAGIC;
             devil = Devil.LIEBE;
@@ -106,7 +106,7 @@ public final class GrimoireAcceptance {
     public static List<MagicType> starterPool(String soul) {
         List<MagicType> starters = new java.util.ArrayList<>();
         for (String s : com.newuniverse.nusmp.multiverse.MultiverseConfig.get(com.newuniverse.nusmp.multiverse.MultiverseConfig.STARTER_MAGICS)) {
-            try { MagicType t = MagicType.valueOf(s.trim().toUpperCase()); if (t != MagicType.ANTI_MAGIC && t != MagicType.KOTODAMA && !starters.contains(t)) starters.add(t); }   // 0.47: Kotodama is never rolled
+            try { MagicType t = MagicType.valueOf(s.trim().toUpperCase()); if (t != MagicType.ANTI_MAGIC && t != MagicType.KOTODAMA && !t.removed() && !starters.contains(t)) starters.add(t); }   // 0.47: Kotodama is never rolled
             catch (IllegalArgumentException ignored) {}
         }
         if (starters.isEmpty()) starters.addAll(List.of(MagicType.FLAME, MagicType.WATER, MagicType.WIND, MagicType.EARTH));
@@ -266,6 +266,7 @@ public final class GrimoireAcceptance {
             GrimoireItem.setFusion(held, fusion, bornName);
             GrimoireSlot.set(player, held);
         }
+        if (!fusion.isEmpty()) com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(player, "grimoire.fused", grimoire.name().toLowerCase(java.util.Locale.ROOT));
         return sig;
     }
 

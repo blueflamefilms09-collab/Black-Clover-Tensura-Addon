@@ -7,7 +7,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why (docs/wings_on_back.md): {@code visual.wingsOnBack} in {@code config/nusmp/nusmp-wingsonback-client.toml}, a CLIENT config (it only changes how wings look). On (the default): a wing worn on a player that the
+ * Why (docs/wings_on_back.md): {@code visual.wingsOnBack} in {@code config/anime_multiverse/wingsonback-client.toml}, a CLIENT config (it only changes how wings look). On (the default): a wing worn on a player that the
  * files draw sweeping to the front of the body (the devil, Black Clover boss and several armour wings) is drawn on the back, sweeping backward, like the Djinn and Corundum wings ({@link WingFrame}). Off: the files
  * exactly as they were drawn before. The value is mirrored into the pure {@link WingFrame} switch when the file loads or reloads, the way {@code FlatPropsConfig} does; the dedicated server never registers it.
  */
@@ -28,7 +28,7 @@ public final class WingsOnBackConfig {
 
     /** Client side only: registers the file and keeps the pure switch in step with it. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-wingsonback-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/wingsonback-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }

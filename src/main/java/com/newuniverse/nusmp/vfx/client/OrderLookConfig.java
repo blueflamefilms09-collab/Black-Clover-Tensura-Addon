@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.vfx.client;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** CLIENT settings of New Order's looks: nusmp/nusmp-neworder-client.toml. */
+/** CLIENT settings of New Order's looks: anime_multiverse/neworder-client.toml. */
 public final class OrderLookConfig {
     private OrderLookConfig() {}
 

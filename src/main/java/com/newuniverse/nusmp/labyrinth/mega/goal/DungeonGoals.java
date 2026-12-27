@@ -52,8 +52,9 @@ public final class DungeonGoals {
     private DungeonGoals() {}
 
     private static final String KEY_TAG = "nusmp_floor_key";
-    private static final double KEY_REACH = 3.0, KEY_SHOW = 40.0;
-    private static final Map<Integer, BlockPos> KEY_AT = new HashMap<>();
+    private static final double KEY_REACH = 3.0, KEY_SHOW = 40.0, KEY_STAYS = 16.0;
+    private static final int KEY_PLACES = 6;
+    private static final Map<Integer, List<BlockPos>> KEY_AT = new HashMap<>();
     private static boolean pruned;
 
     static final FloorListener LISTENER = new FloorListener() {
@@ -89,28 +90,44 @@ public final class DungeonGoals {
                 if (DepthConfig.get(DepthConfig.ELITES)) can.add(StairsGoal.Kind.HUNT);
             }
         }
-        if (keyAt(s) != null) can.add(StairsGoal.Kind.KEY);
-        return StairsGoal.plan(s.seed, s.firstFloor(), can);
+        if (!keyPlaces(s).isEmpty()) can.add(StairsGoal.Kind.KEY);
+        return StairsGoal.plan(s.seed, s.firstFloor(), can, DepthConfig.get(DepthConfig.KEY_EVERY_FLOOR));
     }
 
-    /** Where the floor key lies: a monster's standing place in the ordinary room that is farthest from both stairs, so it is never on the straight way. Null when the floor has none. */
-    static BlockPos keyAt(Sector s) {
+    /**
+     * The places of the floor key: a monster's standing place in each of the ordinary rooms farthest from both stairs, the farthest first, so it is never on the straight way. It starts in the
+     * first and moves among them ({@link #moveKey}). Empty when the floor has none.
+     */
+    static List<BlockPos> keyPlaces(Sector s) {
         return KEY_AT.computeIfAbsent(s.id, id -> {
-            BlockPos from = SectorGenerator.padOf(s), best = null;
-            double far = -1.0;
-            if (from == null || s.stairForward == null) return null;
+            BlockPos from = SectorGenerator.padOf(s);
+            if (from == null || s.stairForward == null) return List.of();
+            Map<Integer, BlockPos> byRoom = new LinkedHashMap<>();
             for (Marker m : s.markers) {
                 if (m.kind() != MarkerKind.SPAWN) continue;
                 Room r = s.roomAt(m.pos());
                 if (r == null || r.kind != RoomKind.HALL && r.kind != RoomKind.SET_PIECE && r.kind != RoomKind.TREASURE && r.kind != RoomKind.CAVERN) continue;
-                double d = Math.sqrt(m.pos().distSqr(from)) + Math.sqrt(m.pos().distSqr(s.stairForward));
-                if (d > far) {
-                    far = d;
-                    best = m.pos();
-                }
+                byRoom.putIfAbsent(r.id, m.pos());
             }
-            return best;
+            List<BlockPos> all = new ArrayList<>(byRoom.values());
+            all.sort(java.util.Comparator.comparingDouble(b -> -Math.sqrt(b.distSqr(from)) - Math.sqrt(b.distSqr(s.stairForward))));
+            return List.copyOf(all.subList(0, Math.min(KEY_PLACES, (all.size() + 1) / 2)));
         });
+    }
+
+    /** Where the floor key is now, or null when the floor has none. */
+    static BlockPos keyAt(ServerLevel level, Sector s) {
+        List<BlockPos> at = keyPlaces(s);
+        return at.isEmpty() ? null : at.get(StairsGoal.keyPlace(s.seed, GoalData.get(level.getServer()).of(s.id).hop, at.size()));
+    }
+
+    /** The key goes to another place of the floor. */
+    static void moveKey(ServerLevel level, Sector s) {
+        GoalData data = GoalData.get(level.getServer());
+        GoalData.Floor f = data.of(s.id);
+        f.hop++;
+        f.hopAt = f.seconds;
+        data.setDirty();
     }
 
     private static Room holdRoom(Sector s) {
@@ -138,7 +155,7 @@ public final class DungeonGoals {
     private static BlockPos where(ServerLevel level, Sector s, StairsGoal.Kind k, BlockPos from) {
         switch (k) {
             case HUNT: return GuaranteedSquads.rooms(s).get(0).center();
-            case KEY: return keyAt(s);
+            case KEY: return keyAt(level, s);
             case HOLD: return holdRoom(s).center();
             default:
                 BlockPos best = null;
@@ -155,6 +172,7 @@ public final class DungeonGoals {
     // ---------------------------------------------------------------- the stairs
     static boolean sealed(ServerLevel level, Sector s) {
         if (!asks(level, s) || GoalData.get(level.getServer()).of(s.id).seal != StairsGoal.Seal.CLOSED || plan(level, s).isEmpty()) return false;
+        if (com.newuniverse.nusmp.labyrinth.mega.party.PartyService.oneDungeon()) return true;           // the floors behind were climbed by others; whoever comes now earns the stairs on a fresh floor
         return MegaData.get(level.getServer()).chainSector(s.party, s.polarity, s.chainIndex + 2) == null;   // the floor after the next exists only once a party has been on the next: an old world's climbed floors stay open
     }
 
@@ -234,17 +252,30 @@ public final class DungeonGoals {
                 }
                 return f.hold >= StairsGoal.HOLD_SECONDS;
             default:
-                BlockPos at = keyAt(s);
-                double near = Double.MAX_VALUE;
-                for (ServerPlayer p : party) near = Math.min(near, p.distanceToSqr(at.getX() + 0.5, at.getY(), at.getZ() + 0.5));
+                BlockPos at = keyAt(level, s);
+                for (BlockPos old : keyPlaces(s)) if (!old.equals(at) && nearest(party, old) <= KEY_SHOW * KEY_SHOW) keys(level, old).forEach(ItemEntity::discard);    // a key left behind in a room that was not loaded
+                double near = nearest(party, at);
                 if (near <= KEY_REACH * KEY_REACH) {
                     keys(level, at).forEach(ItemEntity::discard);
                     level.playSound(null, at, SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.7f, 1.5f);
                     return true;
                 }
+                int moves = DepthConfig.get(DepthConfig.KEY_MOVES) * 60;
+                if (moves > 0 && keyPlaces(s).size() > 1 && f.seconds - f.hopAt >= moves && near > KEY_STAYS * KEY_STAYS) {
+                    if (near <= KEY_SHOW * KEY_SHOW) keys(level, at).forEach(ItemEntity::discard);
+                    moveKey(level, s);
+                    tell(party, text(GoalText.KEY_MOVED), ChatFormatting.GOLD);
+                    return false;
+                }
                 if (near <= KEY_SHOW * KEY_SHOW && keys(level, at).isEmpty()) showKey(level, at);
                 return false;
         }
+    }
+
+    private static double nearest(List<ServerPlayer> party, BlockPos at) {
+        double near = Double.MAX_VALUE;
+        for (ServerPlayer p : party) near = Math.min(near, p.distanceToSqr(at.getX() + 0.5, at.getY(), at.getZ() + 0.5));
+        return near;
     }
 
     static List<ItemEntity> keys(ServerLevel level, BlockPos at) { return level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(2.0), i -> i.getTags().contains(KEY_TAG)); }

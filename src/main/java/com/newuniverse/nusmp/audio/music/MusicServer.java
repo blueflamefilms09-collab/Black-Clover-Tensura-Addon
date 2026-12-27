@@ -73,7 +73,7 @@ public final class MusicServer {
     private static MusicState inDungeon(MinecraftServer server, ServerLevel level, ServerPlayer p) {
         Sector s = MegaData.get(server).sectorAt(p.blockPosition());
         String theme = s == null || s.theme == null ? "" : s.theme.id();
-        int polarity = s == null || s.polarity == null ? 1 : s.polarity.sign();
+        int polarity = s == null || s.polarity == null ? 1 : s.family().sign();
         boolean rift = RiftRules.slotAt(p.getX(), p.getZ()) >= 0;
         boolean safe = MegaDungeon.inSafeZone(level, p.blockPosition());
         boolean boss = false;

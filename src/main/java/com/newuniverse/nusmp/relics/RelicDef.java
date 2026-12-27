@@ -80,7 +80,7 @@ public final class RelicDef {
     }
 
     // ---------------------------------------------------------------- the fluent part
-    /** Needs attunement: it works only for the player it is attuned to (at most three such relics per player). */
+    /** Needs attunement: it works only for the player it is attuned to (at most {@code relics.maxAttuned} such relics per player, 4 by default). */
     public RelicDef attune() { RelicDef d = copy(); d.attune = true; return d; }
 
     /** A 3D hand mesh exists (weapon_meshes/&lt;id&gt;.txt, textures/entity/weapon/&lt;id&gt;.png and _glow.png, models/item/&lt;id&gt;_icon.json). */

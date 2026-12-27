@@ -24,7 +24,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew && ./gradlew build --continue --no-daemon --console=plain
+      - run: |
+          mkdir -p ~/.gradle/init.d && cp tools/ci/central_mirror.gradle ~/.gradle/init.d/      # Maven Central refuses the shared CI machines (429)
+          chmod +x gradlew && ./gradlew build --continue --no-daemon --console=plain
       - if: always()
         run: ls -l build/libs
 
@@ -45,7 +47,7 @@ jobs:
       - name: Packages for a virtual display and software GL
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libglu1-mesa mesa-utils libxxf86vm1 libxrandr2 libxinerama1 libxcursor1 libxi6 libopenal1 python3-pil
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libglu1-mesa mesa-utils ffmpeg fonts-dejavu-core libxxf86vm1 libxrandr2 libxinerama1 libxcursor1 libxi6 libopenal1 python3-pil
 
       - name: TerraBlender jar (Tensura needs it; the project does not declare it)
         run: |
@@ -80,11 +82,18 @@ jobs:
           print("downloaded", f["filename"])
           PY3
 
+      - name: The Classic Looks add-on beside the mod, only for the token [with-classic]
+        if: contains(github.event.head_commit.message, '[with-classic]')
+        run: |
+          chmod +x gradlew && ./gradlew classicJar --no-daemon --console=plain
+          cp build/libs/anime-classic-looks-*.jar run/client/mods/ && ls -l run/client/mods
+
       - name: Run the client and take the screenshots
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           chmod +x gradlew
+          mkdir -p ~/.gradle/init.d && cp tools/ci/central_mirror.gradle ~/.gradle/init.d/      # Maven Central refuses the shared CI machines (429)
           mkdir -p run/client
           printf 'onboardAccessibility:false\nguiScale:2\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nfullscreen:false\n' > run/client/options.txt
           export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe MESA_GL_VERSION_OVERRIDE=4.5 MESA_GLSL_VERSION_OVERRIDE=450 ALSOFT_DRIVERS=null
@@ -96,22 +105,44 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-neworder]"* ]]; then export CLIENTSHOT_SCENE=neworder; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-ofa]"* ]]; then export CLIENTSHOT_SCENE=ofa; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-held]"* ]]; then export CLIENTSHOT_SCENE=held; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-tower]"* ]]; then export CLIENTSHOT_SCENE=tower; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat]"* ]]; then export CLIENTSHOT_SCENE=blackcat; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-film]"* ]]; then export CLIENTSHOT_SCENE=blackcatfilm; LIMIT=45m; fi      # the awakening tick by tick, joined into films below
           LIMIT=20m
+          if [[ "$COMMIT_MESSAGE" == *"[shot-ofafilm]"* ]]; then export CLIENTSHOT_SCENE=ofafilm; LIMIT=45m; fi    # One For All move by move, recorded frame by frame
+          if [[ "$COMMIT_MESSAGE" == *"[shot-hchhfilm]"* ]]; then export CLIENTSHOT_SCENE=hchhfilm; LIMIT=45m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-looks]"* ]]; then export CLIENTSHOT_SCENE=looks; LIMIT=45m; fi      # 16 looks and 52 move effects: more pictures, more time
           if [[ "$COMMIT_MESSAGE" == *"[shot-relics]"* ]]; then export CLIENTSHOT_SCENE=relics; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-crossbows]"* ]]; then export CLIENTSHOT_SCENE=crossbows; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-djinnarms]"* ]]; then export CLIENTSHOT_SCENE=djinnarms; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-cattail]"* ]]; then export CLIENTSHOT_SCENE=cattail; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-grimoires]"* ]]; then export CLIENTSHOT_SCENE=grimoires; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-forge]"* ]]; then export CLIENTSHOT_SCENE=forge; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-veldanava]"* ]]; then export CLIENTSHOT_SCENE=veldanava; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-gacha]"* ]]; then export CLIENTSHOT_SCENE=gacha; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-stands]"* ]]; then export CLIENTSHOT_SCENE=stands; LIMIT=30m; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-flow]"* ]]; then export CLIENTSHOT_SCENE=flow; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-trio]"* ]]; then export CLIENTSHOT_SCENE=trio; LIMIT=30m; fi
+          if [[ "$COMMIT_MESSAGE" =~ \[trio:([a-z_|]+)\] ]]; then export CLIENTSHOT_ONLY="${BASH_REMATCH[1]}"; fi      # with [shot-trio]: only the takes with one of these words in them, e.g. [trio:soul_bind|mud]
           if [[ "$COMMIT_MESSAGE" == *"[shot-djinn]"* ]]; then export CLIENTSHOT_SCENE=djinn; LIMIT=45m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-djinn-lag]"* ]]; then export CLIENTSHOT_SCENE=djinn CLIENTSHOT_VIDEO=speed; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-djinn-film]"* ]]; then export CLIENTSHOT_SCENE=djinn CLIENTSHOT_VIDEO=1; LIMIT=45m; fi      # a picture of every tick, joined into films below
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
-          timeout --signal=KILL $LIMIT xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
+          timeout --signal=KILL $LIMIT xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
+
+      - name: Join recorded frames into videos (artifact only, nothing is committed)
+        if: always()
+        run: |
+          cd run/client/clientshot/film 2>/dev/null || exit 0
+          for d in */; do
+            d=${d%/}
+            title=$(echo "${d#*_}" | tr '_' ' ')
+            ffmpeg -loglevel error -y -framerate 20 -pattern_type glob -i "$d/f*.png" -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='$title':fontsize=34:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=12:x=(w-tw)/2:y=24,format=yuv420p" -c:v libx264 -crf 23 "$d.mp4" && rm -rf "$d"
+          done
+          ls -l
 
       - name: Djinn films (docs/previews/ingame/film_<djinn>.mp4), only for the token [shot-djinn-film]
         if: contains(github.event.head_commit.message, '[shot-djinn-film]')
@@ -129,9 +160,10 @@ jobs:
         if: always()
         run: |
           python3 - <<'PY'
-          import glob, base64, io
+          import glob, base64, io, os
           from PIL import Image
           for p in sorted(glob.glob('run/client/clientshot/*.png')):
+              if os.path.basename(p).startswith('stand_'): continue      # hundreds of pictures: they stay in the artifact
               im = Image.open(p).convert('RGB')
               w, h = im.size
               for tag, box, scale in (('mid', (w // 2 - 200, h // 2 - 180, w // 2 + 200, h // 2 + 180), 2),):
@@ -150,6 +182,8 @@ jobs:
       - name: Hero weapon contact sheets, committed to this branch (docs/previews/ingame)
         if: always()
         run: |
+          # a scene without hero or system pictures leaves this step's files alone (two runs at once used to clash on hero_log.txt)
+          if ! compgen -G 'run/client/clientshot/hero*.png' >/dev/null && ! compgen -G 'run/client/clientshot/system_*.png' >/dev/null; then exit 0; fi
           python3 - <<'PY'
           import glob, os
           from PIL import Image, ImageDraw
@@ -176,7 +210,12 @@ jobs:
               sheet.save('docs/previews/ingame/%s.jpg' % ('hero_third_person' if kind == 'hero3' else 'hero_first_person'), quality=82)
               print('sheet', kind, sheet.size, len(files))
           for p in sorted(glob.glob('run/client/clientshot/system_*.png')):       # 7.x: the Shinso System screen shots, one jpg each
-              Image.open(p).convert('RGB').save('docs/previews/ingame/' + os.path.basename(p)[:-4] + '.jpg', quality=88)
+              im = Image.open(p).convert('RGB')
+              if 'system_grim_' in p and im.height == 1080:                         # the grimoires in full HD: the part with the book, and not every moment of it
+                  if any(k in p for k in ('_1_opening', '_2_pages', '_6_spell', '_7_closing')):
+                      continue
+                  im = im.crop((130, 0 if 'julius' in p else 270, 1900, 1080))
+              im.save('docs/previews/ingame/' + os.path.basename(p)[:-4] + '.jpg', quality=88)
               print('system shot', p)
           PY
           grep -E "djinn speed|clientshot\] hero|clientshot\] server menu|\[CHAT\].*(hero|Legendary|Vassal|Bound|Released|summon)|anime_multiverse.*heroweapon|WeaponRenderer|MeshCap" client.log | cut -c1-600 | head -400 > docs/previews/ingame/hero_log.txt || true
@@ -185,7 +224,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame
             git commit -m "In-game screenshots of the hero weapons (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -208,7 +247,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/followers_*
             git commit -m "In-game screenshots of the follower kits (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -228,7 +267,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/pact_*
             git commit -m "In-game screenshots of the Silver Tongue scroll (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -243,7 +282,22 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/neworder_*
             git commit -m "In-game screenshots of New Order (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi
+
+      - name: One For All pictures, committed to this branch (docs/previews/ingame)
+        if: always()
+        run: |
+          mkdir -p docs/previews/ingame
+          if ls run/client/clientshot/ofa_*.png >/dev/null 2>&1; then
+            cp run/client/clientshot/ofa_*.png docs/previews/ingame/
+            grep -E "clientshot\] ofa" client.log | cut -c1-400 > docs/previews/ingame/ofa_log.txt || true
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/previews/ingame/ofa_*
+            git commit -m "In-game screenshots of One For All (from the client screenshot run) [skip ci]" || exit 0
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -258,7 +312,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/blackcat_*
             git commit -m "In-game screenshots of the Black Cat race (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 

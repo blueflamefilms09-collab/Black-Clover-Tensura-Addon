@@ -48,8 +48,7 @@ public final class MagicProfiles {
             MagicProfile o = OVERRIDES.get(c);
             if (o != null) return o;
             if (!MagicKeys.isMerged(c)) {
-                MagicType t = MagicType.lookup(c);
-                if (t != null) return of(t);
+                for (MagicType t : MagicType.values()) if (t.name().equals(c)) return of(t);      // not lookup(): a removed magic keeps its own profile
             }
             MagicProfile d = DERIVED.get(c);
             if (d == null) { d = new FallbackMagicProfile(c); DERIVED.put(c, d); }

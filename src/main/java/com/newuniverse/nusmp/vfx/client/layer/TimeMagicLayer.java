@@ -2,6 +2,8 @@ package com.newuniverse.nusmp.vfx.client.layer;
 
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
+import com.newuniverse.nusmp.vfx.client.flow.TimeArms;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -55,10 +57,15 @@ public class TimeMagicLayer extends AbstractVfxLayer {
     @Override
     public void onSpawn(VfxInstance inst) {
         if (inst.shape == VfxShape.TIME_CLOCK) VfxShake.add(inst.payload.from(), 1.6f, 14);
+        if (inst.shape == VfxShape.TIME_ACCEL) TimeArms.start(inst);
     }
+
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = what follows
         switch (inst.shape) {
             case TIME_STASIS -> stasis(inst, ctx, buf);
             case TIME_CLOCK -> clock(inst, ctx, buf);

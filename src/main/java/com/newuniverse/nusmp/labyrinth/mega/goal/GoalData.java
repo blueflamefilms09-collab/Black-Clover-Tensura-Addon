@@ -17,7 +17,7 @@ public final class GoalData extends SavedData {
 
     /** {@code done}: bits of {@link StairsGoal.Kind}. {@code seconds}: time the party has spent here. {@code hold}: seconds the marked room was held. */
     static final class Floor {
-        int done, seconds, hold;
+        int done, seconds, hold, hop, hopAt;
         StairsGoal.Seal seal = StairsGoal.Seal.CLOSED;
     }
 
@@ -28,6 +28,9 @@ public final class GoalData extends SavedData {
     }
 
     Floor of(int sector) { return floors.computeIfAbsent(sector, k -> new Floor()); }
+
+    /** 7.50.0: the floor was renewed. */
+    public static void forgetFloor(MinecraftServer server, int sector) { get(server).forget(sector); }
 
     void forget(int sector) {
         if (floors.remove(sector) != null) setDirty();
@@ -46,6 +49,8 @@ public final class GoalData extends SavedData {
             t.putInt("done", f.done);
             t.putInt("sec", f.seconds);
             t.putInt("hold", f.hold);
+            t.putInt("hop", f.hop);
+            t.putInt("hopAt", f.hopAt);
             t.putString("seal", f.seal.name());
             l.add(t);
         });
@@ -61,6 +66,8 @@ public final class GoalData extends SavedData {
             f.done = t.getInt("done");
             f.seconds = t.getInt("sec");
             f.hold = t.getInt("hold");
+            f.hop = t.getInt("hop");
+            f.hopAt = t.getInt("hopAt");
             for (StairsGoal.Seal s : StairsGoal.Seal.values()) if (s.name().equals(t.getString("seal"))) f.seal = s;
         }
         return d;

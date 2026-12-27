@@ -402,8 +402,8 @@
 	]
 	"quest.1AE3AEA7B3CEA1B5.quest_subtitle": "Five hundred casts"
 	"quest.1AE3AEA7B3CEA1B5.title": "Tireless Caster"
-	"quest.1B69552CBBEB9513.quest_desc": ["Cast all 105 magics."]
-	"quest.1B69552CBBEB9513.quest_subtitle": "All 105"
+	"quest.1B69552CBBEB9513.quest_desc": ["Cast a hundred different magics."]
+	"quest.1B69552CBBEB9513.quest_subtitle": "All hundred"
 	"quest.1B69552CBBEB9513.title": "Master of Every Magic"
 	"quest.1BA26443D9623F20.quest_desc": [
 		"The last of the Zogratis siblings has been waiting. He does not need a bloated bar of health: he is a tactician with a hundred spells and a clock of his own. The Hourglass of the Final Hour carries a challenger to his arena."
@@ -539,7 +539,7 @@
 	"quest.257AD6CE20B06BD0.quest_subtitle": "Zagred and the Avatar"
 	"quest.257AD6CE20B06BD0.title": "Squad Hunt: The Devils"
 	"quest.25A6E616276BBF0C.quest_desc": [
-		"Cast Mirror Magic, the first of this branch. The magics of this branch: Mirror, Painting, Dream, Illusion, Creation, Copy, and more."
+		"Cast Mirror Magic, the first of this branch. The magics of this branch: Mirror, Painting, Dream, Creation, Copy, Memory, and more."
 	]
 	"quest.25A6E616276BBF0C.quest_subtitle": "Images that become real"
 	"quest.25A6E616276BBF0C.title": "Mirror, Painting and Dream: Awaken"
@@ -762,9 +762,9 @@
 	"quest.39778B2208B00BF1.quest_subtitle": "Gates"
 	"quest.39778B2208B00BF1.title": "Zenon"
 	"quest.3A0E8E4CB44A3CDE.quest_desc": [
-		"Cast each of the 8 magics of this branch once. Not all of them are in the same grimoire: magics can be learned, merged and borrowed over a long career."
+		"Cast each of the 7 magics of this branch once. Not all of them are in the same grimoire: magics can be learned, merged and borrowed over a long career."
 	]
-	"quest.3A0E8E4CB44A3CDE.quest_subtitle": "8 magics"
+	"quest.3A0E8E4CB44A3CDE.quest_subtitle": "7 magics"
 	"quest.3A0E8E4CB44A3CDE.title": "Mirror, Painting and Dream: Every Magic"
 	"quest.3A24CC4AAD3E4173.quest_desc": [
 		"A Dungeon appeared beneath the world, and the Magic Knights were sent to clear it. In this world the dungeon is a place that grows floor by floor, guards its stone, and feeds those who learn to cook."
@@ -1120,11 +1120,11 @@
 	"quest.51AD1DDE5716D94B.quest_subtitle": "Salamander, Undine, Sylph, Gnome"
 	"quest.51AD1DDE5716D94B.title": "True Body of an Element"
 	"quest.51DEC445711B302B.quest_desc": [
-		"The Multiverse knows 105 magics, from the flame of a lion to the word of a devil. They are gathered here in nine branches. Each branch is a chain: awaken the first magic, cast every magic of the branch, cast a signature page, and finally master them all."
+		"The Multiverse knows a hundred magics, from the flame of a lion to the word of a devil. They are gathered here in nine branches. Each branch is a chain: awaken the first magic, cast every magic of the branch, cast a signature page, and finally master them all."
 		""
 		"Start wherever your grimoire points you; the branches can be done in any order."
 	]
-	"quest.51DEC445711B302B.quest_subtitle": "One hundred and five magics"
+	"quest.51DEC445711B302B.quest_subtitle": "A hundred magics"
 	"quest.51DEC445711B302B.title": "The Many Magics"
 	"quest.51F164ADA72E54E2.quest_desc": [
 		"Cast each of the 11 magics of this branch once. Not all of them are in the same grimoire: magics can be learned, merged and borrowed over a long career."
@@ -1240,9 +1240,9 @@
 	"quest.5A6CFCE0D9770B2B.quest_subtitle": "Arc 13"
 	"quest.5A6CFCE0D9770B2B.title": "The Devil Arc"
 	"quest.5AE5A46F058E1140.quest_desc": [
-		"Cast each of the 10 magics of this branch once. Not all of them are in the same grimoire: magics can be learned, merged and borrowed over a long career."
+		"Cast each of the 6 magics of this branch once. Not all of them are in the same grimoire: magics can be learned, merged and borrowed over a long career."
 	]
-	"quest.5AE5A46F058E1140.quest_subtitle": "10 magics"
+	"quest.5AE5A46F058E1140.quest_subtitle": "6 magics"
 	"quest.5AE5A46F058E1140.title": "Body, Blood and Bone: Every Magic"
 	"quest.5B66BC36B528DAA1.quest_desc": ["Carry the Hand and Eye of Vecna."]
 	"quest.5B66BC36B528DAA1.quest_subtitle": "Hand and Eye"
@@ -1483,7 +1483,7 @@
 	"quest.7017E2B5B5F5F327.quest_subtitle": "Named weapons"
 	"quest.7017E2B5B5F5F327.title": "Arms of Many Worlds"
 	"quest.7061FBDC6B83D7AF.quest_desc": [
-		"Cast Reinforcement Magic, the first of this branch. The magics of this branch: Reinforcement, Body, Blood, Bone, Beast, Scale, and more."
+		"Cast Body Magic, the first of this branch. The magics of this branch: Body, Blood, Bone, Beast, Scale, Nail."
 	]
 	"quest.7061FBDC6B83D7AF.quest_subtitle": "The flesh made a weapon"
 	"quest.7061FBDC6B83D7AF.title": "Body, Blood and Bone: Awaken"
@@ -1608,11 +1608,11 @@
 	"quest.7DC71F4AAC8D921D.quest_subtitle": "Honour system"
 	"quest.7DC71F4AAC8D921D.title": "Standings: Top Three"
 	"quest.7E3BE6C88073F0B9.quest_desc": [
-		"All 105 magics, cast at least once. Nobody has done it. Be the first."
+		"A hundred magics, cast at least once. Nobody has done it. Be the first."
 		""
 		"As a reward, choose how you want to spend what you have earned."
 	]
-	"quest.7E3BE6C88073F0B9.quest_subtitle": "All 105"
+	"quest.7E3BE6C88073F0B9.quest_subtitle": "All hundred"
 	"quest.7E3BE6C88073F0B9.title": "Every Magic There Is"
 	"quest.7EE60E137FD2F3FC.quest_desc": [
 		"The Labyrinth speaks tabletop: pitfall tiles, snuffer glyphs, riddle stones. Carry one."

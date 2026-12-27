@@ -35,7 +35,7 @@ public final class BlackCat {
     private static final ResourceLocation HUMAN = ResourceLocation.fromNamespaceAndPath("tensura", "human");
 
     public static void init(IEventBus modBus, net.neoforged.fml.ModContainer container) {
-        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, BlackCatLook.SPEC, "nusmp/nusmp-black-cat-client.toml");
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, BlackCatLook.SPEC, "anime_multiverse/black-cat-client.toml");
         modBus.addListener(BlackCatLook::registerPayloads);
         BlackCatLook.register(NeoForge.EVENT_BUS);
         ConfigRegistry.registerConfig(new BlackCatConfig());          // before the race registry fills: the races read their stats from it
@@ -64,6 +64,8 @@ public final class BlackCat {
     }
 
     /** The screenshot run ({@code client/debug/ClientShot}): what {@code /blackcat ready} does. */
+    /** For the CI recorder: the awakening of the clip before is over. */
+    public static void calmForShot(ServerPlayer p) { if (BlackCatAwakening.active(p)) BlackCatAwakening.end(p, false); }
     public static void readyForShot(ServerPlayer p) { BlackCatAwakening.ready(p); BlackCatArts.ready(p); }
 
     /** True when the server forbids this player a grimoire (asked by {@code GrimoireAcceptance}). */
@@ -138,7 +140,7 @@ public final class BlackCat {
             RaceAPI.getRaceFrom(p).setRace(HUMAN, false);
             return say(c, p.getGameProfile().getName() + " is Human now");
         }
-        if (!BlackCatConfig.get().enabled) return no(c, "The Black Cat line is turned off (config nusmp/black_cat_race)");
+        if (!BlackCatConfig.get().enabled) return no(c, "The Black Cat line is turned off (config anime_multiverse/black_cat_race)");
         if (!RaceAPI.getRaceFrom(p).setRace(BlackCatRaces.get(step), false)) return no(c, "Tensura refused the race change");
         return say(c, p.getGameProfile().getName() + " is now " + step + " of " + BlackCatRules.RANKS);
     }

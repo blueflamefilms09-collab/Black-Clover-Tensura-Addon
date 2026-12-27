@@ -132,7 +132,7 @@ class WikiStylesTest {
         assertTrue(Group.SHARDS.additive);
     }
 
-    /** The table must list exactly the 30 magics that WikiBooks treats as new attributes (read from the source: no Minecraft needed). */
+    /** The table must list exactly the magics that WikiBooks treats as new attributes (read from the source: no Minecraft needed). */
     @Test
     void tableMatchesTheWikiBooksAttributeSet() throws Exception {
         String src = Files.readString(new File("src/main/java/com/newuniverse/nusmp/book/WikiBooks.java").toPath());
@@ -142,8 +142,10 @@ class WikiStylesTest {
         Matcher m = Pattern.compile("MagicType\\.([A-Z_]+)").matcher(src.substring(from, to));
         List<String> inBooks = new ArrayList<>();
         while (m.find()) inBooks.add(m.group(1));
-        assertEquals(30, inBooks.size());
-        assertEquals(new HashSet<>(inBooks), tableNames());
+        assertEquals(27, inBooks.size());
+        Set<String> live = tableNames();
+        live.removeIf(com.newuniverse.nusmp.core.magic.profile.MagicKeys::isRemoved);     // their rows stay, so the looks of the others do not move
+        assertEquals(new HashSet<>(inBooks), live);
         // and the colour switch has an entry for each
         for (String n : inBooks) assertTrue(src.contains("case " + n + " -> 0xFF"), "palette of " + n);
     }
@@ -151,7 +153,7 @@ class WikiStylesTest {
     @Test
     void everyTextureTheTableNamesIsGenerated() {
         File dir = new File("src/main/resources/assets/anime_multiverse/textures/particle");
-        for (int i = 0; i < WikiStyles.COUNT; i++) assertTrue(new File(dir, WikiStyles.texture(i) + ".png").isFile(), WikiStyles.texture(i));
+        for (int i = 0; i < WikiStyles.COUNT; i++) if (!com.newuniverse.nusmp.core.magic.profile.MagicKeys.isRemoved(WikiStyles.name(i))) assertTrue(new File(dir, WikiStyles.texture(i) + ".png").isFile(), WikiStyles.texture(i));
         for (Group g : Group.values()) {
             assertTrue(new File(dir, WikiStyles.groupTexture(g) + ".png").isFile(), WikiStyles.groupTexture(g));
             assertTrue(new File(dir, WikiStyles.shellTexture(g) + ".png").isFile(), WikiStyles.shellTexture(g));

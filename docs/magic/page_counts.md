@@ -37,7 +37,7 @@ For every book the script rebuilds the list `GrimoireBook.familyAll()` returns a
 
 Visibility follows `charset.CharacterSetRegistry.hidden` (`charset/CharacterSetRegistry.java:100-110`): the BASIC grimoire hides every page after mode 0 that some character set marks `exclusive` or that
 `charset.BasicSignatures` reserves (the numbered Soul Corpse undead stay listed: `SoulCorpseAccess.alwaysListed`); a CHARACTER grimoire shows mode 0, the pages of his set and the pages reserved for him. Both are only in force while the
-server settings `magic.characterSpellSets` and `magic.basicBookHidesSignatures` (file `nusmp/nusmp-character-spells-server.toml`) are true, which is the default.
+server settings `magic.characterSpellSets` and `magic.basicBookHidesSignatures` (file `anime_multiverse/character-spells-server.toml`) are true, which is the default.
 
 How it was verified (all offline):
 
@@ -70,7 +70,7 @@ The generated block shows every number; in words:
 ### 4.1 Page slots (`multiverse/MasteryPages.java`)
 
 * `MasteryPages.slots` (lines 36-41): `floor + floor(masteryFrac x (ceiling - floor))`, `+ contractBonus` with a spirit bond, a Spirit Lord skill, a five-leaf cover or a Forbidden pact (`hasContract`, 44-48), `min(..., cap)`.
-* Config (SERVER, file `nusmp/nusmp-multiverse-server.toml`, section `[pages]`, `multiverse/MultiverseConfig.java:60-63`): `slotsFloor = 6` (1..64), `slotsCeiling = 12`, `slotsContractBonus = 4`, `slotsCap = 16`. So: **6 at the start,
+* Config (SERVER, file `anime_multiverse/multiverse-server.toml`, section `[pages]`, `multiverse/MultiverseConfig.java:60-63`): `slotsFloor = 6` (1..64), `slotsCeiling = 12`, `slotsContractBonus = 4`, `slotsCap = 16`. So: **6 at the start,
   12 at full mastery, 16 with a contract, 16 absolute.** Mode 0 and every open page count; only the Soul Corpse summons are slot-free (`SoulCorpseAccess.slotFree`).
 * `tryUnlock` (112-146): when the open pages reach the slots no further page opens (`full`, line 117-118); already open pages stay open. Pages are checked every 40 ticks (`p.tickCount % 40 == 7`, line 105), one page per check,
   in book order; a gated page is skipped and the next may still open.
@@ -157,7 +157,7 @@ through `GrimoireBook.getMagiculeCost` (`BalanceLaw.cost`, cover multiplier, `Ma
 
 | Limit | Where | Blocks | Proposed fix | Size |
 |---|---|---|---|---|
-| Page slots 6 -> 12, 16 with a contract | `MasteryPages.slots`, config `pages.slotsCeiling = 12`, `slotsCap = 16` | A 15-page grimoire can never have all pages open without a contract; with the contract 16 is just enough, a 19-page book is not | Defaults `slotsCeiling = 15`, `slotsCap = 19`; and because an existing `nusmp/nusmp-multiverse-server.toml` keeps the old numbers, also let the code take `ceiling = max(configured ceiling, CharacterSets.visibleCount(inst, book))` and `cap = max(configured cap, ceiling + contractBonus)` | 3 lines in `MasteryPages.slots` |
+| Page slots 6 -> 12, 16 with a contract | `MasteryPages.slots`, config `pages.slotsCeiling = 12`, `slotsCap = 16` | A 15-page grimoire can never have all pages open without a contract; with the contract 16 is just enough, a 19-page book is not | Defaults `slotsCeiling = 15`, `slotsCap = 19`; and because an existing `anime_multiverse/multiverse-server.toml` keeps the old numbers, also let the code take `ceiling = max(configured ceiling, CharacterSets.visibleCount(inst, book))` and `cap = max(configured cap, ceiling + contractBonus)` | 3 lines in `MasteryPages.slots` |
 | Unlock mask = 32 family pages | `GrimoireBook.isUnlocked/unlock`, `GateTold` | **Fire needs 33** (24 + 9 shared pages) | A second int tag `Unlocked2` for modes 32-63 in `isUnlocked`, `unlock`, `ForbiddenMagic:103`, `ForbiddenBook:241`, `DiscoveryRules.unlockedModes`, `PageTier.mask`, `GateTold`; or, for Fire only, make some of its 18 hidden pages non-exclusive so fewer new pages are needed (owner decision, touches the character sets) | about 40 lines + tests |
 | Project budget 24 | 7 test assertions, `attribute_authoring_guide.md` | Wind 27, Painting 27, Dark 25 (and Fire 33) after the fix; every other book stays at or under 24 | Raise the assertions to 32 (and the guide), keep a 32 hard assertion | text only |
 | Armour policy `new_pages` | `ArmourPolicyTest` | every new page id fails the build until listed | list the ids (coordinator, one pass) | 1 line per magic |
@@ -225,15 +225,12 @@ Histogram of pages per book: 4 pages: 6 books, 5 pages: 8 books, 6 pages: 5 book
 | `book_illusion` | Illusion Magic | 5 | 0 | 5 | 10 | 10 | - |
 | `book_magma` | Magma Magic | 5 | 0 | 5 | 10 | 10 | - |
 | `book_painting` | Painting Magic | 17 | 12 | 5 | 10 | 10 | rill: 14 (1) |
-| `book_reinforcement` | Reinforcement Magic | 5 | 0 | 5 | 10 | 10 | - |
 | `book_sand` | Sand Magic | 5 | 0 | 5 | 10 | 10 | - |
 | `book_sealing` | Sealing Magic | 11 | 6 | 5 | 10 | 10 | secre: 7 (8) |
 | `book_shadow` | Shadow Magic | 13 | 8 | 5 | 10 | 10 | nacht: 11 (4) |
-| `book_skin` | Skin Magic | 5 | 0 | 5 | 10 | 10 | - |
 | `book_steel` | Steel Magic | 9 | 4 | 5 | 10 | 10 | klaus: 5 (10) |
 | `book_switching` | Switching Magic | 5 | 0 | 5 | 10 | 10 | - |
 | `book_sword` | Sword Magic | 6 | 1 | 5 | 10 | 10 | - |
-| `book_tongue` | Tongue Magic | 5 | 0 | 5 | 10 | 10 | - |
 | `book_fire` | Flame Magic | 24 | 18 | 6 | 9 | 9 | fuegoleon: 7 (8), leopold: 5 (10), magna: 4 (11), mereoleona: 6 (9) |
 | `book_game` | Game Magic | 6 | 0 | 6 | 9 | 9 | - |
 | `book_gravity` | Gravity Magic | 9 | 3 | 6 | 9 | 9 | dante: 8 (7) |
@@ -272,7 +269,6 @@ Histogram of pages per book: 4 pages: 6 books, 5 pages: 8 books, 6 pages: 5 book
 | `book_beast` | Beast Magic | 10 | 0 | 10 | 5 | 5 | - |
 | `book_body` | Body Magic | 11 | 1 | 10 | 5 | 5 | - |
 | `book_demon_water` | Demon Water Magic | 10 | 0 | 10 | 5 | 5 | - |
-| `book_hair` | Hair Magic | 10 | 0 | 10 | 5 | 5 | - |
 | `book_modification` | Modification Magic | 10 | 0 | 10 | 5 | 5 | - |
 | `book_mucus` | Mucus Magic | 10 | 0 | 10 | 5 | 5 | - |
 | `book_mud` | Mud Magic | 10 | 0 | 10 | 5 | 5 | - |
@@ -399,7 +395,6 @@ majority of the 719; if not, the goal "15 for every book" cannot be met from can
 | `book_thread` | Thread Magic | 9 / 4 | 11 | vanessa 9 (+6 to list) | no repo copy of the wiki page | THREAD_LINE THREAD_WEB THREAD_STRINGS THREAD_COCOON THREAD_TRAP_LINE THREAD_SKIN |
 | `book_magma` | Magma Magic | 5 / 5 | 10 | - | no repo copy of the wiki page | - |
 | `book_sword` | Sword Magic | 6 / 5 | 10 | - | no repo copy of the wiki page | - |
-| `book_reinforcement` | Reinforcement Magic | 5 / 5 | 10 | - | no repo copy of the wiki page | - |
 | `book_fire` | Flame Magic | 24 / 6 | 9 | fuegoleon 7 (+8 to list), leopold 5 (+10 to list), magna 4 (+11 to list), mereoleona 6 (+9 to list) | no repo copy of the wiki page | FLAME_TRAIL FLAME_EXPLOSION FIRE_LION FIRE_SPEAR FIRE_PILLAR FIRE_BURST FIRE_SPIRAL FIRE_WILD FLAMEFX_CAST FLAMEFX_ZONE FLAMEFX_BURST FLAME_1 FLAME_2 |
 | `book_star` | Star Magic | 6 / 6 | 9 | - | no repo copy of the wiki page | STAR_MAGIC |
 | `book_lightning` | Lightning Magic | 16 / 7 | 8 | gadjah 4 (+11 to list), luck 8 (+7 to list) | no repo copy of the wiki page | LIGHTNING_SPEAR LIGHTNING_FIEND LIGHTNING_GOD LIGHTNINGFX_CAST LIGHTNINGFX_ZONE LIGHTNINGFX_BURST LIGHTNING_1 LIGHTNING_2 |
@@ -522,14 +517,11 @@ majority of the 719; if not, the goal "15 for every book" cannot be met from can
 | Book | Magic | Now (total / basic) | New pages | Character grimoires (pages now, set entries to add) | Wiki spells (repo copy) not yet pages | Reusable effects and props |
 |---|---|---|---|---|---|---|
 | `book_sealing` | Sealing Magic | 11 / 5 | 10 | secre 7 (+8 to list) | none (all covered) | SEALING_FX1 SEALING_1 SEALING_2 |
-| `book_skin` | Skin Magic | 5 / 5 | 10 | - | no repo copy of the wiki page | - |
-| `book_tongue` | Tongue Magic | 5 / 5 | 10 | - | no repo copy of the wiki page | - |
 | `book_switching` | Switching Magic | 5 / 5 | 10 | - | no repo copy of the wiki page | - |
 | `book_recombination` | Recombination Magic | 10 / 6 | 9 | henry 7 (+8 to list) | no repo copy of the wiki page | RECOMBINATION_FX1 RECOMBINATION_1 RECOMBINATION_2 RECOMBINATION_3 |
 | `book_transmutation` | Transmutation Magic | 9 / 7 | 8 | grey 3 (+12 to list) | no repo copy of the wiki page | TRANSMUTATION_FX1 TRANSMUTATION_1 |
 | `book_butoh` | Butoh Magic | 13 / 9 | 6 | kiato 6 (+9 to list) | none (all covered) | BUTOH_FX1 BUTOH_DANCE_RIPPLE BUTOH_AFTERIMAGE BUTOH_1 BUTOH_2 |
 | `book_modification` | Modification Magic | 10 / 10 | 5 | - | no repo copy of the wiki page | MODIFICATION_FX1 MODIFICATION_1 |
-| `book_hair` | Hair Magic | 10 / 10 | 5 | - | no repo copy of the wiki page | HAIR_FX1 HAIR_1 HAIR_2 |
 | `book_nail` | Nail Magic | 10 / 10 | 5 | - | no repo copy of the wiki page | NAIL_FX1 NAIL_1 NAIL_2 |
 | `book_scale` | Scale Magic | 10 / 10 | 5 | - | no repo copy of the wiki page | SCALE_FX1 SCALE_1 SCALE_2 SCALE_BALANCE |
 | `book_spike` | Spike Magic | 10 / 10 | 5 | - | no repo copy of the wiki page | SPIKE_FX1 SPIKE_1 SPIKE_2 |

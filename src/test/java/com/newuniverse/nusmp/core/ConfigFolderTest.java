@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** 5.21.0: every config file of the mod is registered inside the one folder {@code nusmp/} (config/nusmp/ and serverconfig/nusmp/). */
+/** 5.21.0: every config file of the mod is registered inside the one folder {@code nusmp/} (config/anime_multiverse/ and serverconfig/anime_multiverse/). */
 class ConfigFolderTest {
     private static final Pattern NAME = Pattern.compile("\"((?:nusmp[^\"/]*|[^\"/]*)\\.toml)\"|\"(nusmp/[^\"]+\\.toml)\"");
 

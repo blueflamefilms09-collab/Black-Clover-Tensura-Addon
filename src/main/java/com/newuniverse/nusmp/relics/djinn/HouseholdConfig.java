@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.relics.djinn;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Why (5.36.0): server switches of the household upgrade (file {@code nusmp/nusmp-household-server.toml}). Each answers its default while the spec is not loaded, so a unit test sees the new behaviour. */
+/** Why (5.36.0): server switches of the household upgrade (file {@code anime_multiverse/household-server.toml}). Each answers its default while the spec is not loaded, so a unit test sees the new behaviour. */
 public final class HouseholdConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue HALF, LINK, STEADY;

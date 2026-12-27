@@ -5,7 +5,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Why: the Unique Guardian is one self-contained feature with one entry point, the single line the mod constructor calls: the server config {@code nusmp/nusmp-unique-server.toml}, the events and the CI self-tests
+ * Why: the Unique Guardian is one self-contained feature with one entry point, the single line the mod constructor calls: the server config {@code anime_multiverse/unique-server.toml}, the events and the CI self-tests
  * ({@code unique.*}). The command is wired in {@code MultiverseCommands}. Safe to call twice.
  */
 public final class UniqueBoot {
@@ -16,7 +16,7 @@ public final class UniqueBoot {
     public static synchronized void init(ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, UniqueConfig.SPEC, "nusmp/nusmp-unique-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, UniqueConfig.SPEC, "anime_multiverse/unique-server.toml");
         UniqueEvents.register(NeoForge.EVENT_BUS);
         UniqueSelfTests.register();
     }

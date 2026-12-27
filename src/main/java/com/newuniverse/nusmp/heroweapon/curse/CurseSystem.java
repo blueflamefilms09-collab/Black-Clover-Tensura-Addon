@@ -12,7 +12,7 @@ import java.util.List;
 
 /**
  * Why: the one entry point of the Curse Series system (despair, the offer and the Embrace, corruption, the Overrun, purification, the config
- * {@code nusmp/nusmp-heroweapon-curse-server.toml}, the self-tests {@code hero.curse}), called once from {@code HeroWeaponSystem.init}, which keeps the start-up of the
+ * {@code anime_multiverse/heroweapon-curse-server.toml}, the self-tests {@code hero.curse}), called once from {@code HeroWeaponSystem.init}, which keeps the start-up of the
  * hero weapons one line long. {@link #init} registers the config, the item, the two packets, the game-bus handlers and the bond listener; nothing else in the
  * mod has to know. It also holds the three calls the other systems make with a player in hand: the Weapon Book's Embrace button calls {@link #embrace}, the
  * dispatcher is told through {@link HeroCurse}, and the creative tab asks {@link #creativeItems}. Safe to call twice.
@@ -26,7 +26,7 @@ public final class CurseSystem {
     public static synchronized void init(IEventBus modBus, ModContainer modContainer) {
         if (done) return;
         done = true;
-        modContainer.registerConfig(ModConfig.Type.SERVER, CurseConfig.SPEC, "nusmp/nusmp-heroweapon-curse-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, CurseConfig.SPEC, "anime_multiverse/heroweapon-curse-server.toml");
         CurseItems.REGISTER.register(modBus);
         modBus.addListener(CurseNet::register);
         CurseEvents.register(NeoForge.EVENT_BUS);

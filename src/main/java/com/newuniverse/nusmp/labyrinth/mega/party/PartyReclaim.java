@@ -79,7 +79,7 @@ public final class PartyReclaim {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.getServer() == null) return;
         p.getServer().execute(() -> {
             try {
-                if (!p.isAlive() || !MegaDungeon.in(p.level()) || !PartyService.instanced()) return;
+                if (!p.isAlive() || !MegaDungeon.in(p.level())) return;
                 Integer lane = PartyService.assigned(p);
                 if (lane == null || lane <= 0 || p.isSpectator() || p.hasPermissions(2)) return;
                 if (MegaDungeon.sectorAt(p.level(), p.blockPosition()) != null) return;

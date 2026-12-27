@@ -32,6 +32,14 @@ public final class GripState {
         this.box = box;
     }
 
+    private float[] firstPerson;
+
+    /** A mesh's `fpgrip` line: the point that lies at the hand in first person, for things that hang from the hand or stand round it and would else be below the screen. null = the grip itself. */
+    public GripState firstPerson(float[] point) {
+        firstPerson = point;
+        return this;
+    }
+
     /** The four hand display entries of a model json as a Display array (a missing entry is vanilla's NO_TRANSFORM). */
     public GripMath.Display display(int ctx) { return display == null || display[ctx] == null ? GripMath.Display.NONE : display[ctx]; }
 
@@ -74,6 +82,7 @@ public final class GripState {
         boolean left = ctx == TP_LEFT || ctx == FP_LEFT, fp = ctx >= FP_RIGHT;
         GripMath.Display d = display(ctx);
         float[] t = fp ? GripMath.firstPersonTarget(d, left) : GripMath.handPoint(d, left);
+        float[] grip = fp && firstPerson != null ? firstPerson : this.grip;
         float[] s = GripMath.shift(place, grip, t);
         if (!fp) {
             if (samples != null) makeHold(place);

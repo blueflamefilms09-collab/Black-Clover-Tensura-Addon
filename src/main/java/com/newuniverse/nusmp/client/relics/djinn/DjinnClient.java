@@ -62,11 +62,11 @@ public final class DjinnClient {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { DjinnClientState.clear(); DjinnAmbient.clear(); DjinnGui.clear(); });
     }
 
-    /** The client options of the active Djinn panel (style NEW or CLASSIC, anchor): nusmp/nusmp-djinn-gui-client.toml. */
+    /** The client options of the active Djinn panel (style NEW or CLASSIC, anchor): anime_multiverse/djinn-gui-client.toml. */
     private static void registerGuiConfig() {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();
-            if (container != null) container.registerConfig(ModConfig.Type.CLIENT, DjinnGuiConfig.SPEC, "nusmp/nusmp-djinn-gui-client.toml");
+            if (container != null) container.registerConfig(ModConfig.Type.CLIENT, DjinnGuiConfig.SPEC, "anime_multiverse/djinn-gui-client.toml");
         } catch (RuntimeException | LinkageError e) {
             // the options are a convenience: the panel falls back to its defaults (style NEW, bottom centre)
         }

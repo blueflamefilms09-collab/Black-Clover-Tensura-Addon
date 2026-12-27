@@ -26,6 +26,12 @@ public final class FusionDesign {
         return p.length == 2 && !p[0].isEmpty() && !p[1].isEmpty() ? p : null;
     }
 
+    /** The two parents with the one that leads the book first (visual.greatCovers; else as they come), or null. */
+    static String[] pair(String fusion) {
+        String[] p = parents(fusion);
+        return p == null || !BookPalette.fitted || SymbolMaker.plan(p[0], p[1]).leader().equals(p[0]) ? p : new String[]{p[1], p[0]};
+    }
+
     /** The design of a fusion, or null for none. Stable: the same string gives the same design everywhere. */
     public static Spec of(String fusion) {
         if (parents(fusion) == null) return null;

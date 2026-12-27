@@ -47,7 +47,7 @@ public final class OrderRules {
     public static final Set<Rule> BUILT = EnumSet.allOf(Rule.class);
 
     /** Rebel needs no seal, no key and no price: whoever holds the skill has it. It keeps its mode number, because the numbers never move. */
-    /** Client: what the game rule nusmpOwnRingsFirstPerson last said. */
+    /** Client: what the game rule animeMultiverseOwnRingsFirstPerson last said. */
     public static volatile boolean ownRingsSeen;
 
     public static boolean passive(Rule r) { return r == Rule.REBEL; }

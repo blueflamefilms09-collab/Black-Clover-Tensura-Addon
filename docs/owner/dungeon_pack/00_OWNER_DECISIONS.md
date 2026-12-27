@@ -12,7 +12,7 @@ The pack was written in another chat and partly before the owner's decisions of 
 | Djinn core | the Djinn Seal | Same. |
 
 ## Wrong facts in the pack
-- **Threat Match is built** (7.27.0, `labyrinth/mega/enc/ThreatMatch.java`, game rule `nusmpThreatMatch`), and so is the balance log. Slices 0 and 1 of `11_BUILD_ORDER.md` are done.
+- **Threat Match is built** (7.27.0, `labyrinth/mega/enc/ThreatMatch.java`, game rule `animeMultiverseThreatMatch`), and so is the balance log. Slices 0 and 1 of `11_BUILD_ORDER.md` are done.
 - Checked in the code and true: elites start at tier 3 (floor 401), the stairs have no goal today, `FlightGuard` exists and only Lucifero's arena uses it.
 
 ## Still the owner's call

@@ -408,6 +408,7 @@ public final class GreedService {
             for (ManasSkillInstance i : new ArrayList<>(skills.getLearnedSkills())) {
                 if (!(i.getSkill() instanceof Skill s) || s.getType() == Skill.SkillType.ULTIMATE) continue;
                 if (i.getSkill() == com.newuniverse.nusmp.skill.NUSkills.LORD_OF_GLUTTONOUS_GREED.get()) continue;
+                if (com.newuniverse.nusmp.blackclover.GrimoireGuard.blocksCopy(i.getSkillId())) continue;       // a grimoire is never devoured
                 pool.add(i);
             }
             if (pool.isEmpty()) return;
@@ -431,7 +432,7 @@ public final class GreedService {
         if (!isWielder(p) || index < 0 || index >= st.vaultSize()) return "greed.vault.none";
         String id = st.vaultIds().get(index);
         ManasSkill sk = skillOf(id);
-        if (sk == null) return "greed.vault.none";
+        if (sk == null || com.newuniverse.nusmp.blackclover.GrimoireGuard.blocksCopy(sk.getRegistryName())) return "greed.vault.none";
         Skills skills = SkillAPI.getSkillsFrom(p);
         if (skills.getSkill(sk.getRegistryName()).isPresent()) return "greed.vault.have";
         skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(sk), Component.translatableWithFallback("greed.vault.equipped", "Greed lends you a devoured skill.").withStyle(ChatFormatting.DARK_PURPLE));

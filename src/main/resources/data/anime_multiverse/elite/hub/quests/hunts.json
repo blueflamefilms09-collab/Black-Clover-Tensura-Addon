@@ -59,7 +59,7 @@
    "type": "progression",
    "kind": "clear_floors",
    "title": "Clear {n} floors",
-   "desc": "Stairs behind you, always. Clear floors on either road.",
+   "desc": "Stairs behind you, always. Clear floors, holy or abyssal.",
    "target": 5,
    "reward": 800,
    "requires": []
@@ -69,7 +69,7 @@
    "type": "progression",
    "kind": "clear_floors",
    "title": "Clear {n} floors",
-   "desc": "Stairs behind you, always. Clear floors on either road.",
+   "desc": "Stairs behind you, always. Clear floors, holy or abyssal.",
    "target": 20,
    "reward": 4000,
    "requires": [
@@ -81,7 +81,7 @@
    "type": "progression",
    "kind": "clear_floors",
    "title": "Clear {n} floors",
-   "desc": "Stairs behind you, always. Clear floors on either road.",
+   "desc": "Stairs behind you, always. Clear floors, holy or abyssal.",
    "target": 50,
    "reward": 11000,
    "requires": [
@@ -93,7 +93,7 @@
    "type": "progression",
    "kind": "clear_floors",
    "title": "Clear {n} floors",
-   "desc": "Stairs behind you, always. Clear floors on either road.",
+   "desc": "Stairs behind you, always. Clear floors, holy or abyssal.",
    "target": 150,
    "reward": 35000,
    "requires": [

@@ -77,10 +77,10 @@ def shot(dump, book, frame, out, size, view, t=0.0):
         if l in layers: mats[l] = material(l, bpy.data.images.load(os.path.abspath(A + pic)), "HALO", c)
     sharp = os.path.join(dump, book + "_pages.png")            # NAME_pages.png beside the dump: the two pages in full sharpness, laid over the sheet's
     if os.path.exists(sharp):
-        on = lambda q: all(p[3] < 192.5 / 256 and 159.5 / 448 < p[4] < 288.5 / 448 for p in q)
+        on = lambda q: all(p[3] < 192.5 / 256 and 159.5 / 608 < p[4] < 288.5 / 608 for p in q)
         rows, keep, page = layers["BOOK"], [], []
         for i in range(0, len(rows), 4): (page if on(rows[i:i + 4]) else keep).extend(rows[i:i + 4])
-        layers["BOOK"], layers["PAGE"] = keep, [p[:3] + [p[3] * 256 / 192, (p[4] * 448 - 160) / 128] + p[5:] for p in page]
+        layers["BOOK"], layers["PAGE"] = keep, [p[:3] + [p[3] * 256 / 192, (p[4] * 608 - 160) / 128] + p[5:] for p in page]
         mats["PAGE"] = material("p", bpy.data.images.load(sharp), "HALO", (1, 1, 1))
     for l, rows in layers.items():
         ob = obj(l, rows, mats[l], rot.to_3x3(), l in ("BOOK", "PAGE")); ob.matrix_world = rot @ Matrix.Translation((-8, -8, -8))

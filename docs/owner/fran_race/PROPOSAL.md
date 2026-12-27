@@ -131,7 +131,7 @@ Each one has its own server setting (on or off). The server decides; state is pe
 
 ## 6. Admin, tests, advancements, colours
 
-- `/blackcat race <player> <step|off>`, `/blackcat deed <player> <wicked|kills|edge> <n>`, `/blackcat evolve <player>` (skip the waits), `/blackcat awaken <player>` (start the state, refill the wait). Game rule `nusmpBlackCatFastEvolve` (needs / 10).
+- `/blackcat race <player> <step|off>`, `/blackcat deed <player> <wicked|kills|edge> <n>`, `/blackcat evolve <player>` (skip the waits), `/blackcat awaken <player>` (start the state, refill the wait). Game rule `animeMultiverseBlackCatFastEvolve` (needs / 10).
 - `/skilltest` covers the new Unique by registering it (rule 21). Self-tests like `SaiyanRaceSelfTests` (prefix `blackcat.*`) added to the smoke list.
 - Advancements (my own lines, said by a mentor-like voice), through `tools/quests/spec_adv.py` only: pick the race; first night hunt; break the curse (step 2); reach step 3; first Awakening; win a fight inside the Awakening. **Where should they go?** There is no sword tab yet; the Shinso ones are in the Skills tab.
 - Skill name colours: black text with a violet edge for the Unique, grey-violet for the traits.

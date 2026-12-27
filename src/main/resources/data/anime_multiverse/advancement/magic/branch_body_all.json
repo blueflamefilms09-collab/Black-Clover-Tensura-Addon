@@ -16,13 +16,6 @@
     "hidden": false
   },
   "criteria": {
-    "e_spell_cast_reinforcement": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast",
-        "arg": "reinforcement"
-      }
-    },
     "e_spell_cast_body": {
       "trigger": "anime_multiverse:event",
       "conditions": {
@@ -58,39 +51,15 @@
         "arg": "scale"
       }
     },
-    "e_spell_cast_skin": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast",
-        "arg": "skin"
-      }
-    },
     "e_spell_cast_nail": {
       "trigger": "anime_multiverse:event",
       "conditions": {
         "key": "spell.cast",
         "arg": "nail"
       }
-    },
-    "e_spell_cast_hair": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast",
-        "arg": "hair"
-      }
-    },
-    "e_spell_cast_tongue": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast",
-        "arg": "tongue"
-      }
     }
   },
   "requirements": [
-    [
-      "e_spell_cast_reinforcement"
-    ],
     [
       "e_spell_cast_body"
     ],
@@ -107,19 +76,10 @@
       "e_spell_cast_scale"
     ],
     [
-      "e_spell_cast_skin"
-    ],
-    [
       "e_spell_cast_nail"
-    ],
-    [
-      "e_spell_cast_hair"
-    ],
-    [
-      "e_spell_cast_tongue"
     ]
   ],
   "rewards": {
-    "experience": 180
+    "experience": 148
   }
 }

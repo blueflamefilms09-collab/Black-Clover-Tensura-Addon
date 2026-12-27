@@ -26,7 +26,7 @@ Untouched (no Summoner file edited). The ladder writes its own modifier `anime_m
 
 ## Settings and admin (rules 21, 23)
 
-- `nusmp/nusmp-mode-ladder-server.toml`: `modeLadder.enabled` (true; false = the old game), `modeLadder.maxStep` (4 = Hell).
+- `anime_multiverse/mode-ladder-server.toml`: `modeLadder.enabled` (true; false = the old game), `modeLadder.maxStep` (4 = Hell).
 - Players: `/multiverse mode`, `/multiverse mode climb`, `/multiverse mode down`.
 - Admins (level 2): `/multiverse mode get <player>`, `set <player> <normal|trial|purgatory|abyss|hell|0-4>`, `reset <player>`, `seal <player>` (gives the seal and clears the step-down wait).
 - `/skilltest` is not affected.
@@ -48,3 +48,22 @@ Per player per second: two attribute reads and at most two writes. Per hit: one 
 - Not played in a game. Built without a local Gradle build (CI is the build); the pure rules were compiled and their test passed locally.
 - No screen or HUD yet: waiting for the owner's mock-up. No GuideBook line (owner not asked yet).
 - Dungeon floors and realms keep their own numbers; no floor is locked behind a step yet.
+
+## Three difficulties (7.62.0, owner 2026-12-27)
+
+`threeModes = true` (default) turns the five steps into **Normal -> Extra -> Hell or Heaven**. Old saves: Trial, Purgatory and Abyss count as Extra, Hell stays Hell.
+
+| Difficulty | Foes hit you | Your hits on foes | EP growth | Extra drops | After a death |
+|---|---|---|---|---|---|
+| Normal | x1 | x1 | 100 % | 0 % | nothing |
+| Extra | x1.5 | x0.85 | 80 % -> 130 % | 50 % | 45 s weakness |
+| Hell | x2.5 | x0.6 | 20 % -> 150 %, no last level | 100 % | 120 s weakness |
+| Heaven | x1.75 | x0.75 | 100 % -> 130 % | 25 % | half of the bar is lost |
+
+- **Slow entry:** the harder numbers come in over 20 minutes (`LadderRules.EASE_MS`).
+- **Start:** game rule `animeMultiverseStartMode` 0 Normal (default), 1 Extra, 2 Hell, 3 Heaven, 4 random. Applies once to a player without a saved difficulty.
+- **Skills that push:** looked at every five seconds; lists `extraSkills`, `hellSkills`, `heavenSkills`. Borrowed skills and switched-off skills do not push. A player cannot step below a skill they hold. Off: game rule `animeMultiverseModeSkillPush`.
+- **All off:** game rule `animeMultiverseModes` or `modeLadder.enabled`.
+- **Choosing:** beat a strong boss, then click [Hell] or [Heaven] in the chat (`/multiverse mode climb hell|heaven`).
+- **Cost:** about 45 map reads per player every five seconds. No packet, no entity.
+- **Veldanava's hall:** Extra gives the skills of Purgatory, Heaven those of Hell.

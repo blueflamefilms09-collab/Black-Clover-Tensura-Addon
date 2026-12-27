@@ -29,7 +29,7 @@ class UltimateG12Test {
     private static final Path ROOT = Path.of("").toAbsolutePath();
     private static final Path SRC = ROOT.resolve("src/main/java/com/newuniverse/nusmp");
 
-    /** Rows 1 to 48 of the proposal table, in table order. */
+    /** Rows 1 to 47 of the proposal table, in table order. */
     private static final List<UltimateDef> G12 = rows();
 
     private static List<UltimateDef> rows() {
@@ -45,15 +45,15 @@ class UltimateG12Test {
 
     @Test
     void groupOneAndTwoHaveTwentyFourRowsEachInTableOrder() throws IOException {
-        assertEquals(24, UltimateDefs1.all().size());
+        assertEquals(23, UltimateDefs1.all().size());
         assertEquals(24, UltimateDefs2.all().size());
         String audit = read(ROOT.resolve("docs/magic/ultimate_audit.md"));
         Matcher m = Pattern.compile("(?m)^\\| `([A-Z_]+)` \\| [^|]+ \\| Ultimate").matcher(audit.substring(audit.indexOf("## 4.")));
         List<String> table = new ArrayList<>();
-        while (m.find() && table.size() < 48) table.add(m.group(1));
+        while (m.find() && table.size() < 47) table.add(m.group(1));
         List<String> got = new ArrayList<>();
         for (UltimateDef d : G12) got.add(d.magic());
-        assertEquals(table, got, "rows 1 to 48 of the proposal table, in order");
+        assertEquals(table, got, "rows 1 to 47 of the proposal table, in order");
         assertFalse(got.contains("TIME"), "no Time Ultimate (owner rule 3)");
     }
 
@@ -70,7 +70,7 @@ class UltimateG12Test {
             assertSame(d, UltimateRegistry.byId(d.id()));
             assertSame(d, UltimateRegistry.forBook(d.bookPath()));
         }
-        assertEquals(48, ids.size());
+        assertEquals(47, ids.size());
     }
 
     private static void assertNotCore(UltimateDef d) {
@@ -155,7 +155,7 @@ class UltimateG12Test {
     void theLangFragmentAndTheNewPagesFileCoverEveryRowAndOnlyTheseRows() throws IOException {
         JsonObject lang = JsonParser.parseString(read(ROOT.resolve("tools/lang/ultimate_g12.json"))).getAsJsonObject();
         JsonObject core = JsonParser.parseString(read(ROOT.resolve("tools/lang/ultimate.json"))).getAsJsonObject();
-        assertEquals(48, lang.size());
+        assertEquals(47, lang.size());
         for (UltimateDef d : G12) {
             assertTrue(lang.has(d.langKey()), "no lang text " + d.langKey());
             assertFalse(core.has(d.langKey()), "ultimate.json must not be edited: " + d.langKey());
@@ -164,7 +164,7 @@ class UltimateG12Test {
         }
         for (var e : lang.entrySet()) assertTrue(e.getKey().startsWith("anime_multiverse.page.book_"), e.getKey());
         JsonObject pol = JsonParser.parseString(read(ROOT.resolve("src/test/resources/armour_policy/ultimate_g12_new_pages.json"))).getAsJsonObject();
-        assertEquals(48, pol.size());
+        assertEquals(47, pol.size());
         for (UltimateDef d : G12) {
             assertEquals(1, pol.getAsJsonArray(d.magic()).size(), d.magic());
             assertEquals(d.id(), pol.getAsJsonArray(d.magic()).get(0).getAsString());

@@ -46,9 +46,62 @@ final class PartySelfTests {
         SelfTests.register("party.book", PartySelfTests::book);
         SelfTests.register("party.resolve", PartySelfTests::resolve);
         SelfTests.register("party.guard", PartySelfTests::guard);
-        SelfTests.register("party.chains", PartySelfTests::chains);
+        SelfTests.register("party.chains", SelfTests.twoRoads(PartySelfTests::chains));
         SelfTests.register("party.loot", PartySelfTests::loot);
         SelfTests.register("party.reclaim", PartySelfTests::reclaim);
+        SelfTests.register("party.one_dungeon", PartySelfTests::oneDungeon);
+    }
+
+    /** 7.50.0: a floor of the shared dungeon is fresh again after a renewal, a chest refills once per renewal, and a floor's prize goes to a player once. The floor is put back as it was. */
+    private static SelfTests.Result oneDungeon(MinecraftServer server) {
+        ServerLevel level = MegaDungeon.level(server);
+        if (level == null) return fail("no mega dimension");
+        if (!PartyService.oneDungeon()) return ok("party.oneDungeon is off here: nothing to check");
+        if (PartyService.instanced()) return fail("the dungeon is still split into private copies");
+        Sector s = MegaData.get(server).chainSector(0, Polarity.HOLY, 0);
+        if (s == null || s.rooms.isEmpty()) return fail("the shared Holy road has no first floor");
+        if (PartyService.floorsCounted(MegaData.get(server), 0, Polarity.HOLY) < 1 || PartyService.floorLimit() < 10) return fail("the floor cap is wrong");
+        Sector.State state = s.state;
+        int renewals = s.renewals, room = s.rooms.get(0).id;
+        long renewed = s.renewedAt;
+        var rooms = com.newuniverse.nusmp.labyrinth.mega.lockdown.LockdownData.get(server);
+        boolean cleared = rooms.isCleared(s.id, room);
+        FakePlayer p = standIn(level, "renewal");
+        try {
+            rooms.markCleared(s.id, room);
+            s.state = Sector.State.UNSEALED;
+            FloorRenewal.renew(level, s);
+            if (s.state != Sector.State.ACTIVE || s.renewals != renewals + 1) return fail("the floor was not renewed (state " + s.state + ", renewals " + s.renewals + ")");
+            if (rooms.isCleared(s.id, room)) return fail("a cleared room stayed cleared after the renewal");
+            Sector read = Sector.load(s.save());
+            if (read.renewals != s.renewals || read.renewedAt != s.renewedAt) return fail("the renewal is not saved with the floor");
+
+            var chest = new net.minecraft.world.level.block.entity.ChestBlockEntity(s.entry, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+            chest.setLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON);
+            FloorRenewal.refill(level, s, chest);
+            chest.setLootTable(null);                                               // what opening it does
+            FloorRenewal.refill(level, s, chest);
+            if (chest.getLootTable() != null) return fail("a chest refilled without a renewal");
+            s.renewals++;
+            FloorRenewal.refill(level, s, chest);
+            if (chest.getLootTable() == null) return fail("a chest did not refill after a renewal");
+            chest.setLootTable(null);
+            FloorRenewal.refill(level, s, chest);
+            if (chest.getLootTable() != null) return fail("a chest refilled twice for one renewal");
+
+            if (!FloorRenewal.mayTake(p, FloorRenewal.Prize.RELIC, s.id)) return fail("a new player may not take a floor's relic");
+            FloorRenewal.took(p, FloorRenewal.Prize.RELIC, s.id);
+            if (FloorRenewal.mayTake(p, FloorRenewal.Prize.RELIC, s.id)) return fail("a player may take the same floor's relic twice");
+            if (!FloorRenewal.mayTake(p, FloorRenewal.Prize.VESSEL, s.id) || !FloorRenewal.mayTake(p, FloorRenewal.Prize.RELIC, s.id + 1)) return fail("one prize blocked another");
+            return ok("a renewed floor has its rooms, boss state and chests back, a chest refills once per renewal, a prize goes to a player once");
+        } finally {
+            s.state = state;
+            s.renewals = renewals;
+            s.renewedAt = renewed;
+            if (cleared) rooms.markCleared(s.id, room); else rooms.forget(s.id, room);
+            p.getPersistentData().remove(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+            clean(p);
+        }
     }
 
     private static SelfTests.Result reclaim(net.minecraft.server.MinecraftServer server) {

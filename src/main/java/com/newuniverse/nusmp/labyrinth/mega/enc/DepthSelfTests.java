@@ -20,6 +20,7 @@ final class DepthSelfTests {
     static void register() {
         SelfTests.register("enc.depth", DepthSelfTests::depth);
         SelfTests.register("enc.depth_drops", DepthSelfTests::drops);
+        SelfTests.register("enc.depth_alarm", DepthSelfTests::alarm);
     }
 
     private static SelfTests.Result depth(MinecraftServer server) {
@@ -49,6 +50,36 @@ final class DepthSelfTests {
         wolf.addTag(com.newuniverse.nusmp.labyrinth.mega.MegaDungeon.DM_TAG);                       // Tensura's monsters are not Enemy: the Dungeon Master's stamp is what makes them the dungeon's
         if (!DepthMobs.eligible((Mob) wolf)) return SelfTests.Result.fail("a Dungeon Master wolf is not eligible");
         return SelfTests.Result.ok("+300 and -300: " + String.format("%.0f", once) + " health from " + String.format("%.0f", base) + ", mind " + mind + "; +1 unchanged; no stacking");
+    }
+
+    /** A monster of mind 2 that sees a foe calls the one next to it, and the called one does not pass the call on. */
+    private static SelfTests.Result alarm(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        net.minecraft.world.phys.Vec3 at = net.minecraft.world.phys.Vec3.atCenterOf(level.getSharedSpawnPos()).add(0, 40, 0);
+        Zombie first = EntityType.ZOMBIE.create(level), second = EntityType.ZOMBIE.create(level), third = EntityType.ZOMBIE.create(level);
+        Wolf foe = EntityType.WOLF.create(level);
+        if (first == null || second == null || third == null || foe == null) return SelfTests.Result.fail("could not make the test mobs");
+        java.util.List<Mob> all = java.util.List.of(first, second, third, foe);
+        try {
+            first.moveTo(at.x, at.y, at.z, 0, 0);
+            second.moveTo(at.x + 10, at.y, at.z, 0, 0);
+            third.moveTo(at.x + 20, at.y, at.z, 0, 0);                                            // out of the first one's call (12 blocks), inside the second one's
+            foe.moveTo(at.x, at.y, at.z + 4, 0, 0);
+            for (Mob m : all) if (!level.addFreshEntity(m)) return SelfTests.Result.fail("a test mob was not added");
+            for (Mob m : all) m.setTarget(null);
+            DepthMind a = new DepthMind(first, 2), b = new DepthMind(second, 2);
+            GoalAccess.add(second, 2, b);
+            DepthMind used = GoalAccess.find(second, DepthMind.class);
+            if (used == null) return SelfTests.Result.fail("the second monster has no mind");
+            first.setTarget(foe);
+            for (int i = 0; i < 20; i++) a.tick();
+            if (second.getTarget() != foe) return SelfTests.Result.fail("the call was not answered");
+            for (int i = 0; i < 20; i++) used.tick();
+            if (third.getTarget() == foe) return SelfTests.Result.fail("the called monster passed the call on");
+            return SelfTests.Result.ok("the monster 10 blocks away came, the one 20 blocks away stayed");
+        } finally {
+            for (Mob m : all) m.discard();
+        }
     }
 
     /** The loot-table half of the depth drops, against the live registries: a zombie rolled many times leaves stacks, never more than the cap, and zero rolls leave nothing. */

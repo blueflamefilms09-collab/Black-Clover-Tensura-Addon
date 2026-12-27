@@ -3,13 +3,13 @@
 Every skill, past, present and future, can be tested and bug-reproduced by operators. Nothing per skill is needed: the tools read the skill registry.
 
 - `/skilltest list [filter]`, `grant <player> <id>`, `grant_all <player> [filter]` (cap 300), `revoke`, `cooldowns <player>`, `refill <player>`, `mastery <player> <id> <n|max>`, `check <player> <id>` (permission 2, server side).
-- Game rule `nusmpAdminSkillTest` (default false): operators get cooldowns cleared and magicule refilled once a second.
+- Game rule `animeMultiverseAdminSkillTest` (default false): operators get cooldowns cleared and magicule refilled once a second.
 - Self-test `skill.admin`: every registered skill of the mod can be looked up by its typed id and makes a default instance.
 - Rule for new work: a new skill needs no admin code; only keep it registered in `NUSkills` (or the registry) and the self-test proves it is testable.
 - Cost: one command per use; the rule is one pass over an operator's skills (<= 400) per second per operator.
 
 ## Follower kit skills (lane KIT-A, docs/gacha/follower_kits.md)
-Registered like any skill, so `/skilltest` and `nusmpAdminSkillTest` cover them with no code. Ids (Extra / Unique / Ultimate), grant with `/skilltest grant <player> <id>` or `/tensura edit <player> ability grant anime_multiverse:<id>`:
+Registered like any skill, so `/skilltest` and `animeMultiverseAdminSkillTest` cover them with no code. Ids (Extra / Unique / Ultimate), grant with `/skilltest grant <player> <id>` or `/tensura edit <player> ability grant anime_multiverse:<id>`:
 - Stonehide Brute: `monolith_stance`, `canyon_heart`
 - Moonblade Dancer: `eclipse_step`, `phase_dancer`
 - Cinder Sage: `smoulder_ward`, `hearth_keeper` (passive), `kindled_wisdom`
@@ -32,4 +32,9 @@ Super-ultra-rare cards (lane KIT-B; Extra / Unique / Ultimate, same commands):
 - Crimson Sovereign: `sovereign_crimson_edge`, `sovereign_blade_crown`, `sovereign_bloody_decree`, `sovereign_sanguine_stride`, `sovereign_throne_of_swords`, `sovereign_crimson_blood_oath`, `sovereign_ten_thousand_swords_crown`, `sovereign_final_decree` (ultimates)
 - Veil-Dancer Empress: `veil_petal_shot`, `veil_pearl_mirror`, `veil_veil_step`, `veil_rosebloom_heal`, `veil_mirror_lake_court`, `veil_empress_of_petals`, `veil_ten_thousand_petal_arrows`, `veil_moonlit_empress` (ultimates)
 - Fenrir: `gleipnir_chain_lash`, `gleipnir_rending_pounce`, `gleipnir_frost_howl`, `gleipnir_storm_fang`, `gleipnir_chain_breakers_rage`, `gleipnir_wolf_of_final_winter`, `gleipnir_gleipnir_breaks`, `gleipnir_ragnarok_howl` (ultimates)
+- World Tree Guardian: `wtree_elderroot_fist`, `wtree_rootbound_hold`, `wtree_moss_mantle`, `wtree_saplings_gift`, `wtree_thousandfold_rings`, `wtree_keeper_of_the_canopy`, `wtree_oath_of_the_world_tree` (ultimate), `wtree_the_river_through_all_years` (ultimate)
+- Eclipse Queen: `totality_falling_phase`, `totality_shadow_dial`, `totality_sliver_shield`, `totality_between_two_lights`, `totality_court_of_the_black_sun`, `totality_keeper_of_the_phases`, `totality_hidden_sun_reign` (ultimate), `totality_the_light_returns` (ultimate)
+- Heavenpiercer: `heavenpiercer_white_shaft`, `heavenpiercer_covey_of_quills`, `heavenpiercer_updraft_vault`, `heavenpiercer_pinion_screen`, `heavenpiercer_high_air`, `heavenpiercer_unbroken_string`, `heavenpiercer_breach` (ultimate), `heavenpiercer_sun_eagle` (ultimate)
+- Primordial Dragon: `primordial_hoard_cleave`, `primordial_wingclap`, `primordial_low_flight`, `primordial_shed_hide`, `primordial_elder_hide`, `primordial_moonbreaker`, `primordial_first_fire` (ultimate), `primordial_before_all_crowns` (ultimate)
+- Grace Of The First Dawn: `firstdawn_dewdrop_mending`, `firstdawn_sepal_shelter`, `firstdawn_ribbon_glide`, `firstdawn_glass_petal_fan`, `firstdawn_garden_before_sunrise`, `firstdawn_hands_that_carry_the_morning`, `firstdawn_every_wound_before_sunrise` (ultimate), `firstdawn_no_night_without_morning` (ultimate)
 Gifts at Sworn for SUR: the second unique, both ultimates and extras three and four (decision G-1).

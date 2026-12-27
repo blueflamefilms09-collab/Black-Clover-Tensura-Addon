@@ -56,7 +56,7 @@ public final class MercuryArts {
     static void lance(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode, Vec3 from, Vec3 to, float raw, LivingEntity homing, int bodyKind, float power) {
         ServerLevel level = p.serverLevel();
         Vec3 dir = to.subtract(from).normalize();
-        VfxSpawn.send(level, VfxShape.MERCURY_FX1, from, to, SILVER, 14, power);
+        VfxSpawn.send(level, new com.newuniverse.nusmp.vfx.VfxPayload(VfxShape.MERCURY_FX1.ordinal(), from, to, SILVER, 14, power, -1, bodyKind < 0 ? com.newuniverse.nusmp.vfx.SolidSpells.MERCURY_BLADE : level.random.nextLong()));      // without a body here: the blade of the page flies already
         if (bodyKind >= 0) body(level, p, from, to, bodyKind, 12);
         SpellRuntime.bolt(p, from, dir.scale(2.2), 0.6, 14, true, homing, (bolt, t) -> b.hurt(i, p, t, mode, raw * pw(p)), (bolt, at) -> VfxSpawn.send(level, VfxShape.MERCURY_FX3, at, at, SILVER, 14, 0.35f));
     }

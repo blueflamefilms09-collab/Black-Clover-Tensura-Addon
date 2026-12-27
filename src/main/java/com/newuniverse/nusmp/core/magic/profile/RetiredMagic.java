@@ -45,12 +45,69 @@ public final class RetiredMagic {
         return List.copyOf(ALL);
     }
 
-    public static void register(IEventBus gameBus) { gameBus.addListener(RetiredMagic::onLogin); }
+    private static final java.util.Map<String, DeferredHolder<ManasSkill, RetiredBook>> REMOVED = new java.util.LinkedHashMap<>();
+
+    /** The old book ids of the magics the owner had removed ({@link MagicKeys#SUCCESSOR}). */
+    public static int registerRemoved(DeferredRegister<ManasSkill> skills) {
+        for (String m : new java.util.TreeSet<>(MagicKeys.SUCCESSOR.keySet())) REMOVED.computeIfAbsent(m, k -> skills.register("book_" + k.toLowerCase(java.util.Locale.ROOT), RetiredBook::new));
+        return REMOVED.size();
+    }
+
+    /** First of all login listeners: nothing else may meet a removed book. */
+    public static void register(IEventBus gameBus) { gameBus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, RetiredMagic::onLogin); }
+
+    /**
+     * A grimoire of a removed magic becomes the book of the magic that took over: same cover, leaves, opened pages and mastery. Its owner also gets a Sigil of Affinity, to pick another magic for free,
+     * and an owner of Reinforcement gets the four crafted spells. Fused grimoires with a removed parent name the new one. Returns how many books were exchanged.
+     */
+    public static int swapRemoved(ServerPlayer p) {
+        Skills skills = SkillAPI.getSkillsFrom(p);
+        int n = 0;
+        for (var e : REMOVED.entrySet()) {
+            MagicType was = MagicType.valueOf(e.getKey()), now = null;
+            var old = skills.getSkill(e.getValue().getId());
+            if (old.isEmpty()) old = skills.getSkill(com.newuniverse.nusmp.skill.NUSkills.grimoireSkill(was).getRegistryName());
+            if (old.isEmpty()) continue;
+            var from = old.get();
+            List<MagicType> next = new ArrayList<>(List.of(MagicType.byName(e.getKey())));
+            next.addAll(com.newuniverse.nusmp.wizard.MagicFlavors.pool());                 // only when a server's unique-skill rule refuses the first one
+            for (MagicType m : next) if (takeOver(skills, from, m)) { now = m; break; }
+            if (now == null) continue;                                                          // the old book stays, the next login tries again
+            skills.forgetSkill(from.getSkillId());
+            if (was == MagicType.REINFORCEMENT) com.newuniverse.nusmp.book.CraftedSpells.set(p, null, true);
+            p.getInventory().placeItemBackInInventory(com.newuniverse.nusmp.rebirth.RebirthItems.SIGIL_OF_AFFINITY.get().getDefaultInstance());
+            p.sendSystemMessage(Component.translatable("anime_multiverse.merge.removed", was.displayName, now.displayName).withStyle(net.minecraft.ChatFormatting.GOLD));
+            n++;
+        }
+        for (var i : List.copyOf(skills.getLearnedSkills())) {
+            if (!(i.getSkill() instanceof GrimoireBook) || !i.getOrCreateTag().contains("Fusion")) continue;
+            String fusion = i.getOrCreateTag().getString("Fusion"), now = MagicKeys.successorPair(fusion);
+            if (now.equals(fusion)) continue;
+            i.getOrCreateTag().putString("Fusion", now);
+            i.getOrCreateTag().remove("BornName");                                  // named after the old pair
+            i.markDirty();
+        }
+        return n;
+    }
+
+    /** True when the player holds the book of {@code now} afterwards, with everything the old one had. */
+    private static boolean takeOver(Skills skills, io.github.manasmods.manascore.skill.api.ManasSkillInstance from, MagicType now) {
+        GrimoireBook book = com.newuniverse.nusmp.skill.NUSkills.bookFor(now);
+        if (book == null) return false;
+        if (skills.getSkill(book.getRegistryName()).isPresent()) return true;
+        var to = book.createDefaultInstance();
+        to.getOrCreateTag().merge(from.getOrCreateTag().copy());
+        to.getOrCreateTag().putString("Magic", now.name());
+        to.getOrCreateTag().remove("Canon");                                                    // a character bound to the old book
+        to.setMastery(from.getMastery());
+        return skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(to), (MutableComponent) null);      // free: Tensura refuses a player with too few magicules
+    }
 
     /** A player who still holds one of the retired skills (saved by an older version) has it forgotten. Never throws. */
     static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || ALL.isEmpty()) return;
         try {
+            swapRemoved(p);
             Skills skills = SkillAPI.getSkillsFrom(p);
             for (DeferredHolder<ManasSkill, RetiredBook> h : ALL) {
                 ResourceLocation id = h.getId();

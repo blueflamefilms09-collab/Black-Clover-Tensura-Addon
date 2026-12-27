@@ -13,7 +13,7 @@ import net.neoforged.neoforge.common.Tags;
  * skills, or above it, instead of being a side-grade.
  * - Damage scales with the caster's EP the way Tensura's does ({@link #epScale}: x1 at 1,000 EP up to x11 at 10M), plus a sliver of
  *   the target's max health so huge Tensura bodies still feel it. Against players one hit takes at most 40% of their max health
- *   (pvpHitCapPercent / gamerule nusmpPvpHitCapPercent): no one-shots. Mobs: x config multiplier.
+ *   (pvpHitCapPercent / gamerule animeMultiversePvpHitCapPercent): no one-shots. Mobs: x config multiplier.
  * - Costs: percent of max magicule with a flat floor (big pools can't spam).
  * - Hard control: one shared 12 s cooldown per caster, diminishing returns per target, short caps.
  * - Healing: 50% max-health cap per cast, 40% effectiveness if healed in the last 20 s.

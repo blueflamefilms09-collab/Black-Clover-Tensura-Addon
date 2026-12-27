@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * Why: the server owner decides whether Shishou exists at all ({@code relic.shishouEnabled}, default true: false = nothing spawns, the item is inert, nothing is cast), whether he may speak
  * ({@code relic.shishouVoice}), how rare his natural appearance is, every number that changes combat, and a switch per skill ({@code [skills]}, default true). These change gameplay, so they are SERVER
- * settings. File: nusmp/nusmp-shishou-server.toml (registered by {@link ShishouBoot}); nothing of Shishou changes only looks, so there is no client config.
+ * settings. File: anime_multiverse/shishou-server.toml (registered by {@link ShishouBoot}); nothing of Shishou changes only looks, so there is no client config.
  */
 public final class ShishouConfig {
     public static final ModConfigSpec SPEC;
@@ -20,7 +20,7 @@ public final class ShishouConfig {
     public static final ModConfigSpec.IntValue DORMANT_KILLS, DORMANT_DAYS, RESERVE_DAYS, STEAL_SCALE, STORAGE_ROWS, MINION_LEASH,
             HUNT_RADIUS, HUNT_SCAN_TICKS, HUNT_EXAMINED, CHARGE_PERCENT, START_LEVEL, EXP_PERCENT, DAMAGE_PERCENT, FEED_PER_CLICK, FEED_GAP;
     /** Lane shinso-ui: the skill wheel (mode scroll) of the Shinso System skips what the wielder has not unlocked; the Shinso sword AI toggle (default on). */
-    public static final ModConfigSpec.BooleanValue WHEEL_ONLY_OPEN, SWORD_AI, LADY_AI, LOYALTY_THROW;
+    public static final ModConfigSpec.BooleanValue WHEEL_ONLY_OPEN, SWORD_AI, LADY_AI, LOYALTY_THROW, THROW_HUNTS;
     private static final Map<ShishouSkill, ModConfigSpec.BooleanValue> SKILLS = new EnumMap<>(ShishouSkill.class);
 
     static {
@@ -62,6 +62,7 @@ public final class ShishouConfig {
         WHEEL_ONLY_OPEN = b.comment("Scrolling the Shinso System skill's mode wheel shows only what you have unlocked (System, Potential Release, Telekinesis, the sword modes you bought, the casts whose skill you own), like the sword itself. false = the old wheel that lists every entry.").define("wheelShowsOnlyUnlocked", true);
         LADY_AI = b.comment("The System Lady's body (while her Authority acts) picks the highest-EP hostile near the wielder, moves to meet it and faces it instead of hovering at the shoulder. false = the old fixed shoulder spot.").define("systemLadyAi", true);
         LOYALTY_THROW = b.comment("Throwing Shishou works like a Loyalty trident: he flies where you aim, hits what is in his path and comes back to your hand (right click in the base form). false = the old behaviour: Telekinesis sends him out as a hunting companion.").define("loyaltyThrow", true);
+        THROW_HUNTS = b.comment("With loyaltyThrow on: when a foe is near at the end of his way out he fights on his own (the strongest first) and flies back to your hand five seconds after the last one is gone; with nobody to fight he comes straight back. false = always straight back.").define("throwHunts", true);
         SWORD_AI = b.comment("Shinso sword AI: when his owner is not controlling him, he picks the strongest hostile creature (highest EP) in reach as his own target and attacks it, also while thrown by Telekinesis. false = the old behaviour.").define("swordAi", true);
         b.pop();
         b.push("combat");
@@ -140,6 +141,7 @@ public final class ShishouConfig {
     public static boolean requireMastery() { return get(REQUIRE_MASTERY); }
     public static boolean wheelOnlyOpen() { return get(WHEEL_ONLY_OPEN); }
     public static boolean loyaltyThrow() { return get(LOYALTY_THROW); }
+    public static boolean throwHunts() { return get(THROW_HUNTS); }
     public static boolean swordAi() { return get(SWORD_AI); }
     public static boolean ladyAi() { return get(LADY_AI); }
     public static boolean voice() { return get(VOICE); }

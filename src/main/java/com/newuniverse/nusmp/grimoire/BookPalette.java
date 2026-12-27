@@ -31,6 +31,9 @@ public final class BookPalette {
     static boolean fits(String magic) { return fitted && FITTING.containsKey(magic); }
 
     /** The leather, the metal and the glow of a BOOK; the plain {@link #cover}, {@link #trim} and {@link #glow} also colour other things and stay as they are. */
+    /** The light round an owner's own book where the anime shows another colour than the one of the magic. By {@link CanonBook#id}. */
+    static final java.util.Map<String, Integer> OWNER_GLOW = java.util.Map.ofEntries(java.util.Map.entry("asta", 0xE01C24), java.util.Map.entry("yuno", 0x6CF0A0), java.util.Map.entry("noelle", 0x5CE8F4), java.util.Map.entry("yami", 0xC83CF0), java.util.Map.entry("charmy", 0xFFF2A0), java.util.Map.entry("gauche", 0x6A68FF), java.util.Map.entry("finral", 0x4CC8B0), java.util.Map.entry("vanessa", 0xFF9CEC), java.util.Map.entry("gordon", 0xE8308C), java.util.Map.entry("grey", 0xB8E4F4), java.util.Map.entry("henry", 0xFFD49A), java.util.Map.entry("zora", 0xE8F0FF), java.util.Map.entry("nacht", 0x9C84CC), java.util.Map.entry("secre", 0x3A64FF), java.util.Map.entry("nozel", 0xA8D0FF), java.util.Map.entry("mimosa", 0xA8F070), java.util.Map.entry("william", 0xF6E060), java.util.Map.entry("langris", 0x54ECE4), java.util.Map.entry("charlotte", 0x38E8A8), java.util.Map.entry("kaiser", 0x3C78FF), java.util.Map.entry("letoile", 0x7CF090), java.util.Map.entry("lolopechka", 0x54C8FF), java.util.Map.entry("gadjah", 0xF0C070), java.util.Map.entry("floga", 0xFFB030), java.util.Map.entry("kahono", 0xFF8078), java.util.Map.entry("kiato", 0x4CC4FF), java.util.Map.entry("karna", 0xF0DC80), java.util.Map.entry("mars", 0xC4DCF0), java.util.Map.entry("lemiel", 0xF8E440), java.util.Map.entry("zenon", 0xB0B0EC), java.util.Map.entry("lucius", 0xE8E8F4), java.util.Map.entry("zagred", 0x5C48F0));
+
     static int bookCover(String magic) { return fits(magic) ? FITTING.get(magic)[0] : cover(magic); }
     static int bookTrim(String magic) { return fits(magic) ? FITTING.get(magic)[1] : trim(magic); }
     static int bookGlow(String magic) { return fits(magic) ? FITTING.get(magic)[2] : glow(magic); }
@@ -55,7 +58,7 @@ public final class BookPalette {
             case "DARK" -> 0x4A1650; case "SHADOW" -> 0x34343F; case "POISON" -> 0x6F8E33;
             case "SPATIAL" -> 0x4A3A7E; case "MIRROR" -> 0x6A62C2; case "GRAVITY" -> 0x3D2462;
             case "TIME" -> 0xE2D6B8; case "SEALING" -> 0x2C4FA8;
-            case "REINFORCEMENT" -> 0xC09A48; case "BEAST" -> 0xB89466; case "BONE" -> 0x8E8E96; case "BLOOD" -> 0x6E0A14;
+            case "BEAST" -> 0xB89466; case "BONE" -> 0x8E8E96; case "BLOOD" -> 0x6E0A14;
             case "CREATION" -> 0xE6E0D0; case "COPY" -> 0x5F6A80; case "ILLUSION" -> 0x8E4AB0; case "DREAM" -> 0xE69CC8;
             case "ANTI_MAGIC" -> 0x1C1918;
             case "STEEL" -> 0x8FA3B4; case "THREAD" -> 0xB28CC4;
@@ -119,7 +122,7 @@ public final class BookPalette {
             case "DARK" -> 0xA04CFF; case "SHADOW" -> 0x6A5AA8; case "POISON" -> 0xB4E040;
             case "SPATIAL" -> 0xB070FF; case "MIRROR" -> 0xC0F0FF; case "GRAVITY" -> 0x8A4CD0;
             case "TIME" -> 0xE8C050; case "SEALING" -> 0xFF5A78;
-            case "REINFORCEMENT" -> 0xFFC040; case "BEAST" -> 0xFFB060; case "BONE" -> 0xF0EAD0; case "BLOOD" -> 0xE0182C;
+            case "BEAST" -> 0xFFB060; case "BONE" -> 0xF0EAD0; case "BLOOD" -> 0xE0182C;
             case "CREATION" -> 0xFFFFFF; case "COPY" -> 0xA0B0D0; case "ILLUSION" -> 0xD070FF; case "DREAM" -> 0xFFA8E0;
             case "ANTI_MAGIC" -> 0xB01020;
             case "STEEL" -> 0xB8C4D8; case "THREAD" -> 0xFF4060;

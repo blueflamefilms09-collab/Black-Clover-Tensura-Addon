@@ -98,7 +98,7 @@ public final class PuzzleDirector {
             for (Marker m : markers) if (r.contains(m.pos())) { marked = true; forced = m.arg("type", ""); }
             rooms.add(new PuzzlePlanner.RoomInfo(r.id, r.kind.folder(), r.template, Math.min(r.box.getXSpan(), r.box.getZSpan()), eligible(r), busy.contains(r.id), marked, forced));
         }
-        return new PuzzlePlanner.FloorInfo(s.firstFloor(), s.polarity == Polarity.ABYSSAL, s.theme.id(), s.seed, s.isBossFloor(), rooms);
+        return new PuzzlePlanner.FloorInfo(s.firstFloor(), s.family() == Polarity.ABYSSAL, s.theme.id(), s.seed, s.isBossFloor(), rooms);
     }
 
     /** The (cached) plan of a sector. */

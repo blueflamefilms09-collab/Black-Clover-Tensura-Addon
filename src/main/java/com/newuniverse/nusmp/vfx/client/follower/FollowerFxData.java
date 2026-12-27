@@ -6,7 +6,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.zip.GZIPInputStream;
 
 /**
@@ -15,8 +17,8 @@ import java.util.zip.GZIPInputStream;
  */
 public final class FollowerFxData {
     static final int FACE = 0, FACE2 = 1, PLATE = 2, BOX = 3, GEM = 4, RING = 5, EYE_RING = 6, BALL = 7, RIM = 8, GLOW = 9, LINE = 10;
-    /** moves with the caster; its marks are allies, not foes; its marks share the foes there are (a volley); turns with the body of the caster. */
-    public static final int FOLLOW = 1, NEAR = 2, SHARE = 4, TURN = 8;
+    /** moves with the caster; its marks are allies, not foes; its marks share the foes there are (a volley); turns with the body of the caster; also turns named groups of its look. */
+    public static final int FOLLOW = 1, NEAR = 2, SHARE = 4, TURN = 8, GROUPS = 16;
     /** The order of the limbs in {@link #limb}. */
     public static final int ARM_R = 0, ARM_L = 1, LEG_R = 2, LEG_L = 3, HEAD = 4, BODY = 5;
 
@@ -36,6 +38,8 @@ public final class FollowerFxData {
     public final float[][] limb = new float[6][];    // per limb xRot, yRot, zRot of every tick, or null
     public float[] lift = {};
     public List<Away> away = List.of();
+    /** Named groups of the look that the move turns (a jaw, wings): xRot, yRot, zRot of every tick. */
+    public Map<String, float[]> turns = Map.of();
     /** The tracks that live in each tick. */
     Track[][] at;
 
@@ -54,6 +58,11 @@ public final class FollowerFxData {
             List<Away> away = new ArrayList<>();
             for (int n = in.readByte(); n > 0; n--) away.add(new Away(new String(in.readNBytes(in.readByte()), StandardCharsets.UTF_8), in.readShort(), in.readShort()));
             d.away = List.copyOf(away);
+            if ((d.flags & GROUPS) != 0) {
+                Map<String, float[]> turns = new HashMap<>();
+                for (int n = in.readByte(); n > 0; n--) turns.put(new String(in.readNBytes(in.readByte()), StandardCharsets.UTF_8), shorts(in, (d.ticks + 1) * 3));
+                d.turns = Map.copyOf(turns);
+            }
             List<List<Track>> at = new ArrayList<>();
             for (int t = 0; t <= d.ticks; t++) at.add(new ArrayList<>());
             for (int n = in.readUnsignedShort(); n > 0; n--) {
@@ -95,8 +104,10 @@ public final class FollowerFxData {
     }
 
     /** The angle {@code axis} (0 x, 1 y, 2 z) of a limb at a time, slid between the ticks. */
-    public float angle(int part, int axis, float time) {
-        float[] r = limb[part];
+    public float angle(int part, int axis, float time) { return slide(limb[part], axis, time); }
+
+    /** The same for the angles of a group in {@link #turns}. */
+    public float slide(float[] r, int axis, float time) {
         int i = Math.min(ticks, (int) time), j = Math.min(ticks, i + 1);
         return r[i * 3 + axis] + (r[j * 3 + axis] - r[i * 3 + axis]) * (time - i);
     }

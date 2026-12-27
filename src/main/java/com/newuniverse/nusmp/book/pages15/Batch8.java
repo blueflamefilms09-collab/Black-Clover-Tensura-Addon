@@ -6,7 +6,6 @@ import com.newuniverse.nusmp.book.BookPage;
 import com.newuniverse.nusmp.book.ElementBook.Rider;
 import com.newuniverse.nusmp.book.EnergyBridge;
 import com.newuniverse.nusmp.book.GrimoireBook;
-import com.newuniverse.nusmp.book.SpellRuntime;
 import com.newuniverse.nusmp.book.pages15.Pages15Rules.Tier;
 import com.newuniverse.nusmp.mana.ManaLaw;
 import com.newuniverse.nusmp.vfx.VfxShape;
@@ -32,9 +31,9 @@ import java.util.function.Supplier;
 /**
  * Batch 8 of the "15 spells for every grimoire" project: Seal, Transform and Body.
  *
- * <p>Books of this batch (the only books {@link Pages15} asks this class about; see {@link Pages15Plan}): {@code book_sealing}, {@code book_skin}, {@code book_tongue}, {@code book_switching}, {@code book_recombination}, {@code book_transmutation}, {@code book_butoh}, {@code book_modification}, {@code book_hair}, {@code book_nail}, {@code book_scale}, {@code book_spike}, {@code book_chain}, {@code book_barrier}.
+ * <p>Books of this batch (the only books {@link Pages15} asks this class about; see {@link Pages15Plan}): {@code book_sealing}, {@code book_switching}, {@code book_recombination}, {@code book_transmutation}, {@code book_butoh}, {@code book_modification}, {@code book_nail}, {@code book_scale}, {@code book_spike}, {@code book_chain}, {@code book_barrier}.
  *
- * <p>94 pages, appended AFTER every old page of their book in the order written here (page ids are save keys: never reorder or rename one once released). Most pages use the kit's standard
+ * <p>69 pages, appended AFTER every old page of their book in the order written here (page ids are save keys: never reorder or rename one once released). Most pages use the kit's standard
  * casts; the rest are custom casts built from a few bounded helpers at the bottom of this class (every one goes through {@link Pages15Kit.Ctx}: at most the tier's targets, at most
  * {@value Pages15Rules#MAX_PACKETS} packets, zones of at most 100 ticks in steps of 4+, nothing spawned, nothing placed, no scan beyond the spell's own box). The research record, the canon /
  * original mark of every page and the worst case are in docs/magic/pages15_batch8.md.
@@ -61,7 +60,6 @@ public final class Batch8 {
     private static final VfxShape T1 = VfxShape.TRANSMUTATION_FX1, T2 = VfxShape.TRANSMUTATION_FX2, T3 = VfxShape.TRANSMUTATION_FX3;
     private static final VfxShape B1 = VfxShape.BUTOH_FX1, B2 = VfxShape.BUTOH_FX2, B3 = VfxShape.BUTOH_FX3;
     private static final VfxShape M1 = VfxShape.MODIFICATION_FX1, M2 = VfxShape.MODIFICATION_FX2;
-    private static final VfxShape HR1 = VfxShape.HAIR_FX1, HR2 = VfxShape.HAIR_FX2;
     private static final VfxShape NL1 = VfxShape.NAIL_FX1, NL2 = VfxShape.NAIL_FX2, NL3 = VfxShape.NAIL_FX3;
     private static final VfxShape SC1 = VfxShape.SCALE_FX1, SC2 = VfxShape.SCALE_FX2, SC3 = VfxShape.SCALE_FX3;
     private static final VfxShape SP1 = VfxShape.SPIKE_FX1, SP2 = VfxShape.SPIKE_FX2;
@@ -112,84 +110,6 @@ public final class Batch8 {
                     fx.shape(S3, at, at.add(0, 1, 0), 30, 1.6f);
                     return true;
                 })).withCooldown(1500).withAnim("seal_crush")));
-
-    private static final List<BookPage> SKIN = register("book_skin", List.of(
-            Pages15Kit.starter("skin_leather_lash", "Skin Magic: Leather Lash",
-                    Pages15Kit.cone(Tier.STARTER, 4, 0.45, W, Pages15Kit.knock(0.7))).withAnim("sweep"),
-            Pages15Kit.starter("skin_hardened_hide", "Skin Magic: Hardened Hide",
-                    selfBuff(Tier.STARTER, WF, 0.5f, eff(MobEffects.DAMAGE_RESISTANCE, 100, 1), eff(MobEffects.MOVEMENT_SLOWDOWN, 100, 0))).withCooldown(160),
-            Pages15Kit.starter("soft_skin", "Skin Magic: Soft Skin",
-                    selfBuff(Tier.STARTER, WF, 0.5f, eff(MobEffects.ABSORPTION, 160, 2), eff(MobEffects.SLOW_FALLING, 160, 0))).withCooldown(160),
-            Pages15Kit.mid("peeling_skin", "Skin Magic: Peeling Skin",
-                    Pages15Kit.volley(Tier.MID, 4, true, W, weak(60, 0))).withCooldown(200),
-            Pages15Kit.mid("skin_bristling_hide", "Skin Magic: Bristling Hide",
-                    Pages15Kit.empower(Tier.MID, 200, true, WF)).withCooldown(300),
-            Pages15Kit.mid("skin_graft", "Skin Magic: Skin Graft",
-                    cleanse(Tier.MID, WF, 0.2f)).withCooldown(400),
-            Pages15Kit.mid("skin_stretch", "Skin Magic: Stretching Skin",
-                    Pages15Kit.dash(Tier.MID, true, 9, false, W, Pages15Kit.knock(0.6))).withCooldown(180).withAnim("thrust"),
-            Pages15Kit.zone("skin_wrap", "Skin Magic: Skin Wrap",
-                    Pages15Kit.bind(Tier.ZONE, 14, false, W, weak(80, 1))).withCooldown(450),
-            Pages15Kit.zone("skin_blistering_field", "Skin Magic: Blistering Field",
-                    Pages15Kit.field(Tier.ZONE, 5, 80, 10, true, WF, Pages15Kit.all(slow(30, 1), weak(30, 0)))).withCooldown(450),
-            Pages15Kit.signature("skin_cast_off", "Skin Magic: Cast-Off Skin",
-                    Pages15Kit.cast(Tier.SIGNATURE, c -> {
-                    Vec3 at = c.caster.position();
-                    Fx fx = new Fx(c);
-                    c.circle(1.5f);
-                    Rider flung = Pages15Kit.all(Pages15Kit.knock(1.1), weak(80, 1));
-                    for (LivingEntity e : c.foes(at, 6)) {
-                        c.hit(e);
-                        flung.apply(e, c.caster);
-                    }
-                    fx.shape(WB, at.add(0, 0.8, 0), at.add(0, 1.8, 0), 36, 2.2f);
-                    vanish(c, 80);
-                    c.caster.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 1));
-                    c.caster.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 160, 1));
-                    return true;
-                })).withCooldown(1200).withAnim("slam")));
-
-    private static final List<BookPage> TONGUE = register("book_tongue", List.of(
-            Pages15Kit.starter("tongue_lash", "Tongue Magic: Tongue Lash",
-                    Pages15Kit.line(Tier.STARTER, 8, 0.9, W, slow(30, 1))).withAnim("thrust"),
-            Pages15Kit.starter("tongue_snatch", "Tongue Magic: Tongue Snatch",
-                    snatch(Tier.STARTER, 14, W, Pages15Kit.NONE)).withCooldown(160),
-            Pages15Kit.starter("tongue_acid_spit", "Tongue Magic: Acid Spit",
-                    Pages15Kit.bolt(Tier.STARTER, 1.5, W, WB, poison(60, 0))),
-            Pages15Kit.mid("tongue_whip_crack", "Tongue Magic: Whip Crack",
-                    Pages15Kit.cone(Tier.MID, 6, 0.3, W, Pages15Kit.knock(1.1))).withCooldown(200).withAnim("sweep"),
-            Pages15Kit.mid("tongue_swing", "Tongue Magic: Tongue Swing",
-                    swing(Tier.MID, 22, W)).withCooldown(240),
-            Pages15Kit.mid("tongue_savouring_lick", "Tongue Magic: Savouring Lick",
-                    Pages15Kit.cone(Tier.MID, 3.5, 0.6, W, Pages15Kit.leech(2.5f))).withCooldown(200).withAnim("sweep"),
-            Pages15Kit.mid("tongue_numbing_saliva", "Tongue Magic: Numbing Saliva",
-                    Pages15Kit.bolt(Tier.MID, 3, W, WB, Pages15Kit.all(slow(60, 2), weak(60, 0)))).withCooldown(220),
-            Pages15Kit.zone("wrapping_tongue", "Tongue Magic: Wrapping Tongue",
-                    Pages15Kit.bind(Tier.ZONE, 16, false, W, slow(60, 3))).withCooldown(450),
-            Pages15Kit.zone("tongue_lashing_barrage", "Tongue Magic: Lashing Barrage",
-                    flurry(Tier.ZONE, 5, 5, 16, W, Pages15Kit.knock(0.2))).withCooldown(400).withAnim("thrust"),
-            Pages15Kit.signature("tongue_great_swallow", "Tongue Magic: Great Swallow",
-                    Pages15Kit.cast(Tier.SIGNATURE, c -> {
-                    LivingEntity e = c.target(14);
-                    if (e == null || e.isAlliedTo(c.caster)) return c.fail("Nothing to swallow.");
-                    if (!GrimoireBook.control(c.caster)) return false;
-                    Fx fx = new Fx(c);
-                    c.circle(1.4f);
-                    if (!BalanceLaw.isBoss(e)) {
-                        Vec3 front = c.caster.position().add(c.caster.getViewVector(1f).multiply(1, 0, 1).normalize().scale(2.0));
-                        if (fits(e, front)) place(e, front);
-                    }
-                    fx.shape(W, c.caster.getEyePosition(), centre(e), 16, 1.6f);
-                    c.hit(e);
-                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BalanceLaw.controlTicks(e, 60), 9));
-                    BalanceLaw.heal(c.caster, 4f);
-                    c.later(14, () -> {
-                        if (!e.isAlive()) return;
-                        c.hit(e, c.tier.hit * 0.5f);
-                        fx.shape(WB, centre(e), centre(e).add(0, 1, 0), 20, 1.4f);
-                    });
-                    return true;
-                })).withCooldown(1500).withAnim("slam")));
 
     private static final List<BookPage> SWITCHING = register("book_switching", List.of(
             Pages15Kit.starter("switching_place_swap", "Switching Magic: Place Swap",
@@ -383,25 +303,6 @@ public final class Batch8 {
                     cleanse(Tier.MID, M2, 0.25f)).withCooldown(400),
             Pages15Kit.zone("modification_mutagen_field", "Modification: Mutagen Field",
                     Pages15Kit.field(Tier.ZONE, 5, 80, 10, true, M2, Pages15Kit.all(poison(40, 0), weak(40, 0)))).withCooldown(450)));
-
-    private static final List<BookPage> HAIR = register("book_hair", List.of(
-            Pages15Kit.starter("hair_reach", "Hair Reach",
-                    Pages15Kit.line(Tier.STARTER, 16, 0.8, HR1, slow(30, 1))).withAnim("thrust"),
-            Pages15Kit.starter("hair_needles", "Hair Needles",
-                    Pages15Kit.volley(Tier.STARTER, 5, true, HR1, Pages15Kit.NONE)).withCooldown(120),
-            Pages15Kit.mid("hair_wall", "Hair Wall",
-                    Pages15Kit.cast(Tier.MID, c -> {
-                    if (!c.zone(60, 4, age -> SpellRuntime.dissolveBolts(c.caster.serverLevel(), c.caster.position(), 4.0, c.caster, 4))) return false;
-                    c.circle(1f);
-                    Vec3 at = c.caster.position();
-                    new Fx(c).shape(HR2, at.add(0, 0.05, 0), at.add(0, 1.5, 0), 70, 1.6f);
-                    c.caster.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 120, 0));
-                    return true;
-                })).withCooldown(300),
-            Pages15Kit.mid("hair_spear", "Hair Spear",
-                    Pages15Kit.line(Tier.MID, 12, 1.0, HR1, Pages15Kit.all(Pages15Kit.knock(0.6), weak(40, 0)))).withCooldown(200).withAnim("thrust"),
-            Pages15Kit.zone("hair_forest", "Hair Forest",
-                    Pages15Kit.field(Tier.ZONE, 5, 80, 10, true, HR2, slow(40, 2))).withCooldown(450)));
 
     private static final List<BookPage> NAIL = register("book_nail", List.of(
             Pages15Kit.starter("nail_claws", "Elongated Nails",
@@ -649,50 +550,6 @@ public final class Batch8 {
             Fx fx = new Fx(c);
             fx.shape(shape, a.add(0, 0.2, 0), a.add(0, 1.4, 0), 24, 1f);
             fx.shape(shape, b.add(0, 0.2, 0), b.add(0, 1.4, 0), 24, 1f);
-            return true;
-        });
-    }
-
-    /** The foe under your crosshair is hit and reeled to you (hard control: shares the 12 s lock; a boss is only hit). */
-    private static BookPage.Cast snatch(Tier t, double range, VfxShape shape, Rider rider) {
-        return Pages15Kit.cast(t, c -> {
-            LivingEntity e = c.target(Math.min(range, 24.0));
-            if (e == null) return c.fail("No one to snatch.");
-            if (!GrimoireBook.control(c.caster)) return false;
-            c.hit(e);
-            rider.apply(e, c.caster);
-            if (!BalanceLaw.isBoss(e)) {
-                Vec3 d = c.caster.position().subtract(e.position());
-                double len = Math.max(0.1, d.length());
-                e.setDeltaMovement(d.scale(1.0 / len).scale(Math.min(1.6, 0.5 + len * 0.08)).add(0, 0.2, 0));
-                e.hurtMarked = true;
-            }
-            c.circle(0.7f);
-            new Fx(c).shape(shape, c.caster.getEyePosition(), centre(e), 14, 1f);
-            return true;
-        });
-    }
-
-    /** {@code hits} blows on the foe under your crosshair, {@code gap} ticks apart (the whole volley stays inside 100 ticks and about 1.3 hits of the tier). */
-    private static BookPage.Cast flurry(Tier t, int hits, int gap, double range, VfxShape shape, Rider rider) {
-        int n = Math.max(2, Math.min(hits, 6)), g = Math.max(2, Math.min(gap, 100 / n));
-        return Pages15Kit.cast(t, c -> {
-            LivingEntity e = c.target(Math.min(range, 24.0));
-            if (e == null) return c.fail("No target.");
-            float each = t.hit * 1.3f / n;
-            Fx fx = new Fx(c);
-            c.circle(0.7f);
-            for (int k = 0; k < n; k++) {
-                int kk = k;
-                Runnable blow = () -> {
-                    if (!e.isAlive()) return;
-                    c.hit(e, each);
-                    rider.apply(e, c.caster);
-                    fx.shape(shape, c.caster.getEyePosition(), centre(e), 10, 0.8f);
-                };
-                if (kk == 0) blow.run();
-                else c.later(kk * g, blow);
-            }
             return true;
         });
     }

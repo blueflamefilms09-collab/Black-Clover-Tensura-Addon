@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the owner's rule for the floor report is "no spam", and what counts as spam is a taste, so the switches are config and not code:
- * {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-floorinfo-server.toml}, section {@code [floorinfo]}. Its own file (the pattern of {@code CyclicSettings}), registered
+ * {@code world/serverconfig/anime_multiverse/labyrinth-mega-floorinfo-server.toml}, section {@code [floorinfo]}. Its own file (the pattern of {@code CyclicSettings}), registered
  * by the class itself from the registry's {@code init} through the mod container that is active while the mod is being constructed, so no line is added to the mod
  * class. Everything is a plain {@code define} / {@code defineInRange} and every reader answers its default while the spec is not loaded yet. The player's own switch
  * is on the CLIENT (the System client config has {@code floorCard}), because only the player can see whether the window is in the way.
@@ -52,7 +52,7 @@ public final class FloorInfoConfig {
     static void register() {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();
-            container.registerConfig(ModConfig.Type.SERVER, SPEC, "nusmp/nusmp-labyrinth-mega-floorinfo-server.toml");
+            container.registerConfig(ModConfig.Type.SERVER, SPEC, "anime_multiverse/labyrinth-mega-floorinfo-server.toml");
         } catch (RuntimeException | LinkageError e) {
             com.mojang.logging.LogUtils.getLogger().warn("[anime_multiverse] The floor report config could not be registered ({}); the defaults apply", e.toString());
         }

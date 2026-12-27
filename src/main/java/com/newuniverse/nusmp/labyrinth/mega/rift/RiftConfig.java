@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.rift;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the dimensional rifts and the waypoint (1.72.0), {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-rift-server.toml}, section {@code [rift]}. Its own file (the pattern of
+ * Why: server config of the dimensional rifts and the waypoint (1.72.0), {@code world/serverconfig/anime_multiverse/labyrinth-mega-rift-server.toml}, section {@code [rift]}. Its own file (the pattern of
  * {@code HubConfig}) so a server owner can switch the rifts off, make them rarer or lengthen the pockets without touching another system's file. Every value is a plain define /
  * defineInRange, and every reader goes through {@link #get}, which answers the default while the spec is not loaded.
  */
@@ -17,7 +17,7 @@ public final class RiftConfig {
     public static final ModConfigSpec.IntValue PITY_START, PITY_HARD, MEGA_SECONDS, EXCLUSIVE_MINUTES, EXCLUSIVE_MAX, BUILD_PER_TICK;
     /** 1.101.0 (pocket fix): seconds after a pocket formed until its release lever works whatever the boss does, and until the barred or sealed door opens by itself so nobody is stuck. */
     public static final ModConfigSpec.IntValue SWITCH_UNLOCK_SECONDS, SWITCH_AUTO_SECONDS;
-    public static final ModConfigSpec.IntValue CHECK_SECONDS, RIFT_SECONDS, JUMP_MIN, JUMP_MAX, MAX_NEAR, POCKET_MINUTES, CRYSTAL_COOLDOWN, GATE_COOLDOWN, PORTAL_SECONDS;
+    public static final ModConfigSpec.IntValue CHECK_SECONDS, ROLL_MINUTES, RIFT_SECONDS, JUMP_MIN, JUMP_MAX, MAX_NEAR, POCKET_MINUTES, CRYSTAL_COOLDOWN, GATE_COOLDOWN, PORTAL_SECONDS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -30,6 +30,7 @@ public final class RiftConfig {
         ONE_VISIT = b.comment("A pocket rift whose realm was cleared cannot be entered again once it collapsed (stops re-entering the same rift to refill its chests). false = the old behaviour.").define("oneVisit", true);
         DJINN_SEAL_CHANCE = b.comment("Chance that clearing a pocket rift (secret boss or puzzle) pays one Djinn Seal of a sleeping Djinn to a random player inside. One roll per cleared rift, and a rift can be cleared once. 0 = off.").defineInRange("djinnSealChance", 0.06, 0.0, 1.0);
         CHECK_SECONDS = b.comment("Seconds between two rolls for a new rift near a player on a floor.").defineInRange("checkSeconds", 90, 10, 3600);
+        ROLL_MINUTES = b.comment("Minutes between two rolls for a new rift, shared by everybody on the same floor (checkSeconds is not used then). Nobody rolls on arriving or after dying. 0 = the old way: every player rolls every checkSeconds, which made rifts open all the time on a shared floor.").defineInRange("rollMinutes", 15, 0, 600);
         SHORTCUT_CHANCE = b.comment("Chance per roll that a shortcut rift opens near the player.").defineInRange("shortcutChance", 0.18, 0.0, 1.0);
         POCKET_CHANCE = b.comment("Chance per roll that a pocket rift opens near the player (rare).").defineInRange("pocketChance", 0.06, 0.0, 1.0);
         BOSS_SHARE = b.comment("Share of pockets that are a secret boss with a vault behind it (the rest are puzzle vaults).").defineInRange("bossShare", 0.5, 0.0, 1.0);

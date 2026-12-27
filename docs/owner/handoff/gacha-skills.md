@@ -7,7 +7,7 @@ COST: none. ADMIN: nothing new.
 NOT DONE / CAVEATS: not seen in a game; the old empty test-cast log is not proven to have been caused by this.
 
 ## Moonblades remade (owner: "Moonblades approved", gold spikes included)
-NEW: client option `models.classicFollowerWeapons` (nusmp-heroweapon-client.toml, default off) draws the old look; test `ClassicFollowerWeaponsTest`.
+NEW: client option `models.classicFollowerWeapons` (anime_multiverse/heroweapon-client.toml, default off) draws the old look; test `ClassicFollowerWeaponsTest`.
 REPLACED: meshes and skins of `waxing_moonblade` and `waning_moonblade` (same ids, stats, engravings, hand placement, Better Combat files).
 KEPT: the old meshes and skins in `weapon_meshes/classic_follower/` and `textures/entity/weapon/classic_follower/`; the inventory icons are unchanged.
 COST: at most 854 quads per sword with glow (before: 1196), no particles, no packets, no server work. Jar about +0.3 MB before packing.
@@ -55,7 +55,7 @@ Seen in the real game run and followed up with a log (`LookShot.watch`). Neither
 ## The 104 new follower skill icons (owner, 2026-12-25: "Put the icons in")
 
 REPLACED (what is drawn by default; nothing deleted): the icons of 104 follower skills (17 cards). 66 are still; the 38 Unique and Ultimate skills move (16 frames).
-KEPT: every old icon, in `textures/skill/classic/follower/`. Client option `skillIcons.newFollowerIcons = false` (nusmp-skillicons-client.toml) shows them; `skillIcons.animate = false` keeps the new ones still. The 64 px copies in
+KEPT: every old icon, in `textures/skill/classic/follower/`. Client option `skillIcons.newFollowerIcons = false` (anime_multiverse/skillicons-client.toml) shows them; `skillIcons.animate = false` keeps the new ones still. The 64 px copies in
 `textures/skill/hd/` are read by nothing in the code and are the old art, left as they are.
 FILES: list `skill_icons_followers.json`, strips `textures/skill/anim/<id>_anim.png`, put in by `docs/owner/art/follower_rework/icons/_kit/port_icons.py`. Do not run `tools/kit_icons/forge.py` for these ids: it paints the old pictures again.
 WORST CASE COST: client only. 104 map lookups a second; a moving icon that is on the screen uploads 4 KiB every 3 ticks; an icon nobody looks at uploads nothing (this now holds for the older moving icons too). No packets, no server work.
@@ -78,3 +78,61 @@ Pack Alpha has an icon, so their own moving icon shows only in the skill menu, n
 **Moving attack icons (owner, 2026-12-25: "Animate the attack icons", then "Put them in"): IN, on by default.** This replaces the "off by default" above. 21 strips (16 frames, frametime 3) from `docs/owner/art/follower_rework/icons/_moving_attacks/`, installed by `port_icons.py`; 59 follower icons move now.
 The approved stills stay at `textures/skill/<id>.png` and show when `skillIcons` animations are off. The client option is `skillIcons.movingAttackIcons` (default true). It has a new name because b1991 may have saved `attackIcons = false`. Cost: at most the icons on the screen upload one 32x32 frame every 3 ticks.
 Changelog line: "The ability keys show the moving icon of the attack you scrolled to for three follower skills (`skillIcons.movingAttackIcons`)."
+Seen in the game (client run 51739751893, `in_mod/attack_icons_moving.*`): all 21 move on the keys beside the right name. **Use `v7.35.2-b2001`** (build and smoke green; jar 492,656,785 bytes); it replaces b1991 as the recommended download.
+
+## The 30 newer cards, group 1: looks, weapons and big moves are in the mod (owner: "All five, two legs")
+NEW: the looks and own weapons of `world_tree_guardian`, `eclipse_queen`, `heavenpiercer`, `primordial_dragon` (version A, two legs, Firstfang) and `grace_of_the_first_dawn` in `FollowerLook`, and their five big moves in `FollowerFx` (table 52 -> 57, appended): `wtree_the_tree_still_stands`, `totality_path_of_totality`, `heavenpiercer_breach_of_heaven`, `primordial_first_fire_breath`, `firstdawn_lotus_of_first_light`. An effect file can now also turn named groups of its caster's look (flag 16: the dragon's jaw, wings and tail; the turn of the Heavenpiercer's bow).
+REPLACED (what is drawn by default): the old look of those five followers; `followers.newLooks` = false brings it back.
+KEPT: everything else. Dragon version B (four legs) stays a preview in `docs/owner/art/follower_rework/primordial_dragon/`.
+NOT IN: the kits. The five cards have no damage, cost, icons or advancements yet, so these followers do not cast the moves on their own; the owner sees a table of numbers first. They are still work-in-progress cards: with `gachaWipCards` = true (default) nobody can summon them. When a kit goes in, take its move out of `NO_KIT` in `FollowerFxTest` and `LookShot` and out of the exception in `KitSelfTests.effects()`.
+ADMIN: `gachaWipCards` = false in the server config, then `/multiverse gacha card <player> <card>`; `/multiverse gacha effect <move>` plays a big move on the nearest follower, without damage or cost.
+WORST CASE COST: the same caps as the first 16 (at most 2,700 quads whole, 430 far, 8 whole looks and 12 whole effects a frame; 420 glow quads per look); no new packet, nothing on the server per tick. Files 0.9 MB.
+MADE WITH: script-made pieces, meshes and effects (Python and Blender scripts), not modelled by hand in Blockbench.
+FIXED after the first run in the real game and a review (all 21 looks): faces in one plane no longer flicker (the baker separates them, `Look.part`); the soft lights of the follower effects fade out instead of ending in a hard edge (`VfxTextures.GLOW_SOFT`, drawn with the mod's fx shader; every other effect still uses `GLOW`); the white wings of Grace no longer go dark grey in shade; group turns ease in.
+Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial Dragon and Grace of the First Dawn have new looks, weapons of their own and one big move each. `followers.newLooks` brings the old looks back."
+
+## Found in the real game, fixed (after the idle stances)
+- Idle stances tipped the body over more and more: vanilla never sets `head.zRot`, `body.xRot` and `body.zRot` back. `FollowerLook.Model.setupAnim` does now.
+- Flowing magic turned white before the bright sky. It is blended (one, 1 - alpha) now; `FxRenderer.cover()` lets it hide more of the sky the brighter the day is. Night is as before.
+- Judgement Beam: the solid guard became a rune circle with two horns of sunfire. Borealis Blessing: the threads to the allies are braided light. Old files stay in `follower_fx/first/`.
+- `skill.kit.tree` stands 20 blocks beside the spawn column now (other self-tests ask for the highest block there).
+
+## The last eight weak moves are flowing magic now (12 agents: builder, harsh checker, fixer)
+- Hollow Firmament, Lunar Eclipse, Ragnarok Hunt, White Hunt, Pyre of the Last Library, Meteor Constellation, Sword Rain, Palace Garden (`vfx/client/follower/magic/`). REPLACED looks only: length, hits, limb movement, damage and range are the same. Old files in `follower_fx/first/` (`followers.remade = off`).
+- Worst case in faces, magic and solids together (limit 2600 + 512): 1523, 883, 1289, 1170, 1393, 1390, 1354, 1498. Far away about 40 percent less. No allocation per frame, no new packets, no server work.
+- Six new small pictures (94 KB): `magic_milky, _sigil_moon, _chain, _rime, _crown, _silk`, painted by `tools/followers/magic_textures.py`.
+- Test one: `/multiverse gacha effect <move>`.
+- Ragnarok Hunt (owner's correction): the wolf's head model is unchanged; he now hangs above the centre, turns to the real foe of each blow and breathes out of his mouth. The baked head is hung as one stiff piece (`FollowerFxMesh.hang`, asked by `MagicMoves.hang`). Needs about 17 blocks of open height. Worst case 1308 faces.
+- White Hunt: wolves and fangs modelled in Blender (`v3/magic/models/winter_pack.py/.blend`), drawn by `WhiteHuntPack`, picture `magic_ice` (5 KB). Worst case 1688 faces.
+- A foe that steps close to the caster no longer drops out of the list of marks; only the caster itself does (by entity id).
+- Hollow Firmament (owner's correction): a closed glass ball in the manner of the Time Magic orb, with a ribbon of star runes. `GlassDome` is the shared helper for dome magic; picture `magic_star_runes` (10 KB); worst case 1984 faces. No Time Magic file was changed.
+
+### PAUSED by the owner on 2026-12-26. To do on return
+1. Read the server check of the pause commit, and the pictures of client run 51978963332 (moved wolf, ice wolves: the owner chose "Keep new ice wolves"). Then a client run with the glass ball; show the pictures.
+2. The props in `docs/owner/art/follower_rework/v3/magic/wip_props/` are finished but not in the mod: show `before_after.png` and the clips, then put them in by the README (all steps together; it also changes one shader line, so look at the moon and ice moves in the client; add a way back to the old props).
+3. Measure the jar (cap 500 MB, about 499 expected), release with `[smoke] [strict]`.
+4. Still waiting for the owner's ears on the follower sounds. Then the five skill kits with the approved numbers.
+
+## The five newer SUR followers can be used (after the pause)
+NEW: five skill kits, 40 skills with their icons (20 of them move) and 110 moves (`KitRowsSur2`); five "gift" advancements. A card opens by itself as soon as it has a kit (`GachaCards.isWip`), so `gachaWipCards` now only holds back the 25 cards without a model.
+FIXED for every kit: guards and "plating" passives gave no absorption hearts at all, because Minecraft caps them at an attribute that starts at 0. `KitEngine.ward` makes room first (also Pearl Ward, the Tidecaller barrier and the Adept). Older texts that said "Damage Resistance" for plating now say what it gives.
+KEPT: every other card, skill and number.
+ADMIN: `/multiverse gacha card <player> <card>`, `/skilltest`, `/multiverse gacha effect <move>`. Self-test `skill.kit.ready`.
+WORST CASE COST: as every kit (one cast in 40 ticks per follower, 8 hits, 5 packets, no entity); no new code runs per tick.
+HONEST LIMITS: only the big move of each follower has an effect of its own; the other moves use effects the mod already has. Heals read higher than the table: the engine multiplies them by the rank (x1.5 for SUR, at most 60 percent), as for all SUR kits.
+Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial Dragon and Grace of the First Dawn can be summoned, each with 8 skills, 22 moves and new icons. Guards and plating now really give absorption hearts."
+
+### PAUSED by the owner on 2026-12-26, evening (said in the relics chat: only the grimoire work goes on). To do on return
+1. Commit `90c422dfa`: read server check 52005921161 and client pictures 52005921158 (glass ball, the five followers), show the pictures. The jar build and its tests were skipped by `[no-build]`, so 15 test classes have not run on it.
+2. The props in `docs/owner/art/follower_rework/v3/magic/wip_props/` are finished but not in the mod: show `before_after.png` and the clips, then put them in by the README (all steps together; it also changes one shader line, so look at the moon and ice moves in the client; add a way back to the old props).
+3. Hand over to the main chat for release.
+4. Open with the owner: the follower sounds; True Shape (Strength IV, 15 s).
+5. Later: own effects for the other moves of the five new kits; the 25 cards without models.
+
+## Swords, columns and bookcases are in (owner: "Put them in", 2026-12-27)
+REPLACED looks only: the grey swords of Sword Rain (Crimson Sovereign), the columns of Palace Garden (Veil Empress) and the bookcases of the Pyre of the Last Library (Cinder Sage). Damage, range and length are the same. `followers.remade` = off brings back the original version of these moves (needs the classic looks add-on).
+Drawn by `vfx/client/follower/magic/Props.java` with one picture, `magic_props` (50 KB, number 42 in `MagicMesh`, not 36 as some preview files say). The shader line for firm bodies now also takes the picture's colours; the other firm pictures are pure white.
+WORST CASE COST (sampled): 1800, 1873 and 1743 faces, no allocation per frame, no packet, no server work.
+MADE WITH: Blender by script (`v3/magic/models/props.py`, `props.blend`).
+Game rule names for the 40 new skills added (server check 52007962644 green).
+Changelog line: "Sword Rain, Palace Garden and the Pyre of the Last Library have real throne swords, rose columns and bookcases."

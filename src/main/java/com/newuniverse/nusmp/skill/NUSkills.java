@@ -151,7 +151,6 @@ public final class NUSkills {
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook> BOOK_SAND = book("book_sand", com.newuniverse.nusmp.book.ElementBooks::sand);
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook> BOOK_SHADOW = book("book_shadow", com.newuniverse.nusmp.book.ElementBooks::shadow);
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook> BOOK_POISON = book("book_poison", com.newuniverse.nusmp.book.ElementBooks::poison);
-    public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook> BOOK_REINFORCEMENT = book("book_reinforcement", com.newuniverse.nusmp.book.ElementBooks::reinforcement);
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook> BOOK_BEAST = book("book_beast", com.newuniverse.nusmp.book.ElementBooks::beast);
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook> BOOK_BONE = book("book_bone", com.newuniverse.nusmp.book.ElementBooks::bone);
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook> BOOK_BLOOD = book("book_blood", com.newuniverse.nusmp.book.ElementBooks::blood);
@@ -234,7 +233,7 @@ public final class NUSkills {
             BOOK_TIME, BOOK_FIRE, BOOK_WATER, BOOK_WIND, BOOK_EARTH, BOOK_LIGHT, BOOK_DARK, BOOK_SPATIAL, BOOK_LIGHTNING,
             BOOK_STEEL, BOOK_MIRROR, BOOK_THREAD, BOOK_PLANT, BOOK_SEALING, BOOK_GRAVITY, BOOK_ICE, BOOK_MERCURY,
             BOOK_SWORD, BOOK_EXPLOSION, BOOK_MAGMA, BOOK_MIST, BOOK_STAR, BOOK_STORM, BOOK_SAND, BOOK_SHADOW, BOOK_POISON,
-            BOOK_REINFORCEMENT, BOOK_BEAST, BOOK_BONE, BOOK_BLOOD, BOOK_CREATION, BOOK_COPY, BOOK_ILLUSION, BOOK_DREAM, BOOK_ANTI_MAGIC,
+            BOOK_BEAST, BOOK_BONE, BOOK_BLOOD, BOOK_CREATION, BOOK_COPY, BOOK_ILLUSION, BOOK_DREAM, BOOK_ANTI_MAGIC,
             BOOK_TRANSMUTATION, BOOK_ASH, BOOK_COTTON, BOOK_RECOMBINATION, BOOK_PAINTING,
             BOOK_WORLD_TREE, BOOK_DICE, BOOK_SLASH, BOOK_COMPASS, BOOK_KOTODAMA, BOOK_GAME,
             BOOK_DEMON_BEAST, BOOK_BODY, BOOK_EYE, BOOK_EYEBALL, BOOK_CURSE, BOOK_CURSE_WARDING,
@@ -272,6 +271,8 @@ public final class NUSkills {
     /** The 64 retired merged-magic skill ids (anime_multiverse:merged_00..63), kept registered as inert placeholders so old saves load (core.magic.profile.RetiredMagic); forgotten at login. Registered LAST so the registry order of everything else is unchanged. */
     public static final java.util.List<DeferredHolder<ManasSkill, com.newuniverse.nusmp.core.magic.profile.RetiredMagic.RetiredBook>> MERGED_BOOKS =
             com.newuniverse.nusmp.core.magic.profile.RetiredMagic.registerAll(SKILLS);
+    /** The books of the magics the owner had removed (Hair, Skin, Tongue, Reinforcement): inert ids, so an old save still loads and its owner gets the new book at login. */
+    public static final int REMOVED_BOOKS = com.newuniverse.nusmp.core.magic.profile.RetiredMagic.registerRemoved(SKILLS);
 
     /** Shishou, the Teacher (2.1.0): the talking sword's abilities as an Ultimate skill with modes, given to his wielder (shishou.ShishouGrantService). Registered last so the order of the older entries is unchanged. */
     public static final DeferredHolder<ManasSkill, ShishouUltimateSkill> SHISHOU = SKILLS.register("shishou", ShishouUltimateSkill::new);
@@ -368,4 +369,10 @@ public final class NUSkills {
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.grimoireone.OneGrimoireSkill> GRIMOIRE =
             SKILLS.register("grimoire", com.newuniverse.nusmp.grimoireone.OneGrimoireSkill::new);
 
+    // One For All (lane MHA, docs/owner/mha/one_for_all), appended last.
+    public static final DeferredHolder<ManasSkill, OneForAllSkill> ONE_FOR_ALL = SKILLS.register("one_for_all", OneForAllSkill::new);
+    public static final DeferredHolder<ManasSkill, OneForAllPlusSkill> ONE_FOR_ALL_PLUS_ULTRA = SKILLS.register("one_for_all_plus_ultra", OneForAllPlusSkill::new);
+    public static final DeferredHolder<ManasSkill, LastEmbersSkill> LAST_EMBERS = SKILLS.register("last_embers", LastEmbersSkill::new);
+    // Half-Cold Half-Hot (lane MHA, docs/owner/mha/half_cold_half_hot), appended last.
+    public static final DeferredHolder<ManasSkill, HalfColdHalfHotSkill> HALF_COLD_HALF_HOT = SKILLS.register("half_cold_half_hot", HalfColdHalfHotSkill::new);
 }

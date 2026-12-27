@@ -164,8 +164,8 @@ public final class FloorTeleport {
         Sector tail = data.chainTail(party, road);
         boolean empty = chain.isEmpty() || tail == null;
         return new TpRules.View(empty, empty ? -1 : tail.chainIndex, !empty && SectorGenerator.playable(tail), !empty && tail.state == Sector.State.FAILED, !empty && tail.nextId >= 0,
-                idx, target != null, target != null && SectorGenerator.playable(target), target != null && target.state == Sector.State.FAILED, data.sectorCount(party),
-                MegaConfig.get(MegaConfig.MAX_SECTORS), ADMIN_GROWS_ANYWAY || MegaConfig.get(MegaConfig.EXPANSION), idle);
+                idx, target != null, target != null && SectorGenerator.playable(target), target != null && target.state == Sector.State.FAILED, com.newuniverse.nusmp.labyrinth.mega.party.PartyService.floorsCounted(data, party, road),
+                com.newuniverse.nusmp.labyrinth.mega.party.PartyService.floorLimit(), ADMIN_GROWS_ANYWAY || MegaConfig.get(MegaConfig.EXPANSION), idle);
     }
 
     /** What the next step for a teleport to {@code floor} of {@code party}'s road would be, with no side effect (the self-test asks). */

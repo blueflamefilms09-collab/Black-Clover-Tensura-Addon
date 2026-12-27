@@ -161,6 +161,23 @@ public final class MegaDungeon {
         return s == null ? null : s.polarity;
     }
 
+    /** The family of the floor at the position (whose monsters, bosses and hazards live there), or null outside any sector. */
+    public static Polarity familyAt(Level level, BlockPos pos) {
+        Sector s = sectorAt(level, pos);
+        return s == null ? null : s.family();
+    }
+
+    /** {@link #floorAt} with the sign of the floor's family: what kills and quests count as holy (+) or abyssal (-). */
+    public static int familyFloorAt(Level level, BlockPos pos) { return OneRoad.signed(floorAt(level, pos), familyAt(level, pos)); }
+
+    /** A floor of the road the player stands on (the one they entered, or the one they just left) with the sign of ITS family. */
+    public static int familyFloor(ServerPlayer p, int floor) {
+        Sector here = sectorAt(p.level(), p.blockPosition());
+        if (here == null || floor == 0 || p.getServer() == null) return floor;
+        Sector s = MegaData.get(p.getServer()).chainSector(here.party, here.polarity, (Math.abs(floor) - 1) / Math.max(1, here.perRegion));
+        return OneRoad.signed(floor, (s == null ? here : s).family());
+    }
+
     /** The theme of the sector at the position, or null. */
     public static RegionTheme themeAt(Level level, BlockPos pos) {
         Sector s = sectorAt(level, pos);

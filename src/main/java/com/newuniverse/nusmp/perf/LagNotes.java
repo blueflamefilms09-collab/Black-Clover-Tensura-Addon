@@ -23,7 +23,7 @@ import java.util.function.Consumer;
 /**
  * Says in the log what the server was busy with when it falls behind, for every mod's entities and worlds and not only ours: a player's log then answers "what lagged" by itself.
  * When the average tick passes {@link #SLOW_MS}, the next {@link #SAMPLE} ticks are timed per world and per entity type, and one note is written; at most one a minute.
- * Setting: {@code lagNotes} in nusmp-performance-common.toml. Admins: {@code /multiverse perf lag} takes one sample now.
+ * Setting: {@code lagNotes} in anime_multiverse/performance-common.toml. Admins: {@code /multiverse perf lag} takes one sample now.
  * Cost: not sampling, one read of a static flag per entity tick; sampling, two clock reads and one map look-up per entity tick, for 5 s a minute at most. Server thread only.
  */
 public final class LagNotes {

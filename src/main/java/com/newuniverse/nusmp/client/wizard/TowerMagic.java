@@ -34,7 +34,7 @@ import java.util.List;
 /**
  * 7.26.0: the great tower's magic: candles that hang in the air and books that fly like birds or hover and turn their own pages, as they did around the player in the old library. Only drawn, on this
  * player's screen, while they are at the tower: no entities, no packets. Worst case 80 candles of 11 faces and 28 books of 42 faces, in a handful of batches; nothing behind the camera or farther
- * than {@link #FAR} blocks. Settings: nusmp/nusmp-tower-client.toml.
+ * than {@link #FAR} blocks. Settings: anime_multiverse/tower-client.toml.
  */
 public final class TowerMagic {
     private TowerMagic() {}

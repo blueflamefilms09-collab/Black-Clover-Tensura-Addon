@@ -20,7 +20,7 @@ import java.util.Map;
  * <p>1.99.0 (performance pass, docs/performance_1_99.md): a level of detail by the distance from the camera, so a crowd of players with auras does not cost a frame each. Up to
  * {@code auraLodNear} blocks (48 by default) every running aura is painted exactly as before; between that and {@code auraLodFar} (96) only the {@code auraMidCount} most recently started
  * ones are; beyond it none (the player is a few pixels tall there, and vanilla stops drawing players at about 64 blocks anyway). The painted auras keep their enum order. The numbers are in
- * nusmp/nusmp-performance-common.toml; the decision is the pure {@link PerfMath#auraCount}. The section {@code c.aura.layer} of the performance probe times the layer.
+ * anime_multiverse/performance-common.toml; the decision is the pure {@link PerfMath#auraCount}. The section {@code c.aura.layer} of the performance probe times the layer.
  */
 public class PlayerAuraLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     private static final PerfProbe.Section SECTION = PerfProbe.section("c.aura.layer");
@@ -30,6 +30,7 @@ public class PlayerAuraLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
     @Override
     public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float limbSwing, float limbSwingAmount,
                        float partial, float age, float netHeadYaw, float headPitch) {
+        com.newuniverse.nusmp.vfx.client.flow.TimeArms.see(p, getParentModel(), pose);
         var running = PlayerAuraClient.running(p.getId());
         if (running == null || p.isSpectator()) return;
         float now = p.level().getGameTime() + partial;

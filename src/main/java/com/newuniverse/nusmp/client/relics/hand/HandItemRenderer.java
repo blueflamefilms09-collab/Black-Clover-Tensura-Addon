@@ -134,6 +134,32 @@ public final class HandItemRenderer extends BlockEntityWithoutLevelRenderer {
         }
     }
 
+    /** The relic upright, its good side to +z, its middle at the origin and one block long, in full light (the Gacha reveal). False: this item has no such model, nothing was drawn. */
+    public static boolean show(ItemStack stack, PoseStack pose, MultiBufferSource buffers) {
+        if (!(stack.getItem() instanceof RelicBearer r) || r.relic().slot().isHand() || !RelicFxOptions.models() || !RelicFxOptions.handModels()) return false;      // a weapon has its own renderer
+        HandForms.Form f = HandForms.of(r.relic());
+        if (f == null || f.ensemble().pieces.isEmpty()) return false;
+        var e = f.ensemble();
+        for (var piece : e.pieces) if (piece.mesh().name.equals("charm_orbit")) {      // a charm's model is only the bits that float around its wearer: show the item itself, as thick as in a hand
+            pose.pushPose();
+            pose.translate(-0.5f, -0.5f, -0.5f);
+            instance().sprite(stack, null, BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath(), pose, buffers, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+            pose.popPose();
+            return true;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        float[] b = e.bounds();
+        float sc = 1f / Math.max(0.001f, Math.max(b[3] - b[0], Math.max(b[4] - b[1], b[5] - b[2])));
+        pose.pushPose();
+        if (r.relic().slot() == com.newuniverse.nusmp.relics.RelicSlot.BACK) pose.mulPose(Axis.YP.rotationDegrees(180f));                 // a cape is seen from behind
+        pose.mulPose(Axis.XP.rotationDegrees(180f));
+        pose.scale(sc, sc, sc);
+        pose.translate(-(b[0] + b[3]) * 0.5f, -(b[1] + b[4]) * 0.5f, -(b[2] + b[5]) * 0.5f);
+        WornLibDraw.drawItem(e, pose, buffers, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, mc.level == null ? 0f : mc.level.getGameTime() + mc.getTimer().getGameTimeDeltaPartialTick(false), true);
+        pose.popPose();
+        return true;
+    }
+
     /** The flat sprite: in the inventory as it is, anywhere else placed by the sprite style (the transforms a vanilla generated item has). */
     private void sprite(ItemStack stack, HandTransforms.Ctx hc, String path, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Minecraft mc = Minecraft.getInstance();

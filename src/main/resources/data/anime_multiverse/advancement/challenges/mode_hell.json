@@ -1,5 +1,5 @@
 {
-  "parent": "anime_multiverse:challenges/mode_abyss",
+  "parent": "anime_multiverse:challenges/mode_extra",
   "display": {
     "icon": {
       "id": "minecraft:wither_skeleton_skull"

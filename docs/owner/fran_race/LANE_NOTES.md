@@ -2,11 +2,11 @@
 
 ## Slice 1: the three races
 
-**NEW:** races `anime_multiverse:black_cat_beastkin`, `black_tiger_beastkin`, `black_celestial_tiger_beastkin` (package `blackcat/`); config `config/nusmp/black_cat_race` (stats, needs, switches);
+**NEW:** races `anime_multiverse:black_cat_beastkin`, `black_tiger_beastkin`, `black_celestial_tiger_beastkin` (package `blackcat/`); config `config/anime_multiverse/black_cat_race` (stats, needs, switches);
 Black Cat in Tensura's starting race menu; Beastfolk -> Black Cat evolution (mixin); tag `anime_multiverse:wicked_foes`; self-tests `blackcat.*`.
 **REPLACED:** nothing. **KEPT:** everything; shared files only appended to (NUGameRules, NUSMP, GrimoireAcceptance guard, mixin list, lang, smoke list).
 
-**Admin:** `/blackcat status|race <player> <1-3|off>|deed <player> wicked|kills|edge <n>|evolve <player>` (permission 2), game rule `nusmpBlackCatFastEvolve` (needs / 10).
+**Admin:** `/blackcat status|race <player> <1-3|off>|deed <player> wicked|kills|edge <n>|evolve <player>` (permission 2), game rule `animeMultiverseBlackCatFastEvolve` (needs / 10).
 
 **Own choices, not from the design (change in the config):** a wicked foe needs 100+ health to count (a plain zombie would be too easy); Beastfolk -> Black Cat is free; `off` makes the player Human.
 
@@ -17,7 +17,7 @@ Black Cat in Tensura's starting race menu; Beastfolk -> Black Cat evolution (mix
 ## Slice 2: ears and tail (look approved by the owner)
 
 **NEW:** `assets/anime_multiverse/black_cat/black_cat_1..3.geo.json`, `textures/entity/black_cat_parts.png`, `client/blackcat/BlackCatClient` (layer, twitch, sway, gold eyes at step 3),
-`blackcat/BlackCatLook` (step sync packet, client setting `nusmp/nusmp-black-cat-client.toml` `showCatParts` AUTO/ON/OFF; AUTO hides with TR Nightmares). **REPLACED:** nothing.
+`blackcat/BlackCatLook` (step sync packet, client setting `anime_multiverse/black-cat-client.toml` `showCatParts` AUTO/ON/OFF; AUTO hides with TR Nightmares). **REPLACED:** nothing.
 **Models:** written by `tools/fran_race/gen_cat_parts.py` (script fallback: no Blender or Blockbench in the session, no .bbmodel).
 **Admin:** `/blackcat race` shows each step's look within a second. **Cost:** at most 26 cubes (~160 quads) per Black Cat in view, none past 64 blocks; one race check per player per second;
 a small packet only when the step changes or a player comes into view. **Not seen in a game.**
@@ -25,14 +25,14 @@ a small packet only when the step changes or a player comes into view. **Not see
 ## Slice 3: traits (numbers approved by the owner)
 
 **NEW:** `blackcat/BlackCatTraits`: fall damage halved, quiet steps (no sculk), night vision in the dark, Hunter's Nose (glow for that player only), aura regen +10%, black lightning on melee hits
-(1 in 8 for +2 at step 1; 1 in 5 for +4 from step 2), Storm Hide, Pounce, lightning immunity and Death's Edge at step 3. **REPLACED:** nothing. All numbers in `nusmp/black_cat_race` (`traits=false` turns all off).
+(1 in 8 for +2 at step 1; 1 in 5 for +4 from step 2), Storm Hide, Pounce, lightning immunity and Death's Edge at step 3. **REPLACED:** nothing. All numbers in `anime_multiverse/black_cat_race` (`traits=false` turns all off).
 **Admin:** `/blackcat ready <player>` clears the two waits. **Cost:** per Black Cat one check every 2 s; Hunter's Nose at most 16 mobs, one packet each, at most once per 20 s; lightning a few vanilla particles per proc.
 **Own reading:** lightning and pounce bonus work on plain melee attacks only; pounce distance is set by a take-off boost worked out from vanilla drag, **not measured in a game**.
 
 ## Slice 4: Black Thunder Awakening (look and numbers approved by the owner)
 
 **NEW:** skill `anime_multiverse:black_thunder_awakening` (intrinsic; modes Awaken, Blackbolt Step, Thunder Fang), `blackcat/BlackCatAwakening`, icon `textures/skill/black_thunder_awakening.png` (script pixel art).
-It comes with step 3 and leaves with it. **REPLACED:** while awakened, the every-hit lightning replaces the 1-in-5 proc. **KEPT:** everything else. All numbers in `nusmp/black_cat_race` (`awakening=false` removes the skill).
+It comes with step 3 and leaves with it. **REPLACED:** while awakened, the every-hit lightning replaces the 1-in-5 proc. **KEPT:** everything else. All numbers in `anime_multiverse/black_cat_race` (`awakening=false` removes the skill).
 **Effects** are the mod's own shapes (following black arcs, violet lightning, dark slash), so they differ from the preview drawing. **Admin:** `/skilltest` (from the registry), `/blackcat ready <player>`.
 **Cost:** per awakened player one aura write and one effect packet a second; one mob search per melee hit (3 blocks) and per dash. **Not seen in a game.**
 
@@ -44,7 +44,7 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 ## Slice 5: sword bond (numbers approved by the owner)
 
 **NEW:** `blackcat/BlackCatBond`: Twin Cast, Shared Skills, Sword Armour, Black Thunder Blade, Faster Bond Growth; on only for a Black Cat line player holding the Shinso sword as its wielder.
-**Shared file:** one line appended in `shishou/ShishouService` (after a successful spell). **REPLACED:** nothing. Each buff and number is in `nusmp/black_cat_race` (`swordBond=false` = off).
+**Shared file:** one line appended in `shishou/ShishouService` (after a successful spell). **REPLACED:** nothing. Each buff and number is in `anime_multiverse/black_cat_race` (`swordBond=false` = off).
 **Admin:** `/blackcat ready <player>` clears the waits; `/blackcat status` shows "sword bond on". **Cost:** nothing ticks of its own; a wielder check on hits, deeds and the 2 s upkeep; at most 8 arc packets per awakened sword hit.
 **Own reading:** Twin Cast boosts the next ordinary melee hit; the self-test only checks the bond is off without the sword. **Not seen in a game, and the bond was never exercised with the sword in hand.**
 
@@ -56,7 +56,7 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 ## The whole lane, for the owner and admins
 
 - Six races (see round 2): Black Cat -> Shadow Cat -> Black Tiger -> Storm Tiger -> Celestial Tiger -> Thunder Sovereign. Cat ears and tail; lightning traits; Black Thunder Awakening from the Celestial Tiger on; five sword bond buffs while wielding the Shinso sword.
-- Commands (permission 2): `/blackcat status|race|deed|evolve|ready`. Game rule `nusmpBlackCatFastEvolve`. Settings: `config/nusmp/black_cat_race.toml`; looks: `nusmp/nusmp-black-cat-client.toml`.
+- Commands (permission 2): `/blackcat status|race|deed|evolve|ready`. Game rule `animeMultiverseBlackCatFastEvolve`. Settings: `config/anime_multiverse/black_cat_race.toml`; looks: `anime_multiverse/black-cat-client.toml`.
 
 ## Owner fixes after 7.37.0
 
@@ -71,7 +71,7 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **REPLACED:** race names shortened for Tensura's menu (Black Cat, Black Tiger, Celestial Tiger). Ears and tail reshaped, with springs: the tail lags behind turns, jumps and stops, the ears lie back in a run or fall.
 - **REPLACED:** black thunder effects v2: solid lit blocks with violet edges and a tiger of lightning (`BlackThunderLayer`, `BlackThunderTiger`, `OrderMesh`); skill icon (`tools/fran_race/gen_icon.py`). `awakeningCustomLook = false` still gives the first effects.
 - **REPLACED:** the sword's dagger form is one blade with one point, shown as "Dagger" (id and order unchanged); its item icon follows. The old mesh is in git history only, no setting.
-- **NEW:** small Shinso display (`SystemHud.compact`, ring with the sword's level and three thin bars). `compactShinso = false` in `nusmp/nusmp-multiverse-client.toml` gives the **KEPT** old panel.
+- **NEW:** small Shinso display (`SystemHud.compact`, ring with the sword's level and three thin bars). `compactShinso = false` in `anime_multiverse/multiverse-client.toml` gives the **KEPT** old panel.
 - **Cost:** at most 27 cubes and one spring step (10 floats a player) per Black Cat in view, none past 64 blocks; at most 2,000 vertices per thunder effect, 8 full ones a frame, one bolt past 48 blocks; no new packets.
 - **Admin:** `/blackcat race <player> 1..6`, `evolve`, `status` (rank and id), `deed`, `ready`. Picture run: commit tokens `[clientshot] [shot-blackcat]`.
 - **Seen in a game (screenshot run):** the first run showed the awakening tiger and the step trail covering the caster's own third-person camera; the tiger now forms over her head, turned to the viewer, and every piece thins out near a camera. The preview has the caster's own cameras now (`*_own_*` scenes).
@@ -85,10 +85,10 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **NEW:** Cat Instinct, Tiger Instinct and Celestial Instinct: three entries in the skill menu that only name the traits the line already had. All nine have an icon (`tools/fran_race/gen_skill_icons.py`) and a description.
 - **NEW:** seven effects in `BlackThunderLayer` (`CAT_*` shapes, appended), six advancements in the "Reincarnated as a Sword" tab, slit pupils on the gold eyes of ranks 5 and 6.
 - **NEW:** with TR Nightmares installed the line wears our ears and tail (`mixin/NightmareCosmeticsMixin`: its two default beast cosmetics are not offered to our six races, everything else of theirs stays; the races keep the beastfolk tag).
-- **KEPT, settings** (`config/nusmp/black_cat_race.toml`): `raceSkills = false` = no race skills; `replaceNightmaresEars = false` = TR Nightmares' ears and tail (ours hide by themselves); every number above has its own line.
+- **KEPT, settings** (`config/anime_multiverse/black_cat_race.toml`): `raceSkills = false` = no race skills; `replaceNightmaresEars = false` = TR Nightmares' ears and tail (ours hide by themselves); every number above has its own line.
 - **Cost:** server: a few numbers per player of the line, one distance a tick from rank 4; one effect packet a second while charges are held, one or two a second in the domain, one a marked hit; a roar or prowl searches once and touches at most
   24 foes, the domain at most 8 sight checks a second. Client: at most 400 quads an effect, 8 full ones a frame, one bolt past 48 blocks.
-- **Admin:** `/blackcat race <player> 1..6` gives the skills of a rank, `/blackcat ready <player>` ends every wait and fills Storm Charge, `/skilltest` covers all nine, and each of the six has its own game rule (`nusmpUseCatReflex` and so on; off = it does nothing). Self-test `blackcat.skills`. Picture run: `[clientshot] [shot-blackcat]`, with
+- **Admin:** `/blackcat race <player> 1..6` gives the skills of a rank, `/blackcat ready <player>` ends every wait and fills Storm Charge, `/skilltest` covers all nine, and each of the six has its own game rule (`animeMultiverseUseCatReflex` and so on; off = it does nothing). Self-test `blackcat.skills`. Picture run: `[clientshot] [shot-blackcat]`, with
   TR Nightmares in the client: add `[with-nightmares]`.
 - **Made by script:** icons and effects (no Blender or Blockbench in the session).
 - **Seen in a game** (client run in the session, TR Nightmares 1.0.6.6 + Nightmare Utils 0.1.0 + AkoTheEvil's Skill Tree 0.4.0.0 + Tensura 2.0.1.5; pictures `docs/previews/ingame/blackcat_*`): our ears, tail and eyes replace theirs,
@@ -96,7 +96,7 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
   the roar's pale ring of blocks became sharp crescents. **TR Nightmares 1.0.6.6 crashes at load with Tensura 2.0.1.0** (its own mixin needs 2.0.1.5): `[with-nightmares]` swaps the version for that run only, the project still builds against 2.0.1.0.
 - **Not seen:** movement, sound, feel, two real players at once. The dodge picture sends the effect directly; the dodge rule itself is covered by the self-test.
 - **REPLACED (names only, owner's request):** Tensura's list cuts a name after 14 letters, so Black Thunder Awakening -> Black Thunder, Predator's Mark -> Predator Mark, Celestial Instinct -> Sky Instinct, Sovereign's Domain -> Thunder Domain.
-  Ids, icons, saves and game rule ids are unchanged (`nusmpUseSovereignsDomain` and so on). `BlackCatRulesTest` guards the length.
+  Ids, icons, saves and game rule ids are unchanged (`animeMultiverseUseSovereignsDomain` and so on). `BlackCatRulesTest` guards the length.
 - **Fixed, the buggy tail:** its springs ran while drawing, and Tensura's portrait on the display (and the inventory) draws the player again, one tick ahead and turned to the viewer: every frame kicked the springs and the next one threw
   them away (measured in the client: 200 resets and 244 snaps over 0.15 rad in 687 frames, also standing still). They now run once per game tick (`client/blackcat/CatSway`) and drawing only reads them: 0 resets, and no part may move more than 0.25 rad a tick (found by the test: a jump turning into a fast fall still jerked the lift).
   Limits per third so the tail cannot curl through the body; seated it lies over the back of the mount instead of passing through it; the ears use the same clock. Test `CatSwayTest`.
@@ -113,9 +113,22 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
     lending added goes back (`AvatarGrowth.gained`, also used by the avatars' Power Lending); the test always lends Seeker, so it covers this every time. Checked on two servers with the same test: old code fails, new code passes. Skills a player
     already kept from before the fix are not taken away. Cost: two walks over the skill list per use of the power, nothing per tick.
   - **The server that never starts (`boot`, 6 runs): cause found, it is not the mod.** The game was never launched: Gradle was still downloading libraries and Maven Central answered "429 Too Many Requests". Proven for the last two runs; the four older
-    ones look the same. `smoke.yml` now uses Google's public copy of Maven Central (`tools/ci/central_mirror.gradle`) and saves its downloads per branch. `build.yml` and `clientshot.yml` still use Maven Central directly (`docs/labyrinth/mega_ci.md`).
+    ones look the same. `smoke.yml` now uses Google's public copy of Maven Central (`tools/ci/central_mirror.gradle`) and saves its downloads per branch. `build.yml` (jar and release) and `clientshot.yml` use the same copy (`docs/labyrinth/mega_ci.md`).
   - **Already fixed by the other lanes, none has come back since:** `avatarpath.load`, `tower.choice`, `magic.soul_corpse_cast` (a stand-in is born with a random amount of magicules, sometimes too few to learn the skill), `avatarpath.wear` "never arrived" /
     "landed only 1 block away" (slow land, open water), `enc.roll` (a squad may pass the encounter's budget), `lag-note`.
 - **Fixed, a check that always passed without testing (`skill.reset_guard`, the Reset Scroll protection):** the stand-in had too few magicules to learn the grimoire, so no scroll was ever tried; it also had no race, and Tensura's scroll leaves
   somebody without a race alone. Now it learns for free, is a Human, and every reset that runs also has to remove an ordinary Tensura skill (Strength), or the test fails. Result on a server: the grimoire is kept and switched off by all three resets;
   with the protection broken on purpose the test fails. Test code only: the protection itself was right and is unchanged.
+
+## Black Thunder Awakening, the new look (the owner said "Build this Awakening" after the film)
+- **NEW:** sound `black_cat.awaken` (5 s, made by `tools/fran_race/gen_awakening_sound.py`, nothing recorded or bought): storm, six strikes, the growl that swells, the roar, the pour. The world goes darker for everybody within 56 blocks
+  (full within 32) while the storm gathers, less at night. The cat's arms gather and are thrown open at the roar. Clips in the real client: `[clientshot] [shot-blackcat-film]`.
+- **REPLACED (look only):** `BLACK_THUNDER_BURST` and `BLACK_THUNDER_AURA`: `vfx/client/flow/ThunderAwakening` (sigil, strikes, twister, roar, pour, aura), `ThunderTiger` (the sculpted head), `ThunderFlow` (where it stands, room, light, arms, sound), on `MagicMesh`.
+  The server sends the burst for 80 ticks instead of 36 and fixes the place; damage, cost, cooldown and the length of the state are unchanged.
+- **KEPT:** the older look, with client setting `visual.flowingMagic` off; the server setting `awakeningCustomLook` off = Tensura's effects as before.
+- **How it behaves:** the tiger stays where it was called, its lightning runs after a cat that moves on; under a low ceiling all of it shrinks (down to 40%); in first person it plays a few blocks ahead, turned and bowed so that the face shows, nearer when a wall is close. The game's own clouds go dark too (`StormCloudMixin`, client).
+- **Cost, worst case:** server: one packet per awakening and one per second for the aura (as before), players within 96 blocks. Client: at most 2,411 faces for the first awakening of a frame, 1,539 each for the next two, 1,467 for each further one,
+  less from 32 and 56 blocks away, all inside the perf budget (`planCost`); aura 568 faces for the first four, less for the rest (292), 203 in your own eyes; four block looks once per awakening; one screen-wide quad while it is dark. Checked by `ThunderAwakeningTest`.
+- **Admin:** `/blackcat race @s 6` gives the skill, `/blackcat ready @s` ends its wait, `/skilltest` covers it; nothing new was needed.
+- Film from before it was built: `docs/owner/fran_race/awakening_film.mp4`; `tools/fran_race/awakening_film/` now runs the mod's own classes.
+- `4bc99a09f` (jar build and screenshot run take libraries from Google's copy) is still not merged into main.

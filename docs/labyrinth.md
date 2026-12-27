@@ -66,9 +66,11 @@ The owner's second brief adds the tabletop half. Items 1, 2, 3, 6 and 8 of that 
 | 5. Living ecosystem and monster economy; hunger/darkness | `LivingDropsEvent` drops (Magic Stones, monster meat), no vanilla XP; gloom clock and hunger drain | `docs/labyrinth/f2_economy.md` |
 | 7. HP buffers vs lethality | HP buffer (x2.5) and the Vital Strike | `docs/labyrinth/f3_vital.md` |
 
-Why one config file for it: `nusmp/nusmp-labyrinth-dnd-server.toml` holds every switch so a server can run the anime half (Spire, seals, vault) without the tabletop half, and the other way round. Why bosses are excluded from the buffer and the Vital Strike: they already have the boss DPS cap and their own phase balance; a second multiplier would stack on top of it.
+Why one config file for it: `anime_multiverse/labyrinth-dnd-server.toml` holds every switch so a server can run the anime half (Spire, seals, vault) without the tabletop half, and the other way round. Why bosses are excluded from the buffer and the Vital Strike: they already have the boss DPS cap and their own phase balance; a second multiplier would stack on top of it.
 
 ## The Mega-Dungeon (1.54.0) and its two roads (1.55.0)
+
+**Since 7.64.0 it is one road** (`floors.oneRoad`, default true): floors 1 to 200, both Hub gates lead to it, no lock. `Sector.family()` (holy or abyssal, from the floor's theme) decides the monsters, boss, hazards and music; `Sector.polarity` is only the road. What follows describes the two roads, which `floors.oneRoad = false` brings back.
 
 The Spire above stays registered, but the default dungeon is now ONE persistent dimension, `anime_multiverse:mega_dungeon`, built from vanilla blocks as a tightly packed tabletop-style layout of sectors that grows when a sector's Labyrinth Guardian is cleared. 1.55.0 puts Floor 0 (a safe, buildable Sanctuary Hub, its own dimension `anime_multiverse:sanctuary`) in front of it and splits the growth into two roads: Holy floors +1, +2 ... and Abyssal floors -1, -2 ..., with a Directional Lock once a road is chosen. Where to read:
 
@@ -87,4 +89,4 @@ The Spire above stays registered, but the default dungeon is now ONE persistent 
 | The System overlay / the Rukh flow / standard gear | `mega_system.md` / `mega_flow.md` / `mega_gear.md` |
 | CI smoke test and in-game self-tests | `mega_ci.md` |
 
-Config: one file per part, `nusmp-labyrinth-mega-<part>-server.toml`. Commands: `/multiverse mega ...` (permission 2). Nothing here has run in the game; the CI smoke test (headless server) is the only place it boots.
+Config: one file per part, `anime_multiverse/labyrinth-mega-<part>-server.toml`. Commands: `/multiverse mega ...` (permission 2). Nothing here has run in the game; the CI smoke test (headless server) is the only place it boots.

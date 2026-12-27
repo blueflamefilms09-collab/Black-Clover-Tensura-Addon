@@ -178,6 +178,24 @@ public class GatekeeperDoorBlock extends Block {
         return keys.size();
     }
 
+    /** 7.50.0: closes an opened door again, the same flood the other way round (a floor of the one dungeon that is made fresh). Returns how many blocks changed. */
+    public static int closeConnected(Level level, BlockPos start) {
+        BlockState s0 = level.getBlockState(start);
+        if (!(s0.getBlock() instanceof GatekeeperDoorBlock door) || !s0.getValue(OPEN)) return 0;
+        Kind kind = s0.getValue(KIND);
+        List<Long> keys = DoorFlood.flood(DoorFlood.pack(start.getX(), start.getY(), start.getZ()), key -> {
+            BlockState s = level.getBlockState(new BlockPos(DoorFlood.x(key), DoorFlood.y(key), DoorFlood.z(key)));
+            return s.is(door) && s.getValue(KIND) == kind && s.getValue(OPEN);
+        }, DoorFlood.LIMIT);
+        DungeonGuard.internal(() -> {
+            for (long key : keys) {
+                BlockPos p = new BlockPos(DoorFlood.x(key), DoorFlood.y(key), DoorFlood.z(key));
+                level.setBlock(p, level.getBlockState(p).setValue(OPEN, false), 3);
+            }
+        });
+        return keys.size();
+    }
+
     /** Opens this one block if it is a closed door of {@code kind} (the altar's scan; the caller holds the guard's internal span). */
     public static boolean openOne(Level level, BlockPos pos, Kind kind) {
         BlockState s = level.getBlockState(pos);

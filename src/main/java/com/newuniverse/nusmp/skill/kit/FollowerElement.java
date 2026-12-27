@@ -1,0 +1,44 @@
+package com.newuniverse.nusmp.skill.kit;
+
+import java.util.Map;
+
+/**
+ * What a follower's magic is made of (owner: "make sure they actually do the damage types they should have"): the element of its card, and of the single moves that are something else. Tensura's resistances and
+ * weaknesses then answer to it. Pure table; {@code KitEngine} turns it into Tensura's damage type. SERVER {@code followerElements=false} = plain magic and blows, as before.
+ */
+public enum FollowerElement {
+    MAGIC, FIRE, ICE, WIND, EARTH, LIGHTNING, LIGHT, DARKNESS, SPACE, GRAVITY, BLOOD;
+
+    private static final Map<String, FollowerElement> CARD = Map.ofEntries(
+            Map.entry("stonehide", EARTH), Map.entry("moonblade", LIGHT), Map.entry("cinder_sage", FIRE), Map.entry("gale_lancer", WIND), Map.entry("aurora_maid", LIGHT), Map.entry("void_fletcher", SPACE),
+            Map.entry("war_doll", LIGHT), Map.entry("clockwork", MAGIC), Map.entry("dawnbreaker", LIGHT), Map.entry("ember_archmage", FIRE), Map.entry("winterfang", ICE), Map.entry("hollow_star", SPACE),
+            Map.entry("last_bulwark", EARTH), Map.entry("crimson_sovereign", BLOOD), Map.entry("veil_empress", LIGHT), Map.entry("fenrir", ICE), Map.entry("world_tree_guardian", EARTH), Map.entry("eclipse_queen", DARKNESS),
+            Map.entry("heavenpiercer", LIGHT), Map.entry("primordial_dragon", FIRE), Map.entry("grace_of_the_first_dawn", LIGHT));
+    private static final Map<String, FollowerElement> MOVE = Map.ofEntries(
+            Map.entry("event_horizon", GRAVITY), Map.entry("hollow_black_hole", GRAVITY), Map.entry("hollow_gravity_mine", GRAVITY), Map.entry("hollow_hollow_sun_pull", GRAVITY), Map.entry("hollow_nova_collapse", GRAVITY),
+            Map.entry("hollow_singularity_lance", GRAVITY), Map.entry("hollow_dark_corona", DARKNESS), Map.entry("hollow_eclipse", DARKNESS), Map.entry("bulwark_gate_of_judgement", LIGHT),
+            Map.entry("bulwark_shadow_breaker", LIGHT), Map.entry("gleipnir_lightning_maw", LIGHTNING), Map.entry("gleipnir_ragnarok_bolts", LIGHTNING), Map.entry("gleipnir_storm_fang", LIGHTNING),
+            Map.entry("gleipnir_world_ending_howl", LIGHTNING),
+            Map.entry("wtree_ring_of_winter", ICE),
+            Map.entry("totality_corona_lash", FIRE), Map.entry("totality_sunspot_bloom", FIRE), Map.entry("totality_path_of_totality", LIGHT),
+            Map.entry("totality_crownlight_sentence", LIGHT), Map.entry("totality_diamond_ring", LIGHT),
+            Map.entry("heavenpiercer_updraft_vault", WIND), Map.entry("heavenpiercer_moulting_gale", WIND),
+            Map.entry("heavenpiercer_sun_in_the_claws", FIRE), Map.entry("heavenpiercer_thousand_quill_dawn", FIRE),
+            Map.entry("primordial_wingclap", WIND), Map.entry("primordial_tail_reaper", EARTH), Map.entry("primordial_jaw_snare", LIGHT), Map.entry("primordial_moonfall_bite", EARTH),
+            Map.entry("primordial_shard_flock", LIGHT), Map.entry("primordial_tidal_grip", GRAVITY), Map.entry("primordial_pearl_fang", LIGHT), Map.entry("primordial_dead_crowns", EARTH),
+            Map.entry("firstdawn_ribbon_glide", WIND), Map.entry("firstdawn_undertow_of_roots", EARTH));
+
+    public static FollowerElement of(String card) { return CARD.getOrDefault(card, MAGIC); }
+
+    /** The element of one move of a card. */
+    public static FollowerElement of(String card, String move) { return MOVE.getOrDefault(move, of(card)); }
+
+    /** The same when only the move is known (a player who casts a gifted skill). */
+    public static FollowerElement ofMove(String move) { FollowerElement e = MOVE.get(move); return e != null ? e : HOLDER.getOrDefault(move, MAGIC); }
+
+    private static final Map<String, FollowerElement> HOLDER = new java.util.HashMap<>();
+    static { for (KitSpec.Kit k : KitCatalog.ALL) for (KitSpec.Active a : k.allActives()) HOLDER.put(a.id(), of(k.card())); }
+
+    static java.util.Set<String> cards() { return CARD.keySet(); }
+    static java.util.Set<String> moves() { return MOVE.keySet(); }
+}

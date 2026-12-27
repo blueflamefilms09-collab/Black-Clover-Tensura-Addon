@@ -101,7 +101,7 @@ public final class NUCreativeTab {
                         com.newuniverse.nusmp.dungeon.DungeonFood.GRILLED_ARMOR_FLANK, com.newuniverse.nusmp.dungeon.DungeonFood.ROAST_BASILISK_FILLET, com.newuniverse.nusmp.dungeon.DungeonFood.ROAST_DIREWOLF_HAUNCH,
                         com.newuniverse.nusmp.dungeon.DungeonFood.SEARED_MONSTER_MEAT}) o.apply(G.DUNGEON).accept((net.minecraft.world.item.Item) f.get());
                 for (MagicType m : MagicType.values()) {
-                    if (m == MagicType.ANTI_MAGIC || m == MagicType.KOTODAMA) continue;   // Kotodama: only Zagred's five-leaf below
+                    if (m == MagicType.ANTI_MAGIC || m == MagicType.KOTODAMA || m.removed()) continue;   // Kotodama: only Zagred's five-leaf below
                     o.apply(G.GRIM).accept(GrimoireItem.createUnbound(GrimoireCover.THREE_LEAF, m, null));
                 }
                 o.apply(G.MISC).accept(com.newuniverse.nusmp.avatar.item.AvatarItems.coreStack());                                        // 1.51.0: Genesis Core

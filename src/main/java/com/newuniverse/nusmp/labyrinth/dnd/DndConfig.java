@@ -4,14 +4,14 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: server config of the D&amp;D layer of the Labyrinth (traps, the monster economy, the dungeon's gloom, the Vital Strike),
- * {@code nusmp/nusmp-labyrinth-dnd-server.toml}, section {@code [dnd]}. Its own file (not more keys in {@code LabyrinthConfig}) so three builders could add
+ * {@code anime_multiverse/labyrinth-dnd-server.toml}, section {@code [dnd]}. Its own file (not more keys in {@code LabyrinthConfig}) so three builders could add
  * their switches without editing one spec, and so a server owner who wants only the anime half (Spire, seals, vault) flips one file's keys.
  * Every value is a plain {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is
  * still loading) and every reader goes through {@link #get}, which answers the default while the spec is not loaded yet.
  */
 public final class DndConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue TRAPS, PUZZLES, DROPS, NO_XP, GLOOM, HP_BUFFER, VITAL, VITAL_SHOWY;
+    public static final ModConfigSpec.BooleanValue TRAPS, PUZZLES, HIDDEN_ANSWERS, DROPS, NO_XP, GLOOM, HP_BUFFER, VITAL, VITAL_SHOWY;
     public static final ModConfigSpec.DoubleValue PIT_DAMAGE, STONE_CHANCE, MEAT_CHANCE, HP_SCALE, VITAL_THRESHOLD, VITAL_EXECUTE;
     public static final ModConfigSpec.IntValue PUZZLE_RESET_SECONDS, GLOOM_LIGHT, GLOOM_SECONDS, VITAL_COOLDOWN_TICKS, VITAL_RELIC_GRADE;
 
@@ -21,6 +21,7 @@ public final class DndConfig {
         TRAPS = b.comment("Hidden pitfalls and snuffer glyphs in the Labyrinth's trap rooms.").define("traps", true);
         PUZZLES = b.comment("Puzzle-locked doors (Sigil Plates and a Riddle Stone) in the Labyrinth's puzzle rooms.").define("puzzles", true);
         PIT_DAMAGE = b.comment("Damage of a pitfall on top of the fall.").defineInRange("pitDamage", 6.0, 0.0, 100.0);
+        HIDDEN_ANSWERS = b.comment("In the Mega-Dungeon the answer of a plate puzzle is not on the stone beside it: it is carved, in parts, on stones hidden in other rooms of the floor. false = the stone tells it, as before.").define("hiddenAnswers", true);
         PUZZLE_RESET_SECONDS = b.comment("Seconds a puzzle waits after a wrong sequence before it can be tried again.").defineInRange("puzzleResetSeconds", 5, 1, 300);
         DROPS = b.comment("Monsters of the Labyrinth drop physical Magic Stones and monster meat (the dungeon economy).").define("drops", true);
         NO_XP = b.comment("Monsters of the Labyrinth drop no vanilla experience orbs (their value is in the stones and the meat).").define("noExperience", true);

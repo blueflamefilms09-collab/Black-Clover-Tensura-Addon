@@ -1,5 +1,5 @@
-// Gradle init script for the online server check (.github/workflows/smoke.yml): takes Maven Central's libraries from Google's public copy of it.
-// Maven Central answers the shared CI machines with "429 Too Many Requests", and Gradle then retries every library until the check runs out of time.
+// Gradle init script for the online runs (smoke.yml, build.yml and clientshot.yml in .github/workflows): takes Maven Central's libraries from Google's public copy of it.
+// Maven Central answers the shared CI machines with "429 Too Many Requests", and Gradle then retries every library until the run is out of time.
 def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
 def swap = { repos ->
     repos.withType(MavenArtifactRepository).configureEach { r ->

@@ -32,19 +32,61 @@ public final class KitSelfTests {
         registered = true;
         SelfTests.register("skill.kit", KitSelfTests::run);
         SelfTests.register("skill.kit.fx", KitSelfTests::effects);
+        SelfTests.register("skill.kit.tree", KitSelfTests::tree);
+        SelfTests.register("skill.kit.ready", KitSelfTests::ready);
     }
 
     /** Every move with an effect of its own names a real move, fits its packet (move, length, caster, all four marks) and has its file in the jar. */
     private static Result effects(MinecraftServer server) {
         int[] ids = {5, 70001, 262143, 12};
         for (FollowerFx.Move m : FollowerFx.moves()) {
-            if (m.active() == null) return Result.fail("move " + m.index() + " of the follower effects is in no kit");
+            if (m.active() == null && !m.id().equals("wtree_the_tree_goes_home")) return Result.fail(m.id() + " is in no kit");      // that one is the end of another move
             var p = FollowerFx.pack(m.index(), net.minecraft.world.phys.Vec3.ZERO, new net.minecraft.world.phys.Vec3(0, 0, 4), m.ticks() + 1, 1f, 9, ids);
-            if (FollowerFx.move(p) != m) return Result.fail(m.active().id() + " comes back as another move");
-            for (int i = 0; i < ids.length; i++) if (FollowerFx.mark(p, i) != ids[i]) return Result.fail(m.active().id() + " loses mark " + i);
-            if (KitSelfTests.class.getResource("/assets/anime_multiverse/follower_fx/" + m.active().id() + ".fx.gz") == null) return Result.fail(m.active().id() + " has no effect file");
+            if (FollowerFx.move(p) != m) return Result.fail(m.id() + " comes back as another move");
+            for (int i = 0; i < ids.length; i++) if (FollowerFx.mark(p, i) != ids[i]) return Result.fail(m.id() + " loses mark " + i);
+            if (KitSelfTests.class.getResource("/assets/anime_multiverse/follower_fx/" + m.id() + ".fx.gz") == null) return Result.fail(m.id() + " has no effect file");
         }
         return Result.ok(FollowerFx.moves().size() + " follower effects packed and read back");
+    }
+
+    /** The World-Tree Guardian's real tree: grows on solid ground, not twice for one caster, not without ground, and the ground is as it was. It takes itself back (saved) five seconds later. */
+    private static Result tree(MinecraftServer server) {
+        var level = server.overworld();
+        if (!com.newuniverse.nusmp.NUGameRules.followerTrees(level)) return Result.ok("switched off");
+        var foot = level.getSharedSpawnPos().atY(level.getMaxBuildHeight() - 60).offset(20, 0, 20);                       // beside the spot the other tests stand on: they ask for its highest block
+        if (!level.hasChunksAt(foot.offset(-10, 0, -10), foot.offset(10, 0, 10))) return Result.ok("spawn is not loaded");
+        var caster = new net.minecraft.world.entity.decoration.ArmorStand(level, foot.getX() + 0.5, foot.getY(), foot.getZ() + 0.5 + 4.2);      // looks along +z, so its back is to the spot
+        if (com.newuniverse.nusmp.gacha.FollowerTree.grow(level, caster, 100)) return Result.fail("a tree grew in the air");
+        var ground = new java.util.HashMap<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState>();
+        for (var p : net.minecraft.core.BlockPos.betweenClosed(foot.offset(-1, -1, -1), foot.offset(1, -1, 1))) { ground.put(p.immutable(), level.getBlockState(p)); level.setBlock(p, net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), 2 | 16); }
+        try {
+            if (!com.newuniverse.nusmp.gacha.FollowerTree.grow(level, caster, 100)) return Result.fail("no tree grew on solid ground");
+            if (!level.getBlockState(foot).isAir()) return Result.fail("the plan of the tree was left standing");
+            if (com.newuniverse.nusmp.gacha.FollowerTree.grow(level, caster, 100)) return Result.fail("one caster grew two trees");
+        } finally {
+            ground.forEach((p, s) -> level.setBlock(p, s, 2 | 16));
+        }
+        return Result.ok("one tree planned, saved and on its way");
+    }
+
+    /** Every follower with a kit can be called and holds its whole kit, and a ward really gives its hearts (they were 0 before 26 December). */
+    private static Result ready(MinecraftServer server) {
+        for (Kit k : KitCatalog.ALL) {
+            int card = com.newuniverse.nusmp.gacha.GachaCards.index(k.card());
+            if (card < 0 || com.newuniverse.nusmp.gacha.GachaCards.isWip(card)) return Result.fail(k.card() + " cannot be called");
+            var f = com.newuniverse.nusmp.gacha.GachaEntities.FOLLOWER.get().create(server.overworld());
+            if (f == null) return Result.fail("no follower");
+            f.setup(java.util.UUID.randomUUID(), card, 0, 10000);
+            var held = SkillAPI.getSkillsFrom(f);
+            for (Row r : k.rows()) if (held.getSkill(ResourceLocation.fromNamespaceAndPath("anime_multiverse", r.id())).isEmpty()) return Result.fail(k.card() + " does not hold " + r.id());
+            float had = f.getAbsorptionAmount();
+            KitEngine.ward(f, had + 12f);
+            KitEngine.ward(f, had + 20f);
+            KitEngine.ward(f, had + 6f);
+            if (Math.abs(f.getAbsorptionAmount() - had - 20f) > 0.01f) return Result.fail(k.card() + ": a ward of 20 gave " + (f.getAbsorptionAmount() - had));
+            f.discard();
+        }
+        return Result.ok(KitCatalog.ALL.size() + " followers can be called, hold their kit and take a ward");
     }
 
     private static Result run(MinecraftServer server) {

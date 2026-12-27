@@ -7,7 +7,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the CLIENT config of the Saiyan form looks ({@code config/nusmp-saiyan-look-client.toml}, 3.66.0): {@code saiyan.looks} (default true) draws the hair, eyes, aura and fur of a transformed
+ * Why: the CLIENT config of the Saiyan form looks ({@code config/anime_multiverse-saiyan-look-client.toml}, 3.66.0): {@code saiyan.looks} (default true) draws the hair, eyes, aura and fur of a transformed
  * Saiyan; false restores the old look (only the server's motes). {@code saiyan.fullDetail} (default true) turns off the heavy parts (fur, tail, lightning) for slow computers. Looks only: nothing on
  * the server depends on either. The values are copied into volatile fields when the config loads or reloads.
  */
@@ -34,7 +34,7 @@ public final class SaiyanLookClientConfig {
 
     /** Registers the file and the reload hook (client only; called from NUSMP in the client block). */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-saiyan-look-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/saiyan-look-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
         modBus.addListener((ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
     }

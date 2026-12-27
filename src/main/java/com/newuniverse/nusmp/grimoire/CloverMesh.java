@@ -24,9 +24,31 @@ public final class CloverMesh {
 
     private final Map<String, float[]> parts = new HashMap<>();
     private final Map<String, Body> bodies = new HashMap<>();
+    private final Map<String, float[]> rims = new java.util.concurrent.ConcurrentHashMap<>();
     private static volatile CloverMesh cached;
 
     public float[] part(String name) { return parts.getOrDefault(name, NONE); }
+
+    /** The outermost points (x, y, z each) of a part, some dozens: what its outline is made of from any side. */
+    float[] rim(String name) {
+        return rims.computeIfAbsent(name, key -> {
+            float[] q = part(key);
+            var found = new java.util.LinkedHashSet<java.util.List<Float>>();
+            for (int i = 0; i < 24; i++) for (int tilt = -1; tilt <= 1; tilt++) {
+                double a = Math.PI * 2 * i / 24 + .02, c = Math.cos(a), d = Math.sin(a), best = -1e9;
+                int at = 0;
+                for (int p = 0; p + STRIDE <= q.length; p += STRIDE) for (int k = p; k < p + 20; k += 5) {
+                    double far = q[k] * c + q[k + 1] * d + q[k + 2] * tilt * .5;
+                    if (far > best) { best = far; at = k; }
+                }
+                if (q.length > 0) found.add(java.util.List.of(q[at], q[at + 1], q[at + 2]));
+            }
+            float[] out = new float[found.size() * 3];
+            int n = 0;
+            for (var p : found) for (float v : p) out[n++] = v;
+            return out;
+        });
+    }
 
     public Body body(String name) { return bodies.get(name); }
 
@@ -56,7 +78,7 @@ public final class CloverMesh {
                 case "part" -> { store(name, cur); name = t[1]; cur.clear(); }
                 case "q" -> {
                     float[] q = new float[STRIDE];
-                    for (int i = 0; i < 20; i++) q[i] = Float.parseFloat(t[i + 1]);
+                    for (int i = 0; i < 20; i++) q[i] = Float.parseFloat(t[i + 1]) * (i % 5 == 4 ? (float) CloverPainter.H / CloverPainter.TALL : 1);      // the file counts v on the sheet
                     normal(q);
                     cur.add(q);
                 }
@@ -80,7 +102,7 @@ public final class CloverMesh {
         if (l < 1e-9f) { q[22] = 1; return; }
         q[20] = x / l; q[21] = y / l; q[22] = z / l;
         int[] page = CloverPainter.PAGE_L;                       // paper looks up into the light: the reader's side of the open book would lie in the shade
-        if (q[3] < 2f * page[2] / CloverPainter.W && q[4] > (float) page[1] / CloverPainter.H && q[4] < (float) (page[1] + page[3]) / CloverPainter.H) {
+        if (q[3] < 2f * page[2] / CloverPainter.W && q[4] > (float) page[1] / CloverPainter.TALL && q[4] < (float) (page[1] + page[3]) / CloverPainter.TALL) {
             q[20] *= .6f; q[21] = .8f; q[22] *= .6f;
         }
     }

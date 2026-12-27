@@ -29,12 +29,19 @@ final class LookShot {
 
     private static final List<Entity> OUT = new ArrayList<>();      // server thread only
     private static List<String> cards;
-    private static int step = -1, part;
+    /** The effects that are no move of a kit. */
+    private static final java.util.Map<String, String> NO_KIT = new java.util.TreeMap<>(java.util.Map.of("wtree_the_tree_goes_home", "world_tree_guardian"));
+    /** The skill icons, the skill window and the ability keys first: seen and approved, so they are left out unless they change (10 minutes). */
+    private static final boolean ICONS = false;
+    private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress"};
+    private static int step = -1, part, bow;
 
     /** One step; returns the ticks to wait before the next, or -1 when the scene is over. */
     static int next(Minecraft mc) {
         if (cards == null) {
-            cards = KitCatalog.ALL.stream().map(k -> k.card()).filter(c -> GachaCards.index(c) >= 0).toList();
+            cards = KitCatalog.ALL.stream().map(k -> k.card()).filter(c -> GachaCards.index(c) >= 0).collect(java.util.stream.Collectors.toCollection(ArrayList::new));
+            for (String c : NO_KIT.values()) if (!cards.contains(c)) cards.add(c);
+            if (!ICONS) { icons = 6; menuStep = -1; }
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             mc.options.hideGui = true;
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingHealEvent e) -> told(e.getEntity(), "healed " + e.getAmount()));
@@ -49,7 +56,8 @@ final class LookShot {
         }
         mc.getToasts().clear();
         if (icons <= 5) return icons(mc);
-        int menu = menu(mc);
+        if (bow < BOWS.length * 3) return bow(mc);
+        int menu = menuStep < 0 ? -1 : menu(mc);
         if (menu >= 0) return menu;
         int moves = FollowerFx.moves().size();
         if (part == 0) {
@@ -63,10 +71,12 @@ final class LookShot {
             FollowerFx.Move m = FollowerFx.moves().get(step - cards.size());
             server(mc, sp -> {
                 clear();
-                GachaFollowerEntity f = place(sp, owner(m), 4, 8.5, 90f);
+                boolean tree = m.id().startsWith("wtree_the_tree");
+                sp.teleportTo(sp.serverLevel(), 0.5, sp.getY(), !tree && m.ticks() >= 50 ? -11.5 : 0.5, 0f, !tree && m.ticks() >= 50 ? -8f : 10f);      // the great moves need room
+                GachaFollowerEntity f = place(sp, owner(m), tree ? 0 : 4, tree ? 15 : 8.5, 90f);
                 LivingEntity foe = EntityType.ARMOR_STAND.create(sp.serverLevel());
                 if (f == null || foe == null) return;
-                foe.moveTo(-2.5, sp.getY(), 9, -90f, 0f);
+                foe.moveTo(tree ? -6 : -2.5, sp.getY(), tree ? 15 : 9, -90f, 0f);
                 sp.serverLevel().addFreshEntity(foe);
                 OUT.add(foe);
             });
@@ -82,15 +92,26 @@ final class LookShot {
         if (part == 2) {
             server(mc, sp -> {
                 if (OUT.size() < 2 || !(OUT.get(0) instanceof GachaFollowerEntity f) || !(OUT.get(1) instanceof LivingEntity foe)) return;
+                if (m.id().equals("wtree_the_tree_still_stands")) com.mojang.logging.LogUtils.getLogger().info("[clientshot] tree grown: {}", com.newuniverse.nusmp.gacha.FollowerTree.grow(sp.serverLevel(), f, 100));
                 Vec3 look = foe.position().subtract(f.position()).normalize();
-                VfxSpawn.send(sp.serverLevel(), FollowerFx.payload(m, f, look, foe.position(), 7, List.of(foe), (float) Math.max(2, m.active().radius())));
+                VfxSpawn.send(sp.serverLevel(), FollowerFx.payload(m, f, look, foe.position(), 7, List.of(foe), m.active() == null ? 4f : (float) Math.max(2, m.active().radius())));
             });
             part = 3;
             return Math.round(m.ticks() * 0.4f);
         }
-        ClientShot.shot(mc, "fx_" + m.active().id() + (part == 3 ? "_1" : "_2"));
+        ClientShot.shot(mc, "fx_" + m.id() + (part == 3 ? "_1" : "_2"));
         part = part == 3 ? 4 : 0;
         return part == 4 ? Math.round(m.ticks() * 0.3f) : 1;
+    }
+
+    /** An archer raises the bow, stands at full draw, and the moment after the arrow has left (entity events 78 and 77 of the follower). */
+    private static int bow(Minecraft mc) {
+        int at = bow++ % 3;
+        String card = BOWS[(bow - 1) / 3];
+        if (at == 0) { server(mc, sp -> { sp.teleportTo(sp.serverLevel(), 0.5, sp.getY(), 0.5, 0f, 8f); clear(); place(sp, card, 1.6, 3.6, 90f); place(sp, card, -1.4, 3.6, 150f); }); return 14; }
+        if (at == 1) { server(mc, sp -> OUT.forEach(e -> sp.serverLevel().broadcastEntityEvent(e, (byte) 78))); return 19; }
+        ClientShot.shot(mc, "bow_" + card);
+        return 2;
     }
 
     private static int icons;
@@ -204,8 +225,8 @@ final class LookShot {
     }
 
     private static String owner(FollowerFx.Move m) {
-        for (var k : KitCatalog.ALL) for (var r : k.rows()) if (r.actives().contains(m.active())) return k.card();
-        return cards.get(0);
+        if (m.active() != null) for (var k : KitCatalog.ALL) for (var r : k.rows()) if (r.actives().contains(m.active())) return k.card();
+        return NO_KIT.getOrDefault(m.id(), cards.get(0));
     }
 
     private static int seen;

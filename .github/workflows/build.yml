@@ -26,9 +26,14 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Read version
+        id: ver
+        run: echo "version=$(grep '^mod_version=' gradle.properties | cut -d= -f2 | tr -d '\r')" >> "$GITHUB_OUTPUT"
+
       - name: Build (compiles, runs the tests, makes the jar)
         run: |
           chmod +x gradlew
+          mkdir -p ~/.gradle/init.d && cp tools/ci/central_mirror.gradle ~/.gradle/init.d/      # Maven Central refuses the shared CI machines (429)
           set -o pipefail
           ./gradlew build --no-daemon --console=plain 2>&1 | tee build.log
 
@@ -42,14 +47,19 @@ jobs:
             [ "$magic" = "NMSH" ] || { echo "::error::$m is not packed in the jar"; exit 1; }
           done
 
+      - name: Pack the jar tighter (same files, same pixels; tools/size/shrink_jar.py, 7.53.0)
+        timeout-minutes: 20
+        run: |
+          jar=$(ls build/libs/multiverse-of-anime-*.jar | grep -v -- '-sources' | head -1)
+          pip install --quiet deflate pyoxipng pillow && python3 tools/size/shrink_jar.py "$jar" || echo "::warning::the jar was not packed tighter, the plain one is used"
+          rm -f "$jar.tmp"; ls -l build/libs
+          [ -f build/libs/anime-classic-looks-${{ steps.ver.outputs.version }}.jar ] || { echo "::error::the Classic Looks add-on was not built"; exit 1; }
+          [ "$(stat -c %s "$jar")" -lt 500000000 ] || { echo "::error::the jar is over the owner's 500 MB cap (rule 16)"; exit 1; }
+
       - name: Compile and test errors as annotations
         if: failure()
         run: |
           grep -E "error:|FAILED|AssertionFailedError|expected:" build.log | sort -u | head -40 | while IFS= read -r l; do echo "::error::${l}"; done || true
-
-      - name: Read version
-        id: ver
-        run: echo "version=$(grep '^mod_version=' gradle.properties | cut -d= -f2 | tr -d '\r')" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -61,6 +71,7 @@ jobs:
           {
             echo "Mod jar built from \`${{ github.ref_name }}\` at ${{ github.sha }}."
             echo "Put \`multiverse-of-anime-${{ steps.ver.outputs.version }}.jar\` in your \`mods\` folder and remove any older multiverse-of-anime jar."
+            echo "\`anime-classic-looks-${{ steps.ver.outputs.version }}.jar\` is optional: the old weapon and follower looks, for players who switch on a classic setting. A server does not need it."
             echo
             awk '/^## /{n++} n==1{print}' CHANGELOG.md
           } > release-notes.md
@@ -76,4 +87,6 @@ jobs:
           target_commitish: ${{ github.sha }}
           prerelease: true
           body_path: release-notes.md
-          files: build/libs/multiverse-of-anime-${{ steps.ver.outputs.version }}.jar
+          files: |
+            build/libs/multiverse-of-anime-${{ steps.ver.outputs.version }}.jar
+            build/libs/anime-classic-looks-${{ steps.ver.outputs.version }}.jar

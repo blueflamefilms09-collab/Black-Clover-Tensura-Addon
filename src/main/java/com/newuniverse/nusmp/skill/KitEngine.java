@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.skill;
 
 import com.newuniverse.nusmp.NUConfig;
 import com.newuniverse.nusmp.skill.kit.KitRules;
+import com.newuniverse.nusmp.skill.kit.FollowerElement;
 import com.newuniverse.nusmp.skill.kit.FollowerFx;
 import com.newuniverse.nusmp.skill.kit.KitSpec.Active;
 import com.newuniverse.nusmp.skill.kit.KitSpec.Arch;
@@ -12,6 +13,7 @@ import com.newuniverse.nusmp.skill.kit.KitSpec.Row;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.tensura.damage.TensuraDamageTypes;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +22,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -253,7 +258,7 @@ public final class KitEngine {
             case GUARD -> {
                 float ab = KitRules.absorb(a, rankMult);
                 for (LivingEntity w : allies(caster, owner, 0)) {
-                    w.setAbsorptionAmount(Math.max(w.getAbsorptionAmount(), ab));
+                    ward(w, ab);
                     selfEffect(w, a.self(), a.selfTicks(), a.selfAmp());
                 }
                 int n = 0;
@@ -282,7 +287,7 @@ public final class KitEngine {
                 for (LivingEntity foe : in) {
                     if (n++ >= KitRules.MAX_HITS) break;
                     foeEffect(foe, a.eff(), a.effTicks(), a.effAmp());
-                    if (dmg > 0) deal(caster, foe, dmg, masteryFrac, inst);
+                    if (dmg > 0) deal(a, caster, foe, dmg, masteryFrac, inst);
                     shove(foe, foe.position().subtract(centre), a.knock(), 0.1);
                 }
                 selfEffect(caster, a.self(), a.selfTicks(), a.selfAmp());
@@ -295,7 +300,7 @@ public final class KitEngine {
                 for (LivingEntity foe : foesNear(caster, pos, range)) {
                     if (sent >= cap) break;
                     if (!caster.hasLineOfSight(foe)) continue;
-                    deal(caster, foe, dmg, masteryFrac, inst);
+                    deal(a, caster, foe, dmg, masteryFrac, inst);
                     foeEffect(foe, a.eff(), a.effTicks(), a.effAmp());
                     shove(foe, foe.position().subtract(pos), a.knock(), 0.05);
                     in.add(foe);
@@ -308,7 +313,8 @@ public final class KitEngine {
         }
         if (did) {
             if (a.arch() != Arch.GUARD && a.arch() != Arch.HEAL && a.arch() != Arch.BUFF && a.arch() != Arch.CONTROL) selfEffect(caster, a.self(), a.selfTicks(), a.selfAmp());
-            SkillFx.sound(level, caster.position(), sound(a.arch()), 1.0F, 0.9F);
+            if (!com.newuniverse.nusmp.gacha.FollowerSounds.play(level, caster.position(), a.id(), 1.6F)) SkillFx.sound(level, caster.position(), sound(a.arch()), 1.0F, 0.9F);
+            if (a.id().equals("wtree_the_tree_still_stands")) com.newuniverse.nusmp.gacha.FollowerTree.grow(level, caster, Math.max(200, a.selfTicks()));
         }
         return did;
     }
@@ -323,7 +329,7 @@ public final class KitEngine {
         int n = 0, cap = KitRules.hits(a);
         for (LivingEntity foe : foes) {
             if (n++ >= cap) break;
-            deal(caster, foe, dmg, masteryFrac, inst);
+            deal(a, caster, foe, dmg, masteryFrac, inst);
             foeEffect(foe, a.eff(), a.effTicks(), a.effAmp());
             shove(foe, dir == null ? foe.position().subtract(caster.position()) : dir, a.knock(), a.knock() > 0 ? 0.25 : 0.0);
         }
@@ -333,20 +339,60 @@ public final class KitEngine {
         int n = 0, cap = KitRules.hits(a);
         for (LivingEntity foe : foes) {
             if (n++ >= cap) break;
-            deal(caster, foe, dmg, masteryFrac, inst);
+            deal(a, caster, foe, dmg, masteryFrac, inst);
             foeEffect(foe, a.eff(), a.effTicks(), a.effAmp());
             Vec3 away = foe.position().subtract(centre);
             shove(foe, pull ? away.scale(-1) : away, pull ? Math.max(0.5, a.knock()) : a.knock(), a.knock() > 0 ? 0.25 : 0.0);
         }
     }
 
-    private static void deal(LivingEntity caster, LivingEntity foe, double dmg, double masteryFrac, ManasSkillInstance inst) {
+    private static void deal(Active a, LivingEntity caster, LivingEntity foe, double dmg, double masteryFrac, ManasSkillInstance inst) {
         if (!(dmg > 0)) return;
-        if (caster instanceof ServerPlayer p) SkillDamage.hit(p, foe, dmg, masteryFrac, SkillDamage.Kind.MAGIC, inst);
-        else foe.hurt(caster.damageSources().mobAttack(caster), (float) dmg);
+        var type = elemental(FollowerElement.ofMove(a.id()));
+        if (caster instanceof ServerPlayer p) {
+            if (type == null) SkillDamage.hit(p, foe, dmg, masteryFrac, SkillDamage.Kind.MAGIC, inst);
+            else SkillDamage.hit(p, foe, dmg, masteryFrac, type, inst);
+        } else foe.hurt(type == null ? caster.damageSources().mobAttack(caster) : TensuraDamageTypes.getEntityDamageSource(caster.level(), type, caster), (float) dmg);
+    }
+
+    /** Tensura's damage type of an element, or null for plain magic (and for everything while SERVER {@code followerElements} is off). */
+    private static net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> elemental(FollowerElement e) {
+        if (!com.newuniverse.nusmp.NUConfig.FOLLOWER_ELEMENTS.get()) return null;
+        return switch (e) {
+            case MAGIC -> null;
+            case FIRE -> TensuraDamageTypes.FIRE_ELEMENTAL;
+            case ICE -> TensuraDamageTypes.ICE_ELEMENTAL;
+            case WIND -> TensuraDamageTypes.WIND_ELEMENTAL;
+            case EARTH -> TensuraDamageTypes.EARTH_ELEMENTAL;
+            case LIGHTNING -> TensuraDamageTypes.LIGHTNING_ELEMENTAL;
+            case LIGHT -> TensuraDamageTypes.LIGHT_ELEMENTAL;
+            case DARKNESS -> TensuraDamageTypes.DARKNESS_ELEMENTAL;
+            case SPACE -> TensuraDamageTypes.SPACE_ELEMENTAL;
+            case GRAVITY -> TensuraDamageTypes.GRAVITY_ELEMENTAL;
+            case BLOOD -> TensuraDamageTypes.BLOOD_RAY;
+        };
+    }
+
+    /** The source of a mage's or archer's plain shot: its card's element. */
+    public static net.minecraft.world.damagesource.DamageSource shot(LivingEntity caster, String card) {
+        var type = elemental(FollowerElement.of(card));
+        return type == null ? caster.damageSources().mobAttack(caster) : TensuraDamageTypes.getEntityDamageSource(caster.level(), type, caster);
     }
 
     // ---------------------------------------------------------------- passives
+    private static final ResourceLocation WARD = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "follower_ward");
+
+    /** Gives at least {@code points} of absorption. The most a creature may hold is an attribute that starts at 0, so room is made first; without it no heart ever appeared. */
+    public static void ward(LivingEntity who, float points) {
+        if (who.getAbsorptionAmount() >= points) return;
+        var room = who.getAttribute(Attributes.MAX_ABSORPTION);
+        if (room != null && room.getValue() < points) {
+            var mine = room.getModifier(WARD);
+            room.addOrUpdateTransientModifier(new AttributeModifier(WARD, points - room.getValue() + (mine == null ? 0 : mine.amount()), AttributeModifier.Operation.ADD_VALUE));
+        }
+        who.setAbsorptionAmount(points);
+    }
+
     /**
      * One pass of a row's passives on {@code who} (a player under its toggle, or a follower that holds the skill): plain status effects a little longer than the period, absorption plates that re-form every fifth pass,
      * auras on at most {@link KitRules#SCAN_FOES} foes and on nearby allies. Call it once every {@link KitRules#PASSIVE_PERIOD} ticks. Cost: one entity query only when the row has an aura.
@@ -371,7 +417,7 @@ public final class KitEngine {
                 case GILLS -> who.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, t, 0, true, false));
                 case FIREPROOF -> who.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, t, 0, true, false));
                 case FEATHER -> who.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, t, 0, true, false));
-                case PLATING -> { if ((who.tickCount / KitRules.PASSIVE_PERIOD) % 5 == 0) who.setAbsorptionAmount(Math.max(who.getAbsorptionAmount(), 2.0f * (amp + 1))); }
+                case PLATING -> { if ((who.tickCount / KitRules.PASSIVE_PERIOD) % 5 == 0) ward(who, 2.0f * (amp + 1)); }
                 default -> { /* the auras are applied below, in one pass over the nearby foes */ }
             }
         }

@@ -21,10 +21,10 @@ import java.util.UUID;
  * Why (6.58.0): "skill acquired" for the quest system and the server-wide announcement of OP skills.
  * ManasCore's UNLOCK_SKILL event fires BEFORE the skill is stored (and another mod may still veto it), so the listener only queues (player, skill); on the next server tick the skill is
  * checked to really be held, and only then, the first time this player ever gets it, {@code NusmpEvents} "skill.acquired" (and "skill.acquired|path") fires and, for a skill in {@link OpSkills},
- * every player gets a chat line (game rule nusmpSkillAnnounce, default on).
+ * every player gets a chat line (game rule animeMultiverseSkillAnnounce, default on).
  * Cost: one queue push per unlock, at most 64 queued at once (extra ones are dropped, they are caught by the next unlock), one hand-over per tick; nothing at all while the queue is empty.
  * Per-player state is the player's own persistent data list "nusmp_skill_seen" (keyed by the player entity, so it follows the UUID and survives death through the clone copy of persistent data).
- * Admin test: /skilltest grant <player> <skill> (nusmpAdminSkillTest tools) unlocks through the same event; revoke then grant again does not repeat the announcement (use /data remove on nusmp_skill_seen to reset).
+ * Admin test: /skilltest grant <player> <skill> (animeMultiverseAdminSkillTest tools) unlocks through the same event; revoke then grant again does not repeat the announcement (use /data remove on nusmp_skill_seen to reset).
  */
 public final class SkillAcquire {
     private SkillAcquire() {}

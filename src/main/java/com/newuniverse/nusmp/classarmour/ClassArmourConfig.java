@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.classarmour;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** SERVER settings of the class armours' set bonuses ({@code serverconfig/nusmp/nusmp-class-armour-server.toml}). They are sent to clients, so tooltips show the server's numbers. */
+/** SERVER settings of the class armours' set bonuses ({@code serverconfig/anime_multiverse/class-armour-server.toml}). They are sent to clients, so tooltips show the server's numbers. */
 public final class ClassArmourConfig {
     private ClassArmourConfig() {}
 

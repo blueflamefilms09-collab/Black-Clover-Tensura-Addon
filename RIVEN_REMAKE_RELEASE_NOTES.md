@@ -72,7 +72,7 @@ Riven Remake is a new adaptive raid boss for the Multiverse mod (nusmp 0.91.0+),
 
 ## Configuration
 
-File: `config/nusmp/nusmp-riven.toml`
+File: `config/anime_multiverse/riven.toml`
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ File: `config/nusmp/nusmp-riven.toml`
 | `baseHealth` | 600 | Boss base HP |
 | `perPlayerHealth` | 200 | HP added per additional player (scales up to 4 players) |
 | `replanTicks` | 40 | Ticks between AI re-scans (2 seconds) |
-| `allowCodexInbox` | true | Allow manual JSON drops into `config/nusmp/codex-inbox/` |
+| `allowCodexInbox` | true | Allow manual JSON drops into `config/anime_multiverse/codex-inbox/` |
 
 ## Fighting Riven Remake
 
@@ -129,7 +129,7 @@ Admin-only research command allows sandboxed skill addition without code executi
 /nusmp riven research <anime> <ability name>
 ```
 
-Skills are compiled to JSON and placed in `config/nusmp/codex-inbox/`. Review and accept:
+Skills are compiled to JSON and placed in `config/anime_multiverse/codex-inbox/`. Review and accept:
 ```
 /nusmp riven accept <skill_id>
 ```

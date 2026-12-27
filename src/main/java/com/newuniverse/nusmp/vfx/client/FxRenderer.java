@@ -50,7 +50,7 @@ import java.util.List;
 public final class FxRenderer {
     private FxRenderer() {}
 
-    private static ShaderInstance shader;
+    private static ShaderInstance shader, magic;
     private static final List<Instance> ACTIVE = new ArrayList<>();
     private static final int MAX_ACTIVE = 48;
     private static final PerfProbe.Section RENDER_SECTION = PerfProbe.section("c.fx.render");
@@ -74,9 +74,37 @@ public final class FxRenderer {
         try {
             e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath("anime_multiverse", "fx"), DefaultVertexFormat.POSITION_TEX_COLOR),
                     s -> shader = s);
+            e.registerShader(new ShaderInstance(e.getResourceProvider(), ResourceLocation.fromNamespaceAndPath("anime_multiverse", "follower_magic"), DefaultVertexFormat.POSITION_TEX_COLOR),
+                    s -> magic = s);
         } catch (IOException ex) {
             com.mojang.logging.LogUtils.getLogger().error("[anime_multiverse] FX shader failed to load, falling back to the vanilla shader", ex);
         }
+    }
+
+    /** The flowing magic of the followers: the texture is a height map. {@code firm}: a solid body with it as its surface. */
+    static ShaderInstance magicShader(boolean firm, boolean light) {
+        if (magic == null) return GameRenderer.getPositionTexColorShader();
+        magic.safeGetUniform("Firm").set(firm ? 1f : 0f);
+        magic.safeGetUniform("Cover").set(light ? cover() : -1f);
+        return magic;
+    }
+
+    /** The light batches of the flowing magic are blended (one, 1 - alpha), so that they keep their colour before a bright sky. */
+    static void magicBlend(VfxBlend blend) {
+        if (magic != null && blend == VfxBlend.ADD) RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+    }
+
+    private static float cover() {
+        var level = Minecraft.getInstance().level;
+        return level == null || !level.dimensionType().hasSkyLight() ? 0f : 0.9f * Math.clamp((level.getSkyDarken(1f) - 0.3f) / 0.6f, 0f, 1f);        // getSkyDarken: 0.2 at night, 1 at noon
+    }
+
+    /** The FX shader standing still: vanilla's position-texture-colour without its cut at a tenth alpha (that one while ours did not load). */
+    static ShaderInstance softShader() {
+        if (shader == null) return GameRenderer.getPositionTexColorShader();
+        shader.safeGetUniform("FxShimmer").set(0f);
+        shader.safeGetUniform("FxPulse").set(0f);
+        return shader;
     }
 
     public static boolean handles(com.newuniverse.nusmp.vfx.VfxShape shape) { return shape.name().startsWith("FX_"); }

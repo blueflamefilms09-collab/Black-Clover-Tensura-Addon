@@ -18,7 +18,7 @@ import java.util.Set;
  *       flavors. Every attribute that can be rolled for a soul (all but Anti-Magic, Kotodama, Curse and the devil-only Demon magics)
  *       is reachable, not just Fire, Water, Wind and Earth.</li>
  *   <li><b>Hybrids.</b> When two attributes from different flavors are nearly tied, the mage does not get two grimoires: the pair
- *       fuses. If the two flavors have a well-known blend (Fire and Water give Glass, Plant and Making give Cotton as for Charmy, Fire
+ *       fuses. If the two flavors have a well-known blend (Plant and Making give Cotton as for Charmy, Fire
  *       and Earth give Magma ...) the grimoire is that attribute's book, with the fused pair written on it; otherwise it is the main
  *       attribute's book with the other attribute fused in. Either way the grimoire gets a Signature Spell built from both parents
  *       (book.SignatureSpell).</li>
@@ -71,11 +71,10 @@ public final class MagicFlavors {
         f(MagicType.KEY, Flavor.SPACE, Flavor.MIND);                            f(MagicType.COMPASS, Flavor.SPACE, Flavor.MIND);
         f(MagicType.SWITCHING, Flavor.SPACE, Flavor.MIND);                      f(MagicType.PERMEATION, Flavor.SPACE, Flavor.SHADE);
         f(MagicType.TIME, Flavor.TIME);                                         f(MagicType.SEALING, Flavor.TIME, Flavor.SPACE);
-        f(MagicType.REINFORCEMENT, Flavor.BODY);                                f(MagicType.BEAST, Flavor.BODY, Flavor.GREEN);
+        f(MagicType.BEAST, Flavor.BODY, Flavor.GREEN);
         f(MagicType.BONE, Flavor.BODY, Flavor.SOUL);                            f(MagicType.BLOOD, Flavor.BODY, Flavor.SOUL);
-        f(MagicType.BODY, Flavor.BODY);                                         f(MagicType.HAIR, Flavor.BODY);
+        f(MagicType.BODY, Flavor.BODY);
         f(MagicType.NAIL, Flavor.BODY, Flavor.METAL);                           f(MagicType.SCALE, Flavor.BODY);
-        f(MagicType.SKIN, Flavor.BODY);                                         f(MagicType.TONGUE, Flavor.BODY);
         f(MagicType.SLASH, Flavor.BODY, Flavor.BRIGHT);                         f(MagicType.CHAIN, Flavor.METAL, Flavor.BODY);
         f(MagicType.CREATION, Flavor.MAKER);                                    f(MagicType.COPY, Flavor.MIND);
         f(MagicType.ILLUSION, Flavor.MIND, Flavor.BRIGHT);                      f(MagicType.DREAM, Flavor.MIND, Flavor.TIME);
@@ -110,6 +109,16 @@ public final class MagicFlavors {
         for (Flavor x : flavors(a)) for (Flavor y : flavors(b)) if (x == y) return true;
         return false;
     }
+
+    /**
+     * The owner's rule: a magic of fire and a magic of water never mix (Flame, Explosion, Magma and Ash against Water, Ice, Snow, Mist, Mercury ...). The main flavor decides, so Storm Magic, which only
+     * carries some rain, still mixes with fire. Server setting wizard.fireAndWaterNeverMix.
+     */
+    public static boolean neverMix(MagicType a, MagicType b) { return fire(a) && water(b) || water(a) && fire(b); }
+
+    private static boolean fire(MagicType m) { return main(m) == Flavor.HOT; }
+
+    private static boolean water(MagicType m) { return main(m) == Flavor.FLOW || main(m) == Flavor.COLD; }
 
     /** The attribute's main flavor. */
     public static Flavor main(MagicType m) { Flavor[] f = FLAVORS.get(m); return f == null || f.length == 0 ? null : f[0]; }
@@ -150,11 +159,9 @@ public final class MagicFlavors {
         blend(Flavor.STONE, Flavor.METAL, MagicType.IRON);
         blend(Flavor.STONE, Flavor.GEM, MagicType.CRYSTAL);
         blend(Flavor.STONE, Flavor.MAKER, MagicType.TRANSMUTATION);
-        blend(Flavor.STONE, Flavor.BODY, MagicType.REINFORCEMENT);
         blend(Flavor.METAL, Flavor.GEM, MagicType.CORUNDUM);
         blend(Flavor.METAL, Flavor.BODY, MagicType.SCALE);
         blend(Flavor.METAL, Flavor.MAKER, MagicType.CREATION);
-        blend(Flavor.BRIGHT, Flavor.SHADE, MagicType.ILLUSION);
         blend(Flavor.BRIGHT, Flavor.SPACE, MagicType.MIRROR);
         blend(Flavor.BRIGHT, Flavor.BODY, MagicType.SWORD);
         blend(Flavor.SHADE, Flavor.SPACE, MagicType.PERMEATION);

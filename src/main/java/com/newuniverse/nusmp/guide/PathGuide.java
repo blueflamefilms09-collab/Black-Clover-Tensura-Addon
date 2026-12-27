@@ -39,7 +39,7 @@ public final class PathGuide {
         return List.of(
                 "Quests: open FTB Quests (default key J). Arcs 1 to 13 follow the anime in order; each arc's boss is a quest, and a boss you killed ticks it by itself.",
                 "Ranks: your Magic Knight rank grows with stars from bosses and quests. Grand Magic Knight plus 100 net stars lets you /multiverse wizardking claim.",
-                "Wishes: gather the seven Dragon Balls for Shenron. A server can switch the rank wish off with the game rule nusmpDragonBallRankWish.",
+                "Wishes: gather the seven Dragon Balls for Shenron. A server can switch the rank wish off with the game rule animeMultiverseDragonBallRankWish.",
                 "Stuck? Ask Genos at the Hub, press F7 and read the Wiki (START HERE), or run /multiverse path again: it always names the next step.");
     }
 

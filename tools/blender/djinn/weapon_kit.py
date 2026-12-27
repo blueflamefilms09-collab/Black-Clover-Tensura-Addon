@@ -179,7 +179,7 @@ class Weapon(A.Kit):
 
     def done(self, did, out, grip, glow=("FFFFFF", .1, .7, 1.0), skin=512, bake=1024, weights=None):
         """Bakes the skin and writes djinn_weapon_<id>.txt, .png and _glow.png, exactly as long as the mesh it replaces."""
-        idn = "djinn_weapon_" + did; old = os.path.join(MESHES, "classic_relic", idn + ".txt"); old = old if os.path.exists(old) else os.path.join(MESHES, idn + ".txt")
+        idn = "djinn_weapon_" + did; old = os.path.join(MESHES.replace("src/main", "src/classic"), "classic_relic", idn + ".txt"); old = old if os.path.exists(old) else os.path.join(MESHES, idn + ".txt")
         place = next([float(c) for c in ln.split()[1:]] for ln in open(old) if ln.startswith("place "))
         mesh, atlas, _ = B.finish(idn, skin=skin, bake=bake, write=False, budget=99999, cage=.35, smooth=24, uv_weights=weights, glow=glow, glow_samples=1)
         lo, hi = mesh.bbox()                                                     # a new length: the same scale, laid in the middle of the item's cube again

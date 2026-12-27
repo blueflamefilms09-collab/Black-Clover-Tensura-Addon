@@ -33,6 +33,8 @@
     "sigil_plate": "COLOR_PURPLE",
     "riddle_stone": "COLOR_BLACK",
     "lockdown_barrier": "GOLD",
-    "weapon_rack": "WOOD"
+    "weapon_rack": "WOOD",
+    "frost_path": "ICE",
+    "frost_spikes": "ICE"
   }
 }

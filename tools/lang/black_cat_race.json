@@ -9,5 +9,6 @@
   "anime_multiverse.blackcat.need.wicked": "Wicked foes beaten alone: %s / %s",
   "anime_multiverse.blackcat.need.edge": "Edge-of-death survivals: %s / %s",
   "anime_multiverse.blackcat.need.closed": "This race is turned off on this server (%s / %s)",
-  "gamerule.nusmpBlackCatFastEvolve": "Black Cat: fast evolution (testing)"
+  "gamerule.animeMultiverseBlackCatFastEvolve": "Black Cat: fast evolution (testing)",
+  "subtitles.anime_multiverse.black_cat.awaken": "Black thunder roars"
 }

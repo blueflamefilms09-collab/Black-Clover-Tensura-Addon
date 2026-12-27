@@ -11,6 +11,7 @@ public final class LayeredOverlay {
 
     public static void draw(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (!RobloxMath.layered()) return;
+        if (com.newuniverse.nusmp.vfx.client.flow.FlowDraw.takes(inst)) return;      // flowing magic has no flat picture laid over it
         String fam = LayeredFamilies.family(inst.shape.name());
         if (fam == null) return;
         Vec3 from = inst.from(ctx), to = inst.to(ctx);

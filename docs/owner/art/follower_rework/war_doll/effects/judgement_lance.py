@@ -5,7 +5,9 @@ DURATION, MOMENTS = 44, (10, 22, 34)
 VIEWS = ((-36, 14, 5.4, (-.5, 1.45, 1.5)), (-56, 14, 17, (0, 1.6, 8.0)), (-50, 12, 7, (0, 1.2, 13.8))); BACK = (-155, 22, 12, (0, 1.4, 6.5))
 Y, REACH, HALF, SIDE = 1.5, 16., .7, -1.15                  # the skill: 16 long, 1.4 wide; SIDE = where the lance gathers, clear of her face and chest
 def HIDE(t): return ("halo",) if 1 < t < 31 else ()          # the worn halo is the ring in front of her; it is back on her head in the break
-def pose(t): k = ease(t / 8); return {"arm_l": [40 * k, 10, 0], "arm_r": [26 + 40 * k, 10 * k, -8]}
+def pose(t):
+    """the halberd stands upright while the lance gathers and dips after it, level with its way (wrist = shaft angle off the arm), then stands up again"""
+    k = ease(t / 8); aim = ease((t - 10) / 4) * (1 - ease((t - 26) / 9)); a = 26 + 40 * k; return {"arm_l": [40 * k, 10, 0], "arm_r": [a, 10 * k, -8 + 14 * aim], "wrist": a + 4 + 64 * aim}
 
 def effect(m, t):
     lock, fire, end = ease(t / 10), ease((t - 12) / 14), ease((t - 30) / 13); x = SIDE * (1 - ease((t - 12) / 5))

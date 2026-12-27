@@ -983,7 +983,7 @@
       }
     },
     {
-      "weight": 20,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "anime_multiverse:mega/puzzle/crystal_geode_resonance_hall",
@@ -992,7 +992,7 @@
       }
     },
     {
-      "weight": 20,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "anime_multiverse:mega/puzzle/cursed_archive_card_catalogue",
@@ -1001,7 +1001,7 @@
       }
     },
     {
-      "weight": 20,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "anime_multiverse:mega/puzzle/drowned_crypt_tide_gate",
@@ -1010,7 +1010,7 @@
       }
     },
     {
-      "weight": 20,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "anime_multiverse:mega/puzzle/feywild_grove_fairy_ring",
@@ -1019,7 +1019,7 @@
       }
     },
     {
-      "weight": 11,
+      "weight": 25,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "anime_multiverse:mega/puzzle/gallery_a",
@@ -1028,7 +1028,7 @@
       }
     },
     {
-      "weight": 11,
+      "weight": 25,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "anime_multiverse:mega/puzzle/gallery_b",
@@ -1037,7 +1037,7 @@
       }
     },
     {
-      "weight": 20,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "anime_multiverse:mega/puzzle/holy_church_confessional",
@@ -1046,7 +1046,7 @@
       }
     },
     {
-      "weight": 20,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "anime_multiverse:mega/puzzle/infernal_foundry_contract_hall",
@@ -1055,7 +1055,7 @@
       }
     },
     {
-      "weight": 9,
+      "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "anime_multiverse:mega/puzzle/sigil_hall_a",
@@ -1064,7 +1064,7 @@
       }
     },
     {
-      "weight": 9,
+      "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "anime_multiverse:mega/puzzle/sigil_hall_b",
@@ -1073,7 +1073,7 @@
       }
     },
     {
-      "weight": 20,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "anime_multiverse:mega/puzzle/sunken_temple_tidal_gate",

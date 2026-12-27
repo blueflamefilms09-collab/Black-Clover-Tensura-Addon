@@ -27,7 +27,7 @@ public final class OrderBoot {
     public static synchronized void init(net.neoforged.bus.api.IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, OrderConfig.SPEC, "nusmp/nusmp-neworder-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, OrderConfig.SPEC, "anime_multiverse/neworder-server.toml");
         modBus.addListener(OrderNet::registerPayloads);
         OrderSelfTests.register();
         NeoForge.EVENT_BUS.addListener(NewOrderRuntime::onTick);
