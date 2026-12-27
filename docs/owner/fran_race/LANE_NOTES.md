@@ -163,3 +163,6 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Cost, worst case:** 434 faces for each of the first three pounces in a frame, 294 for the next five, 244 for the rest, for 14 ticks (planned 1,800 vertices, 900 past 32 blocks); one packet for each foe it jumps to, as before (at most 3, never more than 8). No new server work, no block looks.
 - **Admin:** nothing new needed: `/blackcat race <player> <rank>`, `/skilltest` for the waits.
 - **Not done:** it has no sound of its own; two real players untested.
+
+### Blackbolt Step, after the first real-game recording
+- **FIXED (your own view only):** the preview was drawn with a 44 degree view and the game's is about 90 to 100, so the three slashes came out at about a fifth of the approved size. They now stand nearer (1.5 blocks at most) and fill about a third of the view, as in the film. Gone from your own view: two columns of dark smoke and the ground ring, which only smeared the lower edge. Others still see the ring. Fewer faces than before, nothing else changed.

@@ -152,9 +152,10 @@ final class ThunderStep {
         float flash = 1 - clamp(q / 4), glare = own ? 0.35f : 1, y = rise;
         m.light(0, y + 0.8f, far, 1.6f * glare, VIOLET, flash * glare);
         float open = clamp(q / 8);
-        if (open < 1) m.wave(0, y + 0.08f, far, 0, 1, 0, 2.6f, open, alpha(LILAC, own ? 0.6f : 1));
+        if (open < 1 && !own) m.wave(0, y + 0.08f, far, 0, 1, 0, 2.6f, open, LILAC);
         float to = clamp(q / 1.8f), from = clamp((q - 4) / 6), stay = 1 - smooth((q - 6) / 6);
-        if (own) claws(m, 0.078f * room, y + EYE + room * (sin(tilt) - 0.085f * cos(tilt)), far + room * (cos(tilt) + 0.085f * sin(tilt)), 0.30f * room, 1, to, from, stay, tilt);
+        float near = Math.min(room, 1.5f);                          // your own: a third of a 70 degree view, in front of the foe
+        if (own) claws(m, 0.16f * near, y + EYE + near * (sin(tilt) - 0.17f * cos(tilt)), far + near * (cos(tilt) + 0.17f * sin(tilt)), 0.60f * near, 1, to, from, stay, tilt);
         else claws(m, 0, y + 1.15f, far + Math.min(1.25f, room), 1.55f, 1, to, from, stay, 0);
         if (landed) slide(m, q, y);
         if (!own) shed(m, q, y);
@@ -185,7 +186,5 @@ final class ThunderStep {
             for (int k = 0; k < 10; k++) { X[k] = cos(a) * r; float up = sin(a) * r * 0.75f, fore = z - far + 6.5f * k / 9f; Y[k] = rise + EYE + up * cos(tilt) + fore * sin(tilt); Z[k] = far + fore * cos(tilt) - up * sin(tilt); }
             crook(10, 0.07f, 95 + i * 3, t, false); bolt(m, 10, 0.042f, 0, 1.01f, on, t, i % 3 == 0 ? HOT : i % 3 == 1 ? LILAC : VIOLET);
         }
-        float dark = MagicMesh.span(t, 0, 1, 2, 5);
-        for (int s = -1; s <= 1; s += 2) if (dark > 0) for (int k = 0; k < 3; k++) m.sprite(CLOUD, false, s * (1.5f + 0.2f * k), rise + 1.2f + 0.6f * k, far + 1.4f, 0.8f, k + t * 0.2f, alpha(NIGHT, 0.55f * dark));
     }
 }
