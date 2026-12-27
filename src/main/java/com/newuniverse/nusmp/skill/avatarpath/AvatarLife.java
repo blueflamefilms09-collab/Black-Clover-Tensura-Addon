@@ -1292,7 +1292,7 @@ final class AvatarLife {
                     || s.is(ItemTags.LOGS) && AvatarKit.count(c, Items.COAL) + AvatarKit.count(c, Items.CHARCOAL) + AvatarKit.count(c, Items.TORCH) < 4 && s.getCount() > 8 && !book.fired(s).isEmpty());
             if (slot < 0) { j.phase = 1; j.wait = 0; return true; }
             j.doing = c.inventory.getItem(slot).has(DataComponents.FOOD) ? "cooking" : "smelting";
-            if (++j.wait < 6) { if (j.wait % 2 == 0) level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, fire.getX() + 0.5, fire.getY() + 1, fire.getZ() + 0.5, 2, 0.2, 0.1, 0.2, 0); return true; }
+            if (++j.wait < 6) { if (j.wait % 2 == 0) com.newuniverse.nusmp.particle.fx.Fx.spray(level, com.newuniverse.nusmp.particle.fx.FxThemes.WORLD, com.newuniverse.nusmp.particle.fx.FxOld.SMOKE, fire.getX() + 0.5, fire.getY() + 1, fire.getZ() + 0.5, 2, 0.2, 0.1, 0.2, 0); return true; }
             j.wait = 0;
             ItemStack s = c.inventory.getItem(slot), out = book.fired(s);
             int n = Math.min(8, s.is(ItemTags.LOGS) ? 4 : s.getCount());
