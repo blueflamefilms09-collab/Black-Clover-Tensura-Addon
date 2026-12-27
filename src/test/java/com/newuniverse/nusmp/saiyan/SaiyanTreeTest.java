@@ -34,6 +34,12 @@ class SaiyanTreeTest {
         for (SaiyanTree.Deed d : SaiyanTree.Deed.values()) assertTrue(lang.contains("\"" + d.lang() + "\""), d.name());
     }
     @Test
+    void oldStagesLandOnTreeSteps() {
+        for (int stage = SaiyanRaceRules.PRIMAL; stage <= SaiyanRaceRules.AUTONOMOUS; stage++) assertTrue(SaiyanTree.of(SaiyanTree.carried(stage)) != null, "stage " + stage);
+        assertTrue(SaiyanTree.carried(SaiyanRaceRules.SAIYAN) == null && SaiyanTree.carried(SaiyanRaceRules.NONE) == null);
+    }
+
+    @Test
     void formsFollowTheBranch() {
         var ids = SaiyanForms.ALL.stream().map(SaiyanForms.Form::id).collect(java.util.stream.Collectors.toSet());
         for (var n : SaiyanTree.ALL) assertTrue(ids.containsAll(SaiyanTree.forms(n.id())), n.id());

@@ -83,6 +83,11 @@ public final class SaiyanRaceSelfTests {
             if (SaiyanRaceLink.holdsRace(p) || SaiyanStore.isSaiyan(p)) return Result.fail("Tensura setting Human left the Saiyan flag on");
             RaceAPI.getRaceFrom(p).setRace(SaiyanRaces.id(), false);
             if (!SaiyanRaceLink.holdsRace(p) || !SaiyanStore.isSaiyan(p)) return Result.fail("Tensura setting the Saiyan race did not set the flag");
+            if (SaiyanTreeConfig.enabled() && SaiyanTreeConfig.get().carryOldStages) {          // an old world's Divine Saiyan logs in
+                SaiyanStore.of(p).raceStage = SaiyanRaceRules.DIVINE;
+                SaiyanRaceLink.onLogin(p);
+                if (!SaiyanRaces.id("divine_saiyan").equals(SaiyanRaceLink.current(p)) || SaiyanStore.of(p).raceStage != SaiyanRaceRules.SAIYAN) return Result.fail("the old Divine stage was not carried to the tree");
+            }
             SaiyanManager.setSaiyan(p, false);
             if (SaiyanRaceLink.holdsRace(p) || SaiyanStore.isSaiyan(p)) return Result.fail("the flag off left the Saiyan race on");
             return Result.ok("flag on sets the race, Tensura setting Human clears the flag, Tensura setting the Saiyan race sets it, flag off takes the race away");

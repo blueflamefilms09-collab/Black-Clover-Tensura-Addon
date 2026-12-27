@@ -146,3 +146,7 @@ Cost: inside the existing look budgets. Not seen in a game.
 
 ## Paused (2026-12-27)
 Done: tree, three ways in, race skills and icons, forms by step, the five new forms. Half done: the five forms' unit run was stopped before it finished (nothing uncommitted). Next: run the full tests and check the smoke run of a7907c90a, then skills you press, old stages, branch change.
+
+## Slice 3f: old stages carried over
+CHANGED: at login a base Saiyan with an old stage moves to its step (Primal -> Super Saiyan Blood, Divine -> Divine Saiyan, Autonomous -> Ultra Instinct), once. On the tree the old stages stop rising and add no buffs; the Divine branch keeps god ki. Unlocked forms stay. `carryOldStages = false` restores the old stages. Admin: `/saiyan stage`, then log in again.
+Cost: one check per login. Not seen in a game.

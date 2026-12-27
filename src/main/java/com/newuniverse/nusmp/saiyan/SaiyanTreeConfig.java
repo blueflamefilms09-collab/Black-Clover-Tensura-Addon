@@ -21,6 +21,9 @@ public class SaiyanTreeConfig extends ManasConfig {
     @Comment("true = the step in the tree opens forms (at once, God, Blue and Ultra Instinct without the Son Goku Ultimate) and other branches stay locked. false = every form is earned the old way.")
     public boolean formsByBranch = true;
 
+    @Comment("true = a player with an old race stage (Primal, Divine, Autonomous Martial God) moves to the matching tree step at login, and the old stages stop adding buffs. false = old stages as before.")
+    public boolean carryOldStages = true;
+
     public Stats saiyan = new Stats(0);
     public Stats elite_saiyan = new Stats(1);
     public Stats super_saiyan_blood = new Stats(2);

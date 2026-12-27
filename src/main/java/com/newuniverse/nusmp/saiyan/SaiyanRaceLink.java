@@ -74,6 +74,37 @@ final class SaiyanRaceLink {
     static void onLogin(ServerPlayer p) {
         if (!enabled()) return;
         apply(p, SaiyanRaceRules.atLogin(true, SaiyanStore.isSaiyan(p), holdsRace(p)));
+        carryStage(p);
+    }
+
+    /** True while the tree replaces the old stages for this player: they stop rising and add no buffs. */
+    static boolean treeOwnsStages(Player p) { return enabled() && SaiyanTreeConfig.enabled() && SaiyanTreeConfig.get().carryOldStages && holdsRace(p); }
+
+    /** Old worlds: a base Saiyan with an old stage moves to its tree step, once (the stage is set back to Saiyan). Unlocked forms are not touched. */
+    private static void carryStage(ServerPlayer p) {
+        if (!treeOwnsStages(p) || !SaiyanRaces.id().equals(current(p))) return;
+        SaiyanState s = SaiyanStore.peek(p);
+        String step = s == null ? null : SaiyanTree.carried(s.raceStage);
+        if (step == null) return;
+        boolean was = linking;
+        linking = true;
+        try {
+            if (!RaceAPI.getRaceFrom(p).setRace(SaiyanRaces.id(step), false)) return;          // left as it was, tried again next login
+            s.raceStage = SaiyanRaceRules.SAIYAN;
+            SaiyanManager.markDirty(p);
+            com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "saiyan.step", step);
+        } catch (RuntimeException | LinkageError e) {
+            LOG.warn("Saiyan race link: the old stage of {} was not carried over ({})", p.getGameProfile().getName(), e.toString());
+        } finally {
+            linking = was;
+        }
+    }
+
+    /** True for a tree step with god ki of its own (the Divine branch), as the old Divine stage had. */
+    static boolean godBlood(Player p) {
+        if (!enabled()) return false;
+        ResourceLocation race = current(p);
+        return saiyan(race) && SaiyanTree.forms(race.getPath()).contains("super_saiyan_god");
     }
 
     /** ManasCore's {@code RaceEvents.SET_RACE}: fired BEFORE the race changes ({@code old} may be null). Never cancels. */

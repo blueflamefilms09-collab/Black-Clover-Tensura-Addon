@@ -109,5 +109,15 @@ public final class SaiyanTree {
         return branch.contains(form) || (branch.isEmpty() || goku) && meets;
     }
 
+    /** The tree step an old race stage turns into (old worlds); null when it stays where it is. */
+    public static String carried(int oldStage) {
+        return switch (oldStage) {
+            case SaiyanRaceRules.PRIMAL -> "super_saiyan_blood";
+            case SaiyanRaceRules.DIVINE -> "divine_saiyan";
+            case SaiyanRaceRules.AUTONOMOUS -> "ultra_instinct_saiyan";
+            default -> null;
+        };
+    }
+
     public static List<Node> next(String id) { return ALL.stream().filter(n -> n.parent().equals(id)).toList(); }
 }

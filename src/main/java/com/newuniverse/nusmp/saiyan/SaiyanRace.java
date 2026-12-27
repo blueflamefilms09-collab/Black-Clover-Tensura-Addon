@@ -18,6 +18,7 @@ final class SaiyanRace {
         SaiyanState s = SaiyanStore.peek(sp);
         if (s == null || !s.saiyan) return false;
         if (SaiyanPhaseConfig.realRace() && s.raceStage >= SaiyanRaceRules.DIVINE) return true;
+        if (SaiyanRaceLink.godBlood(sp)) return true;
         SaiyanManager.Run r = SaiyanManager.peekRun(sp);
         SaiyanForms.Form f = r == null ? null : SaiyanFormEngine.active(r);
         return f != null && (f.branch() == SaiyanForms.Branch.GOD || f == SaiyanForms.ULTRA_EGO);
@@ -31,7 +32,7 @@ final class SaiyanRace {
     /** Once a second: the stage can only rise, and its small buff is put on (or taken off again when the race is switched off). */
     static void second(ServerPlayer p, SaiyanState s, SaiyanManager.Run r) {
         SaiyanTechniques4.State t = r.tech4;
-        if (!SaiyanPhaseConfig.realRace()) {
+        if (!SaiyanPhaseConfig.realRace() || SaiyanRaceLink.treeOwnsStages(p)) {
             if (t.raceApplied != 0) {
                 SaiyanAttributes.applyRace(p, SaiyanRaceRules.bonus(SaiyanRaceRules.NONE, 0.0));
                 t.raceApplied = 0;
