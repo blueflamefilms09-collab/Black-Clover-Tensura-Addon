@@ -211,8 +211,8 @@ final class DjinnMagic {
         Vec3 c = r.centre;
         double R = x.radius(), prog = Math.min(1.0, age / (double) DjinnPhaseRules.EXTREME_CHARGE);
         DjinnFx.ring(l, c, R, d.color(), (int) (R * 5), 0.12);
-        DjinnFx.ring(l, c, Math.max(1.0, R * prog), d.glow(), (int) (R * 4 * Math.max(0.3, prog)), 0.22);
         boolean acts = DjinnLook.actsItself(d, r.dark);                       // the client draws the spell itself; the marks and the reach stay
+        if (!acts) DjinnFx.ring(l, c, Math.max(1.0, R * prog), d.glow(), (int) (R * 4 * Math.max(0.3, prog)), 0.22);
         if (!acts && (age == 0 || age == 32)) Fx.ring(l, c, R * 0.6, d.glow());
         if (!acts && age == 0) DjinnFx.mesh(l, d, DjinnLook.Moment.ZONE, c, null, R);                                                              // 3.75.0: the element's field under the spell while it charges
         switch (x.shape()) {
