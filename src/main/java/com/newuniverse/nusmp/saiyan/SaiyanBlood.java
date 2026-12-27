@@ -54,6 +54,7 @@ public final class SaiyanBlood {
         try {
             ManasRace saiyan = SaiyanRaces.SAIYAN.get();
             if (!list.contains(saiyan)) list.add(saiyan);
+            if (SaiyanTreeConfig.enabled() && !list.contains(SaiyanRaces.get("half_saiyan"))) list.add(SaiyanRaces.get("half_saiyan"));
         } catch (RuntimeException | LinkageError e) {
             LOG.warn("Saiyan blood: could not add the Saiyan to the Human's evolutions ({})", e.toString());
         }

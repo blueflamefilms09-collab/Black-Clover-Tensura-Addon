@@ -12,23 +12,43 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Why: the Saiyan as a real Tensura race, so it is in Tensura's race registry, shows in Tensura's race menu (the reincarnation screen reads {@code DefaultRace.getDefaultConfig()} for its stat box) and is saved as the
- * player's race. It is the smallest one: Tensura's own {@link DefaultRace} template (like {@code HumanRace}); a Saiyan's stages are the mod's own {@link SaiyanRaceRules}, earned by deeds; the Saiyan is reached from the Human by the Saiyan-blooded evolution ({@link SaiyanBlood}) and carries one intrinsic skill, the Saiyan Prodigy. The stat numbers are {@link SaiyanRaceRules}' (the stage 1 buff and the aura/magicule ranges); Tensura's own races read theirs from
- * a ManasCore config file, this one is fixed in code so there is no new Tensura config file. Registered by {@link SaiyanRaces}; linked to the Saiyan flag by {@link SaiyanRaceLink}.
- * Cost: nothing per tick; Tensura calls it only when a race is set, read or shown.
+ * Why: one class for every step of {@link SaiyanTree}, on Tensura's own {@link DefaultRace}, so each step shows in Tensura's evolution screen with its own stats, next evolutions and requirements.
+ * The last steps do not set Tensura's Awakening evolution (Tensura would evolve at once and skip the EP need); the Awakening is one of the listed requirements instead. Cost: nothing per tick.
  */
 public class SaiyanTensuraRace extends DefaultRace {
-    private static final RaceConfig.Default CONFIG = new Stats();
+    private final String node;
 
-    public SaiyanTensuraRace() {
-        super(ManasRace.Difficulty.INTERMEDIATE);
-        applyDefaultAttributeModifiers();          // as HumanRace's no-argument constructor does: the config's flat modifiers become the race's attribute modifiers
+    public SaiyanTensuraRace(String node) {
+        super(SaiyanTree.of(node).tier() >= 3 ? ManasRace.Difficulty.HARD : ManasRace.Difficulty.INTERMEDIATE);
+        this.node = node;
+        applyDefaultAttributeModifiers();
     }
 
-    public RaceConfig.Default getDefaultConfig() { return CONFIG; }
+    private SaiyanTree.Node node() { return SaiyanTree.of(node); }
+
+    public RaceConfig.Default getDefaultConfig() {
+        // the field is still null while the super constructor runs
+        return SaiyanTreeConfig.get().stats(SaiyanTree.of(node == null ? "saiyan" : node));
+    }
+
+    private List<ManasRace> next() {
+        return SaiyanTreeConfig.enabled() ? SaiyanTree.next(node).stream().map(n -> SaiyanRaces.get(n.id())).toList() : List.of();
+    }
+
+    @Override
+    public List<ManasRace> getNextEvolutions(ManasRaceInstance instance, LivingEntity entity) { return next(); }
+
+    @Override
+    public ManasRace getDefaultEvolution(ManasRaceInstance instance, LivingEntity entity) { return next().isEmpty() ? null : next().get(0); }
+
+    @Override
+    public List<ManasRace> getPreviousEvolutions(ManasRaceInstance instance, LivingEntity entity) {
+        SaiyanTree.Node p = SaiyanTree.of(node().parent());
+        return p == null ? List.of() : List.of(SaiyanRaces.get(p.id()));
+    }
 
     /**
-     * The Saiyan Prodigy is the Saiyan's intrinsic skill (docs/saiyan_prodigy.md): Tensura learns it when the race is set, by the evolution or by the race menu. Empty while the hub is off
+     * The Saiyan Prodigy is every Saiyan's intrinsic skill (docs/saiyan_prodigy.md): Tensura learns it when the race is set. Empty while the hub is off
      * ({@code prodigy.prodigyHub}), so the old behaviour (no intrinsic skills) is the fallback.
      */
     @Override
@@ -37,23 +57,9 @@ public class SaiyanTensuraRace extends DefaultRace {
         return List.of(com.newuniverse.nusmp.skill.ProdigySkills.PRODIGY.get());
     }
 
-    /** What a Human must do to evolve into the Saiyan-blooded (the weights add up to 100; see {@link SaiyanBlood}). Asked by Tensura on the TARGET race of the evolution. */
+    /** What the step asks for (Tensura asks the TARGET race of the evolution). */
     @Override
-    public Map<EvolutionRequirement, Float> getEvolutionRequirements(ManasRaceInstance instance, LivingEntity entity) { return SaiyanBlood.requirements(); }
-
-    /** The race's numbers (no @Override on the getters: only the names of Tensura 2.0.1.0's RaceConfig.Default matter, a missing one is a compile error that names it). */
-    private static final class Stats extends RaceConfig.Default {
-        public double getMinAura() { return SaiyanRaceRules.RACE_MIN_AURA; }
-        public double getMaxAura() { return SaiyanRaceRules.RACE_MAX_AURA; }
-        public double getMinMagicule() { return SaiyanRaceRules.RACE_MIN_MAGICULE; }
-        public double getMaxMagicule() { return SaiyanRaceRules.RACE_MAX_MAGICULE; }
-        public double getSize() { return 0.0; }
-        public double getMaxHealth() { return SaiyanRaceRules.raceHealth(); }
-        public double getMaxSpiritualHealth() { return 0.0; }
-        public double getAttack() { return SaiyanRaceRules.raceAttack(); }
-        public double getAttackSpeed() { return 0.0; }
-        public double getKnockbackResistance() { return SaiyanRaceRules.raceKnockback(); }
-        public double getMovementSpeed() { return SaiyanRaceRules.raceMovement(); }
-        public double getSwimSpeed() { return 0.0; }
+    public Map<EvolutionRequirement, Float> getEvolutionRequirements(ManasRaceInstance instance, LivingEntity entity) {
+        return node.equals("saiyan") ? SaiyanBlood.requirements() : SaiyanDeeds.requirements(node());
     }
 }

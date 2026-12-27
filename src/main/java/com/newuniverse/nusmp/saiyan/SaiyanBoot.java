@@ -20,6 +20,8 @@ public final class SaiyanBoot {
         if (done) return;
         done = true;
         SaiyanStore.ATTACHMENTS.register(modBus);
+        io.github.manasmods.manascore.config.ConfigRegistry.registerConfig(new SaiyanTreeConfig());          // before the race registry fills: the races read their stats from it
+        SaiyanDeeds.register(NeoForge.EVENT_BUS);
         SaiyanRaces.RACES.register(modBus);             // the real Tensura race anime_multiverse:saiyan (always registered; used only with phase.race.tensuraRace)
         io.github.manasmods.manascore.race.api.RaceEvents.SET_RACE.register(SaiyanRaceLink::onSetRace);          // a race set through Tensura's own menu / commands sets the flag
         container.registerConfig(ModConfig.Type.SERVER, SaiyanConfig.SPEC, "anime_multiverse/saiyan-server.toml");

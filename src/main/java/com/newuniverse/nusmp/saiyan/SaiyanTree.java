@@ -1,0 +1,68 @@
+package com.newuniverse.nusmp.saiyan;
+
+import java.util.List;
+
+/**
+ * The Saiyan race tree the owner approved (docs/owner/handoff/dragonball_race_tree.md). Pure: no game type, unit-tested. Every node is a real Tensura race with id {@code anime_multiverse:<id>};
+ * {@code saiyan} is the race that existed before. Deeds are counters in the CURRENT race's tag (each step starts from 0), counted by {@link SaiyanDeeds}.
+ */
+public final class SaiyanTree {
+    private SaiyanTree() {}
+
+    /** A deed: the counter (or check) that fills it and how many are asked. */
+    public enum Deed {
+        STRONG("nusmp_sy_strong", "Strong foes beaten: %s / %s"),
+        RAGE("nusmp_sy_rage", "Rage (a companion falls, or you nearly die): %s / %s"),
+        SSJ3("nusmp_sy_ssj3", "Super Saiyan 3 mastered: %s / %s"),
+        LONG("nusmp_sy_long", "Long fights won against strong foes: %s / %s"),
+        RITUAL("nusmp_sy_near", "The God ritual, or edge-of-death survivals: %s / %s"),
+        CLEAN("nusmp_sy_clean", "Strong foes beaten without being touched: %s / %s"),
+        EGO("nusmp_sy_ego", "Strong foes beaten while badly hurt: %s / %s"),
+        FRIEND("nusmp_sy_friend", "Friends protected: %s / %s"),
+        NEAR("nusmp_sy_near", "Edge-of-death survivals: %s / %s");
+
+        public final String tag, text;
+
+        Deed(String tag, String text) { this.tag = tag; this.text = text; }
+
+        public String lang() { return "anime_multiverse.saiyan.need." + name().toLowerCase(java.util.Locale.ROOT); }
+    }
+
+    /** One step. {@code parent} is "" for the Saiyan and "human" for the Half-Saiyan's way in; {@code awaken} = True Hero or True Demon Lord. */
+    public record Node(String id, String name, String parent, double health, double attack, double aura, double ep, boolean awaken, Deed deed, int need) {
+        public int tier() { return ep >= 2_000_000 ? 5 : ep >= 300_000 ? 4 : ep >= 200_000 ? 3 : ep >= 60_000 ? 2 : 1; }
+    }
+
+    private static Node n(String id, String name, String parent, double hp, double atk, double aura, double ep, boolean awaken, Deed deed, int need) {
+        return new Node(id, name, parent, hp, atk, aura, ep, awaken, deed, need);
+    }
+
+    /** A new node is appended at the END only (the config and the races follow this order). The Saiyan's EP and deeds are SaiyanBlood's. */
+    public static final List<Node> ALL = List.of(
+            n("saiyan", "Saiyan", "", 60, 1.5, 1_300, 20_000, false, null, 0),
+            n("elite_saiyan", "Elite Saiyan", "saiyan", 150, 3, 40_000, 60_000, false, Deed.STRONG, 5),
+            n("super_saiyan_blood", "Super Saiyan Blood", "elite_saiyan", 360, 4, 150_000, 200_000, false, Deed.RAGE, 3),
+            n("primal_saiyan", "Primal Saiyan", "super_saiyan_blood", 700, 5.5, 450_000, 450_000, false, Deed.SSJ3, 1),
+            n("legendary_saiyan", "Legendary Saiyan", "super_saiyan_blood", 750, 6, 450_000, 450_000, false, Deed.LONG, 3),
+            n("divine_saiyan", "Divine Saiyan", "super_saiyan_blood", 700, 5.5, 450_000, 450_000, false, Deed.RITUAL, 6),
+            n("primal_king", "Primal King", "primal_saiyan", 1300, 8, 1_200_000, 2_000_000, true, null, 0),
+            n("true_legendary", "True Legendary", "legendary_saiyan", 1400, 8, 1_200_000, 2_000_000, true, null, 0),
+            n("ultra_instinct_saiyan", "Ultra Instinct", "divine_saiyan", 1200, 8, 1_200_000, 2_000_000, true, Deed.CLEAN, 3),
+            n("ultra_ego_saiyan", "Ultra Ego", "divine_saiyan", 1300, 8.5, 1_200_000, 2_000_000, true, Deed.EGO, 1),
+            n("half_saiyan", "Half-Saiyan", "human", 50, 1, 1_200, 20_000, false, Deed.FRIEND, 3),
+            n("hidden_potential_saiyan", "Hidden Potential", "half_saiyan", 400, 4.5, 250_000, 300_000, false, Deed.NEAR, 3),
+            n("beast_saiyan", "Beast", "hidden_potential_saiyan", 1200, 9, 1_200_000, 2_000_000, true, Deed.RAGE, 3));
+
+    /** The node of this id, or null. */
+    public static Node of(String id) {
+        for (Node n : ALL) if (n.id().equals(id)) return n;
+        return null;
+    }
+
+    /** True for a full race id ({@code anime_multiverse:...}) of the tree. */
+    public static boolean isSaiyanRace(String raceId) {
+        return raceId != null && raceId.startsWith("anime_multiverse:") && of(raceId.substring("anime_multiverse:".length())) != null;
+    }
+
+    public static List<Node> next(String id) { return ALL.stream().filter(n -> n.parent().equals(id)).toList(); }
+}

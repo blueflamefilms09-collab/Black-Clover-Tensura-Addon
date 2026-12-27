@@ -43,14 +43,20 @@ public final class SaiyanRaceSelfTests {
         if (race == null) return Result.fail("anime_multiverse:saiyan is not in ManasCore's race registry");
         if (!(race instanceof DefaultRace d)) return Result.fail("the Saiyan race is not a Tensura DefaultRace");
         RaceConfig.Default c = d.getDefaultConfig();
-        if (!near(c.getMaxHealth(), SaiyanRaceRules.raceHealth()) || !near(c.getAttack(), SaiyanRaceRules.raceAttack()) || !near(c.getMovementSpeed(), SaiyanRaceRules.raceMovement())
-                || !near(c.getKnockbackResistance(), SaiyanRaceRules.raceKnockback()) || !near(c.getMinAura(), SaiyanRaceRules.RACE_MIN_AURA) || !near(c.getMaxMagicule(), SaiyanRaceRules.RACE_MAX_MAGICULE))
-            return Result.fail("the race's numbers are not SaiyanRaceRules'");
-        if (!(c.getMinAura() < c.getMaxAura()) || !(c.getMinMagicule() < c.getMaxMagicule())) return Result.fail("an aura or magicule range is empty");
+        if (!near(c.getMaxHealth(), SaiyanTreeConfig.get().saiyan.maxHealth) || !near(c.getAttack(), SaiyanTreeConfig.get().saiyan.attack))
+            return Result.fail("the race's numbers are not the config's");
         ManasRaceInstance inst = race.createDefaultInstance();
         if (!SaiyanRaces.id().equals(inst.getRaceId())) return Result.fail("the instance names another race");
         ManasRaceInstance back = ManasRaceInstance.fromNBT(inst.toNBT());
         if (!SaiyanRaces.id().equals(back.getRaceId())) return Result.fail("the race did not survive a save and a load");
+        for (SaiyanTree.Node n : SaiyanTree.ALL) {
+            ManasRace r = RaceAPI.getRaceRegistry().get(SaiyanRaces.id(n.id()));
+            if (!(r instanceof SaiyanTensuraRace step)) return Result.fail("the step " + n.id() + " is not registered");
+            var next = step.getNextEvolutions(step.createDefaultInstance(), null);
+            if (next.size() != (SaiyanTreeConfig.enabled() ? SaiyanTree.next(n.id()).size() : 0)) return Result.fail("wrong next evolutions for " + n.id());
+            if (!(step.getDefaultConfig().getMaxHealth() > 0) || !(step.getDefaultConfig().getAttack() > 0)) return Result.fail("no stats for " + n.id() + " (saiyan_races config)");
+            if (!n.id().equals("saiyan") && step.getEvolutionRequirements(step.createDefaultInstance(), null).values().stream().mapToDouble(Float::doubleValue).sum() != 100.0) return Result.fail("the needs of " + n.id() + " do not add up to 100");
+        }
         String menu;
         SaiyanRaceLink.listInMenu();
         ReincarnationConfig cfg = ConfigRegistry.getConfig(ReincarnationConfig.class);

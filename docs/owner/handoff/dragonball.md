@@ -113,3 +113,10 @@ Far away auras get a light version, with a fixed limit on full auras per frame. 
 - Merged `claude/new-session-hn036o`. The dragonball screenshot stage is 1600. `[shot-dragonball]` is in `clientshot.yml`.
 - Saiyan is no longer in Tensura's starting-race list; configs that have it are cleaned at server start. Old way: server `phase.race.pickAtStart = true`. Existing Saiyans are not touched.
 - All unit tests passed. Server self-tests, screenshots and a real game were not run. Random race, race reset items and reincarnation were not checked.
+
+## Slice 3a: the race tree (approved by the owner; numbers in `SaiyanTree`, config `anime_multiverse/saiyan_races.toml`)
+NEW: 12 more Tensura races, deeds (`SaiyanDeeds`), Half-Saiyan from Human, admin `/saiyan tree set <player> <step>` and `/saiyan tree fill <player>`. REPLACED: the Saiyan race now has 60 health / +1.5 attack.
+Old behaviour: `tree = false` removes the further evolutions and the Half-Saiyan (the Saiyan's new numbers stay).
+Cost: nothing per tick; a few tag writes per kill or hit. No packets, no entities.
+The answers agreed: rare item and wish Humans only; branch change later by a wish; race branch unlocks God, Blue, Ultra Instinct; no Great Ape.
+TO DO: race skills; forms by branch; rare item and wish; old stages (Primal, Divine, Martial God) carried into the new steps (until then their old buffs still add on top); branch change; advancements (rule 24).

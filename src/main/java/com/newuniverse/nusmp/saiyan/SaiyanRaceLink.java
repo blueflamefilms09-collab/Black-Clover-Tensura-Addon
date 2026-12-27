@@ -53,7 +53,9 @@ final class SaiyanRaceLink {
     }
 
     /** True if the player's Tensura race is the Saiyan race. */
-    static boolean holdsRace(Player p) { return SaiyanRaces.id().equals(current(p)); }
+    static boolean holdsRace(Player p) { return saiyan(current(p)); }
+
+    private static boolean saiyan(ResourceLocation race) { return race != null && SaiyanTree.isSaiyanRace(race.toString()); }
 
     /** {@link SaiyanManager#setSaiyan} changed the flag: the race follows. */
     static void afterFlag(ServerPlayer p, boolean on) {
@@ -71,9 +73,9 @@ final class SaiyanRaceLink {
     static EventResult onSetRace(ManasRaceInstance old, LivingEntity entity, ManasRaceInstance now, boolean evolution, Changeable<Boolean> teleport, Changeable<MutableComponent> message) {
         if (linking || !(entity instanceof ServerPlayer p) || !enabled()) return EventResult.pass();
         try {
-            ResourceLocation id = SaiyanRaces.id();
-            apply(p, SaiyanRaceRules.onSetRace(true, SaiyanStore.isSaiyan(p), old != null && id.equals(old.getRaceId()), now != null && id.equals(now.getRaceId())));
-            if (evolution && now != null && id.equals(now.getRaceId())) SaiyanProdigyHub.onEvolved(p);          // the Saiyan-blooded evolution: the Ki awakens at once (prodigy.evolutionAwakens)
+            boolean was = old != null && saiyan(old.getRaceId()), is = now != null && saiyan(now.getRaceId());
+            apply(p, SaiyanRaceRules.onSetRace(true, SaiyanStore.isSaiyan(p), was, is));
+            if (evolution && is && !was) SaiyanProdigyHub.onEvolved(p);          // the Saiyan-blooded evolution: the Ki awakens at once (prodigy.evolutionAwakens)
         } catch (RuntimeException | LinkageError e) {
             LOG.warn("Saiyan race link: the race change of {} was not mirrored to the flag ({})", p.getGameProfile().getName(), e.toString());
         }
@@ -123,7 +125,7 @@ final class SaiyanRaceLink {
             String prev = data.getString(PREV);
             data.remove(PREV);
             ResourceLocation back = prev.isEmpty() ? null : ResourceLocation.tryParse(prev);
-            if (back == null || SaiyanRaces.id().equals(back)) back = HUMAN;
+            if (back == null || saiyan(back)) back = HUMAN;
             if (!RaceAPI.getRaceFrom(p).setRace(back, false)) RaceAPI.getRaceFrom(p).setRace(HUMAN, false);     // the old race is gone (a removed add-on): Human
         } catch (RuntimeException | LinkageError e) {
             LOG.warn("Saiyan race link: could not take the Saiyan race off {} ({})", p.getGameProfile().getName(), e.toString());

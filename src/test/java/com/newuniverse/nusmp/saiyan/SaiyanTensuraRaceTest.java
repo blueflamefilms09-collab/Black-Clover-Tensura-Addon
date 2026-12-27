@@ -98,7 +98,7 @@ class SaiyanTensuraRaceTest {
     @Test
     void theRaceIsRegisteredAlwaysAndLinkedBehindTwoServerSettingsThatAreOnByDefault() throws IOException {
         String races = read(DIR + "SaiyanRaces.java");
-        assertTrue(races.contains("DeferredRegister.create(RaceAPI.getRaceRegistryKey(), NUSMP.MODID)") && races.contains("RACES.register(\"saiyan\""), "registered in ManasCore's race registry like the skills are");
+        assertTrue(races.contains("DeferredRegister.create(RaceAPI.getRaceRegistryKey(), NUSMP.MODID)") && races.contains("register(n.id(), () -> new SaiyanTensuraRace(n.id()))"), "registered in ManasCore's race registry like the skills are");
         assertFalse(Pattern.compile("import io\\.github\\.manasmods\\.tensura").matcher(races).find(), "the holder names no Tensura class, so the constructor does not load Tensura's races early");
         String race = read(DIR + "SaiyanTensuraRace.java");
         assertTrue(race.contains("extends DefaultRace") && race.contains("applyDefaultAttributeModifiers()") && race.contains("getDefaultConfig()"));
