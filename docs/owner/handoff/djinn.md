@@ -8,10 +8,11 @@ Brief: `docs/owner/prompts/djinn_rework_prompt.md` (section 11 wins). Base: 7.44
   that is the main chat's step.
 - NEW: armour, arrival, dismissal, way of flying and 24 sounds of these four; grand magics of all six (Baal, Vinea too), drawn by `DjinnGrand`. REPLACED: their weapon meshes. KEPT: the old ones (`classic_relic`, `djinnLookClassic`).
 - Seen in a real game: all of it, pictures in `docs/previews/djinn_grand_magic_6.jpg`. Your own eyes: anything of your own grand magic within 5 blocks fades, so the field stays visible.
+- 2026-12-27, later: the owner found the grand magics worse in the game than in the films. Cause: the port drew smooth ribbons instead of the films' glowing blocks, and Baal and Vinea had lost their magic circle. REPLACED: all but Zagan's are drawn from blocks again (`DjinnSolid.block`, `link`, `seal`): Amon a block sun and block flames, Focalor seven tornadoes that become one (no more spirals), Zepar a giant gong struck by the titan's axe, Baal a cloud and block bolts, Vinea a block sea with two sea dragons. Film: `docs/previews/djinn_grand_magic_6.mp4` (`CLIENTSHOT_VIDEO=grand`).
 - Shared fix: themed particles that sink into the ground keep their light instead of turning black (`FxParticle`).
 - Worst case: 1,396 quads for one Djinn, tested on every tick of the grand magic. 1,481 tests passed (Djinn, relic, particle, fx, safety, source scans); the whole suite was not run.
 - NOT measured: frame rate on a graphics card. NOT tried: several players. Sounds checked for size and level only, not by ear.
-- PREVIEW ONLY: a third look for all 36 tiny Djinns (`tools/tiny_djinn/mini.py`, `docs/previews/tiny_djinn/v3/all36.png`). Waits for the owner's yes, then it is wired in `TinyDjinnAssets` with the old figures behind `djinnLookClassic`.
+- PREVIEW ONLY: a third look for all 36 tiny Djinns (`tools/tiny_djinn/mini.py`, `docs/previews/tiny_djinn/v3/all36.png`). Their hand-held weapons were redone on the owner's wish (`tools/tiny_djinn/arms.py`, `weapons_1.jpg`, `weapons_2.jpg`). Waits for the owner's yes, then it is wired in `TinyDjinnAssets` with the old figures behind `djinnLookClassic`.
   Looks of Baal, Zepar, Paimon, Dantalion's fan and Glasya-Labolas's ogre tribe come from search results that quote the English Magi wiki (its pages refuse automated reading); the Japanese search had no looks. For
   Furfur, Gusion, Alloces, Belial and the 17 custom ones no look was found: they follow the old legends of the name and `docs/owner/djinn_concepts_proposal.md`.
 
@@ -186,3 +187,11 @@ The owner said yes to "Film and previews". **Nothing here is in the mod or in a 
 - Previews of the four and the real-game films of Baal and Vinea go through all of them. `film.py` holds the times, `tiny.py` the little Djinn (the mod's own model and clips), each `act_<id>.py` its grand magic. The arm is bent so the shaft crosses the fist (`act_kit.grip`).
 - Owner likes the arrivals and the quality; Djinns with wings in the source keep them; not every Djinn has to fly (list offered in chat, not confirmed). Concept swaps for the 17 custom ones: `docs/owner/djinn_concepts_proposal.md`, waiting for a yes.
 - Weak: the grand magics of Baal and Vinea are the old effects (flat bubbles and sheets, small zigzag pictures, blank last seconds). The four grand magics are over the 600-quad rule as drawn here and need a light version in the game. No sounds yet.
+
+## 2026-12-27: grand magics, new weapons, new minis, first Blender armour
+- **Grand magics** (in the code, six Djinns): `DjinnSolid` draws painted 3D billows, foam, flames and ribbons from `textures/entity/djinn/magic.png` (`python -B tools/relics/djinn_magic_atlas.py`). Magic circles are the drawn ones again. Amon keeps the block sun (owner), his fire is drawn flame. Zepar rings a giant gong. Ceiling: 1,400 quads at any moment (`DjinnActTest`). Film: `docs/previews/djinn_grand_magic_6.mp4`.
+- **Weapons, PREVIEW ONLY** (waits for the owner's yes): `tools/weaponkit/djinn_all.py`, 36 recipes, at most 1,500 quads each. `docs/previews/djinn_weapons/{old,new}_all36.png`.
+- **Little summons with those weapons, PREVIEW ONLY**: `tools/tiny_djinn/`, at most 175 cubes. `docs/previews/tiny_djinn/v3/`.
+- **Player armour, PREVIEW ONLY, one sample (Baal)**: owner, 2026-12-27: "make the player versions in blender and of AAA souls like quality" (this goes before the blocky style note of rule 14 for these armours). `tools/blender/djinn/armour_kit.py` (plates, scales, horns, bake), `armour_baal.py` (recipe), `armour_look.py` (renders). 4,096 quads, one 1024 skin of 1.1 MB. `docs/previews/djinn_armour/baal_blender_sample.jpg`.
+- **Rule from the owner**: the 19 anime Djinns keep element and look of Magi; only the 17 custom ones may get new concepts, at the same tier.
+- **Size**: 36 armours at 1.1 MB are about 40 MB in the jar at a 1024 skin, about 10 MB at 512. The owner has to choose.

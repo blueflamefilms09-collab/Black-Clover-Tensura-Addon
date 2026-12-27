@@ -193,18 +193,8 @@ final class DjinnActBaal extends DjinnAct {
 
         float sigil = Math.max(clamp(c.full / 5f) * (1f - clamp((st - 24f) / 10f)), clamp(c.off / 4f) * (1f - clamp((c.off - 28f) / 5f)) * 0.8f);
         if (sigil > 0.02f) {                                                   // an eight-point star and two rings on the ground
-            float k = c.off < 0f ? 0.4f + 0.6f * back(clamp(c.full / 6f)) : 1f - 0.85f * clamp((c.off - 22f) / 8f), turn = c.now * 3f * RAD;
-            for (int glow = 0; glow < 2; glow++) {
-                boolean g = glow == 1;
-                int rgb = g ? BLUE : PALE;
-                float w = g ? 0.7f : 0.28f;
-                x.ring(g, rgb, sigil, 23.4f, 17f * k, w, 24, turn);
-                x.ring(g, rgb, sigil, 23.4f, 20f * k, w, 24, turn);
-                for (int i = 0; i < 16; i++) {
-                    float at = turn + (i / 2 * 45f + 22.5f) * RAD, z = i % 2 == 0 ? 4.19f * k : -4.19f * k, cs = cos(at), sn = sin(at), x0 = 2.98f * k, x1 = 15.42f * k;
-                    x.bar(g, rgb, sigil, cs * x0 + sn * z, 23.4f, sn * x0 - cs * z, cs * x1 - sn * z, 23.4f, sn * x1 + cs * z, w);
-                }
-            }
+            float k = c.off < 0f ? 0.4f + 0.6f * back(clamp(c.full / 6f)) : 1f - 0.85f * clamp((c.off - 22f) / 8f);
+            x.seal(BLUE, 0xD6E8FF, sigil, 22f, c.now * 3f * RAD, k);
         }
         if (st >= 0f && st < 12f) {
             float r = 10f * (0.4f + 4.2f * ease(st / 12f));
@@ -238,23 +228,16 @@ final class DjinnActBaal extends DjinnAct {
 
     @Override void grand(DjinnSolid x, float since, int seed) {
         if (seed != seedOf) { seedOf = seed; start = net.minecraft.util.RandomSource.create(seed).nextDouble() * Math.PI * 2; }
-        float t = since + CHARGE, lit = window(t, 0f, CHARGE + 34f, 14f, 12f), sky = -215f;
-        // the storm: dark blocks of cloud wheel together over the field, lit from inside
+        float t = since + CHARGE, lit = window(t, 0f, CHARGE + 34f, 14f, 12f), sky = -160f;
+        // the storm: heavy clouds wheel together over the field, small and dark below, wide and paler above, lit from inside
         float clouds = window(t, 2f, CHARGE + 34f, 22f, 12f);
-        for (int i = 0, all = x.count(14); i < all && clouds > 0.02f; i++) {
-            float ring = i % 3, th = i * 2.4f + t * (0.02f - 0.004f * ring), r = (30f + 52f * ring) * (2f - clouds), z = 46f + 12f * noise(i + 5), y = sky + (i % 4) * 5f;
-            float flick = Math.max(0f, noise(i * 31 + (int) (t / 3f)) - 0.55f) * 2f * Math.min(1f, t / 30f);
-            M.translation(cos(th) * r, y, sin(th) * r);
-            x.box(false, flick > 0.35f ? 0x8FA6D8 : i % 2 == 0 ? 0x3A4058 : 0x2B3046, clouds, M, -z, -5f, -z * 0.7f, z, 5f, z * 0.7f);      // wide flat slabs, all square to the world and overlapping, as clouds here are
+        for (int i = 0, all = x.count(110); i < all && clouds > 0.02f; i++) {
+            float u = (i + 0.5f) / all, th = i * 2.4f + t * (0.012f - 0.006f * u), r = 176f * (float) Math.sqrt(u) * (1.6f - 0.6f * clouds), z = (36f + 9f * noise(i + 5)) * (i % 3 == 0 ? 1.3f : 1f), y = sky - (i % 3 == 0 ? 15f : 0f) + 8f * noise(i + 90) - 16f * u;
+            boolean flick = noise(i * 31 + (int) (t / 3f)) > 0.8f && t > 14f;
+            x.puff(i % 4, false, flick ? 0xB4CCFF : i % 3 == 0 ? 0x7C86A8 : i % 3 == 1 ? 0x4C5474 : 0x343A54, clouds, cos(th) * r, y, sin(th) * r, z, 0.5f * noise(i + 40));
+            if (flick) x.puff(i % 4, true, BLUE, clouds * 0.7f, cos(th) * r, y + 6f, sin(th) * r, z * 1.2f, 0.5f * noise(i + 40));
         }
-        // his eight-point star runs out over the ground
-        float reach = 200f * ease(clamp(t / 34f)), turn = t * 0.5f * RAD;
-        for (int i = 0; i < 2; i++) x.hoop(i == 0 ? PALE : BLUE, lit, 0f, 23.4f, 0f, reach * (i == 0 ? 1f : 0.86f), 5f, 30);
-        for (int i = 0; i < 16 && lit > 0.01f; i++) {
-            float at = turn + (i / 2 * 45f + 22.5f) * RAD, z = (i % 2 == 0 ? 0.21f : -0.21f) * reach, cs = cos(at), sn = sin(at);
-            x.cut();
-            for (int k = 0; k < 2; k++) { float q = (k == 0 ? 0.15f : 0.8f) * reach, zz = k == 0 ? z : 0f; x.band(cs * q + sn * zz, 23.4f, sn * q - cs * zz, -sn * 3f, 0f, cs * 3f, PALE, lit * 0.8f); }
-        }
+        x.seal(BLUE, 0xD6E8FF, lit, 196f, t * 0.5f * RAD, ease(clamp(t / 34f)));      // his eight-point star runs out over the ground
         for (int i = 0; i < 9; i++) {
             mark(i, start, a);
             float s = since - i * 4f, mx = a.x, mz = a.z;                          // the server strikes the marks one after another, four ticks apart
@@ -269,20 +252,21 @@ final class DjinnActBaal extends DjinnAct {
                 int roll = 6000 + i * 211 + (s < 2.2f ? 0 : 90);
                 a.set(mx + 40f * noise(roll), sky, mz + 40f * noise(roll + 1));
                 b.set(mx, 24f, mz);
-                fork(x, roll + 2, a, b, 10, 14f, 3.4f * again, fade, 0.25f);
+                strike(x, roll + 2, a, b, 18, 17f, 3.6f * again, fade);
                 float ax = a.x, az = a.z;
-                for (int j = 0; j < x.count(2); j++) {
-                    float k = 0.3f + 0.22f * j;
+                for (int j = 0; j < x.count(3); j++) {
+                    float k = 0.22f + 0.2f * j;
                     a.set(lerp(ax, mx, k), lerp(sky, 24f, k), lerp(az, mz, k));
                     b.set(a).add(70f * noise(roll + 40 + j), 62f, 70f * noise(roll + 50 + j));
-                    fork(x, roll + 60 + j * 20, a, b, 5, 8f, 1.4f * again, fade * 0.9f, 0.85f);
+                    strike(x, roll + 60 + j * 60, a, b, 9, 11f, 1.5f * again, fade * 0.9f);
                 }
+                for (int j = 0; j < 4; j++) x.puff(j, false, 0x9AA6C4, fade * 0.8f, mx + 12f * noise(roll + 80 + j) * s, 20f - 2f * s, mz + 12f * noise(roll + 90 + j) * s, 9f + 3f * s, 0f);      // the ground smokes where it was struck
                 a.set(mx, 14f, mz);
                 x.flare(HOT, fade, a, 70f);
             }
             if (s < 18f) {                                                     // the ground lights up and cracks
                 float q = s / 18f;
-                x.hoop(HOT, 1f - q, mx, 23f, mz, 8f + 52f * ease(q), 6f * (1f - q) + 1f, 14);
+                x.hoop(HOT, 1f - q, mx, 23f, mz, 8f + 52f * ease(q), 6f * (1f - q) + 1f, 28);
                 for (int k = 0; k < 4; k++) {
                     float at = k * 1.5708f + i, len = 44f * ease(clamp(s / 4f));
                     x.cut();
@@ -297,5 +281,18 @@ final class DjinnActBaal extends DjinnAct {
         a.set(ax, ay, az);
         b.set(bx, by, bz);
         fork(x, seed, a, b, n, amp, w, alpha, 0.7f);
+    }
+
+    /** A great bolt, white hot in a blue glow: it swings wide every third joint and trembles in between. Three quads a joint. */
+    private void strike(DjinnSolid x, int seed, Vector3f from, Vector3f to, int n, float amp, float w, float alpha) {
+        if (alpha <= 0.02f) return;
+        p.set(from);
+        for (int i = 1; i <= n; i++) {
+            float k = i / (float) n, u = (i % 3) / 3f, ends = Math.min(1f, Math.min(k, 1f - k) * 5f) * amp;
+            int g = seed + i / 3 * 4;
+            q.set(from).lerp(to, k).add(ends * (lerp(noise(g), noise(g + 4), u) + 0.32f * noise(seed + 200 + i)), ends * 0.25f * noise(seed + 230 + i), ends * (lerp(noise(g + 1), noise(g + 5), u) + 0.32f * noise(seed + 260 + i)));
+            x.ray(0xFFFFFF, BLUE, alpha, p, q, w * (1f - 0.45f * k));
+            p.set(q);
+        }
     }
 }

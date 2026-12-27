@@ -280,6 +280,10 @@ abstract class DjinnAct {
     /** The size of the Extreme Magic's picture: 1 = {@link #grand}'s units are sixteenths of a block. */
     float grandScale() { return 1f; }
 
+    /** For {@link #grand}: the caster's yaw in degrees when the charge began, and whether the caster's own eyes look on. Set before each call. */
+    static float YAW;
+    static boolean OWN;
+
     /** The Extreme Magic, standing in the world where it was cast (y down, the ground at 24, x and z the world's): {@code b} = ticks since the strike, -60 while it charges. {@code seed}: the caster's entity id. */
     abstract void grand(DjinnSolid x, float b, int seed);
 

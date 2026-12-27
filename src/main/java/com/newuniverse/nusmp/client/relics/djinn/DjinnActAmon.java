@@ -136,19 +136,16 @@ final class DjinnActAmon extends DjinnAct {
         }
     }
 
-    /** A wall of fire standing in a ring, its crest torn into tongues. Six quads a side in each pass. */
-    private static void blaze(DjinnSolid x, float cx, float cz, float r, float high, int sides, float t, float alpha) {
+    /** A wall of n flames standing in a ring. */
+    private void blaze(DjinnSolid x, float cx, float cz, float r, float high, int n, float t, float alpha) {
         if (alpha <= 0.02f || high <= 0.05f) return;
-        sides = Math.min(48, x.count(sides) / 2 * 2);
-        x.cut();
-        for (int k = 0; k < 4; k++) {
-            float u = k / 3f;
-            for (int i = 0; i <= sides; i++) {
-                int j = i % sides;
-                float th = j * 6.2832f / sides + (0.08f * sin(t * 0.9f + j * 2.1f) + 5f * u / sides) * u, tall = high * (j % 2 == 0 ? 1f : 0.34f) * (0.72f + 0.2f * sin(t * 1.3f + j * 1.9f) + 0.16f * noise(j + 77)), q = r + u * high * 0.16f;
-                x.dot(cx + cos(th) * q, 24f - tall * u, cz + sin(th) * q, k == 0 ? DjinnSolid.GOLD : k == 1 ? 0xFFA030 : k == 2 ? DjinnSolid.ORANGE : DjinnSolid.RED, alpha * (k == 3 ? 0.12f : x.light() ? 0.6f : 0.92f - 0.12f * k));
-            }
-            x.endRow();
+        n = x.count(n * 2);
+        if (x.light()) {                                                       // the glow the flames stand in
+            for (int i = 0; i < 12; i++) x.puff(i % 4, true, i % 3 == 0 ? DjinnSolid.GOLD : DjinnSolid.ORANGE, alpha * 0.55f, cx + cos(i * 0.5236f) * r, 24f - high * (0.45f + 0.2f * noise(i)), cz + sin(i * 0.5236f) * r, high * 0.75f + r * 0.16f, t * 0.05f + i);
+        }
+        for (int i = 0; i < n; i++) {
+            float th = (i + 0.3f * noise(i + 9)) * 6.2832f / n, q = r * (1f + 0.07f * noise(i + 21)), tall = high * (0.8f + 0.35f * noise(i + 77));
+            x.tongue(cx + cos(th) * q, 24.5f, cz + sin(th) * q, Math.min(high * 0.42f, 3f + 5f * r / n), tall, t * 0.9f + i * 2.1f, alpha);
         }
     }
 
@@ -171,7 +168,7 @@ final class DjinnActAmon extends DjinnAct {
         float lit = Math.max(window(st, 0f, PULL - STRIKE, 1f, 14f), window(plant, 0f, 18f, 1.5f, 8f));
         cracks(x, cx, cz, 26f, x.count(7), 0.15f + 0.85f * ease(clamp((st > 0f && st < 60f ? st : plant) / 7f)), lit, 300);
         x.pool(DjinnSolid.ORANGE, lit * 0.6f, 23.3f, 48f);
-        if (st > 0f && st < 15f) blaze(x, cx * 0.5f, cz * 0.5f, 5f + 30f * ease(st / 14f), 9f * (1f - st / 15f) + 1f, 28, t, 1f - st / 15f);      // a low wall of fire runs outward from the strike
+        if (st > 0f && st < 15f) blaze(x, cx * 0.5f, cz * 0.5f, 5f + 30f * ease(st / 14f), 10f * (1f - st / 15f) + 1f, 14, t, 1f - st / 15f);      // a low wall of fire runs outward from the strike
         for (int h = 0; h < 2; h++) for (int i = 0, all = x.count(6); i < all; i++) {      // flames climb him from the feet, in two turns
             float q = (st - 1f - i * 11f / all) / 22f;
             if (q <= 0f || q >= 1f || own && q > 0.55f) continue;
@@ -200,24 +197,16 @@ final class DjinnActAmon extends DjinnAct {
 
     @Override void grand(DjinnSolid x, float b, int seed) {
         float t = b + CHARGE, fall = smooth((b + 6f) / 6f), size = ease(clamp((t - 5f) / 46f)) * (1f - smooth(b / 4f)) * (1f + 0.04f * sin(t * 1.3f)), y = lerp(-40f, 14f, fall * fall);
+        x.seal(DjinnSolid.ORANGE, 0xFFD23C, window(t, 2f, CHARGE - 5f, 10f, 5f), 84f, t * 0.01f, ease(clamp(t / 26f)));
         if (size > 0.02f) {                                                    // a sun with a crown of flames grows over the field, and is thrown down
-            for (int shell = 0; shell < 2; shell++) {
-                if (x.light() != (shell == 1)) continue;
-                float r = (shell == 0 ? 13f : 17f) * size;
-                int sides = 10;
-                x.cut();
-                for (int k = 0; k <= 7; k++) {
-                    float v = k * 3.1416f / 7f, q = Math.max(0.02f, sin(v)) * r;
-                    for (int i = 0; i <= sides; i++) {
-                        float th = (i % sides) * 6.2832f / sides + t * 0.05f, boil = 1f + 0.07f * sin(th * 3f + t * 0.4f + v * 4f);
-                        x.dot(cos(th) * q * boil, y - cos(v) * r * boil, sin(th) * q * boil, shell == 1 ? DjinnSolid.ORANGE : (k + i) % 3 == 0 ? 0xFFF3C0 : DjinnSolid.GOLD, shell == 1 ? 0.5f : 1f);
-                    }
-                    x.endRow();
-                }
+            for (int shell = 0; shell < 2; shell++) for (int k = 0; k < 6; k++) for (int i = 0; i < 2; i++) {      // a ball of steps, white hot inside a shell of fire
+                float r = (shell == 0 ? 11f : 14f) * size, w = BALL[k] * r;
+                M.translation(0f, y, 0f).rotateZ(0.21f).rotateY(t * (shell == 0 ? 0.09f : -0.05f) + i * 0.7854f).translate(0f, (k - 2.5f) * r * 0.334f, 0f);
+                x.block(shell == 0 ? k % 2 == 0 ? 0xFFF7B0 : 0xFFE050 : k % 2 == 0 ? 0xFFA61E : 0xFF7A12, shell == 0 ? 1f : 0.5f, M, w, r * 0.17f, w);
             }
-            for (int i = 0, all = x.count(12); i < all; i++) {
-                float th = i * 6.2832f / all + t * 0.026f, cs = cos(th), sn = sin(th), r = 11.4f * size, len = (13f + 5f * noise(i + 5)) * size;
-                x.flame(cs * r, y + sn * r, 2f * noise(i) * size, cs * len, sn * len, 0f, 4.2f * size, t * 1.2f + i * 1.9f, 1f);
+            for (int i = 0, all = x.count(14); i < all; i++) {
+                float th = i * 6.2832f / all + t * 0.026f, cs = cos(th), sn = sin(th), r = 11f * size, len = (15f + 4f * noise(i + 5)) * size;
+                x.flame(cs * r, y + sn * r, 0f, cs * len, sn * len, 2f * noise(i) * size, 2.9f * size, t * 1.2f + i * 1.9f, 1f);
             }
             x.pool(DjinnSolid.ORANGE, size * 0.5f, 23.4f, 90f);
             a.set(0f, y, 0f);
@@ -233,16 +222,13 @@ final class DjinnActAmon extends DjinnAct {
         cracks(x, 0f, 0f, 74f, x.count(9), ease(clamp(b / 7f)), window(b, 0f, 20f, 1f, 22f), 900);
         x.pool(DjinnSolid.ORANGE, window(b, 0f, 8f, 1f, 24f), 23.3f, 110f);
         for (int h = 0; h < 3; h++) {                                          // it breaks into walls of fire that run to the edge
-            float s = b - h * 4f, q = s / 30f;
-            if (q > 0f && q < 1f) blaze(x, 0f, 0f, 5f + reach(h) * ease(clamp(s / 24f)), (24f - 5f * h) * smooth(s / 4f) * (1f - smooth((s - 13f) / 17f)) + 0.1f, 40 - h * 8, t + h * 9f, 1f - smooth((s - 17f) / 13f));
-        }
-        for (int i = 0, all = x.count(8); i < all; i++) {                      // tongues left standing in the field
-            float q = (b - 7f - i) / 28f, th = i * 2.4f + 0.3f, r = 16f + 46f * (i + 0.5f) / all;
-            if (q > 0f && q < 1f) x.flame(cos(th) * r, 24f, sin(th) * r, noise(i) * 3f, -20f * sin(q * 3.14f), noise(i + 3) * 3f, 3.6f * sin(q * 3.14f), t * 1.1f + i, 1f);
+            float s = b - h * 4f, q = s / 32f;
+            if (q > 0f && q < 1f) blaze(x, 0f, 0f, 6f + reach(h) * ease(clamp(s / 26f)), (31f - 5f * h) * smooth(s / 4f) * (1f - smooth((s - 16f) / 16f)) + 0.1f, 22 - h * 6, t + h * 9f, 1f);
         }
         for (int i = 0; i < 2; i++) x.hoop(i == 0 ? DjinnSolid.GOLD : DjinnSolid.ORANGE, 1f - clamp((b - i * 4f) / 22f), 0f, 23f, 0f, 5f + 76f * ease(clamp((b - i * 4f) / 22f)), 3f, 28);
         for (int i = 0, all = x.count(30); i < all; i++) spark(x, 1300 + i * 7, b, 32f, 0f, 20f, 0f, 3.2f, 4.2f, 0.13f, 1.1f, i % 2 == 0 ? DjinnSolid.GOLD : DjinnSolid.ORANGE);
     }
 
+    private static final float[] BALL = {0.38f, 0.66f, 0.78f, 0.78f, 0.66f, 0.38f};
     private static float reach(int h) { return h == 0 ? 76f : h == 1 ? 50f : 26f; }
 }
