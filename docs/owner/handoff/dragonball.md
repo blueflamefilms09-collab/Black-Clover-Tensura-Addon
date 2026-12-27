@@ -108,3 +108,8 @@ The owner said "Build the new look". The drafts are now one real layer, `vfx/cli
 ## The plan slice 2 was built from
 Solid 3D shapes `KI3_*` (new names at the end of `VfxShape`), drawn by one new layer. Measured faces at most: aura 613, Kamehameha 459, Spirit Bomb 556, Dragon Fist 512, disc 52, blast 211 (limit 1200).
 Far away auras get a light version, with a fixed limit on full auras per frame. A client setting brings the old look back. The draft code is in `docs/owner/handoff/dragonball_draft/` (not compiled by the mod).
+
+## Merge with main and the starting menu (cloud)
+- Merged `claude/new-session-hn036o`. The dragonball screenshot stage is 1600. `[shot-dragonball]` is in `clientshot.yml`.
+- Saiyan is no longer in Tensura's starting-race list; configs that have it are cleaned at server start. Old way: server `phase.race.pickAtStart = true`. Existing Saiyans are not touched.
+- All unit tests passed. Server self-tests, screenshots and a real game were not run. Random race, race reset items and reincarnation were not checked.

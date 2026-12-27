@@ -1,0 +1,1 @@
+[02Dec2026 21:25:36.981] [nusmp-dbvoice-recogniser/WARN] [com.newuniverse.nusmp.dragonballs.voice.BoundedEngine/]: [dbvoice] the recogniser failed on one utterance: java.lang.IllegalStateException: boom

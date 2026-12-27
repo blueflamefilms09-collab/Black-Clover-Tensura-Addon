@@ -34,3 +34,8 @@ Human -> Saiyan -> Elite Saiyan -> Super Saiyan Blood -+-> Primal Saiyan -----> 
 **Three ways in, one piece of code:** the evolution, a rare item (idea: "Saiyan Blood Vial", from a Dragon Ball boss), the wish.
 
 **Sources.** English Dragon Ball wiki: Saiyan (Zenkai, hybrids, tail), Legendary Super Saiyan (movies, Super: Broly), Super Saiyan 4 (GT, Daima), Ultra Ego (Super manga), Gohan Beast (Super: Super Hero). Deeds, EP and numbers are my own ideas.
+
+## Update: shown to the owner, waits for the yes
+Picture with the current numbers: `docs/previews/dragonball_race_tree.png` (it replaces the numbers above). Last ranks: 2,000,000 EP (Tensura's own last races ask the same), 1200 to 1400 health, attack +8 to +9.
+Tensura's numbers, from its jar: Divine Human 980 health / +3, Divine Fighter 940 / +6.5, Divine Oni 1180 / +7, Divine Beast 1180 / +7, Divine Giant 1080 / +14, all 1,000,000 aura, 2,000,000 EP.
+Questions asked, with the advice: item and wish Humans only; numbers as above; branch change later by a wish; race branch unlocks God, Blue and Ultra Instinct instead of the Son Goku Ultimate; no Great Ape.
