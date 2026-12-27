@@ -147,7 +147,7 @@ public final class WikiSpells {
         if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", t.level().getGameTime() + ticks);
         b.hurt(i, p, t, mode, 5f);
         b.castCircle(p, 0.8f);
-        b.vfx(p, VfxShape.SEAL_CHAINS, t.position().add(0, t.getBbHeight() / 2, 0), t.position(), ticks, Math.max(0.8f, t.getBbHeight() / 1.8f));
+        b.vfx(p, VfxShape.SEAL_CHAINS, com.newuniverse.nusmp.seal.SealColor.of(p).argb(), t.position().add(0, t.getBbHeight() / 2, 0), t.position(), ticks, Math.max(0.8f, t.getBbHeight() / 1.8f));
         return true;
     }
 
@@ -156,7 +156,7 @@ public final class WikiSpells {
         LivingEntity t = GrimoireBook.target(p, 18);
         if (t == null) { GrimoireBook.fail(p, "Nothing to seal."); return false; }
         b.castCircle(p, 1.4f);
-        b.vfx(p, VfxShape.SEAL_TRINITY, t.position().add(0, t.getBbHeight() / 2, 0), t.position(), 40, Math.max(1f, t.getBbHeight() / 1.6f));
+        b.vfx(p, VfxShape.SEAL_STAR, com.newuniverse.nusmp.seal.SealColor.of(p).argb(), t.position().add(0, t.getBbHeight() / 2, 0), t.position(), 40, Math.max(1f, t.getBbHeight() / 1.6f));
         SpellRuntime.later(p.serverLevel(), 24, () -> {
             if (!t.isAlive()) return;
             drainMana(t, BalanceLaw.isBoss(t) ? 0.1 : 0.3);
@@ -170,7 +170,7 @@ public final class WikiSpells {
     /** Seal barrier: seal chains ring you for 8 s - enemy spells that reach them are sealed away, allies inside are harder to hurt. */
     public static boolean sealBarrier(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         b.castCircle(p, 1.1f);
-        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.SEAL_CHAINS, p, p.position().add(0, 1, 0), 0, 160, 2.4f);
+        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.SEAL_WARD, p, p.position().add(0, 1, 0), com.newuniverse.nusmp.seal.SealColor.of(p).argb(), 160, 2.4f);
         SpellRuntime.zone(p.serverLevel(), 160, 2, age -> {
             for (Projectile pr : enemyShots(p, p.getBoundingBox().inflate(5))) pr.discard();
             if (age % 20 == 0) for (Player a : p.serverLevel().getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(5), x -> x == p || x.isAlliedTo(p)))

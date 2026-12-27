@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/965077976365/scratchpad; D=$S/flow/boxes; cd /home/user/Black-Clover-Tensura-Addon; javac -nowarn -d $D/cls -sourcepath src/main/java -cp $S/t/lib/gson-2.10.1.jar:/opt/gradle-8.14.3/lib/slf4j-api-1.7.36.jar -implicit:class $D/*.java 2>&1 | grep -A3 error | head -20

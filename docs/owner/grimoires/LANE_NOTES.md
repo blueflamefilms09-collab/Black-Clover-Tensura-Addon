@@ -528,3 +528,84 @@ What the pictures show (the first tries did not match):
 - **Thunder God's Boots** (`Thunder God's Boots 2.png`, `Luck thunder god's boots.png`): white greave up to the knee with tall points flaring at the top, a zigzag seam down the front, a ring of points at the ankle and a long pointed toe.
 
 Crafted spells seen in the game (`docs/previews/ingame/system_grim_10_crafted_*`): four pages, four items, the cast; the server test exchanges an old Reinforcement book. Tests: 3 stale tests now know the four removed magics.
+
+Built after those pictures (WAITING for the owner's yes, not in the mod):
+- Models made in **Blender 5.3** by `tools/blender/magic_wear.py` (modelled, lit and baked there): forearm fin 389 faces, glove 406, boot 246. Exported to `drafts/magic_wear/*.txt`, drawn by `drafts/MagicWear.java.txt` (same frame as the arm pieces of `drafts/slash_arms.patch`).
+- Worst case: two fins 782 faces, two gloves + two boots with lightning 1,696. No entities, no packets of their own, nothing made per frame.
+- REPLACES the two first drafts: `drafts/ThunderGear.java.txt` and the `SlashArms` class inside `drafts/slash_arms.patch` (its hook-up is still the one to use, with `MagicWear.fin`).
+- Previews: `previews/slice36_slash_fin.jpg`, `slice36_thunder_gear.jpg`, `slice36_worn.mp4` (own renderer, not the game).
+- Not done: legs need the same hook as the arms; first person view; a test in the game.
+
+## Slice 37: second version of the worn pieces (owner, 2026-12-27: "Change something first"; all three pieces; direction, size, shape, colour and glow)
+
+- **Direction**: the back of the hand and the blade look FORWARD now (74 / 78 degrees from the outside to the front), as in the anime; with the arm raised the fin stands up from the forearm. Before they stuck out sideways like wings.
+- **Fin**: foot 0.74 instead of 0.62 and fuller, cream with soft small flecks in the middle, thin white cutting line on the hand side instead of a thick band.
+- **Gloves**: bigger forearm and hand, thicker white claws, angular blue patches, two thick bolts and four thin ones. **Boots**: two shin plates, taller points, longer and slimmer toe, few thin bolts so that the boot stays visible.
+- Faces: fin 774, glove 447, boot 323. Worst case seen in the preview tool: two fins 1,552; two gloves and two boots together with lightning under 2,160.
+- Previews `previews/slice37_*`. Still drafts, WAITING for the owner's yes. In the mod the fin needs a lighter version for far players (the third and later one must stay under 1,000 faces).
+
+## Slice 38: third version of the worn pieces (owner, 2026-12-27: "Still needs changes"; "They're just too big ... I liked the original one you had, like two or so videos back ... the gauntlets look ginormous ... they just need to be like smaller")
+
+- **Blades**: back to the GREEN scythe of slice 34 (the pale fin of slices 36 and 37 is out; its model stays in the tool as `fin`). Modelled in Blender now (`blade`), about 40 percent shorter, on the outside of the forearm, turned round: the sharp white side and the tip look FORWARD (slice 34 had them backward), without the torn lines along the edge.
+- **Gloves and boots**: hugging the arm and leg (half width .134 to .152 on an arm of .125) and made of light, not of plates: no baked metal shading, white hot currents run through electric blue, uneven bolts as the rim, lines of lightning into every claw that are drawn anew all the time.
+- Faces, worst case seen in the preview tool: two blades 344; two gloves and two boots with lightning under 1,500 (slice 37: 1,552 and 2,160). No entities, no packets of their own.
+- Previews `previews/slice38_*`. Drafts, WAITING for the owner's yes. Not checked: first person, a real game.
+- Slice 35/36 build `b0d76c0a5` is released: v7.54.0-b2201, build and server smoke test green, jar 429,989,631 bytes.
+
+## Slice 39: the worn pieces are IN THE MOD (owner, 2026-12-27: "Put them in the mod")
+
+- **REPLACED**: Forearm Blades and Edge Guard (Slash): the two flat lights beside the body became the green blades on the arms; the short shimmer after every other Slash spell is the same blades for three seconds (`armour_policy.json`), Jack's own flourish too. Thunder God's Gloves: the ring of lightning round the body for 20 s became the gloves on the hands.
+- **NEW**: Thunder God's Boots are worn for the 5 s in which the stored charge waits. Shapes `THUNDER_GLOVES`, `THUNDER_BOOTS`, appended last.
+- **KEPT**: all damage, cost, wait and buffs. The old looks come back with the client setting `visual.flowingMagic = false`. The shape `SLASH_BLADES` of relics, bosses and other skills in other colours keeps its look.
+- **How**: `MagicWear` reads the Blender models once (`assets/anime_multiverse/magic_wear/*.txt`, 93 KB together); `TimeArms` gives the frames of arms AND legs from the posed player model, other bodies get the swing of their walk; over a chestplate or boots the pieces are 42 percent wider so that the armour does not hide them; casting again does not make a piece grow a second time; in first person the pieces are drawn with the hand (light halos are left out there).
+- **Cost** (`FlowSpellsTest`): blades 344 faces, gloves under 900, boots under 700 for the nearest wearer; for the fourth wearer on 344, 530, 430. One packet per cast to players nearby, no entities, no work per tick on the server, no allocation per frame.
+- **Admin**: `/anime_multiverse vfx slash_blades | thunder_gloves | thunder_boots` puts them on without a spell.
+- Models made in Blender: all three (`tools/blender/magic_wear.py`).
+
+## Slice 40: Sealing Magic closes things in, in the colour each player picks (owner's yes 2026-12-27: "Yes, players pick colour")
+Pictures: `previews/slice40_sealing_colours.jpg`, `slice40_sealing_steps.jpg`, film `slice40_sealing.mp4`.
+- REPLACED (visual.flowingMagic off = the older look): Trinity Seal = three overlapping boxes, locked into a star, crushed to a point at the blow (SEAL_STAR); Sealing Barrier = an orb like the time bubble with three chains and locks round it, thin from inside (SEAL_WARD); Seal = an orb with three bands of script (SEAL_ORB); Grand Seal and Forbidden Seal Art = one clear box (SEAL_BOX). The four shapes stand after THUNDER_BOOTS. Drawn by `flow/SealBoxes`.
+- NEW: `/sealcolor` for every player: gold (as before), blue, blue_gold, blue_silver; without a word it lists the four to click, and the first seal a player casts tells them once. Kept by the server with the player, through death (`seal/SealColor`, `seal/SealTint`); everybody sees the colour of the one who casts. It colours the whole Sealing book: the four above, Sealing Chains, the circle of the cast, the pages of the fifteen. Books merged with Sealing wear it on the spells above.
+- KEPT: Sealing Chains keeps its chains; Secre's own spells keep their blue, Sigil Combo its rolled colours; relics, bosses, whips and kits that send SEAL_CHAINS / SEAL_TRINITY in other colours keep their look; every number (damage, time, reach) is untouched.
+- Cost: as many effects sent as before (one per target, or one for the barrier), nothing per tick. Most faces: star 521, barrier 2280, orb 1314, box 304; a third or fifth of it from the second on in a frame, far away less.
+- Admin: `/anime_multiverse vfx seal_star | seal_ward | seal_orb | seal_box` (in your own colour), `/anime_multiverse grimoire sealcolor <player> <color>`, `/anime_multiverse grimoire show <player> sealing <page>`.
+- Tests: FlowSpellsTest (limits, four colours), KiBlastMathTest (order), self-test `magic.seal_colors`; scenes in `[shot-flow]`: crush, orb, box, ward, ward_out, ward_front, blue_*, bluegold_*, silver_*.
+
+## Slice 41: no cloth shows through the gloves and boots (fix)
+Seen in the game pictures of slice 39: the cuff of a sleeve came through the glove at the wrist, the sole of the shoe through the boot when a leg swings back (the boot had no sole under the heel).
+- FIXED: `MagicWear.fit` wears the glove 13% and the boot shaft 16% wider up to its narrow part (claws and toe keep their size), the sole lies under the shoe; the boot has a sole face (`tools/blender/magic_wear.py`, `thunder_boot.txt`). Cost: 1 face more per boot, worked out once when the model is read.
+- FIXED (owner: "the claws aren't facing inwards like they should be in first person"): in your own view the gloves are turned half round (`TimeArms.hand`), palms and claws towards each other, thumbs up; before / after `previews/slice41_claws_first_person.jpg`. Seen by others: unchanged.
+- KEPT: size of claws, toes and flares, colours, timing. Test: `FlowSpellsTest.noClothShowsThroughGlovesAndBoots`.
+
+## Slice 42: slices 40 and 41 seen in the game; the build of them fixed
+- SEEN in the real client: claws curl inwards (empty hands and sword); every seal, old next to new; all four colours (`previews/slice42_game_*.jpg`). The two blue-and-gold scenes were empty the first time: the picture run cut "old_" out of "bluegold_" (`FlowShots`), the game itself was right.
+- FIXED: the jar build of 25d0552bf failed on `SkillAnime2VfxAssetTest` (the Sealing book had its own copy of the shared circle and burst). Now `GrimoireBook.colorFor(player)` gives the colour and the shared code sends them. No change in looks, cost or numbers.
+- Local check: about 72 test classes need the game and only run in CI; before a push, look through them for texts of the changed files as well.
+
+## Slice 43: five more magics drawn: Sand, Mist, Magma, Explosion, Storm (shown 2026-12-27, owner: "Put all five in", see slice 44)
+Pictures `previews/slice43_*.jpg` (old next to new), film `previews/slice43_five_magics.mp4`, code `vfx/client/flow/<Name>Flow.java` + shared `FlowSoft.java` (soft puffs, soft tubes, ghosts, lumps of fire).
+- Sand (Alecdora Sandler, English wiki): packed spear / whirling dune / armoured gauntlets that press. Mist (Nebra Silva, English wiki): a hand of mist with water bullets / Illusion Vortex, a low dome with mist copies / Sealing Spectral Hands. Magma, Explosion, Storm have no page on the English wiki: drawn after their spells in the book (Magma Geyser, Supervolcano; Delayed Charge, Volatile Ground, Megaton Crater; Squall Front, Thundercloud, Storm Maelstrom).
+- Found: Sand and Mist send ONE look for every spell (at most 14 flat glow dots). Storm's book sends the Fairy Tail storm shapes with a random seed, and the seed decides what is drawn, so a spell can draw next to nothing.
+- Hook up by new shapes or by the book's own colour only (D8B878, C8D2E0, E0451A, FF8C1A, 96D7FF): SAND_MAGIC / MIST_MAGIC / STORM_* / FLAME_* are also sent by bosses, Fairy Tail storms and other skills, which keep their look.
+- Most faces (first / next / rest): Sand 1038/553/475, Mist 1098/768/768, Magma 1464/946/920, Explosion 1797/958/870, Storm 1897/1096/818.
+
+## Slice 44: Sand, Mist, Magma, Explosion and Storm Magic in the mod (owner's yes 2026-12-27: "Put all five in")
+- REPLACED (visual.flowingMagic off = exactly the shape each page used before, a field pulsing as before): the effects of these five books. 15 new shapes `SAND_FX1` .. `STORM_FX3` at the end of `VfxShape`. No page was changed: `vfx/ElementFlow` picks attack, area or impact from how a spell is sent (it goes somewhere / it is a field / it stands), and the older shape travels in the seed.
+- Special cases: Mist and a Sand spell round its caster (Dust Veil, Chilling Haze, Mist Cloak) open the area, not the hands; binds (Mist Prison, Quicksand Tomb) hold their target in the hands for as long as it is held; Eruption and Lava Flow raise the volcano on the middle of their line; Mist Doubles, Sand Mirage and Sand Wall open the area; Sand Cyclone draws its true radius.
+- In first person the caster sees through a blast they stand in themselves (Supervolcano, Tempest Ring, Shockwave Ring).
+- KEPT: every number; Tensura's own projectiles (Sand Spear, Steam Ball, Magma Bullet, Lava Lance, Heat Sphere, Storm Lance ...); STORM_BOLT, Area Helix, Vortex Shield; the coats of Blast Ward, Obsidian Crust and Rain Curtain; SAND_MAGIC / MIST_MAGIC / STORM_* / FLAME_* of bosses, weapons and other skills.
+- CHANGED with it: Sand and Mist show a real magic circle and healing ring where every shape used to become glow dots.
+- Cost: a field is one packet instead of one per pulse, everything else as many as before. Most faces first / next / rest: Sand 1038/553/475, Mist 1098/768/768, Magma 1464/946/920, Explosion 1797/958/870, Storm 1897/1096/818; less from 32 blocks on.
+- Admin: `/anime_multiverse vfx sand_fx1` .. `storm_fx3`, `/anime_multiverse grimoire show <player> <magic> <page>`. Tests: `FlowSpellsTest.fiveElementsPickTheirPicture`, limits, self-test `magic.element_flow`; scenes in `[shot-trio]` `[trio:sand|mist|magma|explosion|storm]`.
+- Not done: no sounds of their own; several players at once not tested.
+
+## Slice 45: slice 44 seen in the game, five things fixed; next five drawn (Ice, Plant, Steel, Smoke, Snow)
+Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_255..309`; server test and picture run of a95f0d1f3 green.
+- FIXED: a volcano or ball of fire round its caster hid their whole view (Supervolcano, Shockwave Ring): firm faces have no transparency, so "see through your own blast" did nothing to them. `FlowDraw.put(.., hides)` draws them see-through for the caster only; others see them as before.
+- FIXED: a puff or arm of mist, sand dust or smoke right before the eye showed as a hard-edged sheet; `FlowSoft.clear` lets it go before its bulge folds over its rim (test `aPuffAroundTheEyeIsNotDrawn`).
+- FIXED: the tornado had a hard outline and corners in its bands. Storm now 1850/1096/818 attack, 1839/913/705 area, 2137/911/721 impact.
+- CHANGED: the magic circle under an area of the five magics has a quarter of its light (it was a white glare); the mines of Explosion's area are 1.4 times larger, their blasts 1.5 times.
+- DRAWN, NOT IN THE MOD (waits for the owner's yes): pictures `previews/slice45_<name>.jpg` (old next to new), film `previews/slice45_five_magics.mp4`, code `drafts/<Name>Flow.java.txt` (they need `heap` from `drafts/FlowSoft.java.txt`).
+  - Ice: a row of fangs / Cage of Infinite Hail / Ice Funeral, a ball of needles that shatters. Plant (Mimosa Vermillion): vines with a bud that opens and fires / a garden of big flowers / one giant flower that closes and opens. Steel (Klaus Lunettes): the turning lance / a riveted castle wall / a steel coffin. Smoke (Lotus Whomalt): a rolling arm of smoke / Smoke Prison / Smoke Binding Cross Prison. Snow (Fragil Tormenta, Neige): a wave of snow / Miniature Garden with little snowmen / Snow Lime Rock. English wiki texts and pictures were studied, none are in the repo.
+  - Most faces first / next / rest: Ice 1281/675/555, Plant 2178/986/826, Steel 2088/1264/976, Smoke 1824/944/784, Snow 2268/1198/982.
+  - Hook up: Ice, Plant, Smoke, Snow have shapes of their own (`ICE_FX1-3` ...); Steel shares EARTHFAM_* with Earth, Mineral, Rock, Red Ochre, Sandstone and Stone and needs shapes of its own (as `ElementFlow` does).

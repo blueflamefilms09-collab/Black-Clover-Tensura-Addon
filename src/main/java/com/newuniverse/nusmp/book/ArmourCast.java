@@ -72,8 +72,9 @@ public final class ArmourCast {
     }
 
     private static void shimmer(ServerPlayer p, GrimoireBook b, String shape) {
+        boolean arms = "SLASH_BLADES".equals(shape);                       // Jack cuts with the scythes on his arms: they stay for three seconds after every Slash spell
         try {
-            VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.valueOf(shape), p, p.position().add(0, 1, 0), b.color, SHIMMER_TICKS, SHIMMER_POWER);
+            VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.valueOf(shape), p, p.position().add(0, 1, 0), b.color, arms ? 60 : SHIMMER_TICKS, arms ? 1f : SHIMMER_POWER);
         } catch (IllegalArgumentException ignored) {
             // an unknown shape name in the data is not worth a crash: no shimmer
         }

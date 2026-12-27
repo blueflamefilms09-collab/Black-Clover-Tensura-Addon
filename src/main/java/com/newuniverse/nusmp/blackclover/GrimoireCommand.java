@@ -18,6 +18,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * /anime_multiverse grimoire condition <player> <pristine|handled|worn|ruined|own>  (looks only)
  * /anime_multiverse grimoire book <player> <magic> [second magic]  (an unbound book of any magic or of two that merged, to look at its cover and its page sign)
  * /anime_multiverse grimoire canon <player> <owner>  (the book of a named owner)
+ * /anime_multiverse grimoire sealcolor <player> <gold|blue|blue_gold|blue_silver>  (looks only)
  * /anime_multiverse grimoire reset <player>         (removes it; they roll again automatically)
  */
 public final class GrimoireCommand {
@@ -165,6 +166,17 @@ public final class GrimoireCommand {
                                         }))))
                         .then(Commands.literal("crafted").then(Commands.argument("player", EntityArgument.player())                    // the crafted Reinforcement spells: write one, all four, or wipe them, without the page
                                 .then(crafted("give", true)).then(crafted("take", false))))
+                        .then(Commands.literal("sealcolor").then(Commands.argument("player", EntityArgument.player())                  // the colour of a player's Sealing Magic (players pick their own with /sealcolor)
+                                .then(Commands.argument("color", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.newuniverse.nusmp.seal.SealTint.values()).map(t -> t.id), b))
+                                        .executes(ctx -> {
+                                            var tint = com.newuniverse.nusmp.seal.SealTint.byId(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "color"));
+                                            if (tint == null) { ctx.getSource().sendFailure(Component.literal("One of gold, blue, blue_gold, blue_silver")); return 0; }
+                                            ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
+                                            com.newuniverse.nusmp.seal.SealColor.set(p, tint);
+                                            ctx.getSource().sendSuccess(() -> Component.literal("Seals of " + p.getName().getString() + ": " + tint.label), true);
+                                            return 1;
+                                        }))))
                         .then(Commands.literal("mix").then(Commands.argument("player", EntityArgument.player())                        // shows the six forms two magics make together; no damage, nothing is learned
                                 .then(Commands.argument("first", com.mojang.brigadier.arguments.StringArgumentType.word()).suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(MagicType.values()).filter(m -> !m.removed()).map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))
                                         .then(Commands.argument("second", com.mojang.brigadier.arguments.StringArgumentType.word()).suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(MagicType.values()).filter(m -> !m.removed()).map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))

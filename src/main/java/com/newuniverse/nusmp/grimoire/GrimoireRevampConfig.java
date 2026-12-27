@@ -49,7 +49,7 @@ public final class GrimoireRevampConfig {
         MIXES = b.comment("A wizard's own spells and the spells of a grimoire with two magics are built from 3D shapes of both magics (eyes that grow on briars, flames round ice). "
                 + "Off (the default until the owner has approved the look) = the two-coloured sparks and rings of before. Takes effect with the next spell, no restart.")
                 .define("solidMixes", false);
-        FLOWING = b.comment("Time Magic (Chrono Stasis, Chrono Anastasis, Time Reversal, Time Acceleration), Sealing Magic (its chains and the Trinity Seal), Chain, Dark, Lightning, Mercury, Crystal, Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail, Shakudo, Scale, Spike, Gravity, Slash, Spatial, Blood, Air, Black Oil, Briar, Bubble, Copper and Painting Magic and the mixed spells Burning Starfall, Watching Garden and Heavy Front "
+        FLOWING = b.comment("Time Magic (Chrono Stasis, Chrono Anastasis, Time Reversal, Time Acceleration), Sealing Magic (its chains and the Trinity Seal), Chain, Dark, Lightning, Mercury, Crystal, Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail, Shakudo, Scale, Spike, Gravity, Slash, Spatial, Blood, Air, Black Oil, Briar, Bubble, Copper, Painting, Sand, Mist, Magma, Explosion and Storm Magic and the mixed spells Burning Starfall, Watching Garden and Heavy Front "
                 + "are drawn as flowing magic. Off = their looks from before. Damage, cost and range are the same. Takes effect at once, no restart.")
                 .define("flowingMagic", true);
         b.pop();

@@ -105,7 +105,7 @@ public final class Batch8 {
                         c.hit(e);
                         seals.apply(e, c.caster);
                         e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BalanceLaw.controlTicks(e, 80), 9));
-                        fx.shape(VfxShape.SEAL_CHAINS, centre(e), e.position(), 60, Math.max(0.8f, e.getBbHeight() / 1.8f));
+                        fx.shape(VfxShape.SEAL_BOX, centre(e), e.position(), 60, Math.max(0.8f, e.getBbHeight() / 1.8f));
                     }
                     fx.shape(S3, at, at.add(0, 1, 0), 30, 1.6f);
                     return true;
