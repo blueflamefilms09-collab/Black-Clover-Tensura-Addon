@@ -1,0 +1,85 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/**
+ * Worn pieces of magic modelled in Blender after the anime (tools/blender/magic_wear.py): the forearm fin of Slash Magic, Thunder God's Gloves and Boots.
+ * In the frame of the limb: its end at 0, the body up along y, the front along z, outwards = side * x. Read once, nothing is made per frame.
+ */
+public final class MagicWear {
+    private static final MagicWear FIN = new MagicWear("slash_fin"), GLOVE = new MagicWear("thunder_glove"), BOOT = new MagicWear("thunder_boot");
+    private static final int GREEN = 0xFF4DFF5C, BLUE = 0xFF4FD8FF, DEEP = 0xFF1C6FD0, WHITE = 0xFFF4FDFF;
+    private static final int[] OPAL = {0xFF7FE07A, 0xFFE8B08E, 0xFF9DB2EA, 0xFFA6F08A, 0xFF8FE6A0};
+    private static final float LEAN = 0.4887f, LX = (float) Math.cos(LEAN), LZ = (float) Math.sin(LEAN);
+
+    private final String name;
+    private float[] at;
+    private int[] tone;
+    private byte[] kind;
+
+    private MagicWear(String name) { this.name = name; }
+
+    private void read() {
+        float[] p = new float[0]; int[] c = new int[0]; byte[] k = new byte[0];
+        try (InputStream in = MagicWear.class.getResourceAsStream("/assets/anime_multiverse/magic_wear/" + name + ".txt")) {
+            String[] rows = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8)).lines().toArray(String[]::new);
+            p = new float[rows.length * 12]; c = new int[rows.length * 4]; k = new byte[rows.length];
+            for (int i = 0; i < rows.length; i++) {
+                String[] s = rows[i].split(" "); k[i] = (byte) s[0].charAt(0);
+                for (int v = 0; v < 4; v++) { for (int a = 0; a < 3; a++) p[i * 12 + v * 3 + a] = Float.parseFloat(s[1 + v * 4 + a]); c[i * 4 + v] = 0xFF000000 | Integer.parseInt(s[4 + v * 4], 16); }
+            }
+        } catch (Exception e) {
+            org.slf4j.LoggerFactory.getLogger(MagicWear.class).warn("worn magic {} could not be read, it is not drawn", name, e);
+            p = new float[0]; c = new int[0]; k = new byte[0];
+        }
+        tone = c; kind = k; at = p;
+    }
+
+    /** grow: how far the fin has come out of the arm; on: how solid it is; run: where the gleam is, 0 to 1 over the length of the piece. */
+    private void draw(MagicMesh m, float t, int side, float grow, float on, float run) {
+        if (at == null) read();
+        for (int i = 0; i < kind.length; i++) {
+            char k = (char) kind[i]; float my = (at[i * 12 + 1] + at[i * 12 + 7]) / 2, wave = clamp(1 - Math.abs(my / 0.6f - run) * 7);
+            if (k == 'S' && on < 0.35f) continue;
+            for (int w = 0; w < 4; w++) {
+                int v = w < 2 ? w : 5 - w;                                                                               // the corners go round the face, a net wants two rows
+                float x = at[i * 12 + v * 3], y = at[i * 12 + v * 3 + 1], z = at[i * 12 + v * 3 + 2]; int c = tone[i * 4 + v];
+                if (this == FIN && k != 'F') { float out = (x * LX + z * LZ - 0.112f) * (1 - grow); x -= LX * out; z -= LZ * out; }
+                if (k == 'F' && (y < 0.11f || y > 0.54f)) y += 0.03f * sin(t * 0.55f + x * 31 + z * 47);
+                if (k == 'F') c = blend(Math.abs(at[i * 12] - at[i * 12 + 3]) > 0.01f ? 0xFF4FDD4C : 0xFF72F964, 0xFFEAFFDC, clamp(Math.abs(y - 0.32f) * 6 - 1));               // brightest where it tears
+                if (k == 'O') { float n = rnd(i, 3), shift = 0.5f + 0.5f * sin(t * 0.05f + n * 40); c = blend(blend(c, OPAL[(int) (rnd(i, 5) * 4.99f)], n < 0.6f ? 0.14f + 0.40f * shift : 0.04f), 0xFFFFFFFF, 0.65f * wave); }
+                if (k == 'I') c = blend(c, WHITE, 0.25f + 0.25f * sin(t * 0.4f + my * 20) + 0.5f * wave);
+                if (k == 'S' && this != FIN) c = blend(c, 0xFFFFFFFF, 0.6f * wave);
+                m.node(x * side, y, z, 0.5f, 0.5f, alpha(c, k == 'F' ? 0.80f * on : k == 'O' ? 0.94f * on : 1));
+            }
+            m.net(k == 'S' || k == 'I' ? MOON : SOFT, false, 2);
+        }
+    }
+
+    /** Forearm Blades. */
+    public static void fin(MagicMesh m, float t, float dur, int side) {
+        float left = 1 - smooth((t - dur + 8) / 8); if (left < 0.03f) return;
+        FIN.draw(m, t, side, ease((t - 1) / 7f) * (0.3f + 0.7f * left), left * smooth((t + 1) / 3), frac(t * 0.022f + (side > 0 ? 0.3f : 0)) * 1.8f - 0.4f);
+        m.light(side * 0.02f, 0.32f, 0, 0.34f, GREEN, 0.34f * left);
+    }
+
+    public static void glove(MagicMesh m, float t, float dur, int side) { thunder(m, GLOVE, t, dur, side, -0.34f); }
+    public static void boot(MagicMesh m, float t, float dur, int side) { thunder(m, BOOT, t, dur, side, 0.03f); }
+
+    private static void thunder(MagicMesh m, MagicWear piece, float t, float dur, int side, float low) {
+        float on = smooth((t + 1) / 4) * (1 - smooth((t - dur + 6) / 6)); if (on < 0.03f) return;
+        piece.draw(m, t, side, 1, on, frac(t * 0.03f + (side > 0 ? 0.4f : 0)) * 1.8f - 0.4f);
+        for (int i = 0; i < 4; i++) {                                                                                    // thin lightning that jumps from place to place around it
+            float beat = t / 5f + i * 0.27f; int s = (int) beat * 7 + i * 31 + (side > 0 ? 900 : 0); float f = frac(beat), a = rnd(s, 1) * 6.283f, b = a + 0.8f + rnd(s, 2), u = mix(low, 0.62f, rnd(s, 3)), v = u + (rnd(s, 4) - 0.35f) * 0.45f, r = 0.20f;
+            FlowSolids.arc(m, cos(a) * r, u, sin(a) * r, cos(b) * r * 1.35f, v, sin(b) * r * 1.35f, 6, 0.07f, 0.009f, s, clamp(f * 4), on * clamp(3 - f * 3), DEEP, BLUE, WHITE);
+        }
+        m.light(0, (0.62f + low) / 2, 0, 0.42f, BLUE, 0.20f * on);
+    }
+}

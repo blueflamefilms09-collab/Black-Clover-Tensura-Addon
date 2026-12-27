@@ -528,3 +528,10 @@ What the pictures show (the first tries did not match):
 - **Thunder God's Boots** (`Thunder God's Boots 2.png`, `Luck thunder god's boots.png`): white greave up to the knee with tall points flaring at the top, a zigzag seam down the front, a ring of points at the ankle and a long pointed toe.
 
 Crafted spells seen in the game (`docs/previews/ingame/system_grim_10_crafted_*`): four pages, four items, the cast; the server test exchanges an old Reinforcement book. Tests: 3 stale tests now know the four removed magics.
+
+Built after those pictures (WAITING for the owner's yes, not in the mod):
+- Models made in **Blender 5.3** by `tools/blender/magic_wear.py` (modelled, lit and baked there): forearm fin 389 faces, glove 406, boot 246. Exported to `drafts/magic_wear/*.txt`, drawn by `drafts/MagicWear.java.txt` (same frame as the arm pieces of `drafts/slash_arms.patch`).
+- Worst case: two fins 782 faces, two gloves + two boots with lightning 1,696. No entities, no packets of their own, nothing made per frame.
+- REPLACES the two first drafts: `drafts/ThunderGear.java.txt` and the `SlashArms` class inside `drafts/slash_arms.patch` (its hook-up is still the one to use, with `MagicWear.fin`).
+- Previews: `previews/slice36_slash_fin.jpg`, `slice36_thunder_gear.jpg`, `slice36_worn.mp4` (own renderer, not the game).
+- Not done: legs need the same hook as the arms; first person view; a test in the game.
