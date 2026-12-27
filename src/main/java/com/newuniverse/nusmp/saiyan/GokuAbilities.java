@@ -64,8 +64,8 @@ final class GokuAbilities {
         }
         p.displayClientMessage(Component.translatable("anime_multiverse.saiyan.msg.ultimate", name), false);
         ServerLevel level = p.serverLevel();
-        Fx.spray(level, FxThemes.WORLD, FxOld.FIREWORK, p.getX(), p.getY() + 1.0, p.getZ(), 40, 0.8, 1.0, 0.8, 0.2);
-        Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.SPARK, 0xFFB020, 1.5f, p.getX(), p.getY() + 1.0, p.getZ(), 24, 0.6, 1.0, 0.6, 0.15);
+        Fx.spray(level, FxThemes.SKILL_KI, FxOld.FIREWORK, p.getX(), p.getY() + 1.0, p.getZ(), 40, 0.8, 1.0, 0.8, 0.2);
+        Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.SPARK, 0xFFB020, 1.5f, p.getX(), p.getY() + 1.0, p.getZ(), 24, 0.6, 1.0, 0.6, 0.15);
         level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0f, 1.0f);
     }
 
@@ -128,7 +128,7 @@ final class GokuAbilities {
         if (held % 10 == 0) {
             double c = GokuRules.charge(held, maxChargeSeconds(s));
             Vec3 at = p.getEyePosition().add(p.getLookAngle().scale(0.9)).add(0, -0.4, 0);
-            Fx.sprayTinted(p.serverLevel(), FxThemes.WORLD, FxSlot.MOTE, 0x60C8FF, (float) (0.8 + c), at.x, at.y, at.z, 2, 0.12, 0.12, 0.12, 0.01);
+            Fx.sprayTinted(p.serverLevel(), FxThemes.SKILL_KI, FxSlot.MOTE, 0x60C8FF, (float) (0.8 + c), at.x, at.y, at.z, 2, 0.12, 0.12, 0.12, 0.01);
             SaiyanKiFx.follow(p.serverLevel(), com.newuniverse.nusmp.vfx.VfxShape.KI_CHARGE, p, at, SaiyanKiFx.kiColor(p, SaiyanKiFx.KAME, false), 14, (float) c);      // the sphere in the hands: a short copy every 10 ticks, they cross-fade
         }
         if (held >= (long) (maxChargeSeconds(s) * 20.0) + 100L) kameRelease(p, s, r, now);
@@ -194,10 +194,10 @@ final class GokuAbilities {
         float scale = (float) (1.0 + 1.5 * charge);
         for (int i = 1; i <= n; i++) {
             Vec3 q = from.add(d.scale(i / (double) n));
-            Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.MOTE, 0x60C8FF, scale, q.x, q.y, q.z, 2, 0.12, 0.12, 0.12, 0.0);
+            Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.MOTE, 0x60C8FF, scale, q.x, q.y, q.z, 2, 0.12, 0.12, 0.12, 0.0);
         }
-        Fx.spray(level, FxThemes.WORLD, FxOld.FLASH, to.x, to.y, to.z, 1, 0.0, 0.0, 0.0, 0.0);
-        Fx.spray(level, FxThemes.WORLD, FxOld.ELECTRIC_SPARK, to.x, to.y, to.z, 8, 0.4, 0.4, 0.4, 0.1);
+        Fx.spray(level, FxThemes.SKILL_KI, FxOld.FLASH, to.x, to.y, to.z, 1, 0.0, 0.0, 0.0, 0.0);
+        Fx.spray(level, FxThemes.SKILL_KI, FxOld.ELECTRIC_SPARK, to.x, to.y, to.z, 8, 0.4, 0.4, 0.4, 0.1);
     }
 
     // ================================================================== Rock, Scissors 'N' Paper
@@ -228,7 +228,7 @@ final class GokuAbilities {
         for (LivingEntity t : targetsInFront(p, look, GokuRules.stageReach(stage), GokuRules.stageTargets(stage, SaiyanConfig.rspPaperMax()))) {
             if (SaiyanAbilities.hurtBlow(p, t, base, growth) > 0f && !BalanceLaw.isBoss(t)) t.knockback(GokuRules.stageKnockback(stage), -look.x, -look.z);
             SaiyanCombat.trainOn(s, t, SaiyanTraining.Cat.MARTIAL, now);
-            Fx.spray(level, FxThemes.WORLD, stage == GokuRules.PAPER ? FxOld.SONIC_BOOM : stage == GokuRules.SCISSORS ? FxOld.SWEEP_ATTACK : FxOld.CRIT, t.getX(), t.getY() + t.getBbHeight() * 0.5, t.getZ(), stage == GokuRules.ROCK ? 6 : 1, 0.2, 0.2, 0.2, 0.05);
+            Fx.spray(level, FxThemes.SKILL_KI, stage == GokuRules.PAPER ? FxOld.SONIC_BOOM : stage == GokuRules.SCISSORS ? FxOld.SWEEP_ATTACK : FxOld.CRIT, t.getX(), t.getY() + t.getBbHeight() * 0.5, t.getZ(), stage == GokuRules.ROCK ? 6 : 1, 0.2, 0.2, 0.2, 0.05);
         }
         Vec3 chest = SaiyanKiFx.chest(p);
         SaiyanKiFx.send(level, com.newuniverse.nusmp.vfx.VfxShape.KI_STRIKE, chest, chest.add(look.scale(Math.min(GokuRules.stageReach(stage), 6.0))), SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true), stage == GokuRules.PAPER ? 16 : 10, stage);

@@ -603,7 +603,10 @@ public enum VfxShape {
     CAT_SOVEREIGN_STRIKE,
     // ---- Gacha follower skills (docs/owner/handoff/gacha-skills.md), appended last, drawn by vfx.client.layer.FollowerFxLayer: ONE shape for the 52 approved kit effects. The move and the marked entities ride in
     // the seed and the colour (skill.kit.FollowerFx); from = the caster's feet, to = the ground aimed at, followEntity = the caster. Looks only; the client setting followers.newEffects = false draws the old shapes.
-    FOLLOWER_FX;
+    FOLLOWER_FX,
+    // ---- Dragon Ball rework (docs/owner/handoff/dragonball.md): the 3D ki aura of Goku and the Saiyans, drawn by vfx.client.layer.KiSolidLayer. from = the feet (follows), power = 1 + flags (1 lightning, 2 calm and
+    // tall like Ultra Instinct, 4 the red flames of Kaio-ken outside). Re-sent every 20 ticks, 26 ticks long; the newest one of a creature replaces the one before.
+    KI3_AURA;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

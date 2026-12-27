@@ -9,7 +9,9 @@ import com.mojang.blaze3d.systems.RenderSystem;
  * Draw order: ALPHA -> WATER -> NEGATIVE -> ADD/FIRE/WIND (glows always land on top).
  */
 public enum VfxBlend {
-    ALPHA(0), WATER(1), NEGATIVE(2), ADD(3), FIRE(3), WIND(3);
+    ALPHA(0), WATER(1), NEGATIVE(2), ADD(3), FIRE(3), WIND(3),
+    /** Real 3D pieces: opaque, drawn first, and they write depth, so the lights behind them stay behind them. */
+    SOLID(-1);
 
     /** Lower draws first. */
     public final int order;
@@ -17,6 +19,7 @@ public enum VfxBlend {
     VfxBlend(int order) { this.order = order; }
 
     public void apply() {
+        if (this == SOLID) { RenderSystem.disableBlend(); return; }
         RenderSystem.enableBlend();
         switch (this) {
             case ALPHA, WATER -> RenderSystem.defaultBlendFunc();

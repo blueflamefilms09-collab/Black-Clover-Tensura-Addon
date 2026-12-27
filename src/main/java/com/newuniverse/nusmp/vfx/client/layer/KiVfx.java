@@ -28,6 +28,25 @@ public final class KiVfx {
 
     public static void setClassic(boolean on) { classic = on; }
 
+    /** true (default): Goku's and the Saiyans' ki is drawn as real 3D models by {@link KiSolidLayer}; false: the older flat look. Client setting {@code saiyan.solidKi}. */
+    private static volatile boolean solid = true;
+
+    public static boolean solid() { return solid && !classic; }
+
+    public static void setSolid(boolean on) { solid = on; }
+
+    /** Where a ki beam comes from and until which game time: the body that fires it holds its arms out ({@link #firing}). Eight are enough; the oldest is written over. */
+    private static final double[][] FIRED = new double[8][4];
+    private static int next;
+
+    public static void fire(double x, double y, double z, double until) { double[] f = FIRED[next++ & 7]; f[0] = x; f[1] = y; f[2] = z; f[3] = until; }
+
+    /** Does a beam start here (within 1.6 blocks of these eyes) at this game time? */
+    public static boolean firing(double x, double y, double z, double now) {
+        for (double[] f : FIRED) { double a = f[0] - x, b = f[1] - y, c = f[2] - z; if (now < f[3] && now > f[3] - 200 && a * a + b * b + c * c < 2.6) return true; }
+        return false;
+    }
+
     public static String fileName(String name) { return PREFIX + name; }
 
     /** "ki_core.png", ... : the files the folder must hold. */

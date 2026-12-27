@@ -141,6 +141,18 @@ public final class VfxVertexBuffer {
         quadRaw(tex, blend, p0.x, p0.y, p0.z, p1.x, p1.y, p1.z, p2.x, p2.y, p2.z, p3.x, p3.y, p3.z, u0, v0, u1, v1, c0, c1);
     }
 
+    /** A quad with a colour for each corner (p0, p1 at v1 and p2, p3 at v0, like {@link #quad}). */
+    public void quad(ResourceLocation tex, VfxBlend blend, Vector3f p0, Vector3f p1, Vector3f p2, Vector3f p3, float u0, float v0, float u1, float v1, int c0, int c1, int c2, int c3) {
+        if (!hasBudget(4)) return;
+        Batch b = batch(tex, blend);
+        if (b.flat && !FlatProps.drawFlat()) return;
+        activationVertices += 4;
+        b.add(p0.x, p0.y, p0.z, u0, v1, c0);
+        b.add(p1.x, p1.y, p1.z, u1, v1, c1);
+        b.add(p2.x, p2.y, p2.z, u1, v0, c2);
+        b.add(p3.x, p3.y, p3.z, u0, v0, c3);
+    }
+
     /** Four corners from an array (x, y, z each, starting at {@code k}), one flat texel, a colour for each corner. */
     public void quad(ResourceLocation tex, VfxBlend blend, float[] p, int k, float u, float v, int c0, int c1, int c2, int c3) {
         if (!hasBudget(4)) return;
@@ -295,11 +307,11 @@ public final class VfxVertexBuffer {
             ResourceLocation tex = guard(b.texture, b.blend);
             RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
-            RenderSystem.depthMask(false);
+            RenderSystem.depthMask(b.blend == VfxBlend.SOLID);
             RenderSystem.disableCull();
             RenderSystem.enableDepthTest();
             // not cached on purpose: the aura render types set the same texture to nearest between frames. The pixel textures of the wind style (wmc_*) are sampled hard, as vanilla's particle textures are.
-            Minecraft.getInstance().getTextureManager().getTexture(tex).setFilter(!com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false);
+            Minecraft.getInstance().getTextureManager().getTexture(tex).setFilter(b.blend != VfxBlend.SOLID && !com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false);
             RenderSystem.setShaderTexture(0, tex);
             b.blend.apply();
             BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);

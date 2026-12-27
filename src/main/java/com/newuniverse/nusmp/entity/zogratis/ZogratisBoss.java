@@ -539,7 +539,7 @@ public abstract class ZogratisBoss extends Monster implements com.newuniverse.nu
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!level().isClientSide || tickCount % 3 != 0 || power() < 40) return;
+        if (!level().isClientSide || tickCount % 3 != 0 || power() < 40 || !styleDust()) return;
         var r = getRandom();
         int rgb = styleColor();
         var dust = new DustParticleOptions(new Vector3f(DevilStyle.red(rgb), DevilStyle.green(rgb), DevilStyle.blue(rgb)), 1.2f);
@@ -1083,6 +1083,20 @@ public abstract class ZogratisBoss extends Monster implements com.newuniverse.nu
     /** 4.105.0: bumped when a fight is reset, so the steps a move queued for the fight that ended do not fire into the next one (a Seven Seas chain, a flurry). */
     private int laterEpoch;
 
+    /** Loose dust in the style colour round the body (false: the boss has its own aura). */
+    protected boolean styleDust() { return true; }
+
+    /** The mark a blink leaves at both ends. */
+    protected void blinkFx(ServerLevel sl, Vec3 at) { VfxSpawn.send(sl, VfxShape.SPATIAL_RIFT, at.add(0, 1, 0), at.add(0, 1.5, 0), 0xFF000000 | styleColor(), 12, 0.8f); }
+
+    /** An admin cast has no real wind-up: shows move {@code idx} (-1 = none) as being wound up, for the pose only. */
+    protected void showCast(int idx, int left, int total) {
+        if (casting != null || transforming()) return;
+        entityData.set(CASTING, idx);
+        entityData.set(PHASE_TOTAL, Math.max(1, total));
+        entityData.set(PHASE_LEFT, left);
+    }
+
     /** Runs 'r' after 'ticks' ticks on the server, unless the boss is gone or the fight was reset by then. */
     public void later(int ticks, Runnable r) {
         if (!(level() instanceof ServerLevel sl)) return;
@@ -1093,10 +1107,10 @@ public abstract class ZogratisBoss extends Monster implements com.newuniverse.nu
     /** A safe blink: moves the boss to 'to' if its body fits there. */
     public boolean blinkTo(Vec3 to) {
         if (!(level() instanceof ServerLevel sl) || !sl.noCollision(this, getBoundingBox().move(to.subtract(position())))) return false;
-        VfxSpawn.send(sl, VfxShape.SPATIAL_RIFT, position().add(0, 1, 0), position().add(0, 1.5, 0), 0xFF000000 | styleColor(), 12, 0.8f);
+        blinkFx(sl, position());
         teleportTo(to.x, to.y, to.z);
         getNavigation().stop();
-        VfxSpawn.send(sl, VfxShape.SPATIAL_RIFT, to.add(0, 1, 0), to.add(0, 1.5, 0), 0xFF000000 | styleColor(), 12, 0.8f);
+        blinkFx(sl, to);
         sl.playSound(null, blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.5f, 0.6f);
         return true;
     }

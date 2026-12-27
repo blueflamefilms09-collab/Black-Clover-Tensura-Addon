@@ -41,7 +41,7 @@ FORMS = {
     "super_saiyan_god": ("god", "E02828", "FF3030", 0.60),
     "super_saiyan_blue": ("ss", "48B8FF", "40B0FF", 0.60),
     "perfected_super_saiyan_blue": ("ss", "68D0FF", "80D8FF", 0.70),
-    "super_saiyan_blue_kaioken": ("ss", "58A8FF", "FF4060", 0.60),
+    "super_saiyan_blue_kaioken": ("ss", "48B8FF", "40B0FF", 0.60),
     "ultra_instinct_sign": ("ui", "23242C", "B0C8FF", 0.60),
     "perfected_ultra_instinct": ("ui", "DCE6F8", "E8F0FF", 0.70),
     "true_ultra_instinct": ("ui", "F4F8FF", "FFFFFF", 0.80),

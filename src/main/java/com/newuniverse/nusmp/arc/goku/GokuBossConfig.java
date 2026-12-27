@@ -28,7 +28,7 @@ public final class GokuBossConfig {
     public static final ModConfigSpec.DoubleValue EP_START, EP_END, EP_CEILING, EP_MAX_CLIMB, EP_PLAYER_SHARE, EP_REWARD_CAP, FORM_FLOOR, TRUE_SHARE, SPIRIT_SHARE;
     public static final ModConfigSpec.BooleanValue SPLIT_DAMAGE, COUNTER_EFFECTS, COUNTER_FLARE;
     /** 4.107.0: stronger Goku, guaranteed true damage and the new VFX. */
-    public static final ModConfigSpec.BooleanValue POWER_UP, TRUE_GUARANTEE, TRUE_FEEDBACK, FX_RICH, KI_VFX, MAHORAGA_ADAPT;
+    public static final ModConfigSpec.BooleanValue POWER_UP, TRUE_GUARANTEE, TRUE_FEEDBACK, FX_RICH, KI_VFX, SOLID_KI, MAHORAGA_ADAPT;
     public static ModConfigSpec.DoubleValue MIN_HIT_SHARE;
     public static ModConfigSpec.IntValue ADAPT_BASE, ADAPT_HITS_PER, ADAPT_MAX, ADAPT_MAX_MASTERED;
     public static final ModConfigSpec.DoubleValue POWER_HEALTH, POWER_DAMAGE, TRUE_FLOOR;
@@ -90,6 +90,8 @@ public final class GokuBossConfig {
                 .define("richFx", true);
         KI_VFX = b.comment("5.1.0: Goku's Kamehameha, Spirit Bomb charge and drop, power-up shock, fast blows and dodge are drawn with the Dragon Ball Ki layer (the same effects the Saiyan race uses), on top of the particles. One small effect packet per technique, to players within 96 blocks, through the effect budget. False = particles only (5.0).")
                 .define("kiVfx", true);
+        SOLID_KI = b.comment("Dragon Ball rework: Goku's aura, beams, Spirit Bomb, disc, Dragon Fist, God Bind and mines are sent as 3D effects and the dust clouds they replace are left out. Counts only with kiVfx. False = the dust and the few Ki effects of before.")
+                .define("solidKi", true);
         MAHORAGA_ADAPT = b.comment("5.1.1: Omega's adaptation works like Adaptability / Divine General Mahoraga of Tensura More Skills: he learns each kind of damage (melee, projectile, magic, fire, explosion, lightning, other) in stages 1-5 and takes a little LESS of it, never none (see the four numbers below). False = the old Great Sage adaptation (6% per hit from the 4th hit, up to 75% less, forgetting 10% every 10 s).")
                 .define("mahoragaAdapt", true);
         MIN_HIT_SHARE = b.comment("5.2.0: a hit that lands on Goku always deals at least this share of what it would have dealt before his form defence, adaptation and Kaio-ken strain (0.35 = a third and a bit). 0 = no floor (5.1.1).")
@@ -319,6 +321,8 @@ public final class GokuBossConfig {
     public static boolean richFx() { return get(FX_RICH); }
 
     public static boolean kiVfx() { return get(KI_VFX); }
+
+    public static boolean solidKi() { return kiVfx() && get(SOLID_KI); }
 
     public static boolean mahoragaAdapt() { return get(MAHORAGA_ADAPT); }
 

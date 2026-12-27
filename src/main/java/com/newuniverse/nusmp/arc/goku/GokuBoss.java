@@ -566,6 +566,7 @@ public class GokuBoss extends ArcBoss {
         windLeft--;
         getNavigation().stop();
         int rgb = GokuLadder.rgb(pending);
+        if (windLeft % 20 == 0 || windLeft == GokuLadder.WINDUP - 1 || windLeft == GokuLadder.WINDUP / 2) GokuFx.auraSolid(sl, this, pending, kaioActive());
         Vec3 mid = position().add(0, getBbHeight() * 0.5, 0);
         if (windLeft % 4 == 0) GokuFx.gather(sl, mid, 1.6, rgb, 8);
         if (windLeft % 2 == 0) GokuFx.helix(sl, position(), getBbHeight() + 0.6, 1.1, rgb, windLeft);
@@ -734,6 +735,8 @@ public class GokuBoss extends ArcBoss {
         BossSpeech.say(this, BossLines.GOKU, "kaioken_burst");           // said at the start of the cast; this one only speaks when he was not casting it
         if (level() instanceof ServerLevel sl) {
             GokuFx.burst(sl, position().add(0, getBbHeight() * 0.5, 0), 0xE03020, 14);
+            if (GokuFx.solid()) GokuFx.kiShock(sl, position(), 0xFF4060, 3f);
+            GokuFx.auraSolid(sl, this, formIdx(), true);
             sl.playSound(null, blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 2f, 1.6f);
         }
     }
@@ -750,6 +753,7 @@ public class GokuBoss extends ArcBoss {
         int idx = formIdx(), rk = rank();
         boolean kaio = kaioActive();
         if (idx == 0 && !kaio) return;
+        if (tickCount % 20 == 0 && pending < 0) GokuFx.auraSolid(sl, this, idx, kaio);
         GokuFx.aura(sl, this, kaio && rk <= kaioUpTo() ? 0xE03020 : GokuLadder.rgb(idx), GokuLadder.electric(idx) || kaio);
         if (rk >= dodgeFrom() && tickCount % 20 == 0 && tickCount >= dodgeReadyAt) GokuFx.shimmer(sl, this, 4);   // the dodge is ready: the players can see it
         if (GokuLadder.MASTERED.equals(GokuLadder.stepAny(idx).id()) && tickCount % 20 == 0) GokuFx.ring(sl, position(), 1.6, GokuLadder.rgb(idx), 10);   // Mastered Ultra Instinct: a silver halo on the ground
@@ -917,8 +921,7 @@ public class GokuBoss extends ArcBoss {
         Vec3 to = from.add(aim.normalize().scale(reach));
         BlockHitResult hit = sl.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         Vec3 end = hit.getType() == HitResult.Type.MISS ? to : hit.getLocation();
-        GokuFx.beam(sl, from, end, rgb);
-        GokuFx.kiBeam(sl, from, end, rgb, (float) radius * 0.5f);
+        GokuFx.shoot(sl, this, from, end, rgb, (float) radius * 0.5f);
         swing(InteractionHand.MAIN_HAND);
         int hits = 0;
         float dmg = base() * mul;
@@ -943,8 +946,7 @@ public class GokuBoss extends ArcBoss {
         Vec3 to = from.add(dir.normalize().scale(reach));
         BlockHitResult hit = sl.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         Vec3 end = hit.getType() == HitResult.Type.MISS ? to : hit.getLocation();
-        GokuFx.beam(sl, from, end, rgb);
-        GokuFx.kiBeam(sl, from, end, rgb, (float) radius * 0.5f);
+        GokuFx.shoot(sl, this, from, end, rgb, (float) radius * 0.5f);
         swing(InteractionHand.MAIN_HAND);
         int hits = 0;
         float dmg = base() * mul;
@@ -981,9 +983,14 @@ public class GokuBoss extends ArcBoss {
             }
         }
         bombSpot = null;
-        GokuFx.burst(sl, at.add(0, 1, 0), rgb, 24);
         GokuFx.ring(sl, at, radius, rgb, 24);
-        GokuFx.kiShock(sl, at, rgb, (float) radius);
+        if (GokuFx.solid()) {
+            GokuFx.fall(sl, this, position().add(0, getBbHeight() + 2.5, 0), at.add(0, 1, 0), rgb, 3f);
+            later(GokuFx.FALL_TICKS - 1, () -> GokuFx.kiShock(sl, at, rgb, (float) radius));
+        } else {
+            GokuFx.burst(sl, at.add(0, 1, 0), rgb, 24);
+            GokuFx.kiShock(sl, at, rgb, (float) radius);
+        }
         sl.playSound(null, BlockPos.containing(at), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 4f, 0.5f);
         crater(BlockPos.containing(at), 2);
         return hits;
@@ -1277,6 +1284,18 @@ public class GokuBoss extends ArcBoss {
         applyScaling(GokuBossConfig.params());
     }
 
+    /** The admin cast: he turns to the target, as in a fight. */
+    private void faceFor(LivingEntity t) {
+        lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, t.getEyePosition());
+        setYBodyRot(getYRot());
+    }
+
+    @Override protected boolean styleDust() { return !GokuFx.solid(); }
+
+    @Override protected void blinkFx(net.minecraft.server.level.ServerLevel sl, Vec3 at) {
+        if (GokuFx.solid()) GokuFx.burst(sl, at.add(0, 1, 0), GokuLadder.rgb(formIdx()), 6); else super.blinkFx(sl, at);
+    }
+
     /** Starts the move at once on {@code target}: its warning every third tick for its wind-up, then the move. No cooldown, no form check, no long-move gap (for testing). False when he has no such move. */
     public boolean adminCast(String id, LivingEntity target) {
         for (Move m : moves()) {
@@ -1284,9 +1303,9 @@ public class GokuBoss extends ArcBoss {
             int wind = Math.max(1, m.windUpTicks());
             for (int t = 0; t < wind; t += 3) {
                 final int left = wind - t;
-                if (m.tell() != null) later(t, () -> m.tell().tell(this, target, left, wind));
+                later(t, () -> { showCast(moveIndex(id), left, wind); faceFor(target); if (m.tell() != null) m.tell().tell(this, target, left, wind); });
             }
-            later(wind, () -> m.run().run(this, target));
+            later(wind, () -> { showCast(-1, 0, 1); faceFor(target); m.run().run(this, target); });
             return true;
         }
         return false;

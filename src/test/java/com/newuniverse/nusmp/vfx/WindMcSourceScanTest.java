@@ -119,7 +119,7 @@ class WindMcSourceScanTest {
     @Test
     void thePixelTexturesAreSampledNearestAndTheProbeStillWrapsEveryLayer() {
         String buf = code(read("vfx/client/VfxVertexBuffer.java"));
-        assertTrue(buf.contains("setFilter(!com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false)"), "the pixel textures are not smoothed");
+        assertTrue(buf.contains("setFilter(b.blend != VfxBlend.SOLID && !com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false)"), "the pixel textures are not smoothed");
         assertEquals(1, buf.split("setFilter\\(", -1).length - 1, "one filter decision per batch, not per quad");
         String mgr = code(read("vfx/client/VfxManager.java"));
         assertTrue(mgr.contains("PerfProbe.end(layerSection(inst.layer), lt)"), "the performance probe times every layer, WindMcLayer included (c.vfx.layer.WindMcLayer)");

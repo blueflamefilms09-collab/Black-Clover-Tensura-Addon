@@ -44,6 +44,8 @@
   },
 
   "themes": [
+    ["saiyan/**", "skill.ki"],
+    ["arc/goku/**", "skill.ki"],
     ["boss/LuciusSpells.java", "boss.lucius"],
     ["celestial/SpiritKingEntity.java", "boss.celestial"],
     ["celestial/**", "skill.celestial"],
