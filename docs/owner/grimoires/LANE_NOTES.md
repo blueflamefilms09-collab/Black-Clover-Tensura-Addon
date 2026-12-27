@@ -576,3 +576,8 @@ Seen in the game pictures of slice 39: the cuff of a sleeve came through the glo
 - FIXED: `MagicWear.fit` wears the glove 13% and the boot shaft 16% wider up to its narrow part (claws and toe keep their size), the sole lies under the shoe; the boot has a sole face (`tools/blender/magic_wear.py`, `thunder_boot.txt`). Cost: 1 face more per boot, worked out once when the model is read.
 - FIXED (owner: "the claws aren't facing inwards like they should be in first person"): in your own view the gloves are turned half round (`TimeArms.hand`), palms and claws towards each other, thumbs up; before / after `previews/slice41_claws_first_person.jpg`. Seen by others: unchanged.
 - KEPT: size of claws, toes and flares, colours, timing. Test: `FlowSpellsTest.noClothShowsThroughGlovesAndBoots`.
+
+## Slice 42: slices 40 and 41 seen in the game; the build of them fixed
+- SEEN in the real client: claws curl inwards (empty hands and sword); every seal, old next to new; all four colours (`previews/slice42_game_*.jpg`). The two blue-and-gold scenes were empty the first time: the picture run cut "old_" out of "bluegold_" (`FlowShots`), the game itself was right.
+- FIXED: the jar build of 25d0552bf failed on `SkillAnime2VfxAssetTest` (the Sealing book had its own copy of the shared circle and burst). Now `GrimoireBook.colorFor(player)` gives the colour and the shared code sends them. No change in looks, cost or numbers.
+- Local check: about 72 test classes need the game and only run in CI; before a push, look through them for texts of the changed files as well.
