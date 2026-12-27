@@ -561,3 +561,11 @@ Built after those pictures (WAITING for the owner's yes, not in the mod):
 - **Cost** (`FlowSpellsTest`): blades 344 faces, gloves under 900, boots under 700 for the nearest wearer; for the fourth wearer on 344, 530, 430. One packet per cast to players nearby, no entities, no work per tick on the server, no allocation per frame.
 - **Admin**: `/anime_multiverse vfx slash_blades | thunder_gloves | thunder_boots` puts them on without a spell.
 - Models made in Blender: all three (`tools/blender/magic_wear.py`).
+
+## Slice 40: sealing redraw, DRAFT, PAUSED (owner, 2026-12-27: everything stopped; "Save drafts, stay paused")
+NOT in the mod, not shown to the owner as finished, no yes yet. Files: `drafts/sealing/` (SealBoxes = the effects, the rest = picture tool), pictures `previews/slice40_sealing_draft_moves.jpg`, `slice40_sealing_draft_colours.jpg` (the moves picture shows an older barrier with one low lock).
+- Owner's wish: seals are orbs or boxes, not only chains. Sealing Chains keeps its chains. Trinity Seal = three overlapping boxes, a cool shape, crushed until it vanishes. Sealing Barrier = golden orb like the time bubble with chains wrapped round it. Colours for Sealing Magic only: gold, blue, blue + gold, blue + silver, if possible chosen by the player.
+- Drawn: `trinity` (at most 505 faces seen), `ward` = barrier (2306), `one` = one box for Grand Seal / Forbidden Seal Art (200), `orb` for Seal (1258), each in the four colours.
+- Still wrong: the three locks on the barrier hang beside the chains instead of where they cross, and stay gold in every colour; the barrier is near the 2600 face limit; the view from inside the barrier was not checked.
+- To build it: `SealFlow.lock` must lose its `private`. New shapes go after THUNDER_BOOTS, setting `visual.flowingMagic` off = old look.
+- Next: fix the locks, old next to new, the colours and a short video to the owner, then their yes, then the mod.
