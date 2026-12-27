@@ -194,7 +194,7 @@ public final class AvatarCreatorScreen extends Screen {
     private void button(GuiGraphics g, int x, int y, int w, int h, String label, boolean on, int mx, int my, Runnable run) {
         boolean over = mx >= x && mx < x + w && my >= y && my < y + h;
         box(g, x, y, w, h, 3, on ? 0x7078DEFF : over ? 0x4078DEFF : 0x60000000, on || over ? RIM : RIM2);
-        centred(g, label, x + w / 2, y + (h - 6) / 2, TEXT, 0.7f);
+        centred(g, label, x + w / 2, y + (h - 6) / 2, TEXT, Math.min(0.7f, (w - 6f) / font.width(label)));   // a long word shrinks to its button
         buttons.add(new Btn(x, y, w, h, run));
     }
 

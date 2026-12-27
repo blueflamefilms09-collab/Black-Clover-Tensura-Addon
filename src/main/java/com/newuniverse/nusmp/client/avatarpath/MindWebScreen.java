@@ -512,7 +512,7 @@ public final class MindWebScreen extends Screen {
                 String o = orders[k];
                 button(g, px + 8 + (k % 3) * 45, y + 25 + (k / 3) * 16, 43, 14, o.equals("free") ? "Live free" : nice(o), v.getString("order").equalsIgnoreCase(o), mx, my, () -> ask("order", sel, o));
             }
-            text(g, "Persona", px + 8, y + 74, DIM, 0.7f);
+            text(g, "Persona", px + 8, y + 75, DIM, 0.6f);
             String[] personas = {"calm", "proud", "fierce", "quiet"};
             int[] at = {35, 58, 84, 115, 141};                      // each button as wide as its word
             for (int k = 0; k < 4; k++) {
