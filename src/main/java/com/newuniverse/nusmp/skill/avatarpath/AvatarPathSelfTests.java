@@ -42,6 +42,10 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.load", AvatarPathSelfTests::load);
         SelfTests.register("avatarpath.forge", AvatarPathSelfTests::forge);
         SelfTests.register("avatarpath.tune", AvatarPathSelfTests::tune);
+        SelfTests.register("avatarpath.free", AvatarPathSelfTests::free);
+        SelfTests.register("avatarpath.grudge", AvatarPathSelfTests::grudge);
+        SelfTests.register("avatarpath.arms", AvatarPathSelfTests::arms);
+        SelfTests.register("avatarpath.show", AvatarPathSelfTests::show);
     }
 
     private static Result skill(MinecraftServer s) {
@@ -452,6 +456,121 @@ final class AvatarPathSelfTests {
             p.getInventory().clearContent();
             floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()));
         }
+    }
+
+    /** A maker with one avatar on a meadow in the sky; everything is taken away again afterwards. */
+    private static Result meadow(MinecraftServer s, String name, int half, java.util.function.BiFunction<net.minecraft.server.level.ServerPlayer, AvatarRoster.Individual, Result> what) {
+        var level = s.overworld();
+        var spawn = level.getSharedSpawnPos();
+        var base = new net.minecraft.core.BlockPos(spawn.getX() + 96, 220, spawn.getZ() + 40);
+        var p = SelfTests.standIn(level, name, base.getX() + 0.5, base.getY(), base.getZ() + 0.5);
+        var skills = SkillAPI.getSkillsFrom(p);
+        AvatarRoster.get(s).clear(p.getUUID());
+        var all = new net.minecraft.world.phys.AABB(base).inflate(half + 8, 30, half + 8);
+        try {
+            for (var b : net.minecraft.core.BlockPos.betweenClosed(base.offset(-half, -3, -half), base.offset(half, -1, half)))
+                level.setBlock(b, (b.getY() == base.getY() - 1 ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : net.minecraft.world.level.block.Blocks.STONE).defaultBlockState(), 2);
+            var creator = NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
+            creator.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+            skills.learnSkill(creator);
+            var held = AvatarPathService.held(p).orElse(null);
+            if (held == null) return Result.fail("no skill held");
+            var at = AvatarPathService.birth(p);
+            if (at == null || at.distanceTo(p.position()) > 6) return Result.fail("it would be born at " + at + ", not beside its maker");
+            return what.apply(p, AvatarPathService.make(p, held, at, 1000, "HUMAN", x -> { }));
+        } finally {
+            AvatarPathService.clear(s, p.getUUID());
+            skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
+            p.getInventory().clearContent();
+            level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, all).forEach(net.minecraft.world.entity.Entity::discard);
+            for (var b : net.minecraft.core.BlockPos.betweenClosed(base.offset(-half - 2, -6, -half - 2), base.offset(half + 2, 24, half + 2))) if (!level.getBlockState(b).isAir()) level.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
+        }
+    }
+
+    /** A free avatar really builds a whole house and furnishes it, and every other thing it does alone runs without a fault. */
+    private static Result free(MinecraftServer s) {
+        return meadow(s, "avatar_free", 24, (p, i) -> {
+            CloneEntity c = AvatarPathService.body(s, p.getUUID(), i);
+            if (c == null) return Result.fail("no body");
+            AvatarLife.stock(c);
+            i.order = AvatarRecords.Order.FREE;
+            AvatarPathService.applyOrder(c, i);
+            long t0 = System.nanoTime();
+            var m = i.mind;
+            AvatarLife.trial(c, i, p, AvatarMind.Goal.BUILD, 400, m::hasHome);
+            if (!m.hasHome()) return Result.fail("it found no place on an empty meadow");
+            var plan = AvatarHouse.plan(m.homeStyle);
+            for (int more = 0; more < 6 && m.built < plan.size(); more++) {
+                AvatarLife.trial(c, i, p, AvatarMind.Goal.BUILD, 300, () -> m.built >= plan.size());
+                if (m.built < plan.size()) AvatarLife.stock(c);
+            }
+            if (m.built < plan.size()) return Result.fail("its " + AvatarHouse.NAMES[m.homeStyle] + " stopped at " + m.built + " of " + plan.size() + ", " + AvatarLife.describe(i));
+            int stands = 0, walls = 0;
+            for (var part : plan) if (!AvatarHouse.late(part.role())) { walls++; if (!c.level().getBlockState(AvatarLife.world(m, part.x(), part.y(), part.z())).isAir()) stands++; }
+            if (stands < walls * 0.9) return Result.fail("only " + stands + " of " + walls + " parts of the house stand");
+            StringBuilder did = new StringBuilder();
+            for (AvatarMind.Goal g : AvatarMind.Goal.values()) {
+                if (g == AvatarMind.Goal.NETHER || g == AvatarMind.Goal.EXPLORE) continue;                        // both leave the meadow
+                int came;
+                try { came = AvatarLife.trial(c, i, p, g, 40, () -> false); } catch (RuntimeException e) { return Result.fail(g + " threw " + e + " at " + (e.getStackTrace().length > 0 ? e.getStackTrace()[0] : "?")); }
+                if (!c.isAlive()) return Result.fail("it died of " + g);
+                did.append(g.name().toLowerCase(java.util.Locale.ROOT)).append(' ').append(came).append(' ');
+            }
+            i.name = "Free";
+            return Result.ok(AvatarHouse.NAMES[m.homeStyle] + " of " + plan.size() + " parts, " + stands + "/" + walls + " standing; " + did + "in " + (System.nanoTime() - t0) / 1_000_000 + " ms");
+        });
+    }
+
+    /** Hunting cuts the bond, peace ties it again, and nobody takes an avatar's skills. */
+    private static Result grudge(MinecraftServer s) {
+        return meadow(s, "avatar_grudge", 6, (p, i) -> {
+            CloneEntity c = AvatarPathService.body(s, p.getUUID(), i);
+            if (c == null) return Result.fail("no body");
+            if (AvatarPathConfig.skillGuard() && (!AvatarGrudge.guarded(c) || AvatarGrudge.guarded(p))) return Result.fail("the wrong one is guarded");
+            i.mind.grudge = AvatarMind.Grudge.PRIDE;
+            i.mind.bond = -80;
+            i.mind.neglect = AvatarPathConfig.grudgeMinutes() * 60 + 60;
+            if (!i.mind.turns(AvatarPathConfig.grudgeMinutes())) return Result.fail("left alone for so long, it still does not mind");
+            AvatarGrudge.start(s, p, i);
+            if (!i.mind.hunting || p.getUUID().equals(c.getOwnerUUID())) return Result.fail("it is still its maker's");
+            AvatarRoster.Individual kept = AvatarRoster.load(AvatarRoster.get(s).save(new CompoundTag(), s.registryAccess()), s.registryAccess()).find(p.getUUID(), i.id);
+            if (kept == null || !kept.mind.hunting || kept.mind.grudge != AvatarMind.Grudge.PRIDE) return Result.fail("the grudge is lost in a save");
+            AvatarGrudge.end(s, p, i, "pleased");
+            if (i.mind.hunting || !p.getUUID().equals(c.getOwnerUUID()) || i.mind.grudge != AvatarMind.Grudge.NONE) return Result.fail("no peace");
+            AvatarRoster.Individual quiet = new AvatarRoster.Individual();
+            quiet.mind.neglect = 1_000_000;
+            if (quiet.mind.turns(1)) return Result.fail("one without a grudge would hunt");
+            return Result.ok("hunts, is kept in a save, makes peace, skills guarded");
+        });
+    }
+
+    /** Every weapon at every quality exists, better costs more, and every art and summon is a real Tensura skill. */
+    private static Result arms(MinecraftServer s) {
+        StringBuilder list = new StringBuilder();
+        for (int t = 1; t < AvatarLooks.WEAPONS.length; t++) {
+            var kinds = new java.util.HashSet<net.minecraft.world.item.Item>();
+            for (int q = 0; q < AvatarLooks.QUALITIES.length; q++) {
+                ItemStack w = AvatarKit.weapon("HUMAN", AvatarLooks.weapon(t, q));
+                if (w.isEmpty()) return Result.fail("no " + AvatarLooks.WEAPONS[t] + " of quality " + q);
+                kinds.add(w.getItem());
+                if (q > 0 && AvatarPathConfig.weaponPrice(AvatarLooks.weapon(t, q)) <= AvatarPathConfig.weaponPrice(AvatarLooks.weapon(t, q - 1))) return Result.fail("better does not cost more");
+            }
+            if (kinds.size() < 3) return Result.fail(AvatarLooks.WEAPONS[t] + " has only " + kinds);
+            list.append(AvatarLooks.WEAPONS[t]).append(' ').append(kinds.size()).append(", ");
+        }
+        var arts = new java.util.HashSet<String>();
+        for (var l : java.util.List.of(AvatarArts.BLADE, AvatarArts.FIST, AvatarArts.FAR, AvatarArts.RAISE)) arts.addAll(l);
+        for (String o : java.util.List.of("Necromancer", "Sorcerer", "Druid")) for (int stage = 1; stage < 6; stage++) for (String f : java.util.List.of("HUMAN", "ELF", "LIZARDMAN")) arts.add(AvatarArts.summon(UUID.randomUUID(), f, o, stage));
+        for (String a : arts) if (AvatarGrowth.skill("tensura:" + a) == null) return Result.fail("Tensura has no " + a);
+        return Result.ok(list + "" + arts.size() + " arts and summons");
+    }
+
+    /** Each effect finds its bodies and goes out (nobody is near to see it). */
+    private static Result show(MinecraftServer s) {
+        return meadow(s, "avatar_show", 6, (p, i) -> {
+            for (int k = 0; k < AvatarShow.NAMES.size(); k++) if (!AvatarShow.test(p, k)) return Result.fail(AvatarShow.NAMES.get(k) + " found no body");
+            return Result.ok("seven effects sent");
+        });
     }
 
     /** What one fighting avatar costs the server per tick, everything included (Tensura's brain, its skills, ours). The limit is far above the usual so a busy test machine does not fail it. */

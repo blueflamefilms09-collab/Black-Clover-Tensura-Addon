@@ -49,6 +49,7 @@ public final class AvatarCloneRenderer extends CloneRenderer {
 
     @Override
     public void render(CloneEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (AvatarStage.draw(e, yaw, partial, pose, buffers, light)) return;
         AvatarPathNet.Look look = LOOKS.get(e.getId());
         if (look != null && !look.race().isEmpty() && AvatarPuppet.usable()) {
             if (AvatarPuppet.of(e, look).draw(e.getHeight() * e.getScale(), yaw, partial, pose, buffers, light)) {

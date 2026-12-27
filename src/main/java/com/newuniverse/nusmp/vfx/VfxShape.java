@@ -618,7 +618,10 @@ public enum VfxShape {
     ONE_FOR_ALL,
 
     // ---- Half-Cold Half-Hot (docs/owner/mha/half_cold_half_hot), drawn by vfx.client.layer.HchhLayer: the seed is the phase (skill.hchh.HeatRules.FX_*). Looks only.
-    HALF_COLD_HALF_HOT;
+    HALF_COLD_HALF_HOT,
+
+    // ---- The seven effects of Creator of Avatars / God of Avatars (docs/owner/handoff/avatars.md), drawn by vfx.client.layer.AvatarFxLayer; sent with their bodies in AvatarPathNet.Show. Looks only.
+    AVATAR_FX;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

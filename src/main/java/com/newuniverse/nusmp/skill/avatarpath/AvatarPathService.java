@@ -123,6 +123,38 @@ public final class AvatarPathService {
         return last;
     }
 
+    /** A place to stand {@code far} blocks from {@code from} along the flat direction {@code way}, up to two blocks higher or lower; null when there is none. At most 5 look ups. */
+    static Vec3 stand(ServerPlayer p, net.minecraft.server.level.ServerLevel level, Vec3 from, Vec3 way, double far) {
+        AABB box = p.getType().getDimensions().makeBoundingBox(Vec3.ZERO);
+        for (int dy : new int[]{0, 1, -1, 2, -2}) {
+            BlockPos b = BlockPos.containing(from.x + way.x * far, from.y + 0.1 + dy, from.z + way.z * far);
+            Vec3 v = Vec3.atBottomCenterOf(b);
+            if (level.isLoaded(b) && !level.getBlockState(b.below()).getCollisionShape(level, b.below()).isEmpty() && level.getFluidState(b).isEmpty() && level.noCollision(box.move(v))) return v;
+        }
+        return null;
+    }
+
+    /** Where a new avatar is born: a few steps in front of its maker, so that they see it happen; else any free spot beside them. */
+    static Vec3 birth(ServerPlayer p) {
+        Vec3 look = Vec3.directionFromRotation(0, p.getYRot());
+        for (int far = 4; far >= 2; far--) for (int turn : new int[]{0, 1, -1}) {
+            Vec3 at = stand(p, p.serverLevel(), p.position(), look.yRot(turn * 0.6f), far);
+            if (at != null && p.level().clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(), at.add(0, 1.4, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) return at;
+        }
+        return spot(p);
+    }
+
+    /** For the admin's eyes and the screenshot run. */
+    public static String lifeOf(AvatarRoster.Individual i) { return AvatarLife.describe(i); }
+    public static BlockPos homeOf(AvatarRoster.Individual i) { return i.mind.hasHome() ? BlockPos.of(i.mind.home) : null; }
+
+    static void face(CloneEntity c, Vec3 to) {
+        float yaw = (float) Math.toDegrees(Math.atan2(-(to.x - c.getX()), to.z - c.getZ()));
+        c.setYRot(yaw);
+        c.setYBodyRot(yaw);
+        c.setYHeadRot(yaw);
+    }
+
     /** Makes the body and its record. The magicule price is already paid; it becomes the avatar's own. */
     public static AvatarRoster.Individual make(ServerPlayer p, ManasSkillInstance instance, Vec3 at, double magicule) {
         return make(p, instance, at, magicule, AvatarRules.Family.HUMAN);

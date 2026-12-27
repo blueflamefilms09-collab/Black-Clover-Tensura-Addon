@@ -168,6 +168,7 @@ public final class AvatarPossession {
         r.put("lent", lent);
         write(p, r);
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, AvatarPathService.look(p.getId(), i));
+        AvatarShow.possess(p, vessel);
         AvatarPathService.say(p, "possessed", "You are %s. Press %s to return to your own body.", i.name, Component.keybind("key.anime_multiverse.avatar_return"));
         return true;
     }

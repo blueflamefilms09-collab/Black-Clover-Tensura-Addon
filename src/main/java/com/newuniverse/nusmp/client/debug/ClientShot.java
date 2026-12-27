@@ -183,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -769,7 +769,54 @@ public final class ClientShot {
                 stage = 101;
                 wait = 60;
             }
-            case 101 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = true; p.setXRot(8); stage = 102; wait = 20; }
+            case 101 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = true; p.setXRot(8); stage = "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1600 : 102; wait = 20; }
+            case 1600 -> {                                                                   // the seven avatar effects from the side, then a free avatar at work (commit token [shot-avatarfx])
+                style(mc, p, 0, new int[]{9, 3, 0, 0, 0}, new int[]{4, 9, 0, 0, 0}, new int[]{16, 5, 0, 0, 0}, "HUMAN", "OGRE", "ELF");
+                fx = 0;
+                stage = 1601;
+                wait = 60;
+            }
+            case 1601 -> {                                                                   // everybody to their places, the camera beside them
+                mc.setCameraEntity(p);
+                fxPlaces(mc, p, fx);
+                fxStep = 0;
+                stage = 1602;
+                wait = 25;
+            }
+            case 1602 -> { fxCamera(mc, p, fx); avatarScene(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2).withSuppressedOutput(), "avatarpath admin effect @s " + com.newuniverse.nusmp.skill.avatarpath.AvatarShow.NAMES.get(fx))); stage = 1603; wait = Math.round(com.newuniverse.nusmp.skill.avatarpath.AvatarShow.TICKS[fx] * FX_AT[0]); }
+            case 1603 -> {
+                shot(mc, "avatarfx_" + fx + com.newuniverse.nusmp.skill.avatarpath.AvatarShow.NAMES.get(fx) + "_" + fxStep);
+                int all = com.newuniverse.nusmp.skill.avatarpath.AvatarShow.TICKS[fx];
+                if (++fxStep < FX_AT.length) { wait = Math.max(1, Math.round(all * (FX_AT[fxStep] - FX_AT[fxStep - 1]))); break; }
+                wait = Math.round(all * (1.1f - FX_AT[FX_AT.length - 1])) + 5;
+                stage = ++fx < 7 ? 1601 : 1604;
+            }
+            case 1604 -> {                                                                   // one of them lives on its own: it carries wood and stone, and the days run fast
+                mc.setCameraEntity(p);
+                avatarScene(mc, p, sp -> {
+                    var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(0));
+                    if (body != null) { body.setStatic(false); body.setNoAi(false); }
+                    for (String c : new String[]{"avatarpath admin stock @s 1", "avatarpath admin free @s 1", "tp @s ~60 ~ ~60", "gamemode creative @s", "avatarpath admin mind @s 1"}) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4), c);
+                });
+                fxStep = 0;
+                stage = 1605;
+                wait = 700;
+            }
+            case 1605 -> {                                                                   // a look at its house from above, four times while it grows
+                avatarScene(mc, p, sp -> {
+                    String said = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.lifeOf(SHOWN.get(0));
+                    say("avatar life: " + said);
+                    var home = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.homeOf(SHOWN.get(0));
+                    var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(0));
+                    var at = home != null ? home.getCenter() : body != null ? body.position() : sp.position();
+                    sp.getAbilities().flying = true;
+                    sp.onUpdateAbilities();
+                    sp.teleportTo(sp.serverLevel(), at.x + 11, at.y + 8, at.z + 11, 135, 28);
+                });
+                stage = 1606;
+                wait = 30;
+            }
+            case 1606 -> { shot(mc, "avatarlife_" + fxStep); stage = ++fxStep < 6 ? 1605 : 99; wait = 1000; }
             case 102 -> { shot(mc, "system_avatars_0_world"); redress(mc, p, "HARPY", "SLIME", "DWARF"); stage = 110; wait = 20; }
             case 110 -> { shot(mc, "system_avatars_8_world"); redress(mc, p, "BEASTFOLK", "DAEMON", "LIZARDMAN"); stage = 111; wait = 20; }
             case 111 -> { shot(mc, "system_avatars_9_world"); redress(mc, p, "GIANT", "WIGHT", "VAMPIRE"); stage = 112; wait = 20; }
@@ -1092,6 +1139,38 @@ public final class ClientShot {
     }
 
     private static int suit;
+
+    /** The moments of an effect that are photographed, as shares of its length. */
+    private static final float[] FX_AT = {0.16f, 0.34f, 0.5f, 0.68f, 0.84f};
+    private static int fx, fxStep;
+
+    private static void fxPlaces(Minecraft mc, Player p, int kind) {
+        avatarScene(mc, p, sp -> {
+            sp.teleportTo(sp.serverLevel(), sp.getX(), sp.getY(), sp.getZ(), 0, 0);
+            double[][] at = kind == 5 ? new double[][]{{0, 4}, {-3, 2.3}, {3, 2.3}} : kind == 4 ? new double[][]{{0, 5}, {-2.7, 4.2}, {2.7, 4.2}} : new double[][]{{0, 4}, {-9, -9}, {-10, -9}};
+            for (int k = 0; k < SHOWN.size(); k++) {
+                var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(k));
+                if (body == null) continue;
+                float yaw = kind != 5 ? 180 : k == 0 ? 0 : k == 1 ? -60 : 60;
+                body.moveTo(sp.getX() + at[k][0], sp.getY(), sp.getZ() + at[k][1], yaw, 0);
+                body.setYBodyRot(yaw);
+                body.setYHeadRot(yaw);
+            }
+        });
+    }
+
+    /** A camera beside the two ends, nearer for the small effects. */
+    private static void fxCamera(Minecraft mc, Player p, int kind) {
+        double far = kind >= 4 ? kind == 6 ? 13 : 8.5 : 5.2, up = kind == 6 ? 4.5 : 2.4;
+        var look = new net.minecraft.world.phys.Vec3(p.getX(), p.getY() + (kind == 6 ? 3.2 : 1.1), p.getZ() + (kind == 6 || kind == 2 ? 0 : 2.2));
+        var eye = look.add(far * 0.86, up - 1.1, kind == 2 || kind == 6 ? far * 0.7 : kind == 4 ? -far * 0.62 : far * 0.3);
+        var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, eye.x, eye.y, eye.z);
+        cam.setPos(eye.x, eye.y - cam.getEyeHeight(), eye.z);
+        cam.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, look);
+        cam.setOldPosAndRot();
+        cam.yHeadRotO = cam.yHeadRot = cam.getYRot();
+        mc.setCameraEntity(cam);
+    }
 
     private static final class AvatarShots {
         static void maker(net.minecraft.server.level.ServerPlayer sp) {

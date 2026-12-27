@@ -326,6 +326,7 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.OfaLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.HchhLayer());
+        register(new com.newuniverse.nusmp.vfx.client.layer.AvatarFxLayer());
     }
 
     public void register(AbstractVfxLayer layer) { for (VfxShape s : layer.shapes()) layers.put(s, layer); }

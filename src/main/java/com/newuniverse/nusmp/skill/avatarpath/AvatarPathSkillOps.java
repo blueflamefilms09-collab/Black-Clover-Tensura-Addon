@@ -74,7 +74,7 @@ public final class AvatarPathSkillOps {
         var why = AvatarGrowth.refusal(p, o, key);
         if (why != null) { AvatarPathService.tell(p, why); return; }
         boolean far = AvatarLanding.far(p);
-        Vec3 at = AvatarPathService.spot(p);
+        Vec3 at = AvatarPathService.birth(p);
         if (at == null && far) at = p.position();
         if (at == null) { AvatarPathService.say(p, "no_room", "There is no room beside you."); return; }
         double cost = AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), o.god);
@@ -85,7 +85,11 @@ public final class AvatarPathSkillOps {
         if (far && i.out) {
             AvatarLanding.send(p, i);
             AvatarPathService.say(p, "made_far", "%s is born, far from here. It will wake up in a moment.", i.name);
-        } else AvatarPathService.say(p, "made", "%s is born.", i.name);
+        } else {
+            var body = AvatarPathService.body(p.server, p.getUUID(), i);
+            if (body != null) { AvatarPathService.face(body, p.position()); AvatarShow.create(p, body); }
+            AvatarPathService.say(p, "made", "%s is born.", i.name);
+        }
     }
 
     /** Sneak press: the next avatar becomes the chosen one. */

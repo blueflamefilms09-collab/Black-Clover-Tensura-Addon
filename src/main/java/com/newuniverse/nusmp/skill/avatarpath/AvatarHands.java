@@ -54,6 +54,9 @@ final class AvatarHands {
         sections = SECTIONS;
     }
 
+    /** For the self-tests, which live many seconds inside one tick. */
+    static void fresh() { tick = -1; }
+
     /** The server has no time to spare: living waits. */
     static boolean strained(ServerLevel level) { return level.getServer().getCurrentSmoothedTickTime() > 45; }
 

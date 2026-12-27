@@ -113,6 +113,7 @@ public final class AvatarGod {
         skills.forgetSkill(from);
         o.god = true;
         AvatarRoster.get(p.server).setDirty();
+        AvatarShow.god(p);
         NusmpEvents.fire(p, "avatarpath.unlock", "god");
         return true;
     }
@@ -165,16 +166,23 @@ public final class AvatarGod {
         if (!pay.getAsBoolean()) return false;
         AvatarFocus.end(p.server, p.getUUID(), null);
         List<Back> backs = new ArrayList<>();
+        List<CloneEntity> stood = new ArrayList<>();
+        Vec3 ahead = Vec3.directionFromRotation(0, p.getYRot());
         for (AvatarRoster.Individual i : all) {
             CloneEntity live = AvatarPathService.body(p.server, p.getUUID(), i);
             if (live != null) AvatarPathService.snapshot(live, i);
             backs.add(new Back(i.id, i.out, i.dimension, i.pos));
             if (i.out) AvatarPathService.dismiss(p.server, p.getUUID(), i);
-            Vec3 own = AvatarPathService.spot(p, backs.size() - 1);
+            int n = backs.size() - 1;                                       // the first five in an arc before you, where you see them come
+            Vec3 way = ahead.yRot(new float[]{0, 0.55f, -0.55f, 1, -1}[n % 5]), own = n < 5 ? AvatarPathService.stand(p, p.serverLevel(), p.position(), way, n < 3 ? 5 : 6) : null;
+            if (own == null) own = AvatarPathService.spot(p, n);
             AvatarPathService.deploy(p, instance, i, own == null ? at : own);
+            CloneEntity here = AvatarPathService.body(p.server, p.getUUID(), i);
+            if (here != null) { AvatarPathService.face(here, here.position().subtract(ahead)); stood.add(here); }
         }
         LEGIONS.put(p.getUUID(), new Legion(System.currentTimeMillis() + LEGION_SECONDS * 1000L, backs));
         homes(p.server, backs);
+        AvatarShow.legion(p, stood);
         AvatarPathService.say(p, "legion", "Your legion stands with you for %s seconds.", LEGION_SECONDS);
         return true;
     }
@@ -234,6 +242,8 @@ public final class AvatarGod {
         p.stopRiding();
         AvatarPossession.moving = true;                                 // nobody follows through this door: they would undo the trade
         try { p.teleportTo(there, spot.x, spot.y, spot.z, p.getYRot(), p.getXRot()); } finally { AvatarPossession.moving = false; }
+        CloneEntity traded = AvatarPathService.body(p.server, p.getUUID(), i);
+        if (traded != null) AvatarShow.swap(p, traded);
         AvatarPathService.say(p, "swapped", "You and %s have traded places.", i.name);
         return true;
     }
@@ -316,11 +326,16 @@ public final class AvatarGod {
         if (!pay.getAsBoolean()) return false;
         ServerLevel there = (ServerLevel) c.level();
         Vec3 at = c.position();
-        for (AvatarRoster.Individual i : o.avatars.values()) {
-            if (i == to || !i.out || !able(i)) continue;
+        List<AvatarRoster.Individual> coming = o.avatars.values().stream().filter(i -> i != to && i.out && able(i)).toList();
+        List<CloneEntity> ring = new ArrayList<>();
+        for (AvatarRoster.Individual i : coming) {
             AvatarPathService.dismiss(p.server, p.getUUID(), i);
-            AvatarPathService.deploy(p, instance, i, there, at);
+            Vec3 own = AvatarPathService.stand(p, there, at, new Vec3(0, 0, 1).yRot((float) (Math.PI * 2 * ring.size() / coming.size() + 0.63)), 3.5);      // round it, not all in one block
+            AvatarPathService.deploy(p, instance, i, there, own == null ? at : own);
+            CloneEntity here = AvatarPathService.body(p.server, p.getUUID(), i);
+            if (here != null) { AvatarPathService.face(here, at); ring.add(here); }
         }
+        AvatarShow.converge(c, ring);
         AvatarPathService.say(p, "converged", "Your avatars gather at %s.", to.name);
         return true;
     }

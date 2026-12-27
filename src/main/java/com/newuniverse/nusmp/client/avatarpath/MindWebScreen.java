@@ -389,6 +389,28 @@ public final class MindWebScreen extends Screen {
         if (!v.getString("quest").isEmpty()) text(g, "Wish: " + v.getString("quest"), px + 8, line + 31, ACC, 0.55f);
     }
 
+    private static final String[] NEEDS = {"Food", "Rest", "Fun", "Company"}, DRIVES = {"Bold", "Curious", "Diligent", "Greedy", "Social", "Gentle"};
+    private static final int[] NEED_COLORS = {0xFFE09A4A, 0xFF6AA8F0, 0xFF9ADC6A, 0xFFE08AC0};
+
+    /** Who it is, what it needs and what it is at. */
+    private void mind(GuiGraphics g, CompoundTag v, int px, int y) {
+        boolean hunting = v.getBoolean("hunting");
+        text(g, v.getString("first") + " and " + v.getString("second").toLowerCase(Locale.ROOT) + ", level " + v.getInt("level"), px + 8, y, TEXT, 0.65f);
+        text(g, hunting ? "It is hunting you!" : v.getString("feeling"), px + 8, y + 8, hunting ? RED : ACC, 0.65f);
+        int[] needs = v.getIntArray("needs"), drives = v.getIntArray("drives");
+        for (int k = 0; k < Math.min(NEEDS.length, needs.length); k++) {
+            int x = px + 8 + (k % 2) * 67, at = y + 18 + (k / 2) * 11;
+            text(g, NEEDS[k], x, at, DIM, 0.55f);
+            g.fill(x + 27, at, x + 64, at + 4, 0x90000000);
+            g.fill(x + 27, at, x + 27 + 37 * Math.clamp(needs[k], 0, 100) / 100, at + 4, needs[k] < 25 ? RED : NEED_COLORS[k]);
+        }
+        for (int k = 0; k < Math.min(DRIVES.length, drives.length); k++)
+            text(g, DRIVES[k] + " " + drives[k], px + 8 + (k % 3) * 45, y + 41 + (k / 3) * 7, DIM, 0.55f);
+        text(g, font.plainSubstrByWidth("Now: " + (v.getString("busy").isEmpty() ? v.getString("doing").isEmpty() ? nice(v.getString("order")) : v.getString("doing") : v.getString("busy")), 215), px + 8, y + 58, TEXT, 0.6f);
+        text(g, font.plainSubstrByWidth(v.getString("home").isEmpty() ? "It has no home yet." : v.getString("home"), 235), px + 8, y + 66, DIM, 0.55f);
+        text(g, "Live free: it makes its own life until you call it.", px + 8, y + 74, DIM, 0.5f);
+    }
+
     private void panel(GuiGraphics g, ListTag avatars, int sel, int mx, int my) {
         int px = 228, py = 12, pw = W - 12 - px, ph = H - 24;
         box(g, px, py, pw, ph, 7, GLASS, RIM);
@@ -469,18 +491,19 @@ public final class MindWebScreen extends Screen {
         if (tab == 1) {
             if (v == null) return;
             text(g, "Order", px + 8, y + 16, DIM, 0.7f);
-            String[] orders = {"follow", "hold", "guard", "retreat", "train", "work"};
+            String[] orders = {"follow", "hold", "guard", "retreat", "train", "work", "free"};
             for (int k = 0; k < orders.length; k++) {
                 String o = orders[k];
-                button(g, px + 8 + (k % 3) * 45, y + 25 + (k / 3) * 16, 43, 14, nice(o), v.getString("order").equalsIgnoreCase(o), mx, my, () -> ask("order", sel, o));
+                button(g, px + 8 + (k % 3) * 45, y + 25 + (k / 3) * 16, 43, 14, o.equals("free") ? "Live free" : nice(o), v.getString("order").equalsIgnoreCase(o), mx, my, () -> ask("order", sel, o));
             }
-            text(g, "Persona", px + 8, y + 62, DIM, 0.7f);
+            text(g, "Persona", px + 8, y + 74, DIM, 0.7f);
             String[] personas = {"calm", "proud", "fierce", "quiet"};
             for (int k = 0; k < 4; k++) {
                 String o = personas[k];
-                button(g, px + 8 + (k % 2) * 67, y + 71 + (k / 2) * 16, 65, 14, nice(o), v.getString("persona").equalsIgnoreCase(o), mx, my, () -> ask("persona", sel, o));
+                button(g, px + 40 + k * 25, y + 72, 24, 11, nice(o), v.getString("persona").equalsIgnoreCase(o), mx, my, () -> ask("persona", sel, o));
             }
-            if (v.getString("state").equals("dying")) button(g, px + 8, y + 112, 132, 16, "Give a vessel (off hand)", true, mx, my, () -> ask("vessel", sel, ""));
+            mind(g, v, px, y + 90);
+            if (v.getString("state").equals("dying")) button(g, px + 8, y + 172, 132, 15, "Give a vessel (off hand)", true, mx, my, () -> ask("vessel", sel, ""));
             return;
         }
         if (v != null) {

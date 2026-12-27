@@ -441,6 +441,30 @@ final class AvatarLife {
     }
 
     // ------------------------------------------------------------------ doing
+    /** For the self-tests: does one thing for so many looks inside one server tick, its body living along; what goes wrong is thrown. Returns how much of it came to something. */
+    static int trial(CloneEntity c, AvatarRoster.Individual i, ServerPlayer maker, Goal g, int looks, java.util.function.BooleanSupplier over) {
+        Job j = job(i);
+        j.start(g);
+        for (int n = 0; n < looks && c.isAlive() && !over.getAsBoolean(); n++) {
+            AvatarHands.fresh();
+            j.age++;
+            boolean on = act(c, (ServerLevel) c.level(), i, i.mind, j, maker);
+            if (j.goal == null) break;
+            if (!on) j.start(g);
+            for (int k = 0; k < 10 && c.isAlive(); k++) { c.tickCount++; c.tick(); }
+        }
+        int came = j.count;
+        j.goal = null;
+        return came;
+    }
+
+    /** What a settler carries after a good week, for the admin command and the self-tests. */
+    static void stock(CloneEntity c) {
+        for (Object[] s : new Object[][]{{Items.OAK_LOG, 64}, {Items.OAK_LOG, 64}, {Items.OAK_LOG, 64}, {Items.COBBLESTONE, 64}, {Items.COBBLESTONE, 64}, {Items.GLASS, 32}, {Items.WHITE_WOOL, 8}, {Items.COAL, 32},
+                {Items.IRON_INGOT, 24}, {Items.WHEAT_SEEDS, 16}, {Items.COOKED_BEEF, 32}}) AvatarKit.store(c, new ItemStack((Item) s[0], (int) s[1]));
+        AvatarPathService.syncGear(c);
+    }
+
     private static boolean act(CloneEntity c, ServerLevel level, AvatarRoster.Individual i, AvatarMind m, Job j, ServerPlayer maker) {
         return switch (j.goal) {
             case EAT -> { j.doing = "eating"; j.count = 1; yield eat(c, i, m, c.getHealth() < c.getMaxHealth() * 0.6f) && m.need(Need.FOOD) < 85 && j.age < 8; }
