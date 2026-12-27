@@ -78,6 +78,7 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `ceremony.completed` | - | multiverse/Ceremony after the grimoire is handed over |
 | `spell.cast` | magic id = MagicType name lower case (flame, black_oil, world_tree ...) | GrimoireBook.castPage success path |
 | `spell.cast.signature` | magic id | same, when the page is a signature page |
+| `spell.crafted` | iron / magisteel / adamantite / hihiirokane | a crafted Reinforcement page is written into the grimoire |
 | `spell.distinct` | - | fired once the first time a player casts a magic id never cast before; the counter is the number of distinct magics (extra key) |
 | `page.unlocked` | page id (e.g. thread_trap, paladin_conversion) | multiverse/MasteryPages when a page opens |
 | `mastery.max` | - | mastery bar reaches 100% |

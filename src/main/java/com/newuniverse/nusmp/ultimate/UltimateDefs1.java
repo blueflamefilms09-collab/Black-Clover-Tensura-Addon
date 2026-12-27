@@ -53,8 +53,6 @@ final class UltimateDefs1 {
                     d(slow(220, 3), weak(200, 2), fatigue(240, 2)), 0, 0, -2.0, 0.0, 18f, 12f, 14f, "GRAVITY_WELL", "GRAVITY_SINGULARITY", "GRAVITY_IMPACT"),
             new UltimateDef("ultimate_sealing", "book_sealing", "SEALING", "Ultimate Sealing Magic: Grand Seal of Ages", "sealing", "original", 210, 14.0, 14f,
                     d(slow(240, 3), weak(300, 2), fatigue(300, 2)), 0, 0, 0.0, 0.0, 14f, 6f, 5f, "SEALING_FX2", "SEALING_FX3", "SEAL_ORBIT"),
-            new UltimateDef("ultimate_reinforcement", "book_reinforcement", "REINFORCEMENT", "Ultimate Reinforcement Magic: Titan's Final Fist", "reinforcement", "original", 140, 12.0, 48f,
-                    d(weak(300, 2), slow(80, 1), fatigue(200, 1)), 0, 0, 2.5, 0.35, 5f, 2f, 1.5f, "SPIRIT_AURA", "FX_SPIRIT_NOVA", "FX_SPIRIT_NOVA"),
             new UltimateDef("ultimate_beast", "book_beast", "BEAST", "Ultimate Beast Magic: King of the Hunt", "beast", "original", 150, 16.0, 38f,
                     d(new Debuff("minecraft:wither", 140, 0), slow(120, 2), weak(160, 1)), 0, 0, -0.5, 0.2, 16f, 7f, 5f, "BEAST_FX2", "BEAST_FX3", "BEAST_FX3"),
             new UltimateDef("ultimate_bone", "book_bone", "BONE", "Ultimate Bone Magic: Ossuary Cathedral", "bone", "original", 180, 15.0, 36f,

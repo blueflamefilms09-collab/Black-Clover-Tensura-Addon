@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MCM",
+    "CPC",
+    "MCM"
+  ],
+  "key": {
+    "M": { "item": "tensura:hihiirokane_ingot" },
+    "C": { "item": "tensura:high_quality_magic_crystal" },
+    "P": { "item": "minecraft:paper" }
+  },
+  "result": { "id": "anime_multiverse:reinforcement_page_hihiirokane", "count": 1 }
+}

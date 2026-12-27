@@ -53,7 +53,7 @@ public class ElementBook extends GrimoireBook {
     private static VfxShape identity(MagicType magic, VfxShape shape) {
         return switch (magic) {
             case STAR -> VfxShape.STAR_MAGIC;
-            case SHAKUDO, SCALE, SPIKE, NAIL, HAIR -> ShakudoKit.shape(magic, shape);          // 1.93.0: the five rebuilt wiki magics draw their own effects
+            case SHAKUDO, SCALE, SPIKE, NAIL -> ShakudoKit.shape(magic, shape);          // 1.93.0: the four rebuilt wiki magics draw their own effects
             case SAND -> VfxShape.SAND_MAGIC;
             case MIST -> VfxShape.MIST_MAGIC;
             case BONE -> switch (shape) {

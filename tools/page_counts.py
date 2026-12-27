@@ -255,8 +255,8 @@ def registered_books():
     return out
 
 
-WIKI_NEW = ['AIR', 'HAIR', 'MEMORY', 'MINERAL', 'MODIFICATION', 'MUCUS', 'MUD', 'NAIL', 'PERMEATION', 'POISON_PLANT', 'RED_OCHRE', 'ROCK', 'SANDSTONE', 'SCALE',
-            'SHAKUDO', 'SKIN', 'SMOKE', 'SNOW', 'SONG', 'SOUL_CORPSE', 'SOUL', 'SOUND', 'SPIKE', 'SWITCHING', 'TONGUE', 'TREE', 'STONE', 'VINE', 'VORTEX', 'WING']
+WIKI_NEW = ['AIR', 'MEMORY', 'MINERAL', 'MODIFICATION', 'MUCUS', 'MUD', 'NAIL', 'PERMEATION', 'POISON_PLANT', 'RED_OCHRE', 'ROCK', 'SANDSTONE', 'SCALE',
+            'SHAKUDO', 'SMOKE', 'SNOW', 'SONG', 'SOUL_CORPSE', 'SOUL', 'SOUND', 'SPIKE', 'SWITCHING', 'TREE', 'STONE', 'VINE', 'VORTEX', 'WING']
 # the dispatch the compiler resolves for a generic wiki attribute (WikiBooks.attribute): which book class / factory builds it
 SPECIAL = {
     'AIR': ('AirBook', 'create'), 'SMOKE': ('SmokeBook', None), 'SNOW': ('SnowBook', None), 'WING': ('WingBook', None), 'VORTEX': ('VortexBook', None),
@@ -604,14 +604,14 @@ def render_tables(res, sets):
 
 # The phase 2 batches: 8 builders, no two share a book (so no two touch the same page list). Balanced on missing spells; the themes keep the wiki research of a batch together.
 BATCHES = [
-    ('Batch 1: Flame, Lightning, Star and Thread', 'fire magma explosion demon_fire star lightning storm sword reinforcement thread'),
+    ('Batch 1: Flame, Lightning, Star and Thread', 'fire magma explosion demon_fire star lightning storm sword thread'),
     ('Batch 2: Water, Ice, Fluids and Art', 'water mist ice snow demon_ice demon_water bubble ice_wedge gel black_oil mucus food mud eye eyeball creation painting'),
     ('Batch 3: Wind, Air, Sound, Mind and Soul', 'wind air smoke vortex wing sound song memory permeation dream illusion soul soul_corpse'),
     ('Batch 4: Earth, Stone and Metal', 'earth sand sandstone rock red_ochre stone mineral crystal glass corundum iron copper bronze steel mercury shakudo'),
     ('Batch 5: Light, Dark and Curse', 'light demon_light dark shadow curse curse_warding anti_magic forbidden ash blood bone'),
     ('Batch 6: Space, Time, Game and Mirror', 'time spatial gravity compass key mirror copy dice game legion slash kotodama'),
     ('Batch 7: Nature and Beast', 'tree vine plant poison_plant poison fungus cherry_blossom briar world_tree cotton beast demon_beast body'),
-    ('Batch 8: Seal, Transform and Body', 'sealing chain butoh barrier recombination transmutation modification hair nail skin tongue scale spike switching'),
+    ('Batch 8: Seal, Transform and Body', 'sealing chain butoh barrier recombination transmutation modification nail scale spike switching'),
 ]
 
 

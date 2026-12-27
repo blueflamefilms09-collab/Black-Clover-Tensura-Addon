@@ -30,13 +30,6 @@
         "arg": "copy"
       }
     },
-    "e_spell_cast_illusion": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast",
-        "arg": "illusion"
-      }
-    },
     "e_spell_cast_dream": {
       "trigger": "anime_multiverse:event",
       "conditions": {
@@ -142,9 +135,6 @@
     ],
     [
       "e_spell_cast_copy"
-    ],
-    [
-      "e_spell_cast_illusion"
     ],
     [
       "e_spell_cast_dream"

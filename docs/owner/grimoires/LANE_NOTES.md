@@ -472,3 +472,26 @@ General: look at how each magic's own spells work and upgrade the effects of tho
 | Shakudo | the owner does not know what it is: a dark copper-gold alloy from Japan |
 
 Found while checking: the FX shapes of Light, Dice, Compass, Copy, World Tree and Kotodama were never drawn: their layers are stubs that show one dot of glow. The new drawings of slices 30 to 32 replace five of them; Kotodama is still open.
+
+## Slice 33: Tongue, Hair and Skin removed; Reinforcement as four crafted spells
+
+Owner: "do fully remove them", "reinforcement is a spell, or a set of ... 3, 4 spells that the player can craft. Starting from iron all the way up to like Hihikone".
+
+- **REMOVED:** Tongue, Hair and Skin Magic: books, spells, ultimates, signature forms, effects, props, icons, covers, page pictures, sigils, texts, quests, advancements. The three names stay in the enum (their numbers are saved in item models and packets) and the three book ids stay as empty husks.
+- **REPLACED:** the Reinforcement grimoire by four crafted spells (`book/CraftedSpells`): Iron, Magisteel, Adamantite, Hihi'irokane. A page is crafted (four ingots in the corners, four Tensura magic crystals on the sides, paper in the middle), using it writes the spell into the player's grimoire. The spells are the last four pages of every book, hidden until written, and stay with the player through death and a change of magic.
+
+| Spell | Buff | Lasts | Waits | Crystal |
+|---|---|---|---|---|
+| Iron | Speed II, Jump Boost II | 8 s | 10 s | low |
+| Magisteel | Strength II | 10 s | 18 s | medium |
+| Adamantite | Resistance I, Absorption I, thorns | 11 s | 20 s | high |
+| Hihi'irokane | Strength II, Resistance II, Speed I | 14 s | 60 s | high |
+
+The numbers are those of four pages of the old book. They can be worn together, as the old pages could.
+- **Old worlds:** at login a removed book is exchanged (Hair to Thread, Skin and Tongue to Body, Reinforcement to Beast) with its cover, leaves, opened pages and mastery, plus one Sigil of Affinity; a former Reinforcement owner gets all four spells. Fused books that name a removed magic name the new one.
+- **Illusion:** in no roll, tower choice or quest any more; its book, spells and existing owners stay.
+- **Changed by it:** the Mana Zone asked for progress in the Reinforcement book; it asks for three of the four crafted spells now. "Every magic" goals count 100. Elsdocia counts 101.
+- **KEPT:** character hair, the "Tongue" shape of a mixed spell part, aura and prop numbers.
+- **Admin:** `/anime_multiverse grimoire crafted <player> give|take <iron|magisteel|adamantite|hihiirokane|all>`. **Self-test:** `magic.crafted_spells`. **Advancements:** `magic/crafted_iron`, `magic/crafted_hihiirokane`.
+- **Cost:** no tick work; one number per player, sent only when it changes; a cast is one buff cast with one effect packet.
+- **Not done:** the effect of the four spells is the old aura, not drawn new; not seen in the game.

@@ -14,7 +14,7 @@ class GrimoireFlickerAndSigilTest {
     void everyMagicHasASigilTexture() {
         Path dir = Path.of("src/main/resources/assets/anime_multiverse/textures/item/grimoire_book");
         for (MagicType m : MagicType.values())
-            assertTrue(Files.exists(dir.resolve("magic_sigil_" + m.name().toLowerCase(java.util.Locale.ROOT) + ".png")), "sigil for " + m);
+            assertTrue(m.removed() || Files.exists(dir.resolve("magic_sigil_" + m.name().toLowerCase(java.util.Locale.ROOT) + ".png")), "sigil for " + m);
     }
 
     @Test

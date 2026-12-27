@@ -116,7 +116,6 @@ A-buff|icons/legion_buff.png
 A-ultimate|icons/legion_ultimate.png
 A-sym|icons/sym_legion.png
 B-grimoire|grimoire/air.png
-B-grimoire|grimoire/hair.png
 B-grimoire|grimoire/memory.png
 B-grimoire|grimoire/mineral.png
 B-grimoire|grimoire/modification.png
@@ -130,7 +129,6 @@ B-grimoire|grimoire/rock.png
 B-grimoire|grimoire/sandstone.png
 B-grimoire|grimoire/scale.png
 B-grimoire|grimoire/shakudo.png
-B-grimoire|grimoire/skin.png
 B-grimoire|grimoire/smoke.png
 B-grimoire|grimoire/snow.png
 B-grimoire|grimoire/song.png
@@ -139,7 +137,6 @@ B-grimoire|grimoire/soul.png
 B-grimoire|grimoire/sound.png
 B-grimoire|grimoire/spike.png
 B-grimoire|grimoire/switching.png
-B-grimoire|grimoire/tongue.png
 B-grimoire|grimoire/tree.png
 B-grimoire|grimoire/stone.png
 B-grimoire|grimoire/vine.png

@@ -8,7 +8,7 @@ Branches (folders): start, magic, spells, arcs, bosses, relics, weapons, dungeon
 from spec_lib import _crit
 from spec_lib import (Spec, ev, ev_any, ev_all, tick, impossible, have, killed, boss_kill, dimension, talk, effect, consume, slug,
                       _crit)
-from spec_magic import MAGICS, RESTRICTED, BRANCHES
+from spec_magic import MAGICS, RESTRICTED, WITHDRAWN, BRANCHES
 
 S = Spec()
 add = S.add
@@ -139,15 +139,20 @@ for gid, gname, gicon, blurb in GROUPS:
         "Cast a signature page of any magic of the %s." % gname, gicon,
         ev_any(*[("spell.cast.signature", m) for m, _ in fams]), frame="goal", xp=40)
     add("magic/master_" + gid, "magic/signature_" + gid, gname + ": All Magics",
-        "Cast every magic of the %s at least once (%d in all)." % (gname, len(fams)), gicon,
-        ev_all(*[("spell.cast", m) for m, _ in fams]), frame="challenge", xp=150 + 10 * len(fams))
+        "Cast every magic of the %s at least once (%d in all)." % (gname, len([m for m, _ in fams if m not in WITHDRAWN])), gicon,
+        ev_all(*[("spell.cast", m) for m, _ in fams if m not in WITHDRAWN]), frame="challenge", xp=150 + 10 * len(fams))
 for n, ttl, desc, fr, xp in [(5, "Five Kinds of Magic", "Cast five different magics.", "task", 20),
                              (10, "Ten Kinds of Magic", "Cast ten different magics.", "goal", 40),
                              (25, "Two-and-Twenty-Five", "Cast twenty-five different magics.", "goal", 80),
                              (50, "Half a Hundred", "Cast fifty different magics.", "challenge", 200),
-                             (105, "Every Magic There Is", "Cast all 105 magics of the Multiverse.", "challenge", 1000)]:
+                             (105, "Every Magic There Is", "Cast a hundred different magics.", "challenge", 1000)]:
     add("magic/distinct_%d" % n, "magic/awakening", ttl, desc, "minecraft:nether_star" if n >= 50 else "minecraft:enchanted_book",
-        ev("spell.distinct", n), frame=fr, xp=xp)
+        ev("spell.distinct", min(n, 100)), frame=fr, xp=xp)                       # distinct_105 keeps its id; since the owner had magics removed it asks for 100
+# the crafted Reinforcement spells (book.CraftedSpells): "spell.crafted" <metal> when a page is written into the grimoire
+add("magic/crafted_iron", "magic/awakening", "Muscle Magic", "\"I trained my body because I had no magic. You get both!\" - Asta. Craft an Iron Reinforcement Page and write it into your grimoire.",
+    "anime_multiverse:reinforcement_page_iron", ev("spell.crafted", 1, "iron"), xp=20)
+add("magic/crafted_hihiirokane", "magic/crafted_iron", "Surpass Your Limits", "\"Surpass your limits. Right here, right now!\" - Yami. Write Hihi'irokane Reinforcement into your grimoire.",
+    "anime_multiverse:reinforcement_page_hihiirokane", ev("spell.crafted", 1, "hihiirokane"), frame="challenge", xp=150)
 
 # the nine mastery branches used by the quest chapter "Magic Mastery": one signature and one all-casts advancement each
 NAME = {m: n for m, n, _ in MAGICS}
@@ -156,8 +161,8 @@ for bid, btitle, bicon, bblurb, bfams in BRANCHES:
         "Cast a signature page of any magic in this branch (%s)." % bblurb, bicon,
         ev_any(*[("spell.cast.signature", m) for m in bfams]), frame="goal", xp=40)
     add("magic/branch_%s_all" % bid, "magic/branch_%s_signature" % bid, btitle + ": Every Magic",
-        "Cast each of the %d magics of this branch at least once (%s)." % (len(bfams), ", ".join(NAME[m] for m in bfams[:4]) + ", ..."),
-        bicon, ev_all(*[("spell.cast", m) for m in bfams]), frame="challenge", xp=100 + 8 * len(bfams))
+        "Cast each of the %d magics of this branch at least once (%s)." % (len([m for m in bfams if m not in WITHDRAWN]), ", ".join(NAME[m] for m in [m for m in bfams if m not in WITHDRAWN][:4]) + ", ..."),
+        bicon, ev_all(*[("spell.cast", m) for m in bfams if m not in WITHDRAWN]), frame="challenge", xp=100 + 8 * len(bfams))
 
 # =============================================================================================================== spells
 sp = "spells/"
@@ -534,7 +539,7 @@ add(ch + "paladins_5", ch + "root", "An Army of Souls", "Convert five souls into
     ev("paladin.converted", 5), frame="goal", xp=100)
 add(ch + "corpses_10", ch + "root", "Necromancer", "Raise ten soul corpses.", "minecraft:wither_skeleton_skull", ev("corpse.raised", 10),
     frame="goal", xp=100)
-add(ch + "all_magic", ch + "root", "Master of Every Magic", "Cast all 105 magics.", "minecraft:nether_star", ev("spell.distinct", 105),
+add(ch + "all_magic", ch + "root", "Master of Every Magic", "Cast a hundred different magics.", "minecraft:nether_star", ev("spell.distinct", 100),
     frame="challenge", xp=1000)
 add(ch + "genesis_relic", ch + "root", "Genesis in Hand", "Hold a relic of Genesis grade.", "minecraft:nether_star", ev("relic.grade", 1, "genesis"),
     frame="challenge", xp=500)

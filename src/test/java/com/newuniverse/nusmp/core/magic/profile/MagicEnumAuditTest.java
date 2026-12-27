@@ -25,9 +25,10 @@ class MagicEnumAuditTest {
     private static final Path MAIN = Path.of("src/main");
     private static final Path RES = MAIN.resolve("resources/assets/anime_multiverse");
 
-    /** The switch that MagicType.restricted() contained before 1.27.0. */
+    /** The switch that MagicType.restricted() contained before 1.27.0, and what the owner took out since. */
     private static final Set<MagicType> LEGACY_RESTRICTED = Set.of(MagicType.ANTI_MAGIC, MagicType.KOTODAMA, MagicType.DEMON_BEAST, MagicType.CURSE,
-            MagicType.DEMON_FIRE, MagicType.DEMON_ICE, MagicType.DEMON_LIGHT, MagicType.DEMON_WATER);
+            MagicType.DEMON_FIRE, MagicType.DEMON_ICE, MagicType.DEMON_LIGHT, MagicType.DEMON_WATER,
+            MagicType.HAIR, MagicType.SKIN, MagicType.TONGUE, MagicType.REINFORCEMENT, MagicType.ILLUSION);      // removed or out of circulation (owner, 2026-12-27)
 
     @Test
     void restrictedAnswersExactlyAsBefore() {

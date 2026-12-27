@@ -47,7 +47,6 @@ public final class MixSpells {
             SPATIAL;Folded;Sever;Fold;LINE;8;6
             MIRROR;Mirrored;Beam;Hall;LINE;3;6
             SEALING;Binding;Brand;Array;SPOT;10;4
-            REINFORCEMENT;Hardened;Blow;Stomp;SPOT;9;3
             BONE;Ivory;Spur;Field;SPOT;10;5
             BLOOD;Crimson;Whip;Pool;LINE;7;6
             CREATION;Forged;Bolt;Yard;SPOT;10;4
@@ -95,7 +94,6 @@ public final class MixSpells {
             ICE_WEDGE;Wedged;Drop;Row;SKY;7;5
             LEGION;Marching;Charge;Ranks;LINE;11;2
             AIR;Airy;Cannon;Vacuum;SPOT;11;3
-            HAIR;Braided;Lash;Mane;LINE;7;5
             MEMORY;Remembered;Flash;Haze;SPOT;10;4
             MINERAL;Veinstone;Spur;Vein;SPOT;10;5
             MODIFICATION;Grafted;Arm;Works;SPOT;9;5
@@ -109,7 +107,6 @@ public final class MixSpells {
             SANDSTONE;Layered;Slab;Steps;LINE;11;5
             SCALE;Scaled;Flick;Carpet;SPOT;10;2
             SHAKUDO;Burnished;Disc;Court;SPOT;10;6
-            SKIN;Supple;Slap;Rug;LINE;7;3
             SMOKE;Smoky;Jab;Screen;SPOT;9;4
             SNOW;Snowbound;Ball;Fall;SPOT;11;1
             SONG;Singing;Cry;Hymn;LINE;8;3
@@ -117,7 +114,6 @@ public final class MixSpells {
             SOUND;Resounding;Boom;Drum;LINE;8;3
             SPIKE;Spiked;Lance;Field;LINE;10;5
             SWITCHING;Switching;Toss;Floor;SPOT;9;2
-            TONGUE;Lapping;Lash;Carpet;LINE;7;3
             TREE;Wooden;Limb;Wood;LINE;7;5
             STONE;Stony;Block;Henge;SPOT;11;5
             VINE;Twining;Whip;Carpet;LINE;7;5

@@ -16,13 +16,6 @@
     "hidden": false
   },
   "criteria": {
-    "e_spell_cast_signature_reinforcement": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast.signature",
-        "arg": "reinforcement"
-      }
-    },
     "e_spell_cast_signature_body": {
       "trigger": "anime_multiverse:event",
       "conditions": {
@@ -58,47 +51,22 @@
         "arg": "scale"
       }
     },
-    "e_spell_cast_signature_skin": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast.signature",
-        "arg": "skin"
-      }
-    },
     "e_spell_cast_signature_nail": {
       "trigger": "anime_multiverse:event",
       "conditions": {
         "key": "spell.cast.signature",
         "arg": "nail"
       }
-    },
-    "e_spell_cast_signature_hair": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast.signature",
-        "arg": "hair"
-      }
-    },
-    "e_spell_cast_signature_tongue": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast.signature",
-        "arg": "tongue"
-      }
     }
   },
   "requirements": [
     [
-      "e_spell_cast_signature_reinforcement",
       "e_spell_cast_signature_body",
       "e_spell_cast_signature_blood",
       "e_spell_cast_signature_bone",
       "e_spell_cast_signature_beast",
       "e_spell_cast_signature_scale",
-      "e_spell_cast_signature_skin",
-      "e_spell_cast_signature_nail",
-      "e_spell_cast_signature_hair",
-      "e_spell_cast_signature_tongue"
+      "e_spell_cast_signature_nail"
     ]
   ],
   "rewards": {

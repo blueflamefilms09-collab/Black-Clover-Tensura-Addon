@@ -283,7 +283,11 @@ public class GrimoireItem extends Item {
 
     public static CompoundTag data(ItemStack stack) {
         CustomData d = stack.get(DataComponents.CUSTOM_DATA);
-        return d == null ? new CompoundTag() : d.copyTag();
+        if (d == null) return new CompoundTag();
+        CompoundTag t = d.copyTag();
+        if (t.contains("Magic")) t.putString("Magic", com.newuniverse.nusmp.core.magic.profile.MagicKeys.successor(t.getString("Magic")));               // a book of a removed magic reads as the one that took over
+        if (t.contains("Fusion")) t.putString("Fusion", com.newuniverse.nusmp.core.magic.profile.MagicKeys.successorPair(t.getString("Fusion")));
+        return t;
     }
 
     public static boolean isOwnedBy(ItemStack stack, UUID id) {
