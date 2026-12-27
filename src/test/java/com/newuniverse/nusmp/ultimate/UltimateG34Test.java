@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Why: groups 3 and 4 of the Ultimates (UltimateDefs3 = rows 49 to 72, UltimateDefs4 = rows 73 to 96 of the proposal table in docs/magic/ultimate_audit.md, in table order) are 48 rows of data written in one go,
+ * Why: groups 3 and 4 of the Ultimates (UltimateDefs3 = rows 48 to 70, UltimateDefs4 = rows 71 to 92 of the proposal table in docs/magic/ultimate_audit.md, in table order) are 45 rows of data written in one go,
  * so a typo would be easy to make and hard to see. This pins them against the REAL sources: the rows are exactly the table's rows in the table's order (or are listed as skipped, with a reason, in
  * docs/magic/ultimate_g34.md), every book is a registered grimoire that no other Ultimate uses, nothing is a Time shape or Time book, every shape is a real {@code VfxShape} constant and every potion effect a
  * vanilla one, every row is inside the bounds, no two rows are copies of each other, the worst case of effect packets of a cast holds, and the lang fragment, the armour-policy file and the doc cover every
@@ -39,13 +39,13 @@ class UltimateG34Test {
         return l;
     }
 
-    /** The MagicType names of rows 49 to 96 of the proposal table (the audit lists one row per attribute, Time excluded). */
+    /** The MagicType names of rows 48 to 92 of the proposal table (the audit lists one row per attribute, Time excluded). */
     private static List<String> tableRows() throws IOException {
         List<String> all = new ArrayList<>();
         Matcher m = Pattern.compile("(?m)^\\| `([A-Z_]+)` \\|").matcher(read(ROOT.resolve("docs/magic/ultimate_audit.md")).substring(read(ROOT.resolve("docs/magic/ultimate_audit.md")).indexOf("## 4.")));
         while (m.find()) all.add(m.group(1));
-        assertEquals(96, all.size(), "the proposal table has 96 rows");
-        return all.subList(48, 96);
+        assertEquals(92, all.size(), "the proposal table has 92 rows");
+        return all.subList(47, 92);
     }
 
     private static String bookOf(String magic) { return "book_" + magic.toLowerCase(java.util.Locale.ROOT); }
@@ -61,9 +61,9 @@ class UltimateG34Test {
         for (String r : rows) if (!skipped.contains(r)) expect.add(r);
         List<String> built = new ArrayList<>();
         for (UltimateDef d : mine()) built.add(d.magic());
-        assertEquals(expect, built, "UltimateDefs3 + UltimateDefs4 hold the rows 49 to 96 in table order (a skipped row is listed as 'SKIPPED' in docs/magic/ultimate_g34.md)");
-        assertEquals(rows.subList(0, 24).stream().filter(r -> !skipped.contains(r)).count(), UltimateDefs3.all().size(), "rows 49 to 72 are in UltimateDefs3");
-        assertEquals(rows.subList(24, 48).stream().filter(r -> !skipped.contains(r)).count(), UltimateDefs4.all().size(), "rows 73 to 96 are in UltimateDefs4");
+        assertEquals(expect, built, "UltimateDefs3 + UltimateDefs4 hold the rows 48 to 92 in table order (a skipped row is listed as 'SKIPPED' in docs/magic/ultimate_g34.md)");
+        assertEquals(rows.subList(0, 23).stream().filter(r -> !skipped.contains(r)).count(), UltimateDefs3.all().size(), "rows 48 to 70 are in UltimateDefs3");
+        assertEquals(rows.subList(23, 45).stream().filter(r -> !skipped.contains(r)).count(), UltimateDefs4.all().size(), "rows 71 to 92 are in UltimateDefs4");
         for (UltimateDef d : mine()) assertEquals(bookOf(d.magic()), d.bookPath(), d.id());
     }
 
@@ -77,7 +77,7 @@ class UltimateG34Test {
             assertSame(d, UltimateRegistry.byId(d.id()));
             assertSame(d, UltimateRegistry.forBook(d.bookPath()));
         }
-        assertEquals(48 - skippedCount(), books.size());
+        assertEquals(45 - skippedCount(), books.size());
     }
 
     private static int skippedCount() {

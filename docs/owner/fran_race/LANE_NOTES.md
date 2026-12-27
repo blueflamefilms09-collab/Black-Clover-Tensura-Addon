@@ -113,9 +113,22 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
     lending added goes back (`AvatarGrowth.gained`, also used by the avatars' Power Lending); the test always lends Seeker, so it covers this every time. Checked on two servers with the same test: old code fails, new code passes. Skills a player
     already kept from before the fix are not taken away. Cost: two walks over the skill list per use of the power, nothing per tick.
   - **The server that never starts (`boot`, 6 runs): cause found, it is not the mod.** The game was never launched: Gradle was still downloading libraries and Maven Central answered "429 Too Many Requests". Proven for the last two runs; the four older
-    ones look the same. `smoke.yml` now uses Google's public copy of Maven Central (`tools/ci/central_mirror.gradle`) and saves its downloads per branch. `build.yml` and `clientshot.yml` still use Maven Central directly (`docs/labyrinth/mega_ci.md`).
+    ones look the same. `smoke.yml` now uses Google's public copy of Maven Central (`tools/ci/central_mirror.gradle`) and saves its downloads per branch. `build.yml` (jar and release) and `clientshot.yml` use the same copy (`docs/labyrinth/mega_ci.md`).
   - **Already fixed by the other lanes, none has come back since:** `avatarpath.load`, `tower.choice`, `magic.soul_corpse_cast` (a stand-in is born with a random amount of magicules, sometimes too few to learn the skill), `avatarpath.wear` "never arrived" /
     "landed only 1 block away" (slow land, open water), `enc.roll` (a squad may pass the encounter's budget), `lag-note`.
 - **Fixed, a check that always passed without testing (`skill.reset_guard`, the Reset Scroll protection):** the stand-in had too few magicules to learn the grimoire, so no scroll was ever tried; it also had no race, and Tensura's scroll leaves
   somebody without a race alone. Now it learns for free, is a Human, and every reset that runs also has to remove an ordinary Tensura skill (Strength), or the test fails. Result on a server: the grimoire is kept and switched off by all three resets;
   with the protection broken on purpose the test fails. Test code only: the protection itself was right and is unchanged.
+
+## Black Thunder Awakening, the new look (the owner said "Build this Awakening" after the film)
+- **NEW:** sound `black_cat.awaken` (5 s, made by `tools/fran_race/gen_awakening_sound.py`, nothing recorded or bought): storm, six strikes, the growl that swells, the roar, the pour. The world goes darker for everybody within 56 blocks
+  (full within 32) while the storm gathers, less at night. The cat's arms gather and are thrown open at the roar. Clips in the real client: `[clientshot] [shot-blackcat-film]`.
+- **REPLACED (look only):** `BLACK_THUNDER_BURST` and `BLACK_THUNDER_AURA`: `vfx/client/flow/ThunderAwakening` (sigil, strikes, twister, roar, pour, aura), `ThunderTiger` (the sculpted head), `ThunderFlow` (where it stands, room, light, arms, sound), on `MagicMesh`.
+  The server sends the burst for 80 ticks instead of 36 and fixes the place; damage, cost, cooldown and the length of the state are unchanged.
+- **KEPT:** the older look, with client setting `visual.flowingMagic` off; the server setting `awakeningCustomLook` off = Tensura's effects as before.
+- **How it behaves:** the tiger stays where it was called, its lightning runs after a cat that moves on; under a low ceiling all of it shrinks (down to 40%); in first person it plays a few blocks ahead, turned and bowed so that the face shows, nearer when a wall is close. The game's own clouds go dark too (`StormCloudMixin`, client).
+- **Cost, worst case:** server: one packet per awakening and one per second for the aura (as before), players within 96 blocks. Client: at most 2,411 faces for the first awakening of a frame, 1,539 each for the next two, 1,467 for each further one,
+  less from 32 and 56 blocks away, all inside the perf budget (`planCost`); aura 568 faces for the first four, less for the rest (292), 203 in your own eyes; four block looks once per awakening; one screen-wide quad while it is dark. Checked by `ThunderAwakeningTest`.
+- **Admin:** `/blackcat race @s 6` gives the skill, `/blackcat ready @s` ends its wait, `/skilltest` covers it; nothing new was needed.
+- Film from before it was built: `docs/owner/fran_race/awakening_film.mp4`; `tools/fran_race/awakening_film/` now runs the mod's own classes.
+- `4bc99a09f` (jar build and screenshot run take libraries from Google's copy) is still not merged into main.

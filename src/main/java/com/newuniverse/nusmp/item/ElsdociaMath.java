@@ -12,8 +12,8 @@ public final class ElsdociaMath {
     public static final int GRAND_STEP_DAMAGE = 25;
     /** {@code KnightRank.step}: Grand Magic Knight = 15, Wizard King = 16. */
     public static final int GRAND_RANK_STEP = 15;
-    /** Black Clover magic types there are (one learned ability each at most); the tooltip says "N of 105 magics". */
-    public static final int TOTAL_MAGICS = 105;
+    /** Black Clover magic types there are (one learned ability each at most); the tooltip says "N of 101 magics". */
+    public static final int TOTAL_MAGICS = 101;
     /** Most motes the held weapon shows (one per learned ability, capped). */
     public static final int MAX_MOTES = 8;
     /** Ability slots every Elsdocia has before it learns any: 0 = Legacy Release, 1 = Legacy Gate. */

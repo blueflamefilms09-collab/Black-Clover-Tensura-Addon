@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MCM",
+    "CPC",
+    "MCM"
+  ],
+  "key": {
+    "M": { "item": "tensura:adamantite_ingot" },
+    "C": { "item": "tensura:high_quality_magic_crystal" },
+    "P": { "item": "minecraft:paper" }
+  },
+  "result": { "id": "anime_multiverse:reinforcement_page_adamantite", "count": 1 }
+}

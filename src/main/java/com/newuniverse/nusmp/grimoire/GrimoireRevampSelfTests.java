@@ -25,6 +25,59 @@ public final class GrimoireRevampSelfTests {
         SelfTests.register("magic.briar_solid", GrimoireRevampSelfTests::briar);
         SelfTests.register("magic.mixed_named", GrimoireRevampSelfTests::named);
         SelfTests.register("magic.mixed_solid", GrimoireRevampSelfTests::mixed);
+        SelfTests.register("magic.crafted_spells", GrimoireRevampSelfTests::crafted);
+    }
+
+    /** The four crafted Reinforcement spells (last in every book, shown only to a player who wrote them, castable, craftable), and the books of the removed magics: gone, their owners get the next magic. */
+    private static SelfTests.Result crafted(net.minecraft.server.MinecraftServer server) {
+        var metals = com.newuniverse.nusmp.book.CraftedSpells.Metal.values();
+        int books = 0;
+        for (var magic : com.newuniverse.nusmp.blackclover.MagicType.values()) {
+            var book = com.newuniverse.nusmp.skill.NUSkills.bookFor(magic);
+            if (magic.removed() != (book == null)) return SelfTests.Result.fail(magic + (book == null ? " has no book" : " was removed but has a book"));
+            if (book == null) continue;
+            var pages = book.pages();
+            for (int k = 0; k < metals.length; k++) if (!pages.get(pages.size() - metals.length + k).id().equals(metals[k].pageId())) return SelfTests.Result.fail(magic + ": the crafted spells are not its last pages");
+            books++;
+        }
+        var pictures = new java.util.HashSet<>(GrimoireBookPlan.textures());                                       // a book item of a removed magic, left in a chest, must still find every picture (a missing one crashes the client)
+        pictures.addAll(GrimoireRevampPlan.textures());
+        for (var magic : com.newuniverse.nusmp.blackclover.MagicType.values()) {
+            var key = com.newuniverse.nusmp.blackclover.GrimoireItem.look(com.newuniverse.nusmp.blackclover.GrimoireItem.createUnbound(com.newuniverse.nusmp.blackclover.GrimoireCover.FOUR_LEAF, magic, null)).key(false);
+            for (var plan : java.util.List.of(GrimoireBookPlan.build(key), GrimoireRevampPlan.build(key)))
+                for (var q : plan) if (!pictures.contains(q.texture())) return SelfTests.Result.fail("the book of " + magic + " asks for a picture that is not loaded: " + q.texture());
+        }
+        for (int k = 0; k < metals.length; k++) {
+            var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", metals[k].itemId());
+            var recipe = server.getRecipeManager().byKey(id);
+            if (recipe.isEmpty() || !recipe.get().value().getResultItem(server.registryAccess()).is(com.newuniverse.nusmp.item.NUItems.REINFORCEMENT_PAGES.get(k).get())) return SelfTests.Result.fail("no recipe for " + id);
+        }
+        net.minecraft.server.level.ServerPlayer p = SelfTests.standIn(server.overworld(), "crafted_spells", 120.5, 200, 72.5);
+        var book = com.newuniverse.nusmp.skill.NUSkills.BOOK_BRIAR.get();
+        var inst = book.createDefaultInstance();
+        com.newuniverse.nusmp.book.CraftedSpells.set(p, null, false);
+        for (var m : metals) {
+            if (com.newuniverse.nusmp.book.CraftedSpells.usable(inst, p, m.pageId())) return SelfTests.Result.fail(m + " shows before it was written");
+            if (!com.newuniverse.nusmp.book.CraftedSpells.set(p, m, true) || com.newuniverse.nusmp.book.CraftedSpells.set(p, m, true)) return SelfTests.Result.fail(m + " can not be written once");
+            if (!com.newuniverse.nusmp.book.CraftedSpells.usable(inst, p, m.pageId())) return SelfTests.Result.fail(m + " does not show after it was written");
+            p.removeAllEffects();
+            int at = book.pages().size() - metals.length + m.ordinal();
+            book.pages().get(at).cast().cast(book, inst, p, at);
+            if (p.getActiveEffects().isEmpty()) return SelfTests.Result.fail(m + " gives no buff");
+        }
+        p.removeAllEffects();
+        com.newuniverse.nusmp.book.CraftedSpells.set(p, null, false);
+        var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
+        var old = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "book_reinforcement"));
+        if (old == null) return SelfTests.Result.fail("the old id book_reinforcement is not registered: saved worlds would lose the book");
+        skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(old), (net.minecraft.network.chat.MutableComponent) null);
+        int swapped = com.newuniverse.nusmp.core.magic.profile.RetiredMagic.swapRemoved(p);
+        var next = com.newuniverse.nusmp.skill.NUSkills.bookFor(com.newuniverse.nusmp.blackclover.MagicType.byName("REINFORCEMENT"));
+        boolean ok = swapped == 1 && skills.getSkill(next.getRegistryName()).isPresent() && skills.getSkill(old.getRegistryName()).isEmpty() && com.newuniverse.nusmp.book.CraftedSpells.count(p) == 4;
+        int count = com.newuniverse.nusmp.book.CraftedSpells.count(p);
+        skills.forgetSkill(next.getRegistryName());
+        com.newuniverse.nusmp.book.CraftedSpells.set(p, null, false);
+        return ok ? SelfTests.Result.ok(books + " books end with the four crafted spells; written, cast, craftable; an old Reinforcement book was exchanged") : SelfTests.Result.fail("an old Reinforcement book was not exchanged: swapped " + swapped + ", crafted spells " + count);
     }
 
     /** Every Briar spell is really cast at a foe five blocks ahead: each has its own 3D picture now (LANE_NOTES.md, slice 11), and none may throw or do nothing. */

@@ -57,7 +57,7 @@ public final class GuideP2SelfTests {
 
     private static Result castEvent(MinecraftServer server) {
         FakePlayer p = SelfTests.player(server.overworld(), "GuideP2Cast", 0, 300, 0);
-        GrimoireBook book = NUSkills.BOOK_REINFORCEMENT.get();
+        GrimoireBook book = NUSkills.BOOK_BEAST.get();
         ManasSkillInstance inst = book.createDefaultInstance();
         BookPage page = book.page(0);
         if (page == null) return Result.fail("the book has no first page");

@@ -1,5 +1,27 @@
 # Changelog
 
+## 7.63.0: Black Thunder Awakening, five more followers, and seven magics in flowing 3D
+
+**Black Cat**
+- **REPLACED (look only):** the Black Thunder Awakening is a full scene now: the sky darkens, a sigil opens, a thunder tiger of fur and lightning rises and runs into you, and black lightning stays on your body. Damage, wait and length are the same.
+- **NEW:** a sound of its own for the awakening.
+
+**Gacha**
+- **NEW:** World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial Dragon and Grace of the First Dawn can be summoned, each with 8 skills, 22 moves and new icons (22 of the 47 cards are usable). Five new advancements.
+- **REPLACED (look only):** Sword Rain, Palace Garden and the Pyre of the Last Library have real throne swords, rose columns and bookcases.
+- **FIXED:** guards and plating of the followers gave no absorption hearts at all; they do now.
+
+**Grimoires**
+- **REPLACED (look only):** Blood, Air, Black Oil, Briar, Bubble, Copper and Painting Magic have the new flowing 3D look. Their areas are drawn at the size that really hurts.
+- **REPLACED:** Reinforcement is no grimoire any more. It is four spells you craft (Iron, Magisteel, Adamantite, Hihi'irokane): four ingots in the corners, four magic crystals on the sides, paper in the middle; use the page to write the spell into your own book. Two new advancements.
+- **REMOVED (owner's wish):** Tongue, Hair and Skin Magic. At login a Hair book becomes Thread, a Tongue or Skin book becomes Body, a Reinforcement book becomes Beast with all four crafted spells. Cover, leaves, pages and mastery stay, and you get one Sigil of Affinity to pick another magic.
+- **CHANGED:** no new Illusion books are given; the ones players have keep working.
+
+- **KEPT:** `visual.flowingMagic = false` (`anime_multiverse/grimoire-client.toml`) brings the older looks of the seven magics and of the awakening back, `followers.remade = false` those of the three follower moves.
+- **ADMIN:** `/anime_multiverse grimoire crafted <player> give|take <iron|magisteel|adamantite|hihiirokane|all>`, `/multiverse gacha card <player> <card>`, `/multiverse gacha effect <move>`, `/blackcat race <player> <rank>`.
+- **COST:** at most 2,600 faces for the first big effect of a kind, less for the next ones and with the distance. No new work per tick on the server.
+- **CAVEATS:** nobody has listened to the awakening's sound yet; far clouds stay bright while the sky darkens; the four crafted spells still use the old aura.
+
 ## 7.62.0: three difficulties, skills switched by series, and a dungeon that makes you search
 
 - **REPLACED:** the five steps of the mode ladder are three difficulties now: Normal, Extra, and then Hell or Heaven, which you choose with a click in the chat after beating a strong boss. Hell is the hardest, with double drops and growth that never ends. Heaven hits less hard and grows steadily, but gives fewer drops and a death costs half of your progress there. Trial, Purgatory and Abyss count as Extra. The numbers come in slowly over 20 minutes. (Setting `threeModes = false` brings the five steps back.)
