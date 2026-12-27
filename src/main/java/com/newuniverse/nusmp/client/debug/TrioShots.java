@@ -67,13 +67,15 @@ final class TrioShots {
     static int next(Minecraft mc, Player p) {
         int s = step++;
         if (s < 0) {
-            run(mc, "clear @s", "effect clear @s", "kill @e[type=!minecraft:player]", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "tp @s 200 -60 200 0 4", "time set noon");
+            run(mc, "clear @s", "effect clear @s", "kill @e[type=!minecraft:player]", "gamerule doMobSpawning false", "difficulty easy", "gamerule doDaylightCycle false", "tp @s 200 -60 200 0 4", "time set noon");
             mc.options.hideGui = true;
             mc.getWindow().setWindowed(1600, 900);
             mc.resizeDisplay();
             return 80;
         }
         if (s == 0) { target(mc, false); return 40; }
+        String only = System.getenv("CLIENTSHOT_ONLY");
+        while (pic == 0 && take < TAKES.length && only != null && !TAKES[take].contains(only)) take++;
         if (take >= TAKES.length) { SolidSpells.setFlowing(true); mc.options.setCameraType(CameraType.FIRST_PERSON); return 0; }
         String[] f = TAKES[take].split(" ");
         String what = f[0].replace("old_", "").replace("night_", "");
