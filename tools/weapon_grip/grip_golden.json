@@ -1105,10 +1105,10 @@
  },
  "djinn_weapon_amon": {
   "class": "greatsword",
-  "fraction": 0.094,
-  "source": "handle",
-  "x": 0.05,
-  "y": -4.512,
+  "fraction": 0.173,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 0.0,
   "z": 0.0
  },
  "djinn_weapon_amon_dark": {
@@ -1337,10 +1337,10 @@
  },
  "djinn_weapon_focalor": {
   "class": "glaive",
-  "fraction": 0.33,
-  "source": "class",
+  "fraction": 0.195,
+  "source": "gripxyz",
   "x": 0.0,
-  "y": 9.47,
+  "y": 0.0,
   "z": 0.0
  },
  "djinn_weapon_focalor_dark": {
@@ -1609,11 +1609,11 @@
  },
  "djinn_weapon_zagan": {
   "class": "staff",
-  "fraction": 0.4,
-  "source": "class",
-  "x": 1.43,
-  "y": 8.328,
-  "z": 1.35
+  "fraction": 0.256,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 0.0,
+  "z": 0.0
  },
  "djinn_weapon_zagan_dark": {
   "class": "staff",
@@ -1626,9 +1626,9 @@
  "djinn_weapon_zepar": {
   "class": "battleaxe",
   "fraction": 0.25,
-  "source": "class",
-  "x": 0.08,
-  "y": -0.025,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 0.0,
   "z": 0.0
  },
  "djinn_weapon_zepar_dark": {

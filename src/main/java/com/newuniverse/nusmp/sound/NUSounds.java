@@ -28,6 +28,13 @@ public final class NUSounds {
     public static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> HALL = java.util.stream.Stream.of("music", "rumble", "candle", "wing", "flutter", "breath", "tap", "sneeze", "stand", "hover", "choose", "refuse", "gift")
             .collect(java.util.stream.Collectors.toUnmodifiableMap(n -> n, n -> register("veldanava." + n)));
 
+    /** The acted Djinn equips (tools/audio/djinn_act_sounds.py): one sound for a whole step, timed to the picture. Keys: <djinn>_half, _full, _off, _charge (the Extreme Magic gathers) and _strike. */
+    public static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> DJINN_ACTS = new java.util.HashMap<>();
+
+    static {
+        for (String d : new String[]{"baal", "vinea", "amon", "focalor", "zagan", "zepar"}) for (String step : new String[]{"half", "full", "off", "charge", "strike"}) DJINN_ACTS.put(d + "_" + step, register("djinn." + d + "_" + step));
+    }
+
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, name);
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id));

@@ -31,7 +31,7 @@ import java.util.function.ToIntFunction;
  */
 public class DjinnBossLayer<T extends LivingEntity> extends RenderLayer<T, PlayerModel<T>> {
     /** Ticks of the Lesser Summon and of the Half Equip before the Full Equip starts (the player's phases, played in order). */
-    static final int LESSER_TICKS = 12, HALF_TICKS = 14, SHATTER_TICKS = 24;
+    static final int LESSER_TICKS = 12, HALF_TICKS = 14, SHATTER_TICKS = 56;
 
     /** One boss's playing state. */
     static final class St {

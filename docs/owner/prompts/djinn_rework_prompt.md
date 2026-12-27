@@ -300,3 +300,22 @@ Each slice:
 
 Nothing was run or seen in a game. Japanese sources were not fetched. The weapon, armour and figure art was not looked at picture by
 picture (the audit in slice 0 does that). Dark Djinn explanations in game were not checked.
+
+## 13. New wishes from the owner, by voice, 2026-12-26 (they win over everything above)
+
+1. **Every magical effect looks like big-game VFX** (a triple-A Souls-like, Skyrim, Baldur's Gate, D&D), stays light on normal PCs, and obeys the
+   effect quality players can lower (`VfxQuality` LOW / MEDIUM / HIGH). This holds for the whole mod and goes into every new prompt.
+2. **All Djinn animations match the new lightning.** Every one of the 36 gets that quality, not only Baal.
+3. **All Djinn weapons are remade** to the same quality as the new armour and effects. Preview first, as always.
+4. **Not every Djinn has wings.** They look repetitive when all have them. Some fly with their element: it pushes or carries them, and you can see it
+   do so. Vinea swims through the air: fins on the feet, a swimming body, no wings. Pick a way to fly for each Djinn before its armour is made.
+5. **Vinea's water arms.** The owner likes the tentacle look, also in front of the player's own view. They could guard the player and fight:
+   a real whipping animation that smacks the foe. Damage, reach and cooldown are the owner's to choose; propose them, set none without a yes.
+6. **An item that makes any item a Djinn vessel**, so a Djinn can be bound to it and used through it. It is extremely rare to find, or extremely hard to
+   craft ("super hard"). It is another use of the **Soul Forge**. The Soul Forge is being redone in the main chat, so that rework must
+   leave room for it: a recipe or slot that takes this item and one ordinary item and gives the item back as a vessel.
+   Open: found, crafted or both; the recipe; whether it can fail. In the code the vessel check is `relics/djinn/VesselAccess.isVessel`.
+7. **The Djinn panel** is small and stands right above the hotbar. The design itself stays.
+8. **Custom sounds now**, not after the reworks: each Djinn sounds like its element (thunder like Thor or Shazam, water splashing round the player). Made in
+   code, no ElevenLabs. No bubbles or bird clouds over a Djinn whose element is something else. Nothing may cause a big FPS drop or a lag spike.
+9. **Every picture and video shown to the owner has the Djinn's name on top.**

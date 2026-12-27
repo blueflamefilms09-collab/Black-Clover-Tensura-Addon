@@ -46,13 +46,17 @@ public final class DjinnClient {
         com.newuniverse.nusmp.client.relics.djinn.tiny.TinyDjinnClient.init(modBus);     // 1.105.0: the Lesser Summon as a real tiny Djinn (client/relics/djinn/tiny)
         modBus.addListener(DjinnKeys::register);
         modBus.addListener(DjinnClient::addLayers);
-        modBus.addListener((RegisterGuiLayersEvent e) ->
-                e.registerAboveAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "djinn_hud"), DjinnScreenFx::render));
+        modBus.addListener((RegisterGuiLayersEvent e) -> {
+            e.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.AIR_LEVEL, ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "djinn_hud_place"), DjinnScreenFx::reserve);
+            e.registerAboveAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "djinn_hud"), DjinnScreenFx::render);
+        });
         modBus.addListener((ModelEvent.BakingCompleted e) -> DjinnMeshes.clear());
         NeoForge.EVENT_BUS.addListener(DjinnKeys::onClientTick);
         NeoForge.EVENT_BUS.addListener(DjinnScreenFx::onFov);
         NeoForge.EVENT_BUS.addListener(DjinnScreenFx::onCameraAngles);
         NeoForge.EVENT_BUS.addListener(DjinnFirstPerson::onRenderArm);
+        NeoForge.EVENT_BUS.addListener(DjinnActClient::onLevel);
+        NeoForge.EVENT_BUS.addListener(DjinnGrand::onLevel);
         NeoForge.EVENT_BUS.addListener(DjinnFirstPerson::onRenderHand);
         NeoForge.EVENT_BUS.addListener(DjinnClient::onTooltip);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { DjinnClientState.clear(); DjinnAmbient.clear(); DjinnGui.clear(); });
@@ -95,7 +99,7 @@ public final class DjinnClient {
     /** The same ring for a Dark Djinn is black rukh: black-violet dust and ink instead of the Djinn's light. */
     static void burst(int entityId, Djinn d, boolean up, boolean dark) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) return;
+        if (mc.level == null || !dark && DjinnAct.of(d) != null && DjinnMeshes.setOf(d, false) == DjinnLook.NEW) return;      // its own act is the burst
         Entity en = mc.level.getEntity(entityId);
         if (en == null) return;
         Alignment al = Alignment.of(dark);
