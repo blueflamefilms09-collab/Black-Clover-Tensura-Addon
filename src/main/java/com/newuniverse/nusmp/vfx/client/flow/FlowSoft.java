@@ -12,8 +12,8 @@ final class FlowSoft {
     /** How thick a {@link #tube} is at each of its points, 0..1. */
     static final float[] A = new float[40];
 
-    /** What is left of a soft body so close to the eye: nearer than 1.17 of its size its bulge folds over its rim and shows a hard edge, so by then it is gone. */
-    private static float clear(MagicMesh m, float x, float y, float z, float r) { return smooth((len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z) - 1.2f * r) / (0.6f * r + 0.3f)); }
+    /** What is left of a soft body so close to the eye: nearer than 1.17 of its size its bulge folds over its rim and shows a hard edge, so by then it is gone. Within some three blocks it thins out as well, or a small one fills the picture. */
+    private static float clear(MagicMesh m, float x, float y, float z, float r) { float d = len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z); return smooth((d - 1.2f * r) / (0.6f * r + 0.3f)) * smooth((d - 1) / 2.6f); }
 
     /** A heap of mist: half a ball that bulges towards you. 16 faces. */
     static void puff(MagicMesh m, float x, float y, float z, float r, int dark, int light, float thick, int seed, float t) {
@@ -23,7 +23,7 @@ final class FlowSoft {
         for (int row = 0; row < 3; row++) for (int k = 0; k <= 8; k++) {
             float a = k % 8 * TAU / 8, q = row == 0 ? 0 : row == 1 ? 0.58f : 1, wob = 1 + 0.16f * sin(a * 3 + seed * 1.7f + t * 0.09f) + 0.10f * sin(a * 2 - seed - t * 0.06f), c = cos(a) * q, s = sin(a) * q, o = (float) Math.sqrt(1 - q * q);
             float ny = G[4] * c + G[7] * s + G[1] * o, up = (G[4] * c + G[7] * s) * r * wob + G[1] * o * r * 0.6f;
-            float out = row == 2 && up < 0 ? -up * (1 - low) * 0.9f : 0;                               // the rim on the ground lies before the bulge, not hidden behind it
+            float out = row == 2 && up < 0 ? -up * (1 - low) * 0.5f : 0;                               // the rim on the ground lies before the bulge, not hidden behind it
             m.node(x + (G[3] * c + G[6] * s) * r * wob + G[0] * (o * r * 0.6f + out), y + (up < 0 ? up * low : up), z + (G[5] * c + G[8] * s) * r * wob + G[2] * (o * r * 0.6f + out), 0.5f, 0.5f, alpha(blend(dark, light, clamp(0.45f + 0.62f * ny)), row == 0 ? thick : row == 1 ? thick * (up < 0 ? 0.10f + 0.72f * low : 0.82f) : 0));
         }
         m.net(SOFT, false, 9);

@@ -642,5 +642,11 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - COST, most faces first / next / rest: Glass 1378/708/708, Fungus 2204/1035/897, Key 1716/985/979, Gel 2152/859/742, Iron 2074/974/842.
 - Drawn by code in the effects engine, not in Blender: they live one or two seconds and change shape while they play.
 
+## Slice 50: two flaws seen in the pictures of 4f8264049, and main line 7.66.0 merged
+- FIXED: mist and frost right before the eye left a pale streak with straight sides on the grass; soft puffs thin out within some three blocks of the eye (`FlowSoft.clear`) and their lower rim is not pulled so far towards it.
+- FIXED: Whiteout covered its caster in third person at first; a blast round your own body is always see-through for you, however far the camera stands (`FlowDraw`). Others see it whole.
+- MERGED: 0d8c531e0 (7.66.0). Order in `VfxShape`: the main line's shapes, then STEEL_FX1..3.
+- KEPT: damage, cost, range, colours, packets, faces.
+
 ## Status 2026-12-27
 - NEXT: the pictures of slice 48; the owner's answer to slice 49; then Shadow, Poison, Mirror, Earth, Sword. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava.
