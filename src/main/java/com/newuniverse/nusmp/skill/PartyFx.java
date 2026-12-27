@@ -17,13 +17,13 @@ import java.util.List;
 public final class PartyFx {
     private PartyFx() {}
 
-    private static final String TABLE = "meteor:30 great_meteor:38 twin_meteor:33 fire:19 ice:25 lightning:18 light:17 wind:20 star_spark:21 star_veil:40 mana_ring:48 store:44 mind:36 abyss:40 chain:22";
+    private static final String TABLE = "cecile_meteor:30 cecile_great_meteor:38 cecile_twin_meteor:33 cecile_fire:19 cecile_ice:25 cecile_lightning:18 cecile_light:17 cecile_wind:20 cecile_star_spark:21 cecile_star_veil:40 cecile_mana_ring:48 cecile_store:44 cecile_mind:36 cecile_abyss:40 cecile_chain:22 dogora_might:30 dogora_heavy_blow:18 dogora_ground_cleave:24 dogora_war_roar:24 dogora_blast_break:18 dogora_slaughter:19 dogora_peerless_slash:18 dogora_peerless_fire:18 dogora_fighting_spirit:44 dogora_shield_bash:15 dogora_exploding_flame:24 dogora_formation_breaker:20 dogora_asura_double_hit:23 dogora_molten_hide:44 dogora_kagutsuchi:40 dogora_dual_axes:30";
     private static final List<FollowerFx.Move> MOVES = new ArrayList<>();
 
     static {
         for (String e : TABLE.split(" ")) {
             int at = e.indexOf(':');
-            MOVES.add(new FollowerFx.Move(MOVES.size(), "party_cecile_" + e.substring(0, at), null, 0xFFA060F0, Integer.parseInt(e.substring(at + 1))));
+            MOVES.add(new FollowerFx.Move(MOVES.size(), "party_" + e.substring(0, at), null, 0xFFA060F0, Integer.parseInt(e.substring(at + 1))));
         }
     }
 

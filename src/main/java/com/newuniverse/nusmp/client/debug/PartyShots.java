@@ -21,7 +21,7 @@ final class PartyShots {
 
     private static Cast[] casts;
     private static int i;
-    private static boolean pressed;
+    private static boolean pressed, late;
 
     private static Cast[] build() {
         var out = new java.util.ArrayList<Cast>();
@@ -42,6 +42,7 @@ final class PartyShots {
     static int next(Minecraft mc, Player p) {
         if (casts == null) {
             casts = build();
+            mc.options.hideGui = true;                       // no chat, titles or held shield over the picture
             mc.options.setCameraType(CameraType.FIRST_PERSON);   // the camera is a stand beside the player, see side()
             ClientShot.onServer(mc, p, sp -> {
                 for (String c : new String[]{"time set 13000", "weather clear", "effect give @s minecraft:resistance infinite 4 true", "effect give @s minecraft:night_vision infinite 0 true", "tp @s ~ ~ ~ 0 12"})
@@ -49,7 +50,7 @@ final class PartyShots {
             });
             return 40;
         }
-        if (i >= casts.length) return 0;
+        if (i >= casts.length) { mc.options.hideGui = false; mc.setCameraEntity(p); return 0; }
         Cast c = casts[i];
         if (!pressed) {
             mc.gui.getChat().clearMessages(false);
@@ -79,10 +80,12 @@ final class PartyShots {
             });
             side(mc, p);
             pressed = true;
-            return 7;
+            return 6;
         }
         mc.gui.getChat().clearMessages(false);
-        ClientShot.shot(mc, "party_" + c.name());
+        if (!late) { ClientShot.shot(mc, "party_" + c.name()); late = true; return 10; }   // a bolt is in the air early, a meteor lands later: two pictures
+        ClientShot.shot(mc, "party_" + c.name() + "_late");
+        late = false;
         pressed = false;
         i++;
         return 30;
@@ -90,7 +93,7 @@ final class PartyShots {
 
     /** Side view (the player faces +Z): from behind, the player's own body hides the target and the effects. */
     private static void side(Minecraft mc, Player p) {
-        var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, p.getX() - 7, p.getY() + 0.4, p.getZ() + 2);
+        var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, p.getX() - 12, p.getY() + 0.6, p.getZ() + 5);
         cam.setYRot(-90);
         cam.yRotO = cam.yBodyRot = cam.yBodyRotO = cam.yHeadRotO = -90;
         cam.setYHeadRot(-90);

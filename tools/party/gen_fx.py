@@ -281,6 +281,246 @@ def fx_chain(m, t):
         sigil(m, (0, .06, 12), UP, 1.8 * b * fade, VIO, t, LIL)
 
 
+# ---------------------------------------------------------------- Dogora: axes, broken ground, red and orange fighting spirit, the Fire God's white flame
+STEEL, STEEL2, WOOD, BLOOD, BLOOD2, ORANGE, ASH = 0xFFD8DCE8, 0xFF8890A8, 0xFF6A4028, 0xFFD81820, 0xFF780810, 0xFFFF7A18, 0xFF8A807A
+
+
+def slash(m, c, u, v, r, width, a0, a1, col, edge=WHITE, segs=12):
+    """a crescent from angle a0 to a1 in the plane (u, v): thick in the middle, sharp at both ends"""
+    if a1 - a0 < .05 or width <= .01: return
+    c, u, v = V(c), V(P.unit(u)), V(P.unit(v))
+    at = lambda a, k: c + (u * cos(a) + v * sin(a)) * k
+    for i in range(segs):
+        p, q = i / segs, (i + 1) / segs; a, b = a0 + (a1 - a0) * p, a0 + (a1 - a0) * q; wa, wb = width * sin(pi * (.06 + .88 * p)), width * sin(pi * (.06 + .88 * q))
+        m.face([at(a, r - wa), at(a, r), at(b, r), at(b, r - wb)], col, None, False)
+        m.face([at(a, r), at(a, r + wa * .18), at(b, r + wb * .18), at(b, r)], edge, None, False)
+
+
+def axe(m, grip, up, side, size, head=STEEL, haft=WOOD):
+    """a two-bladed battle axe: grip = the low end of the haft"""
+    if size <= .05: return
+    g, up, side = V(grip), V(P.unit(up)), V(P.unit(side)); top = g + up * 2.0 * size; out_ = V(np.cross(up, side))
+    m.bar(g, top + up * .25 * size, .07 * size, haft)
+    for sg in (1, -1):
+        s = side * sg
+        pts = [top + up * .12 * size, top + s * .75 * size + up * .55 * size, top + s * .98 * size - up * .1 * size, top + s * .6 * size - up * .65 * size]
+        for o in (.07, -.07): m.face([p + out_ * o * size for p in pts], head, out_ * o, True)
+        m.face([pts[1], pts[1] + s * .12 * size, pts[2] + s * .14 * size, pts[2]], WHITE, None, False); m.face([pts[2], pts[2] + s * .14 * size, pts[3] + s * .08 * size, pts[3]], WHITE, None, False)
+    m.gem(top + up * .5 * size, up, .12 * size, .6 * size, head, 0, True)
+
+
+def cracks(m, c, r, col, n=8, seed=0, w=.09):
+    if r <= .2: return
+    c = V(c)
+    for i in range(n):
+        a = tau * i / n + rnd(i, seed); last = c
+        for k in (1, 2, 3):
+            an = a + (rnd(i, seed + k) - .5) * .6; p = c + V(cos(an), 0, sin(an)) * r * k / 3; d = V(P.unit(p - last)); side = V(-d[2], 0, d[0]) * w * (1.35 - k / 3)
+            m.face([last - side, p - side * .5, p + side * .5, last + side], col, None, False); last = p
+
+
+def debris(m, c, age, r, n=10, seed=0, size=.22):
+    if not 0 < age < 1: return
+    for i in range(n):
+        a = tau * i / n + rnd(i, seed); rr = r * out(age) * (.35 + .65 * rnd(i, seed + 1)); h = (1.2 + 1.8 * rnd(i, seed + 2)) * 4 * age * (1 - age)
+        p = V(c) + V(cos(a) * rr, h, sin(a) * rr); x, y, nn = basis(V(cos(age * 7 + i), sin(age * 9 + i), .4)); k = size * (.5 + rnd(i, seed + 3)) * (1 - age * .5)
+        m.box(p, nn * k, x * k * .8, y * k, (ROCK, DARK, ASH)[i % 3])
+
+
+def flames(m, c, r, h, t, n, cols, w=.3):
+    if h <= .05: return
+    for i in range(n):
+        a = tau * i / n + rnd(i, 1) * .5; f = (t * .09 + rnd(i, 2)) % 1; rr = r * (.85 + .3 * rnd(i, 3)) * (1 - f * .25); tall = h * (.45 + .75 * rnd(i, 4)) * (1 - f * .6)
+        p = V(c) + V(cos(a) * rr, f * h * .7 + tall * .4, sin(a) * rr)
+        m.gem(p, (-cos(a) * .15, 1, -sin(a) * .15), w * (1 - f * .6), tall, cols[i % len(cols)], a + t * .1, False)
+
+
+def dg_might(m, t):
+    a = life(t, 30)
+    flames(m, (0, 0, 0), .8, 3.0 * a, t, 18, (ORANGE, HOT, FIRE), .26 * a)
+    sigil(m, (0, .06, 0), UP, 1.5 * a, ORANGE, t, HOT, 4)
+    for k in (0, 1):
+        h = (t * .09 + k / 2) % 1; band(m, (0, .2 + 2.2 * h, 0), UP, (1.1 - .4 * h) * a, (1.24 - .4 * h) * a, HOT, 16)
+    m.glow((0, 1.2, 0), 1.5 * a, ORANGE, .6)
+
+
+def dg_heavy(m, t):
+    swing = clamp((t - 2) / 6) ** 1.7; spot = V(0, 0, 3.5)
+    if t < 11:
+        an = -.5 + 2.2 * swing; up = V(0, cos(an), sin(an))                        # overhead, then down into the ground ahead
+        axe(m, V(0, 1.7, 1.0), up, (0, -sin(an), cos(an)), 1.5 * out(t / 3) * (1 - clamp((t - 9) / 2)), STEEL, WOOD)
+        if t > 3: slash(m, (0, 1.7, 1.0), (0, 1, 0), (0, 0, 1), 3.3, .7 * (1 - clamp((t - 8) / 3)), -.5 + 2.2 * max(0, swing - .45), -.5 + 2.2 * swing, ORANGE, HOT)
+    a = (t - 8) / 9
+    if 0 <= a < 1:
+        band(m, spot + (0, .07, 0), UP, 2.6 * out(a) * (.55 + .45 * a), 2.6 * out(a), HOT, 20); cracks(m, spot + (0, .05, 0), 2.8 * out(a * 2), ORANGE, 9, 3, .12 * (1 - a))
+        debris(m, spot, a, 2.6, 12, 5); burst(m, spot + (0, .2, 0), a, 2.6, (HOT, ORANGE), 10, .9); m.glow(spot + (0, .6, 0), 2.0 * (1 - a), ORANGE, 1)
+
+
+def dg_cleave(m, t):
+    front = 1 + 11 * out((t - 2) / 9); fade = 1 - clamp((t - 16) / 7)
+    if t < 2 or fade <= 0: return
+    for i in range(14):                                                            # the ground splits and slabs stand up along it
+        z = 1 + i * .8
+        if z > front: break
+        age = clamp((front - z) / 3); x = (rnd(i, 4) - .5) * .5
+        for sg in (1, -1):
+            h = (.35 + 1.1 * rnd(i, 5 + sg)) * out(age * 2) * fade * (.5 + i / 20)
+            lean = V(P.unit((sg * .55, 1, .1))); m.gem(V(x + sg * (.35 + .15 * rnd(i, 7)), 0, z) + lean * h * .45, lean, .24 * fade, h * 1.3, (ROCK, DARK)[(i + sg) % 2], i, True)
+        m.face([(x - .2 * fade, .06, z), (x + .2 * fade, .06, z), ((rnd(i + 1, 4) - .5) * .5 + .2 * fade, .06, z + .8), ((rnd(i + 1, 4) - .5) * .5 - .2 * fade, .06, z + .8)], HOT if i % 2 else ORANGE, None, False)
+    if t < 13:
+        slash(m, (0, 1.0, front - 1.2), (0, 1, 0), (0, 0, 1), 1.6, .65, -.5, 2.0, ORANGE, HOT)
+        m.glow((0, .5, front), 1.3, ORANGE, .9)
+    debris(m, (0, 0, front), clamp((t - 9) / 12) if t < 21 else 0, 2.2, 8, 11, .18)
+
+
+def dg_roar(m, t):
+    for k in range(3):
+        a = (t - 1 - k * 3) / 10
+        if 0 <= a < 1:
+            r = 1 + 5.5 * out(a)
+            band(m, (0, .1 + .12 * k, 0), UP, r - .45 * (1 - a), r, (BLOOD, ORANGE, BLOOD2)[k], 24)
+            band(m, (0, 1.5, 0), UP, r * .75 - .12 * (1 - a), r * .75, BLOOD, 20)
+    a = life(t, 24)
+    for i in range(12):
+        an = tau * i / 12; d = V(cos(an), .35, sin(an)); k = 1 + 2.2 * out(t / 7)
+        m.gem(V(0, 1.4, 0) + d * k, d, .14 * a, 1.5 * a, (BLOOD, HOT)[i % 2], i, False)
+    m.glow((0, 1.6, 0), 1.6 * a, BLOOD, .8)
+
+
+def dg_blast(m, t):
+    a = (t - 3) / 14
+    axe(m, (0, 2.9 - 2.4 * clamp(t / 3), 1.2 * clamp(t / 3)), (0, 1 - 1.6 * clamp(t / 3), .6 * clamp(t / 3) + .2), (1, 0, 0), 1.1 * (1 - clamp((t - 5) / 3)))
+    if 0 <= a < 1:
+        r = 5 * out(a); band(m, (0, .08, 0), UP, r * .8, r, ASH, 26); band(m, (0, .12, 0), UP, r * .45, r * .55, HOT, 20)
+        cracks(m, (0, .05, 0), 5 * out(a * 2), ORANGE, 10, 7, .16 * (1 - a))
+        for i in range(12):                                                        # the ground thrown up: what was hit goes up with it
+            an = tau * i / 12 + .2; h = 3.2 * sin(pi * clamp(a * 1.1)) * (.6 + .5 * rnd(i, 2)); p = V(cos(an), 0, sin(an)) * r * .8
+            m.gem(p + (0, h * .5, 0), UP, .3 * (1 - a), h, (ROCK, ASH, DARK)[i % 3], i, True)
+        debris(m, (0, 0, 0), a, 5, 14, 3, .3); m.glow((0, .5, 0), 3.2 * (1 - a), HOT, .9)
+
+
+def dg_slaughter(m, t):
+    spot = V(0, 1.2, 3.2)
+    for k in range(5):
+        a = (t - 1 - k * 2.2) / 5
+        if not 0 <= a < 1: continue
+        roll = (-.9, .9, -.3, .4, 1.5)[k]; u = V(cos(roll), sin(roll), 0); v = V(-sin(roll) * .6, cos(roll) * .6, .8)
+        slash(m, spot, u, v, 1.9 + .12 * k, .62 * (1 - a * a), -.3 + 2.0 * max(0, a - .4), .4 + 2.9 * out(a * 1.5), BLOOD if k < 4 else BLOOD2, HOT if k == 4 else WHITE)
+        burst(m, spot + (0, 0, .2), a, 1.5, (BLOOD, BLOOD2), 7, .8)
+    if 10 <= t < 18: m.glow(spot, 1.6 * (1 - (t - 10) / 8), BLOOD, 1)
+
+
+def peerless(m, t, col, edge, fire):
+    a = clamp((t - 2) / 8); fade = 1 - clamp((t - 11) / 5)
+    if t < 12: axe(m, (1.4 * cos(a * tau - .6), 1.0, 1.4 * sin(a * tau - .6)), (cos(a * tau - .6), .15, sin(a * tau - .6)), UP, 1.2 * out(t / 2) * fade)
+    if a > 0:
+        for k, (r, w, h) in enumerate(((4.2, 1.3, 1.15), (3.3, .5, 1.45), (4.8, .25, .9))):
+            slash(m, (0, h, 0), (1, 0, 0), (0, 0, 1), r * (.8 + .2 * a), w * fade, -.6 + max(0, a * 1.3 - .75) * tau, -.6 + tau * min(1, a * 1.25 + .02), col, edge, 22)
+    b = (t - 8) / 9
+    if 0 <= b < 1:
+        band(m, (0, 1.15, 0), UP, 4.4 + 2 * out(b) - .3 * (1 - b), 4.4 + 2 * out(b), edge, 28); m.glow((0, 1.2, 0), 2.6 * (1 - b), col, .7)
+    if fire: flames(m, (0, 0, 0), 3.8, 2.2 * a * fade, t, 26, (ORANGE, HOT, FIRE), .3)
+
+
+def dg_peerless(m, t): peerless(m, t, SKY, WHITE, False)
+def dg_peerless_fire(m, t): peerless(m, t, ORANGE, HOT, True)
+
+
+def dg_spirit(m, t):
+    a = life(t, 44)
+    sigil(m, (0, .06, 0), UP, 1.8 * a, BLOOD, t, HOT, 3)
+    flames(m, (0, 0, 0), .75, 2.6 * a, t, 16, (BLOOD, BLOOD2, ORANGE), .22 * a)
+    for i in range(8):
+        an = tau * i / 8 + t * .09; y = 1.1 + .35 * sin(t * .2 + i * 1.7); d = V(cos(an), 0, sin(an))
+        m.gem(d * 1.45 + (0, y, 0), UP, .15 * a, .85 * a, (BLOOD, HOT)[i % 2], an, True)
+    m.glow((0, 1.3, 0), 1.2 * a, BLOOD, .55)
+
+
+def dg_bash(m, t):
+    z = 1.0 + 2.2 * out(t / 5); a = 1 - clamp((t - 9) / 4)
+    if a > 0:
+        c = V(0, 1.3, z); r = 1.0 * a
+        hexa = [c + V(cos(tau * i / 6 + pi / 6) * r, sin(tau * i / 6 + pi / 6) * r, 0) for i in range(6)]
+        for i in range(6):
+            p, q = hexa[i], hexa[(i + 1) % 6]; inner = c + V(0, 0, .28)
+            m.face([p, q, inner, inner], (STEEL2, STEEL)[i % 2], None, True); m.bar(p, q, .07 * a, GOLD, False)
+        m.gem(c + (0, 0, .35), FWD, .2 * a, .5 * a, GOLD, t, False)
+        for i in range(6): p = V(rnd(i, 1) - .5, rnd(i, 2) - .5, 0) * 1.6 + c; m.bar(p + (0, 0, -.5), p + (0, 0, -1.7), .025 * a, SKY, False)
+    b = (t - 5) / 8
+    if 0 <= b < 1:
+        band(m, (0, 1.3, 3.5), FWD, 2.0 * out(b) * (.5 + .5 * b), 2.0 * out(b), WHITE, 18); burst(m, (0, 1.3, 3.5), b, 2.4, (GOLD, WHITE, STEEL), 14, 1.0)
+        for i in range(3): star(m, (cos(t * .5 + tau * i / 3) * .6, 2.5, 3.6 + sin(t * .5 + tau * i / 3) * .6), .22 * (1 - b), GOLD, t * .3)
+        m.glow((0, 1.3, 3.5), 1.8 * (1 - b), SKY, 1)
+
+
+def dg_flame(m, t):
+    fall_ = clamp(t / 8) ** 2
+    if t < 11:
+        axe(m, (0, 8 - 8 * fall_, -.5 + 1.0 * fall_), (0, -.55, .25), (1, 0, 0), 2.6 * out(t / 3) * (1 - clamp((t - 9) / 2)), HOT, FIRE)
+        flames(m, (0, 7.5 - 7.5 * fall_, .3), .9, 2.6, t, 12, (ORANGE, FIRE, HOT), .3)
+        band(m, (0, .07, 0), UP, 5.8 * fall_, 6 * fall_, FIRE, 24)
+    a = (t - 8) / 15
+    if 0 <= a < 1:
+        for k, (col, k2) in enumerate(((HOT, 0), (ORANGE, .1), (RED, .2))):
+            r = 6.5 * out(a - k2); band(m, (0, .08 + .06 * k, 0), UP, r * (.55 + .45 * a), r, col, 26)
+        for ring_r, n, h in ((1.3, 8, 6.0), (3.0, 12, 3.8), (5.0, 16, 2.4)):
+            flames(m, (0, 0, 0), ring_r * (.5 + out(a)), h * sin(pi * clamp(a * .9 + .1)), t, n, (HOT, ORANGE, FIRE, RED), .45 * (1 - a))
+        debris(m, (0, 0, 0), a, 6, 12, 9, .28); m.glow((0, 1.8, 0), 4.5 * (1 - a), HOT, 1)
+
+
+def dg_breaker(m, t):
+    a = clamp((t - 2) / 16)
+    if t < 6: axe(m, (0, 3 - 2.6 * clamp(t / 4), .9), (0, -.4 - .5 * clamp(t / 4), .5), (1, 0, 0), 1.4)
+    if not 0 < a < 1: return
+    cracks(m, (0, .06, 0), 8 * out(a * 1.8), HOT, 12, 2, .18 * (1 - a))
+    for k in range(3):
+        r = 8 * out(a - k * .12); band(m, (0, .1 + .25 * k, 0), UP, r - .5 * (1 - a), r, (ORANGE, HOT, ASH)[k], 30)
+    for i in range(12):                                                            # spikes break upward in a ring that runs outward
+        an = tau * i / 12; r = 1 + 6.5 * out(a); h = 2.2 * sin(pi * a) * (.6 + .6 * rnd(i, 4)); d = V(cos(an), 0, sin(an))
+        m.gem(d * r + (0, h * .4, 0), V(P.unit(d * .5 + V(0, 1, 0))), .32 * (1 - a), h, (ROCK, DARK)[i % 2], i, True)
+    debris(m, (0, 0, 0), a, 7, 10, 13, .22); m.glow((0, .6, 0), 3.0 * (1 - a), ORANGE, .9)
+
+
+def dg_asura(m, t):
+    spot = V(0, 1.4, 4.0)
+    for k, (roll, start) in enumerate(((-.75, 2), (.75 + pi, 7))):
+        a = (t - start) / 9
+        if t >= start - 2 and a < .25: axe(m, V((-1.6, 1.6)[k], .9, 2.6), V(((.5, -.5)[k], 1, .5)), (1, 0, .3), 1.3 * clamp((t - start + 2) / 2), HOT, BLOOD2)
+        if not 0 <= a < 1: continue
+        u = V(cos(roll), sin(roll), 0); v = V(-sin(roll), cos(roll), .35)
+        for r, w, col in ((3.0, 1.0, (ORANGE, BLOOD)[k]), (2.3, .35, HOT), (3.6, .2, BLOOD2)):
+            slash(m, spot + (0, -.6, 0), u, v, r, w * (1 - a * a), .1 + 1.8 * max(0, a - .5), .3 + 2.8 * out(a * 1.8), col, WHITE, 14)
+        burst(m, spot, a, 2.8, (HOT, ORANGE, BLOOD), 12, 1.0); m.glow(spot, 1.8 * (1 - a), ORANGE, 1)
+    if 14 <= t < 22: cracks(m, (0, .05, 4), 3.2 * out((t - 14) / 4), HOT, 8, 6, .1 * (1 - (t - 14) / 8))
+
+
+def dg_hide(m, t):
+    a = life(t, 44)
+    for row, (y, r, n) in enumerate(((.45, .95, 7), (1.15, 1.05, 8), (1.85, .85, 6))):
+        for i in range(n):                                                          # plates of cooling rock with fire between them
+            an = tau * i / n + t * (.05 if row % 2 else -.05); d = V(cos(an), 0, sin(an)); side = V(-d[2], 0, d[0]); c = d * r * (1 + 1.4 * (1 - out(t / 7))) + (0, y, 0)
+            m.box(c, d * .09 * a, side * .28 * a, V(0, .3, 0) * a, (DARK, ROCK)[i % 2]); m.bar(c + d * .1 - side * .2 * a, c + d * .1 + (0, .18 * a, 0) + side * .15 * a, .028 * a, ORANGE, False)
+    for k in range(3): band(m, (0, .1 + k * .95, 0), UP, .85 * a, .95 * a, ORANGE if k != 1 else HOT, 16, t * .1)
+    m.glow((0, 1.1, 0), 1.2 * a, FIRE, .6); sigil(m, (0, .06, 0), UP, 1.5 * a, FIRE, t, HOT, 5)
+
+
+def dg_kagutsuchi(m, t):
+    a = life(t, 40)
+    flames(m, (0, 0, 0), .7, 4.6 * a, t * 1.3, 22, (SUN, WHITE, GOLD), .28 * a); flames(m, (0, 0, 0), 1.25, 2.4 * a, t, 16, (ORANGE, HOT), .22 * a)
+    sigil(m, (0, .06, 0), UP, 2.4 * a, GOLD, t, WHITE, 8)
+    for i in range(3): band(m, (0, 2.7, 0), (cos(tau * i / 3) * .35, 1, sin(tau * i / 3) * .35), (.85 + .14 * i) * a, (.93 + .14 * i) * a, (WHITE, GOLD, ORANGE)[i], 18, t * .2)
+    m.glow((0, 1.6, 0), 2.2 * a, SUN, .8)
+
+
+def dg_dual(m, t):
+    a = life(t, 30)
+    for i in (0, 1):
+        an = pi * i + t * .28 * (1 - .5 * out(t / 16)); d = V(cos(an), 0, sin(an)); side = V(-d[2], 0, d[0])
+        axe(m, d * 1.5 + (0, .35, 0), V(d * .25 + V(0, 1, 0)), side, 1.0 * a, (HOT, STEEL)[i], (BLOOD2, WOOD)[i])
+        slash(m, (0, 1.9, 0), (1, 0, 0), (0, 0, 1), 1.6, .28 * a, an - 2.2, an, (ORANGE, SKY)[i], WHITE, 10)
+    sigil(m, (0, .06, 0), UP, 1.6 * a, ORANGE, t, HOT, 4); m.glow((0, 1.4, 0), 1.0 * a, ORANGE, .5)
+
+
 # id: (function, ticks, target z (0 = round the caster), rigid radius round the target, flags)
 F = B.FOLLOW
 FX = {
@@ -289,6 +529,12 @@ FX = {
     "party_cecile_light": (fx_light, 17, 12, 1.5, 0), "party_cecile_wind": (fx_wind, 20, 12, 1.5, 0), "party_cecile_star_spark": (fx_spark, 21, 12, 2.5, 0),
     "party_cecile_star_veil": (fx_veil, 40, 0, 0, F), "party_cecile_mana_ring": (fx_mana_ring, 48, 0, 0, F), "party_cecile_store": (fx_store, 44, 0, 0, F),
     "party_cecile_mind": (fx_mind, 36, 0, 0, F), "party_cecile_abyss": (fx_abyss, 40, 0, 0, 0), "party_cecile_chain": (fx_chain, 22, 12, 2.5, 0),
+    "party_dogora_might": (dg_might, 30, 0, 0, F), "party_dogora_heavy_blow": (dg_heavy, 18, 3.5, 99, 0), "party_dogora_ground_cleave": (dg_cleave, 24, 12, 2, 0),
+    "party_dogora_war_roar": (dg_roar, 24, 0, 0, F), "party_dogora_blast_break": (dg_blast, 18, 0, 0, 0), "party_dogora_slaughter": (dg_slaughter, 19, 3.5, 99, 0),
+    "party_dogora_peerless_slash": (dg_peerless, 18, 0, 0, F), "party_dogora_peerless_fire": (dg_peerless_fire, 18, 0, 0, F), "party_dogora_fighting_spirit": (dg_spirit, 44, 0, 0, F),
+    "party_dogora_shield_bash": (dg_bash, 15, 3.5, 99, 0), "party_dogora_exploding_flame": (dg_flame, 24, 0, 0, 0), "party_dogora_formation_breaker": (dg_breaker, 20, 0, 0, 0),
+    "party_dogora_asura_double_hit": (dg_asura, 23, 4, 99, 0), "party_dogora_molten_hide": (dg_hide, 44, 0, 0, F), "party_dogora_kagutsuchi": (dg_kagutsuchi, 40, 0, 0, F),
+    "party_dogora_dual_axes": (dg_dual, 30, 0, 0, F),
 }
 
 B.OUT = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse", "party_fx")
@@ -296,15 +542,16 @@ B.E = {k: (k, z, rigid, flags) for k, (_, _, z, rigid, flags) in FX.items()}
 B.load = lambda path: (lambda k: types.SimpleNamespace(DURATION=FX[k][1], effect=FX[k][0]))(os.path.basename(path))
 
 
-def preview():
+def preview(hero):
     """the same shapes the file holds, seen from the side and behind, at dusk"""
     rows, peak = [], {}
-    for name, (fn, n, z, _, _) in FX.items():
+    for name, (fn, n, z, _, _) in ((k, v) for k, v in FX.items() if hero in k):
         row = Image.new("RGB", (4 * 300, 220))
         for i, q in enumerate((.25, .45, .65, .82)):
             t = int(n * q); far = z or (5 if "abyss" in name else 0)
-            tall = "meteor" in name
-            view = P.View(300, 220, -62, 12, (19 if tall else 14) if far else 6.5, (0, 4.5 if tall else 1.4, far * .55 if far != 5 else 4), P.DUSK)
+            tall = "meteor" in name or "exploding" in name
+            wide = 17 if any(w in name for w in ("war_roar", "blast_break", "peerless", "exploding", "breaker")) else 0
+            view = P.View(300, 220, -62, 12, wide or ((19 if tall else 14) if far else 6.5), (0, 4.5 if tall else 1.4, far * .55 if far != 5 else 4), P.DUSK)
             m = P.Fx(view.eye); fn(m, t); peak[name] = max(peak.get(name, 0), len(m.quads) + len(m.halos))
             view.quad(np.array([(-.3, 0, -.3), (.3, 0, -.3), (.3, 1.8, -.3), (-.3, 1.8, -.3)], float), None, None, 1, "solid", np.tile(V(210, 190, 230, 255), (4, 1)))
             m.draw(view) if hasattr(m, "draw") else None
@@ -312,10 +559,10 @@ def preview():
         d = ImageDraw.Draw(row); d.text((5, 4), name[6:], fill=(255, 255, 255)); rows.append(row)
     sheet = Image.new("RGB", (1200, 220 * len(rows)))
     for i, r in enumerate(rows): sheet.paste(r, (0, 220 * i))
-    sheet.save(os.path.join(ROOT, "docs", "previews", "party_fx_cecile.png"))
-    print("peak faces:", {k[13:]: v for k, v in peak.items()})
+    sheet.save(os.path.join(ROOT, "docs", "previews", "party_fx_" + hero + ".png"))
+    print("peak faces:", {k: v for k, v in peak.items()})
 
 
 if __name__ == "__main__":
     for k in FX: B.bake(k)
-    preview()
+    preview("cecile"); preview("dogora")
