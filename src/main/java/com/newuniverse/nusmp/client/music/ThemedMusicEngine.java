@@ -42,11 +42,13 @@ public final class ThemedMusicEngine {
     private static final MusicDirector DIRECTOR = new MusicDirector(MusicDirector.Params.defaults());
     private static final Map<Long, ThemedMusicInstance> PLAYING = new HashMap<>();
     private static long now;
+    /** 7.46.0: 1 = normal, 0 = silent while a menu plays its own music. */
+    public static volatile float duck = 1;
     private static double lastFade = -1, lastCooldown = -1;
 
     /** Mod bus: the client config; game bus: the tick, the vanilla-music veto and the logout clean-up. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, ThemedMusicConfig.SPEC, "nusmp/nusmp-music-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, ThemedMusicConfig.SPEC, "anime_multiverse/music-client.toml");
         NeoForge.EVENT_BUS.addListener(ThemedMusicEngine::onTick);
         NeoForge.EVENT_BUS.addListener(ThemedMusicEngine::onSelectMusic);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> shutdown());
@@ -106,7 +108,7 @@ public final class ThemedMusicEngine {
                 PLAYING.put(v.id(), inst);
                 mc.getSoundManager().play(inst);
             }
-            inst.setLevel(v.level() * user);
+            inst.setLevel(v.level() * user * duck);
         }
         for (Iterator<Map.Entry<Long, ThemedMusicInstance>> it = PLAYING.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<Long, ThemedMusicInstance> en = it.next();

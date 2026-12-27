@@ -19,7 +19,7 @@ Owner rule (docs/gacha/follower_skills_spec.md): SR = 1 extra + 1 unique; SSR = 
 ## Server, config, admin
 - Server decides everything. Per-player state is the skill instance (UUID by the game); no statics hold players. Nothing is spawned or stored: effects are plain status effects that expire alone, so nothing to clean on logout, death or dimension change.
 - Config (SERVER, `wavelash` section of the existing spec): `kitEnabled` (kill switch), `kitCostScale`, `kitDamageScale`, `kitDrain`, `kitBaseDamage`.
-- Admin (rule 21): every row is a registered skill, so `/skilltest` and `nusmpAdminSkillTest` cover them with no extra code; self-test `skill.kit` (in the smoke list) checks registration, classes, toggles and wheels.
+- Admin (rule 21): every row is a registered skill, so `/skilltest` and `animeMultiverseAdminSkillTest` cover them with no extra code; self-test `skill.kit` (in the smoke list) checks registration, classes, toggles and wheels.
 
 ## Worst-case cost (rule 11)
 - Per cast: at most 8 damage calls, 5 effect packets (Volley 4), 4 allies, no entity spawned. Player: one cast at a time per player (cooldowns). Follower: one cast per 40 ticks, one entity query within 24 blocks.

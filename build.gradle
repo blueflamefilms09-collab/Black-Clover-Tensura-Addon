@@ -125,6 +125,34 @@ tasks.named("jar") {
     }
 }
 
+// 7.54.0: the old weapon, relic and follower looks are an add-on of their own (src/classic, client/ClassicLooks.java): resources only, no code; the big meshes are packed as in the main jar.
+def classicDir = layout.projectDirectory.dir("src/classic/resources")
+def packedClassicDir = layout.buildDirectory.dir("packed-classic")
+tasks.register("packClassicMeshes", JavaExec) {
+    group = "build"
+    description = "Packs the big text meshes of the Classic Looks add-on"
+    classpath = sourceSets.main.output.classesDirs
+    mainClass = "com.newuniverse.nusmp.mesh.MeshPackMain"
+    maxHeapSize = "2g"
+    systemProperty "anime_multiverse.meshQuadCap", meshCap
+    inputs.property("meshQuadCap", meshCap)
+    inputs.dir(classicDir)
+    inputs.files(sourceSets.main.output.classesDirs)
+    outputs.dir(packedClassicDir)
+    args(classicDir.dir("assets/anime_multiverse").asFile.absolutePath, packedClassicDir.get().dir("assets/anime_multiverse").asFile.absolutePath, *meshFolders)
+    doFirst { packedClassicDir.get().asFile.deleteDir() }
+}
+def classicJar = tasks.register("classicJar", Jar) {
+    group = "build"
+    description = "The optional add-on with the old looks (anime-classic-looks-<version>.jar)"
+    dependsOn tasks.named("packClassicMeshes")
+    archiveBaseName = "anime-classic-looks"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE              // the packed copy comes first and wins
+    from(packedClassicDir)
+    from(classicDir) { filesMatching("META-INF/neoforge.mods.toml") { expand(version: project.version) } }
+}
+tasks.named("assemble") { dependsOn classicJar }
+
 test {
     useJUnitPlatform()
     testLogging { events "failed"; exceptionFormat "full" }

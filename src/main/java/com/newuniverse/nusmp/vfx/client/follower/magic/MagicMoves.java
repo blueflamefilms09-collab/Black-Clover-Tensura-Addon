@@ -1,0 +1,47 @@
+package com.newuniverse.nusmp.vfx.client.follower.magic;
+
+import com.newuniverse.nusmp.vfx.client.follower.FollowerFxMesh;
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+/** Which moves have flowing magic over their solid shapes. A move that is not named here is drawn as before. */
+public final class MagicMoves {
+    private MagicMoves() {}
+
+    private static final java.util.Set<String> ALL = java.util.Set.of("totality_path_of_totality", "primordial_first_fire_breath", "heavenpiercer_breach_of_heaven", "wtree_the_tree_still_stands", "wtree_the_tree_goes_home", "firstdawn_lotus_of_first_light", 
+            "hollow_galaxy_rain", "hollow_hollow_sun_pull", "dawn_judgement_beam", "dawn_eternal_daybreak", "aurora_borealis_blessing", "rift_step",
+            "hollow_firmament", "lunar_eclipse", "gleipnir_ragnarok_hunt", "winter_white_hunt", "pyre_of_the_last_library", "meteor_constellation", "sovereign_sword_rain", "veil_palace_garden");
+
+    public static boolean has(String move) { return ALL.contains(move); }
+    public static java.util.Set<String> all() { return ALL; }
+
+    /** Before the solid shapes of this move are played, after {@link #draw} at the same moment: some of them hang where the magic says (the wolf of Ragnarok Hunt turns to the real foes). */
+    public static void hang(String move, FollowerFxMesh solid) { if (move.equals("gleipnir_ragnarok_hunt")) RagnarokHunt.hang(solid); }
+
+    /** Adds the magic of a move at a moment (ticks). False = this move has none. */
+    public static boolean draw(String move, MagicMesh m, float t) {
+        switch (move) {
+            case "totality_path_of_totality" -> PathOfTotality.draw(m, t);
+            case "primordial_first_fire_breath" -> FirstFire.draw(m, t);
+            case "heavenpiercer_breach_of_heaven" -> BreachOfHeaven.draw(m, t);
+            case "wtree_the_tree_still_stands" -> TreeStillStands.draw(m, t);
+            case "wtree_the_tree_goes_home" -> TreeStillStands.drawFall(m, t);
+            case "firstdawn_lotus_of_first_light" -> LotusOfFirstLight.draw(m, t);
+            case "hollow_galaxy_rain" -> GalaxyRain.draw(m, t);
+            case "hollow_hollow_sun_pull" -> HollowSun.draw(m, t);
+            case "dawn_judgement_beam" -> JudgementBeam.draw(m, t);
+            case "dawn_eternal_daybreak" -> EternalDaybreak.draw(m, t);
+            case "aurora_borealis_blessing" -> BorealisBlessing.draw(m, t);
+            case "rift_step" -> RiftStep.draw(m, t);
+            case "hollow_firmament" -> HollowFirmament.draw(m, t);
+            case "lunar_eclipse" -> LunarEclipse.draw(m, t);
+            case "gleipnir_ragnarok_hunt" -> RagnarokHunt.draw(m, t);
+            case "winter_white_hunt" -> WhiteHunt.draw(m, t);
+            case "pyre_of_the_last_library" -> PyreOfTheLastLibrary.draw(m, t);
+            case "meteor_constellation" -> MeteorConstellation.draw(m, t);
+            case "sovereign_sword_rain" -> SwordRain.draw(m, t);
+            case "veil_palace_garden" -> PalaceGarden.draw(m, t);
+            default -> { return false; }
+        }
+        return true;
+    }
+}

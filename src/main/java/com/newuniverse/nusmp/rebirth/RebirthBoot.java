@@ -10,7 +10,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
 /**
- * Rebirth rites: the one entry point (a single line of the mod constructor): the two sigil items, the server config {@code nusmp/nusmp-rebirth-server.toml}, the clean-up of a player's confirm window on logout,
+ * Rebirth rites: the one entry point (a single line of the mod constructor): the two sigil items, the server config {@code anime_multiverse/rebirth-server.toml}, the clean-up of a player's confirm window on logout,
  * death and dimension change (and of the whole map when the server stops), and the CI self-test {@code rebirth.rules}. Safe to call twice.
  */
 public final class RebirthBoot {
@@ -22,7 +22,7 @@ public final class RebirthBoot {
         if (done) return;
         done = true;
         RebirthItems.ITEMS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, RebirthConfig.SPEC, "nusmp/nusmp-rebirth-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, RebirthConfig.SPEC, "anime_multiverse/rebirth-server.toml");
         NeoForge.EVENT_BUS.addListener(RebirthBoot::onLogout);
         NeoForge.EVENT_BUS.addListener(RebirthBoot::onDeath);
         NeoForge.EVENT_BUS.addListener(RebirthBoot::onDimension);

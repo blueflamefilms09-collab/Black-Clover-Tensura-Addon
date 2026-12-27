@@ -18,6 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 4.61.0 copies (rule 2), and that the place line and glow tint did not move. Nothing here says how it looks in a game.
  */
 class HeroKatanasTest {
+    /** 7.54.0: the old looks are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
     private static final Path RES = Path.of("src/main/resources/assets/anime_multiverse");
     private static final Path MESHES = RES.resolve("weapon_meshes");
     private static final Path SKINS = RES.resolve("textures/entity/weapon");
@@ -44,7 +46,7 @@ class HeroKatanasTest {
     }
 
     private static Path thin(String id) {
-        return id.equals(HELL) ? MESHES.resolve("up/classic_thin/" + id + ".txt") : MESHES.resolve("classic_thin/" + id + ".txt");
+        return id.equals(HELL) ? OLD.resolve("weapon_meshes/up/classic_thin/" + id + ".txt") : OLD.resolve("weapon_meshes/classic_thin/" + id + ".txt");
     }
 
     private static Path skin(String id, String suffix) {
@@ -52,7 +54,7 @@ class HeroKatanasTest {
     }
 
     private static Path thinSkin(String id, String suffix) {
-        return id.equals(HELL) ? SKINS.resolve("up/classic_thin/" + id + suffix + ".png") : SKINS.resolve("classic_thin/" + id + suffix + ".png");
+        return id.equals(HELL) ? OLD.resolve("textures/entity/weapon/up/classic_thin/" + id + suffix + ".png") : OLD.resolve("textures/entity/weapon/classic_thin/" + id + suffix + ".png");
     }
 
     /** {body quads, glow quads}. */
@@ -148,12 +150,12 @@ class HeroKatanasTest {
             for (Path p : keep) if (!Files.isRegularFile(p) || Files.size(p) == 0) missing.add(p.toString());
             assertTrue(!Files.readString(mesh(id)).equals(Files.readString(thin(id))), id + ": the mesh is identical to the 4.61.0 copy");
             if (!id.equals(HELL)) {                                                                       // the file before 4.61.0 stays too (the classicVassalForms setting draws it)
-                for (Path p : new Path[]{MESHES.resolve("classic_vassal/" + id + ".txt"), SKINS.resolve("classic_vassal/" + id + ".png"), SKINS.resolve("classic_vassal/" + id + "_glow.png")})
+                for (Path p : new Path[]{OLD.resolve("weapon_meshes/classic_vassal/" + id + ".txt"), OLD.resolve("textures/entity/weapon/classic_vassal/" + id + ".png"), OLD.resolve("textures/entity/weapon/classic_vassal/" + id + "_glow.png")})
                     if (!Files.isRegularFile(p) || Files.size(p) == 0) missing.add(p.toString());
             }
         }
         for (String id : List.of(HELL + "_lod", "hellblaze_the_demon_sin__saya")) {
-            for (Path p : new Path[]{MESHES.resolve("up/classic_thin/" + id + ".txt"), SKINS.resolve("up/classic_thin/" + id + ".png"), SKINS.resolve("up/classic_thin/" + id + "_glow.png")})
+            for (Path p : new Path[]{OLD.resolve("weapon_meshes/up/classic_thin/" + id + ".txt"), OLD.resolve("textures/entity/weapon/up/classic_thin/" + id + ".png"), OLD.resolve("textures/entity/weapon/up/classic_thin/" + id + "_glow.png")})
                 if (!Files.isRegularFile(p) || Files.size(p) == 0) missing.add(p.toString());
         }
         assertEquals(List.of(), missing, "the 4.61.0 copy of a remodelled hero katana is gone");
@@ -191,13 +193,13 @@ class HeroKatanasTest {
     @Test
     void theWeaponkitRemakesKeepTheOldLookAndTheSameSpot() throws IOException {
         List<Path> kept = new ArrayList<>();
-        try (var files = Files.list(MESHES.resolve("classic_katana"))) {
+        try (var files = Files.list(OLD.resolve("weapon_meshes/classic_katana"))) {
             files.forEach(kept::add);
         }
         assertEquals(17, kept.size());
         for (Path old : kept) {
             String name = old.getFileName().toString();
-            assertTrue(Files.isRegularFile(SKINS.resolve("classic_katana/" + name.replace(".txt", ".png"))), name);
+            assertTrue(Files.isRegularFile(OLD.resolve("textures/entity/weapon/classic_katana/" + name.replace(".txt", ".png"))), name);
             String id = name.replace(".txt", "");
             for (String part : List.of("saya", "hilt")) assertTrue(Files.isRegularFile(MESHES.resolve("sheath/" + id + "__" + part + ".txt")), id + " has no sheath " + part);
             assertTrue(Files.isRegularFile(SKINS.resolve("sheath/" + id + "__saya.png")), id);

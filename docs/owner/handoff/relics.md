@@ -73,3 +73,46 @@
 - Changelog text: 'Crossbows are now held flat, bolt on top, like a real crossbow.'
 - `gacha/FollowerFlavour.java` (owner asked, outside this lane): `Map.<String, Lines>ofEntries` / `Map.<String, Perk>ofEntries` instead of guessed types, because javac failed on it at random in one CI run ("inference variable K#1 has incompatible bounds"). Text and behaviour unchanged.
 - `hero.weapon.bow` self-test (failed on and off on this lane only): a new body's head is turned 0 to 6 degrees at random and the aim follows the head. Fix taken line for line from the main version (`SelfTests.player` / `standIn` look straight ahead, `BowSelfTest` says what it sees), so the merge is clean. The bow itself was fine.
+
+## 2026-12-26: crossbows look weird (owner), previews of a rebuild
+- PREVIEW ONLY, waiting for the owner's yes: `tools/weaponkit/crossbows.py`, picture `docs/owner/art/relics_crossbows/before_after.jpg`. All seven are cube-built like Minecraft's own (stock, trigger, bolt rail, arms, string to the lock), 262 to 364 quads. Same length and hand hold. Left out: the floating sparks, most spikes, the Warlute's two side hooks.
+- To port after the yes: put its `R` into `all_run.RS`, run `port_all.py --ids=...` for the seven, look at the draw states in `[shot-crossbows]`.
+- NEW client scene `[shot-stands]`: every remade weapon (big batch + katanas, daggers, hammers) held by four armour stands; pictures only in the run's `client-shots` artifact.
+- 2026-12-26 (later): owner: fronts are good, the back halves were all alike except the Warlute; fix that, then put them in. Every crossbow now has its own grip and back end, and all seven are IN THE MOD with their draw states (at most 492 quads). REPLACED: the 25 December crossbow look. KEPT: the old looks (classic_relic), ids, stats, hand rotations, Better Combat files.
+- Changelog text: 'The seven crossbows are rebuilt as real crossbows, each with its own body.'
+- Seen in the real client and fixed: the string of Bianca, Needler and the Warlute floated over the arm tips; it is tied to them now. clientshot.yml: scenes without hero pictures no longer rewrite hero_log.txt.
+
+## 2026-12-26: Black Clover weapons back to their originals, six swords redrawn (preview)
+- Owner: every Black Clover weapon goes back to its original look; artwork for the demon swords follows from the owner. IN THE MOD: both demon swords, Licht's two, Elsdocia (the owner's "Escarosa"; also its legacy form), Wizard King's Vow, Apprentice's Training Sword, Magic Emperor's Black Halberd, Crimson Lion's Flame Lance, Silver Eagle's Galewing Bow, Magna's Soul Bat, Valkyrie Drill Lance, Spirit of Zephyr, Spirit of Boreas. Files taken from the commit before the redesign; ids off `remade_weapons.txt` (344 left); `port_all.ORIGINAL` keeps a full port from replacing them.
+- KEPT new: the Demon-Slasher and Yami's katana (both approved).
+- PREVIEW ONLY: `tools/weaponkit/swords_ref.py`, `docs/owner/art/relics_swords_ref/before_after.jpg`. Greed and Envy after Berserk of Gluttony (berserkofgluttony.fandom.com, English), Ea after Fate (typemoon.fandom.com, English). Deliverance, Flamecutter and the Delver's Longsword have no anime source: they follow their item text.
+- NEXT (owner): redo 157 (a real mace), 155, 161 to 176, sizes after the lore and the owner's relic pictures (zip not in this session or the repo), chains and balls that hang and swing.
+- Changelog text: 'Black Clover weapons have their original looks back.'
+
+### Black Clover weapons after the anime (2026-12-26, PREVIEW ONLY, waits for the owner's yes)
+- Sheets: `docs/owner/art/relics_black_clover/black_clover_1.jpg`, `_2.jpg` (made by `tools/weaponkit/clover_sheet.py`; recipes `clover.py`, clover repair `clover_fix.py`). Python-built meshes, not Blender.
+- Valkyrie Drill Lance: untouched. Elsdocia (both looks): only the clover is replaced, blade and hilt stay.
+- Source, English Black Clover wiki (anime screenshots, study only, not committed): Demon-Destroyer, Demon-Dweller, Licht's pair, Elsdocia, Spirit of Zephyr, Spirit of Euros. Text only: Magna's bat.
+- No wiki picture found, drawn from the squad themes: Wizard King's Vow, Crimson Lion's Flame Lance, Silver Eagle's Galewing Bow, Magic Emperor's Black Halberd, Apprentice's Training Sword.
+- Canon question for the owner: in the anime Spirit of Boreas is a HALBERD and the wind bow is Spirit of Euros. The mod's Boreas stays a bow for now, drawn after Euros.
+- Black Sword Greed: the approved-in-shape new model, now purple again; also waits for a yes.
+
+### Seven relics remade in Blender (2026-12-26, PREVIEW ONLY, waits for the owner's yes)
+- `docs/owner/art/relics_seven/seven_relics.jpg`, `hourglass.gif`. Models: `tools/blender/relic_redo.py` (Blender, bpy). Pictures: `tools/weaponkit/relic_sheet.py`.
+- Left out of the old looks: the fan's rim spikes; the book's plain worn leather; the viola's silver hook and long light swirls (now two small spirits); the lantern's plain orb (now a wisp with a face).
+- Port still needs: the hand poses in `SIZE` as the item models' display entries, and for the hourglass a small client animation (sand slices, stream, 180 degree flip about the hand; parts are named in the mesh file). `pane` quads are light only, so the glass is see-through.
+
+### PORTED on the owner's "Put them all in" (2026-12-26)
+- In the mod now: 12 Black Clover weapons (`port_all.py`, recipes `clover.py`), purple Black Sword Greed, the seven Blender relics and both Elsdocias with the right clover (`port_blender.py`). Old looks in `classic_relic`, shown by `vassalForms.classicKatanas`. Remade list: 358 ids.
+- Elsdocia: the game drew the older upgraded mesh (`weapon_meshes_vu`), not the one shown to the owner; it is on the remade list now, so the approved one is drawn. The upgraded files stay.
+- New mesh lines: `fpgrip x y z` (the point held in first person, `GripState.firstPerson`; lantern, viola, hourglass) and `sand <slices> <first height> <slice height> <run> <flip>` (`client/HourglassSand`, `visual/SandClock`).
+- Hourglass cost: about 370 quads in two draw passes, client only, no allocation per frame, no packets.
+- Vassal Book: its forms share its hand pose, so it leans 60 degrees and keeps the old scale; `hold_audit.py` is clean.
+- Tests changed: RemadeWeaponsTest also reads Blender (`qn`) meshes with their own budget of 2800 quads; the quad counts asked of the soul bat and the two wind spirits are those of the new look.
+- No commands added: `/give` and the existing setting are enough to test a look.
+
+### Passed on by the gacha follower skills chat (2026-12-26; second hand, confirm with the owner before starting)
+- The effects of relics, weapon attacks and their abilities should reach the quality of the new follower attacks, close to each effect's original design, old looks behind a setting. Time Magic stays off limits in this lane.
+- Look: branch `claude/lane-gacha-skills`, `docs/owner/art/follower_rework/v3/magic/`. Disliked: blocky, copy-paste pictures. Liked: slow build-ups piece by piece, a real outcome, things in the right place. Do not copy its classes here; they come with that lane's release.
+- Seen in the real client (run 51978425368, unit + smoke green): `docs/owner/art/relics_seven/in_game.jpg`. The fan is .52 in first person. Elsdocia has its own quad limit in RemadeWeaponsTest (4277 now, 9235 drawn before).
+- Size: this port adds about 3.4 MB compressed; last measured jar 490.8 MB, so about 494 of 500. Free space losslessly before the maces and chain weapons.

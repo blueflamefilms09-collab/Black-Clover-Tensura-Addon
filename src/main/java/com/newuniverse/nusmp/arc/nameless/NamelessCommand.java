@@ -52,7 +52,10 @@ public final class NamelessCommand {
                 .then(Commands.literal("status").executes(NamelessCommand::status))
                 .then(Commands.literal("breaklock").executes(NamelessCommand::breakLock))
                 .then(Commands.literal("clear").executes(NamelessCommand::clear))
-                .then(Commands.literal("grantpick").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> grantPick(ctx, EntityArgument.getPlayer(ctx, "player")))))
+                .then(Commands.literal("grantpick").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> grantPick(ctx, EntityArgument.getPlayer(ctx, "player"), -1, false))
+                        .then(Commands.argument("difficulty", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 4)).executes(ctx -> grantPick(ctx, EntityArgument.getPlayer(ctx, "player"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "difficulty"), false))
+                                .then(Commands.literal("great").executes(ctx -> grantPick(ctx, EntityArgument.getPlayer(ctx, "player"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "difficulty"), true))))))
+                .then(Commands.literal("clearpicks").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> { NamelessReward.clear(EntityArgument.getPlayer(ctx, "player")); return ok(ctx, "Every pending Veldanava pick is gone."); })))
                 .then(Commands.literal("sceptre").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> { NamelessReward.giveSceptre(EntityArgument.getPlayer(ctx, "player")); return ok(ctx, "Gave the Hollow Sovereign's Sceptre."); })))
                 .then(Commands.literal("menu").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> { NamelessReward.offer(EntityArgument.getPlayer(ctx, "player")); return ok(ctx, "Opened the Veldanava menu (only if a pick is pending)."); })))
                 .then(Commands.literal("jean")
@@ -79,7 +82,7 @@ public final class NamelessCommand {
         ArcSpawner.Result r = ArcSpawner.summon(sl, NamelessBoss.CHARACTER, pos, ctx.getSource().getRotation().y, List.of(), true);
         return switch (r.outcome()) {
             case SPAWNED -> ok(ctx, "Nameless, King of the Dead, appears.");
-            case DISABLED -> fail(ctx, "The Nameless boss is switched off (nusmp/nusmp-nameless-boss-server.toml: enabled).");
+            case DISABLED -> fail(ctx, "The Nameless boss is switched off (anime_multiverse/nameless-boss-server.toml: enabled).");
             case ALREADY_PRESENT -> fail(ctx, "Another Nameless already stands within " + (int) NamelessBosses.ARENA_CLEARANCE + " blocks of there (one boss per arena).");
             case FAILED -> fail(ctx, "Nameless could not be summoned: " + NamelessConfig.globalCap() + " of him already stand, or there is no room here.");
             default -> fail(ctx, "Nameless could not be summoned (" + r.outcome() + ").");
@@ -124,8 +127,9 @@ public final class NamelessCommand {
         return n > 0 ? ok(ctx, "Broke the lock of " + n + " Nameless boss(es).") : fail(ctx, "No Nameless boss has a lock up.");
     }
 
-    private static int grantPick(CommandContext<CommandSourceStack> ctx, net.minecraft.server.level.ServerPlayer p) {
-        NamelessReward.pay(List.of(p), () -> 1.0);   // a pick and the menu; the roll value 1.0 never wins the sceptre unless the chance is 1
+    private static int grantPick(CommandContext<CommandSourceStack> ctx, net.minecraft.server.level.ServerPlayer p, int step, boolean great) {
+        if (step < 0) NamelessReward.pay(List.of(p), java.util.Set.of(), () -> 1.0);   // a pick and the menu; the roll value 1.0 never wins the sceptre unless the chance is 1
+        else { NamelessReward.grant(p, 1, step, great); NamelessReward.offer(p); }      // 0 Normal, 1 Trial, 2 Purgatory, 3 Abyss, 4 Hell
         return ok(ctx, "Granted a Veldanava pick to " + p.getName().getString() + ".");
     }
 

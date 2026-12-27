@@ -78,12 +78,19 @@ public final class AvatarGod {
         return AvatarRoster.get(p.server).knows(p.getUUID()) && tryEvolve(p, AvatarPathService.owner(p));
     }
 
+    /** For the Soul Forge screen: everything but the mastery and the price is there. */
+    public static boolean meets(ServerPlayer p) { return AvatarRoster.get(p.server).knows(p.getUUID()) && can(p, AvatarPathService.owner(p), true); }
+
+    private static boolean can(ServerPlayer p, AvatarRoster.Owner o, boolean mastered) {
+        if (o.god || AvatarPossession.possessing(p) || o.projectUntil > 0 || AvatarFocus.focused(p.getUUID())) return false;
+        int best = o.avatars.values().stream().mapToInt(i -> AvatarRules.stage(i.evolutions)).max().orElse(0);
+        return AvatarRules.canEvolve(mastered, AvatarRules.next(o.bought) == null, EnergyHelper.getMaxMagicule(p), best);
+    }
+
     /** Creator mastered, the whole ladder, 2 million max magicule, one avatar evolved twice. Looked at every 5 s. */
     static boolean tryEvolve(ServerPlayer p, AvatarRoster.Owner o) {
         var held = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
-        if (o.god || held.isEmpty() || AvatarPossession.possessing(p) || o.projectUntil > 0 || AvatarFocus.focused(p.getUUID())) return false;
-        int best = o.avatars.values().stream().mapToInt(i -> AvatarRules.stage(i.evolutions)).max().orElse(0);
-        if (AvatarRules.canEvolve(held.get().isMastered(p), AvatarRules.next(o.bought) == null, EnergyHelper.getMaxMagicule(p), best)
+        if (held.isEmpty() || !can(p, o, held.get().isMastered(p))
                 || !com.newuniverse.nusmp.skill.SoulForgeEvolution.ready(p, NUSkills.CREATOR_OF_AVATARS.get(), NUSkills.GOD_OF_AVATARS.get()) || !evolve(p)) return false;
         com.newuniverse.nusmp.skill.SoulForgeEvolution.pay(p, NUSkills.CREATOR_OF_AVATARS.get(), NUSkills.GOD_OF_AVATARS.get());
         return true;

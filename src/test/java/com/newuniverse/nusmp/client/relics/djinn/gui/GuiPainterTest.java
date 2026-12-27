@@ -18,7 +18,7 @@ class GuiPainterTest {
     /** Records every call as a running hash and checks the rectangles stay inside the panel. */
     static final class Rec implements Canvas {
         long hash = 7;
-        int fills, texts, minX = 1 << 20, minY = 1 << 20, maxX = -(1 << 20), maxY = -(1 << 20), badAlpha;
+        int fills, texts, textRight, minX = 1 << 20, minY = 1 << 20, maxX = -(1 << 20), maxY = -(1 << 20), badAlpha;
 
         public void fill(int x1, int y1, int x2, int y2, int argb) {
             fills++;
@@ -32,12 +32,14 @@ class GuiPainterTest {
 
         public void text(String s, int x, int y, int argb) {
             texts++;
+            textRight = Math.max(textRight, x + textWidth(s));
             hash = hash * 31 + s.hashCode() + x + y * 3 + argb;
             assertTrue(!s.isEmpty());
             assertTrue((argb >>> 24) > 8, "text alpha that Minecraft would draw opaque");
         }
 
-        public int textWidth(String s) { return s.length() * 6; }
+        /** The widths of the game's own font. */
+        public int textWidth(String s) { return s.chars().map(c -> "i!:.,'".indexOf(c) >= 0 ? 2 : c == 'l' ? 3 : "tI[] ".indexOf(c) >= 0 ? 4 : "fk".indexOf(c) >= 0 ? 5 : 6).sum(); }
     }
 
     static GuiState state(int phase, float time) {
@@ -191,6 +193,62 @@ class GuiPainterTest {
         assertEquals(1f, x.charge(), 1e-6f);
         assertEquals(1f, state(2, 0f).timerFrac(), 1e-6f);
         assertEquals(0f, state(0, 0f).timerFrac(), 1e-6f);
+    }
+
+    @Test
+    void theNextStepLineFollowsTheRules() {
+        GuiLabels l = GuiLabels.DEFAULT;
+        assertEquals("[J] Call your Djinn", DjinnGuiPainter.step(state(0, 0f), l));
+        assertEquals("[J] Draw the weapon", DjinnGuiPainter.step(state(1, 0f), l));
+        GuiState s = state(2, 0f);
+        s.key = "Y";
+        assertEquals("Full Equip: Trust 40", DjinnGuiPainter.step(s, l));
+        s.trust = 40;
+        assertEquals("[Y] Full Equip", DjinnGuiPainter.step(s, l));
+        s.magoi = 5;
+        assertTrue(DjinnGuiPainter.step(s, l).startsWith("Needs "), "an empty bar is named, not refused without a word");
+        s.lockLeft = 3200;
+        assertEquals("Full Equip in 2:40", DjinnGuiPainter.step(s, l));
+        s.assim = 1000;
+        assertEquals("Strain too high: rest", DjinnGuiPainter.step(s, l));
+        s.lent = true;
+        assertEquals("A shared Djinn", DjinnGuiPainter.step(s, l));
+        GuiState f = state(3, 0f);
+        assertEquals("Extreme Magic: Trust 70", DjinnGuiPainter.step(f, l));
+        f.trust = 70;
+        f.magoi = 100;
+        assertEquals("[J] Extreme Magic", DjinnGuiPainter.step(f, l));
+        f.coolLeft = 5400;
+        assertEquals("Extreme Magic in 4:30", DjinnGuiPainter.step(f, l));
+    }
+
+    /** The first run in the real game showed the "17s" of the Lesser Summon outside the frame. */
+    @Test
+    void noTextRunsOffThePanel() {
+        for (Djinn d : Djinn.values())
+            for (int phase = 0; phase <= 4; phase++)
+                for (int trust : new int[]{0, 60, 100}) {
+                    GuiState s = state(phase, 50f);
+                    s.timeLeft = s.timeMax;
+                    s.trust = trust;
+                    s.magoi = 100;
+                    assertTrue(paint(GuiTheme.of(d, true), s).textRight <= GuiLayout.W - 3, d + " phase " + phase + " trust " + trust);
+                    s.lockLeft = s.coolLeft = 11990;
+                    assertTrue(paint(GuiTheme.of(d, false), s).textRight <= GuiLayout.W - 3, d + " recovering, phase " + phase);
+                }
+    }
+
+    @Test
+    void theOlderBarsAreStillThereBehindTheSetting() {
+        GuiTheme th = GuiTheme.of(Djinn.BAAL, false);
+        for (int ph = 0; ph <= 4; ph++) {
+            GuiState s = state(ph, 50f);
+            long named = paint(th, s).hash;
+            s.unnamedBars = true;
+            Rec r = paint(th, s);
+            assertNotEquals(named, r.hash);
+            assertTrue(r.minX >= 0 && r.maxX <= GuiLayout.W && r.minY >= 0 && r.maxY <= GuiLayout.H);
+        }
     }
 
     @Test

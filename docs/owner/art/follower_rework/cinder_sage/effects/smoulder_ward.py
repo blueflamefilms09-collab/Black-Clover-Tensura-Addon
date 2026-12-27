@@ -3,6 +3,7 @@ import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); 
 DURATION, MOMENTS, SIZE, CENTER, YAW = 56, (7, 26, 47), 8.6, (0, 1.35, 0), -28
 AREA = 3.5; BRICK, SOOT, MORTAR, LEATHER = 0xFF7E4238, 0xFF54343A, 0xFF8E8088, 0xFF7A3A2C
 
+HIDE = (3, DURATION, ("pages",))                                  # the circling pages join the covers: his lifted cloak would sweep through them
 def pose(t): k, b = ease(t / 8), ease((t - 40) / 5); return {"arm_r": [18 + 30 * k - 24 * b, 6 + 12 * k, 0], "arm_l": [22 + 40 * k + 20 * b, 14 + 24 * k, 0]}
 
 def effect(m, t):

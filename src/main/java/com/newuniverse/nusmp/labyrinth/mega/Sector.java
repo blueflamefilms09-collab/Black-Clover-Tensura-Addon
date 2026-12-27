@@ -102,6 +102,10 @@ public final class Sector {
      */
     public boolean cyclic;
 
+    /** 7.50.0 (one dungeon): how often this floor was made fresh again, and the game time somebody last stood on it (0 = not recorded). */
+    public int renewals;
+    public long seenAt, renewedAt;
+
     public final Crucible crucible = new Crucible();
 
     public Sector(int id) {
@@ -206,6 +210,9 @@ public final class Sector {
         t.putString("pol", polarity.id());
         t.putInt("chain", chainIndex);
         t.putInt("fpr", perRegion);
+        if (renewals != 0) t.putInt("renewals", renewals);
+        if (seenAt != 0L) t.putLong("seen", seenAt);
+        if (renewedAt != 0L) t.putLong("renewed", renewedAt);
         if (party != 0) t.putInt("party", party);                       // party 0 is the legacy lane: left out, so the save of a world without parties is byte for byte what it was
         t.putString("state", state.name());
         t.putLong("seed", seed);
@@ -286,6 +293,9 @@ public final class Sector {
         if (t.contains("sbk")) s.stairBack = BlockPos.of(t.getLong("sbk"));
         if (t.contains("sfw")) s.stairForward = BlockPos.of(t.getLong("sfw"));
         if (t.contains("sfp")) s.stairForwardPad = BlockPos.of(t.getLong("sfp"));
+        s.renewals = t.getInt("renewals");
+        s.seenAt = t.getLong("seen");
+        s.renewedAt = t.getLong("renewed");
         s.cyclic = t.getBoolean("cyc");                                 // no saved value (every sector before 1.83.0) = the old generator
         if (t.contains("crucible")) s.crucible.load(t.getCompound("crucible"));
         return s;

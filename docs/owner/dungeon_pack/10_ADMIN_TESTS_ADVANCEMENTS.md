@@ -32,9 +32,9 @@ Rules 21 and 23: everything new gets an admin way to trigger it, skip its waits 
 
 | Name | Kind | Default | Old way |
 |---|---|---|---|
-| `nusmpEarnedStairs` | game rule | true | false = free stairs |
-| `nusmpOverstayMinutes` | game rule | 15 (per band in `floors.json`) | 0 = off |
-| `nusmpDungeonNoFlight` | game rule | true | false |
+| `animeMultiverseEarnedStairs` | game rule | true | false = free stairs |
+| `animeMultiverseOverstayMinutes` | game rule | 15 (per band in `floors.json`) | 0 = off |
+| `animeMultiverseDungeonNoFlight` | game rule | true | false |
 | `nusmpEscapeRoomTeleportMastered` | game rule | true (owner to confirm) | false = nothing works |
 | `nusmpEntryEp` | game rule | 50000 (owner to confirm) | 0 = off |
 | `bossRosterV2` | server config | true | false = today's Decennial bosses |

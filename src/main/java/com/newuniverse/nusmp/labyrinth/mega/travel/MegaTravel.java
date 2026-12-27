@@ -164,7 +164,7 @@ public final class MegaTravel {
         int n = 0;
         for (Sector s : chain) if (SectorGenerator.playable(s)) playable[n++] = s.chainIndex;
         int own = deepest(data, p, road);
-        net.minecraft.server.level.ServerPlayer leader = com.newuniverse.nusmp.labyrinth.mega.party.PartyConfig.get(com.newuniverse.nusmp.labyrinth.mega.party.PartyConfig.LEADER_LEVEL) && PartyService.instanced()
+        net.minecraft.server.level.ServerPlayer leader = com.newuniverse.nusmp.labyrinth.mega.party.PartyConfig.get(com.newuniverse.nusmp.labyrinth.mega.party.PartyConfig.LEADER_LEVEL) && (PartyService.instanced() || PartyService.oneDungeon())
                 ? com.newuniverse.nusmp.labyrinth.mega.party.PartyLeader.leaderOf(p) : null;      // 5.0.0: the party leader's depth decides where the party arrives
         int level = com.newuniverse.nusmp.labyrinth.mega.party.PartyLeader.pick(own, leader == null ? -1 : deepest(data, leader, road));
         int idx = LandingRule.choose(MegaConfig.get(MegaConfig.LAST_LANDING), sneaking, level, Arrays.copyOf(playable, n));
@@ -230,8 +230,8 @@ public final class MegaTravel {
         try {
             Component note = PartyService.entryNote(p, target.party);
             if (note != null && p.connection != null) p.sendSystemMessage(note.copy().withStyle(ChatFormatting.GRAY));
-            if (PartyService.instanced() && p.getServer() != null) {
-                int inside = PartyService.onlineIn(p.getServer(), target.party).size();
+            if ((PartyService.instanced() || PartyService.oneDungeon()) && p.getServer() != null) {
+                int inside = PartyService.oneDungeon() ? PartyService.questMembers(p).size() : PartyService.onlineIn(p.getServer(), target.party).size();
                 if (inside >= 2) NusmpEvents.fire(p, "mega.party", Integer.toString(inside));
             }
         } catch (RuntimeException e) {

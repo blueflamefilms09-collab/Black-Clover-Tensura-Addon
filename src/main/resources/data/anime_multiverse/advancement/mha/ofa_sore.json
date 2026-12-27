@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/ofa",
+  "display": {
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.ofa_sore.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.ofa_sore.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_ofa_deed_sore": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "ofa.deed",
+        "arg": "sore"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_ofa_deed_sore"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

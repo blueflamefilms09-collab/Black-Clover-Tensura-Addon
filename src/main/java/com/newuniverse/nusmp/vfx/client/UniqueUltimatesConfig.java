@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 3.29.0: {@code visual.uniqueUltimates} in {@code config/nusmp/nusmp-ultimates-client.toml} (a CLIENT config: it only changes how things look). On (the default): each of the ten Evolution Ultimates of 3.28.0 plays its own
+ * 3.29.0: {@code visual.uniqueUltimates} in {@code config/anime_multiverse/ultimates-client.toml} (a CLIENT config: it only changes how things look). On (the default): each of the ten Evolution Ultimates of 3.28.0 plays its own
  * signature effect. Off: they play the generic shape they used before 3.29.0. The value is mirrored into the pure {@link UltimateVfxFallback} switch when the file loads or reloads, the same way
  * {@link HerculesModelsConfig} does; the dedicated server never registers this config.
  */
@@ -30,7 +30,7 @@ public final class UniqueUltimatesConfig {
 
     /** Client side only: registers the file and keeps the pure switch in step with it. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-ultimates-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/ultimates-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }

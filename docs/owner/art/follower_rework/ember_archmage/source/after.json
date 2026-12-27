@@ -4,9 +4,9 @@
  "slim": true,
  "pose": {
   "arm_r": [
-   18,
-   2,
-   0
+   44,
+   0,
+   -48
   ],
   "arm_l": [
    -8,
@@ -24,6 +24,10 @@
    "geo": "../model/ember_archmage_armour.geo.json",
    "tex": "../model/ember_archmage_armour.png",
    "glow": "../model/ember_archmage_armour_glow.png"
+  },
+  {
+   "geo": "../model/ember_archmage_hand.geo.json",
+   "tex": "../model/ember_archmage_hand.png"
   }
  ],
  "weapons": [
@@ -32,10 +36,15 @@
    "mesh": "staff_snapshot/emberwake_staff.txt",
    "tex": "staff_snapshot/emberwake_staff.png",
    "glow": "staff_snapshot/emberwake_staff_glow.png",
-   "length": 1.654,
-   "grip": 0.0987,
-   "tilt": 103,
-   "twist": 0
+   "length": 2.1,
+   "grip": 0.335,
+   "tilt": 49,
+   "twist": 42,
+   "at": [
+    -5.7,
+    8.2,
+    0.45
+   ]
   }
  ]
 }

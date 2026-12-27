@@ -186,7 +186,7 @@ puzzle. `PuzzleGeometryTest` proves that every puzzle at every tier and party si
   is generated from the same table (`PuzzleTextDump`) and a JUnit test fails when it drifts. Per puzzle: `<id>.name`, `<id>.hint`, its lines; `theme.<theme id>` (the flavour), `riddle.<id>.q/a0..a2`,
   `item.<token>.q`, `token.<token>`, `colour.<name>`, `compound.<n>`, `common.*`, `cmd.*`. No `en_us.json` edit.
 * **Config**: none; the weights file is the configuration.
-* **Commands**: admin `/multiverse mega puzzle list | info <id> | apply <id> here | status | plan | clear | reset | verify` (permission 2). Player `/nusmp_puzzle pick <puzzle> <question> <answer>` (what the answer
+* **Commands**: admin `/multiverse mega puzzle list | info <id> | apply <id> here | status | plan | clear | reset | verify` (permission 2). Player `/anime_multiverse_puzzle pick <puzzle> <question> <answer>` (what the answer
   buttons in chat run; permission 0, refused outside the room or for a stale question).
 * **Self-tests** (`com.newuniverse.nusmp.labyrinth.mega.SelfTests`, run by the CI smoke test; add the prefix `puzzle` to `SMOKE_EXPECT`): `puzzle.plate_sequence` ... `puzzle.chain_reaction` (29, one per puzzle:
   lays a scratch room in a far corner, arms the puzzle through the same entry point as the Director, checks that the shown blocks are the rule's faces, plays it to the end with a stand-in player through the real

@@ -9,6 +9,8 @@ public final class FollowerLookPose {
     public static final int MAX = 64;
     private static final float TAU = (float) (Math.PI * 2);
     public final float[] m = new float[MAX * 12];
+    /** What the move that is being cast adds to the turn of every group; whoever fills it empties it again. */
+    public final float[] cast = new float[MAX * 3];
     private final float[] r = new float[9], s = new float[9], t = new float[9];
 
     /**
@@ -33,7 +35,7 @@ public final class FollowerLookPose {
             float wave = idle ? (float) Math.sin((age - g.late) / g.period * TAU) : 0f, bob = idle ? (float) Math.sin((age - g.bobLate) / g.bobPeriod * TAU) : 0f;
             if (g.out && idle) wave = 0.5f + 0.5f * wave;
             if (g.up) bob = Math.max(0f, bob);
-            euler(r, g.sway[0] * wave + g.walk[0] * walk, g.sway[1] * wave + g.walk[1] * walk, g.sway[2] * wave + g.walk[2] * walk);
+            euler(r, g.sway[0] * wave + g.walk[0] * walk + cast[i * 3], g.sway[1] * wave + g.walk[1] * walk + cast[i * 3 + 1], g.sway[2] * wave + g.walk[2] * walk + cast[i * 3 + 2]);
             if (g.speed != 0f && idle) {
                 float a = g.step == 0 ? age : clicks(age, g.step);
                 axis(s, g.axis, g.speed * a % TAU);

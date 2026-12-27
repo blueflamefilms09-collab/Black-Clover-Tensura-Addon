@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/ofa",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:strand_of_hair"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.ofa_hair.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.ofa_hair.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_ofa_deed_hair": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "ofa.deed",
+        "arg": "hair"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_ofa_deed_hair"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

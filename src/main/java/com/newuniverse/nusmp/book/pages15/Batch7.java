@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.book.pages15;
 
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.book.BookPage;
+import com.newuniverse.nusmp.book.BriarArts;
 import com.newuniverse.nusmp.book.ElementBook;
 import com.newuniverse.nusmp.book.EnergyBridge;
 import com.newuniverse.nusmp.book.pages15.Pages15Rules.Tier;
@@ -340,17 +341,17 @@ public final class Batch7 {
 
     private static final List<BookPage> BRIAR = register("book_briar", List.of(
             Pages15Kit.starter("thorn_spike_row", "Thorn Spike Row",
-                    Pages15Kit.line(Tier.STARTER, 10, 1.2, VfxShape.BRIAR_FX1, r(MobEffects.POISON, 60, 0))).withAnim("slam"),
+                    BriarArts.spikes(Pages15Kit.line(Tier.STARTER, 10, 1.2, null, r(MobEffects.POISON, 60, 0)))).withAnim("slam"),
             Pages15Kit.starter("thorn_javelin", "Thorn Javelin",
-                    Pages15Kit.bolt(Tier.STARTER, 0, VfxShape.BRIAR_FX1, VfxShape.BRIAR_FX3, r(MobEffects.POISON, 60, 0))).withAnim("thrust"),
+                    BriarArts.javelin(Pages15Kit.bolt(Tier.STARTER, 0, null, null, r(MobEffects.POISON, 60, 0)))).withAnim("thrust"),
             Pages15Kit.mid("bramble_cage", "Bramble Cage",
-                    Pages15Kit.bind(Tier.MID, 16, false, VfxShape.BRIAR_FX2, r(MobEffects.POISON, 80, 0))).withCooldown(300),
+                    BriarArts.cage(Pages15Kit.bind(Tier.MID, 16, false, null, r(MobEffects.POISON, 80, 0)))).withCooldown(300),
             Pages15Kit.mid("briar_whirl", "Briar Whirl",
-                    Pages15Kit.nova(Tier.MID, 4.5, false, VfxShape.BRIAR_FX3, Pages15Kit.all(Pages15Kit.knock(0.8), r(MobEffects.POISON, 60, 0)))).withCooldown(220).withAnim("sweep"),
+                    BriarArts.whirl(Pages15Kit.nova(Tier.MID, 4.5, false, null, Pages15Kit.all(Pages15Kit.knock(0.8), r(MobEffects.POISON, 60, 0))))).withCooldown(220).withAnim("sweep"),
             Pages15Kit.mid("healing_rose", "Healing Rose",
-                    groupFx(Tier.MID, 5, 0.1f, true, VfxShape.BRIAR_FX3, s(MobEffects.REGENERATION, 80, 0))).withCooldown(320),
+                    BriarArts.heal(groupFx(Tier.MID, 5, 0.1f, true, null, s(MobEffects.REGENERATION, 80, 0)))).withCooldown(320),
             Pages15Kit.zone("wild_rose_thicket", "Wild Rose Thicket",
-                    Pages15Kit.field(Tier.ZONE, 6, 100, 20, true, VfxShape.BRIAR_FX2, Pages15Kit.all(r(MobEffects.POISON, 60, 0), r(MobEffects.MOVEMENT_SLOWDOWN, 40, 2)))).withCooldown(450)));
+                    BriarArts.thicket(Pages15Kit.field(Tier.ZONE, 6, 100, 20, true, null, Pages15Kit.all(r(MobEffects.POISON, 60, 0), r(MobEffects.MOVEMENT_SLOWDOWN, 40, 2))))).withCooldown(450)));
 
     private static final List<BookPage> TREE = register("book_tree", List.of(
             Pages15Kit.starter("acorn_barrage", "Acorn Barrage",

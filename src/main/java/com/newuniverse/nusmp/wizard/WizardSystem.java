@@ -48,7 +48,7 @@ import com.newuniverse.nusmp.particle.fx.FxTone;
  * 1.6.0: how a mage gets their grimoire in the Black Clover way. When you come of age (enough play time) and/or have grown enough (enough
  * experience levels) you are given a <b>summons</b> to a Grimoire Tower. At the tower the <b>Tower Wizard</b> sets a randomly drawn
  * questionnaire; your answers decide your magic attribute(s), your kingdom and the blood of a Tensura race mixed into yours; then
- * the grimoire floats to you. Config: wizard.* in nusmp/nusmp-multiverse-server.toml (wizard mode can be switched off for the older ceremony).
+ * the grimoire floats to you. Config: wizard.* in anime_multiverse/multiverse-server.toml (wizard mode can be switched off for the older ceremony).
  */
 public final class WizardSystem {
     private WizardSystem() {}
@@ -61,7 +61,7 @@ public final class WizardSystem {
     private static final Map<UUID, Long> COMING = new HashMap<>();
     private static final int MAX_FLIGHT_STEPS = 160;
 
-    private static boolean coming(ServerPlayer p) { return p.level().getGameTime() < COMING.getOrDefault(p.getUUID(), 0L); }
+    static boolean coming(ServerPlayer p) { return p.level().getGameTime() < COMING.getOrDefault(p.getUUID(), 0L); }
 
     // ---------------------------------------------------------------- the summons
     private static CompoundTag data(Player p) {
@@ -168,15 +168,19 @@ public final class WizardSystem {
         if (coming(p)) { say(p, "Patience. Your grimoire is on its way."); return; }
         String no = refusal(p);
         if (no != null) { say(p, no); return; }
-        if (MultiverseConfig.get(MultiverseConfig.TOWER_CHOICE)) openRoads(p, wizard.position()); else openSheet(p, wizard.position());
+        if (MultiverseConfig.get(MultiverseConfig.TOWER_CHOICE) && roads() != 1) openRoads(p, wizard.position()); else openSheet(p, wizard.position());      // 7.57.0: with only the Full Trial open there is nothing to choose
     }
+
+    /** 7.57.0: the roads this server offers ({@link TowerChoice#mask}). */
+    static int roads() { return TowerChoice.mask(MultiverseConfig.get(MultiverseConfig.TOWER_ROAD_FULL), MultiverseConfig.get(MultiverseConfig.TOWER_ROAD_CHOSEN), MultiverseConfig.get(MultiverseConfig.TOWER_ROAD_FATE)); }
 
     /** 7.25.0: shows the three roads. Closing the screen loses nothing: speak to the wizard again. */
     static void openRoads(ServerPlayer p, Vec3 where) {
         List<MagicType> offer = offer(p);
         PENDING.put(p.getUUID(), new Pending(null, offer, p.level().getGameTime(), where));
-        say(p, "Three books left their shelves. Take one road. You choose once.");
-        PacketDistributor.sendToPlayer(p, new WizardNet.RoadsPayload(MagicShelves.toTag(offer, MultiverseConfig.get(MultiverseConfig.TOWER_FATE_GIFT), MultiverseConfig.get(MultiverseConfig.LONG_QUESTIONNAIRE))));
+        int open = roads();
+        say(p, switch (TowerChoice.open(open).size()) { case 1 -> "One book left its shelf. This is your road."; case 2 -> "Two books left their shelves. Take one road. You choose once."; default -> "Three books left their shelves. Take one road. You choose once."; });
+        PacketDistributor.sendToPlayer(p, new WizardNet.RoadsPayload(MagicShelves.toTag(offer, MultiverseConfig.get(MultiverseConfig.TOWER_FATE_GIFT), MultiverseConfig.get(MultiverseConfig.LONG_QUESTIONNAIRE), open)));
     }
 
     /** The Full Trial: draws the questions and shows them. */
@@ -214,6 +218,7 @@ public final class WizardSystem {
         PENDING.remove(p.getUUID());
         if (!p.isAlive() || p.position().distanceToSqr(pend.where()) > 20 * 20) { say(p, "Speak to me again."); return; }
         if (alreadyChosen(p)) return;
+        if (road < 0 || road >= Road.values().length || !TowerChoice.open(roads()).contains(Road.values()[road])) { say(p, "That is not a road I offered."); return; }      // 7.57.0: shut by an admin
         if (road == Road.FULL.ordinal()) { openSheet(p, pend.where()); return; }
         MagicType wish = road == Road.CHOSEN.ordinal() ? pend.offer().stream().filter(m -> m.name().equals(magic)).findFirst().orElse(null) : null;
         var r = wish != null || road == Road.FATE.ordinal() ? TowerChoice.result(wish, pend.offer(), p.getRandom()) : null;
@@ -240,7 +245,7 @@ public final class WizardSystem {
         if (pend == null || expired(p.level().getGameTime(), pend.at(), limit) || p.position().distanceToSqr(pend.where()) > 20 * 20) { say(p, pend != null && expired(p.level().getGameTime(), pend.at(), limit) ? "You took too long. Speak to me again." : "Speak to me again."); return; }
         if (alreadyChosen(p)) return;
         var r = Questionnaire.result(pend.sheet(), answers, offer(p), NUGameRules.forbiddenStart(p.level()),
-                MultiverseConfig.get(MultiverseConfig.DUAL_ATTRIBUTE_CHANCE), p.getRandom());
+                MultiverseConfig.get(MultiverseConfig.DUAL_ATTRIBUTE_CHANCE), MultiverseConfig.get(MultiverseConfig.FIRE_WATER_NEVER_MIX), p.getRandom());
         if (r == null) { say(p, "That is not an answer I asked for."); return; }
         finish(p, r, pend.where(), Road.FULL, pend.sheet().longMode());
     }
@@ -261,14 +266,19 @@ public final class WizardSystem {
         }
         ItemStack visual = GrimoireItem.create(p, cover, r.primary(), devil);
         COMING.put(p.getUUID(), sl.getGameTime() + 2 * MAX_FLIGHT_STEPS + 20);
-        flight(sl, p, com.newuniverse.nusmp.wizard.tower.TowerLife.shelf(p, where), visual, () -> {
+        flight(sl, p, com.newuniverse.nusmp.wizard.tower.TowerLife.shelf(p, where), visual, cover, r.primary(), () -> {
             COMING.remove(p.getUUID());
             if (arrive(p, r, cover, devil)) settle(p, r, road);
         });
     }
 
     // ---------------------------------------------------------------- the book floats to you
-    private static void flight(ServerLevel sl, ServerPlayer p, Vec3 from, ItemStack visual, Runnable arrive) {
+    private static void flight(ServerLevel sl, ServerPlayer p, Vec3 from, ItemStack visual, GrimoireCover cover, com.newuniverse.nusmp.blackclover.MagicType magic, Runnable arrive) {
+        if (MultiverseConfig.get(MultiverseConfig.TOWER_LIGHT_GRIMOIRE)) {
+            int ticks = light(p, from, cover, magic);
+            SpellRuntime.later(sl, ticks, () -> { if (p.isAlive()) arrive.run(); });
+            return;
+        }
         ItemEntity book = new ItemEntity(sl, from.x, from.y, from.z, visual);
         book.setNoGravity(true);
         book.setNeverPickUp();
@@ -276,6 +286,17 @@ public final class WizardSystem {
         sl.addFreshEntity(book);
         sl.playSound(null, BlockPos.containing(from), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1.4f, 0.7f);
         step(sl, p, book, arrive, 0);
+    }
+
+    /** 7.56.0: the grimoire of light, one packet to who is near and three sounds; nothing is given here. How many ticks it takes. */
+    static int light(ServerPlayer p, Vec3 from, GrimoireCover cover, com.newuniverse.nusmp.blackclover.MagicType magic) {
+        ServerLevel sl = p.serverLevel();
+        int ticks = ArrivalShape.duration(from.distanceTo(p.position()));
+        VfxSpawn.sendFollowing(sl, VfxShape.GRIMOIRE_ARRIVAL, p, from, BornMagic.colorOf(magic), ticks, 1 + cover.ordinal());
+        sl.playSound(null, BlockPos.containing(from), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1.4f, 0.7f);
+        SpellRuntime.later(sl, ticks - ArrivalShape.HOVER, () -> sl.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.2f, 0.8f));
+        SpellRuntime.later(sl, ticks - ArrivalShape.DISSOLVE, () -> sl.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.4f, 0.9f));
+        return ticks;
     }
 
     private static void step(ServerLevel sl, ServerPlayer p, ItemEntity book, Runnable arrive, int i) {

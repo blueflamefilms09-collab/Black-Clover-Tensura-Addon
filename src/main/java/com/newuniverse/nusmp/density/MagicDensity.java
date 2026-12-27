@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.density;
 
 /**
  * Why (owner, 6.42.0): mana density is one idea for the whole mod, not a private number of the Unlimited Gacha. This is its shared, pure home (no Minecraft types): the density of a place
- * (1 to 6), the server override (game rule {@code nusmpDensityOverride}, 0 = off), the player's own "wide" switch, and what they resolve to. Any system that wants a density
+ * (1 to 6), the server override (game rule {@code animeMultiverseDensityOverride}, 0 = off), the player's own "wide" switch, and what they resolve to. Any system that wants a density
  * (gacha rarity cap today, others later) calls {@link #resolve}. Pure and unit tested.
  */
 public final class MagicDensity {

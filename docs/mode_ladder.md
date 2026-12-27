@@ -26,7 +26,7 @@ Untouched (no Summoner file edited). The ladder writes its own modifier `anime_m
 
 ## Settings and admin (rules 21, 23)
 
-- `nusmp/nusmp-mode-ladder-server.toml`: `modeLadder.enabled` (true; false = the old game), `modeLadder.maxStep` (4 = Hell).
+- `anime_multiverse/mode-ladder-server.toml`: `modeLadder.enabled` (true; false = the old game), `modeLadder.maxStep` (4 = Hell).
 - Players: `/multiverse mode`, `/multiverse mode climb`, `/multiverse mode down`.
 - Admins (level 2): `/multiverse mode get <player>`, `set <player> <normal|trial|purgatory|abyss|hell|0-4>`, `reset <player>`, `seal <player>` (gives the seal and clears the step-down wait).
 - `/skilltest` is not affected.

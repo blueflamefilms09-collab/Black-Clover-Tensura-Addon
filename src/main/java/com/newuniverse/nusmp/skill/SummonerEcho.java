@@ -120,7 +120,7 @@ public final class SummonerEcho {
         var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(b);
         if (soul != null && ex != null) { ex.setSpiritualHealth(soul.getValue()); ex.markDirty(); }
         for (var fx : java.util.List.copyOf(b.getActiveEffects())) if (fx.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL) b.removeEffect(fx.getEffect());
-        org.slf4j.LoggerFactory.getLogger("nusmp").debug("follower saved from attacker-less death: {}", id);
+        org.slf4j.LoggerFactory.getLogger("anime_multiverse").debug("follower saved from attacker-less death: {}", id);
     }
 
     // ---------------------------------------------------------------- the card in hand

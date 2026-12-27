@@ -199,7 +199,7 @@ public final class AvatarActions {
     /** One packet to this player with all the screen shows. {@code open} also opens it. */
     static void send(ServerPlayer p, boolean open) { send(p, open, false); }
 
-    static void send(ServerPlayer p, boolean open, boolean creator) {
+    public static void send(ServerPlayer p, boolean open, boolean creator) {
         var held = AvatarPathService.held(p);
         if (held.isEmpty()) return;
         CompoundTag t = state(p, held.get());

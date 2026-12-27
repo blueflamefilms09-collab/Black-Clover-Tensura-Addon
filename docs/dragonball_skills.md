@@ -69,9 +69,9 @@ Sources as in chunk 1 (English Dragon Ball Wiki through its API; Android 17/18, 
 | Future Trunks | Hope of the Timeline (rage), Heat Dome Attack, Sword Slash Rush (rush 60 x4) |
 | Bulma | Capsule Corp Tech, Rocket Launcher (blast 40, r7), Hoi-Poi Trap (hold, paralyze) |
 
-**CC Goku drop.** When CC Goku is beaten, every living player within 80 blocks (at most 16 per kill) gets ONE roll of `nusmpGokuSkillDropPercent` percent (default 12, 0 = never, 100 = always). A hit teaches the Unique form of one random character skill the player does not own yet (the player is told in chat; the Ultimate comes through the normal evolution). Done on the server only. Worst case per kill: 16 rolls, 16 skill grants, no packets beyond the normal skill sync. Existing signature drops are kept.
+**CC Goku drop.** When CC Goku is beaten, every living player within 80 blocks (at most 16 per kill) gets ONE roll of `animeMultiverseGokuSkillDropPercent` percent (default 12, 0 = never, 100 = always). A hit teaches the Unique form of one random character skill the player does not own yet (the player is told in chat; the Ultimate comes through the normal evolution). Done on the server only. Worst case per kill: 16 rolls, 16 skill grants, no packets beyond the normal skill sync. Existing signature drops are kept.
 
-**Admin (rules 21, 23).** `/multiverse dragonball drop <player> [id]` forces a drop (random unowned or a named character), `give`/`list` as before; game rule `nusmpGokuSkillDropPercent`; setting `dragonBallCharacterSkills`.
+**Admin (rules 21, 23).** `/multiverse dragonball drop <player> [id]` forces a drop (random unowned or a named character), `give`/`list` as before; game rule `animeMultiverseGokuSkillDropPercent`; setting `dragonBallCharacterSkills`.
 
 **Advancements.** Dragon Ball tab: `taught` (any skill taught by the fight), `taught_5` (five skills) and `taught_15` (all fifteen), in-character quotes, fed by the event `db.skill`.
 

@@ -21,6 +21,151 @@ public final class GrimoireRevampSelfTests {
         if (registered) return;
         registered = true;
         SelfTests.register("visual.grimoire_revamp", server -> run());
+        SelfTests.register("visual.spell_pages", GrimoireRevampSelfTests::spellPages);
+        SelfTests.register("magic.briar_solid", GrimoireRevampSelfTests::briar);
+        SelfTests.register("magic.mixed_named", GrimoireRevampSelfTests::named);
+        SelfTests.register("magic.mixed_solid", GrimoireRevampSelfTests::mixed);
+    }
+
+    /** Every Briar spell is really cast at a foe five blocks ahead: each has its own 3D picture now (LANE_NOTES.md, slice 11), and none may throw or do nothing. */
+    private static SelfTests.Result briar(net.minecraft.server.MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel level = server.overworld();
+        net.minecraft.server.level.ServerPlayer p = SelfTests.standIn(level, "briar_solid", 72.5, 200, 72.5);
+        p.setYRot(0);
+        p.setXRot(0);
+        var book = com.newuniverse.nusmp.skill.NUSkills.BOOK_BRIAR.get();
+        var inst = book.createDefaultInstance();
+        var foe = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        foe.setNoAi(true);
+        foe.setNoGravity(true);
+        level.addFreshEntity(foe);
+        java.util.List<String> want = new java.util.ArrayList<>(List.of("briar_strike", "thorn_lash", "creeping_vines", "bleeding_thorn_wall", "rose_scent", "thorn_reflect", "briar_leap", "briar_garden", "queen_of_briars",
+                "rose_garden_bloom", "thorn_spike_row", "thorn_javelin", "bramble_cage", "briar_whirl", "healing_rose", "wild_rose_thicket", "blue_rose_paradise", "scarlet_braided_spear", "corpse_hunting_briar_tree"));
+        StringBuilder nothing = new StringBuilder();
+        int cast = 0;
+        try {
+            for (int m = 0; m < book.pages().size(); m++) {
+                String id = book.pages().get(m).id();
+                if (!want.remove(id)) continue;
+                foe.setPos(72.5, 200, 77.5);
+                foe.setHealth(foe.getMaxHealth());
+                try {
+                    if (book.pages().get(m).cast().cast(book, inst, p, m)) cast++;
+                    else nothing.append(' ').append(id);                                        // the shared control lock, or both fields busy: said, not failed
+                } catch (RuntimeException e) {
+                    return SelfTests.Result.fail(id + " threw " + e);
+                }
+            }
+        } finally {
+            foe.discard();
+        }
+        if (!want.isEmpty()) return SelfTests.Result.fail("not in the book: " + want);
+        return cast >= 14 ? SelfTests.Result.ok(cast + " Briar spells cast" + (nothing.isEmpty() ? "" : ", refused:" + nothing)) : SelfTests.Result.fail("only " + cast + " cast, refused:" + nothing);
+    }
+
+    /** All six forms of a mixed spell are really cast, with a pair, the same pair turned round and one magic alone; the ones that hit at once must hurt the foe (LANE_NOTES.md, slice 12). */
+    private static SelfTests.Result mixed(net.minecraft.server.MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel level = server.overworld();
+        net.minecraft.server.level.ServerPlayer p = SelfTests.standIn(level, "mixed_solid", 88.5, 200, 72.5);
+        p.setYRot(0);
+        p.setXRot(0);
+        var book = com.newuniverse.nusmp.skill.NUSkills.BOOK_BRIAR.get();
+        var foe = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        foe.setNoAi(true);
+        foe.setNoGravity(true);
+        level.addFreshEntity(foe);
+        com.newuniverse.nusmp.blackclover.MagicType eye = com.newuniverse.nusmp.blackclover.MagicType.EYE, briar = com.newuniverse.nusmp.blackclover.MagicType.BRIAR;
+        com.newuniverse.nusmp.blackclover.MagicType[][] pairs = {{eye, briar}, {briar, eye}, {briar, null}};
+        int cast = 0;
+        try {
+            for (var pair : pairs) for (var form : com.newuniverse.nusmp.mana.Signature.Shape.values()) {
+                foe.setPos(88.5, 200, 76.5);
+                foe.setHealth(foe.getMaxHealth());
+                foe.invulnerableTime = 0;
+                if (com.newuniverse.nusmp.book.SignatureSpell.perform(book, p, form, pair[0], pair[1], 8f)) cast++;
+                boolean now = form == com.newuniverse.nusmp.mana.Signature.Shape.LANCE || form == com.newuniverse.nusmp.mana.Signature.Shape.NOVA || form == com.newuniverse.nusmp.mana.Signature.Shape.WAVE;
+                if (now && foe.getHealth() >= foe.getMaxHealth()) return SelfTests.Result.fail(form + " did not hurt the foe");
+            }
+            com.newuniverse.nusmp.book.SignatureSpell.show(p, eye, briar);
+        } catch (RuntimeException e) {
+            return SelfTests.Result.fail("threw " + e);
+        } finally {
+            foe.discard();
+        }
+        return cast == 18 ? SelfTests.Result.ok(cast + " mixed spells cast") : SelfTests.Result.fail("only " + cast + " of 18 cast");
+    }
+
+    /** The three named spells of every magic that has them, with the next one as its partner: each is cast and hurts the foe it is aimed at. */
+    private static SelfTests.Result named(net.minecraft.server.MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel level = server.overworld();
+        net.minecraft.server.level.ServerPlayer p = SelfTests.standIn(level, "mixed_named", 104.5, 200, 72.5);
+        p.setYRot(0);
+        p.setXRot(0);
+        var book = com.newuniverse.nusmp.skill.NUSkills.BOOK_BRIAR.get();
+        var all = com.newuniverse.nusmp.vfx.MixSpells.magics().stream().sorted().map(com.newuniverse.nusmp.blackclover.MagicType::byName).toList();
+        var foe = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        foe.setNoAi(true);
+        foe.setNoGravity(true);
+        level.addFreshEntity(foe);
+        int cast = 0;
+        try {
+            for (int i = 0; i < all.size(); i++) {
+                var a = all.get(i);
+                var b = all.get((i + 1) % all.size());
+                if (!com.newuniverse.nusmp.book.SignatureSpell.named(a, b)) return SelfTests.Result.fail(a + " + " + b + " have no named spells");
+                for (int slot = 0; slot < 3; slot++) {
+                    foe.removeAllEffects();
+                    foe.setPos(104.5, 200, slot == 2 ? 92.5 : 76.5);
+                    foe.setHealth(foe.getMaxHealth());
+                    foe.invulnerableTime = 0;
+                    com.newuniverse.nusmp.book.SignatureSpell.performNamed(book, p, slot, a, b, 8f, true);
+                    if (foe.getHealth() >= foe.getMaxHealth()) return SelfTests.Result.fail(com.newuniverse.nusmp.vfx.MixSpells.name(a.name(), b.name(), slot) + " did not hurt the foe");
+                    cast++;
+                }
+            }
+        } catch (RuntimeException e) {
+            return SelfTests.Result.fail("threw " + e);
+        } finally {
+            foe.discard();
+        }
+        return SelfTests.Result.ok(cast + " named spells cast, every one hurt the foe");
+    }
+
+    /** Every picture of a spell belongs to a page that exists, and both packets carry the page (docs/owner/grimoires/LANE_NOTES.md, slices 9 and 10). */
+    private static SelfTests.Result spellPages(net.minecraft.server.MinecraftServer server) throws Exception {
+        int pictures = 0, pages = 0;
+        SpellSign.Index index;
+        try (InputStream in = GrimoireRevampSelfTests.class.getResourceAsStream("/assets/anime_multiverse/textures/grimoire_pages/pages.txt")) {
+            index = new SpellSign.Index(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().toList());
+        }
+        for (var magic : com.newuniverse.nusmp.blackclover.MagicType.values()) {
+            String dir = "/assets/anime_multiverse/textures/grimoire_pages/", name = magic.name().toLowerCase(java.util.Locale.ROOT);
+            var book = com.newuniverse.nusmp.skill.NUSkills.bookFor(magic);
+            if (book == null) continue;
+            StringBuilder open = new StringBuilder();
+            for (var page : book.pages()) {
+                pages++;
+                String shape = index.shape(magic.name(), page.id());
+                if (there(dir + name + "/" + page.id() + ".png") || shape != null && there(dir + "sign/" + shape + ".png")) pictures++;
+                else open.append(page.id()).append('=').append(page.name()).append("; ");
+            }
+            if (!there(dir + "blank/" + name + ".png")) return SelfTests.Result.fail(magic + " has no empty pages");
+            if (!open.isEmpty()) com.mojang.logging.LogUtils.getLogger().info("[spell_pages] {} without a picture: {}", magic, open);
+        }
+        if (pictures * 20 < pages * 19) return SelfTests.Result.fail("only " + pictures + " of " + pages + " spells have a picture (the log names the others; tools/grimoire_revamp/spell_pages/assign.py gives them one)");
+        var buf = io.netty.buffer.Unpooled.buffer();
+        try {
+            var out = new net.minecraft.network.RegistryFriendlyByteBuf(buf, server.registryAccess());
+            var sent = new com.newuniverse.nusmp.book.GrimoireSummon.FlipPayload(7, true, "leo_rugiens");
+            com.newuniverse.nusmp.book.GrimoireSummon.FlipPayload.STREAM_CODEC.encode(out, sent);
+            if (buf.readableBytes() > 16) return SelfTests.Result.fail("a page turn takes " + buf.readableBytes() + " bytes");
+            if (!sent.equals(com.newuniverse.nusmp.book.GrimoireSummon.FlipPayload.STREAM_CODEC.decode(out))) return SelfTests.Result.fail("a page turn does not arrive as it was sent");
+        } finally { buf.release(); }
+        return SelfTests.Result.ok(pictures + " pictures for " + pages + " pages");
+    }
+
+    private static boolean there(String file) throws java.io.IOException {
+        try (InputStream in = GrimoireRevampSelfTests.class.getResourceAsStream(file)) { return in != null; }
     }
 
     private static SelfTests.Result run() throws Exception {

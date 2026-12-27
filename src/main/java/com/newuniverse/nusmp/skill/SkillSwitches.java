@@ -18,7 +18,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import java.util.ArrayList;
 
 /**
- * One game rule a skill (nusmpUse...): off = it cannot be pressed, released or toggled, and a toggled one is turned off within a second. Nobody loses the skill. Grimoires have no rule of their own.
+ * One game rule a skill (animeMultiverseUse...): off = it cannot be pressed, released or toggled, and a toggled one is turned off within a second. Nobody loses the skill. Grimoires have no rule of their own.
  * Cost: once a second a rule read per skill rule, and the learned skills of each player only while at least one rule is off.
  */
 public final class SkillSwitches {

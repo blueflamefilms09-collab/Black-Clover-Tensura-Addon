@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * Why: Silver Tongue and Mephisto change gameplay, so every setting of docs/owner/silver_tongue_pack/SILVER_TONGUE.md ("Settings") is a SERVER setting; the server owner decides, the client only draws.
- * File: nusmp/nusmp-pact-server.toml (registered by {@link PactBoot}). {@code silverTongue = false} switches the whole skill off (the skills stay registered, nothing runs), so nothing existing changes.
+ * File: anime_multiverse/pact-server.toml (registered by {@link PactBoot}). {@code silverTongue = false} switches the whole skill off (the skills stay registered, nothing runs), so nothing existing changes.
  */
 public final class PactConfig {
     public static final ModConfigSpec SPEC;

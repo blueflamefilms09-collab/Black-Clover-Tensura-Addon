@@ -11,18 +11,21 @@ import com.newuniverse.nusmp.particle.fx.UpgradeParticleOptions;
 import com.newuniverse.nusmp.particle.fx.Fx;
 import com.newuniverse.nusmp.particle.fx.FxOld;
 import com.newuniverse.nusmp.particle.fx.FxThemes;
+import com.newuniverse.nusmp.relics.djinn.Djinn;
+import com.newuniverse.nusmp.relics.djinn.DjinnLook;
 
 /**
- * The little effects of a Tiny Djinn, all plain client particles and quiet sounds: the poof of its entrance (a ring of smoke and a flash), the spell burst of a
+ * The little effects of a Tiny Djinn, all plain client particles and quiet sounds: the poof of its entrance (a ring of its light and a flash), the spell burst of a
  * cast, the spark where it strikes, the hop's glitter, the spiral and the pop of its exit. Called a few times per event, never per vertex; the dust options of a
  * Djinn are made once ({@link #dust}).
  */
 final class TinyDjinnFx {
     private TinyDjinnFx() {}
 
-    /** The Djinn's light as a dust particle option (made once per figure). */
-    static ParticleOptions dust(int rgb, float size) {
-        return UpgradeParticleOptions.dust(rgb, size);                                     // 1.110.0: the mod's own mote dyed with the Djinn's light, never a vanilla dust
+    /** The Djinn's light as a small particle (made once per figure): of its own element when it acts it out, else a plain glow. */
+    static ParticleOptions dust(Djinn d, boolean dark) {
+        String kind = !DjinnLook.actsItself(d, dark) ? "mote" : d == Djinn.VINEA ? "droplet" : "spark";
+        return UpgradeParticleOptions.of(kind, dark ? d.color() : d.glow(), 0.45f);                                  // never dust(rgb): that picks its picture by colour, so every blue Djinn threw bubbles and every pale one snowflakes
     }
 
     /** How many of {@code wanted} light particles an event may spawn (the shared upgrade budget: density option, quality, frame rate, live cap). */
@@ -30,13 +33,13 @@ final class TinyDjinnFx {
         return UpgradeGate.burst(Minecraft.getInstance(), wanted);
     }
 
-    /** The entrance: a ring of smoke round the spot, a flash, a burst of the Djinn's dust. */
+    /** The entrance: a ring of its own light round the spot, a flash, a burst of the same. */
     static void poofIn(ClientLevel level, double x, double y, double z, ParticleOptions light) {
         RandomSource r = level.random;
         Fx.add(level, FxThemes.RELIC, FxOld.FLASH, x, y, z, 0, 0, 0);
         for (int i = 0; i < 14; i++) {
             double a = i * Math.PI * 2 / 14;
-            Fx.add(level, FxThemes.RELIC, FxOld.POOF, x + Math.cos(a) * 0.12, y, z + Math.sin(a) * 0.12, Math.cos(a) * 0.07, 0.01, Math.sin(a) * 0.07);
+            if (n(1) > 0) UpgradeGate.add(level, light, x + Math.cos(a) * 0.12, y, z + Math.sin(a) * 0.12, Math.cos(a) * 0.07, 0.01, Math.sin(a) * 0.07);
         }
         for (int i = 0, c = n(10); i < c; i++) UpgradeGate.add(level, light, x + (r.nextDouble() - 0.5) * 0.3, y + (r.nextDouble() - 0.5) * 0.3, z + (r.nextDouble() - 0.5) * 0.3,
                 (r.nextDouble() - 0.5) * 0.06, r.nextDouble() * 0.05, (r.nextDouble() - 0.5) * 0.06);
@@ -46,7 +49,7 @@ final class TinyDjinnFx {
     /** The exit's last puff, at the vessel. */
     static void poofOut(ClientLevel level, double x, double y, double z, ParticleOptions light) {
         RandomSource r = level.random;
-        for (int i = 0; i < 6; i++) Fx.add(level, FxThemes.RELIC, FxOld.POOF, x, y, z, (r.nextDouble() - 0.5) * 0.06, r.nextDouble() * 0.04, (r.nextDouble() - 0.5) * 0.06);
+        for (int i = 0, c = n(6); i < c; i++) UpgradeGate.add(level, light, x, y, z, (r.nextDouble() - 0.5) * 0.06, r.nextDouble() * 0.04, (r.nextDouble() - 0.5) * 0.06);
         for (int i = 0, c = n(8); i < c; i++) UpgradeGate.add(level, light, x, y, z, (r.nextDouble() - 0.5) * 0.08, (r.nextDouble() - 0.5) * 0.08, (r.nextDouble() - 0.5) * 0.08);
         level.playLocalSound(x, y, z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.3f, 1.9f, false);
     }

@@ -116,9 +116,9 @@ Ordered by how much I think each one matters.
 
 ## 5. Settings to try now (no new build)
 
-In `world/serverconfig/nusmp/`. **These hit weak players too.** Copy the folder first, change one group at a time, and play the same floor before and after.
+In `world/serverconfig/anime_multiverse/`. **These hit weak players too.** Copy the folder first, change one group at a time, and play the same floor before and after.
 
-| File `nusmp-labyrinth-...-server.toml` | Setting | Now | Try |
+| File `anime_multiverse/labyrinth-...-server.toml` | Setting | Now | Try |
 |---|---|---|---|
 | `mega-depth` | `dungeonEase` | 0.5 | 1.0 |
 | `mega-depth` | `hitCapShare` / `bossHitCapShare` | 0.30 / 0.50 | 0.45 / 0.70 |
@@ -130,7 +130,7 @@ In `world/serverconfig/nusmp/`. **These hit weak players too.** Copy the folder 
 | `dnd` | `vitalExecute` | 0.35 | 0.20 |
 | `mega-safe` | `longRestCooldownTicks` | 6000 | 18000 |
 
-For bosses, `nusmp-boss-budget-server.toml` has `dpsCapFraction` (0.06; 0.03 would double the shortest fight). **It changes every boss of the mod,** not only the dungeon's.
+For bosses, `anime_multiverse/boss-budget-server.toml` has `dpsCapFraction` (0.06; 0.03 would double the shortest fight). **It changes every boss of the mod,** not only the dungeon's.
 
 ## 6. Ideas for big improvements
 

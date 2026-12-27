@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: where the hero weapon's HUD sits and whether it shows at all is each player's taste, not the server's, so it is a CLIENT config,
- * {@code nusmp/nusmp-heroweapon-client.toml}: a switch, two offsets from the bottom-left corner of the screen (in pixels, so the panel can be moved clear of the chat or
+ * {@code anime_multiverse/heroweapon-client.toml}: a switch, two offsets from the bottom-left corner of the screen (in pixels, so the panel can be moved clear of the chat or
  * another mod's overlay), and a scale. Plain {@code define} / {@code defineInRange} values read through {@link #get}, which answers the default while the file is not
  * loaded yet.
  */
@@ -46,7 +46,7 @@ public final class HeroClientConfig {
         UNIFIED_HUD = b.comment("true = the hero weapon, Lord weapon, Greed, Beast Will, Saiyan, Shishou, Devil contract and relic key panels are stacked in one column on the left and one on the right (no overlapping boxes). false = each panel at its own old place. A panel moved with GUI Move keeps the place you gave it.")
                 .define("unifiedHud", true);
         b.push("models");
-        CLASSIC_LEGENDARY = b.comment("true = draw the hero weapons (the 4 Legendary with their curse looks, and the 17 Vassal Weapons) with the models they had before 3.79.0. Only the look changes.")
+        CLASSIC_LEGENDARY = b.comment("(The old look needs the add-on Classic Looks.) true = draw the hero weapons (the 4 Legendary with their curse looks, and the 17 Vassal Weapons) with the models they had before 3.79.0. Only the look changes.")
                 .define("classicHeroWeaponModels", false);
         FORM_MODELS = b.comment("true = a hero weapon in a form that has a model of its own (Legendary, Seven Star, Vassal) is drawn with it. false = always the base (or curse) look. Looks only; ignored while classicHeroWeaponModels is on.")
                 .define("formModels", true);
@@ -54,17 +54,17 @@ public final class HeroClientConfig {
                 .define("holdFit", true);
         WEAPON_MOTION = b.comment("true = a whip, flail or morning star swings: its chain and lash bend and lag behind the swing and sway while held (only weapons near you, a few per frame). false = rigid models. Looks only.")
                 .define("weaponMotion", true);
-        CLASSIC_FOLLOWER_WEAPONS = b.comment("true = draw the gacha followers' remade weapons (the Waxing and Waning Moonblades) with the models they had before. Only the look changes.")
+        CLASSIC_FOLLOWER_WEAPONS = b.comment("(The old look needs the add-on Classic Looks.) true = draw the gacha followers' remade weapons (the Waxing and Waning Moonblades) with the models they had before. Only the look changes.")
                 .define("classicFollowerWeapons", false);
         b.pop();
         b.push("vassalForms");
-        CLASSIC_VASSAL_FORMS = b.comment("true = draw the Vassal axe, book and carriage forms with the models they had before the 4.48.0 remodel. Only the look changes.")
+        CLASSIC_VASSAL_FORMS = b.comment("(The old look needs the add-on Classic Looks.) true = draw the Vassal axe, book and carriage forms with the models they had before the 4.48.0 remodel. Only the look changes.")
                 .define("classic", false);
-        CLASSIC_STYLE_WAVE2 = b.comment("true = draw the weapons restyled in style wave 2 (Seven Star hammer, axe, staff, claw, gauntlet, whip, projectile; Vassal staff and book with their forms; light metal shield) with the models they had before. Only the look changes.")
+        CLASSIC_STYLE_WAVE2 = b.comment("(The old look needs the add-on Classic Looks.) true = draw the weapons restyled in style wave 2 (Seven Star hammer, axe, staff, claw, gauntlet, whip, projectile; Vassal staff and book with their forms; light metal shield) with the models they had before. Only the look changes.")
                 .define("classicStyleWave2", false);
-        CLASSIC_STYLE_WAVE3 = b.comment("true = draw the weapons restyled in style wave 3 (Legendary spear and its curse look, Portal spear, Dragon Minute Hand; Siderite and White Tiger katana; War carriage and Queen's chariot; Yata mirror; Phoenix sword) with the models they had before. Only the look changes.")
+        CLASSIC_STYLE_WAVE3 = b.comment("(The old look needs the add-on Classic Looks.) true = draw the weapons restyled in style wave 3 (Legendary spear and its curse look, Portal spear, Dragon Minute Hand; Siderite and White Tiger katana; War carriage and Queen's chariot; Yata mirror; Phoenix sword) with the models they had before. Only the look changes.")
                 .define("classicStyleWave3", false);
-        CLASSIC_KATANAS = b.comment("true = draw the 17 remade katanas (Demon Slasher, Bloodbound, Kusanagi, Hellblaze, ...) and all the relics, weapons and hand items redesigned after them with the models they had before; the katanas also lose the hip sheath. Only the look changes.")
+        CLASSIC_KATANAS = b.comment("(The old look needs the add-on Classic Looks.) true = draw the 17 remade katanas (Demon Slasher, Bloodbound, Kusanagi, Hellblaze, ...) and all the relics, weapons and hand items redesigned after them with the models they had before; the katanas also lose the hip sheath. Only the look changes.")
                 .define("classicKatanas", false);
         CARRIAGE_IN_WORLD = b.comment("true = while the Vassal Carriage stands in the world its item is not drawn in the wielder's hand (sneak + right click on the carriage picks it up). false = the item stays drawn. Only the look changes.")
                 .define("carriageInWorld", true);
@@ -83,7 +83,7 @@ public final class HeroClientConfig {
         }
     }
 
-    public static boolean classicModels() { return get(CLASSIC_LEGENDARY); }
+    public static boolean classicModels() { return com.newuniverse.nusmp.client.ClassicLooks.on(get(CLASSIC_LEGENDARY)); }
 
     public static boolean formModels() { return get(FORM_MODELS); }
 
@@ -94,14 +94,14 @@ public final class HeroClientConfig {
 
     public static boolean carriageInWorld() { return get(CARRIAGE_IN_WORLD); }
 
-    public static boolean classicVassalForms() { return get(CLASSIC_VASSAL_FORMS); }
+    public static boolean classicVassalForms() { return com.newuniverse.nusmp.client.ClassicLooks.on(get(CLASSIC_VASSAL_FORMS)); }
 
-    public static boolean classicStyleWave2() { return get(CLASSIC_STYLE_WAVE2); }
+    public static boolean classicStyleWave2() { return com.newuniverse.nusmp.client.ClassicLooks.on(get(CLASSIC_STYLE_WAVE2)); }
 
-    public static boolean classicStyleWave3() { return get(CLASSIC_STYLE_WAVE3); }
+    public static boolean classicStyleWave3() { return com.newuniverse.nusmp.client.ClassicLooks.on(get(CLASSIC_STYLE_WAVE3)); }
 
-    public static boolean classicFollowerWeapons() { return get(CLASSIC_FOLLOWER_WEAPONS); }
-    public static boolean classicKatanas() { return get(CLASSIC_KATANAS); }
+    public static boolean classicFollowerWeapons() { return com.newuniverse.nusmp.client.ClassicLooks.on(get(CLASSIC_FOLLOWER_WEAPONS)); }
+    public static boolean classicKatanas() { return com.newuniverse.nusmp.client.ClassicLooks.on(get(CLASSIC_KATANAS)); }
 
     public static boolean hud() { return get(HUD); }
 

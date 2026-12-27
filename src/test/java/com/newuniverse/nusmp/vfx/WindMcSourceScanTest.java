@@ -57,7 +57,7 @@ class WindMcSourceScanTest {
         assertTrue(cfg.contains("ModConfig.Type.CLIENT, SPEC, WindMc.CONFIG_FILE"), "a client option with its own file");
         assertFalse(cfg.contains("Type.SERVER") || cfg.contains("Type.COMMON"));
         assertTrue(cfg.contains("b.push(\"vfx\")") && cfg.contains("b.push(\"element\")") && cfg.contains(".defineEnum(\"wind\", WindMc.DEFAULT_STYLE)"), "vfx.element.wind");
-        assertTrue(code(read("vfx/WindMc.java")).contains("\"nusmp/nusmp-wind-mc-client.toml\""));
+        assertTrue(code(read("vfx/WindMc.java")).contains("\"anime_multiverse/wind-mc-client.toml\""));
         String main = code(read("NUSMP.java"));
         assertEquals(1, main.split("WindMcConfig\\.init\\(modEventBus, modContainer\\)", -1).length - 1, "the option is registered once, in the client block");
         assertTrue(main.indexOf("WindMcConfig.init") > main.indexOf("FMLEnvironment.dist == Dist.CLIENT"), "inside the client block of the constructor");
@@ -119,7 +119,7 @@ class WindMcSourceScanTest {
     @Test
     void thePixelTexturesAreSampledNearestAndTheProbeStillWrapsEveryLayer() {
         String buf = code(read("vfx/client/VfxVertexBuffer.java"));
-        assertTrue(buf.contains("setFilter(!com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false)"), "the pixel textures are not smoothed");
+        assertTrue(buf.contains("setFilter((b.magic || !firm) && !com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false)"), "the pixel textures are not smoothed");
         assertEquals(1, buf.split("setFilter\\(", -1).length - 1, "one filter decision per batch, not per quad");
         String mgr = code(read("vfx/client/VfxManager.java"));
         assertTrue(mgr.contains("PerfProbe.end(layerSection(inst.layer), lt)"), "the performance probe times every layer, WindMcLayer included (c.vfx.layer.WindMcLayer)");

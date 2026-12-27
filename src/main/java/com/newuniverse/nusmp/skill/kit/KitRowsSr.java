@@ -73,7 +73,7 @@ final class KitRowsSr {
                                 .reach(4, 4).hurt(1.1, 8).foe(SLOW, 40, 1).shove(0.6).own(SPEED, 60, 0).shape("WIND_RING"),
                         a("full_moon_reverie", "Full Moon Reverie", "The moon rises in his blades: he and the allies beside him are filled with Strength.", BUFF, 200, 600)
                                 .reach(0, 5).own(STRENGTH, 160, 1).shape("SPIRIT_AURA"),
-                        a("lunar_eclipse", "Lunar Eclipse", "The big one: the moon blots out the sun over a spot he points at, searing and blinding foes in a wide circle.", BURST, 300, 600)
+                        a("lunar_eclipse", "Lunar Eclipse", "The big one: a moon rises over a spot he points at and turns to blood, searing and blinding foes in a wide circle.", BURST, 300, 600)
                                 .reach(12, 5).hurt(2.2, 8).foe(BLIND, 60, 0).shove(0.4).shape("LIGHT_FLARE")));
         return kit("moonblade", Rank.SR, 0xFFB9A6FF, "the Waning and Waxing Moonblades (dual curved swords)", "moon and light", List.of(step, dancer),
                 "minecraft:amethyst_shard", "minecraft:glow_berries", "minecraft:cherry_leaves", "minecraft:cooked_salmon");

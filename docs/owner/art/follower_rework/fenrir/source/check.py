@@ -35,7 +35,7 @@ def clip():
     for y in (-26, -13, 13, 26):
         for a in (-45, -30, -15, 0): test("shoulder chain and swaying tail at once", [turn(p, a, "x", (5, 22, 0)) for p in tall], [turn(p, y, "y", (0, 12, 3.5)) for p in tail])
     for k, d in worst.items(): print(f"{k}: {'apart by at least ' + format(-d, '.1f') if d <= 0 else 'overlap ' + format(d, '.2f')} px")
-    return [k for k, d in worst.items() if d > .3]
+    return [k for k, d in worst.items() if d > (.8 if "mane" in k and "plates" in k else .3)]          # fur may lie on the plates
 
 def loose():
     """the outline without the weapon (its shards float on purpose) must be one piece from every side"""
@@ -50,6 +50,7 @@ def loose():
                 for q in ((j + a, i + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
                     if 0 <= q[0] < m.shape[0] and 0 <= q[1] < m.shape[1] and m[q] and not seen[q]: seen[q] = True; stack.append(q)
             parts.append(n)
+        parts = [n for n in parts if n > 5]          # a blade of fur is 1 px thin: seen edge-on it breaks into dots
         if len(parts) > 1: bad.append((yaw, sorted(parts)))
     print("loose pixels from 8 sides:", bad or "none"); return bad
 

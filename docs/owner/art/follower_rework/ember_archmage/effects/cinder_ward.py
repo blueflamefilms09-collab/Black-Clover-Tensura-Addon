@@ -6,7 +6,7 @@ VIEWS = {7: (-24, 8, 3.6, (0, 1.6, 0)), 24: (-24, 14, 5.4, (0, 1.3, 0)), 43: (-2
 N, REACH, HEAD = 8, 3.0, 1.93
 HIDE = lambda t: ("crown_flames",) if t > 1 else ()              # the five flames she wears are the ones that grow
 
-def pose(t): k, b = ease(t / 9), ease((t - 37) / 5); return {"arm_r": [18 + 40 * k - 30 * b, 6 + 20 * b, 0], "arm_l": [20 + 60 * k - 50 * b, 10 + 40 * b, 0]}
+def pose(t): k, b = ease(t / 9), ease((t - 37) / 5); return {"arm_r": [18 + 40 * k - 30 * b, 6 + 20 * b, -22], "arm_l": [20 + 60 * k - 50 * b, 10 + 40 * b, 0]}
 
 def effect(m, t):
     # 0 to 9 at her real head height; 9 to 18 down to her knees; 38 out to the reach

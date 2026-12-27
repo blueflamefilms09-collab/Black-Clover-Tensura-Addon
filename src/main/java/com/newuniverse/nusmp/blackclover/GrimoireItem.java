@@ -18,8 +18,11 @@ import net.minecraft.world.item.component.CustomData;
 
 import com.newuniverse.nusmp.NUConfig;
 import com.newuniverse.nusmp.grimoire.BookLook;
+import com.newuniverse.nusmp.grimoire.BookMake;
 import com.newuniverse.nusmp.grimoire.CanonBook;
 import com.newuniverse.nusmp.grimoire.GrimoireComponents;
+import com.newuniverse.nusmp.multiverse.MultiverseProfile;
+import com.newuniverse.nusmp.wizard.MagicFlavors;
 
 import java.util.List;
 import java.util.UUID;
@@ -40,6 +43,7 @@ public class GrimoireItem extends Item {
         CompoundTag tag = data(stack);
         UUID id = owner.getUUID();
         tag.putInt("LookSeed", uniqueLooks() ? (int) (id.getMostSignificantBits() ^ id.getLeastSignificantBits()) | 1 : 0);   // each mage's book is a shade of its own
+        tag.putInt("Social", MultiverseProfile.socialClass(owner).ordinal());                       // the owner's class shows in the shape and the condition of the book (grimoire.BookMake)
         tag.putUUID("Owner", owner.getUUID());
         tag.putString("OwnerName", owner.getName().getString());
         tag.putUUID("GrimoireId", UUID.randomUUID());     // every granted grimoire is its own book, made before anything is consumed
@@ -96,7 +100,7 @@ public class GrimoireItem extends Item {
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
     }
 
-    private static final ThreadLocal<Object[]> LAST_LOOK = ThreadLocal.withInitial(() -> new Object[3]);
+    private static final ThreadLocal<Object[]> LAST_LOOK = ThreadLocal.withInitial(() -> new Object[5]);
 
     /**
      * Client render copies only: which opening step of the summoned book to draw (0 closed, 1..3 opening into the V). Set by the
@@ -143,15 +147,47 @@ public class GrimoireItem extends Item {
         CustomData d = stack.get(DataComponents.CUSTOM_DATA);
         if (d == null) return BookLook.DEFAULT;
         Object[] memo = LAST_LOOK.get();
-        if (memo[0] == d) return (BookLook) memo[1];
+        Boolean fitted = com.newuniverse.nusmp.grimoire.BookPalette.fitted;
+        if (memo[0] == d && fitted.equals(memo[4])) return (BookLook) memo[1];
         CompoundTag t = d.copyTag();
         int seed = t.contains("LookSeed") ? t.getInt("LookSeed")
                 : t.hasUUID("Owner") ? (int) (t.getUUID("Owner").getMostSignificantBits() ^ t.getUUID("Owner").getLeastSignificantBits()) | 1 : 0;
         BookLook look = BookLook.resolve(cover(stack).name(), t.getString("Magic"), t.getString("Canon"), seed, t.getString("Fusion"));
         memo[0] = d;
+        memo[4] = fitted;
         memo[1] = look;
         memo[2] = t.getInt(OPEN_VIEW);
+        GrimoireCover cover = cover(stack);
+        int forced = t.contains(CONDITION) ? t.getInt(CONDITION) : -1;
+        memo[3] = !t.getString("Canon").isEmpty() && forced < 0 ? BookMake.NONE : BookMake.of(t.contains("Social") ? t.getInt("Social") : -1, forced, seed, t.getString("Magic"), cover.tier, cover.isForbidden(),
+                cover.isLegendary(), MagicFlavors.rarity(MagicType.byName(t.getString("Magic"))) < 1);
         return look;
+    }
+
+    /** A condition set by an admin (0 pristine .. 3 ruined); without it the book keeps the one its owner drew. */
+    public static final String CONDITION = "Condition";
+
+    /** How this owner's grimoire was made and treated: its shape, finish and damage. Looks only; remembered with {@link #look}. */
+    public static BookMake make(ItemStack stack) {
+        CustomData d = stack.get(DataComponents.CUSTOM_DATA);
+        if (d == null) return BookMake.NONE;
+        look(stack);
+        return (BookMake) LAST_LOOK.get()[3];
+    }
+
+    /** Writes a number (or, below 0, nothing) under {@code key} on every grimoire the player owns and carries. Returns how many. */
+    public static int mark(ServerPlayer p, String key, int value) {
+        java.util.function.UnaryOperator<ItemStack> write = old -> {
+            ItemStack s = old.copy();
+            CompoundTag t = data(s);
+            if (value < 0) t.remove(key); else t.putInt(key, value);
+            s.set(DataComponents.CUSTOM_DATA, CustomData.of(t));
+            return s;
+        };
+        int n = GrimoireSlot.replaceOwned(p, write) ? 1 : 0;
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++)
+            if (isOwnedBy(p.getInventory().getItem(i), p.getUUID())) { p.getInventory().setItem(i, write.apply(p.getInventory().getItem(i))); n++; }
+        return n;
     }
 
     /** Server config switch: each owner's grimoire gets its own cosmetic variation (default on). */

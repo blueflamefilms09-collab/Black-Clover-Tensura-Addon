@@ -19,7 +19,7 @@ import java.util.List;
  * Why: two small command trees. The ADMIN tree {@code /multiverse mega puzzle ...} (permission 2, attached under {@code mega} by the lead like every builder's branch): {@code list} (the puzzles and
  * their weights), {@code info <id>} (name and hint), {@code apply <id> here} (arm one where the sender stands, refused in a safe room or where it does not fit), {@code status} (the live ones),
  * {@code plan} (what the planner chose for the sender's sector), {@code clear}, {@code reset} (let cleared and given-up puzzles start again) and {@code verify} (the run-time check). The PLAYER
- * command {@code /nusmp_puzzle pick <puzzle number> <question number> <answer>} (permission 0) is what the answer buttons in chat run: it names the puzzle and the question, so a button of
+ * command {@code /anime_multiverse_puzzle pick <puzzle number> <question number> <answer>} (permission 0) is what the answer buttons in chat run: it names the puzzle and the question, so a button of
  * an old question can never answer a new one, and a player who is not inside the puzzle's room is refused. All text goes through lang keys with English fallbacks.
  */
 public final class PuzzleCommand {
@@ -56,7 +56,7 @@ public final class PuzzleCommand {
 
     /** The command the answer buttons run. */
     public static LiteralArgumentBuilder<CommandSourceStack> player() {
-        return Commands.literal("nusmp_puzzle").requires(s -> s.getEntity() instanceof ServerPlayer)
+        return Commands.literal("anime_multiverse_puzzle").requires(s -> s.getEntity() instanceof ServerPlayer)
                 .then(Commands.literal("pick").then(Commands.argument("puzzle", IntegerArgumentType.integer(0)).then(Commands.argument("question", IntegerArgumentType.integer(0))
                         .then(Commands.argument("answer", IntegerArgumentType.integer(0, 9)).executes(ctx -> pick(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "puzzle"),
                                 IntegerArgumentType.getInteger(ctx, "question"), IntegerArgumentType.getInteger(ctx, "answer")))))));

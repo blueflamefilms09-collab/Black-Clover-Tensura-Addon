@@ -28,6 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * on every act, a looped sound id). The ratios of docs/visual_upgrade/genesis_weapons_after.json are checked against the floors the generator wrote and the baseline it started from.
  */
 class VuAssetsTest {
+    /** 7.54.0: the old looks are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
     static final Path RES = Path.of("src", "main", "resources", "assets", "anime_multiverse");
     static final Path SRC = Path.of("src", "main", "java", "com", "newuniverse", "nusmp", "relics", "wave");
     static final Path DOCS = Path.of("docs", "visual_upgrade");
@@ -97,7 +99,7 @@ class VuAssetsTest {
         List<String> bad = new ArrayList<>();
         for (String id : VuCatalog.IDS) {
             for (String m : VuCatalog.meshes(id)) {
-                Path kept = RES.resolve("weapon_meshes/classic_relic").resolve(m + ".txt");           // the old mesh, when the item was redesigned
+                Path kept = OLD.resolve("weapon_meshes/classic_relic").resolve(m + ".txt");           // the old mesh, when the item was redesigned
                 if (Files.exists(RES.resolve("weapon_meshes_vu_sz").resolve(m + ".txt"))) continue;                      // a small blade: its thickened copy is what is drawn (WeaponSizesTest)
                 float[] o = place(Files.exists(kept) ? kept : RES.resolve("weapon_meshes").resolve(m + ".txt")), n = place(RES.resolve("weapon_meshes_vu").resolve(m + ".txt"));
                 for (int i = 0; i < 4; i++) if (Math.abs(o[i] - n[i]) > 1e-4f * Math.max(1f, Math.abs(o[i]))) bad.add(m + ": place field " + i + " differs from the old mesh (" + o[i] + " vs " + n[i] + ")");

@@ -1,0 +1,1 @@
+public class Slim { public static void main(String[] a) throws Exception { try (var in = new java.io.FileInputStream(System.getProperty("looks", "src/main/resources/assets/anime_multiverse/") + "follower_look/" + a[0] + ".look.gz")) { System.out.println(com.newuniverse.nusmp.vfx.client.follower.FollowerLookData.read(in).slim); } } }

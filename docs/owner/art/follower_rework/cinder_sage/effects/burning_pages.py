@@ -4,6 +4,7 @@ DURATION, MOMENTS, SIZE, CENTER, YAW = 44, (9, 20, 32), 8.6, (0, 1.5, 3.0), -48
 VIEWS = {9: (14, 10, 4.2, (.2, 1.3, .5)), 20: (-62, 14, 7.4, (.1, 1.4, 3.0)), 32: (-62, 16, 8.6, (.1, 1.3, 3.4))}
 COVER = 0xFF7A3A2C; BOOK = (1.08, 1.42, .74); FOES = ((-2.9, .95, 5.0), (-.9, .95, 6.6), (1.3, .95, 6.1), (3.1, .95, 4.6))      # shown: four foes in a fan, the game gives the real places
 
+def HIDE(t): return [g for g, a, b in (("grimoire", 2, 40), ("pages", 9, 38)) if a <= t <= b]      # the book that floats beside him is the one that opens, his circling pages are the ones that fly
 def pose(t): k, b = ease(t / 7), ease((t - 34) / 8); return {"arm_l": [6 + 66 * k * (1 - b), 6 + 18 * k * (1 - b), 0], "arm_r": [18 + 8 * k, 6, 0]}
 def path(i, k): p = FOES[i]; h = .75 + .35 * (i & 1); return tuple(BOOK[n] + (p[n] - BOOK[n]) * k + (0, h * 4 * k * (1 - k), 0)[n] for n in range(3))
 

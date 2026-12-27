@@ -6,7 +6,7 @@ panel that looks different for every Djinn and moves. The old bar is kept as the
 ## NEW / REPLACED / KEPT
 
 * **NEW**: `client/relics/djinn/gui/**` (the panel), `tools/gui/**` (preview), `tools/lang/djinn_gui.json`, `docs/previews/djinn_gui/**`,
-  the client config `nusmp/nusmp-djinn-gui-client.toml` (`style`, `anchor`), tests `GuiPureTest`, `GuiPainterTest`.
+  the client config `anime_multiverse/djinn-gui-client.toml` (`style`, `anchor`), tests `GuiPureTest`, `GuiPainterTest`.
 * **REPLACED (as the default)**: the small bar drawn by `DjinnScreenFx.render`. Its code is moved unchanged into `DjinnScreenFx.classicBar`.
 * **KEPT**: the classic bar (config `style = "CLASSIC"`), the screen vignette, the Extreme Magic fringe, the flash, the field-of-view and camera shake,
   all keys (J, K, H), all packets, `DjinnClientState`, every Djinn table value. Nothing under `relics/djinn/**` was touched.
@@ -37,7 +37,7 @@ palette, its affinity the frame, its look the emblem, its id (a stable hash) the
 
 ## What it shows
 
-Panel 206 x 68 GUI pixels, bottom centre above the status icons (config `anchor`: `BOTTOM_CENTER`, `BOTTOM_LEFT`, `BOTTOM_RIGHT`).
+Panel 206 x 68 GUI pixels, top left below the health and magicule bars (3/4 size beside the skill slots on a low screen), or by config `anchor`: `TOP_RIGHT`, `BOTTOM_CENTER`, `BOTTOM_LEFT`, `BOTTOM_RIGHT`.
 
 * **Medallion** (left, 60 px): the Djinn's emblem, a bust with its horns (crescent, ram, stag, spike, crown), ears and wings (feather, membrane, blade,
   veil, fire), a live tail (whip, flame, blade, tendril) and a live halo (ring, runes, spokes), all from `Djinn.Look`. A breathing glow, a ring of
@@ -50,8 +50,9 @@ Panel 206 x 68 GUI pixels, bottom centre above the status icons (config `anchor`
   the panel.
 * **Summon intro** (28 ticks when the panel first shows or the Djinn changes): the panel unfolds from its middle line, a flash and a ring of light
   leave the medallion, the emblem is scanned in from the top.
-* **Bars** (restyled per magic): Magoi, assimilation, timer (Lesser, Full, Extreme charge), thin Maso lockout and Extreme cooldown bars, a footer with
-  Trust and the recovery times. Each magic gives the bars their own surface and head (below).
+* **Bars** (restyled per magic): Magicules, Strain (assimilation) and Trust, each with its name and number. Notches on the Trust bar where Full Equip
+  (40) and Extreme Magic (70) open. Below them one line says the next step, by the rules of `DjinnPhaseRules.request`. Config
+  `style = "UNNAMED_BARS"` keeps the older bars without names, and their second timer bar. Each magic gives the bars their own surface and head (below).
 * **Dark Djinn**: black-violet panel, gold rim, the Djinn's colour kept in the glow; "Dark" before the name.
 
 ### Per affinity

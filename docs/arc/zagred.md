@@ -172,7 +172,7 @@ command entry point delegates to the remade boss; `summonLegacy` keeps the old b
 
 ## 11. Config, commands, quests, loot
 
-* Config: nothing new. `zagredBossEnabled` (server config) and the game rule `nusmpZagredBoss` still switch `/multiverse boss zagred`; `kotodamaBossReward` still decides the
+* Config: nothing new. `zagredBossEnabled` (server config) and the game rule `animeMultiverseZagredBoss` still switch `/multiverse boss zagred`; `kotodamaBossReward` still decides the
   Kotodama reward; `arc.enabled` and the floor settings govern his use as a floor boss (Abyssal road, floors 40 to 80, themes cursed_archive, shadow, abyss).
 * The command: `ZagredBossEntity.summon` delegates to `ZagredBoss.summon`, so the unchanged line in `MultiverseCommands` summons the remade boss, with his arena at the spot.
 * Quest keys: `boss.phase` with arg `zagred:2` to `zagred:5` (the act that starts; the old boss reported 2 to 4, and the existing advancement uses `zagred:2`), `boss.defeated`

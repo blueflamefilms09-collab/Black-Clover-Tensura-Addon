@@ -81,9 +81,9 @@ Only one body is drawn per Lucifero, and `MeshBossRenderer` already draws the fa
 
 | File | Key | Default | Effect |
 | --- | --- | --- | --- |
-| `nusmp/nusmp-spade-server.toml` | `[spade] opMode` | true | OP Lucifero; false = the old boss (3500 health, 13 moves). Read when he is spawned. |
+| `anime_multiverse/spade-server.toml` | `[spade] opMode` | true | OP Lucifero; false = the old boss (3500 health, 13 moves). Read when he is spawned. |
 | client playermodel config | `[playermodel.lucifero] newBody` | true | The new bodies; false = the wave 3 Blender body. |
-| `nusmp/nusmp-bossdrops-server.toml` | `[bossdrops] enabled`, `chanceScale`, `maxStacksPerKill` | true, 1.0, 12 | The drops (`docs/bosses/boss_drops.md`). |
+| `anime_multiverse/bossdrops-server.toml` | `[bossdrops] enabled`, `chanceScale`, `maxStacksPerKill` | true, 1.0, 12 | The drops (`docs/bosses/boss_drops.md`). |
 
 ## 5. Tests
 

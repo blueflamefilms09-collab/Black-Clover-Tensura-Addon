@@ -50,6 +50,8 @@ public final class VfxVertexBuffer {
         boolean listed;
         /** the texture is one of the flat object cut-outs ({@link FlatProps}): its quads are dropped while {@code visual.flatProps} is off. */
         final boolean flat;
+        /** its texture is a height map (the flowing magic of the followers): drawn by {@link FxRenderer#magicShader}. */
+        boolean magic;
 
         Batch(ResourceLocation texture, VfxBlend blend) {
             this.texture = texture;
@@ -151,6 +153,15 @@ public final class VfxVertexBuffer {
         b.add(p[k + 3], p[k + 4], p[k + 5], u, v, c1);
         b.add(p[k + 6], p[k + 7], p[k + 8], u, v, c2);
         b.add(p[k + 9], p[k + 10], p[k + 11], u, v, c3);
+    }
+
+    /** Four corners with a picture corner and a colour each. {@code magic}: the texture is a height map of the flowing magic (a texture is always one or the other). */
+    public void quad(ResourceLocation tex, VfxBlend blend, boolean magic, float[] p, float[] uv, int ku, int[] col, int kc) {
+        if (!hasBudget(4)) return;
+        Batch b = batch(tex, blend);
+        b.magic = magic;
+        activationVertices += 4;
+        for (int i = 0; i < 4; i++) b.add(p[i * 3], p[i * 3 + 1], p[i * 3 + 2], uv[ku + i * 2], uv[ku + i * 2 + 1], col[kc + i]);
     }
 
     /** The same quad from plain floats (no vectors to build): the shapes below use it. */
@@ -293,15 +304,19 @@ public final class VfxVertexBuffer {
             // 1.105.0 (docs/vfx_square_bug.md): every batch sets the whole state it depends on itself (shader, colour modulator, depth, cull, texture, blend), so nothing a draw before it left behind
             // (a modulator, a disabled blend, a texture bound to unit 0) can reach it; the texture goes through the guard (a missing or opaque flat sprite becomes the generated soft circle).
             ResourceLocation tex = guard(b.texture, b.blend);
-            RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+            boolean firm = b.blend == VfxBlend.SOLID;
+            RenderSystem.setShader(b.magic ? () -> FxRenderer.magicShader(firm, b.blend == VfxBlend.ADD) : b.texture == VfxTextures.GLOW_SOFT ? FxRenderer::softShader : GameRenderer::getPositionTexColorShader);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
-            RenderSystem.depthMask(false);
+            RenderSystem.depthMask(b.blend == VfxBlend.SOLID);
             RenderSystem.disableCull();
             RenderSystem.enableDepthTest();
             // not cached on purpose: the aura render types set the same texture to nearest between frames. The pixel textures of the wind style (wmc_*) are sampled hard, as vanilla's particle textures are.
-            Minecraft.getInstance().getTextureManager().getTexture(tex).setFilter(!com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false);
+            Minecraft.getInstance().getTextureManager().getTexture(tex).setFilter((b.magic || !firm) && !com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false);
             RenderSystem.setShaderTexture(0, tex);
             b.blend.apply();
+            if (firm && !b.magic) RenderSystem.disableBlend();                                    // opaque models of the grimoire spells
+            if (b.magic) FxRenderer.magicBlend(b.blend);
+            if (!firm) { RenderSystem.polygonOffset(-1f, -10f); RenderSystem.enablePolygonOffset(); }           // vanilla's own decal offset: a circle on the ground is not torn by it
             BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
             for (int i = 0; i < b.size; i += 6) {
                 modelView.transformPosition(b.data[i], b.data[i + 1], b.data[i + 2], p);
@@ -311,6 +326,7 @@ public final class VfxVertexBuffer {
             }
             MeshData mesh = bb.build();
             if (mesh != null) BufferUploader.drawWithShader(mesh);
+            if (!firm) { RenderSystem.polygonOffset(0f, 0f); RenderSystem.disablePolygonOffset(); }
         }
         for (Batch b : order) {                                                // the batches (and their arrays) stay for the next frame
             b.size = 0;

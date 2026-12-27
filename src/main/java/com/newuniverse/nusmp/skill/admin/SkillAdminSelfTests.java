@@ -22,7 +22,7 @@ public final class SkillAdminSelfTests {
     }
 
     private static Result run(MinecraftServer server) {
-        if (com.newuniverse.nusmp.NUGameRules.ADMIN_SKILL_TEST == null) return Result.fail("the game rule nusmpAdminSkillTest is not registered");
+        if (com.newuniverse.nusmp.NUGameRules.ADMIN_SKILL_TEST == null) return Result.fail("the game rule animeMultiverseAdminSkillTest is not registered");
         int n = 0;
         for (ResourceLocation id : SkillAPI.getSkillRegistry().getIds()) {
             if (!id.getNamespace().equals(SkillAdminRules.NAMESPACE)) continue;

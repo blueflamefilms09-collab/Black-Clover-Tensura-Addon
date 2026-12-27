@@ -20,6 +20,7 @@ def weapon(f, which):
 class Fenrir(P.Follower):
     def __init__(self, path):
         super().__init__(path); self.shine = []; d = json.load(open(path)); d.get("brokenbond") and weapon(self, d["brokenbond"])
+        if d.get("weapons"): self.parts = [(n, p - (1 / 16, 0, 0), *r) if n == "arm_r" and r[1].shape[1] == 256 else (n, p, *r) for n, p, *r in self.parts]      # his fist is centred on x -6, the shared tool holds things at x -5
         if d.get("skin_glow"):                                   # eyes and marks: the skin's own glow mask, drawn like a piece's
             q = P.sr.skin_quads(Image.open(os.path.join(os.path.dirname(os.path.abspath(path)), d["skin_glow"]))); [self.add(list(P.sr.PARTS)[i // 12], None, x) for i, x in enumerate(q)]
     def draw(self, v, pose=None):

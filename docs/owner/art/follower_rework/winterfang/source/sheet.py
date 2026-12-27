@@ -6,7 +6,11 @@ import numpy as np, preview as P
 
 GLOW = .3                                                      # the shared tool adds a weapon's glow layer at full strength, which drowns the blade; one lower strength for every sheet here, before and after alike
 HAND = (0, -.075, .105)                                        # from the tool's hand to the place where the game hangs a held item: 10/16 below the shoulder joint and 2/16 forward
-mesh = P.Follower.mesh; P.Follower.mesh = lambda self, path, tex, glow, length, grip, place, hand: mesh(self, path, tex, glow, length, grip, lambda p: place(p) + HAND, hand)
+HOLD = {"arm_r": (126, 9), "arm_l": (117, 9)}                  # the big fangs (rimefang): the grip through the middle of each fist; the blade's angle from straight up along the arm, and how far its point goes outward. The left one is the right one mirrored
+def fist(hand):
+    a, o = map(math.radians, HOLD[hand]); tip, edge = P.V(0, math.cos(a), math.sin(a)), P.V(0, -math.sin(a), math.cos(a)); M = np.stack([-edge, tip, np.cross(-edge, tip)], 1); c, s = math.cos(o), math.sin(o)
+    M = np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]]) @ M; return lambda p: (p @ M.T + (-6 / 16, 13.4 / 16, 0)) * ((1, 1, 1) if hand == "arm_r" else (-1, 1, 1))
+mesh = P.Follower.mesh; P.Follower.mesh = lambda self, path, tex, glow, length, grip, place, hand: mesh(self, path, tex, glow, length, grip, fist(hand) if path.endswith("rimefang.txt") else lambda p: place(p) + HAND, hand)
 def follower(spec):
     f = P.Follower(spec); f.parts = [(n, p, u, np.concatenate([t[..., :3], t[..., 3:] * GLOW], -1) if m == "add" else t, m) for n, p, u, t, m in f.parts]; return f
 NOTE = f"Dagger glow drawn at {GLOW:.0%}, so that the blade can be read."

@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: every number of the escape rules is a taste the owner will want to tune after the first play (how long a party must wait for the release rune, how long a fight may last
- * before the seal gives way, what {@code /dungeon unstuck} costs), so none is in code: {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-lock-server.toml}, section {@code [lock]}.
+ * before the seal gives way, what {@code /dungeon unstuck} costs), so none is in code: {@code world/serverconfig/anime_multiverse/labyrinth-mega-lock-server.toml}, section {@code [lock]}.
  * Its own file, registered by the class itself from {@link LockRegistry#init} through the mod container that is active while the mod is being constructed (the pattern of
  * {@code CyclicSettings}), so the mod class gains no line. The values feed the two pure rule sets ({@link EscapeRules.Config}, {@link UnstuckRules.Config}), which clamp them,
  * so no value written in the file can switch the guarantee off by accident: the only switch is {@code enabled}, and with it false the dungeon behaves as it did before this
@@ -77,7 +77,7 @@ public final class LockConfig {
     static void register() {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();
-            container.registerConfig(ModConfig.Type.SERVER, SPEC, "nusmp/nusmp-labyrinth-mega-lock-server.toml");
+            container.registerConfig(ModConfig.Type.SERVER, SPEC, "anime_multiverse/labyrinth-mega-lock-server.toml");
         } catch (RuntimeException | LinkageError e) {
             com.mojang.logging.LogUtils.getLogger().warn("[anime_multiverse] The escape rules config could not be registered ({}); the defaults apply", e.toString());
         }
