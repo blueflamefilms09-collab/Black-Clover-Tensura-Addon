@@ -8,24 +8,19 @@
  "sparkwright_twin_coils": {
   "len": 54,
   "hits": [
-   14,
-   22,
-   31,
-   40
+   14
   ]
  },
  "sparkwright_magnet_trick": {
   "len": 50,
   "hits": [
-   14,
-   40
+   14
   ]
  },
  "sparkwright_loose_screws": {
   "len": 36,
   "hits": [
-   11,
-   21
+   11
   ]
  },
  "sparkwright_short_circuit": {

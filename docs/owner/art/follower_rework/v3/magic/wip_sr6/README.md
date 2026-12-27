@@ -1,1 +1,3 @@
 Unfinished snapshot of the six SR followers' effects (2026-12-27). Not in the mod: waits for the harsh check and the owner's yes.
+Done by their makers: ironvine, the sounds. Clips there, maker's own last look missing: thornbow, dusk_acolyte, mistwalker. Half: sparkwright, hearthguard (clips of 2 of 7 each). Icons drawn, last look missing.
+Next: copy each folder back into a workspace (shared/ + <card>/ over the follower/ folder), finish hearthguard and sparkwright, harsh check of all 42, show clips and icons to the owner, only then put them in. RULES.txt = the brief, reports.md = the makers' reports.

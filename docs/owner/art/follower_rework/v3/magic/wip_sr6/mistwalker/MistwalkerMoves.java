@@ -275,11 +275,10 @@ final class MistwalkerMoves {
         for (int j = 0; j < n; j++) {
             int i = order[j], p = i * 6; float y = puff[p + 1], on = puff[p + 4];
             fog(m, puff[p], y, puff[p + 2], puff[p + 3], blend(blend(DIM, FOG, clamp(y / 1.5f)), 0xFFDCE6EE, clamp((y - 1.0f) / 1.4f) * 0.8f), 0.62f * on);
-            if (i % 2 == 0) m.sprite(SMOKE, false, puff[p], y + 0.1f, puff[p + 2], puff[p + 3] * 0.80f, i + t * (i % 4 == 0 ? 0.013f : -0.011f), alpha(blend(FOG, 0xFFE6EEF4, clamp(y / 2.2f)), 0.46f * on));
         }
         for (int k = 0; k < 7; k++) {                                            // slow bands turn in it
             float r = 1.4f + 0.55f * k, y = 0.45f + 0.24f * ((k * 3) % 7), a = k * 2.1f + t * (0.034f - 0.003f * k), on = smooth((t - 9 - k) / 9) * (1 - go);
-            for (int q = 0; q <= 12; q++) { float s = q / 12f, g = a + 2.3f * s, w = r + 0.25f * sin(s * 5 + k); m.point(cos(g) * w, y + 0.16f * sin(s * 6 + t * 0.07f + k), Z + sin(g) * w, 0.15f + 0.50f * sin(PI * s), alpha(k % 2 == 0 ? 0xFFE6EEF4 : FOG, 0.42f * on * sin(PI * s))); }
+            for (int q = 0; q <= 12; q++) { float s = q / 12f, g = a + 2.3f * s, w = r + 0.25f * sin(s * 5 + k); float ex = m.eye(0) - cos(g) * w, ez = m.eye(2) - Z - sin(g) * w, flat = Math.abs(ex * cos(g) + ez * sin(g)) / (float) Math.sqrt(ex * ex + ez * ez + 0.01f); m.point(cos(g) * w, y + 0.16f * sin(s * 6 + t * 0.07f + k), Z + sin(g) * w, 0.15f + 0.50f * sin(PI * s), alpha(k % 2 == 0 ? 0xFFE6EEF4 : FOG, 0.60f * on * smooth(flat * 2.2f - 0.3f) * sin(PI * s))); }
             m.blade(SOFT, false, 0, 0.5f, 0, 1, 0);
         }
         for (int k = 0; k < 5; k++) {                                            // lanterns nobody carries
@@ -462,7 +461,7 @@ final class MistwalkerMoves {
         if (rising > 0) for (int i = 0; i < 5; i++) {
             for (int j = 0; j <= 14; j++) {
                 float s = j / 14f, k = clamp(rising * 1.7f - 0.7f * (1 - s) - 0.05f * i), h = 1.3f + 0.25f * i + 5.2f * k, g = i * 1.047f + 3.4f * k + 0.7f * s, w = (1.5f - 1.05f * k) * (0.75f + 0.25f * sin(i * 2)), on = sin(PI * k) * sin(PI * s);
-                m.point(AX + cos(g) * w, h, HZ + AZ + sin(g) * w, 0.10f + 0.42f * sin(PI * s), alpha(i % 2 == 0 ? 0xFFDCE6EE : FOG, 0.62f * on));
+                m.point(AX + cos(g) * w, h, HZ + AZ + sin(g) * w, 0.15f + 0.50f * sin(PI * s), alpha(i % 2 == 0 ? 0xFFDCE6EE : FOG, 0.45f * on));
             }
             m.ribbon(SOFT, false, 0, 0.5f);
         }

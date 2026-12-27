@@ -444,7 +444,7 @@ final class SparkwrightMoves {
             if (bang > 0 && bang < 7) { float w = 1 - bang / 7; m.sprite(SPARK, true, x, 0.55f, z, 2.0f * w * w, 0, alpha(WHITE, w)); m.halo(x, 0.55f, z, 0, 1.0f * w + 0.1f, alpha(SPARK_, 0.8f * w)); }
             spray(m, k, 5, x, 0.5f, z, 1.0f, 1.2f, bang / 13, SPARK_);
             for (int i = 0; i < 4; i++) { float w = clamp(v * 1.15f - 0.035f * i), e = ease(w), c = i * 1.257f + k + v * 1.5f, d = (i == 0 ? 0 : 0.10f + 0.30f * e); puff(m, i + k, x + cos(c) * d + 0.2f * e * cos(gk), 0.45f + 1.35f * e - (i == 0 ? 0 : 0.16f), z + sin(c) * d + 0.2f * e * sin(gk), 0.16f + (i == 0 ? 0.42f : 0.30f) * e, w, 0.95f, i == 0 ? 0xFF9CC0FF : i % 2 == 0 ? 0xFF5E86E8 : 0xFF3F60C4); }      // a puff of blue smoke
-            float jump = span(t, 11.5f, 12.5f, 15, 20); if (jump > 0.02f) { float g2 = TAU * (k + 1) / 8 + 0.39f - way * bend(end), r2 = end + 0.24f; arc(m, t, 70 + k, x, 0.5f, z, cos(g2) * r2, 0.5f, sin(g2) * r2, 0.35f, 0.22f, 0.035f, k % 2 == 0 ? CYAN : SPARK_, jump, 9, 2); }      // from fuse to fuse
+            float jump = span(t, 11.5f, 12.5f, 15, 20); if (jump > 0.02f) { float g2 = TAU * (k + 1) / 8 + 0.39f - way * bend(end), r2 = end + 0.24f; arc(m, t, 70 + k, x, 0.5f, z, cos(g2) * r2, 0.5f, sin(g2) * r2, 0.35f, 0.22f, 0.035f, k % 2 == 0 ? CYAN : SPARK_, jump, 8, 2); }      // from fuse to fuse
         }
         if (t > 11.5f) { float u = (t - 11.5f) / 10; if (u < 1) m.sign(SOFT, true, 0, 0.05f, 0, 0, 1, 0, 4.8f, 0, alpha(SPARK_, 0.6f * (1 - u) * (1 - u))); shock(m, t, 5, 0, 0.12f, 0, 4.4f, u, CYAN); }
     }

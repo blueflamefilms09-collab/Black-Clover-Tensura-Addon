@@ -148,3 +148,8 @@ WORST CASE COST: the caps of the first 21 (at most 2,700 quads whole, 430 far, 8
 KNOWN: Titan of Ash's keep, the Regent's rod and the Cleric's staff hang a little above the ground at rest; the hood of the Nightfall Huntress touches the string when they look that way; the Ronin's blade is hidden from the front for four seconds on purpose; Mistwalker's string does not bend. If a look with a shot or a planted weapon is baked again, bake its `_idle` and `_shoot` again too.
 MADE WITH: weapons by script in Blender's Python module; skins, hair and armour by script (skin_kit); nothing in Blockbench.
 Changelog line: "Twenty-five more followers have their real looks, weapons and idle stances. They can be summoned once their skills are finished."
+
+## 2026-12-27: six SR kits (hearthguard, thornbow, dusk_acolyte, ironvine, sparkwright, mistwalker), WIP, paused
+- Done: kits in `KitRowsSr2` (not in `KitCatalog.ALL`, cards stay locked), room for more than 64 follower effects, wide guards cover friends, 46 sounds (nobody has listened).
+- Half done, outside the mod: 42 attack effects and the icons, see `docs/owner/art/follower_rework/v3/magic/wip_sr6/README.md`.
+- Next: finish hearthguard and sparkwright effects, harsh check, show the owner clips and icons, then wire in. The code of this stretch has passed local tests only, no CI run yet.

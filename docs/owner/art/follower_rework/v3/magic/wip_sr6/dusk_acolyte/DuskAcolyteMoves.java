@@ -289,7 +289,7 @@ final class DuskAcolyteMoves {
 
     private static void crook(MagicMesh m, float t, float draw, float off) {
         if (draw <= 0 || off >= 1) return;
-        final int N = 26, A = 5;
+        final int N = 22, A = 5;
         float left = 1 - off;
         for (int q = 0; q <= N; q++) {                                         // the body: a round bar of light, brighter along its middle
             float f = q <= 7 ? 0.45f * q / 7f : 0.45f + 0.55f * (q - 7) / (N - 7f), d = Math.min(1 - 0.02f, f) + 0.01f, ds = along(d + 0.01f) - along(d - 0.01f), dl = side(d + 0.01f) - side(d - 0.01f), l = Math.max(1e-4f, (float) Math.sqrt(ds * ds + dl * dl));
@@ -301,7 +301,7 @@ final class DuskAcolyteMoves {
         }
         m.net(STREAK, true, A + 1);
         for (int o = 0; o < 4; o++) {                                          // its light, its white heart, and two gold bands wound round it like the cloth on their own crook
-            int n = o < 2 ? 22 : 48;
+            int n = o < 2 ? 22 : 42;
             for (int q = 0; q <= n; q++) {
                 float f = q / (float) n, a = f * 21 + (o - 2) * 3.1416f + t * 0.12f, r = o < 2 ? 0 : 0.31f, on = clamp((draw * 1.08f - f) * 14) * clamp((left * 1.5f - 0.5f * (1 - f)) * 1.6f) * (o >= 2 ? clamp((1 - f) * 9) : 1);
                 m.point(cx(along(f), sin(a) * r), cy(along(f), sin(a) * r), fz + side(f) + cos(a) * r, o == 0 ? 0.85f : o == 1 ? 0.06f : 0.10f, alpha(o == 0 ? VIOLET : o == 1 ? PALE : GOLD, on * (o == 0 ? 0.42f : o == 1 ? 0.5f : 0.9f)));
@@ -310,8 +310,8 @@ final class DuskAcolyteMoves {
         }
         if (draw < 1) { m.sprite(SPARK, true, cx(along(draw), 0), cy(along(draw), 0), fz + side(draw), 1.5f, 0, alpha(PALE, clamp(t))); m.sprite(SOFT, true, cx(along(draw), 0), cy(along(draw), 0), fz + side(draw), 0.9f, 0, alpha(GOLD, 0.5f)); }
         float ring = span(t, 13.5f, 14.5f, 20, 32), sway = 0.5f * sin((t - 14) * 0.75f) * ring + 0.35f * span(t, 9, 12, 13, 15), there = smooth((t - 7) / 3), gone = clamp((t - 30) / 10);
-        for (int k = 0; k < 6; k++) {                                          // the bells hang under the curl and ring when it closes
-            float f = 0.50f + 0.078f * k, x = cx(along(f), 0), y = cy(along(f), 0) - 0.16f, z = fz + side(f), a = sway * (0.8f + 0.4f * rnd(k, 91)) + 0.12f * sin(t * 0.9f + k), c = cos(a), s = sin(a), size = 1.45f * ease((t - 7 - 0.3f * k) / 3);
+        for (int k = 0; k < 5; k++) {                                          // the bells hang under the curl and ring when it closes
+            float f = 0.50f + 0.097f * k, x = cx(along(f), 0), y = cy(along(f), 0) - 0.16f, z = fz + side(f), a = sway * (0.8f + 0.4f * rnd(k, 91)) + 0.12f * sin(t * 0.9f + k), c = cos(a), s = sin(a), size = 1.45f * ease((t - 7 - 0.3f * k) / 3);
             Props.thing(m, KIT_DUSK_ACOLYTE, BELL, x - s * 0.62f * size, y - c * 0.62f * size, z, s, c, 0, c, -s, 0, size, -9, 9, 1, Math.max(1 - there, 0.7f * gone), 0xFFFFE8B8, gone);
             float w = frac((t - 14 - 1.3f * (k % 3)) / 8f);
             if (t > 14 + 1.3f * (k % 3) && t < 30 && k % 2 == 0 && w > 0 && w < 1) { m.ring(0, 0.30f + 0.7f * w, alpha(GOLD, 0)); m.ring(0, 0.34f + 0.7f * w, alpha(GOLD, 0.6f * (1 - w) * (1 - w))); m.ring(0, 0.38f + 0.7f * w, alpha(GOLD, 0)); m.turned(SOFT, true, x, y - 0.4f, z, m.eye(0) - x, m.eye(1) - y, m.eye(2) - z, 12, 0, 0, 0.5f, 0.5f, 0, EVEN); }
@@ -340,7 +340,7 @@ final class DuskAcolyteMoves {
         float up = span(t, 16.4f, 18.6f, 21.5f, 25.5f), run = (t - FIRST) / STEP;
         m.sigil(SIGN_DUSK_ACOLYTE, 0, 0.06f, 0, 0, 1, 0, 2.7f, -t * 0.03f, 0.05f, clamp(t / 14), clamp((t - 24) / 12), blend(VIOLET, BLUE, 0.3f), GOLD);
         for (int o = 0; o < 2; o++) {                                          // the circle, written by the running flame
-            for (int q = 0; q <= 36 && t < 34; q++) { float f = q / 4f, a = angle(f); m.point(cos(a) * CIRCLE, 0.06f, sin(a) * CIRCLE, o == 0 ? 0.34f : 0.06f, alpha(o == 0 ? AMBER : GOLD, clamp((run - f) * 3) * (1 - smooth((t - 25) / 9)) * (o == 0 ? 0.4f : 0.8f))); }
+            for (int q = 0; q <= 27 && t < 34; q++) { float f = q / 3f, a = angle(f); m.point(cos(a) * CIRCLE, 0.06f, sin(a) * CIRCLE, o == 0 ? 0.34f : 0.06f, alpha(o == 0 ? AMBER : GOLD, clamp((run - f) * 3) * (1 - smooth((t - 25) / 9)) * (o == 0 ? 0.4f : 0.8f))); }
             m.blade(o == 0 ? SOFT : RIBBON, true, o == 0 ? 0 : 8, o == 0 ? 0.5f : -t * 0.03f, 0, 1, 0);
         }
         for (int k = 0; k < 9; k++) {
@@ -355,7 +355,7 @@ final class DuskAcolyteMoves {
             float y = base + h, on = lit * (1 - out), jump = 1 + 0.9f * span(t, FIRST + STEP * k, FIRST + STEP * k + 1, FIRST + STEP * k + 1, FIRST + STEP * k + 4);
             flame(m, t, k, x, y, z, -c * 0.5f * up, 0.5f * jump + 0.5f * up, -s * 0.5f * up, 0.125f * (1 + 0.4f * up), on);
             if (on > 0) m.sign(SOFT, true, x, 0.05f, z, 0, 1, 0, 1.5f, 0, alpha(AMBER, 0.35f * on));
-            if (up > 0) for (int o = 0; o < 3; o++) {                             // all flames stretch inward and up and meet
+            if (up > 0) for (int o = 0; o < 2; o++) {                             // all flames stretch inward and up and meet
                 int n = 9;
                 for (int q = 0; q <= n; q++) { float f = q / (float) n * Math.min(1, up * 1.15f), b = a - 0.55f * f * f - 0.03f * sin(f * 8 - t * 0.7f + k), r = CIRCLE * (1 - f * f * 0.93f); m.point(cos(b) * r, mix(y + 0.1f, 5.1f, 1 - (1 - f) * (1 - f)), sin(b) * r, (o == 0 ? 0.33f : o == 1 ? 0.15f : 0.035f) * (0.2f + 1.05f * sin(3.1416f * Math.min(1, 0.14f + f * 0.86f))), alpha(o == 0 ? AMBER : o == 1 ? GOLD : PALE, up * (o == 0 ? 0.62f : 0.7f) * (1 - 0.35f * f))); }
                 m.ribbon(o == 0 ? FLAME : o == 1 ? RIBBON : SOFT, true, o == 2 ? 0 : 1.6f, o == 2 ? 0.5f : -t * 0.10f);
@@ -398,8 +398,8 @@ final class DuskAcolyteMoves {
         if (run > 0) {
             float reach = run * 1.06f, stay = 1 - off;
             for (int pass = 0; pass < 2; pass++) {                              // a wide soft edge, then the deep middle
-                for (int q = 0; q <= 34; q++) {
-                    float f = q <= 12 ? 0.6f * q / 12f : 0.6f + 0.4f * (q - 12) / 22f, d = Math.min(0.99f, Math.max(0.01f, f)), dx = gx(d + 0.01f) - gx(d - 0.01f), dz = gz(d + 0.01f) - gz(d - 0.01f), l = Math.max(1e-4f, (float) Math.sqrt(dx * dx + dz * dz)), on = clamp((reach - f) * 12) * stay * (pass == 0 ? 0.55f : 0.93f), w = gw(f) * (pass == 0 ? 1.9f : 1) * (0.94f + 0.06f * sin(f * 30 - t * 0.4f));
+                for (int q = 0; q <= 30; q++) {
+                    float f = q <= 8 ? 0.6f * q / 8f : 0.6f + 0.4f * (q - 8) / 22f, d = Math.min(0.99f, Math.max(0.01f, f)), dx = gx(d + 0.01f) - gx(d - 0.01f), dz = gz(d + 0.01f) - gz(d - 0.01f), l = Math.max(1e-4f, (float) Math.sqrt(dx * dx + dz * dz)), on = clamp((reach - f) * 12) * stay * (pass == 0 ? 0.55f : 0.93f), w = gw(f) * (pass == 0 ? 1.9f : 1) * (0.94f + 0.06f * sin(f * 30 - t * 0.4f));
                     for (int k = -1; k <= 1; k++) m.node(gx(f) - dz / l * w * k, 0.045f + 0.012f * pass, gz(f) + dx / l * w * k, 0.5f + (pass == 0 ? 0.48f : 0.22f) * k, 0.5f, alpha(pass == 0 ? DUSK : NIGHT, on));
                 }
                 m.net(SOFT, false, 3);
@@ -417,7 +417,7 @@ final class DuskAcolyteMoves {
         for (int k = 0; k < 5; k++) hand(m, t, k);
         float hit = (t - 12) / 12;
         if (hit > 0 && hit < 1) m.wave(gx(0.55f) + 0.4f, 0.1f, 7, 0, 1, 0, 4.2f, hit, VIOLET);
-        for (int i = 0, n = m.some(20, 9); i < n && run > 0; i++) {            // dusk that smokes off it
+        for (int i = 0, n = m.some(14, 7); i < n && run > 0; i++) {            // dusk that smokes off it
             float f = rnd(i, 111), e = frac(t * 0.045f + rnd(i, 112));
             if (f > run) continue;
             m.sprite(SMOKE, false, gx(f) + 0.5f * (rnd(i, 113) - 0.5f), 0.12f + 1.0f * e, gz(f), 0.22f + 0.45f * e, i + t * 0.02f, alpha(i % 3 == 0 ? VIOLET : DUSK, 0.62f * sin(3.1416f * e) * (1 - off)));
@@ -495,9 +495,9 @@ final class DuskAcolyteMoves {
         }
         if (rest > 0) {                                                        // the blanket: thin, soft, with slow folds
             for (int q = 0; q <= 4; q++) m.ring(0.10f + 0.10f * sin(q * 2.1f + t * 0.1f) * (q < 4 ? 1 : 0), 4.9f * q / 4f + 0.02f, alpha(blend(VIOLET, DUSK, q / 4f), smooth(rest * 1.3f - 0.2f) * on * (q == 4 ? 0 : 0.55f)));
-            m.turned(FLAME, false, 0, 0.05f, SZ, 0, 1, 0, 22, 3, 1.1f, t * 0.003f, t * 0.002f, 0.25f, EVEN);
+            m.turned(FLAME, false, 0, 0.05f, SZ, 0, 1, 0, 16, 3, 1.1f, t * 0.003f, t * 0.002f, 0.25f, EVEN);
             for (int q = 0; q <= 3; q++) m.ring(0.16f, 4.7f * q / 3f + 0.02f, alpha(BLUE, smooth(rest * 1.3f - 0.3f) * on * (q == 3 ? 0 : 0.22f)));
-            m.turned(SOFT, true, 0, 0.05f, SZ, 0, 1, 0, 22, 0, 0, 0.5f, 0.5f, 0, EVEN);
+            m.turned(SOFT, true, 0, 0.05f, SZ, 0, 1, 0, 16, 0, 0, 0.5f, 0.5f, 0, EVEN);
         }
         for (int i = 0; i < 7; i++) {                                          // the notes: small lamps that ride on the lines
             float v0 = 0.33f + 0.094f * i, born = 1.5f + 13 * v0 * 0.9f, v = Math.min(v0, v0 * smooth((t - born + 5) / 7)) + 0.0008f * t, big = 0.82f * ease((t - born + 3) / 5), out = clamp((t - 36 - 1.1f * i) / 9);
@@ -512,7 +512,7 @@ final class DuskAcolyteMoves {
             m.sprite(SPARK, true, x + SEE[0] * 0.3f, y + bob, z + SEE[2] * 0.3f, 0.45f * big, 0, alpha(PALE, 0.8f * (1 - out) * (1 - 0.6f * rest)));
         }
         eyes(m, t);
-        for (int i = 0, n = m.some(22, 9); i < n; i++) { float f = frac(t * 0.014f + rnd(i, 141)), a = i * 2.4f, r = 0.8f + 3.8f * rnd(i, 142); m.sprite(SPARK, true, cos(a) * r, 0.3f + 4.2f * (1 - f), SZ + sin(a) * r, 0.13f, 0, alpha(i % 3 == 0 ? GOLD : BLUE, smooth((t - 14) / 6) * on * sin(3.1416f * f))); }
+        for (int i = 0, n = m.some(16, 8); i < n; i++) { float f = frac(t * 0.014f + rnd(i, 141)), a = i * 2.4f, r = 0.8f + 3.8f * rnd(i, 142); m.sprite(SPARK, true, cos(a) * r, 0.3f + 4.2f * (1 - f), SZ + sin(a) * r, 0.13f, 0, alpha(i % 3 == 0 ? GOLD : BLUE, smooth((t - 14) / 6) * on * sin(3.1416f * f))); }
     }
 
     /** Two great eyes of light over the spot: half open at first, then they fall shut, and lashes lie on them. They look at you from every side. */

@@ -404,13 +404,13 @@ final class HearthguardMoves {
         float end = smooth((t - 56) / 13), lit = smooth((t - 21.5f) / 3) * (1 - smooth((t - 55) / 7));
         // the circle of the hearth writes itself on the ground from where the shield was set down
         m.sigil(SIGN_HEARTHGUARD, 0, 0.06f, 0.2f, 0, -1, 0, 4.7f, 1.9635f + 0.5f * (1 - smooth(t / 24)), -0.03f, smooth((t - 4) / 16), smooth((t - 57) / 12), alpha(ORANGE, 0.86f - 0.24f * lit), alpha(GOLD, 0.66f - 0.20f * lit));
-        if (t > 7.6f && t < 17) { m.wave(0, 0.1f, 1.0f, 0, 1, 0, 1.7f, (t - 7.6f) / 9.4f, ORANGE); }
+        if (t > 7.6f && t < 17) { m.wave(0, 0.1f, 1.0f, 0, 1, 0, 1.7f, (t - 7.6f) / 6, ORANGE); }
         // the floor in the light of the fire
         if (lit > 0) { m.ring(0, 0.3f, alpha(AMBER, 0.20f * lit)); m.ring(0, 3.6f, alpha(ORANGE, 0.17f * lit)); m.ring(0, 5.6f, alpha(RED, 0)); m.turned(SOFT, true, 0, 0.045f, 0, 0, 1, 0, 22, 0, 0, 0.5f, 0.5f, 0, EVEN); }
         hearth(m, t, lit);
         house(m, t, end);
         if (t > 21.6f) {
-            m.wave(-0.55f, 0.12f, 1.75f, 0, 1, 0, 5.4f, (t - 21.6f) / 12, AMBER);
+            m.wave(-0.55f, 0.12f, 1.75f, 0, 1, 0, 4.6f, (t - 21.6f) / 6.5f, AMBER);
             sparks(m, m.some(18, 8), 3, -0.55f, 0.1f, 1.75f, 2.2f, 1.6f, (t - 21.6f) / 11);
             float f = clamp(1 - (t - 21.6f) / 5); if (f > 0) m.light(-0.55f, 0.3f, 1.75f, 1.3f * f, AMBER, f);
         }
@@ -467,7 +467,7 @@ final class HearthguardMoves {
         }
         if (y > -0.2f) for (int i = 0, n = m.some(9, 5); i < n; i++) {              // smoke over the roof
             float f = frac(t * 0.022f + i / (float) n), on = clamp((t - 20 - 16 * f) / 6) * sin(PI * Math.min(1, 0.12f + f)) * (1 - smooth((t - 55) / 9));
-            puff(m, i, t, 0.5f * sin(f * 5 + 1) * f + 0.9f * f * f, high + 0.1f + 2.3f * f, HZ - 0.5f - 0.3f * f, 0.32f + 0.62f * f, blend(ASH, CREAM, 0.35f), 0.62f * on);
+            puff(m, i, t, 0.5f * sin(f * 5 + 1) * f + 0.9f * f * f, high + 0.1f + 2.3f * f, HZ - 0.5f - 0.3f * f, 0.32f + 0.62f * f, ASH, 0.95f * on);
         }
     }
 
