@@ -495,3 +495,19 @@ The numbers are those of four pages of the old book. They can be worn together, 
 - **Admin:** `/anime_multiverse grimoire crafted <player> give|take <iron|magisteel|adamantite|hihiirokane|all>`. **Self-test:** `magic.crafted_spells`. **Advancements:** `magic/crafted_iron`, `magic/crafted_hihiirokane`.
 - **Cost:** no tick work; one number per player, sent only when it changes; a cast is one buff cast with one effect packet.
 - **Not done:** the effect of the four spells is the old aura, not drawn new; not seen in the game.
+
+## Slice 34: arm scythes of Slash Magic and Body Magic redrawn (previews only, waiting for the owner's yes)
+
+- **Slash**: `previews/slice34_slash_arms.jpg` / `.mp4`. A scythe of mana on each forearm that follows the posed arm (the way the Time Acceleration ribbon does), in first person too. The whole change is ready as
+  `drafts/slash_arms.patch` (`git apply`): `SlashArms`, `TimeArms` (now for both), `FlowDraw`, `FlowSpells`, `SlashCompassMercuryLayer`, the shimmer of SLASH in `armour_policy.json` = the scythes for three
+  seconds after every Slash spell, and `scythe_*` pictures in `FlowShots`. Only the green of the Slash book on a followed body; bosses and relics that borrow the shape keep the old look. Cost: 410 faces for one
+  player, less far away; one small packet a cast, in place of the shimmer sent today. Local tests (66) pass with it; it has not been compiled against Minecraft.
+- **Body**: `previews/slice34_body.jpg`, `drafts/BodyFlow.java.txt` (replaces the lumps). At most 783 / 1,195 / 1,134 faces.
+- `tools/vfx_preview/stubs/.../flow/FlowDraw.java`: the old-look film tool did not compile any more without it.
+
+### Found by the server and client runs of slice 33, fixed
+
+- A book item of a removed magic (in a chest, an item frame, another player's hands) crashed the client: `GrimoireItem.look` read the raw tag. It reads the successor now; `magic.crafted_spells` builds the book of every
+  magic and checks that every picture it asks for is loaded.
+- The exchange at login used a priced `learnSkill`: a player with few magicules lost the old book and got none. It is free now, the old book goes last, and a unique-skill rule that refuses the first magic gives the next free one.
+- `magic.mana_method.access` and `MagicKeysTest` still described the book before the crafted spells.

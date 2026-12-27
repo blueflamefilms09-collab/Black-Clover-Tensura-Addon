@@ -6,65 +6,68 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
 import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
-/** Body Magic: the body itself is the spell. Flesh swells in round lumps, closes wounds, packs itself hard round an arm; Body Compression squeezes mana out of a hole in the palm. What flies is pressure, not fire. */
+/** Body Magic: it turns a body against itself. Cords of muscle and pale tendon seize the target, clench with its heartbeat and leave it cramped and weak. */
 final class BodyFlow implements FlowTrio {
-    private static final int DARK = 0xFF6E2A20, FLESH = 0xFFF0AC84, PINK = 0xFFFFD2B4, RAW = 0xFFC4473A, HOLE = 0xFF120608, MANA = 0xFFFF5A48, WHITE = 0xFFFFFFFF, AIR = 0xFFF2F6FF, STONED = 0xFF4C4640, STONE = 0xFFA39A8E;
+    private static final int DEEP = 0xFF4A0D12, RAW = 0xFFC2362F, LIT = 0xFFF07A62, TENDON = 0xFFB99A80, PALE = 0xFFF6E6D2, STAIN = 0xFF2A0508;
 
-    /** A round lump of flesh, longer along d than across; wet gleam, raw red in the folds below. */
-    private static void lump(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float r, float stretch, int sides) {
-        if (r < 0.015f) return; axes(dx, dy, dz); int n = m.some(sides, 5), rows = Math.max(3, n * 2 / 3); float vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z, l = Math.max(1e-4f, len(vx, vy, vz)); vx /= l; vy /= l; vz /= l;
-        for (int k = 0; k <= rows; k++) for (int i = 0; i <= n; i++) { float a = PI * k / rows, b = TAU * (i % n) / n, c = -cos(a), s = sin(a), u = cos(b) * s, w = sin(b) * s, nx = F[0] * c + F[3] * u + F[6] * w, ny = F[1] * c + F[4] * u + F[7] * w, nz = F[2] * c + F[5] * u + F[8] * w, e = c * r * stretch; float g = Math.max(0, nx * (vx + 0.4f) + ny * (vy + 0.8f) + nz * (vz + 0.4f)) / 1.75f; g *= g; g *= g; g *= g; int col = blend(blend(shade(DARK, FLESH, nx, ny, nz), RAW, clamp(0.35f - 0.7f * ny - 0.4f * (nx * vx + ny * vy + nz * vz))), PINK, clamp(1.1f * g)); m.node(x + F[0] * e + (F[3] * u + F[6] * w) * r, y + F[1] * e + (F[4] * u + F[7] * w) * r, z + F[2] * e + (F[5] * u + F[8] * w) * r, 0.4f, 0.4f, col | 0xFF000000); }
-        m.net(MOON, false, n + 1);
+    /** 0..1..0 twice in a row, like a heart: lub, dub. */
+    private static float heart(float t) { float b = t % 20; return Math.max(clamp(1 - Math.abs(b - 3) / 2.5f), 0.7f * clamp(1 - Math.abs(b - 8) / 2.5f)); }
+
+    /** The first n points as one cord: a red bundle that swells between pale ends, or a thin tendon. {@code run} = where a swelling travels, 0..1. */
+    private static void cord(MagicMesh m, int n, float half, boolean tendon, float run, float hard) {
+        if (n < 3 || half < 0.004f) return;
+        for (int i = 0; i < n; i++) { float f = i / (n - 1f), end = clamp(Math.min(f, 1 - f) * 5); W[i] = half * (tendon ? 0.45f : 0.55f + 0.45f * sin(f * 11 + 1)) * (0.15f + 0.85f * end) * (1 + 0.7f * clamp(1 - Math.abs(f - run) * 6)); }
+        if (tendon) stem(m, n, 5, TENDON, PALE, PALE, 0, 0);
+        else stem(m, n, 6, blend(DEEP, STAIN, hard * 0.6f), blend(LIT, RAW, 0.25f + hard * 0.5f), LIT, 0, 0);
     }
 
-    /** Lumps packed round a line from a to b; a swelling runs along it at {@code wave}. */
-    private static void packed(MagicMesh m, float ax, float ay, float az, float bx, float by, float bz, float half, int many, float wave, float t, float grow) {
-        axes(bx - ax, by - ay, bz - az); float d0 = F[0], d1 = F[1], d2 = F[2], u0 = F[3], u1 = F[4], u2 = F[5], w0 = F[6], w1 = F[7], w2 = F[8];
-        for (int i = 0, n = m.some(many, many / 2); i < n; i++) { float f = (i + 0.5f) / n, a = i * 2.39996f, big = half * (0.75f + 0.45f * f) * (1 + 0.55f * clamp(1 - Math.abs(f - wave) * 4)) * clamp(grow * 2.5f - f), c = cos(a) * big * 0.62f, d = sin(a) * big * 0.62f; lump(m, mix(ax, bx, f) + u0 * c + w0 * d, mix(ay, by, f) + u1 * c + w1 * d, mix(az, bz, f) + u2 * c + w2 * d, d0 + 0.5f * (u0 * d - w0 * c) / half, d1 + 0.5f * (u1 * d - w1 * c) / half, d2 + 0.5f * (u2 * d - w2 * c) / half, big * (0.50f + 0.12f * rnd(i, 1)) * (1 + 0.04f * sin(t * 0.8f + i)), 1.35f, 9); }
-    }
-
-    /** A bowl of pressed air that rushes along x: seen only by its rim. */
-    private static void shock(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, float wide, int tint, float left) {
-        if (r < 0.03f || left < 0.03f) return; axes(nx, ny, nz); float a0 = F[3], a1 = F[4], a2 = F[5], b0 = F[6], b1 = F[7], b2 = F[8]; nx = F[0]; ny = F[1]; nz = F[2]; int n = m.some(32, 14);
-        for (int k = 0; k < 4; k++) for (int i = 0; i <= n; i++) { float a = TAU * (i % n) / n, q = r * (k == 0 ? 0.45f : k == 1 ? 0.80f : k == 2 ? 1 : 1.05f) , o = wide * (k == 0 ? 0.55f : k == 1 ? 0.35f : k == 2 ? 0 : -0.5f), c = cos(a) * q, d = sin(a) * q; m.node(x + a0 * c + b0 * d + nx * o, y + a1 * c + b1 * d + ny * o, z + a2 * c + b2 * d + nz * o, 0.5f, 0.5f, alpha(blend(tint, WHITE, k == 2 ? 0.7f : 0.2f), left * (k == 0 ? 0.05f : k == 1 ? 0.28f : k == 2 ? 0.95f : 0))); } m.net(SOFT, false, n + 1);
-    }
-
-    /** Body Compression: the flesh of the arm swells and is squeezed forward, wave after wave, to the palm; a dark hole opens there like the mouth of a gun and spits out one hard round of mana inside a bowl of pressed air. */
+    /** Three cords leave the hand twisted into one, whip round the target from the legs to the shoulders and pull tight, beat by beat. */
     @Override public void cast(MagicMesh m, float t, float dur, float L, float p, int kind) {
-        float arrive = 0.42f * dur, load = clamp(t / (0.16f * dur)), go = clamp((t - 0.16f * dur) / (0.26f * dur)), h = clamp((t - arrive) / (dur - arrive)), grow = ease(load * 1.4f) * (1 - smooth((h - 0.18f) / 0.40f)), kick = go > 0 ? clamp(1 - go * 2) : 0, x0 = 0.55f * p - 0.22f * p * kick;
-        if (grow > 0.03f) {
-            packed(m, x0 - 1.20f * p, -0.10f * p, 0, x0 - 0.10f * p, 0, 0, 0.27f * p, 16, go > 0 ? 1.2f - go : load * 1.1f, t, grow);
-            for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + 0.3f; lump(m, x0 + 0.05f * p, cos(a) * 0.25f * p * grow, sin(a) * 0.25f * p * grow, 0.7f, cos(a) * 0.5f, sin(a) * 0.5f, 0.105f * p * grow, 1.25f, 8); }
-            int n = m.some(14, 8); for (int k = 0; k < 3; k++) for (int i = 0; i <= n; i++) { float a = TAU * (i % n) / n, q = p * grow * (k == 0 ? 0.21f : k == 1 ? 0.15f : 0.02f) * (1 + 0.35f * kick); m.node(x0 + p * (k == 0 ? 0.13f : k == 1 ? 0.19f : 0.08f), cos(a) * q, sin(a) * q, 0.4f, 0.4f, k == 0 ? RAW : HOLE); } m.net(MOON, false, n + 1); m.light(x0 + 0.1f * p, 0, 0, 0.35f * p, MANA, (go > 0 ? kick : load) * 0.9f);
+        float arrive = 0.34f * dur, head = clamp(t / arrive), hit = clamp((t - arrive * 0.9f) / (0.20f * dur)), let = smooth((t - 0.50f * dur) / (0.16f * dur)), end = smooth((t - 0.86f * dur) / (0.14f * dur)), beat = heart(t * 1.6f);
+        int far = m.some(18, 9), round = m.some(26, 13);
+        for (int k = 0; k < 3; k++) {
+            boolean tendon = k == 2; float a0 = k * TAU / 3, from = L * let, to = L * ease(head) - 0.30f * p;
+            if (to > from + 0.1f) {
+                for (int i = 0; i < far; i++) { float f = i / (far - 1f), x = mix(from, to, f), a = a0 + x * 1.9f - t * 0.25f, r = p * 0.13f * (0.4f + sin(PI * clamp(f * 1.1f))); X[i] = x; Y[i] = cos(a) * r; Z[i] = sin(a) * r; }
+                cord(m, far, 0.085f * p, tendon, (t * 0.09f + k * 0.3f) % 1.3f, 0);
+            }
+            if (hit > 0 && end < 1) {
+                float r = p * (0.80f - 0.20f * smooth(hit) - 0.05f * beat) , up = 1.35f * smooth(hit);
+                for (int i = 0; i < round; i++) { float f = i / (round - 1f), a = PI + a0 + f * hit * TAU * 1.6f * (k == 1 ? -1 : 1), y = -0.75f + up * f + 0.10f * sin(f * 9 + k); X[i] = L + cos(a) * r * (1 + 0.5f * end); Y[i] = y - 0.5f * end; Z[i] = sin(a) * r * (1 + 0.5f * end); }
+                cord(m, round, 0.095f * p * (1 - end) * (1 + 0.25f * beat), tendon, (t * 0.07f + k * 0.4f) % 1.3f, hit * 0.8f);
+            }
         }
-        if (go > 0 && h <= 0) { float x = mix(x0, L, go * (0.6f + 0.4f * go)), r = 0.15f * p; m.orb(MOON, false, x, 0, 0, r, t, HOLE, EVEN, 12); m.orb(SOFT, true, x, 0, 0, r * 1.5f, t, MANA, RIM, 14); m.halo(x, 0, 0, r, 0.5f * p, alpha(MANA, 0.8f)); m.point(Math.max(x0, x - 2.6f * p), 0, 0, 0.02f, alpha(MANA, 0)); m.point(x, 0, 0, r, alpha(MANA, 0.9f)); m.ribbon(SOFT, true, 1, 0); shock(m, x - 0.05f * p, 0, 0, 1, 0, 0, 0.42f * p, 0.6f * p, AIR, 0.8f); }
-        if (go > 0) for (int i = 0; i < 3; i++) { float at = x0 + (L - x0) * 0.30f * i, e = clamp((t - (0.16f + 0.08f * i) * dur) / (0.30f * dur)); if (e > 0 && e < 1) shock(m, at + 0.15f * p, 0, 0, 1, 0, 0, p * (0.25f + 0.55f * ease(e)), 0.15f * p, AIR, (1 - e) * 0.8f); }
-        if (h > 0) { m.light(L, 0, 0, 0.8f * p, MANA, clamp(1 - h * 5)); for (int i = 0; i < 3; i++) { float e = clamp(h * 2.4f - 0.30f * i); if (e > 0 && e < 1) shock(m, L + p * (0.15f + 0.5f * e) * i, 0, 0, 1, 0, 0, p * (0.25f + (1.35f - 0.3f * i) * ease(e)), 0.5f * p, AIR, 1 - e); } for (int i = 0, n = m.some(14, 6); i < n; i++) { float a = i * 2.4f, q = p * (0.2f + 1.3f * ease(h * 1.6f) * (0.5f + 0.5f * rnd(i, 1))), k = 0.5f * p * (1 - smooth(h * 1.6f)) * (0.5f + rnd(i, 2)); m.streak(SOFT, false, L + 0.3f * p * h, cos(a) * q, sin(a) * q, 0.3f * k, cos(a) * k, sin(a) * k, 0.03f * p, alpha(WHITE, 0), alpha(WHITE, 0.9f)); } }
+        if (hit > 0 && hit < 1) { ripple(m, L, 0, 0, 1, 0.1f, 0, 1.3f * p, hit, LIT); sparks(m, L, 0, 0, 0.9f * p, hit, 9, 3, PALE, RAW); }
     }
 
-    /** The stamp of a body as heavy as a mountain: the ground breaks into slabs that tilt up in rings and fall back at every heartbeat, bowls of pressed air roll outwards over them. */
+    /** Cords grow out of the ground from the middle, creep to the edge and stand up there as hooks that grab at legs; a heartbeat runs outward through them. */
     @Override public void zone(MagicMesh m, float t, float dur, float r) {
-        float over = clamp((t - dur + 10) / 10), left = 1 - smooth(over), s = 0.42f + 0.15f * r, beat = t % 22, g = ease(t / 4) * left;
-        for (int ring = 0; ring < 3; ring++) { int n = m.some(8 + 5 * ring, 5 + 2 * ring); float q = r * (0.36f + 0.29f * ring), up = clamp(1 - Math.abs(beat - 2 - 3 * ring) / 4f), rest = 0.35f + 0.15f * ring; for (int i = 0; i < n; i++) { float a = (i + 0.5f * (ring % 2)) * TAU / n + 0.12f * (rnd(i, ring) - 0.5f), c = cos(a), d = sin(a), tilt = (rest + 0.55f * up) * (0.7f + 0.6f * rnd(i, ring + 3)), hs = PI * q / n * (0.72f + 0.18f * rnd(i, ring + 6)), hr = 0.115f * r, ct = cos(tilt), st = sin(tilt), y = g * (hr * st * 0.75f + 0.28f * s * up) - 0.02f - 0.4f * s * (1 - g); box(m, c * q, y, d * q, -d * hs, 0, c * hs, c * hr * ct, hr * st, d * hr * ct, -c * st * 0.10f * s, ct * 0.10f * s, -d * st * 0.10f * s, STONED, STONE, 1); } }
-        for (int i = 0; i < 2; i++) { float e = clamp((beat - 1 - 3 * i) / 13f); if (e > 0 && e < 1) shock(m, 0, 0.18f * s, 0, 0, 1, 0, r * (0.15f + 0.95f * ease(e)), 0.55f * s, AIR, (1 - e) * 0.9f * left); }
-        for (int i = 0, n = m.some(16, 6); i < n; i++) { float f = clamp((beat - 2 - 4 * rnd(i, 1)) / 12f), a = i * 2.4f, q = r * (0.25f + 0.7f * rnd(i, 2)); if (f > 0 && f < 1) rock(m, cos(a) * q, 3.4f * s * f * (1 - f) * (0.6f + rnd(i, 3)), sin(a) * q, s * 0.10f * (0.6f + rnd(i, 4)) * left, i + t * 0.2f, STONED, STONE); }
-        for (int k = 0, n = m.some(7, 4); k < n; k++) { int c = 7; float a0 = k * TAU / n + 0.4f, pulse = clamp(1 - Math.abs(beat - 3) / 4f); for (int i = 0; i < c; i++) { float f = i / (c - 1f), a = a0 + 0.35f * sin(f * 5 + k), q = r * 0.95f * f; X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = 0.05f * s; W[i] = s * (0.10f + 0.05f * pulse) * (1.1f - f) * g; } stem(m, c, 5, DARK, blend(RAW, FLESH, 0.5f + 0.5f * pulse), PINK, 0, 0); }
-    }
-
-    /** Flesh wells up round the body in round lumps, more and more, till nothing of the wound is left; it beats twice, then sinks smoothly back in. */
-    @Override public void burst(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), back = smooth((e - 0.62f) / 0.33f), beat = clamp(1 - Math.abs(e - 0.34f) * 14) + 0.7f * clamp(1 - Math.abs(e - 0.48f) * 14);
-        for (int i = 0, n = m.some(38, 18); i < n; i++) {
-            float x = way(i, n, 0), y = way(i, n, 1), z = way(i, n, 2), born = ease((e - 0.20f * rnd(i, 1)) * 7), g = born * clamp(1.6f * (1 - back) - 0.6f * rnd(i, 2)), swell = 1 + 0.16f * beat + 0.05f * sin(t * 0.9f + i * 1.7f), q = p * mix(0.62f, 1, born) * (1 - 0.5f * back) * swell, a = i * 1.9f;
-            lump(m, x * q * 0.66f, y * q * 1.02f, z * q * 0.66f, cos(a) - x * 0.5f, 0.6f * sin(a * 1.3f), sin(a) - z * 0.5f, p * 0.215f * g * (0.75f + 0.5f * rnd(i, 3)), 1.45f, 9);
+        float in = ease(t / 9), left = 1 - smooth((t - dur + 8) / 8), s = 0.42f + 0.15f * r, beat = heart(t); if (left <= 0) return;
+        m.sign(SOFT, false, 0, 0.03f, 0, 0, 1, 0, r * 1.2f, 0, alpha(STAIN, 0.60f * in * left));
+        int arms = m.some(11, 6), n = m.some(19, 10);
+        for (int k = 0; k < arms; k++) {
+            float a = k * TAU / arms + 0.2f * rnd(k, 1), len = r * in * (0.80f + 0.22f * rnd(k, 2)), bend = (rnd(k, 3) - 0.5f) * 0.9f, hook = s * (0.95f + 0.4f * rnd(k, 5)) * left * smooth((t - 6) / 7), curl = 0.10f * sin(t * 0.16f + k * 2);
+            for (int i = 0; i < n; i++) {
+                float f = i / (n - 1f), g = clamp(f / 0.55f), h = clamp((f - 0.50f) / 0.50f), q = len * g + s * 0.22f * sin(PI * h) - s * 0.45f * h * h, b = a + bend * g * g + 0.10f * sin(g * 7 + k) + curl * h;
+                X[i] = cos(b) * q; Z[i] = sin(b) * q; Y[i] = 0.06f + 0.07f * s * sin(PI * g) + hook * sin(h * h * 2.1f);
+            }
+            cord(m, n, 0.105f * s * (0.35f + 0.65f * left), k % 3 == 2, (t % 20) / 14f, 0.2f);
         }
-        for (int i = 0; i < 2; i++) { float o = clamp((e - (i == 0 ? 0.32f : 0.46f)) * 4); if (o > 0 && o < 1) shock(m, 0, 0, 0, 0, 1, 0, p * (0.9f + 1.5f * ease(o)), 0.35f * p, AIR, 0.8f * (1 - o)); }
-        for (int i = 0, n = m.some(10, 4); i < n; i++) { float f = clamp(e * 1.4f - 0.4f * rnd(i, 4)), a = i * 2.4f, q = p * (0.8f + 0.3f * rnd(i, 5)); if (f > 0 && f < 1) m.sprite(CLOUD, false, cos(a) * q, p * (-0.6f + 1.9f * f), sin(a) * q, p * 0.30f * smooth(f * 4), a, alpha(AIR, 0.45f * (1 - f))); }
+        float b = clamp((t % 20 - 2) / 12f); if (b > 0 && b < 1) ripple(m, 0, 0.10f, 0, 0, 1, 0, r * 1.05f, b, alpha(LIT, left));
     }
 
-    /** Worn: plates of packed flesh sit on arms, chest and thighs and tighten with the heart. */
-    @Override public void armour(MagicMesh m, float t, float dur, float p) {
-        float over = clamp((t - dur + 10) / 10), g = ease(t / 7) * (1 - smooth(over)), s = Math.min(1.12f, 0.8f + 0.22f * p), beat = t % 24, pulse = Math.max(0, 1 - beat / 6) + 0.6f * Math.max(0, 1 - Math.abs(beat - 8) / 4);
-        for (int row = 0; row < 4; row++) for (int i = 0, n = m.some(9, 6); i < n; i++) { float a = (i + 0.5f * (row % 2)) * TAU / n, q = s * (row == 3 ? 0.46f : 0.42f) * (1 + 0.05f * pulse); lump(m, cos(a) * q, s * (-0.42f + 0.27f * row), sin(a) * q, -sin(a), 0.35f * (i % 2 == 0 ? 1 : -1), cos(a), 0.125f * s * g * (1 + 0.10f * pulse), 1.4f, 8); }
+    /** Bands of muscle close round a body from the legs to the neck, clench twice, then tear and drop as short fibres. */
+    @Override public void burst(MagicMesh m, float t, float dur, float p) {
+        float e = clamp(t / dur), shut = ease(e / 0.22f), tear = clamp((e - 0.66f) / 0.34f), beat = Math.max(clamp(1 - Math.abs(e - 0.34f) * 14), 0.8f * clamp(1 - Math.abs(e - 0.50f) * 14)); int n = m.some(15, 9);
+        for (int k = 0; k < 7; k++) {
+            float at = clamp(shut * 1.6f - 0.6f * k / 6f); if (at <= 0) continue; float y0 = p * (-0.66f + 0.20f * k), a0 = k * 2.4f + t * 0.03f, r = p * (0.95f - 0.47f * at - 0.07f * beat), tilt = (k % 2 == 0 ? 1 : -1) * (0.75f + 0.35f * rnd(k, 1));
+            for (int half = 0; half < (tear > 0 ? 2 : 1); half++) {
+                float span = TAU * 0.96f * at * (tear > 0 ? 0.46f * (1 - 0.5f * tear) : 1), start = a0 + half * PI, out = 1 + 1.1f * ease(tear), drop = 1.5f * p * tear * tear;
+                for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = start + span * f; X[i] = cos(a) * r * out; Z[i] = sin(a) * r * out; Y[i] = y0 + tilt * p * 0.34f * cos(a - k * 0.9f) - drop + 0.3f * p * tear * (1 - tear) * 2; }
+                cord(m, n, p * (k % 3 == 1 ? 0.06f : 0.088f) * (1 + 0.35f * beat) * (1 - smooth((tear - 0.35f) / 0.65f)), k % 3 == 1, (e * 3 + k * 0.2f) % 1.3f, at * 0.6f);
+            }
+        }
+        for (int i = 0; i < 2; i++) { float b = clamp((e - 0.32f - 0.16f * i) / 0.22f); if (b > 0 && b < 1) ripple(m, 0, 0, 0, 0, 1, 0, 1.7f * p, b, LIT); }
+        if (tear > 0) sparks(m, 0, 0, 0, 1.6f * p, tear, 14, 5, PALE, RAW);
     }
 }

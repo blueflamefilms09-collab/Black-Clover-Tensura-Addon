@@ -64,21 +64,16 @@ public final class RetiredMagic {
         Skills skills = SkillAPI.getSkillsFrom(p);
         int n = 0;
         for (var e : REMOVED.entrySet()) {
-            MagicType was = MagicType.valueOf(e.getKey()), now = MagicType.byName(e.getKey());
+            MagicType was = MagicType.valueOf(e.getKey()), now = null;
             var old = skills.getSkill(e.getValue().getId());
             if (old.isEmpty()) old = skills.getSkill(com.newuniverse.nusmp.skill.NUSkills.grimoireSkill(was).getRegistryName());
-            GrimoireBook book = com.newuniverse.nusmp.skill.NUSkills.bookFor(now);
-            if (old.isEmpty() || book == null) continue;
+            if (old.isEmpty()) continue;
             var from = old.get();
+            List<MagicType> next = new ArrayList<>(List.of(MagicType.byName(e.getKey())));
+            next.addAll(com.newuniverse.nusmp.wizard.MagicFlavors.pool());                 // only when a server's unique-skill rule refuses the first one
+            for (MagicType m : next) if (takeOver(skills, from, m)) { now = m; break; }
+            if (now == null) continue;                                                          // the old book stays, the next login tries again
             skills.forgetSkill(from.getSkillId());
-            if (skills.getSkill(book.getRegistryName()).isEmpty()) {
-                var to = book.createDefaultInstance();
-                to.getOrCreateTag().merge(from.getOrCreateTag().copy());
-                to.getOrCreateTag().putString("Magic", now.name());
-                to.getOrCreateTag().remove("Canon");                                // a character bound to the old book
-                to.setMastery(from.getMastery());
-                skills.learnSkill(to, (net.minecraft.network.chat.MutableComponent) null);
-            }
             if (was == MagicType.REINFORCEMENT) com.newuniverse.nusmp.book.CraftedSpells.set(p, null, true);
             p.getInventory().placeItemBackInInventory(com.newuniverse.nusmp.rebirth.RebirthItems.SIGIL_OF_AFFINITY.get().getDefaultInstance());
             p.sendSystemMessage(Component.translatable("anime_multiverse.merge.removed", was.displayName, now.displayName).withStyle(net.minecraft.ChatFormatting.GOLD));
@@ -93,6 +88,19 @@ public final class RetiredMagic {
             i.markDirty();
         }
         return n;
+    }
+
+    /** True when the player holds the book of {@code now} afterwards, with everything the old one had. */
+    private static boolean takeOver(Skills skills, io.github.manasmods.manascore.skill.api.ManasSkillInstance from, MagicType now) {
+        GrimoireBook book = com.newuniverse.nusmp.skill.NUSkills.bookFor(now);
+        if (book == null) return false;
+        if (skills.getSkill(book.getRegistryName()).isPresent()) return true;
+        var to = book.createDefaultInstance();
+        to.getOrCreateTag().merge(from.getOrCreateTag().copy());
+        to.getOrCreateTag().putString("Magic", now.name());
+        to.getOrCreateTag().remove("Canon");                                                    // a character bound to the old book
+        to.setMastery(from.getMastery());
+        return skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(to), (MutableComponent) null);      // free: Tensura refuses a player with too few magicules
     }
 
     /** A player who still holds one of the retired skills (saved by an older version) has it forgotten. Never throws. */

@@ -40,6 +40,13 @@ public final class GrimoireRevampSelfTests {
             for (int k = 0; k < metals.length; k++) if (!pages.get(pages.size() - metals.length + k).id().equals(metals[k].pageId())) return SelfTests.Result.fail(magic + ": the crafted spells are not its last pages");
             books++;
         }
+        var pictures = new java.util.HashSet<>(GrimoireBookPlan.textures());                                       // a book item of a removed magic, left in a chest, must still find every picture (a missing one crashes the client)
+        pictures.addAll(GrimoireRevampPlan.textures());
+        for (var magic : com.newuniverse.nusmp.blackclover.MagicType.values()) {
+            var key = com.newuniverse.nusmp.blackclover.GrimoireItem.look(com.newuniverse.nusmp.blackclover.GrimoireItem.createUnbound(com.newuniverse.nusmp.blackclover.GrimoireCover.FOUR_LEAF, magic, null)).key(false);
+            for (var plan : java.util.List.of(GrimoireBookPlan.build(key), GrimoireRevampPlan.build(key)))
+                for (var q : plan) if (!pictures.contains(q.texture())) return SelfTests.Result.fail("the book of " + magic + " asks for a picture that is not loaded: " + q.texture());
+        }
         for (int k = 0; k < metals.length; k++) {
             var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", metals[k].itemId());
             var recipe = server.getRecipeManager().byKey(id);
@@ -63,7 +70,7 @@ public final class GrimoireRevampSelfTests {
         var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
         var old = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "book_reinforcement"));
         if (old == null) return SelfTests.Result.fail("the old id book_reinforcement is not registered: saved worlds would lose the book");
-        skills.learnSkill(old.createDefaultInstance(), (net.minecraft.network.chat.MutableComponent) null);
+        skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(old), (net.minecraft.network.chat.MutableComponent) null);
         int swapped = com.newuniverse.nusmp.core.magic.profile.RetiredMagic.swapRemoved(p);
         var next = com.newuniverse.nusmp.skill.NUSkills.bookFor(com.newuniverse.nusmp.blackclover.MagicType.byName("REINFORCEMENT"));
         boolean ok = swapped == 1 && skills.getSkill(next.getRegistryName()).isPresent() && skills.getSkill(old.getRegistryName()).isEmpty() && com.newuniverse.nusmp.book.CraftedSpells.count(p) == 4;

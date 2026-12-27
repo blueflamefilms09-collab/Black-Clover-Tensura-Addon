@@ -746,7 +746,7 @@ public final class ManaMethodSelfTests {
         GrimoireBook book = NUSkills.BOOK_FIRE.get();
         int fire = modeOf(book, ManaMethodPages.FIRE_ID), state = modeOf(book, ManaMethodPages.STATE_ID);
         if (fire < 0 || state < 0) return Result.fail("the Flame Rune page or the Rune State page is missing from the book");
-        if (state != book.pages().size() - 1) return Result.fail("the Rune State page is not the last page of the book");
+        if (state != book.pages().size() - 1 - com.newuniverse.nusmp.book.CraftedSpells.tailCount(book.pages())) return Result.fail("the Rune State page is not the last page before the crafted spells");
         RuneAccess.Mode mode = ManaMethodConfig.accessMode();
         RuneState.clearAll();
         RuneState.write(p, RuneAccess.Stamps.NONE);
