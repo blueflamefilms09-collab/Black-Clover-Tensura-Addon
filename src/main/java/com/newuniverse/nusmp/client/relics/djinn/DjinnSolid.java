@@ -17,7 +17,9 @@ import org.joml.Vector3f;
  * allocated. Render thread only.
  */
 final class DjinnSolid {
-    private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
+    /** All of it is drawn with one picture (tools/relics/djinn_magic_atlas.py), so blocks, circles, clouds and strokes share one buffer; PLAIN is the middle of its white square. */
+    private static final ResourceLocation ATLAS = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/djinn/magic.png");
+    private static final float PLAIN_U = 0.5625f, PLAIN_V = 0.9375f;
     private static final int[][] FACES = {{0, 1, 2, 3}, {5, 4, 7, 6}, {4, 0, 3, 7}, {1, 5, 6, 2}, {4, 5, 1, 0}, {3, 2, 6, 7}};
     private static final DjinnSolid ONE = new DjinnSolid();
 
@@ -42,7 +44,7 @@ final class DjinnSolid {
         ONE.scale = ONE.pose.pose().transformDirection(1f, 0f, 0f, ONE.d).length();
         ONE.detail = PerfSettings.vfxQuality().detail;
         ONE.rows = 0;
-        ONE.out = buffers.getBuffer(light ? SafeAdditive.additive(WHITE) : RenderType.entityTranslucent(WHITE));
+        ONE.out = buffers.getBuffer(light ? SafeAdditive.additive(ATLAS) : RenderType.entityTranslucent(ATLAS));
         return ONE;
     }
 
@@ -159,12 +161,14 @@ final class DjinnSolid {
     }
 
     /** One corner in the pose's own space, full bright; the normal points up, so the game's own shading leaves the colour alone. */
-    private void put(float x, float y, float z, float r, float g, float b, float a) {
+    private void put(float x, float y, float z, float r, float g, float b, float a) { put(x, y, z, r, g, b, a, PLAIN_U, PLAIN_V); }
+
+    private void put(float x, float y, float z, float r, float g, float b, float a, float tu, float tv) {
         if (clear > 0f) {
             float k = seen(x, y, z);
             if (light) { r *= k; g *= k; b *= k; } else a *= k;
         }
-        out.addVertex(x, y, z).setColor((int) r, (int) g, (int) b, (int) a).setUv(0.5f, 0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(0f, 1f, 0f);
+        out.addVertex(x, y, z).setColor((int) r, (int) g, (int) b, (int) a).setUv(tu, tv).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(0f, 1f, 0f);
     }
 
     /** How much of a corner at x, y, z (camera space) is left so near the eyes. */
@@ -178,7 +182,7 @@ final class DjinnSolid {
     private final Vector3f c0 = new Vector3f(), w = new Vector3f(), t = new Vector3f(), side = new Vector3f(), up = new Vector3f();
 
     /** The next row starts a new surface. */
-    void cut() { rows = 0; at = 0; }
+    void cut() { rows = 0; at = 0; laid = false; }
 
     /**
      * The next slice of a round stream, joined to the slice before it: {@code dir} is the way it runs, {@code flow} moves the light and dark bands along it. Every corner is shaded by the view: deep blue
@@ -309,15 +313,115 @@ final class DjinnSolid {
         endRow();
     }
 
-    /** A ring of blocks lying flat at height y round (x, z). */
-    void hoop(int rgb, float alpha, float x, float y, float z, float r, float w, int sides) {
-        if (light || alpha <= 0.02f) return;
-        sides = Math.min(48, count(sides));
-        float half = r * (float) Math.tan(Math.PI / sides) * 0.9f, h = Math.min(w * 0.3f, half);
-        for (int i = 0; i < sides; i++) {
-            float th = i * 6.2832f / sides;
-            block(rgb, alpha, bm.translation(x + DjinnAct.cos(th) * r, y, z + DjinnAct.sin(th) * r).rotateY(-th), w * 0.5f, h, half);
+    // ================================================================ drawn: clouds, strokes and circles out of the picture
+    /** Cells: 0 to 3 billows of cloud, TONGUE a flame, SLASH a crescent whose sharp edge is up, SPRAY and the one after it foam and drops. */
+    static final int TONGUE = 4, SLASH = 5, SPRAY = 6;
+    private final Vector3f s0 = new Vector3f(), s1 = new Vector3f(), t0 = new Vector3f(), t1 = new Vector3f();
+    private boolean laid;
+    private float laidU, laidA;
+    private int laidRgb;
+
+    private void put(Vector3f p, int rgb, float k, float tu, float tv) {
+        k = Math.max(0f, Math.min(1f, k));
+        float m = light ? k : 1f;
+        put(p.x, p.y, p.z, (rgb >> 16 & 255) * m, (rgb >> 8 & 255) * m, (rgb & 255) * m, light ? 255f : 255f * k, tu, tv);
+    }
+
+    /** A billow that always faces the camera, r to each side, leaning by {@code turn} radians (they are lit from above, so lean little). One quad. */
+    void puff(int cell, boolean glow, int rgb, float alpha, float x, float y, float z, float r, float turn) { puff(cell, glow, rgb, alpha, x, y, z, r, r, turn); }
+
+    private void puff(int cell, boolean glow, int rgb, float alpha, float x, float y, float z, float r, float high, float turn) {
+        if (skip(glow, alpha) || Math.abs(r) <= 0.05f) return;
+        pose.pose().transformPosition(x, y, z, c0);
+        n.set(c0).negate().normalize();
+        u.set(0f, 1f, 0f);
+        if (Math.abs(n.y) > 0.95f) u.set(1f, 0f, 0f);
+        u.cross(n).normalize();
+        n.cross(u, v);
+        float cs = DjinnAct.cos(turn) * scale, sn = DjinnAct.sin(turn) * scale;
+        t0.set(u).mul(cs).fma(sn, v).mul(r);
+        t1.set(v).mul(cs).fma(-sn, u).mul(high);
+        cell(cell, rgb, alpha);
+    }
+
+    /** A drawn flame that stands at x, y, z: gold at its foot and red at its tips, a bright heart and its light on top. One quad solid, two of light: solid ones in one another would cut each other. */
+    void tongue(float x, float y, float z, float r, float high, float flick, float alpha) {
+        for (int k = 0; k < 3; k++) {
+            float h = high * (k == 0 ? 1f : k == 1 ? 0.62f : 1.1f) * (1f + 0.12f * DjinnAct.sin(flick * 1.3f + k)), w = r * (k == 0 ? 1f : k == 1 ? 0.7f : 1.2f) * (((int) (flick * 0.5f) + k & 1) == 0 ? 1f : -1f);
+            foot = k == 0 ? 0xFFD24A : k == 1 ? 0xFFE9A0 : ORANGE;
+            puff(TONGUE, k > 0, k == 0 ? RED : k == 1 ? ORANGE : RED, alpha * (k == 0 ? 0.96f : k == 1 ? 0.75f : 0.4f), x, y - h * 0.5f, z, w, h * 0.5f, 0.1f * DjinnAct.sin(flick + k * 1.7f));
         }
+        foot = -1;
+    }
+
+    /** A cell laid out in the space of {@code m}: hx to each side along x, hy along z, its top towards -z. One quad. */
+    void flat(int cell, boolean glow, int rgb, float alpha, Matrix4f m, float hx, float hy) {
+        if (skip(glow, alpha)) return;
+        pose.pose().mul(m, tm);
+        tm.getTranslation(c0);
+        tm.transformDirection(hx, 0f, 0f, t0);
+        tm.transformDirection(0f, 0f, -hy, t1);
+        cell(cell, rgb, alpha);
+    }
+
+    private int foot = -1;                                                     // the colour of a cell's lower edge, -1: the same as above
+
+    private void cell(int cell, int rgb, float alpha) {
+        int low = foot < 0 ? rgb : foot;
+        float u0, v0, size = 0.25f;
+        if (cell >= STAR) { u0 = (cell - STAR) * 0.5f; v0 = 0f; size = 0.5f; }
+        else if (cell >= SPRAY) { u0 = 0.625f + (cell - SPRAY) * 0.125f; v0 = 0.875f; size = 0.125f; }
+        else { u0 = (cell & 3) * 0.25f; v0 = cell < 4 ? 0.5f : 0.75f; }
+        put(s0.set(c0).sub(t0).add(t1), rgb, alpha, u0, v0);
+        put(s0.set(c0).add(t0).add(t1), rgb, alpha, u0 + size, v0);
+        put(s0.set(c0).add(t0).sub(t1), low, alpha, u0 + size, v0 + size);
+        put(s0.set(c0).sub(t0).sub(t1), low, alpha, u0, v0 + size);
+    }
+
+    /** The next slice of a painted ribbon; (ax, ay, az) reaches from its middle to an edge, {@code along} 0 to 1 is how far down the stroke it is. {@code soft}: one plain soft line instead of brush strokes. */
+    void stroke(boolean soft, float x, float y, float z, float ax, float ay, float az, int rgb, float alpha, float along) {
+        pose.pose().transformPosition(x - ax, y - ay, z - az, t0);
+        pose.pose().transformPosition(x + ax, y + ay, z + az, t1);
+        float v0 = soft ? 0.8135f : 0.7505f, v1 = v0 + 0.0615f, q = 0.5005f + 0.499f * along;
+        if (laid && Math.max(alpha, laidA) > 0.02f) {
+            put(s0, laidRgb, laidA, laidU, v0); put(t0, rgb, alpha, q, v0); put(t1, rgb, alpha, q, v1); put(s1, laidRgb, laidA, laidU, v1);
+        }
+        s0.set(t0); s1.set(t1);
+        laid = true; laidU = q; laidA = alpha; laidRgb = rgb;
+    }
+
+    /** One stretch of lightning from a to b, w thick: white hot, in a wide glow. One quad solid, two of light. */
+    void ray(int core, int glow, float alpha, Vector3f a, Vector3f b, float w) {
+        if (alpha <= 0.02f) return;
+        pose.pose().transformPosition(a, u);
+        pose.pose().transformPosition(b, v);
+        d.set(v).sub(u);
+        float len = d.length();
+        if (len < 1e-4f) return;
+        d.div(len);
+        n.set(u).add(v).mul(-0.5f).normalize();
+        d.cross(n, e);
+        if (e.lengthSquared() < 1e-4f) return;
+        e.normalize();
+        u.fma(-w * scale * 0.4f, d); v.fma(w * scale * 0.4f, d);              // a little overlap closes the bends
+        for (int layer = light ? 1 : 0; layer < (light ? 3 : 1); layer++) {
+            float wide = w * scale * (layer == 0 ? 1.5f : layer == 1 ? 2.2f : 7f), k = alpha * (layer == 2 ? 0.45f : 1f);
+            int rgb = layer == 2 ? glow : core;
+            put(s0.set(u).fma(-wide, e), rgb, k, 0.6f, 0.8135f); put(s0.set(v).fma(-wide, e), rgb, k, 0.9f, 0.8135f);
+            put(s0.set(v).fma(wide, e), rgb, k, 0.9f, 0.875f); put(s0.set(u).fma(wide, e), rgb, k, 0.6f, 0.875f);
+        }
+    }
+
+    /** A soft ring lying flat at height y round (x, z), w wide. */
+    void hoop(int rgb, float alpha, float x, float y, float z, float r, float w, int sides) {
+        if (alpha <= 0.02f) return;
+        sides = Math.min(48, count(sides));
+        cut();
+        for (int i = 0; i <= sides; i++) {
+            float th = (i % sides) * 6.2832f / sides, cs = DjinnAct.cos(th), sn = DjinnAct.sin(th);
+            stroke(true, x + cs * r, y, z + sn * r, cs * w, 0f, sn * w, rgb, light ? alpha * 0.6f : alpha * 0.9f, 0.5f);
+        }
+        cut();
     }
 
     /** A ring of sound: standing bars, high and low like the picture of a voice. */
@@ -414,28 +518,17 @@ final class DjinnSolid {
         block(rgb, alpha, bm.set(f1.x, f1.y, f1.z, 0f, f0.x, f0.y, f0.z, 0f, f2.x, f2.y, f2.z, 0f, (a.x + b.x) / 2f, (a.y + b.y) / 2f, (a.z + b.z) / 2f, 1f), w, len / 2f, h);
     }
 
-    /** Solomon's seal under a great magic: two rings, the eight-point star and its runes, all of blocks. {@code grow} 0 to 1 lays it out from the middle. About 330 quads. */
-    void seal(int rgb, int pale, float alpha, float r, float turn, float grow) {
-        if (light || alpha <= 0.02f || grow <= 0.02f) return;
-        r *= grow;
-        float w = r * 0.014f;
-        hoop(pale, alpha, 0f, 23.5f, 0f, r, w * 3f, 40);
-        hoop(rgb, alpha, 0f, 23.6f, 0f, r * 0.8f, w * 2f, 32);
-        for (int i = 0; i < 16; i++) {                                         // each point of the star is two bars that lean together
-            float at = turn + (i / 2) * 0.7854f, s = i % 2 == 0 ? 0.3061f : -0.3061f;
-            f3.set(DjinnAct.cos(at) * r * 0.8f, 23.6f, DjinnAct.sin(at) * r * 0.8f);
-            w0.set(DjinnAct.cos(at + s * 1.283f) * r * 0.433f, 23.6f, DjinnAct.sin(at + s * 1.283f) * r * 0.433f);
-            link(pale, alpha, w0, f3, w, w);
-        }
-        for (int i = 0, all = count(16); i < all; i++) {                       // the runes between the rings, up and down like letters
-            float th = -turn * 1.5f + i * 6.2832f / all;
-            bm.translation(DjinnAct.cos(th) * r * 0.9f, 23.4f, DjinnAct.sin(th) * r * 0.9f).rotateY(-th);
-            block(i % 3 == 0 ? pale : rgb, alpha, bm, r * 0.05f, w * 0.7f, w * 1.1f);
-            block(i % 2 == 0 ? pale : rgb, alpha, bm.translate(i % 2 == 0 ? r * 0.03f : -r * 0.03f, 0f, w * 2.4f), w * 1.1f, w * 0.7f, w * 2.2f);
-        }
-    }
+    private static final int STAR = 8, RUNES = 9;
 
-    private final Vector3f w0 = new Vector3f();
+    /** Solomon's seal under a great magic: the mod's own drawn circles, the eight-point star turning inside the ring of runes. {@code grow} 0 to 1 lays it out from the middle. Six quads. */
+    void seal(int rgb, int pale, float alpha, float r, float turn, float grow) {
+        if (alpha <= 0.02f || grow <= 0.02f) return;
+        r *= grow;
+        float k = light ? 0.75f : 0.9f;
+        flat(RUNES, light, rgb, alpha * k, bm.translation(0f, 23.5f, 0f).rotateY(turn * 1.5f), r, r);
+        flat(STAR, light, pale, alpha * k, bm.translation(0f, 23.3f, 0f).rotateY(-turn), r * 0.8f, r * 0.8f);
+        flat(STAR, light, rgb, alpha * k * 0.6f, bm.translation(0f, 23.1f, 0f).rotateY(turn * 3f), r * 0.34f, r * 0.34f);
+    }
 
     private void emit(int rgb, float alpha, int first) {
         int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255, a = (int) (255 * Math.min(1f, alpha));
@@ -451,7 +544,7 @@ final class DjinnSolid {
             for (int i : f) {
                 pose.pose().transformPosition(c[i * 3], c[i * 3 + 1], c[i * 3 + 2], e);
                 float k = clear > 0f ? seen(e.x, e.y, e.z) : 1f, l = light ? k : 1f;
-                out.addVertex(e.x, e.y, e.z).setColor((int) (r * l), (int) (g * l), (int) (b * l), light ? a : (int) (a * k)).setUv(0.5f, 0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(n.x, n.y, n.z);
+                out.addVertex(e.x, e.y, e.z).setColor((int) (r * l), (int) (g * l), (int) (b * l), light ? a : (int) (a * k)).setUv(PLAIN_U, PLAIN_V).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(n.x, n.y, n.z);
             }
         }
     }

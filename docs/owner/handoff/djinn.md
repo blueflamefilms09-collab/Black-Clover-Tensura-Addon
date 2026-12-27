@@ -187,3 +187,11 @@ The owner said yes to "Film and previews". **Nothing here is in the mod or in a 
 - Previews of the four and the real-game films of Baal and Vinea go through all of them. `film.py` holds the times, `tiny.py` the little Djinn (the mod's own model and clips), each `act_<id>.py` its grand magic. The arm is bent so the shaft crosses the fist (`act_kit.grip`).
 - Owner likes the arrivals and the quality; Djinns with wings in the source keep them; not every Djinn has to fly (list offered in chat, not confirmed). Concept swaps for the 17 custom ones: `docs/owner/djinn_concepts_proposal.md`, waiting for a yes.
 - Weak: the grand magics of Baal and Vinea are the old effects (flat bubbles and sheets, small zigzag pictures, blank last seconds). The four grand magics are over the 600-quad rule as drawn here and need a light version in the game. No sounds yet.
+
+## 2026-12-27: grand magics, new weapons, new minis, first Blender armour
+- **Grand magics** (in the code, six Djinns): `DjinnSolid` draws painted 3D billows, foam, flames and ribbons from `textures/entity/djinn/magic.png` (`python -B tools/relics/djinn_magic_atlas.py`). Magic circles are the drawn ones again. Amon keeps the block sun (owner), his fire is drawn flame. Zepar rings a giant gong. Ceiling: 1,400 quads at any moment (`DjinnActTest`). Film: `docs/previews/djinn_grand_magic_6.mp4`.
+- **Weapons, PREVIEW ONLY** (waits for the owner's yes): `tools/weaponkit/djinn_all.py`, 36 recipes, at most 1,500 quads each. `docs/previews/djinn_weapons/{old,new}_all36.png`.
+- **Little summons with those weapons, PREVIEW ONLY**: `tools/tiny_djinn/`, at most 175 cubes. `docs/previews/tiny_djinn/v3/`.
+- **Player armour, PREVIEW ONLY, one sample (Baal)**: owner, 2026-12-27: "make the player versions in blender and of AAA souls like quality" (this goes before the blocky style note of rule 14 for these armours). `tools/blender/djinn/armour_kit.py` (plates, scales, horns, bake), `armour_baal.py` (recipe), `armour_look.py` (renders). 4,096 quads, one 1024 skin of 1.1 MB. `docs/previews/djinn_armour/baal_blender_sample.jpg`.
+- **Rule from the owner**: the 19 anime Djinns keep element and look of Magi; only the 17 custom ones may get new concepts, at the same tier.
+- **Size**: 36 armours at 1.1 MB are about 40 MB in the jar at a 1024 skin, about 10 MB at 512. The owner has to choose.

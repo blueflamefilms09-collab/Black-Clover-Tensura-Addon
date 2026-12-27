@@ -139,14 +139,13 @@ final class DjinnActAmon extends DjinnAct {
     /** A wall of n flames standing in a ring. */
     private void blaze(DjinnSolid x, float cx, float cz, float r, float high, int n, float t, float alpha) {
         if (alpha <= 0.02f || high <= 0.05f) return;
-        n = x.count(n);
+        n = x.count(n * 2);
         if (x.light()) {                                                       // the glow the flames stand in
-            for (int i = 0; i < 5; i++) { a.set(cx + cos(i * 1.2566f) * r, 24f - high * 0.4f, cz + sin(i * 1.2566f) * r); x.flare(DjinnSolid.ORANGE, alpha * 0.45f, a, high * 0.8f + r * 0.5f); }
-            return;
+            for (int i = 0; i < 12; i++) x.puff(i % 4, true, i % 3 == 0 ? DjinnSolid.GOLD : DjinnSolid.ORANGE, alpha * 0.55f, cx + cos(i * 0.5236f) * r, 24f - high * (0.45f + 0.2f * noise(i)), cz + sin(i * 0.5236f) * r, high * 0.75f + r * 0.16f, t * 0.05f + i);
         }
         for (int i = 0; i < n; i++) {
             float th = (i + 0.3f * noise(i + 9)) * 6.2832f / n, q = r * (1f + 0.07f * noise(i + 21)), tall = high * (0.8f + 0.35f * noise(i + 77));
-            x.flame(cx + cos(th) * q, 24f, cz + sin(th) * q, cos(th) * high * 0.12f, -tall, sin(th) * high * 0.12f, Math.min(high * 0.15f, 3f * r / n), t * 1.4f + i * 2.1f, alpha);
+            x.tongue(cx + cos(th) * q, 24.5f, cz + sin(th) * q, Math.min(high * 0.42f, 3f + 5f * r / n), tall, t * 0.9f + i * 2.1f, alpha);
         }
     }
 

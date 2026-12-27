@@ -251,6 +251,10 @@ final class DjinnActZepar extends DjinnAct {
                 x.block(i == 0 ? WHITE : i == 1 ? CORAL : CRIMSON, 1f - q, M, (3f + 4f * DjinnSolid.loud(k)) * (1f - 0.4f * q), Math.min(3f, r * 0.11f), 1f);
             }
         }
+        for (int i = 0, all = x.count(28); i < all && b < 26f; i++) {          // dust is beaten out of the ground
+            float q = clamp(b / 26f), th = i * 2.4f, r = 14f + 66f * ease(q) * (0.8f + 0.25f * noise(i + 300));
+            x.puff(i % 4, false, i % 3 == 0 ? 0xE0A9A0 : 0xA88C84, (1f - q) * 0.8f, cos(th) * r, 21f - 9f * q, sin(th) * r, 7f + 11f * q, 0.5f * noise(i + 320));
+        }
         for (int i = 0; i < 4; i++) {                                          // and the ground answers in rings as high as he is
             float q = (b - 3f - i * 5f) / 28f;
             if (q > 0f && q < 1f) x.voice(i % 3 == 0 ? WHITE : i % 3 == 1 ? CORAL : CRIMSON, 1f - q * q, 0f, 22f - 5f * q, 0f, 6f + 78f * ease(q), (12f - 1.6f * i) * (1f - 0.5f * q), 40, b * 0.05f);
