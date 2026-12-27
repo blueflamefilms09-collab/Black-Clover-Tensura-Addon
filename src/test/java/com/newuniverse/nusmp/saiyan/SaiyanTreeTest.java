@@ -34,6 +34,16 @@ class SaiyanTreeTest {
         for (SaiyanTree.Deed d : SaiyanTree.Deed.values()) assertTrue(lang.contains("\"" + d.lang() + "\""), d.name());
     }
     @Test
+    void raceSkillsChangeDamage() {
+        var none = java.util.Set.<String>of();
+        assertEquals(1.0, SaiyanTraits.dealt(none, 0.1, true, true, 9999), 1e-9);
+        assertEquals(1.0, SaiyanTraits.taken(none, 0.1), 1e-9);
+        assertEquals(1.30, SaiyanTraits.dealt(java.util.Set.of("endless_power"), 1, false, false, 100_000), 1e-9);
+        assertEquals(1.60, SaiyanTraits.dealt(java.util.Set.of("endless_power", "no_limit"), 1, false, false, 100_000), 1e-9);
+        assertEquals(0.75, SaiyanTraits.taken(java.util.Set.of("untapped_reserve"), 0.4), 1e-9);
+    }
+
+    @Test
     void onlyAHumanTakesTheBlood() {
         assertEquals(SaiyanTree.Entry.OK, SaiyanTree.entry(false, true, true, "tensura:human"));
         assertEquals(SaiyanTree.Entry.NOT_HUMAN, SaiyanTree.entry(false, true, true, "tensura:goblin"));

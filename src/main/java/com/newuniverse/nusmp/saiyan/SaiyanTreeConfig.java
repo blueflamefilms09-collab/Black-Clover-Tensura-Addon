@@ -15,6 +15,9 @@ public class SaiyanTreeConfig extends ManasConfig {
     @Comment("Chance (0 to 1) that the Goku boss drops a Saiyan Blood Vial.")
     public double vialDropChance = 0.25;
 
+    @Comment("false = the race gives and applies no race skills.")
+    public boolean traits = true;
+
     public Stats saiyan = new Stats(0);
     public Stats elite_saiyan = new Stats(1);
     public Stats super_saiyan_blood = new Stats(2);

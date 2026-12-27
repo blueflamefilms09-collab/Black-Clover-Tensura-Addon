@@ -127,3 +127,10 @@ CHANGED: the Saiyan wish and vial are Humans only; the race wish refuses the hig
 Model: cube-built JSON + 16x16 texture written by script (fallback, not made in Blender or Blockbench). Preview `docs/previews/saiyan_blood_vial.png` is drawn from that file, not a game shot.
 Cost: one check per use or wish, one roll per Goku death. Not seen in a game.
 Pre-existing: `gen_advancements.py` stops on `bosses/veldanava_great` (unknown icon `minecraft:dragon_head`), so only the new advancement file was written.
+
+## Slice 3c: race skills
+NEW: 13 passive race skills (`SaiyanTraitSkills`, numbers in `SaiyanTraits`), kept along the branch; 13 advancements `dragonball/step_*`. Setting `traits` in `saiyan_races.toml`. They only work on a Saiyan (test with `/saiyan tree set`, or `/saiyan race on` plus `/skilltest grant`).
+Icons: 32 px, drawn by a script (no image model used). Preview `docs/previews/saiyan_race_skills.png`.
+Cost: 13 skill lookups per hit by or on a Saiyan; no tick work, no packets.
+Not checked in a game: that Tensura removes the old branch's skills on a race change.
+TO DO: skills you press; forms by branch; old stages; branch change.

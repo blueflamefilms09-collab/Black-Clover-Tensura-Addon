@@ -75,6 +75,7 @@ final class SaiyanRaceLink {
         try {
             boolean was = old != null && saiyan(old.getRaceId()), is = now != null && saiyan(now.getRaceId());
             apply(p, SaiyanRaceRules.onSetRace(true, SaiyanStore.isSaiyan(p), was, is));
+            if (is) com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "saiyan.step", now.getRaceId().getPath());          // the tree advancements
             if (evolution && is && !was) SaiyanProdigyHub.onEvolved(p);          // the Saiyan-blooded evolution: the Ki awakens at once (prodigy.evolutionAwakens)
         } catch (RuntimeException | LinkageError e) {
             LOG.warn("Saiyan race link: the race change of {} was not mirrored to the flag ({})", p.getGameProfile().getName(), e.toString());

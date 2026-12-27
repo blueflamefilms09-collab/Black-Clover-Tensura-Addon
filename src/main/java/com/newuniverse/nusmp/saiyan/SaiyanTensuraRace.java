@@ -53,8 +53,9 @@ public class SaiyanTensuraRace extends DefaultRace {
      */
     @Override
     public List<ManasSkill> getIntrinsicSkills(ManasRaceInstance instance, LivingEntity entity) {
-        if (!SaiyanProdigyHub.enabled()) return super.getIntrinsicSkills(instance, entity);
-        return List.of(com.newuniverse.nusmp.skill.ProdigySkills.PRODIGY.get());
+        List<ManasSkill> out = new java.util.ArrayList<>(SaiyanProdigyHub.enabled() ? List.of(com.newuniverse.nusmp.skill.ProdigySkills.PRODIGY.get()) : super.getIntrinsicSkills(instance, entity));
+        if (SaiyanTreeConfig.get().traits) out.addAll(com.newuniverse.nusmp.skill.SaiyanTraitSkills.upTo(node));
+        return out;
     }
 
     /** What the step asks for (Tensura asks the TARGET race of the evolution). */

@@ -52,6 +52,8 @@ class SkillIconsV3Test {
             "black_thunder_awakening",
             // the race skills of the Black Cat line, painted by tools/fran_race/gen_skill_icons.py
             "cat_instinct", "cat_reflex", "shadow_prowl", "tiger_instinct", "predators_mark", "storm_charge", "celestial_instinct", "celestial_roar", "sovereigns_domain",
+            // the race skills of the Saiyan tree, drawn by a script (docs/owner/handoff/dragonball.md)
+            "fighting_spirit", "battle_hunger", "rising_rage", "ape_hide", "kings_blow", "endless_power", "no_limit", "god_ki", "body_moves_alone", "pride_of_destruction", "guarded_heart", "untapped_reserve", "beast_awakening",
             // One For All: the owner's own icons (docs/owner/mha/one_for_all/pictures/approved/icons)
             "one_for_all", "one_for_all_plus_ultra", "last_embers",
             // Half-Cold Half-Hot: the owner's approved icons (docs/owner/mha/half_cold_half_hot)
