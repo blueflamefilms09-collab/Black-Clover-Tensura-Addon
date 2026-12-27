@@ -649,5 +649,15 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - MERGED: 0d8c531e0 (7.66.0). Order in `VfxShape`: the main line's shapes, then STEEL_FX1..3.
 - KEPT: damage, cost, range, colours, packets, faces.
 
+## Slice 51: drafts of Sword, Mirror, Earth, Poison and Shadow (NOT in the mod, waits for the owner)
+- Drawn after the anime pictures on the English Black Clover wiki (study only, not committed). Drafts `drafts/{Sword,Mirror,Earth,Poison,Shadow}Flow.java.txt` with `FlowSolids_slice51.java.txt` (= slice 49's, plus `rimmed` and `rim`); pages `previews/slice51_*.jpg`.
+- Sword: Origin Flash (white crescent with a golden rim), a ring of Licht's swords with slashes racing round, Conquering Eon (a great sword falls). Today it borrows WIND_SLASH, so hook up by colour D8E2FF.
+- Mirror: framed mirror with a thick ray (Reflect Ray), Mirror Array with the bouncing ray, mirrors on all sides that fire and break.
+- Earth: Witch Hunter Claws, pillars of earth, Mother Earth with yellow eyes and both fists.
+- Poison: Basilisk's Breath, a torn curtain of poison (Violett Schirm), the forbidden fruit (Verbotenes Obst). VIOLET as in the anime; the book is green (8BD13C) today: the owner decides.
+- Shadow: two long arms from a gate, Dark Garden Invitation, Dark Prison Hunting Ground.
+- Worst case, most faces near / further / far or crowd: Sword 1556/731/606, Mirror 1927/533/474, Earth 1290/924/627, Poison 2294/1008/876, Shadow 2251/1026/948 (limits 2300/1700/1000). No entities, no new packets.
+- Slice 50 checked in the game pictures of 7b4022261: Whiteout shows its caster, no streak in the mist.
+
 ## Status 2026-12-27
-- NEXT: the pictures of slice 48; the owner's answer to slice 49; then Shadow, Poison, Mirror, Earth, Sword. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava.
+- NEXT: the owner's answer to slices 49 and 51; then Flame, Creation, Dream, Anti-Magic, Thread. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava.
