@@ -535,3 +535,11 @@ Built after those pictures (WAITING for the owner's yes, not in the mod):
 - REPLACES the two first drafts: `drafts/ThunderGear.java.txt` and the `SlashArms` class inside `drafts/slash_arms.patch` (its hook-up is still the one to use, with `MagicWear.fin`).
 - Previews: `previews/slice36_slash_fin.jpg`, `slice36_thunder_gear.jpg`, `slice36_worn.mp4` (own renderer, not the game).
 - Not done: legs need the same hook as the arms; first person view; a test in the game.
+
+## Slice 37: second version of the worn pieces (owner, 2026-12-27: "Change something first"; all three pieces; direction, size, shape, colour and glow)
+
+- **Direction**: the back of the hand and the blade look FORWARD now (74 / 78 degrees from the outside to the front), as in the anime; with the arm raised the fin stands up from the forearm. Before they stuck out sideways like wings.
+- **Fin**: foot 0.74 instead of 0.62 and fuller, cream with soft small flecks in the middle, thin white cutting line on the hand side instead of a thick band.
+- **Gloves**: bigger forearm and hand, thicker white claws, angular blue patches, two thick bolts and four thin ones. **Boots**: two shin plates, taller points, longer and slimmer toe, few thin bolts so that the boot stays visible.
+- Faces: fin 774, glove 447, boot 323. Worst case seen in the preview tool: two fins 1,552; two gloves and two boots together with lightning under 2,160.
+- Previews `previews/slice37_*`. Still drafts, WAITING for the owner's yes. In the mod the fin needs a lighter version for far players (the third and later one must stay under 1,000 faces).
