@@ -34,6 +34,9 @@ public final class SelfTests {
 
     /** One self-test. Throw freely: {@link #run} turns an exception into a failed result. */
     @FunctionalInterface
+    /** The same test with the dungeon set to two roads: for the tests of the rules that only exist there. */
+    public static Test twoRoads(Test t) { return server -> OneRoad.asChecked(false, () -> t.run(server)); }
+
     public interface Test {
         Result run(MinecraftServer server) throws Exception;
     }

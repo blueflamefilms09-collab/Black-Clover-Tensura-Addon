@@ -56,7 +56,7 @@ public final class DecennialArenaHook implements SectorListener {
     private static void hook(ServerLevel level, Sector sector) {
         if (sector == null || !DecennialConfig.get(DecennialConfig.ENABLED) || !DecennialConfig.get(DecennialConfig.ARENAS)) return;
         if (!sector.isBossFloor()) return;
-        int level0 = DecennialRules.levelOfFloor(sector.lastFloor());
+        int level0 = DecennialRules.levelOfFloor(sector.familyFloor());
         DecennialProfile p = level0 == 0 ? null : DecennialRoster.forLevel(level0);
         if (p == null) return;                                                  // no boss for this level: the Guardian's old hall stays
         BossArenaStructure plan = ArenaThemes.buildForFloor(p.theme());

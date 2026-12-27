@@ -62,7 +62,7 @@ public final class FlowEvents {
     static Vec3 pointOf(Entity e) { return new Vec3(e.getX(), e.getY(), e.getZ()); }
 
     /** The flow of a place: the flow of the road whose sector holds the position, NEUTRAL outside every sector (Floor 0, the gaps, other dimensions). */
-    public static Alignment flowAt(Level level, BlockPos pos) { return flowOf(MegaDungeon.polarityAt(level, pos)); }
+    public static Alignment flowAt(Level level, BlockPos pos) { return flowOf(MegaDungeon.familyAt(level, pos)); }
 
     /** The flow of a road under the current config (a null road, Floor 0 or outside the dungeon, has none). */
     public static Alignment flowOf(Polarity road) {
@@ -81,7 +81,7 @@ public final class FlowEvents {
             ServerPlayer attacker = playerOf(cause, level);
             if (attacker == null) return;
             float amount = e.getAmount();
-            Result r = adjust(attacker, target, amount, MegaDungeon.polarityAt(level, posOf(attacker)));
+            Result r = adjust(attacker, target, amount, MegaDungeon.familyAt(level, posOf(attacker)));
             if (r.cancel()) e.setCanceled(true);
             else if (r.amount() != amount) e.setAmount(r.amount());
         } catch (RuntimeException ex) {
