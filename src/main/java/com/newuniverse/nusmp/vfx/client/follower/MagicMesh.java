@@ -23,13 +23,15 @@ public final class MagicMesh {
     public static final int STAR_RUNES = 35;
     /** The named grimoire spells, Time and Sealing Magic (client.flow): three sigils, the clock face, and two bands for {@link #node} that repeat along {@code u} (Roman numerals 16 times as long as high, seal runes 8 times). */
     public static final int SIGIL_STAR = 36, SIGIL_THORN = 37, SIGIL_CLOCK = 38, NUMERALS = 39, SIGIL_SEAL = 40, RUNES_SEAL = 41;
+    /** The atlas of the solid things: throne sword, rose column, bookcase ({@code magic.Props}). */
+    public static final int PROPS = 42;
     public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face",
         "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk", "magic_ice", "magic_star_runes",
-        "magic_sigil_star", "magic_sigil_thorn", "magic_sigil_clock", "magic_numerals", "magic_sigil_seal", "magic_runes_seal"};
+        "magic_sigil_star", "magic_sigil_thorn", "magic_sigil_clock", "magic_numerals", "magic_sigil_seal", "magic_runes_seal", "magic_props"};
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
     /** The firm pictures: drawn first, without light, and they hide what is behind them. */
-    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == ICE; }
+    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == ICE || tex == PROPS; }
     private static final int POINTS = 65;
     private static final float TAU = (float) (Math.PI * 2);
 

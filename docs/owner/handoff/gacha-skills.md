@@ -128,3 +128,11 @@ Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial D
 3. Hand over to the main chat for release.
 4. Open with the owner: the follower sounds; True Shape (Strength IV, 15 s).
 5. Later: own effects for the other moves of the five new kits; the 25 cards without models.
+
+## Swords, columns and bookcases are in (owner: "Put them in", 2026-12-27)
+REPLACED looks only: the grey swords of Sword Rain (Crimson Sovereign), the columns of Palace Garden (Veil Empress) and the bookcases of the Pyre of the Last Library (Cinder Sage). Damage, range and length are the same. `followers.remade` = off brings back the original version of these moves (needs the classic looks add-on).
+Drawn by `vfx/client/follower/magic/Props.java` with one picture, `magic_props` (50 KB, number 42 in `MagicMesh`, not 36 as some preview files say). The shader line for firm bodies now also takes the picture's colours; the other firm pictures are pure white.
+WORST CASE COST (sampled): 1800, 1873 and 1743 faces, no allocation per frame, no packet, no server work.
+MADE WITH: Blender by script (`v3/magic/models/props.py`, `props.blend`).
+Game rule names for the 40 new skills added (server check 52007962644 green).
+Changelog line: "Sword Rain, Palace Garden and the Pyre of the Last Library have real throne swords, rose columns and bookcases."
