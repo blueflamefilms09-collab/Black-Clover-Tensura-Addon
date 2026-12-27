@@ -1,0 +1,59 @@
+{
+ "name": "Sunpetal Cleric AFTER (proposal)",
+ "skin": "../model/sunpetal_cleric.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   60,
+   -14,
+   -54
+  ],
+  "arm_l": [
+   42,
+   -4,
+   -34
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/sunpetal_cleric_parts.geo.json",
+   "tex": "../model/sunpetal_cleric_parts.png",
+   "glow": "../model/sunpetal_cleric_parts_glow.png"
+  },
+  {
+   "geo": "../model/sunpetal_cleric_armour.geo.json",
+   "tex": "../model/sunpetal_cleric_armour.png",
+   "glow": "../model/sunpetal_cleric_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "at": [
+    -5.5,
+    13,
+    0.2
+   ],
+   "mesh": "../weapon/sunflower_staff.txt",
+   "tex": "../weapon/sunflower_staff.png",
+   "glow": "../weapon/sunflower_staff_glow.png",
+   "length": 2.35,
+   "grip": 0.3581,
+   "tilt": 60
+  },
+  {
+   "hand": "l",
+   "at": [
+    5.5,
+    13,
+    0.2
+   ],
+   "mesh": "../weapon/sun_jug.txt",
+   "tex": "../weapon/sun_jug.png",
+   "glow": "../weapon/sun_jug_glow.png",
+   "length": 0.847,
+   "grip": 0.9242,
+   "tilt": 66
+  }
+ ]
+}

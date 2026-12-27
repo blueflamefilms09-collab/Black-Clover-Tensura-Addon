@@ -1,0 +1,46 @@
+{
+ "name": "Frostweaver AFTER (proposal)",
+ "skin": "../model/frostweaver.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   76,
+   6,
+   14
+  ],
+  "arm_l": [
+   42,
+   4,
+   24
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/frostweaver_parts.geo.json",
+   "tex": "../model/frostweaver_parts.png",
+   "glow": "../model/frostweaver_parts_glow.png"
+  },
+  {
+   "geo": "../model/frostweaver_armour.geo.json",
+   "tex": "../model/frostweaver_armour.png",
+   "glow": "../model/frostweaver_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/snowflake_loom.txt",
+   "tex": "../weapon/snowflake_loom.png",
+   "glow": "../weapon/snowflake_loom_glow.png",
+   "length": 1.0869,
+   "grip": 0.5,
+   "tilt": 75.0,
+   "twist": 98.5,
+   "at": [
+    -0.894,
+    9.495,
+    -3.856
+   ]
+  }
+ ]
+}

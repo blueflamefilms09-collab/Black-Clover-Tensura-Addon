@@ -1,0 +1,55 @@
+{
+ "name": "AFTER (proposal): Obsidian Juggernaut",
+ "skin": "../model/obsidian_juggernaut.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   8,
+   18,
+   0
+  ],
+  "arm_l": [
+   18,
+   22,
+   0
+  ],
+  "leg_r": [
+   -5,
+   5,
+   0
+  ],
+  "leg_l": [
+   6,
+   5,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/obsidian_juggernaut_parts.geo.json",
+   "tex": "../model/obsidian_juggernaut_parts.png",
+   "glow": "../model/obsidian_juggernaut_parts_glow.png"
+  },
+  {
+   "geo": "../model/obsidian_juggernaut_armour.geo.json",
+   "tex": "../model/obsidian_juggernaut_armour.png",
+   "glow": "../model/obsidian_juggernaut_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/obsidian_maulfist.txt",
+   "tex": "../weapon/obsidian_maulfist.png",
+   "glow": "../weapon/obsidian_maulfist_glow.png",
+   "length": 1.4362,
+   "grip": 0.5,
+   "tilt": 180,
+   "at": [
+    -8.933,
+    11.24,
+    0.0
+   ]
+  }
+ ]
+}

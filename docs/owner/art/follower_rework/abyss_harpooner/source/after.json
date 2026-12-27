@@ -1,0 +1,41 @@
+{
+ "name": "Abyss Harpooner AFTER (proposal)",
+ "skin": "../model/abyss_harpooner.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   36,
+   10,
+   -26
+  ],
+  "arm_l": [
+   10,
+   12,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/abyss_harpooner_parts.geo.json",
+   "tex": "../model/abyss_harpooner_parts.png",
+   "glow": "../model/abyss_harpooner_parts_glow.png"
+  },
+  {
+   "geo": "../model/abyss_harpooner_armour.geo.json",
+   "tex": "../model/abyss_harpooner_armour.png",
+   "glow": "../model/abyss_harpooner_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/abyss_harpoon.txt",
+   "tex": "../weapon/abyss_harpoon.png",
+   "glow": "../weapon/abyss_harpoon_glow.png",
+   "length": 2.6,
+   "grip": 0.16,
+   "tilt": 100,
+   "twist": 0
+  }
+ ]
+}

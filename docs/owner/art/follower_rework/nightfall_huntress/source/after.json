@@ -1,0 +1,11 @@
+{
+ "name": "Nightfall Huntress AFTER (proposal)",
+ "skin": "../model/nightfall_huntress.png",
+ "slim": true,
+ "pose": {"arm_r": [50, 16, 0], "arm_l": [-8, 10, 0]},
+ "pieces": [
+  {"geo": "../model/nightfall_huntress_parts.geo.json", "tex": "../model/nightfall_huntress_parts.png", "glow": "../model/nightfall_huntress_parts_glow.png"},
+  {"geo": "../model/nightfall_huntress_armour.geo.json", "tex": "../model/nightfall_huntress_armour.png", "glow": "../model/nightfall_huntress_armour_glow.png"}
+ ],
+ "bow": {"mesh": "../weapon/umbral_crescent", "length": 1.85, "away": [-0.72, 0, 0.7], "up": [0, 1, 0]}
+}

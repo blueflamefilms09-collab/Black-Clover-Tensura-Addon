@@ -1,0 +1,6 @@
+{
+ "name": "Ironvine Duelist BEFORE: the shared SR warrior skin used today",
+ "skin": "assets:textures/entity/gacha/sr_0.png",
+ "slim": false,
+ "pose": {"arm_r": [34, 14, -8], "arm_l": [-14, 12, 0]}
+}

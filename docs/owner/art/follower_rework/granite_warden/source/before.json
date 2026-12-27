@@ -1,0 +1,17 @@
+{
+ "name": "Granite Warden BEFORE: the shared SSR tank skin used today (in the game they hold a plain vanilla item, which this tool cannot draw)",
+ "skin": "assets:textures/entity/gacha/ssr_3.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   18,
+   6,
+   0
+  ],
+  "arm_l": [
+   14,
+   6,
+   0
+  ]
+ }
+}

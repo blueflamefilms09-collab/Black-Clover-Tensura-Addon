@@ -1,0 +1,56 @@
+{
+ "name": "AFTER (proposal): Titan of Ash",
+ "skin": "../model/titan_of_ash.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   60,
+   30,
+   0
+  ],
+  "arm_l": [
+   22,
+   8,
+   0
+  ],
+  "leg_r": [
+   -3,
+   3,
+   0
+  ],
+  "leg_l": [
+   4,
+   3,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/titan_of_ash_parts.geo.json",
+   "tex": "../model/titan_of_ash_parts.png",
+   "glow": "../model/titan_of_ash_parts_glow.png"
+  },
+  {
+   "geo": "../model/titan_of_ash_armour.geo.json",
+   "tex": "../model/titan_of_ash_armour.png",
+   "glow": "../model/titan_of_ash_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "l",
+   "mesh": "../weapon/ashen_keep.txt",
+   "tex": "../weapon/ashen_keep.png",
+   "glow": "../weapon/ashen_keep_glow.png",
+   "length": 1.4548,
+   "grip": 0.5217,
+   "tilt": 22,
+   "twist": 60,
+   "at": [
+    10.03,
+    11.94,
+    3.82
+   ]
+  }
+ ]
+}

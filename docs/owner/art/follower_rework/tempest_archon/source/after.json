@@ -1,0 +1,13 @@
+{
+ "name": "Tempest Archon AFTER (proposal)",
+ "skin": "../model/tempest_archon.png",
+ "slim": false,
+ "pose": {"arm_r": [66, 4, -44], "arm_l": [38, 34, 0]},
+ "pieces": [
+  {"geo": "../model/tempest_archon_parts.geo.json", "tex": "../model/tempest_archon_parts.png", "glow": "../model/tempest_archon_parts_glow.png"},
+  {"geo": "../model/tempest_archon_armour.geo.json", "tex": "../model/tempest_archon_armour.png", "glow": "../model/tempest_archon_armour_glow.png"}
+ ],
+ "weapons": [
+  {"hand": "r", "mesh": "../weapon/storm_eye_staff.txt", "tex": "../weapon/storm_eye_staff.png", "glow": "../weapon/storm_eye_staff_glow.png", "length": 2.75, "grip": 0.387, "tilt": 69, "twist": 64, "at": [-6, 12.8, 0.3]}
+ ]
+}

@@ -1,0 +1,9 @@
+# moving groups, ready for GROUPS in tools/followers/bake_looks.py
+    "tempest_dancer": [g("tail", "sway_tail", (4, 0, 3), 72, walk=(4, (10, 0, 0), 1)), g("tail", "sway_tail_low", (6, 0, 6), 72, 9, parent=0), *(g("ring", f"float_ring_{i}", pivot="middle", spin=("flat", 3 - i, 0), parent=int(i > 1)) for i in range(3)),
+                       g("locks", "sway_locks", (0, 0, 3), 58), g("tassel", "sway_tassel", (5, 0, 7), 44), g("earrings", "sway_earrings", (6, 0, 0), 34), g("sash", "sway_sash", (0, 6, 4), 64, walk=(4, (0, 8, 0), 1)), g("sash", "sway_sash_end", (0, 9, 8), 64, 10, parent=8),
+                       # the front cloths lie on the thighs: each goes with its own leg
+                       *(g("skirt", ("armour", "sway_skirt_front", i, i), (-4, 0, 0), T, out=1, pivot=(x, 12, -3), walk=(w, (-1.15, 0, 0), 75)) for i, T, x, w in ((0, 60, -2.9, 1), (1, 66, .7, 3))),
+                       g("skirt", ("armour", "sway_skirt", 0, 0), (0, 0, -4), 62, out=1), g("skirt", ("armour", "sway_skirt", 1, 1), (0, 0, 4), 62, 12, out=1), g("skirt", ("armour", "sway_skirt", 2, 3), (4, 0, 0), 74, out=1, walk=(3, (.7, 0, 0), 70)), g("chain", "sway_chain", (0, 0, -7), 42, out=1)],
+# where, for L in the same file (swing small: both arms are held in a dance pose)
+    "tempest_dancer": ("source/after.json", None, (.3, .2), (0, 0)),
+# idle stance: weight on the left leg, right knee loose, the low fan out to the right and the high fan over the left hand; slow breath in the hips, the raised fan tips 8 degrees to and fro, and every 10 seconds the wrists cross and open again, one turn of the fans, while tail and sashes follow late.

@@ -1,0 +1,46 @@
+{
+ "name": "Phoenix Vestal AFTER (proposal)",
+ "skin": "../model/phoenix_vestal.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   53,
+   0,
+   5
+  ],
+  "arm_l": [
+   53,
+   0,
+   5
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/phoenix_vestal_parts.geo.json",
+   "tex": "../model/phoenix_vestal_parts.png",
+   "glow": "../model/phoenix_vestal_parts_glow.png"
+  },
+  {
+   "geo": "../model/phoenix_vestal_armour.geo.json",
+   "tex": "../model/phoenix_vestal_armour.png",
+   "glow": "../model/phoenix_vestal_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/phoenix_vestal_phoenix.txt",
+   "tex": "../weapon/phoenix_vestal_phoenix.png",
+   "glow": "../weapon/phoenix_vestal_phoenix_glow.png",
+   "length": 1.2535,
+   "grip": 0.1197,
+   "tilt": 53,
+   "twist": 95.0,
+   "at": [
+    -0.742,
+    10.836,
+    -0.352
+   ]
+  }
+ ]
+}

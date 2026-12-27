@@ -1,0 +1,46 @@
+{
+ "name": "AFTER (proposal): Verdant Oracle with Firstleaf, the seed of light, on both palms",
+ "skin": "../model/verdant_oracle.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   32,
+   0,
+   42
+  ],
+  "arm_l": [
+   32,
+   0,
+   42
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/verdant_oracle_parts.geo.json",
+   "tex": "../model/verdant_oracle_parts.png",
+   "glow": "../model/verdant_oracle_parts_glow.png"
+  },
+  {
+   "geo": "../model/verdant_oracle_armour.geo.json",
+   "tex": "../model/verdant_oracle_armour.png",
+   "glow": "../model/verdant_oracle_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/firstleaf.txt",
+   "tex": "../weapon/firstleaf.png",
+   "glow": "../weapon/firstleaf_glow.png",
+   "length": 1.0512,
+   "grip": 0.3972,
+   "tilt": 32,
+   "twist": 132,
+   "at": [
+    -5.165,
+    12.77,
+    3.26
+   ]
+  }
+ ]
+}
