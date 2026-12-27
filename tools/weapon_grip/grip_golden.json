@@ -1105,10 +1105,10 @@
  },
  "djinn_weapon_amon": {
   "class": "greatsword",
-  "fraction": 0.173,
+  "fraction": 0.1,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 0.0,
+  "y": -4.2,
   "z": 0.0
  },
  "djinn_weapon_amon_dark": {
@@ -1305,11 +1305,11 @@
  },
  "djinn_weapon_dantalion": {
   "class": "staff",
-  "fraction": 0.4,
-  "source": "class",
-  "x": -7.53,
-  "y": 11.156,
-  "z": 0.8
+  "fraction": 0.401,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 11.2,
+  "z": 0.0
  },
  "djinn_weapon_dantalion_dark": {
   "class": "staff",
@@ -1369,10 +1369,10 @@
  },
  "djinn_weapon_furfur": {
   "class": "club",
-  "fraction": 0.25,
-  "source": "class",
+  "fraction": 0.221,
+  "source": "gripxyz",
   "x": 0.0,
-  "y": 0.638,
+  "y": -1.6,
   "z": 0.0
  },
  "djinn_weapon_furfur_dark": {
@@ -1385,10 +1385,10 @@
  },
  "djinn_weapon_glasya_labolas": {
   "class": "handitem",
-  "fraction": 0.5,
-  "source": "class",
+  "fraction": 0.218,
+  "source": "gripxyz",
   "x": 0.0,
-  "y": 4.895,
+  "y": -9.5,
   "z": 0.0
  },
  "djinn_weapon_glasya_labolas_dark": {
@@ -1401,10 +1401,10 @@
  },
  "djinn_weapon_gusion": {
   "class": "rapier",
-  "fraction": 0.164,
-  "source": "handle",
-  "x": 0.905,
-  "y": -12.356,
+  "fraction": 0.185,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": -13.6,
   "z": 0.0
  },
  "djinn_weapon_gusion_dark": {
@@ -1449,11 +1449,11 @@
  },
  "djinn_weapon_marchosias": {
   "class": "handitem",
-  "fraction": 0.5,
-  "source": "class",
+  "fraction": 0.414,
+  "source": "gripxyz",
   "x": 0.0,
-  "y": 9.845,
-  "z": 0.07
+  "y": 0.0,
+  "z": 0.0
  },
  "djinn_weapon_marchosias_dark": {
   "class": "handitem",
@@ -1481,11 +1481,11 @@
  },
  "djinn_weapon_paimon": {
   "class": "glaive",
-  "fraction": 0.33,
-  "source": "class",
-  "x": -0.355,
-  "y": 7.666,
-  "z": 0.39
+  "fraction": 0.331,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 7.7,
+  "z": 0.0
  },
  "djinn_weapon_paimon_dark": {
   "class": "glaive",
@@ -1545,11 +1545,11 @@
  },
  "djinn_weapon_valefor": {
   "class": "handitem",
-  "fraction": 0.5,
-  "source": "class",
-  "x": 0.005,
-  "y": -1.705,
-  "z": 0.23
+  "fraction": 0.48,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": -1.7,
+  "z": 0.0
  },
  "djinn_weapon_valefor_dark": {
   "class": "handitem",
@@ -1562,9 +1562,9 @@
  "djinn_weapon_vassago": {
   "class": "glaive",
   "fraction": 0.33,
-  "source": "class",
-  "x": -0.075,
-  "y": 4.586,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 4.6,
   "z": 0.0
  },
  "djinn_weapon_vassago_dark": {
