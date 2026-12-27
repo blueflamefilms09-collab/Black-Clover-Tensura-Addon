@@ -145,5 +145,6 @@ KEPT: every other look, card and number.
 NOT IN: the kits. The cards stay locked (`gachaWipCards` = true, default) until they have one; there are no new icons, effects or advancements yet.
 ADMIN: `gachaWipCards` = false, then `/multiverse gacha card <player> <card>`.
 WORST CASE COST: the caps of the first 21 (at most 2,700 quads whole, 430 far, 8 whole looks a frame); nothing on the server, no new packet.
+KNOWN: Titan of Ash's keep, the Regent's rod and the Cleric's staff hang a little above the ground at rest; the hood of the Nightfall Huntress touches the string when they look that way; the Ronin's blade is hidden from the front for four seconds on purpose; Mistwalker's string does not bend. If a look with a shot or a planted weapon is baked again, bake its `_idle` and `_shoot` again too.
 MADE WITH: weapons by script in Blender's Python module; skins, hair and armour by script (skin_kit); nothing in Blockbench.
 Changelog line: "Twenty-five more followers have their real looks, weapons and idle stances. They can be summoned once their skills are finished."
