@@ -33,4 +33,13 @@ class SaiyanTreeTest {
         for (SaiyanTree.Node n : SaiyanTree.ALL) assertTrue(lang.contains("\"anime_multiverse.race." + n.id() + "\"") && lang.contains("\"anime_multiverse.race." + n.id() + ".description\""), n.id());
         for (SaiyanTree.Deed d : SaiyanTree.Deed.values()) assertTrue(lang.contains("\"" + d.lang() + "\""), d.name());
     }
+    @Test
+    void onlyAHumanTakesTheBlood() {
+        assertEquals(SaiyanTree.Entry.OK, SaiyanTree.entry(false, true, true, "tensura:human"));
+        assertEquals(SaiyanTree.Entry.NOT_HUMAN, SaiyanTree.entry(false, true, true, "tensura:goblin"));
+        assertEquals(SaiyanTree.Entry.NOT_HUMAN, SaiyanTree.entry(false, true, true, null));
+        assertEquals(SaiyanTree.Entry.ALREADY, SaiyanTree.entry(true, true, true, "tensura:human"));
+        assertEquals(SaiyanTree.Entry.OK, SaiyanTree.entry(false, false, true, "tensura:goblin"));          // the old behaviour
+        assertEquals(SaiyanTree.Entry.OK, SaiyanTree.entry(false, true, false, "tensura:goblin"));          // no race link: the Saiyan is a flag
+    }
 }

@@ -64,5 +64,14 @@ public final class SaiyanTree {
         return raceId != null && raceId.startsWith("anime_multiverse:") && of(raceId.substring("anime_multiverse:".length())) != null;
     }
 
+    /** How a try to take the Saiyan blood (rare item, wish, command) ends. */
+    public enum Entry { OK, ALREADY, NOT_HUMAN, FAILED }
+
+    /** Whether the blood may be taken: {@code humansOnly} is only asked when the race link runs (without it the Saiyan is a flag on any race, as before). */
+    public static Entry entry(boolean already, boolean humansOnly, boolean link, String race) {
+        if (already) return Entry.ALREADY;
+        return humansOnly && link && !"tensura:human".equals(race) ? Entry.NOT_HUMAN : Entry.OK;
+    }
+
     public static List<Node> next(String id) { return ALL.stream().filter(n -> n.parent().equals(id)).toList(); }
 }

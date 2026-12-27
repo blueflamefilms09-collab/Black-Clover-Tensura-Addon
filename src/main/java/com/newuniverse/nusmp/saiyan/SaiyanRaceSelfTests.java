@@ -57,6 +57,9 @@ public final class SaiyanRaceSelfTests {
             if (!(step.getDefaultConfig().getMaxHealth() > 0) || !(step.getDefaultConfig().getAttack() > 0)) return Result.fail("no stats for " + n.id() + " (saiyan_races config)");
             if (!n.id().equals("saiyan") && step.getEvolutionRequirements(step.createDefaultInstance(), null).values().stream().mapToDouble(Float::doubleValue).sum() != 100.0) return Result.fail("the needs of " + n.id() + " do not add up to 100");
         }
+        if (!SaiyanItems.BLOOD_VIAL.isBound()) return Result.fail("the Saiyan Blood Vial is not registered");
+        if (SaiyanEntry.earnedOnly(SaiyanRaces.id().toString()) || SaiyanEntry.earnedOnly("tensura:human")) return Result.fail("the race wish wrongly refuses the Saiyan or the Human");
+        if (SaiyanEntry.earnedOnly(SaiyanRaces.id("primal_king").toString()) != SaiyanTreeConfig.get().humansOnly) return Result.fail("a higher Saiyan step can be wished for");
         String menu;
         SaiyanRaceLink.listInMenu();
         ReincarnationConfig cfg = ConfigRegistry.getConfig(ReincarnationConfig.class);

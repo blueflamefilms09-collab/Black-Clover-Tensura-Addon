@@ -58,6 +58,8 @@ public final class SaiyanCommands {
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("on").executes(c -> race(c, EntityArgument.getPlayer(c, "player"), true)))
                                 .then(Commands.literal("off").executes(c -> race(c, EntityArgument.getPlayer(c, "player"), false)))))
+                .then(Commands.literal("enter").requires(s -> s.hasPermission(2))          // admin: the same way in as the vial and the wish
+                        .then(Commands.argument("player", EntityArgument.player()).executes(c -> enter(c, EntityArgument.getPlayer(c, "player")))))
                 .then(Commands.literal("tree").requires(s -> s.hasPermission(2))          // admin: put a player on any step of the race tree, or fill the current step's deeds
                         .then(Commands.literal("set").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("step", StringArgumentType.word())
                                 .suggests((c, b) -> SharedSuggestionProvider.suggest(SaiyanTree.ALL.stream().map(SaiyanTree.Node::id), b))
@@ -104,6 +106,12 @@ public final class SaiyanCommands {
         if (s == null || !s.saiyan) return no(c, p.getGameProfile().getName() + " is not a Saiyan.");
         SaiyanRace.set(p, s, stage);
         return say(c, p.getGameProfile().getName() + " is now at race stage " + stage + " (" + SaiyanRaceRules.name(stage) + ").");
+    }
+
+    private static int enter(CommandContext<CommandSourceStack> c, ServerPlayer p) {
+        SaiyanTree.Entry e = SaiyanEntry.become(p);
+        String text = p.getGameProfile().getName() + ": " + e;
+        return e == SaiyanTree.Entry.OK ? say(c, text) : no(c, text);
     }
 
     private static int treeSet(CommandContext<CommandSourceStack> c, ServerPlayer p, String step) {

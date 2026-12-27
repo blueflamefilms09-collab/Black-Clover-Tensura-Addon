@@ -31,6 +31,9 @@ def build(S):
         "minecraft:totem_of_undying", boss_kill("goku_boss"), frame="challenge", xp=300)
 
 
+    add(DB + "saiyan_blood", DB + "cc_goku", "Blood of a Warrior Race", "\"I am a Saiyan who was raised on Earth!\" - Goku. Take on Saiyan blood with the vial or a wish.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.blood", 1), frame="goal", xp=100)
+
     # chunk 2: the 15 character skills taught by the fight (db.skill event, arg = the skill id)
     add(DB + "taught", DB + "beat_cc_goku", "A Student of the Z-Fighters", "\"Not bad. Here, let me show you something.\" - Goku. Learn any Dragon Ball character skill from the fight with Goku.",
         "minecraft:enchanted_book", ev("db.skill", 1), frame="goal", xp=100)

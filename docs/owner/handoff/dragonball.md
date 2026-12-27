@@ -120,3 +120,10 @@ Old behaviour: `tree = false` removes the further evolutions and the Half-Saiyan
 Cost: nothing per tick; a few tag writes per kill or hit. No packets, no entities.
 The answers agreed: rare item and wish Humans only; branch change later by a wish; race branch unlocks God, Blue, Ultra Instinct; no Great Ape.
 TO DO: race skills; forms by branch; rare item and wish; old stages (Primal, Divine, Martial God) carried into the new steps (until then their old buffs still add on top); branch change; advancements (rule 24).
+
+## Slice 3b: the ways in (rare item and wish)
+NEW: Saiyan Blood Vial (Goku boss drop, `vialDropChance` 0.25 in `anime_multiverse/saiyan_races.toml`), `SaiyanEntry` (vial, wish and `/saiyan enter <player>` share it), advancement `dragonball/saiyan_blood`.
+CHANGED: the Saiyan wish and vial are Humans only; the race wish refuses the higher Saiyan steps. `humansOnly = false` restores any race. `/saiyan race on` stays the admin bypass.
+Model: cube-built JSON + 16x16 texture written by script (fallback, not made in Blender or Blockbench). Preview `docs/previews/saiyan_blood_vial.png` is drawn from that file, not a game shot.
+Cost: one check per use or wish, one roll per Goku death. Not seen in a game.
+Pre-existing: `gen_advancements.py` stops on `bosses/veldanava_great` (unknown icon `minecraft:dragon_head`), so only the new advancement file was written.

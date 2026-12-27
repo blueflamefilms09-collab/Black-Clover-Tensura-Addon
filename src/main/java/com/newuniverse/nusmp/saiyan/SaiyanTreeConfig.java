@@ -10,6 +10,11 @@ public class SaiyanTreeConfig extends ManasConfig {
     @Comment("false = the Saiyan has no further evolutions and a Human can not become a Half-Saiyan (the races stay registered so saves load).")
     public boolean tree = true;
 
+    @Comment("true = only a Human can take the Saiyan blood from the vial or a wish, and the higher Saiyan steps can not be wished for. false = any race, as before.")
+    public boolean humansOnly = true;
+    @Comment("Chance (0 to 1) that the Goku boss drops a Saiyan Blood Vial.")
+    public double vialDropChance = 0.25;
+
     public Stats saiyan = new Stats(0);
     public Stats elite_saiyan = new Stats(1);
     public Stats super_saiyan_blood = new Stats(2);
