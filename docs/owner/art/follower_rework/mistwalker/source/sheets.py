@@ -42,7 +42,7 @@ if __name__ == "__main__":
         s = json.load(open(os.path.join(HERE, "after.json"))); a = s["aim"]; w = dict(s["weapons"][0], **a["weapon"]); aim = spec("_pull3", pose=a["pose"]); aim = spec("_pull3", pose=a["pose"], weapons=[dict(w, mesh="../weapon/mistwalker_crossbow_pull3.txt")])
         S = lambda f, *a, **k: tile(f, 520, 520, *a, **k); g = V(*s["fist"]) / 16
         T = [("face", S(new, 0, 3, 1.2, (0, 1.72, 0), low, bow=False)), ("face, their left", S(new, -35, 6, 1.4, (0, 1.70, 0), low, bow=False)), ("back: hair, rain cloak, quiver", S(new, 170, 10, 2.5, (0, 1.2, 0))),
-             ("right fist on the wrapped wrist", S(new, 62, 8, 1.1, g)), ("the same hand from below, front", S(new, 25, -18, 1.1, g)), ("left hand under the fore-end", S(new, -38, 4, 1.3, g + (.3, .1, .2))),
+             ("right fist on the wrapped wrist", S(new, 62, 8, 1.1, g)), ("the same hand from below, front", S(new, 25, -18, 1.1, g)), ("left hand round the fore-end", S(new, -38, 4, 1.3, g + (.3, .1, .2))),
              ("arms and legs at 45 degrees", S(new, -40, 8, 2.75, (0, 1.2, 0), X)), ("45 degrees, other way", S(new, 40, 8, 2.75, (0, 1.2, 0), Z)), ("from above, their left", S(new, -120, 32, 2.6, (0, 1.2, 0), low, bow=False)),
              ("taking aim, cocked (designed pose)", S(aim, 15, 6, 2.6, (0, 1.25, .2))), ("taking aim, their right", S(aim, 75, 6, 2.6, (0, 1.25, .3))), ("taking aim, from behind", S(aim, 150, 14, 2.6, (0, 1.25, .2)))]
         board(T, 3, "Mistwalker Ranger (proposal): close views", "The aiming pose is designed here; the game's own pose may differ.", "look_details.png")

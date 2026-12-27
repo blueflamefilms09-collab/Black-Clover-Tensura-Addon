@@ -47,13 +47,13 @@
    "mesh": "../weapon/storm_cloud.txt",
    "tex": "../weapon/storm_cloud.png",
    "glow": "../weapon/storm_cloud_glow.png",
-   "length": 1.02,
+   "length": 0.96,
    "grip": 0.5,
    "tilt": 46,
    "at": [
-    8.5,
-    17.18,
-    8.73
+    7.22,
+    16.37,
+    7.84
    ]
   }
  ]

@@ -28,15 +28,15 @@ Ember Archmage is also red and gold: there it is a tall crown, orb staff and fir
 | Diadem, collar, plates, robe, mantle, sleeves, boots | 44 cubes | script (same fallback) |
 | Total on the skin | **74** (75 allowed), glow mask 0.6 % | |
 | Sceptre "First Strike" | 603 quads, 2.3 blocks | modelled in the Blender 5.3 Python module, no window; pixel colours painted by script |
-| Thundercloud | 434 quads, 1 block | the same |
+| Thundercloud | 434 quads, just under 1 block | the same |
 
-`skin_check.py` with `--geo` for both pieces: 0 FAIL. `after.json` with `source/groups.txt` ran through the unchanged baker (`tools/followers/bake_looks.py`, output to a temporary folder): 74 cubes, 1496 quads in all, 25 groups.
+`skin_check.py` with `--geo` for both pieces: 0 FAIL. `after.json` with `source/groups.txt` ran through the unchanged baker (`tools/followers/bake_looks.py`, output to a temporary folder): 74 cubes, 1,496 quads with glow, 25 groups.
 
 **Moves while idle:** three hair masses, side locks, earrings, pendants, cords, robe fronts and sides, mantle and its train, sleeves (`source/groups.txt`). The outer wisps of the cloud drift round it by themselves.
 
 ## Honest weak points
 - 74 cubes is over the 60 that STANDARD.md suggests for SSSR; this job allowed 75.
-- The hair locks are straight blocks with one or two bends; the card's thin curls are only hinted at. White looks light grey where it faces away from the light.
+- The hair locks end in stepped points and lie in two layers behind, but each is still a straight strip with one or two bends; the card's thin curls are only hinted at. White looks light grey where it faces away from the light.
 - From straight behind the diadem is hidden; the back is hair, collar and mantle.
 - With a leg swung 45 degrees forward the shin comes out between the front cloths. The cloths follow the legs in the groups, but only still poses were rendered.
 - The palm is the plain square Minecraft hand; the cloud hovers over it, it is not gripped.

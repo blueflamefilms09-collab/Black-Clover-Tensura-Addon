@@ -57,8 +57,8 @@ def briarheart():
         a0, a1 = (.36, .66) if s > 0 else (.10, .42); p0, p1 = at(a0), at(a1); mid = (p0[0] + p1[0]) / 2 + (p0[2] + p1[2]).normalized() * 6.2; shoot = bl.smooth_path([p0[0], p0[0].lerp(mid, .62) + Vector((0, 0, .8)), mid, p1[0].lerp(mid, .55) - Vector((0, 0, .6)), p1[0]], 2)
         tag(bl.sweep("shoot", shoot, M.rect(1, 1), vine, scale=lambda t: (1.35 - .3 * t, 1.35 - .3 * t), part="vine"), (0, 1, 0), "limb")
         q = p0[2]; blossom(mid + Vector((.3, 0, 1.1)), (.35, .12 * s, 1), 3.5); blossom(mid + Vector((.2, -.4 * s, -1.1)), (.45, .1, -1), 3.2)
-        for f, d, L in ((3, (.8, .5 * s, .5), 6.4), (6, (.9, -.3 * s, -.5), 6.0)): frond(shoot[f - 1], d, L, L * .56, 25)
-        for t, a, L in ((.25, 65, 6.6), (.56, 240, 6.0), (.76, 60, 5.4), (.97, 30, 5.2)) if s > 0 else ((.50, 60, 6.0), (.64, 300, 6.2), (.84, 240, 5.4)):
+        for f, d, L in ((4, (.55, .8 * s, 0), 7.0), (6, (.9, -.5 * s, 0), 7.0)): frond(shoot[f - 1], d, L, L * .56)      # flat between the two blossoms, only the tips look out
+        for t, a, L in ((.25, 65, 6.6), (.56, 240, 6.0), (.72, 250, 5.4), (.97, 30, 5.2)) if s > 0 else ((.50, 60, 6.0), (.60, 110, 6.0), (.84, 240, 5.4)):
             p, o = ring(t, math.radians(a)); frond(p, o + at(t)[1] * .55, L, L * .56, 40 * math.cos(a))
         t, a = (.80, 75) if s > 0 else (.66, 285); p, o = ring(t, math.radians(a)); blossom(p + o * .4, o, 2.9)
         box("nock", (M.STRING + .1, M.NOCK * s, 0), (3.2, 1.3, 3.2), silver, rot=(0, 0, -30 * s), role="limb")

@@ -11,13 +11,14 @@ from skin_kit import Skin, Armour
 from heads import paint_head
 
 HAIR = {"D": "#6e2416", "M": "#a03a1a", "L": "#cf5a22", "S": "#ee7f34", "O": "#ffb066"}                     # flat tones, no shading noise
+COIL = {"Q": "#f0a868", "q": "#a85a2c"}                                                                     # bright copper wire and the groove between two windings
 GLASS = {"1": "#1c4fa8", "2": "#3f8fe6", "3": "#a8e0ff"}                                                    # goggle glass; only the glint (3) gives light
 MATS = {"s": ["#a8604c", "#cc8464", "#e8a884", "#f6c4a0", "#ffdcc0"], "h": ["#6e2416", "#a03a1a", "#cf5a22", "#ee7f34", "#ffb066"],
         "b": ["#161d4c", "#212e76", "#2f449f", "#4662c0", "#6d8cdc"], "n": ["#0f1230", "#171c44", "#20285a", "#2c3670", "#3d4a88"],          # coat, its lining
         "c": ["#6a3018", "#9c5028", "#cc7c40", "#eba264", "#ffd29e"], "a": ["#664a34", "#8f6c4c", "#b8926a", "#d6b388", "#edd3a8"],          # copper piping, canvas apron
         "l": ["#2a1914", "#43291e", "#664029", "#8a5a3a", "#ae7e54"], "w": ["#8c88a8", "#b6b2ca", "#d9d6e6", "#f0eef7", "#ffffff"],          # leather, shirt
         "k": ["#17161f", "#22212d", "#302f3e", "#424152", "#59586c"], "i": ["#4c5164", "#737a90", "#a0a8bc", "#cbd2e0", "#f2f6ff"],          # trousers, steel
-        **{l: [c] * 5 for l, c in {**HAIR, **GLASS}.items()}}
+        **{l: [c] * 5 for l, c in {**HAIR, **GLASS, **COIL}.items()}}
 
 # ------------------------------------------------------------------ skin
 def skin():
@@ -90,17 +91,17 @@ def parts():
     def on(t, rad, z): q = math.radians(t); return np.array((rad * math.sin(q), 28.6 + rad * math.cos(q), z))
     bone = lambda t: "sway_crown" if abs(t) < 45 else "sway_mane_l" if t > 0 else "sway_mane_r"
     for t, R, bend, tone, w in ((-88, 9.0, -14, "mid", 4), (-54, 9.4, 12, "light", 4), (-17, 10.4, -12, "light", 5), (20, 9.6, 14, "mid", 4), (55, 9.6, -12, "light", 4), (90, 9.2, 14, "light", 4)):
-        a.strap(bone(t), on(t, 3.0, -1.6), on(t + bend, R, -2.2), w, 3, lock(tone, 4, 3, bend < 0), (0, .15, -1), seed=7)
-    for t, R, bend, tone, z in ((-108, 7.8, 26, "mid", 4.6), (-70, 8.4, 24, "light", 3.0), (-36, 9.0, 20, "mid", 5.0), (3, 9.8, 24, "light", 3.2), (39, 9.2, 24, "mid", 4.8)):          # they sweep back unevenly, so the mane is as deep as it is wide
+        a.strap(bone(t), on(t, 3.0, -1.0), on(t + bend, R, -1.4), w, 4, lock(tone, 4, 3, bend < 0), (0, .15, -1), seed=7)
+    for t, R, bend, tone, z in ((-40, 8.6, 16, "mid", 4.6), (0, 9.8, 20, "light", 3.2), (38, 8.8, -14, "mid", 4.8)):          # they sweep up and back unevenly; the sides stay free for the two coil towers
         a.strap(bone(t), on(t, 3.0, 1.0), on(t, R, z), 5, 3, lock(tone, 0), (0, 0, -1), over=.4, seed=8); a.strap(bone(t), on(t, R - .4, z), on(t + bend, R + 3.6, z + 2.4), 4, 2, lock("mid", 0, 3), (0, 0, -1), over=.4, seed=9)
     for x, p, tone in ((-2.2, (-4.6, 33.6, 10.6), "mid"), (2.0, (4.2, 35.2, 11.0), "light")): a.strap("sway_crown", (x, 31.0, 1.6), p, 5, 3, lock(tone, 3, 3, x > 0), (0, 1, -.3), seed=10)
-    a.strap("sway_mane_l", on(76, 3.0, 1.8), on(84, 11.0, 5.4), 5, 3, lock("mid", 0, 3), (0, 0, -1), seed=11); a.strap("sway_mane_l", on(112, 3.0, 2.2), on(118, 8.6, 6.0), 4, 2, lock("dark", 0, 3), (0, 0, -1), seed=11)
+    for s in (-1, 1): a.strap("sway_mane_r" if s < 0 else "sway_mane_l", on(s * 80, 3.0, 2.4), on(s * 96, 7.6, 4.2), 5, 4, lock("mid", 0, 3, s < 0), (0, 0, -1), seed=11)
     # ---- the nape: uneven ends over the collar
     N = "sway_nape"
-    for p, q, w, t in (((-2.6, 30.4, 3.8), (-4.4, 22.6, 6.8), 4, "mid"), ((.4, 30.8, 4.2), (.2, 21.4, 7.4), 4, "light"), ((3.0, 30.4, 3.8), (4.4, 23.4, 6.6), 4, "dark")): a.strap(N, p, q, w, 2, lock(t, 2, 2), (0, 0, 1), seed=11)
+    for p, q, w, t in (((-2.2, 30.4, 3.8), (-3.0, 22.8, 6.4), 5, "mid"), ((2.2, 30.8, 4.2), (2.6, 21.6, 6.8), 5, "light")): a.strap(N, p, q, w, 2, lock(t, 2, 2), (0, 0, 1), seed=11)
     # ---- the tied tail over their left shoulder, dark blue ribbon
     T = "sway_tail"; a.strap(T, (4.4, 26.2, 3.2), (7.4, 23.6, 3.4), 2, 2, lock("dark"), (0, .3, -1), seed=12)
-    a.one(T, [6.3, 21.9, 2.0], [3, 2, 3], "n", .1, [0, 0, 42], [7.8, 22.9, 3.4], seed=13, lift=1); a.strap(T, (8.0, 23.2, 2.0), (10.6, 24.4, 1.2), 2, 1, plain("b"), (0, .2, -1), over=.2, seed=14)
+    a.one(T, [6.3, 21.9, 2.0], [3, 2, 3], "n", .1, [0, 0, 42], [7.8, 22.9, 3.4], seed=13, lift=1)
     a.strap(T, (8.0, 22.8, 3.4), (10.4, 18.6, 3.6), 3, 2, lock("light", 1), (0, 0, -1), seed=15); a.strap(T, (10.4, 18.8, 3.6), (10.0, 14.6, 4.0), 2, 1, lock("mid", 0, 2), (0, 0, -1), seed=16)
     return a.save(ID + "_parts")
 
@@ -122,10 +123,9 @@ def armour():
     # ---- coat body, open in front over the apron: piped edges, three copper clasps on their left lapel
     fr = ["bbnn..nnbb" if y % 2 else "bbnn..nncc" for y in range(11)]; fr[8] = fr[10] = fr[0] = fr[1]
     one(B, [-5, 13, -2.6], [10, 11, 5], {"front": fr, "back": ["bbbbbbbbbb"] * 4 + ["cccccccccc"] + ["bbbbnnbbbb"] * 2 + ["bcllllllcb"] + ["bbbbnnbbbb"] * 3, "left": ["bbbbb"] * 11, "right": ["bbbbb"] * 11}, .2, seed=8)
-    # ---- the tall collar, standing open: two wings and the back
+    # ---- the tall collar, standing open: two wings (behind the neck the mane and the pack cover it)
     wing = lambda f: {"front": f, "back": [r[::-1].replace("n", "b") for r in f], "left": ["c"] * 4, "right": ["c"] * 4, "top": ["cccc"]}
     one(B, [-6.4, 22.0, -3.6], [4, 4, 1], wing(["cccc", "cnnn", "cnnn", "cnnn"]), 0, [22, 30, -24], [-3.6, 22.0, -3.1], seed=9); one(B, [2.4, 22.0, -3.6], [4, 4, 1], wing(["cccc", "nnnc", "nnnc", "nnnc"]), 0, [22, -30, 24], [3.6, 22.0, -3.1], seed=10)
-    one(B, [-4.5, 22.6, 2.6], [9, 4, 1], {"front": ["c" * 9] + ["n" * 9] * 3, "back": ["c" * 9] + ["b" * 9] * 3, "left": ["c"] * 4, "right": ["c"] * 4, "top": ["c" * 9]}, 0, [-14, 0, 0], [0, 22.6, 3], seed=11)
     # ---- canvas apron: bib with copper rivets, a brass buckle on the strap, burn marks; the skirt hangs from the belt
     bib = ["caaaac", "laaaal", "aaaaaa", "aaakka", "aaakaa", "aaaaaa", "aaaaaa", "akaaaa", "aaaaaa"]
     one(B, [-3, 12.8, -3.3], [6, 9, 1], {"front": bib, "left": ["l"] * 9, "right": ["l"] * 9, "top": ["a" * 6]}, -.05, seed=12)
@@ -145,8 +145,15 @@ def armour():
     cape = {f: cloth(5, 4, "b", "b") for f in ("front", "back", "left", "right")} | {"top": ["bbbbb"] * 5}
     one("armorRightArm", [-8.7, 20.6, -2.5], [5, 4, 5], cape, .25, [0, 0, 9], [-5, 24, 0], seed=24); one("armorLeftArm", [3.7, 20.6, -2.5], [5, 4, 5], cape, .25, [0, 0, -9], [5, 24, 0], seed=25)
     # ---- the copper coil on their right hip, with its bent pipe into the belt
-    coil = four(lambda w, h: ["l" * w if y % 2 else "c" * w for y in range(h)], 3, 5, 3, "c"); P = [-6.6, 12, 2.6]; R = [0, 0, 6]
+    coil = four(lambda w, h: ["q" * w if y % 2 else "Q" * w for y in range(h)], 3, 5, 3, "c"); P = [-6.6, 12, 2.6]; R = [0, 0, 6]
     one(B, [-7.9, 6.4, 1.2], [3, 5, 3], coil, .3, R, P, seed=26); one(B, [-8.4, 11.0, .7], [4, 1, 4], "i", .05, R, P, seed=27, lift=-1); a.strap(B, (-6.4, 11.6, 2.6), (-4.6, 14.6, 2.6), 1, 1, plain("i"), over=0, seed=28, inflate=.15)
+    # ---- the pack of two coil towers: a riveted copper box on the back, a wound copper core, a wide brass ring and a steel ball on each. They lean out past the mane, so they are part of the outline
+    box = ["ccccccccc", "cllllllic", "clkkkkklc", "clllllllc", "clkkkkklc", "clllllllc", "cilllllic", "ccccccccc"]                  # a vent with two slots, steel rivets
+    one(B, [-4.5, 13.6, 3.2], [9, 8, 3], {"back": box, "front": ["l" * 9] * 8, "left": ["ccc"] + ["clc"] * 6 + ["ccc"], "right": ["ccc"] + ["clc"] * 6 + ["ccc"], "top": ["c" * 9] * 3, "bottom": ["l" * 9] * 3}, .1, seed=30)
+    wound = lambda w, h, d: four(lambda p, q: ["q" * p if y % 2 else "Q" * p for y in range(q)], w, h, d, "c"); ring = lambda w, h, d: four(lambda p, q: ["O" * p, "c" * p], w, h, d, "c")
+    for s in (-1, 1):
+        top, foot = np.array((s * 11.6, 32.0, 7.2)), np.array((s * 4.4, 17.6, 4.3)); up = (top - foot) / np.linalg.norm(top - foot)
+        a.strap(B, top, foot, 4, 4, wound, over=0, seed=31); a.strap(B, top + up * 1.2, top - up * .8, 7, 7, ring, over=0, inflate=.1, seed=32); a.strap(B, top + up * 2.6, top + up * 1.6, 3, 3, plain("i"), over=0, inflate=.3, seed=33, lift=1)
     return a.save(ID + "_armour")
 
 if __name__ == "__main__":

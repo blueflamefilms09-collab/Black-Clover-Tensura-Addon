@@ -90,20 +90,19 @@ def coat(w, h, d, miss, vine, edge, top=False, end=False):
 STEM = [*((2, y, "g") for y in range(1, 6)), (1, 1, "L"), (3, 2, "L"), (1, 3, "L"), (3, 4, "L")]
 
 def parts():
-    P = (0, 24, 0); H = "x_head"; a = hp.Kit({H: (None, P, ""), "sway_wisps": (H, (0, 29, -4), ""), "sway_earring": (H, (4.6, 26.4, -.4), ""), "sway_braid_1": (H, (2.2, 25.8, 4.2), ""), "sway_braid_2": ("sway_braid_1", (8.0, 20.8, 7.0), ""), "sway_braid_3": ("sway_braid_2", (9.6, 15.0, 7.4), "")})
+    P = (0, 24, 0); H = "x_head"; a = hp.Kit({H: (None, P, ""), "sway_earring": (H, (4.6, 26.4, -.4), ""), "sway_braid_1": (H, (2.2, 25.8, 4.2), ""), "sway_braid_2": ("sway_braid_1", (8.0, 20.8, 7.0), ""), "sway_braid_3": ("sway_braid_2", (9.6, 15.0, 7.4), "")})
     # ---- the crown: one thick braid laid over the head from ear to ear, behind the parting
     C = [(-4.9, 26.8, 1.6), (-5.4, 29.6, .9), (-4.6, 32.2, .2), (-2.0, 33.6, -.2), (.9, 33.9, .2), (3.6, 33.2, -.1), (5.3, 31.0, .5), (5.2, 27.6, 1.5)]
     for i in range(7):
         p, q = C[i], C[i + 1]; m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 29); a.strap(H, (p[0], p[1], p[2] - .35 * (-1) ** i), (q[0], q[1], q[2] + .35 * (-1) ** i), 4, 2, plait("D", "M", "S" if 1 < i < 5 else "N", i % 2 == 0), (m[0], m[1], .25 * (-1) ** i), over=.8, seed=i)
-    # ---- parted fringe: swept off the brow, a long lock beside each cheek, a thin one that never reaches the eye
+    # ---- parted fringe: swept off the brow, a long lock beside each cheek, one thin one that never reaches the eye
     for s in (-1, 1):
         a.strap(H, (s * .2, 32.5, -4.3), (s * 3.9, 29.9, -5.0), 3, 1, lock("D", "N", "S", 0, s > 0), (s * .2, .15, -1), seed=11)
         a.strap(H, (s * 4.2, 31.0, -4.4), (s * 5.4, 24.6, -4.6), 2, 1, lock("D", "M", "S", 2, s > 0), (s * .8, 0, -1), seed=12)
-        a.strap(H, (s * .5, 32.4, -4.7), (s * (2.6 if s < 0 else 1.9), 29.3 if s < 0 else 29.9, -5.3), 1, 1, lock("N", "N", "S", 0), (0, 0, -1), seed=13)
-    a.path("sway_wisps", [(-4.8, 28.6, -3.6), (-7.0, 27.2, -4.0), (-9.4, 27.7, -4.2)], [1, 1], 1, lock("M", "M", "S"), lock("M", "M", "M"), (0, 0, -1), 14, over=.4); a.strap("sway_wisps", (4.9, 28.4, -3.4), (7.4, 26.2, -3.8), 1, 1, lock("M", "M", "M"), (0, 0, -1), seed=16)
+    a.strap(H, (-.5, 32.4, -4.7), (-2.6, 29.3, -5.3), 1, 1, lock("N", "N", "S", 0), (0, 0, -1), seed=13)
     # ---- silver leaves pinned to the braid over both ears
     for s in (-1, 1):
-        for y, L in ((30.4, 4.6), (27.8, 4.4), (25.5, 3.4)): a.strap(H, (s * 5.2, y, -3.7), (s * (5.2 + .76 * L), y + .65 * L, -3.9), 2, 1, lambda w, h, d: sheet([x[::-1] if s < 0 else x for x in ["g.", "lL", "lL", "lL"][:h - 1] + [".L"]], d), (s * .25, .1, -1), over=-.2, seed=20)
+        for y, L in ((29.8, 3.6), (27.4, 3.0)): a.strap(H, (s * 5.3, y, -3.4), (s * (5.3 + .5 * L), y + .86 * L, -3.0), 2, 1, lambda w, h, d: sheet([x[::-1] if s < 0 else x for x in ["g.", "lL", "gl", "lL"][:h - 1] + [".L"]], d), (s * .25, .1, -1), over=-.2, seed=20)
     a.one("sway_earring", [4.3, 22.6, -1.2], [1, 4, 2], {"left": ["v.", "lL", "*l", ".l"], "right": [".v", "Ll", "l*", "l."], "front": ["v", "L", "l", "."], "back": [".", "l", "l", "l"]}, 0, seed=22)
     # ---- the long braid falls behind the left shoulder and turns from black to silver
     B = [(2.0, 26.4, 4.4), (5.2, 24.0, 6.0), (8.0, 21.0, 6.9), (9.4, 17.7, 7.2), (9.7, 14.3, 7.4), (9.0, 11.0, 7.9), (7.9, 8.2, 8.5)]; tone = [("D", "M", "N"), ("M", "N", "a"), ("N", "a", "c"), ("a", "c", "e"), ("c", "e", "f"), ("c", "f", "i")]
@@ -115,12 +114,12 @@ def armour():
     P = (0, 24, 0); T = "armorBody"; RL, LL, RA, LA = "armorRightLeg", "armorLeftLeg", "armorRightArm", "armorLeftArm"
     a = hp.Kit({T: (None, P, ""), "sway_strap": (T, (2.4, 12.6, -3.2), ""), RA: (None, (-5, 22, 0), ""), LA: (None, (5, 22, 0), ""), RL: (None, (-2, 12, 0), ""), LL: (None, (2, 12, 0), ""), "sway_coat_r": (RL, (-3.2, 12.6, 1.5), ""), "sway_coat_r_end": ("sway_coat_r", (-5, 6.5, 3), ""), "sway_coat_l": (LL, (3.2, 12.6, 1.5), ""), "sway_coat_l_end": ("sway_coat_l", (5, 6.5, 3), "")})
     # ---- cuirass: two breast plates grown over by iron vine, the white shirt between them; the back is coat with one silver spray
-    front = ["TTuWWuTT", "u43WW34u", "32233223", "322gL223", "22g33222", "2gL33222", "g2233222", "33333333"]; back = ["33333333", "TTTLLTTT", "TLTggTLT", "TTLggLTT", "TLTggTLT", "TTLggLTT", "TTTggTTT", "TTTTTTTT"]; side = ["2222", "3uu2", "3uu2", "3uu2", "3uu2", "2uu1", "1111", "0000"]
+    front = ["TTuuuuTT", "u43uu34u", "32233223", "322gL223", "22g33222", "2gL33222", "g2233222", "33333333"]; back = ["33333333", "TTTLLTTT", "TLTggTLT", "TTLggLTT", "TLTggTLT", "TTLggLTT", "TTTggTTT", "TTTTTTTT"]; side = ["2222", "3uu2", "3uu2", "3uu2", "3uu2", "2uu1", "1111", "0000"]
     a.one(T, [-4, 16, -2], [8, 8, 4], {"front": front, "back": back, "left": side, "right": [r[::-1] for r in side], "top": ["TTTTTTTT"] * 4, "bottom": ["00000000"] * 4}, .6, seed=1)
     lame = ["22222222", "11111111", "22222222", "11111111"]; a.one(T, [-4, 12.4, -2], [8, 4, 4], {"front": lame, "back": ["TTTTTTTT", "1uuuuuu1", "TTTTTTTT", "1uuuuuu1"], "left": ["3uu1", "1uu0", "3uu1", "1uu0"], "right": ["1uu3", "0uu1", "1uu3", "0uu1"]}, .35, seed=2)
     a.strap(T, (0, 15.6, -2.95), (0, 10.2, -3.5), 5, 1, lambda w, h, d: sheet(["33333", "22322", "32323", ".232.", "..3..", ".....", "....."][:h], d, "3"), seed=3)
     # ---- the frilled neckcloth and the high collar
-    a.one(T, [-1.5, 20.2, -3.7], [3, 3, 1], sheet(["uLu", "WYW", "Y.Y"], 1, "u"), .1, [-10, 0, 0], [0, 22.8, -3.2], seed=4); a.one(T, [-1, 18.6, -3.6], [2, 3, 1], sheet(["YW", "WX", "X."], 1, "W"), 0, [-6, 0, 0], [0, 21, -3.2], seed=5)
+    a.one(T, [-2.5, 20.4, -3.7], [5, 3, 1], sheet(["uuLuu", "XWLWX", "W.X.W"], 1, "u"), .1, [-10, 0, 0], [0, 23, -3.2], seed=4)
     for s in (-1, 1):
         R = ["3333.."[::-1], "UTTT3.", "TTuTT3", "TTTuT3"]; R[0] = "3333.."; o, i = R, [r.replace("T", "X").replace("U", "X").replace("u", "X") for r in R]
         a.one(T, [s * 4.6 - .5, 22.4, -3.4], [1, 4, 6], {"left" if s > 0 else "right": [r[::-1] for r in o] if s > 0 else o, "right" if s > 0 else "left": i if s > 0 else [r[::-1] for r in i], "front": [".", ".", "T", "T"], "back": ["3", "T", "T", "T"], "top": ["3"] * 4 + ["."] * 2}, .05, [0, 0, s * -10], [s * 4.6, 22.4, 0], seed=6)
@@ -131,10 +130,18 @@ def armour():
         a.one(b, [s * x - (w if s < 0 else 0), y, -d / 2], [w, h, d], {"front": f, "back": bk, e: sides, "top": (lambda m: ["3" * w] + [m] * (d - 2) + ["3" * w])("4" + "2" * (w - 1) if s < 0 else "2" * (w - 1) + "4")}, inflate, [0, 0, s * turn], [s * x, y + h, 0], seed=seed)
     top = ["33333", "22gL2", "2g222", "44444"], ["333333", "222gL2", "2gg222", "444444"]; low = ["2222", "1111", "1111", "3333"], ["222222", "111111", "111111", "333333"]        # a mid tone, a dark hollow, a bright rim that runs out in a point
     lamed(RA, -1, 3.6, 22.2, 5, 4, 6, 20, *top, .15, 10); lamed(RA, -1, 4.9, 19.0, 4, 4, 6, 26, *low, .1, 11); lamed(LA, 1, 3.6, 22.2, 5, 4, 6, 20, *top, .1, 13)
-    # ---- gauntlets with a crown of points; the vine that gave them their name climbs the free arm
-    for s, b in ((-1, RA), (1, LA)):
-        x = -7 if s < 0 else 4; g3 = ["3.3", "333", "222", "444"]; g4 = ["3..3", "3333", "2222", "4444"]; a.one(b, [x, 13.4, -2], [3, 4, 4], {"front": g3, "back": g3, "left": g4, "right": [r[::-1] for r in g4]}, .5, seed=16)
-    V = {"front": ["...", "l..", "Ll.", ".Ll", "...", "...", "l.."], "left": ["....", "....", "....", "....", "l.L.", ".lL.", "..ll"], "back": ["..l", ".lL", "l.L", "...", "...", "...", "..."], "right": ["l...", ".l..", "..lL", "...l", "....", "....", "...."]}; a.one(LA, [4, 16.6, -2], [3, 7, 4], V, .38, seed=18)
+    # ---- a gauntlet on the sword arm only; the free arm wears the vine that gave them their name: iron as thick as a finger, twice round the arm from the wrist to the shoulder, with thorns and three leaves
+    for s, b in ((-1, RA),):
+        x = -7; g3 = ["3.3", "333", "222", "444"]; g4 = ["3..3", "3333", "2222", "4444"]; a.one(b, [x, 13.4, -2], [3, 4, 4], {"front": g3, "back": g3, "left": g4, "right": [r[::-1] for r in g4]}, .5, seed=16)
+    W = [(3.9, 12.6, -2.8), (7.8, 14.4, -2.8), (7.8, 16.6, 2.7), (3.9, 18.2, 2.7), (3.9, 18.4, -2.8), (7.8, 20.2, -2.8), (7.8, 22.0, 2.7)]; F = [(0, 0, -1), (1, 0, 0), (0, 0, 1), None, (0, 0, -1), (1, 0, 0)]      # the stretch between arm and body is never seen, so it is not built
+    def iron(w, h, d):
+        """a stem with a green bloom on the iron: lit on one edge, dark on the other, a knot now and then"""
+        R = ["gV" if y % 5 == 4 else "lg" for y in range(h)]; return {"front": R, "back": [r[::-1] for r in R], "left": ["V" * d if y % 5 == 4 else "g" * d for y in range(h)], "right": ["l" * d for y in range(h)], "top": ["lg"] * d, "bottom": ["gV"] * d}
+    for k, f in enumerate(F):
+        if f: a.strap(LA, W[k], W[k + 1], 2, 2, iron, f, over=.9, seed=60 + k)
+    leafy = lambda w, h, d: sheet([".g", "lL", "Ll", "lL"][:h - 1] + ["L."], d); thorn = lambda w, h, d: four(lambda x, y: (["g", "l", "L"] * 2)[:y], w, h, d, "g")
+    for p, q, f in (((7.4, 14.8, -3.4), (8.6, 18.2, -4.8), (.3, 0, -1)), ((8.6, 19.8, -1.6), (11.0, 16.6, -2.2), (.6, .4, -1))): a.strap(LA, p, q, 2, 1, leafy, f, over=.4, seed=70)
+    for p, q in (((8.4, 15.6, .4), (11.0, 16.4, .4)), ((5.6, 19.2, -3.4), (5.2, 19.8, -5.6))): a.strap(LA, p, q, 1, 1, thorn, (0, 1, .1), over=0, seed=74)
     # ---- belts: one round the waist, one that hangs from its buckle over the left thigh
     a.one(T, [-4, 10.6, -2], [8, 2, 4], {"front": ["BB333BBB", "BC3B3CCB"], "back": ["BBBBBBBB", "CBCCCCBC"], "left": ["BBBB", "BCCB"], "right": ["BBBB", "BCCB"], "top": ["BBBBBBBB"] * 4, "bottom": ["BBBBBBBB"] * 4}, .75, seed=20)
     a.strap("sway_strap", (1.2, 12.0, -3.3), (5.4, 6.6, -3.5), 2, 1, lambda w, h, d: sheet((["CB", "CB", "33", "B3", "33", "CB", "CB", "C."])[:h], d, "B"), (0, 0, -1), seed=21)

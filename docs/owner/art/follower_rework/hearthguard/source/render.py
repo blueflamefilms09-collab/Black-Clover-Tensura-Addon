@@ -33,8 +33,8 @@ def details(out):
     low = {"arm_r": [4, 5, 0], "arm_l": [4, 5, 0]}; W = {"arm_r": [45, 0, 0], "arm_l": [-45, 0, 0], "leg_r": [-45, 0, 0], "leg_l": [45, 0, 0]}; X = {k: [-v[0], 0, 0] for k, v in W.items()}; S = lambda f, *a: tile(f, 520, 520, *a)
     T = [("face", S(e, 0, 3, .95, (0, 1.72, 0), low)), ("face, their left", S(e, -40, 10, 1.15, (0, 1.72, 0), low)), ("curls and bun from behind", S(e, 150, 16, 1.25, (0, 1.72, 0), low)),
          ("clothes, empty hands", S(e, -18, 6, 2.35, (0, 1.08, 0), low)), ("back: scarf-cape", S(e, 165, 8, 2.35, (0, 1.08, 0), low)), ("back, their left, with the weapons", S(f, -140, 14, 2.6, C)),
-         ("right fist on the hammer", S(f, 60, 6, 1.0, (-.35, 1.3, .4))), ("right fist from the front", S(f, 8, 12, 1.0, (-.35, 1.35, .4))), ("left fist on the grip bar", S(f, -118, 16, .95, (.6, 1.0, .5))),
+         ("right fist on the hammer", S(f, 60, 6, 1.0, (-.35, 1.3, .4))), ("right fist from the front", S(f, 8, 12, 1.0, (-.35, 1.35, .4))), ("left fist between the posts of the grip bar, from below", S(f, -125, -20, .8, (.62, .93, .6))),
          ("the fire in the shield", S(f, -14, 4, .95, (.62, .62, .7))), ("arms and legs at 45 degrees", S(e, -40, 8, 2.6, C, W)), ("45 degrees, other way", S(e, 40, 8, 2.6, C, X))]
     P.sheet(T, 3, "Hearthguard Squire (proposal): close views", f"{f.cubes} cubes on top of the skin.").save(out)
 if __name__ == "__main__":
-    k = sys.argv[1]; d = {"weapon": "weapon.png", "look": "look_before_after.png", "details": "look_details.png"}[k]; {"weapon": weapon, "look": look, "details": details}[k](sys.argv[2] if len(sys.argv) > 2 else os.path.join(OUT, d))
+    k = sys.argv[1]; d = {"weapon": "weapon/weapon.png", "look": "look_before_after.png", "details": "look_details.png"}[k]; {"weapon": weapon, "look": look, "details": details}[k](sys.argv[2] if len(sys.argv) > 2 else os.path.join(OUT, d))

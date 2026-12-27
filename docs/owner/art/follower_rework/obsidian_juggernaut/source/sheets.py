@@ -2,7 +2,7 @@
 import os, sys
 sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "..", "_tool"))
 import preview as P
-OUT, C, want = os.path.join(HERE, ".."), (0, 1.36, 0), sys.argv[1:] or ["before_after", "details", "weapon"]
+OUT, C, want = os.path.join(HERE, ".."), (0, 1.42, 0), sys.argv[1:] or ["before_after", "details", "weapon"]
 new = P.Follower(os.path.join(HERE, "after.json")); new.long = round(P.json.load(open(os.path.join(HERE, "after.json")))["weapons"][0]["length"], 1)
 def tile(f, w, h, yaw, pitch, across, c, pose=None, keep=None):
     v = P.View(w, h, yaw, pitch, across, c); all_ = f.parts; f.parts = [q for q in all_ if keep is None or keep(q)]; f.draw(v, pose); f.parts = all_; return v.image()
@@ -10,7 +10,7 @@ def save(im, name): im.save(os.path.join(OUT, name)); print(name, im.size)
 fist = lambda q: q[0] == "arm_r" and q[3].shape[1] == 256
 if "before_after" in want:
     old = P.Follower(os.path.join(HERE, "before.json")); V = (("front", 0, 5), ("three-quarter", 35, 14), ("right side", 90, 5), ("back", 180, 5))
-    row = lambda f, foot: P.sheet([(l, tile(f, 520, 560, y, p, 3.0, C)) for l, y, p in V], 4, f.name, foot)
+    row = lambda f, foot: P.sheet([(l, tile(f, 520, 560, y, p, 3.1, C)) for l, y, p in V], 4, f.name, foot)
     a, b = row(old, "No cubes, no weapon of their own. Same camera and scale below."), row(new, f"{new.cubes} cubes on top of the skin (75 allowed), the giant fist {new.weapon_quads} quads (limit 1500).  Skin and pieces script-made; the fist modelled in the Blender Python module.")
     o = P.Image.new("RGB", (a.width, a.height + b.height)); o.paste(a, (0, 0)); o.paste(b, (0, a.height)); save(o, "look_before_after.png")
 if "details" in want:

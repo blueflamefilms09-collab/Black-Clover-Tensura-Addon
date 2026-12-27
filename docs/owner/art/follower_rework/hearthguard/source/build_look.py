@@ -12,7 +12,7 @@ from heads import paint_head
 
 MATS = {"s": ["#6b3626", "#8c4c33", "#ad6642", "#c98055", "#e3a274"], "h": ["#1a1112", "#271a19", "#362522", "#4b352b", "#664a38"],
         "r": ["#54201e", "#6b2920", "#7f3326", "#8d3e2b", "#a14d34"], "q": ["#42171a"] * 2 + ["#54201e"] * 3, "c": ["#4a0f1a", "#6b1820", "#8c2628", "#a93a34", "#c65b4a"], "C": ["#350a15", "#4a0f1a", "#6b1820", "#8c2628", "#a93a34"],
-        "m": ["#383743", "#55545f", "#787681", "#9f9ba0", "#cbc4c0"], "i": ["#787681", "#9f9ba0", "#bdb7b6", "#d9d1ca", "#f2ebdf"], "d": ["#24222c", "#2f2d38", "#383743", "#474652", "#55545f"],
+        "m": ["#383743", "#55545f", "#787681", "#9f9ba0", "#cbc4c0"], "i": ["#66646e", "#85828a", "#a39ea1", "#bdb7b6", "#d9d1ca"], "n": ["#383743", "#474652", "#55545f", "#66646e", "#787681"], "d": ["#24222c", "#2f2d38", "#383743", "#474652", "#55545f"],
         "b": ["#1f1314", "#33201c", "#4e3227", "#6b4836", "#8c674c"], "k": ["#170f12", "#21161a", "#2d1f21", "#3b2a2a", "#4b3735"], "f": ["#8f7d78", "#b09f97", "#cdbeb3", "#e2d7cb", "#f5ede1"], "o": ["#86452a", "#a85a34", "#c8784a", "#dc9a5c", "#f6cf95"]}
 P4 = lambda r: "|".join([r] * 4)
 def quilt(w, h, m="r", s=0, pin=True):
@@ -35,13 +35,10 @@ def skin():
             s.px("head", "back", x, y, ("h", 1 + (x % 3 == 0 and y < 3)) if y < 4 else ("h", 2) if y < 6 else ("s", 1 if y == 6 else 2))
             if y < 3: s.px("head", "back", x, y, ("h", 2 if (x + y) % 3 else 3), over=True)
     for f, q in (("right", 5), ("right", 4), ("left", 2), ("left", 3)): s.px("head", f, q, 3, ("s", 1))                     # the stripe cut into the shaved side
-    for x in (0, 1, 2, 5, 6, 7): F(x, 1, ("h", 2 if x % 2 else 1), over=True)
-    for a, b, n in ((0, 1, 2), (7, 6, 5)):                         # eye: a strong slanted brow, dark lash and outer corner, white, warm brown iris
-        F(a, 2, ("h", 2)); F(b, 2, ("h", 1)); F(b, 3, ("h", 0)); F(n, 3, ("h", 0)); F(a, 3, ("s", 2)); F(b, 4, "#cdb8ac"); F(n, 4, "#3d160f"); F(b, 5, "#fff6ea"); F(n, 5, "#a04a22"); F(a, 4, ("s", 1)); F(a, 5, ("s", 2))
-    for x in (0, 7): F(x, 6, "#bd6a48")
-    F(1, 6, "#d08a5e"); F(6, 6, "#d08a5e"); F(3, 5, ("s", 4)); F(4, 5, ("s", 2)); F(3, 6, "#7c3a2c"); F(4, 6, "#7c3a2c"); F(5, 6, "#935040"); F(2, 6, ("s", 2))      # one-sided smile
-    for x in (2, 3, 4, 5): F(x, 7, ("h", 2 if x in (3, 4) else 1))
-    F(3, 7, ("h", 3), over=True); F(4, 7, ("h", 2), over=True)
+    # the face, chosen from six painted versions: straight brows, a dark lash over the whole eye, white and warm brown iris below it, a one-sided smile, chin beard
+    ink = {"H": "#362522", "h": "#1f1413", "d": "#24120f", "w": "#efe4d6", "b": "#a45a24", "m": "#5e2a22", "n": "#8a4a35", "r": "#bd6a48", "2": "#a05d3c", "3": "#ad6642", "4": "#bd7650", "5": "#cd8a60"}
+    for y, r in enumerate(("HHHHHHHH", "34444443", "3hh44hh3", "24433442", "3dd44dd3", "3wb43bw3", "r4nmmn5r", "234hhH32")):
+        for x, c in enumerate(r): F(x, y, ink[c])
     # padded brick-red coat under everything, leather trousers seat, quilted legs, boots
     Q = quilt(24, 12); s.strip("body", Q[:9] + [P4("bbbb").replace("|", "") + "b" * 8] + Q[10:], seed=5, folds=.1); s.cap("body", "top", ["cccccccc"] * 4); s.cap("body", "bottom", ["rrrrrrrr"] * 4)
     s.strip("body", ["cccc|cccccccc|cccc|cccccccc"] + ["....|........|....|........"] * 9 + ["rqrq|rqrqrqrq|rqrq|rqrqrqrq", "qrqr|qrqrqrqr|qrqr|qrqrqrqr"], over=True, seed=9, lift=1)
@@ -67,7 +64,7 @@ def scarf(w, h, d): return four(lambda a, b: knit(a, b), w, h, d, "c")
 def scarf_end(w, h, d): return four(lambda a, b: fringe(knit(a, b), 3), w, h, d) | {"top": ["c" * w] * d}
 def cape(w, h, d): return four(lambda a, b: ["".join("C" if x % 3 == 2 else "c" for x in range(a)) for _ in range(b)], w, h, d, "C")
 def cape_end(w, h, d): return four(lambda a, b: fringe(["".join("C" if x % 3 == 2 or y == b - 5 else "c" for x in range(a)) for y in range(b)], 3), w, h, d) | {"top": ["c" * w] * d}
-def plate(w, h, d, m="m", nail=True, low="d"):
+def plate(w, h, d, m="m", nail=True, low="n"):
     """iron: a pale upper edge, a dark lower edge, a nail in the corners of the wide faces"""
     def fn(a, b): R = [list(("i" if y == 0 else low if y == b - 1 else m) * a) for y in range(b)]; [R[b - 2].__setitem__(x, "i") for x in ((0, a - 1) if a > 3 else ()) if nail and b > 2]; return ["".join(r) for r in R]
     return four(fn, w, h, d, m)
@@ -105,14 +102,14 @@ def armour():
     strap(a, B, (5.6, 22.4, -4.2), (-5.0, 19.8, -4.7), 3, 1, scarf, over=.3, seed=10, lift=1)
     group(a, "armour", "scarf", B, lambda: path(a, B, [(-3.4, 20.6, -4.6), (-3.9, 16.0, -5.0), (-4.9, 9.4, -5.6)], 4, 1, scarf, scarf_end, seed=11, lift=1))
     # ---- the scarf-cape: three falls in two lengths, blown to the hammer side
-    F = [((3.4, 23.0, 3.4), (3.4, 14.0, 5.2), (2.4, 5.6, 7.4), 5), ((-.6, 23.4, 3.8), (-1.6, 13.4, 6.2), (-3.6, 4.6, 9.2), 6), ((-4.6, 23.0, 3.2), (-6.4, 14.0, 5.6), (-9.6, 6.6, 9.6), 5)]
+    F = [((3.2, 23.4, 4.9), (3.3, 14.0, 5.9), (2.4, 5.6, 7.4), 5), ((-.6, 23.7, 4.7), (-1.6, 13.4, 6.6), (-3.6, 4.6, 9.2), 6), ((-4.4, 23.4, 4.6), (-6.4, 14.0, 6.2), (-9.6, 6.6, 9.6), 5)]
     group(a, "armour", "cape", B, lambda: [strap(a, B, p, q, w, 1, cape, (0, 0, 1), over=1, seed=20 + i, lift=i % 2) for i, (p, q, _, w) in enumerate(F)])
     group(a, "armour", "cape_end", B, lambda: [strap(a, B, q, e, w, 1, cape_end, (0, 0, 1), over=.6, seed=24 + i, lift=i % 2) for i, (_, q, e, w) in enumerate(F)])
     # ---- arms: fur collar under a domed shoulder with a second plate below it, fur cuff, leather bracer with an iron splint
     for s, b in ((-1, RA), (1, LA)):
         X = lambda x, w: x if s > 0 else -x - w                     # x measured from the middle outwards
-        one(b, [X(3.6, 6), 23.4, -3], [6, 3, 6], plate(6, 3, 6), .1, [0, 0, s * 9], [s * 4, 24.5, 0], seed=30); one(b, [X(4.6, 5), 20.2, -3], [5, 3, 6], plate(5, 3, 6), -.1, [0, 0, s * 5], [s * 4, 22, 0], seed=31)
-        one(b, [X(4.2, 2), 22.6, -3], [2, 4, 6], furs(2, 4, 6), .2, [0, 0, s * 5], [s * 4, 24, 0], seed=32)                 # the fur lining beside the neck
+        one(b, [X(4.4, 5), 22.5, -3], [5, 3, 6], plate(5, 3, 6), .1, [0, 0, s * 9], [s * 4, 24.5, 0], seed=30); one(b, [X(4.7, 5), 19.4, -3], [5, 3, 6], plate(5, 3, 6), -.1, [0, 0, s * 5], [s * 4, 22, 0], seed=31)
+        one(B, [X(3.9, 2), 23.5, -2.5], [2, 3, 5], furs(2, 3, 5), .2, [0, 0, s * -10], [s * 4, 24, 0], seed=32)            # the fur lining beside the neck: on the body, so a raised arm does not push it through the cape
         one(b, [X(4, 4), 13.6, -2], [4, 4, 4], four(lambda w, h: ["bbbb", "kkkk", "bbbb", "kkkk"], 4, 4, 4, "b"), .5, seed=33); one(b, [X(3.5, 5), 17.2, -2.5], [5, 2, 5], furs(5, 2, 5), .15, seed=34)
         one(b, [X(8.2, 1), 13.4, -1.5], [1, 5, 3], plate(1, 5, 3), .1, seed=35)
     # ---- hips and legs: two overlapping iron plates on each hip, nailed knee plates, heavy boots

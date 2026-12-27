@@ -56,15 +56,22 @@ def harpoon():
     for s, y, k in ((1, 82, .92), (-1, 77, .92), (1, 71.5, .62), (-1, 88.5, .55)): blade("barb", [(s * 2.0, y + 8 * k), (s * 8.0 * k + s, y + 4.5 * k), (s * 16.0 * k, y - 6.5 * k), (s * 7.6 * k, y - .5 * k), (s * 2.0, y - 1.5)], 1.35)
     for s, y in ((1, 84), (-1, 76)):                          # two smaller ones square to them, so it is a harpoon from every side
         ob = blade("barb", [(2.0, y + 6), (7.0, y + 3), (11.0, y - 5), (5.4, y), (2.0, y - 1)], 1.2); bl.move(ob, rot=(0, 90 * s, 0))
-    edge = [(3, 97), (8, 103.5), (6.6, 111), (4.0, 121), (0, 134.5)]
+    for y in (66.0,): box("band", (0, y, 0), (5.2, 1.6, 5.2), brass, **S)
+    LONG = 14                                                # the head and its socket sit this much further out on the shaft, and the head is a quarter broader
+    for o in list(bpy.context.scene.collection.objects):
+        if o.get("role") == "shot":
+            for v in o.data.vertices:
+                if v.co.y > 69.9 or not o.name.startswith(("shaft", "band")) and v.co.y > 60: v.co.y += LONG
+                if o.name.startswith(("point", "barb")): v.co.x *= 1.22; v.co.z *= 1.22
+    edge = [(3.6, 111), (9.8, 117.5), (8.0, 125), (4.9, 135), (0, 148.5)]
     for s in (1, -1): aura_strip("edge_light", [Vector((s * x * .9, y, 0)) for x, y in edge], [Vector((s * (x + 5.0), y + 2.5, 0)) for x, y in edge], "deep", .38, fade=[.0, .9, 1, 1, .5], role="shot")
     # ---- the loose end: links from the cage, hanging, with a barbed hook of bone-pale iron at the end
     p = Vector((-10.6, 40, 0)); away = Vector((-.55, -.1, 0)); step = 6.0
-    for i in range(8):
-        f = min(1, i / 3.5); d = (away.normalized() * (1 - f) + DOWN * f).normalized(); q = p + d * step; link("link%d" % i, (p + q) / 2, d, math.radians(20) + (math.pi / 2 if i % 2 else 0), brass if i in (3, 7) else steel, L=8.4, W=5.4, r=1.7, part="chain"); p = q
+    for i in range(7):
+        f = min(1, i / 3.5); d = (away.normalized() * (1 - f) + DOWN * f).normalized(); q = p + d * step; link("link%d" % i, (p + q) / 2, d, math.radians(20) + (math.pi / 2 if i % 2 else 0), brass if i in (3, 6) else steel, L=8.4, W=5.4, r=1.7, part="chain"); p = q
     side = DOWN.cross(Vector((0, 0, 1))).normalized(); hook = [p, p + DOWN * 5, p + DOWN * 9 + side * 2.5, p + DOWN * 8.5 + side * 6, p + DOWN * 4.5 + side * 7.5]
     tag(bl.sweep("hook", hook, rect(1, 1), steel, scale=lambda t: (2.4 - 1.7 * t, 2.4 - 1.7 * t), part="chain"), tuple(DOWN))
-    slide = lambda f: lambda q, role: (q[0], q[1] - 20 * f, q[2]) if role == "shot" else q
+    slide = lambda f: lambda q, role: (q[0], max(q[1] - 30 * f, 16.5), q[2]) if role == "shot" else q
     return dict(height=1.4, place="0.92426 0.92426 225.000", gripxyz=(0., 0., 0.), glow="FFFFFF 0.08 0.45 0.80", stages={"_pull1": slide(.35), "_pull2": slide(.7), "_pull3": slide(1.)}, grip=.2)
 
 if __name__ == "__main__":

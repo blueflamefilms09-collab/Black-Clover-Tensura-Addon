@@ -26,6 +26,7 @@ def phoenix():
     down = material("down", FIRE[1:], lambda P, n, d, s: np.where((np.floor(P[..., 1]) % 3 == 0) & ((np.floor(P[..., 0] + P[..., 2]) + np.floor(P[..., 1] / 3)) % 2 == 0), -1.2, 0) + .05 * (P[..., 1] - 18), glow=.2, edge=.3, grain=.3)
     gold = material("gold", ("7a3c16", "b4661e", "e69a30", "ffc650", "ffe89a"), lambda P, n, d, s: .9 * ((np.floor(P[..., 0] + P[..., 1]) % 6) == 0))
     engraved = material("engraved", ("5e2814", "94501e", "cc802c", "f2b044", "ffdc84"), lambda P, n, d, s: np.where((np.floor(P[..., 1]) + np.floor(P[..., 0] * .8 + P[..., 2] * .8)) % 4 == 0, -1.3, .2), edge=.5, grain=.3)
+    pale = material("pale", ("f2a83a", "ffcf5c", "ffe58c", "fff3bc"), glow=.2, edge=.4, grain=.1)
     bone = material("bone", ("8a3a16", "c86a20", "f2a83a", "ffd873"), edge=.5, grain=.2)
     ruby = material("ruby", ("7a0c1e", "b8182c", "ec3a3a", "ff8a70"), glow=.5, edge=0); eye = material("eye", ("5a0a14", "8e1020"), edge=0, grain=0)
     fire = material("fire", FIRE, chart=lambda c, r: (r[np.clip(5 - np.floor(c["tt"] * 4.6).astype(int), 0, 5)], .6 * (1 - .5 * c["tt"])))
@@ -47,27 +48,31 @@ def phoenix():
     turned(s8("foot", prof[:5], gold)); turned(s8("belly", prof[4:], engraved, (False, False)))
     turned(s8("lip", ((9.0, 9.0), (10.6, 9.4), (10.6, 10.8), (8.6, 10.8), (7.8, 8.6)), gold, (False, False))); turned(bl.lathe("coals", ((8.0, 8.5), (8.0, 8.9)), coal, sides=8, part="bowl", caps=(False, True)))
     for s in (1, -1):
-        h = [Vector((s * x, y, 0)) for x, y in ((8.8, 4.8), (12.4, 4.6), (14.8, 7.0), (14.0, 10.4), (11.4, 11.2), (10.4, 9.6))]; tag(bl.sweep("handle", h, rect(1.3, 2.0), gold, part="bowl"))
+        h = [Vector((s * x, y, 0)) for x, y in ((9.2, 7.6), (12.2, 7.4), (14.6, 9.2), (14.6, 12.4), (12.0, 13.6), (10.2, 10.6))]; tag(bl.sweep("handle", h, rect(1.3, 2.0), gold, part="bowl"))
         for i, (L, a) in enumerate(((6.4, 38), (6.0, 62), (5.0, 86))): f = quill(L, 2.3, gold, "crest_gold", -.3); put(f, s, a, (.7, 5.2 - .5 * i, 9.5), 0, 20)
     box("crest_body", (0, 6.2, 9.4), (1.9, 3.6, 1.2), gold); tag(bl.gem("ruby", 1.3, ruby, (0, 5.6, 10.0), sides=6, depth=.5, part="ruby")); box("crest_head", (-.5, 8.6, 9.6), (1.6, 1.3, 1.1), gold)
     # ---- the bird: it has no feet or tail, it rises out of the fire in an S, the head looks to the Vestal's right
+    before = set(bpy.context.scene.collection.objects)
     spine = bl.smooth_path([(-.6, 8.6, 0), (-1.4, 11.8, .5), (0, 15.4, 1.3), (2.4, 19.0, 1.4), (2.9, 22.4, 1.4), (1.0, 25.4, 1.6)], 1)
-    girth = (2.6, 4.4, 5.2, 3.8, 2.9, 2.7)
+    girth = (2.6, 4.4, 5.4, 4.5, 3.9, 3.6)
     tag(bl.sweep("body", spine, octa(1, 1, .28), down, scale=[(g * 1.35, g * 1.3) for g in girth], part="body"))
-    box("skull", (-.4, 26.4, 1.6), (5.4, 4.2, 4.0), down, rot=(0, 0, 8)); box("brow", (-1.8, 28.0, 1.6), (3.6, .9, 4.6), bone, rot=(0, 0, 14))
+    box("skull", (-.4, 26.4, 1.6), (5.4, 4.2, 4.0), pale, rot=(0, 0, 8)); box("brow", (-1.8, 28.0, 1.6), (3.6, .9, 4.6), bone, rot=(0, 0, 14))
     beak = [[Vector((x, y + dy, 1.6 + dz)) for dy, dz in ((-h, -w), (h, -w), (h, w), (-h, w))] for x, y, h, w in ((-2.8, 26.3, 1.5, 1.4), (-5.2, 26.0, 1.1, 1.0), (-6.9, 24.6, .6, .55), (-7.0, 23.4, .15, .2))]; b = bl.loft("beak", beak, bone, part="beak"); bl.outward(b); tag(b, (1, 0, 0))
     for z in (1, -1): box("eye", (-1.7, 27.0, 1.6 + z * 2.05), (1.2, 1.1, .5), eye, rot=(0, 0, 8))
-    for i, (L, a, z) in enumerate(((9.5, 66, 1.6), (8.0, 42, 2.4), (8.0, 88, .8), (6.0, 20, 1.6))): put(quill(L, 2.1, crest_m, "crest", .5), 1, a, (1.0, 27.6 - .4 * i, z))
+    for i, (L, a, z) in enumerate(((9.5, 84, 1.6), (8.0, 62, 2.4), (8.0, 106, .8), (5.5, 44, 1.6))): put(quill(L, 2.1, crest_m, "crest", .5), 1, a, (1.0, 27.6 - .4 * i, z))
     for i, (y, x) in enumerate(((11.6, -1.4), (13.2, -3.2), (13.0, 0.8), (16.0, -1.6), (15.8, 2.4), (18.6, .8), (19.0, 3.8))): f = quill(5.2, 3.6, short, "breast", .1); bl.move(f, rot=(0, 0, 180)); put(f, 1, 0, (x, y + 3.4, 4.2 - .5 * (i > 4)), -14)
+    for o in set(bpy.context.scene.collection.objects) - before:
+        if o.name.split('.')[0] in ('skull', 'brow', 'beak', 'eye', 'crest'): bl.move(o, (0, -25, -1.6)); bl.move(o, scale=(1.25, 1.25, 1.25)); bl.move(o, (0, 25, 1.6))      # a head big enough to be read from afar
     # ---- the wings: arm, eight long feathers, five that hang behind the arm, a row of short ones over the roots on both faces
     for s in (1, -1):
-        arm = [Vector((x, y, z)) for x, y, z in ((2.2, 16.0, .6), (8.2, 17.6, 1.6), (14.4, 21.6, 4.0), (19.0, 27.6, 7.0), (21.6, 33.0, 9.4))]
+        arm = [Vector((x, y, z)) for x, y, z in ((2.2, 16.0, .6), (9.0, 19.6, 2.6), (16.2, 22.4, 4.4), (22.4, 26.0, 6.4), (26.4, 30.0, 8.2))]
         at = lambda t: arm[min(3, int(t * 4))].lerp(arm[min(3, int(t * 4)) + 1], t * 4 - min(3, int(t * 4)))
         tag(bl.sweep("wing", [Vector((s * p.x, p.y, p.z)) for p in arm], octa(1, 1, .25), down, scale=lambda t: (4.6 - 2.4 * t, 3.4 - 1.6 * t), part="wing"), (s, .6, 0))
-        for i, (t, L, W, a) in enumerate(((1., 17.5, 4.6, 12), (.95, 19.0, 4.8, 24), (.89, 20.0, 5.0, 36), (.82, 20.0, 5.0, 48), (.74, 19.0, 5.0, 60), (.66, 17.5, 5.0, 73), (.57, 16.0, 5.0, 87), (.48, 14.0, 4.8, 101))): p = at(t); put(quill(L, W, long_, "primary", -.45), s, a, (p.x, p.y, p.z - .5 + (i % 2) * .7), 14)
-        for i, (t, L, W, a) in enumerate(((.38, 11.5, 4.6, 114), (.27, 10.0, 4.4, 126), (.16, 8.5, 4.0, 138))): p = at(t); put(quill(L, W, long_, "second", -.4), s, a, (p.x, p.y, p.z - .3 + (i % 2) * .6), 4)
+        for i, (t, L, W, a) in enumerate(((1., 16.5, 4.6, 24), (.95, 18.5, 4.8, 36), (.89, 19.5, 5.0, 48), (.82, 19.5, 5.0, 60), (.74, 18.5, 5.0, 72), (.66, 17.0, 5.0, 84), (.57, 15.5, 5.0, 97), (.48, 13.5, 4.8, 110))): p = at(t); put(quill(L, W, long_, "primary", -.45), s, a, (p.x, p.y, p.z - .5 + (i % 2) * .7), 14)
+        for i, (t, L, W, a) in enumerate(((.38, 9.5, 4.6, 120), (.27, 8.0, 4.4, 130), (.16, 7.0, 4.0, 142))): p = at(t); put(quill(L, W, long_, "second", -.4), s, a, (p.x, p.y, p.z + .6 + (i % 2) * .6), 34)
         for z in (1, -1):
-            for i, (t, L, W, a) in enumerate(((.94, 9.0, 4.0, 30), (.78, 9.0, 4.2, 52), (.62, 8.5, 4.2, 76), (.46, 8.0, 4.0, 98), (.30, 7.0, 3.8, 118))): p = at(t); put(quill(L, W, short, "covert", -.3), s, a, (p.x, p.y, p.z + z * (1.5 - .3 * t)), 4)
+            for i, (t, L, W, a) in enumerate(((.94, 9.0, 4.0, 42), (.78, 9.0, 4.2, 64), (.62, 8.5, 4.2, 86), (.46, 8.0, 4.0, 106), (.30, 7.0, 3.8, 126))): p = at(t); put(quill(L, W, short, "covert", -.3), s, a, (p.x, p.y, p.z + z * (1.5 - .3 * t)), 4 if i < 3 else 24)
+    for o in set(bpy.context.scene.collection.objects) - before: bl.move(o, (0, -3.0, 0))            # it sits deep in the fire: the head stays under the Vestal's chin
     # ---- the fire in the bowl: eight tongues that walk round the bird (orbit group 3)
     K["ORBITS"].append((3, (0, 9, 0), (0, 1, 0), .9, 0))
     for i in range(8):

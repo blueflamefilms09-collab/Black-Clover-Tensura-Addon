@@ -52,22 +52,22 @@ for f in (1, -1): k.prism([(-2.0, 8.5), (2.0, 8.5), (2.35, 12.0), (1.2, 15.0), (
 # ---- blade: long, straight, six-sided: flat with a narrow fuller line, ground edges
 def grind(P, n):
     yield np.full(len(P), abs(n[0]) > .12), "f4faff", .16                       # the ground edges catch the light, as in the card
-    yield (abs(n[0]) <= .12) & (np.abs(P[:, 0]) < .55) & (P[:, 1] < 56), "7486a8", 0
+    yield (abs(n[0]) <= .12) & (np.abs(P[:, 0]) < .55) & (P[:, 1] < 70), "7486a8", 0
 STEEL.decal = grind
-k.blade([(9.5, -2.5, 2.5), (26, -2.3, 2.3), (44, -2.0, 2.0), (60, -1.65, 1.65), (68, -1.15, 1.15), (74, -.05, .05)], .12, .95, STEEL, "blade", .36)
+k.blade([(9.5, -2.2, 2.2), (30, -2.05, 2.05), (52, -1.8, 1.8), (74, -1.5, 1.5), (84, -1.05, 1.05), (91, -.05, .05)], .12, .95, STEEL, "blade", .36)
 # ---- the guard: a wide ring of briar round the fist, four stems that hold it, the knuckle bow down to the pommel
 R, Y = 10.4, 9.0
 tilt = lambda x, z: Y + .10 * x                                                             # the ring leans a little towards the knuckles
 ring = lambda t: (R * cos(2 * pi * t), tilt(R * cos(2 * pi * t), 0), R * sin(2 * pi * t))
-briar("ring", ring, 7, .85, .70, 0, 28)
+briar("ring", ring, 6, 1.15, .95, 0, 28)
 bez = lambda *Q: lambda t: tuple(sum((Vector(q) * (math.comb(len(Q) - 1, i) * t ** i * (1 - t) ** (len(Q) - 1 - i)) for i, q in enumerate(Q)), Vector()))
-briar("bow", bez((-R, tilt(-R, 0), 0), (-13.6, 2.5, 0), (-11.5, -11.5, 0), (-1.0, -12.0, 0)), 4, .72, .58, .3, 14)
+briar("bow", bez((-R, tilt(-R, 0), 0), (-13.6, 2.5, 0), (-11.5, -11.5, 0), (-1.0, -12.0, 0)), 4, .95, .75, .3, 14)
 for i, a in enumerate((35, 145, 215, 325)):
     c, s = cos(rad(a)), sin(rad(a)); k.tube([(R * c, tilt(R * c, 0), R * s), (7.4 * c, 11.6, 7.4 * s), (4.0 * c, 11.8, 4.0 * s), (1.6 * c, 8.8, 1.3 * s)], [.72, .62, .6, .7], (VINE, VINE2)[i % 2], f"stem{i}", 4)
 # one thin vine climbs the blade: it lets go of the block and ends in a leaf
-k.tube([(cos(t * 1.9 * pi + .4) * (3.1 - .25 * t), 10 + 17 * t, sin(t * 1.9 * pi + .4) * 1.9) for t in np.linspace(0, 1, 13)], lambda t: .62 - .3 * t, VINE, "climber", 4)
+k.tube([(cos(t * 1.9 * pi + .4) * (3.1 - .25 * t), 10 + 17 * t, sin(t * 1.9 * pi + .4) * 1.9) for t in np.linspace(0, 1, 13)], lambda t: .85 - .4 * t, VINE, "climber", 4)
 for i in range(10):
-    a = 2 * pi * (i + .5) / 10; d = Vector((cos(a), (.55, -.45)[i % 2], sin(a))); thorn(f"thorn{i}", (R * cos(a) + d.x * .9, tilt(R * cos(a), 0) + d.y * .9, R * sin(a) + d.z * .9), d, 2.5, .72)
+    a = 2 * pi * (i + .5) / 10; d = Vector((cos(a), (.55, -.45)[i % 2], sin(a))); thorn(f"thorn{i}", (R * cos(a) + d.x * .9, tilt(R * cos(a), 0) + d.y * .9, R * sin(a) + d.z * .9), d, 3.0, .95)
 for i, t in enumerate((.25, .52, .78)):
     p = Vector(bez((-R, tilt(-R, 0), 0), (-13.6, 2.5, 0), (-11.5, -11.5, 0), (-1.0, -12.0, 0))(t)); d = Vector((-1, -.35 * i, (.5, -.5)[i % 2])); thorn(f"bthorn{i}", p + d.normalized() * .8, d, 2.2, .66)
 leaf("leafA", (R * cos(rad(70)), 9.6, R * sin(rad(70))), (18, 20, -32), 9.0, 4.8)

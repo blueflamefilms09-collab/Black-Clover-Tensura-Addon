@@ -15,8 +15,8 @@ MATS = {"s": ["#a8685a", "#cc8f7a", "#e6b098", "#f3c9b0", "#fbdcc6"], "h": ["#42
         "l": ["#34191b", "#552a28", "#7a3f36", "#985645", "#b87558"], "k": ["#1a1318", "#292024", "#3b2e31", "#524143", "#6d5856"],                                   # red-brown jerkin; dark leather
         "c": ["#1b232d", "#29343f", "#394853", "#4c5e69", "#657985"], "i": ["#141a23", "#1d2630", "#26313c", "#313e4a", "#3f4e5a"],                                    # blue-grey cloak and its lining
         "b": ["#2f4a80", "#456aa6", "#6190c8", "#89b4e0", "#b7d6f2"], "w": ["#8d8497", "#b5abb6", "#d8cfd0", "#ece6e0", "#faf6ee"],                                      # blue scarf; linen
-        "v": ["#5c6780", "#8a97ad", "#b6c2d0", "#dbe4ec", "#ffffff"], "t": ["#1c1a22", "#282630", "#35333e", "#454350", "#5a5865"], "r": ["#5a1a1c", "#7f2a26", "#a63e30", "#c25a40", "#dc8460"], "R": ["#6e0f1a", "#931824", "#b8252c", "#d8443c", "#f07a62"],     # silver; trousers; berries and leaves
-        "D": flat("#5a1e20"), "M": flat("#872f28"), "L": flat("#a9442f"), "S": flat("#c65f3a"), "O": flat("#e08a58"), "e": flat("#93a1af"), "x": flat("#bfe2ff"), "y": flat("#eaf6ff"), "q": flat("#5c6f84"), "n": flat("#c3e0f7"), "E": flat("#d08a74")}
+        "v": ["#5c6780", "#8a97ad", "#b6c2d0", "#dbe4ec", "#ffffff"], "t": ["#1c1a22", "#282630", "#35333e", "#454350", "#5a5865"], "r": ["#4f1220", "#74192a", "#9c2636", "#be3d42", "#e07060"], "R": ["#6e0f1a", "#931824", "#b8252c", "#d8443c", "#f07a62"],     # silver; trousers; berries and leaves
+        "D": flat("#5a1e20"), "M": flat("#872f28"), "L": flat("#a9442f"), "S": flat("#c65f3a"), "O": flat("#e08a58"), "e": flat("#8a98a6"), "f": flat("#6f7f8d"), "z": flat("#c4bab2"), "x": flat("#bfe2ff"), "y": flat("#eaf6ff"), "q": flat("#5f7284"), "n": flat("#c3e0f7"), "E": flat("#d08a74"), "P": flat("#d8463f"), "Q": flat("#ae232c"), "G": flat("#7d1220")}
 hp.MATS.clear(); hp.MATS.update(MATS)
 
 def skin():
@@ -30,12 +30,13 @@ def skin():
     F(0, 3, "#3a0f14"); F(7, 3, "#3a0f14")                                               # the drawn-out corner makes the look sharp
     for x in (0, 1, 6, 7): F(x, 2, ("s", 3))
     F(2, 2, ("h", 1)); F(5, 2, ("h", 1))
-    for x, y in ((1, 6), (6, 6), (0, 5), (7, 5)): F(x, y, "#dd9c84")                       # freckles
+    for x, y in ((1, 6), (6, 6)): F(x, y, "#cf8a70")
+    for x, y in ((0, 5), (7, 5), (2, 6), (5, 6)): F(x, y, "#e3a68d")                       # freckles
     F(3, 7, ("s", 1)); F(4, 7, ("s", 1))
     for f, r in {"right": (8, 8, 8, 7, 6, 4, 3, 3), "left": (3, 3, 4, 6, 7, 8, 8, 8), "back": (8,) * 8}.items():                                    # combed back, longer towards the nape
         for x in range(8):
             for y in range(8):
-                m = ("DMLMLLMD" if f == "back" else "MLMDMLMD" if f == "right" else "DMLMDMLM")[x]; on = y < r[x]; s.px("head", f, x, y, (m, 2) if on else ("s", 2 if (x < 7 if f == "right" else x > 0) else 3)); s.px("head", f, x, y, (m, 2) if on and x % 2 and y < r[x] - 1 else None, over=True)
+                m = ("DMLMLLMD" if f == "back" else "MLMDMLMD" if f == "right" else "DMLMDMLM")[x]; on = y < r[x]; s.px("head", f, x, y, (m, 2) if on else ("s", 2 if (x < 7 if f == "right" else x > 0) else 3)); s.px("head", f, x, y, ({"D": "M", "M": "L", "L": "S"}[m], 2) if on and x % 2 and y < r[x] - 1 else None, over=True)
     for x in range(8):
         for y in range(8): s.px("head", "top", x, y, ("MLMLLMLM"[x], 2)); s.px("head", "top", x, y, None, over=True)
     # body: linen shirt under a laced red-brown jerkin, dark trousers
@@ -55,7 +56,7 @@ def picture(front):
     def fn(w, h, d):
         assert all(len(r) == w for r in front), (w, front); R = [front[int((y + .5) * len(front) / h)] for y in range(h)]; f = sheet(R, d); f["top"] = [R[0]] * d; f["bottom"] = [R[-1]] * d; return f
     return fn
-def cloth(m, inn, miss, sprig=(), hem="e"):
+def cloth(m, inn, miss, sprig=(), hem="f"):
     """a length of cloak: outside m with silver leaves, inside inn; miss = how far each column ends above the lowest one, None = a cut in the middle of a run (no hem)"""
     def fn(w, h, d):
         def f(q, deco):
@@ -85,14 +86,14 @@ def parts():
     for i, (t, w, pts) in enumerate((("light", (3, 4, 3), [(.1, 33.8, 6.2), (.8, 36.2, 9.8), (1.4, 33.0, 13.8), (2.6, 26.6, 15.4)]), ("mid", (3, 4, 3), [(-.6, 33.6, 6.4), (-3.0, 34.8, 9.8), (-4.6, 29.6, 12.2), (-6.4, 23.6, 12.4)]), ("dark", (3, 4, 3), [(.6, 33.2, 6.4), (2.6, 32.8, 9.6), (3.8, 27.0, 11.2), (5.6, 20.4, 11.8)]))):
         for j in range(3): a.strap("sway_tail" if j < 2 else "sway_tail_end", pts[j], pts[j + 1], w[j], 1 if j == 2 else 2, strand(t, j == 1, 4 if j == 2 else 0, i != 1), ((-.2, .3, -.3)[i], .6, 1), over=1.2, seed=20)
     # ---- long pointed ears that stand out and back, and the sprig of red berries and leaves over the right one
-    ear = ["sss....", "sEEEsss", "sssss.."]
+    ear = ["sssssss", "sEEEs..", "sss...."]
     for s in (-1, 1): a.one(H, [3.6 if s > 0 else -10.6, 26.2, -1.0], [7, 3, 1], picture(ear if s > 0 else [r[::-1] for r in ear]), 0, [0, -s * 34, -s * 24], [s * 4, 27.6, -.5], seed=30)
-    for q in ((-6.0, 33.6, 5.0), (-6.9, 30.0, 5.6)): a.strap(H, (-4.8, 30.8, 1.2), q, 3, 1, picture([".r.", "rRr", "rRr", "rrr", ".r."]), (-1, .1, .2), over=.4, seed=33, lift=0)
-    a.one(H, [-6.2, 30.2, 0], [2, 3, 3], {"front": ["R.", "RR", ".R"], "back": [".R", "RR", "R."], "left": ["RR.", "RRR", ".RR"], "right": [".RR", "RRR", "RR."], "top": ["RR", ".R", "R."], "bottom": ["R.", "RR", ".R"]}, 0, [12, 0, 0], [-5, 31, 1], seed=36)
+    for q in ((-6.6, 33.8, 4.2), (-7.6, 30.4, 4.8)): a.strap(H, (-4.9, 31.0, .6), q, 3, 1, picture([".r.", "rRr", "rRr", "rR.", ".r."]), (-.6, .1, -.8), over=.4, seed=33, lift=0)
+    a.one(H, [-6.6, 29.4, -1.4], [2, 3, 4], {"front": ["PQ", "QP", ".G"], "back": ["QP", "PG", "Q."], "left": ["QPQG", "PGQP", ".QP."], "right": ["GQPQ", "PQGP", ".PQ."], "top": ["PQ", "QG", "PQ", "QP"], "bottom": ["GQ", "QG"] * 2}, 0, [12, 0, 0], [-5, 31, 1], seed=36)      # lit berries among darker ones
     return a.save("thornbow_parts")
 
 def armour():
-    B = (0, 24, 0); T = "armorBody"; a = Kit({T: (None, B, ""), "sway_cloak_r": (T, (-3.6, 23, 3), ""), "sway_cloak_m": (T, (0, 23, 3), ""), "sway_cloak_l": (T, (3.6, 23, 3), ""), "sway_scarf": (T, (-1.6, 22.8, 3.8), ""), "sway_scarf_end": ("sway_scarf", (-6.2, 18.6, 7.2), ""), "sway_drape": (T, (-1, 21.6, -3), ""),
+    B = (0, 24, 0); T = "armorBody"; a = Kit({T: (None, B, ""), "sway_cloak_r": (T, (-3.6, 23, 3), ""), "sway_cloak_m": (T, (0, 23, 3), ""), "sway_cloak_l": (T, (3.6, 23, 3), ""), "sway_scarf": (T, (-1.6, 22.8, 3.8), ""), "sway_scarf_end": ("sway_scarf", (-4.3, 16.9, 6.3), ""), "sway_drape": (T, (-1, 21.6, -3), ""),
              "sway_skirt": (T, (0, 11.6, 0), ""), "sway_quiver": (T, (0, 23, 3), ""), "armorRightArm": (None, (-5, 22, 0), ""), "armorLeftArm": (None, (5, 22, 0), ""), "armorRightBoot": (None, (-2, 12, 0), ""), "armorLeftBoot": (None, (2, 12, 0), "")})
     # ---- straps over the jerkin: one round the chest, one across it, with silver buckles
     front = ["........"] * 4 + ["kk......", "kkkvvkkk", "..kv.v..", "...kvvk.", ".....kk.", "......kk"] + ["........"] * 2; back = ["......kk", ".....kk.", "....kk..", "...kk...", "..kk....", "kkkkkkkk"] + ["........"] * 6; side = ["...."] * 5 + ["kkkk"] + ["...."] * 6
@@ -107,21 +108,21 @@ def armour():
     # ---- cloak: three lengths in two parts each, silver leaves along the hem; a hood lies behind the neck, the shoulder cape is longer on the left
     for i, (b, x0, x1, x2, w, miss, z) in enumerate((("sway_cloak_r", -3.2, -4.4, -6.2, 6, (0, 0, 1, 1, 2, 3), 0), ("sway_cloak_m", 0, 0, 0, 6, (2, 1, 0, 0, 1, 2), .7), ("sway_cloak_l", 3.2, 4.4, 6.2, 6, (3, 2, 1, 1, 0, 0), 0))):
         p, q, e = (x0, 23.4, 2.9 + z), (x1, 12.6, 4.6 + z), (x2, 2.4, 8.2 + z); n = (-x1 * .10, 0, -1); a.strap(b, p, q, w, 1, cloth("c", "i", None), n, seed=20 + i)
-        a.strap(b, q, e, w, 1, cloth("c", "i", miss, [(2, -4), (2, -5), (1, -6), (3, -6), (2, -7), (2, -8), (3, -9)]), n, seed=24 + i)
+        a.strap(b, q, e, w, 1, cloth("c", "i", miss, [(2, -4), (2, -5), (2, -6), (2, -7), (2, -8), (3, -5), (1, -7), (3, -9)]), n, seed=24 + i)
     a.one(T, [-4, 20.4, 2.4], [8, 4, 3], four(lambda w, h: ["c" * w] * 3 + ["i" * w], 8, 4, 3) | {"top": ["cccccccc", "ciiiiiic", "iiiiiiii"], "bottom": ["iiiiiiii"] * 3}, .3, [18, 0, 0], [0, 22, 3], seed=28)
     for s, arm in ((-1, "armorRightArm"), (1, "armorLeftArm")): a.one(arm, [-7 if s < 0 else 4, 20, -2], [3, 4, 4], four(lambda w, h: ["c" * w] * 3 + ["e" * w], 3, 4, 4, "c") | {"bottom": ["iii"] * 4}, .75, [0, 0, s * 7], [s * 4, 24, 0], seed=30 + s)
-    a.strap(T, (4.2, 24.0, -2.6), (3.2, 16.4, -3.9), 5, 1, picture(["ccccc", "ccccc", "ccccc", "cccqc", "ccqcc", "eccce", ".ecce", "..ee."]), (.15, 0, -1), over=.3, seed=33)
+    a.strap(T, (4.2, 24.0, -2.6), (3.2, 16.4, -3.9), 5, 1, picture(["ccccc", "ccccc", "ccccc", "cccqc", "ccqcc", "fcccf", ".fcff", "..ff."]), (.15, 0, -1), over=.3, seed=33)
     # ---- the blue scarf: wound round the neck, one end across the chest with a fringe, one long end that flies behind on the right
     a.one(T, [-4, 21.2, -2], [8, 3, 4], four(lambda w, h: ["b" * w] * h, 8, 3, 4, "b"), .85, [0, 0, 5], [0, 22.6, 0], seed=40, lift=0)
     a.strap("sway_drape", (-.8, 22.0, -3.3), (-3.6, 13.8, -4.2), 3, 1, picture(["bbb", "bbb", "bbb", "bbn", "bnb", "bbb", "bbb", "nnn", "bbb", "b.b"]), (-.15, 0, -1), seed=41, lift=0)
-    a.strap("sway_scarf", (-1.6, 22.8, 3.8), (-6.4, 18.4, 7.2), 4, 1, picture(["bbbb", "bbbb", "bnbb", "bbnb", "bnbb", "bbbb", "bbbb", "bbbb"]), (-.3, .9, .6), seed=42); a.strap("sway_scarf_end", (-6.2, 18.6, 7.2), (-11.4, 13.8, 10.0), 4, 1, picture(["bbbb", "bbbb", "bnbb", "bbnb", "bnbb", "bbbb", "nnnn", "b.b.", "b.b."]), (-.3, .9, .6), seed=43)
+    a.strap("sway_scarf", (-2.2, 23.4, 4.2), (-4.4, 16.6, 6.4), 4, 1, picture(["bbbb", "bbbb", "bnbb", "bbnb", "bnbb", "bbbb", "bbbb"]), (-.25, .3, 1), seed=42); a.strap("sway_scarf_end", (-4.3, 16.9, 6.3), (-8.6, 10.6, 9.6), 4, 1, picture(["bbbb", "bbbb", "bbnb", "bnbb", "bbbb", "nnnn", "bbbb", "b.bb", "b.b."]), (-.35, .5, 1), seed=43)
     a.one(T, [.7, 18.9, -4.9], [3, 3, 1], picture(["eve", "vxv", "eve"]), 0, [0, 0, 45], [2.2, 20.4, -4.4], seed=44, lift=1)
     # ---- pointed skirt leaves with silver sprigs
-    leaf4 = lambda flip: picture([r[::-1] if flip else r for r in ["cccc", "cccc", "cccc", "ccqc", "cqcc", "ecce", ".ece", "..e."]])
+    leaf4 = lambda flip: picture([r[::-1] if flip else r for r in ["cccc", "cccc", "cccc", "cqcc", "ccqc", "fccf", ".fcf", "..f."]])
     for s in (-1, 1):
-        a.strap("sway_skirt", (s * 2.2, 11.4, -2.9), (s * 3.2, 3.8, -4.4), 4, 1, leaf4(s < 0), (s * .15, 0, -1), over=0, seed=50); a.strap("sway_skirt", (s * 4.5, 11.4, .4), (s * 6.4, 3.8, .6), 4, 1, leaf4(s < 0), (s, .2, 0), over=0, seed=52)
+        a.strap("sway_skirt", (s * 2.2, 11.4, -2.9), (s * 3.2, 4.6, -4.4), 4, 1, leaf4(s < 0), (s * .15, 0, -1), over=0, seed=50); a.strap("sway_skirt", (s * 4.5, 11.4, .4), (s * 6.4, 3.8, .6), 4, 1, leaf4(s < 0), (s, .2, 0), over=0, seed=52)
     # ---- rolled sleeves over laced bracers, boots with a turned-down top
-    a.one("armorRightArm", [-7, 17.6, -2], [3, 3, 4], four(lambda w, h: ["w" * w] * h, 3, 3, 4, "w"), .6, seed=60, lift=0); a.one("armorLeftArm", [4, 17.6, -2], [3, 3, 4], four(lambda w, h: ["w" * w] * h, 3, 3, 4, "w"), .6, seed=61)
+    a.one("armorRightArm", [-7, 17.6, -2], [3, 3, 4], four(lambda w, h: ["w" * w, "wzzw"[:w], "z" * w], 3, 3, 4, "w"), .6, seed=60, lift=0); a.one("armorLeftArm", [4, 17.6, -2], [3, 3, 4], four(lambda w, h: ["w" * w, "wzzw"[:w], "z" * w], 3, 3, 4, "w"), .6, seed=61)
     for x, b in ((-7, "armorRightArm"), (4, "armorLeftArm")): a.one(b, [x, 14, -2], [3, 4, 4], four(lambda w, h: ["k" * w, ("lql" if w == 3 else "llll"), ("lql" if w == 3 else "llll"), "k" * w], 3, 4, 4), .35, seed=62)
     for x, b in ((-4, "armorRightBoot"), (0, "armorLeftBoot")): a.one(b, [x, 0, -2], [4, 6, 4], four(lambda w, h: ["l" * w, "l" * w, "kvvk", "k" * w, "k" * w, "k" * w], 4, 6, 4) | {"bottom": ["kkkk"] * 4}, .4, seed=64)
     return a.save("thornbow_armour")

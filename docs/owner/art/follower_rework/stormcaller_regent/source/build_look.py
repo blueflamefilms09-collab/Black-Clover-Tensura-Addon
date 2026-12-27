@@ -70,7 +70,7 @@ def sheet(rows, d, top=None, back=None):
     b = back or [r[::-1] for r in rows]; f = {"front": rows, "back": b, "right": [r[0] * d for r in rows], "left": [r[-1] * d for r in rows]}
     t = top or rows[0]; return f | {"top": [t if len(t) == len(rows[0]) else t * len(rows[0])] * d, "bottom": [rows[-1]] * d}
 def four(fn, w, h, d, cap): return {"front": fn(w, h), "back": fn(w, h), "left": fn(d, h), "right": fn(d, h), "top": [cap * w] * d, "bottom": [cap * w] * d}
-TONE = {"storm": "DTMDTD", "mid": "MLSLMD", "light": "LSOSLM"}; UP = {"T": "D", "D": "M", "M": "L", "L": "S", "S": "O", "O": "O"}; THICK = {2: (1, 0), 3: (1, 0, 0), 4: (1, 0, 0, 1), 5: (1, 0, 0, 0, 1), 6: (1, 0, 0, 0, 0, 1)}; ENDS = {2: (1, 0), 3: (2, 0, 1), 4: (3, 0, 1, 4), 5: (4, 1, 0, 2, 5), 6: (5, 2, 0, 1, 3, 6)}
+TONE = {"storm": "MDLMDL", "mid": "MLSLMD", "light": "LSOSLM"}; UP = {"T": "D", "D": "M", "M": "L", "L": "S", "S": "O", "O": "O"}; THICK = {2: (1, 0), 3: (1, 0, 0), 4: (1, 0, 0, 1), 5: (1, 0, 0, 0, 1), 6: (1, 0, 0, 0, 0, 1)}; ENDS = {2: (2, 0), 3: (5, 2, 0), 4: (6, 4, 2, 0), 5: (7, 5, 3, 1, 0), 6: (8, 6, 4, 2, 1, 0)}
 def lock(tone="mid", point=True, shine=(), bolt=(), flip=False):
     """one lock of hair: single strands side by side, each its own tone and its own length. shine = first row of the light arc over the bend, bolt = (row, column) pixels of lightning"""
     def fn(w, h, d):
@@ -117,10 +117,10 @@ def parts():
         a.strap(H, (s * 4.5, 31.0, -1.2), (s * 5.4, 25.0, -1.8), 3, 1, lock("mid", True, (2,), flip=s > 0), (s, 0, -.1), seed=6)
     # ---- the thunderhead: locks blown straight up, a grey belly behind, a lit crown in front, curled over at the top like an anvil cloud
     def up(b, w, tone, pts, d=3, bolt=(), flip=False):
-        for i in range(len(pts) - 1): end = i == len(pts) - 2; a.strap(b, pts[i], pts[i + 1], w[i], 2 if end else d, lock(tone, end, (0, 4) if end else (len(pts) + 1,), bolt if i == 0 else (), flip), (0, .15, -1), over=1.3, seed=20 + i)
+        for i in range(len(pts) - 1): end = i == len(pts) - 2; k = np.array(pts[i], float) + (.45 * np.subtract(pts[i - 1], pts[i]) + (0, 0, 1.7) if end and tone == "storm" else 0); a.strap(b, k, pts[i + 1], w[i], 1 if end else d, lock(tone, end, (0, 4) if end else (len(pts) + 1,), bolt if i == 0 else (), flip), (0, .15, -1), over=1.3, seed=20 + i)
     R, L, C = "sway_crown_r", "sway_crown_l", "sway_crown_mid"
-    up(R, (6, 4), "storm", [(-3.0, 28.2, 4.8), (-9.6, 33.4, 7.4), (-11.4, 40.0, 8.0)]); up(L, (6, 4), "storm", [(3.0, 28.2, 4.8), (10.0, 32.4, 7.4), (12.6, 38.6, 8.0)], flip=True)
-    up(C, (6, 5), "storm", [(-.4, 29.6, 5.0), (-1.8, 37.4, 8.0), (1.0, 43.6, 8.4)])
+    up(R, (5, 5), "storm", [(-3.0, 28.2, 4.8), (-9.6, 33.4, 7.4), (-11.4, 40.0, 8.0)]); up(L, (5, 5), "storm", [(3.0, 28.2, 4.8), (10.0, 32.4, 7.4), (12.6, 38.6, 8.0)], flip=True)
+    up(C, (5, 6), "storm", [(-.4, 29.6, 5.0), (-1.8, 37.4, 8.0), (1.0, 43.6, 8.4)])
     up(R, (5, 3), "mid", [(-3.0, 31.0, 2.4), (-7.8, 37.2, 3.0), (-6.8, 43.2, 1.2)], bolt=((2, 1), (3, 1), (3, 2), (4, 2), (5, 1))); up(L, (5, 3), "mid", [(3.0, 31.0, 2.4), (8.4, 36.4, 3.4), (8.6, 42.2, 4.6)], 3, ((3, 3), (4, 3), (4, 2), (5, 2), (6, 3)), True)
     up(C, (5, 4), "light", [(-1.6, 31.8, 2.4), (-3.4, 39.6, 4.6), (-.6, 46.0, 5.2)]); up(C, (5, 3), "light", [(1.8, 31.8, 1.0), (3.6, 38.6, .8), (4.2, 44.4, -1.0)], 2, flip=True)
     for b, s in ((R, -1), (L, 1)):                                                         # the wild curls of the card, out to the side and up again

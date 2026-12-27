@@ -1,6 +1,6 @@
 # line for GROUPS in tools/followers/bake_looks.py
-    "mistwalker": [g("hair", "sway_tail", (4, 0, 4), 62, walk=(4, (10, 0, 0), 1)), g("hair", "sway_tail_end", (6, 0, 7), 62, 8, parent=0), g("locks", "sway_locks", (0, 0, 3), 56), g("cloak", "sway_cloak_top", (3, 0, 1), 88, -10, out=1), g("cloak", "sway_cloak_low", (6, 0, 2), 88, out=1, walk=(4, (12, 0, 0), 1)),
+    "mistwalker": [g("hat_cord", "sway_cord", (3, 0, 2), 58), g("locks", "sway_locks", (0, 0, 3), 56), g("cloak", "sway_cloak_top", (3, 0, 1), 88, -10, out=1), g("cloak", "sway_cloak_low", (6, 0, 2), 88, out=1, walk=(4, (12, 0, 0), 1)),
                    g("cape", "sway_cape_l", (0, 0, 3), 76, 12, out=1), g("tassel", "sway_tassel", (-4, 0, 7), 42, out=1), *(g("coat", ("armour", "sway_coat", i, i), sw, T, out=1, pivot=(x, 12, z), walk=(w, (-1.15, 0, 0), 75)) for i, sw, T, x, z, w in ((0, (-4, 0, 0), 58, -2.6, -2.9, 1), (1, (-4, 0, 0), 64, 3, -2.9, 2), (2, (0, 0, -4), 70, -4.6, .4, 1), (3, (0, 0, 4), 66, 4.6, .4, 2)))],
 # line for L (where the look is described): both hands hold the crossbow, so the arms do not swing while walking
     "mistwalker": ("source/after.json", None, (0, 0), (0, 0)),
-# idle stance: feet apart, crossbow low across the belly with both hands, chin down so the hat shades the brow; now and then the head turns slowly to listen, the muzzle follows it by a few degrees, and they breathe out and settle again (both arms always move together).
+# idle stance: feet apart, crossbow across the belly in both hands, the bow turned up on edge so that its arc is seen from the front, chin down so the hat shades the brow; now and then the head turns slowly to listen, the muzzle follows it by a few degrees, and they breathe out and settle again (both arms always move together).

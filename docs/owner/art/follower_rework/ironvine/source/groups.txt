@@ -1,7 +1,7 @@
 # for GROUPS in tools/followers/bake_looks.py
-    "ironvine": [g("braid", "sway_braid_1", (3, 0, 4), 62, out=1, walk=(4, (8, 0, 0), 1)), g("braid", "sway_braid_2", (3, 0, 5), 62, 7, parent=0), g("braid", "sway_braid_3", (4, 0, 7), 62, 14, parent=1), g("locks", "sway_wisps", (3, 0, 4), 38), g("earring", "sway_earring", (4, 0, 8), 34),
-                 g("strap", "sway_strap", (-3, 0, 4), 48, out=1), g("coat", "sway_coat_r", (1.5, 0, -2), 74, out=1), g("coat", "sway_coat_r_end", (2, 0, -4), 74, 8, out=1, parent=6), g("coat", "sway_coat_l", (1.5, 0, 2), 82, 20, out=1), g("coat", "sway_coat_l_end", (2, 0, 4), 82, 28, out=1, parent=8)],
+    "ironvine": [g("braid", "sway_braid_1", (3, 0, 4), 62, out=1, walk=(4, (8, 0, 0), 1)), g("braid", "sway_braid_2", (3, 0, 5), 62, 7, parent=0), g("braid", "sway_braid_3", (4, 0, 7), 62, 14, parent=1), g("earring", "sway_earring", (4, 0, 8), 34),
+                 g("strap", "sway_strap", (-3, 0, 4), 48, out=1), g("coat", "sway_coat_r", (1.5, 0, -2), 74, out=1), g("coat", "sway_coat_r_end", (2, 0, -4), 74, 8, out=1, parent=5), g("coat", "sway_coat_l", (1.5, 0, 2), 82, 20, out=1), g("coat", "sway_coat_l_end", (2, 0, 4), 82, 28, out=1, parent=7)],
 # for L in the same file
     "ironvine": ("source/after.json", None, (.5, 1), (0, 0)),
-# idle stance: side-on duellist's guard, weight on the back leg, sword arm bent forward with the point at chest height, free hand held low behind them; every few breaths the point draws one small slow circle.
+# idle stance: side-on duellist's guard, weight on the back leg, sword arm bent forward with the point at chest height, the vine-wound free arm held a little away from the body; every few breaths the point draws one small slow circle.
 # a thrust or that circle needs the sword to turn in the fist: add "ironvine" to STAFFS there (the name only means "weapon may turn"), the fist is weapons[0].at in after.json

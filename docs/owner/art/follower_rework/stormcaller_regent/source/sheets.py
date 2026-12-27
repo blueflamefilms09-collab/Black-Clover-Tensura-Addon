@@ -9,10 +9,10 @@ V = P.V; AFTER = os.path.join(HERE, "after.json")
 POSE = {"arm_r": [50, 0, -44], "arm_l": [46, 0, -40]}
 def write_pose():
     """the rod stands upright in the fist: its tilt against the arm is the lift of the arm. The cloud hovers over the open palm: its middle is set in the world and turned back into the hanging arm's frame"""
-    a = V(*POSE["arm_l"]); pv = V(P.PIVOT["arm_l"]) * (1, 1, -1); M = P.turn([a[0], -a[1], -a[2]]); hand = pv + M @ V(1, -9.6, 0); at = M.T @ (hand + V(3.6, 9.6, .4) - pv) + pv
+    a = V(*POSE["arm_l"]); pv = V(P.PIVOT["arm_l"]) * (1, 1, -1); M = P.turn([a[0], -a[1], -a[2]]); hand = pv + M @ V(1, -9.6, 0); at = M.T @ (hand + V(2.6, 8.4, 1.2) - pv) + pv
     piece = lambda n: {"geo": f"../model/stormcaller_regent_{n}.geo.json", "tex": f"../model/stormcaller_regent_{n}.png", "glow": f"../model/stormcaller_regent_{n}_glow.png"}; gun = lambda n: {"mesh": f"../weapon/{n}.txt", "tex": f"../weapon/{n}.png", "glow": f"../weapon/{n}_glow.png"}
     json.dump({"name": "Stormcaller Regent AFTER (proposal)", "skin": "../model/stormcaller_regent.png", "slim": False, "pose": POSE, "pieces": [piece("parts"), piece("armour")],
-               "weapons": [{"hand": "r", **gun("storm_rod"), "length": 2.3, "grip": .348, "tilt": POSE["arm_r"][0], "twist": 90, "at": [-6, 12.9, .2]}, {"hand": "l", **gun("storm_cloud"), "length": 1.02, "grip": .5, "tilt": POSE["arm_l"][0], "at": [round(float(x), 2) for x in at]}]}, open(AFTER, "w"), indent=1)
+               "weapons": [{"hand": "r", **gun("storm_rod"), "length": 2.3, "grip": .348, "tilt": POSE["arm_r"][0], "twist": 90, "at": [-6, 12.9, .2]}, {"hand": "l", **gun("storm_cloud"), "length": .96, "grip": .5, "tilt": POSE["arm_l"][0], "at": [round(float(x), 2) for x in at]}]}, open(AFTER, "w"), indent=1)
 if "pose" in sys.argv or not os.path.exists(AFTER): write_pose()
 new = P.Follower(AFTER); spec = json.load(open(AFTER)); TX = {w["mesh"].split("/")[-1][:-4]: sum(l.startswith("q ") for l in open(os.path.join(HERE, w["mesh"]))) for w in spec["weapons"]}; QUADS = sum(TX.values())
 def tile(f, w, h, yaw, pitch, across, c, pose=None): v = P.View(w, h, yaw, pitch, across, c); f.draw(v, pose); return v.image()

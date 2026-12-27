@@ -24,15 +24,15 @@ def skin():
     s = Skin(MATS); paint_head(s, "folgen", "#a8620c", "#ffc83c", "#110c10", "#c9b7ae"); F = lambda x, y, c: s.px("head", "front", x, y, c)
     for y in range(8):
         for x in range(8):
-            F(x, y, ("h", 2 - (x + y) % 2) if y < 2 else ("s", 1 if y == 2 else 2 if x in (0, 7) else 3)); s.px("head", "front", x, y, None, over=True)
+            F(x, y, ("h", 2 - (x + y) % 2) if y < 2 else ("s", 3 if x in (0, 7) else 4)); s.px("head", "front", x, y, None, over=True)
     for f in ("right", "left", "back"):
         for x in range(8):
             for y in range(8): s.px("head", f, x, y, (("DMLMDMLM")[x], 2)); s.px("head", f, x, y, ("LMLMLMLM"[x], 2) if x % 2 == 0 and y < 7 else None, over=True)            # locks that stand off, under the hood
     for x in range(8):
         for y in range(8): s.px("head", "top", x, y, ("MLMDMLMD"[x], 2)); s.px("head", "top", x, y, None, over=True)
     B, W, G = "#110c10", "#fbeed2", "#f0b43c"                                                             # a stern brow, white, pale gold
-    for (x, y), c in {(0, 3): ("s", 1), (1, 3): B, (2, 3): B, (3, 3): ("s", 1), (0, 4): ("s", 1), (1, 4): W, (2, 4): G, (3, 4): ("s", 2), (1, 5): ("s", 2), (2, 5): ("s", 4), (0, 5): ("h", 1), (0, 6): ("h", 1), (1, 6): ("h", 2), (2, 6): ("h", 1), (3, 6): ("h", 2), (0, 7): ("h", 0), (1, 7): ("h", 1), (2, 7): ("h", 2), (3, 7): ("s", 1)}.items(): F(x, y, c); F(7 - x, y, c)
-    F(6, 5, "#c79a78"); F(5, 5, ("s", 3)); F(6, 3, "#c79a78"); s.px("head", "front", 2, 1, ("h", 3), over=True); s.px("head", "front", 5, 1, ("h", 3), over=True); s.px("head", "front", 1, 0, ("h", 3), over=True); s.px("head", "front", 6, 0, ("h", 3), over=True)      # the scar through their left eye; two loose hairs
+    for (x, y), c in {(0, 3): ("s", 2), (1, 3): B, (2, 3): B, (3, 3): ("s", 3), (0, 4): ("s", 2), (1, 4): W, (2, 4): G, (3, 4): ("s", 4), (1, 5): ("s", 3), (2, 5): ("s", 4), (3, 5): ("s", 4), (0, 5): ("s", 2), (0, 6): ("h", 1), (1, 6): ("h", 2), (2, 6): ("h", 1), (3, 6): ("h", 2), (0, 7): ("h", 0), (1, 7): ("h", 1), (2, 7): ("h", 2), (3, 7): ("s", 1)}.items(): F(x, y, c); F(7 - x, y, c)
+    F(6, 5, "#d9b090"); F(6, 3, "#d9b090"); s.px("head", "front", 2, 1, ("h", 3), over=True); s.px("head", "front", 5, 1, ("h", 3), over=True); s.px("head", "front", 1, 0, ("h", 3), over=True); s.px("head", "front", 6, 0, ("h", 3), over=True)      # the scar through their left eye; two loose hairs
     J = "bbbb|bbbbbbbb|bbbb|bbbbbbbb"; T = "tttt|tttttttt|tttt|tttttttt"; s.strip("body", [T] * 2 + [J] * 7 + ["rrrr|rrrrrrrr|rrrr|rrrrrrrr"] + [J] * 2, seed=11, folds=.18); s.cap("body", "top", ["tttttttt"] * 4); s.cap("body", "bottom", ["bbbbbbbb"] * 4)
     for y in range(3, 9): s.px("body", "front", 3 + y % 2, y, ("r", 2))                                      # the lacing of the jerkin
     N = "....|........|....|........"; s.strip("body", [N] * 5 + ["wwww|ww....ww|wwww|wwwwwwww"] + [N] * 6, over=True, seed=9)
@@ -78,6 +78,12 @@ def torn(m, inn, miss, eyelets=(), hem="e", seam=()):
         return {"back": o, "front": [r[::-1] for r in i], "right": side(-1), "left": side(0), "top": [m * w] * d}
     return art
 def out(fn): return lambda w, h, d: (lambda f: f | {"front": f["back"], "back": f["front"]})(fn(w, h, d))          # the outer side looks along `front`
+def web(miss, flip):
+    """a swimming fin: pale rays, dark wet skin between them, torn at the end"""
+    def fn(w, h, d):
+        R = [["." if y >= h - miss[x] else "7" if x % 2 == 0 and y < 2 else "8" if x % 2 == 0 else "2" if y == h - miss[x] - 1 else "P" if y > h // 2 else "t" for x in range(w)] for y in range(h)]
+        return sheet(["".join(r[::-1] if flip else r) for r in R], d, "t")
+    return fn
 def chain(w, h, d): return sheet([("JJI", "J.I", "J.I", "JII", ".o.", ".o.")[y % 6] for y in range(h)]  , d, "I")
 def braid(bead, tip=0):
     """a plait: two strands over each other; bead = the row where a brass sleeve sits"""
@@ -91,19 +97,18 @@ def braid(bead, tip=0):
 def parts():
     HP, B, H = (0, 24, 0), "x_body", "x_head"
     a = Kit({H: (None, HP, ""), "sway_lure": (H, (0, 35, -1), ""), "sway_lure_tip": ("sway_lure", (-5.6, 40.4, -8.8), ""), "sway_beard": (H, (0, 25, -4.5), ""), "sway_braid_r": (H, (-3.6, 25, -4.4), ""), "sway_braid_l": (H, (3.6, 25, -4.4), "")})
-    # ---- the hood: the hide of a horned deep-sea beast. Two slopes that meet in a ridge, cheeks, neck flap, and its upper jaw as the brim
+    # ---- the hood: the hide of a deep-sea beast. Two slopes that meet in a ridge, cheeks, neck flap, and its upper jaw as the brim
     for s in (-1, 1):
         a.strap(H, (s * .2, 35.2, .6), (s * 6.0, 31.2, .6), 10, 1, lambda w, h, d: four(lambda q, b: (["t" * q] * (b - 1) + ["w" * q]) if q > 2 else ["t" * q] * b, w, h, d, "t"), (s * .6, .8, 0), seed=3 + s, lift=1)
         side = [("tttttttt", "tttttttt", "tttttttw", "ttttttww", "ttttttt.", "ttttttt.", "tttttttt", "ftttefte", "e.fe.e..")[y] for y in range(9)]
         a.strap(H, (s * 5.5, 32.0, .8), (s * 6.0, 23.4, .8), 8, 1, lambda w, h, d, s=s: sheet([r if s > 0 else r[::-1] for r in side][:h], d, "t"), (s, 0, 0), seed=6 + s)
     a.strap(H, (0, 33.4, 5.2), (0, 23.6, 6.2), 10, 1, out(torn("t", "w", [1, 0, 2, 1, 0, 0, 1, 2, 0, 1], ((2, 7), (7, 7)))), (0, 0, 1), seed=9)
     a.strap(H, (0, 35.6, -1.4), (0, 33.2, -8.2), 7, 2, lambda w, h, d: four(lambda q, b: ["tttwttt"[:q] if q > 2 else "t" * q for _ in range(b)], w, h, d, "t") | {"top": ["t" * w] * d, "bottom": ["w" * w] * d}, (0, 1, -.3), seed=12, lift=1)      # snout
-    a.one(H, [-4.5, 30.3, -9.7], [9, 4, 1], sheet(["ttttttttt", "9w9w9w9w9", "9.8.9.8.9", "9.......9"], 1, "t"), 0, [-6, 0, 0], [0, 33, -8], seed=14, lift=1)                                # upper teeth, only over the forehead
+    a.one(H, [-4.5, 30.9, -9.7], [9, 4, 1], sheet(["ttttttttt", "9w9w9w9w9", "9.8.9.8.9", "9.......9"], 1, "t"), 0, [-6, 0, 0], [0, 33, -8], seed=14, lift=1)                                # upper teeth, only over the forehead
     for s in (-1, 1):
         t = ["t9w9", ".8.9", "...8"]; a.one(H, [s * 4.6 - .5, 30.8, -7.4], [1, 3, 4], {"right": [r[::-1] for r in t], "left": t, "front": ["8", "9", "9"]}, 0, seed=15)
         a.one(H, [s * 4.6 - 1.5, 32.2, -5.6], [3, 3, 3], {"front": ["ktt", "k33", "k11"] if s > 0 else ["ttk", "33k", "11k"], ("left" if s > 0 else "right"): ["tkk", "354", "k21"] if s > 0 else ["kkt", "453", "12k"], ("right" if s > 0 else "left"): ["www"] * 3, "top": ["ttt"] * 3, "back": ["ttt"] * 3, "bottom": ["www"] * 3}, .1, [0, 0, -14 * s], [s * 4.6, 33.7, -4], seed=16)     # its eyes still burn
-        for i, (p, q, w, c) in enumerate((((5.0, 31.6, .4), (9.2, 32.0, .6), 3, 0), ((8.9, 31.2, .6), (12.0, 35.2, -.4), 3, 0), ((11.8, 34.4, -.3), (12.4, 39.8, -2.6), 2, 3))):
-            a.strap(H, (s * p[0], *p[1:]), (s * q[0], *q[1:]), w, 3 if i == 0 else 2 if i == 1 else 1, bone(c, (1, 3) if i < 2 else (1,), s > 0), (0, 0, -1), seed=20, over=.9)
+        for p, q, w, m in (((5.4, 32.6, 1.6), (11.6, 36.4, 5.0), 6, (0, 1, 3, 2, 5, 4)), ((5.6, 30.0, 2.0), (10.4, 29.8, 6.2), 4, (0, 2, 1, 3))): a.strap(H, (s * p[0], *p[1:]), (s * q[0], *q[1:]), w, 1, web(m, s < 0), (s * .35, .1, -1), seed=20, lift=1)       # ear fins of the beast: bone rays with torn skin between them
     fin = ["...8.....", ".8.88.8..", ".88t8t8..", "8t8t8t8.8", "8t8t8t8t8", "8t8t8t8t8"]; a.one(H, [-.5, 34.4, -1.6], [1, 6, 9], {"left": fin, "right": [r[::-1] for r in fin], "front": [".", ".", ".", "8", "8", "8"], "back": [".", ".", ".", "8", "8", "8"]}, 0, seed=24)       # torn sail fin along the ridge
     # ---- the lure: a stalk that arcs out over their right side with the only big light of the figure; hangs beside the face, never in front of it
     st = lambda c: lambda w, h, d: four(lambda q, b: [("8" if y % 3 else "7") * q for y in range(b)], w, h, d, "8")
@@ -113,7 +118,7 @@ def parts():
     # ---- hair under the hood, moustache, a full beard in tapering locks and two plaits with brass sleeves
     for s in (-1, 1):
         a.strap(H, (s * 4.1, 31.6, -4.2), (s * 4.3, 26.0, -4.5), 1, 1, strand("mid"), seed=40)
-        a.strap(H, (s * .2, 26.5, -4.5), (s * 3.6, 24.6, -4.7), 2, 1, strand("light", False, 1, s < 0), (0, 0, -1), seed=41)
+        a.strap(H, (s * .2, 25.9, -4.6), (s * 3.6, 24.2, -4.8), 2, 1, strand("light", False, 1, s < 0), (0, 0, -1), seed=41)
         a.strap("sway_beard", (s * 3.3, 25.6, -4.4), (s * 2.2, 18.2, -5.2), 2, 2, strand("mid", True, 2, s > 0), (s * .3, 0, -1), seed=42)
         b = "sway_braid_r" if s < 0 else "sway_braid_l"; a.strap(b, (s * 3.9, 25.4, -4.0), (s * 4.5, 19.6, -4.7), 2, 2, braid(3), seed=44); a.strap(b, (s * 4.5, 19.8, -4.7), (s * 4.2, 15.6, -4.6), 2, 1, braid(1, 1), seed=45)
     a.strap("sway_beard", (0, 25.0, -4.8), (0, 19.2, -5.9), 3, 2, strand("light", True), seed=46); a.strap("sway_beard", (0, 20.0, -5.8), (.3, 15.8, -5.6), 3, 1, strand("mid", False, 3), seed=47)

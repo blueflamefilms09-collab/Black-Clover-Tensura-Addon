@@ -32,8 +32,8 @@
    "mesh": "../weapon/abyss_harpoon.txt",
    "tex": "../weapon/abyss_harpoon.png",
    "glow": "../weapon/abyss_harpoon_glow.png",
-   "length": 2.6,
-   "grip": 0.16,
+   "length": 3.1,
+   "grip": 0.158,
    "tilt": 100,
    "twist": 0
   }

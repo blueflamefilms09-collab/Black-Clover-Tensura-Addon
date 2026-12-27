@@ -4,12 +4,12 @@
  "slim": true,
  "pose": {
   "arm_r": [
-   53,
+   46,
    0,
    5
   ],
   "arm_l": [
-   53,
+   46,
    0,
    5
   ]
@@ -32,14 +32,14 @@
    "mesh": "../weapon/phoenix_vestal_phoenix.txt",
    "tex": "../weapon/phoenix_vestal_phoenix.png",
    "glow": "../weapon/phoenix_vestal_phoenix_glow.png",
-   "length": 1.2535,
-   "grip": 0.1197,
-   "tilt": 53,
+   "length": 1.0653,
+   "grip": 0.1408,
+   "tilt": 46,
    "twist": 95.0,
    "at": [
-    -0.742,
-    10.836,
-    -0.352
+    -0.629,
+    11.391,
+    -0.32
    ]
   }
  ]

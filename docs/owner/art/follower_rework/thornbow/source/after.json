@@ -2,7 +2,7 @@
  "name": "Thornbow Scout AFTER (proposal)",
  "skin": "../model/thornbow.png",
  "slim": true,
- "pose": {"arm_r": [50, 0, 10], "arm_l": [-6, 8, 0]},
+ "pose": {"arm_r": [38, 0, -20], "arm_l": [-6, 8, 0]},
  "pieces": [
   {"geo": "../model/thornbow_parts.geo.json", "tex": "../model/thornbow_parts.png", "glow": "../model/thornbow_parts_glow.png"},
   {"geo": "../model/thornbow_armour.geo.json", "tex": "../model/thornbow_armour.png", "glow": "../model/thornbow_armour_glow.png"}

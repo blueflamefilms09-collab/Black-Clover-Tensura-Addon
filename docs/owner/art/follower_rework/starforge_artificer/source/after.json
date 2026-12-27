@@ -2,7 +2,7 @@
  "name": "Starforge Artificer AFTER (proposal)",
  "skin": "../model/starforge_artificer.png",
  "slim": false,
- "pose": {"arm_r": [62, 8, -56], "arm_l": [16, 14, 0]},
+ "pose": {"arm_r": [57, 10, -57], "arm_l": [16, 14, 0]},
  "pieces": [
   {"geo": "../model/starforge_artificer_parts.geo.json", "tex": "../model/starforge_artificer_parts.png", "glow": "../model/starforge_artificer_parts_glow.png"},
   {"geo": "../model/starforge_artificer_armour.geo.json", "tex": "../model/starforge_artificer_armour.png", "glow": "../model/starforge_artificer_armour_glow.png"}

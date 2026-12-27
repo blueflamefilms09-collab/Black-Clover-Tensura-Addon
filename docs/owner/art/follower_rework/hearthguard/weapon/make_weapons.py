@@ -69,9 +69,9 @@ def shield():
     def lick(C, w):
         """a tongue of flame: a bent line with a full belly and a point"""
         C = [np.array(c, float) for c in C]; n = len(C) - 1; L, R = [], []
-        for c, q, i in zip(C, (.45, 1, .92, .55, 0), range(n + 1)): t = C[min(n, i + 1)] - C[max(0, i - 1)]; m = np.array((-t[1], t[0])) / np.hypot(*t) * w * q / 2; L.append(tuple(c + m)); R.append(tuple(c - m))
+        for c, q, i in zip(C, (1, 1, .85, .6, 0), range(n + 1)): t = C[min(n, i + 1)] - C[max(0, i - 1)]; m = np.array((-t[1], t[0])) / np.hypot(*t) * w * q / 2; L.append(tuple(c + m)); R.append(tuple(c - m))
         return R[:-1] + [tuple(C[-1])] + L[:-1][::-1]
-    for i, (C, w, m) in enumerate((([(6.4, 4.6), (9.0, 6.6), (11.0, 9.4), (11.0, 12.6), (9.2, 16.0)], 4.4, strip(IRON, .56)), ([(2.9, 5.6), (4.8, 8.4), (5.9, 11.4), (5.4, 14.6), (3.7, 18.0)], 3.4, strip(COPPER, .52)))):
+    for i, (C, w, m) in enumerate((([(6.6, 1.0), (10.2, 4.0), (11.0, 8.4), (9.0, 11.6), (11.4, 15.4)], 4.0, strip(IRON, .56)), ([(2.4, 3.4), (5.6, 6.4), (6.2, 10.4), (4.2, 13.8), (6.4, 18.4)], 3.6, strip(COPPER, .52)))):
         for s in (-1, 1): q = [(x * s, y) for x, y in lick(C, w)]; k.prism(q[::s], CROWN + .1 + .3 * i, .6, m, f"flame{i}{s}", .35, rot=(0, s * 9.6, 0))
     # ---- the fireplace: a sunk box of brick, an iron arch with a key stone, a sill, a bed of coals, tongues of fire, a grate with spear points
     def brick(P, n):
@@ -110,8 +110,9 @@ def hammer():
     def ring(x, r): c = r * .72; return [(x, Y + a * r / Z * 7.2, b * r / Z * 6.8) for a, b in [(p / r * Z, q / r * Z) for p, q in ((-r, -c), (-r, c), (-c, r), (c, r), (r, c), (r, -c), (c, -r), (-c, -r))]] and [(x, Y + p * 1.03, q * .97) for p, q in ((-r, -c), (-r, c), (-c, r), (c, r), (r, c), (r, -c), (c, -r), (-c, -r))]
     k.loft([ring(x, r) for x, r in ((-8.2, 6.0), (8.2, 6.0))], calm(IRON, .42), "head", (False, False))                                 # the block, and at both ends a collar and a worn striking face
     for s in (-1, 1): k.loft([ring(s * x, r) for x, r in ((7.6, 7.2), (11.4, 7.2))], ir, f"collar{s}"); k.loft([ring(s * x, r) for x, r in ((11.2, 6.2), (13.0, 6.2), (13.8, 5.2))], pale, f"face{s}")
-    flame_ = [(-5.4, -4.4), (5.4, -4.4), (6.4, -.6), (5.4, 2.8), (3.8, .6), (2.9, 3.2), (1.9, 1.6), (.2, 5.6), (-1.9, 1.4), (-3.2, 3.4), (-3.9, .4), (-5.6, 2.4), (-6.4, -.4)]
-    for z in (-1, 1): k.prism(flame_, 0, .55, cop, f"flame{z}", .35, at=(0, Y, z * 6.2)); [stud(k, x, Y + y, z * 7.1 - (.6 if z < 0 else 0), pale, f"nail{x}{y}{z}", 1.5) for x in (-9.5, 9.5) for y in (-3.4, 3.4)]
+    # on both sides a brick-red enamel panel with a copper flame of three tongues, like the card
+    flame_ = [(-1.6, -4.6), (1.6, -4.6), (4.6, -3.0), (5.4, -.2), (4.4, 3.4), (3.4, .8), (2.2, .4), (1.8, 2.6), (.4, 5.0), (-1.4, 2.2), (-1.9, -.2), (-3.0, .6), (-4.6, 2.6), (-5.4, -.6), (-4.6, -3.0)]
+    for z in (-1, 1): k.box((0, Y, z * 5.9), (14.4, 10.2, .7), calm(RED, .5), f"panel{z}"); k.prism(flame_, 0, .55, cop, f"flame{z}", .35, at=(0, Y, z * 6.5)); [stud(k, x, Y + y, z * 7.1 - (.6 if z < 0 else 0), pale, f"nail{x}{y}{z}", 1.5) for x in (-9.5, 9.5) for y in (-3.4, 3.4)]
     k.box((0, Y + 6.8, 0), (8.6, 1.8, 8.6), ir, "top plate", bevel=.4); k.lathe([(-.2, 3.0), (2.8, .5)], pale, "top point", 4, (0, Y + 7.6, 0)); k.box((0, Y - 6.6, 0), (9, 1.8, 9), ir, "under plate", bevel=.4)
     return k, ("FFFFFF", .05, .3, .5)
 
