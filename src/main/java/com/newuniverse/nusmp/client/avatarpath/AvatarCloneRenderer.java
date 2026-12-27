@@ -62,6 +62,9 @@ public final class AvatarCloneRenderer extends CloneRenderer {
         else (body.slim() ? slim : wide).render(e, yaw, partial, pose, buffers, light);
     }
 
+    @Override
+    protected float getShadowRadius(CloneEntity e) { return AvatarStage.unborn(e) ? 0 : super.getShadowRadius(e); }
+
     /** The creation screen's body (a negative id, never a real entity) wears no name tag. */
     @Override
     protected boolean shouldShowName(CloneEntity e) { return e.getId() >= 0 && super.shouldShowName(e); }

@@ -458,6 +458,21 @@ final class AvatarLife {
         return came;
     }
 
+    /** Admin only: two minutes of building at once (about 0.2 s of server time), so nobody has to wait for a house to look at. */
+    static int hurry(CloneEntity c, AvatarRoster.Individual i, ServerPlayer maker) {
+        int was = i.mind.built;
+        trial(c, i, maker, Goal.BUILD, 140, () -> i.mind.hasHome() && i.mind.built >= AvatarHouse.plan(i.mind.homeStyle).size());
+        return i.mind.built - was;
+    }
+
+    /** Where it stands with its work and what it carries, for the self-tests. */
+    static String stuck(CloneEntity c, AvatarRoster.Individual i) {
+        Job j = job(i);
+        StringBuilder s = new StringBuilder(j.doing + " wait " + j.wait + " stuck " + j.stuck + " digging " + j.digging + " at " + c.blockPosition().toShortString() + " heading " + j.heading + " bag ");
+        for (int n = 0; n < c.inventory.getContainerSize(); n++) if (c.getSlotFromId(n) == null) s.append(c.inventory.getItem(n)).append(", ");
+        return s.toString();
+    }
+
     /** What a settler carries after a good week, for the admin command and the self-tests. */
     static void stock(CloneEntity c) {
         for (Object[] s : new Object[][]{{Items.OAK_LOG, 64}, {Items.OAK_LOG, 64}, {Items.OAK_LOG, 64}, {Items.COBBLESTONE, 64}, {Items.COBBLESTONE, 64}, {Items.GLASS, 32}, {Items.WHITE_WOOL, 8}, {Items.COAL, 32},
@@ -903,7 +918,8 @@ final class AvatarLife {
         if (p == null) return false;
         BlockPos at = world(m, p.x(), p.y(), p.z());
         BlockPos door = world(m, 0, 1, -3);
-        BlockPos stand = p.role() == AvatarHouse.Role.FLOOR || p.y() > 1 || fix ? at : door;
+        BlockPos stand = p.role() == AvatarHouse.Role.FLOOR || p.y() > 1 || fix ? at                 // the first row is laid from inside, beside it
+                : world(m, Math.clamp(p.x(), 2 - AvatarHouse.half(m.homeStyle), AvatarHouse.half(m.homeStyle) - 2), 1, Math.clamp(p.z(), 2, AvatarHouse.depth(m.homeStyle) - 2));
         double flat = Math.hypot(at.getX() + 0.5 - c.getX(), at.getZ() + 0.5 - c.getZ());
         if (flat > 6.5 || Math.abs(at.getY() - c.getY()) > 12) {
             go(c, level, j, new BlockPos(stand.getX(), BlockPos.of(m.home).getY() + 1, stand.getZ()), 2);

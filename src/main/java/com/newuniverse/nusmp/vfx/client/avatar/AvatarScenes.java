@@ -119,9 +119,9 @@ public final class AvatarScenes {
             m.sigil(AvatarMagic.LOOM, X, Y + .05f, Z, 0, 1, 0, 1.0f, t * .04f, .04f, clamp((t - at - 14) / 12), clamp((t - 88) / 18), c, WHITE);
             if (step > .2f) AvatarMagic.eyes(m, it.eyeR, it.eyeL, clamp(step * 3 - 1) * (1 - smooth((t - 98) / 10)), clamp(1 - Math.abs(t - 82) / 5), c);
             AvatarMagic.aura(m, t + i * 7, X, Y + .02f, Z, .58f, 2.2f, .9f * hit, c);
-            if (land > 0 && land < 1) m.wave(X, Y + .06f, Z, 0, 1, 0, 1.7f, land, c);
+            if (land > 0 && land < 1) AvatarMagic.ripple(m, X, Y + .06f, Z, 1.7f, land, c);
         }
-        float o = (t - 80) / 26; if (o > 0 && o < 1) { for (int i = 0; i < m.some(5, 2); i++) m.wave(0, .06f + i * .05f, 2, 0, 1, 0, 9.5f - i, clamp(o * 1.1f - i * .04f), COL[i]); m.light(0, 1.5f, 1, 5, SOUL, .7f * (1 - o) * (1 - o)); }
+        float o = (t - 80) / 26; if (o > 0 && o < 1) { for (int i = 0; i < m.some(5, 2); i++) AvatarMagic.ripple(m, 0, .06f + i * .05f, 2, 9.5f - i, clamp(o * 1.1f - i * .04f), COL[i]); m.light(0, 1.5f, 1, 5, SOUL, .7f * (1 - o) * (1 - o)); }
     }
 
     /** Your avatars stand round you on the great web, turn to light one after the other and pour into you; for a breath everything is still, then it all breaks out at once. */
@@ -141,7 +141,7 @@ public final class AvatarScenes {
         if (full > .01f && after < 1) { for (int i = 0; i < 5; i++) for (int q = 0; q <= 22; q++) { float f = q / 22f, g = f * TAU, a = i * .63f + t * .03f, X = cos(g) * ball, Y = sin(g) * ball; m.point(c[0] + X * cos(a), c[1] + Y, c[2] + X * sin(a), .06f + .05f * full, alpha(COL[i], full * (.5f + .5f * sin(g + t * .5f + i)))); if (q == 22) m.ribbon(RIBBON, true, 3, -t * .12f); } m.shell(FLAME, true, c[0], c[1], c[2], ball * 1.05f, t * .08f, alpha(PALE, .8f * full), RIM); m.light(c[0], c[1], c[2], 1.1f * ball + .5f * hold, WHITE, full); }
         AvatarMagic.gather(m, t * 1.7f, c[0], c[1], c[2], 4.5f, hold * (1 - after), 16, GOLD);
         if (out > 0) {
-            for (int i = 0; i < m.some(5, 2); i++) { float o = clamp(out * 1.25f - i * .06f); if (o > 0 && o < 1) m.wave(0, .06f + .05f * i, 0, 0, 1, 0, 9 - i * .8f, o, COL[i]); }
+            for (int i = 0; i < m.some(5, 2); i++) { float o = clamp(out * 1.25f - i * .06f); if (o > 0 && o < 1) AvatarMagic.ripple(m, 0, .06f + .05f * i, 0, 9 - i * .8f, o, COL[i]); }
             ground = 0; AvatarMagic.burst(m, t, c[0], c[1], c[2], 5.2f, out, WHITE, GOLD); AvatarMagic.pillar(m, t, 0, 0, 1.15f * (1 - .5f * out), 13, clamp((t - 78) / 3) * (1 - smooth((t - 92) / 14)), SOUL);
         }
         for (int i = 0; i < 5; i++) {                                                   // what stays: five lights that circle behind your shoulders
@@ -171,7 +171,7 @@ public final class AvatarScenes {
             m.halo(h[0], h[1], h[2], .5f, 1.6f, alpha(COL[i], .4f * show)); AvatarMagic.thread(m, t, 120 + i, h[0], h[1], h[2], c[0], c[1], c[2], .6f, .05f, clamp((t - 72 - i * 3) / 12), clamp((t - 104) / 10), COL[i]);
         }
         AvatarMagic.gather(m, t, c[0], c[1], c[2], 5.5f, smooth((t - 98) / 8) * (1 - after), 16, GOLD); m.light(c[0], c[1], c[2], 1.5f * fold + .3f, GOLD, smooth((t - 60) / 20) * (1 - after));
-        float out = clamp((t - 119) / 32); ground = 0; AvatarMagic.burst(m, t, c[0], c[1], c[2], 7, out, GOLD, SOUL); for (int i = 0; i < m.some(5, 2); i++) { float o = clamp(out * 1.3f - .08f * i); if (o > 0 && o < 1) m.wave(0, .1f + .05f * i, 0, 0, 1, 0, 11 - i, o, COL[i]); }
+        float out = clamp((t - 119) / 32); ground = 0; AvatarMagic.burst(m, t, c[0], c[1], c[2], 7, out, GOLD, SOUL); for (int i = 0; i < m.some(5, 2); i++) { float o = clamp(out * 1.3f - .08f * i); if (o > 0 && o < 1) AvatarMagic.ripple(m, 0, .1f + .05f * i, 0, 11 - i, o, COL[i]); }
         AvatarMagic.pillar(m, t, 0, 0, 1.5f * (1 - .4f * out), 18, clamp((t - 119) / 3) * (1 - smooth((t - 136) / 16)), GOLD);
         float crown = smooth((t - 128) / 14) * end; if (crown > .01f) {                        // the crown: a woven ring over the head with twelve points of light, the web behind the shoulders
             float hy = up + 2.35f, r = .62f; for (int k = 0; k < 3; k++) { for (int q = 0; q <= 36; q++) { float f = q / 36f, g = TAU * f * Math.min(1, crown * 1.1f) + t * .03f, w = .05f * sin(g * 8 + k * TAU / 3); m.point(sin(g) * (r + w), hy + .05f * cos(g * 8 + k * TAU / 3), cos(g) * (r + w), .04f, alpha(k == 0 ? WHITE : k == 1 ? GOLD : SOUL, crown)); } m.ribbon(RIBBON, true, 6, t * .05f); }

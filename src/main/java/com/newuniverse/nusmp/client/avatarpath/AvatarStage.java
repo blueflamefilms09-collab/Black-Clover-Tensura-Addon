@@ -202,6 +202,12 @@ public final class AvatarStage {
         return body(e, a, yaw, partial, pose, buffers, light, feet + a.lo * a.scale, feet + a.hi * a.scale);
     }
 
+    /** Is so little of it there that it throws no shadow yet? */
+    static boolean unborn(LivingEntity e) {
+        Actor a = broken || ALL.isEmpty() ? null : acting(e.getId());
+        return a != null && a.hi < 0.5f;
+    }
+
     private static boolean body(LivingEntity e, Actor a, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light, float lo, float hi) {
         drawing = true;
         pose.pushPose();

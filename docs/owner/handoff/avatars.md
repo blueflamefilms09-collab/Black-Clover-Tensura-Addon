@@ -336,14 +336,14 @@ Damage, costs, cooldowns, every id and every saved avatar. Old saved weapons rea
 
 ### Admin and settings
 - `/avatarpath admin effect <player> <create|possess|project|swap|legion|converge|god>` plays one and changes nothing.
-- `/avatarpath admin stock|free|mind|hunt|peace|summon <player> <n>`, `bond|neglect|needs <player> <n> <value>`, `grudge <player> <n> <grudge>`, `weapon <player> <n> <weapon> <1-4>`.
+- `/avatarpath admin stock|free|hurry|mind|hunt|peace|summon <player> <n>` (hurry = two minutes of house building at once), `bond|neglect|needs <player> <n> <value>`, `grudge <player> <n> <grudge>`, `weapon <player> <n> <weapon> <1-4>`.
 - SERVER `avatars-server.toml`: avatarBirthBlocksAway (0), avatarLife, avatarFreeAfterMinutes (5), avatarNeeds, avatarWorldWork, avatarNether, avatarExplorers (3), avatarRoam (500), avatarGrudge, avatarGrudgeChance (0.2), avatarGrudgeMinutes (120), avatarArts, avatarSkillGuard, avatarWeaponPrices.
 - CLIENT: avatarEffects (off = as before), avatarBetterCombat.
 
 ### COST (worst case)
 - Server: a free avatar thinks every 10 ticks. All avatars together change at most 8 blocks and search 4 chunk sections per tick, at most 3 explore at once, one Nether crossing a minute; nothing at all when a tick takes over 45 ms or the maker is offline. No redstone, no hoppers, no breeding.
 - Network: one packet per use of a power (two when its ends are far apart), within 72 blocks, through the effect budget.
-- Client: at most 2,240 faces for one effect near, 1,110 far away, 14 bodies of light, 3 effects at once, bodies of light none beyond 48 blocks.
+- Client: at most 2,340 faces for one effect near, 1,130 far away, 14 bodies of light, 3 effects at once, bodies of light none beyond 48 blocks.
 
 ### TESTS
 `AvatarMindTest`, `AvatarScenesTest`; smoke `avatarpath.free/grudge/arms/show`; pictures `[shot-avatarfx]`.

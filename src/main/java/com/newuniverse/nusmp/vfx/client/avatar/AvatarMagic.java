@@ -64,10 +64,20 @@ final class AvatarMagic {
         m.turned(FLAME, true, x, y, z, 0, 1, 0, 20, 4, 0.7f, t * 0.05f, t * 0.03f, 0.3f, EVEN);
     }
 
+    /** A ring of light running over the ground: a thin bright line that draws a net of soul threads after it. {@code open} 0..1 from birth to gone. */
+    static void ripple(MagicMesh m, float x, float y, float z, float r, float open, int argb) {
+        int n = m.some(30, 16);                                                                 // flat rings only: every wave of the avatars runs over the ground
+        float out = r * (1 - (1 - open) * (1 - open)), left = 1 - open * open;
+        m.ring(0, out * 0.55f, alpha(argb, 0)); m.ring(0, out * 0.93f, alpha(argb, left)); m.ring(0, out, alpha(argb, 0.5f * left));
+        m.turned(MagicMesh.WEAVE, true, x, y, z, 0, 1, 0, n, 9, 0.8f, open * 0.3f, 0, 0.2f, EVEN);
+        for (int q = 0; q <= n; q++) { float a = q / (float) n * TAU; m.point(x + cos(a) * out, y + 0.02f, z + sin(a) * out, (0.035f + 0.012f * out) * (1 - 0.6f * open), alpha(blend(argb, WHITE, 0.3f), left)); }
+        m.ribbon(RIBBON, true, 6, open);
+    }
+
     /** What is set free all at once: waves on the ground and round it, long tongues of light, sparks. {@code open} 0..1. */
     static void burst(MagicMesh m, float t, float x, float y, float z, float r, float open, int a, int b) {
         if (open <= 0 || open >= 1) return;
-        m.wave(x, ground + 0.06f, z, 0, 1, 0, r, open, a); m.wave(x, ground + 0.12f, z, 0, 1, 0, r * 0.62f, clamp(open * 1.25f), b);
+        ripple(m, x, ground + 0.06f, z, r, open, a); ripple(m, x, ground + 0.12f, z, r * 0.62f, clamp(open * 1.25f), b);
         float o = ease(open), left = (1 - open) * (1 - open);
         for (int i = 0; i < m.some(16, 4); i++) { float g = i * 2.4f, e = (rnd(i, 31) - 0.25f) * 1.3f, c = cos(e), d = r * (0.35f + 0.5f * rnd(i, 32)), s = d * o, l = d * 0.55f * (1 - open * 0.6f); for (int q = 0; q <= 8; q++) { float k = q / 8f, w = g + 0.55f * k * (i % 2 == 0 ? 1 : -1) + open, d2 = s + l * k - 0.4f * l; m.point(x + cos(w) * c * d2, y + sin(e) * d2 + 0.12f * r * k * k * open, z + sin(w) * c * d2, 0.030f * r * sin(PI * clamp(k * 0.94f + 0.05f)) * (1 - 0.6f * open), alpha(i % 3 == 0 ? WHITE : i % 2 == 0 ? a : b, left * clamp(k * 4))); } m.ribbon(i % 2 == 0 ? FLAME : RIBBON, true, 1.2f, i * 0.3f - t * 0.05f); }
         m.shell(FLAME, true, x, y, z, r * 0.42f * o + 0.2f, t * 0.05f, alpha(a, 0.9f * left), RIM);

@@ -804,6 +804,7 @@ public final class ClientShot {
             }
             case 1605 -> {                                                                   // a look at its house from above, four times while it grows
                 avatarScene(mc, p, sp -> {
+                    sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4), "avatarpath admin hurry @s 1");
                     String said = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.lifeOf(SHOWN.get(0));
                     say("avatar life: " + said);
                     var home = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.homeOf(SHOWN.get(0));
@@ -816,7 +817,7 @@ public final class ClientShot {
                 stage = 1606;
                 wait = 30;
             }
-            case 1606 -> { shot(mc, "avatarlife_" + fxStep); stage = ++fxStep < 6 ? 1605 : 99; wait = 1000; }
+            case 1606 -> { shot(mc, "avatarlife_" + fxStep); stage = ++fxStep < 6 ? 1605 : 99; wait = 100; }
             case 102 -> { shot(mc, "system_avatars_0_world"); redress(mc, p, "HARPY", "SLIME", "DWARF"); stage = 110; wait = 20; }
             case 110 -> { shot(mc, "system_avatars_8_world"); redress(mc, p, "BEASTFOLK", "DAEMON", "LIZARDMAN"); stage = 111; wait = 20; }
             case 111 -> { shot(mc, "system_avatars_9_world"); redress(mc, p, "GIANT", "WIGHT", "VAMPIRE"); stage = 112; wait = 20; }
@@ -1161,8 +1162,8 @@ public final class ClientShot {
 
     /** A camera beside the two ends, nearer for the small effects. */
     private static void fxCamera(Minecraft mc, Player p, int kind) {
-        double far = kind >= 4 ? kind == 6 ? 13 : 8.5 : 5.2, up = kind == 6 ? 4.5 : 2.4;
-        var look = new net.minecraft.world.phys.Vec3(p.getX(), p.getY() + (kind == 6 ? 3.2 : 1.1), p.getZ() + (kind == 6 || kind == 2 ? 0 : 2.2));
+        double far = kind >= 4 ? kind == 6 ? 9.5 : 7.5 : 5.2, up = kind == 6 ? 3.2 : 2.4;
+        var look = new net.minecraft.world.phys.Vec3(p.getX(), p.getY() + (kind == 6 ? 2.6 : 1.1), p.getZ() + (kind == 6 || kind == 2 ? 0 : 2.2));
         var eye = look.add(far * 0.86, up - 1.1, kind == 2 || kind == 6 ? far * 0.7 : kind == 4 ? -far * 0.62 : far * 0.3);
         var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, eye.x, eye.y, eye.z);
         cam.setPos(eye.x, eye.y - cam.getEyeHeight(), eye.z);

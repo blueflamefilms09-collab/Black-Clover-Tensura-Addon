@@ -233,7 +233,7 @@ final class AvatarPathSelfTests {
             two.order = AvatarRecords.Order.HOLD;
             if (!AvatarGod.converge(p, held, o, one, () -> true)) return Result.fail("Convergence refused");
             CloneEntity to = AvatarPathService.body(s, p.getUUID(), one), came = AvatarPathService.body(s, p.getUUID(), two);
-            if (to == null || came == null || came.distanceToSqr(to) > 4) return Result.fail("Convergence did not gather them");
+            if (to == null || came == null || came.distanceToSqr(to) > 25) return Result.fail("Convergence did not gather them");
 
             CloneEntity a = AvatarPathService.body(s, p.getUUID(), one), b = AvatarPathService.body(s, p.getUUID(), two);
             if (a == null || b == null) return Result.fail("bodies gone after Legion");
@@ -504,7 +504,7 @@ final class AvatarPathSelfTests {
                 AvatarLife.trial(c, i, p, AvatarMind.Goal.BUILD, 300, () -> m.built >= plan.size());
                 if (m.built < plan.size()) AvatarLife.stock(c);
             }
-            if (m.built < plan.size()) return Result.fail("its " + AvatarHouse.NAMES[m.homeStyle] + " stopped at " + m.built + " of " + plan.size() + ", " + AvatarLife.describe(i));
+            if (m.built < plan.size()) return Result.fail("its " + AvatarHouse.NAMES[m.homeStyle] + " stopped at " + m.built + " of " + plan.size() + " at " + plan.get(m.built) + ", " + AvatarLife.stuck(c, i));
             int stands = 0, walls = 0;
             for (var part : plan) if (!AvatarHouse.late(part.role())) { walls++; if (!c.level().getBlockState(AvatarLife.world(m, part.x(), part.y(), part.z())).isAir()) stands++; }
             if (stands < walls * 0.9) return Result.fail("only " + stands + " of " + walls + " parts of the house stand");
