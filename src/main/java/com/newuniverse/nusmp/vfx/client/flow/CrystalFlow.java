@@ -57,7 +57,7 @@ final class CrystalFlow implements FlowTrio {
     }
 
     /** Crystal Armor: plates of crystal that grow on whoever wears it, a collar round the shoulders, a belt round the hips, greaves below, the face left free; it breaks when its time is over. {@code y} 0 is the belt. */
-    void armour(MagicMesh m, float t, float dur, float p) {
+    @Override public void armour(MagicMesh m, float t, float dur, float p) {
         float over = t - dur + 9, left = 1 - smooth(over / 3), s = Math.min(1.15f, 0.75f + 0.3f * p);
         if (left > 0.03f) for (int row = 0; row < 3; row++) {
             int n = m.some(row == 0 ? 10 : 8, 6); float at = row == 0 ? 0.32f : row == 1 ? -0.10f : -0.62f, out = row == 0 ? 0.40f : 0.36f, spin = (row == 1 ? 0.2f : 0) + (row == 1 ? -1 : 1) * t * 0.006f;

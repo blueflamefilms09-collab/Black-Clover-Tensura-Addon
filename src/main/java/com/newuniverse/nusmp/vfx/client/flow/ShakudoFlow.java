@@ -79,7 +79,7 @@ final class ShakudoFlow implements FlowTrio {
     }
 
     /** Shakudo Plate Armor: plates with gold in them close round chest and hips under a golden collar and turn slowly; at the end they swing open and are gone. The middle of the wearer is at 0. */
-    void armour(MagicMesh m, float t, float dur, float p) {
+    @Override public void armour(MagicMesh m, float t, float dur, float p) {
         float over = clamp((t - dur + 9) / 9), left = 1 - smooth((over - 0.4f) / 0.6f), s = Math.min(1.15f, 0.8f + 0.25f * p);
         for (int row = 0; row < 2; row++) for (int i = 0; i < 6; i++) {
             float g = ease((t - 1 - 4 * row - 0.7f * i) / 7), a = (i + 0.5f * row) * TAU / 6 + (row == 0 ? 1 : -1) * t * 0.012f, c = cos(a), d = sin(a), far = 0.56f + 1.0f * (1 - g) + 0.5f * smooth(over), hi = 0.26f * s, wi = 0.21f * s, lean = row == 0 ? 0.06f : -0.22f; if (g < 0.03f) continue;

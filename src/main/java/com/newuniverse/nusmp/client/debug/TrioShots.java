@@ -36,7 +36,17 @@ final class TrioShots {
             "back:soul:soul_harvest 30", "cast:soul:soul_bind 5 12 30", "cast:soul_corpse:attribute_cut 6 12", "cast:soul_corpse:attribute_field 30", "cast:soul_corpse:corpse_legion 20",
             "cast:song:attribute_cut 6 12", "cast:song:attribute_field 30", "back:song:song_harmony 15", "cast:sound:attribute_cut 5 10", "cast:sound:attribute_field 30",
             "back:sound:sound_boom 6", "cast:mud:attribute_field 40", "cast:mud:mud_spout 8 16", "front:mud:attribute_guard 8 16", "cast:nail:nail_barrage 5 10", "cast:nail:nail_storm 40", "back:nail:nail_storm 6 12",
-            "front:nail:nail_mail 12 30", "cast:nail:nail_pin 8 14", "cast:shakudo:shakudo_lance 3 6 12", "back:shakudo:shakudo_lance 6 12", "front:shakudo:shakudo_plate_armor 12 30", "back:shakudo:shakudo_bulwark 14"};
+            "front:nail:nail_mail 12 30", "cast:nail:nail_pin 8 14", "cast:shakudo:shakudo_lance 3 6 12", "back:shakudo:shakudo_lance 6 12", "front:shakudo:shakudo_plate_armor 12 30", "back:shakudo:shakudo_bulwark 14",
+            // group 4
+            "scale.1 6 11", "scale.2 40", "scale.3 6 12", "old_scale.1 11", "old_scale.2 40", "old_scale.3 12", "spike.1 6 11", "spike.2 40", "spike.3 6 14", "old_spike.1 11",
+            "old_spike.2 40", "old_spike.3 14", "gravity.1 5 9", "gravity.2 30", "gravity.3 8 14", "old_gravity.1 9", "old_gravity.2 30", "old_gravity.3 14", "slash.1 5 9", "slash.2 40",
+            "slash.3 6 14", "old_slash.1 9", "old_slash.2 40", "old_slash.3 14", "spatial.1 5 10", "spatial.2 40", "spatial.3 8 14", "old_spatial.1 10", "old_spatial.2 40",
+            "old_spatial.3 14", "cast:scale:scale_volley 5 10", "cast:scale:scale_dragon_tail 6 12", "cast:scale:scale_reef 40", "front:scale:scale_mail 8 20 34",
+            "back:scale:scale_tide 10 20", "cast:spike:spike_lance 6 12", "cast:spike:spike_garden 40", "back:spike:spike_impaling_field 30", "front:spike:spike_armor 8 20 36",
+            "cast:spike:spike_snare 20", "cast:gravity:gravity_sphere 4 8 16", "cast:gravity:gravity_well 40", "cast:gravity:crushing_weight 10 18", "back:gravity:demon_king 40",
+            "back:gravity:weightless_burst 12", "cast:slash:slash_wave 4 8", "back:slash:death_scythe 8 20", "back:slash:lunatic_slash 10", "cast:slash:adaptive_edge 6 16",
+            "back:slash:reaper_field 30", "cast:spatial:space_cut 5 10", "cast:spatial:unopening_red_room 30", "cast:spatial:gate_strike 5 14", "back:spatial:dimensional_armour 8 16",
+            "cast:spatial:dimension_collapse 30 56"};
     private static int step = -1, take, pic, at;
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
@@ -75,7 +85,7 @@ final class TrioShots {
         }
         if (s == 0) { target(mc, false); return 40; }
         String only = System.getenv("CLIENTSHOT_ONLY");
-        while (pic == 0 && take < TAKES.length && only != null && !TAKES[take].contains(only)) take++;
+        while (pic == 0 && take < TAKES.length && only != null && !java.util.regex.Pattern.compile(only).matcher(TAKES[take]).find()) take++;
         if (take >= TAKES.length) { SolidSpells.setFlowing(true); mc.options.setCameraType(CameraType.FIRST_PERSON); return 0; }
         String[] f = TAKES[take].split(" ");
         String what = f[0].replace("old_", "").replace("night_", "");
@@ -84,7 +94,7 @@ final class TrioShots {
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
             run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "tp @s " + (real ? "200 -60 200 0 5" : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
-            if (real) target(mc, what.endsWith(":soul_bind"));                                  // a binding is refused on a villager
+            if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room"));                                  // a binding is refused on a villager
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
             if (zone) { run(mc, "gamemode creative @s"); p.getAbilities().flying = true; p.onUpdateAbilities(); }
             pic = 1; at = 0;

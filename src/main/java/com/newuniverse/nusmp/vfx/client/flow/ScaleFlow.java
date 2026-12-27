@@ -62,6 +62,19 @@ final class ScaleFlow implements FlowTrio {
         ripple(m, 0, 0.12f, 0, 0, 1, 0, r * 1.2f, t / 14, PALE);
     }
 
+    /** Scale Mail: row by row, from the hips up, scales grow out of the body and lie over one another; a shimmer runs up them, and at the end they are shed. */
+    @Override public void armour(MagicMesh m, float t, float dur, float p) {
+        float over = clamp((t - dur + 10) / 10), s = Math.min(1.12f, 0.8f + 0.22f * p); int n = m.some(10, 7);
+        for (int row = 0; row < 4; row++) for (int i = 0; i < n; i++) {
+            float at = t - 1 - 2.4f * row - 0.25f * i, g = ease(at / 5), fall = clamp(over * 1.5f - 0.5f * rnd(i, row)), a = (i + 0.5f * (row % 2)) * TAU / n, c = cos(a), d = sin(a); if (at <= 0) continue;
+            float far = (row == 3 ? 0.40f : 0.47f) * s + 0.02f * (3 - row) + 0.55f * fall, y = (-0.26f + 0.27f * row) * s - 1.0f * fall * fall, l = 0.40f * s * g, open = 0.16f + 0.5f * (1 - g) + 1.1f * fall, lit = smooth(1 - Math.abs(frac(t * 0.05f - 0.16f * row) - 0.5f) * 5);
+            scale(m, c * far, y, d * far, c * open * l, -l, d * open * l, c, open * 0.6f, d, 0.20f * s * g, 0.5f + 0.5f * sin(i * 1.9f + row), 1 - smooth((fall - 0.6f) / 0.4f));
+            if (lit > 0.05f && fall <= 0) m.light(c * (far + 0.10f), y - 0.8f * l, d * (far + 0.10f), 0.09f * s, GLOW, 0.8f * lit);
+        }
+        if (t < 16) m.light(0, 0, 0, 0.8f, GLOW, 0.6f * (1 - t / 16));
+        if (over > 0) sparks(m, 0, -0.1f, 0, 1.0f, over, 12, 6, WHITE, GLOW);
+    }
+
     /** Shedding: a coat of scales closes round the middle, cracks with light from inside, and is thrown off in one wave. */
     @Override public void burst(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), shut = ease(e / 0.22f), out = clamp((e - 0.34f) / 0.66f), left = 1 - smooth((out - 0.6f) / 0.4f); int n = m.some(66, 26);

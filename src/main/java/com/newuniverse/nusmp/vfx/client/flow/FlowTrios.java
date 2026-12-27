@@ -11,9 +11,11 @@ final class FlowTrios {
     private FlowTrios() {}
 
     static final int CAST = 0, ZONE = 1, BURST = 2;
-    private static final int CHAIN = 0, DARK = 1, LIGHTNING = 2, MERCURY = 3, CRYSTAL = 4, MEMORY = 5, SOUL = 6, SOUL_CORPSE = 7, SONG = 8, SOUND = 9, TRANSMUTATION = 10, MODIFICATION = 11, MUD = 12, NAIL = 13, SHAKUDO = 14;
+    private static final int CHAIN = 0, DARK = 1, LIGHTNING = 2, MERCURY = 3, CRYSTAL = 4, MEMORY = 5, SOUL = 6, SOUL_CORPSE = 7, SONG = 8, SOUND = 9, TRANSMUTATION = 10, MODIFICATION = 11, MUD = 12, NAIL = 13, SHAKUDO = 14,
+            SCALE = 15, SPIKE = 16, GRAVITY = 17, SLASH = 18, SPATIAL = 19;
     private static final FlowTrio[] ALL = {new ChainFlow(), new DarkFlow(), new LightningFlow(), new MercuryFlow(), new CrystalFlow(),
-            new MemoryFlow(), new SoulFlow(), new SoulCorpseFlow(), new SongFlow(), new SoundFlow(), new TransmutationFlow(TransmutationFlow.METAL), new ModificationFlow(), new MudFlow(), new NailFlow(), new ShakudoFlow()};
+            new MemoryFlow(), new SoulFlow(), new SoulCorpseFlow(), new SongFlow(), new SoundFlow(), new TransmutationFlow(TransmutationFlow.METAL), new ModificationFlow(), new MudFlow(), new NailFlow(), new ShakudoFlow(),
+            new ScaleFlow(), new SpikeFlow(), new GravityFlow(), new SlashFlow(), new SpatialFlow()};
     private static final FlowTrio FLOWERS = new TransmutationFlow(TransmutationFlow.FLOWERS), SAND = new TransmutationFlow(TransmutationFlow.SAND);
     /** From here on (Memory ...) a worn impact is drawn at the size of a body. */
     static final int LATER = MEMORY * 3;
@@ -22,7 +24,8 @@ final class FlowTrios {
     private static final int ROSE = 0xFF9AD0, DUNE = 0xE0C080;                                // Transmutation's Flowering and Quagmire
     /** The grimoire's colour and those of the bosses with the same magic. Gold chains, pink chains and white bolts of other skills keep their look. */
     private static final int[][] COLORS = {{0xC0C8E0, 0x6E7A8C, 0xD4DCE8}, {0x5B3A8A}, {0xFFE14A}, {0xC8E8FF, 0xC9D1DB}, {0xA0E0FF, 0xA48CE8, 0xE6F4FF},
-            {0xBCA8FF}, {0x72D9CC}, {0x6C7899, 0x9AA8E8, 0x6A7298}, {0xFFB4E8}, {0x70C8F0}, {0x7AF0D8, ROSE, DUNE}, {0xFF9B58}, {0x8A593D}, {0xC7B9A6}, {0x6E4946, 0xE6B450}};
+            {0xBCA8FF}, {0x72D9CC}, {0x6C7899, 0x9AA8E8, 0x6A7298}, {0xFFB4E8}, {0x70C8F0}, {0x7AF0D8, ROSE, DUNE}, {0xFF9B58}, {0x8A593D}, {0xC7B9A6}, {0x6E4946, 0xE6B450},
+            {0x63BDB5}, {0x9BA8B9}, {0x7A3CC8, 0xB45AFF}, {0x48FF7A}, {0xB088FF}};
 
     /** Magic * 3 + part, or -1. */
     static int of(VfxShape s) {
@@ -42,6 +45,11 @@ final class FlowTrios {
             case MUD_FX1 -> 36; case MUD_FX2 -> 37; case MUD_FX3 -> 38;
             case NAIL_FX1 -> 39; case NAIL_FX2 -> 40; case NAIL_FX3 -> 41;
             case SHAKUDO_FX1 -> 42; case SHAKUDO_FX2 -> 43; case SHAKUDO_FX3 -> 44;
+            case SCALE_FX1 -> 45; case SCALE_FX2 -> 46; case SCALE_FX3 -> 47;
+            case SPIKE_FX1 -> 48; case SPIKE_FX2 -> 49; case SPIKE_FX3 -> 50;
+            case GRAVITY_FX1 -> 51; case GRAVITY_FX2 -> 52; case GRAVITY_FX3 -> 53;
+            case SLASH_FX1 -> 54; case SLASH_FX2 -> 55; case SLASH_FX3 -> 56;
+            case SPATIAL_FX1 -> 57; case SPATIAL_FX2 -> 58; case SPATIAL_FX3 -> 59;
             default -> -1;
         };
     }
@@ -56,8 +64,11 @@ final class FlowTrios {
     /** Memory, Soul, Soul Corpse, Song and Sound wear their attack for a moment at every cast, in place of a magic circle: a small impact round the caster. */
     static boolean puff(int id) { int g = id / 3; return id % 3 == CAST && (g >= MEMORY && g <= SOUND || ringed(id)); }
 
-    /** Nail and Shakudo: a hammer or a slab would come down on the caster's own head, so at a cast their own ground opens round the feet instead, this small. */
-    static boolean ringed(int id) { int g = id / 3; return id % 3 == CAST && (g == NAIL || g == SHAKUDO); }
+    /** The magics that put an armour on their caster. */
+    private static boolean arms(int g) { return g >= NAIL && g <= SPIKE; }
+
+    /** Nail, Shakudo, Scale and Spike: a hammer or a slab would come down on the caster's own head, so at a cast their own ground opens round the feet instead, this small. */
+    static boolean ringed(int id) { return id % 3 == CAST && arms(id / 3); }
     static final float RING = 1.8f, RING_SCALE = 0.5f;
 
     /** How much of a face (four corners, seen from the eye at 0) is left: nothing closer than 0.7 blocks, all of it from 1.7 on. A lance that leaves the hand must not fill its caster's view. */
@@ -72,14 +83,14 @@ final class FlowTrios {
     }
 
     /** Impacts that come out of the ground: their foot is 0.95 of their size below their middle. */
-    static boolean stood(int id) { int g = id / 3; return id % 3 == BURST && (g == SOUL || g == SOUL_CORPSE || g == MUD || g == NAIL || g == SHAKUDO); }
+    static boolean stood(int id) { int g = id / 3; return id % 3 == BURST && (g == SOUL || g == SOUL_CORPSE || g == MUD || g == NAIL || g == SHAKUDO || g == SPIKE || g == GRAVITY); }
 
     static final int WORN = 100;
     /** What {@link #draw} is told besides the numbers: which of the magic's looks, or that somebody wears it. */
     static int kind(int id, int color, long seed, boolean worn) {
         int g = id / 3, c = color & 0xFFFFFF;
         if (g == TRANSMUTATION) return c == ROSE ? TransmutationFlow.FLOWERS : c == DUNE ? TransmutationFlow.SAND : TransmutationFlow.METAL;
-        if (worn && id % 3 == BURST && (g == NAIL || g == SHAKUDO)) return WORN;
+        if (worn && id % 3 == BURST && arms(g)) return WORN;
         return g < MEMORY && seed > 0 && seed <= 3 ? (int) seed : 0;
     }
 
@@ -100,8 +111,8 @@ final class FlowTrios {
         int g = id / 3, part = id % 3;
         FlowTrio f = g != TRANSMUTATION || kind == TransmutationFlow.METAL ? ALL[g] : kind == TransmutationFlow.FLOWERS ? FLOWERS : SAND;
         if (part == ZONE) { f.zone(m, t, dur, size); return; }
-        if (id == CRYSTAL * 3 + BURST && stays(id, dur)) { ((CrystalFlow) f).armour(m, t, dur, size); return; }
-        if (kind == WORN) { if (g == NAIL) ((NailFlow) f).armour(m, t, dur, size); else ((ShakudoFlow) f).armour(m, t, dur, size); return; }
+        if (id == CRYSTAL * 3 + BURST && stays(id, dur)) { f.armour(m, t, dur, size); return; }
+        if (kind == WORN) { f.armour(m, t, dur, size); return; }
         if (stays(id, dur)) {
             float full = part == CAST ? 16 : 26, hold = full * (part == CAST ? (g == CHAIN ? 0.80f : g == MERCURY ? 0.64f : 0.76f) : g == CHAIN ? 0.78f : 0.46f), end = full - (dur - t);
             t = Math.max(Math.min(t, hold), end); dur = full;

@@ -320,17 +320,26 @@ Owner, after the old / new sheets and films of slices 21 and 22 (typed): "Put al
 - **Tests:** `FlowSpellsTest` (it found a broken corner in Soul Corpse's first moment: a direction of length zero, fixed in `FlowParts.axes`). Game pictures: `[clientshot] [shot-trio]`.
 - **Not checked:** movement, sound and feel, shader packs, several players at once.
 
-## Slice 24 (DRAFT, not used by the game yet): the effects of all magics, group 4 (Scale, Spike, Gravity, Slash, Spatial)
+## Slice 24: the effects of all magics, group 4 (Scale, Spike, Gravity, Slash, Spatial), IN THE MOD (2026-12-27)
 
-- NEW (drafts, wait for the owner's yes): `ScaleFlow`, `SpikeFlow`, `GravityFlow`, `SlashFlow`, `SpatialFlow` (`vfx/client/flow`), `FlowSolids.rock` (a torn piece of rock instead of a cube). Nothing calls them.
+Owner, after the old / new sheets and the film (typed), to "Should the five new looks of group 4 go into the mod?": "Yes, and keep working".
+
+- **NEW, on:** `ScaleFlow`, `SpikeFlow`, `GravityFlow`, `SlashFlow`, `SpatialFlow` (rows in `FlowTrios`, the five layers ask `FlowDraw` first) and `FlowSolids.rock` (a torn piece of rock instead of a cube).
   Scale: a dragon's tail of overlapping scales, a hide that grows over the ground and bristles in waves, a coat of scales that is shed. Spike: spikes that burst out of spikes, a garden that stabs up, a crown. Gravity: a black ball that
   bends light and drags stones in, rings of weight that come down on the field, everything drawn to one point and then pressed flat. Slash: curved blades with a ridge and a white edge, whirling blades that cut the ground, a flurry of
   cuts that opens all at once. Spatial: gates with a night sky in them, a tear that runs from gate to gate, splinters of space.
-- REPLACED: nothing yet. KEPT: colours, sizes, times, damage and costs; the themes of the old layers. The flat rune circles on the ground are gone in the new looks.
-- Cost, worst case, faces at full detail in the preview: Scale 1660 attack / 1877 area / 934 impact, Spike 370 / 1971 / 531, Gravity 415 / 1193 / 928, Slash 380 / 835 / 480, Spatial 621 / 1553 / 831. Limit 2600. No picture added. Half and
-  fifth detail are measured when they are hooked up.
-- Before the hook-up: `GRAVITY_FX3` is mostly sent at the feet of the target, not at its middle (needs its own height); own colours of the books; other users of these shapes (ultimates, props, kits).
-- Previews: `previews/slice24_{scale,spike,gravity,slash,spatial}.jpg`.
+- **NEW, not in the film shown to the owner:** `ScaleFlow.armour` (Scale Mail: four rows of overlapping scales on the body) and `SpikeFlow.armour` (Spike Armor: three closed bands of stone with spikes). Before, both spells showed the impact on
+  their wearer. Preview `previews/slice24_armour.jpg`.
+- **REPLACED on screen (`visual.flowingMagic` off = back at once, the old code is untouched):** `<MAGIC>_FX1`, `_FX2`, `_FX3` of the five, in the colours of their grimoire or without a colour.
+- **KEPT:** damage, cost, range, cooldowns, hit times. The same shapes in other colours (the slashes of Zarick, Zuta, the Examiner and Sinbad, the teal and black gates of the Golden Dawn) keep the old look, and so do the older named shapes
+  (`SLASH_WAVE`, `SPATIAL_RIFT`, `GRAVITY_WELL`, `GRAVITY_LANES`, `GRAVITY_IMPACT`, ...).
+- **Changed on the server (looks only):** a nova, and the hit of a bolt, that show an AREA of a flowing magic (Razor Flurry, Weightless Burst, Archangel Shootdown) now send its true radius; before, a third of it.
+- **On the ground:** the impacts of Spike and Gravity look for the floor (at most two blocks down). An area opened at chest height by a bolt stands on the ground under it.
+- **Cost, worst case, faces (first of a kind / the next ones / the rest):** Scale 1943 / 878 / 295, Spike 2173 / 1215 / 961, Gravity 1369 / 743 / 538, Slash 835 / 418 / 385, Spatial 1553 / 839 / 601. Hard cap 2600 per effect. No packet, entity or
+  picture added.
+- **Admin:** `/anime_multiverse grimoire show <player> <magic> <page>`; `/anime_multiverse vfx <scale_fx2 .. spatial_fx3> [power]`.
+- **Tests:** `FlowSpellsTest`. Game pictures: `[clientshot] [shot-trio]`, with `[trio:scale|spike]` only the takes that have one of the words.
+- **Not checked:** movement, sound and feel, shader packs, several players at once.
 
 ## Slice 23b: groups 2 and 3 seen in the game, repairs
 

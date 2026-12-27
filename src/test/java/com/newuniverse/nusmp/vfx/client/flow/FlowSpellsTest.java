@@ -66,7 +66,7 @@ class FlowSpellsTest {
     private static int mostTrio(int id, float detail) {
         MagicMesh m = new MagicMesh();
         int most = 0;
-        for (float[] w : id % 3 == 0 ? CASTS : id % 3 == 1 ? ZONES : BURSTS) for (int kind = 0; kind < (id == 0 ? 4 : id / 3 == 10 ? 3 : id == 41 || id == 44 ? 2 : 1); kind++) for (float[] e : EYES) {
+        for (float[] w : id % 3 == 0 ? CASTS : id % 3 == 1 ? ZONES : BURSTS) for (int kind = 0; kind < (id == 0 ? 4 : id / 3 == 10 ? 3 : id == 41 || id == 44 || id == 47 || id == 50 ? 2 : 1); kind++) for (float[] e : EYES) {
             int here = 0;
             float l = (float) Math.sqrt(e[0] * e[0] + e[2] * e[2]), size = FlowTrios.size(id, w[1], w[0], w[2]);
             for (float t = 0; t < w[0]; t += w[0] > 100 ? 3.1f : 0.6f) {
@@ -95,7 +95,7 @@ class FlowSpellsTest {
 
     @Test
     void aWholeMagicKeepsToItsOwnColours() {
-        int[] books = {0xFFC0C8E0, 0xFF5B3A8A, 0xFFFFE14A, 0xFFC8E8FF, 0xFFA0E0FF, 0xFFBCA8FF, 0xFF72D9CC, 0xFF6C7899, 0xFFFFB4E8, 0xFF70C8F0, 0xFF7AF0D8, 0xFFFF9B58, 0xFF8A593D, 0xFFC7B9A6, 0xFF6E4946};
+        int[] books = {0xFFC0C8E0, 0xFF5B3A8A, 0xFFFFE14A, 0xFFC8E8FF, 0xFFA0E0FF, 0xFFBCA8FF, 0xFF72D9CC, 0xFF6C7899, 0xFFFFB4E8, 0xFF70C8F0, 0xFF7AF0D8, 0xFFFF9B58, 0xFF8A593D, 0xFFC7B9A6, 0xFF6E4946, 0xFF63BDB5, 0xFF9BA8B9, 0xFF7A3CC8, 0xFF48FF7A, 0xFFB088FF};
         for (int id = 0; id < FlowTrios.COUNT; id++) {
             assertTrue(FlowTrios.takes(id, 0, false) && FlowTrios.takes(id, books[id / 3], false), "its book: " + id);
             assertEquals(id % 3 != FlowTrios.CAST || FlowTrios.puff(id), FlowTrios.takes(id, 0, true), "worn: " + id);
@@ -104,6 +104,7 @@ class FlowSpellsTest {
         assertEquals(TransmutationFlow.FLOWERS, FlowTrios.kind(32, 0xFFFF9AD0, 77, false));
         assertEquals(TransmutationFlow.SAND, FlowTrios.kind(31, 0xFFE0C080, 77, false));
         assertEquals(FlowTrios.WORN, FlowTrios.kind(41, 0xFFC7B9A6, 77, true));
+        assertEquals(FlowTrios.WORN, FlowTrios.kind(50, 0xFF9BA8B9, 77, true));
         assertEquals(FlowTrios.COUNT, java.util.Arrays.stream(com.newuniverse.nusmp.vfx.VfxShape.values()).mapToInt(FlowTrios::of).filter(i -> i >= 0).distinct().count());
     }
 
@@ -139,7 +140,8 @@ class FlowSpellsTest {
         for (int i = MagicMesh.SIGIL_STAR; i <= MagicMesh.RUNES_SEAL; i++) assertTrue(Files.exists(Path.of("src/main/resources/assets/anime_multiverse/textures/particle/" + MagicMesh.NAMES[i] + ".png")), MagicMesh.NAMES[i]);
         String layers = "src/main/java/com/newuniverse/nusmp/vfx/client/layer/";
         for (String l : new String[]{"TimeMagicLayer", "ArcaneSpellLayer", "BornMagicLayer", "ChainLayer", "DarkFxLayer", "LightningFxLayer", "MercuryLayer", "CrystalLayer",
-                "MemoryFxLayer", "SoulFxLayer", "SoulCorpseFxLayer", "SongFxLayer", "SoundFxLayer", "TransmutationLayer", "ModificationLayer", "MudLayer", "NailLayer", "ShakudoLayer"}) assertTrue(Files.readString(Path.of(layers + l + ".java")).contains("if (FlowDraw.render(inst, ctx, buf)) return;"), l + " asks visual.flowingMagic first and keeps its older look");
+                "MemoryFxLayer", "SoulFxLayer", "SoulCorpseFxLayer", "SongFxLayer", "SoundFxLayer", "TransmutationLayer", "ModificationLayer", "MudLayer", "NailLayer", "ShakudoLayer",
+                "ScaleLayer", "SpikeLayer", "GravityLayer", "SlashRipFxLayer", "SpatialFxLayer"}) assertTrue(Files.readString(Path.of(layers + l + ".java")).contains("if (FlowDraw.render(inst, ctx, buf)) return;"), l + " asks visual.flowingMagic first and keeps its older look");
         assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/grimoire/GrimoireRevampConfig.java")).contains("define(\"flowingMagic\", true)"));
     }
 }

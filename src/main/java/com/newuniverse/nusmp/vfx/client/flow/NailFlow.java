@@ -51,7 +51,7 @@ final class NailFlow implements FlowTrio {
     }
 
     /** Nail Mail: nails fly in one after the other and hang round the body point down, like scales; at the end they drop. The middle of the wearer is at 0. */
-    void armour(MagicMesh m, float t, float dur, float p) {
+    @Override public void armour(MagicMesh m, float t, float dur, float p) {
         float over = clamp((t - dur + 9) / 9), left = 1 - smooth((over - 0.55f) / 0.45f), s = Math.min(1.15f, 0.8f + 0.25f * p);
         for (int row = 0; row < 3; row++) for (int i = 0, n = m.some(row == 1 ? 11 : 12, 7); i < n; i++) {
             float at = t - 1 - 3 * row - 0.5f * i, g = ease(at / 6), a = (i + 0.5f * row) * TAU / n + (row == 1 ? -1 : 1) * t * 0.012f, c = cos(a), d = sin(a), far = (row == 1 ? 0.50f : 0.55f) + 1.3f * (1 - g), y = (row == 0 ? 0.46f : row == 1 ? 0.10f : -0.28f) - 1.1f * over * over * (0.6f + 0.6f * rnd(i, row)); if (at <= 0) continue;

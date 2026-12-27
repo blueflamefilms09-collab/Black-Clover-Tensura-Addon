@@ -14,4 +14,7 @@ interface FlowTrio {
 
     /** Round 0,0,0, which is the middle of a body more often than the ground. {@code p} 1 reaches about two and a half blocks. */
     void burst(MagicMesh m, float t, float dur, float p);
+
+    /** Worn round the body, whose middle is 0,0,0, by the magics that arm their caster. */
+    default void armour(MagicMesh m, float t, float dur, float p) { burst(m, t, dur, p); }
 }

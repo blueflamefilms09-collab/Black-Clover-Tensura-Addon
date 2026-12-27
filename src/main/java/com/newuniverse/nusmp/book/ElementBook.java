@@ -126,7 +126,7 @@ public class ElementBook extends GrimoireBook {
                 if (aoe <= 0) { b.hurt(i, p, t, mode, dmg); rider.apply(t, p); }
             }, (bolt, at) -> {
                 if (aoe > 0) for (LivingEntity t : around(p, at, aoe * s)) { b.hurt(i, p, t, mode, dmg); rider.apply(t, p); }
-                if (burst != null) b.vfx(p, burst, at, at, 20, (float) Math.max(0.6, aoe / 3) * s);
+                if (burst != null) b.vfx(p, burst, at, at, 20, SolidSpells.stands(burst) ? SolidSpells.wide(burst, Math.max(1, aoe) * s) : (float) Math.max(0.6, aoe / 3) * s);
                 else b.impact(p, at, 0.5f);
             });
             return true;
@@ -174,7 +174,7 @@ public class ElementBook extends GrimoireBook {
             double r = radius * size(i, p);
             for (LivingEntity t : around(p, c, r)) { b.hurt(i, p, t, mode, dmg); rider.apply(t, p); }
             b.castCircle(p, 1f);
-            b.vfx(p, shape, c, c.add(0, 1, 0), 24, (float) (r / 3));
+            b.vfx(p, shape, c, c.add(0, 1, 0), 24, SolidSpells.stands(shape) ? SolidSpells.wide(shape, r) : (float) (r / 3));
             return true;
         };
     }

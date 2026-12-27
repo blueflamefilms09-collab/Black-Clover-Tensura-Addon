@@ -45,6 +45,7 @@ final class SpikeFlow implements FlowTrio {
             float c = cos(a), d = sin(a), hi = s * (i % 2 == 0 ? 2.1f : 1.35f) * (0.85f + 0.4f * rnd(i, 3)) * g; spike(m, c * r, -0.1f, d * r, -c * 0.42f * hi, hi, -d * 0.42f * hi, s * (i % 2 == 0 ? 0.27f : 0.20f), a, 1); if (i % 2 == 0) spike(m, c * r * 1.06f, -0.1f, d * r * 1.06f, c * 0.5f * hi, hi * 0.55f, d * 0.5f * hi, s * 0.17f, a + 1, 1);
             rubble(m, c * r * 0.94f, 0, d * r * 0.94f, 0.30f * s, i, 2, g);
         }
+        if (r < 2) return;                                                                      // round one body or a pair of feet: only the wall
         for (int i = 0, n = m.some(15, 6); i < n; i++) {
             float life = 24 + 8 * rnd(i, 1), at = t - 5 - 1.6f * i; if (at < 0) continue; int turn = (int) (at / life) * 31 + i; float f = at % life, a = turn * 2.39996f, q = r * 0.80f * (float) Math.sqrt(rnd(turn, 2)), x = cos(a) * q, z = sin(a) * q, up = f < 3 ? 0.10f * f / 3 : 0.10f + 0.90f * ease((f - 3) / 2.2f), down = 1 - smooth((f - life + 6) / 6), hi = s * (2.0f + 0.9f * rnd(turn, 5)) * up * down * left, lx = 0.35f * (rnd(turn, 3) - 0.5f), lz = 0.35f * (rnd(turn, 4) - 0.5f);
             spike(m, x, -0.1f, z, lx * hi, hi, lz * hi, 0.26f * s, a, 1);
@@ -52,6 +53,21 @@ final class SpikeFlow implements FlowTrio {
             rubble(m, x, 0, z, 0.36f * s, turn, 4, down * left * Math.min(1, f));
             if (f > 3 && f < 12) { float e = (f - 3) / 9; sparks(m, x, 0.2f, z, 1.0f * s, e, 8, turn, WHITE, DUST); ripple(m, x, 0.08f, z, 0, 1, 0, 1.0f * s, e, DUST); }
         }
+    }
+
+    /** Spike Armor: three bands of dark stone close round the body, and out of them spikes burst one after the other; at the end they crumble. */
+    @Override public void armour(MagicMesh m, float t, float dur, float p) {
+        float over = clamp((t - dur + 9) / 9), left = 1 - smooth((over - 0.35f) / 0.65f), s = Math.min(1.12f, 0.8f + 0.22f * p);
+        for (int row = 0; row < 3; row++) {
+            float g = ease((t - 1 - 2.5f * row) / 5), far = (0.43f + 0.02f * (row == 1 ? 1 : 0)) * s, y = (-0.27f + 0.29f * row) * s - 0.9f * over * over; if (g < 0.05f) continue;
+            hoop(m, 0, y, 0, 0, 1, 0, far * (1.6f - 0.6f * g), 0.045f * s, 0.135f * s, 0.2f * row, 16, DARK, STEEL, left * smooth(g * 3));
+            for (int i = 0, n = m.some(8, 6); i < n; i++) {
+                float o = ease((t - 5 - 2.5f * row - 0.45f * ((i * 3) % n)) / 3), a = (i + 0.5f * (row % 2)) * TAU / n, c = cos(a), d = sin(a), up = row == 0 ? -0.10f : row == 1 ? 0.12f : 0.75f, l = s * (row == 2 ? 0.42f : 0.36f) * (0.85f + 0.3f * rnd(i, row)) * o * (1 - 0.5f * over); if (o <= 0) continue;
+                spike(m, c * far * 0.96f, y, d * far * 0.96f, c * l, up * l, d * l, 0.075f * s, a, left);
+            }
+        }
+        if (over > 0) rubble(m, 0, -0.95f, 0, 0.55f * (0.6f + 0.4f * over), 2, m.some(9, 5), smooth(over * 3) * (1 - smooth((over - 0.7f) / 0.3f)));
+        if (t < 14) sparks(m, 0, 0, 0, 0.9f, t / 14, 12, 8, WHITE, COLD);
     }
 
     /** Impaling crown: the ground swells, then spikes break out of it all round and lean outward, a second ring steeper behind them; at the end they crumble. */
