@@ -15,6 +15,8 @@ final class ThunderAwakening {
     static final int TICKS = 80;
     /** When the lightning has reached the cat. */
     static final float AURA = 58;
+    /** How far the tiger bows its head: more for the cat's own eyes, that look up at it from below. Set before {@link #draw}. */
+    static float bow;
     private ThunderAwakening() {}
 
     /** How dark the sky is, 0..1. */
@@ -128,7 +130,7 @@ final class ThunderAwakening {
         if (t < 23 || t > 72) return;
         float rise = smooth((t - 24) / 14), back = MagicMesh.span(t, 37, 42, 42.5f, 45.5f), thrust = smooth((t - 42.5f) / 3) * (1 - 0.6f * smooth((t - 56) / 8)), shake = open(t) * 0.035f, left = smooth((t - 23) / 8) * (1 - smooth((t - 59) / 11));
         float y = mix(0.4f, HY, rise) + 0.25f * back + 0.06f * sin(t * 0.18f), z = HZ - 0.45f * back + 0.75f * thrust, open = open(t);
-        ThunderTiger.pose(HX + shake * sin(t * 5.1f), y + shake * sin(t * 6.3f), z, mix(0.55f, 1.62f, rise) * (1 + 0.05f * thrust), 0.55f * (1 - rise) + 0.42f * back - 0.10f * thrust + shake * sin(t * 4.3f), 0.10f * sin(t * 0.15f) * (1 - thrust), 0.08f + 0.70f * open);
+        ThunderTiger.pose(HX + shake * sin(t * 5.1f), y + shake * sin(t * 6.3f), z, mix(0.55f, 1.62f, rise) * (1 + 0.05f * thrust), 0.55f * (1 - rise) - bow * rise + 0.42f * back - 0.10f * thrust + shake * sin(t * 4.3f), 0.10f * sin(t * 0.15f) * (1 - thrust), 0.08f + 0.70f * open);
         m.halo(HX, y, z, 1.8f, 4.2f, alpha(VIOLET, (0.30f + 0.40f * open) * left));
         for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = TAU * i / n + t * 0.05f; m.sprite(SMOKE, false, HX + cos(a) * 1.7f, y - 0.2f + sin(a) * 1.5f, z - 1.4f, 1.5f, a, alpha(STORM, 0.55f * left)); }
         ThunderTiger.draw(m, t, left, clamp((t - 31) / 9) * (0.75f + 0.25f * sin(t * 0.5f)) + 0.35f * open, open, smooth((t - 33) / 5));

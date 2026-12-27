@@ -41,6 +41,7 @@ final class BlackCatFilm {
             mc.setCameraEntity(p);
             mc.options.hideGui = true;
             run(mc, p, "tick rate 20", "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s 6", "time set " + c[1]);
+            ClientShot.onServer(mc, p, BlackCat::calmForShot);
             ClientShot.onServer(mc, p, BlackCat::readyForShot);
             SolidSpells.setFlowing(!c[0].endsWith("older_look"));
             t = -1;

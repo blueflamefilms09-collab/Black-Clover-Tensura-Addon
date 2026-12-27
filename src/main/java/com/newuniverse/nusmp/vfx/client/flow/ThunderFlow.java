@@ -51,7 +51,7 @@ public final class ThunderFlow {
     private static final SoundEvent SOUND = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.awaken"));
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f(), FLAT = new Matrix4f();
     private static final Vector3f CAT = new Vector3f();
-    private static final float OWN_TURN = 2.35f, DARK = 0.52f;
+    private static final float OWN_TURN = 2.45f, OWN_BOW = 0.45f, DARK = 0.52f;
     private static int frame, stages, auras;
 
     public static boolean takes(VfxShape s) { return (s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_AURA) && SolidSpells.flowing(); }
@@ -79,7 +79,7 @@ public final class ThunderFlow {
         float yaw = (float) Math.atan2(way.x, way.z);
         Vec3 ground = new Vec3(at.x, at.y + 0.1 - free(level, at.add(0, 0.1, 0), new Vec3(0, -1, 0), 3, 0.1), at.z);
         float scale = Math.clamp((float) free(level, ground.add(0, 0.5, 0), new Vec3(0, 1, 0), 6.5, 6.5) / 6f, 0.4f, 1f);
-        float ahead = Math.clamp((float) free(level, ground.add(0, 1.6 * scale, 0), new Vec3(Math.sin(yaw), 0, Math.cos(yaw)), 8, 8) - 2.2f * scale, 1.5f, 5.4f * scale);
+        float ahead = Math.clamp((float) free(level, ground.add(0, 1.6 * scale, 0), new Vec3(Math.sin(yaw), 0, Math.cos(yaw)), 9, 9) - 2.2f * scale, 1.5f, 6.6f * scale);
         return new Stage(inst, ground, yaw, scale, ahead);
     }
     private static double free(ClientLevel level, Vec3 from, Vec3 way, double far, double none) {
@@ -105,6 +105,7 @@ public final class ThunderFlow {
         if (now.distanceToSqr(s.ground) < 32 * 32) AT.invertAffine(BACK).transformPosition((float) (now.x - ctx.camPos.x), (float) (now.y - ctx.camPos.y), (float) (now.z - ctx.camPos.z), CAT);
         int nth = stages++;
         FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth == 0 ? 1f : nth < 3 ? 0.5f : 0.2f) * far(s.ground.distanceTo(ctx.camPos)));
+        ThunderAwakening.bow = own ? OWN_BOW : 0;
         ThunderAwakening.draw(FlowDraw.MESH, t, CAT.x, CAT.y, CAT.z);
         FlowDraw.put(AT, buf);
         return true;
@@ -129,14 +130,23 @@ public final class ThunderFlow {
         FlowDraw.put(AT, buf);
     }
 
-    /** The light goes while the storm gathers: one dark sheet over the world, drawn before the effects so that they keep their light. Less at night, and only near it. */
-    public static void darken(Vec3 cam, float partial) {
-        if (STAGES.isEmpty()) return;
+    /** How much of the light is gone for somebody at {@code cam}, 0..{@link #DARK}. */
+    private static float dark(Vec3 cam, float partial) {
         ClientLevel level = Minecraft.getInstance().level;
-        if (level == null || !SolidSpells.flowing()) return;
+        if (STAGES.isEmpty() || level == null || !SolidSpells.flowing()) return 0;
         float dark = 0;
         for (Stage s : STAGES.values()) if (!s.inst.done()) dark = Math.max(dark, ThunderAwakening.gloom(s.inst.ageTicks(partial)) * Math.clamp((float) (56 - s.ground.distanceTo(cam)) / 24, 0f, 1f));
-        dark *= DARK * (0.5f + 0.5f * Math.clamp((level.getSkyDarken(1f) - 0.2f) / 0.6f, 0f, 1f));
+        return dark * DARK * (0.5f + 0.5f * Math.clamp((level.getSkyDarken(1f) - 0.2f) / 0.6f, 0f, 1f));
+    }
+    /** The clouds of the game are drawn after the dark sheet: they take their share here (StormCloudMixin). */
+    public static Vec3 clouds(Vec3 color, float partial) {
+        float dark = STAGES.isEmpty() ? 0 : dark(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition(), partial);
+        return dark < 0.01f ? color : color.scale(1 - dark);
+    }
+
+    /** The light goes while the storm gathers: one dark sheet over the world, drawn before the effects so that they keep their light. Less at night, and only near it. */
+    public static void darken(Vec3 cam, float partial) {
+        float dark = dark(cam, partial);
         if (dark < 0.01f) return;
         int c = (int) (dark * 255) << 24 | 0x05030B;
         RenderSystem.backupProjectionMatrix();
