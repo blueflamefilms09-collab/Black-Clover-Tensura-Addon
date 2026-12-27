@@ -1,5 +1,20 @@
 # Changelog
 
+## 7.62.0: three difficulties, skills switched by series, and a dungeon that makes you search
+
+- **REPLACED:** the five steps of the mode ladder are three difficulties now: Normal, Extra, and then Hell or Heaven, which you choose with a click in the chat after beating a strong boss. Hell is the hardest, with double drops and growth that never ends. Heaven hits less hard and grows steadily, but gives fewer drops and a death costs half of your progress there. Trial, Purgatory and Abyss count as Extra. The numbers come in slowly over 20 minutes. (Setting `threeModes = false` brings the five steps back.)
+- **NEW:** very strong skills move their owner to Extra, Hell or Heaven by themselves (game rule `animeMultiverseModeSkillPush`; the lists are in `mode-ladder-server.toml`). You cannot step below a skill you hold.
+- **NEW:** game rules `animeMultiverseModes` (difficulties on or off) and `animeMultiverseStartMode` (new players start on 0 Normal, 1 Extra, 2 Hell, 3 Heaven, 4 random).
+- **REPLACED:** the game rule for every single skill is gone. There is one rule a series (`animeMultiverseSkillsBlackClover`, `...DragonBall`, `...Naruto`, and nine more) under its own heading in the rule screen. A skill that was switched off stays off.
+- **NEW:** switch many skills off at once: the server setting `skillSwitches.disabledSkills` takes skills and whole series, and `/multiverse skills` shows and changes it in the game.
+- **NEW:** the Floor Key of the Mega-Dungeon moves to another room every two minutes, unless somebody is close to it (`keyMovesEveryMinutes`, 0 = never).
+- **NEW:** the stone beside a plate puzzle is blank. Its answer is carved, in two parts, on stones hidden in other rooms of the floor (`hiddenAnswers`, false = as before).
+- **REPLACED:** which puzzle room you meet. The rooms with 29 kinds of puzzles come most now, the plate rooms are rare, and no kind comes twice on a floor. Only floors built from now on.
+- **FIXED:** rifts opened all the time, because every player rolled for one on the same shared floor. A floor rolls once every 15 minutes now (`rollMinutes`, 0 = as before).
+- **FIXED:** clever dungeon monsters never called for help, never sprinted and never switched to the weakest player (a number overflow). One call no longer wakes the whole floor.
+- **NEW:** advancements "More Than Ordinary" (Extra) and "The Narrow Gate" (Heaven).
+- **Admin:** `/multiverse mode set <player> <normal|extra|hell|heaven>`, `/multiverse skills`, `/multiverse mega goal key`, `/multiverse mega goal answers`.
+
 ## 7.61.0: six Djinns act out their element, Shinso fights on his own
 
 *Also has everything of 7.60.0 (twenty more magics as flowing 3D magic), which never got a download of its own.*

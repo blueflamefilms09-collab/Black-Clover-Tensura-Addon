@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:challenges/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.challenges.mode_extra.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.challenges.mode_extra.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_mode_entered_extra": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mode.entered",
+        "arg": "extra"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_mode_entered_extra"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

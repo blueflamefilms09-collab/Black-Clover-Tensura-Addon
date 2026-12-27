@@ -48,3 +48,7 @@ The old weapon, relic and follower looks (every `classic*` folder of `weapon_mes
 `anime-classic-looks-<version>.jar` (7.54.0, `client/ClassicLooks.java`). Nothing is deleted. New old-look copies go there too, never into `src/main` (`ClassicLooksTest` fails the build otherwise); scripts in
 `tools/blender` that still name the old folders wrote their copies long ago. Still in the main jar, could follow later: the upgraded looks from before the big redesign (`up`, `weapon_vu`: about 13 MB of skins; server tests read them),
 the old skill icons, the old devil bodies and the old voices of Sinbad and Goku.
+
+## Player ideas (2026-12-27, not approved, nothing built)
+- **Weak links first:** list the most famous Black Clover moves that still feel weak (damage, look, sound) and propose new numbers for the owner's yes. The 7.53 to 7.61 reworks changed the look only.
+- **MHA quirks:** quirk sigils with a Veldanava-type menu; at 20,000 EP a choice "grimoire or quirk" (not a dice roll) with a game rule. Needs about six to eight quirks first; fits the separate MHA add-on.

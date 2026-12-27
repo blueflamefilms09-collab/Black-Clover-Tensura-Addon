@@ -32,3 +32,10 @@ Settings: `anime_multiverse/labyrinth-mega-depth-server.toml`, section `[noSkipp
 **Worst-case cost:** flight 4 checks a second per player in the dungeon, an abilities packet only when a source switches flight on again (at most 4 a second for that player). Goals once a second per floor with players on it (a few distance checks, one item entity near the key). A squad is 5 to 8 monsters, once per room, only when a player walks in: at most 7 rooms per floor, never by themselves. Elites two tag lookups per hit.
 
 **Self-tests:** `mega.goal`, `mega.flight`. **Test:** `StairsGoalTest`.
+
+## 7.62.0: the key moves, the answers are hidden
+- **Floor Key:** up to six rooms far from both stairs can hold it. Every `keyMovesEveryMinutes` (2; 0 = never) it goes to another one, unless a player is within 16 blocks. Admin: `/multiverse mega goal key`.
+- **Plate puzzles:** the stone beside the plates is blank; two stones in other rooms of the floor carry half of the order each (`trap/HiddenAnswers`, setting `hiddenAnswers`). They are placed on the first look and removed when the puzzle is solved. Never in a treasure room; a floor without a fitting place keeps the readable stone. Admin: `/multiverse mega goal answers`.
+- **Which puzzle room comes:** the open galleries (29 kinds) weigh 25 each, plate rooms 2 to 6 (before: 11 against 9 to 20). A kind never comes twice on a floor (`repeatDecay` 0). Only floors built from now on.
+- **Rifts:** one roll per floor every `rollMinutes` (15) instead of one per player every 90 seconds, and none on arriving or after a death.
+- **Cost:** a key move is one item removed and one placed; answers are two blocks a puzzle, eight places looked at per click.
