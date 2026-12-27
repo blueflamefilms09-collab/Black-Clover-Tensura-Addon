@@ -14,19 +14,20 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
  * In the frame of the limb: its end at 0, the body up along y, the front along z, outwards = side * x. Read once, nothing is made per frame.
  */
 public final class MagicWear {
-    private static final MagicWear FIN = new MagicWear("slash_blade", 0), GLOVE = new MagicWear("thunder_glove", 90), BOOT = new MagicWear("thunder_boot", 0);
+    private static final MagicWear FIN = new MagicWear("slash_blade", 0, 0, 0);
+    static final MagicWear GLOVE = new MagicWear("thunder_glove", 90, 0.13f, 0.32f), BOOT = new MagicWear("thunder_boot", 0, 0.16f, 0.46f);
     private static final int GREEN = 0xFF4DFF5C, BLUE = 0xFF43CBFF, DEEP = 0xFF1466DE, WHITE = 0xFFF8FEFF, ICE_BLUE = 0xFF9DEBFF;
 
     private final String name;
-    private final float tx, tz;
-    private float[] at;
+    private final float tx, tz, room, top;
+    float[] at;
     private int[] tone;
-    private byte[] kind;
+    byte[] kind;
 
-    /** degrees: from the outside of the limb round to its front */
-    private MagicWear(String name, float degrees) { this.name = name; tx = (float) Math.cos(Math.toRadians(degrees)); tz = (float) Math.sin(Math.toRadians(degrees)); }
+    /** degrees: from the outside of the limb round to its front. room: how much wider than modelled it is worn up to the height top, so that the second layer of a skin (a quarter pixel off the limb) stays inside. */
+    private MagicWear(String name, float degrees, float room, float top) { this.name = name; this.room = room; this.top = top; tx = (float) Math.cos(Math.toRadians(degrees)); tz = (float) Math.sin(Math.toRadians(degrees)); }
 
-    private void read() {
+    void read() {
         float[] p = new float[0]; int[] c = new int[0]; byte[] k = new byte[0];
         try (InputStream in = MagicWear.class.getResourceAsStream("/assets/anime_multiverse/magic_wear/" + name + ".txt")) {
             String[] rows = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8)).lines().toArray(String[]::new);
@@ -42,7 +43,17 @@ public final class MagicWear {
             org.slf4j.LoggerFactory.getLogger(MagicWear.class).warn("worn magic {} could not be read, it is not drawn", name, e);
             p = new float[0]; c = new int[0]; k = new byte[0];
         }
-        tone = c; kind = k; at = p;
+        tone = c; kind = k; fit(p); at = p;
+    }
+
+    private void fit(float[] p) {
+        for (int i = 0; room > 0 && i < p.length; i += 3) {
+            float y = p[i + 1], f = room * smooth((y + 0.04f) / 0.06f) * (1 - smooth((y - top) / 0.1f)); p[i] *= 1 + f;
+            if (this != BOOT) { p[i + 2] *= 1 + f; continue; }
+            p[i + 2] *= 1 + f * smooth((y - 0.08f) / 0.04f);                                                      // the toe keeps its length
+            if (p[i] < -0.12f) p[i + 2] *= 0.985f;                                                                // two boots side by side never lie in one plane
+            if (y < 0.03f) p[i + 1] = y - 0.024f;                                                                 // the sole goes under the sole of the shoe
+        }
     }
 
     /** Forearm Blades: a green scythe slides out along the outside of each forearm, sharp on its front; a gleam runs down it. */

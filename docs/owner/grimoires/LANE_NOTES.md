@@ -562,10 +562,14 @@ Built after those pictures (WAITING for the owner's yes, not in the mod):
 - **Admin**: `/anime_multiverse vfx slash_blades | thunder_gloves | thunder_boots` puts them on without a spell.
 - Models made in Blender: all three (`tools/blender/magic_wear.py`).
 
-## Slice 40: sealing redraw, DRAFT, PAUSED (owner, 2026-12-27: everything stopped; "Save drafts, stay paused")
-NOT in the mod, not shown to the owner as finished, no yes yet. Files: `drafts/sealing/` (SealBoxes = the effects, the rest = picture tool), pictures `previews/slice40_sealing_draft_moves.jpg`, `slice40_sealing_draft_colours.jpg` (the moves picture shows an older barrier with one low lock).
+## Slice 40: sealing redraw, DRAFT, waiting for the owner's yes (owner, 2026-12-27; paused and started again the same day)
+NOT in the mod. Files: `drafts/sealing/` (SealBoxes = the effects, SealFlow.patch = the lock takes colours, the rest = picture tool), pictures `previews/slice40_sealing_colours.jpg`, `slice40_sealing_steps.jpg`, film `slice40_sealing.mp4`.
 - Owner's wish: seals are orbs or boxes, not only chains. Sealing Chains keeps its chains. Trinity Seal = three overlapping boxes, a cool shape, crushed until it vanishes. Sealing Barrier = golden orb like the time bubble with chains wrapped round it. Colours for Sealing Magic only: gold, blue, blue + gold, blue + silver, if possible chosen by the player.
-- Drawn: `trinity` (at most 505 faces seen), `ward` = barrier (2306), `one` = one box for Grand Seal / Forbidden Seal Art (200), `orb` for Seal (1258), each in the four colours.
-- Still wrong: the three locks on the barrier hang beside the chains instead of where they cross, and stay gold in every colour; the barrier is near the 2600 face limit; the view from inside the barrier was not checked.
-- To build it: `SealFlow.lock` must lose its `private`. New shapes go after THUNDER_BOOTS, setting `visual.flowingMagic` off = old look.
-- Next: fix the locks, old next to new, the colours and a short video to the owner, then their yes, then the mod.
+- Drawn, most faces at once: `trinity` 505, `ward` = barrier 2387 (2280 seen from inside), `one` = one box for Grand Seal / Forbidden Seal Art 200, `orb` for Seal 1116, each in the four colours.
+- To build it: new shapes after THUNDER_BOOTS, setting `visual.flowingMagic` off = old look; relics, bosses, whips and kits that send SEAL_CHAINS / SEAL_TRINITY keep theirs.
+- Asked: do they go in, and which colour rule.
+
+## Slice 41: no cloth shows through the gloves and boots (fix)
+Seen in the game pictures of slice 39: the cuff of a sleeve came through the glove at the wrist, the sole of the shoe through the boot when a leg swings back (the boot had no sole under the heel).
+- FIXED: `MagicWear.fit` wears the glove 13% and the boot shaft 16% wider up to its narrow part (claws and toe keep their size), the sole lies under the shoe; the boot has a sole face (`tools/blender/magic_wear.py`, `thunder_boot.txt`). Cost: 1 face more per boot, worked out once when the model is read.
+- KEPT: size of claws, toes and flares, colours, timing. Test: `FlowSpellsTest.noClothShowsThroughGlovesAndBoots`.

@@ -144,19 +144,20 @@ final class SealBoxes {
         float end = smooth((t - dur + 11) / 11), left = 1 - end, close = ease(t / 11), lock = jerk(t, 20), r = 0.86f * p * (1 + 0.006f * sin(t * 0.13f)) * (1 + 0.10f * end), y = 1.0f;
         m.sign(SOFT, true, 0, 0.03f, 0, 0, 1, 0, 1.3f * p, 0, alpha(AMBER, 0.22f * smooth(t / 6) * left));
         m.sigil(SIGIL_SEAL, 0, 0.06f, 0, 0, 1, 0, 1.0f * p, t * 0.012f, 0.02f, clamp(t / 10), end, GOLD, alpha(CREAM, 0.9f));
-        glass(m, y, r, close, lock, left);
+        boolean in = len(m.eye(0), m.eye(1) - y, m.eye(2)) < r;                                 // from inside: only the thin tint of the ball
+        glass(m, y, r, close, lock, left, in);
         for (int k = 0; k < 3; k++) {
             float go = ease((t - 7 - 2.5f * k) / 9), a0 = 0.6f + TAU * k / 3, lean = LEAN, nx = sin(lean) * cos(a0), ny = cos(lean), nz = sin(lean) * sin(a0), R = r * (1.05f + 0.25f * (1 - go) + 0.25f * end) + 0.02f * k; if (go < 0.05f || left < 0.03f) continue;
             axes(nx, ny, nz); int n = 40; float g0 = F[3], g1 = F[4], g2 = F[5], h0 = F[6], h1 = F[7], h2 = F[8];
             for (int i = 0; i < n; i++) { float a = a0 + TAU * go * i / (n - 1), c = cos(a) * R, s = sin(a) * R; X[i] = g0 * c + h0 * s; Y[i] = Math.max(0.09f, y + g1 * c + h1 * s); Z[i] = g2 * c + h2 * s; }
             if (lock > 0) { for (int i = 0; i < n; i += 2) m.point(X[i], Y[i], Z[i], 0.16f, alpha(RIM_GLOW, left * 0.55f * lock)); m.ribbon(SOFT, true, 0, 0.5f); }
-            chain(m, n, 0.105f, 26, BRONZE, BRASS, CREAM, frac(t * 0.02f + k * 0.33f), 0.5f * lock, left);
+            chain(m, n, 0.105f, 31, BRONZE, BRASS, CREAM, frac(t * 0.02f + k * 0.33f), 0.5f * lock, left);
         }
         // a lock hangs where two chains cross
-        float in = ease((t - 15) / 5), o = 1.09f * r;
+        float fall = 1 - ease((t - 15) / 5), o = 1.17f * r;
         for (int k = 0; k < 3 && t > 15 && end < 0.5f; k++) {
-            float a = 0.6f + TAU * (k + 0.5f) / 3 + PI, x = -cos(a) * CROSS_OUT * o, z = -sin(a) * CROSS_OUT * o; if (m.some(100, 30) < 60 || len(m.eye(0) - x, m.eye(1) - y - o * CROSS_UP, m.eye(2) - z) < 1.2f) continue;
-            SealFlow.lock(m, x, y + o * CROSS_UP - 0.20f + 0.8f * (1 - in), z, 0.17f, 0.14f * sin(t * 0.5f + k) * (lock + 0.1f), t < 20 ? 1 : 1 - ease((t - 20) / 1.5f), smooth((t - 15) / 3), 0.35f + 0.65f * lock);
+            float a = 0.6f + TAU * (k + 0.5f) / 3, x = -cos(a) * CROSS_OUT * o, z = -sin(a) * CROSS_OUT * o; if (m.some(100, 30) < 60 || !in && x * m.eye(0) + z * m.eye(2) < 0 || len(m.eye(0) - x, m.eye(1) - y - o * CROSS_UP, m.eye(2) - z) < 1.2f) continue;
+            SealFlow.lock(m, x, y + o * CROSS_UP - 0.34f + 0.8f * fall, z, 0.21f, 0.14f * sin(t * 0.5f + k) * (lock + 0.1f), t < 20 ? 1 : 1 - ease((t - 20) / 1.5f), smooth((t - 15) / 3), 0.35f + 0.65f * lock, BRONZE, BRASS, blend(BRASS, WHITE, 0.45f), blend(BRASS, 0xFFC8D0DC, 0.6f), GOLD);
         }
         if (lock > 0) m.halo(0, y, 0, r * 0.98f, r * 1.25f, alpha(GOLD, 0.55f * lock));
         float w = (t - 20) / 9; if (w > 0 && w < 1) { ripple(m, 0, 0.08f, 0, 0, 1, 0, 1.5f * p, w, GOLD); sparks(m, 0, y, 0, r, w, 18, 51, CREAM, AMBER); }
@@ -167,11 +168,11 @@ final class SealBoxes {
     private static final float LEAN = 0.80f, CROSS_UP = 0.458f, CROSS_OUT = 0.889f;
 
     /** A clear ball that closes upwards out of the ground: clear in the middle, coloured along its outline, a bright lip while it closes, one soft light on its upper left. */
-    private static void glass(MagicMesh m, float cy, float r, float close, float lock, float left) {
+    private static void glass(MagicMesh m, float cy, float r, float close, float lock, float left, boolean in) {
         float top = PI * close, foot = (float) Math.acos(clamp(cy / r)); if (top <= foot + 0.02f) return;
-        for (int pass = 0; pass < 2; pass++) {
-            int n = pass == 0 ? m.some(12, 6) : m.some(7, 5); for (int i = 0; i <= n; i++) { float g = mix(foot, top, i / (float) n); m.ring(-cos(g) * r, Math.max(0.001f, sin(g) * r), pass == 0 ? alpha(GOLD, (0.80f + 0.2f * lock) * left) : alpha(blend(GOLD, CREAM, 0.5f), (0.15f + 0.12f * lock) * left)); }
-            m.turned(SOFT, false, 0, cy, 0, 0, 1, 0, 28, 0, 0, 0.5f, 0.5f, 0, pass == 0 ? RIM : EVEN);
+        for (int pass = in ? 1 : 0; pass < 2; pass++) {
+            int n = pass == 0 ? m.some(10, 6) : 5; for (int i = 0; i <= n; i++) { float g = mix(foot, top, i / (float) n); m.ring(-cos(g) * r, Math.max(0.001f, sin(g) * r), pass == 0 ? alpha(GOLD, (0.80f + 0.2f * lock) * left) : alpha(blend(GOLD, CREAM, 0.5f), (0.15f + 0.12f * lock) * left)); }
+            m.turned(SOFT, false, 0, cy, 0, 0, 1, 0, 26, 0, 0, 0.5f, 0.5f, 0, pass == 0 ? RIM : EVEN);
         }
         if (close < 0.98f) { float q = Math.max(0.02f, sin(top) * r), y = -cos(top) * r; m.ring(y - 0.10f, q * 1.004f, alpha(CREAM, 0)); m.ring(y, q, alpha(CREAM, left)); m.ring(y + 0.05f, q * 0.98f, alpha(CREAM, 0)); m.turned(SOFT, true, 0, cy, 0, 0, 1, 0, 30, 0, 0, 0.5f, 0.5f, 0, EVEN); }
         axes(m.eye(0), m.eye(1) - cy, m.eye(2)); float up = F[7] < 0 ? -1 : 1, lit = left * clamp((close - 0.75f) * 5), a = -0.40f, b = 0.44f * up, c = 0.80f;
@@ -199,7 +200,7 @@ final class SealBoxes {
         ink(look);
         float end = smooth((t - dur + 9) / 9), left = 1 - end, shut = ease((t - 6) / 5), snap = jerk(t, 11), r = p * mix(1.75f, 1.22f, shut) * (1 - 0.12f * end), y = 1.0f * p, on = smooth((t - 3) / 6) * left;
         m.sigil(SIGIL_SEAL, 0, 0.06f, 0, 0, 1, 0, 1.6f * p, t * 0.02f, 0.02f, clamp(t / 8), end, GOLD, alpha(CREAM, 0.95f));
-        glass(m, y, r * 0.97f, clamp((t - 2) / 9), snap, left);
+        glass(m, y, r * 0.97f, clamp((t - 2) / 9), snap, left, false);
         for (int k = 0; k < 3; k++) {
             float g = ease((t - 1.5f * k) / 9), a = TAU * k / 3 + t * 0.012f, lean = 0.95f + 0.7f * (1 - shut), nx = sin(lean) * cos(a), ny = cos(lean), nz = sin(lean) * sin(a), way = k == 1 ? -1 : 1; if (g < 0.04f) continue;
             TimeFlow.strip(m, 0, RUNES_SEAL, true, 16, GOLD, CREAM, 0, y, 0, nx, ny, nz, r * 1.03f, r * 1.03f, 0, way * t * 0.03f, g, 0.13f * p, 32, 0, left, 0.45f * snap);

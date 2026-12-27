@@ -145,4 +145,28 @@ class FlowSpellsTest {
                 "BloodLayer", "AirLayer", "BlackOilLayer", "BriarLayer", "BubbleLayer", "CopperLayer", "PaintingLayer"}) assertTrue(Files.readString(Path.of(layers + l + ".java")).contains("if (FlowDraw.render(inst, ctx, buf)) return;"), l + " asks visual.flowingMagic first and keeps its older look");
         assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/grimoire/GrimoireRevampConfig.java")).contains("define(\"flowingMagic\", true)"));
     }
+
+    /** The second layer of a skin stands a quarter pixel off the limb (2.25 / 16 from its middle, 0.25 / 16 under the shoe): gloves and boots lie outside it on every side, and the sole under it. */
+    @Test
+    void noClothShowsThroughGlovesAndBoots() {
+        for (MagicWear w : new MagicWear[]{MagicWear.GLOVE, MagicWear.BOOT}) {
+            w.read();
+            for (int side = 0; side < 4; side++) for (float y = 0.03f; y < 0.42f; y += 0.013f) for (float a = -0.135f; a <= 0.136f; a += 0.03f)
+                assertTrue(out(w, side % 2 * 2, 1, side < 2 ? 1 : -1, a, y) > 0.1407f, (w == MagicWear.BOOT ? "boot" : "glove") + " side " + side + " at " + a + ", " + y + ": " + out(w, side % 2 * 2, 1, side < 2 ? 1 : -1, a, y));
+        }
+        for (float x = -0.13f; x <= 0.13f; x += 0.02f) for (float z = -0.13f; z <= 0.13f; z += 0.02f) assertTrue(out(MagicWear.BOOT, 1, 2, -1, x, z) > 0.0157f, "sole at " + x + ", " + z + ": " + out(MagicWear.BOOT, 1, 2, -1, x, z));
+    }
+
+    /** How far out along {@code sign * axis} the outermost face over the point (a, b) lies; b runs along axis {@code up}, a along the one left. */
+    private static float out(MagicWear w, int axis, int up, int sign, float a, float b) {
+        int across = 3 - axis - up; float far = -9;
+        for (int i = 0; i < w.kind.length; i++) for (int h = 0; h < 2 && w.kind[i] == 'L'; h++) {
+            int p = i * 12, q = p + 3 + h * 3, r = q + 3;
+            float ax = w.at[p + across], ay = w.at[p + up], bx = w.at[q + across] - ax, by = w.at[q + up] - ay, cx = w.at[r + across] - ax, cy = w.at[r + up] - ay, d = bx * cy - by * cx;
+            if (Math.abs(d) < 1e-9f) continue;
+            float u = ((a - ax) * cy - (b - ay) * cx) / d, v = (bx * (b - ay) - by * (a - ax)) / d;
+            if (u >= -1e-3f && v >= -1e-3f && u + v <= 1.001f) far = Math.max(far, sign * (w.at[p + axis] * (1 - u - v) + w.at[q + axis] * u + w.at[r + axis] * v));
+        }
+        return far;
+    }
 }
