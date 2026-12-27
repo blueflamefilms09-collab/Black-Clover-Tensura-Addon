@@ -516,3 +516,15 @@ The numbers are those of four pages of the old book. They can be worn together, 
 
 - `previews/slice35_luck_gear.jpg`, `drafts/ThunderGear.java.txt`: plates of hard lightning with claws on both hands, plates with toe claws and bolt spikes on both feet, small arcs over them. Meant for the pages
   `thunder_gods_gloves` (gloves) and `thunder_boots` (boots), which already give the buffs; numbers untouched. At most 750 faces for all four. Hands go through `TimeArms`, as in `drafts/slash_arms.patch`; the legs need the same for the leg parts.
+
+## Slice 36: anime pictures first (owner, 2026-12-27)
+
+Owner rule for this lane: every armour, ornament, blade or other worn / held piece of a magic is modelled in **Blender** and only AFTER looking at real pictures from the anime. The pictures are study only and are never committed.
+How to get them: the wiki pages show a bot check, but the wiki's own open interface answers: `https://blackclover.fandom.com/api.php?action=query&titles=<page>&generator=images&prop=imageinfo&iiprop=url&format=json`.
+
+What the pictures show (the first tries did not match):
+- **Slash Magic** (`Slash Magic.png`, `Death Scythe.png`): ONE broad fin per forearm, thin as glass, pale grey green with opal flecks and a fine dark outline. Its foot runs along the outside of the forearm from the elbow to the wrist, the long bulging cutting edge is on the HAND side, the hollow back on the elbow side, the tip swings back over the elbow. The arm itself glows bright green with torn, flame-like ends. No bracers.
+- **Thunder God's Gloves** (`Thunder God's Gloves.png`): white, segmented plate gauntlets with long claws, pale cyan seams, thin lightning around them, up to the elbow.
+- **Thunder God's Boots** (`Thunder God's Boots 2.png`, `Luck thunder god's boots.png`): white greave up to the knee with tall points flaring at the top, a zigzag seam down the front, a ring of points at the ankle and a long pointed toe.
+
+Crafted spells seen in the game (`docs/previews/ingame/system_grim_10_crafted_*`): four pages, four items, the cast; the server test exchanges an old Reinforcement book. Tests: 3 stale tests now know the four removed magics.
