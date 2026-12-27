@@ -55,12 +55,6 @@ public class CecileSkill extends PartyHeroSkill {
         if (!mv.has("wheel")) look(p, mv);                                                 // the wheel has already drawn the bolt it cast
     }
 
-    /** Where a meteor lands: the same place its hit is measured from (the foe in the crosshair, else the ground looked at). */
-    private static Vec3 strikePoint(ServerPlayer p, Move mv) {
-        var foe = SkillTargets.lookFoe(p, mv.num("target", 30));
-        return foe != null ? foe.position() : DMUtil.lookPoint(p, mv.num("target", 30));
-    }
-
     private void look(ServerPlayer p, Move mv) {
         Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f), at = p.position().add(0, 1, 0), feet = p.position();
         Vec3 end = eye.add(look.scale(14));
@@ -68,12 +62,12 @@ public class CecileSkill extends PartyHeroSkill {
         String own = CecileKit.magic(mv.id());
         if (own != null && NUConfig.partyMagic()) {
             boolean placed = own.endsWith("meteor");                                        // thrown at a place; the bolts fly their full length
-            PartyFx.send(p, own, placed ? strikePoint(p, mv) : p.position().add(look.scale(14)));
+            PartyFx.send(p, own, placed ? PartyFx.strikePoint(p, mv.num("target", 30)) : p.position().add(look.scale(14)));
             return;
         }
         switch (mv.id()) {
             case "meteor", "twin_meteor", "great_meteor" -> {
-                Vec3 t = strikePoint(p, mv), sky = t.add(-6, 16, -6);
+                Vec3 t = PartyFx.strikePoint(p, mv.num("target", 30)), sky = t.add(-6, 16, -6);
                 float size = mv.id().equals("great_meteor") ? 2.6f : 1.3f;
                 SkillFx.shape(lvl, VfxShape.DEMON_METEOR, sky, t, 0xFFFF6A28, 24, size);
                 if (mv.id().equals("twin_meteor")) SkillFx.shape(lvl, VfxShape.DEMON_METEOR, t.add(6, 16, -6), t, 0xFFFFA040, 24, size);

@@ -17,7 +17,7 @@ import java.util.List;
 public final class PartyFx {
     private PartyFx() {}
 
-    private static final String TABLE = "cecile_meteor:30 cecile_great_meteor:38 cecile_twin_meteor:33 cecile_fire:19 cecile_ice:25 cecile_lightning:18 cecile_light:17 cecile_wind:20 cecile_star_spark:21 cecile_star_veil:40 cecile_mana_ring:48 cecile_store:44 cecile_mind:36 cecile_abyss:40 cecile_chain:22 dogora_might:30 dogora_heavy_blow:18 dogora_ground_cleave:24 dogora_war_roar:24 dogora_blast_break:18 dogora_slaughter:19 dogora_peerless_slash:18 dogora_peerless_fire:18 dogora_fighting_spirit:44 dogora_shield_bash:15 dogora_exploding_flame:24 dogora_formation_breaker:20 dogora_asura_double_hit:23 dogora_molten_hide:44 dogora_kagutsuchi:40 dogora_dual_axes:30";
+    private static final String TABLE = "cecile_meteor:30 cecile_great_meteor:38 cecile_twin_meteor:33 cecile_fire:19 cecile_ice:25 cecile_lightning:18 cecile_light:17 cecile_wind:20 cecile_star_spark:21 cecile_star_veil:40 cecile_mana_ring:48 cecile_store:44 cecile_mind:36 cecile_abyss:40 cecile_chain:22 dogora_might:30 dogora_heavy_blow:18 dogora_ground_cleave:24 dogora_war_roar:24 dogora_blast_break:18 dogora_slaughter:19 dogora_peerless_slash:18 dogora_peerless_fire:18 dogora_fighting_spirit:44 dogora_shield_bash:15 dogora_exploding_flame:24 dogora_formation_breaker:20 dogora_asura_double_hit:23 dogora_molten_hide:44 dogora_kagutsuchi:40 dogora_dual_axes:30 krena_limit:30 krena_limit_gold:30 krena_slash:12 krena_riposte:30 krena_wind_step:13 krena_true_slash:11 krena_flying_sword:19 krena_phoenix_break:22 krena_healing_sword:26 krena_overlord_sword:22 krena_guard_break:15 krena_dragon_aura:44 krena_mount_dragon:20 krena_super_charge:16 krena_rider_dive:23 krena_dimension_cut:21 krena_karma_flight:24 krena_wyrm_call:36";
     private static final List<FollowerFx.Move> MOVES = new ArrayList<>();
 
     static {
@@ -29,6 +29,12 @@ public final class PartyFx {
 
     public static List<FollowerFx.Move> moves() { return MOVES; }
     public static FollowerFx.Move move(long seed) { return seed >= 0 && seed < MOVES.size() ? MOVES.get((int) seed) : null; }
+
+    /** Where a move thrown at a place lands: where its hit is measured from (the foe in the crosshair, else the ground looked at). */
+    static Vec3 strikePoint(ServerPlayer p, double range) {
+        var foe = SkillTargets.lookFoe(p, range);
+        return foe != null ? foe.position() : DMUtil.lookPoint(p, range);
+    }
 
     /** {@code to} = where a thrown move ends; the ones round the caster ignore it. */
     static void send(ServerPlayer p, String id, Vec3 to) {

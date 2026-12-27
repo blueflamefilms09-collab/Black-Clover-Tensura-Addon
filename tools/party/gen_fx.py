@@ -521,6 +521,233 @@ def dg_dual(m, t):
     sigil(m, (0, .06, 0), UP, 1.6 * a, ORANGE, t, HOT, 4); m.glow((0, 1.4, 0), 1.0 * a, ORANGE, .5)
 
 
+# ---------------------------------------------------------------- Krena: the Sword Saint. White steel, gold, rose; blades and clean cuts
+ROSE, ROSE2, GILT, CREAM, CRIMSON = 0xFFFF7A90, 0xFFD83860, 0xFFFFC840, 0xFFFFF4D0, 0xFFE83030
+
+
+def sword(m, tip, direction, size, blade=CREAM, trim=GILT, spin=0.0):
+    """a long sword whose point is at tip and looks along direction"""
+    if size <= .05: return
+    t, d = V(tip), V(P.unit(direction)); x, y, _ = basis(d); side = x * cos(spin) + y * sin(spin); flat = V(np.cross(d, side)); g = t - d * 2.0 * size
+    for o in (.05, -.05):
+        m.face([t, g + side * .2 * size + flat * o * size, g + flat * o * 1.8 * size, g - side * .2 * size + flat * o * size], blade, flat * o, False)
+    m.bar(g - side * .5 * size, g + side * .5 * size, .07 * size, trim); m.bar(g, g - d * .55 * size, .055 * size, WOOD); m.gem(g - d * .68 * size, d, .11 * size, .26 * size, ROSE, 0, False)
+
+
+def kr_limit_(m, t, col, col2):
+    a = life(t, 30)
+    flames(m, (0, 0, 0), .7, 3.2 * a, t * 1.5, 20, (col, col2, WHITE), .2 * a)
+    for k in range(3):                                                             # shackles of light that burst apart
+        b = (t - 4 - k * 3) / 9
+        if 0 <= b < 1:
+            for i in range(3): band(m, (0, .6 + .55 * k, 0), UP, .7 + 2.0 * out(b) - .16 * (1 - b), .7 + 2.0 * out(b), col2, 6, tau * i / 3 + k, .2)
+        elif t < 4 + k * 3: band(m, (0, .6 + .55 * k, 0), UP, .62, .76, STEEL, 18, t * .2)
+    sigil(m, (0, .06, 0), UP, 1.5 * a, col, t, WHITE, 4); m.glow((0, 1.2, 0), 1.6 * a, col, .65)
+
+
+def kr_limit(m, t): kr_limit_(m, t, CRIMSON, ROSE)
+def kr_limit_gold(m, t): kr_limit_(m, t, GILT, CREAM)
+
+
+def kr_slash(m, t):
+    a = (t - 1) / 7
+    if 0 <= a < 1:
+        slash(m, (0, 1.1, 1.0), (.85, .5, 0), (0, -.25, 1), 2.4, .55 * (1 - a * a), -.2 + 1.9 * max(0, a - .45), .3 + 2.7 * out(a * 1.6), WHITE, SKY)
+        sword(m, V(0, 1.1, 1.0) + V(P.unit((cos(2.7 * out(a) + .2) * .85, cos(2.7 * out(a) + .2) * .5, sin(2.7 * out(a) + .2)))) * 2.4, (cos(2.7 * out(a)) * .85, cos(2.7 * out(a)) * .5, sin(2.7 * out(a))), .8 * (1 - clamp((a - .6) / .4)))
+    b = (t - 4) / 7
+    if 0 <= b < 1: burst(m, (0, 1.2, 3.6), b, 1.6, (WHITE, SKY), 9, 1.0); m.glow((0, 1.2, 3.6), 1.0 * (1 - b), SKY, .9)
+
+
+def kr_riposte(m, t):
+    a = life(t, 30, 5); c = V(0, 1.25, 1.25)
+    for i in range(6):                                                             # a mirror guard of light with the sword held across it
+        an, bn = tau * i / 6 + pi / 6, tau * (i + 1) / 6 + pi / 6; p, q = c + V(cos(an), sin(an), 0) * 1.05 * a, c + V(cos(bn), sin(bn), 0) * 1.05 * a
+        m.bar(p, q, .045 * a, SKY, False); m.bar(c + (p - c) * .62, c + (q - c) * .62, .025 * a, WHITE, False); m.bar(c + (p - c) * .62, p, .02 * a, SKY, False)
+    sword(m, c + V(-1.0, .55, .15) * a, (-1, .55, 0), .95 * a)
+    k = (t * .06) % 1; x = -1 + 2 * k; m.face([c + (x - .12, .8, .05), c + (x + .08, .8, .05), c + (x - .12, -.8, .05), c + (x - .32, -.8, .05)], WHITE, None, False) if a > .9 else None
+    m.glow(c, 1.1 * a, SKY, .35)
+
+
+def kr_step(m, t):
+    fade = 1 - clamp((t - 8) / 5)
+    if fade <= 0: return
+    front = out(t / 7)
+    for i in range(14):                                                            # wind left behind her, the way she came
+        x, y = (rnd(i, 1) - .5) * 1.8, .25 + 1.6 * rnd(i, 2); z = -.5 - 6.5 * rnd(i, 3) * front; ln = (.6 + 1.6 * rnd(i, 4)) * fade
+        m.gem((x, y, z), FWD, .05 * fade, ln, (MINT, WHITE, LEAF)[i % 3], i, False)
+    for k in range(3):
+        z = -1.2 - k * 1.9; band(m, (0, 1.0, z), FWD, (.55 + .25 * k + .06 * t) - .12 * fade, .55 + .25 * k + .06 * t, MINT, 12, t * .4 + k, .7) if front * 6.5 > -z - 1 else None
+
+
+def kr_true(m, t):
+    a = (t - 1) / 9
+    if 0 <= a < 1:
+        for r, w, col, lift in ((3.0, .95, CREAM, 0), (2.3, .3, GILT, .12), (3.55, .16, WHITE, -.1)):
+            slash(m, (0, 1.15 + lift, 0), (1, 0, 0), (0, 0, 1), r * (.75 + .25 * out(a)), w * (1 - a * a), .1 + 2.4 * max(0, a - .5), .35 + 2.6 * out(a * 1.8), col, WHITE, 18)
+        burst(m, (0, 1.15, 3.0), a, 2.0, (CREAM, GILT), 10, .8); m.glow((0, 1.15, 2.4), 1.6 * (1 - a), GILT, .7)
+
+
+def kr_flying(m, t):
+    z = 1.5 + 11 * clamp((t - 2) / 9); fade = 1 - clamp((t - 13) / 5)
+    if t < 2 or fade <= 0: return
+    sword(m, (0, 1.3, z + 1.2), FWD, 1.25 * fade, CREAM, GILT, t * .9)
+    for k in (-1, 1):
+        for i in range(10):
+            q = i / 10; p = V(k * (.3 + .35 * sin(q * 6 + t)), 1.3 + .3 * cos(q * 6 + t) * k, z - q * min(z - 1, 5)); m.gem(p, FWD, .06 * (1 - q) * fade, .8, (GILT, WHITE)[i % 2], i, False)
+    band(m, (0, 1.3, z - .8), FWD, .55 * fade, .68 * fade, GILT, 14); m.glow((0, 1.3, z), .9 * fade, GILT, .9)
+    b = (t - 11) / 7
+    if 0 <= b < 1: burst(m, (0, 1.3, 12.5), b, 2.4, (CREAM, GILT, WHITE), 14, 1.0); star(m, (0, 1.3, 12.5), 1.1 * (1 - b), GILT, t * .3)
+
+
+def kr_phoenix(m, t):
+    front = 1 + 11 * out((t - 1) / 10); fade = 1 - clamp((t - 15) / 7)
+    if t < 1 or fade <= 0: return
+    body = V(0, 1.35, front)
+    sword(m, body + (0, 0, 1.3), FWD, 1.0 * fade, HOT, ORANGE)
+    for sg in (1, -1):                                                             # wings of fire from the charge, feather by feather
+        for i in range(7):
+            flap = sin(t * .7 - i * .25) * .35; span = .55 + i * .42
+            root = body + V(sg * span * .55, .15 + flap * i * .12, -.25 * i); d = V(P.unit((sg * 1, flap, -.75)))
+            m.gem(root + d * .5, d, .17 * fade * (1 - i * .06), (1.7 - i * .08) * fade, (HOT, ORANGE, FIRE, RED)[min(3, i // 2)], i, False)
+    for i in range(14):
+        q = (i + 1) / 14; p = V((rnd(i, t // 2) - .5) * .8, 1.2 + (rnd(i, t // 2 + 1) - .5) * .7, front - q * min(front, 7)); m.gem(p, FWD, .2 * (1 - q) * fade, 1.1, (HOT, ORANGE, RED)[i % 3], i, False)
+    m.glow(body, 1.5 * fade, ORANGE, 1); cracks(m, (0, .05, front - 2), 1.6 * fade, ORANGE, 6, 2, .07)
+
+
+def kr_healing(m, t):
+    a = life(t, 26)
+    sword(m, (0, 2.2 + .25 * sin(t * .3), 0), (0, 1, 0), .9 * a, MINT, GILT, t * .15)
+    sigil(m, (0, .06, 0), UP, 1.5 * a, LEAF, t, MINT, 6)
+    for i in range(10):
+        an = tau * i / 10 + t * .12; h = (t * .05 + rnd(i, 2)) % 1; p = V(cos(an) * .9, 2.4 * h, sin(an) * .9); k = .13 * a * (1 - h)
+        m.bar(p - (k, 0, 0), p + (k, 0, 0), k * .3, MINT, False); m.bar(p - (0, k, 0), p + (0, k, 0), k * .3, WHITE, False)
+    band(m, (0, 2.75, 0), UP, .5 * a, .62 * a, MINT, 18); m.glow((0, 1.3, 0), 1.3 * a, LEAF, .5)
+
+
+def kr_overlord(m, t):
+    q = clamp((t - 3) / 6) ** 1.8; fade = 1 - clamp((t - 17) / 5)
+    if fade <= 0: return
+    if t < 11:
+        an = -.55 + 2.15 * q; d = V(0, cos(an), sin(an)); sword(m, V(0, 1.6, .7) + d * 4.6 * out(t / 3), d, 2.3 * out(t / 3) * (1 - clamp((t - 9) / 2)), CREAM, GILT, pi / 2)
+    if 4 <= t < 13: slash(m, (0, 1.6, .7), (0, 1, 0), (0, 0, 1), 4.0, 1.2 * (1 - clamp((t - 9) / 4)), -.55 + 2.15 * max(0, q - .5), -.45 + 2.15 * q, GILT, WHITE, 16)
+    b = (t - 9) / 12
+    if 0 <= b < 1:
+        for i in range(9):                                                         # the ground splits in a fan of light
+            z = .8 + i * .42
+            for sg in (-1, 0, 1):
+                x = sg * z * .55; h = (1.8 - i * .1) * sin(pi * clamp(b * 1.3)) * (.5 + .5 * rnd(i, sg + 3))
+                h > .05 and m.gem((x, h * .4, z), UP, .14 * (1 - b), h, (GILT, CREAM, WHITE)[(i + sg) % 3], i, False)
+        band(m, (0, .08, 3.0), UP, 2.8 * out(b) * (.6 + .4 * b), 2.8 * out(b), GILT, 22); debris(m, (0, 0, 3), b, 2.8, 10, 4, .2); m.glow((0, .8, 3), 2.4 * (1 - b), GILT, 1)
+
+
+def kr_guard(m, t):
+    a = (t - 1) / 5
+    if t < 7: sword(m, (0, 1.3, 1.4 + 2.2 * out(a)), FWD, 1.0, STEEL, GILT)
+    c = V(0, 1.3, 3.6); b = (t - 4) / 11
+    if t < 5:
+        for i in range(6):
+            an, bn = tau * i / 6, tau * (i + 1) / 6; m.bar(c + (cos(an), sin(an), 0), c + (cos(bn), sin(bn), 0), .05, SKY, False)
+    elif 0 <= b < 1:                                                               # their guard shatters into shards
+        for i in range(18):
+            an = tau * i / 18 + rnd(i, 1); r = .25 + 2.3 * out(b) * (.4 + .6 * rnd(i, 2)); p = c + V(cos(an) * r, sin(an) * r - 1.6 * b * b, (rnd(i, 3) - .5) * 1.4 * b)
+            x, y, _ = basis(V(rnd(i, 4) - .5, rnd(i, 5) - .5, .6)); k = .34 * (1 - b)
+            m.face([p + x * k, p + y * k * .7, p - x * k * .4, p - x * k * .4], (SKY, WHITE, STEEL)[i % 3], None, False)
+        band(m, c, FWD, 1.7 * out(b) * (.6 + .4 * b), 1.7 * out(b), WHITE, 18); m.glow(c, 1.4 * (1 - b), SKY, 1)
+
+
+def kr_aura(m, t):
+    a = life(t, 44)
+    for k in range(2):                                                             # two dragon-shaped coils of spirit wind up round her
+        last = None
+        for i in range(18):
+            q = i / 18; an = q * 7 - t * .25 + pi * k; r = 1.15 - .45 * q; p = V(cos(an) * r, .15 + q * 3.0, sin(an) * r)
+            if last is not None and q < t / 12: m.gem((p + last) / 2, p - last, (.07 + .12 * q) * a, V(p - last).dot(V(p - last)) ** .5 * 1.7, (CRIMSON, ORANGE)[i % 2], i, True)
+            last = p
+        head = last
+        for sg in (-1, 1): m.gem(head + (sg * .16 * a, .2, 0), (sg * .4, 1, -.2), .06 * a, .65 * a, GILT, 0, False)
+        m.gem(head, (-sin(7 - t * .25 + pi * k), .2, cos(7 - t * .25 + pi * k)), .2 * a, .75 * a, CRIMSON, 0, True); m.glow(head, .5 * a, ORANGE, .9)
+    sigil(m, (0, .06, 0), UP, 1.9 * a, CRIMSON, t, GILT, 7); m.glow((0, 1.3, 0), 1.3 * a, CRIMSON, .4)
+
+
+def kr_mount(m, t):
+    a = life(t, 20, 5)
+    for k in range(3):
+        q = (t * .07 + k / 3) % 1; band(m, (0, .1 + 2.0 * q, 0), UP, (1.5 - .6 * q) * a - .1, (1.5 - .6 * q) * a, (CREAM, GILT, WHITE)[k], 18, t * .3 + k, .8)
+    for i in range(10):
+        an = tau * i / 10 + t * .2; m.gem((cos(an) * 1.1, .2 + (t * .08 + rnd(i, 1)) % 1 * 2.0, sin(an) * 1.1), UP, .05 * a, .5 * a, CREAM, i, False)
+    sigil(m, (0, .06, 0), UP, 1.7 * a, GILT, t, CREAM, 3)
+
+
+def kr_charge(m, t):
+    front = 1 + 11 * out((t - 1) / 8); fade = 1 - clamp((t - 11) / 5)
+    if t < 1 or fade <= 0: return
+    c = V(0, 1.3, front)
+    sword(m, c + (0, 0, 1.8), FWD, 1.7 * fade, CREAM, GILT)
+    for k in range(4):                                                             # a spear point of force, cones of light behind it
+        z = front - k * 1.2; r = .35 + .33 * k
+        if z > .5: band(m, (0, 1.3, z), FWD, r - .12 * fade, r, (WHITE, CREAM, GILT, ORANGE)[k], 14, t * .5 * (1 if k % 2 else -1), .85)
+    for i in range(14):
+        an = tau * rnd(i, 1); r = .5 + 1.2 * rnd(i, 2); z = front - 1 - rnd(i, 3) * min(front, 7); m.gem((cos(an) * r, 1.3 + sin(an) * r, z), FWD, .045 * fade, 1.8 * fade, (CREAM, GILT)[i % 2], i, False)
+    m.glow(c, 1.6 * fade, GILT, 1)
+
+
+def kr_dive(m, t):
+    q = clamp((t - 2) / 8) ** 1.7; spot = V(0, 0, 12)
+    if t < 12:
+        tip = spot + V(0, 1, 0) * (14 * (1 - q) + .2) - V(0, 0, 3) * (1 - q); sword(m, tip, (0, -1, .2), 2.2 * out(t / 3), HOT, ORANGE)
+        flames(m, tip + (0, 1.5, -.3), .8, 3.0, t, 14, (ORANGE, FIRE, HOT), .28); m.glow(tip + (0, 1, 0), 1.8, ORANGE, .9)
+    band(m, spot + (0, .06, 0), UP, 4.7 * q, 5 * q, FIRE, 24) if t < 10 else None
+    a = (t - 10) / 13
+    if 0 <= a < 1:
+        for k, col in enumerate((HOT, ORANGE, RED)):
+            r = 5.5 * out(a - k * .1); band(m, spot + (0, .08 + .06 * k, 0), UP, r * (.55 + .45 * a), r, col, 24)
+        flames(m, spot, 1.0 + 2.5 * out(a), 4.5 * sin(pi * clamp(a * .9 + .1)), t, 18, (HOT, ORANGE, FIRE, RED), .45 * (1 - a))
+        debris(m, spot, a, 5, 12, 3, .26); burst(m, spot + (0, .5, 0), a, 4, (HOT, ORANGE), 14, 1.0); m.glow(spot + (0, 1.5, 0), 3.5 * (1 - a), HOT, 1)
+
+
+def kr_dimension(m, t):
+    c = V(0, 1.4, 4.5); a = clamp((t - 2) / 4); fade = 1 - clamp((t - 13) / 8)
+    if t < 2 or fade <= 0: return
+    d = V(P.unit((1, .75, 0))); side = V(-d[1], d[0], 0); ln = 3.6 * out(a); w = .5 * fade * (.4 + .6 * out(clamp((t - 6) / 3)))
+    m.face([c - d * ln, c + side * w, c + d * ln, c - side * w], VOID, None, False)                 # space itself opens along the cut
+    for sg in (1, -1):
+        m.face([c - d * ln, c + side * sg * w, c + side * sg * (w + .09), c - d * ln], LIL, None, False); m.face([c + d * ln, c + side * sg * w, c + side * sg * (w + .09), c + d * ln], LIL, None, False)
+    for i in range(12):
+        q = rnd(i, 1) * 2 - 1; p = c + d * q * ln + side * (rnd(i, 2) - .5) * 2.4 * (1 - clamp((t - 6) / 9)); m.gem(p, side, .07 * fade, .5 * fade, (LIL, VIO, WHITE)[i % 3], i, False)
+    if t < 6: sword(m, c + d * (ln + .3), d, .9)
+    for i in range(5): jag(m, c + d * (i - 2) * ln * .4, c + d * (i - 2) * ln * .4 + side * (1.2 if i % 2 else -1.2), .03 * fade, VIO, int(t // 2) + i * 3, 3, .3)
+    m.glow(c, 1.8 * fade, VIO, .7)
+
+
+def kr_karma(m, t):
+    a = life(t, 24, 5)
+    for k in range(3):                                                             # red after-images of her rushing in
+        z = 1.0 + k * 2.2 + 1.5 * out((t - k * 2) / 8); f = clamp((t - k * 2) / 2) * (1 - clamp((t - 8 - k * 3) / 6))
+        if f > 0:
+            for y, hx, hy in ((1.75, .24, .24), (1.1, .34, .42), (.35, .24, .36)): m.box((0, y, z), (hx * f, 0, 0), (0, hy * f, 0), (0, 0, .2 * f), (ROSE2, CRIMSON, BLOOD2)[2 - k], False)
+    b = (t - 9) / 10
+    for i in range(4):
+        s0 = (t - 8 - i * 1.5) / 6
+        if 0 <= s0 < 1:
+            roll = (.7, -.8, 1.9, -2.0)[i]; slash(m, (0, 1.2, 7.5), (cos(roll), sin(roll), 0), (-sin(roll) * .5, cos(roll) * .5, .85), 2.3, .5 * (1 - s0 * s0), .1, .4 + 2.8 * out(s0 * 1.6), (ROSE, CRIMSON)[i % 2], WHITE)
+    if 0 <= b < 1: burst(m, (0, 1.2, 8), b, 2.6, (ROSE, CRIMSON, WHITE), 14, 1.0); m.glow((0, 1.2, 8), 2.0 * (1 - b), ROSE2, 1)
+
+
+def kr_wyrm(m, t):
+    spot = V(0, 0, 12); a = life(t, 36, 8)
+    sigil(m, spot + (0, .07, 0), UP, 4.0 * a, ORANGE, t, HOT, 6)
+    rise = out((t - 6) / 12)
+    if rise > 0 and a > 0:                                                         # a serpent of fire spirals up out of the circle
+        last = None
+        for i in range(26):
+            q = i / 26 * rise; an = q * 10 + t * .3; r = 1.9 - 1.0 * q; p = spot + V(cos(an) * r, q * 7.0, sin(an) * r)
+            if last is not None: m.gem((p + last) / 2, p - last, (.18 + .3 * q) * a, V(p - last).dot(V(p - last)) ** .5 * 1.8, (RED, FIRE, ORANGE)[i % 3], i, True)
+            last = p
+        for sg in (-1, 1): m.gem(last + (sg * .45, .5, 0), (sg * .5, 1, 0), .13 * a, 1.5 * a, CREAM, 0, False)
+        m.gem(last, (0, 1, 0), .6 * a, 1.6 * a, ORANGE, t * .3, True); m.glow(last, 1.8 * a, HOT, 1)
+    flames(m, spot, 1.6, 3.0 * a * rise, t, 16, (ORANGE, HOT, FIRE), .34 * a); debris(m, spot, clamp((t - 6) / 18) if 6 < t < 24 else 0, 4, 12, 5, .24)
+
+
 # id: (function, ticks, target z (0 = round the caster), rigid radius round the target, flags)
 F = B.FOLLOW
 FX = {
@@ -535,6 +762,24 @@ FX = {
     "party_dogora_shield_bash": (dg_bash, 15, 3.5, 99, 0), "party_dogora_exploding_flame": (dg_flame, 24, 0, 0, 0), "party_dogora_formation_breaker": (dg_breaker, 20, 0, 0, 0),
     "party_dogora_asura_double_hit": (dg_asura, 23, 4, 99, 0), "party_dogora_molten_hide": (dg_hide, 44, 0, 0, F), "party_dogora_kagutsuchi": (dg_kagutsuchi, 40, 0, 0, F),
     "party_dogora_dual_axes": (dg_dual, 30, 0, 0, F),
+    "party_krena_limit": (kr_limit, 30, 0, 0, F),
+    "party_krena_limit_gold": (kr_limit_gold, 30, 0, 0, F),
+    "party_krena_slash": (kr_slash, 12, 0, 0, 0),
+    "party_krena_riposte": (kr_riposte, 30, 0, 0, F),
+    "party_krena_wind_step": (kr_step, 13, 0, 0, 0),
+    "party_krena_true_slash": (kr_true, 11, 0, 0, 0),
+    "party_krena_flying_sword": (kr_flying, 19, 12, 2, 0),
+    "party_krena_phoenix_break": (kr_phoenix, 22, 12, 2, 0),
+    "party_krena_healing_sword": (kr_healing, 26, 0, 0, F),
+    "party_krena_overlord_sword": (kr_overlord, 22, 0, 0, 0),
+    "party_krena_guard_break": (kr_guard, 15, 0, 0, 0),
+    "party_krena_dragon_aura": (kr_aura, 44, 0, 0, F),
+    "party_krena_mount_dragon": (kr_mount, 20, 0, 0, F),
+    "party_krena_super_charge": (kr_charge, 16, 12, 2, 0),
+    "party_krena_rider_dive": (kr_dive, 23, 12, 99, 0),
+    "party_krena_dimension_cut": (kr_dimension, 21, 0, 0, 0),
+    "party_krena_karma_flight": (kr_karma, 24, 0, 0, 0),
+    "party_krena_wyrm_call": (kr_wyrm, 36, 12, 99, 0),
 }
 
 B.OUT = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse", "party_fx")
@@ -550,7 +795,7 @@ def preview(hero):
         for i, q in enumerate((.25, .45, .65, .82)):
             t = int(n * q); far = z or (5 if "abyss" in name else 0)
             tall = "meteor" in name or "exploding" in name
-            wide = 17 if any(w in name for w in ("war_roar", "blast_break", "peerless", "exploding", "breaker")) else 0
+            wide = 17 if any(w in name for w in ("war_roar", "blast_break", "peerless", "exploding", "breaker", "rider_dive", "wyrm", "dimension", "karma", "guard", "overlord")) else 0
             view = P.View(300, 220, -62, 12, wide or ((19 if tall else 14) if far else 6.5), (0, 4.5 if tall else 1.4, far * .55 if far != 5 else 4), P.DUSK)
             m = P.Fx(view.eye); fn(m, t); peak[name] = max(peak.get(name, 0), len(m.quads) + len(m.halos))
             view.quad(np.array([(-.3, 0, -.3), (.3, 0, -.3), (.3, 1.8, -.3), (-.3, 1.8, -.3)], float), None, None, 1, "solid", np.tile(V(210, 190, 230, 255), (4, 1)))
@@ -565,4 +810,4 @@ def preview(hero):
 
 if __name__ == "__main__":
     for k in FX: B.bake(k)
-    preview("cecile"); preview("dogora")
+    preview("cecile"); preview("dogora"); preview("krena")

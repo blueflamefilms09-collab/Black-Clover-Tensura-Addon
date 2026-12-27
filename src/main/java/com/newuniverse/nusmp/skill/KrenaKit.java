@@ -46,4 +46,7 @@ public final class KrenaKit {
 
     /** The mastery fraction a move needs (0 = from the start). */
     public static double unlockAt(Move m) { return m.num("mastery", 0.0); }
+
+    /** The baked effect of a move (assets .../party_fx, tools/party/gen_fx.py); the Ultimate's Limit Break is gold. */
+    public static String magic(String move, int tier) { return "party_krena_" + (tier == 2 && move.equals("limit") ? "limit_gold" : move); }
 }

@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Every party effect has its file with the length the server sends, stays under the face limit, and every move of Cecile's and Dogora's kits has one. */
+/** Every party effect has its file with the length the server sends, stays under the face limit, and every move of Cecile's, Dogora's and Krena's kits has one. */
 class PartyFxTest {
     @Test
     void everyEffectHasItsFileAndStaysSmall() throws IOException {
@@ -36,5 +36,6 @@ class PartyFxTest {
             else assertTrue(table.group(1).contains(own.substring("party_".length()) + ":"), own);
         }
         for (int tier = 0; tier < 3; tier++) for (var m : com.newuniverse.nusmp.skill.DogoraKit.forTier(tier)) assertTrue(table.group(1).contains(com.newuniverse.nusmp.skill.DogoraKit.magic(m.id(), tier).substring("party_".length()) + ":"), m.id());
+        for (int tier = 0; tier < 3; tier++) for (var m : com.newuniverse.nusmp.skill.KrenaKit.forTier(tier)) assertTrue(table.group(1).contains(com.newuniverse.nusmp.skill.KrenaKit.magic(m.id(), tier).substring("party_".length()) + ":"), m.id());
     }
 }

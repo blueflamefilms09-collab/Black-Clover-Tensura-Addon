@@ -81,6 +81,13 @@ public class KrenaSkill extends PartyHeroSkill {
         com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "party.krena.move", mv.id());   // fx runs only after a move landed: the advancements read this
         Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f), at = p.position().add(0, 1, 0);
         var lvl = p.serverLevel();
+        if (NUConfig.partyMagic()) {
+            boolean placed = mv.id().equals("rider_dive") || mv.id().equals("wyrm_call");
+            Vec3 flat = new Vec3(look.x, 0, look.z).normalize();
+            double reach = mv.id().equals("super_charge") && p.isPassenger() ? 30 : mv.range();
+            PartyFx.send(p, KrenaKit.magic(mv.id(), def.tier()), placed ? PartyFx.strikePoint(p, mv.num("target", 30)) : p.position().add(flat.scale(reach)));
+            return;
+        }
         switch (mv.id()) {
             case "limit" -> SkillFx.follow(lvl, VfxShape.MANA_CHARGE, p, at, def.tier() == 2 ? 0xFFFFD060 : 0xFFE03030, 30, 0.8f);
             case "slash" -> SkillFx.shape(lvl, VfxShape.SLASH_BLADES, eye, eye.add(look.scale(4)), 0xFFF4F4FF, 10, 0.6f);
