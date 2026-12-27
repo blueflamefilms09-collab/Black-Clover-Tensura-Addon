@@ -166,3 +166,8 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 
 ### Blackbolt Step, after the first real-game recording
 - **FIXED (your own view only):** the preview was drawn with a 44 degree view and the game's is about 90 to 100, so the three slashes came out at about a fifth of the approved size. They now stand nearer (1.5 blocks at most) and fill about a third of the view, as in the film. Gone from your own view: two columns of dark smoke and the ground ring, which only smeared the lower edge. Others still see the ring. Fewer faces than before, nothing else changed.
+
+## Where this lane stands (2026-12-27)
+- **Done and checked:** Blackbolt Step and the jumping lightning, commit `e7ade5c49`: unit tests, strict smoke and both real-game recordings passed and were looked at (a blow jumps to one foe, with the bonded sword to three; the step's slashes are clear in your own eyes).
+- **Half done:** Thunder Domain, a PREVIEW only (`domain_film.mp4`, draft class `tools/fran_race/domain_draft/ThunderDomain.java`, not compiled into the mod). It waits for the owner's yes.
+- **Small flaw to fix with the Domain:** Storm Charge in your own eyes shows a white scribble at the lower right for about two ticks.
