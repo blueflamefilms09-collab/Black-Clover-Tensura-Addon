@@ -120,7 +120,7 @@ final class FlowParts {
     }
 
     static void axes(float x, float y, float z) {
-        float l = Math.max(1e-6f, len(x, y, z)); x /= l; y /= l; z /= l;
+        float l = len(x, y, z); if (l < 1e-6f) { x = z = 0; y = l = 1; } x /= l; y /= l; z /= l;       // something that has not grown yet points up
         float ax = z, ay = 0, az = -x; if (Math.abs(y) > 0.97f) { ax = 1; ay = -x / y; az = 0; }
         l = len(ax, ay, az); ax /= l; ay /= l; az /= l;
         F[0] = x; F[1] = y; F[2] = z; F[3] = ax; F[4] = ay; F[5] = az; F[6] = y * az - z * ay; F[7] = z * ax - x * az; F[8] = x * ay - y * ax;

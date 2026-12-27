@@ -316,6 +316,7 @@ public final class VfxVertexBuffer {
             b.blend.apply();
             if (firm && !b.magic) RenderSystem.disableBlend();                                    // opaque models of the grimoire spells
             if (b.magic) FxRenderer.magicBlend(b.blend);
+            if (!firm) { RenderSystem.polygonOffset(-1f, -10f); RenderSystem.enablePolygonOffset(); }           // vanilla's own decal offset: a circle on the ground is not torn by it
             BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
             for (int i = 0; i < b.size; i += 6) {
                 modelView.transformPosition(b.data[i], b.data[i + 1], b.data[i + 2], p);
@@ -325,6 +326,7 @@ public final class VfxVertexBuffer {
             }
             MeshData mesh = bb.build();
             if (mesh != null) BufferUploader.drawWithShader(mesh);
+            if (!firm) { RenderSystem.polygonOffset(0f, 0f); RenderSystem.disablePolygonOffset(); }
         }
         for (Batch b : order) {                                                // the batches (and their arrays) stay for the next frame
             b.size = 0;

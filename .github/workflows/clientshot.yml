@@ -119,6 +119,8 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-gacha]"* ]]; then export CLIENTSHOT_SCENE=gacha; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-stands]"* ]]; then export CLIENTSHOT_SCENE=stands; LIMIT=30m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-flow]"* ]]; then export CLIENTSHOT_SCENE=flow; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-trio]"* ]]; then export CLIENTSHOT_SCENE=trio; LIMIT=30m; fi
+          if [[ "$COMMIT_MESSAGE" =~ \[trio:([a-z_|]+)\] ]]; then export CLIENTSHOT_ONLY="${BASH_REMATCH[1]}"; fi      # with [shot-trio]: only the takes with one of these words in them, e.g. [trio:soul_bind|mud]
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
           timeout --signal=KILL $LIMIT xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true

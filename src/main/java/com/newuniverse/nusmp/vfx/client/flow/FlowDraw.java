@@ -11,13 +11,15 @@ import com.newuniverse.nusmp.vfx.client.VfxRenderContext;
 import com.newuniverse.nusmp.vfx.client.VfxVertexBuffer;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 import com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /**
- * Puts the {@link FlowSpells} into the world for the layers that drew these effects before (Time, Sealing, the mixed spells); {@code visual.flowingMagic} off = the layers draw their older look.
+ * Puts the {@link FlowSpells} and {@link FlowTrios} into the world for the layers that drew these effects before (Time, Sealing, the mixed spells; Chain, Dark, Lightning, Mercury, Crystal); {@code visual.flowingMagic} off = the layers draw their older look.
  * Cost: at most 2,600 faces for the first of a kind in a frame, half the detail for the next two, a fifth for the rest, and less with the distance. No allocation per frame. Render thread only.
  */
 public final class FlowDraw {
@@ -31,12 +33,13 @@ public final class FlowDraw {
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f();
     private static final Vector3f EYE = new Vector3f(), RIGHT = new Vector3f(), UP = new Vector3f(), V = new Vector3f();
     private static final float[] QUAD = new float[12];
-    private static final int[] SEEN = new int[FlowSpells.values().length];
+    private static final int[] SEEN = new int[FlowSpells.values().length + FlowTrios.COUNT];
+    private static final int TRIOS = FlowSpells.values().length;
     private static int frame;
 
     /** The shapes that have a flowing look. */
     public static boolean has(VfxShape s) {
-        return switch (s) { case TIME_STASIS, TIME_CLOCK, TIME_REWIND, TIME_ACCEL, SEAL_CHAINS, SEAL_TRINITY, MIX_NOVA -> SolidSpells.flowing(); default -> false; };
+        return switch (s) { case TIME_STASIS, TIME_CLOCK, TIME_REWIND, TIME_ACCEL, SEAL_CHAINS, SEAL_TRINITY, MIX_NOVA -> SolidSpells.flowing(); default -> FlowTrios.of(s) >= 0 && SolidSpells.flowing(); };
     }
 
     /** Is this effect drawn here? */
@@ -44,6 +47,8 @@ public final class FlowDraw {
         if (!has(inst.shape)) return false;
         if (inst.shape == VfxShape.MIX_NOVA) return mixed(inst.payload) != null;
         if (inst.shape == VfxShape.TIME_STASIS && inst.duration < 10) return false;     // the quick trail of small balls behind Lucius: over before the glass could close
+        int trio = FlowTrios.of(inst.shape);
+        if (trio >= 0) return FlowTrios.takes(trio, inst.payload.color(), inst.payload.followEntity() >= 0);
         int c = inst.color & 0xFFFFFF;
         return inst.payload.color() == 0 || c == (inst.shape.name().startsWith("SEAL") ? SEAL_BOOK : TIME_BOOK);
     }
@@ -57,10 +62,14 @@ public final class FlowDraw {
 
     /** What the plan of a frame sets aside: one flowing effect always fits, on the lowest quality too. */
     public static int planCost(double distance) { return distance > 48 ? 1600 : 5000; }
+    /** The same for the trios, of which a volley sends five at once: only the first is drawn in full. */
+    public static int planCostTrio(double distance) { return distance > 48 ? 1000 : 2600; }
 
     /** Draws the effect and says so, or false = the layer draws its older look. */
     public static boolean render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (!takes(inst)) return false;
+        int trio = FlowTrios.of(inst.shape);
+        if (trio >= 0) { trio(trio, inst, ctx, buf); return true; }
         float t = inst.ageTicks(ctx.partialTick), size = inst.power, high = 0;
         Vec3 a = inst.from(ctx), b = inst.to(ctx), at = b.y < a.y ? b : a;             // the senders give the ground first or last
         FlowSpells spell;
@@ -89,21 +98,86 @@ public final class FlowDraw {
 
     /** One spell in the frame {@code at} (from its own space to the camera's place in the world). */
     static void draw(FlowSpells spell, Matrix4f at, VfxRenderContext ctx, VfxVertexBuffer buf, float t, float dur, float size, float high, float fade) {
-        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); java.util.Arrays.fill(SEEN, 0); }
-        int nth = SEEN[spell.ordinal()]++;
+        int nth = nth(spell.ordinal());
         double far = Math.sqrt(at.m30() * at.m30() + at.m31() * at.m31() + at.m32() * at.m32()) - 4 * size;
-        float detail = ctx.detail * (nth == 0 ? 1f : nth < 3 ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.5f : 0.25f);
+        begin(at, ctx, fade, ctx.detail * (nth == 0 ? 1f : nth < 3 ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.5f : 0.25f));
+        spell.draw(MESH, t, dur, size, high);
+        put(at, buf);
+    }
+
+    private static int nth(int what) {
+        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); java.util.Arrays.fill(SEEN, 0); }
+        return SEEN[what]++;
+    }
+
+    /** An attack, an area or an impact of a whole magic. */
+    private static void trio(int id, VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        Vec3 a = inst.from(ctx), b = inst.to(ctx), cam = ctx.camPos;
+        float t = inst.ageTicks(ctx.partialTick), len = 0;
+        boolean worn = inst.payload.followEntity() >= 0;
+        if (id % 3 == FlowTrios.CAST) {
+            double near = a.distanceTo(cam);
+            if (near < 1.6 && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {      // many pages start in the caster's eye: their own view shows it leaving the hand
+                double k = Math.min(1, (1.6 - near) / 0.8);
+                a = a.add((ctx.camRight.x * 0.34 - ctx.camUp.x * 0.32) * k, (ctx.camRight.y * 0.34 - ctx.camUp.y * 0.32) * k, (ctx.camRight.z * 0.34 - ctx.camUp.z * 0.32) * k);
+            }
+            float x = (float) (b.x - a.x), y = (float) (b.y - a.y), z = (float) (b.z - a.z), flat = (float) Math.sqrt(x * x + z * z);
+            len = (float) Math.sqrt(x * x + y * y + z * z);
+            if (len < 0.3f) { x = 0; y = 1; z = flat = 0; len = 1.5f; } else { x /= len; y /= len; z /= len; flat /= len; }
+            float sx = flat < 0.02f ? 1 : -z / flat, sz = flat < 0.02f ? 0 : x / flat;               // sideways, level; up = sideways x forward
+            AT.set(x, y, z, 0, -sz * y, sz * x - sx * z, sx * y, 0, sx, 0, sz, 0, (float) (a.x - cam.x), (float) (a.y - cam.y), (float) (a.z - cam.z), 1);
+        } else {
+            double y = id % 3 != FlowTrios.ZONE ? worn ? a.y + 1 : a.y : worn ? Math.min(a.y, b.y) : floor(ctx, b.y < a.y ? b : a, 0);      // a bolt may open an area at the height of a chest: it stands on the ground under it
+            AT.translation((float) (a.x - cam.x), (float) (y - cam.y), (float) (a.z - cam.z));
+        }
+        int kind = FlowTrios.kind(id, inst.payload.color(), inst.seed, worn);
+        boolean puff = worn && FlowTrios.puff(id);
+        boolean ring = puff && FlowTrios.ringed(id);
+        if (puff) { id += ring ? FlowTrios.ZONE : FlowTrios.BURST; len = 0; AT.translation((float) (a.x - cam.x), (float) (a.y + (ring ? 0 : 1) - cam.y), (float) (a.z - cam.z)); }
+        float size = ring ? FlowTrios.RING : FlowTrios.size(id, inst.payload.power(), inst.duration, len);
+        if (ring) AT.scale(FlowTrios.RING_SCALE);
+        else if (puff) size *= 0.35f;
+        else if (worn && id >= FlowTrios.LATER && id % 3 == FlowTrios.BURST) size *= inst.duration <= 16 ? 0.3f : 0.5f;             // on a body: its own size, not three times larger
+        if (id % 3 == FlowTrios.BURST) {
+            if (kind != FlowTrios.WORN && FlowTrios.stood(id)) AT.setTranslation(AT.m30(), (float) ((worn ? a.y : floor(ctx, a, 1)) - cam.y) + 0.95f * size, AT.m32());
+            else if (worn) AT.rotateY(t * 0.03f);
+            else if (!ctx.level.getBlockState(BlockPos.containing(a.x, a.y - 0.3, a.z)).isAir()) AT.translate(0, 0.45f * Math.min(size, 2.5f), 0);      // sent from the ground: not half under it
+        }
+        int nth = puff ? 9 : nth(TRIOS + id);
+        double far = Math.min(a.distanceTo(cam), b.distanceTo(cam)) - 3 * size;
+        begin(AT, ctx, worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
+        float pace = ring ? 1.6f : 1;                                                           // a whole field, opened and closed within a cast
+        FlowTrios.draw(MESH, id, t * pace, inst.duration * pace, len, size, kind);
+        put(AT, buf);
+    }
+
+    /** The ground under a point, at most two blocks down; without any, {@code none} blocks under it. */
+    private static double floor(VfxRenderContext ctx, Vec3 a, double none) {
+        for (int i = 0; i < 3; i++) {
+            BlockPos p = BlockPos.containing(a.x, a.y + 0.1 - i, a.z);
+            var solid = ctx.level.getBlockState(p).getCollisionShape(ctx.level, p);
+            if (!solid.isEmpty() && p.getY() + solid.max(net.minecraft.core.Direction.Axis.Y) <= a.y + 0.6) return p.getY() + solid.max(net.minecraft.core.Direction.Axis.Y);
+        }
+        return a.y - none;
+    }
+
+    private static void begin(Matrix4f at, VfxRenderContext ctx, float fade, float detail) {
         at.invertAffine(BACK);
         BACK.getTranslation(EYE);
         BACK.transformDirection(ctx.camRight, RIGHT).normalize();
         BACK.transformDirection(ctx.camUp, UP).normalize();
         MESH.begin(EYE.x, EYE.y, EYE.z, RIGHT.x, RIGHT.y, RIGHT.z, UP.x, UP.y, UP.z, fade, detail);
-        spell.draw(MESH, t, dur, size, high);
+    }
+
+    private static void put(Matrix4f at, VfxVertexBuffer buf) {
         for (int i = 0; i < MESH.quads(); i++) {
             for (int k = 0; k < 12; k += 3) {
                 at.transformPosition(V.set(MESH.pos[i * 12 + k], MESH.pos[i * 12 + k + 1], MESH.pos[i * 12 + k + 2]));
                 QUAD[k] = V.x; QUAD[k + 1] = V.y; QUAD[k + 2] = V.z;
             }
+            float near = FlowTrios.near(QUAD);
+            if (near < 0.02f) continue;
+            if (near < 1) for (int k = i * 4; k < i * 4 + 4; k++) MESH.col[k] = MESH.col[k] & 0xFFFFFF | (int) ((MESH.col[k] >>> 24) * near) << 24;
             int p = MESH.tex[i];
             buf.quad(FollowerFxLayer.picture(p), MESH.add[i] ? VfxBlend.ADD : MagicMesh.firm(p) ? VfxBlend.SOLID : VfxBlend.ALPHA, p != MagicMesh.SOFT, QUAD, MESH.uv, i * 8, MESH.col, i * 4);
         }

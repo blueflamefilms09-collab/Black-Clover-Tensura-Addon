@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.60.0: twenty more magics as flowing 3D magic
+
+- **REPLACED (look only):** the attack, the area and the impact of twenty magics: Chain, Dark, Lightning, Mercury, Crystal, Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail, Shakudo, Scale, Spike, Gravity, Slash and Spatial.
+- **REPLACED (look only):** Crystal Armor, Nail Mail, Shakudo Plate Armor, Scale Mail and Spike Armor are worn on the body now. Lightning spells of the grimoire are blue instead of yellow. The Unopening Red Room has walls of red glass.
+- **KEPT:** damage, cost, range, cooldowns and hit times. The same shapes in the colours of other characters, weapons and relics keep their look. Client setting `visual.flowingMagic = false` (`anime_multiverse/grimoire-client.toml`) brings every old look back at once.
+- **FIXED:** magic circles on the ground are no longer torn by the grass (all see-through effects). An effect close to your own eyes fades instead of filling the screen.
+- **NEW, ADMIN:** `/anime_multiverse grimoire show <player> <magic> <page>` casts any page at once, without a grimoire, cost or cooldown (it is the real spell: it hits). `/anime_multiverse vfx <chain_fx1 .. spatial_fx3> [power]`.
+- **COST:** at most 2,600 faces for the first of a kind, less for the next ones and with the distance. No entity and no picture added; a lingering field sends its area once instead of at every pulse. Soul Bind sends one packet more per cast.
+- **NOT DONE:** older named shapes (Harmony's ring and notes and others) keep their flat look. Spike Lance and Scale Dragon Tail cover part of the caster's own view. The Red Room shows two sets of gates.
+
 ## 7.59.0: One For All and Half-Cold Half-Hot
 
 - **NEW: One For All** (Unique): power from 5 to 100%, Full Cowl, the Smash chain, Air Force and kicks; the quirks open with mastery: Blackwhip (10%), Float (25%), Danger Sense (40%), Smokescreen (55%), Fa Jin (70%) and Gearshift (90%). Mastered, it evolves into **Plus Ultra** with Overdrive and the Deku Overlay. Its own screen (key O), a small display, body moves and advancements in the My Hero Academia tab.

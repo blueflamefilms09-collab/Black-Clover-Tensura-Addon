@@ -99,12 +99,16 @@ public class ArcaneSpellLayer2 extends AbstractVfxLayer {
     }
 
     // ------------------------------------------------------------------ Unopening Red Room
+    /** The colour the Unopening Red Room is sent in. */
+    private static final int RED_ROOM = 0xFF2A3C;
+
     private void cube(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         float age = inst.ageTicks(ctx.partialTick), hs = inst.power;
         float fold = VfxAnim.easeOutBack(Mth.clamp(age / 10f, 0, 1));
         float fade = life(inst, age, 0, 12);
         Vector3f c = ctx.rel(inst.from(ctx)).add(0, hs, 0);
-        int col = inst.color, light = VfxVertexBuffer.whiten(col, 0.5f);
+        boolean red = (inst.color & 0xFFFFFF) == RED_ROOM;
+        int col = inst.color, light = VfxVertexBuffer.whiten(col, red ? 0.15f : 0.5f);
         float h = hs * fold;
         float spin = age * 0.01f;
         Vector3f x = new Vector3f(Mth.cos(spin), 0, Mth.sin(spin)), z = new Vector3f(-Mth.sin(spin), 0, Mth.cos(spin)), y = new Vector3f(0, 1, 0);
@@ -112,6 +116,12 @@ public class ArcaneSpellLayer2 extends AbstractVfxLayer {
         Vector3f[][] faces = {{x, y, z}, {new Vector3f(x).negate(), y, z}, {z, y, x}, {new Vector3f(z).negate(), y, x}, {y, x, z}, {new Vector3f(y).negate(), x, z}};
         for (Vector3f[] f : faces) {
             Vector3f centre = new Vector3f(c).add(new Vector3f(f[0]).mul(h));
+            if (red) {                                                                           // walls of red glass: the flat middle of the soft light, over the whole wall
+                Vector3f a = new Vector3f(f[2]).mul(h), b = new Vector3f(f[1]).mul(h);
+                int glass = VfxVertexBuffer.withAlpha(ElementFx.mulRgb(col, 0.8f), 0.40f * fade);
+                buf.quad(VfxTextures.GLOW_SOFT, VfxBlend.ALPHA, new Vector3f(centre).sub(a).sub(b), new Vector3f(centre).add(a).sub(b), new Vector3f(centre).add(a).add(b), new Vector3f(centre).sub(a).add(b),
+                        0.5f, 0.5f, 0.5f, 0.5f, glass, glass);
+            }
             panel(buf, PORTAL, VfxBlend.ALPHA, centre, f[2], f[1], h, h, VfxVertexBuffer.withAlpha(ElementFx.mulRgb(col, 0.5f), 0.35f * fade));
         }
         // the twelve edges of light
@@ -119,6 +129,8 @@ public class ArcaneSpellLayer2 extends AbstractVfxLayer {
             int axis = i / 4, a = (i & 1) == 0 ? -1 : 1, b = (i & 2) == 0 ? -1 : 1;
             Vector3f ax = axis == 0 ? x : axis == 1 ? y : z, u = axis == 0 ? y : x, v = axis == 2 ? y : z;
             Vector3f base = new Vector3f(c).add(new Vector3f(u).mul(a * h)).add(new Vector3f(v).mul(b * h));
+            if (red) streak(buf, ctx, WIND_STREAK, VfxBlend.ALPHA, new Vector3f(base).sub(new Vector3f(ax).mul(h * 1.05f)), new Vector3f(base).add(new Vector3f(ax).mul(h * 1.05f)), 0.26f * hs,
+                    VfxVertexBuffer.withAlpha(ElementFx.mulRgb(col, 0.7f), fade));
             streak(buf, ctx, WIND_STREAK, VfxBlend.ADD, new Vector3f(base).sub(new Vector3f(ax).mul(h)), new Vector3f(base).add(new Vector3f(ax).mul(h)), 0.12f * hs,
                     VfxVertexBuffer.withAlpha(light, fade));
         }
