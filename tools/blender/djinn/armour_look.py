@@ -13,6 +13,9 @@ body, glow = s.material("b", img(f"_{tag}_armor.png")), s.material("g", img(f"_{
 skin = s.material("skin", rgb=(.42, .23, .14)); hair = s.material("hair", rgb=(.05, .1, .32) if did == "baal" else (.07, .045, .035)); cloth = s.material("cloth", rgb=(.06, .06, .085)); eye = s.material("eye", rgb=(.85, .9, 1)); pupil = s.material("pupil", rgb=(.02, .12, .4))
 
 
+REST = {"valefor": 4, "vepar": 4, "crocell": 0, "furfur": 4}                      # links of the tail (DjinnLook.Style)
+
+
 def box(b, mat):
     (x0, y0, z0, x1, y1, z1) = b
     P = lambda *i: [((x0, x1)[i[k]], (y0, y1)[i[k + 1]], (z0, z1)[i[k + 2]], 0, 0) for k in range(0, 12, 3)]
@@ -44,7 +47,14 @@ def wear(half):
         "zagan": [("backdrop", s.T(0, 1, 5))], "zepar": [("backdrop", s.T(0, 3, 8)), ("tail", s.T(0, 11, 3) @ s.R("X", 38))]}.get(did, [])          # the places of the game's own acts (new_look.py)
     if did == "zepar":
         for q, c in ((1, "l"), (-1, "r")): m = s.T(q * 1.8, 3, 2.6) @ s.R("Y", -q * 20) @ s.R("Z", -q * 30); more += [("wing_in_" + c, m), ("wing_out_" + c, m @ s.T(q * 11, 0, 0) @ s.R("Z", q * 22))]
-    for p, m in more: add(p, b @ m)
+    if did in REST:                                                             # a Djinn without an act of its own: placed as DjinnArmorLayer does (wings, tail, back piece)
+        more = [("backdrop", s.T(0, -2, 5.5)), ("mantle", s.T(0, 0, 0)), ("halo", s.T(0, -12.5, 0) @ s.R("X", 180))]
+        for q, c in ((1, "l"), (-1, "r")): m = s.T(q * 1.8, 3, 2.6) @ s.R("Y", -q * 20) @ s.R("Z", -q * 36); more += [("wing_in_" + c, m), ("wing_out_" + c, m @ s.T(q * 11, 0, 0) @ s.R("Z", q * 62))]
+        m = s.T(0, 10.5, 2.2) @ s.R("X", -18)
+        for i in range(REST[did]): k = 1 - i * .1; m = m @ s.R("Y", 9 * (-1) ** (i // 2)) @ s.R("X", 5); more.append(("tail_seg", m @ s.S(k))); m = m @ s.T(0, 0, 6 * k)
+        more.append(("tail_tip", m @ s.S(.55)))
+    for p, m in more:
+        if os.path.exists(os.path.join(sets, "djinn", tag + "_" + did, p + ".txt")): add(p, b @ m)
     if did != "baal": return
     m = s.T(0, 10.5, 2.2) @ s.R("X", -18)                                       # the tail as DjinnArmorLayer hangs it, five links
     for i in range(5):

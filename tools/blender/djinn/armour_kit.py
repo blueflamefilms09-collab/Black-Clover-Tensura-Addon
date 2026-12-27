@@ -8,7 +8,7 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import bl_lib as B
@@ -234,10 +234,29 @@ class Kit:
                 self.leaf("petal", [at + d * r * .12, at + (d * .62 + w * h * .75) * r * k, at + (d * 1.0 + w * h * .85) * r * k], r * k * min(.62, 2.0 / n), mats[q % len(mats)], tuple(w - d * h * .5), (.45, 1, .12), .22)
         self.gem(tuple(at + w * r * .12), r * hr, heart, tuple(w))
 
+    def tuft(self, a, b, w, mat, up, bow=.4, flat=.28, prof=(.7, 1, .03), tip=None):
+        """A lock of fur or hair from a to b, bent along up; tip: its last third in another colour (in the skin only)."""
+        a, b, u = Vector(a), Vector(b), Vector(up); m = (a + b) / 2 + u * bow
+        self.leaf("tuft", [a, m, b], w, mat, tuple(u), prof, flat)
+        if tip: self.leaf("tip", [(m + b) / 2, m * .2 + b * .8, b + (b - m) * .03], w * .62, tip, tuple(u), (.6, .5, .04), flat * 2, detail=True)
+
+    def feather(self, a, b, w, mat, up, bow=0.0, tip=None, n=3, quill=None, flat=.2):
+        """A feather from a to b, bent along up; tip: its end in another colour."""
+        a, b, u = Vector(a), Vector(b), Vector(up).normalized(); p = lambda t: a + (b - a) * t + u * bow * math.sin(math.pi * t)
+        self.leaf("feather", [p(i / n) for i in range(n + 1)], w, mat, tuple(u), (.45, .95, 1, .72, .06), flat, quill, .11)
+        if tip: self.leaf("tip", [p(.62), p(.82), p(1.03)], w * .8, tip, tuple(u), (.5, .85, .04), flat * 1.7, detail=True)
+
     def skull(self, material, y0=5.6, lift=.35, a=100):
         """What covers the top and the back of the head: hair, hide or leaves lie on it."""
         self.plate("skullback", (0, 0, 0), 4.12, 4.12, a, 360 - a, 8.0, .6, material, lambda u, v: .15 + lift * math.sin(math.pi * v) ** .7, 8, 3, box=.36)
         self.shell("skulltop", lambda u, v: ((.5 - u) * -8.5, 8.15 + lift * math.sin(math.pi * u) * math.sin(math.pi * min(1, v + .12)), 4.3 - v * 8.6), 4, 4, material, 0)
+
+
+def back(p, outer=False):
+    """A place on the wearer's left, in the space of the body piece, as the game's own wing piece needs it (DjinnArmorLayer.wings at rest: lift 36, sweep 20, bend 62)."""
+    q = Matrix.Rotation(math.radians(-36), 3, "Z") @ Matrix.Rotation(math.radians(-20), 3, "Y") @ (Vector(p) - Vector((1.8, -3.0, -2.6)))
+    return Matrix.Rotation(math.radians(62), 3, "Z") @ (q - Vector((11, 0, 0))) if outer else q
+
 
 def scroll(u, v, r, turn, side=1, aspect=1.0, n=13, turns=1.35):
     """A curl of filigree that rolls up at (u, v)."""
