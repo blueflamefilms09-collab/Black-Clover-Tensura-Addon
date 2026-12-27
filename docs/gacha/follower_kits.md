@@ -43,3 +43,5 @@ Owner rule (docs/gacha/follower_skills_spec.md): SR = 1 extra + 1 unique; SSR = 
 | Clockwork Golem (SSSR) | Clockface Bulwark (ward), Scalding Steam (burn aura) | Gearwork Fortress (5 / 6) | Clocktower Sovereign (2 / 3) | brass, steam, pistons, the great bell |
 
 Gifts (trust): first extra at Close (25), unique and second extra at Bonded (60), ultimate at Sworn (99). Loved items per card are in the catalog (`loved`); `FollowerTrustRules.loved` reads them. Damage scales with rank: SR x1.0, SSR x1.5, SSSR x2.2, an Ultimate a further x1.35.
+
+The SUR kits are in `kits/`; the five newer ones (World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial Dragon, Grace of the First Dawn) in `kits/sur_new.md`.

@@ -40,19 +40,25 @@ class FollowerIconsTest {
     @Test
     void everyIconIsWholeAndOnlyUniqueAndUltimateMove() throws Exception {
         var idx = SkillIconIndex.parse(Files.readString(ASSETS.resolve("skill_icons_followers.json")));
-        assertEquals(104, idx.styled().size());
+        assertEquals(144, idx.styled().size());
         Set<String> move = new TreeSet<>(Set.of("tidecallers_dominion"));
         for (var r : com.newuniverse.nusmp.skill.kit.KitCatalog.rows()) if (r.kind() != com.newuniverse.nusmp.skill.kit.KitSpec.Kind.EXTRA) move.add(r.id());
         Set<String> attacks = new TreeSet<>();
         for (var r : com.newuniverse.nusmp.skill.kit.KitCatalog.rows()) if (r.kind() != com.newuniverse.nusmp.skill.kit.KitSpec.Kind.EXTRA)
             for (var a : r.actives()) if (idx.styled().contains(a.id())) attacks.add(a.id());
         move.addAll(attacks);
-        assertEquals(59, move.size());
+        assertEquals(79, move.size());
         assertEquals(move, new TreeSet<>(idx.animated()));
         for (String id : idx.styled()) {
-            BufferedImage now = png(SkillIconIndex.stillPath(id)), old = png(SkillIconIndex.followerOldPath(id));
-            assertTrue(now.getWidth() == 32 && now.getHeight() == 32 && old.getWidth() == 32 && old.getHeight() == 32, id);
-            assertFalse(Arrays.equals(frame(now, 0), frame(old, 0)), id + " is still the old icon");
+            BufferedImage now = png(SkillIconIndex.stillPath(id));
+            assertTrue(now.getWidth() == 32 && now.getHeight() == 32, id);
+            boolean isNew = id.matches("(wtree|totality|heavenpiercer|primordial|firstdawn)_.*");       // their skills came with these icons: there is no earlier picture
+            assertEquals(!isNew, Files.exists(ASSETS.resolve(SkillIconIndex.followerOldPath(id))), id);
+            if (!isNew) {
+                BufferedImage old = png(SkillIconIndex.followerOldPath(id));
+                assertTrue(old.getWidth() == 32 && old.getHeight() == 32, id);
+                assertFalse(Arrays.equals(frame(now, 0), frame(old, 0)), id + " is still the old icon");
+            }
             boolean strip = Files.exists(ASSETS.resolve(SkillIconIndex.stripPath(id)));
             assertEquals(move.contains(id), strip, id);
             if (!strip) continue;

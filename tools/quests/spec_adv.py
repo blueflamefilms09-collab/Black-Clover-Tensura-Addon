@@ -666,9 +666,17 @@ add(fo + "first", None, "Unlimited Gacha", "\"Nothing is promised, and everythin
     "minecraft:amethyst_shard", ev_any(*[("gacha.summon", c[0]) for c in FOLLOWERS[:NEW_FROM]]), xp=20)
 add(fo + "first_new", None, "New Arrivals", "\"More came through the gate than anyone counted.\" - the Unlimited Gacha. Call one of the thirty newer followers.",
     "minecraft:nether_star", ev_any(*[("gacha.summon", c[0]) for c in FOLLOWERS[NEW_FROM:]]), xp=20)
+NEW_GIFTS = {   # the newer followers that have a kit: the first gift stands between the call and the oath, so the tab gets no new row
+    "world_tree_guardian": "\"A ring for every year I kept my word. This one is yours.\"",
+    "eclipse_queen": "\"Stand in my shadow long enough, and it learns your name.\"",
+    "heavenpiercer": "\"I gave the sky an arrow. I can spare you a feather.\"",
+    "primordial_dragon": "\"I do not share my hoard. Take it before I think again.\"",
+    "grace_of_the_first_dawn": "\"Hold out your hands. The morning is not heavy.\"",
+}
 for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
     add(fo + cid, fo + ("first" if n_ < NEW_FROM else "first_new"), "Called: " + nm, line + " Call " + nm + " to your side.", ic, ev("gacha.summon", 1, cid), xp=15)
-    add(fo + cid + "_sworn", fo + cid, "Sworn: " + nm, line + " Earn " + nm + "'s full trust (Sworn) and receive every skill it can gift.", ic,
+    if cid in NEW_GIFTS: add(fo + "gift_" + cid, fo + cid, nm + "'s Gift", NEW_GIFTS[cid] + " - %s. Be given a skill by %s." % (("the " + nm,) * 2), "minecraft:amethyst_shard", ev("follower.gift", 1, cid), xp=20)
+    add(fo + cid + "_sworn", fo + ("gift_" if cid in NEW_GIFTS else "") + cid, "Sworn: " + nm, line + " Earn " + nm + "'s full trust (Sworn) and receive every skill it can gift.", ic,
         ev("gacha.trust", 1, cid + ":5"), frame="goal", xp=60)
 
 

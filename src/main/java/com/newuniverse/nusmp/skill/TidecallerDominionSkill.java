@@ -142,7 +142,7 @@ public class TidecallerDominionSkill extends NUSkill {
 
     /** Tidal Barrier: an absorption shell, a burst of Resistance and the foes right next to you pushed off. */
     private static boolean barrier(ServerPlayer p, boolean mastered) {
-        p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), TidecallerRules.barrierAbsorb(mastered)));
+        KitEngine.ward(p, TidecallerRules.barrierAbsorb(mastered));
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 1, false, true));
         int n = 0;
         for (LivingEntity foe : SkillTargets.foes(p, p.position(), 3.5)) {

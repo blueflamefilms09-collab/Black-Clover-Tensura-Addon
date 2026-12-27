@@ -13,12 +13,12 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /**
  * The great props that stand in the magic: the throne swords of Sword Rain, the rose columns of the Palace Garden, the bookcases of the Pyre. Firm bodies with one picture for all ({@link MagicMesh#PROPS}); the meshes come from Blender
- * ({@link PropModels}). Faces turned away are left out, small parts too from {@link #FINE_WITHIN} blocks on. At most about 60 faces a sword, 115 a column, 190 a case; nothing is allocated while drawing. Render thread only.
+ * ({@link PropModels}). Faces turned away are left out, small parts fade between 12 and 16 blocks. At most about 65 faces a sword, 95 a column, 190 a case; nothing is allocated while drawing. Render thread only.
  */
 final class Props {
-    /** How a face is lit; the same numbers as in props.py. GLOW is light over the face under it, LEAF a cut-out seen from both sides (with FRONT only from outside), UNDER a book's top with the next shelf over it. */
-    private static final int METAL = 1, GEM = 2, GLOW = 3, LEAF = 4, KIND = 7, FINE = 8, FRONT = 16, UNDER = 32;
-    private static final float FINE_WITHIN = 15, TAU = 6.2832f;
+    /** How a face is lit; the same numbers as in props.py. GLOW is light over the face under it, LEAF a cut-out seen from both sides (with FRONT only from outside), UNDER a book's top with the next shelf over it, INNER the side of a case that lies on the ground when it has fallen. */
+    private static final int METAL = 1, GEM = 2, GLOW = 3, LEAF = 4, KIND = 7, FINE = 8, FRONT = 16, UNDER = 32, INNER = 64;
+    private static final float TAU = 6.2832f;
 
     /** Per face 12 places, 8 of the picture, 4 colours, its part and its kind; per part its middle. */
     static final class Model {
@@ -59,10 +59,12 @@ final class Props {
     private static float glow, run, wave;
     /** How bright it is by itself: marble more than steel. */
     private static float base;
-    private static boolean fine;
+    /** How much of the small parts is there. */
+    private static float fine;
     /** The bookcase: how far it is charred, its number, and the moment. -1 = not a bookcase. */
     private static float charred, time;
     private static int number;
+    private static boolean fallen;
     private static final float[] c = new float[12], w = new float[12], t = new float[8];
     private static final int[] q = new int[4];
 
@@ -70,7 +72,7 @@ final class Props {
     private static void stand(float x, float y, float z, float upX, float upY, float upZ, float sideX, float sideY, float sideZ, float scale) {
         ox = x; oy = y; oz = z; yx = upX * scale; yy = upY * scale; yz = upZ * scale; xx = sideX * scale; xy = sideY * scale; xz = sideZ * scale;
         zx = sideY * yz - sideZ * yy; zy = sideZ * yx - sideX * yz; zz = sideX * yy - sideY * yx;
-        lo = -99; hi = 99; hot = 0; left = 1; slope = 0; burnAt = 0; glow = 1; run = 0; wave = 0; charred = -1; base = 0.80f; fine = true;
+        lo = -99; hi = 99; hot = 0; left = 1; slope = 0; burnAt = 0; glow = 1; run = 0; wave = 0; charred = -1; base = 0.80f; fine = 1; fallen = false;
     }
 
     // ------------------------------------------------------------------ the three
@@ -79,7 +81,7 @@ final class Props {
         float scale = length / 5.2f, thin = 1 - 0.25f * u;
         stand(tipX, tipY, tipZ, upX, upY, upZ, sideX, sideY, sideZ, scale);
         xx *= thin; xy *= thin; xz *= thin; zx *= thin; zy *= thin; zz *= thin;
-        hi = out / scale; vine = 99; glow = 0.95f; run = 1.7f; wave = t * 0.45f + k;
+        hi = out / scale; vine = 99; glow = 0.90f; run = 1.7f; wave = t * 0.45f + k;
         hot = 0.8f * clamp(u * 2.2f) * clamp(u * 2.2f); light = 0xFFFFDC9C;
         if (u > 0) { float e = clamp((u - 0.15f) / 0.85f); left = 2.3f - 2.4f * e; slope = -0.26f; }                       // from the pommel down to the ground
         draw(m, PropModels.SWORD);
@@ -93,26 +95,30 @@ final class Props {
         m.hold(z);
         if (q <= 0) {
             stand(x, h - H, z, 0, 1, 0, ca, 0, sa, 1);
-            lo = H - h; beat(t, k); vine = 0.4f + 5.4f * smooth((t - 13 - k) / 20);
+            lo = H - h; beat(t, k); fine = 1 - smooth((t - 76) / 4); vine = 0.4f + 5.4f * smooth((t - 13 - k) / 20);
             draw(m, PropModels.COLUMN);
         } else {                                                                 // it breaks: the upper part tips over, and both turn to light and burn away from the break
             float g = q * q, th = 1.55f * g, ct = cos(th), st = sin(th), eaten = clamp((q - 0.1f) / 0.75f), on = 1 - (float) Math.pow(clamp((q - 0.5f) / 0.5f), 1.5), rest = 0.33f + (HB - 0.33f) * (1 - eaten), top = HB + (H - HB) * eaten;
             for (int half = 0; half < 2; half++) {
                 if (half == 0) { stand(x, 0, z, 0, 1, 0, ca, 0, sa, 1); hi = rest; slope = -0.5f; burnAt = rest; }
                 else { stand(x + ca * (0.9f * g - st * HB), HB * (1 - g) + 0.36f * g - ct * HB, z + sa * (0.9f * g - st * HB), ca * st, ct, sa * st, ca * ct, -st, sa * ct, 1); lo = top; slope = 0.5f; burnAt = top; }
-                beat(t, k); fine = false; vine = 99; light = 0xFFFFDCE8; hot = 0.72f * ease(q * 1.5f); left = on * 0.72f;
+                beat(t, k); fine = 0; vine = 99; light = 0xFFFFDCE8; hot = 0.72f * ease(q * 1.5f); left = on * 0.72f;
                 draw(m, PropModels.COLUMN);
-                if (eaten < 1) cap(m, half == 0 ? rest : top, on);
+                if (eaten < 1 && (half == 0 ? 1 : -1) * ((m.eye(0) - ox) * yx + (m.eye(1) - oy) * yy + (m.eye(2) - oz) * yz - (half == 0 ? rest : top)) > 0) cap(m, half == 0 ? rest : top, on);
             }
         }
         m.hold(-1);
     }
     private static float vine = 99;
-    private static void beat(float t, int k) { base = 0.95f; glow = 0.62f; run = 1.15f; wave = t * 0.14f + k * 1.7f; }
+    private static void beat(float t, int k) { base = 0.95f; glow = 0.80f; run = 1.15f; wave = t * 0.14f + k * 1.7f; }
 
     /** The burning end of a broken column. */
     private static void cap(MagicMesh m, float y, float on) {
-        for (int i = 0; i < 4; i++) { float a = i % 2 == 0 ? -0.33f : 0.33f, b = i < 2 ? -0.33f : 0.33f; m.node(ox + xx * a + yx * y + zx * b, oy + xy * a + yy * y + zy * b, oz + xz * a + yz * y + zz * b, i % 2 == 0 ? 0.88f : 0.99f, i < 2 ? 0.92f : 0.99f, alpha(0xFFFFE6F0, on)); }
+        float r = y > 5.4f ? 0.40f : 0.425f - 0.0147f * (y - 0.45f);
+        for (int i = 0; i < 8; i++) {                                            // four rows of two: an octagon from edge to edge of the flutes
+            float g = TAU * (i % 2 == 0 ? i / 2 : 7 - i / 2) / 8, a = cos(g) * r, b = sin(g) * r;
+            m.node(ox + xx * a + yx * y + zx * b, oy + xy * a + yy * y + zy * b, oz + xz * a + yz * y + zz * b, 0.765f + a * 0.16f, 0.93f + b * 0.08f, alpha(0xFFFFE6F0, on));
+        }
         m.net(PROPS, false, 2);
     }
 
@@ -123,8 +129,9 @@ final class Props {
         if (up <= 0.02f) return;
         m.hold(cz);
         stand(dx * 5.4f, -4.3f * (1 - up), cz + dz * 5.4f, -dx * sl, cl, -dz * sl, dz, 0, -dx, 1);
-        lo = 4.3f * (1 - up); number = i; time = t; vine = 99;
+        lo = 4.3f * (1 - up); number = i; time = t; vine = 99; fallen = lean > 0.95f;
         charred = 0.38f * smooth((t - 9 - i) / 11) + 0.72f * ease((t - 20 - i) / 11);
+        fine = 1 - clamp((charred - 0.45f) * 6);                                    // black covers and pages do not show in the fire
         draw(m, PropModels.CASE);
         m.hold(-1);
     }
@@ -132,21 +139,23 @@ final class Props {
     // ------------------------------------------------------------------ drawing
     private static void draw(MagicMesh m, Model d) {
         float ex = m.eye(0), ey = m.eye(1), ez = m.eye(2), mx = ex - ox, my = ey - oy, mz = ez - oz;
-        boolean near = mx * mx + my * my + mz * mz < FINE_WITHIN * FINE_WITHIN && m.some(10, 0) >= 7 && fine && charred < 0.62f, shelf = charred >= 0;
+        float far = m.some(10, 0) * 0.4f, high = Math.max(0, Math.min(6, (mx * yx + my * yy + mz * yz) / (yx * yx + yy * yy + yz * yz))), qx = mx - yx * high, qy = my - yy * high, qz = mz - yz * high;      // how far you are from its axis
+        float small = fine * (1 - clamp(((float) Math.sqrt(qx * qx + qy * qy + qz * qz) - 8 - far) / Math.max(1, far)));
+        boolean shelf = charred >= 0;
         for (int i = 0; i < d.faces; i++) {
             int kind = d.kind[i] & KIND, part = d.part[i];
-            if (!near && (d.kind[i] & FINE) != 0) continue;
-            if ((d.kind[i] & UNDER) != 0 && (charred > 0.75f || mx * yx + my * yy + mz * yz - d.at[i * 12 + 1] > 0.9f * Math.abs(mx * zx + my * zy + mz * zz))) continue;      // the shelf hides it, or soot
+            if (small <= 0 && (d.kind[i] & FINE) != 0 || fallen && (d.kind[i] & INNER) != 0) continue;
+            if ((d.kind[i] & UNDER) != 0 && (charred > 0.45f || mx * yx + my * yy + mz * yz - d.at[i * 12 + 1] > 0.9f * Math.abs(mx * zx + my * zy + mz * zz))) continue;      // the shelf hides it, or soot
             System.arraycopy(d.at, i * 12, c, 0, 12);
             if (c[1] >= hi && c[4] >= hi || c[7] <= lo && c[10] <= lo) continue;
             System.arraycopy(d.uv, i * 8, Props.t, 0, 8);
             for (int k = 0; k < 4; k++) q[k] = d.col[i * 4 + k];
             cut(3, 0); cut(2, 1);
             float gone = 0;
-            if (shelf) {                                                          // the pieces go one after the other: they glow, shrink and sink into the fire
+            if (shelf) {                                                          // the pieces go one after the other: burnt black, they shrink and sink into the fire
                 gone = clamp((time - 35 - 3.2f * frac((number * 7 + part + 1) * 0.618f)) / 3.8f);
                 if (gone >= 1) continue;
-                if (gone > 0) { float z = 1 - 0.45f * smooth(gone); for (int k = 0; k < 12; k++) { float o = d.mid[part * 4 + k % 3]; c[k] = o + (c[k] - o) * z; } }
+                if (gone > 0) { float z = 1 - 0.94f * smooth(gone); for (int k = 0; k < 12; k++) { float o = d.mid[part * 4 + k % 3]; c[k] = o + (c[k] - o) * z; } }
             }
             for (int k = 0; k < 12; k += 3) {
                 w[k] = ox + xx * c[k] + yx * c[k + 1] + zx * c[k + 2]; w[k + 1] = oy + xy * c[k] + yy * c[k + 1] + zy * c[k + 2] - 1.3f * gone * gone; w[k + 2] = oz + xz * c[k] + yz * c[k + 1] + zz * c[k + 2];
@@ -159,7 +168,7 @@ final class Props {
             for (int k = 0; k < 4; k++) {
                 float x = c[k * 3], y = c[k * 3 + 1], on = clamp(left + slope * (y - burnAt)), dim = lit;
                 int col = q[k];
-                if (kind == GLOW) on *= glow * (0.74f + 0.26f * sin(y * run - wave));
+                if (kind == GLOW) on *= glow * (0.88f + 0.12f * sin(y * run - wave));
                 if (kind == METAL || kind == GEM) {                              // a glint that wanders with your eye
                     float vx = ex - w[k * 3], vy = ey - w[k * 3 + 1], vz = ez - w[k * 3 + 2], v = 1 / Math.max(1e-3f, (float) Math.sqrt(vx * vx + vy * vy + vz * vz)), hx = vx * v + 0.36f, hy = vy * v + 0.78f, hz = vz * v - 0.51f, s = Math.max(0, (nx * hx + ny * hy + nz * hz) / (float) Math.sqrt(hx * hx + hy * hy + hz * hz));
                     s *= s; s *= s; s *= s; dim += 0.10f * s; col = blend(col, 0xFFFFFFFF, 0.55f * s * s);
@@ -167,11 +176,12 @@ final class Props {
                 if (part == 4 && !shelf && vine < 90) on *= clamp((vine - y) * 2.5f);
                 if (shelf) {
                     float f = 0.5f + 0.27f * sin(x * 2.3f + number * 1.9f + part * 0.7f) + 0.23f * sin(y * 2.9f - number * 2.4f + c[k * 3 + 2] * 3), eaten = clamp((charred * 1.6f - f) * 1.9f);
-                    if (kind == GLOW) on = (d.kind[i] & FINE) != 0 ? 0.78f * (1 - eaten) : clamp(charred * 1.9f - f) * (0.80f + 0.20f * sin(time * 0.55f + f * 11)) * (1 - gone);
-                    else { col = blend(col, 0xFF33262A, 0.92f * eaten); if (gone > 0) { col = blend(col, 0xFFF0541A, 0.85f * clamp(gone * 1.7f)); dim = mix(dim, 1, gone); on *= 1 - 0.85f * gone; } }
+                    if (kind == GLOW) on = (0.40f * smooth(eaten * 2.2f) + 0.24f * smooth(eaten * 3) * (1 - smooth(eaten * 1.4f - 0.2f))) * (0.86f + 0.14f * sin(time * 0.55f + f * 11)) * (1 + 0.5f * gone);      // thin cracks that run ahead at the edge of the char
+                    else { col = blend(col, 0xFF33262A, 0.92f * eaten); if (gone > 0) col = blend(col, 0xFF6A2A16, 0.6f * gone); }
                 }
+                if ((d.kind[i] & FINE) != 0) on *= small;
                 if (hot > 0 && kind != GLOW) { col = blend(col, light, hot); dim = mix(dim, 1, hot); }
-                q[k] = (int) ((kind == LEAF ? 178 : 250) * clamp(on)) << 24 | Math.min(255, (int) ((col >> 16 & 255) * dim)) << 16 | Math.min(255, (int) ((col >> 8 & 255) * dim)) << 8 | Math.min(255, (int) ((col & 255) * dim));
+                q[k] = (int) ((kind == LEAF ? 196 : 250) * clamp(on)) << 24 | Math.min(255, (int) ((col >> 16 & 255) * dim)) << 16 | Math.min(255, (int) ((col >> 8 & 255) * dim)) << 8 | Math.min(255, (int) ((col & 255) * dim));
             }
             m.node(w[0], w[1], w[2], Props.t[0], Props.t[1], q[0]); m.node(w[3], w[4], w[5], Props.t[2], Props.t[3], q[1]);
             m.node(w[9], w[10], w[11], Props.t[6], Props.t[7], q[3]); m.node(w[6], w[7], w[8], Props.t[4], Props.t[5], q[2]);
