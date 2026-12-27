@@ -71,7 +71,7 @@ public class PartyHeroSkill extends NUSkill {
         if (lock != null) { SkillUtil.fail(p, lock); return; }
         if (!payFor(instance, p, m)) return;
         // measured before the hit: a foe this cast kills can no longer be looked up, and its meteor would land far behind it
-        Vec3 spot = mv.num("target", 0) > 0 ? PartyFx.strikePoint(p, mv.num("target", 30)) : p.position();
+        Vec3 spot = mv.num("target", 0) > 0 || mv.kind() == Kind.STRIKE ? PartyFx.strikePoint(p, mv.num("target", mv.range())) : p.position();
         Boolean own = custom(instance, p, mv);
         if (!(own != null ? own : run(this, instance, p, mv))) { SkillUtil.fail(p, SkillMsg.t("party.nothing", "Nothing to use it on.")); return; }
         cooldown(instance, m, Math.max(PartyTable.MIN_COOLDOWN, mv.cooldown()) * 20);

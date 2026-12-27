@@ -38,7 +38,29 @@ final class PartyShots {
         add(out, "keel_extra", NUSkills.DROPS_OF_GOD, 3, "anime_multiverse:emberwake_staff");
         add(out, "keel_unique", NUSkills.SAINT, 5, "anime_multiverse:emberwake_staff");
         add(out, "keel_ult", NUSkills.HOLY_EMPEROR, 5, "anime_multiverse:emberwake_staff");
+        all(out, "sophie_0", NUSkills.GREAT_SPIRIT_MANIFESTATION, "anime_multiverse:emberwake_staff");
+        all(out, "sophie_1", NUSkills.SPIRIT_CALLER, "anime_multiverse:emberwake_staff");
+        all(out, "sophie_2", NUSkills.SPIRIT_MASTER, "anime_multiverse:emberwake_staff");
+        all(out, "formar_0", NUSkills.ARROW_OF_LIGHT, "minecraft:bow");
+        all(out, "formar_1", NUSkills.EAGLE_BOW, "minecraft:bow");
+        all(out, "formar_2", NUSkills.BOW_EMPEROR, "minecraft:bow");
+        all(out, "merle_0", NUSkills.COMBINE, "anime_multiverse:emberwake_staff");
+        all(out, "merle_1", NUSkills.GOLEM_PILOT, "anime_multiverse:emberwake_staff");
+        all(out, "merle_2", NUSkills.MAGIC_ROCK_EMPEROR, "anime_multiverse:emberwake_staff");
+        all(out, "luke_0", NUSkills.HELL_OF_HUNGER, "anime_multiverse:emberwake_staff");
+        all(out, "luke_1", NUSkills.CURSE_SPIRIT_USER, "anime_multiverse:emberwake_staff");
+        all(out, "luke_2", NUSkills.ONMYOJI, "anime_multiverse:emberwake_staff");
+        all(out, "rosalina_0", NUSkills.MERMAID_SONGSTRESS, "anime_multiverse:emberwake_staff");
+        all(out, "rosalina_1", NUSkills.SONG_PRINCESS, "anime_multiverse:emberwake_staff");
+        all(out, "rosalina_2", NUSkills.SONG_EMPEROR, "anime_multiverse:emberwake_staff");
+        all(out, "igunomas_0", NUSkills.OVERLORDS_FIERCE_SLASH, "minecraft:trident");
+        all(out, "igunomas_1", NUSkills.FISH_WORLD_KING, "minecraft:trident");
+        all(out, "shia_0", NUSkills.BEAST_GOD_FIST, "anime_multiverse:emberwake_staff");
         return out.toArray(Cast[]::new);
+    }
+
+    private static void all(java.util.List<Cast> out, String name, DeferredHolder<io.github.manasmods.manascore.skill.api.ManasSkill, PartyHeroSkill> skill, String item) {
+        add(out, name, skill, com.newuniverse.nusmp.skill.PartyTable.byId(skill.getId().getPath()).moves().length, item);
     }
 
     private static void add(java.util.List<Cast> out, String name, DeferredHolder<io.github.manasmods.manascore.skill.api.ManasSkill, PartyHeroSkill> skill, int modes, String item) {
@@ -48,7 +70,7 @@ final class PartyShots {
     /** Ticks to wait before the next call, or 0 when every picture is taken. */
     static int next(Minecraft mc, Player p) {
         if (casts == null) {
-            casts = java.util.Arrays.stream(build()).filter(c -> c.name().startsWith("keel")).toArray(Cast[]::new);
+            casts = java.util.Arrays.stream(build()).filter(c -> !c.name().matches("(cecile|dogora|krena|keel)_.*")).toArray(Cast[]::new);
             mc.options.hideGui = true;                       // no chat, titles or held shield over the picture
             mc.options.setCameraType(CameraType.FIRST_PERSON);   // the camera is a stand beside the player, see side()
             ClientShot.onServer(mc, p, sp -> {
@@ -93,8 +115,8 @@ final class PartyShots {
             return 6;
         }
         mc.gui.getChat().clearMessages(false);
-        if (!late) { ClientShot.shot(mc, "party_" + c.name()); late = true; return 10; }   // a bolt is in the air early, a meteor lands later: two pictures
-        ClientShot.shot(mc, "party_" + c.name() + "_late");
+        if (!late && casts.length < 60) { ClientShot.shot(mc, "party_" + c.name()); late = true; return 10; }   // a bolt is in the air early, a meteor lands later: two pictures
+        ClientShot.shot(mc, "party_" + c.name() + (late ? "_late" : ""));
         late = false;
         pressed = false;
         i++;
