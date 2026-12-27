@@ -12,9 +12,12 @@ final class FlowSoft {
     /** How thick a {@link #tube} is at each of its points, 0..1. */
     static final float[] A = new float[40];
 
+    /** What is left of a soft body so close to the eye: nearer than 1.17 of its size its bulge folds over its rim and shows a hard edge, so by then it is gone. */
+    private static float clear(MagicMesh m, float x, float y, float z, float r) { return smooth((len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z) - 1.2f * r) / (0.6f * r + 0.3f)); }
+
     /** A heap of mist: half a ball that bulges towards you. 16 faces. */
     static void puff(MagicMesh m, float x, float y, float z, float r, int dark, int light, float thick, int seed, float t) {
-        if (thick < 0.02f || r < 0.01f) return;
+        if (r < 0.01f || (thick *= clear(m, x, y, z, r)) < 0.02f) return;
         m.facing(x, y, z, G);
         for (int row = 0; row < 3; row++) for (int k = 0; k <= 8; k++) {
             float a = k % 8 * TAU / 8, q = row == 0 ? 0 : row == 1 ? 0.58f : 1, wob = 1 + 0.16f * sin(a * 3 + seed * 1.7f + t * 0.09f) + 0.10f * sin(a * 2 - seed - t * 0.06f), c = cos(a) * q, s = sin(a) * q, o = (float) Math.sqrt(1 - q * q);
@@ -29,8 +32,8 @@ final class FlowSoft {
         if (thick < 0.02f) return;
         for (int i = 0; i < n; i++) {
             int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float dx = X[b] - X[a], dy = Y[b] - Y[a], dz = Z[b] - Z[a]; m.facing(X[i], Y[i], Z[i], G);
-            float sx = dy * G[2] - dz * G[1], sy = dz * G[0] - dx * G[2], sz = dx * G[1] - dy * G[0], l = Math.max(1e-5f, len(sx, sy, sz)); sx /= l; sy /= l; sz /= l;
-            for (int k = -2; k <= 2; k++) { float u = k * 0.5f, o = (float) Math.sqrt(1 - u * u); m.node(X[i] + (sx * u + G[0] * o * 0.6f) * W[i], Y[i] + (sy * u + G[1] * o * 0.6f) * W[i], Z[i] + (sz * u + G[2] * o * 0.6f) * W[i], 0.5f, 0.5f, alpha(blend(dark, light, clamp(0.45f + 0.62f * (sy * u + G[1] * o))), thick * A[i] * (k == 0 ? 1 : k == 2 || k == -2 ? 0 : 0.85f))); }
+            float sx = dy * G[2] - dz * G[1], sy = dz * G[0] - dx * G[2], sz = dx * G[1] - dy * G[0], l = Math.max(1e-5f, len(sx, sy, sz)), seen = thick * A[i] * clear(m, X[i], Y[i], Z[i], W[i]); sx /= l; sy /= l; sz /= l;
+            for (int k = -2; k <= 2; k++) { float u = k * 0.5f, o = (float) Math.sqrt(1 - u * u); m.node(X[i] + (sx * u + G[0] * o * 0.6f) * W[i], Y[i] + (sy * u + G[1] * o * 0.6f) * W[i], Z[i] + (sz * u + G[2] * o * 0.6f) * W[i], 0.5f, 0.5f, alpha(blend(dark, light, clamp(0.45f + 0.62f * (sy * u + G[1] * o))), seen * (k == 0 ? 1 : k == 2 || k == -2 ? 0 : 0.85f))); }
         }
         m.net(SOFT, false, 5);
     }

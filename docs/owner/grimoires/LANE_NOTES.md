@@ -598,3 +598,14 @@ Pictures `previews/slice43_*.jpg` (old next to new), film `previews/slice43_five
 - Cost: a field is one packet instead of one per pulse, everything else as many as before. Most faces first / next / rest: Sand 1038/553/475, Mist 1098/768/768, Magma 1464/946/920, Explosion 1797/958/870, Storm 1897/1096/818; less from 32 blocks on.
 - Admin: `/anime_multiverse vfx sand_fx1` .. `storm_fx3`, `/anime_multiverse grimoire show <player> <magic> <page>`. Tests: `FlowSpellsTest.fiveElementsPickTheirPicture`, limits, self-test `magic.element_flow`; scenes in `[shot-trio]` `[trio:sand|mist|magma|explosion|storm]`.
 - Not done: no sounds of their own; several players at once not tested.
+
+## Slice 45: slice 44 seen in the game, five things fixed; next five drawn (Ice, Plant, Steel, Smoke, Snow)
+Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_255..309`; server test and picture run of a95f0d1f3 green.
+- FIXED: a volcano or ball of fire round its caster hid their whole view (Supervolcano, Shockwave Ring): firm faces have no transparency, so "see through your own blast" did nothing to them. `FlowDraw.put(.., hides)` draws them see-through for the caster only; others see them as before.
+- FIXED: a puff or arm of mist, sand dust or smoke right before the eye showed as a hard-edged sheet; `FlowSoft.clear` lets it go before its bulge folds over its rim (test `aPuffAroundTheEyeIsNotDrawn`).
+- FIXED: the tornado had a hard outline and corners in its bands. Storm now 1850/1096/818 attack, 1839/913/705 area, 2137/911/721 impact.
+- CHANGED: the magic circle under an area of the five magics has a quarter of its light (it was a white glare); the mines of Explosion's area are 1.4 times larger, their blasts 1.5 times.
+- DRAWN, NOT IN THE MOD (waits for the owner's yes): pictures `previews/slice45_<name>.jpg` (old next to new), film `previews/slice45_five_magics.mp4`, code `drafts/<Name>Flow.java.txt` (they need `heap` from `drafts/FlowSoft.java.txt`).
+  - Ice: a row of fangs / Cage of Infinite Hail / Ice Funeral, a ball of needles that shatters. Plant (Mimosa Vermillion): vines with a bud that opens and fires / a garden of big flowers / one giant flower that closes and opens. Steel (Klaus Lunettes): the turning lance / a riveted castle wall / a steel coffin. Smoke (Lotus Whomalt): a rolling arm of smoke / Smoke Prison / Smoke Binding Cross Prison. Snow (Fragil Tormenta, Neige): a wave of snow / Miniature Garden with little snowmen / Snow Lime Rock. English wiki texts and pictures were studied, none are in the repo.
+  - Most faces first / next / rest: Ice 1281/675/555, Plant 2178/986/826, Steel 2088/1264/976, Smoke 1824/944/784, Snow 2268/1198/982.
+  - Hook up: Ice, Plant, Smoke, Snow have shapes of their own (`ICE_FX1-3` ...); Steel shares EARTHFAM_* with Earth, Mineral, Rock, Red Ochre, Sandstone and Stone and needs shapes of its own (as `ElementFlow` does).

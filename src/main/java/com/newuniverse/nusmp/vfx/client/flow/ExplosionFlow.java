@@ -43,10 +43,10 @@ final class ExplosionFlow implements FlowTrio {
     @Override public void zone(MagicMesh m, float t, float dur, float r) {
         float in = ease(t / 8), left = 1 - smooth((t - dur + 8) / 8), s = 0.42f + 0.15f * r; int n = r < 2.2f ? 4 : 6; if (left <= 0) return; float step = 4.5f, round = n * step;
         for (int i = 0; i < n; i++) {
-            float a = i * TAU / n, q = r * (i % 2 == 0 ? 0.82f : 0.56f), x = cos(a) * q, z = sin(a) * q, c = (t - 9 - i * step) / round, f = frac(c); boolean on = c >= 0 && t < dur - 6 + i * 0.5f; float since = on ? f * round : 99, wait = c < 0 ? 0 : f, b = 0.24f * s, grown = c < 0 ? in : smooth((f - 0.55f) / 0.2f);
+            float a = i * TAU / n, q = r * (i % 2 == 0 ? 0.82f : 0.56f), x = cos(a) * q, z = sin(a) * q, c = (t - 9 - i * step) / round, f = frac(c); boolean on = c >= 0 && t < dur - 6 + i * 0.5f; float since = on ? f * round : 99, wait = c < 0 ? 0 : f, b = 0.34f * s, grown = c < 0 ? in : smooth((f - 0.55f) / 0.2f);
             charge(m, x, b * 1.1f, z, b * grown * left, t * 0.12f + i, on || c < 0 ? 0.5f + 0.5f * sin(8 * (c < 0 ? 0 : wait * wait) * TAU) * (c < 0 ? 0 : 1) : 0);
             m.sign(SOFT, false, x, 0.03f, z, 0, 1, 0, 0.75f * s, 0, alpha(0xFF1C1412, 0.75f * in * left));
-            if (since < 13) { float e = since / 13; blast(m, x, 0.15f * s, z, 0.90f * s, e, m.some(8, 4), 1, i * 9, t); debris(m, x, 0.1f, z, 0.8f * s, e, m.some(7, 3), 0, i * 3); ripple(m, x, 0.08f, z, 0, 1, 0, 1.5f * s, e * 1.9f, FIRE); }
+            if (since < 13) { float e = since / 13; blast(m, x, 0.15f * s, z, 1.35f * s, e, m.some(8, 4), 1, i * 9, t); debris(m, x, 0.1f, z, 1.15f * s, e, m.some(7, 3), 0, i * 3); ripple(m, x, 0.08f, z, 0, 1, 0, 2.0f * s, e * 1.9f, FIRE); }
             float a1 = (i + 1) % n * TAU / n, q1 = r * ((i + 1) % n % 2 == 0 ? 0.82f : 0.56f), x1 = cos(a1) * q1, z1 = sin(a1) * q1;   // the fuse to the next one, and the spark on it
             for (int j = 0; j < 7; j++) { float g = j / 6f; X[j] = mix(x, x1, g) + 0.12f * s * sin(g * 9 + i); Y[j] = 0.06f + 0.03f * s; Z[j] = mix(z, z1, g) + 0.12f * s * cos(g * 7 + i); W[j] = 0.045f * s * in * left; } stem(m, 7, 4, SHELL, METAL, FIRE, 0, t);
             if (on && since < step) { int j = Math.min(5, (int) (since / step * 6)); float g = since / step * 6 - j; m.light(mix(X[j], X[j + 1], g), 0.14f * s, mix(Z[j], Z[j + 1], g), 0.30f * s, WHITE, left); }

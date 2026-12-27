@@ -222,4 +222,18 @@ class FlowSpellsTest {
         }
         return far;
     }
+
+    /** A puff the eye stands in has no hard edge: it is not drawn at all; from two and a half of its sizes on it is all there. */
+    @Test void aPuffAroundTheEyeIsNotDrawn() {
+        com.newuniverse.nusmp.vfx.client.follower.MagicMesh m = new com.newuniverse.nusmp.vfx.client.follower.MagicMesh();
+        int[] faces = new int[2], most = new int[2];
+        for (int k = 0; k < 2; k++) {
+            m.begin(0, 0, k == 0 ? 2.3f : 5f, 1, 0, 0, 0, 1, 0, 1, 1);
+            FlowSoft.puff(m, 0, 0, 0, 2, 0xFF808080, 0xFFFFFFFF, 0.8f, 1, 0);
+            faces[k] = m.quads();
+            for (int i = 0; i < faces[k] * 4; i++) most[k] = Math.max(most[k], m.col[i] >>> 24);
+        }
+        assertEquals(0, faces[0]);
+        assertTrue(faces[1] > 0 && most[1] >= 200, faces[1] + " faces, " + most[1]);
+    }
 }

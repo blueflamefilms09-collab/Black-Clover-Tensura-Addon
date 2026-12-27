@@ -23,11 +23,11 @@ final class StormFlow implements FlowTrio {
         for (int i = 0; i < n; i++) { float f = frac(t * (0.085f + 0.02f * rnd(i, 3)) + rnd(i, 1)), a = i * 2.4f, q = mix(q0, q1, (float) Math.sqrt(rnd(i, 2))), l = (y1 - y0) * 0.15f, dx = -sin(a) * slant * l, dz = cos(a) * slant * l, y = mix(y1, y0 + l, f), k = (y1 - y) * slant; m.streak(SOFT, false, cos(a) * q - sin(a) * k, y, sin(a) * q + cos(a) * k, dx, -l, dz, wide, alpha(RAIN, 0.15f * on), alpha(RAIN, 0.85f * on)); }
     }
 
-    /** The wall of a whirl, between the bands on it: a soft skin round an axis, w0 wide at the foot, w1 at the mouth, bands of cloud and light in it that climb. {@code lie}: along x, else upright. */
+    /** The wall of a whirl, between the bands on it: a soft skin round an axis, w0 wide at the foot, w1 at the mouth, bands of cloud and light in it that climb; it thins out where it turns away from you, so it has no outline. {@code lie}: along x, else upright. */
     private static void wall(MagicMesh m, boolean lie, float from, float to, float w0, float w1, float bend, float turn, float on) {
         int n = m.some(20, 10), rows = m.some(9, 6); if (on < 0.03f) return;
         for (int j = 0; j <= rows; j++) for (int i = 0; i <= n; i++) {
-            float f = j / (float) rows, a = i % n * TAU / n, q = mix(w0, w1, (float) Math.pow(f, bend)), c = cos(a) * q, s = sin(a) * q, at = mix(from, to, f), k = 0.5f + 0.5f * sin(a * 2 + f * 13 + turn * 2), z = 0.5f + 0.5f * sin(a * 3 + f * 21 + turn * 3); int col = alpha(blend(LOW, HIGH, 0.15f + 0.6f * k * z + 0.2f * f), on * (0.50f + 0.35f * k) * smooth(f * 6 + 0.2f) * (lie ? 1 - smooth((f - 0.8f) / 0.2f) : 1));
+            float f = j / (float) rows, a = i % n * TAU / n, q = mix(w0, w1, (float) Math.pow(f, bend)), c = cos(a) * q, s = sin(a) * q, at = mix(from, to, f), k = 0.5f + 0.5f * sin(a * 2 + f * 13 + turn * 2), z = 0.5f + 0.5f * sin(a * 3 + f * 21 + turn * 3), ex = m.eye(0) - (lie ? at : c), ey = m.eye(1) - (lie ? c : at), ez = m.eye(2) - s, rim = smooth(2.4f * Math.abs(cos(a) * (lie ? ey : ex) + sin(a) * ez) / Math.max(0.01f, len(ex, ey, ez))); int col = alpha(blend(LOW, HIGH, 0.15f + 0.6f * k * z + 0.2f * f), rim * on * (0.50f + 0.35f * k) * smooth(f * 6 + 0.2f) * (lie ? 1 - smooth((f - 0.8f) / 0.2f) : 1));
             if (lie) m.node(at, c, s, 0.5f, 0.5f, col); else m.node(c, at, s, 0.5f, 0.5f, col);
         }
         m.net(SOFT, false, n + 1);
@@ -72,7 +72,7 @@ final class StormFlow implements FlowTrio {
         float e = clamp(t / dur), foot = -0.95f * p, in = ease(e / 0.22f), hit = (e - 0.46f) / 0.54f, open = hit <= 0 ? 0 : ease(hit * 1.4f), left = 1 - smooth((e - 0.58f) / 0.36f), high = 3.3f * p, turn = t * 0.42f;
         if (left > 0.03f) {
             wall(m, false, foot, foot + high * in, p * (0.62f + 1.1f * open * 0.4f), p * (0.62f + 0.95f * in * in + 1.1f * open), 2, turn, 0.95f * left);
-            for (int c = 0, k = m.some(6, 4); c < k; c++) { for (int i = 0; i < 13; i++) { float f = i / 12f * in, a = c * TAU / k + f * 9.5f - turn, q = p * (0.72f + 0.85f * f * f + 1.1f * open * (0.4f + 0.6f * f)); X[i] = cos(a) * q; Y[i] = foot + high * f; Z[i] = sin(a) * q; W[i] = p * (0.08f + 0.13f * f); A[i] = smooth((f + 0.03f) * 6) * sin(PI * (0.08f + 0.84f * i / 12f)); } if (c % 2 == 0) tube(m, 13, LOW, HIGH, 0.88f * left); else tube(m, 13, WIND, MIST, 0.50f * left); }
+            for (int c = 0, k = m.some(6, 4); c < k; c++) { int n = m.some(23, 13); for (int i = 0; i < n; i++) { float g = i / (n - 1f), f = g * in, a = c * TAU / k + f * 9.5f - turn, q = p * (0.72f + 0.85f * f * f + 1.1f * open * (0.4f + 0.6f * f)); X[i] = cos(a) * q; Y[i] = foot + high * f; Z[i] = sin(a) * q; W[i] = p * (0.08f + 0.13f * f); A[i] = smooth((f + 0.03f) * 6) * sin(PI * (0.08f + 0.84f * g)); } if (c % 2 == 0) tube(m, n, LOW, HIGH, 0.88f * left); else tube(m, n, WIND, MIST, 0.50f * left); }
             for (int i = 0, k = m.some(9, 5); i < k; i++) { float a = i * TAU / k - turn * 0.5f, q = p * (1.15f + 0.9f * open); puff(m, cos(a) * q, foot + high * in + 0.10f * p, sin(a) * q, p * 0.72f * in, LOW, HIGH, 0.92f * left, i, t); }
             puff(m, 0, foot + high * in + 0.25f * p, 0, p * 1.0f * in, LOW, HIGH, 0.95f * left, 20, t);
             for (int i = 0, k = m.some(16, 7); i < k; i++) { float f = frac(rnd(i, 1) + t * 0.02f), a = i * 2.4f - turn * 1.3f, q = p * (0.85f + 0.7f * f + 1.4f * open); hail(m, cos(a) * q, foot + high * 0.85f * f * in, sin(a) * q, p * 0.085f * (0.7f + 0.6f * rnd(i, 2)) * left, t * 0.5f + i); }

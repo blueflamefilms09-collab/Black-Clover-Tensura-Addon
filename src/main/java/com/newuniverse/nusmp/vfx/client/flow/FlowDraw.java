@@ -157,11 +157,11 @@ public final class FlowDraw {
         }
         int nth = puff ? 9 : nth(TRIOS + id);
         double far = Math.min(a.distanceTo(cam), b.distanceTo(cam)) - 3 * size;
-        boolean inside = id / 3 >= FlowTrios.ELEMENTS && id % 3 == FlowTrios.BURST && Minecraft.getInstance().options.getCameraType().isFirstPerson() && a.distanceToSqr(cam) < size * size;      // the caster's own blast: they see through it
-        begin(AT, ctx, inside || worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
+        boolean inside = id / 3 >= FlowTrios.ELEMENTS && id % 3 == FlowTrios.BURST && Minecraft.getInstance().options.getCameraType().isFirstPerson() && a.distanceToSqr(cam) < 2.25 * size * size;      // the caster's own blast: they see through it
+        begin(AT, ctx, inside ? 0.22f : worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
         float pace = ring ? 1.6f : 1;                                                           // a whole field, opened and closed within a cast
         FlowTrios.draw(MESH, id, t * pace, inst.duration * pace, len, size, kind);
-        put(AT, buf);
+        put(AT, buf, !inside);
     }
 
     /** The ground under a point, at most two blocks down; without any, {@code none} blocks under it. */
@@ -182,7 +182,10 @@ public final class FlowDraw {
         MESH.begin(EYE.x, EYE.y, EYE.z, RIGHT.x, RIGHT.y, RIGHT.z, UP.x, UP.y, UP.z, fade, detail);
     }
 
-    private static void put(Matrix4f at, VfxVertexBuffer buf) {
+    private static void put(Matrix4f at, VfxVertexBuffer buf) { put(at, buf, true); }
+
+    /** {@code hides}: firm faces hide what is behind them; if not, they can be seen through (a solid face has no transparency). */
+    private static void put(Matrix4f at, VfxVertexBuffer buf, boolean hides) {
         for (int i = 0; i < MESH.quads(); i++) {
             for (int k = 0; k < 12; k += 3) {
                 at.transformPosition(V.set(MESH.pos[i * 12 + k], MESH.pos[i * 12 + k + 1], MESH.pos[i * 12 + k + 2]));
@@ -192,7 +195,7 @@ public final class FlowDraw {
             if (near < 0.02f) continue;
             if (near < 1) for (int k = i * 4; k < i * 4 + 4; k++) MESH.col[k] = MESH.col[k] & 0xFFFFFF | (int) ((MESH.col[k] >>> 24) * near) << 24;
             int p = MESH.tex[i];
-            buf.quad(FollowerFxLayer.picture(p), MESH.add[i] ? VfxBlend.ADD : MagicMesh.firm(p) ? VfxBlend.SOLID : VfxBlend.ALPHA, p != MagicMesh.SOFT, QUAD, MESH.uv, i * 8, MESH.col, i * 4);
+            buf.quad(FollowerFxLayer.picture(p), MESH.add[i] ? VfxBlend.ADD : hides && MagicMesh.firm(p) ? VfxBlend.SOLID : VfxBlend.ALPHA, p != MagicMesh.SOFT, QUAD, MESH.uv, i * 8, MESH.col, i * 4);
         }
     }
 }

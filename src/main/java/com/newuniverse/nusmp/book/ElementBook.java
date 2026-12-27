@@ -206,9 +206,10 @@ public class ElementBook extends GrimoireBook {
             Vec3 c = atAim ? aim(p, 24) : p.position();
             double r = radius * size(i, p);
             b.castCircle(p, 1f);
-            b.vfx(p, VfxShape.MAGIC_CIRCLE, c.add(0, 0.05, 0), c.add(0, 1, 0), ticks, (float) r / 1.6f);
             VfxShape own = drawn(b, shape);
             VfxShape five = ElementFlow.of(b.magic.name(), ElementFlow.AREA);
+            int ring = b.colorFor(p);
+            b.vfx(p, VfxShape.MAGIC_CIRCLE, five == null ? ring : ring & 0xFF000000 | (ring >> 2 & 0x3F3F3F), c.add(0, 0.05, 0), c.add(0, 1, 0), ticks, (float) r / 1.6f);      // light is added up: a quarter of the colour is a quiet circle under the drawn area
             boolean stands = five != null || SolidSpells.stands(own);
             float wide = SolidSpells.wide(own, r);
             if (five != null) {
