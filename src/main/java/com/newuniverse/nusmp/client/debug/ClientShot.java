@@ -183,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "picker".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2100 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
+                stage = "paint".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2200 : "picker".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2100 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -469,6 +469,14 @@ public final class ClientShot {
                 stage = 1321;
                 wait = 1;
             }
+            case 2200, 2201, 2202, 2203, 2204, 2205 -> {      // Painting Magic, each spell's own drawing as the game sends it (commit token [shot-paint])
+                int n = stage - 2200;
+                if (n > 0) shot(mc, "paint_" + n);
+                if (n == 0) { mc.options.hideGui = true; mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); }
+                if (n == 5) { mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); stage = 2100; wait = 10; break; }      // then the spell book
+                onServer(mc, p, sp -> paint(sp, n));
+                stage++; wait = new int[]{40, 12, 45, 16, 30}[n];      // how long after its start each one is photographed
+            }
             case 2100 -> {      // the spell book and the spell wheel, through the real slot and packet (commit token [shot-picker])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
@@ -489,6 +497,11 @@ public final class ClientShot {
                 stage = 2104; wait = 20;
             }
             case 2104 -> {
+                onServer(mc, p, sp -> {      // says why a pick was refused
+                    var front = com.newuniverse.nusmp.grimoireone.SpellPick.front(sp, 0);
+                    var book = com.newuniverse.nusmp.grimoireone.SpellPick.bookOf(front);
+                    say("server: front " + (front == null ? "none" : front.getSkill().getRegistryName()) + (book == null ? ", no book" : ", page 1 usable " + ((com.newuniverse.nusmp.book.GrimoireBook) book.getSkill()).usable(book, sp, 1)));
+                });
                 var a = io.github.manasmods.tensura.storage.TensuraStorages.getAbilityFrom(p);
                 say("slot 1 shows page " + a.getAbilitySlot(a.getActivePreset(), 0).getMode() + " after the pick of page 1");
                 stage = 99; wait = 10;
@@ -1479,7 +1492,7 @@ public final class ClientShot {
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
                 && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder") && !mc.screen.getClass().getPackageName().endsWith(".client.ofa") && !(mc.screen instanceof com.newuniverse.nusmp.client.gacha.menu.GachaMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.nameless.hall.HallScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.wizard.TowerChoiceScreen)
-                && !LookShot.keeps(mc.screen) && !DragonBallShots.keepScreen) mc.setScreen(null);
+                && !mc.screen.getClass().getPackageName().endsWith(".client.grimoire") && !LookShot.keeps(mc.screen) && !DragonBallShots.keepScreen) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {
@@ -1644,6 +1657,23 @@ public final class ClientShot {
 
     static void towerCmd(Minecraft mc, net.minecraft.world.entity.player.Player p, String... commands) {
         onServer(mc, p, sp -> { for (String c : commands) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), c); });
+    }
+
+    /** Scene [shot-paint]: step 0 sets the stage, 1..4 send one spell's effect; the picture of step n is taken when step n+1 starts. */
+    private static void paint(net.minecraft.server.level.ServerPlayer sp, int n) {
+        var level = sp.serverLevel(); var at = sp.position(); var to = at.add(0, 0, 6); var eye = sp.getEyePosition();
+        var cmd = sp.createCommandSourceStack().withPermission(2).withSuppressedOutput();
+        switch (n) {
+            case 0 -> { for (String c : new String[]{"gamemode creative @s", "time set noon", "weather clear", "tp @s ~ ~ ~ 0 18", "summon armor_stand ~ ~ ~6", "summon armor_stand ~3.5 ~ ~5"}) sp.server.getCommands().performPrefixedCommand(cmd, c); }
+            case 1 -> com.newuniverse.nusmp.vfx.VfxSpawn.look(level, com.newuniverse.nusmp.vfx.SpellLooks.BRUSH, com.newuniverse.nusmp.vfx.SpellLooks.CAST, com.newuniverse.nusmp.vfx.VfxShape.PAINT_TRAIL, null, eye, to.add(0, 1, 0), 0x3A7BFF, 40, 0.7f);
+            case 2 -> {
+                com.newuniverse.nusmp.vfx.VfxSpawn.look(level, com.newuniverse.nusmp.vfx.SpellLooks.SPRING, com.newuniverse.nusmp.vfx.SpellLooks.ZONE, com.newuniverse.nusmp.vfx.VfxShape.PAINT_SPLAT, null, to, to.add(0, 1, 0), 0x6A4AFF, 100, 3f);
+                com.newuniverse.nusmp.vfx.VfxSpawn.look(level, com.newuniverse.nusmp.vfx.SpellLooks.BRUSH, com.newuniverse.nusmp.vfx.SpellLooks.ZONE, com.newuniverse.nusmp.vfx.VfxShape.PAINT_SPLAT, null, at.add(-3.5, 0, 5), at.add(-3.5, 1, 5), 0xFF5A3A, 100, 1.6f);
+            }
+            case 3 -> com.newuniverse.nusmp.vfx.VfxSpawn.look(level, com.newuniverse.nusmp.vfx.SpellLooks.CAMO, com.newuniverse.nusmp.vfx.SpellLooks.BURST, com.newuniverse.nusmp.vfx.VfxShape.PAINT_CAMO, sp, at, at, 0xE8F4FF, 300, 1f);
+            case 4 -> com.newuniverse.nusmp.vfx.VfxSpawn.look(level, com.newuniverse.nusmp.vfx.SpellLooks.HEAT_ICE, com.newuniverse.nusmp.vfx.SpellLooks.CAST, com.newuniverse.nusmp.vfx.VfxShape.PAINTING_FX2, null, eye, to.add(0, 1, 0), 0x8AE6FF, 60, 1f);
+            default -> { }
+        }
     }
 
     static void onServer(Minecraft mc, net.minecraft.world.entity.player.Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {

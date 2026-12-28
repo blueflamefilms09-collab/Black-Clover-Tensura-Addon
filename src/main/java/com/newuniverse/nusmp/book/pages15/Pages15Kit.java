@@ -127,6 +127,14 @@ public final class Pages15Kit {
         return ElementBook.bind(t.hit * 0.5f, Math.min(range, 24.0), freeze, shape, rider);
     }
 
+    /** The same cast, its painting effect tagged with the spell's own drawing ({@code SpellLooks}). */
+    public static BookPage.Cast looked(int look, int part, BookPage.Cast c) {
+        return (b, i, p, mode) -> {
+            com.newuniverse.nusmp.vfx.SpellLooks.casting = com.newuniverse.nusmp.vfx.SpellLooks.tag(look, part, 0);
+            try { return c.cast(b, i, p, mode); } finally { com.newuniverse.nusmp.vfx.SpellLooks.casting = 0; }
+        };
+    }
+
     /** Self power-up: your melee hits deal +{@code bonus} (at most half a hit of the tier) for {@code ticks} (at most 400). */
     @SafeVarargs
     public static BookPage.Cast empower(Tier t, int ticks, boolean thorns, VfxShape shape, Supplier<MobEffectInstance>... effects) {

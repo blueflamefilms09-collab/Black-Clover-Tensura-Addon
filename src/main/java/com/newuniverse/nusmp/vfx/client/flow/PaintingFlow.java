@@ -11,12 +11,13 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 final class PaintingFlow implements FlowTrio {
     private static final int[] LOW = {0xFF8E1418, 0xFFB86A00, 0xFF12368E, 0xFF0E6A40, 0xFF5A1C86, 0xFFA8A49A}, HIGH = {0xFFFF5248, 0xFFFFD63C, 0xFF4C92FF, 0xFF4CD67C, 0xFFB868F4, 0xFFFFFFFF};
     private static final int WHITE = 0xFFFFFFFF, WOODD = 0xFF5A2C12, WOOD = 0xFFC98A4C, GOLDD = 0xFF8A5A14, GOLD = 0xFFFFDC7A, COLORS = 5;
-    private static final float[] A = new float[40], B = new float[40], C = new float[40];
+    static final float[] A = new float[40], B = new float[40], C = new float[40];
     private static void hue(int i) { i = Math.floorMod(i, COLORS); dye(LOW[i], HIGH[i], WHITE); }
 
     /** One stroke of the brush through the first n points of X, Y, Z with the half widths W: thick, with the marks of the hair along it and torn ends. A, B, C say which way it lies across. */
-    private static void stroke(MagicMesh m, int n, int color, int salt) {
-        int low = LOW[Math.floorMod(color, COLORS)], high = HIGH[Math.floorMod(color, COLORS)], w = m.some(100, 0) < 45 ? 3 : 7;
+    private static void stroke(MagicMesh m, int n, int color, int salt) { stroke(m, n, LOW[Math.floorMod(color, COLORS)], HIGH[Math.floorMod(color, COLORS)], salt); }
+    static void stroke(MagicMesh m, int n, int low, int high, int salt) {
+        int w = m.some(100, 0) < 45 ? 3 : 7;
         for (int i = 0; i < n; i++) {
             int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float dx = X[b] - X[a], dy = Y[b] - Y[a], dz = Z[b] - Z[a], k = Math.max(1e-5f, len(A[i], B[i], C[i])), ax = A[i] / k, ay = B[i] / k, az = C[i] / k, nx = dy * az - dz * ay, ny = dz * ax - dx * az, nz = dx * ay - dy * ax, l = Math.max(1e-5f, len(nx, ny, nz)), dl = Math.max(1e-5f, len(dx, dy, dz)); if (ny < 0) l = -l; nx /= l; ny /= l; nz /= l;
             for (int j = 0; j < w; j++) { float e = j * 2f / (w - 1) - 1, hill = j % 2 == 1 ? 1 : 0, up = W[i] * (0.20f * (1 - e * e) + 0.085f * hill), torn = (i == 0 || i == n - 1) ? (rnd(j, salt + i) - 0.35f) * W[i] * 1.3f * (i == 0 ? -1 : 1) : 0; int c = blend(shade(low, high, nx + ax * e * 0.7f, ny + ay * e * 0.7f, nz + az * e * 0.7f), hill > 0 ? WHITE : low, hill > 0 ? 0.22f + 0.2f * rnd(j, salt) : 0.28f); m.node(X[i] + ax * e * W[i] + nx * up + dx / dl * torn, Y[i] + ay * e * W[i] + ny * up + dy / dl * torn, Z[i] + az * e * W[i] + nz * up + dz / dl * torn, 0.4f, 0.4f, c | 0xFF000000); }
@@ -24,7 +25,7 @@ final class PaintingFlow implements FlowTrio {
         m.net(MOON, false, w);
     }
     /** The brush: from the tip of its hair along d, {@code l} long; the hair full of paint. */
-    private static void brush(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float l, int color) {
+    static void brush(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float l, int color) {
         if (l < 0.05f) return; float k = 1 / Math.max(1e-4f, len(dx, dy, dz)); dx *= k * l; dy *= k * l; dz *= k * l; int c = Math.floorMod(color, COLORS);
         point3(m, x + dx * 0.30f, y + dy * 0.30f, z + dz * 0.30f, -dx * 0.32f, -dy * 0.32f, -dz * 0.32f, 0.105f * l, 0.062f * l, 0.38f, 1, m.some(8, 5), 0, LOW[c], HIGH[c], 1);
         for (int i = 0; i < 4; i++) { float f = i == 0 ? 0.27f : i == 1 ? 0.30f : i == 2 ? 0.40f : 0.43f; X[i] = x + dx * f; Y[i] = y + dy * f; Z[i] = z + dz * f; W[i] = l * (i == 0 || i == 3 ? 0.060f : 0.068f); } dye(GOLDD, GOLD, WHITE); rope(m, 4, 7, 1);

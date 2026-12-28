@@ -739,3 +739,19 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - Fix right click and shift right click on the Black Clover weapons (Asta's, Yami's katana, all).
 - Asta starts with the first sword of the anime (Demon-Slayer); the others come from dungeons or the coming quest system.
 - ASKED (question, nothing to build yet): how to change the grimoire's holster. There is no option today.
+
+## Every spell its own look: Painter, batch 1 (2026-12-28)
+
+Owner: every spell gets the upgraded VFX style and a shape that matches the spell; use the wiki description where one exists
+(Painting Magic and its spell pages, English Black Clover fandom wiki).
+
+- NEW: a spell can tag its effect (`vfx/SpellLooks`, in the effect's seed, no new packet) and is then drawn by its own code
+  (`vfx/client/flow/PaintSpells`). Screenshot scene `[shot-paint]`. Test `SpellLooksTest`.
+- REPLACED (look only; `visual.flowingMagic` off shows the old one): Brushstroke (brush, one thick stroke, puddle), Spring of
+  Restriction (thrown line, a spring of paint whose coils climb the body and set), Camouflage (scenery-coloured strokes paint you
+  away in two seconds), Invasion of Heat-Infused Ice (painted circle pours ice with a hot core, crystals close over the target, steam).
+- KEPT: damage, cooldowns, gameplay.
+- Cost: at most about 1,400 faces for one effect; same number of packets as before.
+- Admin: `/skilltest grant <player> book_painting`.
+- Not done: the other Painting spells (Living Illustration's effect stays, owner), the painted figures' weapons and armour, every
+  other magic, signature spells.

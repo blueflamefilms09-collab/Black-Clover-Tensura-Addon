@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.book;
 
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.blackclover.MagicType;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -68,10 +69,10 @@ public final class PaintingBook {
         VfxSpawn.send(p.serverLevel(), VfxShape.PAINT_STROKE, from, to, color, ticks, width);
     }
 
-    /** A sticky ink splash at 'at': slows what walks in it; once dry (after half its time) it roots them. */
-    static void stickyInk(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode, Vec3 at, float r, int ticks, int color, boolean root) {
+    /** A sticky ink splash at 'at': slows what walks in it; once dry (after half its time) it roots them. {@code look}: the spell whose drawing the splash is ({@link SpellLooks}). */
+    private static void stickyInk(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode, Vec3 at, float r, int ticks, int color, boolean root, int look) {
         ServerLevel level = p.serverLevel();
-        VfxSpawn.send(level, VfxShape.PAINT_SPLAT, at, at.add(0, 1, 0), color, ticks, r);
+        VfxSpawn.look(level, look, SpellLooks.ZONE, VfxShape.PAINT_SPLAT, null, at, at.add(0, 1, 0), color, ticks, r);
         level.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.SLIME_BLOCK_PLACE, SoundSource.PLAYERS, 1.2f, 0.8f);
         SpellRuntime.zone(level, ticks, 5, age -> {
             boolean dry = age * 5 >= ticks / 2;
@@ -100,10 +101,10 @@ public final class PaintingBook {
                     PaintStudio.applyPaint(p, t, paint, pw);
                 },
                 (bolt, at) -> {
-                    VfxSpawn.send(p.serverLevel(), VfxShape.PAINT_TRAIL, eye, at, paint.color, 16, 0.7f);
+                    VfxSpawn.look(p.serverLevel(), SpellLooks.BRUSH, SpellLooks.CAST, VfxShape.PAINT_TRAIL, null, eye, at, paint.color, 16, 0.7f);
                     Vec3 ground = p.level().clip(new net.minecraft.world.level.ClipContext(at, at.add(0, -4, 0),
                             net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation();
-                    stickyInk(b, i, p, mode, ground, 1.6f, 60, paint.color, false);
+                    stickyInk(b, i, p, mode, ground, 1.6f, 60, paint.color, false, SpellLooks.BRUSH);
                 });
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 1.2f, 1.3f);
         return true;
@@ -115,9 +116,9 @@ public final class PaintingBook {
         LivingEntity t = GrimoireBook.target(p, 24);
         Vec3 at = t != null ? t.position() : GrimoireBook.aim(p, 24);
         b.castCircle(p, 1.1f);
-        stroke(p, p.getEyePosition(), at.add(0, 0.2, 0), INK, 16, 0.5f);
+        VfxSpawn.look(p.serverLevel(), SpellLooks.SPRING, SpellLooks.CAST, VfxShape.PAINT_STROKE, null, p.getEyePosition(), at.add(0, 0.2, 0), 0x6A4AFF, 16, 0.5f);
         int ticks = BalanceLaw.controlTicks(t != null ? t : p, 100);
-        SpellRuntime.later(p.serverLevel(), 6, () -> stickyInk(b, i, p, mode, at, 3f * PaintStudio.size(i, p), ticks, 0xFF6A4AFF, true));
+        SpellRuntime.later(p.serverLevel(), 6, () -> stickyInk(b, i, p, mode, at, 3f * PaintStudio.size(i, p), ticks, 0xFF6A4AFF, true, SpellLooks.SPRING));
         return true;
     }
 
@@ -125,8 +126,8 @@ public final class PaintingBook {
     static boolean camouflage(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
         p.getPersistentData().putLong("nusmp_camo_until", p.level().getGameTime() + 300);
-        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.PAINT_CAMO, p, p.position(), 0xFFE8F4FF, 300, 1f);
-        VfxSpawn.send(p.serverLevel(), VfxShape.PAINT_SPLAT, p.position(), p.position().add(0, 1, 0), INK, 30, 1.2f);
+        VfxSpawn.look(p.serverLevel(), SpellLooks.CAMO, SpellLooks.BURST, VfxShape.PAINT_CAMO, p, p.position(), p.position(), 0xFFE8F4FF, 300, 1f);
+        VfxSpawn.look(p.serverLevel(), SpellLooks.CAMO, SpellLooks.HIDE, VfxShape.PAINT_SPLAT, null, p.position(), p.position().add(0, 1, 0), INK, 30, 1.2f);
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 1f, 0.7f);
         p.displayClientMessage(Component.literal("You paint yourself into the scenery.").withStyle(ChatFormatting.AQUA), true);
         return true;

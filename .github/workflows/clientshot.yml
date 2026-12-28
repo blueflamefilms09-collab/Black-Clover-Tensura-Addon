@@ -110,6 +110,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatarbase]"* ]]; then export CLIENTSHOT_SCENE=avatarbase; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-neworder]"* ]]; then export CLIENTSHOT_SCENE=neworder; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-ofa]"* ]]; then export CLIENTSHOT_SCENE=ofa; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-paint]"* ]]; then export CLIENTSHOT_SCENE=paint; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-held]"* ]]; then export CLIENTSHOT_SCENE=held; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-tower]"* ]]; then export CLIENTSHOT_SCENE=tower; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat]"* ]]; then export CLIENTSHOT_SCENE=blackcat; fi

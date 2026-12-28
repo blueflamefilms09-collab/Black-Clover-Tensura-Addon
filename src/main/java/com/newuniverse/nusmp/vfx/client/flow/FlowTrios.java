@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.flow;
 
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 
@@ -32,6 +33,9 @@ public final class FlowTrios {
     /** From here on (Memory ...) a worn impact is drawn at the size of a body. */
     static final int LATER = MEMORY * 3;
     static final int COUNT = ALL.length * 3;
+    /** Drawings of single spells, one for each of {@link SpellLooks} in its order; their ids follow the whole magics'. */
+    private static final PaintSpells[] ART = {new PaintSpells(SpellLooks.BRUSH), new PaintSpells(SpellLooks.SPRING), new PaintSpells(SpellLooks.CAMO), new PaintSpells(SpellLooks.HEAT_ICE)};
+    static final int SPELLS = ALL.length;
 
     private static final int ROSE = 0xFF9AD0, DUNE = 0xE0C080;                                // Transmutation's Flowering and Quagmire
     /** The grimoire's colour and those of the bosses with the same magic. Gold chains, pink chains and white bolts of other skills keep their look. */
@@ -194,6 +198,11 @@ public final class FlowTrios {
 
     static void draw(MagicMesh m, int id, float t, float dur, float len, float size, int kind) {
         int g = id / 3, part = id % 3;
+        if (g >= SPELLS) {                                                                       // a spell's own drawing: {@code kind} is its colour
+            PaintSpells s = ART[g - SPELLS]; s.tint = kind; FlowSoft.floor = part == ZONE ? 0 : FlowSoft.AIR;
+            if (part == CAST) s.cast(m, t, dur, len, size, 0); else if (part == ZONE) s.zone(m, t, dur, size); else s.burst(m, t, dur, size);
+            return;
+        }
         FlowTrio f = g != TRANSMUTATION || kind == TransmutationFlow.METAL ? ALL[g] : kind == TransmutationFlow.FLOWERS ? FLOWERS : SAND;
         FlowSoft.floor = part == ZONE ? 0 : stood(id) && kind != WORN ? -0.95f * size : FlowSoft.AIR;
         if (kind >= OTHER) { f.other(m, t, dur, len, size, kind - OTHER); return; }
