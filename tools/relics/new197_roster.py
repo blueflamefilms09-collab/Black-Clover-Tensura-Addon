@@ -152,7 +152,7 @@ ROSTER = [
     # ================================================================ GOD (12)
     dict(id="staff_of_the_magi", name="Staff of the Magi", grade="GOD", cls="staff", speed=1.4, look=STAFF, pal=(0x5A3A8A, 0xE8D080, 0xB88AFF), theme="cursed_archive", src="Dungeons and Dragons",
          rule=R("ALWAYS", 0.2), attrs=[("tensura:max_magicule", 0.25, "ADD_MULTIPLIED_TOTAL"), ("minecraft:generic.luck", 2.0, "ADD_VALUE")], resists=[("minecraft:magic", 0.5)], skills=["tensura:magic_resistance"],
-         lore="The master staff of a great mage: a twisted violet shaft bound in gold, topped with a floating crystal. Magic bends to it and, struck at it, turns back.",
+         lore="The master staff of a great mage: shaped like Aladdin's: slim wood, a rope twist under two small wings and a round head. Magic bends to it and, struck at it, turns back.",
          acts=[A("retributive_strike", "Retributive Strike", lambda D: f"Wave71Acts.nova(10.0, {D(0.7)}, {MG}, \"minecraft:weakness\", 8, 2, 1.4, VfxShape.MAGIC_CIRCLE_EXPLOSION)", 40, 6,
                  "The staff's power breaks outward: every foe within 10 blocks takes magic damage and is weakened."),
                A("spell_turning", "Spell Turning", lambda D: f"Wave71Acts.ward({D(0.7)}, 12, \"minecraft:resistance\", 12, 2, 6.0, 1.0)", 100, 8,

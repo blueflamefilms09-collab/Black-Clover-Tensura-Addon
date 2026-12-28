@@ -352,6 +352,7 @@ public final class VfxManager {
     private void spawnUnguarded(VfxPayload p) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
+        if (SolidSpells.flowing() && com.newuniverse.nusmp.vfx.SpellLooks.look(p.seed()) >= 0 && com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed()) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) return;
         if (p.shapeType() == VfxShape.FOLLOWER_FX && com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.asClassic(p)) {      // setting off, or Minimal particles: the shapes these moves had before
             for (VfxPayload old : com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.classic(p)) spawnUnguarded(old);
             return;

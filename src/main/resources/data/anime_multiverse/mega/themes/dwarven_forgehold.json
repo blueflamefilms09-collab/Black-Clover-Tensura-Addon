@@ -34,5 +34,27 @@
   "ambient": "minecraft:small_flame",
   "light": 1,
   "sound": {"id": "minecraft:block.blastfurnace.fire_crackle", "volume": 0.4, "pitch": 0.9, "every": 5},
-  "danger": 0.9
+  "danger": 0.9,
+  "dress": {
+    "families": {"wood": "minecraft:spruce_planks"},
+    "cloth": "orange",
+    "glass": "orange",
+    "lamp": "minecraft:shroomlight",
+    "vein": ["minecraft:waxed_exposed_copper", 0.24],
+    "ground": ["minecraft:waxed_cut_copper", 0.18],
+    "heap": ["minecraft:smooth_stone", "minecraft:waxed_copper_block", 0.18],
+    "hang": ["minecraft:chain", "minecraft:lantern", 7, 0.06],
+    "mist": "#54381C",
+    "crest": {"body": "minecraft:waxed_copper_block", "glow": "minecraft:shroomlight", "rows": [
+      "..#########..",
+      ".###########.",
+      ".####ooo####.",
+      ".###########.",
+      "..#########..",
+      "......#......",
+      "......#......",
+      "......#......",
+      ".....###....."
+    ]}
+  }
 }

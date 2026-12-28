@@ -31,6 +31,8 @@ LORE = {**LORE, **maces2.LORE, **poles2.LORE, **poles3.LORE, **poles4.LORE, **sh
 HANG = {"rems_morning_star", "efreetis_kusarigama"}                                              # the chain hangs by gravity (client/motion/HangMath.java)
 import bows                                                            # twelve bows with a shape each (owner's yes, 2026-12-28)
 RS.update(bows.R)
+import staffs                                                          # thirteen staffs, Aladdin's among them (owner's yes, 2026-12-28)
+RS.update(staffs.R)
 RS.pop("valkyrie_drill_lance", None)                                     # keeps its original look: the owner's word
 #            made in Blender (tools/blender/relic_redo.py) or repaired (clover_fix.py) and put in by port_blender.py
 BLENDER = {"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "zogratis_hourglass", "elsdocia", "elsdocia_legacy"}

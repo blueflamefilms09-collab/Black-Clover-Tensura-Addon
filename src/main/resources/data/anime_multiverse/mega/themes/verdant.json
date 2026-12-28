@@ -26,5 +26,29 @@
   "ambient": "minecraft:spore_blossom_air",
   "light": 0,
   "sound": {"id": "minecraft:ambient.warped_forest.mood", "volume": 0.5, "pitch": 1, "every": 6},
-  "danger": 0.95
+  "danger": 0.95,
+  "dress": {
+    "families": {},
+    "cloth": "green",
+    "glass": "green",
+    "lamp": "minecraft:verdant_froglight",
+    "vein": ["minecraft:moss_block", 0.46],
+    "ground": ["minecraft:moss_block", 0.42],
+    "heap": ["minecraft:oak_log", "minecraft:flowering_azalea_leaves", 0.36],
+    "hang": ["minecraft:oak_leaves", "minecraft:oak_leaves", 8, 0.11],
+    "mist": "#3C5A24",
+    "crest": {"body": "minecraft:lime_concrete", "glow": "minecraft:verdant_froglight", "rows": [
+      "..........##.",
+      "......#####..",
+      "....#####o#..",
+      "...####oo##..",
+      "..####o####..",
+      "..###o#####..",
+      ".####o####...",
+      ".##.o####....",
+      "..#o.##......",
+      ".#...........",
+      "#............"
+    ]}
+  }
 }

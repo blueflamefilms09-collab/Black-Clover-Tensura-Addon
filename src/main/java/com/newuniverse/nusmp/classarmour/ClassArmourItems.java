@@ -25,7 +25,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** The 72 pieces of the eighteen class armours, for players and avatars alike. Drawn like the follower armour (client/gachaarmour); models from docs/previews/avatar_looks/styles/bake_armours.py. */
+/** The pieces of the class armours and of the avatar outfits, for players and avatars alike. Drawn like the follower armour (client/gachaarmour); models from docs/previews/avatar_looks/styles/bake_armours.py and tools/armour/build_outfits.py. */
 public final class ClassArmourItems {
     private ClassArmourItems() {}
 

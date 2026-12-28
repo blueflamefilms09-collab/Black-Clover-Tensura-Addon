@@ -269,3 +269,11 @@ NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/T
 - REPLACED: the flat solid-colour light of all eleven friends' effects; Shia's pyramid beast head (now a blocky head). KEPT: the solid weapons, rocks, golem parts, talismans, gears, music notes, paws. NEW: nothing gameplay. No new admin commands or rules (look only).
 - CHANGELOG text for main: "Allen's friends' skills have new magic: flowing, textured effects at the same level as the gacha followers."
 - Seen in the real client (commits 3373371aa and 559fb21bd, two moves per friend). Fixed there: Siren Chorus burning out white, Rail Cannon stretched rails. Still open: the Rail Cannon beam looked thin in the two moments captured (its peak was not caught). HEAD 559fb21bd: build, smoke and screenshots green.
+
+
+## Friend cast sounds (2026-12-28, owner: "Make friend sounds")
+- 134 own cast sounds `sounds/party/<hero>_<move>.ogg`, made by `python3 -B tools/party/sounds.py` with the followers' sound tools from their CC0 recordings (docs/owner/art/follower_rework/v3/sounds/LICENCES.md) plus calculated layers. No ElevenLabs, no anime or game audio. 3.0 MB.
+- SERVER `partySounds=false` = the old vanilla sounds; `summonSounds=false` = silent, as before. REPLACED: the vanilla cast sounds. Not included: summoned creatures' voices.
+- Cost: one sound packet per cast to those in earshot, as before. Admin: the setting; `/playsound anime_multiverse:party.<hero>_<move>` plays one.
+- CHANGELOG text for main: "Allen's friends' casts have their own sounds."
+- Not heard in a game.

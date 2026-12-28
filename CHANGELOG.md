@@ -1,5 +1,35 @@
 # Changelog
 
+## 7.80.0: thirty outfit armours, a face for every dungeon theme, five painter spells
+
+### Armour
+- **NEW:** the 30 outfits of the avatar creator as real armour, the same models, each with a recipe, engravings, an advancement and a set bonus (small with 2 pieces, full with 4). The 18 class outfits share the bonus of their class armour, so pieces of both count together. Twelve bonuses are new: first strike (Kimono), guard from the front (Knight), experience from kills (Noble), cheaper skills (Mage), critical hits (Rogue), every third hit (Fighter), magic guard (Rune), poison (Swarm), fire (Ember), lightning (Storm), night magic (Star), weakening (Hex).
+- Admins: `/classarmour give <player> <set|all>`; SERVER `class-armour-server.toml` turns the bonuses off or scales them.
+
+### Dungeon
+- **NEW:** all 27 themes are known at first sight: their own stone, cloth, glass and lamp colours, growth on walls and floor, heaps, things hanging from the roof, a big sign on the walls and coloured mist. Rooms that are already built stay as they are.
+- SERVER `clearThemes = false` builds new rooms as before; CLIENT `dungeonThemeMist = false` clears the air. Admins: `/multiverse mega look <theme>` builds one hall of a theme round you.
+
+### Grimoires
+- **REPLACED (looks):** Painting Magic's Strong Arm, Deux Tempetes, God's Game, Master of Valhalla and Elemental Quintet have blocky figures and painted storms. `visual.flowingMagic` off shows the old ones.
+
+## 7.79.0: 60 follower attacks, 13 staffs
+
+### Gacha followers
+- **REPLACED (look and sound only):** 60 attacks of the Sovereign of Hollow Stars (18), the World-Tree Guardian (21) and the Eclipse Queen (21) have models, effects and sounds of their own instead of borrowed ones. CLIENT `followers.newEffects = false` and SERVER `followerSounds = false` bring the earlier ones back.
+- **CHANGED:** Undertow of Roots, The Hour Before Sunrise, Fang Storm and Storm and Blizzard are drawn better.
+
+### Relics
+- **REPLACED:** 13 staffs have a shape of their own; the Staff of the Magi follows Aladdin's staff. The original looks stay in the Classic Looks add-on.
+
+### Dragon Ball (already in 7.78.0)
+- **NEW:** Super Shenron understands a wish for a Saiyan branch in any wording. `branchWish = false` turns it off.
+
+## 7.78.0: Allen's friends' casts have their own sounds
+
+### Party skills
+- **REPLACED:** all 134 moves of the eleven friends have their own cast sound, mixed by us from free (CC0) recordings and calculated layers, in place of the vanilla sounds. SERVER `partySounds = false` brings the old ones back.
+
 ## 7.77.0: grimoires, twelve bows, six home bases, Black Cat sounds
 
 ### Grimoires

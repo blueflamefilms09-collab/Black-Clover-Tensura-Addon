@@ -56,6 +56,7 @@ public final class ClientShot {
 
     private static long started;
     private static int ticks, stage, wait, joinedTicks;
+    private static int themeShot;
     private static boolean created;
     private static int undeadI, fxI;
     private static int holdI;
@@ -183,7 +184,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "paint".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2200 : "picker".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2100 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "entrance".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2050 : "monsters".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2030 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatroar".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatsounds".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS || SHIELDS || BOWS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
+                stage = "themes".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2300 : "paint".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2200 : "picker".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2100 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "entrance".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2050 : "monsters".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2030 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatroar".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatsounds".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS || SHIELDS || BOWS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -321,7 +322,7 @@ public final class ClientShot {
                 keepClear(mc);
                 mc.options.hideGui = true;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
-                relicIds = XBOWS || DJINN_ARMS || SHIELDS || BOWS ? List.of() : remadeItems(mc);
+                relicIds = XBOWS || DJINN_ARMS || SHIELDS || BOWS || STAFFS ? List.of() : remadeItems(mc);
                 for (var it : net.minecraft.core.registries.BuiltInRegistries.ITEM) {                 // an item with a builtin/entity model and nobody to draw it is invisible in the hand
                     var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it);
                     if (id.getNamespace().equals("anime_multiverse") && mc.getItemRenderer().getItemModelShaper().getItemModel(it).isCustomRenderer()
@@ -364,7 +365,7 @@ public final class ClientShot {
             }
             case 604 -> { shot(mc, String.format(java.util.Locale.ROOT, XBOWS ? "relics_xbow_held%02d" : DJINN_ARMS ? "djinn_arms_held%02d" : "relics_held%02d", ++relicPage)); stage = 603; wait = 2; }
             case 605 -> {
-                if (relicPage >= RELIC_USED.length) { if (XBOWS || DJINN_ARMS || SHIELDS || BOWS) System.exit(0); stage = 611; wait = 10; break; }
+                if (relicPage >= RELIC_USED.length) { if (XBOWS || DJINN_ARMS || SHIELDS || BOWS || STAFFS) System.exit(0); stage = 611; wait = 10; break; }
                 mc.options.keyUse.setDown(false);
                 p.stopUsingItem();
                 if (SHIELDS) p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", RELIC_USED[relicPage]))));      // client only, so no owner rule takes it away
@@ -382,7 +383,7 @@ public final class ClientShot {
                 long at = mc.level.getGameTime() % 264;                                         // its first picture is taken while the glass turns over (240 ticks of sand, 24 to turn)
                 if (sand && (at < 249 || at > 253)) { wait = 1; break; }
                 mc.getToasts().clear(); mc.gui.getChat().clearMessages(false);
-                shot(mc, usedName() + "_1"); if (DJINN_ARMS) { relicPage++; stage = 605; wait = 2; break; } boolean use = !sand && (XBOWS || BOWS || relicPage >= LEAPS) && (!XBOWS || !RELIC_USED[relicPage].endsWith(LOADED)); mc.options.keyUse.setDown(use); if (SHIELDS) { mc.options.keyUse.setDown(true); p.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND); } else if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 607; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
+                shot(mc, usedName() + "_1"); if (DJINN_ARMS) { relicPage++; stage = 605; wait = 2; break; } boolean use = !STAFFS && !sand && (XBOWS || BOWS || relicPage >= LEAPS) && (!XBOWS || !RELIC_USED[relicPage].endsWith(LOADED)); mc.options.keyUse.setDown(use); if (SHIELDS) { mc.options.keyUse.setDown(true); p.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND); } else if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 607; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
             case 607 -> { shot(mc, usedName() + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 608; wait = 6; if (hangs()) { mc.options.fov().set(60); swings = 0; stage = 690; wait = 20; } }
             case 608 -> {
                 shot(mc, usedName() + "_3");
@@ -469,13 +470,14 @@ public final class ClientShot {
                 stage = 1321;
                 wait = 1;
             }
-            case 2200, 2201, 2202, 2203, 2204, 2205 -> {      // Painting Magic, each spell's own drawing as the game sends it (commit token [shot-paint])
+            case 2200, 2201, 2202, 2203, 2204, 2205, 2206, 2207, 2208, 2209, 2210, 2211, 2212, 2213 -> {      // Painting Magic, each spell's own drawing as the game sends it (commit token [shot-paint])
                 int n = stage - 2200;
                 if (n > 0) shot(mc, "paint_" + n);
                 if (n == 0) { mc.options.hideGui = true; mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); }
-                if (n == 5) { mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); stage = 2100; wait = 10; break; }      // then the spell book
+                if (n == 11) mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);      // the caster's own view of the two that stay with him
+                if (n == 13) { stage = 2100; wait = 10; break; }      // then the spell book
                 onServer(mc, p, sp -> paint(sp, n));
-                stage++; wait = new int[]{40, 12, 45, 16, 30}[n];      // how long after its start each one is photographed
+                stage++; wait = new int[]{40, 12, 45, 16, 30, 14, 40, 34, 20, 13, 24, 34, 34}[n];      // how long after its start each one is photographed
             }
             case 2100 -> {      // the spell book and the spell wheel, through the real slot and packet (commit token [shot-picker])
                 onServer(mc, p, sp -> {
@@ -485,7 +487,11 @@ public final class ClientShot {
                     a.setAbilitySlot(a.getActivePreset(), 0, com.newuniverse.nusmp.skill.NUSkills.BOOK_FIRE.get(), 0);
                     a.markDirty();
                     io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getSkill(com.newuniverse.nusmp.skill.NUSkills.BOOK_FIRE.get().getRegistryName())
-                            .ifPresent(i -> { com.newuniverse.nusmp.book.GrimoireBook.unlock(i, 1); i.markDirty(); });   // else the pick of page 1 is refused: the page is sealed
+                            .ifPresent(i -> {      // open one more page this grimoire shows, or the pick is refused
+                                var book = (com.newuniverse.nusmp.book.GrimoireBook) i.getSkill();
+                                for (int m = 1; m < book.familyCount(); m++) if (!com.newuniverse.nusmp.charset.CharacterSets.hidden(i, m)) { com.newuniverse.nusmp.book.GrimoireBook.unlock(i, m); pickPage = m; break; }
+                                i.markDirty();
+                            });
                 });
                 stage = 2101; wait = 60;
             }
@@ -493,17 +499,17 @@ public final class ClientShot {
             case 2102 -> { say("screen at the shot: " + mc.screen); shot(mc, "picker_1_book"); mc.setScreen(null); com.newuniverse.nusmp.client.grimoire.SpellPickerClient.openForShot(true); stage = 2103; wait = 25; }
             case 2103 -> {
                 shot(mc, "picker_2_wheel"); mc.setScreen(null);
-                net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.newuniverse.nusmp.grimoireone.SpellPick.Pick(0, 1));
+                net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.newuniverse.nusmp.grimoireone.SpellPick.Pick(0, pickPage));
                 stage = 2104; wait = 20;
             }
             case 2104 -> {
                 onServer(mc, p, sp -> {      // says why a pick was refused
                     var front = com.newuniverse.nusmp.grimoireone.SpellPick.front(sp, 0);
                     var book = com.newuniverse.nusmp.grimoireone.SpellPick.bookOf(front);
-                    say("server: front " + (front == null ? "none" : front.getSkill().getRegistryName()) + (book == null ? ", no book" : ", page 1 usable " + ((com.newuniverse.nusmp.book.GrimoireBook) book.getSkill()).usable(book, sp, 1)));
+                    say("server: front " + (front == null ? "none" : front.getSkill().getRegistryName()) + (book == null ? ", no book" : ", page " + pickPage + " usable " + ((com.newuniverse.nusmp.book.GrimoireBook) book.getSkill()).usable(book, sp, pickPage)));
                 });
                 var a = io.github.manasmods.tensura.storage.TensuraStorages.getAbilityFrom(p);
-                say("slot 1 shows page " + a.getAbilitySlot(a.getActivePreset(), 0).getMode() + " after the pick of page 1");
+                say("slot 1 shows page " + a.getAbilitySlot(a.getActivePreset(), 0).getMode() + " after the pick of page " + pickPage);
                 stage = 99; wait = 10;
             }
             case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
@@ -649,6 +655,19 @@ public final class ClientShot {
             case 2010 -> { towerCmd(mc, p, "multiverse mega lockdown goal hunt"); stage = 2011; wait = 60; }
             case 2011 -> { shot(mc, "goal_06_hunt"); goalLook(mc, p); stage = 2012; wait = 30; }
             case 2012 -> { shot(mc, "goal_07_hunt_side"); stage = 99; wait = 20; }
+            case 2300 -> {      // one dungeon hall of every theme, as the generator builds it (commit token [shot-themes])
+                mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(90);
+                towerCmd(mc, p, "gamemode creative @s", "time set midnight", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "weather clear");
+                onServer(mc, p, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
+                themeShot = 0; stage = 2301; wait = 100;
+            }
+            case 2301 -> { towerCmd(mc, p, "tp @s " + (4000.5 + themeShot * 64) + " 40 4000.5 180 -14"); stage = 2304; wait = 40; }
+            case 2304 -> { String at = (4000 + themeShot * 64) + " 39 4000"; towerCmd(mc, p, "setblock " + at + " minecraft:barrier", "tp @s " + (4000.5 + themeShot * 64) + " 40 4000.5 180 -14"); stage = 2302; wait = 20; }      // something to stand on until the hall stands
+            case 2302 -> { towerCmd(mc, p, "multiverse mega look " + com.newuniverse.nusmp.labyrinth.mega.RegionTheme.values()[themeShot].id(), "tp @s " + (4000.5 + themeShot * 64) + " 44 4010.5 180 -14"); stage = 2303; wait = 120; }
+            case 2303 -> {
+                shot(mc, "theme_" + String.format(java.util.Locale.ROOT, "%02d_", themeShot) + com.newuniverse.nusmp.labyrinth.mega.RegionTheme.values()[themeShot].id());
+                stage = ++themeShot < com.newuniverse.nusmp.labyrinth.mega.RegionTheme.values().length ? 2301 : 99; wait = 20;
+            }
             case 2050 -> {      // the dungeon's great entrance on a grass floor (commit token [shot-entrance]); the flat world is too low to sink the shaft into its ground
                 mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON);
                 towerCmd(mc, p, "gamemode creative @s", "time set 3000", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "weather clear", "tp @s 3000 -20 3000 180 0");
@@ -1585,11 +1604,12 @@ public final class ClientShot {
     private static String[] djinnArms() { return java.util.Arrays.stream(com.newuniverse.nusmp.relics.djinn.Djinn.values()).map(d -> com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponRules.itemPath(d, false)).toArray(String[]::new); }
     private static final boolean SHIELDS = "shields".equals(System.getenv("CLIENTSHOT_SCENE"));          // commit token [shot-shields]: each shield in the off hand, lowered, raised, third person
     private static final boolean BOWS = "bows".equals(System.getenv("CLIENTSHOT_SCENE"));              // commit token [shot-bows]: each remade bow held, drawn, third person
+    private static final boolean STAFFS = "staffs".equals(System.getenv("CLIENTSHOT_SCENE"));          // commit token [shot-staffs]: each remade staff held, first and third person
     private static final String LOADED = "[charged_projectiles=[{id:\"minecraft:arrow\"}]]";
 
-    private static String usedName() { return (BOWS ? "relics_bow_" : SHIELDS ? "relics_shield_" : XBOWS ? "relics_xbow_" : "relics_used_") + RELIC_USED[relicPage].split("\\[")[0] + (XBOWS && RELIC_USED[relicPage].endsWith(LOADED) ? "_loaded" : ""); }
+    private static String usedName() { return (STAFFS ? "relics_staff_" : BOWS ? "relics_bow_" : SHIELDS ? "relics_shield_" : XBOWS ? "relics_xbow_" : "relics_used_") + RELIC_USED[relicPage].split("\\[")[0] + (XBOWS && RELIC_USED[relicPage].endsWith(LOADED) ? "_loaded" : ""); }
 
-    private static final String[] RELIC_HELD = SHIELDS || BOWS ? new String[0] : DJINN_ARMS ? djinnArms() : XBOWS ? XBOW_IDS : new String[]{"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "zogratis_hourglass", "demon_destroyer_sword", "demon_dweller_sword", "licht_destroyer_sword", "licht_dweller_sword", "elsdocia", "spirit_of_zephyr", "spirit_of_boreas", "spirit_of_euros", "silver_eagles_galewing_bow", "magnas_soul_bat", "crimson_lions_flame_lance", "magic_emperors_black_halberd", "wizard_kings_vow", "apprentices_training_sword", "black_sword_greed", "legendary_sword", "vassal_claw", "vassal_gauntlet", "black_sword_greed_gauntlets", "vassal_book", "giant_jawblade", "noon_cleaver", "minotaur_kings_labrys", "hammer_of_thunderbolts", "mjolnir",
+    private static final String[] RELIC_HELD = SHIELDS || BOWS || STAFFS ? new String[0] : DJINN_ARMS ? djinnArms() : XBOWS ? XBOW_IDS : new String[]{"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "zogratis_hourglass", "demon_destroyer_sword", "demon_dweller_sword", "licht_destroyer_sword", "licht_dweller_sword", "elsdocia", "spirit_of_zephyr", "spirit_of_boreas", "spirit_of_euros", "silver_eagles_galewing_bow", "magnas_soul_bat", "crimson_lions_flame_lance", "magic_emperors_black_halberd", "wizard_kings_vow", "apprentices_training_sword", "black_sword_greed", "legendary_sword", "vassal_claw", "vassal_gauntlet", "black_sword_greed_gauntlets", "vassal_book", "giant_jawblade", "noon_cleaver", "minotaur_kings_labrys", "hammer_of_thunderbolts", "mjolnir",
             "valkyrie_drill_lance", "leviathans_crown_trident", "staff_of_moonlight", "nekrathuls_pact_scythe", "efreetis_kusarigama", "thorn_princess_stiletto", "brooch_pin", "genin_academy_kunai", "ackerman_twin_blades", "requiem_stand_arrow",
             "vassal_whip", "rems_morning_star", "starlight_whip", "vassal_chain", "vassal_carriage", "beast_will_core", "core_ss_beast", "trophy_ban", "devil_contract", "windwheel_staff",
             "legendary_shield", "timekeepers_bulwark", "hylian_hero_shield", "aegis_of_the_abyss", "calamity_wave_aegis"};
@@ -1601,7 +1621,8 @@ public final class ClientShot {
 
     /** The first ones of RELIC_USED are only held: their powers would carry the player away. */
     private static final int LEAPS = 28;
-    private static final String[] RELIC_USED = BOWS ? new String[]{"arashs_stella_bow", "black_sword_greed_bow", "divine_mercy", "embrasure", "legendary_bow", "nightfalls_reach", "starforged_aeon_bow", "the_dragons_spirit", "the_reaver", "thornmothers_briar_bow", "veilbow"} : SHIELDS ? new String[]{"aegis_of_the_abyss", "bastion_aegis", "black_sword_greed_shield", "calamity_wave_aegis", "celestial_support", "heros_shield", "hylian_hero_shield", "legendary_shield", "magebane_shield", "monolith_shield", "shishou_shield", "thunder_shield", "timekeepers_bulwark"} : DJINN_ARMS ? djinnArms() : XBOWS ? java.util.stream.Stream.of(XBOW_IDS).flatMap(i -> java.util.stream.Stream.of(i, i + LOADED)).toArray(String[]::new) : new String[]{"junglethorn_whip", "vassal_whip", "viper_whip", "anheteps_sunscourge", "brokenbond", "starlight_whip", "vassal_chain", "white_whip_of_welting", "stick_of_youth", "bone_lance", "deepwatch_harpoon", "direwolf_fang_spear", "elders_spear", "gae_bolg_heartseeker", "gungnir_the_unerring", "legendary_spear", "lizardman_scouts_spear", "rift_breaker", "valkarins_stormlance", "zephyrs_sigh", "rems_morning_star", "willbreaker", "aurora_tonic_tray", "axel_frontier_club", "club_of_rot", "demon_shovel", "lightworkers_scepter", "buster_sword", "vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "spirit_of_boreas", "spirit_of_euros", "demon_destroyer_sword", "elsdocia", "silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture", "zogratis_hourglass"};
+    private static final String[] RELIC_USED = STAFFS ? new String[]{"apprentice_birch_wand", "black_sword_greed_staff", "cantors_cinderstaff", "catstaff", "dark_master_staff", "emberwake_staff", "hedge_wizards_oak_staff", "nameless_sceptre", "paradox",
+            "staff_of_the_apprentice", "staff_of_the_magi", "stormcaller_staff", "wisp_staff"} : BOWS ? new String[]{"arashs_stella_bow", "black_sword_greed_bow", "divine_mercy", "embrasure", "legendary_bow", "nightfalls_reach", "starforged_aeon_bow", "the_dragons_spirit", "the_reaver", "thornmothers_briar_bow", "veilbow"} : SHIELDS ? new String[]{"aegis_of_the_abyss", "bastion_aegis", "black_sword_greed_shield", "calamity_wave_aegis", "celestial_support", "heros_shield", "hylian_hero_shield", "legendary_shield", "magebane_shield", "monolith_shield", "shishou_shield", "thunder_shield", "timekeepers_bulwark"} : DJINN_ARMS ? djinnArms() : XBOWS ? java.util.stream.Stream.of(XBOW_IDS).flatMap(i -> java.util.stream.Stream.of(i, i + LOADED)).toArray(String[]::new) : new String[]{"junglethorn_whip", "vassal_whip", "viper_whip", "anheteps_sunscourge", "brokenbond", "starlight_whip", "vassal_chain", "white_whip_of_welting", "stick_of_youth", "bone_lance", "deepwatch_harpoon", "direwolf_fang_spear", "elders_spear", "gae_bolg_heartseeker", "gungnir_the_unerring", "legendary_spear", "lizardman_scouts_spear", "rift_breaker", "valkarins_stormlance", "zephyrs_sigh", "rems_morning_star", "willbreaker", "aurora_tonic_tray", "axel_frontier_club", "club_of_rot", "demon_shovel", "lightworkers_scepter", "buster_sword", "vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "spirit_of_boreas", "spirit_of_euros", "demon_destroyer_sword", "elsdocia", "silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture", "zogratis_hourglass"};
 
     /** The remade ids that are items (some are only the mesh of a weapon form). */
     private static List<String> remadeItems(Minecraft mc) {
@@ -1750,9 +1771,24 @@ public final class ClientShot {
             }
             case 3 -> com.newuniverse.nusmp.vfx.VfxSpawn.look(level, com.newuniverse.nusmp.vfx.SpellLooks.CAMO, com.newuniverse.nusmp.vfx.SpellLooks.BURST, com.newuniverse.nusmp.vfx.VfxShape.PAINT_CAMO, sp, at, at, 0xE8F4FF, 300, 1f);
             case 4 -> com.newuniverse.nusmp.vfx.VfxSpawn.look(level, com.newuniverse.nusmp.vfx.SpellLooks.HEAT_ICE, com.newuniverse.nusmp.vfx.SpellLooks.CAST, com.newuniverse.nusmp.vfx.VfxShape.PAINTING_FX2, null, eye, to.add(0, 1, 0), 0x8AE6FF, 60, 1f);
+            case 5 -> { sp.server.getCommands().performPrefixedCommand(cmd, "tp @s ~ ~ ~ 0 0"); art(sp, com.newuniverse.nusmp.vfx.SpellLooks.GIANT_ARM, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at.add(0, 0, 6), at.add(0, 0, 10), 0xB0864A, 32, 1.8f); }
+            case 6, 12 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.TEMPESTS, com.newuniverse.nusmp.vfx.SpellLooks.BURST, sp, at, at, 0xFF5A3A, 50, 1f);
+            case 7, 11 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.GODS_GAME, com.newuniverse.nusmp.vfx.SpellLooks.BURST, sp, at, at, 0xFFC84A, 45, 1f);
+            case 8 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.VALHALLA, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at, at.add(0, 0, 16), 0xFFC84A, 50, 2f);
+            case 9, 10 -> {
+                art(sp, com.newuniverse.nusmp.vfx.SpellLooks.QUINTET, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at.add(0, 1, 0), at.add(0, 1, 9), 0xFFF6C8, 30, 1f);
+                int[] cols = {0xFF5A3A, 0x4AA8FF, 0x7CF0B0, 0xB0864A, 0xFFE65A};
+                if (n == 10) for (int k = 0; k < 5; k++) art(sp, com.newuniverse.nusmp.vfx.SpellLooks.QUINTET, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, eye.add(k - 2, -0.4, 0), at.add((k - 2) * 2.5, 1, 9), cols[k], 40, 0.8f);
+            }
             default -> { }
         }
     }
+
+    private static void art(net.minecraft.server.level.ServerPlayer sp, int look, int part, net.minecraft.world.entity.Entity follow, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 to, int color, int ticks, float power) {
+        com.newuniverse.nusmp.vfx.VfxSpawn.look(sp.serverLevel(), look, part, com.newuniverse.nusmp.vfx.VfxShape.PAINT_BEAST, follow, from, to, color, ticks, power);
+    }
+
+    private static volatile int pickPage = 1;
 
     static void onServer(Minecraft mc, net.minecraft.world.entity.player.Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {
         var server = mc.getSingleplayerServer();

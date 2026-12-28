@@ -29,6 +29,7 @@ heroweapon/weapon/carriage/CarriageLogic.java
 item/RobeItem.java
 labyrinth/mega/floors/FloorsClient.java
 labyrinth/mega/system/FloorInfoNet.java
+labyrinth/mega/theme/ThemeMist.java
 labyrinth/mega/system/SystemNet.java
 labyrinth/mega/system/SystemPointsNet.java
 mana/zone/ManaZoneBoot.java

@@ -34,7 +34,8 @@ public final class FlowTrios {
     static final int LATER = MEMORY * 3;
     static final int COUNT = ALL.length * 3;
     /** Drawings of single spells, one for each of {@link SpellLooks} in its order; their ids follow the whole magics'. */
-    private static final PaintSpells[] ART = {new PaintSpells(SpellLooks.BRUSH), new PaintSpells(SpellLooks.SPRING), new PaintSpells(SpellLooks.CAMO), new PaintSpells(SpellLooks.HEAT_ICE)};
+    private static final PaintSpells[] ART = {new PaintSpells(SpellLooks.BRUSH), new PaintSpells(SpellLooks.SPRING), new PaintSpells(SpellLooks.CAMO), new PaintSpells(SpellLooks.HEAT_ICE),
+            new PaintSpells(SpellLooks.GIANT_ARM), new PaintSpells(SpellLooks.TEMPESTS), new PaintSpells(SpellLooks.GODS_GAME), new PaintSpells(SpellLooks.VALHALLA), new PaintSpells(SpellLooks.QUINTET)};
     static final int SPELLS = ALL.length;
 
     private static final int ROSE = 0xFF9AD0, DUNE = 0xE0C080;                                // Transmutation's Flowering and Quagmire
@@ -172,7 +173,7 @@ public final class FlowTrios {
     }
 
     /** Impacts that come out of the ground: their foot is 0.95 of their size below their middle. */
-    static boolean stood(int id) { int g = id / 3; return id % 3 == BURST && (g == SOUL || g == SOUL_CORPSE || g == MUD || g == NAIL || g == SHAKUDO || g == SPIKE || g == GRAVITY || g >= BLOOD); }
+    static boolean stood(int id) { int g = id / 3; return id % 3 == BURST && g < SPELLS && (g == SOUL || g == SOUL_CORPSE || g == MUD || g == NAIL || g == SHAKUDO || g == SPIKE || g == GRAVITY || g >= BLOOD); }
 
     static final int WORN = 100;
     /** What {@link #draw} is told besides the numbers: which of the magic's looks, or that somebody wears it. */

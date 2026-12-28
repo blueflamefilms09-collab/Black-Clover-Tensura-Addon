@@ -928,6 +928,14 @@ add(sk + "class_armour", sk + "learn_creator_of_avatars", "Dress for the Part", 
 for sid, full, nm, line in CLASS_ARMOUR:
     add(sk + "class_" + sid, sk + "class_armour", "Dressed: " + full, line + " Gather all four pieces of the " + nm + " set.", "anime_multiverse:" + sid,
         have(*["anime_multiverse:" + sid + sfx for sfx in ("_hood", "", "_leggings", "_boots")]), frame="goal", xp=40)
+# The thirty outfits of the avatar creator as armour; texts and files come from tools/armour/build_outfits.py.
+_outfit = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lang", "outfit_armour.json"), encoding="utf8"))
+_outfits = [k.split(".")[2] for k in _outfit if k.startswith("item.") and k.endswith("_hood")]; _outfits = [k[:-5] for k in _outfits]
+_word = lambda name, end: _outfit["advancement.anime_multiverse.skills." + name + "." + end]
+add(sk + "outfit_armour", sk + "class_armour", _word("outfit_armour", "title"), _word("outfit_armour", "desc"), "anime_multiverse:outfit_wizard", have(*["anime_multiverse:" + c for c in _outfits], mode="any"), xp=15)
+for _n, sid in enumerate(_outfits):                                            # six chains of five: one column of thirty is too tall for the tab
+    add(sk + "class_" + sid, sk + ("outfit_armour" if _n < 6 else "class_" + _outfits[_n - 6]), _word("class_" + sid, "title"), _word("class_" + sid, "desc"), "anime_multiverse:" + sid,
+        have(*["anime_multiverse:" + sid + sfx for sfx in ("_hood", "", "_leggings", "_boots")]), frame="goal", xp=40)
 
 import spec_arc  # noqa: E402,F401  1.61.0: the characters of the arcs (tools/quests/arc_roster.txt)
 spec_arc.build(S)
