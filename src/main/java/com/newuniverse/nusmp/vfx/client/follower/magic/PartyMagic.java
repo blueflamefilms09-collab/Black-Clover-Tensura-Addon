@@ -11,15 +11,19 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 final class PartyMagic {
     private PartyMagic() {}
 
-    private static final int WHITE = 0xFFFFF8FF, LILAC = 0xFFCDA6FF, VIOLET = 0xFF9048F4, DEEP = 0xFF4A1C9C, NIGHT = 0xFF0E0620, ROSE = 0xFFE868D8, GOLD = 0xFFFFC85A, PALE = 0xFFFFEFC0,
+    static final int WHITE = 0xFFFFF8FF, LILAC = 0xFFCDA6FF, VIOLET = 0xFF9048F4, DEEP = 0xFF4A1C9C, NIGHT = 0xFF0E0620, ROSE = 0xFFE868D8, GOLD = 0xFFFFC85A, PALE = 0xFFFFEFC0,
             HOT = 0xFFFFE070, EMBER = 0xFFFF8A24, FIRE = 0xFFFF4A10, RED = 0xFFB81404, ICE1 = 0xFFD8F6FF, ICE2 = 0xFF6CC0FF, BOLTY = 0xFFFFF27A, BOLTO = 0xFFFFB818,
             MINT = 0xFFCFFFE0, LEAF1 = 0xFF4CD888, BLUE = 0xFF4E86FF, SKY = 0xFFA8D4FF;
-    private static final float TAU = 6.2832f, HAND = 1.35f;
+    static final float TAU = 6.2832f, HAND = 1.35f;
 
-    static final java.util.Set<String> ALL = java.util.Set.of("party_cecile_meteor", "party_cecile_great_meteor", "party_cecile_twin_meteor", "party_cecile_fire", "party_cecile_ice", "party_cecile_lightning",
+    /** Whether this move has flowing magic here. */
+    static boolean has(String move) { return ALL.contains(move) || DogoraMagic.ALL.contains(move); }
+
+    private static final java.util.Set<String> ALL = java.util.Set.of("party_cecile_meteor", "party_cecile_great_meteor", "party_cecile_twin_meteor", "party_cecile_fire", "party_cecile_ice", "party_cecile_lightning",
             "party_cecile_light", "party_cecile_wind", "party_cecile_star_spark", "party_cecile_star_veil", "party_cecile_mana_ring", "party_cecile_store", "party_cecile_mind", "party_cecile_abyss", "party_cecile_chain");
 
     static void draw(String move, MagicMesh m, float t) {
+        if (DogoraMagic.ALL.contains(move)) { DogoraMagic.draw(move, m, t); return; }
         switch (move) {
             case "party_cecile_meteor" -> meteor(m, t, 0, 12, -5, 13, 6, 1.1f, 17, 0);
             case "party_cecile_great_meteor" -> meteor(m, t, 0, 12, -3, 17, 4, 2.3f, 24, 3);
@@ -42,9 +46,9 @@ final class PartyMagic {
 
     // ------------------------------------------------------------------ shared
     /** 0 to 1 as it opens, back to 0 as the move ends at {@code n}. */
-    private static float life(float t, float n, float out) { return smooth(t / 4) * (1 - smooth((t - n + out) / out)); }
+    static float life(float t, float n, float out) { return smooth(t / 4) * (1 - smooth((t - n + out) / out)); }
 
-    private static void sparks(MagicMesh m, float x, float y, float z, float age, float r, int hot, int cool, int n, int salt) {
+    static void sparks(MagicMesh m, float x, float y, float z, float age, float r, int hot, int cool, int n, int salt) {
         if (age <= 0 || age >= 1) return;
         float left = 1 - age, e = ease(age);
         for (int i = 0, k = m.some(n, n / 2); i < k; i++) {
@@ -54,7 +58,7 @@ final class PartyMagic {
     }
 
     /** A blow that lands: a flash, two waves on the ground, the cracked earth, a burst of fire or light and smoke. */
-    private static void impact(MagicMesh m, float x, float z, float age, float r, int hot, int mid, int dark, boolean scorch) {
+    static void impact(MagicMesh m, float x, float z, float age, float r, int hot, int mid, int dark, boolean scorch) {
         if (age < 0 || age >= 1) return;
         float left = 1 - age, open = ease(age * 3);
         m.sign(SOFT, true, x, 0.05f, z, 0, 1, 0, r * 1.2f * open, 0, alpha(mid, 0.75f * left));
@@ -77,17 +81,17 @@ final class PartyMagic {
     }
 
     /** The small circle at her hand that the bolt leaves through. */
-    private static void hand(MagicMesh m, float t, int sigil, int outer, int inner, float r) {
+    static void hand(MagicMesh m, float t, int sigil, int outer, int inner, float r) {
         float open = clamp(t / 4), broken = smooth((t - 9) / 6);
         if (broken >= 1) return;
         m.sigil(sigil, 0, HAND, 0.95f, 0, 0, 1, r, t * 0.12f, 0.12f, open, broken, outer, inner);
         m.light(0, HAND, 1.0f, r * 0.9f * (1 - broken), inner, 0.6f * (1 - broken));
     }
 
-    private static float head(float t) { return 0.9f + 11.1f * clamp((t - 2) / 8); }
+    static float head(float t) { return 0.9f + 11.1f * clamp((t - 2) / 8); }
 
     /** A tail that streams from {@code z} back toward the hand: a soft sheath and two twisting strands. */
-    private static void tail(MagicMesh m, float t, float z, float len, float half, int hot, int mid, int dark, int picture, float on) {
+    static void tail(MagicMesh m, float t, float z, float len, float half, int hot, int mid, int dark, int picture, float on) {
         float from = Math.max(1f, z - len);
         if (z - from < 0.2f || on <= 0) return;
         for (int o = 0; o < 3; o++) {
@@ -97,6 +101,74 @@ final class PartyMagic {
             }
             m.ribbon(o == 0 ? picture : RIBBON, true, o == 0 ? 1.6f : 3f, -t * 0.14f + o * 0.31f);
         }
+    }
+
+    /** A crescent cut: a band along an arc in the plane of u and v, thick in the middle, a white edge outside. */
+    static void slash(MagicMesh m, float x, float y, float z, float ux, float uy, float uz, float vx, float vy, float vz, float r, float width, float from, float to, int col, int edge, float on) {
+        if (to - from < 0.05f || on <= 0.02f) return;
+        float ul = (float) Math.sqrt(ux * ux + uy * uy + uz * uz), vl = (float) Math.sqrt(vx * vx + vy * vy + vz * vz);
+        ux /= ul; uy /= ul; uz /= ul; vx /= vl; vy /= vl; vz /= vl;
+        for (int o = 0; o < 3; o++) {
+            float k = o == 0 ? r - width * 0.3f : o == 1 ? r : r + width * 0.45f;
+            for (int q = 0; q <= 14; q++) {
+                float f = q / 14f, a = mix(from, to, f), c = cos(a) * k, d = sin(a) * k, w = width * (float) Math.sin(3.1416f * (0.06f + 0.88f * f)) * (o == 0 ? 1.1f : o == 1 ? 0.55f : 0.09f);
+                m.point(x + ux * c + vx * d, y + uy * c + vy * d, z + uz * c + vz * d, w, alpha(o == 2 ? edge : col, on * (o == 0 ? 0.55f : 1) * (0.25f + 0.75f * f)));
+            }
+            m.ribbon(o == 0 ? FLAME : o == 1 ? STREAK : RIBBON, true, o == 0 ? 2f : 1f, -from * 0.3f);
+        }
+    }
+
+    /** Fire, light or spirit standing round a place: tongues that flicker up from a ring. */
+    static void aura(MagicMesh m, float t, float x, float y, float z, float r, float h, int hot, int mid, int dark, int n, float on) {
+        if (on <= 0.02f) return;
+        for (int i = 0, k = m.some(n, n / 2); i < k; i++) {
+            float a = i * 2.4f, e = frac(t * 0.07f + rnd(i, 41)), d = r * (0.75f + 0.45f * rnd(i, 42)) * (1 - 0.3f * e), tall = h * (0.45f + 0.7f * rnd(i, 43)) * (1 - 0.5f * e), base = y + h * 0.45f * e;
+            for (int q = 0; q <= 5; q++) { float f = q / 5f; m.point(x + cos(a) * d * (1 - 0.3f * f) + 0.12f * f * sin(t * 0.6f + i + f * 3), base + tall * f, z + sin(a) * d * (1 - 0.3f * f), r * 0.3f * (0.3f + 1.7f * f - 1.9f * f * f), alpha(f < 0.35f ? blend(hot, mid, f * 2.8f) : blend(mid, dark, (f - 0.35f) * 1.6f), on * (1 - 0.65f * f) * (1 - e))); }
+            m.ribbon(FLAME, true, 0.8f, t * 0.09f + i * 0.37f);
+        }
+    }
+
+    /** A circle under the feet (or anywhere flat): the sigil writes itself, a soft light lies on it, it breaks up at the end. */
+    static void circle(MagicMesh m, int sigil, float x, float z, float r, float t, float in, float out, float end, int outer, int inner) {
+        float on = smooth(t / Math.max(1, in)) * (1 - smooth((t - end + out) / out));
+        if (on <= 0.02f) return;
+        m.sigil(sigil, x, 0.07f, z, 0, 1, 0, r, t * 0.03f, 0.03f, clamp(t / Math.max(1, in)), smooth((t - end + out) / out), outer, inner);
+        m.sign(SOFT, true, x, 0.05f, z, 0, 1, 0, r * 1.15f, 0, alpha(outer, 0.45f * on));
+    }
+
+    /** A column of light: a white core, a coloured sheath, a soft outer glow, from the ground up to {@code h}. */
+    static void pillar(MagicMesh m, float t, float x, float y, float z, float r, float h, int col, int pale, float on) {
+        if (on <= 0.02f) return;
+        for (int o = 0; o < 3; o++) {
+            float k = o == 0 ? 0.3f : o == 1 ? 0.75f : 1.4f;
+            m.ring(0, r * k * 1.3f, alpha(o == 0 ? WHITE : col, on)); m.ring(h * 0.15f, r * k, alpha(o == 0 ? WHITE : o == 1 ? col : pale, on * (o == 2 ? 0.45f : 0.95f))); m.ring(h, r * k * 0.7f, alpha(col, 0));
+            m.turned(o == 0 ? RIBBON : o == 1 ? STREAK : SOFT, true, x, y, z, 0, 1, 0, 14, o == 2 ? 2 : 3, 2.2f, -t * (0.2f - 0.05f * o), t * 0.03f * (o - 1), 0.5f, CORE);
+        }
+        m.light(x, y + 0.6f, z, r * 3f, col, 0.6f * on);
+    }
+
+    /** Small signs of light that ride round and up: petals, notes, motes. */
+    static void motes(MagicMesh m, float t, float x, float z, float r, float h, int a, int b, int n, float size, float rise, float on) {
+        if (on <= 0.02f) return;
+        for (int i = 0, k = m.some(n, n / 2); i < k; i++) {
+            float g = i * 2.4f + t * 0.03f, d = r * (0.25f + 0.75f * rnd(i, 51)), e = frac(t * rise + rnd(i, 52));
+            m.sprite(SPARK, true, x + cos(g) * d, h * e, z + sin(g) * d, size * (0.6f + rnd(i, 53)), t * 0.1f + i, alpha(i % 2 == 0 ? a : b, on * (1 - e) * smooth(e * 8)));
+        }
+    }
+
+    /** A flying head with its trail from the hand to z = 12, and its burst there. */
+    static void comet(MagicMesh m, float t, float start, float flight, float x, float hot0, int hot, int mid, int dark, int picture, float size) {
+        float q = (t - start) / flight;
+        if (q >= 0 && q < 1) {
+            float z = 1 + 11 * q;
+            for (int o = 0; o < 2; o++) {
+                for (int k = 0; k <= 10; k++) { float f = k / 10f, Z = Math.max(1, z - (1 - f) * 4f); m.point(x + (o == 1 ? 0.12f * sin(Z * 3 - t) : 0), HAND + hot0 + (o == 1 ? 0.12f * cos(Z * 3 - t) : 0), Z, size * (o == 0 ? 0.55f : 0.2f) * (0.1f + 0.9f * f), alpha(o == 0 ? blend(dark, mid, f) : blend(mid, hot, f), f)); }
+                m.ribbon(o == 0 ? picture : RIBBON, true, 2f, -t * 0.13f);
+            }
+            m.halo(x, HAND + hot0, z, size * 0.3f, size * 1.5f, alpha(mid, 0.75f)); m.sprite(SPARK, true, x, HAND + hot0, z, size * 1.2f, t * 0.2f, WHITE);
+        }
+        float a = (t - start - flight) / 8;
+        if (a >= 0 && a < 1) { m.wave(x, HAND, 12, 0, 0, 1, size * 3, a, hot); m.light(x, HAND, 12, size * 3f * (1 - a) + 0.2f, mid, 1 - a); m.sprite(SPARK, true, x, HAND, 12, size * 4f * (1 - a), a, alpha(WHITE, 1 - a)); sparks(m, x, HAND, 12, a, size * 4, WHITE, mid, 22, (int) (x * 7) + 61); }
     }
 
     // ------------------------------------------------------------------ the meteors
@@ -177,7 +249,7 @@ final class PartyMagic {
     }
 
     /** A jagged bolt from one point to another, redrawn every other tick. */
-    private static void strike(MagicMesh m, float ax, float ay, float az, float bx, float by, float bz, float half, float sway, int salt, float on) {
+    static void strike(MagicMesh m, float ax, float ay, float az, float bx, float by, float bz, float half, float sway, int salt, float on) {
         if (on <= 0.02f) return;
         for (int o = 0; o < 3; o++) {
             for (int q = 0; q <= 10; q++) {

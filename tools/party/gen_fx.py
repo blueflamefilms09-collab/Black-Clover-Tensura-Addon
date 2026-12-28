@@ -1598,6 +1598,21 @@ def solid_only(name):
     return lambda m, t: None
 
 
+class Solid:
+    """the baker with every shape of light left out (lit=False, glows, balls): those moves get their light from the textured magic in the game"""
+    def __init__(self, m): self.m = m
+    def face(self, pts, colour, n=None, lit=True, **k): lit and self.m.face(pts, colour, n, lit, **k)
+    def box(self, c, ax, ay, az, colour, lit=True): lit and self.m.box(c, ax, ay, az, colour, lit)
+    def bar(self, a, b, half, colour, lit=True): lit and self.m.bar(a, b, half, colour, lit)
+    def gem(self, c, up, half, length, colour, turn=0.0, lit=True): lit and self.m.gem(c, up, half, length, colour, turn, lit)
+    def plate(self, pts, colour, lit=True): lit and self.m.plate(pts, colour, lit)
+    def cube(self, c, half, colour, lit=True): lit and self.m.cube(c, half, colour, lit)
+    def __getattr__(self, name): return lambda *a, **k: None
+
+
+FLOWING_HEROES = ("dogora",)                       # heroes whose light is drawn by vfx/client/follower/magic
+
+
 def preview(hero):
     """the same shapes the file holds, seen from the side and behind, at dusk"""
     rows, peak = [], {}
@@ -1622,6 +1637,7 @@ def preview(hero):
 if __name__ == "__main__":
     for k in FX:
         if k.startswith("party_cecile_"): FX[k] = (solid_only(k), *FX[k][1:])      # the textured magic draws the rest
+        elif k.split("_")[1] in FLOWING_HEROES: FX[k] = ((lambda fn: lambda m, t: fn(Solid(m), t))(FX[k][0]), *FX[k][1:])
         B.bake(k)
     preview("cecile"); preview("dogora"); preview("krena"); preview("keel")
     for h in REST: preview(h)
