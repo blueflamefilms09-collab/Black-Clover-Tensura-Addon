@@ -8,7 +8,7 @@ import bpy, bmesh
 from bl_lib import loft, plate, obj
 from mathutils import Vector as V, Euler
 from spell_lib import model, bone, box, B
-OUT, K, SIZE = sys.argv[1], 2, 512
+OUT, K, SIZE = sys.argv[1], 2, 1024
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
 sl.R.update({k: ramp(c) for k, c in {
     'leaf': '0A2A18 1A5228 3A8A36 74C048 B4E674', 'black': '08070C 121018 1E1B26 2C2836 3E394A', 'coat': '14131C 201E2C 2E2B3E 403C54 565070', 'skn': '8E5E42 B98260 DBA57E F0C4A0 FBDcc0', 'soil': '2A190E 442A18 63401F 855A2E A87A44', 'turf': '1C3E12 2F611C 49862A 6CAE3E 96D25A',
@@ -19,8 +19,11 @@ sl.R.update({k: ramp(c) for k, c in {
     # Euros, our own look: the autumn storm out of the east. Bronze and rust, straw on the edges, moss black under it
     'ebron': '0D0903 261A08 47310F 70501C 9C7734 CBA864', 'erust': '1E0903 471906 7A300C B25218 DE8430 FFC27A', 'estraw': '4A3812 86692A BE9F4C E6D088 FFF6CE FFFFEE', 'ecop': '3E1C06 7A3E10 AE6820 D69444 F0C67C FFEBBE', 'emoss': '040804 0B150B 162816 263E22 3C5A32 5E8048',
     # Notos, our own look: the thunderhead of late summer. Plum grey, ivory rims, jade where the wind shows through
+    # Yuno's things made of white wind: the hawk, the bow, the ark, the swords
+    'wwhite': '4C6456 7F9A88 B2C8B4 DCEAD6 F6FFF0 FFFFFF', 'wdark': '06120C 10241B 1E3C2E 35594A 5C8370 93B8A0', 'wleaf': '123F22 256A34 45984A 78C462 B8EC8C E8FFC4',
     'nplum': '08060B 15111A 282131 42384E 645872 978BA6', 'nivor': '3C3528 6E644C A2956F D2C69C F2EACA FFFDEE', 'njade': '03201B 083F36 126A5C 2A9A86 66D0B4 C8F6DE', 'nink': '030306 0A0810 14111B 211C2B 332C40'}.items()})
-MAT = {'ebron': ('ebron', 'ecop', 'plate'), 'erust': ('erust', 'ecop', 'plate'), 'estraw': ('estraw', 'erust', 'plain'), 'eink': ('emoss', 'ebron', 'bands'), 'etoe': ('ebron', 'erust', 'plate'), 'ecloth': ('erust', 'ecop', 'cloth'), 'emoss': ('emoss', 'erust', 'plate'), 'egem': ('estraw', 'estraw', 'gem'), 'eblade': ('ebron', 'ecop', 'blade'),
+MAT = {'wrain': ('wdark', 'wwhite', 'blade'), 'wwhite': ('wwhite', 'wleaf', 'plate'), 'wedge': ('wwhite', 'wwhite', 'plain'), 'wdark': ('wdark', 'wleaf', 'plate'), 'wleaf': ('wleaf', 'wwhite', 'plate'), 'wdeck': ('wdark', 'wdark', 'bands'), 'wblade': ('wwhite', 'wwhite', 'blade'), 'wgem': ('wleaf', 'wleaf', 'gem'), 'wfull': ('wdark', 'wdark', 'flat'),
+       'ebron': ('ebron', 'ecop', 'plate'), 'erust': ('erust', 'ecop', 'plate'), 'estraw': ('estraw', 'erust', 'plain'), 'eink': ('emoss', 'ebron', 'bands'), 'etoe': ('ebron', 'erust', 'plate'), 'ecloth': ('erust', 'ecop', 'cloth'), 'emoss': ('emoss', 'erust', 'plate'), 'egem': ('estraw', 'estraw', 'gem'), 'eblade': ('ebron', 'ecop', 'blade'),
        'nplum': ('nplum', 'nivor', 'plate'), 'ndark': ('nplum', 'njade', 'plate'), 'nivor': ('nivor', 'nplum', 'plain'), 'njade': ('njade', 'nivor', 'plate'), 'nink': ('nink', 'nplum', 'bands'), 'ntoe': ('nplum', 'nplum', 'plate'), 'ncloth': ('nink', 'njade', 'cloth'), 'ngem': ('njade', 'njade', 'gem'),
        'zdeep': ('zdeep', 'zpale', 'plate'), 'zmid': ('zmid', 'zpale', 'plate'), 'zpale': ('zpale', 'zmid', 'plain'), 'zink': ('zink', 'zmid', 'bands'), 'zcloth': ('zdeep', 'zmid', 'cloth'), 'btoe': ('bdeep', 'bsteel', 'plate'), 'ztoe': ('zdeep', 'zmid', 'plate'), 'zfull': ('zdeep', 'zdeep', 'flat'), 'zblade': ('zmid', 'zpale', 'blade'), 'zwrap': ('zink', 'zdeep', 'bands'), 'zgem': ('zpale', 'zpale', 'gem'),
        'bdeep': ('bdeep', 'brim', 'plate'), 'bsteel': ('bsteel', 'bdeep', 'plate'), 'brim': ('brim', 'bsteel', 'plain'), 'bink': ('bink', 'bsteel', 'bands'), 'bcloth': ('bink', 'bdeep', 'cloth'), 'fur': ('fur', 'fur', 'fur'), 'bblade': ('bsteel', 'brim', 'blade'), 'bgem': ('brim', 'brim', 'gem'), 'bwrap': ('bink', 'bsteel', 'bands')}
@@ -265,6 +268,66 @@ for s in (1, -1):
 along(g, [(1.4, [(2.0, 19), (0, 21.5), (-2.0, 19), (-1.6, -16), (0, -21), (1.6, -16)]), (4.6, [(.7, 16), (0, 18), (-.7, 16), (-.5, -13), (0, -17), (.5, -13)])], 'nivor', (False, True)); disc(g, 4.6, 1.9, 'nivor', (0, 2.5, 3.6), 6); disc(g, 3.0, 1.6, 'ngem', (0, 2.5, 5.2), 6)
 put(g, bl.sweep('strap', [(0, -5, -1.2), (0, -3, -3.4), (0, 3, -3.4), (0, 5, -1.2)], [(1, 0), (0, .8), (-1, 0), (0, -.8)], None, up=(1, 0, 0), caps=(False, False)), 'nink')
 
+# ---------------------------------------------------------------- the white hawk: a body of pressed wind, its long feathers are drawn by the spell on the arms of the wings
+def tube(j, rows, mat, caps=(True, True), sides=8):
+    """a body along z: rows of (z, height of its middle, half width, half height)"""
+    put(j, loft('tube', [[V((w_ * math.cos(math.radians(22.5 + 360 * k / sides)) * 1.05, y + h * math.sin(math.radians(22.5 + 360 * k / sides)) * 1.05, z)) for k in range(sides)] for z, y, w_, h in rows], None, caps), mat, (0, sum(q[1] for q in rows) / len(rows), sum(q[0] for q in rows) / len(rows)))
+model('wind_hawk'); body_ = bone('body', -1, 0, 0, 0); hd = bone('head', body_, 0, 1.6, 9); wj = []
+for s in (1, -1): a = bone('wing', body_, s * 3, 2, 5); wj.append((s, a, bone('tip', a, s * 17, 2, 8)))
+tube(body_, [(-13, .6, 1.6, 1.1), (-7, 0, 3.4, 2.7), (0, -.4, 4.8, 4.0), (6, 0, 4.5, 3.9), (10.5, 1.2, 3.0, 3.0)], 'wwhite')
+for z, w_, y in ((7.6, 4.0, -3.2), (2.6, 4.6, -4.1), (-2.6, 4.2, -3.7)): cut(body_, [(-w_, 0), (w_, 0), (w_ * .6, 3.4), (0, 6), (-w_ * .6, 3.4)], .8, 'wleaf' if z == 2.6 else 'wdark', rot=(98, 0, 180), at=(0, y, z), up=(0, 0, 1))          # breast feathers in three rows
+for z, w_, y in ((7, 3.4, 3.9), (1, 3.8, 3.6), (-5, 3.0, 2.6)): cut(body_, [(-w_, 0), (-w_ * .6, 4), (0, 7.4), (w_ * .6, 4), (w_, 0)], .8, 'wdark' if z == 1 else 'wleaf', rot=(-84, 0, 0), at=(0, y, z), up=(0, 0, 1), back=True)
+tube(hd, [(8.6, 1.8, 2.8, 2.7), (11.6, 2.6, 3.3, 3.0), (15.4, 2.8, 2.7, 2.5), (17, 2.6, 1.6, 1.7)], 'wwhite'); tube(hd, [(16.4, 2.9, 1.5, 1.4), (19.4, 2.5, 1.0, 1.2), (21.2, 1.0, .4, .8), (21.4, -.8, .05, .1)], 'wdark', sides=6)
+for s in (1, -1):
+    cut(hd, [(-3.4, -.6), (3.0, -.9), (4.2, .3), (1, 1.3), (-3.6, 1.0)][::s], .9, 'wdark', rot=(0, s * 78, 0), at=(s * 3.0, 4.2, 13.4)); cut(hd, [(-.9, -.6), (.9, -.6), (.9, .6), (-.9, .6)], .6, 'wgem', rot=(0, s * 76, 0), at=(s * 3.1, 2.9, 14.4))
+    for k in range(2): cut(hd, [(-1.2, 0), (1.2, 0), (.9, 3.6), (0, 6.6 + 1.6 * k), (-.9, 3.6)], .8, 'wwhite' if k else 'wleaf', back=True, rot=(-70 + 14 * k, s * (10 + 8 * k), 0), at=(s * (.9 + 1.3 * k), 4.6 - .8 * k, 10.6), up=(0, 0, -1))
+def pinion(s, a, b):
+    def seg(j, rows, mat): put(j, loft('pin', [[V((s * x, 2 + t * h, z + e * w_)) for e, t in ((1, 0), (.4, 1), (-.7, .8), (-1, 0), (-.7, -.8), (.4, -1))] for x, z, w_, h in rows], None, (True, True)), mat, (s * rows[0][0] * .5 + s * rows[-1][0] * .5, 2, rows[0][1]))
+    seg(a, [(2, 4.6, 3.6, 2.2), (9, 7.0, 3.2, 1.9), (17.4, 8.2, 2.4, 1.6)], 'wwhite'); seg(b, [(16.6, 8.2, 2.5, 1.6), (25, 6.6, 1.9, 1.2), (35, 2.2, .5, .4)], 'wwhite'); seg(b, [(15, 9.2, 1.2, 2.1), (18.6, 10.6, 1.9, 2.3), (20.6, 9.4, .8, 1.4)], 'wleaf')
+for q in wj: pinion(*q)
+
+# ---------------------------------------------------------------- his great white bow: it stands before him in the air, taller than he is
+model('wind_white_bow'); grip = bone('grip', -1, 0, 0, 0); up_ = bone('upper', grip, 0, 5, .4); lo_ = bone('lower', grip, 0, -5, .4)
+rib(grip, [(-6, .5, 1.6, 1.4), (-2, 0, 1.1, 1.1), (2, 0, 1.1, 1.1), (6, .5, 1.6, 1.4)], 'wdark'); fin(grip, [(-6, 1.4), (0, 2.2), (6, 1.4), (3.4, 4.2), (0, 7.6), (-3.4, 4.2)], .9, 'wedge')
+for s, j in ((1, up_), (-1, lo_)):
+    rib(j, [(s * 5, .5, 2.2, 1.5), (s * 11, .4, 2.6, 1.4), (s * 18, -1.8, 2.3, 1.2), (s * 24.6, -5.6, 1.7, 1.0), (s * 30, -10.4, 1.0, .7), (s * 33, -14.4, .1, .1)], 'wblade')
+    for k, (y, z, l, h) in enumerate(((8, 2.4, 13, 4.2), (15, 1.4, 13, 2.6), (22, -1.6, 11.5, -.4))): fin(j, [(s * (y - 3), z - 1), (s * (y + 3), z - 1.6), (s * (y + l * .7), z + h * .2 - 1.4), (s * (y + l), z + h), (s * (y + l * .4), z + h * .75 + 1.6), (s * (y - 1), z + 2.6)], .5, 'wwhite' if k % 2 else 'wleaf')
+
+# ---------------------------------------------------------------- one sword of the rain: small, few faces, there are many of them
+model('wind_rain_sword'); g = bone('sword', -1, 0, 0, 0)
+def dia(a, b): return [(a, 0), (0, b), (-a, 0), (0, -b)]
+along(g, [(-11, dia(.1, .1)), (-9.6, dia(1.5, 1.3)), (-8.2, dia(.6, .6)), (1, dia(.75, .75))], 'wdark', (False, False)); along(g, [(1, dia(1.5, 1.0)), (4, dia(3.6, 1.2)), (10, dia(2.3, 1.0)), (28, dia(3.0, 1.0)), (40, dia(.1, .1))], 'wrain', (False, False)); cut(g, [(-9.0, -3.2), (-2.0, -1.6), (2.0, -1.6), (9.0, -3.2), (3.0, 1.6), (0, 3.4), (-3.0, 1.6)], 1.6, 'wwhite', rot=(90, 0, 0), at=(0, 0, 1.2), up=Z, back=True)
+
+# ---------------------------------------------------------------- the ark: a clinker boat of white wind, a quill for a prow. Its deck lies at y 0; the wings that carry it are drawn by the spell
+model('wind_ark'); g = bone('hull', -1, 0, 0, 0)
+RIB = [(-37, 3.0, 2, 15), (-30, 8.4, -4.6, 8.4), (-16, 13.6, -7.6, 5), (2, 15.2, -8.4, 4.4), (18, 13.0, -7.8, 5.2), (30, 7.6, -5, 9), (38, 2.4, 1.6, 16)]
+def strake(s, v0, v1, off, mat):
+    rows = []
+    for z, w_, lo, hi in RIB:
+        def at(v): return V((s * (w_ * min(1, (v * 1.5) ** .6 if v > 0 else 0) + off), lo + (hi - lo) * v ** 1.25, z))
+        a, b = at(v0), at(v1); rows.append([a + V((-s * .9, .0, 0)), a, b, b + V((-s * .9, 0, 0))])
+    put(g, loft('strake', rows, None, (False, False), closed=False), mat, (0, 6, 0))
+for s in (1, -1):
+    strake(s, 0, .34, 0, 'wdark'); strake(s, .30, .68, .5, 'wwhite'); strake(s, .64, 1.0, 1.0, 'wleaf')
+    put(g, loft('rail', [[V((s * (w_ + 1.6 + a), hi + b, z)) for a, b in ((-1.7, -.6), (.7, -.9), (1.0, .7), (-1.4, 1.0))] for z, w_, lo, hi in RIB], None, (True, True)), 'wedge', (0, 0, 0))
+    for z, w_ in ((-22, 11.8), (-8, 14.6), (6, 14.6), (20, 12.2)): cut(g, [(-3, -3.4), (3, -3.4), (3.4, 1.8), (0, 4.2), (-3.4, 1.8)], 1.2, 'wedge', rot=(-8, s * 90, 0), at=(s * (w_ + 1.6), 2.2, z))          # shields along the rail
+    for k, (z, y, l, q) in enumerate(((31, 9, 17, 38), (34, 13, 19, 52), (36.5, 17, 20, 66))): cut(g, [(-2.6, -1), (2, -1.6), (l * .6, -1), (l, 1.2), (l * .5, 2.0), (-1.8, 1.6)], 1.0, ('wleaf', 'wwhite', 'wedge')[k], back=True, only=Euler((0, math.radians(-90 + s * 16), 0)).to_matrix().to_4x4() @ Euler((0, 0, math.radians(q))).to_matrix().to_4x4(), at=(s * (3.4 - k), y, z))
+    for k, (z, y, l, q) in enumerate(((-31, 9, 13, 150), (-35, 14, 14, 128))): cut(g, [(-2.6, -1), (2, -1.6), (l * .6, -1), (l, 1.2), (l * .5, 2.0), (-1.8, 1.6)][::-1], 1.0, ('wleaf', 'wwhite')[k], back=True, only=Euler((0, math.radians(-90 - s * 18), 0)).to_matrix().to_4x4() @ Euler((0, 0, math.radians(q))).to_matrix().to_4x4(), at=(s * (3.2 - k), y, z))
+for k, x in enumerate((-10, -5, 0, 5, 10)):          # the deck, five planks that end where the hull narrows
+    l0, l1 = (-20, 21) if abs(x) == 10 else (-28, 28) if x else (-33, 33); put(g, obj('plank', [V((x - 2.4, 0, l0)), V((x + 2.4, 0, l0)), V((x + 2.4, 0, l1)), V((x - 2.4, 0, l1))], [(0, 3, 2, 1)], None), 'wdeck' if k % 2 else 'wdark', (0, -99, 0), up=Z)
+put(g, bl.sweep('prow', [(0, 1, 36), (0, 10, 42), (0, 20, 45), (0, 29, 43), (0, 34, 37)], [(1.2, 0), (0, 1.6), (-1.2, 0), (0, -1.6)], None, scale=[1.5, 1.5, 1.2, .9, .1], up=(1, 0, 0), caps=(False, False)), 'wedge'); put(g, bl.sweep('stern', [(0, 1, -35), (0, 10, -40), (0, 20, -41), (0, 27, -37)], [(1.2, 0), (0, 1.6), (-1.2, 0), (0, -1.6)], None, scale=[1.5, 1.4, 1.1, .1], up=(1, 0, 0), caps=(False, False)), 'wedge')
+put(g, bl.sweep('keel', [(0, 1.6, -37), (0, -5.6, -30), (0, -9, -14), (0, -9.6, 2), (0, -9, 18), (0, -5.8, 30), (0, 1.4, 38)], [(1, 0), (0, 1.2), (-1, 0), (0, -1.2)], None, up=(1, 0, 0), caps=(False, False)), 'wleaf')
+
+# ---------------------------------------------------------------- Saint Zephyr: worn over the armour of Zephyr, which stays as it is. OUR OWN DESIGN: the wind reaches over to his right side, a halo of quills opens behind the head
+model('wind_saint_armour'); hip, chest, head, ar, al, lr, ll, cape, hem, w = body((1, -1))
+for k, (a, l) in enumerate(((-128, 7), (-100, 10), (-72, 13), (-46, 11), (-22, 15), (2, 19), (26, 15), (50, 11), (76, 13), (104, 10), (132, 7))):
+    R_ = Euler((0, 0, math.radians(-a))).to_matrix().to_4x4(); ob = cut(head, [(-1.0, 0), (1.0, 0), (1.9, l * .45), (.9, l * .8), (0, l), (-.9, l * .8), (-1.9, l * .45)], 1.0, 'zpale' if k % 2 else 'zmid', back=True, only=R_, at=(math.sin(math.radians(a)) * 9, 28 + math.cos(math.radians(a)) * 9, -6.4))
+for k in range(9): a = math.radians(-112 + 28 * k); cut(head, [(-1.7, -.7), (1.7, -.7), (1.7, .7), (-1.7, .7)], 1.0, 'zink', back=True, only=Euler((0, 0, -a)).to_matrix().to_4x4(), at=(math.sin(a) * 8, 28 + math.cos(a) * 8, -6.4))
+lame(ar, -1, [(5.4, 22.4), (8.0, 22), (9.3, 19.8), (9.2, 17.6)], 2.9, 'zmid', core=(5.9, 18.4), ends=False); lame(ar, -1, [(3.3, 23.4), (5.4, 25.3), (8.4, 24.6), (10.0, 21.9), (10.0, 20.2)], 3.3, 'zdeep'); cut(ar, [(-2.6, -.6), (1.6, -1.2), (3.4, .4), (9.2, 3.2), (3.0, 2.6), (-1.6, 1.8)], .9, 'zpale', back=True, rot=(0, 112, 8), at=(-8.6, 23.6, -1.2))
+shell(ar, [octo(16.3, 2.2, 2.2, .3, -6), octo(23, 2.2, 2.2, .3, -6)], 'zink'); limb(ar, -6, 13.4, 16.7, 2.3, 2.6, 'zdeep', 'zpale'); knuckles(ar, -1, 'zink', 'zmid')
+limb(lr, -2, 2.4, 6.2, 2.3, 2.45, 'zdeep', 'zpale', d=(2.4, 2.5)); knee(lr, -1, 7.6, 2.6, 'zmid'); boot(lr, -1, 'zink', 'ztoe', 'zpale'); tasset(hip, -1, -2.4, 12.2, 2.75, 3.8, 6.2, 'zdeep', (-7, 0, -3)); tasset(hip, -1, -4.6, 12.3, .1, 4.8, 7, 'zmid', (0, -90, -7))
+wingarm(-1, w[1][1], w[1][2], 'zdeep', 'zpale', 1.0)
+
 # ---------------------------------------------------------------- what the wind tears out of the ground, as it was
 exec(open(__file__.replace('forge.py', 'models.py')).read().split("# ---- what the wind tears out of the ground\n")[1].split('import spell_lib')[0])
 for f in sl.F: P.append(dict(model=f['model'], bone=f['bone'], p=f['p'], n=f['n'], mat=None, box=f, id=f['id']))
@@ -327,7 +390,7 @@ def finish():
         else: flatten(q)
     seen = {}          # the two new forms: what is the same on the left and on the right shares its pixels
     for q in P:
-        if q['model'] not in ('wind_euros_armour', 'wind_notos_armour', 'wind_longbow', 'wind_bulwark'): continue
+        if q['model'] not in ('wind_euros_armour', 'wind_notos_armour', 'wind_longbow', 'wind_bulwark', 'wind_hawk', 'wind_white_bow', 'wind_ark', 'wind_saint_armour'): continue
         q['at'] = [(round(abs(p[0]), 2), round(p[1], 2), round(p[2], 2)) for p in q['p']]; key = (q['model'], q['mat'], tuple(sorted(q['at']))); one = seen.setdefault(key, q)
         if one is not q and len(set(q['at'])) == len(q['at']): q['twin'] = one; q['size'] = one['size']; q['flat'] = [one['flat'][one['at'].index(a)] for a in q['at']]
     x = y = row = 0
@@ -354,7 +417,9 @@ def finish():
         (a, b), (w, h) = q['uv'], q['size']; l = lit[b:b + h, a:a + w]; sheet[b:b + h, a:a + w, :3] = sl.paint(q['box'], l) if q['mat'] is None else colour(q, l); sheet[b:b + h, a:a + w, 3] = np.kron(g.integers(236, 256, (h // 2 + 1, w // 2 + 1)), np.ones((2, 2)))[:h, :w]
     for k in range(8): sheet[FEATHER[2]:FEATHER[2] + FEATHER[1], k * 32:k * 32 + 32] = quillpaint(k, k > 3)
     for k in range(4): sheet[397:511, 256 + k * 32:288 + k * 32] = quillpaint(k + 4, False, 114, 'erust', 'ecop', 'ecop', 'emoss')          # rust brown ones for Euros
+    for k in range(4): sheet[397:511, 384 + k * 32:416 + k * 32] = quillpaint(k + 4, False, 114, 'wdark', 'wwhite', 'wwhite', 'zink')          # white ones: hawk and ark
     with open(OUT + '/wind_man.txt', 'w') as o: player(o, sheet)
+    exec(open(__file__.replace('forge.py', 'sylph.py')).read(), {'sheet': sheet, 'OUT': OUT, 'SIZE': SIZE})
     from PIL import Image; Image.fromarray(sheet).save(OUT + '/magic_kit_draft.png', optimize=True); count = {}
     for m in order:
         ids = [i for i, b in enumerate(B) if b[0] == m]
