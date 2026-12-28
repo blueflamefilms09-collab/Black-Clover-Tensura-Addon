@@ -691,3 +691,5 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - COST: no new entities, packets or ticks; drawing inside the MagicMesh cap (2600 faces), client only.
 - ADMIN: `/anime_multiverse vfx light_fx1` (and `dice_fx2`, `bone_fx3`, ...), `/anime_multiverse grimoire show <player> <magic> <page>`.
 - NOT DONE: sounds. Still to come from the owner's answers: tower as the only way to a grimoire (plus the rare blessed second book), Modification as an item, Scale Magic as Damnatio Kira's balance scales.
+- NEW: server setting `grimoiresOnlyFromTheTower` (rebirth config, default true). While on, the Twin Grimoire trait is off and the Sigil of the Second Book goes through the Tower Wizard instead of handing a book out. false = as before. Admin grimoire commands, creative books and the altar on top of the towers are unchanged (the altar has no recipe and drops nothing).
+- WAITING FOR THE OWNER: the chance of the blessed second grimoire; whether the Sigil of the Second Book and Zagred's Kotodama reward stay; the Modification item's numbers.
