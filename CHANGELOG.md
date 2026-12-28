@@ -1,6 +1,6 @@
 # Changelog
 
-## Next release (in the tree, not built yet)
+## 7.82.0: the armours of 46 followers, sounds for the sword bond, a smaller jar
 
 ### Follower armours
 - **NEW:** 39 armour sets, each the exact clothes of a Gacha follower, capes and wings moving as they do on the follower. A follower gives you its armour as it trusts you more: boots at Acquaintance, leggings at Friend, helmet at Close, chest piece at Bonded, each once. One set bonus for SR to SSSR, two for UR and SUR: the smaller version with two pieces, all of it with four.

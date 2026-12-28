@@ -1493,7 +1493,7 @@ public final class ClientShot {
             StringBuilder worn = new StringBuilder();
             for (int i = 3; i >= 0; i--) worn.append(i < 3 ? "," : "").append("{id:\"anime_multiverse:").append(com.newuniverse.nusmp.gachaarmour.GachaArmourItems.pieceId(sets.get(k), i)).append("\",count:1")
                     .append(group > groups && k % 2 == 1 ? ",components:{\"minecraft:enchantment_glint_override\":true}" : "").append("}");
-            run.add("summon " + (group > groups && k < 2 ? "zombie" : "armor_stand") + " " + (5996.1 + k * 2.6) + " 100 6000 {Tags:[\"armourshot\"],Rotation:[20f,0f],ShowArms:1b,NoAI:1b,Silent:1b,IsBaby:1b,ArmorItems:[" + worn + "]}");
+            run.add("summon armor_stand " + (5996.1 + k * 2.6) + " 100 6000 {Tags:[\"armourshot\"],Rotation:[20f,0f],ShowArms:1b,Small:" + (group > groups && k < 2 ? 1 : 0) + "b,ArmorItems:[" + worn + "]}");
         }
         towerCmd(mc, p, run.toArray(new String[0]));
     }
