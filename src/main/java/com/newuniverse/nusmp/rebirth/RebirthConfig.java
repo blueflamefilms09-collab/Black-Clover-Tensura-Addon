@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class RebirthConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, TWO_BOOKS_ON_FUSION, SECOND_DIRECT, AFFINITY_MENU, TWIN_TRAIT;
+    public static final ModConfigSpec.BooleanValue ENABLED, TWO_BOOKS_ON_FUSION, SECOND_DIRECT, AFFINITY_MENU, TWIN_TRAIT, TOWER_ONLY;
     public static final ModConfigSpec.IntValue COOLDOWN_DAYS, CONFIRM_SECONDS, XP_LEVEL_COST, SECOND_MIN_LEAVES, SECOND_MIN_RESOLVE;
 
     static {
@@ -34,6 +34,8 @@ public final class RebirthConfig {
                 .define("secondBookDirect", true);
         AFFINITY_MENU = b.comment("5.52.0: the Sigil of Affinity shows a clickable list of every magic in chat to choose from. false: the old click-to-cycle.")
                 .define("affinityMenu", true);
+        TOWER_ONLY = b.comment("7.69.0: a grimoire is only got at the Grimoire Tower. While on, the Twin Grimoire trait gives nothing and the Sigil of the Second Book never hands its book out at once (the player takes the Grimoire Summons to the Tower Wizard), whatever the two settings above say. false = the old behaviour.")
+                .define("grimoiresOnlyFromTheTower", true);
         b.pop();
         SPEC = b.build();
     }
@@ -44,8 +46,8 @@ public final class RebirthConfig {
         try { return v.get(); } catch (IllegalStateException notLoaded) { return v.getDefault(); }
     }
 
-    public static boolean twinTrait() { return get(TWIN_TRAIT); }
-    public static boolean secondDirect() { return get(SECOND_DIRECT); }
+    public static boolean twinTrait() { return !get(TOWER_ONLY) && get(TWIN_TRAIT); }
+    public static boolean secondDirect() { return !get(TOWER_ONLY) && get(SECOND_DIRECT); }
     public static boolean affinityMenu() { return get(AFFINITY_MENU); }
     public static boolean enabled() { return get(ENABLED); }
     public static int cooldownDays() { return RebirthRules.cooldownDays(get(COOLDOWN_DAYS)); }

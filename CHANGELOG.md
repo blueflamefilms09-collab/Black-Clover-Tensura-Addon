@@ -1,5 +1,54 @@
 # Changelog
 
+## 7.77.0: grimoires, twelve bows, six home bases, Black Cat sounds
+
+### Grimoires
+- **NEW:** a spell book (key G) and a spell wheel (hold H) to pick spells quickly; both keys can be changed, the old way still works. `grimoire.spellPicker = false` turns picking off.
+- **NEW:** a four-leaf or double-spade grimoire can darken into despair when its owner dies (15 %, `despairDeathChance`).
+- **REPLACED (looks):** Light, Dice, Compass, Cherry Blossom, World Tree, Bone, Barrier, Ash, Beast, Bronze, Butoh, Body and Imitation Magic are redrawn; Scale Magic is golden balance scales; four Painting spells have their own look. `visual.flowingMagic` off shows the old ones.
+- **CHANGED:** a first grimoire comes only from the tower (`grimoiresOnlyFromTheTower`); the altar and the Sigil of Ascension add no leaves (`leafUpgradesLikeTheAnime`).
+- **REMOVED (owner's wish):** Memory Magic (its books become Dream), Illusion Magic (its books become Mirror), each with a free Sigil of Affinity, and the spell Mana Strike.
+
+### Relics
+- **REPLACED:** twelve bows have a shape of their own. **FIXED:** the Veilbow shows its string being drawn.
+
+### Avatars
+- **NEW:** six more home bases: pagoda, windmill, A-frame lodge, stilt house, burrow and town house; "You pick" chooses by race, class and nature. One new advancement.
+
+### Black Cat
+- **NEW:** sounds of their own for the lightning panther, the Predator Mark and the first blow out of Shadow Prowl.
+- **REPLACED:** the borrowed Minecraft sounds of Cat Reflex, Shadow Prowl, Storm Charge, Thunder Domain and Celestial Roar (heard about 40 blocks away). `visual.flowingMagic` off keeps the older ones.
+
+## 7.76.0: new magic for all of Allen's friends
+
+### Party skills
+- **REPLACED (look only):** the effects of all eleven friends (Cecile, Dogora, Krena, Keel, Sophie, Formar, Merle, Luke, Rosalina, Igunomas, Shia) are now flowing, textured magic at the level of the gacha followers. Shia's beast spirit has a proper blocky head. Damage, costs and sounds are unchanged.
+- **KEPT:** the solid things: weapons, rocks, golem parts, talismans, gears, music notes, paws.
+
+## 7.75.0: 57 follower attacks with their own models
+
+### Gacha followers
+- **REPLACED (look and sound only):** 57 attacks of the Ember Archmage (10), Fenrir (19), Grace of the First Dawn (21) and Clockwork (7) have new models, effects and sounds of their own instead of borrowed ones. Damage, names and icons are unchanged. CLIENT `followers.newEffects = false` and SERVER `followerSounds = false` bring the earlier ones back.
+
+## 7.74.0: Saiyan looks and blasts, and the finished gate of the dungeon's entrance
+
+### Dungeon
+- **FIXED:** the great gate turns as one whole disc (the old gate tiles covered half of it); the shaft's wall lights are violet lines, not white cubes; the pillar of light can be seen by day.
+
+### Dragon Ball
+- **REPLACED (looks only):** Ultimate hair is black and Beast hair silver-white; Ki Blast is a solid orb; Masenko a slim beam; tails taper to a tip; a new status menu.
+- **FIXED:** thrown blasts (Big Bang, Eraser Cannon, Light Grenade, Finish Buster and others) land on the foe you aim at instead of flying past.
+- **NEW:** three advancements: the first signature move, a lost tail, another branch.
+
+## 7.73.0: a real entrance to the dungeon
+
+### Dungeon
+- **NEW:** the dungeon's entrance is a landmark you see from afar: eight black claws bend over a stone plaza (two are broken), a broken crown floats above, and a stairway winds 34 blocks down to one great round gate that turns in the floor. A pillar of violet light stands over it.
+- **REPLACED:** it takes the place of the old Gateway ruin, in land nobody has explored yet. A ruin that stands in your world stays and keeps working. `newEntrance = false` (`labyrinth` server settings) makes new worlds use the old ruin again.
+- **NEW:** nobody can break it, build in it or block its gate, no monsters appear in it, and a fall into it does not hurt. Whoever comes home through it stands beside the gate.
+- **NEW:** advancement "The Ground Has Claws."
+- **ADMIN:** `/multiverse entrance jump`, `place confirm` (puts it into an old world), `edit on|off`, `forget`.
+
 ## 7.72.0: new dungeon monsters, ten more block-built Djinns, Keel's own moves, a new recipe for the Sage-Forge Hammer
 
 ### Dungeon

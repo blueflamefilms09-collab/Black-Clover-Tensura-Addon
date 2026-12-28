@@ -50,7 +50,7 @@ public final class TowerLife {
         TowerGuard.register(bus);
         TowerSelfTests.register();
         bus.addListener((ServerStartedEvent e) -> TowerSite.onStarted(e.getServer()));
-        bus.addListener((ServerStoppedEvent e) -> { TowerSite.onStopped(); VISITS.clear(); });
+        bus.addListener((ServerStoppedEvent e) -> { TowerSite.onStopped(); com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceSite.onStopped(); VISITS.clear(); });
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> VISITS.remove(e.getEntity().getUUID()));
         bus.addListener(TowerLife::onTick);
         bus.addListener((PlayerInteractEvent.RightClickBlock e) -> { if (e.getEntity() instanceof ServerPlayer p && isSecret(p, e.getPos())) NusmpEvents.fireOnce(p, "tower.secret"); });

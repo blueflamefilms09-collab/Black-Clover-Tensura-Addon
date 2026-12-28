@@ -49,7 +49,7 @@ public final class RetiredMagic {
 
     /** The old book ids of the magics the owner had removed ({@link MagicKeys#SUCCESSOR}). */
     public static int registerRemoved(DeferredRegister<ManasSkill> skills) {
-        for (String m : new java.util.TreeSet<>(MagicKeys.SUCCESSOR.keySet())) REMOVED.computeIfAbsent(m, k -> skills.register("book_" + k.toLowerCase(java.util.Locale.ROOT), RetiredBook::new));
+        for (String m : new java.util.TreeSet<>(MagicKeys.SUCCESSOR.keySet())) if (!MagicKeys.KEPT_CODE.contains(m)) REMOVED.computeIfAbsent(m, k -> skills.register("book_" + k.toLowerCase(java.util.Locale.ROOT), RetiredBook::new));
         return REMOVED.size();
     }
 
@@ -63,13 +63,13 @@ public final class RetiredMagic {
     public static int swapRemoved(ServerPlayer p) {
         Skills skills = SkillAPI.getSkillsFrom(p);
         int n = 0;
-        for (var e : REMOVED.entrySet()) {
-            MagicType was = MagicType.valueOf(e.getKey()), now = null;
-            var old = skills.getSkill(e.getValue().getId());
+        for (String was0 : new java.util.TreeSet<>(MagicKeys.SUCCESSOR.keySet())) {
+            MagicType was = MagicType.valueOf(was0), now = null;
+            var old = skills.getSkill(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "book_" + was0.toLowerCase(java.util.Locale.ROOT)));
             if (old.isEmpty()) old = skills.getSkill(com.newuniverse.nusmp.skill.NUSkills.grimoireSkill(was).getRegistryName());
             if (old.isEmpty()) continue;
             var from = old.get();
-            List<MagicType> next = new ArrayList<>(List.of(MagicType.byName(e.getKey())));
+            List<MagicType> next = new ArrayList<>(List.of(MagicType.byName(was0)));
             next.addAll(com.newuniverse.nusmp.wizard.MagicFlavors.pool());                 // only when a server's unique-skill rule refuses the first one
             for (MagicType m : next) if (takeOver(skills, from, m)) { now = m; break; }
             if (now == null) continue;                                                          // the old book stays, the next login tries again

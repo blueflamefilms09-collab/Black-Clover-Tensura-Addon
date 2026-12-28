@@ -38,11 +38,11 @@ public final class ScaleSpells {
 
     public static List<BookPage> pages() {
         return List.of(
-                BookPage.starter("scale_volley", "Scale Volley", ScaleSpells::volley),
+                BookPage.starter("scale_volley", "Weight Volley", ScaleSpells::volley),
                 BookPage.zone("scale_serpent", "Scale Serpent", ScaleSpells::serpent),
                 BookPage.mid("scale_shield", "Scale Shield", ScaleSpells::shield),
-                BookPage.mid("scale_mail", "Scale Mail", (b, i, p, m) -> ShakudoKit.guard(b, p, MagicType.SCALE, ARMOUR_TICKS, 0.25f, 0f, 1)),
-                BookPage.signature("scale_tide", "Shedding Tide", ScaleSpells::tide).withCooldown(1800));
+                BookPage.mid("scale_mail", "Counterweight", (b, i, p, m) -> ShakudoKit.guard(b, p, MagicType.SCALE, ARMOUR_TICKS, 0.25f, 0f, 1)),
+                BookPage.signature("scale_tide", "Rebalance", ScaleSpells::tide).withCooldown(1800));
     }
 
     /** Five scales in a fan of 8 degrees steps; each flies 22 blocks at most and hurts the first thing it meets. */

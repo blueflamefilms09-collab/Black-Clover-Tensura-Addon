@@ -34,7 +34,7 @@ public final class FlowDraw {
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f();
     private static final Vector3f EYE = new Vector3f(), RIGHT = new Vector3f(), UP = new Vector3f(), V = new Vector3f();
     private static final float[] QUAD = new float[12];
-    private static final int[] SEEN = new int[FlowSpells.values().length + FlowTrios.COUNT];
+    private static final int[] SEEN = new int[FlowSpells.values().length + FlowTrios.COUNT + com.newuniverse.nusmp.vfx.SpellLooks.COUNT * 3];
     private static final int TRIOS = FlowSpells.values().length;
     private static int frame;
 
@@ -45,6 +45,7 @@ public final class FlowDraw {
 
     /** Is this effect drawn here? */
     public static boolean takes(VfxInstance inst) {
+        if (com.newuniverse.nusmp.vfx.SpellLooks.look(inst.payload.seed()) >= 0) return SolidSpells.flowing();
         if (!has(inst.shape)) return false;
         if (inst.shape == VfxShape.MIX_NOVA) return mixed(inst.payload) != null;
         if (inst.shape == VfxShape.THUNDER_GLOVES || inst.shape == VfxShape.THUNDER_BOOTS) return inst.payload.followEntity() >= 0;
@@ -74,9 +75,18 @@ public final class FlowDraw {
     /** The same for the trios, of which a volley sends five at once: only the first is drawn in full. */
     public static int planCostTrio(double distance) { return distance > 48 ? 1000 : 2600; }
 
+    /** A magic with a drawing of its own in {@link FlowTrios}: {@code VfxManager} draws it, so its older layer needs no line for it. */
+    public static boolean redrawn(VfxInstance inst) { return (FlowTrios.of(inst.shape) >= 0 || com.newuniverse.nusmp.vfx.SpellLooks.look(inst.payload.seed()) >= 0) && takes(inst); }
+
     /** Draws the effect and says so, or false = the layer draws its older look. */
     public static boolean render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (!takes(inst)) return false;
+        int spell0 = com.newuniverse.nusmp.vfx.SpellLooks.look(inst.payload.seed());
+        if (spell0 >= 0) {
+            int part = com.newuniverse.nusmp.vfx.SpellLooks.part(inst.payload.seed());
+            if (part < 3) trio((FlowTrios.SPELLS + spell0) * 3 + part, 0, inst, ctx, buf);
+            return true;
+        }
         int trio = id(inst);
         if (trio >= 0) {
             int look = FlowTrios.look(inst.shape, trio, inst.payload.from().distanceTo(inst.payload.to()));
@@ -176,6 +186,14 @@ public final class FlowDraw {
         Entity me = Minecraft.getInstance().getCameraEntity();
         boolean inside = id / 3 >= FlowTrios.ELEMENTS && id % 3 == FlowTrios.BURST && (a.distanceToSqr(cam) < 2.25 * size * size || me != null && me.distanceToSqr(a) < Math.max(2.25, size * size));      // the eye stands in the blast (the caster's own, or the camera behind them): they see through it
         begin(AT, ctx, inside ? Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 0.22f : 0.4f : worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
+        if (id / 3 >= FlowTrios.SPELLS) {
+            kind = inst.payload.color() & 0xFFFFFF;
+            if (id / 3 == FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.CAMO) {      // the colours of the world round him
+                BlockPos under = BlockPos.containing(a.x, a.y - 0.3, a.z);
+                int c = ctx.level.getBlockState(under).getMapColor(ctx.level, under).col;
+                kind = c == 0 ? 0x5C8A46 : c;
+            }
+        }
         float pace = ring ? 1.6f : 1;                                                           // a whole field, opened and closed within a cast
         if (t < dur) FlowTrios.draw(MESH, id, t * pace, dur * pace, len, size, kind);
         put(AT, buf, !inside, 1);

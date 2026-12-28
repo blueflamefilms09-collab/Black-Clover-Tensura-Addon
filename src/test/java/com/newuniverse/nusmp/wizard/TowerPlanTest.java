@@ -97,7 +97,7 @@ class TowerPlanTest {
             double f = r.nextDouble() - .5, a = r.nextDouble() * Math.PI * 2;
             int[] g = place(r, a, gate, f), t = place(r, a, tower, f);
             int dx = g[0] - t[0], dz = g[1] - t[1];
-            if (Math.abs(dx) < 56 + 40 && dz > -56 - 40 && dz < 96 + 40) met++;
+            if (Math.abs(dx) < 56 + 43 && dz > -56 - 43 && dz < 96 + 43) met++;
             far = Math.max(far, Math.hypot(t[0], t[1]));
         }
         assertTrue(met <= n / 5_000, met + " of " + n + " worlds");

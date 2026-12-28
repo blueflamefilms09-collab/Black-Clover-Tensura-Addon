@@ -28,6 +28,13 @@ public final class SaiyanEntry {
         return SaiyanTree.Entry.OK;
     }
 
+    /** The names of the paths a wish can move this Saiyan to ("" = none yet), or null for somebody the branch wish is not for. */
+    public static String paths(ServerPlayer p) {
+        ResourceLocation race = SaiyanRaceLink.current(p);
+        if (!SaiyanRaceLink.enabled() || !SaiyanTreeConfig.enabled() || !SaiyanTreeConfig.get().branchWish || race == null || !SaiyanTree.isSaiyanRace(race.toString())) return null;
+        return String.join(", ", SaiyanTree.paths(race.getPath()).stream().map(SaiyanTree.Node::name).toList());
+    }
+
     /** The wish's other path: moves a Saiyan to another step of the same tier named in {@code text}. Returns the new step's name, or null (nothing changed). */
     public static String switchBranch(ServerPlayer p, String text) {
         ResourceLocation race = SaiyanRaceLink.current(p);
@@ -37,6 +44,7 @@ public final class SaiyanEntry {
         SaiyanManager.Run r = SaiyanManager.peekRun(p);
         if (r != null) { SaiyanFormEngine.reset(r); SaiyanAttributes.clearForm(p); r.dirty = true; }      // a form of the old branch ends
         forgetOtherBranches(p, to.id());
+        NusmpEvents.fire(p, "saiyan.path", to.id());
         return to.name();
     }
 

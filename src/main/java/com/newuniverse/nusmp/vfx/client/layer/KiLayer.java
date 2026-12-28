@@ -219,7 +219,7 @@ public class KiLayer extends AbstractVfxLayer {
         int n = disc ? 1 : Mth.clamp(Math.round(inst.power), 1, 8);
         Vector3f a = ctx.rel(inst.from(ctx)), b = ctx.rel(inst.to(ctx));
         float len = a.distance(b);
-        float travel = Mth.clamp(len / 6f, 2f, 6f);
+        float travel = n > 1 || disc ? Mth.clamp(len / 6f, 2f, 6f) : Mth.clamp(len / 3f, 4f, 7f);
         float spread = n > 1 ? Math.min(1.4f, 0.1f * len) : 0f;
         RandomSource r = inst.random();
         if (age < 3) flash(ctx, buf, a, 0.7f, age * 0.4f, col, 1 - age / 3f);           // muzzle
@@ -236,7 +236,7 @@ public class KiLayer extends AbstractVfxLayer {
                 if (disc) {
                     if (buf.hasBudget(8)) buf.ring(RING, VfxBlend.ADD, VfxPose.facing(pos, new Vector3f(0.15f, 1f, 0.1f).normalize()), 0.28f, 0.62f, ctx.seg(12, 6), 3, age * 0.45f, al(hot(col, 0.5f), 0.95f));
                     orb(ctx, buf, pos, 0.1f, col, 1);
-                } else orb(ctx, buf, pos, 0.16f, col, 1);
+                } else orb(ctx, buf, pos, n > 1 ? 0.18f : 0.32f, col, 1);
             } else {
                 float p = (age - i * 1.2f - travel) / 5f;
                 if (p >= 1) continue;

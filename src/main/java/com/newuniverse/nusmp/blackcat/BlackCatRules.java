@@ -5,6 +5,9 @@ package com.newuniverse.nusmp.blackcat;
  * {@code multiverse.Race} puts them in the BEASTFOLK family.
  */
 public final class BlackCatRules {
+    /** Her own sounds, {@code black_cat.<name>} in sounds.json (tools/fran_race/gen_skill_sounds.py). The server plays them, but {@code pounce}, {@code mark} and {@code mark_full} come from the client with their effect: they are too many for packets. */
+    public static final java.util.List<String> SOUNDS = java.util.List.of("reflex", "prowl", "prowl_hit", "charge_1", "charge_2", "charge_3", "lash_1", "lash_2", "lash_3", "domain", "roar", "pounce", "mark", "mark_full");
+
     private BlackCatRules() {}
 
     public static final String[] IDS = {"black_cat_beastkin", "shadow_cat_beastkin", "black_tiger_beastkin", "storm_tiger_beastkin", "black_celestial_tiger_beastkin", "thunder_sovereign_beastkin"};

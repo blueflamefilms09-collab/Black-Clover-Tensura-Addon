@@ -88,6 +88,7 @@ public final class SkillAdmin {
         if (sk == null || skills == null) return say(c, "Unknown skill: " + typed, false);
         if (skills.getSkill(sk.getRegistryName()).isPresent()) return say(c, p.getName().getString() + " already has " + sk.getRegistryName(), false);
         skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(sk), Component.literal("Granted by an admin test"));
+        if (com.newuniverse.nusmp.blackclover.GrimoireGuard.isGrimoireSkill(sk.getRegistryName())) com.newuniverse.nusmp.blackclover.GrimoireGuard.markLegit(p, true);   // else the guard takes a test grimoire back in 5 s
         return say(c, "Granted " + sk.getRegistryName() + " to " + p.getName().getString(), true);
     }
 
@@ -101,6 +102,7 @@ public final class SkillAdmin {
             ManasSkill sk = skill(id);
             if (sk == null || skills.getSkill(sk.getRegistryName()).isPresent()) continue;
             skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(sk), Component.literal("Granted by an admin test")); n++;
+            if (com.newuniverse.nusmp.blackclover.GrimoireGuard.isGrimoireSkill(sk.getRegistryName())) com.newuniverse.nusmp.blackclover.GrimoireGuard.markLegit(p, true);
         }
         return say(c, "Granted " + n + " skills (cap " + SkillAdminRules.MAX_GRANT_ALL + ").", true);
     }

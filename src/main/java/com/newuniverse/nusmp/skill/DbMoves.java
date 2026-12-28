@@ -35,9 +35,10 @@ final class DbMoves {
         Move mv = mode.move();
         double dmg = DbRules.damage(spec, mv, ult);
         ServerLevel level = p.serverLevel();
+        Vec3 at = mv.prim() == DbRules.Prim.BLAST && mv.range() > 0 ? aim(p, mv.range()) : null;      // before the hit: the foe may be gone after it
         boolean done = switch (mv.prim()) {
             case BEAM -> beam(level, p, mv, dmg, mastery);
-            case BLAST -> blast(level, p, mv, dmg, mastery);
+            case BLAST -> blast(level, p, mv, dmg, mastery, at);
             case STOP -> stop(level, p, mv, dmg, mastery);
             case RUSH -> rush(level, p, mv, dmg, mastery);
             case GUARD -> guard(level, p, mv, ult);
@@ -53,7 +54,7 @@ final class DbMoves {
         };
         if (done && mv.has(DbRules.SELF_COST) && mv.prim() != DbRules.Prim.DETONATE) p.setHealth(Math.max(2f, p.getHealth() - p.getMaxHealth() * 0.25f));
         if (done) SkillFx.sound(level, p.position(), net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, 0.7f, 1.4f);
-        if (done) DbAnimeFx.play(level, p, mode, mv);                                  // the anime look (KI_* shapes), next to the old effects
+        if (done) DbAnimeFx.play(level, p, mode, mv, at);                                  // the anime look (KI_* shapes), next to the old effects
         return done;
     }
 
@@ -131,8 +132,14 @@ final class DbMoves {
         return true;
     }
 
-    private static boolean blast(ServerLevel level, ServerPlayer p, Move mv, double dmg, double mastery) {
-        Vec3 c = mv.range() > 0 ? DMUtil.lookPoint(p, mv.range()) : p.position().add(0, 0.2, 0);
+    /** Where a thrown blast lands: on the foe under the crosshair, else where the look ends (a blast must not fly past the foe it was aimed at). */
+    private static Vec3 aim(ServerPlayer p, double range) {
+        LivingEntity t = SkillTargets.lookFoe(p, range);
+        return t == null ? DMUtil.lookPoint(p, range) : t.position().add(0, 0.1, 0);
+    }
+
+    private static boolean blast(ServerLevel level, ServerPlayer p, Move mv, double dmg, double mastery, Vec3 at) {
+        Vec3 c = at != null ? at : p.position().add(0, 0.2, 0);
         SkillFx.ring(level, c.add(0, 0.2, 0), mv.radius(), mv.rgb() & 0xFFFFFF);
         SkillFx.burst(level, c.add(0, 1, 0), false, 18, Math.min(2.5, mv.radius() * 0.2));
         if (mv.has(DbRules.FREEZE_PROJ)) clearProjectiles(level, p, new AABB(c, c).inflate(mv.radius()));

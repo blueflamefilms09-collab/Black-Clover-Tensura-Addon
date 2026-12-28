@@ -313,10 +313,10 @@
  },
  "black_sword_greed_bow": {
   "class": "bow",
-  "fraction": 0.478,
+  "fraction": 0.48,
   "source": "gripxyz",
   "x": 15.401,
-  "y": -3.707,
+  "y": -3.336,
   "z": 0.0
  },
  "black_sword_greed_dual_blades": {
@@ -1025,34 +1025,34 @@
  },
  "divine_mercy": {
   "class": "bow",
-  "fraction": 0.477,
+  "fraction": 0.48,
   "source": "gripxyz",
   "x": 3.186,
-  "y": -3.872,
+  "y": -3.64,
   "z": 0.0
  },
  "divine_mercy_pull1": {
   "class": "bow",
-  "fraction": 0.477,
+  "fraction": 0.48,
   "source": "gripxyz",
   "x": 3.186,
-  "y": -3.872,
+  "y": -3.64,
   "z": 0.0
  },
  "divine_mercy_pull2": {
   "class": "bow",
-  "fraction": 0.477,
+  "fraction": 0.48,
   "source": "gripxyz",
   "x": 3.186,
-  "y": -3.872,
+  "y": -3.64,
   "z": 0.0
  },
  "divine_mercy_pull3": {
   "class": "bow",
-  "fraction": 0.477,
+  "fraction": 0.48,
   "source": "gripxyz",
   "x": 3.186,
-  "y": -3.872,
+  "y": -3.64,
   "z": 0.0
  },
  "djinn_weapon_agares": {
@@ -1785,34 +1785,34 @@
  },
  "embrasure": {
   "class": "bow",
-  "fraction": 0.478,
+  "fraction": 0.479,
   "source": "gripxyz",
   "x": 11.346,
-  "y": -3.432,
+  "y": -3.089,
   "z": 0.085
  },
  "embrasure_pull1": {
   "class": "bow",
-  "fraction": 0.478,
+  "fraction": 0.479,
   "source": "gripxyz",
   "x": 11.346,
-  "y": -3.432,
+  "y": -3.089,
   "z": 0.085
  },
  "embrasure_pull2": {
   "class": "bow",
-  "fraction": 0.478,
+  "fraction": 0.479,
   "source": "gripxyz",
   "x": 11.346,
-  "y": -3.432,
+  "y": -3.089,
   "z": 0.085
  },
  "embrasure_pull3": {
   "class": "bow",
-  "fraction": 0.478,
+  "fraction": 0.479,
   "source": "gripxyz",
   "x": 11.346,
-  "y": -3.432,
+  "y": -3.089,
   "z": 0.085
  },
  "encircled_blade": {
@@ -2209,10 +2209,10 @@
  },
  "legendary_bow": {
   "class": "bow",
-  "fraction": 0.478,
+  "fraction": 0.477,
   "source": "gripxyz",
   "x": 16.384,
-  "y": -3.707,
+  "y": -3.669,
   "z": 0.0
  },
  "legendary_bow__arrow_shower": {
@@ -2508,7 +2508,7 @@
   "fraction": 0.477,
   "source": "gripxyz",
   "x": 30.72,
-  "y": -4.232,
+  "y": -4.063,
   "z": 0.006
  },
  "legendary_bow_curse_pull1": {
@@ -2516,7 +2516,7 @@
   "fraction": 0.477,
   "source": "gripxyz",
   "x": 30.72,
-  "y": -4.232,
+  "y": -4.063,
   "z": 0.006
  },
  "legendary_bow_curse_pull2": {
@@ -2524,7 +2524,7 @@
   "fraction": 0.477,
   "source": "gripxyz",
   "x": 30.72,
-  "y": -4.232,
+  "y": -4.063,
   "z": 0.006
  },
  "legendary_bow_curse_pull3": {
@@ -2532,31 +2532,31 @@
   "fraction": 0.477,
   "source": "gripxyz",
   "x": 30.72,
-  "y": -4.232,
+  "y": -4.063,
   "z": 0.006
  },
  "legendary_bow_pull1": {
   "class": "bow",
-  "fraction": 0.478,
+  "fraction": 0.477,
   "source": "gripxyz",
   "x": 16.384,
-  "y": -3.707,
+  "y": -3.669,
   "z": 0.0
  },
  "legendary_bow_pull2": {
   "class": "bow",
-  "fraction": 0.478,
+  "fraction": 0.477,
   "source": "gripxyz",
   "x": 16.384,
-  "y": -3.707,
+  "y": -3.669,
   "z": 0.0
  },
  "legendary_bow_pull3": {
   "class": "bow",
-  "fraction": 0.478,
+  "fraction": 0.477,
   "source": "gripxyz",
   "x": 16.384,
-  "y": -3.707,
+  "y": -3.669,
   "z": 0.0
  },
  "legendary_shield": {
@@ -3108,7 +3108,7 @@
   "fraction": 0.478,
   "source": "gripxyz",
   "x": -0.045,
-  "y": -0.552,
+  "y": -0.547,
   "z": -2.16
  },
  "noon_cleaver": {
@@ -3716,7 +3716,7 @@
   "fraction": 0.478,
   "source": "gripxyz",
   "x": 10.904,
-  "y": -2.904,
+  "y": -2.875,
   "z": 0.51
  },
  "starforged_aeon_bow_pull1": {
@@ -3724,7 +3724,7 @@
   "fraction": 0.478,
   "source": "gripxyz",
   "x": 10.904,
-  "y": -2.904,
+  "y": -2.875,
   "z": 0.51
  },
  "starforged_aeon_bow_pull2": {
@@ -3732,7 +3732,7 @@
   "fraction": 0.478,
   "source": "gripxyz",
   "x": 10.904,
-  "y": -2.904,
+  "y": -2.875,
   "z": 0.51
  },
  "starforged_aeon_bow_pull3": {
@@ -3740,7 +3740,7 @@
   "fraction": 0.478,
   "source": "gripxyz",
   "x": 10.904,
-  "y": -2.904,
+  "y": -2.875,
   "z": 0.51
  },
  "starless_orrery": {
@@ -4004,7 +4004,7 @@
   "fraction": 0.478,
   "source": "gripxyz",
   "x": 9.612,
-  "y": -2.64,
+  "y": -2.614,
   "z": 0.353
  },
  "thornmothers_briar_bow_pull1": {
@@ -4012,7 +4012,7 @@
   "fraction": 0.478,
   "source": "gripxyz",
   "x": 9.612,
-  "y": -2.64,
+  "y": -2.614,
   "z": 0.353
  },
  "thornmothers_briar_bow_pull2": {
@@ -4020,7 +4020,7 @@
   "fraction": 0.478,
   "source": "gripxyz",
   "x": 9.612,
-  "y": -2.64,
+  "y": -2.614,
   "z": 0.353
  },
  "thornmothers_briar_bow_pull3": {
@@ -4028,7 +4028,7 @@
   "fraction": 0.478,
   "source": "gripxyz",
   "x": 9.612,
-  "y": -2.64,
+  "y": -2.614,
   "z": 0.353
  },
  "thunder_shield": {
@@ -6217,7 +6217,7 @@
  },
  "veilbow": {
   "class": "bow",
-  "fraction": 0.479,
+  "fraction": 0.48,
   "source": "gripxyz",
   "x": -3.592,
   "y": 141.995,
@@ -6225,7 +6225,7 @@
  },
  "veilbow_pull1": {
   "class": "bow",
-  "fraction": 0.479,
+  "fraction": 0.48,
   "source": "gripxyz",
   "x": -3.592,
   "y": 141.995,
@@ -6233,7 +6233,7 @@
  },
  "veilbow_pull2": {
   "class": "bow",
-  "fraction": 0.479,
+  "fraction": 0.48,
   "source": "gripxyz",
   "x": -3.592,
   "y": 141.995,
@@ -6241,7 +6241,7 @@
  },
  "veilbow_pull3": {
   "class": "bow",
-  "fraction": 0.479,
+  "fraction": 0.48,
   "source": "gripxyz",
   "x": -3.592,
   "y": 141.995,

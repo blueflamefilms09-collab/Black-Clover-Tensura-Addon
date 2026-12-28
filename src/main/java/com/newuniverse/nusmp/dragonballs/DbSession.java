@@ -139,6 +139,7 @@ public final class DbSession {
             return;
         }
         WishRules.Wish w = WishRules.match(set, t, DbConfig.overpowered());
+        if (w == null && DbHooks.namesPath.test(t) && DbHooks.paths.apply(p) != null) w = WishRules.byId("saiyan", DbConfig.overpowered());      // "make me a primal king", said by a Saiyan
         if (w == null) {
             p.sendSystemMessage(DbMsg.say(set, "unknown"));
             menu(p, this);

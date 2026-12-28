@@ -62,6 +62,13 @@ def build(S):
     add(DB + "step_beast_saiyan", DB + "step_hidden_potential_saiyan", "The Beast Wakes", "\"You have made me very angry.\" - Gohan. Reach this step of the Saiyan tree.",
         "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "beast_saiyan"), frame="challenge", xp=300)
 
+    add(DB + "signature_move", DB + "step_elite_saiyan", "My Own Technique", "\"Try to stop this one!\" - Vegeta. Use a signature move of the Saiyan tree.",
+        "minecraft:fire_charge", ev("saiyan.signature", 1), frame="goal", xp=60)
+    add(DB + "tail_lost", DB + "step_super_saiyan_blood", "Lighter Without It", "\"My tail is gone? Huh. I feel fine!\" - Goku. Outgrow your monkey tail by evolving.",
+        "minecraft:string", ev("saiyan.tail_lost", 1), frame="goal", xp=60)
+    add(DB + "other_path", DB + "step_super_saiyan_blood", "Another Kind of Strong", "\"There is more than one way past your limits.\" - Whis. Change your Saiyan branch with a Dragon Ball wish.",
+        "anime_multiverse:dragon_ball_earth_1", ev("saiyan.path", 1), frame="challenge", xp=150)
+
     # chunk 2: the 15 character skills taught by the fight (db.skill event, arg = the skill id)
     add(DB + "taught", DB + "beat_cc_goku", "A Student of the Z-Fighters", "\"Not bad. Here, let me show you something.\" - Goku. Learn any Dragon Ball character skill from the fight with Goku.",
         "minecraft:enchanted_book", ev("db.skill", 1), frame="goal", xp=100)

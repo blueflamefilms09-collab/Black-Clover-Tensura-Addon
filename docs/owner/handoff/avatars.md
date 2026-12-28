@@ -396,3 +396,29 @@ Damage, costs, cooldowns, every id and every saved avatar. Old saved weapons rea
 **FIXED:** Barrage (God of Avatars) let only the first avatar's strike count, however many stood beside you: Minecraft ignores further hits for half a second. Every avatar's strike counts now, so with several avatars it hits that much harder. A finished avatar effect keeps the world it was in no longer in memory after a change of dimension.
 **NEW / REPLACED:** nothing. **KEPT:** price, wait and strength of one strike. **COST:** no more than before (at most 12 strikes for one press).
 **TEST:** `avatarpath.powers` compares Barrage with one strike.
+
+## Six more bases (2026-12-28)
+
+### NEW
+- Six designs beside the first five, each in the same homestead (fields, pen, store, fence): **pagoda** (two curled roofs), **windmill** (four sails that stand still), **A-frame lodge** (steep roof, glass front), **stilt house** (deck, stairs, open space below), **burrow** (wood-lined, under a hill), **town house** (timbered upper floor that leans out). Menu: Mind Web, Orders, "Build me a base"; or `/avatarpath do base <number> <0-10>`.
+- Ladders to the upper floor of the pagoda, the windmill and the town house, with a light up there.
+- An avatar that lives free or is told "You pick" now chooses among two to four designs that suit its race, class and nature.
+- The burrow takes about 140 earth: what the avatar lacks it digs from under the floor, in single layers no monster fits into. Where the earth is thin the hill is finished in stone.
+- Advancement (Skills tab): "Four walls? How dull."
+
+### REPLACED
+- Nothing. The first five designs and every base that stands or is being built stay as they are; the new ones are saved as styles 10 to 15.
+
+### ADMIN AND SETTINGS
+- `/avatarpath admin base <player> <n> <0-11>` (0 = its taste, 6 to 11 the new ones). Same settings as before.
+
+### COST (worst case)
+- At most 1,500 parts a plan (largest: 1,380), same block budget per tick as before. While a burrow's hill is laid without earth in the bag, up to 270 blocks below the house are read per step. No new entities, packets or per-frame work.
+
+### TESTS
+`AvatarMindTest.homesteadsAreOneCompactPlot` (all eleven); smoke `avatarpath.base` builds all eleven; `avatarpath.free` lives in whichever the avatar likes (40 of 40 local runs). Pictures: `[shot-avatarbase]`.
+
+### CAVEATS
+- The designs were drawn by code (block plans), not in Blockbench.
+- Where there is no room for a homestead the avatar builds the nearest of the five small houses instead.
+- The first tower still has no ladder to its upper floor.

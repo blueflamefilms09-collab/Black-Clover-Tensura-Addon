@@ -50,7 +50,7 @@ class EmblemComposerTest {
     @Test
     void everyMagicAndEveryDevilAttributeHasAnEmblemOf16x16() throws IOException {
         List<String> magics = magicKeys(), devils = devilKeys();
-        assertTrue(magics.size() >= 100, "found " + magics.size() + " grimoire magics");
+        assertTrue(magics.size() >= 99, "found " + magics.size() + " grimoire magics");
         assertEquals(17, devils.size());
         for (String k : magics) { assertTrue(EmblemComposer.validKey(k), k); assertTrue(Files.exists(EMB.resolve("magic/" + k + ".png")), "emblem for magic " + k); }
         for (String k : devils) { assertTrue(EmblemComposer.validKey(k), k); assertTrue(Files.exists(EMB.resolve("devil/" + k + ".png")), "emblem for devil attribute " + k); }

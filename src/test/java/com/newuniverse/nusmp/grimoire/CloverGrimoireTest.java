@@ -53,7 +53,7 @@ class CloverGrimoireTest {
     @Test
     void everyMagicHasItsOwnBook() throws Exception {
         List<String> magics = names("blackclover/MagicType.java");
-        assertTrue(magics.size() >= 101, "found " + magics.size());
+        assertTrue(magics.size() >= 99, "found " + magics.size());
         Set<Integer> seen = new HashSet<>();
         for (String m : magics) {
             CloverDesign d = CloverDesign.ofMagic(m);

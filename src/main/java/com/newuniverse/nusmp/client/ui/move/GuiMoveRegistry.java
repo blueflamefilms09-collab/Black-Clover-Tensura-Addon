@@ -162,6 +162,8 @@ public final class GuiMoveRegistry {
         fixed("client/ui/GuiScale.java", "the GUI Size framework: its hooks wrap the other GUIs");
         fixed("client/shishou/system/SystemClient.java", "the System Lady screen and story overlay: a centred full-screen window and a cutscene, not a HUD element");
         fixed("client/ui/codex/WikiBookScreen.java", "the searchable wiki book: a centred reader opened by the Wiki book, not a HUD");
+        fixed("client/grimoire/SpellBookScreen.java", "the spell book: a centred open book shown only while a spell is being picked, not a HUD");
+        fixed("client/grimoire/SpellWheelScreen.java", "the spell wheel: a ring round the crosshair, held open by its key, not a HUD");
         fixed("client/gacha/GachaPoolScreen.java", "the list of everything the Gacha can spin: a full-screen browser opened from the Gacha screen, not a HUD");
         fixed("client/summoner/SummonerScreen.java", "the Summoner card hand: a full-screen menu opened by a command, not a HUD");
         fixed("client/ofa/OfaScreen.java", "the One For All screen: a centred full-window menu scaled to fit, so there is nothing to move");

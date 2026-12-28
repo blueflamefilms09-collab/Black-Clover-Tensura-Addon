@@ -75,7 +75,7 @@ buildings or textures. The page text was read; its gallery pictures could not be
 | Modifiers change every run | Hard and cursed paths carry a penalty | One modifier for each stretch of ten floors, said on the sign at the start, changing the monsters or the room and not only the player |
 | Elites and bosses from across the series | Own monsters, elites, a boss every 10th floor | Goes with monster groups 1 to 4 and the boss groups |
 | Over 300 structure possibilities | 704 room pieces, but many feel alike | No more pieces: redo looks per theme so a theme is known at first sight |
-| A colosseum in the open world leads to the hub | Rifts and gateways | An own landmark as the entrance, not a colosseum |
+| A colosseum in the open world leads to the hub | Rifts and gateways | An own landmark as the entrance, not a colosseum (built in 7.73.0, `docs/labyrinth/entrance.md`) |
 | Subordinates fight along | not checked | Check that followers and subordinates go through locks and stairs with their owner |
 
 ## Cost and testing
@@ -92,3 +92,9 @@ Search results and summaries only, no game was played for this.
 The dragon stays in every one of them. Only what he offers changes how it is drawn: skills as today, **relics** as floating relic models, **grimoires** as open books that turn their pages, **characters** as standing cards. Same hall, same boot-up, sounds and idle movement. A picture of each comes before it is built.
 
 Status 7.69.0: ideas 1 (room goals) and 2 (a rule every ten floors) are built. Next: 3 (pictures first), 4, 5 (picture first), and followers through locks and stairs.
+
+## Clearer themes (idea 4, started 2026-12-28, pictures shown, waits for the owner's yes)
+Pictures: `docs/previews/dungeon_themes/group1.jpg`, drawn by `tools/labyrinth/theme_dress.py` (not the game). Found: every theme shares the red carpet and the lamps, only the stone changes; about 8 of 27 are near black, 5 near white.
+Per theme, over the rooms that exist: own stone, carpet, glass and big lamps; growth in the walls; floor patches; heaps along the walls; things hanging from the roof; a wall crest (56 of the 115 room types have a wall for it); coloured mist.
+Build: `RegionThemeProcessor.finalizeProcessing`, once when a room is placed, nothing every tick; the mist is client-only and needs the theme sent when a player changes sector. Never touches chests, mechanisms or markers, 5 blocks round a door or the 7-high lanes; the light never goes down. Setting for the old look; floors already built stay as they are.
+Known in the draft: `cell_block_a` gets no dressing (the search for its air starts inside a wall).

@@ -247,6 +247,7 @@ public final class NUSkills {
 
     /** The Unique book for a magic type, or null if that family isn't ported yet. */
     public static com.newuniverse.nusmp.book.GrimoireBook bookFor(com.newuniverse.nusmp.blackclover.MagicType m) {
+        if (m.removed()) return null;
         for (var h : BOOKS) if (h.get().magic == m) return h.get();
         return null;
     }

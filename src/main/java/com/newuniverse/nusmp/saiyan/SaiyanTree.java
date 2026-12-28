@@ -75,16 +75,28 @@ public final class SaiyanTree {
         return humansOnly && link && !"tensura:human".equals(race) ? Entry.NOT_HUMAN : Entry.OK;
     }
 
-    /** The step a wish can move {@code current} to: another step of the same tier whose name is in the sentence; null if none. Only the branched tiers (4 and up) have another path. */
-    public static Node switchTarget(String current, String text) {
+    /** The other steps of the same tier, where a wish can move {@code current}; empty before the branches (tier 4). */
+    public static List<Node> paths(String current) {
         Node at = of(current);
-        if (at == null || at.tier() < 4 || text == null) return null;
-        String said = " " + text.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z]+", " ").trim() + " ";
-        for (Node n : ALL)
-            if (n.tier() == at.tier() && !n.id().equals(current)
-                    && (said.contains(" " + n.name().toLowerCase(java.util.Locale.ROOT).replace('-', ' ') + " ") || said.contains(" " + n.id().replace('_', ' ') + " "))) return n;
+        return at == null || at.tier() < 4 ? List.of() : ALL.stream().filter(n -> n.tier() == at.tier() && !n.id().equals(current)).toList();
+    }
+
+    /** The step of {@link #paths} whose name is in the sentence, or null. */
+    public static Node switchTarget(String current, String text) {
+        if (text == null) return null;
+        String said = " " + words(text) + " ";
+        for (Node n : paths(current)) if (said.contains(" " + words(n.name()) + " ") || said.contains(" " + words(n.id()) + " ")) return n;
         return null;
     }
+
+    /** True for "make me a primal king": a sentence that asks to become something and ENDS with the name of a branched step ("make me a beast tamer" is not one). */
+    public static boolean namesPath(String text) {
+        String said = words(text == null ? "" : text);
+        for (Node n : ALL) if (n.tier() >= 4 && said.matches("(.* )?(become|be|make me|into)( an?| the)? " + words(n.name()))) return true;
+        return false;
+    }
+
+    private static String words(String s) { return s.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z]+", " ").trim(); }
 
     private static List<String> opens(String step) {
         return switch (step) {

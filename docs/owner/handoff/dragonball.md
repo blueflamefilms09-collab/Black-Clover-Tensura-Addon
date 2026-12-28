@@ -168,4 +168,21 @@ NEW: `SaiyanSignatureSkill`, a Unique skill per step (7 reused Dragon Ball moves
 NEW: `SaiyanTail` (server) + `SaiyanTailClient` (Black Cat's chain and sway), one look per step from `tools/saiyan/gen_tail_parts.py`. Tail on saiyan, elite, super_saiyan_blood, primal_saiyan, primal_king, half_saiyan; other steps lose it (`tailSteps`). Hidden while a form draws its own tail. Script-written cubes (no Blender/Blockbench). Not seen in a game.
 
 ## Slice 4e: the branch wish
-NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name ("become a divine saiyan", "ultra ego"); the old branch's moves, signatures and passives are forgotten, forms follow the new branch. `branchWish = false` turns it off. Test with the Dragon Ball admin commands and `/saiyan tree set`. Not seen in a game.
+NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name ("become a divine saiyan", "ultra ego"); the old branch's moves, signatures and passives are forgotten, forms follow the new branch. `branchWish = false` turns it off. Test with the Dragon Ball admin commands and `/saiyan tree set`. Tested in the game (2026-12-28): see slice 6.
+
+## Slice 5: flaws from the game pictures
+- REPLACED: Ultimate hair is black (its white glow is gone), Beast hair is silver-white (the red glow made it pink). A single Ki Blast is bigger and flies 4 to 7 ticks.
+- REPLACED: the status menu (painted gi frame `tools/saiyan/gen_status_frame.py`, the player's own model, a dragon ball for the tier). The owner approved the look (this chat, 2026-12-28).
+- REPLACED: tail brushes taper instead of ending in one cube.
+- FIXED: a thrown blast (Big Bang, Eraser Cannon, Gigantic Meteor, Light Grenade, Finish Buster, ...) lands on the foe under the crosshair; before, it flew on to the end of its range and missed. These moves now show a flying orb; Masenko is a beam.
+- Dragon Fist was never broken: the picture script's player had not unlocked it. The script now uses the Primal King step.
+- Cost: one more effect packet per thrown blast (still at most two), no entity, no per-tick work. Test: `/saiyan tree set <player> <step>`, scene `[shot-dragonball] [db-saiyan]`.
+- Second look: Ki Blast also sends the solid orb (two packets), Masenko is slimmer, the Primal King tail stays above the ground, the menu's long line fits.
+- NEW: advancements `dragonball/signature_move`, `tail_lost`, `other_path` (events `saiyan.signature`, `saiyan.tail_lost`, `saiyan.path`), written from `spec_goku.py`; the generator itself still stops on unknown icons.
+
+## Slice 6: the branch wish tested in the game
+- TESTED (single player, creative, typed in the chat to Super Shenron): all five last steps, too early, the same step and a lower step. Race, exact skills and tail were right each time; refusals cost no wish. Picture: `docs/previews/ingame/saiyan_branch_wish.jpg`.
+- FIXED: a Saiyan can say "make me a primal king" without the word "saiyan"; a refused Saiyan is told which paths can be named (or to reach a branch first), not that only Humans get the blood.
+- NEW: scene `[shot-dragonball] [db-wish]` logs PASS or FAIL per wish. By hand: `/multiverse dragonballs unlock super`, `/saiyan tree set <player> primal_king`, summon, then speak (or `/multiverse dragonballs say <player> <words>`).
+- Cost: a text check per spoken wish; no packet, entity or tick work.
+- Not tested: Earth's Shenron, survival, multiplayer, voice.

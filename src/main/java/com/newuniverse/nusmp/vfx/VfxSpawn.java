@@ -28,6 +28,11 @@ public final class VfxSpawn {
         send(level, new VfxPayload(shape.ordinal(), follow.position(), to, color, duration, power, follow.getId(), level.random.nextLong()));
     }
 
+    /** An effect tagged with a spell's own drawing ({@link SpellLooks}); {@code follow} null = it stays where it was sent. */
+    public static void look(ServerLevel level, int look, int part, VfxShape shape, Entity follow, Vec3 from, Vec3 to, int color, int duration, float power) {
+        send(level, new VfxPayload(shape.ordinal(), from, to, color, duration, power, follow == null ? -1 : follow.getId(), SpellLooks.tag(look, part, level.random.nextLong())));
+    }
+
     private static final com.newuniverse.nusmp.perf.PerfProbe.Section SEND_SECTION = com.newuniverse.nusmp.perf.PerfProbe.section("s.vfx.send");
 
     /**

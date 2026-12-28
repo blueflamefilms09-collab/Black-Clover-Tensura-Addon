@@ -107,13 +107,6 @@
         "arg": "legion"
       }
     },
-    "e_spell_cast_memory": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast",
-        "arg": "memory"
-      }
-    },
     "e_spell_cast_modification": {
       "trigger": "anime_multiverse:event",
       "conditions": {
@@ -168,9 +161,6 @@
     ],
     [
       "e_spell_cast_legion"
-    ],
-    [
-      "e_spell_cast_memory"
     ],
     [
       "e_spell_cast_modification"
