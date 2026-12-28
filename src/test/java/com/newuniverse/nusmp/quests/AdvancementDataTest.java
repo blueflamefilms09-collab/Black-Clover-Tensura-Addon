@@ -45,7 +45,7 @@ class AdvancementDataTest {
             "relic.forged", "relic.socketed", "relic.tier", "relic.djinn_bound", "relic.unique_ledger",
             "labyrinth.entered", "labyrinth.warden_defeated", "labyrinth.vault_opened", "labyrinth.seal_opened", "dungeon.entered",
             "dungeon.floor_boss", "arena.entered", "arena.hourglass_used", "arena.victory", "boss.defeated", "boss.phase",
-            "spirit.contract", "devil.union", "squad.created", "squad.joined", "squad.captain", "squad.vice", "convergence.stage",
+            "spirit.contract", "devil.union", "grimoire.despair", "squad.created", "squad.joined", "squad.captain", "squad.vice", "convergence.stage",
             "convergence.anomaly", "magic.merged", "weapon.engraved", "weapon.genesis", "butoh.dance", "song.sung", "corpse.raised", "nameless.ascend", "nameless.great", "hall.relic",
             "paladin.converted", "rouge.saved", "thread.trap", "shadow.travel", "unite.mode", "time.stop",
             "mega.entered", "mega.sector_cleared", "mega.rested", "mega.crucible_choice", "mega.wanderer_survived",

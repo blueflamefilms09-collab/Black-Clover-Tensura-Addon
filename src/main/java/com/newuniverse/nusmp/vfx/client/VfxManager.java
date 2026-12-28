@@ -509,7 +509,7 @@ public final class VfxManager {
             float l = quality.detailAt(eff);
             lod[i] = l;
             if (l <= 0f) culled++;
-            else estimate += planCost(inst, eff);
+            else estimate += FlowDraw.redrawn(inst) ? FlowDraw.planCostTrio(eff) : inst.layer.planCost(inst, eff);
         }
         if (estimate > quality.frameVertices) {                         // the effects do not all fit: the nearest ones are kept until the allowance is spent
             int room = quality.frameVertices;
@@ -521,15 +521,13 @@ public final class VfxManager {
                 taken[best] = true;
                 VfxInstance inst = active.get(best);
                 if (inst.layer instanceof TimeMagicLayer) continue;
-                int cost = planCost(inst, distance[best]);
+                int cost = FlowDraw.redrawn(inst) ? FlowDraw.planCostTrio(distance[best]) : inst.layer.planCost(inst, distance[best]);
                 if (cost > room) left[best] = true;
                 else room -= cost;
             }
         }
         return culled;
     }
-
-    private static int planCost(VfxInstance inst, double distance) { return FlowDraw.redrawn(inst) ? FlowDraw.planCostTrio(distance) : inst.layer.planCost(inst, distance); }
 
     private static PerfProbe.Section layerSection(AbstractVfxLayer layer) {
         return LAYER_SECTIONS.computeIfAbsent(layer, l -> PerfProbe.section("c.vfx.layer." + l.getClass().getSimpleName()));
