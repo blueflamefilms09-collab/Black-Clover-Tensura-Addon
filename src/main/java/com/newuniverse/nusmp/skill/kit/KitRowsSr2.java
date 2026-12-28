@@ -41,7 +41,7 @@ final class KitRowsSr2 {
                                 .reach(10, 5).hurt(0.5, 8).foe(BLIND, 50, 0).shape("SMOKE_FX1"),
                         a("hearthguard_red_poker", "Red Poker", "A long red-hot poker stabs out along a line and leaves a burning stripe.", LINE, 120, 130)
                                 .reach(9, 1.2).hurt(1.2, 5).foe(BURN, 60, 0).shape("FIRE_SPEAR"),
-                        a("hearthguard_fireside_stand", "Fireside Stand", "The big one: they plant the hearth and a whole fireside grows round them. Friends within five blocks get absorption hearts and Resistance II for ten seconds.", GUARD, 300, 600)
+                        a("hearthguard_fireside_stand", "Fireside Stand", "The big one: they plant the hearth and a whole fireside grows round them. Friends within five blocks get absorption hearts and Resistance II for a good while.", GUARD, 300, 600)
                                 .reach(5, 4).own(RESIST, 200, 1).shove(0.8).shape("EARTH_RISE")));
         return kit("hearthguard", Rank.SR, 0xFFE8793A, "hearth shield and hammer", "hearth fire", List.of(grate, keeper),
                 "minecraft:bread", "minecraft:brick", "minecraft:charcoal", "minecraft:baked_potato");

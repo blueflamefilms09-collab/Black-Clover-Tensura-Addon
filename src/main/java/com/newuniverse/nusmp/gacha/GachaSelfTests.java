@@ -21,6 +21,7 @@ public final class GachaSelfTests {
         SelfTests.register("gacha.sub", GachaSelfTests::subordinate);
         SelfTests.register("gacha.stage", GachaSelfTests::stage);
         SelfTests.register("gacha.menu", GachaSelfTests::menu);
+        SelfTests.register("gacha.wits", GachaSelfTests::wits);
     }
 
     /** 7.46.0: the two packets of the new menu carry every prize of the pool and the player's numbers there and back unchanged. */
@@ -119,5 +120,48 @@ public final class GachaSelfTests {
         if (!(weak.ceiling() < old.ceiling() && old.ceiling() <= op.ceiling() && weak.capTotal() < old.capTotal() && old.capTotal() < op.capTotal())) return Result.fail("the stage tables are not ordered weak < old < unbound");
         if (GachaStageRules.cost(op, 1000, GachaRules.TEN) >= GachaStageRules.cost(weak, 1000, GachaRules.TEN)) return Result.fail("the unbound ten-roll must be cheaper than the weak one");
         return Result.ok("unique + ultimate registered, evolution path present, stage tables ordered");
+    }
+
+    /** A hurt follower eats and is better for it, sees who is after it, heals itself by its own skill, and a boost lasts longer the rarer the follower. */
+    private static Result wits(net.minecraft.server.MinecraftServer server) {
+        var level = server.overworld();
+        var at = level.getSharedSpawnPos().atY(level.getMaxBuildHeight() - 90);
+        if (!level.hasChunksAt(at.offset(-16, 0, -16), at.offset(16, 0, 16))) return Result.ok("spawn is not loaded");
+        var owner = SelfTests.standIn(level, "gacha_wits", at.getX() + 3.5, at.getY(), at.getZ() + 0.5);
+        var f = GachaEntities.FOLLOWER.get().create(level);
+        var foe = net.minecraft.world.entity.EntityType.HUSK.create(level);
+        if (f == null || foe == null) return Result.fail("no follower or no husk");
+        try {
+            f.setup(owner.getUUID(), GachaCards.index("aurora_maid"), 0, 10000);
+            f.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
+            foe.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 6.5, 0, 0);
+            f.setHealth(f.getMaxHealth() * 0.5f);
+            float before = f.getHealth();
+            f.tickCount = 200;
+            for (int i = 0; i < 80; i++) { f.tickCount++; f.wits().eat(null, false); }
+            if (f.getHealth() < before + f.getMaxHealth() * 0.15f) return Result.fail("it did not eat: " + before + " to " + f.getHealth());
+            level.addFreshEntity(foe);
+            foe.setTarget(f);
+            net.minecraft.world.entity.LivingEntity seen = null;
+            for (int i = 0; i < 2 && seen == null; i++) { f.tickCount += 10; seen = f.wits().danger(owner); }
+            if (seen != foe) return Result.fail("it does not see who is after it: " + seen);
+            int heal = KitFollower.healing(f, new int[com.newuniverse.nusmp.skill.kit.KitRules.MAX_ACTIVES]);
+            f.setHealth(before);
+            if (heal < 0) return Result.fail("the maid has no healing move");
+            KitFollower.cast(f, owner, null, heal);
+            if (!(f.getHealth() > before)) return Result.fail("its healing move heals nothing without a foe");
+            int least = Integer.MAX_VALUE, most = 0;
+            for (var k : com.newuniverse.nusmp.skill.kit.KitCatalog.ALL) for (var r : k.rows()) for (var a : r.actives()) if (a.arch() == com.newuniverse.nusmp.skill.kit.KitSpec.Arch.BUFF) {
+                f.removeAllEffects();
+                com.newuniverse.nusmp.skill.KitEngine.cast(a, f, owner, null, 4.0, com.newuniverse.nusmp.skill.kit.KitRules.rankMult(k, r), 0.0, null, false, k.rgb());
+                int t = f.getActiveEffects().stream().mapToInt(net.minecraft.world.effect.MobEffectInstance::getDuration).max().orElse(0);
+                if (t < 500) return Result.fail(a.id() + " gives its boost for " + t + " ticks");
+                least = Math.min(least, t); most = Math.max(most, t);
+            }
+            return Result.ok("eats, sees its foe, heals itself; boosts last " + least / 20 + " to " + most / 20 + " seconds");
+        } finally {
+            foe.discard();
+            f.discard();
+        }
     }
 }

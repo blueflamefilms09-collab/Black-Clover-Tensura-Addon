@@ -21,7 +21,7 @@ import java.util.List;
 /**
  * Why (rule 23): admin way to test the Unlimited Gacha without waiting for the day or the cooldown. {@code /multiverse gacha status|rolls <player> <n>|shards <player> <n>|cooldown <player>|reset <player>|show <player> <rarity>} (permission 2).
  * {@code rolls} gives back n of today's rolls, {@code shards} adds Fate Shards (negative takes them), {@code cooldown} clears the roll cooldown, {@code reset} gives all of today's rolls, the cooldown and the pity back. {@code card <player> <card>} adds a card and calls its follower
- * (to look at it), {@code effect <move>} plays one of the approved move effects on the nearest follower of the one who asks (or on that player) without a cast: no damage, no cost. No tick work.
+ * (to look at it), {@code health <player> <percent>} hurts their followers and makes every move ready (to see them heal, eat and fall back), {@code effect <move>} plays one of the approved move effects on the nearest follower of the one who asks (or on that player) without a cast: no damage, no cost. No tick work.
  */
 public final class GachaCommand {
     private GachaCommand() {}
@@ -36,6 +36,7 @@ public final class GachaCommand {
                 .then(Commands.literal("card").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("card", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(GachaCards.ALL.stream().map(GachaCards.Card::id), b)).executes(GachaCommand::card))))
                 .then(Commands.literal("show").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("rarity", IntegerArgumentType.integer(0, 8)).executes(GachaCommand::show))))
+                .then(Commands.literal("health").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("percent", IntegerArgumentType.integer(1, 100)).executes(GachaCommand::health))))
                 .then(Commands.literal("effect").then(Commands.argument("move", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(FollowerFx.moves().stream().map(FollowerFx.Move::id), b)).executes(GachaCommand::effect)))
                 .then(Commands.literal("reset").then(Commands.argument("player", EntityArgument.player()).executes(c -> rolls(c, 100000))));
@@ -103,6 +104,22 @@ public final class GachaCommand {
         GachaService.show(p, r);
         c.getSource().sendSuccess(() -> Component.literal("Showing " + r + " to " + p.getName().getString() + ": only the animation, nothing is given."), false);
         return 1;
+    }
+
+    /** Sets the health of the player's followers, makes all their moves ready and lets them eat at once: to see them heal, eat and fall back. Says what each is doing. */
+    private static int health(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(c, "player");
+        int n = IntegerArgumentType.getInteger(c, "percent");
+        var all = GachaService.followers(p);
+        for (GachaFollowerEntity f : all) {
+            String was = f.wits().doing();
+            f.setHealth(f.getMaxHealth() * n / 100f);
+            f.wits().hungry();
+            f.readyAll();
+            c.getSource().sendSuccess(() -> Component.literal(f.getName().getString() + " has " + n + "% health and every move ready (it was " + was + ")."), false);
+        }
+        if (all.isEmpty()) c.getSource().sendFailure(Component.literal(p.getName().getString() + " has no follower out."));
+        return all.size();
     }
 
     private static int effect(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

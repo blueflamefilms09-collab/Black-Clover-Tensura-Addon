@@ -60,6 +60,19 @@ public final class KitRules {
     /** Share of maximum health a Heal move restores: its own per cent, a little more for a higher rank (x0.75 + a quarter of the rank multiplier, at most x1.5), 5 to 60 per cent. */
     public static double healShare(Active a, double rankMult) { return Math.min(0.6, Math.max(0.05, a.heal() / 100.0 * Math.min(1.5, 0.75 + rankMult * 0.25))); }
 
+    /**
+     * How long the caster and its friends keep the effect of a move, in ticks: 30 seconds for an SR follower up to about 130 for the ultimate of a SUR one. Level III and up lasts half as long (it nearly
+     * makes invulnerable), what comes along with an attack a third. Never shorter than the row says.
+     */
+    public static int buffTicks(Active a, double rankMult) {
+        if (a.self() == Eff.NONE || a.selfTicks() <= 0) return 0;
+        boolean support = a.arch() == Arch.BUFF || a.arch() == Arch.GUARD || a.arch() == Arch.HEAL || a.arch() == Arch.CONTROL;
+        double s = 30 + 22.5 * (Math.max(1.0, rankMult) - 1.0);
+        if (a.selfAmp() >= 2) s /= 2;
+        if (!support) s /= 3;
+        return Math.max(a.selfTicks(), (int) Math.round(s / 5) * 100);
+    }
+
     /** Absorption points of a Guard move: one point per 20 magicules of its price, x the rank multiplier, at most 40. */
     public static float absorb(Active a, double rankMult) { return (float) Math.min(40.0, a.cost() / 20.0 * rankMult); }
 

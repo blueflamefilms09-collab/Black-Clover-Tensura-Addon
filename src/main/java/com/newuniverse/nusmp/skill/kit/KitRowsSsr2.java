@@ -177,7 +177,7 @@ final class KitRowsSsr2 {
                                 .reach(9, 5).hurt(0.6, 8).foe(WEAK, 140, 1).shape("HERCULES_ROAR"),
                         a("granite_the_old_road", "The Old Road", "An old paved road lays itself down stone by stone, and they come along it, shield first.", DASH, 120, 200)
                                 .reach(10, 1.8).hurt(1.0, 6).shove(1.1).shape("EARTH_RAMPAGE"),
-                        a("granite_lion_of_the_mountain", "Lion of the Mountain", "The big one: a lion of living rock sits up behind them and lays its paws round everyone. Friends within six blocks get absorption hearts and Resistance II for twelve seconds.", GUARD, 360, 800)
+                        a("granite_lion_of_the_mountain", "Lion of the Mountain", "The big one: a lion of living rock sits up behind them and lays its paws round everyone. Friends within six blocks get absorption hearts and Resistance II for a good while.", GUARD, 360, 800)
                                 .reach(6, 6).own(RESIST, 240, 1).shove(0.9).shape("EARTH_RISE")));
         return kit("granite_warden", Rank.SSR, 0xFFB08BD8, "stone hammer and round lion shield", "granite and crystal", List.of(slab, weight, old),
                 "minecraft:bread", "minecraft:amethyst_cluster", "minecraft:gold_ingot", "minecraft:mushroom_stew");
