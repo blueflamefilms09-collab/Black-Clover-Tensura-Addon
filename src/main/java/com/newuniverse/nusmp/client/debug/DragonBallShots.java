@@ -157,7 +157,12 @@ final class DragonBallShots {
         ownView(20, CameraType.THIRD_PERSON_BACK);
         shot("saiyan_form_last_back", 2);
         op(20, SaiyanNet.OP_FORM_TOGGLE);
-        cmd(20, "summon minecraft:iron_golem " + X + " " + Y + " " + (Z + 10) + " {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+        cmd(20, "skilltest refill @s", "skilltest cooldowns @s", "effect clear @s", "summon minecraft:husk " + X + " " + Y + " " + (Z + 4) + " {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Health:1000f,attributes:[{id:\"minecraft:generic.max_health\",base:1000.0}]}");   // these two only lock on a real foe
+        cam(10, -9, 2.8, 2, 0, 1.4, 3);
+        tech("dragon_fist", SaiyanNet.OP_DRAGON);
+        cmd(10, "tp @s " + X + " " + Y + " " + Z + " 0 0");
+        tech("god_bind", SaiyanNet.OP_BIND);
+        cmd(100, "kill @e[type=minecraft:husk]", "summon minecraft:iron_golem " + X + " " + Y + " " + (Z + 10) + " {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
         cmd(20, "skilltest refill @s", "skilltest cooldowns @s", "effect clear @s");
         cam(10, -9, 2.8, 2, 0, 1.4, 5);
         tech("blast", SaiyanNet.OP_BLAST);
@@ -169,10 +174,6 @@ final class DragonBallShots {
         op(50, SaiyanNet.OP_SPIRIT_START);
         shot("tech_spirit_bomb_0_gather", 30);
         tech("spirit_bomb", SaiyanNet.OP_SPIRIT_RELEASE);
-        cmd(100, "kill @e[type=minecraft:iron_golem]", "summon minecraft:husk " + X + " " + Y + " " + (Z + 4) + " {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Health:1000f,attributes:[{id:\"minecraft:generic.max_health\",base:1000.0}]}");   // these two only lock on a real foe
-        tech("dragon_fist", SaiyanNet.OP_DRAGON);
-        cmd(10, "tp @s " + X + " " + Y + " " + Z + " 0 0");
-        tech("god_bind", SaiyanNet.OP_BIND);
         cmd(20, "kill @e[type=!minecraft:player]", "tp @s " + X + " " + Y + " " + Z + " 0 0", "item replace entity @s armor.head with anime_multiverse:saiyan_alloy_scouter",
                 "item replace entity @s armor.chest with anime_multiverse:saiyan_alloy_battle_armor", "item replace entity @s armor.legs with anime_multiverse:saiyan_alloy_waist_guard",
                 "item replace entity @s armor.feet with anime_multiverse:saiyan_alloy_greaves", "item replace entity @s weapon.mainhand with anime_multiverse:ruyi_power_pole");
@@ -207,6 +208,17 @@ final class DragonBallShots {
             cmd(50, "saiyan tree set @s " + step);
             cam(20, -1.8, 1.6, -2.6, 0, 0.8, 0);
             shot("tail_" + step, 2);
+        }
+        cmd(20, "kill @e[type=!minecraft:player]", "tp @s " + X + " " + Y + " " + Z + " 0 0", "gamemode creative @s",
+                "summon minecraft:husk " + X + " " + Y + " " + (Z + 9) + " {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+        for (var sig : com.newuniverse.nusmp.skill.SaiyanSignatureSkill.SIGNATURES) {      // every signature move, cast through the skill itself (creative: free)
+            cam(20, -9, 2.8, 2, 0, 1.4, 5);
+            run(6, mc -> ClientShot.onServer(mc, mc.player, sp -> {
+                var skill = com.newuniverse.nusmp.skill.SaiyanSignatureSkill.ALL.get(sig.id()).get();
+                skill.onPressed(skill.createDefaultInstance(), sp, 0, 0);
+            }));
+            shot(sig.id() + "_1", 8);
+            shot(sig.id() + "_2", 60);
         }
         ownView(5, CameraType.FIRST_PERSON);
     }
