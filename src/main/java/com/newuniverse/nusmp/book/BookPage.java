@@ -21,6 +21,11 @@ public record BookPage(String id, String name, String incantation, double costPe
         this(id, name, incantation, costPercent, costFloor, cooldown, cast, anim, null);
     }
 
+    /** The spell; while it runs its effects are known as this page's ({@link com.newuniverse.nusmp.vfx.SpellArts}). */
+    @Override public Cast cast() {
+        return (b, i, p, mode) -> com.newuniverse.nusmp.vfx.SpellArts.cast(com.newuniverse.nusmp.vfx.SpellArts.of(b.getRegistryName().getPath(), id), () -> cast.cast(b, i, p, mode));
+    }
+
     @FunctionalInterface
     public interface Cast {
         /** Do the spell. Return false if nothing happened (no cooldown, magicule refunded by not spending it). */

@@ -45,6 +45,8 @@ public final class SpellRuntime {
         final OnEnd onEnd;
         final Set<Entity> hit = new HashSet<>();
         boolean dead;
+        /** The page that fired it ({@code SpellArts}): its impact is drawn as that spell's. */
+        final int art = com.newuniverse.nusmp.vfx.SpellArts.now();
 
         Bolt(ServerPlayer owner, Vec3 pos, Vec3 vel, double radius, int life, boolean pierce, LivingEntity homing, OnHit onHit, OnEnd onEnd) {
             this.level = owner.serverLevel(); this.owner = owner; this.pos = pos; this.vel = vel; this.radius = radius;
@@ -76,7 +78,7 @@ public final class SpellRuntime {
         for (LivingEntity e : b.level.getEntitiesOfClass(LivingEntity.class, new AABB(b.pos, next).inflate(b.radius),
                 e -> e != b.owner && e.isAlive() && !e.isSpectator() && !e.isAlliedTo(b.owner))) {
             if (!b.hit.add(e)) continue;
-            b.onHit.hit(b, e);
+            com.newuniverse.nusmp.vfx.SpellArts.cast(b.art, () -> { b.onHit.hit(b, e); return true; });
             if (!b.pierce) { end(b, e.getBoundingBox().getCenter()); return; }
         }
         b.pos = next;
@@ -130,7 +132,7 @@ public final class SpellRuntime {
     private static void end(Bolt b, Vec3 at) {
         if (b.dead) return;
         b.dead = true;
-        if (b.onEnd != null) b.onEnd.end(b, at);
+        if (b.onEnd != null) com.newuniverse.nusmp.vfx.SpellArts.cast(b.art, () -> { b.onEnd.end(b, at); return true; });
     }
 
     // ---------------------------------------------------------------- zones & timers
@@ -144,11 +146,12 @@ public final class SpellRuntime {
 
     /** Runs step(age) every 'interval' ticks for 'ticks' ticks. */
     public static void zone(ServerLevel level, int ticks, int interval, IntConsumer step) {
-        ZONES.add(new Zone(level, level.getGameTime() + ticks, Math.max(1, interval), step, new long[]{0}));
+        int art = com.newuniverse.nusmp.vfx.SpellArts.now();
+        ZONES.add(new Zone(level, level.getGameTime() + ticks, Math.max(1, interval), art < 0 ? step : age -> com.newuniverse.nusmp.vfx.SpellArts.cast(art, () -> { step.accept(age); return true; }), new long[]{0}));
     }
 
     public static void later(ServerLevel level, int delay, Runnable run) {
-        LATER.add(new Later(level, level.getGameTime() + delay, run));
+        LATER.add(new Later(level, level.getGameTime() + delay, com.newuniverse.nusmp.vfx.SpellArts.kept(run)));
     }
 
     /** Places a block in an air/replaceable spot and removes it after 'ticks'. */

@@ -191,6 +191,7 @@ public final class FlowTrios {
     /** The size the drawing is asked for. {@code power}: as the server sent it. Every magic but Dark and Lightning is shown larger than it is sent since 0.57 (VfxInstance.scaleFor). */
     static float size(int id, float power, float dur, float len) {
         int g = id / 3; boolean large = g != DARK && g != LIGHTNING; if (power <= 0) power = 1;
+        if (g >= SPELLS + SpellLooks.COUNT) return id % 3 == ZONE ? Math.max(0.7f, Math.min(14, power)) : Math.max(0.25f, Math.min(4, power));      // a spell's own art is asked for in the size it was sent in
         return switch (id % 3) {
             case CAST -> Math.max(0.3f, Math.min(Math.min(3, power * (large ? 1.5f : 1)), 0.3f * len + 0.5f));
             case ZONE -> Math.max(0.7f, Math.min(14, power * (g == MERCURY || g == TRANSMUTATION || g == MODIFICATION || g == AIR || g == SMOKE || g == SNOW || g == ASH ? 1.5f : 1)));     // the true radius: these are sent as two thirds of it (SolidSpells.wide)
@@ -200,6 +201,7 @@ public final class FlowTrios {
 
     static void draw(MagicMesh m, int id, float t, float dur, float len, float size, int kind) {
         int g = id / 3, part = id % 3;
+        if (g >= SPELLS + SpellLooks.COUNT) { FlowSoft.floor = part == ZONE ? 0 : FlowSoft.AIR; MagicArts.draw(m, g - SPELLS - SpellLooks.COUNT, part, t, dur, len, size, kind); return; }
         if (g >= SPELLS) {                                                                       // a spell's own drawing: {@code kind} is its colour
             PaintSpells s = ART[g - SPELLS]; s.tint = kind; FlowSoft.floor = part == ZONE ? 0 : FlowSoft.AIR;
             if (part == CAST) s.cast(m, t, dur, len, size, 0); else if (part == ZONE) s.zone(m, t, dur, size); else s.burst(m, t, dur, size);

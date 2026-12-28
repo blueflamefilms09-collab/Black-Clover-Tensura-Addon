@@ -1,0 +1,24 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+/**
+ * The drawings of one magic, one for every spell in it. {@code spell} is the place of the spell's page id in {@link #pages}; the three frames are those of {@link FlowTrio}.
+ * Every number is in blocks and ticks, {@code t} runs from 0 to {@code dur}. No allocation per frame, no Minecraft class, render thread only.
+ */
+abstract class MagicArt {
+    /** The colour the spell was sent in (rgb). */
+    int tint;
+
+    /** The page ids it draws, append only. */
+    abstract String[] pages();
+
+    /** From the hand at 0,0,0 along +x to {@code len},0,0; y up. {@code p} 1 = a plain bolt. False = nothing of its own for this part: the magic's shared drawing is shown. */
+    boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { return false; }
+
+    /** On the ground (y 0) round 0,0,0 with the radius {@code r}. */
+    boolean zone(MagicMesh m, int spell, float t, float dur, float r) { return false; }
+
+    /** Round 0,0,0, the middle of a body; the ground is about one block lower. {@code p} 1 reaches two and a half blocks. */
+    boolean burst(MagicMesh m, int spell, float t, float dur, float p) { return false; }
+}

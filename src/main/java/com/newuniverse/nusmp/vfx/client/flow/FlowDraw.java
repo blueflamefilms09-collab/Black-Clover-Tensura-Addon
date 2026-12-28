@@ -34,7 +34,7 @@ public final class FlowDraw {
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f();
     private static final Vector3f EYE = new Vector3f(), RIGHT = new Vector3f(), UP = new Vector3f(), V = new Vector3f();
     private static final float[] QUAD = new float[12];
-    private static final int[] SEEN = new int[FlowSpells.values().length + FlowTrios.COUNT + com.newuniverse.nusmp.vfx.SpellLooks.COUNT * 3];
+    private static final int[] SEEN = new int[FlowSpells.values().length + FlowTrios.COUNT + (com.newuniverse.nusmp.vfx.SpellLooks.COUNT + com.newuniverse.nusmp.vfx.SpellArts.ROWS.size()) * 3];
     private static final int TRIOS = FlowSpells.values().length;
     private static int frame;
 

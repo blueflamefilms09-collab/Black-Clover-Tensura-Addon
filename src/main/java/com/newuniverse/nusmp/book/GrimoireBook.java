@@ -585,7 +585,7 @@ public abstract class GrimoireBook extends Skill {
     /** The same in another colour than the book's. */
     public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power) {
         long seed = p.serverLevel().random.nextLong(), tag = com.newuniverse.nusmp.vfx.SpellLooks.casting;
-        if (tag != 0 && shape.name().startsWith("PAINT")) seed = tag | seed & 0xFFFFFFFFL;                  // not the chant circle
+        if (tag != 0 && shape.name().startsWith("PAINT")) seed = tag | seed & 0xFFFFFFL;                  // not the chant circle
         vfx(p, shape, color, from, to, ticks, power, seed);
     }
 

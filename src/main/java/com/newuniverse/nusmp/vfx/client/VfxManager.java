@@ -353,6 +353,7 @@ public final class VfxManager {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         if (SolidSpells.flowing() && com.newuniverse.nusmp.vfx.SpellLooks.look(p.seed()) >= 0 && com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed()) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) return;
+        if (SolidSpells.flowing() && com.newuniverse.nusmp.vfx.SpellLooks.look(p.seed()) >= com.newuniverse.nusmp.vfx.SpellLooks.COUNT) { spawnArt(p); return; }
         if (p.shapeType() == VfxShape.FOLLOWER_FX && com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.asClassic(p)) {      // setting off, or Minimal particles: the shapes these moves had before
             for (VfxPayload old : com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.classic(p)) spawnUnguarded(old);
             return;
@@ -396,6 +397,20 @@ public final class VfxManager {
         if (def != null && def.shake() > 0 && inst.power >= 1.5f && shape != VfxShape.MAGIC_CIRCLE_EXPLOSION && shape != VfxShape.FLAME_EXPLOSION) {
             VfxShake.add(p.to(), def.shake() * inst.power, 8);
         }
+    }
+
+    /** A spell drawn by its own art ({@code SpellArts}), whatever shape carries it: no layer, model or sprite of that shape is started. */
+    private void spawnArt(VfxPayload p) {
+        VfxDefinitions.Def def = VfxDefinitions.get(p.shapeType());
+        AbstractVfxLayer own = layers.get(p.shapeType()), layer = layers.get(VfxShape.PAINT_TRAIL);
+        int color = p.color() != 0 ? p.color() : def != null && def.color() != 0 ? def.color() : 0xFFFFFFFF;
+        if (Minecraft.getInstance().options.particles().get() == ParticleStatus.MINIMAL) { dustFallback(p, color); return; }
+        int duration = p.duration() > 0 ? p.duration() : def != null && def.duration() > 0 ? def.duration() : own != null ? own.defaultDuration(p.shapeType()) : 20;
+        int cap = Math.min(MAX_ACTIVE, PerfSettings.vfxQuality().maxActive);
+        while (active.size() >= cap) active.remove(0).expire();
+        VfxInstance inst = new VfxInstance(p, layer, color, duration, Minecraft.getInstance().level);
+        active.add(inst);
+        VfxSounds.play(p.shapeType(), p.from(), inst.power);
     }
 
     public void tick() {

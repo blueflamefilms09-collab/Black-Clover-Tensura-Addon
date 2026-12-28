@@ -42,8 +42,18 @@ public final class VfxSpawn {
      */
     public static void send(ServerLevel level, VfxPayload payload) {
         if (!com.newuniverse.nusmp.perf.PerfBudgets.effectPacket(level.getGameTime())) return;
+        payload = tagged(payload);
         long t0 = com.newuniverse.nusmp.perf.PerfProbe.begin();
         PacketDistributor.sendToPlayersNear(level, null, payload.from().x, payload.from().y, payload.from().z, SEND_RANGE, payload);
         com.newuniverse.nusmp.perf.PerfProbe.end(SEND_SECTION, t0);
+    }
+
+    /** The payload with the tag of the spell that sends it ({@link SpellArts}), or itself. */
+    private static VfxPayload tagged(VfxPayload p) {
+        int now = SpellArts.now();
+        if (now < 0 || SpellLooks.look(p.seed()) >= 0) return p;
+        SpellArts.Row r = SpellArts.ROWS.get(now);
+        int part = r.parts()[p.shape()] - 1;
+        return part < 0 ? p : new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power() * r.scale()[p.shape()], p.followEntity(), SpellLooks.tag(SpellLooks.COUNT + now, part, p.seed()));
     }
 }

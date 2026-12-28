@@ -1,0 +1,4 @@
+# page part dur size len [tint]
+lion cast 34 1.2 12
+ring zone 60 4 8
+hit burst 20 1 8
