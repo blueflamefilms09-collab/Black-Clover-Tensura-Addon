@@ -261,6 +261,7 @@ public class NUSMP {
             com.newuniverse.nusmp.vfx.client.VfxClientEvents.init(modEventBus);
             com.newuniverse.nusmp.client.grimoire.GrimoireClient.init(modEventBus);
             com.newuniverse.nusmp.client.summon.grimoire.GrimoireKey.init(modEventBus);                                   // the Summoner grimoire key (B)
+            com.newuniverse.nusmp.client.grimoire.SpellPickerClient.init(modEventBus);                                 // the spell book and spell wheel keys
             com.newuniverse.nusmp.client.grimoire.GrimoireShelfClient.init(modEventBus);
             com.newuniverse.nusmp.client.grimoire.GrimoireFloatClient.init();
             com.newuniverse.nusmp.client.grimoire.GrimoireDistance.init(modEventBus);

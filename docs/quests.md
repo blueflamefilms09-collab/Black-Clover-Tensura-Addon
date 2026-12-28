@@ -110,6 +110,7 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `spirit.contract` | - | spirit contract signed |
 | `devil.union` | - | devil union |
 | `grimoire.despair` | - | a grimoire darkens through despair |
+| `grimoire.pick` | - | a spell is picked from the spell book or wheel |
 | `squad.created` | - | multiverse/Squads |
 | `squad.joined` | - | multiverse/Squads |
 | `squad.captain` | - | multiverse/Squads |

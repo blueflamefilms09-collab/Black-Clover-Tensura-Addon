@@ -68,6 +68,9 @@ add(st + "questionnaire", st + "first_grimoire", "The Wizard's Questions",
 add(st + "despair_leaf", st + "first_grimoire", "Never Give Up?",
     "\"Despair... and the fifth leaf opens. A devil likes a broken heart.\" - a voice in your grimoire. Die with a four-leaf or double-spade grimoire and come back with it darkened.",
     "anime_multiverse:grimoire_altar", ev("grimoire.despair"), frame="goal", xp=30)
+add(st + "spell_pick", st + "first_grimoire", "Straight to the Page",
+    "\"I already know which page I want.\" - a Magic Knight. Pick a spell from your spell book or spell wheel.",
+    "minecraft:book", ev("grimoire.pick"), xp=10)
 add(st + "meet_wizard", st + "first_grimoire", "A Word with the Wizard", "\"Ah, a new face. Sit down, sit down, I have questions for you.\" - the Tower Wizard. Speak with the wizard of a Grimoire Tower.",
     "minecraft:book", talk("anime_multiverse:tower_wizard"), xp=5)
 add(st + "tower_letter", "root", "A Letter with a Clover Seal", "\"A tower knows your name. Do not keep it waiting.\" - the letter. Read your Grimoire Summons: it tells you the way to the great Grimoire Tower.",

@@ -73,6 +73,13 @@ public final class GrimoireCommand {
                             ctx.getSource().sendSuccess(() -> Component.literal(text), false);
                             return 1;
                         })))
+                        .then(Commands.literal("pick").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("page", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0)).executes(ctx -> {
+                            ServerPlayer t = EntityArgument.getPlayer(ctx, "player");
+                            boolean done = com.newuniverse.nusmp.grimoireone.SpellPick.pick(t, com.newuniverse.nusmp.grimoireone.SpellPick.slot(t), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "page"));
+                            if (done) ctx.getSource().sendSuccess(() -> Component.literal("Picked."), true);
+                            else ctx.getSource().sendFailure(Component.literal("Refused: no grimoire on a slot, a sealed or missing page, or grimoire.spellPicker is off."));
+                            return done ? 1 : 0;
+                        }))))
                         .then(Commands.literal("despair").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {    // the death roll, forced
                             boolean done = com.newuniverse.nusmp.grimoire.LeafRules.despair(EntityArgument.getPlayer(ctx, "player"), 0.0);
                             if (done) ctx.getSource().sendSuccess(() -> Component.literal("The grimoire darkened."), true);

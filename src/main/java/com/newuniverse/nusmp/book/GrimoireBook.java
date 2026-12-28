@@ -269,6 +269,9 @@ public abstract class GrimoireBook extends Skill {
         return next;
     }
 
+    /** Flips the summoned grimoire to a page picked from the spell book or wheel. */
+    public void turnTo(ServerPlayer p, ManasSkillInstance i, int mode) { GrimoireSummon.onSpellSwitch(p, summonMagic(), getModeId(i, mode), false); }
+
     @Override public String getModeId(ManasSkillInstance instance, int mode) { BookPage p = page(mode); return p == null ? "none" : p.id(); }
 
     @Override

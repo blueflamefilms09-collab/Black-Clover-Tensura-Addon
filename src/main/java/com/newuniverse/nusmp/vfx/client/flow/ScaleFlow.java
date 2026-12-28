@@ -17,9 +17,10 @@ final class ScaleFlow implements FlowTrio {
     }
 
     private static final float[] DISH = {-0.16f, 0.001f, -0.15f, 0.45f, -0.11f, 0.75f, -0.04f, 0.95f, 0.03f, 1.02f, 0.02f, 0.93f, -0.06f, 0.6f, -0.08f, 0.001f};
-    private static final float[] BELL = {0, 0.001f, 0, 0.42f, 0.07f, 0.44f, 0.12f, 0.34f, 0.5f, 0.27f, 0.62f, 0.17f, 0.66f, 0.07f, 0.74f, 0.06f, 0.78f, 0.13f, 0.86f, 0.12f, 0.91f, 0.001f};
+    // a shop weight: straight sides, a short neck, a knob
+    private static final float[] WEIGHT = {0, 0.001f, 0, 0.33f, 0.05f, 0.36f, 0.50f, 0.36f, 0.55f, 0.32f, 0.56f, 0.09f, 0.66f, 0.07f, 0.71f, 0.15f, 0.82f, 0.15f, 0.86f, 0.001f};
 
-    private static void weight(MagicMesh m, float x, float y, float z, float s, float left) { if (s > 0.03f && left > 0.04f) lathe(m, x, y, z, s, BELL, m.some(10, 6), left); }
+    private static void weight(MagicMesh m, float x, float y, float z, float s, float left) { if (s > 0.03f && left > 0.04f) lathe(m, x, y, z, s, WEIGHT, m.some(10, 6), left); }
 
     /** A thick gold piece from one point to another, widest in the middle. */
     private static void rod(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, float r, float left) {
@@ -69,18 +70,18 @@ final class ScaleFlow implements FlowTrio {
 
     /** Scale Regulate: a balance hangs from his raised hand; he sets a weight in one pan, the other rises, and over the foe the same weight comes down inside a closing ring. */
     @Override public void cast(MagicMesh m, float t, float dur, float L, float p, int kind) {
-        if (p < 0.8f) { thrown(m, t, dur, L, p); return; }
+        if (p < 1.2f) { thrown(m, t, dur, L, p); return; }               // a volley: one weight a shot, never a row of balances in the face
         if (dur <= 12) { slide(m, t, dur, L); return; }
         float up = ease(t / (0.16f * dur)), fall = clamp((t - 0.2f * dur) / (0.3f * dur)), h = clamp((t - 0.5f * dur) / (0.5f * dur)), left = 1 - smooth((h - 0.6f) / 0.4f);
-        float tip = 0.34f * ease(fall * 1.3f) * (1 + 0.25f * sin(h * 18) * (1 - h)) - 0.05f * sin(t * 0.25f) * (1 - fall), s = 0.95f * p * left;
-        balance(m, 1.6f, 0.75f, 0.9f, 0.6f, 0.8f, s, 0.95f * p, -tip, up, false, PANS);
+        float tip = 0.34f * ease(fall * 1.3f) * (1 + 0.25f * sin(h * 18) * (1 - h)) - 0.05f * sin(t * 0.25f) * (1 - fall), q = Math.min(p, 1.2f), s = 0.75f * q * left;
+        balance(m, 2.4f, 0.9f, 1.4f, 0.6f, 0.8f, s, 0.75f * q, -tip, up, false, PANS);       // out to the side and small enough to see past
         if (up > 0.6f && left > 0.05f) {
             orb(m, PANS[0], PANS[1] + 0.12f * p, PANS[2], 0.09f * p, false, left);
             orb(m, PANS[3], PANS[4] + 0.12f * p, PANS[5], 0.09f * p, true, left);
             weight(m, PANS[3], PANS[4] - 0.03f * p + 0.9f * (1 - fall * fall), PANS[5], 0.36f * p, left);
         }
         if (fall > 0) {
-            float high = 2.5f - 1.9f * fall * fall, hit = clamp(h * 4), ws = 0.95f * p * (1 - smooth((h - 0.65f) / 0.3f));
+            float high = 2.5f - 1.9f * fall * fall, hit = clamp(h * 4), ws = 0.7f * q * (1 - smooth((h - 0.65f) / 0.3f));
             weight(m, L, h > 0 ? 0.6f - 0.25f * ease(hit) : high, 0, ws, 1);
             hoop(m, L, -0.85f, 0, 0, 1, 0, 1.5f - 0.75f * ease(fall + h), 0.05f, 0.05f, t * 0.05f, 28, GOLDD, SHINE, left);
             hoop(m, L, 0.0f, 0, 0, 1, 0, 1.0f - 0.4f * ease(fall + h), 0.028f, 0.028f, -t * 0.08f, 24, GOLDD, PALE, left * fall);
@@ -131,7 +132,7 @@ final class ScaleFlow implements FlowTrio {
     /** Scale Weigh: weights of every size drop out of the air and ring on the ground, gold rings running from each. */
     @Override public void burst(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), left = 1 - smooth((e - 0.65f) / 0.35f), main = clamp(e / 0.28f);
-        weight(m, 0, -0.9f + 3.0f * (1 - main * main), 0, 1.7f * p * left, 1);
+        weight(m, 0, -0.9f + 3.0f * (1 - main * main), 0, 0.8f * Math.min(p, 2.2f) * left, 1);       // the middle one is big, not a wall
         for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.4f, q = p * (1.2f + 0.5f * rnd(i, 2)), k = clamp((e - 0.05f - 0.04f * i) / 0.26f); if (k <= 0) continue;
             weight(m, q * cos(a), -0.9f + 2.6f * (1 - k * k), q * sin(a), (0.55f + 0.3f * rnd(i, 4)) * p * left, 1);
             if (k >= 1) ripple(m, q * cos(a), -0.88f, q * sin(a), 0, 1, 0, 0.8f * p, clamp((e - 0.31f - 0.04f * i) / 0.3f), GOLD); }
