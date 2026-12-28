@@ -15,6 +15,11 @@
 - **CHANGED:** staffs are held further in, so their heads stay on screen in your own view.
 - **REPLACED:** the icon of the Staff of the Magi.
 
+### Dragon Ball
+- **FIXED:** after a Saiyan race change the screen shows the right health (it could stay at 26 while the server had 1,326; no health was lost).
+- **FIXED:** `/saiyan tree set` cleans up the old branch's skills and form, as the wish does. Moving a player to a lower step also takes the higher step's Saiyan skills.
+- **FIXED:** the chat line "the Dragon Balls rise".
+
 ## 7.80.0: thirty outfit armours, a face for every dungeon theme, five painter spells
 
 ### Armour
