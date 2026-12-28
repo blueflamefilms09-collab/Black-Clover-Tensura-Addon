@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.skill.summon;
 
 import com.newuniverse.nusmp.audio.MobSoundSet;
 import com.newuniverse.nusmp.audio.ModSounds;
+import com.newuniverse.nusmp.audio.Cue;
 import com.newuniverse.nusmp.skill.rules.SummonVoices;
 
 import com.newuniverse.nusmp.skill.SummonerPower;
@@ -190,12 +191,12 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
     }
 
     // ---------------------------------------------------------------- voice: the mod's creature sound sets, by species. Performers and the setting summonSounds = false are silent.
-    private net.minecraft.sounds.SoundEvent voice(MobSoundSet.Cue cue) {
+    private net.minecraft.sounds.SoundEvent voice(Cue cue) {
         return isPerformer() || !com.newuniverse.nusmp.NUConfig.summonSounds() ? null : ModSounds.event(SummonVoices.family(species().id), cue);
     }
-    @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() { return voice(MobSoundSet.Cue.AMBIENT); }
-    @Override protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource src) { return voice(MobSoundSet.Cue.HURT); }
-    @Override protected net.minecraft.sounds.SoundEvent getDeathSound() { return voice(MobSoundSet.Cue.DEATH); }
+    @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() { return voice(Cue.AMBIENT); }
+    @Override protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource src) { return voice(Cue.HURT); }
+    @Override protected net.minecraft.sounds.SoundEvent getDeathSound() { return voice(Cue.DEATH); }
     @Override public int getAmbientSoundInterval() { return 320; }                                   // a swarm of followers must not chatter
     @Override protected float getSoundVolume() { return 0.55f; }
     @Override public float getVoicePitch() { return super.getVoicePitch() * MobSoundSet.sizeShift(species().height / 1.5f); }
@@ -204,7 +205,7 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
     public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
         if (isPerformer()) return false;
         boolean hit = realHit(target);
-        var swing = hit ? voice(MobSoundSet.Cue.ATTACK) : null;
+        var swing = hit ? voice(Cue.ATTACK) : null;
         if (swing != null) playSound(swing, getSoundVolume(), getVoicePitch());
         if (hit && target instanceof LivingEntity t) {
             switch (species().blow) {
