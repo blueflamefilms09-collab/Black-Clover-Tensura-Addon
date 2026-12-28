@@ -188,12 +188,12 @@ final class PaintSpells implements FlowTrio {
             ball(m, ex - 0.2f, top + 0.3f, -0.52f, 0.2f * (1 - out), dark, light, t);
             ripple(m, ex, top + 0.9f, 0, 0, 1, 0, 1.7f, (t - 9) / 8, 0xFFFFF0D0);
         }
-        grow(m, first, L, 0, 0, 1.4f);
+        grow(m, first, L, 0, 0, 1.4f, 0, 0);
     }
 
     /** The figure drawn since face {@code first}, made {@code k} times as large from the spot it stands on. */
-    private static void grow(MagicMesh m, int first, float x, float y, float z, float k) {
-        for (int i = first * 12, n = m.quads() * 12; i < n; i += 3) { m.pos[i] = x + (m.pos[i] - x) * k; m.pos[i + 1] = y + (m.pos[i + 1] - y) * k; m.pos[i + 2] = z + (m.pos[i + 2] - z) * k; }
+    private static void grow(MagicMesh m, int first, float x, float y, float z, float k, float dx, float dz) {
+        for (int i = first * 12, n = m.quads() * 12; i < n; i += 3) { m.pos[i] = x + dx + (m.pos[i] - x) * k; m.pos[i + 1] = y + (m.pos[i + 1] - y) * k; m.pos[i + 2] = z + dz + (m.pos[i + 2] - z) * k; }
     }
 
     /** Deux Tempêtes of Fire and Ice: two twisters of paint, one burning and one freezing, ride round the caster where the spell hurts. */
@@ -217,7 +217,6 @@ final class PaintSpells implements FlowTrio {
                 if (k == 0) point3(m, x, y, z, 0, 0.42f * (1 - f), 0, 0.09f * (1 - f), 0.02f, 0.35f, 1, 5, turn, 0xFFD23A08, 0xFFFFE27A, 1);
                 else crystal(m, x, y, z, -sin(turn) * 0.16f, 0.06f, cos(turn) * 0.16f, 0.09f * (1 - f * 0.5f), turn, ICED, WHITE, 1);
             }
-            m.light(cx, 0.6f, cz, 1.6f * up, k == 0 ? HOT : ICE, 0.45f * up);
         }
     }
 
@@ -225,6 +224,7 @@ final class PaintSpells implements FlowTrio {
     private void godsGame(MagicMesh m, float t, float dur, float p) {
         float in = ease(t / 12), left = 1 - smooth((t - dur + 12) / 12), up = in * left; if (up < 0.04f) return;
         int dark = 0xFF9A6A10, light = 0xFFFFDC6A, white = 0xFFFFF6E0, shade = 0xFFC8B890;
+        int first = m.quads();
         float z = -1.9f, sway = 0.05f * sin(t * 0.06f), h = -1 + 3.3f * up;
         limb(m, 0, -1, z, sway, h - 0.3f, z, 1.0f * up, 0.55f * up, dark, light);
         limb(m, -1.05f * up, h - 0.15f, z, 1.05f * up, h - 0.15f, z, 0.34f * up, 0.34f * up, dark, light);
@@ -238,12 +238,12 @@ final class PaintSpells implements FlowTrio {
         }
         hoop(m, sway, h + 0.75f * up, z - 0.35f, 0, 0, 1, 0.95f * up, 0.09f * up, 0.09f * up, t * 0.04f, 32, dark, white, 1);
         for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + t * 0.02f; point3(m, sway + cos(a) * 1.05f * up, h + 0.75f * up + sin(a) * 1.05f * up, z - 0.35f, cos(a) * 0.5f, sin(a) * 0.5f, 0, 0.08f * up, 0.02f, 0.3f, 0.4f, 4, 0, dark, white, 1); }
+        grow(m, first, 0, 0, z, 1, -2.7f, 1.5f);
         for (int k = 0; k < 3; k++) {      // the bend in the world a shot follows
             int n = m.some(16, 8);
             for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = k * TAU / 3 + t * 0.09f + f * 1.6f; X[i] = cos(a) * 1.9f; Z[i] = sin(a) * 1.9f; Y[i] = -0.3f + 0.55f * k + 0.3f * sin(a * 2); W[i] = 0.17f * sin(f * PI) * up; PaintingFlow.A[i] = 0; PaintingFlow.B[i] = 1; PaintingFlow.C[i] = 0; }
             PaintingFlow.stroke(m, n, dark, white, 50 + k);
         }
-        m.light(sway, h + 0.3f, z, 1.8f * up, 0xFFFFE9A6, 0.35f * up);
     }
 
     /** Master of Valhalla: the painted giant with the winged helmet and spear stands up behind him and calls tornadoes that tear down the path ahead. */
@@ -268,7 +268,7 @@ final class PaintSpells implements FlowTrio {
         ball(m, x + 0.92f, h - 0.2f, 1.5f * up, 0.28f * up, skin, skinl, t);
         limb(m, x + 0.9f, 0, 1.5f * up, x + 0.9f, h + 2.1f * up, 1.5f * up, 0.09f * up, 0.09f * up, 0xFF5A2C12, 0xFFC98A4C);
         point3(m, x + 0.9f, h + 2.0f * up, 1.5f * up, 0, 1.1f * up, 0, 0.28f * up, 0.05f, 0.3f, 0.4f, 6, 0, steel, white, 1);
-        grow(m, first, x, 0, 0, 1.45f);
+        grow(m, first, x, 0, 0, 1.45f, 4.1f, -4.2f);
         float go = clamp((t - 8) / 18); if (go <= 0) return;
         for (int k = -1; k <= 1; k++) {
             float cx = mix(0.5f, L * (k == 0 ? 1 : 0.85f), ease(go)), cz = k * 2.6f + 0.4f * sin(t * 0.3f + k * 2), rise = smooth(go * 4) * left;
@@ -314,7 +314,7 @@ final class PaintSpells implements FlowTrio {
         point3(m, back, 0, 0, tipx - back, 0, 0, 0.62f * left, 0.45f, 0.25f, 0.24f, 6, 0, dark, light, 1);
         point3(m, back + 0.1f, 0, -1.3f * left, 0, 0, 2.6f * left, 0.24f * left, 0.12f, 0.5f, 1, 6, 0, dark, light, 1);
         point3(m, back, 0, 0, -1.2f * form, 0, 0, 0.17f * left, 0.12f, 0.4f, 1, 6, 0, 0xFF8A5A14, 0xFFFFDC7A, 1);
-        m.light(mix(back, tipx, 0.5f), 0, 0, 1.8f * left, light, 0.7f * left);
+        m.light(mix(back, tipx, 0.5f), 0, 0, 0.8f * left, light, 0.3f * left);
         int[] high = {0xFFFF5A3A, 0xFF4AA8FF, 0xFF7CF0B0, 0xFFB0864A};      // shortcut: a small array a frame for a second or two; make it a field if a profile shows it
         for (int k = 0; k < 4; k++) {
             int n = m.some(16, 8);
