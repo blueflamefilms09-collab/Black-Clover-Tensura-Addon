@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_marchosias); 6 parts
-place -0.13856 -0.13856 45.000 0.059365 -12.600
+place 0.04246 0.04246 45.000 0.042536 -12.600
 gripxyz 0.000 0.000 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

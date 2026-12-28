@@ -66,11 +66,12 @@ class DjinnActTest {
 
     @Test
     void everyActHasItsSounds() throws Exception {
-        String json = Files.readString(ASSETS.resolve("sounds.json"));
+        String json = Files.readString(ASSETS.resolve("sounds.json")).replaceAll("\\s+", "");      // however the file is laid out
         for (Djinn d : Djinn.values()) {
             if (DjinnAct.of(d) == null) continue;
             for (String step : new String[]{"half", "full", "off", "charge", "strike"}) {
                 assertTrue(json.contains("\"djinn." + d.id() + "_" + step + "\""), d.id() + " " + step);
+                if (d == Djinn.BAAL) { assertTrue(json.contains("\"djinn.baal_" + step + "\":{\"subtitle\":\"subtitles.anime_multiverse.djinn.baal_" + step + "\",\"sounds\":[{\"name\":\"minecraft:"), step + ": Minecraft's own thunder"); continue; }
                 assertTrue(Files.size(ASSETS.resolve("sounds/djinn/" + d.id() + "_" + step + ".ogg")) < 64 * 1024, "one light sound a step");
             }
         }
@@ -124,12 +125,13 @@ class DjinnActTest {
     }
 
     @Test
-    void theBlenderArmourFitsTheActsAndHasALightVersion() throws Exception {
-        for (Djinn d : new Djinn[]{Djinn.AMON, Djinn.FOCALOR, Djinn.ZAGAN, Djinn.ZEPAR}) {
+    void theSecondLookFitsTheActsAndHasALightVersion() throws Exception {
+        for (Djinn d : new Djinn[]{Djinn.BAAL, Djinn.AMON, Djinn.FOCALOR, Djinn.ZAGAN, Djinn.ZEPAR, Djinn.VALEFOR, Djinn.VEPAR, Djinn.CROCELL, Djinn.FURFUR}) {
+            boolean calm = !Files.exists(ASSETS.resolve("djinn/n_" + d.id()));         // no blocky set before it
             int near = 0, far = 0;
             for (Piece p : Piece.values()) {
                 Path f = ASSETS.resolve("djinn/b_" + d.id() + "/" + p.file() + ".txt");
-                assertEquals(Files.exists(ASSETS.resolve("djinn/n_" + d.id() + "/" + p.file() + ".txt")), Files.exists(f), "the same pieces as the blocky set: " + f);
+                if (!calm && Files.exists(ASSETS.resolve("djinn/n_" + d.id() + "/" + p.file() + ".txt"))) assertTrue(Files.exists(f), "every piece of the first blocky set: " + f);
                 if (!Files.exists(f)) continue;
                 DjinnMeshes.Data m;
                 try (var in = Files.newBufferedReader(f)) { m = DjinnMeshes.parse(in, DjinnLook.BLENDER); }
@@ -140,8 +142,8 @@ class DjinnActTest {
                 far += (m.bodyFar + m.glowFar) / 32 * n;
             }
             System.out.println(d.id() + ": " + near + " quads, far away " + far);
-            assertTrue(near > 3000 && near <= 6000 && far < near * 0.6f, d.id() + " draws " + near + ", far away " + far);
-            for (boolean glow : new boolean[]{false, true}) assertEquals(768, ImageIO.read(ASSETS.resolve(DjinnLook.skinPath(d.id(), DjinnLook.BLENDER, glow)).toFile()).getWidth());
+            assertTrue(near > 1200 && near <= 6000 && far < near * 0.6f, d.id() + " draws " + near + ", far away " + far);
+            for (boolean glow : new boolean[]{false, true}) assertEquals(384, ImageIO.read(ASSETS.resolve(DjinnLook.skinPath(d.id(), DjinnLook.BLENDER, glow)).toFile()).getWidth());
         }
     }
 

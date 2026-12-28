@@ -10340,7 +10340,15 @@
     "subtitle": "subtitles.anime_multiverse.djinn.baal_half",
     "sounds": [
       {
-        "name": "anime_multiverse:djinn/baal_half",
+        "name": "minecraft:item/trident/thunder1",
+        "volume": 0.7,
+        "pitch": 1.15,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "minecraft:item/trident/thunder2",
+        "volume": 0.7,
+        "pitch": 1.15,
         "attenuation_distance": 48
       }
     ]
@@ -10349,7 +10357,21 @@
     "subtitle": "subtitles.anime_multiverse.djinn.baal_full",
     "sounds": [
       {
-        "name": "anime_multiverse:djinn/baal_full",
+        "name": "minecraft:ambient/weather/thunder1",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder2",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder3",
+        "volume": 1.0,
+        "pitch": 1.0,
         "attenuation_distance": 48
       }
     ]
@@ -10358,7 +10380,21 @@
     "subtitle": "subtitles.anime_multiverse.djinn.baal_off",
     "sounds": [
       {
-        "name": "anime_multiverse:djinn/baal_off",
+        "name": "minecraft:ambient/weather/thunder1",
+        "volume": 0.35,
+        "pitch": 0.7,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder2",
+        "volume": 0.35,
+        "pitch": 0.7,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder3",
+        "volume": 0.35,
+        "pitch": 0.7,
         "attenuation_distance": 48
       }
     ]
@@ -10394,7 +10430,15 @@
     "subtitle": "subtitles.anime_multiverse.djinn.baal_charge",
     "sounds": [
       {
-        "name": "anime_multiverse:djinn/baal_charge",
+        "name": "minecraft:item/trident/thunder1",
+        "volume": 0.8,
+        "pitch": 0.8,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "minecraft:item/trident/thunder2",
+        "volume": 0.8,
+        "pitch": 0.8,
         "attenuation_distance": 24
       }
     ]
@@ -10403,7 +10447,21 @@
     "subtitle": "subtitles.anime_multiverse.djinn.baal_strike",
     "sounds": [
       {
-        "name": "anime_multiverse:djinn/baal_strike",
+        "name": "minecraft:ambient/weather/thunder1",
+        "volume": 1.0,
+        "pitch": 0.85,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder2",
+        "volume": 1.0,
+        "pitch": 0.85,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder3",
+        "volume": 1.0,
+        "pitch": 0.85,
         "attenuation_distance": 24
       }
     ]

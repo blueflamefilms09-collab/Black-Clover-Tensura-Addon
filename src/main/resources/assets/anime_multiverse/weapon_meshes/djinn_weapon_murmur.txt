@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_murmur); 6 parts
-place -0.37778 -0.37778 45.000 0.053738 -13.100
+place -0.16551 -0.16551 45.000 0.030703 -13.100
 gripxyz 0.000 2.200 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

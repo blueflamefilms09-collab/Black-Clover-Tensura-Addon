@@ -60,7 +60,7 @@ final class DjinnActVinea extends DjinnAct {
             M.set(l == 0 ? BODY.legL : BODY.legR).translate(0f, 11.5f, -1.6f + 1.6f * BODY.swim).rotateY(-side * 9f * RAD).rotateX((80f * BODY.swim + whip) * RAD);
             g.put(Piece.FIN, M, (0.62f + 0.4f * BODY.swim) * back(clamp(on)) * (1f - y * y), 1f - y * y, clamp(1f - on * 0.5f) * 0.7f + y * 0.7f, 1f);
         }
-        float x = clamp((c.full - MOON) / 20f), y = clamp((off - 8f) / 14f);     // the moon rises out of the water, and sets again
+        float x = clamp((c.full - MOON) / 20f), y = Math.max(clamp((off - 8f) / 14f), 1f - passes(c.full - MOON));     // the moon rises out of the water, and sets again
         if (x <= 0f || y >= 1f) return;
         M.set(BODY.body).translate(0f, 3f + 30f * (1f - ease(x)) + 30f * y * y, 5f).rotateZ(5f * sin(c.now * 0.05f) * RAD);
         g.put(Piece.BACKDROP, M, 0.55f + 0.45f * ease(x) - 0.4f * y, clamp(x * 3f) * (1f - y * y), (1f - x) * (1f - x) * 0.7f + y * 0.7f, 1f);
