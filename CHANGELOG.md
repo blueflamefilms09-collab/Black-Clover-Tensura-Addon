@@ -1,5 +1,11 @@
 # Changelog
 
+## Next release (in the tree, not built yet)
+
+### Grimoires
+- **REPLACED (look only):** six Painting Magic spells are painted as creatures of legend: Souterrain Groundswell, Sirene's Game, Four-Headed Lindworm, Phantom Dragon Vouivre's Shout, Souterrain Giant and Twilight of Valhalla. In God's Game the cloud god's face can be seen now. Damage, cooldowns and timing are the same.
+- **KEPT:** the older looks, with `visual.flowingMagic` off.
+
 ## 7.82.1: a relic the Order takes off you is gone on your own screen too
 
 ### Relics

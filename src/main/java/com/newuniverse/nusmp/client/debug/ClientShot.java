@@ -484,14 +484,16 @@ public final class ClientShot {
                 stage = 1321;
                 wait = 1;
             }
-            case 2200, 2201, 2202, 2203, 2204, 2205, 2206, 2207, 2208, 2209, 2210, 2211, 2212, 2213 -> {      // Painting Magic, each spell's own drawing as the game sends it (commit token [shot-paint])
+            case 2200, 2201, 2202, 2203, 2204, 2205, 2206, 2207, 2208, 2209, 2210, 2211, 2212, 2213, 2214, 2215, 2216, 2217, 2218, 2219, 2220, 2221, 2222, 2223, 2224, 2225, 2226, 2227, 2228, 2229, 2230 -> {      // Painting Magic, each spell's own drawing as the game sends it (commit token [shot-paint])
                 int n = stage - 2200;
                 if (n > 0) shot(mc, "paint_" + n);
                 if (n == 0) { mc.options.hideGui = true; mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); }
                 if (n == 11) mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);      // the caster's own view of the two that stay with him
-                if (n == 13) { stage = 2100; wait = 10; break; }      // then the spell book
+                if (n == 13) mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                if (n == 29) mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                if (n == 30) { stage = 2100; wait = 10; break; }      // then the spell book
                 onServer(mc, p, sp -> paint(sp, n));
-                stage++; wait = new int[]{40, 12, 45, 16, 30, 14, 40, 34, 20, 13, 24, 34, 34}[n];      // how long after its start each one is photographed
+                stage++; wait = new int[]{40, 12, 45, 16, 30, 14, 40, 34, 20, 13, 24, 34, 34, 14, 26, 42, 72, 12, 42, 72, 14, 26, 24, 14, 12, 12, 14, 14, 8, 26}[n];      // how long after its start each one is photographed
             }
             case 2100 -> {      // the spell book and the spell wheel, through the real slot and packet (commit token [shot-picker])
                 onServer(mc, p, sp -> {
@@ -1838,6 +1840,20 @@ public final class ClientShot {
                 int[] cols = {0xFF5A3A, 0x4AA8FF, 0x7CF0B0, 0xB0864A, 0xFFE65A};
                 if (n == 10) for (int k = 0; k < 5; k++) art(sp, com.newuniverse.nusmp.vfx.SpellLooks.QUINTET, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, eye.add(k - 2, -0.4, 0), at.add((k - 2) * 2.5, 1, 9), cols[k], 40, 0.8f);
             }
+            // the legends: first as their painter sees them, then (18 on) as others do; 23, 25 and 27 show the one before a little later
+            case 13 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.GROUNDSWELL, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at, at.add(0, 0, 13), 0xB0864A, 34, 1f);
+            case 14, 29 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.LINDWORM, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at, at.add(0, 0, 14), com.newuniverse.nusmp.vfx.SpellLooks.aim(0, 14), 48, 1f);
+            case 15 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.EARTH_GIANT, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at.add(0, 0, 10), at.add(0, 0, 20), 0xB0864A, 80, 1f);
+            case 16 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.TWILIGHT, com.newuniverse.nusmp.vfx.SpellLooks.ZONE, null, at, at.add(0, 1, 0), 0xFFC84A, 84, 6f);
+            case 17 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.VOUIVRE, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at, at.add(0, 0, 14), com.newuniverse.nusmp.vfx.SpellLooks.aim(0, 30), 48, 1f);
+            case 18 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.EARTH_GIANT, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at.add(4, 0, 9), at.add(-6, 0, 9), 0xB0864A, 80, 1f);
+            case 19 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.TWILIGHT, com.newuniverse.nusmp.vfx.SpellLooks.ZONE, null, at.add(3, 0, 19), at.add(3, 1, 19), 0xFFC84A, 84, 6f);
+            case 20 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.SIRENS, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, eye, eye.add(0, 0, 13), 0x3A7BFF, 34, 1f);
+            case 21 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.LINDWORM, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at.add(8, 0, 11), at.add(-6, 0, 11), com.newuniverse.nusmp.vfx.SpellLooks.aim(0, 14), 48, 1f);
+            case 22 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.VOUIVRE, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at.add(-5, 0, 20), at.add(-5, 0, 6), com.newuniverse.nusmp.vfx.SpellLooks.aim(0, 30), 48, 1f);
+            case 24 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.SIRENS, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, eye.add(7, 0, 9), eye.add(-6, 0, 9), 0x3A7BFF, 34, 1f);
+            case 26 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.GROUNDSWELL, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at.add(7, 0, 11), at.add(-6, 0, 11), 0xB0864A, 34, 1f);
+            case 28 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.VOUIVRE, com.newuniverse.nusmp.vfx.SpellLooks.BURST, null, at.add(0, 2, 7), at.add(0, 2, 7), 0xFFC84A, 22, 0.53f);
             default -> { }
         }
     }
