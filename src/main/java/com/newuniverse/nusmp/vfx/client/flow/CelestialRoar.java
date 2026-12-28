@@ -245,19 +245,19 @@ float cxx = x + dx * p * 0.9f, cy = y + dy * p * 0.9f, cz = z + dz * p * 0.9f, l
             float out = until - (until / 5) * (4 - i), dead = t - out, on = close * (1 - smooth(dead / 5)), a = spin + TAU * i / 5, d = r * (1 + 1.6f * (1 - close)), x = cos(a) * d, z = sin(a) * d, y = my + 0.20f * high * sin(a * 1f + seed) - down;
             if (dead > FADE) continue;
             if (dead > 0) { m.light(x, y, z, 0.35f * (1 - dead / FADE), HOT, 1 - dead / FADE); continue; }
-            star(m, x, y, z, 0.15f * (0.9f + 0.1f * sin(t + i)), on, t * 0.1f + i);
+            star(m, x, y, z, 0.20f * (0.9f + 0.1f * sin(t + i)), on, t * 0.1f + i);
             int j = i + 1; if (i == 4) j = 0;                                                       // the link to the next star that still burns
             while (j != i && t > until - (until / 5) * (4 - j)) j = (j + 1) % 5;
             if (j != i) {
                 float b = spin + TAU * j / 5; if (b < a) b += TAU;
                 int n = m.some(7, 3);
                 for (int k = 0; k < n; k++) { float g = k / (n - 1f), c = mix(a, b, g); X[k] = cos(c) * d; Y[k] = my + 0.20f * high * sin(c + seed) - down; Z[k] = sin(c) * d; }
-                crook(n, 0.07f, 760 + i * 5 + seed, t, true); bolt(m, n, 0.075f, 0, 1.01f, on, t, i % 2 == 0 ? HOT : LILAC);
+                crook(n, 0.07f, 760 + i * 5 + seed, t, true); bolt(m, n, 0.10f, 0, 1.01f, on, t, i % 2 == 0 ? HOT : LILAC);
             }
             float gx = cos(a) * r * 1.55f, gz = sin(a) * r * 1.55f;                                 // and the thread that pulls it down
             int legs = m.some(5, 3);
             for (int k = 0; k < legs; k++) { float g = k / (legs - 1f); X[k] = mix(x, gx, g); Y[k] = mix(y, 0.05f, g); Z[k] = mix(z, gz, g); }
-            crook(legs, 0.045f, 790 + i * 3 + seed, t, true); bolt(m, legs, 0.042f, 0, clamp((s - 1) / 3), on * 0.85f, t, LILAC);
+            crook(legs, 0.045f, 790 + i * 3 + seed, t, true); bolt(m, legs, 0.055f, 0, clamp((s - 1) / 3), on * 0.85f, t, LILAC);
             float p = frac(t * 0.09f + i * 0.37f); m.sprite(SOFT, true, mix(x, gx, p), mix(y, 0.05f, p), mix(z, gz, p), 0.07f, 0, alpha(GOLD, on * close));
             m.sign(SPARK, true, gx, 0.05f, gz, 0, 1, 0, 0.16f, a, alpha(HOT, on * close));
         }

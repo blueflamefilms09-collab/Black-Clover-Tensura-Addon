@@ -242,7 +242,7 @@ public final class ThunderFlow {
             }
             float rise = (float) (feet.y - at.y);
             if (own) {
-                float tilt = 0.29f - (float) Math.toRadians(Math.clamp(cat.getXRot(), -45f, 50f)), big = 1.6f, far = 7.5f;
+                float tilt = 0.31f - (float) Math.toRadians(Math.clamp(cat.getXRot(), -45f, 50f)), big = 1.95f, far = 7.5f;
                 Vec3 eye = feet.add(0, cat.getEyeHeight(), 0), ahead = new Vec3(Math.sin(yaw) * Math.cos(tilt), Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt)), side = new Vec3(Math.cos(yaw), 0, -Math.sin(yaw)), high = ahead.cross(side);
                 float room = 1;
                 for (int i = 0; i < 5; i++) {                                                       // its middle, chin, crown and both cheeks
@@ -251,7 +251,7 @@ public final class ThunderFlow {
                     room = Math.min(room, (float) ((free(world, eye, to.scale(1 / l), l + 0.5, l + 0.5) - 0.5) / l));
                 }
                 room = Math.max(0.28f, room);
-                size = big * room; bow = tilt - 0.17f; x = 0.2f * room; y = rise + cat.getEyeHeight() + (float) Math.sin(tilt) * far * room; z = (float) Math.cos(tilt) * far * room;
+                size = big * room; bow = tilt - 0.19f; x = 0.2f * room; y = rise + cat.getEyeHeight() + (float) Math.sin(tilt) * far * room; z = (float) Math.cos(tilt) * far * room;
             } else {
                 float tall = cat == null ? 1.8f : cat.getBbHeight(), roof = tall - 0.6f + (float) free(world, feet.add(0, tall - 0.6, 0), up, 6.5, 6.5) - 0.2f;
                 size = Math.clamp((roof - tall - 0.2f) / 2.5f, 0.5f, 1.75f); bow = 0.28f; x = 0;

@@ -10,9 +10,12 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
  * the skill reaches; to every foe a star flies out of the head and closes a chain of five round it ({@link #chain}). One goes out each second, the last one when the weight is off. No allocation per frame, no Minecraft class.
  */
 final class CelestialRoar {
-    static final float ROAR = 11, TICKS = 38, FLY = 5;
+    static final float ROAR = 11, TICKS = 38, FLY = 5, FADE = 8;
     /** Set before {@link #draw}: where the head hangs, how large it is, which way it looks (0 = where she looks) and how far it bows; how far the voice goes. */
     static float hx, hy = 4.7f, hz = 0.3f, size = 1.75f, turn, bow = 0.28f, reach = 8;
+    /** How much higher than her feet the ground is in 16 directions (from ahead over +x), at a third, two thirds and the whole of the reach. */
+    static final int WAYS = 16;
+    static final float[] LEVEL = new float[WAYS * 3];
     /** Right half of the head from the crown over ear, ruff and cheek to the lip: x, y, z. */
     private static final float[][] SIDE = {{0, 0.84f, 0.05f}, {0.24f, 0.88f, 0}, {0.44f, 0.88f, -0.05f}, {0.48f, 1.08f, -0.10f}, {0.64f, 1.20f, -0.14f}, {0.82f, 1.14f, -0.16f}, {0.92f, 0.94f, -0.16f}, {0.92f, 0.68f, -0.14f}, {1.02f, 0.44f, -0.18f}, {1.16f, 0.22f, -0.26f},
             {1.03f, 0.10f, -0.18f}, {1.19f, -0.14f, -0.28f}, {1.00f, -0.20f, -0.16f}, {1.06f, -0.50f, -0.22f}, {0.76f, -0.40f, -0.02f}, {0.56f, -0.22f, 0.18f}, {0.36f, -0.14f, 0.42f}, {0.16f, -0.27f, 0.54f}, {0, -0.19f, 0.58f}};
@@ -24,6 +27,14 @@ final class CelestialRoar {
             {0.30f, -0.10f, 0.48f, 0.80f, -0.02f, 0.44f, 1.42f, -0.10f, 0.30f}, {0.30f, -0.15f, 0.48f, 0.78f, -0.20f, 0.44f, 1.36f, -0.38f, 0.30f}};
     private static final float[] P = new float[3], V = new float[10];
     private CelestialRoar() {}
+
+    /** The ground under a place, softly from sample to sample. */
+    private static float under(float x, float z) {
+        float a = (float) Math.atan2(x, z) / TAU * WAYS, d = clamp((float) Math.sqrt(x * x + z * z) / reach) * 3;
+        int i = (int) Math.floor(a), j = Math.min(2, (int) d); float f = a - i, g = d - j;
+        return mix(mix(sample(i, j - 1), sample(i + 1, j - 1), f), mix(sample(i, j), sample(i + 1, j), f), g);
+    }
+    private static float sample(int i, int j) { return j < 0 ? 0 : LEVEL[Math.floorMod(i, WAYS) * 3 + j]; }
 
     /** A place of the head in the world. */
     private static void at(float x, float y, float z) {
@@ -140,7 +151,7 @@ final class CelestialRoar {
         m.sprite(SOFT, true, P[0], P[1], P[2], size * (0.34f + 0.14f * roar), 0, alpha(GOLD, 0.40f * open));
         for (int pass = 0; pass < 3; pass++) {                                                      // the dark lid, the gold, the slit
             for (int k = 0; k < 7; k++) for (int e = -1; e <= 1; e += 2) {
-                float f = k / 6f, w = ((float) Math.pow(sin(PI * f), 0.8f) * (0.100f - 0.02f * roar) + (pass == 0 ? 0.030f : 0)) * open, x = mix(0.15f, 0.56f, f), y = mix(0.15f, 0.31f, f);
+                float f = k / 6f, w = ((float) Math.pow(Math.max(0, sin(PI * f)), 0.8f) * (0.100f - 0.02f * roar) + (pass == 0 ? 0.030f : 0)) * open, x = mix(0.15f, 0.56f, f), y = mix(0.15f, 0.31f, f);
                 if (pass == 2) { x = 0.355f + e * 0.022f * sin(PI * f); y = 0.235f + 0.175f * (f - 0.5f) * open; w = 0; }
                 at(s * x, y + e * w, 0.44f - 0.30f * x + 0.02f * pass); m.node(P[0], P[1], P[2], 0.5f, 0.5f, alpha(pass == 0 ? 0xFF0A0214 : pass == 1 ? blend(GOLD, e > 0 ? 0xFFFF8A00 : 0xFFFFF6C8, e > 0 ? 0.35f : 0.6f) : NIGHT, open));
             }
@@ -180,13 +191,16 @@ final class CelestialRoar {
     private static void ground(MagicMesh m, float t) {
         float q = t - ROAR, r = reach * ran(q), on = smooth(q / 2) * (1 - smooth((q - 12) / 12));
         if (q <= 0) return;
-        m.sign(SOFT, false, 0, 0.03f, 0, 0, 1, 0, r * 1.35f, 0, alpha(0xFF070414, 0.75f * on));     // the night comes down on them
+        for (int i = 0, n = m.some(16, 8); i <= n; i++) for (int k = 0; k < 5; k++) {               // the night comes down on them
+            float a = TAU * i / n, f = k / 4f, x = sin(a) * r * f, z = cos(a) * r * f; m.node(x, 0.03f + under(x, z), z, 0.5f, 0.5f, alpha(0xFF070414, 0.55f * on * (1 - f * f)));
+        }
+        m.net(SOFT, false, 5);
         for (int i = 0, n = m.some(46, 14); i < n; i++) {
             float f = (float) Math.sqrt((i + 0.5f) / n), a = i * 2.39996f, d = f * reach; if (d > r) continue;
-            m.sign(SPARK, true, cos(a) * d, 0.05f, sin(a) * d, 0, 1, 0, (0.10f + 0.14f * rnd(i, 741)) * (0.7f + 0.3f * sin(t * 0.7f + i)), a, alpha(i % 4 == 0 ? GOLD : HOT, on));
+            m.sign(SPARK, true, cos(a) * d, 0.05f + under(cos(a) * d, sin(a) * d), sin(a) * d, 0, 1, 0, (0.10f + 0.14f * rnd(i, 741)) * (0.7f + 0.3f * sin(t * 0.7f + i)), a, alpha(i % 4 == 0 ? GOLD : HOT, on));
         }
         for (int i = 0, n = m.some(16, 6); i < n; i++) {                                            // dust it drives before it
-            float a = TAU * (i + rnd(i, 742)) / n, d = r * (0.88f + 0.12f * rnd(i, 743)); m.sprite(SMOKE, false, cos(a) * d, 0.25f + 0.25f * rnd(i, 744), sin(a) * d, 0.45f + 0.05f * d, a + t * 0.05f, alpha(STORM, 0.45f * (1 - smooth((q - 5) / 7))));
+            float a = TAU * (i + rnd(i, 742)) / n, d = r * (0.88f + 0.12f * rnd(i, 743)); m.sprite(SMOKE, false, cos(a) * d, 0.25f + 0.25f * rnd(i, 744) + under(cos(a) * d, sin(a) * d), sin(a) * d, 0.45f + 0.05f * d, a + t * 0.05f, alpha(STORM, 0.45f * (1 - smooth((q - 5) / 7))));
         }
     }
     private static void voice(MagicMesh m, float t) {
@@ -206,7 +220,7 @@ float cxx = x + dx * p * 0.9f, cy = y + dy * p * 0.9f, cz = z + dz * p * 0.9f, l
             for (int pass = 0; pass < 2; pass++) {
                 for (int k = 0; k <= n; k++) {
                     float a = TAU * k / n, w = (0.14f + 0.62f * (float) Math.pow(rnd(k % n + (int) (t / 1.5f) * 17, 750 + i), 1.6f)) * (i == 0 ? 1 : 0.65f) * (0.35f + 0.65f * smooth(s / 3));
-                    m.point(cos(a) * r, 0.10f + 0.55f * w, sin(a) * r, pass == 0 ? w * 0.52f : w, pass == 0 ? alpha(NIGHT, 0.9f * on) : alpha(i == 1 ? HOT : LILAC, on));
+                    m.point(cos(a) * r, 0.10f + 0.55f * w + under(cos(a) * r, sin(a) * r), sin(a) * r, pass == 0 ? w * 0.52f : w, pass == 0 ? alpha(NIGHT, 0.9f * on) : alpha(i == 1 ? HOT : LILAC, on));
                 }
                 m.blade(pass == 0 ? RIBBON : BOLT, pass == 1, pass == 0 ? 1 : 9, 0, 0, 1, 0);
             }
@@ -216,8 +230,8 @@ float cxx = x + dx * p * 0.9f, cy = y + dy * p * 0.9f, cz = z + dz * p * 0.9f, l
     // ------------------------------------------------------------------ what it does to them
     /** {@code t} ticks since the call, {@code born} when the voice reaches this one, {@code until} when the weight is off. Stage: the foe's feet at 0; {@code sx, sy, sz}: where its star comes from. {@code wide, high}: half its width, its height. */
     static void chain(MagicMesh m, float t, float born, float until, float wide, float high, float sx, float sy, float sz, int seed) {
-        float s = t - born, r = wide + 0.28f, my = high * 0.55f, f = clamp((s + FLY) / FLY);
-        if (s < -FLY || t > until + 8) return;
+        float s = t - born, r = Math.max(wide + 0.28f, 1.3f * wide + 0.15f), my = high * 0.55f, f = clamp((s + FLY) / FLY);
+        if (s < -FLY || t > until + FADE) return;
         if (s < 0) {                                                                                // the star on its way
             float g = Math.max(0, f - 0.35f), x = sx * (1 - f), y = mix(sy, my, f) + 0.8f * sin(PI * f), z = sz * (1 - f);
             m.point(sx * (1 - g), mix(sy, my, g) + 0.8f * sin(PI * g), sz * (1 - g), 0.01f, alpha(VIOLET, 0)); m.point(mix(sx * (1 - g), x, 0.5f), mix(sy, my, (f + g) / 2) + 0.8f * sin(PI * (f + g) / 2), mix(sz * (1 - g), z, 0.5f), 0.07f, alpha(LILAC, 0.8f)); m.point(x, y, z, 0.13f, HOT);
@@ -225,23 +239,25 @@ float cxx = x + dx * p * 0.9f, cy = y + dy * p * 0.9f, cz = z + dz * p * 0.9f, l
             return;
         }
         float close = ease(s / 4), spin = t * 0.035f + seed, down = 0.05f * high * (0.5f + 0.5f * sin(t * 0.45f)) * close;
-        if (s < 7) m.wave(0, my, 0, 0, 1, 0, r * 2.2f, clamp(s / 7), LILAC);
+        if (s < 7 && m.some(10, 0) > 5) m.wave(0, my, 0, 0, 1, 0, r * 2.2f, clamp(s / 7), LILAC);
         m.sign(SOFT, false, 0, 0.04f, 0, 0, 1, 0, r * 1.9f, 0, alpha(NIGHT, 0.75f * close * (1 - smooth((t - until) / 6))));
         for (int i = 0; i < 5; i++) {
             float out = until - (until / 5) * (4 - i), dead = t - out, on = close * (1 - smooth(dead / 5)), a = spin + TAU * i / 5, d = r * (1 + 1.6f * (1 - close)), x = cos(a) * d, z = sin(a) * d, y = my + 0.20f * high * sin(a * 1f + seed) - down;
-            if (dead > 8) continue;
-            if (dead > 0) { m.light(x, y, z, 0.35f * (1 - dead / 8), HOT, 1 - dead / 8); continue; }
-            star(m, x, y, z, 0.15f * (0.9f + 0.1f * sin(t + i)), on, t * 0.1f + i);
+            if (dead > FADE) continue;
+            if (dead > 0) { m.light(x, y, z, 0.35f * (1 - dead / FADE), HOT, 1 - dead / FADE); continue; }
+            star(m, x, y, z, 0.20f * (0.9f + 0.1f * sin(t + i)), on, t * 0.1f + i);
             int j = i + 1; if (i == 4) j = 0;                                                       // the link to the next star that still burns
             while (j != i && t > until - (until / 5) * (4 - j)) j = (j + 1) % 5;
             if (j != i) {
                 float b = spin + TAU * j / 5; if (b < a) b += TAU;
-                for (int k = 0; k < 7; k++) { float g = k / 6f, c = mix(a, b, g); X[k] = cos(c) * d; Y[k] = my + 0.20f * high * sin(c + seed) - down; Z[k] = sin(c) * d; }
-                crook(7, 0.07f, 760 + i * 5 + seed, t, true); bolt(m, 7, 0.075f, 0, 1.01f, on, t, i % 2 == 0 ? HOT : LILAC);
+                int n = m.some(7, 3);
+                for (int k = 0; k < n; k++) { float g = k / (n - 1f), c = mix(a, b, g); X[k] = cos(c) * d; Y[k] = my + 0.20f * high * sin(c + seed) - down; Z[k] = sin(c) * d; }
+                crook(n, 0.07f, 760 + i * 5 + seed, t, true); bolt(m, n, 0.10f, 0, 1.01f, on, t, i % 2 == 0 ? HOT : LILAC);
             }
             float gx = cos(a) * r * 1.55f, gz = sin(a) * r * 1.55f;                                 // and the thread that pulls it down
-            for (int k = 0; k < 5; k++) { float g = k / 4f; X[k] = mix(x, gx, g); Y[k] = mix(y, 0.05f, g); Z[k] = mix(z, gz, g); }
-            crook(5, 0.045f, 790 + i * 3 + seed, t, true); bolt(m, 5, 0.042f, 0, clamp((s - 1) / 3), on * 0.85f, t, LILAC);
+            int legs = m.some(5, 3);
+            for (int k = 0; k < legs; k++) { float g = k / (legs - 1f); X[k] = mix(x, gx, g); Y[k] = mix(y, 0.05f, g); Z[k] = mix(z, gz, g); }
+            crook(legs, 0.045f, 790 + i * 3 + seed, t, true); bolt(m, legs, 0.055f, 0, clamp((s - 1) / 3), on * 0.85f, t, LILAC);
             float p = frac(t * 0.09f + i * 0.37f); m.sprite(SOFT, true, mix(x, gx, p), mix(y, 0.05f, p), mix(z, gz, p), 0.07f, 0, alpha(GOLD, on * close));
             m.sign(SPARK, true, gx, 0.05f, gz, 0, 1, 0, 0.16f, a, alpha(HOT, on * close));
         }
