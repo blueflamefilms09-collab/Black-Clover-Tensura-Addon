@@ -21,6 +21,7 @@ final class SkillAnime2Grim {
         Vector3f at = ctx.rel(inst.from(ctx));
         float s = 0.7f + 0.35f * SkillAnime2Vfx.grimoireScale(inst.power), fade = life(inst, age, 1, 7);
         boolean hit = SkillAnime2Vfx.grimoirePhase(inst.power) == 1;
+        if (SkillAnime2Vfx.grimoireStyle(inst.power) == 2 && com.newuniverse.nusmp.vfx.SolidSpells.flowing()) return;      // Plant's own cast ring and flower bring their leaves; these flat ones belong to the look of before
         switch (SkillAnime2Vfx.grimoireStyle(inst.power)) {
             case 1 -> mirror(inst, ctx, buf, age, at, s, fade, hit);
             case 2 -> plant(inst, ctx, buf, age, at, s, fade, hit);

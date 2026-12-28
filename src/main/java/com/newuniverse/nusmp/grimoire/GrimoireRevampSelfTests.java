@@ -30,15 +30,22 @@ public final class GrimoireRevampSelfTests {
         SelfTests.register("magic.element_flow", GrimoireRevampSelfTests::elementFlow);
     }
 
-    /** Sand, Mist, Magma, Explosion, Storm: an attack, an area and an impact of each book are cast on the server with their own pictures. */
+    /** Sand, Mist, Magma, Explosion, Storm, Steel, Ice, Plant, Smoke, Snow, Glass, Fungus, Key, Gel, Iron, Sword, Mirror, Earth, Poison, Shadow: an attack, an area and an impact of each book are cast on the server with their own pictures. */
     private static SelfTests.Result elementFlow(net.minecraft.server.MinecraftServer server) {
         var p = SelfTests.standIn(server.overworld(), "element_flow", 148.5, 200, 72.5);
         int cast = 0;
         for (String[] w : new String[][]{{"SAND", "sand_bullets", "sandstorm", "dust_veil"}, {"MIST", "vapor_lance", "sea_of_fog", "mist_doubles"}, {"MAGMA", "lava_whip", "eruption", "supervolcano"},
-                {"EXPLOSION", "cluster_bomb", "shockwave_ring", "megaton_crater"}, {"STORM", "squall_front", "tempest_ring", "storm_maelstrom"}}) {
+                {"EXPLOSION", "cluster_bomb", "shockwave_ring", "megaton_crater"}, {"STORM", "squall_front", "tempest_ring", "storm_maelstrom"},
+                {"STEEL", "steel_needle", "lance_downpour", "steel_plating"}, {"ICE", "ice_needle", "cage_of_infinite_hail", "ice_funeral"}, {"PLANT", "seed_bloom", "petal_storm", "healing_bloom"},
+                {"SMOKE", "attribute_bolt", "attribute_field", "attribute_guard"}, {"SNOW", "attribute_bolt", "attribute_field", "whiteout"},
+                {"GLASS", "shard_volley", "stained_glass_field", "lens_flare"}, {"FUNGUS", "puffball_barrage", "deathcap_garden", "spore_burst"}, {"KEY", "lock_pick", "locked_domain", "janus_abigail"},
+                {"GEL", "gel_mortar", "gel_flood", "gel_burst"}, {"IRON", "iron_bullet", "rust_field", "iron_filings"}, {"SWORD", "flying_blade", "thousand_swords", "blade_domain"},
+                {"MIRROR", "shard_shot", "hall_of_mirrors", "glint_flash"}, {"EARTH", "march_of_holy_fools", "giant_king_of_wisdom", "rising_ground"},
+                {"POISON", "pestilence_stream", "poison_fog_bomb", "plague_nova"}, {"SHADOW", "shadow_eruption", "shadow_prison", "doppelganger"}}) {
             var book = com.newuniverse.nusmp.skill.NUSkills.bookFor(com.newuniverse.nusmp.blackclover.MagicType.valueOf(w[0]));
             if (book == null) return SelfTests.Result.fail(w[0] + " has no book");
             var inst = book.createDefaultInstance();
+            com.newuniverse.nusmp.book.pages15.Pages15Kit.forget(p.getUUID());                                       // a player holds two fields at a time: each magic starts with none
             for (int k = 1; k < w.length; k++) {
                 int at = -1;
                 for (int m = 0; m < book.pages().size(); m++) if (book.page(m).id().equals(w[k])) at = m;
@@ -46,7 +53,7 @@ public final class GrimoireRevampSelfTests {
                 cast++;
             }
         }
-        return SelfTests.Result.ok(cast + " spells of five magics cast");
+        return SelfTests.Result.ok(cast + " spells of twenty magics cast");
     }
 
     /** Sealing Magic: gold until a player picks another colour, each player their own, and the barrier is cast in every colour. */

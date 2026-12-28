@@ -68,4 +68,10 @@ final class SnowFlow implements FlowTrio {
         for (int i = 0, k = m.some(12, 6); i < k; i++) { float a = i * TAU / k, o = b > 0 ? ease(b) : 0, on = b > 0 ? 1 - b : 0.55f * smooth(e * 7); puff(m, cos(a) * p * (1.0f + 1.3f * o), foot + p * (0.20f + 0.5f * o * rnd(i, 7)), sin(a) * p * (1.0f + 1.3f * o), p * (0.36f + 0.34f * o), LOW, WHITE, 0.75f * on, i, t); }
         if (b > 0) ripple(m, 0, foot + 0.4f * p, 0, 0, 1, 0, 2.5f * p, b * 1.8f, WHITE);
     }
+    /** At a cast: snow heaps up round the feet and a few big flakes turn over it. */
+    @Override public void armour(MagicMesh m, float t, float dur, float r) {
+        float left = 1 - smooth((t - dur + 7) / 7), s = 0.24f + 0.08f * r;
+        for (int i = 0, n = m.some(11, 6); i < n; i++) { float a = (i + 0.4f * rnd(i, 1)) * TAU / n, g = ease((t - 3 * rnd(i, 2)) / 6) * left; heap(m, cos(a) * r * 0.9f, -0.03f, sin(a) * r * 0.9f, s * (0.7f + 0.6f * rnd(i, 3)) * g, 0.6f, LOW, WHITE, i); }
+        for (int i = 0, n = m.some(4, 2); i < n; i++) { float a = i * TAU / n + t * 0.08f, f = clamp(t / dur); flake(m, cos(a) * r, 0.35f + 0.9f * f + 0.1f * i, sin(a) * r, cos(a), 0.3f, sin(a), 0.16f + 0.03f * r, t * 0.07f + i, smooth(t / 4) * left, m.some(4, 1) < 3); }
+    }
 }

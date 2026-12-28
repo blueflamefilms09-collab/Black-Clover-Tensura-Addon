@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
@@ -70,6 +71,7 @@ public class IronLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = the look below
         switch (inst.shape) {
             case IRON_FX1 -> cast(inst, ctx, buf);
             case IRON_FX2 -> zone(inst, ctx, buf);
@@ -357,4 +359,8 @@ public class IronLayer extends AbstractVfxLayer {
             bb(ctx, buf, FLECKS, VfxBlend.ADD, new Vector3f(c0).add(0, 0.8f * P + 0.6f * P * ti, 0), P * (3.0f + 1.2f * ti), age * 0.04f, a(hot, 0.9f * Math.min(1f, ti * 3f) * fo * hit));
         }
     }
+
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
 }

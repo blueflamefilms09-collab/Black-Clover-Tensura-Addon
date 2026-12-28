@@ -19,6 +19,16 @@ class GrimoireCarryTest {
         assertEquals(GrimoireCarry.HAND.scale(), end.scale(), EPS);
     }
 
+    /** The open book was as wide as two bodies in third person: from outside it stays about as big as it hangs at the hip; the owner's own view keeps its 1.6. */
+    @Test
+    void theOpenBookIsNotHugeFromOutside() {
+        assertEquals(GrimoireCarry.HIP.scale(), GrimoireCarry.seenFromOutside(GrimoireCarry.HIP.scale(), 1f), 1e-6);
+        assertEquals(GrimoireCarry.OUTSIDE, GrimoireCarry.seenFromOutside(GrimoireCarry.HAND.scale(), 1f), 1e-6);
+        assertEquals(GrimoireCarry.OUTSIDE * .5f, GrimoireCarry.seenFromOutside(GrimoireCarry.HAND.scale(), .5f), 1e-6);
+        assertTrue(GrimoireCarry.OUTSIDE <= .55f * GrimoireCarry.HAND.scale());
+        assertEquals(1.6f, GrimoireCarry.HAND.scale(), 1e-6);
+    }
+
     @Test
     void stowIsTheTripBackwards() {
         for (float age = 0; age <= GrimoireCarry.TRAVEL_TICKS; age += 0.5f) {

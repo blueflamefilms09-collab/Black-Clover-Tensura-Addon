@@ -179,6 +179,40 @@ final class FlowSolids {
         }
     }
 
+    /** What {@link #lathe} turns: height and radius of each point, and its two colours. */
+    private static final float[] TH = new float[24], TR = new float[24];
+    private static final int[] TD = new int[24], TL = new int[24];
+    private static int turned, gloss;
+    static void profile() { turned = 0; gloss = 0; }
+    /** The same for polished things: with this glint where the light meets the eye. */
+    static void profile(int shine) { turned = 0; gloss = shine; }
+    static void turn(float high, float r, int dark, int light) { TH[turned] = high; TR[turned] = r; TD[turned] = dark; TL[turned++] = light; }
+
+    /** A body turned on a lathe, its foot at x y z, its axis along a; first {@link #profile}, then a {@link #turn} for each point from the foot up. */
+    static void lathe(MagicMesh m, float x, float y, float z, float ax, float ay, float az, int sides, float spin, float left) {
+        if (left < 0.04f) return; axes(ax, ay, az); sides = m.some(sides, 5); int n = turned;
+        for (int i = 0; i < n; i++) {
+            int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float dh = TH[b] - TH[a], dr = TR[b] - TR[a], l = Math.max(1e-5f, len(dh, dr, 0)); dh /= l; dr /= l;
+            for (int s = 0; s <= sides; s++) { float g = spin + TAU * (s % sides) / sides, c = cos(g), d = sin(g), ox = F[3] * c + F[6] * d, oy = F[4] * c + F[7] * d, oz = F[5] * c + F[8] * d; float px = x + F[0] * TH[i] + ox * TR[i], py = y + F[1] * TH[i] + oy * TR[i], pz = z + F[2] * TH[i] + oz * TR[i], nx = ox * dh - F[0] * dr, ny = oy * dh - F[1] * dr, nz = oz * dh - F[2] * dr; int k; if (gloss == 0) k = alpha(shade(TD[i], TL[i], nx, ny, nz), left); else { FlowWet.dye(TD[i], TL[i], gloss); k = FlowWet.wet(m, px, py, pz, nx, ny, nz, left); } m.node(px, py, pz, 0.4f, 0.4f, k); }
+        }
+        m.net(MOON, false, sides + 1);
+    }
+
+    /** A firm rope through the first {@code n} points of X, Y, Z with the half widths W that is {@code core} where it faces you and turns to {@code edge} at its outline: a beam of light, an arm of shadow. */
+    static void rimmed(MagicMesh m, int n, int sides, int core, int edge, float left) {
+        if (left < 0.04f) return; float px = 0.31f, py = 0.2f, pz = 0.93f; sides = m.some(sides, 4);
+        for (int i = 0; i < n; i++) {
+            int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float dx = X[b] - X[a], dy = Y[b] - Y[a], dz = Z[b] - Z[a], l = Math.max(1e-5f, len(dx, dy, dz)); dx /= l; dy /= l; dz /= l;
+            float k = px * dx + py * dy + pz * dz; px -= k * dx; py -= k * dy; pz -= k * dz; l = Math.max(1e-5f, len(px, py, pz)); px /= l; py /= l; pz /= l; float qx = dy * pz - dz * py, qy = dz * px - dx * pz, qz = dx * py - dy * px;
+            for (int s = 0; s <= sides; s++) { float g = TAU * s / sides, c = cos(g), e = sin(g), nx = px * c + qx * e, ny = py * c + qy * e, nz = pz * c + qz * e, x = X[i] + nx * W[i], y = Y[i] + ny * W[i], z = Z[i] + nz * W[i]; m.node(x, y, z, 0.4f, 0.4f, alpha(rim(m, x, y, z, nx, ny, nz, core, edge), left)); }
+        }
+        m.net(MOON, false, sides + 1);
+    }
+    /** {@code core} where a surface looks at you, {@code edge} where it turns away. */
+    static int rim(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, int core, int edge) {
+        float ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, k = 1 - Math.abs(nx * ex + ny * ey + nz * ez) / Math.max(1e-5f, len(ex, ey, ez) * len(nx, ny, nz)); return blend(core, edge, clamp(1.25f * k * k));
+    }
+
     // ------------------------------------------------------------------ small things
     /** A clean thin ring that runs out along the plane across n. */
     static void ripple(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, float open, int argb) {

@@ -86,4 +86,10 @@ final class PlantFlow implements FlowTrio {
         float lit = smooth((e - 0.14f) / 0.2f) * (1 - smooth((e - 0.60f) / 0.14f)); m.light(0, 0.1f * p, 0, p * (1.1f + 0.9f * wide), GOLD, 0.75f * lit); pollen(m, 0, foot + 0.2f * p, 0, 1.2f * p, 2.6f * p, 24, 0.16f * p, t, smooth(e * 5) * (1 - smooth((e - 0.8f) / 0.2f)));
         petals(m, 0, 0.5f * p, 0, 2.0f * p, clamp((e - 0.54f) / 0.46f), 30, 0.32f * p, foot); if (e > 0.5f) ripple(m, 0, foot + 0.3f * p, 0, 0, 1, 0, 2.3f * p, (e - 0.5f) * 3, GOLD);
     }
+    /** At a cast: a few small flowers open round the feet. */
+    @Override public void armour(MagicMesh m, float t, float dur, float r) {
+        float left = 1 - smooth((t - dur + 7) / 7), s = 0.30f + 0.10f * r;
+        for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = i * TAU / n + 0.4f, q = r * (0.80f + 0.18f * (i % 2)), g = ease((t - 0.8f * i) / 6) * left; if (g > 0.03f) flower(m, cos(a) * q, 0.05f + 0.10f * s * g, sin(a) * q, cos(a) * 0.35f, 0.94f, sin(a) * 0.35f, s * (i % 2 == 0 ? 1 : 0.75f) * g, g, i, false); }
+        pollen(m, 0, 0.1f, 0, r, 1.5f, 9, 0.10f, t, smooth(t / 4) * left);
+    }
 }

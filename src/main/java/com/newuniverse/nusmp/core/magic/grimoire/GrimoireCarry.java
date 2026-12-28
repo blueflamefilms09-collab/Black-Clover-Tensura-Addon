@@ -17,6 +17,12 @@ public final class GrimoireCarry {
         public Pose sized(float k) { return new Pose(right * k, up * k, forward * k, yaw, pitch, roll, scale * k); }
     }
 
+    /** How big an open book is for everybody who looks at its owner, third person included ({@code HAND}'s 1.6 is what the owner's own view needs: from outside it was as wide as two bodies). */
+    public static final float OUTSIDE = 0.85f;
+
+    /** A book of {@code scale} on its way between hip and hand, as it is seen from outside. {@code setting}: visual.grimoireOpenSize. */
+    public static float seenFromOutside(float scale, float setting) { return HIP.scale + (scale - HIP.scale) * (OUTSIDE * setting - HIP.scale) / (HAND.scale - HIP.scale); }
+
     /** Dormant: hanging against the right hip / thigh, cover out to the side, slightly tilted, smaller. */
     public static final Pose HIP = new Pose(0.27f, 0.53f, 0.0f, -90f, 0f, -8f, 0.84f);          // 1.27.0: tucked against the torso (was right 0.42, up 0.55; 0.29 had put it out to clear the leg)
     /** Dormant while sneaking (the hips drop). */

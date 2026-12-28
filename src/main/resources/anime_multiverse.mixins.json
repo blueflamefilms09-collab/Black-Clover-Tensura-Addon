@@ -16,7 +16,8 @@
     "GameRulesOldNamesMixin",
     "SkillShopPermitMixin",
     "ResearcherEngravingMixin",
-    "SynthesisEngravingMixin"
+    "SynthesisEngravingMixin",
+    "SkillShopBlacklistMixin"
   ],
   "client": [
     "client.ComingSoonTextMixin",
