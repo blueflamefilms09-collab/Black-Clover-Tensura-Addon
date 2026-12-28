@@ -185,4 +185,13 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - FIXED: a Saiyan can say "make me a primal king" without the word "saiyan"; a refused Saiyan is told which paths can be named (or to reach a branch first), not that only Humans get the blood.
 - NEW: scene `[shot-dragonball] [db-wish]` logs PASS or FAIL per wish. By hand: `/multiverse dragonballs unlock super`, `/saiyan tree set <player> primal_king`, summon, then speak (or `/multiverse dragonballs say <player> <words>`).
 - Cost: a text check per spoken wish; no packet, entity or tick work.
-- Not tested: Earth's Shenron, survival, multiplayer, voice.
+- Not tested: multiplayer, voice. (Earth's Shenron and survival: slice 7.)
+
+## Slice 7: Earth's Shenron, and what his test found
+- TESTED (survival, typed in the chat): two refusals and three branch changes with his three wishes; race, exact skills and tail right. Picture: `docs/previews/ingame/saiyan_branch_wish_earth.jpg`.
+- FIXED: after a Saiyan race change the screen could show 26 health while the server had 1326 (the new max health arrived after the health). `SaiyanRaceLink.showHealth` sends the max first, for every way of changing a Saiyan step.
+- FIXED: `/saiyan tree set` kept the old branch's skills and form; it now cleans up as the wish does (also when an admin moves a player to a lower step).
+- FIXED: "the Dragon Balls rise" (was "Ball").
+- The scene `[db-wish]` now logs 36 checks: race and skills per wish, and server health against screen health.
+- Cost: one attribute packet and one health packet to that player per race change; nothing per tick.
+- Seen once, not ours: smoke self-test `avatarpath.base` failed on b52706ad (the avatar's cabin was not finished in time) and passed on a re-run of the same commit.
