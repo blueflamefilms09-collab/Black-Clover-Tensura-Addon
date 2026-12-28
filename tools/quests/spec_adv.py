@@ -774,6 +774,11 @@ add(SU + "cecile_twin", SU + "dogora_peerless", "Two Stars Falling", "\"One was 
     "minecraft:fire_charge", ev("party.cecile.move", 1, "twin_meteor"), frame="goal", xp=80)
 add(SU + "cecile_abyss", SU + "dogora_kagutsuchi", "Into the Abyss", "\"Do not look down. I mean it, Allen.\" - Cecile. Open the Abyss.",
     "minecraft:ender_eye", ev("party.cecile.move", 1, "abyss"), frame="challenge", xp=150)
+# Keel's own kit. Event (server): party.keel.move <move id>, fired by KeelSkill.
+add(SU + "keel_prayer", SU + "cecile_twin", "A Saint Kneels", "\"Stand still. All of you. I only want to say this once.\" - Keel. Call Holy Prayer.",
+    "minecraft:golden_apple", ev("party.keel.move", 1, "holy_prayer"), frame="goal", xp=80)
+add(SU + "keel_revive", SU + "cecile_abyss", "Not Today", "\"I did not give you permission to die.\" - Keel. Call Last Prayer.",
+    "minecraft:totem_of_undying", ev("party.keel.move", 1, "last_prayer"), frame="challenge", xp=150)
 # Miren, the Cardless (lane MIREN, rule 24): same tab, hung under the last leaf so the tab stays within the 32-row limit (AdvancementLayoutTest). Events (server): miren.meet, miren.trial <1|2|3>, miren.duel, miren.skin.
 MI = "followers/miren_"
 add(MI + "meet", SU + "astrel", "Miren, the Cardless", "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",

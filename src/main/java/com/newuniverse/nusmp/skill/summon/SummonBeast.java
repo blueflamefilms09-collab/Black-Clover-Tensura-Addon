@@ -1,5 +1,9 @@
 package com.newuniverse.nusmp.skill.summon;
 
+import com.newuniverse.nusmp.audio.MobSoundSet;
+import com.newuniverse.nusmp.audio.ModSounds;
+import com.newuniverse.nusmp.skill.rules.SummonVoices;
+
 import com.newuniverse.nusmp.skill.SummonerPower;
 import com.newuniverse.nusmp.skill.rules.SummonSpecies;
 import com.newuniverse.nusmp.skill.rules.SummonerFightRules;
@@ -185,10 +189,23 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
         return p != null && p.isAlive() && p.level() == level() && p.distanceToSqr(this) < 48.0 * 48.0;
     }
 
+    // ---------------------------------------------------------------- voice: the mod's creature sound sets, by species. Performers and the setting summonSounds = false are silent.
+    private net.minecraft.sounds.SoundEvent voice(MobSoundSet.Cue cue) {
+        return isPerformer() || !com.newuniverse.nusmp.NUConfig.summonSounds() ? null : ModSounds.event(SummonVoices.family(species().id), cue);
+    }
+    @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() { return voice(MobSoundSet.Cue.AMBIENT); }
+    @Override protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource src) { return voice(MobSoundSet.Cue.HURT); }
+    @Override protected net.minecraft.sounds.SoundEvent getDeathSound() { return voice(MobSoundSet.Cue.DEATH); }
+    @Override public int getAmbientSoundInterval() { return 320; }                                   // a swarm of followers must not chatter
+    @Override protected float getSoundVolume() { return 0.55f; }
+    @Override public float getVoicePitch() { return super.getVoicePitch() * MobSoundSet.sizeShift(species().height / 1.5f); }
+
     @Override
     public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
         if (isPerformer()) return false;
         boolean hit = realHit(target);
+        var swing = hit ? voice(MobSoundSet.Cue.ATTACK) : null;
+        if (swing != null) playSound(swing, getSoundVolume(), getVoicePitch());
         if (hit && target instanceof LivingEntity t) {
             switch (species().blow) {
                 case POISON -> t.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1));

@@ -1512,6 +1512,18 @@ REST = {
 }
 
 
+def ke_light(m, t):
+    a = life(t, 20, 6); orb(m, (0, 2.9, 0), .4 * a, GILT); wave(m, t, 2, 14, 8, (GILT, CREAM), .1, .8); motes(m, t, 16, 5, 2.4, (CREAM, GILT), a, .08, .03)
+    for i in range(8): an = tau * i / 8 + t * .05; d = V(cos(an), -.25, sin(an)); m.gem(V(0, 2.9, 0) + d * 1.6 * out(t / 6), d, .08 * a, 2.0 * a, (GILT, CREAM)[i % 2], 0, False)
+
+
+def ke_holy_prayer(m, t):
+    a = life(t, 44, 8); halo(m, (0, 2.6 - .5 * out(t / 10), 0), .9, a); sigil(m, (0, .06, 0), UP, 2.0 * a, GILT, t * .5, WHITE, 3)
+    for i in range(9):                                                             # rays from above close in on him
+        an = tau * i / 9 + t * .02; r = 2.4 - 1.4 * out(t / 30); m.bar((cos(an) * r * 2.2, 7, sin(an) * r * 2.2), (cos(an) * r * .35, .1, sin(an) * r * .35), .045 * a, (SUN, GILT, CREAM)[i % 3], False)
+    motes(m, t, 14, 1.2, 2.8, (WHITE, GILT), a, .08, .025); m.glow((0, 1.2, 0), 1.8 * a, SUN, .6)
+
+
 # id: (function, ticks, target z (0 = round the caster), rigid radius round the target, flags)
 F = B.FOLLOW
 FX = {
@@ -1563,6 +1575,9 @@ FX = {
 _LAND = {0: (0, 0, 0), "F": (0, 0, B.FOLLOW), "T": (12, 2, 0), "S": (3, 99, 0)}
 for _h, _moves in REST.items():
     for _m, (_fn, _n, _how) in _moves.items(): FX[f"party_{_h}_{_m}"] = (_fn, _n, *_LAND[_how])
+
+FX["party_keel_prayer_light"] = (ke_light, 20, 0, 0, 0)
+FX["party_keel_holy_prayer"] = (ke_holy_prayer, 44, 0, 0, F)
 
 B.OUT = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse", "party_fx")
 B.E = {k: (k, z, rigid, flags) for k, (_, _, z, rigid, flags) in FX.items()}
