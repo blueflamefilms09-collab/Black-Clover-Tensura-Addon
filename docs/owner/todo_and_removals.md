@@ -49,8 +49,9 @@
 ## Moved out of the main jar (owner, 2026-12-26: "Move old looks out")
 The old weapon, relic and follower looks (every `classic*` folder of `weapon_meshes*` and `textures/entity/weapon`, and the followers' `first` folders) live in `src/classic` and are built as the optional add-on
 `anime-classic-looks-<version>.jar` (7.54.0, `client/ClassicLooks.java`). Nothing is deleted. New old-look copies go there too, never into `src/main` (`ClassicLooksTest` fails the build otherwise); scripts in
-`tools/blender` that still name the old folders wrote their copies long ago. Still in the main jar, could follow later: the upgraded looks from before the big redesign (`up`, `weapon_vu`: about 13 MB of skins; server tests read them),
-the old skill icons, the old devil bodies and the old voices of Sinbad and Goku.
+`tools/blender` that still name the old folders wrote their copies long ago. 7.67.0: the old skill icons (`skill_old`, `skill/classic`, `skill/avatars_path/classic`), the old book covers (`grimoire_clover/old`), the old devil bodies (`classic_devil_canon`) and the first voice takes of Sinbad and Goku followed (8 MB).
+Still in the main jar, could follow later: the upgraded looks of 29 remade weapons (18 ids in `up`, 11 in `weapon_meshes_vu` / `weapon_vu`: 13 MB of skins and 43 MB of text meshes before packing), which nothing draws unless `vassalForms.classicKatanas` is on;
+server tests (`visual.god_melee_a`, `VuSelfTests`, `MeshPackSelfTests`) and about ten test classes read them. The dark Djinn weapons, both Hellblaze looks, Kusanagi, Hammer of Thunderbolts, Demon Slayer, Starsplitter and Void Origin in the same folders are drawn today and stay.
 
 ## Player ideas (2026-12-27, not approved, nothing built)
 - **Weak links first:** list the most famous Black Clover moves that still feel weak (damage, look, sound) and propose new numbers for the owner's yes. The 7.53 to 7.61 reworks changed the look only.
