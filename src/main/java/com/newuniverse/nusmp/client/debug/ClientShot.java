@@ -586,7 +586,21 @@ public final class ClientShot {
             case 1400 -> { shot(mc, "tower_19_light_from_behind"); towerCmd(mc, p, "multiverse wizard roads", "multiverse wizard choice @s"); stage = 1500; wait = 40; }
             case 1500 -> { shot(mc, "tower_20_roads_three"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads full off", "multiverse wizard choice @s"); stage = 1501; wait = 40; }      // 7.57.0: the roads an admin left open
             case 1501 -> { shot(mc, "tower_21_roads_two"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads only chosen", "multiverse wizard choice @s"); stage = 1502; wait = 40; }
-            case 1502 -> { shot(mc, "tower_22_roads_one"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads all"); stage = 99; wait = 20; }
+            case 1502 -> { shot(mc, "tower_22_roads_one"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads all"); stage = 1700; wait = 20; }
+            case 1700 -> {      // inside the great tower: dark as it was, then lit; the flying books, half of them light
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                towerCmd(mc, p, "time set midnight", "multiverse tower light off", "tp @s 3000 100 3000 180 0");
+                stage = 1701; wait = 200;
+            }
+            case 1701 -> { towerCmd(mc, p, "multiverse tower place confirm"); stage = 1702; wait = 400; }
+            case 1702 -> { towerView(mc, p, 0.5, 6, 14.5, 180, -8); stage = 1703; wait = 200; }
+            case 1703 -> { shot(mc, "tower_30_hall_before"); towerView(mc, p, 0.5, 6, 14.5, 180, -60); stage = 1704; wait = 60; }
+            case 1704 -> { shot(mc, "tower_31_up_before"); towerCmd(mc, p, "multiverse tower light on"); stage = 1705; wait = 300; }
+            case 1705 -> { shot(mc, "tower_32_up"); towerView(mc, p, 0.5, 6, 14.5, 180, -8); stage = 1706; wait = 60; }
+            case 1706 -> { shot(mc, "tower_33_hall"); towerView(mc, p, 0.5, 40, 0.5, 90, 0); stage = 1707; wait = 80; }
+            case 1707 -> { shot(mc, "tower_34_books"); towerView(mc, p, 0.5, 60, 0.5, 0, -10); stage = 1708; wait = 60; }
+            case 1708 -> { shot(mc, "tower_35_gallery"); towerView(mc, p, 0.5, 125, 0.5, 45, 10); stage = 1709; wait = 80; }
+            case 1709 -> { shot(mc, "tower_36_star_room"); stage = 99; wait = 20; }
             case 900 -> {                                                                    // One For All: Full Cowl and the Smash chain (commit token [shot-ofa])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
@@ -1370,6 +1384,16 @@ public final class ClientShot {
 
     private static void hubTab(Minecraft mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab t) {
         if (mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen h) h.showTab(t);
+    }
+
+    /** The player in the air inside the great tower that stands near, at a place measured from its anchor. */
+    private static void towerView(Minecraft mc, net.minecraft.world.entity.player.Player p, double x, double y, double z, float yaw, float pitch) {
+        onServer(mc, p, sp -> {
+            var a = com.newuniverse.nusmp.wizard.tower.TowerSite.near(sp.serverLevel(), sp.blockPosition(), 260);
+            if (a == null) { say("tower: none stands here"); return; }
+            sp.getAbilities().flying = true; sp.onUpdateAbilities();
+            sp.connection.teleport(a.getX() + x, a.getY() + y, a.getZ() + z, yaw, pitch);
+        });
     }
 
     private static void towerCmd(Minecraft mc, net.minecraft.world.entity.player.Player p, String... commands) {

@@ -122,4 +122,21 @@ class TowerPlanTest {
         assertEquals("", T.names.get(0));
         assertEquals(List.copyOf(new HashSet<>(T.names)).size(), T.names.size());
     }
+
+    /** It was nearly black inside. With the lights every place a player can stand on is bright, and they are few enough to be put in within seconds. */
+    @Test
+    void theTowerIsBrightInside() {
+        java.util.List<int[]> lights = com.newuniverse.nusmp.wizard.tower.TowerGlow.cells();
+        System.out.println("tower lights: " + lights.size());
+        assertTrue(lights.size() > 100 && lights.size() < 1200, "lights: " + lights.size());
+        Set<String> places = new HashSet<>();
+        java.util.Map<Long, Integer> chunk = new java.util.HashMap<>();
+        for (int[] c : lights) {
+            assertTrue(places.add(c[0] + "," + c[1] + "," + c[2]));
+            assertTrue(T.name(c[0], c[1], c[2]).isEmpty() || T.name(c[0], c[1], c[2]).equals("minecraft:air"), "a light stands in " + T.name(c[0], c[1], c[2]));
+            chunk.merge(((long) (c[0] >> 4) << 32) ^ (c[2] >> 4) & 0xFFFFFFFFL, 1, Integer::sum);
+        }
+        assertTrue(java.util.Collections.max(chunk.values()) <= 300, "in one step: " + java.util.Collections.max(chunk.values()));
+        assertTrue(com.newuniverse.nusmp.wizard.tower.TowerGlow.darkest() >= 8, "the darkest place: " + com.newuniverse.nusmp.wizard.tower.TowerGlow.darkest());
+    }
 }

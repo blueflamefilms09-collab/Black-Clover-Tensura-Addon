@@ -36,9 +36,11 @@ Server, `anime_multiverse/multiverse-server.toml`, section `tower`:
 | `mode` | `TOWER` | `TOWER`: the letter tells the way. `LIBRARY`: exactly as before 7.26.0, and new worlds get no great tower. `BOTH`: right-click tells the way, sneak and right-click carries you to the library |
 | `unbreakable` | true | false: an ordinary building |
 | `mages` | 5 | 0 to 8 |
+| `brightInside` | true | invisible lights in the hall, on the galleries and in the star room, also in a tower that stands already; false takes them out again |
+| `flyAsLight` | false | true: the grimoire that chose you comes as a book of light, false: your own book floats down |
 | `secretItem` | `anime_multiverse:forbidden_library_key` | read when the tower is made |
 
-Your own screen, `anime_multiverse/tower-client.toml`: `books` (28, 0 to 40) and `candles` (true).
+Your own screen, `anime_multiverse/tower-client.toml`: `books` (28, 0 to 40), `lightBooks` (true: every other one is a book of light, cheaper to draw) and `candles` (true).
 
 ## Admin
 
@@ -50,6 +52,7 @@ Your own screen, `anime_multiverse/tower-client.toml`: `books` (28, 0 to 40) and
 | `/multiverse tower forget` | the tower near you is only blocks from now on (nothing is removed) |
 | `/multiverse tower edit on`, `off` | lets everyone change it until `off` or a restart |
 | `/multiverse tower secret` | fills the hidden chest again |
+| `/multiverse tower light on`, `off` | bright inside, or only the candles; within a few seconds while somebody is in the tower |
 | `/multiverse tower call <player>` | the wizard calls this player again |
 
 Events for quests: `tower.letter`, `tower.found`, `tower.secret`. Advancements: `start/tower_letter`, `start/tower_found`, `start/tower_secret` (hidden).

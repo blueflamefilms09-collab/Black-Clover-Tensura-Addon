@@ -659,5 +659,26 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - Worst case, most faces near / further / far or crowd: Sword 1556/731/606, Mirror 1927/533/474, Earth 1290/924/627, Poison 2294/1008/876, Shadow 2251/1026/948 (limits 2300/1700/1000). No entities, no new packets.
 - Slice 50 checked in the game pictures of 7b4022261: Whiteout shows its caster, no streak in the mist.
 
-## Status 2026-12-27
-- NEXT: the owner's answer to slices 49 and 51; then Flame, Creation, Dream, Anti-Magic, Thread. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava.
+## Slice 52: the ten looks in the mod (owner's yes 2026-12-28: "Put all ten in"), and what the owner found in the game
+- NEW, the ten: Glass, Fungus, Key, Gel, Iron, Sword, Mirror, Earth, Poison (violet, `8BD13C` is drawn as `9A40D0`) and Shadow use the drawings of slices 49 and 51. New shapes at the end of `VfxShape`: SWORD_FX1..3. Single looks beside the three of a magic: one door (Janus Abigail, Doom's Gate), earth spikes, the split ground, the wave.
+- KEPT: damage, cost, range. With `visual.flowingMagic` off every one of them looks as before. Violett Schirm keeps its curtain (now violet), Mirror Array as a line, Earth Rise, Shadow Unite.
+- REPLACED: every grimoire is its own skill with its own icon again (owner: "each grimoire has its own skill, and then the icon actually matches"). The one Grimoire skill beside the books was also why a player got two skills for one book (Ice: the Unique book and a second one). Setting `grimoire.singleSkill` (new name, default false; the old `grimoire.oneSkill` in a file is no longer read) brings it back. A key that was bound to the one Grimoire skill has to be bound again.
+- NEW: grimoires are on the blacklist of the Tensura RPG System's skill shops (`mixin/SkillShopBlacklistMixin`), so they are neither offered nor sold; `GrimoireGuard` refuses them from any other mod as before.
+- REPLACED: at the tower your own book flies to you again. The book of light stays behind `tower.flyAsLight` (server, default false; `/multiverse wizard arrival` still shows it).
+- NEW: every other flying book in the tower is a book of light in a magic's colour (`lightBooks` in `tower-client.toml`, default true).
+- NEW: the great tower is bright inside, old towers too (`wizard/tower/TowerGlow`, setting `tower.brightInside`, admin `/multiverse tower light on|off`). 816 invisible lights; the darkest place to stand on has light 10 (it was 1 on average).
+- FIXED: the open book in third person is about half as big (0.85 instead of 1.6; `GrimoireCarry.OUTSIDE`). The relics lane had asked to leave `GrimoireFloatClient` alone; the owner reported this directly. Your own first-person view, NPCs and the setting `grimoireOpenSize` are unchanged.
+- FIXED: the old book models no longer flash up in the creative tab before the new ones: while a picture is being painted nothing is drawn, and four are painted at once instead of one. The old models stay for `visual.cloverGrimoires` off, `classicGrimoires` and far away owners.
+- COST: most faces near / further / far: Glass 1378/708/708, Fungus 2204/1035/897, Key 1716/985/979, Gel 2152/859/742, Iron 2074/974/842, Sword 1556/731/606, Mirror 1927/533/474, Earth 1290/924/627, Poison 2294/1008/876, Shadow 2251/1026/948. Tower books: about 730 faces instead of 1,176. Tower lights: once per tower and server start, one chunk every second tick, at most 300 blocks in one step, nothing afterwards. No new entity, no new packet.
+- ADMIN: `/anime_multiverse grimoire show <player> <magic> <page>`, `/anime_multiverse vfx sword_fx1|sword_fx2|sword_fx3` (and the others), `/multiverse tower light on|off`. Self-tests: `tower.light` (new), `grimoire.one`, `magic.element_flow` (now twenty magics).
+- NOT DONE: sounds. The owner's rule for them (2026-12-28): our own, from free material, never ElevenLabs (CLAUDE.md rule 30).
+
+## Asked for by the owner on 2026-12-28, to come after slice 52
+- Spatial Magic in two styles: Finral (portals, getting away) and Langris (carving space, with a swipe of the hand). Hand movements for the magics that have them in the anime. The new looks in the mixed and combined spells too.
+- Spell numbers may be corrected where the real ones are found; every change in a table with its source.
+- Sword Magic gets its swords as it levels up; Anti-Magic starts with one sword, the others are found or earned from the Asta NPC.
+- Harder ways from three to four and to five leaves, as in the anime, and the same for the other kingdoms: a table first, then the owner's yes.
+- Lucius Zogratis: his magic and his full-arena boss fight. The four kingdoms in the world, bandits, quest givers to find, start in your kingdom (teleport or coordinates). NPCs of the hub (Black Bulls first) by the NPC skin guide, a quest screen for each with their head, quests only for owners of a character's grimoire. Previews first (rules 18, 25, 26).
+
+## Status 2026-12-28
+- NEXT: the owner's answers (leaf table, order of the list above); then Flame, Creation, Dream, Anti-Magic, Thread. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava, whether the tower becomes the only way to a grimoire.

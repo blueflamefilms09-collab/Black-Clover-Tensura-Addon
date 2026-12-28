@@ -26,6 +26,7 @@ final class TowerSelfTests {
         SelfTests.register("tower.find", TowerSelfTests::find);
         SelfTests.register("tower.guard", TowerSelfTests::guard);
         SelfTests.register("tower.mages", TowerSelfTests::mages);
+        SelfTests.register("tower.light", TowerSelfTests::light);
     }
 
     private static Result find(MinecraftServer server) {
@@ -40,6 +41,24 @@ final class TowerSelfTests {
         String want = TowerPlan.get().name(0, TowerPlan.HALL - 1, 0), is = BuiltInRegistries.BLOCK.getKey(server.overworld().getBlockState(floor).getBlock()).toString();
         if (!want.startsWith(is)) return Result.fail("the middle of the hall is " + is + ", the plan says " + want);
         return TowerSite.holds(server.overworld(), floor) ? Result.ok("the tower stands " + (int) far + " blocks from the middle") : Result.fail("the tower that was built is not known");
+    }
+
+    /** The lights of one square of the tower, high over the spawn: they go in, they shine, a stone in their way stays, and all of them come out again. */
+    private static Result light(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        BlockPos spawn = level.getSharedSpawnPos(), a = new BlockPos(spawn.getX(), 170, spawn.getZ());
+        java.util.List<int[]> cells = TowerGlow.cells().stream().filter(c -> c[0] >= 0 && c[0] < 8 && c[2] >= 0 && c[2] < 8 && c[1] < 60).toList();
+        if (cells.size() < 3) return Result.fail("only " + cells.size() + " lights in the middle of the tower");
+        BlockPos stone = a.offset(cells.get(0)[0], cells.get(0)[1], cells.get(0)[2]);
+        DungeonGuard.internal(() -> level.setBlock(stone, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS));
+        try {
+            int in = TowerBuilder.glowAt(level, a, cells, true), again = TowerBuilder.glowAt(level, a, cells, true), shine = level.getBlockState(a.offset(cells.get(1)[0], cells.get(1)[1], cells.get(1)[2])).getLightEmission();
+            int out = TowerBuilder.glowAt(level, a, cells, false);
+            return in == cells.size() - 1 && again == 0 && shine == 15 && out == in && level.getBlockState(stone).is(Blocks.STONE) ? Result.ok(TowerGlow.cells().size() + " lights in the tower, " + in + " of them put in and taken out")
+                    : Result.fail("of " + cells.size() + " lights " + in + " went in, " + again + " a second time, light " + shine + ", " + out + " came out");
+        } finally {
+            DungeonGuard.internal(() -> level.setBlock(stone, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
+        }
     }
 
     /** All eight stand in a row, and the nine books are real ones of nine different magics. */

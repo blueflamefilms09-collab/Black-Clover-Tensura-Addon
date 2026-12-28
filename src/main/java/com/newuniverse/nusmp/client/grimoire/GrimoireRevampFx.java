@@ -122,7 +122,7 @@ final class GrimoireRevampFx {
                 disc(buffers.getBuffer(type), last, RING_Z, rad, spin, ir, ig, ib, (int) (ring * 255), full);
                 disc(buffers.getBuffer(type), last, RING_Z - 0.05f, rad * 0.62f, -spin * 1.4f, ir, ig, ib, (int) (ring * 0.8f * 255), full);
             }
-            particles(mc, last.pose(), cam, st, step, now, clover == null ? 1f : GrimoireRevampConfig.openSize(), clover != null && com.newuniverse.nusmp.grimoire.BookPalette.fitted);
+            particles(mc, last.pose(), cam, st, step, now, clover == null ? 1f : GrimoireRevampConfig.openSize() * (self ? 1f : com.newuniverse.nusmp.core.magic.grimoire.GrimoireCarry.OUTSIDE / com.newuniverse.nusmp.core.magic.grimoire.GrimoireCarry.HAND.scale()), clover != null && com.newuniverse.nusmp.grimoire.BookPalette.fitted);
             pose.popPose();
             if (now - lastPurge > 100f) {
                 lastPurge = now;

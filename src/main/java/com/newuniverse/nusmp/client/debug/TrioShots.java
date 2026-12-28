@@ -94,7 +94,7 @@ final class TrioShots {
             "cast:iron:iron_bullet 5 10", "back:iron:immovable_guardian_deity 40", "back:iron:iron_god_of_war 14", "cast:iron:rust_field 40",
             "cast:sword:flying_blade 5 10", "back:sword:thousand_swords 6 14", "cast:sword:blade_domain 6 12", "back:sword:sword_storm 40", "cast:sword:skyfall_blades 12 24",
             "cast:mirror:reflect_ray 5 10", "back:mirror:reflect_ray 5 10", "cast:mirror:hall_of_mirrors 40", "back:mirror:glint_flash 8",
-            "cast:earth:spikes 8 20", "cast:earth:split 8 16", "cast:earth:claws 5 9 14", "cast:earth:rampage 10 20 28", "back:earth:sinkhole 40",
+            "cast:earth:spike_line 8 20", "cast:earth:mother_earth_split 8 16", "cast:earth:witch_hunter_claws 5 9 14", "cast:earth:rampaging_mother_earth 10 20 28", "back:earth:sinkhole 40",
             "cast:poison:plague_nova 6 12", "cast:poison:toxic_cloud 40", "cast:poison:poison_fog_bomb 14", "cast:shadow:shadow_eruption 14", "cast:shadow:grasping_hands 20", "back:shadow:walpurgis_night 40"};
     private static int step = -1, take, pic, at;
 
