@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.72.0: new dungeon monsters, Keel's own moves, a new recipe for the Sage-Forge Hammer
+
+### Soul Forge
+- **REPLACED:** the recipe of the Sage-Forge Hammer: two Blocks of Hihi'Irokane in the top corners with a Genesis Seed between them; Devil Core: Nahamah (fire), a Calling Gem and Devil Core: Lilith (ice) in the middle row; an End Rod at the bottom. The old recipe is gone. The setting `forge.hammerCraftable` still turns crafting on and off.
+
 ## 7.71.0: avatars build whole homesteads, 14 shields redrawn, a new Celestial Roar
 
 ### Creator of Avatars
