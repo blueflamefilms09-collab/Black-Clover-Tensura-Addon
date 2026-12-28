@@ -26,8 +26,8 @@ RIG = {"vassal_chain": ("chain", 55, (0, 55)), "vassal_whip": ("lash", 59, None)
 from swords_ref import R as REF                                          # remade after the anime
 from clover import R as CLOVER                                           # the Black Clover weapons after the anime (owner's yes, 2026-12-26)
 from maces import R as MACES, LORE                                       # the ten hammers and maces, at their lore sizes (owner's yes, 2026-12-27)
-import maces2, poles2, poles3, poles4                                                           # 169 to 174 and 176 ; twelve spears (poles2). Owner's yes, 2026-12-28
-LORE = {**LORE, **maces2.LORE, **poles2.LORE, **poles3.LORE, **poles4.LORE}; RS.update(REF); RS.update(CLOVER); RS.update(MACES); RS.update(maces2.R); RS.update(poles2.R); RS.update(poles3.R); RS.update(poles4.R)      # poles3: halberds, glaives, tridents, scythes (owner's yes, 2026-12-28)
+import maces2, poles2, poles3, poles4, shields                                                        # 169 to 174 and 176 ; twelve spears (poles2). Owner's yes, 2026-12-28
+LORE = {**LORE, **maces2.LORE, **poles2.LORE, **poles3.LORE, **poles4.LORE, **shields.LORE}; RS.update(REF); RS.update(CLOVER); RS.update(MACES); RS.update(maces2.R); RS.update(poles2.R); RS.update(poles3.R); RS.update(poles4.R); RS.update(shields.R)      # poles3: halberds, glaives, tridents, scythes (owner's yes, 2026-12-28)
 HANG = {"rems_morning_star", "efreetis_kusarigama"}                                              # the chain hangs by gravity (client/motion/HangMath.java)
 RS.pop("valkyrie_drill_lance", None)                                     # keeps its original look: the owner's word
 #            made in Blender (tools/blender/relic_redo.py) or repaired (clover_fix.py) and put in by port_blender.py

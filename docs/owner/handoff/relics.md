@@ -179,6 +179,7 @@
 - Replaced looks (old ones stay under Classic Looks): junglethorn_whip, vassal_whip, viper_whip, anheteps_sunscourge, brokenbond, starlight_whip, vassal_chain, white_whip_of_welting.
 - Swing rigs rebuilt for vassal_chain (15 links), vassal_whip, starlight_whip, anheteps_sunscourge. build_swing.py: a rigid part named with a number ("bob3") stays in one piece.
 - The floating sparks / leaves / drops the old looks had are not on the new ones (they were not in the preview). Abilities unchanged. Forms of the Vassal chain and whip unchanged.
+- Tested on 5bd714b59: 649 local tests, server smoke green, client pictures (`relics_hammers/whips_ingame.jpg`): all eight in first person, the four rigged ones bend through a swing. Not seen: left hand, multiplayer.
 
 ### ASKED 2026-12-28: abilities (owner)
 - "the abilities do need to be of high quality for the weapons on the par with ... the newer skill designs" and "remake their abilities to actually match either the anime ... manga ... webtoon ... or D&D weapon or whatever they're from."
@@ -190,3 +191,25 @@
 - Half done: 169 to 174 and 176 are previews waiting for the owner's yes; HangMath is written and tested but nothing calls it.
 - Next: send the owner the game pictures of 162 to 167 (run 52146587976, artifact client-shots, relics_used_<id>_1/2/3.png; look at each first), then port the seven after the yes.
 - Resumed the same day on the owner's word ("keep going"). Run 52146587976 had hung in GitHub's checkout for an hour; started again.
+
+### PREVIEW 2026-12-28 (owner: "Preview the shields"), waiting for the owner's yes: 243 to 256, shields
+- Recipes: `tools/weaponkit/shields.py` (look: `maces.py <dir> <png> --shields [--hand]`). Pictures: `docs/owner/art/relics_hammers/shields_new.jpg`, `shields_in_hand.jpg`.
+- Each is a curved face with a raised rim, straps and a grip behind, the old original's picture built on the front. 256 stays a hand mirror (glass both sides); only its base model, the other mirror forms keep their look.
+- Sizes now 1.1 to 1.7 blocks (before 0.8 to 2.2). 249 is still Zelda's shield design, as the old one was.
+- Nothing is in the mod. Not checked: first person, blocking pose, in game. Built by the Python weaponkit, not Blender or Blockbench.
+
+## PORTED 2026-12-28: shields 243-255 (owner: "Put the shields in")
+- **REPLACED:** 14 shield looks. Flat faces on the round and odd shapes (244, 245, 250, 252, 254, 255, 256 mirror); kites and heaters keep their curve.
+- **REPLACED:** the shield hold now uses Minecraft 1.21.1's real shield.json / shield_blocking.json numbers (the old ones were labelled vanilla but were not; the first-person shield sat on the camera).
+- **NEW:** Black Sword Greed (shield form) is held and raised as a shield (`ShieldSet.BOUND`, owner only, as before).
+- **KEPT:** old looks behind Classic Looks; the vassal mirror stays a hand mirror.
+- **NOT DONE:** the Legendary Shield's ten other forms (`legendary_shield__*`, `legendary_shield_curse`) still have their old looks.
+- Test it: commit token `[shot-shields]`. No new admin command.
+
+## PORTED 2026-12-28: shield backs (owner: "the backs of the shields can have different designs ... don't all need to have the straps", then "Put the backs in")
+- **REPLACED:** each of the 13 shields has its own back and a grip that fits it.
+- **CHANGED:** arm straps only on Bastion Aegis, Hero's Shield, Hylian Hero's Shield and Magebane (`ShieldStraps.wornBy`). The Legendary Shield's other forms keep theirs; Classic Looks draws straps as before.
+- **Seen in the game** (first push, before the backs): `docs/owner/art/relics_hammers/shields_game.jpg`, all 13 sit right.
+- **Not ours:** the server smoke test fails `selftest-puzzle.ice_path` (also on `claude/lane-grimoires`, runs 52221012688 and 52221849137).
+- **Backs seen in the game:** `docs/owner/art/relics_hammers/shields_game_backs.jpg` (run 52223562927). Server test 52223562972: every shield self-test passes, only `puzzle.ice_path` fails.
+- **Looks weak:** Celestial Support barely shows in first person (its wide wings make the fit small). Fix offered to the owner: narrower wings.

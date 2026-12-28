@@ -48,7 +48,7 @@
       "translation": [
         -10,
         2,
-        0
+        -10
       ],
       "scale": [
         1.25,
@@ -65,7 +65,7 @@
       "translation": [
         10,
         0,
-        0
+        -10
       ],
       "scale": [
         1.25,
@@ -97,14 +97,14 @@
         0
       ],
       "translation": [
-        -2,
-        4,
+        -4.5,
+        4.5,
         -5
       ],
       "scale": [
-        0.5,
-        0.5,
-        0.5
+        0.55,
+        0.55,
+        0.55
       ]
     },
     "ground": {
@@ -114,7 +114,7 @@
         0
       ],
       "translation": [
-        4,
+        2,
         4,
         2
       ],
@@ -141,5 +141,13 @@
         1.0
       ]
     }
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "anime_multiverse:item/black_sword_greed_shield_blocking"
+    }
+  ]
 }

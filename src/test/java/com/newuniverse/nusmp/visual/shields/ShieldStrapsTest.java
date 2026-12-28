@@ -136,7 +136,7 @@ class ShieldStrapsTest {
             for (int ctx = 0; ctx < 4; ctx++) {
                 List<float[]>[] set = ShieldStraps.build(d, ctx, anchor);
                 int q = ShieldStraps.quads(set);
-                if (anchor >= 0f ? q != full : q < full - 12) bad.add(mesh.getFileName() + " ctx " + ctx + ": " + q + " quads, wanted " + full + " (a tab was dropped: the ring already reaches the plate's back; only the balloon shield, whose plate back is behind the frame's origin, may lose one), anchor " + anchor + ")");
+                if (anchor >= 0.1f ? q != full : q < full - 12) bad.add(mesh.getFileName() + " ctx " + ctx + ": " + q + " quads, wanted " + full + " (a tab was dropped: the ring already reaches the plate's back; only a plate back within the ring's reach, under 0.1, may lose one), anchor " + anchor + ")");
                 // the last tab (leather) and the last rivet (trim) end on the plate's back, the rivet a little inside it
                 List<float[]> lea = set[ShieldStraps.LEATHER], tri = set[ShieldStraps.TRIM];
                 double tabMax = -9, rivMax = -9;
@@ -149,13 +149,21 @@ class ShieldStrapsTest {
         assertEquals(List.of(), bad);
     }
 
+    @Test
+    void onlyTheSignatureShieldsAndTheUnremadeFormsHaveStraps() {
+        for (String id : new String[]{"bastion_aegis", "heros_shield", "hylian_hero_shield", "magebane_shield", "legendary_shield__leaf_shield"}) assertTrue(ShieldStraps.wornBy(id, false), id);
+        for (String id : new String[]{"legendary_shield", "thunder_shield", "shishou_shield"}) assertTrue(!ShieldStraps.wornBy(id, false), id);
+        assertTrue(ShieldStraps.wornBy("thunder_shield", true));
+        assertTrue(!ShieldStraps.wornBy("shishou_shield", true));
+    }
+
     /** Known values from the independent Python chain of tools/item_preview/preview_shields.py (arm_chain, display, inverse): a point s px down the arm, on the shield frame. */
     @Test
     void theArmLandsWhereTheGamesOwnChainPutsIt() {
         // {left, raised, s px, x, y, z}
         double[][] want = {
-                {0, 0, 5.5, -0.031, 0.0, -0.187}, {0, 0, 9, 0.188, 0.0, -0.188}, {0, 1, 5.5, 0.090, 0.213, -0.309}, {0, 1, 9, 0.199, 0.058, -0.199},
-                {1, 0, 5.5, 0.031, 0.0, -0.187}, {1, 0, 9, -0.188, 0.0, -0.187}, {1, 1, 5.5, -0.001, 0.257, -0.282}, {1, 1, 9, -0.110, 0.102, -0.173}};
+                {0, 0, 5.5, -0.031, 0.0, -0.188}, {0, 0, 9, 0.187, 0.0, -0.188}, {0, 1, 5.5, -0.005, 0.213, -0.215}, {0, 1, 9, 0.060, 0.058, -0.075},
+                {1, 0, 5.5, 0.031, 0.0, -0.188}, {1, 0, 9, -0.188, 0.0, -0.188}, {1, 1, 5.5, -0.003, 0.191, -0.271}, {1, 1, 9, -0.069, 0.036, -0.131}};
         for (double[] w : want) {
             double[] f = ShieldStraps.armFrame(w[0] != 0, w[1] != 0);
             double y = w[2] / 16;
