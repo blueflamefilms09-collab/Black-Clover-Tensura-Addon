@@ -40,8 +40,8 @@ public final class SaiyanPhaseRules {
     /** True on the ticks a Ki Wave hits (every {@link #WAVE_EVERY} ticks since it began). */
     public static boolean waveBeat(long now, long begun) { return now > begun && (now - begun) % WAVE_EVERY == 0; }
 
-    /** The part of one hit's PvP limit a beat of a Ki Wave of this length may take: all beats of a long beam together at most 1.3 limits. */
-    public static double waveShare(long ticks) { return Math.min(1.0, 1.3 / Math.max(1L, (ticks - 1) / WAVE_EVERY)); }
+    /** The part of one hit's PvP limit a beat of a Ki Wave of this length may take: all beats that land together at most 1.3 limits. A body can be hurt again after ten ticks, so every third beat lands. */
+    public static double waveShare(long ticks) { return Math.min(1.0, 1.3 / (1 + Math.max(0L, ticks - 1 - WAVE_EVERY) / (3 * WAVE_EVERY))); }
 
     /** Ticks a Charged Ki Sphere flies over {@code distance} blocks at {@code speed} blocks a tick: at least 6, at most {@link #MAX_SPHERE_TRAVEL}. */
     public static int sphereTravel(double distance, double speed) { return (int) clamp(Math.ceil(Math.max(0.0, distance) / Math.max(0.2, speed)), 6, MAX_SPHERE_TRAVEL); }

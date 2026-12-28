@@ -42,11 +42,17 @@ public final class ArmorItems {
         };
     }
 
+    /** A piece of Lucifero's armour while it looks as in the series: RobeWorn draws it, and the library must not lay an outfit of its own over it. */
+    static boolean lucifero(Item item) {
+        return com.newuniverse.nusmp.item.RobeItem.newLooks && item instanceof com.newuniverse.nusmp.bossdrops.BossDropItems.GearItem && BuiltInRegistries.ITEM.getKey(item).getPath().startsWith("lucifero_");
+    }
+
     /** Is this item one the library draws (an armour item of the mod's namespace that is not a relic)? */
     public static boolean isLibraryArmor(Item item) {
         if (!(item instanceof ArmorItem) || item instanceof RelicArmorItem
                 || item instanceof com.newuniverse.nusmp.gachaarmour.GachaArmourItems.GearItem) return false;             // follower and class armour bring their own worn model (GachaArmourClient)
         if (item instanceof com.newuniverse.nusmp.item.RobeItem r && r.seriesLook()) return false;          // the robes of the series likewise (RobeWorn)
+        if (lucifero(item)) return false;
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         return id != null && "anime_multiverse".equals(id.getNamespace());
     }

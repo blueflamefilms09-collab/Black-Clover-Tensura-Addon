@@ -15,10 +15,13 @@ package com.newuniverse.nusmp.client.relics.djinn;
 public final class DjinnLook {
     private DjinnLook() {}
 
-    public static final int BASE = 0, UNIQUE = 1, DARK = 2, BONE = 3, NEW = 4, BLENDER = 5, KINDS = 6;
+    public static final int BASE = 0, UNIQUE = 1, DARK = 2, BONE = 3, NEW = 4, BLENDER = 5, BLENDER_DARK = 6, KINDS = 7;
 
     /** The remade armours: they have an act of their own and keep the Djinn's own weapon. */
-    public static boolean remade(int kind) { return kind == NEW || kind == BLENDER; }
+    public static boolean remade(int kind) { return kind == NEW || blender(kind); }
+
+    /** The second look, light or dark: a Dark Djinn wears the same models in a black skin of its own (tools/blender/djinn/dark_armour.py). */
+    public static boolean blender(int kind) { return kind == BLENDER || kind == BLENDER_DARK; }
 
     private static final int[] CHAIN_DARK = {DARK, UNIQUE, BASE}, CHAIN_LIGHT = {UNIQUE, BASE};
     /** 4.24.1: the same chains with the white bone-dragon set ({@link #BONE}, the canon Belial) tried first. */
@@ -46,11 +49,11 @@ public final class DjinnLook {
     public static final String MARKER_PIECE = "chest";
 
     /** The mesh directory under assets/anime_multiverse/djinn/. */
-    public static String dir(String id, int kind) { return kind == DARK ? "d_" + id : kind == UNIQUE ? "u_" + id : kind == BONE ? id + "_bone" : kind == NEW ? "n_" + id : kind == BLENDER ? "b_" + id : id; }
+    public static String dir(String id, int kind) { return kind == DARK ? "d_" + id : kind == UNIQUE ? "u_" + id : kind == BONE ? id + "_bone" : kind == NEW ? "n_" + id : blender(kind) ? "b_" + id : id; }
 
     /** The armour skin (and with {@code glow} its additive twin) of a set: textures/entity/djinn/&lt;id&gt;[_u|_d]_armor[_glow].png. */
     public static String skinPath(String id, int kind, boolean glow) {
-        return "textures/entity/djinn/" + id + (kind == DARK ? "_d" : kind == UNIQUE ? "_u" : kind == BONE ? "_bone" : kind == NEW ? "_n" : kind == BLENDER ? "_b" : "") + "_armor" + (glow ? "_glow" : "") + ".png";
+        return "textures/entity/djinn/" + id + (kind == DARK ? "_d" : kind == UNIQUE ? "_u" : kind == BONE ? "_bone" : kind == NEW ? "_n" : kind == BLENDER ? "_b" : kind == BLENDER_DARK ? "_b_dark" : "") + "_armor" + (glow ? "_glow" : "") + ".png";
     }
 
     /** The additive body-art overlay: the dark one, the Djinn's own pattern, or (the first look) the shared rune. */

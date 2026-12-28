@@ -68,6 +68,7 @@ public final class StaffBoot {
         Vec3 look = p.getLookAngle();
         Vec3 flat = new Vec3(look.x, 0, look.z).normalize();
         Vec3 ground = p.position().add(flat.scale(6));
+        if (k == StaffFx.Kind.TWILIGHT) com.newuniverse.nusmp.greed.GreedForms.monster(p);      // a held black staff shows its demon arm too
         switch (k) {
             case SPECTRE_RISE, BORG, CAT_FORM, TWILIGHT, PARADOX_SLOW, PARADOX_LOCK, PARADOX_SPEED, PARADOX_STOP, PARADOX_FORK, PARADOX_CLOCK, PARADOX_MISSING ->
                     StaffFx.send(p.serverLevel(), k, ground, ground.add(0, 1.8, 0), 4f);

@@ -153,7 +153,7 @@ public final class DjinnActClient {
      */
     static void underArmour(net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) {
         Snap s = DjinnClientState.of(e.getEntity().getId());
-        if (s.phase() < 3 || s.djinn() == null || DjinnMeshes.setOf(s.djinn(), s.dark()) != DjinnLook.BLENDER) return;
+        if (s.phase() < 3 || s.djinn() == null || !DjinnLook.blender(DjinnMeshes.setOf(s.djinn(), s.dark()))) return;
         if (s.prev() < 3 && e.getEntity().level().getGameTime() - s.since() < 40) return;       // still being put on
         PlayerModel<?> m = e.getRenderer().getModel();
         m.jacket.visible = m.leftSleeve.visible = m.rightSleeve.visible = m.leftPants.visible = m.rightPants.visible = false;

@@ -1,9 +1,10 @@
 """Shared pieces for the older armours' new looks (owner, 2026-12-28: "Start the older armours"). Built with npc_skin_guide/tools/skin_kit.Armour: one pixel is one unit, preview signs.
 A look is a function that returns a filled Armour; `python3 -B tools/armour/older/show.py <group> <out.jpg>` draws before and after."""
-import os, sys
+import math, os, sys
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); sys.path[:0] = [os.path.join(R, "npc_skin_guide/tools"), os.path.join(R, "tools/armour")]
 from skin_kit import Armour, ramp
-Armour.PIV = Armour.PIV | {"armorHoodDown": ("bipedBody", [0, 24, 0])}          # hides when the hood is up
+Armour.PIV = Armour.PIV | {"armorHoodDown": ("bipedBody", [0, 24, 0]),          # hides when the hood is up
+                           "armorRightTail": Armour.PIV["armorRightLeg"], "armorLeftTail": Armour.PIV["armorLeftLeg"]}          # the lower back of a long robe: belongs to the chest piece, walks with the legs
 FACES = ("right", "front", "left", "back")
 
 
@@ -38,6 +39,13 @@ def plank(a, bone, origin, rows, rot=(0, 0, 0), pivot=None, back=None, seed=4, s
     """Hanging cloth, one unit thick: rows are what is seen from outside (z- for the front, z+ for the back: pass back=)."""
     w, h = len(rows[0]), len(rows); f = side or rows[0][0]; edge = lambda i: ["." if (back or rows)[j][i] == "." else (back or rows)[j][i] for j in range(h)]
     a.box(bone, origin, [w, h, 1], {"front": rows, "back": back or [r[::-1] for r in rows], "right": edge(0), "left": edge(-1), "top": [rows[0]]}, inf, list(rot), list(pivot or [origin[0] + w / 2, origin[1] + h, origin[2]]), seed=seed, mirror=mirror)
+
+
+def long_back(a, x, start, z, back, tilt, front=None, hip=11, seed=4):
+    """A back that reaches below the hip, from `start` down: in one piece to the hip, below it two halves that walk with the legs (in one piece the leg behind would show through)."""
+    w, n = len(back[0]), len(back); k = round(start - hip); front = front or [r[::-1] for r in back]; r = (w + 1) // 2; lean = (start - hip) * math.tan(math.radians(abs(tilt)))
+    def part(bone, x, top, z, b, f): e = lambda i: ["." if q[i] == "." else q[i] for q in f]; a.box(bone, [x, top - len(b), z], [len(f[0]), len(b), 1], {"back": b, "front": f, "right": e(0), "left": e(-1), "top": [f[0]]}, 0, [tilt, 0, 0], [0, top, z], seed=seed, mirror=False)
+    part("armorBody", x, start, z, back[:k], front[:k]); part("armorRightTail", x, start - k, z + lean, [q[w - r:] for q in back[k:]], [q[:r] for q in front[k:]]); part("armorLeftTail", x + r, start - k, z + lean, [q[:w - r] for q in back[k:]], [q[r:] for q in front[k:]])
 
 
 def flank(a, bone, origin, rows, rot=(0, 0, 0), pivot=None, seed=4, mirror=True, inf=0):

@@ -42,8 +42,8 @@ public final class GachaBodyParts {
         if (p == null) {
             java.util.function.Predicate<String> f = switch (slot) {
                 case "head" -> b -> b.equals("armorHead");
-                case "chest" -> b -> b.equals("armorBody") || b.equals("armorHoodDown") || b.equals("armorRightArm") || b.equals("armorLeftArm");
-                case "chest_up" -> b -> b.equals("armorBody") || b.equals("armorRightArm") || b.equals("armorLeftArm");
+                case "chest" -> b -> b.equals("armorBody") || b.equals("armorHoodDown") || b.equals("armorRightArm") || b.equals("armorLeftArm") || b.endsWith("Tail");
+                case "chest_up" -> b -> b.equals("armorBody") || b.equals("armorRightArm") || b.equals("armorLeftArm") || b.endsWith("Tail");
                 case "legs" -> b -> b.equals("armorRightLeg") || b.equals("armorLeftLeg");
                 default -> b -> b.equals("armorRightBoot") || b.equals("armorLeftBoot");
             };
@@ -122,8 +122,8 @@ public final class GachaBodyParts {
             case "x_body", "armorBody", "armorHoodDown" -> "body";
             case "armorRightArm" -> "rightArm";
             case "armorLeftArm" -> "leftArm";
-            case "armorRightLeg", "armorRightBoot" -> "rightLeg";
-            case "armorLeftLeg", "armorLeftBoot" -> "leftLeg";
+            case "armorRightLeg", "armorRightBoot", "armorRightTail" -> "rightLeg";
+            case "armorLeftLeg", "armorLeftBoot", "armorLeftTail" -> "leftLeg";
             default -> null;
         };
     }

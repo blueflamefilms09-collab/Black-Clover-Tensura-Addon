@@ -591,7 +591,7 @@ public final class ClientShot {
             }
             case 2503 -> {                                                                   // a real cast of each new move on the husks: their health is logged before and after
                 var moves = com.newuniverse.nusmp.staffs.StaffRules.Move.values();
-                if (staffFx - com.newuniverse.nusmp.staffs.StaffFx.Kind.values().length >= moves.length) { mc.options.hideGui = false; mc.setCameraEntity(p); stage = 99; wait = 10; break; }
+                if (staffFx - com.newuniverse.nusmp.staffs.StaffFx.Kind.values().length >= moves.length) { mc.setCameraEntity(p); stage = 2507; wait = 10; break; }
                 var move = moves[staffFx - com.newuniverse.nusmp.staffs.StaffFx.Kind.values().length];
                 com.newuniverse.nusmp.vfx.client.VfxManager.get().clear();
                 onServer(mc, p, sp -> {
@@ -615,6 +615,33 @@ public final class ClientShot {
                 });
                 staffFx++; stage = 2503; wait = 30;
             }
+            case 2507 -> {                                                                   // the black staff's demon arm: held, cast, seen from the front, behind and first person, then gone again
+                onServer(mc, p, sp -> {
+                    for (String c : new String[]{"kill @e[tag=shot]", "item replace entity @s weapon.mainhand with anime_multiverse:black_sword_greed_staff", "tp @s ~ ~ ~ 0 5"})
+                        sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), c);
+                });
+                com.newuniverse.nusmp.vfx.client.VfxManager.get().clear();
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                stage = 2508; wait = 30;
+            }
+            case 2508 -> { shot(mc, "staffmonster_0_before"); mc.player.connection.sendCommand("multiverse staffs show twilight"); stage = 2509; wait = 15; }
+            case 2509 -> {                                                               // then from the player's right, where the staff is seen along its whole length
+                shot(mc, "staffmonster_1_front");
+                var look = p.position().add(0, 1.2, 0);
+                var f = net.minecraft.world.phys.Vec3.directionFromRotation(0, p.yBodyRot);
+                var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, look.x - f.z * 3.2 + f.x, look.y + 0.3, look.z + f.x * 3.2 + f.z);
+                cam.setPos(cam.getX(), cam.getY() - cam.getEyeHeight(), cam.getZ());
+                cam.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, look.add(f));
+                cam.setOldPosAndRot();
+                cam.yHeadRotO = cam.yHeadRot = cam.getYRot();
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.setCameraEntity(cam);
+                stage = 2513; wait = 6;
+            }
+            case 2513 -> { shot(mc, "staffmonster_1_side"); mc.setCameraEntity(p); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 2510; wait = 6; }
+            case 2510 -> { shot(mc, "staffmonster_2_back"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(true); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 2511; wait = 8; }
+            case 2511 -> { shot(mc, "staffmonster_3_first_person"); stage = 2512; wait = 60; }
+            case 2512 -> { shot(mc, "staffmonster_4_after"); stage = 99; wait = 10; }
             case 400 -> {                                                                    // the Black Cat race: ears and tail, the black thunder, the dagger and the small Shinso display (commit token [shot-blackcat])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
@@ -776,7 +803,8 @@ public final class ClientShot {
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 2605; wait = 14;
             }
             case 2605 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 2606; wait = 6; }
-            case 2606 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_back"); if (++themeShot < ROBE_WORN.length) stage = 2604; else { mc.options.hideGui = false; mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p)); stage = 2607; } wait = 14; }
+            case 2606 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_back"); if (List.of("spade_war_coat", "diamond_mage_coat", "julius_robe", "lucifero").contains(ROBE_WORN[themeShot])) { mc.options.keyUp.setDown(true); stage = 2608; } else if (++themeShot < ROBE_WORN.length) stage = 2604; else { mc.options.hideGui = false; mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p)); stage = 2607; } wait = 14; }
+            case 2608 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_walks"); mc.options.keyUp.setDown(false); themeShot++; stage = 2604; wait = 10; }
             case 2607 -> { shot(mc, "robe_z_inventory"); stage = 99; wait = 10; }
             case 2700 -> {      // the players' own cloaks on stands, on the player with and without armour, and the Cloak Table (commit token [shot-cloaks])
                 closeScreen(mc); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70);
@@ -1633,13 +1661,8 @@ public final class ClientShot {
 
     /** Four follower armours on stands before the camera; past the last: the seven of before, then two on the young (one with the enchantment shine). */
     /** Four stands a picture: the robes with the hood up and down, then the older armours of other series beside plain diamond armour. */
-    private static final String[][] ROBE_STANDS = {{"black_bull_robe", "black_bull_robe!", "golden_dawn_mantle", "golden_dawn_mantle!"}, {"silver_eagle_cloak", "crimson_lion_mantle", "blue_rose_robe", "blue_rose_robe!"},
-            {"green_mantis_robe!", "coral_peacock_robe", "coral_peacock_robe!", "purple_orca_robe!"}, {"aqua_deer_robe", "asta_robe", "noelle_robe!", "vangeance_robe!"},
-            {"nozel_robe", "fuegoleon_robe", "charlotte_robe!", "julius_robe"}, {"jack_robe!", "magic_knight_robe_junior", "magic_knight_robe_senior", "diamond"},
-            {"heart_kingdom_uniform", "diamond_mage_coat", "spade_war_coat", "devil_bound_coat"}, {"bosscore_aegis", "bosscore_ascendant", "bosscore_striker", "diamond"},
-            {"bosscore_wellspring_aura", "bosscore_wellspring_ki", "bosscore_wellspring_magicule", "bosscore_wellspring_nihility"}, {"loot_drakescale", "loot_shadowsteel", "trophy_plate", "saiyan_alloy"},
-            {"lucifero", "outfit_knight", "outfit_wizard", "diamond"}};
-    private static final String[] ROBE_WORN = {"golden_dawn_mantle", "silver_eagle_cloak", "crimson_lion_mantle", "asta_robe", "julius_robe", "loot_drakescale", "trophy_plate", "saiyan_alloy", "bosscore_aegis", "black_bull_robe"};
+    private static final String[][] ROBE_STANDS = {{"lucifero", "lucifero!", "spade_war_coat", "julius_robe"}};
+    private static final String[] ROBE_WORN = {"lucifero", "spade_war_coat"};
 
     /** The piece (0 helmet .. 3 boots) whose material has this worn layer, whatever the item is called; air if the set has none. */
     private static net.minecraft.world.item.Item robePiece(String layer, int piece) {

@@ -49,24 +49,22 @@ public class RobeItem extends ArmorItem implements GeoItem {
         /** Does the robe of the series have a hood? Without one the head piece shows nothing. */
         public final boolean hood;
 
-        Kind(String style) { this.style = style; extra = null; types = List.of(); hood = !name().equals("SILVER_EAGLE") && !name().equals("CRIMSON_LION"); }
+        Kind(String style) { this.style = style; extra = null; types = List.of(); hood = !List.of("SILVER_EAGLE", "CRIMSON_LION", "HEART", "DIAMOND", "SPADE").contains(name()); }
 
         Kind(Extra extra, boolean hood, MagicType... types) { style = ""; this.extra = extra; this.hood = hood; this.types = List.of(types); }
 
-        /** Is there a robe drawn after the series for this set (assets gacha_armour/class_ID)? */
-        public boolean drawn() {
-            return extra != null || switch (this) { case GOLDEN_DAWN, BLACK_BULL, SILVER_EAGLE, CRIMSON_LION, CORAL_PEACOCK -> true; default -> false; };
-        }
+        /** Is the head piece a hat, a crown or a headband? */
+        public boolean hat() { return this == HEART || this == DIAMOND || this == SPADE; }
     }
 
     /** With the numbers the older robes already have in the config. */
     public enum Extra { GUARD, COST, COOLDOWN, REGEN, RECOIL, SPEED, HASTE, FIRE }
 
-    /** Set by the client's setting {@code robes.squadLook}: the five older squad robes look as in the series. The robes added with 7.86.0 have no other look. */
+    /** Set by the client's setting {@code robes.squadLook}: the eleven older sets and Lucifero's armour look as in the series. The robes added with 7.86.0 have no other look. */
     public static volatile boolean newLooks = true;
 
     /** Drawn by client/gachaarmour/RobeWorn on players, mobs and armour stands alike. */
-    public boolean seriesLook() { return kind.extra != null || newLooks && kind.drawn(); }
+    public boolean seriesLook() { return kind.extra != null || newLooks; }
 
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     public final Kind kind;
@@ -117,7 +115,7 @@ public class RobeItem extends ArmorItem implements GeoItem {
         if (getType() != ArmorItem.Type.CHESTPLATE) {
             tip.add(Component.literal("Part of the " + Component.translatable("item.anime_multiverse." + setId).getString() + " set").withStyle(ChatFormatting.GRAY));
             tip.add(Component.literal("Full set: chest bonus +50%").withStyle(ChatFormatting.GOLD));
-            if (getType() == ArmorItem.Type.HELMET && seriesLook()) tip.add(Component.translatable("tooltip.anime_multiverse.robe." + (kind.hood ? "hood" : "no_hood")).withStyle(ChatFormatting.DARK_GRAY));
+            if (getType() == ArmorItem.Type.HELMET && seriesLook() && !kind.hat()) tip.add(Component.translatable("tooltip.anime_multiverse.robe." + (kind.hood ? "hood" : "no_hood")).withStyle(ChatFormatting.DARK_GRAY));
             return;
         }
         tip.add(Component.translatable("tooltip.anime_multiverse.armor.set_pieces", Component.translatable("item.anime_multiverse." + setId)).withStyle(ChatFormatting.DARK_AQUA));
