@@ -214,4 +214,5 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - Measured, share of the foe's health per use: signature moves 19 to 40%, Ki moves 11 to 27%, bare fists 1 to 3%. The duel lasted 4 to 5 seconds of both sides using their strongest moves with no waits.
 - For the owner to decide, not changed: between two Saiyans of the same step a form adds almost nothing to the numbers, because the balance law and the limit come first, and bare fists are weak at high steps (health grows, fists do not).
 - Cost: no new packet, entity or tick work.
+- Unit tests after merging the newest main-chat version: 13,871 pass, 0 failed. The fight itself ran before that merge.
 - Not tested: more than two fighting at once, a slow connection, fights in protected land.
