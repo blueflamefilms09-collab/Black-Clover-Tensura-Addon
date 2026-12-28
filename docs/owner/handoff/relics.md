@@ -179,6 +179,7 @@
 - Replaced looks (old ones stay under Classic Looks): junglethorn_whip, vassal_whip, viper_whip, anheteps_sunscourge, brokenbond, starlight_whip, vassal_chain, white_whip_of_welting.
 - Swing rigs rebuilt for vassal_chain (15 links), vassal_whip, starlight_whip, anheteps_sunscourge. build_swing.py: a rigid part named with a number ("bob3") stays in one piece.
 - The floating sparks / leaves / drops the old looks had are not on the new ones (they were not in the preview). Abilities unchanged. Forms of the Vassal chain and whip unchanged.
+- Tested on 5bd714b59: 649 local tests, server smoke green, client pictures (`relics_hammers/whips_ingame.jpg`): all eight in first person, the four rigged ones bend through a swing. Not seen: left hand, multiplayer.
 
 ### ASKED 2026-12-28: abilities (owner)
 - "the abilities do need to be of high quality for the weapons on the par with ... the newer skill designs" and "remake their abilities to actually match either the anime ... manga ... webtoon ... or D&D weapon or whatever they're from."
