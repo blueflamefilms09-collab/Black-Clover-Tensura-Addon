@@ -95,7 +95,9 @@ final class TrioShots {
             "cast:sword:flying_blade 5 10", "back:sword:thousand_swords 6 14", "cast:sword:blade_domain 6 12", "back:sword:sword_storm 40", "cast:sword:skyfall_blades 12 24",
             "cast:mirror:reflect_ray 5 10", "back:mirror:reflect_ray 5 10", "cast:mirror:hall_of_mirrors 40", "back:mirror:glint_flash 8",
             "cast:earth:spike_line 8 20", "cast:earth:mother_earth_split 8 16", "cast:earth:witch_hunter_claws 5 9 14", "cast:earth:rampaging_mother_earth 10 20 28", "back:earth:sinkhole 40",
-            "cast:poison:plague_nova 6 12", "cast:poison:toxic_cloud 40", "cast:poison:poison_fog_bomb 14", "cast:shadow:shadow_eruption 14", "cast:shadow:grasping_hands 20", "back:shadow:walpurgis_night 40"};
+            "cast:poison:plague_nova 6 12", "cast:poison:toxic_cloud 40", "cast:poison:poison_fog_bomb 14", "cast:shadow:shadow_eruption 14", "cast:shadow:grasping_hands 20", "back:shadow:walpurgis_night 40",
+            // the thirteen redrawn (slice 53; [trio:fresh_])
+            "fresh_light.1 6 11", "fresh_light.2 40", "fresh_light.3 7 14", "fresh_dice.1 6 11", "fresh_dice.2 40", "fresh_dice.3 7 14", "fresh_compass.1 6 11", "fresh_compass.2 40", "fresh_compass.3 7 14", "fresh_cherry_blossom.1 6 11", "fresh_cherry_blossom.2 40", "fresh_cherry_blossom.3 7 14", "fresh_world_tree.1 6 11", "fresh_world_tree.2 40", "fresh_world_tree.3 7 14", "fresh_bone.1 6 11", "fresh_bone.2 40", "fresh_bone.3 7 14", "fresh_barrier.1 6 11", "fresh_barrier.2 40", "fresh_barrier.3 7 14", "fresh_ash.1 6 11", "fresh_ash.2 40", "fresh_ash.3 7 14", "fresh_beast.1 6 11", "fresh_beast.2 40", "fresh_beast.3 7 14", "fresh_bronze.1 6 11", "fresh_bronze.2 40", "fresh_bronze.3 7 14", "fresh_butoh.1 6 11", "fresh_butoh.2 40", "fresh_butoh.3 7 14", "fresh_body.1 6 11", "fresh_body.2 40", "fresh_body.3 7 14", "fresh_imitation.1 6 11", "fresh_imitation.2 40", "fresh_imitation.3 7 14", "fresh_cast:light:judgment 6 12", "fresh_cast:dice:dice_cup_shake 8 16", "fresh_cast:compass:compass_rose 10 30", "fresh_cast:cherry_blossom:magic_cherry_blossom_blizzard 30", "fresh_cast:world_tree:william_great_tree_mistilteinn 12 30", "fresh_cast:bone:bone_rain 40", "fresh_cast:barrier:barrier_cannon 6 12", "fresh_cast:ash:ash_soldiers 30", "fresh_cast:beast:beast_charge 6 12", "fresh_cast:bronze:sekke_magnum_cannonball 8 16", "fresh_cast:butoh:butoh_heel_stamp 8 16", "fresh_cast:body:body_compression 8 16"};
     private static int step = -1, take, pic, at;
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
@@ -142,7 +144,7 @@ final class TrioShots {
         while (pic == 0 && take < TAKES.length && only != null && !java.util.regex.Pattern.compile(only).matcher(TAKES[take]).find()) take++;
         if (take >= TAKES.length) { SolidSpells.setFlowing(true); mc.options.setCameraType(CameraType.FIRST_PERSON); return 0; }
         String[] f = TAKES[take].split(" ");
-        String what = f[0].replace("old_", "").replace("night_", "");
+        String what = f[0].replace("old_", "").replace("night_", "").replace("fresh_", "");
         boolean real = what.contains(":"), zone = !real && what.split("\\.")[1].equals("2");
         if (pic == 0) {                                                                          // set the scene
             VfxManager.get().clear();

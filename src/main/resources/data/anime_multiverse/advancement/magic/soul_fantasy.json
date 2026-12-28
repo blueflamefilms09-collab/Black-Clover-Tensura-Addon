@@ -30,13 +30,6 @@
         "arg": "copy"
       }
     },
-    "e_spell_cast_illusion": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast",
-        "arg": "illusion"
-      }
-    },
     "e_spell_cast_dream": {
       "trigger": "anime_multiverse:event",
       "conditions": {
@@ -114,13 +107,6 @@
         "arg": "legion"
       }
     },
-    "e_spell_cast_memory": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast",
-        "arg": "memory"
-      }
-    },
     "e_spell_cast_modification": {
       "trigger": "anime_multiverse:event",
       "conditions": {
@@ -140,7 +126,6 @@
     [
       "e_spell_cast_creation",
       "e_spell_cast_copy",
-      "e_spell_cast_illusion",
       "e_spell_cast_dream",
       "e_spell_cast_thread",
       "e_spell_cast_cotton",
@@ -152,7 +137,6 @@
       "e_spell_cast_butoh",
       "e_spell_cast_food",
       "e_spell_cast_legion",
-      "e_spell_cast_memory",
       "e_spell_cast_modification",
       "e_spell_cast_song"
     ]

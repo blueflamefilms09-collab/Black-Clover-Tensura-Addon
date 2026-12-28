@@ -298,6 +298,6 @@ class AdvancementDataTest {
     @Test
     void theMagicBranchHasOneAdvancementPerFamily() throws IOException {
         long casts = files().stream().filter(p -> id(p).startsWith("anime_multiverse:magic/cast_")).count();
-        assertEquals(101, casts, "one cast advancement per magic family (101)");
+        assertEquals(99, casts, "one cast advancement per magic family (99)");
     }
 }

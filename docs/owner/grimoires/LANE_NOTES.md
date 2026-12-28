@@ -683,3 +683,11 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 ## Status 2026-12-28
 - Build v7.67.0-b2322 (efcecdee8) released; build and server test green. With the RPG System installed the server test fails about twenty checks on the main line too (run of 7f456efe2); not from this lane.
 - NEXT: the owner's answers (leaf table, order of the list above); then Flame, Creation, Dream, Anti-Magic, Thread. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava, whether the tower becomes the only way to a grimoire.
+
+## Slice 53: the thirteen redrawn magics in the mod; Memory and Illusion removed (owner's yes 2026-12-28)
+- NEW drawings in the game: Light, Dice, Compass, Cherry Blossom, World Tree, Bone, Barrier, Ash, Beast, Bronze, Butoh, Body, Imitation (slices 30 to 34). Karna's moon spells keep the old soft drawing (`MoonlightFlow`, not used by the Light books).
+- KEPT: damage, cost, range; Dice D20, Compass Lock and Array, Ash Formation, Butoh afterimage and ripple. With `visual.flowingMagic` off everything looks as before.
+- REMOVED: Memory (books become Dream) and Illusion (books become Mirror), free Sigil of Affinity with each. 99 grimoire magics. Their two cast advancements are deleted.
+- COST: no new entities, packets or ticks; drawing inside the MagicMesh cap (2600 faces), client only.
+- ADMIN: `/anime_multiverse vfx light_fx1` (and `dice_fx2`, `bone_fx3`, ...), `/anime_multiverse grimoire show <player> <magic> <page>`.
+- NOT DONE: sounds. Still to come from the owner's answers: tower as the only way to a grimoire (plus the rare blessed second book), Modification as an item, Scale Magic as Damnatio Kira's balance scales.
