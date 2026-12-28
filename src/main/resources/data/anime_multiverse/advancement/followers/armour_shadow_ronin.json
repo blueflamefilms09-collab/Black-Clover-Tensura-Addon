@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/shadow_ronin",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_shadow_ronin"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_shadow_ronin.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_shadow_ronin.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_shadow_ronin_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_shadow_ronin_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_shadow_ronin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_shadow_ronin"
+          }
+        ]
+      }
+    },
+    "have_follower_shadow_ronin_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_shadow_ronin_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_shadow_ronin_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_shadow_ronin_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_shadow_ronin_hood"
+    ],
+    [
+      "have_follower_shadow_ronin"
+    ],
+    [
+      "have_follower_shadow_ronin_leggings"
+    ],
+    [
+      "have_follower_shadow_ronin_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

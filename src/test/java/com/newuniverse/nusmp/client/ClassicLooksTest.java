@@ -16,9 +16,14 @@ class ClassicLooksTest {
     private static final Set<String> STAY = Set.of("weapon_meshes/classic_relic/vassal_carriage.txt", "textures/entity/weapon/classic_relic/vassal_carriage.png",
             "textures/entity/weapon/classic_relic/vassal_carriage_glow.png");
 
+    /** Remade weapons whose upgraded look nothing draws without the add-on (7.82.0). */
+    private static final String REMADE = "astralis_the_eye_of_the_universe|aurliels_seraph_halberd|blackrazor|calamity_wave_aegis|cardinal_halo_chakram|chronarchs_pendulum_sabre|dawnpiercer_crossbow|deepwatch_harpoon|dragon_force_twin_fangs|elsdocia|fairy_glitter_gauntlets|gae_bolg_heartseeker|gungnir_the_unerring|leviathans_crown_trident|magic_emperors_black_halberd|"
+            + "minotaur_kings_labrys|nekrathuls_pact_scythe|orials_starfall_staff|paradox|primordial_hearth_blade|reflected_kings_mirrorblade|rimeheart_greatblade|sanguine_wardens_cleaver|staff_of_the_magi|starforged_aeon_bow|sword_of_the_first_dawn|valkarins_stormlance|wand_of_the_wisdom_king|wizard_kings_vow";
+
     private static boolean old(String rel) {
         return rel.matches("(weapon_meshes\\w*|textures/entity/weapon)/(up/)?classic\\w*/.*") || rel.matches("(follower_fx|follower_look|textures/entity/gacha/look)/first/.*")
-                || rel.matches("textures/(skill_old|skill/classic|skill/avatars_path/classic|grimoire_clover/old)/.*|(geo|animations|textures)/entity/classic_devil_canon/.*|sounds/voice/\\w+/classic/.*");
+                || rel.matches("textures/(skill_old|skill/classic|skill/avatars_path/classic|grimoire_clover/old)/.*|(geo|animations|textures)/entity/classic_devil_canon/.*|sounds/voice/\\w+/classic/.*")
+                || rel.matches("(weapon_meshes(_sz)?/up|weapon_meshes_vu(_sz)?|textures/entity/weapon(/up|_vu))/(" + REMADE + ")(_\\w+)?\\.\\w+");
     }
 
     @Test

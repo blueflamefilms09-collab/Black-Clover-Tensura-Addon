@@ -105,6 +105,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[db-saiyan]"* ]]; then export CLIENTSHOT_DB=saiyan; fi
           if [[ "$COMMIT_MESSAGE" == *"[db-wish]"* ]]; then export CLIENTSHOT_DB=wish; fi
           if [[ "$COMMIT_MESSAGE" == *"[db-evolve]"* ]]; then export CLIENTSHOT_DB=evolve; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-followerarmour]"* ]]; then export CLIENTSHOT_SCENE=followerarmour; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-pact]"* ]]; then export CLIENTSHOT_SCENE=pact; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi

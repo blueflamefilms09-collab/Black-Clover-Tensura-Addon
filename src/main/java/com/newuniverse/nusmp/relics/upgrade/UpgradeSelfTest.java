@@ -31,11 +31,17 @@ public final class UpgradeSelfTest {
         List<String> bad = new ArrayList<>();
         Set<Integer> sigs = new HashSet<>();
         int acts = 0;
+        Set<String> remade = new HashSet<>();                                                 // their upgraded looks are in the Classic Looks add-on
+        try (Reader in = new InputStreamReader(UpgradeSelfTest.class.getResourceAsStream("/assets/anime_multiverse/remade_weapons.txt"), StandardCharsets.UTF_8)) {
+            new java.io.BufferedReader(in).lines().forEach(l -> remade.add(l.trim()));
+        } catch (Exception e) {
+            bad.add("remade_weapons.txt cannot be read: " + e);
+        }
         for (String id : UpgradeItems.GOD_MELEE_A) {
             for (String f : new String[]{"weapon_meshes/up/" + id + ".txt", "weapon_meshes/up/" + id + "_lod.txt", "textures/entity/weapon/up/" + id + ".png", "textures/entity/weapon/up/" + id + "_glow.png",
                     "textures/entity/weapon/up/" + id + "_veins.png", "textures/entity/weapon/up/" + id + "_lod.png", "textures/entity/weapon/up/" + id + "_lod_glow.png", "visual_upgrade/" + id + ".json",
                     "weapon_meshes/" + id + ".txt", "textures/entity/weapon/" + id + ".png", "textures/entity/weapon/" + id + "_glow.png"}) {      // the last three: what visual.upgrade = false falls back to
-                if (!has(f)) bad.add(id + ": " + f + " is not in the jar");
+                if (!has(f) && !(remade.contains(id) && f.contains("/up/"))) bad.add(id + ": " + f + " is not in the jar");
             }
             RelicDef def = Relics.byId(id);
             if (def == null) {

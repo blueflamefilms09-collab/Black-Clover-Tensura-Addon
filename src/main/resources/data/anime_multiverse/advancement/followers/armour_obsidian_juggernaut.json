@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/obsidian_juggernaut",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_obsidian_juggernaut"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_obsidian_juggernaut.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_obsidian_juggernaut.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_obsidian_juggernaut_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_obsidian_juggernaut_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_obsidian_juggernaut": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_obsidian_juggernaut"
+          }
+        ]
+      }
+    },
+    "have_follower_obsidian_juggernaut_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_obsidian_juggernaut_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_obsidian_juggernaut_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_obsidian_juggernaut_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_obsidian_juggernaut_hood"
+    ],
+    [
+      "have_follower_obsidian_juggernaut"
+    ],
+    [
+      "have_follower_obsidian_juggernaut_leggings"
+    ],
+    [
+      "have_follower_obsidian_juggernaut_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

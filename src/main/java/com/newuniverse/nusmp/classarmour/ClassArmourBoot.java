@@ -17,7 +17,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** The one entry point of the class armours: items, SERVER config, bonuses, self-tests and {@code /classarmour give <player> <set|all>}, {@code /classarmour avatar <player> <number> <set>} (level 2). */
+/** The one entry point of the class armours: items, SERVER config, bonuses, self-tests and {@code /classarmour give <player> <set|all|followers>}, {@code /classarmour avatar <player> <number> <set>} (level 2). */
 public final class ClassArmourBoot {
     private ClassArmourBoot() {}
 
@@ -32,20 +32,26 @@ public final class ClassArmourBoot {
                     int given = 0;
                     for (ClassArmourRules.Set s : ClassArmourRules.SETS)
                         if (s.id().equals(name(c)) || name(c).equals("all")) for (int k = 0; k < 4; k++, given++) p.getInventory().placeItemBackInInventory(ClassArmourItems.stack(s, k));
+                    for (var s : com.newuniverse.nusmp.gachaarmour.GachaArmourItems.SETS)
+                        if (s.set().equals(name(c)) || name(c).equals("followers")) for (int k = 0; k < 4; k++, given++) p.getInventory().placeItemBackInInventory(com.newuniverse.nusmp.gachaarmour.GachaArmourItems.stack(s.set(), k));
                     return tell(c, given == 0 ? "No such set." : "Gave " + given + " pieces.");
                 }))))
                 .then(Commands.literal("avatar").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("number", IntegerArgumentType.integer(1)).then(sets().executes(c -> {
                     var body = AvatarPathService.body(EntityArgument.getPlayer(c, "player"), IntegerArgumentType.getInteger(c, "number"));
-                    var set = ClassArmourRules.SETS.stream().filter(s -> s.id().equals(name(c))).findFirst();
-                    if (body == null || set.isEmpty()) return tell(c, "No such set, or that avatar is not out in the world.");
-                    wear(body, set.get());
+                    if (body == null || names().noneMatch(name(c)::equals)) return tell(c, "No such set, or that avatar is not out in the world.");
+                    wear(body, name(c));
                     AvatarPathService.syncGear(body);
                     return tell(c, body.getName().getString() + " wears " + name(c) + " (what it wore before is gone).");
                 })))))));
     }
 
     private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, String> sets() {
-        return Commands.argument("set", StringArgumentType.word()).suggests((c, sb) -> SharedSuggestionProvider.suggest(ClassArmourRules.SETS.stream().map(ClassArmourRules.Set::id), sb));
+        return Commands.argument("set", StringArgumentType.word()).suggests((c, sb) -> SharedSuggestionProvider.suggest(java.util.stream.Stream.concat(java.util.stream.Stream.of("all", "followers"), names()), sb));
+    }
+
+    /** The class sets, then the followers' sets. */
+    private static java.util.stream.Stream<String> names() {
+        return java.util.stream.Stream.concat(ClassArmourRules.SETS.stream().map(ClassArmourRules.Set::id), com.newuniverse.nusmp.gachaarmour.GachaArmourItems.SETS.stream().map(com.newuniverse.nusmp.gachaarmour.GachaArmourItems.SetDef::set));
     }
 
     private static String name(CommandContext<CommandSourceStack> c) { return StringArgumentType.getString(c, "set"); }
@@ -55,8 +61,11 @@ public final class ClassArmourBoot {
         return 1;
     }
 
-    public static void wear(LivingEntity e, ClassArmourRules.Set s) {
+    public static void wear(LivingEntity e, ClassArmourRules.Set s) { wear(e, s.id()); }
+
+    /** All four pieces of a class set or a follower's set. */
+    public static void wear(LivingEntity e, String set) {
         EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
-        for (int k = 0; k < 4; k++) e.setItemSlot(slots[k], ClassArmourItems.stack(s, k));
+        for (int k = 0; k < 4; k++) e.setItemSlot(slots[k], new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", com.newuniverse.nusmp.gachaarmour.GachaArmourItems.pieceId(set, k)))));
     }
 }

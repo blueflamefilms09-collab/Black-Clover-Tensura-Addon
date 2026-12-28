@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/stonehide",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_stonehide"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_stonehide.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_stonehide.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_stonehide_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_stonehide_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_stonehide": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_stonehide"
+          }
+        ]
+      }
+    },
+    "have_follower_stonehide_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_stonehide_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_stonehide_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_stonehide_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_stonehide_hood"
+    ],
+    [
+      "have_follower_stonehide"
+    ],
+    [
+      "have_follower_stonehide_leggings"
+    ],
+    [
+      "have_follower_stonehide_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -29,6 +29,8 @@ final class ClassArmourSelfTests {
         SelfTests.register("classarmour.drops", ClassArmourSelfTests::drops);
         SelfTests.register("classarmour.six", ClassArmourSelfTests::six);
         SelfTests.register("classarmour.outfits", ClassArmourSelfTests::outfits);
+        SelfTests.register("classarmour.followers", ClassArmourSelfTests::followers);
+        SelfTests.register("classarmour.trust", ClassArmourSelfTests::trust);
     }
 
     private static Result worn(LivingEntity e) {
@@ -58,6 +60,44 @@ final class ClassArmourSelfTests {
         } finally {
             for (int k = 0; k < 4; k++) e.setItemSlot(slot(k), ItemStack.EMPTY);
             ClassArmourBonus.refresh(e);
+        }
+    }
+
+    /** The 46 follower armours: every piece is there, protects, and gives its one or two bonuses and no other. */
+    private static Result followers(MinecraftServer server) {
+        var e = new Husk(EntityType.HUSK, server.overworld());
+        double strength = ClassArmourConfig.strength(), small = ClassArmourConfig.small();
+        int plain = e.getArmorValue();
+        for (var w : com.newuniverse.nusmp.gachaarmour.FollowerArmourRules.ALL) {
+            ClassArmourBoot.wear(e, w.set());
+            for (int k = 0; k < 4; k++) if (!(e.getItemBySlot(slot(k)).getItem() instanceof com.newuniverse.nusmp.gachaarmour.GachaArmourItems.GearItem g) || !g.set().npc().equals(w.card()) || g.getDefense() <= 0) return Result.fail(w.set() + " piece " + k + " is not worn");
+            for (Bonus b : Bonus.values()) if (Math.abs(ClassArmourBonus.value(e, b, 0) - (w.bonuses().contains(b) ? b.full(0) * strength : 0)) > 1e-6) return Result.fail(w.set() + " gives " + ClassArmourBonus.value(e, b, 0) + " of " + b);
+            e.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+            e.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+            for (Bonus b : w.bonuses()) if (Math.abs(ClassArmourBonus.value(e, b, 0) - b.full(0) * small * strength) > 1e-6) return Result.fail("two pieces of " + w.set() + " give " + ClassArmourBonus.value(e, b, 0));
+        }
+        return Result.ok("all " + com.newuniverse.nusmp.gachaarmour.FollowerArmourRules.ALL.size() + " follower armours work (a husk alone has " + plain + " armour)");
+    }
+
+    /** A follower hands over boots and leggings by the time it calls its owner a friend, once. */
+    private static Result trust(MinecraftServer server) {
+        var p = FakePlayerFactory.get(server.overworld(), new GameProfile(UUID.nameUUIDFromBytes("followerarmour_selftest".getBytes()), "[followerarmour_selftest]"));
+        var state = com.newuniverse.nusmp.gacha.GachaService.adminState(p);
+        try {
+            p.getInventory().clearContent();
+            state.setTrust("stonehide", 2);
+            com.newuniverse.nusmp.gacha.FollowerTrust.settle(p, "stonehide");
+            if (!p.getInventory().isEmpty()) return Result.fail("a stranger gives armour away");
+            state.setTrust("stonehide", 10);
+            for (int k = 0; k < 2; k++) com.newuniverse.nusmp.gacha.FollowerTrust.settle(p, "stonehide");
+            java.util.List<String> got = new java.util.ArrayList<>();
+            for (ItemStack s : p.getInventory().items) if (!s.isEmpty()) got.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getPath() + " " + s.getCount());
+            java.util.Collections.sort(got);
+            return got.equals(java.util.List.of("follower_stonehide_boots 1", "follower_stonehide_leggings 1")) ? Result.ok("boots and leggings, each once") : Result.fail("a friend gave " + got);
+        } finally {
+            state.setTrust("stonehide", 0);
+            for (int k = 0; k < 4; k++) state.setMeta("g.stonehide.armour." + k, 0);
+            p.getInventory().clearContent();
         }
     }
 

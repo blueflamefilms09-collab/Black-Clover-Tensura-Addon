@@ -35,7 +35,7 @@ class VuAssetsTest {
     static final Path DOCS = Path.of("docs", "visual_upgrade");
 
     static VuMesh mesh(String dir, String id) throws IOException {
-        try (BufferedReader in = Files.newBufferedReader(RES.resolve(dir).resolve(id + ".txt"), StandardCharsets.UTF_8)) {
+        try (BufferedReader in = Files.newBufferedReader(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve(dir).resolve(id + ".txt")), StandardCharsets.UTF_8)) {
             return VuMesh.parse(in);
         }
     }
@@ -64,13 +64,13 @@ class VuAssetsTest {
             if (!Files.exists(RES.resolve("visual_upgrade").resolve(id + ".json"))) bad.add(id + ": no effect data");
             for (String m : VuCatalog.meshes(id)) {
                 for (String f : new String[]{m + ".txt", m + "_lod.txt"})
-                    if (!Files.exists(RES.resolve("weapon_meshes_vu").resolve(f))) bad.add(f + " missing");
+                    if (!Files.exists(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("weapon_meshes_vu").resolve(f)))) bad.add(f + " missing");
                 if (!Files.exists(RES.resolve("weapon_meshes").resolve(m + ".txt"))) bad.add(m + ": no old mesh to fall back to");
             }
-            if (!Files.exists(RES.resolve("textures/entity/weapon_vu").resolve(id + ".png"))) bad.add(id + ": no skin");
-            if (!Files.exists(RES.resolve("textures/entity/weapon_vu").resolve(id + "_lod.png"))) bad.add(id + ": no LOD skin");
+            if (!Files.exists(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("textures/entity/weapon_vu").resolve(id + ".png")))) bad.add(id + ": no skin");
+            if (!Files.exists(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("textures/entity/weapon_vu").resolve(id + "_lod.png")))) bad.add(id + ": no LOD skin");
         }
-        assertTrue(Files.exists(RES.resolve("textures/entity/weapon_vu/halo.png")), "the halo sheet");
+        assertTrue(Files.exists(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("textures/entity/weapon_vu/halo.png"))), "the halo sheet");
         assertEquals(List.of(), bad);
     }
 
@@ -100,8 +100,8 @@ class VuAssetsTest {
         for (String id : VuCatalog.IDS) {
             for (String m : VuCatalog.meshes(id)) {
                 Path kept = OLD.resolve("weapon_meshes/classic_relic").resolve(m + ".txt");           // the old mesh, when the item was redesigned
-                if (Files.exists(RES.resolve("weapon_meshes_vu_sz").resolve(m + ".txt"))) continue;                      // a small blade: its thickened copy is what is drawn (WeaponSizesTest)
-                float[] o = place(Files.exists(kept) ? kept : RES.resolve("weapon_meshes").resolve(m + ".txt")), n = place(RES.resolve("weapon_meshes_vu").resolve(m + ".txt"));
+                if (Files.exists(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("weapon_meshes_vu_sz").resolve(m + ".txt")))) continue;                      // a small blade: its thickened copy is what is drawn (WeaponSizesTest)
+                float[] o = place(Files.exists(kept) ? kept : RES.resolve("weapon_meshes").resolve(m + ".txt")), n = place(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("weapon_meshes_vu").resolve(m + ".txt")));
                 for (int i = 0; i < 4; i++) if (Math.abs(o[i] - n[i]) > 1e-4f * Math.max(1f, Math.abs(o[i]))) bad.add(m + ": place field " + i + " differs from the old mesh (" + o[i] + " vs " + n[i] + ")");
                 VuMesh full = mesh("weapon_meshes_vu", m);
                 float len = full.length();
