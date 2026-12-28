@@ -1,16 +1,16 @@
 {
  "legendary_bow": {
   "tp_left": {
-   "arm": 0.246,
+   "arm": 0.251,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.008
   },
   "tp_right": {
-   "arm": 0.246,
+   "arm": 0.251,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.008
   }
  },
  "legendary_bow__arrow_shower": {
@@ -519,100 +519,100 @@
  },
  "legendary_bow_curse": {
   "tp_left": {
-   "arm": 0.264,
+   "arm": 0.255,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.018
+   "float": 0.007
   },
   "tp_right": {
-   "arm": 0.264,
+   "arm": 0.255,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.018
+   "float": 0.007
   }
  },
  "legendary_bow_curse_pull1": {
   "tp_left": {
-   "arm": 0.272,
-   "body": 0.179,
+   "arm": 0.242,
+   "body": 0.126,
    "extra": 0.0,
-   "float": 0.02
+   "float": 0.008
   },
   "tp_right": {
-   "arm": 0.272,
-   "body": 0.289,
+   "arm": 0.242,
+   "body": 0.285,
    "extra": 0.0,
-   "float": 0.02
+   "float": 0.008
   }
  },
  "legendary_bow_curse_pull2": {
   "tp_left": {
-   "arm": 0.194,
-   "body": 0.249,
+   "arm": 0.196,
+   "body": 0.201,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.008
   },
   "tp_right": {
-   "arm": 0.194,
-   "body": 0.27,
+   "arm": 0.196,
+   "body": 0.265,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.008
   }
  },
  "legendary_bow_curse_pull3": {
   "tp_left": {
    "arm": 0.206,
-   "body": 0.303,
+   "body": 0.243,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.008
   },
   "tp_right": {
    "arm": 0.206,
-   "body": 0.255,
+   "body": 0.247,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.008
   }
  },
  "legendary_bow_pull1": {
   "tp_left": {
-   "arm": 0.27,
+   "arm": 0.287,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.007
   },
   "tp_right": {
-   "arm": 0.27,
+   "arm": 0.287,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.007
   }
  },
  "legendary_bow_pull2": {
   "tp_left": {
-   "arm": 0.311,
+   "arm": 0.32,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.007
   },
   "tp_right": {
-   "arm": 0.311,
+   "arm": 0.32,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.007
   }
  },
  "legendary_bow_pull3": {
   "tp_left": {
-   "arm": 0.368,
+   "arm": 0.378,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.007
   },
   "tp_right": {
-   "arm": 0.368,
+   "arm": 0.378,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.019
+   "float": 0.007
   }
  },
  "legendary_shield": {

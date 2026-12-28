@@ -213,3 +213,16 @@
 - **Not ours:** the server smoke test fails `selftest-puzzle.ice_path` (also on `claude/lane-grimoires`, runs 52221012688 and 52221849137).
 - **Backs seen in the game:** `docs/owner/art/relics_hammers/shields_game_backs.jpg` (run 52223562927). Server test 52223562972: every shield self-test passes, only `puzzle.ice_path` fails.
 - **Looks weak:** Celestial Support barely shows in first person (its wide wings make the fit small). FIXED (owner: "Narrow the wings"): `docs/owner/art/relics_hammers/celestial_wings.jpg`.
+
+## 2026-12-28: main line merged in (owner: "Continue with relics"), wings seen in the game (`docs/owner/art/relics_hammers/celestial_wings_game.jpg`)
+
+## 2026-12-28: bow shapes PREVIEW (waiting for the owner's yes, nothing in the mod)
+- `tools/weaponkit/bows.py`, picture `docs/owner/art/relics_hammers/bows_new.jpg` (NOW next to NEW). 12 bows, each its own shape; particles kept by element; the Reaver's scissors kept.
+- Not touched (Black Clover): Silver Eagle's Galewing Bow, Spirit of Euros. Legendary Bow and its curse form share one frame on purpose.
+- To port after a yes: add `bows` to `port_all.py`, check the three draw stages (`_pull1..3`).
+
+## PORTED 2026-12-28: the 12 bows (owner: "Put the bows in")
+- `port_all.py` takes `bows.R`; draw poses in `docs/owner/art/relics_hammers/bows_drawn.jpg`. Greed bow and Nightfall's Reach have no pull poses, as before.
+- Classic Looks still shows the ORIGINAL bows; the first redesign is only in git history.
+- In-game pictures: ClientShot scene `bows` (token [shot-bows]), `docs/previews/ingame/relics/relics_bow_*`.
+- Seen in the game: `docs/owner/art/relics_hammers/bows_game.jpg` (server test 52247111559 passed, 1202 ok). Fixed: the Veilbow (GachaBowItem) never showed its draw meshes. Third person front shows a drawn bow edge-on, as vanilla does.
