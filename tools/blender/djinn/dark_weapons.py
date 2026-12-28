@@ -69,6 +69,7 @@ def dark(i, skin, glow, mesh, armour=False):
     if not blocky and ft + fe > .24:                                                             # too much gold is not dark: only the smaller of the two stays gold, the other turns to black steel
         if ft < .04 or fe > ft: edge = edge * .12
         else: trim = trim * .12
+    if armour and ft + fe < .03: edge = np.maximum(edge, rims(mesh, skin.size, on & (lum > .16), 4)); fe = edge[on].mean()      # fur, bark and bone: hardly any gold of their own, so their bigger plates get the rim
     old = min(1, .13 / max(ft + fe, .01)) if armour else 1                         # where much of it is left it is old, dark gold
     for m, k in ((trim, 1.05 * old), (edge, (.86 if not blocky else .82) * old)): out = out * (1 - m[..., None]) + ramp(np.clip(lum * k, 0, 1), GOLD) * m[..., None]
     print(i, "gold %.2f edges %.2f" % (ft, fe))

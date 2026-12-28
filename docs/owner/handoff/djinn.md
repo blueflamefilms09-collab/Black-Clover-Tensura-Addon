@@ -376,3 +376,6 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - The six Djinns with an act of their own wear what hangs behind them (cape, tail, wings, mantle, arch) in the dark set too, placed by `DjinnAct.cape`; the act itself stays the light one's.
 - Cost: the same quads as the light set (at most 6,000 near, the light version beyond 24 blocks), 72 small pictures, about 0.6 MB. No packets, no entities.
 - Test: `/multiverse djinn dark on`, then `/multiverse djinn phase 2` and `3`; pictures: scene `djinn` with `CLIENTSHOT_VIDEO=dark` and `CLIENTSHOT_DJINNS=<id,...>`. `DjinnActTest.everyDarkSkinFitsTheLightModel` fails when a dark skin no longer covers the light one's pixels.
+- The black is a step lighter in the skin than it looks in a render: the game draws it darker, and at dusk the plates ran together. The Djinns of fur, bark and bone (Barbatos, Belial, Marchosias, Camio, ...) have only a little gold.
+- **Seen in the real game** (one player, software renderer, by day): all 36 in the Half Equip and the Full Equip, front, back and from the own eyes (`docs/previews/djinn_armour/dark_armour_game_1..3.jpg`). Not seen: several players, the Dark Djinns' flight, putting on and taking off, a real graphics card.
+- Not merged: waits for the owner's yes.
