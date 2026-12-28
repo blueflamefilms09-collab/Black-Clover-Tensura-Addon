@@ -136,7 +136,7 @@ Before and after: `docs/previews/armour/kingdoms.jpg`. Made by script (`tools/ar
 | Devil-bound Coat | [Nacht](https://blackclover.fandom.com/wiki/Nacht_Faust): dark jacket, high collar, four blue belts, greyish hooded cloak. No horns (he only has them while he uses a devil's power) |
 | Magic Knight Robe, Junior and Senior | OUR OWN: in the series the ranks have no robe, everybody wears the squad's ([Magic Knights](https://blackclover.fandom.com/wiki/Magic_Knights)). The common cut of the squad robes in the colours these two had, a four-leaf clover, one star or three |
 
-Wiki texts read through search results. Lucifero is not drawn yet. Seen while drawing: the boot cuffs of Julius' robe (7.86.0) show a little through the sides of the robe; to fix with these.
+Wiki texts read through search results. Lucifero: see below. Seen while drawing: the boot cuffs of Julius' robe (7.86.0) show a little through the sides of the robe; to fix with these.
 
 ## Part 4: cloaks players make themselves (owner, 2026-12-28; PICTURES ONLY, not built before the owner's yes)
 Pictures: `docs/previews/cloaks/screen_1.jpg`, `screen_2.jpg` (the screen), `samples.jpg` (six designs). Made by `tools/cloak_ui/screen.py` and `tools/armour/older/cloak.py`.
@@ -144,3 +144,12 @@ Pictures: `docs/previews/cloaks/screen_1.jpg`, `screen_2.jpg` (the screen), `sam
 - **How it is kept:** the design is a few small numbers on the item (four choices, four colours, a 64-bit badge), so nothing is uploaded and it looks the same for every player, on stands and on mobs. The server checks every number and takes the cost.
 - **Still the owner's to decide:** what a cloak gives. Proposal: looks only, worn over the chest armour you have, so nobody has to give up a set bonus.
 - **Cost to run:** no ticks; one small packet a cloak sewn; at most 70 boxes a wearer; each design's picture is made once and the 64 used last are kept.
+
+### Lucifero (owner: "Start on Lucifero's armour while that builds", 2026-12-28; PICTURES ONLY, not built before the owner's yes)
+
+Before and after: `docs/previews/armour/lucifero.jpg`. Made by script (`tools/armour/older/lucifero.py`), not in Blender or Blockbench. Nothing in the mod changed.
+
+- Drawn from the owner's own reference picture of him (manga) and the English wiki's text (read through search): pale skin with dark creases that burst from the chest, pointed shoulders and elbows, four ringed horns, long white hair, pointed ears, black nails, a torn black waistcloth, four bat wings.
+- Helmet: horns, hair, ears (the face stays free). Chest: skin, spikes, wings. Leggings: the torn cloth. Boots: feet with black nails.
+- Left out: the third eye and the thicker horns, which he only has in his stronger form.
+- Open: with or without the wings.
