@@ -39,35 +39,54 @@ class H(S):
     def knob(self, y, r, c, h=None, part="hub"): h = h or r * 1.5; self.tube("y", 0, y - h / 2, y, r * .7, r, c, part=part); self.tube("y", 0, y, y + h / 2, r, r * .7, c, part=part)
 
 
+def halberd_head(w, y, c, lip, sock, big=1.0, hook=True):
+    """A real halberd head round height y: socket and langets, a top spike, a flared crescent axe to the cutting side, a beak behind."""
+    w.tube("y", 0, y - 22, y - 8, 3, 4.8, sock); w.tube("y", 0, y - 8, y + 12, 4.8, 4.2, sock)
+    for z in (2.6, -2.6): w.beam("langet", (0, y - 42), (0, y - 20), 3, 1, sock, "steel", z - .5)
+    w.edge([(y + 11, 0, 3.6, 2.6), (y + 20, 0, 5.4, 2.6), (y + 38, 0, 3.8, 2), (y + 54, 0, .3, .2)], c, lip)
+    P = lambda L: [(x * big if x < -3 else x, y + v * big) for x, v in L]
+    w.web(P([(-20, -27), (-11, -15), (-3, -10), (-3, 0), (-3, 9), (-11, 13), (-19, 23)]), P([(-22, -29), (-28, -21), (-32, -11), (-33, 0), (-32, 10), (-28, 19), (-21, 27)]), 3.6, c, lip, "blade", f=.76, thin=.3)
+    if hook: w.web([(3, y - 4), (13, y - 3), (22, y - 13)], [(3, y + 8), (15, y + 7), (23, y - 12)], 3, c, lip, "hook", f=.6, thin=.5)
+
+
+def glaive_blade(w, y, l, wd, c, lip, back):
+    """One long single-edged blade, the belly to the cutting side and the point swept back."""
+    w.web([(3, y), (3, y + l * .3), (4, y + l * .55), (7, y + l * .8), (12, y + l)], [(-wd * .55, y + 1), (-wd * .85, y + l * .25), (-wd, y + l * .52), (-wd * .6, y + l * .8), (12, y + l)], 3.4, c, lip, "blade", f=.72, back=back, thin=.25)
+
+
+def scythe_blade(w, y, l, wd, c, lip, back, rise=14, drop=36, x0=4):
+    """A scythe: one smooth arc out from the top of the shaft, widest at the root, the point hanging."""
+    U = np.linspace(0, 1, 10); A = [(x0 - l * u, y + rise * math.sin(math.pi * u * .8) - drop * u * u) for u in U]; B = [(a, b - wd * (1 - u ** 1.5)) for (a, b), u in zip(A, U)]
+    w.web(A, B, 3.6, c, lip, "blade", f=.68, back=back, thin=.25); w.path([np.array((a, b, 0.)) for a, b in A], 2.2, .5, back, "steel", "spine", 6)
+    return A, B
+
+
+def tall(w): ys = [v[1] for q in w.q for v in q[3]]; return w, max(ys) - min(ys)
+
+
 def aurliels_seraph_halberd():
-    """196. The seraph's sword stands in a level halo; one great folded wing is the axe blade, a small open one is the beak behind it."""
+    """196. A true halberd in white and gold, a pair of wings under the head, a crescent guard and the halo round its spike."""
     w = H(196); W_, B, G, A_, L_ = "F2F1EA", "C9D8F0", "D9AE52", "E3DCC8", "FFF3C0"
-    w.shaft(8, 112, 2.4, A_, "wood", (48, 74), "8A6A2E", "cord"); w.bands((46, 76, 94), 3.8, G, 2.2); w.rod((0, 0, 0), (0, 5, 0), .3, 3, L_, "plain", "gem", 6, 190); w.rod((0, 5, 0), (0, 9, 0), 3.4, 2.6, G)
-    w.tube("y", 0, 106, 122, 3, 5, G); w.edge([(121, 0, 3.4, 2.4), (130, 0, 4.6, 2.5), (152, 0, 3.6, 2), (166, 0, .3, .2)], W_, L_, glow=120)
-    w.ring3((0, 141, 0), X_, Z_, 12, 12, .9, L_, "halo", 12, "plain"); a = len(w.q)
-    w.ring3((0, 141, 0), X_, Z_, 12, 12, 1.0, L_, "halo", 12, "plain")
-    w.q[a:] = [(q[0] + "_glow", 2, *q[2:]) for q in w.q[a:]]
-    A = [(-3, 111), (-8, 119), (-16, 126), (-27, 130)]; E = [(-6, 88), (-17, 94), (-27, 105), (-33, 120)]; w.web(A, E, 3.4, B, W_, "wing", f=.5, thin=.3)      # the cutting edge
-    for k, (ang, l, x, y) in enumerate(((-176, 21, -4, 112), (-164, 24, -7.5, 117), (-151, 25, -12, 121), (-138, 24, -17, 125), (-124, 20, -22, 128))):
-        for z in (2.2, -2.2): w.quill((x, y), ang, l, 3.5, W_ if k % 2 == 0 else "DCE6F6", L_, 1, z + (k % 2) * .3 * np.sign(z))
-    for z in (0,): w.path([np.array((*p, z), float) for p in ((-3, 112), (-9, 121), (-17, 127.5), (-28, 131))], 2.8, 1, G, "steel", "arm", 6)
-    for k, (ang, l) in enumerate(((60, 23), (82, 20), (104, 16), (126, 12))): w.quill((3, 116), ang, l, 3.1, W_ if k % 2 else B, L_, 1.2, (k % 2) * .5 - .25)
-    w.rod((0, 114, -4.6), (0, 114, 4.6), 3, 3, L_, "plain", "gem", 6, 220)
-    return w, 166
+    w.shaft(8, 110, 2.4, A_, "wood", (48, 74), "8A6A2E", "cord"); w.bands((46, 76), 3.8, G, 2.2); w.rod((0, 0, 0), (0, 5, 0), .3, 3, L_, "plain", "gem", 6, 190); w.rod((0, 5, 0), (0, 9, 0), 3.4, 2.6, G)
+    halberd_head(w, 126, W_, L_, G)
+    for s in (-1, 1):
+        for k, (ang, l) in enumerate(((112, 21), (130, 19), (148, 15))):
+            for z in (2.4, -2.4): w.quill((s * 3, 101), s * ang, l, 3.2, W_ if k != 1 else B, L_, 1, z + (k % 2) * .3 * np.sign(z), "wing")
+    w.path([np.array((x, v, 0.)) for x, v in ((-10, 115), (-5, 108), (0, 106), (5, 108), (10, 115))], 2.2, .9, G, "steel", "guard", 6)
+    w.ring3((0, 158, 0), X_, nrm((0, .5, .86)), 11, 11, 1.1, L_, "halo", 14, "plain"); w.rod((0, 126, -5.2), (0, 126, 5.2), 3, 3, L_, "plain", "gem", 6, 220)
+    w.relief(1.9, [[(-24, 108), (-28, 117), (-29, 126), (-28, 135), (-24, 143)]], 1.4, G, h=.6)
+    return tall(w)
 
 
 def dead_blade():
-    """197. The blade is a heap of the dead: a tall cleaver of piled skulls held by a spine, its edge chipped bone, their eyes still burning."""
-    w = H(197); P_, Z, E, K = "6A1A5C", "E0D3C4", "FF5AE0", "2A1C2C"
-    w.shaft(6, 170, 2.5, K, "steel", (40, 68), "5A2A50"); w.skull(0, 4, 4, Z, E)
-    for k in range(7): y = 76 + k * 5; w.tube("y", 0, y, y + 3, 3.8, 3.8, Z, "stone", "spine")
-    top, bot = 168, 106
-    A = [(-2, bot), (-2, 122), (-2, 138), (-2, 154), (-2, top)]; B = [(-9, bot + 1), (-27, 121), (-36, 138), (-36, 154), (-24, 166)]; w.web(A, B, 5, P_, Z, f=.88, back=K, thin=.4)
-    for x, y, s in ((-7.5, 114, 4.2), (-9, 125, 5.2), (-20, 124, 4.6), (-8.5, 137, 5), (-19.5, 137, 5.6), (-30, 137.5, 4), (-9, 149, 5.4), (-21, 150, 5.2), (-31, 149, 3.8), (-9, 161, 4.6), (-19.5, 161, 4.4)): w.skull(x, y, s, Z if (x + y) % 2 else "D0BFB4", E)
-    w.rod((0, 170, 0), (0, 178, 0), 2.6, .3, Z, "stone", "tip", 6)
-    for y in (108, 172): w.tube("y", 0, y - 1.5, y + 1.5, 4, 4, Z, "stone", "band")
-    for a, b in (((3, 150), (11, 156)), ((3, 134), (12, 138)), ((3, 118), (10, 120))): w.rod((*a, 0), (*b, 0), 1.7, .3, Z, "stone", "rib", 5)
-    return w, 178
+    """197. A true glaive: a great curved black blade edged in bone, the dead piled in its flat."""
+    w = H(197); P_, Z, E, K = "5A1A52", "E0D3C4", "FF5AE0", "2A1C2C"
+    w.shaft(6, 108, 2.5, K, "steel", (40, 68), "5A2A50"); w.skull(0, 4, 4, Z, E)
+    for k in range(4): y = 78 + k * 6; w.tube("y", 0, y, y + 3.4, 3.8, 3.8, Z, "stone", "spine")
+    w.tube("y", 0, 102, 110, 3.4, 6, Z, "stone", "band"); glaive_blade(w, 108, 74, 22, P_, Z, K)
+    for x, y, s in ((-7, 119, 5), (-9, 134, 5.6), (-8.5, 149, 4.6), (-3, 162, 3.6)): w.skull(x, y, s, Z, E)
+    w.web([(3, 112), (11, 112), (17, 105)], [(3, 122), (12, 119), (17.5, 106)], 2.6, Z, Z, "hook", f=.6, thin=.6)
+    return tall(w)
 
 
 def dragoons_halberd():
@@ -87,53 +106,43 @@ def dragoons_halberd():
 
 
 def overprotective_halberd():
-    """200. It would rather be a shield: the axe blade is a Vasteel kite shield with a sharpened rim and the knight's crest, a catching hook behind, long red ribbons."""
-    w = H(200); T, D, H_, R_, G = "8C96A8", "4A5264", "E6EDF6", "C0202E", "D0A850"
-    w.shaft(6, 116, 2.6, "5A3A2C", "wood", (44, 72), "7A1820"); w.bands((42, 74), 3.8, T, 2.2); w.tube("y", 0, 0, 7, 3, 4, T)
-    for z in (2.7, -2.7): w.beam("langet", (0, 88), (0, 112), 3, 1, T, "steel", z - .5)
-    w.tube("y", 0, 108, 122, 3.4, 5, T); w.edge([(121, 0, 3.2, 2.4), (130, 0, 5, 2.6), (150, 0, 3.2, 1.9), (166, 0, .3, .2)], T, H_)
-    A = [(-3, 96), (-3, 104), (-3, 114), (-3, 124), (-3, 131)]; E = [(-10, 82), (-25, 96), (-31, 112), (-30, 126), (-22, 136)]; w.web(A, E, 3.6, T, H_, "shield", f=.84, thin=.3)
-    I = [(-7, 98), (-11, 92), (-22, 102), (-26.5, 114), (-25.5, 125), (-20, 129.5), (-7, 127.5), (-7, 98)]; w.relief(1.8, [I], 1.3, G, h=.9)
-    w.relief(1.8, [[(-17, 104), (-17, 124)], [(-22.5, 116), (-11.5, 116)]], 2.2, R_, h=1); w.relief(1.8, [[(-19, 116), (-17, 119.4), (-15, 116), (-17, 112.6), (-19, 116)]], 1.6, G, h=1.8)      # the crest
-    for (x0, y0, a), (x1, y1, b) in (((4, 112, 3.6), (15, 112, 3.2)), ((15, 112, 3.2), (22, 119, 2.6)), ((22, 119, 2.6), (22, 130, 1.8)), ((22, 130, 1.8), (17, 138, .3))): w.rod((x0, y0, 0), (x1, y1, 0), a, b, T, "steel", "hook", 6)
-    w.strip([(3, 108, 3), (9, 102, 4), (10, 91, 4.4), (15, 80, 3.6), (14, 68, 3)], 4, R_); w.strip([(3, 106, -2), (6, 97, -3), (4, 86, -4), (8, 74, -3), (6, 60, -3)], 3.6, "8E1420"); w.strip([(-3, 94, 3), (-8, 88, 4), (-8, 78, 4), (-12, 69, 3)], 3.4, R_)
-    return w, 166
+    """200. A heavy Vasteel halberd: a great crescent in front, a second one behind it for a guard, the knight's crest and long red ribbons."""
+    w = H(200); T, H_, R_, G = "8C96A8", "E6EDF6", "C0202E", "D0A850"
+    w.shaft(6, 114, 2.6, "5A3A2C", "wood", (44, 72), "7A1820"); w.bands((42, 74), 3.8, T, 2.2); w.tube("y", 0, 0, 7, 3, 4, T)
+    halberd_head(w, 130, T, H_, "6A7488", 1.12, False)
+    w.web([(3, 122), (8, 115), (16, 112)], [(3, 140), (13, 144), (17, 148)], 3, T, H_, "back", f=.7, thin=.4)
+    w.web([(16, 112), (17, 130), (17, 148)], [(21, 114), (26, 130), (22, 146)], 3, T, H_, "back", f=.5, thin=.3)
+    w.relief(1.9, [[(-17, 119), (-17, 141)]], 2.4, R_, h=1); w.relief(1.9, [[(-23, 133), (-11, 133)]], 2.2, R_, h=1); w.relief(1.9, [[(-20, 133), (-17, 136.5), (-14, 133), (-17, 129.5), (-20, 133)]], 1.6, G, h=1.8)
+    w.strip([(3, 108, 3), (9, 102, 4), (10, 91, 4.4), (15, 80, 3.6), (14, 68, 3)], 4, R_); w.strip([(3, 106, -2), (6, 97, -3), (4, 86, -4), (8, 74, -3), (6, 60, -3)], 3.6, "8E1420")
+    return tall(w)
 
 
 def phoenix_flame():
-    """201. The bird itself sits on the pole: head and crest on top, one great swept wing for the blade, its tail streaming down the shaft."""
+    """201. A halberd that is the bird: its wing is the axe, its neck and beak are the hook behind, its tail streams down the pole."""
     w = H(201); R_, O, Y, G, W_ = "D8401E", "F0801E", "FFD24A", "C8902E", "7A3220"
-    w.shaft(8, 108, 2.5, W_, "wood", (44, 72), "4A1E16"); w.bands((42, 74, 90), 3.8, G, 2.4); w.rod((0, 0, 0), (0, 8, 0), .3, 3.6, O, "plain", "ember", 6, 150)
-    w.ball((0, 118, 0), 7, R_, "sheet", "body", rows=5, squash=1.7); w.path([np.array((*p, 0), float) for p in ((0, 126), (2.6, 134), (1, 142), (-3, 146))], 4.6, 3.4, R_, "sheet", "neck", 8); w.ball((-3.6, 147, 0), 4.6, O, "sheet", "head", rows=4)
-    w.rod((-7, 147, 0), (-14.5, 143.6, 0), 2, .2, Y, "steel", "beak", 5)
-    for s in (1, -1): w.relief(4.1, [[(-5.6, 148.2), (-4, 148.2)]], 1.6, "FFF6C8", 235, h=.6)
-    for k, (ang, l) in enumerate(((20, 14), (42, 17), (64, 14))): w.quill((-1.5, 149), ang, l, 1.8, (Y, O, Y)[k], "FFF0A8", 1, 0, "crest", 170)
-    A = [(-3, 124), (-12, 131), (-23, 133), (-35, 130)]; E = [(-5, 101), (-17, 103), (-30, 109), (-43, 120)]; w.web(A, E, 3.2, R_, Y, "wing", 170, f=.72, thin=.3)
-    w.path([np.array((*p, 0), float) for p in ((-3, 124), (-12, 131.6), (-23, 134), (-38, 130.5))], 3, 1.2, G, "steel", "arm", 6)
-    for row, (n, l0, l1, wd, cs, z) in enumerate(((6, 23, 31, 3.7, (O, R_), 2.1), (5, 12, 16, 3.3, (Y, O), 3.1))):
-        for k in range(n):
-            u = k / (n - 1); x, y = np.interp(u, (0, .33, .66, 1), (-4, -12, -23, -35)), np.interp(u, (0, .33, .66, 1), (123, 130, 132, 129))
-            for s in (1, -1): w.quill((x, y), -178 + 62 * u, l0 + (l1 - l0) * u, wd, cs[k % 2], Y, .9, s * (z + (k % 2) * .3), glow=60 if row else 0)
-    for k, (ang, l) in enumerate(((58, 24), (80, 20), (102, 15))): w.quill((4, 119), ang, l, 3.4, (O, R_, O)[k], Y, 1.2, (k % 2) * .5)
-    for (x, l, z, a) in ((-3, 30, 2, -174), (3.4, 38, 1, 172), (1, 26, -3, 177)): w.quill((x, 108), a, l, 2.6, O if x < 0 else R_, Y, .9, z, "tail", 90)
-    return w, 164
+    w.shaft(8, 110, 2.5, W_, "wood", (44, 72), "4A1E16"); w.bands((42, 74), 3.8, G, 2.4); w.rod((0, 0, 0), (0, 8, 0), .3, 3.6, O, "plain", "ember", 6, 150)
+    halberd_head(w, 128, R_, Y, G, 1.08, False)
+    for k, (x, y, ang, l) in enumerate(((-6, 122, -105, 21), (-6, 128, -92, 23), (-6, 134, -79, 21), (-6, 139, -64, 17))):
+        for z in (2.2, -2.2): w.quill((x, y), ang, l, 2.8, (O, Y)[k % 2], "FFF0A8", .8, z, "feather", 90)
+    w.path([np.array((x, v, 0.)) for x, v in ((3, 126), (10, 134), (17, 134), (20, 128))], 3.6, 2.6, R_, "sheet", "neck", 8); w.ball((20.5, 126, 0), 4.2, O, "sheet", "head", rows=4)
+    w.rod((22, 124, 0), (25, 114, 0), 2, .2, Y, "steel", "beak", 5)
+    for s in (1, -1): w.face_([(19.4, 126, s * 4.3), (22, 126, s * 4.3), (22, 128.6, s * 4.3), (19.4, 128.6, s * 4.3)], 2, 2, "FFF6C8", "plain", (0, 0, s), "eye", 235, 0)
+    for k, (ang, l) in enumerate(((48, 13), (68, 14))): w.quill((21, 129), ang, l, 1.6, (Y, O)[k], "FFF0A8", 1, 0, "crest", 170)
+    for x, l, z, a in ((-3, 32, 2, -172), (3.4, 40, 1, 171), (1, 26, -3, 178)): w.quill((x, 106), a, l, 2.6, O if x < 0 else R_, Y, .9, z, "tail", 90)
+    return tall(w)
 
 
 def ravens_wing():
-    """202. One long black wing sharpened along its feathers, a raven's skull at its root, and the silver bell that tolls for the dead."""
-    w = H(202); K, B, V_, T, L_ = "23262E", "3A4660", "6E86B8", "A9B4C4", "8FB4FF"
-    w.shaft(6, 108, 2.4, "34333C", "steel", (44, 72), "1E2230", "cord"); w.bands((42, 74), 3.6, T, 1.8); w.rod((0, 0, 0), (0, 6, 0), .3, 3, T, "steel", "spike", 6)
-    A = [(1, 108), (2.6, 122), (2, 138), (-3, 154), (-12, 168)]; E = [(-9, 110), (-13, 124), (-15, 140), (-18, 156), (-22, 172)]; w.web(A, E, 3, B, "D6E0F4", "blade", 90, f=.82, thin=.25)
-    w.path([np.array((*p, 0), float) for p in ((0, 106), (2.8, 122), (2.2, 138), (-2.8, 154.5), (-13, 170))], 2.6, .6, K, "steel", "arm", 6)
-    for k in range(8):                                                       # layered flight feathers, all lying towards the edge
-        u = k / 7; y = 112 + 47 * u; x = np.interp(y, (108, 122, 138, 154, 168), (1, 2.6, 2, -3, -12))
-        for s in (1, -1): w.quill((x, y), -58 + 14 * u, 17 - 3 * u, 3.6, K if k % 2 else "2E3440", V_, .8, s * (1.9 + (k % 2) * .35))
-        w.quill((x + 1, y - 2), 38 - 16 * u, 13 - 4 * u, 2.4, K if k % 2 else "2E3440", V_, .9, (k % 2) * .5 - .25)
-    w.tube("y", 0, 100, 108, 3, 4.6, T); w.ball((-1.5, 109.5, 0), 5, "D9D4C8", "stone", "skull", rows=4); w.rod((-5.5, 109, 0), (-16, 104.6, 0), 2.6, .3, "3A3C44", "steel", "beak", 6)
-    for s in (1, -1): w.face_([(-5, 109.4, s * 4.4), (-2.4, 109.4, s * 4.9), (-2.4, 112, s * 4.9), (-5, 112, s * 4.4)], 2, 2, L_, "plain", (0, 0, s), "eye", 235, 0)
-    w.path([np.array(v, float) for v in ((3, 101, 0), (10, 99, 1), (10.5, 92, 1))], .6, .6, T, "steel", "thong", 4); w.rod((10.5, 91, 1), (10.5, 88, 1), 1.6, 3, "DDE6F2", "steel", "bell", 8, caps=False); w.rod((10.5, 88, 1), (10.5, 82, 1), 3, 4.6, "DDE6F2", "steel", "bell", 8); w.ball((10.5, 81, 1), 1.4, T, "steel", "bell", rows=3)
-    w.quill((-2.4, 100), -168, 17, 2.2, K, V_, .8, 2.4); w.quill((1, 100), 176, 20, 2.2, "2E3440", V_, .8, 3)
-    return w, 176
+    """202. A true glaive in black steel, a few flight feathers lying flat along its back, the raven's skull at its root and the bell."""
+    w = H(202); K, V_, T, L_ = "23262E", "6E86B8", "A9B4C4", "8FB4FF"
+    w.shaft(6, 106, 2.4, "34333C", "steel", (44, 72), "1E2230", "cord"); w.bands((42, 74), 3.6, T, 1.8); w.rod((0, 0, 0), (0, 6, 0), .3, 3, T, "steel", "spike", 6)
+    w.tube("y", 0, 100, 110, 3, 4.6, T); glaive_blade(w, 110, 68, 19, "39435C", "D6E0F4", K)
+    for k, (x, y) in enumerate(((3, 128), (3.6, 139), (4.6, 150), (6, 160))):      # flight feathers standing off the back, longest at the root
+        for z in (.9, -.9): w.quill((x, y + 6), 146 + k * 3, 27 - k * 3, 3.6, "2A3048" if k % 2 else "55699C", "AFC4F0", .7, z)
+    w.ball((-1.5, 110, 0), 5, "D9D4C8", "stone", "skull", rows=4); w.rod((-5.5, 109.5, 0), (-16, 104.6, 0), 2.6, .3, "3A3C44", "steel", "beak", 6)
+    for s in (1, -1): w.face_([(-5, 110, s * 4.4), (-2.4, 110, s * 4.9), (-2.4, 112.6, s * 4.9), (-5, 112.6, s * 4.4)], 2, 2, L_, "plain", (0, 0, s), "eye", 235, 0)
+    w.path([np.array(v, float) for v in ((3, 101, 0), (10, 99, 1), (10.5, 92, 1))], .6, .6, T, "steel", "thong", 4); w.rod((10.5, 91, 1), (10.5, 82, 1), 2, 4.6, "DDE6F2", "steel", "bell", 8); w.ball((10.5, 81, 1), 1.4, T, "steel", "bell", rows=3)
+    return tall(w)
 
 
 def seraph_wing_halberd():
@@ -154,18 +163,15 @@ def seraph_wing_halberd():
 
 
 def silver_wind_mountain_glaive():
-    """204. A cloud giant's: two swept silver blades set like the vanes of a windmill, a rolled cloud under each, a white streamer, a red lacquer pole."""
-    w = H(204); T, L_, D, R_, C = "A6B4C6", "F0F8FF", "4A5466", "8E2A26", "E8EEF6"
-    w.shaft(46, 134, 3, R_, "wood", (74, 106), "3A3E4C"); w.bands((56, 72, 108, 124), 4.2, D, 2.4)
-    for s in (1, -1):                                                        # the second head is the first one turned half round
-        a = len(w.q); w.tube("y", 0, 130, 142, 3.6, 5, D)
-        A = [(3, 140), (5.6, 150), (4, 164), (-3, 178), (-15, 190)]; E = [(-6, 141), (-10, 151), (-13.5, 164), (-17, 176), (-21, 188)]; w.web(A, E, 3.4, T, L_, "blade", 70, f=.76, thin=.25)
-        w.relief(1.7, [[(-1, 146), (1, 156), (-2, 168), (-8, 179)]], 1.2, D, h=.7)
-        for m, r, x0 in ((1, 4.6, 6.5), (-1, 3.4, -8)):                       # rolled clouds
-            P = [np.array((x0 + r * (1 - u / 9) * math.cos(u) * m, 138 + r * (1 - u / 9) * math.sin(u), 0)) for u in np.linspace(math.pi, math.pi - 5.4, 11)]; w.path(P, 2, .9, C, "plain", "cloud", 6)
-        w.strip([(4, 134, 3), (10, 130, 4), (10.5, 121, 4.4), (15, 113, 3.6), (14, 104, 3)], 2.6, C)
+    """204. A giant's double glaive: the same long dark blade at both ends, silver edged, feathered in its flat, on a red pole."""
+    w = H(204); T, L_, D, R_ = "4A5468", "E6F0FF", "2E3446", "8E2A26"
+    w.shaft(46, 134, 3, R_, "wood", (74, 106), "3A3E4C"); w.bands((56, 72, 108, 124), 4.2, "A6B4C6", 2.4)
+    for s in (1, -1):
+        a = len(w.q); w.tube("y", 0, 130, 142, 3.6, 5.6, "A6B4C6"); glaive_blade(w, 141, 62, 20, T, L_, D)
+        for k in range(5): y = 150 + k * 7; w.relief(1.9, [[(-8, y + 5), (-2, y), (2, y + 3)]], 1, "A6B4C6", h=.6)
+        w.web([(3, 142), (11, 142), (16, 135)], [(3, 151), (12, 149), (16.5, 136)], 2.6, T, L_, "hook", f=.6, thin=.6)
         if s < 0: w.q[a:] = [(*q[:3], [np.array((-v[0], 180 - v[1], v[2])) for v in q[3]], *(tuple(np.array(k) * (-1, -1, 1) if isinstance(k, np.ndarray) and k.shape == (3,) else k for k in q[4:]))) for q in w.q[a:]]
-    return w, 200
+    return tall(w)
 
 
 def sun_gift():
@@ -220,73 +226,65 @@ def otherworld_trident():
 
 
 def efreetis_kusarigama():
-    """211. A short sickle with a blade like a tongue of fire, and from its end a chain of separate links with a burning coal in an iron cage. The chain hangs."""
+    """211. A short sickle on its grip with small flames off its back, and the chain with its burning coal. The chain hangs."""
     w = H(211); O, Y, R_, K, B = "E8641E", "FFD050", "B02A18", "2E2A30", "C89038"
-    w.shaft(4, 62, 3.2, "6A2A1C", "wood", (14, 44), "3A1A14", "cord"); w.bands((12, 46), 4.5, B, 2.4); w.tube("y", 0, 0, 5, 2.8, 4.4, B); w.tube("y", 0, 56, 70, 3.8, 6, K); w.knob(70, 6.2, B, 7)
-    A = [(3, 66), (4, 76), (-2, 86), (-13, 91), (-26, 89), (-37, 80), (-43, 68)]; E = [(-6, 66), (-7, 73), (-12, 78.5), (-19, 80), (-27, 77.5), (-35, 71), (-43, 66)]; w.web(A, E, 3.6, O, Y, "blade", 170, f=.66, back=R_, thin=.3)
-    for (x, y), (u, v), l in (((3.6, 78), (.7, .8), 10), ((-3, 87), (.45, .95), 13), ((-14, 91), (.2, 1), 14), ((-26, 89), (-.1, 1), 11), ((-36, 81), (-.5, .9), 8)):     # flames licking off its back
-        d = nrm((u, v, 0)); q = np.array((d[1], -d[0], 0)); o = np.array((x, y - 2, 0.)); w.plate([(0, 3.6, 0, 0), (l * .45, 2.6, 0, 0), (l, .2, 0, 0)], 1.6, O, "plain", "flame", 120, lambda v, o=o, d=d, q=q: o + d * v[1] + q * v[0] + Z_ * v[2], 1, Y)
+    w.shaft(4, 72, 3.2, "6A2A1C", "wood", (14, 44), "3A1A14", "cord"); w.bands((12, 46), 4.5, B, 2.4); w.tube("y", 0, 0, 5, 2.8, 4.4, B); w.tube("y", 0, 60, 74, 3.8, 5.4, K); w.knob(76, 5.4, B, 6)
+    A, E = scythe_blade(w, 76, 46, 14, O, Y, R_, rise=8, drop=26)
+    for k in (2, 4, 6):
+        (x, y), d = A[k], nrm((-.15, 1, 0)); q = np.array((d[1], -d[0], 0)); o = np.array((x, y, 0.)); w.plate([(0, 2.6, 0, 0), (4, 1.6, 0, 0), (9 - k * .5, .1, 0, 0)], 1.4, O, "plain", "flame", 140, lambda v, o=o, d=d, q=q: o + d * v[1] + q * v[0] + Z_ * v[2], 1, Y)
     root = np.array((0.0, -3.4, 0)); side = np.array((DOWN[1], -DOWN[0], 0)); w.ring3(root + (0, 1.6, 0), Y_, Z_, 3, 2.8, .8, K, "shaft", 6); n, p = 9, 4.8
     for k in range(n): w.ring3(root + DOWN * p * (k + .5), DOWN, side if k % 2 == 0 else Z_, p * .82, 2, .75, "6A6470" if k % 2 else "565060", "link%d" % k, 6)
     c = root + DOWN * (n * p + 7); w.ball(c, 5, O, "plain", "ball", rows=4)
     a = nrm(np.cross(DOWN, Z_))
     for t in (0, math.pi / 3, 2 * math.pi / 3): w.ring3(c, DOWN, a * math.cos(t) + Z_ * math.sin(t), 6.6, 6.6, .8, K, "ball", 8)
     w.rig = dict(root=root, step=DOWN * p, links=n, tip=c)
-    ys = [v[1] for q in w.q for v in q[3]]; return w, max(ys) - min(ys)
-
-
-def scythe(w, A, E, th, c, lip, **k): w.web(A, E, th, c, lip, "blade", **k)
+    return tall(w)
 
 
 def nekrathuls_pact_scythe():
-    """212. A black blade torn along its whole length with the void showing through, a horned devil's skull for a joint, and the cut contracts still nailed to the shaft."""
+    """212. A clean black scythe blade with one violet crack of void in it, a horned skull for a joint, the contracts nailed to the shaft."""
     w = H(212); K, V_, L_, Z, P_ = "1C1824", "8A3CE8", "C8B0FF", "CFC2B0", "E2D2A8"
     w.shaft(8, 168, 2.6, "2A2036", "steel", (58, 88), "4A2A66"); w.bands((56, 90), 3.9, "6A5A88", 2.4); w.rod((0, 0, 0), (0, 8, 0), .3, 3.4, V_, "plain", "gem", 6, 150)
-    U = np.linspace(0, 1, 9); top = [(-4 - 74 * u, 170 + 21 * math.sin(math.pi * min(1, u * 1.12 + .1)) - 44 * u ** 2.4) for u in U]; low = [(-4 - 72 * u, 148 + 31 * math.sin(math.pi * .5 * min(1, u * 1.35)) - 53 * u ** 2.1) for u in U]; low[-1] = (top[-1][0], top[-1][1] - 1.5)
-    m = lambda f: [(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f + (1.2 if n % 2 else -1.2) * (0 < n < 8)) for n, (a, b) in enumerate(zip(top, low))]
-    w.web(m(.42), top, 3.4, K, "4A4260", f=.8, back=V_, thin=1); w.web(m(.56), low, 3.4, K, L_, f=.62, glow=120, back=V_, thin=.25)                        # two halves; the tear between them
-    w.web(m(.40), m(.58), .8, V_, V_, "void", 190, f=.5, thin=.8)
-    w.beam("skull", (-6, 164), (6, 164), 13, 12, Z, "stone", -6); w.beam("skull", (-5, 154), (4, 154), 8, 9, "B0A290", "stone", -4.5)
+    A, E = scythe_blade(w, 176, 82, 22, K, L_, "4A3A66")
+    w.relief(1.9, [[(a[0], a[1] * .62 + b[1] * .38 + (.8 if n % 2 else -.8)) for n, (a, b) in enumerate(list(zip(A, E))[1:8])]], 1.4, V_, 220, h=.7)
+    w.beam("skull", (-5, 167), (5, 167), 14, 12, Z, "stone", -6); w.beam("skull", (-4, 157), (3, 157), 7, 9, "B0A290", "stone", -4.5)
     for s in (1, -1):
-        for x in (-3.4, 2.4): w.face_([(x - 1.6, 163, s * 6.1), (x + 1.6, 163, s * 6.1), (x + 1.6, 166.6, s * 6.1), (x - 1.6, 165.6, s * 6.1)], 3, 3, V_, "plain", (0, 0, s), "eye", 235, 0)
-        w.path([np.array(v, float) for v in ((4, 169, s * 4), (10, 176, s * 7), (18, 178, s * 8), (24, 173, s * 7))], 2.4, .3, "3A3040", "stone", "horn", 6)
-    for y, z, t, h in ((132, 1, .16, 15), (118, -1, -.12, 13), (106, 1, -.2, 12)):       # contracts, one side cut
+        for x in (-3, 2): w.face_([(x - 1.5, 166, s * 6.1), (x + 1.5, 166, s * 6.1), (x + 1.5, 169.6, s * 6.1), (x - 1.5, 168.6, s * 6.1)], 3, 3, V_, "plain", (0, 0, s), "eye", 235, 0)
+        w.path([np.array(v, float) for v in ((4, 171, s * 4), (10, 176, s * 6), (17, 175, s * 7), (21, 168, s * 6))], 2.4, .3, "3A3040", "stone", "horn", 6)
+    for y, z, t, h in ((132, 1, .16, 15), (118, -1, -.12, 13), (106, 1, -.2, 12)):
         o = np.array((3.4 if z > 0 else -3.2, y, z * 3.2)); q = np.array((math.cos(t), math.sin(t), 0)); d = np.array((-math.sin(t), math.cos(t), 0)); f = lambda a, b, e=0: o + q * a + d * b + Z_ * (e * z)
         for e in (1, -1): w.face_([f(-5, -h / 2), f(5, -h / 2 + 3), f(5, h / 2), f(-5, h / 2)], int(h), 10, P_, "plain", (0, 0, e), "pact", 0, 0)
         for l in range(3): w.face_([f(-3.4, h / 2 - 3.6 - l * 2.6, .1), f(3.4, h / 2 - 3.6 - l * 2.6, .1), f(3.4, h / 2 - 2.6 - l * 2.6, .1), f(-3.4, h / 2 - 2.6 - l * 2.6, .1)], 1, 6, "5A4632", "plain", (0, 0, z), "pact", 0, 0)
         w.rod(f(0, h / 2 - 1.4, -.6), f(0, h / 2 - 1.4, 1), 1, 1, V_, "plain", "nail", 4, 200)
-    return w, 191
+    return tall(w)
 
 
 def the_last_horseman():
-    """213. Death's own: a pale horse skull bites the blade, violet fire burns along its back like a mane, a bone shaft with gold rings."""
+    """213. A clean dark scythe blade with violet fire along its back, a pale horse skull holding it, a bone shaft with gold rings."""
     w = H(213); Z, V_, L_, G, D = "DCD4C4", "6A2AB0", "D8A8FF", "C89A3E", "3A1C5C"
-    w.shaft(8, 156, 2.6, Z, "stone", (56, 86), "3A2450"); w.bands((54, 88, 112, 116), 4, G, 2.2); w.knob(102, 5, G, 9); w.rod((0, 0, 0), (0, 8, 0), .3, 3.4, V_, "steel", "spike", 6)
-    U = np.linspace(0, 1, 9); top = [(-16 - 58 * u, 165 + 15 * math.sin(math.pi * min(1, u * .95 + .16)) - 38 * u ** 2.2) for u in U]; low = [(-16 - 58 * u, 149 + 25 * math.sin(math.pi * .5 * min(1, u * 1.5)) - 48 * u ** 1.9) for u in U]; low[-1] = (top[-1][0], top[-1][1] - 1)
-    w.web(top, low, 3.4, D, L_, glow=110, f=.76, back=V_, thin=.25); w.relief(1.7, [[(a[0] * .55 + b[0] * .45, a[1] * .55 + b[1] * .45) for a, b in list(zip(top, low))[:7]]], 1.1, G, h=.7)
-    for k in range(8):                                                       # the mane of fire
-        (x, y), l = top[k], (17, 13, 19, 14, 17, 12, 13, 8)[k]; d = nrm((.62 - k * .02, .85, 0)); q = np.array((d[1], -d[0], 0)); o = np.array((x, y - 1.5, 0.)); w.plate([(0, 4.4, 0, 0), (l * .4, 3.4, 0, 0), (l * .75, 1.4, 0, 0), (l, .1, 0, 0)], 1.4, V_, "plain", "fire", 170, lambda v, o=o, d=d, q=q: o + d * v[1] + q * v[0] + Z_ * v[2], 1, L_)
-    for (x0, y0, a), (x1, y1, b), c in (((8, 168, 7), (-2, 166, 7.6), Z), ((-2, 166, 7.6), (-13, 160, 5), Z), ((-13, 160, 5), (-23, 154, 3.8), Z), ((-2, 159, 3.6), (-20, 149.6, 2.4), "B8AE9C")): w.rod((x0, y0, 0), (x1, y1, 0), a, b, c, "stone", "skull", 8)     # long face, open jaw
+    w.shaft(8, 160, 2.6, Z, "stone", (56, 86), "3A2450"); w.bands((54, 88, 112, 116), 4, G, 2.2); w.knob(102, 5, G, 9); w.rod((0, 0, 0), (0, 8, 0), .3, 3.4, V_, "steel", "spike", 6)
+    A, E = scythe_blade(w, 174, 80, 21, D, L_, V_)
+    w.relief(1.9, [[(a[0], a[1] * .55 + b[1] * .45) for a, b in list(zip(A, E))[1:7]]], 1.1, G, h=.7)
+    for k in (2, 3, 4, 5, 6):
+        (x, y), d = A[k], nrm((.5, .85, 0)); l = 13 - k; q = np.array((d[1], -d[0], 0)); o = np.array((x, y, 0.)); w.plate([(0, 3, 0, 0), (l * .5, 2, 0, 0), (l, .1, 0, 0)], 1.4, V_, "plain", "fire", 170, lambda v, o=o, d=d, q=q: o + d * v[1] + q * v[0] + Z_ * v[2], 1, L_)
+    for (x0, y0, a), (x1, y1, b), c in (((10, 172, 6.4), (1, 170, 7), Z), ((1, 170, 7), (-8, 162, 4.6), Z), ((-8, 162, 4.6), (-14, 154, 3.4), Z), ((0, 162, 3), (-10, 151, 2), "B8AE9C")): w.rod((x0, y0, 0), (x1, y1, 0), a, b, c, "stone", "skull", 8)
     for s in (1, -1):
-        w.rod((-3, 167.6, s * 6), (-3, 167.6, s * 7.8), 2.5, 2.3, "1C1026", "plain", "eye", 6); w.rod((-3, 167.6, s * 7.6), (-3, 167.6, s * 8.1), 1.2, 1.2, L_, "plain", "eye", 6, 235); w.rod((6, 173, s * 3), (9.4, 180, s * 4), 1.8, .4, Z, "stone", "ear", 5)
-    for k, (ang, l) in enumerate(((52, 17), (76, 20), (102, 16))): w.quill((7, 169), ang, l, 3.4, V_, L_, 1.3, (k % 2) * .6, "fire", 170)
-    return w, 182
+        w.rod((-1, 171, s * 5.6), (-1, 171, s * 7.4), 2.3, 2.1, "1C1026", "plain", "eye", 6); w.rod((-1, 171, s * 7.2), (-1, 171, s * 7.7), 1.1, 1.1, L_, "plain", "eye", 6, 235); w.rod((8, 176, s * 3), (11.4, 183, s * 4), 1.8, .4, Z, "stone", "ear", 5)
+    return tall(w)
 
 
 def vassal_scythe():
-    """214. The vassal weapon: a white cutting plate and a dark inlaid one held by gold, a big eight-sided gear with the vassal jewel, a broken ring of light, a long sash."""
-    w = H(214); W_, D, G, J, R_ = "DDE0E8", "2E2A5A", "D8A840", "F060FF", "7A2438"
+    """214. The vassal weapon: one clean silver blade with its gold back and violet rune band, the eight-sided gear and jewel, a long sash."""
+    w = H(214); W_, G, J, R_ = "DDE0E8", "D8A840", "F060FF", "7A2438"
     w.shaft(10, 150, 2.9, "302E3E", "steel", (54, 86), R_); w.bands((52, 88, 120), 4.2, G, 2.6); w.tube("y", 0, 0, 10, .4, 4.2, G); [w.rod((s * 3, 9, 0), (s * 11, 7, 0), 2, .4, G, "steel", "cross", 5) for s in (-1, 1)]
-    c = 160; w.tube("y", 0, 142, 152, 3.4, 6, G)
-    w.rod((0, c, -5.4), (0, c, 5.4), 11.5, 11.5, G, "steel", "hub", 8); w.rod((0, c, -6.2), (0, c, 6.2), 8, 8, D, "steel", "hub", 8); w.rod((0, c, -8), (0, c, 8), 4.6, 4.6, J, "plain", "jewel", 6, 220)
-    for k in range(8): t = math.pi / 4 * k; e = np.array((math.cos(t), math.sin(t), 0)); w.rod(np.array((0, c, 0)) + e * 10, np.array((0, c, 0)) + e * 14, 2.4, 1.7, "A87A24", "steel", "tooth", 4)
-    U = np.linspace(0, 1, 9); top = [(-9 - 74 * u, 170 + 14 * math.sin(math.pi * min(1, u * .9 + .12)) - 46 * u ** 2.2) for u in U]; low = [(-9 - 73 * u, 150 + 22 * math.sin(math.pi * .5 * min(1, u * 1.5)) - 51 * u ** 1.9) for u in U]; low[-1] = (top[-1][0], top[-1][1] - 1); m = [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 1) for a, b in zip(top, low)]
-    w.web(top, m, 4.6, D, G, f=.84, back=G, thin=3.6); w.web(m, low, 2.6, W_, "FFFFFF", f=.6, back=W_, thin=.25); w.relief(2.3, [[(a[0] * .62 + b[0] * .38, a[1] * .62 + b[1] * .38) for a, b in list(zip(top, m))[:7]]], 1, J, 215, h=.7)
-    for k in (2, 4, 6): x, y = top[k]; w.rod((x, y - 1, 0), (x + 3.4, y + 7.5 - k * .5, 0), 2.2, .2, W_, "steel", "spur", 5)
-    P = [np.array((19 * math.cos(t), c + 19 * math.sin(t), 0)) for t in np.linspace(-2.2, 1.2, 12)]; w.path(P, .9, .9, "FFC0FF", "plain", "ring", 4, 220)
-    w.rod((11, c, 0), (24, c + 6, 0), 3.6, .3, W_, "steel", "beak", 5)
-    w.strip([(3, 146, 3.4), (9, 140, 4.4), (9.5, 128, 5), (14, 116, 4), (13, 103, 3)], 4.4, "5A3AA0"); w.strip([(-3, 144, 3.4), (-7, 136, 4), (-6, 125, 4.6), (-10, 114, 4)], 3.6, "42287C")
-    return w, 186
+    c = 164; w.tube("y", 0, 146, 156, 3.4, 6, G)
+    A, E = scythe_blade(w, c + 11, 84, 22, W_, "FFFFFF", G, x0=-2)
+    mid = [(a[0], a[1] * .6 + b[1] * .4) for a, b in list(zip(A, E))[1:8]]
+    w.relief(1.9, [mid], 3, "2E2A5A", h=.6); w.relief(2.5, [mid], 1, J, 215, h=.5)
+    w.rod((0, c, -5.4), (0, c, 5.4), 11, 11, G, "steel", "hub", 8); w.rod((0, c, -6.2), (0, c, 6.2), 7.6, 7.6, "2E2A5A", "steel", "hub", 8); w.rod((0, c, -8), (0, c, 8), 4.4, 4.4, J, "plain", "jewel", 6, 220)
+    for k in range(8): t = math.pi / 4 * k; e = np.array((math.cos(t), math.sin(t), 0)); w.rod(np.array((0, c, 0)) + e * 9.6, np.array((0, c, 0)) + e * 13.4, 2.4, 1.7, "A87A24", "steel", "tooth", 4)
+    w.strip([(3, 150, 3.4), (9, 144, 4.4), (9.5, 132, 5), (14, 120, 4), (13, 107, 3)], 4.4, "5A3AA0"); w.strip([(-3, 148, 3.4), (-7, 140, 4), (-6, 129, 4.6), (-10, 118, 4)], 3.6, "42287C")
+    return tall(w)
 
 
 R = dict(aurliels_seraph_halberd=aurliels_seraph_halberd, dead_blade=dead_blade, dragoons_halberd=dragoons_halberd, overprotective_halberd=overprotective_halberd, phoenix_flame=phoenix_flame, ravens_wing=ravens_wing, seraph_wing_halberd=seraph_wing_halberd, silver_wind_mountain_glaive=silver_wind_mountain_glaive, sun_gift=sun_gift, leviathans_crown_trident=leviathans_crown_trident, otherworld_trident=otherworld_trident, efreetis_kusarigama=efreetis_kusarigama, nekrathuls_pact_scythe=nekrathuls_pact_scythe, the_last_horseman=the_last_horseman, vassal_scythe=vassal_scythe)

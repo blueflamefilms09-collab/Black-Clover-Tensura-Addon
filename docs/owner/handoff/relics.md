@@ -163,6 +163,7 @@
 
 ### PREVIEW, waiting for the owner's yes: 196 to 198, 200 to 207, 211 to 214
 - `tools/weaponkit/poles3.py` (python-built, not Blender); pictures `relics_hammers/poles3_new.jpg`, `poles3_in_hand.jpg`. At most 1381 quads. Not in the game. Left alone: 199, 208 (Black Clover), 209, 210 (Calamity and Belial scythes: 210 is Djinn; 209 the owner liked as the scythe sample).
+- REDRAWN 2026-12-28 (owner: "the halberd ones need to actually have a halberd design", same for glaives; scythes "bent ... and twisted way too much"; hilts good): 196, 200, 201 on one real halberd head; 197, 202, 204 real glaive blades; 211 to 214 one smooth scythe arc. 198, 203, 205, 206, 207 unchanged (owner liked them).
 - Efreeti's Kusarigama has a separate-link chain with a hang rig (w.rig), add it to HANG when porting.
 
 ### ASKED 2026-12-28: abilities (owner)
