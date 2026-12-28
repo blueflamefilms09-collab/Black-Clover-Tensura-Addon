@@ -56,3 +56,6 @@ Black light (dark elf): five of these pages already exist in the mod's Demon Lig
 - `absolute_monarch` is Augustus' page, not Patry's or Lumiere's; proposal: his own Light Magic page. Nothing removed.
 - "Teleport strikes" of Patry: the mod has only `light_speed`, sorted basic because more than one character moves like that. A Patry version (he appears behind the foe, one cut) can be added on a yes.
 - `lumiere_clover_bow` is drawn as a draft and needs a page.
+
+## Demon Light, the other eleven pages
+Not looked up again; their looks are ours, after the page texts of the mod (needle, prism, bars, mirror film, black sun, dark sunrise). Only the look of the dark elf's black light (black, white edge, hard corners) comes from the research above. Fallen Dawn is marked original in the mod.

@@ -33,8 +33,29 @@
 # Repairs and Demon Light (the version before them is in `v3_recolour/`)
 - **HqDark** = five pages of the existing Demon Light book, under their existing ids: light_sword_of_judgment, light_shaft_of_divine_punishment, demon_arrows_of_judgment, bright_judgment_whip, demon_heaven_splitting_flash. The strokes are HqPatry's with `HqLight.dark` on; `turn()` changes the colours afterwards. HqDark needs HqPatry and HqLight.
 - bright_judgment_whip has the same id in the Light and in the Demon Light book: the picture must be chosen by the book.
-- The drawn lengths, ticks and sizes of the five are those of the Light pages. The Demon Light server numbers differ (its shaft charges 1.2 s, its whip lashes twice, 5 to 8 shards): fit `dur`, the number of lashes and the hit ticks to that book when wiring; do not change the server for the picture.
 - Heaven-Splitting Flash draws a cloud deck and a rift 9 blocks up, from 5 to 75 blocks ahead: in a cave or under a roof it must be left out (check the sky over the target), and it must not be culled by the box of the effect.
 - Clover Bow in first person now sits on the right; the arrow model (light_bolt) has a slim pointed head.
 - Arrows of Judgment: a stuck arrow burns down and splinters 1 to 6 ticks after landing (picture only).
 - Ground scars of all light pages are slimmer (`HqLight.scar`), also on pages that were not filmed again.
+
+# The whole Demon Light book (the version before is in `v4_repairs/`)
+All 16 pages are in HqDark, drawn to the times in DemonLightArts / ElementBook / UltimateManager. Damage and timing stay as they are. What the effect calls must send:
+| page | server | drawn as | to do when wiring |
+|---|---|---|---|
+| light_sword_of_judgment | 5 to 8 bolts, one every 2 ticks, 1.7 blocks a tick, each with its own effect | one `cast` with six shards that land from (distance / 1.7) on, every 2 ticks; needs dur 30 | send the picture once, not per bolt; the number is always six |
+| bright_judgment_whip | hurts at 0 and 7, effect 18 ticks | lashes land at 1.8 and 7 | the FX3 burst per target is not drawn |
+| light_shaft_of_divine_punishment | charge 24, hit 24, tremor 36 | one `zone`, dur 56 | send FX2 with 56 instead of 34; hide MANA_CHARGE, FX1 and FX3 |
+| demon_arrows_of_judgment | 5 bolts, 1.8 a tick, homing | one `zone` x6.67, dur 40; the arrows in the middle land at 8.7 to 10.6, the rest until 21 | send once, at the target; right for 16 blocks, a nearer foe is hurt before the arrows arrive |
+| demon_heaven_splitting_flash | hurts at 0, effect at the aimed point | `cast` from the caster, hit at 3.3, dur 24 | must be sent as a line from caster to point |
+| demon_light_strike | 1.6 blocks a tick, 14 ticks | the same; `burst` where it ends | squares every 4 blocks are not where foes stand |
+| blinding_flash, purging_light | hurt at 0 | zone round the caster, 24 / 30 ticks | nothing |
+| prism_breaker | line, 20 ticks; burst when a barrier broke | the same; the panes fly only in the burst | nothing |
+| light_prison | up to 80 ticks, shorter on players and bosses | leash (`cast`, 12) and cage (`zone`, any dur from about 25), Dome.glass inside | nothing |
+| light_step | dash up to 14, effect 12 | line from the old to the new place, plus `burst` 20 | film shows 20 ticks for both |
+| veil_of_black_light | 160, follows the caster; 10 per shot turned round | both as `burst`, told apart by dur < 40 | nothing |
+| eclipse_domain | 120, hurts every 10 from 0 | rays every 10 ticks from tick 10; the first hit (tick 0) has none | nothing |
+| demon_dawn | 60 | zone r 12, the sun at the edge in the way +x: must be turned with the look of the caster | a zone has no direction today: send one, or it always rises in the east |
+| black_light_ray | line, 18 | the same | nothing |
+| ultimate_demonlight | wind-up 180, then three pulses 0, 10, 20 | `zone` dur 180 (once; the charge effect today is sent in pieces of at most 80), `burst` 60 | one effect over the whole wind-up, cut off when the cast breaks; direction as for demon_dawn; hide the echo effects |
+- blinding_flash has the same id in the Eye book: choose by the book, as for bright_judgment_whip.
+- `mkfilm.py`: new film options when, then, might (time, length, size of the second part), dash (the caster is moved at tick 0).

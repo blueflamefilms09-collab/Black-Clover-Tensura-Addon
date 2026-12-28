@@ -6,22 +6,28 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Dark Magic without a sword: heavy, creeping dark that pulls like a weight. Hard black ink with a grey rim; light only where it is bent or burns at an edge, and that is always the same ember. */
 final class HqDark extends MagicArt {
-    private static final String[] PAGES = {"abyssal_pit", "black_star", "eclipse_fall"};
+    private static final String[] PAGES = {"abyssal_pit", "black_star", "eclipse_fall", "shadow_embrace", "black_hole_collapse", "umbral_lance", "gloom_cloak", "void_snare", "midnight_wave", "devouring_shade", "ultimate_dark"};
     private static final int KIT = NAMES.length - 1;
     private static final int INK = 0xFF040206, DEEP = 0xFF0D1218, SLATE = 0xFF2C3946, FROST = 0xFF9DB0BC, BONE = 0xFFF2E6DA, WHITE = 0xFFFFFAF0, GOLD = 0xFFFFD084, EMBER = 0xFFFF8A2A, RUST = 0xFF8A2E0C, SOOT = 0xFF2A1410, DUST = 0xFF6A5C50, SAND = 0xFF9A8C78;
     private static final float TAU = 6.2832f;
-    private static final PaintFigure ARM = new PaintFigure("dark_arm", KIT), BITS = new PaintFigure("dark_bits", KIT), MOON_ = new PaintFigure("dark_moon", KIT);
+    private static final PaintFigure ARM = new PaintFigure("dark_arm", KIT), THIN = new PaintFigure("dark_arm_thin", KIT), BITS = new PaintFigure("dark_bits", KIT), MOON_ = new PaintFigure("dark_moon", KIT),
+        SHADE = new PaintFigure("dark_shade", KIT), LANCE = new PaintFigure("dark_lance", KIT), TRAP = new PaintFigure("dark_trap", KIT), HOUND = new PaintFigure("dark_hound", KIT), MAW = new PaintFigure("dark_maw", KIT), TITAN = new PaintFigure("dark_titan", KIT);
     private static final int GRASS = 0, DIRT = 1, ROCK = 2, CHIP = 3, WALL = 4;
     private static final float[] SEE = new float[10];
     @Override String[] pages() { return PAGES; }
 
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
-        if (spell == 0) pit(m, t, dur, r); else if (spell == 2) eclipse(m, t, dur, r); else return false;
+        switch (spell) {
+            case 0 -> pit(m, t, dur, r); case 2 -> eclipse(m, t, dur, r); case 3 -> embrace(m, t, dur, r); case 4 -> landfall(m, t, dur, r); case 6 -> cloak(m, t, dur); case 7 -> snare(m, t, dur, r); case 10 -> night(m, t, dur, r);
+            default -> { return false; }
+        }
         return true;
     }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
-        if (spell != 1) return false;
-        star(m, t, dur, len, p);
+        switch (spell) {
+            case 1 -> star(m, t, dur, len, p); case 5 -> lance(m, t, dur, len, p); case 8 -> wave(m, t, dur, len, p); case 9 -> devour(m, t, dur, len, p);
+            default -> { return false; }
+        }
         return true;
     }
 
@@ -57,9 +63,10 @@ final class HqDark extends MagicArt {
     private static void bit(MagicMesh m, int kind, float x, float y, float z, float s, float a, float b) { if (s < 0.02f) return; PaintFigure.bend(kind, a, b, a * 0.6f); int first = m.quads(); BITS.part(m, kind, x, y, z, s * 0.125f); for (int i = first * 4; i < m.quads() * 4; i++) m.col[i] = day; }
     /** The colour of the light on the loose ground: a dark spell takes the day away. */
     private static int day = 0xFFFFFFFF;
-    private static void dusk(float k) { day = blend(0xFFFFFFFF, 0xFF868C98, k); }
+    private static void dusk(float k) { day = blend(0xFFFFFFFF, 0xFF7E7888, k); }
 
     // ------------------------------------------------------------------ Abyssal Pit
+    private static final float GRAB = 62;
     private static float openR, shutAt, spanAll;
     /** Is the ground gone in the cell with its middle at x, z? Every cell has its own moment. */
     private static float gone(float x, float z, float t) {
@@ -128,8 +135,8 @@ final class HqDark extends MagicArt {
 
     /** The dark climbs out: strokes of ink stand up round the rim and roll over outwards, others crawl away over the grass. */
     private static void creep(MagicMesh m, float t, float r, float here) {
-        for (pass = 1; pass <= 2; pass++) for (int i = 0, k = m.some(24, 12); i < k; i++) {      // in six gusts: a tall claw in the middle of each, lower ones leaning on it
-            int gust = i / 4, no = i % 4; float a = TAU * (gust + 0.7f * rnd(gust, 31)) / (k / 4f) + (no - 1.5f) * (0.13f + 0.05f * rnd(i, 36)), live = frac(t * (0.020f + 0.012f * rnd(gust, 32)) + rnd(gust, 33) - 0.03f * no), up = smooth(live * 3) * (1 - smooth((live - 0.7f) / 0.3f)) * here, l = r * (no == 1 ? 0.26f + 0.20f * rnd(gust, 34) : no == 2 ? 0.18f + 0.08f * rnd(i, 34) : 0.08f + 0.07f * rnd(i, 35)) * (0.5f + 0.5f * up) * 1.3f, R = r * (0.86f + 0.10f * rnd(i, 37)), side = rnd(gust, 38) < 0.5f ? -1 : 1, c = cos(a), s = sin(a);
+        for (pass = 1; pass <= 2; pass++) for (int i = 0, k = m.some(20, 12); i < k; i++) {      // in five gusts: a tall claw in the middle of each, lower ones leaning on it
+            int gust = i / 4, no = i % 4; float a = TAU * (gust + 0.7f * rnd(gust, 31)) / (k / 4f) + (no - 1.5f) * (0.13f + 0.05f * rnd(i, 36)), live = frac(t * (0.020f + 0.012f * rnd(gust, 32)) + rnd(gust, 33) - 0.03f * no), up = smooth(live * 3) * (1 - smooth((live - 0.7f) / 0.3f)) * here, l = r * (no == 1 ? 0.26f + 0.20f * rnd(gust, 34) : no == 2 ? 0.18f + 0.08f * rnd(i, 34) : 0.08f + 0.07f * rnd(i, 35)) * (0.5f + 0.5f * up) * 1.3f * (cos(a) < -0.2f ? 0.45f : 1), R = r * (0.86f + 0.10f * rnd(i, 37)), side = rnd(gust, 38) < 0.5f ? -1 : 1, c = cos(a), s = sin(a);
             hook(m, c * R, -0.05f, s * R, c * 0.25f, 0.93f, s * 0.25f, c * 0.5f - s * side * 0.85f, 0.05f, s * 0.5f + c * side * 0.85f, l * up, (0.16f + 0.16f * l) * up, 1.5f + 1.2f * rnd(i, 39) + 0.2f * sin(t * 0.2f + i), FROST, 1);
         }
         pass = 0;
@@ -143,34 +150,44 @@ final class HqDark extends MagicArt {
         }
     }
 
-    /** Six great arms: up, over the rim, the claws strike the grass and are dragged back to the edge, again and again, till everything is pulled under. */
+    /** Five arms of black flesh, heavy and starved ones: over the rim, each strikes the grass twice and drags; then all turn inwards, close on what stands in the middle and go down with it. */
     private static void arms(MagicMesh m, float t, float r) {
         float size = r * 0.0185f;
         for (int i = 0; i < 5; i++) {
-            float a = i == 0 ? 0.55f : i == 1 ? -0.62f : i == 2 ? 1.85f : i == 3 ? -1.95f : 3.5f, born = 7 + (i == 0 ? 0 : i == 1 ? 2.5f : i == 2 ? 5 : i == 3 ? 3.5f : 8), big = i < 2 ? 1.15f : i == 4 ? 0.62f : 0.92f, q = t - born; if (q < 0) continue;
-            float down = smooth((t - shutAt + 7 + 1.5f * rnd(i, 51)) / 5), rise = ease(q / 7), T = 21 + 4 * rnd(i, 52), beat = q < 11 ? 0 : (q - 11) / T, k = frac(beat), s = size * big;
+            float a = i == 0 ? 0.55f : i == 1 ? -0.62f : i == 2 ? 1.85f : i == 3 ? -1.95f : 2.45f, born = 7 + (i == 0 ? 0 : i == 1 ? 2.5f : i == 2 ? 5 : i == 3 ? 3.5f : 8), big = i == 0 ? 1.30f : i == 1 ? 0.98f : i == 2 ? 1.02f : i == 3 ? 0.84f : 0.66f, q = t - born; if (q < 0) continue;
+            float in = smooth((t - GRAB + 9 - 2 * rnd(i, 51)) / 8), down = smooth((t - GRAB - 3) / 10), rise = ease(q / 7), T = 25 + 3 * rnd(i, 52), beat = q < 11 ? 0 : (q - 11) / T, k = frac(beat), s = size * big; if (down >= 1) continue;
             // where the hand is: out over the rim o, high h
             float o0 = 0.5f * r, h0 = 4.6f * big * r / 5, o1 = r * 1.04f, h1 = 0.62f * s / 0.0825f, top = 5.0f * big * r / 5, o, h, point;
             if (q < 11) { float f = smooth((q - 6) / 5); f *= f; o = mix(o0 * 0.4f, o1, f); h = mix(h0 * rise, h1, f * f); point = mix(0.35f, 2.75f, f); }
             else if (k < 0.40f) { float f = smooth(k / 0.40f); o = mix(o1, r * 0.74f, f); h = h1 + 0.08f * sin(k * 60) * f; point = 2.75f + 0.25f * f; }                         // drags
-            else if (k < 0.88f) { float f = ease((k - 0.40f) / 0.40f); o = mix(r * 0.74f, r * 0.80f, f) + 0.15f * sin(t * 0.3f + i); h = mix(h1, top, f); point = mix(3.0f, 0.75f, f) + 0.12f * sin(t * 0.25f + i * 2); }      // rears up, the claws open
-            else { float f = (k - 0.88f) / 0.12f; f *= f; o = mix(r * 0.80f, o1, f); h = mix(top, h1, f); point = mix(0.75f, 2.75f, f); }                                        // and strikes
-            h = mix(h, -4.5f * r / 5, down * down); o = mix(o, 0.25f * r, down); point = mix(point, 0.6f, down);
+            else if (k < 0.90f) { float f = ease((k - 0.40f) / 0.40f); o = mix(r * 0.74f, r * 0.80f, f) + 0.15f * sin(t * 0.3f + i); h = mix(h1, top, f); point = mix(3.0f, 0.75f, f) + 0.12f * sin(t * 0.25f + i * 2); }      // rears up, the claws open
+            else { float f = (k - 0.90f) / 0.10f; f *= f; o = mix(r * 0.80f, o1, f); h = mix(top, h1, f); point = mix(0.75f, 2.75f, f); }                                        // and strikes
+            if (in > 0) { float over = sin(3.1416f * in) * 1.1f * r / 5; o = mix(o, 0.10f * r + 0.35f * s / 0.0825f, in); h = mix(h, (i < 2 ? 2.75f : 3.0f) * r / 5, in) + over; point = mix(point > 1.6f ? point - 1.2f * in : point, i < 2 ? -2.0f : -2.6f, in); }
+            h = mix(h, -4.2f * r / 5, down * down);
             float root = 0.50f * r, foot = -0.9f * r / 5 - 4 * (1 - rise), L1 = 26 * s, L2 = 24 * s, dx = o - root, dy = h - foot, D = Math.min((L1 + L2) * 0.995f, (float) Math.sqrt(dx * dx + dy * dy)), base = (float) Math.atan2(dx, dy);
-            float A = base - (float) Math.acos(clampOne((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))), E = 3.1416f - (float) Math.acos(clampOne((L1 * L1 + L2 * L2 - D * D) / (2 * L1 * L2)));
-            float grip = q < 11 ? 0.25f + 0.5f * smooth((q - 8) / 3) : k < 0.40f ? 0.75f + 0.4f * k : k < 0.88f ? mix(0.9f, 0.12f, smooth((k - 0.40f) * 5)) : 0.5f;
+            float way = 1 - 2 * in; float A = base - way * (float) Math.acos(clampOne((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))), E = way * (3.1416f - (float) Math.acos(clampOne((L1 * L1 + L2 * L2 - D * D) / (2 * L1 * L2))));
+            float grip = q < 11 ? 0.25f + 0.5f * smooth((q - 8) / 3) : k < 0.40f ? 0.75f + 0.4f * k : k < 0.90f ? mix(0.9f, 0.05f, smooth((k - 0.40f) * 5)) : 0.5f; grip = mix(grip, 0.15f + 0.85f * smooth((t - GRAB + 3) / 3), in);
             PaintFigure.rest(); PaintFigure.bend(0, A, 0, 0.05f * sin(t * 0.2f + i)); PaintFigure.bend(1, E, 0, 0); PaintFigure.bend(2, point - A - E, 0, 0);
             for (int f = 0; f < 3; f++) { PaintFigure.bend(3 + f * 2, grip * (0.5f + 0.12f * f) - 0.25f, 0, (1 - f) * (0.22f - 0.1f * grip)); PaintFigure.bend(4 + f * 2, grip * 0.9f, 0, 0); }
             PaintFigure.bend(9, grip * 0.4f, 0, -0.25f + 0.4f * grip); PaintFigure.bend(10, 0.2f, 0, 0.3f * grip);
             int first = m.quads(); float c = cos(a), z = sin(a);
-            ARM.draw(m, c * root, foot, z * root, s, (float) Math.atan2(c, z), 0, -99, 99, 0.1f, 0xFFFFFFFF);
+            (i == 0 || i == 2 ? ARM : THIN).draw(m, c * root, foot, z * root, s, (float) Math.atan2(c, z), 0, -99, 99, 0.1f, 0xFFFFFFFF);
             under(m, first, t, true);
             // the furrows its claws leave, and the sods it throws
             if (q > 10 && down < 0.5f) for (int j = 0; j < 3; j++) { float w = (j - 1) * 4.3f * s, R0 = r * 1.02f + 12 * s, R1 = q < 11 ? R0 : k < 0.40f ? o + 12 * s : r * 0.9f, on = q < 11 ? 0 : k < 0.40f ? 1 : 1 - smooth((k - 0.40f) * 3); for (int e = 0; e <= 4; e++) { float R = mix(R0, R1, e / 4f), W = 0.09f * (e == 0 ? 0.2f : 1) * (0.8f + 0.5f * rnd(e + j * 7, i)); m.node(c * R - z * (w - W), 0.035f, z * R + c * (w - W), 0.5f, 0.5f, alpha(0xFF1A120C, on)); m.node(c * R - z * (w + W), 0.035f, z * R + c * (w + W), 0.5f, 0.5f, alpha(0xFF1A120C, on)); } m.net(SOFT, false, 2); }
-            float slam = q < 11 ? q - 10 : k * T;
-            if (slam > 0 && slam < 7 && down <= 0) for (int j = 0; j < 7; j++) { float g = TAU * rnd(j, 53 + i), v = slam * (0.10f + 0.16f * rnd(j, 54)), y = 0.1f + slam * (0.22f + 0.2f * rnd(j, 55)) - 0.045f * slam * slam, X = c * o1 + cos(g) * v, Z = z * o1 + sin(g) * v; if (j < 4) { if (y > 0) bit(m, j == 0 ? GRASS : DIRT, X * 1.05f, y, Z * 1.05f, 0.16f + 0.14f * rnd(j, 56), slam * 0.5f + j, slam * 0.3f); } else m.sprite(SMOKE, false, X, 0.25f + 0.05f * slam, Z, 0.35f + 0.13f * slam, j + i, alpha(DUST, 0.8f * (1 - slam / 7))); }
+            float ex = root + L1 * sin(A), ey = foot + L1 * cos(A);
+            if (down < 0.6f) for (int j = 0, n = i < 3 ? 4 : 2; j < n; j++) {                     // ink runs off the forearm and the hand and lets go in drops
+                float f = (j + 0.6f * rnd(j, 57 + i)) / n, u = frac(t * 0.045f + rnd(j, 58 + i)), X = mix(ex, o, f), Y = mix(ey, h, f) - 0.2f, l = r * (0.05f + 0.13f * rnd(j, 59 + i)) * smooth(u * 2) * (1 - 0.6f * smooth((u - 0.6f) * 4)), w = 0.035f + 0.04f * rnd(j, 60 + i); if (Y - l < 0.15f) continue;
+                for (int e = 0; e <= 3; e++) { float g = e / 3f; dot(c * X, Y - l * g, z * X, w * (e == 3 ? 0 : 1.5f - 1.1f * g + (e == 2 ? 0.5f : 0))); } ink(m, 0.016f, SLATE, 1);
+                float fall = u - 0.6f; if (fall > 0 && Y - l - 14 * fall * fall * r / 5 > 0.1f) { float y = Y - l - 14 * fall * fall * r / 5; dot(c * X, y + 0.16f, z * X, 0); dot(c * X, y, z * X, 0.05f); dot(c * X, y - 0.07f, z * X, 0); ink(m, 0.014f, SLATE, 1); }
+            }
+            float slam = q < 11 ? q - 10 : k * T; boolean struck = slam > 0 && slam < 9 && in <= 0; if (!struck) continue;
+            float X0 = c * (o1 + 9 * s), Z0 = z * (o1 + 9 * s), up = ease(slam / 2.5f) * (1 - smooth((slam - 3) / 5));
+            for (int j = 0; j < 4; j++) { float g = a + (j - 1.5f) * 0.8f + 0.5f * rnd(j, 53 + i), cg = cos(g), sg = sin(g); hook(m, X0, 0.02f, Z0, cg * 0.7f, 0.75f, sg * 0.7f, cg, -0.5f, sg, r * (0.16f + 0.16f * rnd(j, 54 + i)) * big * up, 0.20f * up, 1.6f, SLATE, 1); }
+            for (int j = 0; j < 4; j++) { float g = TAU * rnd(j, 53 + i), v = slam * (0.10f + 0.12f * rnd(j, 54)), y = 0.1f + slam * (0.30f + 0.2f * rnd(j, 55)) - 0.052f * slam * slam; if (y > 0) bit(m, j == 0 ? GRASS : j == 3 ? ROCK : DIRT, X0 + cos(g) * v, y, Z0 + sin(g) * v, (0.22f + 0.24f * rnd(j, 56)) * big, slam * 0.4f + j, slam * 0.25f); }
         }
     }
+    private static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
     private static float clampOne(float x) { return Math.max(-1, Math.min(1, x)); }
 
     /** It shuts: the ground claps together, ink is pressed out in one jet, dust goes out in a ring. */
@@ -180,7 +197,7 @@ final class HqDark extends MagicArt {
             float a = TAU * (i + rnd(i, 61)) / k, tilt = 0.10f + 0.75f * rnd(i, 62), c = cos(a), s = sin(a), l = r * (1.25f - 0.75f * tilt) * (0.7f + 0.4f * rnd(i, 63)) * jet;
             hook(m, c * 0.3f, 0, s * 0.3f, c * tilt, 1 - 0.3f * tilt, s * tilt, c, -0.6f, s, l, 0.46f * (0.5f + 0.7f * rnd(i, 64)), 1.3f + 1.2f * rnd(i, 65), FROST, 1);
         }
-        for (int i = 0, k = m.some(30, 14); i < k; i++) { float a = TAU * (i + rnd(i, 71)) / k, o = i % 3 / 2f, R = r * (0.30f + (1.25f - 0.5f * o) * out) * (0.85f + 0.3f * rnd(i, 72)); m.sprite(SMOKE, false, cos(a) * R, 0.45f + (0.3f + 1.4f * o) * out * (0.5f + rnd(i, 73)), sin(a) * R, r * (0.12f + 0.16f * out) * (0.7f + 0.6f * rnd(i, 75)) * (1 - 0.7f * smooth((e - 0.4f) / 0.6f)), i + e, alpha(blend(blend(SAND, 0xFFA89C8C, rnd(i, 74)), DUST, e), 0.95f * (1 - e * e) * smooth(q))); }
+        dirt(m, q, e, r, out);
         for (int i = 0, k = m.some(18, 8); i < k; i++) { float a = TAU * rnd(i, 81), v = r * (0.25f + 0.95f * rnd(i, 82)) * out, y = (1.2f + 2.6f * rnd(i, 83)) * 4 * e * (1 - e * 1.1f) * r / 5; if (y > 0) bit(m, i % 3 == 0 ? GRASS : i % 3 == 1 ? DIRT : CHIP, cos(a) * v, y, sin(a) * v, (0.20f + 0.25f * rnd(i, 84)) * (1 - e * e), i + q * 0.5f, i + q * 0.3f); }
         for (int i = 0; i < 9; i++) {                                              // the seam that stays: black, ragged, closing
             float a = TAU * (i + 0.6f * rnd(i, 91)) / 9, l = r * (0.4f + 0.55f * rnd(i, 92)) * (1 - 0.75f * smooth((e - 0.35f) / 0.65f)), w0 = 0.16f * (1 - smooth((e - 0.5f) * 2));
@@ -189,12 +206,23 @@ final class HqDark extends MagicArt {
         }
     }
 
+    /** What the clap presses out over the grass: a low torn skirt of dark earth, in tatters, with streaks of it flying in front. */
+    private static void dirt(MagicMesh m, float q, float e, float r, float out) {
+        float R = r * (0.45f + 0.95f * out), high = r * 0.11f * smooth(q / 1.5f) * (1 - smooth((e - 0.25f) / 0.6f)), left = 1 - smooth((e - 0.55f) / 0.4f); if (left <= 0) return;
+        for (int o = 0; o < 2; o++) {
+            for (int i = 0; i <= 48; i++) { int v = i % 48; float a = TAU * i / 48, body = clamp(0.66f + 0.4f * sin(a * 5 + 0.7f) + 0.4f * sin(a * 8 + 2) - 1.2f * e), tall = high * (0.5f + 1.0f * noise(v, 71 + o, 0)) * body * (o == 0 ? 1.25f : 0.9f), D = R * (0.90f + 0.16f * rnd(v, 73)) - o * 0.05f * r;
+                for (int j = 0; j < 4; j++) { float w = D + (j == 0 ? -0.10f : j == 1 ? 0 : j == 2 ? 0.05f : 0.13f) * r, b = a + 0.03f * j; m.node(cos(b) * w, 0.03f + (j == 0 ? 0 : j == 1 ? 0.45f : j == 2 ? 0.8f : 0.5f + 1.7f * rnd(i % 48 + j, 79)) * tall * left, sin(b) * w, 0.5f, 0.5f, alpha(blend(o == 0 ? 0xFF1A120E : 0xFF0B0807, i % 3 == 0 ? 0xFF33251C : 0xFF120D0A, j / 3f), body <= 0 || left < 0.08f ? 0 : 1)); } }
+            m.net(SOFT, false, 4);
+        }
+        for (int i = 0, k = m.some(22, 10); i < k; i++) { float a = TAU * (i + rnd(i, 74)) / k, D = r * (0.5f + (0.85f + 0.7f * rnd(i, 75)) * out), v = r * (0.05f + 0.14f * rnd(i, 76)) * (1 - e), y = 0.08f + 0.06f * r * rnd(i, 77) * (1 - e); m.streak(SOFT, false, cos(a) * D, y, sin(a) * D, cos(a) * v, 0.15f * v, sin(a) * v, 0.05f + 0.05f * rnd(i, 78), alpha(0xFF2A2220, 0), alpha(blend(DUST, 0xFF3C3028, rnd(i, 80)), left)); }
+    }
+
     // ------------------------------------------------------------------ Black Star
     static final float THROW = 10, THERE = 17, POINT = 41, BREAK = 45;
     private static void star(MagicMesh m, float t, float dur, float len, float p) {
         dusk(smooth(t / 5) * (1 - smooth((t - 0.86f * dur) / 6)));
-        float hx = 1.75f, hy = 0.36f, hz = 0.66f, fly = clamp((t - THROW) / (THERE - THROW)), k = fly * fly * (1.6f - 0.6f * fly), x = mix(hx, len, k), y = mix(hy, 0.15f, smooth(k * 1.3f)) , z = mix(hz, 0, smooth(k * 1.3f));
-        float grown = smooth((t - THERE) / 7), r = 0.04f * smooth(t / 2) + 0.15f * smooth((t - 1) / 7) + 0.29f * k + 0.92f * p * grown, down = (t - POINT) / (BREAK - POINT);
+        float hx = 1.75f, hy = 0.36f, hz = 0.74f, fly = clamp((t - THROW) / (THERE - THROW)), k = fly * fly * (1.6f - 0.6f * fly), x = mix(hx, len, k), y = mix(hy, 0.15f, smooth(k * 1.3f)) , z = mix(hz, 0, smooth(k * 1.3f));
+        float grown = smooth((t - THERE) / 7), r = 0.06f * smooth(t / 2) + 0.22f * smooth((t - 1) / 7) + 0.44f * k + 0.70f * p * grown, down = (t - POINT) / (BREAK - POINT);
         if (down > 0) r *= Math.max(0.03f, 1 - smooth(down) * (1 + 0.25f * sin(down * 9)));
         if (t < BREAK) {
             r *= 1 + 0.03f * sin(t * 1.7f);
@@ -250,10 +278,10 @@ final class HqDark extends MagicArt {
     /** What stands near is drawn into its orbit: long strokes of earth and ink off the ground, stones and sods that turn with them. They stay low before the eye, so that the black stays open. */
     private static void pull(MagicMesh m, float t, float x, float r, float p, float on, float down) {
         float far = 5.4f * p * (1 - 0.85f * down), left = on * (1 - down * down); if (left <= 0) return;
-        for (int i = 0, n = m.some(17, 9); i < n; i++) {
-            float a0 = TAU * i / n + 0.8f * rnd(i, 131) + t * (0.10f + 0.05f * rnd(i, 136)), turn = 2.2f + 1.6f * rnd(i, 132), R0 = far * (0.62f + 0.5f * rnd(i, 133)), wide = (0.05f + 0.14f * rnd(i, 134) * rnd(i, 137)) * on, head = smooth(clamp((t - THERE - 5 * rnd(i, 138)) / 7)); if (head <= 0.02f) continue;
+        for (int i = 0, n = m.some(7, 5); i < n; i++) {                          // seven thick ropes, all wound the same way
+            float a0 = TAU * (i + 0.45f * rnd(i, 131)) / n + t * 0.12f, turn = 2.3f + 0.35f * rnd(i, 132), R0 = far * (0.72f + 0.36f * rnd(i, 133)), wide = (0.20f + 0.22f * rnd(i, 134)) * on, head = smooth(clamp((t - THERE - 5 * rnd(i, 138)) / 7)); if (head <= 0.02f) continue;
             for (int k = 0; k <= 14; k++) { float f = k / 14f * head, g = a0 + turn * f * f, R = mix(R0, r * 1.5f, (float) Math.pow(f, 0.8f)), front = 0.5f - 0.5f * cos(g), y = mix(-1.43f, mix(0.55f * r * (rnd(i, 135) + 0.1f), -0.85f * r, front), smooth(f * 1.2f)); dot(x + cos(g) * R, y, sin(g) * R, k == 0 || k == 14 ? 0 : wide * sin(3.1416f * (0.10f + 0.8f * k / 14f)) * (0.75f + 0.5f * rnd(i * 5 + k, 139))); }
-            int earth = i % 3 == 0 ? 0xFF55703A : i % 3 == 1 ? 0xFF7C5E44 : SAND; stroke(m, 0.022f, 1, earth, i % 2 == 0 ? SLATE : DEEP, left); stroke(m, 0, 1, i % 3 == 1 ? 0xFF3A2A20 : INK, INK, left); strokes = 0;
+            int earth = i % 3 == 0 ? 0xFF55703A : i % 3 == 1 ? 0xFF7C5E44 : SAND; stroke(m, 0.05f, 1, earth, i % 2 == 0 ? SLATE : DEEP, left); stroke(m, 0, 1, i % 3 == 1 ? 0xFF3A2A20 : INK, INK, left); strokes = 0;
         }
         for (int i = 0, n = m.some(38, 14); i < n; i++) {                          // stones and sods, slow far out, fast near the black
             float q = frac((t - THERE) * (0.028f + 0.02f * rnd(i, 141)) + rnd(i, 142) * 0.55f), born = (t - THERE) * 0.07f - rnd(i, 142) * 0.4f; if (born < 0) continue;
@@ -270,20 +298,19 @@ final class HqDark extends MagicArt {
         m.light(x, y, 0, 3.6f * p * flash, GOLD, flash);
         m.facing(x, y, 0, SEE); float rx = SEE[3], rz = SEE[5], ux = SEE[6], uy = SEE[7], uz = SEE[8];
         float cy = Math.max(y, 0.4f * p), wide = (0.5f + 3.7f * out) * p, thin = 1 - smooth((q - 1) / 10);
-        for (int o = 0; o < 3; o++) {                                             // the shock: a torn black ring, its teeth of very different length, the middle is empty again at once
-            for (int i = 0; i <= 64; i++) {
-                int v = i % 64; float a = TAU * i / 64 + 0.3f, body = clamp((noise(v, 161, 0) * 0.5f + 0.75f + 0.75f * sin(a * 3 + 1.1f) + 0.55f * sin(a * 5 + 4)) * 1.1f - 0.25f - 3.6f * smooth((q - 3) / 9)), long_ = rnd(v, 162) < 0.5f ? 0.02f : 0.15f + 2.0f * (float) Math.pow(rnd(v, 163), 2.5f);
-                float c = cos(a), z = sin(a), tooth = (i % 2 == 0 ? long_ : 0.04f) * p * (0.4f + 0.9f * out) * body, in = wide - (0.85f + 0.5f * rnd(v, 164)) * p * body * (0.35f + 0.65f * thin), end = wide + tooth, g = (o == 0 ? 0.09f : o == 1 ? 0.03f : 0) * thin * smooth(body * 4), b = a + (i % 2 == 0 ? 0.10f * body : 0), cb = cos(b), sb = sin(b);
-                m.node(x + (rx * c + ux * z) * (in - g), cy + uy * z * (in - g), (rz * c + uz * z) * (in - g), 0.5f, 0.5f, alpha(o == 0 ? FROST : o == 1 ? BONE : INK, body > 0 ? 1 : 0)); m.node(x + (rx * cb + ux * sb) * (end + g * 1.5f), cy + uy * sb * (end + g * 1.5f), (rz * cb + uz * sb) * (end + g * 1.5f), 0.5f, 0.5f, alpha(o == 0 ? FROST : o == 1 ? BONE : INK, body > 0 ? 1 : 0));
+        for (int o = 0; o < 3; o++) {                                             // the shock: a ring of black smoke torn into a few unequal arcs, thick in the middle of each, burning off to nothing at the ends
+            for (int i = 0; i <= 56; i++) {
+                int v = i % 56; float a = TAU * i / 56 + 0.3f, body = clamp((noise(v, 161, 0) * 0.35f + 0.60f + 0.75f * sin(a * 3 + 1.1f) + 0.55f * sin(a * 5 + 4)) * 1.1f - 0.25f - 2.6f * smooth((q - 3) / 11)), fat = p * (0.5f + 1.0f * rnd(v, 162)) * body * (0.35f + 0.65f * thin), g = o == 0 ? 0.10f * p * smooth(body * 4) : 0, c = cos(a), z = sin(a), W = wide * (0.94f + 0.12f * rnd(v, 163)), sh = body > 0 ? 1 : 0;
+                for (int j = 0; j < 4; j++) { float D = W + (j == 0 ? -0.75f * fat - g : j == 1 ? -0.25f * fat : j == 2 ? 0.25f * fat : 1.05f * fat + g), b = a + 0.10f * j * body, cb = cos(b), sb = sin(b); m.node(x + (rx * cb + ux * sb) * D, cy + uy * sb * D, (rz * cb + uz * sb) * D, i * 9f / 56, j * 0.45f + o * 0.37f - q * 0.05f, alpha(o == 0 ? SLATE : o == 1 ? INK : DEEP, sh * (j == 3 ? 0.10f : j == 0 ? 0.45f : 1))); }
             }
-            m.net(SOFT, false, 2);
+            m.net(o == 2 ? SMOKE : FLAME, false, 4);
         }
-        for (int i = 0, n = m.some(24, 12); i < n; i++) {                          // black splinters of it on every side, thrown clear of the middle
+        for (int i = 0, n = m.some(20, 10); i < n; i++) {                          // black splinters of it on every side, thrown clear of the middle
             float a = TAU * rnd(i, 165), b = rnd(i, 166) * 1.7f - 0.55f, c = cos(a) * cos(b), s = sin(a) * cos(b), u = sin(b), far = (1.2f + 4.6f * rnd(i, 167)) * out * p, l = (0.5f + 1.5f * rnd(i, 168)) * p * thin, w = (0.06f + 0.16f * rnd(i, 169)) * p * thin; if (w < 0.01f) continue;
             for (int k = 0; k <= 4; k++) { float f = k / 4f, D = far - l * f; dot(x + c * D, Math.max(-1.4f, cy + u * D), s * D, k == 0 || k == 4 ? 0 : w * (1.25f - f)); }
             ink(m, 0.03f, i % 3 == 0 ? FROST : SLATE, 1);
         }
-        for (int i = 0, n = m.some(26, 10); i < n; i++) { float a = TAU * (i + rnd(i, 171)) / n, R = (0.8f + 5.2f * out) * p * (0.8f + 0.3f * rnd(i, 172)); m.sprite(SMOKE, false, x + cos(a) * R, -1.15f + 0.8f * out * rnd(i, 173), sin(a) * R, (0.4f + 0.95f * out) * p, i + e, alpha(blend(DUST, 0xFF3A3034, rnd(i, 174)), 0.85f * (1 - e))); }
+        for (int i = 0, n = m.some(26, 10); i < n; i++) { float a = TAU * (i + rnd(i, 171)) / n, R = (0.8f + 5.2f * out) * p * (0.8f + 0.3f * rnd(i, 172)); m.sprite(SMOKE, false, x + cos(a) * R, -1.15f + 0.8f * out * rnd(i, 173), sin(a) * R, (0.4f + 0.95f * out) * p, i + e, alpha(blend(0xFF544840, 0xFF2A2426, rnd(i, 174)), 0.85f * (1 - e))); }
         for (int i = 0, n = m.some(12, 6); i < n; i++) { float a = TAU * rnd(i, 181), R = 2.4f * rnd(i, 182) * out * p; m.sprite(SMOKE, false, x + cos(a) * R * 0.5f, y + sin(a) * R * 0.8f + 0.7f * e, cos(a * 3) * R, (0.35f + 0.75f * out) * p, i * 2 + e, alpha(blend(INK, SLATE, e), left * smooth(q / 5))); }
         for (int i = 0, n = m.some(26, 10); i < n; i++) { float a = TAU * rnd(i, 191), v = (1.2f + 4.6f * rnd(i, 192)) * out * p, Y = y + (0.8f + 2.4f * rnd(i, 193)) * out - 0.030f * q * q; bit(m, i % 4 == 0 ? CHIP : i % 4 == 1 ? GRASS : i % 4 == 2 ? DIRT : ROCK, x + cos(a) * v, Math.max(-1.38f, Y - 0.6f), sin(a) * v, (0.16f + 0.26f * rnd(i, 194)) * (1 - smooth((e - 0.7f) / 0.3f)), i + Math.min(q, 11) * 0.5f, i + Math.min(q, 11) * 0.4f); }
         for (int i = 0, n = m.some(26, 10); i < n; i++) { float a = TAU * rnd(i, 201), b = rnd(i, 202) * 3 - 1.2f, R = (0.8f + 5 * rnd(i, 203)) * out * p, v = 0.5f * (1 - e); m.streak(SPARK, true, x + cos(a) * R, Math.max(-1.3f, y + b * R * 0.4f - 1.6f * e * e), sin(a) * R, cos(a) * v, b * 0.3f * v, sin(a) * v, 0.07f, alpha(RUST, 0), alpha(i % 4 == 0 ? WHITE : EMBER, left)); }
@@ -295,9 +322,9 @@ final class HqDark extends MagicArt {
     static final float HANG = 22, HIT = 28;
     private static void eclipse(MagicMesh m, float t, float dur, float r) {
         dusk(smooth(t / 5) * (1 - smooth((t - 0.86f * dur) / 6)));
-        float R = 0.36f * r, size = R / 22, out = ease(t / 15), k = clamp((t - HANG) / (HIT - HANG)), fall = k * k * k, y = mix(mix(r * 1.14f, r * 0.72f, out), R * 0.80f, fall) - 0.10f * sin(clamp((t - HANG + 5) / 5) * 3.14f) * -4 * (t < HANG ? 1 : 0), e = clamp((t - HIT) / (dur - HIT));
-        tear(m, t, r, r * 1.10f, smooth(t / 5) * (1 - smooth((t - HIT + 2) / 6)));
-        shade(m, t, r, t < HIT ? 0.25f + 0.55f * out + 0.25f * fall : (1.05f + 0.25f * ease(e * 3)) * (1 - 0.96f * smooth((e - 0.42f) / 0.52f)), smooth(t / 5) * (1 - smooth((e - 0.93f) / 0.07f)));
+        float R = 0.36f * r, size = R / 22, out = ease(t / 15), k = clamp((t - HANG) / (HIT - HANG)), fall = k * k * k, y = mix(mix(r * 1.05f, r * 0.555f, out), R * 0.80f, fall) - 0.10f * sin(clamp((t - HANG + 5) / 5) * 3.14f) * -4 * (t < HANG ? 1 : 0), e = clamp((t - HIT) / (dur - HIT));
+        tear(m, t, r, r * 0.98f, smooth(t / 5) * (1 - smooth((t - HIT + 2) / 6)));
+        shade(m, t, r, t < HIT ? 0.25f + 0.55f * out + 0.25f * fall : (1.05f + 0.25f * ease(e * 3)) * shut(e), smooth(t / 5) * (e < 0.93f ? 1 : 0)); if (e > 0.40f) lastPull(m, t, r, e, 1.30f * r * shut(e));
         if (t < HIT) {
             float show = mix(r * 1.32f, 99, k);
             PaintFigure.rest(); float yaw = 0.35f + 0.012f * t, c = cos(yaw), s = sin(yaw), g = (0.35f + 0.65f * out) * smooth((t - 1) / 4); int first = m.quads();
@@ -355,6 +382,22 @@ final class HqDark extends MagicArt {
         }
     }
 
+    /** How far the black disc is still open: it holds, gives a little, then snaps shut. */
+    private static float shut(float e) { float k = clamp((e - 0.42f) / 0.51f); return 1 - 0.10f * smooth(k * 3) - 0.90f * k * k * k; }
+
+    /** The disc takes the ground with it when it shuts: blocks plough in from all sides and tip over the edge, grass streams after them; then one gulp of black. */
+    private static void lastPull(MagicMesh m, float t, float r, float e, float R) {
+        float k = clamp((e - 0.42f) / 0.51f), on = smooth(k * 6), end = clamp((e - 0.93f) / 0.07f);
+        for (int i = 0, n = m.some(24, 12); i < n; i++) {
+            float a = TAU * (i + 0.7f * rnd(i, 401)) / n, D0 = r * (1.35f + 0.55f * rnd(i, 402)), D = D0 - (D0 + 0.6f * r) * (float) Math.pow(clamp(k * 1.45f - 0.42f * rnd(i, 403)), 2.2f), over = D < R ? (R - D) / 0.8f : 0, s = (0.45f + 0.5f * rnd(i, 404)) * on * (1 - smooth(over)); if (s < 0.03f || D < 0) continue;
+            float c = cos(a), z = sin(a); bit(m, i % 4 == 0 ? DIRT : i % 4 == 1 ? ROCK : GRASS, c * D, 0.32f * s + 0.25f * on * rnd(i, 405) - 0.9f * over, z * D, s, 0.15f * sin(t + i) + over * 1.4f * z, 0.3f * rnd(i, 406) - over * 1.4f * c);
+            float l = Math.min(D0 - D, 0.35f * r); if (l > 0.15f) { for (int j = 0; j < 2; j++) { float d = j == 0 ? D : D + l, w = j == 0 ? 0.30f * s : 0.05f; m.node(c * d - z * w, 0.031f, z * d + c * w, 0.5f, 0.5f, 0xFF1A120C); m.node(c * d + z * w, 0.031f, z * d - c * w, 0.5f, 0.5f, 0xFF1A120C); } m.net(SOFT, false, 2); }
+        }
+        for (int i = 0, n = m.some(30, 12); i < n; i++) { float u = frac(t * 0.07f + rnd(i, 411)), a = TAU * (i + rnd(i, 412)) / n + 0.3f * u, D = mix(R + 0.6f * r, R * 0.8f, u * u), v = r * (0.06f + 0.12f * u); m.streak(SOFT, false, cos(a) * (D + v), 0.10f + 0.4f * rnd(i, 413) * (1 - u), sin(a) * (D + v), -cos(a) * v, -0.04f, -sin(a) * v, 0.045f, alpha(SAND, 0), alpha(i % 3 == 0 ? 0xFF55703A : SAND, on * (1 - end) * smooth(u * 4))); }
+        for (int i = 0, n = m.some(12, 7); i < n && end <= 0; i++) { float a = TAU * (i + rnd(i, 421)) / n, c = cos(a), z = sin(a), l = r * (0.10f + 0.16f * rnd(i, 422)) * on * smooth(R / r * 2); hook(m, c * R * 1.02f, 0, z * R * 1.02f, c * 0.3f, 0.95f, z * 0.3f, -c, 0.1f, -z, l, 0.10f + 0.10f * l, 2.2f, SLATE, 1); }
+        float gulp = sin(3.1416f * clamp((e - 0.88f) / 0.12f)); if (gulp > 0.03f) for (int i = 0; i < 6; i++) { float a = TAU * (i + 0.5f * rnd(i, 431)) / 6, c = cos(a), z = sin(a); hook(m, c * 0.15f, 0, z * 0.15f, c * 0.35f, 0.94f, z * 0.35f, c, -0.4f, z, r * (0.12f + 0.20f * rnd(i, 432)) * gulp, 0.16f, 1.8f, FROST, 1); }
+    }
+
     private static float rag(int i, float t) { return 0.90f + 0.13f * rnd(i % 60, 271) + 0.05f * noise(i % 60, 7, t * 0.1f); }
 
     /** Under its weight pieces of the ground come loose and climb towards it. */
@@ -389,5 +432,288 @@ final class HqDark extends MagicArt {
         }
         for (int i = 0, n = m.some(28, 12); i < n; i++) { float a = TAU * (i + rnd(i, 341)) / n, D = R * (1.05f + 0.22f * rnd(i, 342)); m.sprite(SMOKE, false, cos(a) * D, 0.4f + 0.9f * go * rnd(i, 343), sin(a) * D, r * (0.10f + 0.15f * go), i + e, alpha(blend(SAND, DUST, rnd(i, 344)), 0.8f * (1 - smooth((q - 6) / 12)))); }
         for (int i = 0, n = m.some(14, 8); i < n; i++) { float a = TAU * rnd(i, 351), D = r * 0.45f * rnd(i, 352) * go; m.sprite(SMOKE, false, cos(a) * D, r * (0.10f + 0.35f * go * rnd(i, 353)), sin(a) * D, r * (0.14f + 0.14f * go), i + e, alpha(blend(INK, SLATE, rnd(i, 354)), 0.9f * (1 - smooth((e - 0.3f) / 0.5f)))); }
+    }
+
+    // ------------------------------------------------------------------ what the summoned things share
+    /** A puddle of the dark on the ground: torn edge, black to the rim. */
+    private static void pool(MagicMesh m, float t, float x, float y, float z, float R, float long_, float on, int salt) {
+        if (R < 0.05f || on < 0.02f) return;
+        for (int o = 0; o < 2; o++) { for (int i = 0; i <= 40; i++) { float a = TAU * i / 40, rag = (i % 2 == 0 ? 0.80f + 0.32f * rnd(i % 40, salt) : 0.78f) + 0.05f * noise(i % 40, salt, t * 0.15f), w = R * rag + (o == 0 ? 0.05f : 0); m.node(x, y + o * 0.006f, z, 0.5f, 0.5f, alpha(o == 0 ? SLATE : INK, on)); m.node(x + cos(a) * w * long_, y + o * 0.006f, z + sin(a) * w, 0.5f, 0.5f, alpha(o == 0 ? SLATE : INK, on)); } m.net(SOFT, false, 2); }
+    }
+    /** A round wave runs through the ground: the blocks themselves hop up one after the other. */
+    private static void hop(MagicMesh m, float q, float x, float y, float z, float far, float high, int salt) {
+        float out = ease(q / 14), left = 1 - smooth((q - 6) / 8); if (q < 0 || left <= 0) return;
+        for (int i = 0, n = m.some(far < 4 ? 13 : 30, far < 4 ? 7 : 14); i < n; i++) { float a = TAU * (i + 0.7f * rnd(i, salt)) / n, D = far * (0.18f + 0.82f * out) * (0.90f + 0.2f * rnd(i, salt + 1)), up = high * (0.35f + 0.8f * rnd(i, salt + 2)) * left * smooth(q); if (len(x + cos(a) * D - m.eye(0), 0, z + sin(a) * D - m.eye(2)) < 5.5f && far > 4) continue; bit(m, rnd(i, salt + 3) < 0.62f ? GRASS : rnd(i, salt + 3) < 0.85f ? DIRT : ROCK, x + cos(a) * D, y - 0.45f + up, z + sin(a) * D, far < 4 ? 0.50f : 0.95f, 0.5f * up * sin(a), -0.5f * up * cos(a)); }
+    }
+    /** Ragged black cracks in the ground that close again. */
+    private static void cracks(MagicMesh m, float x, float y, float z, float far, float w0, int n, int salt) {
+        if (w0 < 0.01f) return;
+        for (int i = 0; i < n; i++) { float a = TAU * (i + 0.6f * rnd(i, salt)) / n, l = far * (0.4f + 0.6f * rnd(i, salt + 1)); for (int k = 0; k <= 5; k++) { float f = k / 5f, b = a + (rnd(i * 7 + k, salt + 2) - 0.5f) * 0.35f, w = w0 * (1 - f) * (0.7f + 0.6f * rnd(i * 5 + k, salt + 3)); m.node(x + cos(b) * l * f - sin(a) * w, y, z + sin(b) * l * f + cos(a) * w, 0.5f, 0.5f, INK); m.node(x + cos(b) * l * f + sin(a) * w, y, z + sin(b) * l * f - cos(a) * w, 0.5f, 0.5f, INK); } m.net(SOFT, false, 2); }
+    }
+
+    // ------------------------------------------------------------------ Shadow Embrace
+    /** At the far side of the field, a little to the left, a hooded thing stands up out of the shadow, three times a man. Its torn sleeves come round both sides; every twenty ticks the hands close on what stands between them. */
+    private static void embrace(MagicMesh m, float t, float dur, float r) {
+        float end = t - (dur - 11), fall = smooth(end / 9), up = ease((t - 2) / 11), here = smooth(t / 4) * (1 - fall), beat = (float) Math.pow(0.5f + 0.5f * cos(TAU * t / 20), 4) * smooth((t - 14) / 5), turn = -0.42f, u = r / 7;
+        dusk(0.9f * smooth(t / 6) * (1 - smooth((end - 3) / 7))); if (end > 0) beat = 1;
+        pool(m, t, 0, 0.03f, 0, r * (0.12f + 0.98f * ease(t / 12)) * (1 - 0.93f * smooth((end - 5) / 6)), 1, 1, 501);
+        float ct = cos(turn), st = sin(turn), S = 0.135f * u, bx = (1.02f - 0.10f * beat) * r, by = mix(-7.6f, -0.9f, up) * u - 7.4f * fall * fall * u;
+        PaintFigure.rest(); PaintFigure.bend(0, 0.10f + 0.22f * beat, 0, 0.03f * sin(t * 0.13f)); PaintFigure.bend(2, 0.28f + 0.25f * beat, 0.14f * sin(t * 0.09f), 0.10f * sin(t * 0.07f)); PaintFigure.bend(1, -0.1f, 0, 0);
+        SHADE.draw(m, bx * ct, by, bx * st, S, -1.5708f - turn, 0, 0.02f - by, 99, 0.1f, 0xFFFFFFFF);
+        float out = ease((t - 5) / 13), top = by + 5.1f * u;
+        for (pass = 1; pass <= 2; pass++) for (int side = -1; side <= 1; side += 2) {
+            for (int i = 0; i <= 22; i++) {
+                float f = i / 22f; sleeve(f, side, out, beat, r); float X = LX, Z = LZ, hi = (mix(top, 1.45f * u, smooth(f * 1.2f)) + 0.20f * u * sin(f * 9 + t * 0.2f)) * (1 - fall), rag = i % 2 == 0 ? 0 : 0.35f + 0.9f * rnd(i, 512 + side), lo = Math.max(0.02f, mix(hi * 0.62f, 0.25f, smooth(f * 1.5f)) - rag * u); hi = Math.max(0.03f, hi);
+                float g = pass == 1 ? 0.055f * u : 0, fold = (i % 3 == 0 ? 0.28f : i % 3 == 1 ? 0.05f : -0.20f) * u;
+                for (int j = 0; j <= 3; j++) { float w = j / 3f, y = mix(hi + g, lo - g, w), x = X + fold * w + 0.10f * u * sin(t * 0.2f + f * 8 + w * 2) * w, z = Z + side * (fold * 0.6f * w + 0.5f * u * w * (1 - f)); m.node(x * ct - z * st, Math.max(0.02f, y), x * st + z * ct, 0.5f, 0.5f, alpha(pass == 1 ? j == 0 || j == 3 ? FROST : SLATE : i % 3 == 0 ? j == 1 || j == 2 ? 0xFF1C2630 : DEEP : INK, here > 0.02f && out > 0.03f ? 1 : 0)); }
+            }
+            m.net(SOFT, false, 4);
+        }
+        pass = 0;
+        for (int side = -1; side <= 1; side += 2) {                               // a starved hand at the end of each sleeve
+            if (up < 0.5f || fall > 0.95f) continue; sleeve(0.90f, side, out, beat, r); float ax = LX, az = LZ; sleeve(1, side, out, beat, r); float dx = (LX - ax) * ct - (LZ - az) * st, dz = (LX - ax) * st + (LZ - az) * ct, l = (float) Math.sqrt(dx * dx + dz * dz), hx = LX * ct - LZ * st, hz = LX * st + LZ * ct, s = 0.062f * u, y = 1.12f * u * up - 2.6f * fall; dx /= l; dz /= l;
+            float grip = 0.12f + 0.75f * beat; PaintFigure.rest(); PaintFigure.bend(0, 1.50f, 0, side * -1.25f); PaintFigure.bend(1, 0.10f + 0.3f * beat, 0, 0); PaintFigure.bend(2, 0.1f + 0.2f * beat, 0, 0); for (int k = 0; k < 3; k++) { PaintFigure.bend(3 + k * 2, grip * (0.8f + 0.1f * k), 0, (1 - k) * 0.16f); PaintFigure.bend(4 + k * 2, grip, 0, 0); } PaintFigure.bend(9, grip * 0.4f, 0, -0.2f); PaintFigure.bend(10, 0.2f, 0, 0.2f);
+            THIN.draw(m, hx - dx * 34 * s, y, hz - dz * 34 * s, s, (float) Math.atan2(dx, dz), 0, -99, 99, 0.1f, 0xFFFFFFFF);
+        }
+        // what it drinks runs over the ground to the caster at every bite
+        float sip = frac(t / 20), drink = smooth((t - 16) / 4) * (1 - fall) * smooth(sip * 8) * (1 - smooth((sip - 0.6f) * 4));
+        if (drink > 0) for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = -0.42f + 1.5f * ((i + rnd(i, 521)) / n * 2 - 1), h = ease(sip * 1.9f); for (int k = 0; k <= 9; k++) { float f = k / 9f, q = clamp(h * 1.25f - 0.45f * (1 - f)), R = mix(0.75f * r, 0.45f, q), b = a + 0.35f * sin(q * 5 + i); dot(cos(b) * R, 0.06f, sin(b) * R, k == 0 || k == 9 ? 0 : 0.13f * u * sin(3.1416f * f) * (0.7f + 0.6f * rnd(i * 11 + k, 522))); } stroke(m, 0, 1, DEEP, SLATE, drink); strokes = 0; }
+        for (pass = 1; pass <= 2; pass++) for (int i = 0, n = m.some(16, 9); i < n; i++) { float a = TAU * (i + 0.8f * rnd(i, 531)) / n, live = frac(t * 0.03f + rnd(i, 532)), l = r * (0.10f + 0.16f * rnd(i, 533)) * sin(3.1416f * live) * here, c = cos(a), z = sin(a), R = r * (0.93f + 0.1f * rnd(i, 534)); hook(m, c * R, 0, z * R, c * 0.1f, 0.98f, z * 0.1f, -c, 0, -z, l, 0.16f * l + 0.05f, 1.6f, SLATE, 1); }
+        pass = 0;
+        for (int i = 0, n = m.some(22, 9); i < n; i++) { float a = TAU * rnd(i, 541) + t * 0.01f, R = r * (0.78f + 0.36f * rnd(i, 542)); m.sprite(SMOKE, false, cos(a) * R, 0.15f + 0.5f * rnd(i, 543), sin(a) * R, r * (0.08f + 0.09f * rnd(i, 544)), i + t * 0.02f, alpha(blend(INK, DEEP, rnd(i, 545)), 0.85f * here)); }
+        if (end > 2) dirtless(m, end - 2, r);
+    }
+    private static float LX, LZ;
+    /** A point of the sleeve: from the shoulder at the far end in a wide bow round the side, the hand turned in again. */
+    private static void sleeve(float f, int side, float out, float beat, float r) { float g = f * out, a = 0.13f + (mix(1.45f, 0.95f, beat) - 0.13f) * g, R = r * (mix(1.0f, mix(0.62f, 0.52f, beat), g * g) + 0.22f * sin(3.1416f * g)); a -= 0.55f * smooth((g - 0.75f) * 4); LX = cos(a) * R; LZ = sin(a) * R * side; }
+    /** The cloth falls flat: a low splash of ink where the sleeves met. */
+    private static void dirtless(MagicMesh m, float q, float r) { float k = sin(3.1416f * clamp(q / 8)); for (pass = 1; pass <= 2; pass++) for (int i = 0, n = m.some(14, 8); i < n; i++) { float a = TAU * (i + rnd(i, 551)) / n, c = cos(a), z = sin(a), R = r * 0.8f * (1 - 0.8f * smooth((q - 2) / 7)); hook(m, c * R, 0, z * R, c * 0.5f, 0.85f, z * 0.5f, c, -0.3f, z, r * (0.10f + 0.14f * rnd(i, 552)) * k, 0.13f * k, 1.9f, FROST, 1); } pass = 0; }
+
+    // ------------------------------------------------------------------ Black Hole Collapse
+    static final float FALL_IN = 72;
+    /** A hole hangs over the field, cold and without fire. The land under it stands up into it like the trunk of a tree. Then the hole is gone, and the land comes down again. */
+    private static void landfall(MagicMesh m, float t, float dur, float r) {
+        float q = t - FALL_IN, grown = ease(t / 16), H = 0.52f * r, R = 0.205f * r * grown * (1 + 0.02f * sin(t * 1.9f)), last = clamp((t - FALL_IN + 5) / 5), stand = smooth((t - 6) / 16) * (q > 0 ? Math.max(0, 1 - q * q / 40) : 1), e = clamp(q / (dur - FALL_IN));
+        dusk(smooth(t / 6) * (1 - smooth((q - 12) / 14)));
+        if (q < 0) R *= 1 + 0.10f * sin(last * 3.1416f) - 0.97f * last * last * last;
+        trunk(m, t, r, H - R * 0.55f, stand, q);
+        if (q < 0) {
+            m.orb(MOON, false, 0, H, 0, R, 0, INK, EVEN, 22);
+            m.facing(0, H, 0, SEE); float rx = SEE[3], rz = SEE[5], ux = SEE[6], uy = SEE[7], uz = SEE[8];
+            for (int o = 0; o < 2; o++) { for (int i = 0; i <= 44; i++) { float a = TAU * i / 44 + 0.3f, lump = clamp(0.35f + 0.75f * noise(i % 44, 561, t * 0.12f) + 0.5f * sin(a * 2 + 0.6f)), D = R * (1.03f + 0.05f * lump); m.point(rx * cos(a) * D + ux * sin(a) * D, H + uy * sin(a) * D, rz * cos(a) * D + uz * sin(a) * D, R * (o == 0 ? 0.085f : 0.022f) * lump, o == 0 ? FROST : WHITE); } m.ribbon(SOFT, false, 0, 0.5f); }
+            for (int i = 0, n = m.some(11, 6); i < n; i++) {                       // the sky bent round it: dry broken arcs of the brush
+                float a0 = TAU * rnd(i, 571) + t * 0.035f * (0.6f + rnd(i, 572)), long_ = 0.45f + 1.1f * rnd(i, 573), D = R * (1.25f + 1.05f * rnd(i, 574)) * (1 - 0.5f * last), w = R * (0.03f + 0.06f * rnd(i, 575)); for (int k = 0; k <= 7; k++) { float f = k / 7f, a = a0 + long_ * f, d = D * (1 - 0.12f * f); dot(rx * cos(a) * d + ux * sin(a) * d, H + uy * sin(a) * d, rz * cos(a) * d + uz * sin(a) * d, k == 7 ? 0 : w * (k == 0 ? 0.3f : 1 - 0.7f * f) * (0.7f + 0.6f * rnd(i * 9 + k, 576))); } stroke(m, 0, 1, i % 3 == 0 ? FROST : i % 3 == 1 ? DEEP : SLATE, INK, grown); strokes = 0;
+            }
+            for (int i = 0, n = m.some(12, 6); i < n; i++) {                       // long dark strokes come down out of the sky and over the field, and end in it
+                float u = frac(t * 0.045f + rnd(i, 581)), a = TAU * (i + rnd(i, 582)) / n, el = 0.15f + 1.0f * rnd(i, 583), far = r * (1.1f + 0.5f * rnd(i, 584)), on = smooth((t - 4) / 6); for (int k = 0; k <= 9; k++) { float f = k / 9f, v = clamp(1.35f * u - 0.35f * (1 - f)), d = mix(far, R * 0.7f, (float) Math.pow(v, 1.6f)), b = a + 1.1f * v * v; dot(cos(b) * cos(el) * d, H + sin(el) * d * (0.8f - 0.3f * v), sin(b) * cos(el) * d, k == 0 || k == 9 ? 0 : r * (0.010f + 0.020f * rnd(i, 585)) * sin(3.1416f * f)); } ink(m, 0.03f, i % 3 == 0 ? FROST : SLATE, on * smooth(u * 5) * (1 - smooth((u - 0.85f) * 6)));
+            }
+        } else if (q < 4) {                                                        // one hair of light where it was
+            float k = 1 - q / 4; m.facing(0, H, 0, SEE); m.streak(SOFT, false, SEE[3] * -r * 0.55f * k, H, SEE[5] * -r * 0.55f * k, SEE[3] * r * 1.1f * k, 0, SEE[5] * r * 1.1f * k, 0.05f * k + 0.01f, WHITE, WHITE); 
+        }
+        // the turf round it is drawn in along the ground
+        if (q < 0) for (int i = 0, n = m.some(34, 12); i < n; i++) { float u = frac(t * 0.05f + rnd(i, 591)), a = TAU * (i + rnd(i, 592)) / n + 0.5f * u, D = r * mix(1.5f, 0.5f, u * u), v = r * 0.12f * (0.4f + u); m.streak(SOFT, false, cos(a) * (D + v), 0.10f + 0.6f * rnd(i, 593) * u, sin(a) * (D + v), -cos(a) * v, 0.05f, -sin(a) * v, 0.045f, alpha(SAND, 0), alpha(i % 3 == 0 ? 0xFF55703A : SAND, 0.9f * grown * smooth(u * 4) * smooth((1 - u) * 5))); }
+        if (q > 2.5f) { float w = q - 2.5f; hop(m, w, 0, 0, 0, r * 1.15f, 1.3f, 601); if (w < 22) dirt(m, w, clamp(w / 22), r, ease(w / 9)); cracks(m, 0, 0.035f, 0, r * 0.95f * ease(w / 3), 0.24f * (1 - smooth((e - 0.6f) / 0.4f)), 11, 611); }
+    }
+    /** The land that stands up: a twisted neck of earth, thick at the foot, black where the hole drinks it, with its own blocks climbing round it. */
+    private static void trunk(MagicMesh m, float t, float r, float high, float on, float q) {
+        if (on > 0.02f) for (int o = 0; o < 2; o++) {
+            for (int i = 0; i <= 22; i++) for (int j = 0; j <= 8; j++) { float f = j / 8f, a = TAU * i / 22 + 2.2f * f + t * 0.05f * (0.3f + f), ridge = i % 22 % 3 == 0 ? 1.25f : 0.85f + 0.25f * rnd(i % 22, 621), D = r * (0.045f + 0.34f * (float) Math.pow(1 - f, 2.6f) + 0.045f * f * f) * (f > 0.9f ? 1 : ridge) + (o == 0 ? 0.05f : 0), y = high * on * (float) Math.pow(f, 1.25f) + (j == 0 ? 0.02f : 0); int col = o == 0 ? blend(0xFF6E5F50, FROST, f) : blend(i % 3 == 0 ? 0xFF46301F : 0xFF231811, INK, smooth(f * 1.35f)); m.node(cos(a) * D, y, sin(a) * D, 0.5f, 0.5f, alpha(col, o == 0 && (i % 3 != 0 || j < 2) ? 0 : 1)); }
+            m.net(SOFT, false, 9);
+        }
+        for (int i = 0, n = m.some(44, 16); i < n; i++) {                          // sods, stones and earth on their way up; when the hole is gone they fall
+            float u = frac(Math.min(t, FALL_IN) * (0.014f + 0.010f * rnd(i, 631)) + rnd(i, 632)), a = TAU * rnd(i, 633) + 5 * u + 0.05f * Math.min(t, FALL_IN), f = u, D = r * (0.10f + 0.50f * (float) Math.pow(1 - f, 2.4f)) * (0.95f + 0.3f * rnd(i, 634)), y = 0.1f + high * 0.96f * (float) Math.pow(f, 1.3f), s = (0.35f + 0.75f * rnd(i, 635) * rnd(i, 636)) * smooth(u * 9) * (1 - 0.65f * f) * smooth((t - 5 - 9 * rnd(i, 637)) / 5) * (u > 0.93f && q < 0 ? (1 - u) / 0.07f : 1);
+            if (q > 0) { float o = q * (0.02f + 0.045f * rnd(i, 638)) * r / 4; D += o; y = Math.max(0.3f * s, y + 0.10f * q - 0.035f * q * q); s *= 1 - smooth((q - 16) / 10); }
+            bit(m, i % 5 < 2 ? GRASS : i % 5 == 2 ? DIRT : i % 5 == 3 ? ROCK : CHIP, cos(a) * D, y, sin(a) * D, s, 0.12f * Math.min(t, FALL_IN + 12) * (0.4f + rnd(i, 639)) + i, i * 2 + 0.08f * Math.min(t, FALL_IN + 12));
+        }
+    }
+
+    // ------------------------------------------------------------------ Umbral Lance
+    static final float SPEED = 1.7f;
+    /** A thorn as long as a horse grows out of a crack in the air beside the shoulder and is gone; where it strikes, a black briar bursts out of the wound and nails it to the ground. */
+    private static void lance(MagicMesh m, float t, float dur, float len, float p) { p *= 1.25f;
+        float HIT_ = (len + 0.6f) / SPEED, k = Math.min(t, HIT_), x = -0.9f + SPEED * k, side = 1 - smooth(x / (0.55f * len)), y = 0.42f * side - 0.02f, z = 0.80f * side, q = t - HIT_, s = 0.052f, e = clamp(q / (dur - HIT_));
+        dusk(0.8f * smooth(t / 3) * (1 - smooth((t - 0.8f * dur) / 6)));
+        float open = smooth(t / 1.2f) * (1 - smooth((t - 4) / 5));                 // the crack it comes out of
+        if (open > 0) { for (pass = 1; pass <= 2; pass++) for (int i = 0; i < 3; i++) { for (int j = 0; j <= 8; j++) { float f = j / 4f - 1; dot(-0.35f + 0.10f * i, 0.42f + f * 0.85f * (1 - 0.25f * i), 0.80f + 0.16f * (rnd(j, 641 + i) - 0.5f) + 0.10f * (i - 1), (0.26f - 0.06f * i) * (1 - f * f) * open * (0.7f + 0.5f * rnd(j, 645 + i))); } ink(m, 0.03f, FROST, 1); } pass = 0; }
+        float rot = 0.55f * k + (q > 0 ? 0.05f * sin(q * 2.6f) * Math.max(0, 1 - q / 8) : 0), sink = e > 0.62f ? smooth((e - 0.62f) / 0.25f) : 0;
+        PaintFigure.rest(); PaintFigure.bend(0, q > 0 ? 0.03f * sin(q * 3.1f) * Math.max(0, 1 - q / 7) : 0, 0, rot); int first = m.quads();
+        if (sink < 1) LANCE.draw(m, x, y, z, s * p, 1.5708f - 0.05f * side, 0, -99, 99, 0.1f, 0xFFFFFFFF);
+        for (int i = first; i < m.quads(); i++) { float mx = m.pos[i * 12]; if (mx < -0.35f || sink > 0 && rnd(i / 6, 651) < sink) for (int c = 0; c < 4; c++) m.col[i * 4 + c] &= 0xFFFFFF; }      // it is only there where it has left the crack; at the end it goes piece by piece
+        float tail = Math.min(7.5f, x + 0.4f), gone_ = 1 - smooth(q / 4);
+        if (tail > 0.5f && gone_ > 0) for (pass = 1; pass <= 2; pass++) for (int i = 0, n = m.some(15, 8); i < n; i++) {      // torn strokes hang behind it, thick and few
+            float a = TAU * i / n + 0.8f * rnd(i, 661), R = (0.10f + 0.34f * rnd(i, 662)) * p, L = tail * (0.30f + 0.70f * rnd(i, 663)), off = 0.8f + 1.6f * rnd(i, 664); for (int j = 0; j <= 6; j++) { float f = j / 6f, X = x - off - L * f + (q > 0 ? q * 0.5f : 0), sd = 1 - smooth(X / (0.55f * len)), b = a + 1.3f * f + 0.3f * k * 0.5f, w = R * (0.6f + 0.9f * f); dot(Math.max(-0.35f, X), 0.42f * sd + sin(b) * w, 0.80f * sd + cos(b) * w, j == 6 || j == 0 ? 0 : 0.11f * p * (1 - 0.8f * f) * gone_); } ink(m, 0.022f, i % 4 == 0 ? FROST : SLATE, 1);
+        }
+        pass = 0;
+        for (int i = 0, n = m.some(16, 7); i < n; i++) { float X = 1.5f + (len - 2) * (i + rnd(i, 671)) / n, o = t - (X + 0.9f) / SPEED; if (o < 0 || o > 8) continue; float sd = i % 2 == 0 ? 1 : -1; bit(m, i % 3 == 0 ? DIRT : GRASS, X, -1.45f + 0.24f * o - 0.030f * o * o, sd * (0.15f + 0.07f * o), 0.17f + 0.18f * rnd(i, 672), o * 0.5f, i + o * 0.3f); }
+        { float X1 = Math.min(x, len), left = 1 - smooth((t - 15) / 12); if (X1 > 1 && left > 0) { for (int j = 0; j <= 14; j++) { float f = j / 14f, X = 0.8f + (X1 - 0.8f) * f, w = 0.13f * left * (0.4f + 0.9f * rnd(j, 675)) * (f > 0.97f || f < 0.03f ? 0.1f : 1); m.node(X, -1.465f, 0.05f * sin(j * 2) - w, 0.5f, 0.5f, 0xFF1A120C); m.node(X, -1.465f, 0.05f * sin(j * 2) + w, 0.5f, 0.5f, 0xFF1A120C); } m.net(SOFT, false, 2); } }
+        if (q > 0) briar(m, q, e, len, p);
+    }
+    private static void briar(MagicMesh m, float q, float e, float x, float p) {
+        float grow = ease(q / 3.5f) * (1 + 0.05f * sin(q * 1.3f)), die = smooth((e - 0.58f) / 0.34f);
+        for (pass = 1; pass <= 2; pass++) {
+            for (int i = 0; i < 10; i++) {                                         // spines out of the wound, thick and nearly straight, mostly back and up, no two the same way
+                float a = TAU * (i + 0.8f * rnd(i, 681)) / 10, b = -0.3f + 1.2f * rnd(i, 682), cx = -sin(b), cy = cos(a) * cos(b), cz = sin(a) * cos(b), l = (1.0f + 1.0f * rnd(i, 683) + (i % 3 == 0 ? 1.3f : 0)) * p * grow, drop = die * die * 1.4f; if (cy < -0.2f) l *= 0.55f; l *= 1 - die * (0.4f + 0.6f * rnd(i, 685));
+                hook(m, x + cx * 0.1f, -drop, cz * 0.1f, cx, cy, cz, cz * 0.6f, -0.5f, -cx, l, 0.24f * p * (1 - die), 0.25f + 0.25f * rnd(i, 687), i % 3 == 0 ? BONE : FROST, 1);
+            }
+            for (int i = 0; i < 7; i++) { float a = TAU * (i + 0.5f * rnd(i, 691)) / 7, c = cos(a), z = sin(a), D = (1.0f + 0.5f * rnd(i, 693)) * p, g = ease((q - 1 - 0.4f * i) / 3) * (1 - die); hook(m, x + c * D, -1.5f, z * D, c * 0.10f, 1, z * 0.10f, -c, 0.1f, -z, (1.2f + 1.5f * rnd(i, 692)) * p * g, 0.27f * p * g, 0.9f, SLATE, 1); }      // and seven more out of the ground, bent over it
+        }
+        pass = 0;
+        pool(m, q, x, -1.463f, 0, 1.5f * p * ease(q / 4) * (1 - smooth((e - 0.75f) / 0.25f)), 1, 1, 695);
+        for (int i = 0, n = m.some(15, 7); i < n; i++) { float a = TAU * rnd(i, 696), v = (0.4f + 2.6f * rnd(i, 697)) * ease(q / 7) * p, Y = 0.2f + 0.26f * q * rnd(i, 698) - 0.026f * q * q; if (Y < -1.4f) continue; dot(x + cos(a) * v, Y, sin(a) * v, 0); dot(x + cos(a) * (v - 0.10f), Y + 0.04f, sin(a) * (v - 0.10f), 0.055f); dot(x + cos(a) * (v - 0.34f), Y + 0.02f * q * 0.5f, sin(a) * (v - 0.34f), 0); ink(m, 0.018f, SLATE, 1); }
+        if (die > 0) for (int i = 0, n = m.some(16, 8); i < n; i++) { float a = TAU * rnd(i, 701), D = (0.2f + 1.9f * rnd(i, 702)) * p, w = q - 0.6f * 1, Y = 1.2f * rnd(i, 703) - 3.2f * die * die; if (Y < -1.4f) Y = -1.4f; float v = 0.16f * (1 - smooth((die - 0.7f) / 0.3f)); dot(x + cos(a) * D - v, Y, sin(a) * D, 0); dot(x + cos(a) * D, Y + v * 0.7f, sin(a) * D, 0.07f * v / 0.16f); dot(x + cos(a) * D + v, Y + 0.1f * v, sin(a) * D, 0); ink(m, 0.014f, i % 4 == 0 ? BONE : SLATE, 1); }
+    }
+
+    // ------------------------------------------------------------------ Gloom Cloak
+    /** Something hooded stands up behind the caster, lays its own mantle round him and goes into it. The mantle lives: torn hem, black smoke, two starved hands that keep hold of the shoulders. The body looks along +x, its feet at 0. */
+    private static void cloak(MagicMesh m, float t, float dur) {
+        float end = t - (dur - 13), off = clamp(end / 13), up = ease((t - 1) / 8), go = smooth((t - 14) / 7), wear = smooth((t - 7) / 9) * (1 - smooth(off * 1.6f)); boolean own = Math.abs(m.eye(0)) < 0.6f && Math.abs(m.eye(2)) < 0.6f && m.eye(1) < 2.4f && m.eye(1) > 1;
+        dusk(0.45f * smooth(t / 5) * (1 - smooth(off)));
+        pool(m, t, -0.15f, 0.025f, 0, 1.35f * smooth(t / 6) * (1 - 0.35f * go) * (1 - off), 1, 1, 711);
+        if (go < 1 && !own) { float s = 0.053f; PaintFigure.rest(); PaintFigure.bend(0, 0.12f + 0.55f * go, 0, 0.05f * sin(t * 0.3f)); PaintFigure.bend(2, 0.30f + 0.5f * go, 0, 0.12f); SHADE.draw(m, -0.95f + 0.45f * go, mix(-2.8f, 0, up) - 1.3f * go * go, 0, s * (1 - 0.35f * go), 1.5708f, 0, -99, 99, 0.1f, 0xFFFFFFFF); }
+        if (wear > 0.02f) {
+            float blow = 0.5f + 0.5f * sin(t * 0.11f);
+            for (pass = 1; pass <= 2; pass++) {
+                for (int i = 0; i <= 26; i++) { float f = i / 13f - 1, a = 3.1416f - f * 1.95f, tongue = i % 2 == 0 ? 0.10f + 0.28f * rnd(i, 721) : 0, full = 1.50f + (i % 2 == 0 ? 0 : 0.32f + 0.25f * rnd(i, 722)) , c = cos(a), z = sin(a);
+                    for (int j = 0; j <= 5; j++) { float w = j / 5f, y0 = 1.53f - 0.10f * Math.abs(f), y = y0 - (full - 0.12f - (Math.abs(f) > 0.8f ? 0.5f : 0)) * w * wear, flare = 0.02f + 0.62f * w * w + 0.10f * w, wavy = 0.10f * w * sin(t * 0.33f + f * 6 + w * 3), D = 1 + flare * 0.5f, g = pass == 1 ? 0.028f : 0; y = Math.max(0.03f, y + (w > 0.8f ? tongue : 0));
+                        float X = c * (0.24f * D + 0.5f * flare + wavy) - (0.30f + 0.35f * blow) * w * w, Z = z * (0.50f + 0.45f * flare + wavy * 0.6f); m.node(X + c * g, y + (j == 0 ? g : j == 5 ? -g : 0), Z + z * g * 1.5f, 0.5f, 0.5f, pass == 1 ? (j == 0 || i == 0 || i == 26 || j == 5 ? FROST : SLATE) : i % 4 == 1 && j > 0 && j < 5 ? 0xFF1C2630 : i % 2 == 0 ? DEEP : INK); } }
+                m.net(SOFT, false, 6);
+                if (!own) { for (int i = 0; i <= 12; i++) { float f = i / 6f - 1, a = 3.1416f - f * 2.05f, c = cos(a), z = sin(a), g = pass == 1 ? 0.016f : 0; for (int j = 0; j <= 4; j++) { float w = j / 4f, el = w * 1.5708f, D = (0.42f + g) * (float) Math.pow(Math.max(0, cos(el * 0.98f)), 0.40f), y = 1.44f + 0.26f * w + (0.40f + g) * sin(el) ; m.node(c * D - 0.05f * w + (Math.abs(f) > 0.9f ? 0.09f * w : 0), mix(1.40f, y, wear), z * D * 0.98f, 0.5f, 0.5f, pass == 1 ? (i == 0 || i == 12 || j == 0 ? FROST : 0xFF1C2630) : i % 3 == 0 && j < 4 ? 0xFF1C2630 : i % 3 == 1 ? DEEP : INK); } } m.net(SOFT, false, 5); }
+                for (int i = 0, n = own ? 0 : m.some(13, 7); i < n; i++) {          // what stands off it: like smoke with claws, always backwards
+                    float live = frac(t * 0.035f + rnd(i, 731)), f = (i + 0.5f) / n * 2 - 1, a = 3.1416f - f * 1.5f, h = 0.25f + 1.2f * rnd(i, 732), l = (0.25f + 0.55f * rnd(i, 733)) * sin(3.1416f * live) * wear, w = 1.5f - h; hook(m, cos(a) * (0.30f + 0.3f * w * w) - 0.3f * w * w, h, sin(a) * (0.52f + 0.28f * w), cos(a) * 0.8f - 0.4f, 0.15f, sin(a) * 0.7f, -0.4f, 0.95f, 0, l, 0.10f * wear, 1.5f, SLATE, 1); }
+            }
+            pass = 0;
+            if (!own) for (int side = -1; side <= 1; side += 2) {                  // the hands on the shoulders
+                float s = 0.0195f, grip = 0.55f + 0.10f * sin(t * 0.21f + side); PaintFigure.rest(); PaintFigure.bend(0, 0.15f, 0, side * 0.12f); PaintFigure.bend(1, 0.55f, 0, 0); PaintFigure.bend(2, 0.75f, 0, 0); for (int k = 0; k < 3; k++) { PaintFigure.bend(3 + k * 2, grip * 0.7f, 0, (1 - k) * 0.2f); PaintFigure.bend(4 + k * 2, grip, 0, 0); } PaintFigure.bend(9, 0.4f, 0, 0.1f); PaintFigure.bend(10, 0.3f, 0, 0.3f);
+                THIN.draw(m, -0.52f, 1.56f - 46 * s * wear, side * 0.40f, s, 1.5708f, 0, 0.35f, 99, 0.25f, 0xFFFFFFFF); }
+        }
+        for (int i = 0, n = m.some(16, 7); i < n; i++) { float u = frac(t * 0.04f + rnd(i, 741)), a = 1.6f + 3.1f * rnd(i, 742), R = 0.55f + 0.6f * u; if (own && cos(a) > -0.3f) continue; m.sprite(SMOKE, false, cos(a) * R - 0.5f * u, 0.12f + 0.55f * u * rnd(i, 743), sin(a) * R, 0.20f + 0.25f * u, i + t * 0.03f, alpha(blend(INK, DEEP, rnd(i, 744)), 0.85f * wear * smooth(u * 4) * (1 - smooth((u - 0.6f) / 0.4f)))); }
+        if (t < 16) for (pass = 1; pass <= 2; pass++) for (int i = 0; i < 9; i++) { float a = TAU * (i + 0.5f * rnd(i, 751)) / 9, l = (0.5f + 0.7f * rnd(i, 752)) * smooth((t - 1 - 0.5f * i) / 5) * (1 - smooth((t - 11) / 4)), c = cos(a), z = sin(a); hook(m, c * 1.0f - 0.15f, 0, z, -c * 0.4f, 0.9f, -z * 0.4f, -z * 0.8f, 0.4f, c * 0.8f, l, 0.12f, 1.1f, SLATE, 1); }
+        pass = 0;
+        if (off > 0) for (int i = 0, n = m.some(40, 16); i < n; i++) {              // it tears itself off: rags that beat like wings and go up and back
+            float u = clamp(off * 1.3f - 0.3f * rnd(i, 761)), a = 3.1416f + (rnd(i, 762) - 0.5f) * 3.6f, h = 0.2f + 1.4f * rnd(i, 763), s = (0.08f + 0.13f * rnd(i, 764)) * smooth(u * 6) * (1 - smooth((u - 0.6f) / 0.4f)), X = cos(a) * 0.4f - 2.6f * u * u * (0.5f + rnd(i, 765)) , Y = h + 1.8f * u * rnd(i, 766), Z = sin(a) * (0.55f + 1.6f * u), flap = 0.9f * sin(t * 1.3f + i * 2); if (s < 0.02f) continue;
+            for (int w = -1; w <= 1; w++) { float o = Math.abs(w); m.node(X - s * 0.6f * o - s, Y + s * flap * o, Z + w * s * 1.5f, 0.5f, 0.5f, INK); m.node(X + s * (1 - 0.9f * o), Y + s * flap * o * 1.1f, Z + w * s * 1.5f, 0.5f, 0.5f, i % 3 == 0 ? SLATE : DEEP); } m.net(SOFT, false, 2); }
+        if (own && wear > 0.02f) for (int side = -1; side <= 1; side += 2) for (int i = 0; i < 3; i++) hook(m, 1.0f, 1.24f - 0.03f * i, side * (0.42f + 0.13f * i), 0.1f, 0.95f, side * 0.1f, 0.2f, 0.2f, side, (0.14f + 0.08f * rnd(i, 771) + 0.03f * sin(t * 0.3f + i)) * wear, 0.05f, 1.3f, SLATE, 1);      // in your own eyes only the edge of the collar
+    }
+
+    // ------------------------------------------------------------------ Void Snare
+    /** Two jaws of black flesh and bone lie open in a puddle of dark under the target and clap shut; ink winds up round the one inside, and the jaws chew now and then. */
+    private static void snare(MagicMesh m, float t, float dur, float r) {
+        float end = t - (dur - 10), open = smooth(t / 2.5f), sink = smooth((end - 2) / 8), snap = clamp((t - 2.6f) / 2.2f), s = 0.080f * r / 1.5f, bite = frac((t - 5) / 16), chew = t > 12 && end < -4 ? (float) Math.pow(sin(3.1416f * clamp((bite - 0.72f) / 0.28f)), 2) * (bite > 0.72f ? 1 : 0) : 0, hit = t < 12 ? t - 4.8f : (bite * 16) < 6 && end < 0 ? bite * 16 : -1;
+        dusk(0.75f * smooth(t / 4) * (1 - smooth(end / 9)));
+        pool(m, t, 0, 0.028f, 0, 1.45f * r * open * (1 - smooth((end - 4) / 6)), 1, 1, 781);
+        float A = -1.05f + 1.33f * snap * snap - 0.10f * sin(clamp((t - 4.8f) / 4) * 9) * (1 - clamp((t - 4.8f) / 4)) * (t > 4.8f ? 1 : 0) - 0.30f * chew - 1.25f * smooth(end / 4);
+        PaintFigure.rest(); PaintFigure.bend(1, 0, 0, -A); PaintFigure.bend(2, 0, 0, A - 0.06f * snap); 
+        int first = m.quads(); TRAP.draw(m, 0, mix(-1.6f, -0.05f, open) - 2.3f * sink, 0, s, 1.15f, 0, -99, 99, 0.1f, 0xFFFFFFFF); under2(m, first);
+        float hold = ease((t - 4) / 6) * (1 - smooth(end / 5));
+        for (pass = 1; pass <= 2; pass++) for (int i = 0; i < 5; i++) {              // ropes of ink wind up the one that is held
+            float a0 = TAU * i / 5 + 0.6f, h = (0.7f + 0.95f * rnd(i, 791)) * r / 1.5f * hold; for (int k = 0; k <= 12; k++) { float f = k / 12f, a = a0 + (2.4f + 1.6f * rnd(i, 792)) * f, D = mix(0.95f, 0.36f - 0.04f * chew, smooth(f * 1.7f)) * r / 1.5f; dot(cos(a) * D, 0.03f + h * f, sin(a) * D, k == 12 ? 0 : (0.105f - 0.06f * f) * hold * (0.8f + 0.5f * rnd(i * 13 + k, 793))); } ink(m, 0.022f, i % 2 == 0 ? FROST : SLATE, hold > 0.03f ? 1 : 0); }
+        for (pass = 1; pass <= 2; pass++) for (int i = 0, n = m.some(15, 8); i < n; i++) { float a = TAU * (i + 0.7f * rnd(i, 801)) / n, live = frac(t * 0.04f + rnd(i, 802)), c = cos(a), z = sin(a), R = 1.35f * r, l = r * (0.18f + 0.34f * rnd(i, 803)) * (0.25f + 0.75f * sin(3.1416f * live)) * open * (1 - smooth(end / 6)); hook(m, c * R, 0, z * R, c * 0.25f, 0.95f, z * 0.25f, -c * 0.8f - z * 0.5f, 0, -z * 0.8f + c * 0.5f, l, 0.10f + 0.10f * l, 1.8f, SLATE, 1); }
+        pass = 0;
+        if (hit >= 0 && hit < 8) for (int i = 0, n = m.some(16, 8); i < n; i++) { float a = TAU * (i + rnd(i, 811)) / n, v = r * (0.35f + 0.10f * hit * (0.5f + rnd(i, 812))), Y = 0.5f * r + 0.30f * hit * (0.3f + rnd(i, 813)) - 0.045f * hit * hit; if (Y < 0.05f) continue; if (i % 3 == 0 && t < 13) bit(m, i % 2 == 0 ? GRASS : DIRT, cos(a) * v * 1.5f, Y - 0.3f, sin(a) * v * 1.5f, 0.18f + 0.14f * rnd(i, 814), hit * 0.5f, i); else { float w = 0.20f * r; dot(cos(a) * v, Y, sin(a) * v, 0); dot(cos(a) * (v + w * 0.4f), Y + 0.03f, sin(a) * (v + w * 0.4f), 0.06f); dot(cos(a) * (v + w), Y - 0.03f * hit, sin(a) * (v + w), 0); ink(m, 0.018f, i % 4 == 0 ? BONE : SLATE, 1 - hit / 8); } }
+        for (int i = 0, n = m.some(12, 6); i < n; i++) { float a = TAU * rnd(i, 821) + t * 0.02f, R = r * (0.75f + 0.65f * rnd(i, 822)); m.sprite(SMOKE, false, cos(a) * R, 0.10f + 0.25f * rnd(i, 823), sin(a) * R, r * (0.16f + 0.14f * rnd(i, 824)), i + t * 0.03f, alpha(blend(INK, DEEP, rnd(i, 825)), 0.8f * open * (1 - smooth(end / 7)))); }
+    }
+    /** What lies under the ground is not drawn. */
+    private static void under2(MagicMesh m, int first) { for (int i = first; i < m.quads(); i++) { boolean over = false; for (int k = 0; k < 4; k++) over |= m.pos[i * 12 + k * 3 + 1] > 0; if (!over) for (int k = 0; k < 4; k++) m.col[i * 4 + k] &= 0xFFFFFF; } }
+
+    // ------------------------------------------------------------------ Midnight Wave
+    /** A low breaker of night runs out from the feet, and what runs in it are hounds; arms reach out of its back. At the end it breaks, they dive, and the black drains into the grass. */
+    private static void wave(MagicMesh m, float t, float dur, float len, float p) {
+        float T = len / 1.55f + 1, k = clamp(t / T), X = -0.6f + (len + 0.6f) * (0.35f * k + 0.65f * smooth(k)), q = t - T, e = clamp(q / (dur - T)), high = 0.95f * p * smooth(t / 2.5f) * (1 - smooth(q / 5)), W = 1.75f * p, G = -1.47f, back = Math.min(X + 0.4f, 8.5f);
+        dusk(0.85f * smooth(t / 3) * (1 - smooth((e - 0.6f) / 0.4f)));
+        // the wet black it leaves, and at the end the lake that drains
+        float dry = smooth((e - 0.34f) / 0.66f);
+        for (int o = 0; o < 2; o++) { for (int i = 0; i <= 26; i++) { float f = i / 26f, x = mix(0.2f, X + (q > 0 ? 1.7f * ease(q / 5) : -0.2f), f), late = smooth(dry * 2.2f - 1.2f * f), w = W * (0.62f + 0.55f * rnd(i, 831)) * (f < 0.06f ? 0.35f : 1) * (i == 26 ? 0.05f : 1) * (1 + (q > 0 ? 0.45f * f * ease(q / 6) : 0)) * (1 - late) + (o == 0 && late < 1 ? 0.05f : 0), v = W * (0.62f + 0.55f * rnd(i, 832)) * (f < 0.06f ? 0.35f : 1) * (i == 26 ? 0.05f : 1) * (1 + (q > 0 ? 0.45f * f * ease(q / 6) : 0)) * (1 - late) + (o == 0 && late < 1 ? 0.05f : 0); m.node(x, G + 0.006f * o, -w, 0.5f, 0.5f, o == 0 ? SLATE : INK); m.node(x, G + 0.006f * o, v, 0.5f, 0.5f, o == 0 ? SLATE : INK); } m.net(SOFT, false, 2); }
+        if (high > 0.03f) {
+            for (int o = 0; o < 2; o++) {                                          // the breaker: steep in front, long and ragged behind
+                for (int i = 0; i <= 14; i++) { float f = i / 14f, x = X + 0.35f * f * 0 - back * (1 - f) * (1 - f * 0.15f), h = high * (f < 0.86f ? 0.18f + 0.82f * smooth(f / 0.86f) * (0.72f + 0.45f * noise(i, 841, t * 0.5f)) : f < 0.96f ? 0.9f : 0.05f); if (i == 14) x += 0.10f;
+                    for (int j = 0; j <= 8; j++) { float z = j / 4f - 1, body = (float) Math.sqrt(Math.max(0, 1 - z * z * z * z)), lump = 0.75f + 0.45f * noise(j + i / 3 * 11, 843, t * 0.45f); m.node(x - 0.9f * z * z * f, G + h * body * (Math.abs(z) > 0.99f ? 0 : lump) + (o == 0 ? 0.05f : 0), z * W * (0.70f + 0.40f * rnd(i * 2 + (z > 0 ? 1 : 0), 844)) + (o == 0 ? 0.05f * z : 0), 0.5f, 0.5f, o == 0 ? (f > 0.75f ? FROST : SLATE) : (j + i) % 3 == 0 && f < 0.9f ? 0xFF1C2630 : (j * 3 + i) % 4 == 0 ? DEEP : INK); } }
+                m.net(SOFT, false, 9);
+            }
+            for (pass = 1; pass <= 2; pass++) for (int i = 0, n = m.some(17, 9); i < n; i++) { float z = (i + 0.5f * rnd(i, 851)) / n * 2 - 1, f = rnd(i, 852) * rnd(i, 853), l = high * (0.45f + 0.75f * rnd(i, 854)) * (0.7f + 0.3f * sin(t * 1.1f + i * 2)); hook(m, X - 0.45f - 0.9f * z * z - 4.0f * f, G + high * 0.45f * (1 - 0.5f * f), z * W * 0.85f, 0.35f, 0.9f, z * 0.3f, 1, -0.25f, z * 0.3f, l * (1 - 0.5f * f), 0.11f + 0.14f * l, 1.7f + 0.5f * rnd(i, 855), f < 0.2f ? FROST : SLATE, 1); }
+            pass = 0;
+        }
+        for (int i = 0; i < 3; i++) {                                              // the pack
+            float s = (i == 0 ? 0.074f : 0.062f) * p, round = i == 0 ? 0 : smooth((q + 2) / 5), away = i == 1 ? -1 : 1, z = (i == 0 ? 0.12f : away * (1.35f + 1.0f * sin(3.1416f * round) + 0.5f * round)) * p, x = X + (i == 0 ? 1.7f : i == 1 ? 0.85f : 0.35f) + (i == 0 ? 0 : 1.6f * round), run = t * 1.05f + i * 2.1f, jump = 0.20f * Math.max(0, sin(run)), leap = clamp((q - (i == 0 ? -1.5f : 3)) / 9), tip = 0.10f * sin(run + 1), y = G + jump - 0.10f; if (t < 1.2f + 0.8f * i || leap >= 1) continue;
+            if (leap > 0) { if (i == 0) x += 1.6f * leap; else z -= away * 2.4f * leap * p; y = G + 1.35f * sin(3.1416f * clamp(leap * 1.15f)) * (1 - 0.2f * i) - 2.4f * leap * leap * leap; tip = -0.5f + 1.75f * leap; }
+            float g = sin(run); PaintFigure.rest(); PaintFigure.bend(0, tip, 0, 0.05f * sin(run)); PaintFigure.bend(1, -0.15f - 0.12f * g - tip * 0.5f, 0.12f * sin(t * 0.7f + i), 0); PaintFigure.bend(2, 0.30f + 0.25f * Math.max(0, sin(run * 0.5f + 1)) + (leap > 0 ? 0.35f : 0), 0, 0); PaintFigure.bend(3, -0.85f * g - 0.1f, 0, 0); PaintFigure.bend(4, -0.85f * sin(run + 0.7f) - 0.1f, 0, 0); PaintFigure.bend(5, 0.80f * g, 0, 0); PaintFigure.bend(6, 0.80f * sin(run + 0.7f), 0, 0); PaintFigure.bend(7, 0.4f - 0.3f * g, 0.2f * sin(run), 0);
+            HOUND.draw(m, x, y, z, s, 1.5708f + (i == 0 ? 0 : away * 1.75f * round), 0, G - y + 0.02f, 99, 0.04f, 0xFFFFFFFF);
+            for (int j = 0; j < 3; j++) { float a = 0.35f * (j - 1); for (int c = 0; c <= 5; c++) { float f = c / 5f; dot(x - (0.1f + 1.7f * f * (0.7f + 0.4f * rnd(j + i * 3, 861))) * (1 - round), y + (0.85f + 0.25f * a) * s * 18 + 0.16f * f * sin(t * 0.9f + j + f * 4), z + a * 0.35f + 0.10f * f * sin(t + j) + away * 1.7f * f * round, c == 5 ? 0 : 0.10f * p * (1 - f) + 0.02f); } ink(m, 0.02f, SLATE, 1 - smooth(leap * 2 - 1)); }
+        }
+        for (int i = 0; i < 2; i++) {                                              // two arms out of its back, clutching forward
+            float s = (i == 0 ? 0.036f : 0.030f) * p, x = X - (i == 0 ? 2.4f : 3.7f), z = (i == 0 ? 0.85f : -0.75f) * p, up = smooth((t - 2.5f - i) / 3) * (1 - smooth((q - 3 - 4 * i) / 6)), g = sin(t * 0.5f + i * 2), grip = 0.45f + 0.35f * g; if (up <= 0.02f) continue;
+            PaintFigure.rest(); PaintFigure.bend(0, 0.25f + 0.15f * g, 0, (i == 0 ? -0.1f : 0.1f)); PaintFigure.bend(1, 0.55f + 0.25f * g, 0, 0); PaintFigure.bend(2, 0.35f + 0.2f * g, 0, 0); for (int f = 0; f < 3; f++) { PaintFigure.bend(3 + f * 2, grip * 0.8f, 0, (1 - f) * 0.2f); PaintFigure.bend(4 + f * 2, grip, 0, 0); } PaintFigure.bend(9, 0.2f, 0, -0.2f); PaintFigure.bend(10, 0.2f, 0, 0.2f);
+            float y = G - 0.2f - 60 * s * (1 - up); THIN.draw(m, x, y, z, s, 1.5708f, 0, G - y + 0.02f, 99, 0.05f, 0xFFFFFFFF);
+        }
+        for (int i = 0, n = m.some(16, 7); i < n && q < 5; i++) { float z = (rnd(i, 871) * 2 - 1) * W, u = frac(t * 0.17f + rnd(i, 872)), sd = z > 0 ? 1 : -1; bit(m, i % 3 == 0 ? DIRT : i % 3 == 1 ? GRASS : ROCK, X + 0.3f - 3.0f * u, G + 0.1f + 2.0f * u * (1 - u) * 1.6f, sd * (W * 0.9f + 1.1f * u), (0.14f + 0.20f * rnd(i, 873)) * smooth(t / 2) * (1 - u * 0.4f), t * 0.4f + i, i); }
+        if (q > 0 && q < 12) { float g = sin(3.1416f * clamp(q / 11)), o = ease(q / 8); for (pass = 1; pass <= 2; pass++) for (int i = 0, n = m.some(13, 7); i < n; i++) { float a = (i + rnd(i, 881)) / n * 3.6f - 1.8f, c = cos(a), z = sin(a); hook(m, X + 0.3f + c * 1.3f * o, G, z * (1.0f + 1.2f * o), c * 0.55f, 0.8f, z * 0.55f, c, -0.4f, z, (0.7f + 1.3f * rnd(i, 882)) * p * g, 0.22f * g, 1.9f, FROST, 1); } pass = 0; }
+        for (int i = 0, n = m.some(16, 7); i < n && q < 9; i++) { float z = rnd(i, 891) * 2 - 1, f = rnd(i, 892); m.sprite(SMOKE, false, X - 0.2f - back * 0.7f * f, G + 0.25f + 0.35f * rnd(i, 893), z * W * 1.1f, (0.30f + 0.35f * rnd(i, 894)) * p, i + t * 0.1f, alpha(blend(INK, DEEP, rnd(i, 895)), 0.85f * smooth(t / 3) * (1 - smooth(q / 9)))); }
+    }
+
+    // ------------------------------------------------------------------ Devouring Shade
+    static final float BITE = 7;
+    /** The shadow at the feet has a head: it comes up beside the caster on a neck of ink, throws itself forward, bites, worries what it has, swallows, and melts back into the puddle it is. */
+    private static void devour(MagicMesh m, float t, float dur, float len, float p) {
+        float rise = ease(t / 3.2f), go = clamp((t - 3) / (BITE - 3)), g = go * go * (3 - 2 * go) * (0.4f + 0.6f * go), q = t - BITE, melt = smooth((t - 0.58f * dur) / (0.34f * dur)), s = 0.070f * p * len / 6, G = -1.47f;
+        dusk(0.9f * smooth(t / 3) * (1 - smooth((t - 0.78f * dur) / 7)));
+        float shake = q > 0 && q < 11 ? sin(q * 1.35f) * (1 - q / 11) : 0, way = mix(1.25f, 0.30f, g) - 0.10f * shake, far = mix(2.6f, 0.80f * len, g), yaw = 1.5708f - way + mix(0.5f, 1.75f, g) + 0.15f * shake;
+        float x = cos(way) * far, z = sin(way) * far, y = mix(mix(G - 2.6f, G + 0.9f, rise), G + 0.05f, g) + 0.9f * sin(3.1416f * g) * (1 - 0.4f * g) - 3.6f * melt * melt + 0.12f * Math.abs(shake) + (q > 11 ? 0.55f * smooth((q - 11) / 3) * (1 - melt) : 0), fx = sin(yaw), fz = cos(yaw);
+        float jaw = t < 3 ? 0.25f + 0.5f * rise : q < 0 ? mix(0.75f, 1.15f, clamp((t - 3) / 3)) * (go > 0.85f ? 1 - (go - 0.85f) / 0.15f * 0.85f : 1) : 0.15f + 0.10f * Math.abs(shake) + (q > 11 && q < 15 ? 0.25f * sin((q - 11) * 1.57f) : 0) + 0.7f * melt, nod = mix(-0.30f, 0.08f, g) + (q > 11 ? -0.45f * smooth((q - 11) / 3) * (1 - smooth((q - 15) / 4)) : 0) + 0.4f * melt;
+        pool(m, t, 0.3f, G, 0.9f, (1.15f + 0.4f * rise) * p * (1 - smooth((t - 0.75f * dur) / (0.22f * dur))) * smooth(t / 1.5f), 1.15f, 1, 901);
+        if (q > 0) pool(m, t, 0.80f * len, G, 0.6f, 1.7f * p * ease(q / 5) * (1 - smooth((t - 0.80f * dur) / (0.2f * dur))), 1.2f, 1, 903);
+        // the neck: from the puddle at the feet in a high bow to the skull
+        float bx = 0.4f, bz = 1.7f, hx = x - fx * 0.75f * p, hy = y + 0.45f * p, hz = z - fz * 0.75f * p, ox = 0.7f, oz = 3.9f;
+        if (t > 0.6f && t < 0.97f * dur) for (int o = 0; o < 2; o++) {
+            for (int i = 0; i <= 12; i++) { float f = i / 12f, n = 1 - f, cx = mix(ox, hx, 0.4f), cy = Math.max(hy, G + 1) + 0.7f * (1 - melt), px = n * n * bx + 2 * n * f * cx + f * f * hx, py = n * n * (G - 0.1f) + 2 * n * f * cy + f * f * hy, pz = n * n * bz + 2 * n * f * mix(oz, hz, 0.3f) + f * f * hz + 0.12f * sin(t * 0.6f + f * 6) * f * n * 4, w = (0.50f - 0.14f * sin(3.1416f * f) + 0.16f * f) * p * (1 - 0.5f * melt) * rise * (1 - smooth((t - 0.86f * dur) / (0.14f * dur)));
+                for (int j = 0; j <= 8; j++) { float a = TAU * j / 8, lump = j % 8 % 2 == 0 ? 1 : 0.78f + 0.3f * rnd(i * 9 + j % 8, 911), v = w * lump + (o == 0 ? Math.min(0.045f, 0.15f * w) : 0); m.node(px + sin(a) * v * 0.35f, Math.max(G, py + cos(a) * v), pz + sin(a) * v, 0.5f, 0.5f, o == 0 ? (j < 3 || j > 6 ? FROST : SLATE) : (i + j) % 3 == 0 ? 0xFF1C2630 : (i * 2 + j) % 3 == 0 ? DEEP : INK); } }
+            m.net(SOFT, false, 9);
+        }
+        for (pass = 1; pass <= 2; pass++) for (int i = 0, k = m.some(15, 8); i < k; i++) { float f = (i + 0.5f * rnd(i, 921)) / k, n = 1 - f, cy = Math.max(hy, G + 1) + 0.7f * (1 - melt), px = n * n * bx + 2 * n * f * mix(ox, hx, 0.4f) + f * f * hx, py = n * n * (G - 0.1f) + 2 * n * f * cy + f * f * hy, pz = n * n * bz + 2 * n * f * mix(oz, hz, 0.3f) + f * f * hz, side = rnd(i, 922) - 0.5f; hook(m, px, py + 0.28f * p * (1 - melt), pz + side * 0.4f, -fx * 0.6f + side * 0.5f, 0.8f, -fz * 0.6f, -fx, 0.2f, -fz, (0.35f + 0.55f * rnd(i, 923)) * p * rise * (1 - melt) * (0.85f + 0.15f * sin(t * 0.8f + i)), 0.17f * p, 1.1f, i % 3 == 0 ? FROST : SLATE, 1); }
+        pass = 0;
+        PaintFigure.rest(); PaintFigure.bend(0, nod, 0.25f * shake, 0.25f * shake); PaintFigure.bend(1, -0.30f * jaw, 0, 0); PaintFigure.bend(2, 0.75f * jaw, 0, 0);
+        MAW.draw(m, x, y, z, s * rise, yaw, 0, G - y + 0.02f, 99, 0.05f, 0xFFFFFFFF);
+        if (go > 0.1f && q < 4) for (int i = 0, n = m.some(14, 7); i < n; i++) { float a = TAU * i / n + rnd(i, 931), R = p * (0.7f + 0.7f * rnd(i, 932)), l = (0.8f + 2.0f * rnd(i, 933)) * smooth(go * 3) * (1 - smooth(q / 4)), b = 1.0f - 1.4f * rnd(i, 934), X = x + fx * b + fz * cos(a) * R, Z = z + fz * b - fx * cos(a) * R, Y = y + 0.8f * p + sin(a) * R; if (Y < G + 0.1f) continue; dot(X, Y, Z, 0); dot(X - fx * l * 0.3f, Y, Z - fz * l * 0.3f, 0.06f); dot(X - fx * l, Y + 0.05f, Z - fz * l, 0); ink(m, 0.016f, i % 3 == 0 ? FROST : SLATE, 1); }      // the air it takes with it
+        if (q > -0.5f && q < 9) { float w = q + 0.5f, X = x + fx * 1.3f * p, Y = y + 0.8f * p, Z0 = z + fz * 1.3f * p; for (int i = 0, n = m.some(18, 8); i < n; i++) { float a = TAU * rnd(i, 941), v = 0.35f + 0.26f * w * (0.4f + rnd(i, 942)), h = Y + (sin(a) * 0.3f + 0.26f * rnd(i, 943)) * w - 0.032f * w * w; if (h < G + 0.05f) continue; dot(X + 0.4f * v, h, Z0 + cos(a) * v, 0); dot(X + 0.3f * v, h + 0.06f, Z0 + cos(a) * (v - 0.12f), 0.075f); dot(X, h + 0.03f * w, Z0 + cos(a) * (v - 0.5f), 0); ink(m, 0.02f, i % 4 == 0 ? BONE : SLATE, 1 - w / 9.5f); } hop(m, w - 0.5f, X, G, Z0, 2.4f * p, 0.55f, 951); }
+        for (int i = 0, n = m.some(12, 6); i < n; i++) { float f = rnd(i, 961); m.sprite(SMOKE, false, mix(bx, hx, f), G + 0.2f + 0.4f * rnd(i, 962), mix(bz, hz, f) + 1.2f * f * (1 - f) + (rnd(i, 963) - 0.5f) * 1.4f, (0.35f + 0.35f * rnd(i, 964)) * p, i + t * 0.05f, alpha(blend(INK, DEEP, rnd(i, 965)), 0.85f * rise * (1 - melt))); }
+        if (melt > 0 && melt < 1) for (int i = 0, n = m.some(14, 7); i < n; i++) { float u = frac(t * 0.12f + rnd(i, 971)), b = (rnd(i, 972) * 2.6f - 1) * p, X = x + fx * b + fz * (rnd(i, 973) - 0.5f) * 1.6f * p, Z = z + fz * b, Y = y + (0.2f + rnd(i, 974)) * p, l = 0.7f * p * u * (1 - 0.6f * u), Y1 = Math.max(G, Y - 1.4f * u); dot(X, Y, Z, 0.10f * (1 - u)); dot(X, mix(Y, Y1, 0.6f), Z, 0.05f); dot(X, Y1, Z, 0.09f); dot(X, Y1 - 0.1f, Z, 0); if (Y > G + 0.2f) ink(m, 0.016f, SLATE, 1); else strokes = 0; }
+    }
+
+    // ------------------------------------------------------------------ Ultimate Dark
+    static final float BREAKS = 40;
+    /** Night is pulled up round the field like a wall, and something that has always stood behind it climbs in: antlers, a mask of bone, arms like towers. Both hands come down, claw the land back towards it, and it bows and drags the night down with it. */
+    private static void night(MagicMesh m, float t, float dur, float r) {
+        float q = t - BREAKS, end = clamp((t - 0.68f * dur) / (0.30f * dur)), up = ease((t - 12) / 22), dark = smooth(t / 12) * (1 - smooth((end - 0.45f) / 0.5f)), S = 0.142f * r / 18, tx = 0.80f * r, G = 0.02f;
+        dusk(dark);
+        // the night itself: the ball of the Sealing Barrier in black, shut upwards out of the ground; at the end it is pulled down again
+        Dome.glass(m, 0.10f * r, r * 1.12f, smooth((t - 1) / 24) * (1 - smooth(end * 1.35f)), q > 0 ? 0.6f * Math.max(0, 1 - q / 8) : 0, 1, 0xFF3A2A5C, 0xC40A0714, 0xFFCBC6DC);
+        // the ground goes black from the wall inwards, the caster keeps an island
+        float in = mix(1.18f, 0.24f, ease((t - 4) / 26)) * r, go = smooth((end - 0.30f) / 0.62f);
+        if (go < 1) { for (int i = 0; i <= 52; i++) { int v = i % 52; float a = TAU * i / 52, k = in * (i % 2 == 0 ? 0.82f + 0.35f * rnd(v, 1011) : 1.12f) , out = r * 1.2f * (1 - go), c = cos(a), z = sin(a), I = Math.min(k, out) * (1 - go); m.node(mix(c * I, tx, go), G + 0.01f, z * I, 0.5f, 0.5f, 0xFF070A0D); m.node(mix(c * out, tx, go), G + 0.01f, z * out, 0.5f, 0.5f, INK); } m.net(SOFT, false, 2); }
+        for (int i = 0, n = m.some(18, 8); i < n; i++) { float a = TAU * (i + rnd(i, 1021)) / n, D = r * (0.98f + 0.12f * rnd(i, 1022)); m.sprite(SMOKE, false, cos(a) * D, r * 0.01f, sin(a) * D, r * (0.05f + 0.05f * rnd(i, 1024)), i + t * 0.015f, alpha(blend(INK, SLATE, 0.7f * rnd(i, 1025)), 0.85f * smooth((t - 3) / 9) * (1 - smooth(end * 3)))); }
+        titan(m, t, q, r, S, tx, up, end);
+        for (pass = 1; pass <= 2; pass++) for (int i = 0, n = m.some(15, 8); i < n; i++) { float a = TAU * (i + 0.6f * rnd(i, 1031)) / n, c = cos(a), z = sin(a), D = r * 0.24f, l = r * (0.07f + 0.13f * rnd(i, 1032)) * smooth((t - 9) / 6) * (1 - smooth(end * 1.3f)) * (0.8f + 0.2f * sin(t * 0.25f + i)); hook(m, tx + c * D * 0.7f, 0, z * D * 1.25f, c * 0.2f, 0.95f, z * 0.2f, -z, 0.1f, c, l, 0.13f * l + 0.1f, 1.7f, FROST, 1); }      // it breaks the black open where it stands
+        pass = 0;
+        if (q > 0) {
+            for (int side = -1; side <= 1; side += 2) { float X = tx - 58 * S, Z = side * 27 * S; if (q < 16) hop(m, q, X, 0, Z, r * 0.34f, 1.5f, 1041 + side); cracks(m, X, 0.05f, Z, r * 0.30f * ease(q / 3), 0.30f * (1 - smooth(end * 2)), 7, 1051 + side * 5); }
+            if (q < 14) dirt(m, q, q / 14, r * 0.62f, ease(q / 8));
+        }
+        // everything loose is drawn to it, low over the black
+        float drag = smooth((q - 4) / 6) * (1 - smooth(end * 1.6f));
+        if (drag > 0) for (int i = 0, n = m.some(26, 10); i < n; i++) { float u = frac(t * (0.022f + 0.014f * rnd(i, 1061)) + rnd(i, 1062)), a = 1.5f + 3.3f * rnd(i, 1063), D = r * (0.35f + 0.7f * rnd(i, 1064)), x = mix(cos(a) * D, tx - 1, u * u), z = mix(sin(a) * D, 0, u * u); if (x * x + z * z < 5) continue; bit(m, i % 4 == 0 ? ROCK : i % 4 == 1 ? DIRT : i % 4 == 2 ? CHIP : GRASS, x, 0.3f + 1.6f * sin(3.1416f * u) * rnd(i, 1065), z, (0.35f + 0.6f * rnd(i, 1066)) * drag * smooth(u * 8) * smooth((1 - u) * 8), t * 0.15f + i, t * 0.1f + i); }
+        if (drag > 0) for (int i = 0, n = m.some(10, 5); i < n; i++) { float u = frac(t * 0.05f + rnd(i, 1071)), a = 1.3f + 3.7f * (i + rnd(i, 1072)) / n, D = r * (0.6f + 0.4f * rnd(i, 1073)); for (int k = 0; k <= 7; k++) { float f = k / 7f, v = clamp(1.3f * u - 0.3f * (1 - f)); dot(mix(cos(a) * D, tx, v * v), 0.10f + 0.5f * v * rnd(i, 1074), mix(sin(a) * D, 0, v * v) + 0.6f * sin(v * 6 + i) * (1 - v), k == 0 || k == 7 ? 0 : r * 0.016f * sin(3.1416f * f)); } ink(m, 0.03f, SLATE, drag * smooth(u * 5) * smooth((1 - u) * 5)); }
+    }
+    /** Its arms: over the head, down with all their weight, then the claws drag. */
+    private static void titan(MagicMesh m, float t, float q, float r, float S, float tx, float up, float end) {
+        if (up <= 0) return;
+        float bow = smooth((q - 17) / 5) * 0.55f, y = mix(-62 * S, 4 * S, up) - 80 * S * end * end, heave = 0.03f * sin(t * 0.16f), lift = smooth((t - BREAKS + 13) / 8), hit = clamp((q + 3.2f) / 3.2f), slam = hit * hit * hit;
+        PaintFigure.rest(); PaintFigure.bend(0, 0.10f + heave - 0.22f * lift * (1 - slam) + 0.30f * slam + 0.35f * bow, 0, 0.03f * sin(t * 0.11f)); PaintFigure.bend(1, -0.10f + 0.25f * slam - 0.3f * lift * (1 - slam) - 0.2f * bow, 0.10f * sin(t * 0.08f) * (1 - slam), 0.08f * sin(t * 0.06f));
+        for (int side = 0; side < 2; side++) {
+            int j = side == 0 ? 2 : 6; float s = side == 0 ? -1 : 1, late = side == 0 ? 0 : 0.8f, dragK = q < 6 ? 0 : 0.5f - 0.5f * cos(TAU * clamp((q - 6 - 3 * late) / 14));
+            float climb = 1 - smooth((t - 20) / 9), idle = -0.45f - 0.10f * sin(t * 0.2f + side * 2);
+            float a = mix(mix(idle, -2.55f, climb * 0.55f), -2.75f, lift), b = mix(-0.55f, -0.75f, lift);                                      // up
+            a = mix(a, -1.22f, slam); b = mix(b, -0.10f, slam); a += 0.55f * dragK; b -= 1.05f * dragK;
+            PaintFigure.bend(j, a, 0, s * (0.16f - 0.12f * slam)); PaintFigure.bend(j + 1, b, 0, 0); PaintFigure.bend(j + 2, mix(-0.3f, 0.30f, lift * (1 - slam)) - 0.25f * slam, 0, 0); PaintFigure.bend(j + 3, mix(0.55f, -0.25f, lift * (1 - slam)) + 0.35f * slam + 0.45f * dragK, 0, 0);
+        }
+        TITAN.draw(m, tx, y, 0, S, -1.5708f, 0, 0.02f - y, 99, 0.10f, 0xFFFFFFFF);
+        for (int i = 0, n = m.some(12, 6); i < n; i++) { float u = frac(t * 0.03f + rnd(i, 1081)), z = (rnd(i, 1082) - 0.5f) * 60 * S, h = y + (12 + 26 * rnd(i, 1083)) * S; if (h < 0.5f) continue; m.sprite(SMOKE, false, tx + 9 * S + 8 * S * u, h + 7 * S * u, z, (7 + 7 * rnd(i, 1084)) * S, i + t * 0.02f, alpha(blend(INK, SLATE, 0.5f * rnd(i, 1085)), 0.85f * up * smooth(u * 4) * (1 - smooth((u - 0.6f) / 0.4f)))); }
     }
 }
