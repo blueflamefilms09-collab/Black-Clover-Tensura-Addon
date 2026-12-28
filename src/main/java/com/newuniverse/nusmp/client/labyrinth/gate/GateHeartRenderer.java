@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
 /**
- * 7.73.0: the round gate at the foot of the entrance: three discs of light turning against each other over the gate blocks, and a soft pillar of light standing in the shaft. At most 3 + 24 quads a frame for
+ * 7.73.0: the round gate at the foot of the entrance: three discs of light turning against each other in place of the gate blocks (which are not drawn), and a soft pillar of light standing in the shaft. At most 3 + 24 quads a frame for
  * the one entrance in view (1 + 24 from further than 64 blocks), nothing beyond {@link #FAR} blocks.
  */
 public final class GateHeartRenderer implements BlockEntityRenderer<GateHeartBlock.Heart> {
@@ -49,10 +49,10 @@ public final class GateHeartRenderer implements BlockEntityRenderer<GateHeartBlo
         pose.translate(0.5, 0, 0.5);
         boolean near = flat < NEAR && Math.abs(dy) < NEAR;
         VertexConsumer vc = buffers.getBuffer(SafeAdditive.emissive(SWIRL));
-        disc(pose, vc, 1.03f, RADIUS, -t * 0.45f, 0.62f, 0.5f, 0.85f, 1f);
+        disc(pose, vc, 0.86f, RADIUS, -t * 0.45f, 0.72f, 0.6f, 0.95f, 1f);
         if (near) {
-            disc(pose, vc, 1.09f, RADIUS * 0.8f, -t * 0.9f, 0.95f, 0.75f, 1f, 0.75f);
-            disc(pose, vc, 1.15f, RADIUS * 0.45f, t * 1.35f, 1f, 0.95f, 1f, 0.7f);
+            disc(pose, vc, 0.92f, RADIUS * 0.72f, -t * 0.9f, 0.95f, 0.8f, 1f, 0.6f);
+            disc(pose, vc, 0.98f, RADIUS * 0.4f, t * 1.35f, 1f, 0.95f, 1f, 0.7f);
         }
         pose.mulPose(Axis.YP.rotation((float) Math.atan2(dx, dz)));                   // the pillar's face turns to the viewer
         float fade = (float) Math.min(1, Math.max(0, (flat - 2) / 8));                // looking straight down it there is nothing to see
@@ -60,8 +60,8 @@ public final class GateHeartRenderer implements BlockEntityRenderer<GateHeartBlo
             VertexConsumer glow = buffers.getBuffer(SafeAdditive.lightning());
             Matrix4f m = pose.last().pose();
             float pulse = 0.9f + 0.1f * (float) Math.sin(t * 0.06f);
-            pillar(glow, m, 6.2f, 0.16f * fade * pulse, 0.45f, 0.24f, 0.95f);
-            pillar(glow, m, 2.6f, 0.26f * fade * pulse, 0.72f, 0.5f, 1f);
+            pillar(glow, m, 6.2f, 0.26f * fade * pulse, 0.45f, 0.24f, 0.95f);
+            pillar(glow, m, 2.6f, 0.42f * fade * pulse, 0.72f, 0.5f, 1f);
         }
         pose.popPose();
     }

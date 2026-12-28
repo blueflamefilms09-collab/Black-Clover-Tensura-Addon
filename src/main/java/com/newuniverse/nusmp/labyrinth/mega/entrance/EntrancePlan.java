@@ -11,7 +11,7 @@ public final class EntrancePlan {
     private EntrancePlan() {}
 
     /** What a cell holds; 0 = the world is left alone. The blocks themselves are in {@link EntranceBuilder}, in this order. */
-    public static final byte NONE = 0, AIR = 1, STONE = 2, CRACKED = 3, MOSSY = 4, SLATE = 5, BLACK = 6, POLISHED = 7, GOLD = 8, EMBER = 9, CYAN = 10, STRIP = 11, GATE = 12, HEART = 13, SLAB = 14, BLACK_SLAB = 15;
+    public static final byte NONE = 0, AIR = 1, STONE = 2, CRACKED = 3, MOSSY = 4, SLATE = 5, BLACK = 6, POLISHED = 7, GOLD = 8, EMBER = 9, CYAN = 10, STRIP = 11, GATE = 12, HEART = 13, SLAB = 14, BLACK_SLAB = 15, LIGHT = 16;
     public static final int REACH = 43, DEPTH = 34, BOTTOM = -DEPTH - 2, TOP = 62, FLOOR = -DEPTH - 1, PLAZA = 34, SHAFT = 15, WALL = 18, SIZE = 2 * REACH + 1;
     /** Where somebody is led to on the plaza (between two claws, beside the top of the stairs), and where somebody who comes home stands: beside the gate, not in it. */
     public static final int[] DOOR = {19, 0, 9}, BACK = {-9, FLOOR + 1, 0};
@@ -51,9 +51,9 @@ public final class EntrancePlan {
                 int down = -1 - y;
                 byte b;
                 if (y == BOTTOM) b = SLATE;
-                else if (r >= SHAFT) b = y == -1 ? g[index(x, y, z)] : down % 9 == 0 ? GOLD : r < SHAFT + 1 && (a * 8 / Math.PI + y * .35 + 40) % 2 < .25 && down % 9 > 2 ? STRIP : SLATE;
+                else if (r >= SHAFT) b = y == -1 ? g[index(x, y, z)] : down % 9 == 0 ? GOLD : r < SHAFT + 1 && (a * 8 / Math.PI + y * .35 + 40) % 2 < .42 && down % 9 > 1 ? STRIP : SLATE;
                 else if (y == FLOOR) b = r < 7 ? x == 0 && z == 0 ? HEART : GATE : r < 8.2 ? GOLD : POLISHED;
-                else b = AIR;
+                else b = lamp(x, z) && down % 6 == 3 ? LIGHT : AIR;                    // lights nobody sees or touches, off the stairs
                 g[index(x, y, z)] = b;
             }
             if (r >= 10.5 && r < SHAFT) for (int turn = 0; turn < 2; turn++) {       // two turns of stairs, half a block a step: nobody has to jump
@@ -67,6 +67,8 @@ public final class EntrancePlan {
         crown(g);
         return g;
     }
+
+    private static boolean lamp(int x, int z) { return x == 0 && Math.abs(z) == 9 || z == 0 && Math.abs(x) == 9 || Math.abs(x) == 6 && Math.abs(z) == 6; }
 
     private static double[] on(double ang, double t) {
         double rad = 27 + 8 * Math.sin(Math.PI * Math.min(1, t * 1.15)) - 17 * Math.pow(t, 2.4);

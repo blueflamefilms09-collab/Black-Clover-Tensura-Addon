@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** 7.73.0: the landmark entrance: everyone can walk down and up again without jumping, nothing leaks in, and the gate lies whole at the bottom. */
 class EntrancePlanTest {
-    private static boolean open(int x, int y, int z) { byte b = at(x, y, z); return b == AIR || b == GATE || b == HEART || y >= 0 && b == NONE; }
+    private static boolean open(int x, int y, int z) { byte b = at(x, y, z); return b == AIR || b == LIGHT || b == GATE || b == HEART || y >= 0 && b == NONE; }
 
     /** How high feet stand in this cell, in half blocks, or -1: a free cell on something solid, or on a slab; two free blocks over it. */
     private static int feet(int x, int y, int z) {
