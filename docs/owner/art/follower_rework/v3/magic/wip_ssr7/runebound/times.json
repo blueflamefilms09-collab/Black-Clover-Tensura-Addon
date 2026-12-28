@@ -1,0 +1,44 @@
+{
+ "runebound_underline": {
+  "len": 34,
+  "hits": [
+   11
+  ]
+ },
+ "runebound_ink_blot": {
+  "len": 52,
+  "hits": [
+   16
+  ]
+ },
+ "runebound_bookmark": {
+  "len": 30,
+  "hits": [
+   7
+  ]
+ },
+ "runebound_in_brackets": {
+  "len": 38,
+  "hits": [
+   13
+  ]
+ },
+ "runebound_dust_jacket": {
+  "len": 50,
+  "hits": [
+   13
+  ]
+ },
+ "runebound_pop_up_chapter": {
+  "len": 56,
+  "hits": [
+   18
+  ]
+ },
+ "runebound_unwritten_page": {
+  "len": 82,
+  "hits": [
+   32
+  ]
+ }
+}

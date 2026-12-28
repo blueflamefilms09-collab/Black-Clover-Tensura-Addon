@@ -26,7 +26,8 @@ public final class KitCatalog {
             KitRowsUr.dawnbreaker(), KitRowsUr.emberArchmage(), KitRowsUr.winterfang(),
             KitRowsSur.hollowStar(), KitRowsSur.lastBulwark(), KitRowsSur.crimsonSovereign(), KitRowsSur.veilEmpress(), KitRowsSur.fenrir(),
             KitRowsSur2.worldTreeGuardian(), KitRowsSur2.eclipseQueen(), KitRowsSur2.heavenpiercer(), KitRowsSur2.primordialDragon(), KitRowsSur2.graceOfTheFirstDawn(),
-            KitRowsSr2.hearthguard(), KitRowsSr2.thornbow(), KitRowsSr2.duskAcolyte(), KitRowsSr2.ironvine(), KitRowsSr2.sparkwright(), KitRowsSr2.mistwalker());
+            KitRowsSr2.hearthguard(), KitRowsSr2.thornbow(), KitRowsSr2.duskAcolyte(), KitRowsSr2.ironvine(), KitRowsSr2.sparkwright(), KitRowsSr2.mistwalker(),
+            KitRowsSsr2.emberwing(), KitRowsSsr2.frostweaver(), KitRowsSsr2.sunpetal(), KitRowsSsr2.ravenshot(), KitRowsSsr2.graniteWarden(), KitRowsSsr2.tempestDancer(), KitRowsSsr2.runebound());
 
     private static final Map<String, Kit> BY_CARD = new LinkedHashMap<>();
     static { for (Kit k : ALL) BY_CARD.put(k.card(), k); }
