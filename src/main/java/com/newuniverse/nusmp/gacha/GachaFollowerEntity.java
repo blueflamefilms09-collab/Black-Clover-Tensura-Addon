@@ -341,4 +341,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
         }
 
     }
+
+    /** Wings, tails and the animals' bodies reach past the hitbox: the follower stays in the picture while any of it can be seen. */
+    @Override public net.minecraft.world.phys.AABB getBoundingBoxForCulling() { return super.getBoundingBoxForCulling().inflate(2.0); }
 }

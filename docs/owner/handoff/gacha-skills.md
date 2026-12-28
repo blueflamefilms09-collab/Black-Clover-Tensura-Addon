@@ -221,6 +221,7 @@ REPLACED (look and sound only): 60 attacks of Heavenpiercer 21, Primordial Drago
 Cost: no tick code, no new packet type, no entity; one packet and one sound per cast; at most 1200 faces, up to 90 ticks; +1.9 MB in the jar. Admin: `/multiverse gacha effect <move>`, `/multiverse gacha card <player> <card>`.
 Weak, to repair next: Plucked Note, Moulting Gale, Preening Calm, Pinned Shadow, Siege Horn, Threaded Needle, Kneel and Hold, Crownfall; from round 2 Crack of Stars, Black Noon, Grudge Seed. Left with borrowed effects: 90 attacks of 11 followers.
 Changelog line: Heavenpiercer, Primordial Dragon and The Last Bulwark have 60 attacks with models, effects and sounds of their own.
+CHECKED (commit 823cf4bcc): pictures of all 66 in the real client (`docs/previews/ingame/followers_new_effects_3/`); server smoke test (strict): `skill.kit.damage` says 47 cards can be called and 327 moves take health. Weak in the game: Highest Perch (cloud hides it), Stooping Talon (reads as a mushroom), Plucked Note, Moulting Gale, Pinned Shadow, Threaded Needle, Crownfall, Two Skies Collide (plain bands).
 
 ## Boosts that last, followers with sense (owner, 2026-12-28)
 Owner: "Do they actually give buffs, and how long do those buffs last? Because they should last for a while, depending on their NPC [...] and then also give these NPCs the same sort of smart AI [...] Just like knowing if they need to heal, eat and stuff like the basic things."
@@ -230,3 +231,11 @@ KEPT: roles, orders, damage. SERVER `followerWits`=false and `followerLongBuffs`
 Admin: `/multiverse gacha health <player> <percent>` hurts their followers and makes every move ready. Self-test `gacha.wits` (add the prefix `gacha.` to the smoke list if it is not there); test `FollowerWitsRulesTest`.
 Cost per follower at worst: one entity query a second for danger, one a second for food while hungry, one path request per ten ticks, four small particle packets a meal; nothing stored, no new packet type.
 Changelog line: Follower boosts last half a minute to two minutes depending on rarity, and followers defend themselves, heal, eat, fall back and swim on their own.
+
+## The dragon and the wolf are animals (owner, 2026-12-28)
+Owner: "for the animalistic ones, you should actually just make them actual animals instead of humanoids, like the dragon one. Use the Veldanava model as a reference [...] he should still have his same abilities". NEW: Primordial Dragon is a four-legged dragon built from the parts of `tools/veldanava_ui/hall/dragon.py` in its own black, violet and gold (its blade is the sting of the tail); Fenrir is a giant four-legged wolf (its blade in its jaws). Made with Blender's Python (`tools/followers/beasts/`, `.blend` files and previews in `docs/owner/art/follower_rework/beasts/`).
+REPLACED on screen: their two-legged bodies. KEPT: those files, their moves, damage, names, hitbox. CLIENT `followers.animalForms`=false brings the two-legged ones back.
+Files: `follower_look/beast/`, `textures/entity/gacha/look/beast/`; the 45 files of their moves in `follower_fx/` only gained turns for the animals' limbs. `BeastMoves` fits the magic of 15 moves to the longer body.
+Limits: the hitbox stays the size of a person (they follow you through doors; wings and tail go through walls); a weapon given to them is used but not drawn. Winterfang stays a person. A humanoid form is a later idea.
+Cost: 2,689 and 2,179 faces near, 430 at the most far away: the limit every follower has. No entity, packet or server work more. Jar +0.3 MB.
+Changelog line: Primordial Dragon and Fenrir are a real dragon and a real wolf.

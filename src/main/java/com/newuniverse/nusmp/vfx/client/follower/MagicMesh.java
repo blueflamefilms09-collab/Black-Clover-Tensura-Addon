@@ -89,12 +89,16 @@ public final class MagicMesh {
         this.eyeX = ex = eyeX; this.eyeY = ey = eyeY; this.eyeZ = ez = eyeZ; rx = rightX; ry = rightY; rz = rightZ; ux = upX; uy = upY; uz = upZ;
         this.fade = clamp(fade); this.detail = clamp(detail);
         count = points = 0;
-        target = 0; held = -1;
+        target = 0; held = -1; body = null;
         return this;
     }
 
     /** Stretches the picture's distance to the real one, as {@link FollowerFxMesh} does with the solids. */
     public void reach(float target, float rigid, float dist, float rise) { this.target = target; this.rigid = rigid; this.dist = dist; this.rise = rise; }
+
+    /** A caster with an animal's body ({@link com.newuniverse.nusmp.vfx.client.follower.magic.BeastMoves}): the magic round it is made wider, and what leaves the mouth or the paws starts there. Null = a body on two legs. After {@link #begin}. */
+    public void body(float[] body) { this.body = body; }
+    private float[] body;
 
     /** What follows is stretched to the real distance as one stiff piece that hangs at {@code z}, so round things stay round. Below 0 = every point for itself again. What turns to the eye is worked out for where the piece really hangs. */
     public void hold(float z) { held = z; warp(0, 0, 0); ex = eyeX; ey = eyeY - w[1]; ez = eyeZ - w[2]; }
@@ -369,6 +373,10 @@ public final class MagicMesh {
     }
 
     private void warp(float x, float y, float z) {
+        if (body != null) {
+            float r = (float) Math.sqrt(x * x + z * z), k = 1f + (body[0] - 1f) * Math.min(r, body[2]) / Math.max(r, 1e-4f), near = clamp(z + 0.5f) * (1f - smooth(z / body[5])) * clamp((y - body[6]) * 2f);      // wider near the caster, only further out behind that; moved at the mouth, in its place at the foe
+            x *= k; z = z * k + body[4] * near; y = y * body[1] + body[3] * near * clamp(y / 1.2f);
+        }
         w[0] = x; w[1] = y; w[2] = z;
         float real = z;
         if (held >= 0f) z = held;

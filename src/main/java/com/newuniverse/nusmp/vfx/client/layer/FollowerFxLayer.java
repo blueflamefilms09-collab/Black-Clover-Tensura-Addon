@@ -192,6 +192,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
             Vector3f r = ctx.camRight, u = ctx.camUp;
             flow.begin((float) (cx * cos - cz * sin), (float) cy, (float) (cx * sin + cz * cos), r.x * cos - r.z * sin, r.y, r.x * sin + r.z * cos, u.x * cos - u.z * sin, u.y, u.x * sin + u.z * cos,
                     moves && ownEyes(inst) ? 0.35f : 1f, ctx.detail * (flowing++ == 0 ? 1f : 0.4f));
+            if (com.newuniverse.nusmp.client.gacha.FollowerLook.beast(entity(inst.payload.followEntity()))) flow.body(com.newuniverse.nusmp.vfx.client.follower.magic.BeastMoves.of(cast.move.id()));
             flow.reach(d.target, d.rigid, d.target > 0 ? dist : Math.max(1f, dist), (float) way.y);
             flow.places = 0;
             for (int i = 0; i < FollowerFxMesh.MARKS; i++) {

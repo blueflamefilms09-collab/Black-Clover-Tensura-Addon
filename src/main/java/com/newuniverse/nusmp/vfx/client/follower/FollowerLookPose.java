@@ -29,6 +29,8 @@ public final class FollowerLookPose {
                 case 3 -> Math.max(Math.abs(right), Math.abs(left));
                 case 4 -> Math.max(0f, speed);
                 case 5 -> right;
+                case 6 -> limb[FollowerFxData.HEAD * 3 + 1];      // where the head looks: an animal's neck shares the turn
+                case 7 -> limb[FollowerFxData.HEAD * 3];
                 default -> 0f;
             };
             walk = Math.max(-g.cap, Math.min(g.cap, walk));

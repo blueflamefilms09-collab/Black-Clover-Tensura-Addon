@@ -61,17 +61,28 @@ public final class FollowerLook {
 
     public static void setOn(boolean v) { on = v; }
 
+    /** Followers that are animals: a body on four legs of its own ({@code follower_look/beast}, {@code textures/entity/gacha/look/beast}). {@code followers.animalForms} off = the same two on two legs. */
+    private static final Set<String> BEASTS = Set.of("fenrir", "primordial_dragon");
+    private static volatile boolean animals = true;
+    public static void setAnimals(boolean v) { animals = v; }
+    /** Whether this follower is drawn with an animal's body now. */
+    public static boolean beast(net.minecraft.world.entity.Entity e) { return e instanceof GachaFollowerEntity f && on && beast(f.cardInfo().id()); }
+    private static boolean beast(String card) { return animals && FollowerFxLayer.remade() && BEASTS.contains(card); }
+    private static ResourceLocation asset(String folder, String card, String file) {
+        return beast(card) ? ResourceLocation.fromNamespaceAndPath("anime_multiverse", folder + "/beast/" + file) : FollowerFxLayer.asset(Minecraft.getInstance().getResourceManager(), folder, file);
+    }
+
     /** Whether a card has a look of its own, whatever the setting says. */
     public static boolean has(String card) { return IDS.contains(card); }
 
     /** The look of a card, or null when it has none, it is still being read, or the setting is off. */
     static FollowerLookData get(String card) {
         if (!on || !IDS.contains(card)) return null;
-        String key = FollowerFxLayer.remade() ? card : "first " + card;
+        String key = beast(card) ? "beast " + card : FollowerFxLayer.remade() ? card : "first " + card;
         CompletableFuture<FollowerLookData> f = FILES.get(key);
         if (f == null) {
             var resources = Minecraft.getInstance().getResourceManager();
-            ResourceLocation at = FollowerFxLayer.asset(resources, "follower_look", card + ".look.gz");
+            ResourceLocation at = asset("follower_look", card, card + ".look.gz");
             f = CompletableFuture.supplyAsync(() -> {
                 try (var in = resources.open(at)) {
                     return FollowerLookData.read(in);
@@ -85,9 +96,9 @@ public final class FollowerLook {
         return f.getNow(null);
     }
 
-    private static final Map<String, ResourceLocation> NEW = new HashMap<>(), FIRST = new HashMap<>();
-    private static ResourceLocation picture(String name) {
-        return (FollowerFxLayer.remade() ? NEW : FIRST).computeIfAbsent(name, k -> FollowerFxLayer.asset(Minecraft.getInstance().getResourceManager(), "textures/entity/gacha/look", k + ".png"));
+    private static final Map<String, ResourceLocation> NEW = new HashMap<>(), FIRST = new HashMap<>(), BEAST = new HashMap<>();
+    private static ResourceLocation picture(String card, String part) {
+        return (beast(card) ? BEAST : FollowerFxLayer.remade() ? NEW : FIRST).computeIfAbsent(card + part, k -> asset("textures/entity/gacha/look", card, k + ".png"));
     }
 
     /** The plain shot of an archer ({@code <card>_shoot}, 60 ticks): 0 the arrow leaves, 14 the next is laid on, 26 drawn, 30 as at 0, 34 to 48 back to rest. The hits come every 30 ticks, so shot follows shot without a seam. */
@@ -187,7 +198,7 @@ public final class FollowerLook {
             addLayer(new ItemInHandLayer<>(this, ctx.getItemInHandRenderer()) {
                 @Override
                 protected void renderArmWithItem(LivingEntity e, ItemStack held, ItemDisplayContext how, HumanoidArm arm, PoseStack pose, MultiBufferSource buffers, int light) {
-                    if (e instanceof GachaFollowerEntity f && FollowerGear.ownWeapon(f.cardInfo(), held)) return;         // the look draws its own
+                    if (e instanceof GachaFollowerEntity f && (beast(f) || FollowerGear.ownWeapon(f.cardInfo(), held))) return;         // the look draws its own, and an animal has no hand for another
                     super.renderArmWithItem(e, held, how, arm, pose, buffers, light);
                 }
             });
@@ -212,7 +223,18 @@ public final class FollowerLook {
             pose.mulPose(com.mojang.math.Axis.YP.rotation(yaw));
         }
 
-        @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return picture(e.cardInfo().id()); }
+        @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return picture(e.cardInfo().id(), ""); }
+
+        @Override protected float getShadowRadius(GachaFollowerEntity e) { return beast(e) ? 1.1f : super.getShadowRadius(e); }
+
+        /** Above the horns and the ears. */
+        @Override
+        protected void renderNameTag(GachaFollowerEntity e, net.minecraft.network.chat.Component name, PoseStack pose, MultiBufferSource buffers, int light, float partial) {
+            pose.pushPose();
+            if (beast(e)) pose.translate(0f, 1.3f, 0f);
+            super.renderNameTag(e, name, pose, buffers, light, partial);
+            pose.popPose();
+        }
     }
 
     /** Hair, armour, weapon: everything of the look that is not the skin. */
@@ -277,7 +299,7 @@ public final class FollowerLook {
             }
             moved.set(d, limb, age, Math.min(1f, speed), detail < 2);
             if (turns || sways) java.util.Arrays.fill(moved.cast, 0f);
-            boolean mine = FollowerGear.ownWeapon(e.cardInfo(), e.getMainHandItem()), other = FollowerGear.ownWeapon(e.cardInfo(), e.getOffhandItem());
+            boolean mine = beast(e) || FollowerGear.ownWeapon(e.cardInfo(), e.getMainHandItem()), other = FollowerGear.ownWeapon(e.cardInfo(), e.getOffhandItem());
             for (int g = 0; g < d.groups(); g++) {
                 float[] m = moved.m;
                 int o = g * 12;
@@ -290,7 +312,7 @@ public final class FollowerLook {
             pull = bow == null ? 0f : fx.slide(bow, 0, t) * w;
             boolean arrow = bow != null && w > 0.5f && fx.slide(bow, 1, t) > 0.5f;
             if (d.bow) for (int g = 0; g < d.groups(); g++) if (!arrow && d.name(g).equals("arrow")) hidden[g] = true;
-            ResourceLocation tex = picture(e.cardInfo().id() + "_look");
+            ResourceLocation tex = picture(e.cardInfo().id(), "_look");
             int overlay = LivingEntityRenderer.getOverlayCoords(e, 0f);
             for (FollowerLookData.Run r : d.runs) {
                 if (r.add && detail == 2) continue;
