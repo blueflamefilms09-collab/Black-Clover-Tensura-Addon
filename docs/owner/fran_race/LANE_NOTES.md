@@ -187,3 +187,6 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Cost, worst case:** 201 faces for the first three of a frame, 192 for the next five, 189 for the rest, for 25 ticks (planned 1,000 vertices). One packet a dodge, as before (25 ticks instead of 14, carries the cat's id). On each client that sees it: at most five block looks, once. No new server work.
 - **Admin (new):** `/blackcat reflex <player>` shows the look at once, without the luck and the wait (it protects from nothing). `/blackcat ready` ends the wait as before.
 - **Not done:** it has no sound of its own; two real players untested.
+
+## Shadow Prowl, a PREVIEW only (not in the mod, waits for the owner's yes)
+- Film `docs/owner/fran_race/prowl_film.mp4`, draft `tools/fran_race/prowl_draft/ShadowProwl.java`: her shadow rises round her like black water, she sinks in, gold eyes blink and it closes; while unseen her own view has moving dark edges; at the first hit the foe's own shadow gets up as a great cat and strikes too (look only).
