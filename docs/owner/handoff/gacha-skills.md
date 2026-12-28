@@ -296,3 +296,4 @@ COST: most faces at once 683 / 799 / 1175 / 646 (limits 800, 800, 1200 for the U
 - Worst case for each cast: up to 1200 faces for an Ultimate, 800 for a Unique attack, one effect packet and one sound packet to those near; no entities, no allocation per frame.
 - Generated strings over about 5000 characters break `CanonGrimoireAssetsTest` (regex stack): `TemplarModels` is cut into pieces of 600.
 - NOT CHECKED: the sounds by ear, movement and multiplayer in the game.
+- SEEN IN THE GAME (commit `9ca03158b`, server test, unit tests and game pictures green): `docs/previews/ingame/followers_ur6_*.jpg`. Five Cuts, One Sound and Struck While Hot now show properly round one foe. Weak: The Lyre Plays Itself (low walls), First Prize for Everyone and Hunter's Blind (small), Every Scale They Ever Took and One Barrel of Dragon Oil (hide the follower).
