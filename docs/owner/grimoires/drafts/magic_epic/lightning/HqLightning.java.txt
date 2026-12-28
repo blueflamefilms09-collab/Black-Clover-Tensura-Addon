@@ -57,7 +57,7 @@ final class HqLightning extends MagicArt {
     }
     private static void layers(MagicMesh m, float half, int hue, int pale, float on) {
         stroke(m, 1.45f, half * 0.55f, false, black ? hue : rim, black ? hue : rim, on * 0.92f); stroke(m, 1.12f, half * 0.10f, false, black ? INK : hue, black ? INK : hue, on); stroke(m, rim == INK ? 0.42f : 0.62f, 0, false, WHITE, pale, on);
-        for (int i = 0; i < bn; i += bn > 7 ? 2 : 1) m.point(bx[i], by[i], bz[i], half * 5.5f * bw[i] / half, alpha(hue, 0.42f * on)); m.ribbon(SOFT, true, 0, 0.5f);
+        if (!thin) for (int i = 0; i < bn; i += bn > 7 ? 2 : 1) m.point(bx[i], by[i], bz[i], half * 5.5f * bw[i] / half, alpha(hue, 0.42f * on)); if (!thin) m.ribbon(SOFT, true, 0, 0.5f);
     }
     private static void bolt(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, int seed, float half, float wild, int hue, int pale, float on, int n, int forks) {
         if (on <= 0.02f) return;
@@ -83,16 +83,16 @@ final class HqLightning extends MagicArt {
     /** A sickle: one swing of the brush round a place, thick in its middle, ink outside and white inside. */
     private static void sickle(MagicMesh m, float x, float y, float z, float r, float a0, float a1, float thick, int seed, int hue, int pale, float on) {
         if (on <= 0.02f) return;
-        for (int o = 0; o < 4; o++) {
+        int n = thin ? 7 : 12; for (int o = 0; o < 4; o++) { if (thin && o == 2) continue;
             float g = o == 0 ? 1.35f : o == 1 ? 1 : o == 2 ? 0.55f : 0.30f;
-            for (int i = 0; i <= 12; i++) { float f = i / 12f, a = mix(a0, a1, f), w = thick * g * (float) Math.pow(sin(3.1416f * clamp(0.02f + 0.96f * f * f * (1.6f - 0.6f * f))), 0.8f) * (0.75f + 0.5f * rnd(i, seed)), c = cos(a), s = sin(a), R = r + w * 0.55f, q = r - w * (i % 2 == 0 ? 0.35f : 0.8f), e = o * 0.012f; int col = alpha(o == 0 ? black ? hue : rim : o == 1 ? black ? INK : hue : o == 2 ? pale : WHITE, on); m.node(x + U[0] * c * R + U[3] * s * R + e * (U[1] - U[0] * 0.5f), y + U[1] * c * R + U[4] * s * R + e, z + U[2] * c * R + U[5] * s * R, 0.5f, 0.5f, col); m.node(x + U[0] * c * q + U[3] * s * q + e * (U[1] - U[0] * 0.5f), y + U[1] * c * q + U[4] * s * q + e, z + U[2] * c * q + U[5] * s * q, 0.5f, 0.5f, col); }
+            for (int i = 0; i <= n; i++) { float f = i / (float) n, a = mix(a0, a1, f), w = thick * g * (float) Math.pow(sin(3.1416f * clamp(0.02f + 0.96f * f * f * (1.6f - 0.6f * f))), 0.8f) * (0.75f + 0.5f * rnd(i, seed)), c = cos(a), s = sin(a), R = r + w * 0.55f, q = r - w * (i % 2 == 0 ? 0.35f : 0.8f), e = o * 0.012f; int col = alpha(o == 0 ? black ? hue : rim : o == 1 ? black ? INK : hue : o == 2 ? pale : WHITE, on); m.node(x + U[0] * c * R + U[3] * s * R + e * (U[1] - U[0] * 0.5f), y + U[1] * c * R + U[4] * s * R + e, z + U[2] * c * R + U[5] * s * R, 0.5f, 0.5f, col); m.node(x + U[0] * c * q + U[3] * s * q + e * (U[1] - U[0] * 0.5f), y + U[1] * c * q + U[4] * s * q + e, z + U[2] * c * q + U[5] * s * q, 0.5f, 0.5f, col); }
             m.net(SOFT, false, 2);
         }
     }
     /** A blow that runs out from a place: three broken sickles of one ring, each of its own length, growing and thinning. */
     private static void shock(MagicMesh m, float x, float y, float z, float r, float q, float thick, int seed, int hue, int pale) {
         if (q <= 0 || q >= 1) return; float R = r * ease(q), w = thick * (1 - q * q);
-        for (int k = 0; k < 3; k++) { float a = TAU * (k + 0.4f * rnd(k, seed)) / 3 + seed; sickle(m, x, y, z, R * (0.94f + 0.12f * rnd(k, seed + 1)), a, a + 1.2f + 0.8f * rnd(k, seed + 2), w * (0.7f + 0.6f * rnd(k, seed + 3)), seed + k, hue, pale, 1 - smooth((q - 0.45f) / 0.3f)); }
+        for (int k = 0; k < (thin ? 2 : 3); k++) { float a = TAU * (k + 0.4f * rnd(k, seed)) / 3 + seed; sickle(m, x, y, z, R * (0.94f + 0.12f * rnd(k, seed + 1)), a, a + 1.2f + 0.8f * rnd(k, seed + 2), w * (0.7f + 0.6f * rnd(k, seed + 3)), seed + k, hue, pale, 1 - smooth((q - 0.45f) / 0.3f)); }
     }
     /** The burst of an ink drawing: long uneven spikes round one place, turned to the eye; ink, colour, white. */
     private static final float[] SEE = new float[10];
@@ -100,7 +100,7 @@ final class HqLightning extends MagicArt {
         if (on <= 0.02f || r < 0.02f) return;
         float ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z; if (first && r > 0.6f && ex * ex + ey * ey + ez * ez < (1.2f + 0.4f * r) * (1.2f + 0.4f * r)) return;      // never in one's own face
         m.facing(x, y, z, SEE);
-        for (int o = 0; o < 4; o++) {
+        for (int o = 0; o < 4; o++) { if (thin && o == 2) continue;
             float g = o == 0 ? 1.18f : o == 1 ? 1 : o == 2 ? 0.72f : 0.50f;
             for (int i = 0; i <= 30; i++) { int q = i % 30, big = 2 * (int) (rnd(3, seed) * 15), next = (big + 8 + 2 * (int) (rnd(4, seed) * 7)) % 30; float s0 = rnd(q, seed + 1), a = TAU * (q + (q % 2 == 0 ? 1.3f : 0.5f) * (rnd(q, seed) - 0.5f)) / 30, far = r * g * (q == big ? 2.3f : q == next ? 1.6f : q % 2 == 0 ? 0.42f + 0.85f * s0 * s0 * s0 : 0.22f + 0.16f * rnd(q, seed + 2)) + (o == 0 ? 0.05f * r : 0), c = cos(a) * far, s = sin(a) * far; int col = alpha(o == 0 ? black ? hue : rim : o == 1 ? black ? INK : hue : o == 2 ? black ? INK : pale : WHITE, on); m.node(x + SEE[0] * o * 0.02f, y + SEE[1] * o * 0.02f, z + SEE[2] * o * 0.02f, 0.5f, 0.5f, col); m.node(x + SEE[3] * c + SEE[6] * s, y + SEE[4] * c + SEE[7] * s, z + SEE[5] * c + SEE[8] * s, 0.5f, 0.5f, col); }
             m.net(SOFT, false, 2);
@@ -146,7 +146,9 @@ final class HqLightning extends MagicArt {
     private static final float ROAR = 31;
     private static float ox, oy, oz;
     private static void at(int limb) { ox = LIMB[limb * 9]; oy = LIMB[limb * 9 + 1]; oz = LIMB[limb * 9 + 2]; }
-    private static void look(int spell) { black = spell == 3; rim = spell == 1 || spell == 2 || spell > 11 ? INK : 0xFF0F52C4; }
+    /** The gear on his limbs has up to 1500 faces of its own: beside it every stroke is drawn with fewer. */
+    private static boolean thin;
+    private static void look(int spell) { thin = spell == 0 || spell == 3; black = spell == 3; rim = spell == 1 || spell == 2 || spell > 11 ? INK : 0xFF0F52C4; }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         PaintFigure.rest(); look(spell); FIEND = black ? BLACK_DRUM : BLUE_DRUM;
         switch (spell) { case 0, 3 -> fiend(m, t, dur); case 4 -> worn(m, t, dur, FOOT_R); case 5 -> worn(m, t, dur, HAND_R); case 10 -> drumfield(m, t, dur, r); case 11 -> stomp(m, t, dur, r); default -> { return false; } }
@@ -213,23 +215,23 @@ final class HqLightning extends MagicArt {
         float on = 1 - smooth((a - 3) / 5), out = ease(a / 5);
         if (on > 0) bolt(m, 2.5f + rnd(beat(a, 1), 1), 12, 1.5f * (rnd(beat(a, 1), 2) - 0.5f), 0, first ? 3.2f : 2.05f, 0, beat(a, 201), 0.24f * on, 0.16f, AZURE, FROST, smooth(on * 5), 12, 1);
         if (a < 5) for (int k = 0; k < 7; k++) { float g = TAU * (k + 0.7f * rnd(k, 61)) / 7, r = 1.3f + 1.6f * ease(a / 3), l = (1.5f + 2.4f * rnd(k, 62)); if (sin(g) < -0.25f) continue; pull(m, -0.9f, 1.3f + sin(g) * (r + l), cos(g) * (r + l), -0.9f, 1.3f + sin(g) * r, cos(g) * r, 0.03f + 0.07f * rnd(k, 63), 0, k, k % 3 == 0 ? AZURE : INK, 1 - smooth((a - 2) / 3)); }
-        cracks(m, first ? 2.6f : 0, 0.03f, 0, 7, 4.6f, out, 1 - smooth((a - 4) / 6), 1 - smooth((a - 9) / 5), a, 71, AZURE, FROST);
+        cracks(m, first ? 2.6f : 0, 0.03f, 0, 5, 4.6f, out, 1 - smooth((a - 4) / 6), 1 - smooth((a - 9) / 5), a, 71, AZURE, FROST);
         dust(m, 0, 0, 0, 4.4f, a / 14, m.some(12, 6), 75, 1.0f); sparks(m, 0, 1.2f, 0, 4.4f, a / 10, m.some(14, 8), 76, AZURE, FROST, 0.02f);
-        for (int i = 0, n = m.some(12, 5); i < n; i++) { float g = TAU * (i + rnd(i, 77)) / n, v = 0.10f + 0.14f * rnd(i, 78); if (first && cos(g) > 0 && Math.abs(sin(g)) < 0.45f) continue; clod(m, i, cos(g) * (first ? 2.4f : 1.2f), sin(g) * (first ? 2.4f : 1.2f), cos(g) * v, 0.28f + 0.34f * rnd(i, 79), sin(g) * v, a, 0.02f, 0.022f + 0.02f * rnd(i, 80)); }
+        for (int i = 0, n = m.some(7, 4); i < n; i++) { float g = TAU * (i + rnd(i, 77)) / n, v = 0.10f + 0.14f * rnd(i, 78); if (first && cos(g) > 0 && Math.abs(sin(g)) < 0.45f) continue; clod(m, i, cos(g) * (first ? 2.4f : 1.2f), sin(g) * (first ? 2.4f : 1.2f), cos(g) * v, 0.28f + 0.34f * rnd(i, 79), sin(g) * v, a, 0.02f, 0.022f + 0.02f * rnd(i, 80)); }
     }
 
     /** While it is worn: short arcs leap from piece to piece and into the ground, torn light stands up from hair and shoulders. */
     private static void crawl(MagicMesh m, float t, float end) {
         float on = 1 - smooth(end * 2), full = smooth((t - 24) / 5);
         for (int k = 0; k < 4 && on > 0; k++) {
-            int b = beat(t + k * 0.7f, 300 + k), p = (int) (rnd(b, 1) * 7.99f), q = (p + 1 + (int) (rnd(b, 2) * 6.99f)) % 8; if (first) { if (k > 1) break; p = 0; q = 1; if (rnd(b, 3) < 0.55f) q = -1; } if (t < BITE[p] + 1 || q >= 0 && t < BITE[q] + 1) continue;
-            at(p); float x = ox, y = oy, z = oz; if (q >= 0) at(q); boolean down = q < 0 || k == 3; float half = first ? 0.010f : 0.020f, s = first ? 0.22f : 1;
-            if (down) { ox = x + (rnd(b, 4) - 0.4f) * 1.7f * s; oy = first ? y + (rnd(b, 6) - 0.3f) * 0.3f : 0.03f; oz = z + (rnd(b, 5) - 0.5f) * 2.2f * s; }
-            if (first && t > ROAR - 6) continue; if (!first && t > ROAR && t < ROAR + 7 && k > 0) continue;
-            bolt(m, x, y + 0.05f, z, ox, oy, oz, b, half, first ? 0.4f : 0.75f, AZURE, FROST, on, 6, first ? 0 : 1);
+            int b = beat(t + k * 0.7f, 300 + k), p = (int) (rnd(b, 1) * 7.99f), q = (p + 1 + (int) (rnd(b, 2) * 6.99f)) % 8; if (first) break; if (t < BITE[p] + 1 || q >= 0 && t < BITE[q] + 1) continue;
+            at(p); float x = ox, y = oy, z = oz; if (q >= 0) at(q); boolean down = q < 0 || k == 3;
+            if (down) { ox = x + (rnd(b, 4) - 0.4f) * 1.7f; oy = 0.03f; oz = z + (rnd(b, 5) - 0.5f) * 2.2f; }
+            if (t > ROAR && t < ROAR + 7 && k > 0) continue;
+            bolt(m, x, y + 0.05f, z, ox, oy, oz, b, 0.020f, 0.75f, AZURE, FROST, on, 6, 1);
         }
-        if (first || full <= 0) return;
-        for (int i = 0, n = m.some(8, 5); i < n; i++) {                        // rags of light, blown up and back off him
+        if (first) { near(m, t, on); return; } if (full <= 0) return;
+        for (int i = 0, n = t > 47 && t < 62 ? 4 : 6; i < n; i++) {  // rags of light, blown up and back off him
             int l = i % 3 == 0 ? HEAD : i % 3 == 1 ? ARM_R + i / 3 % 2 : HAND_R + i / 3 % 2; float q = frac(t * 0.085f + rnd(i, 83)), h = (0.35f + 0.55f * rnd(i, 84)) * sin(3.1416f * q) * full * on, w = (rnd(i, 85) - 0.5f) * 0.36f; at(l); if (h < 0.06f) continue;
             float x = ox - 0.12f - 0.5f * q, y = oy + (l == HEAD ? 0.25f : 0.05f) + 0.45f * q, z = oz + w * (1 + q);
             int b = beat(t, 440 + i); pull(m, x, y, z, x - h * 0.9f, y + h * 1.1f, z + w * h, 0.075f, 0.55f, b, rim, 0.95f); pull(m, x, y, z, x - h * 0.8f, y + h, z + w * h, 0.040f, 0.55f, b, i % 3 == 0 ? FROST : AZURE, 1);
@@ -237,13 +239,31 @@ final class HqLightning extends MagicArt {
         m.halo(LIMB[54], LIMB[55], LIMB[56], 1.0f, 1.9f, alpha(NAVY, 0.38f * full * on));
     }
 
+    /** Own eyes, as long as the gear is on: both gloves shine, short bolts jump off the claws and now and then across, and small ones stand up from the ground left and right of the way; the middle stays free. */
+    private static void near(MagicMesh m, float t, float on) {
+        for (int i = 0; i < 2; i++) {
+            at(i); int b = beat(t + i, 460 + i); float x = ox, y = oy, z = oz, s = z < 0 ? -1 : 1, beat = 0.75f + 0.25f * rnd(b, 1);
+            m.light(x + 0.05f, y, z, 0.42f * beat, AZURE, 0.8f * on);
+            if (rnd(b, 2) < 0.75f) bolt(m, x + 0.1f, y + 0.05f, z, x + 0.35f + 0.25f * rnd(b, 3), y + 0.05f + 0.22f * rnd(b, 4), z + s * (0.30f * rnd(b, 5) - 0.12f), b, 0.008f, 0.5f, AZURE, FROST, on, 6, 1);
+            else if (i == 0) { at(1); bolt(m, x + 0.08f, y, z, ox + 0.08f, oy, oz, b, 0.007f, 0.35f, AZURE, FROST, on, 8, 1); }
+            ground(m, t, i, s, on);
+        }
+    }
+    /** Short bolts that stand up from the ground ahead, on one side of the way. */
+    private static void ground(MagicMesh m, float t, int i, float side, float on) {
+        for (int k = 0; k < 2; k++) {
+            int b = beat(t + i + 0.7f * k, 470 + i * 2 + k); if (rnd(b, 1) < 0.3f) continue; float x = 2.6f + 3.5f * rnd(b, 2), z = side * x * (0.42f + 0.4f * rnd(b, 3)), h = 0.35f + 0.55f * rnd(b, 4);
+            bolt(m, x, 0.03f, z, x + (rnd(b, 5) - 0.5f) * h, h, z + (rnd(b, 6) - 0.5f) * h, b, 0.026f, 0.5f, AZURE, FROST, on, 5, 1);
+        }
+    }
+
     /** He leaves a kinked road of lightning where he has just been, with ink under it, and it breaks up from its old end. */
     private static void trail(MagicMesh m, float t, float end) {
         int n = PAST.length / 2, last = 0; float run = 0; for (int i = 1; i < n; i++) { float x = PAST[i * 2] - PAST[i * 2 - 2], z = PAST[i * 2 + 1] - PAST[i * 2 - 1]; run += Math.abs(x) + Math.abs(z); if (Math.abs(x) + Math.abs(z) > 0.05f) last = i; }
         if (run < 1.2f) return;
-        for (int s = 0; s < (first ? 1 : 2); s++) {
+        for (int s = 0; s < 1; s++) {
             float h = s == 0 ? first ? 0.35f : 1.0f : s == 1 ? 0.4f : 1.55f; bn = 0; int seed = beat(t, 400 + s);
-            for (int i = 0; i <= last * 2 && bn < 38; i++) {
+            for (int i = 0; i <= last * 2 && bn < 24; i++) {
                 int p = i / 2; float back = i / (float) Math.max(1, last * 2), j = i == 0 ? 0 : 1.05f, f = i % 2 * 0.5f, x = mix(PAST[p * 2], PAST[Math.min(n - 1, p + 1) * 2], f), z = mix(PAST[p * 2 + 1], PAST[Math.min(n - 1, p + 1) * 2 + 1], f); if (bn > 0 && Math.abs(x - bx[bn - 1]) + Math.abs(z - bz[bn - 1]) < 0.45f) continue;
                 bx[bn] = x + (rnd(i, seed) - 0.5f) * j; by[bn] = Math.max(0.05f, h + (rnd(i, seed + 1) - 0.5f) * j * 1.5f); bz[bn] = z + (rnd(i, seed + 2) - 0.5f) * j; bw[bn++] = (first ? 0.03f : s == 0 ? 0.095f : 0.045f) * (0.45f + 1.1f * rnd(i, seed + 3)) * (1 - back * back);
             }
@@ -256,8 +276,8 @@ final class HqLightning extends MagicArt {
     private static void blow(MagicMesh m, float a) {
         if (a < 0) return; at(HAND_R); float x = Math.max(0.9f, ox) + (first ? 0.75f : 0.35f), y = oy, z = oz * 0.4f, on = 1 - smooth((a - 1.5f) / 2.5f);
         blast(m, x, y, z, (first ? 0.75f : 2.6f) * ease(a / 1.4f), 91 + (int) (a / 2), AZURE, FROST, on);
-        if (a < 7) for (int k = 0; k < 3; k++) { float g = TAU * (k + 0.8f * rnd(k, 92)) / 3; bolt(m, x, y, z, x + 2.4f + 2 * rnd(k, 93), Math.max(0.05f, y + sin(g) * 2.8f), z + cos(g) * 3, beat(a, 420 + k), first ? 0.045f : 0.15f, 0.42f, AZURE, FROST, 1 - smooth((a - 3) / 4), 8, 1); }
-        sparks(m, x, y, z, 4, a / 11, m.some(24, 10), 95, AZURE, FROST, 0.02f); dust(m, x, 0, z, 3, a / 13, m.some(14, 6), 96, 1);
+        if (a < 7) for (int k = 0; k < 2; k++) { float g = TAU * (k + 0.8f * rnd(k, 92)) / 2; bolt(m, x, y, z, x + 2.4f + 2 * rnd(k, 93), Math.max(0.05f, y + sin(g) * 2.8f), z + cos(g) * 3, beat(a, 420 + k), first ? 0.045f : 0.15f, 0.42f, AZURE, FROST, 1 - smooth((a - 3) / 4), 8, 1); }
+        sparks(m, x, y, z, 4, a / 11, m.some(8, 5), 95, AZURE, FROST, 0.02f); dust(m, x, 0, z, 3, a / 13, m.some(5, 4), 96, 1);
     }
 
     // ================================================================== the two that fly along the look
@@ -414,7 +434,7 @@ final class HqLightning extends MagicArt {
         float end = clamp((t - dur + 8) / 8), on = 1 - smooth(end * 2); boolean feet = limb == FOOT_R;
         for (int k = 0; k < 2; k++) {
             int i = limb + k; float bite = feet ? 0.6f : 1.6f; piece(m, t - bite + BITE[i], i, end); if (t < bite + 1 || on <= 0) continue;
-            at(i); int b = beat(t + k, 1000 + i); if (feet) { if (oy < 0.5f && !first && rnd(b, 1) > 0.35f) bolt(m, ox, oy + 0.3f, oz, ox + (rnd(b, 2) - 0.6f) * 1.6f, 0.03f, oz + (rnd(b, 3) - 0.5f) * 1.8f, b, 0.022f, 0.6f, AZURE, FROST, on, 6, 1); if (first && rnd(b, 1) > 0.4f) { float z = (k * 2 - 1) * (0.5f + 1.2f * rnd(b, 4)); bolt(m, 2.5f, 0.03f, z, 2.8f, 0.35f + 0.3f * rnd(b, 5), z * 1.5f, b, 0.014f, 0.6f, AZURE, FROST, on, 5, 0); } }
+            at(i); int b = beat(t + k, 1000 + i); if (feet) { if (oy < 0.5f && !first && rnd(b, 1) > 0.35f) bolt(m, ox, oy + 0.3f, oz, ox + (rnd(b, 2) - 0.6f) * 1.6f, 0.03f, oz + (rnd(b, 3) - 0.5f) * 1.8f, b, 0.022f, 0.6f, AZURE, FROST, on, 6, 1); if (first) ground(m, t, k, k * 2 - 1, on); }
             else if (!first) { float x = ox, y = oy, z = oz; bolt(m, x, y, z, x + (rnd(b, 2) - 0.3f) * 0.9f, y + (rnd(b, 3) - 0.6f) * 1.2f, z + (rnd(b, 4) - 0.5f) * 0.9f, b, 0.020f, 0.7f, AZURE, FROST, on, 6, 1); }
             float up = clamp((oy - 0.45f) / 0.6f) * on; if (!feet || up <= 0) continue;
             plane(0, -0.25f); sickle(m, first ? 0.4f : 0, first ? 0.95f : 1.05f, 0, first ? 1.9f : 1.45f, 2.3f, mix(2.3f, -0.35f, smooth(up * 1.3f)), 0.50f * up, b, AZURE, FROST, up);
@@ -521,8 +541,8 @@ final class HqLightning extends MagicArt {
         float g = -0.97f, run = clamp(t / 1.5f), old = clamp((t - 2.5f) / 6), on = 1 - smooth((t - 4) / 5); int b = beat(t, 1160), how = (int) (len * 5) % 3; float x0 = Math.max(first ? 1.5f : 0, len * old * 0.9f), x1 = len * run;
         if (x1 - x0 > 0.7f && on > 0) { bolt(m, x0, 0, 0, x1, 0, 0, b, first ? 0.05f : 0.14f, 0.26f, AZURE, FROST, on, 9, 2); path(x0, 0.4f, 0, x1, 0.5f, 0, 7, b + 1, 0.08f, 0.3f, 0.2f, 0.4f); stroke(m, 1, 0, false, INK, INK, on); }
         path(0, g, 0, Math.max(0.5f, x1), g, 0, 8, 1161 + how, 0.16f, 0.3f, 0.3f, 0.8f); for (int i = 0; i < bn; i++) by[i] = g; float lie = 1 - smooth((t - dur + 6) / 6); stroke(m, 1.5f, 0.03f, false, INK, INK, lie); stroke(m, 0.5f, 0, false, AZURE, FROST, lie * (1 - smooth((t - 3) / 5)));
-        rush(m, t, 2.2f); if (first && t > 1.5f) { cracks(m, len + 4.2f, g, 0, 4, 2.0f, ease((t - 1.5f) / 2), 1 - smooth((t - 4) / 5), lie, t, 1175, AZURE, FROST); dust(m, len + 4, g, 0, 2, (t - 1.5f) / 10, 6, 1176, 0.7f); }
-        float a = t - 1.3f; if (a < 0) return; float off = 1 - smooth((a - 2) / 3.5f), d = first ? 0.6f : 1;
+        rush(m, t, 2.2f); if (first && t > 1.5f) { cracks(m, len + 4.0f, g, 0, 6, 3.4f, ease((t - 1.5f) / 2), 1 - smooth((t - 8) / 6), lie, t, 1175, AZURE, FROST); dust(m, len + 4, g, 0, 2, (t - 1.5f) / 10, 6, 1176, 0.7f); }
+        float a = t - 1.3f; if (a < 0) return; float off = 1 - smooth((a - 2) / 3.5f), d = first ? 0.62f : 1; if (first) len += 2.6f;        // before his own eyes the blow stands on the foe, not in his face
         if (how == 0) { claws(m, len, 0, 0, 1.15f * d, 1, a, 1162); claws(m, len + 0.15f, 0.1f, 0, 1.0f * d, -1, a - 1.2f, 1163); }
         else if (how == 1) { plane(1, 0); shock(m, len + 0.2f, 0.1f, 0, 2.4f * d, a / 6, 0.40f * d, 1164, AZURE, FROST); shock(m, len + 1.2f, 0.1f, 0, 1.5f * d, (a - 0.8f) / 6, 0.26f * d, 1165, AZURE, FROST); for (int k = 0; k < 6 && !first; k++) { float w = TAU * (k + rnd(k, 1166)) / 6, r = 0.4f + 0.4f * rnd(k, 1167); pull(m, len + 0.4f, sin(w) * r, cos(w) * r, len + 3 + 2 * rnd(k, 1168), sin(w) * r * 1.7f, cos(w) * r * 1.7f, 0.09f, 0, k, k % 2 == 0 ? INK : AZURE, off); } }
         else { plane(2, 0.45f); sickle(m, len - 1.0f, -0.3f, 0, 1.7f * d, -1.1f, -1.1f + 3.0f * ease(a / 1.6f), 0.40f * d * off, 1169, AZURE, FROST, off); }

@@ -15,7 +15,7 @@ public class LightFilm extends EpicFilm {
     static Ev worn(float dur, float size) { return new Ev("zone", 0, 0, 0, 0, false, true, 1, size, dur); }
     /** The gloves and boots of the mod (MagicWear), worn from which tick: {gloves, boots}. */
     static final Map<String, float[]> WORN = Map.of("thunder_fiend", new float[]{13, 7}, "black_lightning_battle_fiend", new float[]{13, 7}, "thunder_gods_gloves", new float[]{0, 999}, "thunder_boots", new float[]{999, 0});
-    static final float[][][] AT = new float[4][][]; static int wornFaces;
+    static final float[][][] AT = new float[4][][]; static int wornFaces, both, own; static float bothAt;
     /** Remembers where a limb ends: right hand, left hand, right foot, left foot. */
     static void gears(int i, float[] end, float[] down, float[] side, float size) { float[] D = n(down[0], down[1], down[2]), F = cr(side, D), S = cr(D, F); AT[i] = new float[][]{end.clone(), {-S[0] * size, -S[1] * size, -S[2] * size}, {-D[0] * size, -D[1] * size, -D[2] * size}, {F[0] * size, F[1] * size, F[2] * size}, {size}}; }
     static float in(float[] a, float[] b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
@@ -28,9 +28,10 @@ public class LightFilm extends EpicFilm {
             for (int k = 0; k < m.quads() * 12; k += 3) { float x = m.pos[k], y = m.pos[k + 1], z = m.pos[k + 2]; for (int c = 0; c < 3; c++) m.pos[k + c] = A[0][c] + A[1][c] * x + A[2][c] * y + A[3][c] * z; }
             all.addAll(quads(false));
         }
-        wornFaces = Math.max(wornFaces, sum); return all;
+        wornFaces = Math.max(wornFaces, sum); if (sum + own > both) { both = sum + own; bothAt = t; } return all;
     }
     static boolean first1;
+    static float[] guard(float[] a, int s) { return new float[]{Math.max(.25f, a[0]), Math.max(-.55f, a[1]), s * Math.max(-.2f, Math.min(.45f, s * a[2]))}; }
     static float rise() { return WORN.containsKey(page) && WORN.get(page)[0] < 99 ? .11f : 0; }
     static Tex STEVE;
     /** One part of the plain player: a box with its piece of the skin (u, v and its size in pixels). */
@@ -123,6 +124,7 @@ public class LightFilm extends EpicFilm {
         float[] hu = n(U[0] - P[4] * F[0] * -1f, U[1], U[2]), side = n(0, .02f, 1);
         float[] fR = {X + P[11], P[15], Z + P[12]}, fL = {X + P[13], P[16], Z + P[14]}, hR = plus(hip, S, .125f), hL = plus(hip, S, -.125f), lR = n(fR[0] - hR[0], fR[1] - hR[1], fR[2] - hR[2]), lL = n(fL[0] - hL[0], fL[1] - hL[1], fL[2] - hL[2]);
         float dR = dist(fR, hR), dL = dist(fL, hL);
+        if (first && rise() > 0) { aR = guard(aR, 1); aL = guard(aL, -1); }        // the game shows the hands of your own eyes all the time
         if (first) { float[] a = {X + .56f + .25f * aR[0], eh - .30f + rise() + .30f * aR[1], Z * .5f + .30f + .30f * aR[2]}, b = n(-.55f - aR[0] * .2f, -.75f, .35f), c = {X + .56f + .25f * aL[0], eh - .30f + rise() + .30f * aL[1], Z * .5f - .30f + .30f * aL[2]}, e = n(-.55f - aL[0] * .2f, -.75f, -.35f);
             if (sc.who == RAGUS) { c = new float[]{X + .95f, eh - .30f, -.42f}; e = n(-.75f, -.55f, -.40f); if (t > 18) c[1] -= .8f * sm((t - 18) / 6); }
             float[] hR1 = plus(a, b, .72f), hL1 = plus(c, e, .72f), dR1 = n(-b[0], -b[1], -b[2]), dL1 = n(-e[0], -e[1], -e[2]); skin(q, hR1, dR1, n(.3f, .2f, 1), .15f, .72f, .15f, 40, 16, 4, 12, 4); skin(q, hL1, dL1, n(-.3f, -.2f, 1), .15f, .72f, .15f, 32, 48, 4, 12, 4);
@@ -147,7 +149,7 @@ public class LightFilm extends EpicFilm {
         for (Ev e : sc.ev) {
             float a = t - e.t0; if (a < 0 || a > e.dur) continue; float yaw = e.yaw, z = e.z;
             float ox = e.follow ? X : e.x, oz = e.follow ? Z : z; float[] E = in(new float[]{eye[0] - ox, eye[1] - e.y, eye[2] - oz}, e, yaw), Rr = in(rt, e, yaw), Uu = in(up, e, yaw);
-            m.begin(E[0], E[1], E[2], Rr[0], Rr[1], Rr[2], Uu[0], Uu[1], Uu[2], 1, 1); st.draw(m, page, e.part, a, e.dur, e.size, e.len, 0); sum += m.quads(); if (m.quads() > one) { one = m.quads(); oneAt = t; }
+            m.begin(E[0], E[1], E[2], Rr[0], Rr[1], Rr[2], Uu[0], Uu[1], Uu[2], 1, 1); st.draw(m, page, e.part, a, e.dur, e.size, e.len, 0); sum += m.quads(); own = sum; if (m.quads() > one) { one = m.quads(); oneAt = t; }
             float c = (float) Math.cos(yaw), s = (float) Math.sin(yaw);
             for (int i = 0; i < m.quads() * 12; i += 3) { float x = m.pos[i], y = m.pos[i + 1], w = m.pos[i + 2]; if (e.down) { float k = x; x = y; y = -k; } m.pos[i] = x * c - w * s + ox; m.pos[i + 1] = y + e.y; m.pos[i + 2] = x * s + w * c + oz; }
             all.addAll(quads(false));
@@ -167,9 +169,9 @@ public class LightFilm extends EpicFilm {
         MagicStage st = MagicStage.of(a[0]); String[] shots = a[2].split(";");
         if (a.length > 3) { String[] ts = a[4].split(","); int cols = Integer.getInteger("cols", ts.length), rows = (ts.length + cols - 1) / cols; BufferedImage all = new BufferedImage(W * cols / 2, H * shots.length * rows / 2, BufferedImage.TYPE_INT_RGB); Graphics2D g = all.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
             for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); for (int c = 0; c < ts.length; c++) { one(st, f(ts[c]), s[1].equals("1"), null); BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c % cols * W / 2, (c / cols * shots.length + r) * H / 2, W / 2, H / 2, null); } }
-            javax.imageio.ImageIO.write(all, "png", new File(a[5])); log.println("most faces " + most + " at " + mostAt + ", worn gear " + wornFaces + ", one drawing " + one + " at " + oneAt); return; }
+            javax.imageio.ImageIO.write(all, "png", new File(a[5])); log.println("most faces " + most + " at " + mostAt + ", worn gear " + wornFaces + ", together " + both + " at " + bothAt + ", one drawing " + one + " at " + oneAt); return; }
         OutputStream out = new BufferedOutputStream(new FileOutputStream(FileDescriptor.out), 1 << 22); System.setOut(log); byte[] b = new byte[W * H * 3];
         for (String x : shots) { String[] s = x.split(":"); int[] w = words(s[3].replace("%", sc.name)); float st1 = 20f / 30 * f(s[2]); for (float t = -6 * f(s[2]) - 2; t < last + 4 * f(s[2]); t += st1) { one(st, Math.max(0, t), s[1].equals("1"), w); for (int i = 0; i < b.length; i++) b[i] = (byte) (int) Math.max(0, Math.min(255, rgb[i])); out.write(b); } }
-        out.flush(); log.println("most faces " + most + " at " + mostAt + ", worn gear " + wornFaces + ", one drawing " + one + " at " + oneAt);
+        out.flush(); log.println("most faces " + most + " at " + mostAt + ", worn gear " + wornFaces + ", together " + both + " at " + bothAt + ", one drawing " + one + " at " + oneAt);
     }
 }
