@@ -96,17 +96,27 @@ How: the worn model comes from the follower's or outfit's own model file, so it 
 | SUR | Veil-Dancer Empress | 40 % higher jumps, 12 % chance to dodge; 30 % more damage from behind |
 | SUR | World-Tree Guardian | 3 % health back every 3 s on grass, moss, leaves; 6 more armour, 30 % less knockback |
 
-## Part 3: the older armours (23 sets, owner 2026-12-28: "Start the older armours")
+## Part 3: the Black Clover robes (owner, 2026-12-28)
 
-Before and after pictures first, six at a time; the mod changes only after the owner's yes, the old look stays behind a setting.
-Models are made by script with the skin kit (`tools/armour/older/`), not in Blender or Blockbench: `python3 -B tools/armour/older/show.py squads out.jpg`.
+The first drawings (`docs/previews/armour/older_1.jpg`) were **rejected**: they had horns, wings and other headgear the robes in the series do not have. The owner's rules now:
+- The robes look like the real ones: no horns on the hoods or anything like it. One for every squad, maybe also the ones the main characters wear, and maybe a way for players to make their own cloak.
+- Only the Black Clover armours are redrawn. The other older armours keep their looks; check that they fit on players and armour stands and that nothing is oddly big.
 
-| Group | Sets | State |
-|---|---|---|
-| 1 | Black Bull, Golden Dawn, Silver Eagle, Crimson Lion, Coral Peacock, Magic Knight robe (Senior) | `docs/previews/armour/older_1.jpg`, waits for a yes |
-| 2 | Magic Knight robe (Junior), Heart Kingdom, Diamond, Spade, Devil-bound, Lucifero | to draw |
-| 3 | six of the seven Boss Core sets | to draw |
-| 4 | the last Boss Core set, Drakescale, Shadowsteel, Trophy Plate, Saiyan alloy (look at its present model first) | to draw |
+Pictures, waiting for a yes: `docs/previews/armour/robes_squads.jpg` (nine squads), `docs/previews/armour/robes_heroes.jpg` (eight characters). Made by script with the skin kit (`tools/armour/older/robes.py`), not in Blender or Blockbench.
 
-Squad robes after the English wiki, read through search results only (the pages themselves were not opened): [Black Bull](https://blackclover.fandom.com/wiki/Black_Bull) black, gold trim, gold button; [Golden Dawn (Vangeance)](https://blackclover.fandom.com/wiki/William_Vangeance) gold, blue fur on the hood, cords to a gold button; [Silver Eagle](https://blackclover.fandom.com/wiki/Silver_Eagle) silver, white fur, feather hem, dark blue under it; [Crimson Lion](https://blackclover.fandom.com/wiki/Crimson_Lion) red, split front, shoulder slits, scarf, emblem on the back; [Coral Peacock](https://blackclover.fandom.com/wiki/Coral_Peacock) pink, white fur hood, black diamonds in front, three eyespots behind.
-Our own: headgear, trousers, boots, the emblem drawings, and all of the Senior robe (no description found).
+| Robe | What the wiki says (read through search results, the pages refuse automated visits) |
+|---|---|
+| [Black Bull](https://blackclover.fandom.com/wiki/Black_Bull) | black, gold trim, hood, gold button on the right, badge on the left |
+| [Golden Dawn](https://blackclover.fandom.com/wiki/Klaus_Lunettes) | gold with a woven pattern, blue fur on the hood, blue cords to a gold button ([Vangeance](https://blackclover.fandom.com/wiki/William_Vangeance): red cords) |
+| [Silver Eagle](https://blackclover.fandom.com/wiki/Silver_Eagle) | silver, white fur collar, feather hem; [Nozel](https://blackclover.fandom.com/wiki/Nozel_Silva): short fur mantle with long panels |
+| [Crimson Lion](https://blackclover.fandom.com/wiki/Crimson_Lion) | red, split front, shoulder slits, scarf, badge on the back; [Fuegoleon](https://blackclover.fandom.com/wiki/Fuegoleon_Vermillion): gold work, ropes with purple stones |
+| [Blue Rose](https://blackclover.fandom.com/wiki/Blue_Rose) | blue, hood, split front, gold rose button, badge on the back; [Charlotte](https://blackclover.fandom.com/wiki/Charlotte_Roselei): a darker fur collar, a larger rose pin |
+| [Green Mantis](https://blackclover.fandom.com/wiki/Green_Mantis) | plain fern green, hood, badge on the left; [Jack](https://blackclover.fandom.com/wiki/Jack_the_Ripper): held by a chain, leather strands |
+| [Coral Peacock](https://blackclover.fandom.com/wiki/Coral_Peacock) | pink, white fur hood, scalloped hem, black diamonds in front, three black eyespots behind |
+| [Purple Orca](https://blackclover.fandom.com/wiki/Purple_Orca) | purple, two pointed ends, yellow lining, silver diamond brooch, badge on the left |
+| [Aqua Deer](https://blackclover.fandom.com/wiki/Aqua_Deer) | aqua fur, rounded collar, diamond pendant, badge on the left |
+| [Asta](https://blackclover.fandom.com/wiki/Asta), [Noelle](https://blackclover.fandom.com/wiki/Noelle_Silva), [Julius](https://blackclover.fandom.com/wiki/Julius_Novachrono) | over the left shoulder on a red cord; a turquoise cord; long red robe with white fur, necklace and medals |
+
+Our own: the plain clothes under the robes and how the badges are simplified. No picture of a squad robe was at hand (the owner's Spade pack shows only Dante, Zenon and Vanica).
+Silver Eagle, Crimson Lion and Aqua Deer have no hood, so their head piece would draw nothing.
+Not drawn yet: Magic Knight robes Junior and Senior, Heart, Diamond, Spade (from the pack's pictures) and Devil-bound.
