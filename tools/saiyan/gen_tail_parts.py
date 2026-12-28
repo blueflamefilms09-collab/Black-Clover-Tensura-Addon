@@ -16,7 +16,7 @@ TAILS = {
     "elite_saiyan":       ("dark", 12, 1.4, 2.4, 20, ("brown", 1.9), None),
     "super_saiyan_blood": ("brown", 12, 1.8, 2.1, 18, ("gold", 2.3), None),
     "primal_saiyan":      ("crimson", 12, 2.3, 2.1, 14, ("crimson", 2.8), None),
-    "primal_king":        ("royal", 14, 2.4, 2.1, 14, ("crimson", 3.0), ("gold", 4)),
+    "primal_king":        ("royal", 13, 2.4, 1.9, 19, ("crimson", 3.0), ("gold", 4)),
     "half_saiyan":        ("tan", 9, 1.4, 1.7, 22, None, None),
 }
 

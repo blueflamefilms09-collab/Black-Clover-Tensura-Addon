@@ -69,7 +69,7 @@ public final class DbAnimeFx {
                     VfxSpawn.send(level, VfxShape.KI_BEAM, hand, to, rgb, 26, (float) Math.max(0.6, Math.min(2.0, mv.radius() * 0.6)));
                 }
                 case BEAM -> {
-                    float w = (float) Math.max(0.6, Math.min(2.0, mv.radius() * 0.6 + 0.2));
+                    float w = mode.id().equals("masenko") ? 0.9f : (float) Math.max(0.6, Math.min(2.0, mv.radius() * 0.6 + 0.2));      // Masenko is a child's move: a slim beam
                     String id = mode.id();
                     float style = id.contains("special_beam") ? 10f : (id.contains("tri_beam") ? 20f : 0f);       // KiLayer: +10 spiral, +20 triple
                     VfxSpawn.send(level, VfxShape.KI_BEAM, hand, to, rgb, 22, w + style);
@@ -90,7 +90,7 @@ public final class DbAnimeFx {
                 case VOLLEY -> VfxSpawn.send(level, VfxShape.KI_BLAST, hand, to, rgb, 18, (float) Math.max(2, Math.min(8, mv.n() / 2)));
                 case SHOCK -> {
                     Vec3 c = mv.range() > 0 ? to : p.position();
-                    if (at != null) VfxSpawn.send(level, VfxShape.KI_SPHERE, hand, at.add(0.0, 0.8, 0.0), rgb, (int) Math.max(6, Math.min(12, hand.distanceTo(at) / 2.0)), orbSize(mv.radius()));      // the orb that flies there
+                    if (at != null) VfxSpawn.send(level, VfxShape.KI_SPHERE, hand, at.add(0.0, 0.8, 0.0), rgb, (int) Math.max(3, Math.min(8, hand.distanceTo(at) / 4.0)), orbSize(mv.radius()));      // the orb that flies there
                     VfxSpawn.send(level, VfxShape.KI_SHOCKWAVE, c, c, rgb, 20, (float) Math.max(2.0, Math.min(10.0, mv.radius())));
                 }
                 case DOME -> VfxSpawn.send(level, VfxShape.KI_BARRIER, p.position().add(0.0, p.getBbHeight() * 0.6, 0.0), p.position().add(0.0, p.getBbHeight() * 0.6, 0.0), rgb, 24, (float) Math.max(2.0, Math.min(8.0, mv.radius() > 0 ? mv.radius() : 3.0)));

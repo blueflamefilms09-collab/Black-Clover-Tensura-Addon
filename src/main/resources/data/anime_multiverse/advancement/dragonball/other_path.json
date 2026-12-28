@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:dragonball/step_super_saiyan_blood",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:dragon_ball_earth_1"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.other_path.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.other_path.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_saiyan_path": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "saiyan.path"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_saiyan_path"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

@@ -177,3 +177,5 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - FIXED: a thrown blast (Big Bang, Eraser Cannon, Gigantic Meteor, Light Grenade, Finish Buster, ...) lands on the foe under the crosshair; before, it flew on to the end of its range and missed. These moves now show a flying orb; Masenko is a beam.
 - Dragon Fist was never broken: the picture script's player had not unlocked it. The script now uses the Primal King step.
 - Cost: one more effect packet per thrown blast (still at most two), no entity, no per-tick work. Test: `/saiyan tree set <player> <step>`, scene `[shot-dragonball] [db-saiyan]`.
+- Second look: Ki Blast also sends the solid orb (two packets), Masenko is slimmer, the Primal King tail stays above the ground, the menu's long line fits.
+- NEW: advancements `dragonball/signature_move`, `tail_lost`, `other_path` (events `saiyan.signature`, `saiyan.tail_lost`, `saiyan.path`), written from `spec_goku.py`; the generator itself still stops on unknown icons.
