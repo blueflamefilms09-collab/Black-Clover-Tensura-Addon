@@ -102,6 +102,7 @@ jobs:
           # lane KIT-A: the commit token [shot-followers] runs the follower scene only (ClientShot stage 12), skipping the undead and the hero weapons
           if [[ "$COMMIT_MESSAGE" == *"[shot-followers]"* ]]; then export CLIENTSHOT_SCENE=followers; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-dragonball]"* ]]; then export CLIENTSHOT_SCENE=dragonball; fi
+          if [[ "$COMMIT_MESSAGE" == *"[db-saiyan]"* ]]; then export CLIENTSHOT_DB=saiyan; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-pact]"* ]]; then export CLIENTSHOT_SCENE=pact; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi

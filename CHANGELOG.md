@@ -1,7 +1,32 @@
 # Changelog
 
-## 7.68.0: dungeon puzzles that make you look around
+## 7.68.0: the Saiyan race tree, new Gacha followers, dungeon puzzles
 
+### Saiyan race
+- **NEW:** the Saiyan race is a tree in Tensura's own evolution screen: Saiyan, Elite Saiyan, Super Saiyan Blood, then Primal Saiyan to Primal King, Legendary Saiyan to True Legendary, or Divine Saiyan to Ultra Instinct or Ultra Ego; and Half-Saiyan, Hidden Potential, Beast. Every step asks for deeds (strong foes, rage, long fights, close calls).
+- **NEW:** ways in, for Humans only: the Saiyan Blood Vial (Goku drops it, 1 in 4) or a wish. Saiyan is no longer in the list of starting races; Saiyans who exist stay Saiyans. Old way: server setting `phase.race.pickAtStart = true`.
+- **NEW:** each step has a race skill of its own, one move you press, and a signature Unique skill (Big Bang, Final Flash, Eraser Cannon, Gigantic Meteor, Silver Kamehameha, Hakai and more).
+- **NEW:** five forms: Legendary Super Saiyan, Legendary Full Power, Ultra Ego, Ultimate, Beast. The other forms open by step; Son Goku holders can still earn them the old way.
+- **REPLACED:** Ki is paid with Tensura's aura, not magicules (`kiUsesAura = false` = old); Saiyans have much aura and few magicules. A base Saiyan has 60 health.
+- **REPLACED:** the panel in the corner shows only while you charge or sense (client `saiyanHud.alwaysShow = true` = old). Saiyan Prodigy has a new mode, Status, that opens a menu.
+- **REPLACED:** the old stages (Primal, Divine, Autonomous) become steps of the tree at the next login; unlocked forms stay (`carryOldStages = false` = old).
+- **REPLACED (looks only):** ki is solid 3D and no longer has green leaves.
+- **KEPT:** all older moves, keys and forms. Off switches in `anime_multiverse/saiyan_races.toml`: `tree`, `traits`, `formsByBranch`, `moveSkills`, `signatureSkills`, `humansOnly`.
+- **NOT IN IT YET:** changing the branch later.
+
+### Gacha followers
+- **NEW:** six SR followers can be used: Hearthguard Squire, Thornbow Scout, Dusk Acolyte, Ironvine Duelist, Sparkwright Apprentice, Mistwalker Ranger. Twelve skills and 42 attacks with their own effects, icons and sounds.
+- **NEW:** all 25 newer followers have their own body, weapon, stance and shots. Nineteen of them still say "Coming soon": their skills are not made yet.
+
+### Grimoires, Black Cat, relics
+- **NEW:** a server test that no grimoire can be bought in the shops of the add-on Tensura RPG System.
+- **REPLACED (looks only):** Black Cat: Shadow Prowl sinks into her own shadow, and the foe's shadow gets up as a great cat at the first hit; Predator Mark burns a paw of black lightning into the foe, gold at the fifth hit. Old: `visual.flowingMagic = false`.
+- **REPLACED (looks only):** 23 relic weapons: halberds, glaives, tridents, scythes, whips and chains; Efreeti's Kusarigama has a chain that hangs and swings. Old: `vassalForms.classicKatanas` with the add-on Classic Looks.
+- **ADMIN:** `/saiyan tree set <player> <step>`, `/saiyan tree fill <player>`, `/saiyan enter <player>`, `/saiyan forms`; `/skilltest grant <player> <skill>` for the followers' skills; `/blackcat race <player> 2` or `3`, `/blackcat ready <player>`.
+- **COST:** no new entities and no scans. Saiyan: a few lookups a hit, one race lookup every 5 s. Black Cat: one packet more a prowl, at most 672 faces. Followers: one packet a cast as before.
+- **NOT CHECKED:** several real players at once.
+
+### Dungeon puzzles
 - **NEW:** five puzzle kinds. **Ice Path:** slide over the ice to the gold tile. **Boulder Room:** push boulders out of the way; a lever puts them back. **Portal Maze:** small chambers with four portals each, only one leads on. **Water Board:** levers turn gates, the water has to reach the gold drain. **Three Spirits:** one tells the truth, one chest is real, the others bite.
 - **REPLACED:** the code lock, coloured plates, rune copy, brazier order and coloured floor no longer show their answer in their own room. It is carved on one to three things in other rooms of the floor, a part on each; a faint glimmer shows them. The Portal Maze's doors are carved the same way. After three minutes the puzzle tells you the direction and distance of a carving you have not read. If a floor has no place for a carving, the answer stands in the room as before.
 - **FIXED:** nine puzzle kinds never appeared and every board stayed at its easiest, because the puzzles still counted in steps of 200 floors and the dungeon now ends at 200. They count in steps of 40 floors now: deeper floors bring more kinds and bigger boards. Damage and penalties are the same as before.

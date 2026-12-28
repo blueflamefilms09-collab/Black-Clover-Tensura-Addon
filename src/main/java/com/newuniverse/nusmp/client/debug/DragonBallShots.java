@@ -187,6 +187,12 @@ final class DragonBallShots {
         shot("saiyan_hud", 2);
         run(60, mc -> { keepScreen = true; ClientShot.skillPage(mc, SkillType.INTRINSIC, "saiyan_prodigy"); });
         shot("page_saiyan_prodigy", 2);
+        for (String step : List.of("saiyan", "true_legendary", "ultra_ego_saiyan", "beast_saiyan")) {      // the race tree: the status menu on four of its steps
+            run(5, mc -> mc.setScreen(null));
+            cmd(60, "saiyan tree set @s " + step);
+            run(60, mc -> ClientShot.onServer(mc, mc.player, com.newuniverse.nusmp.saiyan.SaiyanProdigyHub::status));
+            shot("status_" + step, 2);
+        }
         run(20, mc -> {
             String[] items = {"dragon_radar", "ruyi_power_pole", "capsule_case_charm", "capsule_corp_capsule_case", "half_senzu_bean_charm", "seven_dragon_balls_of_shenron", "saiyan_alloy_ingot"};
             var inv = mc.player.getInventory();
