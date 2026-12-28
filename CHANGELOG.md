@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.74.0: Saiyan looks and blasts, and the finished gate of the dungeon's entrance
+
+### Dungeon
+- **FIXED:** the great gate turns as one whole disc (the old gate tiles covered half of it); the shaft's wall lights are violet lines, not white cubes; the pillar of light can be seen by day.
+
+### Dragon Ball
+- **REPLACED (looks only):** Ultimate hair is black and Beast hair silver-white; Ki Blast is a solid orb; Masenko a slim beam; tails taper to a tip; a new status menu.
+- **FIXED:** thrown blasts (Big Bang, Eraser Cannon, Light Grenade, Finish Buster and others) land on the foe you aim at instead of flying past.
+- **NEW:** three advancements: the first signature move, a lost tail, another branch.
+
 ## 7.73.0: a real entrance to the dungeon
 
 ### Dungeon
