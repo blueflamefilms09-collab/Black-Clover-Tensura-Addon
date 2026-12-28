@@ -195,3 +195,4 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - The scene `[db-wish]` now logs 36 checks: race and skills per wish, and server health against screen health.
 - Cost: one attribute packet and one health packet to that player per race change; nothing per tick.
 - Seen once, not ours: smoke self-test `avatarpath.base` failed on b52706ad (the avatar's cabin was not finished in time) and passed on a re-run of the same commit.
+- TESTED (survival, scene `[shot-dragonball] [db-evolve]`, 37 of 37 checks): the Blood Vial by right-click (used up; a second one is refused and kept), an evolution asked too early (refused), and all 13 steps through the request of Tensura's evolution button. Screen health equals server health, and race and skills are right, after each. Deeds, EP and True Hero were filled in by the script. Picture: `docs/previews/ingame/saiyan_evolutions.jpg`.
