@@ -20,6 +20,7 @@
 7. Quest-line and sigil bosses rework + model upgrade for all NPCs; Tensura armour study; Blender rebuild of all armours with before/after.
 
 ## May remove, ask first (nothing is removed until the owner answers yes)
+- **14 engravings that no item has** (asked 2026-12-28, open): Bankai, Soul Burial, Nen Vow, Gyo, Heavy Plate Discipline, Game the System, Zenkai, Ki Control, Stand Rush, Life Giver, Chakra Control, Substitution Jutsu, Armament Haki, Observation Haki. Their series (Bleach, Hunter x Hunter, Exiled Heavy Knight, Dragon Ball, JoJo, Naruto, One Piece) have no item in `relics/franchise_map.json`. They work, but only creative players can get them. Yes = 78 becomes 64.
 - Skill audit 2026-12-22: see `docs/owner/skill_audit.md` (sections A and B). Proposals only; the owner decides item by item.
 - `weapon_meshes/flat_parts_old/` (~42 MB raw): old weapon part files kept by the keep-the-old rule. Needs a yes.
 - Old/legacy sprite folders (`textures/skill_old`, any `*_old`): needs a check that nothing still references them, then a yes.

@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.relics.forge;
 
+import com.newuniverse.nusmp.item.EngravingHome;
 import com.newuniverse.nusmp.item.MagicWeaponItem;
 import com.newuniverse.nusmp.relics.RelicDef;
 import com.newuniverse.nusmp.relics.RelicSlot;
@@ -58,7 +59,7 @@ public final class ForgeEngraving {
         if (book == null || book.isEmpty()) return out;
         ItemEnchantments stored = book.get(DataComponents.STORED_ENCHANTMENTS);
         if (stored == null) return out;
-        for (Holder<Enchantment> h : stored.keySet()) if (h.is(ENGRAVING_TAG)) out.add(new Entry(h, stored.getLevel(h)));
+        for (Holder<Enchantment> h : stored.keySet()) if (h.is(ENGRAVING_TAG) && !(EngravingHome.on() && EngravingHome.bound(h))) out.add(new Entry(h, stored.getLevel(h)));
         return out;
     }
 

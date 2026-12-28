@@ -14,7 +14,9 @@
     "HeroWeaponEnchantableMixin",
     "ChunkMapEmptyMixin",
     "GameRulesOldNamesMixin",
-    "SkillShopPermitMixin"
+    "SkillShopPermitMixin",
+    "ResearcherEngravingMixin",
+    "SynthesisEngravingMixin"
   ],
   "client": [
     "client.ComingSoonTextMixin",
