@@ -405,7 +405,7 @@ public final class MindWebScreen extends Screen {
         if (!v.getString("quest").isEmpty()) text(g, "Wish: " + v.getString("quest"), px + 8, line + 31, ACC, 0.55f);
     }
 
-    private static final String[] BASES = {"Cabin", "Longhouse", "Tower", "Keep", "Pavilion", "Pagoda", "Windmill", "A-frame", "Stilt house", "Burrow", "Town house", "You pick"};
+    private static final String[] BASES = {"Cabin", "Longhouse", "Tower", "Keep", "Pavilion", "Pagoda", "Windmill", "A-frame", "Stilts", "Burrow", "Town", "You pick"};
     /** Choosing which base to ask for. */
     private boolean basing;
 
@@ -524,7 +524,7 @@ public final class MindWebScreen extends Screen {
             }
             if (basing) for (int k = 0; k < BASES.length; k++) {
                 String word = k == BASES.length - 1 ? "-1" : String.valueOf(k);
-                button(g, px + 8 + (k % 3) * 45, y + 25 + (k / 3) * 12, 43, 11, BASES[k], false, mx, my, () -> { basing = false; ask("base", sel, word); });
+                button(g, px + 8 + (k % 3) * 45, y + 24 + (k / 3) * 12, 43, 10, BASES[k], false, mx, my, () -> { basing = false; ask("base", sel, word); });
             }
             if (basing) button(g, px + 113, y + 13, 28, 11, "Back", false, mx, my, () -> basing = false);
             text(g, "Persona", px + 8, y + 75, DIM, 0.6f);
