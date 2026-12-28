@@ -239,3 +239,13 @@ Files: `follower_look/beast/`, `textures/entity/gacha/look/beast/`; the 45 files
 Limits: the hitbox stays the size of a person (they follow you through doors; wings and tail go through walls); a weapon given to them is used but not drawn. Winterfang stays a person. A humanoid form is a later idea.
 Cost: 2,689 and 2,179 faces near, 430 at the most far away: the limit every follower has. No entity, packet or server work more. Jar +0.3 MB.
 Changelog line: Primordial Dragon and Fenrir are a real dragon and a real wolf.
+CHECKED in the real game (run 52287401432): both animals and their 44 moves draw; pictures `docs/previews/ingame/followers_wolf_in_game.jpg` and `followers_dragon_in_game.jpg`. They held nearly one pose in every move, which the next section fixes.
+
+### They move like animals (owner, 2026-12-28)
+Owner: "actually like legs moving animated [...] different types of animations", "have it animated when it's doing like different skills and stuff still. Just with a wolf's body. And the same for the dragon", "actual like idle animation and body animations too".
+NEW `BeastMotion`: walk and gallop whose paws stay where they stand on the ground, leap, swim, flight, turning; idles (looks about, sniffs, shakes, stretches, paws the ground, howls, spreads its wings, sweeps its tail), the wolf sits after 16 s and howls sitting, both lie down after 45 s and sleep; four different strikes (two claws, blade or bite, tail sting) and a flinch when hurt. NEW `BeastActs`: 23 acts of the whole body (howl, roar, rear, slam, claws, bite, breath, tail stab, wing clap, leap, ...) written out for each of their 44 moves, timed to its magic.
+REPLACED: the few turns their moves had before, for body, head, wings, legs and tail (still in the files, no longer read for these parts). KEPT: moves, damage, sounds, names. FIXED: their heads turned away from what they looked at (walk source 6); the claws of Rending Pounce sit on the forelegs.
+Setting: they belong to the animals: CLIENT `followers.animalForms`=false brings back the two-legged bodies with their old moves. Admin: every move with `/skilltest`, as before; nothing new to switch on the server.
+Cost: sums on the client for followers that are drawn, no packet, no entity, no server work, nothing allocated per frame; faces unchanged. Tests: `BeastMotionTest` (planted feet do not slide, no part jumps, looks to the side it goes to, at least six idles, every move is acted from start to end).
+Limits: seen in preview films, not yet moving in the game. On the look list: the big wolf of Ragnarok Hunt and Spectral Lunge is plain grey next to the rest.
+Changelog line: Primordial Dragon and Fenrir walk, run, fly, rest and fight like real animals, and act out every skill with the whole body.

@@ -19,6 +19,7 @@ public final class BeastMoves {
             Map.entry("gleipnir_gjallar_howl", new float[]{1, 1, 1, 0.5f, 0.95f, 8, -1}),
             Map.entry("gleipnir_aurora_howl", new float[]{2.6f, 1, 1.4f, 0, 0, 5, -1}),
             Map.entry("gleipnir_iron_fang_bite", new float[]{1, 1, 1, 0.25f, 0.9f, 6, -1}),
+            Map.entry("gleipnir_rending_pounce", new float[]{1, 1, 1, 0.05f, 0.6f, 6, -1}),
             Map.entry("gleipnir_glacial_claw", new float[]{1, 1, 1, 0, 0.8f, 6, -1}),
             Map.entry("gleipnir_chain_lash", new float[]{1, 1, 1, 0, 0.5f, 6, -1}),
             Map.entry("gleipnir_snap", new float[]{1.4f, 1.1f, 1.2f, 0, 0, 5, -1}));

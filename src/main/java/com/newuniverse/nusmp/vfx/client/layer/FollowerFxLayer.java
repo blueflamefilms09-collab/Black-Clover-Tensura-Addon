@@ -66,6 +66,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         public FollowerFxData data() { return file.getNow(null); }
         /** Over, or left behind by a change of world (then its effect is no longer ticked). The clock may step back a little: the server corrects a client that ran ahead. */
         boolean over(long now) { return inst.done() || Math.abs(now - start) > inst.duration + 40; }
+        public String id() { return move.id(); }
         public float time(float partial) { return inst.ageTicks(partial); }
     }
     private static final Map<String, CompletableFuture<FollowerFxData>> FILES = new HashMap<>();

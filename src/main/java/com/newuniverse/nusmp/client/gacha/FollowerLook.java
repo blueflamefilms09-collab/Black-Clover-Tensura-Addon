@@ -6,6 +6,7 @@ import com.newuniverse.nusmp.client.SafeAdditive;
 import com.newuniverse.nusmp.gacha.FollowerGear;
 import com.newuniverse.nusmp.gacha.GachaFollowerEntity;
 import com.newuniverse.nusmp.vfx.client.VfxManager;
+import com.newuniverse.nusmp.vfx.client.follower.BeastMotion;
 import com.newuniverse.nusmp.vfx.client.follower.FollowerFxData;
 import com.newuniverse.nusmp.vfx.client.follower.FollowerLookData;
 import com.newuniverse.nusmp.vfx.client.follower.FollowerLookPose;
@@ -111,11 +112,43 @@ public final class FollowerLook {
     }
     /** How a follower stands ({@code <card>_idle}, a loop): added to the way it rests, gone while it walks or casts. */
     private static FollowerFxData idle(GachaFollowerEntity e) {
-        return !FollowerFxLayer.remade() || !IDS.contains(e.cardInfo().id()) || e.isPassenger() ? null : FollowerFxLayer.file(e.cardInfo().id() + "_idle").getNow(null);
+        return !FollowerFxLayer.remade() || !IDS.contains(e.cardInfo().id()) || e.isPassenger() || beast(e) ? null : FollowerFxLayer.file(e.cardInfo().id() + "_idle").getNow(null);
     }
     /** Two of the same card do not move as one. */
     private static float idleTime(GachaFollowerEntity e, FollowerFxData d, float partial) { return ((e.tickCount + e.getId() * 37L) % d.ticks) + partial; }
     private static float stands(float speed) { return 1f - Math.min(1f, speed * 2.5f); }
+
+    /** How the animals move: one {@link BeastMotion} each, gone with its entity. */
+    private static final Map<GachaFollowerEntity, Mover> MOVERS = new java.util.WeakHashMap<>();
+    private static final class Mover {
+        final BeastMotion motion;
+        final FollowerLookData look;
+        int at;
+        boolean swung, hurt;
+        /** The groups of the body, which a move with acts of its own leaves to {@link BeastMotion}. */
+        final boolean[] own;
+        Mover(FollowerLookData d, GachaFollowerEntity e) { look = d; motion = new BeastMotion(d, e.getId() * 7919); at = e.tickCount - 1; own = new boolean[d.groups()]; for (int g = 0; g < own.length; g++) own[g] = BeastMotion.owns(d.name(g)); }
+
+        /** Catches up with the ticks since the last frame, five at most. */
+        void follow(GachaFollowerEntity e, boolean casts) {
+            int n = Math.min(5, e.tickCount - at);
+            at = e.tickCount;
+            if (n <= 0) return;
+            if (e.swinging && !swung) motion.strike();
+            if (e.hurtTime > 0 && !hurt) motion.flinch();
+            swung = e.swinging;
+            hurt = e.hurtTime > 0;
+            boolean rides = e.isPassenger();
+            float x = (float) (e.getX() - e.xo), z = (float) (e.getZ() - e.zo), up = (float) (e.getY() - e.yo), turned = Mth.wrapDegrees(e.yBodyRot - e.yBodyRotO) * Mth.DEG_TO_RAD;
+            for (; n > 0; n--) motion.tick(rides ? 0f : Mth.sqrt(x * x + z * z), rides ? 0f : up, turned, rides || e.onGround(), e.isInWater() && !e.onGround(), !casts);
+        }
+    }
+    private static Mover mover(GachaFollowerEntity e, FollowerLookData d, boolean casts) {
+        Mover m = MOVERS.get(e);
+        if (m == null || m.look != d) MOVERS.put(e, m = new Mover(d, e));
+        m.follow(e, casts);
+        return m;
+    }
 
     /** How much of the pose of a move counts at a moment: it comes and goes within three ticks. */
     private static float share(float t, float ticks) { return Mth.clamp(Math.min(t, ticks - t) / 3f, 0f, 1f); }
@@ -291,14 +324,23 @@ public final class FollowerLook {
             FollowerFxData fx = cast == null ? shot(e, partial) : cast.data();
             float t = fx == null ? 0f : cast == null ? e.sinceShot(partial) : cast.time(partial), w = fx == null ? 0f : cast == null ? e.shotShare(t) : share(t, fx.ticks);
             FollowerFxData stand = detail < 2 ? idle(e) : null;
+            Mover animal = beast(e) && d.find("beast") >= 0 ? mover(e, d, fx != null) : null;
+            if (animal != null) animal.motion.cast(cast == null || fx == null ? null : cast.id(), t, fx == null ? 0f : fx.lift(t));
+            boolean[] own = animal != null && animal.motion.acts() ? animal.own : null;
             boolean turns = fx != null && !fx.turns.isEmpty(), sways = stand != null && !stand.turns.isEmpty();
             float at0 = sways ? idleTime(e, stand, partial) : 0f, still = sways ? stands(speed) * (1f - w) : 0f;
             if (turns || sways) for (int g = 0; g < d.groups(); g++) {
-                float[] r = turns ? fx.turns.get(d.name(g)) : null, s = sways ? stand.turns.get(d.name(g)) : null;
+                float[] r = turns && (own == null || !own[g]) ? fx.turns.get(d.name(g)) : null, s = sways ? stand.turns.get(d.name(g)) : null;
                 for (int a = 0; a < 3; a++) moved.cast[g * 3 + a] = (r == null ? 0f : fx.slide(r, a, t) * w) + (s == null ? 0f : stand.slide(s, a, at0) * still);
             }
+            if (animal != null) {
+                animal.motion.apply(moved, partial, 1f - w);
+                java.util.Arrays.fill(limb, FollowerFxData.LEG_R * 3, FollowerFxData.LEG_R * 3 + 3, 0f);                // its legs are not the player model's
+                java.util.Arrays.fill(limb, FollowerFxData.LEG_L * 3, FollowerFxData.LEG_L * 3 + 3, 0f);
+            }
             moved.set(d, limb, age, Math.min(1f, speed), detail < 2);
-            if (turns || sways) java.util.Arrays.fill(moved.cast, 0f);
+            if (turns || sways || animal != null) java.util.Arrays.fill(moved.cast, 0f);
+            if (animal != null) java.util.Arrays.fill(moved.shift, 0f);
             boolean mine = beast(e) || FollowerGear.ownWeapon(e.cardInfo(), e.getMainHandItem()), other = FollowerGear.ownWeapon(e.cardInfo(), e.getOffhandItem());
             for (int g = 0; g < d.groups(); g++) {
                 float[] m = moved.m;
@@ -307,6 +349,7 @@ public final class FollowerLook {
                 limbs[d.limb(g)].mul(at[g], at[g]);
                 hidden[g] = d.held(g) == FollowerLookData.MAIN_HAND && !mine || d.held(g) == FollowerLookData.OFF_HAND && !other;
                 if (fx != null) for (FollowerFxData.Away a : fx.away) if (t >= a.from() && t <= a.to() && a.group().equals(d.name(g))) hidden[g] = true;
+                if (animal != null && animal.motion.mouth() > 0.3f && d.name(g).equals("jaw_blade")) hidden[g] = true;      // it lets go of the blade to howl and to bite
             }
             float[] bow = turns ? fx.turns.get("draw") : null;                                        // how far the string is back, and whether an arrow lies on it
             pull = bow == null ? 0f : fx.slide(bow, 0, t) * w;
