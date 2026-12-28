@@ -29,3 +29,12 @@
 - The film's flash for light is a white overexposure of one tick (no longer black and white); the world is dimmed in neutral grey. conviction_dark keeps the inverted tick.
 - The first two whip lashes go out 2.6 ticks after their crack, so that it reads as one whip.
 - The version before is in `v2_orange/` (java files as .txt).
+
+# Repairs and Demon Light (the version before them is in `v3_recolour/`)
+- **HqDark** = five pages of the existing Demon Light book, under their existing ids: light_sword_of_judgment, light_shaft_of_divine_punishment, demon_arrows_of_judgment, bright_judgment_whip, demon_heaven_splitting_flash. The strokes are HqPatry's with `HqLight.dark` on; `turn()` changes the colours afterwards. HqDark needs HqPatry and HqLight.
+- bright_judgment_whip has the same id in the Light and in the Demon Light book: the picture must be chosen by the book.
+- The drawn lengths, ticks and sizes of the five are those of the Light pages. The Demon Light server numbers differ (its shaft charges 1.2 s, its whip lashes twice, 5 to 8 shards): fit `dur`, the number of lashes and the hit ticks to that book when wiring; do not change the server for the picture.
+- Heaven-Splitting Flash draws a cloud deck and a rift 9 blocks up, from 5 to 75 blocks ahead: in a cave or under a roof it must be left out (check the sky over the target), and it must not be culled by the box of the effect.
+- Clover Bow in first person now sits on the right; the arrow model (light_bolt) has a slim pointed head.
+- Arrows of Judgment: a stuck arrow burns down and splinters 1 to 6 ticks after landing (picture only).
+- Ground scars of all light pages are slimmer (`HqLight.scar`), also on pages that were not filmed again.

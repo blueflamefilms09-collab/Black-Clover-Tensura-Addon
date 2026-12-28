@@ -55,3 +55,9 @@ Both hands stay on the grip until the throw. In the game both arms must aim at t
 **lamp_of_avior (44)** 0-6 right arm straight up, palm flat under the light | 6, 10.5, 14.5, 18, 21, 23.5 each jerk of the light pushes the arm down a little and he pushes it back up, knees give | 24-26 pulls the hand down to the head, body small | 26 arm and chest are thrown open, left arm too | 26-34 stays open | 34-44 sinks. Legs: from closed to wide at 26.
 **avior_lamp (15 and 18)** 0-4 right palm up beside the head, left hand points at the foe | 4-7 arm goes back behind the head, body turned 30 | 7-9 throws overarm, left arm goes down and back | 9-16 follows through past the hip | 16-26 straightens. Legs: left leg lifts at 5, steps ahead at 8.
 **protecting_light (40)** 0-3 right arm brings the sword up from the hip | 3-11 held straight up, left hand laid flat on the blade's root, light climbs | 11 a short jerk upward, on the toes | 11-14 stands, head turns to the friends on both sides | 14-30 holds | 30-40 lowers it. Legs: closed, on the toes at 11.
+
+## Repairs
+- heaven_splitting_flash: arm stretched and still from tick 0 (the hair of light hangs on the finger), at 8 the arm is knocked back a hand's width, at 10 to 16 it is torn up to the sky, following the cut; sinks 18 to 26.
+- lumiere_clover_bow, first person: the bow arm is stretched on the right side, the drawing hand leaves the picture to the right.
+- lumiere_greatsword, first person: at 15.5 to 17.5 both hands carry the sword over to the right shoulder, throw at 19, hands drop out of the picture at once.
+- Demon Light pages: as the pages of Patry, but bent forward, fingers clawed, every movement begins with a jerk and stops dead.

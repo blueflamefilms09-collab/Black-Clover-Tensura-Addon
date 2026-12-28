@@ -14,6 +14,8 @@ final class HqLight extends MagicArt {
     static final float TAU = 6.2832f, PI = 3.1416f;
     /** How high the ground lies in the frame of the part that is drawn: under a hand, on the ground itself, under the middle of a body. */
     static float G = -1.47f;
+    /** The same pages in black light (HqDark). */
+    static boolean dark;
     static final int KIT = NAMES.length - 1;
     static final PaintFigure VERDICT = new PaintFigure("light_verdict", KIT), PLAIN = new PaintFigure("light_verdict_s", KIT), BLACK = new PaintFigure("light_black", KIT), KING = new PaintFigure("light_king", KIT), CLOD = new PaintFigure("light_clod", KIT);
     static final float[] SEE = new float[10];
@@ -130,7 +132,7 @@ final class HqLight extends MagicArt {
     /** A scar in the ground from one place to another: torn black, embers in it that go out, turf heaved up along it. */
     static void scar(MagicMesh m, float x0, float z0, float x1, float z1, float w, float e, float left, int slabs, int fire, int salt) {
         if (e <= 0 || left <= 0) return; float run = ease(e / 2.5f), dx = x1 - x0, dz = z1 - z0, l = (float) Math.sqrt(dx * dx + dz * dz), ux = dx / l, uz = dz / l, cool = clamp((e - 2) / 15);
-        for (int o = 1; o < 3; o++) { for (int i = 0; i <= 12; i++) { float f = i / 12f * run, k = w * (o == 1 ? 0.62f : 0.42f) * (float) Math.pow(sin(PI * (0.03f + 0.94f * i / 12f)), 0.5f), j = w * 0.35f * (rnd(i, salt) - 0.5f); for (int c = -1; c <= 1; c += 2) { float b = j + c * k * (0.75f + 0.5f * rnd(i * 2 + c, salt + 1)); m.node(x0 + dx * f - uz * b, G + 0.012f * (o + 1), z0 + dz * f + ux * b, .5f, .5f, alpha(o == 1 ? fire : HOT, left * (1 - 0.9f * cool))); } } m.net(SOFT, false, 2); }
+        for (int o = 1; o < 3; o++) { for (int i = 0; i <= 12; i++) { float f = i / 12f * run, k = w * (o == 1 ? 0.40f : 0.26f) * (float) Math.pow(sin(PI * (0.03f + 0.94f * i / 12f)), 0.5f), j = w * 0.18f * (rnd(i, salt) - 0.5f); for (int c = -1; c <= 1; c += 2) { float b = j + c * k * (0.9f + 0.2f * rnd(i * 2 + c, salt + 1)); m.node(x0 + dx * f - uz * b, G + 0.012f * (o + 1), z0 + dz * f + ux * b, .5f, .5f, alpha(o == 1 ? fire : HOT, left * (1 - 0.9f * cool))); } } m.net(SOFT, false, 2); }
         for (int i = 0; i < slabs; i++) {
             float f = clamp((i + 0.9f * rnd(i, salt + 5)) / slabs * 0.9f + 0.05f), q = (e - 2.5f * f) / 2.6f; if (q <= 0) continue; float side = rnd(i, salt + 6) < 0.5f ? 1 : -1, sw = 0.16f + 0.55f * rnd(i, salt + 7) * rnd(i, salt + 8), tilt = (0.15f + 0.9f * rnd(i, salt + 9)) * (ease(q) + 0.35f * sin(PI * clamp(q))), off = side * (0.10f + 0.4f * rnd(i, salt + 10));
             turn = (float) Math.atan2(uz, ux) + 1.2f * (rnd(i, salt + 11) - 0.5f); slab(m, x0 + dx * f - uz * off, z0 + dz * f + ux * off, side, 0.14f + 0.34f * rnd(i, salt + 12), sw, tilt, i + salt, left);
@@ -333,7 +335,7 @@ rough(m, x - 0.2f, 0.7f, 0, 0.42f, 6.8f * p, 0.95f * p, (e + 0.5f) / 9, 7, GLOW,
     static final float HAND = 17;
     static void hold(float t) {
         float rise = smooth((t - 2.5f) / 6), swing = smooth((t - 8) / 5), cast = clamp((t - 16.6f) / (FREE - 16.6f)), up = eyes ? 0.105f : 1.72f, a = mix(-PI / 2, up, swing) - up * cast * cast;
-        gx = mix(mix(0.62f, 0.10f, swing), 0.95f, cast * cast); gy = mix(mix(-0.75f, 0.10f, rise), 0.52f, swing) - 0.42f * cast * cast; gz = 0; if (eyes) { gx += 0.75f * (1 - swing) + 0.9f * cast; gy += -0.40f * rise * (1 - swing) + 0.62f * swing - 0.22f * cast; gz = 1.0f * (1 - swing) + 2.6f * swing * (1 - swing) + 0.35f * cast; } tx = cos(a); ty = sin(a);
+        gx = mix(mix(0.62f, 0.10f, swing), 0.95f, cast * cast); gy = mix(mix(-0.75f, 0.10f, rise), 0.52f, swing) - 0.42f * cast * cast; gz = 0; if (eyes) { gx += 0.75f * (1 - swing) + 0.9f * cast; gy += -0.40f * rise * (1 - swing) + 0.62f * swing - 0.22f * cast; gz = 1.0f * (1 - swing) + 2.6f * swing * (1 - swing) + 1.5f * smooth((t - 15.5f) / 2); } tx = cos(a); ty = sin(a);
         size = 0.050f + 0.036f * ease((t - 9) / 6) + 0.070f * smooth((t - 17) / 5); turned = 0.95f * smooth((t - 16.6f) / 3);
     }
     static void king(MagicMesh m, float t, float dur, float len, float p) {
@@ -341,17 +343,18 @@ rough(m, x - 0.2f, 0.7f, 0, 0.42f, 6.8f * p, 0.95f * p, (e + 0.5f) / 9, 7, GLOW,
         float full = 62, tip = full * size;
         well(m, t);
         shade(m, smooth((t - 9) / 4) * (1 - smooth((t - 17) / 3)), 6.5f, LEMON);
-        float x = gx + tx * HAND * size, y = gy + ty * HAND * size, z = gz, dirX = tx, dirY = ty, low = -99, top = 99, shake = 0.02f * smooth((t - 12) / 3) * (1 - smooth((t - 16) / 1));
+        float aside = 0, x = gx + tx * HAND * size, y = gy + ty * HAND * size, z = gz, dirX = tx, dirY = ty, low = -99, top = 99, shake = 0.02f * smooth((t - 12) / 3) * (1 - smooth((t - 16) / 1));
         if (t < 9.5f) low = G - y;                                                    // it is still in the ground of light
         if (t > FREE) {
             float k = clamp((t - FREE) / (HIT - FREE)), after = t - HIT, dive = ease(after / 2.4f), a = -0.24f * smooth(k * 2.5f) - 0.80f * dive; dirX = cos(a); dirY = sin(a);
             float nose = mix(gx + tip + HAND * size, len + 0.3f, k * k * 0.4f + k * 0.6f) + 0.9f * dive; x = nose - dirX * tip; y = mix(mix(gy + ty * HAND * size, 0.1f - dirY * tip, smooth(k * 1.7f)), -1.9f - dirY * tip, dive); z = gz * (1 - k);
             if (after > 0) { float w = 0.10f * (float) Math.exp(-after * 0.35f) * sin(after * 3); y += w; float b = smooth((t - 37) / 11); top = mix(1.6f, -tip * 0.98f, b); shake = 0; }
+            if (eyes) { float side = 0.50f * smooth(k * 3) * (1 - 0.5f * dive); aside = -sin(side) * dirX; dirX *= cos(side); x = nose - dirX * tip; z = z * 0.5f - aside * tip; }   // seen from inside it comes past his right shoulder; the point is still on the foe
         }
-        if (t > 2.5f && top > -tip * 0.9f) sword(m, KING, x + shake * sin(t * 9), y + shake * sin(t * 8), z + shake * sin(t * 11), dirX, dirY, 0, size, t > FREE ? 0.95f - 0.6f * ease((t - HIT) / 2.4f) : turned, low, top, 0.35f);
+        if (t > 2.5f && top > -tip * 0.9f) sword(m, KING, x + shake * sin(t * 9), y + shake * sin(t * 8), z + shake * sin(t * 11), dirX, dirY, aside, size, t > FREE ? 0.95f - 0.6f * ease((t - HIT) / 2.4f) : turned, low, top, 0.35f);
         float shine = smooth((t - 2) / 3) * (1 - smooth((t - 38) / 8));
-        for (int i = 0; i < 3; i++) { float f = (0.2f + 0.3f * i) * tip; m.halo(x + dirX * f, Math.max(G + 0.3f, y + dirY * f), z, 1 + tip * 0.1f, tip * 0.24f, alpha(i == 1 ? SKY : LEMON, 0.38f * shine)); }
-        if (top > 0.5f && t > 8) for (int i = 0; i < 2; i++) burn(m, x, Math.max(G, y), z, dirX, dirY, 0, tip, size * (i == 0 ? 17 : 12), t * (1 + i * 0.4f), i * 3 + 1, i == 0 ? SKY : LEMON, i == 0 ? ROYAL : GOLD, shine * (1 - smooth((t - 36) / 6)));
+        for (int i = 0; i < 3; i++) { float f = (0.2f + 0.3f * i) * tip; m.halo(x + dirX * f, Math.max(G + 0.3f, y + dirY * f), z + aside * f, 1 + tip * 0.1f, tip * 0.24f, alpha(i == 1 ? SKY : LEMON, 0.38f * shine)); }
+        if (top > 0.5f && t > 8) for (int i = 0; i < 2; i++) burn(m, x, Math.max(G, y), z, dirX, dirY, aside, tip, size * (i == 0 ? 17 : 12), t * (1 + i * 0.4f), i * 3 + 1, i == 0 ? SKY : LEMON, i == 0 ? ROYAL : GOLD, shine * (1 - smooth((t - 36) / 6)));
         if (eyes && t > 10 && t < 20) skylight(m, t);
         if (t > 9 && t < FREE) for (int i = 0, n = m.some(30, 12); i < n; i++) {     // light is drawn up into it
             float q = frac(t * 0.10f + rnd(i, 201)), a = TAU * rnd(i, 202), r = 3.2f * (1 - q) * (1 - q) + 0.2f, h = tip * (0.2f + 0.8f * rnd(i, 203)) * q; m.streak(SPARK, true, x + cos(a) * r + dirX * h, G + 0.2f + (gy - G + dirY * tip * rnd(i, 203)) * q, sin(a) * r, -cos(a) * 0.3f, 0.5f, -sin(a) * 0.3f, 0.055f, alpha(ROYAL, 0), alpha(i % 3 == 0 ? SKY : HOT, smooth(q * 4) * (1 - q)));

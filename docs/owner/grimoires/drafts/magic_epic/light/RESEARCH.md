@@ -41,6 +41,8 @@ Sources: [W] ja.wikipedia, list of Black Clover characters (https://ja.wikipedia
 
 New drafts, no page in the mod yet: `conviction_dark` (exclusive to dark elf Patry), `lumiere_greatsword` (exclusive to Lumiere). Also missing: Lumiere's clover bow and ride, black versions of the Ray and the Arrows.
 
+Black light (dark elf): five of these pages already exist in the mod's Demon Light book (sword, shaft, arrows, whip, flash) and are drawn by HqDark. That the black whip and the black flash are the mod's own ideas is said by the book's text for the flash and the arrows; for the whip no source was found.
+
 ## (c) Not known
 - Whether the first spell should stay on the Drowa compound page or get a page of its own: owner's choice.
 - The exact arm movement of any of these in the anime: no video could be watched. The movements in MOVES.md are ours, after the descriptions.
