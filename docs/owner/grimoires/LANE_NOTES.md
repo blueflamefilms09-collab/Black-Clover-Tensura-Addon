@@ -802,3 +802,6 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - `BarrierArts.lock` (Spatial Lock): bosses are slowed for 1 second, the page text says 2 seconds. Text or number: ask the owner (balance).
 - Cotton: the hits of Sleeping Sheep Strike and Sheep Bondage are drawn where the caster aims, not on the foe.
 - Every folder in `drafts/magic_art` lists more of these under "needs code" in its `wiring.md`.
+- `DiceBook.gamblersFallacy`: after a rolled 1 the later dice are still shown and can fumble again (they do no damage); the check comes too late.
+- `random_encounter` (Game): the board is sent 4 blocks wide but hurts within 6 blocks; the new drawing is drawn at 6.
+- Demon Water, Drowned Chains: sends its floor effect from the caster's eye to the target, so the old look draws it at the eye.
