@@ -77,6 +77,7 @@ public final class ClientShot {
 
     public static void init() {
         if (!ON) return;
+        if ("multi".equals(System.getenv("CLIENTSHOT_SCENE"))) { MultiShots.init(); return; }          // several clients on one server: tools/ci/multiplayer.py
         started = System.nanoTime();
         NeoForge.EVENT_BUS.addListener(ClientShot::tick);
         NeoForge.EVENT_BUS.addListener(ClientShot::equipmentChanged);
