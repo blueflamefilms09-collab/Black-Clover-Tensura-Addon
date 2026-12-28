@@ -151,7 +151,7 @@ public final class PaintingBook {
         Vec3 at = t != null ? t.position() : GrimoireBook.aim(p, 24);
         b.castCircle(p, 1.2f);
         art(p, SpellLooks.SPRING, SpellLooks.CAST, VfxShape.PAINT_STROKE, p.getEyePosition(), at, EARTH, 14, 0.6f);
-        Vec3 ahead = new Vec3(at.x - p.getX(), 0, at.z - p.getZ()).normalize();
+        Vec3 ahead = Vec3.directionFromRotation(0, p.getYRot());
         art(p, SpellLooks.GIANT_ARM, SpellLooks.HIDE, VfxShape.PAINT_BEAST, at, at.add(0, 3, 0), EARTH, 30, 1.8f);
         art(p, SpellLooks.GIANT_ARM, SpellLooks.CAST | SpellLooks.EXTRA, VfxShape.PAINT_BEAST, at.subtract(ahead.scale(4)), at, EARTH, 32, 1.8f);
         SpellRuntime.later(p.serverLevel(), 10, () -> {
@@ -219,8 +219,8 @@ public final class PaintingBook {
         List<LivingEntity> foes = GrimoireBook.around(p, p.position(), 16 * PaintStudio.size(i, p));
         foes.sort((x, y) -> Double.compare(x.distanceToSqr(p), y.distanceToSqr(p)));
         int[] cols = {FIRE, 0xFF4AA8FF, WIND, EARTH, BOLT};
-        Vec3 mark = foes.isEmpty() ? GrimoireBook.aim(p, 20) : foes.get(0).getBoundingBox().getCenter();
-        art(p, SpellLooks.QUINTET, SpellLooks.CAST | SpellLooks.EXTRA, VfxShape.PAINT_STROKE, p.getEyePosition().add(0, 2.2, 0), mark, 0xFFF6C8, 30, 1f);
+        Vec3 mark = foes.isEmpty() ? GrimoireBook.aim(p, 20) : foes.get(0).position();
+        art(p, SpellLooks.QUINTET, SpellLooks.CAST | SpellLooks.EXTRA, VfxShape.PAINT_STROKE, p.position().add(0, 1, 0), mark.add(0, 1, 0), 0xFFF6C8, 30, 1f);
         for (int k = 0; k < 5; k++) {
             LivingEntity t = foes.isEmpty() ? null : foes.get(k % foes.size());
             Vec3 at = t != null ? t.getBoundingBox().getCenter() : GrimoireBook.aim(p, 20).add((k - 2) * 1.5, 0, 0);

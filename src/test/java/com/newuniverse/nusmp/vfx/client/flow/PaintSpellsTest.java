@@ -25,7 +25,8 @@ class PaintSpellsTest {
                 for (int i = 0; i < m.quads() * 12; i++) assertTrue(Math.abs(m.pos[i]) < 200, id + " at " + t);
                 }
             }
-            assertTrue(most > 10 && most < MagicMesh.MAX_QUADS, id + " faces: " + most);
+            boolean figure = part[0] == SpellLooks.GIANT_ARM || part[0] == SpellLooks.VALHALLA || part[0] == SpellLooks.GODS_GAME && part[1] == SpellLooks.BURST;
+            assertTrue(most > (figure ? 800 : 10) && most < MagicMesh.MAX_QUADS, id + " faces: " + most);
         }
     }
 }
