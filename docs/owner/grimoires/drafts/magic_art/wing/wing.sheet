@@ -1,0 +1,19 @@
+# page part dur size len
+attribute_bolt cast 14 0.6 20
+attribute_bolt burst 20 1 8
+attribute_cut cast 18 1.2 10
+attribute_field zone 120 4.5 10
+attribute_domain zone 40 4.2 0
+attribute_guard burst 180 1 0
+wing_dash cast 12 1 12
+feather_storm zone 40 3 0
+hawk_strike cast 24 1.2 18
+hawk_strike burst 24 1 8
+feather_flick cast 24 0.9 38
+feather_flick burst 20 1.2 8
+wing_downbeat zone 24 3.5 0
+glide_grace zone 40 7 0
+wing_soaring_leap zone 30 3 0
+wing_talon_rake cast 14 1.25 5
+feather_mantle burst 200 1 0
+skyward_gale zone 26 5 0

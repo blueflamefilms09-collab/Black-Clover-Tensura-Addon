@@ -32,6 +32,7 @@ crevice_men SPATIAL_FX1=cast
 blackout SPATIAL_RIFT=cast
 rift_burst SPATIAL_FX3=burst
 different_dimension_sphere SPATIAL_FX2=zone
+rift_step SPATIAL_RIFT=cast:26
 ```
 
 No server code change is required: `SpellArts` tags the effects, and an art burst sent at a ground point is already raised by 1. `MAGIC_CIRCLE` (castCircle) is left as it is everywhere.
@@ -68,8 +69,11 @@ The traces are in the drawing: Finral's finger writes the ring (wingbeat, at the
 | rift_burst | SPATIAL_FX3 c -> c+1, 24, r/3 = 1.33 | burst (reaches about p*3 = 4) | none | nothing | original |
 | different_dimension_sphere | SPATIAL_FX2 pos -> +1y, up to 60, about 1.5 | zone (r = power) | none | nothing | wiki category name only; look own |
 
+## rift_step (added after the first 19)
+Server: SPATIAL_RIFT from+1 -> dest+1, 12 ticks, power 1. Drawn as a cast over 26 ticks: two jagged tears aslant (where he left and just behind where he comes out), three flat shapes of him on the way, tiles of space lighting on the ground. No figure models, no new texture. Needs code: nothing. Source: original (`docs/magic/pages15_batch6.md`). Not happy with: the two shapes left behind are thin and small from the side; the tears are flat sheets.
+
 ## Left
-- `rift_step` (not in the first 19). `dimensional_armour` (worn form, the model draws it) and `ultimate_spatial` (skipped by instruction).
+- `dimensional_armour` (worn form, the model draws it) and `ultimate_spatial` (skipped by instruction).
 
 ## Seen in the server code, worth a look
 `SpatialArmourCast.on()` does nothing since 1.99.0, so Dimensional Armour sends one `SPATIAL_FX3` flash and the Gate Garb aura (`client/aura/SpatialAura`) appears never to be switched on.

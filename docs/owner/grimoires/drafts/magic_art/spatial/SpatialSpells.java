@@ -10,7 +10,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 final class SpatialSpells extends MagicArt {
     private static final String[] PAGES = {"fallen_angel_wingbeat", "fallen_angel_gate", "space_cut", "unopening_red_room", "myriad_black", "door_of_fate", "domination",
         "langris_archangel_crash", "langris_archangel_annihilation", "langris_spatial_auto_guard", "archangel_shootdown", "archangel_destruction",
-        "gate_strike", "gate_swap", "dimension_collapse", "crevice_men", "blackout", "rift_burst", "different_dimension_sphere"};
+        "gate_strike", "gate_swap", "dimension_collapse", "crevice_men", "blackout", "rift_burst", "different_dimension_sphere", "rift_step"};
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure WING = new PaintFigure("spatial_wing", KIT), FEATHER = new PaintFigure("spatial_feather", KIT), FRAME = new PaintFigure("spatial_doorframe", KIT),
         LEAF_DOOR = new PaintFigure("spatial_doorleaf", KIT), WALL = new PaintFigure("spatial_redwall", KIT);
@@ -35,6 +35,7 @@ final class SpatialSpells extends MagicArt {
             case 13 -> swap(m, t, dur, len, p);
             case 15 -> crevice(m, t, dur, len, p);
             case 16 -> blackout(m, t, dur, len, p);
+            case 19 -> riftStep(m, t, dur, len, p);
             default -> { return false; }
         }
         return true;
@@ -229,6 +230,72 @@ final class SpatialSpells extends MagicArt {
         for (int i = 0, n = m.some(10, 4); i < n; i++) { float f = frac(t * 0.018f + rnd(i, 2)), a = i * 2.39996f; square(m, cos(a) * (0.5f + rnd(i, 5)) * p, 0.1f + 3.2f * f * p, sin(a) * 1.5f * p, 1, 0, 0, 0.09f * p * sin(PI * f), a + t * 0.05f, NIGHT, LAV, left * smooth(t / 14)); }
         PaintFigure.rest();
         for (int i = 0, n = m.some(5, 2); i < n; i++) { float f = frac(t * 0.011f + i * 0.37f), a = i * 2.39996f + t * 0.02f; FEATHER.draw(m, 0.4f * sin(a), 3.4f * p * (1 - f), (i % 2 == 0 ? 1 : -1) * (1.3f + 0.7f * rnd(i, 3)) * p, 0.045f * p, a, sin(t * 0.1f + i) * 0.9f, -99, 99, 0.1f, alpha(WHITE, spread * sin(PI * f))); }
+    }
+
+    // ------------------------------------------------------------------ Finral: Rift Step
+    private static final float SLANT = 0.55f;                                             // the tears stand aslant, so they are seen from the side too
+    /** A crack torn in space across x: pointed at both ends, forked like glass, night and stars behind it, two white lips bent apart. */
+    private static void tear(MagicMesh m, float x, float wide, float high, float t, float left) {
+        if (left < 0.04f || wide < 0.02f) return;
+        for (int i = 0; i <= 10; i++) {
+            float v = i / 10f, bulge = sin(PI * v), mid = (i % 2 == 0 ? 0.13f : -0.12f) * bulge, w = wide * bulge * (i % 2 == 0 ? 0.82f : 1.45f);
+            X[i] = x; Y[i] = -1 + high * v; Z[i] = mid - w * 0.5f; W[i] = mid + w * 0.5f;
+        }
+        for (int i = 0; i <= 10; i++) { float c = (Z[i] + W[i]) * 0.5f; m.node(x + SLANT * Z[i], Y[i], Z[i], 0.5f, 0.5f, alpha(DEEP, 0.97f * left)); m.node(x + SLANT * c, Y[i], c, 0.5f, 0.5f, alpha(NIGHT, 0.98f * left)); m.node(x + SLANT * W[i], Y[i], W[i], 0.5f, 0.5f, alpha(DEEP, 0.97f * left)); }
+        m.net(SOFT, false, 3);
+        for (int i = 0; i <= 10; i++) m.sprite(SPARK, true, x - 0.02f + SLANT * mix(Z[i], W[i], 0.2f + 0.6f * rnd(i, 7)), Y[i] + 0.1f, mix(Z[i], W[i], 0.2f + 0.6f * rnd(i, 7)), (i % 2 == 0 ? 0.22f : 0.12f) * sin(PI * i / 10f) * left, t * 0.2f + i, alpha(PALE, left));
+        for (int s = -1; s < 2; s += 2) {
+            for (int i = 0; i <= 10; i++) m.point(x - 0.03f + SLANT * (s < 0 ? Z[i] : W[i]), Y[i], s < 0 ? Z[i] : W[i], 0.02f + 0.13f * left * sin(PI * i / 10f), alpha(WHITE, left));
+            m.ribbon(RIBBON, false, 0, 0.5f);
+            for (int i = 0; i <= 10; i++) m.point(x - 0.25f + SLANT * (s < 0 ? Z[i] : W[i]), Y[i] + 0.12f, (s < 0 ? Z[i] : W[i]) + s * 0.3f * sin(PI * i / 10f), 0.02f + 0.07f * left * sin(PI * i / 10f), alpha(LAV, left));
+            m.ribbon(RIBBON, false, 0, 0.5f);
+            for (int e = 0; e < 3; e++) {                                                  // cracks running off into the air
+                int i = 3 + e * 2; float z0 = s < 0 ? Z[i] : W[i], l = (0.5f + 0.5f * rnd(e, s + 3)) * wide;
+                float cx = x + SLANT * z0; m.point(cx, Y[i], z0, 0.07f * left, alpha(PALE, left)); m.point(cx + SLANT * s * l * 0.6f, Y[i] + 0.3f - 0.2f * e, z0 + s * l * 0.6f, 0.045f * left, alpha(LAV, left)); m.point(cx + SLANT * s * l * 1.4f, Y[i] + 0.15f - 0.25f * e, z0 + s * l * 1.4f, 0.004f, alpha(LAV, 0));
+                m.ribbon(RIBBON, false, 0, 0.5f);
+            }
+        }
+        for (int i = 0, n = m.some(10, 5); i < n; i++) { float a = i * 2.39996f, f = frac(t * 0.05f + rnd(i, 3)), q = (i % 2 == 0 ? 1 : -1) * wide * (0.9f + 1.1f * f); square(m, x - 0.05f, -0.6f + high * 0.8f * rnd(i, 1), q, 1, 0, 0, 0.14f * sin(PI * f) * left, a + t * 0.1f, NIGHT, i % 3 == 0 ? WHITE : LAV, left); }
+    }
+
+    /** One flat pane of a person left behind by the step. */
+    private static void pane(MagicMesh m, float x, float y, float z, float hz, float hy, float lean, float left) {
+        float a = x - SLANT * hz, b = x + SLANT * hz;
+        face(m, a + lean, y, z - hz, b + lean, y, z + hz, b, y + hy, z + hz, a, y + hy, z - hz, alpha(DEEP, 0.85f * left), alpha(LAV, 0.9f * left));
+        m.point(a + lean, y, z - hz, 0.035f, alpha(PALE, left)); m.point(a, y + hy, z - hz, 0.035f, alpha(PALE, left)); m.point(b, y + hy, z + hz, 0.035f, alpha(PALE, left)); m.point(b + lean, y, z + hz, 0.035f, alpha(PALE, left)); m.point(a + lean, y, z - hz, 0.035f, alpha(PALE, left));
+        m.ribbon(RIBBON, false, 0, 0.5f);
+    }
+
+    /** Rift Step: a tear opens where you stood, your shape stays behind twice on the way, and you come out between the lips of a second tear that closes behind you. */
+    private static void riftStep(MagicMesh m, float t, float dur, float len, float p) {
+        float left = 1 - smooth((t - dur + 6) / 6);
+        float first = ease((t + 1) / 4) * (1 - smooth((t - 9) / 7)), second = ease((t - 2) / 4) * (1 - smooth((t - dur + 9) / 8));
+        tear(m, 0.15f, 1.15f * p * first, 4.0f * p, t, first);
+        float exit = Math.max(0.3f, len - 1.1f);
+        tear(m, exit, 1.3f * p * second, 4.0f * p, t + 5, second);
+        for (int k = 1; k <= 3; k++) {                                                   // the shapes left behind
+            float f = k / 4f, age = (t - 1 - 4 * f) / (dur * 0.6f);
+            if (age < 0 || age >= 1) continue;
+            float x = len * f, on = (1 - age) * left, z = (k % 2 == 0 ? -0.18f : 0.18f);
+            pane(m, x, 0.42f, z, 0.25f, 0.5f, 0, on);                                    // head
+            pane(m, x, -0.32f, z, 0.27f, 0.72f, -0.06f, on);                             // body
+            pane(m, x + 0.05f, -1.0f, z - 0.14f, 0.12f, 0.66f, -0.4f, on); pane(m, x - 0.05f, -1.0f, z + 0.14f, 0.12f, 0.66f, 0.4f, on);      // legs in mid stride
+            square(m, x, -0.96f, 0, 0, 1, 0, 0.8f * (1 + age), k * 0.5f + age * 2, alpha(NIGHT, 0.6f), LAV, on);
+        }
+        float go = ease(t / 4);                                                          // the folded way between: tiles of space light up one after another
+        for (int i = 1; i <= 6; i++) {
+            float f = i / 7f, age = (t - 4 * f) / 14; if (age < 0 || age >= 1) continue;
+            square(m, len * f, -0.95f, (i % 2 == 0 ? 0.55f : -0.55f), 0, 1, 0, 0.5f * (1 - age * 0.5f), 0.785f + age, alpha(NIGHT, 0.85f), i % 2 == 0 ? WHITE : LAV, (1 - age) * left);
+        }
+        for (int i = 0, n = m.some(16, 8); i < n; i++) {                                  // splinters of space rushing through the fold
+            float f = frac(i / (float) n + t * 0.09f) * go, a = i * 2.39996f, on = left * (1 - smooth((t - 9) / 8)) * sin(PI * clamp(f));
+            if (on > 0.03f) line(m, len * f, 0.05f + sin(a) * 0.55f, cos(a) * 0.55f, len * f + 0.7f, 0.05f + sin(a) * 0.55f, cos(a) * 0.55f, 0.07f * on, alpha(i % 3 == 0 ? WHITE : LAV, on), RIBBON, false);
+        }
+        if (t > 3) {
+            float e = (t - 3) / (dur - 6);
+            ripple(m, len, -0.93f, 0, 0, 1, 0, 2.4f * p, e, PALE);
+            for (int i = 0, n = m.some(12, 6); i < n; i++) { float a = i * 2.39996f, q = (0.8f + 1.8f * ease(e)) * p; if (e < 1) square(m, len + cos(a) * q, -0.7f + 1.6f * rnd(i, 4) * ease(e), sin(a) * q, cos(a), 0.3f, sin(a), 0.2f * (1 - e) * p, a + e * 5, NIGHT, i % 3 == 0 ? WHITE : LAV, 1 - e); }
+        }
     }
 
     // ------------------------------------------------------------------ Finral: Spatial Cut

@@ -1,0 +1,15 @@
+attribute_bolt VORTEX_FX1=cast*3 VORTEX_FX3=burst*3
+attribute_cut VORTEX_FX1=cast
+attribute_field VORTEX_FX2=zone*1.5
+attribute_domain VORTEX_FX3=hide +front@3*3.5:160
+attribute_guard VORTEX_FX3=hide +zone*1:180
+vortex_step VORTEX_FX1=cast
+maelstrom_core VORTEX_FX3=hide +zone@20*8:160
+spiral_gale VORTEX_FX1=cast*0.45
+eddy_bolt VORTEX_FX1=cast*1.1 VORTEX_FX3=frontburst*2
+swirl_kick VORTEX_FX1=cast
+vortex_centrifuge VORTEX_FX3=zone*3
+vortex_undertow VORTEX_FX2=zone*3
+vortex_whirlpool_snare VORTEX_FX2=cast
+vortex_cyclone_lance VORTEX_FX1=cast
+vortex_maelstrom_ring MAGIC_CIRCLE=hide VORTEX_FX2=zone*3!:80

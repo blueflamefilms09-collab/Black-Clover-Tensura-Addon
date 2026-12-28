@@ -1,0 +1,23 @@
+# page part dur size len
+attribute_bolt cast 24 0.9 30
+attribute_bolt burst 20 1.5 10
+attribute_cut cast 22 1.2 10
+attribute_cut zone 20 1 8
+attribute_field cast 12 1 14
+attribute_field zone 160 5 12
+attribute_domain zone 60 8 15
+attribute_domain zone 52 1.5 15
+attribute_guard burst 200 0.7 0
+vine_serpent zone 36 1 5
+vine_wall zone 34 1 6
+vine_swing cast 24 1 20
+vine_swing zone 22 3.2 0
+strangling_bloom cast 12 1 10
+strangling_bloom zone 70 1.8 9
+lash_barrage zone 70 5 0
+hooking_vine cast 24 1 16
+thrashing_vines cast 24 1.2 5
+vine_whirl zone 24 4.5 0
+sapping_vine cast 24 0.9 30
+sapping_vine burst 26 1 10
+creeping_overgrowth zone 100 6 12

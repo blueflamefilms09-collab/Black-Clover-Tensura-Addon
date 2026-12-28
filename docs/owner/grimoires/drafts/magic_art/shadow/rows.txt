@@ -1,0 +1,4 @@
+shadow_needles THREAD_LINE=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+shadow_slip SHADOW_UNITE=cast:24
+umbral_shroud SHADOW_UNITE=front:34
+veil_of_night DARKFX_BURST=cast:26

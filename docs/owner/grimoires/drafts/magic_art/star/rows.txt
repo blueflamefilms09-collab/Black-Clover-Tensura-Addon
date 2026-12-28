@@ -1,19 +1,3 @@
-starfall STAR_MAGIC=zone*3
-constellation STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
-comet STAR_MAGIC=cast! MAGIC_CIRCLE_EXPLOSION=burst
-star_shield SPIRIT_AURA=hide +burst*2:200
-supernova STAR_MAGIC=zone*3
-star_seed STAR_NODE=cast
-star_beam STAR_MAGIC=cast
-orbit_barrage STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
-stardust_field STAR_MAGIC=zone*3
-meteor_swarm STAR_MAGIC=zone*3
-never_never_land STAR_MAGIC=zone*3.1
-quartile_flagellum STAR_WHIP=cast STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=hide
-star_conjunction STAR_CONJ=cast STAR_MAGIC=cast
-quartile_scutum STAR_LINK=hide +cast@4:100
-quartile_hasta STAR_LANCE=cast
-black_neverland STAR_DOME=zone*2
-quintile_atrum_scutum STAR_LINK=hide +cast@4:140
-quintile_atrum_hasta STAR_LANCE=cast
-quintile_atrum_flagellum STAR_WHIP=cast MAGIC_CIRCLE_EXPLOSION=hide
+star_shot STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+twinkle_dart STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+star_chain STAR_MAGIC=cast

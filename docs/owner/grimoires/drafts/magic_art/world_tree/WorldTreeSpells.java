@@ -9,7 +9,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 final class WorldTreeSpells extends MagicArt {
     private static final String[] PAGES = {"mistilteinn_seed", "root_bind", "magic_tree_descent", "budding_of_yggdrasil", "william_magic_warding_ash", "william_great_tree_mistilteinn",
         "william_mistilteinn_blade", "dracaena_formation", "sapling_lance", "mana_root_sip", "mistilteinn_thorn_barrage", "branch_sweep", "canopy_shelter", "heartroot_mending",
-        "warding_root_net", "spirit_light_tree", "root_eruption", "mana_drinking_field", "world_tree_awakening"};
+        "warding_root_net", "spirit_light_tree", "root_eruption", "mana_drinking_field", "world_tree_awakening", "root_spring", "living_root_wall"};
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure ROOT = fig("root"), TRUNK = fig("trunk"), CROWN = fig("crown"), MISTLE = fig("mistle"), FROND = fig("frond"), DRAGON = fig("dracaena"),
         BLADE = fig("blade"), LANCE = fig("lance"), THORN = fig("thorn"), SEED = fig("seed"), BOUGH = fig("bough");
@@ -91,6 +91,7 @@ final class WorldTreeSpells extends MagicArt {
             case 9: sip(m, t, len, e, end); return true;
             case 10: thorn(m, t, len, e); return true;
             case 11: sweep(m, t, len, e); return true;
+            case 19: spring(m, t, dur, len); return true;
             default: return false;
         }
     }
@@ -208,11 +209,84 @@ final class WorldTreeSpells extends MagicArt {
         for (int i = 0, n = m.some(26, 10); i < n; i++) { float b = a - 0.07f * i - 0.1f, q = len * (0.55f + 0.5f * rnd(i, 3)); if (b > -1.5f) leaf(m, cos(b) * q, -0.9f + 1.4f * rnd(i, 4) - 0.02f * i, sin(b) * q, 0.32f, i + t * 0.25f, i % 3 == 0 ? GOLD : 0xFF86E060, left * (1 - i / 32f)); }
     }
 
+    // ------------------------------------------------------------------ the spring and the wall
+    /** Root Spring: a coil of root under your feet is pressed flat and lets go; a great root throws an arc to where you land and side roots kick out along the way. */
+    private void spring(MagicMesh m, float t, float dur, float len) {
+        float gone = smooth((t - dur + 9) / 9), floor = -1.5f;
+        float press = smooth(t / 3), let = back((t - 3) / 3), high = mix(mix(1.5f, 0.5f, press), 3.0f, let) * (1 - smooth((t - 11) / 9)), coil = 1 - smooth((t - 13) / 8);
+        if (coil > 0.02f) {                                                             // the spring
+            int n = 39;
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = f * 3.5f * TAU + t * 0.12f, q = (1.25f - 0.25f * f) * (1 + 0.18f * press - 0.18f * let); X[i] = cos(a) * q; Y[i] = floor + 0.15f + high * f; Z[i] = sin(a) * q; W[i] = 0.22f * coil * (1 - 0.55f * f); }
+            stem(m, n, 5, BARKD, BARK, SAP, 0.6f * let * coil, t);
+        }
+        float go = ease((t - 3) / 5), from = smooth((t - 12) / 11);
+        if (go - from > 0.03f) for (int k = 0; k < 2; k++) {                            // the two great roots of the leap, wound round each other
+            int n = 30;
+            for (int i = 0; i < n; i++) {
+                float f = mix(from, go, i / (n - 1f)), a = f * 11 + k * PI, q = 0.3f;
+                X[i] = (len - 0.7f) * f; Y[i] = floor + 2.3f * sin(PI * f) + q * cos(a); Z[i] = 0.9f * sin(PI * f) + q * sin(a); W[i] = (0.3f - 0.17f * f) * (1 - from * 0.6f);
+            }
+            stem(m, n, 5, BARKD, BARK, SAP, 0.3f * (1 - from), t + k * 9);
+        }
+        for (int k = 1; k <= 2; k++) for (int side = -1; side <= 1; side += 2) {        // roots that kick sideways: the shove
+            float g = back((t - 2 - 1.6f * k) / 4) * (1 - smooth((t - 17 - k) / 8));
+            root(m, (len - 1) * k / 2.7f, floor, side * 0.9f, side > 0 ? 0 : PI, 0.042f, g, 0.5f, 0.09f, 0.04f, t, 1);
+        }
+        float land = back((t - 6) / 4) * (1 - smooth((t - dur + 10) / 9));
+        for (int i = 0; i < 7; i++) {                                                   // and they catch you: a nest of roots, lower than your eyes
+            float a = i * TAU / 7 + 0.3f;
+            root(m, len + cos(a) * 1.1f, floor, sin(a) * 1.1f, PI / 2 - a, 0.033f, land, 0.7f, 0.26f, 0.03f, t, 1);
+        }
+        m.sign(CRACK, false, 0, -0.98f, 0, 0, 1, 0, 2.2f * ease(t / 3), 0.7f, alpha(0xFF2A1C0E, 1 - gone));
+        if (land > 0.02f) m.sign(CRACK, false, len, -0.98f, 0, 0, 1, 0, 1.9f * land, 2.3f, alpha(0xFF2A1C0E, 1 - gone));
+        m.wave(0, -0.9f, 0, 0, 1, 0, 3.2f, (t - 3) / 10, SAP);
+        for (int i = 0, n = m.some(34, 16); i < n; i++) {                               // leaves torn up by the leap
+            float age = (t - 3 - 5 * rnd(i, 1)) / 14; if (age <= 0 || age >= 1) continue;
+            float a = i * 2.4f, q = 0.5f + 2.2f * ease(age), at = i % 3 == 0 ? len : i % 3 == 1 ? 0 : len * rnd(i, 2);
+            leaf(m, at + cos(a) * q, floor + 0.6f + 2.4f * sin(PI * age * 0.8f) * rnd(i, 3) + 0.4f, sin(a) * q, 0.25f, a + t * 0.3f, i % 2 == 0 ? GOLD : SAP, 1 - age * age);
+        }
+    }
+    /** Living Root Wall: the ground splits along a line, roots shoot up slanting both ways and knit into a wall with thorns along its top; green sap runs up it while it lives. */
+    private void rootWall(MagicMesh m, float t, float dur, float cz) {
+        float gone = smooth((t - dur + 12) / 12), stay = 1 - gone, open = ease(t / 3);
+        for (int i = 0; i < 4; i++) crack(m, 0, cz - 1.8f + 1.2f * i, 1.3f * open, stay);
+        for (int face = -1; face <= 1; face += 2) {
+            float x = face * 0.66f;
+            for (int i = 0; i < 3; i++) for (int lean = -1; lean <= 1; lean += 2) {      // the lattice
+                float z = cz + lean * (-2.0f + 1.15f * i), g = back((t - 2 - i * 0.7f) / 6) * stay;
+                root(m, x + 0.07f * lean, 0, z, lean > 0 ? 0 : PI, 0.066f - 0.004f * (i % 2), g, 0.46f, 0.015f, 0.012f, t, 1);
+            }
+            for (int k = 0; k < 2; k++) {                                                // two bands that bind it
+                if (face > 0 && m.eye(0) < 0 || face < 0 && m.eye(0) > 0) break;           // only on the side you see
+                float go = ease((t - 6 - 2 * k) / 8); if (go <= 0.03f || stay <= 0.03f) continue;
+                int n = 15;
+                for (int i = 0; i < n; i++) { float f = go * i / (n - 1f), u = k == 0 ? f : 1 - f; X[i] = x * 1.2f + 0.1f * face * sin(u * 17); Y[i] = (k == 0 ? 0.75f : 2.05f) * stay + 0.22f * sin(u * 11 + k * 2); Z[i] = cz - 2.15f + 4.3f * u; W[i] = 0.14f * stay; }
+                stem(m, n, 5, BARKD, BARK, SAP, 0.45f + 0.4f * sin(t * 0.14f + k * 3), t);
+            }
+        }
+        float crown = back((t - 7) / 5) * stay;
+        if (crown > 0.02f) for (int i = 0; i < 9; i++) {                                 // thorns along the top
+            float z = cz - 2.0f + 0.5f * i, tall = (0.8f + 0.5f * rnd(i, 4)) * crown, lean = (rnd(i, 5) - 0.5f) * 0.7f;
+            point3(m, (i % 2 == 0 ? 0.4f : -0.4f), 2.9f * stay, z, (rnd(i, 6) - 0.5f) * 0.8f, tall * 1.2f, lean, 0.2f, 0.2f, 0.15f, 1, 4, i, 0xFF2A1A0E, 0xFF7A5A38, 1);
+        }
+        for (int end = -1; end <= 1; end += 2) for (int i = 0; i < 2; i++)               // stilt roots at both ends
+            root(m, (i * 2 - 1) * 0.4f, 0, cz + end * (2.0f + 0.1f * i % 2), end > 0 ? 0 : PI, 0.03f + 0.008f * (i % 2), back((t - 4 - i) / 5) * stay, 0.55f, 0.3f, 0.02f, t, 1);
+        float leafy = ease((t - 8) / 10) * stay;
+        for (int i = 0, n = m.some(40, 20); i < n; i++) {                                // leaf clumps in the weave and on the crest
+            float z = cz - 2.1f + 4.2f * rnd(i, 1), y = i % 3 == 0 ? 3.0f + 0.3f * rnd(i, 2) : 0.4f + 2.5f * rnd(i, 2), x = i % 2 == 0 ? 0.82f : -0.82f;
+            leaf(m, x, y * (1 - 0.5f * gone) + 0.03f * sin(t * 0.1f + i), z, 0.34f * leafy, i * 1.3f + 0.1f * sin(t * 0.08f + i), i % 4 == 0 ? GOLD : i % 4 == 1 ? 0xFF86E060 : SAP, leafy);
+        }
+        motes(m, 0, 0.2f, cz, 1.8f, 3.2f, 14, t, 0.16f, SAP, leafy);
+        if (t < 14) m.wave(0, 0.08f, cz, 0, 1, 0, 3.2f, t / 14, SAP);
+        if (gone > 0.02f) leaves(m, 0, 0, cz, 2.2f, 2.6f, 24, t, 0.05f, 0.34f, gone * (1 - gone) * 3);
+    }
+
     // ------------------------------------------------------------------ zones
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         float end = 1 - smooth((t - dur + Math.min(12, dur * 0.25f)) / Math.min(12, dur * 0.25f));
         switch (spell) {
             case 0: sprout(m, t, dur, r, end); return true;
+            case 20: rootWall(m, t, dur, r); return true;
             case 1: cage(m, t, dur, r, end); return true;
             case 2: descent(m, t, dur, r, end); return true;
             case 3: if (r < 2) snatch(m, t, dur, r, end); else budding(m, t, dur, r, end); return true;

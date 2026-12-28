@@ -13,8 +13,8 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
  */
 final class ShadowSpells extends MagicArt {
     private static final String[] PAGES = {"shadow_step", "shadow_bind", "shadow_realm", "heavens_shadow_second_sight", "unite_canis", "unite_gallus", "unite_canis_felis", "shadow_travel",
-        "unite_gallus_call", "dark_hunting_ground", "atonement_monument", "grasping_hands", "doppelganger", "shadow_eruption", "shadow_double", "unite_canis_equus", "endless_night", "shadow_prison", "walpurgis_night"};
-    private static final int STEP = 0, BIND = 1, REALM = 2, SIGHT = 3, CANIS = 4, GALLUS = 5, FELIS = 6, TRAVEL = 7, CALL = 8, HUNT = 9, MONUMENT = 10, GRASP = 11, DOPPEL = 12, ERUPT = 13, DOUBLE = 14, EQUUS = 15, NIGHTFALL = 16, PRISON = 17, WALPURGIS = 18;
+        "unite_gallus_call", "dark_hunting_ground", "atonement_monument", "grasping_hands", "doppelganger", "shadow_eruption", "shadow_double", "unite_canis_equus", "endless_night", "shadow_prison", "walpurgis_night", "shadow_needles", "shadow_slip", "umbral_shroud", "veil_of_night"};
+    private static final int STEP = 0, BIND = 1, REALM = 2, SIGHT = 3, CANIS = 4, GALLUS = 5, FELIS = 6, TRAVEL = 7, CALL = 8, HUNT = 9, MONUMENT = 10, GRASP = 11, DOPPEL = 12, ERUPT = 13, DOUBLE = 14, EQUUS = 15, NIGHTFALL = 16, PRISON = 17, WALPURGIS = 18, NEEDLES = 19, SLIP = 20, SHROUD = 21, VEIL = 22;
     private static final int BLACK = 0xFF0B0812, EDGE = 0xFF7E5CD8, PALE = 0xFFE2D2FF, RIM = 0xFF3A2866, HAZE0 = 0xFF0E0A18, HAZE1 = 0xFF342552, ORANGE = 0xFFFF9020, RED = 0xFFC8201C;
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure HOUND = new PaintFigure("shadow_hound", KIT), DOG = new PaintFigure("shadow_gimodelo", KIT), ROOSTER = new PaintFigure("shadow_walgner", KIT), CAT = new PaintFigure("shadow_plumede", KIT),
@@ -151,6 +151,9 @@ final class ShadowSpells extends MagicArt {
     // ------------------------------------------------------------------ cast
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         if (spell == DOPPEL) { doppel(m, t, dur, len); return true; }
+        if (spell == NEEDLES) { needles(m, t, dur, len); return true; }
+        if (spell == SLIP) { slip(m, t, dur, len); return true; }
+        if (spell == VEIL) { veil(m, t, dur, len); return true; }
         return false;
     }
     /** Doppelganger: the shadow shoots along the ground, two of the caster stand up out of it on both sides of the foe and cut as one, mirrored. */
@@ -185,11 +188,182 @@ final class ShadowSpells extends MagicArt {
         for (int i = 0, n = m.some(9, 5); i < n; i++) { float f = frac(t / 14 + i * 0.381f), a = i * 2.4f; puff(m, x + 0.5f * cos(a), 0.2f + 1.8f * f * g, z + 0.5f * sin(a), 0.22f * (1 - f), HAZE0, HAZE1, 0.8f * end, i, t); }
     }
 
+    // ------------------------------------------------------------------ needles, slip, shroud, veil
+    /** A needle of shadow with its point at x y z, flying along d: matte black with two violet edges. */
+    private static void needle(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float l, float half, float on) {
+        if (on <= 0.02f || l <= 0.05f) return;
+        float n = Math.max(1e-4f, len(dx, dy, dz)); dx /= n; dy /= n; dz /= n;
+        float bx = x - dx * l, by = y - dy * l, bz = z - dz * l;
+        point3(m, bx, by, bz, dx * l, dy * l, dz * l, half, 0.02f, 0.72f, 1, 4, 0.785f, BLACK, RIM, on);
+        for (int e = -1; e <= 1; e += 2) {
+            m.point(bx, by, bz, 0.01f, alpha(EDGE, 0));
+            m.point(bx + dx * l * 0.72f, by + dy * l * 0.72f + e * half * 1.12f, bz + dz * l * 0.72f, 0.045f, alpha(EDGE, on));
+            m.point(x + dx * 0.1f, y + dy * 0.1f, z + dz * 0.1f, 0.025f, alpha(PALE, on));
+            m.ribbon(SOFT, false, 0, 0.5f);
+        }
+    }
+    /** Shadow Needles (one of the three): a pool opens at your feet, needles stand up out of it and fly in from both sides to meet the great one. */
+    private void needles(MagicMesh m, float t, float dur, float len) {
+        float end = 1 - smooth((t - dur + 4) / 4), head = Math.min(len, 1.9f + 1.8f * t);
+        pool(m, 0.4f, -1.48f, 0, 1.9f * ease((t + 1) / 3), 1 - smooth((t - 7) / 6), t, 5);
+        for (int s = -1; s <= 1; s += 2) {                                             // the wind-up: a stand of needles each side of you
+            float up = ease((t + 1) / 2) * (1 - smooth((t - 4) / 3));
+            for (int i = 0; i < 3; i++) needle(m, 0.3f + 0.5f * i, -1.45f + (1.5f + 0.35f * (i % 2)) * up, s * (1.15f + 0.3f * i), 0.25f, 1, s * 0.2f, 1.5f * up, 0.11f, up);
+        }
+        if (end <= 0) return;
+        for (int o = 0; o < 2; o++) {                                                  // the broad thread of shadow it drags
+            for (int i = 0; i <= 10; i++) { float f = i / 10f, x = mix(Math.max(0.8f, head - 7), head - 1, f); m.point(x, 0.14f * sin(x * 2.1f - t * 0.9f) * (1 - f), 0.1f * cos(x * 1.7f - t * 0.7f) * (1 - f), (o == 0 ? 0.55f : 0.3f) * f, alpha(o == 0 ? EDGE : BLACK, (o == 0 ? 0.7f : 0.97f) * end)); }
+            m.ribbon(SOFT, false, 0, 0.5f);
+        }
+        needle(m, head, 0, 0, 1, 0, 0, 3.2f, 0.3f, end);
+        for (int s = -1; s <= 1; s += 2) for (int k = 0; k < 2; k++) {
+            float x = Math.min(len, head - 0.9f - k * 1.3f); if (x < 0.8f) continue;
+            float f = x / len, y = mix(k == 0 ? -0.9f : 0.9f, k == 0 ? -0.2f : 0.2f, f * f), z = s * mix(k == 0 ? 2.4f : 3.0f, 0.2f, f * f);
+            float x2 = x + 0.5f, f2 = x2 / len, dy = mix(k == 0 ? -0.9f : 0.9f, k == 0 ? -0.2f : 0.2f, f2 * f2) - y, dz = s * mix(k == 0 ? 2.4f : 3.0f, 0.2f, f2 * f2) - z;
+            for (int o = 0; o < 2; o++) { for (int i = 0; i <= 6; i++) { float g = i / 6f, xx = Math.max(0.4f, x - 3.5f * (1 - g)), ff = xx / len; m.point(xx, mix(k == 0 ? -0.9f : 0.9f, k == 0 ? -0.2f : 0.2f, ff * ff), s * mix(k == 0 ? 2.4f : 3.0f, 0.2f, ff * ff), (o == 0 ? 0.17f : 0.09f) * g, alpha(o == 0 ? EDGE : BLACK, (o == 0 ? 0.6f : 0.97f) * end)); }
+            m.ribbon(SOFT, false, 0, 0.5f); }
+            needle(m, x, y, z, 0.5f, dy, dz, 2.0f, 0.17f, end);
+        }
+    }
+    /** Where the needles land: they drive in from all round and above and stand in the foe like pins in a doll, a pool under it. */
+    private void pins(MagicMesh m, float t, float dur, float p) {
+        float end = 1 - smooth((t - dur + 7) / 7), floor = -1;
+        pool(m, 0, floor + 0.01f, 0, 1.9f * p * ease(t / 3), end, t, 23);
+        for (int i = 0; i < 7; i++) {
+            float a = i * TAU / 7 + 0.35f, c = cos(a), d = sin(a), high = i % 2 == 0 ? 1.9f : 0.9f, go = ease((t - (i % 3) * 0.7f) / 3);
+            if (go <= 0) continue;
+            float q = mix(3.6f, 0.2f, go) * p, y = 0.1f + high * mix(1.6f, 0.25f, go) * p, l = (2.7f + 0.5f * (i % 2)) * p * (1 - 0.5f * smooth((t - dur + 7) / 7));
+            needle(m, c * q, y - (1 - end) * 0.6f, d * q, -c, -high * 0.6f, -d, l, 0.17f * p, end);
+        }
+        for (int i = 0; i < 6; i++) {                                                  // and the pool bristles back up
+            float a = i * TAU / 6, c = cos(a), d = sin(a), up = ease((t - 2) / 3) * end;
+            needle(m, c * 1.7f * p, floor + (1.0f + 0.5f * (i % 2)) * p * up, d * 1.7f * p, c * 0.45f, 1, d * 0.45f, 1.3f * p * up, 0.13f * p, up);
+        }
+        shock(m, floor, 2.4f * p, t / 10, EDGE);
+    }
+    /** Shadow Slip: you sink into your own shadow, it races along the ground with a fin standing out of it, and you rise from it where it stops. */
+    private void slip(MagicMesh m, float t, float dur, float len) {
+        float end = 1 - smooth((t - dur + 7) / 7), floor = -1, sink = smooth((t - 1) / 5), go = smooth((t - 3) / 7), head = len * go;
+        pool(m, 0, floor, 0, 1.7f * ease((t + 1) / 3) * (1 - 0.6f * smooth((t - 9) / 6)), 1 - smooth((t - 11) / 6), t, 4);
+        if (sink < 1) man(m, 0, floor + 0.02f, 0, 0.062f, PI * 0.5f, -0.5f, 0.5f, 0.2f, 1 - sink, 1);
+        for (int i = 0; i < 6; i++) {                                                  // tongues of shadow that pull him under
+            float a = i * TAU / 6 + 0.4f, up = sin(PI * clamp((t - i % 2) / 8f)), c = cos(a), d = sin(a);
+            if (up > 0.05f) needle(m, c * 0.45f, floor + 1.8f * up, d * 0.45f, -c * 0.6f, 0.5f, -d * 0.6f, 1.9f * up, 0.16f, 1);
+        }
+        for (int o = 0; o < 2; o++) for (int s = -1; s <= 1; s++) {                   // the wake: one broad road and two ripples that spread
+            float tail = Math.max(0, head - 7);
+            for (int i = 0; i <= 14; i++) { float f = i / 14f, x = mix(tail, head, f), w = s == 0 ? 0.95f * sin(PI * clamp(0.1f + 0.82f * f)) : 0.24f * sin(PI * clamp(f)), z = s * (2.5f - 1.7f * f) + 0.12f * sin(x * 2.4f - t * 1.3f); m.point(x, floor + 0.035f + 0.01f * o + (s != 0 ? 0.02f : 0), z, (o == 0 ? 1.4f : 1) * w, alpha(o == 0 ? EDGE : BLACK, (o == 0 ? 0.8f : 0.97f) * end * (1 - smooth((t - 12) / 8)))); }
+            m.blade(SOFT, false, 0, 0.5f, 0, 0, 1);
+        }
+        float swim = smooth((t - 3) / 2) * (1 - smooth((t - 10) / 3));
+        if (swim > 0.02f) for (int k = 0; k < 5; k++) {                               // fins: the great one in front, two pairs spreading behind it
+            int side = k == 0 ? 0 : k % 2 == 1 ? 1 : -1, row = (k + 1) / 2;
+            float x = Math.max(0, head - row * 1.3f), z = side * (0.5f + 0.7f * row), h = (2.2f - 0.5f * row) * swim;
+            point3(m, x, floor, z, -0.8f * h, h, side * 0.25f * h, 0.36f * h / 1.7f, 0.36f, 0.2f, 0.3f, 4, 0, BLACK, RIM, 1);
+            m.point(x + 0.34f * h, floor + 0.05f, z, 0.07f, alpha(EDGE, 1)); m.point(x - 0.2f * h, floor + 0.62f * h, z + side * 0.15f * h, 0.07f, alpha(EDGE, 1)); m.point(x - 0.8f * h, floor + h, z + side * 0.25f * h, 0.015f, alpha(PALE, 1)); m.ribbon(SOFT, false, 0, 0.5f);
+        }
+        float there = ease((t - 9) / 3);
+        if (there <= 0) return;
+        pool(m, len, floor + 0.005f, 0, 1.9f * there, end, t, 6);
+        float peel = smooth((t - 16) / (dur - 18));                                    // the shadow he wore peels down off him, petal by petal
+        for (int i = 0; i < 8; i++) {
+            float a = i * TAU / 8 + 0.2f, c = cos(a), d = sin(a), top = 1.9f * there * (1 - peel);
+            for (int j = 0; j <= 6; j++) { float v = j / 6f, q = 1.1f + 1.0f * peel * v * v + 0.3f * sin(PI * v), y = floor + top * v - 0.3f * peel * v * v; m.point(len + c * q, Math.max(floor + 0.04f, y), d * q, 0.38f * (1 - v * 0.85f), alpha(j >= 5 ? PALE : j == 4 ? EDGE : BLACK, end)); }
+            m.blade(SOFT, false, 0, 0.5f, -d, 0, c);
+        }
+        float run = (t - 10) / 10;                                                     // the splash he comes up with
+        if (run > 0 && run < 1) for (int pass = 0; pass < 2; pass++) {
+            float q = 2.7f * ease(run);
+            for (int i = 0; i <= 28; i++) { float w = TAU * i / 28, k = q * (i % 2 == 0 ? 1 : 0.9f); m.point(len + cos(w) * k, floor + 0.05f + 0.01f * pass, sin(w) * k, (pass == 0 ? 0.22f : 0.11f) * (1 - run), alpha(pass == 0 ? BLACK : EDGE, 1 - run * run)); }
+            m.blade(SOFT, false, 0, 0.5f, 0, 0, 1);
+        }
+    }
+    /** Umbral Shroud (on you, +x = where you look): cloth of shadow climbs round you from behind, a hood stands over your head, a long scarf streams out, and it all crumbles: you are gone. */
+    private void shroud(MagicMesh m, float t, float dur) {
+        float on = 1 - smooth((t - 22) / 8), up = ease((t + 1) / 9);
+        pool(m, 0, 0, 0, 1.6f * ease((t + 1) / 3), 1 - smooth((t - 24) / 8), t, 9);
+        if (on > 0) {
+            int n = 20;                                                                // the cloak: one heavy cloth round your back and sides, the front left open
+            for (int row = 0; row < 5; row++) for (int i = 0; i <= n; i++) {
+                float v = row / 4f, a = PI + (i / (float) n - 0.5f) * 4.1f, mid = 1 - Math.abs(i / (float) n - 0.5f) * 2, fold = sin(i * 1.7f + t * 0.4f);
+                float top = (1.1f + 0.55f * mid * mid) * up, q = 1.35f - 0.65f * (float) Math.sqrt(v) + 0.16f * fold * (1.1f - v), y = 0.05f + top * v * (row == 4 && i % 2 == 0 ? 1.22f : 1);
+                m.node(cos(a) * q, y, sin(a) * q, 0.5f, 0.5f, alpha(blend(BLACK, RIM, clamp(0.5f + 0.6f * fold)), 0.97f * on));
+            }
+            m.net(SOFT, false, n + 1);
+            for (int lip = 0; lip < 2; lip++) {
+                for (int i = 0; i <= n; i++) {
+                    float v = lip, a = PI + (i / (float) n - 0.5f) * 4.1f, mid = 1 - Math.abs(i / (float) n - 0.5f) * 2, fold = sin(i * 1.7f + t * 0.4f);
+                    float top = (1.1f + 0.55f * mid * mid) * up, q = 1.35f - 0.65f * v + 0.16f * fold * (1.1f - v), y = 0.05f + top * v * (lip == 1 && i % 2 == 0 ? 1.22f : 1);
+                    m.point(cos(a) * q, y + 0.02f, sin(a) * q, 0.055f, alpha(EDGE, on));
+                }
+                m.ribbon(SOFT, false, 0, 0.5f);
+            }
+            float hood = ease((t - 3) / 5) * on;                                       // the hood standing over your head, two eyes burning under its peak
+            if (hood > 0.03f) {
+                for (int row = 0; row < 4; row++) for (int i = 0; i <= 10; i++) {
+                    float a = -0.5f + i / 10f * (PI + 1.0f), v = row / 3f, rad = (0.82f - 0.6f * v * v) * hood, x = -0.95f + 0.85f * v + (row == 3 ? 0.1f : 0);
+                    m.node(x - 0.3f * (1 - sin(clamp(a / PI) * PI)) * v, 1.75f + rad * sin(a) + 0.35f * v * hood, rad * cos(a) * 1.05f, 0.5f, 0.5f, alpha(blend(BLACK, RIM, 0.15f + 0.6f * v * clamp(sin(a))), 0.98f * on));
+                }
+                m.net(SOFT, false, 11);
+                for (int i = 0; i <= 10; i++) { float a = -0.5f + i / 10f * (PI + 1.0f), rad = 0.22f * hood; m.point(0, 2.1f * 1 + rad * sin(a) * 1.0f - 0.0f, rad * cos(a), 0.01f, alpha(EDGE, 0)); }
+                for (int i = 0; i <= 10; i++) { float a = -0.5f + i / 10f * (PI + 1.0f), rad = 0.82f * hood; m.point(-0.95f, 1.75f + rad * sin(a), rad * cos(a) * 1.05f, 0.06f, alpha(EDGE, on)); }
+                m.ribbon(SOFT, false, 0, 0.5f);
+                for (int e = -1; e <= 1; e += 2) { m.point(-0.55f, 2.2f, e * 0.52f, 0.015f, alpha(PALE, 0)); m.point(-0.5f, 2.3f, e * 0.33f, 0.085f * hood, alpha(PALE, on)); m.point(-0.55f, 2.19f, e * 0.09f, 0.02f, alpha(EDGE, on)); m.ribbon(SOFT, false, 0, 0.5f); }
+            }
+            for (int e = -1; e <= 1; e += 2) {                                         // the two ends of the scarf
+                for (int i = 0; i <= 9; i++) { float f = i / 9f, x = -1.0f - 2.1f * f * ease(t / 10); X[i] = x; Y[i] = 1.45f + 0.45f * e * f + 0.25f * sin(f * 7 - t * 0.7f + e) * f; Z[i] = e * (0.35f + 0.55f * f) + 0.18f * cos(f * 6 - t * 0.6f) * f; W[i] = 0.17f * (1 - f) * on + 0.005f; }
+                for (int pass = 0; pass < 2; pass++) { for (int i = 0; i <= 9; i++) m.point(X[i], Y[i], Z[i], W[i] * (pass == 0 ? 1.3f : 1), alpha(pass == 0 ? EDGE : BLACK, on)); m.ribbon(RIBBON, false, 0, 0.5f); }
+            }
+        }
+        for (int i = 0, n = m.some(26, 14); i < n; i++) {                              // what it crumbles into
+            float age = (t - 18 - 6 * rnd(i, 2)) / 10; if (age <= 0 || age >= 1) continue;
+            float a = PI + (rnd(i, 3) - 0.5f) * 3.6f, q = 0.9f + 1.2f * age, x = cos(a) * q - 0.6f * age, y = 0.2f + 2.2f * rnd(i, 4) - 0.6f * age, z = sin(a) * q, h = 0.17f * (1 - age);
+            box(m, x, y, z, h, 0, 0, 0, h * cos(age * 6 + i), h * sin(age * 6 + i), 0, -h * sin(age * 6 + i), h * cos(age * 6 + i), BLACK, RIM, 1 - age * age);
+        }
+        smoke(m, 1.15f, 0.2f, 0.4f, 0.75f * (1 - smooth((t - 22) / 10)) * ease(t / 4), t, 7, 3);
+    }
+    /** Veil of Night: a curtain of darkness is flung from your hand and sweeps out over everything before you; a great shut eye is on it. */
+    private void veil(MagicMesh m, float t, float dur, float len) {
+        float on = 1 - smooth((t - dur + 8) / 8), out = ease((t + 1) / 11), fall = smooth((t - dur + 11) / 11), rr = 1.8f + (len - 1.8f) * out;
+        float floor = -1.45f, far = clamp((rr - 1.8f) / 4), top = mix(-0.25f, 1.7f, far) * (1 - fall) + (floor + 0.1f) * fall;
+        int n = 24;
+        for (int row = 0; row < 4; row++) for (int i = 0; i <= n; i++) {
+            float a = (i / (float) n * 2 - 1) * 1.05f, fold = sin(i * 1.55f + t * 0.45f), v = row / 3f, h = top + (i % 4 == 0 ? 0.55f : i % 2 == 0 ? 0.1f : -0.2f) * (1 - fall);
+            float q = rr + 0.32f * fold * (0.4f + v) - 0.5f * v * v * far, y = floor + (h - floor) * v, side = smooth((1 - Math.abs(a) / 1.05f) * 4);
+            m.node(cos(a) * q, y, sin(a) * q, 0.5f, 0.5f, alpha(blend(BLACK, HAZE1, clamp(0.35f + 0.65f * fold) * (0.25f + 0.55f * v)), (row == 0 ? 0.9f : 0.97f) * on * (0.3f + 0.7f * side)));
+        }
+        m.net(SOFT, false, n + 1);
+        for (int lip = 0; lip < 2; lip++) {                                            // the violet hems
+            for (int i = 0; i <= n; i++) {
+                float a = (i / (float) n * 2 - 1) * 1.05f, fold = sin(i * 1.55f + t * 0.45f), v = lip == 0 ? 1 : 0, h = top + (i % 4 == 0 ? 0.55f : i % 2 == 0 ? 0.1f : -0.2f) * (1 - fall);
+                float q = rr + 0.32f * fold * (0.4f + v) - 0.5f * v * v * far;
+                m.point(cos(a) * q, floor + (h - floor) * v + 0.03f, sin(a) * q, lip == 0 ? 0.1f : 0.07f, alpha(lip == 0 ? PALE : EDGE, on));
+            }
+            m.ribbon(SOFT, false, 0, 0.5f);
+        }
+        float eye = smooth((t - 4) / 4) * on * (1 - fall), size = 1.15f * far + 0.2f, y = mix(floor, top, 0.68f);
+        if (eye > 0.03f) for (int s = -1; s <= 1; s += 2) {                            // two great eyes shutting on it: a lid and five lashes each
+            float cz = s * 0.37f * rr, x = rr * cos(0.38f) - 0.7f;
+            for (int i = 0; i <= 10; i++) { float f = i / 5f - 1; m.point(x, y - 0.3f * size * (1 - f * f), cz + f * size, (0.04f + 0.15f * (1 - f * f)) * eye, alpha(PALE, eye)); }
+            m.ribbon(SOFT, false, 0, 0.5f);
+            for (int i = -2; i <= 2; i++) {
+                float f = i * 0.36f, yy = y - 0.3f * size * (1 - f * f);
+                m.point(x, yy, cz + f * size, 0.11f * eye, alpha(PALE, eye)); m.point(x, yy - 0.45f * size, cz + f * size * 1.45f, 0.02f, alpha(EDGE, eye)); m.ribbon(SOFT, false, 0, 0.5f);
+            }
+        }
+        for (int i = 0; i < 7; i++) {                                                  // feelers on the ground from your feet to the curtain
+            float a = (i / 3f - 1) * 1.05f, c = cos(a), d = sin(a);
+            for (int pass = 0; pass < 2; pass++) { for (int j = 0; j <= 8; j++) { float f = j / 8f, q = 0.5f + (rr - 0.3f) * f, w = 0.25f * sin(f * 8 + i + t * 0.3f) * f; m.point(c * q - d * w, floor + 0.03f + 0.01f * pass, d * q + c * w, (pass == 0 ? 0.42f : 0.3f) * (0.35f + 0.65f * f), alpha(pass == 0 ? EDGE : BLACK, on)); } m.blade(SOFT, false, 0, 0.5f, -d, 0, c); }
+        }
+        for (int i = 0, k = m.some(14, 7); i < k; i++) { float a = (rnd(i, 8) * 2 - 1) * 1.1f, q = rr - 0.4f - 1.2f * frac(t / 12 + rnd(i, 9)); if (q > 1.8f) puff(m, cos(a) * q, floor + 0.3f, sin(a) * q, 0.45f, HAZE0, HAZE1, 0.8f * on, i, t); }
+    }
+
     // ------------------------------------------------------------------ zone
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         float end = 1 - smooth((t - dur + 8) / 8);
         switch (spell) {
             case STEP -> garden(m, t, dur, r, end);
+            case SHROUD -> shroud(m, t, dur);
             case DOUBLE -> decoy(m, t, dur);
             case BIND -> playground(m, t, dur, r, end);
             case REALM -> realm(m, t, dur, r, end);
@@ -549,6 +723,7 @@ final class ShadowSpells extends MagicArt {
     // ------------------------------------------------------------------ burst
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         if (spell == CALL) { crow(m, t, dur, p); return true; }
+        if (spell == NEEDLES) { pins(m, t, dur, p); return true; }
         if (spell == MONUMENT) { graves(m, t, dur, p); return true; }
         return false;
     }

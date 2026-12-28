@@ -1,0 +1,2 @@
+bronze_strike BRONZE_FX1=cast:24 MAGIC_CIRCLE_EXPLOSION=frontburst*2.4:22
+bronze_gong BRONZE_FX3=front*3:36

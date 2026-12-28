@@ -72,3 +72,14 @@ Client only. Most faces at once: budding 2260, great tree 2243, awakening 2142, 
 - canopy_shelter and others send their effect where the caster stood (not following), and canopy's lasts 30 ticks against a 160-tick buff.
 - mana_drinking_field uses TREE_DRAIN (a from-to stream) with centre -> centre+1 as an area.
 - Bolt trail effects keep flying after the bolt has already hit.
+
+## Added: root_spring, living_root_wall
+No new model or texture (the ROOT figure and the class's own stems, leaves, cracks). Rows (also in `rows.txt`):
+```
+root_spring TREE_ROOTS=cast:30
+living_root_wall EARTH_SPIKES=front*2.5:160
+```
+living_root_wall: `*2.5` turns the sent power 0.8 into 2 = how far along the facing's side the wall's middle lies from the effect's start (the server starts the effect 2 blocks left of the middle). The sheet line uses size 0.01 only so the film's caster stands in front of the middle. Real blocks last 160 ticks, same as the drawing.
+Needs code: nothing. The EARTH_SPIKES row must be by page, other Earth pages use that shape too.
+Sources: original (`docs/magic/pages15_batch7.md`).
+Not happy with: the wall's lattice is pale and busy, seen edge-on it is a stack of blocks; root_spring's side roots read as sticks from 10 blocks; not seen in the game (also not how it sits on the real wall blocks).

@@ -1,0 +1,2 @@
+root_spring TREE_ROOTS=cast:30
+living_root_wall EARTH_SPIKES=front*2.5:160

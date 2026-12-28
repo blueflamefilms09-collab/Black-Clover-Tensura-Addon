@@ -822,3 +822,10 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
   - Sound, Mach Step: the shock ring is sent where the dash ends, the text says it is left where you started.
   - Switching (`WikiBooks.displace`): PULL may push the foe away like PUSH.
   - Song, Heal Lullaby: heals within 8 blocks, its ring is sent 3 blocks wide (the new drawing is drawn at 8).
+- Reported while drawing group 13 (still to be checked in the code):
+  - `ElementBook.dash`: only the landing place is checked for room, so a dash can go through a wall and hurt foes behind it (read in the code: true; shared by every dash page).
+  - `SignatureSpell` ORB: the flying orb is sent for its full way and is not stopped when it bursts early.
+  - `ElementBook.line` with STONE_SPIKES starts at the eye and follows the look up and down; the spikes are drawn on the ground (Granite Lance, Colossus Stampede).
+  - Wing, Hawk Strike: takes a target up to 24 blocks away, the hawk may never reach one beyond about 14.
+  - Bronze Strike still has the text "a stub spell of Bronze Magic".
+- Signature Spells: `drafts/magic_art/signature` draws the six forms for every magic of `MixParts`, mixes included. Connecting it: `BornMagicLayer` (MIX_* shapes), behind a setting that keeps `BornMagicSolid`; see its wiring.md.

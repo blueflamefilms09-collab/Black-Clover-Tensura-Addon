@@ -9,7 +9,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** Star Magic: solid gold stars, constellation lines, falling stars and blocky star things; dark stars for the Atrum pages, black ones for the anti-magic. */
 final class StarSpells extends MagicArt {
     private static final String[] PAGES = {"starfall", "constellation", "comet", "star_shield", "supernova", "quartile_flagellum", "star_conjunction", "never_never_land", "star_beam", "orbit_barrage",
-        "stardust_field", "meteor_swarm", "star_seed", "quartile_scutum", "quartile_hasta", "black_neverland", "quintile_atrum_scutum", "quintile_atrum_hasta", "quintile_atrum_flagellum"};
+        "stardust_field", "meteor_swarm", "star_seed", "quartile_scutum", "quartile_hasta", "black_neverland", "quintile_atrum_scutum", "quintile_atrum_hasta", "quintile_atrum_flagellum", "star_shot", "twinkle_dart", "star_chain"};
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure GOLD_STAR = new PaintFigure("star_gold", KIT), NIGHT_STAR = new PaintFigure("star_night", KIT), ANTI_STAR = new PaintFigure("star_anti", KIT), IMP = new PaintFigure("star_imp", KIT),
         ROCK = new PaintFigure("star_rock", KIT), EMBER = new PaintFigure("star_ember", KIT), TIP = new PaintFigure("star_tip", KIT), TIPN = new PaintFigure("star_tipn", KIT), MOON_FIG = new PaintFigure("star_moon", KIT);
@@ -32,6 +32,9 @@ final class StarSpells extends MagicArt {
             case 16 -> scutum(m, t, dur, len, p, 5);
             case 17 -> hasta(m, t, dur, len, true);
             case 18 -> whip(m, t, dur, len, true);
+            case 19 -> starShot(m, t, dur, len);
+            case 20 -> twinkle(m, t, dur, len);
+            case 21 -> starChain(m, t, dur, len);
             default -> { return false; }
         }
         return true;
@@ -56,6 +59,8 @@ final class StarSpells extends MagicArt {
             case 2 -> cometHit(m, t, dur, p);
             case 3 -> shield(m, t, dur, p);
             case 9 -> pop(m, t, dur, p);
+            case 19 -> shotHit(m, t, dur, p);
+            case 20 -> twinkleMark(m, t, dur, p);
             default -> { return false; }
         }
         return true;
@@ -108,6 +113,148 @@ final class StarSpells extends MagicArt {
     /** A see-through pane between four corners. */
     private static void pane(MagicMesh m, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz, int c, int d) {
         m.node(ax, ay, az, .5f, .5f, c); m.node(bx, by, bz, .5f, .5f, c); m.node(dx, dy, dz, .5f, .5f, d); m.node(cx, cy, cz, .5f, .5f, d); m.net(SOFT, false, 2);      // the middle of the soft blot: one even colour that may be thin
+    }
+
+    // ------------------------------------------------------------------ the three single shots
+    /** Star Shot, one for each of the fan: a wide spinning gold star with two ribbons screwing round its path and little stars dropping behind. */
+    private void starShot(MagicMesh m, float t, float dur, float len) {
+        float x = Math.min(len, 1.8f + 1.8f * t), on = 1 - smooth((t - dur + 4) / 4), born = ease((t + 1) / 3);
+        float k = t / 7;
+        if (k < 1) flat(m, 1.9f, 0, 0, 1, 0, 0, 2.3f * ease(t / 3), t * .12f, alpha(PALE, .85f * (1 - k)), alpha(DEEP, .7f * (1 - k)), false);      // the star it leaves the page through
+        if (on <= 0) return;
+        float back = Math.min(x - 1.6f, 7f);
+        if (back > .3f) {
+            for (int o = 0; o < 2; o++) {
+                for (int i = 0; i <= 8; i++) { float f = i / 8f; m.point(x - back * f, 0, 0, (o == 0 ? .62f : .22f) * (1 - f * .9f), alpha(o == 0 ? blend(GOLD, DEEP, f) : WHITE_, (o == 0 ? .8f : 1) * on * (1 - f))); }
+                m.ribbon(o == 0 ? FLAME : RIBBON, o == 1, 1.2f, -t * .11f);
+            }
+            for (int s = 0; s < 2; s++) {
+                for (int i = 0; i <= 14; i++) { float f = i / 14f, a = (x - back * f) * 1.3f + s * PI, q = 1.25f * sin(PI * clamp(f * .85f + .08f)); m.point(x - back * f, sin(a) * q, cos(a) * q, .16f * (1 - f), alpha(s == 0 ? PALE : GOLD, on * (1 - f * .7f))); }
+                m.ribbon(RIBBON, false, 0, .5f);
+            }
+        }
+        for (int s = -1; s < 2; s += 2) {                                              // two wings of light that run in from both sides to the head
+            for (int o = 0; o < 2; o++) {
+                for (int i = 0; i <= 12; i++) { float f = i / 12f, at = mix(1.9f, x, f); m.point(at, .45f * sin(PI * f), s * 2.6f * sin(PI * (float) Math.sqrt(f)) * born, (o == 0 ? .42f : .11f) * sin(PI * clamp(f * .9f + .05f)), alpha(o == 0 ? blend(ORANGE, GOLD, f * 1.5f) : WHITE_, (o == 0 ? .75f : 1) * on * (1 - smooth((t - 9) / 4)))); }
+                m.ribbon(o == 0 ? FLAME : RIBBON, o == 1, 1.5f, -t * .12f);
+            }
+            float f = clamp(t / 9), at = mix(1.9f, x, f);
+            pip(m, at, .45f * sin(PI * f), s * 2.6f * sin(PI * (float) Math.sqrt(f)), .5f * (1 - smooth((t - 9) / 4)), t * .5f * s, DEEP, GOLD, PALE);
+        }
+        for (int i = 0, n = m.some(7, 3); i < n; i++) {
+            float at = x - 1.1f - i * 1.05f - frac(t * .2f) * .5f; if (at < 1.4f) continue;
+            float a = i * 2.4f + t * .25f, q = .35f + .13f * i;
+            pip(m, at, cos(a) * q - .03f * i * i, sin(a) * q, .3f * (1 - i / 9f) * on, a, DEEP, GOLD, PALE);
+        }
+        fig(m, GOLD_STAR, x, 0, 0, .085f * born * on, t * .6f);
+        m.sprite(SPARK, true, x, 0, 0, 1.3f * born, -t * .1f, alpha(PALE, .7f * on));
+    }
+
+    /** Where a Star Shot strikes: one great star stands in the air over the foe, then breaks into its five points. */
+    private void shotHit(MagicMesh m, float t, float dur, float p) {
+        float nx = m.eye(0), ny = m.eye(1), nz = m.eye(2), grow = ease(t / 3), burst = smooth((t - 8) / (dur - 9)), on = 1 - smooth((t - dur + 7) / 7);
+        float r = 2.6f * p * grow * (1 - burst);
+        if (r > .05f) {
+            star(m, 0, .25f, 0, nx, ny - .25f, nz, r, .15f * t - .6f, DEEP, GOLD, PALE);
+            star(m, 0, .25f, 0, nx, ny - .25f, nz, r * .5f, -.2f * t, GOLD, PALE, WHITE_);
+        }
+        m.sprite(SPARK, true, 0, .25f, 0, 3.2f * p * (1 - smooth(t / 8)), .4f, WHITE_);
+        for (int i = 0; i < 5; i++) {                                                     // the five points fly out whole
+            float a = TAU * i / 5 + .3f, d = (.9f + 2.6f * ease((t - 4) / (dur - 6))) * p, s = sin(a), c = cos(a), y = .25f + s * d - 1.4f * burst * burst;
+            if (t > 4) { thorn(m, 0, y, c * d, 0, s * 1.5f * p * on, c * 1.5f * p * on, .42f * p * on, DEEP, PALE); pip(m, 0, y - s * .3f, c * d - c * .3f, .5f * p * on, a + t * .5f, DEEP, GOLD, WHITE_); }
+            m.point(0, .25f, 0, .02f, alpha(GOLD, 0)); m.point(0, y, c * d, .2f * p * on, alpha(GOLD, on * (1 - burst))); m.ribbon(SOFT, false, 0, .5f);
+        }
+        m.halo(0, .25f, 0, .5f * p, 1.9f * p, alpha(GOLD, .6f * on));
+    }
+
+    /** A four-pointed twinkle lying across the look line. */
+    private static void glint4(MagicMesh m, float x, float y, float z, float r, float turn, int dark, int light) {
+        if (r <= .03f) return;
+        for (int i = 0; i < 4; i++) { float a = turn + i * PI / 2, l = i % 2 == 0 ? r : r * .66f, c = cos(a), d = sin(a); thorn(m, x, y, z, 0, c * l, d * l, l * .17f, dark, light); }
+        m.sprite(SPARK, true, x, y, z, r * .9f, turn * .5f, alpha(WHITE_, .9f));
+    }
+
+    /** Twinkle Dart: one long white-blue needle of light with four fins; twinkles flash where it has passed. */
+    private void twinkle(MagicMesh m, float t, float dur, float len) {
+        float x = Math.max(1.8f, len * t / dur), on = 1 - smooth((t - dur + 4) / 4), born = ease((t + 1) / 3);
+        float k = t / 8;
+        if (k < 1) glint4(m, 1.8f, 0, 0, 2.8f * ease(t / 2) * (1 - k * k), .25f * k, BLUE, WHITE_);
+        for (int i = 0, n = m.some(8, 4); i < n; i++) {
+            float at = 2.6f + i * 2.1f, age = (t - at * dur / len) / 13;
+            if (age <= 0 || age >= 1 || at > x) continue;
+            float side = i % 2 == 0 ? 1 : -1, q = 1.0f + 1.0f * rnd(i, 4);
+            glint4(m, at, .9f * (rnd(i, 5) - .3f), side * q, 1.35f * sin(PI * age), age, BLUE, i % 2 == 0 ? SKY : PALE);
+        }
+        if (on <= 0) return;
+        float s = born * on, back = Math.min(x - 1.5f, 8f);
+        if (back > .3f) for (int o = 0; o < 2; o++) {
+            for (int i = 0; i <= 8; i++) { float f = i / 8f; m.point(x - back * f, 0, 0, (o == 0 ? .34f : .1f) * (1 - f), alpha(o == 0 ? SKY : WHITE_, (o == 0 ? .75f : 1) * on * (1 - f))); }
+            m.ribbon(o == 0 ? SOFT : RIBBON, o == 1, 0, .5f);
+        }
+        for (int w = -1; w < 2; w += 2) {                                             // two fine threads that leave the hand wide apart and meet in the dart
+            for (int i = 0; i <= 10; i++) { float f = i / 10f; m.point(mix(1.9f, x, f), 0, w * 1.9f * sin(PI * (float) Math.sqrt(f)) * born, .2f * sin(PI * clamp(f * .9f + .05f)), alpha(blend(BLUE, WHITE_, f), on * (1 - smooth((t - 10) / 6)))); }
+            m.ribbon(RIBBON, false, 0, .5f);
+        }
+        point3(m, x, 0, 0, 3.2f * s, 0, 0, .44f * s, .7f, .15f, 1, 4, t * .3f, BLUE, WHITE_, 1);
+        point3(m, x, 0, 0, -2.2f * s, 0, 0, .44f * s, .7f, .15f, 1, 4, t * .3f, BLUE, SKY, 1);
+        for (int i = 0; i < 4; i++) { float a = t * .3f + i * PI / 2, c = cos(a), d = sin(a); point3(m, x - .2f, c * .18f, d * .18f, -.8f * s, c * 2.0f * s, d * 2.0f * s, .26f * s, .6f, .25f, .35f, 4, a, BLUE, PALE, 1); }
+        m.sprite(SPARK, true, x + .2f, 0, 0, (2.0f + .7f * sin(t * 1.9f)) * s, .5f, alpha(WHITE_, .9f * on));
+    }
+
+    /** The mark it leaves: four diamonds close on the foe and a tall twinkle hangs over its head while it glows. */
+    private void twinkleMark(MagicMesh m, float t, float dur, float p) {
+        float on = 1 - smooth((t - dur + 6) / 6), close = ease(t / 7), d = mix(3.0f, 1.25f, close) * p;
+        m.sprite(SPARK, true, 0, 0, 0, 3.4f * p * (1 - smooth(t / 9)), .1f, WHITE_);
+        m.wave(0, -.9f, 0, 0, 1, 0, 2.4f * p, clamp(t / 12), SKY);
+        for (int i = 0; i < 4; i++) {
+            float a = i * PI / 2 + PI / 4 + t * .06f, c = cos(a), s = sin(a), x = c * d, z = s * d, l = .75f * p * on;
+            point3(m, x, 0, z, -c * l, 0, -s * l, .22f * p * on, .04f, .3f, .6f, 4, 0, BLUE, PALE, on);
+            point3(m, x, 0, z, c * l * .55f, 0, s * l * .55f, .22f * p * on, .04f, .3f, .6f, 4, 0, BLUE, SKY, on);
+        }
+        float hi = 2.0f * p + .08f * sin(t * .5f), big = (1.7f + .25f * sin(t * .9f)) * p * close * on;
+        m.facing(0, hi, 0, MARK);
+        for (int i = 0; i < 4; i++) {
+            float a = i * PI / 2, l = i % 2 == 0 ? big : big * .62f, c = cos(a), s = sin(a);
+            thorn(m, 0, hi, 0, MARK[3] * s * l + MARK[6] * c * l, MARK[7] * c * l, MARK[5] * s * l + MARK[8] * c * l, l * .17f, BLUE, WHITE_);
+        }
+        m.sprite(SPARK, true, 0, hi, 0, big * 1.2f, .7f, alpha(WHITE_, on));
+        m.halo(0, hi, 0, .3f, 1.3f * p, alpha(SKY, .7f * on));
+        for (int i = 0, n = m.some(6, 3); i < n; i++) { float f = frac(t / 13 + i * .37f), a = i * 2.4f; pip(m, cos(a) * d * .8f, -.7f + 2f * f, sin(a) * d * .8f, .17f * sin(PI * f) * on, a + t * .2f, BLUE, SKY, WHITE_); }
+    }
+    private static final float[] MARK = new float[10];
+
+    /** Star Chain: links of gold with stars strung on them swing out to the foe, wind round it and are pinned by five stars. */
+    private void starChain(MagicMesh m, float t, float dur, float len) {
+        float go = ease((t + .5f) / 5), end = 1 - smooth((t - dur + 7) / 7), tight = smooth((t - 5) / 7), pinch = 1 + .08f * sin(t * .7f) * tight;
+        int n = 17;
+        for (int i = 0; i < n; i++) {
+            float f = go * i / (n - 1f), swing = sin(PI * f);
+            X[i] = mix(.7f, len, f); Y[i] = mix(-.45f, -.1f, f) + swing * mix(2.4f, 1.5f, tight) + .4f * swing * sin(f * 6 - t * .5f) * (1 - tight); Z[i] = mix(.55f, 0, f) + swing * mix(2.8f, 1.7f, tight);
+        }
+        chain(m, n, 1.9f, m.some(30, 14), 0xFF8A4A04, GOLD, WHITE_, frac(t / 14), .1f, end);
+        for (int i = 1; i <= 4; i++) {
+            float f = i / 5f; if (f > go) continue;
+            int k = Math.round(f / go * (n - 1));
+            float x = X[k], y = Y[k], z = Z[k], r = (.6f + .1f * sin(t * .6f + i)) * end;
+            pip(m, x, y, z, r, t * .2f + i, DEEP, GOLD, PALE); m.sprite(SPARK, true, x, y, z, r * 2, i, alpha(PALE, .5f * end));
+        }
+        if (t < 3) return;
+        float wrap = ease((t - 3) / 6), rad = mix(1.7f, .72f, tight) * pinch;
+        int k = 23;
+        for (int i = 0; i < k; i++) {
+            float f = wrap * i / (k - 1f), a = f * TAU * 2.4f + PI / 2 + t * .04f;
+            X[i] = len + cos(a) * rad; Y[i] = -1.0f + 1.7f * f + .1f * sin(a); Z[i] = sin(a) * rad;
+        }
+        chain(m, k, 1.5f, m.some(36, 16), 0xFF8A4A04, GOLD, WHITE_, frac(t / 11), .15f, end);
+        float fly = 1 - ease((t - 5) / 5), lock = clamp((t - 9) / 9);
+        for (int i = 0; i < 5; i++) {                                                  // the five pins
+            float a = TAU * i / 5 + .5f, q = rad * 1.12f + 2.2f * fly, x = len + cos(a) * q, z = sin(a) * q, y = -.55f + .28f * i + 1.2f * fly;
+            fig(m, GOLD_STAR, x, y, z, .044f * ease((t - 4) / 3) * end, t * .15f * fly + i);
+            m.sprite(SPARK, true, x, y, z, 1.6f * (1 - lock) * smooth((t - 9) / 2), i, alpha(WHITE_, end));
+        }
+        m.sign(SOFT, false, len, -1.45f, 0, 0, 1, 0, 1.9f * wrap, 0, alpha(NAVY, .5f * end));
+        flat(m, len, -1.42f, 0, 0, 1, 0, 1.7f * ease((t - 8) / 5), t * .03f, alpha(PALE, .7f * end), alpha(GOLD, .5f * end), false);
+        m.halo(len, 0, 0, .6f, 2.0f, alpha(GOLD, .45f * end * tight));
     }
 
     // ------------------------------------------------------------------ the old book

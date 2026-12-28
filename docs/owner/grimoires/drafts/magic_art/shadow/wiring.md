@@ -74,3 +74,18 @@ A `+` or `front` effect keeps the facing of the cast. The wings (Gallus), tail (
 ## Cost
 
 Client only; no new packets except one per Walpurgis cast (the `+zone`), which hides 10. Faces per drawing 363 to 2292 (cap 2300); the ones sent several at once are under 1300 (step 1185, travel 533, call mark 363, monument foe 953, hands 851).
+
+## Added: shadow_needles, shadow_slip, umbral_shroud, veil_of_night
+
+No new model or texture (MAN figure and the class's own flat shapes). Rows (also in `rows.txt`):
+
+```
+shadow_needles THREAD_LINE=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+shadow_slip SHADOW_UNITE=cast:24
+umbral_shroud SHADOW_UNITE=front:34
+veil_of_night DARKFX_BURST=cast:26
+```
+
+Needs code: nothing required. Wanted: (1) veil_of_night is drawn 7 blocks long (the cone at grimoire size 1); the drawing follows the sent end point. (2) umbral_shroud keeps the facing of the cast (same body-yaw note as the unions).
+Sources: all four original (`docs/magic/pages15_batch5.md`).
+Not happy with: shadow_needles' great needle is hidden by the caster from straight behind; shadow_slip's arrival is small from where the dash began; seen only in the film tool (no game, no movement, no first person).

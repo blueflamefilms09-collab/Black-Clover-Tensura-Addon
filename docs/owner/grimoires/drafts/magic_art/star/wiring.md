@@ -56,3 +56,14 @@ star_rock (comet head), star_ember (meteor), star_tip, star_tipn (spear heads), 
 - `StarFx` caps power at 4, so STAR_DOME arrives as 4 although the radius is 8 (hence `*2`).
 - Black Neverland's text says "8 blocks wide"; `StarNeverlandRules.RADIUS` 8.0 makes it 16 wide.
 - `ElementBook.identity` turns a bolt's trail and burst into the same shape (all star bolts).
+
+## Added: star_shot, twinkle_dart, star_chain
+No new models or textures (uses GOLD_STAR and the class's own flat stars). Rows are in `rows.txt`:
+```
+star_shot STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+twinkle_dart STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+star_chain STAR_MAGIC=cast
+```
+Needs code: star_shot and twinkle_dart hits are sent through `b.impact`, not through `ElementBook.identity`, so they arrive as MAGIC_CIRCLE_EXPLOSION (the rows expect that). The flight is drawn to its full length even when it hits early. star_chain sends no hit.
+Sources: star_shot: `docs/magic/basic_grimoires.md` (the mod's own page); twinkle_dart, star_chain: original (`docs/magic/pages15_batch1.md`).
+Not happy with: twinkle_dart is thin from 10 blocks and small behind the caster after the launch flash; from behind, star_chain's wrap round the foe hides behind the caster's own body.
