@@ -11,15 +11,17 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
  */
 final class ThunderDomain {
     static final float TICKS = 20;
-    /** Set before {@link #draw}: the reach, and how high the ground is at 24 places of the ring, seen from the feet. */
+    /** Set before {@link #draw}: the reach, and how high the ground is at so many places of the ring, seen from the feet. */
     static float reach = 10;
-    static final float[] FLOOR = new float[24];
+    static final float[] FLOOR = new float[48];
     /** Set before {@link #strike}: how high the cloud can hang here, how large the foe is (1 = a person), and which strike this is. */
     static float sky = 6.5f, foe = 1;
     static int which;
+    /** Nothing is burnt into the air under a foe that flies. */
+    static boolean landed = true;
     private ThunderDomain() {}
 
-    private static float floor(float a) { float f = frac(a / TAU + 1) * 24; int i = (int) f; return mix(FLOOR[i % 24], FLOOR[(i + 1) % 24], f - i); }
+    private static float floor(float a) { int n = FLOOR.length; float f = frac(a / TAU + 1) * n; int i = (int) f; return mix(FLOOR[i % n], FLOOR[(i + 1) % n], smooth((f - i) * 2 - 0.5f)); }      // steep: the ground is made of blocks
 
     /** {@code t}: the running clock; {@code since}: ticks since it was opened; {@code on}: 1, and down to 0 when it ends. */
     static void draw(MagicMesh m, float t, float since, float on) {
@@ -139,6 +141,11 @@ final class ThunderDomain {
         }
         if (q < 0) return;
         m.light(0, 0.9f * foe, 0, 1.8f * foe, VIOLET, flash);
+        if (landed) print(m, t, q);
+        for (int k = 0, n = m.some(8, 3); k < n; k++) { float p = clamp(q / 10), a = TAU * rnd(k + which, 51), r = (0.4f + 1.3f * ease(p)) * foe; if (p < 1) m.shard(cos(a) * r, 0.1f + 3.4f * p * (1 - p) * (0.5f + rnd(k, 52)), sin(a) * r, 0.10f * cos(a), 0.12f, 0.10f * sin(a), 0.035f, q * 0.4f + k, alpha(k % 2 == 0 ? HOT : LILAC, 1 - p)); }
+    }
+    /** What the bolt does to the ground: the paw, a wave, and short bolts that run off. */
+    private static void print(MagicMesh m, float t, float q) {
         float big = 1.05f * foe, stay = 1 - smooth((q - 10) / 8), hot = 1 - clamp(q / 9), spread = ease(q / 2);
         m.sign(SOFT, false, 0, 0.03f, 0, 0, 1, 0, 2.6f * big, 0, alpha(NIGHT, 0.55f * stay)); m.sign(SOFT, true, 0, 0.04f, 0, 0, 1, 0, 2.2f * big, 0, alpha(VIOLET, (0.4f + 0.5f * hot) * stay)); m.sign(CRACK, true, 0, 0.05f, 0, 0, 1, 0, 2.4f * big * spread, which * 1.3f, alpha(LILAC, hot * stay));
         ThunderStep.pad(m, 0, 0.06f, -0.25f * big, 0.62f * big * spread, 0.46f * big * spread, stay, hot);
@@ -155,6 +162,5 @@ final class ThunderDomain {
             for (int j = 0; j < 8; j++) { float f = j / 7f; X[j] = cos(a) * far * f; Y[j] = 0.15f + 0.5f * sin(PI * f) * rnd(k, 43); Z[j] = sin(a) * far * f; }
             crook(8, 0.24f, 0.08f, 110 + k * 7 + which, t, false); bolt(m, 8, 0.085f, clamp((q - 2) / 6), clamp(q / 1.6f + 0.1f), 1 - smooth((q - 4) / 4), t, k % 2 == 0 ? HOT : LILAC);
         }
-        for (int k = 0, n = m.some(8, 3); k < n; k++) { float p = clamp(q / 10), a = TAU * rnd(k + which, 51), r = (0.4f + 1.3f * ease(p)) * foe; if (p < 1) m.shard(cos(a) * r, 0.1f + 3.4f * p * (1 - p) * (0.5f + rnd(k, 52)), sin(a) * r, 0.10f * cos(a), 0.12f, 0.10f * sin(a), 0.035f, q * 0.4f + k, alpha(k % 2 == 0 ? HOT : LILAC, 1 - p)); }
     }
 }

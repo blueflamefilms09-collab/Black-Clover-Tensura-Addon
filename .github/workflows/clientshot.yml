@@ -114,6 +114,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-fang]"* ]]; then export CLIENTSHOT_SCENE=blackcatfang; LIMIT=30m; fi      # the Black Thunder Fang, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-step]"* ]]; then export CLIENTSHOT_SCENE=blackcatstep; LIMIT=30m; fi      # the Blackbolt Step, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-pounce]"* ]]; then export CLIENTSHOT_SCENE=blackcatpounce; LIMIT=30m; fi      # the jumping lightning, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-domain]"* ]]; then export CLIENTSHOT_SCENE=blackcatdomain; LIMIT=45m; fi      # Thunder Domain, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-ofafilm]"* ]]; then export CLIENTSHOT_SCENE=ofafilm; LIMIT=45m; fi    # One For All move by move, recorded frame by frame
           if [[ "$COMMIT_MESSAGE" == *"[shot-hchhfilm]"* ]]; then export CLIENTSHOT_SCENE=hchhfilm; LIMIT=45m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-looks]"* ]]; then export CLIENTSHOT_SCENE=looks; LIMIT=45m; fi      # 16 looks and 52 move effects: more pictures, more time

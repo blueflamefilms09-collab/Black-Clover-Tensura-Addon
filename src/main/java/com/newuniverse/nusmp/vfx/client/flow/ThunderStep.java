@@ -40,7 +40,7 @@ final class ThunderStep {
 
     // ------------------------------------------------------------------ the prints
     /** One pad: black in the middle, a burning rim round it. */
-    private static void pad(MagicMesh m, float x, float y, float z, float rx, float rz, float on, float hot) {
+    static void pad(MagicMesh m, float x, float y, float z, float rx, float rz, float on, float hot) {
         int n = m.some(rx > 0.2f ? 14 : 9, 6);
         for (int pass = 0; pass < 2; pass++) {
             for (int i = 0; i <= n; i++) {
