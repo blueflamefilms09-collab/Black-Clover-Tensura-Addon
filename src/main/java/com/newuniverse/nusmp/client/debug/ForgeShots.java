@@ -67,7 +67,7 @@ final class ForgeShots {
             case 8 -> { ClientShot.shot(mc, "forge_08_changed"); click(m, 290, 236); return 40; }
             case 9 -> { ClientShot.shot(mc, "forge_09_after"); server(mc, p, sp -> ClientShot.say("forge: Lord of Summons owned " + SkillAPI.getSkillsFrom(sp).getSkill(NUSkills.LORD_OF_SUMMONS.get().getRegistryName()).isPresent())); mc.getWindow().setWindowed(854, 480); return 40; }
             case 10 -> { ClientShot.shot(mc, "forge_10_small_window"); mc.getWindow().setWindowed(1280, 900); return 40; }
-            case 11 -> { ClientShot.shot(mc, "forge_11_tall_window"); mc.getWindow().setWindowed(1280, 720); mc.setScreen(null); return 10; }
+            case 11 -> { ClientShot.shot(mc, "forge_11_tall_window"); mc.getWindow().setWindowed(1280, 720); ClientShot.closeScreen(mc); return 10; }
             default -> { return 0; }
         }
     }

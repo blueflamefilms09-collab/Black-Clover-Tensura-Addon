@@ -6,6 +6,15 @@
 - **REPLACED (look only):** six Painting Magic spells are painted as creatures of legend: Souterrain Groundswell, Sirene's Game, Four-Headed Lindworm, Phantom Dragon Vouivre's Shout, Souterrain Giant and Twilight of Valhalla. In God's Game the cloud god's face can be seen now. Damage, cooldowns and timing are the same.
 - **KEPT:** the older looks, with `visual.flowingMagic` off.
 
+## 7.82.1: a relic the Order takes off you is gone on your own screen too
+
+### Relics
+- **FIXED:** when the God of Order took a second copy you were wearing while a chest, another menu or the creative inventory was open, your own game went on showing it (after the creative inventory even once it was closed). It now disappears at once.
+- Cost: one small packet to that player for each stack the Order takes or marks; nothing per tick. New self-test `relic.order.worn_sync`.
+
+### Tools
+- **FIXED:** the in-game recorder closes menus instead of only hiding them, so its pictures and clips no longer show old armour or items. Debug tool only; nothing changes for players.
+
 ## 7.82.0: the armours of 46 followers, new dark Djinn weapons and icons, sword bond sounds
 
 ### Follower armours

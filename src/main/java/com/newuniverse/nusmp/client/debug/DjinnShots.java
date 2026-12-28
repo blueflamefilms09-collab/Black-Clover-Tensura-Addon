@@ -67,7 +67,7 @@ final class DjinnShots {
         }
         if (s == 0 && DJINNS.length == 0) { ClientShot.onServer(mc, p, DjinnShots::vessel); return 40; }
         if (s == 0) { mc.setScreen(new InventoryScreen(p)); return 40; }
-        if (s == 1) { ClientShot.shot(mc, "system_djinn_0_seals"); mc.setScreen(null); return 10; }
+        if (s == 1) { ClientShot.shot(mc, "system_djinn_0_seals"); ClientShot.closeScreen(mc); return 10; }
         int i = (s - 2) / STEPS;
         if (i >= DJINNS.length) return film(mc, p, s - 2 - DJINNS.length * STEPS);
         String id = DJINNS[i], n = "system_djinn_" + (i + 1) + "_" + id + "_";

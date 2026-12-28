@@ -53,7 +53,7 @@ final class GrimoireShots {
             if (BOOKS[book].contains(":")) GrimoireItem.setFusion(b, BOOKS[book], "");
             String n = "system_grim_" + book + "_" + BOOKS[book].replace(':', '_') + "_";
             switch (s % 10) {
-                case 0 -> { GrimoireFloatClient.receive(id, ItemStack.EMPTY, ""); GrimoireFloatClient.receiveHip(id, b); mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); mc.options.fov().set(36); return 50; }
+                case 0 -> { GrimoireFloatClient.receive(id, ItemStack.EMPTY, ""); GrimoireFloatClient.receiveHip(id, b); ClientShot.closeScreen(mc); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); mc.options.fov().set(36); return 50; }
                 case 1 -> { ClientShot.shot(mc, n + "0_hip"); GrimoireFloatClient.receive(id, b, spell(b, 0)); return 18; }
                 case 2 -> { ClientShot.shot(mc, n + "1_opening"); return 14; }
                 case 3 -> { ClientShot.shot(mc, n + "2_pages"); return 40; }
@@ -98,7 +98,7 @@ final class GrimoireShots {
             case 2 -> { ClientShot.shot(mc, "system_grim_9_great_a"); great(p, 36); return 60; }
             case 3 -> { ClientShot.shot(mc, "system_grim_9_great_b"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showGreatCovers(false); return 60; }
             case 4 -> { ClientShot.shot(mc, "system_grim_9_great_b_off"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showGreatCovers(true); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showClover(false); return 60; }
-            case 5 -> { ClientShot.shot(mc, "system_grim_9_great_b_classic"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showClover(true); mc.setScreen(null); return 60; }      // the first books of the mod, to compare
+            case 5 -> { ClientShot.shot(mc, "system_grim_9_great_b_classic"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showClover(true); ClientShot.closeScreen(mc); return 60; }      // the first books of the mod, to compare
             case 6 -> { ClientShot.shot(mc, "system_grim_9_hand_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.options.fov().set(70); return 15; }
             case 7 -> {                                                              // the four crafted Reinforcement spells: the items, their pages in a book, the strongest one cast
                 ClientShot.shot(mc, "system_grim_9_hand_own");
@@ -107,7 +107,7 @@ final class GrimoireShots {
                 mc.setScreen(new InventoryScreen(p));
                 return 40;
             }
-            case 8 -> { ClientShot.shot(mc, "system_grim_10_crafted_items"); mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); return 5; }
+            case 8 -> { ClientShot.shot(mc, "system_grim_10_crafted_items"); ClientShot.closeScreen(mc); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); return 5; }
             case 9, 10, 11, 12 -> {
                 int k = s - 10 * BOOKS.length - 9;
                 if (k > 0) ClientShot.shot(mc, "system_grim_10_crafted_page_" + k);
