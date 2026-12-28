@@ -205,3 +205,7 @@
 - **KEPT:** old looks behind Classic Looks; the vassal mirror stays a hand mirror.
 - **NOT DONE:** the Legendary Shield's ten other forms (`legendary_shield__*`, `legendary_shield_curse`) still have their old looks.
 - Test it: commit token `[shot-shields]`. No new admin command.
+
+## PORTED 2026-12-28: shield backs (owner: "the backs of the shields can have different designs ... don't all need to have the straps", then "Put the backs in")
+- **REPLACED:** each of the 13 shields has its own back and a grip that fits it.
+- **CHANGED:** arm straps only on Bastion Aegis, Hero's Shield, Hylian Hero's Shield and Magebane (`ShieldStraps.wornBy`). The Legendary Shield's other forms keep theirs; Classic Looks draws straps as before.

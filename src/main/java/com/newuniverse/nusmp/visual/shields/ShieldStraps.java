@@ -142,6 +142,13 @@ public final class ShieldStraps {
         return inverse(mul(mul(hand, display), trans(-0.5, -0.5, -0.5)));
     }
 
+    /** Held by their own grip (owner, 2026-12-28: arm straps are a signature of some shields, not all). By exact mesh id: the Legendary Shield's other forms keep theirs. */
+    private static final java.util.Set<String> GRIP_ONLY = java.util.Set.of("aegis_of_the_abyss", "black_sword_greed_shield", "calamity_wave_aegis", "celestial_support", "legendary_shield",
+            "monolith_shield", "shishou_shield", "thunder_shield", "timekeepers_bulwark");
+
+    /** Whether this shield mesh has arm straps; with the old looks on, every one but Shishou's, as before. */
+    public static boolean wornBy(String meshId, boolean oldLooks) { return oldLooks ? !"shishou_shield".equals(meshId) : !GRIP_ONLY.contains(meshId); }
+
     /** {@code left * 2 + raised}. */
     public static int ctxOf(boolean left, boolean raised) { return (left ? 2 : 0) + (raised ? 1 : 0); }
 

@@ -149,6 +149,14 @@ class ShieldStrapsTest {
         assertEquals(List.of(), bad);
     }
 
+    @Test
+    void onlyTheSignatureShieldsAndTheUnremadeFormsHaveStraps() {
+        for (String id : new String[]{"bastion_aegis", "heros_shield", "hylian_hero_shield", "magebane_shield", "legendary_shield__leaf_shield"}) assertTrue(ShieldStraps.wornBy(id, false), id);
+        for (String id : new String[]{"legendary_shield", "thunder_shield", "shishou_shield"}) assertTrue(!ShieldStraps.wornBy(id, false), id);
+        assertTrue(ShieldStraps.wornBy("thunder_shield", true));
+        assertTrue(!ShieldStraps.wornBy("shishou_shield", true));
+    }
+
     /** Known values from the independent Python chain of tools/item_preview/preview_shields.py (arm_chain, display, inverse): a point s px down the arm, on the shield frame. */
     @Test
     void theArmLandsWhereTheGamesOwnChainPutsIt() {

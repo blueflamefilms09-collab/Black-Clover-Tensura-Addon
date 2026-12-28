@@ -617,16 +617,16 @@
  },
  "legendary_shield": {
   "tp_left": {
-   "arm": 0.787,
+   "arm": 0.782,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.076
+   "float": 0.077
   },
   "tp_right": {
-   "arm": 0.787,
+   "arm": 0.782,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.076
+   "float": 0.077
   }
  },
  "legendary_shield__chimera_viper_shield": {
