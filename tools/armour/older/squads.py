@@ -15,14 +15,14 @@ def clothes(a, shirt="w", legs="t", boots="b", belt="b", buckle="g", vest=None, 
     limb(a, "armorRightBoot", "BBBB|BBBB|BBBB|BBBB", inf=.6, drop=12 - boot); a.box("armorBody", [-5.6, 11.6, -2.2], [2, 4, 4], full("b", 2, 4, 4, right=["bbbb", "bggb", "bggb", "bbbb"]), 0, seed=6)      # the grimoire's pouch
 
 
-def mantle(a, m, t, front, arm=6, back=11, art=None, hem=None, sides=None, top=None, flare=True, arms=None):
+def mantle(a, m, t, front, arm=6, back=11, art=None, hem=None, sides=None, top=None, flare=True, arms=None, tilt=-5):
     """The robe: front rows (8 wide), over both upper arms, down the back. `art` is the picture on the back (10 wide), `hem` a ragged or scalloped last row (10 wide)."""
     n = len(front); last = lambda i, k: t if i == k - 1 else m
     body(a, *["|".join([(sides or last(i, n)) * 4, r, (sides or last(i, n)) * 4, m * 8]) for i, r in enumerate(front)], inf=.62, y=24 - n, top=[m * 8] * 3 + [front[0]] if top is None else top)
     limb(a, "armorRightArm", *(arms or ["|".join([last(i, arm) * 4, last(i, arm) * 4, last(i, arm) * 4 if i < 3 else O, last(i, arm) * 4]) for i in range(arm)]), inf=.62, top=[m * 4] * 4)
     if flare: flank(a, "armorRightArm", [-9, 24 - arm - .9, -2.5], [m * 5, m * 5, t * 5], (0, 0, -9), (-8.5, 27 - arm, 0))
     rows = art or [m * 10] * (back - 1) + [t * 10]; rows = rows + [hem] if hem else rows
-    plank(a, "armorBody", [-5, 23.4 - len(rows), 2.7], [r.replace(".", "." if i == len(rows) - 1 else m) for i, r in enumerate([m * 10] * (len(rows) - 1) + [rows[-1]])], (-5, 0, 0), (0, 23.4, 2.7), back=rows)
+    plank(a, "armorBody", [-5, 23.4 - len(rows), 2.7], [r.replace(".", "." if i == len(rows) - 1 else m) for i, r in enumerate([m * 10] * (len(rows) - 1) + [rows[-1]])], (tilt, 0, 0), (0, 23.4, 2.7), back=rows)
 
 
 def hood_down(a, m, e, inner=None):

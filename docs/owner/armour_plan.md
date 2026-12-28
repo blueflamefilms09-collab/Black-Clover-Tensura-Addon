@@ -123,7 +123,20 @@ Pictures, waiting for a yes: `docs/previews/armour/robes_squads.jpg` (nine squad
 
 Our own: the plain clothes under the robes and how the badges are simplified. No picture of a squad robe was at hand (the owner's Spade pack shows only Dante, Zenon and Vanica).
 Silver Eagle, Crimson Lion and Aqua Deer have no hood, so their head piece would draw nothing.
-Not drawn yet: Magic Knight robes Junior and Senior, Heart, Diamond, Spade (from the pack's pictures) and Devil-bound.
+
+### The other six (owner: "Start on the other Black Clover armours", 2026-12-28; PICTURES ONLY, not built before the owner's yes)
+
+Before and after: `docs/previews/armour/kingdoms.jpg`. Made by script (`tools/armour/older/kingdoms.py`), not in Blender or Blockbench. Nothing in the mod changed.
+
+| Armour | Drawn from |
+|---|---|
+| Spade War Coat | the owner's reference pictures of Dante and Zenon: navy fur coat, white fur mantle with the spade behind ([Zenon](https://blackclover.fandom.com/wiki/Zenon_Zogratis)), brown jacket, two belts, Dante's crown |
+| Diamond Mage Coat | the owner's pictures of the Shining Generals: long black fur coat with gems at the edges, white suit, knee plates, stud belt; headband with diamonds after [Ragus](https://blackclover.fandom.com/wiki/Ragus); blue gems and black arms after [Mars](https://blackclover.fandom.com/wiki/Mars) |
+| Heart Kingdom Uniform | [Potrof](https://blackclover.fandom.com/wiki/Potrof): dark green shirt and trousers, light green tunic, brown belt and wristbands with hearts, necklace, black fur collar, wide green hat. The boots are our own |
+| Devil-bound Coat | [Nacht](https://blackclover.fandom.com/wiki/Nacht_Faust): dark jacket, high collar, four blue belts, greyish hooded cloak. No horns (he only has them while he uses a devil's power) |
+| Magic Knight Robe, Junior and Senior | OUR OWN: in the series the ranks have no robe, everybody wears the squad's ([Magic Knights](https://blackclover.fandom.com/wiki/Magic_Knights)). The common cut of the squad robes in the colours these two had, a four-leaf clover, one star or three |
+
+Wiki texts read through search results. Lucifero is not drawn yet. Seen while drawing: the boot cuffs of Julius' robe (7.86.0) show a little through the sides of the robe; to fix with these.
 
 ## Part 4: cloaks players make themselves (owner, 2026-12-28; PICTURES ONLY, not built before the owner's yes)
 Pictures: `docs/previews/cloaks/screen_1.jpg`, `screen_2.jpg` (the screen), `samples.jpg` (six designs). Made by `tools/cloak_ui/screen.py` and `tools/armour/older/cloak.py`.
