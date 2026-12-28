@@ -5,6 +5,7 @@ package com.newuniverse.nusmp.client.motion;
  * <pre>
  * bone &lt;i&gt; &lt;parent&gt; &lt;px py pz&gt; &lt;ax ay az&gt; &lt;bx by bz&gt; &lt;gain&gt; &lt;w&gt; &lt;zeta&gt; &lt;maxDeg&gt;
  * skin &lt;layer&gt; &lt;first vertex&gt; &lt;count&gt; &lt;code&gt; ...        code = bone * 64 + round(63 * weight towards bone + 1)
+ * hang &lt;x y z&gt; &lt;heavy&gt;                                optional: the chain hangs by gravity ({@link HangMath}) instead of springing round its modelled shape; the ball's centre, and how many links it weighs
  * </pre>
  * Pure data and parsing (no Minecraft class), so a test can read every mesh file. The bones form one chain (parent = i - 1); a vertex follows the blend of its bone and the next one.
  * Parsing is lenient about nothing: {@link #valid} says whether the rig is safe to draw, and the renderer drops an invalid rig and draws the mesh rigid.
@@ -20,6 +21,8 @@ public final class SwingRig {
     /** Per layer: the index of the first skinned vertex, and the code of every vertex from there on (null = the layer is rigid). */
     public final int[] skinFrom = new int[LAYERS];
     public final short[][] skin = new short[LAYERS][];
+    /** The ball's centre and weight; {@code heavy} 0 = the chain springs, it does not hang. */
+    public float hangX, hangY, hangZ, heavy;
     private boolean broken;
 
     /** One {@code bone} line (the tokens after the keyword split already: {@code v[0]} is "bone"). */
@@ -38,6 +41,19 @@ public final class SwingRig {
             gain[i] = f[9]; w[i] = f[10]; zeta[i] = f[11];
             maxRad[i] = (float) Math.toRadians(f[12]);
             n = i + 1;
+        } catch (RuntimeException e) {
+            broken = true;
+        }
+    }
+
+    /** One {@code hang} line. */
+    public void addHang(String[] v) {
+        try {
+            hangX = Float.parseFloat(v[1]);
+            hangY = Float.parseFloat(v[2]);
+            hangZ = Float.parseFloat(v[3]);
+            heavy = Float.parseFloat(v[4]);
+            if (!Float.isFinite(hangX + hangY + hangZ) || !(heavy >= 1f && heavy <= 100f)) broken = true;
         } catch (RuntimeException e) {
             broken = true;
         }

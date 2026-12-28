@@ -59,6 +59,9 @@ class SwingSourceScanTest {
         assertEquals(1, news);
         String math = Files.readString(SRC.resolve("client/motion/SwingMath.java"), StandardCharsets.UTF_8);
         assertFalse(Pattern.compile("\\bnew\\b").matcher(body(math, "public static void step(")).find(), "the spring step allocates nothing");
+        String hang = Files.readString(SRC.resolve("client/motion/HangMath.java"), StandardCharsets.UTF_8);
+        for (String b : new String[] {body(hang, "public static void step("), body(hang, "public static void bones("), body(hang, "public static float lengths("), body(rt, "private static void hang(")})
+            assertFalse(Pattern.compile("\\bnew\\b").matcher(b).find(), "a hanging chain allocates nothing per frame");
         assertTrue(rt.contains("private static final Matrix4f[] MAT") && rt.contains("private static final Matrix3f[] NRM"), "the bone matrices are pre-allocated");
     }
 
