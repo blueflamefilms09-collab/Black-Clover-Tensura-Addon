@@ -343,7 +343,7 @@ final class TreeBMoves {
                 int o = k * 7; float d = LEAFAGE[o] * S * big, p = LEAFAGE[o + 1] * S * big, h = (LEAFAGE[o + 2] - 1.5f) * S * big, x = bx + DX * (s * h + c * d) - DZ * p, y = by + c * h - s * d, z = bz + DZ * (s * h + c * d) + DX * p, r = LEAFAGE[o + 6] * S * big;
                 float X = DX * LEAFAGE[o + 3] - DZ * LEAFAGE[o + 4], Y = LEAFAGE[o + 5] * (1 + 0.5f * jump * rnd(k, 3)) + 0.7f * jump * rnd(k, 4) - 2.8f * end, W = Z + DZ * LEAFAGE[o + 3] + DX * LEAFAGE[o + 4];
                 x = mix(x, X, lie); y = Math.max(mix(y, Y, lie), -9); z = mix(z, W, lie); float away = len(x, z, 0.01f), room = Math.max(0, r * 1.15f + 1.7f - away) * clamp((6 - y) / 3); x += x / away * room; z += z / away * room;   // never on the caster
-                turn(x, y, z, k * 1.7f + 0.5f * lie, 0.10f * sin(k * 2.0f) + 0.45f * s * (1 - lie), 0, r); stretch(1 + 0.05f * lie, 1.25f - 0.42f * lie, 1 + 0.05f * lie); sway = wind; seen = 1 - smooth((end - 0.35f - 0.02f * k) / 0.5f); light = MOSS; hot = 0.10f * moss; show(m, HEAPS[k % 3]);
+                turn(x, y, z, k * 1.7f + 0.5f * lie, 0.10f * sin(k * 2.0f) + 0.45f * s * (1 - lie), 0, r); stretch(1 + 0.05f * lie, 1.25f - 0.12f * lie, 1 + 0.05f * lie); sway = wind; seen = 1 - smooth((end - 0.35f - 0.02f * k) / 0.5f); light = MOSS; hot = 0.10f * moss; show(m, HEAPS[k % 3]);
             }
         }
         for (int k = 0; k < 8; k++) puff(m, FX + 2.6f * sin(k * 0.8f), 0.6f, FZ + 2.6f * cos(k * 0.8f), 1.5f, (t - 1 - k * 1.3f) / 14, k, DUST, 0.85f);

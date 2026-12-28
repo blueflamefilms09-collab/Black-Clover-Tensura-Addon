@@ -266,8 +266,10 @@ final class PiercerAMoves {
     /** The four toes: which way they point. */
     private static final float[] TOES = {0.95f, 0, -0.95f, PI};
     /** An eagle's foot, the ball of it at x y z: {@code grip} 0 = spread wide, 1 = closed. */
+    /** How high the clouds of {@link #talon} lie: what is above them of the leg is not seen. */
+    private static final float SKYLINE = 10.6f;
     private static void foot(MagicMesh m, float x, float y, float z, float s, float yaw, float grip, float tip, float hot, float gone) {
-        turn(yaw, tip, 0); keep(0); put(m, PiercerAModels.LEG, x, y, z, s, hot, CREAM, gone); put(m, PiercerAModels.BALL, x, y, z, s, hot, CREAM, gone);
+        turn(yaw, tip, 0); keep(0); Props.thing(m, KIT, PiercerAModels2.LEG, x, y, z, ux, uy, uz, sx, sy, sz, s, -99, (SKYLINE + 0.9f - y) / s, 1, hot, CREAM, gone); put(m, PiercerAModels.BALL, x, y, z, s, hot, CREAM, gone);
         for (int i = 0; i < 4; i++) {
             float e1 = mix(0.02f, -0.62f, grip), e2 = mix(-0.55f, -1.28f, grip), e3 = mix(-0.95f, -1.75f, grip), a = TOES[i], q = i == 3 ? 0.90f : 1; back(0); yawOn(-a);      // front = the way the toe points
             keep(1); at(x, y, z, 0, -0.04f * s, 0.32f * s); float px = V[0], py = V[1], pz = V[2]; toe(e1); put(m, PiercerAModels.TOE, px, py, pz, s * q, hot, CREAM, gone); px += ux * 0.92f * s * q; py += uy * 0.92f * s * q; pz += uz * 0.92f * s * q;
@@ -283,7 +285,9 @@ final class PiercerAMoves {
         float grip = mix(0.75f, 0, smooth((t - 9) / 6)); if (t > 18.5f) grip = 0.70f * smooth((t - 18.8f) / 5) + 0.05f * sin(t * 0.7f) * span(t, 23, 26, 32, 36); if (t > 34) grip = mix(0.70f, 0.30f, smooth((t - 35) / 5)); float in = smooth((t - 4) / 5), gone = Math.max(0, smooth((t - 42) / 7.5f));
         m.sign(SOFT, false, 0, 0.05f, 8, 0, 1, 0, 1.4f + 3.6f * near, 0, alpha(0xFF0C1A10, 0.80f * near)); m.sign(SOFT, false, 0, 0.06f, 8, 0, 1, 0, 0.8f + 2.2f * near, 0, alpha(0xFF08120C, 0.7f * near));
         if (t > 3) foot(m, 0, y, 8, S * (0.55f + 0.45f * in), 0.42f, grip, 0.10f * (1 - fall) - 0.16f * lift, 0.5f * (1 - in), Math.max(1 - in, gone));
-        for (int k = 0; k < 6; k++) { float a = k * TAU / 6 + t * 0.03f, c = clamp((t - 5) / 4) * (1 - smooth((t - 44) / 5)); puff(m, k, 0.25f + 0.1f * sin(t * 0.15f + k), cos(a) * 1.15f, y + 5.6f + 0.3f * (k % 2), 8 + sin(a) * 1.15f, 1.7f, 0xFFF2F6FF, 0.95f * c); }      // the leg comes out of a cloud
+        // a bank of clouds gathers over the spot, wide and flat, and turns round a bright opening; the foot comes out of it
+        float bank = smooth((t - 0.5f) / 7) * (1 - smooth((t - 41) / 8)); m.sprite(SOFT, true, 0, SKYLINE, 8, 3.6f * bank, 0, alpha(SUN, 0.55f * bank));
+        for (int k = 0, n = m.some(17, 11); k < n; k++) { boolean in1 = k % 3 == 0; float a = k * 2.39996f + t * (in1 ? 0.05f : 0.03f), r = (in1 ? 2.1f : 3.3f + 1.9f * rnd(k, 31)) * (1.6f - 0.6f * bank), h = SKYLINE - (in1 ? 0.05f : 0.25f) + 0.35f * sin(k * 1.7f); puff(m, k, 0.25f + 0.08f * sin(t * 0.12f + k), cos(a) * r, h, 8 + sin(a) * r, in1 ? 1.05f : 1.45f, in1 ? 0xFFFFF4DC : 0xFFDCE6F6, 0.95f * bank); }
         if (t > 7 && t < 21) for (int k = 0; k < 5; k++) { float a = k * TAU / 5, r = 1.5f + 1.2f * (k % 2); for (int i = 0; i < 5; i++) { float q = i / 4f; way(i, cos(a) * r * (1 - 0.3f * q), y + 0.4f + 5.5f * q, 8 + sin(a) * r * (1 - 0.3f * q), 0.32f, alpha(WHITE, sin(PI * Math.min(1, q + 0.12f)) * fall * (1 - smooth((t - 18.5f) / 2.5f)))); } gust(m, 5, t * 0.25f + k * 0.2f, 0.7f, 1); }
         float w = t - 18.5f; if (w <= 0) { m.hold(-1); return; }
         float close = 1 - smooth((t - 41) / 7), drag = smooth((t - 19) / 6);
@@ -314,7 +318,7 @@ final class PiercerAMoves {
     /** An eagle of wind, only head and shoulders, rises behind them, leans over and shrieks: long bands of gale roll out of its beak and carry razor feathers that cut everything before them. */
     private static void gale(MagicMesh m, float t) {
         if (t >= 44) return;
-        float in = smooth((t - 0.5f) / 8), out = smooth((t - 29) / 11), rear = span(t, 5, 10, 11, 14), cry = smooth((t - 11.5f) / 2.5f) * (1 - smooth((t - 26) / 6)), on = in * (1 - out), S = 1.62f * (0.72f + 0.28f * in) * (1 + 0.12f * out), x = 0, y = 2.65f + 0.4f * rear - 2.2f * (1 - in), z = -2.35f - 0.55f * rear + 0.75f * cry, nod = 0.30f * rear - 0.16f * cry + 0.03f * sin(t * 1.7f) * cry;
+        float in = smooth((t - 0.5f) / 8), out = smooth((t - 29) / 11), rear = span(t, 5, 10, 11, 14), cry = smooth((t - 11.5f) / 2.5f) * (1 - smooth((t - 26) / 6)), on = in * (1 - out), S = 2.05f * (0.72f + 0.28f * in) * (1 + 0.12f * out), x = 0, y = 3.05f + 0.4f * rear - 2.4f * (1 - in), z = -2.95f - 0.55f * rear + 0.75f * cry, nod = 0.30f * rear - 0.16f * cry + 0.03f * sin(t * 1.7f) * cry;
         for (int k = 0; k < 5 && in < 1; k++) { float a = k * 1.25f + 0.4f; for (int i = 0; i < 8; i++) { float q = i / 7f; way(i, cos(a) * (3.4f - 2.2f * q), 0.2f + 3.6f * q * in, -2.2f + sin(a) * (2.4f - 1.4f * q), 0.35f, alpha(WHITE, sin(PI * q) * in * (1 - in) * 4)); } gust(m, 8, -t * 0.12f, 0.8f, 1); }      // the air gathers from the grass
         turn(0, nod, 0); keep(0); wind(m, PiercerAModels.WINDEAGLE, x, y, z, S, -1.35f, on, 0xFF3E86D6, 0xFF173F86, 0xFFA9D4F6);
         wind(m, PiercerAModels.WINDBEAK, x, y, z, S, -9, on, 0xFFF3B93C, 0xFF9A5A10, CREAM); at(x, y, z, 0, 1.20f * S, 0.74f * S); float jx = V[0], jy = V[1], jz = V[2]; nodOn(0.62f * cry); at(jx, jy, jz, 0, -1.20f * S, -0.74f * S); wind(m, PiercerAModels.WINDJAW, V[0], V[1], V[2], S, -9, on, 0xFFE0A030, 0xFF8A4E10, CREAM); back(0);
@@ -323,9 +327,14 @@ final class PiercerAMoves {
             at(x, y, z, e * 0.26f * S, 1.54f * S, 0.98f * S); float p = V[0], q = V[1], r = V[2]; at(x, y, z, e * 0.66f * S, 1.70f * S, 0.56f * S); m.streak(SMOKE, false, p, q, r, V[0] - p, V[1] - q, V[2] - r, 0.20f, alpha(INK, on), alpha(DEEP, 0.8f * on));
         }
         at(x, y, z, 0, 1.18f * S, 1.30f * S); float bx = V[0], by = V[1], bz = V[2], blow = clamp((t - 12) / 4.5f), end = smooth((t - 26) / 8);
-        if (blow > 0 && end < 1) for (int k = 0, n = m.some(6, 5); k < n; k++) {                          // the gale: broad bands that open into the cone
-            float az = (k - (n - 1) * 0.5f) / n * 0.95f, h = (k % 3) * 0.75f, far = 12.5f * blow, near = 9.5f * end; for (int i = 0; i < 11; i++) { float q = i / 10f, r = mix(near, far, q), f = r / 12.5f, a = az * (0.35f + 0.65f * f) + 0.05f * sin(r * 0.5f - t * 0.6f + k), fall = smooth(f * 2.2f); way(i, bx + sin(a) * r, mix(by, 0.75f + h, fall) + 0.20f * sin(r * 0.55f - t * 0.8f + k * 2), bz + cos(a) * r, 0.16f + 0.62f * smooth(f * 1.8f), alpha(k % 3 == 1 ? 0xFFD4ECFF : WHITE, smooth(q * 5) * smooth((1 - q) * 4) * (1 - end))); }
-            gust(m, 11, -t * 0.16f + k * 0.23f, 1.3f, within(m) ? 0.55f : 1);
+        if (blow > 0 && end < 1) {                                                                       // the gale: three round hulls of wind, one in the other, that wind out of the beak and open into the cone
+            float far = 12.5f * blow, near = 9.0f * end, clear = within(m) ? 0.45f : 1, dy = 1.35f - by, dz = 12 - bz, l = len(0, dy, dz);
+            for (int k = 0; k < 4; k++) {
+                float wide = k == 0 ? 1 : k == 1 ? 0.94f : k == 2 ? 0.66f : 0.36f; int c = k == 0 ? 0xFF2F78CC : k == 1 ? 0xFF9CD0FF : k == 2 ? SKY : 0xFFE4F3FF;
+                for (int i = 0; i <= 8; i++) { float q = i / 8f, r = mix(near, far, q), f = r / 12.5f; m.ring(r, wide * (0.22f + 0.9f * f + 3.3f * f * f) * (1 + 0.05f * sin(r * 0.9f - t * 0.9f + k)), alpha(c, (k == 0 ? 0.42f : k == 3 ? 0.16f : 0.22f) * (1.5f - 0.7f * f) * smooth(q * 6) * smooth((1 - q) * 3) * (1 - end) * clear)); }
+                m.turned(k == 0 ? SOFT : k == 2 ? STREAK : RIBBON, k > 0, bx, by, bz, 0, dy / l, dz / l, 18, k == 0 ? 0 : 3, k == 0 ? 0 : 1.1f, k == 0 ? 0.5f : -t * (0.07f + 0.02f * k), k == 0 ? 0.5f : t * 0.03f, k == 0 ? 0 : 0.45f, EVEN);
+            }
+            for (int k = 0, n = m.some(7, 4); k < n; k++) { float a0 = k * TAU / n; for (int i = 0; i <= 18; i++) { float q = i / 18f, r = mix(near, far, q), f = r / 12.5f, a = a0 + 3.4f * f - t * 0.16f, R = 1.03f * (0.22f + 0.9f * f + 3.3f * f * f), x1 = cos(a) * R, y1 = sin(a) * R; m.point(bx + x1, Math.max(0.12f, by + dy / l * r + y1 * dz / l), bz + dz / l * r - y1 * dy / l, 0.05f + 0.13f * f, alpha(k % 3 == 1 ? 0xFFBFE4FF : WHITE, sin(PI * q) * (1 - end) * clear)); } m.ribbon(SOFT, true, 0, 0.5f); }
         }
         for (int k = 0, n = m.some(12, 9); k < n; k++) {                                                 // the feathers, edge first
             float u = (t - 12.6f - k * 0.62f) / 7.5f; if (u <= 0 || u >= 1) continue; float a = (rnd(k, 1) - 0.5f) * 0.85f, h = 0.7f + 1.7f * rnd(k, 2), r = 11.6f * u, X = bx + sin(a) * r, Y = mix(by, h, smooth(u * 2.4f)), Z = bz + cos(a) * r, g = smooth((u - 0.88f) / 0.12f);
@@ -431,7 +440,7 @@ final class PiercerAMoves {
     private static void pinned(MagicMesh m, float t) {
         if (t >= 58) return;
         m.hold(8); float out = smooth((t - 48) / 9), all = smooth((t - 1) / 8) * (1 - out);
-        float u = t - 9; if (u > 0 && u < 4) { m.hold(-1); aim(0, 0.82f, 0.57f, 0); float r = 1 + 6.5f * u; put(m, PiercerAModels.NAIL, 0.43f, 1.8f + 0.82f * r, 0.3f + 0.57f * r, 0.45f, 0.2f, CREAM, smooth(u - 3)); m.hold(8); }
+        float u = t - 9; if (u > 0 && u < 4) { m.hold(-1); aim(0, 0.82f, 0.57f, 0); float r = 1 + 6.5f * u; put(m, PiercerAModels2.NAIL, 0.43f, 1.8f + 0.82f * r, 0.3f + 0.57f * r, 0.45f, 0.2f, CREAM, smooth(u - 3)); m.hold(8); }
         m.sign(SOFT, false, 0, 0.03f, 8, 0, 1, 0, 6.6f, 0.4f, alpha(0xFF10182A, 0.55f * all));
         for (int i = 0; i < 3; i++) {
             float x = SHADOWS[i * 4], z = 8 + SHADOWS[i * 4 + 1], yaw = SHADOWS[i * 4 + 2], s = SHADOWS[i * 4 + 3], grow = ease((t - 1.5f - i * 0.7f) / 9) * (1 - 0.85f * out); if (grow <= 0.02f || out >= 1) continue;
@@ -439,7 +448,7 @@ final class PiercerAMoves {
             float dx = sin(yaw), dz = cos(yaw);
             for (int k = 0; k < 4; k++) {
                 float land = 13.6f + i * 1.4f + k * 0.5f, f = clamp((t - land + 4) / 4), w = t - land, a = PINS[k * 2], b = PINS[k * 2 + 1] * 1.22f, X = x + (dz * a + dx * b) * s, Z = z + (-dx * a + dz * b) * s, lean = 0.10f + 0.12f * rnd(i, k), la = i * 2 + k * 2.1f; if (f <= 0) continue;
-                float shake = w > 0 ? 0.16f * (float) Math.exp(-w * 0.35f) * sin(w * 2.6f) + 0.035f * fight * sin(t * 1.9f + i + k) : 0, off = smooth((t - 47 - i * 0.5f) / 8); aim(cos(la) * lean + shake, 1, sin(la) * lean - 0.3f * (1 - f), i + k); float y = 15 * (1 - f) + (w > 0 ? -0.42f : 0); put(m, PiercerAModels.NAIL, X - ux * 0.15f, y, Z - uz * 0.15f, 1.12f, 0.22f, WHITE, off);
+                float shake = w > 0 ? 0.16f * (float) Math.exp(-w * 0.35f) * sin(w * 2.6f) + 0.035f * fight * sin(t * 1.9f + i + k) : 0, off = smooth((t - 47 - i * 0.5f) / 8); aim(cos(la) * lean + shake, 1, sin(la) * lean - 0.3f * (1 - f), i + k); float y = 15 * (1 - f) + (w > 0 ? -0.42f : 0); put(m, PiercerAModels2.NAIL, X - ux * 0.15f, y, Z - uz * 0.15f, 1.12f, 0.22f, WHITE, off);
                 if (w < 0 && f > 0.05f) { for (int j = 0; j < 4; j++) way(j, X, y + 2.4f + 1.7f * j, Z, 0.15f, alpha(CREAM, 0.8f * (1 - j / 3f))); under(m, 4, 2.0f, INK, 0.8f); band(m, GLEAM, true, 4, 0.3f, 1); }
                 else if (w < 10) { if (k == 0) thrown(m, PiercerAModels.CLOD, 2, i * 5 + k, X, 0.05f, Z, 0.8f, 0.9f, 0.8f, w / 8); if (k == 0 && i % 2 == 0) puff(m, i, w / 10, X, 0.2f, Z, 0.75f, DUST, 0.7f); m.sprite(SPARK, true, X, 0.35f, Z, 0.8f * (1 - clamp(w / 4)), k, alpha(CREAM, 1 - clamp(w / 4))); }
             }

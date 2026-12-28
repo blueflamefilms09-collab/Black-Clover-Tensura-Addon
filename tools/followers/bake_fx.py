@@ -24,7 +24,7 @@ E = {
     "sovereign_sword_rain": ("v3/magic/solids/sovereign_sword_rain_solids.py", 0, 99, 0),
     "dawn_aegis_of_morning": ("dawnbreaker/fx_aegis_of_morning.py", 0, 0, FOLLOW), "dawn_eternal_daybreak": ("v3/magic/solids/eternal_daybreak_solids.py", 0, 0, 0), "dawn_judgement_beam": ("v3/magic/solids/judgement_beam_solids.py", 0, 0, 0),
     "ember_caldera_throne": ("ember_archmage/effects/caldera_throne.py", 0, 0, 0), "ember_cinder_ward": ("ember_archmage/effects/cinder_ward.py", 0, 0, FOLLOW), "ember_great_phoenix_dive": ("ember_archmage/effects/great_phoenix_dive.py", 0, 0, 0),
-    "gleipnir_hunt_leap": ("fenrir/effects/hunt_leap.py", 14, 3.5, 0), "gleipnir_ragnarok_hunt": ("v3/magic/solids/ragnarok_hunt_solids.py", 0, 0, 0), "gleipnir_spectral_lunge": ("fenrir/effects/spectral_lunge.py", 0, 0, 0),
+    "gleipnir_hunt_leap": ("fenrir/effects/hunt_leap.py", 14, 3.5, 0), "gleipnir_ragnarok_hunt": ("fenrir/effects/gleipnir_ragnarok_hunt.py", 0, 0, 0), "gleipnir_spectral_lunge": ("fenrir/effects/gleipnir_spectral_lunge.py", 0, 0, 0),
     "cavalry_charge": ("gale_lancer/effects/cavalry_charge.py", 0, 0, DASH), "gale_spiral": ("gale_lancer/effects/gale_spiral.py", 0, 0, 0), "tempest_impale": ("gale_lancer/effects/tempest_impale.py", 5.2, 4, 0),
     "hollow_galaxy_rain": ("v3/magic/solids/galaxy_rain_solids.py", 15, 99, 0), "hollow_firmament": ("v3/magic/solids/hollow_firmament_solids.py", 0, 0, 0), "hollow_hollow_sun_pull": ("v3/magic/solids/hollow_sun_pull_solids.py", 15, 99, 0),
     "hollow_orbit_ring_ward": ("hollow_star/effects/orbit_ring_ward.py", 0, 0, FOLLOW),

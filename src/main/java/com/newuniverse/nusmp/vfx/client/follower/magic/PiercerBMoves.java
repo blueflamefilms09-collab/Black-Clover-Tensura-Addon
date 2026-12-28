@@ -140,7 +140,7 @@ final class PiercerBMoves {
     private static void dust(MagicMesh m, int n, int salt, float x, float z, float from, float far, float half, float e, int top, int foot) {
         if (e <= 0 || e >= 1) return;
         float o = ease(e), on = smooth(e * 7) * (1 - smooth((e - 0.35f) / 0.65f));
-        for (int i = 0; i < n; i++) { float a = TAU * (i + rnd(i, salt)) / n, r = from + far * o * (0.62f + 0.45f * rnd(i, salt + 1)), s = half * (0.45f + 0.75f * o) * (0.7f + 0.6f * rnd(i, salt + 2)); puff(m, x + cos(a) * r, s * (0.55f + 0.45f * e), z + sin(a) * r, s, i * 1.9f + e, top, foot, on); }
+        for (int i = 0; i < n; i++) { float a = TAU * (i + rnd(i, salt)) / n, r = from + far * o * (0.62f + 0.45f * rnd(i, salt + 1)), s = half * (0.45f + 0.75f * o) * (0.7f + 0.6f * rnd(i, salt + 2)); puff(m, x + cos(a) * r, s * (1.0f + 0.2f * e), z + sin(a) * r, s, i * 1.9f + e, top, foot, on); }
     }
     /** Sparks that fly off a point, mostly along a direction, and fall. */
     private static void sparks(MagicMesh m, int n, int salt, float x, float y, float z, float dx, float dy, float dz, float far, float e, int tail, int front) {
@@ -204,7 +204,14 @@ final class PiercerBMoves {
         }
         // the sea of clouds under the edge, in two banks that roll round it
         float sea = smooth((t - 6) / 14) * (1 - smooth((t - 74) / 14));
-        for (int i = 0, n = m.some(26, 18); i < n && sea > 0; i++) { boolean far = i % 2 == 1; float a = TAU * i / n + (far ? -0.006f : 0.009f) * t, r = (far ? 16.4f : 14.3f) + 0.7f * sin(i * 2.1f + t * 0.06f), s = (far ? 3.1f : 2.1f) * (0.8f + 0.4f * rnd(i, 7)) * (0.5f + 0.5f * sea); puff(m, cos(a) * r, s * 0.98f + 0.2f * sin(t * 0.08f + i), sin(a) * r, s, i * 1.3f + 0.01f * t, far ? 0xFFDCE8FA : MIST, 0xFF6F8CC0, sea); }
+        if (sea > 0) {                                                        // it lies flat and low, blue in its hollows and white on its swells, and thins out to the outside
+            int n = m.some(30, 18); for (int i = 0; i <= n; i++) for (int j = 0; j < 6; j++) {
+                float a = TAU * i / n, r = mix(12.6f, 19.5f + 1.6f * sin(5 * a + 1) + 1.1f * sin(11 * a), j / 5f), w = 0.55f * sin(3 * a + t * 0.035f + j * 1.3f) + 0.45f * sin(7 * a - t * 0.05f + j * 2.1f), rim = j == 0 ? 0 : j == 5 ? 0 : j == 4 ? 0.6f : 1;
+                m.node(cos(a) * r, 0.10f + (0.55f + 0.40f * w) * rim * sea, sin(a) * r, 0.5f, 0.5f, alpha(blend(0xFF7E9CD0, 0xFFF6FAFF, 0.55f + 0.5f * w), sea * (j == 0 ? 0.55f : j == 5 ? 0 : j == 4 ? 0.65f : 0.96f)));
+            }
+            m.net(SOFT, false, 6);
+            for (int i = 0, c = m.some(30, 15); i < c; i++) { float a = i * 2.39996f + 0.007f * t, r = 13.6f + 6.2f * (float) Math.sqrt(rnd(i, 17)), h = 1.0f + 0.95f * rnd(i, 7); float w = 1.45f * h * (0.4f + 0.6f * sea); m.sprite(CLOUD, false, cos(a) * r, 0.62f * w + 0.08f * sin(t * 0.09f + i), sin(a) * r, w, 0.10f * sin(i * 2.3f), alpha(i % 3 == 0 ? 0xFFD6E4FA : MIST, sea)); }
+        }
         // the long wind, with snow in it
         float wind = span(t, 26, 31, 62, 76);
         for (int i = 0, n = m.some(4, 4); i < n && wind > 0; i++) {
@@ -232,10 +239,15 @@ final class PiercerBMoves {
         float charge = smooth((t - 6) / 9) * (hit < 0 ? 1 : 1 - smooth(hit / 4)); m.light(0, Y - 0.15f, nz - pull, 0.9f * charge, GOLD, charge);
         for (int i = 0, n = m.some(10, 5); i < n && hit < 0; i++) { float u = frac(t * 0.09f + rnd(i, 3)), a = i * 2.4f, r = 2.6f * (1 - u); m.streak(SPARK, true, cos(a) * r, Y + sin(a) * r, nz - pull, -cos(a) * 0.5f, -sin(a) * 0.5f, 0, 0.13f, 0, alpha(CREAM, charge * sin(PI * u))); }
         if (hit < 0) return;
-        for (int b = 0; b < 3; b++) {                                            // the bells: a crown, shoulders and a wide lip, one after another
-            float e = (hit - 0.2f - 4.2f * b) / 15; if (e <= 0 || e >= 1) continue;
-            float o = ease(e), r = 1.1f + 5.6f * o, h = 4.6f - 1.5f * o, a = smooth(e * 6) * (1 - smooth((e - 0.45f) / 0.55f));
-            turn(b * 0.4f, 0, 0); wide = deep = r; tall = h; glass = alpha(b == 1 ? 0xFF5AA0E8 : 0xFFD89A34, 0.32f * a); show(m, PiercerBModels.BELL, 0, 0.12f, 0, 1);
+        for (int b = 0; b < 4; b++) {                                            // the sound itself: thin round shells of air, one after another, and on each the note stands as rings that tremble
+            float e = (hit - 0.1f - 3.1f * b) / 14; if (e <= 0 || e >= 1) continue;
+            float o = ease(e), r = 0.9f + 6.0f * o, a = smooth(e * 7) * (1 - smooth((e - 0.40f) / 0.60f)), h = 0.62f; int c = b % 2 == 0 ? GOLD : 0xFF7FC0FF;
+            for (int i = 0; i <= 5; i++) { float g = i / 5f * 1.45f; m.ring(sin(g) * r * h, Math.max(0.01f, cos(g) * r), alpha(c, 0.42f * a * (1 - 0.8f * i / 5f))); }
+            m.turned(SOFT, true, 0, 0.1f, 0, 0, 1, 0, 26, 0, 0, 0.5f, 0.5f, 0, RIM);
+            for (int l = 0; l < 3; l++) {
+                float g = 0.06f + 0.36f * l, R = cos(g) * r * 1.005f, y = 0.12f + sin(g) * r * h, tremble = (0.10f + 0.16f * hum) * (1 - 0.3f * l) * (l % 2 == 0 ? 1 : -1);
+                for (int k = 0; k < 2; k++) { for (int i = 0; i <= 64; i++) { float q = TAU * i / 64, w = tremble * sin(5 * q) * cos(hit * 1.9f + b); m.point(cos(q) * R, y + w, sin(q) * R, (k == 0 ? 0.20f : 0.055f) * (1 - 0.2f * l), alpha(k == 0 ? c : WHITE, a * (k == 0 ? 0.55f : 0.95f))); } m.ribbon(SOFT, true, 0, 0.5f); }
+            }
         }
         float front = 1.2f + 6.2f * ease(hit / 14), lay = smooth(hit / 2) * (1 - smooth((hit - 14) / 14));      // the grass lies down away from the bow
         for (int i = 0, n = m.some(64, 30); i < n; i++) { float a = i * 2.39996f, r = 0.9f + 5.9f * (float) Math.sqrt((i + 0.5f) / n); if (r > front) continue; float l = 0.95f + 0.4f * rnd(i, 6), q = 0.10f + 0.08f * sin(t * 1.2f + i) * hum; m.point(cos(a) * r, 0.05f, sin(a) * r, 0.12f, alpha(0xFF1E4A10, lay)); m.point(cos(a) * (r + l * 0.6f), 0.16f + q, sin(a) * (r + l * 0.6f), 0.10f, alpha(0xFF3F7F1C, lay)); m.point(cos(a) * (r + l), 0.10f + q, sin(a) * (r + l), 0.03f, alpha(0xFFB8E070, lay)); m.ribbon(SOFT, false, 0, 0.5f); }
@@ -336,12 +348,14 @@ final class PiercerBMoves {
         // the torn air
         float torn1 = t - 14.2f, open = spring(torn1 / 4) * (1 - out), jump = t > 20 ? 0.35f * (float) Math.exp(-(t - 20) * 0.35f) : 0;
         if (torn1 > 0 && open > 0.02f) {
-            float R = (0.82f + jump) * open; for (int k = 0; k < 2; k++) { m.ring(0.12f, R * 0.55f, alpha(DEEP, 0)); m.ring(0.03f, R * 0.98f, alpha(k == 0 ? DEEP : SKYB, 0.75f * open)); m.ring(-0.10f, R * 1.45f, alpha(k == 0 ? OLD : GOLD, 0.45f * open)); m.ring(-0.25f, R * 2.0f, alpha(OLD, 0)); m.turned(k == 0 ? SMOKE : FLAME, k == 1, X, Y, RZ, 0, 0, 1, 20, 3, 0.8f, -t * 0.03f, t * 0.02f, 0, EVEN); }
-            for (int i = 0; i < 11; i++) { float a = TAU * i / 11 + 0.1f, c = cos(a), s = sin(a), w = 0.9f + 0.35f * rnd(i, 4) + 0.12f * sin(t * 0.4f + i * 2); turn(0, 0, 0); sx = s; sy = -c; sz = 0; ux = c; uy = s; uz = 0; fx = 0; fy = 0; fz = i % 2 == 0 ? -1 : 1; mirror = i % 2 == 0 ? 1 : -1; fz = -1; mirror = 1; hot = 0.5f * (float) Math.exp(-torn1 * 0.3f); show(m, PiercerBModels.TATTER, X + c * R * 0.92f, Y + s * R * 0.92f, RZ, w * 1.15f * open); }
+            float R = (1.15f + jump) * open; m.sprite(SOFT, false, X, Y, RZ, R * 1.15f, 0, alpha(0xFF0C1C48, 0.85f * open)); m.sprite(SPARK, true, X, Y, RZ, R * 0.55f * (1 - 0.6f * smooth((t - 20) / 3)), t * 0.05f, alpha(PALE, 0.8f * open));
+            for (int k = 0; k < 2; k++) { m.ring(0.55f, R * 0.35f, alpha(DEEP, 0)); m.ring(0.16f, R * 0.80f, alpha(k == 0 ? DEEP : SKYB, 0.85f * open)); m.ring(0, R, alpha(k == 0 ? 0xFF2F6CC0 : CREAM, 0.95f * open)); m.ring(-0.10f, R * 1.22f, alpha(k == 0 ? SKYB : GOLD, 0.55f * open)); m.ring(-0.30f, R * 1.75f, alpha(SKYB, 0)); m.turned(k == 0 ? SOFT : FLAME, k == 1, X, Y, RZ, 0, 0, 1, 26, k == 0 ? 0 : 4, k == 0 ? 0 : 0.7f, k == 0 ? 0.5f : -t * 0.05f, k == 0 ? 0.5f : t * 0.03f, k == 0 ? 0 : 0.35f, EVEN); }
+            for (int k = 0; k < 3; k++) { for (int i = 0; i <= 32; i++) { float a = TAU * i / 32, r = R * (1 + 0.045f * sin(5 * a + t * 0.4f) + 0.03f * sin(9 * a - t * 0.6f)); m.point(X + cos(a) * r, Y + sin(a) * r, RZ - 0.03f * k, k == 0 ? 0.24f : k == 1 ? 0.12f : 0.045f, alpha(k == 0 ? OLD : k == 1 ? GOLD : WHITE, open * (k == 0 ? 0.6f : 1))); } m.ribbon(SOFT, k > 0, 0, 0.5f); }      // its edge: one burning line
+            for (int i = 0, n = m.some(12, 7); i < n; i++) { float u = frac(t * 0.05f + rnd(i, 4)), a0 = i * 2.4f, on = sin(PI * u) * open; for (int j = 0; j < 5; j++) { float q = u - 0.05f * j, a = a0 + 2.2f * q, r = R * (2.3f - 1.4f * q); m.point(X + cos(a) * r, Y + sin(a) * r, RZ - 0.45f * (1 - q), 0.07f * (1 - j / 5f), alpha(i % 3 == 0 ? CREAM : 0xFFBFE2FF, on * (1 - j / 4f))); } m.ribbon(SOFT, true, 0, 0.5f); }      // the air runs into it
             flash(m, X, Y, RZ, 1.7f, torn1 / 5, GOLD, CREAM); flash(m, X, Y, RZ, 2.0f, (t - 19.8f) / 5, RED, CREAM); sparks(m, m.some(14, 7), 9, X, Y, RZ, 0, 0.1f, 0.9f, 2.6f, (t - 20) / 14, OLD, CREAM);
         }
         // the needle: laid on the string, flown, standing still at the end of the line
-        float nz = t < 19 ? 0.95f : mix(1.4f, END, clamp(e2)), size = 1.45f * smooth((t - 15) / 3) * (1 - out); if (t > 15) { if (t < 19) size *= 0.62f; along(0, 0, 1, e2 > 0 && e2 < 1 ? t : 0); hot = e2 > 0 ? 0.45f * (float) Math.exp(-Math.max(0, e2 - 1) * 0.8f) : 0; float q = e2 > 1 ? 0.05f * sin(t * 3) * (float) Math.exp(-(e2 - 1) * 0.8f) : 0; ux += q; show(m, PiercerBModels.NEEDLE, X, Y, nz, size); }
+        float nz = t < 19 ? 0.95f : mix(1.4f, END, clamp(e2)), size = 1.35f * smooth((t - 15) / 3) * (1 - out); if (t > 15) { if (t < 19) size *= 0.62f; along(0, 0, 1, e2 > 0 && e2 < 1 ? t : 0); hot = e2 > 0 ? 0.45f * (float) Math.exp(-Math.max(0, e2 - 1) * 0.8f) : 0; float q = e2 > 1 ? 0.05f * sin(t * 3) * (float) Math.exp(-(e2 - 1) * 0.8f) : 0; ux += q; show(m, PiercerBModels2.NEEDLE, X, Y, nz, size); }
         if (e2 > 0 && e2 < 3) { float on = 1 - smooth((e2 - 1) / 2); for (int k = 0; k < 2; k++) { m.ring(0, 0.03f, alpha(PALE, 0)); m.ring(3.5f, 0.55f, alpha(k == 0 ? SHADE : WHITE, 0.35f * on)); m.ring(6.5f, 0.20f, alpha(WHITE, 0.8f * on)); m.turned(k == 0 ? SMOKE : RIBBON, k == 1, X, Y, nz - 4.6f, 0, 0, 1, 10, 3, 1, -t * 0.2f, t * 0.4f, 0.2f, EVEN); } }
         // the thread: in slack loops behind the needle, then tight, in stitches
         float eye = nz - 1.0f * size, tight = smooth((t - 22) / 6), amp = t < 19 ? 0.10f : 0.75f * (1 - tight) + 0.03f; if (t < 16) return;

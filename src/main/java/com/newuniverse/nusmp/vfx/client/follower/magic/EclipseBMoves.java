@@ -545,7 +545,33 @@ final class EclipseBMoves {
     private static final float NX = 0.8290f, NZ = 0.5592f;
     /** A point of a half as eclipseb_fix2.py shapes it: {@code e} its height as an angle, {@code a} the way round (a quarter to each side is the seam), {@code r} how far out, {@code gap} from the spot. */
     private static void dome(int side, float e, float a, float r, float gap) {
-        a += 2.5f * (sin(e) - 0.5f); float x = side * (gap + cos(a) * cos(e) * r), z = side * sin(a) * cos(e) * r; P[0] = x * NX - z * NZ; P[1] = Math.max(0.05f, sin(e) * r * 1.04f); P[2] = 8 + x * NZ + z * NX;
+        a += 0.7f * (sin(e) - 0.5f); float x = side * (gap + cos(a) * cos(e) * r), z = side * sin(a) * cos(e) * r; P[0] = x * NX - z * NZ; P[1] = Math.max(0.05f, sin(e) * r * 1.04f); P[2] = 8 + x * NZ + z * NX;
+    }
+    private static final float[] EYE = new float[10];
+    private static final int[] DAYSKY = {0xFFFFF3D2, 0xFFBFE4FF, 0xFF62B4F6, 0xFF2A7FE0, 0xFF1C5FC4}, NIGHTSKY = {0xFF9A4FC0, 0xFF55349E, 0xFF2A2478, 0xFF141650, 0xFF0A0B30};
+    /** One half of the dome as a clear sky you can look through: its colours run from the horizon to the top, it is thicker along its outline, and it carries its own clouds, or its stars and the milky way. At most 340 faces with its edge. */
+    private static void sky(MagicMesh m, float t, int side, float gap, float y, float r, float on, float lit, float late) {
+        if (on <= 0.02f) return;
+        final float HALF = PI / 2; int[] c = side < 0 ? DAYSKY : NIGHTSKY; int E = 8, A = m.some(14, 8);
+        for (int l = 0; l < 2; l++) {                                            // the body, then the light along its outline
+            for (int i = 0; i <= E; i++) for (int k = 0; k <= A; k++) {
+                float e = HALF * i / E, g = 4f * i / E, a = -HALF + PI * k / A; int q = Math.min(3, (int) g); dome(side, e, a, r, gap); float X = P[0], Y = P[1] + y, Z = P[2], ox = X - side * gap * NX, oz = Z - 8 - side * gap * NZ, oy = P[1], vx = m.eye(0) - X, vy = m.eye(1) - Y, vz = m.eye(2) - Z;
+                float f = Math.abs(ox * vx + oy * vy + oz * vz) / Math.max(0.01f, r * (float) Math.sqrt(vx * vx + vy * vy + vz * vz)), rim = (1 - Math.min(1, f)) * (1 - Math.min(1, f)), low = clamp(Y / 0.5f);
+                m.node(X, Math.max(0.02f, Y), Z, 0.5f, 0.5f, l == 0 ? alpha(blend(c[q], c[q + 1], g - q), on * low * (0.66f + 0.30f * rim)) : alpha(side < 0 ? 0xFFCFEFFF : 0xFFA98CFF, on * low * (0.75f * rim + 0.10f * lit)));
+            }
+            m.net(SOFT, l == 1, A + 1);
+        }
+        for (int l = 0; l < 2; l++) {                                            // the cut edge glows
+            for (int k = 0; k <= 24; k++) { float g = k / 12f - 1; dome(side, HALF * (1 - Math.abs(g)), g < 0 ? -HALF : HALF, r, gap); m.point(P[0], Math.max(0.05f, P[1] + y), P[2], l == 0 ? 0.30f : 0.09f, alpha(l == 0 ? side < 0 ? 0xFFFFC65A : 0xFF7F6CFF : WHITE, on * (l == 0 ? 0.6f : 0.95f))); }
+            m.ribbon(SOFT, true, 0, 0.5f);
+        }
+        if (side < 0) for (int k = 0, n = m.some(9, 5); k < n; k++) {            // heaps of cloud sail over the day
+            float a = -1.35f + 2.7f * frac(rnd(k, 51) + t * 0.0035f), e = 0.22f + 0.75f * rnd(k, 52), end = clamp((1.35f - Math.abs(a)) * 4), h = (0.75f + 0.55f * rnd(k, 53)) * smooth((t - late - 3 - k * 0.4f) / 6); dome(side, e, a, r * 1.02f, gap);
+            float X = P[0], Y = P[1] + y, Z = P[2]; for (int j = -1; j < 2; j++) { dome(side, e - 0.03f * Math.abs(j), a + 0.13f * j, r * 1.02f, gap); m.sprite(CLOUD, false, P[0], P[1] + y - 0.12f, P[2], h * (j == 0 ? 1f : 0.72f), j * 0.3f, alpha(0xFF9CC4EC, 0.5f * on * end)); m.sprite(CLOUD, false, P[0], P[1] + y, P[2], h * (j == 0 ? 0.95f : 0.66f), j * 0.3f, alpha(WHITE, on * end)); }
+        } else {
+            for (int l = 0; l < 2; l++) { for (int k = 0; k <= 14; k++) { float s = k / 14f; dome(side, 0.10f + 1.05f * sin(PI * s * 0.93f), -1.30f + 2.5f * s, r * 1.01f, gap); m.point(P[0], P[1] + y, P[2], (l == 0 ? 1.15f : 0.75f) * (0.5f + 0.5f * sin(PI * s)), alpha(l == 0 ? 0xFF7C5CE0 : 0xFFE6D8FF, on * sin(PI * s) * (l == 0 ? 0.55f : 0.9f))); } m.ribbon(l == 0 ? SOFT : MILKY, true, l == 0 ? 0 : 1, l == 0 ? 0.5f : 0.1f); }
+            for (int k = 0, n = m.some(26, 12); k < n; k++) { float a = -1.45f + 2.9f * rnd(k, 54), e = 0.10f + 1.25f * rnd(k, 55), tw = 0.55f + 0.45f * sin(t * 0.35f + k * 2.1f); dome(side, e, a, r * 1.02f, gap); m.sprite(SPARK, true, P[0], P[1] + y, P[2], (0.22f + 0.38f * rnd(k, 56)) * (0.7f + 0.5f * tw), k, alpha(k % 4 == 0 ? CREAM : PALE, on * tw * smooth((t - late - 2 - k * 0.25f) / 4))); }
+        }
     }
     private static void skies(MagicMesh m, float t) {
         final float Z = 8, R = 6.0f, H = 9.2f, HALF = PI / 2;
@@ -558,9 +584,15 @@ final class EclipseBMoves {
             float x = side * gap, y = H * (up - 1), lean = side * (0.20f * back * (1 - rush) - 0.05f * grind * sin(t * 1.1f)), wob = grind * 0.05f * side * sin(t * 0.9f), c = cos(lean), s = sin(lean), ca = cos(wob), sa = -sin(wob);
             // the light of its hour lies on the grass before it, as far as the middle: noon here, night there
             for (int j = 0; j < 2; j++) m.sign(SOFT, false, side * (gap * 0.55f + 1.2f) * NX, 0.04f + 0.01f * j, Z + side * (gap * 0.55f + 1.2f) * NZ, 0, 1, 0, 6.6f - 1.4f * j, 0.4f, alpha(side < 0 ? j == 0 ? 0xFFFFD25A : 0xFFFFF0B0 : j == 0 ? 0xFF120A3C : 0xFF1C1464, (side < 0 ? 0.70f : 0.90f) * glow));
-            Props.thing(m, KIT, side < 0 ? EclipseBModels2.SKYDAY : EclipseBModels2.SKYNIGHT, x * NX, y, Z + x * NZ, -s * NX, c, -s * NZ, side * (c * ca * NX - sa * NZ), side * s, side * (c * ca * NZ + sa * NX), R, -y / R, 99, 1, 0.10f * clamp(hit) * (1 - clamp(hit / 10)) + 0.75f * gone, side < 0 ? 0xFFFFE2B0 : 0xFFB0A0FF, gone);
+            sky(m, t, side, gap, y, R, clamp(up * 1.2f) * (1 - gone), glow + 0.8f * grind, late);
             dome(side, 0.98f, 0, R * 1.14f, gap); float shine = span(t, late + 9, late + 13, 30, 38) + 0.5f * grind;                       // its sun, its moon
-            if (up > 0.5f) { m.halo(P[0], P[1] + y, P[2], 0.8f, 3.4f, alpha(side < 0 ? 0xFFFFC24A : 0xFF8FA8FF, 0.75f * shine)); m.sprite(SPARK, true, P[0], P[1] + y, P[2], 2.6f * span(t, late + 10, late + 13, late + 14, late + 19), 0.2f, side < 0 ? CREAM : PALE); }
+            if (up > 0.2f && gone < 1) {                                          // the sun of the one half, the moon of the other: both stand on the sky's skin, high up
+                float X = P[0], Y0 = P[1] + y, Z0 = P[2], on = smooth((up - 0.2f) / 0.5f) * (1 - gone);
+                m.halo(X, Y0, Z0, 0.8f, side < 0 ? 4.2f : 3.2f, alpha(side < 0 ? 0xFFFFB43A : 0xFF8FA8FF, (0.45f + 0.4f * shine) * on));
+                if (side < 0) { m.facing(X, Y0, Z0, EYE); for (int k = 0; k < 14; k++) { float a = k * 0.4488f + t * 0.015f, l = (k % 2 == 0 ? 2.5f : 1.8f) * (1 + 0.12f * sin(t * 0.3f + k)) * on, u = cos(a), v = sin(a), gx = EYE[3] * u + EYE[6] * v, gy = EYE[7] * v, gz = EYE[5] * u + EYE[8] * v; m.streak(STREAK, true, X + gx * 0.6f, Y0 + gy * 0.6f, Z0 + gz * 0.6f, gx * l, gy * l, gz * l, 0.42f, alpha(0xFFFFD070, 0.95f * on), alpha(0xFFFF9A2A, 0)); } m.sprite(SOFT, false, X, Y0, Z0, 1.15f, 0, alpha(0xFFFFC23C, on)); m.sprite(SOFT, true, X, Y0, Z0, 1.05f, 0, alpha(CREAM, on)); m.sprite(SOFT, true, X, Y0, Z0, 0.6f, 0, alpha(WHITE, on)); }
+                else { m.facing(X, Y0, Z0, EYE); m.lamp(EYE[3] * 0.92f + EYE[0] * 0.10f, 0.35f, EYE[5] * 0.92f + EYE[2] * 0.10f, 0.12f, 0xFF2B2866); m.orb(MOON, false, X, Y0, Z0, 1.05f * on, 0.4f, 0xFFF4F1FF, LAMP, 16); }
+                m.sprite(SPARK, true, X, Y0, Z0, 3.0f * span(t, late + 10, late + 13, late + 14, late + 19), 0.2f, side < 0 ? CREAM : PALE);
+            }
             if (t < late + 17) dust(m, (x + side * 2.5f) * NX, Z + (x + side * 2.5f) * NZ, 2.0f, 5.6f, 1.1f, (t - late) / 17, 10, side + 3, side < 0 ? 0xFFE8CFA0 : SHADE, 0.8f);
             for (int k = 0, n = m.some(9, 5); k < n && t < 34; k++) {             // small clouds drift out of the day, stars out of the night, faster when they rush
                 float q = frac(t * 0.03f + rnd(k, 21) + side), d = side * (gap + 2.0f - 4.5f * q), w = (rnd(k, 22) - 0.5f) * 8.5f, h = 0.9f + 4.6f * rnd(k, 23), on = sin(PI * q) * smooth((t - late - 7) / 6) * (1 - rush);
