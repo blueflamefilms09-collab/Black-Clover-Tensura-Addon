@@ -16,7 +16,7 @@ def hold(i):
     """The hold in the own view: the whole weapon on the screen, the fist round the grip (weapon_eyes.py). Light, dark and the old looks of both, which share the item json."""
     import json
     import grip_lib as gl, grip_table
-    from weapon_eyes import LIFT, fit
+    from weapon_eyes import LIFT, OLD_TOP, fit, top
     n = "djinn_weapon_" + i; head, (rx, ry, rz), k, y, _, _ = fit(os.path.join(A, "weapon_meshes", n + ".txt"), i); cls = grip_table.djinn_classes()[n]
     for m in (n, n + "_dark"):
         p = os.path.join(A, "models", "item", m + ".json"); js = json.load(open(p))
@@ -25,11 +25,12 @@ def hold(i):
         js["nusmp_djinn_weapon"]["first_person_scale"] = round(k, 3)
         with open(p, "w") as o: json.dump(js, o, indent=2); o.write("\n")
         fpgrip(os.path.join(A, "weapon_meshes", m + ".txt"), head["gripxyz"][0], y, head["gripxyz"][2])
-    for old in ("classic_relic/" + n, f"classic_relic/{n}_dark", f"up/{n}_dark"):  # the old look: the same fist's height above its own grip
+    for old in ("classic_relic/" + n, f"classic_relic/{n}_dark", f"up/{n}_dark"):  # the old look: the same fist's height above its own grip, or lower in the hand where its head would leave the screen
         p = os.path.join(C, "weapon_meshes", old + ".txt")
-        if not os.path.exists(p) or "\nfpgrip" in open(p).read(): continue
-        place, directive, xyz, quads = gl.load_mesh(p); g = gl.grip_point(quads, cls, gl.classes()["classes"][cls]["grip"], directive=directive, explicit=xyz)
-        fpgrip(p, round(g[0], 3), g[1] - LIFT / (k * place[3]), round(g[2], 3))
+        if not os.path.exists(p): continue
+        place, directive, xyz, quads = gl.load_mesh(p); g = gl.grip_point(quads, cls, gl.classes()["classes"][cls]["grip"], directive=directive, explicit=xyz); y = g[1] - LIFT / (k * place[3])
+        while top(p, (rx, ry, rz), k, (g[0], y, g[2])) > OLD_TOP: y += .5
+        fpgrip(p, round(g[0], 3), y, round(g[2], 3))
 
 
 if sys.argv[1] == "--hold":
