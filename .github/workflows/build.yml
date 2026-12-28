@@ -41,11 +41,13 @@ jobs:
         run: |
           jar=$(ls build/libs/multiverse-of-anime-*.jar | grep -v -- '-sources' | head -1)
           ls -l "$jar"
-          for m in assets/anime_multiverse/weapon_meshes_vu/blackrazor.txt assets/anime_multiverse/weapon_meshes/catstaff.txt; do
+          for m in assets/anime_multiverse/weapon_meshes_vu/demon_slayer_sword.txt assets/anime_multiverse/weapon_meshes/catstaff.txt; do
             magic=$(unzip -p "$jar" "$m" | head -c 4)
             echo "$m starts with: $magic"
             [ "$magic" = "NMSH" ] || { echo "::error::$m is not packed in the jar"; exit 1; }
           done
+          magic=$(unzip -p build/libs/anime-classic-looks-*.jar assets/anime_multiverse/weapon_meshes_vu/blackrazor.txt | head -c 4)      # 7.82.0: moved there
+          [ "$magic" = "NMSH" ] || { echo "::error::blackrazor is not packed in the Classic Looks add-on"; exit 1; }
 
       - name: Pack the jar tighter (same files, same pixels; tools/size/shrink_jar.py, 7.53.0)
         timeout-minutes: 20
