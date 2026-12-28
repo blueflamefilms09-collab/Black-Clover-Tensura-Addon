@@ -152,4 +152,5 @@ Before and after: `docs/previews/armour/lucifero.jpg`. Made by script (`tools/ar
 - Drawn from the owner's own reference picture of him (manga) and the English wiki's text (read through search): pale skin with dark creases that burst from the chest, pointed shoulders and elbows, four ringed horns, long white hair, pointed ears, black nails, a torn black waistcloth, four bat wings.
 - Helmet: horns, hair, ears (the face stays free). Chest: skin, spikes, wings. Leggings: the torn cloth. Boots: feet with black nails.
 - Left out: the third eye and the thicker horns, which he only has in his stronger form.
-- The wings are folded, so they stay out of the way; the version without them is still in the script.
+- The wings are folded; the version without them is still in the script. In the game: `docs/previews/ingame/kingdoms_armour.jpg`. Seen there: while walking, the arm that swings back passes through a wing for a moment.
+- What players saw before was not the painted purple suit but a made-up outfit of the worn-model library; the library leaves this set alone now.
