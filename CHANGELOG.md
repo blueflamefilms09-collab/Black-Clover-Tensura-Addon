@@ -1,5 +1,19 @@
 # Changelog
 
+## 7.70.0: seven more Gacha followers, a wish for another Saiyan branch, the System window off your health bars
+
+### Gacha followers
+- **NEW:** seven more followers can be summoned: Emberwing Knight, Frostweaver, Sunpetal Cleric, Ravenshot, Granite Warden, Tempest Dancer and Runebound Scholar, with 21 skills and 49 new attacks that have their own effects, icons and sounds.
+- **NEW:** seven advancements in the "New Arrivals" tab.
+- **REPLACED:** the drawing of eight attacks of the six followers before them: Snare Root, Moth Light, Iron Bloom, Fog Bank, Basket Guard, Magnet Trick, Three Drops, Mind the Door.
+- **KEPT:** every other card, attack, number, icon and sound.
+
+### Dragon Ball
+- **NEW:** a tier 4 or 5 Saiyan can wish for another branch of the same tier by name ("become a divine saiyan"). The old branch's moves, signatures and passives are lost. `branchWish = false` turns it off.
+
+### Dungeon
+- **FIXED:** the System window covered Tensura's health, aura and magicule bars. A window you never moved now stands at the top right, under the effect icons and the quest tracker, and its pop-up lines start below the bars. A window you moved stays where you put it.
+
 ## 7.69.0: locked rooms with goals, a rule for every ten floors, nine block-built Djinns
 
 ### Dungeon
