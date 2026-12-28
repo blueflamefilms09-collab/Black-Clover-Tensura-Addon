@@ -1,0 +1,24 @@
+# page part dur size len [tint]   (durations and lengths as the server sends them)
+steel_shot cast 8 0.6 24
+returning_lance cast 10 1.4 16
+obsidian_shot cast 24 1.0 22
+steel_spikes zone 18 12 0
+iron_maiden zone 60 1.0 8
+klaus_piercing_lance cast 12 1.5 29
+klaus_piercing_lance burst 16 0.8 8
+klaus_castle_wall zone 140 4.5 0
+klaus_spiral_lance cast 14 2.0 22
+klaus_spiral_lance burst 20 1.2 8
+klaus_thunder_arrow cast 14 1.2 40
+klaus_thunder_arrow burst 20 1.9 9
+steel_needle cast 18 1.2 16
+steel_strike cast 14 0.875 3.5
+lance_vault cast 16 1.0 8
+lance_vault zone 40 4.2 0
+steel_chariot cast 12 1.0 12
+steel_coffin zone 60 1.0 8
+restraining_steel zone 60 4 9
+steel_plating zone 60 3.6 0
+lance_downpour zone 60 5 11
+steel_blade_storm cast 14 2.25 9
+thousand_lances cast 14 0.6 16

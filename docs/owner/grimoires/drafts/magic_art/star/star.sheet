@@ -1,0 +1,23 @@
+# page part dur size len [tint]
+starfall zone 21 4 8
+constellation cast 14 0.6 12
+constellation burst 20 1.05 8
+comet cast 30 0.9 14
+comet burst 20 1.17 9
+star_shield burst 200 1 6
+supernova zone 24 7 0
+quartile_flagellum cast 16 1 8
+star_conjunction cast 20 1 12
+never_never_land zone 40 8 0
+star_beam cast 18 1.2 16
+orbit_barrage cast 14 0.6 12
+orbit_barrage burst 20 1.05 8
+stardust_field zone 26 5 9
+meteor_swarm zone 20 2.6 9
+star_seed cast 16 1 10
+quartile_scutum cast 100 1 9
+quartile_hasta cast 14 1.2 20
+black_neverland zone 100 8 0
+quintile_atrum_scutum cast 140 1 10
+quintile_atrum_hasta cast 14 1.6 20
+quintile_atrum_flagellum cast 16 1 8

@@ -1,0 +1,27 @@
+# page part dur size len [tint]
+reflect_refrain zone 80 1 0
+reflect_refrain burst 24 1 2.5
+real_double burst 36 1.9 3
+reflect_ray cast 12 0.9 14
+large_reflect_ray cast 16 2.2 18
+full_reflection zone 160 1 0
+mirror_array zone 800 4 0
+mirror_step burst 18 1.9 0
+mirror_step zone 18 1 8
+mirrors_slash cast 14 1 5
+mirrors_meteorite zone 48 4.5 11
+mirrors_meteorite burst 24 1.5 7
+reflect_iris cast 30 0.9 9
+reflect_iris zone 40 3.2 0
+double_reflect_refrain cast 22 1.5 14
+mirrors_brigade zone 160 5 0
+mirrors_brigade burst 12 1 0
+shard_shot cast 24 0.9 18
+shard_shot burst 20 1.2 8
+glint_flash burst 24 1.33 0
+silver_backing zone 160 1 0
+prism_split cast 14 1 12
+large_reflect_refrain cast 18 1.2 20
+hall_of_mirrors zone 80 5 10
+mirrors_meteor_dragon cast 30 2.5 22
+mirrors_meteor_dragon burst 30 3 14

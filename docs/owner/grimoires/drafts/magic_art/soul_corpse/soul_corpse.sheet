@@ -1,0 +1,24 @@
+# page part dur size len
+attribute_bolt cast 24 1 14
+attribute_cut cast 16 1.4 14
+attribute_field zone 120 5 12
+attribute_domain zone 28 3.5 0
+attribute_guard zone 24 1.6 0
+corpse_reanimate burst 12 0.5 0
+corpse_reanimate zone 34 1.2 8
+corpse_marionette zone 20 1 5
+corpse_swap zone 20 1.25 6
+corpse_swap cast 20 1 6
+corpse_legion zone 60 8 0
+corpse_jimmy zone 40 1.2 7
+corpse_david zone 40 3 10
+corpse_alfredo zone 40 2 9
+corpse_carl zone 40 1.2 8
+corpse_michael_caesal zone 40 1.2 9
+true_soul_corpse zone 100 1.6 0
+grasping_dead zone 24 1.4 9
+corpse_bone_rattle cast 14 1 20
+corpse_puppet_strings cast 18 1.2 12
+corpse_death_rattle zone 24 2.0 0
+corpse_revenant_rush cast 12 1 8
+soul_abductor zone 30 9 0
