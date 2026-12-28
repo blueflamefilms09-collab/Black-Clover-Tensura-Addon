@@ -46,7 +46,7 @@ public final class CloakLayer<T extends LivingEntity, M extends HumanoidModel<T>
             @SuppressWarnings("unchecked") HumanoidModel<T> m = (HumanoidModel<T>) p.model();
             getParentModel().copyPropertiesTo(m); m.setAllVisible(true);
             if (p.tail()) {                                                            // the lower cape lags behind the legs; it hangs from the shoulders, so it turns with the body and a little more
-                m.body.xRot += amount * (.42f + .10f * Mth.cos(swing * .6662f * 2)) + .015f * Mth.sin(age * .06f);
+                m.body.xRot += CloakRules.lift(swing, amount) + .015f * Mth.sin(age * .06f);
             }
             m.renderToBuffer(pose, to, light, overlay == 0 ? OverlayTexture.NO_OVERLAY : overlay, -1);
         }

@@ -795,7 +795,7 @@ public final class ClientShot {
                 stage = 2702; wait = 40;
             }
             case 2702 -> { shot(mc, "cloak_00_stands_front"); towerCmd(mc, p, "execute as @e[tag=armourshot] at @s run tp @s ~ ~ ~ 200 0"); stage = 2703; wait = 14; }
-            case 2703 -> { shot(mc, "cloak_01_stands_back"); towerCmd(mc, p, "kill @e[tag=armourshot]", "tp @s 6000 100 6000.8 180 24"); stage = 2704; wait = 16; }
+            case 2703 -> { shot(mc, "cloak_01_stands_back"); towerCmd(mc, p, "kill @e[tag=armourshot]", "tp @s 5998.9 100 6004 165 30"); stage = 2704; wait = 16; }
             case 2704 -> { shot(mc, "cloak_02_table"); towerCmd(mc, p, "tp @s 6000 100 6000 180 0"); themeShot = 0; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 2705; wait = 10; }
             case 2705 -> {      // 0 to 5: the samples as worn in their Curios place; from 6 on over diamond armour
                 int i = themeShot;
@@ -809,12 +809,13 @@ public final class ClientShot {
             }
             case 2706 -> { shot(mc, "cloak_1" + themeShot + "_worn_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 2707; wait = 6; }
             case 2707 -> { shot(mc, "cloak_1" + themeShot + "_worn_back"); if (++themeShot < 8) stage = 2705; else { mc.options.keyUp.setDown(true); stage = 2708; } wait = 14; }
-            case 2708 -> { shot(mc, "cloak_20_walks"); mc.options.keyUp.setDown(false); mc.options.hideGui = false; mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p)); stage = 2709; wait = 20; }
+            case 2708 -> { shot(mc, "cloak_20_walks"); mc.options.keyUp.setDown(false); mc.options.hideGui = false; towerCmd(mc, p, "gamemode survival @s"); stage = 27081; wait = 20; }
+            case 27081 -> { mc.getToasts().clear(); mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p)); stage = 2709; wait = 20; }
             case 2709 -> {
                 shot(mc, "cloak_21_inventory"); closeScreen(mc); towerCmd(mc, p, "gamemode survival @s", "clear @s", "give @s minecraft:red_wool 20", "give @s minecraft:string 9", "give @s minecraft:black_dye", "give @s minecraft:red_dye", "give @s anime_multiverse:spirit_core_fire", "give @s anime_multiverse:devil_core_liebe 2", "give @s tensura:charybdis_scale 3", "tp @s 6000 100 6000 180 0");
                 stage = 2710; wait = 30;
             }
-            case 2710 -> { com.newuniverse.nusmp.client.cloak.CloakScreen.shot(mc, 0); stage = 2711; wait = 20; }
+            case 2710 -> { mc.getToasts().clear(); com.newuniverse.nusmp.client.cloak.CloakScreen.shot(mc, 0); stage = 2711; wait = 20; }
             case 2711 -> { shot(mc, "cloak_30_screen"); com.newuniverse.nusmp.client.cloak.CloakScreen.shot(mc, 1); stage = 2712; wait = 15; }
             case 2712 -> { shot(mc, "cloak_31_screen_cores"); com.newuniverse.nusmp.client.cloak.CloakScreen.shot(mc, 2); stage = 2713; wait = 15; }
             case 2713 -> { shot(mc, "cloak_32_screen_long"); closeScreen(mc); towerCmd(mc, p, "clear @s", "multiverse cloak @s 2 devil_core_liebe spirit_core_fire"); stage = 2714; wait = 20; }
@@ -1771,7 +1772,7 @@ public final class ClientShot {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
-                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder") && !mc.screen.getClass().getPackageName().endsWith(".client.ofa") && !(mc.screen instanceof com.newuniverse.nusmp.client.gacha.menu.GachaMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.nameless.hall.HallScreen)
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder") && !mc.screen.getClass().getPackageName().endsWith(".client.cloak") && !mc.screen.getClass().getPackageName().endsWith(".client.ofa") && !(mc.screen instanceof com.newuniverse.nusmp.client.gacha.menu.GachaMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.nameless.hall.HallScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.wizard.TowerChoiceScreen)
                 && !mc.screen.getClass().getPackageName().endsWith(".client.grimoire") && !LookShot.keeps(mc.screen) && !DragonBallShots.keepScreen) closeScreen(mc);
     }

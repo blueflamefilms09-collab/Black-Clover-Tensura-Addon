@@ -51,4 +51,10 @@ public final class CloakRules {
         if (change) { dyes.removeAll(dyes(oldCut, oldBadge)); in.removeAll(oldCores); back.addAll(oldCores); back.removeAll(cores); }
         return new Need(change ? 0 : wool, string, dyes, in, back);
     }
+
+    /** How far the lower cape hangs back while walking (radians, from the neck): never less than the heel of the leg behind, leg armour included, needs. */
+    public static float lift(float swing, float amount) {
+        double leg = 1.4 * amount * Math.abs(Math.cos(swing * .6662)), sin = Math.sin(leg), cos = Math.cos(leg);
+        return (float) Math.max(.42 * amount, Math.atan2(13 * sin + 3 * cos - 2.4, 12 + 13 * cos - 3 * sin) * Math.min(1, amount * 8));
+    }
 }

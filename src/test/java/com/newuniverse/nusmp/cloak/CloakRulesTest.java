@@ -43,6 +43,14 @@ class CloakRulesTest {
         var n = need(PLAIN, READY[0], List.of(a, c), true, PLAIN, READY[0], List.of(c, e), 8, 4); assertEquals(0, n.wool()); assertEquals(4, n.string()); assertTrue(n.dyes().isEmpty()); assertEquals(List.of(a), n.cores()); assertEquals(List.of(e), n.back());
     }
 
+    @Test void theLongCapeClearsTheLegBehind() {
+        assertEquals(0, lift(3, 0));
+        for (float amount = .2f; amount <= 1; amount += .1f) for (float s = 0; s < 10; s += .1f) {
+            double leg = 1.4 * amount * Math.abs(Math.cos(s * .6662)), z = 13 * Math.sin(leg) + 3 * Math.cos(leg), down = 12 + 13 * Math.cos(leg) - 3 * Math.sin(leg), up = lift(s, amount);
+            assertTrue(2.4 + down * Math.tan(up) >= z - .01, "the heel is behind the cape at " + s + ", " + amount); assertTrue(up < 1, "the cape does not fly");
+        }
+    }
+
     @Test void everyChoiceHasItsFiles() throws Exception {
         JsonObject all = JsonParser.parseString(Files.readString(A.resolve("cloak/parts.json"))).getAsJsonObject(), parts = all.getAsJsonObject("parts"), lang = JsonParser.parseString(Files.readString(A.resolve("lang/en_us.json"))).getAsJsonObject();
         String[] kind = {"shape", "pattern", "collar", "clasp"}; int most = 0;
