@@ -3,7 +3,7 @@ The two Black Clover bows (Silver Eagle's Galewing, Spirit of Euros) are not her
 python -B bows.py <model dir> <sheet.jpg>     BEFORE next to AFTER, named"""
 import math, os, sys
 from arms import *
-from all_magic import curse, scissor
+from all_magic import curse, scissor, two
 
 T = 100
 
