@@ -1,0 +1,25 @@
+# page part dur size len
+heavy_infighting burst 26 1.0 5
+demon_king zone 120 8 0
+gravity_sphere cast 22 1.0 26
+gravity_sphere burst 24 0.9 10
+gravity_well zone 100 5 8
+crushing_weight zone 28 6 9
+heavy_infighting_gladiator cast 10 0.8 7
+heavy_infighting_gladiator burst 32 0.8 6
+evil_gods_pressure_craft zone 36 2.4 4
+evil_gods_pressure_craft cast 20 1.0 12
+evil_gods_pressure_craft burst 26 1.1 9
+lightened_step zone 40 4 0
+weighted_blows burst 20 0.9 0
+gravity_jab cast 14 1.25 5
+ground_slam zone 24 3.5 0
+# drawn as a zone that follows him (origin at his feet)
+featherfall zone 200 1.0 0
+# drawn as a zone turned to the look; size 8 only frames the whole lane (the drawing does not use it)
+pressure_lane zone 30 8 0
+inward_pull zone 40 6 9
+anchor_weight cast 60 1.0 10
+weightless_burst zone 30 5 0
+gravity_singularity burst 60 2.0 10
+falling_weight zone 30 6 10

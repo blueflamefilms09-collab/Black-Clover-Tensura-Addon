@@ -1,0 +1,17 @@
+storm_lance +cast@36:24
+tempest_ring STORM_FX3=zone*3:34
+eye_of_the_storm STORM_FX2=zone
+thunder_sphere +cast@28:34
+vortex_shield WIND_TORNADO=zone*1.3
+kaiser_area_helix VORTEX_FX1=zone VORTEX_FX2=hide VORTEX_FX3=hide WIND_RING=hide
+gust_jab STORM_FX1=cast
+static_snap STORM_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+squall_step STORM_FX1=cast:18
+rain_curtain WIND_RING=zone*2.4
+thunderhead_strike STORM_BOLT=hide MAGIC_CIRCLE_EXPLOSION=burst*1.25:28
+hailstone_volley STORM_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2.4
+squall_front STORM_FX1=cast:26
+downburst STORM_FX3=zone*3:30
+thundercloud STORM_FX2=zone
+tempest_barrage STORM_BOLT=cast:18 +zone*4:44
+storm_maelstrom STORM_FX3=zone*3:50

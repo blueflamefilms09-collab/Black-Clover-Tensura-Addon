@@ -1,0 +1,17 @@
+blood_bullet BLOOD_FX1=cast BLOOD_FX3=frontburst*2
+crimson_rain BLOOD_FX3=zone*3:80!
+blood_pact BLOOD_FX3=zone*3:36
+blood_whip BLOOD_FX1=cast
+hemorrhage BLOOD_FX3=front*3:40
+red_beast BLOOD_FX1=frontburst:160 BLOOD_ARCS=hide BLOOD_SIGIL=hide BLOOD_CRESCENT=cast
+herd_of_red_beasts BLOOD_FX1=zone*4.375:100 BLOOD_SIGIL=hide BLOOD_DOWNPOUR=hide BLOOD_LANCE=cast
+jets_of_blood BLOOD_FX1=cast
+blood_spikes BLOOD_FX2=cast
+blood_surge BLOOD_FX1=cast:18
+scaffold_of_fresh_blood BLOOD_FX2=zone:100
+puppet_bloodflow BLOOD_FX1=cast
+curse_breaking_blood_cocoon BLOOD_FX3=zone:50
+lifeblood_scythe BLOOD_FX2=cast:18
+blood_frenzy SPIRIT_AURA=burst
+thorn_sigil BLOOD_FX2=zone
+sanguine_eruption BLOOD_FX3=zone*3:36

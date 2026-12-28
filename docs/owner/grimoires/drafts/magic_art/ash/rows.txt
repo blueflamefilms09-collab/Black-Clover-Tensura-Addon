@@ -1,0 +1,19 @@
+ash_bullets ASH_FX1=cast*3:16 ASH_FX3=burst*8
+ash_cloud ASH_FX2=zone*1.5
+ash_absorbing_formation ASH_FX2=zone*1.5 CURSE_FX1=cast*2:24
+revelation_of_the_cowardly ASH_FX3=burst*2:34
+ash_shroud ASH_FX3=frontburst*2:180
+ash_soldiers ASH_FX3=frontburst*1.7:36
+cursed_ash ASH_FX1=cast*3.3:22 ASH_FX3=burst*2.2:30
+ash_snare_trap ASH_FORMATION=zone ASH_FX2=hide ASH_FX3=burst*0.4:60
+counter_trap_magic ASH_FORMATION=zone*2.2 ASH_FX2=hide FX_SPIRIT_NOVA=cast*1.25:22 ASH_FX3=burst*0.85:34
+ash_lash ASH_FX1=cast*0.85:20
+pitfall_trap ASH_FX2=zone*1.82 ASH_FX3=burst!*0.9:32
+ash_step ASH_FX1=cast:20
+mine_trap ASH_FX2=zone*1.64 ASH_FX3=burst!:36
+smothering_ash ASH_FX1=cast*0.67:26
+ash_barricade EARTH_SPIKES=hide +front@2.5:165
+cinder_rain ASH_FX1=cast!*1.67:20 ASH_FX3=burst*7
+smoldering_ground ASH_FX2=zone!*3:105 MAGIC_CIRCLE=hide
+ash_sentinels ASH_FX3=hide MAGIC_CIRCLE=hide +zone*3.5:105
+ash_storm ASH_FX3=zone*3:34

@@ -1,0 +1,19 @@
+# page effects
+bone_spear BONE_FX1=hide BONE_FX3=burst*3:14 MAGIC_CIRCLE_EXPLOSION=burst*3:14 +cast@28:24
+bone_armor WEAPON_CONSTRUCTS=zone
+ossuary BONE_FX2=zone*6:32!
+rib_cage BONE_FX2=cast
+bone_rain BONE_FX1=zone*1.6:80!
+demon_sword_dainsleif BONE_FX2=hide +cast@5:24
+spatial_rupture BONE_FX3=burst*2:16 +cast@23:20
+bone_sprout BONE_FX2=front*5:24
+bone_blade BONE_FX1=cast:16
+branching_bone BONE_FX1=hide MAGIC_CIRCLE_EXPLOSION=burst*3:12 +cast@24:16
+bone_thicket BONE_FX1=zone*1.6:64! BONE_FX2=hide
+bone_extension BONE_FX1=cast:20
+bone_wall BONE_FX2=front:160
+splinter_burst BONE_FX3=burst*1.2:24
+bone_regrowth BONE_FX2=zone:36
+bone_forest BONE_FX1=zone*1.6:104! BONE_FX2=hide
+bone_cage BONE_FX2=zone*3:100
+thousand_bone_grave BONE_FX1=zone*1.6:104! BONE_FX3=hide

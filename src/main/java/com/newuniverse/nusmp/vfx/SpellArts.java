@@ -68,8 +68,8 @@ public final class SpellArts {
     static long tag(Cast c, int part, long random) { return SpellLooks.tag(SpellLooks.COUNT + c.row, part, SpellLooks.turned(c.yaw, random)); }
 
     private static Use use(String s) {
-        boolean once = s.endsWith("!");
-        String[] w = (once ? s.substring(0, s.length() - 1) : s).split("(?=[@*:])");
+        boolean once = s.contains("!");
+        String[] w = s.replace("!", "").split("(?=[@*:])");
         float scale = 1, blocks = -1; int ticks = 0;
         for (int i = 1; i < w.length; i++) {
             float v = Float.parseFloat(w[i].substring(1));
