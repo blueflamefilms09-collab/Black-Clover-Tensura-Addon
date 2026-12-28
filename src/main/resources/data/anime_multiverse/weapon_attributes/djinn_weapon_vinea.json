@@ -1,5 +1,5 @@
 {
-  "parent": "bettercombat:trident",
+  "parent": "bettercombat:sword",
   "attributes": {
     "range_bonus": 0.2
   }
