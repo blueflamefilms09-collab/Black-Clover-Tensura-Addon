@@ -340,7 +340,8 @@ final class DjinnMove {
                 float size = place(way[now], i, n, t - start[now] - born(way[now], i, n), FIST_OUT, P);
                 if (size <= 0.02f) continue;
                 pm.transformPosition(P);
-                if (own && P.lengthSquared() < 0.36f) continue;
+                if (own) size *= 0.6f * DjinnAct.clamp(P.length() - 0.7f);
+                if (size <= 0.02f) continue;
                 float r = 4f * unit * grain * (1f + 0.5f * (i * 0.37f % 1f)) * size * (pass == 0 ? 1f : 1.5f), turn = 0.35f * DjinnAct.sin(i + t * 0.15f), c = r * DjinnAct.cos(turn), s = r * DjinnAct.sin(turn);
                 int v = pass == 0 ? 255 : 128;
                 corner(vc, -c + s, -s - c, 0, 1, v);

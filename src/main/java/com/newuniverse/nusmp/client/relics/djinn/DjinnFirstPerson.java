@@ -39,6 +39,8 @@ public final class DjinnFirstPerson {
     private static final float[] HAND = com.newuniverse.nusmp.visual.grip.GripMath.FP_HAND;
     static final float[] GRIP = {0.644f, -0.464f, -0.608f};
     private static final float FIST_X = 1f / 16f, FIST_Y = 9f / 16f, FIST_Z = -0.6f / 16f, ARM_SIZE = 0.6f;
+    private static final org.joml.Matrix4f SWUNG = new org.joml.Matrix4f();
+    private static final org.joml.Vector3f FIST = new org.joml.Vector3f();
 
     /** True for a weapon the gauntlet closes round: the custom Djinns' own ones in their new look. Marchosias' claw is a gauntlet itself. */
     static boolean closesRound(ItemStack weapon) {
@@ -73,15 +75,12 @@ public final class DjinnFirstPerson {
         float swing = e.getSwingProgress(), equip = e.getEquipProgress();
         float f1 = Mth.sqrt(swing);
         if (arm == p.getMainArm() && closesRound(e.getItemStack())) {
-            // the steps the game takes to the held item (ItemInHandRenderer), so that fist and weapon move as one; then the arm, from the grip backwards
-            pose.translate(side * -0.4f * Mth.sin(f1 * Mth.PI), 0.2f * Mth.sin(f1 * Mth.TWO_PI), -0.2f * Mth.sin(swing * Mth.PI));
-            pose.translate(side * HAND[0], HAND[1] - 0.6f * equip, HAND[2]);
-            float hit = Mth.sin(f1 * Mth.PI);
-            pose.mulPose(Axis.YP.rotationDegrees(side * (45f - 20f * Mth.sin(swing * swing * Mth.PI))));
-            pose.mulPose(Axis.ZP.rotationDegrees(side * hit * -20f));
-            pose.mulPose(Axis.XP.rotationDegrees(hit * -80f));
-            pose.mulPose(Axis.YP.rotationDegrees(side * -45f));
-            pose.translate(side * (GRIP[0] - HAND[0]), GRIP[1] - HAND[1], GRIP[2] - HAND[2]);
+            // the steps the game takes to the held item (ItemInHandRenderer): the fist goes with the grip, the forearm keeps pointing back to the player, so that its open end never swings into view
+            float hit = Mth.sin(f1 * Mth.PI), rad = Mth.DEG_TO_RAD;
+            SWUNG.translation(side * (HAND[0] - 0.4f * hit), HAND[1] - 0.6f * equip + 0.2f * Mth.sin(f1 * Mth.TWO_PI), HAND[2] - 0.2f * Mth.sin(swing * Mth.PI))
+                    .rotateY(side * (45f - 20f * Mth.sin(swing * swing * Mth.PI)) * rad).rotateZ(side * hit * -20f * rad).rotateX(hit * -80f * rad).rotateY(side * -45f * rad)
+                    .transformPosition(side * (GRIP[0] - HAND[0]), GRIP[1] - HAND[1], GRIP[2] - HAND[2], FIST);
+            pose.translate(FIST.x, FIST.y, FIST.z);
             pose.mulPose(Axis.YP.rotationDegrees(side * 14f));
             pose.mulPose(Axis.XP.rotationDegrees(-62f));
             pose.mulPose(Axis.YP.rotationDegrees(side * 74f));
