@@ -178,7 +178,7 @@ public final class FlowDraw {
         begin(AT, ctx, inside ? Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 0.22f : 0.4f : worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
         float pace = ring ? 1.6f : 1;                                                           // a whole field, opened and closed within a cast
         if (t < dur) FlowTrios.draw(MESH, id, t * pace, dur * pace, len, size, kind);
-        put(AT, buf, !inside);
+        put(AT, buf, !inside, 1);
     }
 
     /** The ground under a point, at most two blocks down; without any, {@code none} blocks under it. */
