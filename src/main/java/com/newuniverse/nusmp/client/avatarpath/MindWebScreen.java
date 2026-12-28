@@ -405,7 +405,7 @@ public final class MindWebScreen extends Screen {
         if (!v.getString("quest").isEmpty()) text(g, "Wish: " + v.getString("quest"), px + 8, line + 31, ACC, 0.55f);
     }
 
-    private static final String[] BASES = {"Cabin", "Longhouse", "Tower", "Keep", "Pavilion", "You pick"};
+    private static final String[] BASES = {"Cabin", "Longhouse", "Tower", "Keep", "Pavilion", "Pagoda", "Windmill", "A-frame", "Stilt house", "Burrow", "Town house", "You pick"};
     /** Choosing which base to ask for. */
     private boolean basing;
 
@@ -512,7 +512,7 @@ public final class MindWebScreen extends Screen {
         }
         if (tab == 1) {
             if (v == null) return;
-            text(g, basing ? "Which base?" : "Order", px + 8, y + 16, DIM, 0.7f);
+            text(g, basing ? "Which base? (21 x 18)" : "Order", px + 8, y + 16, DIM, 0.7f);
             String[] orders = {"follow", "hold", "guard", "retreat", "train", "work", "free"};
             for (int k = 0; k < orders.length && !basing; k++) {
                 String o = orders[k];
@@ -524,12 +524,9 @@ public final class MindWebScreen extends Screen {
             }
             if (basing) for (int k = 0; k < BASES.length; k++) {
                 String word = k == BASES.length - 1 ? "-1" : String.valueOf(k);
-                button(g, px + 8 + (k % 3) * 45, y + 25 + (k / 3) * 16, 43, 14, BASES[k], false, mx, my, () -> { basing = false; ask("base", sel, word); });
+                button(g, px + 8 + (k % 3) * 45, y + 25 + (k / 3) * 12, 43, 11, BASES[k], false, mx, my, () -> { basing = false; ask("base", sel, word); });
             }
-            if (basing) {
-                text(g, "Where you look, 21 x 18 blocks", px + 8, y + 61, DIM, 0.55f);
-                button(g, px + 98, y + 57, 43, 13, "Back", false, mx, my, () -> basing = false);
-            }
+            if (basing) button(g, px + 113, y + 13, 28, 11, "Back", false, mx, my, () -> basing = false);
             text(g, "Persona", px + 8, y + 75, DIM, 0.6f);
             String[] personas = {"calm", "proud", "fierce", "quiet"};
             int[] at = {35, 58, 84, 115, 141};                      // each button as wide as its word

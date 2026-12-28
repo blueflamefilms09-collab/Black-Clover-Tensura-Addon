@@ -183,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) || "basepreview".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "monsters".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2030 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatroar".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
+                stage = "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "monsters".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2030 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatroar".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -859,7 +859,7 @@ public final class ClientShot {
                 stage = 101;
                 wait = 60;
             }
-            case 101 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = true; p.setXRot(8); stage = "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1600 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1610 : "basepreview".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1620 : 102; wait = 20; }
+            case 101 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = true; p.setXRot(8); stage = "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1600 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1610 : 102; wait = 20; }
             case 1600 -> {                                                                   // the seven avatar effects from the side, then a free avatar at work (commit token [shot-avatarfx])
                 style(mc, p, 0, new int[]{9, 3, 0, 0, 0}, new int[]{4, 9, 0, 0, 0}, new int[]{16, 5, 0, 0, 0}, "HUMAN", "OGRE", "ELF");
                 fx = 0;
@@ -908,7 +908,7 @@ public final class ClientShot {
                 wait = 30;
             }
             case 1606 -> { shot(mc, "avatarlife_" + fxStep); stage = ++fxStep < 6 ? 1605 : 99; wait = 100; }
-            case 1610 -> {                                                                   // "Build me a base": the five homesteads, each asked for in other materials (commit token [shot-avatarbase])
+            case 1610 -> {                                                                   // "Build me a base": every design, each asked for in other materials (commit token [shot-avatarbase])
                 fxStep = 0;
                 avatarScene(mc, p, sp -> {
                     sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "gamemode creative @s");
@@ -920,12 +920,16 @@ public final class ClientShot {
             }
             case 1611 -> {
                 avatarScene(mc, p, sp -> {
-                    if (fxStep > 0) for (int n = 0; n < (fxStep == 1 ? 2 : 8); n++) { bagAgain(sp, fx); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "avatarpath admin hurry @s 1"); }
+                    if (fxStep > 0) for (int n = 0; n < (fxStep == 1 ? 2 : fxStep == 4 ? 0 : 8); n++) { bagAgain(sp, fx); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "avatarpath admin hurry @s 1"); }
                     say("avatar base " + fx + ": " + com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.lifeOf(SHOWN.get(0)));
                     var home = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.homeOf(SHOWN.get(0));
                     if (home == null) return;
                     var d = net.minecraft.core.Direction.fromYRot(BASE_YAW[0]);
                     var side = d.getClockWise();
+                    if (fxStep == 4) {                                                        // and inside, by the door
+                        sp.teleportTo(sp.serverLevel(), home.getX() + 0.5 + d.getStepX() * 1.1, home.getY() + (fx == com.newuniverse.nusmp.skill.avatarpath.AvatarHouse.STILTS ? 4 : 1), home.getZ() + 0.5 + d.getStepZ() * 1.1, d.toYRot(), 12);
+                        return;
+                    }
                     boolean low = fxStep == 3;                                                // the last one from the gate, at eye height
                     double back = low ? 11 : 17, up = low ? 3 : 13, out = low ? 0 : 13;
                     sp.getAbilities().flying = true;
@@ -938,12 +942,9 @@ public final class ClientShot {
             case 1612 -> {
                 shot(mc, "avatarbase_" + fx + "_" + fxStep);
                 fxStep = fx > 0 && fxStep == 0 ? 2 : fxStep + 1;                             // the first from bare ground on, the others when they stand
-                stage = fxStep <= 3 ? 1611 : ++fx < 5 ? 1610 : 1613;
+                stage = fxStep <= 4 ? 1611 : ++fx < com.newuniverse.nusmp.skill.avatarpath.AvatarHouse.KINDS ? 1610 : 1613;
                 wait = 20;
             }
-            case 1620 -> { avatarScene(mc, p, sp -> { sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "gamemode creative @s"); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "time set 2000"); previewBase(sp, fx); }); fxStep = 0; stage = 1621; wait = 60; }
-            case 1621 -> { avatarScene(mc, p, sp -> previewLook(sp, fxStep)); stage = 1622; wait = 60; }
-            case 1622 -> { shot(mc, "basepreview_" + fx + "_" + fxStep); stage = ++fxStep < 4 ? 1621 : ++fx < 6 ? 1620 : 99; wait = 10; }
             case 1613 -> { avatarScene(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack(), "avatarpath web")); stage = 1614; wait = 30; }
             case 1614 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showTab(1); stage = 1615; wait = 20; }
             case 1615 -> { shot(mc, "avatarbase_menu_0"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showBases(); stage = 1616; wait = 20; }
@@ -1322,57 +1323,6 @@ public final class ClientShot {
         static void open(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "open", 0, ""); }
     }
 
-    private static net.minecraft.core.BlockPos previewAt;
-
-    /** A base that is not offered yet, set down at once: pictures only. */
-    private static void previewBase(net.minecraft.server.level.ServerPlayer sp, int kind) {
-        var level = sp.serverLevel();
-        previewAt = net.minecraft.core.BlockPos.containing(BASE_AT[0] == null ? (BASE_AT[0] = sp.position()).x + 60 : BASE_AT[0].x + 60 + 45 * kind, 0, BASE_AT[0].z + 60);
-        level.getChunk(previewAt);
-        previewAt = previewAt.atY(level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, previewAt.getX(), previewAt.getZ()) - 1);
-        sp.getAbilities().flying = true;
-        sp.onUpdateAbilities();
-        sp.teleportTo(level, previewAt.getX() + 0.5, previewAt.getY() + 6, previewAt.getZ() - 12, 0, 10);
-        String[] woods = {"cherry", "oak", "spruce", "jungle", "oak", "dark_oak"};
-        String[] stones = {"stone_bricks", "cobblestone", "stone_bricks", "cobblestone", "mossy_cobblestone", "bricks"};
-        String[] walls = {"white_terracotta", "calcite", "spruce_planks", "bamboo_planks", "oak_planks", "white_terracotta"};
-        String[] roofs = {"deepslate_tile", "spruce", "deepslate_brick", "mud_brick", "oak", "dark_oak"};
-        String[] full = {"deepslate_tiles", "spruce_planks", "deepslate_bricks", "mud_bricks", "oak_planks", "dark_oak_planks"};
-        var plan = com.newuniverse.nusmp.skill.avatarpath.AvatarHouse.preview(kind);
-        say("base preview " + com.newuniverse.nusmp.skill.avatarpath.AvatarHouse.MORE[kind] + ": " + plan.size() + " parts");
-        for (var part : plan) {
-            var at = previewAt.offset(part.x(), part.y(), part.z());
-            String w = woods[kind], f = part.face().getName();
-            String id = switch (part.role()) {
-                case CLEAR -> "air"; case SOIL -> "grass_block"; case PATH -> "dirt_path"; case FIELD -> "farmland[moisture=7]"; case WATER -> "water";
-                case FLOOR -> w + "_planks"; case FRAME, POST -> w + "_log"; case WALL -> walls[kind]; case ROOF -> full[kind];
-                case STAIR -> roofs[kind] + "_stairs[facing=" + f + "]"; case SLAB -> roofs[kind] + "_slab"; case WINDOW -> "glass_pane"; case DOOR -> w + "_door[facing=" + f + "]";
-                case TORCH -> "wall_torch[facing=" + f + "]"; case LANTERN, LAMP -> "torch"; case BED -> "red_bed[facing=" + f + "]"; case TABLE -> "crafting_table"; case FURNACE -> "furnace[facing=" + f + "]";
-                case CHEST -> "chest[facing=" + f + "]"; case BREW -> "brewing_stand"; case ENCHANT -> "enchanting_table"; case FENCE, RAIL -> w + "_fence"; case BASE, CHIMNEY -> stones[kind];
-                case GATE -> w + "_fence_gate[facing=" + f + "]"; case BARREL -> "barrel[facing=" + f + "]"; case HAY -> "hay_block"; case COMPOSTER -> "composter";
-            };
-            try {
-                var state = net.minecraft.commands.arguments.blocks.BlockStateParser.parseForBlock(level.holderLookup(net.minecraft.core.registries.Registries.BLOCK), "minecraft:" + id, false).blockState();
-                if (part.role().name().equals("CLEAR") && level.getBlockState(at).isAir()) continue;
-                level.setBlock(at, state, 2);
-                if (id.startsWith("farmland")) level.setBlock(at.above(), net.minecraft.world.level.block.Blocks.WHEAT.defaultBlockState().setValue(net.minecraft.world.level.block.CropBlock.AGE, 3 + Math.floorMod(at.getX() * 7 + at.getZ() * 3, 5)), 2);
-                if (id.contains("_door[")) level.setBlock(at.above(), state.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 2);
-                if (id.contains("_bed[")) level.setBlock(at.relative(part.face()), state.setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD), 2);
-            } catch (com.mojang.brigadier.exceptions.CommandSyntaxException ex) { say("base preview: " + id + " " + ex.getMessage()); }
-        }
-        for (var part : plan) {                                                                 // fences, panes and stairs join up
-            var at = previewAt.offset(part.x(), part.y(), part.z());
-            var now = level.getBlockState(at);
-            if (now.is(net.minecraft.tags.BlockTags.FENCES) || now.is(net.minecraft.tags.BlockTags.STAIRS) || now.is(net.minecraft.world.level.block.Blocks.GLASS_PANE)) level.setBlock(at, net.minecraft.world.level.block.Block.updateFromNeighbourShapes(now, level, at), 2);
-        }
-    }
-
-    private static void previewLook(net.minecraft.server.level.ServerPlayer sp, int view) {
-        double[][] v = {{0, 4, -12, 0, -4}, {10, 9, -11, 38, 26}, {-10, 11, 15, -140, 30}, {0.4, 1, 1.1, 0, 14}};
-        double[] a = v[view];
-        sp.teleportTo(sp.serverLevel(), previewAt.getX() + 0.5 + a[0], previewAt.getY() + a[1] + (view == 3 && fx == 3 ? 3 : 0), previewAt.getZ() + 0.5 + a[2], (float) a[3], (float) a[4]);
-    }
-
     private static final float[] BASE_YAW = {0};
     private static final net.minecraft.world.phys.Vec3[] BASE_AT = {null};
 
@@ -1418,7 +1368,10 @@ public final class ClientShot {
         var i = new Object() { void put(net.minecraft.world.level.ItemLike w, int n) { if (body.inventory.countItem(w.asItem()) < n) body.inventory.addItem(new net.minecraft.world.item.ItemStack(w, Math.min(64, n))); } };
         net.minecraft.world.item.Item[][] all = {{net.minecraft.world.item.Items.OAK_LOG, net.minecraft.world.item.Items.COBBLESTONE, net.minecraft.world.item.Items.MOSSY_COBBLESTONE},
                 {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.BRICKS, net.minecraft.world.item.Items.WHITE_TERRACOTTA}, {net.minecraft.world.item.Items.DARK_OAK_LOG, net.minecraft.world.item.Items.STONE_BRICKS, net.minecraft.world.item.Items.CALCITE},
-                {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.STONE_BRICKS, net.minecraft.world.item.Items.CRACKED_STONE_BRICKS}, {net.minecraft.world.item.Items.CHERRY_LOG, net.minecraft.world.item.Items.DEEPSLATE_TILES, net.minecraft.world.item.Items.CALCITE}};
+                {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.STONE_BRICKS, net.minecraft.world.item.Items.CRACKED_STONE_BRICKS}, {net.minecraft.world.item.Items.CHERRY_LOG, net.minecraft.world.item.Items.DEEPSLATE_TILES, net.minecraft.world.item.Items.CALCITE},
+                {net.minecraft.world.item.Items.CHERRY_LOG, net.minecraft.world.item.Items.DEEPSLATE_TILES, net.minecraft.world.item.Items.WHITE_TERRACOTTA}, {net.minecraft.world.item.Items.OAK_LOG, net.minecraft.world.item.Items.COBBLESTONE, net.minecraft.world.item.Items.CALCITE},
+                {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.DEEPSLATE_BRICKS, net.minecraft.world.item.Items.SPRUCE_PLANKS}, {net.minecraft.world.item.Items.JUNGLE_LOG, net.minecraft.world.item.Items.MUD_BRICKS, net.minecraft.world.item.Items.BAMBOO_PLANKS},
+                {net.minecraft.world.item.Items.OAK_LOG, net.minecraft.world.item.Items.MOSSY_COBBLESTONE, net.minecraft.world.item.Items.OAK_PLANKS}, {net.minecraft.world.item.Items.DARK_OAK_LOG, net.minecraft.world.item.Items.BRICKS, net.minecraft.world.item.Items.WHITE_TERRACOTTA}};
         for (int n = 1; n <= 4; n++) for (int k = 0; k < 2; k++) if (body.inventory.countItem(all[kind][k]) < n * 64) i.put(all[kind][k], n * 64);
         i.put(all[kind][2], 64);
         if (kind > 0) i.put(all[kind][2], 128);
