@@ -1,0 +1,44 @@
+{
+ "sparkwright_test_discharge": {
+  "len": 28,
+  "hits": [
+   7
+  ]
+ },
+ "sparkwright_twin_coils": {
+  "len": 54,
+  "hits": [
+   14
+  ]
+ },
+ "sparkwright_magnet_trick": {
+  "len": 50,
+  "hits": [
+   14
+  ]
+ },
+ "sparkwright_loose_screws": {
+  "len": 36,
+  "hits": [
+   11
+  ]
+ },
+ "sparkwright_short_circuit": {
+  "len": 40,
+  "hits": [
+   12
+  ]
+ },
+ "sparkwright_spring_boots": {
+  "len": 28,
+  "hits": [
+   6
+  ]
+ },
+ "sparkwright_overcharged_orb": {
+  "len": 74,
+  "hits": [
+   26
+  ]
+ }
+}

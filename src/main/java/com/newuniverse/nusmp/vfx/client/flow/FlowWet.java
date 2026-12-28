@@ -6,14 +6,14 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Thick wet things, for Mud and Blood Magic: globs, ropes and crowns with a shine on them. {@link #dye} first. Render thread only. */
-final class FlowWet {
+public final class FlowWet {
     private FlowWet() {}
 
     private static int low, high, shine;
-    static void dye(int dark, int light, int gloss) { low = dark; high = light; shine = gloss; }
+    public static void dye(int dark, int light, int gloss) { low = dark; high = light; shine = gloss; }
 
     /** The colour of the liquid at a place whose surface looks along n: darker below, with the sky in it where it turns to you. */
-    static int wet(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float left) {
+    public static int wet(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float left) {
         float l = Math.max(1e-5f, len(nx, ny, nz)); nx /= l; ny /= l; nz /= l;
         float vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z; l = Math.max(1e-5f, len(vx, vy, vz)); vx = vx / l + 0.36f; vy = vy / l + 0.86f; vz = vz / l + 0.36f; l = Math.max(1e-5f, len(vx, vy, vz));
         float s = Math.max(0, (nx * vx + ny * vy + nz * vz) / l); s *= s; s *= s; s *= s; s *= s;
@@ -21,7 +21,7 @@ final class FlowWet {
     }
 
     /** A lump of it that wobbles, drawn out along v. */
-    static void glob(MagicMesh m, float x, float y, float z, float vx, float vy, float vz, float r, float out, float t, int seed, int sides, float left) {
+    public static void glob(MagicMesh m, float x, float y, float z, float vx, float vy, float vz, float r, float out, float t, int seed, int sides, float left) {
         if (r < 0.015f || left < 0.04f) return;
         axes(vx, vy, vz); int n = m.some(sides, 5), rows = Math.max(4, n * 2 / 3);
         for (int k = 0; k <= rows; k++) for (int i = 0; i <= n; i++) {
@@ -33,7 +33,7 @@ final class FlowWet {
     }
 
     /** A rope of it through the first n points of X, Y, Z with the half widths W. */
-    static void rope(MagicMesh m, int n, int sides, float left) {
+    public static void rope(MagicMesh m, int n, int sides, float left) {
         float px = 0.31f, py = 0.2f, pz = 0.93f; sides = m.some(sides, 4);
         for (int i = 0; i < n; i++) {
             int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float dx = X[b] - X[a], dy = Y[b] - Y[a], dz = Z[b] - Z[a], l = Math.max(1e-5f, len(dx, dy, dz)); dx /= l; dy /= l; dz /= l;
@@ -44,7 +44,7 @@ final class FlowWet {
     }
 
     /** A crown of it: one torn sheet that leaps out in a ring round n, thick at its foot, with drops that come loose from its teeth. {@code e} 0..1. */
-    static void crown(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float reach, float high, float e, int teeth, int salt, float left) {
+    public static void crown(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float reach, float high, float e, int teeth, int salt, float left) {
         if (e <= 0 || e >= 1 || left < 0.04f) return;
         x += 0.04f * reach * nx; y += 0.04f * reach * ny; z += 0.04f * reach * nz;           // when it lies down again it lies on the ground, not in it
         axes(nx, ny, nz); float ax = F[0], ay = F[1], az = F[2], bx = F[3], by = F[4], bz = F[5], cx = F[6], cy = F[7], cz = F[8], g = ease(e * 1.5f), up = high * sin(PI * clamp(e * 1.05f + 0.04f)) * 1.5f, open = 0.35f + 0.65f * g, flat = 0.05f * reach * (1 - clamp(up / high)); int cols = m.some(teeth * 4, teeth * 2), rows = 5;

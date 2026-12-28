@@ -90,7 +90,7 @@ public final class KitRules {
             case NOVA -> dist <= a.radius() + 1.5 ? 50 + 10 * foesNear + power : 0;
             case BURST, PULL -> dist <= reach ? 45 + 12 * foesNear + power : 0;
             case CONTROL -> dist <= reach ? (foesNear >= 2 ? 55 : 35) : 0;
-            case DASH -> dist > 8 && dist <= a.range() + 2 ? 60 : 0;
+            case DASH -> dist > Math.min(8, a.range() - 2) && dist <= a.range() + 2 ? 60 : 0;      // a short dash (under 10 blocks) also closes a short gap
             case VOLLEY -> dist > 4 && dist <= a.range() ? 40 + power : 0;
             case LINE -> dist <= a.range() ? 38 + power : 0;
             case CONE -> dist <= a.range() ? 36 + power : 0;

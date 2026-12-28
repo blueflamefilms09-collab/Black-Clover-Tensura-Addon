@@ -220,7 +220,7 @@ public final class DbWishes {
         return no(set, known ? "skill_known" : "skill_none");
     }
 
-    private static Outcome saiyan(ServerPlayer p, BallSet set) {
+    static Outcome saiyan(ServerPlayer p, BallSet set) {
         if (!DbConfig.saiyanWish()) return no(set, "saiyan_off");
         return DbHooks.makeSaiyan.test(p) ? yes(set, "saiyan") : no(set, "saiyan_no");
     }

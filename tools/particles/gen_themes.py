@@ -179,6 +179,7 @@ OTHER = {
     "skill": ("light", "mote glint spark mote_soft", "FFFFFF"),
     "skill.god": ("light", "glint star4 rune_sol mote", "FFE9A0"),
     "skill.sword": ("battle", "glint spark star4 mote_soft", "DDE6F5"),
+    "skill.ki": ("light", "mote glint spark mote_soft", "FFF3C4"),
     "skill.requip": ("fire", "glint gem_sparkle spark ember", "FF5A4A"),
     "skill.paladin": ("light", "glint feather_white star4 mote_soft", "FFE9A0"),
     "skill.tree": ("fantasy", "mote mana_mote glint mote_soft", "CFE3FF"),

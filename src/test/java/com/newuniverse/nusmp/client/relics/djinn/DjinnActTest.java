@@ -66,12 +66,12 @@ class DjinnActTest {
 
     @Test
     void everyActHasItsSounds() throws Exception {
-        String json = Files.readString(ASSETS.resolve("sounds.json"));
+        String json = Files.readString(ASSETS.resolve("sounds.json")).replaceAll("\\s+", "");      // however the file is laid out
         for (Djinn d : Djinn.values()) {
             if (DjinnAct.of(d) == null) continue;
             for (String step : new String[]{"half", "full", "off", "charge", "strike"}) {
                 assertTrue(json.contains("\"djinn." + d.id() + "_" + step + "\""), d.id() + " " + step);
-                if (d == Djinn.BAAL) { assertTrue(json.contains("\"djinn.baal_" + step + "\": {\"subtitle\": \"subtitles.anime_multiverse.djinn.baal_" + step + "\", \"sounds\": [{\"name\": \"minecraft:"), step + ": Minecraft's own thunder"); continue; }
+                if (d == Djinn.BAAL) { assertTrue(json.contains("\"djinn.baal_" + step + "\":{\"subtitle\":\"subtitles.anime_multiverse.djinn.baal_" + step + "\",\"sounds\":[{\"name\":\"minecraft:"), step + ": Minecraft's own thunder"); continue; }
                 assertTrue(Files.size(ASSETS.resolve("sounds/djinn/" + d.id() + "_" + step + ".ogg")) < 64 * 1024, "one light sound a step");
             }
         }

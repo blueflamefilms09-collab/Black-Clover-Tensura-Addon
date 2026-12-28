@@ -8,6 +8,8 @@ import com.newuniverse.nusmp.labyrinth.mega.Polarity;
 import com.newuniverse.nusmp.labyrinth.mega.Room;
 import com.newuniverse.nusmp.labyrinth.mega.RoomKind;
 import com.newuniverse.nusmp.labyrinth.mega.Sector;
+import com.newuniverse.nusmp.labyrinth.mega.path.DungeonPaths;
+import com.newuniverse.nusmp.labyrinth.mega.path.PathRules;
 import com.newuniverse.nusmp.labyrinth.mega.enc.Sanctuary;
 import com.newuniverse.nusmp.labyrinth.mega.mechanics.Area;
 import com.newuniverse.nusmp.labyrinth.mega.mechanics.MechCategory;
@@ -50,10 +52,12 @@ public final class PuzzleDirector {
     private static final Map<String, Long> COOLDOWN = new HashMap<>();
     private static final Set<Integer> SUPPRESSED = new HashSet<>();
     private static final Map<Integer, Long> LAST_INSIDE = new HashMap<>();
+    /** The floors that somebody on a hard or cursed path has walked since the start: they get one puzzle more. */
+    private static final Set<Integer> HARD = new HashSet<>();
     private static boolean recovered;
     private static int adminSeq;
 
-    private record Plan(int sectorId, int stamp, int rooms, List<PuzzlePlanner.Slot> slots) {}
+    private record Plan(int sectorId, int stamp, int rooms, boolean hard, List<PuzzlePlanner.Slot> slots) {}
 
     public static List<PuzzleInstance> active() { return new ArrayList<>(ACTIVE.values()); }
 
@@ -106,9 +110,9 @@ public final class PuzzleDirector {
         PuzzleWeights w = PuzzleWeights.get();
         int stamp = System.identityHashCode(w);
         Plan p = PLANS.get(s.id);
-        if (p != null && p.stamp() == stamp && p.rooms() == s.rooms.size()) return p.slots();
-        List<PuzzlePlanner.Slot> slots = PuzzlePlanner.plan(floorInfo(s), w);
-        PLANS.put(s.id, new Plan(s.id, stamp, s.rooms.size(), slots));
+        if (p != null && p.stamp() == stamp && p.rooms() == s.rooms.size() && p.hard() == HARD.contains(s.id)) return p.slots();
+        List<PuzzlePlanner.Slot> slots = PuzzlePlanner.plan(floorInfo(s), w, HARD.contains(s.id) ? w.hardPathExtra : 0);
+        PLANS.put(s.id, new Plan(s.id, stamp, s.rooms.size(), HARD.contains(s.id), slots));
         return slots;
     }
 
@@ -153,11 +157,19 @@ public final class PuzzleDirector {
         }
         long now = level.getGameTime();
         if (!PuzzleWeights.get().enabled) {
-            if (!ACTIVE.isEmpty()) clearAll();
+            if (!ACTIVE.isEmpty() || !HiddenClues.LIVE.isEmpty()) clearAll();
             return;
         }
         List<ServerPlayer> players = level.players();
         if (now % SCAN_EVERY == 3 && !players.isEmpty()) scan(level, players, now);
+        if (now % 40 == 7 && !HiddenClues.LIVE.isEmpty()) {
+            Map<ServerPlayer, Integer> floors = new HashMap<>();
+            for (ServerPlayer p : players) {
+                Sector s = MegaDungeon.sectorAt(level, p.blockPosition());
+                if (s != null) floors.put(p, s.id);
+            }
+            HiddenClues.tick(players, floors, now);
+        }
         if (ACTIVE.isEmpty()) return;
         for (PuzzleInstance in : new ArrayList<>(ACTIVE.values())) {
             try {
@@ -199,6 +211,7 @@ public final class PuzzleDirector {
             if (!PuzzleBridge.allowedAt(level, pos)) continue;
             Sector s = MegaDungeon.sectorAt(level, pos);
             if (s == null || s.rooms.isEmpty() || s.state == Sector.State.GENERATING || s.state == Sector.State.FAILED || SUPPRESSED.contains(s.id)) continue;
+            if (!HARD.contains(s.id) && DungeonPaths.on(p, s.firstFloor()) != PathRules.Path.SAFE) HARD.add(s.id);
             Room here = s.roomAt(pos);
             if (here == null) continue;
             for (PuzzlePlanner.Slot slot : planFor(s)) {
@@ -255,11 +268,13 @@ public final class PuzzleDirector {
         int n = ACTIVE.size();
         for (PuzzleInstance in : new ArrayList<>(ACTIVE.values())) end(in);
         ACTIVE.clear();
+        HiddenClues.closeAll();
         return n;
     }
 
     public static void clearSector(int sectorId) {
         for (PuzzleInstance in : new ArrayList<>(ACTIVE.values())) if (in.sector != null && in.sector.id == sectorId) end(in);
+        HiddenClues.closeSector(sectorId);
         SUPPRESSED.add(sectorId);
     }
 
@@ -271,6 +286,7 @@ public final class PuzzleDirector {
     public static void onServerStopping() {
         clearAll();
         PLANS.clear();
+        HARD.clear();
         SUPPRESSED.clear();
         COOLDOWN.clear();
         LAST_INSIDE.clear();

@@ -299,6 +299,8 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.HerculesLayer());
         // Dragon Ball Ki look (the Saiyan techniques): its own thirteen shapes (KI_BLAST ... KI_TRANSFER), appended after NEN_DOMAIN; nothing else is touched. saiyan.classicVfx = true draws nothing for them.
         register(new com.newuniverse.nusmp.vfx.client.layer.KiLayer());
+        // Dragon Ball rework: the 3D ki. Registered after KiLayer on purpose: it takes the beam, charge, sphere, shock, blast, dragon and bind over (saiyan.solidKi = false hands them back) and draws KI3_AURA.
+        register(new com.newuniverse.nusmp.vfx.client.layer.KiSolidLayer());
         // Black Sword Greed (Berserk of Gluttony) and the devil hits: their own ten shapes (GREED_SLASH ... DEVIL_HIT), appended after KI_TRANSFER; greed.classicVfx / devil.classicVfx = true draw nothing for them.
         register(new com.newuniverse.nusmp.vfx.client.layer.GreedLayer());
         // VFX wave 3: the Unique / Ultimate skills in their anime look: their own nine shapes (SKILL_GATE ... SKILL_SIGIL), appended after DEVIL_HIT; skills.classicVfx = true draws nothing for them.

@@ -51,6 +51,6 @@ final class SaiyanEvolutionFx {
         p.connection.send(new ClientboundSetSubtitleTextPacket(sub));
         p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.5f, 1.5f);
         p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8f, 0.8f);
-        Fx.sprayTinted(p.serverLevel(), FxThemes.WORLD, FxSlot.MOTE, rgb & 0xFFFFFF, 1.2f, p.getX(), p.getY() + 1.0, p.getZ(), 24, 0.6, 1.0, 0.6, 0.12);
+        Fx.sprayTinted(p.serverLevel(), FxThemes.SKILL_KI, FxSlot.MOTE, rgb & 0xFFFFFF, 1.2f, p.getX(), p.getY() + 1.0, p.getZ(), 24, 0.6, 1.0, 0.6, 0.12);
     }
 }

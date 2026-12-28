@@ -1,0 +1,26 @@
+{
+ "name": "BEFORE: Obsidian Juggernaut today, the skin shared by all SSSR tanks",
+ "skin": "assets:textures/entity/gacha/sssr_3.png",
+ "pose": {
+  "arm_r": [
+   8,
+   18,
+   0
+  ],
+  "arm_l": [
+   18,
+   22,
+   0
+  ],
+  "leg_r": [
+   -5,
+   5,
+   0
+  ],
+  "leg_l": [
+   6,
+   5,
+   0
+  ]
+ }
+}

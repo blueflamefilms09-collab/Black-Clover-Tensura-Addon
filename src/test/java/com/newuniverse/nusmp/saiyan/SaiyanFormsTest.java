@@ -22,10 +22,11 @@ class SaiyanFormsTest {
 
     @Test
     void theRosterIsTheOwnersChartWithoutTheApes() {
-        assertEquals(16, SaiyanForms.ALL.size(), "sixteen forms beside Base: the chart's 19 minus Base and the two apes");
+        assertEquals(21, SaiyanForms.ALL.size(), "the chart's 16 forms and the tree's 5");
         List<String> want = List.of("kaioken", "false_super_saiyan", "super_saiyan", "super_saiyan_full_power", "super_saiyan_2", "super_saiyan_3", "super_saiyan_4",
                 "super_full_power_super_saiyan_4", "super_saiyan_4_limit_breaker", "super_saiyan_god", "super_saiyan_blue", "perfected_super_saiyan_blue", "super_saiyan_blue_kaioken",
-                "ultra_instinct_sign", "perfected_ultra_instinct", "true_ultra_instinct");
+                "ultra_instinct_sign", "perfected_ultra_instinct", "true_ultra_instinct",
+                "legendary_super_saiyan", "legendary_super_saiyan_full_power", "ultra_ego", "ultimate_saiyan", "beast");
         assertEquals(want, SaiyanForms.ALL.stream().map(SaiyanForms.Form::id).toList());
         for (SaiyanForms.Form f : SaiyanForms.ALL) {
             assertFalse(f.id().contains("ape") || f.id().contains("oozaru"), "the owner said no ape forms: " + f.id());
@@ -100,7 +101,7 @@ class SaiyanFormsTest {
         assertTrue(SaiyanForms.missing(SaiyanForms.SUPER_SAIYAN_4, SaiyanForms.SUPER_SAIYAN_4.minBp(), none).contains("the Son Goku Ultimate Skill"));
         assertTrue(SaiyanForms.meets(SaiyanForms.SUPER_SAIYAN, SaiyanForms.SUPER_SAIYAN.minBp(), none), "the first branches need no Ultimate");
         SaiyanForms.Progress goku = progress(1.0e12, 99, true, Set.of("limit_breaker"), Map.of("physical", 1e9, "ki", 1e9, "martial", 1e9, "divine", 1e9), allMastered());
-        for (SaiyanForms.Form f : SaiyanForms.ALL) assertTrue(SaiyanForms.meets(f, f.minBp(), goku), f.id() + " must be reachable by a complete Saiyan");
+        for (SaiyanForms.Form f : SaiyanForms.ALL) assertEquals(!"saiyan_tree".equals(f.flag()), SaiyanForms.meets(f, f.minBp(), goku), f.id() + ": every chart form is earned, the tree's own only by the tree");
     }
 
     private static Map<String, Double> allMastered() {
@@ -202,7 +203,7 @@ class SaiyanFormsTest {
     void normalisingACommandArgument() {
         assertEquals("super_saiyan_2", SaiyanForms.norm(" Super Saiyan-2 "));
         assertEquals("", SaiyanForms.norm(null));
-        assertEquals(16, SaiyanForms.byIdMap().size());
+        assertEquals(21, SaiyanForms.byIdMap().size());
     }
 
     @Test

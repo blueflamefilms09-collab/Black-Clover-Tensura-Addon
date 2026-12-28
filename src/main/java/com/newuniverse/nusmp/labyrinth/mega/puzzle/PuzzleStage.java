@@ -52,7 +52,7 @@ final class PuzzleStage {
     private void add(Cell c) {
         cells.add(c);
         if (c.tile()) {
-            byPos.put(c.base().asLong(), c.index());
+            for (int y = 0; y < c.height(); y++) byPos.put(c.base().above(y).asLong(), c.index());
             tileByXZ.put(((long) c.base().getX() << 32) ^ (c.base().getZ() & 0xFFFFFFFFL), c.index());
         } else {
             for (int y = 0; y < c.height(); y++) byPos.put(c.base().above(y).asLong(), c.index());
@@ -69,6 +69,7 @@ final class PuzzleStage {
         BlockPos below = floor.below();
         if (level.getBlockState(below).getCollisionShape(level, below).isEmpty()) return false;
         if (tile) {
+            if (h > 1 && PuzzleBridge.occupied(level, floor.above())) return false;
             for (int y = fy + 1; y <= fy + 2; y++) {
                 BlockPos q = new BlockPos(x, y, z);
                 if (!level.getBlockState(q).getCollisionShape(level, q).isEmpty() || !level.getFluidState(q).isEmpty()) return false;

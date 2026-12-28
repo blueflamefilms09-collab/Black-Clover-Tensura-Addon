@@ -1,0 +1,74 @@
+{
+ "name": "AFTER (proposal): Sparkwright Apprentice with the Spark Gauntlets",
+ "skin": "../model/sparkwright.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   84,
+   0,
+   -2
+  ],
+  "arm_l": [
+   43,
+   0,
+   8
+  ],
+  "leg_r": [
+   -4,
+   2,
+   0
+  ],
+  "leg_l": [
+   6,
+   2,
+   0
+  ],
+  "head": [
+   0,
+   0,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/sparkwright_parts.geo.json",
+   "tex": "../model/sparkwright_parts.png",
+   "glow": "../model/sparkwright_parts_glow.png"
+  },
+  {
+   "geo": "../model/sparkwright_armour.geo.json",
+   "tex": "../model/sparkwright_armour.png",
+   "glow": "../model/sparkwright_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/gauntlet_r.txt",
+   "tex": "../weapon/gauntlet_r.png",
+   "glow": "../weapon/gauntlet_r_glow.png",
+   "length": 0.936656,
+   "grip": 0.206064,
+   "tilt": 180,
+   "at": [
+    -6.06875,
+    16.40297,
+    0.0
+   ]
+  },
+  {
+   "hand": "l",
+   "mesh": "../weapon/gauntlet_l.txt",
+   "tex": "../weapon/gauntlet_l.png",
+   "glow": "../weapon/gauntlet_l_glow.png",
+   "length": 0.936656,
+   "grip": 0.206064,
+   "tilt": 180,
+   "at": [
+    6.05175,
+    16.40297,
+    0.0
+   ]
+  }
+ ]
+}

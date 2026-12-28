@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.labyrinth.mega.puzzle.rules;
 
+import com.newuniverse.nusmp.labyrinth.mega.puzzle.Fx;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Act;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Layout;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Params;
@@ -28,6 +29,7 @@ public final class NumberLock extends PuzzleBase {
     }
 
     @Override protected Layout makeLayout() {
+        if (p.hidden()) return Layout.of(Layout.Group.row("dials", Layout.Role.PILLAR, d, "digit"), Layout.Group.row("lock", Layout.Role.PILLAR, 1, "altar"));
         return Layout.of(Layout.Group.row("dials", Layout.Role.PILLAR, d, "digit"), Layout.Group.scatter("plaques", Layout.Role.PILLAR, plaques, "altar"), Layout.Group.row("lock", Layout.Role.PILLAR, 1, "altar"));
     }
 
@@ -111,6 +113,12 @@ public final class NumberLock extends PuzzleBase {
         };
     }
 
+    private static String key(Clue cl) { return "clue." + cl.type() + (cl.type() == 2 ? (cl.v() == 0 ? "e" : "o") : ""); }
+
+    private int lock() { return p.hidden() ? d : d + plaques; }
+
+    @Override public List<Fx> clues() { return clues.stream().map(c -> Fx.say(-1, key(c), 0, words(c))).toList(); }
+
     @Override protected void handle(Act a) {
         if (a.kind() != Act.Kind.CLICK) return;
         int c = a.cell();
@@ -118,10 +126,9 @@ public final class NumberLock extends PuzzleBase {
             dial[c] = (dial[c] + (a.sneaking() ? 9 : 1)) % 10;
             tone(c, dial[c] + 2, "harp");
             say(a.actor(), "dial", dial[c], Integer.toString(c + 1), Integer.toString(dial[c]));
-        } else if (c < d + plaques) {
+        } else if (c < lock()) {
             Clue cl = clues.get(c - d);
-            String key = "clue." + cl.type() + (cl.type() == 2 ? (cl.v() == 0 ? "e" : "o") : "");
-            say(a.actor(), key, 0, words(cl));
+            say(a.actor(), key(cl), 0, words(cl));
         } else {
             int right = 0;
             for (int i = 0; i < d; i++) if (dial[i] == code[i]) right++;
@@ -135,7 +142,7 @@ public final class NumberLock extends PuzzleBase {
 
     @Override protected Act next(long tick) {
         for (int i = 0; i < d; i++) if (dial[i] != code[i]) return Act.click(0, i, tick);
-        return Act.click(0, d + plaques, tick);
+        return Act.click(0, lock(), tick);
     }
 
     /** For the tests: how many codes satisfy every clue (must be exactly 1). */

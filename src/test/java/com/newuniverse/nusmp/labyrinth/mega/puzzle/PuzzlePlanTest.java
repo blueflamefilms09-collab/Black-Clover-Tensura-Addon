@@ -132,8 +132,8 @@ class PuzzlePlanTest {
         PuzzleWeights w = shipped();
         int none = 0, some = 0;
         for (int i = 0; i < 600; i++) {
-            int floor = 1 + (i % 5) * 200 + 5;
-            int tier = (floor - 1) / 200 + 1;
+            int floor = 1 + (i % 5) * w.floorsPerTier + 5 + i / 5 % 4;
+            int tier = w.tierOf(floor);
             for (PuzzlePlanner.Slot s : PuzzlePlanner.plan(floor(floor, 4000L + i, "radiant", true, rooms("puzzle", 2, "anime_multiverse:mega/puzzle/gallery_a")), w)) {
                 PuzzleWeights.TypeW t = w.types.get(s.type());
                 assertTrue(tier >= t.tierLo() && tier <= t.tierHi(), s.type() + " at tier " + tier);
@@ -167,8 +167,8 @@ class PuzzlePlanTest {
         // sundial likes sky/holy/mind and dislikes grave; torch_order likes fire/grave and dislikes water
         Map<String, Integer> sky = new HashMap<>(), grave = new HashMap<>();
         for (int i = 0; i < 3000; i++) {
-            for (PuzzlePlanner.Slot s : PuzzlePlanner.plan(floor(50, 10L + i, "sky_citadel", false, rooms("hall", 1, "anime_multiverse:mega/hall/a")), w)) sky.merge(s.type(), 1, Integer::sum);
-            for (PuzzlePlanner.Slot s : PuzzlePlanner.plan(floor(50, 10L + i, "necropolis", false, rooms("hall", 1, "anime_multiverse:mega/hall/a")), w)) grave.merge(s.type(), 1, Integer::sum);
+            for (PuzzlePlanner.Slot s : PuzzlePlanner.plan(floor(33 + i % 4, 10L + i, "sky_citadel", false, rooms("hall", 1, "anime_multiverse:mega/hall/a")), w)) sky.merge(s.type(), 1, Integer::sum);
+            for (PuzzlePlanner.Slot s : PuzzlePlanner.plan(floor(33 + i % 4, 10L + i, "necropolis", false, rooms("hall", 1, "anime_multiverse:mega/hall/a")), w)) grave.merge(s.type(), 1, Integer::sum);
         }
         assertTrue(sky.getOrDefault("sundial", 0) > grave.getOrDefault("sundial", 0) * 1.5, "sundial: sky " + sky.get("sundial") + " grave " + grave.get("sundial"));
         assertTrue(grave.getOrDefault("torch_order", 0) > sky.getOrDefault("torch_order", 0) * 1.3, "torch order: grave " + grave.get("torch_order") + " sky " + sky.get("torch_order"));
@@ -179,13 +179,37 @@ class PuzzlePlanTest {
         PuzzleWeights w = shipped();
         Set<String> shallow = new HashSet<>(), deep = new HashSet<>();
         for (int i = 0; i < 4000; i++) {
-            for (PuzzlePlanner.Slot s : PuzzlePlanner.plan(floor(3, i, "storm", false, rooms("hall", 2, "anime_multiverse:mega/hall/a")), w)) shallow.add(s.type());
-            for (PuzzlePlanner.Slot s : PuzzlePlanner.plan(floor(950, i, "storm", false, rooms("hall", 2, "anime_multiverse:mega/hall/a")), w)) deep.add(s.type());
+            for (PuzzlePlanner.Slot s : PuzzlePlanner.plan(floor(3 + i % 4, i, "storm", false, rooms("hall", 2, "anime_multiverse:mega/hall/a")), w)) shallow.add(s.type());
+            for (PuzzlePlanner.Slot s : PuzzlePlanner.plan(floor(190 + i % 4, i, "storm", false, rooms("hall", 2, "anime_multiverse:mega/hall/a")), w)) deep.add(s.type());
         }
         assertFalse(shallow.contains("chain_reaction"));
         assertFalse(shallow.contains("pendulum_crossing"));
         assertTrue(deep.contains("chain_reaction") && deep.contains("pendulum_crossing"));
         assertTrue(shallow.size() >= 15 && deep.size() >= 20, shallow.size() + " / " + deep.size());
+    }
+
+    @Test
+    void aKindTakesFourFloorsToComeBackAndEveryKindHasItsTurn() throws IOException {
+        PuzzleWeights w = shipped();
+        Map<String, Integer> last = new HashMap<>();
+        for (int f = 1; f <= 200; f++) for (PuzzlePlanner.Slot s : PuzzlePlanner.plan(floor(f, 31L * f, "arcane", false, rooms("puzzle", 6, "anime_multiverse:mega/puzzle/gallery_a")), w, 1)) {
+            Integer before = last.put(s.type(), f);
+            assertTrue(before == null || f - before >= w.rotateFloors, s.type() + " on floors " + before + " and " + f);
+        }
+        assertEquals(new HashSet<>(PuzzleCatalog.ids()), last.keySet(), "every kind turns up somewhere on the 200 floors");
+    }
+
+    @Test
+    void aHardPathAddsOnePuzzleAndChangesNoOther() throws IOException {
+        PuzzleWeights w = shipped();
+        for (int i = 0; i < 200; i++) {
+            PuzzlePlanner.FloorInfo f = floor(1 + i, 70L + i, "frost", false, rooms("hall", 8, "anime_multiverse:mega/hall/a"));
+            List<PuzzlePlanner.Slot> easy = PuzzlePlanner.plan(f, w), hard = PuzzlePlanner.plan(f, w, 1);
+            assertEquals(easy.size() + 1, hard.size());
+            assertEquals(easy, hard.subList(0, easy.size()));
+            assertEquals(hard.size(), hard.stream().map(PuzzlePlanner.Slot::type).distinct().count(), "a kind twice on one floor");
+            assertEquals(hard.size(), hard.stream().map(PuzzlePlanner.Slot::roomId).distinct().count(), "two puzzles in one room");
+        }
     }
 
     @Test

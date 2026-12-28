@@ -44,7 +44,7 @@ public final class SaiyanLook {
         return new Look(id, eyes, eyeGlow, glow, fur, tail, flames, bolts, auraH, burst, armour);
     }
 
-    private static final java.util.List<Look> TABLE = new java.util.ArrayList<>();   // 16 rows, a plain list so a lookup is a short scan (and the per-player-map scan test has nothing to flag)
+    private static final java.util.List<Look> TABLE = new java.util.ArrayList<>();   // 21 rows, a plain list so a lookup is a short scan (and the per-player-map scan test has nothing to flag)
 
     private static void add(Look k) { TABLE.add(k); }
 
@@ -68,6 +68,11 @@ public final class SaiyanLook {
         add(l("ultra_instinct_sign",             0xC8D4F0, true,  0xB0C8FF, 0,        false,  8, 0, 2.4f, 1.20f, true));
         add(l("perfected_ultra_instinct",        0xF0F6FF, true,  0xE8F0FF, 0,        false,  8, 0, 2.7f, 1.45f, true));
         add(l("true_ultra_instinct",             0xFFFFFF, true,  0xFFFFFF, 0,        false, 10, 5, 3.0f, 1.60f, true));
+        add(l("legendary_super_saiyan",           0xFFE0FFC0, true,  0xFF60E040, 0, false, 11, 4, 2.8f, 1.40f, true));
+        add(l("legendary_super_saiyan_full_power", 0xFFFFFFFF, true,  0xFF80FF40, 0, false, 12, 8, 3.0f, 1.55f, true));
+        add(l("ultra_ego",                        0xFFE060FF, true,  0xFFA030E0, 0, false, 12, 5, 2.8f, 1.50f, true));
+        add(l("ultimate_saiyan",                  0xFFE8E8FF, true,  0xFFE8E8FF, 0, false, 6, 2, 2.2f, 0.90f, true));
+        add(l("beast",                            0xFFFF2020, true,  0xFFE03070, 0, false, 12, 8, 3.0f, 1.60f, true));
     }
 
     /** The look of a form id, or null (Base has none). */

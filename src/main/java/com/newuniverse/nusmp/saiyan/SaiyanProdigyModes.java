@@ -17,14 +17,14 @@ public final class SaiyanProdigyModes {
     private SaiyanProdigyModes() {}
 
     /** Prodigy's own actions (above every Saiyan op): perform the selected art, select the next art, switch the Dragon Ball fighting style. */
-    public static final int ACT_ART = 100, ACT_ART_NEXT = 101, ACT_STYLE = 102, ACT_STYLE_NEXT = 103;
+    public static final int ACT_ART = 100, ACT_ART_NEXT = 101, ACT_STYLE = 102, ACT_STYLE_NEXT = 103, ACT_STATUS = 104;
 
     /** Unlock codes of {@link ModeSpec#need()}: open to everyone, open once the Ki is awakened, open for the awakened Goku line (the old Goku lock of Kamehameha, Instant Transmission ...). */
     public static final int NEED_NONE = 0, NEED_AWAKENED = 1, NEED_GOKU = 2;
 
     /** The mode numbers (append only). */
     public static final int KI_BLAST = 0, KI_BARRAGE = 1, KI_FLIGHT = 2, SENSES = 3, KI_BARRIER = 4, DEFLECTION = 5, ENERGY_TRANSFER = 6, KI_WAVE = 7, FORM = 8, ART = 9, DRAGON_FIST = 10,
-            KAMEHAMEHA = 11, RSP = 12, TRANSMISSION = 13, SPIRIT_BOMB = 14, METEOR_COMBO = 15, GOD_BIND = 16, STYLE = 17;
+            KAMEHAMEHA = 11, RSP = 12, TRANSMISSION = 13, SPIRIT_BOMB = 14, METEOR_COMBO = 15, GOD_BIND = 16, STYLE = 17, STATUS = 18;
 
     public static final ModeBundle BUNDLE = new ModeBundle("saiyan_prodigy", List.of(
             ModeSpec.of("ki_blast", "Ki Blast", CostClass.LIGHT, SaiyanNet.OP_BLAST).needs(NEED_AWAKENED),
@@ -44,7 +44,8 @@ public final class SaiyanProdigyModes {
             ModeSpec.of("spirit_bomb", "Spirit Bomb", CostClass.ULTIMATE, SaiyanNet.OP_SPIRIT_START).hold(SaiyanNet.OP_SPIRIT_RELEASE).needs(NEED_GOKU),
             ModeSpec.of("meteor_combination", "Meteor Combination", CostClass.HEAVY, SaiyanNet.OP_METEOR).needs(NEED_GOKU),
             ModeSpec.of("god_bind", "God Bind", CostClass.HEAVY, SaiyanNet.OP_BIND).needs(NEED_GOKU),
-            ModeSpec.of("style", "Fighting Style", CostClass.FREE, ACT_STYLE).sneak(ACT_STYLE_NEXT)));
+            ModeSpec.of("style", "Fighting Style", CostClass.FREE, ACT_STYLE).sneak(ACT_STYLE_NEXT),
+            ModeSpec.of("status", "Status", CostClass.FREE, ACT_STATUS)));
 
     /** One art of the Art mode: a permanent id (saved in the skill tag), its English name and the Saiyan op it performs. */
     public record Art(String id, String name, int op) {}

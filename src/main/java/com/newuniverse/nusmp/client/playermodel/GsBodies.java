@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.client.playermodel;
 
+import com.newuniverse.nusmp.vfx.client.layer.KiVfx;
 import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.arc.ArcBoss;
 import com.newuniverse.nusmp.arc.ArcEntities;
@@ -84,7 +85,21 @@ public final class GsBodies {
             if (d.flash > 0.02f) d.flashRgb = ZogratisGlow.mix(rgb, 0xFFFFFF, 0.5f);
         }
 
-        @Override public void pose(ArcBoss e, float partial, PoseState p) { base.pose(e, partial, p); }
+        @Override
+        public void pose(ArcBoss e, float partial, PoseState p) {
+            float age = e.tickCount + partial;
+            if (KiVfx.solid() && !e.isDeadOrDying()) {
+                if (KiVfx.firing(e.getX(), e.getEyeY(), e.getZ(), e.level().getGameTime())) { PosePatterns.kameFire(p, age); return; }
+                var move = e.castingMoveOrNull();                                    // also set by the admin cast, which has no casting state
+                String id = move == null ? "" : move.id();
+                float k = e.phaseProgress();
+                if (id.contains("kamehameha")) { PosePatterns.kameHold(p, k, age); return; }
+                if (id.equals("solar_flare")) { PosePatterns.brow(p, k); return; }
+                if (id.equals("ki_disc")) { PosePatterns.handUp(p, k); return; }
+                if (id.equals("dragon_fist")) { PosePatterns.raikiri(p, k, age); return; }
+            }
+            base.pose(e, partial, p);
+        }
 
         @Override
         public void layers(PlayerModelRenderer.Body<ArcBoss> body, EntityRendererProvider.Context ctx) { body.addLayer(new GsAuraLayer(body)); body.addLayer(new GsHairLayer(body)); }

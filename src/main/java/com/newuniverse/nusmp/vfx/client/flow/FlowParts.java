@@ -5,17 +5,17 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Solid things the flowing spells share: a stem, a star, an eye, a stone, a bolt. Firm faces with their own light and shade. No allocation per frame. Render thread only. */
-final class FlowParts {
+public final class FlowParts {
     private FlowParts() {}
-    static final float TAU = 6.2831853f, PI = 3.1415927f;
+    public static final float TAU = 6.2831853f, PI = 3.1415927f;
     private static final float LX = 0.36f, LY = 0.86f, LZ = 0.36f;
-    static final float[] X = new float[40], Y = new float[40], Z = new float[40], W = new float[40];
-    static final float[] F = new float[9];
+    public static final float[] X = new float[40], Y = new float[40], Z = new float[40], W = new float[40];
+    public static final float[] F = new float[9];
 
-    static int shade(int dark, int light, float nx, float ny, float nz) { return blend(dark, light, clamp(0.45f + 0.55f * (nx * LX + ny * LY + nz * LZ))) | 0xFF000000; }
+    public static int shade(int dark, int light, float nx, float ny, float nz) { return blend(dark, light, clamp(0.45f + 0.55f * (nx * LX + ny * LY + nz * LZ))) | 0xFF000000; }
 
     /** A round stem through the first {@code n} points of X, Y, Z with the half widths W; {@code glow} > 0 lets light run up in it. */
-    static void stem(MagicMesh m, int n, int sides, int dark, int light, int vein, float glow, float t) {
+    public static void stem(MagicMesh m, int n, int sides, int dark, int light, int vein, float glow, float t) {
         float px = 0, py = 0, pz = 0;
         sides = m.some(sides, 3);
         for (int layer = 0; layer < 1; layer++) {
@@ -38,7 +38,7 @@ final class FlowParts {
     }
 
     /** A thorn: a small three-sided spike from a point outward. */
-    static void thorn(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, int dark, int light) {
+    public static void thorn(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, int dark, int light) {
         axes(dx, dy, dz);
         for (int s = 0; s <= 3; s++) {
             float g = TAU * s / 3, c = cos(g), e = sin(g), nx = F[3] * c + F[6] * e, ny = F[4] * c + F[7] * e, nz = F[5] * c + F[8] * e;
@@ -80,7 +80,7 @@ final class FlowParts {
     }
 
     /** A block of stone that turns. */
-    static void stone(MagicMesh m, float x, float y, float z, float half, float turn, float tip, int dark, int light) {
+    public static void stone(MagicMesh m, float x, float y, float z, float half, float turn, float tip, int dark, int light) {
         float a = cos(turn), b = sin(turn), c = cos(tip), d = sin(tip);
         for (int f = 0; f < 6; f++) {
             int ax = f / 2; float s = f % 2 == 0 ? 1 : -1, nx = ax == 0 ? s : 0, ny = ax == 1 ? s : 0, nz = ax == 2 ? s : 0, wy = ny * c - nz * d, wz = ny * d + nz * c, rx = nx * a + wz * b, rz = -nx * b + wz * a;
@@ -119,11 +119,11 @@ final class FlowParts {
         m.ribbon(FLAME, true, 0.8f, t * 0.065f + seed * 0.37f);
     }
 
-    static void axes(float x, float y, float z) {
+    public static void axes(float x, float y, float z) {
         float l = len(x, y, z); if (l < 1e-6f) { x = z = 0; y = l = 1; } x /= l; y /= l; z /= l;       // something that has not grown yet points up
         float ax = z, ay = 0, az = -x; if (Math.abs(y) > 0.97f) { ax = 1; ay = -x / y; az = 0; }
         l = len(ax, ay, az); ax /= l; ay /= l; az /= l;
         F[0] = x; F[1] = y; F[2] = z; F[3] = ax; F[4] = ay; F[5] = az; F[6] = y * az - z * ay; F[7] = z * ax - x * az; F[8] = x * ay - y * ax;
     }
-    static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
+    public static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
 }

@@ -120,6 +120,14 @@ public final class SaiyanRaceRules {
         return out;
     }
 
+    /** The list without {@code id}; the same list when it is not in it. */
+    public static java.util.List<String> withoutMenuEntry(java.util.List<String> list, String id) {
+        if (list == null || !list.contains(id)) return list;
+        java.util.List<String> out = new java.util.ArrayList<>(list);
+        out.removeIf(id::equals);
+        return out;
+    }
+
     /** {@code b} minus {@code base}, never below 0: the part of a stage buff the Tensura race does not already give (so nothing is counted twice). */
     public static Bonus minus(Bonus b, Bonus base) {
         return new Bonus(Math.max(0.0, b.attack() - base.attack()), Math.max(0.0, b.speed() - base.speed()), Math.max(0.0, b.health() - base.health()),

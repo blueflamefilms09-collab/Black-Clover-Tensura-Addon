@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dragonball/step_half_saiyan",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:saiyan_blood_vial"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.step_hidden_potential_saiyan.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.step_hidden_potential_saiyan.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_saiyan_step_hidden_potential_saiyan": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "saiyan.step",
+        "arg": "hidden_potential_saiyan"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_saiyan_step_hidden_potential_saiyan"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

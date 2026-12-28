@@ -82,8 +82,10 @@ class SwingMeshFilesTest {
 
     @Test
     void remsBallHangs() throws IOException {
-        Parsed p = parse(MESHES.resolve("rems_morning_star.txt"));
-        assertTrue(p.rig().valid(p.counts()) && p.rig().heavy > 1f, "a chain of links and a heavy ball (HangMath)");
+        for (String id : new String[]{"rems_morning_star", "efreetis_kusarigama"}) {
+            Parsed p = parse(MESHES.resolve(id + ".txt"));
+            assertTrue(p.rig().valid(p.counts()) && p.rig().heavy > 1f, id + ": a chain of links and a heavy ball (HangMath)");
+        }
     }
 
     @Test
