@@ -89,6 +89,9 @@ public final class BlackCatArts {
 
     private static State state(ServerPlayer p) { return STATES.computeIfAbsent(p.getUUID(), k -> new State()); }
 
+    /** Between two recordings: no charge is left from the one before. */
+    static void calm(ServerPlayer p) { State s = STATES.get(p.getUUID()); if (s != null) { s.charges = 0; s.run = 0; } }
+
     /** Admin: both waits over, Cat Reflex ready, charges full. */
     static void ready(ServerPlayer p) {
         int rank = rank(p);

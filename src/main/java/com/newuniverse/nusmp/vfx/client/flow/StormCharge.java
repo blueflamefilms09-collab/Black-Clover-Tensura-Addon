@@ -37,7 +37,7 @@ final class StormCharge {
     private static void rest(int i, int n, float run, float clock) {
         float fan = (i - (n - 1) / 2f) * Math.min(0.85f, 2.6f / n) * (1 - 0.6f * lie), back = 0.13f, up = 0, ds = 1.75f / (N - 1), sway = 0.16f + 0.05f * run;
         for (int k = 0; k < N; k++) {
-            float f = k / (N - 1f), wag = sin(clock * sway - f * 3.2f + i * 2.1f) * f, th = (-0.25f + 3.3f * smooth(f * 1.25f) - 3.0f * f * f * f) * (1 - 0.60f * run) + 0.22f * wag * (1 + run); th = mix(th, -1.42f + 0.30f * f + 0.14f * wag, lie);
+            float f = k / (N - 1f), wag = sin(clock * sway - f * 3.2f + i * 2.1f) * f, th = (-0.25f + 3.3f * smooth(f * 1.25f) - 3.0f * f * f * f) * (1 - 0.60f * run) + 0.22f * wag * (1 + run); th = mix(th, -1.52f + 0.12f * f + 0.10f * wag, lie);
             PX[k] = sin(fan) * (0.95f * up + 0.42f * back) + 0.17f * wag * cos(clock * 0.09f + i); PY[k] = 0.74f + up * cos(fan * 0.7f) - 0.10f * run * f; PZ[k] = -back;
             back += cos(th) * ds; up += sin(th) * ds;
         }
@@ -86,10 +86,10 @@ final class StormCharge {
         lie = 0;
         for (int i = 0; i < n; i++) {
             float s = t - 1.6f * Math.min(i, 5), hit = clamp(s / 1.8f), gone = smooth((s - 3.2f) / 3.5f); if (gone >= 1) continue;
-            float side = i % 3 == 0 ? -1 : i % 3 == 1 ? 1 : 0.12f, ty = foeY + foe * (i % 3 == 2 ? 0.38f : -0.10f - 0.12f * i), tx = side * 0.16f * foe;
+            float side = i % 3 == 0 ? -1 : i % 3 == 1 ? 1 : 0.12f, ty = foeY + foe * (i % 3 == 2 ? 0.38f : 0.12f - 0.10f * i), tx = side * 0.16f * foe;
             if (own) for (int k = 0; k < N; k++) PX[k] = PY[k] = PZ[k] = 0; else rest(i, n, 0, clock);
             for (int k = 0; k < N; k++) {
-                float f = k / (N - 1f), g = 1 - f, x0 = own ? side * 0.95f : 0, y0 = own ? (i % 3 == 2 ? 2.35f : 1.05f) : 0.74f, z0 = own ? 0.55f : -0.13f, x1 = side * 1.0f, y1 = own ? y0 + 0.25f : 2.75f - 0.3f * Math.abs(side), z1 = own ? 1.1f : 0.15f;
+                float f = k / (N - 1f), g = 1 - f, x0 = own ? side * 1.6f : 0, y0 = own ? (i % 3 == 2 ? 2.35f : 1.05f) : 0.74f, z0 = own ? 0.6f : -0.13f, x1 = side * 1.0f, y1 = own ? y0 + 0.25f : 2.75f - 0.3f * Math.abs(side), z1 = own ? 1.1f : 0.15f;
                 float bx = g * g * x0 + 2 * f * g * x1 + f * f * tx, by = g * g * y0 + 2 * f * g * y1 + f * f * ty, bz = g * g * z0 + 2 * f * g * z1 + f * f * foeZ, k2 = own ? 1 : smooth(hit * 1.6f);
                 PX[k] = mix(PX[k], bx, k2); PY[k] = mix(PY[k], by, k2); PZ[k] = mix(PZ[k], bz, k2);
             }
