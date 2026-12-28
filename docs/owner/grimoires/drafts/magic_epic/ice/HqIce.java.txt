@@ -9,7 +9,7 @@ final class HqIce extends MagicArt {
     private static final String[] PAGES = {"heavenly_ice_fang"};
     private static final int SNOW = 0xFFF4F9FC, PALE = 0xFFC9DDE8, ICE_ = 0xFF86A9C0, COLD = 0xFF48708E, DEEP = 0xFF1E3A54, NIGHT = 0xFF0D1C2E, EARTH = 0xFF3A2A1E, TURF = 0xFF41562F;
     private static final float BREAK = 25;
-    private static final int SEG = 6, ROWS = 3, SIDES = 9;
+    private static final int SEG = 6, SIDES = 9;
     private final float[] c = new float[3], d = new float[3];
 
     @Override String[] pages() { return PAGES; }
@@ -26,7 +26,7 @@ final class HqIce extends MagicArt {
 
     /** One fang out of the ground, {@code up} 0..1 how far it stands; in pieces after its break. */
     private void tusk(MagicMesh m, float t, float x, float z, float h, float rad, float bend, float yaw, float up, float brk, int id, int sides, float show) {
-        float sink = -h * (1 - up) * 1.05f, turn = yaw;
+        float sink = -h * (1 - up) * 1.05f, turn = yaw; int ROWS = id == 0 ? 3 : 1;
         for (int s = 0; s < SEG; s++) {
             float q = t - brk - (SEG - 1 - s) * 0.30f - 0.5f * rnd(id * 9 + s, 5), fall = Math.max(0, q);
             float f0 = s / (float) SEG, f1 = (s + 1) / (float) SEG; spine((f0 + f1) / 2, h, bend, yaw, x, z);
@@ -35,7 +35,7 @@ final class HqIce extends MagicArt {
             if (melt <= 0) continue; float cr = cos(roll), sr = sin(roll);
             for (int j = 0; j <= ROWS; j++) {
                 float f = mix(f0, f1, j / (float) ROWS), crack = q > 0 && (j == 0 || j == ROWS) ? 1 : 0; spine(f, h, bend, yaw, x, z);
-                float wide = rad * (float) Math.pow(1 - f, 0.72f) * (1 + 0.18f * (1 - smooth(f * 6))) + 0.02f; int row = Math.round(f * SEG * ROWS);
+                float wide = rad * (float) Math.pow(1 - f, 0.72f) * (1 + 0.18f * (1 - smooth(f * 6))) + 0.02f; int row = Math.round(f * SEG * 3);
                 for (int k = 0; k <= sides; k++) {
                     int kk = k % sides; float a = turn + 6.2832f * (kk + 0.3f * (rnd(id * 13 + kk, 9) - 0.5f)) / sides, rid = (kk % 2 == 0 ? 1.13f : 0.84f) + 0.34f * (rnd(row / 2 * 17 + kk + id * 101, 10) - 0.5f) + (row % 3 == 0 ? 0.10f : 0), rr = wide * rid * melt, nx = cos(a), nz = sin(a);
                     float px = c[0] + nx * rr, py = c[1] + sink + 0.55f * (rnd(row * 5 + kk + id, 11) - 0.5f) * h / SEG * (j == 0 || j == ROWS ? 0 : 1) - bend * nx * rr * 0.9f * f + crack * 0.16f * (rnd(kk + s * 7, 12) - 0.5f), pz = c[2] + nz * rr;
@@ -90,7 +90,7 @@ final class HqIce extends MagicArt {
 
     /** Frost runs out over the earth in fingers, the earth is torn up round the foot. */
     private void ground(MagicMesh m, float t, float r, float white, float gone) {
-        for (int o = 0; o < 2; o++) for (int i = 0, n = m.some(o == 0 ? 40 : 105, 28); i < n; i++) {        // hoarfrost shoots over the ground in ragged blades, dark cold below, white above
+        for (int o = 0; o < 2; o++) for (int i = 0, n = m.some(o == 0 ? 26 : 80, 24); i < n; i++) {        // hoarfrost shoots over the ground in ragged blades, dark cold below, white above
             float a = 6.2832f * frac(i * 0.618f + 0.1f * rnd(i, 40)), from = (o == 0 ? 0.25f : 0.5f + 2.1f * rnd(i, 39)) * r * white, l = (o == 0 ? 2.2f + 1.2f * rnd(i, 41) : 0.5f + 2.0f * rnd(i, 41) * rnd(i, 42)) * r * ease((white - 0.15f * rnd(i, 43)) * 1.15f), w = (o == 0 ? 0.30f : 0.05f + 0.11f * rnd(i, 44)) * r, bend = 0.9f * (rnd(i, 45) - 0.5f);
             for (int j = 0; j <= 4; j++) { float f = j / 4f, d1 = from + l * f * (o == 0 ? 1.05f : 0.93f), aa = a + bend * f * f, half = w * (1.4f - f) * (0.55f + 0.9f * rnd(i * 5 + j, 46)) * (j == 4 ? 0.05f : 1), x = cos(aa) * d1, z = sin(aa) * d1; int col = alpha(o == 0 ? blend(DEEP, COLD, f) : blend(SNOW, rnd(i, 47) > 0.5f ? PALE : ICE_, f * 0.8f), gone * (o == 0 ? 0.50f * (1 - f) : 0.95f)); for (int q = -1; q <= 1; q += 2) m.node(x - sin(aa) * half * q, 0.012f + 0.010f * o + 0.0006f * (i % 9), z + cos(aa) * half * q, 0.78f + 0.18f * f, 0.38f + 0.09f * q, col); }
             m.net(ICE, false, 2);
