@@ -467,7 +467,10 @@ final class AvatarPathSelfTests {
         var skills = SkillAPI.getSkillsFrom(p);
         AvatarRoster.get(s).clear(p.getUUID());
         var all = new net.minecraft.world.phys.AABB(base).inflate(half + 8, 30, half + 8);
+        var forced = new java.util.ArrayList<net.minecraft.world.level.ChunkPos>();
         try {
+            for (int x = base.getX() - half - 2 >> 4; x <= base.getX() + half + 2 >> 4; x++) for (int z = base.getZ() - half - 2 >> 4; z <= base.getZ() + half + 2 >> 4; z++) if (level.setChunkForced(x, z, true)) forced.add(new net.minecraft.world.level.ChunkPos(x, z));
+            awake(level, base, half + 2);
             for (var b : net.minecraft.core.BlockPos.betweenClosed(base.offset(-half, -10, -half), base.offset(half, -1, half)))
                 level.setBlock(b, (b.getY() == base.getY() - 1 ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : net.minecraft.world.level.block.Blocks.STONE).defaultBlockState(), 2);
             var creator = NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
@@ -484,12 +487,26 @@ final class AvatarPathSelfTests {
             p.getInventory().clearContent();
             level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, all).forEach(net.minecraft.world.entity.Entity::discard);
             for (var b : net.minecraft.core.BlockPos.betweenClosed(base.offset(-half - 2, -12, -half - 2), base.offset(half + 2, 24, half + 2))) if (!level.getBlockState(b).isAir()) level.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
+            forced.forEach(q -> level.setChunkForced(q.x, q.z, false));
         }
+    }
+
+    /** Waits (20 s at most) until the creatures of these chunks can be seen: a chunk that has only just been loaded hides them, and a self-test lives inside one tick. */
+    private static void awake(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos base, int half) {
+        net.minecraft.world.level.entity.PersistentEntitySectionManager<?> all = net.neoforged.fml.util.ObfuscationReflectionHelper.getPrivateValue(net.minecraft.server.level.ServerLevel.class, level, "entityManager");
+        long until = System.nanoTime() + 20_000_000_000L;
+        level.getServer().managedBlock(() -> {
+            all.tick();
+            if (System.nanoTime() > until) return true;
+            for (int x = base.getX() - half >> 4; x <= base.getX() + half >> 4; x++) for (int z = base.getZ() - half >> 4; z <= base.getZ() + half >> 4; z++)
+                if (!level.isPositionEntityTicking(new net.minecraft.core.BlockPos(x << 4, base.getY(), z << 4))) return false;
+            return true;
+        });
     }
 
     /** A free avatar really builds a whole house and furnishes it, and every other thing it does alone runs without a fault. */
     private static Result free(MinecraftServer s) {
-        return meadow(s, "avatar_free", 24, (p, i) -> {
+        return meadow(s, "avatar_free", 44, (p, i) -> {
             CloneEntity c = AvatarPathService.body(s, p.getUUID(), i);
             if (c == null) return Result.fail("no body");
             AvatarLife.stock(c);
