@@ -48,6 +48,25 @@ model('sword_call_leaf'); b = bone('root', -1, 0, 0, 0)               # short, l
 for z, w, l in ((3, 4.4, 5), (8, 5.6, 6), (14, 7.2, 7), (20.5, 6.0, 6)): box(b, 0, -w / 2, z + l / 2 - 1, 1.4, w, l, 'steel', art='plate')
 tip(b, 25.5, 6, 1.3, 'edge'); box(b, 0, -.6, 13, 2.0, 1.2, 24, 'brass'); box(b, 0, -4.6, 0, 3, 9.2, 2.4, 'brass', art='plate'); box(b, 0, -1.2, -4.6, 2.2, 2.4, 7, 'hide', art='bands'); box(b, 0, -2.4, -9, 3.4, 4.8, 2, 'brass')
 
+# Licht's white Demon-Destroyer: slim, one side straight, the other bitten out, three dark windows, four gold leaves for a guard
+model('sword_destroyer_white'); b = bone('root', -1, 0, 0, 0)
+box(b, 0, -3.4, 14, 1.4, 6.8, 28, 'white', art='plate'); box(b, 0, -3.4, 31, 1.4, 4.6, 6, 'white', art='plate'); box(b, 0, -3.4, 37.5, 1.4, 6.0, 7, 'white', art='plate')
+tip(b, 41, 6.0, 1.4, 'white', ((.80, 2.6), (.54, 2.2), (.28, 2)))
+box(b, 0, -.5, 19, 1.8, 1.0, 36, 'silver')
+for z, y, l in ((8, -2.2, 5), (17, .4, 4.4), (25, -2.2, 3.6)): box(b, 0, y, z, 2.1, 1.8, l, 'iron')
+for s in (1, -1):
+    for u in (1, -1): box(b, 0, s * 4.0 - 1.9, u * 2.4 - .6, 2.6, 3.8, 4.2, 'gold', art='plate')
+    box(b, 0, s * 6.4 - 1.0, -.6, 2.2, 2.0, 4.6, 'gold')
+box(b, 0, -1.8, -.6, 3.6, 3.6, 3.6, 'white', art='gem'); box(b, 0, -1.2, -8, 2.4, 2.4, 12, 'bone', art='bands'); box(b, 0, -1.9, -15, 3.8, 3.8, 3, 'gold', art='plate')
+# his grimoire, open, pages up, the spine along z
+R['page'] = ramp('8E8058 B8AA7E DCD0A6 F2EACA FFFBEA')
+model('sword_book'); b = bone('spine', -1, 0, 0, 0); half = {1: bone('right', b, 0, 0, 0), -1: bone('left', b, 0, 0, 0)}
+box(b, 0, -1.6, 0, 3, 1.6, 23, 'hide', art='bands')
+for s, c in half.items():
+    box(c, s * 8.6, -1.4, 0, 16, 1.4, 23, 'hide', art='plate'); box(c, s * 8.0, 0, 0, 14.4, 1.8, 21, 'page', art='bands')
+    for z in (10.4, -10.4): box(c, s * 15.2, -1.8, z, 2.8, 2.4, 2.8, 'gold')
+    for k in range(5): box(c, s * 8.0, 1.75, 7 - 3.4 * k, 9.5 if k % 2 else 11, .4, 1.0, 'hide')
+
 # broken ground: one block, a half one, a crumb; every joint a piece of its own round 0,0,0
 model('sword_ground')
 for k, (w, h, d) in enumerate(((8, 8, 8), (8, 5, 6), (5, 5, 4), (3, 3, 3))):

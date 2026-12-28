@@ -1,0 +1,14 @@
+"""cuts long faces of the summoned swords into short ones, so that a sword can be hidden behind its tear row by row; run once after models.py"""
+import sys, math
+for name, most in (('sword_call_great', 4), ('sword_call_long', 10), ('sword_call_thorn', 10)):
+    f = 'assets/anime_multiverse/paint_figures/%s.txt' % name; out = []
+    for row in open(f).read().split('\n'):
+        s = row.split(' ')
+        if s[0] != 'q': out.append(row); continue
+        v = [float(x) for x in s[2:]]; c = [v[i:i + 5] for i in range(0, 20, 5)]; z = [q[2] for q in c]; n = math.ceil((max(z) - min(z)) / most)
+        if n < 2: out.append(row); continue
+        a, b = (((0, 1), (3, 2)) if abs(z[0] - z[1]) > .5 else ((0, 3), (1, 2))); mix = lambda e, f: [x + (y - x) * f for x, y in zip(c[e[0]], c[e[1]])]
+        for i in range(n):
+            q = [None] * 4; q[a[0]], q[a[1]], q[b[0]], q[b[1]] = mix(a, i / n), mix(a, (i + 1) / n), mix(b, i / n), mix(b, (i + 1) / n)
+            out.append('q %s %s' % (s[1], ' '.join(('%.3f' if k % 5 < 3 else '%.5f') % x for k, x in enumerate(sum(q, [])))))
+    open(f, 'w').write('\n'.join(out)); print(name, len(out))

@@ -2,6 +2,7 @@
 
 Only the six parts of the normal player model are turned: head, torso, two arms, two legs. No bent elbows, no own model. Angles are degrees, pitch / yaw / roll as a vanilla ModelPart takes them (applied roll, then yaw, then pitch); ticks are whole ticks; the easing of a key leads to the next key.
 The same moves lie ready as `poses/<name>.json` in the form the mod's own player_animation files have (radians, `rightArm`, `leftArm`, `torso` ...). In those files head and arms also have x / y / z in pixels: the torso turns round the hips and must carry them along, and the hips sink a little when the legs are apart. The files are made by `poses.py`.
+The first-person tables are for his own eyes only: the left arm is hidden and the right one gets its own shoulder point, so that the skin stays at the lower right edge.
 Not tried in the game: the sign of the x / y / z values, and whether the player's own look direction should be added to the head.
 The sword sits in the right hand like a held item: blade 80 degrees off the arm. The sheath is only a prop of the film; the mod has none yet.
 
@@ -26,6 +27,31 @@ The sword sits in the right hand like a held item: blade 80 degrees off the arm.
 | 39 | EASEINOUTSINE | 14/18 | 8/-26 | -53/-65/0 | -12/0/-1 | -4 | 6 |
 | 40 | EASEINOUTSINE | 6/14 | 6/-20 | -53/-65/0 | -12/0/-1 | 0 | 0 |
 | 44 | LINEAR | 0/0 | 0/0 | -7/0/6 | -3/0/-7 | 0 | 0 |
+
+First person (right arm only):
+
+| Tick | Easing | Right arm p/y/r | Shoulder, blocks ahead / up / right |
+|---|---|---|---|
+| 0 | EASEINOUTSINE | -107/31/98 | 0.36 / 0.72 / 0.51 |
+| 1 | EASEINOUTSINE | -107/31/98 | 0.36 / 1.10 / 0.49 |
+| 4 | LINEAR | -107/31/98 | 0.35 / 1.19 / 0.85 |
+| 5.41 | LINEAR | -97/36/80 | 0.32 / 1.03 / 0.35 |
+| 6 | EASEINQUAD | -87/39/63 | 0.30 / 0.99 / -0.18 |
+| 7 | LINEAR | -87/39/63 | 0.30 / 0.91 / 0.06 |
+| 7.33 | LINEAR | -57/34/82 | 0.27 / 0.98 / 0.01 |
+| 7.67 | LINEAR | -30/23/102 | 0.34 / 0.98 / -0.03 |
+| 8 | LINEAR | -7/5/177 | 0.49 / 0.70 / 0.47 |
+| 8.62 | LINEAR | -9/-18/200 | 0.43 / 0.72 / 0.62 |
+| 11 | EASEINOUTSINE | -26/-37/220 | 0.32 / 0.75 / 0.64 |
+| 26 | LINEAR | -26/-37/220 | 0.32 / 0.75 / 0.64 |
+| 27.6 | LINEAR | -21/-10/208 | 0.33 / 0.81 / 0.70 |
+| 28.4 | LINEAR | -23/18/200 | 0.37 / 0.88 / 0.76 |
+| 30 | LINEAR | -34/44/185 | 0.43 / 0.93 / 0.80 |
+| 32 | LINEAR | -60/62/150 | 0.50 / 0.97 / 0.83 |
+| 34 | EASEINOUTSINE | -112/61/91 | 0.56 / 1.02 / 0.86 |
+| 38 | EASEINOUTSINE | -112/61/91 | 0.57 / 0.93 / 0.50 |
+| 40 | EASEINOUTSINE | -112/61/91 | 0.57 / 0.93 / 0.50 |
+| 44 | LINEAR | -112/61/91 | 0.57 / 0.52 / 0.56 |
 
 ## Origin Flash, level cut
 `poses/origin_flash_level.json`. the same, the blade level.
@@ -59,8 +85,9 @@ The sword sits in the right hand like a held item: blade 80 degrees off the arm.
 | 5 | EASEINOUTSINE | -6/20 | -2/-26 | -100/7/-0 | -87/13/0 | -10 | 12 |
 | 13 | EASEINOUTSINE | -8/24 | -6/-30 | -110/7/-1 | -97/13/0 | -16 | 18 |
 | 20 | EASEINOUTSINE | -8/28 | -10/-34 | -120/7/-2 | -107/14/0 | -22 | 24 |
-| 23 | EASEINQUAD | -4/0 | -20/0 | -151/-6/8 | -140/24/0 | -10 | 26 |
-| 25 | LINEAR | 0/0 | 6/0 | -93/-10/-1 | -81/12/0 | -34 | 30 |
+| 23 | EASEINQUAD | -4/0 | -20/0 | -139/-8/6 | -128/19/0 | -10 | 26 |
+| 24 | LINEAR | -2/0 | 0/0 | -73/-9/-4 | -62/13/0 | -24 | 28 |
+| 25 | LINEAR | -8/0 | 18/0 | -34/-4/-9 | -28/0/12 | -36 | 32 |
 | 26 | EASEOUTCUBIC | -20/0 | 40/0 | -4/1/-10 | -3/0/10 | -50 | 38 |
 | 28 | EASEINOUTSINE | -16/0 | 28/0 | -13/-1/-10 | -11/0/10 | -44 | 34 |
 | 31 | EASEINOUTSINE | -18/0 | 30/0 | -4/1/-10 | -3/0/10 | -44 | 34 |
@@ -71,6 +98,33 @@ The sword sits in the right hand like a held item: blade 80 degrees off the arm.
 | 53 | EASEINOUTSINE | 14/18 | 8/-26 | -53/-65/0 | -12/0/-1 | -4 | 6 |
 | 54 | EASEINOUTSINE | 6/14 | 6/-20 | -53/-65/0 | -12/0/-1 | 0 | 0 |
 | 58 | LINEAR | 0/0 | 0/0 | -7/0/6 | -3/0/-7 | 0 | 0 |
+
+First person (right arm only):
+
+| Tick | Easing | Right arm p/y/r | Shoulder, blocks ahead / up / right |
+|---|---|---|---|
+| 0 | EASEINOUTSINE | -107/31/98 | 0.36 / 0.72 / 0.51 |
+| 1 | EASEINOUTSINE | -107/31/98 | 0.36 / 1.10 / 0.49 |
+| 3 | LINEAR | -107/31/98 | 0.35 / 1.19 / 0.85 |
+| 4 | LINEAR | -106/19/74 | 0.29 / 1.11 / 0.70 |
+| 4.41 | LINEAR | -105/9/50 | 0.25 / 1.08 / 0.59 |
+| 4.73 | LINEAR | -103/-2/25 | 0.22 / 1.06 / 0.50 |
+| 5 | EASEINOUTSINE | -100/-9/0 | 0.21 / 1.03 / 0.42 |
+| 13 | EASEINOUTSINE | -110/-15/3 | 0.26 / 0.94 / 0.48 |
+| 20 | EASEINOUTSINE | -120/-17/6 | 0.31 / 0.81 / 0.51 |
+| 23 | LINEAR | -132/-18/11 | 0.30 / 1.15 / 0.53 |
+| 23.7 | LINEAR | -102/-30/1 | 0.18 / 1.30 / 0.55 |
+| 24 | LINEAR | -67/-34/-20 | 0.19 / 1.48 / 0.57 |
+| 24.5 | LINEAR | -42/-31/-39 | 0.27 / 1.53 / 0.57 |
+| 25 | LINEAR | -23/-21/-58 | 0.39 / 1.51 / 0.59 |
+| 26 | EASEOUTCUBIC | -10/6/-87 | 0.46 / 1.23 / 0.62 |
+| 40 | EASEINOUTSINE | -10/6/-87 | 0.46 / 1.23 / 0.62 |
+| 45 | LINEAR | -22/48/-158 | 0.51 / 0.96 / 0.87 |
+| 46.5 | LINEAR | -56/64/-206 | 0.53 / 0.96 / 0.84 |
+| 48 | EASEINOUTSINE | -113/64/-270 | 0.59 / 1.01 / 0.86 |
+| 52 | EASEINOUTSINE | -113/64/-270 | 0.60 / 0.92 / 0.50 |
+| 54 | EASEINOUTSINE | -113/64/-270 | 0.60 / 0.92 / 0.50 |
+| 58 | LINEAR | -113/64/-270 | 0.60 / 0.51 / 0.56 |
 
 ## Sword Storm (empty hand; swords land at 20, 40, 60, 80)
 `poses/sword_storm.json`. 0-12 call upwards, 12-14 throw, 38-40 and 58-60 a flick from the shoulder, 68-80 the whole body winds up and throws the great sword down, 88-96 hand down.
@@ -94,3 +148,176 @@ The sword sits in the right hand like a held item: blade 80 degrees off the arm.
 | 84 | EASEINOUTSINE | -10/20 | 22/-32 | -73/6/0 | 22/0/21 | -40 | 32 |
 | 88 | EASEINOUTSINE | 0/10 | 8/-20 | -84/6/0 | 22/0/21 | -16 | 14 |
 | 96 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/0/-7 | 0 | 0 |
+
+## Origin Flash Barrage (cuts on ticks 4, 7, 10, 13, 17; they burst at 24)
+`poses/origin_flash_barrage.json`. 0-2 grip and draw, five cuts to and fro, the blade never stops between them, 17-32 hold, 32-44 sheathe.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 4/16 | 6/-24 | -53/-65/0 | -12/0/-1 | 0 | 0 |
+| 2 | EASEINQUAD | 2/24 | 8/-30 | -124/-30/83 | -12/0/-1 | -6 | 8 |
+| 3 | EASEINQUAD | 2/27 | 3/-36 | -164/-5/74 | -12/0/-1 | -12 | 12 |
+| 4 | LINEAR | 2/1 | 8/-1 | -88/-8/60 | -12/0/-1 | -18 | 18 |
+| 5 | EASEOUTCUBIC | 2/-26 | 13/35 | -15/-0/59 | 33/0/-27 | -25 | 25 |
+| 6 | EASEINQUAD | 2/-26 | 14/34 | -14/-0/54 | -12/0/-1 | -12 | 12 |
+| 7 | LINEAR | 2/-1 | 8/1 | -82/-7/55 | -12/0/-1 | -6 | 6 |
+| 8 | EASEOUTCUBIC | 2/25 | 2/-33 | -162/-6/69 | 33/0/-27 | 1 | -1 |
+| 9 | EASEINQUAD | 2/16 | -1/-21 | -161/-5/41 | -12/0/-1 | -12 | 12 |
+| 10 | LINEAR | 2/1 | 8/-1 | -85/-4/29 | -12/0/-1 | -18 | 18 |
+| 11 | EASEOUTCUBIC | 2/-15 | 17/20 | -16/0/30 | 33/0/-27 | -25 | 25 |
+| 12 | EASEINQUAD | 2/-31 | 7/41 | -14/-0/84 | -12/0/-1 | -12 | 12 |
+| 13 | LINEAR | 2/-1 | 8/2 | -87/-8/91 | -12/0/-1 | -6 | 6 |
+| 14 | EASEOUTCUBIC | 2/30 | 9/-40 | -165/-3/101 | 33/0/-27 | 1 | -1 |
+| 16 | EASEINQUAD | 2/30 | 5/-40 | -165/-5/84 | -12/0/-1 | -12 | 12 |
+| 17 | LINEAR | 2/1 | 8/-1 | -90/-8/72 | -12/0/-1 | -21 | 21 |
+| 18 | EASEOUTCUBIC | 2/-29 | 11/38 | -15/-0/68 | 33/0/-27 | -30 | 30 |
+| 20 | EASEINOUTSINE | 2/-34 | 18/44 | 3/1/67 | 33/0/-27 | -34 | 30 |
+| 32 | EASEINOUTSINE | 2/-34 | 18/44 | 3/1/67 | 33/0/-27 | -34 | 30 |
+| 37 | EASEINOUTSINE | 4/4 | 4/-6 | -56/-7/20 | -12/0/-1 | -12 | 12 |
+| 41 | EASEINOUTSINE | 12/22 | 6/-30 | -136/-8/106 | -12/0/-1 | -8 | 10 |
+| 44 | EASEINOUTSINE | 14/18 | 8/-26 | -158/25/139 | -12/0/-1 | -4 | 6 |
+| 45 | EASEINOUTSINE | 14/18 | 8/-26 | -53/-65/0 | -12/0/-1 | -4 | 6 |
+| 46 | EASEINOUTSINE | 6/14 | 6/-20 | -53/-65/0 | -12/0/-1 | 0 | 0 |
+| 50 | LINEAR | 0/0 | 0/0 | -7/0/6 | -3/0/-7 | 0 | 0 |
+
+First person (right arm only):
+
+| Tick | Easing | Right arm p/y/r | Shoulder, blocks ahead / up / right |
+|---|---|---|---|
+| 0 | EASEINOUTSINE | -107/31/98 | 0.36 / 0.74 / 0.51 |
+| 1 | LINEAR | -107/31/98 | 0.35 / 1.16 / 0.75 |
+| 2.41 | LINEAR | -97/36/83 | 0.32 / 1.02 / 0.31 |
+| 3 | EASEINQUAD | -88/35/68 | 0.27 / 1.00 / -0.14 |
+| 4 | LINEAR | -88/35/68 | 0.27 / 0.94 / 0.12 |
+| 4.33 | LINEAR | -57/32/88 | 0.26 / 0.97 / 0.05 |
+| 4.67 | LINEAR | -29/24/111 | 0.35 / 0.93 / 0.03 |
+| 5 | EASEOUTCUBIC | -8/5/171 | 0.48 / 0.72 / 0.44 |
+| 6 | LINEAR | -0/21/172 | 0.57 / 0.69 / 0.42 |
+| 6.71 | LINEAR | 7/49/168 | 0.69 / 0.71 / 0.25 |
+| 7 | LINEAR | -80/59/73 | 0.45 / 0.81 / 0.04 |
+| 7.5 | LINEAR | -48/49/100 | 0.40 / 0.90 / -0.19 |
+| 8 | LINEAR | -27/35/118 | 0.41 / 0.97 / -0.40 |
+| 8.21 | LINEAR | -40/53/94 | 0.46 / 0.99 / -0.38 |
+| 9 | EASEINQUAD | -84/50/42 | 0.38 / 1.05 / -0.30 |
+| 10 | LINEAR | -85/47/41 | 0.35 / 0.95 / -0.14 |
+| 10.3 | LINEAR | -50/42/68 | 0.34 / 1.01 / -0.18 |
+| 10.7 | LINEAR | -26/26/87 | 0.38 / 1.05 / -0.20 |
+| 11 | EASEOUTCUBIC | -5/1/198 | 0.50 / 0.70 / 0.54 |
+| 12 | LINEAR | -5/22/196 | 0.53 / 0.85 / 0.72 |
+| 12.7 | LINEAR | -5/51/189 | 0.62 / 0.83 / 0.57 |
+| 13 | LINEAR | -53/76/139 | 0.63 / 0.81 / 0.41 |
+| 13.5 | LINEAR | -23/58/169 | 0.56 / 0.81 / 0.20 |
+| 14 | LINEAR | -13/38/178 | 0.52 / 0.80 / -0.01 |
+| 14.4 | LINEAR | -22/58/157 | 0.56 / 0.79 / -0.06 |
+| 16 | EASEINQUAD | -74/67/97 | 0.53 / 0.81 / -0.09 |
+| 17 | LINEAR | -74/67/97 | 0.53 / 0.77 / 0.20 |
+| 17.3 | LINEAR | -32/52/135 | 0.48 / 0.77 / 0.24 |
+| 17.7 | LINEAR | -16/30/151 | 0.47 / 0.77 / 0.29 |
+| 18 | LINEAR | -10/5/165 | 0.46 / 0.76 / 0.41 |
+| 18.4 | LINEAR | -11/-18/203 | 0.42 / 0.75 / 0.67 |
+| 20 | EASEINOUTSINE | -28/-36/224 | 0.30 / 0.76 / 0.66 |
+| 32 | LINEAR | -28/-36/224 | 0.30 / 0.76 / 0.66 |
+| 33.6 | LINEAR | -21/-9/211 | 0.32 / 0.83 / 0.72 |
+| 34.4 | LINEAR | -23/18/200 | 0.37 / 0.88 / 0.76 |
+| 36 | LINEAR | -34/44/185 | 0.43 / 0.93 / 0.80 |
+| 38 | LINEAR | -60/62/150 | 0.50 / 0.97 / 0.83 |
+| 40 | EASEINOUTSINE | -112/61/91 | 0.56 / 1.02 / 0.86 |
+| 44 | EASEINOUTSINE | -112/61/91 | 0.57 / 0.93 / 0.50 |
+| 46 | EASEINOUTSINE | -112/61/91 | 0.57 / 0.93 / 0.50 |
+| 50 | LINEAR | -112/61/91 | 0.57 / 0.52 / 0.56 |
+
+## Demon-Dweller Sword (the cut strikes on tick 26)
+`poses/demon_dweller.json`. 0-3 reach into the open book at the left hip, 3-6 pull the sword up, 6-11 swing it out and hold it upright, 11-22 hold while it drinks, 22-25 wind up, 25-27 cut, 27-38 hold, 38-50 lower; no sheath.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -7/1/6 | -3/0/-7 | 0 | 0 |
+| 3 | EASEINOUTSINE | 14/22 | 10/-30 | 87/129/3 | -38/0/-8 | -4 | 6 |
+| 6 | EASEINOUTSINE | -8/10 | -4/-14 | 150/177/8 | -29/0/-7 | 0 | 2 |
+| 8 | EASEINOUTSINE | -4/-10 | 0/14 | 63/205/84 | -12/0/-1 | -4 | 4 |
+| 11 | EASEINOUTSINE | -4/-8 | 0/10 | 80/173/180 | -12/0/-1 | -8 | 10 |
+| 22 | EASEINOUTSINE | -6/-12 | -4/16 | 77/173/180 | -12/0/-1 | -12 | 14 |
+| 24 | EASEINOUTSINE | 2/41 | -1/-54 | 33/186/280 | -12/0/-1 | -14 | 13 |
+| 25 | EASEINQUAD | 2/45 | -1/-58 | 33/184/281 | -12/0/-1 | -20 | 18 |
+| 26 | LINEAR | 2/4 | 14/-4 | 94/195/246 | -3/0/-7 | -34 | 31 |
+| 27 | EASEOUTCUBIC | 2/-24 | 17/33 | 168/180/242 | 33/0/-27 | -36 | 32 |
+| 29 | EASEINOUTSINE | 2/-33 | 17/45 | 193/178/243 | 33/0/-27 | -34 | 31 |
+| 32 | EASEINOUTSINE | 2/-32 | 15/41 | 183/179/242 | 33/0/-27 | -32 | 29 |
+| 38 | EASEINOUTSINE | 2/-32 | 15/41 | 183/179/242 | 33/0/-27 | -32 | 29 |
+| 44 | EASEINOUTSINE | 4/0 | 4/0 | 147/167/182 | -12/0/-1 | -10 | 10 |
+| 50 | LINEAR | 0/0 | 0/0 | 173/179/186 | -3/0/-7 | 0 | 0 |
+
+First person (right arm only):
+
+| Tick | Easing | Right arm p/y/r | Shoulder, blocks ahead / up / right |
+|---|---|---|---|
+| 0 | EASEINOUTSINE | 88/113/-20 | 0.84 / 0.79 / 0.51 |
+| 3 | EASEINOUTSINE | 88/113/-20 | 0.96 / 1.29 / 0.12 |
+| 5 | LINEAR | 88/113/-20 | 1.00 / 1.35 / 0.14 |
+| 5.67 | LINEAR | 116/124/27 | 0.88 / 1.42 / 0.23 |
+| 6.33 | LINEAR | 122/143/50 | 0.72 / 1.41 / 0.25 |
+| 7 | LINEAR | 119/172/60 | 0.57 / 1.21 / 0.21 |
+| 7.5 | LINEAR | 122/184/76 | 0.49 / 1.16 / 0.33 |
+| 8 | LINEAR | 120/196/92 | 0.42 / 1.11 / 0.46 |
+| 9.18 | LINEAR | 122/212/114 | 0.43 / 1.09 / 0.57 |
+| 9.82 | LINEAR | 111/221/145 | 0.41 / 1.14 / 0.65 |
+| 11 | EASEINOUTSINE | 89/223/183 | 0.39 / 1.20 / 0.70 |
+| 18 | EASEINOUTSINE | 88/223/185 | 0.39 / 1.18 / 0.71 |
+| 22 | LINEAR | 86/223/186 | 0.40 / 1.17 / 0.73 |
+| 23.5 | LINEAR | 92/228/210 | 0.35 / 1.43 / 0.52 |
+| 25 | EASEINQUAD | 92/147/255 | 0.26 / 0.99 / -0.11 |
+| 26 | LINEAR | 92/147/255 | 0.26 / 0.95 / 0.17 |
+| 26.3 | LINEAR | 121/150/272 | 0.25 / 0.97 / 0.10 |
+| 26.7 | LINEAR | 150/157/296 | 0.34 / 0.92 / 0.08 |
+| 27 | LINEAR | 171/175/348 | 0.47 / 0.74 / 0.43 |
+| 27.6 | LINEAR | 169/198/383 | 0.42 / 0.75 / 0.67 |
+| 30 | EASEINOUTSINE | 152/216/404 | 0.30 / 0.76 / 0.66 |
+| 38 | EASEINOUTSINE | 152/216/404 | 0.30 / 0.76 / 0.66 |
+| 46 | LINEAR | 148/213/406 | 0.31 / 0.44 / 0.66 |
+
+## Demon-Destroyer Sword (the cut strikes on tick 24)
+`poses/demon_destroyer.json`. 0-11 out of the book as above, 11-18 hold still, 18-22 raise, 22-25 one quiet cut straight down, 25-40 hold, 40-52 lower; no sheath.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -7/1/6 | -3/0/-7 | 0 | 0 |
+| 3 | EASEINOUTSINE | 14/22 | 10/-30 | 87/129/3 | -38/0/-8 | -4 | 6 |
+| 6 | EASEINOUTSINE | -8/10 | -4/-14 | 150/177/8 | -29/0/-7 | 0 | 2 |
+| 8 | EASEINOUTSINE | -4/-10 | 0/14 | 63/205/84 | -12/0/-1 | -4 | 4 |
+| 11 | EASEINOUTSINE | -4/-8 | 0/10 | 80/173/180 | -12/0/-1 | -8 | 10 |
+| 18 | EASEINOUTSINE | -6/-12 | -4/16 | 77/173/180 | -12/0/-1 | -12 | 14 |
+| 22 | EASEINQUAD | -2/-8 | -14/10 | 30/184/184 | -12/0/-1 | -6 | 16 |
+| 23 | LINEAR | 0/-4 | 0/6 | 84/186/180 | -12/0/-1 | -20 | 22 |
+| 24 | LINEAR | -6/-4 | 14/6 | 150/182/175 | -3/0/-7 | -30 | 26 |
+| 25 | EASEOUTCUBIC | -10/-8 | 20/10 | 196/177/175 | 33/0/-27 | -34 | 28 |
+| 30 | EASEINOUTSINE | -10/-8 | 20/10 | 196/177/175 | 33/0/-27 | -34 | 28 |
+| 40 | EASEINOUTSINE | -10/-8 | 20/10 | 196/177/175 | 33/0/-27 | -34 | 28 |
+| 46 | EASEINOUTSINE | 4/0 | 4/0 | 147/167/182 | -12/0/-1 | -10 | 10 |
+| 52 | LINEAR | 0/0 | 0/0 | 173/179/186 | -3/0/-7 | 0 | 0 |
+
+First person (right arm only):
+
+| Tick | Easing | Right arm p/y/r | Shoulder, blocks ahead / up / right |
+|---|---|---|---|
+| 0 | EASEINOUTSINE | 88/113/-20 | 0.84 / 0.79 / 0.51 |
+| 3 | EASEINOUTSINE | 88/113/-20 | 0.96 / 1.29 / 0.12 |
+| 5 | LINEAR | 88/113/-20 | 1.00 / 1.35 / 0.14 |
+| 5.67 | LINEAR | 116/124/27 | 0.88 / 1.42 / 0.23 |
+| 6.33 | LINEAR | 122/143/50 | 0.72 / 1.41 / 0.25 |
+| 7 | LINEAR | 119/172/60 | 0.57 / 1.21 / 0.21 |
+| 7.5 | LINEAR | 122/184/76 | 0.49 / 1.16 / 0.33 |
+| 8 | LINEAR | 120/196/92 | 0.42 / 1.11 / 0.46 |
+| 9.18 | LINEAR | 122/212/114 | 0.43 / 1.09 / 0.57 |
+| 9.82 | LINEAR | 111/221/145 | 0.41 / 1.14 / 0.65 |
+| 11 | EASEINOUTSINE | 89/223/183 | 0.39 / 1.20 / 0.70 |
+| 18 | EASEINOUTSINE | 88/223/185 | 0.39 / 1.18 / 0.71 |
+| 20 | EASEINOUTSINE | 86/222/182 | 0.39 / 1.15 / 0.69 |
+| 22 | LINEAR | 49/215/199 | 0.36 / 1.21 / 0.65 |
+| 22.7 | LINEAR | 74/219/184 | 0.25 / 1.29 / 0.59 |
+| 23 | LINEAR | 100/220/166 | 0.22 / 1.40 / 0.55 |
+| 23.5 | LINEAR | 136/215/140 | 0.27 / 1.51 / 0.55 |
+| 24 | LINEAR | 163/199/112 | 0.42 / 1.50 / 0.59 |
+| 24.5 | LINEAR | 170/181/99 | 0.48 / 1.38 / 0.61 |
+| 25 | EASEOUTCUBIC | 169/163/87 | 0.49 / 1.24 / 0.61 |
+| 36 | EASEINOUTSINE | 169/163/87 | 0.49 / 1.24 / 0.61 |
+| 44 | LINEAR | 169/163/87 | 0.47 / 0.90 / 0.83 |
