@@ -175,7 +175,7 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
     /** The self-test cannot wait for the circle or the clock. */
     void skipTo(int ticks) { progress = ticks; }
 
-    /** Gives the freshly locked room its goal; returns the one it really got (the waves when the room has no place for the other). */
+    /** Gives the freshly locked room its goal; returns the one it really got (SURVIVE when the room has no place for the other). */
     RoomGoal startGoal(ServerLevel level, RoomGoal want) {
         spots.clear();
         blows.clear();
@@ -212,7 +212,7 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
             }
             default -> { }
         }
-        goal = want == RoomGoal.SURVIVE || want == RoomGoal.HUNT && target != null || !spots.isEmpty() ? want : RoomGoal.WAVES;
+        goal = want == RoomGoal.SURVIVE || want == RoomGoal.HUNT && target != null || !spots.isEmpty() ? want : RoomGoal.SURVIVE;      // surviving needs no place
         setChanged();
         return goal;
     }
@@ -237,7 +237,7 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
         return out;
     }
 
-    /** The cell nearest the middle of the room round which at least seven cells in ten can be stood on. */
+    /** The cell nearest the middle of the room round which at least half of the cells can be stood on (all 360 hall pieces have one; seven in ten failed in 69). */
     private BlockPos circle(ServerLevel level) {
         List<BlockPos> free = floorCells(level);
         BlockPos middle = BlockPos.containing(centre());
@@ -249,7 +249,7 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
                 all++;
                 if (open(level, c.offset(dx, 0, dz))) good++;
             }
-            if (good * 10 >= all * 7) return c;
+            if (good * 2 >= all) return c;
         }
         return null;
     }

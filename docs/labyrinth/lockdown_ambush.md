@@ -25,7 +25,7 @@ answers players who bypass a room. Everything lives in `labyrinth/mega/lockdown/
 ## What opens the doors (7.69.0)
 
 `RoomGoal` is drawn once from the sector's seed and the room's id. 40 % keep the waves; HOLD, CRYSTALS, SURVIVE and HUNT get 15 % each (25 % each and no waves on floors with the rule Sealed Halls). The
-room of the floor's marked elite always keeps the waves. A room without a place for its goal falls back to the waves.
+room of the floor's marked elite always keeps the waves. A room without a place for its goal asks to survive instead (measured: every one of the 360 hall pieces has a place for the circle).
 
 | Goal | Opens when | Numbers |
 |---|---|---|

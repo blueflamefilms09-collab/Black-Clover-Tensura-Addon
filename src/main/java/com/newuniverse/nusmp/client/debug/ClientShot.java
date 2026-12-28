@@ -604,7 +604,7 @@ public final class ClientShot {
             case 2020 -> { goalLook(mc, p); stage = 2004; wait = 30; }
             case 2004 -> { shot(mc, "goal_02_hold"); onServer(mc, p, sp -> { var g = com.newuniverse.nusmp.labyrinth.mega.lockdown.LockdownDirector.goalSpots(sp.serverLevel(), sp.blockPosition()); if (!g.isEmpty()) sp.connection.teleport(g.get(0).getX() + 0.5, g.get(0).getY(), g.get(0).getZ() + 0.5, 0, 45); }); stage = 2005; wait = 60; }
             case 2005 -> { shot(mc, "goal_03_hold_inside"); stage = 2006; wait = 420; }
-            case 2006 -> { shot(mc, "goal_04_hold_done"); goalRoom(mc, p, false); stage = 2007; wait = 60; }
+            case 2006 -> { shot(mc, "goal_04_hold_done"); towerCmd(mc, p, "multiverse mega lockdown release", "effect clear @s minecraft:poison", "kill @e[type=!player,distance=..48]"); goalRoom(mc, p, false); stage = 2007; wait = 60; }
             case 2007 -> { towerCmd(mc, p, "multiverse mega lockdown goal crystals"); stage = 2008; wait = 30; }
             case 2008 -> { goalLook(mc, p); stage = 2009; wait = 30; }
             case 2009 -> { shot(mc, "goal_05_crystals"); towerCmd(mc, p, "multiverse mega lockdown release"); goalRoom(mc, p, false); stage = 2010; wait = 60; }

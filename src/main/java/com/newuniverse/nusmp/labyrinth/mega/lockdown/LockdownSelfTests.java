@@ -272,7 +272,7 @@ public final class LockdownSelfTests {
             LockdownDirector.ArmResult a = LockdownDirector.arm(mega, sector, room, rule, List.of(p), mega.getGameTime(), goal);
             BlockPos at = LockdownDirector.masterOf(sector.id, room.id);
             if (!a.armed() || at == null || !(mega.getBlockEntity(at) instanceof LockdownBarrierBlockEntity be)) return "goal " + goal.id() + " did not lock the room: " + a.why();
-            if (goal == RoomGoal.HUNT && be.goal() == RoomGoal.WAVES) {                       // the wave drew no monster that can be an elite: the room keeps its waves, as it should
+            if (goal == RoomGoal.HUNT && be.goal() == RoomGoal.SURVIVE) {                     // the wave drew no monster that can be an elite: the room asks to survive, as it should
                 be.open(null, EscapeRules.Why.NONE);
                 continue;
             }

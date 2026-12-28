@@ -169,7 +169,7 @@ public final class LockdownDirector {
         return RoomGoal.pick(s.seed, r.id, each, !squads.isEmpty() && squads.get(0).id == r.id);
     }
 
-    /** As above, with a goal; a goal the room has no place for becomes the waves. */
+    /** As above, with a goal; a goal the room has no place for becomes SURVIVE. */
     static ArmResult arm(ServerLevel level, Sector sector, Room room, LockdownRule rule, List<ServerPlayer> party, long now, RoomGoal goal) {
         long key = LockdownMath.key(sector.id, room.id);
         if (party.isEmpty()) return ArmResult.no("nobody to lock in");
