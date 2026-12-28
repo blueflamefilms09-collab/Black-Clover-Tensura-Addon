@@ -75,6 +75,17 @@ public final class SaiyanTree {
         return humansOnly && link && !"tensura:human".equals(race) ? Entry.NOT_HUMAN : Entry.OK;
     }
 
+    /** The step a wish can move {@code current} to: another step of the same tier whose name is in the sentence; null if none. Only the branched tiers (4 and up) have another path. */
+    public static Node switchTarget(String current, String text) {
+        Node at = of(current);
+        if (at == null || at.tier() < 4 || text == null) return null;
+        String said = " " + text.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z]+", " ").trim() + " ";
+        for (Node n : ALL)
+            if (n.tier() == at.tier() && !n.id().equals(current)
+                    && (said.contains(" " + n.name().toLowerCase(java.util.Locale.ROOT).replace('-', ' ') + " ") || said.contains(" " + n.id().replace('_', ' ') + " "))) return n;
+        return null;
+    }
+
     private static List<String> opens(String step) {
         return switch (step) {
             case "saiyan" -> List.of("kaioken", "false_super_saiyan");

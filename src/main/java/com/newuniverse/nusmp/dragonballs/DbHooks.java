@@ -13,6 +13,9 @@ public final class DbHooks {
 
     public static volatile Predicate<ServerPlayer> makeSaiyan = p -> false;
 
+    /** A Saiyan's other path: given the wish's words (or a race id), returns the new step's name, or null if this is not a branch change. */
+    public static volatile java.util.function.BiFunction<ServerPlayer, String, String> switchBranch = (p, text) -> null;
+
     /** True for a race id the race wish must refuse (a Saiyan step that is earned by deeds). */
     public static volatile Predicate<String> earnedRace = id -> false;
 }

@@ -56,7 +56,7 @@ public final class DbWishes {
             case SKILL -> skill(p, set, text, s);
             case ITEM -> item(p, set, text);
             case WEAPON -> DbConfig.overpowered() ? DbWishesPlus.weapon(p, set, text) : weapon(p, set);
-            case SAIYAN -> saiyan(p, set);
+            case SAIYAN -> saiyan(p, set, text);
             case RACE -> DbConfig.overpowered() ? DbWishesPlus.race(p, set, text) : no(set, "unknown");
             case RANK -> DbConfig.overpowered() ? DbWishesPlus.rank(p, set, text) : no(set, "unknown");
         };
@@ -220,8 +220,10 @@ public final class DbWishes {
         return no(set, known ? "skill_known" : "skill_none");
     }
 
-    static Outcome saiyan(ServerPlayer p, BallSet set) {
+    static Outcome saiyan(ServerPlayer p, BallSet set, String text) {
         if (!DbConfig.saiyanWish()) return no(set, "saiyan_off");
+        String path = DbHooks.switchBranch.apply(p, text);      // already a Saiyan and another path was named
+        if (path != null) return yes(set, "saiyan_path", path);
         return DbHooks.makeSaiyan.test(p) ? yes(set, "saiyan") : no(set, "saiyan_no");
     }
 }
