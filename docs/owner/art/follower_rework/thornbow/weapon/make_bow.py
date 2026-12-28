@@ -8,7 +8,8 @@ import bpy  # first: it brings mathutils
 from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); s_ = importlib.util.spec_from_file_location("make_bows", os.path.join(HERE, "..", "..", "_archers", "make_bows.py")); M = importlib.util.module_from_spec(s_); s_.loader.exec_module(M)
 bl, np, K, material, tag, noise, grade, box, leaf = M.bl, M.np, M.K, M.material, M.tag, M.noise, M.grade, M.box, M.leaf
-K["AURA"]["frost_"] = (120, 184, 255); M.NOCK = 28.0
+K["AURA"]["frost_"] = (120, 184, 255); M.NOCK = 31.6
+bl_smooth = lambda x: max(0., min(1., x)) ** 2 * (3 - 2 * max(0., min(1., x)))
 
 def briarheart():
     def bark_chart(c, r):                                                              # long fibres that follow the branch, a light ridge on the back, dark belly
@@ -41,31 +42,30 @@ def briarheart():
             o = leaf("blossom", r, r * .98, white, "blossom", notch=True, rows=((.10, .40), (.60, 1.0)), ridge=.10, thick=.12, curl=.16); bl.move(o, (0, 0, .5), (0, 0, 72 * k)); o.data.transform(q); o.data.update(); bl.move(o, tuple(at)); tag(o, tuple(d.orthogonal()), "limb")
         o = box("heart", (0, 0, 1.0), (r * .42, r * .42, 1.3), heart, rot=(0, 0, 45)); o.data.transform(q); o.data.update(); bl.move(o, tuple(at)); tag(o, tuple(d.orthogonal()), "limb")
 
-    # the branch: grown, not turned, so its two limbs differ; both pass through the string's ends (-8, +-28)
-    UP = [(0, 7.0, 0), (1.0, 10.2, .3), (5.4, 14.4, .7), (5.6, 19.2, -.3), (1.6, 23.0, -.6), (-4.2, 25.9, 0), (-8.0, 28.4, 0), (-9.2, 32.2, .4), (-6.8, 35.6, .3)]
-    LOW = [(0, -7.0, 0), (1.4, -10.0, -.3), (5.4, -14.2, -.5), (3.6, -18.8, .5), (2.2, -22.6, .6), (-3.4, -25.6, 0), (-8.0, -28.2, 0), (-10.6, -31.6, -.3), (-10.4, -35.6, 0)]
-    for s, pts in ((1, UP), (-1, LOW)):
-        path = bl.smooth_path(pts, 2); n = len(path) - 1; size = lambda t: 4.7 - 3.3 * t ** .9; knot = lambda t: size(t) * (1 + .10 * math.sin(t * 23 + s))
-        hexa = [(.5, 0), (.27, .48), (-.27, .48), (-.5, 0), (-.27, -.48), (.27, -.48)]; b = bl.sweep("limb", path, hexa, bark, scale=lambda t: (knot(t), knot(t) * .92), part="limb", twist=lambda t: .7 * t * s); K["CURVE"][b.name] = path; tag(b, (0, 1, 0), "limb")
+    # one even recurve: every piece is built for the upper limb, the lower one is its mirror image about the grip. The limb passes through the end of the string (-8, NOCK) and curls away from the archer behind it
+    PATH = [(0, 6.8, 0), (1.9, 10.4, 0), (4.1, 15.0, 0), (4.3, 20.0, 0), (1.5, 25.0, 0), (-3.9, 29.0, 0), (-8.2, 32.0, 0), (-9.7, 35.4, 0), (-8.2, 38.4, 0), (-5.2, 40.0, 0)]
+    for s in (1, -1):
+        was = set(bpy.data.objects)
+        path = bl.smooth_path(PATH, 2); n = len(path) - 1; size = lambda t: 5.2 - 3.7 * t ** .85; knot = lambda t: size(t) * (1 + .09 * math.sin(t * 26 + 1))
+        hexa = [(.5, 0), (.27, .48), (-.27, .48), (-.5, 0), (-.27, -.48), (.27, -.48)]; b = bl.sweep("limb", path, hexa, bark, scale=lambda t: (knot(t), knot(t) * .86), part="limb"); K["CURVE"][b.name] = path; tag(b, (0, 1, 0), "limb")
         def at(t): i = min(n - 1, int(t * n)); p = path[i].lerp(path[i + 1], t * n - i); d = (path[min(n, i + 2)] - path[max(0, i - 1)]).normalized(); q = Vector((0, 0, 1)).cross(d).normalized(); return p, d, q * (-1 if q.x < 0 else 1)            # point, direction, the side that looks at the foe
         def ring(t, a): p, d, q = at(t); r = size(t) * .5; return p + (q * math.cos(a) + Vector((0, 0, 1)) * math.sin(a)) * r, (q * math.cos(a) + Vector((0, 0, 1)) * math.sin(a))
-        turns = 2.4; v = [ring(t, math.tau * turns * t * s + (.4 if s > 0 else 2.2)) for t in (.05 + .87 * i / 20 for i in range(21))]; vp = [p + o * .45 for p, o in v]; ob = bl.sweep("vine", vp, M.rect(1, 1), vine, scale=lambda t: (1.75 - .75 * t, 1.75 - .75 * t), part="vine"); K["CURVE"][ob.name] = path; tag(ob, (0, 1, 0), "limb")
-        for t, a, L in ((.19, 0, 5.6), (.30, 165, 4.6), (.37, 15, 6.4), (.50, 200, 4.8), (.62, -10, 5.4), (.83, 185, 3.8), (.91, -10, 3.6)) if s > 0 else ((.16, 170, 4.6), (.33, 160, 5.2), (.45, -10, 6.2), (.58, 15, 6.0), (.70, 190, 4.6), (.88, 170, 4.0), (.93, 20, 3.8)):
-            p, o = ring(t, math.radians(a)); d = at(t)[1]; thorn(p - o * .3, o + d * .28, L, 1.15 - .45 * t, .2 * s)
-        thorn(path[-1], path[-1] - path[-2], 3.6, .75, .3)
-        # one loose shoot springs off the back of each limb, arches towards the foe and carries leaves and a rose
-        a0, a1 = (.36, .66) if s > 0 else (.10, .42); p0, p1 = at(a0), at(a1); mid = (p0[0] + p1[0]) / 2 + (p0[2] + p1[2]).normalized() * 6.2; shoot = bl.smooth_path([p0[0], p0[0].lerp(mid, .62) + Vector((0, 0, .8)), mid, p1[0].lerp(mid, .55) - Vector((0, 0, .6)), p1[0]], 2)
-        tag(bl.sweep("shoot", shoot, M.rect(1, 1), vine, scale=lambda t: (1.35 - .3 * t, 1.35 - .3 * t), part="vine"), (0, 1, 0), "limb")
-        q = p0[2]; blossom(mid + Vector((.3, 0, 1.1)), (.35, .12 * s, 1), 3.5); blossom(mid + Vector((.2, -.4 * s, -1.1)), (.45, .1, -1), 3.2)
-        for f, d, L in ((4, (.55, .8 * s, 0), 7.0), (6, (.9, -.5 * s, 0), 7.0)): frond(shoot[f - 1], d, L, L * .56)      # flat between the two blossoms, only the tips look out
-        for t, a, L in ((.25, 65, 6.6), (.56, 240, 6.0), (.72, 250, 5.4), (.97, 30, 5.2)) if s > 0 else ((.50, 60, 6.0), (.60, 110, 6.0), (.84, 240, 5.4)):
-            p, o = ring(t, math.radians(a)); frond(p, o + at(t)[1] * .55, L, L * .56, 40 * math.cos(a))
-        t, a = (.80, 75) if s > 0 else (.66, 285); p, o = ring(t, math.radians(a)); blossom(p + o * .4, o, 2.9)
-        box("nock", (M.STRING + .1, M.NOCK * s, 0), (3.2, 1.3, 3.2), silver, rot=(0, 0, -30 * s), role="limb")
-        box("cuff", (.3, 7.5 * s, 0), (4.9, 1.0, 4.9), silver)
+        # one younger cane lies along the back of the limb and crosses it once
+        v = [ring(t, math.radians(-62 + 300 * bl_smooth((t - .06) / .72))) for t in (.03 + .80 * i / 14 for i in range(15))]; ob = bl.sweep("vine", [p + o * .42 for p, o in v], M.rect(1, 1), vine, scale=lambda t: (1.75 - .85 * t, 1.75 - .85 * t), part="vine"); K["CURVE"][ob.name] = path; tag(ob, (0, 1, 0), "limb")
+        for t, a, L in ((.13, 8, 4.8), (.27, -14, 6.0), (.45, 12, 5.6), (.60, -10, 4.8), (.36, 184, 3.6), (.71, 12, 3.8), (.88, 182, 3.2)):
+            p, o = ring(t, math.radians(a)); d = at(t)[1]; thorn(p - o * .3, o + d * .42, L, 1.25 - .5 * t, .2)
+        thorn(path[-1], path[-1] - path[-2], 3.2, .72, .3)
+        # one wild rose on each side of the limb where it is widest, with two leaves under it, and a small one at the end of the string
+        for z in (1, -1): p, o = ring(.335, math.radians(66 * z)); blossom(p + o * .5, (o.x, .05, o.z), 4.3)
+        for t, a, L, lean in ((.25, 40, 6.4, -.5), (.42, -40, 6.4, .8), (.62, 74, 5.2, .8), (.93, -30, 4.4, .7)): p, o = ring(t, math.radians(a)); frond(p, o + at(t)[1] * lean, L, L * .54, 40 * math.cos(math.radians(a)))
+        p, o = ring(.755, math.radians(84)); blossom(p + o * .4, o, 2.7)
+        box("nock", (M.STRING + .1, M.NOCK, 0), (3.0, 1.4, 3.0), silver, rot=(0, 0, -36), role="limb")
+        box("cuff", (.2, 7.2, 0), (5.2, 1.1, 5.0), silver)
+        if s < 0:
+            for o in set(bpy.data.objects) - was: role = o["role"] if "role" in o else "limb"; o.name in K["CURVE"] and K["CURVE"].update({o.name: [Vector((q[0], -q[1], q[2])) for q in path]}); M.up(o, -1, role)
     tag(bl.sweep("grip", [Vector((0, y, 0)) for y in (-7.4, 0, 7.4)], M.octa(4.2, 4.2, .28), wrap, part="grip"))
     M.string_and_arrow(lit, ice, quill, "frost_", shaft)
-    cfg = M.done("FFFFFF 0.03 0.25 0.45", 1.6); cfg["stages"] = {"_nock": M.pull(0.), "_pull1": M.pull(.4), "_pull2": M.pull(.75), "_pull3": M.pull(1.), "_full": M.pull(1.)}; return cfg
+    cfg = M.done("FFFFFF 0.03 0.25 0.45", 2.1); cfg["stages"] = {n: M.pull(f, tip=M.NOCK) for n, f in (("_nock", 0.), ("_pull1", .4), ("_pull2", .75), ("_pull3", 1.), ("_full", 1.))}; return cfg
 
 if __name__ == "__main__":
     W = "briarheart"; K["DESIGNS"][W] = briarheart; K["build"](W)

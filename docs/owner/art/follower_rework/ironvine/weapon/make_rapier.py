@@ -77,6 +77,8 @@ leaf("leafD", (R * .98, 10.0, -1.5), (-8, 90, -12), 6.6, 3.8)
 leaf("leafE", (2.6, 25.8, .3), (0, 25, -24), 6.4, 3.4)
 st = k.build(HERE, (.5, .5, 45, 1 / 40), 0, ("FFFFFF", .05, .35, .7))
 assert st["quads"] <= 1500, st
+# the hand holds the middle of whatever is at the height of the grip, and the knuckle bow stood in that sum: the fist closed beside the leather. A clear speck opposite the bow puts the middle back on the grip
+with open(os.path.join(HERE, "briar_oath.txt"), "a") as f: f.write("q 0 " + " ".join(f"{x} 0.0 {z} {u} {v}" for x, z, u, v in ((14.453, -6.905, 127.6, 127.6), (14.452, -6.905, 127.9, 127.6), (14.452, -6.904, 127.9, 127.9), (14.453, -6.904, 127.6, 127.9))) + "\n")
 # the same bodies as Blender objects
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for p in k.parts:

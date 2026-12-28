@@ -1,10 +1,14 @@
 package com.newuniverse.nusmp.vfx.client.follower.magic;
 
+import com.newuniverse.nusmp.vfx.client.flow.FlowParts;
+import com.newuniverse.nusmp.vfx.client.flow.FlowSolids;
+import com.newuniverse.nusmp.vfx.client.flow.FlowWet;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /**
+ * The canes, thorns, roses and petals are those of the Briar grimoire ({@code client.flow.BriarFlow}) in the Scout's own colours: red-brown wood, green leaves, white wild roses, pale blue light.
  * The magic of the Thornbow Scout: what grows is firm (bramble, roots, roses, hedges and the thistle of {@link ThornbowModels}, stems that are drawn here along a line), what makes it grow is light in ice blue and leaf green.
  * Nothing is allocated while drawing. Render thread only.
  */
@@ -13,7 +17,7 @@ final class ThornbowMoves {
     private static final int KIT = KIT_THORNBOW, SIGN = SIGN_THORNBOW, BARK = 0, SHOOT = 1, ROOT = 2;
     private static final float TAU = 6.2832f;
     /** Where the arrow lies when the bow is drawn at the level: X Y, and its point. The baked poses hold bow and hand there (effects/scout.py). */
-    private static final float X = 0.453f, Y = 1.44f, TIP = 1.05f;
+    private static final float X = 0.44f, Y = 1.4375f, TIP = 1.29f;
 
     private ThornbowMoves() {}
 
@@ -117,17 +121,67 @@ final class ThornbowMoves {
         if (open > 0.3f && shed < 0.9f) Props.thing(m, KIT, ThornbowModels.HEART, x + ux * 0.03f * size, y + uy * 0.03f * size, z + uz * 0.03f * size, ux, uy, uz, ax, ay, az, size * 0.62f * smooth((open - 0.3f) * 2.5f), -9, 99, 1, 0, 0, Math.max(gone, smooth(shed * 1.4f)));
     }
 
-    /** Soft light round the point of the arrow while the bow is drawn, the string's blue light running into it, and small leaves of light that are drawn in. */
-    private static void drawn(MagicMesh m, float t, float from, float shot, float x, float y, float z, float dy, float dz) {
+    // ------------------------------------------------------------------ the Briar grimoire in the Scout's colours
+    private static final int CANE = 0xFF3E1C15, RUST = 0xFF9A5038, SPINE = 0xFFDDB48E, LEAFD = 0xFF2F6428, LEAFL = 0xFF8CCB55, BLUSH = 0xFFD9BFC4, CREAM = 0xFFFFFDF4, STRAW = 0xFFB08E62;
+
+    private static void at(int i, float x, float y, float z, float w) { FlowParts.X[i] = x; FlowParts.Y[i] = y; FlowParts.Z[i] = z; FlowParts.W[i] = w; }
+
+    /** BriarFlow.briar: the cane through the first {@code n} points of FlowParts, thorns all round it. {@code dry} 0..1 turns it to straw, {@code glow} is the light that runs up in it. */
+    private static void cane(MagicMesh m, int n, int sides, float size, int salt, int step, float dry, float glow, float t) {
+        float[] x = FlowParts.X, y = FlowParts.Y, z = FlowParts.Z, w = FlowParts.W;
+        int dark = blend(CANE, 0xFF5A4632, dry), light = blend(RUST, STRAW, dry);
+        for (int q = 1; q < n - 1; q += m.some(10, 0) > 7 ? step : step + 2) {
+            if (w[q] < 0.16f * size) continue;
+            float dx = x[q + 1] - x[q - 1], dy = y[q + 1] - y[q - 1], dz = z[q + 1] - z[q - 1], l = Math.max(1e-4f, len(dx, dy, dz)), g = q * 2.4f + salt, ux = cos(g), uy = sin(g), uz = cos(g * 0.7f + 1), k = (ux * dx + uy * dy + uz * dz) / (l * l);
+            ux -= dx * k; uy -= dy * k; uz -= dz * k;
+            float e = Math.max(0.05f, len(ux, uy, uz)), s = Math.min(size * (w[q] / (w[q] + 0.3f * size) + 0.25f), 2.2f * l); ux /= e; uy /= e; uz /= e;
+            FlowParts.thorn(m, x[q] + ux * w[q] * 0.7f, y[q] + uy * w[q] * 0.7f, z[q] + uz * w[q] * 0.7f, ux * s + dx / l * 0.45f * s, uy * s + dy / l * 0.45f * s, uz * s + dz / l * 0.45f * s, 0.26f * s, dark, SPINE);
+        }
+        FlowParts.stem(m, n, sides, dark, light, AZURE, 0.6f * glow, t);
+    }
+
+    /** BriarFlow.rose in white with a golden heart: {@code whorls} rounds of cupped petals, {@code open} 0 a bud .. 1 in full bloom, green sepals under it when {@code green}. */
+    private static void bloom(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, float open, int whorls, boolean green) {
+        if (r < 0.03f) return;
+        FlowParts.axes(nx, ny, nz);
+        float[] f = FlowParts.F; float ax = f[0], ay = f[1], az = f[2], bx = f[3], by = f[4], bz = f[5], cx = f[6], cy = f[7], cz = f[8];
+        for (int w = 3 - whorls; w < 3; w++) {
+            int k = 3 + w; float o = 0.30f + 0.70f * open, tip = r * (0.30f + 0.36f * w) * o, tall = r * (0.95f - 0.27f * w * o), wide = 3.1416f / k;
+            for (int i = 0; i < k; i++) {
+                float mid = i * TAU / k + w * 0.9f, tint = (i % 2) * 0.10f;
+                for (int v = 0; v <= 2; v++) for (int u = -1; u <= 1; u++) {
+                    float a = mid + u * wide * (v == 0 ? 0.8f : v == 1 ? 1.12f : 0.62f), out = v == 0 ? 0.10f * r : v == 1 ? tip * 0.86f + 0.06f * r : tip * (u == 0 ? 1.16f : 0.98f), up = v == 0 ? 0 : v == 1 ? tall * 0.50f : tall * (u == 0 ? 1.0f : 0.90f), c = cos(a) * out, d = sin(a) * out, sx = bx * cos(a) + cx * sin(a), sy = by * cos(a) + cy * sin(a), sz = bz * cos(a) + cz * sin(a);
+                    int col = FlowParts.shade(blend(BLUSH, CREAM, 0.30f + tint), blend(BLUSH, CREAM, (v == 0 ? 0.35f : v == 1 ? 0.75f : 1f) + tint * 0.6f), sx * 0.7f + ax * 0.5f, sy * 0.7f + ay * 0.5f, sz * 0.7f + az * 0.5f);
+                    m.node(x + bx * c + cx * d + ax * up, y + by * c + cy * d + ay * up, z + bz * c + cz * d + az * up, 0.4f, 0.4f, v == 1 && u != 0 ? blend(col, BLUSH, 0.45f) | 0xFF000000 : col);
+                }
+                m.net(MOON, false, 3);
+            }
+        }
+        if (open > 0.3f) FlowSolids.point3(m, x, y, z, ax * r * 0.62f, ay * r * 0.62f, az * r * 0.62f, r * 0.24f, r * 0.10f, 0.7f, 1, 4, 0.4f, 0xFFC07A20, GOLD, 1);
+        if (green) for (int i = 0; i < 3; i++) {
+            float a = i * TAU / 3 + 0.5f, c = cos(a), d = sin(a), ox = bx * c + cx * d, oy = by * c + cy * d, oz = bz * c + cz * d, l = mix(0.75f, 1.30f, open), up = mix(0.75f, -0.10f, open);
+            for (int k = 0; k <= 3; k++) { float g = k / 3f; m.point(x + r * g * (ox * l * mix(0.45f, 1, open) + ax * up), y + r * g * (oy * l * mix(0.45f, 1, open) + ay * up), z + r * g * (oz * l * mix(0.45f, 1, open) + az * up), r * 0.30f * sin(3.1416f * (0.1f + 0.88f * g)), blend(LEAFD, LEAFL, g)); }
+            m.blade(MOON, false, 0, 0.5f, ay * oz - az * oy, az * ox - ax * oz, ax * oy - ay * ox);
+        }
+    }
+
+    /** BriarFlow.petal in white: it turns as it falls. */
+    private static void petal(MagicMesh m, float x, float y, float z, float s, float spin) {
+        if (s < 0.015f) return;
+        float a = cos(spin), b = sin(spin);
+        for (int k = 0; k <= 3; k++) { float f = k / 3f - 0.5f; m.point(x + a * 2 * s * f, y + s * (0.9f * f * b - 1.4f * f * f), z + b * 2 * s * f, s * 0.75f * cos(3.1416f * f * 0.92f), blend(BLUSH, CREAM, 0.45f + 0.55f * Math.abs(sin(spin * 1.3f)))); }
+        m.blade(MOON, false, 0, 0.5f, -b * a, 0.4f + 0.6f * b, a * a);
+    }
+
+    /** How far the bow is drawn (as effects/*.py key it: laid on at {@code from}, full at {@code full}), where its grip is then, and the point of the arrow. */
+    private static float bowX, bowZ, tipZ;
+    private static void bow(float t, float from, float full) { float f = smooth((t - from) / (full - from)); bowX = mix(0.35f, X, f); bowZ = mix(0.445f, 0.674f, f); tipZ = mix(1.60f, TIP, f); }
+
+    /** Soft light round the point of the arrow while the bow is drawn. */
+    private static void drawn(MagicMesh m, float t, float from, float shot, float x, float y, float z, int c, float star) {
         float on = smooth((t - from) / 4) * (1 - smooth((t - shot) / 1.5f));
         if (on <= 0) return;
-        m.light(x, y, z, 0.55f * on, ICE, 0.75f * on); m.sprite(SPARK, true, x, y, z, 0.42f * on * (1 + 0.15f * sin(t * 2.3f)), 0.2f, alpha(WHITE, on));
-        for (int i = 0; i < 7; i++) {
-            float e = clamp((t - from - 0.6f * i) / Math.max(3, shot - from - 4));
-            if (e <= 0 || e >= 1) continue;
-            for (int q = 0; q <= 6; q++) { float g = clamp(e * 1.2f - q * 0.05f), r = 1.35f * (1 - g) * (1 - g), a = i * 2.4f + 4.4f * g, u = 0.9f * (1 - g) * (rnd(i, 1) - 0.3f), v = sin(a) * r; m.point(x + cos(a) * r, y + dz * v + dy * u, z - dy * v + dz * u, 0.055f * (1 - q / 7f), alpha(i % 2 == 0 ? LEAFY : ICE, sin(3.1416f * e) * (1 - q / 8f))); }
-            m.ribbon(RIBBON, true, 0.7f, -t * 0.05f);
-        }
+        m.light(x, y, z, 0.50f * on, c, 0.75f * on); if (star > 0) m.sprite(SPARK, true, x, y, z, star * on * (1 + 0.15f * sin(t * 2.3f)), 0.2f, alpha(WHITE, on));
     }
     /** A soft ring of light that runs outward over the ground, a wide breath and a thin line. */
     private static void swell(MagicMesh m, float x, float y, float z, float r, float age, int wide, int thin) {
@@ -205,16 +259,16 @@ final class ThornbowMoves {
         to[0] = rx * r - sx * w; to[1] = SKY + ry * r - sy * w + SN * down; to[2] = VZ0 + rz * r - sz * w + CN * down;
     }
 
-    /** The one real arrow: a green and a blue thread wind up behind it. */
+    /** The one real arrow, a green and a blue thread behind it. */
     private static void up(MagicMesh m, float t) {
-        final float x = X, y = 1.73f, z = 0.35f, dy = 0.6157f, dz = 0.788f;
-        drawn(m, t, 5, SHOT, x, y + dy * 0.62f, z + dz * 0.62f, dy, dz);
-        if (t > 4 && t < SHOT + 6) m.sigil(SIGN, x, y + dy * 0.75f, z + dz * 0.75f, 0, dy, dz, 0.85f * (1 + 0.5f * smooth((t - SHOT) / 5)), t * 0.07f, 0.12f, clamp((t - 4) / 9), clamp((t - SHOT - 0.3f) / 5), alpha(ICE, 0.9f), alpha(LEAFY, 0.9f));
+        final float x = X, y = 1.75f, z = 0.37f, dy = 0.6157f, dz = 0.788f;
+        float pull = smooth((t - 7) / 5), ahead = mix(1.15f, 0.62f, pull), rise = 0.6632f * pull;                 // the bow comes up as it is drawn
+        drawn(m, t, 4, SHOT, mix(0.33f, X, pull * pull), mix(Y, y, pull) + sin(rise) * ahead, mix(0.446f, z, pull) + 0.7f * pull * (1 - pull) + cos(rise) * ahead, ICE, 0.30f);
         float f = clamp((t - SHOT) / 3.6f), gone = smooth((t - SHOT - 3) / 9);
         if (f <= 0 || gone >= 1) return;
         for (int o = 0; o < 3; o++) {
             for (int q = 0; q <= 30; q++) {
-                float g = mix(0.6f * gone, 1, q / 30f) * f, a = o * 3.1416f + g * 9 - t * 0.12f, w = o == 2 ? 0 : 0.30f * sin(3.1416f * Math.min(1, g / Math.max(0.05f, f) * 0.97f)) * (0.4f + 0.6f * gone + 0.5f * f);
+                float g = mix(0.6f * gone, 1, q / 30f) * f, a = o * 3.1416f + 0.6f, w = o == 2 ? 0 : 0.30f * sin(3.1416f * Math.min(1, g / Math.max(0.05f, f) * 0.97f)) * (0.4f + 0.6f * gone + 0.5f * f);
                 m.point(mix(x, 0, g) + cos(a) * w, mix(y, SKY, g) + dz * sin(a) * w, mix(z, VZ0, g) - dy * sin(a) * w, (o == 2 ? 0.07f : 0.13f) * (0.2f + 0.8f * q / 30f), alpha(o == 0 ? LEAFY : o == 1 ? AZURE : WHITE, (1 - gone) * smooth(q / 9f)));
             }
             m.ribbon(RIBBON, true, 3, -t * 0.1f);
@@ -299,61 +353,90 @@ final class ThornbowMoves {
     }
 
     // ------------------------------------------------------------------ Briar Shot
-    /** The arrow flies the whole line in three ticks; behind it two stems of briar race on in a corkscrew, thorns and leaves snap out of them, they dry from the bow onwards and fall to dust. */
+    /** While the bow is drawn a cane grows out of each limb, bends in to the grip and runs out along the arrow to a bud at its point. The arrow takes them with it: a bramble grows along the whole line, throws side shoots,
+     * white roses open on it; it dries from the bow onwards, sheds its petals and falls to dust. */
     private static void briar(MagicMesh m, float t) {
         final float shot = 7, end = 16.4f;
         if (t >= 34) return;
-        drawn(m, t, 1.5f, shot, X, Y, TIP, 0, 1);
-        if (t < shot + 5) for (int k = 0; k < 2; k++) m.sigil(SIGN, X, Y, 1.25f + 0.55f * k, 0, 0, 1, (0.62f + 0.34f * k) * (1 + 0.5f * smooth((t - shot) / 4)), t * (k == 0 ? 0.08f : -0.06f), 0.08f, clamp((t - 0.8f - k) / 5), clamp((t - shot - 0.4f * k) / 4.6f), alpha(k == 0 ? ICE : LEAFY, 0.9f), alpha(k == 0 ? LEAFY : ICE, 0.9f));
-        if (t <= shot) return;
-        float head = 1.1f + 15.6f * clamp((t - shot) / 3.4f), front = 1.0f + 15.4f * (float) Math.pow(clamp((t - shot - 0.3f) / 5.4f), 0.9), thread = 1 - smooth((t - shot - 5) / 6);
-        if (t < shot + 5) {
-            float left = 1 - clamp((t - shot - 3.4f) / 1.6f);
-            if (t < shot + 3.6f) arrow(m, X, Y, head + 0.4f, 0, 0, 1, t * 0.8f, 1.35f, 0);
-            m.light(X, Y, head, 0.95f * left, ICE, 0.9f * left); m.sprite(SPARK, true, X, Y, head + 0.4f, (t < shot + 3.4f ? 0.8f : 2.1f) * left, 0.3f, alpha(WHITE, left));
-        }
-        for (int o = 0; o < 3 && thread > 0; o++) {                                                                    // the light it leaves: a white thread, and green and blue wind round it
-            for (int q = 0; q <= 26; q++) { float f = q / 26f, z = mix(mix(1, 6, 1 - thread), Math.min(head, end), f), a = o * 3.1416f + z * 0.9f - t * 0.35f, r = o == 0 ? 0 : 0.16f + 0.5f * (1 - thread); m.point(X + cos(a) * r, Y + sin(a) * r, z, (o == 0 ? 0.10f : 0.09f) * (0.2f + 0.8f * f), alpha(o == 0 ? WHITE : o == 1 ? LEAFY : AZURE, thread * smooth(f * 6) * (o == 0 ? 0.95f : 0.8f))); }
-            m.ribbon(RIBBON, true, 5, -t * 0.12f);
-        }
-        float sag = (float) Math.pow(clamp((t - 21) / 12), 2);
-        for (int s = 0; s < 2; s++) {
-            int n = 58;
-            for (int q = 0; q <= n; q++) {
-                float z = 1.0f + (front - 1.0f) * q / n, r = coil(z), a = twist(z, s), dead = clamp((t - 18.5f - 0.42f * z) / 7), thin = (s == 0 ? 0.135f : 0.085f) * smooth((front - z) / 1.6f + 0.04f) * smooth((z - 0.2f) / 3.6f) * (1 - 0.98f * smooth(dead));
-                knot(X + cos(a) * r, Y + sin(a) * r - 1.25f * sag * (0.3f + 0.7f * dead), z, Math.max(0.0015f, thin));
+        bow(t, 3, 6);
+        float g = smooth((t - 1.6f) / 4.8f), let = clamp((t - shot - 0.3f) / 2.6f);
+        if (g > 0 && let < 1) for (int s = -1; s <= 1; s += 2) {
+            int n = 11; float w = 0.062f * (1 - smooth(let));
+            for (int q = 0; q < n; q++) {
+                float f = q / (n - 1f) * g, a = (1 - f) * (1 - f) * (1 - f), b = 3 * f * (1 - f) * (1 - f), c = 3 * f * f * (1 - f), d = f * f * f;
+                at(q, bowX + 0.10f * s * (b + 0.5f * c), Y + s * (0.52f * a + 1.02f * b + 0.62f * c + 0.05f * d) + 0.03f * sin(f * 11 + s) - 0.25f * let * let, (bowZ + 0.13f) * a + (bowZ + 0.72f) * b + (bowZ + 1.30f) * c + (tipZ - 0.02f) * d, w * (1.15f - 0.65f * f) * (q == n - 1 ? 0.3f : 1) + 0.0015f);
             }
-            grow(m, s == 0 ? BARK : SHOOT, 4, s * 0.4f, 0.65f * smooth((t - 17) / 9), DRY, 1);
+            cane(m, n, 4, 0.22f * (1 - let), s + 3, 2, let, 0.7f * (1 - let), t);
+            for (int i = 0; i < 3; i++) { float e = clamp((g - 0.22f - 0.22f * i) * 5) * (1 - let); int q = 2 + 3 * i; if (e > 0) put(m, ThornbowModels.LEAF, FlowParts.X[q], FlowParts.Y[q], FlowParts.Z[q], 0.7f * (i % 2 * 2 - 1), 0.8f * s, 0.5f, i, 0.30f * e, -9, 99, 0, 0, 0); }
         }
-        for (int i = 0; i < 44; i++) {                                                                                 // thorns on the brown stem, leaves on the green one
-            boolean leaf = i % 2 == 1;
-            float z = 2.6f + 13.3f * (i + 0.5f) / 44, u = (front - z) / 1.5f - 0.35f, dead = clamp((t - 17.5f - 0.42f * z) / 7), pop = u <= 0 ? 0 : u < 1 ? smooth(u) * 1.25f : 1 + 0.25f * (1 - clamp(u - 1)), a = twist(z, leaf ? 1 : 0), r = coil(z);
+        if (t < shot) bloom(m, bowX, Y, tipZ - 0.10f, 0, 0.05f, 1, 0.27f * smooth((t - 3) / 3), 0.45f * smooth((t - 4) / 3), 2, true);
+        drawn(m, t, 2.5f, shot, bowX, Y, tipZ + 0.02f, ICE, 0);
+        if (t <= shot) return;
+        float go = clamp((t - shot) / 3.4f), head = 1.1f + 15.3f * go, front = 1.0f + 15.4f * (float) Math.pow(clamp((t - shot - 0.2f) / 4.8f), 0.85), thread = 1 - smooth((t - shot - 3.5f) / 5), dryA = smooth((t - 17) / 9), sag = (float) Math.pow(clamp((t - 21) / 12), 2);
+        if (go < 1) {                                                                                                   // the head of it, as the grimoire's lash has it: a rose in a crown of thorns
+            arrow(m, X, Y, head + 0.55f, 0, 0, 1, 0.4f, 1.35f, 0);
+            bloom(m, X, Y, head - 0.15f, 0, 0.1f, 1, 0.30f, 0.6f, 2, false);
+            for (int i = 0; i < 4; i++) { float a = i * 1.571f + 0.5f; FlowParts.thorn(m, X + cos(a) * 0.12f, Y + sin(a) * 0.12f, head - 0.25f, cos(a) * 0.36f, sin(a) * 0.36f, 0.42f, 0.06f, CANE, SPINE); }
+        }
+        float left = 1 - clamp((t - shot - 3.4f) / 2.6f);
+        if (left > 0) { m.halo(X, Y, head, 0.3f, 1.1f * left, alpha(ICE, 0.55f * left)); m.sprite(SPARK, true, X, Y, head + 0.5f, (go < 1 ? 0.7f : 1.9f) * left, 0.3f, alpha(WHITE, 0.9f * left)); }
+        for (int o = 0; o < 2 && thread > 0; o++) {                                                                    // the straight light of the shot
+            for (int q = 0; q <= 12; q++) { float f = q / 12f; m.point(X, Y, mix(mix(1, 9, 1 - thread), Math.min(head, end), f), (o == 0 ? 0.30f : 0.06f) * (0.3f + 0.7f * f), alpha(o == 0 ? AZURE : WHITE, thread * smooth(f * 5) * (o == 0 ? 0.5f : 0.9f))); }
+            m.ribbon(o == 0 ? SOFT : RIBBON, true, o == 0 ? 0 : 3, o == 0 ? 0.5f : -t * 0.12f);
+        }
+        for (int k = 0; k < 3; k++) {
+            int n = m.some(k == 2 ? 17 : 22, 14); float reach = 1 + (front - 1) * (1 - 0.09f * k), from = Math.max(0.76f, (t - 24.1f) / 0.42f);                  // it crumbles from the bow onwards
+            if (from >= reach - 0.3f) continue;
+            for (int q = 0; q < n; q++) {
+                float z = from + (reach - from) * q / (n - 1f), dead = clamp((t - 18.5f - 0.42f * z) / 7); line(k, z);
+                at(q, P[0], P[1] - 1.2f * sag * (0.3f + 0.7f * dead), z, (k == 0 ? 0.135f : k == 1 ? 0.105f : 0.07f) * smooth((reach - z) / 1.8f + 0.05f) * (0.12f + 0.88f * smooth((z - 0.8f) / 2.6f)) * (1 - 0.98f * smooth(dead)) + 0.0015f);
+            }
+            cane(m, n, 4, (k == 2 ? 0.34f : 0.42f) * (1 - 0.7f * sag), k * 5 + 1, 2, dryA, 0.55f * thread, t);
+        }
+        for (int i = 0; i < 5; i++) {                                                                                  // side shoots with a rose at their end, first left, then right, forward like the shot
+            float z = 2.9f + 2.6f * i, u = (front - z) / 2.2f, e = ease(u), dead = clamp((t - 17.5f - 0.42f * z) / 7), side = i % 2 == 0 ? 1 : -1, high = i % 3 == 0 ? 0.75f : i % 3 == 1 ? 0.45f : -0.35f;
+            if (u <= 0 || dead >= 0.86f) continue;
+            line(i % 2, z); float x0 = P[0], y0 = P[1] - 1.2f * sag * (0.3f + 0.7f * dead), lx = side * 0.62f, tx = 0, ty = 0, tz = 0; int n = 5;
+            for (int q = 0; q < n; q++) { float f = q / (n - 1f) * e; tx = x0 + lx * (f + 0.25f * f * (1 - f)); ty = y0 + high * f * (1.7f - 0.7f * f) - 0.5f * dead * f; tz = z + 1.05f * f; at(q, tx, ty, tz, 0.055f * (1 - 0.6f * f) * (1 - 0.95f * dead) + 0.0015f); }
+            cane(m, n, 3, 0.17f * (1 - dead), i, 2, dryA, 0, t);
+            for (int j = 0; j < 2; j++) { float b = clamp((e - 0.35f - 0.3f * j) * 4) * (1 - dead), f = 0.35f + 0.3f * j; if (b > 0) put(m, ThornbowModels.LEAF, x0 + lx * (f + 0.25f * f * (1 - f)), y0 + high * f * (1.7f - 0.7f * f), z + 1.05f * f, side * (j == 0 ? -0.2f : 0.8f), j == 0 ? 0.9f : -0.5f, 0.6f, i + j, 0.42f * b, -9, 99, 0.6f * dryA, DRY, dead); }
+            float o = clamp((u - 0.8f) / 1.6f), shed = clamp((t - 17 - 0.42f * z) / 4);
+            if (o > 0 && shed < 1) { bloom(m, tx, ty, tz, side * 0.75f, high > 0 ? 0.75f : 0.15f, 0.25f, 0.36f * smooth(o * 2) * (1 - shed), smooth(o), 2, true); if (o < 1) m.light(tx, ty, tz, 0.5f * sin(3.1416f * o), ICE, 0.5f * sin(3.1416f * o)); }
+            for (int j = 0; j < 3; j++) { float f = clamp((t - 17 - 0.42f * z - 0.7f * j) / 8); if (f > 0 && f < 1) petal(m, tx + side * 0.25f * f * (j + 1) + 0.12f * sin(t * 0.3f + j), Math.max(0.03f, ty - 1.9f * f * f), tz + 0.3f * (j - 1) * f, 0.10f * (1 - smooth((f - 0.8f) * 5)), t * 0.3f + i + j); }
+        }
+        for (int i = 0; i < 24; i++) {                                                                                 // leaves on the canes themselves
+            float z = 2.0f + 13.6f * (i + 0.5f) / 24, u = (front - z) / 1.5f - 0.35f, dead = clamp((t - 17.5f - 0.42f * z) / 7), pop = u <= 0 ? 0 : u < 1 ? smooth(u) * 1.2f : 1 + 0.2f * (1 - clamp(u - 1)), a = i * 2.4f;
             if (pop <= 0 || dead >= 1) continue;
-            float out = a + (rnd(i, 1) - 0.5f) * 1.5f, x = X + cos(a) * r, y = Y + sin(a) * r - 1.25f * sag * (0.3f + 0.7f * dead);
-            put(m, leaf ? ThornbowModels.LEAF : ThornbowModels.THORN, x, y, z, cos(out), sin(out), leaf ? 0.5f : -0.45f, i * 1.3f, (leaf ? 0.62f : 0.58f) * pop * (1 - 0.6f * dead), -9, 99, 0.6f * smooth((t - 17) / 9), DRY, dead);
+            line(i % 3, z); put(m, ThornbowModels.LEAF, P[0] + 0.06f * cos(a), P[1] + 0.06f * sin(a) - 1.2f * sag * (0.3f + 0.7f * dead), z, cos(a), 0.35f + sin(a), 0.6f, a, 0.48f * pop * (1 - 0.6f * dead), -9, 99, 0.6f * dryA, DRY, dead);
         }
-        for (int i = 0; i < 12; i++) { float z = 1.6f + 1.25f * i, e = (t - 20.5f - 0.42f * z) / 8; dust(m, X, Y - 0.5f - 0.6f * clamp(e), z, 0.6f, e, i, i % 2 == 0 ? DRY : SOIL); }
+        for (int i = 0; i < 10; i++) { float z = 1.8f + 1.5f * i, e = (t - 20.5f - 0.42f * z) / 8; dust(m, X, Y - 0.5f - 0.6f * clamp(e), z, 0.6f, e, i, i % 2 == 0 ? DRY : SOIL); }
     }
-    private static float coil(float z) { return 0.46f * smooth((z - 0.8f) / 2.2f) + 0.03f * sin(z * 1.9f); }
-    private static float twist(float z, int s) { return z * 1.36f + s * 3.1416f + 0.12f * sin(z * 0.9f + s); }
+    /** Where cane {@code k} of the bramble runs at {@code z}, into {@link #P}: each wanders by itself along the line of the shot, none goes round another. */
+    private static void line(int k, float z) {
+        float o = smooth((z - 0.9f) / 3.2f);
+        P[0] = X + 1.45f * o * (k == 0 ? 0.13f * sin(0.62f * z + 0.4f) - 0.03f : k == 1 ? 0.20f + 0.10f * sin(0.95f * z + 2.2f) : -0.22f + 0.13f * sin(0.80f * z + 4.0f));
+        P[1] = Y + 1.7f * o * (k == 0 ? 0.10f * sin(0.83f * z + 1.0f) - 0.02f : k == 1 ? -0.13f + 0.15f * sin(0.70f * z + 5.0f) : 0.17f + 0.14f * sin(0.56f * z + 0.6f)) + 0.03f * o * sin(2.3f * z + k);
+    }
 
     // ------------------------------------------------------------------ Three Wild Roses
     /** Where the roses open when nobody is there: the film's three dummies. */
     private static final float[] WHERE = {-2.6f, 0, 6.2f, 0.4f, 0, 7.6f, 3f, 0, 5.6f};
 
-    /** Three arrows off one string. Each draws a vine of light to its own foe; there a green shoot winds up round the foe and bears one great white rose, which opens petal by petal, folds again and is gone. */
+    /** Three arrows off one string. Each draws a cane to its own foe; there canes arch up beside the foe and bear one great white rose, which opens petal by petal, folds again and is gone. */
     private static void roses(MagicMesh m, float t) {
         final float shot = 8, land = 12;
         if (t >= 40) return;
-        drawn(m, t, 2.5f, shot, X, Y, TIP, 0, 1);
-        if (t > 2 && t < shot + 5) m.sigil(SIGN, X, Y, 1.35f, 0, 0, 1, 0.95f * (1 + 0.5f * smooth((t - shot) / 4)), t * 0.07f, 0.12f, clamp((t - 2) / 5.5f), clamp((t - shot) / 4.6f), alpha(blend(ICE, WHITE, 0.3f), 0.9f), alpha(LEAFY, 0.95f));
+        bow(t, 4, 7);
+        float swell = smooth((t - 1.8f) / 5.4f);
+        for (int k = 0; k < 3 && t < shot + 1.2f; k++) {                                                                // three buds swell on the bow, over, on and under the grip, and break open
+            float up = 1 - k, e = clamp(swell * 1.35f - 0.12f * k), gone = clamp((t - shot) / 1.2f), bz = k == 1 ? tipZ - 0.02f : bowZ + 0.62f, by = Y + 0.44f * up, l = bz - bowZ; int n = 6;
+            if (e <= 0) continue;
+            if (k != 1) { for (int q = 0; q < n; q++) { float f = q / (n - 1f) * e; at(q, bowX + 0.03f * sin(f * 5 + k), by + up * 0.15f * sin(3.1416f * f * 0.75f), bowZ + 0.12f + (l - 0.12f) * f, 0.034f * (1 - 0.45f * f) * (1 - 0.95f * gone)); } cane(m, n, 4, 0.10f * (1 - gone), k, 2, 0, 0.6f, t); by = FlowParts.Y[n - 1]; bz = FlowParts.Z[n - 1]; }
+            if (gone < 0.5f) { float s = 0.24f * e * (1 + 0.06f * sin(t * 2.6f + k)); m.halo(bowX, by, bz, 0.2f, 0.55f * e, alpha(ICE, 0.45f * e)); bloom(m, bowX, by, bz, 0, 0.12f * up, 1, s, 0.62f * smooth((t - 3.5f - 0.4f * k) / 3.5f), 3, true); m.light(bowX, by, bz + 0.12f, 0.24f * e, GOLD, 0.5f * smooth((t - 5) / 2)); }
+        }
         boolean own = m.places <= 0;
         for (int k = 0; k < 3; k++) {
             float side = k - 1;
-            if (t >= 3 && t < shot && k != 1) {                                                                         // the two that lie beside the one the bow shows
-                float pull = smooth((t - 4) / 3), nx = mix(0.262f, X, pull), nz = mix(0.312f, -0.03f, pull), g = 0.17f * side * smooth((t - 3) / 1.5f), c = cos(g), s = sin(g);
-                arrow(m, nx + s * 0.95f, Y, nz + c * 0.95f, s, 0, c, 0, 0.95f, 1 - smooth((t - 3) / 1.5f));
-            }
             int j = own ? k : k % m.places, twin = 0;
             float fx = own ? WHERE[j * 3] : m.place[j * 3], fy = own ? 0 : m.place[j * 3 + 1], fz = own ? WHERE[j * 3 + 2] : m.place[j * 3 + 2];
             for (int i = 0; i < k && !own; i++) if (len(m.place[i % m.places * 3] - fx, 0, m.place[i % m.places * 3 + 2] - fz) < 0.3f) twin++;      // several arrows for one foe: their roses stand side by side
@@ -362,69 +445,78 @@ final class ThornbowMoves {
             float u = t - land + 0.1f;
             if (u <= 0) continue;
             float open = smooth(u / 11) * (1 - 0.92f * smooth((u - 17) / 7)), gone = clamp((u - 22.5f) / 5), beat = 1 - clamp(u / 7), size = 1.02f * ease(u / 4) * (1 - 0.25f * gone);
-            for (int q = 0, n = 12; q <= n; q++) {                                                                       // the shoot: from the ground, once round the foe, to the back of the rose
-                float f = q / (float) n * ease(u / 4.5f), a = (float) Math.atan2(wz, wx) + 6.6f * (1 - f) + side * 0.4f, r = mix(0.95f, 0.50f, f);
-                knot(mix(fx + cos(a) * r, x, smooth(f * 2.2f - 1.2f)), fy - 0.12f + (y - fy + 0.07f) * f, mix(fz + sin(a) * r, z, smooth(f * 2.2f - 1.2f)), Math.max(0.0015f, (0.075f - 0.03f * f) * (1 - 0.98f * smooth(gone * 1.3f - 0.4f * f)) * smooth((1 - q / (float) n) * 4 + 0.35f) * smooth(q * 0.4f + 0.15f)));
+            for (int c = 0; c < 3; c++) {                                                                                // three canes break out of the ground beside the foe, arch over and bear it
+                float e = ease((u - 0.3f * c) / 4.5f), sd = c == 0 ? 0.95f : c == 1 ? -0.95f : 0.35f, bk = c == 2 ? -0.35f : 0.25f, sx = fx + wz * sd + wx * bk, sz = fz - wx * sd + wz * bk, hi = (y - fy) * (c == 2 ? 1.25f : 1.05f); int n = 7;
+                if (e < 0.05f) continue;
+                for (int q = 0; q < n; q++) {
+                    float f = q / (n - 1f) * e, a = (1 - f) * (1 - f), b = 2 * f * (1 - f), d = f * f;
+                    at(q, a * sx + b * (sx + wx * 0.55f + wz * sd * 0.25f) + d * (x - wx * 0.08f), fy - 0.12f + b * hi * 1.15f + d * (y - fy + 0.10f) - 1.9f * gone * gone, a * sz + b * (sz + wz * 0.55f - wx * sd * 0.25f) + d * (z - wz * 0.08f), (0.075f - 0.035f * f) * (1 - 0.35f * gone) * (q == n - 1 && e < 1 ? 0.25f : 1) + 0.0015f);
+                }
+                cane(m, n, 4, 0.20f * (1 - gone), c + k, 2, gone, 0.6f * (1 - clamp(u / 7)), t);
+                for (int i = 0; i < 2; i++) { int q = 2 + 2 * i; float p = clamp((e - 0.4f - 0.3f * i) * 5) * (1 - gone); if (p > 0) put(m, ThornbowModels.LEAF, FlowParts.X[q], FlowParts.Y[q], FlowParts.Z[q], wz * sd, 0.6f - i, -wx * sd, i + c, 0.40f * p, -9, 99, 0, 0, gone); }
             }
-            grow(m, SHOOT, 4, 0, 0, 0, 1);
-            for (int i = 0; i < 4; i++) { float f = 0.14f + 0.15f * i, e = clamp((ease(u / 4.5f) - f) * 6) * (1 - gone), a = (float) Math.atan2(wz, wx) + 6.6f * (1 - f) + side * 0.4f, r = mix(0.95f, 0.50f, f); if (e > 0) put(m, ThornbowModels.LEAF, fx + cos(a) * r, fy + (y - fy) * f, fz + sin(a) * r, cos(a + 0.6f), 0.7f, sin(a + 0.6f), i, 0.36f * e, -9, 99, 0, 0, gone); }
             float nx = wx, ny = 0.42f, nz = wz;
             for (int i = 0; i < 5; i++) {                                                                                // five long sepals behind it
                 across(nx, ny, nz); float g = 0.2f * side + TAU * (i + 0.5f) / 5, c = cos(g), s = sin(g), h = mix(0.95f, 0.12f, open), rx = A[0] * c + B[0] * s, ry = A[1] * c + B[1] * s, rz = A[2] * c + B[2] * s;
                 float ux = rx + N[0] * h, uy = ry + N[1] * h, uz = rz + N[2] * h, ul = len(ux, uy, uz);
                 Props.thing(m, KIT, ThornbowModels.LEAF, x - N[0] * 0.05f, y - N[1] * 0.05f, z - N[2] * 0.05f, ux / ul, uy / ul, uz / ul, -A[0] * s + B[0] * c, -A[1] * s + B[1] * c, -A[2] * s + B[2] * c, size * 0.52f, -9, 99, 1, 0, 0, gone);
             }
-            m.halo(x, y, z, 0.5f, 1.9f * ease(u / 5), alpha(blend(LEAFY, GOLD, 0.35f), 0.42f * (1 - gone) * smooth(u / 3)));
+            m.halo(x, y, z, 0.5f, Math.min(1.9f, y - fy) * ease(u / 5), alpha(blend(LEAFY, GOLD, 0.35f), 0.42f * (1 - gone) * smooth(u / 3)));
             rose(m, x, y, z, nx, ny, nz, size, open, 0.2f * side + 0.02f * u, 0, true, gone);
             m.light(x + nx * 0.25f, y + 0.1f, z + nz * 0.25f, 0.62f * open, GOLD, 0.55f * open * (1 - gone));
-            if (beat > 0) { m.sprite(SPARK, true, x, y, z, 2.0f * beat * beat, 0.4f, alpha(WHITE, beat)); swell(m, x, fy + 0.08f, z, 1.7f, u / 9, LEAFY, ICE); }
+            if (beat > 0) { m.sprite(SPARK, true, x, y, z, 1.0f * beat * beat, 0.4f, alpha(WHITE, 0.8f * beat)); }
+            for (int i = 0; i < 4; i++) { float f = clamp((u - 14 - i) / 9), a = i * 1.7f + k; if (f > 0 && f < 1) petal(m, x + cos(a) * 0.6f * f + wx * 0.3f, Math.max(fy + 0.03f, y - 1.6f * f * f), z + sin(a) * 0.6f * f + wz * 0.3f, 0.12f * (1 - smooth((f - 0.8f) * 5)), t * 0.3f + i); }
             if (gone > 0) for (int i = 0; i < 6; i++) { float g = i * 1.047f, r = 0.75f * (1 - 0.3f * gone); m.sprite(SPARK, true, x + cos(g) * r * wz, y + sin(g) * r + 0.7f * gone, z - cos(g) * r * wx, 0.26f * sin(3.1416f * gone), g, alpha(i % 2 == 0 ? WHITE : GOLD, 1 - gone)); }
         }
     }
-    /** One arrow on its bent way and the vine of light behind it, with small tendrils that curl off. */
+    /** One arrow on its bent way with its rose behind the point, and the cane that grows after it and lets go again from the bow onwards. */
     private static void flight(MagicMesh m, float u, float last, float side, float x, float y, float z, int k) {
-        float f = clamp(u / last), gone = smooth((u - last) / 10);
+        float f = clamp(u / last), gone = smooth((u - last) / 5.5f);
         if (u <= 0 || gone >= 1) return;
-        float mx = mix(X, x, 0.5f) + side * 1.9f + (side == 0 ? 0.5f : 0), my = Math.max(Y, y) + (side == 0 ? 1.5f : 0.75f), mz = mix(1, z, 0.45f);
-        for (int o = 0; o < 3; o++) {
-            for (int q = 0; q <= 14; q++) {
-                float g = mix(0.7f * gone, 1, q / 14f) * f, a = o * 3.1416f + g * 15 - u * 0.15f, w = o == 2 ? 0 : 0.17f * sin(3.1416f * Math.min(1, g / f * 0.96f)) * (0.6f + gone);
-                bend(g, x, y, z, mx, my, mz); m.point(P[0] + cos(a) * w, P[1] + sin(a) * w, P[2], (o == 2 ? 0.055f : 0.085f) * (0.25f + 0.75f * q / 14f), alpha(o == 0 ? LEAFY : o == 1 ? GREEN : ICE, (1 - gone) * smooth(q / 4f)));
-            }
-            m.ribbon(RIBBON, true, 3, -u * 0.1f);
+        float mx = mix(X, x, 0.5f) + side * 1.9f + (side == 0 ? 0.5f : 0), my = Math.max(Y, y) + (side == 0 ? 1.5f : 0.75f), mz = mix(1, z, 0.45f); int n = 11;
+        for (int o = 0; o < 2; o++) {                                                                                   // the light in it
+            for (int q = 0; q <= 9; q++) { bend(mix(0.8f * gone, 1, q / 9f) * f, x, y, z, mx, my, mz, side); m.point(P[0], P[1], P[2], (o == 0 ? 0.26f : 0.05f) * (0.25f + 0.75f * q / 9f), alpha(o == 0 ? AZURE : ICE, (1 - gone) * smooth(q / 3f) * (o == 0 ? 0.45f : 0.9f))); }
+            m.ribbon(o == 0 ? SOFT : RIBBON, true, o == 0 ? 0 : 3, o == 0 ? 0.5f : -u * 0.1f);
         }
-        for (int i = 0; i < 3; i++) {                                                                                  // it leaves the vine, bows over and rolls itself in, as a real one does
-            float at = 0.22f + 0.25f * i, e = clamp((f - at) * 4) * (1 - gone), s = i % 2 == 0 ? 1 : -1;
-            if (e <= 0) continue;
-            bend(at, x, y, z, mx, my, mz);
-            for (int q = 0; q <= 10; q++) { float g = q / 10f * e, a = -2.2f + 5.8f * g, r = 0.32f * (1 - 0.80f * g); m.point(P[0] + s * (0.188f + r * cos(a)), P[1] + 0.259f + r * sin(a), P[2] + 0.12f * g, 0.05f * (1 - 0.75f * q / 10f), alpha(LEAFY, 0.9f * (1 - gone))); }
-            m.ribbon(RIBBON, true, 0.8f, 0);
-        }
-        if (f < 1) { bend(f, x, y, z, mx, my, mz); float px = P[0], py = P[1], pz = P[2]; bend(f - 0.04f, x, y, z, mx, my, mz); float dx = px - P[0], dy = py - P[1], dz = pz - P[2], l = Math.max(1e-4f, len(dx, dy, dz)); arrow(m, px, py, pz, dx / l, dy / l, dz / l, k, 1.1f, 0); m.light(px, py, pz, 0.7f, ICE, 0.9f); }
+        for (int q = 0; q < n; q++) { float p = q / (n - 1f), g = mix(0.9f * gone, 1, p) * f; bend(g, x, y, z, mx, my, mz, side); at(q, P[0] + 0.05f * sin(g * 17 + k), P[1] + 0.06f * sin(g * 13 + 2 * k) - 0.5f * gone * gone, P[2], 0.062f * (0.25f + 0.75f * smooth(p * 3)) * (1 - 0.9f * gone) * smooth((1 - p) * 5 + 0.2f) + 0.0015f); }
+        cane(m, n, 4, 0.22f * (1 - gone), k * 3, 2, gone, 0.5f * (1 - gone), u);
+        for (int i = 0; i < 5; i++) { int q = 1 + 2 * i; float e = clamp((f - 0.2f - 0.12f * i) * 5) * (1 - gone); if (e > 0) put(m, ThornbowModels.LEAF, FlowParts.X[q], FlowParts.Y[q], FlowParts.Z[q], i % 2 == 0 ? 0.9f : -0.9f, 0.5f, 0.3f, i, 0.34f * e, -9, 99, 0, 0, gone); }
+        if (f < 1) { bend(f, x, y, z, mx, my, mz, side); float px = P[0], py = P[1], pz = P[2]; bend(f - 0.04f, x, y, z, mx, my, mz, side); float dx = px - P[0], dy = py - P[1], dz = pz - P[2], l = Math.max(1e-4f, len(dx, dy, dz)); arrow(m, px, py, pz, dx / l, dy / l, dz / l, k, 1.1f, 0); bloom(m, px - dx / l * 0.45f, py - dy / l * 0.45f, pz - dz / l * 0.45f, dx, dy, dz, 0.26f, 0.7f, 2, false); m.light(px, py, pz, 0.6f, ICE, 0.8f); }
     }
-    private static void bend(float f, float x, float y, float z, float mx, float my, float mz) { float a = (1 - f) * (1 - f), b = 2 * f * (1 - f), c = f * f; P[0] = X * a + mx * b + x * c; P[1] = Y * a + my * b + y * c; P[2] = 1.0f * a + mz * b + z * c; }
+    /** The way of one of the three, from its bud on the bow. */
+    private static void bend(float f, float x, float y, float z, float mx, float my, float mz, float side) { float a = (1 - f) * (1 - f), b = 2 * f * (1 - f), c = f * f; P[0] = X * a + mx * b + x * c; P[1] = (Y - 0.44f * side) * a + my * b + y * c; P[2] = 1.25f * a + mz * b + z * c; }
 
     // ------------------------------------------------------------------ Snare Root
-    /** A hedge sign writes itself on the soil, the arrow goes into its middle, the soil cracks, and three roots come up, run round the place like the loop of a snare and are drawn tight. */
+    /** While they aim at the ground three ridges of soil come creeping up to the place, the soil bulges, trembles and splits; the arrow goes in, and out of the ridges three thorny roots come up, run round the place like the loop of a snare and are drawn tight. */
     private static void snare(MagicMesh m, float t) {
         final float shot = 10, land = 12.6f, dy = -0.174f, dz = 0.985f;
         if (t >= 50) return;
-        drawn(m, t, 3, shot, 0.45f, 1.28f, 1.0f, dy, dz);
+        bow(t, 4, 8);
+        drawn(m, t, 3, shot, bowX, mix(1.16f, 1.21f, smooth((t - 4) / 4)), tipZ, ICE, 0.30f);
         float on = smooth(t / 8) * (1 - smooth((t - 38) / 9)), u = t - land, end = clamp((t - 38) / 10), hit = u < 0 ? 0 : 1 - clamp(u / 8);
         m.hold(VZ0);
         m.sign(SOFT, false, 0, 0.03f, VZ0, 0, 1, 0, 4.6f, 0, alpha(NIGHT, 0.55f * on));
-        sign(m, 0, 0.07f, VZ0, 3.3f - 0.75f * smooth((t - 19) / 8), t * 0.012f + 1.1f * smooth((t - 19) / 8), clamp(t / 11), clamp((t - 38) / 9), LEAFY, blend(LEAFY, GOLD, 0.4f));
+        float sinks = smooth((t - 37) / 10), bulge = smooth((t - 1) / 11), split = clamp((t - 4.5f) / 8);
+        for (int k = 0; k < 3; k++) ridge(m, TAU * k / 3 + 0.4f, smooth((t - 0.7f * k) / 9), sinks, t, k);
+        mound(m, 0, VZ0, 1.55f * (0.6f + 0.4f * bulge), (0.58f * bulge + 0.035f * sin(t * 2.9f) * bulge * (1 - clamp(u))) * (1 - 0.6f * clamp(u / 3)) * (1 - sinks), 9);
+        if (split > 0 && u <= 0) {                                                                                      // it splits: dark cracks run out from the middle, with light deep in them
+            for (int k = 0; k < 7; k++) split(m, 0, VZ0, 1.55f * (0.6f + 0.4f * bulge), 0.58f * bulge + 0.035f * sin(t * 2.9f) * bulge, 9, k, ease(clamp(split * 1.3f - 0.05f * k)), split);
+            m.light(0, 0.45f, VZ0, 1.0f * split, LEAFY, 0.45f * split);
+        }
+        for (int i = 0; i < 9 && t < 24; i++) {                                                                         // clods that jump on it
+            float a = i * 2.4f, e = frac(t / 5.5f + rnd(i, 3)), r = 0.5f + 1.1f * rnd(i, 4), big = (u > 0 ? 1.4f : 1) * bulge * (1 - smooth((t - 17) / 6)); if (big < 0.06f) continue;
+            FlowParts.stone(m, cos(a) * r, 0.24f * bulge + big * (0.55f + 0.5f * rnd(i, 5)) * 4 * e * (1 - e) * (u > 0 ? 1.4f : 0.6f), VZ0 + sin(a) * r, 0.075f * big * (0.7f + 0.6f * rnd(i, 6)), a + e * 3, e * 4 + i, 0xFF3A271A, 0xFF9C7450);
+        }
         if (u > 0) {
             m.sign(CRACK, false, 0, 0.05f, VZ0, 0, 1, 0, 3.4f * ease(u / 5), 0.6f, alpha(0xFF1E120A, (1 - end) * 1f)); m.sign(CRACK, true, 0, 0.06f, VZ0, 0, 1, 0, 3.4f * ease(u / 5), 0.6f, alpha(LEAFY, 0.62f * (0.35f + 0.65f * hit) * (1 - end)));
-            swell(m, 0, 0.1f, VZ0, 3.9f, u / 10, LEAFY, ICE);
             m.light(0, 0.4f, VZ0, 1.6f * hit, ICE, 0.9f * hit);
             for (int i = 0; i < 8; i++) { float a = i * 0.785f + 0.3f, r = 0.8f + 1.5f * rnd(i, 2); dust(m, cos(a) * r, 0.15f, VZ0 + sin(a) * r, 0.75f, (u - 0.8f * r) / 12, i, SOIL); }
         }
         m.hold(-1);
         float f = clamp((t - shot) / (land - shot));
         if (f > 0 && end < 1) {
-            float px = 0.45f * (1 - f), py = mix(1.28f, 0, f), pz = mix(1.2f, VZ0, f), l = len(0.45f, 1.28f, VZ0 - 1.2f), k = 1.2f, sink = 0.25f * f;       // it goes in at a steeper angle than it flies, or it would lie on the ground
-            float ax = -0.45f / l, ay = mix(-1.28f / l, -0.72f, f * f), az = (float) Math.sqrt(1 - ax * ax - ay * ay), shake = u > 0 ? 0.12f * sin(u * 3) * (1 - smooth(u / 8)) : 0;
+            float px = 0.43f * (1 - f), py = mix(1.21f, 0, f), pz = mix(1.29f, VZ0, f), l = len(0.43f, 1.21f, VZ0 - 1.29f), k = 1.2f, sink = 0.25f * f;       // it goes in at a steeper angle than it flies, or it would lie on the ground
+            float ax = -0.43f / l, ay = mix(-1.21f / l, -0.72f, f * f), az = (float) Math.sqrt(1 - ax * ax - ay * ay), shake = u > 0 ? 0.12f * sin(u * 3) * (1 - smooth(u / 8)) : 0;
             float al = len(ax + shake, ay, az); arrow(m, px + ax * sink, py + ay * sink, pz + az * sink, (ax + shake) / al, ay / al, az / al, 0.4f, k, smooth(end * 1.5f));
             float left = 1 - smooth((t - land) / 5);
             if (left > 0) for (int o = 0; o < 2; o++) { for (int q = 0; q <= 5; q++) { float g = mix(Math.max(0, f - 0.7f * left), f, q / 5f); m.point(0.45f * (1 - g), mix(1.28f, 0, g), mix(1.2f, VZ0, g), (o == 0 ? 0.24f : 0.06f) * q / 5f + 0.004f, alpha(o == 0 ? AZURE : WHITE, left * q / 5f * (o == 0 ? 0.6f : 1))); } m.ribbon(o == 0 ? SOFT : RIBBON, true, o == 0 ? 0 : 1, o == 0 ? 0.5f : 0); }
@@ -441,11 +533,14 @@ final class ThornbowMoves {
                 knot(cos(a) * r, y * (1 - sink) - 0.45f * sink, VZ0 + sin(a) * r, (0.19f - 0.02f * k) * (1 - 0.72f * s) * smooth((pen - s) * 5 + 0.06f) + 0.004f);
             }
             grow(m, ROOT, 5, k * 0.3f, 0.5f * end, DRY, 1 - end * 0.9f);
-            for (int i = 0; i < 5; i++) {                                                                                // side roots and a few leaves on it
-                float s = 0.24f + 0.15f * i, e = clamp((pen - s) * 6);
+            for (int i = 0; i < 9; i++) {                                                                                // the grimoire's thorns all along it, two leaves and a small white rose
+                float s = 0.12f + 0.095f * i, e = clamp((pen - s) * 6) * (1 - end);
                 if (e <= 0) continue;
-                float in = smooth(s * 4.2f), a = a0 + way * (round(s) + 0.9f * pull), r = mix(3.1f, r1 * (1 + 0.07f * k), in), y = high + 0.13f * sin(s * 17 + k * 2) * in + 0.75f * sin(3.1416f * clamp(s * 3.6f)) * (1 - 0.5f * pull);
-                put(m, i % 2 == 0 ? ThornbowModels.LEAF : ThornbowModels.THORN, cos(a) * (r + 0.05f), y * (1 - sink) - 0.45f * sink + 0.06f, VZ0 + sin(a) * (r + 0.05f), cos(a), i % 2 == 0 ? 0.9f : 0.5f, sin(a), i + k, (i % 2 == 0 ? 0.42f : 0.36f) * e, -9, 99, 0.6f * end, DRY, end);
+                float in = smooth(s * 4.2f), a = a0 + way * (round(s) + 0.9f * pull), r = mix(3.1f, r1 * (1 + 0.07f * k) - 0.10f * smooth((s - 0.8f) * 5), in) + 0.06f * sin(s * 23 + k), y = -0.25f + (high + 0.25f) * in + 0.75f * sin(3.1416f * clamp(s * 3.6f)) * (1 - 0.5f * pull) + 0.13f * sin(s * 17 + k * 2) * in + 0.24f * smooth((s - 0.86f) * 7), g = i * 2.1f + k, ox = cos(a) * cos(g), oy = Math.abs(sin(g)) * 0.9f + 0.15f, oz = sin(a) * cos(g), w = (0.19f - 0.02f * k) * (1 - 0.72f * s);
+                y = y * (1 - sink) - 0.45f * sink;
+                if (i == 3 || i == 6) put(m, ThornbowModels.LEAF, cos(a) * r, y + w, VZ0 + sin(a) * r, cos(a), 0.8f, sin(a), i + k, 0.42f * e, -9, 99, 0.6f * end, DRY, end);
+                else FlowParts.thorn(m, cos(a) * r + ox * w * 0.7f, y + oy * w * 0.7f, VZ0 + sin(a) * r + oz * w * 0.7f, ox * 0.30f * e, oy * 0.30f * e, oz * 0.30f * e, 0.07f * e, CANE, SPINE);
+                if (i == 5) { float o = smooth((t - 22 - 1.5f * k) / 6); bloom(m, cos(a) * r, y + w * 0.8f, VZ0 + sin(a) * r, cos(a) * 0.8f, 0.7f, sin(a) * 0.8f, 0.34f * smooth(o * 2) * (1 - end), o, 2, true); }
             }
             float g0 = a0 + way * 0.9f * pull, wx = cos(g0) * 3.1f, wz = sin(g0) * 3.1f; mound(m, wx, VZ0 + wz, 0.58f, 0.24f * ease(pen * 4) * (1 - end), k); dust(m, wx, 0.1f, VZ0 + wz, 0.9f, (u - 1.1f * k) / 11, k + 30, SOIL); dust(m, cos(a0 + 2) * 1.2f, 0.2f, VZ0 + sin(a0 + 2) * 1.2f, 1.0f, (t - 39 - k) / 9, k + 40, SOIL);
         }
@@ -465,6 +560,37 @@ final class ThornbowMoves {
             m.node(x + cos(a) * d, i == 0 ? h : i == 1 ? h * (0.72f + 0.35f * rnd(q % 9, k)) : 0.01f, z + sin(a) * d, (112 + cos(a) * d / r * 11) / 256, (176 + sin(a) * d / r * 11) / 256, shade(0xFFFFFFFF, 1.12f - 0.14f * i + 0.16f * cos(a - 1), 1));
         }
         m.net(KIT, false, 3);
+    }
+
+    /** One crooked cleft down the side of a {@link #mound}: dark, with light deep in it. */
+    private static void split(MagicMesh m, float x, float z, float r, float h, int k, int i, float pen, float glow) {
+        if (pen < 0.03f) return;
+        for (int o = 0; o < 2; o++) {
+            for (int q = 0; q <= 7; q++) {
+                float f = q / 7f * pen * (0.80f + 0.15f * (i % 2)), a = i * 0.898f + (q == 0 ? 0 : (q % 2 == 0 ? 0.13f : -0.13f) / (0.35f + f)), g = frac(a / TAU + 1) * 9; int b = (int) g; g -= b;
+                float mid = mix(0.72f + 0.35f * rnd(b % 9, k), 0.72f + 0.35f * rnd((b + 1) % 9, k), g), wide = mix(0.85f + 0.3f * rnd(b % 9, k + 5), 0.85f + 0.3f * rnd((b + 1) % 9, k + 5), g) * 0.96f, d = r * f * wide;
+                m.point(x + cos(a) * d, (f < 0.55f ? mix(h, h * mid, f / 0.55f) : mix(h * mid, 0.01f, (f - 0.55f) / 0.45f)) + 0.035f + 0.01f * o, z + sin(a) * d, (o == 0 ? 0.085f : 0.035f) * (1 - 0.92f * q / 7f) * Math.min(1, pen * 2), o == 0 ? 0xFF140A05 : alpha(LEAFY, 0.9f * glow * (1 - 0.6f * q / 7f)));
+            }
+            m.blade(o == 0 ? MOON : RIBBON, o == 1, 0, 0.5f, 0, 1, 0);
+        }
+    }
+
+    /** Something creeps along under the soil from the outside to the place where a root will break out: a rough bank that grows forward to {@code pen} 0..1. */
+    private static void ridge(MagicMesh m, float a0, float pen, float sinks, float t, int k) {
+        if (pen < 0.03f || sinks >= 1) return;
+        int n = 9;
+        for (int q = 0; q <= n; q++) {
+            float f = q / (float) n * pen, r = mix(6.2f, 2.9f, f), a = a0 + 0.75f * (1 - f) * (1 - f) * (k == 1 ? -1 : 1) + 0.06f * sin(f * 14 + k), c = cos(a), d = sin(a), h = (0.10f + 0.16f * f + 0.13f * rnd(q, k)) * smooth(f * 5) * (0.35f + 0.65f * smooth((pen - f) * 8 + 0.4f)) * (1 - sinks), w = (0.26f + 0.30f * f + 0.16f * rnd(q, k + 3)) * (q == n ? 0.3f : 1); if (q == n) h *= 0.1f;
+            for (int i = -2; i <= 2; i++) m.node(c * r - d * w * i * 0.5f, 0.01f + h * (i == 0 ? 1 + 0.12f * sin(t * 2.5f + q) : i % 2 == 0 ? 0 : 0.62f + 0.3f * rnd(q + i, k + 7)), VZ0 + d * r + c * w * i * 0.5f, (112 + 2f * i) / 256, (166 + 2.2f * q) / 256, shade(0xFFFFFFFF, (i == 0 ? 1.25f : i < 0 ? 0.90f : 1.10f) - 0.10f * Math.abs(i), 1));
+        }
+        m.net(KIT, false, 5);
+        for (int i = 0, all = m.some(5, 2); i < all; i++) {                                                                                // stones and clods it has turned up
+            float f = 0.22f + 0.17f * i, up = smooth((pen - f) * 9) * (1 - sinks); if (up < 0.05f) continue;
+            float r = mix(6.2f, 2.9f, f), a = a0 + 0.75f * (1 - f) * (1 - f) * (k == 1 ? -1 : 1) + 0.06f * sin(f * 14 + k), o = (i % 2 == 0 ? 0.20f : -0.22f) * (0.6f + f);
+            FlowParts.stone(m, cos(a) * r - sin(a) * o, (0.10f + 0.10f * f) * up, VZ0 + sin(a) * r + cos(a) * o, (0.10f + 0.08f * rnd(i, k + 11)) * up, i * 2.1f + k, i, 0xFF3A271A, 0xFF8A6644);
+        }
+        float e = frac(t * 0.22f + k * 0.3f), r = mix(6.2f, 2.9f, pen), a = a0 + 0.75f * (1 - pen) * (1 - pen) * (k == 1 ? -1 : 1);
+        if (pen < 1) dust(m, cos(a) * r, 0.15f, VZ0 + sin(a) * r, 0.65f, e, k + 50, SOIL);
     }
 
     /** The hedge sign lying on the ground: bramble ring, letters, rose, one after the other, written round by a small light. The same rings as {@link MagicMesh#sigil}, but its pen does not cut into the ground. */
@@ -507,11 +633,11 @@ final class ThornbowMoves {
         }
         if (wind <= 0) return;
         for (int k = 0; k < 5; k++) {                                                                                   // the slipstream
-            for (int q = 0; q <= 12; q++) { float f = q / 12f, z = 0.9f - 5.2f * f * smooth((t - 3) / 5), a = k * 1.257f + f * 3.4f - t * 0.42f, r = 0.42f + 0.62f * f; m.point(cos(a) * r, 1.05f + sin(a) * r * 0.85f, z, 0.115f * sin(3.1416f * (0.06f + 0.9f * f)), alpha(k % 2 == 0 ? LEAFY : k == 1 ? ICE : GREEN, wind * (1 - f) * smooth(f * 5) * 0.95f)); }
+            for (int q = 0; q <= 12; q++) { float f = q / 12f, z = 0.9f - 5.2f * f * smooth((t - 3) / 5), a = k * 1.257f + 0.3f + 0.25f * sin(f * 5 - t * 0.5f + k), r = 0.78f + 0.40f * f; m.point(cos(a) * r, 1.05f + sin(a) * r * 0.85f, z, 0.115f * sin(3.1416f * (0.06f + 0.9f * f)), alpha(k % 2 == 0 ? LEAFY : k == 1 ? ICE : GREEN, wind * (1 - f) * smooth(f * 5) * 0.95f)); }
             m.ribbon(RIBBON, true, 2, t * 0.12f);
         }
         for (int i = 0, n = m.some(24, 12); i < n; i++) {                                                                // the leaves that run after them in it
-            float f = frac(t * 0.075f + rnd(i, 1)), a = i * 2.4f - t * 0.42f + f * 3.2f, r = 0.55f + 0.75f * f + 0.25f * rnd(i, 2), y = 1.05f + sin(a) * r * 0.85f;
+            float f = frac(t * 0.075f + rnd(i, 1)), a = i * 2.4f + 0.35f * sin(f * 6 + i), r = 0.85f + 0.55f * f + 0.25f * rnd(i, 2), y = 1.05f + sin(a) * r * 0.85f;
             if (y > 0.05f) leaf(m, cos(a) * r, y, 0.8f - 5.4f * f, a * 1.3f, t * 0.4f + i, 0.36f * wind * sin(3.1416f * f));
         }
     }
@@ -527,18 +653,31 @@ final class ThornbowMoves {
     private static void thistle(MagicMesh m, float t) {
         final float shot = 6, land = 8, burst = 14;
         if (t >= 44) return;
-        drawn(m, t, 1, shot, 0.45f, 1.28f, 1.0f, -0.174f, 0.985f);
-        float f = clamp((t - shot) / (land - shot)), u = t - land, b = t - burst;
-        if (f > 0 && f < 1) { float l = len(0.45f, 1.28f, VZ0 - 1.2f); arrow(m, 0.45f * (1 - f), mix(1.28f, 0.1f, f), mix(1.2f, VZ0, f), -0.45f / l, -1.28f / l, (VZ0 - 1.2f) / l, 0, 1.2f, 0); m.light(0.45f * (1 - f), mix(1.28f, 0.1f, f), mix(1.2f, VZ0, f), 0.7f, LILAC, 0.9f); }
+        bow(t, 2, 5);
+        float f = clamp((t - shot) / (land - shot)), u = t - land, b = t - burst, full = smooth((t - 2) / 3.5f), ty = mix(1.16f, 1.21f, smooth((t - 2) / 3));
+        if (t < shot) {                                                                                                 // thistledown drifts in out of the air from all sides and gathers on the arrow: a small thistle swells on its point
+            for (int i = 0; i < 16; i++) {
+                float e = clamp((t - 0.18f * i) / 3.9f), g = e * e, a = 0.2f + 2.75f * rnd(i, 7), r = (1.2f + 1.1f * rnd(i, 1)) * (1 - g), h = 0.15f + 0.9f * rnd(i, 2);
+                if (e <= 0 || e >= 1) continue;
+                card(m, 0, 160, 48, 48, bowX + cos(a) * r, ty + h * r + 0.06f * sin(t + i), tipZ + 0.25f * r + sin(a) * r, 0.25f * smooth(e * 5) * (1 - 0.6f * g), 0.5f * cos(a) * (1 - e), shade(WHITE, 1, 0.62f)); m.sprite(SOFT, true, bowX + cos(a) * r, ty + h * r, tipZ + 0.25f * r + sin(a) * r, 0.20f * (1 - g), 0, alpha(LILAC, 0.4f * smooth(e * 4)));
+            }
+            if (t > 1.5f) Props.thing(m, KIT, ThornbowModels.HEAD, bowX, ty, tipZ - 0.10f, 0, -0.174f, 0.985f, 1, 0, 0, 0.33f * smooth((t - 1.5f) / 4) * (1 + 0.06f * sin(t * 3)) + 0.001f, -9, 99, 1, 0.15f, LILAC, 0);
+            m.light(bowX, ty, tipZ + 0.15f, 0.55f * full, PURPLE, 0.7f * full);
+        }
+        if (f > 0 && f < 1) { float l = len(0.45f, 1.28f, VZ0 - 1.2f); Props.thing(m, KIT, ThornbowModels.HEAD, 0.45f * (1 - f), mix(1.28f, 0.1f, f) + 0.05f, mix(1.2f, VZ0, f) - 0.3f, 0, -0.174f, 0.985f, 1, 0, 0, 0.34f, -9, 99, 1, 0.15f, LILAC, 0); arrow(m, 0.45f * (1 - f), mix(1.28f, 0.1f, f), mix(1.2f, VZ0, f), -0.45f / l, -1.28f / l, (VZ0 - 1.2f) / l, 0, 1.2f, 0); m.light(0.45f * (1 - f), mix(1.28f, 0.1f, f), mix(1.2f, VZ0, f), 0.7f, LILAC, 0.9f); }
         float trail = f <= 0 ? 0 : 1 - smooth(u / 5);
         if (trail > 0) for (int o = 0; o < 2; o++) { for (int q = 0; q <= 6; q++) { float g = mix(Math.max(0, f - 0.8f * trail), f, q / 6f); m.point(0.45f * (1 - g), mix(1.28f, 0.1f, g), mix(1.2f, VZ0, g), (o == 0 ? 0.26f : 0.06f) * q / 6f + 0.004f, alpha(o == 0 ? PURPLE : WHITE, trail * q / 6f * (o == 0 ? 0.6f : 1))); } m.ribbon(o == 0 ? SOFT : RIBBON, true, o == 0 ? 0 : 1, o == 0 ? 0.5f : 0); }
         m.hold(VZ0);
-        float on = smooth(t / 6) * (1 - smooth((t - 26) / 12));
-        m.sign(SOFT, false, 0, 0.03f, VZ0, 0, 1, 0, 4.4f, 0, alpha(NIGHT, 0.5f * on));
-        sign(m, 0, 0.07f, VZ0, 2.1f + 1.3f * ease(b / 6), t * 0.02f, clamp(t / 8), clamp((t - 17) / 12), PURPLE, LILAC);
+        m.sign(SOFT, false, 0, 0.03f, VZ0, 0, 1, 0, 3.6f, 0, alpha(NIGHT, 0.5f * smooth(u / 3) * (1 - smooth((t - 26) / 12))));
         if (u <= 0) { m.hold(-1); return; }
         float grown = ease(u / 4.5f), swell = 0.35f * ease((u - 1) / 2.5f) + 1.25f * smooth((u - 2) / 4), pulse = b < 0 ? 0.09f * sin(u * 3.4f) * smooth(u / 4) : 0, dry = smooth((t - 25) / 9), gone = clamp((t - 29) / 10), nod = 0.05f * sin(t * 0.5f) + (b > 0 ? 0.09f * sin(b * 1.1f) * (1 - smooth(b / 10)) : 0), hy = HEADY * grown;
         Props.thing(m, KIT, ThornbowModels.STALK, 0, -0.05f, VZ0, nod, 1, 0, 1, -nod, 0, 1.25f, -9, 1.62f * grown, 1, 0.6f * dry, DRY, gone);
+        for (int i = 0; i < 9; i++) {                                                                                    // the rosette of spiny leaves it stands on unfolds over the ground
+            float a = i * 2.4f, e = ease((u - 0.25f * i) / 4.5f), l = (1.15f + 0.45f * rnd(i, 9)) * e, h = 0.15f + 0.45f * (1 - e) + 0.10f * (i % 3), c = cos(a), d = sin(a);
+            if (e <= 0.02f || gone >= 1) continue;
+            for (int q = 0; q <= 5; q++) { float g = q / 5f, w = 0.20f * sin(3.1416f * (0.12f + 0.86f * g)) * (q % 2 == 0 ? 0.62f : 1.15f) * smooth(e * 2) * (1 - gone); m.point(c * l * g, 0.04f + h * sin(3.1416f * g * 0.8f), VZ0 + d * l * g, w + 0.001f, blend(blend(0xFF23502C, 0xFF7DB45A, g), DRY, 0.7f * dry)); }
+            m.blade(MOON, false, 0, 0.5f, -d, 0.12f, c);
+        }
         if (b < 0) {
             float s = swell + pulse;
             m.halo(nod * hy, hy + 0.8f * s, VZ0, 0.9f, 2.6f * swell, alpha(PURPLE, 0.32f * swell));
@@ -546,8 +685,8 @@ final class ThornbowMoves {
             m.light(nod * hy, hy + 1.3f * s, VZ0, 0.9f * s, LILAC, 0.55f * smooth((u - 2) / 4));
             for (int i = 0; i < 8; i++) {                                                                                 // it drinks light out of the ground
                 float e = frac(u * 0.16f + i * 0.125f), k = sin(3.1416f * e) * smooth(u / 2) * (1 - smooth((b + 1.5f) / 1.5f));
-                for (int q = 0; q <= 5; q++) { float g = clamp(e - 0.05f * q), a = i * 0.785f + 3.4f * g, r = 1.9f * (1 - g) * (1 - 0.4f * g) + 0.1f; m.point(cos(a) * r, 0.1f + hy * 1.1f * g * g, VZ0 + sin(a) * r, 0.075f * (1 - q / 6f), alpha(i % 2 == 0 ? PURPLE : LILAC, k * (1 - q / 6f))); }
-                m.ribbon(RIBBON, true, 0.7f, 0);
+                for (int q = 0; q <= 5; q++) { float g = clamp(e - 0.075f * q), a = i * 0.785f + 0.25f * sin(g * 5 + i), r = 1.9f * (1 - g) * (1 - 0.4f * g) + 0.1f; m.point(cos(a) * r, 0.1f + hy * 1.1f * g * g, VZ0 + sin(a) * r, 0.11f * sin(3.1416f * (q + 0.4f) / 6), alpha(i % 2 == 0 ? PURPLE : LILAC, 0.6f * k * (1 - q / 6f))); }
+                m.ribbon(SOFT, true, 0, 0.5f);
             }
             dust(m, 0.3f, 0.15f, VZ0, 1.1f, u / 9, 3, SOIL); dust(m, -0.4f, 0.15f, VZ0 + 0.2f, 1.0f, u / 10, 4, SOIL);
             m.hold(-1);
@@ -556,7 +695,7 @@ final class ThornbowMoves {
         float cy = hy + 1.0f, ox = nod * (hy + 1), flash = 1 - clamp(b / 7), pop = b < 3 ? 0.35f * sin(3.1416f * b / 3) : 0;
         Props.thing(m, KIT, ThornbowModels.HUSK, nod * hy, hy - 0.05f, VZ0, nod, 1, 0, 1, -nod, 0, 1.10f + 0.8f * pop - 0.20f * dry, -9, 99, 1, Math.max(0.6f * flash, 0.55f * dry), b < 7 ? LILAC : DRY, gone);
         if (flash > 0) { m.sprite(SPARK, true, ox, cy + 0.2f, VZ0, 3.4f * flash * flash, 0.4f, alpha(PURPLE, 0.85f * flash)); m.sprite(SOFT, true, ox, cy, VZ0, 3.2f * flash, 0, alpha(PURPLE, 0.5f * flash)); }
-        swell(m, 0, 0.1f, VZ0, 4f, b / 11, PURPLE, LILAC);
+        if (b < 11) m.sign(SOFT, true, 0, 0.1f, VZ0, 0, 1, 0, 1.2f + 3.4f * ease(b / 11), 0, alpha(PURPLE, 0.55f * (1 - b / 11) * smooth(b)));                  // its light lies on the ground, no ring
         for (int i = 0, n = m.some(26, 14); i < n; i++) {                                                                // the purple threads fly off first
             float e = clamp((b - 1.5f * rnd(i, 6)) / 9);
             if (e <= 0 || e >= 1) continue;
@@ -588,39 +727,37 @@ final class ThornbowMoves {
     }
 
     // ------------------------------------------------------------------ Berry Poultice
-    /** Berries grow in the open left hand and are pressed; their juice runs round them once, down to the ground and on to every friend, where a small wreath of bramble closes round the waist and sinks in as warm light. */
+    /** A bramble twig sprouts out of the open left hand, blossoms, sheds, and its berries ripen from green to red; they are pressed, the juice falls to the ground and runs in crooked rills to every friend, where a small wreath of bramble closes round the waist and sinks in as warm light. */
     private static void poultice(MagicMesh m, float t) {
         if (t >= 46) return;
         final float hx = 0.36f, hy = 1.36f, hz = 0.60f;
         float born = ease((t - 1.5f) / 5), press = smooth((t - 9) / 4.5f), on = smooth(t / 6) * (1 - smooth((t - 32) / 10)), warm = span(t, 2, 8, 13, 19);
         m.sign(SOFT, false, 0, 0.03f, 0, 0, 1, 0, 2.6f, 0, alpha(NIGHT, 0.45f * on));
-        sign(m, 0, 0.07f, 0, 1.75f, t * 0.015f, clamp(t / 10), clamp((t - 31) / 11), blend(BERRY, GOLD, 0.25f), LEAFY);
-        if (press < 1 && born > 0) {
-            float s = 0.92f * born * (1 - 0.55f * press), q = 1 - 0.55f * press;
-            Props.thing(m, KIT, ThornbowModels.BERRIES, hx, hy - 0.03f, hz, 0, q, 0, 1, 0, 0, s, -9, 99, 1, 0.5f * press, BERRY, smooth(press * 1.3f - 0.3f));
+        float twig = ease((t - 2.8f) / 3f) * (1 - smooth((t - 9.5f) / 3)), ripe = smooth((t - 5.5f) / 3);
+        if (twig > 0.03f) for (int c = 0; c < 3; c++) {
+            float a = c * 2.1f + 0.5f, h = 0.44f - 0.06f * c, far = c == 0 ? 0.10f : 0.24f; int n = 7;
+            for (int q = 0; q < n; q++) { float f = q / (n - 1f) * twig; at(q, hx + cos(a) * far * f * f + 0.015f * sin(f * 9 + c), hy + 0.02f + h * f * (1.35f - 0.35f * f), hz + sin(a) * far * f * f, 0.026f * (1 - 0.6f * f) + 0.001f); }
+            float x = FlowParts.X[n - 1], y = FlowParts.Y[n - 1], z = FlowParts.Z[n - 1], o = smooth((t - 3.8f - 0.4f * c) / 2f), shed = clamp((t - 5.8f - 0.4f * c) / 1.4f);
+            cane(m, n, 4, 0.085f * twig, c, 1, 0, 0.5f * (1 - ripe), t);
+            put(m, ThornbowModels.LEAF, FlowParts.X[3], FlowParts.Y[3], FlowParts.Z[3], cos(a), 0.4f, sin(a), c, 0.22f * twig, -9, 99, 0, 0, 0); put(m, ThornbowModels.LEAF, FlowParts.X[5], FlowParts.Y[5], FlowParts.Z[5], -cos(a), 0.7f, -sin(a), c, 0.17f * twig, -9, 99, 0, 0, 0);
+            if (o > 0 && shed < 1) bloom(m, x, y, z, cos(a) * 0.5f, 0.9f, sin(a) * 0.5f, 0.15f * smooth(o * 1.6f) * (1 - shed), o, 2, false);
+            for (int i = 0; i < 3; i++) { float f = clamp((t - 5.8f - 0.4f * c - 0.3f * i) / 5), g = i * 2.1f + c; if (f > 0 && f < 1) petal(m, x + cos(g) * 0.45f * f, y + 0.05f - 1.25f * f * f, z + sin(g) * 0.45f * f, 0.055f * (1 - smooth((f - 0.75f) * 4)), t * 0.4f + g); }
+            if (shed > 0) Props.thing(m, KIT, ThornbowModels.BERRIES, x, y - 0.05f, z, 0, 1, 0, cos(a), 0, sin(a), 0.42f * smooth(shed) * (1 + 0.25f * ripe) * twig, -9, 99, 1, 0.75f * (1 - ripe), 0xFF9AD850, 0);
         }
-        m.light(hx, hy + 0.12f, hz, 0.85f * warm + 0.5f * press * warm, BERRY, 0.7f * warm);
-        for (int i = 0; i < 9 && t < 11; i++) {                                                                          // small green lights run into them while they grow
-            float e = clamp((t - 0.5f - 0.65f * i) / 4.5f); if (e <= 0 || e >= 1) continue;
-            for (int q = 0; q <= 5; q++) { float g = clamp(e * 1.2f - 0.05f * q), r = 0.95f * (1 - g) * (1 - g), a = i * 2.4f + 4 * g; m.point(hx + cos(a) * r, hy + 0.1f + 0.5f * r * (rnd(i, 1) - 0.3f), hz + sin(a) * r, 0.04f * (1 - q / 6f), alpha(LEAFY, sin(3.1416f * e))); }
-            m.ribbon(RIBBON, true, 0.6f, 0);
-        }
-        // the juice: one spiral round them, then a thread to every friend
-        float run = smooth((t - 10.5f) / 8), dry = smooth((t - 18) / 9);
-        if (run > 0 && dry < 1) for (int o = 0; o < 3; o++) {
-            for (int q = 0, n = 34; q <= n; q++) {
-                float f = mix(dry, run, q / (float) n), a = (float) Math.atan2(hz, hx) + 10.6f * f, r = mix(0.70f, 1.45f, smooth(f * 1.15f)) + (o == 2 ? 0.05f : 0), body = sin(3.1416f * clamp(0.04f + 0.94f * q / n));
-                m.point(cos(a) * r, mix(hy - 0.02f, 0.12f, (float) Math.pow(f, 0.85)) + (o == 2 ? 0.06f : 0), sin(a) * r, (o == 0 ? 0.42f : o == 1 ? 0.125f : 0.035f) * (0.35f + 0.65f * body), alpha(o == 0 ? WINE : o == 1 ? BERRY : 0xFFFFC8B8, body * (o == 0 ? 0.75f : 1)));
-            }
-            m.ribbon(o == 0 ? SOFT : o == 1 ? STREAK : RIBBON, true, o == 0 ? 0 : 5, o == 0 ? 0.5f : -t * 0.10f);
-        }
-        if (press > 0 && press < 1) for (int i = 0; i < 6; i++) { float e = frac(press * 2 + i * 0.167f); m.streak(LICK, true, hx + 0.12f * cos(i * 1.05f), hy - 0.05f - 0.55f * e * e, hz + 0.12f * sin(i * 1.05f), 0, -0.14f, 0, 0.05f, alpha(BERRY, 1 - e), alpha(0xFFFF8A80, 1 - e)); }
+        if (press > 0 && press < 1) Props.thing(m, KIT, ThornbowModels.BERRIES, hx, hy - 0.03f, hz, 0, 1 - 0.55f * press, 0, 1, 0, 0, 0.80f * smooth(press * 4) * (1 - 0.5f * press), -9, 99, 1, 0.4f * press, BERRY, smooth(press * 1.3f - 0.3f));
+        m.light(hx, hy + 0.12f, hz, 0.75f * warm * ripe + 0.5f * press * warm, BERRY, 0.65f * warm * ripe);
+        // the juice: it falls out of the closed hand in thick drops, splashes and gathers, and runs on
+        float fall = span(t, 10.5f, 12.5f, 16, 19), pool = smooth((t - 12) / 4) * (1 - smooth((t - 22) / 8));
+        FlowWet.dye(WINE, 0xFFFF5A5A, 0xFFFFE0D8);
+        if (fall > 0) for (int i = 0; i < 5; i++) { float e = frac(t * 0.24f + i * 0.2f); FlowWet.glob(m, hx + 0.03f * cos(i * 2f), mix(hy - 0.08f, 0.06f, e * e), hz + 0.03f * sin(i * 2f), 0, -1, 0, 0.055f * fall, 1.2f * e, t, i, 6, 1); }
+        FlowWet.crown(m, hx, 0.02f, hz, 0, 1, 0, 0.42f, 0.24f, (t - 12.6f) / 6, 6, 3, 1);
+        m.sign(SOFT, true, hx, 0.05f, hz, 0, 1, 0, 1.15f * pool, 0, alpha(BERRY, 0.75f * pool));
         wreath(m, 0, 0, 0, t - 14, 0);
         boolean own = m.places < 0;
         for (int k = 0, n = own ? 3 : m.places; k < n; k++) {
             float x = own ? FRIEND[k * 3] : m.place[k * 3], y = own ? 0 : m.place[k * 3 + 1], z = own ? FRIEND[k * 3 + 2] : m.place[k * 3 + 2], far = Math.max(0.3f, len(x, 0, z)), go = smooth((t - 13 - 0.6f * k) / 6), left = smooth((t - 20 - k) / 8);
             if (go > 0 && left < 1) for (int o = 0; o < 2; o++) {
-                for (int q = 0; q <= 15; q++) { float f = mix(left, go, q / 15f), w = 0.45f * sin(3.1416f * f) * (k % 2 == 0 ? 1 : -1), h = 0.12f + (y + 0.75f) * smooth((f - 0.45f) / 0.55f) + 0.06f * sin(f * 9 + t * 0.2f) * sin(3.1416f * f); m.point(x * mix(0.28f, 1, f) + z / far * w, h, z * mix(0.28f, 1, f) - x / far * w, (o == 0 ? 0.15f : 0.045f) * sin(3.1416f * (0.04f + 0.92f * q / 15f)), alpha(o == 0 ? BERRY : 0xFFFF7060, o == 0 ? 0.55f : 0.9f)); }
+                for (int q = 0; q <= 21; q++) { float f = mix(left, go, q / 21f), w = (0.26f * sin(f * 6 + k) + 0.05f * sin(f * 11 + 2 * k)) * sin(3.1416f * f), h = 0.12f + (y + 0.75f) * smooth((f - 0.45f) / 0.55f) + 0.06f * sin(f * 9 + t * 0.2f) * sin(3.1416f * f); m.point(mix(hx, x, f) + z / far * w, h, mix(hz, z, f) - x / far * w, (o == 0 ? 0.15f : 0.045f) * sin(3.1416f * (0.04f + 0.92f * q / 21f)), alpha(o == 0 ? BERRY : 0xFFFF4A48, o == 0 ? 0.55f : 0.7f)); }
                 m.ribbon(o == 0 ? SOFT : RIBBON, true, o == 0 ? 0 : 3, o == 0 ? 0.5f : -t * 0.12f);
             }
             wreath(m, x, y, z, t - 17 - 0.6f * k, k + 1);
@@ -631,7 +768,7 @@ final class ThornbowMoves {
     private static void wreath(MagicMesh m, float x, float y, float z, float u, int k) {
         float pen = ease(u / 8), in = smooth((u - 15) / 8), gone = clamp((u - 18) / 6);
         if (u <= 0 || gone >= 1) return;
-        float r = mix(mix(0.95f, 0.64f, smooth(u / 9)), 0.30f, in), h = y + 0.98f + 0.05f * sin(u * 0.3f + k), a0 = k * 1.7f - 0.05f * u;
+        float r = mix(mix(k == 0 ? 0.62f : 0.95f, k == 0 ? 0.50f : 0.64f, smooth(u / 9)), 0.30f, in), h = y + 0.98f + 0.05f * sin(u * 0.3f + k), a0 = k * 1.7f - 0.05f * u;
         for (int s = 0; s < 2; s++) {
             int n = 16;
             for (int q = 0; q <= n; q++) { float f = q / (float) n * pen * 1.04f, a = a0 + TAU * f, w = a * 5 + s * 3.1416f; knot(x + cos(a) * (r + 0.05f * cos(w)), h + 0.055f * sin(w) + 0.02f * s, z + sin(a) * (r + 0.05f * cos(w)), (s == 0 ? 0.045f : 0.032f) * (0.25f + 0.75f * smooth((pen * 1.04f - f) * 8 + (pen > 0.98f ? 1 : 0))) * (1 - 0.9f * gone)); }

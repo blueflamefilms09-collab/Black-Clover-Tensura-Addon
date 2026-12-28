@@ -14,7 +14,7 @@
 - Dark curls with a high bun and shaved sides, warm brown skin, strong brows, chin beard, one-sided smile.
 - Thick knitted scarf that falls down the back as a fringed cape, blown to the hammer side.
 - Brick-red quilted coat, breastplate with a slanted buckled strap, two-step iron shoulders, white fur at neck and cuffs, leather bracers with an iron splint, wide belt, tabard with an iron flame, hip plates, heavy boots.
-- Hammer over the right shoulder, red panel with a copper flame on both sides.
+- Hammer held upright beside the face (it lay on the right shoulder before), red panel with a copper flame on both sides.
 - Shield: riveted iron rim, red face with a spear and flames, below it the brick hearth with grate, coals and fire.
 
 **Corrected against the first reading:** the hair is not simply short, it has a bun and shaved sides; the weapon is a war hammer, not a poker.
@@ -42,7 +42,7 @@ Build again: `weapon/make_weapons.py` (Blender Python), then `source/build_look.
 
 ## Honest weak points
 - From straight ahead the shield hides the left half of the body. That is the point of it, but tabard and breastplate are best seen from the hammer side.
-- The hammer lies almost along the lifted arm while resting. A fight clip has to turn it about 55 degrees forward in the fist.
+- At rest the hammer stands upright in the fist, clear of head and shoulder; effects/hg.py works out the turn in the fist for every move.
 - In the picture the arms do not bend, so the hammer arm is held straight forward, not with a bent elbow as on the card.
 - At arms 45 degrees forward the shoulder plate dips a little into the scarf.
 - The flames in the shield are solid and stand still; flicker would be an extra glow pulse in the game.

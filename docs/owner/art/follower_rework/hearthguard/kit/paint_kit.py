@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 AT = {"brick": (0, 0, 128, 64), "one": (128, 0, 32, 16), "top": (160, 0, 32, 16), "stone": (128, 16, 64, 48), "soot": (192, 0, 64, 64), "plank": (0, 64, 64, 64), "beam": (64, 64, 64, 16), "dark": (64, 80, 64, 16), "iron": (64, 96, 32, 32),
       "band": (96, 96, 32, 8), "black": (96, 104, 32, 24), "glass": (128, 64, 32, 32), "clock": (160, 64, 16, 16), "copper": (176, 64, 32, 32), "bark": (208, 64, 32, 16), "end": (240, 64, 16, 16), "pale": (160, 80, 16, 16), "loaf": (208, 80, 16, 16),
-      "coal": (128, 96, 32, 32), "crack": (160, 96, 32, 32), "clay": (192, 96, 32, 16), "wax": (224, 80, 16, 16), "gold": (240, 80, 16, 16)}
+      "coal": (128, 96, 32, 32), "crack": (160, 96, 32, 32), "clay": (192, 96, 32, 16), "wax": (224, 80, 16, 16), "gold": (240, 80, 16, 16), "earth": (224, 96, 32, 32)}
 if __name__ == "__main__":
     OUT = sys.argv[1]; R = np.random.RandomState(11); P = np.zeros((128, 256, 4), np.uint8); H = lambda h: np.array((h >> 16 & 255, h >> 8 & 255, h & 255), int)
     def put(n, idx, ramp, a=255):
@@ -53,6 +53,12 @@ if __name__ == "__main__":
     pts = R.rand(14, 2) * 32; d = np.stack([np.min([np.hypot(xx - px + a, yy - py + b) for a in (-32, 0, 32) for b in (-32, 0, 32)], 0) for px, py in pts]); o = np.sort(d, 0); seam = o[1] - o[0]; who = d.argmin(0)
     n = who % 3; put("coal", n, (0x2A2226, 0x3A2E30, 0x4C3C3A)); m = seam < 1.5; P[96:128, 128:160][m] = (*H(0xFF9434), 255); m = (seam >= 1.5) & (seam < 2.6); P[96:128, 128:160][m] = (*H(0xB03C18), 255)
     a = np.clip(1.15 - seam / 3.4, 0, 1); P[96:128, 160:192, :3] = 255; P[96:128, 160:192, 3] = (a * 255).astype(np.uint8)
+    # earth, for the clods of the chimney: crumbs, darker pockets, small stones and a few roots
+    g = np.random.RandomState(23); n = np.zeros((32, 32), int) + 2
+    for _ in range(46): x, y = g.randint(0, 31, 2); n[y:y + g.randint(1, 4), x:x + g.randint(2, 5)] = g.choice([1, 1, 3])
+    n += (g.rand(32, 32) < .10).astype(int) - (g.rand(32, 32) < .10); n[0] = 4
+    put("earth", n, (0x3A281E, 0x523A2A, 0x6C4E38, 0x866448, 0xA07C5A))
+    for _ in range(9): x, y = g.randint(1, 29, 2); P[96 + y:98 + y, 224 + x:226 + x, :3] = H(0x8C8480); P[97 + y, 224 + x:226 + x, :3] = H(0x625C5C)
     Image.fromarray(P).save(os.path.join(OUT, "magic_kit_hearthguard.png"))
 
     # ---------------------------------------------------------------- the sigil: a wall of bricks with flames on it, hearth runes, and the kettle over the fire in the middle

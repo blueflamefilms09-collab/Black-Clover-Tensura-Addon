@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = Tru
 import preview as P, archer as A
 import numpy as np
 from PIL import Image
-V = P.V; SPEC = os.path.join(HERE, "after.json"); spec = json.load(open(SPEC)); BOW = os.path.join(HERE, spec["bow"]["mesh"]); A.CARDS["thornbow"] = ("source/after.json", spec["slim"], 0, 7.0, 1.6, (0xFF9CCBFF, 0xFF5A9BE8, 0xFFFFFFFF))
+V = P.V; SPEC = os.path.join(HERE, "after.json"); spec = json.load(open(SPEC)); BOW = os.path.join(HERE, spec["bow"]["mesh"]); A.CARDS["thornbow"] = ("source/after.json", spec["slim"], 0, 7.0, 1.5, (0xFF9CCBFF, 0xFF5A9BE8, 0xFFFFFFFF))
 def mesh(stage=""):
     rows = [l.split() for l in open(BOW + stage + ".txt")]; tex, glow = (np.asarray(Image.open(BOW + e + ".png").convert("RGBA"), float) for e in ("", "_glow")); hi = next((float(v[3]) for v in rows if v and v[0] == "glow"), .25); out = []
     for v in rows:

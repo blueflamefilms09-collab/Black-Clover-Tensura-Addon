@@ -3,7 +3,7 @@ import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hg
 DURATION = 60
 FEET = dict(leg_r=(-14, 5, 0), leg_l=(16, 5, 0), root=(-.025,))
-def state(t): return hg.at(t, (3, hg.smooth, dict(arm_r=(56, 4, 2), head_up=-24, head=(-8, 0, 0), **FEET)), (13, hg.smooth, dict(arm_r=(118, 4, 2), head_up=52, head=(12, 0, 0), arm_l=(60, 4, -30), **FEET)), (15, hg.smooth, dict(arm_r=(124, 4, 2), head_up=60, head=(14, 0, 0), arm_l=(60, 4, -30), **FEET)),
-    (26, hg.smooth, dict(arm_r=(94, 4, 6), head_up=60, **FEET)), (46, hg.smooth, dict(arm_r=(94, 4, 6), head_up=62, **FEET)), (58, hg.smooth, {}))
+def state(t): return hg.at(t, (3, hg.smooth, dict(arm_r=(50, 12, -8), head_up=-14, head=(-8, 0, 0), **FEET)), (5, hg.smooth, dict(arm_r=(52, 12, -8), head_up=-12, head=(-8, 0, 0), **FEET)), (13, hg.smooth, dict(arm_r=(116, 12, -8), head_up=52, head=(12, 0, 0), **FEET)), (15, hg.smooth, dict(arm_r=(122, 12, -8), head_up=60, head=(14, 0, 0), **FEET)),
+    (26, hg.smooth, dict(arm_r=(94, 12, -8), head_up=62, **FEET)), (46, hg.smooth, dict(arm_r=(94, 12, -8), head_up=64, **FEET)), (58, hg.smooth, {}))
 pose = lambda t: hg.pose(state(t)); turns = lambda t: hg.turns(state(t))
 def effect(m, t): pass

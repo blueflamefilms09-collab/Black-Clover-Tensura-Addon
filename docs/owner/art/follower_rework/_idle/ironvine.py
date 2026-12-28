@@ -1,4 +1,4 @@
-"""Ironvine Duelist: a fencer's guard, side-on, the sword arm in front and the weight on the back leg. The point of the blade draws two small slow circles, as if it were asking a question; then a short feint: the arm goes long, the vine-wound arm rises behind to balance it, a look along the blade, and back to guard."""
+"""Ironvine Duelist: a fencer's guard, side-on, the sword arm in front and the weight on the back leg. The point of the blade stands at the height of a foe's chest and draws two small slow circles, as if it were asking a question; then a short feint: the arm goes long, the vine-wound arm rises behind to balance it, a look along the blade, and back to guard."""
 import math
 import numpy as np
 TICKS = 360
@@ -15,7 +15,7 @@ def angles(r): return tuple(math.degrees(v) for v in (math.atan2(r[2, 1], r[2, 2
 def idle(t):
     b = wave(t, 5); ask = hold(t, 34, 60, 150, 176); go = 720 * ease(t, 40, 170); feint = hold(t, 222, 240, 262, 300); wind = hold(t, 200, 218, 222, 236); rise = hold(t, 214, 244, 270, 318)
     arm = mix((1, (0, 28, 0)), (b, (.8, 0, .4)), (wind, (9, 0, 0)), (feint, (-34, 0, 6))); now = turn(*(r + a for r, a in zip(REST, arm)))
-    point = turn(6 - .8 * b + 4 * wind + 38 * feint + 5 * ask * math.sin(math.radians(go)), 5 * ask * (math.cos(math.radians(go)) - 1), 0)      # how the blade leans, seen from the body
+    point = turn(-21 - .8 * b + 4 * wind + 57 * feint + 5 * ask * math.sin(math.radians(go)), 5 * ask * (math.cos(math.radians(go)) - 1), 0)      # how the blade leans, seen from the body
     return {"arm_r": arm, "arm_l": mix((1, (20, 0, -10)), (wave(t, 5, 8), (1, 0, -1.2)), (wind, (-6, 0, 4)), (rise, (30, 0, -32))), "leg_r": mix((1, (-15, 6, 9)), (feint, (-6, 0, 4))), "leg_l": mix((1, (13, -8, -6)), (feint, (3, 0, -3))), "lift": .025 + .004 * feint,
             "head": mix((1, (1, 28, 0)), (b, (.7, 0, 0)), (ask, (3, 0, 4)), (feint, (4, 0, -5)), (wind, (-2, 0, 0))), "body": mix((b, (.5, 0, 0)), (feint, (2, 0, 1.5))),
             "turns": {"root": (0, 30, 0), "weapon": angles(now.T @ point @ now), "braid": mix((wind, (3, 0, 0)), (feint, (9, 0, -5)))}}

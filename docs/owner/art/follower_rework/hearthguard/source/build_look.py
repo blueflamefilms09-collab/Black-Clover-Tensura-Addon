@@ -130,12 +130,13 @@ def held(hand, name, limb, tip, front, fist):
     Q = np.concatenate([V([float(x) for x in v[2:22]]).reshape(4, 5)[:, :3] for v in (l.split() for l in open(os.path.join(HERE, "..", "weapon", name + ".txt"))) if v and v[0] == "q" and v[1] == "0"]); lo, n = Q[:, 1].min(), np.ptp(Q[:, 1]); near = Q[np.abs(Q[:, 1]) < .06 * n]
     mid = (near.min(0) + near.max(0)) / 2 if len(near) else V(0, 0, 0); at = V(fist) + M(c) @ V(mid[0], 0, mid[2]) / 2
     return {"hand": hand, "mesh": f"../weapon/{name}.txt", "tex": f"../weapon/{name}.png", "glow": f"../weapon/{name}_glow.png", "length": round(n / 32, 4), "grip": round(-lo / n, 5), "tilt": round(math.degrees(tilt), 2), "twist": round(math.degrees(c), 2), "at": [round(float(x), 3) for x in at]}
+TILT = 66                                                    # degrees between arm and shaft
 def after():
-    pose = {"arm_r": [88, 0, 10], "arm_l": [55, 0, -25], "leg_r": [-4, 3, 0], "leg_l": [5, 3, 0]}; ry = math.radians(10); up = math.radians(33)
-    ham = held("r", "hearth_hammer", pose["arm_r"], (-math.cos(up) * math.sin(ry), math.sin(up), -math.cos(up) * math.cos(ry)), (1, 0, 0), (-6, 12.9, 0)); sh = held("l", "hearth_shield", pose["arm_l"], (0, 1, 0), (math.sin(math.radians(10)), 0, math.cos(math.radians(10))), (6, 12.9, 0))
+    pose = {"arm_r": [54, 14, -14], "arm_l": [80, 0, -25], "leg_r": [-4, 3, 0], "leg_l": [5, 3, 0]}; T = math.radians(TILT)       # the hammer stands ready beside the face: hand in front of the hip, shaft nearly upright and in the plane of the arm, clear of hair and shoulder; the shield arm is lifted, so its point ends well over the ground
+    ham = held("r", "hearth_hammer", pose["arm_r"], pv.turn(pose["arm_r"]) @ V(0, math.cos(T), math.sin(T)), (1, 0, 0), (-6, 12.9, 0)); sh = held("l", "hearth_shield", pose["arm_l"], (0, 1, 0), (math.sin(math.radians(10)), 0, math.cos(math.radians(10))), (6, 12.9, 0))
     m = lambda n: {"geo": f"../model/hearthguard_{n}.geo.json", "tex": f"../model/hearthguard_{n}.png", "glow": f"../model/hearthguard_{n}_glow.png"}
     json.dump({"name": "AFTER (proposal): Hearthguard Squire with hearth shield and fire-hammer", "skin": "../model/hearthguard.png", "slim": False, "pose": pose, "pieces": [m("parts"), m("armour")], "weapons": [ham, sh]}, open(os.path.join(HERE, "after.json"), "w"), indent=1)
-    json.dump({"name": "BEFORE: the shared SR tank skin the Hearthguard Squire wears today (the vanilla item in the hand is not drawn)", "skin": "assets:textures/entity/gacha/sr_3.png", "slim": False, "pose": {"arm_r": [10, 6, 0], "arm_l": [-6, 6, 0]}}, open(os.path.join(HERE, "before.json"), "w"), indent=1)
+    json.dump({"name": "BEFORE: the shared SR tank skin the Hearthguard Squire wears today (the vanilla item in the hand is not drawn)", "skin": "assets:textures/entity/gacha/sr_3.png", "slim": False, "pose": {"arm_r": [54, 14, -14], "arm_l": [-6, 6, 0]}}, open(os.path.join(HERE, "before.json"), "w"), indent=1)
 
 if __name__ == "__main__":
     skin(); n = [sum(map(len, x.cubes.values())) for x in (parts(), armour())]

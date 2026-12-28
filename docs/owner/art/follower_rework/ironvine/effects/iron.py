@@ -4,7 +4,7 @@ import math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_tool"))
 import preview as P
-S = np.diag((1., -1., -1.)); GRIP = np.array((-.030, -.5187, .0125)); TIP = np.array((-.028, -.1275, 1.80)); D0 = TIP / np.linalg.norm(TIP); REST = {"arm_r": (34, -14, -10), "arm_l": (-8, 12, 20)}
+S = np.diag((1., -1., -1.)); GRIP = np.array((-.030, -.5187, .0125)); D0 = np.array((0., math.cos(math.radians(98)), math.sin(math.radians(98)))); REST = {"arm_r": (34, -14, -10), "arm_l": (-8, 12, 20)}
 Y = lambda deg: (lambda a: np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]))(math.radians(deg))
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
 D_REST = P.turn(REST["arm_r"]) @ D0
@@ -32,7 +32,7 @@ def limbs(keys, t):
     d = unit(back @ g["blade"]); W = between(D0, T.T @ d); E = S @ W @ S
     w = (math.atan2(E[2, 1], E[2, 2]), math.asin(max(-1, min(1, -E[2, 0]))), math.atan2(E[1, 0], E[0, 0]))
     out["head"] = angles(Y(g["head"][1] - y) @ P.turn((-g["head"][0], 0, 0))) ; out["root"] = (g["lift"], 0, 0)
-    fist = Y(y) @ (np.array((-5 / 16, 1.344, 0)) + T @ GRIP) + (0, g["lift"], 0); return out, {"weapon": tuple(math.degrees(x) for x in w), "root": (0, y + g["spin"], 0)}, Y(g["spin"]) @ fist, Y(g["spin"]) @ (fist + Y(y) @ d * 1.805)
+    fist = Y(y) @ (np.array((-5 / 16, 1.344, 0)) + T @ GRIP) + (0, g["lift"], 0); return out, {"weapon": tuple(math.degrees(x) for x in w), "root": (0, y + g["spin"], 0)}, Y(g["spin"]) @ fist, Y(g["spin"]) @ (fist + Y(y) @ d * 1.80)
 def use(ns, keys):
     ns["pose"] = lambda t: limbs(keys, t)[0]; ns["turns"] = lambda t: limbs(keys, t)[1]; ns.setdefault("effect", lambda m, t: None)
     if ns["__name__"] == "__main__":

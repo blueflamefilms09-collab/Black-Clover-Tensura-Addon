@@ -1,9 +1,11 @@
-"""Open the Grate: feet set, the shield swings in from the side and stands in front of them while the hearth breathes out, the kick of it pushes the arm back a little. Only the body is baked here; the rest is HearthguardMoves.java."""
+"""Open the Grate: feet set, the shield is brought square in front of them; twice it is drawn in while the hearth breathes (the two wings of the grate swing open meanwhile), then they push it forward and the fire goes out. Only the body is baked here; the rest is HearthguardMoves.java."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hg
 DURATION = 36
-FEET = dict(leg_r=(-22, 6, 0), leg_l=(22, 6, 0), root=(-.06,))
-def state(t): return hg.at(t, (4, hg.smooth, dict(arm_l=(34, 12, -52), yaw=38, roll=-20, arm_r=(80, 6, 6), head_up=158, head=(0, 0, 0), **FEET)), (9, hg.snap, dict(arm_l=(74, 0, 22), yaw=0, lean=-14, arm_r=(70, 14, -6), head_up=140, **FEET)), (12, hg.smooth, dict(arm_l=(68, 0, 20), yaw=0, lean=-18, arm_r=(70, 14, -6), head_up=140, **FEET)),
-    (24, hg.smooth, dict(arm_l=(72, 0, 20), yaw=0, lean=-14, arm_r=(72, 12, -4), head_up=142, **FEET)), (35, hg.smooth, {}))
+HIDE = lambda t: ("weapon_turn",) if 1 <= t <= 29 else ()      # the grate of the shield itself: its two swinging wings are drawn by HearthguardMoves
+FEET = dict(leg_r=(-22, 6, 0), leg_l=(22, 6, 0), root=(-.05,), arm_r=(46, 24, -24), head_up=70)
+IN = dict(arm_l=(76, 0, 6), yaw=-10, lean=-8, head=(6, 0, 0), **FEET); OUT = dict(arm_l=(82, 0, 10), yaw=-10, lean=-2, **FEET)
+def state(t): return hg.at(t, (2.5, hg.smooth, OUT), (4.5, hg.smooth, IN), (6, hg.smooth, OUT), (8.2, hg.smooth, {**IN, "arm_l": (72, 0, 4), "lean": -14, "head": (10, 0, 0)}), (9.6, hg.snap, dict(arm_l=(92, 0, 14), yaw=-10, lean=-10, head=(-4, 0, 0), **FEET)),
+    (12, hg.smooth, dict(arm_l=(86, 0, 12), yaw=-10, lean=-14, head=(4, 0, 0), **FEET)), (20, hg.smooth, dict(arm_l=(88, 0, 12), yaw=-10, lean=-12, head=(2, 0, 0), **FEET)), (26, hg.smooth, dict(arm_l=(84, 0, 6), yaw=-10, lean=-4, **FEET)), (35, hg.smooth, {}))
 pose = lambda t: hg.pose(state(t)); turns = lambda t: hg.turns(state(t))
 def effect(m, t): pass

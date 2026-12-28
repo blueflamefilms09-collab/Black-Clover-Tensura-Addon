@@ -116,6 +116,18 @@ def hammer():
     k.box((0, Y + 6.8, 0), (8.6, 1.8, 8.6), ir, "top plate", bevel=.4); k.lathe([(-.2, 3.0), (2.8, .5)], pale, "top point", 4, (0, Y + 7.6, 0)); k.box((0, Y - 6.6, 0), (9, 1.8, 9), ir, "under plate", bevel=.4)
     return k, ("FFFFFF", .05, .3, .5)
 
+def loose_grate(f):
+    """the bars of the grate become a piece of their own (layer 3 with an orbit that stands still = the group "weapon_turn" of the baked look), so a move can take them away while its own grate swings open"""
+    dx, dy, dz = SX, SY, CROWN - BAR; out, n = [], 0
+    for l in open(f).read().splitlines():
+        v = l.split()
+        if v[:2] == ["q", "0"]:
+            P = np.array([float(a) for a in v[2:22]]).reshape(4, 5)[:, :3] + (dx, dy, dz); x, y, z = P.T
+            if z.min() > 1.7 and z.max() < 4.7 and y.min() > -15.8 and (y.max() < 5.2 and any(np.abs(x - b).max() < 1.5 for b in (-6.4, -3.2, 0, 3.2, 6.4)) and np.ptp(y) > .5 or np.abs(y + 6.4).max() < .8 or z.min() > 2.6 and np.ptp(x) < 1.1): l = "q 3" + l[3:]; n += 1
+        out.append(l)
+    i = next(i for i, l in enumerate(out) if l.startswith("q ")); assert n >= 40, n
+    open(f, "w").write("\n".join(out[:i] + ["orbit 3 0 0 0 0 1 0 0 0 1"] + out[i:]) + "\n"); return n
+
 if __name__ == "__main__":
     total = 0
     for fn in (shield, hammer):
@@ -124,3 +136,4 @@ if __name__ == "__main__":
         bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, k.id + ".blend"), compress=True)
         total += k.build(HERE, (.5, .5, 45, 1 / 32), 0, glow)["quads"]; f = os.path.join(HERE, k.id + ".txt"); L = open(f).read().split("\n", 1); open(f, "w").write("# PREVIEW, not in the mod: geometry scripted in the Blender Python module, skin painted by script (hearthguard/weapon/make_weapons.py)\n" + L[1])
     print("both hands:", total, "quads"); assert total <= 1500
+    print("bars:", loose_grate(os.path.join(HERE, "hearth_shield.txt")))

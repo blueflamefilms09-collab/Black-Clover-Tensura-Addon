@@ -31,7 +31,7 @@ def lead(d, sx):
 near = lambda a, b: V(a[0] + 360 * round((b[0] - a[0]) / 360), *a[1:])
 class Archer:
     def __init__(self, card):
-        path, slim, self.cant, self.beside, self.above, self.colours = CARDS[card]; self.card = card; d = os.path.join(ART, card, os.path.dirname(path)); s = json.load(open(os.path.join(ART, card, path), encoding="utf8")); b = s["bow"]
+        path, slim, self.cant, self.beside, self.above, self.colours = CARDS[card]; self.card = card; self.tip = 3 if card == "thornbow" else 13; d = os.path.join(ART, card, os.path.dirname(path)); s = json.load(open(os.path.join(ART, card, path), encoding="utf8")); b = s["bow"]
         ys = [float(v[i]) for v in (l.split() for l in open(os.path.join(d, b["mesh"] + ".txt"))) if v and v[0] == "q" and v[1] in "01" for i in (3, 8, 13, 18)]; self.k = b["length"] * 16 / (max(ys) - min(ys))      # pixels per mesh unit
         self.rest = {l: V(*s["pose"].get(l, (0, 0, 0))) for l in LIMBS}; y = 21.5 if slim else 22.; self.R, self.L, self.arm, self.off = V(-5, y, 0), V(5, y, 0), y - 13, V(-.5 if slim else -1, 0, 0); self.idle = frame(b["away"], b["up"]); self.seat = P.turn(self.rest["arm_r"]).T @ self.idle; self.cache = {}
     def fist(self, a): return self.R + P.turn(a) @ (V(0, -self.arm, 0) + self.off)
@@ -39,13 +39,13 @@ class Archer:
         """arms and body turn with the string drawn f (0..1) and the arrow pointing `up` degrees above the foe's line; also where the bow, the string hand and the arrow are, in the world"""
         cant = self.cant if cant is None else cant; key = (round(f, 4), round(up, 3), cant, turn)
         if key in self.cache: return self.cache[key]
-        e = math.radians(up); d, over = V(0, math.sin(e), math.cos(e)), V(0, math.cos(e), -math.sin(e)); want = (50 + 27 * f) if turn is None else turn; mid = V(0, self.R[1], 0)
+        e = math.radians(up); d, over = V(0, math.sin(e), math.cos(e)), V(0, math.cos(e), -math.sin(e)); want = (62 + 40 * f if self.card == "thornbow" else 50 + 27 * f) if turn is None else turn; mid = V(0, self.R[1], 0)
         def see(q):
             a = V(q[0], q[1], 0); B = rot(1, q[2]); g = B @ self.fist(a); nock = g - d * mix(STRING, FULL, f) * self.k; h = B.T @ nock - self.L; return a, B, g, nock, h
         def miss(q):
             a, B, g, nock, h = see(q); return V((np.linalg.norm(h) - self.arm - .5) / .06, (q[2] - want) / (2.5 if up <= 0 else 9), (g[0] - self.beside * (.55 + .45 * f)) / mix(1.6, .3, f), ((g - mid) @ over - self.above) / .3)
         if up > 0: near_ = self.aim(f, max(0., up - 8), cant, turn); q = V(near_["arm_r"][0] + 6, near_["arm_r"][1], near_["turn"])      # from the level shot up in steps, so that it stays the same way of standing
-        else: q = V(100, 55 * f - 18, want)
+        else: q = V(85, 22 + 26 * f, want) if self.card == "thornbow" else V(100, 55 * f - 18, want)      # her tall bow is drawn with the bow arm stretched out to the foe
         for _ in range(60):
             m = miss(q); J = np.stack([(miss(q + h) - m) / .01 for h in np.eye(3) * .01], 1); q = q - np.clip(np.linalg.solve(J.T @ J + 1e-3 * np.eye(3), J.T @ m), -8, 8)
         a, B, g, nock, h = see(q); W = frame(d, V(math.sin(math.radians(cant)), 0, 0) + over * math.cos(math.radians(cant))); r = self.cache[key] = dict(arm_r=a, arm_l=lead(h, 1), turn=q[2], fist=g, nock=nock, reach=np.linalg.norm(h), W=B.T @ W, up=up); return r
@@ -63,7 +63,7 @@ class Archer:
     def blend(self, a, b, k): return {n: slide(a[n], b[n], k) if n == "W" else mix(a[n], near(b[n], a[n]) if n == "left" else b[n], k) for n in a}
     def show(self, q, f=0., arrow=0., kick=0., hum=0.):
         """the limbs, and the turns of the named groups, as bake_fx.py wants them. kick = the bow jumps up and tips forward in the fist after a shot"""
-        bow, turn = q["bow"] + V(3.2 * kick + .35 * hum, -2.5 * kick, 0), q["turn"]; W = rot(1, -turn) @ rot(0, 13 * kick + .35 * hum) @ rot(1, turn) @ q["W"]
+        bow, turn = q["bow"] + V(3.2 * kick + .35 * hum, -2.5 * kick, 0), q["turn"]; W = rot(1, -turn) @ rot(0, self.tip * kick + .35 * hum) @ rot(1, turn) @ q["W"]
         T = S @ P.turn(bow).T @ W @ self.seat.T @ S; e = [math.degrees(x) for x in (math.atan2(T[2, 1], T[2, 2]), math.asin(max(-1, min(1, -T[2, 0]))), math.atan2(T[1, 0], T[0, 0]))]
         limbs = {"arm_r": bow, "arm_l": q["left"], "head": q["head"] + V(1.5 * kick, 0, 0), "leg_r": q["legs"][0], "leg_l": q["legs"][1], "body": self.rest["body"]}
         return {n: [float(x) for x in v] for n, v in limbs.items()}, {"weapon": e, "root": (0., float(turn), 0.), "draw": (float(f), float(arrow), 0.)}

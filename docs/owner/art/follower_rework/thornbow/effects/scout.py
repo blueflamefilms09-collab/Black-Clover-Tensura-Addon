@@ -6,11 +6,11 @@ from archer import V, frame, np
 FREE = A.FREE
 class Scout(A.Archer):
     def palm_(self, left=(74, 12, 0), head=8):
-        """the bow hangs at the side, the other hand is held out"""
-        return dict(bow=V(24, 14, -20), W=self.idle, turn=0., left=V(*left), legs=V((0, 4, 0), (0, 6, 0)), head=V(head, 0, 0))
+        """the bow stands at the side as when they rest, the other hand is held out"""
+        return dict(bow=self.rest["arm_r"] + V(2, 0, -4), W=self.idle, turn=0., left=V(*left), legs=V((0, 4, 0), (0, 6, 0)), head=V(head, 0, 0))
     def slip_(self):
-        """sideways through a gap: bow close along the leading side, the other arm behind, a long low step"""
-        return dict(bow=V(48, 6, 0), W=frame((-.30, .25, .92), (.10, .95, -.28)), turn=26., left=V(-42, 26, 0), legs=V((38, 0, 0), (-36, 0, 0)), head=V(6, 0, -20))
+        """sideways through a gap: bow upright, held out ahead of the leading side and clear of the face, the other arm behind, a long low step"""
+        return dict(bow=V(76, 34, 0), W=frame((-.34, .06, .94), (.10, 1., -.02)), turn=26., left=V(-42, 26, 0), legs=V((38, 0, 0), (-36, 0, 0)), head=V(6, 0, -20))
     def part_(self, k=1.):
         """both arms push the leaves aside"""
         return dict(bow=V(82, 30 * k, 0), W=frame((-.55, .10, .83), (.25, .95, .10)), turn=0., left=V(84, 34 * k, 0), legs=V((24, 0, 0), (-22, 0, 0)), head=V(8, 0, 0))

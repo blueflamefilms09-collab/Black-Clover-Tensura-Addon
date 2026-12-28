@@ -2,4 +2,4 @@
     "hearthguard": [g("cape", (*AB, 10, 12), (4, 0, 2), 78, out=1, walk=(4, (9, 0, 0), 1)), g("cape_end", (*AB, 13, 15), (6, 0, 3), 78, 9, out=1, walk=(4, (8, 0, 0), 1), parent=0), g("scarf", (*AB, 8, 9), (3, 0, 4), 56), g("bun", (*H, 12, 17), (3, 0, 2), 52), g("curls", (*H, 18, 19), (3, 0, 4), 40), g("tabard", (*AB, 4, 4), (3, 0, 0), 62), g("strap", (*AB, 3, 3), (3, 0, 5), 44)],
 # L in the same file (arm share while walking: the hammer arm hardly swings, it carries)
     "hearthguard": ("source/after.json", None, (.25, .3), (0, 0)),
-# Idle stance: feet wide, the hammer rests on the right shoulder and is patted there now and then; the shield sinks a little, is hitched up again, and once in a while they knock on its rim for luck. The hammer lies almost along the arm in this pose, so fight clips have to turn it about 55 degrees forward in the fist.
+# Idle stance: feet wide, the hammer stands upright beside the face, is hefted and looked at now and then; the shield sinks a little and is hitched up again. Fight clips take their turns in the fist from effects/hg.py.

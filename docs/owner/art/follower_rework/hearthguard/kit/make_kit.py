@@ -1,4 +1,4 @@
-"""Models the solid things of the Hearthguard's attacks in Blender: brick, coal, scuttle, grate wing, house door, chimney course, chimney collar and pot, poker, fireplace, kettle. Unwraps them onto magic_kit_hearthguard.png, bakes the soft shade of joints and
+"""Models the solid things of the Hearthguard's attacks in Blender: brick, coal, scuttle, grate wing, house door (four boards and their fittings), chimney course, chimney collar and pot, poker, fireplace, kettle. Unwraps them onto magic_kit_hearthguard.png, bakes the soft shade of joints and
 corners into the corners' colours, saves kit.blend beside this file and writes HearthguardModels.java (drawn by Props.thing).
   <python with bpy> make_kit.py <HearthguardModels.java to write> <magic_kit_hearthguard.png>
 Blocks, y up, the front looks along +z. The corners of a face: the lower edge first (0, 1), then the upper one (2, 3), so Props can cut it at any height."""
@@ -83,12 +83,14 @@ done("scuttle", .25, .6)
 for x, h in ((.0, .40), (.09, .50), (.18, .56), (.27, .60)): tube([(x, 0, 0), (x, h, 0)], .017, "iron"); hoop(4, ((.0, h - .01), (.032, h + .03), (.0, h + .10)), "iron", kind=METAL, c=(x, 0, 0))
 for y in (.05, .34): tube([(-.015, y, 0), (.285, y, 0)], .021, "iron", W * 1.1, ref=(0, 1, 0))
 done("grate", .06, .8)
-# ------------------------------------------------------------------ the house door, 1.8 wide and 2.8 high, a round top, on both sides alike
+# ------------------------------------------------------------------ the house door, 1.8 wide and 2.8 high, a round top, on both sides alike; it comes as four boards (board0..3) and what holds them together (doorfit: frame, window, bands, ring), so that it can fly together
+BOARDS = [[], [], [], []]
 WD, HI, TH, SP = .82, 1.86, .07, 1.0; arc = lambda x: HI + math.sqrt(max(0, 1 - (x / WD) ** 2)) * .82; xs = np.linspace(-WD, WD, 9)
 for s in (1, -1):
-    for a, b in zip(xs, xs[1:]):
-        x0, x1 = (a, b) if s > 0 else (b, a)
+    for j, (a, b) in enumerate(zip(xs, xs[1:])):
+        first = len(Q); x0, x1 = (a, b) if s > 0 else (b, a)
         for y0, t0, t1 in ((0, 1.40, 1.40), (1.40, arc(x0), arc(x1))): px = lambda x: AT["plank"][0] + 1 + (x + WD) / (2 * WD) * 62; py = lambda y: AT["plank"][1] + 63 - (y % 1.40 if y > 1.40 else y) / 1.40 * 62; quad([V(x0, y0, TH * s), V(x1, y0, TH * s), V(x1, t1, TH * s), V(x0, t0, TH * s)], [(px(x0), py(y0) if y0 == 0 else py(1.4001)), (px(x1), py(y0) if y0 == 0 else py(1.4001)), (px(x1), py(t1)), (px(x0), py(t0))], V(1.0, .97, .95) if y0 else V(.92, .88, .86))
+        BOARDS[j // 2] += Q[first:]; del Q[first:]
     # the round window: an iron ring that stands out, firelight behind a cross
     N = 10; c = V(0, 2.02, 0); P = lambda i, r, z: c + V(math.cos(T * i / N) * r, math.sin(T * i / N) * r, z * s); w = [P(i, .27, TH + .012) for i in range(N)]; ux = lambda p: (AT["glass"][0] + 16 + (p[0] - c[0]) / .27 * 15.6 * s, AT["glass"][1] + 16 - (p[1] - c[1]) / .27 * 15.6)
     for i in range(N // 2 - 1): f = [w[i], w[i + 1], w[N - 2 - i], w[N - 1 - i]]; f = f if s > 0 else [f[z] for z in (1, 0, 3, 2)]; quad(f, [ux(p) for p in f], W * 1.1); quad([p + V(0, 0, .004 * s) for p in f], full("wax"), V(1, .66, .22), GLOW)
@@ -105,7 +107,12 @@ for i, (a, b) in enumerate(zip(edge, edge[1:])):
     p3 = lambda p, z: V(p[0], p[1], z)
     for f, c_ in (([p3(A1, -z), p3(B1, -z), p3(B1, z), p3(A1, z)], 1.0), ([p3(A1, z), p3(B1, z), p3(B0, z), p3(A0, z)], .95), ([p3(B1, -z), p3(A1, -z), p3(A0, -z), p3(B0, -z)], .95), ([p3(A0, z), p3(B0, z), p3(B0, TH), p3(A0, TH)], .7), ([p3(B0, -z), p3(A0, -z), p3(A0, -TH), p3(B0, -TH)], .7)):
         out = V(*(na + nb), 0) if c_ == 1.0 else V(0, 0, f[0][2]) if c_ == .95 else -V(*(na + nb), 0); m = np.cross(f[2] - f[0], f[3] - f[1]); quad(f if m @ out > 0 else [f[q] for q in (1, 0, 3, 2)], tex("dark", L, .22 if c_ == 1 else .14, u), W * c_ * 1.05)
-box(-WD, WD, 0, 0, -TH, TH, "y", "dark"); done("door", .3, .55)
+done("doorfit", .3, .55)
+for j, faces in enumerate(BOARDS):
+    a, b = xs[2 * j] + .004, xs[2 * j + 2] - .004; Q.extend(faces); box(a, b, 0, 0, -TH, TH, "y", "dark"); m_ = (a + b) / 2
+    for x, h, o in ((a, arc(a), 1), (b, arc(b), 0)): f = [V(x, 0, TH), V(x, 0, -TH), V(x, h, -TH), V(x, h, TH)]; quad(f if not o else [f[z] for z in (1, 0, 3, 2)], tex("dark", .14, min(h, .6), 5 * j), W * .9)
+    for x, y in ((a, b),): f = [V(x, arc(x), TH), V(y, arc(y), TH), V(y, arc(y), -TH), V(x, arc(x), -TH)]; f = f if np.cross(f[2] - f[0], f[3] - f[1])[1] > 0 else [f[z] for z in (1, 0, 3, 2)]; quad(f, tex("beam", .4, .14, 9 * j), W)
+    done(f"board{j}", .3, .8)
 # ------------------------------------------------------------------ one course of the chimney (two rows of bricks), hollow; then its collar with the clay pot
 H = .30
 for q in range(4):

@@ -14,7 +14,7 @@ All pictures here are offline renders, not pictures from the game.
 | Skin 64x64, slim arms, fixed head "noelle" repainted | - | script-made (skin_kit.py) |
 | Hair, ears, berries (`_parts`) | 24 cubes | script-made (fallback, not Blockbench) |
 | Cloak, scarf, leather, quiver, boots (`_armour`) | 31 cubes | script-made (fallback, not Blockbench) |
-| Bow "Briarheart", 1.65 blocks | 1089 quads strung, 1257 drawn | modelled in real Blender (bpy 5.3.1) by script, colours painted by script |
+| Bow "Briarheart", 2.1 blocks | 970 quads strung, 1138 drawn | modelled in real Blender (bpy 5.3.1) by script, colours painted by script |
 
 55 cubes of 55. `skin_check.py --geo`: 0 FAIL, 0 warnings for both pieces. The mod's baker read `after.json` and `groups.txt` in a try-out written to a temporary folder: 19 groups, no error.
 

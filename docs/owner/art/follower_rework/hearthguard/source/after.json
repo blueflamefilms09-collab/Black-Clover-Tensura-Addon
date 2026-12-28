@@ -4,12 +4,12 @@
  "slim": false,
  "pose": {
   "arm_r": [
-   88,
-   0,
-   10
+   54,
+   14,
+   -14
   ],
   "arm_l": [
-   55,
+   80,
    0,
    -25
   ],
@@ -44,8 +44,8 @@
    "glow": "../weapon/hearth_hammer_glow.png",
    "length": 1.9188,
    "grip": 0.21173,
-   "tilt": 31.0,
-   "twist": 5.5,
+   "tilt": 66.0,
+   "twist": -26.5,
    "at": [
     -6.0,
     12.9,
@@ -59,12 +59,12 @@
    "glow": "../weapon/hearth_shield_glow.png",
    "length": 1.425,
    "grip": 0.66886,
-   "tilt": 55.0,
+   "tilt": 80.0,
    "twist": 105.0,
    "at": [
     6.019,
-    10.585,
-    1.621
+    10.117,
+    0.491
    ]
   }
  ]
