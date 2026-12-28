@@ -98,6 +98,10 @@ How: the worn model comes from the follower's or outfit's own model file, so it 
 
 ## Part 3: the Black Clover robes (owner, 2026-12-28)
 
+**Built in 7.86.0.** Seventeen sets: the nine squads and eight people (Asta, Noelle, Vangeance, Nozel, Fuegoleon, Charlotte, Jack, Julius). Each has a recipe, icons, engravings, +15 % for its element (x1.5 with the full set) and one passive (table in the 7.86.0 changelog).
+Setting `robes.squadLook` (client, `flatprops-client.toml`) off = the five older robes look as before. Admin: `/classarmour give <player> <robe|robes>`. Self-test `classarmour.robes`.
+Cost: at most 45 boxes a wearer, no packet, nothing per tick beyond the set bonuses that were there. Armour stands show the 3D armour up to 32 blocks away (the same models as on a player, low detail beyond 12 blocks).
+
 The first drawings (`docs/previews/armour/older_1.jpg`) were **rejected**: they had horns, wings and other headgear the robes in the series do not have. The owner's rules now:
 - The robes look like the real ones: no horns on the hoods or anything like it. One for every squad, maybe also the ones the main characters wear, and maybe a way for players to make their own cloak.
 - Only the Black Clover armours are redrawn. The other older armours keep their looks; check that they fit on players and armour stands and that nothing is oddly big.
