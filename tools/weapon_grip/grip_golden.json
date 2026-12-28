@@ -1056,11 +1056,11 @@
   "z": 0.0
  },
  "djinn_weapon_agares": {
-  "class": "spear",
-  "fraction": 0.33,
+  "class": "longsword",
+  "fraction": 0.223,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 5.8,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_agares_dark": {
@@ -1073,7 +1073,7 @@
  },
  "djinn_weapon_alloces": {
   "class": "longsword",
-  "fraction": 0.118,
+  "fraction": 0.196,
   "source": "gripxyz",
   "x": 0.0,
   "y": -4.0,
@@ -1233,10 +1233,10 @@
  },
  "djinn_weapon_belial_scythe": {
   "class": "scythe",
-  "fraction": 0.233,
+  "fraction": 0.319,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 61.404,
+  "y": -9.0,
   "z": 0.0
  },
  "djinn_weapon_bifron": {
@@ -1305,10 +1305,10 @@
  },
  "djinn_weapon_dantalion": {
   "class": "staff",
-  "fraction": 0.401,
+  "fraction": 0.473,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 11.2,
+  "y": 0.0,
   "z": 0.0
  },
  "djinn_weapon_dantalion_dark": {
@@ -1384,11 +1384,11 @@
   "z": 0.0
  },
  "djinn_weapon_glasya_labolas": {
-  "class": "handitem",
-  "fraction": 0.218,
+  "class": "glaive",
+  "fraction": 0.291,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -9.5,
+  "y": -8.0,
   "z": 0.0
  },
  "djinn_weapon_glasya_labolas_dark": {
@@ -1401,10 +1401,10 @@
  },
  "djinn_weapon_gusion": {
   "class": "rapier",
-  "fraction": 0.185,
+  "fraction": 0.184,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -13.6,
+  "y": -1.5,
   "z": 0.0
  },
  "djinn_weapon_gusion_dark": {
@@ -1481,10 +1481,10 @@
  },
  "djinn_weapon_paimon": {
   "class": "glaive",
-  "fraction": 0.331,
+  "fraction": 0.306,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 7.7,
+  "y": -9.0,
   "z": 0.0
  },
  "djinn_weapon_paimon_dark": {
@@ -1560,11 +1560,11 @@
   "z": 0.0
  },
  "djinn_weapon_vassago": {
-  "class": "glaive",
-  "fraction": 0.33,
+  "class": "greatsword",
+  "fraction": 0.145,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 4.6,
+  "y": -4.0,
   "z": 0.0
  },
  "djinn_weapon_vassago_dark": {
@@ -1592,11 +1592,11 @@
   "z": 0.0
  },
  "djinn_weapon_vinea": {
-  "class": "trident",
-  "fraction": 0.33,
+  "class": "longsword",
+  "fraction": 0.148,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 8.0,
+  "y": -5.0,
   "z": 0.0
  },
  "djinn_weapon_vinea_dark": {

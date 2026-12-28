@@ -289,3 +289,14 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - **Cost near one wearer:** 1,384 (Vepar) to 3,774 quads (Zagan, 14 petals counted), all less than the smooth sets (up to 4,863); 650 to 1,694 past 24 blocks. Measured in the client with Baal on: mean frame 13.1 to 15.1 ms, with nothing on 12.8 to 14.2. No new entities or packets.
 - **Seen in the real game** (one player, software renderer): `docs/previews/djinn_armour/blocks_in_game_{1,2}.jpg`. Not seen: several players, a real graphics card, a set on a boss; the dark twins and the inventory icons still show the older weapons.
 - The owner said yes to these nine on 2026-12-28 ("Merge the nine").
+
+### The other ten anime Djinns, the same way (2026-12-28; the owner: "Now do the rest of the anime Djinns the same way"; NOT yet approved for the merge)
+
+- **Sets** (`djinn/b_<id>/`, 384 skins, recipes `tools/relics/djinn_blocky_<id>2.py`, written by a script, not Blender or Blockbench). Vinea starts from her `n_` set; the nine others are new and are drawn by the general `DjinnArmorLayer`:
+  Vinea long blue hair, tiara, scales, ribbons (fins and passing moon kept); Paimon feathers on the body, no wings; Agares one beast arm, the ring with three flames (the only full ring), clawed tail; Vassago half black half white, feathered wings;
+  Barbatos white mane, fur, metal beast legs, wings at the ankles, tail; Gusion hood, mirror mask, a mirror on the left arm (own idea: no picture of him was found); Dantalion ribbed ram horns, long hair, hood, black ribbons; Alloces black spiked plate, nothing behind him;
+  Glasya-Labolas officer's collar and corset, greatcoat, half a sun; Belial (after the owner's notes in `docs/belial_rework.md`) long white hair, two eyes on the forehead, four arms, jagged black wings, gold jewelry, dragon bones, a pale scythe. Study source: the English Magi wiki pages of each.
+- **Weapons:** Vinea a waved greatsword with the crystal ball (was a trident), Paimon a fan opened into a trident (was a glaive), Vassago a flamberge (was a scythe), Agares a sword (was a harpoon), Glasya-Labolas a sun poleaxe (was claws), Barbatos a bow of his spear's blades,
+  Gusion a mirror rapier, Dantalion a fan staff, Alloces a lance-like longsword, Belial his scythe (`djinn_weapon_belial_scythe`). Five got new names. Vinea, Vassago, Agares and Glasya-Labolas swing like what they look like now (`DJINN_REMADE`), with the reach they had; `kind` and every number stay.
+  Glasya-Labolas' poleaxe is two-handed in Better Combat, the claws were not.
+- **Replaced:** what these ten showed before (`u_` sets, Vinea's `n_`, Belial's bone set) stays in the mod and is shown with `djinnBlockyArmour = true`; the weapon looks of the first version stay in the Classic Looks add-on.

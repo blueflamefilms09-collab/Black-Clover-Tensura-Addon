@@ -3,7 +3,7 @@
 # id -> (kind, light name, dark name, (act key 1, act key 2))
 KINDS = {
     'bael': ('claymore', "Bael's Crown Claymore", "Bael's Black Crown Claymore", ('royal_decree', 'throne_quake')),
-    'agares': ('harpoon', "Agares' Riptide Harpoon", "Agares' Drowned Harpoon", ('tidal_lunge', 'undertow')),
+    'agares': ('harpoon', "Agares' Riptide Sword", "Agares' Drowned Harpoon", ('tidal_lunge', 'undertow')),
     'valefor': ('daggers', "Valefor's Stormheart Dagger", "Valefor's Black Stormheart Daggers", ('spark_snatch', 'storm_heist')),
     'barbatos': ('bow', "Barbatos' Greenwood Bow", "Barbatos' Withered Greenwood Bow", ('wild_arrow', 'green_ambush')),
     'gusion': ('rapier', "Gusion's Mirrorwater Rapier", "Gusion's Black Mirrorwater Rapier", ('mirror_thrust', 'tide_mirror')),
@@ -18,7 +18,7 @@ KINDS = {
     'seere': ('sabre', "Seere's Swift Wind Sabre", "Seere's Black Wind Sabre", ('swift_slash', 'gale_step')),
     'dantalion': ('staff', "Dantalion's Scholar Staff", "Dantalion's Black Scholar Staff", ('forbidden_page', 'many_faces')),
     'andromalius': ('spear', "Andromalius' Seeker Spear", "Andromalius' Black Seeker Spear", ('seeker_bolt', 'unveil')),
-    'glasya_labolas': ('claws', "Glasya-Labolas' Slaughter Fangs", "Glasya-Labolas' Black Slaughter Fangs", ('savage_rend', 'bloodhound_rush')),
+    'glasya_labolas': ('claws', "Glasya-Labolas' Black Sun Poleaxe", "Glasya-Labolas' Black Slaughter Fangs", ('savage_rend', 'bloodhound_rush')),
     'haagenti': ('cleaver', "Haagenti's Bull Cleaver", "Haagenti's Black Bull Cleaver", ('bull_gore', 'great_work')),
     'crocell': ('staff', "Crocell's Frost Sage Saber", "Crocell's Black Frost Staff", ('frost_bolt', 'rime_field')),
     'furcas': ('halberd', "Furcas' Ice-Wind Halberd", "Furcas' Black Ice-Wind Halberd", ('ice_wind_sweep', 'knights_gale')),
