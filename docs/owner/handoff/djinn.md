@@ -363,3 +363,7 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - **KEPT**: the third-person hold, the models, damage, reach, price and swings. With the classic looks on, the old weapons are raised as well and no fist is drawn round them.
 - Cost: nothing new for the anime Djinns' weapons themselves; in the own view the player's own arm (one box and its sleeve) is drawn with the armour, only for the player who holds it. No packets, no entities.
 - Test: `DjinnMoveTest.theFistOfTheOwnViewLiesOnTheGrip` checks all 36, light and dark. In the game: `/give @s anime_multiverse:djinn_weapon_<id>`, with the arm `/multiverse djinn phase 2`; pictures with `[shot-djinnarms]` and `[shot-djinndark]`.
+- The old looks (Classic Looks add-on) of these 20 hang a little lower in the hand where their heads would leave the screen (`weapon_eyes.top`, `OLD_TOP`): measured offline, not looked at again in the game.
+- **Seen in the real game** (one player, software renderer): all 20, light and dark (`docs/previews/djinn_armour/own_view_light_now.jpg`, `own_view_dark_before_now.jpg`), and Baal, Focalor, Barbatos, Dantalion, Zagan and Valefor in the Half and the Full Equip and during a blow
+  (`own_view_with_armour.jpg`). During a blow the gauntlet hides part of a short weapon (Valefor's dagger). Not seen: the left hand, drawing Barbatos' bow, several players, a real graphics card.
+- Not approved for the merge yet.
