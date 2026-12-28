@@ -3,7 +3,7 @@ Every weapon has a blade of its own type with the edge on -x, and a hilt no othe
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armour_kit as A
-from weapon_kit import Weapon
+from weapon_kit import GROOVE, Weapon
 
 BOX = {"baal": (-11.5, 48, 8.1), "amon": (-10.1, 49.5, -4.2), "vinea": (-12.2, 49, 8), "focalor": (-10, 49, 9.5), "zagan": (-12.6, 39.7, 8.3), "zepar": (-13.9, 41.6, 0), "paimon": (-12.2, 48, 7.7),
        "valefor": (-25.3, 21.9, -1.7), "vepar": (-25.2, 49.4, -6.6), "agares": (-16, 50, 5.8), "crocell": (-12.7, 44, 10), "vassago": (-14.3, 42.9, 4.6), "furfur": (-8.7, 23.4, -1.6), "barbatos": (-30.8, 30.8, 0),
@@ -13,6 +13,7 @@ BOX = {"baal": (-11.5, 48, 8.1), "amon": (-10.1, 49.5, -4.2), "vinea": (-12.2, 4
        "murmur": (-13.1, 48.2, 2.2)}
 CALM = {"baal", "valefor", "vepar", "crocell", "furfur"}                              # the calmer look (armour_kit.PLAIN) with a 256 skin; the others follow as they are redone
 for i, b in dict(baal=(-8.8, 37.5, -2.2), valefor=(-7, 20.5, -1.8), vepar=(-8.8, 34, -2), crocell=(-9, 39.5, -2.6), furfur=(-9.9, 31, -2.1)).items(): BOX[i] = b      # their Magi weapons, held at the grip
+CUSTOM = "marchosias sitri bifron bael shax buer andrealphus kimaris amdusias decarabia seere andromalius haagenti furcas balam camio murmur".split()      # not from Magi: upgraded on 2026-12-28, with cleaner metal
 GOLD, SILVER, IRON, BONE, WOOD = (196, 146, 62), (176, 184, 200), (74, 78, 92), (214, 198, 164), (104, 68, 40)
 
 
@@ -346,260 +347,337 @@ def marchosias(w):                                                              
     w.part("thumb"); w.tube("thumb", [(1.2, -2.4, -.4), (2.8, .2, -.6), (3.4, 2.4, -.4)], [1.2, 1.15, .9], ir, 6, sub=1); w.tube("talon", [(3.3, 1.8, -.4), (4.6, 5.4, -.8), (4.4, 9.6, .8)], [.9, .75, .04], st, 6, sub=3)
 
 
-def sitri(w):                                                                    # a golden bow of folded wings: long feathers sweep away from the archer, a leopard's eye at the hand
-    gold, wh, li, st, ed = m("gold", (212, 164, 66)), m("feather", (244, 240, 226), metallic=.15, rough=.5, dark=.45), glow((255, 220, 120), (255, 252, 226)), m("string", (255, 246, 206), metallic=0, rough=.5, clean=True), edge()
-    am = glow((255, 150, 30), (255, 214, 120), 1.6)
-    w.part("grip"); w.grip(-4.4, 4.4, 1.35, hide((134, 84, 40)), gold, 4)
+def sitri(w):                                                                    # a golden bow of folded wings: two rows of feathers sweep away from the archer, a leopard's head over the hand
+    gold, wh, li, st, tn = m("gold", (232, 176, 66)), m("feather", (252, 246, 228), metallic=.1, rough=.5, dark=.5), glow((255, 210, 100), (255, 250, 220)), glow((255, 236, 170), (255, 252, 230), 1.2), m("tawny", (226, 146, 62), metallic=.1, rough=.5, dark=.4)
+    fur, sp = m("leopard", (236, 176, 88), metallic=.1, rough=.5, dark=.35), m("spot", (70, 40, 24), metallic=0, rough=.6)
+    w.part("grip"); w.grip(-4.4, 4.4, 1.4, hide((150, 76, 40)), gold, 4)
     for s in (-1, 1):
-        w.part("limb"); w.tube("limb", [(0, s * 4, 0), (-2.6, s * 8.6, 0), (-3.4, s * 15, 0), (-1.0, s * 22, 0), (2.6, s * 28, 0), (4.6, s * 31.8, 0)], [1.6, 1.55, 1.3, 1.05, .8, .1], gold, 7, flat=.75, sub=3); w.collar(s * 4.8 - .7, 1.4, 2.0, gold)
+        w.part("limb"); w.tube("limb", [(0, s * 4, 0), (-3.0, s * 8.6, 0), (-3.8, s * 15, 0), (-1.0, s * 22.4, 0), (3.2, s * 28.4, 0), (4.6, s * 33, 0), (2.6, s * 34.6, 0)], [1.8, 1.75, 1.45, 1.2, .95, .6, .08], gold, 7, flat=.75, sub=3); w.collar(s * 4.9 - .8, 1.6, 2.2, gold)
         w.part("wing")
-        for i in range(6):
-            t = i / 5; x, y = -2.6 - 1.0 * math.sin(math.pi * t) + 2.4 * t * t, 8 + 14 * t; w.leaf((x, s * y, 0), (x - 6.4 + 2.2 * t, s * (y + 4.6 + 1.6 * t), 0), 1.35 - .3 * t, .26, wh, gold, bow=-.8 * s, n=4)
-        w.part("string"); w.tube("string", [(4.2, s * 31, 0), (4.2, 0, 0)], .16, st, 4, sub=1, cap=False)
+        for i in range(7):
+            t = i / 6; x, y = -3.0 - 1.0 * math.sin(math.pi * t) + 3.2 * t * t, 7.6 + 16 * t; w.leaf((x, s * y, 0), (x - 9.4 + 3.6 * t, s * (y + 5.4 + 2.2 * t), 0), 1.65 - .4 * t, .35, wh, gold, bow=-.9 * s, n=4)
+            if i < 6:
+                for g in (1, -1): w.leaf((x, s * (y + .8), g * .7), (x - 5.0 + 1.8 * t, s * (y + 4.0 + 1.4 * t), g * .8), 1.2 - .3 * t, .22, tn, None, bow=-.5 * s, n=3)
+        w.part("string"); w.tube("string", [(4.4, s * 32.4, 0), (4.4, 0, 0)], .2, st, 4, sub=1, cap=False)
+    w.part("leopard"); w.tube("head", [(-.9, 0, 0), (-3.2, .4, 0), (-5.0, 0, 0), (-6.6, -.7, 0)], [1.7, 2.3, 1.8, 1.0], fur, 8, sub=2); w.tube("nose", [(-6.6, -.3, 0), (-7.3, -.6, 0)], [.7, .3], sp, 5, sub=1)
+    for g in (1, -1):
+        w.tube("ear", [(-2.4, 2.0, g * 1.2), (-2.0, 3.7, g * 1.8)], [.9, .1], fur, 5, sub=1); w.gem((-4.6, .9, g * 1.5), .6, li, (-.6, .3, g), long=.8); w.tube("fang", [(-6.0, -1.4, g * .5), (-6.2, -2.8, g * .5)], [.35, .03], wh, 4, sub=1)
+        for x, y in ((-2.6, .2), (-3.6, -.9), (-1.8, -1.0)): w.gem((x, y, g * 2.1), .42, sp, (0, 0, g))
     w.part("eye")
     for g in (1, -1):
-        for y in (6.9, -6.9): w.gem((-1.2, y, g * 1.0), .55, am, (0, 0, g), long=1.6)
-    w.tube("beak", [(-1.2, 1.6, 0), (-3.6, 0, 0), (-1.2, -1.6, 0)], [.7, .5, .7], gold, 5, sub=1)
+        for y in (7.4, -7.4): w.gem((-2.2, y, g * 1.3), .75, li, (0, 0, g), long=1.6)
 
 
-def bifron(w):                                                                   # a ghost glaive with two heads: the blades answer each other, a face of iron bears each of them
-    pu, sil, st, ed, li, ir = m("haft", (62, 48, 118)), m("silver", (164, 158, 196)), steel((116, 98, 186)), edge(), glow((150, 100, 255), (236, 224, 255)), m("iron", (82, 78, 108))
-    c = 9.25; w.part("haft"); w.turned([(1.0, -12), (1.05, 4), (1.0, 29)], pu); w.grip(-2, 10, 1.14, hide((40, 32, 72)), sil, 6)
-    for y in (-3.2, 10): w.collar(y, 1.2, 1.55, sil)
-    for s, r, L in ((1, 28, 19), (-1, -9.5, 19)):
+def bifron(w):                                                                   # a ghost glaive with two heads: a face on each end bears a blade, and the grave candles' fire licks along both
+    pu, sil, st, ed, li, ir = m("haft", (74, 50, 142)), m("silver", (182, 172, 220)), steel((126, 98, 214)), edge((236, 230, 255)), glow((130, 90, 255), (228, 214, 255)), m("iron", (112, 100, 150))
+    fl = glow((60, 210, 255), (170, 240, 255), 1.1)
+    c = 9.25; w.part("haft"); w.turned([(1.05, -14), (1.1, 4), (1.05, 32)], pu); w.grip(-1, 10, 1.2, hide((58, 40, 98)), sil, 6)
+    for y in (-2.4, 10, 18, -8): w.collar(y, 1.4, 1.75, sil)
+    for s, r, L in ((1, 30, 24), (-1, -11.5, 24)):
         Y = lambda t: r + s * t; w.part("blade")
-        w.blade([(-1.4, Y(1)), (-4.2, Y(5)), (-3.6, Y(10)), (-4.6, Y(14)), (.8, Y(L))], [(1.4, Y(1)), (.4, Y(6)), (.8, Y(10.6)), (-.2, Y(14)), (.8, Y(L))], .85, st, ed, n=12, bev=.4, core=(li, .6, .74, .08, .86, "runes"))
-        w.blade([(1.0, Y(3)), (4.4, Y(6.4)), (4.0, Y(12.4))], [(1.0, Y(6)), (2.6, Y(8)), (4.0, Y(12.4))], .5, ir, ed, n=5)
-        w.part("mask"); w.turned([(1.3, Y(-2.6)), (2.2, Y(-1.2)), (2.3, Y(1)), (1.5, Y(2.6))], ir, 8, squash=.85)
+        w.blade([(-1.6, Y(1)), (-5.6, Y(6)), (-5.2, Y(12)), (-6.4, Y(17)), (1.2, Y(L))], [(1.6, Y(1)), (.6, Y(7)), (1.0, Y(12.6)), (-.2, Y(17.4)), (1.2, Y(L))], 1.0, st, ed, n=14, bev=.34, core=(li, .56, .74, .08, .88, "vein"))
+        w.blade([(1.0, Y(3)), (6.2, Y(7)), (5.8, Y(14.6))], [(1.0, Y(6.6)), (3.4, Y(9)), (5.8, Y(14.6))], .7, ir, ed, n=6)
+        w.part("mask"); w.turned([(1.5, Y(-3.6)), (2.8, Y(-1.8)), (3.0, Y(1)), (2.2, Y(3)), (1.3, Y(4))], ir, 8, squash=.85)
         for g in (1, -1):
-            for q in (-1, 1): w.gem((q * .85, Y(.2), g * 1.8), .46, li, (q * .2, 0, g), long=.6)
-        for q in (-1, 1): w.tube("horn", [(q * 1.7, Y(0), 0), (q * 3.8, Y(-1.6), 0), (q * 4.2, Y(-5), 0)], [.75, .6, .04], sil, 5, sub=3)
+            for q in (-1, 1): w.gem((q * 1.15, Y(.5), g * 2.4), .68, li, (q * .2, 0, g), long=.6)
+            w.tube("mouth", [(-1.0, Y(-1.5), g * 2.3), (0, Y(-1.2), g * 2.6), (1.0, Y(-1.5), g * 2.3)], .26, li, 4, True, sub=1); w.tube("nose", [(0, Y(.8), g * 2.4), (0, Y(-.5), g * 2.9)], [.25, .5], ir, 4, sub=1)
+        for q in (-1, 1): w.tube("horn", [(q * 2.2, Y(.4), 0), (q * 5.0, Y(-1.4), 0), (q * 5.8, Y(-6), 0)], [1.0, .8, .04], sil, 6, sub=3)
+        w.part("fire")
+        for x, y, tx, ty, rr, b in ((2.0, 3, 3.4, 11, .9, .5), (1.2, 10, 2.2, 17, .8, -.4), (-1.2, 3, -2.0, 8, .7, .4)): w.leaf((x, Y(y)), (tx, Y(ty)), rr, .6, fl, None, bow=b, n=3)
 
 
-def bael(w):                                                                     # the king's claymore: broad and straight, a crown clasps its root, rubies on the points
-    gold, st, ed, li, ru, ve = m("gold", (206, 160, 64)), steel((168, 166, 176)), edge(), glow((255, 224, 120), (255, 250, 220)), glow((230, 30, 60), (255, 150, 160), 1.6), m("velvet", (112, 18, 38), metallic=0, rough=.8)
-    w.part("grip"); w.grip(-9.4, .4, 1.2, hide((104, 18, 34)), gold, 5)
-    w.part("blade"); w.blade([(-4.2, 3), (-3.8, 10), (-3.9, 30), (-4.9, 43), (0, 54.5)], [(4.2, 3), (3.8, 10), (3.9, 30), (4.9, 43), (0, 54.5)], 1.05, st, ed, True, n=14, raw=True, bev=.22, core=(li, .45, .55, .1, .82, "runes"), tip=.16)
-    w.part("crown"); w.turned([(1.6, .2), (2.2, 1.2), (5.0, 2.2), (5.4, 3.6), (5.1, 5.2)], gold, 10, squash=.52); w.turned([(4.9, 3.0), (5.6, 3.4), (5.6, 4.2), (4.9, 4.6)], ve, 10, squash=.53)
+def bael(w):                                                                     # the king's claymore: broad and straight, a jewelled crown clasps its root, a cat's and a toad's eye beside the ruby
+    gold, st, ed, li, ru, ve = m("gold", (232, 178, 62)), steel((188, 188, 202)), edge((250, 250, 255)), glow((255, 214, 100), (255, 250, 220)), glow((230, 30, 60), (255, 130, 150), 1.6), m("velvet", (152, 20, 46), metallic=0, rough=.8, dark=.4)
+    em = glow((40, 220, 110), (170, 255, 200), 1.6)
+    w.part("grip"); w.grip(-10.4, .4, 1.3, hide((132, 22, 42)), gold, 5)
+    w.part("blade"); w.blade([(-4.8, 4), (-4.4, 11), (-4.5, 32), (-5.8, 45), (0, 58)], [(4.8, 4), (4.4, 11), (4.5, 32), (5.8, 45), (0, 58)], 1.2, st, ed, True, n=14, raw=True, bev=.2, core=(li, .44, .56, .16, .8, "runes"), tip=.16)
+    w.blade([(-2.0, 5), (-1.9, 14), (0, 19)], [(2.0, 5), (1.9, 14), (0, 19)], 1.7, gold, gold, True, n=5, bev=.3)
+    w.part("crown"); w.turned([(1.7, .2), (2.6, 1.2), (6.0, 2.2), (6.6, 3.8), (6.2, 6.0)], gold, 10, squash=.52); w.turned([(5.9, 3.2), (6.8, 3.6), (6.8, 4.8), (5.9, 5.2)], ve, 10, squash=.53)
     for k in range(10):
-        a = k * .62832; c, z = math.cos(a), math.sin(a) * .52; h = 10.4 if k % 5 == 0 else 8.6; w.tube("point", [(c * 5.0, 4.8, z * 5.0), (c * 5.6, 6.6, z * 5.6), (c * 6.2, h, z * 6.0)], [.95, .8, .05], gold, 5, sub=1)
-    for s in (-1, 1): w.tube("arm", [(s * 3.6, 2.6, 0), (s * 7.2, 1.4, 0), (s * 9.0, -1.2, 0)], [1.0, .85, .1], gold, 6, sub=3)
-    for g in (1, -1): w.gem((0, 3.8, g * 2.85), .95, ru, (0, 0, g), long=1.2)
-    w.part("pommel"); w.turned([(1.3, -9.2), (2.2, -10.4), (1.9, -11.6), (.6, -12.3)], gold, 6)
+        a = k * .62832; c, z = math.cos(a), math.sin(a) * .52; h = 12.6 if k % 5 == 0 else 10; w.tube("point", [(c * 6.0, 5.4, z * 6.0), (c * 6.8, 7.4, z * 6.8), (c * 7.4, h, z * 7.0)], [1.15, .95, .05], gold, 5, sub=1)
+        if k % 5 == 0: w.mote((c * 7.4, h + .3, z * 7), .6, ru, 1.2)
+    for s in (-1, 1): w.tube("arm", [(s * 4.4, 2.4, 0), (s * 9.0, 1.2, 0), (s * 11.6, -1.0, 0), (s * 10.4, -3.0, 0), (s * 9.0, -1.8, 0)], [1.3, 1.15, .95, .6, .08], gold, 6, sub=3)
+    for g in (1, -1):
+        w.gem((0, 4.2, g * 3.4), 1.25, ru, (0, 0, g), long=1.2, setting=gold)
+        for s, q in ((-1, em), (1, li)): w.gem((s * 3.1, 4.2, g * 3.1), .7, q, (s * .3, 0, g), setting=gold)
+    w.part("pommel"); w.turned([(1.4, -10.2), (2.6, -11.6), (2.3, -13.2), (1.2, -14)], gold, 8)
+    for g in (1, -1): w.gem((0, -12.2, g * 2.3), .8, ru, (0, 0, g))
+    for k in range(4): a = k * 1.5708 + .785; w.tube("fin", [(math.cos(a) * .9, -13.6, math.sin(a) * .9), (math.cos(a) * 1.3, -16, math.sin(a) * 1.3)], [.6, .05], gold, 4, sub=1)
 
 
-def shax(w):                                                                     # a war fan: nine steel feathers opened from one rivet, a dove's wing for a guard, a silk tassel
-    sil, wh, st, ed, li, si = m("silver", (190, 190, 210)), m("feather", (226, 228, 242), metallic=.35, rough=.4, dark=.4), steel((160, 166, 196)), edge(), glow((170, 180, 255), (244, 246, 255)), m("silk", (118, 112, 168), metallic=0, rough=.7)
-    w.part("grip"); w.grip(-21, -11, 1.25, hide((74, 72, 104)), sil, 5)
-    w.part("guard"); w.turned([(1.4, -11), (2.5, -9.8), (2.6, -7.8), (1.6, -6.4)], sil, 8, squash=.8)
+def shax(w):                                                                     # a war fan: nine steel feathers opened from one rivet, gilded sticks, a dove with spread wings for a guard, a silk tassel
+    sil, wh, st, ed, li, si, gold = m("silver", (206, 208, 230)), m("feather", (238, 238, 250), metallic=.3, rough=.4, dark=.5), steel((136, 144, 206)), edge((246, 248, 255)), glow((150, 160, 255), (240, 242, 255)), m("silk", (120, 96, 196), metallic=0, rough=.7, dark=.4), m("gold", (222, 184, 96))
+    w.part("grip"); w.grip(-21, -11, 1.3, hide((84, 72, 138)), gold, 5)
+    w.part("dove"); w.turned([(1.4, -11.2), (2.6, -9.8), (2.7, -7.8), (1.6, -6)], wh, 8, squash=.8)
+    for g in (1, -1): w.tube("dovehead", [(0, -9.4, g * 2.0), (0, -10.6, g * 3.2), (0, -12.2, g * 3.6)], [1.1, .95, .05], wh, 6, sub=1)
     for s in (-1, 1):
-        for x, y in ((6.4, -9.6), (5.4, -12.4)): w.leaf((s * 1.4, -9), (s * x, y), 1.1, .3, wh, sil, bow=-.6 * s, n=4)
+        for i, (x, y) in enumerate(((8.4, -8.0), (8.0, -10.6), (6.4, -13.0))): w.leaf((s * 1.4, -9), (s * x, y), 1.25, .35, wh, sil, bow=-.8 * s, n=4, z=.15 * (-1) ** i)
     w.part("blade"); n = 9; o = (0, -8.4)
     for i in range(n):
-        a = math.radians(-66 + 132 * i / (n - 1)); d, q = (math.sin(a), math.cos(a)), (math.cos(a), -math.sin(a)); L = 32.6 - 7.4 * (abs(i - 4) / 4) ** 1.6; p = lambda r, t: (o[0] + d[0] * r - q[0] * t, o[1] + d[1] * r - q[1] * t)
-        w.blade([p(4, .3), p(12, 1.5), p(L * .72, 2.9), p(L * .9, 2.5), p(L, 0)], [p(4, -.3), p(12, -1.5), p(L * .72, -2.9), p(L * .9, -2.5), p(L, 0)], .42, wh if i % 2 else st, ed, True, n=6, bev=.2, z=.34 * (1 if i % 2 else -1), core=(li, .46, .54, .1, .8, "line"))
+        a = math.radians(-68 + 136 * i / (n - 1)); d, q = (math.sin(a), math.cos(a)), (math.cos(a), -math.sin(a)); L = 34 - 7.0 * (abs(i - 4) / 4) ** 1.6; p = lambda r, t: (o[0] + d[0] * r - q[0] * t, o[1] + d[1] * r - q[1] * t)
+        w.blade([p(4, .3), p(12, 1.7), p(L * .72, 3.5), p(L * .88, 3.1), p(L, 0)], [p(4, -.3), p(12, -1.7), p(L * .72, -3.5), p(L * .88, -3.1), p(L, 0)], .45, wh if i % 2 else st, ed, True, n=6, bev=.2, z=.4 * (1 if i % 2 else -1), core=(li, .42, .58, .6, .9, "line"))
+        for g in (1, -1): w.tube("stick", [(*p(4, 0), g * .95), (*p(L * .6, 0), g * .9)], [.45, .25], gold, 4, True, sub=1)
     w.part("rivet")
-    for g in (1, -1): w.gem((0, -8.6, g * 2.1), .85, li, (0, 0, g))
-    w.part("tassel"); w.turned([(1.2, -21), (1.7, -22), (1.0, -23)], sil, 6); w.tube("tassel", [(0, -22.6, 0), (.7, -23.4, 0), (.2, -24.3, 0)], [.8, 1.0, .5], si, 6, sub=1)
+    for g in (1, -1): w.gem((0, -8.2, g * 2.4), 1.0, li, (0, 0, g), setting=gold)
+    w.part("tassel"); w.turned([(1.2, -21), (1.9, -22), (1.1, -23.2)], gold, 6)
+    for i, (x, y, b) in enumerate(((-1.8, -28.4, .6), (.3, -30, -.5), (2.2, -28, .6))): w.leaf((x * .2, -22.8), (x, y), .9, .5, si, None, bow=b, n=4, z=(i - 1) * .3)
 
 
-def buer(w):                                                                     # a healer's crook: a fern unrolling at the top, seed bells hanging in it, moss-bound hand
-    wd, gr, lf, li, gold = m("wood", (108, 82, 40), metallic=0, rough=.7, dark=.25), m("stem", (92, 138, 44), metallic=0, rough=.55, dark=.3), m("leaf", (134, 188, 56), metallic=0, rough=.5, dark=.35), glow((220, 255, 110), (252, 255, 214)), m("gold", GOLD)
-    w.part("haft"); w.tube("trunk", [(0, -10, 0), (.5, -2, 0), (-.4, 8, .2), (.3, 18, 0), (0, 27, 0)], [1.25, 1.15, 1.1, 1.15, 1.3], wd, 8, sub=3); w.grip(6, 16, 1.4, hide((62, 86, 36)), gold, 5); w.spin(17.4, 27, 1.35, .38, gr, 2.5, 5)
-    w.part("crook"); c = (-.8, 38.6); P = []
-    for i in range(15): a = math.radians(-60 + 46 * i); r = 7.6 * (1 - i / 17.5); P.append((c[0] + math.cos(a) * r, c[1] + math.sin(a) * r, 0))
-    w.tube("crook", [(0, 26, 0), (.9, 29, 0)] + P, [1.35, 1.35] + [1.35 - .065 * i for i in range(15)], gr, 7, sub=2)
+def buer(w):                                                                     # a healer's crook: a fern unrolling round a blossom of light, bell flowers hanging in it, a moss-bound hand
+    wd, gr, lf, li, gold, pt = m("wood", (134, 92, 46), metallic=0, rough=.7, dark=.3), m("stem", (104, 158, 48), metallic=0, rough=.5, dark=.35), m("leaf", (142, 206, 58), metallic=0, rough=.45, dark=.4), glow((210, 255, 90), (250, 255, 206)), m("gold", (224, 178, 74)), m("petal", (252, 232, 240), metallic=0, rough=.45, dark=.55)
+    w.part("haft"); w.tube("trunk", [(0, -10, 0), (.6, -2, 0), (-.5, 8, .2), (.4, 18, 0), (0, 27, 0)], [1.45, 1.25, 1.2, 1.25, 1.45], wd, 8, sub=3); w.grip(6, 16, 1.5, hide((70, 104, 40)), gold, 5); w.spin(17.4, 28, 1.5, .45, gr, 2.5, 5)
+    for y in (4.6, 16): w.collar(y, 1.4, 2.0, gold)
+    for y, s in ((-4, 1), (1, -1), (20.6, -1), (24, 1)): w.leaf((s * 1.0, y), (s * 4.0, y + 2.6), 1.15, .3, lf, gold, bow=.4 * s, n=3)
+    w.part("crook"); c = (-.8, 39.6); P = []; R = lambda i: 9.0 * (1 - i / 19)
+    for i in range(14): a = math.radians(-60 + 46 * i); P.append((c[0] + math.cos(a) * R(i), c[1] + math.sin(a) * R(i), 0))
+    w.tube("crook", [(0, 26, 0), (1.2, 29, 0)] + P, [1.5, 1.6] + [1.6 - .08 * i for i in range(14)], gr, 7, sub=2)
     w.part("leaves")
-    for i in range(0, 9):
-        a = math.radians(-60 + 46 * i * .82); r = 7.6 * (1 - i * .82 / 17.5); d = (math.cos(a), math.sin(a)); w.leaf((c[0] + d[0] * (r + .8), c[1] + d[1] * (r + .8)), (c[0] + d[0] * (r + 4.0) - d[1] * 1.6, c[1] + d[1] * (r + 4.0) + d[0] * 1.6), 1.0, .22, lf, gold, n=3) if r > 4.4 else None
-    w.part("seeds")
-    for x, y0, y1 in ((-4.4, 33.4, 29.4), (-7.2, 35, 32)): w.tube("stalk", [(x, y0, 0), (x - .2, y1, 0)], .2, gr, 4, sub=1); w.turned([(.15, y1 - 1.9), (.8, y1 - 1.3), (.75, y1 - .3), (.3, y1 + .3)], li, 6, x=x - .2)
+    for i in range(9):
+        q = i * .82; a = math.radians(-60 + 46 * q); r = R(q); d = (math.cos(a), math.sin(a)); w.leaf((c[0] + d[0] * (r + .8), c[1] + d[1] * (r + .8)), (c[0] + d[0] * (r + 5.0) - d[1] * 2.4, c[1] + d[1] * (r + 5.0) + d[0] * 2.4), 1.5, .35, lf, gold, bow=.4, n=4) if r > 5.4 else None
+    w.part("blossom")
+    for g in (1, -1):
+        for k in range(6): a = k * 1.0472; w.leaf((c[0], c[1], g * 1.1), (c[0] + math.cos(a) * 3.7, c[1] + math.sin(a) * 3.7, g * 2.0), 1.15, .35, pt, None, n=3)
+        w.gem((c[0], c[1], g * 1.9), 1.1, li, (0, 0, g), setting=gold)
+    w.part("bells")
+    for x, y0, y1 in ((-4.8, 32.4, 28.6), (-8.4, 35, 31.0), (-2.0, 31, 27.6)): w.tube("stalk", [(x, y0, 0), (x - .2, y1, 0)], .25, gr, 4, sub=1); w.turned([(1.7, y1 - 2.8), (1.15, y1 - 1.6), (1.0, y1 - .6), (.3, y1 + .3)], pt, 6, x=x - .2); w.turned([(.05, y1 - 3.8), (.75, y1 - 2.9), (.4, y1 - 2)], li, 5, x=x - .2)
     w.part("butt")
-    for k in range(3): a = 2.094 * k; w.tube("root", [(math.cos(a) * .6, -9.4, math.sin(a) * .6), (math.cos(a) * 1.4, -11, math.sin(a) * 1.4), (math.cos(a) * .4, -12.6, math.sin(a) * .4)], [.65, .5, .05], wd, 5, sub=2)
-    lt = glow((170, 255, 80), (214, 255, 150), .8)
-    w.orbit("orb_leaves", (-.8, 36, 0), (.12, 1, 0), 1.6)                        # healing leaves and seed lights circle the crook
-    for k in range(4): a = k * 1.5708; c, z = math.cos(a), math.sin(a); y = 30.6 + (k * 3 % 4) * 3.0; w.leaf((-.8 + c * 10.6, y, z * 10.6), (-.8 + c * 10.8 - z * 3.8, y + 1.4, z * 10.8 + c * 3.8), 1.25, .2, lf, gold, bow=.3, n=3)
-    w.orbit("orb_seeds", (-.8, 36, 0), (-.15, 1, .1), -2.2)
-    for k in range(6): a = k * 1.0472 + .5; w.mote((-.8 + 9.4 * math.cos(a), 30 + (k * 5 % 6) * 2.4, 9.4 * math.sin(a)), .55, lt, 1.3)
+    for k in range(3): a = 2.094 * k; w.tube("root", [(math.cos(a) * .7, -9.4, math.sin(a) * .7), (math.cos(a) * 2.0, -11.4, math.sin(a) * 2.0), (math.cos(a) * .5, -13.6, math.sin(a) * .5)], [.8, .65, .05], wd, 5, sub=2)
+    lt = glow((170, 255, 80), (214, 255, 150), .8); w.orbit("orb_seeds", (-.8, 38, 0), (-.15, 1, .1), -2.2)                        # seed lights circle the crook
+    for k in range(6): a = k * 1.0472 + .5; w.mote((-.8 + 11.4 * math.cos(a), 31 + (k * 5 % 6) * 2.6, 11.4 * math.sin(a)), .55, lt, 1.3)
 
 
-def andrealphus(w):                                                              # a star lance: a fluted blue spire, a peacock's train of steel eyes swept back over the hand
-    bl, gold, st, ed, li, te = m("blue", (38, 74, 164)), m("gold", GOLD), steel((116, 150, 216)), edge(), glow((90, 170, 255), (224, 242, 255)), m("train", (22, 116, 124), rough=.35, metallic=.6, dark=.3)
-    w.part("haft"); w.turned([(1.05, -11), (1.1, 4), (1.2, 15)], bl); w.grip(-2, 9, 1.18, hide((26, 36, 78)), gold, 5)
-    for y in (-3.2, 9): w.collar(y, 1.2, 1.65, gold)
-    w.part("blade"); w.blade([(-2.7, 16), (-2.5, 26), (-1.5, 44), (0, 61)], [(2.7, 16), (2.5, 26), (1.5, 44), (0, 61)], 1.5, st, ed, True, n=12, bev=.24, core=(li, .43, .57, .03, .74, "runes"), tip=.05)
+def andrealphus(w):                                                              # a star lance out of a peacock: the bird's scaled neck is the socket, its beak holds the spire, its train of eyes fans out behind the hand
+    bl, gold, st, ed, li, te, gr, ey = m("blue", (34, 82, 196), scales=(1.2, 1.3), dark=.3), m("gold", (232, 180, 74)), steel((126, 170, 236)), edge((236, 246, 255)), glow((70, 170, 255), (220, 242, 255)), m("train", (16, 148, 132), rough=.35, metallic=.5, dark=.4), m("green", (84, 190, 78), rough=.35, metallic=.4, dark=.4), m("eye", (30, 60, 200), rough=.3, metallic=.3, dark=.5)
+    w.part("haft"); w.turned([(1.05, -13), (1.1, 4), (1.2, 15)], m("navy", (30, 48, 124))); w.grip(-2, 9, 1.22, hide((32, 48, 118)), gold, 5)
+    for y in (-3.4, 9): w.collar(y, 1.4, 1.8, gold)
     w.part("train")
-    for i, (a, L) in enumerate(((-84, 8.6), (-56, 10.6), (-28, 11.6), (28, 11.6), (56, 10.6), (84, 8.6))):
-        q = math.radians(a); d = (math.sin(q), -math.cos(q)); z = (.7, 0, -.7)[i % 3] * (1 if i < 3 else -1); e = (d[0] * L, 17.4 + d[1] * L)
-        w.leaf((d[0] * 1.6, 17.4 + d[1]), e, 1.75, .34, te, gold, n=5, z=z)
-        for g in (1, -1): w.gem((d[0] * L * .74, 17.4 + d[1] * L * .74, z + g * .2), .62, li, (0, 0, g), long=1.4)
-    w.part("collar"); w.turned([(1.4, 13.6), (2.6, 15.2), (3.2, 17.4), (2.8, 19.4), (2.0, 20.6)], gold, 8, squash=.8)
-    for g in (1, -1): w.tube("crest", [(0, 18, g * 2.2), (0, 21.6, g * 2.9), (0, 25.6, g * 1.9)], [.8, .6, .05], gold, 5, sub=3)
-    w.part("butt"); w.turned([(1.1, -10.8), (1.8, -11.8), (1.2, -13.2), (.05, -14.8)], gold, 6)
+    for i in range(9):
+        a = math.radians(-128 + 32 * i); L = 14.6 - 1.6 * (abs(i - 4) / 4); d = (math.sin(a), -math.cos(a)) if False else (math.sin(a), -.35 + .75 * math.cos(a)); n = math.hypot(*d); d = (d[0] / n, d[1] / n)
+        z = .8 * (1 if i % 2 else -1) if i != 4 else -1.2; b = (d[0] * 1.6, 14.4 + d[1]); e = (d[0] * L, 14.4 + d[1] * L) if i != 4 else (-3.0, 14.4 + 12.0)
+        w.leaf(b, e, 2.2, .4, te if i % 2 else gr, gold, n=5, z=z)
+        q = (b[0] + (e[0] - b[0]) * .76, b[1] + (e[1] - b[1]) * .76)
+        u = ((e[0] - b[0]) / L * 1.9, (e[1] - b[1]) / L * 1.9); w.leaf((q[0] - u[0], q[1] - u[1]), (q[0] + u[0], q[1] + u[1]), 1.45, .75, ey, None, n=3, z=z); w.leaf((q[0] - u[0] * .5, q[1] - u[1] * .5), (q[0] + u[0] * .6, q[1] + u[1] * .6), .75, 1.05, li, None, n=2, z=z)
+    w.part("neck"); w.turned([(1.6, 13), (3.0, 14.6), (3.2, 17.4), (2.4, 20.6), (2.6, 23.4), (3.0, 25.6), (2.2, 28)], bl, 8, squash=.85); w.collar(12.4, 1.8, 2.6, gold); w.collar(19.6, 1.4, 2.8, gold, squash=.85)
+    for g in (1, -1): w.gem((-1.2, 25.4, g * 2.4), .7, li, (-.2, 0, g), long=.7, setting=gold)
+    for i, (x, y) in enumerate(((5.6, 32.6), (7.2, 30.2), (7.8, 27.2))): w.tube("crest", [(2.2, 26, 0), (x * .7, y - 1.6, 0), (x, y, 0)], [.35, .3, .2], gold, 4, sub=2); w.mote((x, y, 0), .9, li, 1.4)
+    for s in (-1, 1): w.blade([(s * 2.2, 25.6), (s * 3.2, 28.6), (s * 1.8, 33.6)], [(s * .6, 26), (s * 1.0, 29), (s * 1.8, 33.6)], 1.5, gold, gold, n=5, spine=1.0)
+    w.part("blade"); w.blade([(-2.0, 27.4), (-2.6, 34), (-1.8, 50), (0, 68)], [(2.0, 27.4), (2.6, 34), (1.8, 50), (0, 68)], 1.6, st, ed, True, n=14, bev=.26, core=(li, .4, .6, .1, .8, "line"), tip=.05)
+    w.part("butt"); w.turned([(1.1, -12.8), (2.0, -13.8), (1.3, -15.4), (.05, -17.4)], gold, 6)
 
 
-def kimaris(w):                                                                  # a black knight's lance: a long six-sided spire, a warhorse's head before the hand, its mane streaming
-    blk, sil, ed, li, st, ma = m("black", (98, 82, 118), dark=.3), m("silver", (150, 140, 170)), edge((240, 224, 246)), glow((255, 70, 120), (255, 206, 220)), steel((120, 96, 148)), m("mane", (112, 62, 134), rough=.5, metallic=.3, dark=.3)
-    w.part("haft"); w.turned([(1.15, -12), (1.2, 4), (1.4, 14)], blk); w.grip(-3, 9, 1.28, hide((58, 28, 56)), sil, 6)
-    for y in (-4.2, 9): w.collar(y, 1.2, 1.75, sil)
-    w.part("blade"); w.turned([(3.0, 19), (2.7, 24), (1.9, 40), (1.0, 53), (.04, 62)], st, 6, flat=True)
-    for k in range(3): a = k * 2.0944 + .5236; w.tube("ridge", [(math.cos(a) * 2.95, 20, math.sin(a) * 2.95), (math.cos(a) * 1.86, 40, math.sin(a) * 1.86), (math.cos(a) * .3, 60, math.sin(a) * .3)], [.34, .28, .1], ed, 4, sub=1)
-    w.spin(21, 52, 2.0, .3, li, 3, 4, detail=True, taper=None)
-    w.part("vamplate"); w.turned([(1.6, 12.6), (3.6, 14), (4.4, 16.4), (3.6, 19), (2.9, 20)], blk, 8); w.collar(18.4, 1.2, 3.6, sil)
-    w.part("horse"); w.tube("neck", [(-2.4, 14, 0), (-5.6, 16.6, 0), (-7.4, 21, 0), (-8.0, 23.4, 0)], [2.0, 2.1, 1.75, 1.5], blk, 7, flat=.7, sub=2); w.tube("head", [(-7.0, 24.2, 0), (-9.4, 23.4, 0), (-11.8, 20.2, 0), (-12, 18.8, 0)], [1.3, 1.6, 1.15, .9], blk, 7, flat=.75, sub=2)
-    for g in (1, -1): w.tube("ear", [(-7.4, 24.8, g * .7), (-6.8, 27.2, g * .9)], [.6, .05], blk, 5, sub=1); w.gem((-9.0, 23.8, g * 1.15), .5, li, (0, 0, g), long=.8)
-    w.tube("bridle", [(-10.6, 23.2, 0), (-10.4, 21.6, 1.1), (-10.8, 19.8, 0)], .28, sil, 4, True, sub=2)
-    for i, (x, y, tx, ty) in enumerate(((-6.8, 24.8, -4.2, 31.2), (-6.2, 22.4, -2.9, 28.0), (-5.2, 19.8, -2.4, 24.8), (-3.8, 17.4, -1.6, 21.6))): w.leaf((x, y), (tx, ty), 1.25, .5, ma, sil, bow=.7, n=4, z=1.0 * (-1) ** i)
-    w.part("butt"); w.turned([(1.3, -11.8), (2.1, -13), (1.5, -14.8), (.05, -16.7)], sil, 6)
+def kimaris(w):                                                                  # a black knight's lance: a fluted spire out of a warhorse's helm, its mane streaming back over the hand like fire
+    blk, sil, ed, li, st, ma = m("black", (74, 58, 112), dark=.3), m("silver", (190, 172, 214)), edge((246, 228, 250)), glow((255, 60, 130), (255, 200, 222)), steel((104, 78, 150)), m("mane", (150, 62, 162), rough=.4, metallic=.2, dark=.4)
+    w.part("haft"); w.turned([(1.15, -12), (1.2, 4), (1.4, 14)], blk); w.grip(-3, 8, 1.32, hide((84, 34, 78)), sil, 6)
+    for y in (-4.4, 8): w.collar(y, 1.4, 1.95, sil)
+    w.part("blade"); w.turned([(3.2, 25), (2.9, 30), (2.0, 46), (1.0, 60), (.04, 69)], st, 6, flat=True)
+    for k in range(6): a = k * 1.0472 + .5236; w.tube("ridge", [(math.cos(a) * 3.1, 25.6, math.sin(a) * 3.1), (math.cos(a) * 1.98, 46, math.sin(a) * 1.98), (math.cos(a) * .3, 67, math.sin(a) * .3)], [.38, .3, .1], ed, 4, sub=1)
+    w.spin(27, 60, 2.35, .4, li, 3, 4, detail=True, taper=lambda t: 1 - .4 * t)
+    w.part("vamplate"); w.turned([(1.6, 11), (3.2, 12), (5.4, 14.6), (5.6, 16.4), (4.0, 17.4)], blk, 10); w.collar(14.8, 1.6, 6.0, sil, 10)
+    w.part("horse")
+    w.turned([(3.0, 16.6), (4.0, 18.4), (4.2, 21.2), (3.4, 24.2), (3.6, 26.0), (3.0, 27)], blk, 8, squash=.8); w.collar(25.4, 1.6, 3.9, sil, squash=.85)
+    for g in (1, -1):
+        w.leaf((0, 17.6, g * 2.9), (0, 26.4, g * 3.6), 1.7, .7, sil, None, n=4)                                      # the chamfron down its face
+        for s in (-1, 1): w.gem((s * 2.6, 20.4, g * 2.9), .85, li, (s * .6, 0, g), long=.7)
+    for s in (-1, 1): w.tube("ear", [(s * 2.8, 17.8, 0), (s * 5.0, 15.6, 0), (s * 6.4, 11.6, 0)], [1.25, .95, .05], blk, 6, sub=2)
+    w.part("mane")
+    for i, (x, y, tx, ty, b) in enumerate(((3.6, 25, 10.4, 23.0, 1.0), (3.9, 22.6, 12.4, 18.4, 1.2), (4.0, 20.2, 12.8, 13.0, 1.3), (3.9, 18.2, 11.0, 8.0, 1.2), (3.4, 16.8, 8.0, 4.6, .9))): w.leaf((x, y), (tx, ty), 1.5, .6, ma, sil if i % 2 else None, bow=b, n=5, z=.7 * (-1) ** i)
+    for i, (x, y, tx, ty) in enumerate(((3.8, 23.4, 9.0, 20.2), (4.0, 19.6, 9.4, 13.0))): w.leaf((x, y), (tx, ty), .8, .95, li, None, bow=.8, n=4)
+    w.part("butt"); w.turned([(1.3, -11.8), (2.3, -13), (1.6, -14.8), (.05, -17.6)], sil, 6)
 
 
-def amdusias(w):                                                                 # an alicorn rapier: the unicorn's twisted horn for a blade, a strung lyre for a guard
-    pe, gold, li, sil, ed = m("horn", (232, 212, 238), rough=.3, metallic=.25, dark=.4), m("gold", (206, 164, 84)), glow((255, 130, 255), (255, 232, 255)), m("silver", (206, 192, 220)), edge()
-    w.part("grip"); w.grip(-8.4, 1, 1.1, hide((112, 62, 134)), gold, 5)
-    w.part("blade"); rings = []
-    from mathutils import Vector as V
-    for i in range(23):
-        t = i / 22; r = 1.75 * (1 - t) ** .8 + .03; a = t * 9.4; rings.append([V((r * (1 if k % 2 == 0 else .62) * math.cos(a + k * 1.0472), 7.6 + 35.3 * t, r * (1 if k % 2 == 0 else .62) * math.sin(a + k * 1.0472))) for k in range(6)])
+def amdusias(w):                                                                 # an alicorn rapier: the unicorn's twisted horn wound with gold for a blade, a strung lyre for a guard, a lock of its mane at the pommel
+    pe, gold, li, ed = m("horn", (244, 230, 248), rough=.3, metallic=.2, dark=.5), m("gold", (224, 178, 88)), glow((236, 120, 255), (255, 232, 255)), edge()
+    mane, m2 = m("mane", (176, 128, 226), metallic=.1, rough=.5, dark=.45), m("mane2", (120, 188, 236), metallic=.1, rough=.5, dark=.45)
+    w.part("grip"); w.grip(-8.4, 1, 1.15, hide((112, 62, 154)), gold, 5)
+    w.part("blade"); rings = []; from mathutils import Vector as V
+    R = lambda t: 2.15 * (1 - t) ** .75 + .03
+    for i in range(29): t = i / 28; r = R(t); a = t * 11.4; rings.append([V((r * (1 if k % 2 == 0 else .58) * math.cos(a + k * 1.0472), 8.4 + 37 * t, r * (1 if k % 2 == 0 else .58) * math.sin(a + k * 1.0472))) for k in range(6)])
     w.solid(rings, [pe, ed], lambda k: 0)
-    w.tube("glow", [(math.cos(i / 40 * 9.4 + .52) * (1.75 * (1 - i / 44) ** .8) * .66, 8 + 31 * i / 40, math.sin(i / 40 * 9.4 + .52) * (1.75 * (1 - i / 44) ** .8) * .66) for i in range(41)], .26, li, 4, True, sub=1)
-    w.part("lyre"); w.turned([(1.5, .8), (2.4, 1.8), (1.9, 3.2)], gold, 8)
-    for s in (-1, 1): w.tube("arm", [(s * 1.4, 2.2, 0), (s * 4.8, 2.8, 0), (s * 6.0, 6.2, 0), (s * 4.4, 9.4, 0), (s * 5.4, 12.6, 0), (s * 7.4, 12.4, 0), (s * 7.0, 11, 0)], [.95, .95, .85, .75, .65, .5, .1], gold, 6, sub=3)
-    w.tube("yoke", [(-4.6, 9.8, 0), (0, 9.2, 0), (4.6, 9.8, 0)], [.55, .7, .55], gold, 6, sub=2); w.turned([(1.6, 7), (2.3, 8), (2.2, 9.4), (1.7, 10.4)], gold, 8)
-    for x in (-3.6, -2.7, 2.7, 3.6): w.tube("string", [(x, 3, 0), (x, 9.6, 0)], .13, li, 4, sub=1)
-    w.part("bow"); w.tube("bow", [(-4.2, 2.6, 0), (-5.4, -1, 0), (-4.2, -5.6, 0), (-1.2, -8.6, 0)], [.6, .6, .55, .5], sil, 6, sub=3)
-    w.part("pommel"); w.turned([(1.2, -8.2), (1.9, -9.2), (.9, -10.7)], gold, 6)
+    for q, mt, th in ((.52, li, .34), (2.62, gold, .3), (4.71, li, .34)): w.tube("wire", [(math.cos(i / 44 * 10.6 + q) * R(i / 47) * .66, 8.6 + 34.4 * i / 44, math.sin(i / 44 * 10.6 + q) * R(i / 47) * .66) for i in range(45)], th, mt, 4, True, sub=1)
+    w.part("lyre"); w.turned([(1.5, .8), (2.6, 1.8), (2.0, 3.4)], gold, 8)
+    for s in (-1, 1): w.tube("arm", [(s * 1.4, 2.2, 0), (s * 5.4, 2.6, 0), (s * 7.0, 6.2, 0), (s * 5.2, 10.0, 0), (s * 6.2, 13.8, 0), (s * 9.0, 14.0, 0), (s * 8.8, 11.8, 0), (s * 7.6, 12.0, 0)], [1.05, 1.1, 1.0, .85, .75, .65, .45, .08], gold, 6, sub=3)
+    w.tube("yoke", [(-5.4, 10.6, 0), (0, 9.6, 0), (5.4, 10.6, 0)], [.6, .8, .6], gold, 6, sub=2); w.turned([(1.8, 7.2), (2.7, 8.4), (2.6, 10), (1.9, 11.4)], gold, 8)
+    for g in (1, -1): w.gem((0, 9.2, g * 2.5), .95, li, (0, 0, g), setting=gold)
+    for x in (-4.4, -3.5, -2.6, 2.6, 3.5, 4.4): w.tube("string", [(x, 3, 0), (x, 10.2, 0)], .15, li, 4, sub=1)
+    w.part("bow"); w.tube("bow", [(-4.6, 2.4, 0), (-6.0, -1, 0), (-4.6, -5.8, 0), (-1.2, -8.8, 0)], [.7, .7, .6, .5], gold, 6, sub=3)
+    w.part("pommel"); w.turned([(1.2, -8.2), (2.0, -9.2), (1.3, -10.7)], gold, 6)
+    for i, (x, y, b) in enumerate(((-2.2, -17.4, .9), (.4, -19.4, -.8), (2.8, -17.0, .9))): w.leaf((x * .2, -10), (x, y), 1.25, .55, m2 if i == 1 else mane, None, bow=b, n=5, z=(i - 1) * .3)
 
 
-def decarabia(w):                                                                # a pincer: a great serrated claw and a small one that closes on it, a starfish on the joint
-    sh, gold, ed, li, st, pa = m("shell", (190, 108, 52), scales=(1.6, 1.6), metallic=.25, rough=.4), m("gold", (206, 164, 92)), edge((255, 246, 218)), glow((255, 220, 110), (255, 250, 214)), steel((206, 168, 112)), m("pale", (238, 214, 166), metallic=.1, rough=.5, dark=.45)
-    w.part("grip"); w.grip(-9, 0, 1.4, hide((106, 66, 34)), gold, 5); w.collar(-10, 1.3, 2.0, gold)
-    w.part("joint"); w.turned([(1.6, -.4), (3.4, 1), (4.2, 3.6), (3.6, 6.4), (2.2, 7.6)], sh, 8, squash=.75)
+def decarabia(w):                                                                # a pincer: a great serrated claw and a small one that closes on it, a starfish with a pearl on the joint
+    sh, gold, ed, li, pa, kn = m("shell", (222, 104, 50), scales=(2.4, 2.4), metallic=.25, rough=.35, dark=.3), m("gold", (232, 184, 92)), edge((255, 246, 218)), glow((255, 214, 96), (255, 250, 214)), m("pale", (250, 222, 170), metallic=.1, rough=.5, dark=.5), m("knob", (166, 58, 34), rough=.4, metallic=.25)
+    w.part("grip"); w.grip(-9, 0, 1.4, hide((40, 108, 116)), gold, 5); w.collar(-10.2, 1.5, 2.1, gold); w.turned([(.05, -13), (1.3, -11.6), (.9, -10)], pa, 6)
+    w.part("joint"); w.turned([(1.6, -.6), (3.8, 1), (4.8, 3.8), (4.0, 6.8), (2.2, 8.2)], sh, 8, squash=.75)
     def jaw(back, inn, bite, th):
-        w.blade(inn, back, th, sh, ed, n=13, bev=.24, spine=.8, back=pa)
-        for (x, y), (tx, ty) in bite: w.tube("tooth", [(x, y, 0), (tx, ty, 0)], [.85, .05], ed, 5, sub=1)
+        w.blade(inn, back, th, sh, ed, n=14, bev=.2, spine=.85, back=pa)
+        for (x, y), (tx, ty) in bite: w.tube("tooth", [(x, y, 0), (tx, ty, 0)], [1.1, .05], ed, 5, sub=1)
     w.part("blade")
-    jaw([(-3.0, 3.4), (-7.8, 8), (-9.4, 16), (-7.0, 24), (.4, 30.5)], [(-.4, 5.6), (-2.6, 10), (-3.4, 16.4), (-1.6, 23.6), (.4, 30.5)], (((-2.9, 11), (-.6, 12)), ((-3.6, 15), (-1.0, 16)), ((-3.2, 19), (-.8, 20))), 1.5)
-    jaw([(3.2, 3.8), (7.0, 8), (8.0, 14), (6.0, 19.6), (2.0, 23.4)], [(.8, 5.8), (2.8, 9.6), (3.6, 14), (3.0, 18.6), (2.0, 23.4)], (((3.2, 11.4), (1.4, 12.4)), ((3.7, 15), (1.8, 15.8))), 1.25)
+    jaw([(-3.2, 3.4), (-9.0, 8), (-11.4, 17), (-9.0, 26), (.8, 33)], [(-.4, 6.0), (-3.0, 10.6), (-4.2, 17.4), (-2.2, 25.2), (.8, 33)], (((-3.0, 10.6), (-.4, 12)), ((-3.9, 14.4), (-1.0, 15.6)), ((-3.9, 18.4), (-1.0, 19.6)), ((-3.0, 22.4), (-.4, 23.4))), 1.9)
+    jaw([(3.4, 3.8), (8.4, 8), (9.8, 14.6), (7.6, 21), (2.6, 25.4)], [(.8, 6.2), (3.2, 10), (4.2, 14.8), (3.6, 20), (2.6, 25.4)], (((3.4, 11.4), (1.2, 12.6)), ((4.1, 15.2), (1.6, 16.2)), ((3.8, 19), (1.8, 19.8))), 1.6)
     w.part("spines")
-    for x, y, tx, ty in ((-8.2, 11, -10.6, 12.6), (-9.0, 16, -11.4, 18.2), (7.6, 11, 9.8, 12.4)): w.tube("spine", [(x + (.9 if x < 0 else -.9), y, 0), (tx, ty, 0)], [1.0, .05], pa, 5, sub=1)
+    for x, y, tx, ty in ((-8.4, 9, -12.4, 9.6), (-10.4, 14, -14.2, 16), (-10.4, 19.6, -13.6, 22.6), (7.8, 9.4, 11.4, 10.6), (9.0, 15, 12.2, 17.4)): w.tube("spine", [(x, y, 0), (tx, ty, 0)], [1.3, .05], pa, 5, sub=1)
+    w.part("knobs")
+    for x, y in ((-6.6, 12), (-7.6, 17.4), (-6.4, 23), (6.0, 12.4), (6.4, 17.4)):
+        for g in (1, -1): w.gem((x, y, g * 1.7), .8, kn, (0, 0, g))
     w.part("star")
     for g in (1, -1):
-        for k in range(5): a = 1.5708 + k * 1.2566; w.leaf((0, 3.4, g * 2.7), (math.cos(a) * 3.6, 3.4 + math.sin(a) * 3.6, g * 2.9), .9, .55, gold, None, n=2)
-        w.gem((0, 3.4, g * 3.0), .75, li, (0, 0, g))
+        for k in range(5): a = 1.5708 + k * 1.2566; w.leaf((0, 3.6, g * 3.1), (math.cos(a) * 5.0, 3.6 + math.sin(a) * 5.0, g * 3.2), 1.25, .7, gold, pa, n=3)
+        w.gem((0, 3.6, g * 3.7), 1.15, li, (0, 0, g), setting=gold)
 
 
-def seere(w):                                                                    # a horseman's sabre: long, curved, one clean edge; a winged knuckle guard, a streaming scarf
-    gold, st, ed, li, wh, si = m("gold", (212, 176, 96)), steel((206, 208, 198)), edge((255, 255, 246)), glow((190, 255, 236), (250, 255, 252)), m("feather", (244, 242, 226), metallic=.15, rough=.5, dark=.45), m("silk", (72, 128, 112), metallic=0, rough=.7)
-    w.part("grip"); w.grip(-26.4, -17, 1.15, hide((58, 92, 84)), gold, 5)
-    w.part("blade"); w.blade([(-1.8, -15.4), (-2.6, -4), (-2.4, 12), (0, 27), (5.2, 38.5)], [(1.5, -15.4), (1.0, -4), (1.2, 12), (2.9, 24), (5.2, 38.5)], .8, st, ed, n=16, bev=.4, core=(li, .64, .74, .04, .78, "line"), tip=.1)
-    w.part("guard"); w.turned([(1.4, -17), (2.4, -16), (2.2, -14.6), (1.4, -13.4)], gold, 8, squash=.8)
-    w.tube("bow", [(-1.6, -15.8, 0), (-5.0, -16.6, 0), (-6.0, -20.6, 0), (-4.4, -25, 0), (-1.2, -27.2, 0)], [.8, .8, .75, .65, .55], gold, 6, sub=3)
-    for x, y in ((7.2, -9.4), (7.8, -12.6), (6.6, -15.4)): w.leaf((1.2, -15.6), (x, y), 1.05, .3, wh, gold, bow=.8, n=4)
-    for i in range(2): w.leaf((-3.4 - i * 1.4, -16.4 - i * 1.2), (-8.0, -13.4 - i * 3.0), .8, .26, wh, gold, bow=-.4, n=3)
-    w.part("pommel"); w.turned([(1.2, -26.2), (1.9, -27.2), (1.0, -28.4)], gold, 6); w.tube("scarf", [(.4, -27.6, 0), (2.4, -28.4, .3), (4.4, -27, .5), (6.8, -28.4, .4), (9.0, -27.2, .2)], [.4, .8, .9, .75, .05], si, 4, flat=.25, sub=3)
-
-
-def andromalius(w):                                                              # a seeker's spear: a serpent winds up the haft and holds the leaf blade in its jaws
-    dk, sil, st, ed, li, sn, bn = m("haft", (44, 44, 88)), m("silver", (166, 172, 208)), steel((128, 134, 184)), edge(), glow((140, 160, 255), (232, 238, 255)), m("snake", (116, 128, 214), scales=(.8, .9), rough=.3, dark=.25), horn((232, 228, 214))
-    w.part("haft"); w.turned([(.95, -10), (1.0, 8), (.95, 38)], dk); w.grip(4, 14, 1.08, hide((34, 32, 64)), sil, 5)
-    for y in (2.8, 14): w.collar(y, 1.2, 1.5, sil)
-    w.part("snake"); w.spin(-8.4, 2.6, 1.5, .6, sn, 2.2, 6, taper=lambda t: .1 + .9 * min(1, t * 2.2)); w.spin(15.4, 34, 1.65, .85, sn, 3.75, 7, phase=.6)
-    w.part("head"); w.turned([(1.6, 33), (2.3, 35), (2.6, 37.4), (2.0, 39.4)], sn, 8, squash=.8)
+def seere(w):                                                                    # a desert horseman's khopesh: a straight shank that swells into a sickle, the edge on its outside; the winged horse's wings for a guard, an ankh below
+    gold, st, ed, li, wh, tq = m("gold", (230, 184, 84)), steel((214, 220, 214)), edge((255, 255, 246)), glow((110, 255, 226), (232, 255, 248)), m("feather", (250, 246, 230), metallic=.15, rough=.5, dark=.5), m("turquoise", (38, 158, 150), metallic=.2, rough=.35, dark=.4)
+    w.part("grip"); w.grip(-26.4, -17, 1.2, hide((30, 104, 100)), gold, 5)
+    w.part("blade"); w.blade([(-1.5, -14.6), (-1.4, -5), (-1.2, 3), (-6.2, 9), (-8.2, 17), (-4.6, 26), (4.6, 30.6)], [(1.5, -14.6), (1.4, -5), (1.4, 4), (-.6, 9.6), (-2.6, 17), (-.4, 23), (4.6, 30.6)], .95, st, ed, n=22, bev=.34, core=(li, .58, .72, .36, .86, "line"), back=gold, tip=.1)
+    w.part("shank")
+    for y in (-11, -6.4, -1.8): w.collar(y, 1.5, 1.95, gold if y != -6.4 else tq, 8, squash=.7)
+    w.tube("barb", [(1.2, 3.2, 0), (3.6, 4.8, 0), (4.4, 7.4, 0)], [.9, .7, .05], gold, 5, sub=2)
+    w.part("guard"); w.turned([(1.4, -17.2), (2.6, -16), (2.5, -14.4), (1.5, -13)], gold, 8, squash=.8)
+    for g in (1, -1): w.gem((0, -15.2, g * 2.0), 1.0, li, (0, 0, g), setting=gold)
     for s in (-1, 1):
-        w.blade([(s * 2.4, 36.4), (s * 3.2, 39.4), (s * 2.2, 43)], [(s * .8, 37.4), (s * 1.6, 40), (s * 2.2, 43)], 1.2, sn, sn, n=5, spine=1.0); w.tube("fang", [(s * 1.9, 41.6, .9), (s * 1.3, 39.6, 1.1)], [.32, .03], bn, 4, sub=1)
-        for g in (1, -1): w.gem((s * 1.3, 36.6, g * 2.0), .5, li, (s * .4, 0, g), long=.7)
-        w.leaf((s * 1.8, 34.4), (s * 4.8, 31.4), 1.1, .35, sn, sil, n=4)
-    w.part("blade"); w.blade([(-1.0, 38.6), (-2.7, 43.6), (-1.8, 49.4), (0, 55)], [(1.0, 38.6), (2.7, 43.6), (1.8, 49.4), (0, 55)], .85, st, ed, True, n=10, core=(li, .43, .57, .1, .76, "runes"))
-    w.part("butt"); w.turned([(1.0, -9.8), (1.6, -10.8), (1.0, -12.2), (.05, -13.6)], sil, 6)
+        for i, (x, y, r) in enumerate(((9.4, -9.6, 1.25), (9.0, -12.6, 1.2), (7.8, -15.2, 1.1), (6.2, -17.4, .95))): w.leaf((s * 1.4, -15.4 - i * .3), (s * x, y), r, .4, wh if i % 2 == 0 else tq, gold, bow=.9 * s, n=4, z=.16 * (-1) ** i)
+    w.part("pommel"); w.turned([(1.3, -26.2), (1.9, -27.2), (1.2, -28.2)], gold, 6); w.tube("ankh", [(0, -28, 0), (1.9, -30, 0), (1.6, -32.4, 0), (0, -33.2, 0), (-1.6, -32.4, 0), (-1.9, -30, 0), (0, -28, 0)], .55, gold, 6, sub=2, cap=False)
 
 
-def haagenti(w):                                                                 # a bull's cleaver: a slab of copper steel with a straight chopping edge, great horns over the hand, the nose ring below
-    cu, st, ed, li, bn, gold = m("copper", (168, 102, 52)), steel((156, 140, 128)), edge(), glow((255, 160, 70), (255, 232, 190)), horn((210, 192, 156), 1.3), m("gold", GOLD)
-    w.part("grip"); w.grip(-13.6, -4, 1.35, hide((86, 50, 28)), cu, 5)
-    w.part("blade"); w.blade([(-3.0, -.6), (-7.6, 4), (-8.6, 18), (-9.2, 30), (-7.6, 34)], [(2.4, -.6), (2.8, 6), (2.8, 18), (3.4, 30), (4.4, 36.5)], 1.15, st, ed, n=12, bev=.24, raw=True, tip=.01, spine=1.0, back=cu, core=(li, .7, .76, .1, .92, "runes"))
-    for y in (6, 27): w.tube("rivet", [(1.2, y, -1.5), (1.2, y, 1.5)], .7, gold, 6, sub=1)
-    w.part("bull"); w.turned([(1.7, -4.2), (2.9, -2.8), (3.3, -.6), (2.6, 1.6)], cu, 8, squash=.85)
+def andromalius(w):                                                              # a seeker's spear: a cobra winds up the haft, opens its hood and holds the leaf blade in its jaws
+    dk, sil, st, ed, li, sn, bn = m("haft", (42, 46, 100)), m("silver", (184, 192, 226)), steel((142, 156, 214)), edge((234, 240, 255)), glow((120, 150, 255), (228, 236, 255)), m("snake", (84, 100, 210), scales=(1.1, 1.2), rough=.3, dark=.25), horn((240, 236, 222))
+    be = m("belly", (206, 212, 240), metallic=.2, rough=.4, ribs=1.0, dark=.4)
+    w.part("haft"); w.turned([(1.0, -10), (1.05, 8), (1.0, 34)], dk); w.grip(4, 14, 1.15, hide((58, 46, 96)), sil, 5)
+    for y in (2.6, 14): w.collar(y, 1.4, 1.7, sil)
+    w.part("snake"); w.spin(-9, 2.4, 1.6, .7, sn, 2.0, 6, taper=lambda t: .1 + .9 * min(1, t * 1.8)); w.spin(15.6, 31, 1.9, 1.05, sn, 3.0, 7, phase=.6)
+    w.part("hood")
+    w.blade([(-1.2, 28), (-5.8, 31.4), (-7.0, 36), (-4.4, 40.6), (-1.8, 42)], [(1.2, 28), (5.8, 31.4), (7.0, 36), (4.4, 40.6), (1.8, 42)], 1.0, sn, sn, True, n=9, bev=.3, tip=.01)
     for g in (1, -1):
-        w.tube("muzzle", [(0, -1.0, g * 2.2), (0, -3.6, g * 3.0)], [1.4, 1.1], cu, 6, sub=1)
-        for s in (-1, 1): w.gem((s * 1.5, -.2, g * 2.7), .5, li, (s * .3, 0, g), long=.7)
-    for s in (-1, 1): w.tube("horn", [(s * 2.4, -1.2, 0), (s * 6.4, -2.4, 0), (s * 9.4, -.4, 0), (s * 10, 3.6, 0)] if s > 0 else [(s * 2.4, -1.4, 0), (s * 6.4, -3.2, 0), (s * 9.6, -4.4, 0), (s * 10.6, -8.2, 0)], [1.5, 1.4, 1.0, .05], bn, 7, sub=3)
-    w.part("ring"); w.collar(-14.4, 1.3, 1.9, gold); w.tube("ring", [(1.4 * math.cos(t / 8 * 6.2832), -15.5 + 1.5 * math.sin(t / 8 * 6.2832), 0) for t in range(9)], .38, gold, 5, sub=1, cap=False)
+        w.leaf((0, 28.6, g * .9), (0, 40, g * 1.5), 2.2, .5, be, None, n=5)
+        for s in (-1, 1): w.tube("eyespot", [(s * 4.4 + 1.1 * math.cos(q * 1.0472), 35.6 + 1.4 * math.sin(q * 1.0472), g * 1.15) for q in range(7)], .3, li, 4, True, sub=1)
+    w.part("head"); w.turned([(1.8, 39), (3.0, 40.8), (3.1, 43), (2.0, 45)], sn, 8, squash=.8)
+    for s in (-1, 1):
+        w.blade([(s * 2.9, 42), (s * 4.2, 45.2), (s * 3.2, 49.6)], [(s * 1.0, 43), (s * 2.2, 45.8), (s * 3.2, 49.6)], 1.4, sn, sn, n=5, spine=1.0); w.tube("fang", [(s * 2.5, 47.4, 1.1), (s * 1.6, 44.8, 1.4)], [.45, .03], bn, 4, sub=1); w.tube("fang", [(s * 2.5, 47.4, -1.1), (s * 1.6, 44.8, -1.4)], [.45, .03], bn, 4, sub=1)
+        for g in (1, -1): w.gem((s * 1.7, 42, g * 2.3), .7, li, (s * .5, 0, g), long=.7)
+    w.part("blade"); w.blade([(-1.2, 44), (-3.5, 50), (-2.4, 57), (0, 64)], [(1.2, 44), (3.5, 50), (2.4, 57), (0, 64)], 1.0, st, ed, True, n=12, bev=.28, core=(li, .4, .6, .1, .8, "vein"))
+    w.part("butt"); w.turned([(1.0, -9.8), (1.8, -10.8), (1.1, -12.2), (.05, -14.4)], sil, 6)
 
 
-def furcas(w):                                                                   # an old knight's halberd: axe, spike and hook forged in one, a visored helm for a socket, a torn banner
-    st, ed, sil, li, dk, cl = steel((146, 158, 178)), edge(), m("silver", (178, 188, 204)), glow((190, 230, 255), (250, 253, 255)), m("haft", (74, 82, 98)), m("cloth", (88, 104, 134), metallic=0, rough=.85)
-    w.part("haft"); w.turned([(1.05, -13), (1.1, 6), (1.05, 32)], dk); w.grip(1.4, 11.6, 1.18, hide((62, 58, 66)), sil, 5)
-    for y in (.2, 11.6, 27): w.collar(y, 1.2, 1.65, sil)
-    w.part("blade"); w.blade([(-1.5, 38), (-1.9, 43), (0, 53)], [(1.5, 38), (1.9, 43), (0, 53)], .9, st, ed, True, n=7, core=(li, .43, .57, .08, .7, "runes"))
-    w.blade([(-8.0, 25.2), (-13, 27.4), (-14.8, 33), (-13.4, 38.6), (-9.6, 42)], [(-7.9, 25.3), (-7.6, 28.6), (-7.0, 33), (-7.6, 37.8), (-9.5, 41.9)], .7, st, ed, n=12, bev=.55, tip=.25)
-    w.blade([(-8.0, 29.6), (-8.0, 33), (-8.0, 36.4)], [(-1.4, 31.4), (-1.4, 33.4), (-1.4, 35.6)], .85, st, st, n=3, tip=.01, spine=1.0, bev=.2, core=(li, .3, .5, .1, .9, "runes"))
-    w.part("hook"); w.blade([(1.4, 35.8), (6.4, 36.4), (10.8, 31.4)], [(1.4, 31.4), (5.6, 32.4), (10.8, 31.4)], .8, st, ed, n=7, back=ed)
-    w.part("helm"); w.turned([(1.7, 29), (2.6, 30.4), (2.8, 34.6), (2.3, 37.2), (1.3, 39)], sil, 8)
-    for g in (1, -1): w.tube("visor", [(-1.9, 34.4, g * 2.1), (0, 34.2, g * 2.75), (1.9, 34.4, g * 2.1)], .3, li, 4, True, sub=2); w.tube("crest", [(0, 31, g * 2.6), (0, 35.6, g * 3.1), (0, 39, g * 1.7)], [.4, .5, .1], sil, 5, sub=2)
-    w.part("banner"); from_ = [(1.2, 26.4), (1.2, 17.6)]
-    from mathutils import Vector as V
-    rows = [[V((1.1 + 7.0 * u, 26.4 - 1.4 * u, 1.1 * math.sin(u * 5))), V((1.1 + 7.0 * u, 18.4 + (2.2 if i % 2 else -.6) * u, 1.1 * math.sin(u * 5 + .4))), V((1.1 + 7.0 * u, 18.4 + (2.2 if i % 2 else -.6) * u, 1.1 * math.sin(u * 5 + .4) - .22)), V((1.1 + 7.0 * u, 26.4 - 1.4 * u, 1.1 * math.sin(u * 5) - .22))] for i, u in enumerate((0, .2, .4, .6, .8, 1))]
-    w.solid(rows, [cl], lambda k: 0); w.collar(17.2, 1.1, 1.5, sil)
-    w.part("butt"); w.turned([(1.1, -12.8), (1.8, -13.8), (1.1, -15), (.05, -16.4)], sil, 6)
-
-
-def balam(w):                                                                    # a trident of three flames: wavy blades, a ram, a bull and a man look out below them, a serpent's tail at the foot
-    br, st, ed, li, bn, dk = m("bronze", (166, 92, 42)), steel((176, 132, 96)), edge((255, 238, 204)), glow((255, 130, 40), (255, 236, 176)), horn((196, 168, 128), 1.0), m("haft", (92, 46, 28))
-    w.part("haft"); w.turned([(1.0, -9), (1.05, 10), (1.05, 32)], dk); w.grip(5.6, 15.6, 1.14, hide((98, 40, 20)), br, 5)
-    for y in (4.4, 15.6, 28): w.collar(y, 1.2, 1.6, br)
-    w.part("blade"); wav = lambda s, x0, y0, L, a, k: [(x0 + s * (1.7 * (1 - t) ** .6 + .0) + a * math.sin(t * k) * (1 - t * .5), y0 + L * t) for t in (0, .14, .28, .42, .56, .7, .84, 1)]
-    w.blade(wav(-1, 0, 34, 24, .9, 11), wav(1, 0, 34, 24, .9, 11), .9, st, ed, True, n=16, core=(li, .4, .6, .03, .82, "vein"))
-    for s in (-1, 1): w.blade([(s * 1.4, 33), (s * 5.4, 34.4), (s * 6.6, 38.4), (s * 5.4, 42.4), (s * 6.8, 46.4), (s * 5.6, 50.6)], [(s * 1.4, 36), (s * 3.4, 36.8), (s * 4.0, 39), (s * 3.2, 42.6), (s * 4.9, 46.6), (s * 5.6, 50.6)], .8, st, ed, n=14, core=(li, .5, .66, .2, .86, "vein"))
-    w.part("heads"); w.turned([(1.4, 29.4), (2.5, 31), (2.8, 33.4), (2.0, 35.6)], br, 8)
-    for s in (-1, 1): w.tube("horn", [(s * 2.2, 33, 0), (s * 4.6, 32.6, 0), (s * 5.8, 30, 0), (s * 4.4, 27.8, 0), (s * 3.0, 28.8, 0)], [1.0, .95, .75, .5, .05], bn, 6, sub=3)
+def haagenti(w):                                                                 # a bull's cleaver: a slab of copper steel split by molten cracks, great horns over the hand, the nose ring and a chain below
+    cu, st, ed, li, bn, gold = m("copper", (178, 92, 44)), steel((134, 84, 70)), edge((252, 230, 200)), glow((255, 120, 30), (255, 226, 150)), horn((228, 208, 166), 1.3), m("gold", (222, 172, 70))
+    w.part("grip"); w.grip(-13.6, -4, 1.4, hide((110, 40, 34)), gold, 5)
+    w.part("blade"); w.blade([(-3.0, -.4), (-9.0, 4), (-10.4, 16), (-11.0, 28), (-9.4, 35)], [(3.0, -.4), (3.4, 6), (3.2, 18), (4.2, 28), (6.4, 39)], 1.3, st, ed, n=14, bev=.26, raw=True, tip=.01, spine=1.0, back=gold, core=(li, .56, .7, .08, .92, "bolt"))
+    w.part("spine")
+    for y in (9, 16, 23): w.blade([(3.0, y), (5.6, y + 2.8), (6.6, y + 5.2)], [(3.2, y + 3.6), (4.6, y + 4.4), (6.6, y + 5.2)], .9, gold, ed, n=3, spine=1.0)
+    for y in (6, 31): w.tube("rivet", [(1.6, y, -1.7), (1.6, y, 1.7)], .9, gold, 6, sub=1)
+    w.part("bull"); w.turned([(1.8, -4.6), (3.4, -3.0), (4.0, -.4), (3.2, 2.4), (1.8, 3.6)], cu, 8, squash=.8)
     for g in (1, -1):
-        w.tube("face", [(0, 34, g * 1.9), (0, 31, g * 2.9)], [1.15, .8], br, 6, sub=1)
-        for s in (-1, 1): w.gem((s * .8, 33.2, g * 2.75), .4, li, (s * .3, 0, g), long=.7); w.tube("bull", [(s * 1.0, 34.6, g * 2.0), (s * 2.0, 36.6, g * 3.0)], [.5, .04], bn, 5, sub=1)
-    w.part("butt"); w.tube("tail", [(0, -8.4, 0), (1.0, -9.8, 0), (-.8, -11.2, 0), (.6, -12.7, 0)], [1.05, .85, .6, .04], br, 6, sub=3)
+        w.tube("muzzle", [(0, .4, g * 2.6), (0, -3.2, g * 3.9)], [1.6, 1.5], cu, 7, sub=1); w.tube("nosering", [(-.9, -3.4, g * 5.1), (-.8, -5.0, g * 5.4), (.8, -5.0, g * 5.4), (.9, -3.4, g * 5.1)], .3, gold, 5, sub=2)
+        for s in (-1, 1): w.gem((s * 1.9, .7, g * 3.0), .7, li, (s * .35, 0, g), long=.7); w.tube("nostril", [(s * .7, -3.2, g * 5.2), (s * .75, -3.0, g * 5.35)], .3, GROOVE(), 4, True, sub=1)
+        w.leaf((0, 4.4, g * 1.6), (0, .8, g * 3.1), 1.1, .35, gold, None, n=3)
+    for s in (-1, 1): w.tube("horn", [(s * 2.8, -.8, 0), (s * 7.6, -2.6, 0), (s * 11.4, -1.0, 0), (s * 12.4, 4.0, 0)] if s > 0 else [(s * 2.8, -1.0, 0), (s * 7.6, -3.2, 0), (s * 11.6, -5.0, 0), (s * 13, -9.6, 0)], [1.9, 1.75, 1.25, .05], bn, 7, sub=3); w.collar(-1.9, 1.6, 1.0, gold, 6, s * 3.6)
+    w.part("ring"); w.collar(-14.6, 1.5, 2.1, gold); w.tube("ring", [(1.8 * math.cos(t / 8 * 6.2832), -16.1 + 1.8 * math.sin(t / 8 * 6.2832), 0) for t in range(9)], .45, gold, 5, sub=1, cap=False)
 
 
-def camio(w):                                                                    # a raven's quill as tall as a man: a black vane with a cutting nib, the bird's skull where it joins the haft
-    blk, sil, li, bn, st, ed, fe = m("haft", (44, 50, 64)), m("silver", (148, 162, 188)), glow((110, 180, 255), (228, 242, 255)), horn((214, 212, 204)), steel((78, 92, 116)), edge(), m("vane", (38, 46, 66), rough=.35, metallic=.5, dark=.35, worn=(150, 180, 226))
-    w.part("haft"); w.turned([(1.0, -9), (1.05, 10), (.95, 27)], blk); w.grip(6.8, 16.8, 1.12, hide((30, 32, 44)), sil, 5)
-    for y in (5.6, 16.8): w.collar(y, 1.2, 1.55, sil)
-    w.part("skull"); w.turned([(1.3, 24.4), (2.3, 26.2), (2.4, 28.4), (1.5, 30.4)], bn, 8, squash=.85); w.tube("beak", [(-1.4, 27.6, 0), (-4.6, 27.0, 0), (-7.4, 24.2, 0)], [1.3, .95, .05], m("beak", (52, 54, 64)), 6, sub=3)
-    for g in (1, -1): w.gem((-.7, 28.0, g * 1.9), .62, li, (-.2, 0, g))
-    w.part("blade")
-    w.blade([(-.9, 29), (-4.4, 33.4), (-5.4, 39), (-3.6, 44.4), (1.6, 48.4)], [(.2, 29), (.4, 35), (.6, 40), (1.0, 44.6), (1.6, 48.4)], .7, fe, ed, n=12, bev=.3, spine=1.0)
-    w.blade([(3.4, 32), (4.9, 37), (4.6, 42), (1.6, 48.4)], [(.4, 30), (.5, 36), (.8, 42), (1.6, 48.4)], .7, fe, fe, n=9, bev=.3, spine=1.0)
-    for g in (1, -1): w.tube("shaft", [(0, 28.6, g * .6), (.5, 37, g * .75), (1.4, 46.8, g * .2)], [.5, .42, .08], li, 4, sub=3)
+def furcas(w):                                                                   # an old knight's halberd: axe, spike and hook forged in one, a bearded helm for a socket, frost on the edge, a torn banner
+    st, ed, sil, li, dk, cl = steel((132, 158, 196)), edge((226, 244, 255)), m("silver", (196, 206, 222)), glow((120, 210, 255), (232, 248, 255)), m("haft", (52, 68, 104)), m("cloth", (58, 92, 152), metallic=0, rough=.85, dark=.4)
+    ice, bd = m("ice", (170, 220, 246), metallic=.1, rough=.15, dark=.5), m("beard", (226, 232, 242), metallic=.1, rough=.5, dark=.45)
+    w.part("haft"); w.turned([(1.1, -13), (1.15, 6), (1.1, 32)], dk); w.grip(1.4, 11.6, 1.22, hide((74, 62, 70)), sil, 5)
+    for y in (.0, 11.6, 27.6): w.collar(y, 1.4, 1.8, sil)
+    w.part("blade"); w.blade([(-1.7, 39), (-2.3, 44), (0, 56)], [(1.7, 39), (2.3, 44), (0, 56)], 1.0, st, ed, True, n=8, core=(li, .42, .58, .06, .74, "line"))
+    w.blade([(-7.4, 22.6), (-14.4, 25.2), (-17.4, 33), (-15.2, 41), (-9.4, 45.4)], [(-7.3, 22.8), (-7.6, 27.6), (-6.6, 33), (-7.8, 39.4), (-9.3, 45.2)], .8, st, ed, n=14, bev=.42, tip=.25, core=(li, .62, .8, .16, .84, "bolt"))
+    w.blade([(-8.0, 29.0), (-8.0, 33), (-8.0, 37.0)], [(-1.4, 30.6), (-1.4, 33.4), (-1.4, 36.4)], 1.0, sil, sil, n=3, tip=.01, spine=1.0, bev=.2)
+    w.part("hook"); w.blade([(1.4, 36.4), (7.6, 37.2), (13.2, 30.6)], [(1.4, 31), (6.4, 32.4), (13.2, 30.6)], .9, st, ed, n=8, back=ed)
+    w.part("ice")
+    for x, y, L in ((-12.6, 25.4, 4.2), (-10.6, 24.4, 6.2), (-8.8, 23.4, 3.6), (7.0, 32.2, 4.0), (9.4, 32, 3.0)): w.turned([(.04, y - L), (.7, y - .4), (.5, y + .6)], ice, 5, x=x, flat=True)
+    w.part("helm"); w.turned([(1.8, 29), (2.9, 30.4), (3.2, 34.6), (2.7, 37.6), (1.4, 40)], sil, 8)
+    for s in (-1, 1): w.leaf((s * 2.2, 36.6), (s * 5.4, 43.6), 1.2, .4, bd, sil, bow=.7 * s, n=4)
+    for g in (1, -1):
+        w.tube("visor", [(-2.2, 35.2, g * 2.3), (0, 34.9, g * 3.15), (2.2, 35.2, g * 2.3)], .42, li, 4, True, sub=2); w.tube("crest", [(0, 33.8, g * 3.2), (0, 37, g * 3.4), (0, 40.6, g * 1.9)], [.4, .6, .1], sil, 5, sub=2)
+        for x, L in ((-1.3, 5.4), (0, 7.6), (1.3, 5.4)): w.leaf((x, 33, g * 2.8), (x * .5, 33 - L, g * 1.7), .85, .35, bd, None, n=4)
+    w.part("banner"); from mathutils import Vector as V
+    f = lambda u, d, q: 1.4 * math.sin(u * 5 + q) + d; rag = (0, 1.4, -.8, 2.2, -.4, 2.8, .4)
+    rows = [[V((1.1 + 10.0 * u, 26.8 - 2.0 * u, f(u, 0, 0))), V((1.1 + 10.0 * u, 16.4 + rag[i] + 1.8 * u, f(u, 0, .4))), V((1.1 + 10.0 * u, 16.4 + rag[i] + 1.8 * u, f(u, -.24, .4))), V((1.1 + 10.0 * u, 26.8 - 2.0 * u, f(u, -.24, 0)))] for i, u in enumerate((0, .17, .34, .5, .67, .84, 1))]
+    w.solid(rows, [cl], lambda k: 0); w.collar(15.6, 1.1, 1.6, sil)
+    w.part("butt"); w.turned([(1.1, -12.8), (2.0, -13.8), (1.3, -15.2), (.05, -17.4)], ice, 6, flat=True)
+    w.orbit("orb_snow", (0, 36, 0), (.1, 1, 0), 1.6)
+    for k in range(5): a = k * 1.2566; w.mote((8.4 * math.cos(a), 24 + (k * 3 % 5) * 5, 8.4 * math.sin(a)), .4, li, 1.0)
+
+
+def balam(w):                                                                    # a trident of three flames: an old man's face looks out below them, his beard runs down the haft, a ram's and a bull's horns beside it, a serpent winds up from the foot
+    br, st, ed, li, bn, dk = m("bronze", (206, 116, 50)), steel((214, 120, 62)), edge((255, 240, 206)), glow((255, 120, 30), (255, 232, 160)), horn((222, 198, 156), 1.0), m("haft", (112, 44, 26))
+    gold, sn, bd, fl = m("gold", GOLD), m("snake", (120, 132, 58), scales=(.8, .9), dark=.25), m("beard", (226, 214, 196), metallic=.1, rough=.5, dark=.4), glow((255, 90, 16), (255, 150, 40), 1.0)
+    w.part("haft"); w.turned([(1.05, -9), (1.1, 10), (1.1, 31)], dk); w.grip(5.6, 15.6, 1.2, hide((112, 40, 22)), gold, 5)
+    for y in (4.2, 15.6): w.collar(y, 1.4, 1.75, gold)
+    w.part("snake"); w.spin(-8, 3.6, 1.5, .55, sn, 2.0, 5, taper=lambda t: .3 + .7 * min(1, t * 1.6)); w.tube("snakehead", [(1.5, 3.6, 0), (2.5, 5.0, .3), (3.0, 7.0, .5)], [.6, .95, .35], sn, 6, sub=2)
+    w.part("blade"); wav = lambda s, y0, L, a, k, r: [(s * r * (1 - t) ** .55 + a * math.sin(t * k) * (1 - t * .5), y0 + L * t) for t in (0, .14, .28, .42, .56, .7, .84, 1)]
+    w.blade(wav(-1, 35, 24, 1.1, 10, 2.3), wav(1, 35, 24, 1.1, 10, 2.3), 1.0, st, ed, True, n=16, bev=.24, core=(li, .38, .62, .03, .84, "vein"))
+    for s in (-1, 1): w.blade([(s * 1.6, 33), (s * 6.6, 34.0), (s * 8.4, 38.6), (s * 6.8, 43.4), (s * 8.6, 48), (s * 6.8, 53)], [(s * 1.6, 36.6), (s * 4.0, 37), (s * 5.0, 39.6), (s * 3.6, 43.6), (s * 5.8, 48), (s * 6.8, 53)], .9, st, ed, n=14, core=(li, .5, .68, .2, .86, "vein"))
+    w.part("fire")
+    for x, y, tx, ty, r, b in ((-3.0, 37, -3.6, 46, 1.0, .5), (3.0, 37, 3.6, 46, 1.0, -.5), (-1.8, 36, -2.6, 41.6, .8, -.4), (1.8, 36, 2.6, 41.6, .8, .4)): w.leaf((x, y), (tx, ty), r, .5, fl, None, bow=b, n=3)
+    w.part("heads"); w.turned([(1.4, 28), (2.7, 30), (3.1, 33.2), (2.5, 35.4), (1.5, 36.8)], br, 8); w.collar(35.2, 1.3, 2.9, gold)
+    for s in (-1, 1):
+        w.tube("ram", [(s * 2.4, 33.6, 0), (s * 5.4, 33.4, 0), (s * 7.2, 30.4, 0), (s * 5.8, 27.4, 0), (s * 3.8, 28.2, 0), (s * 4.4, 30.2, 0)], [1.35, 1.3, 1.1, .85, .55, .06], bn, 6, sub=2)
+    for g in (1, -1):
+        w.tube("nose", [(0, 33.4, g * 2.6), (0, 31.2, g * 3.5)], [.5, .7], br, 5, sub=1); w.tube("brow", [(-2.0, 33.4, g * 2.6), (0, 32.9, g * 3.3), (2.0, 33.4, g * 2.6)], [.4, .5, .4], bd, 5, sub=2)
+        for s in (-1, 1): w.gem((s * 1.05, 32.4, g * 2.95), .5, li, (s * .3, 0, g), long=.7); w.tube("bull", [(s * 1.2, 34.6, g * 2.2), (s * 2.6, 36.0, g * 3.2), (s * 2.8, 38.4, g * 3.4)], [.6, .5, .04], bn, 5, sub=1)
+        for x, L, r in ((-1.5, 6.2, .8), (0, 9.2, 1.0), (1.5, 6.2, .8)): w.leaf((x, 30.6, g * 2.6), (x * .5, 30.6 - L, g * 1.5), r, .4, bd, None, bow=.25 * (1 if x > 0 else -1), n=4)
+    w.part("butt"); w.collar(-9.8, 1.2, 1.7, gold); w.tube("tail", [(0, -9.6, 0), (1.2, -11, 0), (-.9, -12.4, 0), (.7, -14, 0)], [1.1, .9, .6, .04], sn, 6, sub=3)
+    w.orbit("orb_embers", (0, 44, 0), (.08, 1, 0), 2.4)
+    for k in range(5): a = k * 1.2566; w.mote((9.6 * math.cos(a), 38 + (k * 3 % 5) * 3.2, 9.6 * math.sin(a)), .45, li, 1.4)
+
+
+def camio(w):                                                                    # a raven's quill as tall as a man: a vane of overlapping black feathers with a cutting side, the bird's skull below it, a claw round a blue light at the foot
+    blk, sil, li, bn, st, ed = m("haft", (40, 48, 70)), m("silver", (158, 174, 206)), glow((80, 160, 255), (214, 236, 255)), horn((226, 222, 210)), steel((66, 84, 122)), edge((214, 232, 255))
+    fe, f2 = m("vane", (40, 54, 92), rough=.3, metallic=.5, dark=.4, worn=(150, 186, 240)), m("vane2", (62, 52, 112), rough=.3, metallic=.5, dark=.4, worn=(180, 160, 240))
+    w.part("haft"); w.turned([(1.05, -9), (1.1, 10), (1.0, 27)], blk); w.grip(6.8, 16.8, 1.2, hide((44, 42, 62)), sil, 5)
+    for y in (5.4, 16.8): w.collar(y, 1.4, 1.75, sil)
+    w.part("skull"); w.turned([(1.4, 24.6), (2.7, 26.4), (3.0, 28.8), (2.2, 31), (1.2, 32)], bn, 8, squash=.85)
+    w.tube("beak", [(-1.8, 28.6, 0), (-5.6, 28.4, 0), (-8.8, 26.4, 0), (-10, 23.8, 0)], [1.7, 1.4, .85, .05], m("beak", (58, 62, 82)), 6, sub=3); w.tube("jaw", [(-1.6, 26.8, 0), (-4.8, 26.2, 0), (-7.4, 24.6, 0)], [1.0, .7, .05], bn, 6, sub=2)
+    for g in (1, -1): w.gem((-1.0, 29.2, g * 2.3), .85, li, (-.2, 0, g), setting=sil)
+    w.part("blade"); w.blade([(-1.0, 31), (-5.4, 35.4), (-7.0, 42), (-5.4, 50), (1.8, 58)], [(.2, 31), (.2, 37), (.4, 44), (.9, 51), (1.8, 58)], .8, st, ed, n=14, bev=.34, spine=1.0)
+    w.part("vane")
+    for i in range(8):
+        t = i / 7; y = 32 + 21 * t; w.leaf((.4 + .8 * t, y), (6.8 - 3.6 * t * t, y + 6.4 - 1.0 * t), 1.55 - .45 * t, .4, fe if i % 2 else f2, None, bow=-.7, n=4, z=.18 * (1 if i % 2 else -1))
+    for i in range(6):
+        t = i / 5; y = 34 + 16 * t
+        for g in (1, -1): w.leaf((-.2 + .6 * t, y, g * .85), (-4.0 + 1.6 * t, y + 5.0, g * .75), 1.0, .2, fe if i % 2 else f2, None, bow=.4, n=2)
+    for g in (1, -1): w.tube("shaft", [(0, 31, g * .8), (.5, 41, g * 1.05), (1.7, 56, g * .25)], [.62, .5, .08], li, 4, sub=3)
     w.part("feathers")
-    for s, x, y in ((1, 7.6, 25.8), (1, 6.8, 22.4), (1, 5.2, 19.6), (-1, -4.0, 19.4)): w.leaf((s * .9, 26.4), (x, y), 1.05, .28, fe, sil, bow=.7 * s, n=4)
-    w.part("butt"); w.collar(-9.6, 1.1, 1.5, sil); w.blade([(-.9, -9), (-.8, -10.8), (0, -12.6)], [(.9, -9), (.8, -10.8), (0, -12.6)], .7, st, ed, True, n=4)
+    for k in range(9):
+        a = k * .698; c, z = math.cos(a), math.sin(a); L = 7.2 if k % 2 else 5.4; w.leaf((c * 1.4, 25.6, z * 1.4), (c * 4.4, 25.6 - L, z * 4.4), 1.15, .3, fe if k % 2 else f2, sil if k % 3 == 0 else None, n=3, face=90 - math.degrees(a))
+    w.part("butt"); w.collar(-10, 1.4, 1.75, sil); w.turned([(.05, -14.6), (1.15, -12.9), (.05, -11.2)], li, 6, flat=True)
+    for k in range(3): a = 2.094 * k; w.tube("claw", [(math.cos(a) * .9, -9.8, math.sin(a) * .9), (math.cos(a) * 2.1, -11.8, math.sin(a) * 2.1), (math.cos(a) * 1.7, -14.2, math.sin(a) * 1.7), (math.cos(a) * .3, -15.6, math.sin(a) * .3)], [.6, .6, .45, .04], blk, 5, sub=2)
+    w.orbit("orb_plumes", (0, 44, 0), (.1, 1, .05), -1.8)
+    for k in range(3): a = k * 2.094; c, z = math.cos(a), math.sin(a); y = 36 + k * 6; w.leaf((c * 10, y, z * 10), (c * 9.4 - z * 4.4, y + 2.0, z * 9.4 + c * 4.4), .95, .2, li, None, bow=.4, n=3)
 
 
-def murmur(w):                                                                   # the death drum: a flanged mace whose head is a drum between two skins, a crowned skull on top
-    pu, br, bn, li, ir, ed = m("haft", (74, 48, 108)), m("silver", (156, 140, 180)), horn((222, 212, 190), 3), glow((200, 110, 255), (246, 226, 255)), m("iron", (84, 72, 104)), edge()
-    w.part("haft"); w.turned([(1.15, -10), (1.2, 6), (1.3, 26)], pu); w.grip(-3, 8, 1.3, hide((44, 30, 60)), br, 5)
-    for y in (-4.2, 8, 23): w.collar(y, 1.3, 1.85, br)
-    w.part("drum"); w.turned([(2.2, 25), (5.0, 26.4), (5.4, 28), (4.6, 32.4), (5.4, 36.8), (5.0, 38.4), (2.4, 39.4)], pu, 12); w.collar(26.2, 1.8, 5.9, br, 12); w.collar(36.8, 1.8, 5.9, br, 12)
-    for k in range(12): a = k * .5236; b = a + .2618; w.tube("cord", [(math.cos(a) * 5.4, 28, math.sin(a) * 5.4), (math.cos(b) * 4.75, 32.4, math.sin(b) * 4.75), (math.cos(a + .5236) * 5.4, 36.8, math.sin(a + .5236) * 5.4)], .22, bn, 4, True, sub=1)
-    w.part("blade")
-    for k in range(6):
-        a = k * 1.0472; c, z = math.cos(a), math.sin(a)
-        from mathutils import Vector as V
-        prof = [(4.6, 27.6), (8.6, 29.0), (10.6, 32.4), (8.6, 35.8), (4.6, 37.2)]; rings = []
-        for r, y in prof: rr = 4.4; rings.append([V((c * r, y, z * r)), V((c * (r * .5 + 2.3) - z * .7, y, z * (r * .5 + 2.3) + c * .7)), V((c * rr, y, z * rr)), V((c * (r * .5 + 2.3) + z * .7, y, z * (r * .5 + 2.3) - c * .7))])
-        w.solid(rings, [ir, ed], lambda q: 1 if q in (0, 3) else 0)
-    w.part("skull"); w.turned([(1.8, 38.8), (2.5, 40), (3.0, 42.4), (2.6, 44.8), (1.2, 46)], bn, 8)
+def murmur(w):                                                                   # the death drum: a mace on a dead king's spine, the drum held in his ribs, his crowned skull on top
+    pu, br, bn, li, ir, ed = m("drum", (104, 58, 158)), m("gold", (204, 160, 84)), horn((232, 222, 198), 3), glow((190, 90, 255), (244, 222, 255)), m("iron", (92, 74, 124)), edge((236, 222, 250))
+    w.part("haft"); w.turned([(1.0, -10), (1.05, 8), (1.0, 26)], ir); w.grip(-3, 8, 1.3, hide((66, 38, 92)), br, 5)
+    for y in (-4.4, 8): w.collar(y, 1.5, 1.95, br)
+    w.part("spine")
+    for i in range(6):
+        y = 10.4 + i * 2.35; w.turned([(1.2, y), (1.8, y + .5), (1.75, y + 1.2), (1.2, y + 1.7)], bn, 6)
+        for s in (-1, 1): w.tube("process", [(s * 1.3, y + .9, 0), (s * 3.0, y + .3, 0)], [.6, .05], bn, 5, sub=1)
+    w.part("drum"); w.turned([(2.2, 25), (4.8, 26.2), (5.0, 28), (4.7, 32.4), (5.0, 36.8), (4.8, 38.6), (2.4, 39.6)], pu, 10); w.collar(26.0, 2.0, 5.5, br, 10); w.collar(36.8, 2.0, 5.5, br, 10)
     for g in (1, -1):
-        for s in (-1, 1): w.gem((s * 1.05, 42.2, g * 2.35), .72, li, (s * .25, 0, g))
-        w.tube("teeth", [(-1.0, 40, g * 2.3), (0, 40, g * 2.6), (1.0, 40, g * 2.3)], .4, ir, 4, True, sub=1)
-    for k in range(6): a = k * 1.0472 + .52; w.tube("crown", [(math.cos(a) * 2.3, 44.4, math.sin(a) * 2.3), (math.cos(a) * 3.0, 48.2, math.sin(a) * 3.0)], [.6, .05], br, 4, sub=1)
-    w.part("butt"); w.turned([(1.3, -9.8), (2.1, -10.8), (1.7, -12.4), (.4, -13.1)], br, 6)
-    lt = glow((190, 90, 255), (222, 150, 255), .8)
-    w.orbit("orb_souls", (0, 45.6, 0), (.14, 1, 0), 2.2)                           # the souls he calls circle the skull, their tails behind them
+        w.tube("sign", [(-1.6, 34.2, g * 4.75), (0, 30.4, g * 4.85), (1.6, 34.2, g * 4.75)], .34, li, 4, sub=1); w.tube("sign", [(-1.6, 30.6, g * 4.75), (1.6, 30.6, g * 4.75)], .3, li, 4, sub=1)
+    w.part("ribs")
+    for s in (-1, 1):
+        for g in (1, -1):
+            for y, r in ((28.8, 6.4), (31.8, 7.4), (34.8, 6.8)): w.tube("rib", [(s * 3.4, y + 1.4, -g * .1), (s * r, y + 1.0, g * 1.8), (s * r * .82, y, g * 4.6), (s * 2.4, y - .7, g * 6.0)], [.85, .95, .8, .1], bn, 4, sub=2)
+    w.part("blade")
+    for s in (-1, 1): w.blade([(s * 5.0, 26.4), (s * 9.6, 28.0), (s * 12.4, 32.4), (s * 9.6, 36.8), (s * 5.0, 38.4)], [(s * 5.0, 26.6), (s * 5.2, 29.6), (s * 5.4, 32.4), (s * 5.2, 35.2), (s * 5.0, 38.2)], .9, ir, ed, n=8, bev=.36, tip=.2)
+    w.part("skull"); w.turned([(1.7, 39.2), (2.2, 40.2), (3.4, 42.6), (3.5, 45), (2.6, 47.2), (1.0, 48.2)], bn, 7)
+    for g in (1, -1):
+        for s in (-1, 1): w.gem((s * 1.3, 44, g * 2.75), .95, li, (s * .25, 0, g))
+        w.tube("nose", [(0, 42.9, g * 3.2), (0, 41.9, g * 3.0)], [.12, .4], ir, 4, True, sub=1); w.tube("teeth", [(-1.3, 40.8, g * 2.1), (0, 40.7, g * 2.7), (1.3, 40.8, g * 2.1)], .4, ir, 4, True, sub=1)
+    w.collar(46.0, 1.4, 3.6, br)
+    for k in range(6): a = k * 1.0472 + .52; w.tube("crown", [(math.cos(a) * 3.2, 46.8, math.sin(a) * 3.2), (math.cos(a) * 4.0, 51.6, math.sin(a) * 4.0)], [.85, .05], br, 4, sub=1); w.mote((math.cos(a) * 3.8, 46.8, math.sin(a) * 3.8), .45, li, 1.2)
+    w.part("butt"); w.turned([(1.2, -9.8), (2.2, -11), (2.0, -12.8), (.5, -14)], bn, 7)
+    lt = glow((190, 90, 255), (222, 150, 255), .8); w.orbit("orb_souls", (0, 20, 0), (.14, 1, 0), 2.2)       # the souls he calls circle the drum, their tails behind them
     for k in range(4):
-        a = k * 1.5708; f = lambda q, r, y: (r * math.cos(a - q), y, r * math.sin(a - q)); y = 45.4 + (k % 2) * 1.2; w.tube("soul", [f(-.06, 7.2, y), f(.06, 7.2, y + .1), f(.3, 7.1, y + .2), f(.62, 6.8, y - .2), f(.95, 6.6, y + .4)], [.3, .8, .62, .34, .03], lt, 6, sub=2)
+        a = k * 1.5708; f = lambda q, r, y: (r * math.cos(a - q), y, r * math.sin(a - q)); y = 19.6 + (k % 2) * 3; w.tube("soul", [f(-.06, 6.6, y), f(.06, 6.6, y + .1), f(.34, 6.5, y + .3), f(.68, 6.3, y - .2), f(1.1, 6.0, y + .5)], [.3, .95, .75, .42, .03], lt, 5, sub=1)
 
 
 if __name__ == "__main__":
     out, draft = sys.argv[1], os.environ.get("DRAFT")
     for i in sys.argv[2:] or BOX:
-        A.PLAIN = i in CALM; w = Weapon(3 if draft else 5); wide = globals()[i](w); y0, y1, g = BOX[i]
+        A.PLAIN, A.SOOT = i in CALM, .62 if i in CUSTOM else .3; w = Weapon(3 if draft else 14 if i in CUSTOM else 5); wide = globals()[i](w); y0, y1, g = BOX[i]
         w.done(i, out, (0, g, 0), weights=wide, **(dict(skin=256, bake=512 if draft else 1024) if A.PLAIN else dict(skin=384, bake=384) if draft else {}))
