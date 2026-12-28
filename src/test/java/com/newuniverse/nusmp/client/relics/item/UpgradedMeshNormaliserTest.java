@@ -52,7 +52,7 @@ class UpgradedMeshNormaliserTest {
             List<String> files = new ArrayList<>(List.of(id, id + "_lod"));
             if (id.equals("dawnpiercer_crossbow")) files.addAll(List.of(id + "_pull1", id + "_pull2", id + "_pull3", id + "_charged"));
             for (String f : files) {
-                Path p = RES.resolve("weapon_meshes/up/" + f + ".txt");
+                Path p = com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("weapon_meshes/up/" + f + ".txt"));
                 assertTrue(Files.exists(p), f);
                 float[] place = new float[6];
                 place[5] = Float.NaN;

@@ -28,6 +28,9 @@ final class ClassArmourSelfTests {
         SelfTests.register("classarmour.avatar", s -> worn(new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld())));
         SelfTests.register("classarmour.drops", ClassArmourSelfTests::drops);
         SelfTests.register("classarmour.six", ClassArmourSelfTests::six);
+        SelfTests.register("classarmour.outfits", ClassArmourSelfTests::outfits);
+        SelfTests.register("classarmour.followers", ClassArmourSelfTests::followers);
+        SelfTests.register("classarmour.trust", ClassArmourSelfTests::trust);
     }
 
     private static Result worn(LivingEntity e) {
@@ -57,6 +60,44 @@ final class ClassArmourSelfTests {
         } finally {
             for (int k = 0; k < 4; k++) e.setItemSlot(slot(k), ItemStack.EMPTY);
             ClassArmourBonus.refresh(e);
+        }
+    }
+
+    /** The 46 follower armours: every piece is there, protects, and gives its one or two bonuses and no other. */
+    private static Result followers(MinecraftServer server) {
+        var e = new Husk(EntityType.HUSK, server.overworld());
+        double strength = ClassArmourConfig.strength(), small = ClassArmourConfig.small();
+        int plain = e.getArmorValue();
+        for (var w : com.newuniverse.nusmp.gachaarmour.FollowerArmourRules.ALL) {
+            ClassArmourBoot.wear(e, w.set());
+            for (int k = 0; k < 4; k++) if (!(e.getItemBySlot(slot(k)).getItem() instanceof com.newuniverse.nusmp.gachaarmour.GachaArmourItems.GearItem g) || !g.set().npc().equals(w.card()) || g.getDefense() <= 0) return Result.fail(w.set() + " piece " + k + " is not worn");
+            for (Bonus b : Bonus.values()) if (Math.abs(ClassArmourBonus.value(e, b, 0) - (w.bonuses().contains(b) ? b.full(0) * strength : 0)) > 1e-6) return Result.fail(w.set() + " gives " + ClassArmourBonus.value(e, b, 0) + " of " + b);
+            e.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+            e.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+            for (Bonus b : w.bonuses()) if (Math.abs(ClassArmourBonus.value(e, b, 0) - b.full(0) * small * strength) > 1e-6) return Result.fail("two pieces of " + w.set() + " give " + ClassArmourBonus.value(e, b, 0));
+        }
+        return Result.ok("all " + com.newuniverse.nusmp.gachaarmour.FollowerArmourRules.ALL.size() + " follower armours work (a husk alone has " + plain + " armour)");
+    }
+
+    /** A follower hands over boots and leggings by the time it calls its owner a friend, once. */
+    private static Result trust(MinecraftServer server) {
+        var p = FakePlayerFactory.get(server.overworld(), new GameProfile(UUID.nameUUIDFromBytes("followerarmour_selftest".getBytes()), "[followerarmour_selftest]"));
+        var state = com.newuniverse.nusmp.gacha.GachaService.adminState(p);
+        try {
+            p.getInventory().clearContent();
+            state.setTrust("stonehide", 2);
+            com.newuniverse.nusmp.gacha.FollowerTrust.settle(p, "stonehide");
+            if (!p.getInventory().isEmpty()) return Result.fail("a stranger gives armour away");
+            state.setTrust("stonehide", 10);
+            for (int k = 0; k < 2; k++) com.newuniverse.nusmp.gacha.FollowerTrust.settle(p, "stonehide");
+            java.util.List<String> got = new java.util.ArrayList<>();
+            for (ItemStack s : p.getInventory().items) if (!s.isEmpty()) got.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getPath() + " " + s.getCount());
+            java.util.Collections.sort(got);
+            return got.equals(java.util.List.of("follower_stonehide_boots 1", "follower_stonehide_leggings 1")) ? Result.ok("boots and leggings, each once") : Result.fail("a friend gave " + got);
+        } finally {
+            state.setTrust("stonehide", 0);
+            for (int k = 0; k < 4; k++) state.setMeta("g.stonehide.armour." + k, 0);
+            p.getInventory().clearContent();
         }
     }
 
@@ -97,6 +138,46 @@ final class ClassArmourSelfTests {
         }
         return Result.ok("the six newest bonuses work");
     }
+
+    /** The twelve bonuses only the avatar outfits have, in numbers: a hit of 10 before and after. */
+    private static Result outfits(MinecraftServer server) {
+        if (ClassArmourConfig.strength() != 1) return Result.ok("set bonuses are off or changed");
+        var level = server.overworld();
+        var src = level.damageSources();
+        for (var set : ClassArmourRules.SETS) {
+            if (set.bonus().ordinal() < Bonus.KIMONO.ordinal()) continue;
+            var worn = new Husk(EntityType.HUSK, level);
+            var plain = new Husk(EntityType.HUSK, level);
+            plain.setPos(0, 0, 2);                                                               // yaw 0 looks to +z: in front of the wearer
+            ClassArmourBoot.wear(worn, set);
+            var blow = src.mobAttack(worn);
+            boolean works = switch (set.bonus()) {
+                case KIMONO -> is(14, ClassArmourBonus.after(plain, worn, blow, 10)) && is(10, ClassArmourBonus.after(plain, worn, blow, 10));
+                case FIGHTER -> is(10, ClassArmourBonus.after(plain, worn, blow, 10)) && is(10, ClassArmourBonus.after(plain, worn, blow, 10)) && is(15, ClassArmourBonus.after(plain, worn, blow, 10)) && is(10, ClassArmourBonus.after(plain, worn, blow, 10));
+                case KNIGHT -> {
+                    boolean front = is(8, ClassArmourBonus.after(worn, plain, src.mobAttack(plain), 10));
+                    plain.setPos(0, 0, -2);
+                    yield front && is(10, ClassArmourBonus.after(worn, plain, src.mobAttack(plain), 10));
+                }
+                case RUNE -> is(8, ClassArmourBonus.after(worn, plain, src.indirectMagic(plain, plain), 10)) && is(10, ClassArmourBonus.after(worn, plain, src.mobAttack(plain), 10));
+                case EMBER -> is(0, ClassArmourBonus.after(worn, null, src.onFire(), 10)) && is(10, ClassArmourBonus.after(plain, worn, blow, 10));
+                case STORM -> is(10, ClassArmourBonus.after(plain, worn, blow, 10)) && ClassArmourBonus.value(worn, Bonus.STORM, 0) == 20;
+                case STAR -> is(level.isNight() ? 12 : 10, ClassArmourBonus.after(plain, worn, src.indirectMagic(worn, worn), 10));
+                case SWARM -> { worn.hurt(src.mobAttack(plain), 5); yield ClassArmourBonus.value(worn, Bonus.SWARM, 0) == 3; }     // a husk cannot be poisoned
+                case HEX -> { plain.hurt(blow, 5); yield is(9, ClassArmourBonus.after(worn, plain, src.mobAttack(plain), 10)); }
+                case MAGE_ROBE -> {
+                    var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(worn);
+                    ex.setMagicule(1000);
+                    yield !io.github.manasmods.tensura.util.EnergyHelper.isOutOfEnergy(worn, 0, 100) && is(910, (float) ex.getMagicule());
+                }
+                default -> ClassArmourBonus.value(worn, set.bonus(), 0) > 0;                      // XP and critical hits belong to players: seen in the game only
+            };
+            if (!works) return Result.fail(set.id() + " does not do what it says");
+        }
+        return Result.ok("the bonuses of the twelve plain outfits work");
+    }
+
+    private static boolean is(float want, float got) { return Math.abs(want - got) < 0.01f; }
 
     private static EquipmentSlot slot(int piece) { return new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}[piece]; }
 

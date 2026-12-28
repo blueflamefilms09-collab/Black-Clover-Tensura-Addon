@@ -333,9 +333,29 @@ public class FoundryMobEntity extends PathfinderMob implements Enemy, SoundFamil
         return r;
     }
 
+    /** The slime is as wide as it is tall and the wolf is long: their hitbox follows the body, everyone else keeps the upright one. */
+    @Override
+    protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
+        net.minecraft.world.entity.EntityDimensions d = super.getDefaultDimensions(pose);
+        return switch (foundryId()) {
+            case "swallower_slime" -> d.scale(3.0f, 1.0f);
+            case "bonemask_wolf" -> d.scale(2.0f, 1.0f);
+            default -> d;
+        };
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (IDENTITY.equals(key)) refreshDimensions();
+    }
+
     @Override
     public void die(DamageSource source) {
-        if (!level().isClientSide && level() instanceof ServerLevel sl && !isDeadOrDying()) FoundryAbilityRunner.onDeath(this, sl);
+        if (!level().isClientSide && level() instanceof ServerLevel sl && !isDeadOrDying()) {
+            FoundryAbilityRunner.onDeath(this, sl);
+            if (FoundryRoster.FRESH.containsValue(foundryId()) && !isMinion() && getKillCredit() instanceof net.minecraft.server.level.ServerPlayer p) com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "mega.new_monster", foundryId());
+        }
         super.die(source);
     }
 

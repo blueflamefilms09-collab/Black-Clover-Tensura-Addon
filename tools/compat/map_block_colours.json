@@ -12,6 +12,8 @@
     "grimoire_altar": "COLOR_GREEN",
     "underworld_matter": "COLOR_PURPLE",
     "labyrinth_gate": "COLOR_BLUE",
+    "labyrinth_gate_heart": "COLOR_PURPLE",
+    "labyrinth_gate_pool": "COLOR_PURPLE",
     "labyrinth_exit": "GOLD",
     "relic_pedestal": "COLOR_BLACK",
     "labyrinth_bricks": "DEEPSLATE",

@@ -7,9 +7,9 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
 import static com.newuniverse.nusmp.vfx.client.flow.FlowWet.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
-/** Dice Magic: ivory dice with rounded edges that tumble, bounce and settle, on green felt with a rim of wood, stacks of chips and a flash of gold when the throw is good. */
+/** Dice Magic: the die is thrown, everybody waits, and the eyes that lie on top decide. White dice with black eyes and one red one, in violet magic; as many lights come out of a die as it shows eyes. */
 final class DiceFlow implements FlowTrio {
-    private static final int IVORYD = 0xFFB08E5E, IVORY = 0xFFFFF9E8, PIP = 0xFF1C1220, RED = 0xFFD8242C, REDD = 0xFF7A1018, GOLDD = 0xFF94600E, GOLD = 0xFFFFD868, SUN = 0xFFFFFCE6, FELTD = 0xFF0C5636, FELT = 0xFF34A86C, WOODD = 0xFF4C2410, WOOD = 0xFFA8683A;
+    private static final int IVORYD = 0xFF9A8FB8, IVORY = 0xFFFFFFFF, PIP = 0xFF1C1220, RED = 0xFFD8242C, REDD = 0xFF7A1018, GOLD = 0xFFFFD868, SUN = 0xFFFFFCE6, VIOLET = 0xFFA050FF, LILAC = 0xFFE0C0FF, NIGHT = 0xFF3A1470;
     private static final float[] R = new float[9], G = {-1, -0.82f, 0.82f, 1};
 
     /** Sets the way the next die lies: turned by a round the axis. Its six looks along +y. */
@@ -29,49 +29,55 @@ final class DiceFlow implements FlowTrio {
                 m.node(x + s * (nx * h + R[u] * sa + R[v] * sb), y + s * (ny * h + R[u + 1] * sa + R[v + 1] * sb), z + s * (nz * h + R[u + 2] * sa + R[v + 2] * sb), 0.4f, 0.4f, c);
             }
             m.net(MOON, false, w); int many = f == 2 ? 6 : f == 3 ? 1 : f == 0 ? 2 : f == 1 ? 5 : f == 4 ? 3 : 4;
-            for (int i = 0; i < many; i++) { float a, b; if (many % 2 == 1 && i == many - 1) a = b = 0; else { a = i % 2 == 0 ? -0.5f : 0.5f; b = i < 2 ? a : i < 4 ? -a : 0; if (many == 6 || many == 4 || many == 5) b = i < 2 ? -0.5f : i < 4 ? 0.5f : 0; } float e = many == 1 ? 0.30f : 0.165f, h = 1.014f;
+            for (int i = 0; i < many; i++) { float a, b; if (many % 2 == 1 && i == many - 1) a = b = 0; else { a = i % 2 == 0 ? -0.5f : 0.5f; b = i < 2 ? a : i < 4 ? -a : 0; if (many == 6 || many == 4 || many == 5) b = i < 2 ? -0.5f : i < 4 ? 0.5f : 0; } float e = many == 1 ? 0.34f : 0.19f, h = 1.014f;
                 for (int k = 0; k < 4; k++) { float o = a + (k % 2 == 0 ? -e : e), q = b + (k < 2 ? -e : e); m.node(x + s * (nx * h + R[u] * o + R[v] * q), y + s * (ny * h + R[u + 1] * o + R[v + 1] * q), z + s * (nz * h + R[u + 2] * o + R[v + 2] * q), 0.4f, 0.4f, many == 1 && !red ? RED : pip); } m.net(MOON, false, 2); }
         }
     }
-    /** A gaming chip, or a stack of {@code high} of them, that looks along n. */
-    private static void chips(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, int high, int salt) {
-        if (r < 0.02f) return; float h = 0.30f * r; int n = m.some(12, 6); boolean few = m.some(100, 0) < 45; if (few) { h *= high; high = 1; }
-        for (int k = 0; k < high; k++) { int c = (k + salt) % 3 == 0 ? RED : (k + salt) % 3 == 1 ? 0xFF2A5AB8 : 0xFF1E8A54; m.ring(k * h, r, blend(c, 0xFF000000, 0.45f)); m.ring(k * h + 0.45f * h, r, c); m.ring(k * h + 0.5f * h, r, IVORY); m.ring(k * h + 0.95f * h, r, k == high - 1 ? SUN : IVORYD); if (k == high - 1) { m.ring(k * h + 0.95f * h, 0.70f * r, c); m.ring(k * h + 0.95f * h, 0.66f * r, IVORY); m.ring(k * h + 0.95f * h, 0.01f, IVORY); } m.turned(MOON, false, x, y, z, nx, ny, nz, n, 0, 0, 0.4f, 0.4f, 0, EVEN); }
+    /** The die lies with the face {@code n} (1 to 6) on top, turned by {@code yaw}, and still has {@code roll} to go round the level axis ax, az. */
+    private static void lie(int n, float yaw, float ax, float az, float roll) {
+        // where the sides that show 6, 1 | 2, 5 | 3, 4 look: each pair is one row of R
+        float c = cos(yaw), s = sin(yaw); int up = n == 6 || n == 1 ? 1 : n == 2 || n == 5 ? 0 : 2; float d = n == 6 || n == 2 || n == 3 ? 1 : -1;
+        for (int g = 0; g < 3; g++) { int k = (g - up + 3) % 3; float x = k == 1 ? c * d : k == 2 ? s : 0, y = k == 0 ? d : 0, z = k == 1 ? -s * d : k == 2 ? c : 0; float cr = cos(roll), sr = sin(roll), dot = (x * ax + z * az) * (1 - cr); R[g * 3] = x * cr + -az * y * sr + ax * dot; R[g * 3 + 1] = y * cr + (az * x - ax * z) * sr; R[g * 3 + 2] = z * cr + ax * y * sr + az * dot; }
     }
+    /** The place of the i-th of n eyes, in halves of a side: 0 across, 1 along. */
+    private static float eyeAt(int i, int n, int axis) { if (n % 2 == 1 && i == n - 1) return 0; float a = i % 2 == 0 ? -0.5f : 0.5f, b = i < 2 ? a : i < 4 ? -a : 0; if (n >= 4) b = i < 2 ? -0.5f : i < 4 ? 0.5f : 0; return axis == 0 ? a : b; }
 
-    /** Critical Roll: two dice tumble out of the hand; they spring off the target to both sides, grow, and clap together on it. */
+    /** The answer: a ring of violet light runs round the die that lies still, and one light rises out of it for every eye it shows. {@code g} 0..1. */
+    private static void answer(MagicMesh m, float x, float y, float z, float s, int n, float g, float t) {
+        if (g <= 0 || g >= 1) return; float on = smooth(g * 6) * (1 - smooth((g - 0.75f) / 0.25f)); m.halo(x, y, z, 0.6f * s, 2.9f * s * on, alpha(n == 6 ? GOLD : VIOLET, 0.75f)); hoop(m, x, y - 0.93f * s, z, 0, 1, 0, 1.95f * s * ease(g * 3), 0.045f * s, 0.03f * s, t * 0.05f, 26, NIGHT, n == 6 ? GOLD : VIOLET, on);
+        for (int i = 0; i < n; i++) { float f = clamp((g - 0.05f * i) / 0.75f), up = ease(f), a = i * TAU / n + 2.2f * up, q = s * (0.35f + 0.85f * up), r = 0.20f * s * smooth(f * 6) * (1 - smooth((f - 0.75f) / 0.25f)), px = x + cos(a) * q, py = y + s * (1 + 2.6f * up), pz = z + sin(a) * q; if (r < 0.01f) continue; m.orb(MOON, false, px, py, pz, r, 0, n == 6 ? SUN : LILAC, EVEN, 9); m.halo(px, py, pz, r, 2.6f * r, alpha(n == 6 ? GOLD : VIOLET, 0.9f)); m.streak(SOFT, true, px, py, pz, -cos(a) * 0.3f * s, -1.1f * s * (1 - f), -sin(a) * 0.3f * s, 0.7f * r, alpha(VIOLET, 0), alpha(n == 6 ? GOLD : VIOLET, 0.9f)); }
+    }
+    /** What the die shows when no roll was sent along. */
+    private static int eyes(int kind, int k) { int n = kind >> 3 * k & 7; return n >= 1 && n <= 6 ? n : k == 0 ? 6 : 3; }
+
+    /** Two dice leave the hand in an arc, bounce twice before the target, roll out and lie still; then the eyes on top light up, rise and go over to the target. {@code kind}: the two rolls, three bits each. */
     @Override public void cast(MagicMesh m, float t, float dur, float L, float p, int kind) {
-        float arrive = 0.42f * dur, go = clamp(t / arrive), h = clamp((t - arrive) / (dur - arrive)), x = L * go * (0.6f + 0.4f * go);
-        for (int k = -1; k <= 1; k += 2) {
-            if (h <= 0) {
-                float a = t * 0.55f + (k + 1) * PI / 2, y = 0.24f * p * cos(a), z = 0.30f * p * sin(a), s = 0.24f * p * smooth(go * 5); m.streak(SOFT, false, x, y, z, -Math.min(x, 2.6f * p), 0, 0, 0.20f * p, alpha(GOLD, 0), alpha(GOLD, 0.75f)); m.streak(SOFT, false, x, y, z, -Math.min(x, 1.8f * p), 0, 0, 0.07f * p, alpha(SUN, 0), alpha(SUN, 0.9f)); turn(0.4f, 0.3f * k, 1, -t * 0.9f + k); die(m, x, y, z, s, k > 0);
-            } else {
-                float out = ease(h / 0.22f), clap = clamp((h - 0.24f) / 0.10f), up = clamp((h - 0.36f) / 0.5f), gone = smooth((h - 0.70f) / 0.28f), s = p * mix(0.24f, 0.46f, out) * (1 - gone), z = k * p * (h < 0.24f ? mix(0.3f, 1.55f, out) : h < 0.36f ? mix(1.55f, 0.47f, clap * clap) : 0.47f + 0.75f * ease(up)), y = p * (0.35f * sin(PI * clamp(h / 0.3f)) + 1.5f * up - 2.1f * up * up); turn(1, 0.25f * k, 0.3f, (1 - out) * 6 * k + (h > 0.36f ? 5 * up * k : 0) + 0.25f * k); die(m, L, y, z, s, k > 0);
-            }
+        float e = clamp(t / dur), go = clamp(e / 0.42f), foot = -0.98f, s = 0.36f * p * (0.7f + 0.3f * smooth(go * 4)) * (1 - smooth((e - 0.88f) / 0.12f)), rest = Math.max(0.5f * L, L - 1.5f * p - 0.3f);
+        for (int k = 0; k < 2; k++) {
+            int n = eyes(kind, k); float side = (k == 0 ? -1 : 1) * p, f = clamp(go * 1.05f - 0.05f * k), run = ease(f) * 0.5f + f * 0.5f, x = rest * run + 0.45f * k * p * run, z = side * mix(0.12f, 0.62f, run), hop = f < 0.55f ? (1 - f / 0.55f) * 0.98f + 1.25f * 4 * (f / 0.55f) * (1 - f / 0.55f) * p : f < 0.84f ? 0.48f * p * 4 * ((f - 0.55f) / 0.29f) * (1 - (f - 0.55f) / 0.29f) : 0.12f * p * sin(PI * (f - 0.84f) / 0.16f), y = foot + s + Math.max(0, hop);
+            if (go < 1) { float w = (1 - f) * 0.9f; m.streak(SOFT, true, x, y, z, -Math.min(x, 2.2f * p) * w, 0.35f * p * w, 0, 0.36f * p, alpha(VIOLET, 0), alpha(VIOLET, 0.75f * w)); }
+            lie(n, 0.5f + 0.7f * k, 0.25f * side, -0.97f, 11 * (1 - f) * (1 - f)); die(m, x, y, z, s, k == 1); float g = clamp((e - 0.42f) / 0.50f); answer(m, x, y, z, s, n, g, t);
+            for (int i = 0; i < n; i++) { float a = clamp((g - 0.38f - 0.05f * i) / 0.30f); if (a <= 0 || a >= 1) continue; float b = a * a, w = (rnd(i, k) - 0.5f) * 1.2f * p, px = mix(x, L, b), py = mix(y + 3.2f * s, 0, b) + 0.35f * p * sin(PI * a), pz = mix(z, 0, b) + w * sin(PI * a); m.orb(MOON, false, px, py, pz, 0.085f * p, 0, n == 6 ? SUN : LILAC, EVEN, 8); m.halo(px, py, pz, 0.1f, 0.30f * p, alpha(n == 6 ? GOLD : VIOLET, 1)); m.streak(SOFT, true, px, py, pz, (x - L) * 0.16f, 0.2f * p, 0, 0.10f * p, alpha(VIOLET, 0), alpha(n == 6 ? GOLD : VIOLET, 0.9f)); }
         }
-        if (h > 0.32f) { float g = (h - 0.32f) / 0.68f; m.light(L, 0, 0, 1.3f * p, GOLD, clamp(1 - g * 4)); ripple(m, L, 0, 0, 0, 0, 1, 1.9f * p, g * 1.7f, GOLD); sparks(m, L, 0, 0, 2.0f * p, g * 1.5f, 22, 3, SUN, GOLD);
-            for (int i = 0, n = m.some(9, 4); i < n; i++) { float a = i * 2.4f, v = 0.7f + 0.6f * rnd(i, 3), y = p * (2.6f * v * g - 4.4f * g * g), q = p * (0.3f + 1.5f * v * g); chips(m, L + cos(a) * q, Math.max(-1.0f * p, y), sin(a) * q, sin(g * 9 + i), cos(g * 9 + i), 0.4f, 0.17f * p * (1 - smooth((g - 0.7f) / 0.3f)), 1, i); } }
     }
 
-    /** Craps Table: green felt in a rim of wood with lines of gold; dice roll round on it, come to rest and roll again, between stacks of chips. */
+    /** The table of fate: a ring of violet light with six fields; six dice roll round on it one after another, lie still, and show what the next ones of you get. */
     @Override public void zone(MagicMesh m, float t, float dur, float r) {
-        float over = clamp((t - dur + 9) / 9), left = 1 - smooth(over), in = ease(t / 8) * left, s = 0.42f + 0.15f * r, top = 0.16f * s; if (in < 0.04f) return; int n = m.some(44, 16); float q = r * (0.35f + 0.65f * in), y = top * in;
-        m.ring(y, 0.01f, FELT); m.ring(y, 0.55f * q, blend(FELTD, FELT, 0.75f)); m.ring(y, 0.93f * q, FELTD); m.turned(MOON, false, 0, 0, 0, 0, 1, 0, n, 0, 0, 0.4f, 0.4f, 0, EVEN);
-        hoop(m, 0, 0.75f * y, 0, 0, 1, 0, 0.96f * q, 0.13f * s, 0.24f * s * in, 0, n, WOODD, WOOD, 1); hoop(m, 0, 1.0f * y + 0.14f * s * in, 0, 0, 1, 0, 0.96f * q, 0.05f * s, 0.13f * s * in, 0, n, GOLDD, GOLD, 1); hoop(m, 0, y, 0, 0, 1, 0, 0.56f * q, 0.030f * s, 0.030f * s, 0, n, GOLDD, SUN, 1);
-        for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + 0.2f, c = cos(a), d = sin(a); box(m, c * 0.735f * q, y + 0.01f * s, d * 0.735f * q, c * 0.165f * q, 0, d * 0.165f * q, 0, 0.022f * s, 0, -d * 0.028f * s, 0, c * 0.028f * s, GOLDD, SUN, 1); }
-        for (int i = 0, k = m.some(8, 4); i < k; i++) { float a = i * TAU / k + 0.6f, g = ease((t - 4 - i) / 6) * left; chips(m, cos(a) * 0.86f * q, y, sin(a) * 0.86f * q, 0, 1, 0, 0.17f * s * g, 2 + (i * 5) % 4, i); }
+        float left = 1 - smooth((t - dur + 9) / 9), s = 0.30f + 0.062f * r, in = ease(t / 9) * left; if (in < 0.04f) return; float q = r * in;
+        m.sprite(SOFT, true, 0, 0.25f * s, 0, 1.1f * r, 0, alpha(VIOLET, 0.35f * in)); hoop(m, 0, 0.05f, 0, 0, 1, 0, q, 0.075f * s, 0.05f * s, 0, 48, NIGHT, LILAC, 1); hoop(m, 0, 0.05f, 0, 0, 1, 0, 0.42f * q, 0.05f * s, 0.04f * s, 0, 36, NIGHT, VIOLET, 1);
+        for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.52f, c = cos(a), d = sin(a); box(m, c * 0.71f * q, 0.05f, d * 0.71f * q, c * 0.29f * q, 0, d * 0.29f * q, 0, 0.035f * s, 0, -d * 0.04f * s, 0, c * 0.04f * s, NIGHT, VIOLET, 1); }
         for (int i = 0, k = m.some(6, 3); i < k; i++) {
-            float beat = t / 30 + i * 0.37f, ph = frac(beat), run = clamp(ph / 0.58f), step = (float) Math.floor(beat) + ease(run), a = i * TAU / k + step * 1.05f, w = q * (0.40f + 0.27f * (i % 2)), g = ease((t - 3 - i) / 6) * left, e = s * (0.21f + 0.03f * (i % 3)), hop = Math.abs(sin(run * PI * 3)) * (1 - run) * 1.5f * s, c = cos(a), d = sin(a), still = smooth((ph - 0.56f) / 0.08f) * (1 - smooth((ph - 0.86f) / 0.12f));
-            turn(c, 0.25f * (1 - run), d, (1 - ease(run)) * 11); die(m, c * w, y + (0.99f + 0.35f * (1 - run)) * e * g + hop, d * w, e * g, i % 3 == 1); if (still > 0.05f) { m.halo(c * w, y + e, d * w, 0.4f * e, 2.4f * e, alpha(GOLD, 0.55f * still * g)); for (int j = 0; j < 3; j++) { float b = j * TAU / 3 + t * 0.1f; m.streak(SPARK, true, c * w + cos(b) * 1.5f * e, y + e * (1 + 2.0f * still), d * w + sin(b) * 1.5f * e, 0, e, 0, 0.25f * e, alpha(GOLD, 0.2f), alpha(SUN, 0.8f * still)); } }
+            float beat = Math.max(0, t / 34 - i * 0.018f), ph = frac(beat), run = clamp(ph / 0.45f); int no = (int) Math.floor(beat), n = 1 + (int) (rnd(no, 40 + i) * 5.999f); float from = i * TAU / 6 + no * TAU / 6, a = from + TAU / 6 * ease(run), w = q * 0.71f, g = ease((t - 4 - 1.2f * i) / 6) * left, h = 1.15f * s * g, c = cos(a), d = sin(a), hop = run < 0.6f ? 2.3f * s * 4 * (run / 0.6f) * (1 - run / 0.6f) : 0.6f * s * sin(PI * (run - 0.6f) / 0.4f);
+            if (g < 0.05f) continue; lie(n, -a, -c, -d, 9 * (1 - run) * (1 - run)); die(m, c * w, 0.07f + h + Math.max(0, hop), d * w, h, i == 2 || i == 5); answer(m, c * w, 0.07f + h, d * w, h, n, clamp((ph - 0.45f) / 0.52f), t);
         }
     }
 
-    /** Double or Nothing: one great die spins up out of the ground, bursts into gold, and a whole handful of dice bounces away over the ground with the chips. */
+    /** A handful of luck: dice jump out of a ring of violet light, turn in the air, drop and lie still round the middle, and each lights up with what it shows. Nothing goes off. */
     @Override public void burst(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), big = clamp(e / 0.24f), h = clamp((e - 0.22f) / 0.78f), foot = -0.95f * p;
-        if (e < 0.26f) { turn(0.5f, 1, 0.3f, t * 0.9f); die(m, 0, foot + p * (0.4f + 0.75f * ease(big)), 0, 0.62f * p * ease(big * 1.4f) * (1 + 0.15f * smooth((e - 0.18f) / 0.06f)), false); m.halo(0, foot + 0.9f * p, 0, 0.5f * p, 1.5f * p * big, alpha(GOLD, 0.6f * big)); }
-        if (h <= 0) return; m.light(0, 0, 0, 1.7f * p, GOLD, clamp(1 - h * 4)); ripple(m, 0, foot + 0.05f * p, 0, 0, 1, 0, 3.0f * p, h * 1.6f, GOLD); sparks(m, 0, 0, 0, 2.6f * p, h * 1.4f, 30, 5, SUN, GOLD); float gone = 1 - smooth((h - 0.78f) / 0.22f);
-        for (int i = 0, n = m.some(11, 6); i < n; i++) { float a = i * TAU / n + 0.4f * rnd(i, 1), v = 0.65f + 0.5f * rnd(i, 2), run = clamp(h / (0.55f + 0.15f * v)), s = p * (0.20f + 0.09f * rnd(i, 3)) * gone * smooth(h * 9), q = p * (0.35f + 2.05f * v * ease(run)), c = cos(a), d = sin(a), hop = p * Math.abs(cos(run * PI * 2.5f)) * (1 - run) * (1 - run * 0.4f) * 1.35f; turn(d, 0.3f * (1 - run), -c, -(1 - ease(run)) * 13); die(m, c * q, foot + s * (1 + 0.35f * (1 - run)) + hop, d * q, s, i % 3 == 1); if (run < 0.7f) m.streak(SOFT, false, c * q, foot + s + hop, d * q, -c * p * (1 - run), -0.2f * p, -d * p * (1 - run), 0.13f * p, alpha(GOLD, 0), alpha(GOLD, 0.6f * (1 - run))); }
-        for (int i = 0, n = m.some(14, 5); i < n; i++) { float a = i * 2.4f, v = 0.6f + 0.7f * rnd(i, 6), y = p * (0.3f + 3.2f * v * h - 5.4f * h * h), q = p * (0.3f + 1.7f * v * ease(h)); boolean down = y < foot + 0.06f * p; chips(m, cos(a) * q, Math.max(foot + 0.02f * p, y), sin(a) * q, down ? 0.05f : sin(h * 11 + i), down ? 1 : cos(h * 11 + i), down ? 0 : 0.4f, 0.16f * p * gone, 1, i); }
+        float e = clamp(t / dur), foot = -0.95f * p, gone = 1 - smooth((e - 0.86f) / 0.14f); hoop(m, 0, foot + 0.05f * p, 0, 0, 1, 0, 0.75f * p * ease(e * 6), 0.05f * p, 0.03f * p, t * 0.08f, 30, NIGHT, LILAC, 1 - smooth((e - 0.45f) / 0.3f)); m.light(0, foot + 0.2f * p, 0, 1.1f * p, VIOLET, clamp(1 - e * 2.4f));
+        for (int i = 0, n = m.some(7, 4); i < n; i++) {
+            float f = clamp((e - 0.025f * i) / 0.44f), a = i * TAU / n + 0.5f * rnd(i, 1), q = p * (0.95f + 0.75f * rnd(i, 2)) * (0.25f + 0.75f * ease(f)), s = p * (0.23f + 0.06f * rnd(i, 3)) * smooth(f * 8) * gone, u = clamp(f / 0.68f), hop = p * (f < 0.68f ? (1.9f + 0.7f * rnd(i, 4)) * 4 * u * (1 - u) : 0.30f * sin(PI * (f - 0.68f) / 0.32f)), c = cos(a), d = sin(a); int no = 1 + (int) (rnd(i, 7) * 5.999f); if (s < 0.02f) continue;
+            lie(no, 2.4f * i, d, -c, 13 * (1 - f) * (1 - f)); die(m, c * q, foot + s + hop, d * q, s, i % 3 == 2); if (f < 1) m.streak(SOFT, true, c * q, foot + s + hop, d * q, -c * 0.7f * p * (1 - f), (f < 0.34f ? -1 : 1) * 0.6f * p, -d * 0.7f * p * (1 - f), 0.22f * p, alpha(VIOLET, 0), alpha(VIOLET, 0.8f * (1 - f))); answer(m, c * q, foot + s, d * q, s, no, clamp((e - 0.47f - 0.02f * i) / 0.42f), t);
+        }
     }
 }

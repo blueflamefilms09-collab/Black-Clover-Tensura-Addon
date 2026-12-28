@@ -43,6 +43,7 @@ public final class DjinnWeaponClient {
         for (DeferredItem<Item> item : DjinnWeaponItems.all()) {
             String path = BuiltInRegistries.ITEM.getKey(item.get()).getPath();
             e.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "item/" + path + "_icon")));
+            if (com.newuniverse.nusmp.client.ClassicLooks.present()) e.register(WeaponRenderer.classicIcon(path));
         }
     }
 }

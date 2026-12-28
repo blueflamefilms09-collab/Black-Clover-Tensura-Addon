@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:dungeon/mega",
+  "display": {
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_new_faces.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_new_faces.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_mega_new_faces": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mega.new_monster"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_mega_new_faces"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

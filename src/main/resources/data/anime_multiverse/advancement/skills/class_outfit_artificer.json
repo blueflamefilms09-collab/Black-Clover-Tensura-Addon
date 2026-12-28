@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_outfit_hex_sorcerer",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_artificer"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_artificer.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_artificer.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_artificer_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_artificer_hood"
+          }
+        ]
+      }
+    },
+    "have_outfit_artificer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_artificer"
+          }
+        ]
+      }
+    },
+    "have_outfit_artificer_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_artificer_leggings"
+          }
+        ]
+      }
+    },
+    "have_outfit_artificer_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_artificer_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_artificer_hood"
+    ],
+    [
+      "have_outfit_artificer"
+    ],
+    [
+      "have_outfit_artificer_leggings"
+    ],
+    [
+      "have_outfit_artificer_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

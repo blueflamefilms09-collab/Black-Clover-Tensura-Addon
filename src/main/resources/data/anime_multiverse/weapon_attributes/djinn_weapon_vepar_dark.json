@@ -1,7 +1,6 @@
 {
-  "parent": "bettercombat:hammer",
+  "parent": "bettercombat:sword",
   "attributes": {
-    "range_bonus": 0.2,
-    "two_handed": true
+    "range_bonus": 0.2
   }
 }

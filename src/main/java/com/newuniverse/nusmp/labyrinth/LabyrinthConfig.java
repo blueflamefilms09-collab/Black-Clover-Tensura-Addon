@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class LabyrinthConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue UNBREAKABLE, RELICS_EXCLUSIVE, VOID_RESCUE, BOSS_ROSTER_ENABLED, GATEWAY_UNBREAKABLE;
+    public static final ModConfigSpec.BooleanValue UNBREAKABLE, RELICS_EXCLUSIVE, VOID_RESCUE, BOSS_ROSTER_ENABLED, GATEWAY_UNBREAKABLE, NEW_ENTRANCE;
     public static final ModConfigSpec.IntValue TRIAL_RESET_SECONDS;
     public static final ModConfigSpec.DoubleValue WARDEN_HEALTH;
 
@@ -32,6 +32,8 @@ public final class LabyrinthConfig {
                 .define("bossRosterEnabled", true);
         GATEWAY_UNBREAKABLE = b.comment("1.55.0: the Mega-Dungeon's Gateway ruin in the Overworld cannot be mined (survival or adventure) or blown up; a creative-mode operator can still edit it. false = the ruin is an ordinary structure.")
                 .define("gatewayUnbreakable", true);
+        NEW_ENTRANCE = b.comment("7.73.0: the way into the dungeon is the great entrance (eight claws, a broken crown, a stairway down to a round gate). false = the old Gateway ruin. Only for land that is not explored yet; what stands already stays.")
+                .define("newEntrance", true);
         b.pop();
         SPEC = b.build();
     }

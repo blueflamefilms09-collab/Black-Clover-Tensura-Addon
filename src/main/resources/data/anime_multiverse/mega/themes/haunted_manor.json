@@ -29,5 +29,29 @@
   "ambient": "minecraft:soul",
   "light": -3,
   "sound": {"id": "minecraft:block.wooden_door.open", "volume": 0.3, "pitch": 0.6, "every": 7},
-  "danger": 1.05
+  "danger": 1.05,
+  "dress": {
+    "families": {"brick": "minecraft:stripped_dark_oak_wood", "polished": "minecraft:spruce_planks"},
+    "cloth": "green",
+    "glass": "green",
+    "lamp": "minecraft:verdant_froglight",
+    "vein": ["minecraft:green_terracotta", 0.44],
+    "ground": ["minecraft:gray_wool", 0.16],
+    "heap": ["minecraft:bookshelf", "minecraft:white_wool", 0.18],
+    "hang": ["minecraft:white_wool", "minecraft:cobweb", 6, 0.07],
+    "mist": "#3C5048",
+    "crest": {"body": "minecraft:white_concrete", "glow": "minecraft:verdant_froglight", "rows": [
+      "....#####....",
+      "...#######...",
+      "..#########..",
+      "..##oo#oo##..",
+      "..##oo#oo##..",
+      "..#########..",
+      "..####o####..",
+      "..#########..",
+      "..#########..",
+      "..##.###.##..",
+      "..#...#...#.."
+    ]}
+  }
 }

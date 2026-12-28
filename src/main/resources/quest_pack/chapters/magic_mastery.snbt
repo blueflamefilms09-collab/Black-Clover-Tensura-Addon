@@ -1046,12 +1046,6 @@
 					criterion: ""
 				}
 				{
-					id: "5FA9EA708F529B1A"
-					type: "advancement"
-					advancement: "anime_multiverse:magic/cast_memory"
-					criterion: ""
-				}
-				{
 					id: "2F2FDB87A9FC816D"
 					type: "advancement"
 					advancement: "anime_multiverse:magic/cast_eye"

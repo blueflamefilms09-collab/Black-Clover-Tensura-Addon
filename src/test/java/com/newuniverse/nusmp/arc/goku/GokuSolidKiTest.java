@@ -29,10 +29,8 @@ class GokuSolidKiTest {
     }
 
     @Test
-    void theNewShapeIsTheLastOneAndItsLayerComesAfterTheOldOne() throws Exception {
-        VfxShape[] all = VfxShape.values();
-        assertEquals(VfxShape.STAFF_MOVE, all[all.length - 1]);
-        assertEquals(VfxShape.KI3_AURA, all[all.length - 2]);                  // staff moves were appended after it
+    void theNewShapeKeepsItsPlaceAndItsLayerComesAfterTheOldOne() throws Exception {
+        assertEquals(VfxShape.SWORD_FX3.ordinal() + 1, VfxShape.KI3_AURA.ordinal());      // KiBlastMathTest knows which one is last
         String m = read("vfx/client/VfxManager.java");
         assertTrue(m.indexOf("layer.KiSolidLayer()") > m.indexOf("layer.KiLayer()"), "the later registration wins");
     }

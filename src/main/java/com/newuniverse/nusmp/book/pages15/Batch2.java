@@ -98,7 +98,8 @@ public final class Batch2 {
 
     private static final List<BookPage> PAINTING = register("book_painting", List.of(
                 Pages15Kit.mid("heat_infused_ice", "Painting Magic: Invasion of Heat-Infused Ice",
-                        Pages15Kit.bind(Tier.MID, 18, false, VfxShape.PAINTING_FX2, weak(100, 1))).withCooldown(260).withAnim("thrust"),
+                        Pages15Kit.looked(com.newuniverse.nusmp.vfx.SpellLooks.HEAT_ICE, com.newuniverse.nusmp.vfx.SpellLooks.CAST,
+                                Pages15Kit.bind(Tier.MID, 18, false, VfxShape.PAINTING_FX2, weak(100, 1)))).withCooldown(260).withAnim("thrust"),
                 Pages15Kit.starter("color_splash", "Painting Magic: Colour Splash",
                         Pages15Kit.nova(Tier.STARTER, 3.5, true, VfxShape.PAINT_SPLAT, blind(30))).withAnim("slam"),
                 Pages15Kit.starter("ink_darts", "Painting Magic: Ink Darts",

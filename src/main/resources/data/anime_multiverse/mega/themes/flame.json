@@ -31,5 +31,27 @@
   "ambient": "minecraft:flame",
   "light": 2,
   "sound": {"id": "minecraft:block.lava.ambient", "volume": 0.6, "pitch": 0.9, "every": 4},
-  "danger": 1.1
+  "danger": 1.1,
+  "dress": {
+    "families": {"brick": "minecraft:basalt", "tile": "minecraft:polished_blackstone_bricks", "wood": "minecraft:crimson_planks"},
+    "cloth": "orange",
+    "glass": "orange",
+    "lamp": "minecraft:shroomlight",
+    "vein": ["minecraft:magma_block", 0.26],
+    "ground": ["minecraft:netherrack", 0.2],
+    "heap": ["minecraft:blackstone", "minecraft:netherrack", 0.26],
+    "hang": ["minecraft:basalt", "minecraft:shroomlight", 7, 0.05],
+    "mist": "#5A2006",
+    "crest": {"body": "minecraft:orange_concrete", "glow": "minecraft:shroomlight", "rows": [
+      "......#......",
+      ".....##......",
+      ".....###..#..",
+      "..#.####.##..",
+      "..##########.",
+      ".####oo#####.",
+      ".###oooo####.",
+      ".###oooo###..",
+      "..###oo###..."
+    ]}
+  }
 }

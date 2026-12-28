@@ -35,7 +35,6 @@ MAGICS = [
     ('blood', 'Blood', 'battle'),
     ('creation', 'Creation', 'fantasy'),
     ('copy', 'Copy', 'fantasy'),
-    ('illusion', 'Illusion', 'fantasy'),
     ('dream', 'Dream', 'fantasy'),
     ('anti_magic', 'Anti-Magic', 'empty'),
     ('steel', 'Steel', 'battle'),
@@ -81,7 +80,6 @@ MAGICS = [
     ('ice_wedge', 'Ice Wedge', 'water'),
     ('legion', 'Legion', 'fantasy'),
     ('air', 'Air', 'wind'),
-    ('memory', 'Memory', 'fantasy'),
     ('mineral', 'Mineral', 'earth'),
     ('modification', 'Modification', 'fantasy'),
     ('mucus', 'Mucus', 'water'),
@@ -109,7 +107,7 @@ MAGICS = [
     ('wing', 'Wing', 'wind'),
 ]
 
-WITHDRAWN = {"illusion"}   # no new grimoires of it: an advancement or quest that wants every magic of a list does not ask for it
+WITHDRAWN = set()   # no new grimoires of it: an advancement or quest that wants every magic of a list does not ask for it
 RESTRICTED = {"anti_magic", "kotodama"}   # never rolled for a soul: devil / command / admin only
 
 # The nine mastery branches of the quest chapter "Magic Mastery" (the owner's groups; the last one takes every family not listed).
@@ -128,7 +126,7 @@ _BR = [
     ("space_time", "Space, Time and Gravity", "minecraft:clock", "the fabric of where and when",
      ["spatial", "time", "gravity", "compass", "game", "dice"]),
     ("mind", "Mirror, Painting and Dream", "minecraft:painting", "images that become real",
-     ["mirror", "painting", "dream", "illusion", "creation", "copy", "memory", "eye"]),
+     ["mirror", "painting", "dream", "creation", "copy", "eye"]),
     ("performance", "Song, Butoh, Soul and Shadow", "minecraft:note_block", "arts that move the unseen",
      ["song", "butoh", "soul", "soul_corpse", "shadow"]),
     ("forge", "Sword and Forge", "minecraft:iron_sword", "blades, metals and crystal",

@@ -45,12 +45,12 @@ class AdvancementDataTest {
             "relic.forged", "relic.socketed", "relic.tier", "relic.djinn_bound", "relic.unique_ledger",
             "labyrinth.entered", "labyrinth.warden_defeated", "labyrinth.vault_opened", "labyrinth.seal_opened", "dungeon.entered",
             "dungeon.floor_boss", "arena.entered", "arena.hourglass_used", "arena.victory", "boss.defeated", "boss.phase",
-            "spirit.contract", "devil.union", "squad.created", "squad.joined", "squad.captain", "squad.vice", "convergence.stage",
+            "spirit.contract", "devil.union", "grimoire.despair", "grimoire.pick", "squad.created", "squad.joined", "squad.captain", "squad.vice", "convergence.stage",
             "convergence.anomaly", "magic.merged", "weapon.engraved", "weapon.genesis", "butoh.dance", "song.sung", "corpse.raised", "nameless.ascend", "nameless.great", "hall.relic",
             "paladin.converted", "rouge.saved", "thread.trap", "shadow.travel", "unite.mode", "time.stop",
             "mega.entered", "mega.sector_cleared", "mega.rested", "mega.crucible_choice", "mega.wanderer_survived",
             "mega.hub", "mega.aligned", "mega.floor", "mega.gear", "mega.system_quest", "mega.shadow", "mega.vessel",
-            "arc.defeated", "arc.met", "arc.saga_clear", "arc.arena", "party.krena.move", "party.dogora.move", "party.cecile.move", "party.keel.move", "mode.entered", "mode.hell_level", "mega.stairs_earned", "mega.elite", "mega.path", "mega.twist", "mega.room_goal", "mega.puzzle", "mega.clue", "mega.overstay_slain", "mega.overstay_escape", "staff.soul", "staff.spectre", "staff.magi");
+            "arc.defeated", "arc.met", "arc.saga_clear", "arc.arena", "party.krena.move", "party.dogora.move", "party.cecile.move", "party.keel.move", "mega.new_monster", "mode.entered", "mode.hell_level", "mega.stairs_earned", "mega.elite", "mega.path", "mega.twist", "mega.room_goal", "mega.puzzle", "mega.clue", "mega.overstay_slain", "mega.overstay_escape", "staff.soul", "staff.spectre", "staff.magi");
 
     private static final Set<String> DIMENSIONS = Set.of("anime_multiverse:labyrinth", "anime_multiverse:living_dungeon", "anime_multiverse:zogratis_arena", "anime_multiverse:dream",
             "anime_multiverse:grimoire_library", "anime_multiverse:mega_dungeon", "minecraft:overworld", "minecraft:the_nether", "minecraft:the_end");
@@ -298,6 +298,6 @@ class AdvancementDataTest {
     @Test
     void theMagicBranchHasOneAdvancementPerFamily() throws IOException {
         long casts = files().stream().filter(p -> id(p).startsWith("anime_multiverse:magic/cast_")).count();
-        assertEquals(101, casts, "one cast advancement per magic family (101)");
+        assertEquals(99, casts, "one cast advancement per magic family (99)");
     }
 }

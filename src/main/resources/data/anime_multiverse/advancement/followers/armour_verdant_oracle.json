@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/verdant_oracle",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_verdant_oracle"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_verdant_oracle.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_verdant_oracle.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_verdant_oracle_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_verdant_oracle_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_verdant_oracle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_verdant_oracle"
+          }
+        ]
+      }
+    },
+    "have_follower_verdant_oracle_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_verdant_oracle_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_verdant_oracle_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_verdant_oracle_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_verdant_oracle_hood"
+    ],
+    [
+      "have_follower_verdant_oracle"
+    ],
+    [
+      "have_follower_verdant_oracle_leggings"
+    ],
+    [
+      "have_follower_verdant_oracle_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

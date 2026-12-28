@@ -11,9 +11,11 @@ public final class MagicMoves {
             "hollow_galaxy_rain", "hollow_hollow_sun_pull", "dawn_judgement_beam", "dawn_eternal_daybreak", "aurora_borealis_blessing", "rift_step",
             "hollow_firmament", "lunar_eclipse", "gleipnir_ragnarok_hunt", "winter_white_hunt", "pyre_of_the_last_library", "meteor_constellation", "sovereign_sword_rain", "veil_palace_garden"));
     static { java.util.stream.Stream.of(HearthguardMoves.MOVES, ThornbowMoves.MOVES, DuskAcolyteMoves.MOVES, IronvineMoves.MOVES, SparkwrightMoves.MOVES, MistwalkerMoves.MOVES,
-            EmberwingMoves.MOVES, FrostweaverMoves.MOVES, SunpetalMoves.MOVES, RavenshotMoves.MOVES, GraniteMoves.MOVES, FandanceMoves.MOVES, RuneboundMoves.MOVES).forEach(ALL::addAll); }
+            EmberwingMoves.MOVES, FrostweaverMoves.MOVES, SunpetalMoves.MOVES, RavenshotMoves.MOVES, GraniteMoves.MOVES, FandanceMoves.MOVES, RuneboundMoves.MOVES,
+            EmberAMoves.MOVES, FenrirAMoves.MOVES, FenrirBMoves.MOVES, GraceAMoves.MOVES, GraceBMoves.MOVES, ClockAMoves.MOVES,
+            HollowAMoves.MOVES, HollowBMoves.MOVES, TreeAMoves.MOVES, TreeBMoves.MOVES, EclipseAMoves.MOVES, EclipseBMoves.MOVES).forEach(ALL::addAll); }
 
-    public static boolean has(String move) { return ALL.contains(move); }
+    public static boolean has(String move) { return ALL.contains(move) || PartyMagic.has(move); }
     public static java.util.Set<String> all() { return ALL; }
 
     /** Before the solid shapes of this move are played, after {@link #draw} at the same moment: some of them hang where the magic says (the wolf of Ragnarok Hunt turns to the real foes). */
@@ -21,6 +23,7 @@ public final class MagicMoves {
 
     /** Adds the magic of a move at a moment (ticks). False = this move has none. */
     public static boolean draw(String move, MagicMesh m, float t) {
+        if (PartyMagic.has(move)) { PartyMagic.draw(move, m, t); return true; }
         switch (move) {
             case "totality_path_of_totality" -> PathOfTotality.draw(m, t);
             case "primordial_first_fire_breath" -> FirstFire.draw(m, t);
@@ -43,7 +46,9 @@ public final class MagicMoves {
             case "sovereign_sword_rain" -> SwordRain.draw(m, t);
             case "veil_palace_garden" -> PalaceGarden.draw(m, t);
             default -> { return HearthguardMoves.draw(move, m, t) || ThornbowMoves.draw(move, m, t) || DuskAcolyteMoves.draw(move, m, t) || IronvineMoves.draw(move, m, t) || SparkwrightMoves.draw(move, m, t) || MistwalkerMoves.draw(move, m, t)
-                    || EmberwingMoves.draw(move, m, t) || FrostweaverMoves.draw(move, m, t) || SunpetalMoves.draw(move, m, t) || RavenshotMoves.draw(move, m, t) || GraniteMoves.draw(move, m, t) || FandanceMoves.draw(move, m, t) || RuneboundMoves.draw(move, m, t); }
+                    || EmberwingMoves.draw(move, m, t) || FrostweaverMoves.draw(move, m, t) || SunpetalMoves.draw(move, m, t) || RavenshotMoves.draw(move, m, t) || GraniteMoves.draw(move, m, t) || FandanceMoves.draw(move, m, t) || RuneboundMoves.draw(move, m, t)
+                    || EmberAMoves.draw(move, m, t) || FenrirAMoves.draw(move, m, t) || FenrirBMoves.draw(move, m, t) || GraceAMoves.draw(move, m, t) || GraceBMoves.draw(move, m, t) || ClockAMoves.draw(move, m, t)
+                    || HollowAMoves.draw(move, m, t) || HollowBMoves.draw(move, m, t) || TreeAMoves.draw(move, m, t) || TreeBMoves.draw(move, m, t) || EclipseAMoves.draw(move, m, t) || EclipseBMoves.draw(move, m, t); }
         }
         return true;
     }

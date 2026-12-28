@@ -43,5 +43,29 @@
     "pitch": 0.7,
     "every": 3
   },
-  "danger": 1.25
+  "danger": 1.25,
+  "dress": {
+    "families": {"brick": "minecraft:gray_concrete", "polished": "minecraft:red_nether_bricks", "tile": "minecraft:polished_deepslate"},
+    "cloth": "black",
+    "glass": "red",
+    "lamp": "minecraft:shroomlight",
+    "vein": ["minecraft:magma_block", 0.12],
+    "ground": ["minecraft:polished_blackstone", 0.2],
+    "heap": ["minecraft:polished_basalt", "minecraft:shroomlight", 0.18],
+    "hang": ["minecraft:chain", "minecraft:shroomlight", 8, 0.07],
+    "mist": "#5A1810",
+    "crest": {"body": "minecraft:red_concrete", "glow": "minecraft:shroomlight", "rows": [
+      "#...........#",
+      "##.........##",
+      "###.#####.###",
+      ".###########.",
+      "..#########..",
+      "..#oo###oo#..",
+      "..##oo#oo##..",
+      "...#######...",
+      "...#.#.#.#...",
+      "....#####....",
+      "......#......"
+    ]}
+  }
 }

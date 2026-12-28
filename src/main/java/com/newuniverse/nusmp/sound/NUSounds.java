@@ -39,6 +39,9 @@ public final class NUSounds {
         for (String d : new String[]{"baal", "vinea", "amon", "focalor", "zagan", "zepar"}) for (String step : new String[]{"half", "full", "off", "charge", "strike"}) DJINN_ACTS.put(d + "_" + step, register("djinn." + d + "_" + step));
     }
 
+    /** The skills of the Black Cat race. */
+    public static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> BLACK_CAT = com.newuniverse.nusmp.blackcat.BlackCatRules.SOUNDS.stream().collect(java.util.stream.Collectors.toUnmodifiableMap(n -> n, n -> register("black_cat." + n)));
+
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, name);
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id));

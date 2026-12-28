@@ -24,7 +24,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
  * a player uses is recorded as a tower too, so towers from before this version are found once someone visits them.
  */
 public final class WorldSites extends SavedData {
-    public enum Kind { TOWER, RUINS, GREAT_TOWER }                                    // 7.26.0: the one giant tower (wizard.tower.TowerSite)
+    public enum Kind { TOWER, RUINS, GREAT_TOWER, DUNGEON_ENTRANCE }                  // 7.26.0: the one giant tower (wizard.tower.TowerSite); 7.73.0: the way into the dungeon (EntranceSite)
 
     public record Site(Kind kind, ResourceKey<Level> dimension, BlockPos pos) {}
 
@@ -53,6 +53,7 @@ public final class WorldSites extends SavedData {
         sites.add(s);
         setDirty();
         com.newuniverse.nusmp.wizard.tower.TowerSite.refresh(sites);
+        com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceSite.refresh(sites);
     }
 
     /** 7.26.0, admin: forgets a site (nothing in the world changes). */
@@ -60,6 +61,7 @@ public final class WorldSites extends SavedData {
         if (!sites.removeIf(s -> s.kind == kind && s.pos.equals(pos))) return;
         setDirty();
         com.newuniverse.nusmp.wizard.tower.TowerSite.refresh(sites);
+        com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceSite.refresh(sites);
     }
 
     /** Nearest known site of this kind in the dimension. */
@@ -87,6 +89,7 @@ public final class WorldSites extends SavedData {
             ws.sites.add(new Site(kind, ResourceKey.create(Registries.DIMENSION, dim), BlockPos.of(c.getLong("Pos"))));
         }
         com.newuniverse.nusmp.wizard.tower.TowerSite.refresh(ws.sites);
+        com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceSite.refresh(ws.sites);
         return ws;
     }
 

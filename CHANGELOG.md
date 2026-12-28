@@ -1,6 +1,153 @@
 # Changelog
 
-## 7.72.0: new dungeon monsters, Keel's own moves, a new recipe for the Sage-Forge Hammer
+## Next release (in the tree, not built yet)
+
+### Grimoires
+- **REPLACED (look only):** six Painting Magic spells are painted as creatures of legend: Souterrain Groundswell, Sirene's Game, Four-Headed Lindworm, Phantom Dragon Vouivre's Shout, Souterrain Giant and Twilight of Valhalla. In God's Game the cloud god's face can be seen now. Damage, cooldowns and timing are the same.
+- **KEPT:** the older looks, with `visual.flowingMagic` off.
+
+## 7.82.0: the armours of 46 followers, new dark Djinn weapons and icons, sword bond sounds
+
+### Follower armours
+- **NEW:** 39 armour sets, each the exact clothes of a Gacha follower, capes and wings moving as they do on the follower. A follower gives you its armour as it trusts you more: boots at Acquaintance, leggings at Friend, helmet at Close, chest piece at Bonded, each once. One set bonus for SR to SSSR, two for UR and SUR: the smaller version with two pieces, all of it with four.
+- **REPLACED (look and icons only):** Cinder Regalia, Frost Hunter, Starweaver Vestments, Bastion Plate, Crimson King, Imperial Veil and Fenrir Bindings look like what their followers wear now and have set bonuses too; their followers give them as well. Setting `followers.newArmour` off = the look of before. Recipes, boss drops and protection stay.
+- **NEW:** 39 advancements ("Dressed: ..."), engravings for every set.
+- Admins: `/classarmour give <player> <set|all|followers>`, `/gacha trust <player> <card> <0-99>`.
+
+### Djinns
+- **REPLACED:** all 36 dark Djinn weapons, and the dark Belial scythe has a real model for the first time. Each has the shape of its light weapon in black metal and gold, burning in the Djinn's own colour. Damage, price, reach and cooldowns are the same.
+- **REPLACED:** 74 inventory icons of the Djinn weapons, drawn from the models, twice as fine.
+- **CHANGED:** ten dark weapons have names that fit their new shape; Djinn weapons no longer shimmer purple from engravings (the engravings still work).
+- **KEPT:** the old dark weapons and icons are in the Classic Looks add-on, which makes the main jar about 16 MB smaller.
+
+### Smaller jar
+- **MOVED:** the upgraded looks of 29 remade weapons that nothing draws any more went to the Classic Looks add-on (`vassalForms.classicKatanas` shows them when the add-on is there, as before).
+
+### Black Cat
+- **NEW:** the sword bond has its own sounds: nine sound events with subtitles (11 files), one for every picture of the bond. Made by us from nothing. With `visual.flowingMagic` off the bond stays silent, as before.
+
+## 7.81.0: seventeen custom Djinns, the sword bond, staffs in your own view
+
+### Djinns
+- **NEW:** the 17 custom Djinns have armours built of blocks, weapons made in Blender, a fist that closes round the grip in your own view, and a summoning move each for Half and Full Equip.
+- **REPLACED (these 17, light form):** the shared flare and ring on equipping and the sparks over the chest. The older armours (`djinnBlockyArmour`) and weapons (Classic Looks) stay.
+- **FIXED (all 36):** the skin's outer layer no longer shows through a Full Equip.
+
+### Black Cat
+- **NEW:** the sword bond can be seen: light and lightning climb the blade when the sword is taken, a double of light waits for the next blow (Twin Cast), the sword's plates close round her (Sword Armour), thunder and a black moon follow the awakened blade. `visual.flowingMagic` off draws nothing, as before. No rule or number changed.
+- Admins: `/blackcat bond <player> take|twin|cross|armour|blow|moon|blade` shows one picture.
+
+### Relics
+- **CHANGED:** staffs are held further in, so their heads stay on screen in your own view.
+- **REPLACED:** the icon of the Staff of the Magi.
+
+### Dragon Ball
+- **FIXED:** after a Saiyan race change the screen shows the right health (it could stay at 26 while the server had 1,326; no health was lost).
+- **FIXED:** `/saiyan tree set` cleans up the old branch's skills and form, as the wish does. Moving a player to a lower step also takes the higher step's Saiyan skills.
+- **FIXED:** the chat line "the Dragon Balls rise".
+
+## 7.80.0: thirty outfit armours, a face for every dungeon theme, five painter spells
+
+### Armour
+- **NEW:** the 30 outfits of the avatar creator as real armour, the same models, each with a recipe, engravings, an advancement and a set bonus (small with 2 pieces, full with 4). The 18 class outfits share the bonus of their class armour, so pieces of both count together. Twelve bonuses are new: first strike (Kimono), guard from the front (Knight), experience from kills (Noble), cheaper skills (Mage), critical hits (Rogue), every third hit (Fighter), magic guard (Rune), poison (Swarm), fire (Ember), lightning (Storm), night magic (Star), weakening (Hex).
+- Admins: `/classarmour give <player> <set|all>`; SERVER `class-armour-server.toml` turns the bonuses off or scales them.
+
+### Dungeon
+- **NEW:** all 27 themes are known at first sight: their own stone, cloth, glass and lamp colours, growth on walls and floor, heaps, things hanging from the roof, a big sign on the walls and coloured mist. Rooms that are already built stay as they are.
+- SERVER `clearThemes = false` builds new rooms as before; CLIENT `dungeonThemeMist = false` clears the air. Admins: `/multiverse mega look <theme>` builds one hall of a theme round you.
+
+### Grimoires
+- **REPLACED (looks):** Painting Magic's Strong Arm, Deux Tempetes, God's Game, Master of Valhalla and Elemental Quintet have blocky figures and painted storms. `visual.flowingMagic` off shows the old ones.
+
+## 7.79.0: 60 follower attacks, 13 staffs
+
+### Gacha followers
+- **REPLACED (look and sound only):** 60 attacks of the Sovereign of Hollow Stars (18), the World-Tree Guardian (21) and the Eclipse Queen (21) have models, effects and sounds of their own instead of borrowed ones. CLIENT `followers.newEffects = false` and SERVER `followerSounds = false` bring the earlier ones back.
+- **CHANGED:** Undertow of Roots, The Hour Before Sunrise, Fang Storm and Storm and Blizzard are drawn better.
+
+### Relics
+- **REPLACED:** 13 staffs have a shape of their own; the Staff of the Magi follows Aladdin's staff. The original looks stay in the Classic Looks add-on.
+
+### Dragon Ball (already in 7.78.0)
+- **NEW:** Super Shenron understands a wish for a Saiyan branch in any wording. `branchWish = false` turns it off.
+
+## 7.78.0: Allen's friends' casts have their own sounds
+
+### Party skills
+- **REPLACED:** all 134 moves of the eleven friends have their own cast sound, mixed by us from free (CC0) recordings and calculated layers, in place of the vanilla sounds. SERVER `partySounds = false` brings the old ones back.
+
+## 7.77.0: grimoires, twelve bows, six home bases, Black Cat sounds
+
+### Grimoires
+- **NEW:** a spell book (key G) and a spell wheel (hold H) to pick spells quickly; both keys can be changed, the old way still works. `grimoire.spellPicker = false` turns picking off.
+- **NEW:** a four-leaf or double-spade grimoire can darken into despair when its owner dies (15 %, `despairDeathChance`).
+- **REPLACED (looks):** Light, Dice, Compass, Cherry Blossom, World Tree, Bone, Barrier, Ash, Beast, Bronze, Butoh, Body and Imitation Magic are redrawn; Scale Magic is golden balance scales; four Painting spells have their own look. `visual.flowingMagic` off shows the old ones.
+- **CHANGED:** a first grimoire comes only from the tower (`grimoiresOnlyFromTheTower`); the altar and the Sigil of Ascension add no leaves (`leafUpgradesLikeTheAnime`).
+- **REMOVED (owner's wish):** Memory Magic (its books become Dream), Illusion Magic (its books become Mirror), each with a free Sigil of Affinity, and the spell Mana Strike.
+
+### Relics
+- **REPLACED:** twelve bows have a shape of their own. **FIXED:** the Veilbow shows its string being drawn.
+
+### Avatars
+- **NEW:** six more home bases: pagoda, windmill, A-frame lodge, stilt house, burrow and town house; "You pick" chooses by race, class and nature. One new advancement.
+
+### Black Cat
+- **NEW:** sounds of their own for the lightning panther, the Predator Mark and the first blow out of Shadow Prowl.
+- **REPLACED:** the borrowed Minecraft sounds of Cat Reflex, Shadow Prowl, Storm Charge, Thunder Domain and Celestial Roar (heard about 40 blocks away). `visual.flowingMagic` off keeps the older ones.
+
+## 7.76.0: new magic for all of Allen's friends
+
+### Party skills
+- **REPLACED (look only):** the effects of all eleven friends (Cecile, Dogora, Krena, Keel, Sophie, Formar, Merle, Luke, Rosalina, Igunomas, Shia) are now flowing, textured magic at the level of the gacha followers. Shia's beast spirit has a proper blocky head. Damage, costs and sounds are unchanged.
+- **KEPT:** the solid things: weapons, rocks, golem parts, talismans, gears, music notes, paws.
+
+## 7.75.0: 57 follower attacks with their own models
+
+### Gacha followers
+- **REPLACED (look and sound only):** 57 attacks of the Ember Archmage (10), Fenrir (19), Grace of the First Dawn (21) and Clockwork (7) have new models, effects and sounds of their own instead of borrowed ones. Damage, names and icons are unchanged. CLIENT `followers.newEffects = false` and SERVER `followerSounds = false` bring the earlier ones back.
+
+## 7.74.0: Saiyan looks and blasts, and the finished gate of the dungeon's entrance
+
+### Dungeon
+- **FIXED:** the great gate turns as one whole disc (the old gate tiles covered half of it); the shaft's wall lights are violet lines, not white cubes; the pillar of light can be seen by day.
+
+### Dragon Ball
+- **REPLACED (looks only):** Ultimate hair is black and Beast hair silver-white; Ki Blast is a solid orb; Masenko a slim beam; tails taper to a tip; a new status menu.
+- **FIXED:** thrown blasts (Big Bang, Eraser Cannon, Light Grenade, Finish Buster and others) land on the foe you aim at instead of flying past.
+- **NEW:** three advancements: the first signature move, a lost tail, another branch.
+
+## 7.73.0: a real entrance to the dungeon
+
+### Dungeon
+- **NEW:** the dungeon's entrance is a landmark you see from afar: eight black claws bend over a stone plaza (two are broken), a broken crown floats above, and a stairway winds 34 blocks down to one great round gate that turns in the floor. A pillar of violet light stands over it.
+- **REPLACED:** it takes the place of the old Gateway ruin, in land nobody has explored yet. A ruin that stands in your world stays and keeps working. `newEntrance = false` (`labyrinth` server settings) makes new worlds use the old ruin again.
+- **NEW:** nobody can break it, build in it or block its gate, no monsters appear in it, and a fall into it does not hurt. Whoever comes home through it stands beside the gate.
+- **NEW:** advancement "The Ground Has Claws."
+- **ADMIN:** `/multiverse entrance jump`, `place confirm` (puts it into an old world), `edit on|off`, `forget`.
+
+## 7.72.0: new dungeon monsters, ten more block-built Djinns, Keel's own moves, a new recipe for the Sage-Forge Hammer
+
+### Dungeon
+- **NEW:** six monsters with bodies, weapons and moves of their own on floors 1 to 20: Goblin Raider, Grave Guard, Swallower Slime (its last victims float inside it), Bonemask Wolf (the pack pounces together), Stair Cutpurse and Hollow Knight.
+- **REPLACED:** on floors 1 to 20 they come in place of six older look-alikes. The old ones still come from floor 21 on; `foundry.newMonsters = false` brings them back on the first floors too.
+- **NEW:** two advancements: "New Faces Downstairs" and "Nobody Home".
+- **ADMIN:** `/multiverse mega foundry spawn goblin_raider` (or `grave_guard`, `swallower_slime`, `bonemask_wolf`, `stair_cutpurse`, `hollow_knight`).
+
+### Creator of Avatars
+- **FIXED:** Barrage counts the strike of every avatar; before, only one of them hurt.
+- **FIXED:** finished avatar effects kept an old world in memory.
+
+### Gacha followers
+- **NEW:** Keel has moves of their own (4, 6 or 7 by rarity) instead of borrowed ones; `keelKit = false` brings the old ones back. Two advancements.
+- **NEW:** sounds for party casts and summons (`summonSounds`).
+
+### Djinns
+- **REPLACED (looks only):** the armour and weapons of ten more Djinns are built from blocks after Magi: Vinea, Paimon, Agares, Vassago, Barbatos, Gusion, Dantalion, Alloces, Glasya-Labolas and Belial. Damage, reach and cooldowns are the same.
+- **FIXED:** the light on all nineteen block-built sets and weapons came from the wrong side.
+- **KEPT:** the older sets behind `djinnBlockyArmour`, the older weapon looks in the Classic Looks add-on.
+
+### Relics
+- **REPLACED:** Celestial Support holds its wings closer, so the shield itself shows better.
 
 ### Soul Forge
 - **REPLACED:** the recipe of the Sage-Forge Hammer: two Blocks of Hihi'Irokane in the top corners with a Genesis Seed between them; Devil Core: Nahamah (fire), a Calling Gem and Devil Core: Lilith (ice) in the middle row; an End Rod at the bottom. The old recipe is gone. The setting `forge.hammerCraftable` still turns crafting on and off.

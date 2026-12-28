@@ -318,7 +318,7 @@ public class GrimoireMagicSkill extends Skill {
         if (!(owner instanceof ServerPlayer player)) return true;
         com.newuniverse.nusmp.blackclover.GrimoireCover darkened = coverOf(instance).despair();
         if (darkened == null) return true;
-        if (player.getRandom().nextDouble() >= NUConfig.DESPAIR_CHANCE.get()) return true;
+        if (player.getRandom().nextDouble() >= com.newuniverse.nusmp.grimoire.LeafRules.despairChance()) return true;
         Devil devil = GrimoireAcceptance.randomDevil(player.getRandom());
         CompoundTag tag = instance.getOrCreateTag();
         tag.putInt("Leaves", 5);

@@ -32,21 +32,35 @@ public final class OneGrimoire {
     private OneGrimoire() {}
 
     private static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue ONE_SKILL;
+    private static final ModConfigSpec.BooleanValue ONE_SKILL, PICKER;
+    private static final ModConfigSpec CLIENT_SPEC;
+    /** CLIENT: the starred spells of the wheel, "book_fire/page_id". */
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> STARRED;
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("grimoire");
         ONE_SKILL = b.comment("Show all of a player's grimoires as ONE Grimoire skill. false = every grimoire is its own skill with its own name and icon (nothing in a save changes either way). Until 7.67.0 this was called oneSkill and was on.").define("singleSkill", false);
+        PICKER = b.comment("The spell book and spell wheel keys may set the spell on your grimoire's slot. false = only the Tensura mode button, as before.").define("spellPicker", true);
         b.pop();
         SPEC = b.build();
+        ModConfigSpec.Builder c = new ModConfigSpec.Builder();
+        STARRED = c.comment("Spells on your spell wheel (right-click a spell in the spell book).").defineListAllowEmpty("starredSpells", List.of(), () -> "", o -> o instanceof String);
+        CLIENT_SPEC = c.build();
     }
 
     public static void init(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, SPEC, "anime_multiverse/grimoire-server.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, CLIENT_SPEC, "anime_multiverse/spell-picker-client.toml");
+        modBus.addListener(SpellPick::register);
+        SelfTests.register("grimoire.pick", SpellPick::selfTest);
         NeoForge.EVENT_BUS.addListener(OneGrimoire::onTick);
         SelfTests.register("grimoire.one", OneGrimoire::selfTest);
         SelfTests.register("grimoire.shop", OneGrimoire::shop);
     }
+
+    public static boolean pickerEnabled() { try { return PICKER.get(); } catch (IllegalStateException notLoaded) { return true; } }
+
+    public static void saveStarred(List<String> starred) { STARRED.set(starred); CLIENT_SPEC.save(); }
 
     static boolean enabled() { try { return ONE_SKILL.get(); } catch (IllegalStateException notLoaded) { return false; } }
 

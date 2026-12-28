@@ -16,6 +16,10 @@ public final class DbHooks {
     /** A Saiyan's other path: given the wish's words (or a race id), returns the new step's name, or null if this is not a branch change. */
     public static volatile java.util.function.BiFunction<ServerPlayer, String, String> switchBranch = (p, text) -> null;
 
+    /** The paths a Saiyan can wish for ("" = none yet), null for anybody else; and whether a sentence without the word "saiyan" names one. */
+    public static volatile java.util.function.Function<ServerPlayer, String> paths = p -> null;
+    public static volatile Predicate<String> namesPath = text -> false;
+
     /** True for a race id the race wish must refuse (a Saiyan step that is earned by deeds). */
     public static volatile Predicate<String> earnedRace = id -> false;
 }

@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/titan_of_ash",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_titan_of_ash"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_titan_of_ash.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_titan_of_ash.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_titan_of_ash_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_titan_of_ash_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_titan_of_ash": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_titan_of_ash"
+          }
+        ]
+      }
+    },
+    "have_follower_titan_of_ash_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_titan_of_ash_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_titan_of_ash_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_titan_of_ash_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_titan_of_ash_hood"
+    ],
+    [
+      "have_follower_titan_of_ash"
+    ],
+    [
+      "have_follower_titan_of_ash_leggings"
+    ],
+    [
+      "have_follower_titan_of_ash_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

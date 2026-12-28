@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dungeon/mega_new_faces",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_helmet"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_hollow_knight.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_hollow_knight.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_mega_hollow_knight": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mega.new_monster",
+        "arg": "hollow_knight"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_mega_hollow_knight"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

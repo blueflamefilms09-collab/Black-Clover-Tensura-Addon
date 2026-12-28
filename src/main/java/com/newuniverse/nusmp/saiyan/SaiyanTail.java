@@ -62,6 +62,9 @@ public final class SaiyanTail {
             if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
             int tail = of(p);
             if (tail == SENT.getOrDefault(p.getUUID(), 0)) return;
+            ResourceLocation race = tail == 0 ? SaiyanRaceLink.current(p) : null;
+            if (race != null && SaiyanTree.isSaiyanRace(race.toString()) && !SaiyanTreeConfig.get().tailSteps.contains(race.getPath()))
+                com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "saiyan.tail_lost", race.getPath());      // outgrown, not only hidden by a form
             if (tail == 0) SENT.remove(p.getUUID()); else SENT.put(p.getUUID(), tail);
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new Tail(p.getUUID(), tail));
         });

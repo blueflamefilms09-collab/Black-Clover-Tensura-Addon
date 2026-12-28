@@ -63,6 +63,7 @@ final class BlackCatTraits {
         bus.addListener(BlackCatTraits::damage);
         bus.addListener(EventPriority.HIGH, BlackCatTraits::death);
         bus.addListener(BlackCatTraits::jump);
+        bus.addListener(BlackCatBond::taken);
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> STATES.remove(e.getEntity().getUUID()));
         bus.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> STATES.remove(e.getEntity().getUUID()));
     }
@@ -149,7 +150,7 @@ final class BlackCatTraits {
         if (e.getEntity() instanceof ServerPlayer hurt && BlackCatArts.dodge(hurt, source, e.getAmount())) { e.setCanceled(true); return; }
         if (e.getEntity() instanceof ServerPlayer hurt) e.setAmount(BlackCatBond.armour(hurt, e.getAmount()));
         if (!source.is(DamageTypes.PLAYER_ATTACK) || !(source.getDirectEntity() instanceof ServerPlayer p)) return;
-        e.setAmount(BlackCatBond.melee(p, e.getAmount()));          // the bond does not depend on the traits switch
+        e.setAmount(BlackCatBond.melee(p, e.getEntity(), e.getAmount()));          // the bond does not depend on the traits switch
         e.setAmount(BlackCatArts.strike(p, e.getEntity(), e.getAmount()));
         float charge = BlackCatArts.discharge(p, e.getEntity());
         traits(e, p, c);

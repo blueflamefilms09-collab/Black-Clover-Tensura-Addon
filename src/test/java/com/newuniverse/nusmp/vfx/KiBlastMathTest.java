@@ -91,7 +91,8 @@ class KiBlastMathTest {
         assertEquals(VfxShape.PARTY_FX.ordinal() + 3, VfxShape.STEEL_FX3.ordinal(), "Steel Magic follows them");
         assertEquals(VfxShape.STEEL_FX3.ordinal() + 3, VfxShape.SWORD_FX3.ordinal(), "Sword Magic follows Steel");
         assertEquals(VfxShape.SWORD_FX3.ordinal() + 1, VfxShape.KI3_AURA.ordinal(), "the solid Ki aura is appended after Sword");
-        assertEquals(VfxShape.KI3_AURA.ordinal() + 1, VfxShape.STAFF_MOVE.ordinal(), "the staff moves follow it");
+        assertEquals(VfxShape.KI3_AURA.ordinal() + 1, VfxShape.CAT_SWORD_BOND.ordinal(), "the Black Cat's sword bond is appended after the solid Ki aura");
+        assertEquals(VfxShape.CAT_SWORD_BOND.ordinal() + 1, VfxShape.STAFF_MOVE.ordinal(), "the staff moves follow it");
         assertEquals(VfxShape.STAFF_MOVE, v[v.length - 1], "and they are the last");
 
         String layer = code("vfx/client/layer/KiLayer.java");

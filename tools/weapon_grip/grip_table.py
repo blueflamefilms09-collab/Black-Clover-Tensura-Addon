@@ -70,7 +70,7 @@ def mesh_files():
     out = []
     for d, prefix, kind in (("weapon_meshes", "", "old"), ("weapon_meshes_sz", "sz/", "old"), ("weapon_meshes_vu", "vu/", "vu"), ("weapon_meshes_vu_sz", "vu_sz/", "vu"),
                             ("weapon_meshes/up", "up/", "old"), ("weapon_meshes_sz/up", "sz_up/", "old")):      # up/: the upgraded God melee and dark Djinn meshes (WeaponUpgrade)
-        for f in sorted(glob.glob(os.path.join(gl.ASSETS, d, "*.txt"))):
+        for f in sorted(glob.glob(os.path.join(gl.ASSETS, d, "*.txt")) + glob.glob(os.path.join(gl.ASSETS.replace("main", "classic"), d, "*.txt")), key=os.path.basename):
             i = os.path.basename(f)[:-4]
             out.append((prefix + i, i, f, kind))
     return out
@@ -82,7 +82,9 @@ def djinn_classes():
         cls = KIND_CLASS[kind]
         out["djinn_weapon_" + name] = cls
         out["djinn_weapon_" + name + "_dark"] = cls
-    out.update(djinn_weapon_baal="longsword", djinn_weapon_vepar="longsword", djinn_weapon_crocell="katana", djinn_weapon_furfur="sabre")      # 2026-12-28: remade after Magi (tools/bettercombat/profiles.py DJINN_REMADE)
+    remade = dict(djinn_weapon_baal="longsword", djinn_weapon_vepar="longsword", djinn_weapon_crocell="katana", djinn_weapon_furfur="sabre", djinn_weapon_vinea="longsword", djinn_weapon_vassago="greatsword", djinn_weapon_agares="longsword", djinn_weapon_glasya_labolas="glaive")      # 2026-12-28: remade after Magi (tools/bettercombat/profiles.py DJINN_REMADE)
+    out.update(remade)
+    out.update({i + "_dark": c for i, c in remade.items()})
     out["djinn_weapon_belial_scythe"] = out["djinn_weapon_belial_scythe_dark"] = "glaive"      # the canon Belial scythe (docs/belial_rework.md)
     return out
 

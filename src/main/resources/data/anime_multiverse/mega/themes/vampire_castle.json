@@ -31,5 +31,27 @@
   "ambient": "minecraft:smoke",
   "light": -1,
   "sound": {"id": "minecraft:entity.bat.ambient", "volume": 0.3, "pitch": 0.6, "every": 7},
-  "danger": 1.25
+  "danger": 1.25,
+  "dress": {
+    "families": {"brick": "minecraft:polished_blackstone_bricks", "tile": "minecraft:blackstone", "polished": "minecraft:polished_andesite", "wood": "minecraft:mangrove_planks"},
+    "cloth": "red",
+    "glass": "red",
+    "lamp": "minecraft:shroomlight",
+    "vein": ["minecraft:red_nether_bricks", 0.24],
+    "ground": ["minecraft:red_concrete", 0.1],
+    "heap": ["minecraft:polished_blackstone", "minecraft:red_wool", 0.12],
+    "hang": ["minecraft:chain", "minecraft:red_wool", 6, 0.06],
+    "mist": "#460610",
+    "crest": {"body": "minecraft:red_concrete", "glow": "minecraft:shroomlight", "rows": [
+      "#...........#",
+      "##...#.#...##",
+      "###..###..###",
+      "#############",
+      "####o###o####",
+      "##.#######.##",
+      "#...#####...#",
+      ".....###.....",
+      "......#......"
+    ]}
+  }
 }

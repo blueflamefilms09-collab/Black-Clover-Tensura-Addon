@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.book;
 
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -34,10 +35,10 @@ public final class CharacterPagesRest {
 
     // ---------------------------------------------------------------- Rill Boismortier (Painting Magic)
     private static final List<BookPage> PAINTING = register("book_painting", List.of(
-            BookPage.mid("souterrain_groundswell", "Painting Magic: Souterrain Groundswell", CharacterArtsRest::souterrainGroundswell).withCooldown(240).withAnim("sweep"),
-            BookPage.mid("sirenes_game", "Painting Magic: Sirene's Game", CharacterArtsRest::sirenesGame).withCooldown(240).withAnim("sweep"),
-            BookPage.zone("four_headed_lindworm", "Painting Magic: Four-Headed Lindworm", CharacterArtsRest::fourHeadedLindworm).withCooldown(500).withAnim("sweep"),
-            BookPage.zone("vouivres_shout", "Painting Magic: Phantom Dragon Vouivre's Shout", CharacterArtsRest::vouivresShout).withCooldown(500).withAnim("sweep"),
+            BookPage.mid("souterrain_groundswell", "Painting Magic: Souterrain Groundswell", CharacterArtsRest.own(SpellLooks.GROUNDSWELL, CharacterArtsRest::souterrainGroundswell)).withCooldown(240).withAnim("sweep"),
+            BookPage.mid("sirenes_game", "Painting Magic: Sirene's Game", CharacterArtsRest.own(SpellLooks.SIRENS, CharacterArtsRest::sirenesGame)).withCooldown(240).withAnim("sweep"),
+            BookPage.zone("four_headed_lindworm", "Painting Magic: Four-Headed Lindworm", CharacterArtsRest.own(SpellLooks.LINDWORM, CharacterArtsRest::fourHeadedLindworm)).withCooldown(500).withAnim("sweep"),
+            BookPage.zone("vouivres_shout", "Painting Magic: Phantom Dragon Vouivre's Shout", CharacterArtsRest.own(SpellLooks.VOUIVRE, CharacterArtsRest::vouivresShout)).withCooldown(500).withAnim("sweep"),
             BookPage.zone("souterrain_giant", "Painting Magic: Souterrain Giant", CharacterArtsRest::souterrainGiant).withCooldown(600).withAnim("sweep"),
             BookPage.signature("twilight_of_valhalla", "Painting Magic: Twilight of Valhalla", CharacterArtsRest::twilightOfValhalla).withCooldown(1500).withAnim("sweep")));
 

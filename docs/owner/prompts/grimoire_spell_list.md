@@ -267,7 +267,7 @@ Attribute Bolt, Attribute Cut, Attribute Field, Attribute Domain, Attribute Guar
 Attribute Bolt, Attribute Cut, Attribute Field, Attribute Domain, Attribute Guard, Sandstone Prison, Sandstone Slabs, Sandstone Sphinx, Grit Slash, Sandstone Hurl, Sandstone Leap, Rock Fall, Sandstone Shell, Quarry Sweep, Rock Storm
 
 ### 89. Scale Magic (15 spells now, target 18)
-Attribute Bolt, Attribute Cut, Attribute Field, Attribute Domain, Attribute Guard, Scale Volley, Scale Serpent, Scale Shield, Scale Mail, Scale Tide, Scale Dart, Scale Slide, Scale Cyclone, Scale Dragon Tail, Scale Reef
+Attribute Bolt, Attribute Cut, Attribute Field, Attribute Domain, Attribute Guard, Scale Volley, Scale Serpent, Scale Shield, Scale Mail, Scale Tide, Scale Regulate, Weightless Step, Falling Weights, Scale Dragon Tail, Scale Dominate
 
 ### 90. Shakudo Magic (15 spells now, target 18)
 Attribute Bolt, Attribute Cut, Attribute Field, Attribute Domain, Attribute Guard, Shakudo Lance, Shakudo Golem, Shakudo Bulwark, Shakudo Plate Armor, Shakudo Colossus, Gilded Darts, Patina Step, Inlay Snare, Black Gold Wave, Gilded Kiln

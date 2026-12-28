@@ -144,6 +144,7 @@ public final class DjinnMeshes {
     public static void clear() {
         for (Data[][] sets : CACHE) for (Data[] row : sets) java.util.Arrays.fill(row, null);
         clearSets();
+        DjinnMove.clear();
         for (ResourceLocation[] row : RUNE) java.util.Arrays.fill(row, null);
         for (ResourceLocation[] row : BUST) java.util.Arrays.fill(row, null);
         java.util.Arrays.fill(ART, null);

@@ -35,17 +35,26 @@ public final class MagicMesh {
     public static final int HCHH_FIRE = 64;
     /** The seven newer SSR followers: the painted sheet of their solid things (an odd number, so it is firm) and their casting sigil. */
     public static final int KIT_EMBERWING = 65, SIGN_EMBERWING = 66, KIT_FROSTWEAVER = 67, SIGN_FROSTWEAVER = 68, KIT_SUNPETAL = 69, SIGN_SUNPETAL = 70, KIT_RAVENSHOT = 71, SIGN_RAVENSHOT = 72, KIT_GRANITE = 73, SIGN_GRANITE = 74, KIT_FANDANCE = 75, SIGN_FANDANCE = 76, KIT_RUNEBOUND = 77, SIGN_RUNEBOUND = 78;
+    /** New effects for attacks of the older followers: solid sheet (odd, so firm), then the light drawing; a follower without one has the spark in its place. */
+    public static final int KIT_EMBER = 79, SIGN_EMBER = 80, KIT_FENRIRA = 81, KIT_FENRIRB = 83, KIT_GRACEA = 85, SIGN_GRACEA = 86, KIT_GRACEB = 87, KIT_CLOCK = 89, SIGN_CLOCK = 90;
+    /** The second round of them. */
+    public static final int KIT_HOLLOWA = 91, SIGN_HOLLOWA = 92, KIT_HOLLOWB = 93, SIGN_HOLLOWB = 94, KIT_TREEA = 95, KIT_TREEB = 97, SIGN_TREEB = 98, KIT_ECLIPSEA = 99, KIT_ECLIPSEB = 101, SIGN_ECLIPSEB = 102;
+    /** Painting Magic's great spells (client.flow.PaintGrand): the pixel sheet of its figures (firm), a splat of wet paint, and four painted bands of storm that repeat along {@code u} (firm). */
+    public static final int KIT_PAINTING = 103, PAINT_SPLASH = 104, STORM_PAINTING = 105, FLOW_PAINTING = 106, KIT_PAINTING_TWO = 107;
     public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face",
         "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk", "magic_ice", "magic_star_runes",
         "magic_sigil_star", "magic_sigil_thorn", "magic_sigil_clock", "magic_numerals", "magic_sigil_seal", "magic_runes_seal", "magic_props",
         "thunder_sigil", "thunder_fur", "thunder_stripe", "thunder_bolt", "thunder_tuft",
         "magic_sigil_loom", "magic_sigil_twins", "magic_sigil_selves", "magic_weave",
         "magic_sign_hearthguard", "magic_kit_hearthguard", "magic_sign_thornbow", "magic_kit_thornbow", "magic_sign_dusk_acolyte", "magic_kit_dusk_acolyte", "magic_sign_ironvine", "magic_kit_ironvine", "magic_sign_sparkwright", "magic_kit_sparkwright", "magic_sign_mistwalker", "magic_kit_mistwalker", "hchh_fire",
-        "magic_kit_emberwing", "magic_sign_emberwing", "magic_kit_frostweaver", "magic_sign_frostweaver", "magic_kit_sunpetal", "magic_sign_sunpetal", "magic_kit_ravenshot", "magic_sign_ravenshot", "magic_kit_granite", "magic_sign_granite", "magic_kit_fandance", "magic_sign_fandance", "magic_kit_runebound", "magic_sign_runebound"};
+        "magic_kit_emberwing", "magic_sign_emberwing", "magic_kit_frostweaver", "magic_sign_frostweaver", "magic_kit_sunpetal", "magic_sign_sunpetal", "magic_kit_ravenshot", "magic_sign_ravenshot", "magic_kit_granite", "magic_sign_granite", "magic_kit_fandance", "magic_sign_fandance", "magic_kit_runebound", "magic_sign_runebound",
+        "magic_kit_ember", "magic_sign_ember", "magic_kit_fenrira", "magic_spark", "magic_kit_fenrirb", "magic_spark", "magic_kit_gracea", "magic_sign_gracea", "magic_kit_graceb", "magic_spark", "magic_kit_clock", "magic_sign_clock",
+        "magic_kit_hollowa", "magic_sign_hollowa", "magic_kit_hollowb", "magic_sign_hollowb", "magic_kit_treea", "magic_spark", "magic_kit_treeb", "magic_sign_treeb", "magic_kit_eclipsea", "magic_spark", "magic_kit_eclipseb", "magic_sign_eclipseb",
+        "magic_kit_painting", "magic_paint_splash", "magic_storm_painting", "magic_flow_painting", "magic_kit_painting_two"};
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
     /** The firm pictures: drawn first, without light, and they hide what is behind them. */
-    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == ICE || tex == PROPS || tex == FUR || tex > WEAVE && (tex - WEAVE) % 2 == 0; }
+    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == ICE || tex == PROPS || tex == FUR || tex == FLOW_PAINTING || tex > WEAVE && (tex - WEAVE) % 2 == 0; }
     private static final int POINTS = 65;
     private static final float TAU = (float) (Math.PI * 2);
 

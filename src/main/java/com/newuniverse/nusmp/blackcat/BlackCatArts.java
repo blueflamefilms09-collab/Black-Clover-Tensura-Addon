@@ -5,6 +5,7 @@ import com.newuniverse.nusmp.boss.rules.BossIdentity;
 import com.newuniverse.nusmp.quests.NusmpEvents;
 import com.newuniverse.nusmp.skill.BlackCatArtSkill;
 import com.newuniverse.nusmp.skill.BlackCatSkills;
+import com.newuniverse.nusmp.sound.NUSounds;
 import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
@@ -13,8 +14,6 @@ import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
 import io.github.manasmods.manascore.skill.api.Skills;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -121,7 +120,7 @@ public final class BlackCatArts {
                 if (s.charges < Math.min(9, c.stormChargeMax)) {
                     s.charges++;
                     s.chargeUntil = now + c.stormChargeSeconds * 20L;
-                    sound(p, SoundEvents.AMETHYST_BLOCK_CHIME, 0.6F, 0.7F + 0.25F * s.charges);
+                    sound(p, "charge_" + Math.min(3, s.charges), 0.7F);
                     if (!prowling(p)) showCharges(p, s);
                 }
             }
@@ -136,7 +135,7 @@ public final class BlackCatArts {
     /** What a dodge looks and sounds like, without its rules (also {@code /blackcat reflex}). */
     static void reflexLook(ServerPlayer p, net.minecraft.world.phys.Vec3 foe) {
         VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_REFLEX.ordinal(), p.position(), foe, VIOLET, 25, 1.0F, p.getId(), p.getRandom().nextLong()));
-        sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 0.7F, 1.7F);
+        sound(p, "reflex", 0.8F);
     }
 
     /** Cat Reflex: true when the hit misses. Only blows of somebody, never the void or a command. */
@@ -165,6 +164,7 @@ public final class BlackCatArts {
             amount *= (float) (1 + c.prowlHit);
             reveal(p, s, now);
             VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_SHADOW_PROWL.ordinal(), t.position(), p.position(), VIOLET, 18, 0, t.getId(), p.getId()));      // power 0 = the first blow
+            sound(t, "prowl_hit", 1);
             NusmpEvents.fire(p, "blackcat.prowl_hit");
         }
         boolean lost = s.marks > 0 && !same;
@@ -187,9 +187,9 @@ public final class BlackCatArts {
         float damage = (float) (s.charges * BlackCatConfig.get().stormChargeDamage);
         if (s.charges >= BlackCatConfig.get().stormChargeMax) NusmpEvents.fire(p, "blackcat.charge");
         VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_STORM_CHARGE.ordinal(), p.position(), t.getBoundingBox().getCenter(), VIOLET, 16, -s.charges, p.getId(), t.getId()));      // below 0 = let go
+        sound(p, "lash_" + Math.min(3, s.charges), 1.2F);
         s.charges = 0;
         BlackCatAwakening.pounce(p, p.position().add(0, 1, 0), t, 1.6F);
-        sound(p, SoundEvents.LIGHTNING_BOLT_IMPACT, 0.4F, 1.7F);
         return damage;
     }
 
@@ -210,7 +210,7 @@ public final class BlackCatArts {
         List<Mob> hunters = p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), m -> m.getTarget() == p && !BossIdentity.isBoss(m));
         for (Mob m : hunters.subList(0, Math.min(CAP, hunters.size()))) { m.setTarget(null); m.getNavigation().stop(); }
         VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_SHADOW_PROWL.ordinal(), p.position(), p.position().add(Vec3.directionFromRotation(0, p.getYRot())), VIOLET, 24, c.prowlSeconds, p.getId(), p.getRandom().nextLong()));
-        sound(p, SoundEvents.ILLUSIONER_MIRROR_MOVE, 0.7F, 0.6F);
+        sound(p, "prowl", 0.55F);
         BlackCatArtSkill.rest(i, c.prowlWaitSeconds);
     }
 
@@ -243,7 +243,7 @@ public final class BlackCatArts {
             held |= t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, c.roarSeconds * 20, 0), p);
             if (held) VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_CELESTIAL_ROAR.ordinal(), t.position(), p.position(), VIOLET, c.roarSeconds * 20 + 8, -power, t.getId(), p.getId()));      // the chain lasts as long as the weight, then fades
         }
-        sound(p, SoundEvents.RAVAGER_ROAR, 1.2F, 0.75F);
+        sound(p, "roar", 2.5F);
         NusmpEvents.fire(p, "blackcat.roar");
         BlackCatArtSkill.rest(i, c.roarWaitSeconds);
     }
@@ -261,7 +261,7 @@ public final class BlackCatArts {
             t.invulnerableTime = shield;
             VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_SOVEREIGN_STRIKE.ordinal(), t.position(), p.position(), VIOLET, 20, 1.0F, t.getId(), p.getRandom().nextLong()));      // the foe's id tells its size
             NusmpEvents.fire(p, "blackcat.domain");
-            p.level().playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.35F, 1.5F);
+            sound(t, "domain", 0.65F);
             return;
         }
     }
@@ -273,5 +273,6 @@ public final class BlackCatArts {
                 .stream().sorted(Comparator.comparingDouble(t -> t.distanceToSqr(p))).limit(most).toList();
     }
 
-    private static void sound(ServerPlayer p, SoundEvent s, float volume, float pitch) { p.level().playSound(null, p.getX(), p.getY(), p.getZ(), s, SoundSource.PLAYERS, volume, pitch); }
+    /** One of her own sounds; a volume above 1 only carries further (16 blocks each). The client plays the older ones with the older look (BlackCatClient). */
+    private static void sound(LivingEntity at, String name, float volume) { at.level().playSound(null, at.getX(), at.getY(), at.getZ(), NUSounds.BLACK_CAT.get(name).value(), SoundSource.PLAYERS, volume, 1); }
 }

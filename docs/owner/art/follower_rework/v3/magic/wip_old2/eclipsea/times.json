@@ -1,0 +1,65 @@
+{
+ "totality_falling_phase": {
+  "len": 48,
+  "hits": [
+   20
+  ]
+ },
+ "totality_shadow_dial": {
+  "len": 62,
+  "hits": [
+   20
+  ]
+ },
+ "totality_sliver_shield": {
+  "len": 50,
+  "hits": [
+   12
+  ]
+ },
+ "totality_between_two_lights": {
+  "len": 36,
+  "hits": [
+   8
+  ]
+ },
+ "totality_corona_lash": {
+  "len": 42,
+  "hits": [
+   14
+  ]
+ },
+ "totality_black_noon": {
+  "len": 56,
+  "hits": [
+   22
+  ]
+ },
+ "totality_shard_rosary": {
+  "len": 50,
+  "hits": [
+   16,
+   20,
+   24,
+   28
+  ]
+ },
+ "totality_tide_tug": {
+  "len": 56,
+  "hits": [
+   20
+  ]
+ },
+ "totality_bracelet_of_dusk": {
+  "len": 60,
+  "hits": [
+   16
+  ]
+ },
+ "totality_sunspot_bloom": {
+  "len": 54,
+  "hits": [
+   22
+  ]
+ }
+}

@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client;
 
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import com.newuniverse.nusmp.vfx.SolidSpells;
 import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
@@ -353,6 +354,7 @@ public final class VfxManager {
     private void spawnUnguarded(VfxPayload p) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
+        if (SolidSpells.flowing() && com.newuniverse.nusmp.vfx.SpellLooks.look(p.seed()) >= 0 && com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed()) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) return;
         if (p.shapeType() == VfxShape.FOLLOWER_FX && com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.asClassic(p)) {      // setting off, or Minimal particles: the shapes these moves had before
             for (VfxPayload old : com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.classic(p)) spawnUnguarded(old);
             return;
@@ -460,10 +462,12 @@ public final class VfxManager {
             }
             ctx.detail = base * lod[i];
             if (lod[i] < 1f) thinned++;
-            buffer.beginActivation(inst.layer.vertexBudget(inst.shape), inst.layer.hardVertexCap(inst.shape));
+            boolean redrawn = FlowDraw.redrawn(inst);
+            if (redrawn) buffer.beginActivation(FlowDraw.CAP, FlowDraw.CAP);
+            else buffer.beginActivation(inst.layer.vertexBudget(inst.shape), inst.layer.hardVertexCap(inst.shape));
             long lt = PerfProbe.begin();
             try {
-                inst.layer.render(inst, ctx, buffer);
+                if (!redrawn || !FlowDraw.render(inst, ctx, buffer)) inst.layer.render(inst, ctx, buffer);
                 LayeredOverlay.draw(inst, ctx, buffer);                   // 5.18.0: element-family flipbook on top, behind vfx.layeredFlipbooks
             } catch (RuntimeException | LinkageError e) {           // 1.27.0: a layer that throws ends its effect (logged once per shape), the frame goes on
                 com.newuniverse.nusmp.core.magic.profile.SafeCast.clientFault("vfx:render:" + inst.shape.name(), e);
@@ -508,7 +512,7 @@ public final class VfxManager {
             float l = quality.detailAt(eff);
             lod[i] = l;
             if (l <= 0f) culled++;
-            else estimate += inst.layer.planCost(inst, eff);
+            else estimate += FlowDraw.redrawn(inst) ? FlowDraw.planCostTrio(eff) : inst.layer.planCost(inst, eff);
         }
         if (estimate > quality.frameVertices) {                         // the effects do not all fit: the nearest ones are kept until the allowance is spent
             int room = quality.frameVertices;
@@ -520,7 +524,7 @@ public final class VfxManager {
                 taken[best] = true;
                 VfxInstance inst = active.get(best);
                 if (inst.layer instanceof TimeMagicLayer) continue;
-                int cost = inst.layer.planCost(inst, distance[best]);
+                int cost = FlowDraw.redrawn(inst) ? FlowDraw.planCostTrio(distance[best]) : inst.layer.planCost(inst, distance[best]);
                 if (cost > room) left[best] = true;
                 else room -= cost;
             }

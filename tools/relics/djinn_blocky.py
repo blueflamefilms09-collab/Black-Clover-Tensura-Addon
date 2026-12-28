@@ -23,11 +23,20 @@ PAL.update({"fur": ("a9a0c4", "cbc3de", "e3ddf0", "f4f1fb", "ffffff"), "dusk": (
             "ice": ("2a6a9c", "4a9ace", "82cbec", "bfeafb", "ffffff"), "steel": ("14304e", "1e4a74", "2e6a9c", "4c90c4", "84c0e6"), "mane": ("9a7430", "c49c4c", "e6c878", "f8e6ae", "fffbe4"), "pelt": ("9cb0c8", "c4d2e2", "e4ecf4", "f8fbff", "ffffff"),
             "dread": ("08060e", "120e1c", "1e182e", "302844", "4a4066"), "bat": ("1e1038", "301a56", "46287a", "6440a4", "8c68cc"), "knell": ("a040ff", "c88aff", "ecd0ff", "ffffff", "ffffff"),
             "raven": ("070a12", "0e1522", "182436", "28384e", "42586e"), "rust": ("4a140a", "70220e", "9a3616", "c65426", "ea844a")})
+PAL.update({"plum": ("1c0f22", "2e1a36", "44284c", "5e3c66", "84588a"), "ochre": ("6a4410", "96661c", "c08a2c", "dcae4c", "f4d488"), "snow": ("8fb0c8", "b8d2e4", "dcecf6", "f6fcff", "ffffff"), "chrome": ("1c3a44", "3a6470", "6e9ca6", "a8ced2", "e4fafa"),
+            "mulb": ("2a0a24", "45123a", "641c50", "862e6c", "b0548e"), "lilac": ("5a4e6e", "7c6e92", "a294b6", "c6bad4", "e6def0"), "jet": ("0a0a0e", "15151c", "24242e", "3a3a48", "5c5c70"), "sky": ("14606e", "2488a0", "4cb4c8", "8cdce4", "d0f8fa"),
+            "moss": ("0e3a26", "1a5c3a", "2c8454", "4cb07a", "8ce0ac"), "glass": ("2a5874", "4a86a6", "82bcd4", "c2e8f4", "ffffff"), "skull": ("8a8074", "b4aa9a", "d8d0c0", "f0eade", "ffffff"), "azure": ("141c4c", "1e2c74", "2f45a8", "5470d8", "90a8f4"),
+            "ember": ("ff7a18", "ffa838", "ffd878", "fff6d8", "ffffff"), "sun": ("ffb828", "ffd858", "fff0a8", "ffffff", "ffffff"), "swamp": ("18c888", "58ecb4", "b8ffe0", "ffffff", "ffffff"), "abyss": ("3c5cff", "7c98ff", "c4d2ff", "ffffff", "ffffff"),
+            "gore": ("a80010", "d41020", "f83038", "ff6c64", "ffd0c8"), "lure": ("b070ff", "d8acff", "f4e4ff", "ffffff", "ffffff"), "hollow": ("2a88b0", "4ab4d8", "8cdcf4", "e0f8ff", "ffffff")})
+PAL.update({"wolf": ("2a0c0a", "4a1812", "72281a", "9c3c24", "c86038"), "straw": ("8a6a24", "b8923a", "dcb858", "f4dc88", "fff6cc"), "volt": ("8f5cff", "bca0ff", "e6dcff", "ffffff", "ffffff"), "royal": ("4a0a10", "701018", "9c1a22", "c43030", "e86450"), "ermine": ("a8a090", "d0c8b8", "eee8dc", "ffffff", "ffffff"),
+            "dove": ("6a6c84", "8e90a8", "b4b6ca", "d6d8e6", "f4f6ff"), "hush": ("a8a8e8", "ccccff", "ececff", "ffffff", "ffffff"), "herb": ("2a3c0c", "446014", "66881e", "90b434", "c4dc6c"), "peacock": ("04304a", "075070", "0c789a", "1ca4bc", "64dcdc"), "star": ("4c8cff", "90bcff", "d0e4ff", "ffffff", "ffffff"),
+            "steed": ("160e1a", "261a2e", "3a2a44", "54405f", "7c6488"), "blush": ("ff4a78", "ff86a4", "ffc4d2", "ffffff", "ffffff"), "alicorn": ("8c5aa8", "b07ccc", "d0a2e6", "e8c8f6", "faeaff"), "crab": ("7a3410", "a85018", "d07a28", "eaa648", "fcd888"), "sand": ("9c8c64", "c4b488", "e2d6ac", "f6eed0", "ffffff"),
+            "inquis": ("0e0e2c", "181848", "26266a", "3c3c94", "6464c4"), "copper": ("4a2210", "743818", "a45626", "cc7c3c", "f0b070"), "frost": ("5a7088", "8498ae", "acc0d2", "d2e2ee", "ffffff"), "crow": ("06080c", "0e141c", "1a222e", "2a3646", "465a72"), "dirge": ("20103a", "341a5c", "4e2a84", "7044b0", "9c74d8")})
 PAL.update({k: tuple(tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) if isinstance(c, str) else c for c in v) for k, v in PAL.items()})
 STRIPED = {"pelt": "steel"}                                                       # a tiger's stripes: broken bars of the second colour
-LOCKS = {"hair", "mane", "rust", "raven"}                                  # painted as long strands
+LOCKS = {"wolf", "straw", "hair", "mane", "rust", "raven", "snow", "mulb"}                                  # painted as long strands
 SCALY = {"scale", "deep", "belly"}                                               # painted as rows of overlapping scales, 4 by 3 pixels each
-GLOWS = {"fox", "knell", "bolt", "aqua", "fire", "gale", "life", "boom"}
+GLOWS = {"volt", "hush", "star", "blush", "ember", "sun", "swamp", "abyss", "gore", "lure", "hollow", "fox", "knell", "bolt", "aqua", "fire", "gale", "life", "boom"}
 
 
 def rot(p, pivot, r):
@@ -89,7 +98,7 @@ class Set:
             pts = [rot(c, pivot, r) for c in corners]
             uv = ((u, v), (u + fw, v), (u + fw, v + fh), (u, v + fh))
             e1, e2 = ([pts[k][i] - pts[0][i] for i in range(3)] for k in (1, 3))
-            nn = (e1[2] * e2[1] - e1[1] * e2[2], e1[0] * e2[2] - e1[2] * e2[0], e1[1] * e2[0] - e1[0] * e2[1])
+            nn = (e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0])                  # outward, with the winding: the game lights by it
             ln = math.sqrt(sum(q * q for q in nn)) or 1
             self.pieces.setdefault(piece, []).append((2 if glow else 0, [(*p, tu * 128 / SIZE, tv * 128 / SIZE, *(q / ln for q in nn)) for p, (tu, tv) in zip(pts, uv)]))
 
@@ -190,6 +199,10 @@ class Set:
 if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     s = Set()
-    m = importlib.import_module("djinn_blocky_" + sys.argv[1]); m.build(s)          # <djinn>2: the second look of a Djinn (owner, 2026-12-28), written as its b_ set
+    m = importlib.import_module("djinn_blocky_" + sys.argv[1]); m.build(s)
+    # <djinn>2: the second look of a Djinn (owner, 2026-12-28), written as its b_ set
+    if hasattr(m, "SLEEVE"):                                                        # under the plates, so no shirt shows at the armpit
+        for p, x in (("vambrace_l", -1), ("vambrace_r", -3)): s.box(p, (x - .08, -2.08, -2.08), (x + 4.08, 7, 2.08), m.SLEEVE)
+        s.box("chest", (-.45, .5, -2.2), (.45, 11, -2.02), m.SLEEVE)                      # and none in the seam between the breast plates
     if hasattr(m, "weapon") and len(sys.argv) > 3: w = Set(); m.weapon(w); w.weapon(sys.argv[1].rstrip("2"), sys.argv[3], *m.HELD)
     s.write(sys.argv[1].rstrip("2"), sys.argv[2], "b" if sys.argv[1].endswith("2") else "n")

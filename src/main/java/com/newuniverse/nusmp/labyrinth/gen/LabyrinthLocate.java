@@ -34,10 +34,21 @@ public final class LabyrinthLocate {
      * that is ground level); if the start cannot be resolved, the locate position lifted onto the heightmap. Null if none within the radius.
      */
     public static BlockPos nearestGate(ServerLevel overworld, BlockPos near) {
+        BlockPos placed = com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceSite.near(overworld, near, LOCATE_RADIUS_CHUNKS * 16);          // 7.73.0: it stands already, or an admin put it there
+        BlockPos made = nearestMade(overworld, near);
+        if (placed == null) return made;
+        placed = com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceSite.door(placed);
+        return made == null || flat(placed, near) <= flat(made, near) ? placed : made;
+    }
+
+    private static double flat(BlockPos a, BlockPos b) { return Math.hypot(a.getX() - b.getX(), a.getZ() - b.getZ()); }
+
+    private static BlockPos nearestMade(ServerLevel overworld, BlockPos near) {
         BlockPos found = overworld.findNearestMapStructure(Labyrinth.GATE_TAG, near, LOCATE_RADIUS_CHUNKS, false);
         if (found == null) return null;
         StructureStart start = startAt(overworld, Labyrinth.GATE_TAG, found);
         if (start != null) {
+            if (start.getPieces().get(0) instanceof com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceStructure.Piece p) return com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceSite.door(p.anchor());
             BoundingBox box = start.getPieces().get(0).getBoundingBox();
             return new BlockPos(box.minX() + box.getXSpan() / 2, box.minY() + 1, box.minZ() + box.getZSpan() / 2);
         }

@@ -226,3 +226,37 @@ Approved from `docs/owner/fran_race/storm_film.mp4` ("Build this Storm Charge").
 **Cost:** one small packet for the head and one for each foe held (at most 24), once in 45 seconds for each cat, to players nearby; they count in the packet budget of a tick. No entities. When it starts each client looks for the ground at 48 places and for room with a few looks, once. Per frame at most 1307 faces for the first roar for 38 ticks, 986 for the next two, 874 after that and far away; a chain at most 185 (the first six), 91 (the next ten), 81 (the rest).
 **Admin:** nothing new: `/blackcat race <player> 5`, `/blackcat ready <player>` clears the wait. Recording: commit token `[shot-blackcat-roar]`.
 **Not done:** no sound of its own; two real players at once are untested.
+
+## Own sounds for the other seven skills (built in)
+The owner heard them in `skill_sounds_film.mp4` (laid over recordings of the real game) and said "Build these sounds".
+- **NEW:** 16 files in `sounds/black_cat/` (about 240 KB), made from nothing by `tools/fran_race/gen_skill_sounds.py` (no recording, no ElevenLabs, nothing taken from anywhere; a re-run writes the same bytes), 14 sound events with subtitles (`BlackCatRules.SOUNDS`, `NUSounds.BLACK_CAT`): `reflex`, `prowl`, `prowl_hit`, `charge_1..3`, `lash_1..3`, `domain`, `roar`, `pounce`, `mark`, `mark_full`. The first blow out of Shadow Prowl, the panther and the mark had no sound before.
+- **REPLACED:** the borrowed game sounds of Cat Reflex, Shadow Prowl, Storm Charge (gained, let go), Thunder Domain's strike and Celestial Roar. The roar now comes when the jaws open and is heard 40 blocks away (before: 19).
+- **KEPT:** with `visual.flowingMagic` off the older look keeps its older sounds (`BlackCatClient.older`). Rules and numbers unchanged. The Awakening, Fang and Step sounds unchanged.
+- **Cost:** the server sends as many sound packets as before, and one more for the first blow out of Shadow Prowl. The panther and the mark are played by the client with their effect, without a packet; the panther at most once a tick and only within 16 blocks.
+- **Particles on Minimal:** the pictures are off there, so the panther and the mark are silent; all others are heard.
+- **Checks:** `BlackCatSoundsTest`; recording token `[shot-blackcat-sounds]` plays every skill at full speed, new and older look, and writes what the game really plays into `clientshot/heard.ogg`.
+- **Admin:** nothing new: `/blackcat race <player> 5`, `/blackcat ready <player>`, `/blackcat reflex <player>`.
+- **Not done:** Thunder Domain's ring has no opening sound (the Awakening's sound plays there); two real players at once are untested.
+
+## The sword bond gets its first look (built in)
+The owner saw `docs/owner/fran_race/bond_film.mp4` and said "Build this Bond". Draft: `tools/fran_race/bond_draft/`.
+- **NEW:** `vfx/client/flow/SwordBond.java` (the pictures) and `BondFlow.java` (where they stand), effect shape `CAT_SWORD_BOND`, `SwordBondTest`, recording token `[shot-blackcat-bond]`.
+  - **She takes the sword:** its blue light and her violet lightning meet in her hand and climb the blade together. At most once in 30 seconds.
+  - **Twin Cast:** the sword leaves a double of light at her shoulder (for herself: in the free hand). Her next blow is answered by it: two cuts make one cross, and the double goes home into the blade as light. Not used in time, or the sword put away: it is called back.
+  - **Sword Armour:** the plates of the sword's own armour fly out of the blade and close round her, without the helmet. A blow lights up a shield in the shape of the blade. At the end the plates fly back.
+  - **Black Thunder Blade:** awakened, the black thunder makes the blade longer and each blow leaves a black moon. The jumps stay the panthers.
+- **REPLACED:** nothing. The bond had no picture, only one line of text (it stays).
+- **KEPT:** all rules, numbers and texts. With the client setting `visual.flowingMagic` off nothing is drawn, as before.
+- **To know:** the light sits on the sword as it is really drawn, so it goes with every swing, in either hand and in every form of the sword (the shield uses the usual place). In the sword's own Armour form the plates are not drawn a second time. Nobody sees any of it on somebody invisible.
+- **Cost:** the server sends one small packet when something begins, at most one in 8 ticks for blows on the armour, at most one a tick for the moon (a sweep leaves one), one a second while the awakened blade burns; to players nearby, inside the packet budget of a tick. No entities, no world scans, nothing ticks. Per frame at most 400 faces of light for one picture, 836 for the second in which the plates fly; the double adds the mesh of the sword (about 720 faces, the first three of a frame, within 48 blocks), the armour 21 boxes drawn twice (within 48 blocks). There is one such sword in a world.
+- **Admin (new):** `/blackcat bond <player> take|twin|cross|armour|blow|moon|blade` shows one picture without its rule. As before `/blackcat race <player> <rank>` and `/blackcat ready <player>` (ends the waits).
+- **Not done:** two real players at once are untested (its sounds: next section).
+
+## Own sounds for the sword bond (built in)
+The owner heard them in `bond_sounds_film.mp4` (laid over recordings of the real game) and said "Build these sounds".
+- **NEW:** 11 files in `sounds/black_cat/` (about 160 KB), made from nothing by the `bond_*` recipes of `tools/fran_race/gen_skill_sounds.py` (no recording, no ElevenLabs; a re-run writes the same bytes), 9 sound events with subtitles (`BlackCatRules.SOUNDS`): `bond_take`, `bond_twin`, `bond_home` (the double goes back), `bond_cross`, `bond_armour`, `bond_guard` (a blow on the armour), `bond_off`, `bond_moon`, `bond_blade`. The sword is one clear note of steel (a D), the cat is what crackles and growls under it.
+- **REPLACED:** nothing, the bond was silent. **KEPT:** rules, numbers, texts, looks, all other sounds. With `visual.flowingMagic` off the bond is not seen and not heard.
+- **Cost:** no packet more: `BondFlow` plays each sound on the client with its picture, once. Heard within 16 blocks. A blow on the armour at most once in 8 ticks, a moon at most once a tick, the blade once for each awakening. The burning blade itself is silent.
+- **Admin:** `/blackcat bond <player> take|twin|cross|armour|blow|moon|blade` shows the picture and now plays its sound (`bond_home` and `bond_off` come at the end of `twin` and `armour`).
+- **Checks:** `BlackCatSoundsTest` also reads `BondFlow`; `[shot-blackcat-sounds]` plays the bond after the skills; recorder clip `14_take_blade_awakened`.
+- **Not done:** two real players at once are untested; the sounds were measured, not heard, by the one who made them.
