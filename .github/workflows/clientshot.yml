@@ -124,6 +124,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-prowl]"* ]]; then export CLIENTSHOT_SCENE=blackcatprowl; LIMIT=45m; fi      # Shadow Prowl, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-mark]"* ]]; then export CLIENTSHOT_SCENE=blackcatmark; LIMIT=60m; fi      # Predator Mark, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-storm]"* ]]; then export CLIENTSHOT_SCENE=blackcatstorm; LIMIT=60m; fi      # Storm Charge, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-roar]"* ]]; then export CLIENTSHOT_SCENE=blackcatroar; LIMIT=60m; fi      # Celestial Roar, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-ofafilm]"* ]]; then export CLIENTSHOT_SCENE=ofafilm; LIMIT=45m; fi    # One For All move by move, recorded frame by frame
           if [[ "$COMMIT_MESSAGE" == *"[shot-hchhfilm]"* ]]; then export CLIENTSHOT_SCENE=hchhfilm; LIMIT=45m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-looks]"* ]]; then export CLIENTSHOT_SCENE=looks; LIMIT=45m; fi      # 16 looks and 52 move effects: more pictures, more time
