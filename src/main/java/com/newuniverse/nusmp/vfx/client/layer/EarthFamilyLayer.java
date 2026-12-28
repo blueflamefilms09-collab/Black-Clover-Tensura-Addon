@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 import com.newuniverse.nusmp.vfx.EarthFxStyle;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
@@ -45,6 +46,7 @@ public class EarthFamilyLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = the look below
         switch (inst.shape) {
             case EARTHFAM_CAST -> cast(inst, ctx, buf);
             case EARTHFAM_ZONE -> zone(inst, ctx, buf);
@@ -345,4 +347,8 @@ public class EarthFamilyLayer extends AbstractVfxLayer {
         VfxBloom.glow(ctx, buf, c, 0.9f * S, glow, 0.5f * ag);
         VfxBloom.planeGlow(buf, ground.lift(0.015f), 1.6f * S, glow, 0.5f * ag);
     }
+
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
 }

@@ -633,7 +633,9 @@ public enum VfxShape {
     // ---- party effects in the follower effects' format (skill.PartyFx, tools/party/gen_fx.py), drawn by FollowerFxLayer: the seed is the move. Looks only; server setting partyMagic.
     PARTY_FX,
     // ---- Steel Magic, appended after PARTY_FX: like Sand to Storm, in ElementFlowLayer.
-    STEEL_FX1, STEEL_FX2, STEEL_FX3;
+    STEEL_FX1, STEEL_FX2, STEEL_FX3,
+    // ---- Sword Magic, appended after STEEL_FX3: the same.
+    SWORD_FX1, SWORD_FX2, SWORD_FX3;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

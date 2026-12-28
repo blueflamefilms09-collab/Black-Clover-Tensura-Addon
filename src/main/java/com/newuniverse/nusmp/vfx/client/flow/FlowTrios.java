@@ -17,12 +17,14 @@ public final class FlowTrios {
     /** Sand, Mist, Magma, Explosion, Storm, Steel: shapes nobody else sends, so any colour is theirs. */
     static final int ELEMENTS = 27, MAGMA = 29, STEEL = 32;
     private static final int ICE = 33, PLANT = 34, SMOKE = 35, SNOW = 36;
+    static final int GLASS = 37, FUNGUS = 38, KEY = 39, GEL = 40, IRON = 41, SWORD = 42, MIRROR = 43, EARTH = 44, POISON = 45, SHADOW = 46;
     private static final FlowTrio[] ALL = {new ChainFlow(), new DarkFlow(), new LightningFlow(), new MercuryFlow(), new CrystalFlow(),
             new MemoryFlow(), new SoulFlow(), new SoulCorpseFlow(), new SongFlow(), new SoundFlow(), new TransmutationFlow(TransmutationFlow.METAL), new ModificationFlow(), new MudFlow(), new NailFlow(), new ShakudoFlow(),
             new ScaleFlow(), new SpikeFlow(), new GravityFlow(), new SlashFlow(), new SpatialFlow(),
             new BloodFlow(), new AirFlow(), new BlackOilFlow(), new BriarFlow(), new BubbleFlow(), new CopperFlow(), new PaintingFlow(),
             new SandFlow(), new MistFlow(), new MagmaFlow(), new ExplosionFlow(), new StormFlow(),
-            new SteelFlow(), new IceFlow(), new PlantFlow(), new SmokeFlow(), new SnowFlow()};
+            new SteelFlow(), new IceFlow(), new PlantFlow(), new SmokeFlow(), new SnowFlow(),
+            new GlassFlow(), new FungusFlow(), new KeyFlow(), new GelFlow(), new IronFlow(), new SwordFlow(), new MirrorFlow(), new EarthFlow(), new PoisonFlow(), new ShadowFlow()};
     private static final FlowTrio FLOWERS = new TransmutationFlow(TransmutationFlow.FLOWERS), SAND = new TransmutationFlow(TransmutationFlow.SAND);
     /** From here on (Memory ...) a worn impact is drawn at the size of a body. */
     static final int LATER = MEMORY * 3;
@@ -34,7 +36,8 @@ public final class FlowTrios {
             {0xBCA8FF}, {0x72D9CC}, {0x6C7899, 0x9AA8E8, 0x6A7298}, {0xFFB4E8}, {0x70C8F0}, {0x7AF0D8, ROSE, DUNE}, {0xFF9B58}, {0x8A593D}, {0xC7B9A6}, {0x6E4946, 0xE6B450},
             {0x63BDB5}, {0x9BA8B9}, {0x7A3CC8, 0xB45AFF}, {0x48FF7A}, {0xB088FF},
             {0xB01020, 0xE0182C}, {0x9FE8FF, 0xB8F2FF}, {0x40E0A0, 0xFF2D9A}, {0x8AFF4A, 0xF0E9A8}, {0xA0D8FF}, {0xFF9A4A}, {0x3A7BFF},
-            {}, {}, {}, {}, {}, {}, {0x9FE6FF, 0x7FD0FF}, {0x6CFF7A, 0xF2A0C8, 0xA8E070, 0xF8E080}, {0x82788F, 0x9A90B2}, {0xE7F7FF, 0xBFE6FF}};      // Ice: also Heath Grice; Plant: also Mimosa's pages
+            {}, {}, {}, {}, {}, {}, {0x9FE6FF, 0x7FD0FF}, {0x6CFF7A, 0xF2A0C8, 0xA8E070, 0xF8E080}, {0x82788F, 0x9A90B2}, {0xE7F7FF, 0xBFE6FF},      // Ice: also Heath Grice; Plant: also Mimosa's pages
+            {0xE0FFFF}, {0xC0A04A}, {0xFFD04A}, {0x7AFFD8}, {0xB0B8C8}, {}, {0xDDEEFF, 0xB89CFF, 0xC8B0FF}, {0xB08850}, {0x8BD13C}, {0x3A3A55}};      // Mirror: also the Real Double
 
     /** Magic * 3 + part, or -1. */
     static int of(VfxShape s) {
@@ -71,13 +74,54 @@ public final class FlowTrios {
             case PLANT_FX1 -> 102; case PLANT_FX2 -> 103; case PLANT_FX3 -> 104;
             case SMOKE_FX1 -> 105; case SMOKE_FX2 -> 106; case SMOKE_FX3 -> 107;
             case SNOW_FX1 -> 108; case SNOW_FX2 -> 109; case SNOW_FX3 -> 110;
+            case GLASS_FX1 -> 111; case GLASS_FX2 -> 112; case GLASS_FX3 -> 113;
+            case FUNGUS_FX1 -> 114; case FUNGUS_FX2 -> 115; case FUNGUS_FX3 -> 116;
+            case KEY_FX1 -> 117; case KEY_FX2 -> 118; case KEY_FX3 -> 119;
+            case GEL_FX1 -> 120; case GEL_FX2 -> 121; case GEL_FX3 -> 122;
+            case IRON_FX1 -> 123; case IRON_FX2 -> 124; case IRON_FX3 -> 125;
+            case SWORD_FX1 -> 126; case SWORD_FX2 -> 127; case SWORD_FX3 -> 128;
+            case MIRROR_FX1, MIRROR_RAY -> 129; case MIRROR_FX2, MIRROR_ARRAY -> 130; case MIRROR_FX3, MIRROR_SHATTER -> 131;
+            case EARTHFAM_CAST, EARTH_CLAWS -> 132; case EARTHFAM_ZONE, EARTHFAM_BURST, STONE_SPIKES, EARTH_FISSURE -> 133; case EARTH_RAMPAGE -> 134;
+            case POISON_BREATH -> 135; case POISON_CURTAIN -> 136; case SHADOW_POOL -> 139;
             default -> { int e = s.ordinal() - VfxShape.SAND_FX1.ordinal(); yield e >= 0 && e < 15 ? ELEMENTS * 3 + e : -1; }
+        };
+    }
+
+    /** The same for one effect. Mirror, Earth, Poison and Shadow send a few shapes for everything: what it becomes is read from the way it was sent. -1 = its older look. {@code flat}: how far it goes over the ground. */
+    static int sent(VfxShape s, boolean worn, double flat, float power, float dur) {
+        int id = of(s); boolean still = flat < 0.5;
+        return switch (s) {
+            case MIRROR_FX1 -> still && !worn ? id + BURST : id;                                       // a flash of light round the caster
+            case MIRROR_ARRAY -> worn || !still ? -1 : id;                                             // worn: as many mirrors as there are left
+            case EARTHFAM_CAST -> still && !worn ? id + ZONE : id;
+            case EARTH_CLAWS, EARTH_RAMPAGE -> worn || still ? -1 : id;
+            case STONE_SPIKES, EARTH_FISSURE -> worn || flat < 4 ? -1 : id;
+            case POISON_BREATH -> worn || !still ? id : dur <= 40 ? id + BURST : id + ZONE;
+            case POISON_CURTAIN -> worn || still ? id : -1;                                            // Violett Schirm: a wall keeps its curtain
+            case SHADOW_POOL -> worn ? id : !still ? id - ZONE : power < 1.2f && dur < 40 ? -1 : power <= 1.9f && dur >= 40 ? id - ZONE + BURST : id;      // a dash; the small mark under a step; hands that hold somebody
+            default -> id;
+        };
+    }
+
+    /** Shapes that were sent larger or smaller than the others of their kind. */
+    static float factor(VfxShape s, int id) {
+        return switch (s) { case MIRROR_SHATTER -> 0.6f; case EARTH_CLAWS -> 0.75f; case EARTHFAM_BURST -> 1.2f; case SHADOW_POOL -> id % 3 == BURST ? 0.42f : 1; default -> 1; };
+    }
+
+    static final int SMALL = 101, OTHER = 200;
+    /** A look beside attack, area and impact: the small one on the ground, or {@link FlowTrio#other}. 0 = one of the three. {@code dist}: from its start to its end. */
+    static int look(VfxShape s, int id, double dist) {
+        return switch (s) {
+            case KEY_FX2 -> dist < 0.9 ? OTHER : 0;                                                    // a single door in the air
+            case EARTHFAM_BURST -> SMALL; case EARTHFAM_CAST, POISON_BREATH -> id % 3 == ZONE ? SMALL : 0;
+            case STONE_SPIKES -> OTHER + EarthFlow.SPIKES; case EARTH_FISSURE -> OTHER + EarthFlow.SPLIT;
+            default -> 0;
         };
     }
 
     static boolean takes(int id, int color, boolean worn) {
         if (worn && id % 3 == CAST && !puff(id)) return false;                                          // Gloom Cloak: something that flies, worn as a cloak
-        if (color == 0 || id / 3 >= ELEMENTS && id / 3 <= STEEL) return true;
+        if (color == 0 || id / 3 >= ELEMENTS && id / 3 <= STEEL || id / 3 == SWORD) return true;
         for (int c : COLORS[id / 3]) if (c == (color & 0xFFFFFF)) return true;
         return false;
     }
@@ -132,6 +176,8 @@ public final class FlowTrios {
         int g = id / 3, part = id % 3;
         FlowTrio f = g != TRANSMUTATION || kind == TransmutationFlow.METAL ? ALL[g] : kind == TransmutationFlow.FLOWERS ? FLOWERS : SAND;
         FlowSoft.floor = part == ZONE ? 0 : stood(id) && kind != WORN ? -0.95f * size : FlowSoft.AIR;
+        if (kind >= OTHER) { f.other(m, t, dur, len, size, kind - OTHER); return; }
+        if (kind == SMALL) { f.armour(m, t, dur, size); return; }
         if (part == ZONE) { if (kind == WORN && size <= 2.5f) f.armour(m, t, dur, size); else f.zone(m, t, dur, size); return; }      // small and worn: the ring round the feet at a cast
         if (id == CRYSTAL * 3 + BURST && stays(id, dur)) { f.armour(m, t, dur, size); return; }
         if (kind == WORN) { f.armour(m, t, dur, size); return; }

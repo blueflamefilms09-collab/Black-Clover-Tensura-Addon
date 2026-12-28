@@ -374,6 +374,8 @@ public final class VfxManager {
         int color = p.color() != 0 ? p.color() : def != null && def.color() != 0 ? def.color()
                 : layer != null ? layer.defaultColor(shape) : 0xFFFFFFFF;
 
+        if ((color & 0xFFFFFF) == 0x8BD13C && com.newuniverse.nusmp.vfx.SolidSpells.flowing()) color = 0xFF9A40D0;      // Poison Magic is violet (Gordon); the grimoire keeps its colour
+
         // Minimal particles (or a shape with no layer yet): cheap vanilla dust only.
         if (mc.options.particles().get() == ParticleStatus.MINIMAL || layer == null) {
             dustFallback(p, color);

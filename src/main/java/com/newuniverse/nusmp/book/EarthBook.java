@@ -119,7 +119,7 @@ public class EarthBook extends GrimoireBook {
         Vec3 c = target != null ? target.position() : aim(p, 20);
         double r = 2.2 * s;
         b.castCircle(p, 1f);
-        com.newuniverse.nusmp.vfx.VfxSpawn.send(p.serverLevel(), VfxShape.EARTH_CLAWS, c, c.add(0, 1, 0), 0, 36, (float) r);
+        com.newuniverse.nusmp.vfx.VfxSpawn.send(p.serverLevel(), VfxShape.EARTH_CLAWS, c, p.getEyePosition(), 0, 36, (float) r);
         EarthKit.fx(b, p.serverLevel(), VfxShape.EARTHFAM_ZONE, c, c.add(0, 1, 0), 36, (float) r);          // 1.93.0: the claws stand on the earth-family sigil
         SpellRuntime.later(p.serverLevel(), 9, () -> {
             boolean root = BalanceLaw.beginControl(p);

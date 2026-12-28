@@ -51,12 +51,16 @@ public final class FlowDraw {
         if (inst.shape == VfxShape.SLASH_BLADES) return inst.payload.followEntity() >= 0 && (inst.color & 0xFFFFFF) == SLASH_BOOK;     // relics and bosses borrow the shape in other colours
         if (inst.shape == VfxShape.TIME_STASIS && inst.duration < 10) return false;     // the quick trail of small balls behind Lucius: over before the glass could close
         if (inst.shape.ordinal() >= VfxShape.SEAL_STAR.ordinal() && inst.shape.ordinal() <= VfxShape.SEAL_BOX.ordinal()) return true;      // cast from a merged book, in a colour of its own: gold
-        int trio = FlowTrios.of(inst.shape);
+        int trio = id(inst);
+        if (trio < 0 && FlowTrios.of(inst.shape) >= 0) return false;
         if (trio >= 0 && trio % 3 == FlowTrios.CAST && inst.duration > 60 && !FlowTrios.stays(trio, inst.duration)) return false;      // Herd of Red Beasts: a bolt that stands for five seconds is no bolt
         if (trio >= 0) return FlowTrios.takes(trio, inst.payload.color(), inst.payload.followEntity() >= 0);
         int c = inst.color & 0xFFFFFF;
         return inst.payload.color() == 0 || (inst.shape.name().startsWith("SEAL") ? SealTint.of(c) >= 0 : c == TIME_BOOK);
     }
+
+    /** Which drawing of a whole magic this effect is, or -1. */
+    private static int id(VfxInstance inst) { Vec3 a = inst.payload.from(), b = inst.payload.to(); return FlowTrios.of(inst.shape) < 0 ? -1 : FlowTrios.sent(inst.shape, inst.payload.followEntity() >= 0, Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.z - a.z) * (b.z - a.z)), inst.payload.power(), inst.duration); }
 
     /** The mixed spell an area effect stands for, or null. */
     public static FlowSpells mixed(VfxPayload p) {
@@ -73,8 +77,13 @@ public final class FlowDraw {
     /** Draws the effect and says so, or false = the layer draws its older look. */
     public static boolean render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (!takes(inst)) return false;
-        int trio = FlowTrios.of(inst.shape);
-        if (trio >= 0) { trio(trio, inst, ctx, buf); return true; }
+        int trio = id(inst);
+        if (trio >= 0) {
+            int look = FlowTrios.look(inst.shape, trio, inst.payload.from().distanceTo(inst.payload.to()));
+            if (inst.shape == VfxShape.EARTH_RAMPAGE) trio(FlowTrios.EARTH * 3 + FlowTrios.ZONE, FlowTrios.OTHER + EarthFlow.WAVE, inst, ctx, buf);      // the wave she drives before her
+            trio(trio, look, inst, ctx, buf);
+            return true;
+        }
         float t = inst.ageTicks(ctx.partialTick), size = inst.power, high = 0;
         Vec3 a = inst.from(ctx), b = inst.to(ctx), at = b.y < a.y ? b : a;             // the senders give the ground first or last
         FlowSpells spell;
@@ -122,12 +131,16 @@ public final class FlowDraw {
     }
 
     /** An attack, an area or an impact of a whole magic. */
-    private static void trio(int id, VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+    private static void trio(int id, int look, VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         Vec3 a = inst.from(ctx), b = inst.to(ctx), cam = ctx.camPos;
-        float t = inst.ageTicks(ctx.partialTick), len = 0;
+        float t = inst.ageTicks(ctx.partialTick), len = 0, dur = inst.duration, turn = 0;
         boolean worn = inst.payload.followEntity() >= 0;
         if (id == FlowTrios.MAGMA * 3 + FlowTrios.BURST && Math.abs(b.x - a.x) + Math.abs(b.z - a.z) > 2.5) a = b = a.add(b).scale(0.5);      // Eruption, Lava Flow: the volcano stands on the middle of the line
-        if (id / 3 > FlowTrios.STEEL && id % 3 == FlowTrios.BURST && !worn && Math.abs(b.x - a.x) + Math.abs(b.z - a.z) > 2.5) id += FlowTrios.CAST - FlowTrios.BURST;      // an impact sent along a line starts in the caster's eye: their attack instead
+        boolean other = look >= FlowTrios.OTHER, mother = inst.shape == VfxShape.EARTH_RAMPAGE && !other;
+        if (inst.shape == VfxShape.EARTH_CLAWS) { Vec3 hand = b; b = a.add(0, 1, 0); a = hand; dur = Math.min(dur, 22); }      // sent from the target (the older claws rise there) with the caster's eye as its end; closed at tick 9, when it hurts
+        if (other || mother) { turn = (float) Math.atan2(a.z - b.z, b.x - a.x); len = (float) Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.z - a.z) * (b.z - a.z)); }
+        if (mother) { a = b = a.lerp(b, 0.8); dur = Math.min(dur, 32); }                          // her fists come down when the wave gets there
+        if (!mother && id / 3 > FlowTrios.STEEL && id % 3 == FlowTrios.BURST && !worn && Math.abs(b.x - a.x) + Math.abs(b.z - a.z) > 2.5) id += FlowTrios.CAST - FlowTrios.BURST;      // an impact sent along a line starts in the caster's eye: their attack instead
         if (id % 3 == FlowTrios.CAST) {
             double near = a.distanceTo(cam);
             if (near < 1.6 && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {      // many pages start in the caster's eye: their own view shows it leaving the hand
@@ -140,14 +153,16 @@ public final class FlowDraw {
             float sx = flat < 0.02f ? 1 : -z / flat, sz = flat < 0.02f ? 0 : x / flat;               // sideways, level; up = sideways x forward
             AT.set(x, y, z, 0, -sz * y, sz * x - sx * z, sx * y, 0, sx, 0, sz, 0, (float) (a.x - cam.x), (float) (a.y - cam.y), (float) (a.z - cam.z), 1);
         } else {
-            double y = id % 3 != FlowTrios.ZONE ? worn ? a.y + 1 : a.y : worn ? Math.min(a.y, b.y) : floor(ctx, b.y < a.y ? b : a, 0);      // a bolt may open an area at the height of a chest: it stands on the ground under it
+            double y = other && id / 3 == FlowTrios.KEY ? Math.max(a.y, floor(ctx, a, 99) + 0.5 * KeyFlow.high(inst.payload.power())) : id % 3 != FlowTrios.ZONE ? worn ? a.y + 1 : a.y : worn ? Math.min(a.y, b.y) : floor(ctx, b.y < a.y ? b : a, 0);      // a bolt may open an area at the height of a chest: it stands on the ground under it
             AT.translation((float) (a.x - cam.x), (float) (y - cam.y), (float) (a.z - cam.z));
         }
-        int kind = FlowTrios.kind(id, inst.payload.color(), inst.seed, worn);
+        if (turn != 0) AT.rotateY(turn);
+        int kind = look != 0 ? look : FlowTrios.kind(id, inst.payload.color(), inst.seed, worn);
+        float power = (inst.payload.power() <= 0 ? 1 : inst.payload.power()) * FlowTrios.factor(inst.shape, id);
         boolean puff = worn && FlowTrios.puff(id);
         boolean ring = puff && FlowTrios.ringed(id);
         if (puff) { id += ring ? FlowTrios.ZONE : FlowTrios.BURST; len = 0; AT.translation((float) (a.x - cam.x), (float) (a.y + (ring ? 0 : 1) - cam.y), (float) (a.z - cam.z)); }
-        float size = ring ? FlowTrios.RING : FlowTrios.size(id, inst.payload.power(), inst.duration, len);
+        float size = ring ? FlowTrios.RING : FlowTrios.size(id, power, dur, len);
         if (ring) AT.scale(FlowTrios.RING_SCALE);
         else if (puff) size *= 0.35f;
         else if (worn && id >= FlowTrios.LATER && id % 3 == FlowTrios.BURST) size = id / 3 > FlowTrios.STEEL ? Math.max(0.9f, size * 0.5f) : size * (inst.duration <= 16 ? 0.3f : 0.5f);             // on a body: its own size, not three times larger
@@ -162,7 +177,7 @@ public final class FlowDraw {
         boolean inside = id / 3 >= FlowTrios.ELEMENTS && id % 3 == FlowTrios.BURST && (a.distanceToSqr(cam) < 2.25 * size * size || me != null && me.distanceToSqr(a) < Math.max(2.25, size * size));      // the eye stands in the blast (the caster's own, or the camera behind them): they see through it
         begin(AT, ctx, inside ? Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 0.22f : 0.4f : worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
         float pace = ring ? 1.6f : 1;                                                           // a whole field, opened and closed within a cast
-        FlowTrios.draw(MESH, id, t * pace, inst.duration * pace, len, size, kind);
+        if (t < dur) FlowTrios.draw(MESH, id, t * pace, dur * pace, len, size, kind);
         put(AT, buf, !inside);
     }
 

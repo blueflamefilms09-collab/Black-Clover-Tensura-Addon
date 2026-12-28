@@ -72,6 +72,8 @@ public class ElementBook extends GrimoireBook {
             default -> shape;
         };
     }
+    /** An area that is sent once with its true radius. The earth family shares one shape: only Earth Magic's own stands. */
+    private static boolean stands(GrimoireBook b, VfxShape shape) { return SolidSpells.stands(drawn(b, shape)) || shape == VfxShape.EARTHFAM_ZONE && b.magic == MagicType.EARTH; }
     private static VfxShape drawn(GrimoireBook b, VfxShape shape) { return shape != null && b instanceof ElementBook ? identity(b.magic, shape) : shape; }
 
     @Override
@@ -148,7 +150,7 @@ public class ElementBook extends GrimoireBook {
                 if (aoe <= 0) { b.hurt(i, p, t, mode, dmg); rider.apply(t, p); }
             }, (bolt, at) -> {
                 if (aoe > 0) for (LivingEntity t : around(p, at, aoe * s)) { b.hurt(i, p, t, mode, dmg); rider.apply(t, p); }
-                if (burst != null) b.vfx(p, burst, at, at, 20, SolidSpells.stands(drawn(b, burst)) ? SolidSpells.wide(drawn(b, burst), Math.max(1, aoe) * s) : (float) Math.max(0.6, aoe / 3) * s);
+                if (burst != null) b.vfx(p, burst, at, at, 20, stands(b, burst) ? SolidSpells.wide(drawn(b, burst), Math.max(1, aoe) * s) : (float) Math.max(0.6, aoe / 3) * s);
                 else b.impact(p, at, 0.5f);
             });
             return true;
@@ -196,7 +198,7 @@ public class ElementBook extends GrimoireBook {
             double r = radius * size(i, p);
             for (LivingEntity t : around(p, c, r)) { b.hurt(i, p, t, mode, dmg); rider.apply(t, p); }
             b.castCircle(p, 1f);
-            b.vfx(p, shape, c, c.add(0, 1, 0), 24, SolidSpells.stands(drawn(b, shape)) ? SolidSpells.wide(drawn(b, shape), r) : (float) (r / 3));
+            b.vfx(p, shape, c, c.add(0, 1, 0), 24, stands(b, shape) ? SolidSpells.wide(drawn(b, shape), r) : (float) (r / 3));
             return true;
         };
     }
@@ -211,7 +213,7 @@ public class ElementBook extends GrimoireBook {
             VfxShape five = ElementFlow.of(b.magic.name(), ElementFlow.AREA);
             int ring = b.colorFor(p);
             b.vfx(p, VfxShape.MAGIC_CIRCLE, five == null ? ring : ring & 0xFF000000 | (ring >> 2 & 0x3F3F3F), c.add(0, 0.05, 0), c.add(0, 1, 0), ticks, (float) r / 1.6f);      // light is added up: a quarter of the colour is a quiet circle under the drawn area
-            boolean stands = five != null || SolidSpells.stands(own);
+            boolean stands = five != null || stands(b, shape);
             float wide = SolidSpells.wide(own, r);
             if (five != null) {
                 VfxShape before = b.magic == MagicType.SAND ? VfxShape.SAND_MAGIC : b.magic == MagicType.MIST ? VfxShape.MIST_MAGIC : shape;
@@ -281,7 +283,7 @@ public class ElementBook extends GrimoireBook {
             VfxShape grip = ElementFlow.of(b.magic.name(), ElementFlow.IMPACT);
             if (grip == null && shape == VfxShape.SNOW_FX3) grip = shape;                                                                         // Snow Lime Rock packs in the one it holds
             if (grip != null) b.vfx(p, grip, t.position(), t.position(), ticks, 1f);                                                              // hands of sand or mist close on the one they hold
-            else if (SolidSpells.stands(drawn(b, shape))) b.vfx(p, shape, t.position(), t.position().add(0, 1, 0), ticks, SolidSpells.wide(drawn(b, shape), 0.9 + t.getBbWidth()));      // an area holds the one it binds, not its caster
+            else if (stands(b, shape)) b.vfx(p, shape, t.position(), t.position().add(0, 1, 0), ticks, SolidSpells.wide(drawn(b, shape), 0.9 + t.getBbWidth()));      // an area holds the one it binds, not its caster
             else b.vfx(p, shape, p.getEyePosition(), t.getBoundingBox().getCenter(), ticks, 1f);
             return true;
         };

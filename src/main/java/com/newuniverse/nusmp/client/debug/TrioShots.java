@@ -75,7 +75,27 @@ final class TrioShots {
             "cast:plant:seed_bloom 6 12", "back:plant:petal_storm 10 60", "cast:plant:healing_bloom 6 14", "back:plant:blossom_dress 10", "back:plant:hundred_flowers 60", "cast:plant:ivy_barrier 40",
             "cast:steel:steel_needle 5 10", "cast:steel:lance_downpour 40", "cast:steel:steel_coffin 12 26", "back:steel:steel_plating 30", "cast:steel:returning_lance 6 12", "back:steel:lance_vault 26",
             "cast:smoke:attribute_bolt 6 12", "cast:smoke:attribute_field 40", "back:smoke:attribute_guard 10", "cast:smoke:degenerate_kings_smoke_prison 14 40", "cast:smoke:coiling_serpent 14 40", "back:smoke:smoke_wave 14",
-            "cast:snow:attribute_bolt 6 12", "cast:snow:attribute_field 40", "back:snow:attribute_guard 10", "back:snow:whiteout 12 30", "cast:snow:frost_crystal 50"};
+            "cast:snow:attribute_bolt 6 12", "cast:snow:attribute_field 40", "back:snow:attribute_guard 10", "back:snow:whiteout 12 30", "cast:snow:frost_crystal 50",
+            // Glass, Fungus, Key, Gel, Iron, Sword, Mirror, Earth, Poison, Shadow
+            "glass.1 6 11", "glass.2 40", "glass.3 7 14", "old_glass.1 9", "old_glass.2 40", "old_glass.3 12",
+            "fungus.1 6 11", "fungus.2 40", "fungus.3 7 14", "old_fungus.1 9", "old_fungus.2 40", "old_fungus.3 12",
+            "key.1 6 11", "key.2 40", "key.3 7 14", "old_key.1 9", "old_key.2 40", "old_key.3 12",
+            "gel.1 6 11", "gel.2 40", "gel.3 7 14", "old_gel.1 9", "old_gel.2 40", "old_gel.3 12",
+            "iron.1 6 11", "iron.2 40", "iron.3 7 14", "old_iron.1 9", "old_iron.2 40", "old_iron.3 12",
+            "sword.1 6 11", "sword.2 40", "sword.3 7 14", "old_sword.1 9", "old_sword.2 40", "old_sword.3 12",
+            "mirror.1 6 11", "mirror.2 40", "mirror.3 7 14", "old_mirror.1 9", "old_mirror.2 40", "old_mirror.3 12",
+            "earth.1 6 11", "earth.2 40", "earth.3 7 14", "old_earth.1 9", "old_earth.2 40", "old_earth.3 12",
+            "poison.1 6 11", "poison.2 40", "poison.3 7 14", "old_poison.1 9", "old_poison.2 40", "old_poison.3 12",
+            "shadow.1 6 11", "shadow.2 40", "shadow.3 7 14", "old_shadow.1 9", "old_shadow.2 40", "old_shadow.3 12",
+            "cast:glass:verre_epee 6 11", "cast:glass:le_chateau_de_verre 40", "back:glass:verre_fleur 12", "back:glass:crystal_carapace 40",
+            "cast:fungus:running_mr_mushroom 8 20", "cast:fungus:spore_cloud 40", "back:fungus:spore_armor 40", "cast:fungus:towering_mr_mushroom 14 30",
+            "cast:key:key_strike 6 11", "back:key:gate_of_keys 24", "back:key:janus_abigail 14 24", "cast:key:doom_s_gate 14 34 54", "back:key:key_guard 40", "cast:key:keyhole_prison 16",
+            "cast:gel:sticky_salamander 8 16", "cast:gel:gel_mire 40", "cast:gel:huge_sticky_salamander 12 30", "back:gel:gel_skin 40",
+            "cast:iron:iron_bullet 5 10", "back:iron:immovable_guardian_deity 40", "back:iron:iron_god_of_war 14", "cast:iron:rust_field 40",
+            "cast:sword:flying_blade 5 10", "back:sword:thousand_swords 6 14", "cast:sword:blade_domain 6 12", "back:sword:sword_storm 40", "cast:sword:skyfall_blades 12 24",
+            "cast:mirror:reflect_ray 5 10", "back:mirror:reflect_ray 5 10", "cast:mirror:hall_of_mirrors 40", "back:mirror:glint_flash 8",
+            "cast:earth:spikes 8 20", "cast:earth:split 8 16", "cast:earth:claws 5 9 14", "cast:earth:rampage 10 20 28", "back:earth:sinkhole 40",
+            "cast:poison:plague_nova 6 12", "cast:poison:toxic_cloud 40", "cast:poison:poison_fog_bomb 14", "cast:shadow:shadow_eruption 14", "cast:shadow:grasping_hands 20", "back:shadow:walpurgis_night 40"};
     private static int step = -1, take, pic, at;
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
@@ -87,8 +107,13 @@ final class TrioShots {
         if (what.contains(":")) { String[] w = what.split(":"); run(mc, "anime_multiverse grimoire show @s " + w[1] + " " + w[2]); return; }
         String[] w = what.split("\\.");
         int part = w[1].charAt(0) - '0';
-        VfxShape s = VfxShape.valueOf(switch (w[0]) { case "dark", "lightning" -> w[0].toUpperCase() + "FX_" + (part == 1 ? "CAST" : part == 2 ? "ZONE" : "BURST"); default -> w[0].toUpperCase() + "_FX" + part; });
+        VfxShape s = VfxShape.valueOf(switch (w[0]) { case "dark", "lightning" -> w[0].toUpperCase() + "FX_" + (part == 1 ? "CAST" : part == 2 ? "ZONE" : "BURST"); 
+            case "earth" -> part == 1 ? "EARTH_CLAWS" : part == 2 ? "EARTHFAM_ZONE" : "EARTH_RAMPAGE"; case "poison" -> part == 2 ? "POISON_CURTAIN" : "POISON_BREATH"; case "shadow" -> "SHADOW_POOL";
+            default -> w[0].toUpperCase() + "_FX" + part; });
         Vec3 foot = new Vec3(200, -60, 207), mid = foot.add(0, 0.98, 0);
+        if (s == VfxShape.EARTH_CLAWS) { play(s, foot, foot.add(6.5, 1.6, 0), 36, 2.2f, 0); return; }                  // sent from the target to the caster's eye
+        if (s == VfxShape.EARTH_RAMPAGE) { play(s, foot.add(9, 0, 0), foot.add(-3, 0, 0), 40, 1.2f, 0); return; }
+        if (s == VfxShape.SHADOW_POOL && part == 3) { play(s, foot, foot.add(0, 1, 0), 40, 1.5f, 0); return; }
         switch (part) {
             case 1 -> play(s, foot.add(6.5, 1.35, 0), mid, 14, 1, 0, w.length > 2 ? w[2].charAt(0) - '0' : 77);
             case 2 -> play(s, foot, foot.add(0, 1, 0), 80, SolidSpells.wide(s, 3.4), color(w));
@@ -123,7 +148,7 @@ final class TrioShots {
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
             run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "tp @s " + (real ? "200 -60 200 0 5" : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
-            if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room") || what.endsWith(":bubble_trap") || what.endsWith(":quicksand_tomb") || what.endsWith(":mist_prison") || what.endsWith(":ice_prison") || what.endsWith(":steel_coffin") || what.endsWith("_smoke_prison") || what.endsWith(":coiling_serpent"));                                  // a binding is refused on a villager
+            if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room") || what.endsWith(":bubble_trap") || what.endsWith(":quicksand_tomb") || what.endsWith(":mist_prison") || what.endsWith(":ice_prison") || what.endsWith(":steel_coffin") || what.endsWith(":keyhole_prison") || what.endsWith(":grasping_hands") || what.endsWith("_smoke_prison") || what.endsWith(":coiling_serpent"));                                  // a binding is refused on a villager
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
             if (zone) { run(mc, "gamemode creative @s"); p.getAbilities().flying = true; p.onUpdateAbilities(); }
             pic = 1; at = 0;
