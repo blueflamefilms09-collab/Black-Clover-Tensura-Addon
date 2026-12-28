@@ -422,19 +422,16 @@ public final class ClientShot {
                 stage = 601;
                 wait = 40;
             }
-            case 616 -> {
-                boolean dark = relicPage % 2 == 0;
-                com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(relicPage >= 2);
+            case 616 -> {                                                                    // the icons in the bar, nine a picture: 0-3 dark, 4-7 light, 8-15 the same with the old looks
+                com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(relicPage >= 8);
                 var all = com.newuniverse.nusmp.relics.djinn.Djinn.values();
-                for (int k = 0; k < all.length; k++) p.getInventory().setItem(k, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponRules.itemPath(all[k], dark, false)))));
+                for (int k = 0; k < 9; k++) p.getInventory().setItem(k, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponRules.itemPath(all[relicPage % 4 * 9 + k], relicPage % 8 < 4, false)))));
                 stage = 617;
-                wait = 20;
+                wait = 12;
             }
-            case 617 -> { mc.setScreen(new net.minecraft.client.gui.screens.inventory.ContainerScreen(net.minecraft.world.inventory.ChestMenu.threeRows(0, p.getInventory()), p.getInventory(), net.minecraft.network.chat.Component.literal("Djinn"))); stage = 618; wait = 6; }
-            case 618 -> {
-                shot(mc, "djinn_icons_" + relicPage);
-                mc.setScreen(null);
-                if (++relicPage < 4) { stage = 616; wait = 2; break; }
+            case 617 -> {
+                shot(mc, String.format(java.util.Locale.ROOT, "djinn_icons_%02d", relicPage));
+                if (++relicPage < 16) { stage = 616; wait = 2; break; }
                 com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(false);
                 System.exit(0);
             }
