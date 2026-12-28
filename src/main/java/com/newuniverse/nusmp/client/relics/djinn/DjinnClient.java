@@ -101,6 +101,7 @@ public final class DjinnClient {
     static void burst(int entityId, Djinn d, boolean up, boolean dark) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || !dark && DjinnAct.of(d) != null && DjinnLook.remade(DjinnMeshes.setOf(d, false))) return;      // its own act is the burst
+        if (up && !dark && com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, false) && DjinnMeshes.setOf(d, false) == DjinnLook.BLENDER) return;      // so is its own move
         Entity en = mc.level.getEntity(entityId);
         if (en == null) return;
         Alignment al = Alignment.of(dark);

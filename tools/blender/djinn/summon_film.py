@@ -1,6 +1,6 @@
 """The custom Djinns called up, each with a move of its own (summon_moves.txt): python summon_film.py -- <weapon dir> <out dir> <keys|film> <id> ...   Offline preview, not the game.
 
-keys: one picture at every key of the move; film: every second tick. PART / PARTS share the pictures between processes."""
+keys: one picture at every key of the move; film: every second tick; atlas: the 17 little pictures of the elements for the game (textures/entity/djinn/summon.png). PART / PARTS share the pictures between processes."""
 import colorsys, math, os, random, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
@@ -13,7 +13,7 @@ FADE_OUT, GAP = 9, 8                                                            
 HALF = ("crest", "pauldron_r", "vambrace_r", "gauntlet_r")
 
 
-def moves(path=os.path.join(HERE, "summon_moves.txt")):
+def moves(path=os.path.join(HERE, *[".."] * 3, "src/main/resources/assets/anime_multiverse/djinn/summon_moves.txt")):
     out, cur = {}, None
     for ln in open(path):
         ln = ln.split("#")[0].strip()
@@ -75,6 +75,16 @@ def born(kind, i, n): return i / n * SPREAD.get(kind, 14)
 if __name__ == "__main__":
     src, out, mode, *ids = sys.argv[sys.argv.index("--") + 1:]; M = moves(); os.makedirs(out, exist_ok=True)
     java = open(os.path.join(s.ROOT, "src/main/java/com/newuniverse/nusmp/relics/djinn/Djinn.java"), encoding="utf8").read()
+    if mode == "atlas":                                                          # one 8x8 cell a Djinn, eight a row, in the order of the table (client DjinnMove)
+        from PIL import Image
+        im = Image.new("RGBA", (64, 32))
+        for n, did in enumerate(M):
+            a, b = (int(c, 16) for c in re.search(r"\b%s\(.*?0x(\w{6}), 0x(\w{6})" % did.upper(), java).groups()); rgb = lambda v, k=1.: tuple(min(255, int((v >> s_ & 255) * k)) for s_ in (16, 8, 0))
+            lift = 1.7 if did in ("camio", "kimaris", "andromalius") else 1.; rows = ART[M[did]["sprite"]].split("|"); w = max(map(len, rows))
+            for y, r in enumerate(rows):
+                for x, ch in enumerate(r):
+                    if ch != ".": im.putpixel((n % 8 * 8 + (8 - w) // 2 + x, n // 8 * 8 + (8 - len(rows)) // 2 + y), {"a": rgb(a, .4 * lift), "b": rgb(a, lift), "c": rgb(b), "w": (255, 255, 255)}[ch] + (255,))
+        im.save(os.path.join(s.ASSETS, "textures", "entity", "djinn", "summon.png"), optimize=True); sys.exit()
     todo = [i for i in ids][int(os.environ.get("PART", 0))::int(os.environ.get("PARTS", 1))]
     for did in todo:
         mv = M[did]; sc = s.reset(400, 440); sc.eevee.taa_render_samples, sc.eevee.use_shadows = 6, False; rnd = random.Random(did)

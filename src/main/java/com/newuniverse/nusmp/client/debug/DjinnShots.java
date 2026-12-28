@@ -25,11 +25,13 @@ final class DjinnShots {
     private static final boolean VIDEO = "1".equals(System.getenv("CLIENTSHOT_VIDEO"));
     /** CLIENTSHOT_VIDEO=grand: only the Extreme Magics from the front, a picture of every tick. */
     private static final boolean GRAND = "grand".equals(System.getenv("CLIENTSHOT_VIDEO"));
-    private static final int[][] FILM = GRAND ? new int[][] {{2, 45}, {3, 70}, everyTick(4, 112)} : VIDEO ? new int[][] {everyTick(1, 50), everyTick(2, 50), everyTick(3, 90), everyTick(4, 125), everyTick(0, 45)}   // all four stages: the little Djinn, the Half Equip, the Full Equip, the Extreme Magic (3 s of charge, then the blow)
+    /** CLIENTSHOT_VIDEO=moves: the Half and the Full Equip of each Djinn in a few pictures, slowed down, from the front and from the own eyes, there with a blow. */
+    private static final boolean MOVES = "moves".equals(System.getenv("CLIENTSHOT_VIDEO"));
+    private static final int[][] FILM = MOVES ? new int[][] {{2, 5, 11, 16, 22, 40}, {3, 6, 11, 16, 21, 28, 50}} : GRAND ? new int[][] {{2, 45}, {3, 70}, everyTick(4, 112)} : VIDEO ? new int[][] {everyTick(1, 50), everyTick(2, 50), everyTick(3, 90), everyTick(4, 125), everyTick(0, 45)}   // all four stages: the little Djinn, the Half Equip, the Full Equip, the Extreme Magic (3 s of charge, then the blow)
             : new int[][] {{2, 3, 7, 16}, {3, 5, 9, 11, 16, 24, 34, 60}, {4, 30, 56, 63, 70, 82, 96}, {0, 4, 12, 20, 28, 36}};
     /** CLIENTSHOT_VIDEO=speed: only how heavy the acts are, and a picture of each (commit token [shot-djinn-lag]). */
     private static final boolean SPEED = "speed".equals(System.getenv("CLIENTSHOT_VIDEO"));
-    private static final String[] VIEWS = "grand".equals(System.getenv("CLIENTSHOT_VIDEO")) ? new String[] {"_front_"} : new String[] {"_front_", "_back_", "_own_"};
+    private static final String[] VIEWS = "grand".equals(System.getenv("CLIENTSHOT_VIDEO")) ? new String[] {"_front_"} : MOVES ? new String[] {"_front_", "_own_"} : new String[] {"_front_", "_back_", "_own_"};
 
     private static int[] everyTick(int phase, int ticks) {
         int[] a = new int[ticks + 1];
@@ -90,11 +92,11 @@ final class DjinnShots {
     /** The equip of each acted Djinn picture by picture, from the front, from behind and from the player's own eyes. */
     private static int film(Minecraft mc, Player p, int s) {
         for (int v = 0; v < ACTS.length * VIEWS.length; v++) {
-            int view = v % VIEWS.length;
-            String id = ACTS[v / VIEWS.length], n = "system_djinn_act_" + id + VIEWS[view];
+            int view = MOVES ? v % 2 * 2 : v % VIEWS.length;
+            String id = ACTS[v / VIEWS.length], n = "system_djinn_act_" + id + VIEWS[v % VIEWS.length];
             if (s-- == 0) {
                 run(mc, p, "multiverse djinn reset " + id, "multiverse djinn grant @s " + id + " bind", VIDEO ? "multiverse djinn phase 0" : "multiverse djinn phase 1");
-                if (VIDEO || GRAND) ClientShot.onServer(mc, p, sp -> sp.server.tickRateManager().setTickRate(5f));
+                if (VIDEO || GRAND || MOVES) ClientShot.onServer(mc, p, sp -> sp.server.tickRateManager().setTickRate(MOVES ? 8f : 5f));
                 mc.options.hideGui = view != 2;                                                  // the own view needs its hands, which hide with the panel
                 mc.options.setCameraType(view == 0 ? CameraType.THIRD_PERSON_FRONT : view == 1 ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
                 return 60;
@@ -105,9 +107,13 @@ final class DjinnShots {
                     if (s-- == 0) { ClientShot.shot(mc, n + (step[0] == 0 ? 5 : step[0]) + "_" + (k < 10 ? "0" : "") + k); return k + 1 < step.length ? step[k + 1] - step[k] : VIDEO || GRAND ? 1 : 40; }
                 }
             }
+            if (MOVES && view == 2) {
+                if (s-- == 0) { p.swing(InteractionHand.MAIN_HAND); return 3; }
+                if (s-- == 0) { ClientShot.shot(mc, n + "9_blow"); return 5; }
+            }
             if (s-- == 0) { run(mc, p, "multiverse djinn release"); return 20; }
         }
-        return GRAND ? 0 : flight(mc, p, s);
+        return GRAND || MOVES ? 0 : flight(mc, p, s);
     }
 
     /** The ways to fly, from behind, from the front and from the own eyes, with a blow in the middle of each. */

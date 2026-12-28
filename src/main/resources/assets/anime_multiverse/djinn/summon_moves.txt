@@ -1,4 +1,4 @@
-# How each custom Djinn is called up: two moves, `half` (the weapon and the weapon arm) and `full` (the whole armour). Read by summon_film.py; meant to be read by the game as it is.
+# How each custom Djinn is called up: two moves, `half` (the weapon and the weapon arm) and `full` (the whole armour). Read by the game (client DjinnMove) and by tools/blender/djinn/summon_film.py, which films it.
 # <djinn> <sprite> <plates come from: ground sky hand back spin> <half: tick, how its element moves> <full: the same> (rise fall gather burst wave spiral fan)
 # half|full <tick> : lean turn roll rise : weapon arm up in out : other arm up in out : weapon leg, other leg, spread : look up
 # Degrees, against the ground: lean + forward; turn + to the wearer's left; arm up 0 hangs, 90 ahead, 180 overhead, negative behind; in = across the chest; out = away from the side; legs + ahead.

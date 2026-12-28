@@ -4,16 +4,21 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.newuniverse.nusmp.client.relics.djinn.DjinnClientState.Snap;
 import com.newuniverse.nusmp.client.relics.djinn.DjinnMeshes.Piece;
+import com.newuniverse.nusmp.client.heroweapon.HeroClientConfig;
 import com.newuniverse.nusmp.relics.djinn.Djinn;
+import com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.RenderArmEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 
@@ -30,6 +35,16 @@ public final class DjinnFirstPerson {
     /** 5.25.0: false brings the old look back (the gauntlet's fist drawn over the Djinn weapon's grip). */
     public static final boolean GAUNTLET_YIELDS_TO_WEAPON = true;
 
+    /** The custom Djinns' weapons are held high enough to be seen with the fist closed round the grip (tools/blender/djinn/weapon_eyes.py: FIST, ARM, ARM_K and the grip's place in the view). */
+    private static final float[] HAND = com.newuniverse.nusmp.visual.grip.GripMath.FP_HAND;
+    static final float[] GRIP = {0.644f, -0.464f, -0.608f};
+    private static final float FIST_X = 1f / 16f, FIST_Y = 9f / 16f, FIST_Z = -0.6f / 16f, ARM_SIZE = 0.6f;
+
+    /** True for a weapon the gauntlet closes round: the custom Djinns' own ones in their new look. Marchosias' claw is a gauntlet itself. */
+    static boolean closesRound(ItemStack weapon) {
+        return weapon.getItem() instanceof DjinnWeaponItem w && w.djinn() != Djinn.MARCHOSIAS && com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(w.djinn(), w.dark()) && !HeroClientConfig.classicKatanas();
+    }
+
     private static boolean dressed(Snap s, HumanoidArm arm, HumanoidArm main) {
         return s.djinn() != null && (s.phase() >= 3 || (s.phase() >= 2 && arm == main));
     }
@@ -40,7 +55,7 @@ public final class DjinnFirstPerson {
         AbstractClientPlayer p = e.getPlayer();
         Snap s = DjinnClientState.of(p.getId());
         if (!dressed(s, e.getArm(), p.getMainArm())) return;
-        draw(e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), p, s, e.getArm());
+        draw(e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), p, s, e.getArm(), false);
     }
 
     /** Game bus, client: a hand is about to be drawn; if it holds an item, put the armoured arm where an empty hand's arm would be. */
@@ -57,6 +72,25 @@ public final class DjinnFirstPerson {
         float side = arm == HumanoidArm.LEFT ? -1f : 1f;
         float swing = e.getSwingProgress(), equip = e.getEquipProgress();
         float f1 = Mth.sqrt(swing);
+        if (arm == p.getMainArm() && closesRound(e.getItemStack())) {
+            // the steps the game takes to the held item (ItemInHandRenderer), so that fist and weapon move as one; then the arm, from the grip backwards
+            pose.translate(side * -0.4f * Mth.sin(f1 * Mth.PI), 0.2f * Mth.sin(f1 * Mth.TWO_PI), -0.2f * Mth.sin(swing * Mth.PI));
+            pose.translate(side * HAND[0], HAND[1] - 0.6f * equip, HAND[2]);
+            float hit = Mth.sin(f1 * Mth.PI);
+            pose.mulPose(Axis.YP.rotationDegrees(side * (45f - 20f * Mth.sin(swing * swing * Mth.PI))));
+            pose.mulPose(Axis.ZP.rotationDegrees(side * hit * -20f));
+            pose.mulPose(Axis.XP.rotationDegrees(hit * -80f));
+            pose.mulPose(Axis.YP.rotationDegrees(side * -45f));
+            pose.translate(side * (GRIP[0] - HAND[0]), GRIP[1] - HAND[1], GRIP[2] - HAND[2]);
+            pose.mulPose(Axis.YP.rotationDegrees(side * 14f));
+            pose.mulPose(Axis.XP.rotationDegrees(-62f));
+            pose.mulPose(Axis.YP.rotationDegrees(side * 74f));
+            pose.scale(ARM_SIZE, ARM_SIZE, ARM_SIZE);
+            pose.translate(side * FIST_X, -FIST_Y, -FIST_Z);
+            draw(pose, e.getMultiBufferSource(), e.getPackedLight(), p, s, arm, true);
+            pose.popPose();
+            return;
+        }
         float f2 = -0.3f * Mth.sin(f1 * (float) Math.PI), f3 = 0.4f * Mth.sin(f1 * ((float) Math.PI * 2f)), f4 = -0.4f * Mth.sin(swing * (float) Math.PI);
         pose.translate(side * (f2 + 0.64000005f), f3 + -0.6f + equip * -0.6f, f4 + -0.71999997f);
         pose.mulPose(Axis.YP.rotationDegrees(side * 45f));
@@ -68,12 +102,12 @@ public final class DjinnFirstPerson {
         pose.mulPose(Axis.XP.rotationDegrees(200f));
         pose.mulPose(Axis.YP.rotationDegrees(side * -135f));
         pose.translate(side * 5.6f, 0f, 0f);
-        draw(pose, e.getMultiBufferSource(), e.getPackedLight(), p, s, arm);
+        draw(pose, e.getMultiBufferSource(), e.getPackedLight(), p, s, arm, false);
         pose.popPose();
     }
 
-    /** The armour of one arm, in the arm's own frame (the pose is at the player model's arm pivot, as for the game's own hand draw). */
-    private static void draw(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, Snap s, HumanoidArm arm) {
+    /** The armour of one arm; the pose is at the player model's middle, as for the game's own hand draw, or with {@code grips} at the arm's own pivot, and the arm itself is drawn too. */
+    private static void draw(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, Snap s, HumanoidArm arm, boolean grips) {
         Minecraft mc = Minecraft.getInstance();
         Djinn d = s.djinn();
         if (!(mc.getEntityRenderDispatcher().getRenderer(p) instanceof PlayerRenderer r)) return;
@@ -82,18 +116,28 @@ public final class DjinnFirstPerson {
         ModelPart part = left ? m.leftArm : m.rightArm;
         float ox = part.xRot, oy = part.yRot, oz = part.zRot;
         part.xRot = part.yRot = part.zRot = 0f;
+        float px = part.x, py = part.y, pz = part.z;
+        if (grips) {
+            part.x = part.y = part.z = 0f;
+            part.render(pose, buffers.getBuffer(RenderType.entitySolid(p.getSkin().texture())), light, OverlayTexture.NO_OVERLAY);
+        }
         pose.pushPose();
         part.translateAndRotate(pose);
         pose.scale(1f / 16f, 1f / 16f, 1f / 16f);
         float glow = 0.9f + 0.1f * Mth.sin((mc.level == null ? 0 : mc.level.getGameTime()) * 0.12f);
         boolean dark = s.dark();                                  // the Dark Djinn's black and gold arm; the unique look's own pieces; the shared rig as the fallback
-        DjinnDraw.piece(pose, buffers, d, left ? Piece.VAMBRACE_L : Piece.VAMBRACE_R, dark, light, 1f, glow);
-        boolean holdsWeapon = GAUNTLET_YIELDS_TO_WEAPON && (left ? p.getMainArm() == HumanoidArm.LEFT : p.getMainArm() == HumanoidArm.RIGHT)
+        int step = arm == p.getMainArm() ? DjinnMove.HALF : DjinnMove.FULL;
+        float partial = mc.getTimer().getGameTimeDeltaPartialTick(false), on = DjinnMove.worn(s, Piece.VAMBRACE_R, step, partial), fist = DjinnMove.worn(s, Piece.GAUNTLET_R, step, partial);
+        DjinnDraw.piece(pose, buffers, d, left ? Piece.VAMBRACE_L : Piece.VAMBRACE_R, dark, light, on, glow * on);
+        boolean holdsWeapon = !grips && GAUNTLET_YIELDS_TO_WEAPON && (left ? p.getMainArm() == HumanoidArm.LEFT : p.getMainArm() == HumanoidArm.RIGHT)
                 && p.getMainHandItem().getItem() instanceof com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponItem;
-        if (!holdsWeapon) DjinnDraw.piece(pose, buffers, d, left ? Piece.GAUNTLET_L : Piece.GAUNTLET_R, dark, light, 1f, glow);
+        if (!holdsWeapon) DjinnDraw.piece(pose, buffers, d, left ? Piece.GAUNTLET_L : Piece.GAUNTLET_R, dark, light, fist, glow * fist);
         pose.popPose();
         part.xRot = ox;
         part.yRot = oy;
         part.zRot = oz;
+        part.x = px;
+        part.y = py;
+        part.z = pz;
     }
 }
