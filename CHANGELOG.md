@@ -1,6 +1,6 @@
 # Changelog
 
-## 7.76.0: grimoires, twelve bows, six home bases
+## 7.77.0: grimoires, twelve bows, six home bases
 
 ### Grimoires
 - **NEW:** a spell book (key G) and a spell wheel (hold H) to pick spells quickly; both keys can be changed, the old way still works. `grimoire.spellPicker = false` turns picking off.
@@ -14,6 +14,12 @@
 
 ### Avatars
 - **NEW:** six more home bases: pagoda, windmill, A-frame lodge, stilt house, burrow and town house; "You pick" chooses by race, class and nature. One new advancement.
+
+## 7.76.0: new magic for all of Allen's friends
+
+### Party skills
+- **REPLACED (look only):** the effects of all eleven friends (Cecile, Dogora, Krena, Keel, Sophie, Formar, Merle, Luke, Rosalina, Igunomas, Shia) are now flowing, textured magic at the level of the gacha followers. Shia's beast spirit has a proper blocky head. Damage, costs and sounds are unchanged.
+- **KEPT:** the solid things: weapons, rocks, golem parts, talismans, gears, music notes, paws.
 
 ## 7.75.0: 57 follower attacks with their own models
 
