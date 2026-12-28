@@ -1,6 +1,6 @@
 # Changelog
 
-## 7.77.0: grimoires, twelve bows, six home bases
+## 7.77.0: grimoires, twelve bows, six home bases, Black Cat sounds
 
 ### Grimoires
 - **NEW:** a spell book (key G) and a spell wheel (hold H) to pick spells quickly; both keys can be changed, the old way still works. `grimoire.spellPicker = false` turns picking off.
@@ -14,6 +14,10 @@
 
 ### Avatars
 - **NEW:** six more home bases: pagoda, windmill, A-frame lodge, stilt house, burrow and town house; "You pick" chooses by race, class and nature. One new advancement.
+
+### Black Cat
+- **NEW:** sounds of their own for the lightning panther, the Predator Mark and the first blow out of Shadow Prowl.
+- **REPLACED:** the borrowed Minecraft sounds of Cat Reflex, Shadow Prowl, Storm Charge, Thunder Domain and Celestial Roar (heard about 40 blocks away). `visual.flowingMagic` off keeps the older ones.
 
 ## 7.76.0: new magic for all of Allen's friends
 
