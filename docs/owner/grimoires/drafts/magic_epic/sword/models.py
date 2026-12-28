@@ -30,6 +30,15 @@ box(b, 0, -1.7, -.8, 3.8, 3.4, 3.0, 'gold', art='gem')
 box(b, 0, -1.3, -8.4, 2.6, 2.6, 13, 'bone', art='bands')
 box(b, 0, -2.1, -16.3, 4.0, 4.2, 3, 'gold', art='plate')
 
+# the plain swordsman's sword: bare steel, a nicked edge, leather grip
+R['plain'] = ramp('4C5866 6E7C8B 93A1AF B4C0CA CFD8DF')
+model('sword_steel'); b = bone('root', -1, 0, 0, 0)
+box(b, 0, -2.9, 17.5, 1.2, 5.8, 35, 'plain', art='chip'); box(b, 0, -.7, 14, 1.5, 1.4, 27, 'iron')
+box(b, 0, 2.7, 17.5, .8, .9, 35, 'edge'); box(b, 0, -3.6, 17.5, .8, .9, 35, 'edge'); tip(b, 35, 6.4, 1.1, 'edge', ((.78, 2.4), (.50, 2.2), (.22, 2)))
+box(b, 0, -7, -.6, 2.6, 14, 2.2, 'iron', art='plate')
+for s in (1, -1): box(b, 0, s * 7.4 - .9, -.2, 3.0, 1.8, 3.4, 'steel', art='plate')
+box(b, 0, -1.2, -7, 2.4, 2.4, 11, 'hide', art='bands'); box(b, 0, -2, -14, 3.8, 4, 3, 'steel', art='plate')
+
 # five blades of five hands, for Sword Summoning
 model('sword_call_long'); b = bone('root', -1, 0, 0, 0)               # knight's sword
 box(b, 0, -2.6, 16, 1.2, 5.2, 30, 'steel', art='plate'); box(b, 0, -.7, 13, 1.7, 1.4, 23, 'iron'); tip(b, 31, 5.2, 1.2, 'edge')

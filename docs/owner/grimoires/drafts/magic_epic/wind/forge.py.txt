@@ -21,8 +21,9 @@ sl.R.update({k: ramp(c) for k, c in {
     # Notos, our own look: the thunderhead of late summer. Plum grey, ivory rims, jade where the wind shows through
     # Yuno's things made of white wind: the hawk, the bow, the ark, the swords
     'wwhite': '4C6456 7F9A88 B2C8B4 DCEAD6 F6FFF0 FFFFFF', 'wdark': '06120C 10241B 1E3C2E 35594A 5C8370 93B8A0', 'wleaf': '123F22 256A34 45984A 78C462 B8EC8C E8FFC4',
+    'fsteel': '12161A 252C33 414B54 616D78 87939D ABB7C0', 'fedge': '2E3740 46515B 616D78 7E8B96 9FACB5 CDD8DF', 'fwrap': '120C08 241911 3B2A1C 594230 7A5D45 A08268', 'firon': '0A0C0F 171B20 2A3037 434C55 646F79 939EA7',
     'nplum': '08060B 15111A 282131 42384E 645872 978BA6', 'nivor': '3C3528 6E644C A2956F D2C69C F2EACA FFFDEE', 'njade': '03201B 083F36 126A5C 2A9A86 66D0B4 C8F6DE', 'nink': '030306 0A0810 14111B 211C2B 332C40'}.items()})
-MAT = {'wrain': ('wdark', 'wwhite', 'blade'), 'wwhite': ('wwhite', 'wleaf', 'plate'), 'wedge': ('wwhite', 'wwhite', 'plain'), 'wdark': ('wdark', 'wleaf', 'plate'), 'wleaf': ('wleaf', 'wwhite', 'plate'), 'wdeck': ('wdark', 'wdark', 'bands'), 'wblade': ('wwhite', 'wwhite', 'blade'), 'wgem': ('wleaf', 'wleaf', 'gem'), 'wfull': ('wdark', 'wdark', 'flat'),
+MAT = {'fsteel': ('fsteel', 'fedge', 'blade'), 'fwrap': ('fwrap', 'firon', 'bands'), 'firon': ('firon', 'fsteel', 'plain'), 'fflat': ('firon', 'firon', 'flat'), 'wrain': ('wdark', 'wwhite', 'blade'), 'wwhite': ('wwhite', 'wleaf', 'plate'), 'wedge': ('wwhite', 'wwhite', 'plain'), 'wdark': ('wdark', 'wleaf', 'plate'), 'wleaf': ('wleaf', 'wwhite', 'plate'), 'wdeck': ('wdark', 'wdark', 'bands'), 'wblade': ('wwhite', 'wwhite', 'blade'), 'wgem': ('wleaf', 'wleaf', 'gem'), 'wfull': ('wdark', 'wdark', 'flat'),
        'ebron': ('ebron', 'ecop', 'plate'), 'erust': ('erust', 'ecop', 'plate'), 'estraw': ('estraw', 'erust', 'plain'), 'eink': ('emoss', 'ebron', 'bands'), 'etoe': ('ebron', 'erust', 'plate'), 'ecloth': ('erust', 'ecop', 'cloth'), 'emoss': ('emoss', 'erust', 'plate'), 'egem': ('estraw', 'estraw', 'gem'), 'eblade': ('ebron', 'ecop', 'blade'),
        'nplum': ('nplum', 'nivor', 'plate'), 'ndark': ('nplum', 'njade', 'plate'), 'nivor': ('nivor', 'nplum', 'plain'), 'njade': ('njade', 'nivor', 'plate'), 'nink': ('nink', 'nplum', 'bands'), 'ntoe': ('nplum', 'nplum', 'plate'), 'ncloth': ('nink', 'njade', 'cloth'), 'ngem': ('njade', 'njade', 'gem'),
        'zdeep': ('zdeep', 'zpale', 'plate'), 'zmid': ('zmid', 'zpale', 'plate'), 'zpale': ('zpale', 'zmid', 'plain'), 'zink': ('zink', 'zmid', 'bands'), 'zcloth': ('zdeep', 'zmid', 'cloth'), 'btoe': ('bdeep', 'bsteel', 'plate'), 'ztoe': ('zdeep', 'zmid', 'plate'), 'zfull': ('zdeep', 'zdeep', 'flat'), 'zblade': ('zmid', 'zpale', 'blade'), 'zwrap': ('zink', 'zdeep', 'bands'), 'zgem': ('zpale', 'zpale', 'gem'),
@@ -431,4 +432,11 @@ def finish():
                 for t in split(q): count[m] = count.get(m, 0) + 1; o.write('q %d ' % ids.index(q['bone']) + ' '.join('%.3f %.3f %.3f %.5f %.5f' % (*q['p'][k], (a + min(max(q['flat'][k][0], .03), w - .03)) / SIZE, (b + min(max(q['flat'][k][1], .03), h - .03)) / SIZE) for k in t) + '\n')
     print(count, 'faces')
     for m in order: print(m, {n: sum(len(split(q)) for q in P if q['model'] == m and B[q['bone']][1] == n) for n in dict.fromkeys(B[q['bone']][1] for q in P if q['model'] == m)}); im.pack(); bpy.ops.wm.save_as_mainfile(filepath=OUT + '/../wind_forms.blend')
+# ---------------------------------------------------------------- the teacher's sword: plain work, a broad straight blade that has been ground many times, iron bar, leather
+model('wind_plain_sword'); g = bone('sword', -1, 0, 0, 0)
+along(g, [(-12, ei(1.05, .8)), (-5, ei(1.35, .8)), (2.4, ei(1.15, .8))], 'fwrap', (False, False)); along(g, [(-14.6, ei(1.0)), (-13.8, ei(1.9)), (-12.2, ei(1.9)), (-11.6, ei(1.1))], 'firon')
+along(g, [(4.4, hexa(3.0, 1.0, .9)), (12, hexa(2.8, 1.0, .85)), (34, hexa(2.6, .95, .8)), (44, hexa(2.3, .8, .6)), (52, hexa(.10, .06, .03, .7))], lambda c: 'fflat' if abs(c.x) < .30 else 'fsteel')
+put(g, bl.box('bar', (13.0, 2.0, 2.2), (0, 0, 3.4)) if hasattr(bl, 'box') else loft('bar', [[V((x, -1.0, 2.2)), V((x, 1.0, 2.2)), V((x, 1.0, 4.4)), V((x, -1.0, 4.4))] for x in (-6.5, 6.5)], None, (True, True)), 'firon', up=Z)
+for s in (1, -1): put(g, loft('knob', [[V((s * x, -h, 3.3 - h)), V((s * x, h, 3.3 - h)), V((s * x, h, 3.3 + h)), V((s * x, -h, 3.3 + h))][::s] for x, h in ((5.6, 1.5), (7.6, 1.5))], None, (True, True)), 'fsteel', up=Z)
+
 finish()

@@ -38,6 +38,13 @@ Nothing is removed; every move needs the owner's yes.
 **Missing in A**: Protecting Light, Spirit Light Tree, one real cut for the Demon-Destroyer (it undoes spells), a guard with the sword that cuts a spell in two, and an ultimate (half A has none once Thousand Blades Heaven moves).
 **Missing in B**: a wall of swords as a shield, a sword that pins one enemy to the ground, changing places with a sword that stands in the field, a slit that swallows an attack and gives it back.
 
+## Wiring notes (drawings only so far, nothing is in the mod)
+- **Demon-Destroyer**: the blue ball is `HqSword.foreign`, drawn only while `HqSword.film` is true (the film sets it; in the game it stays false). What the sword does is `undone(m, s, dur, x0, y0, R, len, p)` and works on whatever was cancelled. From the server it needs: the tick of the cancel (s = 0), the place of the cancelled spell seen from the user (now fixed at 4.4 blocks ahead, 0.1 above the hand), its size R (half its height; hold it between 0.4 and 1.6), and one main colour for the threads (now SKY / BLUE / ICE: main, darker, lighter). The spell's own picture must stop on that tick. Today's page only gives the sword, so without a cancel only the sword coming out of the book may be drawn; the swing belongs to the cancel.
+- **Sword Step**: the picture stays where he started, he moves with the page's own 6 block dash. The film moves him on ticks 3-6; if the server moves him on tick 0, start the picture at t = 3.
+- **Crescent Wave**: flight (ticks 5-14) and burst are one drawing over the length of the shot. With the page's real bolt, draw the flight at the bolt and start the burst where it lands.
+- **Damage falls on tick 0** for the hand pages, the cuts are seen on ticks 4-9. Nothing was changed; it is a question for later.
+- The steel sword (`sword_steel`) and the leather sheath are props of the films; in the game it is the sword in the hand.
+
 ## (c) Not known
 - No text source describes the exact posture or colours of Origin Flash; that part comes from a handful of stills and from the clip titles, not from watching the scenes.
 - Chapter numbers come from one fan site only.

@@ -10,11 +10,12 @@ public class SwordStage {
     public static float lean(float t) { return HqSword.lean(t); }
     public static float lean(float t, boolean own) { return HqSword.lean(t, own); }
     public static float when(int i) { return HqSword.when(i); }
+    public static float dash(float t) { return HqSword.dash(t); }
     public static float way(int i) { return HqSword.way(i); }
     public static float shelf(int a, boolean own) { return HqSword.shelf(a, own); }
     /** h: grip in the world, d: where the blade points, edge: the turn round its own axis. */
     public static void sword(MagicMesh m, float[] h, float[] d, float size, float edge, float lift, float roll, boolean seen, float from) {
         if (seen) { PaintFigure.rest(); PaintFigure.bend(0, 0, 0, edge); SWORD.draw(m, h[0], h[1], h[2], size, (float) Math.atan2(d[0], d[2]), -(float) Math.asin(d[1]), from, 99, 0.05f, 0xFFFFFFFF); }
-        HqSword.roll = roll; HqSword.reach = 49 * size; HqSword.hand[0] = h[0]; HqSword.hand[1] = h[1] - lift; HqSword.hand[2] = h[2]; System.arraycopy(d, 0, HqSword.dir, 0, 3);
+        HqSword.film = true; HqSword.roll = roll; HqSword.reach = 49 * size; HqSword.hand[0] = h[0]; HqSword.hand[1] = h[1] - lift; HqSword.hand[2] = h[2]; System.arraycopy(d, 0, HqSword.dir, 0, 3);
     }
 }

@@ -65,3 +65,7 @@ Known, taken over: the weapon and what it does. OUR OWN DESIGN: everything else.
 * Heavenly Wind Ark: a boat of wind that carries people through the air. Ours: clinker hull, quill prow, two wings for sails.
 * Wind Blades Shower: countless swords of wind rain from above. Ours: the torn hole, the blades that stay in the ground.
 * Saint Spirit of Zephyr: near complete resonance with the spirit, Saint Stage. No description of the looks found. Ours: halo of quills, second wing, both sides plated, over the Zephyr armour.
+
+## Fanzell, fifth round
+* Taken over from the canon (sources above): a former commander, a swordsman and teacher; wind wound round a blade that cuts near and far; Whirlwind binds the limbs and holds in the air; Mountain Retreat blows away; Gale is a plunge.
+* Ours: the plain ground-down sword with iron bar and square ends, the steel, chalk and ink colours, the shape of every cut, the shovel stroke with the flat of the blade, the four ropes. No spirit, no crown, no green.

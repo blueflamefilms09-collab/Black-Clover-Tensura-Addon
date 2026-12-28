@@ -212,3 +212,73 @@ the wind breaks loose at once and lifts him, both wings open, the sword goes up 
 | 50 | 0.3 / 0.08 | 12 / 24 | 1 | 20 / 0 | -54 / -26 | -12 / 16 | 2 / 4 | 60 | 0 | 0.5 | 1 |
 | 62 | 0.08 / 0 | 0 / 0 | 0 | 26 / -54 | -26 / -64 | 6 / -6 | 60 / -20 | 60 | 0 | 0.3 | 0.3 |
 | 76 | 0 / 0 | 0 / 0 | 0 | 20 / -78 | -20 / -78 | 2 / -2 | 70 / -20 | 60 | 0 | 0.1 | 0.1 |
+
+# Fifth round: the teacher with the plain sword (Fanzell)
+
+Angles in degrees as above; the numbers are the ones HqWind draws with. The air behind the blade is drawn from these same rows, so it always follows the swing.
+
+
+## slicing_wind_emperor
+
+low and wide, the sword lies far back at the right hip; one flat cut from right to left with the whole body behind it, he stays down in it
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | -0.16 / -0.12 | 10 / 50 | 16 | 104 / -40 | 40 / -44 | -38 / 36 | 150 / -26 | -26 | 1 | 0 | 0 |
+| 0.9 | -0.15 / 0.24 | 0 / -6 | 14 | 6 / -10 | -20 / -12 | -42 / 44 | 4 / 0 | -26 | 1 | 0 | 0 |
+| 1.8 | -0.13 / 0.34 | -12 / -44 | 6 | -58 / 22 | -76 / 14 | -44 / 46 | -92 / 26 | -26 | 1 | 0 | 0 |
+| 3.4 | -0.12 / 0.34 | -14 / -50 | 4 | -70 / 30 | -82 / 20 | -44 / 46 | -120 / 34 | -26 | 1 | 0 | 0 |
+| 13 | -0.13 / 0.28 | -12 / -44 | 6 | -64 / 20 | -78 / 10 | -40 / 42 | -112 / 26 | -26 | 1 | 0 | 0 |
+| 20 | 0 / 0 | 0 / 0 | 0 | 20 / -70 | -20 / -76 | 4 / -4 | 40 / -50 | 0 | 0 | 0 | 0 |
+
+## slicing_wind_emperor_wintry_wind
+
+two short cuts that cross, down from the right, up again from the left; two blades leave with each
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | -0.06 / -0.06 | 6 / 34 | 4 | 84 / 36 | 10 / -20 | -26 / 26 | 128 / 58 | 50 | 1 | 0 | 0 |
+| 1 | -0.1 / 0.16 | -2 / -14 | 15 | -8 / -12 | -30 / -24 | -34 / 36 | 0 / -6 | 50 | 1 | 0 | 0 |
+| 1.8 | -0.1 / 0.2 | -6 / -36 | 16 | -54 / -34 | -66 / -36 | -36 / 38 | -84 / -40 | 50 | 1 | 0 | 0 |
+| 3 | -0.1 / 0.18 | -6 / -38 | 14 | -58 / -30 | -70 / -32 | -36 / 38 | -104 / -36 | -50 | 1 | 0 | 0 |
+| 4 | -0.08 / 0.26 | 0 / 4 | 10 | 6 / 2 | -18 / -6 | -34 / 36 | 8 / 10 | -50 | 1 | 0 | 0 |
+| 5 | -0.04 / 0.28 | 8 / 36 | 2 | 76 / 34 | 24 / 10 | -32 / 34 | 104 / 52 | -50 | 1 | 0 | 0 |
+| 9 | -0.04 / 0.22 | 6 / 28 | 2 | 72 / 20 | 20 / 0 | -28 / 30 | 100 / 44 | -40 | 1 | 0 | 0 |
+| 14 | 0 / 0 | 0 / 0 | 0 | 20 / -70 | -20 / -76 | 4 / -4 | 40 / -50 | 0 | 0 | 0 | 0 |
+
+## slicing_wind_emperor_gale
+
+he is through already: one long lunge behind the point of the sword, then he straightens out of it
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | -0.28 / 0.1 | 0 / -40 | 30 | 2 / 6 | -140 / -30 | -58 / 58 | 2 / 0 | 0 | 0 | 0 | 0 |
+| 2 | -0.3 / 0.3 | 0 / -44 | 28 | 0 / 4 | -146 / -34 | -60 / 62 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 6 | -0.24 / 0.26 | 0 / -38 | 22 | 4 / 0 | -138 / -40 | -52 / 54 | 2 / -2 | 0 | 0 | 0 | 0 |
+| 12 | 0 / 0 | 0 / 0 | 0 | 20 / -70 | -20 / -76 | 4 / -4 | 40 / -50 | 0 | 0 | 0 | 0 |
+
+## slicing_wind_emperor_mountain_retreat
+
+the flat of the blade, not its edge: heaved up out of the ground from the left hip to over the right shoulder like a shovel full of air
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | -0.24 / -0.1 | -12 / -44 | 24 | -56 / -46 | -70 / -44 | -40 / 40 | -118 / -42 | 90 | 1 | 0 | 0 |
+| 1.2 | -0.14 / 0.2 | -2 / -4 | 12 | -2 / -10 | -24 / -14 | -44 / 46 | -6 / -20 | 90 | 1 | 0 | 0 |
+| 2.4 | 0.02 / 0.3 | 8 / 30 | -10 | 46 / 46 | 10 / 30 | -40 / 44 | 40 / 52 | 90 | 1 | 0 | 0 |
+| 4 | 0.02 / 0.28 | 10 / 38 | -13 | 62 / 58 | 20 / 38 | -38 / 42 | 78 / 70 | 90 | 1 | 0 | 0 |
+| 9 | 0 / 0.2 | 8 / 30 | -8 | 60 / 44 | 20 / 26 | -32 / 36 | 84 / 62 | 90 | 1 | 0 | 0 |
+| 14 | 0 / 0 | 0 / 0 | 0 | 20 / -70 | -20 / -76 | 4 / -4 | 40 / -50 | 0 | 0 | 0 | 0 |
+
+## slicing_wind_emperor_whirlwind
+
+the sword goes once round over his head and points at the foe; he holds it there with his free hand open towards him, and lets the point sink when he is done
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | -0.04 / 0 | 4 / 24 | -2 | 70 / 40 | -10 / -20 | -16 / 18 | 90 / 30 | 0 | 0 | 0 | 0 |
+| 1.4 | -0.04 / 0 | 0 / -10 | -6 | 0 / 62 | -20 / -10 | -18 / 20 | -30 / 24 | 0 | 0 | 0 | 0 |
+| 2.8 | -0.04 / 0 | 0 / -24 | -6 | -20 / 66 | -30 / 0 | -20 / 22 | -190 / 22 | 0 | 0 | 0 | 0 |
+| 4.6 | -0.08 / 0.16 | 0 / -28 | 8 | 4 / 10 | -44 / -6 | -32 / 34 | -354 / 10 | 0 | 0 | 0 | 0 |
+| 50 | -0.08 / 0.12 | 0 / -24 | 6 | 6 / 14 | -40 / 0 | -30 / 32 | -352 / 16 | 0 | 0 | 0 | 0 |
+| 60 | 0 / 0 | 0 / 0 | 0 | 20 / -70 | -20 / -76 | 4 / -4 | -320 / -50 | 0 | 0 | 0 | 0 |
