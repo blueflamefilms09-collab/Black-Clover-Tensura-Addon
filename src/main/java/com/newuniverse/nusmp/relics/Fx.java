@@ -128,6 +128,12 @@ public final class Fx {
         return found.size() > MAX_FOES ? new ArrayList<>(found.subList(0, MAX_FOES)) : found;
     }
 
+    /** The same foes around a point away from the wielder (a thrown burst); at most {@code max}. */
+    public static List<LivingEntity> foesNear(ServerPlayer p, Vec3 at, double radius, int max) {
+        List<LivingEntity> found = p.serverLevel().getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(radius), e -> isFoe(p, e) && e.distanceToSqr(at) <= (radius + 1) * (radius + 1));
+        return found.size() > max ? found.subList(0, max) : found;
+    }
+
     static boolean isTarget(ServerPlayer p, LivingEntity e) {
         if (e == p || !e.isAlive() || e.isSpectator() || e instanceof ArmorStand || e.isAlliedTo(p)) return false;
         if (e instanceof Player o) return !o.isCreative() && p.canHarmPlayer(o);

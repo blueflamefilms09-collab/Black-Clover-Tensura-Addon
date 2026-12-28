@@ -185,7 +185,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followerarmour".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2400 : "themes".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2300 : "paint".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2200 : "picker".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2100 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "entrance".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2050 : "monsters".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2030 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatroar".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatbond".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatsounds".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS || SHIELDS || BOWS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
+                stage = "staffmoves".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2500 : "followerarmour".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2400 : "themes".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2300 : "paint".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2200 : "picker".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2100 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "entrance".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2050 : "monsters".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2030 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatroar".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatbond".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatsounds".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS || SHIELDS || BOWS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -553,6 +553,67 @@ public final class ClientShot {
             }
             case 308 -> { speak(mc, p, "GIANT"); stage = 309; wait = 50; }
             case 309 -> { shot(mc, "neworder_7_giant"); stage = 99; wait = 10; }
+            case 2500 -> {                                                                   // the staff moves (commit token [shot-staffmoves]): every effect once, then real casts on husks
+                onServer(mc, p, sp -> {
+                    var cmd = sp.createCommandSourceStack().withPermission(2);
+                    for (String c : new String[]{"gamemode creative @s", "time set 12800", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "difficulty normal", "kill @e[type=!minecraft:player]", "tp @s ~ ~ ~ 0 12",
+                            "summon minecraft:husk ~ ~ ~6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"shot\"]}", "summon minecraft:husk ~2 ~ ~7 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"shot\"]}", "summon minecraft:husk ~-2 ~ ~7 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"shot\"]}"})
+                        sp.server.getCommands().performPrefixedCommand(cmd, c);
+                });
+                mc.setScreen(null);
+                mc.options.hideGui = true;
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                staffFx = 0; stage = 2506; wait = 80;
+            }
+            case 2506 -> {                                                                   // watch from the side: from behind, the body hides everything that flies forward
+                var look = new net.minecraft.world.phys.Vec3(p.getX(), p.getY() + 1.2, p.getZ() + 3.5);
+                var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, look.x + 6.5, look.y + 1.8, look.z - 1.5);
+                cam.setPos(cam.getX(), cam.getY() - cam.getEyeHeight(), cam.getZ());
+                cam.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, look);
+                cam.setOldPosAndRot();
+                cam.yHeadRotO = cam.yHeadRot = cam.getYRot();
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.setCameraEntity(cam);
+                stage = 2501; wait = 20;
+            }
+            case 2501 -> {
+                var kinds = com.newuniverse.nusmp.staffs.StaffFx.Kind.values();
+                if (staffFx >= kinds.length) { stage = 2503; wait = 2; break; }
+                com.newuniverse.nusmp.vfx.client.VfxManager.get().clear();
+                mc.player.connection.sendCommand("multiverse staffs show " + kinds[staffFx].name().toLowerCase(java.util.Locale.ROOT));
+                stage = 2502; wait = Math.max(7, Math.min(20, kinds[staffFx].ticks * 3 / 5));
+            }
+            case 2502 -> {
+                var k = com.newuniverse.nusmp.staffs.StaffFx.Kind.values()[staffFx];
+                shot(mc, String.format(java.util.Locale.ROOT, "staffmove_%02d_%s", staffFx, k.name().toLowerCase(java.util.Locale.ROOT)));
+                staffFx++; stage = 2501; wait = 8;
+            }
+            case 2503 -> {                                                                   // a real cast of each new move on the husks: their health is logged before and after
+                var moves = com.newuniverse.nusmp.staffs.StaffRules.Move.values();
+                if (staffFx - com.newuniverse.nusmp.staffs.StaffFx.Kind.values().length >= moves.length) { mc.options.hideGui = false; mc.setCameraEntity(p); stage = 99; wait = 10; break; }
+                var move = moves[staffFx - com.newuniverse.nusmp.staffs.StaffFx.Kind.values().length];
+                com.newuniverse.nusmp.vfx.client.VfxManager.get().clear();
+                onServer(mc, p, sp -> {
+                    var cmd = sp.createCommandSourceStack().withPermission(2);
+                    String item = switch (move) { case WISP_LIGHT -> "wisp_staff"; case ASH_HYMN -> "cantors_cinderstaff"; case EMBER_WAKE -> "emberwake_staff"; case SPECTRE_CALL, GRAVE_CHILL -> "dark_master_staff"; case SOUL_HARVEST -> "nameless_sceptre"; };
+                    for (String c : new String[]{"kill @e[tag=shot]", "item replace entity @s weapon.mainhand with anime_multiverse:" + item, "tp @s ~ ~ ~ 0 8", "summon minecraft:husk ~ ~ ~4 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"shot\"]}"})
+                        sp.server.getCommands().performPrefixedCommand(cmd, c);
+                });
+                stage = 2504; wait = 20;
+            }
+            case 2504 -> {
+                var move = com.newuniverse.nusmp.staffs.StaffRules.Move.values()[staffFx - com.newuniverse.nusmp.staffs.StaffFx.Kind.values().length];
+                mc.player.connection.sendCommand("multiverse staffs cast @s " + move.id);
+                stage = 2505; wait = move == com.newuniverse.nusmp.staffs.StaffRules.Move.SPECTRE_CALL ? 46 : 12;
+            }
+            case 2505 -> {
+                var move = com.newuniverse.nusmp.staffs.StaffRules.Move.values()[staffFx - com.newuniverse.nusmp.staffs.StaffFx.Kind.values().length];
+                shot(mc, "staffmove_cast_" + move.id);
+                onServer(mc, p, sp -> {
+                    for (var h : sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, sp.getBoundingBox().inflate(16))) say("staffmoves: " + move.id + " husk health " + h.getHealth() + "/" + h.getMaxHealth() + " effects " + h.getActiveEffects().size() + " fire " + h.getRemainingFireTicks());
+                });
+                staffFx++; stage = 2503; wait = 30;
+            }
             case 400 -> {                                                                    // the Black Cat race: ears and tail, the black thunder, the dagger and the small Shinso display (commit token [shot-blackcat])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
@@ -1657,6 +1718,7 @@ public final class ClientShot {
             "starsplitter_hammer", "vanguard_hammer");
     private static boolean relicOld;
     /** The commit token [shot-crossbows]: the same scene with only the crossbows, held by stands and by the player, empty and loaded. */
+    private static int staffFx;
     private static final boolean XBOWS = "crossbows".equals(System.getenv("CLIENTSHOT_SCENE"));
     private static final String[] XBOW_IDS = {"bianca", "bolt_thrower", "crossbow_of_swift_death", "dawnpiercer_crossbow", "hyperborean_crossbow", "needler", "warlute"};
     /** The commit token [shot-djinnarms]: the same scene with the 36 Djinn weapons, five a picture in the hands of stands, then each in first person. */

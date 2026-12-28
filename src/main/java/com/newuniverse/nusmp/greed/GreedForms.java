@@ -305,6 +305,7 @@ public final class GreedForms {
             Fx.spray(level, FxThemes.ITEM_ROTDOOM, FxTone.DARK, e.getX(), e.getY() + 1.0, e.getZ(), 10, 0.4, 0.8, 0.4, 0.04);
         }
         GreedFx.send(level, VfxShape.GREED_FLAME, GreedFx.chest(p), GreedFx.chest(p), GreedFx.DUSK, 30, 8.0f);      // Twilight Healing: the ring of black flames (one packet, not one per ally)
+        com.newuniverse.nusmp.staffs.StaffFx.aura(p, com.newuniverse.nusmp.staffs.StaffFx.Kind.TWILIGHT, 8f);                                   // the staff turns monstrous while it heals
         sound(p, SoundEvents.BEACON_POWER_SELECT, 1.0f, 1.2f);
     }
 
