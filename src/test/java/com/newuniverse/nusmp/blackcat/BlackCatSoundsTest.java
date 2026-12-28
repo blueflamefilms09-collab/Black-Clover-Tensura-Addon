@@ -42,6 +42,8 @@ class BlackCatSoundsTest {
         for (String n : asked) assertTrue(flow.contains('"' + n + '"'), n);
         var m = java.util.regex.Pattern.compile("sound\\([pt], \"(\\w+)\"( \\+ Math\\.min\\(3)?").matcher(arts);
         while (m.find()) if (m.group(2) == null) asked.add(m.group(1)); else for (int i = 1; i <= 3; i++) asked.add(m.group(1) + i);
+        var b = java.util.regex.Pattern.compile("sound\\(inst, \"(\\w+)\"").matcher(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/vfx/client/flow/BondFlow.java")));
+        while (b.find()) asked.add(b.group(1));
         assertEquals(new HashSet<>(BlackCatRules.SOUNDS), asked);
     }
 }

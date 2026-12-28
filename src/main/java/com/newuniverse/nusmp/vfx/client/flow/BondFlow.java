@@ -46,6 +46,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.smooth;
  * the sword's own armour on the parts of the body, and where the foe is. Shape CAT_SWORD_BOND, its power says which picture ({@link BlackCatBond}).
  * Cost: at most 400 faces of light for one picture (about 840 for the second in which the plates fly); the double is the mesh of the sword (about 720 faces) for the first three of a frame within 48 blocks, the plates are 21 boxes drawn twice within 48 blocks. There is one such sword in a
  * world, so normally one bearer. Nothing is built per frame. Render thread only.
+ * Each picture brings its own sound (black_cat.bond_*), played here once, where it is seen: no packet more.
  */
 public final class BondFlow {
     private BondFlow() {}
@@ -53,11 +54,11 @@ public final class BondFlow {
     /** The sword as it was drawn: grip, tip and a point beside the grip. From outside as seen from the camera's place in the world, in her own hand as seen by the eye (left, up, ahead), for that hand is drawn after the world. */
     private static final class Hand { final Vector3f grip = new Vector3f(), tip = new Vector3f(), edge = new Vector3f(); boolean own; float seen = -100; }
     /** The double: its packet, when it is called back, and where it was seen last (x, y, z in the world, its way). */
-    private static final class Twin { VfxInstance inst; float last; double x, y, z; final Vector3f way = new Vector3f(); boolean seen; }
+    private static final class Twin { VfxInstance inst; float last; double x, y, z; final Vector3f way = new Vector3f(); boolean seen, home; }
     /** The armour: when the plates leave again, when the last blow fell, where the plates sit (measured while the body is drawn). */
-    private static final class Suit { final VfxInstance inst; float until, hurt = -100; boolean posed; final float[] places = new float[63]; Suit(VfxInstance inst) { this.inst = inst; until = inst.duration - SwordBond.LOOSE - 2; } }
+    private static final class Suit { final VfxInstance inst; float until, hurt = -100; boolean posed, off; final float[] places = new float[63]; Suit(VfxInstance inst) { this.inst = inst; until = inst.duration - SwordBond.LOOSE - 2; } }
     /** The black thunder on the blade: its newest packet and since when. */
-    private static final class Edge { VfxInstance inst; float since, seen = -100; }
+    private static final class Edge { VfxInstance inst; float since, seen = -100; boolean heard; }
     /** One blow: where the foe's middle was last, its half width and size. */
     private static final class Hit {
         final float wide, foe; final Twin twin; Vec3 at;
@@ -99,20 +100,29 @@ public final class BondFlow {
         Minecraft mc = Minecraft.getInstance();
         int id = inst.payload.followEntity();
         switch (kind(inst)) {
-            case BlackCatBond.TWIN -> { TWINS.values().removeIf(w -> w.inst.done()); Twin w = new Twin(); w.inst = inst; w.last = inst.duration; TWINS.put(id, w); }
+            case BlackCatBond.MEET -> sound(inst, "bond_take", 0.8f);
+            case BlackCatBond.TWIN -> { TWINS.values().removeIf(w -> w.inst.done()); Twin w = new Twin(); w.inst = inst; w.last = inst.duration; TWINS.put(id, w); sound(inst, "bond_twin", 0.7f); }
             case BlackCatBond.CROSS, BlackCatBond.MOON -> {
                 HITS.keySet().removeIf(VfxInstance::done);
                 HITS.put(inst, new Hit(mc.level.getEntity((int) inst.seed), inst.payload.to(), kind(inst) == BlackCatBond.CROSS ? TWINS.remove(id) : null));
+                if (kind(inst) == BlackCatBond.CROSS) sound(inst, "bond_cross", 1); else sound(inst, "bond_moon", 0.8f);
             }
             case BlackCatBond.ARMOUR, BlackCatBond.BLOW -> {
                 SUITS.values().removeIf(s -> s.inst.done());
                 Suit s = SUITS.get(id);
                 if (s == null || kind(inst) == BlackCatBond.ARMOUR || s.inst.age() > s.until) SUITS.put(id, s = new Suit(inst));      // a blow on armour this client has not seen closing: it closes now
                 if (kind(inst) == BlackCatBond.BLOW) s.hurt = s.inst.age();
+                if (kind(inst) == BlackCatBond.BLOW) sound(inst, "bond_guard", 0.8f); else sound(inst, "bond_armour", 0.9f);
             }
             case BlackCatBond.BLADE -> { EDGES.values().removeIf(w -> w.inst.done()); EDGES.computeIfAbsent(id, k -> new Edge()).inst = inst; }
             default -> { }
         }
+    }
+
+    private static void sound(VfxInstance inst, String name, float volume) {
+        var level = Minecraft.getInstance().level;
+        Entity cat = level.getEntity(inst.payload.followEntity());
+        ThunderFlow.sound(level, cat == null ? inst.payload.from() : cat.position(), name, volume, 1);
     }
 
     // ------------------------------------------------------------------ where the sword is
@@ -196,6 +206,7 @@ public final class BondFlow {
                 Twin w = TWINS.get(id);
                 if (w == null || w.inst != inst) return;
                 if (!holds(cat)) w.last = Math.min(w.last, t + 5);                                   // the sword is put away: it calls its double back
+                if (!w.home && w.last - t <= 5) { w.home = true; sound(inst, "bond_home", 0.6f); }
                 begin(ctx, cat, id, own, false, now, detail);
                 SwordBond.twin(FlowDraw.MESH, t, w.last - t, now, own);
                 if (SwordBond.DOUBLE[6] <= 0) { w.seen = false; return; }
@@ -224,6 +235,7 @@ public final class BondFlow {
                 boolean posed = s.posed;
                 s.posed = false;
                 if (!holds(cat)) s.until = Math.min(s.until, t);
+                if (!s.off && t >= s.until) { s.off = true; sound(inst, "bond_off", 0.7f); }
                 if (!own && !posed) return;
                 begin(ctx, cat, id, own, true, now, detail);
                 SwordBond.armour(FlowDraw.MESH, t, s.until, Math.clamp(1 - (t - s.hurt) / 8, 0f, 1f), s.places, 21, now, own);
@@ -233,6 +245,7 @@ public final class BondFlow {
                 if (w == null || w.inst != inst || !holds(cat) || ThunderFlow.storming(id, ctx.partialTick)) return;
                 if (Math.abs(now - w.seen) > 10) w.since = now;
                 w.seen = now;
+                if (!w.heard) { w.heard = true; sound(inst, "bond_blade", 0.85f); }              // once for each awakening
                 begin(ctx, cat, id, own, false, now, detail);
                 SwordBond.blade(FlowDraw.MESH, Math.min(smooth((now - w.since) / 8), Math.clamp((inst.duration - t) / 4, 0f, 1f)), now, own);
             }

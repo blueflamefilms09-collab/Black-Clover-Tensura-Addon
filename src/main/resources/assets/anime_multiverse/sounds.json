@@ -10820,6 +10820,84 @@
       }
     ]
   },
+  "black_cat.bond_take": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.bond_take",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/bond_take"
+      }
+    ]
+  },
+  "black_cat.bond_twin": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.bond_twin",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/bond_twin"
+      }
+    ]
+  },
+  "black_cat.bond_home": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.bond_home",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/bond_home"
+      }
+    ]
+  },
+  "black_cat.bond_cross": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.bond_cross",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/bond_cross"
+      }
+    ]
+  },
+  "black_cat.bond_armour": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.bond_armour",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/bond_armour"
+      }
+    ]
+  },
+  "black_cat.bond_guard": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.bond_guard",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/bond_guard"
+      }
+    ]
+  },
+  "black_cat.bond_off": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.bond_off",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/bond_off"
+      }
+    ]
+  },
+  "black_cat.bond_moon": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.bond_moon",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/bond_moon_1"
+      },
+      {
+        "name": "anime_multiverse:black_cat/bond_moon_2"
+      },
+      {
+        "name": "anime_multiverse:black_cat/bond_moon_3"
+      }
+    ]
+  },
+  "black_cat.bond_blade": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.bond_blade",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/bond_blade"
+      }
+    ]
+  },
   "follower.hearthguard_open_grate": {
     "subtitle": "subtitles.anime_multiverse.follower.hearthguard_open_grate",
     "sounds": [

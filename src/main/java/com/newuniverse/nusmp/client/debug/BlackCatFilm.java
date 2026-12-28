@@ -154,7 +154,8 @@ final class BlackCatFilm {
 
     /** The scene [shot-blackcat-sounds]: every skill once at full speed, the second time round with the older look. The game writes what it plays into clientshot/heard.ogg; the log says what was asked for and what came of it. */
     private static final boolean LISTEN = "blackcatsounds".equals(System.getenv("CLIENTSHOT_SCENE"));
-    private static final String[] HEAR = {"start", "run", "stop", "lash", "mark", "mark", "mark", "mark", "mark", "mark", "clear", "prowl", "ambush", "reflex", "roar", "awaken", "fight", "fight", "fight", "end"};
+    private static final String[] HEAR = {"start", "run", "stop", "lash", "mark", "mark", "mark", "mark", "mark", "mark", "clear", "prowl", "ambush", "reflex", "roar", "awaken", "fight", "fight", "fight", "end",
+            "sword", "take", "cast", "cross", "cast", "alone", "suit", "struck", "off", "sword", "take", "awaken", "fight", "fight", "end"};      // the second half: the sword bond
     private static int listen(Minecraft mc, Player p) {
         boolean old = clip >= HEAR.length;
         if (clip == 2 * HEAR.length) return -1;
@@ -182,9 +183,32 @@ final class BlackCatFilm {
             }
             case "reflex" -> { run(mc, p, "blackcat reflex @s"); return 50; }
             case "roar" -> { ClientShot.onServer(mc, p, sp -> SkillAPI.getSkillsFrom(sp).getSkill(BlackCatSkills.CELESTIAL_ROAR.getId()).ifPresent(i -> com.newuniverse.nusmp.blackcat.BlackCatArts.roar(sp, i))); return 110; }
+            case "sword" -> {
+                p.getInventory().selected = 0;
+                run(mc, p, "gamemode creative @s", RESET, POCKET, NEAR);
+                ClientShot.onServer(mc, p, sp -> { BlackCat.calmForShot(sp); BlackCat.readyForShot(sp); });
+                return 40;
+            }
+            case "take" -> { p.getInventory().selected = 1; return 60; }
+            case "cast" -> { ClientShot.onServer(mc, p, sp -> { BlackCat.readyForShot(sp); com.newuniverse.nusmp.blackcat.BlackCatBond.swordCast(sp); }); return 40; }
+            case "cross" -> { blow(mc, p); return 40; }
+            case "alone", "off" -> { return 100; }
+            case "suit" -> { run(mc, p, "kill @e[tag=shot]", "gamemode survival @s"); wound(mc, p); return 40; }
+            case "struck" -> { run(mc, p, "damage @s 2 minecraft:mob_attack"); return 1; }
             case "awaken" -> { run(mc, p, foe("husk", "~2 ~ ~3.4")); press(mc, p, 0); return 130; }
             default -> { run(mc, p, "kill @e[tag=shot]"); SolidSpells.setFlowing(true); return 60; }
         }
+    }
+
+    /** A blow at a third of her health: the Sword Armour closes. */
+    private static void wound(Minecraft mc, Player p) {
+        ClientShot.onServer(mc, p, sp -> {
+            sp.setInvulnerable(false);                                                       // the screenshot player is left immune; a real player is not
+            sp.setHealth(sp.getMaxHealth() * 0.3f);
+            float before = sp.getHealth();
+            boolean hurt = sp.hurt(sp.damageSources().generic(), 2);
+            ClientShot.say("blackcatfilm: armour " + (hurt ? "hurt" : "NOT hurt") + ", health " + before + " -> " + sp.getHealth() + " of " + sp.getMaxHealth() + ", " + sp.gameMode.getGameModeForPlayer() + ", invulnerable " + sp.getAbilities().invulnerable + " " + sp.isInvulnerable() + " " + sp.invulnerableTime);
+        });
     }
 
     /** One step; returns the ticks to wait before the next one (0 = the very next tick), -1 when every clip is on disk. */
@@ -243,13 +267,7 @@ final class BlackCatFilm {
         if (BOND && t == BEFORE) {
             if (c[0].contains("take")) p.getInventory().selected = 1;
             else if (c[0].contains("twin") || c[0].endsWith("older_look")) ClientShot.onServer(mc, p, com.newuniverse.nusmp.blackcat.BlackCatBond::swordCast);
-            else if (suit) { ClientShot.onServer(mc, p, sp -> {
-                sp.setInvulnerable(false);                                                       // the screenshot player is left immune; a real player is not
-                sp.setHealth(sp.getMaxHealth() * 0.3f);
-                float before = sp.getHealth();
-                boolean hurt = sp.hurt(sp.damageSources().generic(), 2);
-                ClientShot.say("blackcatfilm: armour " + (hurt ? "hurt" : "NOT hurt") + ", health " + before + " -> " + sp.getHealth() + " of " + sp.getMaxHealth() + ", " + sp.gameMode.getGameModeForPlayer() + ", invulnerable " + sp.getAbilities().invulnerable + " " + sp.isInvulnerable() + " " + sp.invulnerableTime);
-            }); }
+            else if (suit) wound(mc, p);
         }
         if (suit && t == 50) run(mc, p, "damage @s 2 minecraft:mob_attack");
         if (BOND && (c[0].contains("cross") || c[0].endsWith("older_look")) && t == 40 || c[0].contains("blade") && !c[0].contains("take") && (t == 12 || t == 26 || t == 54)) blow(mc, p);
