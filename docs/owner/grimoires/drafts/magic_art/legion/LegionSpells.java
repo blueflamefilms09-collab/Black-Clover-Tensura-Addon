@@ -13,7 +13,7 @@ final class LegionSpells extends MagicArt {
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure PAWN = new PaintFigure("legion_pawn", KIT), ROOK = new PaintFigure("legion_rook", KIT), MITRE = new PaintFigure("legion_bishop", KIT),
         QUEENF = new PaintFigure("legion_queen", KIT), RIDER = new PaintFigure("legion_rider", KIT), LANCE = new PaintFigure("legion_lance", KIT), FLAG = new PaintFigure("legion_banner", KIT),
-        SHIELD = new PaintFigure("legion_shield", KIT), BRICK = new PaintFigure("legion_brick", KIT), MERLON = new PaintFigure("legion_merlon", KIT), GIANT = new PaintFigure("legion_colossus", KIT);
+        SHIELD = new PaintFigure("legion_shield", KIT), BRICK = new PaintFigure("legion_brick", KIT), MERLON = new PaintFigure("legion_merlon", KIT), GIANT = new PaintFigure("legion_colossus", KIT), STEED = new PaintFigure("legion_steed", KIT);
     /** The small ranks: pawn, rook, knight, bishop, queen, king. */
     private static final PaintFigure[] SMALL = {new PaintFigure("legion_sp", KIT), new PaintFigure("legion_sr", KIT), new PaintFigure("legion_sn", KIT), new PaintFigure("legion_sb", KIT), new PaintFigure("legion_sq", KIT), new PaintFigure("legion_sk", KIT)};
     /** A square of the board as a solid block: ivory, crimson, ebony. */
@@ -184,10 +184,13 @@ final class LegionSpells extends MagicArt {
         LANCE.draw(m, gx, gy, 0, size, PI / 2, lean, -99, 99, 0.1f, tone(WHITE, out));
         // its war flag snaps open on the shaft
         float open = ease((t - 2) / 5) * out;
-        for (int i = 0; i <= 7; i++) { float f = i / 7f, w = sin(f * 5 - t * 0.9f) * 0.28f * f; m.point(gx - f * 0.8f * s * open, gy + 0.3f - 0.25f * f, w - f * 3 * s * open, 0.9f * s * open * (1 - 0.55f * f), alpha(f < 0.6f ? CRIMSON : DEEP, out)); }
-        m.blade(SOFT, false, 0, 0.5f, 0, 1, 0);
+        for (int j = 0; j <= 3; j++) for (int i = 0; i <= 7; i++) {
+            float f = i / 7f, v = j / 3f, w = sin(f * 5 - t * 0.9f) * 0.3f * f, high = 1.7f * s * open * (1 - 0.45f * f);
+            m.node(gx - f * 0.6f * s * open + w, gy + 1.0f - 0.25f * f - v * high, -f * 2.9f * s * open, 0.5f, 0.5f, alpha(j == 0 || j == 3 ? GOLD : j == 1 && i < 6 ? CRIMSON : (i & 1) == 0 ? CRIMSON : DEEP, out));
+        }
+        m.net(SOFT, false, 8);
         for (int i = 0; i < 6; i++) {                                                                                      // splinters driven up round it
-            float a = i * TAU / 6 + 0.5f, d = 1.9f * s * ease(t / 4), h = (1.5f + 1.1f * (i % 2)) * s * ease((t - i * 0.3f) / 4) * out;
+            float a = i * TAU / 6 + 0.5f, d = 1.9f * s * ease(t / 4), h = (2.3f + 1.5f * (i % 2)) * s * ease((t - i * 0.3f) / 4) * out;
             if (h > 0.05f) point3(m, cos(a) * d, -1, sin(a) * d, cos(a) * h * 0.45f, h, sin(a) * h * 0.45f, 0.2f * s * out, 0.12f * s, 0.2f, 0.6f, 4, a, (i & 1) == 0 ? IVORYDARK : DEEP, (i & 1) == 0 ? IVORY : CRIMSON, 1);
         }
         float flash = 1 - smooth((t - 3) / 9);                                                                             // the pillar of the blow
@@ -204,7 +207,7 @@ final class LegionSpells extends MagicArt {
     /** Pawn March: one rank of the five, spear levelled and shield up, stamping a square of the board at every step. */
     private void march(MagicMesh m, float t, float dur, float len) {
         float x = Math.min(len, 0.45f * t), ground = -0.6f, out = 1 - smooth((t - dur + 4) / 4), walk = t < len / 0.45f ? sin(t * 1.15f) * 0.55f : 0;
-        soldier(m, PAWN, x, ground + 0.08f * Math.abs(walk), 0, 0.058f, PI / 2, walk, 1.25f, 0.5f, 0.1f, smooth(t / 3 + 0.15f), out, WHITE);
+        soldier(m, PAWN, x, ground + 0.08f * Math.abs(walk), 0, 0.074f * (1 + x / 40), PI / 2, walk, 1.25f, 0.5f, 0.1f, smooth(t / 3 + 0.15f), out, WHITE);
         for (int k = 0; k < 7; k++) {                                                                                    // the squares it leaves
             float at = x - 0.7f - k * 0.95f; if (at < -0.3f) break;
             tile(m, at, ground + 0.03f, 0, 0.45f * (1 - k * 0.11f) * out, 0, (k + (int) (x / 0.95f) & 1) == 0 ? IVORY : CRIMSON);
@@ -216,11 +219,11 @@ final class LegionSpells extends MagicArt {
 
     /** Whom a pawn meets: a great shield slams into them and breaks into squares. */
     private void bash(MagicMesh m, float t, float dur, float p) {
-        float e = t / dur, pop = ease(t / 2.5f), gone = smooth((t - 7) / (dur - 7)), x = mix(-0.9f, 0.1f, pop), s = 1.6f * pop * (1 - gone);
-        if (s > 0.03f) { PaintFigure.rest(); SHIELD.draw(m, x, 0.55f, 0, s / 15, -PI / 2, -0.25f * (1 - pop) + 0.5f * gone, -99, 99, 0.1f, 0xFFFFFFFF); }
-        if (t > 4) for (int i = 0, n = m.some(10, 5); i < n; i++) { float a = i * TAU / n, d = 1.9f * ease((t - 4) / 7); chip(m, x + (i % 3 - 1) * 0.5f * d, 0.6f + sin(a) * d * 1.1f - gone * gone, cos(a) * d * 1.5f, 0.27f * (1 - gone), a, t * 0.5f + i, (i & 1) == 0 ? W : R); }
+        float e = t / dur, pop = ease(t / 2.5f), gone = smooth((t - 7) / (dur - 7)), x = mix(-0.9f, 0.1f, pop), s = 2.9f * pop * (1 - gone);
+        if (s > 0.03f) { PaintFigure.rest(); SHIELD.draw(m, x, 1.05f, 0, s / 15, -PI / 2, -0.25f * (1 - pop) + 0.5f * gone, -99, 99, 0.1f, 0xFFFFFFFF); }
+        if (t > 4) for (int i = 0, n = m.some(10, 5); i < n; i++) { float a = i * TAU / n, d = 2.4f * ease((t - 4) / 7); chip(m, x + (i % 3 - 1) * 0.5f * d, 1.0f + sin(a) * d * 1.1f - gone * gone, cos(a) * d * 1.5f, 0.38f * (1 - gone), a, t * 0.5f + i, (i & 1) == 0 ? W : R); }
         shock(m, 0, -0.95f, 0, 2.8f, t / 9, 0.45f, CRIMSON, GOLD);
-        rays(m, 0, 0.2f, 0, 2.6f, t / 8, 10, 0.7f, 11);
+        rays(m, 0, 0.8f, 0, 3.4f, t / 8, 10, 0.7f, 11);
         m.light(x - 0.2f, 0.4f, 0, 1.3f, ROSE, 1 - smooth(t / 5));
     }
 
@@ -271,9 +274,12 @@ final class LegionSpells extends MagicArt {
         for (int i = 0; i < 6; i++) {                                                                                    // three squares long, two across
             float oz = i < 4 ? (i - 1.5f) * 1.15f : 1.5f * 1.15f, ox = i < 4 ? 0 : (i - 3) * 1.15f, late = i * 0.6f, h = -0.9f + 2.9f * ease((t - late) / 9) * (0.75f + 0.25f * rnd(i, 4)) - 1.6f * smooth((t - 14) / 9);
             h = h * 1.35f + 1.3f * up * (1 - smooth((t - 14) / 9));
-            chip(m, ox * p, h, oz * p, 0.54f * p * out, 0.6f * smooth((t - late) / 12) * (i % 2 * 2 - 1), 0.8f * smooth((t - late - 2) / 14) * (rnd(i, 9) - 0.5f), (i & 1) == 0 ? W : R);
-            m.streak(SPARK, false, ox * p, -0.9f, oz * p, 0, Math.max(0.01f, h + 0.9f), 0, 0.3f * p, alpha(CRIMSON, 0.8f * out * (1 - e)), alpha(ROSE, 0));
+            chip(m, ox * p * 1.6f, h * 0.8f - 0.2f, oz * p * 1.6f, 0.54f * p * out, 0.6f * smooth((t - late) / 12) * (i % 2 * 2 - 1), 0.8f * smooth((t - late - 2) / 14) * (rnd(i, 9) - 0.5f), (i & 1) == 0 ? W : R);
+            m.streak(SPARK, false, ox * p * 1.6f, -0.9f, oz * p * 1.6f, 0, Math.max(0.01f, h * 0.8f + 0.7f), 0, 0.3f * p, alpha(CRIMSON, 0.8f * out * (1 - e)), alpha(ROSE, 0));
         }
+        float drop = clamp(t / 4), keep = out * clear(m, 0, 0);                                                        // the great knight of the board falls on him
+        if (keep > 0.02f) { PaintFigure.rest(); STEED.draw(m, 0, -1 + 6 * (1 - drop * drop) + 0.25f * sin(PI * clamp((t - 4) / 4)), 0, 0.078f * p, 0.35f, 0.12f * (1 - drop), -99, 99, 0.1f, tone(WHITE, keep)); }
+        for (int i = 0; i < 6; i++) { float a = i * TAU / 6, lit = span(t, 3, 4, 7, 14); m.streak(SPARK, false, cos(a) * 1.5f * p, -0.9f, sin(a) * 1.5f * p, 0, 5.5f * p * ease((t - 3) / 5) + 0.01f, 0, 0.22f * p, alpha(CRIMSON, lit), alpha(ROSE, 0)); }
         shock(m, 0, -0.95f, 0, 3 * p, t / 12, 0.5f, CRIMSON, IVORY);
         rays(m, 0, -0.7f, 0, 2.9f * p, t / 11, 11, 1.4f, 17);
         m.light(0, 0, 0, 1.8f * p, ROSE, 1 - smooth(t / 6));
@@ -461,9 +467,9 @@ final class LegionSpells extends MagicArt {
     /** The lunge of the wheel: a soldier of light drives his point into a foe. */
     private void lunge(MagicMesh m, float t, float dur, float len) {
         float go = ease(t / (0.45f * dur)), out = 1 - smooth((t - dur + 5) / 5), x = Math.max(0.2f, len * go - 1.2f);
-        soldier(m, SMALL[0], x, -1.05f, 0, 0.048f, PI / 2, 0.6f, 1.5f, 0.6f, 0.35f, 1, out * smooth(t), WHITE);
-        for (int k = 0; k < 3; k++) streamer(m, 0, 0.8f * k - 0.6f, 1.4f * (k - 1), x, 0.4f * k - 0.3f, 0.2f * (k - 1), 0.2f, 0.42f, t, k * 2, out);
-        m.streak(SPARK, true, x - 1.5f, 0.1f, 0, 3.4f, 0, 0, 0.28f, alpha(ROSE, 0), alpha(IVORY, out));
+        soldier(m, SMALL[0], x, -1.05f, 0, 0.082f, PI / 2, 0.6f, 1.5f, 0.6f, 0.35f, 1, out * smooth(t), WHITE);
+        for (int k = 0; k < 3; k++) streamer(m, 0, 1.3f * k - 0.7f, 2.3f * (k - 1), x, 0.9f * k - 0.2f, 0.5f * (k - 1), 0.3f, 0.75f, t, k * 2, out);
+        m.streak(SPARK, true, x - 1.5f, 0.5f, 0, 4.4f, 0, 0, 0.55f, alpha(ROSE, 0), alpha(IVORY, out));
         float hit = (t - 0.4f * dur) / (0.55f * dur);
         if (hit > 0 && hit < 1) { m.wave(len, 0, 0, 1, 0, 0, 2.6f, hit, CRIMSON); point3(m, len, -1, 0, 0, 4.2f * ease(hit * 2), 0, 0.3f * (1 - hit), 0.2f * (1 - hit), 0.3f, 1, 5, 0, DEEP, ROSE, 1); for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.5f, d = 2.3f * ease(hit); m.streak(SPARK, false, len, sin(a) * d * 0.4f, cos(a) * d * 0.4f, 0, sin(a) * d, cos(a) * d, 0.2f * (1 - hit), DEEP, alpha(CRIMSON, 1 - hit)); } }
     }

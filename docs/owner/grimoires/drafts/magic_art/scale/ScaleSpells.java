@@ -104,19 +104,21 @@ final class ScaleSpells extends MagicArt {
     // ------------------------------------------------------------------ casts
     /** Scale Bolt: the judge's gavel is flung, turning head over handle; where it passes, the knock of it stands ringing out to both sides. */
     private static void gavelThrow(MagicMesh m, float t, float dur, float L) {
-        float go = clamp(t / dur), x = 1.6f + (L - 1.6f) * go, left = 1 - smooth((go - 0.9f) / 0.1f), in = smooth(t / 3 + 0.3f), far = 1 + 0.8f * smooth(x / 18);
+        float go = clamp(t / dur), x = 3.0f + (L - 3.0f) * go, left = 1 - smooth((go - 0.9f) / 0.1f), in = smooth(t / 3 + 0.3f), far = 1 + 0.8f * smooth(x / 18);
+        float off = 1 - smooth(go * 1.2f), gy = 0.15f + 0.7f * off + 1.3f * sin(PI * go), gz = 1.5f * off;
         PaintFigure.rest(); PaintFigure.bend(0, t * 0.85f, 0, 0);
-        figure(m, GAVEL, x, 0.15f, 0, 0.06f * far * in * left, PI / 2, 0);
-        for (int s = -1; s <= 1; s += 2) trail(m, x - 0.4f, 0.15f, s * 0.9f * far, Math.min(x - 1, 6f), 0.3f, left);
-        trail(m, x - 1.0f, 0.15f, 0, Math.min(x - 1, 4f), 0.5f, 0.7f * left);
+        figure(m, GAVEL, x, gy, gz, 0.1f * far * in * left, PI / 2, 0);
+        for (int s = -1; s <= 1; s += 2) trail(m, x - 0.6f, gy, gz + s * 1.5f * far, Math.min(x - 1, 7f), 0.6f, left);
+        trail(m, x - 1.6f, gy, gz, Math.min(x - 1.4f, 5f), 0.9f, 0.7f * left);
+        if (t < 10) { ripple(m, 2.6f, 0.2f, 0, 1, 0, 0, 2.6f, t / 10, GOLD); sparks(m, 2.6f, 0.2f, 0, 2.6f, t / 10, 14, 9, SHINE, GOLD); }
         for (int k = 0; k < 6; k++) {                                        // "order": the knocks, arcs on the left and the right
             float at = 1.6f + k * 4.6f, born = (at - 1.6f) / (L - 1.6f) * dur, a = clamp((t - born) / 20), fade = 1 - smooth((t - dur + 6) / 6);
             if (a <= 0 || a >= 1 || at > L) continue;
             float r = 0.8f + (2.0f + k * 0.75f) * ease(a);
             for (int s = -1; s <= 1; s += 2) {
-                for (int i = 0; i <= 8; i++) { float g = -0.95f + 1.9f * i / 8; m.point(at, sin(g) * r * 0.75f + 0.1f, s * cos(g) * r, (0.24f + 0.05f * k) * sin(PI * (i + 0.5f) / 9) * (1 - a * 0.5f), alpha(k % 2 == 1 ? PALE : GOLD, (1 - a * a) * fade)); }
+                for (int i = 0; i <= 8; i++) { float g = -0.95f + 1.9f * i / 8; m.point(at, sin(g) * r * 0.75f + 0.1f, s * cos(g) * r, (0.42f + 0.07f * k) * sin(PI * (i + 0.5f) / 9) * (1 - a * 0.5f), alpha(k % 2 == 1 ? PALE : GOLD, (1 - a * a) * fade)); }
                 m.ribbon(SOFT, false, 0, 0.5f);
-                for (int i = 0; i <= 8; i++) { float g = -0.95f + 1.9f * i / 8; m.point(at, sin(g) * r * 0.58f + 0.1f, s * cos(g) * r * 0.77f, 0.1f * sin(PI * (i + 0.5f) / 9), alpha(SHINE, (1 - a) * fade)); }
+                for (int i = 0; i <= 8; i++) { float g = -0.95f + 1.9f * i / 8; m.point(at, sin(g) * r * 0.58f + 0.1f, s * cos(g) * r * 0.77f, 0.18f * sin(PI * (i + 0.5f) / 9), alpha(SHINE, (1 - a) * fade)); }
                 m.ribbon(SOFT, false, 0, 0.5f);
             }
         }
@@ -151,33 +153,34 @@ final class ScaleSpells extends MagicArt {
             float flick = 0.5f * sin(clamp(t / 5) * PI);
             rod(m, 2.0f, -0.4f, 0, 2.0f + flick, -0.2f, -2.1f * ease(t / 3 + 0.3f), 0.11f, b);
             rod(m, 2.0f, -0.4f, 0, 2.0f + flick, -0.2f, 2.1f * ease(t / 3 + 0.3f), 0.11f, b);
-            for (int k = -2; k <= 2; k++) dish(m, 2.0f + flick * Math.abs(k) / 2f, -0.5f + 0.03f * Math.abs(k), k * 1.0f * ease(t / 3 + 0.3f), 0.34f, 8, b);
+            for (int k = -2; k <= 2; k++) dish(m, 2.0f + flick * Math.abs(k) / 2f, -0.6f + 0.03f * Math.abs(k), k * 1.2f * ease(t / 3 + 0.3f), 0.48f, 8, b);
         }
         for (int n = -2; n <= 2; n++) {
             float k = n * 0.14f, l = (float) Math.sqrt(1 + k * k), x = d / l, z = d * k / l + n * 0.55f * (1 - smooth(d / 7)), y = 0.1f + 0.25f * sin(t * 0.3f + n);
             float big = 1 + 0.035f * d;
-            weight(m, x, y - 0.4f * big, z, 1.05f * big * left * smooth(t / 2 + 0.4f), t * 0.5f + n, 0.35f * sin(t * 0.7f + n));
+            weight(m, x, y - 0.6f * big, z, 1.6f * big * left * smooth(t / 2 + 0.4f), t * 0.5f + n, 0.35f * sin(t * 0.7f + n));
             float tail = Math.min(d - 1, 3.6f);
-            m.streak(SOFT, false, x, y, z, -tail / l, 0, -tail * k / l, 0.22f * big, alpha(GOLD, 0.8f * left), alpha(GOLD, 0));
-            m.streak(STREAK, true, x, y, z, -tail * 0.7f / l, 0, -tail * 0.7f * k / l, 0.14f * big, alpha(SHINE, left), alpha(GOLD, 0));
+            m.streak(SOFT, false, x, y, z, -tail / l, 0, -tail * k / l, 0.4f * big, alpha(GOLD, 0.8f * left), alpha(GOLD, 0));
+            m.streak(STREAK, true, x, y, z, -tail * 0.7f / l, 0, -tail * 0.7f * k / l, 0.24f * big, alpha(SHINE, left), alpha(GOLD, 0));
         }
     }
 
     /** Scale Regulate: a balance at his shoulder tips hard and sends its heaviest weight down the line. */
     private static void regulate(MagicMesh m, float t, float dur, float L) {
-        float go = clamp(t / dur), x = 1.7f + (L - 1.7f) * go, left = 1 - smooth((go - 0.9f) / 0.1f);
+        float go = clamp(t / dur), x = 3.0f + (L - 3.0f) * go, left = 1 - smooth((go - 0.9f) / 0.1f);
         float b = 1 - smooth((t - 10) / 6);
-        if (b > 0.05f) balance(m, 2.5f, 1.3f, 0, 0, 1, 1.75f * ease(t / 3 + 0.3f) * b, 0.95f * b, -0.5f * ease(t / 5) + 0.08f * sin(t), false, b);
-        float y = 0.1f + 0.5f * sin(PI * Math.min(1, t / 9f));
+        if (b > 0.05f) balance(m, 2.6f, 1.5f, -2.4f, 0, 1, 2.0f * ease(t / 3 + 0.3f) * b, 1.3f * b, -0.5f * ease(t / 5) + 0.08f * sin(t), false, b);
+        float y = 0.1f + 2.3f * sin(PI * go);
         float ruled = Math.min(x, 16), fade = 1 - smooth((t - dur + 8) / 8);        // two graduated rules run out beside the shot and measure its way
         for (int s = -1; s <= 1; s += 2) {
             if (ruled < 2) continue;
-            box(m, (1.2f + ruled) / 2, -0.45f, s * 1.5f, (ruled - 1.2f) / 2, 0, 0, 0, 0.05f * fade, 0, 0, 0, 0.07f * fade, GOLDD, SHINE, fade);
-            for (int i = 0; i < 12; i++) { float n = 1.6f + i * 1.25f; if (n > ruled) break; float h = (i % 4 == 0 ? 0.42f : 0.2f) * fade; box(m, n, -0.45f + h, s * 1.5f, 0.05f, 0, 0, 0, h, 0, 0, 0, 0.05f, GOLDD, PALE, fade); }
+            box(m, (1.2f + ruled) / 2, -0.45f, s * 1.9f, (ruled - 1.2f) / 2, 0, 0, 0, 0.11f * fade, 0, 0, 0, 0.14f * fade, GOLDD, SHINE, fade);
+            for (int i = 0; i < 12; i++) { float n = 1.6f + i * 1.25f; if (n > ruled) break; float h = (i % 4 == 0 ? 0.6f : 0.3f) * fade; box(m, n, -0.45f + h, s * 1.9f, 0.11f, 0, 0, 0, h, 0, 0, 0, 0.11f, GOLDD, PALE, fade); }
         }
         float far = 1 + 0.7f * smooth(x / 18);
-        weight(m, x, y - 0.6f * far, 0, 1.45f * far * left * smooth(t / 3 + 0.35f), PI / 2, t * 0.45f);
-        trail(m, x - 0.4f, y, 0, Math.min(x - 1.2f, 8), 0.5f * far, left);
+        float off = 1 - smooth(go * 1.2f), wz = -2.0f * off;
+        weight(m, x, y - 1.1f * far + 0.6f * off, wz, 2.5f * far * left * smooth(t / 3 + 0.35f), PI / 2, t * 0.45f);
+        trail(m, x - 0.8f, y + 0.6f * off, wz, Math.min(x - 1.2f, 8), 0.95f * far, left);
         for (int k = 0; k < 4; k++) {                                        // square marks of measure left standing in the air
             float at = 3f + k * 4.5f; if (x < at || at > L) continue;
             float a = clamp(1 - (t - (at - 1.7f) / (L - 1.7f) * dur) / 12f) * (1 - smooth((t - dur + 6) / 6)), r = 1.2f + 0.8f * (1 - a) + 0.15f * k, turn = (1 - a) * 1.6f;
@@ -246,9 +249,9 @@ final class ScaleSpells extends MagicArt {
     // ------------------------------------------------------------------ hits
     /** Scale Bolt's hit: the gavel comes down on its block; order! rings of wood and gold and splinters. */
     private static void gavelStrike(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), left = 1 - smooth((e - 0.7f) / 0.3f), s = 0.042f * p * left, k = clamp(e / 0.28f), hit = clamp((e - 0.28f) / 0.6f);
-        PaintFigure.rest(); figure(m, BLOCK, 0, -1.0f, 0, 0.036f * p * left * smooth(t / 2 + 0.5f), PI / 4, 0);
-        float a = PI / 2 * (0.05f + 0.82f * k * k) - (e > 0.28f ? 0.16f * sin(clamp((e - 0.28f) * 4) * PI) : 0), L = 37 * s, top = -1.0f + 11 * 0.036f * p, yaw = -2.0f;
+        float e = clamp(t / dur), left = 1 - smooth((e - 0.7f) / 0.3f), s = 0.052f * p * left, k = clamp(e / 0.28f), hit = clamp((e - 0.28f) / 0.6f);
+        PaintFigure.rest(); figure(m, BLOCK, 0, -1.0f, 0, 0.052f * p * left * smooth(t / 2 + 0.5f), PI / 4, 0);
+        float a = PI / 2 * (0.05f + 0.82f * k * k) - (e > 0.28f ? 0.16f * sin(clamp((e - 0.28f) * 4) * PI) : 0), L = 37 * s, top = -1.0f + 11 * 0.052f * p, yaw = -2.0f;
         float X = L * (sin(a) - 1), Y = top + 17.7f * s + L * cos(a);
         PaintFigure.bend(0, 0, 0, a);
         figure(m, GAVEL, X * cos(yaw), Y, -X * sin(yaw), s, yaw, 0);
@@ -264,7 +267,7 @@ final class ScaleSpells extends MagicArt {
     /** Weight Volley's hit: a small weight is stamped down and a square seal prints round the foe. */
     private static void stampHit(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), left = 1 - smooth((e - 0.65f) / 0.35f), k = clamp(e / 0.25f), hit = clamp((e - 0.25f) / 0.6f);
-        weight(m, 0, 0.7f + 1.2f * (1 - k * k), 0, 1.15f * p * left, 0.6f, 0);
+        weight(m, 0, 0.5f + 1.4f * (1 - k * k), 0, 1.65f * p * left, 0.6f, 0);
         if (e < 0.25f) return;
         square(m, 0, -0.9f, 0, p * (0.6f + 0.85f * ease(hit * 2)), 0.08f * p, PI / 4, left);
         square(m, 0, -0.9f, 0, p * (0.6f + 0.55f * ease(hit * 2)), 0.05f * p, 0, left);
@@ -278,12 +281,12 @@ final class ScaleSpells extends MagicArt {
         float e = clamp(t / dur), left = 1 - smooth((e - 0.7f) / 0.3f), k = clamp((e - 0.1f) / 0.24f), hit = clamp((e - 0.34f) / 0.55f);
         float up = ease(t / 3 + 0.3f), b = (1 - smooth((e - 0.55f) / 0.3f)) * up;
         float tip = 0.55f * ease(e / 0.18f);
-        balance(m, 0, 3.5f, 0, 0.55f, -0.83f, 2.3f * b, 1.0f * b, -tip, false, b);
+        balance(m, 0, 4.2f, 0, 0.55f, -0.83f, 2.9f * b, 1.2f * b, -tip, false, b);
         float wy = e < 0.1f ? PANS[4] : mix(1.9f, -1.0f, k * k);
-        weight(m, 0, wy, 0, 1.95f * (p / 1.8f) * up * left, 0.55f, 0);
+        weight(m, 0, wy, 0, 2.8f * (p / 1.8f) * up * left, 0.55f, 0);
         if (e < 0.34f) { if (k > 0) m.streak(STREAK, true, 0, wy + 1.2f, 0, 0, 1.8f * k, 0, 0.5f, alpha(PALE, 0.8f), alpha(GOLD, 0)); return; }
         cracks(m, 0, -0.96f, 0, 1.9f * (p / 1.8f), hit * 3, 9, left);
-        square(m, 0, -0.9f, 0, 0.9f + 1.6f * ease(hit), 0.15f, 0.55f, 1 - hit);
+        square(m, 0, -0.9f, 0, 1.3f + 1.8f * ease(hit), 0.3f, 0.55f, 1 - hit);
         if (hit < 1) for (int i = 0; i < 4; i++) { float a = 0.55f + PI / 4 + i * PI / 2, q = 1.27f + 2.2f * ease(hit); m.streak(STREAK, true, cos(a) * q, -0.9f, sin(a) * q, 0, 3.2f * ease(hit * 3), 0, 0.22f, alpha(SHINE, 1 - hit), alpha(GOLD, 0)); }
         chips(m, 0, -0.7f, 0, 2.2f * (p / 1.8f), hit, 20, 6);
         for (int i = 0, n = m.some(8, 5); i < n; i++) { float a = i * TAU / n, q = 0.7f + 1.1f * ease(hit); FlowSoft.puff(m, cos(a) * q, -0.7f + 0.2f * hit, sin(a) * q, 0.45f * (1 - hit * 0.3f), 0xFF5A5060, 0xFFB8AEB0, 0.8f * (1 - hit), i, t); }

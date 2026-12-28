@@ -278,12 +278,12 @@ final class VineSpells extends MagicArt {
     private void podCast(MagicMesh m, float t, float dur, float len) {
         float k = clamp(t / dur), x = 1.6f + (len - 1.6f) * k, high = Math.min(4f, 1.5f + len * 0.16f);
         float y = -0.3f + high * 4 * k * (1 - k) - 1.2f * k * k, out = 1 - smooth((t - dur + 2) / 2);
-        fly(m, BUD, x, y, 0, len, high * 4 * (1 - 2 * k), 0, 0.18f * pop(t / 3) * out, t * 0.8f);
+        fly(m, BUD, x, y, 0, len, high * 4 * (1 - 2 * k), 0, 0.34f * pop(t / 3) * out, t * 0.8f);
         int n = 24;
         for (int i = 0; i < n; i++) {
             float f = i / (n - 1f), q = Math.max(0, k - 0.6f * (1 - f)), a = f * 17 - t * 0.9f, r = 0.55f * sin(PI * f) + 0.05f;
             AX[i] = 1.6f + (len - 1.6f) * q - 0.4f * (1 - f); AY[i] = -0.3f + high * 4 * q * (1 - q) - 1.2f * q * q + sin(a) * r; AZ[i] = cos(a) * r + 0.7f * (1 - f);
-            AW[i] = (0.04f + 0.1f * f) * out;
+            AW[i] = (0.1f + 0.18f * f) * out;
         }
         vine(m, n, 4, WHITE);
         leaves(m, n, 3, 4, 0.7f * out, t, 21);
@@ -291,7 +291,7 @@ final class VineSpells extends MagicArt {
             float a = TAU * i / 7 + t * 0.2f, r = 0.5f + 0.12f * t;
             if (t < 9) leaf(m, 2.0f, -0.2f + sin(a) * r, cos(a) * r, 0.4f, sin(a), cos(a), 0.85f * (1 - smooth((t - 3) / 6)), 0, WHITE, YOUNG);
         }
-        glow(m, x, y, 0, 0.9f, LIME, 0.45f * out);
+        glow(m, x, y, 0, 1.8f, LIME, 0.45f * out);
     }
 
     /** Vine Swing: a heavy vine is thrown to the point, its tip coils and takes hold, then it reels you along it. */
@@ -389,23 +389,33 @@ final class VineSpells extends MagicArt {
         scatter(m, len * 0.8f, -0.6f, 0, len * 0.6f, 2.0f, 0.5f, (t - 3) / (dur - 4), 14, 67);
     }
 
-    /** Sapping Vine: a fat vine shoots out with a flower mouth; beads of stolen life run back down it to your hand. */
+    /** Sapping Vine: a trunk of vine as thick as a leg shoots out behind a great coral mouth, two feeder vines wound wide round it; beads of stolen life run back down to your hand. */
     private void sapCast(MagicMesh m, float t, float dur, float len) {
-        float head = 2.4f + len * t / dur, out = 1 - smooth((t - dur + 3) / 3), from = 1.6f;
+        float head = 2.4f + len * t / dur, out = 1 - smooth((t - dur + 3) / 3), from = 1.6f, to = Math.max(from + 0.4f, head - 0.6f);
         int n = 38;
         for (int i = 0; i < n; i++) {
-            float f = i / (n - 1f), x = mix(from, Math.max(from + 0.4f, head - 0.6f), f), bead = (float) Math.pow(Math.max(0, sin(x * 1.5f + t * 1.1f)), 6);
-            AX[i] = x; AY[i] = -0.2f + 0.9f * sin(x * 0.75f - t * 0.45f) * (1 - f * f); AZ[i] = 0.9f * cos(x * 0.75f - t * 0.45f) * (1 - f * f) + 0.8f * clamp(1 - (x - 1.6f) / 5f); AW[i] = (0.17f + 0.17f * bead) * out;
+            float f = i / (n - 1f), x = mix(from, to, f), bead = (float) Math.pow(Math.max(0, sin(x * 1.5f + t * 1.1f)), 6);
+            AX[i] = x; AY[i] = -0.2f + 0.9f * sin(x * 0.75f - t * 0.45f) * (1 - f * f); AZ[i] = 0.9f * cos(x * 0.75f - t * 0.45f) * (1 - f * f) + 0.8f * clamp(1 - (x - 1.6f) / 5f); AW[i] = (0.42f + 0.3f * bead) * out;
         }
         vine(m, n, 5, 0xFFC0F890);
-        for (int i = 1; i < n - 1; i++) if (AW[i] > 0.29f * out && AW[i] >= AW[i - 1] && AW[i] >= AW[i + 1]) { glow(m, AX[i], AY[i], AZ[i], 0.6f, PINK, 0.8f * out); m.sprite(SPARK, true, AX[i], AY[i] + 0.1f, AZ[i], 0.3f * out, t * 0.3f, PALE); }
-        leaves(m, n, 2, 4, 0.8f * out, t, 71);
+        for (int i = 1; i < n - 1; i++) if (AW[i] > 0.68f * out && AW[i] >= AW[i - 1] && AW[i] >= AW[i + 1]) { glow(m, AX[i], AY[i], AZ[i], 1.1f, PINK, 0.85f * out); m.sprite(SPARK, true, AX[i], AY[i] + 0.2f, AZ[i], 0.55f * out, t * 0.3f, PALE); }
+        leaves(m, n, 2, 4, 1.35f * out, t, 71);
+        int q = 28;
+        for (int k = 0; k < 2; k++) {                                                     // the feeders: they corkscrew wide, so the vine shows all round the caster
+            for (int i = 0; i < q; i++) {
+                float f = i / (q - 1f), x = mix(Math.max(from, head - 16), to, f), a = x * 0.7f - t * 0.5f + k * PI, r = (2.1f - 1.5f * f * f) * out * smooth((x - 1.4f) / 2);
+                AX[i] = x; AY[i] = -0.2f + sin(a) * r * 0.75f; AZ[i] = cos(a) * r; AW[i] = (0.1f + 0.1f * f) * out;
+            }
+            vine(m, q, 4, k == 0 ? WHITE : 0xFFD8FF9A);
+            leaves(m, q, 3 + k, 4, 0.8f * out, t, 73 + k);
+            flower(m, AX[q / 2], AY[q / 2], AZ[q / 2], -1, 0.2f, 0, 0.55f * out, 1, t * 0.2f + k, PINK);
+        }
         float g = pop(t / 4) * out, hx = head;
-        flower(m, hx, 0, 0, 1, 0, 0, 1.35f * g, 0.45f, t * 0.15f, CORAL);      // the mouth: a coral bloom round a bud
-        flower(m, hx - 0.15f, 0, 0, 1, 0, 0, 1.6f * g, 0.75f, t * 0.15f + 0.6f, 0xFF78C83C);
-        fly(m, BUD, hx + 0.1f, 0, 0, 1, 0, 0, 0.17f * g, -t * 0.5f);
-        glow(m, hx + 0.8f, 0, 0, 0.7f, SAP, 0.6f * g);
-        for (int i = 0; i < 5 && t < 12; i++) { float a = TAU * i / 5 + t * 0.12f, r = 0.5f + 1.1f * ease(t / 8); flower(m, 2.0f, sin(a) * r * 0.8f, cos(a) * r, -1, 0.2f, 0, 0.42f * (1 - smooth((t - 6) / 6)), ease(t / 5), t * 0.2f, WHITE); }
+        flower(m, hx, 0, 0, 1, 0, 0, 3.0f * g, 0.45f, t * 0.15f, CORAL);        // the mouth: a coral bloom round a bud
+        flower(m, hx - 0.25f, 0, 0, 1, 0, 0, 3.5f * g, 0.75f, t * 0.15f + 0.6f, 0xFF78C83C);
+        fly(m, BUD, hx + 0.2f, 0, 0, 1, 0, 0, 0.44f * g, -t * 0.5f);
+        glow(m, hx + 1.2f, 0, 0, 1.4f, SAP, 0.65f * g);
+        for (int i = 0; i < 5 && t < 12; i++) { float a = TAU * i / 5 + t * 0.12f, r = 0.7f + 1.6f * ease(t / 8); flower(m, 2.0f, sin(a) * r * 0.8f, cos(a) * r, -1, 0.2f, 0, 0.75f * (1 - smooth((t - 6) / 6)), ease(t / 5), t * 0.2f, i % 2 == 0 ? CORAL : WHITE); }
     }
 
     // ------------------------------------------------------------------ zones (and everything that stands on the ground)
@@ -469,34 +479,60 @@ final class VineSpells extends MagicArt {
         flower(m, cos(PI + wrap * TAU * 2.4f) * tight, 1.9f, sin(PI + wrap * TAU * 2.4f) * tight, -0.6f, 0.7f, 0, 0.45f * pop((t - 4) / 6) * out, 1, t * 0.15f, WHITE);
     }
 
-    /** Thicket: a tangle of crossing arches springs up head high, with standing tendrils round the rim. */
+    /** Pale thorns standing off the path, turning round it. */
+    private static void thorns(MagicMesh m, int n, int every, float size, int salt) {
+        for (int i = 2; i < n - 1; i += every) {
+            float a = i * 2.1f + salt;
+            leaf(m, AX[i], AY[i], AZ[i], cos(a), 0.3f + sin(a * 1.7f), sin(a), size, a, THORN_L, SOLID);
+        }
+    }
+
+    /** Thicket: a fence of thorny hoops stands round the rim, and in the middle a twisted trunk throws six boughs that arch over and root again, a great flower on top. */
     private void thicket(MagicMesh m, float t, float dur, float r) {
-        float out = 1 - smooth((t - dur + 16) / 14);
-        for (int k = 0, many = m.some(14, 8); k < many; k++) {
-            float g = k * 2.39996f, d = r * (0.25f + 0.72f * rnd(k, 3)), g2 = g + 1.4f + 2.2f * rnd(k, 4), d2 = r * (0.1f + 0.75f * rnd(k, 5));
-            float x0 = cos(g) * d, z0 = sin(g) * d, x1 = cos(g2) * d2, z1 = sin(g2) * d2, high = (1.3f + 2.1f * rnd(k, 6)) * out;
-            float grow = ease((t - 6 - k * 0.6f) / 10);
-            if (grow <= 0.02f || high < 0.05f) continue;
-            int n = 15;
-            float sway = 0.12f * sin(t * 0.11f + k);
+        float out = 1 - smooth((t - dur + 16) / 14), crown = Math.min(4.4f, 1.8f + 0.45f * r);
+        for (int k = 0; k < 9; k++) {                                                     // the hoops: separate, so you see between them
+            float grow = ease((t - 3 - k * 0.8f) / 9), g = TAU * k / 9, g2 = g + TAU / 9 * 0.92f;
+            if (grow <= 0.02f || out < 0.02f) continue;
+            float x0 = cos(g) * r * 0.97f, z0 = sin(g) * r * 0.97f, x1 = cos(g2) * r * 0.97f, z1 = sin(g2) * r * 0.97f, high = (k % 2 == 0 ? 1.7f : 1.15f) * out;
+            int n = 11;
             for (int i = 0; i < n; i++) {
-                float f = i / (n - 1f) * grow, a = sin(PI * f), twist = sin(f * 9 + k) * 0.3f;
-                AX[i] = mix(x0, x1, f) + twist * a + sway * a; AY[i] = a * high + 0.05f + sin(f * 13 + k) * 0.14f * a; AZ[i] = mix(z0, z1, f) - twist * a; AW[i] = (0.29f - 0.13f * f) * (0.5f + 0.5f * out);
+                float f = i / (n - 1f) * grow;
+                AX[i] = mix(x0, x1, f); AY[i] = sin(PI * f) * high + 0.02f; AZ[i] = mix(z0, z1, f); AW[i] = (0.2f - 0.07f * sin(PI * f)) * (0.5f + 0.5f * out);
             }
-            vine(m, n, 4, k % 3 == 0 ? 0xFFD8FF9A : WHITE);
-            leaves(m, n, 2, 3, 1.05f * out, t, k);
-            if (k % 2 == 0) flower(m, AX[n / 2], AY[n / 2] + 0.3f, AZ[n / 2], cos(g), 0.9f, sin(g), 0.6f * pop((t - 20 - k) / 7) * out, 1, k, k % 4 == 0 ? WHITE : PINK);
-            patch(m, x0, 0.02f + k * 0.002f, z0, 0.55f * grow * out, g, MOSS, WHITE);
+            vine(m, n, 4, k % 2 == 0 ? WHITE : 0xFFD8FF9A);
+            thorns(m, n, 2, 0.55f * out, k);
+            leaves(m, n, 4, 5, 0.75f * out, t, k);
+            patch(m, x0, 0.02f + k * 0.002f, z0, 0.5f * grow * out, g, MOSS, WHITE);
         }
-        for (int k = 0; k < 7; k++) {                                           // tendrils that stand up and grope
-            float g = TAU * k / 7 + 0.3f, grow = pop((t - 8 - k) / 12) * out;
-            if (grow <= 0.02f) continue;
-            int n = 9;
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f), sw = sin(t * 0.14f + k + f * 3) * 0.25f * f; AX[i] = cos(g) * (r * 0.9f) + sw; AY[i] = f * 3.0f * grow; AZ[i] = sin(g) * (r * 0.9f) + sw * 0.6f; AW[i] = (0.25f - 0.14f * f) * grow; }
-            int all = curl(n, -cos(g), 0, -sin(g), 0.6f * grow, 1.3f, 11);
-            vine(m, all, 4, WHITE);
-            leaves(m, n, 2, 2, 0.6f * grow, t, 90 + k);
+        for (int k = 0; k < 3; k++) {                                                     // the trunk: three strands twisted together
+            float grow = ease((t - 4) / 10) * out;
+            if (grow <= 0.02f) break;
+            int n = 14;
+            for (int i = 0; i < n; i++) {
+                float f = i / (n - 1f), a = TAU * k / 3 + f * 5 + t * 0.02f, q = 0.55f - 0.3f * f + 0.5f * (float) Math.pow(1 - f, 4);
+                AX[i] = cos(a) * q; AY[i] = f * crown * grow; AZ[i] = sin(a) * q; AW[i] = (0.38f - 0.14f * f) * (0.5f + 0.5f * out);
+            }
+            vine(m, n, 5, k == 0 ? 0xFFD8FF9A : WHITE);
+            thorns(m, n, 3, 0.65f * out, k + 11);
         }
+        for (int k = 0; k < 6; k++) {                                                     // the boughs
+            float grow = ease((t - 9 - k * 0.7f) / 11), g = TAU * k / 6 + 0.25f;
+            if (grow <= 0.02f || out < 0.02f) continue;
+            int n = 16;
+            float reach = r * (k % 2 == 0 ? 0.72f : 0.55f), sway = 0.1f * sin(t * 0.11f + k);
+            for (int i = 0; i < n; i++) {
+                float f = i / (n - 1f) * grow, q = reach * f, y = crown * (1 - f * f) + sin(PI * f) * (k % 2 == 0 ? 1.0f : 0.6f);
+                AX[i] = cos(g + sway * f) * q; AY[i] = y * out + 0.02f; AZ[i] = sin(g + sway * f) * q; AW[i] = (0.25f - 0.12f * f) * (0.5f + 0.5f * out);
+            }
+            vine(m, n, 4, k % 2 == 0 ? WHITE : 0xFFD8FF9A);
+            thorns(m, n, 3, 0.5f * out, k + 23);
+            leaves(m, n, 3, 4, 0.95f * out, t, k + 31);
+            int mid = n / 2;
+            flower(m, AX[mid], AY[mid] + 0.22f, AZ[mid], cos(g), 0.9f, sin(g), 0.55f * pop((t - 22 - k) / 7) * out, 1, k, k % 2 == 0 ? PINK : WHITE);
+        }
+        float bloom = pop((t - 16) / 10) * out;
+        flower(m, 0, crown + 0.1f, 0, 0, 1, 0, 1.5f * bloom, 0.8f, t * 0.04f, CORAL);
+        flower(m, 0, crown + 0.3f, 0, 0, 1, 0, 0.85f * bloom, 0.5f, -t * 0.05f, PINK);
         motes(m, 0, 0.3f, 0, r, 2.8f, 26, 7, t, out * smooth((t - 10) / 8), LIME);
         clods(m, 0, 0, 0, r, 1.6f, 0.2f, (t - 6) / 16, 16, 93);
         if (t < 22) m.wave(0, 0.1f, 0, 0, 1, 0, r, (t - 5) / 17, LIME);

@@ -495,23 +495,29 @@ final class DemonBeastSpells extends MagicArt {
         drops(m, 0, 0.2f, 0, 1.7f, e, 9, 2);
     }
 
-    /** A claw of the hunting ground marks one prey. */
+    /** A pulse of the hunting ground on one prey: a snare of great bone fangs snaps up out of a black pool and closes over its head, three rakes tear it, an eye marks it. */
     private static void nick(MagicMesh m, float t, float e) {
-        float left = 1 - smooth((e - 0.45f) / 0.55f), g = ease(e * 4);
-        for (int i = -1; i < 2; i++) gash(m, -0.4f, 1.9f, 1.0f + 0.65f * i, -0.4f, -0.8f, -1.0f + 0.65f * i, -0.2f, 0.15f, 0.2f, 0.22f, g - 0.06f * (i + 1), left);
-        drops(m, 0, 0.3f, 0, 1.3f, e, 7, 5);
+        float left = 1 - smooth((e - 0.6f) / 0.4f), up = ease(e * 6), shut = smooth((e - 0.1f) / 0.22f);
+        pool(m, 0, -0.97f, 0, 1.9f * up, t, left);
+        for (int i = 0; i < 6; i++) { float a = TAU * i / 6 + 0.4f, c = cos(a), s = sin(a); tusk(m, c * 1.65f, -1.0f, s * 1.65f, -c * (1.1f * shut - 0.25f), -s * (1.1f * shut - 0.25f), (i % 2 == 0 ? 3.6f : 3.0f) * up, 0.36f, left); }
+        for (int i = -1; i < 2; i++) gash(m, -0.5f, 2.0f, 0.9f + 0.6f * i, -0.5f, -0.7f, -0.9f + 0.6f * i, -0.2f, 0.15f, 0.2f, 0.22f, ease((e - 0.18f) * 4) - 0.06f * (i + 1), left);
+        eyeOpen(m, 0, 3.1f, 0, 0.75f, ease((t - 2) / 3), left);
+        m.light(0, 0.3f, 0, 1.6f, ROSE, span(e, 0.15f, 0.3f, 0.3f, 0.6f));
+        drops(m, 0, 0.3f, 0, 1.6f, e, 10, 5);
     }
 
-    /** A quill has struck: three stand in the place, poison running from them. */
+    /** A quill has struck: the prey bristles with a great burr of black and bone quills, poison leaping from it. */
     private static void stuck(MagicMesh m, float t, float e) {
-        float left = 1 - smooth((e - 0.6f) / 0.4f);
-        for (int i = 0; i < 3; i++) {
-            float y = 0.6f - 0.55f * i, z = (i - 1) * 0.55f, y0 = y + 0.6f * (1 - i * 0.5f);
-            point3(m, -1.4f, y0 * 1.6f, z * 3.6f, 1.4f, y - y0 * 1.6f, -z * 2.6f, 0.17f, 0.04f, 0.55f, 1, 5, i, NIGHT, VIOLET, left);
-            point3(m, -1.4f, y0 * 1.6f, z * 3.6f, -0.45f, 0.3f, 0.45f * z, 0.14f, 0.12f, 0.2f, 0.4f, 4, i, BLOOD, ROSE, left);
+        float left = 1 - smooth((e - 0.6f) / 0.4f), in = 0.9f * (1 - ease(t / 2));
+        for (int i = 0, n = m.some(11, 9); i < n; i++) {
+            float a = i * 2.39996f, dy = mix(-0.35f, 0.95f, (i + 0.5f) / n), q = (float) Math.sqrt(1 - dy * dy), dx = cos(a) * q, dz = sin(a) * q, k = i % 3 == 0 ? 1.2f : 1, far = 2.1f * k + in, mid = 0.95f * k + in;
+            point3(m, dx * mid, 0.2f + dy * mid, dz * mid, dx * (far - mid), dy * (far - mid), dz * (far - mid), 0.17f, 0.09f, 0.3f, 1, 5, i, NIGHT, VIOLET, left);
+            point3(m, dx * mid, 0.2f + dy * mid, dz * mid, -dx * 0.85f, -dy * 0.85f, -dz * 0.85f, 0.14f, 0.13f, 0.1f, 1, 5, i, ASH, BONE, left);
+            point3(m, dx * far, 0.2f + dy * far, dz * far, dx * 0.4f, dy * 0.4f, dz * 0.4f, 0.11f, 0.02f, 0.4f, 0.6f, 4, i, BLOOD, ROSE, left);
         }
-        sparks(m, -0.2f, 0.2f, 0, 1.6f, e, 12, 8, PALE, VENOM);
-        ripple(m, -0.25f, 0.2f, 0, 1, 0, 0, 1.7f, e, VENOM);
+        m.halo(0, 0.2f, 0, 0.5f, 1.5f, alpha(VENOM, 0.55f * left));
+        sparks(m, 0, 0.2f, 0, 2.2f, e, 14, 8, PALE, VENOM);
+        ripple(m, 0, -0.92f, 0, 0, 1, 0, 2.0f, e, VENOM);
     }
 
     /** The end of the roar, far down the cone: the wave breaks on the ground in a great saw-toothed ring with fangs of bone. */

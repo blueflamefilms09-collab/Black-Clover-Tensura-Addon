@@ -40,3 +40,5 @@ cube('log', 'mcbark', 'bark', 'mcend', 'rings')
 cube('leaves', 'mcleaf', 'leaf')
 cube('plank', 'mcplank', 'plank')
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+import subprocess; subprocess.run([sys.executable, __file__.replace('models.py', 'water_tiles.py'), sys.argv[1] + '/tex/magic_kit_draft.png'])

@@ -209,4 +209,13 @@ cube(s, 0, 2, 2.6, 7, 34, 2, 'crimson'); cube(s, 0, 8, 2.8, 27, 7, 2, 'crimson')
 for x in (-12.5, 12.5):
     for y in (16, -5): cube(s, x, y, 2.4, 3, 3, 1.4, 'gold', art=None)
 
+# ---------------------------------------------------------------- the great chess knight: a stepped foot, a horse's head in profile; foot at 0, face to +z
+model('legion_steed')
+s = bone('steed', -1, 0, 0, 0)
+cube(s, 0, 2.5, 0, 30, 5, 30, 'ivory'); cube(s, 0, 5.8, 0, 31, 1.6, 31, 'gold', art='bands'); cube(s, 0, 9, 0, 23, 5, 23, 'ivory'); cube(s, 0, 12.6, 0, 25, 2.2, 25, 'crimson')
+cube(s, 0, 22, -3, 15, 18, 16, 'ivory', rot=(10, 0, 0)); cube(s, 0, 35, 0, 13, 16, 14, 'ivory', rot=(20, 0, 0)); cube(s, 0, 46, 5, 13, 13, 17, 'ivory'); cube(s, 0, 42.5, 17, 10, 10, 13, 'ivory', rot=(22, 0, 0)); cube(s, 0, 36.5, 17, 8, 2.6, 10, 'ebony', rot=(22, 0, 0))
+for x in (-4.4, 4.4): cube(s, x, 56, 0, 3.4, 9, 4.6, 'ivory'); cube(s, x * 1.54, 48.5, 9, .9, 3.4, 4.4, 'light', art=None)
+for y, z, h in ((52, -6, 10), (43, -10, 11), (33, -11, 11), (23, -13, 9)): cube(s, 0, y, z, 4, h, 6, 'crimson', art='flow', rot=(18, 0, 0))
+cube(s, 0, 52.6, 8, 14, 2.2, 5, 'gold')
+
 finish(sys.argv[1], 'magic_kit_draft', 512)

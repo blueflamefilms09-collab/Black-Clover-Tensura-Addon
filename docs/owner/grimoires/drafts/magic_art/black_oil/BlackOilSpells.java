@@ -491,22 +491,21 @@ final class BlackOilSpells extends MagicArt {
     private void geyser(MagicMesh m, float t, float dur, float r) {
         float left = 1 - smooth((t - dur + 9) / 9), seep = ease(t / 10), e = t - 16, after = 1 - smooth((e - 16) / 11);
         pool(m, 0, 0.02f, 0, mix(1.8f * seep, r * 0.55f, ease(e / 8)), 1, 1, t * 2, 8, 0.24f, left);
-        for (int k = 0; k < 9; k++) {                                                          // the ground splitting
-            int c = 7; float a = k * TAU / 9 + 0.2f;
-            for (int i = 0; i < c; i++) { float f = i / (c - 1f), q = 0.5f + (r - 0.6f) * f * seep, b = a + 0.26f * (rnd(i, k) - 0.5f); X[i] = cos(b) * q; Z[i] = sin(b) * q; Y[i] = 0.08f; W[i] = 0.3f * (1 - f) + 0.06f; }
+        for (int k = 0; k < 7; k++) {                                                          // the ground splitting: jagged flat cracks, no legs
+            int c = 7; float a = k * TAU / 7 + 0.5f * rnd(k, 31);
+            for (int i = 0; i < c; i++) { float f = i / (c - 1f), q = 0.5f + (r - 0.6f) * (0.7f + 0.3f * rnd(k, 32)) * f * seep, b = a + 0.75f * (rnd(i, k) - 0.5f) * f; X[i] = cos(b) * q; Z[i] = sin(b) * q; Y[i] = 0.03f; W[i] = 0.12f * (1 - f) + 0.03f; }
             rope(m, c, 3, left); gloss(m, c, 0, 0.07f, k % 2 == 0 ? VIO : ORG, left * (0.6f + 0.4f * sin(t * 0.6f - k)));
         }
         for (int i = 0; i <= 40; i++) { float a = TAU * i / 40; m.point(cos(a) * r * seep, 0.1f, sin(a) * r * seep, 0.14f, alpha(i % 4 < 2 ? VIO : ORG, 0.9f * (1 - smooth(e / 6)))); }
         m.ribbon(RIBBON, false, 0, 0.5f);
         if (e <= 0) {                                                                          // the dome swells and spits
-            float g = smooth(t / 16), R = 2.1f * g * (1 + 0.08f * sin(t * 1.9f));
-            blob(m, 0, 0.1f, 0, 0, 1, 0, R, 0, t * 2, 3, 16, 1);
-            for (int k = 0, c = 8; k < 5; k++) {
-                float a = k * TAU / 5 + 0.7f, up = smooth((t - 4 - k) / 9), beat = 0.7f + 0.3f * sin(t * 1.3f + k * 2);
-                if (up <= 0) continue;
-                for (int i = 0; i < c; i++) { float f = i / (c - 1f), q = R * 0.5f + 1.1f * f * up; X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = R * 0.7f + 2.4f * f * up * beat * (1 - 0.3f * f); W[i] = (0.3f * (1 - f) + 0.09f) * up; }
-                rope(m, c, 5, 1); blob(m, X[c - 1], Y[c - 1], Z[c - 1], 0, 1, 0, 0.24f * up, 0, t, k, 7, 1);
+            float g = smooth(t / 16), R = 1.7f * g;
+            for (int k = 0; k < 7; k++) {                                                      // many boils of different size that heave in turn, not one ball
+                float a = k * TAU / 6, q = k == 6 ? 0 : (1.2f + 0.5f * rnd(k, 33)) * g, beat = 0.75f + 0.25f * sin(t * 1.5f + k * 2.1f);
+                blob(m, cos(a) * q, 0.05f, sin(a) * q, 0, 1, 0, (k == 6 ? R : (0.55f + 0.5f * rnd(k, 34)) * g) * beat, 0.35f, t * 2, 3 + k, k == 6 ? 14 : 9, 1);
             }
+            crown(m, 0, 0.05f, 0, 0, 1, 0, 2.6f, 1.6f * g, frac(t / 8), 9, 3, 1);
+            drops(m, 0, 1.2f, 0, 2.6f, 2.2f, frac(t / 9), 12, 4, 0.2f, 0.05f, t, 1);
             return;
         }
         float H = 7.5f * ease(e / 5) * (1 - 0.65f * smooth((e - 14) / 13)); int c = 18;

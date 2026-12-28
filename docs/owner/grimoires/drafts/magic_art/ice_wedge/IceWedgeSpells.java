@@ -143,28 +143,29 @@ final class IceWedgeSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Wedge Strike: the page splits, one great wedge goes through everything
     private void strike(MagicMesh m, float t, float dur, float len, float p) {
-        float head = len * clamp(t / dur), left = 1 - smooth((t - dur + 2.5f) / 2.5f), side = 1.5f * (1 - ease(head / 14)), s = 0.135f * p;
-        float open = ease(t / 5), x = Math.max(3.2f, head);
-        aim(WEDGE, m, x, -0.05f, side, s * ease(t / 4 + 0.3f), 1, 0, -side * 0.08f, left);
+        float head = len * clamp(t / dur), left = 1 - smooth((t - dur + 2.5f) / 2.5f), side = 1.5f * (1 - ease(head / 14)), s = 0.185f * p;
+        float open = ease(t / 5), x = Math.max(4.0f, head);
+        press(m, 2.6f, 0, side * 0.5f, 1, 0, 0, 3.0f, t / 8);                                                    // the blow that opens the page
+        aim(WEDGE, m, x, 0.1f, side, s * ease(t / 4 + 0.3f), 1, 0, -side * 0.08f, left);
         for (int k = -1; k < 2; k += 2) {                                                                       // two halves split off and fly beside it
             PaintFigure.rest(); PaintFigure.bend(0, 0, 0, k < 0 ? PI : 0);
-            show(HALF, m, Math.max(2.8f, x - 1.6f * p), -0.1f, side + k * (1.1f + 1.7f * open) * p, 0.1f * p * ease(t / 4 + 0.3f), PI / 2 + k * 0.2f * open, 0, left);
+            show(HALF, m, Math.max(3.2f, x - 1.6f * p), 0.1f, side + k * (1.4f + 2.2f * open) * p, 0.14f * p * ease(t / 4 + 0.3f), PI / 2 + k * 0.2f * open, 0, left);
         }
         for (int k = -1; k < 2; k += 2) {                                                                       // what it splits is thrown to both sides
-            for (int i = 0; i <= 8; i++) { float f = i / 8f, at = Math.max(0.8f, x - 7.5f * p * (1 - f)); m.point(at, -0.1f, side + k * (0.35f + 1.7f * (1 - f)) * p, (0.04f + 0.32f * f * (1 - 0.5f * f)) * p, alpha(f > 0.7f ? PALE : SEA, left * smooth(f * 2))); }
+            for (int i = 0; i <= 8; i++) { float f = i / 8f, at = Math.max(1.0f, x - 8.5f * p * (1 - f)); m.point(at, -0.1f, side + k * (0.5f + 2.6f * (1 - f)) * p, (0.05f + 0.46f * f * (1 - 0.5f * f)) * p, alpha(f > 0.7f ? PALE : SEA, left * smooth(f * 2))); }
             m.ribbon(STREAK, false, 1, t * 0.2f);
-            sheet(m, x - 2.4f * p, -0.1f, side + k * 1.9f * p, Math.max(0.8f, x - 5.5f * p), 0.45f * p, side + k * 2.6f * p, 0, 1, 0, 0.55f * p, 0.02f, left);
+            sheet(m, x - 2.0f * p, 0.1f, side + k * 2.2f * p, Math.max(1.0f, x - 6.5f * p), 1.2f * p, side + k * 3.9f * p, 0, 1, 0, 0.9f * p, 0.03f, left);
         }
-        for (int i = 0; i <= 10; i++) { float f = i / 10f; m.point(mix(Math.max(0.6f, x - 9), x - 1.4f * p, f), -0.05f, side, 0.34f * p * f, alpha(CYAN, left * f * 0.8f)); }
+        for (int i = 0; i <= 10; i++) { float f = i / 10f; m.point(mix(Math.max(0.8f, x - 9), x - 1.8f * p, f), 0.05f, side, 0.5f * p * f, alpha(CYAN, left * f * 0.8f)); }
         m.ribbon(SOFT, true, 0, 0);
-        crack(m, 1.0f, 0, Math.max(1.2f, x - 0.5f), 0, -1.6f, 0.34f * p, 1, 3, 1 - smooth((t - dur + 4) / 4));
-        for (int i = 0; i < 12; i++) {                                                                          // blocks of ice heaved up along the split
-            float at = 2.4f + i * 1.6f, age = t - at * dur / len, k = i % 2 == 0 ? 1 : -1;
+        crack(m, 1.0f, 0, Math.max(1.2f, x - 0.5f), 0, -1.6f, 0.46f * p, 1, 3, 1 - smooth((t - dur + 4) / 4));
+        for (int i = 0; i < 12; i++) {                                                                          // teeth of ice torn up along the split
+            float at = 2.6f + i * 1.6f, age = t - at * dur / len, k = i % 2 == 0 ? 1 : -1;
             if (age <= 0 || at > len) continue;
-            float up = ease(age / 2) * (1 - smooth((age - 7) / 5)); PaintFigure.rest();
-            show(CHUNK, m, at, -1.75f + 1.5f * up, k * (1.9f + 0.4f * rnd(i, 2)) * p, (0.1f + 0.05f * rnd(i, 3)) * p * up, i, k * 0.5f, 1);
+            float up = ease(age / 2) * (1 - smooth((age - 7) / 5)), h = (1.8f + 1.1f * rnd(i, 3)) * up;
+            spur(m, at, -1.7f, k * (1.8f + 0.5f * rnd(i, 2)) * p, 0.45f * h, h, k * 0.6f * h, 0.42f * up, 1);
         }
-        glint(m, x + 1.6f * p, -0.05f, side, 0.8f * p, left);
+        glint(m, x + 2.2f * p, 0.1f, side, 1.1f * p, left);
     }
     private void pierced(MagicMesh m, float t, float dur, float p) {
         float in = ease(t / 3), left = 1 - smooth((t - dur * 0.6f) / (dur * 0.4f)), s = 0.11f * p;
@@ -182,15 +183,16 @@ final class IceWedgeSpells extends MagicArt {
     // ------------------------------------------------------------------ Wedge Volley: five ice nails, struck out of the page
     private void nail(MagicMesh m, float t, float dur, float len, float p) {
         float go = clamp(t / dur), left = 1 - smooth((t - dur + 2) / 2);
+        press(m, 2.4f, 0.2f, 0.6f, 1, 0, 0.24f, 2.8f, t / 7);                                                      // the page snaps: a ring of splinters
         for (int j = 0; j < 5; j++) {
             float off = (j - 2) * 0.12f, a = (float) Math.atan(off) - (float) Math.atan(-0.24f), at = Math.max(2.4f, len * go), near = 1 - ease(at / 18);
-            float x = at * cos(a), z = at * sin(a) + (j - 2) * 1.15f * near, y = -0.05f + at * (Math.abs(off) * 0.5f - 0.12f) * 0.5f + (2 - Math.abs(j - 2)) * 0.7f * near;
-            aim(NAIL, m, x, y, z, 0.17f * p, cos(a), 0, sin(a), left);
-            for (int k = 0; k < 4; k++) { float q = k * PI / 2 + PI / 4 + t * 0.25f; spur(m, x - cos(a) * 0.9f, y, z - sin(a) * 0.9f, -cos(a) * 0.9f, sin(q) * 1.05f, cos(q) * 1.05f, 0.15f, left); }
-            float bx = x * 0.45f, bz = z * 0.45f + (j - 2) * 0.75f * near;
-            for (int i = 0; i <= 8; i++) { float f = i / 8f; m.point(mix(bx, x - cos(a), f), y, mix(bz, z - sin(a), f), 0.17f * f, alpha(f > 0.6f ? PALE : SEA, left * f)); }
+            float x = at * cos(a), z = at * sin(a) + (j - 2) * 1.5f * near, y = -0.05f + at * (Math.abs(off) * 0.5f - 0.12f) * 0.5f + (2 - Math.abs(j - 2)) * 1.0f * near;
+            aim(NAIL, m, x, y, z, 0.25f * p, cos(a), 0, sin(a), left);
+            for (int k = 0; k < 4; k++) { float q = k * PI / 2 + PI / 4 + t * 0.25f; spur(m, x - cos(a) * 1.2f, y, z - sin(a) * 1.2f, -cos(a) * 1.3f, sin(q) * 1.4f, cos(q) * 1.4f, 0.22f, left); }
+            float bx = x * 0.3f, bz = z * 0.3f + (j - 2) * 1.0f * near;
+            for (int i = 0; i <= 8; i++) { float f = i / 8f; m.point(mix(bx, x - cos(a), f), y, mix(bz, z - sin(a), f), 0.34f * f, alpha(f > 0.6f ? PALE : SEA, left * f)); }
             m.ribbon(STREAK, false, 1, t * 0.2f);
-            glint(m, 2.0f, y, (j - 2) * 1.15f, 0.8f, 1 - t / 4);                                                   // the blow that sends it
+            glint(m, 2.2f, y, (j - 2) * 1.5f, 1.2f, 1 - t / 4);                                                    // the blow that sends it
         }
     }
     private void nailed(MagicMesh m, float t, float dur, float p) {
@@ -211,34 +213,34 @@ final class IceWedgeSpells extends MagicArt {
         show(MAUL, m, x - sin(back) * 24 * s, y - 24 * s + cos(back) * 24 * s, z, s, PI / 2, -back, left);
     }
     private void drive(MagicMesh m, float t, float dur, float len, float p) {
-        float hit = dur * 0.3f, go = clamp((t - hit) / (dur - hit)), z = 1.25f * (1 - go), y = 0.1f - 0.4f * go, x = mix(2.4f, len, go * go);
+        float hit = dur * 0.3f, go = clamp((t - hit) / (dur - hit)), z = 1.7f * (1 - go), y = 0.3f - 0.6f * go, x = mix(3.2f, len, go * go);
         float swing = t < hit ? mix(1.0f, -0.05f, smooth(t / hit) * smooth(t / hit)) : -0.05f - 0.25f * go, gone = 1 - smooth((t - hit - 1) / 3);
-        maul(m, 1.2f, 0.15f, 1.25f, 0.085f * p, swing, gone);
-        aim(WEDGE, m, x, y, z, 0.085f * p, len - 2.4f, -0.4f, -1.25f, 1 - smooth((t - dur + 1) / 1));
-        if (t < hit) { for (int i = 0; i <= 8; i++) { float a = mix(1.0f, swing, i / 8f); m.point(1.2f - sin(a) * 2.0f, -1.9f + cos(a) * 2.0f, 1.25f, 0.3f * i / 8f, alpha(CYAN, i / 8f)); } m.ribbon(SOFT, true, 0, 0); }
+        maul(m, 1.7f, 0.35f, 1.8f, 0.11f * p, swing, gone);
+        aim(WEDGE, m, x, y, z, 0.135f * p, len - 3.2f, -0.6f, -1.7f, 1 - smooth((t - dur + 1) / 1));
+        if (t < hit) { for (int i = 0; i <= 8; i++) { float a = mix(1.0f, swing, i / 8f); m.point(1.7f - sin(a) * 2.9f, -2.65f + cos(a) * 2.9f, 1.7f, 0.5f * i / 8f, alpha(CYAN, i / 8f)); } m.ribbon(SOFT, true, 0, 0); }
         else {
-            press(m, 1.5f, 0.1f, 1.2f, 1, 0, 0, 2.0f * p, (t - hit) / 5);
-            glint(m, 1.4f, 0.1f, 1.25f, 1.3f, 1 - (t - hit) / 3);
-            for (int k = -1; k < 2; k += 2) { for (int i = 0; i <= 6; i++) { float f = i / 6f; m.point(mix(1.6f, x - 1, f), y, z + k * 0.9f * (1 - f), 0.18f * f, alpha(PALE, f)); } m.ribbon(STREAK, false, 1, 0); }
+            press(m, 2.2f, 0.3f, 1.4f, 1, 0, 0, 3.0f * p, (t - hit) / 6);
+            glint(m, 2.0f, 0.3f, 1.7f, 1.8f, 1 - (t - hit) / 3);
+            for (int k = -1; k < 2; k += 2) { for (int i = 0; i <= 6; i++) { float f = i / 6f; m.point(mix(1.8f, x - 1, f), y, z + k * 1.9f * (1 - f), 0.34f * f, alpha(PALE, f)); } m.ribbon(STREAK, false, 1, 0); }
         }
     }
     private void lodged(MagicMesh m, float t, float dur) {
         float blow = 4, left = 1 - smooth((t - dur + 6) / 6), deep = ease(t / 2) * 0.55f + ease((t - blow) / 2) * 0.45f;
         float dx = -0.45f, dy = 0.84f, dz = -0.3f, l = len(dx, dy, dz); dx /= l; dy /= l; dz /= l;                // the way it came in
-        float far = 2.5f - 1.3f * deep;
-        aim(WEDGE, m, dx * far, dy * far, dz * far, 0.095f, -dx, -dy, -dz, left);
-        float back = t < blow ? 1.5f * (1 - smooth(t / blow) * smooth(t / blow)) : 0.3f * smooth((t - blow) / 6), top = far + 1.55f;
+        float far = 3.4f - 1.7f * deep;
+        aim(WEDGE, m, dx * far, dy * far, dz * far, 0.135f, -dx, -dy, -dz, left);
+        float back = t < blow ? 1.5f * (1 - smooth(t / blow) * smooth(t / blow)) : 0.3f * smooth((t - blow) / 6), top = far + 2.2f;
         PaintFigure.rest();
-        show(MAUL, m, dx * top + back * 1.1f, dy * top + back * 0.5f, dz * top, 0.095f, (float) Math.atan2(-dx, -dz), (float) Math.asin(dy) - back, left * (1 - smooth((t - 10) / 5)));
-        press(m, dx * 1.9f, dy * 1.9f, dz * 1.9f, dx, dy, dz, 2.0f, (t - blow) / 7);
-        press(m, 0, -0.95f, 0, 0, 1, 0, 2.6f, (t - blow) / 10);
+        show(MAUL, m, dx * top + back * 1.5f, dy * top + back * 0.7f, dz * top, 0.13f, (float) Math.atan2(-dx, -dz), (float) Math.asin(dy) - back, left * (1 - smooth((t - 10) / 5)));
+        press(m, dx * 2.6f, dy * 2.6f, dz * 2.6f, dx, dy, dz, 3.0f, (t - blow) / 7);
+        press(m, 0, -0.95f, 0, 0, 1, 0, 3.6f, (t - blow) / 10);
         if (t > blow) {
-            for (int i = 0; i < 5; i++) crack(m, 0, 0, cos(i * 1.26f + 0.4f) * 2.3f, sin(i * 1.26f + 0.4f) * 2.3f, -1, 0.22f, ease((t - blow) / 4), 20 + i, left);
-            chips(m, 0, 0, 0, 2.1f, (t - blow) / (dur - blow), 12, 0.3f, 2, -1);
-            for (int i = 0, n = m.some(9, 4); i < n; i++) { float f = frac((t - blow) * 0.06f + i / (float) n), a = i * 2.4f; glint(m, cos(a) * (0.3f + f), f * 2.2f - 0.2f, sin(a) * (0.3f + f), 0.3f * (1 - f), left); }   // magicules bleeding out
+            for (int i = 0; i < 5; i++) crack(m, 0, 0, cos(i * 1.26f + 0.4f) * 3.1f, sin(i * 1.26f + 0.4f) * 3.1f, -1, 0.34f, ease((t - blow) / 4), 20 + i, left);
+            chips(m, 0, 0, 0, 2.8f, (t - blow) / (dur - blow), 12, 0.42f, 2, -1);
+            for (int i = 0, n = m.some(9, 4); i < n; i++) { float f = frac((t - blow) * 0.06f + i / (float) n), a = i * 2.4f; glint(m, cos(a) * (0.3f + f), f * 2.6f - 0.2f, sin(a) * (0.3f + f), 0.4f * (1 - f), left); }   // magicules bleeding out
         }
-        glint(m, dx * 0.4f, dy * 0.4f, dz * 0.4f, 1.6f, t < blow ? 0 : 1 - (t - blow) / 5);
-        for (int i = 0; i < 4; i++) { float a = i * PI / 2 + 0.6f, g = ease((t - blow) / 3) * left, h = 0.75f + 0.3f * rnd(i, 4); spur(m, cos(a) * 0.6f, -1, sin(a) * 0.6f, -cos(a) * 0.15f * g, h * g, -sin(a) * 0.15f * g, 0.22f * g, 1); }
+        glint(m, dx * 0.4f, dy * 0.4f, dz * 0.4f, 2.2f, t < blow ? 0 : 1 - (t - blow) / 5);
+        for (int i = 0; i < 6; i++) { float a = i * PI / 3 + 0.6f, g = ease((t - blow) / 3) * left, h = 1.4f + 0.7f * rnd(i, 4); spur(m, cos(a) * 1.5f, -1, sin(a) * 1.5f, cos(a) * 0.6f * h * g, h * g, sin(a) * 0.6f * h * g, 0.34f * g, 1); }
     }
 
     // ------------------------------------------------------------------ Wedge Fan: ribs of ice spread along the ground and swept across
@@ -259,13 +261,14 @@ final class IceWedgeSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Splitting Wedge: lobbed over, pins, then splits apart
     private void lob(MagicMesh m, float t, float dur, float len, float p) {
-        float e = clamp(t / dur), k = e * e * (3 - 2 * e), x = mix(1.6f, len, k), z = 1.8f * (1 - k), y = 1.4f + sin(PI * e) * 2.4f, th = mix(2.2f, -PI / 2 - TAU, e);
-        aim(WEDGE, m, x, y, z, 0.11f * p * ease(t / 3 + 0.3f), cos(th), sin(th), -0.3f, 1);
+        float e = clamp(t / dur), k = e * e * (3 - 2 * e), x = mix(2.6f, len, k), z = 2.0f * (1 - k), y = 1.5f + sin(PI * e) * 2.4f, th = mix(2.2f, -PI / 2 - TAU, e);
+        aim(WEDGE, m, x, y, z, 0.17f * p * ease(t / 3 + 0.3f), cos(th), sin(th), -0.3f, 1);
         for (int s = -1; s < 2; s += 2) {
-            for (int i = 0; i <= 9; i++) { float f = Math.max(0, e - 0.45f * (1 - i / 9f)), q = f * f * (3 - 2 * f); m.point(mix(1.6f, len, q), 1.4f + sin(PI * f) * 2.4f, 1.8f * (1 - q) + s * 0.62f * p, 0.16f * i / 9f, alpha(i > 6 ? PALE : CYAN, i / 9f)); }
+            for (int i = 0; i <= 9; i++) { float f = Math.max(0, e - 0.55f * (1 - i / 9f)), q = f * f * (3 - 2 * f); m.point(mix(2.6f, len, q), 1.5f + sin(PI * f) * 2.4f, 2.0f * (1 - q) + s * 1.1f * p, 0.38f * i / 9f, alpha(i > 6 ? PALE : CYAN, i / 9f)); }
             m.ribbon(STREAK, false, 1, 0);
         }
-        glint(m, 0.9f, 1.4f, 1.6f, 1.3f, 1 - t / 4);
+        glint(m, 2.2f, 1.5f, 1.8f, 1.8f, 1 - t / 4);
+        press(m, 2.6f, 1.5f, 1.8f, 1, 0, 0, 2.2f, t / 6);
     }
     private void pinned(MagicMesh m, float t, float dur, float r) {
         float in = ease(t / 4), blows = (t / 12), tick = frac(blows), sink = Math.min(4, (int) blows + ease(tick * 4)) * 0.09f, left = 1 - smooth((t - dur + 2) / 2);
@@ -297,31 +300,50 @@ final class IceWedgeSpells extends MagicArt {
         glint(m, 0, 0.5f, 0, 2.6f, 1 - t / 7);
     }
 
-    // ------------------------------------------------------------------ Frost Brand: two chisel blades at the hands, a brand struck at the feet
+    // ------------------------------------------------------------------ Frost Brand: two toothed frost blades at the hands, a six-armed brand of ice under the feet
+    /** The brand itself, flat on height y: six thick arms with barbs, the middle left open. */
+    private static void mark(MagicMesh m, float y, float in, float out, float spin, float left) {
+        float l = out - in;
+        for (int i = 0; i < 6; i++) {
+            float a = i * TAU / 6 + spin, c = cos(a), s = sin(a), q = in + l * 0.55f;
+            sheet(m, c * in, y, s * in, c * out, y, s * out, -s, 0, c, out * 0.13f, 0.02f, left);
+            for (int k = -1; k < 2; k += 2) { float b = a + k * 0.75f, e = out * 0.34f; sheet(m, c * q, y + 0.02f, s * q, c * q + cos(b) * e, y + 0.02f, s * q + sin(b) * e, -sin(b), 0, cos(b), out * 0.075f, 0.02f, left); }
+        }
+    }
     private void brand(MagicMesh m, float t, float dur) {
         float on = ease((t - 6) / 10) * (1 - smooth((t - dur + 12) / 12));
+        if (on < 0.01f) return;
         for (int k = 0; k < 2; k++) {
-            float a = t * 0.13f + k * PI, q = 0.95f, y = 0.85f + 0.08f * sin(t * 0.17f + k * 2);
-            aim(WEDGE, m, cos(a) * q, y, sin(a) * q, 0.048f * on, -sin(a), 0.05f, cos(a), 1);
-            for (int i = 0; i <= 9; i++) { float f = i / 9f, b = a - 0.75f - (1 - f) * 1.9f; m.point(cos(b) * q, y, sin(b) * q, 0.13f * f * on, alpha(f > 0.6f ? PALE : CYAN, f * on)); }
-            m.ribbon(STREAK, false, 1, t * 0.1f);
-            glint(m, cos(a + 0.7f) * q, y, sin(a + 0.7f) * q, 0.3f, on * Math.max(0, sin(t * 0.3f + k * 3)));
+            float a = t * 0.085f + k * PI, q = 1.6f, y = 0.85f + 0.08f * sin(t * 0.17f + k * 2), c = cos(a), s = sin(a), tx = -s, tz = c;
+            aim(WEDGE, m, c * q, y, s * q, 0.062f * on, tx, 0.04f, tz, 1);
+            for (int j = 0; j < 4; j++) {                                                                       // the frost that grows along the edge
+                float at = 0.55f - j * 0.4f, h = (0.65f + 0.3f * (j % 2)) * (0.85f + 0.15f * sin(t * 0.2f + j * 2 + k)) * on;
+                spur(m, c * q + tx * at, y + 0.25f, s * q + tz * at, -tx * h * 0.8f + c * h * 0.3f, h, -tz * h * 0.8f + s * h * 0.3f, 0.2f * on, 1);
+            }
+            for (int i = 0; i <= 9; i++) { float f = i / 9f, b = a - 0.7f - (1 - f) * 1.7f; m.point(cos(b) * q, y, sin(b) * q, 0.34f * f * on, alpha(f > 0.6f ? PALE : SEA, f * on)); }
+            m.blade(STREAK, false, 1, t * 0.1f, 0, 1, 0);
+            glint(m, c * q + tx * 1.1f, y, s * q + tz * 1.1f, 0.5f, on * (0.5f + 0.5f * sin(t * 0.3f + k * 3)));
         }
-        hoop(m, 0, 0.06f, 0, 0, 1, 0, 0.95f, 0.055f, 0.035f, t * 0.04f, 8, DEEP, CYAN, on * 0.8f);
-        for (int i = 0; i < 3; i++) { float f = frac(t * 0.035f + i / 3f), a = i * 2.1f + t * 0.02f; glint(m, cos(a) * 0.9f, f * 1.1f, sin(a) * 0.9f, 0.16f * sin(PI * f), on); }
+        mark(m, 0.05f, 0.45f, 2.2f * on, t * 0.012f, on);
+        for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + t * 0.012f, h = 0.3f + 0.3f * Math.max(0, sin(t * 0.14f + i * 2.1f)); spur(m, cos(a) * 2.15f * on, -0.05f, sin(a) * 2.15f * on, cos(a) * 0.2f * h, h * on, sin(a) * 0.2f * h, 0.14f * on, 1); }
+        for (int i = 0; i < 4; i++) { float f = frac(t * 0.035f + i / 4f), a = i * 1.57f + t * 0.02f; glint(m, cos(a) * 1.3f, f * 1.3f + 0.1f, sin(a) * 1.3f, 0.24f * sin(PI * f), on); }
     }
     private void stamped(MagicMesh m, float t, float dur) {
         float left = 1 - smooth((t - dur + 8) / 8), in = smooth(t / 7), hit = clamp((t - 7) / 6);
         for (int k = -1; k < 2; k += 2) {                                                                       // two blades close on the hands
-            float q = 0.75f + 2.0f * (1 - in * in);
-            aim(WEDGE, m, 0.2f, -0.15f, k * q, 0.065f, 0.9f * in, 0.1f, -k * (1 - in * 0.7f), 1 - smooth((t - 12) / 8));
+            float q = 1.8f + 2.0f * (1 - in * in);
+            aim(WEDGE, m, 0.3f, -0.05f, k * q, 0.075f, 0.45f, 0.3f * in, -k, 1 - smooth((t - 12) / 8));
         }
-        float y = -0.93f, g = ease(t / 6);
-        for (int k = 0; k < 4; k++) { float a = k * PI / 2, c = cos(a), s = sin(a), q = 1.55f * g; sheet(m, c * q - s * q, y, s * q + c * q, c * q + s * q, y, s * q - c * q, c, 0, s, 0.16f, 0.16f, left); sheet(m, c * q * 0.96f, y + 0.02f, s * q * 0.96f, c * 0.35f, y + 0.02f, s * 0.35f, -s, 0, c, 0.28f * g, 0.02f, left); }
-        press(m, 0, -0.8f, 0, 0, 1, 0, 2.6f, hit);
-        for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * TAU / n, h = (0.5f + 0.5f * rnd(i, 2)) * ease((t - 7) / 4) * left; spur(m, cos(a) * 1.7f, -1, sin(a) * 1.7f, cos(a) * 0.35f * h, h, sin(a) * 0.35f * h, 0.17f, left); }
-        glint(m, 0.5f, -0.1f, 0.7f, 1.0f, t < 6 ? 0 : 1 - (t - 6) / 7); glint(m, 0.5f, -0.1f, -0.7f, 1.0f, t < 6 ? 0 : 1 - (t - 6) / 7);
-        chips(m, 0, -0.5f, 0, 2.2f, (t - 7) / (dur - 7), 8, 0.22f, 12, -1);
+        float y = mix(2.8f, -0.93f, in * in), g = 0.5f + 0.5f * ease(t / 4);
+        mark(m, y, 0.9f, 3.4f * g, PI / 6, left);                                                               // the iron comes down and prints itself in frost
+        if (t < 7) for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + PI / 6, c = cos(a), s = sin(a); for (int j = 0; j <= 4; j++) m.point(c * 3.0f * g, y + (1.8f - j * 0.45f), s * 3.0f * g, 0.03f + 0.05f * j, alpha(PALE, j / 4f)); m.ribbon(STREAK, false, 1, 0); }
+        press(m, 0, -0.8f, 0, 0, 1, 0, 4.0f, hit);
+        for (int i = 0; i < 6; i++) {                                                                           // teeth burst up along every arm, outward
+            float a = i * TAU / 6 + PI / 6, c = cos(a), s = sin(a);
+            for (int j = 0; j < 3; j++) { float q = 1.4f + j * 0.85f, h = (0.6f + 0.5f * j) * ease((t - 7 - j * 1.5f) / 3) * left; spur(m, c * q, -1, s * q, c * 0.4f * h, h, s * 0.4f * h, 0.2f + 0.05f * j, 1); }
+        }
+        glint(m, 0.5f, -0.05f, 1.3f, 1.3f, t < 6 ? 0 : 1 - (t - 6) / 7); glint(m, 0.5f, -0.05f, -1.3f, 1.3f, t < 6 ? 0 : 1 - (t - 6) / 7);
+        chips(m, 0, -0.5f, 0, 3.0f, (t - 7) / (dur - 7), 12, 0.3f, 12, -1);
     }
 
     // ------------------------------------------------------------------ Wedge Aegis: a ring of wedges, points out

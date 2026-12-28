@@ -14,6 +14,7 @@ Class `SandstoneSpells` (15 pages). Rows: `rows.txt` (checked with `test/RowsChe
 - grit_slash: the cast circle comes through as a `cast` from feet to eye (length under 2) and draws nothing.
 
 ## Needs code
+- sandstone_sphinx rise: the drawn sphinx (about 6 blocks long, shown three quarters on, 22 ticks) is far larger than the standing prop; hide the prop while it plays or make the prop this figure.
 - sandstone_sphinx: the claw burst (18 ticks) is sent from the prop's tick, so it is not tagged; tag it to draw my three gashes.
 - sandstone_sphinx: the standing prop is the old model; my `sandstone_sphinx` figure could replace it.
 - sandstone_prison: the cage prop (old model) grows with big targets (scale 0.9 to 2.4) and can end early if the target dies; my cell is one size (about 2.1 wide) and always lasts 132 ticks. Draw it from the prop, or follow the target and its scale.
@@ -29,7 +30,7 @@ Class `SandstoneSpells` (15 pages). Rows: `rows.txt` (checked with `test/RowsChe
 - All other spells: the mod's own (EarthFamilyBooks, pages15/Batch4); designed from name and description.
 
 ## Not happy with
-- From straight behind at 8 to 14 blocks the prison, the flying bolt and lump, and the bolt's hit are small: the caster covers the middle.
+- From straight behind at 8 to 14 blocks the prison, the flying bolt and the bolt's hit are small: the caster covers the middle.
 - sandstone_slabs: the drawn wall is straight; on a diagonal look the real blocks under it stand in steps and may poke through. It hides the real sandstone blocks for the whole 8 seconds.
 - attribute_guard reads more as stacked stone plates than as worn armour (it cannot turn with the body).
 - Seen only in the preview tool, not in the game.

@@ -18,5 +18,5 @@
 ## Not happy with
 - `attribute_cut` and `granite_lance` run along the look line, so from behind much of them sits behind the caster.
 - `attribute_field` is small at 8 blocks; the dust of `boulder_drop`'s second impact is faint.
-- `stone_skin` is busy and, being cut stone on a body, is the closest to `attribute_guard`.
+- `stone_skin` is now quiet (scales pass, shoulders, chest, fists and shins stay); being stone on a body it is still the closest to `attribute_guard`.
 - Not seen in a game: movement, night, first person, real wall blocks at a slant, several players.

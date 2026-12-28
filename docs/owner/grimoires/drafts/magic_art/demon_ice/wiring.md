@@ -31,3 +31,7 @@
 - absolute_zero and eternal_winter are wide: from inside, their nearest pieces run off the screen edges. eternal_winter
   (2136) is the closest to the 2300 face limit.
 - Nothing was seen in the game: movement, first person, `front` turning and several casts at once are unchecked.
+
+## Later repairs
+- Shard hit is now a six-armed snowflake that turns to the viewer; the lance hit is a ward of hexagonal panes pierced by the lance (rows: DEMON_ICE_FX3=frontburst).
+- Frost wave has white ridges and blades on its back, the lance has heavier collars with hoops, the frozen-soul block is larger with a pointed cap.

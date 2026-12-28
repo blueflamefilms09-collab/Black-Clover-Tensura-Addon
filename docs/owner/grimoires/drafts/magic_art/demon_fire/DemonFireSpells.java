@@ -12,7 +12,7 @@ final class DemonFireSpells extends MagicArt {
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure IMP = new PaintFigure("demon_fire_imp", KIT), SKULL = new PaintFigure("demon_fire_skull", KIT), HAND = new PaintFigure("demon_fire_hand", KIT),
         SOUL = new PaintFigure("demon_fire_soul", KIT), GATE = new PaintFigure("demon_fire_gate", KIT), BRAND = new PaintFigure("demon_fire_brand", KIT);
-    private static final int INK = 0xFF08030E, DUSK = 0xFF1E0A32, DEEP = 0xFF46107A, VIOLET = 0xFF8A2AD0, ORCHID = 0xFFC052FF, LILAC = 0xFFEBD2FF, ROSE = 0xFFFF38A8, HORN = 0xFF0C0612, HORNLIT = 0xFF4C2C6E, WHITE = 0xFFFFFFFF;
+    private static final int INK = 0xFF08030E, DUSK = 0xFF1E0A32, DEEP = 0xFF27074A, VIOLET = 0xFF4E1280, ORCHID = 0xFF8224C0, LILAC = 0xFFB07CDC, ROSE = 0xFFC0146E, HORN = 0xFF0C0612, HORNLIT = 0xFF4C2C6E, WHITE = 0xFFFFFFFF;
     private static final float TAU = PI * 2;
     private static final float[] E = new float[10];
     @Override String[] pages() { return PAGES; }
@@ -25,15 +25,15 @@ final class DemonFireSpells extends MagicArt {
         if (a < .03f || half < .01f) return;
         float w = .55f * half * sin(t * .9f + seed * 2.1f), s = 1 + .16f * sin(t * .7f + seed * 1.3f), X1 = x + dx * s + w, Y1 = y + dy * s, Z1 = z + dz * s - w * .6f;
         m.streak(LICK, false, X1, Y1, Z1, x - X1, y - Y1, z - Z1, half * 1.34f, alpha(DEEP, a), alpha(VIOLET, a));
-        float ax = mix(x, X1, .83f), ay = mix(y, Y1, .83f), az = mix(z, Z1, .83f);
-        m.streak(LICK, false, ax, ay, az, x - ax, y - ay, z - az, half * 1.02f, alpha(INK, a), alpha(INK, a));
+        float ax = mix(x, X1, .9f), ay = mix(y, Y1, .9f), az = mix(z, Z1, .9f);
+        m.streak(LICK, false, ax, ay, az, x - ax, y - ay, z - az, half * 1.15f, alpha(INK, a), alpha(INK, a));
     }
     /** A rope of black flame through the first n points of X, Y, Z, W: violet rim, black body, a black heart. 3 bands. */
     private static void flow(MagicMesh m, int n, float a, float scroll) {
         if (a < .03f || n < 2) return;
         for (int o = 0; o < 3; o++) {
             for (int i = 0; i < n; i++) {
-                float w = W[i] * (o == 0 ? 1.3f : o == 1 ? .95f : .45f);
+                float w = W[i] * (o == 0 ? 1.24f : o == 1 ? 1.04f : .55f);
                 m.point(X[i], Y[i], Z[i], w * (o < 2 ? 1 + .2f * sin(i * 2.3f + scroll * 9 + o) : 1), alpha(o == 0 ? VIOLET : INK, a * (i == 0 || i == n - 1 ? .25f : 1)));
             }
             m.ribbon(o == 2 ? RIBBON : FLAME, false, o == 2 ? 1.2f : 2.4f, -scroll * (1 + o * .4f) + o * .31f);
@@ -63,7 +63,7 @@ final class DemonFireSpells extends MagicArt {
             float w = half * (k == 0 ? 1.34f : k == 1 ? 1.16f : .9f), h = half * (k == 0 ? .2f + .55f * open : k == 1 ? .12f + .46f * open : .02f + .38f * open), near = .03f * k * half;
             for (int row = 0; row < 3; row++) for (int i = 0; i <= 8; i++) {
                 float u = i / 4f - 1, v = (row - 1) * h * (float) Math.pow(Math.max(0, 1 - u * u), .8) , lift = .2f * half * u * u;
-                int c = k == 0 ? (row == 1 ? INK : VIOLET) : k == 1 ? INK : row == 1 ? 0xFFFFE6FF : ROSE;
+                int c = k == 0 ? (row == 1 ? INK : VIOLET) : k == 1 ? INK : row == 1 ? 0xFFE8B8F4 : ROSE;
                 m.node(x + E[3] * u * w + E[6] * (v + lift) + E[0] * near, y + E[4] * u * w + E[7] * (v + lift) + E[1] * near, z + E[5] * u * w + E[8] * (v + lift) + E[2] * near, .4f, .4f, alpha(c, a));
             }
             m.net(MOON, false, 9);
@@ -612,31 +612,33 @@ final class DemonFireSpells extends MagicArt {
         for (int i = 0, n = m.some(20, 8); i < n; i++) { float f = frac(t * .03f + rnd(i, 4)), g = i * 2.4f, q = .5f + 2.2f * rnd(i, 5); m.sprite(SPARK, true, cos(g) * q, -1 + 4.5f * f, sin(g) * q, .24f * sin(PI * f) * a, t * .2f + i, LILAC); }
     }
 
-    // ------------------------------------------------------------------ Cinder Lash: a devil's barbed tail of black fire cracks across the cone
+    // ------------------------------------------------------------------ Cinder Lash: three barbed tails of black fire rear up over him, crack down across the cone and leave it burning
     private void tailLash(MagicMesh m, float t, float dur, float len) {
-        float a = 1 - smooth((t - dur + 5) / 5);
+        float a = 1 - smooth((t - dur + 5) / 5), crack = smooth((t - 4) / 4);
         if (a < .03f) return;
-        for (int i = 0; i < 20; i++) {
-            float f = i / 19f, lag = t - f * 4.2f, g = -1.25f + 2.3f * smooth((lag - .5f) / 7) + .22f * sin(f * 7 - t * .9f) * (1 - smooth((t - 9) / 5)), q = .8f + (len - .8f) * f * (.55f + .45f * smooth(t / 5));
-            X[i] = cos(g) * q; Z[i] = sin(g) * q; Y[i] = -.45f * (1 - f) + .65f * sin(PI * f) - .2f * f; W[i] = (.3f * (1 - .5f * f) + .05f) * a;
+        for (int k = -1; k <= 1; k++) {
+            float high = (k == 0 ? 3.1f : 2.2f) * (1 - .72f * crack), reach = len * (.45f + .55f * smooth((t + 1) / 8));
+            for (int i = 0; i < 16; i++) {
+                float f = i / 15f, wig = sin(f * 8 - t * 1.1f + k * 2) * (1 - .7f * crack), g = k * (.3f + .46f * f) * smooth((t + 2) / 6) + .14f * wig * f, q = 1.5f + (reach - 1.5f) * f;
+                X[i] = cos(g) * q; Z[i] = sin(g) * q; Y[i] = -.9f + .6f * f + sin(PI * Math.min(1, f * 1.1f)) * high + .3f * wig * f; W[i] = (.36f - .24f * f) * a;
+            }
+            flow(m, 16, a, t * .14f + k * .3f);
+            for (int i = 0; i < 16; i++) m.point(X[i], Y[i] + W[i] * .9f, Z[i], W[i] * .2f, alpha(0xFF8E1448, a * (i == 15 ? 0 : 1)));             // the cinder seam along its back
+            m.ribbon(RIBBON, false, 3, -t * .1f);
+            for (int i = 2; i < 15; i += 3) { spike(m, X[i], Y[i] + W[i] * .6f, Z[i], -.3f, .7f - .02f * i, k * .3f, .17f * a, a); lick(m, X[i], Y[i], Z[i], -.35f, .85f - .03f * i, k * .15f, .22f * a, a, t, i + k * 7); }
+            float tx = X[15], ty = Y[15], tz = Z[15];
+            for (int i = -1; i <= 1; i++) spike(m, tx - .1f, ty, tz, .85f, i * .55f, k * .25f, .2f * a, a);
+            float hit = (t - 7 - Math.abs(k)) / 8;                                  // the crack at each tip
+            if (hit > 0 && hit < 1) {
+                for (int i = 0; i < 7; i++) { float g = i * TAU / 7 + k, l = (i % 2 == 0 ? 1.7f : 1.1f) * ease(hit * 2); spike(m, tx, ty + sin(g) * .2f, tz + cos(g) * .2f, -.15f, sin(g) * l, cos(g) * l, .2f * (1 - hit), 1 - hit); }
+                m.wave(tx, ty, tz, 1, 0, 0, 1.9f, hit, VIOLET);
+                sparks(m, tx, ty, tz, 2.2f, hit, m.some(8, 4), 2 + k, LILAC, VIOLET);
+            }
         }
-        float tx = X[19], ty = Y[19], tz = Z[19], dx = tx - X[17], dy = ty - Y[17], dz = tz - Z[17], l = Math.max(.01f, FlowParts.len(dx, dy, dz)); dx /= l; dy /= l; dz /= l;
-        for (int i = 3; i < 18; i += 2) { float ux = X[i + 1] - X[i - 1], uz = Z[i + 1] - Z[i - 1], k = Math.max(.01f, FlowParts.len(ux, 0, uz)); spike(m, X[i], Y[i] + .1f, Z[i], (uz / k) * .35f, .6f - .012f * i, -(ux / k) * .35f, .16f * a, a); }
-        flow(m, 20, a, t * .14f);
-        for (int i = 2; i < 20; i += 2) lick(m, X[i], Y[i], Z[i], -X[i] * .06f + sin(i + t) * .2f, .5f, -Z[i] * .06f - .35f, .2f * a, a, t, i);
-        // the spade at the tip, flat so it reads from behind and above
-        float sx = -dz, sz = dx;
-        for (int o = 0; o < 2; o++) {
-            float s = o == 0 ? 1.75f : 1.45f;
-            for (int i = 0; i <= 6; i++) { float f = i / 6f, w = (i == 0 ? .12f : i == 1 ? .62f : i == 2 ? .72f : i == 3 ? .52f : i == 4 ? .3f : i == 5 ? .14f : 0) * s, d = f * 1.7f * s - .25f * s - (i == 1 ? .28f : 0);
-                for (int k = -1; k <= 1; k++) m.node(tx + dx * (i == 1 && k != 0 ? d : f * 1.7f * s - .2f * s) + sx * w * k, ty + (k == 0 ? .16f - .03f * o : .02f * o) + dy * f, tz + dz * (i == 1 && k != 0 ? d : f * 1.7f * s - .2f * s) + sz * w * k, .4f, .4f, alpha(o == 0 ? ORCHID : k == 0 ? DUSK : INK, a)); }
-            m.net(MOON, false, 3);
-        }
-        for (int k = 0; k < 2; k++) {                                              // the smear it leaves in the air
-            for (int i = 0; i < 14; i++) { float f = i / 13f, q = len * (k == 0 ? .92f : .66f), g = mix(-1.25f, -1.25f + 2.3f * smooth((t - 3.7f) / 7), f); X[i] = cos(g) * q; Z[i] = sin(g) * q; Y[i] = -.3f + .35f * k; W[i] = (.05f + .38f * f) * a; }
-            flow(m, 14, a * (1 - smooth((t - 8) / 6)) * smooth((t - 2) / 3), t * .1f + k);
-        }
-        if (t > 6 && t < 14) { m.sprite(SPARK, true, tx + dx * 1.4f, ty, tz + dz * 1.4f, 1.1f * (1 - (t - 6) / 8), t, LILAC); sparks(m, tx, ty, tz, 2, (t - 6) / 9, m.some(14, 6), 2, LILAC, ROSE); }
+        float burn = smooth((t - 6) / 3);                                          // the cone left burning
+        if (burn <= 0) return;
+        for (int i = 0, n = m.some(14, 9); i < n; i++) { float g = -.75f + 1.5f * i / (n - 1f), q = len * (i % 2 == 0 ? .98f : .66f), h = (1.1f + .6f * rnd(i, 5)) * burn; lick(m, cos(g) * q, -1.6f, sin(g) * q, .25f, h, 0, .28f, a, t, i + 31); }
+        shock(m, len * .75f, -1.55f, 0, len * .55f, (t - 7) / 10);
     }
 
     // ------------------------------------------------------------------ Soul Brand: a horned seal of black iron flies out and is stamped down on what it hits

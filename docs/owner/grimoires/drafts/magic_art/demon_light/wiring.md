@@ -21,3 +21,7 @@ Nothing found for Heaven-Splitting Flash; it and the mod's own spells are drawn 
 - Shots seen from straight behind (needle, shard, whip) are still smaller than the zones: what shows there is the launch mark and what hangs beside the path.
 - From first person the ray and prism frames ring a large part of the view (centre open).
 - The eye is a cube model and reads a bit blocky up close; the dawn wings look more like plates than feathers from behind.
+
+## Later repairs
+- Light Sword of Judgment: each shard is now a big faceted blade with four long lines through it, shards rise beside him, and the hit is a great sword driven down with an eight-ray star.
+- Black needle has a thick faceted head and wider fins; Prism Breaker's end is a glass triangle breaking into a fan of hard rays.

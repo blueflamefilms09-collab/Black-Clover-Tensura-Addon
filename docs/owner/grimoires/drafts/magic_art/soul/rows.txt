@@ -1,4 +1,3 @@
-# Soul Magic (book_soul). ultimate_soul is drawn by another system. A SOUL_FX1 that is not named is only the book's little circle and keeps its look; where it is named, cast() draws nothing for that circle.
 attribute_bolt SOUL_FX3=burst*2.6 +cast@24:18
 attribute_cut SOUL_FX1=cast
 attribute_field SOUL_FX2=zone

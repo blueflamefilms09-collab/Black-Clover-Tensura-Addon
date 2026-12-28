@@ -1,4 +1,3 @@
-# the casting circle of this book is SOUND_FX1 (feet to eye): hidden where the page sends no line; where it does, the drawing itself makes a small wind-up of it
 attribute_bolt SOUND_FX1=hide SOUND_FX3=burst*1.5 +cast@24:10
 attribute_cut SOUND_FX1=cast
 attribute_field SOUND_FX1=hide SOUND_FX2=zone

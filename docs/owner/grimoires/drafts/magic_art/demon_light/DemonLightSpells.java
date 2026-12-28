@@ -185,9 +185,10 @@ final class DemonLightSpells extends MagicArt {
             blade(m, front, y, z, -long_, 0, 0, 0.5f * s * clamp(front / 9 + 0.35f), 0.18f, BLACK, PALE, out);
             blade(m, front - 0.5f, y, z, -long_ * 0.6f, 0, 0, 0.07f * s, 0.3f, MAGENTA, MAGENTA, out);
             float hx = front - 1.3f, near = 0.4f + 0.6f * clamp((front - 3) / 6);              // the head and wings spread once clear of the eyes
+            gem(m, front - 1.3f, y, z, 1, 0, 0, 2.4f * s * near, 2.0f * s * near, 0.68f * s * near, t * 0.3f, out);   // a thick faceted head
             for (int i = 0; i < 4; i++) {
                 float a = TAU * i / 4 + t * 0.35f + 0.4f, c = cos(a), d = sin(a);
-                spike(m, hx + 0.3f, y + c * 0.15f, z + d * 0.15f, -1.3f * s, c * 1.75f * s * near, d * 1.75f * s * near, 0.27f * s * near, out);
+                spike(m, hx + 0.3f, y + c * 0.15f, z + d * 0.15f, -1.5f * s, c * 2.5f * s * near, d * 2.5f * s * near, 0.4f * s * near, out);
             }
             for (int k = -1; k <= 1; k += 2) {
                 float w = Math.min(long_, 5);
@@ -217,43 +218,57 @@ final class DemonLightSpells extends MagicArt {
     }
 
     // ------------------------------------------------------------------ Light Sword of Judgment
-    /** One shard of black glass with four lines through it: it rises, rolls and drives on, the lines trailing. */
-    private void shardThrown(MagicMesh m, float t, float dur, float len, float p) {
-        float out = 1 - smooth((t - dur + 3) / 3), grow = 0.55f + 0.45f * ease(t / 2.5f), front = len * clamp(t / dur), s = Math.max(0.8f, Math.min(1.5f, p / 0.8f));
-        float x = front + 0.9f, roll = t * 0.28f + 0.3f;
-        PaintFigure.rest();
-        SHARD.draw(m, x, 0, 0, 0.115f * s * grow, PI / 2, roll, -99, 99, 0.1f, alpha(0xFFFFFFFF, out));
-        for (int i = 0; i < 4; i++) {
-            float a = roll + TAU * i / 4, cy = cos(a) * 0.95f * s * grow, cz = sin(a) * 0.95f * s * grow, l = Math.min(front - 1.2f, 6f);
-            if (l < 0.4f) continue;
-            blade(m, x - 0.1f, cy, cz, -l, cy * 0.8f, cz * 0.8f, 0.1f * s, 0.12f, BLACK, i % 2 == 0 ? PALE : MAGENTA, out);
+    /** A faceted shard of black glass about a point along the unit way d: four faces in two darks, bright edges. 12 faces. */
+    private static void gem(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float back, float front, float w, float roll, float left) {
+        if (left < 0.03f || w < 0.02f) return;
+        float ux = 1, uy = 0, uz = 0;
+        if (Math.abs(dy) < 0.9f) { float q = FlowParts.len(dz, 0, dx); ux = -dz / q; uz = dx / q; }
+        float vx = dy * uz - dz * uy, vy = dz * ux - dx * uz, vz = dx * uy - dy * ux, tx = x - dx * back, ty = y - dy * back, tz = z - dz * back, fx = x + dx * front, fy = y + dy * front, fz = z + dz * front;
+        for (int k = 0; k < 4; k++) {
+            float a = roll + PI / 2 * k, b = a + PI / 2, ax = ux * cos(a) + vx * sin(a), ay = uy * cos(a) + vy * sin(a), az = uz * cos(a) + vz * sin(a), bx = ux * cos(b) + vx * sin(b), by = uy * cos(b) + vy * sin(b), bz = uz * cos(b) + vz * sin(b);
+            int c = alpha(k == 0 ? PLUM : k == 2 ? INK : BLACK, left);
+            m.node(tx, ty, tz, 0.4f, 0.4f, c); m.node(x + ax * w, y + ay * w, z + az * w, 0.4f, 0.4f, c); m.node(x + bx * w, y + by * w, z + bz * w, 0.4f, 0.4f, c); m.node(fx, fy, fz, 0.4f, 0.4f, alpha(DEEP, left));
+            m.net(MOON, false, 2);
+            int e = alpha(k % 2 == 0 ? PALE : MAGENTA, left);
+            m.point(tx, ty, tz, 0.012f, e); m.point(x + ax * w * 1.03f, y + ay * w * 1.03f, z + az * w * 1.03f, w * 0.14f, e); m.point(fx, fy, fz, 0.012f, e);
+            m.ribbon(RIBBON, false, 0, 0.5f);
         }
-        m.halo(x, 0, 0, 0.9f, 1.9f * s, alpha(MAGENTA, 0.4f * out));
-        float born = span(t, -1, 1, 7, 13), wide = 1.0f + 0.9f * ease(t / 5);                     // the mark left where it rose: four lines, open in the middle
+    }
+    /** One shard of judgment, huge, with four long lines through it: it swells as it leaves his side and drives on. */
+    private void shardThrown(MagicMesh m, float t, float dur, float len, float p) {
+        float out = 1 - smooth((t - dur + 3) / 3), front = len * clamp(t / dur), s = Math.max(0.8f, Math.min(1.4f, p / 0.8f)), x = front + 1.6f, roll = t * 0.12f + 0.2f;
+        float grow = (0.45f + 0.55f * smooth((x - 1.6f) / 5)) * s;                 // small beside the eye, full a few blocks on
+        gem(m, x, 0, 0, 1, 0, 0, 2.3f * grow, 1.9f * grow, 0.9f * grow, roll, out);
+        for (int i = 0; i < 4; i++) {                                             // the four lines, each at its own place along the shard
+            float a = roll + PI / 4 * i, at = x + (0.55f - 0.37f * i) * grow, cy = cos(a) * 2.6f * grow, cz = sin(a) * 2.6f * grow;
+            for (int q = -1; q < 2; q += 2) blade(m, at, 0, 0, -0.8f * grow, cy * q, cz * q, 0.22f * grow, 0.3f, BLACK, i % 2 == 0 ? PALE : MAGENTA, out);
+        }
+        float l = Math.min(front - 1.2f, 7f);
+        if (l > 0.5f) for (int q = -1; q < 2; q += 2) { blade(m, x - 1.5f * grow, 0, q * 0.3f, -l, 0, q * 0.9f, 0.11f * s, 0.12f, BLACK, MAGENTA, out); blade(m, x - 1.5f * grow, q * 0.3f, 0, -l * 0.8f, q * 0.9f, 0, 0.11f * s, 0.12f, BLACK, PALE, out); }
+        m.halo(x, 0, 0, 1.0f, 2.6f * grow, alpha(MAGENTA, 0.45f * out));
+        float born = span(t, -1, 1, 6, 11), rise = ease((t + 1) / 4);            // the shards that rose beside him, waiting their turn
         for (int i = 0; i < 4; i++) {
-            float a = PI / 4 + TAU * i / 4 + t * 0.04f, c = cos(a), d = sin(a);
-            spike(m, 2.4f, d * 0.7f, c * 0.7f, 0, d * wide, c * wide, 0.14f * born, born);
-            blade(m, 2.4f, sin(a - 0.6f) * wide, cos(a - 0.6f) * wide, 0, (sin(a + 0.6f) - sin(a - 0.6f)) * wide, (cos(a + 0.6f) - cos(a - 0.6f)) * wide, 0.05f, 0.5f, BLACK, MAGENTA, born);
+            float side = i < 2 ? -1 : 1, y = (i % 2 == 0 ? 1.35f : -0.1f) - 0.8f * (1 - rise), z = side * (i % 2 == 0 ? 1.7f : 2.5f), o = born * rise;
+            gem(m, 2.4f, y, z, 1, 0, 0, 0.9f, 1.0f, 0.36f * o, side * 0.5f, born);
+            for (int q = -1; q < 2; q += 2) blade(m, 2.4f, y - 0.8f * o, z - 0.8f * o * q, 0, 1.6f * o, 1.6f * o * q, 0.08f * o, 0.5f, BLACK, q < 0 ? PALE : MAGENTA, born);
         }
     }
 
-    /** The judgment lands: a great shard drops through the body, two small ones beside it, and four lines cut across. */
+    /** The judgment lands: a great shard drops point first through the body, four long lines snap through it in a star, the ground is nailed. */
     private void judged(MagicMesh m, float t, float dur, float p) {
-        float out = 1 - smooth((t - dur * 0.55f) / (dur * 0.45f)), g = ease((t + 1) / 3.5f), y0 = 0.5f + 3.5f * p * (1 - g);
-        blade(m, 0, y0 + 2.6f * p, 0, 0, -4.2f * p, 0, 0.8f * p, 0.45f, BLACK, PALE, out);
-        m.facing(0, y0 + 0.7f * p, 0, S);
-        blade(m, S[0] * 0.1f, y0 + 1.9f * p, S[2] * 0.1f, 0, -2.6f * p, 0, 0.26f * p, 0.45f, MAGENTA, PLUM, out);
-        for (int k = -1; k <= 1; k += 2) blade(m, S[3] * k * 1.6f * p, y0 + 1.4f * p, S[5] * k * 1.6f * p, -S[3] * k * 0.7f * p, -2.6f * p, -S[5] * k * 0.7f * p, 0.34f * p, 0.45f, BLACK, PALE, out);
-        for (int k = 0; k < 4; k++) {
-            float y = (k - 1.5f) * 0.55f * p + 0.2f, grow = ease((t - 1 - k * 0.6f) / 2.5f), half = 3.1f * p * grow;
+        float out = 1 - smooth((t - dur * 0.6f) / (dur * 0.4f)), g = ease((t + 1) / 3.5f), k = Math.max(0.9f, p), y = 1.5f * k + 3.5f * (1 - g);
+        gem(m, 0, y, 0, 0, -1, 0, 2.6f * k, 2.6f * k, 0.85f * k, 0.6f, out);
+        m.facing(0, 0.9f * k, 0, S);
+        float rx = S[3], rz = S[5], nx = S[0] * 0.95f * k, ny = S[1] * 0.95f * k, nz = S[2] * 0.95f * k;
+        for (int i = 0; i < 4; i++) {
+            float grow = ease((t - 1 - i * 0.5f) / 2.5f), half = 2.4f * k * grow * (i % 2 == 0 ? 1 : 0.75f), a = PI / 8 + PI / 4 * i, c = cos(a), d = sin(a), dx = (rx * c + S[6] * d) * half, dy = (S[7] * d) * half, dz = (rz * c + S[8] * d) * half;
             if (grow <= 0) continue;
-            m.facing(0, y, 0, S);
-            float rx = S[3], rz = S[5], tip = (k % 2 == 0 ? 0.18f : -0.18f);
-            blade(m, S[0] * 0.2f - rx * half, y - tip * half, S[2] * 0.2f - rz * half, rx * half * 2, tip * half * 2, rz * half * 2, 0.14f * p, 0.5f, BLACK, k % 2 == 0 ? PALE : MAGENTA, out);
+            for (int q = -1; q < 2; q += 2) blade(m, nx, 0.9f * k + ny, nz, dx * q, dy * q, dz * q, 0.2f * k, 0.3f, BLACK, i % 2 == 0 ? PALE : MAGENTA, out);
         }
-        m.wave(0, -0.9f, 0, 0, 1, 0, 2.6f * p, clamp(t / dur * 1.6f), MAGENTA);
-        m.light(0, 0, 0, 1.5f * p, MAGENTA, span(t, 0, 1, 3, 8));
-        motes(m, 0, 0, 0, 2.2f * p, t / dur, 10, 11);
+        for (int i = 0; i < 6; i++) { float a = TAU * i / 6, c = cos(a), d = sin(a), o = ease((t - 2) / 3); gem(m, c * 1.7f * k, -0.45f, d * 1.7f * k, c * 0.45f, 0.89f, d * 0.45f, 0.6f * o, 0.9f * o * k, 0.22f * o * k, a, out); }
+        m.wave(0, -0.9f, 0, 0, 1, 0, 2.6f * k, clamp(t / dur * 1.6f), MAGENTA);
+        m.light(0, 0, 0, 1.5f * k, MAGENTA, span(t, 0, 1, 3, 8));
+        motes(m, 0, 0, 0, 2.2f * k, t / dur, 10, 11);
     }
 
     // ------------------------------------------------------------------ Blinding Flash
@@ -391,20 +406,28 @@ final class DemonLightSpells extends MagicArt {
         }
     }
 
-    /** Magic breaks on the body: a six-sided pane bursts into black triangles. */
+    /** The beam's end: a great triangle of black glass stands on the point, breaks in six pieces and splits the light into a fan of hard rays. */
     private void glassBreaks(MagicMesh m, float t, float dur, float p) {
-        float out = 1 - smooth((t - dur * 0.55f) / (dur * 0.45f)), e = ease(t / dur * 1.4f);
-        p *= 1.7f;
-        for (int i = 0; i < 6; i++) {
-            float a = TAU * i / 6, b = TAU * (i + 1) / 6;
-            m.facing(0, 0, 0, S);
-            float rx = S[3], rz = S[5], r = 1.5f * p, go = (0.25f + 1.5f * e) * p, c = cos((a + b) / 2), d = sin((a + b) / 2);
-            float x0 = rx * c * go, y0 = d * go, z0 = rz * c * go;
-            blade(m, x0, y0, z0, rx * c * r * (1 - 0.4f * e), d * r * (1 - 0.4f * e), rz * c * r * (1 - 0.4f * e), 0.46f * p * (1 - 0.6f * e), 0.75f, i % 2 == 0 ? PLUM : BLACK, PALE, out);
+        float out = 1 - smooth((t - dur * 0.6f) / (dur * 0.4f)), e = ease((t - 2) / (dur - 2)), up = ease((t + 1) / 3);
+        float k = Math.max(1.1f, Math.min(1.7f, p)), r = 2.1f * k * up, y = 0.4f;
+        m.facing(0, y, 0, S);
+        float rx = S[3], rz = S[5], uy = S[7], ux = S[6], uz = S[8];
+        for (int i = 0; i < 6; i++) {                                               // the triangle, each side in two halves
+            int side = i / 2; float a0 = PI / 2 + TAU * side / 3, a1 = a0 + TAU / 3, f0 = (i % 2) * 0.5f, f1 = f0 + 0.5f, n = a0 + TAU / 6, turn = (i % 2 == 0 ? -0.6f : 0.6f) * e, drift = 1.2f * k * e;
+            float x0 = mix(cos(a0), cos(a1), f0) * r, y0 = mix(sin(a0), sin(a1), f0) * r, x1 = mix(cos(a0), cos(a1), f1) * r, y1 = mix(sin(a0), sin(a1), f1) * r;
+            float cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hx = (x1 - x0) / 2, hy = (y1 - y0) / 2, qx = hx * cos(turn) - hy * sin(turn), qy = hx * sin(turn) + hy * cos(turn);
+            cx += cos(n) * drift; cy += sin(n) * drift;
+            float ax = cx - qx, ay = cy - qy;
+            blade(m, rx * ax + ux * ay, y + uy * ay, rz * ax + uz * ay, rx * 2 * qx + ux * 2 * qy, uy * 2 * qy, rz * 2 * qx + uz * 2 * qy, 0.26f * k, 0.5f, i % 2 == 0 ? PLUM : BLACK, PALE, out);
         }
-        star(m, 0, 0, 0, 0.2f * p + 0.9f * p * e, 0.4f * p + 2.3f * p * e, 0.2f * p, 0.5f, 6, out);
-        m.light(0, 0, 0, 1.8f * p, MAGENTA, span(t, 0, 1, 2, 7));
-        motes(m, 0, 0, 0, 2.4f * p, t / dur, 10, 23);
+        for (int i = 0; i < 5; i++) {                                               // the light it splits, thrown up and out in a fan
+            float a = -PI / 2 + (i - 2) * 0.62f, l = 3.4f * k * ease((t - 1.5f) / 4), c = cos(a), d = -sin(a) * 0.55f + 0.25f;
+            blade(m, 0, y, 0, rx * c * l + ux * d * l, uy * d * l, rz * c * l + uz * d * l, 0.2f * k, 0.8f, i % 2 == 0 ? MAGENTA : DEEP, i % 2 == 0 ? PALE : LILAC, out);
+        }
+        for (int i = 0; i < 6; i++) { float a = TAU * i / 6 + 0.5f, go = (0.4f + 2.0f * e) * k, c = cos(a), d = sin(a), dx = rx * c + ux * d, dy = uy * d, dz = rz * c + uz * d, w = (1 - 0.5f * e) * k;
+            gem(m, dx * go, y + dy * go, dz * go, dx, dy, dz, 0.3f * w, 0.75f * w, 0.24f * w, a + e * 3, out * up); }
+        m.light(0, y, 0, 1.8f * k, MAGENTA, span(t, 0, 1, 2, 7));
+        motes(m, 0, y, 0, 2.4f * k, t / dur, 10, 23);
     }
 
     // ------------------------------------------------------------------ Purging Light

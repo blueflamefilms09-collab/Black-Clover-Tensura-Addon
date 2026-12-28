@@ -227,13 +227,17 @@ final class SpikeSpells extends MagicArt {
         m.sign(SOFT, false, 0, 0.02f, 0, 0, 1, 0, r * 1.3f, 0, alpha(CRACKC, 0.6f * left * smooth(t / 6)));
         for (int i = 0, n = m.some(24, 14); i < n; i++) {
             boolean big = i % 5 == 2;
-            float q = r * 0.93f * (float) Math.sqrt((i + 0.6f) / n), a = i * 2.39996f, x = cos(a) * q, z = sin(a) * q, at = t - q * 0.9f, fall = clamp(at / 5), s = (big ? 1.8f : 0.95f + 0.25f * rnd(i, 3)) * smooth((at + 2) / 3) * left;
+            float q = r * 0.93f * (float) Math.sqrt((i + 0.6f) / n), a = i * 2.39996f, x = cos(a) * q, z = sin(a) * q, at = t - q * 0.9f, fall = clamp(at / 5), s = (big ? 2.5f : 1.3f + 0.35f * rnd(i, 3)) * smooth((at + 2) / 3) * left;
             if (s < 0.05f) continue;
-            float hop = beat < 8 ? (0.35f + 0.5f * rnd(i, 8)) * (float) Math.sin(PI * beat / 8) * (at > 6 ? 1 : 0) : 0, y = 0.33f * s + (1 - fall * fall) * 3.0f + hop, turn = i * 1.9f + hop * 2.5f + (1 - fall) * 5;
-            star(m, x, y, z, s, turn, (big ? 0.24f : 0.16f) * s / (big ? 1.8f : 1.07f));
+            float hop = beat < 8 ? (0.6f + 0.9f * rnd(i, 8)) * (float) Math.sin(PI * beat / 8) * (at > 6 ? 1 : 0) : 0, y = 0.33f * s + (1 - fall * fall) * 3.0f + hop, turn = i * 1.9f + hop * 2.5f + (1 - fall) * 5;
+            star(m, x, y, z, s, turn, (big ? 0.34f : 0.21f) * s / (big ? 2.5f : 1.45f));
             if (big) crack(m, x, 0, z, 0.8f * s * fall, i, left);
         }
-        for (int i = 0, n = m.some(10, 7); i < n; i++) { float a = i * TAU / n + 0.2f, g = ease((t - 2 - 0.4f * i) / 3) * left; if (g <= 0) continue; float c = cos(a), s = sin(a), h = (1.25f + 0.3f * (i % 2)) * g; spike(m, c * r, -0.05f, s * r, c * h * 0.4f, h, s * h * 0.4f, 0.17f, a, 1); slab(m, c * r * 0.92f, 0.08f, s * r * 0.92f, a, 0.5f * g, 0.3f * g, 0.24f * g, left); }
+        for (int i = 0, n = m.some(10, 7); i < n; i++) { float a = i * TAU / n + 0.2f, g = ease((t - 2 - 0.4f * i) / 3) * left; if (g <= 0) continue; float c = cos(a), s = sin(a), h = (2.2f + 0.6f * (i % 2)) * g; spike(m, c * r, -0.05f, s * r, c * h * 0.4f, h, s * h * 0.4f, 0.27f, a, 1); slab(m, c * r * 0.92f, 0.08f, s * r * 0.92f, a, 0.5f * g, 0.3f * g, 0.24f * g, left); }
+        for (int i = 0; i < 3; i++) {                                                               // three giant irons that stand over the bed
+            float a = i * TAU / 3 + 0.5f, g = ease((t - 4 - 2 * i) / 4), drop = 1 - g, s = 4.2f * smooth((t - 3 - 2 * i) / 3) * left, hop = beat < 8 && t > 14 ? 0.5f * (float) Math.sin(PI * beat / 8) : 0;
+            if (s > 0.05f) star(m, cos(a) * r * 0.55f, 0.33f * s + drop * drop * 3 + hop, sin(a) * r * 0.55f, s, i * 2.1f + drop * 4, 0.34f * s / 4.2f * 1.4f);
+        }
         if (beat < 9 && t > 8) { ripple(m, 0, 0.12f, 0, 0, 1, 0, r * 1.1f, beat / 9, COLD); for (int i = 0; i < 6; i++) { float a = i * 2.4f + (int) (t / 16), q = r * 0.7f * (float) Math.sqrt(rnd(i, (int) (t / 16))); sparks(m, cos(a) * q, 0.4f, sin(a) * q, 0.9f, beat / 9, 5, i, WHITE, COLD); } }
     }
 
@@ -285,12 +289,14 @@ final class SpikeSpells extends MagicArt {
         float run = 0.8f + 10.2f * clamp((t + 2) / 14);
         for (int o = 0; o < 2; o++) { for (int i = 0; i <= 20; i++) { float x = 0.6f + (run - 0.6f) * i / 20f; m.point(x, 0.04f + 0.01f * o, 0.22f * sin(x * 4.1f) * (o == 0 ? 1 : -0.6f), (o == 0 ? 0.2f : 0.1f), alpha(CRACKC, left)); } m.blade(RIBBON, false, 0, 0.5f, 0, 0, 1); }
         for (int i = 0; i < 6; i++) {
-            float x = 1.5f + 1.8f * i, t0 = t - 2 * i, g = ease((t0 - 5) / 3.2f), h = (1.55f + 0.62f * i) * g, sink = (1 - left) * h; if (t0 <= 0) continue;
+            float x = 1.5f + 1.8f * i, t0 = t - 2 * i, g = ease((t0 - 5) / 3.2f), h = (1.5f + 0.85f * i) * g, sink = (1 - left) * h; if (t0 <= 0) continue;
             float side = i % 2 == 0 ? 1 : -1;
             crack(m, x, 0, 0, 1.1f * ease(t0 / 5), i, left);
             if (g <= 0) { for (int k = 0; k < 3; k++) slab(m, x + 0.25f * (k - 1), 0.1f * t0 / 5, side * 0.2f * (k - 1), k * 2.1f, 0.35f, 0.22f, 0.2f, 1); continue; }
-            grown(m, x - 0.25f, -0.15f - sink, side * 0.12f, 0.32f * h, h, side * 0.1f * h, 0.30f + 0.022f * i, i * 1.1f, 1);
-            for (int s = -1; s < 2; s += 2) { float q = h * (0.66f + 0.14f * rnd(i, s + 2)); spike(m, x - 0.1f * s, -0.1f - sink, s * 0.55f, 0.18f * q, q * 0.72f, s * q * 0.82f, 0.25f, i + s, 1); float w = s * (0.95f + 0.34f * i) * ease((t0 - 5.5f) / 3); if (g > 0.05f) { spike(m, x + 0.4f * s, -0.15f - sink, w, 0.15f * q, q * 0.75f, s * q * 0.5f, 0.23f, i + s + 3, 1); slab(m, x + 0.4f * s, 0.12f, w * 1.12f, s * PI / 2, 0.6f * g, 0.34f * left, 0.3f, 1); } }
+            grown(m, x - 0.25f, -0.15f - sink, side * 0.6f, 0.15f * h, h, side * 0.55f * h, 0.34f + 0.035f * i, i * 1.1f, 1);      // leaning out, turn about, so each shows past the one before
+            float q = h * 0.45f;
+            spike(m, x + 0.1f, -0.1f - sink, -side * 0.45f, 0.1f * q, q * 0.8f, -side * q * 0.7f, 0.2f, i, 1);
+            slab(m, x + 0.3f, 0.12f, side * 1.0f, side * PI / 2, 0.6f * g, 0.34f * left, 0.3f, 1);
             heave(m, x, -sink * 0.2f, 0, 1.25f, 6, i, g, left);
             clods(m, x, 0.1f, 0, 1.8f, (t0 - 5) / 15, 7, i);
             dust(m, x, 0, 0, 1.0f, (t0 - 5) / 14, 4, i);
@@ -318,14 +324,14 @@ final class SpikeSpells extends MagicArt {
         for (int i = -3; i <= 3; i++) {
             float z = i * 1.2f, at = t - 1.2f * Math.abs(i), g = ease((at - 3) / 4) * left, k = 1 + 0.1f * poke * (i % 2 == 0 ? 1 : 0); if (at <= 0) continue;
             crack(m, 0, 0, z, 0.85f * ease(at / 4), i + 4, left);
-            float h = (2.85f + 0.4f * rnd(i + 3, 1)) * g * k;
+            float h = (i % 2 == 0 ? 3.2f : 2.8f) * g * k;
             if (g > 0) {
-                spike(m, -0.3f, -0.15f, z - 0.75f, 0.3f * h, h, 0.56f * h, 0.26f, i, 1);          // the X
-                spike(m, 0.1f, -0.15f, z + 0.75f, 0.12f * h, h * 0.94f, -0.56f * h, 0.26f, i + 2, 1);
-                float q = (2.0f + 0.4f * rnd(i + 3, 5)) * g * k;
-                spike(m, -0.2f, 0, z + 0.3f, q * 0.86f, q * 0.5f, 0.1f * q, 0.18f, i + 4, 1);   // levelled at the foe
-                spike(m, 0.25f, -0.1f, z - 0.25f, -0.25f * q, q * 0.55f, -0.12f * q, 0.13f, i + 5, 1);
+                spike(m, -0.8f, -0.15f, z - 0.7f, 0.42f * h, h, 0.5f * h, 0.27f, i, 1);          // the X, seen from the end an A
+                spike(m, 0.8f, -0.15f, z + 0.7f, -0.42f * h, h, -0.5f * h, 0.27f, i + 2, 1);
+                float q = 2.3f * g * k;
+                spike(m, 0.1f, 0.85f * g, z, q, 0.12f * q, 0, 0.2f, i + 4, 1);                    // one level row of points at the foe
             }
+            if (i < 3) { float on = ease((t - 6) / 4) * left; if (on > 0) band(m, 0, 1.3f, z, 0, 1.3f, z + 1.2f * on, 0.16f, 0xFF5C6577, STEEL); }
             slab(m, 0.65f, 0.1f * g + 0.04f, z, 0, 0.62f * g, 0.34f * smooth(at / 3) * left, 0.5f, 1);
             slab(m, -0.6f, 0.1f * g + 0.04f, z + 0.55f, PI, 0.5f * g, 0.27f * smooth(at / 3) * left, 0.36f, 1);
             if (at > 3 && at < 16) { clods(m, 0, 0.1f, z, 1.1f, (at - 3) / 13, 4, i + 9); dust(m, 0, 0, z, 0.9f, (at - 3) / 14, 3, i); }
@@ -487,25 +493,25 @@ final class SpikeSpells extends MagicArt {
     /** Eight jointed spikes rise round the foe and hook over its head into a cage, barbs turned inward; they snap shut and hold. */
     private static void snare(MagicMesh m, float t, float dur, float r) {
         float left = 1 - smooth((t - dur + 7) / 7), up = ease(t / 4), shut = ease((t - 3) / 3.5f), sink = 1.2f * (1 - left); if (left <= 0) return;
-        float R = Math.max(1.35f, r * 1.05f), squeeze = t > 10 ? 0.04f * (float) Math.max(0, Math.sin(t * 0.42f)) : 0;
+        float R = Math.max(1.55f, r * 1.1f), squeeze = t > 10 ? 0.04f * (float) Math.max(0, Math.sin(t * 0.42f)) : 0;
         crack(m, 0, 0, 0, R * 1.5f * ease(t / 4), 6, left);
         for (int i = 0; i < 8; i++) {
-            float a = i * TAU / 8 + 0.39f, c = cos(a), s = sin(a), h = 2.05f * up, open = mix(R * 1.45f, R * (0.98f - squeeze), shut);
+            float a = i * TAU / 8 + 0.39f, c = cos(a), s = sin(a), h = 2.9f * up, open = mix(R * 1.45f, R * (0.98f - squeeze), shut);
             float mx = c * open, mz = s * open, my = h - sink;
             float bl = len(mx - c * R, h, mz - s * R);
-            profile(); turn(0, 0.28f, DARK, BAR); turn(bl * 0.36f, 0.14f, DARK, BAR); turn(bl * 0.4f, 0.24f, DARK, BAR); turn(bl * 0.72f, 0.12f, DARK, BAR); turn(bl * 0.76f, 0.21f, DARK, BAR); turn(bl * 1.04f, 0.13f, DARK, BAR);
+            profile(); turn(0, 0.42f, DARK, 0xFF8791A6); turn(bl * 0.36f, 0.22f, DARK, 0xFF8791A6); turn(bl * 0.4f, 0.37f, DARK, STEEL); turn(bl * 0.72f, 0.18f, DARK, 0xFF8791A6); turn(bl * 0.76f, 0.32f, DARK, STEEL); turn(bl * 1.04f, 0.2f, DARK, 0xFF8791A6);
             lathe(m, c * R, -0.1f - sink, s * R, mx - c * R, h, mz - s * R, 5, a, 1);
-            float tx = mix(c * R * 1.2f, -c * 0.16f, shut), ty = mix(3.4f, 3.15f + 0.14f * (i % 2), shut) * up - sink, tz = mix(s * R * 1.2f, -s * 0.16f, shut);
-            spike(m, mx, my, mz, tx - mx, ty - my, tz - mz, 0.17f, a, 1);
-            float b = ease((t - 6 - 0.3f * i) / 3) * left, l = 0.7f * b;
+            float tx = mix(c * R * 1.2f, -c * 0.16f, shut), ty = mix(4.8f, 4.4f + 0.2f * (i % 2), shut) * up - sink, tz = mix(s * R * 1.2f, -s * 0.16f, shut);
+            spike(m, mx, my, mz, tx - mx, ty - my, tz - mz, 0.27f, a, 1);
+            float b = ease((t - 6 - 0.3f * i) / 3) * left, l = 0.85f * b;
             spike(m, mix(c * R, mx, 0.72f), h * 0.72f - sink, mix(s * R, mz, 0.72f), -c * l, 0.1f * l, -s * l, 0.1f, a, 1);
             spike(m, mix(c * R, mx, 0.4f), h * 0.4f - sink, mix(s * R, mz, 0.4f), c * l - s * l * 0.7f, 0.25f * l, s * l + c * l * 0.7f, 0.1f, a, 1);
-            spike(m, mx, my, mz, c * 0.85f * up, 0.45f * up, s * 0.85f * up, 0.14f, a, left);
+            spike(m, mx, my, mz, c * 0.9f * up, (i % 2 == 0 ? 0.9f : 0.3f) * up, s * 0.9f * up, 0.23f, a, left);
             spike(m, c * (R + 0.45f), -0.1f - sink, s * (R + 0.45f), c * 0.5f * up, 0.8f * up, s * 0.5f * up, 0.13f, a, 1);
             if (i % 2 == 0) slab(m, c * (R + 0.35f), 0.08f, s * (R + 0.35f), a, 0.55f * up, 0.3f * up, 0.25f, left);
         }
         float e = (t - 6) / 9;
-        if (e > 0 && e < 1) { flash(m, 0, 3.1f - sink, 0, 1.0f, e, 3); ripple(m, 0, 3.1f, 0, 0, 1, 0, 2.2f, e, WHITE); ripple(m, 0, 0.12f, 0, 0, 1, 0, R * 2.2f, e, DUST); }
+        if (e > 0 && e < 1) { flash(m, 0, 4.4f - sink, 0, 1.3f, e, 3); ripple(m, 0, 4.4f, 0, 0, 1, 0, 2.2f, e, WHITE); ripple(m, 0, 0.12f, 0, 0, 1, 0, R * 2.2f, e, DUST); }
         clods(m, 0, 0.1f, 0, R * 1.3f, t / 14, 10, 2);
         dust(m, 0, 0, 0, R * 1.2f, t / 14, 8, 4);
     }
@@ -518,22 +524,22 @@ final class SpikeSpells extends MagicArt {
         float beat = t % 10;
         for (int i = 0, n = m.some(10, 7); i < n; i++) {                                            // the border of rosettes
             float a = i * TAU / n, g = ease((t - 0.5f * i) / 4) * left; if (g <= 0) continue;
-            rosette(m, cos(a) * r * 0.92f, sin(a) * r * 0.92f, 1.45f * k * g, i, m.some(6, 5));
+            rosette(m, cos(a) * r * 0.92f, sin(a) * r * 0.92f, 1.75f * k * g, i, m.some(6, 5));
         }
         for (int i = 0, n = m.some(6, 4); i < n; i++) {                                             // the flowers
             float a = i * TAU / n + 0.55f, q = r * (i % 2 == 0 ? 0.62f : 0.38f), x = cos(a) * q, z = sin(a) * q, g = ease((t - 4 - 1.5f * i) / 6) * left; if (g <= 0) continue;
-            float h = (2.7f + 1.3f * rnd(i, 2)) * k * g, sway = 0.12f * sin(t * 0.12f + i * 2), bloom = ease((t - 9 - 1.5f * i) / 5) * left * (1 + 0.18f * (float) Math.max(0, Math.sin(PI * beat / 4)) * (beat < 4 ? 1 : 0));
-            spike(m, x, -0.1f, z, sway * 1.2f, h * 1.2f, sway * 0.6f, 0.15f * k, i, 1);
+            float h = (4.0f + 1.8f * rnd(i, 2)) * k * g, sway = 0.12f * sin(t * 0.12f + i * 2), bloom = ease((t - 9 - 1.5f * i) / 5) * left * (1 + 0.18f * (float) Math.max(0, Math.sin(PI * beat / 4)) * (beat < 4 ? 1 : 0));
+            spike(m, x, -0.1f, z, sway * 1.2f, h * 1.2f, sway * 0.6f, 0.28f * k, i, 1);
             float hx = x + sway, hz = z + sway * 0.5f;
-            rock(m, hx, h, hz, 0.34f * k * bloom, i + t * 0.02f, DARK, STEEL);
-            for (int j = 0, c = m.some(12, 9); j < c; j++) { float dx = way(j, c, 0), dy = way(j, c, 1), dz = way(j, c, 2), l = 1.1f * k * bloom; spike(m, hx + dx * 0.1f, h + dy * 0.1f, hz + dz * 0.1f, dx * l, dy * l, dz * l, 0.13f * k, j, 1); }
+            rock(m, hx, h, hz, 0.58f * k * bloom, i + t * 0.02f, DARK, STEEL);
+            for (int j = 0, c = m.some(12, 9); j < c; j++) { float dx = way(j, c, 0), dy = way(j, c, 1), dz = way(j, c, 2), l = 1.75f * k * bloom; spike(m, hx + dx * 0.1f, h + dy * 0.1f, hz + dz * 0.1f, dx * l, dy * l, dz * l, 0.22f * k, j, 1); }
             rosette(m, x, z, 0.62f * k * g, i + 20, 4);
         }
         for (int i = 0, n = r < 2 ? 0 : m.some(9, 5); i < n; i++) {                                 // the stabbing points
             float life = 20, at = t - 4 - 2.1f * i; if (at < 0) continue;
             int turn = (int) (at / life) * 29 + i; float f = at % life, a = turn * 2.39996f, q = r * 0.82f * (float) Math.sqrt(rnd(turn, 2)), x = cos(a) * q, z = sin(a) * q;
-            float up = f < 3 ? 0.1f * f / 3 : ease((f - 3) / 2.2f), down = 1 - smooth((f - life + 6) / 6), h = (2.1f + 0.8f * rnd(turn, 5)) * k * up * down * left;
-            spike(m, x, -0.1f, z, 0.35f * (rnd(turn, 3) - 0.5f) * h, h, 0.35f * (rnd(turn, 4) - 0.5f) * h, 0.2f * k, a, 1);
+            float up = f < 3 ? 0.1f * f / 3 : ease((f - 3) / 2.2f), down = 1 - smooth((f - life + 6) / 6), h = (3.1f + 1.1f * rnd(turn, 5)) * k * up * down * left;
+            spike(m, x, -0.1f, z, 0.35f * (rnd(turn, 3) - 0.5f) * h, h, 0.35f * (rnd(turn, 4) - 0.5f) * h, 0.3f * k, a, 1);
             slab(m, x + 0.35f, 0.07f, z, 0, 0.6f, 0.22f * up * down * left, 0.18f, 1);
             slab(m, x - 0.3f, 0.07f, z + 0.2f, 2.6f, 0.5f, 0.19f * up * down * left, 0.16f, 1);
             if (f > 3 && f < 12) { float e = (f - 3) / 9; sparks(m, x, 0.3f, z, 1.0f, e, 7, turn, WHITE, COLD); ripple(m, x, 0.08f, z, 0, 1, 0, 1.1f, e, DUST); }

@@ -11,6 +11,21 @@ R['frill'] = ramp('582478 7E3A9C A456BC C878DA E8A8F2')            # gills and c
 R['dark'] = ramp('0C0620 1A0E34 28184A 3A2664 4C3880')             # eyes, mouth
 R['shine'] = ramp('D8CCFF ECE4FF FFFFFF FFFFFF FFFFFF')
 
+_paint = L.paint
+def paint(f, light):
+    # a slime block's look: every face of the clear gel has a dark rim and a square shine by one corner
+    out = _paint(f, light)
+    if f['mat'] in ('gel', 'belly', 'frill'):
+        h, w = light.shape; y, x = np.mgrid[0:h, 0:w]
+        if min(h, w) >= 3:
+            edge = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) < 1
+            out[edge] = (out[edge] * np.array([.52, .44, .70])).astype(out.dtype)
+        if min(h, w) >= 5 and f['mat'] != 'frill':
+            s = max(1, min(h, w) // 5); shine = (x >= 1) & (x <= s + 1) & (y >= 1) & (y <= s)
+            out[shine] = (out[shine] * .25 + np.array([255, 250, 255]) * .75).astype(out.dtype)
+    return out
+L.paint = paint
+
 def cube(b, x, y, z, w, h, d, mat, art=None, rot=(0, 0, 0), at=None): box(b, x, y - h / 2, z, w, h, d, mat, rot=rot, at=at, art=art)      # y = middle
 
 # ---------------------------------------------------------------- the salamander: stands on y 0, looks +z, about 14 ahead of its middle and 27 behind

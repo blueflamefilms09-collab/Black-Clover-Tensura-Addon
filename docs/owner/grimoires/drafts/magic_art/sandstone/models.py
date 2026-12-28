@@ -138,22 +138,25 @@ cube(b,0,-3,0,8,4,8,'plate'); cube(b,.8,1,0,6,3,7,'plate'); cube(b,0,-4,0,9,1.6,
 model('sandstone_shellseg'); b = bone('c',-1,0,0,0)
 cube(b,0,0,0,12,7,3.4,'ashlar'); cube(b,0,6.4,-1,11,6,3,'side',rot=(-14,0,0),at=(0,6.4,-1)); cube(b,0,11.8,-2.6,9,5,2.8,'chisel',rot=(-30,0,0),at=(0,11.8,-2.6)); cube(b,0,16,-5,7,3,2.6,'ashlar',rot=(-46,0,0),at=(0,16,-5))
 
-# ------------------------------------------------ the sphinx: lies couched, rises on its paws. Joints: body, head, two forepaws, hind, tail
+# ------------------------------------------------ the sphinx: a couched lion, paws stretched forward, haunches folded, a king's striped headdress. Joints: body, head, two forepaws, hind, tail
 model('sandstone_sphinx')
-body = bone('body',-1,0,8,0); head = bone('head',body,0,20,9); fr = bone('foreR',body,-7,9,8); fl = bone('foreL',body,7,9,8); hind = bone('hind',body,0,8,-12); tail = bone('tail',hind,0,6,-20)
-cube(body,0,3,-4,15,13,24,'side'); cube(body,0,15.5,-5,11,2.4,20,'ashlar'); cube(body,0,3,9,17,15,9,'side'); cube(body,0,5,13.4,12,10,2,'chisel'); cube(body,0,15,9,14,6,8,'side')
-cube(body,0,17,12.4,13,3,3,'gold'); cube(body,0,15,13.4,9,2.2,2,'blue'); cube(body,0,13,14,5,2,1.4,'gold')
-mirror(lambda s: cube(body,s*8,8,-6,1.4,5,18,'terra'))
+body = bone('body',-1,0,8,0); head = bone('head',body,0,26,10); fr = bone('foreR',body,-6,6,8); fl = bone('foreL',body,6,6,8); hind = bone('hind',body,0,8,-14); tail = bone('tail',hind,7,3,-24)
+# the long low back, sloping up to an upright chest
+cube(body,0,3,-10,14,13,24,'side'); cube(body,0,15.6,-9,10,2,20,'ashlar'); cube(body,0,3,3,16,16,11,'side'); cube(body,0,17,6,13,8,8,'side')
+cube(body,0,19,10.6,14,3,1.6,'gold'); cube(body,0,16.6,10.4,12,2.4,1.4,'blue'); cube(body,0,14.4,10.2,10,2.2,1.2,'gold')
 for bn, s in ((fr,-1),(fl,1)):
-    cube(bn,s*7,3,9,6,9,7,'side'); cube(bn,s*7,0,16,6,6,14,'ashlar'); cube(bn,s*7,0,23.6,6.6,4.4,3,'top')
-    for k in (-2,0,2): cube(bn,s*7+k,0,25.4,1.2,2.2,1.2,'gold')
-    cube(bn,s*7,5.6,12,6.4,1.6,4,'gold')
-mirror(lambda s: (cube(hind,s*9,2,-13,6,12,13,'side'), cube(hind,s*9.6,0,-6,5,5,10,'ashlar'), cube(hind,s*12,7,-13,.8,6,7,'chisel')))
-cube(tail,0,3,-20,4,4,9,'side'); cube(tail,6,1,-24,10,3,3,'side'); cube(tail,11,1,-19,3,3,9,'side'); cube(tail,11,.6,-13,4.4,4.4,4.4,'gold')
-# head: the face, the striped headdress with its flaring lappets, a cobra on the brow, a beard
-cube(head,0,20,11,11,11,9,'face'); cube(head,0,30,9.6,14,4,12,'stripes'); cube(head,0,34,8,11,2.4,9,'stripes'); cube(head,0,24,6.4,17,9,4,'stripes')
-mirror(lambda s: (cube(head,s*7.6,19,10.4,4.4,13,5,'stripes'), cube(head,s*8.4,12,13,4,9,3,'stripes'), cube(head,s*9.6,22,8,3,8,4,'stripes')))
-cube(head,0,30,16,10,2.4,1.2,'gold'); cube(head,0,31.4,16.6,2.6,5,2,'gold'); cube(head,0,35.6,17.2,3.6,2.4,2.4,'blue'); cube(head,0,14.6,15,3.4,6,2.6,'stripes'); cube(head,0,13,15,4.2,2,3,'gold')
+    cube(bn,s*7,0,8,5.6,11,7,'sand'); cube(bn,s*6.6,0,19,5,5,18,'sand'); cube(bn,s*6.6,0,29,6,4.2,4,'ashlar')
+    for k in (-2,0,2): cube(bn,s*6.6+k,0,31.4,1,2,1,'dark')
+    cube(bn,s*6.6,4.6,14,5.4,1,3,'gold')
+mirror(lambda s: (cube(hind,s*8.4,0,-17,6,15,13,'sand'), cube(hind,s*8.6,13,-18,5,4,10,'sand'), cube(hind,s*9.6,0,-8,5,4.6,15,'sand'), cube(hind,s*9.6,0,1.4,5.6,3.6,4,'ashlar')))
+cube(tail,6,0,-24.5,4,3.4,5,'side'); cube(tail,10,0,-24,6,3,3,'side'); cube(tail,13,0,-17,3,3,15,'side'); cube(tail,13,0,-8.6,4.6,4.6,4.6,'gold')
+# head: a broad face in the frame of the headdress, which widens in steps down to the shoulders
+cube(head,0,19.5,13,12,12,8,'face')
+cube(head,0,31.5,11,13,4,11,'stripes'); cube(head,0,35.1,10,9,2.4,8,'stripes')
+mirror(lambda s: (cube(head,s*7,25.5,11.4,3.4,8,7,'stripes'), cube(head,s*8.8,19.5,11,3.6,9,6,'stripes'), cube(head,s*10.6,15.5,10,3.4,8,5,'stripes'), cube(head,s*6.6,10.5,13.2,4.6,11,2.4,'stripes')))
+cube(head,0,20.5,7,15,13,4,'stripes'); cube(head,0,12.5,5,6,9,4,'stripes')
+cube(head,0,30.9,17,11.6,2,1.4,'gold'); cube(head,0,32.1,17.2,2.4,4.6,1.8,'gold'); cube(head,0,35.9,17.6,3.4,2.4,2.2,'blue')
+cube(head,0,14.5,16,3.4,5.4,2.4,'stripes'); cube(head,0,13.1,16,4.2,1.8,3,'gold')
 
 # share pixels between faces that look alike
 for f in F:

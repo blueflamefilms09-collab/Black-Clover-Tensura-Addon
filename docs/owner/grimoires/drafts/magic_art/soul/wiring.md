@@ -16,5 +16,7 @@ Sources: blackclover.fandom.com/wiki/Soul_Magic (blocked, search summaries only)
 sportskeeda.com "black-clover-334-spoilers-reveal-lucius-soul-magic". The attribute_* pages and the soul_wisps / bind / harvest / ascension /
 chill / spirit_drain / ward pages have no anime source; they follow the mod's code and descriptions.
 
-Not happy with: thin seen from behind at long range: spirit_drain's flight, soul_bind's pulse, the soul_cut blade far down the line.
+Not happy with: Soul Flame Bolt and Spirit Drain are still small from behind near the end of their long range (the skull swells and arcs up, the drain soul has filled wings); the soul_cut blade far down the line is thin.
 First-person view and movement were not checked (the film only has cameras behind and beside the caster).
+
+Rows note: Soul Magic (book_soul). ultimate_soul is drawn by another system. A SOUL_FX1 that is not named is only the book's little circle and keeps its look; where it is named, cast() draws nothing for that circle.

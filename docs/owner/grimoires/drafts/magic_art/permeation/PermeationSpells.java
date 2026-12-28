@@ -40,8 +40,8 @@ final class PermeationSpells extends MagicArt {
 
     /** A bright bar with a dark hem, so it reads on sky and on grass. */
     private static void beam2(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, float half, int col, float left) {
-        line(m, x0, y0, z0, x1, y1, z1, half * 2.1f, alpha(INK, 0.8f * left));
-        line(m, x0, y0, z0, x1, y1, z1, half, alpha(col, left));
+        line(m, x0, y0, z0, x1, y1, z1, half * 2.7f, alpha(INK, 0.8f * left));
+        line(m, x0, y0, z0, x1, y1, z1, half * 1.6f, alpha(col, left));
     }
 
     /** A flat ring of {@code n} sides between two radii, in the plane of u and v. */
@@ -58,12 +58,15 @@ final class PermeationSpells extends MagicArt {
         }
     }
 
-    /** One ring of the magic: dark outside, coloured inside, a white hair between. Squares are given by their half side. */
+    /** One ring of the magic: a filled skin, a broad coloured band, dark outside and a white hair. Squares are given by their half side. */
     private static void frame(MagicMesh m, float x, float y, float z, int plane, int n, float turn, float half, float bar, int col, float left) {
         if (left < 0.03f || half < 0.02f) return;
         float[] a = AX[plane];
         float k = n == 4 ? 1.4142f : 1, r = half * k, w = bar * k;
         if (n == 4) turn += PI / 4;
+        float skin = plane == FLOOR ? 1 : clamp(len3(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z) / half - 1.3f);      // an upright pane near the eye stays open
+        ngon(m, x, y, z, a[0], a[1], a[2], a[3], a[4], a[5], n, turn, 0, Math.max(0, r - w * 3.2f), alpha(col, 0.13f * left * skin));
+        ngon(m, x, y, z, a[0], a[1], a[2], a[3], a[4], a[5], n, turn, Math.max(0, r - w * 3.2f), Math.max(0, r - w), alpha(blend(col, INK, 0.25f), 0.5f * left * (0.4f + 0.6f * skin)));
         ngon(m, x, y, z, a[0], a[1], a[2], a[3], a[4], a[5], n, turn, Math.max(0, r - w * 0.2f), r + w * 0.85f, alpha(INK, 0.85f * left));
         ngon(m, x, y, z, a[0], a[1], a[2], a[3], a[4], a[5], n, turn, Math.max(0, r - w), r + w * 0.15f, alpha(col, left));
         ngon(m, x, y, z, a[0], a[1], a[2], a[3], a[4], a[5], n, turn, Math.max(0, r - w * 0.55f), Math.max(0, r - w * 0.2f), alpha(WHITE, 0.9f * left));
@@ -98,7 +101,7 @@ final class PermeationSpells extends MagicArt {
             if (nx * (m.eye(0) - mx) + ny * (m.eye(1) - my) + nz * (m.eye(2) - mz) <= 0) continue;
             seen |= 1 << f;
             int col = ny > 0 ? blend(fill, WHITE, 0.5f) : axis == 0 ? blend(fill, INK, 0.1f) : ny < 0 ? blend(fill, INK, 0.6f) : blend(fill, INK, 0.42f);
-            float k = Math.min(1, (fill >>> 24) / 255f * 1.3f) * left;
+            float k = Math.min(0.94f, (fill >>> 24) / 255f * 1.9f) * left;
             if (fill >>> 24 == 0) continue;
             col = col & 0xFFFFFF | 0xFF000000;
             float ux = (V[a1] - V[a0]) / 2, uy = (V[a1 + 1] - V[a0 + 1]) / 2, uz = (V[a1 + 2] - V[a0 + 2]) / 2, vx = (V[a3] - V[a0]) / 2, vy = (V[a3 + 1] - V[a0 + 1]) / 2, vz = (V[a3 + 2] - V[a0 + 2]) / 2;
@@ -186,15 +189,16 @@ final class PermeationSpells extends MagicArt {
             for (int i = 0, n = m.some(18, 9); i < n; i++) {                                     // left where it passed, so the road can be read from behind
                 float wx = 1.6f + i * 1.7f, age = t - (wx - 0.7f) / 1.8f;
                 if (wx > x - 0.6f) break;
-                float a = i * 0.95f + s * PI + age * 0.12f, r = 1.0f + 0.5f * ease(age / 10), y = sin(a) * r * 0.85f, z = cos(a) * r, l = out * clamp((17 - age) / 8);
+                float a = i * 0.95f + s * PI + age * 0.12f, r = 1.3f + 0.6f * ease(age / 10), y = sin(a) * r * 0.85f, z = cos(a) * r, l = out * clamp((17 - age) / 8);
                 if (i > 0) beam2(m, px, py, pz, wx, y, z, 0.045f, col, Math.min(l, pl));
-                float h = 0.3f * clamp(age / 2 + 0.4f);
+                float h = 0.46f * clamp(age / 2 + 0.4f);
                 gbox(m, wx, y, z, a * 2, h, h, h, alpha(col, 0.65f), rim, l);
                 px = wx; py = y; pz = z; pl = l;
             }
         }
-        gbox(m, x, 0, 0, spin, 0.75f, 0.75f, 0.75f, alpha(CYAN, 0.4f), WHITE, out);
-        box(m, x, 0, 0, cos(-spin) * 0.3f, 0, sin(-spin) * 0.3f, 0, 0.3f, 0, -sin(-spin) * 0.3f, 0, cos(-spin) * 0.3f, DEEP, WHITE, out);
+        gbox(m, x, 0, 0, spin, 1.15f, 1.15f, 1.15f, alpha(CYAN, 0.45f), WHITE, out);
+        box(m, x, 0, 0, cos(-spin) * 0.5f, 0, sin(-spin) * 0.5f, 0, 0.5f, 0, -sin(-spin) * 0.5f, 0, cos(-spin) * 0.5f, DEEP, WHITE, out);
+        ripple(m, 1.6f, 0, 0, ACROSS, 4, 2.2f, t / 9, VIO, 1);
         if (t < 9) scatter(m, 1.5f, 0, 0, 2.2f, t / 9, 18, 0.14f, 3);
     }
 
@@ -204,7 +208,7 @@ final class PermeationSpells extends MagicArt {
         for (int i = 3; i >= 0; i--) {                                                         // the blade and three of its afterimages
             float x = head - i * len * 0.2f;
             if (x < 2) continue;
-            blade(m, x, tilt, 2.7f * (1 - i * 0.08f) * clamp(0.3f + t / 7), i == 0 ? CYAN : i % 2 == 0 ? VIO : DEEP, out * (i == 0 ? 1 : 0.62f - i * 0.13f), i == 0);
+            blade(m, x, tilt, 3.2f * (1 - i * 0.08f) * clamp(0.3f + t / 7), i == 0 ? CYAN : i % 2 == 0 ? VIO : DEEP, out * (i == 0 ? 1 : 0.7f - i * 0.13f), i == 0);
         }
         float gap = 0.08f + 0.34f * span(t, 4, 9, dur - 9, dur), cy = sin(tilt), cz = cos(tilt);
         if (head > 1.6f) {                                                                     // the seam it cut: two hard edges parting, as long as the line
@@ -227,9 +231,9 @@ final class PermeationSpells extends MagicArt {
         float ay = sin(tilt), az = cos(tilt), by = cos(tilt), bz = -sin(tilt);
         float px = 0, po = 0, pi = 0, pa = 0;
         for (int i = 0; i <= 12; i++) {
-            float s = (i - 6) / 6f, round = 1 - s * s, along = s * half, o = round * half * 0.55f, in = round * half * 0.16f - 0.02f * half, qx = x - s * s * half * 0.6f;
+            float s = (i - 6) / 6f, round = 1 - s * s, along = s * half, o = round * half * 0.72f, in = round * half * 0.08f - 0.02f * half, qx = x - s * s * half * 0.6f;
             if (i > 0) {
-                quad(m, px, ay * pa + by * pi, az * pa + bz * pi, qx, ay * along + by * in, az * along + bz * in, qx, ay * along + by * o, az * along + bz * o, px, ay * pa + by * po, az * pa + bz * po, alpha(col, left * 0.72f));
+                quad(m, px, ay * pa + by * pi, az * pa + bz * pi, qx, ay * along + by * in, az * along + bz * in, qx, ay * along + by * o, az * along + bz * o, px, ay * pa + by * po, az * pa + bz * po, alpha(col, left * 0.92f));
                 quad(m, px, ay * pa + by * (pi - (po - pi) * 0.5f), az * pa + bz * (pi - (po - pi) * 0.5f), qx, ay * along + by * (in - (o - in) * 0.5f), az * along + bz * (in - (o - in) * 0.5f), qx, ay * along + by * in, az * along + bz * in, px, ay * pa + by * pi, az * pa + bz * pi, alpha(INK, left * 0.55f));
                 beam2(m, px, ay * pa + by * po, az * pa + bz * po, qx, ay * along + by * o, az * along + bz * o, 0.05f, lead ? WHITE : PALE, left);
                 line(m, px, ay * pa + by * pi, az * pa + bz * pi, qx, ay * along + by * in, az * along + bz * in, 0.035f, alpha(lead ? PALE : col, left));
@@ -263,8 +267,8 @@ final class PermeationSpells extends MagicArt {
         float reach = ease(t / (dur * 0.4f)), out = fade(t, dur, 5);
         float x = mix(0.6f, len - 0.95f, reach), z = mix(1.7f, 0.2f, reach), y = -0.3f + 0.3f * reach;
         PaintFigure.rest(); PaintFigure.bend(2, 0.3f + 0.5f * smooth((t / dur - 0.45f) * 4), 0, 0);
-        HAND.draw(m, x, y, z, 0.078f, PI / 2 + 0.45f * (1 - reach), 0, -99, 99, 0.1f, out < 1 ? alpha(WHITE, 0.075f * out) : WHITE);
-        for (int i = 1; i <= 2; i++) gbox(m, x - 0.75f * i - 0.4f, y - 0.02f * i, z + 0.4f * i, -0.35f, 0.42f, 0.25f, 0.3f, alpha(i == 1 ? CYAN : VIO, 0.35f), i == 1 ? PALE : LILAC, out * (1.1f - i * 0.4f));
+        HAND.draw(m, x, y, z, 0.108f, PI / 2 + 0.45f * (1 - reach), 0, -99, 99, 0.1f, out < 1 ? alpha(WHITE, 0.075f * out) : WHITE);
+        for (int i = 1; i <= 2; i++) gbox(m, x - 1.0f * i - 0.5f, y - 0.02f * i, z + 0.5f * i, -0.35f, 0.56f, 0.34f, 0.42f, alpha(i == 1 ? CYAN : VIO, 0.35f), i == 1 ? PALE : LILAC, out * (1.1f - i * 0.4f));
         float in = t - dur * 0.3f;
         if (in > 0) {
             ripple(m, len - 0.35f, -0.05f, 0, ACROSS, 4, 2.3f, in / 13, CYAN, 1);
@@ -634,7 +638,7 @@ final class PermeationSpells extends MagicArt {
         ripple(m, -0.5f, 0, 0, ACROSS, 6, 2.6f * p, k * 1.2f + 0.08f, PALE, 1);
         ripple(m, 0.6f, 0, 0, ACROSS, 6, 3.3f * p, k * 1.2f - 0.05f, CYAN, 1);
         for (int i = 0; i < 4; i++) {                                                                   // a star of force standing across the blow
-            float a = i * TAU / 4 + PI / 4, far = 3.0f * p * e, fat = 0.55f * p * (1 - k);
+            float a = i * TAU / 4 + PI / 4, far = 3.0f * p * e, fat = 0.95f * p * (1 - k);
             quad(m, 0.2f, sin(a) * 0.4f - cos(a) * fat, cos(a) * 0.4f + sin(a) * fat, 0.2f, sin(a) * far, cos(a) * far, 0.2f, sin(a) * far, cos(a) * far, 0.2f, sin(a) * 0.4f + cos(a) * fat, cos(a) * 0.4f - sin(a) * fat, alpha(PALE, 0.95f * out));
             beam2(m, 0.2f, sin(a) * 0.5f, cos(a) * 0.5f, 0.2f, sin(a) * far, cos(a) * far, 0.04f, WHITE, out * (1 - k * 0.7f));
         }
@@ -647,7 +651,7 @@ final class PermeationSpells extends MagicArt {
         }
         for (int i = 0; i < 9; i++) {
             float a = i * TAU / 9, spread = 1.3f * p * ease(k * 1.5f);
-            beam2(m, 0.5f, sin(a) * 0.3f, cos(a) * 0.3f, 0.7f + 1.1f * e, sin(a) * (0.35f + spread), cos(a) * (0.35f + spread), 0.028f, i % 2 == 0 ? PALE : VIO, out * (1 - k));
+            beam2(m, 0.5f, sin(a) * 0.3f, cos(a) * 0.3f, 0.7f + 1.1f * e, sin(a) * (0.35f + spread), cos(a) * (0.35f + spread), 0.055f, i % 2 == 0 ? PALE : VIO, out * (1 - k));
         }
         for (int i = 0, n = m.some(14, 8); i < n; i++) {                                                // the broken barrier
             float a = i * 2.399f, d = (1.0f + 2.3f * ease(k * 1.2f)) * p, y = sin(a) * d * 0.8f - 1.4f * k * k, z = cos(a) * d, s = 0.24f + 0.18f * rnd(i, 2), spin = t * 0.4f + i;
@@ -725,7 +729,7 @@ final class PermeationSpells extends MagicArt {
             float roll = i == 0 ? 0.75f : i == 1 ? -0.7f : 0.08f, cr = cos(roll), sr = sin(roll), x = -0.15f + i * 0.12f;
             float py = 0, pz = 0, px = 0, pw = 0;
             for (int j = 0; j <= 9; j++) {
-                float s = -1 + 2f * j / 9 * q, bow = (1 - s * s) * 0.5f * r, w = 0.24f * r * (1 - s * s) * (1 - gone) + 0.012f;
+                float s = -1 + 2f * j / 9 * q, bow = (1 - s * s) * 0.5f * r, w = 0.4f * r * (1 - s * s) * (1 - gone) + 0.012f;
                 float z = s * r * cr - bow * sr * 0.5f, y = s * r * sr + bow * cr * 0.5f, bx = x + bow * 0.4f;
                 if (j > 0) {
                     quad(m, px, py - pw * cr, pz + pw * sr, bx, y - w * cr, z + w * sr, bx, y + w * cr, z - w * sr, px, py + pw * cr, pz - pw * sr, alpha(i == 1 ? LILAC : PALE, 0.95f * out * (1 - gone)));

@@ -127,16 +127,24 @@ final class SoundSpells extends MagicArt {
 
     /** Sonic Bolt (the fork itself is the flying prop): the two notes of its prongs run beside it as two strings, the sound leaves him as brackets. */
     private void sonicBolt(MagicMesh m, float t, float dur, float len, float p) {
-        float go = clamp(t / dur), x = len * go, left = 1 - smooth((t - 0.8f * dur) / (0.2f * dur)), back = Math.max(1.6f, x - 13);
+        float go = clamp(t / dur), x = len * go, left = 1 - smooth((t - 0.8f * dur) / (0.2f * dur)), back = Math.max(1.6f, x - 13), big = 1 + 1.1f * clamp(x / 24);
         brackets(m, 1.0f, -0.2f, 2.1f * p, clamp(t / 7 + 0.2f), 0.065f * p, 1);
         brackets(m, 3.0f, -0.2f, 3.0f * p, clamp((t - 4) / 7), 0.085f * p, left);
         if (x > back + 0.3f) for (int side = -1; side <= 1; side += 2) {
             int n = Math.max(20, m.some(60, 20));
             for (int i = 0; i <= n; i++) { float f = i / (float) n, at = back + (x - back) * f, open = smooth((at - 1) / 3), a = at * 2.3f - t * 2.1f; pt(i, at, -0.35f + side * 0.7f * p * sin(a) * open, side * (0.35f + 0.85f * open + 0.25f * sin(a * 0.5f)) * p); }
-            stroke(m, n + 1, 0.095f * p, side < 0 ? WHITE : CYAN, left * (0.6f + 0.4f * go));
+            stroke(m, n + 1, 0.095f * p * big, side < 0 ? WHITE : CYAN, left * (0.6f + 0.4f * go));
         }
         for (int i = 0, n = m.some(7, 4); i < n; i++) { float f = (i + 0.5f) / n, at = 2 + (x - 2) * f, b = (t - dur * at / len) / (0.45f * dur); if (at < x && b > 0 && b < 1) ring(m, at, -0.3f, 0, 1, 0, 0, p * (0.7f + 1.4f * ease(b)), 0.24f * p, DEEP, CYAN, (1 - b) * left); }
-        if (go < 1) { ring(m, x, -0.3f, 0, 1, 0, 0, 1.5f * p, 0.38f * p, DEEP, PALE, 1); ring(m, x - 0.9f, -0.3f, 0, 1, 0, 0, 1.0f * p, 0.24f * p, DEEP, CYAN, 0.8f); m.halo(x, -0.3f, 0, 0.6f, 0.9f * p, alpha(CYAN, 0.7f)); }
+        if (go < 1) {
+            ring(m, x, -0.3f, 0, 1, 0, 0, 1.5f * p * big, 0.38f * p * big, DEEP, PALE, 1); ring(m, x - 0.9f, -0.3f, 0, 1, 0, 0, 1.0f * p * big, 0.24f * p * big, DEEP, CYAN, 0.8f); m.halo(x, -0.3f, 0, 0.6f, 0.9f * p * big, alpha(CYAN, 0.7f));
+            float q = 1.9f * p * big * smooth(t / 3);                                                                                     // the two notes as great chevrons at its head, open to the eye
+            for (int side = -1; side <= 1; side += 2) for (int k = 0; k < 2; k++) {
+                float o = q * (1 - 0.28f * k);
+                pt(0, x - 0.6f * k, -0.3f + 0.8f * o, side * 0.45f * o); pt(1, x - 0.6f * k + 0.4f, -0.3f, side * 1.25f * o); pt(2, x - 0.6f * k, -0.3f - 0.55f * o, side * 0.45f * o);
+                stroke(m, 3, 0.13f * p * big * (1 - 0.3f * k), k == 0 ? WHITE : CYAN, smooth(t / 2));
+            }
+        }
     }
 
     /** Sound Wave: a great oscilloscope line, five blocks across, runs forward; the wave it writes stays along the way. */
@@ -191,14 +199,16 @@ final class SoundSpells extends MagicArt {
                 stroke(m, 21, 0.09f * p * (1 - age), i % 2 == 0 ? PALE : BLUE, left * (1 - age * age));
             }
             if (x < len) {
-                PaintFigure.rest(); TFORK.draw(m, x, -0.35f, 0, 0.075f * p, PI / 2, PI / 2, -99, 99, 0.1f, 0xFFFFFFFF);
+                float big = 1 + 1.4f * clamp(x / 38);
+                PaintFigure.rest(); TFORK.draw(m, x, -0.35f + 0.6f * (big - 1), 0, 0.085f * p * big, PI / 2, PI / 2, -99, 99, 0.1f, 0xFFFFFFFF);
+                m.halo(x, -0.35f, 0, 0.8f * p * big, 2.0f * p * big, alpha(CYAN, 0.6f));
                 for (int i = 0; i < 7; i++) {                                                                                           // it rings: wide, then tall, then wide
                     float at = x - 1.5f - 1.6f * i; if (at < 1.6f) break;
-                    float mode = sin(at * 1.5f) * 0.55f, q = (1.7f - 0.12f * i) * p;
+                    float mode = sin(at * 1.5f) * 0.55f, q = (1.7f - 0.12f * i) * p * big;
                     for (int j = 0; j <= 20; j++) { float a = TAU * j / 20; pt(j, at, -0.35f + sin(a) * q * (1 - mode), cos(a) * q * (1 + mode)); }
-                    stroke(m, 21, 0.085f * p * (1 - 0.09f * i), i % 2 == 0 ? WHITE : CYAN, left * (1 - 0.09f * i));
+                    stroke(m, 21, 0.085f * p * big * (1 - 0.09f * i), i % 2 == 0 ? WHITE : CYAN, left * (1 - 0.09f * i));
                 }
-                for (int side = -1; side <= 1; side += 2) { for (int i = 0; i <= 24; i++) { float f = i / 24f, at = Math.max(1.6f, x - 9) + (x - 1.1f - Math.max(1.6f, x - 9)) * f; pt(i, at, -0.35f, side * (0.7f + 0.9f * f * (float) Math.abs(sin(at * 1.5f))) * p); } stroke(m, 25, 0.055f * p, BLUE, left); }
+                for (int side = -1; side <= 1; side += 2) { for (int i = 0; i <= 24; i++) { float f = i / 24f, at = Math.max(1.6f, x - 9) + (x - 1.1f - Math.max(1.6f, x - 9)) * f; pt(i, at, -0.35f, side * (0.7f + 0.9f * f * (float) Math.abs(sin(at * 1.5f))) * p); } stroke(m, 25, 0.055f * p * big, BLUE, left); }
             }
         }
     }
@@ -247,6 +257,10 @@ final class SoundSpells extends MagicArt {
             float hop = (float) Math.abs(sin(t * 0.7f + i * 2.1f)) * (1 - f * 0.3f), z = (rnd(i, 2) - 0.5f) * 2.6f * p;
             rock(m, at, -1.55f + 0.8f * hop * left, z, (0.1f + 0.1f * rnd(i, 3)) * left, t * 0.3f + i, 0xFF2A2018, 0xFF8A765C);
         }
+        float big = 1 + 0.8f * clamp(x / 16);
+        hum(m, x, -0.4f, 0, false, 1.5f * p * big, 0.2f * p, 6, t * 0.9f, 0.11f * p * big, LILAC, left);
+        hum(m, x - 0.4f, -0.4f, 0, false, 2.5f * p * big, 0.3f * p, 8, -t * 0.7f, 0.08f * p * big, VIOLET, left);
+        m.halo(x + 0.1f, -0.4f, 0, 0.35f * p * big, 0.9f * p * big, alpha(LILAC, 0.9f * left));
         if (t > 5) { float e = clamp((t - 5) / (dur - 5)); ring(m, len, -0.4f, 0, 1, 0, 0, (0.8f + 2.2f * ease(e)) * p, 0.45f * p, NIGHT, VIOLET, 1 - e); }
     }
 
@@ -297,7 +311,7 @@ final class SoundSpells extends MagicArt {
         float left = 1 - smooth((t - dur + 10) / 10), settle = ease(t / 14), quiet = smooth((t - 30) / 20);
         if (left <= 0.02f) return;
         for (int i = 0; i < 6; i++) {
-            float a = TAU * i / 6 + t * 0.07f, q = 3.0f - 1.75f * settle, c = cos(a), s = sin(a), y = 0.82f + 0.07f * sin(t * 0.2f + i * 2), h = (0.46f - 0.14f * quiet) * smooth((t - i) / 4) * left;
+            float a = TAU * i / 6 + t * 0.07f, q = 3.2f - 1.7f * settle, c = cos(a), s = sin(a), y = 0.72f + 0.07f * sin(t * 0.2f + i * 2), h = (0.6f - 0.12f * quiet) * smooth((t - i) / 4) * left;
             if (h < 0.02f) continue;
             float cx = c * q, cz = s * q, ux = -s, uz = c, ring = (float) Math.pow(0.5f + 0.5f * cos((t - i * 3) * TAU / 24), 8);
             for (int layer = 0; layer < 2; layer++) {
@@ -310,8 +324,13 @@ final class SoundSpells extends MagicArt {
             strip(m, 7, 0.028f * left, ring > 0.5f ? WHITE : CYAN, 0, 0, 0);
             for (int j = 0; j <= 10; j++) { float f = j / 10f, u = (f - 0.5f) * h * 1.3f; pt(j, cx * 1.02f + ux * u, y + h * 0.6f * sin(PI * f) * (j % 2 == 0 ? 1 : -1) * (0.3f + 0.7f * rnd(j + (int) (t / 3), i)), cz * 1.02f + uz * u); }
             strip(m, 11, 0.017f * left, WHITE, 0, 0, 0);
+            float b = frac(t / 20 + i / 6f), g2 = h * (0.9f + 0.8f * b);                                                                  // the echo that leaves the plate
+            for (int j = 0; j <= 6; j++) { float g = TAU * (j % 6) / 6 + PI / 6; pt(j, cx * (1 + 0.16f * b) + ux * cos(g) * g2, y + sin(g) * g2 * 1.2f, cz * (1 + 0.16f * b) + uz * cos(g) * g2); }
+            strip(m, 7, 0.02f * left * (1 - b), CYAN, 0, 0, 0);
+            float a2 = a + TAU / 6, x2 = cos(a2) * q, z2 = sin(a2) * q;                                                                     // and the wave that runs on to the next
+            audio(m, cx + (x2 - cx) * 0.2f, y, cz + (z2 - cz) * 0.2f, x2 - (x2 - cx) * 0.2f, y, z2 - (z2 - cz) * 0.2f, 0, 1, 0, 14, 0.34f * (1 - 0.5f * quiet), t, i, 0.028f, PALE, left * smooth((t - 8) / 6));
         }
-        if (t < 16) { float e = t / 16; ring(m, 0, 0.1f, 0, 0, 1, 0, 0.5f + 2.6f * ease(e), 0.35f, DEEP, CYAN, 1 - e); hum(m, 0, 0.8f, 0, true, 1.25f, 0.12f * (1 - e), 12, t * 2, 0.03f, PALE, 1 - e); }
+        if (t < 16) { float e = t / 16; ring(m, 0, 0.1f, 0, 0, 1, 0, 0.5f + 2.6f * ease(e), 0.35f, DEEP, CYAN, 1 - e); hum(m, 0, 0.72f, 0, true, 1.5f, 0.12f * (1 - e), 12, t * 2, 0.03f, PALE, 1 - e); }
         for (int k = 0; k < 2; k++) { float f = frac(t / 36 + k * 0.5f); ring(m, 0, 0.12f, 0, 0, 1, 0, 0.4f + 1.3f * f, 0.1f, DEEP, CYAN, (1 - f) * 0.7f * left * smooth(f * 4)); }
     }
 
@@ -350,8 +369,10 @@ final class SoundSpells extends MagicArt {
             if (e >= 1) w *= 1 - smooth((t - 8 * o - 20) / 6);
             m.ring(0, Math.max(0.01f, q - 3.5f), alpha(BLUE, 0)); m.ring(0.05f, Math.max(0.02f, q - 0.9f), alpha(BLUE, 0.35f * w)); m.ring(0.5f, q, alpha(CYAN, 0.85f * w)); m.ring(0.05f, q + 0.25f, alpha(DEEP, 0));
             m.turned(SOFT, false, 0, 0.06f, 0, 0, 1, 0, 40, 0, 0, 0.5f, 0.5f, 0, EVEN);
-            hum(m, 0, 0.55f, 0, true, q, 0.02f, 4, 0, 0.19f, WHITE, w);
-            for (int i = 0, n = m.some(32, 16); i < n; i++) { float a = TAU * i / n; column(m, cos(a) * q, 0.05f, sin(a) * q, 0.09f * smooth(w * 2), (0.35f + 0.55f * (i % 2)) * w, a); }
+            m.ring(0, q, alpha(CYAN, 0.5f * w)); m.ring(1.0f, q, alpha(BLUE, 0.22f * w)); m.ring(2.0f, q, alpha(BLUE, 0));                  // the wall of the ping
+            m.turned(SOFT, false, 0, 0.05f, 0, 0, 1, 0, 40, 0, 0, 0.5f, 0.5f, 0, EVEN);
+            hum(m, 0, 1.0f, 0, true, q, 0.3f, 12, t * 0.8f + o, 0.24f, WHITE, w);
+            for (int i = 0, n = m.some(28, 14); i < n; i++) { float a = TAU * i / n; column(m, cos(a) * q, 0.05f, sin(a) * q, 0.24f * smooth(w * 2), (0.6f + 1.1f * (i % 2)) * w, a); }
         }
         for (int k = 0; k < 3; k++) {                                                                                                    // the cry itself: a dome of arches that opens over him
             float e = clamp((t - 2.5f * k) / 13); if (e <= 0 || e >= 1) continue;

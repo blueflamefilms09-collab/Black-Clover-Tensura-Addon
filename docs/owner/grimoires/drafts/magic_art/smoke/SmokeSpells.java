@@ -7,12 +7,12 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowSoft.*;
 import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
-/** Smoke Magic, after Lotus Whomalt: cube-built hearts of smoke wrapped in soft rolling billows, curls and embers. One drawing for each spell. */
+/** Smoke Magic, after Lotus Whomalt: cauliflower clouds of soft rolling lobes with pale curls rolled up on them, curls and embers. One drawing for each spell. */
 final class SmokeSpells extends MagicArt {
     private static final String[] PAGES = {"attribute_bolt", "attribute_cut", "attribute_field", "attribute_domain", "attribute_guard", "smoke_step", "coiling_serpent", "smoke_wave",
             "smoke_bomb", "hermits_thick_smoke", "smoke_double", "smoke_choking_fumes", "degenerate_kings_smoke_prison", "billowing_wall", "smoke_garden_of_usurpation"};
     private static final int KIT = NAMES.length - 1;
-    private static final PaintFigure PUFF = new PaintFigure("smoke_puff", KIT), HEAD = new PaintFigure("smoke_head", KIT), SEG = new PaintFigure("smoke_seg", KIT), MAN = new PaintFigure("smoke_man", KIT),
+    private static final PaintFigure HEAD = new PaintFigure("smoke_head", KIT), SEG = new PaintFigure("smoke_seg", KIT), MAN = new PaintFigure("smoke_man", KIT),
             BOMB = new PaintFigure("smoke_bomb", KIT), SKULL = new PaintFigure("smoke_skull", KIT), CROWN = new PaintFigure("smoke_crown", KIT), LOTUS = new PaintFigure("smoke_lotus", KIT), PLATE = new PaintFigure("smoke_plate", KIT);
     private static final int DARK = 0xFF29262F, MID = 0xFF56515E, PALE = 0xFFC2BCCA, EMBER = 0xFFFF9A4A, HOT = 0xFFFFE2A8, WHITE = 0xFFFFFFFF;
     private static final int SICK_DARK = 0xFF2A2E12, SICK = 0xFF6A7424, SICK_PALE = 0xFFD2E070, PLUM_DARK = 0xFF24152F, PLUM = 0xFF6B4488, PLUM_PALE = 0xFFC9A6DC;
@@ -27,9 +27,6 @@ final class SmokeSpells extends MagicArt {
         if (size < 0.003f || (left *= near(m, x, y, z, size * 8)) < 0.04f) return;
         f.draw(m, x, y, z, size, yaw, tip, -99, 99, 0.1f, alpha(tone, left));
     }
-    /** A cube-built heart of smoke of the radius r. */
-    private static void block(MagicMesh m, float x, float y, float z, float r, float yaw, float tip, float left) { PaintFigure.rest(); fig(m, PUFF, x, y, z, r / 8, yaw, tip, left, WHITE); }
-
     /** The approved billow: a dark rolling body and a paler one that climbs over its lit side. */
     private static void billow(MagicMesh m, float x, float y, float z, float r, float thick, int dark, int mid, int pale, int seed, float t) {
         if (thick < 0.03f) return;
@@ -38,12 +35,42 @@ final class SmokeSpells extends MagicArt {
     }
     private static void billow(MagicMesh m, float x, float y, float z, float r, float thick, int seed, float t) { billow(m, x, y, z, r, thick, DARK, MID, blend(MID, PALE, 0.35f + 0.5f * rnd(seed, 4)), seed, t); }
 
-    /** A heap with a shape: the cube heart, veiled in soft smoke with a paler knot on top. About 83 faces. */
+    private static final float[] SEE = new float[10];
+    /** One rounded lobe of a cloud, at (right, up) of its middle as you look at it and {@code out} towards you. 16 faces. */
+    private static void lobe(MagicMesh m, float x, float y, float z, float right, float up, float out, float r, int dark, int light, float thick, int seed, float t) {
+        puff(m, x + SEE[3] * right + SEE[6] * up + SEE[0] * out, y + SEE[7] * up + SEE[1] * out, z + SEE[5] * right + SEE[8] * up + SEE[2] * out, r, dark, light, thick, seed, t);
+    }
+
+    /** A heart of smoke of the radius r: a dark body with two round knuckles on it. 48 faces. */
+    private static void block(MagicMesh m, float x, float y, float z, float r, float left, int seed, float t) {
+        if (left < 0.04f || r < 0.04f) return;
+        m.facing(x, y, z, SEE);
+        lobe(m, x, y, z, 0, 0, 0, r * 1.15f, DARK, MID, 0.96f * left, seed, t);
+        lobe(m, x, y, z, -0.45f * r, 0.4f * r, 0.35f * r, r * 0.72f, DARK, PALE, 0.85f * left, seed + 4, t);
+        lobe(m, x, y, z, 0.5f * r, -0.1f * r, 0.4f * r, r * 0.64f, DARK, blend(MID, PALE, 0.6f), 0.85f * left, seed + 7, t);
+    }
+
+    /** A cloud with a shape: a dark belly, a cauliflower of lit knuckles over it and a pale curl rolled up on its face. About 80 to 110 faces. */
     private static void heap(MagicMesh m, float x, float y, float z, float r, float left, int seed, float t) {
         if (left < 0.04f || r < 0.04f) return;
-        block(m, x, y, z, r * 0.64f, seed * 1.9f + t * 0.011f, 0.12f * sin(t * 0.07f + seed), left);
-        puff(m, x, y + 0.1f * r, z, r * 1.2f, DARK, blend(MID, PALE, 0.3f + 0.5f * rnd(seed, 3)), 0.72f * left, seed + 3, t);
-        puff(m, x + 0.3f * r * cos(seed * 2.1f + t * 0.04f), y + 0.62f * r, z + 0.3f * r * sin(seed * 2.1f + t * 0.04f), r * 0.6f, MID, PALE, 0.55f * left, seed + 9, t);
+        m.facing(x, y, z, SEE); int lit = blend(MID, PALE, 0.45f + 0.5f * rnd(seed, 3));
+        lobe(m, x, y, z, 0, -0.1f * r, 0, r * 1.15f, DARK, MID, 0.95f * left, seed + 3, t);
+        for (int k = 0; k < 2; k++) {
+            float a = 2.3f - 1.25f * k + 0.25f * sin(seed * 2.1f + k + t * 0.03f), q = r * (0.68f + 0.1f * sin(t * 0.09f + k * 2 + seed));
+            lobe(m, x, y, z, cos(a) * q, sin(a) * q, 0.3f * r, r * (0.6f + 0.14f * rnd(seed + k, 5)), MID, lit, 0.9f * left, seed + 9 + k, t);
+        }
+        lobe(m, x, y, z, 0.35f * r, -0.42f * r, 0.45f * r, r * 0.55f, DARK, MID, 0.8f * left, seed + 17, t);
+        if (seed % 3 == 0) swirl(m, x, y, z, r, seed, (seed & 2) == 0 ? 1 : -1, 0.9f * left, t);
+    }
+
+    /** The curl on a cloud's face: a pale spiral that winds in on itself. 44 faces. */
+    private static void swirl(MagicMesh m, float x, float y, float z, float r, int seed, int hand, float left, float t) {
+        int n = 12;
+        for (int i = 0; i < n; i++) {
+            float f = i / (n - 1f), a = seed + hand * (f * 7.6f + t * 0.06f), q = r * 0.68f * (1 - 0.8f * f), u = cos(a) * q - 0.1f * r, v = sin(a) * q + 0.08f * r, o = r * (0.55f + 0.3f * f);
+            X[i] = x + SEE[3] * u + SEE[6] * v + SEE[0] * o; Y[i] = y + SEE[7] * v + SEE[1] * o; Z[i] = z + SEE[5] * u + SEE[8] * v + SEE[2] * o; W[i] = r * 0.13f * (1 - 0.5f * f); A[i] = smooth(f * 3);
+        }
+        tube(m, n, blend(MID, PALE, 0.5f), 0xFFE6E0EE, left);
     }
 
     /** A tendril that ends in a curl. */
@@ -107,7 +134,7 @@ final class SmokeSpells extends MagicArt {
             tube(m, n, DARK, PALE, left);
         }
         if (head > 1) {
-            PaintFigure.rest(); float x = head; block(m, x - 0.35f * s, 0, 0, 0.72f * s, t * 0.2f, t * 0.45f, left);
+            float x = head; block(m, x - 0.35f * s, 0, 0, 0.72f * s, left, 2, t);
             point3(m, x - 0.1f, 0, 0, 1.55f * p, 0, 0, 0.42f * p, 0.8f, 0.3f, 1, 7, t * 0.6f, 0xFF15121A, 0xFF8A849A, left);
             point3(m, x + 0.95f * p, 0, 0, 0.62f * p, 0, 0, 0.17f * p, 0.9f, 0.3f, 1, 6, t * 0.6f, 0xFFC2400C, 0xFFFFC24A, left);
             m.light(x + 1.3f * p, 0, 0, 0.45f * p, EMBER, 0.8f * left); embers(m, x - 1.5f, -0.5f, 0, 0.8f, 1.2f, 9, 3, t, left);
@@ -133,7 +160,7 @@ final class SmokeSpells extends MagicArt {
         embers(m, L * 0.5f, -1, 0, Math.min(2, L * 0.3f), 1.8f, 10, 9, t, left);
     }
 
-    /** Smoke Wave: a breaking wave of smoke as wide as the cone it hurts, its crest of cubes curling over as it rolls out. */
+    /** Smoke Wave: a breaking wave of smoke as wide as the cone it hurts, its lumpy crest curling over as it rolls out. */
     private void wave(MagicMesh m, float t, float dur, float L, float p) {
         float go = ease(t / 9), d = 2.3f + (L - 2.3f) * go, left = 1 - smooth((t - dur * 0.6f) / (dur * 0.4f)), ground = -1.45f, half = 0.92f, grow = 0.55f + 0.75f * go;
         float tall = grow * Math.min(1.25f, L / 9);
@@ -205,7 +232,7 @@ final class SmokeSpells extends MagicArt {
     private void cloud(MagicMesh m, float t, float dur, float r) {
         float in = ease(t / 8), left = 1 - smooth((t - dur + 12) / 11);
         for (int i = 0, n = m.some(9, 5); i < n; i++) { float a = i * 2.39996f + t * 0.012f, q = r * (i == 0 ? 0 : 0.35f + 0.55f * rnd(i, 1)); billow(m, cos(a) * q * in, 0.3f + 0.45f * rnd(i, 2), sin(a) * q * in, (0.45f + 0.25f * rnd(i, 3)) * r / 2.2f, 0.8f * left * in, i, t); }
-        for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + 0.4f + t * 0.012f, q = r * 0.55f; block(m, cos(a) * q, 0.28f + 0.1f * sin(t * 0.08f + i), sin(a) * q, 0.34f * r / 2.2f * in, i * 2f + t * 0.02f, 0, left); }
+        for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + 0.4f + t * 0.012f, q = r * 0.55f; block(m, cos(a) * q, 0.28f + 0.1f * sin(t * 0.08f + i), sin(a) * q, 0.34f * r / 2.2f * in, left, i, t); }
         for (int i = 0, n = m.some(5, 3); i < n; i++) { float a = i * TAU / n - t * 0.02f, f = frac(t * 0.022f + rnd(i, 6)); curl(m, cos(a) * r * 0.75f, 0.2f + f, sin(a) * r * 0.75f, -sin(a) * 0.4f, 1, cos(a) * 0.4f, 1.5f, 0.11f, i * 2 + t * 0.09f, 0.8f * left * sin(PI * f)); }
         embers(m, 0, 0.1f, 0, r * 0.9f, 1.6f, 18, 2, t, left);
     }
@@ -331,9 +358,9 @@ final class SmokeSpells extends MagicArt {
         }
         for (int i = 0, n = m.some(14, 8); i < n; i++) {
             float a = i * TAU / n - t * 0.007f, q = r * (0.82f + 0.06f * sin(i * 3f)), g = ease((t - rnd(i, 1) * 4) / 10);
-            heap(m, cos(a) * q * (0.5f + 0.5f * g), 0.45f * s + 0.2f * (i % 2), sin(a) * q * (0.5f + 0.5f * g), s * (0.78f + 0.3f * rnd(i, 2)) * g, left, i, t);
+            heap(m, cos(a) * q * (0.5f + 0.5f * g), 0.3f * s + 0.15f * (i % 2), sin(a) * q * (0.5f + 0.5f * g), s * (0.7f + 0.26f * rnd(i, 2)) * g, left, i, t);
         }
-        for (int k = 0; k < 2; k++) roll(m, k * PI - t * 0.012f, (k + 1) * PI - t * 0.012f, r * 0.82f * up, 0.45f * s, 0.75f * s * up, 0.12f, 0.9f * left, t + k * 5);
+        for (int k = 0; k < 2; k++) roll(m, k * PI - t * 0.012f, (k + 1) * PI - t * 0.012f, r * 0.82f * up, 0.35f * s, 0.62f * s * up, 0.12f, 0.9f * left, t + k * 5);
         for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = i * TAU / n + t * 0.02f; billow(m, cos(a) * 1.0f * s, 3.2f * s * up, sin(a) * 1.2f * s, 0.68f * s, 0.85f * left * up, i + 50, t); }
         curl(m, 0, 3.6f * s * up, 0, 0.2f, 1, 0.1f, 2.2f * s, 0.22f * s, t * 0.1f, 0.95f * left * smooth((t - 10) / 6));
         if (t < 14) m.wave(0, 0.1f, 0, 0, 1, 0, r, t / 14, PALE);
@@ -425,10 +452,10 @@ final class SmokeSpells extends MagicArt {
         for (int i = 0, n = m.some(10, 6); i < n; i++) {
             float dx = way(i, n, 0), dy = way(i, n, 1) * 0.6f + 0.4f, dz = way(i, n, 2);
             curl(m, dx * 0.35f, dy * 0.35f, dz * 0.35f, dx, dy, dz, R * 1.55f * go * (0.8f + 0.4f * rnd(i, 1)), 0.34f * p, i * 1.7f + t * 0.1f, left);
-            if (i % 2 == 0) block(m, dx * R * go, dy * R * go - 0.8f * e * e, dz * R * go, 0.3f * p, i + t * 0.3f, t * 0.4f, left);
+            if (i % 2 == 0) block(m, dx * R * go, dy * R * go - 0.8f * e * e, dz * R * go, 0.3f * p, left, i, t);
             billow(m, dx * R * 0.55f * go, dy * R * 0.5f * go + 0.3f * e, dz * R * 0.55f * go, (0.45f + 0.4f * go) * p, left, i, t);
         }
-        block(m, 0, 0.2f * e, 0, 0.8f * p * go, t * 0.08f, t * 0.05f, left);
+        block(m, 0, 0.2f * e, 0, 0.8f * p * go, left, 1, t);
         if (t < 8) { m.light(0, 0, 0, 1.6f * p, EMBER, 1 - t / 8); m.wave(0, 0, 0, 0, 1, 0, R * 1.5f, t / 8, EMBER); }
         sparks(m, 0, 0.2f, 0, R * 1.2f, clamp(t / 14), m.some(20, 9), 7, HOT, 0xFFC2400C); embers(m, 0, -0.3f, 0, R * 0.8f, 2.2f, 10, 23, t, left);
     }

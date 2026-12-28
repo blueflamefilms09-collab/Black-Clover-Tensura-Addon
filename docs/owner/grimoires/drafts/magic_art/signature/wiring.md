@@ -22,7 +22,7 @@ colour from the leader; surface, second body and accent from the other).
 The draw call takes no colour: the colour comes from the magic (and the second one).
 
 ## Cost
-Faces for one drawing, worst over all 105 magics, alone and with every other magic as second: lance 2250, nova 2287, burst 2287, wave 2255, orb 2246, rain 1100, spiral 1041 (limits 2300 / 1200).
+Faces for one drawing, worst over all 105 magics, alone and with every other magic as second: lance 2250, nova 2287, burst 2287, wave 2256, orb 2263, rain 1101, spiral 1041 (limits 2300 / 1200).
 One cast on screen: rain up to 7 drops = 7700 faces, spiral 3 bolts = 3123, orb flight + burst 4533. Nothing is allocated while drawing.
 
 ## Needs code
@@ -33,13 +33,17 @@ One cast on screen: rain up to 7 drops = 7700 faces, spiral 3 bolts = 3123, orb 
 - Test command: the existing admin mix preview (`SignatureSpell.show`) plays the six forms; nothing new is needed.
 
 ## Not happy with
-- Plant, vine, world tree, tree and fungus novas look much alike (the table gives them nearly the same body, surface, motion and colour).
-- Pale magics (light, demon light, wing, snow, sealing, mist) wash out against a bright sky.
-- From behind, ORB and SPIRAL are still small at long range; many orbs read as a crossbar of pieces and many spirals as rings round the caster, told apart mostly by colour, body and matter. Their motions differ less than those of LANCE.
-- RAIN hits are small from more than 8 blocks behind.
-- Some surface pictures read as flat icons. The song lance is thin from far.
+- ORB and SPIRAL are still small past about 14 blocks from behind (perspective); many spirals are rings round the caster for the first third, told apart by colour, body and matter.
+- Plant magics: only plant, vine, tree, world tree and fungus have a growth of their own (nova, wave, rain); briar, poison plant and cherry blossom keep the stem and leaf look. Their ground ring is still the same stem.
+- Growths shrink near the camera, so none stands within about 1.2 blocks of the eye.
+- Pale magics have deeper colours than `MixParts` (a table in `colour()`); decide whether the server's colour or this one is wanted.
+- RAIN hits are still modest from more than 10 blocks behind; metal and stone strikes share their spikes and differ by the body that stands up.
+- Some surface pictures still read as flat icons on the ground (sparks, veins, glint). The song lance is thin from far.
 - Damage lands on the tick the picture is sent (LANCE, NOVA, RAIN), before the picture arrives.
 - Seen only in the film tool, not in the game.
+
+## Two-magic film
+`bash tmp/mix.sh out.jpg flame+water_lance ...` (after `draw.sh signature`); faces over all pairs: `bash tmp/check.sh <all magic names>`.
 
 ---
 

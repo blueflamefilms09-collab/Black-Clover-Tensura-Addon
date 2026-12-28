@@ -158,6 +158,17 @@ model('fungus_shelf'); r = bone('body', -1, 0, 0, 0)
 b(r, 0, 0, 3, 14, 2.4, 6, 'tan', art='rings'); b(r, 0, 0, 7, 10, 2, 3, 'tan', art='rings'); b(r, 0, 2.4, 2.4, 10, 1.6, 4.8, 'brown', art='rings')
 b(r, 0, 4, 1.6, 6, 1.2, 3.2, 'brown', art='rings'); b(r, 0, -.8, 3, 11, .8, 5, 'white', art='gill'); b(r, 0, .2, 8.8, 7, 1.4, .8, 'spot'); b(r, 0, .2, 6, 14.4, 1.2, .8, 'spot')
 
+# ---- a morel: a tall pale stalk and a high pitted bell of a cap, what stands in the spore cloud
+model('fungus_morel'); r = bone('body', -1, 0, 0, 0)
+b(r, 0, 0, 0, 6, 2.4, 6, 'stem', art='fibre'); b(r, 0, 2.4, 0, 4.4, 9, 4.4, 'stem', art='fibre')
+M = ((5.0, 9.4, 3.2), (6.0, 12.6, 4.4), (5.0, 17, 3.6), (3.6, 20.6, 2.8), (2.0, 23.4, 1.8)); cap_layers(r, 'brown', M, 'wart')
+g = seed('morel', 1)
+for half, y, h in M[:4]:
+    for side in range(4):
+        for k in range(2):
+            u = (-.5 + k + (g.random() - .5) * .3) * half * .95; v = y + .3 + g.random() * max(0, h - 2.2); e = half + .1
+            sx, sz = ((u, e), (u, -e), (e, u), (-e, u))[side]; b(r, sx, v, sz, 1.8 if side < 2 else .4, 1.9, .4 if side < 2 else 1.8, 'ink')
+
 # ---- a small skull, for what the deathcaps breathe out
 model('fungus_skull'); r = bone('body', -1, 0, 0, 0)
 b(r, 0, 2, 0, 8, 6, 7, 'bone', art='cap'); b(r, 0, 8, -.4, 6, 1, 5.6, 'bone'); b(r, 0, 0, .8, 5, 2.2, 5, 'bone')

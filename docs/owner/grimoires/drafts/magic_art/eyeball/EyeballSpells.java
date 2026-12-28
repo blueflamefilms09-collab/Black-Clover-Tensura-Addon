@@ -174,11 +174,11 @@ final class EyeballSpells extends MagicArt {
             case SCAN -> {   // a reading ray to each foe, a square of red marks that locks round it, a tiny eye above
                 float on = span(t, 0, 1.5f, dur - 4, dur), k = ease(t / (dur * 0.45f));
                 beam(m, 0.8f, 0, 0, mix(0.8f, len, k), 0, 0, 0.06f, 0.1f, 0xFFFFC8B0, RED, t, on);
-                float h = mix(2.4f, 1.3f, ease((t - 3) / 6f)) * on * clamp(k * 2), x = mix(1, len, k), a = t * 0.16f;
+                float h = mix(3.6f, 2.3f, ease((t - 3) / 6f)) * on * clamp(k * 2), x = mix(1, len, k), a = t * 0.16f + PI / 4;
                 for (int q = 0; q < 4; q++) { float a0 = a + q * PI / 2, a1 = a0 + PI / 2;
-                    bar(m, x, sin(a0) * h, cos(a0) * h, x, mix(sin(a0), sin(a1), 0.32f) * h, mix(cos(a0), cos(a1), 0.36f) * h, 0.13f, DEEP, 0xFFFF5048, on);
-                    bar(m, x, sin(a0) * h, cos(a0) * h, x, mix(sin(a0), sin(a0 - PI / 2), 0.32f) * h, mix(cos(a0), cos(a0 - PI / 2), 0.36f) * h, 0.13f, DEEP, 0xFFFF5048, on); }
-                eye(m, TINY, x, 2.0f, 0, 0.5f * on, -1, -0.5f, 0, t, len, on);
+                    bar(m, x, sin(a0) * h, cos(a0) * h, x, mix(sin(a0), sin(a1), 0.32f) * h, mix(cos(a0), cos(a1), 0.36f) * h, 0.2f, DEEP, 0xFFFF5048, on);
+                    bar(m, x, sin(a0) * h, cos(a0) * h, x, mix(sin(a0), sin(a0 - PI / 2), 0.32f) * h, mix(cos(a0), cos(a0 - PI / 2), 0.36f) * h, 0.2f, DEEP, 0xFFFF5048, on); }
+                eye(m, MID, x, 3.0f, 0, 1.0f * on * clamp(k * 2), -1, -0.45f, 0, t, len, on);
                 m.wave(x, 0, 0, 1, 0, 0, 1.6f, clamp((t - 6) / 9f), RED);
             }
             case SWAP -> {   // two eyes cross, spiralling round one another: one white-veined goes, one red-veined comes
@@ -356,29 +356,32 @@ final class EyeballSpells extends MagicArt {
                 if (t > 18 && t < 200) { float e = frac(t / 20f); hoop(m, 0, 0.3f, 0, 0, 1, 0, r * ease(e), 0.2f * (1 - e), 0.1f, 0, 48, DEEP, 0xFFFF6050, (1 - e) * on); }
                 if (end > 0) { beam(m, 0, cy - 2.4f, 0, 0, 0.1f, 0, 1.0f, 1.6f, PALE, RED, t, span(t, 180, 186, dur - 12, dur - 3)); m.wave(0, 0.3f, 0, 0, 1, 0, r, clamp((t - 180) / 22f), PALE); }
             }
-            case SWARM -> {   // a boiling cloud of tiny tadpole eyes about him, every one going its own way
-                for (int i = 0, n = m.some(48, 20); i < n; i++) {
-                    float way = i % 3 == 0 ? -1 : 1, sp = way * (0.09f + 0.08f * rnd(i, 1)), born = ease((t - i * 0.25f) / 10f), q = (2.1f + 2.9f * rnd(i, 2)) * born, a = i * 2.39996f + t * sp;
-                    float wob = 0.6f * sin(t * 0.23f + i * 1.7f), y = (0.35f + 3.0f * rnd(i, 3)) * born + 0.55f * sin(t * 0.17f + i * 2.3f) + 0.2f, x = cos(a) * (q + wob), z = sin(a) * (q + wob);
-                    float vx = -sin(a) * way, vz = cos(a) * way, vy = 0.55f * cos(t * 0.17f + i * 2.3f);
-                    eye(m, TINY, x, y, z, 0.21f + 0.11f * rnd(i, 5), vx + 0.4f * cos(a) * sin(t * 0.3f + i), vy, vz + 0.4f * sin(a) * sin(t * 0.3f + i), t * 1.6f, i, gone);
-                    if (i % 3 == 0) m.streak(STREAK, false, x - vx * 1.5f, y - vy * 0.6f, z - vz * 1.5f, vx * 1.4f, vy * 0.55f, vz * 1.4f, 0.16f, 0, alpha(VL, 0.75f * on));
+            case SWARM -> {   // a cloud of tiny tadpole eyes about him: low and wide, a few high ones far out, the middle left open
+                for (int i = 0, n = m.some(32, 16); i < n; i++) {
+                    float way = i % 3 == 0 ? -1 : 1, sp = way * (0.09f + 0.08f * rnd(i, 1)), born = ease((t - i * 0.3f) / 10f);
+                    boolean high = i % 6 == 0;
+                    float q = (high ? 4.4f + 0.8f * rnd(i, 2) : 2.8f + 2.2f * rnd(i, 2)) * born, a = i * 2.39996f + t * sp;
+                    float wob = 0.4f * sin(t * 0.23f + i * 1.7f), y = (high ? 2.3f + 0.7f * rnd(i, 3) : 0.1f + 1.1f * rnd(i, 3)) * born + 0.3f * sin(t * 0.17f + i * 2.3f) + 0.15f, x = cos(a) * (q + wob), z = sin(a) * (q + wob);
+                    float vx = -sin(a) * way, vz = cos(a) * way, vy = 0.3f * cos(t * 0.17f + i * 2.3f);
+                    eye(m, TINY, x, y, z, 0.21f + 0.1f * rnd(i, 5), vx + 0.4f * cos(a) * sin(t * 0.3f + i), vy, vz + 0.4f * sin(a) * sin(t * 0.3f + i), t * 1.6f, i, gone);
+                    float v = near(m, x, y, z, 0.3f);
+                    if (i % 4 == 1) m.streak(STREAK, false, x - vx * 1.3f, y - vy * 0.6f, z - vz * 1.3f, vx * 1.2f, vy * 0.55f, vz * 1.2f, 0.12f, 0, alpha(VL, 0.7f * on * v));
                 }
-                m.wave(0, 1.2f, 0, 0, 1, 0, 6, clamp(t / 12f), RED);
+                m.wave(0, 0.4f, 0, 0, 1, 0, 6, clamp(t / 12f), RED);
                 hoop(m, 0, 0.06f, 0, 0, 1, 0, 2.2f * ease(t / 8f), 0.08f * on, 0.03f, t * 0.06f, 28, VD, VL, on * 0.8f);
             }
-            case STORM -> {   // great eyes caught in a red whirlwind that climbs about him
+            case STORM -> {   // eyes caught in a low red whirlwind that circles him, the middle and the view above left clear
                 float up = ease(t / 10f);
-                for (int i = 0; i < 12; i++) {
-                    float f = (i + 0.5f) / 12f, a = i * 2.39996f + t * (0.2f - 0.05f * f), q = (mix(4.0f, r, rnd(i, 8))) * up, y = 0.55f + 3.9f * f * up + 0.35f * sin(t * 0.2f + i);
+                for (int i = 0; i < 10; i++) {
+                    float f = (i + 0.5f) / 10f, a = i * 2.39996f + t * (0.2f - 0.05f * f), q = (mix(4.4f, r, rnd(i, 8))) * up, y = 0.4f + 2.0f * f * up + 0.25f * sin(t * 0.2f + i);
                     float x = cos(a) * q, z = sin(a) * q;
-                    eye(m, MID, x, y, z, 0.62f + 0.12f * (i % 3), -sin(a) + 0.5f * cos(a), 0.05f, cos(a) + 0.5f * sin(a), t * 1.3f, i, gone);
+                    eye(m, MID, x, y, z, 0.46f + 0.07f * (i % 3), -sin(a) + 0.5f * cos(a), 0.05f, cos(a) + 0.5f * sin(a), t * 1.3f, i, gone);
                 }
-                for (int k = 0; k < 6; k++) {                                               // the wind of it: broad red bands that climb and spin
-                    int n = m.some(16, 8); float f = k / 6f, q = mix(2.8f, r * 1.02f, f) * up, a0 = t * (0.27f - 0.06f * f) + k * 2.2f;
-                    for (int i = 0; i < n; i++) { float g = i / (n - 1f), a = a0 + g * 2.6f; float hy = 0.25f + 3.8f * f + 0.9f * g, v = near(m, cos(a) * q, hy, sin(a) * q, 0.3f); m.point(cos(a) * q, hy, sin(a) * q, (0.05f + 0.75f * sin(PI * g)) * on * v, alpha(k % 2 == 0 ? 0xFFB01426 : 0xFF4A0614, (0.25f + 0.75f * g) * on * v)); }
+                for (int k = 0; k < 4; k++) {                                               // the wind of it: narrow red bands that climb and spin
+                    int n = m.some(16, 8); float f = k / 4f, q = mix(3.8f, r * 1.02f, f) * up, a0 = t * (0.27f - 0.06f * f) + k * 2.2f;
+                    for (int i = 0; i < n; i++) { float g = i / (n - 1f), a = a0 + g * 2.4f; float hy = 0.15f + 1.7f * f + 0.5f * g, v = near(m, cos(a) * q, hy, sin(a) * q, 0.3f); m.point(cos(a) * q, hy, sin(a) * q, (0.04f + 0.32f * sin(PI * g)) * on * v, alpha(k % 2 == 0 ? 0xFFB01426 : 0xFF4A0614, (0.25f + 0.75f * g) * on * v)); }
                     m.ribbon(RIBBON, false, 1.5f, -t * 0.08f);
-                    for (int i = 0; i < n; i++) { float g = i / (n - 1f), a = a0 + g * 2.6f + 0.1f; float hy = 0.35f + 3.8f * f + 0.9f * g, v = near(m, cos(a) * q, hy, sin(a) * q, 0.3f); m.point(cos(a) * q, hy, sin(a) * q, 0.1f * sin(PI * g) * on * v, alpha(PALE, g * on * v)); }
+                    for (int i = 0; i < n; i++) { float g = i / (n - 1f), a = a0 + g * 2.4f + 0.1f; float hy = 0.22f + 1.7f * f + 0.5f * g, v = near(m, cos(a) * q, hy, sin(a) * q, 0.3f); m.point(cos(a) * q, hy, sin(a) * q, 0.06f * sin(PI * g) * on * v, alpha(PALE, g * on * v)); }
                     m.ribbon(RIBBON, true, 1, -t * 0.1f);
                 }
                 hoop(m, 0, 0.08f, 0, 0, 1, 0, r * up, 0.14f * on, 0.06f, t * 0.09f, 44, DEEP, 0xFFFF3A38, on);
@@ -459,7 +462,7 @@ final class EyeballSpells extends MagicArt {
                     STONE.draw(m, cos(a) * rr * (1 + fall), y - fall * fall * (y + 0.85f) - (1 - up) * 0.5f, sin(a) * rr * (1 + fall), 0.058f * s * up * (1 - fall * 0.6f), a, 0.3f * sin(i) + fall * i, -99, 99, 0.1f, alpha(0xFFFFFFFF, 1 - smooth(fall * 1.6f - 0.6f)));
                 }
                 float up = ease(t / 5f) * (1 - fall);
-                for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * 2 * PI / n, h = (0.6f + 0.55f * rnd(i, 3)) * s * up; tooth(m, cos(a) * 1.8f * s, -1, sin(a) * 1.8f * s, cos(a) * 0.35f, sin(a) * 0.35f, h, i, 1 - fall); }
+                for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * 2 * PI / n, h = (i % 2 == 0 ? 1.8f : 1.0f) * (0.85f + 0.3f * rnd(i, 3)) * s * up; tooth(m, cos(a) * 1.9f * s, -1, sin(a) * 1.9f * s, cos(a) * 0.42f, sin(a) * 0.42f, h, i, 1 - fall); }
                 eye(m, BIG, 0, 2.3f * s, 0, 0.65f * s * ease((t - 4) / 5f), m.eye(0), -1.2f, m.eye(2), t * 0.1f, 4, gone);
                 m.wave(0, -0.9f, 0, 0, 1, 0, 3.0f * s, clamp(t / 12f), 0xFFC8C4B0);
                 for (int i = 0, n = m.some(10, 5); i < n; i++) { float a = i * 2.1f, f = clamp((t - i * 0.6f) / 14f); if (f > 0 && f < 1) m.sprite(SMOKE, false, cos(a) * (1 + f) * s, -0.8f + f * 0.6f, sin(a) * (1 + f) * s, (0.25f + 0.45f * f) * s, i, alpha(0xFF9C9890, 0.8f * (1 - f))); }
@@ -483,11 +486,15 @@ final class EyeballSpells extends MagicArt {
                 for (int i = 0; i < 6; i++) { float a = a0 + i * PI / 3, q = 1.7f * p * ease(t / 9f), x = cos(a) * q, z = sin(a) * q; eye(m, TINY, x, y - 0.55f + 0.12f * sin(t * 0.25f + i), z, 0.24f * p, x, 0, z, t, i, gone); net(m, 0, y, 0, x, y - 0.55f, z, 0.035f, open); }
                 hoop(m, 0, -0.93f, 0, 0, 1, 0, 1.7f * p * ease(t / 8f), 0.09f * gone, 0.03f, -t * 0.06f, 28, DEEP, 0xFFFF6050, gone);
             }
-            case GUARD -> {   // the shot is bitten apart
-                float k = ease(t / 4f);
-                for (int i = 0; i < 4; i++) { float a = i * PI / 2 + PI / 4, c = cos(a), s = sin(a), rr = mix(2.6f, 0.5f, k) * p; point3(m, c * rr, s * rr, 0, -c * p * 1.6f * gone, -s * p * 1.6f * gone, 0, 0.46f * p * gone, 0.2f, 0.3f, 0.5f, 4, a, FD, 0xFFF08088, 1); }
-                sparks(m, 0, 0, 0, 3.6f * p, e, 20, 3, PALE, RED); m.wave(0, 0, 0, m.eye(0), m.eye(1), m.eye(2), 2.8f * p, e, PALE);
-                m.light(0, 0, 0, 1.4f * p, RED, 1 - e);
+            case GUARD -> {   // the shot is bitten apart: an eye blinks open on it, two great lids snap shut and four fangs close in
+                float k = ease(t / 4f), g = p * 1.5f, ex = m.eye(0), ez = m.eye(2), l = Math.max(0.1f, len(ex, 0, ez)), sx = ez / l, sz = -ex / l, snap = ease((t - 3) / 4f);
+                lidArc(m, 0, 0, 0, sx, sz, 1.9f * g * k, (1.6f - 1.45f * snap) * g, 0.24f * g * gone, FD, FL, t, 7);
+                lidArc(m, 0, 0, 0, sx, sz, 1.9f * g * k, -(1.6f - 1.45f * snap) * g, 0.24f * g * gone, FD, FL, t, 5);
+                eye(m, MID, 0, 0, 0, 0.8f * g * k * (1 - snap), ex, m.eye(1), ez, t, 2, 1 - snap);
+                for (int i = 0; i < 4; i++) { float a = i * PI / 2 + PI / 4, c = cos(a), sn = sin(a), rr = mix(3.0f, 0.7f, k) * g; point3(m, c * rr * sx, sn * rr, c * rr * sz, -c * sx * g * 1.6f * gone, -sn * g * 1.6f * gone, -c * sz * g * 1.6f * gone, 0.46f * g * gone, 0.2f, 0.3f, 0.5f, 4, a, DEEP, 0xFFFF4A40, 1); }
+                drops(m, 0, 0, 0, 2.4f * g, clamp((t - 3) / (dur - 3)), 14, 0.16f * g, 3);
+                sparks(m, 0, 0, 0, 3.2f * g, e, 20, 3, PALE, RED); m.wave(0, 0, 0, ex, m.eye(1), ez, 2.6f * g, e, PALE);
+                m.light(0, 0, 0, 1.6f * g, RED, 1 - e);
             }
             case EVIL -> {
                 if (dur <= 18) {   // sniped from above: one red lance down through the prey, a square mark on the ground

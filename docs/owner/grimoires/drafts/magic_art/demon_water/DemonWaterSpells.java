@@ -19,6 +19,7 @@ final class DemonWaterSpells extends MagicArt {
     @Override String[] pages() { return PAGES; }
 
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        wet = t;
         switch (spell) {
             case 0 -> spear(m, t, dur, len, p);
             case 1 -> push(m, t, dur, len);
@@ -35,6 +36,7 @@ final class DemonWaterSpells extends MagicArt {
     }
 
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
+        wet = t;
         switch (spell) {
             case 3 -> lung(m, t, dur, r);
             case 4 -> mist(m, t, dur, r);
@@ -49,6 +51,7 @@ final class DemonWaterSpells extends MagicArt {
     }
 
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
+        wet = t;
         switch (spell) {
             case 0 -> geyser(m, t, dur, p);
             case 5 -> coil(m, t, dur, p);
@@ -61,8 +64,25 @@ final class DemonWaterSpells extends MagicArt {
     }
 
     // ------------------------------------------------------------------ shared parts
-    /** A rope of black water through the first n points: dark body where it faces you, black outline. */
-    private static void rope(MagicMesh m, int n, int sides, float left) { rimmed(m, n, sides, BODY, BLACK, left); }
+    private static float wet;   // the running time of this drawing, for the ripples
+    /** A rope of water through the first n points: deep body, sky at the glancing sides, hard glints, ripples and foam that run along it. */
+    private static void rope(MagicMesh m, int n, int sides, float left) {
+        if (left < 0.04f) return; float px = 0.31f, py = 0.2f, pz = 0.93f; sides = m.some(sides, 4);
+        for (int i = 0; i < n; i++) {
+            int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float dx = X[b] - X[a], dy = Y[b] - Y[a], dz = Z[b] - Z[a], l = Math.max(1e-5f, len(dx, dy, dz)); dx /= l; dy /= l; dz /= l;
+            float k = px * dx + py * dy + pz * dz; px -= k * dx; py -= k * dy; pz -= k * dz; l = Math.max(1e-5f, len(px, py, pz)); px /= l; py /= l; pz /= l; float qx = dy * pz - dz * py, qy = dz * px - dx * pz, qz = dx * py - dy * px;
+            for (int s = 0; s <= sides; s++) { float g = TAU * s / sides, c = cos(g), e = sin(g), nx = px * c + qx * e, ny = py * c + qy * e, nz = pz * c + qz * e, x = X[i] + nx * W[i], y = Y[i] + ny * W[i], z = Z[i] + nz * W[i]; m.node(x, y, z, 0.4f, 0.4f, alpha(water(m, x, y, z, nx, ny, nz, i * 1.9f + (s % sides) * 1.3f), left)); }
+        }
+        m.net(MOON, false, sides + 1);
+    }
+    private static int water(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float along) {
+        float ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, edge = 1 - Math.abs(nx * ex + ny * ey + nz * ez) / Math.max(1e-5f, len(ex, ey, ez)), wave = sin(along - wet * 0.55f);
+        if (ny > 0.55f && wave > 0.45f) return FOAM;
+        int c = blend(DEEP, BODY, clamp(0.55f + 0.6f * ny));
+        if (wave > 0.6f) c = TEAL; else if (wave < -0.75f) c = BLACK;
+        c = blend(c, PALE, clamp((edge - 0.5f) * 1.8f));
+        FlowWet.dye(c, c, FOAM); return FlowWet.wet(m, x, y, z, nx, ny, nz, 1);
+    }
     /** A line of pale light along the same points (before {@link #rope}, which keeps X, Y, Z). */
     private static void gleam(MagicMesh m, int n, float up, float half, float scroll, int color, float left) {
         for (int i = 0; i < n; i++) m.point(X[i], Y[i] + W[i] * up, Z[i], half * sin(PI * (i + 0.5f) / n), alpha(color, left));
@@ -71,10 +91,10 @@ final class DemonWaterSpells extends MagicArt {
     private static void fang(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half) { thorn(m, x, y, z, dx, dy, dz, half, IVORY, FOAM); }
     private static void barb(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half) { thorn(m, x, y, z, dx, dy, dz, half, BLACK, BODY); }
     private static void splash(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float reach, float high, float e, int teeth, float left) {
-        FlowWet.dye(BLACK, BODY, PALE); FlowWet.crown(m, x, y, z, nx, ny, nz, reach, high, e, teeth, teeth, left);
+        FlowWet.dye(DEEP, 0xFF1A8A80, FOAM); FlowWet.crown(m, x, y, z, nx, ny, nz, reach, high, e, teeth, teeth, left);
     }
     private static void drop(MagicMesh m, float x, float y, float z, float vx, float vy, float vz, float r, float t, int i, float left) {
-        FlowWet.dye(BLACK, BODY, PALE); FlowWet.glob(m, x, y, z, vx, vy, vz, r, 0.7f, t, i, 7, left);
+        FlowWet.dye(DEEP, 0xFF1A8A80, FOAM); FlowWet.glob(m, x, y, z, vx, vy, vz, r, 0.7f, t, i, 7, left);
     }
     /** A bubble that is mostly air: a black skin, a pale glint. */
     private static void bubble(MagicMesh m, float x, float y, float z, float r, float left) {
@@ -86,8 +106,8 @@ final class DemonWaterSpells extends MagicArt {
     private static void rim(MagicMesh m, float x, float y, float z, float r, float wide, float left) {
         if (left < 0.04f || r < 0.05f) return;
         for (int k = 0; k < 2; k++) {
-            float a = k == 0 ? r - wide : r - wide * 1.9f, b = k == 0 ? r : r - wide * 1.25f; int c = alpha(k == 0 ? BLACK : TEAL, left); int n = m.some(36, 16);
-            for (int i = 0; i <= n; i++) { float g = TAU * i / n, cs = cos(g), sn = sin(g); m.node(x + cs * a, y + 0.02f * k, z + sn * a, 0.4f, 0.4f, c); m.node(x + cs * b, y + 0.02f * k, z + sn * b, 0.4f, 0.4f, c); }
+            float a = k == 0 ? r - wide : r - wide * 1.9f, b = k == 0 ? r : r - wide * 1.25f; int tc = k == 0 ? BLACK : TEAL; int n = m.some(36, 16);
+            for (int i = 0; i <= n; i++) { float g = TAU * i / n, cs = cos(g), sn = sin(g); int c = alpha(k == 1 && sin(g * 9 + wet * 0.3f) > 0.35f ? FOAM : tc, left); m.node(x + cs * a, y + 0.02f * k, z + sn * a, 0.4f, 0.4f, c); m.node(x + cs * b, y + 0.02f * k, z + sn * b, 0.4f, 0.4f, c); }
             m.net(MOON, false, 2);
         }
     }
@@ -95,9 +115,10 @@ final class DemonWaterSpells extends MagicArt {
     private static void pool(MagicMesh m, float x, float y, float z, float r, float t, float left) {
         if (left < 0.04f || r < 0.05f) return;
         int n = m.some(30, 14);
-        for (int k = 0; k <= 3; k++) for (int i = 0; i <= n; i++) {
-            float g = TAU * (i % n) / n, q = r * (k / 3f) * (1 + (k == 3 ? 0.13f * sin(g * 7 + t * 0.2f) + 0.07f * sin(g * 13 - t * 0.3f) : 0));
-            m.node(x + cos(g) * q, y, z + sin(g) * q, 0.4f, 0.4f, alpha(k == 3 ? BLACK : k == 2 ? (sin(g * 3 + t * 0.15f) > 0.4f ? BODY : DEEP) : k == 1 ? (sin(g * 2 - t * 0.2f) > 0.3f ? DEEP : BLACK) : BLACK, left));
+        for (int k = 0; k <= 7; k++) for (int i = 0; i <= n; i++) {
+            float g = TAU * (i % n) / n, q = r * (k / 7f) * (1 + (k >= 6 ? 0.13f * sin(g * 7 + t * 0.2f) + 0.07f * sin(g * 13 - t * 0.3f) : 0)), wave = sin(k * 2.1f - t * 0.45f + sin(g * 3) * 0.9f);
+            int c = k == 7 ? BLACK : k == 6 ? (sin(g * 8 + t * 0.25f) > 0.2f ? FOAM : TEAL) : wave > 0.8f ? PALE : wave > 0.3f ? TEAL : wave > -0.4f ? BODY : DEEP;
+            m.node(x + cos(g) * q, y, z + sin(g) * q, 0.4f, 0.4f, alpha(c, left));
         }
         m.net(MOON, false, n + 1);
     }
@@ -144,7 +165,7 @@ final class DemonWaterSpells extends MagicArt {
             float big = (0.8f + 0.22f * k) * p, out = 0.55f + (0.9f + 0.22f * k) * p * ease((t - born) / 7);
             for (int i = 0; i < 9; i++) { float f = i / 8f; X[i] = x + 0.9f * big - 1.65f * big * f * (1 - f) - 1.3f * big * f; Y[i] = -0.85f + big * grow * 1.85f * sin(f * PI * 0.8f); Z[i] = s2 * (out + big * (0.1f * f + 1.15f * f * f)); W[i] = 0.3f * (1 - f * 0.8f) * big * grow; }
             for (int r = 0; r < 3; r++) for (int i = 0; i < 9; i++) { float f = i / 8f;      // hollow under the hook, so it reads as a breaking wave
-                m.node(X[i], r == 0 ? -0.9f : r == 1 ? mix(-0.9f, Y[i], 0.5f) : Y[i], r == 2 ? Z[i] : s2 * (out + big * (r == 0 ? 0.15f * f : 0.3f * f)), 0.4f, 0.4f, alpha(r == 0 ? BLACK : r == 1 ? BODY : TEAL, grow)); }
+                m.node(X[i], r == 0 ? -0.9f : r == 1 ? mix(-0.9f, Y[i], 0.5f) : Y[i], r == 2 ? Z[i] : s2 * (out + big * (r == 0 ? 0.15f * f : 0.3f * f)), 0.4f, 0.4f, alpha(r == 0 ? BLACK : r == 1 ? (i % 2 == 0 ? TEAL : BODY) : i % 3 == 0 ? FOAM : PALE, grow)); }
             m.net(MOON, false, 9);
             for (int i = 5; i < 9; i += 1) fang(m, X[i], Y[i] - W[i] * 0.6f, Z[i], 0.12f * grow, -0.45f * big * grow, 0, 0.09f * big * grow);
             gleam(m, 9, 1.0f, 0.13f * big, -t * 0.1f, FOAM, grow); rope(m, 9, 6, grow);
@@ -167,7 +188,7 @@ final class DemonWaterSpells extends MagicArt {
             float tx = X[n - 1], ty = Y[n - 1], tz = Z[n - 1], lean = tz - Z[n - 2];
             gleam(m, n, 1.0f, 0.12f * p, -t * 0.12f, PALE, a * 0.9f);
             for (int i = 2; i < n - 2; i += 2) barb(m, X[i], Y[i], Z[i] + (k == 2 ? -W[i] : W[i]) * 0.8f, 0, 0.55f * p * a, (k == 2 ? -0.4f : 0.4f) * p * a, 0.13f * p * a);
-            rimmed(m, n, 8, blend(BODY, TEAL, 0.6f), BLACK, a);
+            rope(m, n, 8, a);
             fang(m, tx, ty - 0.1f, tz, 0, 0.95f * p * g, lean * 1.5f, 0.2f * p * a);
             for (int q = -1; q <= 1; q += 2) barb(m, tx, ty - 0.2f, tz, 0, 0.3f * p * g, q * 0.75f * p * g, 0.15f * p * a);
         }
@@ -184,7 +205,7 @@ final class DemonWaterSpells extends MagicArt {
             float f = i / (float) cols * 2 - 1, g = f * half, side = 1 - 0.45f * f * f * f * f, wob = 0.12f * sin(f * 9 + t * 0.8f);
             float[] o = CURL;
             float h = o[r * 2] * high * side * (1 + wob), q = run + o[r * 2 + 1] * (1 + 0.25f * wob);
-            m.node(cos(g) * q, floor + h, sin(g) * q, 0.4f, 0.4f, alpha(r == 0 ? BLACK : r == 1 ? DEEP : r == 2 ? BODY : r == 3 ? BODY : r == 4 ? (sin(f * 11 - t * 0.6f) > 0.5f ? TEAL : BODY) : r == 5 ? TEAL : FOAM, a));
+            m.node(cos(g) * q, floor + h, sin(g) * q, 0.4f, 0.4f, alpha(r == 0 ? BLACK : r == 6 ? FOAM : sin(f * 14 + r * 2.2f - t * 0.8f) > 0.62f ? (r > 3 ? FOAM : TEAL) : r == 1 ? DEEP : r == 5 ? TEAL : BODY, a));
         }
         m.net(MOON, false, cols + 1);
         for (int i = 0; i <= 24; i++) { float f = i / 12f - 1, g = f * half, side = 1 - 0.45f * f * f * f * f, q = run + CURL[9]; X[i] = cos(g) * q; Y[i] = floor + CURL[8] * high * side * (1 + 0.12f * sin(f * 9 + t * 0.8f)) + 0.1f; Z[i] = sin(g) * q; W[i] = 0.09f * a * up * (i % 3 == 0 ? 1.7f : 0.8f); }
@@ -215,7 +236,7 @@ final class DemonWaterSpells extends MagicArt {
             for (int r = 0; r < 5; r++) for (int i = 0; i <= cols; i++) {
                 float f = i / (float) cols * 2 - 1, jag = r == 4 ? (i % 2 == 0 ? 0.32f : -0.08f) : 0, h = high * (r / 4f) + jag * up + (r > 0 ? 0.06f * sin(i * 2 + t + r) : 0);
                 float bow = layer == 0 ? 0 : 0.5f - 0.3f * r / 4f;
-                m.node(x + bow + 0.22f * f * f * -1, floor + h, f * (w + 0.07f * r), 0.4f, 0.4f, alpha(r == 0 || r == 4 || i == 0 || i == cols ? BLACK : r == 1 ? DEEP : (sin(i * 1.7f + r * 2.3f - t * 0.7f) > 0.55f ? TEAL : r == 3 ? BODY : DEEP), a));
+                m.node(x + bow + 0.22f * f * f * -1, floor + h, f * (w + 0.07f * r), 0.4f, 0.4f, alpha(r == 4 ? (i % 2 == 0 ? FOAM : PALE) : r == 0 || i == 0 || i == cols ? BLACK : sin(i * 1.7f + r * 2.3f - t * 0.7f) > 0.55f ? (r == 3 ? PALE : TEAL) : r == 3 ? BODY : DEEP, a));
             }
             m.net(MOON, false, cols + 1);
         }
@@ -410,34 +431,29 @@ final class DemonWaterSpells extends MagicArt {
         float a = 1 - smooth((t - dur + 10) / 10), g = ease(t / 10), cy = 0.5f * r, R = r * g;
         int sec = m.some(24, 14);
         for (int k = 0; k <= 4; k++) for (int i = 0; i <= sec; i++) {   // the bowl of the sphere: walls up to the chest, so the caster looks out over them
-            float f = k / 4f, lat = -0.55f + 0.36f * f, q = TAU * (i % sec) / sec, wave = k == 4 ? 0.14f * sin(q * 7 + t * 0.5f) : 0, o = R * cos(lat), y = cy + R * sin(lat) + wave;
+            float f = k / 4f, lat = -0.62f + 0.26f * f, q = TAU * (i % sec) / sec, wave = k == 4 ? 0.14f * sin(q * 7 + t * 0.5f) : 0, o = R * cos(lat), y = cy + R * sin(lat) + wave;
             float s = sin(q * 5 - t * 0.25f + k * 1.7f);
-            m.node(cos(q) * o, y, sin(q) * o, 0.4f, 0.4f, alpha(k == 4 ? BLACK : s > 0.75f ? TEAL : s > -0.1f ? BODY : DEEP, a * (k == 4 ? 1 : 0.95f)));
+            m.node(cos(q) * o, y, sin(q) * o, 0.4f, 0.4f, alpha(k == 4 ? (sin(q * 11 + t * 0.6f) > 0 ? FOAM : TEAL) : s > 0.75f ? PALE : s > 0.1f ? TEAL : s > -0.6f ? BODY : DEEP, a * (k == 4 ? 1 : 0.95f)));
         }
         m.net(MOON, false, sec + 1);
         rim(m, 0, 0.04f, 0, R * 1.2f, 0.2f, a);
-        m.shell(SMOKE, false, 0, cy, 0, R * 1.01f, t * 0.02f, alpha(TEAL, 0.65f * a), RIM);
-        for (int k = 0; k < 3; k++) {                             // the rest of the sphere drawn by bands of water that close over the head
+        
+        for (int k = 0; k < 6; k++) {                             // the rest of the sphere: stubs of the bands that would close over the head, left open so the caster sees
             float q = k * PI / 3 + t * 0.03f;
-            for (int i = 0; i < 17; i++) { float lat = -0.18f + (PI + 0.36f) * i / 16f, o = R * cos(lat) * 0.99f; X[i] = cos(q) * o; Y[i] = cy + R * sin(lat); Z[i] = sin(q) * o; W[i] = 0.055f * a; }
-            rope(m, 17, 5, a);
+            for (int i = 0; i < 8; i++) { float lat = -0.38f + 0.55f * i / 7f, o = R * cos(lat) * 0.99f; X[i] = cos(q) * o; Y[i] = cy + R * sin(lat); Z[i] = sin(q) * o; W[i] = 0.06f * (1 - 0.85f * i / 7f) * a; }
+            rope(m, 8, 4, a);
         }
         for (int k = 0; k < 4; k++) {
             float q = (k < 2 ? 0.9f : 1.95f) * (k % 2 == 0 ? 1 : -1), grow = ease((t - 4 - k * 2.5f) / 12) * a, sway = 0.28f * sin(t * 0.2f + k * 2);
             if (grow < 0.05f) continue;
-            float o0 = R * 0.9f, y0 = cy - R * 0.12f, o1 = o0 + 1.6f * grow, y1 = y0 + (1.6f + 1.0f * (k % 2)) * grow;
+            float o0 = R * 0.98f, y0 = cy - R * 0.4f, o1 = o0 + 1.9f * grow, y1 = y0 + (1.5f + 0.8f * (k % 2)) * grow;
             int n = 11;
             for (int i = 0; i < n; i++) { float f = i / (n - 1f), o = mix(o0, o1, f * f * 0.6f + f * 0.4f), y = mix(y0, y1, sin(f * PI / 2)) + 0.4f * sin(f * PI * 2) * grow, aa = q + sway * sin(f * PI) * 1.4f; X[i] = cos(aa) * o; Y[i] = y; Z[i] = sin(aa) * o; }
-            for (int i = 0; i < n - 1; i++) {                       // a neck of scaled blocks, a fang of spine on every other one
-                float dx = X[i + 1] - X[i], dy = Y[i + 1] - Y[i], dz = Z[i + 1] - Z[i], l = Math.max(1e-4f, len(dx, dy, dz)), w = (0.3f - 0.01f * i) * grow;
-                axes(dx, dy, dz);
-                box(m, X[i] + dx / 2, Y[i] + dy / 2, Z[i] + dz / 2, F[3] * w, F[4] * w, F[5] * w, F[6] * w, F[7] * w, F[8] * w, dx * 0.66f, dy * 0.66f, dz * 0.66f, DEEP, i % 2 == 0 ? TEAL : BODY, 1);
-                float bx = X[i], by = Y[i], bz = Z[i];
-                box(m, bx, by, bz, F[3] * w * 1.12f, F[4] * w * 1.12f, F[5] * w * 1.12f, F[6] * w * 1.12f, F[7] * w * 1.12f, F[8] * w * 1.12f, dx * 0.14f, dy * 0.14f, dz * 0.14f, BLACK, DEEP, 1);
-                if (i % 2 == 1) fang(m, X[i], Y[i] + w * 0.9f, Z[i], -dx / l * 0.3f * grow, 0.55f * grow, -dz / l * 0.3f * grow, 0.12f * grow);
-            }
+            for (int i = 0; i < n; i++) W[i] = (0.27f - 0.011f * i) * grow;
+            rope(m, n, 7, 1);                                        // a neck of water with a fang of spine on every other joint
+            for (int i = 1; i < n - 1; i += 2) fang(m, X[i], Y[i] + W[i] * 0.9f, Z[i], -(X[i + 1] - X[i]) * 0.5f, 0.45f * grow, -(Z[i + 1] - Z[i]) * 0.5f, 0.1f * grow);
             PaintFigure.rest(); float jaw = 0.55f + 0.35f * sin(t * 0.45f + k * 1.9f); PaintFigure.bend(1, jaw, 0, 0); PaintFigure.bend(0, -jaw * 0.25f, 0, 0);
-            look(m, HEAD, X[n - 1], Y[n - 1], Z[n - 1], 0.062f * grow, cos(q + sway * 0.4f + 0.5f), -0.2f + 0.15f * sin(t * 0.3f + k), sin(q + sway * 0.4f + 0.5f));
+            look(m, HEAD, X[n - 1], Y[n - 1], Z[n - 1], 0.052f * grow, cos(q + sway * 0.4f + 0.5f), -0.2f + 0.15f * sin(t * 0.3f + k), sin(q + sway * 0.4f + 0.5f));
             PaintFigure.rest();
         }
         for (int i = 0, n = m.some(10, 5); i < n / 3; i++) { float k = frac(t * 0.04f + rnd(i, 1)), q = i * 2.4f; bubble(m, cos(q) * R, 0.2f + 2.5f * k, sin(q) * R, 0.09f + 0.08f * rnd(i, 2), a * sin(PI * k)); }
@@ -472,13 +488,9 @@ final class DemonWaterSpells extends MagicArt {
         look(m, HEAD, hx, hy, hz, s, dx, dy, dz);
         PaintFigure.rest();
         float px = hx - dx * 0.8f, py = hy - 0.1f, pz = hz - dz * 0.8f;
-        for (int i = 0; i < 6; i++) {                             // its neck, down into the pool
-            float f0 = i / 6f, f1 = (i + 1) / 6f, x0 = px - dx * 1.6f * p * f0, z0 = pz - dz * 1.6f * p * f0, y0 = mix(py, -1.1f, f0 * f0), x1 = px - dx * 1.6f * p * f1, z1 = pz - dz * 1.6f * p * f1, y1 = mix(py, -1.1f, f1 * f1);
-            float vx = x1 - x0, vy = y1 - y0, vz = z1 - z0, l = Math.max(1e-4f, len(vx, vy, vz)), w = (0.5f - 0.025f * i) * p * a;
-            axes(vx, vy, vz);
-            box(m, x0 + vx / 2, y0 + vy / 2, z0 + vz / 2, F[3] * w, F[4] * w, F[5] * w, F[6] * w, F[7] * w, F[8] * w, vx * 0.68f, vy * 0.68f, vz * 0.68f, DEEP, i % 2 == 0 ? TEAL : BODY, 1);
-            fang(m, x0, y0 + w, z0, -vx / l * 0.3f * a, 0.65f * a, -vz / l * 0.3f * a, 0.15f * a);
-        }
+        for (int i = 0; i < 9; i++) { float f = i / 8f; X[i] = px - dx * 1.6f * p * f; Y[i] = mix(py, -1.1f, f * f); Z[i] = pz - dz * 1.6f * p * f; W[i] = (0.5f - 0.18f * f) * p * a; }
+        rope(m, 9, 8, a);                                        // its neck, down into the pool
+        for (int i = 0; i < 8; i += 2) fang(m, X[i], Y[i] + W[i] * 0.9f, Z[i], dx * 0.3f * a, 0.65f * a, dz * 0.3f * a, 0.15f * a);
         for (int i = 0; i < 12; i++) { float f = i / 11f, q = f * 5 + t * 0.15f; X[i] = cos(q) * p * (2.3f - 1.0f * f); Y[i] = -0.9f + 1.2f * f * in; Z[i] = sin(q) * p * (2.3f - 1.0f * f); W[i] = 0.2f * (1 - f * 0.8f) * p * a; }
         gleam(m, 12, 1, 0.08f, -t * 0.12f, TEAL, a); rope(m, 12, 5, a);
         splash(m, 0, -0.95f, 0, 0, 1, 0, 2.8f * p, 2.0f * p, t / (dur * 0.85f), 7, a);
@@ -494,11 +506,11 @@ final class DemonWaterSpells extends MagicArt {
         for (int ring = 0; ring < 2; ring++) for (int k = 0; k < 8; k++) {
             float q = k * TAU / 8 + ring * PI / 8, open = ease((t - ring * 4 - k * 0.3f) / 16), reach = (ring == 0 ? 1f : 0.72f) * r, c = cos(q), d = sin(q);
             if (open < 0.02f) continue;
-            float wide = reach * 0.3f, from = 1.5f;
+            float wide = reach * 0.19f, from = reach * 0.55f;
             int n = 7;
             for (int j = 0; j < 5; j++) for (int i = 0; i < n; i++) {
                 float f = i / (n - 1f), side = PETAL[j], breadth = wide * sin(PI * Math.min(0.97f, 0.12f + f * 0.88f)) * open;
-                float o = from + (reach - from) * f * (0.55f + 0.45f * open), y = (ring == 0 ? 0.7f : 1.15f) * f * f * (1.6f - 0.6f * open) * open + 0.1f + side * side * 0.25f * open;
+                float o = from + (reach - from) * f * (0.55f + 0.45f * open), y = (ring == 0 ? 0.3f : 0.55f) * f * f * (1.6f - 0.6f * open) * open + 0.08f + side * side * 0.14f * open;
                 int col = j == 0 || j == 4 ? BLACK : j == 2 ? (f > 0.8f ? FOAM : f > 0.4f ? PALE : TEAL) : f > 0.6f ? TEAL : BODY;
                 m.node(c * o - d * side * breadth, y, d * o + c * side * breadth, 0.4f, 0.4f, alpha(col, a));
             }
@@ -510,23 +522,23 @@ final class DemonWaterSpells extends MagicArt {
     private static final float[] PETAL = {-1, -0.8f, 0, 0.8f, 1};
     private void rebirth(MagicMesh m, float t, float dur, float p) {
         float a = 1 - smooth((t - dur + 8) / 8), g = ease(t / 16);
-        for (int k = 0; k < 3; k++) {                             // three streams climb round the body, black at the foot and clear at the top
+        for (int k = 0; k < 2; k++) {                             // two thin streams climb round the body, clear at the top
             int n = 22;
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f) * g, q = k * TAU / 3 + f * 6.5f + t * 0.16f, o = (1.15f + 0.3f * sin(PI * f) - 0.25f * f) * p; X[i] = cos(q) * o; Y[i] = -0.95f + 2.9f * p * f; Z[i] = sin(q) * o; W[i] = 0.065f * p * sin(PI * (0.06f + 0.9f * i / (n - 1f))) * a; }
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f) * g, q = k * PI + f * 6.5f + t * 0.16f, o = (1.6f + 0.3f * sin(PI * f) - 0.3f * f) * p; X[i] = cos(q) * o; Y[i] = -0.95f + 1.6f * p * f; Z[i] = sin(q) * o; W[i] = 0.05f * p * sin(PI * (0.06f + 0.9f * i / (n - 1f))) * a; }
             for (int i = 0; i < n; i++) { float f = i / (n - 1f); m.point(X[i], Y[i] + W[i] * 0.6f, Z[i], W[i] * 0.75f, alpha(blend(TEAL, FOAM, f), a * f)); }
             m.ribbon(RIBBON, true, 1.5f, -t * 0.1f);
-            rimmed(m, n, 7, blend(BODY, TEAL, smooth((t - 8) / 14)), BLACK, a);
+            rope(m, n, 7, a);
         }
         for (int i = 0, n = m.some(18, 8); i < n; i++) {           // what was wrong in the body leaves as black drops
-            float k = clamp((t - 3 - rnd(i, 1) * 10) / 18), q = i * 2.4f, o = (0.5f + 2.6f * ease(k)) * p;
-            if (k > 0 && k < 1) drop(m, cos(q) * o, -0.4f + 2.6f * k + rnd(i, 2), sin(q) * o, cos(q), 1, sin(q), 0.17f * (1 - k) * p, t, i, a);
+            float k = clamp((t - 3 - rnd(i, 1) * 10) / 18), q = i * 2.4f, o = (1.4f + 2.2f * ease(k)) * p;
+            if (k > 0 && k < 1) drop(m, cos(q) * o, -0.6f + 2.4f * k + 0.6f * rnd(i, 2), sin(q) * o, cos(q), 1, sin(q), 0.09f * (1 - k) * p, t, i, a);
         }
         float crown = span(t, 12, 18, dur - 8, dur);
         hoop(m, 0, 2.15f * p, 0, 0, 1, 0, 0.9f * p * ease((t - 12) / 8), 0.07f, 0.06f, t * 0.1f, 24, BODY, PALE, crown);
         for (int i = 0; i < 8; i++) { float q = i * TAU / 8 + t * 0.05f, o = 0.9f * p * ease((t - 12) / 8); fang(m, cos(q) * o, 2.15f * p, sin(q) * o, cos(q) * 0.15f, (i % 2 == 0 ? 0.65f : 0.35f) * crown, sin(q) * 0.15f, 0.09f * crown); }
         m.light(0, 2.15f * p, 0, 1.2f * p, TEAL, 0.5f * crown);
         for (int i = 0; i < 2; i++) m.wave(0, -0.9f, 0, 0, 1, 0, 2.6f * p, (t - i * 7) / 18, alpha(PALE, a));
-        splash(m, 0, -0.95f, 0, 0, 1, 0, 1.8f * p, 0.7f, t / 18, 8, 1);
+        splash(m, 0, -0.95f, 0, 0, 1, 0, 1.2f * p, 0.35f, t / 18, 8, 1);
         sparks(m, 0, 1.2f, 0, 2.4f * p, (t - 18) / 16, m.some(20, 8), 4, FOAM, TEAL);
     }
 
@@ -584,7 +596,7 @@ final class DemonWaterSpells extends MagicArt {
     private static void link(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, float rise, float side, float got, float a, float t) {
         if (got < 0.05f || a < 0.05f) return;
         float whole = len(x1 - x0, y1 - y0, z1 - z0) + Math.abs(rise) + Math.abs(side) * 0.5f;
-        int n = Math.min(m.some(28, 14), Math.max(6, Math.round(whole / 0.54f)));
+        int n = Math.min(m.some(24, 14), Math.max(6, Math.round(whole / 0.56f)));
         for (int i = 0; i < n; i++) {
             float f = (i + 0.5f) / n, g = Math.min(1, f + 0.03f), e = Math.max(0, f - 0.03f);
             if (f > got) break;
@@ -651,7 +663,7 @@ final class DemonWaterSpells extends MagicArt {
             float ly = Y[c - 1];
             for (int j = 0; j < c; j++) m.point(X[j] + W[j] * 0.3f, Y[j], Z[j], W[j] * 0.4f, alpha(PALE, a * 0.8f));
             m.ribbon(STREAK, true, 1.2f, t * 0.2f);
-            rimmed(m, c, 6, i % 3 == 0 ? BODY : DEEP, BLACK, a);
+            rope(m, c, 6, a);
             if (ly < 0.5f) {
                 float e = clamp((k - 0.4f) / 0.55f);
                 m.wave(x, 0.15f, z, 0, 1, 0, 1.6f, e, alpha(TEAL, a));
@@ -663,15 +675,15 @@ final class DemonWaterSpells extends MagicArt {
     // ------------------------------------------------------------------ Depth Pressure: the weight of the deep comes down as rings, cracks the ground and throws all outward
     private void pressure(MagicMesh m, float t, float dur, float r) {
         float a = 1 - smooth((t - dur + 9) / 9), slam = 7;
-        for (int i = 0; i < 4; i++) {                             // the rings that fall, one on the other, drawing in as they sink
-            float k = clamp((t - i * 1.4f) / 5.5f), y = mix(3.2f + 0.25f * i, 0.18f + 0.14f * i, k * k), o = r * (0.95f - 0.12f * i) * (1 - 0.18f * k) + (t > slam + i ? (t - slam - i) * 0.04f : 0), left = smooth(k * 4) * (1 - smooth((t - slam - 4) / 5));
+        for (int i = 0; i < 4; i++) {                             // the rings that fall, one on the other, spreading as they sink
+            float k = clamp((t - i * 1.4f) / 5.5f), y = mix(2.6f + 0.25f * i, 0.18f + 0.14f * i, k * k), o = r * (0.58f - 0.07f * i) * (1 + 0.35f * k) + (t > slam + i ? (t - slam - i) * 0.04f : 0), left = smooth(k * 4) * (1 - smooth((t - slam - 4) / 5));
             hoop(m, 0, y, 0, 0, 1, 0, o, 0.11f, 0.08f, i + t * 0.05f, 30, BLACK, i % 2 == 0 ? BODY : TEAL, left);
             if (i == 2) for (int j = 0; j < 8; j++) { float q = j * TAU / 8 + i * 0.4f; fang(m, cos(q) * o, y, sin(q) * o, -cos(q) * 0.12f, -0.4f * left, -sin(q) * 0.12f, 0.09f * left); }
         }
         for (int k = 0; k < 6; k++) {                             // walls of water squeezing down between them
             float q = k * TAU / 6 + 0.3f, k2 = clamp(t / slam), c = cos(q), d = sin(q), left = smooth(t / 2) * (1 - smooth((t - slam) / 5));
             if (left < 0.04f) continue;
-            for (int i = 0; i < 8; i++) { float f = i / 7f, y = mix(3.8f, 0.05f, k2 * k2) * (1 - f) + 0.05f * f, o = r * (0.25f + 0.75f * sin(f * PI / 2)); X[i] = c * o; Y[i] = y; Z[i] = d * o; W[i] = 0.2f * sin(PI * (0.1f + 0.85f * f)) * left; }
+            for (int i = 0; i < 8; i++) { float f = i / 7f, y = mix(2.6f, 0.05f, k2 * k2) * (1 - f) + 0.05f * f, o = r * (0.25f + 0.75f * sin(f * PI / 2)); X[i] = c * o; Y[i] = y; Z[i] = d * o; W[i] = 0.12f * sin(PI * (0.1f + 0.85f * f)) * left; }
             rope(m, 8, 6, left);
         }
         float e = (t - slam) / 16;
@@ -690,7 +702,7 @@ final class DemonWaterSpells extends MagicArt {
         for (int i = 0, n = m.some(14, 8); i < n; i++) { float q = i * TAU / n; fang(m, cos(q) * o, 0.35f, sin(q) * o, cos(q) * 0.9f * a * (1 - 0.5f * g), 0.3f * a, sin(q) * 0.9f * a * (1 - 0.5f * g), 0.16f * a); }
         m.wave(0, 0.3f, 0, 0, 1, 0, r * 1.15f, e, alpha(TEAL, a));
         for (int i = 0, n = m.some(16, 8); i < n; i++) { float q = i * 2.4f, k = clamp(e * 1.4f), d = 1 + (r - 0.8f) * rnd(i, 1) * g, y = 0.1f + (1.4f + rnd(i, 2)) * sin(PI * Math.min(1, k * 0.8f));
-            if (i % 2 == 0) stone(m, cos(q) * d, y, sin(q) * d, 0.1f + 0.12f * rnd(i, 3), t * 0.3f + i, t * 0.2f, 0xFF0E1618, 0xFF3A5452); else bubble(m, cos(q) * d, y + 0.3f, sin(q) * d, 0.1f + 0.1f * rnd(i, 4), a); }
+            if (i % 2 == 0) stone(m, cos(q) * d, y * 0.65f, sin(q) * d, 0.07f + 0.07f * rnd(i, 3), t * 0.3f + i, t * 0.2f, 0xFF0E1618, 0xFF3A5452); else bubble(m, cos(q) * d, y + 0.3f, sin(q) * d, 0.1f + 0.1f * rnd(i, 4), a); }
         for (int k = 0; k < 3; k++) {                             // dizziness: small whirls left hanging
             float q = k * TAU / 3 + 0.2f, x = cos(q) * r * 0.75f, z = sin(q) * r * 0.75f, left = span(t, slam + 3, slam + 7, dur - 8, dur);
             if (left < 0.05f) continue;

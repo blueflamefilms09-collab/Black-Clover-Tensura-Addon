@@ -132,11 +132,11 @@ def smoke():
     rim(a, .20); return a
 
 def drips():
-    a = blank(); put(a, (Y >= 2) & (Y < 7 + 1.6 * np.sin(X * .55)) & (X > 1) & (X < 31), .55)
-    for x, l, w in ((6, 15, 3.6), (14, 25, 4.2), (21, 11, 3.0), (27, 19, 3.4)):
-        line(a, (x, 5), (x, l), w, w * .7, .55); disc(a, x, l, w * .72, .55); line(a, (x - w * .18, 6), (x - w * .18, l - 1), 1.1, .9, .82); disc(a, x - w * .25, l - .4, 1.0, 1.0)
-    disc(a, 22, 26, 2.2, .55); line(a, (22, 22), (22, 26), .8, 2.4, .55); disc(a, 21.4, 25.6, .9, 1.0)
-    rim(a, .26); put(a, (Y >= 2) & (Y < 3.6) & (a > .4), .85); return a
+    a = blank()                                              # falling drops, pointed above and round below
+    for x, y, r in ((11, 11, 6.0), (23, 19, 5.0), (9, 26, 3.4), (24, 6, 2.8)):
+        line(a, (x, y - r * 1.9), (x, y - r * .2), .8, r * 1.7, .55); disc(a, x, y, r, .55)
+        disc(a, x - r * .32, y - r * .05, r * .34, .86); disc(a, x - r * .38, y - r * .15, max(.8, r * .16), 1.0)
+    rim(a, .26); return a
 
 def runes():
     a = blank()

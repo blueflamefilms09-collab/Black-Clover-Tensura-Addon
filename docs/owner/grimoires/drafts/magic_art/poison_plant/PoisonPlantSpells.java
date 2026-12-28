@@ -141,8 +141,10 @@ final class PoisonPlantSpells extends MagicArt {
                 drop(m, 1.4f, 0.2f + 0.9f * e, side * (1.2f + 1.2f * e), 0, 1, side, 0.14f * (1 - e), t, side + 3, false);
             }
         }
-        fly(m, THORN, x, 0, 0, 1, 0, 0, s * 1.35f, t * 0.55f);
-        glow(m, x + 0.8f, 0, 0, 1.1f * p, ACID, 0.45f);
+        float off = (1 - smooth(u * 1.15f)) * 1.0f, hy = off * 0.9f, hz = off * 1.7f;
+        fly(m, THORN, x, hy, hz, 1, -0.06f * off, -0.12f * off, s * 2.3f, t * 0.55f);
+        glow(m, x + 1.5f, hy, hz, 1.6f * p, ACID, 0.45f);
+        if (t < 9) for (int i = 0; i < 9; i++) { float a = i * TAU / 9, r = 1.0f + 2.0f * ease(t / 9); drop(m, 2.0f, sin(a) * r, cos(a) * r, 0, sin(a), cos(a), 0.26f * (1 - t / 9), t, i, i % 2 == 0); }
         for (int i = 0; i < 9; i++) {                                                          // hooked thorns sprout from the ground where it has passed, both sides
             float q = 2.2f + i * (Math.max(3, L) - 2) / 10f, born = dur * (q - 2) / Math.max(1, L - 2), a = (t - born) / 4; if (a <= 0) continue;
             float side = i % 2 == 0 ? 1 : -1, g = pop(a) * (1 - smooth((t - dur + 6) / 6)), z = side * (2.0f + 0.4f * rnd(i, 6));
@@ -155,19 +157,19 @@ final class PoisonPlantSpells extends MagicArt {
             int n = 14, c = 0;
             for (int i = 0; i < n; i++) {
                 float back = 0.5f + i * 0.5f, q = x - back; if (q < 0.4f) break;
-                float a = back * 0.95f - t * 0.6f + k * PI, r = Math.min(1.7f, 0.4f + back * 0.34f) * (0.3f + 0.7f * near);
-                X[c] = q; Y[c] = sin(a) * r; Z[c] = cos(a) * r; W[c] = 0.23f * p * (1 - i / (float) n) + 0.02f; c++;
+                float a = back * 0.95f - t * 0.6f + k * PI, r = Math.min(2.3f, 0.6f + back * 0.45f) * (0.3f + 0.7f * near), o = off * clamp(1 - back / 8);
+                X[c] = q; Y[c] = sin(a) * r + o * 0.9f; Z[c] = cos(a) * r + o * 1.7f; W[c] = 0.36f * p * (1 - i / (float) n) + 0.03f; c++;
             }
             if (c > 2) {
                 stem(m, c, 4, k == 0 ? STEM_D : VEN_D, k == 0 ? STEM : VEN, 0, 0, t);
-                for (int i = 2; i < c - 1; i += 3) petal(m, X[i], Y[i], Z[i], -0.5f, Y[i] * 0.7f, Z[i] * 0.7f, 0.36f * p * (1 - i / (float) c), STEM_D, k == 0 ? ACID : VEN);
+                for (int i = 2; i < c - 1; i += 3) petal(m, X[i], Y[i], Z[i], -0.5f, Y[i] * 0.7f, Z[i] * 0.7f, 0.62f * p * (1 - i / (float) c), STEM_D, k == 0 ? ACID : VEN);
             }
         }
         for (int i = 0; i < 5; i++) {
             float f = frac(t * 0.09f + i * 0.21f), q = x - 0.8f - 4.5f * f; if (q < 0.8f) continue;
             drop(m, q, -0.2f - 0.9f * f * f, (rnd(i, 3) - 0.5f) * 0.9f, 1, 1.4f * f, 0, 0.13f * p * (1 - f), t, i, i % 2 == 0);
         }
-        m.point(Math.max(0.8f, x - 7), 0, 0, 0.02f, alpha(VEN, 0)); m.point(x - 0.6f, 0, 0, 0.34f * p, alpha(ACID, 0.55f)); m.ribbon(STREAK, true, 1, -t * 0.08f);
+        m.point(Math.max(0.8f, x - 7), 0, 0, 0.02f, alpha(VEN, 0)); m.point(Math.max(0.8f, x - 0.6f), hy, hz, 0.6f * p, alpha(ACID, 0.55f)); m.ribbon(STREAK, true, 1, -t * 0.08f);
     }
 
     /** Miasma Bloom is carried out as a swollen seed pod that sails high and leaks gas. */
@@ -186,14 +188,14 @@ final class PoisonPlantSpells extends MagicArt {
 
     /** A burr seed flung to where the trap will open, two leaves whirling behind it. */
     private void seedCast(MagicMesh m, float t, float dur, float L) {
-        float u = clamp(t / dur), x = 0.9f + (L - 0.9f) * u, y = 2.6f * sin(PI * u) - 1.2f * u * u;
-        fly(m, SEED, x, y, 0, 1, sin(t * 0.7f), cos(t * 0.7f), 0.24f * (0.4f + 0.6f * smooth(u * 4)), t * 0.9f);
-        glow(m, x, y, 0, 1.2f, ACID, 0.35f);
+        float u = clamp(t / dur), x = 1.6f + (L - 1.6f) * u, y = 2.6f * sin(PI * u) - 1.2f * u * u;
+        fly(m, SEED, x, y, 0, 1, sin(t * 0.7f), cos(t * 0.7f), 0.45f * (0.4f + 0.6f * smooth(u * 4)), t * 0.9f);
+        glow(m, x, y, 0, 2.0f, ACID, 0.4f);
         for (int k = 0; k < 2; k++) {
-            float a = t * 1.1f + k * PI; petal(m, x, y, 0, -0.9f, sin(a) * 2.1f, cos(a) * 2.1f, 0.6f, STEM_D, k == 0 ? ACID : VEN);
+            float a = t * 1.1f + k * PI; petal(m, x, y, 0, -0.9f, sin(a) * 3.2f, cos(a) * 3.2f, 1.0f, STEM_D, k == 0 ? ACID : VEN);
         }
         for (int k = 0; k < 2; k++) {
-            for (int i = 0; i < 10; i++) { float v = u - i * 0.04f; if (v <= 0) break; float a = i * 0.8f - t * 0.8f + k * PI, o = Math.min(1.1f, 0.15f * i); m.point(0.9f + (L - 0.9f) * v, 2.6f * sin(PI * v) - 1.2f * v * v + sin(a) * o, cos(a) * o, 0.24f * (1 - i / 10f), alpha(k == 0 ? ACID : VEN, 1 - i / 10f)); }
+            for (int i = 0; i < 10; i++) { float v = u - i * 0.04f; if (v <= 0) break; float a = i * 0.8f - t * 0.8f + k * PI, o = Math.min(1.8f, 0.3f * i); m.point(1.6f + (L - 1.6f) * v, 2.6f * sin(PI * v) - 1.2f * v * v + sin(a) * o, cos(a) * o, 0.5f * (1 - i / 10f), alpha(k == 0 ? ACID : VEN, 1 - i / 10f)); }
             m.ribbon(FLAME, false, 1, -t * 0.1f);
         }
     }
@@ -241,19 +243,19 @@ final class PoisonPlantSpells extends MagicArt {
     private void volleyCast(MagicMesh m, float t, float dur, float L) {
         float hit = Math.max(6, Math.min(dur - 3, L / 1.4f));
         for (int k = 0; k < 5; k++) {
-            float a = (k - 2) * 0.62f, sz = sin(a) * 2.3f, sy = cos(a) * 1.7f - 0.55f, u = clamp((t - 2 - k * 0.6f) / (hit - 2)), v = u * u * 0.4f + u * 0.6f;
+            float a = (k - 2) * 0.62f, sz = sin(a) * 3.2f, sy = cos(a) * 2.3f - 0.75f, u = clamp((t - 2 - k * 0.6f) / (hit - 2)), v = u * u * 0.4f + u * 0.6f;
             float x = 0.9f + (L - 0.9f) * v, bow = (1 - v) * (1 + 1.3f * v), y = sy * bow, z = sz * bow;
             float v2 = Math.min(1, v + 0.04f), b2 = (1 - v2) * (1 + 1.3f * v2), dx = (L - 0.9f) * (v2 - v), dy = sy * (b2 - bow), dz = sz * (b2 - bow);
             if (u <= 0) { dx = 0.7f; dy = sy * 0.5f; dz = sz * 0.5f; }
             float g = pop(t / 3) * (u >= 1 ? 1 - smooth((t - hit - k * 0.6f) / 3) : 1);
-            fly(m, SPINE, x, y, z, dx, dy, dz, 0.11f * g, t * 0.9f + k);
+            fly(m, SPINE, x, y, z, dx, dy, dz, 0.14f * g, t * 0.9f + k);
             if (u > 0 && u < 1) {
-                for (int i = 0; i < 6; i++) { float w = Math.max(0, v - i * 0.05f), bw = (1 - w) * (1 + 1.3f * w); m.point(0.9f + (L - 0.9f) * w, sy * bw, sz * bw, 0.26f * (1 - i / 6f) + 0.01f, alpha(k % 2 == 0 ? ACID : VEN, 0.9f - i * 0.14f)); }
+                for (int i = 0; i < 6; i++) { float w = Math.max(0, v - i * 0.05f), bw = (1 - w) * (1 + 1.3f * w); m.point(0.9f + (L - 0.9f) * w, sy * bw, sz * bw, 0.42f * (1 - i / 6f) + 0.01f, alpha(k % 2 == 0 ? ACID : VEN, 0.9f - i * 0.14f)); }
                 m.ribbon(FLAME, false, 1, -t * 0.12f);
             }
             float held = 1 - smooth((t - hit) / (dur - hit));
             if (u >= 1 && held > 0.05f) {
-                for (int i = 0; i <= 9; i++) { float w = i / 9f, bw = (1 - w) * (1 + 1.3f * w); m.point(0.9f + (L - 0.9f) * w, sy * bw, sz * bw, 0.09f * held * (0.3f + 0.7f * sin(PI * w)), alpha(k % 2 == 0 ? ACID : VEN, held)); }
+                for (int i = 0; i <= 9; i++) { float w = i / 9f, bw = (1 - w) * (1 + 1.3f * w); m.point(0.9f + (L - 0.9f) * w, sy * bw, sz * bw, 0.24f * held * (0.3f + 0.7f * sin(PI * w)), alpha(k % 2 == 0 ? ACID : VEN, held)); }
                 m.ribbon(MOON, false, 0, 0.5f);
             }
             float e = t / 7; if (e < 1) { petal(m, 0.9f, sy, sz, -0.1f, (sy + 0.55f) * 0.55f, sz * 0.45f, 0.28f * (1 - e), STEM_D, ACID); glow(m, 0.9f, sy, sz, 0.5f * (1 - e), ACID, 0.6f); }
@@ -262,27 +264,28 @@ final class PoisonPlantSpells extends MagicArt {
 
     /** Nightshade Dart: a purple star of a flower bursts at the hand, the dart drops petals and two ribbons of dark breath. */
     private void dartCast(MagicMesh m, float t, float dur, float L, float p) {
-        float u = clamp(t / dur), x = 1.8f + (Math.max(3, L) - 1.8f) * u, s = p * 0.1f * (0.65f + 0.35f * smooth(x / 5));
+        float u = clamp(t / dur), x = 2.4f + (Math.max(3, L) - 2.4f) * u, s = p * 0.2f * (0.65f + 0.35f * smooth(x / 5)), off = 1 - smooth(u * 1.15f), hy = off * 0.8f, hz = -off * 1.8f;
         float e = t / 10;
         if (e < 1) {
             float g = pop(e * 2) * (1 - smooth((e - 0.6f) / 0.4f));
             PaintFigure.rest(); open(1, 5, -0.9f * (1 - ease(e * 1.6f))); BELL.draw(m, 2.7f, -0.1f, 0, 0.125f * g, PI / 2, PI / 2 - 0.15f, -99, 99, 0.1f, 0xFFFFFFFF);
             for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + PI / 4, r = 0.8f + 1.5f * ease(e); put(m, BERRY, 2.4f, sin(a) * r, cos(a) * r, 0.055f * (1 - e * e), t * 0.3f, t * 0.2f); }
         }
-        fly(m, DART, x, 0, 0, 1, 0, 0, s, t * 0.8f);
-        glow(m, x + 1.4f, 0, 0, 0.6f, ACID, 0.55f);
+        fly(m, DART, x, hy, hz, 1, -0.06f * off, 0.14f * off, s, t * 0.8f);
+        glow(m, x + 2.8f, hy, hz, 1.0f, ACID, 0.55f);
+        for (int i = 0; i < 3; i++) { float a = i * TAU / 3 + t * 0.45f; put(m, BERRY, Math.max(1.8f, x - 1.2f), hy + sin(a) * 1.7f, hz + cos(a) * 1.7f, 0.09f * pop(t / 3) * (1 - smooth((t - dur + 4) / 4)), t * 0.3f, a); }
         for (int k = 0; k < 2; k++) {
             for (int i = 0; i < 14; i++) {
-                float back = 0.6f + i * 0.55f, q = x - back, a = back * 0.8f - t * 0.7f + k * PI, r = Math.min(1.05f, 0.25f + back * 0.2f) * smooth(x / 5); if (q < 0.5f) break;
-                m.point(q, sin(a) * r, cos(a) * r, 0.3f * (1 - i / 14f), alpha(k == 0 ? 0xFF5A189A : 0xFF3A0E62, 1 - i / 14f));
+                float back = 0.6f + i * 0.55f, q = x - back, a = back * 0.8f - t * 0.7f + k * PI, r = Math.min(1.6f, 0.4f + back * 0.3f) * smooth(x / 5), o = clamp(1 - back / 8); if (q < 0.5f) break;
+                m.point(q, sin(a) * r + hy * o, cos(a) * r + hz * o, 0.56f * (1 - i / 14f), alpha(k == 0 ? 0xFF5A189A : 0xFF3A0E62, 1 - i / 14f));
             }
             m.ribbon(FLAME, false, 1.6f, -t * 0.1f);
         }
         for (int i = 0; i < 6; i++) {                                                          // nightshade flowers open in the air along its way, both sides
             float q = 3.2f + i * (Math.max(5, L) - 3) / 7f, born = dur * (q - 1.8f) / Math.max(1, L - 1.8f), a = t - born; if (a <= 0 || a > 12) continue;
-            float side = i % 2 == 0 ? 1 : -1, y = -0.4f + 0.5f * (i % 3) - 0.02f * a * a * 0.3f, z = side * (2.0f + 0.07f * a);
+            float side = i % 2 == 0 ? 1 : -1, y = -0.4f + 0.7f * (i % 3) - 0.02f * a * a * 0.3f, z = side * (2.4f + 0.09f * a);
             PaintFigure.rest(); open(1, 5, -1.1f * (1 - ease(a / 4)) + 0.2f * a / 12);
-            BELL.draw(m, q, y, z, 0.115f * pop(a / 4) * (1 - smooth((a - 7) / 5)), PI / 2 + a * 0.15f, PI / 2 - 0.2f, -99, 99, 0.1f, 0xFFFFFFFF);
+            BELL.draw(m, q, y, z, 0.17f * pop(a / 4) * (1 - smooth((a - 7) / 5)), PI / 2 + a * 0.15f, PI / 2 - 0.2f, -99, 99, 0.1f, 0xFFFFFFFF);
         }
         for (int i = 0, n = m.some(14, 6); i < n; i++) {                                      // petals that fall off behind
             float born = i / (float) n * u, q = 1.8f + (L - 1.8f) * born, age = (u - born) * dur; if (age <= 0 || age > 14) continue;
@@ -327,10 +330,11 @@ final class PoisonPlantSpells extends MagicArt {
 
     /** The pod that carries Venom Pod Burst out: a quick green lob. */
     private void podLob(MagicMesh m, float t, float dur, float L) {
-        float u = clamp(t / dur), x = 0.9f + (L - 0.9f) * u, y = 2.4f * sin(PI * u) - 1.3f * u * u;
-        PaintFigure.rest(); POD.draw(m, x, y - 0.6f, 0, 0.115f * (0.4f + 0.6f * smooth(u * 4)), t * 0.9f, t * 0.7f, -99, 99, 0.1f, 0xFFFFFFFF);
-        for (int i = 1; i < 7; i++) { float v = u - i * 0.06f; if (v > 0) drop(m, 0.9f + (L - 0.9f) * v, 2.4f * sin(PI * v) - 1.3f * v * v, (rnd(i, 4) - 0.5f) * 2.0f, 1, 0.4f, 0, 0.34f * (1 - i / 7f), t, i, i % 2 == 0); }
-        glow(m, x, y, 0, 1.2f, ACID, 0.35f);
+        float u = clamp(t / dur), x = 1.6f + (L - 1.6f) * u, y = 2.4f * sin(PI * u) - 1.3f * u * u + 0.5f * (1 - u), z = 1.5f * (1 - u), big = 0.4f + 0.6f * smooth(u * 4);
+        PaintFigure.rest(); POD.draw(m, x, y - 1.1f * big, z, 0.21f * big, t * 0.9f, t * 0.7f, -99, 99, 0.1f, 0xFFFFFFFF);
+        for (int k = 0; k < 3; k++) { float a = t * 0.9f + k * TAU / 3; petal(m, x, y, z, -0.7f, sin(a) * 2.2f * big, cos(a) * 2.2f * big, 0.55f * big, STEM_D, k == 0 ? VEN : ACID); }
+        for (int i = 1; i < 7; i++) { float v = u - i * 0.06f; if (v > 0) drop(m, 1.6f + (L - 1.6f) * v, 2.4f * sin(PI * v) - 1.3f * v * v + 0.5f * (1 - v), 1.5f * (1 - v) + (rnd(i, 4) - 0.5f) * 3.0f, 1, 0.4f, 0, 0.5f * (1 - i / 8f), t, i, i % 2 == 0); }
+        glow(m, x, y, z, 2.0f, ACID, 0.4f);
     }
 
     /** Foxglove Seize: a runner darts to the foe, foxglove spikes heave up round it and bow their bells over it, and a heart above beats slower and slower. */

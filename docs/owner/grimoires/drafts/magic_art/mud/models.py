@@ -6,13 +6,13 @@ from PIL import Image
 L.K = 1.1                                      # texture pixels a unit: coarse on purpose, as Minecraft is
 
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
-R['wet'] = ramp('1E1008 33200F 4A2F18 644222 7E5A32 9C7648')
-R['mud'] = ramp('2A180C 432A15 5E3D20 7A532E 946A3E B08654')
-R['packed'] = ramp('45301F 5F432D 7A583B 92704C AA875E C2A076')
-R['deep'] = ramp('120A05 201208 301D0E 422A16 56391F')
+R['wet'] = ramp('2A1406 4A250C 6E3A16 945424 BA7636 E2A862')
+R['mud'] = ramp('40260E 64401A 8C5E2A B07C3C D29C58 F4CA88')
+R['packed'] = ramp('6A4A28 8A663C AC8450 C8A066 E2BC80 FADCA8')
+R['deep'] = ramp('1A0C04 2E1606 482208 66340F 86481A')
 R['crust'] = ramp('36261A 54402C 745C40 927656 B29470 D2B48C')
 R['bone'] = ramp('6A5A40 8C7A58 B09C74 D0BE94 E8DAB4')
-R['stone'] = ramp('26201C 40362E 5C5046 7A6C5E 9A8B7A BCAC98')
+R['stone'] = ramp('26262C 42424A 606068 828088 A6A4AE D0CED8')
 R['grass'] = ramp('1E3A12 30561A 467424 5E9230 7CB040')
 R['eye'] = ramp('B86A04 F09A10 FFC22C FFE266 FFF6B0')
 
@@ -28,9 +28,9 @@ def wet_paint(f, light):
         if f['side'] != 'bottom' and h > 3 and w > 3:
             for k in range(max(1, w * h // 70)):
                 a, b = int(g.integers(0, max(1, h // 2))), int(g.integers(0, w - 2)); n = int(g.integers(2, 4))
-                out[a, b:b + n] = out[a, b:b + n] * .25 + np.array((236, 214, 178)) * .75
-                if a + 1 < h: out[a + 1, b] = out[a + 1, b] * .5 + np.array((200, 164, 120)) * .5
-            out[y > h - 3] *= .72
+                out[a, b:b + n] = out[a, b:b + n] * .35 + np.array((228, 238, 250)) * .65
+                if a + 1 < h: out[a + 1, b] = out[a + 1, b] * .4 + np.array((236, 190, 130)) * .6
+            out[y > h - 2] *= .65; out[0] = np.clip(out[0] * 1.35 + 24, 0, 255); out[1:, 0] = np.clip(out[1:, 0] * 1.18 + 10, 0, 255)     # a lit upper and side edge, a dark foot
     return out
 L.paint = wet_paint
 
@@ -152,9 +152,9 @@ def tile(k, kind):
     def pick(m, val): return ramp(m)[(np.clip(val, 0, .999) * len(ramp(m))).astype(int)]
     if kind == 'wet':                       # deep wet mud: slow dark swirls, a few short bright glints
         sw = noise(g, n, n, 13); v = .48 + (speck(2) - .5) * .22 + (noise(g, n, n, 9) - .5) * .30 + .17 * np.sin(sw * 22)
-        out = pick('24140A 351F0F 492F17 5E3F20 75532E 8C683E', v)
+        out = pick('341A08 50290E 70401A 945A28 B87A38 DCA258', v)
         for _ in range(17):
-            a, b = int(g.integers(0, n - 2)), int(g.integers(0, n - 4)); w = int(g.integers(2, 4)); out[a, b:b + w] = (196, 164, 122); out[a + 1, b + 1:b + w] = (124, 90, 54)
+            a, b = int(g.integers(0, n - 2)), int(g.integers(0, n - 4)); w = int(g.integers(2, 4)); out[a, b:b + w] = (236, 244, 255); out[a + 1, b + 1:b + w] = (188, 134, 76)
     elif kind == 'slick':                   # a pale skin for round wet things: the corner colours make it mud, and light it up to a shine
         v2 = .78 + (speck(1) - .5) * .16 + (speck(2) - .5) * .22 + (noise(g, n, n, 7) - .5) * .26
         out = (np.clip(v2, .45, 1)[..., None] * np.array((255, 246, 232))).astype(int)
@@ -164,12 +164,12 @@ def tile(k, kind):
         pts = [((i % 6) * 13 - 4 + g.uniform(-3, 3), (i // 6) * 13 - 4 + g.uniform(-3, 3)) for i in range(36)]
         d = np.stack([np.hypot(x - a, y - b) for a, b in pts]); order = np.sort(d, 0); who = d.argmin(0); tone = g.random(36)[who]
         v2 = .50 + (tone - .5) * .26 + (speck(1) - .5) * .24; seam = order[1] - order[0] < 1.3; v2 = np.where(seam, .03, v2); v2 += .2 * (~seam & np.roll(seam, 1, 0))
-        out = pick('1E120A 34220F 4E3620 68492C 84603C A07A50', v2)
+        out = pick('2A1808 4A2C12 70481F 98692F BE8C48 E4B470', v2)
     else:                                   # the broken lip of a wave or a splash: wet mud gone light, with clots and small bubbles
         v2 = v + .06 * (speck(2) > .72)
-        out = pick('4A2E16 5E3E20 74502E 8A643E A07A50 B89466', v2)
+        out = pick('6A4018 8A5824 AA7434 C8924A E2B268 F8D898', v2)
         for _ in range(20):
-            a, b = int(g.integers(1, n - 3)), int(g.integers(1, n - 3)); out[a, b:b + 2] = (226, 200, 160); out[a + 1, b - 1] = (226, 200, 160); out[a + 2, b:b + 2] = (60, 38, 18)
+            a, b = int(g.integers(1, n - 3)), int(g.integers(1, n - 3)); out[a, b:b + 2] = (250, 244, 232); out[a + 1, b - 1] = (250, 244, 232); out[a + 2, b:b + 2] = (60, 38, 18)
     img = np.zeros((n, n, 4), np.uint8); img[..., :3] = np.clip(out, 0, 255); img[..., 3] = np.kron(g.integers(232, 256, (32, 32)), np.ones((2, 2)))
     sheet.paste(Image.fromarray(img), (k * 64, 448))
 

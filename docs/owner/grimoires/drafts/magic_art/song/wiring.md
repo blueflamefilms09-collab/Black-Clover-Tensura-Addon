@@ -30,7 +30,8 @@ Faces at once: concerto 2030, forte pop 1990, finale 1870 and 1850, harmony wave
 
 ## Not happy with
 * The anime look could not be checked.
-* Staccato Bolt and Forte Bubbles are small from behind once they are far down range; the beat squares, the wide fan and the trailing bubbles are what show.
+* Staccato Bolt and Forte Bubbles now swell down range (notes ringed by diamonds; a bubble that arcs up mid-flight) but at 25+ blocks they are still small from behind.
+* Harmony's chord on the ground and the Metronome's arm are still thin lines from behind.
 * Glissando's staff is seen nearly end on by the caster; the clef and the climbing notes carry it.
 * Mother Lullaby's cradle is close to the target's body and may cover much of a small creature.
 * Nothing was seen in the game: movement, first person and several players are untested.

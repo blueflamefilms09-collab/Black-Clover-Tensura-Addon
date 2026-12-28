@@ -253,30 +253,37 @@ final class RedOchreSpells extends MagicArt {
         for (int i = 0; i < 6; i++) { float k = frac(t * 0.14f + i / 6f); drop(m, x - 2.2f * k, -1.3f - 0.3f * k - 0.9f * k * k + (i % 2) * 0.3f, (rnd(i, 2) - 0.5f) * 1.5f, 0.4f, -1, 0, 0.16f * (1 - k), t, i); }
     }
 
-    /** Ochre Spear: a long spear of hardened clay, paint bands flaring off both sides of it. */
+    /** Where the spear is at {@code at} blocks ahead: it leaves over the throwing shoulder and arcs above your head into the line. */
+    private static float spearY(float at, float len) { float k = clamp((at - 4.6f) / Math.max(1, len - 4.6f)); return -0.35f + 1.5f * (1 - k) + 2.1f * sin(PI * k); }
+    private static float spearZ(float at, float len) { float k = clamp((at - 4.6f) / Math.max(1, len - 4.6f)); return 2.7f * (1 - k) * (float) Math.sqrt(1 - k); }
+
+    /** Ochre Spear: a great spear of hardened clay thrown in an arc, painted chevron wings and bands flaring off both sides of it. */
     private void spear(MagicMesh m, float t, float dur, float len) {
-        float x = 3.6f + Math.max(0, len - 3.6f) * Math.min(1, t / (dur * 0.92f)), left = 1 - smooth((t - dur * 0.9f) / (dur * 0.1f)), open = ease(t / 4);
-        float gone = 1 - smooth((t - 5) / 6);
-        for (int s = -1; s <= 1; s += 2) stand(m, CHEV, 3.0f, -0.5f, s * (0.9f + 0.6f * open), 0.55f * open, 0.8f * open, -PI / 2, YEL, gone);
+        float x = 4.6f + Math.max(0, len - 4.6f) * Math.min(1, t / (dur * 0.92f)), left = 1 - smooth((t - dur * 0.9f) / (dur * 0.1f)), open = ease(t / 3);
+        float gone = 1 - smooth((t - 6) / 6);
+        for (int s = -1; s <= 1; s += 2) for (int j = 0; j < 2; j++)                                            // the throw: a fan of chevrons wider than you
+            stand(m, CHEV, 3.4f + 0.5f * j, -0.1f + 0.55f * j, s * (1.5f + 0.9f * j) * open, (1.05f - 0.25f * j) * open, (1.45f - 0.35f * j) * open, -PI / 2, j == 0 ? YEL : CHALK, gone);
         for (int i = 1; i < 6; i++) {
-            float at = 3.0f + i * Math.max(2.2f, (len - 3) / 6), show = smooth((x - at) / 1.5f) * left;
+            float at = 3.4f + i * Math.max(2.2f, (len - 3) / 6), show = smooth((x - at) / 1.5f) * left;
             if (at > len - 1) break;
-            for (int s = -1; s <= 1; s += 2) stand(m, CHEV, at, -0.45f, s * (1.5f + 0.5f * smooth((x - at) / 7)), 0.5f * show, 0.75f * show, -PI / 2, i % 2 == 0 ? CHALK : ORANGE, show);
+            for (int s = -1; s <= 1; s += 2) stand(m, CHEV, at, spearY(at, len), spearZ(at, len) + s * (2.1f + 0.7f * smooth((x - at) / 7)), 0.8f * show, 1.2f * show, -PI / 2, i % 2 == 0 ? CHALK : ORANGE, show);
         }
         for (int s = -1; s <= 1; s += 2) {                                                                     // two painted bands that peel away behind the head
-            int n = 14; float back = Math.min(x - 2.0f, 8);
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f), o = 1 - f; SX[i] = x + 0.4f - back * o; SY[i] = -0.45f + 0.55f * o; SZ[i] = s * (0.35f + 1.15f * (float) Math.sqrt(o)); DX[i] = 0; DY[i] = 0.46f * (0.3f + 0.7f * f); DZ[i] = s * 0.18f; }
-            strip(m, ZIG + 16, n, 1.05f, worn(DARK, left * 0.85f), 1);
+            int n = 14; float back = Math.min(x - 2.6f, 9);
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f), o = 1 - f, at = x + 0.4f - back * o; SX[i] = at; SY[i] = spearY(at, len) + 0.6f * o; SZ[i] = spearZ(at, len) + s * (0.5f + 1.7f * (float) Math.sqrt(o)); DX[i] = 0; DY[i] = 0.75f * (0.3f + 0.7f * f); DZ[i] = s * 0.3f; }
+            strip(m, ZIG + 16, n, 1.08f, worn(DARK, left * 0.85f), 1);
             strip(m, ZIG, n, 1, worn(s < 0 ? CHALK : ORANGE, left), 1);
         }
         if (left < 0.4f) return;
+        float y = spearY(x, len), z = spearZ(x, len), tip = -(float) Math.atan((spearY(x + 0.6f, len) - spearY(x - 0.6f, len)) / 1.2f);
+        float nose = (float) Math.atan((spearZ(x + 0.6f, len) - spearZ(x - 0.6f, len)) / 1.2f);
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.45f);
-        SPEAR.draw(m, x - 0.6f, -0.45f, 0, 0.088f * (0.3f + 0.7f * open), PI / 2, 0, -99, 99, 0.1f, 0xFFFFFFFF);
-        for (int i = 0; i < 6; i++) {
-            float k = frac(t * 0.12f + i / 6f), at = x - 1.8f - 3.5f * k, a = i * 2.1f;
-            if (at < 2.5f) continue;
-            clod(m, at, -0.45f + sin(a) * (0.4f + 0.5f * k) - k * k, cos(a) * (0.4f + 0.6f * k), 0.28f * (1 - k), t * 0.3f + i);
-            dust(m, at, -0.5f, 0, 0.3f + 0.5f * k, 0.5f * (1 - k) * left, i, t, FlowSoft.AIR);
+        SPEAR.draw(m, x - 0.6f, y, z, 0.12f * (0.5f + 0.5f * open), PI / 2 - nose, tip, -99, 99, 0.1f, 0xFFFFFFFF);
+        for (int i = 0; i < 7; i++) {
+            float k = frac(t * 0.12f + i / 7f), at = x - 2.4f - 4.5f * k, a = i * 2.1f;
+            if (at < 3.2f) continue;
+            clod(m, at, spearY(at, len) + sin(a) * (0.6f + 0.8f * k) - k * k, spearZ(at, len) + cos(a) * (0.6f + 0.9f * k), 0.45f * (1 - k), t * 0.3f + i);
+            dust(m, at, spearY(at, len), spearZ(at, len), 0.45f + 0.8f * k, 0.6f * (1 - k) * left, i, t, FlowSoft.AIR);
         }
     }
 
@@ -611,22 +618,25 @@ final class RedOchreSpells extends MagicArt {
         for (int i = 0; i < 5; i++) { float k = clamp((t - 4 - i) / 12); if (k > 0 && k < 1) drop(m, (i - 2) * 0.42f, -0.2f - 0.7f * k * k, 0, 0, -1, 0, 0.17f * (1 - 0.4f * k), t, i); }
     }
 
-    /** The spear breaks: a crater of clay slabs thrown outward, clods and dust. */
+    /** The spear lands: it stands driven into the earth high over the target, red clay slabs and a plume of dust thrown up round it. */
     private void shatter(MagicMesh m, float t, float dur) {
-        float h = t / dur, up = ease(t / 4), down = smooth((h - 0.6f) / 0.4f), left = 1 - down;
+        float h = t / dur, up = ease(t / 4), down = smooth((h - 0.68f) / 0.32f), left = 1 - down;
         lie(m, SPLAT, 0, -0.95f, 0, 2.7f * up, 0.7f, DEEP, left);
-        lie(m, SUN, 0, -0.92f, 0, 1.7f * up, t * 0.05f, YEL, left);
+        lie(m, SUN, 0, -0.92f, 0, 1.9f * up, t * 0.05f, YEL, left);
         for (int i = 0; i < 9; i++) {
-            float a = i * TAU / 9, q = 1.0f + 1.0f * up;
-            put(m, SLAB, sin(a) * q, -1 - 2.4f * (1 - up) - 2.2f * down, cos(a) * q, 0.052f + 0.012f * (i % 3), a, 0.6f);
+            float a = i * TAU / 9, q = 1.2f + 1.2f * up;
+            put(m, SLAB, sin(a) * q, -0.6f - 3.4f * (1 - up) - 3.0f * down, cos(a) * q, 0.08f + 0.022f * (i % 3), a, 0.6f);
         }
-        float stuck = 1 - smooth((h - 0.45f) / 0.25f);
-        if (stuck > 0.05f) put(m, SPEAR, 0, 0.2f + 0.2f * (1 - up), 0, 0.055f * stuck, 0.7f, 1.25f);
-        for (int i = 0, n = m.some(11, 6); i < n; i++) {
-            float a = i * 2.4f, q = 2.9f * ease(h * 1.4f) * (0.6f + 0.6f * rnd(i, 1)), y = -0.5f + 6.5f * h * (0.4f + rnd(i, 2)) - 7.5f * h * h;
-            if (y > -0.9f) clod(m, sin(a) * q, y, cos(a) * q, (0.3f + 0.25f * rnd(i, 3)) * (1 - 0.5f * h), h * 9 + i);
+        float stuck = 1 - smooth((h - 0.7f) / 0.2f), quake = 0.07f * sin(t * 2.6f) * (1 - smooth(h * 2));
+        if (stuck > 0.05f) put(m, SPEAR, 0.25f, 2.5f + 1.5f * (1 - up) - 1.5f * (1 - stuck), 0, 0.14f * (0.6f + 0.4f * stuck), 0.3f, 1.43f + quake);
+        float gape = ease(t / 5) * (1 - smooth((h - 0.3f) / 0.3f));                                           // two great strokes of the blow, high and wide
+        for (int s = -1; s <= 1; s += 2) view(m, CHEV, 0, 2.6f + 1.0f * up, s * 2.6f * up, 1.35f * gape, -s * 0.9f, s < 0 ? CHALK : ORANGE, gape);
+        for (int i = 0, n = m.some(14, 7); i < n; i++) {
+            float a = i * 2.4f, q = 3.0f * ease(h * 1.4f) * (0.6f + 0.6f * rnd(i, 1)), y = -0.5f + 11f * h * (0.4f + rnd(i, 2)) - 11f * h * h;
+            if (y > -0.9f) clod(m, sin(a) * q, y, cos(a) * q, (0.4f + 0.35f * rnd(i, 3)) * (1 - 0.4f * h), h * 9 + i);
         }
-        for (int i = 0; i < m.some(8, 5); i++) { float a = i * TAU / 8 + 0.3f, q = 0.7f + 2.0f * ease(h * 1.6f); dust(m, sin(a) * q, -0.5f, cos(a) * q, 0.5f + 0.8f * h, 0.95f * (1 - h), i, t, -1); }
+        for (int i = 0; i < m.some(9, 5); i++) { float a = i * TAU / 9 + 0.3f, q = 1.0f + 1.8f * ease(h * 1.6f); dust(m, sin(a) * q, -0.4f, cos(a) * q, 0.65f + 0.9f * h, 0.95f * (1 - h), i, t, -1); }
+        for (int i = 0; i < 3; i++) dust(m, 0, -0.3f + 1.2f * i * up, (i - 1) * 0.35f, (0.9f - 0.15f * i) * up, 0.9f * (1 - smooth(h * 1.5f)), i + 30, t, -1);
         m.wave(0, -0.75f, 0, 0, 1, 0, 3.0f, clamp(h * 1.6f), 0xFFFFA050);
     }
 }

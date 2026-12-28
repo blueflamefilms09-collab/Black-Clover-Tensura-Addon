@@ -186,11 +186,11 @@ final class MineralSpells extends MagicArt {
     // ------------------------------------------------------------------ 0 Mineral Bolt: a fluted drill-lance bored out along the look, two seams of light wound round its way
     private static void bolt(MagicMesh m, float t, float dur, float len) {
         float head = Math.min(len, 1.8f + 1.9f * t), on = 1 - smooth((t - dur + 4) / 4);
-        float spin = t * 0.9f;
+        float spin = t * 0.9f, big = 1 + head / 26;                                             // far off it is still a great lance
         if (head > 2) {
-            shard(m, AZ, head, 0, 0, 1, 0, 0, 4.2f * on, 0.6f * on, spin);
-            for (int k = 0; k < 4; k++) { float a = spin + k * PI / 2; shard(m, k % 2 == 0 ? TEAL : PALE, head - 1.2f, cos(a) * 0.85f, sin(a) * 0.85f, 1, cos(a) * 0.22f, sin(a) * 0.22f, 2.2f * on, 0.25f * on, a); }
-            glint(m, head + 2.1f, 0, 0, 0.9f, LIGHT[AZ], on);
+            shard(m, AZ, head, 0, 0, 1, 0, 0, 4.2f * on * big, 0.7f * on * big, spin);
+            for (int k = 0; k < 4; k++) { float a = spin + k * PI / 2; shard(m, k % 2 == 0 ? TEAL : PALE, head - 1.2f, cos(a) * 1.15f * big, sin(a) * 1.15f * big, 1, cos(a) * 0.22f, sin(a) * 0.22f, 2.2f * on * big, 0.32f * on * big, a); }
+            glint(m, head + 2.1f * big, 0, 0, 0.9f * big, LIGHT[AZ], on);
         }
         // the two seams that wind behind it
         float tail = Math.max(1.2f, head - 14);
@@ -248,12 +248,14 @@ final class MineralSpells extends MagicArt {
         }
         float x = 1.8f + 1.6f * Math.max(0, t - 1), on = 1 - smooth((t - dur + 4) / 4), in = ease((t - 1) / 3), z = bz * (1 - in), y = by * (1 - in);
         if (x < len + 1.5f) {
-            shard(m, TEAL, x, y, z, 1, 0, 0, 4.0f * on * made, 0.55f * on * made, t * 0.6f);
+            float big = 1 + x / 26;                                                             // grows as it goes
+            shard(m, TEAL, x, y, z, 1, 0, 0, 4.0f * on * made * big, 0.85f * on * made * big, t * 0.6f);
+            for (int k = 0; k < 4; k++) { float a = t * 0.8f + k * PI / 2, q = 1.35f * big * in; shard(m, k % 2 == 0 ? TEAL : BRASS, x - 0.7f, y + cos(a) * q, z + sin(a) * q, 1, cos(a) * 0.2f, sin(a) * 0.2f, 1.8f * on * made * big, 0.3f * on * big, a); }
             shard(m, BRASS, x - 0.5f, y + 0.34f, z + 0.18f, 1, 0.1f, 0.06f, 1.7f * on * made, 0.16f * on, -t * 0.6f);
             shard(m, BRASS, x - 0.9f, y - 0.32f, z - 0.2f, 1, -0.1f, -0.06f, 1.3f * on * made, 0.13f * on, t);
-            wake(m, Math.max(1.4f, x - 9), y, z, x - 1.6f, y, z, 0.45f, TEAL, on);
-            for (int side = -1; side <= 1; side += 2) wake(m, Math.max(1.4f, x - 7), y - 0.2f, z + side * 1.9f, x - 0.6f, y, z + side * 0.25f, 0.22f, BRASS, on);
-            glint(m, x + 1.6f, y, z, 0.65f, LIGHT[TEAL], on * made);
+            wake(m, Math.max(1.4f, x - 9), y, z, x - 1.6f, y, z, 0.75f * big, TEAL, on);
+            for (int side = -1; side <= 1; side += 2) wake(m, Math.max(1.4f, x - 7), y - 0.2f, z + side * 1.9f * big, x - 0.6f, y, z + side * 0.25f, 0.35f * big, BRASS, on);
+            glint(m, x + 1.6f * big, y, z, 0.65f * big, LIGHT[TEAL], on * made);
         }
         for (int i = 0, n = m.some(20, 10); i < n; i++) {                                       // splinters peeling off to both sides
             float born = 1 + i * 0.6f, age = t - born; if (age < 0 || age > 10) continue;
@@ -269,8 +271,10 @@ final class MineralSpells extends MagicArt {
         float z = 1.1f * (1 - ease(t / 6)), y = 0.3f + arc;
         if (on > 0) {
             PaintFigure.rest(); PaintFigure.bend(1, 0, 0, -0.13f); PaintFigure.bend(2, 0, 0, 0.13f);
-            NODULE.draw(m, x, y, z, 0.1f * made * on, PI / 2, t * 0.55f, -99, 99, .1f, 0xFFFFFFFF);
-            m.halo(x, y, z, 1.2f, 1.2f, alpha(GLOW[VIO], 0.55f * on));
+            float big = (1 + x / 30) * made * on;
+            NODULE.draw(m, x, y, z, 0.15f * big, PI / 2, t * 0.55f, -99, 99, .1f, 0xFFFFFFFF);
+            m.halo(x, y, z, 1.9f * big, 1.9f * big, alpha(GLOW[VIO], 0.55f * on));
+            for (int k = 0; k < 6; k++) { float a = k * TAU / 6 - t * 0.45f, q = 1.25f * big; crystal(m, k % 3 == 0 ? VIO : k % 3 == 1 ? AZ : ROSE, x - 0.2f, y + cos(a) * q, z + sin(a) * q, -0.35f, cos(a), sin(a), 0.95f * big, 0.24f * big, a); }
             glint(m, x + 0.3f, y + 0.55f, z, 0.55f, LIGHT[VIO], on * (0.5f + 0.5f * sin(t * 1.7f)));
         }
         for (int s = 0; s < 3; s++) {                                                          // three threads of light spun off it
@@ -597,27 +601,28 @@ final class MineralSpells extends MagicArt {
     // ------------------------------------------------------------------ the impacts of the thrown things
     private static void shardHit(MagicMesh m, float t, float dur, float p) {
         float e = t / dur, g = -1, up = ease(t / 3) * (1 - smooth((e - 0.6f) / 0.4f));
-        for (int i = 0, n = m.some(8, 5); i < n; i++) { float a = i * TAU / n; sprout(m, i % 2 == 0 ? TEAL : BRASS, cos(a) * 0.75f, g, sin(a) * 0.75f, a, 0.75f, i % 2 == 0 ? 2.4f : 1.5f, 0.24f, up); }
-        sprout(m, TEAL, 0, g, 0, 1, 0.08f, 3.0f, 0.34f, up);
-        splinters(m, 0, 0.4f, 0, 2.6f, 0.95f, e, 16, 5, TEAL, g);
-        chips(m, 0, 0, 0, 2.0f, 1.8f, 0.24f, e, 12, 2, g);
-        ripple(m, 0, g + 0.15f, 0, 0, 1, 0, 2.4f, e * 1.4f, GLOW[TEAL]);
-        glint(m, 0, 0.5f, 0, 1.3f, LIGHT[TEAL], span(t, 0, 1, 3, 9));
+        for (int i = 0, n = m.some(8, 5); i < n; i++) { float a = i * TAU / n; sprout(m, i % 2 == 0 ? TEAL : BRASS, cos(a) * 1.15f, g, sin(a) * 1.15f, a, 0.75f, i % 2 == 0 ? 3.4f : 2.2f, 0.42f, up); }
+        sprout(m, TEAL, 0, g, 0, 1, 0.08f, 4.6f, 0.6f, up);                                    // one great splinter stands over its head
+        splinters(m, 0, 0.6f, 0, 3.4f, 1.3f, e, 16, 5, TEAL, g);
+        chips(m, 0, 0, 0, 2.6f, 2.4f, 0.32f, e, 12, 2, g);
+        ripple(m, 0, g + 0.15f, 0, 0, 1, 0, 3.0f, e * 1.4f, GLOW[TEAL]);
+        ripple(m, 0, 0.6f, 0, 1, 0, 0, 2.6f, e * 2.2f, GLOW[BRASS]);
+        glint(m, 0, 1.2f, 0, 2.4f, LIGHT[TEAL], span(t, 0, 1, 3, 9));
     }
     private static void geodeHit(MagicMesh m, float t, float dur, float p) {
         float e = t / dur, g = -1, reach = Math.min(5, 3 * p), open = ease((t - 1) / 4), stay = 1 - smooth((e - 0.65f) / 0.35f);
         PaintFigure.rest(); PaintFigure.bend(1, 0, 0, -1.25f * open); PaintFigure.bend(2, 0, 0, 1.25f * open);
-        NODULE.draw(m, 0, 0.3f - 0.75f * smooth((t - 2) / 7), 0, 0.105f * stay, PI / 2 + 0.5f, 0, -99, 99, .1f, 0xFFFFFFFF);
-        for (int i = 0; i < 5; i++) { float a = i * 2.4f; sprout(m, i % 2 == 0 ? VIO : AZ, cos(a) * 0.25f, g + 0.3f, sin(a) * 0.25f, a, i == 0 ? 0.05f : 0.5f, i == 0 ? 2.6f : 1.7f, i == 0 ? 0.34f : 0.2f, ease((t - 2) / 4) * stay); }
+        NODULE.draw(m, 0, 0.9f - 0.9f * smooth((t - 2) / 7), 0, 0.165f * stay, PI / 2 + 0.5f, 0, -99, 99, .1f, 0xFFFFFFFF);
+        for (int i = 0; i < 5; i++) { float a = i * 2.4f; sprout(m, i % 2 == 0 ? VIO : AZ, cos(a) * 0.4f, g + 0.5f, sin(a) * 0.4f, a, i == 0 ? 0.05f : 0.6f, i == 0 ? 4.6f : 3.0f, i == 0 ? 0.62f : 0.36f, ease((t - 2) / 4) * stay); }
         for (int i = 0, n = m.some(16, 9); i < n; i++) {                                        // its crystals sprayed out to the edge of the blast, where they stick
             float a = i * 2.39996f, q = reach * (i % 3 == 0 ? 0.6f : 0.95f), f = ease((t - 1) / 7), x = cos(a) * q * f, z = sin(a) * q * f, y = mix(0.3f, g + 0.3f, f) + sin(PI * f) * (1.2f + rnd(i, 3));
-            if (f < 0.999f) { shard(m, i % 2 == 0 ? VIO : i % 4 == 1 ? AZ : ROSE, x, y, z, cos(a), cos(PI * f) * 1.6f, sin(a), 1.0f * smooth(f * 5), 0.19f, a); wake(m, x * 0.6f, y * 0.7f + 0.1f, z * 0.6f, x, y, z, 0.11f, i % 2 == 0 ? VIO : AZ, 1 - f); }
-            else sprout(m, i % 2 == 0 ? VIO : i % 4 == 1 ? AZ : ROSE, x, g, z, a, 0.6f, 1.15f, 0.19f, stay);
+            if (f < 0.999f) { shard(m, i % 2 == 0 ? VIO : i % 4 == 1 ? AZ : ROSE, x, y, z, cos(a), cos(PI * f) * 1.6f, sin(a), 1.7f * smooth(f * 5), 0.32f, a); wake(m, x * 0.6f, y * 0.7f + 0.1f, z * 0.6f, x, y, z, 0.11f, i % 2 == 0 ? VIO : AZ, 1 - f); }
+            else sprout(m, i % 2 == 0 ? VIO : i % 4 == 1 ? AZ : ROSE, x, g, z, a, 0.55f, i % 2 == 0 ? 2.2f : 1.5f, 0.32f, stay);
         }
         chips(m, 0, 0, 0, reach * 0.7f, 1.5f, 0.26f, e, 10, 6, g);
         dust(m, 0, g, 0, reach * 0.65f, 0.5f, e * 1.5f, 7, 5);
         ripple(m, 0, g + 0.15f, 0, 0, 1, 0, reach * 1.1f, (t - 1) / 11, GLOW[VIO]);
-        glint(m, 0, 0.6f, 0, 1.6f, LIGHT[VIO], span(t, 0, 1, 4, 10));
+        glint(m, 0, 1.2f, 0, 2.8f, LIGHT[VIO], span(t, 0, 1, 4, 10));
     }
 
     // ------------------------------------------------------------------ the frames

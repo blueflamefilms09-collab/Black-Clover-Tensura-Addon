@@ -14,7 +14,6 @@ Copy out/*.txt (also in assets/anime_multiverse/paint_figures/) into the mod's p
 No snow page in .github/wiki; fandom fetch refused (HTTP 402). Search summaries of the English Black Clover Wiki (Snow Magic, Neige, Fragil Tormenta, chapters 40-42); docs/magic/pages15_batch2.md; docs/attributes/snow_rebuild.md; SnowFlow.java. Powder Burst, Barrage, Frostbite Wind, Avalanche: original.
 
 ## Not happy with
-- Bullet and barrage ball shrink fast seen from behind; the ring, star and hanging wake are what stays.
-- Frost Crystal reads thin from behind; Whiteout and Barrier cover much of the horizon while they stand.
-- Snow Drift banks look like wedges seen from behind, the wave is best from the side.
+- Bullet at long range is still small from behind (it is 16+ blocks off); the muzzle star, the ring and the orbiting balls carry the look.
+- Frost Crystal is still thin from behind compared with its side view; Snow Barrier's sweeping bands and flakes still stand in the sky (lower and thinner than before).
 - Frostbite Wind's ice blades are lost in its powder from behind.

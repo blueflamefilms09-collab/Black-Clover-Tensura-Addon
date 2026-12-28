@@ -21,9 +21,51 @@ final class MucusSpells extends MagicArt {
     // ------------------------------------------------------------------ the goo itself
     private static void dye() { FlowWet.dye(LOW, HIGH, GLOSS); }
 
+    private static final float[] GP = new float[3 * 11 * 11], GN = new float[3 * 11 * 11], FQ = new float[20];
+    private static final int[] FC = new int[4];
+
+    /** One flat face between four stored points: one tone for the face, darker along its lower edge, so the goo shows its cuts and its wet shine. */
+    private static void facet(MagicMesh m, int a, int b, int c, int d, int odd, float left) {
+        float x = (GP[a] + GP[b] + GP[c] + GP[d]) / 4, y = (GP[a + 1] + GP[b + 1] + GP[c + 1] + GP[d + 1]) / 4, z = (GP[a + 2] + GP[b + 2] + GP[c + 2] + GP[d + 2]) / 4;
+        int col = wet(m, x, y, z, GN[a] + GN[b] + GN[c] + GN[d], GN[a + 1] + GN[b + 1] + GN[c + 1] + GN[d + 1], GN[a + 2] + GN[b + 2] + GN[c + 2] + GN[d + 2], left);
+        col = blend(col, odd == 0 ? PALE & 0x00FFFFFF | col & 0xFF000000 : DEEP & 0x00FFFFFF | col & 0xFF000000, odd == 0 ? 0.12f : 0.16f);
+        int low = blend(col, DEEP & 0x00FFFFFF | col & 0xFF000000, 0.34f);
+        put(0, a, low); put(1, b, low); put(2, c, col); put(3, d, col);
+        m.face(MOON, false, FQ, FC);
+    }
+    private static void put(int k, int o, int colour) { FQ[k * 5] = GP[o]; FQ[k * 5 + 1] = GP[o + 1]; FQ[k * 5 + 2] = GP[o + 2]; FQ[k * 5 + 3] = 0.4f; FQ[k * 5 + 4] = 0.4f; FC[k] = colour; }
+
+    private static void glob(MagicMesh m, float x, float y, float z, float vx, float vy, float vz, float r, float out, float t, int seed, int sides, float left) {
+        if (r < 0.015f || left < 0.04f) return;
+        axes(vx, vy, vz); int n = Math.min(m.some(sides, 5), r > 0.5f ? 9 : 7), rows = Math.max(4, n * 2 / 3);
+        for (int k = 0; k <= rows; k++) for (int i = 0; i <= n; i++) {
+            float a = PI * k / rows, b = TAU * (i % n) / n + (k % 2) * 0.35f, c = -cos(a), q = sin(a), wob = 1 + (0.17f * sin(b * 2 + t * 0.7f + seed) + 0.13f * sin(k * 4.1f + (i % n) * 2.3f + seed)) * q, u = cos(b) * q, w = sin(b) * q, f = c * (c < 0 ? 1 + out : 1 - 0.12f * out);
+            float ox = F[0] * f + (F[3] * u + F[6] * w), oy = F[1] * f + (F[4] * u + F[7] * w), oz = F[2] * f + (F[5] * u + F[8] * w); int o = (k * (n + 1) + i) * 3;
+            GN[o] = ox; GN[o + 1] = oy; GN[o + 2] = oz; GP[o] = x + ox * r * wob; GP[o + 1] = y + oy * r * wob; GP[o + 2] = z + oz * r * wob;
+        }
+        for (int k = 0; k < rows; k++) for (int i = 0; i < n; i++) { int a = (k * (n + 1) + i) * 3, d = a + (n + 1) * 3; facet(m, a, a + 3, d + 3, d, (i + k) % 2, left); }
+    }
+
+    private static void rope(MagicMesh m, int n, int sides, float left) {
+        float px = 0.31f, py = 0.2f, pz = 0.93f; sides = Math.min(5, m.some(sides, 4));
+        for (int i = 0; i < n; i++) {
+            int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float dx = X[b] - X[a], dy = Y[b] - Y[a], dz = Z[b] - Z[a], l = Math.max(1e-5f, len(dx, dy, dz)); dx /= l; dy /= l; dz /= l;
+            float k = px * dx + py * dy + pz * dz; px -= k * dx; py -= k * dy; pz -= k * dz; l = Math.max(1e-5f, len(px, py, pz)); px /= l; py /= l; pz /= l; float qx = dy * pz - dz * py, qy = dz * px - dx * pz, qz = dx * py - dy * px;
+            int now = (i & 1) * (sides + 1) * 3, was = (sides + 1) * 3 - now;
+            for (int s = 0; s <= sides; s++) { float g = TAU * s / sides + i * 0.22f, c = cos(g), e = sin(g), nx = px * c + qx * e, ny = py * c + qy * e, nz = pz * c + qz * e; int o = now + s * 3; GN[o] = nx; GN[o + 1] = ny; GN[o + 2] = nz; GP[o] = X[i] + nx * W[i]; GP[o + 1] = Y[i] + ny * W[i]; GP[o + 2] = Z[i] + nz * W[i]; }
+            if (i > 0) for (int s = 0; s < sides; s++) facet(m, was + s * 3, was + s * 3 + 3, now + s * 3 + 3, now + s * 3, (i + s) % 2, left);
+        }
+    }
+
     /** A lump drawn out along v. */
     private static void lump(MagicMesh m, float x, float y, float z, float vx, float vy, float vz, float r, float out, float t, int seed, int sides) {
         glob(m, x, y, z, vx, vy, vz, r, out, t, seed, sides, 1);
+        if (r > 0.5f) for (int i = 0; i < 3; i++) {                                     // clots caught inside it, two dark and one pale
+            float a = seed * 2.1f + i * 2.3f + t * 0.06f, b = sin(seed + i * 1.9f) * 0.8f, q = r * 0.82f;
+            FlowWet.dye(i == 2 ? HIGH : 0xFF182400, i == 2 ? PALE : LOW, GLOSS);
+            glob(m, x + cos(a) * cos(b) * q, y + sin(b) * q, z + sin(a) * cos(b) * q, 0, 1, 0, r * (i == 2 ? 0.26f : 0.36f), 0.1f, t, seed + i, 5, 1);
+            dye();
+        }
         if (r > 0.21f) glint(m, x, y, z, r);
     }
 
@@ -32,6 +74,7 @@ final class MucusSpells extends MagicArt {
         m.facing(x, y, z, E);
         float gx = -E[3] * 0.4f + E[6] * 0.55f + E[0] * 0.98f, gy = -E[4] * 0.4f + E[7] * 0.55f + E[1] * 0.98f, gz = -E[5] * 0.4f + E[8] * 0.55f + E[2] * 0.98f;
         m.sprite(SOFT, false, x + gx * r, y + gy * r, z + gz * r, r * 0.34f, 0, 0xF0FFFFFF);
+        if (r > 0.3f) m.sprite(SPARK, true, x + gx * r * 1.08f, y + gy * r * 1.08f, z + gz * r * 1.08f, r * 0.55f, 0.4f, 0xE0FFFFFF);
         m.sprite(SOFT, false, x + gx * r + E[3] * r * 0.34f, y + gy * r - r * 0.24f, z + gz * r + E[5] * r * 0.34f, r * 0.15f, 0, 0xD0FFFFF0);
     }
 
@@ -212,14 +255,14 @@ final class MucusSpells extends MagicArt {
     /** Sticky Field's throw: a heavy glob lobbed high, three smaller ones winding round it on strings. */
     private static void lob(MagicMesh m, float t, float dur, float len) {
         float k = clamp(t / (dur - 1)), x = len * k, y = 2.2f * sin(PI * k) - 0.5f * k, grow = smooth((x - 0.2f) / 3), fade = 1 - smooth((t - dur + 1.5f) / 1.5f);
-        lump(m, x, y, 0, 1, 0.7f * cos(PI * k), 0, 0.95f * grow * fade, 0.45f, t, 3, 15);
+        lump(m, x, y, 0, 1, 0.7f * cos(PI * k), 0, (1.15f + x / 18) * grow * fade, 0.45f, t, 3, 15);
         if (x > 2) {
             for (int i = 0; i < 12; i++) { float f = Math.max(0, k - 0.45f) + Math.min(k, 0.45f) * i / 11f; X[i] = len * f; Y[i] = 2.2f * sin(PI * f) - 0.5f * f; Z[i] = 0; W[i] = (0.03f + 0.5f * i * i / 121f) * fade; }
             rope(m, 12, 6, 1);
         }
         for (int i = 0; i < 3; i++) {
-            float a = i * TAU / 3 + t * 0.85f, rr = 1.75f * sin(PI * Math.min(0.8f, k * 0.9f + 0.1f)), ox = x - 0.5f - 0.3f * i, oy = y + sin(a) * rr, oz = cos(a) * rr;
-            lump(m, ox, oy, oz, 1, -sin(a) * 0.6f, -cos(a) * 0.6f, 0.3f * grow * fade, 0.9f, t, i, 9);
+            float a = i * TAU / 3 + t * 0.85f, rr = (2.0f + x / 14) * sin(PI * Math.min(0.8f, k * 0.9f + 0.1f)), ox = x - 0.5f - 0.3f * i, oy = y + sin(a) * rr, oz = cos(a) * rr;
+            lump(m, ox, oy, oz, 1, -sin(a) * 0.6f, -cos(a) * 0.6f, (0.45f + x / 40) * grow * fade, 0.9f, t, i, 9);
             thread(m, x - 0.2f, y, 0, ox, oy, oz, 0.1f, 0.075f * grow * fade, t, i);
         }
         for (int i = 1; i <= 7; i++) {
@@ -296,10 +339,10 @@ final class MucusSpells extends MagicArt {
             X[i] = mix(0.9f, hx, f);
             Z[i] = 0.9f * (1 - f) + 1.9f * sin(PI * f) * Math.min(1, hx / 8);
             Y[i] = -0.75f * (1 - f) - 0.45f * sin(PI * f) + 0.12f * sin(f * 9 - t * 0.6f) * f;
-            W[i] = (0.24f + 0.26f * bulge) * fade * smooth((X[i] - 0.2f) / 1.5f);
+            W[i] = (0.36f + 0.36f * bulge) * fade * smooth((X[i] - 0.2f) / 1.5f) * (1 + X[i] / 30);
         }
         rope(m, n, 6, 1);
-        float r = 0.86f * grow * fade * (1 + 0.14f * sin(t * 1.6f));
+        float r = (1.05f + hx / 22) * grow * fade * (1 + 0.14f * sin(t * 1.6f));
         lump(m, hx, 0, 0, 1, 0, 0, r, 0.6f, t, 4, 13);
         for (int i = 0; i < 4; i++) {                                                   // four lips that gape forwards
             float a = i * TAU / 4 + 0.79f + t * 0.12f, open = 0.95f + 0.35f * sin(t * 1.3f);
@@ -555,7 +598,7 @@ final class MucusSpells extends MagicArt {
 
     /** Engulfing Tide: a breaking wave of mucus, taller than a man, rolls out in a ring. */
     private static void tide(MagicMesh m, float t, float dur, float r) {
-        float o = ease(t / (dur * 0.62f)), at = 1.7f + (r - 1.7f) * o, high = 1.5f * ease(t / 5) * (1 - 0.92f * smooth((t - dur * 0.55f) / (dur * 0.43f))), k = 1 - smooth((t - dur + 7) / 7);
+        float o = ease(t / (dur * 0.62f)), at = 2.2f + (r - 2.2f) * o, high = 1.05f * ease(t / 5) * (1 - 0.92f * smooth((t - dur * 0.55f) / (dur * 0.43f))), k = 1 - smooth((t - dur + 7) / 7);
         int cols = m.some(44, 28);
         for (int j = 0; j <= 6; j++) for (int i = 0; i <= cols; i++) {
             float g = (i % cols) * TAU / cols, tooth = sin(g * 9 + t * 0.35f), swell = 1 + 0.17f * sin(g * 5 - t * 0.2f) + 0.08f * tooth;
@@ -576,7 +619,7 @@ final class MucusSpells extends MagicArt {
             if (y > -0.9f) lump(m, x, y, z, cos(g), 0.6f - 2 * c, sin(g), (0.14f + 0.14f * rnd(i, 83)) * k, 0.9f, t, i, 7);
         }
         for (int i = 0; i < 11; i++) { float g = i * TAU / 11 + 0.4f; if (high > 0.4f) drip(m, cos(g) * (at + 0.8f), -0.98f + high * 0.74f, sin(g) * (at + 0.8f), high * 0.6f, 0.19f * k, t, i); }
-        for (int i = 0; i < 7; i++) { float g = i * TAU / 7 + t * 0.03f; bubble(m, cos(g) * (at - 0.1f + 0.5f * rnd(i, 85)), -0.98f + high * (1.0f + 0.25f * rnd(i, 86)), sin(g) * (at - 0.1f + 0.5f * rnd(i, 85)), 0.16f + 0.2f * rnd(i, 87), t, i, k * high / 1.5f); }
+        for (int i = 0; i < 7; i++) { float g = i * TAU / 7 + t * 0.03f; bubble(m, cos(g) * (at - 0.1f + 0.5f * rnd(i, 85)), -0.98f + high * (1.0f + 0.25f * rnd(i, 86)), sin(g) * (at - 0.1f + 0.5f * rnd(i, 85)), 0.16f + 0.2f * rnd(i, 87), t, i, k * high / 1.05f); }
     }
 
     /** Mucus Armor: goo crawls up the body into a thick collar, belt and boots, with two heavy sashes of it sliding round. */
@@ -604,17 +647,31 @@ final class MucusSpells extends MagicArt {
             rope(m, n, 7, 1);
         }
         for (int i = 0; i < 4; i++) { float g = i * TAU / 4 + 0.6f; lump(m, cos(g) * 0.33f, -0.84f, sin(g) * 0.33f, 0, -1, 0, 0.24f * on, 0.3f, t * 0.4f, i, 8); }
-        for (int s = 0; s < 2; s++) {                                                    // two sashes slide round him and take the blows
-            int n = 20;
-            for (int i = 0; i < n; i++) {
-                float f = i / (n - 1f), g = s * PI + t * 0.11f + f * 2.3f;
-                X[i] = cos(g) * 1.18f; Z[i] = sin(g) * 1.18f; Y[i] = -0.4f + 0.3f * sin(g + s * 1.3f) - 0.15f + 0.12f * sin(f * 11 - t * 0.3f); W[i] = (0.17f + 0.05f * sin(i * 1.4f - t * 0.3f)) * sin(PI * (0.08f + 0.84f * f)) * on;
-            }
-            rope(m, n, 6, 1);
-            for (int i = 6; i < n; i += 8) drip(m, X[i], Y[i] - W[i] * 0.5f, Z[i], 0.45f, 0.09f * on, t, i + s);
+        for (int i = 0; i < 4; i++) shield(m, i * PI / 2 + t * 0.07f, on);
+        if (len(m.eye(0), m.eye(1) - 0.62f, m.eye(2)) > 1.2f) {                         // a helm for everyone else to see; never over your own eyes
+            for (int i = 0; i < 6; i++) { float f = i / 5f; X[i] = 0; Z[i] = 0; Y[i] = 0.62f + 0.62f * f; W[i] = (i == 0 ? 0.44f : i == 1 ? 0.46f : i == 2 ? 0.42f : i == 3 ? 0.33f : i == 4 ? 0.2f : 0.03f) * on; }
+            rope(m, 6, 5, 1);
+            for (int i = 0; i < 7; i++) { float f = i / 6f; X[i] = mix(0.46f, -0.5f, f); Z[i] = 0; Y[i] = 0.95f + 0.5f * sin(PI * f); W[i] = (0.03f + 0.11f * sin(PI * f)) * on; }   // its crest
+            rope(m, 7, 4, 1);
         }
         for (int i = 0; i < 3; i++) { float g = -t * 0.06f + i * TAU / 3; bubble(m, cos(g) * 1.3f, -0.35f + 0.75f * sin(t * 0.07f + i * 2), sin(g) * 1.3f, 0.17f * on, t, i, on); }
     }
+
+    /** A heater shield of hardened goo facing out at angle g: a raised boss, five cut faces and a pale thick rim. */
+    private static void shield(MagicMesh m, float g, float on) {
+        float cx = cos(g), cz = sin(g), R = 1.22f, y = -0.22f;
+        for (int i = 0; i < 5; i++) {
+            int j = (i + 1) % 5;
+            at(0, i, cx, cz, R, y, on); at(3, j, cx, cz, R, y, on);
+            GP[3] = cx * (R + 0.24f * on); GP[4] = y + 0.06f; GP[5] = cz * (R + 0.24f * on); GP[6] = GP[3]; GP[7] = GP[4]; GP[8] = GP[5];
+            for (int o = 0; o < 12; o += 3) { float u = o == 3 || o == 6 ? 0 : (GP[o + 2] * cx - GP[o] * cz), v = o == 3 || o == 6 ? 0 : GP[o + 1] - y; GN[o] = cx - cz * u * 1.4f; GN[o + 1] = v * 1.4f + 0.2f; GN[o + 2] = cz + cx * u * 1.4f; }
+            facet(m, 0, 3, 6, 9, i % 2, 1);
+        }
+        for (int i = 0; i <= 5; i++) { int j = i % 5; X[i] = cx * R - cz * SW[j] * on; Y[i] = y + SH[j] * on; Z[i] = cz * R + cx * SW[j] * on; W[i] = 0.085f * on; }
+        FlowWet.dye(HIGH, PALE, GLOSS); rope(m, 6, 4, 1); dye();
+    }
+    private static final float[] SW = {-0.44f, 0.44f, 0.42f, 0, -0.42f}, SH = {0.5f, 0.5f, -0.05f, -0.68f, -0.05f};
+    private static void at(int k, int i, float cx, float cz, float R, float y, float on) { int o = k * 3; GP[o] = cx * R - cz * SW[i] * on; GP[o + 1] = y + SH[i] * on; GP[o + 2] = cz * R + cx * SW[i] * on; }
 
     /** Mucus Construct: the great mucus snail heaves up out of a pool, waves its eye stalks and settles into the mound. */
     private static void snail(MagicMesh m, float t, float dur) {

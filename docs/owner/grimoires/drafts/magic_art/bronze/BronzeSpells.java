@@ -32,9 +32,9 @@ final class BronzeSpells extends MagicArt {
     }
 
     // ------------------------------------------------------------------ Bronze Strike
-    /** Where the arm runs: it comes out beside the right shoulder and swings in beside the line, a little to the right and up so that it is seen past the caster. */
-    private static float side(float x) { float k = clamp(1 - (x - 1.6f) / 14); return 1.15f + 1.1f * k * k; }
-    private static float rise(float x) { float k = clamp(1 - (x - 1.6f) / 14); return 0.8f - 1.05f * k * k; }
+    /** Where the arm runs: it comes out beside the right shoulder and climbs as it goes, well right of the line and above it, so the whole fist stays clear of the caster's head. */
+    private static float side(float x) { float k = clamp(1 - (x - 1.6f) / 14); return 2.7f - 0.4f * k * k; }
+    private static float rise(float x) { float k = clamp(1 - (x - 1.6f) / 14); return 2.0f - 2.1f * k * k; }
     private static float along(float x) { return (float) Math.atan2(1, side(x + 0.5f) - side(x - 0.5f)); }
 
     /** A rope of jade with a dark edge through the first {@code n} points of X, Y, Z, thinning to its end. */
@@ -46,7 +46,7 @@ final class BronzeSpells extends MagicArt {
     /** A giant's arm of bronze: its shoulder comes out of jade light beside the caster and a huge gauntlet punches forward from it, fist, forearm and elbow, jade fire behind, two ropes of jade winding back, relief plates shed to both sides. It flies at the speed of the hitbox. */
     private void strikeCast(MagicMesh m, float t, float dur, float L, float p) {
         float x = Math.min(L, 2.0f + 1.6f * t), arrive = (L - 2.0f) / 1.6f, gone = smooth((t - arrive) / 4), left = 1 - gone, s = p;
-        float u = 0.1f * s * (1 + 0.5f * smooth((x - 3) / 15));
+        float u = 0.135f * s * (1 + 0.8f * smooth((x - 3) / 12));
         m.light(2.3f, rise(2.3f), side(2.3f), 1.5f * s, AQUA, 1 - smooth(t / 6));      // the shoulder comes out of jade light
         if (left > 0.03f) {
             fig(m, FIST, x, rise(x), side(x), u, along(x) + 0.3f, -0.62f, left);      // tipped up as an uppercut, so the four knuckles show from behind

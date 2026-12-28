@@ -53,8 +53,9 @@ def block(kind):
 KINDS = ('stone', 'cobble', 'andesite', 'flint', 'gravel', 'deep', 'pit', 'seam')
 TILE = {k: block(k) for k in KINDS}
 _paint = L.paint
+EDGED = {'gstone': ('stone', 1.06), 'gcobble': ('cobble', 1.08), 'gand': ('andesite', 1.08), 'gdeep': ('deep', 1.3), 'edge': ('andesite', 1.15)}
 def paint(f, light):
-    m = f['mat']
+    m, lift = EDGED.get(f['mat'], (f['mat'], 0))
     if m not in TILE: return _paint(f, light)
     h, w = light.shape; g = seed('face', f['id']); a, b = int(g.integers(0, N // 4)) * 4, int(g.integers(0, N // 4)) * 4
     out = TILE[m][(np.arange(h) + b) % N][:, (np.arange(w) + a) % N].copy()
@@ -62,7 +63,11 @@ def paint(f, light):
     if min(h, w) > 4: edge = edge + .20 * (y < 1) + .10 * (x < 1) - .24 * (y > h - 2) - .14 * (x > w - 2)        # a lit upper edge, a dark lower one: every cube reads by itself
     shade = .40 + .84 * light
     if m == 'seam': shade = np.where((out[..., 0] > 140) & (out[..., 2] < 120), 1.05, shade)
-    return np.clip(out * (shade * edge)[..., None], 0, 255)
+    out = out * (shade * edge)[..., None]
+    if lift:                                            # a pale rim on the upper and side edges: the shape of each limb shows from far off
+        out = out * lift; rim = (y < 1) | (x < 1) | (x > w - 2)
+        if min(h, w) > 3: out = np.where(rim[..., None], out * .35 + np.array([214, 214, 218]) * (.45 + .4 * light)[..., None], out)
+    return np.clip(out, 0, 255)
 L.paint = paint
 
 def st(b, x, y, z, w, h, d, mat='stone', rot=(0, 0, 0), at=None): box(b, x, y, z, w, h, d, mat, rot=rot, at=at)
@@ -132,6 +137,34 @@ for x, z, w, h, m, a in ((2, -2, 16, 14, 'andesite', 4), (-10, 6, 11, 10, 'stone
 for k, (x, z, w, h, m) in enumerate(((0, 0, 24, 14, 'deep'), (10, -8, 12, 12, 'cobble'), (-11, 7, 11, 14, 'deep'), (-9, -10, 10, 10, 'stone'), (10, 10, 9, 9, 'cobble'))):
     st(b, x, -8 - h, z, w, h + 1, w, m, rot=(0, k * 27, 0)); st(b, x * 1.1, -8 - h - h * .6, z * 1.1, w * .55, h * .7, w * .55, 'deep', rot=(8, k * 51, -6)); st(b, x * 1.15, -8 - h - h * .95, z * 1.15, w * .22, h * .5, w * .22, 'deep', rot=(-6, k * 17, 9))
 st(b, -18.4, -6, 6, 1.2, 14, 3, 'seam', rot=(18, 0, 8)); st(b, 6, -12, 17.6, 3, 16, 1.2, 'seam', rot=(0, 0, -26))
+
+# ---------------------------------------------------------------- a knapped flint head seen flat: in the x-y plane, its point to +y, pale bevels along the edges
+model('rock_knap')
+b = bone('body', -1, 0, 0, 0)
+st(b, 0, -9, 0, 10, 8, 3, 'flint'); st(b, 0, -1, 0, 8, 6, 3.4, 'flint'); st(b, 0, 5, 0, 5.4, 5, 2.8, 'flint'); st(b, 0, 10, 0, 2.8, 4, 2.2, 'flint'); st(b, 0, 14, 0, 1.4, 3, 1.6, 'edge')
+for s in (1, -1):
+    st(b, s * 4.9, -8, 0, 1.6, 9, 3.6, 'edge', rot=(0, 0, s * 8)); st(b, s * 3.5, 0, 0, 1.4, 9, 3.8, 'edge', rot=(0, 0, s * 19)); st(b, s * 1.7, 7.4, 0, 1.2, 7, 3.2, 'edge', rot=(0, 0, s * 18))
+st(b, 0, -13, 0, 5, 4, 2.6, 'deep'); st(b, 0, -6, 0, 1.4, 12, 4.2, 'deep')
+
+# ---------------------------------------------------------------- the Boulder Titan: a hunched crag giant, long arms to the ground; faces +z, stands on y 0, about 62 tall
+model('rock_giant')
+legs = bone('legs', -1, 0, 0, 0); body = bone('body', -1, 0, 26, 0); head = bone('head', body, 0, 50, 8)
+for s in (1, -1):
+    st(legs, s * 10, 0, 1.5, 14, 9, 17, 'gdeep'); st(legs, s * 9, 8, 0, 11, 19, 12, 'gcobble', rot=(0, 0, -s * 5))
+st(legs, 0, 22, 0, 22, 9, 14, 'gdeep')
+st(body, 0, 29, 1, 24, 9, 16, 'gcobble'); st(body, 0, 36, 2, 36, 17, 22, 'gstone'); st(body, 0, 48, -3, 28, 8, 17, 'gand')
+st(body, -1.5, 37, 13.4, 3, 9, 1, 'seam'); st(body, 1, 43, 13.6, 3, 8, 1, 'seam', rot=(0, 0, -30))
+for s in (1, -1): st(body, s * 9.5, 40, 12.5, 14, 11, 3, 'gand', rot=(0, 0, s * 6))
+for x, y, w, h, a in ((-9, 54, 7, 11, 16), (3, 55, 8, 13, -6), (12, 51, 6, 9, -22)): st(body, x, y, -7, w, h, w, 'gdeep', rot=(-18, 30, a))
+st(head, 0, 49, 12, 15, 13, 13, 'gand'); st(head, 0, 58.5, 17.5, 17, 4, 4, 'gcobble'); st(head, 0, 47, 15, 13, 5, 9, 'gcobble'); st(head, 0, 60, 9, 9, 4, 9, 'gstone')
+for s in (1, -1): st(head, s * 3.8, 55, 18.6, 4.4, 2.8, .8, 'light')
+st(head, 0, 51.6, 19.6, 8, 1.6, .8, 'light')
+for s, n in ((1, 'A'), (-1, 'B')):
+    arm = bone('arm' + n, body, s * 20, 48, 2); fore = bone('fore' + n, arm, s * 26, 29, 2)
+    cube(arm, s * 25, 51, 1, 19, 'gand', rot=(8, s * 20, -s * 10)); cube(arm, s * 28, 59, -1, 9, 'gstone', rot=(20, 35, -s * 28)); st(arm, s * 25.5, 27, 2, 10, 19, 11, 'gcobble', rot=(0, 0, s * 4))
+    st(fore, s * 27, 13, 2.5, 14, 18, 15, 'gstone'); st(fore, s * 27.5, 1, 4, 17, 14, 18, 'gcobble')
+    for k in range(3): cube(fore, s * 27.5 + (k - 1) * 5.6, 5, 13.6, 5, 'gand')
+    cube(fore, s * 34, 26, 2, 7, 'gdeep', rot=(30, 20, 40))
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
 

@@ -13,6 +13,7 @@ final class DemonIceSpells extends MagicArt {
     private static final int BLACK = 0xFF02030A, INK = 0xFF0A1030, NAVY = 0xFF152258, ROYAL = 0xFF3A6AFF, ICE = 0xFF86B8FF, RIME = 0xFFDCEEFF, WHITE = 0xFFFFFFFF;
 
     private static final int KIT = NAMES.length - 1;
+    private static final float[] E = new float[10];
     private static final PaintFigure HEAD = new PaintFigure("demon_ice_head", KIT), SPLINTER = new PaintFigure("demon_ice_splinter", KIT), SPEAR = new PaintFigure("demon_ice_lance", KIT),
             JAW = new PaintFigure("demon_ice_jaw", KIT), FANG = new PaintFigure("demon_ice_fang", KIT), HAND = new PaintFigure("demon_ice_hand", KIT), ROCK = new PaintFigure("demon_ice_comet", KIT),
             TREE = new PaintFigure("demon_ice_tree", KIT), HORN = new PaintFigure("demon_ice_horn", KIT);
@@ -104,6 +105,18 @@ final class DemonIceSpells extends MagicArt {
         }
     }
 
+    /** One six-sided pane of the broken ward, standing across x: dark glass, a lit half, a black rim with a white line. */
+    private static void hexPane(MagicMesh m, float x, float y, float z, float r, float roll, float tilt, float left) {
+        if (r < 0.05f || left < 0.03f) return;
+        float ct = cos(tilt), st = sin(tilt);
+        for (int k = 0; k < 6; k++) { float a = TAU * (k == 2 ? 5 : k == 3 ? 2 : k == 4 ? 4 : k == 5 ? 3 : k) / 6 + roll, v = cos(a) * r, w = sin(a) * r; m.node(x + w * st, y + v, z + w * ct, 0.5f, 0.5f, alpha(v > 0 ? ROYAL : NAVY, left * 0.88f)); }
+        m.net(SOFT, false, 2);
+        for (int o = 0; o < 2; o++) {
+            for (int k = 0; k <= 6; k++) { float a = TAU * k / 6 + roll, q = r * (o == 0 ? 1 : 0.8f), v = cos(a) * q, w = sin(a) * q; m.point(x + w * st - (o == 0 ? 0 : 0.03f), y + v, z + w * ct, o == 0 ? 0.11f : 0.04f, alpha(o == 0 ? BLACK : RIME, left)); }
+            m.ribbon(RIBBON, false, 0, 0.5f);
+        }
+    }
+
     // ------------------------------------------------------------------ cast
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         PaintFigure.rest();                                                  // the pose is shared: never inherit another figure's
@@ -170,7 +183,11 @@ final class DemonIceSpells extends MagicArt {
             float x = 2.4f + k * (len - 4) / n, age = t - (x / len) * 3, out = ease(age / 3), fade = left * (1 - smooth((age - 7) / 8));
             if (out <= 0 || x > tip) continue;
             float r = (1.75f + 0.35f * (k % 2)) * (0.45f + 0.55f * out);
-            for (int i = 0; i < 6; i++) { float a = TAU * i / 6 + k * 0.6f; thorn3(m, x, sin(a) * r * 0.55f, cos(a) * r * 0.55f, -0.35f * out, sin(a) * r * 0.85f, cos(a) * r * 0.85f, 0.24f * fade, fade); }
+            for (int i = 0; i < 6; i++) { float a = TAU * i / 6 + k * 0.6f; thorn3(m, x, sin(a) * r * 0.55f, cos(a) * r * 0.55f, -0.55f * out, sin(a) * r * 0.9f, cos(a) * r * 0.9f, 0.42f * fade, fade); }
+            for (int i = 0; i <= 12; i++) { float a = TAU * i / 12 + k * 0.6f; m.point(x, sin(a) * r * 0.62f, cos(a) * r * 0.62f, 0.15f * fade, alpha(BLACK, fade)); }
+            m.ribbon(RIBBON, false, 0, 0.5f);
+            for (int i = 0; i <= 12; i++) { float a = TAU * i / 12 + k * 0.6f; m.point(x - 0.05f, sin(a) * r * 0.62f, cos(a) * r * 0.62f, 0.05f * fade, alpha(ICE, fade)); }
+            m.ribbon(RIBBON, false, 0, 0.5f);
             if (k % 2 == 0) for (int i = 0; i < 3; i++) { float a = TAU * i / 3 + k; arc(m, x, sin(a) * 0.4f, cos(a) * 0.4f, x + 0.6f * (rnd(i + k, 2) - 0.5f), sin(a) * 1.9f * out, cos(a) * 1.9f * out, 4, 0.45f, 0.035f, k * 5 + i, 1, fade, BLACK, ICE, WHITE); }
         }
         aim(SPEAR, m, Math.max(6.2f, tip - 4.4f), 0, 0, 0.13f * smooth((t + 2) / 3) * (0.4f + 0.6f * left), 1, 0, 0);
@@ -193,6 +210,12 @@ final class DemonIceSpells extends MagicArt {
                 m.node(r0 * cos(a), y0, r0 * sin(a), 0.5f, 0.5f, alpha(band == 0 ? BLACK : band == 1 ? NAVY : ROYAL, left * 0.96f)); m.node(r1 * cos(a), y1, r1 * sin(a), 0.5f, 0.5f, alpha(band == 0 ? NAVY : band == 1 ? ROYAL : RIME, left * 0.96f));
             }
             m.net(SOFT, false, 2);
+        }
+        for (int i = 1; i < n; i++) {                                          // ridges of rime down its face, blades standing out of its back
+            float a = -1.15f + 2.3f * i / n, end = sin(PI * (i + 0.5f) / (n + 1)), h = high * (0.45f + 0.55f * end) * (0.82f + 0.3f * rnd(i, 3) + 0.08f * sin(t * 0.9f + i)), c = cos(a), sn = sin(a);
+            m.point((R - 0.98f) * c, ground, (R - 0.98f) * sn, 0.02f, alpha(ICE, left)); m.point((R - 0.24f) * c, ground + h * 0.73f, (R - 0.24f) * sn, 0.09f * left, alpha(RIME, left)); m.point((R + 0.34f) * c, ground + h * 1.02f, (R + 0.34f) * sn, 0.02f, alpha(WHITE, left));
+            m.ribbon(RIBBON, false, 0, 0.5f);
+            if (i % 2 == 0) thorn3(m, (R - 0.2f) * c, ground + h * 0.85f, (R - 0.2f) * sn, -0.3f * c * h * 0.3f, h * (0.45f + 0.3f * rnd(i, 12)), -0.3f * sn * h * 0.3f, 0.3f * left, left);
         }
         for (int i = 0; i < n; i++) {                                          // the fangs on its lip
             float a = -1.1f + 2.2f * (i + 0.5f) / n, end = sin(PI * (i + 1f) / (n + 1)), h = high * (0.45f + 0.55f * end) * (0.82f + 0.3f * rnd(i, 3)), r = R + 0.9f, l = (0.45f + 0.55f * rnd(i, 8)) * left;
@@ -310,7 +333,7 @@ final class DemonIceSpells extends MagicArt {
     }
     /** Frozen Soul: a tall block of ice shut round the foe, black at the edges, an eye on every side, the soul beating inside. */
     private static void iceBlock(MagicMesh m, float t, float dur, float r) {
-        float up = ease(t / 4f), w = Math.max(0.95f, r * 0.85f), high = 3.2f * up, left = 1 - smooth((t - dur + 3) / 3);
+        float up = ease(t / 4f), w = Math.max(1.3f, r * 1.05f), high = 3.2f * up, left = 1 - smooth((t - dur + 3) / 3);
         frost(m, 0, 0, 0, w * 2.6f * up, 0.3f, left);
         for (int k = 0; k < 3; k++) {                                          // the soul inside
             for (int i = 0; i <= 10; i++) { float f = i / 10f, a = f * 5 - t * 0.35f + k * 2.1f; m.point(cos(a) * w * 0.45f * sin(PI * f), 0.25f + f * high * 0.8f, sin(a) * w * 0.45f * sin(PI * f), 0.1f * sin(PI * (0.1f + 0.85f * f)) * up, alpha(k == 0 ? WHITE : ICE, left)); }
@@ -320,9 +343,12 @@ final class DemonIceSpells extends MagicArt {
             float a = PI / 4 + k * PI / 2, b = a + PI / 2, x0 = cos(a) * w * 1.3f, z0 = sin(a) * w * 1.3f, x1 = cos(b) * w * 1.3f, z1 = sin(b) * w * 1.3f;
             float nx = cos(a + PI / 4), nz = sin(a + PI / 4); boolean near = nx * (m.eye(0) - nx * w) + nz * (m.eye(2) - nz * w) > 0;
             if (near) {
-                pane(m, x0, z0, x1, z1, high, alpha(NAVY, 0.68f * left), alpha(ICE, 0.6f * left));
+                pane(m, x0, z0, x1, z1, high, alpha(NAVY, 0.82f * left), alpha(ROYAL, 0.62f * left));
                 for (int s = 0; s < 2; s++) { float f = 0.2f + 0.2f * s; m.point(mix(x0, x1, f) * 1.01f, high * (0.25f + 0.1f * s), mix(z0, z1, f) * 1.01f, 0.05f, alpha(RIME, 0)); m.point(mix(x0, x1, f + 0.28f) * 1.01f, high * (0.55f + 0.2f * s), mix(z0, z1, f + 0.28f) * 1.01f, 0.07f - 0.03f * s, alpha(WHITE, 0.8f * left)); m.point(mix(x0, x1, f + 0.42f) * 1.01f, high * (0.7f + 0.2f * s), mix(z0, z1, f + 0.42f) * 1.01f, 0.01f, alpha(RIME, 0)); m.ribbon(RIBBON, false, 0, 0.5f); }
             }
+            m.node(x0 * 0.94f, high, z0 * 0.94f, 0.5f, 0.5f, alpha(ROYAL, 0.7f * left)); m.node(x1 * 0.94f, high, z1 * 0.94f, 0.5f, 0.5f, alpha(NAVY, 0.85f * left)); m.node(0, high + 1.35f * up, 0, 0.5f, 0.5f, alpha(RIME, 0.85f * left)); m.node(0, high + 1.35f * up, 0, 0.5f, 0.5f, alpha(RIME, 0.85f * left));
+            m.net(SOFT, false, 2);                                             // its pointed cap
+            m.point(x0 * 0.94f, high, z0 * 0.94f, 0.09f, alpha(BLACK, left)); m.point(0, high + 1.38f * up, 0, 0.03f, alpha(WHITE, left)); m.ribbon(RIBBON, false, 0, 0.5f);
             m.point(x0, 0, z0, 0.11f, alpha(BLACK, left)); m.point(x0 * 0.94f, high, z0 * 0.94f, 0.09f, alpha(BLACK, left)); m.ribbon(RIBBON, false, 0, 0.5f);
             m.point(x0 * 0.94f, high, z0 * 0.94f, 0.09f, alpha(BLACK, left)); m.point(x1 * 0.94f, high, z1 * 0.94f, 0.09f, alpha(BLACK, left)); m.ribbon(RIBBON, false, 0, 0.5f);
             thorn3(m, x0 * 0.9f, high * 0.94f, z0 * 0.9f, cos(a) * 0.55f * up, 0.95f * up, sin(a) * 0.55f * up, 0.2f * up, left);       // horns on its corners
@@ -503,29 +529,38 @@ final class DemonIceSpells extends MagicArt {
                 frost(m, 0, -1, 0, Math.max(1.8f, R) * ease(t / 4), 1, left);
                 shock(m, 0, -0.9f, 0, Math.max(2.4f, R * 1.3f), t / (dur * 0.7f));
             }
-            case SHARDS -> {                                                     // a splinter stuck fast: a cross of black blades
-                float out = ease(t / 3), s = Math.max(1.5f, R);
-                for (int i = 0, n = 10; i < n; i++) { float a = way(i, n, 0), b = way(i, n, 1), c = way(i, n, 2), l = s * out * (0.75f + 0.45f * rnd(i, 17)); thorn3(m, a * 0.1f, b * 0.1f, c * 0.1f, a * l, b * l, c * l, 0.2f * s * left, left); }
-                shock(m, 0, -0.9f, 0, s * 1.5f, t / (dur * 0.7f));
-                for (int i = 0; i < 3; i++) { float a = TAU * i / 3 + p * 7; aim(SPLINTER, m, cos(a) * 0.35f, 0.3f * (i - 1), sin(a) * 0.35f, 0.06f * left * out, -cos(a), -0.3f * (i - 1), -sin(a)); }
+            case SHARDS -> {                                                     // a splinter stuck fast: a great six-armed snowflake of black ice opens on the foe and breaks
+                float out = ease(t / 3.5f), s = Math.max(1.5f, R) * 0.95f, fly = ease((t - dur * 0.6f) / (dur * 0.4f)), roll = 0.5f * (1 - out), cy = 0.45f;
+                m.facing(0, cy, 0, E);                                          // it stands toward whoever looks
+                for (int i = 0; i < 6; i++) {
+                    float a = TAU * i / 6 + roll, ux = E[6] * cos(a) + E[3] * sin(a), uy = E[7] * cos(a) + E[4] * sin(a), uz = E[8] * cos(a) + E[5] * sin(a), from = s * 0.7f * fly, l = s * out;
+                    thorn3(m, ux * from, cy + uy * from, uz * from, ux * l, uy * l, uz * l, 0.2f * s * left, left);
+                    for (int k = 0; k < 2; k++) for (int q = -1; q < 2; q += 2) {
+                        float at = from + l * (0.34f + 0.27f * k), b = a + q * 0.9f, bl = l * (0.42f - 0.12f * k), bx = E[6] * cos(b) + E[3] * sin(b), by = E[7] * cos(b) + E[4] * sin(b), bz = E[8] * cos(b) + E[5] * sin(b);
+                        thorn3(m, ux * at, cy + uy * at, uz * at, bx * bl, by * bl, bz * bl, 0.11f * s * left, left);
+                    }
+                    float o = 0.24f * s * left;                                   // the white spine of the arm
+                    m.point(E[0] * o, cy + E[1] * o, E[2] * o, 0.12f * left, alpha(WHITE, left)); m.point(ux * (from + l) + E[0] * o, cy + uy * (from + l) + E[1] * o, uz * (from + l) + E[2] * o, 0.02f, alpha(ICE, left));
+                    m.ribbon(RIBBON, false, 0, 0.5f);
+                }
+                m.halo(0, cy, 0, s * 0.3f, s * 1.5f, alpha(ROYAL, 0.6f * left));
+                for (int i = 0; i < 3; i++) { float a = TAU * i / 3 + p * 7; aim(SPLINTER, m, cos(a) * 0.35f - 0.3f, 0.3f * (i - 1), sin(a) * 0.35f, 0.07f * left * out, -cos(a), -0.3f * (i - 1), -sin(a)); }
                 m.light(0, 0, 0, s * 0.7f, ROYAL, 1 - clamp(t / 6));
+                shock(m, 0, -0.9f, 0, s * 1.5f, t / (dur * 0.7f));
                 debris(m, 0, 0, 0, s, t / dur, 6, 0.1f, 2, -0.9f);
             }
-            case LANCE -> {                                                      // the barrier it breaks: a pane of light flies apart round a black star
-                float e = clamp((t - 2) / (dur - 2));
-                for (int i = 0, n = m.some(34, 16); i < n; i++) {                  // the ward in pieces: a ball of glass that bursts
-                    float a = way(i, n, 0), b = way(i, n, 1), c = way(i, n, 2), q = 1.7f + ease(e) * (0.5f + 1.5f * rnd(i, 4)), on = smooth(t / 1.5f) * (1 - e * e * e);
-                    float x = a * q, y = b * q * 0.8f - e * e * 1.6f, z = c * q, w = 0.75f * (0.6f + 0.8f * rnd(i, 5)), turn = rnd(i, 6) * TAU + e * 6 * (rnd(i, 7) - 0.5f);
-                    float l = Math.max(0.05f, len(a, 0, c)), ux = -c / l * w, uz = a / l * w, vx = -a * b / l * w, vy = l * w, vz = -c * b / l * w, cs = cos(turn), sn = sin(turn);
-                    float px = ux * cs + vx * sn, py = vy * sn, pz = uz * cs + vz * sn, qx = vx * cs - ux * sn, qy = vy * cs, qz = vz * cs - uz * sn;
-                    y = Math.max(-0.9f, y);
-                    m.node(x + px, y + py, z + pz, 0.5f, 0.5f, alpha(RIME, 0.85f * on)); m.node(x - px * 0.5f + qx * 0.8f, y - py * 0.5f + qy * 0.8f, z - pz * 0.5f + qz * 0.8f, 0.5f, 0.5f, alpha(ROYAL, 0.7f * on));
-                    m.node(x, y, z, 0.5f, 0.5f, alpha(ICE, 0.7f * on)); m.node(x - px * 0.5f - qx * 0.8f, y - py * 0.5f - qy * 0.8f, z - pz * 0.5f - qz * 0.8f, 0.5f, 0.5f, alpha(NAVY, 0.85f * on));
-                    m.net(SOFT, false, 2);
-                    m.point(x + px, y + py, z + pz, 0.012f, alpha(BLACK, on)); m.point(x - px * 0.5f + qx * 0.8f, y - py * 0.5f + qy * 0.8f, z - pz * 0.5f + qz * 0.8f, 0.05f, alpha(BLACK, on)); m.point(x - px * 0.5f - qx * 0.8f, y - py * 0.5f - qy * 0.8f, z - pz * 0.5f - qz * 0.8f, 0.05f, alpha(BLACK, on)); m.point(x + px, y + py, z + pz, 0.012f, alpha(BLACK, on)); m.ribbon(RIBBON, false, 0, 0.5f);
+            case LANCE -> {                                                      // the barrier it breaks: a ward of six-sided panes stands up, the lance goes through it, it flies apart
+                float e = clamp((t - 3) / (dur - 3)), on = smooth((t + 1) / 2) * (1 - smooth((e - 0.6f) / 0.4f));
+                for (int i = 0, n = 7; i < n; i++) {
+                    float a = TAU * i / 6 + 0.5236f, d = i == 6 ? 0 : 1.55f, go = ease(e), q = d * (1 + 0.9f * go);
+                    float x = (i == 6 ? 2.2f : (rnd(i, 4) - 0.3f) * 1.8f) * go, y = 0.45f + cos(a) * q - 1.4f * e * e, z = sin(a) * q, turn = (rnd(i, 7) - 0.5f) * 3 * go, size = i == 6 ? 0.9f * (1 - go) : 0.86f;
+                    hexPane(m, x, Math.max(-0.6f, y), z, size, turn, (i % 2 == 0 ? 1 : -1) * 0.9f * go, on);
                 }
-                star3(m, 0, 0, 0, Math.max(1.8f, R * 0.7f), t, dur, 7);
+                for (int i = 0; i < 6; i++) { float a = TAU * i / 6; arc(m, 0, 0.45f, 0, 0, 0.45f + cos(a) * 2.5f, sin(a) * 2.5f, 5, 0.4f, 0.05f, i * 7, ease((t - 1) / 3), 1 - smooth((t - 8) / 6), BLACK, ICE, WHITE); }
+                aim(SPEAR, m, mix(-2.6f, 1.2f, ease(t / 3)), 0.45f, 0, 0.12f * (1 - smooth((t - dur * 0.65f) / (dur * 0.35f))), 1, 0, 0);
+                star3(m, 0, 0.45f, 0, Math.max(1.4f, R * 0.55f), t - 2, dur - 2, 7);
                 shock(m, 0, -0.95f, 0, 3, t / (dur * 0.7f));
+                debris(m, 0, 0.3f, 0, 2.8f, (t - 3) / (dur - 3), 10, 0.13f, 6, -0.9f);
             }
             case SOUL -> {                                                       // the block cracks open and the pale soul tears upward
                 for (int i = 0; i < 6; i++) { float a = TAU * i / 6; arc(m, 0, 0, 0, cos(a) * 1.3f, (rnd(i, 2) - 0.4f) * 2.2f, sin(a) * 1.3f, 6, 0.5f, 0.05f, i * 3, ease(t / 3), 1 - smooth((t - 6) / 5), BLACK, ICE, WHITE); }

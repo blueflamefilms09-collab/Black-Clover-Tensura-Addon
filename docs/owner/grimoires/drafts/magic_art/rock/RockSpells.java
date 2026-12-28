@@ -11,7 +11,8 @@ final class RockSpells extends MagicArt {
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure BOULDER = new PaintFigure("rock_boulder", KIT), HALF = new PaintFigure("rock_half", KIT), LUMP = new PaintFigure("rock_lump", KIT), BIT = new PaintFigure("rock_bit", KIT),
         BITA = new PaintFigure("rock_bita", KIT), BITD = new PaintFigure("rock_bitd", KIT), CRAG = new PaintFigure("rock_crag", KIT), FLAKE = new PaintFigure("rock_flake", KIT), SPIKE = new PaintFigure("rock_spike", KIT),
-        PLATE = new PaintFigure("rock_plate", KIT), PEAK = new PaintFigure("rock_peak", KIT);
+        PLATE = new PaintFigure("rock_plate", KIT), PEAK = new PaintFigure("rock_peak", KIT),
+        KNAP = new PaintFigure("rock_knap", KIT), GIANT = new PaintFigure("rock_giant", KIT);
     /** The block tiles in the bottom row of the sheet. */
     private static final int STONE = 0, COBBLE = 1, ANDESITE = 2, GRAVEL = 4, DEEP = 5, PIT = 6;
     private static final int DUST = 0xFFC9C5BC, SHADE = 0xFF77726C, AMBER = 0xFFFF9638, PALE = 0xFFFFE2B4, WHITE = 0xFFFFFFFF, DIM = 0xFFC4C4CA;
@@ -264,20 +265,27 @@ final class RockSpells extends MagicArt {
         }
         for (int k = 0; k < 4; k++) {
             float off = (k - 1.5f) * 0.16f, go = Math.max(0, t - 1 - 0.3f * (k % 2)), r = Math.min(len - 0.3f, 2.6f + 1.8f * go);
-            float near = 1 - clamp((r - 2.6f) / 9), x = cos(off) * r, z = sin(off) * r + (k - 1.5f) * 0.95f * near, y = -0.2f + (k == 0 || k == 3 ? -0.25f : 0.75f) * clamp(go / 1.5f) * near + Math.abs(off) * 0.4f * r;
-            float grow = 2.3f * ease(t / 1.6f) * left, spin = t * 1.5f + k * 1.6f;
+            float near = 1 - clamp((r - 2.6f) / 9), x = cos(off) * r, z = sin(off) * r + (k - 1.5f) * 1.5f * near, y = -0.2f + (k == 0 || k == 3 ? 0.35f : 1.7f) * clamp(go / 1.5f) * (0.35f + 0.65f * near) + Math.abs(off) * 0.4f * r;
+            float grow = (1.5f + 1.2f * clamp((r - 2.6f) / 6)) * ease(t / 1.6f) * left, spin = t * 1.5f + k * 1.6f;
             m.streak(STREAK, true, x - 0.6f, y, z, -Math.min(4.6f, r - 2.2f), 0, -sin(off) * 2.5f, 0.15f, alpha(0xFFE2EAF8, 0.95f * left), alpha(0xFF8894AA, 0));
             m.streak(SOFT, false, x - 0.3f, y, z, -Math.min(3.6f, r - 2), 0, 0, 0.36f, alpha(0xFF1C1D26, 0.7f * left), alpha(0xFF1C1D26, 0));
             for (int j = 0; j < 14; j++) { float a = spin - j * 0.2f; m.point(x + cos(a) * grow * 0.55f, y + sin(a) * grow * 0.16f, z + sin(a) * grow * 0.55f, 0.075f * (1 - j / 14f), alpha(0xFFDDE6F6, (1 - j / 14f) * left)); }
             m.ribbon(STREAK, false, 1, 0);
-            flake(m, x, y, z, grow, spin + PI / 2, 0.3f * sin(k * 2.0f), 0.75f - 0.5f * (k % 2));       // they spin flat as they fly, their faces to you
+            knap(m, x, y, z, grow, spin);                                                                // they spin end over end, their faces to you
             for (int j = 1; j <= 4; j++) {                                                      // sparks left in the air behind each flake
                 float rr = r - j * 1.5f - 0.3f * rnd(j, k); if (rr < 2.6f) break;
-                float sy = y + (rnd(k, j + 9) - 0.5f) * 0.9f - 0.1f * j, sz = sin(off) * rr + (k - 1.5f) * 0.95f * near + (rnd(j, k + 3) - 0.5f) * 0.9f;
+                float sy = y + (rnd(k, j + 9) - 0.5f) * 0.9f - 0.1f * j, sz = sin(off) * rr + (k - 1.5f) * 1.5f * near + (rnd(j, k + 3) - 0.5f) * 0.9f;
                 m.sprite(SPARK, true, cos(off) * rr, sy, sz, 0.42f * (1 - j / 6f) * left, t + j, alpha(j % 2 == 0 ? PALE : AMBER, left));
             }
             if (go > 0 && go < 4) rock(m, BITD, x - 1.2f - go * 0.3f, y - 0.1f * go, z + 0.2f * (k - 1.5f), 0.22f * (1 - go / 4), t, k, t, WHITE);
         }
+    }
+
+    /** A flint head standing across the line of sight, {@code wide} blocks for 16 pixels, turned by {@code roll} in its own plane. */
+    private static void knap(MagicMesh m, float x, float y, float z, float wide, float roll) {
+        if (wide < 0.05f) return;
+        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, roll);
+        KNAP.draw(m, x, y, z, wide / 16, -PI / 2, 0, -99, 99, 0.1f, WHITE);
     }
 
     /** A flake of flint with its point along the yaw, rolled about its own length. */
@@ -456,23 +464,35 @@ final class RockSpells extends MagicArt {
         float out = 1 - smooth((t - dur + 10) / 10);
         for (int i = 0, n = m.some(7, 5); i < n; i++) { float a = i * TAU / n + 0.5f; crack(m, cos(a) * r * 0.45f, 0, sin(a) * r * 0.45f, r * 0.45f * ease(t / 5), a + i, 0.9f * out, 0.9f * (1 - smooth((t - 16) / 14))); }
         heave(m, 0, 0, 0, r * 0.5f, 10, 1.1f, 0.95f, ease(t / 4) * out, 3);
-        for (int i = 0, n = m.some(6, 5); i < n; i++) {                                         // the ribs of rock that burst up round him
-            float a = i * TAU / n + 0.2f, up = ease((t - 3 - i * 0.6f) / 4) * out;
-            if (up > 0 && cos(a) > -0.55f) rock(m, CRAG, cos(a) * r * 0.72f, -3.0f * (1 - up), sin(a) * r * 0.72f, 0.95f + 0.3f * (i % 2), 0.5f, PI / 2 - a, 0, WHITE);
+        for (int i = 0, n = m.some(14, 8); i < n; i++) {                                        // boulders dragged up into its body
+            float f = clamp((t - i * 0.45f) / 9); if (f <= 0 || f >= 1) continue;
+            float a = i * 2.39996f + f * 2.6f, q = mix(r * 0.95f, 0.3f, f * f), y = mix(0.1f, 0.6f + 2.6f * rnd(i, 2), ease(f)), w = (i % 3 == 0 ? 0.95f : 0.7f);
+            rock(m, i % 3 == 0 ? BOULDER : LUMP, cos(a) * q, y, 1.2f + sin(a) * q, i % 3 == 0 ? w * 0.72f : w, t * 0.2f + i, i, t * 0.14f, WHITE);
+            thread(m, cos(a - 0.6f) * q * 1.15f, y * 0.55f, 1.2f + sin(a - 0.6f) * q * 1.15f, cos(a) * q, y, 1.2f + sin(a) * q, 0.06f, 0.85f * sin(PI * f));
         }
-        for (int i = 0, n = m.some(12, 7); i < n; i++) {                                        // boulders dragged up and drawn in
-            float f = clamp((t - 2 - i * 0.7f) / 13); if (f <= 0 || f >= 1) continue;
-            float a = i * 2.39996f + f * 3.4f, q = mix(r * 0.95f, 0.25f, f * f), y = mix(0.1f, 0.8f + 2.8f * rnd(i, 2), ease(f)), w = (i % 3 == 0 ? 1.15f : 0.85f);
-            rock(m, i % 3 == 0 ? BOULDER : LUMP, cos(a) * q, y, sin(a) * q, i % 3 == 0 ? w * 0.72f : w, t * 0.2f + i, i, t * 0.14f, WHITE);
-            thread(m, cos(a - 0.6f) * q * 1.15f, y * 0.55f, sin(a - 0.6f) * q * 1.15f, cos(a) * q, y, sin(a) * q, 0.06f, 0.85f * sin(PI * f));
-        }
+        giant(m, t, dur);
         float h = (t - 17) / 14;
         if (h > 0 && h < 1) {
             m.wave(0, 0.2f, 0, 0, 1, 0, r * 1.2f, h, alpha(AMBER, 0.65f));
             surge(m, 0, 0, 0, 1 + r * ease(h), 1.0f, 0.9f * (1 - h), 4, t);
-            m.light(0, 1.8f, 0, 2.6f * (1 - h), AMBER, 1 - h);
-            spray(m, 0, 2.2f, 0, t - 17, 22, r * 1.1f, 2.2f, 0.5f, 0, 1 - h, 6);
+            spray(m, 0, 0.3f, 0, t - 17, 22, r * 1.1f, 2.2f, 0.5f, 0, 1 - h, 6);
         }
+    }
+
+    /** The giant itself, where the construct stands (to your right, facing you): it heaves out of the ground, throws both fists high and drives them down. */
+    private static void giant(MagicMesh m, float t, float dur) {
+        float up = smooth((t - 2) / 11), sink = smooth((t - dur + 4) / 4);
+        if (up <= 0 || sink >= 0.99f) return;
+        float lift = smooth((t - 14) / 7) - smooth((t - 22) / 3), slam = smooth((t - 22) / 3), shake = t < 13 || t > 25 && t < 29 ? 0.06f * sin(t * 3.9f) : 0;
+        PaintFigure.rest();
+        PaintFigure.bend(1, 0.28f * (1 - up) - 0.18f * lift + 0.22f * slam * (1 - smooth((t - 28) / 7)), 0, 0);
+        PaintFigure.bend(2, -0.35f * lift, 0.12f * sin(t * 0.25f), 0);
+        for (int s = -1; s <= 1; s += 2) {
+            int arm = s > 0 ? 3 : 5;
+            PaintFigure.bend(arm, -2.0f * lift - 0.45f * slam * (1 - smooth((t - 29) / 6)), 0, s * (0.12f + 0.55f * lift));
+            PaintFigure.bend(arm + 1, -0.7f * lift - 0.15f, 0, 0);
+        }
+        GIANT.draw(m, shake, -4.2f * (1 - up) - 4.4f * sink, 1.2f, 0.068f, -PI / 2, 0, -99, 99, 0.1f, WHITE);
     }
 
     /** The Titan's roar: two hard walls of grit driven out from it, the ground cracking and pebbles leaping. */
@@ -685,6 +705,8 @@ final class RockSpells extends MagicArt {
             flake(m, x, y, z, (i % 2 == 0 ? 1.0f : 0.72f) * w * out, PI / 2 - a, -el, i);
             if (t < 12) m.streak(STREAK, false, x * 0.15f, y * 0.15f, z * 0.15f, x * 1.2f, y * 1.2f, z * 1.2f, 0.12f * w, alpha(AMBER, 0), alpha(i % 2 == 0 ? PALE : AMBER, 1 - t / 12));
         }
+        float stab = ease(t / 3) * (1 - smooth((t - dur * 0.55f) / (dur * 0.45f)));                // three great blades driven up through the target
+        for (int s = -1; s <= 1; s++) knap(m, s * 0.15f, -1 + (s == 0 ? 3.0f : 2.0f) * ease(t / 3) - 0.012f * fall * fall, s * 1.45f, (s == 0 ? 3.4f : 2.7f) * stab, -s * 0.6f);
         if (t < 9) m.wave(0, 0, 0, 1, 0, 0, 1.9f * w, t / 9, PALE);
         if (t < 7) { m.light(0, 0, 0, 1.4f * w * (1 - t / 7), AMBER, 1 - t / 7); for (int i = 0; i < 12; i++) { float a = i * 2.39996f, q = (0.5f + 1.3f * ease(t / 7)) * w; m.streak(SPARK, true, cos(a) * q, sin(a * 1.7f) * q * 0.6f, sin(a) * q, cos(a) * 0.3f, 0, sin(a) * 0.3f, 0.05f, alpha(AMBER, 0.3f), alpha(PALE, 1 - t / 7)); } }
         dust(m, 0, -0.2f, 0, (0.45f + 0.5f * t / dur) * w, 0.6f * out * (1 - t / dur), 9, t, -1);

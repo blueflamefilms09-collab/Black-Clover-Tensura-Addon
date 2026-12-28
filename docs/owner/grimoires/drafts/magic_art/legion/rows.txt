@@ -1,4 +1,3 @@
-# page effects
 legion_strike LEGION_FX1=cast:18 LEGION_FX3=burst
 pawn_march LEGION_FX1=cast:24 LEGION_FX3=burst
 muster_soldiers LEGION_FX2=front:34

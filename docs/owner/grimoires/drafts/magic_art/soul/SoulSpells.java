@@ -176,7 +176,11 @@ final class SoulSpells extends MagicArt {
                 flame(m, at, -1.5f, side * (1.5f + 0.1f * i), hi, 0.48f, t, i * 2 + side, smooth(hi * 2));
             }
         }
-        if (x < len - 0.1f || t * 1.5f < len + 4) head(m, x, -0.25f, 0, -1, 0.3f, 0.55f * smooth(t / 2), -1, 0, 0, 3.0f, t, 1, left);
+        if (x < len - 0.1f || t * 1.5f < len + 4) {
+            float far = clamp(x / Math.max(1, len)), h = (0.7f + 0.85f * far) * smooth(t / 2);
+            head(m, x, -0.25f + 1.9f * sin(PI * far), 0, -1, 0.3f, h, -1, 0, 0, 3.0f + 3.0f * far, t, 1, left);
+            for (int i = 0; i < 5 && x > 2.5f; i++) { float g = i * TAU / 5 + t * 0.45f, q = h * 2.1f; flame(m, x - 0.6f, -0.25f + 1.9f * sin(PI * far) + sin(g) * q - 0.6f * h, cos(g) * q, 2.0f * h, 0.65f * h, t, i + 7, left); }
+        }
         m.wave(1.3f, -0.2f, 0, 1, 0, 0, 2.6f, t / 8, TEAL);
     }
 
@@ -221,9 +225,10 @@ final class SoulSpells extends MagicArt {
     /** Soul Bind, each pulse: a piece of the foe's soul is ripped out of it and flows back to you, and turns into life. */
     private void pulse(MagicMesh m, float t, float dur, float len) {
         float end = Math.max(0.5f, len - 1.7f), e = clamp(t / (dur * 0.75f)), at = end * ease(e), left = 1 - smooth((t - dur + 4) / 4), arc = 2.2f * sin(PI * clamp(at / len)), side = 1.4f * sin(PI * clamp(at / len));
-        thread(m, 0, 0, 0, at, arc, side, 0, 1, 0.4f, 0.45f, t, 2, left);
-        thread(m, 0, 0, 0, at, arc, side, 0, 1, -0.5f, 0.24f, t, 5, left * 0.8f);
-        head(m, at, arc, side, -1, -0.45f, 0.55f * (1 - 0.3f * e), -1, -0.15f, 0, 2.4f, t, 3, left * (1 - smooth((e - 0.82f) / 0.18f)));
+        thread(m, 0, 0, 0, at, arc, side, 0, 1, 0.4f, 0.75f, t, 2, left);
+        thread(m, 0, 0, 0, at, arc, side, 0, 1, -0.5f, 0.45f, t, 5, left * 0.8f);
+        head(m, at, arc, side, -1, -0.45f, 0.75f + 0.45f * clamp(at / len), -1, -0.15f, 0, 2.8f, t, 3, left * (1 - smooth((e - 0.82f) / 0.18f)));
+        for (int i = 1; i <= 3; i++) { float f = 1 - 0.24f * i, q = 4 * f * (1 - f); if (at * f > 1.6f) hoop(m, at * f, arc * f + 0.4f * q, side * f, 1, 0.25f * sin(t * 0.4f + i), 0.3f * cos(t * 0.3f + i), 0.55f + 0.35f * f, 0.13f, 0.1f, t * 0.2f, 14, DEEP, MINT, left); }
         for (int i = 0; i < 2; i++) sparks(m, 0, 0, 0, 1.8f, clamp((t - i * 2) / 9f), m.some(10, 4), 11 + i, PALE, TEAL);
         float h = clamp((t - dur * 0.55f) / (dur * 0.45f));
         if (h > 0) for (int i = 0; i < 4; i++) heart(m, end + 0.2f * i - 0.3f, -0.5f + 1.2f * h + 0.2f * i, (i - 1.5f) * 0.8f, 0.09f, 1 - smooth((h - 0.6f) / 0.4f));
@@ -258,20 +263,22 @@ final class SoulSpells extends MagicArt {
     /** Spirit Drain: a little winged soul slips out from beside your shoulder and flaps ahead (1.6 blocks a tick), trailing two cords that will haul back what it takes. */
     private void drain(MagicMesh m, float t, float dur, float len, float p) {
         float x = Math.min(len, 0.9f + 1.6f * t), gone = clamp((t * 1.6f - len) / 4), left = (1 - smooth((t - dur + 6) / 6)) * (1 - gone);
-        float side = 1.2f * (1 - smooth(x / 8)), y = -0.2f + 0.25f * sin(t * 0.8f);
+        float far = clamp(x / Math.max(1, len)), sc = 1.3f + 2.3f * far, side = 1.2f * (1 - smooth(x / 8)), y = -0.2f + 0.25f * sin(t * 0.8f) + 2.6f * sin(PI * far);
         for (int o = -1; o < 2; o += 2) {                                                       // two tethers that lead home, bowed wide the whole flight
             for (int pass = 0; pass < 2; pass++) {
-                for (int i = 0; i <= 24; i++) { float f = i / 24f, at = mix(0.9f, x, f), q = sin(PI * f), wide = smooth((x - 1) / 7); m.point(at, -0.55f + 0.35f * f + 1.2f * q * wide + 0.25f * q * sin(at * 0.9f - t * 0.9f + o), o * (0.8f + 2.5f * q * wide) * (1 - f) + side * f + o * 0.12f, (pass == 0 ? 0.52f : 0.15f) * (0.45f + 0.55f * f), alpha(pass == 0 ? (o < 0 ? DEEP : TEAL) : MINT, left * 0.95f)); }
+                for (int i = 0; i <= 24; i++) { float f = i / 24f, at = mix(0.9f, x, f), q = sin(PI * f), wide = smooth((x - 1) / 7); m.point(at, -0.55f + 0.35f * f + (y + 0.2f) * f * f + 1.2f * q * wide + 0.25f * q * sin(at * 0.9f - t * 0.9f + o), o * (0.8f + 2.5f * q * wide) * (1 - f) + side * f + o * 0.12f, (pass == 0 ? 0.52f : 0.15f) * (0.45f + 0.55f * f) * (1 + far * f), alpha(pass == 0 ? (o < 0 ? DEEP : TEAL) : MINT, left * 0.95f)); }
                 m.ribbon(pass == 0 ? LICK : RIBBON, false, 3, -t * 0.12f);
             }
-            float flap = 0.45f * sin(t * 1.5f);                                                    // its wings: three see-through plates on each side
-            for (int k = 0; k < 3; k++) {
-                float out = 0.55f + k * 0.42f, lift = sin(flap) * out + 0.12f * k;
-                FlowSoft.ghost(m, x - 0.25f - 0.2f * k, y + 0.15f + lift * (0.6f + 0.2f * k), side + o * out, 0.07f, 0.34f - 0.07f * k, 0.23f, 0, 1, DEEP, MINT, 0.9f * left * smooth(t / 2), y - 4, y - 2, 0);
-                float z = side + o * out; m.point(x - 0.2f - 0.2f * k, y + 0.5f - 0.05f * k + lift * (0.6f + 0.2f * k), z - o * 0.23f, 0.06f, alpha(PALE, left)); m.point(x - 0.2f - 0.2f * k, y + 0.5f - 0.07f * k + lift * (0.65f + 0.2f * k), z + o * 0.23f, 0.04f, alpha(PALE, left)); m.ribbon(SOFT, false, 0, 0.5f);
+            float flap = 0.45f * sin(t * 1.5f), span = (0.3f + 1.1f * sc) * smooth(t / 2);                     // its wings: a filled sweep of three scallops on each side, bright along the leading edge
+            for (int i = 0; i <= 6; i++) {
+                float f = i / 6f, out = o * (0.2f + span * f), up = y + 0.2f + span * (0.55f * sin(PI * f * 0.75f) + 0.45f * sin(flap) * f), bx = x - 0.2f - 0.55f * span * f * f, deep = span * (i % 2 == 0 ? 0.5f : 0.3f) * (1 - f * f);
+                m.node(bx, up, side + out, 0.5f, 0.5f, alpha(MINT, 0.95f * left)); m.node(bx - 0.25f * span * (1 - f), up - deep, side + out, 0.5f, 0.5f, alpha(DEEP, 0.8f * left));
             }
+            m.net(SOFT, false, 2);
+            for (int i = 0; i <= 6; i++) { float f = i / 6f; m.point(x - 0.2f - 0.55f * span * f * f, y + 0.2f + span * (0.55f * sin(PI * f * 0.75f) + 0.45f * sin(flap) * f), side + o * (0.2f + span * f), 0.09f * sc * (1 - 0.7f * f), alpha(PALE, left)); }
+            m.ribbon(SOFT, false, 0, 0.5f);
         }
-        head(m, x, y, side, -0.8f, 0.6f, mix(0.46f, 0.72f, x / 14) * smooth(t / 2), -1, 0, 0, 2.4f, t, 4, left);
+        head(m, x, y, side, -0.8f, 0.6f, (0.6f + 1.0f * far) * smooth(t / 2), -1, 0, 0, 2.4f + 2 * far, t, 4, left);
         for (int i = 0, n = m.some(12, 6); i < n; i++) {                                        // what it draws home along the cords: little squares of essence
             float f = frac(rnd(i, 2) - t / 9f), at = 1.4f + (x - 1.4f) * f, o = i % 2 == 0 ? 1 : -1, s = 0.09f + 0.06f * rnd(i, 3), al = left * smooth(f * 6) * (1 - smooth((f - 0.75f) / 0.25f));
             if (al > 0.04f && x > 2.5f) box(m, at, -0.45f + 0.9f * rnd(i, 4), o * (0.2f + 1.6f * (1 - f)), s, 0, 0, 0, s, 0, 0, 0, s, TEAL, PALE, al);

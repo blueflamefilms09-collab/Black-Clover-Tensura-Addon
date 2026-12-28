@@ -1,6 +1,6 @@
 demon_ice_strike DEMON_ICE_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2.6
 demon_ice_shards DEMON_ICE_FX1=cast!:16 MAGIC_CIRCLE_EXPLOSION=burst*3
-demon_ice_lance DEMON_ICE_FX1=cast:18 DEMON_ICE_FX3=burst
+demon_ice_lance DEMON_ICE_FX1=cast:18 DEMON_ICE_FX3=frontburst
 demon_ice_wave DEMON_ICE_FX1=cast:24 DEMON_ICE_FX3=hide
 demon_ice_soul DEMON_ICE_FX1=cast:14 DEMON_ICE_FX2=zone DEMON_ICE_FX3=burst
 demon_ice_shatter DEMON_ICE_FX3=burst:28

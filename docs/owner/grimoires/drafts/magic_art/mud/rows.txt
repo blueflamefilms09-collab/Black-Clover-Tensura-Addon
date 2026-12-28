@@ -1,4 +1,3 @@
-# Mud Magic (class MudSpells). SHAPE=part: cast|zone|burst|front|frontburst|hide, *times the power sent, :other ticks, +SHAPE=part@blocks*power:ticks one effect more
 attribute_bolt MUD_FX1=cast MUD_FX3=burst*2
 attribute_cut MUD_FX1=cast
 attribute_field MUD_FX1=cast MUD_FX2=zone

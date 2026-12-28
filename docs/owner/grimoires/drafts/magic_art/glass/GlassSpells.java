@@ -136,13 +136,14 @@ final class GlassSpells extends MagicArt {
         int n = kind == 2 ? 1 : kind == 3 ? 3 : 2;
         for (int i = 0; i < n; i++) {
             float a = kind == 0 ? (i == 0 ? 0.7f : -0.7f) : kind == 1 ? PI / 2 + (i - 0.5f) * 0.25f : kind == 2 ? 0.06f : 1.1f, off = kind == 3 ? (i - 1) * 0.45f : kind == 1 ? (i - 0.5f) * 0.6f : 0;
-            float cx = cos(a), sy = sin(a), R = reach * 1.35f, l = R * ease(e * 3.5f), ox = -sy * off, oy = cx * off;
+            float cx = cos(a), sy = sin(a), R = reach * 1.6f, l = R * ease(e * 3.5f), ox = -sy * off, oy = cx * off;
             float x0 = SEE[3] * (ox - cx * R), y0 = oy - sy * R, z0 = SEE[5] * (ox - cx * R), x1 = x0 + SEE[3] * cx * 2 * l, y1 = y0 + sy * 2 * l, z1 = z0 + SEE[5] * cx * 2 * l, mx = (x0 + x1) / 2, my = (y0 + y1) / 2, mz = (z0 + z1) / 2;
-            bar(m, x0, y0, z0, mx, my, mz, 0.01f, 0.36f * left, alpha(LEAD, left)); bar(m, mx, my, mz, x1, y1, z1, 0.36f * left, 0.01f, alpha(LEAD, left));
-            bar(m, x0, y0, z0, mx, my, mz, 0.005f, 0.20f * left, alpha(WHITE, left)); bar(m, mx, my, mz, x1, y1, z1, 0.20f * left, 0.005f, alpha(WHITE, left));
+            bar(m, x0, y0, z0, mx, my, mz, 0.01f, 0.56f * left, alpha(LEAD, left)); bar(m, mx, my, mz, x1, y1, z1, 0.56f * left, 0.01f, alpha(LEAD, left));
+            bar(m, x0, y0, z0, mx, my, mz, 0.005f, 0.32f * left, alpha(WHITE, left)); bar(m, mx, my, mz, x1, y1, z1, 0.32f * left, 0.005f, alpha(WHITE, left));
         }
         chips(m, 0, 0, 0, reach * 1.2f, 0.34f, e, 9, 3 + kind, -0.95f);
-        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + kind * 0.7f + 0.3f, c = cos(a), d = sin(a), q = 0.4f + 0.9f * ease(e * 2), h = 0.8f * (1 - e); blade(m, SEE[3] * c * q, d * q, SEE[5] * c * q, SEE[3] * c * h, d * h, SEE[5] * c * h, -SEE[3] * d * 0.22f, c * 0.22f, -SEE[5] * d * 0.22f, left, e * 2 + i * 0.2f); }
+        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + kind * 0.7f + 0.3f, c = cos(a), d = sin(a), q = 0.5f + 1.2f * ease(e * 2), h = 1.4f * (1 - e); blade(m, SEE[3] * c * q, d * q, SEE[5] * c * q, SEE[3] * c * h, d * h, SEE[5] * c * h, -SEE[3] * d * 0.42f, c * 0.42f, -SEE[5] * d * 0.42f, left, e * 2 + i * 0.2f); }
+        for (int i = -1; i <= 1; i++) { float o = i * 0.75f, h = (i == 0 ? 3.0f : 2.0f) * ease(e * 3); blade(m, SEE[3] * o, -0.95f, SEE[5] * o, SEE[3] * o * 0.7f, h, SEE[5] * o * 0.7f, SEE[3] * 0.34f, 0, SEE[5] * 0.34f, left, e + i * 0.3f); }
     }
 
     // ------------------------------------------------------------------ cast
@@ -173,6 +174,19 @@ final class GlassSpells extends MagicArt {
             }
         }
     }
+    /** A solid cut crystal lying along x: eight tinted faces and their leading, so a shot seen from straight behind is a filled diamond, not a line. 20 faces. */
+    private static void crystal(MagicMesh m, float back, float tip, float y, float z, float r, float turn, float left, float gleam) {
+        if (left < 0.05f || r < 0.03f) return;
+        float mid = back + (tip - back) * 0.3f;
+        for (int k = 0; k < 4; k++) {
+            float a = turn + k * PI / 2, c = cos(a) * r, d = sin(a) * r, e = -sin(a) * r, f = cos(a) * r;
+            at(0, back, y, z); at(1, mid, y + c, z + d); at(2, mid, y + e, z + f); pane(m, 3, k % 2 == 0 ? AQUA : DEEP, 0.85f * left, gleam + k * 0.19f);
+            bar(m, back, y, z, mid, y + c, z + d, 0.045f, 0.045f, alpha(k % 2 == 0 ? WHITE : LEAD, left));
+            bar(m, mid, y + c, z + d, mid, y + e, z + f, 0.06f, 0.06f, alpha(LEAD, left));
+            at(0, tip, y, z); at(1, mid, y + c, z + d); at(2, mid, y + e, z + f); pane(m, 3, k % 2 == 0 ? PALE : AQUA, 0.8f * left, gleam + k * 0.27f);
+            bar(m, mid, y + c, z + d, tip, y, z, 0.045f, 0.01f, alpha(WHITE, left));
+        }
+    }
     /** Glass Strike: splinters snap together into one heavy spearhead of three fins that spins and flies, throwing slivers off to every side. */
     private void strike(MagicMesh m, float t, float dur, float L, float out) {
         float tip = Math.min(L, 2.6f + 1.6f * t), grow = ease((t + 1) / 3), l = 3.2f * grow, x = tip - l, turn = t * 0.45f + 0.4f;
@@ -181,7 +195,8 @@ final class GlassSpells extends MagicArt {
             shard(m, tip, 0, 0, mid - 0.5f, c, s, mid + 0.25f, c * 0.14f, s * 0.14f, 0.035f, out, t * 0.11f + 0.33f * k);
             shard(m, tip, 0, 0, mid + 0.25f, c * 0.14f, s * 0.14f, x, 0, 0, 0.035f, out, t * 0.11f);
         }
-        glint(m, tip, 0, 0, 0.75f, turn, out);
+        crystal(m, x + 0.2f, tip, 0, 0, 0.55f * grow, turn, out, t * 0.11f);
+        glint(m, tip, 0, 0, 0.95f, turn, out);
         wake(m, t, L, x, 1.6f, 2.3f, 3.0f, 4, 0.62f, 1, out);
         float born = clamp(t / 11);                                                                                          // the throw: splinters burst out round the hand
         if (born < 1) for (int i = 0, n = m.some(14, 7); i < n; i++) { float a = i * TAU / n + 0.3f, r = 0.5f + 2.1f * ease(born) * (0.7f + 0.3f * rnd(i, 1)), bx = 2.4f + 1.3f * born, c = cos(a), s = sin(a), w = 0.34f * (1 - 0.6f * born);
@@ -189,28 +204,30 @@ final class GlassSpells extends MagicArt {
         for (int i = 0, n = m.some(18, 8); i < n; i++) { float f = frac(t * 0.11f + rnd(i, 2)), a = i * 2.4f, r = 0.35f + 1.25f * f, px = x - 3.6f * f + 0.4f; if (px < 0.8f) continue; chip(m, px, cos(a) * r, sin(a) * r, 0.22f * (1 - f) * out, i + t * 0.5f, i * 2 + t * 0.4f, out, AQUA); }
         for (int k = 0; k < 3; k++) { float a = turn + k * TAU / 3, c = cos(a) * 0.7f, s = sin(a) * 0.7f; ray(m, x + 0.8f, c, s, Math.max(0.6f, x - 3.2f), c * 1.5f, s * 1.5f, 0.07f, 0.005f, alpha(WHITE, 0.75f * out), alpha(CUT, 0)); }
     }
-    /** Shard Volley: one fistful of the fan, four thin splinters tumbling end over end with glints. */
+    /** Shard Volley: one fistful of the fan, five cut splinters rolling as they fly, with glints. */
     private void volley(MagicMesh m, float t, float dur, float L, float out) {
-        float head = Math.min(L, 1.4f + 1.7f * t), spread = 0.35f + 0.55f * ease(t / 5);
+        float head = Math.min(L, 1.4f + 1.7f * t), spread = 0.55f + 0.95f * ease(t / 5);
         wake(m, t, L, head - 1.2f, 1.7f, 2.0f, 2.6f, 3, 0.62f, 4, out);
         for (int i = 0, n = m.some(5, 3); i < n; i++) {
-            float a = i * 2.39996f + 1, x = head - 0.62f * i * spread * 2, y = i == 0 ? 0 : cos(a) * spread, z = i == 0 ? 0 : sin(a) * spread, spin = t * 0.9f + i * 1.9f, s = (i == 0 ? 0.90f : 0.65f);
+            float a = i * TAU / 4 + 0.5f + t * 0.06f, x = head - (i == 0 ? 0 : 0.45f * i), y = i == 0 ? 0 : cos(a) * spread, z = i == 0 ? 0 : sin(a) * spread, spin = t * 0.6f + i * 1.9f, q = i == 0 ? 1 : 0.72f;
             if (x < 0.9f) continue;
-            float c = cos(spin) * s, d = sin(spin) * s;
-            shard(m, x + c, y + d * 0.8f, z + d * 0.5f, x - c * 0.8f - d * 0.45f, y - d * 0.7f + c * 0.45f, z - d * 0.4f, x - c * 0.6f + d * 0.3f, y - d * 0.5f - c * 0.35f, z - d * 0.5f, 0.025f, out, spin * 0.2f);
-            if (((int) (t + i)) % 3 == 0) glint(m, x + c, y + d * 0.8f, z + d * 0.5f, 0.34f, spin, out);
-            ray(m, x - 0.2f, y, z, Math.max(0.6f, x - 2.4f), y * 0.8f, z * 0.8f, 0.035f, 0.003f, alpha(WHITE, 0.7f * out), alpha(CUT, 0));
+            crystal(m, Math.max(0.6f, x - 2.0f * q), x + 0.5f * q, y, z, 0.48f * q, spin, out, spin * 0.2f);
+            if (((int) (t + i)) % 3 == 0) glint(m, x + 0.5f * q, y, z, 0.45f, spin, out);
+            ray(m, x - 1.6f, y, z, Math.max(0.6f, x - 3.8f), y * 0.8f, z * 0.8f, 0.07f, 0.005f, alpha(WHITE, 0.75f * out), alpha(CUT, 0));
         }
     }
     /** Glass Lance: a very long flat needle with two cross blades, punching a line of diamond window frames that break behind it. */
     private void lance(MagicMesh m, float t, float dur, float L, float out) {
         float tip = Math.min(L, 3.5f + 2.2f * t), l = 6.0f * ease((t + 1) / 3), back = Math.max(0.6f, tip - l), turn = t * 0.12f + 0.75f;
-        for (int k = 0; k < 4; k++) { float a = turn + k * PI / 2, c = cos(a), s = sin(a), mid = back + (tip - back) * 0.22f, w = k % 2 == 0 ? 0.36f : 0.16f;
-            shard(m, tip, 0, 0, mid, c * w, s * w, mid, 0, 0, 0.012f, out, t * 0.2f + k * 0.25f);
-            shard(m, back, 0, 0, mid, c * w, s * w, mid, 0, 0, 0.012f, out, t * 0.2f); }
+        float sz0 = 1.9f * (1 - smooth(back / L * 2 - 1)), ay0 = sz0 * 0.4f;       // thrown from beside the shoulder, so it is seen past him, closing on the line
+        for (int k = 0; k < 4; k++) { float a = turn + k * PI / 2, c = cos(a), s = sin(a), mid = back + (tip - back) * 0.22f, w = k % 2 == 0 ? 0.95f : 0.62f;
+            shard(m, tip, ay0, sz0, mid, ay0 + c * w, sz0 + s * w, mid, ay0, sz0, 0.045f, out, t * 0.2f + k * 0.25f);
+            shard(m, back, ay0, sz0, mid, ay0 + c * w, sz0 + s * w, mid, ay0, sz0, 0.045f, out, t * 0.2f); }
         float gx = back + l * 0.24f;
-        for (int k = -1; k <= 1; k += 2) { float c = cos(turn) * k, s = sin(turn) * k; shard(m, gx - 1.2f, c * 1.9f, s * 1.9f, gx + 0.7f, c * 0.2f, s * 0.2f, gx - 0.2f, c * 0.2f, s * 0.2f, 0.03f, out, t * 0.15f); }
-        glint(m, tip, 0, 0, 0.8f, 0, out);
+        for (int k = -1; k <= 1; k += 2) { float c = cos(turn) * k, s = sin(turn) * k; shard(m, gx - 1.2f, ay0 + c * 1.9f, sz0 + s * 1.9f, gx + 0.7f, ay0 + c * 0.2f, sz0 + s * 0.2f, gx - 0.2f, ay0 + c * 0.2f, sz0 + s * 0.2f, 0.03f, out, t * 0.15f); }
+        crystal(m, back, tip, ay0, sz0, 0.90f * ease((t + 1) / 3), turn + PI / 4, out, t * 0.2f);
+        wake(m, t, L, back, 2.2f, 2.0f, 3.4f, 3, 0.62f, 2, out);
+        glint(m, tip, ay0, sz0, 1.0f, 0, out);
         for (int i = 0; i < 4; i++) {
             float fx = 3.6f + 6.2f * i; if (fx > L - 1) break;
             float since = (t + 3.5f / 2.2f - fx / 2.2f); if (since < -3) continue;
@@ -224,7 +241,7 @@ final class GlassSpells extends MagicArt {
                 else chip(m, fx, (c + d) * 0.5f * fly, (s + e) * 0.5f * fly, 0.6f * (1 - broke), k + broke * 6, k * 2 + broke * 8, left, AQUA);
             }
         }
-        ray(m, back, 0, 0, Math.max(0.5f, back - 9), 0, 0, 0.10f, 0.02f, alpha(WHITE, 0.85f * out), alpha(CUT, 0));
+        ray(m, back, ay0, sz0, Math.max(0.5f, back - 9), ay0, sz0, 0.16f, 0.02f, alpha(WHITE, 0.85f * out), alpha(CUT, 0));
     }
     /** One standing door of glass across the path: a pointed frame, two leaves that swing apart. */
     private void door(MagicMesh m, float x, float open, float left, float gleam) {
@@ -321,8 +338,8 @@ final class GlassSpells extends MagicArt {
     private void needles(MagicMesh m, float t, float e) {
         float go = ease(t / 4), left = 1 - smooth((e - 0.6f) / 0.4f), fall = 1.4f * clamp((e - 0.45f) / 0.55f) * clamp((e - 0.45f) / 0.55f);
         for (int i = 0, n = m.some(14, 9); i < n; i++) {
-            float u = 1 - 2 * (i + 0.5f) / n, a = i * 2.39996f, s = (float) Math.sqrt(1 - u * u), dx = cos(a) * s, dy = u * 0.85f + 0.2f, dz = sin(a) * s, r0 = 0.2f + 0.9f * ease(e), l = (1.5f + 0.8f * rnd(i, 1)) * go;
-            float wx = -dz * 0.34f, wz = dx * 0.34f; if (Math.abs(u) > 0.9f) { wx = 0.34f; wz = 0; }
+            float u = 1 - 2 * (i + 0.5f) / n, a = i * 2.39996f, s = (float) Math.sqrt(1 - u * u), dx = cos(a) * s, dy = u * 0.85f + 0.2f, dz = sin(a) * s, r0 = 0.2f + 0.9f * ease(e), l = (2.1f + 1.0f * rnd(i, 1)) * go;
+            float wx = -dz * 0.62f, wz = dx * 0.62f; if (Math.abs(u) > 0.9f) { wx = 0.62f; wz = 0; }
             blade(m, dx * r0, dy * r0 - fall, dz * r0, dx * l, dy * l, dz * l, wx, 0.05f, wz, left, e * 2 + i * 0.13f);
         }
         ripple(m, 0, 0, 0, 0, 1, 0, 2.4f, e * 1.6f, PALE);

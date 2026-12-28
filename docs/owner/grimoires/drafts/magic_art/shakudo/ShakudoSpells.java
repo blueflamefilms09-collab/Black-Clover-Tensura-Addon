@@ -86,17 +86,17 @@ final class ShakudoSpells extends MagicArt {
 
     /** Shakudo Bolt: a great sword guard flies flat on, spinning; it stamps its own outline in the air behind it, gold wires peel off to both sides and cloud curls are left in its wake. */
     private void bolt(MagicMesh m, float t, float dur, float len, float p) {
-        float x = Math.min(len, 1.6f + t * len / dur), grow = ease((t + 1.5f) / 4), left = 1 - smooth((t - dur + 3) / 3), k = 0.074f * grow, R = 1.2f * grow, spin = t * 0.55f;
-        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, spin); fig(m, TSUBA, x, 0, 0, k, PI / 2, 0, left);
-        m.halo(x, 0, 0, 0.5f, 1.6f * grow, alpha(GOLD, 0.35f * left));
+        float x = Math.min(len, 1.6f + t * len / dur), grow = ease((t + 1.5f) / 4), left = 1 - smooth((t - dur + 3) / 3), k = 0.098f * grow, R = 1.6f * grow, spin = t * 0.55f, y = 1.2f * sin(PI * clamp((x - 1.6f) / (len - 1.6f)));
+        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, spin); fig(m, TSUBA, x, y, 0, k, PI / 2, 0, left);
+        m.halo(x, y, 0, 0.7f, 2.3f * grow, alpha(GOLD, 0.35f * left));
         float tail = Math.min(x - 0.6f, 9);
         for (int o = 0; o < 3 && tail > 0.3f; o++) {
-            for (int i = 0; i <= 18; i++) { float f = i / 18f, a = spin - f * 4.5f + o * TAU / 3, q = R * (0.95f - 0.35f * f); X[i] = x - 0.1f - tail * f; Y[i] = cos(a) * q; Z[i] = sin(a) * q; }
-            for (int s = 0; s < 2; s++) { for (int i = 0; i <= 18; i++) { float f = i / 18f; m.point(X[i], Y[i], Z[i], (s == 0 ? 0.24f : 0.11f) * (1 - f), alpha(s == 0 ? BLACK : blend(PALE, DEEP, f), left)); } m.ribbon(RIBBON, false, 0, 0.5f); }
+            for (int i = 0; i <= 18; i++) { float f = i / 18f, a = spin - f * 4.5f + o * TAU / 3, q = R * (0.95f - 0.35f * f); X[i] = x - 0.1f - tail * f; Y[i] = y * (1 - f) + cos(a) * q; Z[i] = sin(a) * q; }
+            for (int s = 0; s < 2; s++) { for (int i = 0; i <= 18; i++) { float f = i / 18f; m.point(X[i], Y[i], Z[i], (s == 0 ? 0.55f : 0.26f) * (1 - f), alpha(s == 0 ? BLACK : blend(PALE, DEEP, f), left)); } m.ribbon(RIBBON, false, 0, 0.5f); }
         }
         for (int i = 0; i < 4; i++) {                                              // the stamped outlines
             float at = 1.7f + i * 3.6f, age = (x - at) / 16; if (age <= 0 || age >= 1 || at > len) continue;
-            mokko(m, at, 0, 0, 1.25f + 1.1f * ease(age), 0.085f * (1 - age), PI / 4 * (i % 2), GOLD, (1 - age) * left);
+            mokko(m, at, 0, 0, 1.6f + 1.2f * ease(age), 0.2f * (1 - age), PI / 4 * (i % 2), GOLD, (1 - age) * left);
         }
         for (int s = -1; s <= 1; s += 2) {                                          // wires peeling away to both sides
             float g = ease(t / 6), fade = (1 - smooth((t - 9) / 10)) * left;
@@ -135,8 +135,8 @@ final class ShakudoSpells extends MagicArt {
 
     /** Gilded Inlay Lance: a cross spear of the alloy is thrust from the shoulder to the end of the line in a blink, stepped gold key lines run along both its sides. */
     private void lance(MagicMesh m, float t, float dur, float len, float p) {
-        float go = ease((t + 0.6f) / 5), tip = 3.6f + (len - 3.6f) * go, left = 1 - smooth((t - dur + 6) / 6), k = 0.072f;
-        float f = clamp((tip - 3.6f) / (len - 3.6f)), z = 1.15f * (1 - f) + 0.05f, up = 0.45f * (1 - f);
+        float go = ease((t + 0.6f) / 5), tip = 3.6f + (len - 3.6f) * go, left = 1 - smooth((t - dur + 6) / 6), k = 0.105f;
+        float f = clamp((tip - 3.6f) / (len - 3.6f)), z = 1.15f * (1 - f) + 0.05f, up = 0.45f + 0.6f * f;
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, 0.25f + 1.2f * (1 - go)); fig(m, SPEAR, tip - 40 * k, up, z, k, PI / 2, 0, left);
         float fade = 1 - smooth((t - 9) / (dur - 9));
         for (int o = -1; o <= 1; o += 2) {
@@ -146,7 +146,7 @@ final class ShakudoSpells extends MagicArt {
                 float wide = o * ((1.45f - 0.75f * clamp(x / len)) + 0.4f * (1 - fade)), y = i % 2 == 0 ? -0.45f : 0.3f;
                 X[n] = x; Y[n] = y; Z[n++] = wide; X[n] = x + step; Y[n] = y; Z[n++] = wide;
             }
-            if (n > 1) wire(m, n, 0.085f * fade, blend(GOLD, PALE, clamp(1 - t / 6)), fade);
+            if (n > 1) wire(m, n, 0.15f * fade, blend(GOLD, PALE, clamp(1 - t / 6)), fade);
         }
         float open = ease((t + 1) / 4), shut = 1 - smooth((t - 6) / 7);             // the guard of the thrust: a cross flash at the shoulder
         for (int i = 0; i < 4; i++) { float a = i * PI / 2 + PI / 4; shard(m, 1.0f, 0, 0, 0, sin(a), cos(a), 0.5f, 0.6f + 1.9f * open, 0.3f * shut, shut); }
@@ -158,18 +158,18 @@ final class ShakudoSpells extends MagicArt {
 
     /** Gilded Darts: a knife of black alloy with a gold grip, rolling, with a broad band of gold after it and two thin fins that open out to the sides. Three are sent in a fan. */
     private void dart(MagicMesh m, float t, float dur, float len, float p) {
-        float x = 1.8f + Math.min(len - 1.8f, t * 1.8f), left = 1 - smooth((t - dur + 3) / 3), k = 0.078f * ease((t + 1) / 3), roll = t * 0.8f;
-        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, roll); fig(m, KNIFE, x, 0, 0, k, PI / 2, 0, left);
+        float x = 2.6f + Math.min(len - 2.6f, t * 1.8f), left = 1 - smooth((t - dur + 3) / 3), k = 0.165f * ease((t + 1) / 3), roll = t * 0.8f, y = 1.3f * sin(PI * clamp((x - 2.6f) / (len - 2.6f)));
+        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, roll); fig(m, KNIFE, x, y, 0, k, PI / 2, 0, left);
         float tail = Math.min(x - 0.8f, 7);
         if (tail > 0.2f) {
             for (int o = 0; o < 2; o++) {
-                for (int i = 0; i <= 12; i++) { float f = i / 12f, a = roll - f * 6; m.point(x - 0.9f - tail * f, sin(a) * 0.1f, cos(a) * 0.1f, (o == 0 ? 0.42f : 0.2f) * (1 - f), alpha(o == 0 ? BLACK : blend(PALE, DEEP, f * 1.2f), left)); }
+                for (int i = 0; i <= 12; i++) { float f = i / 12f, a = roll - f * 6; m.point(Math.max(0.8f, x - 1.9f - tail * f), y + sin(a) * 0.15f, cos(a) * 0.15f, (o == 0 ? 0.85f : 0.42f) * (1 - f), alpha(o == 0 ? BLACK : blend(PALE, DEEP, f * 1.2f), left)); }
                 m.blade(RIBBON, false, 0, 0.5f, 0, cos(roll * 0.5f), sin(roll * 0.5f));
             }
-            for (int s = -1; s <= 1; s += 2) { for (int i = 0; i <= 10; i++) { float f = i / 10f; X[i] = x - 0.7f - tail * f; Y[i] = -0.1f * f; Z[i] = s * (0.2f + 1.15f * (float) Math.sin(f * 2.0f)); } wire(m, 11, 0.055f * left, GOLD, left); }
+            for (int s = -1; s <= 1; s += 2) { for (int i = 0; i <= 10; i++) { float f = i / 10f; X[i] = Math.max(0.8f, x - 1.5f - tail * f); Y[i] = y - 0.1f * f; Z[i] = s * (0.4f + 2.0f * (float) Math.sin(f * 2.0f)); } wire(m, 11, 0.13f * left, GOLD, left); }
         }
-        m.halo(x + 0.3f, 0, 0, 0.3f, 0.9f, alpha(GOLD, 0.5f * left));
-        if (t < 11) { float g = ease((t + 1) / 4), shut = 1 - smooth((t - 5) / 6); for (int i = 0; i < 7; i++) { float a = -0.45f + (PI + 0.9f) * i / 6f * g; shard(m, 1.1f, -0.1f, 0, 0.12f, sin(a), cos(a), 0.55f, 0.7f + 1.35f * g, 0.2f * shut, shut); } hoop(m, 1.1f, -0.1f, 0, 1, 0, 0, 0.75f * g, 0.06f * shut, 0.03f, t * 0.1f, 16, DEEP, PALE, shut); }
+        m.halo(x + 0.6f, y, 0, 0.7f, 1.8f, alpha(GOLD, 0.5f * left));
+        if (t < 11) { float g = ease((t + 1) / 4), shut = 1 - smooth((t - 5) / 6); for (int i = 0; i < 7; i++) { float a = -0.45f + (PI + 0.9f) * i / 6f * g; shard(m, 1.6f, -0.1f, 0, 0.12f, sin(a), cos(a), 0.7f, 0.9f + 2.1f * g, 0.45f * shut, shut); } hoop(m, 1.6f, -0.1f, 0, 1, 0, 0, 1.3f * g, 0.14f * shut, 0.03f, t * 0.1f, 16, DEEP, PALE, shut); }
     }
 
     /** Patina Step: dark figures of the walker stay behind on the way, filmed over with violet and verdigris, on a track of tarnish with gold footprints. */
@@ -478,12 +478,12 @@ final class ShakudoSpells extends MagicArt {
 
     /** The bolt breaks: the guard stands for a moment, its gold rim leaves it as two great outlines and lacquer splinters fly. */
     private void shatter(MagicMesh m, float t, float dur, float p) {
-        float e = t / dur, left = 1 - smooth((e - 0.55f) / 0.45f), s = 0.66f * p, yaw = (float) Math.atan2(m.eye(0), m.eye(2)), hold = 1 - smooth((t - 3) / 6);
-        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.12f); fig(m, TSUBA, 0, 0.75f, 0, 0.078f * s * (0.7f + 0.5f * ease(t / 3)), yaw, 0, hold);
+        float e = t / dur, left = 1 - smooth((e - 0.55f) / 0.45f), s = 0.66f * p, yaw = (float) Math.atan2(m.eye(0), m.eye(2)), hold = 1 - smooth((t - 9) / 8);
+        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.12f); fig(m, TSUBA, 0, 0.75f, 0, 0.105f * s * (0.7f + 0.5f * ease(t / 3)), yaw, 0, hold);
         float nx = sin(yaw), nz = cos(yaw);
         for (int o = 0; o < 2; o++) {
             float q = s * (o == 0 ? 0.8f + 1.9f * ease(e * 1.7f) : 0.6f + 1.2f * ease(e * 1.4f)), b0 = o == 0 ? t * 0.03f : PI / 4 - t * 0.03f;
-            for (int k = 0; k < 2; k++) { for (int i = 0; i <= 28; i++) { float a = i * TAU / 28, rr = q * (0.84f + 0.2f * Math.abs(cos(2 * a))), b = a + b0; m.point(cos(b) * rr * nz, 0.2f + sin(b) * rr, -cos(b) * rr * nx, (k == 0 ? 0.24f : 0.12f) * s * (1 - 0.8f * e), alpha(k == 0 ? BLACK : o == 0 ? GOLD : PALE, left)); } m.ribbon(RIBBON, false, 0, 0.5f); }
+            for (int k = 0; k < 2; k++) { for (int i = 0; i <= 28; i++) { float a = i * TAU / 28, rr = q * (0.84f + 0.2f * Math.abs(cos(2 * a))), b = a + b0; m.point(cos(b) * rr * nz, 0.2f + sin(b) * rr, -cos(b) * rr * nx, (k == 0 ? 0.55f : 0.3f) * s * (1 - 0.7f * e), alpha(k == 0 ? BLACK : o == 0 ? GOLD : PALE, left)); } m.ribbon(RIBBON, false, 0, 0.5f); }
         }
         for (int i = 0; i < 9; i++) { float a = i * TAU / 9 + 0.2f, c = cos(a), d = sin(a), o = ease(e * 2.2f); shard(m, 0, 0.2f, 0, c * nz, d, -c * nx, s * (0.4f + 2.2f * o), s * (1.5f + 2.6f * o), 0.42f * s * (1 - e), left); }
         if (t < 8) m.light(0, 0.2f, 0, 2.0f * s, GOLD, 1 - t / 8);
@@ -518,12 +518,12 @@ final class ShakudoSpells extends MagicArt {
 
     /** The lance goes through a foe: a second spear drives down through the place and nails it to the ground, and a crown of pikes of the alloy jumps up round it. */
     private void pierce(MagicMesh m, float t, float dur, float p) {
-        float e = t / dur, left = 1 - smooth((e - 0.6f) / 0.4f), s = 0.6f * p, go = ease((t + 1) / 4), floorY = -0.95f, k = 0.05f * s;
-        float tipY = floorY + 0.1f + 3.4f * s * (1 - go); k = 0.068f * s;
+        float e = t / dur, left = 1 - smooth((e - 0.6f) / 0.4f), s = 0.75f * p, go = ease((t + 1) / 4), floorY = -0.95f, k;
+        float tipY = floorY + 0.1f + 3.4f * s * (1 - go); k = 0.082f * s;
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.05f); fig(m, SPEAR, 0.12f, tipY + 40 * k, 0, k, 0, PI / 2, left);
         for (int i = 0; i < 8; i++) {
             float a = i * TAU / 8 + 0.3f, c = cos(a), d = sin(a), g = ease((t - (i % 2)) / 4), q = s * (i % 2 == 0 ? 1.5f : 1.15f), h = s * (i % 2 == 0 ? 2.3f : 1.4f) * g * (1 - 0.5f * smooth((e - 0.6f) / 0.4f));
-            if (h > 0.05f) point3(m, c * q, floorY, d * q, c * 0.45f * h, h, d * 0.45f * h, 0.34f * s, 0.08f, 0.35f, 1, 4, a, BLACK, i % 2 == 0 ? GOLD : SHEEN, left);
+            if (h > 0.05f) point3(m, c * q, floorY, d * q, c * 0.45f * h, h, d * 0.45f * h, 0.55f * s, 0.08f, 0.35f, 1, 4, a, BLACK, i % 2 == 0 ? GOLD : SHEEN, left);
         }
         hoop(m, 0, floorY + 0.06f, 0, 0, 1, 0, s * (0.4f + 1.6f * go), 0.12f * s * (1 - e), 0.03f, 0, 4, DEEP, PALE, left);
         hoop(m, 0, floorY + 0.09f, 0, 0, 1, 0, s * (0.3f + 1.0f * go), 0.08f * s, 0.03f, PI / 4, 4, BLACK, SHEEN, left);
@@ -534,14 +534,14 @@ final class ShakudoSpells extends MagicArt {
 
     /** A dart goes home: two long curved razor cuts cross over the place, knives stick in round it and gold splinters spring. */
     private void stuck(MagicMesh m, float t, float dur, float p) {
-        float e = t / dur, left = 1 - smooth((e - 0.6f) / 0.4f), s = 0.68f * p, o = ease((t + 1) / 4), yaw = (float) Math.atan2(m.eye(0), m.eye(2)), nx = sin(yaw), nz = cos(yaw);
+        float e = t / dur, left = 1 - smooth((e - 0.6f) / 0.4f), s = 0.75f * p, o = ease((t + 1) / 4), yaw = (float) Math.atan2(m.eye(0), m.eye(2)), nx = sin(yaw), nz = cos(yaw);
         for (int i = 0; i < 2; i++) { float a = i == 0 ? 0.62f : PI - 0.62f, c = cos(a), d = sin(a), g = ease((t + 1 - i * 2.5f) / 3), w = 1 - smooth((e - 0.45f) / 0.45f);
             if (g <= 0) continue;
-            for (int k = 0; k < 3; k++) { for (int j = 0; j <= 10; j++) { float f = -1 + 2 * g * j / 10f, q = f * 2.9f * s, bow = 0.45f * s * (1 - f * f) * (i == 0 ? 1 : -1), u = c * q - d * bow, v = 0.45f + d * q + c * bow;
-                    m.point(u * nz, v, -u * nx, (k == 0 ? 0.42f : k == 1 ? 0.24f : 0.09f) * s * Math.max(0.03f, 1 - f * f) * w, alpha(k == 0 ? BLACK : k == 1 ? GOLD : WHITE, left)); } m.ribbon(RIBBON, false, 0, 0.5f); } }
+            for (int k = 0; k < 3; k++) { for (int j = 0; j <= 10; j++) { float f = -1 + 2 * g * j / 10f, q = f * 2.9f * s, bow = 0.45f * s * (1 - f * f) * (i == 0 ? 1 : -1), u = c * q - d * bow, v = 0.8f + d * q + c * bow;
+                    m.point(u * nz, v, -u * nx, (k == 0 ? 0.75f : k == 1 ? 0.48f : 0.18f) * s * Math.max(0.03f, 1 - f * f) * w, alpha(k == 0 ? BLACK : k == 1 ? GOLD : WHITE, left)); } m.ribbon(RIBBON, false, 0, 0.5f); } }
         for (int i = 0; i < 4; i++) {
-            float a = i * TAU / 4 + 0.6f, c = cos(a), d = sin(a), q = s * (1.6f - 0.6f * o), y = -0.1f + 0.3f * (i % 2);
-            PaintFigure.rest(); PaintFigure.bend(0, 0, 0, i); fig(m, KNIFE, c * q, y, d * q, 0.055f * s, (float) Math.atan2(-c, -d), 0.45f, left);
+            float a = i * TAU / 4 + 0.6f, c = cos(a), d = sin(a), q = s * (1.6f - 0.6f * o), y = 0.1f + 0.5f * (i % 2);
+            PaintFigure.rest(); PaintFigure.bend(0, 0, 0, i); fig(m, KNIFE, c * q, y, d * q, 0.095f * s, (float) Math.atan2(-c, -d), 0.45f, left);
         }
         ripple(m, 0, 0.25f, 0, 0, 1, 0, 2.8f * s, e * 1.3f, GOLD); ripple(m, 0, -0.85f, 0, 0, 1, 0, 2.2f * s, e * 1.1f, PALE);
         if (t < 5) m.light(0, 0.3f, 0, 1.3f * s, PALE, 1 - t / 5);

@@ -334,30 +334,36 @@ final class StoneSpells extends MagicArt {
         rubble(m, x - 0.4f, 0.2f, 0, 3.6f, 1.2f, 0.3f, t / 14f, 8, 3, 0);
     }
 
-    /** Stone Skin: cracked stone plates creep up the body from the feet and sink into the skin; after that a ring of flags and wheeling stones shows the hardness. */
+    /** The plates that stay once the skin has set: angle round the body, height, out from the middle, size. */
+    private static final float[][] KEPT = {{PI / 2, 1.42f, 0.47f, 1.3f}, {-PI / 2, 1.42f, 0.47f, 1.3f}, {0, 1.08f, 0.24f, 1.15f}, {PI, 1.08f, 0.24f, 1.3f}, {PI / 2, 0.8f, 0.46f, 0.85f}, {-PI / 2, 0.8f, 0.46f, 0.85f}, {PI / 2, 0.3f, 0.22f, 0.85f}, {-PI / 2, 0.3f, 0.22f, 0.85f}};
+
+    /** Stone Skin: small stone scales creep up the body from the feet and sink into the skin; shoulders, chest, fists and shins are left in stone. */
     private void skin(MagicMesh m, float t, float dur) {
         float end = clamp((t - dur + 10) / 10), left = 1 - smooth((end - 0.4f) / 0.6f);
         float shimmer = (t - 40) % 40 < 7 && t > 40 ? sin(PI * ((t - 40) % 40) / 7) : 0;
-        for (int row = 0; row < 4; row++) for (int i = 0; i < 6; i++) {
-            float a = i * PI / 3 + row * 0.52f, born = row * 3.6f + i * 0.45f, sink = smooth((t - 26 - row * 1.5f) / 8), y = 0.2f + row * 0.31f;
-            boolean kept = row == 3 && i % 3 != 1 || row == 0 && i % 2 == 0 || row == 2 && (i == 1 || i == 4);      // the plates that stay: shoulders, shins, elbows
-            float show = ease((t - born) / 4) * (1 - (kept ? 0.12f : 1) * sink);
-            if (row == 2 && i % 2 == 0) show = Math.max(show, shimmer * 0.9f);
-            show = Math.max(show, sin(PI * end) * 0.9f);
+        for (int row = 0; row < 4; row++) for (int i = 0; i < 5; i++) {                                 // the creeping wave, gone once it has passed
+            float a = i * TAU / 5 + row * 0.62f, born = row * 3.4f + i * 0.4f, sink = smooth((t - born - 8) / 7), y = 0.2f + row * 0.34f;
+            float show = Math.max(ease((t - born) / 4) * (1 - sink), shimmer * (row == 2 ? 0.6f : 0));
             if (show < 0.05f || t < born) continue;
-            float d = 0.44f + 0.55f * (1 - ease((t - born) / 4)) * (1 - sink) + 1.2f * end;
-            put(m, SKIN, cos(a) * d, y, sin(a) * d, (kept && row == 3 ? 1.3f : kept ? 1.15f : 0.95f) * show, (float) Math.atan2(cos(a), sin(a)), end * 2, left);
+            float d = 0.42f + 0.6f * (1 - ease((t - born) / 4)) * (1 - sink);
+            put(m, SKIN, cos(a) * d, y, sin(a) * d, 0.85f * show, (float) Math.atan2(cos(a), sin(a)), 0, left);
         }
-        float g = ease(t / 6);
-        for (int i = 0; i < 8; i++) {                                      // the cracked flags round the feet
-            float a = i * PI / 4 + 0.2f, d = (0.9f + 0.15f * rnd(i, 3) + end) * g;
-            toss(m, CHIP, cos(a) * d, 0.05f, sin(a) * d, 0.26f, 0, i * 2.1f, 0, left);
+        for (int i = 0; i < KEPT.length; i++) {
+            float[] k = KEPT[i];
+            float born = 4 + k[1] * 8, show = ease((t - born) / 5);
+            if (show < 0.05f) continue;
+            float d = k[2] + 0.8f * (1 - show) + 1.2f * end + 0.04f * shimmer;
+            float s = k[3] * (0.4f + 0.6f * show);
+            put(m, SKIN, cos(k[0]) * d, k[1], sin(k[0]) * d, s, (float) Math.atan2(cos(k[0]), sin(k[0])), end * 2, left);
+            if (Math.abs(sin(k[0])) > 0.5f) for (int f = -1; f <= 1; f += 2)                            // the side pieces are whole blocks: a face before and behind too
+                put(m, SKIN, f * s * 0.2f, k[1], sin(k[0]) * d, s, f * PI / 2, 0, left);
         }
-        crack(m, 0, 0.02f, 0, 1.7f, 8, 5, g, left);
-        for (int i = 0; i < 4; i++) {                                      // four hewn stones that wheel at the hips
-            float a = t * 0.11f + i * PI / 2, d = (1.25f + 1.4f * end) * g, y = 0.72f + 0.14f * sin(t * 0.17f + i * 1.7f);
-            toss(m, i % 2 == 0 ? RUNEB : CARVED, cos(a) * d, y, sin(a) * d, 0.46f, a, a * 0.7f, 0, left * clamp((t - 8) / 6));
+        float g = ease(t / 6), ground = left * (1 - smooth((t - 30) / 16));
+        if (ground > 0.02f) {
+            for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + 0.2f, d = (0.95f + 0.2f * rnd(i, 3)) * g; toss(m, CHIP, cos(a) * d, 0.05f, sin(a) * d, 0.22f, 0, i * 2.1f, 0, ground); }
+            crack(m, 0, 0.02f, 0, 1.3f, 6, 5, g, ground);
         }
+        square(m, 0, 0.03f, 0, 0.85f * g, 0.07f, PALE, PI / 4, left * 0.9f); square(m, 0, 0.02f, 0, 0.98f * g, 0.08f, INK, PI / 4, left);
         float k = clamp((t - 24) / 9);
         if (k > 0 && k < 1) { square(m, 0, 0.1f + 1.8f * k, 0, 0.7f, 0.08f, PALE, k * 2, 1 - k); dust(m, 0, 0.3f, 0, 0.5f + 1.2f * k, 0.6f * (1 - k), 8, t, 0); }
     }

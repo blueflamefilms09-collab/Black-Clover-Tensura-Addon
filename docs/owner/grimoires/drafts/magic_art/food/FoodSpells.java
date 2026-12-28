@@ -14,7 +14,7 @@ final class FoodSpells extends MagicArt {
     private static final PaintFigure DRUM = fig("drum"), FORK = fig("fork"), KNIFE = fig("knife"), PIE = fig("pie"), PLATE = fig("plate"), ROTTEN = fig("rotten"), FLY = fig("fly"), BONES = fig("fishbone"),
         PLATTER = fig("platter"), CLOCHE = fig("cloche"), ROAST = fig("roast"), BOWL = fig("bowl"), BREAD = fig("bread"), APPLE = fig("apple"), CHEESE = fig("cheese"), CAKE = fig("cake"), CUPCAKE = fig("cupcake"),
         CANDLE = fig("candle"), TABLE = fig("table"), OMURICE = fig("omurice"), CHILI = fig("chili"), JUG = fig("jug"), PANCAKE = fig("pancake"), HEART = fig("heart"), PLUS = fig("plus"), MOON_FIG = fig("moon"),
-        JAWS = fig("jaws"), WOLF = fig("wolf"), PUP = fig("pup");
+        JAWS = fig("jaws"), WOLF = fig("wolf"), PUP = fig("pup"), GHEART = fig("goldheart");
 
     private static final int GOLD = 0xFFFFC04A, CREAM = 0xFFFFF4DC, WHITE = 0xFFFFFFFF, BROWN = 0xFF7A3808, GRAVY = 0xFFD08420, SILVER = 0xFFD8E6FA, STEEL = 0xFF7A8CB0, MANA = 0xFF40B8FF,
         DEEP = 0xFF1450C0, ROT = 0xFF86A81C, MUCK = 0xFF3A4410, AMBER = 0xFFFFA81C, SYRUP = 0xFF8A3E02, CHILI_RED = 0xFFE4281A, FIRE = 0xFFFF8A18, LEAFG = 0xFF6CE058, NAVY = 0xFF1C2460;
@@ -30,6 +30,8 @@ final class FoodSpells extends MagicArt {
         PaintFigure.rest(); PaintFigure.bend(0, rx, ry, rz); put(m, f, x, y, z, s, yaw, tip);
     }
     private static void still(MagicMesh m, PaintFigure f, float x, float y, float z, float s, float yaw) { toy(m, f, x, y, z, s, yaw, 0, 0, 0, 0); }
+    /** 0 for what would sit on the viewer's nose, 1 from a few blocks off. */
+    private static float near(MagicMesh m, float x, float y, float z) { return smooth((len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z) - 2.0f) / 3.0f); }
     /** Grows fast past its size and settles. */
     private static float pop(float t) { if (t <= 0) return 0; if (t >= 1) return 1; float u = t - 1; return 1 + 2.7f * u * u * u + 1.7f * u * u; }
     private static void glint(MagicMesh m, float x, float y, float z, float r, int c) {
@@ -129,7 +131,7 @@ final class FoodSpells extends MagicArt {
 
     /** Giant Fork: a silver fork as tall as a doorway, thrown point first from the other shoulder, drawing the mana out as it goes. */
     private void skewer(MagicMesh m, float t, float dur, float len) {
-        float f = clamp(t / dur), x = mix(3.4f, len, f), off = 1 - ease(x / 14f), y = 0.1f * off, z = -1.5f * off, gone = 1 - smooth((t - dur + 2.5f) / 2.5f);
+        float f = clamp(t / dur), x = mix(3.6f, len, f), off = 1 - ease(x / 18f), y = 0.3f, z = -1.7f * sin(PI * clamp(0.2f + 0.8f * f)) - 0.3f * off, gone = 1 - smooth((t - dur + 2.5f) / 2.5f);
         for (int i = 0; i < 3; i++) {                                                             // four slashes, one a tine, torn in the air where it passes
             float px = 2.0f + 3.2f * i, age = t - i * 1.6f;
             if (age < 0) continue;
@@ -137,8 +139,10 @@ final class FoodSpells extends MagicArt {
             if (fade <= 0.03f) continue;
             for (int k = 0; k < 4; k++) {
                 float zz = cz + (k - 1.5f) * 0.85f * big;
-                for (int j = 0; j <= 6; j++) { float g = j / 6f; m.point(px, mix(1.5f, -1.0f, g) * big, zz + 0.55f * big * (g - 0.5f) + 0.2f * sin(PI * g), 0.13f * sin(PI * clamp(0.08f + 0.84f * g)) * fade + 0.01f, alpha(j < 2 ? STEEL : j < 5 ? WHITE : MANA, fade)); }
+                for (int j = 0; j <= 6; j++) { float g = j / 6f; m.point(px, mix(1.5f, -1.0f, g) * big, zz + 0.55f * big * (g - 0.5f) + 0.2f * sin(PI * g), 0.3f * sin(PI * clamp(0.08f + 0.84f * g)) * fade + 0.01f, alpha(j < 2 ? 0xFF2A3A66 : j < 5 ? SILVER : DEEP, fade)); }
                 m.blade(RIBBON, false, 1, 0, 0, 0.3f, 1);
+                for (int j = 0; j <= 6; j++) { float g = j / 6f; m.point(px, mix(1.5f, -1.0f, g) * big, zz + 0.55f * big * (g - 0.5f) + 0.2f * sin(PI * g), 0.11f * sin(PI * clamp(0.08f + 0.84f * g)) * fade + 0.01f, alpha(WHITE, fade)); }
+                m.ribbon(RIBBON, true, 1, 0);
             }
         }
         float o = t / 7f; if (o < 1) glint(m, 2.0f, 0.4f, -1.4f, 1.2f * (1 - o), WHITE);
@@ -146,16 +150,16 @@ final class FoodSpells extends MagicArt {
         for (int k = 0; k < 8; k++) {                                                             // the wind of the throw: straight hard lines round it
             float a = k * TAU / 8 + 0.3f, r = 1.15f + 0.35f * (k % 2), back = Math.min(x - 0.8f, 6.5f + k % 3), head = x - 1.0f - 0.6f * (k % 3);
             if (back < 0.5f) continue;
-            m.point(head - back, y + sin(a) * r, z + cos(a) * r, 0.02f, alpha(WHITE, 0)); m.point(head, y + sin(a) * r * 0.85f, z + cos(a) * r * 0.85f, 0.11f, alpha(k % 2 == 0 ? WHITE : GOLD, gone)); m.ribbon(STREAK, false, 1, 0);
+            m.point(head - back, y + sin(a) * r * 1.4f, z + cos(a) * r * 1.4f, 0.04f, alpha(WHITE, 0)); m.point(head, y + sin(a) * r * 1.2f, z + cos(a) * r * 1.2f, 0.24f, alpha(k % 2 == 0 ? WHITE : GOLD, gone)); m.ribbon(STREAK, false, 1, 0);
         }
-        for (int k = 0; k < 2; k++) sauce(m, x - 2.2f, y, z, Math.min(x - 2.5f, 9f), 0.2f, 0.55f, t, k * 2, DEEP, MANA, gone);
+        for (int k = 0; k < 2; k++) sauce(m, x - 3.0f, y, z, Math.min(x - 3.2f, 9f), 0.45f, 0.9f, t, k * 2, DEEP, MANA, gone);
         float scratch = 1 - smooth((t - 11) / 5f), far = Math.min(x, 13);
         if (scratch > 0.03f && far > 2) for (int k = 0; k < 4; k++) {                               // it leaves four scratches in the air, one for each tine
             float side = (k < 2 ? -1 : 1) * (k == 0 || k == 3 ? 2.3f : 1.25f), hy = -0.2f + 0.5f * (k % 2);
             for (int i = 0; i <= 10; i++) { float g = i / 10f, at = mix(0.8f, far, g); m.point(at, hy, side * (1 - 0.6f * g * g), (0.02f + 0.24f * g * (1 - g * g) * 2) , alpha(i > 7 ? WHITE : k % 3 == 0 ? STEEL : SILVER, scratch * (0.3f + 0.7f * g))); }
             m.ribbon(STREAK, false, 1, 0);
         }
-        toy(m, FORK, x, y, z, 0.11f * pop(t / 4f) * gone, PI / 2, 0, 0, 0, 0.55f + 0.1f * sin(t));
+        toy(m, FORK, x, y, z, 0.155f * pop(t / 4f) * gone, PI / 2, 0, 0, 0, 0.75f + 0.1f * sin(t));
         for (int i = 0, n = m.some(10, 5); i < n; i++) {                                          // drops of mana it drags off
             float u = frac(i / 10f + t * 0.11f), px = x + 1.6f - 6f * u, a = i * 2.4f;
             if (px < 1.4f) continue;
@@ -166,47 +170,49 @@ final class FoodSpells extends MagicArt {
 
     /** Pie Barrage: a cream pie tin spinning flat through the air, cream peeling off it. */
     private void pieFly(MagicMesh m, float t, float dur, float len) {
-        float f = clamp(t / dur), x = mix(1.3f, len, f), y = 0.7f * sin(PI * f) - 0.1f * (1 - f), gone = 1 - smooth((t - dur + 2) / 2f);
+        float f = clamp(t / dur), x = mix(1.6f, len, f), y = 1.3f * sin(PI * f), z = 1.6f * sin(PI * clamp(0.2f + 0.8f * f)), gone = 1 - smooth((t - dur + 2) / 2f);
         float o = t / 11f;
         if (o < 1) for (int i = 0, n = m.some(12, 7); i < n; i++) {                              // cream thrown off the launch, falling in a wide fan
             float a = i * TAU / 12 + 0.25f, q = (1.0f + 1.4f * rnd(i, 4)) * ease(o), px = 1.2f + 1.4f * o + 0.5f * rnd(i, 7), up = sin(a) * q * 0.8f - 1.2f * o * o;
             FlowWet.dye(0xFFE0C498, WHITE, WHITE); FlowWet.glob(m, px, up, cos(a) * q, 0.3f, sin(a), cos(a), (0.26f - 0.1f * o) * (0.6f + 0.6f * rnd(i, 2)), 1.1f * (1 - o), t, i, 6, 1 - smooth((o - 0.6f) * 2.5f));
         }
         crumbs(m, 1.3f, 0, 0, 1.6f, t / 8f, 8, 2, 0.11f, -1.5f, 0xFFA86818, 0xFFFFD870);
+        if (t < 9) m.wave(1.8f, 0.1f, 0.6f, 1, 0, 0, 2.3f, t / 9f, CREAM);
         if (gone <= 0.02f) return;
-        for (int k = 0; k < 2; k++) sauce(m, x - 0.4f, y, 0, Math.min(x - 1.0f, 4.5f), 0.22f, 0.4f, t, k * 2, 0xFFE8CC9C, WHITE, gone);
-        toy(m, PIE, x, y, 0, 0.095f * pop(t / 3f) * gone, PI / 2, 0, -0.75f + 0.18f * sin(t * 0.8f), t * 0.9f, 0);
-        for (int i = 0, n = m.some(6, 3); i < n; i++) {
-            float u = frac(i / 6f + t * 0.12f), px = x - 0.6f - 3.2f * u, a = i * 2.4f;
+        for (int k = 0; k < 2; k++) sauce(m, x - 0.8f, y, z, Math.min(x - 1.3f, 6f), 0.42f, 0.8f, t, k * 2, 0xFFE8CC9C, WHITE, gone);
+        toy(m, PIE, x, y, z, 0.135f * pop(t / 3f) * gone, PI / 2, 0, -1.05f + 0.18f * sin(t * 0.8f), t * 0.9f, 0);
+        for (int i = 0, n = m.some(8, 4); i < n; i++) {
+            float u = frac(i / 8f + t * 0.12f), px = x - 0.9f - 4.2f * u, a = i * 2.4f;
             if (px < 1.2f) continue;
-            FlowWet.dye(0xFFE0C498, WHITE, WHITE); FlowWet.glob(m, px, y + sin(a) * 0.5f - 1.1f * u * u, cos(a) * 0.55f, -1, 0, 0, 0.15f * (1 - u) + 0.03f, 1.0f, t, i, 5, gone);
+            FlowWet.dye(0xFFE0C498, WHITE, WHITE); FlowWet.glob(m, px, y + sin(a) * 1.0f - 1.1f * u * u, z + cos(a) * 1.1f, -1, 0, 0, 0.3f * (1 - u) + 0.05f, 1.0f, t, i, 5, gone);
         }
     }
 
     /** Rotten Feast: a month old dish wobbles through the air in its own stink, flies round it. */
     private void rottenFly(MagicMesh m, float t, float dur, float len) {
-        float f = clamp(t / dur), x = mix(1.4f, len, f), off = 1 - ease(x / 10f), y = 0.5f * sin(PI * f) - 0.1f, z = 1.2f * off, gone = 1 - smooth((t - dur + 2.5f) / 2.5f);
+        float f = clamp(t / dur), x = mix(1.6f, len, f), off = 1 - ease(x / 12f), y = 1.5f * sin(PI * f) + 0.1f, z = 1.7f * sin(PI * clamp(0.2f + 0.8f * f)), gone = 1 - smooth((t - dur + 2.5f) / 2.5f);
         float o = t / 12f;
         if (o < 1) for (int i = 0, n = m.some(9, 6); i < n; i++) {                                // a belch of stink from the lifted lid
             float a = i * TAU / 9 + 0.6f, q = 0.5f + 1.5f * ease(o) * (0.7f + 0.3f * (i % 2));
             FlowSoft.puff(m, 1.5f + 0.4f * (i % 3), sin(a) * q * 0.7f, cos(a) * q, (0.25f + 0.4f * ease(o)) * (1 - smooth((o - 0.5f) * 2)), MUCK, i % 3 == 0 ? 0xFFD0E848 : 0xFF8AA41E, 1, i, t);
         }
         crumbs(m, 1.4f, 0, 0.4f, 1.8f, t / 10f, 10, 9, 0.11f, -1.5f, 0xFF2A3A06, 0xFFB8C834);
+        if (t < 9) { m.wave(1.8f, 0.3f, 0.7f, 1, 0, 0, 2.6f, t / 9f, ROT); m.wave(2.6f, 0.4f, 0.8f, 1, 0, 0, 1.7f, t / 9f, 0xFFE8FF70); }
         if (gone <= 0.02f) return;
         for (int i = 0, n = m.some(11, 6); i < n; i++) {                                          // the stink it leaves
             float u = i / 11f, px = x - 0.7f - 7.0f * u;
             if (px < 1.1f) continue;
-            FlowSoft.puff(m, px, y + 0.25f * sin(i * 1.7f + t * 0.3f), z + 0.45f * cos(i * 2.3f - t * 0.2f), 0.45f + 0.5f * u, MUCK, i % 3 == 0 ? 0xFFC4D840 : 0xFF86A020, gone * (1 - 0.7f * u), i, t);
+            FlowSoft.puff(m, px, y + 0.4f * sin(i * 1.7f + t * 0.3f) - 0.5f * u, z + (i % 2 == 0 ? 1 : -1) * (0.3f + 1.4f * u), 0.6f + 0.7f * u, MUCK, i % 3 == 0 ? 0xFFC4D840 : 0xFF86A020, gone * (1 - 0.6f * u), i, t);
         }
-        for (int k = 0; k < 2; k++) sauce(m, x - 0.4f, y, z, Math.min(x - 1.0f, 5f), 0.17f, 0.8f, t, k * 2, MUCK, 0xFFB0D028, gone);
+        for (int k = 0; k < 2; k++) sauce(m, x - 1.0f, y, z, Math.min(x - 1.5f, 7f), 0.45f, 1.3f, t, k * 2, MUCK, 0xFFB0D028, gone);
         for (int i = 0, n = m.some(6, 3); i < n; i++) {                                          // the swarm it left by the hand
             float a = t * (0.4f + 0.06f * i) + i * 1.3f, fade = 1 - smooth((t - 12) / 8f);
             still(m, FLY, 2.0f + 0.5f * i, 0.4f * sin(a * 1.7f + i), cos(a) * (1.3f + 0.2f * i), 0.05f * fade * pop(t / 3f), -a);
         }
-        toy(m, ROTTEN, x, y, z, 0.11f * pop(t / 3f) * gone, PI / 2, 0, -0.55f + 0.25f * sin(t * 0.55f), t * 0.45f, 0.2f * sin(t * 0.4f));
+        toy(m, ROTTEN, x, y, z, 0.165f * pop(t / 3f) * gone, PI / 2, 0, -0.75f + 0.25f * sin(t * 0.55f), t * 0.45f, 0.2f * sin(t * 0.4f));
         for (int i = 0, n = m.some(5, 3); i < n; i++) {
-            float a = t * (0.55f + 0.08f * i) + i * TAU / 5, r = 1.0f + 0.25f * sin(t * 0.7f + i);
-            still(m, FLY, x + cos(a) * r, y + 0.35f * sin(t * 0.9f + i * 2) + 0.2f, z + sin(a) * r, 0.04f * gone, -a);
+            float a = t * (0.55f + 0.08f * i) + i * TAU / 5, r = 1.9f + 0.3f * sin(t * 0.7f + i);
+            still(m, FLY, x + cos(a) * r, y + 0.5f * sin(t * 0.9f + i * 2) + 0.4f, z + sin(a) * r, 0.07f * gone, -a);
         }
     }
 
@@ -362,45 +368,58 @@ final class FoodSpells extends MagicArt {
         }
     }
 
-    /** Full Stomach: the food of a whole table spirals down into the caster, a great gulp, and a guard of golden apples and plates. */
+    /** Full Stomach: the food of a whole table spirals down into the caster, a great gulp, then a golden belly-guard: ribs, absorption hearts and golden apples. */
     private void stuffed(MagicMesh m, float t, float dur) {
         float gone = 1 - smooth((t - dur + 8) / 8f);
         for (int i = 0; i < 8; i++) {
-            float u = clamp((t - i * 0.9f) / 11f);
+            float u = clamp((t - i * 0.7f) / 10f);
             if (u <= 0 || u >= 1) continue;
-            float a = i * TAU / 8 + u * 3.6f, q = 2.0f * (1 - u * u) + 0.25f, y = 0.55f + 0.6f * (1 - u) * sin(u * PI + 0.4f), s = 0.042f * pop(u * 4) * (1 - 0.75f * u * u);
+            float a = i * TAU / 8 + u * 3.6f, q = 2.6f * (1 - u * u) + 0.3f, y = 0.5f + 1.3f * (1 - u) * sin(u * PI + 0.4f), s = 0.062f * pop(u * 4) * (1 - 0.7f * u * u) * near(m, cos(a) * q, y, sin(a) * q);
             PaintFigure food = i % 6 == 0 ? DRUM : i % 6 == 1 ? BREAD : i % 6 == 2 ? APPLE : i % 6 == 3 ? CHEESE : i % 6 == 4 ? CUPCAKE : BOWL;
             toy(m, food, cos(a) * q, y, sin(a) * q, s, -a, 0, 0, 0, sin(t * 0.3f + i) * 0.4f);
-            for (int j = 0; j <= 6; j++) { float v = Math.max(0, u - 0.04f * j), aa = i * TAU / 8 + v * 3.6f, qq = 2.0f * (1 - v * v) + 0.25f; m.point(cos(aa) * qq, 0.55f + 0.6f * (1 - v) * sin(v * PI + 0.4f), sin(aa) * qq, 0.14f * (1 - j / 7f), alpha(GOLD, 1 - j / 7f)); }
+            for (int j = 0; j <= 6; j++) { float v = Math.max(0, u - 0.05f * j), aa = i * TAU / 8 + v * 3.6f, qq = 2.6f * (1 - v * v) + 0.3f, hh = 0.5f + 1.3f * (1 - v) * sin(v * PI + 0.4f); m.point(cos(aa) * qq, hh, sin(aa) * qq, 0.2f * (1 - j / 7f), alpha(GOLD, (1 - j / 7f) * near(m, cos(aa) * qq, hh, sin(aa) * qq))); }
             m.ribbon(RIBBON, false, 1, 0);
         }
-        float g = (t - 14) / 9f;
-        if (g > 0 && g < 1) { m.wave(0, 0.8f, 0, 0, 1, 0, 2.6f, g, GOLD); m.shell(SOFT, true, 0, 0.9f, 0, 0.6f + 1.0f * ease(g), t * 0.1f, alpha(0xFFFFB828, 1 - g), RIM); sparks(m, 0, 1.0f, 0, 2.2f, g, 18, 12, CREAM, GOLD); }
-        float full = pop((t - 14) / 6f) * gone;
+        float g = (t - 13) / 10f;
+        if (g > 0 && g < 1) { m.wave(0, 0.8f, 0, 0, 1, 0, 4.2f, g, GOLD); ring(m, 0, 0.12f, 0, 4.0f * ease(g), 0.5f * (1 - g) + 0.05f, GOLD, 0, 1 - g * g); sparks(m, 0, 1.4f, 0, 3.6f, g, 24, 12, CREAM, GOLD); }
+        float full = pop((t - 13) / 6f) * gone;
         if (full <= 0.02f) return;
-        hoop(m, 0, 0.65f, 0, 0, 1, 0, 1.15f * full, 0.11f, 0.09f, t * 0.06f, 24, 0xFFA86400, 0xFFFFE068, gone);
-        for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + t * 0.06f; still(m, PLATE, cos(a) * 1.55f, 0.38f, sin(a) * 1.55f, 0.032f * full, -a); }
-        for (int i = 0; i < 3; i++) { float a = i * TAU / 3 - t * 0.11f, x = cos(a) * 1.35f, z = sin(a) * 1.35f; still(m, APPLE, x, 1.12f + 0.1f * sin(t * 0.2f + i * 2), z, 0.043f * full, -a); m.sprite(SOFT, true, x, 1.12f, z, 0.55f * full, 0, alpha(0xFFFFC820, 0.4f * gone)); }
-        ring(m, 0, 0.08f, 0, 2.0f * full, 0.24f, GOLD, -t * 0.04f, gone);
+        for (int i = 0; i < 6; i++) {                                                             // six ribs of gold arch up over him: the full belly is a wall
+            float a = i * TAU / 6 + t * 0.045f, up = ease((t - 13 - i * 0.4f) / 7f);
+            for (int layer = 0; layer < 2; layer++) {
+                for (int j = 0; j <= 9; j++) { float f = j / 9f * up, q = 2.5f * cos(f * 1.25f), h = 0.05f + 3.0f * sin(f * 1.45f); m.point(cos(a) * q, h, sin(a) * q, (layer == 0 ? 0.2f : 0.07f) * (1 - 0.6f * f) * full * near(m, cos(a) * q, h, sin(a) * q), alpha(layer == 0 ? 0xFFB06800 : 0xFFFFF0A0, gone)); }
+                m.ribbon(RIBBON, false, 2, -t * 0.06f);
+            }
+        }
+        ring(m, 0, 0.08f, 0, 2.6f * full, 0.34f, 0xFFB06800, -t * 0.04f, gone); ring(m, 0, 0.11f, 0, 2.6f * full, 0.12f, 0xFFFFF0A0, t * 0.04f, gone);
+        for (int i = 0; i < 6; i++) {                                                             // absorption hearts, golden, standing in the gaps
+            float a = i * TAU / 6 + t * 0.045f + PI / 6, rise = ease((t - 14 - i * 0.6f) / 6f);
+            still(m, GHEART, cos(a) * 2.2f, 0.4f + 0.9f * rise + 0.12f * sin(t * 0.3f + i), sin(a) * 2.2f, 0.085f * full * rise, PI / 2 - a);
+        }
+        for (int i = 0; i < 3; i++) { float a = i * TAU / 3 - t * 0.1f, x = cos(a) * 1.5f, z = sin(a) * 1.5f, y = 3.1f + 0.12f * sin(t * 0.2f + i * 2); still(m, APPLE, x, y, z, 0.085f * full, -a); m.sprite(SOFT, true, x, y, z, 0.8f * full, 0, alpha(0xFFFFC820, 0.4f * gone)); }
     }
 
-    /** Silver Platter: a great silver dish swung up in front, two more circling at the edge of its reach, gleaming. */
+    /** Silver Platter: a great silver dish swung up in front under its flying lid, four more standing guard round the ward, joined by a band of polished silver. */
     private void platter(MagicMesh m, float t, float dur, float r) {
         float up = ease(t / 7f), gone = 1 - smooth((t - dur + 10) / 10f), on = pop(t / 5f) * gone;
         if (on <= 0.02f) return;
         float bob = 0.06f * sin(t * 0.14f);
-        toy(m, PLATTER, 2.8f, 0.42f * up + bob, 0, 0.06f * on, PI / 2, 0, -1.4f * (1 - up), 0, 0);
-        for (int k = 0; k < 2; k++) {                                                             // its two lesser dishes going round at the rim of the ward
-            float a = PI + t * 0.075f + k * PI;
-            toy(m, PLATTER, cos(a) * r * 0.9f, 0.6f + 0.12f * sin(t * 0.11f + k * 3), sin(a) * r * 0.9f, 0.034f * on, PI / 2 - a, 0, -0.15f, 0, 0);
-            for (int i = 0; i <= 14; i++) { float b = a - 1.7f * (1 - i / 14f); m.point(cos(b) * r * 0.9f, 0.6f, sin(b) * r * 0.9f, 0.13f * i / 14f, alpha(SILVER, gone * i / 14f)); }
-            m.ribbon(RIBBON, false, 2, -t * 0.08f);
+        toy(m, PLATTER, 2.8f, 0.2f * up + bob, 0, 0.082f * on, PI / 2, 0, -1.4f * (1 - up), 0, 0);
+        float lid = 1 - smooth((t - 9) / 7f);
+        if (lid > 0.02f) toy(m, CLOCHE, 2.6f - 0.4f * up, 0.7f + 2.6f * ease(t / 12f), 0.9f * ease(t / 12f), 0.11f * pop(t / 3f) * lid, 0, 0, -0.5f * up, 0, 0.9f * up);
+        for (int k = 0; k < 4; k++) {                                                             // the lesser dishes going round at the rim
+            float a = PI / 4 + t * 0.06f + k * PI / 2, in = pop((t - 2 - k) / 5f) * gone;
+            toy(m, PLATTER, cos(a) * r * 0.92f, 0.85f + 0.12f * sin(t * 0.11f + k * 3), sin(a) * r * 0.92f, 0.048f * in * near(m, cos(a) * r * 0.92f, 0.85f, sin(a) * r * 0.92f), PI / 2 - a, 0, -0.1f, 0, 0);
         }
-        ring(m, 0, 0.05f, 0, r * ease(t / 8f), 0.22f, STEEL, t * 0.012f, gone); ring(m, 0, 0.08f, 0, r * ease(t / 8f) * 0.985f, 0.07f, WHITE, 0, gone);
-        for (int i = 0, n = m.some(12, 6); i < n; i++) { float a = i * TAU / n - t * 0.02f, e = frac(t / 22f + i * 0.29f); glint(m, cos(a) * r, 0.15f + 1.7f * e, sin(a) * r, 0.22f * sin(PI * e) * gone, SILVER); }
+        for (int layer = 0; layer < 2; layer++) {                                                 // the band that runs between them, dark steel under a bright edge
+            float wide = (layer == 0 ? 0.3f : 0.09f) * on;
+            ring(m, 0, 0.85f + layer * 0.02f, 0, r * 0.9f * ease(t / 8f), wide, layer == 0 ? STEEL : WHITE, t * 0.05f, gone * (layer == 0 ? 0.85f : 1));
+        }
+        ring(m, 0, 0.05f, 0, r * ease(t / 8f), 0.32f, STEEL, t * 0.012f, gone); ring(m, 0, 0.08f, 0, r * ease(t / 8f) * 0.985f, 0.1f, WHITE, 0, gone);
+        for (int i = 0, n = m.some(12, 6); i < n; i++) { float a = i * TAU / n - t * 0.02f, e = frac(t / 22f + i * 0.29f); glint(m, cos(a) * r, 0.15f + 2.2f * e, sin(a) * r, 0.34f * sin(PI * e) * gone, SILVER); }
         float sweep = frac(t / 28f);                                                              // the gleam that runs over the dish
-        if (sweep < 0.4f) { float k = sweep / 0.4f; glint(m, 2.82f, 1.1f - 1.3f * k, mix(-0.7f, 0.7f, k), 0.55f * sin(PI * k) * gone, WHITE); }
-        if (t < 10) { m.wave(2.75f, 0.5f, 0, 1, 0, 0, 1.9f, t / 10f, SILVER); sparks(m, 2.8f, 0.6f, 0, 1.8f, t / 10f, 14, 6, WHITE, SILVER); }
+        if (sweep < 0.4f) { float k = sweep / 0.4f; glint(m, 2.84f, 1.1f - 1.5f * k, mix(-1.0f, 1.0f, k), 0.8f * sin(PI * k) * gone, WHITE); }
+        if (t < 10) { m.wave(2.75f, 0.5f, 0, 1, 0, 0, 2.8f, t / 10f, SILVER); sparks(m, 2.8f, 0.6f, 0, 2.6f, t / 10f, 16, 6, WHITE, SILVER); }
     }
 
     /** One of the laid things on a table. */
@@ -580,7 +599,7 @@ final class FoodSpells extends MagicArt {
         FlowWet.dye(SYRUP, AMBER, 0xFFFFF8C0);
         float R = r * flood;
         if (R > 0.15f) {
-            int n = m.some(30, 16);
+            int n = m.some(24, 16);
             for (int ring = 0; ring <= 3; ring++) for (int i = 0; i <= n; i++) {
                 float a = i % n * TAU / n, wob = 1 + 0.09f * sin(a * 5 + 1) + 0.06f * sin(a * 9 - t * 0.12f), q = R * (ring == 0 ? 0 : ring == 1 ? 0.55f : ring == 2 ? 0.9f : 1) * wob;
                 float h = ring == 3 ? 0.02f : 0.11f + 0.05f * sin(q * 4 - t * 0.25f);
@@ -596,13 +615,19 @@ final class FoodSpells extends MagicArt {
             for (int k = 0; k < 2; k++) ring(m, 0, 0.18f, 0, R * frac(t / 26f + k * 0.5f), 0.09f, 0xFFFFC848, 0, gone * (1 - frac(t / 26f + k * 0.5f)));
         }
         // the jug and its pour
-        float come = pop(t / 6f) * (1 - smooth((t - 34) / 10f)), tilt = smooth((t - 3) / 7f), jy = 3.5f;
-        if (come > 0.02f) toy(m, JUG, -0.75f, jy + 0.15f * sin(t * 0.1f), 0, 0.085f * come, 0, 0, 0, 0, -1.25f * tilt);
-        float pour = smooth((t - 7) / 5f) * (1 - smooth((t - 32) / 9f));
+        float come = pop(t / 6f) * (1 - smooth((t - 44) / 10f)), tilt = smooth((t - 3) / 7f), jy = 4.4f;
+        if (come > 0.02f) toy(m, JUG, -1.4f, jy + 0.15f * sin(t * 0.1f), 0, 0.16f * come, 0, 0, 0, 0, -1.25f * tilt);
+        float pour = smooth((t - 7) / 5f) * (1 - smooth((t - 42) / 9f));
         if (pour > 0.02f) {
-            for (int i = 0; i <= 14; i++) { float f = i / 14f; X[i] = 0.05f * (1 - f) * (1 - f) + 0.09f * sin(f * 9 - t * 0.6f) * f; Y[i] = 0.1f + (jy - 0.25f) * (1 - f * f); Z[i] = 0.06f * sin(f * 7 - t * 0.5f); W[i] = (0.24f + 0.13f * f * f + 0.04f * sin(f * 14 - t * 0.9f)) * pour; }
+            for (int i = 0; i <= 14; i++) { float f = i / 14f; X[i] = 0.05f * (1 - f) * (1 - f) + 0.09f * sin(f * 9 - t * 0.6f) * f; Y[i] = 0.1f + (jy - 0.5f) * (1 - f * f); Z[i] = 0.06f * sin(f * 7 - t * 0.5f); W[i] = (0.55f + 0.25f * (1 - f) * (1 - f) + 0.08f * sin(f * 14 - t * 0.9f)) * pour; }
             FlowWet.rope(m, 15, 8, gone);
-            FlowWet.crown(m, 0, 0.12f, 0, 0, 1, 0, 1.2f, 0.55f, frac(t / 11f), 7, 3, pour);
+            FlowWet.crown(m, 0, 0.12f, 0, 0, 1, 0, 2.2f, 1.3f, frac(t / 11f), 9, 3, pour);
+        }
+        float wall = smooth((t - 16) / 9f) * gone;
+        if (wall > 0.02f && R > 1) for (int i = 0, n = m.some(8, 5); i < n; i++) {                  // tongues of syrup slop up all round the edge and fall back
+            float a = i * TAU / n + 0.3f, h = (1.0f + 0.8f * rnd(i, 5)) * (0.65f + 0.35f * sin(t * 0.17f + i * 2.1f)) * wall;
+            for (int j = 0; j <= 6; j++) { float f = j / 6f, q = R * (0.97f - 0.2f * f * f); X[j] = cos(a) * q; Y[j] = 0.05f + h * sin(f * 2.1f); Z[j] = sin(a) * q; W[j] = (0.36f * (1 - f) + 0.08f + (j == 6 ? 0.14f : 0)) * wall; }
+            FlowWet.rope(m, 7, 5, gone);
         }
         for (int i = 0; i < 4; i++) {                                                             // islands of pancakes, sinking in
             float a = i * TAU / 4 + 0.5f, q = r * 0.66f, in = pop((t - 12 - i * 2) / 7f) * gone;

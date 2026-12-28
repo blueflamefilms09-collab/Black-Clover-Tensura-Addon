@@ -194,6 +194,10 @@ a = one('food_heart')
 for y, row in enumerate(('..#..', '.###.', '#####', '#####', '.#.#.')):
     for x, c in enumerate(row):
         if c == '#': b(a, (x - 2) * 2, (y - 2.5) * 2, 0, 2, 2, 2, 'red', art='glow')
+a = one('food_goldheart')
+for y, row in enumerate(('..#..', '.###.', '#####', '#####', '.#.#.')):
+    for x, c in enumerate(row):
+        if c == '#': b(a, (x - 2) * 2, (y - 2.5) * 2, 0, 2, 2, 2, 'gold', art='glow')
 a = one('food_plus')
 b(a, 0, -1.6, 0, 9.6, 3.2, 2.4, 'leaf', art='glow'); b(a, 0, 1.6, 0, 3.2, 3.2, 2.4, 'leaf', art='glow'); b(a, 0, -4.8, 0, 3.2, 3.2, 2.4, 'leaf', art='glow')
 

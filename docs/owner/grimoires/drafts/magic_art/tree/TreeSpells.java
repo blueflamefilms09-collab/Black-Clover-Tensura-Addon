@@ -161,14 +161,31 @@ final class TreeSpells extends MagicArt {
     private void wake(MagicMesh m, float t, float dur, float len, int many, float wide, int kind, int salt) {
         float end = 1 - smooth((t - dur + 4) / 4), far = Math.min(len, 13);
         for (int i = 0, n = m.some(many, many / 2); i < n; i++) {
-            float x = 1.5f + (far - 1.5f) * i / n, age = t - dur * (x - 1.1f) / Math.max(1, len - 1) + 0.8f, gone = end * (1 - smooth((age - 13) / 8));
+            float x = 1.5f + (far - 1.5f) * i / n, age = t - dur * (x - 1.1f) / Math.max(1, len - 1) + 0.8f, gone = end * (1 - smooth((age - 24) / 8));
             if (age <= 0 || gone <= 0.02f) continue;
             float out = ease(age / 9), q = 0.3f + wide * out * (0.65f + 0.45f * rnd(i, salt)), a = i * 2.39996f + salt + age * 0.04f, cy = cos(a) * q * 0.75f, cz = sin(a) * q;
-            if (kind == 0) beam(m, i % 3 == 0 ? BARK : HEART, x - 0.55f, cy * 0.7f, cz * 0.7f, x + 0.8f, cy, cz, 0.34f * gone, 0.02f, a, gone, false);
-            else if (kind == 1 && i % 3 == 1) figure(m, SEED, x, cy, cz, 0.03f * gone, a + age * 0.3f, age * 0.2f, gone);
-            else if (kind == 1) { leaf(m, x, cy, cz, 0.42f * gone, a + age * 0.3f, age * 0.25f + i, gone); beam(m, LEAVES, x - 0.7f, cy * 0.5f, cz * 0.5f, x, cy, cz, 0.05f, 0.17f * gone, a, gone, false); }
-            else if (i % 2 == 0) figure(m, CAP, x, cy, cz, 0.07f * gone, a + age * 0.3f, age * 0.3f, gone);
-            else leaf(m, x, cy, cz, 0.38f * gone, a + age * 0.4f, age * 0.3f + i, gone);
+            if (kind == 0) beam(m, i % 3 == 0 ? BARK : HEART, x - 0.8f, cy * 0.7f, cz * 0.7f, x + 1.1f, cy, cz, 0.55f * gone, 0.02f, a, gone, false);
+            else if (kind == 1 && i % 3 == 1) figure(m, SEED, x, cy, cz, 0.06f * gone, a + age * 0.3f, age * 0.2f, gone);
+            else if (kind == 1) { leaf(m, x, cy, cz, 0.7f * gone, a + age * 0.3f, age * 0.25f + i, gone); beam(m, LEAVES, x - 0.9f, cy * 0.5f, cz * 0.5f, x, cy, cz, 0.08f, 0.34f * gone, a, gone, false); }
+            else if (i % 2 == 0) figure(m, CAP, x, cy, cz, 0.095f * gone, a + age * 0.3f, age * 0.3f, gone);
+            else leaf(m, x, cy, cz, 0.62f * gone, a + age * 0.4f, age * 0.3f + i, gone);
+        }
+    }
+
+    /** Two thick cords of wood or vine wound round the path behind a shot, block by block, widest at the tail, so it is seen round the caster. */
+    private static void braid(MagicMesh m, float head, float t, float dur, float wide, float thick, int sw0, int sw1, float left) {
+        float from = Math.max(1.1f, head - 9);
+        if (head - from < 0.6f || left < 0.03f) return;
+        int n = m.some(16, 8);
+        for (int k = 0; k < 2; k++) {
+            float px = 0, py = 0, pz = 0;
+            for (int i = 0; i <= n; i++) {
+                float f = i / (float) n, x = mix(from, head, f), a = k * PI + x * 0.85f - t * 0.35f, q = wide * (1 - 0.7f * f) * smooth(f * 5 + 0.3f), y = cos(a) * q * 0.8f, z = sin(a) * q;
+                if (i > 0) beam(m, k == 0 ? sw0 : sw1, px, py, pz, x, y, z, thick * (0.25f + 0.75f * f), thick * (0.3f + 0.75f * f), a, left, false);
+                if (i % 3 == 1 && sw0 == BARK && sw1 == HEART && thick > 0.3f) beam(m, HEART, x, y, z, x + 0.5f, y * 1.5f, z * 1.5f, thick * 0.7f, 0.01f, a, left, false);     // barbs on the great shot
+                else if (i % 3 == 1) leaf(m, x, y * 1.2f, z * 1.2f, thick * 1.5f, a * 2, i + t * 0.2f, left);
+                px = x; py = y; pz = z;
+            }
         }
     }
 
@@ -194,6 +211,12 @@ final class TreeSpells extends MagicArt {
         PaintFigure.bend(0, 0, 0, t * 0.55f);
         figure(m, SHAFT, x, -0.15f, 0, s * (0.55f + 0.45f * born), PI / 2, 0, end);
         float tail = x - 30 * s;
+        for (int k = 0; k < 2; k++) {                                                     // two lesser shafts that wheel round it, so it is seen past him
+            float a = k * PI + t * 0.3f + 0.2f, q = 2.3f * p * smooth((t + 1) / 4), lx = Math.max(2.2f, x - 1.4f);
+            PaintFigure.rest(); PaintFigure.bend(0, 0, 0, a); figure(m, SHAFT, lx, -0.15f + sin(a) * q * 0.6f, cos(a) * q, s * 0.62f, PI / 2, 0, end);
+        }
+        PaintFigure.rest();
+        braid(m, tail + 1, t, dur, 2.1f * p, 0.46f * p, BARK, HEART, end);
         wake(m, t, dur, len, 20, 2.3f * p, 0, 7);
         for (int k = 0; k < 2; k++) {                                                    // two cords of sap-light wound round its wake
             float from = Math.max(1.2f, tail - 7 * p), to = tail + 2 * p;
@@ -255,7 +278,7 @@ final class TreeSpells extends MagicArt {
 
     /** Seedling Volley, in flight: a winged seed that whirls, a green shoot winding out behind it. */
     private void seedShot(MagicMesh m, float t, float dur, float len, float p, float e) {
-        float s = p * 0.11f, born = smooth((t + 1) / 3), x = mix(2.0f, len, e), end = 1 - smooth((t - dur + 2) / 2);
+        float s = p * 0.22f, born = smooth((t + 1) / 3), x = mix(2.0f, len, e), end = 1 - smooth((t - dur + 2) / 2);
         PaintFigure.bend(0, 0, 0, t * 0.75f); PaintFigure.bend(1, 0, 0.2f * sin(t * 0.9f), 0);
         figure(m, SEED, x, 0, 0, s * born, PI / 2, 0, end);
         float from = Math.max(0.9f, x - 4.2f * p);
@@ -264,6 +287,8 @@ final class TreeSpells extends MagicArt {
             m.ribbon(RIBBON, false, 1, -t * 0.1f);
         }
         for (int i = 0, n = m.some(6, 3); i < n; i++) { float f = frac(i * 0.37f + t * 0.09f), px = x - 0.6f - f * 3.6f * p; if (px > 0.9f) leaf(m, px, 0.5f * p * sin(i * 2.1f + f * 5), 0.5f * p * cos(i * 1.7f + f * 4), 0.17f * p * (1 - f), i + t * 0.3f, i + t * 0.4f, end); }
+        braid(m, x - 8 * s, t, dur, 1.35f, 0.26f, LEAVES, SAPW, end);
+        leafBlock(m, x - 9 * s, 0, 0, 0.55f * born, t * 0.4f, end);
         wake(m, t, dur, len, 10, 2.2f, 1, 2);
         if (t < 7) { leafBurst(m, 1.3f, 0, 0, 2.2f, t / 7, 9, 0.22f, -2, 3); ripple(m, 1.3f, 0, 0, 1, 0, 0, 1.7f, t / 7, 0xFF9AD040); }
     }
@@ -298,7 +323,7 @@ final class TreeSpells extends MagicArt {
 
     /** Acorn Barrage, in flight: a fat acorn, cap last, spinning, a brown and gold wake. */
     private void acornShot(MagicMesh m, float t, float dur, float len, float p, float e) {
-        float s = p * 0.14f, born = smooth((t + 1.2f) / 3), x = mix(1.8f, len, e), end = 1 - smooth((t - dur + 2) / 2);
+        float s = p * 0.25f, born = smooth((t + 1.2f) / 3), x = mix(1.8f, len, e), end = 1 - smooth((t - dur + 2) / 2);
         PaintFigure.bend(0, 0, t * 0.9f, 0);
         figure(m, ACORN, x, 0.06f * sin(t * 1.3f), 0, s * born, PI / 2 + 0.18f * sin(t * 0.8f), -PI / 2, end);
         float from = Math.max(0.9f, x - 3.6f * p);
@@ -309,6 +334,8 @@ final class TreeSpells extends MagicArt {
             }
         }
         for (int i = 0, n = m.some(5, 3); i < n; i++) { float f = frac(i * 0.41f + t * 0.1f), px = x - 0.8f - f * 3.2f * p; if (px > 0.9f) leaf(m, px, 0.55f * p * sin(i * 2.6f + f * 4), 0.55f * p * cos(i * 2.6f), 0.15f * p * (1 - f), i + t * 0.35f, i * 3 + t * 0.2f, end); }
+        braid(m, x - 6 * s, t, dur, 1.25f, 0.22f, BARK, HEART, end);
+        for (int k = 0; k < 2; k++) { float a = k * PI + t * 0.55f, q = 1.35f * born, cx = Math.max(1.9f, x - 0.9f); figure(m, ACORN, cx, cos(a) * q * 0.8f, sin(a) * q, s * 0.45f, PI / 2 + a, -PI / 2, end); }
         wake(m, t, dur, len, 10, 1.6f, 2, 4);
         if (t < 7) { ripple(m, 1.3f, 0, 0, 1, 0, 0, 2.0f, t / 7, AMBER); splinters(m, 1.4f, 0, 0, 1.8f, t / 7, 8, 0.4f, -2, 6); }
     }
@@ -460,10 +487,26 @@ final class TreeSpells extends MagicArt {
         int n = 5;
         for (int i = 0; i < n; i++) {
             float a = i * TAU / n + t * 0.028f * open + 0.35f, rise = back((t + 1 - i * 0.5f) / 7), q = mix(mix(1.75f, 0.62f, in), 1.28f, open) + 2.0f * ease(shatter);
-            float y = mix(-0.6f, 0.55f, clamp(rise)) - 0.14f * open + 0.05f * sin(t * 0.09f + i * 2) - 1.0f * shatter * shatter, x = cos(a) * q, z = sin(a) * q, s = mix(0.045f, 0.038f, open) * (0.6f + 0.4f * clamp(rise)) * (1 - shatter);
+            float y = mix(-0.6f, 0.55f, clamp(rise)) - 0.14f * open + 0.05f * sin(t * 0.09f + i * 2) - 1.0f * shatter * shatter, x = cos(a) * q, z = sin(a) * q, s = mix(0.062f, 0.052f, open) * (0.6f + 0.4f * clamp(rise)) * (1 - shatter);
             figure(m, PLATE, x, y, z, s, PI / 2 - a, 0.45f * shatter * (i % 2 == 0 ? 1 : -1), 1 - smooth((shatter - 0.6f) / 0.4f));
         }
         for (int i = 0; i < 6; i++) { float a = i * TAU / 6, g = ease((t - 1) / 8) * (1 - shatter); root(m, cos(a) * 1.55f, 0, sin(a) * 1.55f, a + PI + 0.35f, 1.0f, 0.3f, 0.2f, 0.22f, g, 1, 3); }
+        float grown = back((t - 3) / 10) * (1 - smooth(shatter * 1.6f));
+        for (int i = 0; i < 4; i++) {                                                     // four great ribs that climb from the ground and hook in over the shoulders
+            float a = i * PI / 2 + PI / 4 + t * 0.012f * open, c = cos(a), sn = sin(a), g = grown * (1 + 0.02f * sin(t * 0.15f + i));
+            if (g <= 0.03f) continue;
+            float q0 = 1.6f, q1 = 1.8f, q2 = 1.6f, q3 = 1.2f, y1 = 0.95f * g, y2 = 1.85f * g, y3 = 2.15f * g;
+            beam(m, BARK, c * q0, -0.15f, sn * q0, c * q1, y1, sn * q1, 0.44f * g, 0.36f * g, a, 1, false);
+            beam(m, BARK, c * q1, y1, sn * q1, c * q2, y2, sn * q2, 0.36f * g, 0.27f * g, a, 1, false);
+            beam(m, BARK, c * q2, y2, sn * q2, c * q3, y3, sn * q3, 0.27f * g, 0.18f * g, a, 1, false);
+            beam(m, HEART, c * q3, y3, sn * q3, c * 0.98f, y3 - 0.3f, sn * 0.98f, 0.18f * g, 0.01f, a, 1, false);
+            beam(m, HEART, c * q1, y1, sn * q1, c * 2.35f, y1 + 0.35f, sn * 2.35f, 0.2f * g, 0.01f, a, 1, false);                // a thorn out of each
+            leafBlock(m, c * (q2 + 0.12f), y2 + 0.12f, sn * (q2 + 0.12f), 0.62f * g, a, 1);
+            leafBlock(m, c * (q1 + 0.2f), y1 * 0.55f, sn * (q1 + 0.2f), 0.36f * g, a + 0.6f, 1);
+            m.sprite(SOFT, false, c * (q1 - 0.05f), y1, sn * (q1 - 0.05f), 0.42f * g, 0, alpha(AMBER_DEEP, 0.6f));
+            m.sprite(SPARK, true, c * (q1 - 0.05f), y1, sn * (q1 - 0.05f), 0.34f * g * (0.7f + 0.3f * sin(t * 0.2f + i * 1.7f)), 0.4f, AMBER_PALE);
+        }
+        growth(m, 0, 0, 0, 2.5f, -t * 0.01f, clamp(t / 12), 0.85f * (1 - shatter));
         if (t < 16) { clods(m, 0, 0, 0, 1.9f, 0.9f, t / 16, 12, 0.14f, 3); }
         if (t > 7 && t < 20) { float k = (t - 7) / 13; m.light(0, 0.8f, 0, 1.4f, AMBER, 0.55f * (1 - k)); m.wave(0, 0.75f, 0, 0, 1, 0, 2.3f, k, alpha(AMBER, 0.9f)); }
         for (int k = 0; k < 2; k++) {                                                     // thin seams of sap light that run between the slabs
@@ -660,8 +703,8 @@ final class TreeSpells extends MagicArt {
 
     /** A seed lands: a sapling of thorns unfolds out of it, its arms clawing outward, and spikes break the ground round it. */
     private void thornSapling(MagicMesh m, float t, float dur, float p, float e) {
-        float ground = -1.0f, g = back((t + 1.5f) / 6), sink = smooth((e - 0.75f) / 0.25f), R = Math.max(2.0f, 3.5f * p);
-        p = R / 2.4f;
+        float ground = -1.0f, g = back((t + 1.5f) / 6), sink = smooth((e - 0.75f) / 0.25f), R = Math.max(2.9f, 4.6f * p);
+        p = R / 2.1f;
         float s = 0.12f * p;
         for (int k = 0; k < 4; k++) {                                                      // the arms start folded up and fall open
             float fold = 1.0f * (1 - ease((t - 1) / 7)) - 0.08f * sin(t * 0.35f + k);
@@ -697,8 +740,12 @@ final class TreeSpells extends MagicArt {
 
     /** An acorn strikes: it cracks, the cap leaps off, the shell flies, a hard knock. */
     private void acornCrack(MagicMesh m, float t, float p, float e) {
-        float gone = 1 - smooth((e - 0.65f) / 0.35f), R = Math.max(2.6f, 6.5f * p), out = ease(e * 2.2f);
-        p = R / 2.5f;
+        float gone = 1 - smooth((e - 0.65f) / 0.35f), R = Math.max(3.1f, 7.5f * p), out = ease(e * 2.2f);
+        p = R / 2.2f;
+        for (int i = 0, n = m.some(7, 5); i < n; i++) {                                     // great splinters of shell that stab up past the head
+            float a = i * TAU / n + 0.5f, q = 0.35f + 0.9f * out, hi = (2.0f + 1.1f * (i % 2)) * p * back(t / 4) * gone;
+            beam(m, i % 2 == 0 ? HEART : BARK, cos(a) * q * 0.4f, -0.9f, sin(a) * q * 0.4f, cos(a) * q, -0.9f + hi, sin(a) * q, 0.4f * p * gone, 0.02f, a, gone, false);
+        }
         figure(m, CAP, 0.6f * p * out, 2.2f * p * out - 2.6f * p * e * e, 0.5f * p * out, 0.11f * p * gone, e * 5, e * 11, gone);
         for (int k = -1; k <= 1; k += 2) {                                                 // the two halves of the shell
             float x = k * (0.15f + 1.2f * out) * p, y = 0.25f * p - 1.8f * p * e * e, tilt = k * (0.3f + 1.9f * e);

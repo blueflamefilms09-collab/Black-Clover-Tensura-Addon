@@ -6,6 +6,8 @@ Class `VortexSpells` (15 pages). Rows are in `rows.txt`. Skipped: `ultimate_vort
 - `vortex_debris` (models.py, made with Blender, 6 joints: grass, dirt, cobble, log, leaves, plank; `vortex_debris.txt` plus `tex/magic_kit_draft.png`, the last sheet of MagicMesh NAMES).
   Used by: whirlpool, great vortex, core, centrifuge, undertow, maelstrom ring, spiral gale. Everything else is nets and ribbons drawn in code.
 
+- The kit sheet (tex/magic_kit_draft.png) now also holds the pixel foam at rows 64..127 (water_tiles.py, run by models.py); it must travel with the class.
+
 ## Needs code
 - attribute_domain: hide the VORTEX_1 funnel prop's own model (the drawing replaces it). The drawing walks +0.3 blocks a tick like the prop, but cannot know a longer life from high EP (up to 240 ticks against 160), and passes through walls as the prop does.
 - maelstrom_core: hide the VORTEX_1 core prop's own model; same 160 tick limit. The drawn heart sits at y 2.4 over the aimed ground spot, the pull centre about 1.7.
@@ -21,5 +23,5 @@ Class `VortexSpells` (15 pages). Rows are in `rows.txt`. Skipped: `ultimate_vort
 - Fast bolts (Vortex Shot, Eddy Bolt) read well at launch but are small from behind once 15+ blocks out.
 - Hits from straight behind are partly hidden by the caster's own body in the preview; they read from any angle off the line.
 - Whirlpool Snare from straight behind hides behind the caster for the same reason.
-- Water is vertex colour only (no water texture), so up close it can look smooth.
+- Water bodies are still vertex colour; the pixel foam strips (crest/rim) carry the texture. Far off they read as speckle.
 - Nothing seen in a game: movement, first person and several casts at once are untested.

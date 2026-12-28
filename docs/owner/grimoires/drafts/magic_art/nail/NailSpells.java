@@ -103,19 +103,19 @@ final class NailSpells extends MagicArt {
     // ------------------------------------------------------------------ Nail Bolt
     /** One great nail that spins like a drill, three small ones corkscrewing with it in a twisted wake. */
     private static void bolt(MagicMesh m, float t, float dur, float L) {
-        float left = 1 - smooth((t - dur + 3) / 3), x = Math.min(L, 2.6f + 1.8f * t), l = Math.min(4.2f * smooth((t + 2) / 4), x - 1.4f);
+        float left = 1 - smooth((t - dur + 3) / 3), x = Math.min(L, 2.6f + 1.8f * t), l = Math.min(6.0f * smooth((t + 2) / 4), x - 1.4f);
         if (t < 18) {                                                                             // four nails pinwheel out of the hand and a square forge seal opens round him
             float e = t / 18;
             for (int k = 0; k < 4; k++) { float a = k * TAU / 4 + t * 0.3f, r = 1.0f + 1.3f * ease(e), c = cos(a), s = sin(a); nail(m, 1.9f, c * r, s * r, 0, -c + s * 0.7f, -s - c * 0.7f, 1.6f * (1 - smooth((e - 0.7f) / 0.3f)), a, 0.8f); }
-            loop(m, 1.9f, 0, 0, 0, 0.8f + 1.6f * ease(e), t * 0.2f, 4, 0.16f * (1 - e * e), alpha(EMBER, 1 - e * e));
-            loop(m, 1.9f, 0, 0, 0, 0.5f + 1.1f * ease(e), -t * 0.2f + 0.8f, 4, 0.08f * (1 - e * e), alpha(HOT, 1 - e * e));
+            loop(m, 1.9f, 0, 0, 0, 0.8f + 1.8f * ease(e), t * 0.2f, 4, 0.34f * (1 - e * e), alpha(RED, 1 - e * e));
+            loop(m, 1.9f, 0, 0, 0, 0.8f + 1.8f * ease(e), t * 0.2f, 4, 0.13f * (1 - e * e), alpha(HOT, 1 - e * e));
             flash(m, 1.9f, 0, 0, 0.9f, t / 7, 3);
         }
         for (int o = 0; o < 3; o++) {                                                             // the wake: three twisted bands that widen behind the head
             for (int i = 0; i <= 14; i++) { float f = i / 14f, q = Math.max(1.3f, x - 1.8f - 9 * (1 - f)), back = x - q, a = o * TAU / 3 + back * 0.9f - t * 1.1f, r = 0.5f + 0.24f * Math.min(6f, back); m.point(q, cos(a) * r, sin(a) * r, 0.34f * f + 0.03f, alpha(blend(RED, HOT, f * f * f), left * (0.4f + 0.6f * f))); }
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
-        for (int k = 0; k < 3; k++) { float a = k * TAU / 3 + t * 0.5f, r = 1.7f, q = Math.max(1.8f, x - 2.2f); nail(m, q, cos(a) * r, sin(a) * r, -1, -cos(a) * 0.2f, -sin(a) * 0.2f, 2.1f * left, a, 0.7f); }
+        for (int k = 0; k < 3; k++) { float a = k * TAU / 3 + t * 0.5f, r = 2.1f, q = Math.max(1.8f, x - 2.2f); nail(m, q, cos(a) * r, sin(a) * r, -1, cos(a) * 0.25f, sin(a) * 0.25f, 3.4f * left, a, 0.7f); }
         float quiver = x >= L ? 0.08f * sin(t * 3) : 0;
         nail(m, x, quiver, 0, -1, quiver * 0.3f, 0, l * left, t * 0.9f, 1);
         m.light(x, 0, 0, 0.45f, HOT, left);
@@ -142,15 +142,15 @@ final class NailSpells extends MagicArt {
     /** A red hot wire snaps out along the line and nails break out of it on every side, a saw of nails nine blocks long. */
     private static void manifest(MagicMesh m, float t, float dur, float L) {
         float left = 1 - smooth((t - dur + 5) / 5), front = 1.2f + (L - 1.2f) * ease(t / 3);
-        wire(m, 1.2f, 0, 0, front, 0, 0, 0, 0, 0, 0.2f, left);
+        wire(m, 1.2f, 0, 0, front, 0, 0, 0, 0, 0, 0.42f, left);
         for (int i = 0, n = m.some(24, 12); i < n; i++) {
             float f = (i + 0.5f) / n, x = 1.7f + (L - 1.9f) * f, at = 0.6f + 3.5f * f, g = ease((t - at) / 2.5f); if (g <= 0) continue;
-            float a = i * 2.39996f + 0.6f, c = cos(a), s = sin(a), r = (i % 4 == 0 ? 2.0f : 1.55f) * g, drop = 1.4f * smooth((t - dur + 7) / 7) * (0.4f + rnd(i, 2));
-            nail(m, x + 0.55f * r, c * r - drop, s * r, -0.45f, -c, -s, 1.85f * g * left, a, (1 - smooth((t - at - 4) / 8)) * left);
-            if (i % 4 == 1) flash(m, x + 0.55f * r, c * r, s * r, 0.45f, (t - at - 1) / 6, i);
+            float a = i * 2.39996f + 0.6f, c = cos(a), s = sin(a), r = (i % 4 == 0 ? 3.1f : 2.4f) * g, drop = 1.4f * smooth((t - dur + 7) / 7) * (0.4f + rnd(i, 2));
+            nail(m, x + 0.4f * r, c * r - drop, s * r, -0.3f, -c, -s, 2.9f * g * left, a, (1 - smooth((t - at - 4) / 8)) * left);
+            if (i % 4 == 1) flash(m, x + 0.4f * r, c * r, s * r, 0.7f, (t - at - 1) / 6, i);
         }
-        for (int k = 0; k < 3; k++) { float e = (t - k * 1.6f) / 9; if (e > 0 && e < 1) loop(m, 1.6f + (L - 1.6f) * k / 3f, 0, 0, 0, 0.4f + 1.4f * ease(e), k, 8, 0.07f * (1 - e), alpha(HOT, 1 - e)); }
-        nail(m, front + 0.9f, 0, 0, -1, 0, 0, 2.0f * left * smooth(t), t * 0.7f, left);
+        for (int k = 0; k < 3; k++) { float e = (t - k * 1.6f) / 9; if (e > 0 && e < 1) loop(m, 1.6f + (L - 1.6f) * k / 3f, 0, 0, 0, 0.6f + 2.4f * ease(e), k, 8, 0.24f * (1 - e), alpha(blend(HOT, RED, e), 1 - e * e)); }
+        nail(m, front + 1.4f, 0, 0, -1, 0, 0, 3.2f * left * smooth(t), t * 0.7f, left);
         m.light(front, 0, 0, 0.7f, EMBER, left * (1 - smooth((t - 3) / 6)));
     }
 
@@ -210,22 +210,24 @@ final class NailSpells extends MagicArt {
     }
 
     // ------------------------------------------------------------------ Nail Barrage
-    /** Three great nails leap out wide of the caster, close into a small fan and drive on, each with a straight hot trail; they stand quivering where they end. */
+    /** Three great nails leap out from over and beside the shoulders, heads cocked high and outward so all three show, each dragging a broad hot trail; they stand quivering where they end. */
     private static void barrage(MagicMesh m, float t, float dur, float L) {
-        float left = 1 - smooth((t - dur + 4) / 4), x = Math.min(L, 2.4f + 1.6f * t), wide = 1 - smooth(t / 6);
+        float left = 1 - smooth((t - dur + 4) / 4), x = Math.min(L, 3.2f + 1.6f * t), wide = 1 - smooth(t / 8);
         for (int k = -1; k < 2; k++) {
-            float z = k * 0.07f * (6 + x) + k * 1.3f * wide, y = -0.2f + Math.abs(k) * 0.45f * wide, quiver = x >= L ? 0.1f * sin(t * 3.2f + k) : 0;
-            nail(m, x, y + quiver, z, -1, quiver * 0.2f, -k * (0.07f + 0.25f * wide), Math.min(4.0f * smooth((t + 2) / 4), x - 1.4f) * left, k + 0.3f, 1);
+            float z = k * (1.7f + 0.05f * x + 1.0f * wide), y = k == 0 ? 1.0f : -0.2f, quiver = x >= L ? 0.1f * sin(t * 3.2f + k) : 0;
+            float dx = -1, dy = quiver * 0.2f + (k == 0 ? 0.42f : 0.12f), dz = k * 0.4f, q0 = len(dx, dy, dz);
+            float l = Math.min(5.8f * smooth((t + 2) / 4), x - 1.2f) * left;
+            nail(m, x, y + quiver, z, dx, dy, dz, l, k + 0.3f, 1);
             for (int o = 0; o < 2; o++) {
-                for (int i = 0; i <= 8; i++) { float f = i / 8f, q = Math.max(1.3f, x - 2.4f - 8 * (1 - f)); m.point(q, y, k * 0.07f * (6 + q) + k * 1.3f * wide, (o == 0 ? 0.45f : 0.16f) * f, alpha(o == 0 ? RED : HOT, left * f)); }
+                for (int i = 0; i <= 8; i++) { float f = i / 8f, q = Math.max(1.6f, x - 2.4f - 9 * (1 - f)), back = x - q; m.point(q, y + dy / q0 * Math.min(back, l * 0.9f), k * (1.7f + 0.05f * q + 1.0f * wide) + dz / q0 * Math.min(back, l * 0.9f) * 0.5f, (o == 0 ? 0.62f : 0.22f) * f, alpha(o == 0 ? RED : HOT, left * f)); }
                 m.ribbon(RIBBON, false, 0, 0.5f);
             }
-            loop(m, x + 0.4f, y, z, 0, 0.85f, t * 0.35f + k, 4, 0.08f, alpha(blend(RED, HOT, 0.3f), left * (x >= L ? 1 - clamp((t - (L - 2.4f) / 1.6f) / 6) : 1)));
-            if (x >= L) { float e = (t - (L - 2.4f) / 1.6f) / 8; flash(m, L - 0.2f, y, z, 1.1f, e, 4 + k); if (e > 0 && e < 1) loop(m, L - 0.1f, y, z, 0, 1.1f * ease(e), k, 4, 0.1f * (1 - e), alpha(HOT, 1 - e)); }
+            loop(m, x + 0.4f, y, z, 0, 1.15f, t * 0.35f + k, 4, 0.13f, alpha(blend(RED, HOT, 0.3f), left * (x >= L ? 1 - clamp((t - (L - 3.2f) / 1.6f) / 6) : 1)));
+            if (x >= L) { float e = (t - (L - 3.2f) / 1.6f) / 8; flash(m, L - 0.2f, y, z, 1.7f, e, 4 + k); if (e > 0 && e < 1) loop(m, L - 0.1f, y, z, 0, 1.8f * ease(e), k, 4, 0.2f * (1 - e), alpha(HOT, 1 - e)); }
         }
         if (t < 19) {                                                                             // the forge arc they are flung from
             float e = t / 19;
-            for (int o = 0; o < 2; o++) { for (int i = 0; i <= 16; i++) { float f = i / 16f, a = -1.9f + 3.8f * f, r = (2.1f - 0.4f * o) * (0.6f + 0.6f * ease(e)); m.point(1.9f, -0.5f + cos(a) * r, sin(a) * r * 1.3f, (o == 0 ? 0.3f : 0.12f) * sin(PI * f) * (1 - e * e), alpha(o == 0 ? EMBER : HOT, 1 - e * e * e)); } m.ribbon(RIBBON, false, 0, 0.5f); }
+            for (int o = 0; o < 2; o++) { for (int i = 0; i <= 16; i++) { float f = i / 16f, a = -1.9f + 3.8f * f, r = (2.1f - 0.4f * o) * (0.6f + 0.6f * ease(e)); m.point(2.2f, -0.5f + cos(a) * r, sin(a) * r * 1.3f, (o == 0 ? 0.36f : 0.14f) * sin(PI * f) * (1 - e * e), alpha(o == 0 ? EMBER : HOT, 1 - e * e * e)); } m.ribbon(RIBBON, false, 0, 0.5f); }
             sparks(m, 2.2f, 0, 0, 2.0f, e, 16, 21, HOT, RED);
         }
     }
@@ -233,27 +235,27 @@ final class NailSpells extends MagicArt {
     // ------------------------------------------------------------------ Nail Driver
     /** The spectral forge hammer comes down with the server's, drives iron clamps in over its own head and holds the foe under them. */
     private static void driver(MagicMesh m, float t, float dur, float r) {
-        float fall = smooth((t - 3) / 11), drop = (1 - fall * fall) * 1.76f, gone = smooth((t - dur + 9) / 9), size = 0.08f * smooth(t / 3 + 0.2f) * (1 - smooth((t - 44) / 8)), since = t - 14, jolt = since > 0 ? 0.14f * (float) (Math.abs(Math.sin(since * 1.6f)) * Math.exp(-since * 0.35f)) : 0;
+        float fall = smooth((t - 3) / 11), drop = (1 - fall * fall) * 1.76f, gone = smooth((t - dur + 9) / 9), size = 0.1f * smooth(t / 3 + 0.2f) * (1 - smooth((t - 44) / 8)), since = t - 14, jolt = since > 0 ? 0.14f * (float) (Math.abs(Math.sin(since * 1.6f)) * Math.exp(-since * 0.35f)) : 0;
         put(m, HAMMER, 0, drop + jolt, 0, 0, 1, 0, 1, 0, 0, size);
         float hot = since < 0 ? 0.5f : 0.45f + 0.55f * (1 - smooth(since / 14));
-        m.halo(0, drop + 0.45f, 0, 0.9f, 1.6f, alpha(EMBER, hot * (1 - smooth((t - 44) / 8)) * 0.8f));
+        m.halo(0, drop + 0.65f, 0, 1.3f, 2.3f, alpha(EMBER, hot * (1 - smooth((t - 44) / 8)) * 0.8f));
         if (since < 3) for (int k = -1; k < 2; k += 2) for (int o = 0; o < 2; o++) {                // what it drags behind it on the way down
             float on = fall * (1 - clamp(since / 3));
-            for (int i = 0; i <= 6; i++) { float f = i / 6f; m.point(o == 0 ? 0 : 0.35f * k, drop + 0.6f + 3.4f * f, k * (o == 0 ? 0.95f : 0.6f), 0.2f * (1 - f), alpha(blend(HOT, RED, f), on * (1 - f))); }
+            for (int i = 0; i <= 6; i++) { float f = i / 6f; m.point(o == 0 ? 0 : 0.5f * k, drop + 0.9f + 4.2f * f, k * (o == 0 ? 1.4f : 0.9f), 0.4f * (1 - f), alpha(blend(HOT, RED, f), on * (1 - f))); }
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
         if (since < 0) { loop(m, 0, 0.05f, 0, 1, r * (1.4f - 0.4f * t / 14), t * 0.12f, 4, 0.08f, alpha(EMBER, 0.9f)); loop(m, 0, 0.05f, 0, 1, r, -t * 0.12f, 28, 0.04f, alpha(RED, 0.8f)); return; }
         float left = 1 - gone;
         for (int k = 0; k < 2; k++) {                                                              // two clamps slam in crosswise
             float g = ease((since - 20 - k * 2) / 3), a = PI / 4 + k * PI / 2; if (g <= 0) continue;
-            put(m, STAPLE, 0, -0.15f + 2.5f * (1 - g), 0, 0, 1, 0, cos(a), 0, sin(a), (k == 0 ? 0.125f : 0.11f) * left);
-            flash(m, cos(a + PI / 2) * 1.05f, 0.2f, sin(a + PI / 2) * 1.05f, 0.8f, (since - 22 - k * 2) / 6, k);
+            put(m, STAPLE, 0, -0.15f + 2.5f * (1 - g), 0, 0, 1, 0, cos(a), 0, sin(a), (k == 0 ? 0.15f : 0.135f) * left);
+            flash(m, cos(a + PI / 2) * 1.45f, 0.2f, sin(a + PI / 2) * 1.45f, 1.1f, (since - 22 - k * 2) / 6, k);
         }
         float e = since / 10;
         if (e < 1) { m.wave(0, 0.1f, 0, 0, 1, 0, r * 1.25f, e, alpha(EMBER, 0.9f)); loop(m, 0, 0.15f, 0, 1, r * ease(e), 0, 28, 0.26f * (1 - e), alpha(HOT, 1 - e)); sparks(m, 0, 0.3f, 0, r * 1.3f, e, 24, 5, HOT, RED); m.light(0, 0.4f, 0, 2.2f, HOT, 1 - e); }
         broken(m, 0, 0, 0, r * 1.05f, t, 14, 3, left);
         loop(m, 0, 0.07f, 0, 1, r, 0, 28, 0.09f, alpha(RED, left));
-        for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = i * TAU / n, g = ease(since / 5) * left, c = cos(a), s = sin(a); nail(m, c * r * 0.9f, 1.1f * g, s * r * 0.9f, -c * 0.45f, -1, -s * 0.45f, 1.2f * g, a, (1 - smooth(since / 16)) * g); }
+        for (int i = 0, n = m.some(8, 5); i < n; i++) { float a = i * TAU / n + 0.4f, g = ease(since / 5) * left, c = cos(a), s = sin(a), l = (i % 2 == 0 ? 2.7f : 1.9f) * g; nail(m, c * r * 1.05f, 0.02f, s * r * 1.05f, c * 0.45f, 1, s * 0.45f, l, a, (1 - smooth(since / 16)) * g); }   // nails jolted up out of the ground, heads high
     }
 
     // ------------------------------------------------------------------ Nail Mail
@@ -338,28 +340,30 @@ final class NailSpells extends MagicArt {
     }
 
     // ------------------------------------------------------------------ Nail Hook
-    /** A bent nail flies out on a twisted wire, bites, and the wire winds in behind the caster's pull. */
+    /** A great bent nail is slung out from beside the right shoulder on a heavy twisted wire, swings in to the mark, bites, and the wire winds in behind the caster's pull. */
     private static void hook(MagicMesh m, float t, float dur, float L) {
-        float left = 1 - smooth((t - dur + 4) / 4), go = ease(t / 5), tip = 3.8f + Math.max(0, L - 3.8f) * go, near = mix(1.1f, Math.max(1.1f, L - 3.2f), smooth((t - 9) / 13)), tail = Math.max(near, tip - 2.6f);
-        put(m, HOOK, tip - 2.4f, 0, 0, 1, 0, 0, 0, 1, 0, 0.085f * left * smooth(t / 2 + 0.3f));
-        m.halo(tip - 2.1f, 0, 0, 0.4f, 0.8f, alpha(EMBER, 0.7f * left));
-        for (int o = 0; o < 2; o++) {                                                              // the wire: two strands wound wide, drawing tight as he is pulled
-            for (int i = 0; i <= 40; i++) { float f = i / 40f, x = mix(near, tail, f), a = o * PI + x * 1.7f - t * 0.6f, q = mix(0.9f, 0.5f, smooth((t - 6) / 10)) * (0.4f + 0.6f * sin(PI * f)); m.point(x, cos(a) * q - 0.3f * (1 - f), sin(a) * q + 0.55f * (1 - f) * (1 - go * 0.4f), 0.13f, alpha(o == 0 ? RED : EDGE, left)); }
+        float left = 1 - smooth((t - dur + 4) / 4), go = ease(t / 6), tip = 4.4f + Math.max(0, L - 4.4f) * go, near = mix(1.2f, Math.max(1.2f, L - 4.5f), smooth((t - 9) / 13)), tail = Math.max(near, tip - 3.6f), off = hookSide(tip, L);
+        put(m, HOOK, tip - 3.9f, 0.1f, off, 1, 0, (off - hookSide(tip - 3, L)) / 3, 0, 1, 0, 0.14f * left * smooth(t / 2 + 0.3f));
+        m.halo(tip - 3.4f, 0.1f, off, 0.6f, 1.2f, alpha(EMBER, 0.7f * left));
+        for (int o = 0; o < 2; o++) {                                                              // the wire: two heavy strands wound round each other, drawing tight
+            for (int i = 0; i <= 30; i++) { float f = i / 30f, x = mix(near, tail, f), a = o * PI + x * 1.7f - t * 0.6f, q = mix(0.55f, 0.3f, smooth((t - 6) / 10)); m.point(x, cos(a) * q - 0.4f * (1 - f), hookSide(x, L) + sin(a) * q, 0.2f, alpha(o == 0 ? RED : EDGE, left)); }
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
-        if (t < 14) {                                                                              // the spare coil unwinding round the hand
-            float e = t / 14;
-            for (int i = 0; i <= 56; i++) { float f = i / 56f, a = f * TAU * 3 + t * 0.8f, q = (2.1f - 0.8f * f) * (0.5f + 0.5f * ease(t / 3)) * (1 - 0.5f * e); m.point(1.8f + f * 0.9f, cos(a) * q - 0.3f, sin(a) * q + 0.4f, 0.1f * (1 - e * e), alpha(blend(RED, HOT, frac(f * 4 - t * 0.2f)), 1 - e * e)); }
+        if (t < 12) {                                                                              // the spare coil whipping round off the shoulder
+            float e = t / 12;
+            for (int i = 0; i <= 40; i++) { float f = i / 40f, a = f * TAU * 2 + t * 0.8f, q = (1.6f - 0.6f * f) * (0.5f + 0.5f * ease(t / 3)) * (1 - 0.4f * e); m.point(2.2f + f * 0.9f, cos(a) * q - 0.2f, hookSide(2.2f, L) + sin(a) * q, 0.24f * (1 - e * e), alpha(blend(RED, HOT, frac(f * 4 - t * 0.2f)), 1 - e * e)); }
             m.ribbon(RIBBON, false, 0, 0.5f);
+            flash(m, 2.2f, -0.2f, hookSide(2.2f, L), 1.0f, t / 7, 2);
         }
         float e = (t - 5) / 12;
         if (e > 0) {
-            loop(m, L - 0.3f, 0, 0, 0, 1.5f * ease(e * 2), t * 0.12f, 6, 0.1f, alpha(blend(RED, HOT, 0.25f), left));
-            m.sign(CRACK, false, L - 0.05f, 0, 0, -1, 0, 0, 1.8f * ease(e * 3), 1.2f, alpha(DIRT, left));
-            for (int i = 0, n = m.some(7, 5); i < n; i++) { float a = i * TAU / n + 0.4f, c = cos(a), d = sin(a), g = ease(e * 3) * left; nail(m, L - 0.15f, c * 0.45f, d * 0.45f, -0.45f, c, d, 1.5f * g, a, (1 - clamp(e)) * g); }
-            if (e < 1) { flash(m, L - 0.2f, 0, 0, 2.0f, e, 6); loop(m, L - 0.15f, 0, 0, 0, 2.2f * ease(e), 0.8f, 6, 0.18f * (1 - e), alpha(HOT, 1 - e)); }
+            m.sign(CRACK, false, L - 0.05f, 0, 0, -1, 0, 0, 2.6f * ease(e * 3), 1.2f, alpha(DIRT, left));
+            for (int i = 0, n = m.some(7, 5); i < n; i++) { float a = i * TAU / n + 0.4f, c = cos(a), d = sin(a), g = ease(e * 3) * left; nail(m, L - 0.15f, c * 0.6f, d * 0.6f, -0.45f, c, d, 2.4f * g, a, (1 - clamp(e)) * g); }
+            if (e < 1) { flash(m, L - 0.2f, 0, 0, 2.6f, e, 6); loop(m, L - 0.15f, 0, 0, 0, 3.0f * ease(e), 0.8f, 6, 0.3f * (1 - e), alpha(HOT, 1 - e)); }
         }
     }
+    /** How far to the right of the line the hook and its wire are at x: wide at the hand, on the line at the mark. */
+    private static float hookSide(float x, float L) { float f = clamp(x / L); return 2.4f * (1 - f * f); }
 
     // ------------------------------------------------------------------ Nail Lance
     /** The five nails of a hand come round, twist into one lance and drive the whole line. */
@@ -369,10 +373,10 @@ final class NailSpells extends MagicArt {
         else put(m, CLAW, -9, 0, 0, 1, 0, 0, 0, 1, 0, 0);
         put(m, TWIST, root, 0, 0, 1, 0, 0, 0, cos(t * 0.8f), sin(t * 0.8f), (tip - root) / 76 * left * smooth((t - 1) / 3));
         for (int k = 0; k < 5; k++) {                                                              // the nails stretched out from the fingers to the lance
-            for (int i = 0; i <= 12; i++) { float f = i / 12f, x = mix(1.2f, root + 0.8f, f), a = k * TAU / 5 + x * 0.75f - t * 0.55f, q = mix(1.5f, 0.8f, f) * (1 - 0.2f * go); m.point(x, cos(a) * q, sin(a) * q, 0.17f * (0.4f + f), alpha(blend(PLUM, IVORY, f), left * smooth(t / 3) * (1 - smooth((t - 8) / 6)))); }
+            for (int i = 0; i <= 12; i++) { float f = i / 12f, x = mix(1.2f, root + 0.8f, f), a = k * TAU / 5 + x * 0.75f - t * 0.55f, q = mix(2.6f, 0.9f, f) * (1 - 0.2f * go); m.point(x, cos(a) * q, sin(a) * q, 0.26f * (0.4f + f), alpha(blend(PLUM, IVORY, f), left * smooth(t / 3) * (1 - smooth((t - 8) / 6)))); }
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
-        for (int k = 0; k < 4; k++) { float e = (t - 3 - k * 2.2f) / 7; if (e > 0 && e < 1) loop(m, 2.5f + (L - 3) * k / 4f, 0, 0, 0, 0.8f + 1.8f * ease(e), k, 5, 0.16f * (1 - e), alpha(blend(ROSE, PLUM, e), 1 - e * e)); }
+        for (int k = 0; k < 4; k++) { float e = (t - 3 - k * 2.2f) / 7; if (e > 0 && e < 1) loop(m, 2.5f + (L - 3) * k / 4f, 0, 0, 0, 1.0f + 2.2f * ease(e), k, 5, 0.3f * (1 - e), alpha(blend(ROSE, PLUM, e), 1 - e * e)); }
         float e = (t - 6) / 9;
         if (e > 0 && e < 1) { for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * TAU / n, c = cos(a), d = sin(a), q = 0.3f + 1.4f * ease(e); thorn(m, tip - 0.5f, c * q, d * q, 0.5f * (1 - e), c * 1.0f * (1 - e * e), d * 1.0f * (1 - e * e), 0.13f * (1 - e), PLUM, IVORY); } sparks(m, tip - 0.2f, 0, 0, 1.8f, e, 16, 12, WHITE, ROSE); m.light(tip, 0, 0, 1.3f, ROSE, 1 - e); }
     }

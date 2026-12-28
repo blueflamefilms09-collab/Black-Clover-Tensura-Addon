@@ -16,7 +16,8 @@ Figures and pictures: none. Every spike is faceted procedural geometry (the appr
 All spells are original to the mod: page descriptions, server code, SpikeFlow.java, docs/attributes/spike_rebuild.md, docs/magic/pages15_batch8.md. No Black Clover wiki page for Spike Magic was found (English and Japanese web search; none in .github/wiki).
 
 ## not happy with
-- From behind, spike_snare, spike_garden and attribute_field are small at 8 to 10 blocks; they match the radius the server hurts.
-- The eruption line is straight ahead, so from behind the pillars overlap each other; the V of side spikes is what shows.
+- spike_snare, spike_garden and attribute_field are now taller and thicker; their width still follows what the server hurts, so far away they stay modest.
+- The eruption line is straight ahead: pillars now lean left and right in turn and climb higher, but from straight behind they still read as one fan.
+- The drawn eruption and wall are taller than or differ from the real pillar props standing with them; not seen together.
 - spike_vault puts a lot of earth and steel right under the caster for a third-person camera.
 - Seen only in the preview tool, not in the game: first-person view, slopes, motion, sound.

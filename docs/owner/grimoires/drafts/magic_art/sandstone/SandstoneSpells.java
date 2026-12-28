@@ -221,16 +221,26 @@ final class SandstoneSpells extends MagicArt {
 
     private static float cutY(float a) { return -0.45f - 0.85f * a / 1.15f; }      // high on the left, low on the right
 
-    /** Sandstone Hurl: a rough lump of banded rock as tall as a man's chest, tumbling, with splinters circling it. */
+    /** The lump's throw: off the right shoulder and lobbed over your head into the line. */
+    private static float lobY(float x, float len) { float f = clamp((x - 1.9f) / Math.max(1, len - 1.9f)); return 0.5f * (1 - f) + 2.2f * sin(PI * f); }
+    private static float lobZ(float x, float len) { float f = clamp((x - 1.9f) / Math.max(1, len - 1.9f)); return 2.0f * (1 - f) * (float) Math.sqrt(1 - f); }
+
+    /** Sandstone Hurl: a great lump of banded rock lobbed in an arc, tumbling, with splinters circling it. */
     private void hurl(MagicMesh m, float t, float dur, float len, float p) {
-        float f = clamp(t / dur), x = 1.9f + (len - 1.9f) * f, s = p * 2.0f * (0.45f + 0.55f * ease(t / 2.5f)), left = 1 - smooth((t - dur + 2) / 2);
-        if (t < 8) { float k = t / 8; for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = i * TAU / n - 0.6f, d = 0.4f + 1.7f * ease(k); toss(m, CHUNK, 1.9f, sin(a) * d * 0.7f - 1.2f * k * k, cos(a) * d, 0.55f * (1 - k), k * 5 + i, a, k * 3, 1); }
-            for (int i = 0; i < 2; i++) dust(m, 1.9f, -0.5f, (i * 2 - 1) * (0.8f + k), 0.6f + 0.5f * k, 0.8f * (1 - k), i, t, -1.6f); }
-        toss(m, CHUNK, x, 0.06f * sin(t * 1.3f), 0, s, t * 0.55f, t * 0.3f, t * 0.2f, left);
-        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + t * 0.5f, q = 1.55f * p; toss(m, i == 0 ? CUBE : CHUNK, Math.max(1.7f, x - 0.4f - 0.25f * i), sin(a) * q, cos(a) * q, 0.6f * p, a * 2, i, a, left); }
-        whirl(m, Math.max(1.9f, x - 0.4f), -0.2f, 0, 1.4f * p, t * 0.5f, 3.4f, 0.5f, 0.26f, OCHRE, PALE, left, t * 0.2f);
-        for (int i = 1, n = m.some(6, 3); i <= n; i++) { float q = x - i * 0.95f; if (q < 1.6f) break; dust(m, q, -0.05f * i + 0.15f * sin(i * 2.3f + t), 0.25f * sin(i * 3.1f - t), p * (0.45f + 0.08f * i), 0.75f * (1 - i / (n + 1f)) * left, i, t, AIR); }
-        for (int i = 0, n = m.some(10, 5); i < n; i++) { float g = frac(t * 0.13f + i * 0.37f), q = x - g * 4.5f; if (q > 1.5f) toss(m, CUBE, q, (rnd(i, 1) - 0.5f) * 0.8f - 1.2f * g * g, (rnd(i, 2) - 0.5f) * 1.1f, 0.17f * (1 - g), t + i, i, t * 0.5f, left); }
+        float f = clamp(t / dur), x = 1.9f + (len - 1.9f) * f, s = p * 2.6f * (0.45f + 0.55f * ease(t / 2.5f)), left = 1 - smooth((t - dur + 2) / 2);
+        float y = lobY(x, len), z = lobZ(x, len);
+        if (t < 8) { float k = t / 8; for (int i = 0, n = m.some(9, 5); i < n; i++) { float a = i * TAU / n - 0.6f, d = 0.6f + 2.2f * ease(k); toss(m, CHUNK, 1.9f, sin(a) * d * 0.8f - 1.2f * k * k, cos(a) * d, 0.8f * (1 - k), k * 5 + i, a, k * 3, 1); }
+            for (int i = 0; i < 2; i++) dust(m, 1.9f, -0.5f, (i * 2 - 1) * (1.0f + k), 0.8f + 0.7f * k, 0.8f * (1 - k), i, t, -1.6f); }
+        toss(m, CHUNK, x, y + 0.06f * sin(t * 1.3f), z, s, t * 0.55f, t * 0.3f, t * 0.2f, left);
+        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + t * 0.5f, q = 2.0f * p, at = Math.max(1.7f, x - 0.4f - 0.25f * i); toss(m, i == 0 ? CUBE : CHUNK, at, lobY(at, len) + sin(a) * q, lobZ(at, len) + cos(a) * q, 0.85f * p, a * 2, i, a, left); }
+        for (int side = 0; side < 2; side++) {                                                          // two tails of grit that trace the arc
+            float tail = Math.max(1.6f, x - 7);
+            if (x - tail < 0.3f) break;
+            for (int k = 0; k < 10; k++) { float g = k / 9f, q = tail + (x - 0.5f - tail) * g; X[k] = q; Y[k] = lobY(q, len) + (side - 0.5f) * 0.3f; Z[k] = lobZ(q, len) + (side - 0.5f) * 2.2f * p * (1 - 0.4f * g); W[k] = 0.08f + 0.55f * p * g; }
+            stream(m, 10, OCHRE, PALE, left, t * 0.14f + side * 0.4f);
+        }
+        for (int i = 1, n = m.some(6, 3); i <= n; i++) { float q = x - i * 1.1f; if (q < 1.6f) break; dust(m, q, lobY(q, len) + 0.15f * sin(i * 2.3f + t), lobZ(q, len) + 0.25f * sin(i * 3.1f - t), p * (0.65f + 0.12f * i), 0.75f * (1 - i / (n + 1f)) * left, i, t, AIR); }
+        for (int i = 0, n = m.some(10, 5); i < n; i++) { float g = frac(t * 0.13f + i * 0.37f), q = x - g * 4.5f; if (q > 1.5f) toss(m, CUBE, q, lobY(q, len) + (rnd(i, 1) - 0.5f) * 1.2f - 1.2f * g * g, lobZ(q, len) + (rnd(i, 2) - 0.5f) * 1.8f, 0.28f * (1 - g), t + i, i, t * 0.5f, left); }
     }
 
     // ------------------------------------------------------------------ on the ground
@@ -492,6 +502,7 @@ final class SandstoneSpells extends MagicArt {
         for (int i = 0; i < 4; i++) dust(m, 0.2f * sin(i * 3f), -0.5f + i * 0.55f * ease(h * 2), 0.2f * cos(i * 3f), R * (0.28f + 0.09f * i) * (0.5f + ease(h * 2.5f) * 0.6f), 0.9f * left, i, t, -1);
         for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = i * TAU / n + 0.8f; dust(m, cos(a) * R * (0.5f + 0.5f * ease(h)), -0.6f, sin(a) * R * (0.5f + 0.5f * ease(h)), R * (0.25f + 0.2f * h), 0.75f * left, i + 8, t, -1); }
         rubble(m, 0, -0.2f, 0, R * 1.35f, R * 0.9f, 0.55f, h, 14, 4, -1);
+        for (int i = 0; i < 3; i++) toss(m, i == 0 ? CUBE : CHUNK, (i - 1) * 1.1f * g, -0.5f + (i == 0 ? 3.6f : 2.5f) * sin(PI * clamp(h * 1.1f)), (i - 1) * 0.9f * g, (i == 0 ? 1.3f : 1.0f) * left, t * 0.3f + i, i, t * 0.2f, 1);   // the heart of the lump leaps high
     }
 
     /** Sandstone Leap, taking off: a block of temple stone thrusts up from under the feet and throws its rider forward (+x). */
@@ -524,16 +535,16 @@ final class SandstoneSpells extends MagicArt {
     /** Sandstone Sphinx: where the guardian takes form, a dais of temple inlay opens and a great sphinx of banded stone heaves out of the ground, then its outer shell pours off. */
     private void sphinxRise(MagicMesh m, float t, float dur) {
         final float G = -1;
-        float shed = clamp((t - 13) / 9), up = ease(t / 8), g = ease(t / 4), rear = sin(PI * clamp((t - 7) / 7)), sunk = (1 - up) * 2.5f, s = 1.15f;
-        square(m, 0, G + 0.03f, 0, 2.2f * g, 0.26f, ORANGE, 0, 1 - shed); square(m, 0, G + 0.04f, 0, 1.95f * g, 0.14f, BLUE, 0, 1 - shed); square(m, 0, G + 0.05f, 0, 1.6f * g, 0.16f, PALE, PI / 4 + t * 0.04f, 1 - shed);
-        for (int e = -1; e <= 1; e += 2) rise(m, OBELISK, 1.2f, G - 2.6f * shed * shed, e * 1.75f, 0.8f, 0, 0, ease(t / 6), 53, 1 - smooth((shed - 0.6f) / 0.4f));
-        if (up > 0.02f && shed < 1) {
-            PaintFigure.rest(); PaintFigure.bend(1, -0.22f * rear + 0.3f * (1 - up), 0, 0); PaintFigure.bend(2, -0.75f * rear, 0, 0); PaintFigure.bend(3, -0.45f * rear, 0, 0); PaintFigure.bend(5, 0, 0.35f * sin(t * 0.5f), 0);
-            SPHINX.draw(m, 0.1f * sin(t * 2.5f) * (1 - up), G - sunk, 0.08f * sin(t * 3.1f) * (1 - up), s / 16, -PI / 2, 0, sunk - 0.02f, 99, 0.05f, alpha(WHITE, 1 - smooth(shed * 1.1f)));
+        float shed = clamp((t - 16) / 6), up = ease(t / 6), g = ease(t / 4), sunk = (1 - up) * 3.2f, s = 1.9f, turn = smooth((t - 6) / 8);
+        square(m, 0, G + 0.03f, 0, 2.6f * g, 0.3f, ORANGE, 0, 1 - shed); square(m, 0, G + 0.04f, 0, 2.3f * g, 0.16f, BLUE, 0, 1 - shed); square(m, 0, G + 0.05f, 0, 1.9f * g, 0.18f, PALE, PI / 4 + t * 0.04f, 1 - shed);
+        for (int e = -1; e <= 1; e += 2) rise(m, OBELISK, 2.3f, G - 2.6f * shed * shed, e * 2.7f, 0.85f, 0, 0, ease(t / 6), 53, 1 - smooth((shed - 0.6f) / 0.4f));
+        if (up > 0.02f && shed < 1) {                                                                   // shown from its side, so the lion's back, haunch and paws read; the face turns to you
+            PaintFigure.rest(); PaintFigure.bend(1, 0.3f * (1 - up), -0.75f * turn, 0); PaintFigure.bend(5, 0, 0.22f * sin(t * 0.5f), 0);
+            SPHINX.draw(m, 0.1f * sin(t * 2.5f) * (1 - up), G - sunk, 0.08f * sin(t * 3.1f) * (1 - up) - 0.1f, s / 16, -PI / 2 + 1.05f, 0, sunk - 0.02f, 99, 0.05f, alpha(WHITE, 1 - smooth(shed * 1.1f)));
         }
-        if (t < 11) for (int i = 0, n = m.some(6, 3); i < n; i++) whirl(m, 0, G + 0.1f, 0, 2.0f - 0.1f * i, i * TAU / n + t * 0.55f, 2.2f, 1.0f + 0.3f * i, 0.42f, OCHRE, PALE, g * (1 - smooth((t - 7) / 4)), t * 0.25f);
+        if (t < 11) for (int i = 0, n = m.some(4, 3); i < n; i++) whirl(m, 0, G + 0.1f, 0, 3.0f - 0.1f * i, i * TAU / n + t * 0.55f, 1.7f, 0.5f + 0.25f * i, 0.34f, OCHRE, PALE, g * (1 - smooth((t - 5) / 4)), t * 0.25f);
         if (t > 1 && t < 17) { float h = (t - 1) / 16; rubble(m, 0, G + 0.2f, 0, 2.7f, 0.8f, 0.34f, h, 10, 3, G); for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = i * TAU / n; dust(m, cos(a) * 1.7f, G + 0.35f, sin(a) * 1.7f, 0.5f + 0.5f * h, 0.8f * (1 - h), i, t, G); } }
-        if (t > 8 && t < 18) { float h = (t - 8) / 10; square(m, 0, G + 0.07f, 0, 1.5f + 2.2f * ease(h), 0.18f * (1 - h), GOLD, 0, 1 - h); sparks(m, -1.2f, G + 2.2f, 0, 1.3f, h, 10, 7, PALE, GOLD); }
+        if (t > 8 && t < 18) { float h = (t - 8) / 10; square(m, 0, G + 0.07f, 0, 1.9f + 2.2f * ease(h), 0.2f * (1 - h), GOLD, 0, 1 - h); sparks(m, -1.2f, G + 3.2f, 0, 1.3f, h, 10, 7, PALE, GOLD); }
         if (shed > 0) pour(m, t, shed, G);
     }
 

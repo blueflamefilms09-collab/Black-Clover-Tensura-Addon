@@ -31,7 +31,7 @@ def paint(f, light):
                     if g.random() < .5: a += int(np.sign(da)) if g.random() < .7 else int(g.integers(-1, 2))
                     else: b += int(np.sign(db)) if g.random() < .7 else int(g.integers(-1, 2))
     if art == 'iris':
-        r = np.maximum(np.abs(x - (w - 1) / 2) / (w / 2), np.abs(y - (h - 1) / 2) / (h / 2)); v = np.where(r > .76, .08, np.where(r > .5, .45, .72)) + (g.random((h, w)) - .5) * .22 + .12 * (y > h / 2) * (r <= .76)
+        r = np.maximum(np.abs(x - (w - 1) / 2) / (w / 2), np.abs(y - (h - 1) / 2) / (h / 2)); v = np.where(r > .88, .1, np.where(r > .5, .55, .74)) + (g.random((h, w)) - .5) * .22 + .12 * (y > h / 2) * (r <= .76)
         out = flat(v)
     if art == 'pupil':
         out = flat(.1 + (g.random((h, w)) - .5) * .1)
@@ -73,7 +73,7 @@ def ball(body, caps=2):
         c(body, 0, 0, m, s, s, t, 'white', 'sclera'); c(body, 0, 0, -m, s, s, t, 'white', 'back')
 
 def iris(gz, z):
-    c(gz, 0, 0, z + .25, 6.4, 6.4, .5, 'iris', 'iris'); c(gz, 0, 0, z + .7, 2.2, 4.4, .4, 'ink', 'pupil'); c(gz, 1.5, 1.4, z + 1.0, 1.3, 1.3, .3, 'white', 'glint')
+    c(gz, 0, 0, z + .25, 7.8, 7.8, .5, 'iris', 'iris'); c(gz, 0, 0, z + .7, 4.6, 5.6, .4, 'ink', 'pupil'); c(gz, 1.7, 1.8, z + 1.0, 1.8, 1.8, .3, 'white', 'glint')
 
 def nerve(body, n, z0):
     p = body; z = z0
@@ -89,7 +89,7 @@ model('eyeball_big'); body = bone('body', -1, 0, 0, 0); ball(body); gz = bone('g
 # the plain flying eye (several shown)   joints 0 body, 1 gaze, 2 3 nerve
 model('eyeball_mid'); body = bone('body', -1, 0, 0, 0); ball(body, 1); gz = bone('gaze', body, 0, 0, 0); iris(gz, 6.2); nerve(body, 2, -5.8)
 # the tiny eye of the swarm   joints 0 body, 1 nerve
-model('eyeball_tiny'); body = bone('body', -1, 0, 0, 0); c(body, 0, 0, 0, 10, 10, 10, 'white', 'back'); c(body, 0, 0, 5.3, 6, 6, .6, 'iris', 'iris'); c(body, 0, 0, 5.9, 2.4, 4, .5, 'ink', 'pupil')
+model('eyeball_tiny'); body = bone('body', -1, 0, 0, 0); c(body, 0, 0, 0, 10, 10, 10, 'white', 'back'); c(body, 0, 0, 5.3, 8, 8, .6, 'iris', 'iris'); c(body, 0, 0, 5.9, 4.8, 5.8, .5, 'ink', 'pupil'); c(body, 1.7, 1.8, 6.3, 1.9, 1.9, .3, 'white', 'glint')
 t = bone('nerve1', body, 0, 0, -5); c(t, 0, 0, -8, 3, 3, 6, 'nerve', 'nerve'); c(t, 0, 0, -13, 1.8, 1.8, 5, 'nerve', 'nerve')
 
 # an eye with lids that open and close   joints 0 body, 1 gaze, 2 upper lid, 3 lower lid   (turn lid: upper +x closes, lower -x closes)

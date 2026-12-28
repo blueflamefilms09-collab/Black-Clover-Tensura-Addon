@@ -95,18 +95,26 @@ final class SnowSpells extends MagicArt {
 
     // ------------------------------------------------------------------ 0 Snow Bullet: a big packed voxel snowball with a comet tail and a spiral of flakes
     private static void bullet(MagicMesh m, float t, float dur, float len, float p) {
-        float head = 1.6f + Math.max(0, len - 1.6f) * clamp(t / dur), left = 1 - smooth((t - dur + 3) / 3), d = 1.6f * p, back = Math.min(head - 1.2f, 5.5f), speed = Math.max(0.5f, (len - 1.6f) / dur);
+        float head = 1.6f + Math.max(0, len - 1.6f) * clamp(t / dur), left = 1 - smooth((t - dur + 3) / 3), far = clamp(head / Math.max(1, len)), d = 1.6f * p * (1 + 0.8f * far), back = Math.min(head - 1.2f, 5.5f), speed = Math.max(0.5f, (len - 1.6f) / dur);
         float open = t / 7;
         if (open < 1) { flake(m, 1.9f, 0, 0, 1, 0, 0, (0.6f + 1.5f * ease(open)) * p, t * 0.12f, 1 - open * open, false); m.wave(2.1f, 0, 0, 1, 0, 0, 2.2f * p, open, 0xFFBFE4FF); }
         for (int k = 0; k < 3; k++) { float x = 3.2f + 4.2f * k, age = (t - (x - 1.6f) / speed) / 9; if (x < len - 1 && age > 0 && age < 1) { hoop(m, x, 0, 0, 1, 0, 0, (0.7f + 1.0f * ease(age)) * p, 0.17f * p * (1 - age), 0.09f * (1 - age), t * 0.05f, 22, ICE, WHITE, 1);
                 for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + k, q = (0.9f + 1.1f * ease(age)) * p; heap(m, x, cos(a) * q, sin(a) * q, 0.14f * p * (1 - age), 1, LOW, WHITE, i); } } }
         BALL.draw(m, head, 0, 0, d / 16, PI / 2, t * 0.55f, -99, 99, 0.1f, 0xFFFFFFFF);
-        for (int k = 0; k < 3; k++) { float a = k * TAU / 3 + t * 0.7f, q = 1.25f * p * smooth(t / 3), x = head - 0.5f; if (x > 2.0f) BALL.draw(m, x, sin(a) * q, cos(a) * q, d * 0.36f / 16 * left, a, t * 0.8f, -99, 99, 0.1f, 0xFFFFFFFF);
-            for (int i = 0; i <= 6; i++) { float f = i / 6f, b = a - 1.9f * f; m.point(Math.max(1.6f, x - 2.4f * f), sin(b) * q, cos(b) * q, 0.14f * p * (1 - f), alpha(i < 2 ? WHITE : PALE, (1 - f) * left)); } m.ribbon(SOFT, false, 0, 0.5f); }
-        for (int i = 0, n = m.some(10, 5); i < n; i++) { float f = (i + frac(t * 0.21f)) / n, x = head - back * f - 0.45f * d; if (x > 1.3f) puff(m, x, 0.14f * p * sin(i * 2.1f + t * 0.3f), 0.14f * p * cos(i * 2.7f), d * (0.55f - 0.25f * f), LOW, WHITE, 0.85f * (1 - f) * left, i, t); }
+        for (int k = 0; k < 3; k++) { float a = k * TAU / 3 + t * 0.7f, q = p * (1.25f + 2.3f * far) * smooth(t / 3), x = head - 0.5f; if (x > 2.0f) BALL.draw(m, x, sin(a) * q, cos(a) * q, d * 0.52f / 16 * left, a, t * 0.8f, -99, 99, 0.1f, 0xFFFFFFFF);
+            for (int i = 0; i <= 6; i++) { float f = i / 6f, b = a - 1.9f * f; m.point(Math.max(1.6f, x - 2.4f * f), sin(b) * q, cos(b) * q, 0.3f * p * (1 - f), alpha(i < 2 ? WHITE : PALE, (1 - f) * left)); } m.ribbon(SOFT, false, 0, 0.5f); }
+        for (int i = 0, n = m.some(10, 5); i < n; i++) { float f = (i + frac(t * 0.21f)) / n, x = head - back * f - 0.45f * d; if (x > 1.3f) puff(m, x, 0.14f * p * sin(i * 2.1f + t * 0.3f), 0.14f * p * cos(i * 2.7f), p * (0.85f - 0.4f * f), LOW, WHITE, 0.85f * (1 - f) * left, i, t); }
         wake(m, t, 2.6f, Math.min(head - 1.5f, len - 1.5f), speed, p, 0.65f * left + 0.35f);
         for (int k = 0; k < 3; k++) for (int i = 0, n = m.some(7, 3); i < n; i++) { float f = (i + 0.3f) / n, x = head - back * 1.2f * f, a = k * TAU / 3 + x * 1.1f - t * 0.2f, q = d * (0.6f + 0.75f * f); if (x > 1.5f) faceFlake(m, x, cos(a) * q, sin(a) * q, 0.3f * p * (1 - 0.4f * f), t * 0.2f + i, left * (1 - f * 0.6f), true); }
         for (int k = 0; k < 4; k++) { float a = k * PI / 2 + 0.6f; for (int i = 0; i <= 8; i++) { float f = i / 8f, x = head - back * 1.4f * f, q = d * (0.45f + 0.75f * f); m.point(Math.max(1.4f, x), sin(a) * q * 0.7f, cos(a) * q, 0.28f * p * (1 - f), alpha(k % 2 == 0 ? PALE : WHITE, (1 - f) * left)); } m.ribbon(SOFT, false, 0, 0.5f); }
+        if (head > 2.5f) star(m, head - 0.45f * d, (1.9f + 2.3f * far) * p * smooth(t / 3), t * 0.16f, left);
+    }
+    /** The crystal star the bullet rides in: six cut-ice arms with side twigs, deep blue in the shade so it stands against the sky. */
+    private static void star(MagicMesh m, float x, float r, float spin, float left) {
+        if (r * left < 0.05f) return;
+        for (int i = 0; i < 6; i++) { float a = spin + i * TAU / 6, c = cos(a), s = sin(a);
+            point3(m, x, c * r * 0.2f, s * r * 0.2f, -r * 0.4f, c * r * 0.85f, s * r * 0.85f, 0.19f * r * left, 0.2f, 0.3f, 0.45f, 4, a, DEEP, WHITE, 1);
+            for (int k = -1; k <= 1; k += 2) { float o = a + k * 0.9f; point3(m, x - r * 0.21f, c * r * 0.55f, s * r * 0.55f, -r * 0.2f, cos(o) * r * 0.36f, sin(o) * r * 0.4f, 0.1f * r * left, 0.3f, 0.35f, 0.45f, 4, o, ICE, PALE, 1); } }
     }
     /** Snow left hanging where a shot has passed: it spreads wide of the path and thins away. */
     private static void wake(MagicMesh m, float t, float from, float to, float speed, float p, float left) {
@@ -209,10 +217,10 @@ final class SnowSpells extends MagicArt {
         float go = ease(t / 8), head = len * go, left = 1 - smooth((t - dur + 9) / 9), wave = 1 - smooth((t - 9) / 7);
         float end = Math.max(0.5f, Math.min(head, len - 1.3f));
         for (int k = -1; k <= 1; k += 2) {
-            for (int i = 0; i <= 18; i++) { float x = end * i / 18f, lump = 0.72f + 0.34f * sin(x * 2.9f + k) + 0.22f * sin(x * 5.3f - k * 2), h = 0.62f * p * lump * smooth(i / 2f) * smooth((18.5f - i) / 3f) * left, z = k * (1.05f + 0.16f * sin(x * 1.9f + k)) * p;
-                m.node(x, -1.0f, z - k * 0.5f, 0.3f, 0.3f, alpha(RIM, left)); m.node(x, -1.0f + h * 0.8f, z - k * 0.18f, 0.4f, 0.4f, alpha(blend(RIM, WHITE, (lump - 0.3f) * 1.3f), left)); m.node(x, -1.0f + h, z + k * 0.12f, 0.5f, 0.5f, alpha(blend(PALE, WHITE, (lump - 0.4f) * 2), left)); m.node(x, -1.0f, z + k * 0.62f, 0.3f, 0.3f, alpha(SHADE, left)); }
-            m.net(MOON, false, 4);
-            for (int i = 0, n = m.some(9, 5); i < n; i++) { float x = end * (i + 0.5f) / n + 0.35f * (rnd(i, k + 2) - 0.5f), g = ease((head - x) / 1.6f) * left; if (i % 3 == 0) stone(m, x, -0.75f, k * (1.65f + 0.3f * rnd(i, 6)) * p, 0.17f * g, i + k, i * 2, SHADE, WHITE); else heap(m, x, -0.78f, k * (0.95f + 0.45f * rnd(i, 5)) * p, (0.2f + 0.24f * rnd(i, k + 3)) * p * g, 0.9f, LOW, WHITE, i * 2 + k); }
+            for (int i = 0, n = m.some(10, 7); i < n; i++) { float x = 1.4f + Math.max(0, end - 1.4f) * i / (n - 1f), g = ease((head - x) / 1.6f + 0.25f) * left, q = (0.52f + 0.4f * rnd(i, k + 3)) * p * g * (0.7f + 0.3f * smooth(i / 2f));
+                heap(m, x, -1.0f + q * 0.15f, k * (1.15f + 0.16f * sin(x * 1.9f + k)) * p, q, 0.7f, LOW, WHITE, i * 2 + k);
+                if (i % 3 == 0) heap(m, x + 0.55f, -0.98f, k * (1.65f + 0.25f * rnd(i, 5)) * p, q * 0.5f, 0.7f, SHADE, PALE, i * 5 + k);
+                if (i % 4 == 2) stone(m, x + 0.4f, -1.0f + q, k * 1.1f * p, 0.16f * g, i + k, i * 2, SHADE, WHITE); }
         }
         for (int k = -1; k <= 1; k += 2) { for (int i = 0; i <= 10; i++) { float x = head * i / 10f; m.point(x, -0.96f, k * 0.3f * p, 0.09f, alpha(ICE, left * smooth(i / 3f))); } m.blade(SOFT, false, 0, 0.5f, 0, 0, 1); }
         if (wave > 0.03f) { for (int k = -1; k <= 1; k += 2) for (int i = 0, n = m.some(8, 5); i < n; i++) { float f = (i + 0.5f) / n, x = head - 3.8f * (1 - f), h = (0.25f + 1.35f * f * f) * p * wave, z = k * (0.75f + 0.75f * f + 0.25f * rnd(i, 8)) * p; if (x < 0.2f) continue;
@@ -231,9 +239,9 @@ final class SnowSpells extends MagicArt {
         for (int i = 0; i < 6; i++) { float a = i * TAU / 6, l = r * grow, lift = end * (0.6f + 0.8f * rnd(i, 1));
             petal(m, 0, 0.07f + lift, 0, a, l, 0.30f * (0.8f + 0.2f * hit), 0.24f, left);
             for (int k = 0; k < 2; k++) { float f = 0.36f + 0.28f * k, bl = r * (0.34f - 0.09f * k) * ease((t - 8 - 4 * k) / 10); for (int s = -1; s <= 1; s += 2) petal(m, cos(a) * r * f * grow, 0.06f + lift, sin(a) * r * f * grow, a + s * 0.95f, bl, 0.17f, 0.14f, left); }
-            float tip = ease((t - 12 - i) / 7), h = (1.6f + 0.8f * hit) * tip * left;
-            if (h > 0.03f) { float x = cos(a) * r * 0.96f, z = sin(a) * r * 0.96f; point3(m, x, 0, z, cos(a) * 0.28f * h, h * 1.2f, sin(a) * 0.28f * h, 0.36f * tip, 0.12f, 0.25f, 0.8f, 6, a, DEEP, WHITE, 1);
-                for (int s = -1; s <= 1; s += 2) point3(m, x - sin(a) * s * 0.28f, 0, z + cos(a) * s * 0.28f, -sin(a) * s * 0.3f * h, h * 0.6f, cos(a) * s * 0.3f * h, 0.2f * tip, 0.12f, 0.25f, 0.8f, 4, a, ICE, PALE, 1); } }
+            float tip = ease((t - 12 - i) / 7), h = (2.4f + 0.9f * hit) * tip * left;
+            if (h > 0.03f) { float x = cos(a) * r * 0.96f, z = sin(a) * r * 0.96f; point3(m, x, 0, z, cos(a) * 0.28f * h, h * 1.1f, sin(a) * 0.28f * h, 0.55f * tip, 0.12f, 0.25f, 0.8f, 6, a, DEEP, WHITE, 1);
+                for (int s = -1; s <= 1; s += 2) point3(m, x - sin(a) * s * 0.28f, 0, z + cos(a) * s * 0.28f, -sin(a) * s * 0.3f * h, h * 0.6f, cos(a) * s * 0.3f * h, 0.3f * tip, 0.12f, 0.25f, 0.8f, 4, a, ICE, PALE, 1); } }
         if (t >= 20 && beat < 0.8f) { float o = 0.8f + (r - 0.8f) * ease(beat * 1.4f), fade = (1 - smooth((beat - 0.35f) / 0.45f)) * left;
             for (int layer = 0; layer < 2; layer++) { for (int i = 0; i <= 6; i++) { float a = i * TAU / 6 + TAU / 12, q = o * (layer == 0 ? 1 : 0.86f);
                     m.node(cos(a) * q * 0.9f, 0.12f, sin(a) * q * 0.9f, 0.5f, 0.5f, alpha(ICE, 0)); m.node(cos(a) * q, 0.18f, sin(a) * q, 0.5f, 0.5f, alpha(layer == 0 ? WHITE : PALE, fade)); m.node(cos(a) * q, 1.25f - 0.5f * layer, sin(a) * q, 0.5f, 0.5f, alpha(DEEP, fade * 0.85f)); }
@@ -241,7 +249,9 @@ final class SnowSpells extends MagicArt {
             for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + TAU / 12; faceFlake(m, cos(a) * o, 1.35f, sin(a) * o, 0.42f, t * 0.1f, fade, false); } }
         ripple(m, 0, 0.15f, 0, 0, 1, 0, r * 1.15f, t / 16, WHITE);
         for (int i = 0, n = m.some(18, 9); i < n; i++) { float f = frac(rnd(i, 2) + t * 0.012f), a = i * 2.39996f + t * 0.015f, q = r * (float) Math.sqrt(rnd(i, 3)); faceFlake(m, cos(a) * q, 0.2f + 2.6f * f, sin(a) * q, 0.14f + 0.08f * rnd(i, 4), t * 0.05f + i, sin(PI * f) * left * grow, i % 3 != 0); }
-        faceFlake(m, 0, 3.3f + 0.15f * sin(t * 0.08f), 0, (1.05f + 0.3f * hit) * grow, t * 0.04f, left, false);
+        float core = ease((t - 6) / 10) * left;
+        if (core > 0.03f) { point3(m, 0, 0, 0, 0, 2.7f * core, 0, 0.55f * core, 0.3f, 0.45f, 0.8f, 6, t * 0.02f, DEEP, WHITE, 1); for (int i = 0; i < 4; i++) { float a = i * PI / 2 + 0.5f; point3(m, cos(a) * 0.3f, 0, sin(a) * 0.3f, cos(a) * 0.7f * core, 1.3f * core, sin(a) * 0.7f * core, 0.3f * core, 0.25f, 0.4f, 0.8f, 5, a, ICE, PALE, 1); } }
+        faceFlake(m, 0, 3.5f + 0.15f * sin(t * 0.08f), 0, (1.6f + 0.4f * hit) * grow, t * 0.04f, left, false);
         if (end > 0) chunks(m, 0, 0.5f, 0, r, end, 24, 7, 0, 0.3f);
     }
     /** A flat tapered ray of ice lying on the ground with a raised spine. */
@@ -256,14 +266,14 @@ final class SnowSpells extends MagicArt {
     private static void whiteout(MagicMesh m, float t, float dur, float r) {
         float go = ease(t / 11), left = 1 - smooth((t / dur - 0.42f) / 0.55f), q = 0.8f + (r - 0.8f) * go;
         drifted(m, 0, 0.04f, 0, q * 0.3f, q, 36, PALE, WHITE, 0.9f * left, 5);
-        for (int layer = 0; layer < 2; layer++) { float at = q * (layer == 0 ? 1 : 0.9f), high = (layer == 0 ? 1.9f : 2.6f) * smooth(t / 5) * (0.5f + 0.5f * left); int n = m.some(36, 18);
+        for (int layer = 0; layer < 2; layer++) { float at = q * (layer == 0 ? 1 : 0.9f), high = (layer == 0 ? 1.1f : 1.4f) * smooth(t / 5) * (0.5f + 0.5f * left); int n = m.some(36, 18);
             for (int i = 0; i <= n; i++) { float a = i * TAU / n, c = cos(a), s = sin(a), wob = 1 + 0.18f * sin(a * 7 + t * 0.35f + layer * 2) + 0.14f * sin(a * 13 - t * 0.22f), h = high * wob;
                 m.node(c * at, 0.02f, s * at, 0.5f, 0.5f, alpha(layer == 0 ? SHADE : PALE, 0.95f * left)); m.node(c * at * 1.04f, h * 0.45f, s * at * 1.04f, 0.5f, 0.5f, alpha(WHITE, 0.75f * left)); m.node(c * at * 0.98f, h * 0.78f, s * at * 0.98f, 0.5f, 0.5f, alpha(layer == 0 ? PALE : WHITE, 0.6f * left)); m.node(c * at * 0.92f, h, s * at * 0.92f, 0.5f, 0.5f, alpha(WHITE, 0)); }
             m.net(SOFT, false, 4); }
-        for (int i = 0, n = m.some(26, 13); i < n; i++) { float a = i * TAU / n + t * 0.02f, h = 0.6f + 2.0f * rnd(i, 1); puff(m, cos(a) * q, h * smooth(t / 6), sin(a) * q, (0.6f + 0.55f * rnd(i, 2)) * (0.4f + 0.6f * go), LOW, WHITE, 0.85f * left, i, t); }
-        for (int i = 0, n = m.some(34, 16); i < n; i++) { float a = i * 2.39996f + t * 0.07f, at = q * (0.55f + 0.55f * rnd(i, 3)), h = 0.3f + 3.3f * rnd(i, 4); faceFlake(m, cos(a) * at, h, sin(a) * at, 0.16f + 0.16f * rnd(i, 5), t * 0.2f + i, left, i % 4 != 0); }
-        for (int i = 0, n = m.some(14, 8); i < n; i++) { float a = i * TAU / n + 0.1f, at = q * 1.02f, h = (0.9f + 0.8f * rnd(i, 6)) * left * smooth(t / 5); point3(m, cos(a) * at, 0, sin(a) * at, cos(a) * h * 0.75f, h, sin(a) * h * 0.75f, 0.34f * left, 0.1f, 0.3f, 0.7f, 5, a, LOW, WHITE, 1); }
-        ripple(m, 0, 0.6f, 0, 0, 1, 0, r * 1.2f, t / 14, WHITE); ripple(m, 0, 2.0f, 0, 0, 1, 0, r, (t - 3) / 14, PALE);
+        for (int i = 0, n = m.some(26, 13); i < n; i++) { float a = i * TAU / n + t * 0.02f, h = 0.25f + 0.8f * rnd(i, 1); puff(m, cos(a) * q, h * smooth(t / 6), sin(a) * q, (0.45f + 0.4f * rnd(i, 2)) * (0.4f + 0.6f * go), LOW, WHITE, 0.85f * left, i, t); }
+        for (int i = 0, n = m.some(34, 16); i < n; i++) { float a = i * 2.39996f + t * 0.07f, at = q * (0.55f + 0.55f * rnd(i, 3)), h = 0.2f + 2.4f * rnd(i, 4); faceFlake(m, cos(a) * at, h, sin(a) * at, 0.16f + 0.16f * rnd(i, 5), t * 0.2f + i, left, i % 4 != 0); }
+        for (int i = 0, n = m.some(14, 8); i < n; i++) { float a = i * TAU / n + 0.1f, at = q * 1.02f, h = (0.55f + 0.5f * rnd(i, 6)) * left * smooth(t / 5); point3(m, cos(a) * at, 0, sin(a) * at, cos(a) * h * 0.75f, h, sin(a) * h * 0.75f, 0.34f * left, 0.1f, 0.3f, 0.7f, 5, a, LOW, WHITE, 1); }
+        ripple(m, 0, 0.6f, 0, 0, 1, 0, r * 1.2f, t / 14, WHITE); ripple(m, 0, 1.2f, 0, 0, 1, 0, r, (t - 3) / 14, PALE);
     }
 
     // ------------------------------------------------------------------ 8 Miniature Garden of Illusory Snow: a toy winter village inside a snow globe
@@ -289,13 +299,13 @@ final class SnowSpells extends MagicArt {
     private static void barrier(MagicMesh m, float t, float dur, float r) {
         float left = 1 - smooth((t - dur + 10) / 10); if (left < 0.02f) return;
         int n = m.some(26, 16); float wide = r * TAU / n * 0.86f;
-        for (int row = 0; row < 1; row++) for (int i = 0; i < n; i++) { float a = (i + 0.5f * row) * TAU / n, g = ease((t - 0.3f * i - 3 * row) / 6) * left, y = wide * (0.38f + 0.22f * (i % 2)) - wide * 1.4f * (1 - g); if (g > 0.02f) block(m, cos(a) * r, y, sin(a) * r, wide * (i % 2 == 0 ? 1 : 0.85f), -a, 0); }
+        for (int row = 0; row < 1; row++) for (int i = 0; i < n; i++) { float a = (i + 0.5f * row) * TAU / n, g = ease((t - 0.3f * i - 3 * row) / 6) * left, y = wide * (0.22f + 0.18f * (i % 2)) - wide * 1.4f * (1 - g); if (g > 0.02f) block(m, cos(a) * r, y, sin(a) * r, wide * (i % 2 == 0 ? 0.85f : 0.72f), -a, 0); }
         for (int i = 0; i < n; i++) { float a = (i + 0.5f) * TAU / n, g = ease((t - 0.3f * i - 2) / 6) * left; heap(m, cos(a) * r * 1.02f, 0, sin(a) * r * 1.02f, 0.55f * g, 0.75f, LOW, WHITE, i); }
-        float on = ease((t - 5) / 12) * left, top = r * 0.78f;
-        for (int k = 0, b = m.some(7, 4); k < b; k++) { float a0 = k * TAU / b + t * 0.13f; for (int i = 0; i < 14; i++) { float f = i / 13f, e = f * 1.45f, a = a0 + f * 2.2f, q = r * cos(e); X[i] = cos(a) * q; Y[i] = 1.5f + (top - 0.6f) * sin(e) * smooth(on * 1.2f); Z[i] = sin(a) * q; W[i] = 0.55f * (1 - 0.6f * f); A[i] = sin(PI * (0.1f + 0.85f * f)); } tube(m, 14, LOW, WHITE, 0.85f * on); }
-        for (int i = 0, c = m.some(40, 20); i < c; i++) { float f = rnd(i, 1), e = 0.08f + 1.35f * f, a = i * 2.39996f + t * (0.09f + 0.05f * rnd(i, 2)), q = r * cos(e) * 1.02f; faceFlake(m, cos(a) * q, 1.1f + top * sin(e), sin(a) * q, 0.24f + 0.22f * rnd(i, 3), t * 0.1f + i, on, i % 4 != 0); }
-        for (int i = 0, c = m.some(14, 7); i < c; i++) { float a = i * TAU / c - t * 0.03f; puff(m, cos(a) * r * 0.96f, 2.0f + 0.5f * sin(i * 2.3f + t * 0.08f), sin(a) * r * 0.96f, 0.85f, LOW, WHITE, 0.55f * on, i, t); }
-        flake(m, 0, 1.05f + top, 0, 0, 1, 0, 1.3f * on, t * 0.05f, 1, false);
+        float on = ease((t - 5) / 12) * left, top = r * 0.52f;
+        for (int k = 0, b = m.some(5, 3); k < b; k++) { float a0 = k * TAU / b + t * 0.13f; for (int i = 0; i < 14; i++) { float f = i / 13f, e = f * 1.45f, a = a0 + f * 2.2f, q = r * cos(e); X[i] = cos(a) * q; Y[i] = 0.9f + (top - 0.3f) * sin(e) * smooth(on * 1.2f); Z[i] = sin(a) * q; W[i] = 0.3f * (1 - 0.6f * f); A[i] = sin(PI * (0.1f + 0.85f * f)); } tube(m, 14, LOW, WHITE, 0.7f * on); }
+        for (int i = 0, c = m.some(40, 20); i < c; i++) { float f = rnd(i, 1), e = 0.08f + 1.35f * f, a = i * 2.39996f + t * (0.09f + 0.05f * rnd(i, 2)), q = r * cos(e) * 1.02f; faceFlake(m, cos(a) * q, 0.8f + top * sin(e), sin(a) * q, 0.18f + 0.18f * rnd(i, 3), t * 0.1f + i, on, i % 4 != 0); }
+        for (int i = 0, c = m.some(14, 7); i < c; i++) { float a = i * TAU / c - t * 0.03f; puff(m, cos(a) * r * 0.96f, 1.0f + 0.25f * sin(i * 2.3f + t * 0.08f), sin(a) * r * 0.96f, 0.5f, LOW, WHITE, 0.5f * on, i, t); }
+        flake(m, 0, 0.9f + top, 0, 0, 1, 0, 1.3f * on, t * 0.05f, 1, false);
         drifted(m, 0, 0.03f, 0, r * 0.75f, r * 1.25f * ease(t / 10), 34, PALE, SHADE, 0.85f * left, 7);
     }
 
@@ -332,10 +342,13 @@ final class SnowSpells extends MagicArt {
         ripple(m, 0, 0.5f, 0, 0, 1, 0, r * 1.25f, e * 1.5f, WHITE);
     }
 
-    // ------------------------------------------------------------------ 12 Snowball Barrage: small voxel snowballs with dashed trails; each one splats flat
+    // ------------------------------------------------------------------ 12 Snowball Barrage: each shot is a tumbling clutch of voxel snowballs with dashed trails; each splats flat
     private static void barrage(MagicMesh m, float t, float dur, float len, float p) {
-        float head = 1.7f + Math.max(0, len - 1.7f) * clamp(t / dur), left = 1 - smooth((t - dur + 3) / 3), d = 2.0f * p, speed = Math.max(0.5f, (len - 1.7f) / dur);
+        float head = 1.7f + Math.max(0, len - 1.7f) * clamp(t / dur), left = 1 - smooth((t - dur + 3) / 3), far = clamp(head / Math.max(1, len)), d = 2.0f * p * (1 + 0.7f * far), speed = Math.max(0.5f, (len - 1.7f) / dur);
         BALL.draw(m, head, 0, 0, d / 16, PI / 2 + 0.3f, t * 0.9f, -99, 99, 0.1f, 0xFFFFFFFF);
+        for (int k = 0; k < 4; k++) { float a = k * TAU / 4 + t * 0.35f + 0.4f, q = (0.9f + 1.5f * far) * smooth(t / 3), x = head - 0.5f - 0.45f * k, y = sin(a) * q * 0.75f, z = cos(a) * q; if (x < 2.0f) continue;
+            BALL.draw(m, x, y, z, d * (0.72f - 0.05f * k) / 16 * left, a, t * 0.8f + k, -99, 99, 0.1f, 0xFFFFFFFF);
+            for (int i = 0; i <= 5; i++) { float f = i / 5f; m.point(Math.max(1.6f, x - 0.4f - 2.6f * f), y, z, 0.26f * (1 - f), alpha(i < 2 ? WHITE : PALE, (1 - f) * left)); } m.ribbon(SOFT, false, 0, 0.5f); }
         for (int i = 1; i <= 4; i++) { float x = head - 0.8f * i - 0.2f; if (x > 1.5f) heap(m, x, 0.07f * sin(i * 2 + t), 0.07f * cos(i * 2 + t), d * (0.3f - 0.05f * i) * left, 1, LOW, WHITE, i); }
         for (int k = 0; k < 2; k++) { for (int i = 0; i <= 10; i++) { float f = i / 10f, x = head - 4.2f * f, a = k * PI + x * 1.5f; m.point(Math.max(1.4f, x), cos(a) * d * (0.55f + 0.55f * f), sin(a) * d * (0.55f + 0.55f * f), 0.3f * p * (1 - f), alpha(k == 0 ? WHITE : PALE, (1 - f) * left)); } m.ribbon(SOFT, false, 0, 0.5f); }
         for (int i = 0, n = m.some(6, 3); i < n; i++) { float f = (i + frac(t * 0.3f)) / n, x = head - 0.6f - 3.6f * f; if (x > 1.5f) puff(m, x, 0.3f * sin(i * 2.4f), 0.3f * cos(i * 2.4f), p * (0.75f - 0.3f * f), LOW, WHITE, 0.75f * (1 - f) * left, i, t); }

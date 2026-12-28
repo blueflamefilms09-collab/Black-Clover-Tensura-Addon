@@ -20,10 +20,13 @@ final class SwitchingSpells extends MagicArt {
         RED = 0xFFE8342A, REDD = 0xFF5A080C, VENOM = 0xFF7CD628, VENOMD = 0xFF1E4A08, SLATE = 0xFF8496AA, SLATED = 0xFF28323E, PLUM = 0xFFA244D8, PLUMD = 0xFF300A52;
     private static final float[] E = new float[10], A = new float[12], Q = new float[20];
     private static final int[] C = new int[4];
+    private static final int GILT = 0xFFFFE27A;
+    private static float T;                                                                              // the tick of the drawing being made, for the swirling mana
 
     @Override String[] pages() { return PAGES; }
 
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        T = t;
         boolean own = spell == 0 || spell == 1 || spell == 6 || spell == 8 || spell == 13;
         if (!own || len < 2 && spell != 8) { chant(m, t, dur); return true; }      // the chant circle is sent as the same shape, feet to eye
         switch (spell) {
@@ -38,6 +41,7 @@ final class SwitchingSpells extends MagicArt {
     }
 
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
+        T = t;
         switch (spell) {
             case 2 -> field(m, t, dur, r);
             case 3 -> domain(m, t, dur, r);
@@ -54,6 +58,7 @@ final class SwitchingSpells extends MagicArt {
     }
 
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
+        T = t;
         switch (spell) {
             case 0 -> boltHit(m, t, dur, p);
             case 5 -> placeSwap(m, t, dur, p);
@@ -75,7 +80,7 @@ final class SwitchingSpells extends MagicArt {
     private static void card(MagicMesh m, float x, float y, float z, float high, float yaw, float roll) { fig(m, CARD, 0, x, y, z, high, 22, 0, yaw, roll); }
     /** A floor tile: {@code flip} 0 = gold up, PI = blue up. */
     private static void tile(MagicMesh m, float x, float y, float z, float wide, float flip) { fig(m, TILE, 0, x, y, z, wide, 16, flip, 0, 0); }
-    /** A solid arrow, {@code long_} blocks, that points along dx, dz (level) or tipped up by {@code pitch}, its flat side to you; {@code side} 0 gold, 1 blue. */
+    /** A spear of mana, {@code long_} blocks, along dx, dz (level) or tipped by {@code pitch}: barbed faceted head, engraved gold edge, a rune, threads of mana winding behind; {@code side} 0 gold, 1 blue. */
     private static void arrow(MagicMesh m, int side, float x, float y, float z, float long_, float dx, float dz, float pitch) {
         if (long_ < 0.08f) return;
         float flat = (float) Math.sqrt(dx * dx + dz * dz), cp = cos(pitch), ax = dx / flat * cp, ay = sin(pitch), az = dz / flat * cp;
@@ -86,18 +91,27 @@ final class SwitchingSpells extends MagicArt {
         A[0] = x; A[1] = y; A[2] = z; A[3] = ax * long_; A[4] = ay * long_; A[5] = az * long_;
         A[6] = (ny * az - nz * ay) * long_; A[7] = (nz * ax - nx * az) * long_; A[8] = (nx * ay - ny * ax) * long_;
         A[9] = nx * long_; A[10] = ny * long_; A[11] = nz * long_;
-        int light = side == 0 ? GOLD : BLUE, dark = side == 0 ? GOLDD : BLUED, lit = side == 0 ? SUN : SKY, mid = blend(dark, light, 0.5f);
-        for (float w = -0.07f; w < 0.1f; w += 0.14f) {                                                  // the two flat sides: a dark rim
-            slab(m, -0.5f, -0.15f, 0.04f, -0.15f, 0.04f, 0.15f, -0.5f, 0.15f, w, w, dark);
-            slab(m, 0.02f, -0.39f, 0.52f, 0, 0.52f, 0, 0.02f, 0.39f, w, w, dark);
+        int light = side == 0 ? GOLD : BLUE, dark = side == 0 ? GOLDD : BLUED, lit = side == 0 ? SUN : SKY, shade = blend(dark, light, 0.55f);
+        m.sprite(SOFT, true, x + ax * long_ * 0.15f, y + ay * long_ * 0.15f, z + az * long_ * 0.15f, long_ * 0.55f, 0, alpha(light, 0.32f));
+        for (int i = -1; i < 2; i += 2) {                                                                    // the two halves of the blade, one lit and one in shade
+            int face = i > 0 ? light : shade;
+            slab(m, 0.62f, 0, -0.08f, i * 0.45f, 0.12f, i * 0.13f, 0.12f, 0, -0.06f, -0.06f, dark);
+            slab(m, 0.57f, 0, 0.02f, i * 0.37f, 0.15f, i * 0.09f, 0.15f, 0, 0.07f, 0.07f, face);
+            slab(m, -0.52f, 0, -0.5f, i * 0.05f, 0.15f, i * 0.1f, 0.15f, 0, 0.066f, 0.066f, face);
+            slab(m, 0.62f, 0, -0.08f, i * 0.45f, -0.02f, i * 0.37f, 0.55f, 0, 0.082f, 0.082f, GILT);         // engraved gold along the edge
+            slab(m, -0.08f, i * 0.45f, 0.12f, i * 0.13f, 0.14f, i * 0.08f, -0.02f, i * 0.37f, 0.082f, 0.082f, GILT);
+            slab(m, -0.62f, i * 0.01f, -0.5f, i * 0.15f, -0.38f, i * 0.02f, -0.5f, 0, 0.08f, 0.08f, GILT);    // the tail stone
         }
-        slab(m, -0.46f, -0.1f, 0.08f, -0.1f, 0.08f, 0.1f, -0.46f, 0.1f, 0.078f, 0.078f, light);                // and the bright face on the side you see
-        slab(m, 0.08f, -0.29f, 0.43f, 0, 0.43f, 0, 0.08f, 0.29f, 0.078f, 0.078f, light);
-        slab(m, -0.46f, 0.03f, 0.08f, 0.03f, 0.08f, 0.09f, -0.46f, 0.09f, 0.084f, 0.084f, lit);
-        edge(m, -0.5f, -0.15f, 0.02f, -0.15f, mid); edge(m, -0.5f, 0.15f, 0.02f, 0.15f, light); edge(m, -0.5f, -0.15f, -0.5f, 0.15f, mid);      // the thickness
-        edge(m, 0.02f, -0.39f, 0.52f, 0, mid); edge(m, 0.02f, 0.39f, 0.52f, 0, light); edge(m, 0.02f, -0.39f, 0.02f, -0.15f, mid); edge(m, 0.02f, 0.39f, 0.02f, 0.15f, mid);
+        slab(m, 0.14f, 0, 0.24f, 0.09f, 0.36f, 0, 0.24f, -0.09f, 0.09f, 0.09f, lit);                          // the rune in the head
+        for (int i = 0; i < 3; i++) slab(m, -0.34f + i * 0.15f, -0.05f, -0.29f + i * 0.15f, -0.05f, -0.24f + i * 0.15f, 0.05f, -0.29f + i * 0.15f, 0.05f, 0.08f, 0.08f, GILT);
+        for (int w = 0; w < 2; w++) {                                                                          // mana winding off it
+            for (int i = 0; i <= 7; i++) {
+                float u = 0.3f - 1.4f * i / 7f, turn = i * 1.0f - T * 0.8f + w * PI, rr = 0.16f + 0.2f * i / 7f, v = cos(turn) * rr, o = sin(turn) * rr;
+                m.point(x + A[3] * u + A[6] * v + A[9] * o, y + A[4] * u + A[7] * v + A[10] * o, z + A[5] * u + A[8] * v + A[11] * o, long_ * 0.06f * (1 - i / 9f), alpha(w == 0 ? lit : light, 1 - i / 9f));
+            }
+            m.ribbon(STREAK, true, 1, 0);
+        }
     }
-    private static void edge(MagicMesh m, float u0, float v0, float u1, float v1, int col) { slab(m, u0, v0, u1, v1, u1, v1, u0, v0, -0.07f, 0.07f, col); }
     /** Four corners in the arrow's own measures (along, across), the first two at height {@code w0}, the last two at {@code w1}. */
     private static void slab(MagicMesh m, float u0, float v0, float u1, float v1, float u2, float v2, float u3, float v3, float w0, float w1, int col) {
         spot(0, u0, v0, w0, col); spot(1, u1, v1, w0, col); spot(2, u2, v2, w1, col); spot(3, u3, v3, w1, col);
@@ -128,20 +142,53 @@ final class SwitchingSpells extends MagicArt {
         float c = cos(a), d = sin(a);
         m.node(x + (F[3] * c + F[6] * d) * r, y + (F[4] * c + F[7] * d) * r, z + (F[5] * c + F[8] * d) * r, 0.5f, 0.5f, col);
     }
-    /** The switch mark: a gold arc and a blue arc chasing each other round the direction n, each with its arrow head. */
+    /** The switch mark: a gold arc and a blue arc chasing each other round n, gold-rimmed, with swept barbs, a star at each tip and a turning ring of runes inside. */
     private static void chase(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, float wide, float spin, float left) {
         if (r < 0.1f || left < 0.04f) return;
         axes(nx, ny, nz);
         int n = Math.max(5, m.some(10, 5));
         float w = Math.min(wide, r * 0.5f) * 0.5f;
         for (int k = 0; k < 2; k++) {
-            float from = spin + k * PI, arc = PI * 0.72f, end = from + arc, tip = end + Math.min(0.6f, w * 4f / r);
+            float from = spin + k * PI, arc = PI * 0.74f, end = from + arc, step = w / r, tip = end + Math.min(0.7f, step * 4.5f), back = end - Math.min(0.35f, step * 1.8f);
             int col = alpha(k == 0 ? GOLD : BLUE, left), dark = alpha(k == 0 ? GOLDD : BLUED, left), lit = alpha(k == 0 ? SUN : SKY, left);
-            band(m, x, y, z, r - w, r - w * 0.55f, from, arc, n, dark);
-            band(m, x, y, z, r - w * 0.55f, r + w * 0.15f, from, arc, n, col);
-            band(m, x, y, z, r + w * 0.15f, r + w * 0.6f, from, arc, n, lit);
-            band(m, x, y, z, r + w * 0.6f, r + w, from, arc, n, dark);
-            head(m, x, y, z, end, r - w * 2.1f, end, r + w * 2.1f, tip, r, col);
+            band(m, x, y, z, r - w, r - w * 0.6f, from, arc, n, dark);
+            band(m, x, y, z, r - w * 0.6f, r + w * 0.1f, from, arc, n, col);
+            band(m, x, y, z, r + w * 0.1f, r + w * 0.45f, from, arc, n, lit);
+            band(m, x, y, z, r + w * 0.45f, r + w * 0.8f, from, arc, n, dark);
+            band(m, x, y, z, r + w * 0.8f, r + w * 1.1f, from, arc, n, alpha(GILT, left));
+            head(m, x, y, z, back, r + w * 2.6f, end, r, tip, r, col);
+            head(m, x, y, z, back, r - w * 2.6f, end, r, tip, r, dark);
+            head(m, x, y, z, end, r, end - step, r + w * 0.4f, tip - step, r, lit);
+            float c = cos(tip), d = sin(tip);
+            m.sprite(SPARK, true, x + (F[3] * c + F[6] * d) * r, y + (F[4] * c + F[7] * d) * r, z + (F[5] * c + F[8] * d) * r, w * 3.2f, T * 0.2f, lit);
+        }
+        if (r < 0.6f) return;
+        float high = Math.max(0.16f, w * 1.7f), out = r - w * 1.5f, in = out - high;
+        if (in < 0.15f) return;
+        int seg = m.some(20, 10);
+        float reps = Math.max(1, Math.round(TAU * out / (high * 8)));
+        for (int i = 0; i <= seg; i++) {
+            float a = -spin * 0.6f + TAU * i / seg, c = cos(a), d = sin(a), ox = F[3] * c + F[6] * d, oy = F[4] * c + F[7] * d, oz = F[5] * c + F[8] * d;
+            m.node(x + ox * out, y + oy * out, z + oz * out, reps * i / seg, 0, alpha(GILT, left)); m.node(x + ox * in, y + oy * in, z + oz * in, reps * i / seg, 1, alpha(GILT, left));
+        }
+        m.net(RUNES_SEAL, true, 2);
+    }
+    /** A great seal of turning squares on the floor, gold over blue. */
+    private static void seal(MagicMesh m, float y, float r, float left) {
+        if (r < 0.3f || left < 0.04f) return;
+        m.sign(SIGIL_VOID, true, 0, y, 0, 0, 1, 0, r, T * 0.035f, alpha(GOLD, left));
+        m.sign(SIGIL_VOID, true, 0, y + 0.02f, 0, 0, 1, 0, r * 0.62f, -T * 0.06f, alpha(BLUE, left));
+    }
+    /** Two streams of mana winding up round the upright, gold and blue. */
+    private static void swirl(MagicMesh m, float g, float high, float r, float half, float left) {
+        if (left < 0.04f || high < 0.2f) return;
+        int n = m.some(16, 8);
+        for (int k = 0; k < 2; k++) {
+            for (int i = 0; i <= n; i++) {
+                float u = i / (float) n, a = u * PI * 2.6f + T * 0.3f + k * PI;
+                m.point(cos(a) * r * (1 - 0.25f * u), g + high * u, sin(a) * r * (1 - 0.25f * u), half * sin(PI * (0.08f + 0.86f * u)), alpha(k == 0 ? GOLD : BLUE, left));
+            }
+            m.ribbon(STREAK, true, 2, -T * 0.08f);
         }
     }
     /** A flat ribbon behind a thing that flies along the points given by the caller, fading to its tail. */
@@ -178,6 +225,9 @@ final class SwitchingSpells extends MagicArt {
             box(m, x + c * i * hx - s * j * hx, y, z + s * i * hx + c * j * hx, c * bar, 0, s * bar, 0, hy, 0, -s * bar, 0, c * bar, dark, light, 1);      // upright
             box(m, x - s * i * hx, y + j * hy, z + c * i * hx, c * (hx + bar), 0, s * (hx + bar), 0, bar, 0, -s * bar, 0, c * bar, dark, light, 1);
             box(m, x + c * i * hx, y + j * hy, z + s * i * hx, -s * (hx - bar), 0, c * (hx - bar), 0, bar, 0, c * bar, 0, s * bar, dark, light, 1);
+            cube(m, x + c * i * hx - s * j * hx, y + hy, z + s * i * hx + c * j * hx, bar * 1.9f, yaw + 0.8f, GOLDD, GILT);                    // gems at the corners
+            cube(m, x + c * i * hx - s * j * hx, y - hy, z + s * i * hx + c * j * hx, bar * 1.9f, yaw + 0.8f, GOLDD, GILT);
+            m.sprite(SPARK, true, x + c * i * hx - s * j * hx, y + hy, z + s * i * hx + c * j * hx, bar * 5, T * 0.15f, SUN);
         }
     }
     /** Before an attack that is sent as a cast from the feet upward: the switch mark on the ground. */
@@ -261,6 +311,8 @@ final class SwitchingSpells extends MagicArt {
             float hop = beat > 0 ? sin(PI * u) * 1.4f : 0;
             tile(m, x * open, 0.14f + hop, z * open, 1.08f * (1 - shut) * ease((t - d * 0.6f) / 5), flip);
         }
+        seal(m, 0.05f, r * open, 1 - shut);
+        swirl(m, 0.1f, 3.2f * open, 1.3f, 0.2f, 1 - shut);
         chase(m, 0, 0.08f, 0, 0, 1, 0, r * open, 0.45f, t * 0.09f, 1 - shut);
         fig(m, CRATE, 0, 0, 3.6f + 0.25f * sin(t * 0.2f), 0, 1.6f * open * (1 - shut), 16, 0.6f, t * 0.16f, 0.6f);      // the sign of the field, seen from far off
         chase(m, 0, 3.6f, 0, 0, 1, 0, 2.0f * open, 0.3f, -t * 0.22f, 1 - shut);
@@ -275,6 +327,8 @@ final class SwitchingSpells extends MagicArt {
         float open = ease(t / 6), gone = smooth((t - dur + 14) / 14), h = r * 0.46f * open * (1 - gone);
         if (t < 6) m.light(0, 2, 0, r * 0.6f * (1 - t / 6), SUN, 1);
         float high = h + 0.4f;
+        seal(m, 0.05f, r * ease(t / 9), 1 - gone);
+        swirl(m, 0.1f, h * 2.4f, h * 1.45f, 0.3f, 1 - gone);
         cage(m, 0, high, 0, h, h, t * 0.09f, 0.24f * (1 - gone), GOLDD, GOLD);
         cage(m, 0, high, 0, h * 0.72f, h * 0.72f, -t * 0.13f + PI / 4, 0.24f * (1 - gone), BLUED, BLUE);
         for (int k = 0; k < 2; k++) {                                                                // the two that trade inside
@@ -312,34 +366,35 @@ final class SwitchingSpells extends MagicArt {
     // ------------------------------------------------------------------ 5: Place Swap. Turned: +x runs from where you stood to where the foe stood. p below 1.5 = your old spot, else you
     private static void placeSwap(MagicMesh m, float t, float dur, float p) {
         boolean old = p < 1.5f;
-        float g = old ? -1.62f : -1, way = old ? 1 : -1, left = 1 - smooth((t - dur * 0.7f) / (dur * 0.3f)), up = ease(t / 4);
-        int here = old ? BLUE : GOLD, hereD = old ? BLUED : GOLDD, went = old ? 0 : 1;      // here: the colour of who stands on this spot now
-        chase(m, 0, g + 0.07f, 0, 0, 1, 0, 1.75f * up, 0.45f, t * 0.45f, left);
-        float turn = smooth((t - 1) / 7);
-        tile(m, 0, g + 0.13f, 0, 2.0f * up * left, old ? PI * turn : PI * (1 - turn));                         // the floor changes colour under the newcomer
-        float high = (old ? 2.3f : 1.05f) * up * left;                                                            // yours stays under your eyes
-        for (int i = 0; i < 4; i++) {
-            float x = i < 2 ? 1.25f : -1.25f, z = i % 2 == 0 ? 1.25f : -1.25f;
-            post(m, x, g, g + high, z, 0.13f, hereD, here);
-            cube(m, x, g + high + 0.16f, z, 0.2f * up * left, t * 0.3f, hereD, here);
+        float g = old ? -1.62f : -1, left = 1 - smooth((t - dur * 0.72f) / (dur * 0.28f)), up = ease(t / 4), u = smooth((t - 1) / 15);
+        int here = old ? BLUE : GOLD, hereD = old ? BLUED : GOLDD;                                         // here: the colour of who stands on this spot now
+        chase(m, 0, g + 0.07f, 0, 0, 1, 0, 2.1f * up, 0.5f, t * 0.45f, left);
+        m.sign(SIGIL_VOID, true, 0, g + 0.05f, 0, 0, 1, 0, 1.9f * up, t * 0.1f, alpha(here, left));
+        swirl(m, g, (old ? 3.6f : 2.6f) * up, 1.55f, 0.22f, left);
+        for (int k = 0; k < 2; k++) {                                                                      // the two ends of the trade cross over the spot
+            float side = k == 0 ? 1 : -1, peak = k == 0 ? 3.4f : 2.3f, z = side * 2.7f * cos(PI * u), x = side * 0.4f;
+            float y = g + 0.8f + peak * sin(PI * u);
+            for (int i = 0; i <= 12; i++) {
+                float v = u * i / 12f;
+                m.point(x, g + 0.8f + peak * sin(PI * v), side * 2.7f * cos(PI * v), 0.34f * (i / 12f) * left, alpha(k == 0 ? GOLD : BLUE, 0.3f + 0.058f * i));
+            }
+            m.ribbon(MOON, false, 1, 0);
+            fig(m, CRATE, 0, x, y, z, 1.25f * up * left, 16, t * 0.3f * side, t * 0.25f, 0.3f);
+            m.sprite(SOFT, true, x, y, z, 1.3f * up * left, 0, alpha(k == 0 ? GOLD : BLUE, 0.4f));
+            m.sign(SIGIL_VOID, true, 0, g + 0.9f, side * 2.7f, 0, 0, side, 1.1f * up * left, t * 0.2f * side, alpha((k == 0) == (u > 0.5f) ? BLUE : GOLD, left));      // the gate at each end changes colour
         }
-        if (old) for (int i = 0; i < 4; i++) {                                                                  // a frame closes over the foe that was put here
-            float x = i < 2 ? (i == 0 ? 1.25f : -1.25f) : 0, z = i < 2 ? 0 : (i == 2 ? 1.25f : -1.25f);
-            box(m, x, g + high, z, i < 2 ? 0.09f : 1.25f, 0, 0, 0, 0.09f * left, 0, 0, 0, i < 2 ? 1.25f : 0.09f, hereD, here, 1);
+        if (old) {                                                                                         // the spot you left: a tall pillar marks it for a moment
+            for (int k = 0; k < 2; k++) {
+                m.point(0, g, 0, 0.7f * up * left, alpha(k == 0 ? here : SKY, 0.8f)); m.point(0, g + 5.5f * up, 0, 0.05f, alpha(here, 0));
+                m.ribbon(STREAK, true, 2, -t * 0.15f - k * 0.5f);
+            }
+            card(m, 0, g + 4.3f, 0, 1.8f * up * left, PI / 2 + PI * smooth((t - 4) / 10), 0);
         }
-        float u = ease(t / 16), gx = way * ((old ? 0.8f : 0.6f) + (old ? 4.6f : 0.5f) * u), gy = g + 1.0f + (old ? sin(PI * u) * 1.6f : u * 1.8f);
-        ghost(m, old ? GHOST_GOLD : GHOST_BLUE, gx, gy, 0, old ? 2.0f : 2.1f - 0.7f * u, old ? PI / 2 : -PI / 2 + t * 0.35f, 1 - smooth((t - (old ? 9 : 6)) / 9));      // the one who left, on the way to the other spot
-        if (old) for (int k = -1; k < 2; k += 2) trail(m, 0.5f, g + 0.9f, k * 0.3f, gx - 0.2f, gy - 0.4f, k * 0.3f, 0, 0.16f * left * (1 - smooth((t - 12) / 7)), GOLD);
-        if (old) {                                                                                              // a great card over the newcomer, seen from where you now are
-            fig(m, CARD, 0, 0, g + 4.0f, 0, 2.4f * up * left, 22, 0, PI / 2 + PI * smooth((t - 2) / 12) + PI, 0);
-            chase(m, 0, g + 4.0f, 0, 1, 0, 0, 2.0f * up, 0.42f, t * 0.3f, left);
+        if (t < 7) m.light(0, g + 1.2f, 0, 1.8f * (1 - t / 7), old ? SKY : SUN, 0.8f);
+        for (int i = 0, n = m.some(12, 6); i < n; i++) {                                                    // motes of the two colours spiralling up
+            float s = frac(t * 0.04f + rnd(i, 4)), a = rnd(i, 5) * TAU + t * 0.2f, h = 0.12f * sin(PI * s) * left * up;
+            cube(m, cos(a) * 1.9f, g + s * 3.0f, sin(a) * 1.9f, h, a, i % 2 == 0 ? GOLDD : hereD, i % 2 == 0 ? GOLD : here);
         }
-        for (int i = 0; i < 4; i++) {                                                                           // arrows on the ground: that way it went
-            float s = frac(i / 4f + t * 0.045f), x = way * (2.0f + (old ? 4.2f : 2.0f) * s);
-            arrow(m, went, x, g + 0.35f, 0, 1.6f * ease((t - 2) / 4) * left * sin(PI * (0.1f + 0.8f * s)), way, 0, 0);
-        }
-        if (t < 8) for (int k = -1; k < 2; k += 2) arrow(m, old ? 1 : 0, 0, g + 0.45f, k * (3.2f - 2.1f * ease(t / 7)), 1.1f * (1 - smooth((t - 5) / 3)), 0, -k, 0);      // and the newcomer snaps in
-        bits(m, 0, g + 0.5f, 0, g, 2.4f, t / (dur * 0.7f), 12, 21, 0.14f);
     }
 
     // ------------------------------------------------------------------ 6: Blink Switch, you and an empty spot pass each other
@@ -363,6 +418,7 @@ final class SwitchingSpells extends MagicArt {
     // ------------------------------------------------------------------ 7: Inversion Pulse, the push turned round: everything rushes inward
     private static void inversion(MagicMesh m, float t, float dur, float r) {
         float left = 1 - smooth((t - dur * 0.7f) / (dur * 0.3f));
+        seal(m, 0.04f, r * (1 - 0.6f * ease(t / dur)), left);
         for (int w = 0; w < 2; w++) {
             float u = smooth((t - w * 8) / 14f), q = r + (1.3f - r) * u;
             if (t < w * 8 || u >= 1 && t > w * 8 + 17) continue;
@@ -493,6 +549,7 @@ final class SwitchingSpells extends MagicArt {
             arrow(m, k, x, 0.8f + high + 0.55f, 0, 1.3f * ease((t - 4) / 4) * left, 0, -side, 0);
             tile(m, 0, 0.13f, side * r, 1.6f * ease(t / 4) * left, k == 0 ? PI * smooth((t - 6) / 10) : PI * (1 - smooth((t - 6) / 10)));
         }
+        seal(m, 0.04f, r * ease(t / 7), left);
         chase(m, 0, 0.07f, 0, 0, 1, 0, r * ease(t / 7), 0.45f, t * 0.24f, left);
     }
     private static void foeSpot(MagicMesh m, float t, float dur, float p) {
@@ -501,6 +558,7 @@ final class SwitchingSpells extends MagicArt {
             float a = i * TAU / 6 + ease(t / 20) * PI * 2.2f, y = g + 0.6f + i * 0.52f * up;
             card(m, cos(a) * R, y, sin(a) * R, 1.35f * up * left, -a + PI / 2 + (i % 2) * PI, 0.2f);
         }
+        swirl(m, g, 3.6f * up, 1.6f, 0.24f, left);
         chase(m, 0, g + 0.07f, 0, 0, 1, 0, 2.0f * up, 0.45f, t * 0.35f, left);
         for (int i = 0; i < 4; i++) {                                                                      // dizzy: blocks circling over the head
             float a = i * TAU / 4 - t * 0.4f;
@@ -527,6 +585,8 @@ final class SwitchingSpells extends MagicArt {
             arrow(m, k, 0, y, z, 2.2f * ease(t / 3) * left, 1e-4f, 0, k == 0 ? PI / 2 : -PI / 2);
             trail(m, 0, k == 0 ? 0.1f : 4.6f, z, 0, k == 0 ? y - 0.9f : y + 0.9f, z, 0, 0.2f * left, k == 0 ? GOLD : BLUE);
         }
+        seal(m, 0.05f, r * ease(t / 6), left);
+        swirl(m, 0.1f, 4.5f * rise, r * 0.45f, 0.22f, left);
         chase(m, 0, 0.08f, 0, 0, 1, 0, r * ease(t / 6), 0.5f, t * 0.18f, left);
         chase(m, 0, 4.6f, 0, 0, 1, 0, r * 0.62f * ease(t / 6), 0.35f, -t * 0.18f, left);
         if (t < 6) m.light(0, 0.6f, 0, r * 0.6f * (1 - t / 6), SUN, 0.8f);
@@ -535,33 +595,22 @@ final class SwitchingSpells extends MagicArt {
     // ------------------------------------------------------------------ 12: Tangle Field (turned: z is left and right): the two halves of the floor keep changing sides
     private static void tangle(MagicMesh m, float t, float dur, float r) {
         float open = ease(t / 8), left = 1 - smooth((t - dur + 9) / 9), size = open * left;
-        int beat = (int) (t / 10);
-        float u = smooth((t - beat * 10) / 8f);
-        for (int i = 0; i < 6; i++) {                                                                      // lanes of floor sliding past each other
-            float x = (i - 2.5f) * r * 0.3f, reach = (float) Math.sqrt(Math.max(0, r * r - x * x)) * 0.5f;
-            for (int k = 0; k < 2; k++) {
-                float side = (k == 0 ? -1 : 1) * (((beat + i) & 1) == 0 ? 1 : -1), z = side * reach * (1 - 2 * u), y = 0.09f + (k == 0 ? sin(PI * u) * 0.28f : 0);
-                box(m, x, y, z, r * 0.12f * size, 0, 0, 0, 0.08f * size, 0, 0, 0, reach * 0.92f * size, k == 0 ? GOLDD : BLUED, k == 0 ? GOLD : BLUE, 1);
+        int beat = (int) (t / 16);
+        float u = smooth((t - beat * 16) / 10f), turn = PI * (beat + u);
+        chase(m, 0, 0.07f, 0, 0, 1, 0, r * open, 0.55f, turn, left);                                       // gold half and blue half swing across at each pulse
+        chase(m, 0, 0.06f, 0, 0, 1, 0, r * 0.5f * open, 0.3f, -turn, left);
+        seal(m, 0.04f, r * 0.82f * open, left);
+        for (int k = 0; k < 4; k++) {                                                                      // tall knots of mana that cross over the middle
+            float a = turn + k * PI / 2, rise = 1.3f + 0.5f * (k % 2);
+            for (int i = 0; i <= 12; i++) {
+                float v = i / 12f, q = r * 0.86f * open * (1 - 2 * v), side = a + 0.7f * sin(PI * v);
+                m.point(cos(side) * q, 0.2f + rise * sin(PI * v) * size, sin(side) * q, 0.17f * size * sin(PI * (0.05f + 0.9f * v)), k % 2 == 0 ? GOLD : BLUE);
             }
+            if (k < 2) m.ribbon(MOON, false, 1, 0); else m.ribbon(STREAK, true, 2, -t * 0.1f);
         }
-        for (int k = 0; k < 6; k++) {                                                                      // the tangle: threads crossing from side to side
-            float side = k % 2 == 0 ? 1 : -1, x0 = (k - 2.5f) * r * 0.22f;
-            for (int i = 0; i <= 14; i++) {
-                float s = i / 14f, z = (s - 0.5f) * 2 * r * 0.9f * side, x = x0 + sin(s * PI * 2 + t * 0.14f + k) * r * 0.24f;
-                m.point(x * open, 0.5f + 0.5f * sin(s * PI * 3 + t * 0.2f * side + k * 1.7f) * 0.8f + 0.25f, z * open, 0.13f * size * sin(PI * (0.05f + 0.9f * s)), k % 2 == 0 ? GOLD : BLUE);
-            }
-            m.ribbon(MOON, false, 1, 0);
-        }
-        for (int k = 0; k < 2; k++) {                                                                      // the sign that left is right
-            float side = k == 0 ? -1 : 1, z = side * r * 0.5f * cos(PI * (beat + u));
-            arrow(m, k, k == 0 ? -0.7f : 0.7f, 2.3f, z, 2.3f * size, 0, (((beat & 1) == 0) ? -side : side), 0);
-        }
-        chase(m, 0, 2.3f, 0, 1, 0, 0, 1.3f * size, 0.3f, t * 0.22f, left);
-        chase(m, 0, 0.06f, 0, 0, 1, 0, r * open, 0.36f, -t * 0.1f, left);
-        float o = (t - beat * 10) / 10f;                                                                   // every pulse drags toward the middle
-        for (int i = 0; i < 8; i++) {
-            float a = (i + 0.5f) * TAU / 8, c = cos(a), s = sin(a), q = r * (1 - 0.45f * ease(o));
-            arrow(m, beat & 1, c * q, 0.4f, s * q, 1.1f * size * sin(PI * clamp(o)), -c, -s, 0);
+        for (int k = 0; k < 2; k++) {                                                                      // the sign that left is right: two lances trade places overhead
+            float side = k == 0 ? -1 : 1, z = side * r * 0.45f * cos(turn);
+            arrow(m, k, k == 0 ? -0.7f : 0.7f, 2.6f + side * 0.7f * sin(PI * u), z, 1.9f * size, 0, (beat & 1) == 0 ? -side : side, 0);
         }
     }
 
@@ -599,6 +648,10 @@ final class SwitchingSpells extends MagicArt {
             arrow(m, i & 1, x, y, z, 2.4f * left, -1, 0, 0);
             trail(m, 1.6f, y + 0.3f, z, x + 1.0f, y, z, 0, 0.22f * left, i % 2 == 0 ? GOLD : BLUE);
         }
+        float seal = R * ease(t / 4);                                                                  // a gate stands up behind the hit, seen over the target
+        m.sign(SIGIL_VOID, true, 0.9f, 1.1f, 0, 1, 0, 0, seal, t * 0.14f, alpha(GOLD, left));
+        chase(m, 0.8f, 1.1f, 0, 1, 0, 0, seal * 1.05f, 0.5f, -t * 0.35f, left);
+        swirl(m, g, 3.8f * ease(t / 5), 1.2f, 0.24f, left);
         chase(m, 0, g + 0.07f, 0, 0, 1, 0, 1.8f * ease(t / 4), 0.4f, -t * 0.4f, left);
         bits(m, 0, 0, 0, g, 1.9f, t / dur, 8, 51, 0.13f);
     }
@@ -615,8 +668,8 @@ final class SwitchingSpells extends MagicArt {
             fig(m, CARD, 0, c * q, 0.2f + high / 2 + hop * 1.5f * (i % 2 == 0 ? 1 : 0.4f), s * q, high, 22, 0, -a + PI / 2 + PI * (i & 1) + PI * go, 0);
             arrow(m, i & 1, cos(a + step * 0.5f) * r * 0.93f, 0.9f + hop, sin(a + step * 0.5f) * r * 0.93f, 1.8f * size, -sin(a + step * 0.5f), cos(a + step * 0.5f), 0);
         }
+        seal(m, 0.05f, r * 0.5f * open, left);
         chase(m, 0, 0.08f, 0, 0, 1, 0, r * open, 0.8f, go * step * 4 + t * 0.03f, left);
-        chase(m, 0, 0.09f, 0, 0, 1, 0, r * 0.4f * open, 0.7f, -t * 0.16f, left);
         chase(m, 0, 5.2f, 0, 0, 1, 0, r * 0.5f * open, 0.65f, t * 0.14f, left);                            // the same mark hung over the field
         for (int k = 0; k < 2; k++) {
             float a = t * 0.11f + k * PI;

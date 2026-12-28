@@ -13,3 +13,4 @@ Not happy with
 - the bolt trails run the full range even when the projectile hits earlier (the server sends the whole line).
 - ochre_wall seen along its own length is crowded by the slabs; not seen against real terracotta blocks.
 - the film tool drops ground paintings that reach behind its camera, so large circles were judged from the side views.
+- Red Ochre Magic. The chant circle of this book is EARTHFAM_BURST too: burst() knows it by its 16 ticks and draws a small painted mark.

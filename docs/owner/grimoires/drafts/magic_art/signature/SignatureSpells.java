@@ -133,15 +133,19 @@ final class SignatureSpells extends MagicArt {
         id = lead; mixed = follow >= 0;
         body = BODY_OF[lead]; move = MOVE_OF[lead]; stuff = STUFF_OF[lead]; weight = WEIGHT[lead]; surf = SURF_OF[mixed ? follow : lead];
         friend = mixed ? BODY_OF[follow] : body;
-        col = tone(COLOR[lead]); deep = blend(col, 0xFF0C0814, 0.58f); pale = blend(col, 0xFFFFFFFF, 0.55f);
-        acc = mixed ? tone(COLOR[follow]) : blend(0xFF000000 | ACCENT[surf], col, surf == PLAIN ? 0.72f : surf == DRIPS ? 0.7f : surf == SMOKE_S ? 0.6f : surf == INK ? 0.35f : 0.22f);
+        col = tone(colour(lead)); deep = blend(col, 0xFF0C0814, 0.58f); pale = blend(col, 0xFFFFFFFF, 0.55f);
+        acc = mixed ? tone(colour(follow)) : blend(0xFF000000 | ACCENT[surf], col, surf == PLAIN ? 0.72f : surf == DRIPS ? 0.7f : surf == SMOKE_S ? 0.6f : surf == INK ? 0.35f : 0.22f);
         chrome = lead == MERCURY;
         if (chrome) deep = 0xFF1A2030;
         if (stuff == SPIRIT) { deep = blend(col, 0xFF063028, 0.7f); pale = blend(col, 0xFFFFFFFF, 0.2f); col = blend(col, 0xFF108878, 0.4f); }
-        if (stuff == LIGHT) { col = richer(col); pale = blend(col, 0xFFFFFFFF, 0.45f); deep = blend(col, 0xFF0C0814, 0.4f); }
+        if (stuff == LIGHT) { if ((colour(lead) & 0xFFFFFF) == COLOR[lead]) col = richer(col); pale = blend(col, 0xFFFFFFFF, 0.45f); deep = blend(col, 0xFF0C0814, 0.4f); }
         big = 0.82f + 0.045f * weight;
     }
 
+    /** The colour of the table; the palest ones are deepened, or they are lost against a day sky. */
+    private static int colour(int i) {
+        return switch (IDS[i]) { case "LIGHT" -> 0xFFD628; case "WING" -> 0xAEB8F4; case "SNOW" -> 0x86B8F4; case "SEALING" -> 0xCC80F4; case "MIST" -> 0x6CA8C4; case "DEMON_LIGHT" -> 0xAC7CF0; case "CURSE_WARDING" -> 0xDCBC48; default -> COLOR[i]; };
+    }
     /** A pale colour pushed away from grey. */
     private static int richer(int c) {
         int r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255, mean = (r + g + b) / 3;
@@ -239,20 +243,24 @@ final class SignatureSpells extends MagicArt {
     private static void card(MagicMesh m, float x, float y, float z, float half, float a, int color) {
         if (half < 0.03f) return;
         m.facing(x, y, z, G); float c = cos(a) * half, s = sin(a) * half;
-        tile(m, surf, x, y, z, G[3] * c + G[6] * s, G[4] * c + G[7] * s, G[5] * c + G[8] * s, G[6] * c - G[3] * s, G[7] * c - G[4] * s, G[8] * c - G[5] * s, color);
+        float ux = G[3] * c + G[6] * s, uy = G[4] * c + G[7] * s, uz = G[5] * c + G[8] * s, vx = G[6] * c - G[3] * s, vy = G[7] * c - G[4] * s, vz = G[8] * c - G[5] * s;
+        tile(m, surf, x - G[0] * 0.05f, y - G[1] * 0.05f, z - G[2] * 0.05f, ux * 1.3f, uy * 1.3f, uz * 1.3f, vx * 1.3f, vy * 1.3f, vz * 1.3f, deep);
+        tile(m, surf, x, y, z, ux, uy, uz, vx, vy, vz, color);
     }
     /** A picture lying on the ground. */
     private static void mat(MagicMesh m, float x, float y, float z, float half, float a, int color) {
         if (half < 0.03f) return;
+        if (surf == GLINT) half *= 0.65f;
         float c = cos(a) * half, s = sin(a) * half;
-        tile(m, surf, x, y, z, c, 0, s, -s, 0, c, color);
+        tile(m, surf, x, y - 0.012f, z, c * 1.3f, 0, s * 1.3f, -s * 1.3f, 0, c * 1.3f, deep);
+        tile(m, surf, x, y, z, c, 0, s, -s, 0, c, blend(color, deep, 0.25f));
     }
     /** The dressing round a body: pictures of the surface that circle close to it. */
     private static void wrap(MagicMesh m, float x, float y, float z, float s, float t, int n) {
         if (surf == PLAIN && !mixed) n = n / 2;
         for (int i = 0; i < n; i++) {
             float a = i * TAU / n + t * 0.27f, b = sin(i * 2.4f + t * 0.11f) * 0.8f, r = s * 0.52f;
-            card(m, x + cos(a) * r * cos(b) * 0.8f, y + sin(b) * r, z + sin(a) * r * cos(b), s * (surf == PLAIN ? 0.10f : 0.17f), sin(i * 1.7f) * 0.8f + t * 0.05f, i % 2 == 0 ? acc : blend(acc, 0xFFFFFFFF, 0.3f));
+            card(m, x + cos(a) * r * cos(b) * 0.8f, y + sin(b) * r, z + sin(a) * r * cos(b), Math.min(0.42f, s * (surf == PLAIN ? 0.10f : 0.17f)), surf == DRIPS ? 0 : sin(i * 1.7f) * 0.8f + t * 0.05f, i % 2 == 0 ? acc : blend(acc, 0xFFFFFFFF, 0.3f));
         }
     }
     /** One solid piece of the surface standing at a place, {@code h} high. */
@@ -418,10 +426,69 @@ final class SignatureSpells extends MagicArt {
         FlowSolids.box(m, x, y + s * 0.55f, z + s * 0.24f, s * 0.07f, 0, 0, 0, s * 0.55f, 0, 0, 0, s * 0.06f, deep, c, 1);
         FlowSolids.box(m, x, y + s * 0.92f, z + s * 0.48f, s * 0.07f, 0, 0, 0, s * 0.1f, -s * 0.08f, 0, s * 0.11f, s * 0.22f, deep, pale, 1);
     }
+    /** Whether this magic has a growth of its own to put up. */
+    private static boolean flora() { return switch (IDS[id]) { case "PLANT", "VINE", "TREE", "WORLD_TREE", "FUNGUS" -> true; default -> false; }; }
+    /** An upright block. */
+    private static void block(MagicMesh m, float x, float y, float z, float w, float h, float turn, int dark, int light) {
+        float c = cos(turn) * w, s = sin(turn) * w;
+        FlowSolids.box(m, x, y, z, c, 0, s, 0, h, 0, -s, 0, c, dark, light, 1);
+    }
+    /** What a plant magic puts up at a place, about {@code h} high: flowers, curling tendrils, a tree, a glowing root or a mushroom. */
+    private static void growth(MagicMesh m, float x, float y, float z, float h, float t, int seed) {
+        float gx = m.eye(0) - x, gz = m.eye(2) - z;
+        h *= clamp(((float) Math.sqrt(gx * gx + gz * gz) - 1.2f) / 2.6f);          // none stands up in your eyes
+        if (h < 0.2f || !room(m, 75)) return;
+        float turn = seed * 1.7f, lx = sin(seed * 2.3f) * 0.12f * h, lz = cos(seed * 3.1f) * 0.12f * h;
+        switch (IDS[id]) {
+            case "PLANT" -> {                                                    // a big flower: five petals round a gold heart
+                int petal = seed % 3 == 0 ? 0xFFFF5090 : seed % 3 == 1 ? 0xFFFFFFFF : 0xFFFF4830;
+                float tx = x + lx, ty = y + h, tz = z + lz;
+                thorn(m, x, y, z, lx, h, lz, h * 0.08f, 0xFF1C4A10, 0xFF58B030);
+                for (int k = 0; k < 5; k++) { float a = k * TAU / 5 + turn, c = cos(a), s = sin(a); FlowSolids.box(m, tx + c * h * 0.2f, ty + h * 0.05f, tz + s * h * 0.2f, c * h * 0.17f, h * 0.07f, s * h * 0.17f, 0, h * 0.035f, 0, -s * h * 0.11f, 0, c * h * 0.11f, blend(petal, 0xFF601030, 0.45f), petal, 1); }
+                block(m, tx, ty + h * 0.08f, tz, h * 0.09f, h * 0.08f, turn, 0xFFB07000, 0xFFFFE040);
+                thorn(m, x + lx * 0.4f, y + h * 0.4f, z + lz * 0.4f, cos(turn) * h * 0.35f, h * 0.15f, sin(turn) * h * 0.35f, h * 0.09f, 0xFF246018, 0xFF80D850);
+            }
+            case "VINE" -> {                                                     // a tendril that climbs and curls in on itself
+                float ux = cos(turn), uz = sin(turn);
+                for (int k = 0; k < 14; k++) {
+                    float f = k / 13f, up = clamp(f * 2), curl = clamp((f - 0.5f) * 2), a = curl * 8, r = h * 0.3f * (1 - 0.7f * curl);
+                    float out = curl > 0 ? h * 0.3f - cos(a) * r : h * 0.08f * sin(up * PI);
+                    X[k] = x + ux * out; Y[k] = y + h * up + (curl > 0 ? sin(a) * r : 0); Z[k] = z + uz * out; W[k] = h * 0.085f * (1 - 0.65f * f);
+                }
+                stem(m, 14, 5, 0xFF12380C, 0xFF5CC038, 0xFFC8FF70, 0, t);
+                thorn(m, x, y + h * 0.55f, z, -ux * h * 0.32f, h * 0.18f, -uz * h * 0.32f, h * 0.065f, 0xFF1C5012, 0xFF90E858);
+            }
+            case "TREE" -> {                                                     // a block tree bursting out of the ground
+                block(m, x, y + h * 0.36f, z, h * 0.1f, h * 0.36f, turn, 0xFF2C1808, 0xFF8A5A2C);
+                thorn(m, x, y + h * 0.3f, z, cos(turn) * h * 0.35f, h * 0.25f, sin(turn) * h * 0.35f, h * 0.06f, 0xFF2C1808, 0xFF8A5A2C);
+                block(m, x, y + h * 0.82f, z, h * 0.3f, h * 0.16f, turn, 0xFF123808, 0xFF4C9A28);
+                block(m, x + lx, y + h * 1.06f, z + lz, h * 0.19f, h * 0.12f, turn + 0.5f, 0xFF1E5010, 0xFF70C038);
+                block(m, x + cos(turn) * h * 0.35f, y + h * 0.6f, z + sin(turn) * h * 0.35f, h * 0.13f, h * 0.1f, turn, 0xFF123808, 0xFF5CAA30);
+            }
+            case "WORLD_TREE" -> {                                               // a great root that arches out of the ground with light in it
+                float out = x * x + z * z < 0.1f ? turn : (float) Math.atan2(z, x), ux = cos(out), uz = sin(out);      // it runs outward from the caster, never across him
+                for (int k = 0; k < 9; k++) { float f = k / 8f, d = (f - 0.5f) * h; X[k] = x + ux * d - uz * sin(f * 6) * h * 0.14f; Y[k] = y + sin(PI * f) * h * 0.66f; Z[k] = z + uz * d + ux * sin(f * 6) * h * 0.14f; W[k] = h * 0.1f * (1 - 0.5f * f); }
+                stem(m, 9, 6, 0xFF2A1A0A, 0xFF8C6830, 0xFFF0FF90, 0.6f, t);
+                for (int k = 0; k < 8; k++) m.point(X[k], Y[k] + W[k] * 1.1f, Z[k], W[k] * 0.45f, 0xFFE8FF80);
+                m.ribbon(RIBBON, true, 2, -t * 0.12f);
+                m.sprite(SPARK, true, x, y + h * 0.82f, z, h * 0.14f, t * 0.2f + seed, 0xFFF4FFB0);
+            }
+            default -> {                                                         // a mushroom: pale stalk, broad spotted cap
+                int cap_ = seed % 3 == 0 ? 0xFFD02828 : seed % 3 == 1 ? 0xFFA050D8 : 0xFFB87840;
+                float tx = x + lx * 0.5f, ty = y + h * (seed % 2 == 0 ? 0.8f : 0.55f), tz = z + lz * 0.5f, w = h * (seed % 2 == 0 ? 0.42f : 0.32f);
+                block(m, x + lx * 0.25f, (y + ty) / 2, z + lz * 0.25f, h * 0.09f, (ty - y) / 2, turn, 0xFF8A7860, 0xFFF4E8CC);
+                block(m, tx, ty + w * 0.18f, tz, w, w * 0.2f, turn, blend(cap_, 0xFF200818, 0.55f), cap_);
+                block(m, tx, ty + w * 0.52f, tz, w * 0.66f, w * 0.17f, turn, blend(cap_, 0xFF200818, 0.45f), cap_);
+                for (int k = 0; k < 3; k++) { float a = k * TAU / 3 + turn; block(m, tx + cos(a) * w * 0.42f, ty + w * 0.68f, tz + sin(a) * w * 0.42f, w * 0.13f, w * 0.06f, turn, 0xFFD8D0C0, 0xFFFFFFFF); }
+                block(m, tx + cos(turn) * w, ty + w * 0.18f, tz + sin(turn) * w, w * 0.11f, w * 0.1f, turn, 0xFFD8D0C0, 0xFFFFFFFF);
+            }
+        }
+    }
     /** A tall leap of the stuff at a place, {@code h} high, leaning out along dx, dz. */
     private static void crest(MagicMesh m, float x, float y, float z, float h, float dx, float dz, float t, int seed) {
         if (h < 0.12f || !room(m, 90)) return;
         float tx = x + dx * h * 0.4f, ty = y + h, tz = z + dz * h * 0.4f;
+        if (flora()) { growth(m, x, y, z, h, t, seed); return; }
         switch (stuff) {
             case FIRE -> { m.streak(FLAME, true, x, y, z, tx - x, h * 1.25f, tz - z, h * 0.3f, alpha(col, 1), alpha(0xFFFFE070, 0.2f)); tongueOf(m, x, y, z, tx, ty, tz, h * 0.24f, blend(col, 0xFF801808, 0.3f), 0xFFFFD850); }
             case WET -> { FlowWet.dye(deep, col, 0xFFFFFFFF); FlowWet.glob(m, tx, ty, tz, tx - x, h, tz - z, h * 0.17f, 0.8f, t, seed, 8, 1); tongueOf(m, x, y, z, tx, ty, tz, h * 0.2f, deep, blend(col, 0xFFFFFFFF, 0.3f)); m.sprite(SPARK, false, tx, ty + h * 0.2f, tz, h * 0.14f, seed, 0xFFFFFFFF); }
@@ -431,7 +498,7 @@ final class SignatureSpells extends MagicArt {
             case MUSIC -> { thorn(m, x, y, z, tx - x, h, tz - z, h * 0.05f, deep, col); note(m, tx, ty - h * 0.2f, tz, h * 0.55f, seed % 2 == 0 ? col : acc); }
             case SILK, SPIRIT -> tongueOf(m, x, y, z, tx, ty, tz, h * 0.18f, stuff == SPIRIT ? blend(col, 0xFF183830, 0.4f) : deep, stuff == SPIRIT ? 0xFFFFFFFF : acc);
             case LIGHT -> { thorn(m, x, y, z, tx - x, h * 1.15f, tz - z, h * 0.13f, deep, pale); m.streak(RIBBON, true, x, y, z, (tx - x) * 1.3f, h * 1.5f, (tz - z) * 1.3f, h * 0.09f, alpha(col, 0.9f), alpha(col, 0)); }
-            default -> thorn(m, x, y, z, tx - x, h, tz - z, h * 0.17f, stuff == DARK ? 0xFF0A0412 : deep, stuff == METAL ? 0xFFFFFFFF : stuff == DARK ? col : blend(col, 0xFFE0D0B8, 0.3f));
+            default -> thorn(m, x, y, z, tx - x, h, tz - z, h * 0.17f, stuff == DARK ? 0xFF0A0412 : deep, stuff == METAL ? blend(col, 0xFFFFFFFF, 0.45f) : stuff == DARK ? col : blend(col, 0xFFE0D0B8, 0.3f));
         }
     }
     /** A flat flickering leaf of the stuff from a foot to a tip, bellied in the middle; turned to you. */
@@ -732,6 +799,25 @@ final class SignatureSpells extends MagicArt {
         gather(m, 1.7f, 1.2f, t / 2, 1 - smooth((t - 1.8f) / 2), t);
     }
 
+    /** What stands round the core of an orb, turned to the caster: spikes, crystals, rays, a corona of flame, crossed hoops or one ring, as the stuff is. */
+    private static void cage(MagicMesh m, float x, float y, float z, float r, float grow, float t) {
+        if (grow <= 0.05f || !room(m, 140)) return;
+        float bar = 0.17f * big * grow, tip = 0.25f * sin(t * 0.3f);
+        switch (stuff) {
+            case STONE, ICE, DARK, LIGHT, SPIRIT -> {
+                int n = stuff == LIGHT ? 12 : stuff == DARK ? 9 : 8;
+                for (int i = 0; i < n; i++) {
+                    float a = i * TAU / n + t * (stuff == DARK ? -0.14f : 0.1f), c = cos(a), q = sin(a), far = r * (i % 2 == 0 ? 0.95f : 0.55f), px = x, py = y + q * r * 0.6f, pz = z + c * r * 0.6f;
+                    if (stuff == ICE) FlowSolids.crystal(m, px, py, pz, 0, q * far, c * far, bar * 1.6f, i, deep, pale, 1);
+                    else thorn(m, px, py, pz, 0, q * far * (stuff == LIGHT ? 1.3f : 1), c * far * (stuff == LIGHT ? 1.3f : 1), bar * (stuff == LIGHT ? 1.1f : 2), stuff == DARK ? 0xFF0A0412 : deep, stuff == SPIRIT ? 0xFFFFFFFF : col);
+                }
+            }
+            case FIRE -> { for (int i = 0; i < 11; i++) { float a = i * TAU / 11 + t * 0.2f, c = cos(a), q = sin(a), far = r * (0.6f + 0.35f * Math.abs(sin(t * 0.7f + i * 2))); m.streak(FLAME, true, x, y + q * r * 0.7f, z + c * r * 0.7f, 0, q * far, c * far, bar * 2.2f, alpha(col, 1), alpha(0xFFFFE070, 0.3f)); } }
+            case METAL -> { for (int k = -1; k <= 1; k += 2) FlowSolids.hoop(m, x, y, z, 1, 0.7f * k + tip, 0.3f * sin(t * 0.4f) * k, r * 1.05f, bar * 0.7f, bar * 0.7f, t * 0.2f * k, 16, deep, pale, 1); }
+            default -> FlowSolids.hoop(m, x, y, z, 1, tip, 0.25f * cos(t * 0.3f), r, bar, bar, t * 0.2f, 18, deep, col, 1);
+        }
+    }
+
     /** A heavy slow core with bodies circling it, 21 blocks in 30 ticks. */
     private void orb(MagicMesh m, float t, float len) {
         float x = mix(2.0f, len, clamp((t - 4) / 26)), born = ease(t / 4), end = 1 - smooth((t - 28) / 2), grow = born * (0.35f + 0.65f * end);
@@ -739,8 +825,9 @@ final class SignatureSpells extends MagicArt {
         if (move == FALLS) y = O[0] * 0.55f + 0.4f * Math.abs(sin(t * 0.8f));
         if (move == CRAWLS) y = -0.35f + 0.3f * Math.abs(sin(x * 1.3f));
         float pulse = move == PULSES ? 1 + 0.22f * sin(t * 1.3f) : 1, R = 3.6f * big;
-        float core = 2.7f * big * grow * pulse;
+        float core = 4.1f * big * grow * pulse;
         figure(m, body, x - 0.2f, y, z, core, move == ORBITS || move == SPIRALS ? t * 0.22f : 0.25f * sin(t * 0.2f), move == FALLS ? -t * 0.35f : 0, move == DARTS ? 0 : t * 0.07f, t, col, true);
+        cage(m, x, y, z, core * 0.68f, grow, t);
         // the companions
         int n = Math.max(4, fit(m, friend, 800, 7));
         for (int i = 0; i < n; i++) {
@@ -769,14 +856,14 @@ final class SignatureSpells extends MagicArt {
             for (int i = 0; i <= pts; i++) { float f = i / (float) pts, px = mix(from, x - 0.6f, f); sway(px / len, t, len); PX[i] = px; PY[i] = O[0] * 0.55f + (move == CRAWLS ? -0.35f : 0); PZ[i] = O[1] * 0.55f; PW[i] = (0.05f + 0.4f * f * f) * big * beat(px / len, t) * end; }
             trail(m, pts + 1, t, end);
         }
-        // the wake: two streams of the stuff that bow wide of the caster and close on the core, a body riding each
+        // the wake: three streams that twist round the path, wide by the caster, closing on the core
         float wake = 1 - smooth((t - 15) / 8);
-        if (t > 2 && wake > 0.05f) for (int k = -1; k <= 1; k += 2) {
-            float bow = 3.0f * big * ease((t - 2) / 7);
-            for (int i = 0; i <= 10; i++) { float f = i / 10f, arch = sin(PI * f); PX[i] = mix(1.8f, x, f); PY[i] = move == CRAWLS ? -1.2f + 0.3f * Math.abs(sin(f * 9 - t)) : y * f + 0.9f * arch * (move == RISES ? 1.8f : move == FALLS ? -0.9f : 0.5f * k); PZ[i] = z * f + k * bow * arch + (move == WHIPS ? 0.6f * sin(f * 8 - t * 1.4f) : 0); PW[i] = (0.1f + 0.2f * f) * big * wake; }
-            float bx = PX[4], by = PY[4], bz = PZ[4];
-            trail(m, 11, t + k * 7, wake);
-            figure(m, friend, bx, by, bz + k * 0.5f, 1.3f * big * wake * born, -k * 0.4f, 0, t * 0.1f * k, t + k * 3, acc, false);
+        if (t > 2 && wake > 0.05f) for (int k = 0; k < 3; k++) {
+            float bow = 2.6f * big * ease((t - 2) / 7), a = k * TAU / 3 + PI / 2 + t * 0.12f;
+            for (int i = 0; i <= 8; i++) { float f = i / 8f, arch = sin(PI * (0.08f + 0.92f * f)) * bow; PX[i] = mix(1.8f, x, f); PY[i] = y * f + sin(a + f * 2.2f) * arch; PZ[i] = z * f + cos(a + f * 2.2f) * arch; PW[i] = (0.1f + 0.22f * f) * big * wake; if (move == CRAWLS) PY[i] = Math.max(-1.3f, PY[i]); }
+            float bx = PX[3], by = PY[3], bz = PZ[3];
+            trail(m, 9, t + k * 7, wake);
+            figure(m, friend, bx, by, bz, 1.2f * big * wake * born, 0, a, t * 0.1f, t + k * 3, acc, false);
         }
         // the core: the great body in a cage of its stuff, two arcs turning round it
         for (int i = 0; i < 4; i++) { float a = i * PI / 2 + t * 0.28f; clump(m, x + 0.5f, y + sin(a) * core * 0.36f, z + cos(a) * core * 0.36f, core * 0.17f, t, i); }
@@ -793,16 +880,16 @@ final class SignatureSpells extends MagicArt {
     private void spiral(MagicMesh m, float t, float len) {
         float x = mix(1.6f, len, clamp((t - 1.5f) / 18)), end = 1 - smooth((t - 18) / 3), born = ease(t / 2.5f);
         int n = fit(m, friend, 420, 6);
-        float wide = 1.9f * big * born, turn = t * 0.75f;
+        float wide = 2.3f * big * born, turn = t * 0.75f;
         impact(m, x, 0, 0, -1.5f, 2.5f * big, (t - 17.5f) / 4.5f, t);
         if (t > 1) {
             sway(x / len, t, len); float y = O[0] * 0.6f, z = O[1] * 0.6f;
             // the bolt at its head
             sway(Math.max(0, x - 0.6f) / len, t, len); float oy = O[0] * 0.6f, oz = O[1] * 0.6f;
             float pitch = (float) Math.atan2(y - oy, 0.6f), yaw = (float) Math.atan2(-(z - oz), 0.6f);
-            figure(m, body, x, y, z, 2.7f * big * born * end, yaw, pitch, t * 0.5f, t, col, true);
-            wrap(m, x, y, z, 2.7f * big * born * end, t, 5);
-            m.halo(x, y, z, 1, 1.6f * big, alpha(col, 0.7f * end * born));
+            figure(m, body, x, y, z, 4.0f * big * born * end, yaw, pitch, t * 0.5f, t, col, true);
+            wrap(m, x, y, z, 3.6f * big * born * end, t, 5);
+            m.halo(x, y, z, 1.4f, 2.6f * big, alpha(col, 0.75f * end * born));
             // the bodies of the corkscrew
             for (int i = 0; i < n; i++) {
                 float back = 0.9f + 5.4f * i / n, px = x - back; if (px < 1.5f) continue;
@@ -811,13 +898,13 @@ final class SignatureSpells extends MagicArt {
                 r = (float) Math.sqrt(O[0] * O[0] + O[1] * O[1]); float py = oy0 + O[0], pz = oz0 + O[1];
                 if (move == CRAWLS) py = -1.2f + Math.abs(py - oy0) * 0.8f;
                 if (move == ORBITS) { a = i * TAU / n + turn; r = wide * 1.25f; px = x - 0.5f - (i % 2) * 1.6f; py = O[0] * 0.6f + sin(a) * r; pz = O[1] * 0.6f + cos(a) * r; }
-                figure(m, friend, px, py, pz, (1.45f - 0.09f * i) * big * end, -0.5f * cos(a), 0.5f * cos(a), a, t + i * 3, i % 2 == 0 ? acc : col, false);
+                figure(m, friend, px, py, pz, (2.0f - 0.12f * i) * big * end, -0.5f * cos(a), 0.5f * cos(a), a, t + i * 3, i % 2 == 0 ? acc : col, false);
                 if (move == BURSTS && i % 2 == 0) card(m, px - 0.5f, py * 1.5f, pz * 1.5f, 0.35f * end * (0.5f + frac(t * 0.2f + i * 0.3f)), a, acc);
                 else if (i % 2 == 1) card(m, px - 0.6f, py * 0.6f, pz * 0.6f, 0.24f * end, a, acc);
             }
             // two strands of the stuff wound round the flight line
             float from = Math.max(1.5f, x - 7);
-            float open = 1 - smooth((t - 12) / 8);                                    // the coil that unwinds round the caster and stays a moment
+            float open = 1 - smooth((t - 8) / 5);                                    // the coil that unwinds round the caster and stays a moment
             if (open > 0.05f) {
                 for (int i = 0; i <= 13; i++) { float f = i / 13f, a = f * 7 - turn * 0.5f, r = (0.5f + 2.8f * ease((t - 1) / 7)) * big * (0.45f + 0.55f * f); PX[i] = 1.8f + 4.5f * f; PY[i] = sin(a) * r * (move == CRAWLS ? 0.35f : 1) - (move == CRAWLS ? 1.0f : 0); PZ[i] = cos(a) * r; PW[i] = (0.11f + 0.2f * f) * big * open; }
                 trail(m, 14, t, open);
@@ -826,7 +913,7 @@ final class SignatureSpells extends MagicArt {
                 for (int i = 0; i <= 13; i++) {
                     float f = i / 13f, px = mix(from, x, f); sway(px / len, t, len);
                     float back = x - px, oy0 = O[0] * 0.6f, oz0 = O[1] * 0.6f; wind(back, t, k, wide);
-                    PX[i] = px; PY[i] = oy0 + O[0]; PZ[i] = oz0 + O[1]; sway(px / len, t, len); PW[i] = (0.09f + 0.24f * f) * big * end * beat(px / len, t);
+                    PX[i] = px; PY[i] = oy0 + O[0]; PZ[i] = oz0 + O[1]; sway(px / len, t, len); PW[i] = (0.14f + 0.36f * f) * big * end * beat(px / len, t);
                     if (move == CRAWLS) PY[i] = -1.25f + Math.abs(PY[i] - oy0) * 0.8f + (1 - clamp(back / 2)) * 1.25f;
                 }
                 trail(m, 14, t + k * 5, end);
@@ -888,7 +975,7 @@ final class SignatureSpells extends MagicArt {
     /** Bodies breaking out all round, to the radius {@code r}. {@code g} = the height of the ground. */
     private void nova(MagicMesh m, float t, float r, float g) {
         float go = clamp((t - 3) / 13), end = 1 - smooth((t - 18) / 5.8f), wind = ease(t / 3.5f);
-        int n = fit(m, body, 950, 14), pts = 28;
+        int n = fit(m, body, flora() ? 420 : 950, 14), pts = 28;
         float front = mix(2.4f, r * 0.96f, move == DRIFTS ? smooth(go) : ease(go * 1.15f));
         // the wind-up: a ring of pictures closing at the feet
         if (t < 6) for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + t * 0.4f, d = mix(3.2f, 1.6f, wind); mat(m, cos(a) * d, g + 0.05f, sin(a) * d, 0.55f * (1 - smooth((t - 4) / 2)), a, acc); sprout(m, cos(a) * d, g, sin(a) * d, 0.8f * wind * (1 - smooth((t - 4) / 2)), t, i); }
@@ -911,6 +998,10 @@ final class SignatureSpells extends MagicArt {
             PX[i] = cos(a) * d; PY[i] = g + 0.35f + lift; PZ[i] = sin(a) * d; PW[i] = w * 1.35f * big * wind * end * (0.3f + 0.7f * clamp((front - 1.8f) / 3));
         }
         trail(m, pts + 1, t, end);
+        if (flora()) for (int i = 0; i < 11; i++) {                               // the growths come up first, so they are never the part that is left out
+            float a = (i + 0.3f) * TAU / 11, d = mix(2.2f, r * (i % 2 == 0 ? 0.92f : 0.66f), ease(go * 1.2f)), h = (2.1f + 0.9f * (i % 3 == 0 ? 1 : 0)) * ease((t - 2.5f - (i % 3)) / 5) * end * clamp((d - 1.2f) / 2.5f);
+            growth(m, cos(a) * d, g, sin(a) * d, h, t, i);
+        }
         for (int i = 0; i < n; i++) {
             float a = i * TAU / n, d, y, yaw, pitch = 0, roll = 0, s = 1.75f * big * ease((t - 2) / 3) * end;
             switch (move) {
@@ -951,7 +1042,7 @@ final class SignatureSpells extends MagicArt {
             figure(m, i % 3 == 2 ? friend : body, x, g + y, z, s, yaw, pitch, roll, t + i * 3, i % 3 == 2 ? acc : col, i % 3 == 0);
             if (i % 3 == 0) wrap(m, x, g + y, z, s * 1.1f, t + i, 4);
         }
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < 12 && !flora(); i++) {
             float a = (i + 0.5f) * TAU / 12 + (move == SPIRALS || move == ORBITS || move == SWEEPS ? t * 0.14f : 0), d = front * 1.04f, h = (1.0f + 1.5f * go) * (0.6f + 0.4f * Math.abs(sin(i * 2.3f + t * 0.45f))) * big * ease((t - 3) / 4) * end;
             crest(m, cos(a) * d, g, sin(a) * d, h * clamp((d - 1.5f) / 3), cos(a), sin(a), t, i);
         }
@@ -967,7 +1058,7 @@ final class SignatureSpells extends MagicArt {
         // where it will land
         if (t < 6) { for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + t * 0.35f, d = R * (1.2f - 0.35f * k); mat(m, cos(a) * d, 0.05f, sin(a) * d, 0.55f, a, acc); card(m, cos(a) * d, 0.4f, sin(a) * d, 0.3f, a, col); }
             m.streak(RIBBON, true, 0, 0, 0, 0, 9, 0, 0.3f, alpha(col, 0.9f * (1 - k)), alpha(col, 0)); }
-        float y = 9 * (1 - fall) + 0.9f, x = 0, z = 0, pitch = -PI / 2, yaw = 0, roll = t * 0.2f, s = 2.3f * big, h = 1 - fall;
+        float y = 9 * (1 - fall) + 0.9f, x = 0, z = 0, pitch = -PI / 2, yaw = 0, roll = t * 0.2f, s = 3.3f * big, h = 1 - fall;
         switch (move) {
             case SPIRALS -> { x = cos(t * 1.6f) * 1.5f * h; z = sin(t * 1.6f) * 1.5f * h; roll = t * 1.2f; }
             case DRIFTS -> { z = sin(t * 1.0f) * 1.3f * h; x = cos(t * 0.7f) * 0.6f * h; pitch = -1.0f; roll = 0.6f * sin(t * 0.8f); }
@@ -981,12 +1072,17 @@ final class SignatureSpells extends MagicArt {
             case ORBITS -> roll = t * 0.5f;
             default -> { }
         }
-        float body_ = 1 - smooth((t - 7) / 3), e = (t - 5) / 9;
+        float body_ = 1 - smooth((t - 9.5f) / 3), e = (t - 5) / 9;
         if (e > 0) strike(m, R, e, t);
         if (body_ > 0.03f) {
-            float sink = smooth((t - 5.5f) / 2) * 0.35f;
-            figure(m, body, x, y - sink, z, s * body_ * ease(t / 1.2f + 0.3f), yaw, move == RISES && t > 5.5f ? PI / 2 : pitch, roll, t, col, true);
+            float stand = smooth((t - 5.5f) / 2) * (flora() ? -0.3f : 1.3f);
+            figure(m, body, x, y + stand, z, s * body_ * ease(t / 1.2f + 0.3f), yaw, move == RISES && t > 5.5f ? PI / 2 : pitch, roll, t, col, true);
             wrap(m, x, y, z, s * body_, t, 4);
+        }
+        float leap = ease(e * 3.5f) * (1 - smooth((e - 0.6f) / 0.4f));
+        if (e > 0 && leap > 0.03f) {                                            // what stands up from the strike, well over a head
+            if (flora()) for (int i = 0; i < 4; i++) { float a = i * TAU / 3 + 0.5f, d = i == 0 ? 0 : R * 0.7f; growth(m, i == 0 ? 0 : cos(a) * d, 0, i == 0 ? 0 : sin(a) * d, (i == 0 ? 4.0f : 2.4f) * leap, t, i); }
+            else for (int i = 0; i < 4; i++) { float a = i * PI / 2 + 0.6f; crest(m, cos(a) * R * 0.45f, 0, sin(a) * R * 0.45f, (stuff == METAL || stuff == STONE ? 2.0f : 3.2f) * big * leap, cos(a), sin(a), t, i); }
         }
         // the streak of stuff above it
         float left = 1 - smooth((t - 5) / 3);
@@ -997,7 +1093,7 @@ final class SignatureSpells extends MagicArt {
                 PX[i] = move == SPIRALS ? x + (cos(t * 1.6f - back) * 1.5f - cos(t * 1.6f) * 1.5f) * clamp(back) : mix(x, x * 1.6f, 1 - f);
                 PZ[i] = move == SPIRALS ? z + (sin(t * 1.6f - back) * 1.5f - sin(t * 1.6f) * 1.5f) * clamp(back) : move == WHIPS ? sin(q * 7) * 1.8f * Math.min(1, q) : move == SWEEPS ? 5.5f * q : mix(z, z * 1.6f, 1 - f);
                 PY[i] = y + 0.5f + (move == SWEEPS ? back * 0.5f : back);
-                PW[i] = (0.05f + 0.25f * f) * big * left;
+                PW[i] = (0.1f + 0.42f * f) * big * left;
             }
             trail(m, 10, t, left);
         }

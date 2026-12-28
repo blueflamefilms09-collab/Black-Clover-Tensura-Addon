@@ -12,13 +12,13 @@ mineral_spire burst 22 1.3 10
 mineral_spire zone 100 4 10
 lance_volley cast 16 1.0 28
 laevateinn zone 34 5.5 0
-ore_shard_shot cast 24 0.9 24
+ore_shard_shot cast 24 0.9 38
 ore_shard_shot burst 20 0.7 9
 mineral_assault zone 30 8 0
 ore_sight zone 40 5 0
 talos_doll burst 60 1.0 8
 heavy_armored_titan zone 240 7 0
-geode_burst cast 24 0.9 20
+geode_burst cast 24 0.9 38
 geode_burst burst 20 1.17 9
 talos_doll_army zone 80 5 0
 colossal_ore_fist zone 36 12 0

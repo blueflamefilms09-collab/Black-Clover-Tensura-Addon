@@ -121,7 +121,7 @@ final class IronSpells extends MagicArt {
 
     /** Iron Strike: a ring of red-hot iron spits where it is forged, then one long barbed spike flies from over the shoulder, ringing the air with iron, scale and splinters spiralling after it. */
     private void strike(MagicMesh m, float t, float dur, float len, float p) {
-        float go = clamp(t / dur), s = len * go, k = 0.115f * p * (0.5f + 0.5f * ease(t / 2)), at = Math.max(2.4f, s - 30 * k), left = 1 - smooth((t - dur + 1) / 1), off = 1 - go, oy = 0.3f + 0.35f * off, oz = 0.7f + 0.4f * off;
+        float go = clamp(t / dur), s = len * go, k = 0.14f * p * (0.5f + 0.5f * ease(t / 2)) * (1 + s / 36), at = Math.max(2.4f, s - 30 * k), left = 1 - smooth((t - dur + 1) / 1), off = 1 - go, oy = 0.3f + 0.35f * off, oz = 0.7f + 0.4f * off;
         clang(m, 1.9f, oy, oz, 1.8f, (t + 0.6f) / 9, 3);
         for (int i = 0; i < 7 && t < 7; i++) { float a = i * TAU / 7 + 0.4f, d = 0.8f + 1.7f * ease(t / 6); bit(m, i % 4, 1.9f + 0.1f * t, oy + sin(a) * d, oz + cos(a) * d, 0.65f * (1 - t / 7), a, t, a); }
         for (int i = 1; i <= 4; i++) {                                                  // the air rings like a struck anvil where it passes
@@ -130,9 +130,13 @@ final class IronSpells extends MagicArt {
         }
         for (int i = 0; i < 4; i++) {                                                   // lesser spikes that fly round the great one
             float a = i * TAU / 4 + t * 0.45f + 0.6f, q = 0.55f + 0.75f * ease(t / 4), x = Math.max(0.9f, at - 2.4f - 0.5f * (i % 2));
-            still(m, SPIKE, x, oy + sin(a) * q, oz + cos(a) * q, k * 0.42f, PI / 2, 0, left);
+            still(m, SPIKE, x, oy + sin(a) * q * (1 + s / 30), oz + cos(a) * q * (1 + s / 30), k * 0.5f, PI / 2, 0, left);
         }
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.9f); fig(m, SPIKE, at, oy, oz, k, PI / 2, 0, left, WHITE);
+        if (t > 2) for (int i = 0; i < 2; i++) {                                         // the air round its head, hammered into rings
+            float x = Math.max(1.2f, at - (3 + 9 * i) * k), r = (1.0f + 0.45f * i) * (0.6f + s / 22) + 0.12f * sin(t * 1.9f + i * 3);
+            hoop(m, x, oy, oz, 1, 0, 0, r, 0.13f, 0.05f, t * (i == 0 ? 0.3f : -0.3f), 20, HOTD, HOT, left);
+        }
         float tail = at - 20 * k;
         for (int q = 0; q < 3; q++) {                                                   // three tails of hot scale that wind round its path
             for (int i = 0; i <= 16; i++) { float f = i / 16f, x = Math.max(0.6f, tail - 11 * f), a = q * TAU / 3 + x * 0.8f - t * 0.5f, r = 0.2f + 1.7f * f; m.point(x, oy + sin(a) * r, oz + cos(a) * r, 0.20f * (1 - f) + 0.10f * sin(PI * f) + 0.02f, alpha(blend(CORE, HOTD, f * 1.5f), (1 - f * f * f) * left)); }
@@ -147,7 +151,7 @@ final class IronSpells extends MagicArt {
 
     /** Iron Bullet: the casing snaps shut round the arm, is torn loose with a burst of forge smoke and flies, banded and spinning, on a tail of fire. */
     private void bullet(MagicMesh m, float t, float dur, float len, float p) {
-        float go = clamp(t / dur), s = len * go, k = 0.1f * p * (0.55f + 0.45f * ease(t / 2.5f)), at = Math.max(2.4f, s - 14 * k), spin = t * 0.5f, left = 1 - smooth((t - dur + 1) / 1), off = 1 - go, oy = 0.3f + 0.25f * off, oz = 0.75f + 0.4f * off;
+        float go = clamp(t / dur), s = len * go, k = 0.115f * p * (0.55f + 0.45f * ease(t / 2.5f)) * (1 + s / 30), at = Math.max(2.4f, s - 14 * k), spin = t * 0.5f, left = 1 - smooth((t - dur + 1) / 1), off = 1 - go, oy = 0.3f + 0.25f * off, oz = 0.75f + 0.4f * off;
         for (int i = 0; i < 6; i++) {                                                   // the brace that held it flies apart
             float a = i * TAU / 6, d = 0.6f + 1.9f * ease(t / 9);
             bit(m, PLATE, 1.8f, oy + sin(a) * d, oz + cos(a) * d, 0.8f * (1 - smooth((t - 5) / 5)), a + t * 0.5f, t * 0.6f, a);
@@ -159,6 +163,11 @@ final class IronSpells extends MagicArt {
             if (age > 0 && age < 1 && x < len) { ripple(m, x, ry, rz, 1, 0, 0, 3.2f, age, 0xFFD8ECFF); hoop(m, x, ry, rz, 1, 0, 0, 1.0f + 1.6f * ease(age), 0.1f * (1 - age), 0.04f, i, 18, HOTD, HOT, 1); }
         }
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, spin); fig(m, CASING, at, oy, oz, k, PI / 2, 0, left, WHITE);
+        if (t > 3) {                                                                    // the ring of forge fire it drags, and four clamps still spinning round it
+            float r = 0.8f + s / 16;
+            hoop(m, at - 8 * k, oy, oz, 1, 0, 0, r, 0.17f, 0.07f, -t * 0.3f, 22, HOTD, HOT, left);
+            for (int i = 0; i < 4; i++) { float a = i * PI / 2 + t * 0.45f; bit(m, PLATE, at - 8 * k, oy + sin(a) * r, oz + cos(a) * r, (0.35f + s / 50) * left, a, t, a); }
+        }
         float back = at - 15 * k;
         if (back > 0.7f) {
             float l = Math.min(back - 0.6f, 4.5f);
@@ -201,9 +210,10 @@ final class IronSpells extends MagicArt {
 
     /** Iron Sword Rain, one blade falling: black iron, its edge lit, the air torn above it. */
     private void blade(MagicMesh m, float t, float dur, float len) {
-        float fall = clamp(t / 5), tip = len * fall * (0.35f + 0.65f * fall), k = 0.085f * (0.35f + 0.65f * ease(t / 3)), x = tip - 27 * k;
+        float fall = clamp(t / 5), k = 0.135f * (0.45f + 0.55f * ease(t / 3)), tip = mix(34 * k, len, fall * (0.35f + 0.65f * fall)), x = tip - 27 * k;
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, 0.4f + t * 0.05f); fig(m, SWORD, x, 0, 0, k, PI / 2, 0, 1 - smooth((t - 5) / 1), WHITE);
-        for (int i = 0; i < 5; i++) { float a = i * TAU / 5, q = 0.55f + 0.2f * (i % 2); m.streak(STREAK, false, x - 4.0f, sin(a) * q, cos(a) * q, 4.2f, 0, 0, 0.07f, 0x00D0E4FF, alpha(SHINE, 0.75f * (1 - smooth((t - 4) / 2)))); }
+        for (int i = 0; i < 5; i++) { float a = i * TAU / 5, q = 0.9f + 0.3f * (i % 2); m.streak(STREAK, false, x - 4.0f, sin(a) * q, cos(a) * q, 4.2f, 0, 0, 0.13f, 0x00D0E4FF, alpha(SHINE, 0.85f * (1 - smooth((t - 4) / 2)))); }
+        hoop(m, Math.max(0.5f, x - 1.5f), 0, 0, 1, 0, 0, 1.0f + 0.3f * fall, 0.12f, 0.06f, t * 0.4f, 18, HOTD, HOT, 1 - smooth((t - 4) / 2));
         m.streak(RIBBON, false, x - 3.2f, 0, 0, 2.4f, 0, 0, 0.45f, 0x00C83C0A, alpha(HOT, 0.6f * (1 - fall)));
         m.light(tip, 0, 0, 0.7f, HOT, 1);
     }
@@ -248,7 +258,8 @@ final class IronSpells extends MagicArt {
 
     /** Colossus Anvil, falling: as big as a house, foot down, its foot glowing from the fall. In this frame +x is down. */
     private void falling(MagicMesh m, float t, float dur, float len, float p) {
-        float f = clamp(t / dur), foot = len * (0.12f * f + 0.88f * f * f), k = 0.0625f * p * (0.7f + 0.3f * ease(t / 3));
+        float f = clamp(t / dur), full = 0.052f * p * (0.7f + 0.3f * ease(t / 3)), foot = mix(40 * full + 1.2f, len, 0.12f * f + 0.88f * f * f);
+        float near = smooth((len(m.eye(0) - foot + 20 * full, m.eye(1), m.eye(2)) - 5) / 9), k = full * (0.4f + 0.6f * near);
         PaintFigure.rest(); PaintFigure.bend(0, PI / 2, 0, 0); fig(m, ANVIL, foot, 0, 0, k, -PI / 2, 0, 1 - smooth((t - dur + 0.5f) / 0.5f), WHITE);
         float top = foot - 40 * k;
         for (int i = 0, n = m.some(14, 7); i < n; i++) {                                // the air screams past it
@@ -573,7 +584,10 @@ final class IronSpells extends MagicArt {
     /** A sword of the rain stands where it struck, quivering, then falls to scraps. */
     private void planted(MagicMesh m, float t, float dur, float p) {
         float h = t / dur, broke = smooth((h - 0.72f) / 0.28f), quiver = 0.16f * sin(t * 2.6f) * (float) Math.exp(-t / 6);
-        if (broke < 0.6f) { PaintFigure.rest(); PaintFigure.bend(0, 0, 0, 0.4f); fig(m, SWORD, quiver, -1.4f + 27 * 0.085f - 2.4f * broke, 0, 0.085f, 0.3f, PI / 2 + quiver * 0.5f, 1 - broke, WHITE); }
+        if (broke < 0.6f) { PaintFigure.rest(); PaintFigure.bend(0, 0, 0, 0.4f); fig(m, SWORD, quiver, -1.5f + 27 * 0.13f - 2.4f * broke, 0, 0.13f, 0.3f, PI / 2 + quiver * 0.5f, 1 - broke, WHITE); }
+        for (int i = 0; i < 3; i++) { float e = clamp((t - i * 2) / 10); if (e > 0 && e < 1) hoop(m, 0, -0.95f, 0, 0, 1, 0, 0.4f + 1.4f * ease(e), 0.13f * (1 - e), 0.08f, i, 24, HOTD, HOT, 1 - e); }
+        float pillar = 1 - smooth((t - 2) / 10);                                        // a column of struck light up the blade
+        if (pillar > 0) for (int i = 0; i < 6; i++) { float a = i * TAU / 6; m.streak(SPARK, false, cos(a) * 0.5f, -1, sin(a) * 0.5f, cos(a) * 0.3f, 5.5f * ease(t / 3), sin(a) * 0.3f, 0.2f * pillar, alpha(HOTD, pillar), alpha(CORE, pillar)); }
         clang(m, 0, -0.7f, 0, 1.8f * p * 2, t / 7, 3);
         for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + 0.3f; bit(m, i % 2 == 0 ? 1 : 3, sin(a) * 1.5f, -1.05f + 0.35f * ease(t / 3) - broke, cos(a) * 1.5f, (i % 2 == 0 ? 1.3f : 1.0f) * ease(t / 2) * (1 - broke), 0.15f, a, -0.5f + 0.2f * (i % 2)); }
         shock(m, 0, -0.98f, 0, 1.9f, t / 9);
@@ -606,7 +620,14 @@ final class IronSpells extends MagicArt {
     private void toll(MagicMesh m, float t, float dur, float p) {
         for (int i = 0; i < 3; i++) {
             float e = clamp((t - 6 - 4 * i) / 11);
-            if (e > 0 && e < 1) { float R = 3.8f * p + 2.4f * p * ease(e), y = -0.55f + 1.3f * i; ripple(m, 0, y, 0, 0, 1, 0, R, e, 0xFFFFD070); ripple(m, 0, y + 0.12f, 0, 0, 1, 0, R * 0.92f, e, 0xFFC0D8FF); }
+            if (e > 0 && e < 1) {
+                float R = 3.2f * p + 2.4f * p * ease(e), y = i == 0 ? -0.6f : i == 1 ? 2.3f : -0.25f, left = 1 - e * e, high = (0.42f - 0.07f * i) * (1 - 0.5f * e);
+                for (int o = 0; o < 3; o++) {                                             // dark gold edges round a bright body, scalloped like a struck bell's ring
+                    for (int q = 0; q <= 32; q++) { float a = q * TAU / 32, wave = 0.1f * sin(a * 8 + t * 0.9f + i); m.point(cos(a) * R, y + wave + (o == 0 ? high : o == 1 ? -high : 0), sin(a) * R, (o == 2 ? high * 0.8f : 0.09f) * left + 0.004f, alpha(o == 2 ? GILT : 0xFF7A4A10, left * (o == 2 ? 0.85f : 1))); }
+                    m.blade(RIBBON, false, 0, 0.5f, 0, 1, 0);
+                }
+                for (int q = 0; q < 8; q++) { float a = q * PI / 4 + i * 0.4f; box(m, cos(a) * R, y, sin(a) * R, cos(a) * 0.08f, 0, sin(a) * 0.08f, 0, high * 1.5f * left, 0, -sin(a) * 0.13f, 0, cos(a) * 0.13f, 0xFF8A5A14, 0xFFFFE0A0, left); }
+            }
         }
         for (int i = 0, n = m.some(22, 10); i < n; i++) { float a = i * TAU / n, e = clamp((t - 6 - i % 3 * 2) / 13), q = 3.6f * p + 2.0f * p * ease(e); if (e > 0 && e < 1) { m.streak(SPARK, false, cos(a) * q, -0.8f + 0.9f * e, sin(a) * q, cos(a) * 0.7f, 0.15f, sin(a) * 0.7f, 0.13f * (1 - e), alpha(HOTD, 1 - e), alpha(CORE, 1 - e)); if (i % 2 == 0) rock(m, cos(a) * q, -0.95f + 0.8f * sin(PI * e), sin(a) * q, 0.16f * (1 - e), i + e * 4, EARTH0, EARTH1); } }
     }
@@ -648,9 +669,10 @@ final class IronSpells extends MagicArt {
 
     /** Colossus Anvil lands: the ground breaks in plates round it, the shock runs out to the edge of what it crushes, and it stands in its crater until it crumbles. */
     private void crash(MagicMesh m, float t, float dur, float p) {
-        float h = clamp(t / dur), floor = -1.05f, k = 0.0625f * p, broke = smooth((h - 0.78f) / 0.22f), R = 2.5f * p, jump = 0.55f * sin(PI * clamp(t / 4));
-        if (broke < 0.7f) { still(m, ANVIL, 0, floor - 0.35f + jump - 2.5f * broke, 0, k, 0.35f, 0, 1 - broke); }
-        m.light(0, 0.5f, 0, R * 1.6f, HOT, 1 - clamp(t / 6));
+        float h = clamp(t / dur), floor = -1.05f, broke = smooth((h - 0.78f) / 0.22f), R = 2.5f * p, jump = 0.55f * sin(PI * clamp(t / 4));
+        float near = smooth((len(m.eye(0), 0, m.eye(2)) - 5) / 8), k = 0.056f * p * (0.55f + 0.45f * near);       // close by, it is smaller and sunk deeper so the eye looks over it
+        if (broke < 0.7f) { still(m, ANVIL, 0, floor - 0.35f - 1.1f * (1 - near) + jump - 2.5f * broke, 0, k, 0.35f, 0, 1 - broke); }
+        m.light(0, 0.5f, 0, R * 1.6f, HOT, (0.35f + 0.65f * near) * (1 - clamp(t / 6)));
         shock(m, 0, floor, 0, R * 1.35f, t / 13); shock(m, 0, floor, 0, R * 1.05f, (t - 3) / 13);
         slabs(m, 0, floor, 0, R * 1.08f, h, 24, 5);
         cracks(m, 0, floor + 0.01f, 0, R * 1.3f, 18, 1, ease(t / 4), 1 - broke);

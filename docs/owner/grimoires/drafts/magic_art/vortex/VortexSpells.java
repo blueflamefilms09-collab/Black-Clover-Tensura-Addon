@@ -61,6 +61,36 @@ final class VortexSpells extends MagicArt {
         return true;
     }
 
+    // ------------------------------------------------------------------ pixel foam (water_tiles.py paints it into the kit sheet)
+    private static final float[] CX = new float[64], CY = new float[64], CZ = new float[64], TX = new float[64], TY = new float[64], TZ = new float[64];
+
+    /** A strip of broken foam standing from the points C to C + T, running along at {@code scroll}. */
+    private static void crest(MagicMesh m, int n, float left, float scroll) {
+        if (left < 0.06f || n < 2) return;
+        float run = scroll;
+        for (int i = 0; i < n; i++) {
+            if (i > 0) run += Math.min(0.4f, 0.25f * len(CX[i] - CX[i - 1], CY[i] - CY[i - 1], CZ[i] - CZ[i - 1]));
+            float w = run - 2 * (float) Math.floor(run / 2), u = 0.002f + 0.496f * (w > 1 ? 2 - w : w);
+            m.node(CX[i], CY[i], CZ[i], u, 127.5f / 512, alpha(0xFFFFFFFF, left));
+            m.node(CX[i] + TX[i], CY[i] + TY[i], CZ[i] + TZ[i], u, 64.5f / 512, alpha(0xFFFFFFFF, left));
+        }
+        m.net(KIT, false, 2);
+    }
+
+    /** A broken crest round n at radius r, {@code high} tall, leaning {@code lean} outward. */
+    private static void rim(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, float high, float lean, float left, float scroll) {
+        if (left < 0.06f || r < 0.3f || high < 0.04f) return;
+        frameOf(nx, ny, nz);
+        int n = m.some(Math.min(36, 12 + (int) (r * 6)), 10);
+        for (int i = 0; i <= n; i++) {
+            float a = TAU * i / n + scroll * 0.3f, c = cos(a), d = sin(a), h = high * (0.75f + 0.25f * sin(a * 5 - scroll * 3));
+            float ox = U[0] * c + V[0] * d, oy = U[1] * c + V[1] * d, oz = U[2] * c + V[2] * d;
+            CX[i] = x + ox * r; CY[i] = y + oy * r; CZ[i] = z + oz * r;
+            TX[i] = N[0] * h + ox * h * lean; TY[i] = N[1] * h + oy * h * lean; TZ[i] = N[2] * h + oz * h * lean;
+        }
+        crest(m, n + 1, left, scroll);
+    }
+
     // ------------------------------------------------------------------ the water itself
     private static void frameOf(float nx, float ny, float nz) {
         axes(nx, ny, nz);
@@ -101,6 +131,19 @@ final class VortexSpells extends MagicArt {
                 }
             m.net(SOFT, false, cols / 2 + 1);
         }
+        if (r1 < 0.7f) return;
+        float high = Math.min(0.75f, 0.08f + 0.11f * r1);
+        rim(m, x + N[0] * lip * 0.8f, y + N[1] * lip * 0.8f, z + N[2] * lip * 0.8f, nx, ny, nz, r0 + (r1 - r0) * 0.9f, high, 0.35f, left, spin);
+        if (r1 < 2) return;
+        for (int k = 0; k < arms; k++) {
+            int n = 7;
+            for (int i = 0; i < n; i++) {
+                float q = 0.2f + 0.68f * i / (n - 1f), r = r0 + (r1 - r0) * q, a = TAU * (k + 0.06f + spin) / arms - TAU * twist * q, h = -dip * (1 - q) * (1 - q) + 0.04f, c = cos(a), d = sin(a), up = high * 0.8f * sin(PI * (0.08f + 0.84f * i / (n - 1f)));
+                float ox = U[0] * c + V[0] * d, oy = U[1] * c + V[1] * d, oz = U[2] * c + V[2] * d;
+                CX[i] = x + ox * r + N[0] * h; CY[i] = y + oy * r + N[1] * h; CZ[i] = z + oz * r + N[2] * h; TX[i] = N[0] * up; TY[i] = N[1] * up; TZ[i] = N[2] * up;
+            }
+            crest(m, n, left, spin + k * 0.7f);
+        }
     }
 
     /**
@@ -128,6 +171,16 @@ final class VortexSpells extends MagicArt {
             }
             m.net(SOFT, false, cols / 2 + 1);
         }
+        if (high < 1.2f) return;
+        for (int k = 0; k < arms; k++) {
+            int n = 9;
+            for (int i = 0; i < n; i++) {
+                float h = 0.12f + 0.8f * i / (n - 1f), a = TAU * (k + 0.22f + spin - twist * h) / arms, r = (r0 + (r1 - r0) * (float) Math.pow(h, bend)) * (1 + amp) * 1.04f, c = cos(a), d = sin(a), up = high * 0.09f * sin(PI * (0.08f + 0.84f * i / (n - 1f)));
+                CX[i] = x + N[0] * high * h + (U[0] * c + V[0] * d) * r; CY[i] = Math.max(floor, y + N[1] * high * h + (U[1] * c + V[1] * d) * r); CZ[i] = z + N[2] * high * h + (U[2] * c + V[2] * d) * r;
+                TX[i] = N[0] * up; TY[i] = N[1] * up; TZ[i] = N[2] * up;
+            }
+            crest(m, n, left, spin * 2 + k);
+        }
     }
 
     /**
@@ -150,6 +203,9 @@ final class VortexSpells extends MagicArt {
         }
         m.net(MOON, false, sides + 1);
         if (!foam) return;
+        int step = n > 20 ? 2 : 1, c = 0;
+        for (int i = 0; i < n; i += step) { CX[c] = X[i]; CY[c] = Y[i] + W[i] * 0.75f; CZ[c] = Z[i]; TX[c] = 0; TY[c] = W[i] * 1.5f; TZ[c] = 0; c++; }
+        crest(m, c, left, -now * 0.06f);
         for (int i = 2; i < n - 1; i += 3) {                                                                           // beads of spray over its back
             float f = frac(now * 0.07f + i * 0.37f), lift = W[i] * (1.2f + 1.4f * f), side = sin(i * 2.7f) * W[i];
             m.sprite(SOFT, false, X[i] + side, Y[i] + lift, Z[i] - side, W[i] * 0.55f * (1 - f) + 0.02f, 0, alpha(FOAM, left));
@@ -197,6 +253,13 @@ final class VortexSpells extends MagicArt {
             }
         }
         m.net(SOFT, false, cols + 1);
+        int many = Math.min(62, cols);
+        for (int i = 0; i <= many; i++) {                                                                              // the torn teeth break into pixels at their tips
+            float a = TAU * i / many, tooth = (float) Math.pow(0.5f + 0.5f * cos(a * teeth), 2), q = reach * (0.35f + 0.65f * out), h = up * (0.45f + 0.75f * tooth) * 0.8f;
+            CX[i] = x + cos(a) * q; CY[i] = y + h - 0.12f; CZ[i] = z + sin(a) * q; TX[i] = cos(a) * 0.1f; TY[i] = 0.2f + 0.5f * tooth * (1 - e); TZ[i] = sin(a) * 0.1f;
+        }
+        crest(m, many + 1, left, e * 3);
+        rim(m, x, y + 0.02f, z, 0, 1, 0, reach * (0.55f + 0.6f * out), high * 0.3f * (1 - e * e), 0.5f, left, e * 4);
         for (int i = 0; i < teeth; i++) { float a = i * TAU / teeth, q = reach * (0.5f + 0.75f * out); m.sprite(SOFT, false, x + cos(a) * q, y + up * (1.1f + 0.3f * rnd(i, 3)) - e * e * high, z + sin(a) * q, reach * 0.055f * (1 - e) + 0.03f, 0, alpha(FOAM, left)); }
     }
 
@@ -210,7 +273,7 @@ final class VortexSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Vortex Shot: a drill of spinning water that drags everything in where it bursts
     private static void shot(MagicMesh m, float t, float dur, float len, float p) {
-        float k = clamp(t / dur), head = 1.8f + Math.max(0, len - 1.8f) * k, s = 1.2f * Math.min(1.5f, 0.55f + 0.45f * p), left = 1 - smooth((k - 0.93f) / 0.07f), spin = t * 0.16f;
+        float k = clamp(t / dur), head = 1.8f + Math.max(0, len - 1.8f) * k, s = 1.65f * Math.min(1.5f, 0.55f + 0.45f * p), left = 1 - smooth((k - 0.93f) / 0.07f), spin = t * 0.16f;
         float back = Math.max(1.0f, head - 1.9f * s);
         funnel(m, head + 0.35f * s, 0, 0, -1, 0, 0, head + 0.35f * s - back, 0.08f, 1.15f * s, 0.8f, 3, 0.9f, -spin * 2.2f, 0.16f, -1.4f, left, 9, 30);
         disc(m, back + 0.1f, 0, 0, -1, 0, 0, 0.15f, 1.3f * s, 0, 0, 3, 0.35f, spin * 2.2f, left * 0.9f, 5, 30);        // the spiral you see from behind
@@ -226,6 +289,10 @@ final class VortexSpells extends MagicArt {
             arc(m, back, 0, 0, -1, 0.0f, 0, 2.0f * s, -t * 0.45f + w * PI, 2.2f, 0.2f * s, left, 14);
         }
         m.sprite(SOFT, true, head, 0, 0, 0.7f * s, 0, alpha(PALE, 0.55f * left));
+        for (int i = 0; i < 4; i++) {                                                                                  // the air it has torn, turning behind it
+            float x = 3.5f + i * 3.2f, age = (t - dur * (x - 1.8f) / Math.max(1, len - 1.8f)) / 9;
+            if (x < back - 1 && age > 0 && age < 1) rim(m, x, 0, 0, -1, 0, 0, s * (0.8f + 0.9f * ease(age)), 0.55f * (1 - age), 0.8f, 1, age + i);
+        }
         float go = t / 7;                                                                                              // it is torn out of the air before the hand
         if (go < 1) { disc(m, 1.9f, 0, 0, -1, 0, 0, 0.5f * s + go, 1.0f * s + 1.3f * go, 0, 0, 4, 0.4f, spin * 3, 0.85f * (1 - go), 3, 36); spray(m, 1.9f, 0, 0, 0.6f, 1.6f, 0.6f, go, 14, 3, 0.06f); }
     }
@@ -245,8 +312,8 @@ final class VortexSpells extends MagicArt {
             rope(m, n, 1 - smooth((t - 0.45f * dur) / (0.17f * dur)), true);
         }
         if (out > 0) {
-            funnel(m, 0, -0.95f, 0, 0, 1, 0, 3.8f * s * ease(out * 1.4f), 0.55f * s, (0.55f + 1.2f * out) * s, 2.2f, 3, 1.1f, spin * 3, 0.2f, -0.98f, left * 0.95f, 8, 24);
-            splash(m, 0, -0.95f, 0, 3.0f * s, 2.0f * s, out, 8, left);
+            funnel(m, 0, -0.95f, 0, 0, 1, 0, 4.8f * s * ease(out * 1.4f), 0.7f * s, (0.55f + 1.2f * out) * s, 2.2f, 3, 1.1f, spin * 3, 0.2f, -0.98f, left * 0.95f, 8, 24);
+            splash(m, 0, -0.95f, 0, 3.0f * s, 3.0f * s, out, 8, left);
             spray(m, 0, -0.4f, 0, 0.4f, 2.8f * s, 2.0f * s, out, 26, 8, 0.08f * s);
         }
         if (in < 1) m.sprite(SOFT, true, 0, 0, 0, 1.1f * s * (1 - in), 0, alpha(PALE, 0.8f));
@@ -316,7 +383,7 @@ final class VortexSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Eddy Bolt: a rolling wheel of water, hollow in the middle, shedding small eddies
     private static void eddy(MagicMesh m, float t, float dur, float len, float p) {
-        float k = clamp(t / dur), x = 1.9f + Math.max(0, len - 1.9f) * k, s = Math.min(1.5f, 0.55f + 0.45f * p), left = 1 - smooth((k - 0.93f) / 0.07f), R = 1.3f * s, r = 0.5f * s, roll = t * 0.55f;
+        float k = clamp(t / dur), x = 1.9f + Math.max(0, len - 1.9f) * k, s = 1.35f * Math.min(1.5f, 0.55f + 0.45f * p), left = 1 - smooth((k - 0.93f) / 0.07f), R = 1.3f * s, r = 0.5f * s, roll = t * 0.55f;
         int big = m.some(28, 16), small = m.some(9, 6);
         FlowWet.dye(DEEP, TEAL, FOAM);
         for (int i = 0; i <= big; i++) {
@@ -330,6 +397,7 @@ final class VortexSpells extends MagicArt {
             }
         }
         m.net(MOON, false, small + 1);
+        rim(m, x, 0, 0, -1, 0, 0, R + r * 0.7f, 0.6f * s, 0.9f, left, t * 0.25f);                                        // foam torn off the wheel
         disc(m, x, 0, 0, -1, 0, 0, 0.05f, R - r * 0.6f, 1.1f * s, 0, 3, 0.5f, -t * 0.2f, left * 0.9f, 5, 24);               // the still water turning the other way inside
         for (int i = 1; i <= 4; i++) {                                                                                 // the eddies it leaves behind, to this side and that
             float bx = x - 1.35f * i * s; if (bx < 1.0f) continue;
@@ -351,7 +419,8 @@ final class VortexSpells extends MagicArt {
             }
             rope(m, n, left, true);
         }
-        splash(m, 0, -0.95f, 0, 3.0f * s, 2.6f * s, clamp(t / dur), 7, left);
+        splash(m, 0, -0.95f, 0, 3.0f * s, 3.0f * s, clamp(t / dur), 7, left);
+        funnel(m, 0, -0.9f, 0, 0, 1, 0, 3.6f * s * go * (1 - 0.4f * back), 0.2f, 0.85f * s, 1.8f, 3, 1.1f, spin * 4, 0.25f, -0.98f, left * 0.95f, 7, 22);   // the eddy stands up through the foe
         disc(m, 0.2f - 1.2f * back, -0.9f, 0, 0, 1, 0, 0.1f, 2.6f * s * go * (1 - 0.35f * back), 0.2f, 0.4f, 4, 0.35f, -spin * 2, left, 6, 40);
         disc(m, 0.6f - 1.4f * back, 0.1f, 0, -1, 0.15f, 0, 0.1f, 1.45f * s * go, 0.5f, 0, 3, 0.45f, spin * 3, left * (1 - back * 0.5f), 5, 30);
         spray(m, -0.5f, -0.2f, 0, 0.3f, 2.4f * s, 1.4f * s, t / dur, 20, 9, 0.07f);
@@ -473,6 +542,7 @@ final class VortexSpells extends MagicArt {
             }
             m.net(SOFT, false, cols / 2 + 1);
         }
+        rim(m, 0, high * 0.86f, 0, 0, 1, 0, R * 0.95f, 0.3f + 0.08f * R, 0.3f, left, spin * 6);
     }
 
     // ------------------------------------------------------------------ Great Vortex: a broad ribbed waterspout that walks, lifts and throws
@@ -542,8 +612,8 @@ final class VortexSpells extends MagicArt {
                 for (int i = 0; i < n; i++) { float ff = clamp(f - 0.2f + 0.2f * i / (n - 1f)), q = R * (1.0f - ff) + 0.4f, a = a0 + ff * 3.4f + spin; X[i] = cos(a) * q; Y[i] = 0.3f + 1.4f * ff * ff * ff; Z[i] = sin(a) * q; }
                 streak(m, n, 0.2f, DEEP, FOAM, sin(PI * f) * g);
             }
-            for (int i = 0, n = m.some(14, 8); i < n; i++) {
-                float f = frac(t * 0.014f + i / 14f), q = R * (1 - f) + 0.5f, a = i * 2.39996f + f * 4.5f + spin;
+            for (int i = 0, n = m.some(12, 8); i < n; i++) {
+                float f = frac(t * 0.014f + i / 12f), q = R * (1 - f) + 0.5f, a = i * 2.39996f + f * 4.5f + spin;
                 block(m, i, cos(a) * q, 0.45f + (y - 0.4f) * f * f * f, sin(a) * q, 0.36f * g * smooth(f * 10) * (1 - 0.75f * f * f), t * 0.13f + i * 1.7f);
             }
             m.orb(SOFT, false, 0, y, 0, 1.05f * size, 0, alpha(ABYSS, 1), EVEN, 14);                                   // the heart
@@ -603,6 +673,11 @@ final class VortexSpells extends MagicArt {
                 m.node(c * (q - 0.62f), h * 0.6f, s * (q - 0.62f), 0.5f, 0.5f, alpha(FOAM, left * 0.55f));
             }
             m.net(SOFT, false, 5);
+            for (int i = 0; i <= n; i++) {
+                float f = i / (float) n, a = a0 + (f - 0.5f) * 0.82f, h = high * (float) Math.pow(Math.max(0, sin(PI * (0.06f + 0.88f * f))), 0.6f), q = R + 0.35f * (f - 0.5f) - 0.3f;
+                CX[i] = cos(a) * q; CY[i] = h * 0.9f; CZ[i] = sin(a) * q; TX[i] = -cos(a) * 0.2f * h; TY[i] = 0.4f * h; TZ[i] = -sin(a) * 0.2f * h;
+            }
+            crest(m, n + 1, left, t * 0.04f + w);
             for (int i = 1; i < n; i += 2) {
                 float f = i / (float) n, a = a0 + (f - 0.5f) * 0.82f, h = high * (float) Math.pow(Math.max(0, sin(PI * (0.06f + 0.88f * f))), 0.6f), q = R - 0.45f - 0.2f * frac(t * 0.13f + i * 0.31f);
                 m.sprite(SOFT, false, cos(a) * q, h * (0.85f - 0.3f * frac(t * 0.13f + i * 0.31f)), sin(a) * q, 0.17f, 0, alpha(FOAM, left));
@@ -636,6 +711,7 @@ final class VortexSpells extends MagicArt {
             }
             m.net(SOFT, false, 8);
         }
+        rim(m, 0, 0.42f * g, 0, 0, 1, 0, R + 0.15f, 0.55f * g, 0.25f, left, -flow);
         for (int k = 0; k < 8; k++) {                                                                                  // claws of water that rear up and hook inward
             int n = 12; float a0 = k * TAU / 8 + flow * 0.8f;
             for (int i = 0; i < n; i++) {

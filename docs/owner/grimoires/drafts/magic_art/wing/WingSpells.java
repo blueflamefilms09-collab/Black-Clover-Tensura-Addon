@@ -232,13 +232,25 @@ final class WingSpells extends MagicArt {
         float speed = len / (dur - 1), x = 1.0f + speed * t * ((len - 1) / len), gone = 1 - smooth((t - (dur - 3)) / 3);
         float y = flickY(x, len), z = flickZ(x, len), spin = t * 1.15f;
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, PI / 2);
-        BLADE.draw(m, x, y, z, 4.2f / 37f * gone * (0.55f + 0.45f * smooth(t / 3)), 0, spin, -99, 99, 0.1f, WHITE);
+        BLADE.draw(m, x, y, z, 5.4f / 37f * gone * (0.55f + 0.45f * smooth(t / 3)), 0, spin, -99, 99, 0.1f, WHITE);
         for (int k = 0; k < 2; k++)                                                                  // the edge of its spin
             crescent(m, x - 0.05f, y, z, 0, 0, 1, 0, 1, 0, 2.2f, -spin + k * PI - 2.4f, -spin + k * PI, 0.95f, gone * smooth(t / 2));
+        float grown = gone * smooth(0.4f + t / 3);
+        for (int j = 0; j < 3; j++) {                                                                // a wheel of quills round it: seen whole from behind
+            float a = t * 0.75f + j * TAU / 3;
+            plume(m, FEATHER, x - 0.2f, y - sin(a) * 1.35f * grown, z + cos(a) * 1.35f * grown, 2.5f * grown, -PI / 2, a, PI / 2);
+            crescent(m, x - 0.3f, y, z, 0, 0, 1, 0, 1, 0, 2.55f, -a - 1.9f, -a, 0.8f, DEEP, WHITE, SKYP, grown * 0.9f);
+        }
+        for (int i = 0; i < 8; i++) {                                                                // the quills it sheds, hanging wide of its path
+            float at = 4 + i * 3.6f, age = (x - at) / speed / 14f, a = i * 2.4f;
+            if (at > len - 2 || age <= 0 || age >= 1) continue;
+            float r = 0.6f + 1.5f * ease(age);
+            plume(m, FEATHER, at, flickY(at, len) + sin(a) * r - age * age, flickZ(at, len) + cos(a) * r, 1.5f * (1 - smooth((age - 0.5f) * 2)), a + age * 3, 0.4f, age * 6 + i);
+        }
         for (int k = 0; k < 3; k++) {
             int n = m.some(22, 11);
             for (int i = 0; i <= n; i++) { float g = i / (float) n, at = mix(x, 0.8f, g), a = at * 0.8f + k * PI, r = k == 2 ? 0 : 0.28f * Math.min(1, g * 3) + 0.08f;
-                m.point(at, flickY(at, len) + sin(a) * r, flickZ(at, len) + cos(a) * r, (k == 2 ? 0.7f : 0.24f) * (1 - g * 0.75f),
+                m.point(at, flickY(at, len) + sin(a) * r, flickZ(at, len) + cos(a) * r, (k == 2 ? 1.2f : 0.45f) * (1 - g * 0.75f),
                     alpha(k == 0 ? SKY : k == 1 ? GOLD : SKYP, gone * (1 - g * (k == 2 ? 0.8f : 0.4f)))); }
             m.ribbon(STREAK, false, 1, 0);
         }
@@ -459,10 +471,10 @@ final class WingSpells extends MagicArt {
             m.facing(0, 0.1f, 0, EYE);
             float a = i * TAU / 6 + 0.25f, d = R * (0.35f + 0.6f * ease(t / 7)), c = cos(a) * d, s = sin(a) * d;
             float x = EYE[3] * c + EYE[6] * s, y = EYE[4] * c + EYE[7] * s + 0.1f, z = EYE[5] * c + EYE[8] * s;
-            trail(m, x * 0.15f, y * 0.15f, z * 0.15f, x, y, z, 0.36f * p, on);
-            plume(m, BLADE, x, y, z, 1.1f * p * on, (float) Math.atan2(-z, x), -(float) Math.atan2(y - 0.1f, (float) Math.sqrt(x * x + z * z)), PI / 2);
+            trail(m, x * 0.15f, y * 0.15f, z * 0.15f, x, y, z, 0.75f * p, on);
+            plume(m, BLADE, x, y, z, 2.1f * p * on, (float) Math.atan2(-z, x), -(float) Math.atan2(y - 0.1f, (float) Math.sqrt(x * x + z * z)), PI / 2);
         }
-        burstFeathers(m, 0, 0.1f, 0, R * 1.05f, e, 1.05f * p, 12, 2);
+        burstFeathers(m, 0, 0.1f, 0, R * 1.05f, e, 1.6f * p, 12, 2);
         for (int k = 0; k < 4; k++) helix(m, 0, -0.95f, 0, 1.2f * p, 0.6f * p, 5.0f * p, k * PI / 2 + t * 0.2f, 0.65f, clamp(t / 12f - 0.6f), clamp(t / 9f), 0.2f * p, k % 2 == 0 ? SKY : GOLDP, on);
         for (int i = 0; i < 4; i++) { float a = i * PI / 2 + t * 0.15f, up = 0.6f + i * 0.45f + 2.6f * ease(t / dur);                  // what it lifts
             plume(m, FEATHER, cos(a) * 0.85f * p, up * p, sin(a) * 0.85f * p, 1.0f * p * on, -a, -PI / 2 + 0.2f, t * 0.2f + i); }
@@ -501,8 +513,15 @@ final class WingSpells extends MagicArt {
         float hit = 11, on = 1 - smooth((t - (dur - 7)) / 7), R = 2.6f * p;
         for (int i = 0; i < 3; i++) {                                                                // the mark: three claws closing in on the ground
             float a = i * TAU / 3 + 0.5f, d = mix(2.3f, 1.0f, ease(t / hit)) * p, on1 = smooth(t / 2 + 0.4f) * (1 - smooth((t - hit - 2) / 5));
-            plume(m, BLADE, cos(a) * d, 0.55f * p, sin(a) * d, 2.2f * p * on1, -a, PI / 2 - 0.35f, 0);
-            trail(m, cos(a) * d * 1.3f, 3.2f * p, sin(a) * d * 1.3f, cos(a) * d, 1.3f * p, sin(a) * d, 0.22f * p, on1);
+            plume(m, BLADE, cos(a) * d, 0.9f * p, sin(a) * d, 3.6f * p * on1, -a, PI / 2 - 0.35f, 0);
+            trail(m, cos(a) * d * 1.3f, 4.6f * p, sin(a) * d * 1.3f, cos(a) * d, 2.0f * p, sin(a) * d, 0.6f * p, on1);
+        }
+        float stoop = ease(t / hit), clamped = 1 - smooth((t - hit - 6) / 6);                        // the hawk's feet, huge, out of the sky
+        m.facing(0, 0.2f, 0, EYE);
+        for (int side = -1; side <= 1; side += 2) {
+            float d = side * mix(2.6f, 1.25f, stoop) * p, high = mix(6.5f, 1.7f, stoop * stoop) * p;
+            PaintFigure.rest(); PaintFigure.bend(0, mix(-0.4f, 0.5f, stoop), 0, side * 0.35f);
+            TALON.draw(m, EYE[3] * d, high, EYE[5] * d, 4.1f / 24f * p * clamped * smooth(t / 3 + 0.3f), (float) Math.atan2(EYE[5] * side, -EYE[3] * side), 0.5f, -99, 99, 0.1f, WHITE);
         }
         airRing(m, 0, -0.93f, 0, 0.6f * p, mix(2.4f, 1.3f, ease(t / hit)) * p, 0.08f, GOLD, 1 - smooth((t - hit) / 3));
         float e = (t - hit) / (dur - hit);
@@ -511,14 +530,15 @@ final class WingSpells extends MagicArt {
             float go = ease((t - hit) / 4f), ux = EYE[3], uy = EYE[4], uz = EYE[5], vx = EYE[6], vy = EYE[7], vz = EYE[8];
             for (int side = -1; side <= 1; side += 2) for (int k = -1; k <= 1; k++) {
                 float cx = side * (-3.2f * p) * ux + k * 0.6f * p * ux, cy = 0.8f - 2.5f * p * vy + k * 0.28f * p * side, cz = side * (-3.2f * p) * uz + k * 0.6f * p * uz;
-                crescent(m, cx, cy, cz, side * ux, side * uy, side * uz, vx, vy, vz, 4.3f * p, 1.45f, mix(1.4f, 0.05f, go), 0.85f * p, GOLDD, GOLD, WHITE, on);
+                crescent(m, cx, cy, cz, side * ux, side * uy, side * uz, vx, vy, vz, 4.3f * p, 1.45f, mix(1.4f, 0.05f, go), 1.6f * p, GOLDD, GOLD, WHITE, on);
             }
             for (int k = -1; k <= 1; k++) {                                                          // the stoop's own strokes, from high up
                 float drop = ease((t - hit + 2) / 4f), top = 6.0f * p, ox = k * 0.75f * p;
-                trail(m, ox * ux + 1.2f * ux * p, mix(top, 1.0f, ease((t - hit) / 9f)), ox * uz + 1.2f * uz * p, ox * ux - 0.3f * ux * p, mix(top, -0.7f, drop), ox * uz - 0.3f * uz * p, 0.34f * p, 1 - smooth((t - hit - 3) / 7));
+                trail(m, ox * ux + 1.2f * ux * p, mix(top, 1.0f, ease((t - hit) / 9f)), ox * uz + 1.2f * uz * p, ox * ux - 0.3f * ux * p, mix(top, -0.7f, drop), ox * uz - 0.3f * uz * p, 0.8f * p, 1 - smooth((t - hit - 3) / 7));
             }
             if (e < 1) airRing(m, 0, -0.9f, 0, R * 0.6f * ease(e), R * 1.1f * ease(e) + 0.4f, 0.55f * (1 - e), SKY, 1 - e);
-            burstFeathers(m, 0, 0.2f, 0, R * 1.25f, e, 1.05f * p, 12, 31);
+            burstFeathers(m, 0, 0.6f, 0, R * 1.25f, e, 1.5f * p, 14, 31);
+            for (int k = 0; k < 3; k++) helix(m, 0, -0.95f, 0, 1.6f * p, 0.9f * p, 4.8f * p, k * TAU / 3 + t * 0.25f, 0.7f, clamp(e * 2.4f - 0.9f), clamp(e * 2.4f), 0.3f * p, k == 1 ? GOLD : SKY, 1 - e * e);
             for (int i = 0; i < 5; i++) { float a = i * 2.4f, d = R * ease(e); PaintFigure.rest(); DOWN.draw(m, cos(a) * d * 0.8f, 0.2f + sin(i * 2f) * d * 0.4f - e, sin(a) * d * 0.8f, 0.05f * p * (1 - e), a + t * 0.2f, e * 3, -99, 99, 0.1f, WHITE); }
             glint(m, 0, 0.2f, 0, 2.0f * p, 1 - smooth((t - hit) / 6));
         }

@@ -1,7 +1,7 @@
 # Smoke Magic (book_smoke): wiring notes. Class SmokeSpells, rows in rows.txt. spirit_channeling, spirit_dive and ultimate_* are left to their own systems.
 
 ## Figures and pictures
-- Blender (models.py, sheet tex/magic_kit_draft.png): smoke_puff, smoke_head (jaw), smoke_seg, smoke_man (6 joints), smoke_bomb, smoke_skull (jaw), smoke_crown, smoke_lotus (8 petals), smoke_plate.
+- Blender (models.py, sheet tex/magic_kit_draft.png): smoke_puff (no longer drawn: the clouds are soft lobes with curls now), smoke_head (jaw), smoke_seg, smoke_man (6 joints), smoke_bomb, smoke_skull (jaw), smoke_crown, smoke_lotus (8 petals), smoke_plate.
 - Copy assets/anime_multiverse/paint_figures/smoke_*.txt and the draft sheet (the KIT slot) with the class.
 - zone() also draws the book's own castCircle (it is SMOKE_FX2) as smoke round the ankles, told apart by ticks 22 and radius under 1.3.
 

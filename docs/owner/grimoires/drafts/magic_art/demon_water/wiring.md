@@ -23,3 +23,10 @@ Single effects 574 to 2121. abyssal_ward 1909 for 12 s per warded player. Hydra 
 - depth_pressure: the falling rings pass close to a camera standing behind the caster.
 - tide_rebirth: the flower fills the lower part of the view.
 - Only still pictures were seen: no movement, no game, no second player.
+
+## Later repairs
+- All water has its own skin now (deep body, sky at the glancing sides, hard glints, running ripples, white foam on tops, rims and lips; pools carry rings of ripples). It no longer uses the flat black-rimmed rope.
+- Tide Rebirth: low wide-open flower round the feet, two thin streams to the chest.
+- Hydra of Darkneros: low open bowl with no shell, band stubs instead of closed arches, round water necks set wider, smaller heads.
+- Depth Pressure: rings start small and spread, thinner walls, smaller stones.
+- The first lines under "Not happy with" about hydra necks, the tide_rebirth flower and the depth_pressure rings are answered by the above.

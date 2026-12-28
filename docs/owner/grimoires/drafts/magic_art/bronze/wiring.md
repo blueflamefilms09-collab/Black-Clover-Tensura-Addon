@@ -13,7 +13,7 @@
 * Both pages are the mod's own (no anime spell of these names): drawn from the mod's description and code. Materials follow the approved BronzeFlow (old green-touched bronze, worn gold edges, turquoise light). Read for the magic's look: repo `.github/wiki/bronze_magic.txt` and `spell_sekke_shooting_star.txt` (English wiki copies). No web search.
 
 ## not happy with
-* Bronze Strike from straight behind: the arm is seen end on, so the fist is small once far out and partly behind the caster's head.
+* Bronze Strike now flies wider, higher and bigger; from straight behind the arm is still seen end on and the fist shrinks with distance. Its fist passes right of the look line, the slam lands on it.
 * The strike's hit is drawn in the air at the end point; nothing marks the ground.
 * The gong hangs 4 blocks ahead of the caster; in first person it takes a large part of the upper view for under two seconds (not checked in the game).
 * The gong stands where the caster looks even if a wall is nearer than 4 blocks.

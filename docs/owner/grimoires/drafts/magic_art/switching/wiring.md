@@ -30,3 +30,6 @@ Look: gold is one side, blue the other, and each drawing shows the two changing 
 - blink_switch: from the caster's own view most of it is behind them; they see mainly the ring underfoot.
 - bolt and barrage: the flying part is small once far off; the start ring and the trails carry it.
 - foe_swap (each spot) and the barrage hit read small from 9 blocks behind.
+
+## Later repair
+- Also uses the STREAK, SPARK, SIGIL_VOID and RUNES_SEAL pictures; models.py and the painted figures were rebuilt (copy the assets and tex again).

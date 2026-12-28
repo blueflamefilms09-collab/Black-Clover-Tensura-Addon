@@ -13,7 +13,7 @@ final class MudSpells extends MagicArt {
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure BALL = new PaintFigure("mud_ball", KIT), BITS = new PaintFigure("mud_bits", KIT), HAND = new PaintFigure("mud_hand", KIT), MAN = new PaintFigure("mud_man", KIT),
         PLATE = new PaintFigure("mud_plate", KIT), WALL = new PaintFigure("mud_wall", KIT), CUFF = new PaintFigure("mud_cuff", KIT), SPIKE = new PaintFigure("mud_spike", KIT);
-    private static final int BROWN = 0xFF8A5C32, WET = 0xFFF3DDBE, DARK = 0xFF3A2412, TAN = 0xFFB58E62, AMBER = 0xFFFFB238, WHITE = 0xFFFFFFFF, SHADE = 0xFF80685A;
+    private static final int BROWN = 0xFFB4743C, WET = 0xFFF2F8FF, DARK = 0xFF4A2A12, TAN = 0xFFECC284, AMBER = 0xFFFFB238, WHITE = 0xFFFFFFFF, SHADE = 0xFF9C826C;
     /** The tiles of the sheet, and the loose things of mud_bits. */
     private static final int SOAKED = 0, SKIN = 1, CRACKED = 2, FOAM = 3, CLOD = 0, STONE = 1, TURF = 2, LOG = 4, REED = 5;
     private static final float[] Q = new float[20];
@@ -33,6 +33,7 @@ final class MudSpells extends MagicArt {
     private static int lit(float nx, float ny, float nz) { return shade(SHADE, WHITE, nx, ny, nz); }
 
     private static void clod(MagicMesh m, int what, float x, float y, float z, float size, float rx, float ry) {
+        size *= 0.25f + 0.75f * smooth((len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z) - 1.5f) / 3.5f);      // a clod passing your eye does not fill the view
         if (size < 0.012f) return;
         PaintFigure.rest(); PaintFigure.bend(what, rx, ry, rx * 0.4f); BITS.part(m, what, x, y, z, size / 10);      // size: blocks across
     }
@@ -47,7 +48,8 @@ final class MudSpells extends MagicArt {
         float l = Math.max(1e-5f, len(nx, ny, nz)); nx /= l; ny /= l; nz /= l;
         float vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z; l = Math.max(1e-5f, len(vx, vy, vz)); vx = vx / l + 0.36f; vy = vy / l + 0.86f; vz = vz / l + 0.36f; l = Math.max(1e-5f, len(vx, vy, vz));
         float s = Math.max(0, (nx * vx + ny * vy + nz * vz) / l); s *= s; s *= s; s *= s; s *= s;
-        corner(k, x, y, z, blend(shade(0xFF2C180A, 0xFF996238, nx, ny, nz), 0xFFFFF2DC, 0.92f * s));
+        float rim = 1 - Math.abs(nx * (m.eye(0) - x) + ny * (m.eye(1) - y) + nz * (m.eye(2) - z)) / Math.max(1e-4f, len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z)); rim *= rim * rim;       // a wet bright edge
+        corner(k, x, y, z, blend(blend(shade(0xFF4C2A10, 0xFFCC8C4C, nx, ny, nz), 0xFFF0C890, 0.75f * rim), 0xFFF2F8FF, 0.95f * s));
     }
     private static final float[] RP = new float[3 * 2 * 20], RN = new float[3 * 2 * 20];
 
@@ -186,9 +188,9 @@ final class MudSpells extends MagicArt {
     private static int tone(int style, float x, float z, float t, float r, float h) {
         float d = (float) Math.sqrt(x * x + z * z) / r, g = 0.05f, dx = level(style, x + g, z, t, r) - level(style, x - g, z, t, r), dz = level(style, x, z + g, t, r) - level(style, x, z - g, t, r);
         int c = lit(-dx * 7, 1, -dz * 7);
-        if (style == 0) { float a = (float) Math.atan2(z, x), swirl = 0.5f + 0.5f * sin(a * 3 + d * 11 + t * 0.3f); c = blend(0xFF241408, c, clamp(d * 1.25f - 0.18f) * (0.45f + 0.55f * swirl)); }
-        if (style == 1) c = blend(shade(0xFF2E2410, 0xFF7E6430, -dx * 7, 1, -dz * 7), 0xFF56661E, clamp(0.35f + 0.6f * sin(x * 1.3f) * sin(z * 1.5f)));      // the green scum of a bog
-        if (style == 2) c = blend(0xFF5A3C26, c, 0.35f + h * 1.9f);
+        if (style == 0) { float a = (float) Math.atan2(z, x), swirl = 0.5f + 0.5f * sin(a * 3 + d * 11 + t * 0.3f); c = blend(0xFF3C2210, c, clamp(d * 1.25f - 0.18f) * (0.45f + 0.55f * swirl)); }
+        if (style == 1) c = blend(shade(0xFF4A3818, 0xFFB89048, -dx * 7, 1, -dz * 7), 0xFF7E942C, clamp(0.35f + 0.6f * sin(x * 1.3f) * sin(z * 1.5f)));      // the green scum of a bog
+        if (style == 2) c = blend(0xFF8A5C36, c, 0.35f + h * 1.9f);
         return c;
     }
 
@@ -276,7 +278,7 @@ final class MudSpells extends MagicArt {
                 float g = cj / (float) cols * 2 - 1, side = 1 - g * g * g * g * g * g * g * g, wob = 1 + 0.13f * sin(cj * 2.1f + t * 0.9f) + 0.08f * sin(cj * 5.3f - t * 0.6f);
                 float x = at + WX[ci] * s * (0.5f + 0.5f * up) - 0.6f * s * g * g + 0.16f * sin(cj * 3f + ci + t), y = ground + WY[ci] * high * (0.68f + 0.32f * side) * wob;
                 float nx = -(WY[Math.min(rows, ci + 1)] - WY[Math.max(0, ci - 1)]), ny = WX[Math.min(rows, ci + 1)] - WX[Math.max(0, ci - 1)], l = Math.max(0.01f, len(nx, ny, 0));
-                corner(k, x, Math.max(ground + 0.03f, y), g * wide, ci >= rows - 2 ? blend(lit(nx / l, ny / l, g * 0.4f), 0xFFFFF4DC, 0.6f) : blend(lit(nx / l, ny / l, g * 0.4f), 0xFF4A3020, 0.55f * (1 - ci / (float) rows)));
+                corner(k, x, Math.max(ground + 0.03f, y), g * wide, ci >= rows - 2 ? blend(lit(nx / l, ny / l, g * 0.4f), 0xFFF6FAFF, 0.75f) : blend(lit(nx / l, ny / l, g * 0.4f), 0xFF70481E, 0.55f * (1 - ci / (float) rows)));
             }
             emit(m, i >= rows - 3 ? FOAM : SOAKED, j * 3 + i);
         }
@@ -301,10 +303,10 @@ final class MudSpells extends MagicArt {
         float go = clamp(t / (dur * 0.72f)), h = clamp((t - dur * 0.72f) / (dur * 0.28f)), head = ease(go), tail = smooth((t - dur * 0.35f) / (dur * 0.6f)), high = Math.min(2.4f, 0.16f * len);
         if (head - tail > 0.03f) {
             for (int c = -1; c <= 1; c += 2) {
-                for (int i = 0; i < 16; i++) { float f = mix(tail, head, i / 15f); X[i] = 1.4f + (len - 1.4f) * f; Y[i] = 4 * high * f * (1 - f); Z[i] = c * 1.7f * p * sin(PI * clamp(f * 0.85f + 0.15f)) + 0.12f * sin(f * 17 - t * 1.3f); W[i] = p * (0.1f + 0.26f * (i / 15f)) * (1 + 0.28f * sin(i * 1.9f - t * 1.7f + c)); }
+                for (int i = 0; i < 16; i++) { float f = mix(tail, head, i / 15f); X[i] = 1.4f + (len - 1.4f) * f; Y[i] = 4 * high * f * (1 - f); Z[i] = c * 1.7f * p * sin(PI * clamp(f * 0.85f + 0.15f)) + 0.12f * sin(f * 17 - t * 1.3f); W[i] = p * (0.2f + 0.36f * (i / 15f)) * (1 + 0.28f * sin(i * 1.9f - t * 1.7f + c)); }
                 mrope(m, 16, 7, 1);
                 float z = c * 1.7f * p * sin(PI * clamp(head * 0.85f + 0.15f));
-                ball(m, 1.4f + (len - 1.4f) * head, 4 * high * head * (1 - head), z, 0.85f * p * (1 - h), PI / 2, t * 0.6f + c);
+                ball(m, 1.4f + (len - 1.4f) * head, 4 * high * head * (1 - head), z, 1.25f * p * (1 - h), PI / 2, t * 0.6f + c);
             }
             for (int i = 0, n = m.some(14, 7); i < n; i++) { float g = mix(tail, head, rnd(i, 3)), a = i * 2.4f; drop(m, 1.4f + (len - 1.4f) * g, 4 * high * g * (1 - g) + sin(a) * 1.0f * p - 0.4f * h, cos(a) * 2.2f * p, 0.4f, -0.25f, 0, 0.12f * p, 1); }
         }
@@ -314,14 +316,14 @@ final class MudSpells extends MagicArt {
 
     /** Mud Shackle, the throw: a spinning cuff of hardened mud, wider than a man, on two ropes of mud. */
     private static void thrownCuff(MagicMesh m, float t, float dur, float len, float p) {
-        float go = clamp(t / (dur * 0.8f)), x = mix(1.5f, len, go), snap = smooth((t - dur * 0.8f) / (dur * 0.2f)), s = p * (0.10f - 0.055f * snap) * ease(t / 2.5f + 0.2f);
+        float go = clamp(t / (dur * 0.8f)), x = mix(1.5f, len, go), snap = smooth((t - dur * 0.8f) / (dur * 0.2f)), s = p * (0.19f - 0.10f * snap) * ease(t / 2.5f + 0.2f) * (1 + x / 45);
         PaintFigure.rest(); CUFF.draw(m, x, 0, 0, s, t * 0.9f, PI / 2 - 0.35f, -99, 99, 0.1f, WHITE);
         PaintFigure.rest(); CUFF.draw(m, x - 1.1f * (1 - snap), 0, 0, s * 0.72f, -t * 1.1f, PI / 2 + 0.3f, -99, 99, 0.1f, WHITE);
         for (int c = -1; c <= 1; c += 2) {
-            for (int i = 0; i < 12; i++) { float f = i / 11f, u = 0.8f + (x - 0.8f) * f, a = sin(PI * f); X[i] = u; Y[i] = -0.35f * (1 - f) + 0.3f * a * sin(f * 10 - t + c) - 0.25f * a; Z[i] = c * (0.55f * (1 - f) + 10 * s * f + 0.45f * a); W[i] = p * (0.09f + 0.05f * f) * (1 + 0.3f * sin(i * 2.6f - t)); }
+            for (int i = 0; i < 12; i++) { float f = i / 11f, u = 0.8f + (x - 0.8f) * f, a = sin(PI * f); X[i] = u; Y[i] = -0.35f * (1 - f) + 0.3f * a * sin(f * 10 - t + c) - 0.25f * a; Z[i] = c * (0.55f * (1 - f) + 10 * s * f + 0.45f * a); W[i] = p * (0.17f + 0.11f * f) * (1 + 0.3f * sin(i * 2.6f - t)); }
             mrope(m, 12, 6, 1);
         }
-        for (int i = 0, n = m.some(8, 4); i < n; i++) { float a = i * TAU / n + t * 0.6f, q = 9 * s + 0.35f; drop(m, x - 0.3f, sin(a) * q, cos(a) * q, 0.5f, -sin(a) * 0.3f, -cos(a) * 0.3f, 0.09f * p, 1 - snap); }
+        for (int i = 0, n = m.some(8, 4); i < n; i++) { float a = i * TAU / n + t * 0.6f, q = 9 * s + 0.35f; clod(m, i % 3 == 0 ? STONE : CLOD, x - 0.6f, sin(a) * (q + 0.3f), cos(a) * (q + 0.3f), 0.45f * p * (1 - snap), t * 0.4f + i, i); }
         splashRing(m, len, 0, 0, -1, 0, 0, 1.4f * p, 0.8f * p, (t - dur * 0.78f) / (dur * 0.22f), 9, 4, 1);
     }
 
@@ -336,7 +338,7 @@ final class MudSpells extends MagicArt {
                 int ci = i + (k == 1 || k == 2 ? 1 : 0), cv = v + (k > 1 ? 1 : 0);
                 float f = ci / (float) cols, x = Math.max(0.2f, head + 0.5f - 5.5f * (1 - f)), g = cv / 2f, high = (0.4f + 0.9f * f * f + 0.18f * sin(ci * 2.6f + t * 0.5f)) * left * (ci == cols ? 0.5f : 1);
                 float z = c * (0.6f + 0.7f * (1 - f) + 1.0f * g * g);
-                corner(k, x - 0.5f * g, ground + 0.04f + high * sin(g * 1.9f), z, blend(lit(0.3f, 1 - 0.5f * g, -c * (g - 0.3f)), 0xFF4A2E1A, 0.45f * (1 - g)));
+                corner(k, x - 0.5f * g, ground + 0.04f + high * sin(g * 1.9f), z, blend(lit(0.3f, 1 - 0.5f * g, -c * (g - 0.3f)), 0xFF704622, 0.45f * (1 - g)));
             }
             emit(m, v == 1 ? FOAM : SOAKED, i * 3 + v + c);
         }
@@ -462,20 +464,20 @@ final class MudSpells extends MagicArt {
         if (left < 0.03f) return;
         blot(m, 0, 0.02f, 0, r * 0.82f * shut * left, SOAKED, 3, 0.09f);
         for (int k = 0; k < 2; k++) {
-            float y = (0.34f + 0.52f * k) * shut * left, s = mix(0.14f, 0.052f, shut) * (0.45f + 0.55f * left) * (1 - 0.08f * k);
+            float y = (0.42f + 0.8f * k) * shut * left, s = mix(0.2f, 0.084f, shut) * (0.45f + 0.55f * left) * (1 - 0.08f * k);
             PaintFigure.rest(); CUFF.draw(m, jerk, y, 0, s, 0.39f * k + 0.5f * (1 - shut), 0.12f * (k - 0.5f), -99, 99, 0.1f, WHITE);
         }
         for (int i = 0; i < 4; i++) {
-            float a = i * TAU / 4 + PI / 4, ox = cos(a) * r, oz = sin(a) * r, up = ease((t - 2 - i) / 6f) * left, ix = cos(a) * 0.5f, iz = sin(a) * 0.5f;
-            PaintFigure.rest(); PaintFigure.bend(0, sin(a) * 0.45f, 0, -cos(a) * 0.45f); SPIKE.part(m, 0, ox, 0.1f - 1.2f * (1 - up), oz, 0.072f * (0.4f + 0.6f * up));
+            float a = i * TAU / 4 + PI / 4, ox = cos(a) * r, oz = sin(a) * r, up = ease((t - 2 - i) / 6f) * left, ix = cos(a) * 0.8f, iz = sin(a) * 0.8f;
+            PaintFigure.rest(); PaintFigure.bend(0, sin(a) * 0.45f, 0, -cos(a) * 0.45f); SPIKE.part(m, 0, ox, 0.1f - 1.2f * (1 - up), oz, 0.15f * (0.4f + 0.6f * up));
             if (up < 0.5f) continue;
             float tight = 0.22f * (1 - smooth((t - 9) / 6f));
-            for (int j = 0, n = m.some(6, 4); j < n; j++) { float f = (j + 0.5f) / n, y = mix(0.55f, i % 2 == 0 ? 0.88f : 0.38f, 1 - f) - tight * sin(PI * f) * 2 + jerk; clod(m, j % 2 == 0 ? CLOD : STONE, mix(ix, ox, f), y * left, mix(iz, oz, f), (0.25f - 0.03f * (j % 2)) * left, a + j * 0.9f, j * 1.3f); }
-            strand(m, ix, 0.5f * left, iz, ox, 0.8f * left, oz, tight * 2, 0.11f * left, 0.2f, 1);
+            for (int j = 0, n = m.some(6, 4); j < n; j++) { float f = (j + 0.5f) / n, y = mix(1.1f, i % 2 == 0 ? 1.3f : 0.55f, 1 - f) - tight * sin(PI * f) * 2 + jerk; clod(m, j % 2 == 0 ? CLOD : STONE, mix(ix, ox, f), y * left, mix(iz, oz, f), (0.44f - 0.06f * (j % 2)) * left, a + j * 0.9f, j * 1.3f); }
+            strand(m, ix, 0.6f * left, iz, ox, 1.3f * left, oz, tight * 2, 0.19f * left, 0.2f, 1);
             splashRing(m, ox, 0.05f, oz, 0, 1, 0, 0.55f, 0.75f, (t - 2 - i) / 13f, 5, i, 1);
         }
         splashRing(m, 0, 0.1f, 0, 0, 1, 0, r, 1.5f, t / 15f, 10, 5, 1);
-        for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = i * 1.047f + 0.3f, f = frac(t * 0.03f + rnd(i, 4)); strand(m, cos(a) * 0.95f, 0.05f, sin(a) * 0.95f, cos(a) * 0.45f, (0.5f + 0.7f * sin(PI * f)) * shut * left, sin(a) * 0.45f, 0, 0.09f * left, 0.55f, 1); }
+        for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = i * 1.047f + 0.3f, f = frac(t * 0.03f + rnd(i, 4)); strand(m, cos(a) * 1.3f, 0.05f, sin(a) * 1.3f, cos(a) * 0.7f, (0.9f + 1.1f * sin(PI * f)) * shut * left, sin(a) * 0.7f, 0, 0.16f * left, 0.55f, 1); }
     }
 
     /** Mud Barrage: a churning brown cloud gathers over the whole aimed ground and sheds mud; each strike is a burst of its own. */
@@ -569,7 +571,7 @@ final class MudSpells extends MagicArt {
             for (int k = 0; k < 4; k++) {
                 int ci = i + (k > 1 ? 1 : 0), cj = (j + (k == 1 || k == 2 ? 1 : 0)) % cols;
                 float f = ci / 4f, a = cj * TAU / cols, w = roll - 0.9f + 1.4f * f * f + 0.35f * sin(PI * f), h = tall * sin(f * 2.3f) * (1 + 0.3f * sin(cj * 2.7f + t * 0.6f) + (cj % 3 == 0 ? 0.25f : 0) * f);
-                corner(k, cos(a) * w, ground + 0.04f + h, sin(a) * w, blend(lit(-cos(a) * (f - 0.5f), 1 - 0.5f * f, -sin(a) * (f - 0.5f)), 0xFF4A2E1A, 0.45f * (1 - f)));
+                corner(k, cos(a) * w, ground + 0.04f + h, sin(a) * w, blend(lit(-cos(a) * (f - 0.5f), 1 - 0.5f * f, -sin(a) * (f - 0.5f)), 0xFF704622, 0.45f * (1 - f)));
             }
             emit(m, i == 3 ? FOAM : SOAKED, j * 3 + i);
         }
@@ -623,7 +625,7 @@ final class MudSpells extends MagicArt {
                 for (int k = 0; k < 4; k++) {
                     int cs = s + (k > 1 ? 1 : 0), cw = w + (k == 1 || k == 2 ? 1 : 0);
                     float f = cs / 4f, out = R * (0.55f + 0.3f * sin(PI * f) - 0.3f * f * (1 - open) + 0.8f * f * f * open), an = a + (cw - 1) * 0.46f * (1 - 0.7f * f) + 0.05f * sin(cs * 4f + i), y = ground + 0.05f + high * (f - 0.5f * open * f * f * f) * (cw == 1 ? 1.08f : 0.92f);
-                    corner(k, cos(an) * out, y, sin(an) * out, blend(lit(cos(an), 0.7f - f * 0.5f, sin(an)), 0xFF4A2E1A, 0.45f * (1 - f)));
+                    corner(k, cos(an) * out, y, sin(an) * out, blend(lit(cos(an), 0.7f - f * 0.5f, sin(an)), 0xFF704622, 0.45f * (1 - f)));
                 }
                 emit(m, SOAKED, i * 5 + s * 2 + w);
             }
@@ -672,7 +674,7 @@ final class MudSpells extends MagicArt {
             for (int k = 0; k < 4; k++) {
                 int ci = i + (k > 1 ? 1 : 0), cj = j + (k == 1 || k == 2 ? 1 : 0);
                 float f = ci / 4f, g = cj / (float) cols * 2 - 1, q = far - 1.1f * go * g * g + 0.55f * f * f - 0.3f * f, teeth = 1 + 0.32f * sin(cj * 2.7f + 1) + 0.15f * sin(cj * 6.1f + t);
-                corner(k, q, ground + high * f * (1 - 0.5f * g * g) * (f > 0.7f ? teeth : 1), g * (1.8f + 1.9f * go), blend(lit(1 - f, f, g * 0.3f), 0xFF52341E, 0.5f * (1 - f)));
+                corner(k, q, ground + high * f * (1 - 0.5f * g * g) * (f > 0.7f ? teeth : 1), g * (1.8f + 1.9f * go), blend(lit(1 - f, f, g * 0.3f), 0xFF7C4E26, 0.5f * (1 - f)));
             }
             emit(m, i == 3 ? FOAM : SOAKED, j * 5 + i);
         }
@@ -688,7 +690,7 @@ final class MudSpells extends MagicArt {
             float f = t / fall, y = mix(6.5f, ground + 0.5f, f * f);
             ball(m, 0, y, 0, 1.25f * p, t * 0.5f, t * 0.6f);
             strand(m, 0, y + 0.4f, 0, 0, y + 3.0f, 0, 0, 0.3f * p, -0.3f, 1);
-            m.wave(0, ground + 0.06f, 0, 0, 1, 0, R * 0.7f, 1 - f, 0xFFC79460);
+            m.wave(0, ground + 0.06f, 0, 0, 1, 0, R * 0.7f, 1 - f, 0xFFF0C080);
             return;
         }
         blot(m, 0, ground + 0.03f, 0, R * 0.78f * ease(e * 3), SOAKED, 6, 0.13f * left);
@@ -709,7 +711,7 @@ final class MudSpells extends MagicArt {
             for (int k = 0; k < 4; k++) {
                 int ci = i + (k > 1 ? 1 : 0), cj = (j + (k == 1 || k == 2 ? 1 : 0)) % cols;
                 float f = ci / 3f, a = cj * TAU / cols, teeth = cj % 3 == 0 ? 1.1f : cj % 3 == 1 ? 0.85f : 0.65f, w = q * (1 + 0.14f * f * f), h = high * f * (ci == 3 ? teeth * (0.8f + 0.4f * rnd(cj, 2)) : 1);
-                corner(k, cos(a) * w, ground + 0.03f + h, sin(a) * w, blend(lit(cos(a) * (ci == 3 ? 0.4f : 1), 0.3f + f, sin(a)), 0xFF4A2E1A, 0.45f * (1 - f)));
+                corner(k, cos(a) * w, ground + 0.03f + h, sin(a) * w, blend(lit(cos(a) * (ci == 3 ? 0.4f : 1), 0.3f + f, sin(a)), 0xFF704622, 0.45f * (1 - f)));
             }
             emit(m, SOAKED, j * 3 + i);
         }

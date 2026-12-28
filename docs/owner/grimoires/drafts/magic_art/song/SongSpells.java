@@ -83,14 +83,16 @@ final class SongSpells extends MagicArt {
             if (x >= len) { float e = (tk - (len - 1.8f) / 1.7f) / 8; sparks(m, len, y, z, 2.2f * p, e, 12, k, WHITE, k == 1 ? ROSE : GOLD); x = len; }
             for (int j = 0; j < 3; j++) {
                 float at = 4.5f + 4.0f * j, age = (tk - (at - 1.8f) / 1.7f) / 9; if (at >= len - 1 || age <= 0 || age >= 1) continue;
-                float bw = sin(PI * at / len), cz = (k - 1) * (1.6f + 1.2f * bw), cy = k == 1 ? 0.75f + 1.3f * bw : 0, rr = 0.45f + 0.6f * ease(age);
-                for (int i = 0; i < 4; i++) { float a = i * PI / 2, c = a + PI / 2; bar(m, at, cy + cos(a) * rr, cz + sin(a) * rr, at, cy + cos(c) * rr, cz + sin(c) * rr, 0.09f * (1 - age), alpha(k == 1 ? ROSE : GOLD, left * (1 - age * age))); }
+                float bw = sin(PI * at / len), cz = (k - 1) * (1.6f + 1.2f * bw), cy = k == 1 ? 0.75f + 1.3f * bw : 0, rr = 0.8f + 1.1f * ease(age);
+                for (int i = 0; i < 4; i++) { float a = i * PI / 2, c = a + PI / 2; bar(m, at, cy + cos(a) * rr, cz + sin(a) * rr, at, cy + cos(c) * rr, cz + sin(c) * rr, 0.17f * (1 - age), alpha(k == 1 ? ROSE : GOLD, left * (1 - age * age))); }
             }
-            note(m, k == 1 ? 1 : 0, false, x, y, z, 2.3f * p * pop * left, face(m, x, z) + 0.35f);
-            dot(m, x - 0.1f, y + 1.5f * p * pop, z, 0.26f * p * left, k == 1 ? ROSE : GOLD);       // the staccato dot
+            float grow = 1 + 1.2f * clamp(x / Math.max(1, len)), high = 2.8f * p * grow * pop * left;
+            note(m, k == 1 ? 1 : 0, false, x, y, z, high, face(m, x, z) + 0.35f);
+            dot(m, x - 0.1f, y + 0.65f * high, z, 0.11f * high, k == 1 ? ROSE : GOLD);              // the staccato dot
+            for (int i = 0; i < 4 && x > 4; i++) { float a = i * PI / 2 + tk * 0.12f, c = a + PI / 2, rr = 0.64f * high; bar(m, x - 0.6f, y + cos(a) * rr, z + sin(a) * rr, x - 0.6f, y + cos(c) * rr, z + sin(c) * rr, 0.055f * high, alpha(k == 1 ? ROSE : GOLD, 0.9f * left)); }
             for (int d = 0; d < 6; d++) {                                                      // short cut-off pieces of staff: nothing is held
                 float a = x - 1.0f - 2.0f * d, c = a - 0.85f; if (c < 1.0f) break;
-                for (int l = 0; l < 3; l++) bar(m, c, y - 0.45f + 0.45f * l, z, a, y - 0.45f + 0.45f * l, z, 0.11f * (1 - 0.12f * d), alpha(k == 1 ? ROSE : GOLD, left * (1 - 0.13f * d)));
+                for (int l = 0; l < 3; l++) bar(m, c, y - 0.6f + 0.6f * l, z, a, y - 0.6f + 0.6f * l, z, 0.17f * (1 - 0.12f * d), alpha(k == 1 ? ROSE : GOLD, left * (1 - 0.13f * d)));
                 stone(m, a - 0.4f, y - 0.45f + 0.45f * ((d + k) % 3), z, 0.16f * (1 - 0.1f * d) * left, d, 0.5f, BRASS, PALEGOLD);
             }
         }
@@ -145,7 +147,7 @@ final class SongSpells extends MagicArt {
 
     /** Forte Bubbles: a great bubble with a note singing inside wobbles away, small ones spiral round it and are left behind. */
     private void forte(MagicMesh m, float t, float dur, float len, float p) {
-        float R = 1.2f * Math.max(1, p), x = Math.min(len, 2.1f + 1.6f * t), left = 1 - smooth((t - dur + 3) / 3), y = 0.12f * sin(t * 0.7f), grow = 0.55f + 0.45f * smooth(t / 4);
+        float x = Math.min(len, 2.1f + 1.6f * t), R = 1.2f * Math.max(1, p) * (1 + 1.3f * clamp(x / Math.max(1, len))), left = 1 - smooth((t - dur + 3) / 3), y = 0.12f * sin(t * 0.7f) + 2.4f * sin(PI * clamp(x / Math.max(1, len))), grow = 0.55f + 0.45f * smooth(t / 4);
         for (int i = 0, n = m.some(8, 5); i < n; i++) { float e = t / 18, a = i * TAU / n + 0.3f, q = 0.9f + 1.5f * ease(e); if (e < 0.8f) bubble(m, 1.6f, cos(a) * q, sin(a) * q, 0.36f * sin(PI * clamp(e * 1.1f)), t, i, 8, 1); else sparks(m, 1.6f, cos(a) * q, sin(a) * q, 0.7f, (e - 0.8f) / 0.35f, 6, i, WHITE, ROSE); }
         for (int i = 0, n = m.some(12, 6); i < n; i++) {                                       // the string of small ones it sheds
             float at = 2.2f + i * 1.8f, age = (t - (at - 2.1f) / 1.6f) / 18; if (age <= 0 || age >= 1 || at >= len) continue; float a = i * 2.4f;
@@ -154,8 +156,8 @@ final class SongSpells extends MagicArt {
         }
         note(m, 1, true, x, y, 0, R * 1.2f * grow * left, face(m, x, 0) + 0.25f * sin(t * 0.5f));
         bubble(m, x, y, 0, R * grow * (1 + 0.08f * sin(t * 1.3f)), t, 1, 18, left);
-        for (int i = 0; i < 3; i++) { float a = t * 0.6f + i * TAU / 3; bubble(m, x - 0.5f - 0.2f * i, y + cos(a) * 1.35f * R, sin(a) * 1.35f * R, 0.3f * R * grow, t, i + 9, 8, left); }
-        for (int k = 0; k < 2; k++) { for (int i = 0; i <= 20; i++) { float f = i / 20f, a = f * 7 - t * 0.6f + k * PI, q = R * (0.95f - 0.6f * f), bx = x - 0.4f - 4.0f * f; LX[i] = Math.max(1.3f, bx); LY[i] = y + cos(a) * q; LZ[i] = sin(a) * q; LW[i] = (1 - f) * clamp(bx - 1.3f); } line(m, 21, 0.09f, k == 0 ? GOLD : ROSE, WINE, left); }
+        for (int i = 0; i < 3; i++) { float a = t * 0.6f + i * TAU / 3; bubble(m, x - 0.5f - 0.2f * i, y + cos(a) * 1.55f * R, sin(a) * 1.55f * R, 0.45f * R * grow, t, i + 9, 8, left); }
+        for (int k = 0; k < 2; k++) { for (int i = 0; i <= 20; i++) { float f = i / 20f, a = f * 7 - t * 0.6f + k * PI, q = R * (0.95f - 0.6f * f), bx = x - 0.4f - 4.0f * f; LX[i] = Math.max(1.3f, bx); LY[i] = y + cos(a) * q; LZ[i] = sin(a) * q; LW[i] = (1 - f) * clamp(bx - 1.3f); } line(m, 21, 0.17f, k == 0 ? GOLD : ROSE, WINE, left); }
     }
     private void popUp(MagicMesh m, float t, float dur) {
         float e = t / dur;
@@ -338,14 +340,24 @@ final class SongSpells extends MagicArt {
         ripple(m, 0, 0.15f, 0, 0, 1, 0, r, t / 26, PALE); ripple(m, 0, 0.12f, 0, 0, 1, 0, r, (t - 7) / 26, ROSE);
     }
 
-    /** Heal Lullaby on the ground: soft rings spread like water to everyone in reach, green crosses and little notes rise from them. */
+    /** Heal Lullaby on the ground: three low swells of sound, mint, rose, mint, roll out to everyone in reach with notes riding their crests; green crosses rise behind them. */
     private void healWaves(MagicMesh m, float t, float dur, float r) {
         float left = 1 - smooth((t - 0.65f * dur) / (0.35f * dur)); if (left <= 0) return;
-        for (int w = 0; w < 3; w++) { float e = (t - 7 * w) / 30f; if (e <= 0) continue; float q = r * ease(Math.min(1, e)), fade = left * (e < 1 ? 1 : 0.6f); for (int k = 0; k < 3; k++) circle(m, 0.08f + 0.08f * k, Math.max(0.2f, q - 0.22f * k), 0.085f, k == 1 ? MINT : ROSE, k == 1 ? MINTDEEP : WINE, fade * (1 - 0.22f * w)); }
+        for (int w = 0; w < 3; w++) {
+            float e = (t - 7 * w) / 30f; if (e <= 0) continue;
+            float q = Math.max(1.2f, r * ease(Math.min(1, e))), fade = left * (e < 1 ? 1 : 0.6f) * (1 - 0.18f * w), high = (1.15f - 0.2f * w) * smooth(e * 5); int n = m.some(48, 24), main = w == 1 ? ROSE : MINT, deep = w == 1 ? ROSEDEEP : MINTDEEP;
+            for (int i = 0; i <= n; i++) { float a = i * TAU / n; m.node(cos(a) * (q - 1.4f), 0.05f, sin(a) * (q - 1.4f), 0.5f, 0.5f, alpha(main, 0)); m.node(cos(a) * q, 0.07f, sin(a) * q, 0.5f, 0.5f, alpha(main, 0.7f * fade)); }
+            m.net(SOFT, false, 2);
+            for (int i = 0; i <= n; i++) { float a = i * TAU / n, h = high * (0.55f + 0.45f * sin(a * 12 + t * 0.35f + w * 2)); LX[i] = cos(a) * q; LY[i] = 0.1f + h; LZ[i] = sin(a) * q; LW[i] = 1;
+                m.node(cos(a) * q, 0.05f, sin(a) * q, 0.5f, 0.5f, alpha(deep, 0.35f * fade)); m.node(cos(a) * q, 0.1f + h, sin(a) * q, 0.5f, 0.5f, alpha(main, 0.85f * fade)); }
+            m.net(SOFT, false, 2);
+            line(m, n + 1, 0.11f, main, w == 1 ? WINE : MINTDEEP, fade);
+            for (int i = 0, c = m.some(7, 4); i < c; i++) { float a = i * TAU / c + w * 0.45f, x = cos(a) * q, z = sin(a) * q; note(m, w == 1 ? 1 : 2, i % 3 == 0, x, high + 0.55f + 0.2f * sin(t * 0.3f + i), z, 0.85f * smooth(e * 4) * fade, face(m, x, z)); }
+        }
         float q = r * ease(t / 26);
-        for (int i = 0, n = m.some(16, 8); i < n; i++) {
-            float a = i * 2.39996f, d = r * (0.2f + 0.75f * (float) Math.sqrt((i + 0.5f) / n)), x = cos(a) * d, z = sin(a) * d, up = frac((t - 6) / 26 + rnd(i, 3)); if (q < d || t < 6) continue;
-            if (i % 3 == 0) note(m, 1, false, x, 0.4f + 2.2f * up, z, 1.1f * sin(PI * up) * left, face(m, x, z)); else plus(m, x, 0.3f + 2.4f * up, z, 0.42f * sin(PI * up) * left, 1);
+        for (int i = 0, n = m.some(14, 8); i < n; i++) {
+            float a = i * 2.39996f, d = r * (0.2f + 0.65f * (float) Math.sqrt((i + 0.5f) / n)), x = cos(a) * d, z = sin(a) * d, up = frac((t - 6) / 26 + rnd(i, 3)); if (q < d || t < 6) continue;
+            plus(m, x, 0.3f + 2.4f * up, z, 0.46f * sin(PI * up) * left, 1);
         }
         m.halo(0, 0.6f, 0, 1.0f, 2.4f, alpha(MINT, 0.35f * clamp(1 - t / 20)));
     }

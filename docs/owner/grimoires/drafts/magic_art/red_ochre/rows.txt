@@ -1,4 +1,3 @@
-# Red Ochre Magic. The chant circle of this book is EARTHFAM_BURST too: burst() knows it by its 16 ticks and draws a small painted mark.
 attribute_bolt EARTHFAM_CAST=cast EARTHFAM_BURST=burst
 attribute_cut EARTHFAM_CAST=cast:24 EARTHFAM_BURST=burst
 attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=burst

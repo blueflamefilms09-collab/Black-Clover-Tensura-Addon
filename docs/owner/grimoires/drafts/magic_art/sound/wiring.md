@@ -19,7 +19,10 @@ Class `SoundSpells.java` (15 pages), rows in `rows.txt` (keyed by the book `book
 No Sound Magic spell page found (not in `.github/wiki`; English fandom page refused the fetch, HTTP 402; English and Japanese searches gave no spell list). All 15 looks are original, from the page names, page texts and server code; materials follow `SoundFlow.java`.
 
 ## Not happy with
-- The casts seen from behind (Sonic Bolt, Tuning Fork, Subsonic Lance) get small once far off; what stays readable there is what is round the caster.
-- Echolocation reaches 14 blocks, so late in its life the rings are thin from far away.
-- Echo Plate is quiet by design after 30 ticks and small from a distance.
+- Sonic Bolt and Tuning Fork now swell down range but are still small from behind near the end of their 24-38 blocks.
+- Subsonic Lance is still a dark disc from behind, now with two rippling rings round it; it is the closest to the face limit (2185 of 2300).
+- Silence is a flat grey disc under the speaker; Resonant Shatter and the Sonic Bolt hit are small from behind at range.
+- Echolocation's two pings are far off late in its life (14 blocks).
 - Not seen: first person, night, the real game, movement.
+
+Rows note: the casting circle of this book is SOUND_FX1 (feet to eye): hidden where the page sends no line; where it does, the drawing itself makes a small wind-up of it

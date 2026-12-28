@@ -21,6 +21,6 @@ rows.txt holds the effect mapping. Sheet: demon_fire.sheet. All 15 pages of the 
 
 ## Not happy with
 - From 10+ blocks behind, hellfire_wave, the hits of soul_scorch and black_flame_bullets, and flame_step's footprints read small (their real size).
-- The violet rim is bright by day; the family reads more purple than black from far.
-- cinder_lash is the plainest shape; its spade tip is hard to see from behind.
+- Flames darkened (deeper violet, thinner rim, fuller black heart); from far they read almost black.
+- cinder_lash: redrawn as three barbed tails that rear up, crack across the cone and leave it burning; straight behind, the first ticks are still partly hidden by his body.
 - Big flat horns (pillar, wave) still look smoother than the Minecraft figures.
