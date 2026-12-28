@@ -1610,7 +1610,7 @@ class Solid:
     def __getattr__(self, name): return lambda *a, **k: None
 
 
-FLOWING_HEROES = ("dogora", "krena", "keel")                       # heroes whose light is drawn by vfx/client/follower/magic
+FLOWING_HEROES = ("dogora", "krena", "keel", "sophie", "formar")                       # heroes whose light is drawn by vfx/client/follower/magic
 
 
 def preview(hero):
