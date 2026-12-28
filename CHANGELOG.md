@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.84.0: the staffs have moves of their own
+
+### Relics
+- **NEW:** moves for five staffs that had none. Wisp Staff: Wisp Light. Cantor's Cinderstaff: Ash Hymn. Emberwake Staff: Ember Wake. Staff of the Dark Master: Spectre Call, sneaking: Grave Chill. Hollow Sovereign's Sceptre: Soul Harvest (kills store up to 5 souls, use throws one).
+- **REPLACED:** the Staff of the Magi fights like Aladdin: Har-Har Rasas, Borg and Har-Har Infigar take the place of Retributive Strike, Spell Turning and Arcane Tempest, with the same keys, damage, cooldown, cost and uses. The strike sets foes on fire for 4 s and no longer weakens them. The sparks of the birch wand and the oak staff are drawn anew.
+- **NEW:** effects for the moves of the Staff of the Apprentice, Paradox, Catstaff and the Greed staff on top of their old ones, 16 sounds made by us, three advancements.
+- **KEPT:** every other staff move and number. `newMoves` in `anime_multiverse/staffs-server.toml` off brings the old behaviour back.
+- Admins: `/multiverse staffs reset <player>`, `souls <player> <0-5>`, `cast <player> <move>`, `show <effect>`.
+- Cost: at most 16 spectre calls and 32 embers on the whole server, one packet for an effect (Rasas and Infigar at most 8), under 100 quads an effect.
+
 ## 7.83.0: six painted legends, a lost Saiyan tail is gone for everyone
 
 ### Grimoires

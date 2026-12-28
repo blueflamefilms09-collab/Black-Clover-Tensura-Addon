@@ -560,7 +560,7 @@ public final class ClientShot {
                             "summon minecraft:husk ~ ~ ~6 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"shot\"]}", "summon minecraft:husk ~2 ~ ~7 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"shot\"]}", "summon minecraft:husk ~-2 ~ ~7 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"shot\"]}"})
                         sp.server.getCommands().performPrefixedCommand(cmd, c);
                 });
-                mc.setScreen(null);
+                closeScreen(mc);
                 mc.options.hideGui = true;
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
                 staffFx = 0; stage = 2506; wait = 80;
