@@ -79,3 +79,45 @@ Open right palm straight ahead in under a tick, body side-on (34 degrees), left 
 Upright, almost without effort: right palm, left palm, both palms; at 13 both hands rise and at 14.4 close to fists in front of him: the rings close.
 ## Judgment Bolt (Gaja) - falls 0.8 to 4.4
 Right arm straight up, head back (0.8), then it drops to point down the lane (2.6) with the whole body behind it, 20 degrees forward; stays until 12.
+## Rising Salim (Salim) - giant out of the ground 0-6, pillar at 4
+| tick | arms | body | legs |
+|---|---|---|---|
+| 0-1.4 | both hands low at the ground, palms up | sinks 0.34, bends down 23 degrees | wide |
+| 1.4-4 | lift with all his strength, straight up | comes up, leans back 13 degrees, head back: he pulls the giant out | wide |
+| 4-15 | stay up, open; the giant copies him | stays leaning back | rooted |
+| 15-24 | come down in front | upright | rooted |
+| 24-31 | pressed down: the giant goes back into the ground | bends 9 degrees after them | sinks 0.14 |
+| 31-42 | hang | stands | together |
+
+# The pages everybody can use (exact numbers: `LightFilm.scene`)
+## Spark Shot - snap at 0.8
+Upright, almost lazy: right arm straight out, fingers snap (0.8), the hand jumps up from the recoil (1.8) and settles; left arm hangs; back to standing at 20.
+## Chain Lightning - 0, 2, 4
+Right hand drawn across the body (0.8), whipped out flat to the first foe (2), swept to the side after the second (5), jerked back across with the whole body when the third is tied (8).
+## Thunder Arrow - loose at 0.5
+Side-on 57 degrees, left arm straight at the foe, right hand flies back from the cheek (0.5-1.6) and stays open behind him; turned forward again at 20. There is no bow: the arrow is the magic.
+## Thunder Lance - thrown at 1.6
+| tick | arms | body | legs |
+|---|---|---|---|
+| 0-0.7 | right hand up behind the head, left points | leans back 14 degrees, turned 52 | left foot forward |
+| 0.7-1.6 | right arm comes over and lets go | thrown forward 32 degrees, turned the other way | right foot steps through |
+| 1.6-10 | right arm swings down across | stays folded, then rises | long stance |
+| 10-24 | hang | stands up | together |
+## Volt Step - corners at 0.8, 1.6, 2.4
+Low the whole way (sinks 0.3), leaning 31-34 degrees; turned left (0.6), turned right (2.6), then brakes side-on with the left arm out (4.4), stands at 17.
+## Volt Barrage - 0.7 to 1.8
+Both hands gathered apart at the sides (0.7), then both palms pushed straight ahead (1.8) with 18 degrees of body behind them; the arms part slowly and sink.
+## Static Aegis - closes at 5, opens at 7
+Curls together with both arms crossed (2.4-5.4), then throws the arms wide (7): the shell stands; holds a guard with the right hand in front (30-58).
+## Thunderstorm Field - 3, 21
+Right hand stirs a circle above the head (3-13), stands up high (19), is torn down (21) and then points into the field until the end.
+## Thunder Sovereign's Verdict (ultimate) - falls at 120
+| tick | arms | body | legs |
+|---|---|---|---|
+| 0-8 | both low and wide | bends down 20 degrees, sinks 0.3 | wide |
+| 8-22 | rise from the ground | straightens, head goes back | wide |
+| 22-112 | both straight up, closing slowly over the head | leans back further and further (14 degrees), looks up | rooted |
+| 112-117 | together over the head | last breath back | rooted |
+| 117-120 | both torn down | folds 29 degrees, sinks 0.36 | deep stance |
+| 120-160 | hands at the ground | stays down through both echoes | deep stance |
+| 160-180 | hang | stands up | together |

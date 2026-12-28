@@ -1,6 +1,6 @@
-# Lightning: three flagships, the other pages of Luck and Gaja: wiring
+# Lightning: all 25 pages: wiring
 
-Class `HqLightning`. Figures `lightning_{drum,drum_black,bird,bow,clod}.txt` and `tex/magic_kit_draft.png` (Blender, `models.py`), own picture `tex/magic_own_draft.png` (`own.py`). Film with body movement: `LightFilm.java`, `film.sh`.
+Class `HqLightning`. Figures `lightning_{drum,drum_black,bird,bow,clod,god,lance}.txt` and `tex/magic_kit_draft.png` (Blender, `models.py`), own picture `tex/magic_own_draft.png` (`own.py`). Film with body movement: `LightFilm.java`, `film.sh`.
 `LightStage.java` is only the door for the film and does not go into the mod. The rows are NOT tested in the mod.
 
 ## Needs code
@@ -20,9 +20,15 @@ Class `HqLightning`. Figures `lightning_{drum,drum_black,bird,bow,clod}.txt` and
 - thunderclap_crumbling_orb: the server sends the full 22 blocks, so the drawn ball flies on past a foe that is nearer. Send the distance to what it will hit.
 - judgment_bolt: the damage falls at tick 0, the drawn bolts walk out from 0.5 to 4.3.
 - `HqLightning.first`, `LIMB`, `PAST` and the colour switch of the black form are shared fields: render thread only.
+- rising_salim: the giant is drawn by the zone (40 ticks), the pillar by the cast from above, the throw by the burst; all three must reach the client.
+- thunder_lance: do not spawn LightningProps.lance as well, or two lances fly. The page always sends 28 blocks: send the distance to the hit, or the drawn lance flies on through the foe. The same for spark_shot (trail 38 blocks).
+- static_aegis: drawn as a zone at the feet that follows the caster for the 200 ticks of the effect. The shell is the shared `Dome.glass`. In first person only low bolts at the edge are drawn.
+- ultimate_lightning: the server repeats its zone every 40 ticks; only the first may be drawn (120 ticks, follows the caster). The two echoes are the bursts at +10 and +20.
+- End of a spell (`LightFilm.END`): the screen darkening is made by the film; in the mod it must end with the last light.
 
 ## For the owner (nothing of this was changed)
-- Black Lightning Battle Fiend wears the same white and blue gear; only bolts and drums are black. Should the gear get a black version?
+- Black Lightning Battle Fiend: there is NO black version of the gloves and boots (`flow/MagicWear.java` has one fixed blue and white look). An older, different armour in the mod does have a black style (`client/aura/LightningAura`, style 1: iron grey plate, blood red glow). Should the gloves and boots get a black version, or stay white and blue with black bolts?
+- Colours chosen by us: sea green for the pages everybody can use, violet for Salim. Good?
 - Thunder Fiend has no attack in the mod today; the film shows a rush in three hops and a punch at tick 48. Give the cast that rush and punch, or drop them from the drawing?
 - Thunderbird Cavalry hits with eight slow bolts today; the drawing shows one arrow and one thunder. Make it a single hit?
 - Gaja's Irial Astrauza and Nadarasu do Astrauza have no page. Add them?
@@ -31,5 +37,34 @@ Class `HqLightning`. Figures `lightning_{drum,drum_black,bird,bow,clod}.txt` and
 - Raijin reading ("Rajas / Rajins"): this is an interpretation, not a found spell name. It is used for the ring of drums of Thunder Fiend and for the drums page.
 
 ## Cost
-Most faces of one drawing: fiend and black fiend 840 beside the gear (gear and drawing together at most 2271 in the film), astrauza 1230-1300, cavalry 1800, keraunos 1500, judgment 1330, drums 1175 (stands 100 ticks), rage 1160, all others under 950. Sent several times: surge 500 a jump (up to 2072 when all four jumps and hits overlap) plus its hit, pulsaranta 500 a ball, raging and drum strikes under 500.
+Most faces drawn at one moment in the film (all drawings of the spell together, gear included): see the table; the most of a single drawing in brackets.
+
+| page | whole scene | one drawing |
+|---|---|---|
+| thunder_fiend, approved gear + drawing | 2271 | 840 |
+| thunder_boots | 1231 | 470 |
+| thunder_gods_gloves | 1542 | 561 |
+| thunderclap_crumbling_orb | 1434 | 1219 |
+| keraunos | 2017 | 2017 |
+| lightning_surge | 2239 | 516 |
+| raging_lightning | 1536 | 1536 |
+| lightning_stomp | 1353 | 1353 |
+| thunder_drum | 1437 | 1175 |
+| black_lightning_battle_fiend | 2187 | 740 |
+| apocalypra_astrauza (not touched) | 1300 | 1300 |
+| thunderbird_cavalry (not touched) | 1800 | 1800 |
+| tenjiolia | 941 | 593 |
+| pulsaranta (before the last cut) | 2818 (scene) | not measured again |
+| judgment_bolt | 1376 | 1376 |
+| rising_salim | 2134 | 1427 |
+| spark_shot | 920 | 920 |
+| chain | 2039 | 508 |
+| thunder_arrow | 1034 | 1034 |
+| thunder_lance | 1046 | 1046 |
+| volt_step | 1299 | 1299 |
+| volt_barrage | 852 | 186 |
+| static_aegis | 1346 | 1346 |
+| thunderstorm_field | 1589 | 1589 |
+| ultimate_lightning | 2212 | 2212 |
+
 Gear of the mod: at most 1519 faces for all four pieces.
