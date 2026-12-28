@@ -42,9 +42,9 @@ public final class DjinnFirstPerson {
     private static final org.joml.Matrix4f SWUNG = new org.joml.Matrix4f();
     private static final org.joml.Vector3f FIST = new org.joml.Vector3f();
 
-    /** True for a weapon the gauntlet closes round: the custom Djinns' own ones in their new look. Marchosias' claw is a gauntlet itself. */
+    /** True for a weapon the gauntlet closes round: the custom Djinns' own ones in their new look, light and dark. Marchosias' claw is a gauntlet itself. */
     static boolean closesRound(ItemStack weapon) {
-        return weapon.getItem() instanceof DjinnWeaponItem w && w.djinn() != Djinn.MARCHOSIAS && com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(w.djinn(), w.dark()) && !HeroClientConfig.classicKatanas();
+        return weapon.getItem() instanceof DjinnWeaponItem w && w.djinn() != Djinn.MARCHOSIAS && com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(w.djinn(), false) && !HeroClientConfig.classicKatanas();
     }
 
     private static boolean dressed(Snap s, HumanoidArm arm, HumanoidArm main) {

@@ -327,13 +327,13 @@
       "source": "relic"
     },
     "djinn_weapon_agares": {
-      "class": "trident",
-      "profile": "djinn_trident",
+      "class": "longsword",
+      "profile": "djinn_longsword",
       "source": "djinn harpoon reach 1.00"
     },
     "djinn_weapon_agares_dark": {
-      "class": "trident",
-      "profile": "djinn_trident",
+      "class": "longsword",
+      "profile": "djinn_longsword",
       "source": "djinn harpoon reach 1.00"
     },
     "djinn_weapon_alloces": {
@@ -387,13 +387,13 @@
       "source": "djinn spear reach 1.00"
     },
     "djinn_weapon_baal": {
-      "class": "spear",
-      "profile": "djinn_spear",
+      "class": "longsword",
+      "profile": "djinn_longsword",
       "source": "djinn lance reach 1.00"
     },
     "djinn_weapon_baal_dark": {
-      "class": "spear",
-      "profile": "djinn_spear",
+      "class": "longsword",
+      "profile": "djinn_longsword",
       "source": "djinn lance reach 1.00"
     },
     "djinn_weapon_bael": {
@@ -472,8 +472,8 @@
       "source": "djinn staff reach 0.50"
     },
     "djinn_weapon_crocell_dark": {
-      "class": "staff",
-      "profile": "djinn_staff",
+      "class": "katana",
+      "profile": "djinn_katana",
       "source": "djinn staff reach 0.50"
     },
     "djinn_weapon_dantalion": {
@@ -522,18 +522,18 @@
       "source": "djinn horn reach 0.30"
     },
     "djinn_weapon_furfur_dark": {
-      "class": "club",
-      "profile": "djinn_club",
+      "class": "sabre",
+      "profile": "djinn_sabre",
       "source": "djinn horn reach 0.30"
     },
     "djinn_weapon_glasya_labolas": {
-      "class": "fist",
-      "profile": "djinn_fist",
+      "class": "glaive",
+      "profile": "djinn_glaive",
       "source": "djinn claws reach 0.00"
     },
     "djinn_weapon_glasya_labolas_dark": {
-      "class": "fist",
-      "profile": "djinn_fist",
+      "class": "glaive",
+      "profile": "djinn_glaive",
       "source": "djinn claws reach 0.00"
     },
     "djinn_weapon_gusion": {
@@ -627,13 +627,13 @@
       "source": "djinn daggers reach 0.00"
     },
     "djinn_weapon_vassago": {
-      "class": "scythe",
-      "profile": "djinn_scythe",
+      "class": "greatsword",
+      "profile": "djinn_greatsword",
       "source": "djinn scythe reach 0.80"
     },
     "djinn_weapon_vassago_dark": {
-      "class": "scythe",
-      "profile": "djinn_scythe",
+      "class": "greatsword",
+      "profile": "djinn_greatsword",
       "source": "djinn scythe reach 0.80"
     },
     "djinn_weapon_vepar": {
@@ -642,18 +642,18 @@
       "source": "djinn anchor reach 0.30"
     },
     "djinn_weapon_vepar_dark": {
-      "class": "hammer",
-      "profile": "djinn_hammer",
+      "class": "longsword",
+      "profile": "djinn_longsword",
       "source": "djinn anchor reach 0.30"
     },
     "djinn_weapon_vinea": {
-      "class": "trident",
-      "profile": "djinn_trident",
+      "class": "longsword",
+      "profile": "djinn_longsword",
       "source": "djinn trident reach 0.80"
     },
     "djinn_weapon_vinea_dark": {
-      "class": "trident",
-      "profile": "djinn_trident",
+      "class": "longsword",
+      "profile": "djinn_longsword",
       "source": "djinn trident reach 0.80"
     },
     "djinn_weapon_zagan": {

@@ -334,3 +334,24 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - The sparks the server put in front of the chest every 8 ticks (`DjinnEngine.trail`) are left out for these 17 in their light form: on the sound and lightning Djinns they piled up to a white patch over the armour. The sparks at the body and feet stay.
 - **Seen in the real game** (one player, software renderer): all 17, both moves from the front, the own view and one blow (`docs/previews/djinn_armour/moves_in_game_1..5.jpg`).
   Not seen: several players, a real graphics card, the left hand, walking while the move plays, the sounds. Small leftover: during a blow Marchosias' claw shows the closed back of its cuff for a moment. Dark twins and inventory icons still show the older weapons.
+
+## The dark weapons and the inventory icons (owner, 2026-12-28: "Now fix the dark versions and the inventory icons")
+
+- **REPLACED: all 36 dark Djinn weapons, and NEW: the dark canon Belial scythe** (it had only a flat icon in the hand). Each has the model of its own light weapon: black metal, gold edge and trim, deep cloth, and it burns in the
+  Djinn's own colour. Same hold, own view and swing as the light one. `python -B tools/blender/djinn/dark_weapons.py <out>` recolours the light skins (the light models are the Blender ones of the 17 customs and the block-built
+  ones of the anime Djinns; nothing was modelled anew), `--port <out> <icons>` puts them in. Run both again after a light weapon changes; `DjinnDarkBudgetTest` fails until then.
+- **REPLACED: 74 inventory icons** (light and dark), 32 x 32, drawn from the models by `tools/blender/djinn/weapon_icons.py <weapon dir> <out> <ids>`. The old ones were 16 x 16 and most showed the weapon of before.
+- **CHANGED: no enchantment shimmer on any Djinn weapon** (`DjinnWeaponItem.isFoil`): it lay purple over the icons and the black metal. The engravings themselves are untouched.
+- **KEPT**: the energy that runs up a dark weapon, the trail of its swing and its particles (`GodMeleeBRender.entry`, `visual_upgrade/*_dark.json`). Left out in the new look: the pieces that circled it and the halo shell.
+- **KEPT in the add-on Classic Looks** (`vassalForms.classicKatanas`): the old dark weapons with their pieces and halo (`up/`), the plain ones before them, and the old icons (`textures/item/classic_relic`). About 40 MB of files left the main mod.
+- Names that no longer fitted: Baal's Black Thunder Sword, Vinea's Drowned Greatsword, Paimon's Black Feather Fan Trident, Vassago's Black Abyssal Flamberge, Agares' Drowned Riptide Sword, Glasya-Labolas' Eclipsed Sun Poleaxe,
+  Furfur's Black Resonance Saber, Valefor's Black Stormheart Dagger, Vepar's Black Wreckwater Sword, Crocell's Black Frost Saber.
+- Better Combat: the eight dark twins whose shape changed swing like their light ones, with the same reach. Damage, price and cooldowns are untouched.
+- Cost: at most 1,483 quads for a dark weapon (2,295 and up to 12 turning pieces before), and its glow a second time for the running energy, up to three more times during a swing; no glow beyond 24 blocks. No packets, no entities.
+- Test: `/give @s anime_multiverse:djinn_weapon_<id>_dark`; pictures with `[shot-djinndark]`.
+- The light under a dark weapon's glow is painted dark, because the game adds the glow on top (twice where the energy runs): painted bright it burned out to white.
+- **Seen in the real game** (one player, software renderer): all 37 dark weapons in the hands of stands and in the own view, all 72 icons in the bar, and the old look with its old icons. Not seen: several players, a real graphics card, the trail of a swing.
+- The dark weapons of the anime Djinns sit as low in the own view as their light ones (the higher hold is only for the 17 customs so far). The Dark Djinns' armour is unchanged.
+- Pictures: `docs/previews/djinn_armour/dark_weapons_1..3.jpg`, `dark_weapons_in_game.jpg`, `icons_new_over_old.jpg`. Jar: about 6.8 MB of dark weapons in the main mod now, about 22.8 MB of old ones moved to the add-on.
+- `visual.djinn_dark_weapons` (server self-test) checks the new files and that the old upgraded meshes stay out of the main jar.
+- Approved by the owner for the merge on 2026-12-28 ("Merge the dark weapons and icons").

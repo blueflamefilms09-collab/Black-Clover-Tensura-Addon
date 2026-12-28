@@ -104,13 +104,12 @@ class DjinnWeaponAssetsTest {
             BufferedImage skin = png(ASSETS.resolve("textures/entity/weapon").resolve(id + ".png"));
             BufferedImage glow = png(ASSETS.resolve("textures/entity/weapon").resolve(id + "_glow.png"));
             assertEquals(skin.getWidth(), glow.getWidth(), id);
-            Path mesh = ASSETS.resolve("weapon_meshes").resolve(id + ".txt");
-            boolean blocks = Files.exists(mesh) && Files.readString(mesh).contains("tools/relics/djinn_blocky.py");       // hard pixels: one where a baked skin has dozens
+            boolean blocks = skin.getWidth() < 512;                                  // built from blocks: hard pixels, one where a baked skin has dozens
             assertTrue(opaquePixels(skin) > (blocks ? 800 : 2000), id + ": the skin has the weapon's paint");
             assertTrue(opaquePixels(glow) > (blocks ? 30 : 200), id + ": the glow skin has paint");
             BufferedImage icon = png(ASSETS.resolve("textures/item").resolve(id + ".png"));
-            assertEquals(16, icon.getWidth(), id);
-            assertEquals(16, icon.getHeight(), id);
+            assertEquals(32, icon.getWidth(), id);
+            assertEquals(32, icon.getHeight(), id);
             assertTrue(opaquePixels(icon) >= 20, id + ": the icon shows something");
         }
     }
