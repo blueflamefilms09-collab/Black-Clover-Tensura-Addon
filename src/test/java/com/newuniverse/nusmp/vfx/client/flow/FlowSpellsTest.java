@@ -69,6 +69,13 @@ class FlowSpellsTest {
         return most;
     }
 
+    /** A drawing that no layer calls is never seen: the manager itself hands every whole-magic shape to {@link FlowDraw}. */
+    @Test
+    void theRedrawnAreDrawnByTheManager() throws Exception {
+        String s = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/com/newuniverse/nusmp/vfx/client/VfxManager.java"));
+        org.junit.jupiter.api.Assertions.assertTrue(s.contains("!redrawn || !FlowDraw.render(inst, ctx, buffer)") && s.contains("boolean redrawn = FlowDraw.redrawn(inst);"));
+    }
+
     @Test
     void facesStayUnderTheLimit() {
         StringBuilder all = new StringBuilder();

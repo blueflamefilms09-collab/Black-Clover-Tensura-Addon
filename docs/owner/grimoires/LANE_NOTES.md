@@ -700,3 +700,8 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - KEPT: the Scale Serpent and Scale Shield summons (still reptile models), the floating balance the volley starts from, the old look with `visual.flowingMagic` off.
 - COST: inside the MagicMesh cap (2600 faces), client only; no new entities, packets or ticks.
 - ADMIN: `/anime_multiverse vfx scale_fx1|scale_fx2|scale_fx3`, `/anime_multiverse grimoire show <player> scale <page>`.
+
+## Slice 55: the thirteen redrawn magics were not reaching the screen (found in the in-game pictures)
+- FIXED: slice 53 listed the thirteen drawings but no layer called them, so the old looks still showed. `VfxManager` now draws every magic that has a drawing in `FlowTrios` (`FlowDraw.redrawn`).
+- Light's screenshot takes send the Light book's colour (its drawing is only for that book).
+- KEPT: the old looks behind `visual.flowingMagic` = off.

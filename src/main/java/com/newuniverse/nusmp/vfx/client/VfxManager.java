@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client;
 
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import com.newuniverse.nusmp.vfx.SolidSpells;
 import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
@@ -458,10 +459,11 @@ public final class VfxManager {
             }
             ctx.detail = base * lod[i];
             if (lod[i] < 1f) thinned++;
-            buffer.beginActivation(inst.layer.vertexBudget(inst.shape), inst.layer.hardVertexCap(inst.shape));
+            boolean redrawn = FlowDraw.redrawn(inst);
+            buffer.beginActivation(redrawn ? FlowDraw.CAP : inst.layer.vertexBudget(inst.shape), redrawn ? FlowDraw.CAP : inst.layer.hardVertexCap(inst.shape));
             long lt = PerfProbe.begin();
             try {
-                inst.layer.render(inst, ctx, buffer);
+                if (!redrawn || !FlowDraw.render(inst, ctx, buffer)) inst.layer.render(inst, ctx, buffer);
                 LayeredOverlay.draw(inst, ctx, buffer);                   // 5.18.0: element-family flipbook on top, behind vfx.layeredFlipbooks
             } catch (RuntimeException | LinkageError e) {           // 1.27.0: a layer that throws ends its effect (logged once per shape), the frame goes on
                 com.newuniverse.nusmp.core.magic.profile.SafeCast.clientFault("vfx:render:" + inst.shape.name(), e);
@@ -506,7 +508,7 @@ public final class VfxManager {
             float l = quality.detailAt(eff);
             lod[i] = l;
             if (l <= 0f) culled++;
-            else estimate += inst.layer.planCost(inst, eff);
+            else estimate += planCost(inst, eff);
         }
         if (estimate > quality.frameVertices) {                         // the effects do not all fit: the nearest ones are kept until the allowance is spent
             int room = quality.frameVertices;
@@ -518,13 +520,15 @@ public final class VfxManager {
                 taken[best] = true;
                 VfxInstance inst = active.get(best);
                 if (inst.layer instanceof TimeMagicLayer) continue;
-                int cost = inst.layer.planCost(inst, distance[best]);
+                int cost = planCost(inst, distance[best]);
                 if (cost > room) left[best] = true;
                 else room -= cost;
             }
         }
         return culled;
     }
+
+    private static int planCost(VfxInstance inst, double distance) { return FlowDraw.redrawn(inst) ? FlowDraw.planCostTrio(distance) : inst.layer.planCost(inst, distance); }
 
     private static PerfProbe.Section layerSection(AbstractVfxLayer layer) {
         return LAYER_SECTIONS.computeIfAbsent(layer, l -> PerfProbe.section("c.vfx.layer." + l.getClass().getSimpleName()));

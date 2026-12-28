@@ -74,6 +74,9 @@ public final class FlowDraw {
     /** The same for the trios, of which a volley sends five at once: only the first is drawn in full. */
     public static int planCostTrio(double distance) { return distance > 48 ? 1000 : 2600; }
 
+    /** A magic with a drawing of its own in {@link FlowTrios}: {@code VfxManager} draws it, so its older layer needs no line for it. */
+    public static boolean redrawn(VfxInstance inst) { return FlowTrios.of(inst.shape) >= 0 && takes(inst); }
+
     /** Draws the effect and says so, or false = the layer draws its older look. */
     public static boolean render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (!takes(inst)) return false;

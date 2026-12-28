@@ -117,14 +117,14 @@ final class TrioShots {
         if (s == VfxShape.EARTH_RAMPAGE) { play(s, foot.add(9, 0, 0), foot.add(-3, 0, 0), 40, 1.2f, 0); return; }
         if (s == VfxShape.SHADOW_POOL && part == 3) { play(s, foot, foot.add(0, 1, 0), 40, 1.5f, 0); return; }
         switch (part) {
-            case 1 -> play(s, foot.add(6.5, 1.35, 0), mid, 14, 1, 0, w.length > 2 ? w[2].charAt(0) - '0' : 77);
+            case 1 -> play(s, foot.add(6.5, 1.35, 0), mid, 14, 1, w[0].equals("light") ? color(w) : 0, w.length > 2 ? w[2].charAt(0) - '0' : 77);
             case 2 -> play(s, foot, foot.add(0, 1, 0), 80, SolidSpells.wide(s, 3.4), color(w));
             default -> play(s, mid, mid, 24, 1, color(w));
         }
     }
 
-    /** Transmutation's Flowering (1) and Quagmire (2) are told apart by their colour. */
-    private static int color(String[] w) { return w.length < 3 ? 0 : w[2].equals("1") ? 0xFFFF9AD0 : 0xFFE0C080; }
+    /** Transmutation's Flowering (1) and Quagmire (2) are told apart by their colour; Light's drawing is only for the Light book's own. */
+    private static int color(String[] w) { return w[0].equals("light") ? 0xFFFFF2A8 : w.length < 3 ? 0 : w[2].equals("1") ? 0xFFFF9AD0 : 0xFFE0C080; }
 
     private static void play(VfxShape s, Vec3 from, Vec3 to, int ticks, float power, int color) { play(s, from, to, ticks, power, color, 77); }
     private static void play(VfxShape s, Vec3 from, Vec3 to, int ticks, float power, int color, long seed) { VfxManager.get().spawn(new VfxPayload(s.ordinal(), from, to, color, ticks, power, -1, seed)); }
