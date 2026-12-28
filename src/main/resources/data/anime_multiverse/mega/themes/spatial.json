@@ -33,7 +33,7 @@
     "glass": "magenta",
     "lamp": "minecraft:pearlescent_froglight",
     "vein": ["minecraft:obsidian", 0.22],
-    "ground": ["minecraft:black_concrete", 0.18],
+    "ground": ["minecraft:purple_concrete", 0.18],
     "heap": ["minecraft:end_stone", "minecraft:purpur_block", 0.22],
     "hang": ["minecraft:purple_stained_glass", "minecraft:pearlescent_froglight", 7, 0.05],
     "mist": "#3A1450",

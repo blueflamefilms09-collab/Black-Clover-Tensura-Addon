@@ -37,7 +37,7 @@
     "heap": ["minecraft:cobbled_deepslate", "minecraft:polished_deepslate", 0.24],
     "hang": ["minecraft:chain", "minecraft:polished_deepslate", 7, 0.05],
     "mist": "#3A3D48",
-    "crest": {"body": "minecraft:black_concrete", "glow": "minecraft:sea_lantern", "rows": [
+    "crest": {"body": "minecraft:light_gray_concrete", "glow": "minecraft:sea_lantern", "rows": [
       "#############",
       ".###########.",
       "...#######...",

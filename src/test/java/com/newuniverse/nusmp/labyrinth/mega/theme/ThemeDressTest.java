@@ -41,6 +41,8 @@ class ThemeDressTest {
             for (String b : List.of(d.dress().ground(), d.dress().heapLow(), d.dress().heapTop()))      // what people walk on or into: no burn, no slip, no web
                 assertFalse(b.contains("magma") || b.endsWith("ice") || b.contains("cobweb") || b.contains("soul_sand"), d.id() + ": " + b);
             for (String b : d.dress().blocks()) assertFalse(b.matches(".*(sand|gravel|powder|anvil|redstone.*|gold_block|diamond.*|emerald.*|iron_block)"), d.id() + ": " + b + " falls, powers or is worth money");
+            assertNotEquals("minecraft:black_concrete", d.dress().ground(), d.id() + ": a pure black floor looks like a hole");
+            assertTrue(d.dress().groundShare() > .05 && d.dress().veinShare() > .05, d.id());
             assertTrue(signs.add(d.dress().crest()), d.id() + " shares its sign");
             assertTrue(mists.add(d.dress().mist()), d.id() + " shares its mist");
             ThemeDef worn = d.dress().over(d);

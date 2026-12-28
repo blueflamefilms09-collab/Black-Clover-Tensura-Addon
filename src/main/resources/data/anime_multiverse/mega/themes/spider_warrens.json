@@ -41,7 +41,7 @@
     "heap": ["minecraft:white_wool", "minecraft:white_wool", 0.42],
     "hang": ["minecraft:white_wool", "minecraft:cobweb", 9, 0.11],
     "mist": "#3A4A30",
-    "crest": {"body": "minecraft:black_concrete", "glow": "minecraft:verdant_froglight", "rows": [
+    "crest": {"body": "minecraft:black_wool", "glow": "minecraft:verdant_froglight", "rows": [
       "..#.......#..",
       ".#.#.....#.#.",
       "#...#.#.#...#",

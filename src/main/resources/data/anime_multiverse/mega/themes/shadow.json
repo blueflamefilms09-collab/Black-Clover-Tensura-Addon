@@ -37,12 +37,12 @@
     "cloth": "black",
     "glass": "gray",
     "lamp": "minecraft:sea_lantern",
-    "vein": ["minecraft:black_concrete", 0.46],
+    "vein": ["minecraft:obsidian", 0.46],
     "ground": ["minecraft:black_wool", 0.24],
     "heap": ["minecraft:obsidian", "minecraft:black_wool", 0.2],
     "hang": ["minecraft:black_wool", "minecraft:black_wool", 8, 0.1],
     "mist": "#101224",
-    "crest": {"body": "minecraft:gray_concrete", "glow": "minecraft:sea_lantern", "rows": [
+    "crest": {"body": "minecraft:light_gray_concrete", "glow": "minecraft:sea_lantern", "rows": [
       "##.........##",
       "####.....####",
       "#############",
