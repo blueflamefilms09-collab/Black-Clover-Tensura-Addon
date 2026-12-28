@@ -503,7 +503,18 @@ public final class ClientShot {
                 mc.setScreen(null);
                 mc.options.hideGui = true;
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-                staffFx = 0; stage = 2101; wait = 80;
+                staffFx = 0; stage = 2106; wait = 80;
+            }
+            case 2106 -> {                                                                   // watch from the side: from behind, the body hides everything that flies forward
+                var look = new net.minecraft.world.phys.Vec3(p.getX(), p.getY() + 1.2, p.getZ() + 3.5);
+                var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, look.x + 6.5, look.y + 1.8, look.z - 1.5);
+                cam.setPos(cam.getX(), cam.getY() - cam.getEyeHeight(), cam.getZ());
+                cam.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, look);
+                cam.setOldPosAndRot();
+                cam.yHeadRotO = cam.yHeadRot = cam.getYRot();
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.setCameraEntity(cam);
+                stage = 2101; wait = 20;
             }
             case 2101 -> {
                 var kinds = com.newuniverse.nusmp.staffs.StaffFx.Kind.values();
@@ -519,7 +530,7 @@ public final class ClientShot {
             }
             case 2103 -> {                                                                   // a real cast of each new move on the husks: their health is logged before and after
                 var moves = com.newuniverse.nusmp.staffs.StaffRules.Move.values();
-                if (staffFx - com.newuniverse.nusmp.staffs.StaffFx.Kind.values().length >= moves.length) { mc.options.hideGui = false; mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 99; wait = 10; break; }
+                if (staffFx - com.newuniverse.nusmp.staffs.StaffFx.Kind.values().length >= moves.length) { mc.options.hideGui = false; mc.setCameraEntity(p); stage = 99; wait = 10; break; }
                 var move = moves[staffFx - com.newuniverse.nusmp.staffs.StaffFx.Kind.values().length];
                 com.newuniverse.nusmp.vfx.client.VfxManager.get().clear();
                 onServer(mc, p, sp -> {
