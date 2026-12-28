@@ -251,3 +251,8 @@
 - Fixed after looking: Infigar's box hands (read as boards) are now flame; `soul_skull` is on the flat-props list, so skulls are blocky 3D.
 - Still weak: Greed staff (only an aura of teeth; the staff model does not change, although the table said it would), the ghost cat is plain, soul / cat-speak / school motes are small.
 - Not checked: the caster's own eyes, bright daylight, 7 of the 8 school looks, sound, movement, two players.
+
+### Merged with the main line (owner said yes to the hand-in)
+
+- `claude/new-session-hn036o` merged in. `STAFF_MOVE` is appended after `CAT_SWORD_BOND`; the staff screenshot scene now uses stages 2500-2506 (the picker scene has 2100).
+- All tests passed on the merged tree before this commit.
