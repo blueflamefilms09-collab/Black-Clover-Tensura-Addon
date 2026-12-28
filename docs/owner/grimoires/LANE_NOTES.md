@@ -764,8 +764,9 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - REPLACED (look only; the first version of this batch was turned down by the owner and is gone): Souterrain Giant's Strong
   Arm, Deux Tempetes of Fire and Ice, God's Game, Master of Valhalla, Elemental Quintet (sword and the five strokes).
 - KEPT: damage, cooldowns, timing, the painted knights, and the older looks with `visual.flowingMagic` off.
-- The Quintet sword is now sent level from chest height, because its whirl stands on the ground. The caster sees the cloud god
-  solid in first person (he stands aside); the two storms stay see-through there.
+- The Quintet sword is now sent level from chest height, because its whirl stands on the ground. Seen in the game first,
+  then moved so that both gods fit the screen from behind the player and in first person. A storm of the Deux Tempetes shrinks
+  for a viewer it comes close to (half size in first person, gone right at the camera); others see it whole.
 - Cost, most faces at once: arm 1701, storms 2294, God's Game 1418, Valhalla 2533, Quintet sword 2054, one stroke 317 (limit
   2600 per effect). Unchanged packets: one extra effect per cast, the Quintet six in all.
 - Admin: `/skilltest grant <player> book_painting`. Pictures in the game: commit token `[shot-paint]`.

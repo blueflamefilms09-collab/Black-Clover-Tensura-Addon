@@ -141,22 +141,24 @@ int c = i % 3 == 0 ? high : low; float dx = cos(a) * l, dy = l * (lift - 1.8f * 
     static void tempests(MagicMesh m, float t, float dur, float p) {
         float in = back(t / 12), left = 1 - smooth((t - dur + 12) / 12), R = 3.3f * p; if (in < 0.03f) return;
         for (int k = 0; k < 2; k++) {
-            float a = t * 0.024f + k * PI, x = cos(a) * R, z = sin(a) * R, lx = cos(a) * 2.1f, lz = sin(a) * 2.1f, h = 6.4f * in, r = 2.75f * in; boolean fire = k == 0; int band = fire ? FIRE : ICE, way = fire ? 1 : -1, hot = fire ? 0xFFFF7A18 : 0xFF7CD0FF, pale = fire ? 0xFFFFE060 : 0xFFFFFFFF;
+            float a = t * 0.024f + k * PI, x = cos(a) * R, z = sin(a) * R, gx = x - m.eye(0), gz = z - m.eye(2), low = in * clamp(((float) Math.sqrt(gx * gx + gz * gz) - 2) / 3), lx = cos(a) * 2.1f * low, lz = sin(a) * 2.1f * low, h = 6.4f * low, r = 2.75f * low;      // a storm beside the viewer crouches, or it would swallow the camera
+            boolean fire = k == 0; int band = fire ? FIRE : ICE, way = fire ? 1 : -1, hot = fire ? 0xFFFF7A18 : 0xFF7CD0FF, pale = fire ? 0xFFFFE060 : 0xFFFFFFFF;
+            if (low < 0.08f) continue;
             float mx = x + lx * 0.34f, my = -1 + h * 0.56f, mz = z + lz * 0.34f;
             m.halo(mx, my, mz, r * 0.9f, r * 1.75f, alpha(hot, 0.34f * left)); rim(m, mx, my, mz, r, h, t, 24, hot, pale, left);
-            splat(m, x, -0.94f, z, 3.4f * in, t * 0.05f, fire ? 0xFF3A0E06 : 0xFFBFEAFF, 0.9f * left);
-            storm(m, BALL, band, x, -1, z, h, 0.9f * in, r, lx, lz, t, way, left, 1);
-            storm(m, BALL, fire ? FIRE : WATER, x - lx * 0.2f, -1, z - lz * 0.2f, h * 0.36f, 0.8f * in, 1.35f * in, lx * 0.1f, lz * 0.1f, t * 1.7f + 9, -way, left, 1);      // the boiling foot it is painted from
-            for (int i = 0, n = m.some(16, 6); i < n; i++) { float f = frac(t * 0.05f + rnd(i, 31)), b = i * 2.4f + t * 0.1f, q = (0.9f + 1.5f * f) * in; m.sprite(fire ? FLAME : CLOUD, fire, x + cos(b) * q, -0.7f + 1.1f * f, z + sin(b) * q, 0.95f * sin(PI * f) * in, b, alpha(fire ? 0xFFFF8A1E : 0xFFE6F6FF, 0.8f * left)); }
-            sparks(m, x, -0.8f, z, 3.8f, 8, t, 26, pale, left); dust(m, x, -1, z, 4.2f, frac(t / 22), fire ? 0xFF4A342C : 0xFFE4F2FF, 9);
-            if (fire) { for (int i = 0, n = m.some(6, 3); i < n; i++) { float f = frac(t * 0.02f + i / 6f), b = i * 2.4f; m.sprite(SMOKE, false, mx + cos(b) * 1.4f, my + h * (0.45f + 0.45f * f), mz + sin(b) * 1.4f, 1.0f + 1.5f * f, b + f, alpha(0xFF3A2A26, 0.5f * (1 - f) * left)); } }
-            else for (int i = 0, n = m.some(18, 8); i < n; i++) { float b = i * 2.4f + t * 0.10f * way, v = -0.35f + 1.25f * (i + 0.5f) / n, c = (float) Math.sqrt(Math.max(0, 1 - v * v)), q = r * 1.06f; FlowSolids.crystal(m, mx + cos(b) * c * q, my + v * h * 0.5f, mz + sin(b) * c * q, cos(b) * c, v, sin(b) * c, (0.26f + 0.20f * rnd(i, 6)) * in * left, b, 0xFF5CBCF8, 0xFFFFFFFF, 1); }
+            splat(m, x, -0.94f, z, 3.4f * low, t * 0.05f, fire ? 0xFF3A0E06 : 0xFFBFEAFF, 0.9f * left);
+            storm(m, BALL, band, x, -1, z, h, 0.9f * low, r, lx, lz, t, way, left, 1);
+            storm(m, BALL, fire ? FIRE : WATER, x - lx * 0.2f, -1, z - lz * 0.2f, h * 0.36f, 0.8f * low, 1.35f * low, lx * 0.1f, lz * 0.1f, t * 1.7f + 9, -way, left, 1);      // the boiling foot it is painted from
+            for (int i = 0, n = m.some(16, 6); i < n; i++) { float f = frac(t * 0.05f + rnd(i, 31)), b = i * 2.4f + t * 0.1f, q = (0.9f + 1.5f * f) * low; m.sprite(fire ? FLAME : CLOUD, fire, x + cos(b) * q, -1 + (0.3f + 1.1f * f) * low, z + sin(b) * q, 0.95f * sin(PI * f) * low, b, alpha(fire ? 0xFFFF8A1E : 0xFFE6F6FF, 0.8f * left)); }
+            sparks(m, x, -0.8f, z, 3.8f * low, 8 * low, t, 26, pale, left); dust(m, x, -1, z, 4.2f * low, frac(t / 22), fire ? 0xFF4A342C : 0xFFE4F2FF, 9);
+            if (fire) { for (int i = 0, n = m.some(6, 3); i < n; i++) { float f = frac(t * 0.02f + i / 6f), b = i * 2.4f; m.sprite(SMOKE, false, mx + cos(b) * 1.4f * low, my + h * (0.45f + 0.45f * f), mz + sin(b) * 1.4f * low, (1.0f + 1.5f * f) * low, b + f, alpha(0xFF3A2A26, 0.5f * (1 - f) * left)); } }
+            else for (int i = 0, n = m.some(18, 8); i < n; i++) { float b = i * 2.4f + t * 0.10f * way, v = -0.35f + 1.25f * (i + 0.5f) / n, c = (float) Math.sqrt(Math.max(0, 1 - v * v)), q = r * 1.06f; FlowSolids.crystal(m, mx + cos(b) * c * q, my + v * h * 0.5f, mz + sin(b) * c * q, cos(b) * c * low, v * low, sin(b) * c * low, (0.26f + 0.20f * rnd(i, 6)) * low * left, b, 0xFF5CBCF8, 0xFFFFFFFF, 1); }
         }
     }
 
     // ------------------------------------------------------------------ God's Game
     static void godsGame(MagicMesh m, float t, float dur) {
-        float in = back((t - 2) / 14), left = 1 - smooth((t - dur + 14) / 14), x = -7.8f, z = 8.6f, y = 0.1f + 0.18f * sin(t * 0.07f), size = 0.168f, hit = smooth(t / 14);
+        float in = back((t - 2) / 14), left = 1 - smooth((t - dur + 14) / 14), x = -9.5f, z = 16f, y = 0.1f + 0.18f * sin(t * 0.07f), size = 0.168f, hit = smooth(t / 14);
 float bx = x + 1.6f * (x - m.eye(0)) / 14, bz = z + 1.6f * (z - m.eye(2)) / 14;      // the glare lies behind his head, seen from the viewer
         rays(m, bx, y + 7.0f, bz, 9.5f * hit, t, 0xFFBFE8FF, left); m.halo(bx, y + 7.2f, bz, 3.4f, 7.5f * hit, alpha(0xFF9AD8FF, 0.42f * left)); m.halo(bx, y + 7.2f, bz, 1.4f, 3.2f * hit, alpha(0xFFFFFFFF, 0.5f * left));
         PaintFigure.rest(); float b = 0.03f * sin(t * 0.09f), blow = smooth((t - 12) / 10), knock = 0.10f * sin(t * 0.13f);
@@ -188,7 +190,7 @@ float bx = x + 1.6f * (x - m.eye(0)) / 14, bz = z + 1.6f * (z - m.eye(2)) / 14; 
     // ------------------------------------------------------------------ Master of Valhalla
     private static final float FACE = -0.62f;      // the war god is turned half towards the one who calls him
     static void valhalla(MagicMesh m, float t, float dur, float L) {
-        float in = clamp(t / 11), left = 1 - smooth((t - dur + 12) / 12), size = 0.134f, x = 10.5f, z = -11.4f, call = back((t - 8) / 8), glow = smooth(t / 9) * left, tall = 10.8f, span = 9.2f;
+        float in = clamp(t / 11), left = 1 - smooth((t - dur + 12) / 12), size = 0.134f, x = 17f, z = -8.5f, call = back((t - 8) / 8), glow = smooth(t / 9) * left, tall = 10.8f, span = 9.2f;
         float ex = x - m.eye(0), ez = z - m.eye(2), d = Math.max(1, (float) Math.sqrt(ex * ex + ez * ez)), bx = x + ex / d * 2.2f, bz = z + ez / d * 2.2f;
         m.halo(bx, 6.2f, bz, 5.0f, 10.5f * glow, alpha(0xFFFFCC30, 0.42f)); m.halo(bx, 6.6f, bz, 2.4f, 5.6f * glow, alpha(0xFFFFF6B0, 0.40f)); rays(m, bx, 6.6f, bz, 12.5f * glow, t, GOLD, 1);
         splat(m, x, 0.05f, z, 6.4f * ease(t / 8), 0.6f, 0xFFF4C440, 0.9f * left); splat(m, x, 0.08f, z, 4.2f * ease(t / 8), 2.1f, 0xFFFFF2A8, 0.9f * left);
@@ -213,7 +215,7 @@ float bx = x + 1.6f * (x - m.eye(0)) / 14, bz = z + 1.6f * (z - m.eye(2)) / 14; 
     // ------------------------------------------------------------------ Elemental Quintet
     /** The sword of light forms over him in a whirling globe of the elements, tips over and falls on the foe. */
     static void quintetSword(MagicMesh m, float t, float dur, float L) {
-        float form = ease(t / (0.36f * dur)), fly = clamp((t - 0.54f * dur) / (0.14f * dur)), left = 1 - smooth((t - 0.88f * dur) / (0.12f * dur)), go = fly * fly, cx = Math.min(3.4f, L * 0.4f), high = 4.9f, size = 0.066f, lit = smooth(t / 5);
+        float form = ease(t / (0.36f * dur)), fly = clamp((t - 0.54f * dur) / (0.14f * dur)), left = 1 - smooth((t - 0.88f * dur) / (0.12f * dur)), go = fly * fly, cx = Math.min(8.5f, L * 0.75f), high = 4.3f, size = 0.066f, lit = smooth(t / 5);
         float globe = form * (1 - smooth((t - 0.56f * dur) / (0.12f * dur))), r = 5.0f - 0.7f * smooth(t / (0.5f * dur));
         if (globe > 0.03f) {
             m.halo(cx, high, 0, r * 0.7f, r * 1.25f, alpha(0xFF8ACBFF, 0.20f * globe));
