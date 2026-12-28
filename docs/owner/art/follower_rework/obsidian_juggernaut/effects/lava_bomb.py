@@ -1,0 +1,7 @@
+"""Lava Bomb: the great hand reaches over the shoulder and breaks a crystal from the back, both hands press and turn it before the breast, then it is lobbed high from below the hip like something heavy; he shields his eyes when it pops. The magic is JuggernautMoves.bomb (LOB there has the same arm)."""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from jg import *
+DURATION = 56
+K = dict(head=(-14, 0, 0), body=(-3, 0, 0)); S_ = dict(leg_r=(-22, 9, 0), leg_l=(24, 9, 0), root=(-.08,))
+pose, turns = move(56, (3.5, smooth, dict(arm_r=(172, 18, 0), arm_l=(20, 24, 0), head=(-4, 0, 0), spines=(4, 0, 0))), (5, snap, dict(arm_r=(160, 24, 0), arm_l=(30, 20, 0), spines=(-5, 0, 0), head=(-4, 0, 0))), (7, smooth, dict(arm_r=(72, -14, 0), arm_l=(74, -30, 0), **K)), (8.5, smooth, dict(arm_r=(82, -20, 0), arm_l=(62, -26, 0), **K)), (10, smooth, dict(arm_r=(66, -16, 0), arm_l=(80, -30, 0), **K)),
+    (12.4, smooth, dict(arm_r=(-34, 14, 0), arm_l=(60, 20, 0), body=(-9, 0, 0), head=(8, 0, 0), yaw=(0, -22, 0), **S_)), (14.5, snap, dict(arm_r=(128, 12, 0), arm_l=(-20, 30, 0), body=(5, 0, 0), head=(16, 0, 0), yaw=(0, 20, 0), leg_r=(-32, 9, 0), leg_l=(18, 9, 0), root=(.02,))), (18, smooth, dict(arm_r=(140, 14, 0), arm_l=(-10, 28, 0), head=(18, 0, 0), yaw=(0, 16, 0), **S_)), (22, smooth, dict(arm_r=(40, 26, 0), arm_l=(30, 26, 0), **S_)), (24.5, snap, dict(arm_r=(100, -4, 0), arm_l=(60, 20, 0), body=(5, 0, 0), head=(-8, 0, 0), **S_)), (34, smooth, dict(arm_r=(92, 0, 0), arm_l=(50, 22, 0), head=(-4, 0, 0), **S_)))

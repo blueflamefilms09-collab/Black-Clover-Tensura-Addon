@@ -266,3 +266,8 @@ Pictures: `docs/previews/followers_redo_4.jpg`, `followers_redo_5.jpg`.
 CHECKED in the game (run 52298548976, commit d0263da6a: unit, smoke and pictures green), stills only: `docs/previews/ingame/followers_redo_in_game_1.jpg` to `_5.jpg`. Movement, sound and multiplayer were not seen.
 Fixed after those pictures: a big cloud or smoke puff right at your eye now thins out (`MagicMesh.sprite`, all follower attacks; it filled the screen in The Highest Perch); Black Noon's ring stays dark until it sinks into the ground; the light in the Crack of Stars is a tall gold curtain over its slabs. The first two were seen fixed in the game (run 52301497793). The third too (run 52303916985, `followers_redo_in_game_6.jpg`). `FILM_DAY=1` gives the preview film the daylight of the game's test pictures.
 Changelog line: Six more follower attacks look better, among them the Crack of Stars and the Last Bulwark's golden dome.
+
+## 2026-12-28: the six SSSR followers, made and shown, NOT in the game yet
+- 60 attacks with their own new models and effects, 84 icons, 62 sounds and four repaired SSR attacks (Quarry Blow, Winter's Weave, Purple Vein, Cross-Stitch) are in `docs/owner/art/follower_rework/v3/magic/wip_sssr6/` (code, sheets, clips), `icons/gallery_9.*` and `v3/sounds/ogg_sssr6/`. Waiting for the owner's word.
+- When they go in: `MagicMesh.tex` is a `byte[]` and stops at 127, the six need textures up to 130. Make it a `short[]` in the same change, or Ronin and Artificer break.
+- Worst case per attack: 1200 quads for an Ultimate, 800 for the others, no memory per frame (checked with `check.sh` on all 64).

@@ -6,10 +6,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 AT = {**{f"F{i}": (32 * i, 0, 32, 32) for i in range(8)}, **{f"T{i}": (32 * i, 32, 32, 64) for i in range(8)},      # 0-3 four corners, 4-7 three corners (point at v 0)
       "basalt": (0, 96, 48, 64), "gold": (48, 96, 48, 48), "lava": (96, 96, 64, 48), "crust": (160, 96, 48, 48), "ember": (208, 96, 48, 64),
-      "loaf": (0, 160, 64, 48), "brick": (64, 160, 48, 48), "door": (112, 144, 48, 80), "smoke": (160, 144, 48, 48), "iron": (208, 160, 48, 24), "white": (208, 184, 16, 16), "coal": (224, 184, 32, 32), "joint": (0, 208, 64, 16), "mirror": (160, 192, 48, 48), "root": (208, 216, 48, 32), "band": (0, 224, 112, 24)}
+      "loaf": (0, 160, 64, 48), "brick": (64, 160, 48, 48), "door": (112, 144, 48, 80), "smoke": (160, 144, 48, 48), "iron": (208, 160, 48, 24), "white": (208, 184, 16, 16), "coal": (224, 184, 32, 32), "joint": (0, 208, 64, 16), "mirror": (160, 192, 48, 48), "root": (208, 216, 48, 32), "band": (0, 224, 112, 24), "clear": (112, 224, 48, 32), "earth": (48, 144, 64, 16), "cool": (64, 208, 48, 16)}
 if __name__ == "__main__":
     OUT = sys.argv[1]; P = np.zeros((256, 256, 4), np.uint8); H = lambda h: np.array((h >> 16 & 255, h >> 8 & 255, h & 255), int)
-    GLASS = (0x0D0910, 0x17101B, 0x221926, 0x30242F, 0x453645, 0x67546A, 0x9A84A0, 0xD6C4DA, 0xFFF4FF); LAVA = (0x7A1408, 0xB82C0C, 0xE8500F, 0xFF7C1C, 0xFFA636, 0xFFCF62, 0xFFF0B0)
+    GLASS = (0x130D18, 0x211827, 0x31253A, 0x46364F, 0x614D6B, 0x8A7296, 0xB49EBF, 0xE0D0E6, 0xFFF6FF); LAVA = (0x7A1408, 0xB82C0C, 0xE8500F, 0xFF7C1C, 0xFFA636, 0xFFCF62, 0xFFF0B0)
     def put(n, idx, ramp, on=None):
         x, y, w, h = AT[n]; r = np.array([H(c) for c in ramp]); v = r[np.clip(np.round(idx).astype(int), 0, len(ramp) - 1)]; a = P[y:y + h, x:x + w]; on = np.ones((h, w), bool) if on is None else on; a[on, :3] = v[on]; a[..., 3] = 255
     def blobs(w, h, size, seed):
@@ -35,12 +35,12 @@ if __name__ == "__main__":
             rip = (np.sin(r * (17 + 5 * g.rand()) * (1.4 - .4 * r)) > .82) & (r < 1.05) & (r > .25); n += rip * (1.9 - 1.3 * r)
             if i < 4: e = np.minimum(np.minimum(xx, 31 - xx), np.minimum(yy, h - 1 - yy)); lit = np.minimum(xx, yy)
             else: w = np.maximum(.5, (yy + 1) / h * 16); q = np.abs(xx - 15.5); e = np.minimum((w - q), h - 1 - yy); lit = np.where(xx < 16, w - q, 9)
-            n = np.where(e < 1.0, 5.2, np.where(e < 2.0, n + .9, n)); n = np.where((lit < 1.0) & (e < 1), 7.2, n); n = np.where((lit < 1) & (e < 1) & (blobs(32, h, 8, i + 3) > .62), 8, n)
+            wear = blobs(32, h, 8, i + 3); n = np.where(e < 1.0, np.maximum(n - .8, .6), n); n = np.where((lit < 1.0) & (e < 1), 4.6 + 2.6 * (wear > .45), n); n = np.where((lit < 2) & (lit >= 1) & (e < 2), n + .8, n); n = np.where((lit < 1) & (e < 1) & (wear > .72), 8, n)
             put(f"{kind}{i}", n, GLASS)
     # basalt: long grooves down the column, a few lighter chips
     n = np.zeros((64, 48)); yy, xx = np.mgrid[0:64, 0:48]; n += 2.5 + (blobs(48, 64, 12, 5) - .5) * 2.4 + np.repeat((np.random.RandomState(2).rand(48) - .5)[None] * 1.8, 64, 0); n[:, [0, 47]] = 6; n[:, [1, 46]] = 4.6; n[0] = 6; n[1] = 5; n[-1] = 1; n[blobs(48, 64, 6, 8) > .86] += 2; put("basalt", n, GLASS)
     au = (0x4A240C, 0x7A4414, 0xB07422, 0xDCA63C, 0xF6CE68, 0xFFF0B8); n = 2.6 + (blobs(48, 48, 12, 51) - .5) * 2.2; n[::12] += 1.6; n[11::12] -= 1.4; put("gold", n, au)
-    n = blobs(64, 48, 16, 12); f = np.abs(blobs(64, 48, 24, 13) - .5); put("lava", 2.2 + 3.6 * n + 1.4 * (f < .05), LAVA)
+    n = blobs(64, 48, 16, 12); f = np.abs(blobs(64, 48, 24, 13) - .5); put("lava", 1.5 + 2.6 * n + 1.7 * (f < .045) + .9 * (f < .10) - 1.2 * (blobs(64, 48, 8, 14) > .80), LAVA)
     CR = (0x120C10, 0x20161A, 0x332528, 0x4A3838, 0x665250, 0x8A7470); d = veins(48, 48, 21, 3, 34); n = 2.2 + (blobs(48, 48, 6, 22) - .5) * 3.4; put("crust", n, CR); put("crust", 4.6 - d * 2.4, LAVA, d < 1.25)
     d = veins(48, 64, 33, 3, 30); n = 2.2 + (blobs(48, 64, 10, 34) - .5) * 2.6; put("ember", n, GLASS); put("ember", 6.2 - d * 2.3, LAVA, d < 2.1)
     # a bread crust: burnt brown-black, blistered, ash like flour along the cuts
@@ -49,7 +49,7 @@ if __name__ == "__main__":
     # the inside of a furnace door: a slab with a sunk panel, a burning grate of seven slits
     n = 2 + (blobs(48, 80, 12, 71) - .5) * 1.8; yy, xx = np.mgrid[0:80, 0:48]; e = np.minimum(np.minimum(xx, 47 - xx), np.minimum(yy, 79 - yy)); n[e == 0] = 7; n[e == 1] = 5; n[e == 6] = 0; n[e == 7] = 5; put("door", n, GLASS)
     for k in range(7): m = (np.abs(yy - (16 + 8 * k) - (np.abs(xx - 23.5) * .22)) < 1.7) & (e > 10); put("door", 6 - np.abs(xx - 23.5) * .16, LAVA, m)
-    n = blobs(48, 48, 16, 81); put("smoke", 1 + 3.2 * n + 2.6 * (np.abs(blobs(48, 48, 24, 82) - .5) < .035), (0x241A20, 0x3A2A2E, 0x5C4238, 0x86603E, 0xB88A54, 0xE8C48C, 0xFFF4DC))
+    n = blobs(48, 48, 16, 81); put("smoke", 1.6 + 2.0 * n + 1.6 * (np.abs(blobs(48, 48, 24, 82) - .5) < .035), (0x241A20, 0x3A2A2E, 0x5C4238, 0x86603E, 0xB88A54, 0xE8C48C, 0xFFF4DC))
     n = np.zeros((24, 48)) + 3 + (blobs(48, 24, 6, 95) - .5) * 1.6; n[0:3] = 5; n[-3:] = 1; put("iron", n, LAVA); put("white", np.zeros((16, 16)), (0xFFFFFF,)); put("coal", 1 + blobs(32, 32, 8, 91) * 2.4, GLASS)
     n = np.zeros((16, 64)) + 5 - np.abs(np.arange(16) - 7.5)[:, None] * .55 + (blobs(64, 16, 8, 99) - .5) * 2; put("joint", n, LAVA)
     n = 1.0 + 2.2 * (np.sin((np.mgrid[0:48, 0:48].sum(0)) * .13 + blobs(48, 48, 24, 7) * 4) > .72) + (blobs(48, 48, 16, 17) - .5) * 1.3; put("mirror", n, GLASS)
@@ -59,6 +59,12 @@ if __name__ == "__main__":
     for c in range(7, 112, 14):
         for k in range(5): P[y + 15 - (4 - abs(k - 2) * 2), x + c + k - 2:x + c + k - 1, :3] = H(0x4A240C)
         P[y + 9:y + 12, x + c + 6:x + c + 9, :3] = H(0xFFF0B8); P[y + 12, x + c + 6:x + c + 9, :3] = H(0x4A240C)
+    n = 1.6 + 2.6 * blobs(48, 32, 16, 71) + 2.6 * (np.abs(blobs(48, 32, 24, 72) - .5) < .06); put("clear", n, (0x6A6AA6, 0x8690C6, 0xA8B8E0, 0xCADAF2, 0xE8F2FB, 0xFFFFFF))
+    n = 2.2 + (blobs(64, 16, 6, 73) - .5) * 3.6; put("earth", n, (0x2C1A12, 0x44291A, 0x5E3B24, 0x7A5032, 0x946844))
+    d = veins(48, 16, 74, 3, 22); n = 1.8 + (blobs(48, 16, 6, 75) - .5) * 3; put("cool", n, (0x1C0C0C, 0x34120E, 0x541A10, 0x7A2410)); put("cool", 4 - d * 2, LAVA, d < 1.2)
+    # how high the stuff stands (alpha): it burns away along these heights; the colours are lifted by as much as the drawing darkens them
+    for name in AT:
+        x, y, w, h = AT[name]; a = .70 + .30 * blobs(w, h, 8, 200 + len(name) * 7 + x); k = .35 + .65 * a; P[y:y + h, x:x + w, :3] = np.clip(P[y:y + h, x:x + w, :3] / k[..., None], 0, 255); P[y:y + h, x:x + w, 3] = (a * 255).astype(int)
     Image.fromarray(P).save(os.path.join(OUT, "magic_kit_juggernaut.png"))
 
     # ---------------------------------------------------------------- the sigil, cast like a mould: a ring that has been broken in four places with chain links lying across the breaks, foundry signs between, in the middle a fist standing under a mountain, lava runs down from the summit
