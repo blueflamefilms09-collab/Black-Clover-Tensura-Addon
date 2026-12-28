@@ -1,0 +1,6 @@
+#!/bin/bash
+# bash epic.sh "<shots>" out.mp4 | bash epic.sh "<shots>" still t,t,t out.png
+unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; M=/tmp/claude-0/s/965077976365/scratchpad/magic; D=$M/work/epic; R=/home/user/Black-Clover-Tensura-Addon; L=/opt/gradle-8.14.3/lib/slf4j-api-1.7.36.jar
+rm -rf $D/cls; mkdir -p $D/cls; javac -nowarn -d $D/cls -cp $M/cls:$M/../spells/cls:$L $D/*.java $M/src/EpicFilm.java 2>&1 | grep -v "^Note" && exit 1
+J="java -Xmx2500m -Djava.awt.headless=true -Dday=true -Dpaint=$M/tex/ -cp $D/cls:$D:$M/cls:$M/../spells/cls:$R/src/main/resources:$L EpicFilm EpicSlash $D/tex"
+if [ "$2" = still ]; then $J "$1" still $3 $4; else $J "$1" | ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1600x900 -r 30 -i - -vf scale=1280:720:flags=area -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -movflags +faststart $2; fi

@@ -1,7 +1,3 @@
-grand_seal SEAL_ORBIT=burst SEAL_BOX=zone
-sealing_chains SEAL_CHAINS=zone +cast@9:12
-trinity_seal SEAL_STAR=zone +cast@9:12
-seal_barrier SEAL_WARD=zone
 inverse_release SEAL_BASIC=zone*5 SEAL_ORBIT=burst SEAL_BRANCH=hide
 seal_stamp SEALING_FX1=cast SEALING_FX3=burst
 sealing_needles SEALING_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2.5
@@ -12,4 +8,3 @@ protective_seal SEALING_FX2=zone
 seal_sigil_burst SEALING_FX3=zone*3
 seal_sigil_field SEALING_FX2=zone*3:76!
 seal_pillars SEALING_FX2=zone
-forbidden_seal_art SEALING_FX2=zone*2.1 SEALING_FX3=hide
