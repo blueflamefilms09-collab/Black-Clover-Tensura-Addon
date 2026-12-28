@@ -175,16 +175,43 @@ def magi_a():                                                             # Alad
     return w, 214
 
 
-def magi_a2():                                                            # the owner's second picture: a slim golden-orange staff, two small wings and a round head over a twist
-    w = N(335); G, D = "E8901C", "8A3E08"
-    w.limb([(0, 2), (0, 90), (0, 172)], [2.6, 3.1, 3.6], G, "wood"); w.ball((0, 3, 0), 3.2, D, "wood", "foot", rows=3)
-    w.path([V3(0, 170), V3(0, 192)], 3.6, 3.6, D, "wood", "core", 8); twist(w, 171, 191, 3.3, 3, G, 1.3)
-    w.path([V3(0, y) for y in (189, 197, 206, 211)], 4.6, 6.6, G, "wood", "head", 8); w.ball((0, 209, 0), 6.8, G, "wood", "head")
-    for q in (((4, 203), (19, 204), (25, 212), (4, 211)), ((4, 198), (15, 199), (19, 204), (4, 203)), ((4, 193), (9, 194), (15, 199), (4, 198))):
-        slab(w, q, 2.4, G); slab(w, [(-x, y) for x, y in (q[1], q[0], q[3], q[2])], 2.4, G)
+def wing(w, side, th, c, edge):                                           # one carved wing: a curved top edge, three scallops underneath
+    notch = ((4, 194.4), (10.5, 197), (17, 201.6), (26, 210.6)); xs, bot = [], []
+    for (x0, y0), (x1, y1) in zip(notch, notch[1:]):
+        for t in (0, .2, .4, .6, .8): xs.append(x0 + (x1 - x0) * t); bot.append(y0 + (y1 - y0) * t - 2.1 * math.sin(math.pi * t) ** .8)
+    xs.append(26); bot.append(210.6)
+    top = [max(b + .4, 206.4 + 4.2 * ((x - 4) / 22) + 1.3 * math.sin(math.pi * (x - 4) / 22)) for x, b in zip(xs, bot)]
+    P = lambda i, y, z: V3(side * xs[i], y, z)
+    for i in range(len(xs) - 1):
+        j = i + 1
+        for z in (th, -th):
+            q = [P(i, bot[i], z), P(j, bot[j], z), P(j, top[j], z), P(i, top[i], z)]
+            w.face_(q if side * z > 0 else q[::-1], 8, 4, c, "wood", (0, 0, 1 if z > 0 else -1), "wing", 0, 3)
+        for line, out in ((bot, -1), (top, 1)):
+            q = [P(i, line[i], -th), P(j, line[j], -th), P(j, line[j], th), P(i, line[i], th)]
+            w.face_(q if side * out < 0 else q[::-1], 2, 4, dk(c, .75), "wood", (0, out, 0), "wing", 0, 3)
+    for line in (top, bot):
+        for z in (th, -th): w.path([P(i, line[i], z) for i in range(len(xs))], .55, .55, edge, "plain", "rim", 4)
+    for z in (th + .2, -th - .2):                                          # the feather lines
+        for pts_ in (((5, 202), (10, 202.4), (15, 204.4), (19, 207.4)), ((5, 198.4), (8, 198.8), (11.5, 200.6))): w.path([V3(side * x, y, z) for x, y in pts_], .5, .35, "6A2E14", "plain", "feather", 4)
+
+
+def magi_a2():                                                            # the owner's pick: the second picture's winged head, in the first picture's orange-brown wood
+    w = N(335); G, D, L_ = "B8622C", "6A2E14", "D8843C"
+    w.limb([(0, 2), (0, 60), (0, 120), (0, 172)], [2.6, 3, 3.4, 3.7], G, "wood"); w.ball((0, 3, 0), 3.2, D, "wood", "foot", rows=3)
+    for o in (.4, 2.5, 4.4): w.path([V3((2.4 + y / 150) * math.cos(o + y / 90), y, (2.4 + y / 150) * math.sin(o + y / 90)) for y in range(12, 169, 26)], .5, .5, D, "plain", "grain", 4)
+    def rope(k, j):                                                       # one solid twisted column: two fat ridges winding up, dark in the grooves
+        y = 170 + 22 * j / 16; a = 2 * math.pi * k / 16; r = 4.4 + 1.4 * math.cos(2 * a - 2 * math.pi * 1.25 * j / 16 * 2) * min(1, j / 2, (16 - j) / 2)
+        return V3(r * math.cos(a), y, r * math.sin(a))
+    for j in range(16):
+        for k in range(16):
+            q = [rope(k + 1, j), rope(k, j), rope(k, j + 1), rope(k + 1, j + 1)]; m = 2 * math.pi * (k + .5) / 16
+            w.face_(q, 2, 3, dk(G, .8) if math.cos(2 * m - 5 * math.pi * (j + .5) / 16) < -.6 else G, "plain", V3(math.cos(m), 0, math.sin(m)), "twist", 0, 1)
+    w.limb([(0, 189), (0, 193), (0, 198), (0, 204), (0, 208), (0, 210.8), (0, 212.6)], [4.4, 5.2, 6.2, 6.7, 6.2, 4.6, 2.2], G, "wood", "head")
+    for side in (1, -1): wing(w, side, 2.4, G, L_)
     for f in (1, -1):
-        w.path([V3(x, y, f * 7) for x, y in ((-5, 210), (0, 204), (5, 210))], .7, .7, D, "plain", "mark", 4)
-        for s in (1, -1): w.path([V3(s * x, y, f * 2.6) for x, y in ((6, 204), (18, 204.5))], .5, .5, D, "plain", "mark", 4); w.path([V3(s * x, y, f * 2.6) for x, y in ((6, 199), (14, 199.5))], .5, .5, D, "plain", "mark", 4)
+        w.path([V3(x, y, f * z) for x, y, z in ((-4.6, 207.6, 5.4), (-3.4, 205, 6.3), (-1.8, 203.4, 6.9), (0, 201.6, 6.9), (1.8, 203.4, 6.9), (3.4, 205, 6.3), (4.6, 207.6, 5.4))], .75, .75, "F4A640", "plain", "mark", 5, 130)      # a faint golden inlay (every weapon of this set has a soft glow)
+    about(w, 197, 33, 22, "spark", "FFE07A", 6, .8)                          # a few golden rukh lights round the head, the light Aladdin's magic calls
     w.hold(40, 70)
     return w, 216
 
@@ -278,7 +305,7 @@ def storm():                                                              # afte
 
 
 R = dict(apprentice_birch_wand=birch, hedge_wizards_oak_staff=oak, wisp_staff=wisp, cantors_cinderstaff=cinder, emberwake_staff=emberwake, dark_master_staff=dark_master, staff_of_the_apprentice=apprentice,
-         staff_of_the_magi=magi_a, paradox=paradox, black_sword_greed_staff=st(316, "221A28", "3A2A40", "6A2438", greed_head), catstaff=st(318, "A02A28", "D9A93F", "6A1A1A", cat_head, bands=(.55, .9)),
+         staff_of_the_magi=magi_a2, paradox=paradox, black_sword_greed_staff=st(316, "221A28", "3A2A40", "6A2438", greed_head), catstaff=st(318, "A02A28", "D9A93F", "6A1A1A", cat_head, bands=(.55, .9)),
          nameless_sceptre=st(325, "C8BC98", "8A7444", "4A2A5A", sovereign_head), stormcaller_staff=storm)
 
 if __name__ == "__main__":
@@ -288,7 +315,7 @@ if __name__ == "__main__":
     lang = json.load(open(os.path.join(V.A, "lang/en_us.json")))
     W_, H = 240, 620; font = ImageFont.load_default(19); cols = 4
     jobs = [(i, lang.get("item.anime_multiverse." + i, i), R[i]) for i in ("cantors_cinderstaff", "emberwake_staff", "dark_master_staff", "staff_of_the_apprentice", "staff_of_the_magi")]
-    jobs[-1] = ("staff_of_the_magi", "Magi A: Aladdin's staff", magi_a)
+    jobs[-1] = ("staff_of_the_magi", "Magi: Aladdin's staff", magi_a2)
     jobs += [("staff_of_the_magi", "Magi B: headmaster's staff", magi_b)] + [(i, lang.get("item.anime_multiverse." + i, i), R[i]) for i in ("paradox", "black_sword_greed_staff", "catstaff", "nameless_sceptre", "stormcaller_staff")]
     sheet = Image.new("RGB", (cols * (2 * W_ + 12), (len(jobs) + cols - 1) // cols * (H + 36)), (60, 64, 80)); d = ImageDraw.Draw(sheet)
 
