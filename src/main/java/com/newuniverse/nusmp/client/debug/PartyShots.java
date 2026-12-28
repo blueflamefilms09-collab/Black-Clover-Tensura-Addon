@@ -24,6 +24,8 @@ final class PartyShots {
     private static boolean pressed, late;
     private static net.minecraft.world.phys.Vec3 home, camHome;
 
+    private static String group(Cast c) { return c.name().substring(0, c.name().lastIndexOf('_')); }
+
     private static Cast[] build() {
         var out = new java.util.ArrayList<Cast>();
         add(out, "cecile_extra", NUSkills.SMALL_METEOR, 4, "anime_multiverse:emberwake_staff");
@@ -70,7 +72,8 @@ final class PartyShots {
     /** Ticks to wait before the next call, or 0 when every picture is taken. */
     static int next(Minecraft mc, Player p) {
         if (casts == null) {
-            casts = java.util.Arrays.stream(build()).filter(c -> c.name().startsWith("keel")).toArray(Cast[]::new);
+            var all = build();                               // the last two moves of each friend's top skill: enough to see every look in the game
+            casts = java.util.Arrays.stream(all).filter(c -> group(c).matches("rosalina_2|merle_2") && java.util.Arrays.stream(all).filter(o -> group(o).equals(group(c)) && o.mode() > c.mode()).count() < 2).toArray(Cast[]::new);
             mc.options.hideGui = true;                       // no chat, titles or held shield over the picture
             mc.options.setCameraType(CameraType.FIRST_PERSON);   // the camera is a stand beside the player, see side()
             ClientShot.onServer(mc, p, sp -> {
