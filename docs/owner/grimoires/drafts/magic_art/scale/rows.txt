@@ -1,0 +1,15 @@
+attribute_bolt SCALE_FX1=cast SCALE_FX3=burst*4
+attribute_cut SCALE_FX1=cast
+attribute_field SCALE_FX2=zone MAGIC_CIRCLE=hide
+attribute_domain SCALE_FX3=zone*3:36
+attribute_guard SCALE_FX3=burst
+scale_volley SCALE_FX1=cast! SCALE_FX3=burst*4
+scale_serpent SCALE_FX2=front:30
+scale_shield +front*1.4:40
+scale_mail SCALE_FX3=burst:400
+scale_tide SCALE_FX2=zone*3:36 SCALE_FX3=hide
+scale_dart SCALE_FX1=cast SCALE_FX3=burst*3
+scale_slide SCALE_FX1=cast:16
+scale_cyclone SCALE_FX3=zone*3:30
+scale_dragon_tail SCALE_FX1=cast
+scale_reef SCALE_FX2=zone MAGIC_CIRCLE=hide

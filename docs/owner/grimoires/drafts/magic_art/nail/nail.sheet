@@ -1,0 +1,17 @@
+# page part dur size len
+attribute_bolt cast 24 1 14
+attribute_bolt burst 20 1.2 10
+attribute_cut cast 18 1 9
+attribute_field zone 80 4.5 9
+attribute_domain zone 36 7 14
+attribute_guard zone 180 0.9 0
+nail_barrage cast 20 1 14
+nail_driver zone 60 2.2 9
+nail_mail zone 400 1.4 0
+nail_pin zone 70 1.44 9
+nail_storm zone 80 6 10
+nail_claws cast 16 1 3.5
+nail_hook cast 24 1 12
+nail_lance cast 18 1 12
+nail_hardening zone 240 1 0
+nail_thicket zone 80 4.5 9

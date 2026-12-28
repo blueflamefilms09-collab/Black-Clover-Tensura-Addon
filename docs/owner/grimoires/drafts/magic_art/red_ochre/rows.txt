@@ -1,0 +1,16 @@
+# Red Ochre Magic. The chant circle of this book is EARTHFAM_BURST too: burst() knows it by its 16 ticks and draws a small painted mark.
+attribute_bolt EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+attribute_cut EARTHFAM_CAST=cast:24 EARTHFAM_BURST=burst
+attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=burst
+attribute_domain EARTHFAM_ZONE=zone*1.25:44 EARTHFAM_BURST=burst
+attribute_guard EARTHFAM_BURST=burst +zone*1:180
+ochre_totem EARTHFAM_BURST=burst +zone@24*1:60
+war_paint EARTHFAM_ZONE=zone*2.3:36 EARTHFAM_BURST=burst +zone*1:240
+ochre_dust EARTHFAM_BURST=burst
+pigment_darts EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+red_handprint EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+ancestral_dance EARTHFAM_BURST=burst ELF_CIRCLE=zone*3:60
+ochre_spear EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+ochre_wall EARTHFAM_BURST=burst EARTH_SPIKES=front:170
+ochre_mire EARTHFAM_BURST=burst EARTHFAM_ZONE=zone*3:80! MAGIC_CIRCLE=hide
+red_earth_rite EARTHFAM_BURST=burst EARTHFAM_ZONE=zone*3:70

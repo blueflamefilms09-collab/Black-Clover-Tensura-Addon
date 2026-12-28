@@ -1,0 +1,20 @@
+# page part dur size len [tint hex]
+attribute_bolt cast 24 0.9 26
+attribute_bolt burst 20 1.8 9
+attribute_cut cast 18 1.2 9
+attribute_field zone 80 4.5 10
+attribute_domain burst 44 2.33 13
+attribute_guard zone 180 0.9 0
+shakudo_lance cast 22 1 14
+shakudo_lance burst 16 1.8 9
+shakudo_golem zone 40 2 8
+shakudo_bulwark zone 36 1.6 8
+shakudo_plate_armor zone 56 1.4 0
+shakudo_colossus zone 48 3.74 11
+gilded_darts cast 14 0.6 20
+gilded_darts burst 20 1.75 9
+patina_step cast 22 1 8
+inlay_snare zone 60 1.5 7
+black_gold_wave zone 24 8 0
+gilded_kiln zone 80 5 0
+attribute_bolt cast 22 0.7 1.62

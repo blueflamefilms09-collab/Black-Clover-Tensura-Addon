@@ -1,0 +1,16 @@
+# page effects
+attribute_bolt NAIL_FX1=hide +cast@43:24 NAIL_FX3=burst*2:20
+attribute_cut NAIL_FX1=hide +cast@9:18
+attribute_field NAIL_FX1=hide MAGIC_CIRCLE=hide NAIL_FX2=zone
+attribute_domain NAIL_FX1=hide NAIL_FX3=zone*3:36
+attribute_guard NAIL_FX1=hide NAIL_FX3=zone
+nail_barrage NAIL_FX1=hide +cast@28:20
+nail_driver NAIL_FX1=hide NAIL_FX2=front:60
+nail_mail NAIL_FX1=hide NAIL_FX3=front:400
+nail_pin NAIL_FX1=hide NAIL_FX3=zone*1.6:70
+nail_storm NAIL_FX1=hide NAIL_FX2=zone
+nail_claws NAIL_FX1=hide +cast@3.5:16
+nail_hook NAIL_FX1=hide +cast@18:24
+nail_lance NAIL_FX1=hide +cast@12:18
+nail_hardening NAIL_FX1=hide NAIL_FX3=zone:240
+nail_thicket NAIL_FX1=hide MAGIC_CIRCLE=hide NAIL_FX2=zone:80

@@ -1,0 +1,23 @@
+# page part dur size len
+attribute_bolt cast 14 0.9 20
+attribute_bolt burst 20 0.6 8
+attribute_cut cast 24 1.1 9
+attribute_field zone 80 4.5 9
+attribute_domain zone 44 7 0
+attribute_guard zone 180 1 0
+ochre_totem zone 60 1 8
+war_paint zone 36 8 0
+war_paint zone 240 1 0
+ochre_dust burst 26 1.33 0
+pigment_darts cast 12 0.6 18
+pigment_darts burst 20 0.6 8
+red_handprint cast 14 0.9 20
+red_handprint burst 20 0.6 8
+ancestral_dance zone 60 8 0
+ochre_spear cast 14 0.9 20
+ochre_spear burst 20 0.83 9
+ochre_wall zone 170 0.8 6
+ochre_mire zone 80 5 10
+red_earth_rite zone 70 7 0
+war_paint burst 16 0.91 6
+attribute_field burst 14 0.9 8

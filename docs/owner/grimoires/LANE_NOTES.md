@@ -811,3 +811,8 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
   - Air, Vacuum Seal: the effect stays where the target stood before the pull.
   - Text and code differ: Air Blade (text 12 blocks, code 18), Iron Strike and Iron Bullet (distances), Iron Curtain (text 3 absorption hearts, code 6), Gehenna Game (text 7 wide, code 14 wide). Numbers stay as they are until the owner decides which is right.
   - Iron Anvil: seen level from behind, the falling anvil covers the whole view; check in the game before it goes in.
+- Reported while drawing group 11 (still to be checked in the code):
+  - The Domain page of Nail, Permeation, Scale and Shakudo (and the other books made the same way): the text says "around you", the code bursts where you aim. The owner decides which is right.
+  - Scale: Weight Volley's trail is 16 blocks, its bolts fly about 22; the heal text says a sixth, the code 0.15.
+  - Sandstone Domain and Guard: the text says armour is forged on the body, no armour is put on.
+  - Poison Plant: Foxglove Seize (see its wiring.md), Pitcher Swallow's mouth is not checked against walls, foes a Venom Thorn passes through get no hit effect.

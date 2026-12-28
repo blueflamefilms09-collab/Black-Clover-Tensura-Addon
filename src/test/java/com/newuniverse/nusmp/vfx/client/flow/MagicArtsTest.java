@@ -48,7 +48,7 @@ class MagicArtsTest {
                 for (SpellArts.Use u : r.more()) asked |= (u.part() & 3) == part;
                 if (!asked) continue;
                 int most = 0;
-                for (float dur : new float[]{12, 20, 40, 100}) for (float size : new float[]{0.5f, 1, 2, 6}) for (float len : new float[]{2, 9, 24}) for (int k = 0; k < 12; k++) {
+                for (float dur : new float[]{12, 16, 20, 40, 100}) for (float size : new float[]{0.5f, 1, 2, 6}) for (float len : new float[]{2, 9, 24}) for (int k = 0; k < 12; k++) {
                     m.begin(-4, 1.6f, 0.3f, 0, 0, 1, 0, 1, 0, 1, 1);
                     MagicArts.draw(m, row, part, dur * k / 12f, dur, len, size, 0xFF8040);
                     most = Math.max(most, m.quads());
