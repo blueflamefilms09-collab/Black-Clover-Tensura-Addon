@@ -67,11 +67,16 @@ public final class FollowerLook {
     /** The look of a card, or null when it has none, it is still being read, or the setting is off. */
     static FollowerLookData get(String card) {
         if (!on || !IDS.contains(card)) return null;
-        String key = FollowerFxLayer.remade() ? card : "first " + card;
+        return (FollowerFxLayer.remade() ? file(card) : file("first " + card, FollowerFxLayer.asset(Minecraft.getInstance().getResourceManager(), "follower_look", card + ".look.gz"))).getNow(null);
+    }
+
+    /** What a card looks like now, whatever the settings say (its armour is drawn from it). */
+    static CompletableFuture<FollowerLookData> file(String card) { return file(card, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "follower_look/" + card + ".look.gz")); }
+
+    private static CompletableFuture<FollowerLookData> file(String key, ResourceLocation at) {
         CompletableFuture<FollowerLookData> f = FILES.get(key);
         if (f == null) {
             var resources = Minecraft.getInstance().getResourceManager();
-            ResourceLocation at = FollowerFxLayer.asset(resources, "follower_look", card + ".look.gz");
             f = CompletableFuture.supplyAsync(() -> {
                 try (var in = resources.open(at)) {
                     return FollowerLookData.read(in);
@@ -82,7 +87,7 @@ public final class FollowerLook {
             }, net.minecraft.Util.backgroundExecutor());
             FILES.put(key, f);
         }
-        return f.getNow(null);
+        return f;
     }
 
     private static final Map<String, ResourceLocation> NEW = new HashMap<>(), FIRST = new HashMap<>();
@@ -215,12 +220,28 @@ public final class FollowerLook {
         @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return picture(e.cardInfo().id()); }
     }
 
+    /** How far the followers, and those who wear their armour, of this frame are; the ranks of the last frame decide who is drawn whole. */
+    private static final float[] AWAY = new float[256];
+    private static int frame, drawn, last, lastDetail;
+    private static float wholeTo = Float.MAX_VALUE, simpleTo = Float.MAX_VALUE;
+
+    /** 0 whole, 1 without the smallest faces, 2 the largest faces only, still and without glow. The pieces of one wearer come one after the other and count once. */
+    static int detail(LivingEntity e) {
+        if (frame != VfxManager.frame()) {
+            frame = VfxManager.frame();
+            java.util.Arrays.sort(AWAY, 0, drawn);
+            wholeTo = drawn > WHOLE ? AWAY[WHOLE - 1] : Float.MAX_VALUE;
+            simpleTo = drawn > WHOLE + SIMPLER ? AWAY[WHOLE + SIMPLER - 1] : Float.MAX_VALUE;
+            drawn = 0;
+        } else if (drawn > 0 && last == e.getId()) return lastDetail;
+        float far = (float) Minecraft.getInstance().getEntityRenderDispatcher().distanceToSqr(e);
+        if (drawn < AWAY.length) AWAY[drawn++] = far;
+        last = e.getId();
+        return lastDetail = far > SIMPLE_BEYOND_SQR || far > simpleTo ? 2 : far > WHOLE_WITHIN_SQR || far > wholeTo ? 1 : 0;
+    }
+
     /** Hair, armour, weapon: everything of the look that is not the skin. */
     private static final class Worn extends RenderLayer<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> {
-        /** How far the followers of this frame are; the ranks of the last frame decide who is drawn whole. */
-        private static final float[] AWAY = new float[256];
-        private static int frame, drawn;
-        private static float wholeTo = Float.MAX_VALUE, simpleTo = Float.MAX_VALUE;
         private final Model model;
         private final FollowerLookPose moved = new FollowerLookPose();
         private final float[] limb = new float[FollowerLookData.LIMBS * 3];
@@ -234,20 +255,6 @@ public final class FollowerLook {
             this.model = model;
             for (int i = 0; i < at.length; i++) at[i] = new Matrix4f();
             for (int i = 0; i < limbs.length; i++) limbs[i] = new Matrix4f();
-        }
-
-        /** 0 whole, 1 without the smallest faces, 2 the largest faces only, still and without glow. */
-        private static int detail(GachaFollowerEntity e) {
-            if (frame != VfxManager.frame()) {
-                frame = VfxManager.frame();
-                java.util.Arrays.sort(AWAY, 0, drawn);
-                wholeTo = drawn > WHOLE ? AWAY[WHOLE - 1] : Float.MAX_VALUE;
-                simpleTo = drawn > WHOLE + SIMPLER ? AWAY[WHOLE + SIMPLER - 1] : Float.MAX_VALUE;
-                drawn = 0;
-            }
-            float far = (float) Minecraft.getInstance().getEntityRenderDispatcher().distanceToSqr(e);
-            if (drawn < AWAY.length) AWAY[drawn++] = far;
-            return far > SIMPLE_BEYOND_SQR || far > simpleTo ? 2 : far > WHOLE_WITHIN_SQR || far > wholeTo ? 1 : 0;
         }
 
         @Override

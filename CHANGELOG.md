@@ -2,6 +2,15 @@
 
 ## Next release (in the tree, not built yet)
 
+### Follower armours
+- **NEW:** 39 armour sets, each the exact clothes of a Gacha follower, capes and wings moving as they do on the follower. A follower gives you its armour as it trusts you more: boots at Acquaintance, leggings at Friend, helmet at Close, chest piece at Bonded, each once. One set bonus for SR to SSSR, two for UR and SUR: the smaller version with two pieces, all of it with four.
+- **REPLACED (look and icons only):** Cinder Regalia, Frost Hunter, Starweaver Vestments, Bastion Plate, Crimson King, Imperial Veil and Fenrir Bindings look like what their followers wear now and have set bonuses too; their followers give them as well. Setting `followers.newArmour` off = the look of before. Recipes, boss drops and protection stay.
+- **NEW:** 39 advancements ("Dressed: ..."), engravings for every set.
+- Admins: `/classarmour give <player> <set|all|followers>`, `/gacha trust <player> <card> <0-99>`.
+
+### Smaller jar
+- **MOVED:** the upgraded looks of 29 remade weapons that nothing draws any more went to the Classic Looks add-on (`vassalForms.classicKatanas` shows them when the add-on is there, as before).
+
 ### Black Cat
 - **NEW:** the sword bond has its own sounds: nine sound events with subtitles (11 files), one for every picture of the bond. Made by us from nothing. With `visual.flowingMagic` off the bond stays silent, as before.
 

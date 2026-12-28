@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/gift_hearthguard",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_hearthguard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_hearthguard.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_hearthguard.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_hearthguard_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_hearthguard_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_hearthguard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_hearthguard"
+          }
+        ]
+      }
+    },
+    "have_follower_hearthguard_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_hearthguard_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_hearthguard_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_hearthguard_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_hearthguard_hood"
+    ],
+    [
+      "have_follower_hearthguard"
+    ],
+    [
+      "have_follower_hearthguard_leggings"
+    ],
+    [
+      "have_follower_hearthguard_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -25,7 +25,7 @@ class SizedMeshNormaliserTest {
         List<String> changed = new ArrayList<>();
         int checked = 0;
         for (String dir : new String[]{"weapon_meshes_sz", "weapon_meshes_sz/up"}) {
-            try (var files = Files.list(RES.resolve(dir))) {
+            try (var files = com.newuniverse.nusmp.client.ClassicFiles.list(RES.resolve(dir))) {
                 for (Path p : (Iterable<Path>) files.sorted()::iterator) {
                     String name = p.getFileName().toString();
                     if (!name.endsWith(".txt")) continue;

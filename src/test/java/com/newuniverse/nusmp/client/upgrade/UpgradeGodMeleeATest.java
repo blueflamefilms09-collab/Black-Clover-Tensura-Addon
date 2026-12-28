@@ -85,10 +85,10 @@ class UpgradeGodMeleeATest {
                     "textures/entity/weapon/up/" + id + "_veins.png", "textures/entity/weapon/up/" + id + "_lod.png", "textures/entity/weapon/up/" + id + "_lod_glow.png", "visual_upgrade/" + id + ".json",
                     // the shipped look stays (add the new, keep the old)
                     "weapon_meshes/" + id + ".txt", "textures/entity/weapon/" + id + ".png", "textures/entity/weapon/" + id + "_glow.png", "textures/item/" + id + ".png", "models/item/" + id + "_icon.json"})
-                if (!Files.exists(ASSETS.resolve(f))) bad.add(f);
+                if (!Files.exists(com.newuniverse.nusmp.client.ClassicFiles.at(ASSETS.resolve(f)))) bad.add(f);
         }
         for (String s : new String[]{"_pull1", "_pull2", "_pull3", "_charged"}) {
-            if (!Files.exists(ASSETS.resolve("weapon_meshes/up/dawnpiercer_crossbow" + s + ".txt"))) bad.add("dawnpiercer_crossbow" + s);
+            if (!Files.exists(com.newuniverse.nusmp.client.ClassicFiles.at(ASSETS.resolve("weapon_meshes/up/dawnpiercer_crossbow" + s + ".txt")))) bad.add("dawnpiercer_crossbow" + s);
         }
         assertEquals(List.of(), bad);
     }
@@ -98,12 +98,12 @@ class UpgradeGodMeleeATest {
         for (String id : UpgradeItems.GOD_MELEE_A) {
             if (id.equals(REMADE)) continue;
             for (String f : new String[]{"", "_glow", "_veins"}) {
-                int[] s = pngSize(ASSETS.resolve("textures/entity/weapon/up/" + id + f + ".png"));
+                int[] s = pngSize(com.newuniverse.nusmp.client.ClassicFiles.at(ASSETS.resolve("textures/entity/weapon/up/" + id + f + ".png")));
                 assertEquals(1024, s[0], id + f + " width");
                 assertEquals(1024, s[1], id + f + " height");
             }
             for (String f : new String[]{"_lod", "_lod_glow"}) {
-                int[] s = pngSize(ASSETS.resolve("textures/entity/weapon/up/" + id + f + ".png"));
+                int[] s = pngSize(com.newuniverse.nusmp.client.ClassicFiles.at(ASSETS.resolve("textures/entity/weapon/up/" + id + f + ".png")));
                 assertEquals(256, s[0], id + f + " width");
             }
         }
@@ -114,8 +114,8 @@ class UpgradeGodMeleeATest {
         List<String> bad = new ArrayList<>();
         for (String id : UpgradeItems.GOD_MELEE_A) {
             if (id.equals(REMADE)) continue;
-            Mesh full = read(ASSETS.resolve("weapon_meshes/up/" + id + ".txt"));
-            Mesh lod = read(ASSETS.resolve("weapon_meshes/up/" + id + "_lod.txt"));
+            Mesh full = read(com.newuniverse.nusmp.client.ClassicFiles.at(ASSETS.resolve("weapon_meshes/up/" + id + ".txt")));
+            Mesh lod = read(com.newuniverse.nusmp.client.ClassicFiles.at(ASSETS.resolve("weapon_meshes/up/" + id + "_lod.txt")));
             if (full.unique() > GOD_UNIQUE_VERTEX_CAP) bad.add(id + " full mesh has " + full.unique() + " welded vertices (cap " + GOD_UNIQUE_VERTEX_CAP + ")");
             if (full.quads() < 600) bad.add(id + " has only " + full.quads() + " quads (floor 600)");
             if (lod.quads() > LOD_SHARE * full.quads()) bad.add(id + " low-detail mesh has " + lod.quads() + " of " + full.quads() + " quads");
@@ -138,7 +138,7 @@ class UpgradeGodMeleeATest {
         for (String id : UpgradeItems.GOD_MELEE_A) {
             for (String file : new String[]{id, "dawnpiercer_crossbow_pull2", "dawnpiercer_crossbow_charged"}) {
                 if (!file.equals(id) && !id.equals("dawnpiercer_crossbow")) continue;
-                Mesh m = read(ASSETS.resolve("weapon_meshes/up/" + file + ".txt"));
+                Mesh m = read(com.newuniverse.nusmp.client.ClassicFiles.at(ASSETS.resolve("weapon_meshes/up/" + file + ".txt")));
                 Set<Integer> declared = new HashSet<>();
                 for (String[] o : m.orbits()) {
                     assertEquals(11, o.length, file + ": an orbit line has 11 fields");
@@ -187,8 +187,8 @@ class UpgradeGodMeleeATest {
             for (UpgradeSpec.Layer l : s.ambient) perSecond += l.rate();
             if (perSecond > 90) bad.add(id + ": all layers together spawn " + perSecond + " particles a second");
             for (String f : new String[]{s.skin, s.glow, s.veins, s.lodSkin, s.lodGlow})
-                if (!Files.exists(ASSETS.resolve("textures/entity/weapon/" + f))) bad.add(id + ": map " + f + " is missing");
-            if (!Files.exists(ASSETS.resolve("weapon_meshes/" + s.lodMesh + ".txt"))) bad.add(id + ": low-detail mesh " + s.lodMesh + " is missing");
+                if (!Files.exists(com.newuniverse.nusmp.client.ClassicFiles.at(ASSETS.resolve("textures/entity/weapon/" + f)))) bad.add(id + ": map " + f + " is missing");
+            if (!Files.exists(com.newuniverse.nusmp.client.ClassicFiles.at(ASSETS.resolve("weapon_meshes/" + s.lodMesh + ".txt")))) bad.add(id + ": low-detail mesh " + s.lodMesh + " is missing");
             if (s.lodNear < 8 || s.lodGlowOff < s.lodNear) bad.add(id + ": level of detail distances " + s.lodNear + " / " + s.lodGlowOff);
             if (s.ambientSound.isEmpty()) bad.add(id + ": no ambient sound id");
         }
@@ -223,7 +223,7 @@ class UpgradeGodMeleeATest {
             String id = it.get("id").getAsString();
             if (id.equals(REMADE)) continue;
             JsonObject r = it.getAsJsonObject("ratios_vs_baseline");
-            Mesh full = read(ASSETS.resolve("weapon_meshes/up/" + id + ".txt"));
+            Mesh full = read(com.newuniverse.nusmp.client.ClassicFiles.at(ASSETS.resolve("weapon_meshes/up/" + id + ".txt")));
             // the file states what the meshes say
             if (it.getAsJsonObject("mesh").get("quads_total").getAsInt() != full.quads()) bad.add(id + ": after.json quads differ from the mesh file");
             if (it.getAsJsonObject("mesh").get("unique_vertices").getAsInt() != full.unique()) bad.add(id + ": after.json unique vertices differ from the mesh file");

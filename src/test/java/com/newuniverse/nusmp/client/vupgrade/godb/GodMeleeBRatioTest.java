@@ -52,8 +52,8 @@ class GodMeleeBRatioTest {
             JsonObject it = e.getAsJsonObject();
             String id = it.get("item").getAsString();
             UpgradeSpec s = UpgradeSpec.parse(UpgradeSpecTest.read(id));
-            GodMeleeBBudgetTest.MeshStat full = GodMeleeBBudgetTest.stat(GodMeleeBBudgetTest.RES.resolve("weapon_meshes/" + s.mesh() + ".txt"));
-            GodMeleeBBudgetTest.MeshStat orbit = GodMeleeBBudgetTest.stat(GodMeleeBBudgetTest.RES.resolve("weapon_meshes/" + s.orbitMesh() + ".txt"));
+            GodMeleeBBudgetTest.MeshStat full = GodMeleeBBudgetTest.stat(com.newuniverse.nusmp.client.ClassicFiles.at(GodMeleeBBudgetTest.RES.resolve("weapon_meshes/" + s.mesh() + ".txt")));
+            GodMeleeBBudgetTest.MeshStat orbit = GodMeleeBBudgetTest.stat(com.newuniverse.nusmp.client.ClassicFiles.at(GodMeleeBBudgetTest.RES.resolve("weapon_meshes/" + s.orbitMesh() + ".txt")));
             assertEquals(full.body() + s.orbitPieces() * orbit.body(), it.getAsJsonObject("mesh").get("quads_full_detail").getAsInt(), id + ": quads_full_detail");
             assertEquals(s.passes().size(), it.getAsJsonObject("passes").get("count").getAsInt(), id + ": passes");
             assertEquals(s.ambientLayers().size(), it.getAsJsonObject("ambient_layers").get("count").getAsInt(), id + ": ambient layers");

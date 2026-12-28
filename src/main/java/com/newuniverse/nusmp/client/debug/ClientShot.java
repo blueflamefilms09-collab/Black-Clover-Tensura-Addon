@@ -184,7 +184,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "themes".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2300 : "paint".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2200 : "picker".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2100 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "entrance".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2050 : "monsters".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2030 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatroar".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatbond".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatsounds".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS || SHIELDS || BOWS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
+                stage = "followerarmour".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2400 : "themes".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2300 : "paint".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2200 : "picker".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2100 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "entrance".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2050 : "monsters".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2030 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatroar".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatbond".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatsounds".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS || SHIELDS || BOWS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -669,6 +669,28 @@ public final class ClientShot {
             case 2010 -> { towerCmd(mc, p, "multiverse mega lockdown goal hunt"); stage = 2011; wait = 60; }
             case 2011 -> { shot(mc, "goal_06_hunt"); goalLook(mc, p); stage = 2012; wait = 30; }
             case 2012 -> { shot(mc, "goal_07_hunt_side"); stage = 99; wait = 20; }
+            case 2400 -> {      // the followers' armours on stands, four at a time from the front and from behind, then on the walking player (commit token [shot-followerarmour])
+                mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70);
+                towerCmd(mc, p, "gamemode creative @s", "time set 5000", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "weather clear", "tp @s 6000 100 6004.4 180 4");
+                onServer(mc, p, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
+                themeShot = 0; stage = 2401; wait = 100;
+            }
+            case 2401 -> { towerCmd(mc, p, "fill 5980 99 5980 6020 99 6020 minecraft:smooth_stone", "tp @s 6000 100 6004.4 180 4"); armourStands(mc, p, themeShot); stage = 2402; wait = 30; }
+            case 2402 -> { shot(mc, String.format(java.util.Locale.ROOT, "armour_%02d_front", themeShot)); towerCmd(mc, p, "execute as @e[tag=armourshot] at @s run tp @s ~ ~ ~ 200 0"); stage = 2403; wait = 12; }
+            case 2403 -> {
+                shot(mc, String.format(java.util.Locale.ROOT, "armour_%02d_back", themeShot));
+                int groups = (com.newuniverse.nusmp.gachaarmour.FollowerArmourRules.ALL.size() + 3) / 4;
+                themeShot++;
+                if (themeShot == groups) com.newuniverse.nusmp.gachaarmour.GachaArmourItems.newLooks = false;      // group 12: the looks of before; 13: small and shiny
+                if (themeShot == groups + 1) com.newuniverse.nusmp.gachaarmour.GachaArmourItems.newLooks = true;
+                if (themeShot <= groups + 1) armourStands(mc, p, themeShot);
+                else { towerCmd(mc, p, "kill @e[tag=armourshot]", "tp @s 6000 100 6015 180 0"); avatarScene(mc, p, sp -> com.newuniverse.nusmp.classarmour.ClassArmourBoot.wear(sp, "fenrir_bindings")); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); mc.options.keyUp.setDown(true); }
+                stage = themeShot <= groups + 1 ? 2402 : 2404; wait = 30;
+            }
+            case 2404 -> { shot(mc, "armour_90_walks"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); towerCmd(mc, p, "tp @s 6000 100 6015 180 0"); avatarScene(mc, p, sp -> com.newuniverse.nusmp.classarmour.ClassArmourBoot.wear(sp, "follower_dawnbreaker")); stage = 2405; wait = 26; }
+            case 2405 -> { shot(mc, "armour_91_walks"); mc.options.keyUp.setDown(false); mc.options.keyShift.setDown(true); stage = 2406; wait = 15; }
+            case 2406 -> { shot(mc, "armour_92_sneaks"); mc.options.keyShift.setDown(false); mc.options.hideGui = false; mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p)); stage = 2407; wait = 20; }
+            case 2407 -> { shot(mc, "armour_93_inventory"); stage = 99; wait = 10; }
             case 2300 -> {      // one dungeon hall of every theme, as the generator builds it (commit token [shot-themes])
                 mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(90);
                 towerCmd(mc, p, "gamemode creative @s", "time set midnight", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "weather clear");
@@ -1472,6 +1494,22 @@ public final class ClientShot {
         i.put(net.minecraft.world.item.Items.WHEAT_SEEDS, 48);
         i.put(net.minecraft.world.item.Items.CARROT, 32);
         i.put(net.minecraft.world.item.Items.BEETROOT_SEEDS, 32);
+    }
+
+    /** Four follower armours on stands before the camera; past the last: the seven of before, then two on the young (one with the enchantment shine). */
+    private static void armourStands(Minecraft mc, Player p, int group) {
+        var all = com.newuniverse.nusmp.gachaarmour.FollowerArmourRules.ALL;
+        int groups = (all.size() + 3) / 4;
+        java.util.List<String> sets = group < groups ? all.subList(group * 4, Math.min(all.size(), group * 4 + 4)).stream().map(com.newuniverse.nusmp.gachaarmour.FollowerArmourRules.Worn::set).toList()
+                : group == groups ? java.util.List.of("cinder_regalia", "frost_hunter", "crimson_king", "fenrir_bindings") : java.util.List.of("follower_stonehide", "follower_dusk_acolyte", "follower_mistwalker", "bastion_plate");
+        java.util.List<String> run = new java.util.ArrayList<>(java.util.List.of("kill @e[tag=armourshot]", "kill @e[type=item]"));
+        for (int k = 0; k < sets.size(); k++) {
+            StringBuilder worn = new StringBuilder();
+            for (int i = 3; i >= 0; i--) worn.append(i < 3 ? "," : "").append("{id:\"anime_multiverse:").append(com.newuniverse.nusmp.gachaarmour.GachaArmourItems.pieceId(sets.get(k), i)).append("\",count:1")
+                    .append(group > groups && k % 2 == 1 ? ",components:{\"minecraft:enchantment_glint_override\":true}" : "").append("}");
+            run.add("summon " + (group > groups && k < 2 ? "zombie" : "armor_stand") + " " + (5996.1 + k * 2.6) + " 100 6000 {Tags:[\"armourshot\"],Rotation:[20f,0f],ShowArms:1b,NoAI:1b,Silent:1b,IsBaby:1b,ArmorItems:[" + worn + "]}");
+        }
+        towerCmd(mc, p, run.toArray(new String[0]));
     }
 
     private static void avatarScene(Minecraft mc, Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> run) {

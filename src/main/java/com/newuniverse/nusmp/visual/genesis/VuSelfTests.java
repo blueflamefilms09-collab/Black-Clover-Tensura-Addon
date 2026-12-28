@@ -33,6 +33,8 @@ public final class VuSelfTests {
         if (VuRules.useLod(100.0, false, VuRules.LOD_NEAR) || !VuRules.useLod(150.0, false, VuRules.LOD_NEAR) || VuRules.useLod(1e9, true, VuRules.LOD_NEAR)) return SelfTests.Result.fail("the LOD distance rule is wrong");
         if (VuRules.haloAllowed(VfxQuality.LOW) || !VuRules.haloAllowed(VfxQuality.MEDIUM) || VuRules.particleBudget(VfxQuality.LOW) != 0) return SelfTests.Result.fail("the quality rules are wrong");
         int items = 0, quads = 0;
+        java.util.Set<String> remade;                                                      // their upgraded looks are in the Classic Looks add-on
+        try (InputStream in = open("remade_weapons.txt")) { remade = new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().map(String::trim).collect(java.util.stream.Collectors.toSet()); }
         for (String id : VuCatalog.IDS) {
             try (InputStream old = open("weapon_meshes/" + id + ".txt")) {
                 if (old == null) return SelfTests.Result.fail(id + ": the old mesh was removed (it must stay)");
@@ -46,6 +48,7 @@ public final class VuSelfTests {
             for (String mesh : VuCatalog.meshes(id)) {
                 VuMesh m = read("weapon_meshes_vu/" + mesh + ".txt");
                 VuMesh lod = read("weapon_meshes_vu/" + mesh + "_lod.txt");
+                if (m == null && remade.contains(id)) continue;
                 if (m == null) return SelfTests.Result.fail(mesh + ": no upgraded mesh");
                 if (lod == null) return SelfTests.Result.fail(mesh + ": no level-of-detail mesh");
                 if (m.weldedVertices(VuMesh.BODY) > VuRules.MAX_VERTICES_GENESIS) return SelfTests.Result.fail(mesh + ": over the vertex cap");

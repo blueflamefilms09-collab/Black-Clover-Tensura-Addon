@@ -42,7 +42,7 @@ public final class FollowerGear {
         HolderLookup.Provider reg = m.level().registryAccess();
         int tier = FollowerStatRules.tier(c.rarity());
         GachaArmourItems.SetDef set = null;
-        for (GachaArmourItems.SetDef s : GachaArmourItems.SETS) if (s.npc().equals(c.id())) set = s;
+        for (GachaArmourItems.SetDef s : GachaArmourItems.SETS) if (s.npc().equals(c.id()) && !s.set().startsWith("follower_")) set = s;      // the sets of 7.82.0 are for players: the others keep the vanilla armour of their rank, so nobody gets stronger or weaker
         for (int i = 0; i < 4; i++) {
             ItemStack st;
             if (set != null) {
