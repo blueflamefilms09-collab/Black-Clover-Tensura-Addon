@@ -6,10 +6,12 @@ import java.util.List;
 public final class HallRules {
     private HallRules() {}
 
-    public static final int SKILLS = 0, GRIMOIRES = 1, RELICS = 2, MAX = 5;
+    public static final int SKILLS = 0, GRIMOIRES = 1, RELICS = 2, PATHS = 3, MODES = 4, MAX = 5;
     public static final int DRAGON = 0, MIREN = 1, ASTA = 2, NOELLE = 3, HOSTS = 4;
     /** Answers of the server besides the number of the stand that was given: look, no, and closed (somebody else was faster). */
     public static final int LOOK = -1, NO = -2, CLOSED = -3;
+    /** What a player sends instead of a stand when they close the hall without a choice. */
+    public static final int LEFT = -1;
 
     /** Always the same host for the same vault, all four about equally often. */
     public static int host(long seed) { long h = seed * 0x9E3779B97F4A7C15L; return (int) ((h ^ h >>> 29) >>> 32 & 3); }

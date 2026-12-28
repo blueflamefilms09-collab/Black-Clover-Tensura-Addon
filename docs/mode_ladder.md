@@ -16,6 +16,7 @@ Code: `modeladder/LadderRules` (pure numbers, `LadderRulesTest`), `ModeLadder` (
 
 - **Bar:** every kill by the player gives points with the Summoner's Hell rule (`HellRules.points`: weak foes almost nothing, bosses x20). Trial needs 3,000, Purgatory 9,000, Abyss 25,000. Hell uses Hell levels (`HellRules.need`) and never ends; level 100 gives the hidden advancement.
 - **Climb:** beat a boss (`BalanceLaw.isBoss`) with at least half your max EP while on your step -> trial seal -> `/multiverse mode climb`. The server cap `maxStep` is respected.
+- **The hall (7.67.0):** `/multiverse mode` opens Veldanava's hall with Normal, Extra, Hell and Heaven; it also opens by itself once a boss gave the seal and nobody has struck a blow for five seconds. `LadderRules.door` says which are open and why the others are not; the choice runs the same climb and down as the commands. `modeLadder.hallScreen = false`: chat only.
 - **Down:** `/multiverse mode down`, once per 24 real hours; the progress of the step you leave is lost. EP is never touched.
 - **Extra drops:** a roll per kill; on success every stackable drop is given twice. One-of-a-kind items (stack size 1: gear, relics) are never copied.
 - **Not counted:** players, the player's own followers and relic allies, mobs from spawners. PvP damage is never changed.

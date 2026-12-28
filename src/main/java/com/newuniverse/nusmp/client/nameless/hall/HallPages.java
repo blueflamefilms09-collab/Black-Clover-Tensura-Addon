@@ -49,7 +49,7 @@ final class HallPages {
     int hit() {
         for (int i = 0; i < 2; i++) if (in(k.right - 40 + 18 * i, k.top + 6, 16, 16)) return (MUSIC + i) * 1000;
         if (given >= 0 || waking(last)) return NOTHING;
-        if (m.chosen() != null && in(240 - 38, k.bottom - 26, 76, 17)) return TAKE * 1000;
+        if (m.open() != null && in(240 - 38, k.bottom - 26, 76, 17)) return TAKE * 1000;
         int n = m.skills.size(); float w = plateW(), y = plateY();
         for (int i = 0; i < n; i++) {
             scene.project(standX(i, n), HallScene.SY - .3, 3.02, at); float r = 24 * scene.zoom;
@@ -132,13 +132,20 @@ final class HallPages {
     private void icon(int i, int n, double t, float gift) {
         Skill s = m.skills.get(i); float up = HallLife.stand(t - standsAt, i); if (up <= .01f) return; double x = standX(i, n), y = 3.02 + lift(i, t) - 4.4 * (1 - up); float w = warm[i & 7]; boolean mine = given >= 0 && i == m.pick;
         scene.project(x, HallScene.SY - .3, y, at); float cx = at[0], cy = at[1], r = (float) (.6 * 240 / .72 / at[2] * scene.zoom);
-        if (!mine) { show(s, cx, cy, 2 * r, mix(0xB4BACA, 0xFFFFFF, Math.max(w, s.great() ? .5f : 0)), (given >= 0 ? 1 - .5f * smooth(gift * 2) : 1) * up); }
+        boolean shut = s.why() != null && s.why() != Word.WHY_HERE;
+        if (!mine) { show(s, cx, cy, 2 * r, mix(0xB4BACA, 0xFFFFFF, Math.max(w, s.great() ? .5f : 0)), (given >= 0 ? 1 - .5f * smooth(gift * 2) : 1) * up); if (shut) lock(cx, cy, r * up); }
         int hot = s.great() ? 0x6EB4FF : 0xFFB450; orb(cx, cy, r * 2.5f, hot, .42f * w); orb(cx, cy + r * 3.1f, r * 2.2f, hot, .30f * w);
         if (w > .3f && given < 0) for (int j = 0; j < 5; j++) { float q = frac(t * .4 + j * .2 + i * .37); spark(cx + (frac(j * .618) - .5f) * r * 2.8f, cy + r * 1.4f - q * r * 3.2f, 2.4f, hot, w * sin(q * Math.PI)); }
         if (!mine) return;                                                 // the gift: the picture leaves its frame and comes to the player
         float q = smooth((gift - .25f) / 1.1f), big = r * (1 + 1.1f * q), X = cx + (240 - cx) * q, Y = cy + (k.bottom - 74 - cy) * q - 34 * sin(q * Math.PI), out = 1 - smooth((gift - 1.45f) / .4f);
         orb(X, Y, big * 2.6f, hot, .75f * out); if (!calm) { float f = smooth(gift * 5) * (1 - smooth((gift - .2f) * 2)); orb(cx, cy, 70, 0xFFE8B0, .8f * f); }
         show(s, X, Y, 2 * big, 0xFFFFFF, out); for (int j = 0; j < 14; j++) { float a = j * TAU / 14 + (float) t * .7f, d = big * (1.2f + .9f * frac(gift * .9 + j * .27)); spark(X + cos(a) * d, Y + sin(a) * d, 3.2f, j % 2 == 0 ? hot : 0xFFFFFF, out * smooth(gift * 2)); }
+    }
+    private static final int[] LOCK = {0b0011100, 0b0100010, 0b0100010, 0b1111111, 0b1110111, 0b1110111, 0b1111111};
+    /** A closed difficulty: the picture lies in shadow behind a padlock. */
+    private void lock(float x, float y, float r) {
+        rect(x - r, y - r, 2 * r, 2 * r, 0x0A0B12, .62f); float d = r / 6;
+        for (int s = 1; s >= 0; s--) for (int j = 0; j < 7; j++) for (int q = 0; q < 7; q++) if ((LOCK[j] >> 6 - q & 1) != 0) rect(x + (q - 3.5f) * d, y + (j - 3.5f + s * .7f) * d, d, d, s == 1 ? 0x0A0A10 : j < 3 ? 0xAEB6C8 : 0xE9BA5C, 1);
     }
     private static final float[] DUST = new float[30 * 4];
     static { var r = new java.util.Random(5); for (int i = 0; i < DUST.length; i++) DUST[i] = r.nextFloat(); }
@@ -167,11 +174,11 @@ final class HallPages {
             if (s.great()) { float gy = 135 - 2 * scene.zoom; k.pic(LIGHT, false, x - 48, gy - 11, 96, 22, 0, 0, 128, 128, 0x05070E, .85f); say(m.say(Word.GREAT), x, gy, 10, mix(0xBFE2FF, 0xFFFFFF, .5f + .5f * sin(t * 2.4)), 0, 1, 90); }
         }
         k.alpha = was * off; Skill p = m.chosen(), look = under / 1000 == SKILL ? m.skills.get(under % 1000) : p; boolean no = m.refused && look != null && look == p; String about = look == null ? m.say(m.ask()) : no ? m.say(m.no()) : look.text(); int ink = look == null ? GREY : no ? 0xFF8A6A : WHITE;
-        String[] lines = m.kind == HallModel.SKILLS || k.width(about, 9) <= 240 ? new String[]{about} : half(about); for (int i = 0; i < lines.length; i++) say(lines[i], 240, textY() + (lines.length == 1 ? 0 : i == 0 ? -4.4f : 4.4f), 9, ink, 0, 1, m.kind == HallModel.SKILLS ? 300 : 250);
-        if (p != null) { float hot = under == TAKE * 1000 ? 1 : 0; if (hot > 0) k.pic(LIGHT, true, 240 - 60, k.bottom - 36, 120, 37, 0, 0, 128, 128, 0xFFB450, .5f); plate(240, k.bottom - 17.5f, 76, 17, 1); say(m.say(Word.TAKE), 240, k.bottom - 17.5f, 12, mix(GOLD, 0xFFF6DC, hot), 0, 1, 66); }
-        float x = k.left + 15; if (m.kind != HallModel.SKILLS) { if (look != null && look.side() != null) { say(m.say(m.kind == HallModel.RELICS ? Word.ROAD : Word.KINGDOM), x, k.bottom - 28.5f, 9, GREY, -1, 1, 130); say(look.side(), x, k.bottom - 16.5f, 12, m.kind == HallModel.RELICS ? SKY : GOLD, -1, 1, 130); } } else difficulty(x);
-        say(m.picks > 1 ? m.say(Word.MORE, m.picks) : m.say(m.choose()), k.right - 15, k.bottom - 28.5f, 9, WHITE, 1, 1, 130); say(m.say(Word.LATER), k.right - 15, k.bottom - 16.5f, 9, GREY, 1, 1, 130);
-        k.alpha = was; if (given >= 0 && p != null) { float a = smooth((gift - .7f) * 3) * (1 - smooth((gift - 1.6f) / .3f)); say(m.say(Word.YOURS, p.name()), 240, k.bottom - 24, 14, GOLD, 0, a, 300); }
+        String[] lines = m.kind == HallModel.SKILLS || k.width(about, 9) <= 240 ? new String[]{about} : half(about); if (look != null && look.why() != null) lines = new String[]{look.text(), m.say(look.why())}; for (int i = 0; i < lines.length; i++) say(lines[i], 240, textY() + (lines.length == 1 ? 0 : i == 0 ? -4.4f : 4.4f), 9, i == 1 && look != null && look.why() != null ? look.why() == Word.WHY_HERE ? GOLD : 0xFF8A6A : ink, 0, 1, m.kind == HallModel.SKILLS ? 300 : 250);
+        if (m.open() != null) { float hot = under == TAKE * 1000 ? 1 : 0; if (hot > 0) k.pic(LIGHT, true, 240 - 60, k.bottom - 36, 120, 37, 0, 0, 128, 128, 0xFFB450, .5f); plate(240, k.bottom - 17.5f, 76, 17, 1); say(m.say(m.taking()), 240, k.bottom - 17.5f, 12, mix(GOLD, 0xFFF6DC, hot), 0, 1, 66); }
+        float x = k.left + 15; if (m.kind != HallModel.SKILLS) { if (look != null && look.side() != null) { say(m.corner(look), x, k.bottom - 28.5f, 9, GREY, -1, 1, 130); say(look.side(), x, k.bottom - 16.5f, 12, m.kind == HallModel.GRIMOIRES ? GOLD : m.kind == HallModel.PATHS && look.index() > 0 ? 0xFF8A6A : SKY, -1, 1, 130); } } else difficulty(x);
+        say(m.picks > 1 ? m.say(Word.MORE, m.picks) : m.say(m.choose()), k.right - 15, k.bottom - 28.5f, 9, WHITE, 1, 1, 130); say(m.say(m.later()), k.right - 15, k.bottom - 16.5f, 9, GREY, 1, 1, 130);
+        k.alpha = was; if (given >= 0 && p != null) { float a = smooth((gift - .7f) * 3) * (1 - smooth((gift - 1.6f) / .3f)); say(m.say(m.yours(), p.name()), 240, k.bottom - 24, 14, GOLD, 0, a, 300); }
     }
     private void difficulty(float x) {
         int step = Math.max(0, Math.min(4, m.step)); String name = m.say(HallModel.STEP[step]);

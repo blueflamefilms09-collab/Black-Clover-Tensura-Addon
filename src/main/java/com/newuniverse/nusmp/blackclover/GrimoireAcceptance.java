@@ -156,9 +156,11 @@ public final class GrimoireAcceptance {
         tag.putString("Cover", cover.name());
         tag.putString("Magic", magic.name());
         if (devil != null) tag.putString("Devil", devil.name());
-        if (!skills.learnSkill(inst, Component.literal("A grimoire has chosen you.").withStyle(ChatFormatting.GOLD))) {
+        if (!com.newuniverse.nusmp.skill.FreeLearn.grimoire(skills, inst, Component.literal("A grimoire has chosen you.").withStyle(ChatFormatting.GOLD))) {
             for (var old : before) skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(old), Component.literal("Your grimoire returns to you.").withStyle(ChatFormatting.GOLD));
-            player.sendSystemMessage(Component.literal(magic.displayName + " cannot be bound: a server rule on unique skills says another player already holds it. Your grimoire is unchanged; choose another magic.").withStyle(ChatFormatting.RED));
+            player.sendSystemMessage(Component.literal(magic.displayName + " could not be bound: another mod or a server rule refused the skill. Your grimoire is unchanged. An admin finds more in the server log.").withStyle(ChatFormatting.RED));
+            com.mojang.logging.LogUtils.getLogger().warn("[anime_multiverse] {} did not get {}: ManasCore's learnSkill was refused by another mod or a unique-skill rule. Mods with such rules: Tensura RPG System (/trpg shop mode hybrid), "
+                    + "Tensura Utilities Manager (banned skills), tensura_awv_addon (uniqueSkillsAreGlobal)", player.getGameProfile().getName(), inst.getSkillId());
             return false;
         }
 
@@ -224,7 +226,7 @@ public final class GrimoireAcceptance {
         tag.putInt("Leaves", cover.tier);
         tag.putString("Cover", cover.name());
         tag.putString("Magic", magic.name());
-        if (!skills.learnSkill(inst, Component.literal("A second grimoire answers you.").withStyle(ChatFormatting.GOLD))) return false;
+        if (!com.newuniverse.nusmp.skill.FreeLearn.grimoire(skills, inst, Component.literal("A second grimoire answers you.").withStyle(ChatFormatting.GOLD))) return false;
         var inv = player.getInventory();
         boolean has = false;
         for (int slot = 0; slot < inv.getContainerSize(); slot++) {
