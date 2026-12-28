@@ -1,0 +1,23 @@
+# page part dur size len
+sleeping_sheep_strike cast 24 1 14
+sleeping_sheep_strike burst 60 1 10
+sheep_cook zone 110 4 0
+sheep_bondage burst 100 1 10
+cotton_cloud zone 100 4 0
+gourmets_bite cast 20 0.6 8
+gluttons_banquet cast 40 1.2 1
+fluffy_sheep_cushion zone 70 6 0
+cotton_ball_toss cast 10 0.9 14
+cotton_ball_toss burst 20 1.2 10
+lamb_charge cast 16 1 8
+wool_volley cast 14 0.6 12
+wool_volley burst 20 1.4 10
+cotton_spring cast 30 1 5.2
+cotton_candy_snack zone 40 4 0
+wool_wall cast 160 0.8 4
+drowsy_wool_mist zone 60 4 9
+warm_wool_blanket zone 60 6 0
+sheep_stampede cast 30 1.2 14
+cotton_meadow zone 100 6 9
+sleepy_sheep_parade cast 14 0.6 16
+sleepy_sheep_parade burst 24 1.4 10

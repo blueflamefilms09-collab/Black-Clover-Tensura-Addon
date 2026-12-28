@@ -1,0 +1,25 @@
+# page part dur size len
+iron_spikes zone 48 8.8 0
+magic_convert zone 44 1.5 0
+magic_convert burst 24 1.0 7
+quagmire zone 100 4 8
+grand_transmutation zone 60 8 0
+alchemic_blades burst 32 1.65 0
+alchemic_blades burst 32 0.7 7
+flowering zone 70 7 0
+flowering burst 30 2.4 7
+transmuted_sentinel zone 50 2.4 3
+transmuted_sentinel burst 24 1.3 6
+alchemist_armour zone 60 2.6 0
+alchemist_armour burst 36 1.4 0
+transformation_guise burst 34 1.0 0
+alchemic_copper_bolts cast 24 1.35 38
+alchemic_copper_bolts burst 20 1.2 9
+alchemic_sand_shower cast 22 1.25 5
+alchemic_rubber_spring zone 26 1.8 0
+alchemic_lead_weights cast 60 1.0 10
+alchemic_brass_whips cast 24 1.2 10
+alchemic_salt_flats zone 100 5 8
+alchemic_iron_rain zone 80 4.5 9
+living_statue zone 70 5 9
+living_statue burst 60 2.0 7

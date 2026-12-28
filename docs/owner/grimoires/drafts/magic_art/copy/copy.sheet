@@ -1,0 +1,18 @@
+# page part dur size len [tint]
+echo_bolt cast 22 1 14
+copy burst 40 1 0
+mimic_volley cast 16 1 12
+mimic_volley burst 16 1 9
+reflection_double burst 60 1 0
+borrowed_strike cast 20 1.25 5
+echo_step cast 36 1 7
+touch_and_learn zone 32 3 0
+returned_blow burst 120 1 0
+delayed_echo cast 18 1 10
+delayed_echo zone 26 2 9
+mimic_fan cast 24 2 8
+imitated_fetters cast 60 1 11
+copycat_pounce cast 26 1 9
+hall_of_echoes zone 88 5 9
+chorus_of_copies zone 40 6 10
+perfect_reproduction zone 48 7 0

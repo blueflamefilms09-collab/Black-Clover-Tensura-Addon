@@ -1,0 +1,20 @@
+# page part dur size len [tint]
+red_thread cast 60 1 9
+rouge burst 24 1.6 6
+arachnes_web zone 120 4 9
+dancing_doll cast 22 1 8
+thread_mending burst 30 1 0
+thread_mending cast 30 1 7
+thread_whip cast 18 1.2 8
+tripwire_snare cast 14 1.25 5
+thread_needle cast 24 1 14
+thread_needle burst 20 1.2 8
+thread_cocoon burst 160 1 0
+puppet_strings cast 60 1 9
+silk_swing cast 12 1 10
+razor_weave cast 14 1.75 7
+stitching_threads zone 40 6 9
+thousand_threads cast 14 0.6 10
+thousand_threads burst 20 1.2 8
+thread_cage zone 50 5 10
+crimson_loom zone 50 8 12

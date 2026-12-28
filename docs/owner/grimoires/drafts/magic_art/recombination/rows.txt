@@ -1,0 +1,19 @@
+mana_corkscrew RECOMBINATION_FX1=cast
+bulwark RECOMBINATION_FX2=zone*1.5
+room_swap RECOMBINATION_FX3=zone*2
+raging_black_bull RECOMBINATION_FX2=front*1.5 RECOMBINATION_FX3=burst
+house_armour RECOMBINATION_FX2=zone*1.5 RECOMBINATION_FX3=frontburst
+room_rebuild RECOMBINATION_FX2=zone*1.5 RECOMBINATION_FX3=burst
+ultra_giant_bull RECOMBINATION_FX2=zone*1.5 RECOMBINATION_FX3=burst
+plank_snare RECOMBINATION_FX2=zone RECOMBINATION_FX3=burst
+mana_rocket_punch RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=cast
+mini_bull RECOMBINE_CONSTRUCT=cast RECOMBINATION_FX1=hide EARTH_SPIKES=hide
+house_door_slam RECOMBINATION_FX3=cast
+house_plank_volley RECOMBINATION_FX1=cast
+house_stair_leap RECOMBINATION_FX2=front*2:30
+house_chimney_cannon RECOMBINATION_FX1=cast
+house_trapdoor RECOMBINATION_FX2=zone*3
+house_scaffold_span RECOMBINATION_FX2=zone*2.5
+house_roof_slam RECOMBINATION_FX3=zone*3
+house_hallway_maze RECOMBINATION_FX2=zone*3:84!
+house_collapse RECOMBINATION_FX2=zone*1.5:36 RECOMBINATION_FX1=hide RECOMBINATION_FX3=burst

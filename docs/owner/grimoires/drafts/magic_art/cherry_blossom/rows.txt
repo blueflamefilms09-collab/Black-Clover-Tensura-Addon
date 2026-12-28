@@ -1,0 +1,18 @@
+cherry_blossom_strike CHERRY_BLOSSOM_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst
+razor_petal_stream CHERRY_BLOSSOM_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst
+petal_fan CHERRY_BLOSSOM_FX1=cast CHERRY_BLOSSOM_FX3=hide
+blossom_snare CHERRY_BLOSSOM_FX1=cast CHERRY_BLOSSOM_FX2=zone CHERRY_BLOSSOM_FX3=burst
+petal_veil CHERRY_BLOSSOM_FX2=zone CHERRY_BLOSSOM_FX3=burst
+petal_step CHERRY_BLOSSOM_FX1=cast CHERRY_BLOSSOM_FX3=burst
+beautifying_bloom CHERRY_BLOSSOM_FX2=zone CHERRY_BLOSSOM_FX3=burst
+blossom_blessing CHERRY_BLOSSOM_FX2=zone
+clones_of_the_beautiful_me CHERRY_BLOSSOM_FX1=cast CHERRY_BLOSSOM_FX3=burst +zone:240
+magic_cherry_blossom_blizzard CHERRY_BLOSSOM_FX2=zone CHERRY_BLOSSOM_FX3=zone*3
+dance_of_100_million_cherry_blossoms CHERRY_BLOSSOM_FX2=front CHERRY_BLOSSOM_FX1=cast CHERRY_BLOSSOM_FX3=hide
+everlasting_sakura_grove CHERRY_BLOSSOM_FX2=zone CHERRY_BLOSSOM_FX3=zone*5.5
+petal_burst CHERRY_BLOSSOM_FX3=zone*3
+blossom_spring CHERRY_BLOSSOM_FX3=cast
+sakura_lance CHERRY_BLOSSOM_FX1=cast
+petal_cyclone CHERRY_BLOSSOM_FX2=zone*3
+scent_of_spring CHERRY_BLOSSOM_FX3=zone*3
+falling_petal_rain CHERRY_BLOSSOM_FX2=zone*3:80! MAGIC_CIRCLE=hide
