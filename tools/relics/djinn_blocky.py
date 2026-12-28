@@ -28,11 +28,15 @@ PAL.update({"plum": ("1c0f22", "2e1a36", "44284c", "5e3c66", "84588a"), "ochre":
             "moss": ("0e3a26", "1a5c3a", "2c8454", "4cb07a", "8ce0ac"), "glass": ("2a5874", "4a86a6", "82bcd4", "c2e8f4", "ffffff"), "skull": ("8a8074", "b4aa9a", "d8d0c0", "f0eade", "ffffff"), "azure": ("141c4c", "1e2c74", "2f45a8", "5470d8", "90a8f4"),
             "ember": ("ff7a18", "ffa838", "ffd878", "fff6d8", "ffffff"), "sun": ("ffb828", "ffd858", "fff0a8", "ffffff", "ffffff"), "swamp": ("18c888", "58ecb4", "b8ffe0", "ffffff", "ffffff"), "abyss": ("3c5cff", "7c98ff", "c4d2ff", "ffffff", "ffffff"),
             "gore": ("a80010", "d41020", "f83038", "ff6c64", "ffd0c8"), "lure": ("b070ff", "d8acff", "f4e4ff", "ffffff", "ffffff"), "hollow": ("2a88b0", "4ab4d8", "8cdcf4", "e0f8ff", "ffffff")})
+PAL.update({"wolf": ("2a0c0a", "4a1812", "72281a", "9c3c24", "c86038"), "straw": ("8a6a24", "b8923a", "dcb858", "f4dc88", "fff6cc"), "volt": ("8f5cff", "bca0ff", "e6dcff", "ffffff", "ffffff"), "royal": ("4a0a10", "701018", "9c1a22", "c43030", "e86450"), "ermine": ("a8a090", "d0c8b8", "eee8dc", "ffffff", "ffffff"),
+            "dove": ("6a6c84", "8e90a8", "b4b6ca", "d6d8e6", "f4f6ff"), "hush": ("a8a8e8", "ccccff", "ececff", "ffffff", "ffffff"), "herb": ("2a3c0c", "446014", "66881e", "90b434", "c4dc6c"), "peacock": ("04304a", "075070", "0c789a", "1ca4bc", "64dcdc"), "star": ("4c8cff", "90bcff", "d0e4ff", "ffffff", "ffffff"),
+            "steed": ("160e1a", "261a2e", "3a2a44", "54405f", "7c6488"), "blush": ("ff4a78", "ff86a4", "ffc4d2", "ffffff", "ffffff"), "alicorn": ("8c5aa8", "b07ccc", "d0a2e6", "e8c8f6", "faeaff"), "crab": ("7a3410", "a85018", "d07a28", "eaa648", "fcd888"), "sand": ("9c8c64", "c4b488", "e2d6ac", "f6eed0", "ffffff"),
+            "inquis": ("0e0e2c", "181848", "26266a", "3c3c94", "6464c4"), "copper": ("4a2210", "743818", "a45626", "cc7c3c", "f0b070"), "frost": ("5a7088", "8498ae", "acc0d2", "d2e2ee", "ffffff"), "crow": ("06080c", "0e141c", "1a222e", "2a3646", "465a72"), "dirge": ("20103a", "341a5c", "4e2a84", "7044b0", "9c74d8")})
 PAL.update({k: tuple(tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) if isinstance(c, str) else c for c in v) for k, v in PAL.items()})
 STRIPED = {"pelt": "steel"}                                                       # a tiger's stripes: broken bars of the second colour
-LOCKS = {"hair", "mane", "rust", "raven", "snow", "mulb"}                                  # painted as long strands
+LOCKS = {"wolf", "straw", "hair", "mane", "rust", "raven", "snow", "mulb"}                                  # painted as long strands
 SCALY = {"scale", "deep", "belly"}                                               # painted as rows of overlapping scales, 4 by 3 pixels each
-GLOWS = {"ember", "sun", "swamp", "abyss", "gore", "lure", "hollow", "fox", "knell", "bolt", "aqua", "fire", "gale", "life", "boom"}
+GLOWS = {"volt", "hush", "star", "blush", "ember", "sun", "swamp", "abyss", "gore", "lure", "hollow", "fox", "knell", "bolt", "aqua", "fire", "gale", "life", "boom"}
 
 
 def rot(p, pivot, r):
