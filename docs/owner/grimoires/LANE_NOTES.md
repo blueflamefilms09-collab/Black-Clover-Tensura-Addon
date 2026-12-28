@@ -786,3 +786,4 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - Admin: `/skilltest grant <player> book_painting`. Pictures in the game: commit token `[shot-paint]`.
 - Not done: the eleven smaller Painting pages, Counter Palette as a passive (list for the owner first), the painted knights' gear.
 - Known: the serpent, the wave and the sirens grow with the spell's size; the giant and the vouivre keep one size.
+- Main line (merged 2026-12-28): the picture numbers of `MagicMesh` are KIT_PAINTING 103, PAINT_SPLASH 104, STORM_PAINTING 105, FLOW_PAINTING 106, KIT_PAINTING_TWO 107 there; the next free one is 108. Merge the main line before handing out more.
