@@ -41,7 +41,7 @@ public final class GrimoireRevampSelfTests {
                 {"GLASS", "shard_volley", "stained_glass_field", "lens_flare"}, {"FUNGUS", "puffball_barrage", "deathcap_garden", "spore_burst"}, {"KEY", "lock_pick", "locked_domain", "janus_abigail"},
                 {"GEL", "gel_mortar", "gel_flood", "gel_burst"}, {"IRON", "iron_bullet", "rust_field", "iron_filings"}, {"SWORD", "flying_blade", "thousand_swords", "blade_domain"},
                 {"MIRROR", "shard_shot", "hall_of_mirrors", "glint_flash"}, {"EARTH", "march_of_holy_fools", "giant_king_of_wisdom", "rising_ground"},
-                {"POISON", "pestilence_stream", "poison_fog_bomb", "plague_nova"}, {"SHADOW", "shadow_eruption", "shadow_prison", "doppelganger"}}) {
+                {"POISON", "pestilence_stream", "poison_fog_bomb", "plague_nova"}, {"SHADOW", "shadow_eruption", "shadow_prison", "shadow_slip"}}) {
             var book = com.newuniverse.nusmp.skill.NUSkills.bookFor(com.newuniverse.nusmp.blackclover.MagicType.valueOf(w[0]));
             if (book == null) return SelfTests.Result.fail(w[0] + " has no book");
             var inst = book.createDefaultInstance();

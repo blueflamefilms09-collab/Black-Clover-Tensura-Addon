@@ -1,5 +1,7 @@
 # Lane AVATARS: Creator of Avatars (hand-over text for main)
 
+**Status, 2026-12-27.** Done and merged by main for 7.66.0 at 0b91428df (build, smoke and shot green, menu pictures looked at). Not proven: play by a person, sound, feel, real multiplayer; 12 of the 15 race portraits were seen on the icon sheet only, not in the menu.
+
 Branch `claude/lane-avatars`. Brief: `avatars_path/` (OWNER_SPEC.md wins over AVATARS_PATH.md). God of Avatars is NOT built (waits for main's word).
 
 ## Slice 1: records and bodies
