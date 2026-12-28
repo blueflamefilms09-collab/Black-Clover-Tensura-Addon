@@ -476,11 +476,13 @@ public final class ClientShot {
                     var a = io.github.manasmods.tensura.storage.TensuraStorages.getAbilityFrom(sp);
                     a.setAbilitySlot(a.getActivePreset(), 0, com.newuniverse.nusmp.skill.NUSkills.BOOK_FIRE.get(), 0);
                     a.markDirty();
+                    io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getSkill(com.newuniverse.nusmp.skill.NUSkills.BOOK_FIRE.get().getRegistryName())
+                            .ifPresent(i -> { com.newuniverse.nusmp.book.GrimoireBook.unlock(i, 1); i.markDirty(); });   // else the pick of page 1 is refused: the page is sealed
                 });
                 stage = 2101; wait = 60;
             }
             case 2101 -> { mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); say("spell book opened: " + com.newuniverse.nusmp.client.grimoire.SpellPickerClient.openForShot(false)); stage = 2102; wait = 25; }
-            case 2102 -> { shot(mc, "picker_1_book"); mc.setScreen(null); com.newuniverse.nusmp.client.grimoire.SpellPickerClient.openForShot(true); stage = 2103; wait = 25; }
+            case 2102 -> { say("screen at the shot: " + mc.screen); shot(mc, "picker_1_book"); mc.setScreen(null); com.newuniverse.nusmp.client.grimoire.SpellPickerClient.openForShot(true); stage = 2103; wait = 25; }
             case 2103 -> {
                 shot(mc, "picker_2_wheel"); mc.setScreen(null);
                 net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.newuniverse.nusmp.grimoireone.SpellPick.Pick(0, 1));
