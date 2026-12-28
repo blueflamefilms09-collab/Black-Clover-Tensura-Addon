@@ -24,3 +24,14 @@ Figures made in Blender (models.py): water_dragon 467 faces, water_fin 22, water
 - waterball longer than 25 ticks / wrath longer than flight + 9 bring their own splash: for the film only, the server's times never reach it.
 - cradle: must follow the player (the server zone already does). The ball is Dome.glass at 0.46 r.
 - waterball: today nothing is sent when its projectile hits; the splash (burst, 1.7 blocks) is drawn and ready, but needs that one packet.
+
+## Fourth round (small repairs, ten pages)
+- The kit sheet is now 1024x512 (was 512 wide): copy sheet, figures and HqWater together, never one alone. Three feather cards at 528,344.
+- New figures, all from Blender: water_scales 449 faces, water_scale 28, water_undine 261, water_saint 635, water_mermaid 380, water_trident 87, water_god 722, water_black 752, water_fluke 157. water_god and water_black are over the 700 of the brief; the pages stay under 2300.
+- scale_mail, spirit_dive, mermaid_form, sea_dragon_god_form, black_dragon_form: like valkyrie_dress they must follow the player, turn with the body and take the limbs' angles (armR / armL / hand / handL are static and fed by the film only). Hide the form layers and the WaterProps weapons that show today. End them when the form ends: the last 15 ticks of the zone are the breaking up.
+- mermaid_form: the player's legs must be hidden, the tail stands in their place.
+- spirit_dive: the page sends no effect today; `+zone` starts at the cast, not when the form really begins. Better started by SpiritDiveForm.
+- sea_dragon_god_form: the giant is about 10 blocks high for 10 ticks, picture only; it needs room above, under a roof it goes through it.
+- sea_dragon_god_tail: one stroke from right to left across the server's cone; the server hurts everything at once, the picture takes 7 ticks.
+- torrent: the three waves run with the server's three hits at ticks 3, 6 and 9.
+- tide_lance: the server's bolt goes through what it meets; splashes at the hits are the server's bursts.

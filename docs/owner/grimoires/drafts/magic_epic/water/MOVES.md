@@ -65,3 +65,82 @@
 | 4-12 | held straight ahead | held out to the side, claw | leaning in, shaking a little | firm lunge |
 | 13-23 | slowly closes to a fist | the same | stays | the same |
 | 24 | jerks down | jerks down | nod | front knee dips |
+
+## tide_lance: the lance is thrown, not shot
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0 | already back past the ear, fist closed on the shaft | stretched to the target | turned 40 degrees right | weight on the rear leg |
+| 1-2 | whips over the shoulder, straight at the crosshair, opens at tick 1 | swings down and back | turns through, leans in 15 degrees | long step |
+| 3-13 (lance flies) | held out, palm to the front | behind the body | stays low | lunge |
+| 14 (hit) | short pull to the hip | the same | short nod | front knee dips |
+
+## scale_mail: she tears the scales out of the ground
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-9 | low and wide, palms up, lifts as if it were heavy | the same | bent 15 degrees, straightens | knees bent |
+| 9-15 (cone closes) | crosses before the chest | crosses over it | makes itself small | close together |
+| 16-19 (it locks) | thrown open to the side | thrown open | chest out | feet slam apart |
+| 23 to end | free; standing, the hands hang a little off the body | the same | upright, heavy | free |
+| end-14 to end | sinks as the scales drop, top first | the same | breathes out | standing |
+
+## torrent: three pushes, three waves
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-2 | palm at the hip | the same | twisted, low | deep |
+| 3 / 6 / 9 (the server's three hits) | pushes out flat, half a pull back between | the same, one tick later | a jolt forward each time | a short stamp each time |
+| 10-16 | both palms out, shaking | the same | leans in 12 degrees | firm lunge |
+| 17-30 | sinks | sinks | upright | standing |
+
+## spirit_dive: the spirit swims round her and goes into her
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-18 | loose, palm open to the front | the same | still, the head follows the spirit | together |
+| 18-26 (arms of the spirit close round her) | crosses before the chest | crosses over it | sinks back a little | knees soft |
+| 27-31 | thrown open | thrown open | arches back, wings break out | stretched, toes down |
+| 32-38 | takes the lance | sinks | right shoulder forward | feet hang |
+
+## point_blank_roar: a palm in the face
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0 | open hand rammed straight forward, no wind-up | grips the right wrist | leans in 20 degrees | lunge |
+| 1-3 (head bursts out, jaws open) | flung up 25 degrees by the push, stays on target | holds against it | thrown back 10 degrees | rear leg slides half a block (picture only) |
+| 4-12 | shakes, sinks | lets go | upright | standing |
+
+## mermaid_form
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-16 (in the pillar) | low, then crossed | the same | turns with the water, half a turn | together |
+| 17-19 (pillar bursts) | thrown open | thrown open | arches back | together from here on: they are the tail |
+| 23-28 | takes the trident, tip up and forward | behind the hip | right shoulder forward | tail beats, 57 ticks a beat |
+| worn | thrust as in valkyrie_dress | balances | rolls with every stroke of the tail | never apart |
+
+## sea_dragon_god_form
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-10 (the giant rises behind her) | low and wide | the same | upright, chin up | apart |
+| 10-16 (it shrinks into her) | crosses before the chest | crosses over it | curls in | bends |
+| 17-19 | thrown open | thrown open | arches back, wings open | stamp, the ring of water leaves here |
+| 21-25 | levelled, the dragon's head closes round the forearm | behind the hip | right shoulder forward | firm stance |
+
+## black_dragon_form
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-15 (in the black ball) | pressed to the chest, trembles more and more | the same | bent double | bent |
+| 16-17 (it bursts) | thrown open, fingers like claws | the same | thrown back, head up: she screams | apart, stamp |
+| 22 to end | low, claw, blue fire on the hand | the same | leans forward like an animal | bent, rear leg back |
+
+## sea_dragon_god_vortex
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-3 | hand out over the place, palm down, closes slowly | behind the hip | turned to it | standing |
+| 4-14 | fist, turns slowly with the water | the same | leans back against the pull | rear leg braced |
+| 15-19 (throat springs up) | torn up over the head, opens | swings out | follows the arm up | on the toes |
+| 20-30 | sinks | sinks | upright | standing |
+
+## sea_dragon_god_tail: the whole body is the whip
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-1 | wide to the right | the same way, across the body | wound 60 degrees right | right leg back |
+| 2-8 (the tail sweeps right to left) | swings flat to the left | leads it | turns 120 degrees to the left | left foot stays, right leg swings after |
+| 9 (fluke slams down) | both hands jerk down | the same | drops 10 degrees | knees dip |
+| 10-20 | sinks | sinks | turns back | standing |

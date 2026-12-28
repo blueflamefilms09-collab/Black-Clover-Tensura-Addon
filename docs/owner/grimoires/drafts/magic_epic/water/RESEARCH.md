@@ -40,3 +40,6 @@ Missing for the characters (ideas, nothing built): Solid's three serpent spells;
 
 ## (c) Not known
 The exact form of the lance in episode 108; a close picture of the Nest's whirlpools; how Lolopechka's attacks look in detail; some episode numbers are only approximate; any source for the Black Dragon Form.
+
+## (d) The ten pages: what comes from the story and what does not
+From the story: Point-Blank Roar, Mermaid Form (weapon and tail), Spirit Dive (halo, layered wings, spirit joins her), Sea Dragon God Form with its vortex and tail (names from the Japanese list). Own invention: Tide Lance's torn sheath of water, Scale Mail's cone of scales, Torrent's three river backs, the whole look of the Black Dragon Form. No new pictures were looked up for these ten; the notes above were used.

@@ -1,5 +1,5 @@
 package com.newuniverse.nusmp.vfx.client.flow;
 
 /** For the film only: tells the armour where the arms are, and in first person where the hand is. */
-public class WaterStage { public static void set(float[] right, float[] left, float[] hand) { HqWater.armR = right; HqWater.armL = left; HqWater.hand = hand; HqWater.prey = P; }
+public class WaterStage { public static void set(float[] right, float[] left, float[] hand, float[] handL) { HqWater.armR = right; HqWater.armL = left; HqWater.hand = hand; HqWater.handL = handL; HqWater.prey = P; }
     private static final float[] P = {5.45f, 0.72f, 34}; }
