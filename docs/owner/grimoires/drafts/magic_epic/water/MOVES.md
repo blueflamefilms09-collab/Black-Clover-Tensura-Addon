@@ -31,3 +31,37 @@
 | worn, standing | lance held low, tip rises and sinks a little | behind the hip | sways with the wings (48 ticks a beat) | feet hang, toes down when flying |
 | worn, attack | thrust: 3 ticks back past the ear, 2 ticks forward, 4 hold; sweep: from left hip to right shoulder in 5 | balances the other way | follows the shoulder 30 degrees | lunge, or both legs back in the air |
 | end | lance arm sinks, opens | sinks | relaxes | lands, knees bend |
+
+## valkyrie_dress, her own eyes (added)
+| tick | what the hands do in first person |
+|---|---|
+| 0-4 | out of sight |
+| 5-9 | come up low, crossed; water closes round them and sets as gauntlets |
+| 10-16 | held crossed under the crosshair |
+| 17-19 | thrown apart, out of the picture |
+| 21-26 | right hand back at the lower right with the lance, left stays out of sight |
+
+## waterball: she winds the dragon up and pushes it off
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-1 | comes up from the hip, palm up, elbow bent | over the palm, circling once | turns 15 degrees to the right | standing, feet apart |
+| 2-4 | level before the chest, wrist follows the turning ball | drops away | leans back 5 degrees | weight on the rear leg |
+| 5-6 (ball leaves at 4.5) | short push straight forward, palm to the front | drawn back to the hip | leans in 8 degrees | half a step |
+| 7-12 | held, then sinks | sinks | upright | standing |
+
+## cradle: she rocks the water, calm and slow
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-4 | low and wide, palm up | the same | bends 8 degrees | knees soft |
+| 5-16 | lifted sideways to shoulder height with the waves | the same | straightens | standing |
+| 17 to end-17 | free to walk and act; when standing the hand sways 6 degrees, 74 ticks a swing, with the waves | opposite sway | sways 2 degrees with it | free |
+| end-16 to end | sinks | sinks | small nod | standing |
+
+## sea_dragons_wrath: one tearing sweep, three dragons
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0 | fist down behind the hip | across the chest | twisted 30 degrees to the right, low | deep, right leg back |
+| 1-3 | torn up and forward, fingers like claws | swings out to the left | snaps forward 20 degrees (first dragon at 0, the outer two at 3) | jump to the front leg |
+| 4-12 | held straight ahead | held out to the side, claw | leaning in, shaking a little | firm lunge |
+| 13-23 | slowly closes to a fist | the same | stays | the same |
+| 24 | jerks down | jerks down | nod | front knee dips |

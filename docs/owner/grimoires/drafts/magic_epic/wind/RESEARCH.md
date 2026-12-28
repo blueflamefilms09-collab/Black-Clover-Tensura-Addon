@@ -49,3 +49,9 @@ statue.prime1studio.co.jp/bc-yuno-cmbc-02.html; gamerant.com (Boreas picture); t
 
 ## What is ours
 Taken over: which half, crown, wing, coat, cape, which weapon, how it is used. Our own: every shape is a block model with its own plate pattern; wing as a fan of blades instead of a petal; crown of square bars; no cross thorns, no starry lining, no buttons copied; the wind is painted as ink and dry brush, with leaves, turf and dust in it.
+
+## Euros and Notos, third round
+Searched again (28 Dec): chapter 305 to 307: "a recurve bow and arrow" pressed out of a great amount of mana; chapter 360: "a shield of winds that blows back oncoming attacks and enemies", spelled Notus or Notos. No source describes or shows clothing, crown or wings; the mod's own notes say the owner's pack holds only two tiny panels of them. [snippet: comicbook.com, epicdope.com, criticalhits.com.br, sportskeeda search summaries]
+Known, taken over: the weapon and what it does. OUR OWN DESIGN: everything else.
+* Euros: autumn storm, bronze, rust, moss black; slim, one heavy bow arm, quills laid back at the temples, long pointed wings, coat cut like the tail of a swallow; the arrow flies as a great swift of wind.
+* Notos: thunderhead, plum grey, ivory, jade; as broad as a gate, domed shoulders, wall round the neck, crown like a tower, six shield plates instead of wings; the great shield of wind on the dome repeats the folded wings of the one on his arm.

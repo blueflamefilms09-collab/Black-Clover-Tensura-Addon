@@ -16,3 +16,11 @@ Figures made in Blender (models.py): water_dragon 467 faces, water_fin 22, water
 - Nest: ball middle at 0.42 r, so it stands on the ground at 0.91 r while the server counts to r. The dragon swims at 1.27 r, outside the zone.
 - The thing that flies into a whirlpool in the film is film only; the server just makes it vanish.
 - Film only, not for the mod: WaterFilm, WaterStage, WaterTurn, turn.sh.
+
+## Third round (repairs, Waterball, Cradle, Wrath)
+- New figure water_gauntlet (62 faces, Blender): only for her own view in valkyrie_dress. Needs both hand places (HqWater.hand and HqWater.handL): static, fed by the film only.
+- waterball: the thing that flies is the server's own projectile. The drawing flies a fixed 16 ticks to the aim point; if it hits earlier the two lie apart, and the old projectile picture must be hidden.
+- sea_dragons_wrath: one `cast` per dragon; the server sends three (0, +18, -18 degrees, the outer two 3 ticks later). About 720 faces each, all three together 2169. The hits are the server's bursts.
+- waterball longer than 25 ticks / wrath longer than flight + 9 bring their own splash: for the film only, the server's times never reach it.
+- cradle: must follow the player (the server zone already does). The ball is Dome.glass at 0.46 r.
+- waterball: today nothing is sent when its projectile hits; the splash (burst, 1.7 blocks) is drawn and ready, but needs that one packet.

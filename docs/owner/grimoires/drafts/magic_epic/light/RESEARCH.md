@@ -47,3 +47,10 @@ New drafts, no page in the mod yet: `conviction_dark` (exclusive to dark elf Pat
 - Exact colours of the black light's rim in the anime; white follows the brief.
 - The number of swords is "countless" in canon; 24 + 1 and 26 are ours.
 - Source of the seven moon pages was not looked up.
+
+## (d) For the owner to decide
+- Patry's own swords: `storm_of_light_imperial_swords` keeps its name for now; a page of its own for Patry's swords is proposed.
+- The seven karna_* moon pages do not belong to Light Magic; proposal: a Moonlight Magic. Nothing removed.
+- `absolute_monarch` is Augustus' page, not Patry's or Lumiere's; proposal: his own Light Magic page. Nothing removed.
+- "Teleport strikes" of Patry: the mod has only `light_speed`, sorted basic because more than one character moves like that. A Patry version (he appears behind the foe, one cut) can be added on a yes.
+- `lumiere_clover_bow` is drawn as a draft and needs a page.

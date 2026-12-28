@@ -7,7 +7,7 @@ He does not move. That is the point: only one hand.
 | tick | right arm | left arm | body, head | legs |
 |---|---|---|---|---|
 | 0-4 | from the hip straight up over the head, slightly out, palm open to the front | hangs, book hand half bent in front of the belly | upright, chin up | together, still |
-| 4-14 | stays up; fingers spread a little at every row of swords | still | still; robe and hair lift 10 degrees | still |
+| 4-14 | stays up; fingers spread a little at every row of swords | still | still; head tips back 10 degrees | still |
 | 14-17 | trembles very slightly (the swords do too) | sinks to the side | head tips down 10 degrees, eyes on the foe | still |
 | 17-28 | stays up while the storm flies | still | 3 degrees back against the wind | still |
 | 28-30 | falls in one cut from up to straight forward, palm down | 15 degrees back | leans 8 degrees forward | right foot half a step ahead |
@@ -38,3 +38,20 @@ Both hands stay on the grip until the throw. In the game both arms must aim at t
 | 19-24 | follow through past the hip | 25 forward, turned 20 left | left knee bent, right leg stretched |
 | 24-27 | hang; right hand half up against the glare | jolt 4 back when it hits | holds |
 | 27-54 | sink to the sides | upright, slow | feet together |
+
+# Second set (tick by tick; "same" = as the line before). Right arm / left arm / body and head / legs
+
+## Patry: he judges, he hardly moves his feet
+**judgment (24)** 0-4 both arms rise from the hips to the side, palms up, as if lifting the swords out of the ground; head lowered | 4-5 hold | 5-6.5 right arm sweeps from the side to the front, two fingers out; left stays out | 6.5-16 right hand twitches down once for every shard (ticks 5.5, 7.2, 8.9, 10.6, 12.3, 14), shoulders still, head turns a little to the side the shard comes from | 16-24 arms sink, chin comes up. Legs: closed, the right heel lifts at tick 14.
+**divine_punishment (40)** 0-5 right arm straight up, palm to the sky, left hand on the book at the hip; head tips back 20 | 5-13 stands, fingers slowly close | 13-14 the fist drops to shoulder height: it comes | 14, 20, 26 the fist is pressed down a hand's width more, body gives 3 degrees each time | 30-40 hand opens, arm sinks. Legs: feet a shoulder apart, knees give at each stroke.
+**arrows_of_judgment (40)** 0-4 right arm sweeps up in an arc from left to right (it draws the sky open) | 4-10 held high, hand flat | 10-22 hand turns palm down and beats time in short jerks | 22-28 stays | 28-40 sinks. Body: arched 8 back until tick 10, then straight; left arm hangs slightly behind. Legs: right foot half a step back.
+**bright_judgment_whip (20)** 0-1 right hand back over the left shoulder | 1-2.6 lashes out flat to the right | 2.6-3.6 loops back up | 3.6-5.2 lashes out to the left | 5.2-6.2 straight up | 6.2-7.8 lashes down the middle | 8-12 arm stays stretched, wrist low | 12-20 sinks. Left arm goes the other way for balance. Body turns 25 right, 25 left, bends 15 forward. Legs: left foot ahead, weight follows, small step at tick 6.
+**healing_ray (46)** 0-6 right hand forward, open, a little lower than the shoulder; left hand under the right wrist | 9, 19, 29 the fingers close gently: the strips pull tight | 32-40 hand turns over and opens | 40-46 sinks. Body bends 8 towards the hurt one, head tilted. Legs: right foot ahead, still.
+**heaven_splitting_flash (26)** 0-7 palm forward, arm stretched, left hand draws back along the arm to the shoulder (it strings the points) | 7-8 body goes back 6 | 8 right arm is thrown forward, left arm flies back | 8-15 held against the push, slides back a hand's width | 15-26 sinks. Legs: wide, left ahead, back knee bent.
+**quintet_sword_of_judgment (32)** 0-5 right arm straight up | 5-12 arm goes slowly back over the head, body arches 12 back, the left arm opens to the side | 12-14 whole arm swings down to the front, body 20 forward | 14-24 held on the target | 24-32 sinks. Legs: weight back, long step with the left foot at 12-14.
+
+## Lumiere: he moves with his whole body and never stands still
+**lumiere_clover_bow (40)** 0-5 left arm to the front, fist round the grip; right hand goes to it | 5-13 right hand draws back to the cheek, elbow high; the chest turns 60 to the right | 13-15 held, trembles | 15-16 lets go, right hand flies back; he jumps with both feet on to the arrow (needs code: from here to tick 20 the player IS on the arrow, right knee deep, left hand on the shaft) | 20-26 lands in a crouch, one hand on the ground, slides 2 blocks | 26-40 stands up.
+**lamp_of_avior (44)** 0-6 right arm straight up, palm flat under the light | 6, 10.5, 14.5, 18, 21, 23.5 each jerk of the light pushes the arm down a little and he pushes it back up, knees give | 24-26 pulls the hand down to the head, body small | 26 arm and chest are thrown open, left arm too | 26-34 stays open | 34-44 sinks. Legs: from closed to wide at 26.
+**avior_lamp (15 and 18)** 0-4 right palm up beside the head, left hand points at the foe | 4-7 arm goes back behind the head, body turned 30 | 7-9 throws overarm, left arm goes down and back | 9-16 follows through past the hip | 16-26 straightens. Legs: left leg lifts at 5, steps ahead at 8.
+**protecting_light (40)** 0-3 right arm brings the sword up from the hip | 3-11 held straight up, left hand laid flat on the blade's root, light climbs | 11 a short jerk upward, on the toes | 11-14 stands, head turns to the friends on both sides | 14-30 holds | 30-40 lowers it. Legs: closed, on the toes at 11.
