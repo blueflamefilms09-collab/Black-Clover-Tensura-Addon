@@ -20,6 +20,8 @@ class DbAnimeFxTest {
         assertEquals(DbAnimeFx.Look.AFTERIMAGE, DbAnimeFx.look("instant_transmission", DbRules.Prim.RUSH));
         assertEquals(DbAnimeFx.Look.DRAGON, DbAnimeFx.look("dragon_fist", DbRules.Prim.RUSH));
         assertEquals(DbAnimeFx.Look.BIND, DbAnimeFx.look("god_bind", DbRules.Prim.BIND));
+        assertEquals(DbAnimeFx.Look.BEAM, DbAnimeFx.look("masenko", DbRules.Prim.STOP));
+        assertTrue(DbAnimeFx.orbSize(8) < DbAnimeFx.orbSize(9) && DbAnimeFx.orbSize(14) > 2f && DbAnimeFx.orbSize(100) <= 2.8f);
         assertEquals(DbAnimeFx.Look.BEAM, DbAnimeFx.look("galick_gun", DbRules.Prim.BEAM));
         assertEquals(DbAnimeFx.Look.EXPLOSION, DbAnimeFx.look("final_explosion", DbRules.Prim.DETONATE));
     }
