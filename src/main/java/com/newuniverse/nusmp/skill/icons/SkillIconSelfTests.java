@@ -24,13 +24,12 @@ public final class SkillIconSelfTests {
         SelfTests.register("skillicons.old", s -> old());
     }
 
-    /** The redesign (docs/skill_icons_v3.md) keeps every replaced picture under textures/skill_old for the client switch skillIcons.classic: the list parses and both files of every entry ship. */
+    /** The redesign (docs/skill_icons_v3.md) keeps every replaced picture under textures/skill_old for the client switch skillIcons.classic: the list parses and the new picture of every entry ships (the old ones are in the add-on Classic Looks since 7.67.0; SkillIconsForgeTest looks at those). */
     private static Result old() {
         java.util.List<String> paths = SkillIconIndex.loadOld();
         if (paths.isEmpty()) return Result.fail("skill_icons_old.json is missing or invalid");
         for (String rel : paths) {
             if (!has(SkillIconIndex.livePath(rel))) return Result.fail(rel + ": the new picture is missing");
-            if (!has(SkillIconIndex.oldPath(rel))) return Result.fail(rel + ": the pre-redesign picture is missing");
         }
         return Result.ok(paths.size() + " replaced icons keep their old picture (max " + SkillIconIndex.MAX_OLD + ")");
     }
@@ -43,7 +42,6 @@ public final class SkillIconSelfTests {
         for (String id : idx.styled()) {
             if (SkillAPI.getSkillRegistry().get(ResourceLocation.fromNamespaceAndPath("anime_multiverse", id)) == null) return Result.fail(id + " is styled but no such skill is registered");
             if (!has(SkillIconIndex.stillPath(id))) return Result.fail(id + ": the icon picture is missing");
-            if (!has(SkillIconIndex.classicPath(id))) return Result.fail(id + ": the classic copy is missing");
         }
         for (String id : idx.animated()) {
             if (!has(SkillIconIndex.stripPath(id))) return Result.fail(id + ": the animated strip is missing");

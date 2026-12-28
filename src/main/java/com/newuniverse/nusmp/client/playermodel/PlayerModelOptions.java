@@ -206,7 +206,7 @@ public final class PlayerModelOptions {
     /** True when the 4.71.0 versions of the canon devil models are drawn instead of the polished ones (the config value; false while it is not loaded). */
     public static boolean devilCanonClassic() {
         try {
-            return DEVIL_CANON_CLASSIC.get();
+            return com.newuniverse.nusmp.client.ClassicLooks.on(DEVIL_CANON_CLASSIC.get());
         } catch (IllegalStateException notLoaded) {
             return false;
         }

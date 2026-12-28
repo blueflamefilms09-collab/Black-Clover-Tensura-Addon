@@ -204,7 +204,7 @@ public final class GrimoireFloatClient {
 
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
-        boolean great = GrimoireRevampConfig.greatCovers();
+        boolean great = GrimoireRevampConfig.greatCovers() || GrimoireRevampConfig.clover() && !com.newuniverse.nusmp.client.ClassicLooks.on(true);      // the old covers are in the add-on
         if (great != com.newuniverse.nusmp.grimoire.BookPalette.fitted) {            // visual.greatCovers was switched: every picture is painted anew
             com.newuniverse.nusmp.grimoire.BookPalette.fitted = great;
             CloverBooks.clear();

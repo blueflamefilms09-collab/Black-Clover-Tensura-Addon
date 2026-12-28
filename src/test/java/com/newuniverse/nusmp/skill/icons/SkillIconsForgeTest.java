@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class SkillIconsForgeTest {
     private static final Path ASSETS = Path.of("src/main/resources/assets/anime_multiverse");
     private static final Path TEX = ASSETS.resolve("textures/skill");
-    private static final Path OLD = ASSETS.resolve("textures/skill_old");
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse/textures/skill_old");
     /** Pixel art keeps few colours; the smooth painter it replaced had 600 to 800 a 32 px icon. */
     private static final int MAX_COLOURS = 170;
 
