@@ -32,8 +32,11 @@ public final class SaiyanDamage {
 
     public static boolean casting() { return casting; }
 
-    /** Such a move may also hurt calm creatures. */
-    public static boolean castingAtCalm() { return casting && SaiyanTreeConfig.get().hitCalm; }
+    /** Such a move may also hurt this calm creature. */
+    public static boolean castingAtCalm(ServerPlayer p, LivingEntity t) { return casting && calm(p, t); }
+
+    /** Calm creatures: only with the setting, and never in a protected place. */
+    private static boolean calm(ServerPlayer p, LivingEntity t) { return SaiyanTreeConfig.get().hitCalm && p.serverLevel().mayInteract(p, t.blockPosition()); }
 
     /** Runs a Dragon Ball move; for a Saiyan its hits are Ki. */
     public static boolean asKi(ServerPlayer p, BooleanSupplier move) {
@@ -54,7 +57,7 @@ public final class SaiyanDamage {
     /** May a Saiyan's attack hurt this creature that is no player? Not pets, summons or stands; calm ones only with {@code hitCalm}. */
     static boolean mayHit(ServerPlayer p, LivingEntity t) {
         if (SongTargets.isFoe(p, t)) return true;
-        return SaiyanTreeConfig.get().hitCalm && !(t instanceof ArmorStand) && !SongTargets.isAlly(p, t) && !(t instanceof OwnableEntity o && o.getOwnerUUID() != null)
+        return calm(p, t) && !(t instanceof ArmorStand) && !SongTargets.isAlly(p, t) && !(t instanceof OwnableEntity o && o.getOwnerUUID() != null)
                 && !t.getPersistentData().hasUUID(SummonerSkill.OWNER_KEY) && !t.getPersistentData().hasUUID("nusmp_relic_owner");
     }
 

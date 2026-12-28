@@ -193,7 +193,7 @@ class SaiyanStage2RulesTest {
         for (long ticks = 1; ticks <= 100; ticks++) {
             int beats = 0;
             for (long at = 1, last = -10; at < ticks; at++) if (SaiyanPhaseRules.waveBeat(at, 0) && at - last > 10) { beats++; last = at; }
-            assertTrue(beats * SaiyanPhaseRules.waveShare(ticks) * 0.4 <= 0.521, ticks + " ticks");
+            assertTrue(beats * SaiyanPhaseRules.waveShare(ticks) * 0.4 <= 0.401, ticks + " ticks");
         }
     }
 }
