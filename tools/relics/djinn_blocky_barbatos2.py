@@ -53,4 +53,6 @@ def weapon(s):
         s.spire("weapon", (-1.8, q * 5.4, 0), 6, 1.7, -q * 32 if q > 0 else 180 + 32, ("chrome", "silver", "claw"), bend=0, n=3) if q < 0 else L("weapon", [(-1.8, 5.4, 0), (-4.2, 8, 0), (-5, 11, 0)], [1.6, .9], ["chrome", "claw"], .5)
         B("weapon", (-1.5, q * 3.6 - .6, -1.2), (1.3, q * 3.6 + .6, 1.2), "silver"); B("weapon", (3.9, min(q * .1, q * 17.2), -.12), (4.2, max(q * .1, q * 17.2), .12), "life")
         plume(s, "weapon", (-.6, q * 3.2, .8), 4, 1.5, -90 - q * 34, ("snow", "ice"), quill=False, bend=0)
-    B("weapon", (-1.1, -3, -1), (1.1, 3, 1), "moss", trim="gold"); B("weapon", (-1.9, -.9, -.7), (-.8, .9, .7), "life", (("z", 45),))
+        for k in range(3): B("weapon", (-2.5 + k * .35, q * (6.4 + k * 2.6) - .45, -.9), (-.4 + k * .35, q * (6.4 + k * 2.6) + .45, .9), "chrome", trim="gold")
+        for x, y, a in ((-2.6, 7.6, 60), (-2.4, 10.6, 74), (-.6, 14.4, 96)): plume(s, "weapon", (x, q * y, 0), 3.4, 1.7, -a if q < 0 else a - 180, ("moss", "leaf"), bend=0)
+    B("weapon", (-1.1, -3, -1), (1.1, 3, 1), "moss", trim="gold"); B("weapon", (-1.4, -1.7, -1.3), (1.4, 1.7, 1.3), "ram", trim="chrome"); B("weapon", (-1.9, -.9, -.7), (-.8, .9, .7), "life", (("z", 45),))
