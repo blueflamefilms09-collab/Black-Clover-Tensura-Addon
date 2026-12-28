@@ -286,15 +286,16 @@ final class DragonBallShots {
 
     // ---------------------------------------------------------------- the branch wish, spoken in the chat to Super Shenron (CLIENTSHOT_DB=wish)
     private static void wish() {
-        cmd(60, "gamemode creative @s", "clear @s", "tp @s " + X + " " + Y + " " + Z + " 0 0", "multiverse dragonballs unlock super", "saiyan tree set @s primal_king");
-        cmd(10, "saiyan form super_saiyan_4");
-        op(60, SaiyanNet.OP_FORM_TOGGLE);
-        wishShot("0_before", "primal_king");
+        cmd(60, "gamemode creative @s", "clear @s", "tp @s " + X + " " + Y + " " + Z + " 0 0", "multiverse dragonballs unlock super", "saiyan tree set @s elite_saiyan");
         run(60, mc -> ClientShot.onServer(mc, mc.player, sp -> {
             for (int i = 1; i <= 7; i++) sp.getInventory().add(new ItemStack(DbItems.ball(BallSet.SUPER, i)));
             var no = DbManager.trySummon(sp, BallSet.SUPER);
             if (no != null) ClientShot.say("wish: no dragon: " + no.getString());
         }));
+        say("I wish to become a primal saiyan", "0_too_early_refused", "elite_saiyan");
+        cmd(100, "saiyan tree set @s primal_king");
+        cmd(20, "skilltest refill @s", "skilltest cooldowns @s", "saiyan form super_saiyan_4");
+        op(50, SaiyanNet.OP_FORM_TOGGLE);
         say("I wish to become a primal king saiyan", "1_same_refused", "primal_king");
         say("I wish to become a divine saiyan", "2_lower_tier_refused", "primal_king");
         say("I wish to become an ultra ego saiyan", "3_ultra_ego", "ultra_ego_saiyan");
