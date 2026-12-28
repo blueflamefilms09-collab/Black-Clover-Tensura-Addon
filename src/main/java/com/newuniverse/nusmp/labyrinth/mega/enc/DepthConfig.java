@@ -18,7 +18,7 @@ public final class DepthConfig {
     public static final ModConfigSpec.BooleanValue THREAT_MATCH;         // 7.27.0: Threat Match (ThreatMatchEvents)
     public static final ModConfigSpec.DoubleValue MATCH_SHARE, MATCH_HEALTH_CAP, MATCH_DAMAGE_SHARE, MATCH_DAMAGE_CAP, MATCH_DROP_SHARE, MATCH_GUARD_EP, MATCH_EP_PER_FLOOR;
 
-    public static final ModConfigSpec.BooleanValue GUARANTEED_SQUADS, ELITES, KEY_EVERY_FLOOR, EARNED_STAIRS, NO_FLIGHT, OVERSTAY, PATHS;   // 7.34.0: no skipping (goal.DungeonGoals, goal.DungeonFlight, lockdown.GuaranteedSquads, FloorElite)
+    public static final ModConfigSpec.BooleanValue GUARANTEED_SQUADS, ELITES, KEY_EVERY_FLOOR, EARNED_STAIRS, NO_FLIGHT, OVERSTAY, PATHS, PATH_HALL;   // 7.34.0: no skipping (goal.DungeonGoals, goal.DungeonFlight, lockdown.GuaranteedSquads, FloorElite)
     public static final ModConfigSpec.DoubleValue ELITE_HEALTH, ELITE_DAMAGE, PATH_WEAK_HEALING, PATH_WATCHED;
     public static final ModConfigSpec.IntValue STAIRS_MINUTES, KEY_MOVES, OVERSTAY_MAX;
 
@@ -102,6 +102,8 @@ public final class DepthConfig {
                 .define("noFlight", true);
         PATHS = b.comment("Safe, hard and cursed paths: at the stairs a player picks how to go on. Hard and cursed floors have an elite in every squad and more gear in chests, and give a penalty until the next boss floor. false = one plain way down, as before.")
                 .define("paths", true);
+        PATH_HALL = b.comment("The choice of a path opens Veldanava's hall. false = lines to click in chat, with 15 seconds to choose.")
+                .define("pathHallScreen", true);
         PATH_WEAK_HEALING = b.comment("The penalty of a hard path: all healing is this much weaker (0.25 = a quarter less).")
                 .defineInRange("pathWeakerHealing", 0.25, 0.0, 1.0);
         PATH_WATCHED = b.comment("The curse of being watched: monsters notice the player from this many times as far.")

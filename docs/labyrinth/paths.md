@@ -1,6 +1,6 @@
 # Safe, hard and cursed paths (7.67.0)
 
-Step 2 of `docs/owner/dungeon_rework_2_plan.md`. On open stairs the player is asked in chat how to go on: click a line, or stand still for 15 seconds for the safe path. No choice on the way into or out of a boss floor (every 10th).
+Step 2 of `docs/owner/dungeon_rework_2_plan.md`. On open stairs Veldanava's hall opens with the paths (`hall/HallServer.paths`): the chosen one leads down when the hall has closed, Esc stays on the floor until the player steps on the stairs again. With `noSkipping.pathHallScreen = false`, or for a player whose game cannot show it, the lines in chat are used: click one, or stand still for 15 seconds for the safe path. No choice on the way into or out of a boss floor (every 10th).
 
 | Path | The next floor | Penalty, until the next boss floor is behind the player |
 |---|---|---|

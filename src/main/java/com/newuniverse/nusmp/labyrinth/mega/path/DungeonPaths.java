@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.path;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.newuniverse.nusmp.NUSMP;
+import com.newuniverse.nusmp.hall.HallServer;
 import com.newuniverse.nusmp.labyrinth.Labyrinth;
 import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
 import com.newuniverse.nusmp.labyrinth.mega.Room;
@@ -66,6 +67,9 @@ public final class DungeonPaths {
         final Curse curse;
         long seen;
         Path pick;
+        /** The hall is open (or was closed without a choice, {@code stay}): no countdown then. {@code go}: when the way opens, so the hall can close first. */
+        boolean hall, stay;
+        long go;
 
         Ask(int sector, long since, Curse curse) {
             this.sector = sector;
@@ -129,10 +133,16 @@ public final class DungeonPaths {
         Ask a = ASKED.get(p.getUUID());
         if (a == null || a.sector != s.id || now - a.seen > GONE) {
             ASKED.put(p.getUUID(), a = new Ask(s.id, now, PathRules.offersCursed(t.seed, t.firstFloor(), deep(p)) ? PathRules.curse(t.seed, t.firstFloor()) : null));
-            offer(p, a.curse, t.firstFloor());
+            a.hall = DepthConfig.get(DepthConfig.PATH_HALL) && HallServer.paths(p, (int) Math.round(100 * DepthConfig.get(DepthConfig.PATH_WEAK_HEALING)), a.curse == null ? null : a.curse.id(), PathRules.bossFloor(t.firstFloor()), false);
+            if (!a.hall) offer(p, a.curse, t.firstFloor());
         }
         a.seen = now;
         long left = WAIT - (now - a.since);
+        if (a.pick != null && now < a.go) return false;
+        if (a.pick == null && a.hall) {
+            if (a.stay && now % 20 < 4) p.displayClientMessage(text(GoalText.PATH_STAY).withStyle(ChatFormatting.GRAY), true);
+            return false;
+        }
         if (a.pick == null && left > 0) {
             if ((left + 19) / 20 != (left + 23) / 20) p.displayClientMessage(text(GoalText.PATH_WAIT, (left + 19) / 20).withStyle(ChatFormatting.GRAY), true);
             return false;
@@ -172,6 +182,20 @@ public final class DungeonPaths {
             if (path != Path.SAFE) line.append(" ").append(penalty(path, curse, floor).withStyle(st -> st.withColor(ChatFormatting.RED).withBold(false)));
             p.sendSystemMessage(line);
         }
+    }
+
+    /** The choice made in the hall; the way opens when its closing animation is over. False: the player no longer stands on the stairs. */
+    public static boolean fromHall(ServerPlayer p, String path) {
+        Path x = named(Path.values(), path, null);
+        if (x == null || pick(p, x) == 0) return false;
+        ASKED.get(p.getUUID()).go = p.serverLevel().getGameTime() + 38;
+        return true;
+    }
+
+    /** The hall was closed without a choice: the player stays on this floor until they step on the stairs again. */
+    public static void left(ServerPlayer p) {
+        Ask a = ASKED.get(p.getUUID());
+        if (a != null) a.stay = true;
     }
 
     // ------------------------------------------------------------------ the penalties

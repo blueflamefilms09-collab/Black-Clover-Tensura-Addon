@@ -35,6 +35,9 @@ jobs:
         if: contains(github.event.head_commit.message, '[with-rpg]')
         run: |
           mkdir -p run/server/mods
+          # RPG System needs a newer Tensura and Architectury than the mod is built against; the swap is for this run only
+          sed -i 's/tensura-reincarnated-643695:8098859/tensura-reincarnated-643695:9476869/; s#"curse.maven:architectury-api-419699:5786327"#files("/tmp/architectury.jar")#' build.gradle
+          curl -fsSL -o /tmp/architectury.jar "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar"
           curl -fsSL -o run/server/mods/tensurarpg.jar https://www.cursemaven.com/curse/maven/x-1732877/9852659/x-1732877-9852659.jar
           python3 - <<'PY'
           import json, urllib.request

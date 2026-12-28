@@ -10,7 +10,7 @@ import java.util.List;
  */
 public final class ModeLadderConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, THREE;
+    public static final ModConfigSpec.BooleanValue ENABLED, THREE, HALL;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> EXTRA, HELL, HEAVEN;
     public static final ModConfigSpec.IntValue MAX_STEP;
 
@@ -28,6 +28,7 @@ public final class ModeLadderConfig {
                 + "lord_of_gluttonous_greed lord_of_slothful_weight lord_of_green_eyed_envy lord_of_empty_vanity lord_of_the_twin_rings mephisto themis all_fiction");
         HEAVEN = skills(b, "heavenSkills", "Holding one of these skills puts a player on Heaven (Hell wins when both apply).", "sandalphon israfil jibril solomon hercules seifort_holy_judgement holy_emperor wizard_king spirit_lord "
                 + "one_for_all_plus_ultra the_almighty the_visionary");
+        HALL = b.comment("/multiverse mode, and a boss that opens a higher difficulty, open Veldanava's hall with the four difficulties. false = only the lines in chat, as before 7.67.0.").define("hallScreen", true);
         b.pop();
         SPEC = b.build();
     }
@@ -42,6 +43,7 @@ public final class ModeLadderConfig {
         try { return v.get(); } catch (IllegalStateException notLoaded) { return v.getDefault(); }
     }
 
+    public static boolean hall() { return get(HALL); }
     public static boolean three() { return get(THREE); }
     public static List<? extends String> list(ModConfigSpec.ConfigValue<List<? extends String>> v) { return get(v); }
     public static boolean enabled() { return get(ENABLED); }
