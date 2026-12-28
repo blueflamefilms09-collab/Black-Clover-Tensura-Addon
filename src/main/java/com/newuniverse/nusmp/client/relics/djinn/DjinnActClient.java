@@ -144,6 +144,18 @@ public final class DjinnActClient {
         return a == null ? 1f : Math.max(0.01f, a.weapon(CLOCK));
     }
 
+    /**
+     * Once a Full Equip of the second look is on, the skin's outer layer (jacket, sleeves, trousers) is not drawn: it is thicker than the bands between the plates and showed through them.
+     * The game sets these flags anew for every player it draws, so nothing has to be put back.
+     */
+    static void underArmour(net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) {
+        Snap s = DjinnClientState.of(e.getEntity().getId());
+        if (s.phase() < 3 || s.djinn() == null || DjinnMeshes.setOf(s.djinn(), s.dark()) != DjinnLook.BLENDER) return;
+        if (s.prev() < 3 && e.getEntity().level().getGameTime() - s.since() < 40) return;       // still being put on
+        PlayerModel<?> m = e.getRenderer().getModel();
+        m.jacket.visible = m.leftSleeve.visible = m.rightSleeve.visible = m.leftPants.visible = m.rightPants.visible = false;
+    }
+
     /** First person: the game draws no body, so the bolts and the water are drawn round the player's place here. */
     static void onLevel(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;

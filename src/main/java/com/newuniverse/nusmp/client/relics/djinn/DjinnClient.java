@@ -59,6 +59,7 @@ public final class DjinnClient {
         NeoForge.EVENT_BUS.addListener(DjinnGrand::onLevel);
         NeoForge.EVENT_BUS.addListener(DjinnFirstPerson::onRenderHand);
         NeoForge.EVENT_BUS.addListener(DjinnClient::onTooltip);
+        NeoForge.EVENT_BUS.addListener(DjinnActClient::underArmour);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { DjinnClientState.clear(); DjinnAmbient.clear(); DjinnGui.clear(); });
     }
 
