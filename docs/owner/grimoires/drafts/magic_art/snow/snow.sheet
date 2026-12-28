@@ -1,0 +1,18 @@
+# page part dur size len [tint]
+attribute_bolt cast 12 0.9 18
+attribute_bolt burst 20 1.8 9
+attribute_cut cast 18 1.2 9
+attribute_field zone 120 4.8 9
+attribute_domain zone 34 2.1 2.4
+attribute_guard burst 180 1.0 0
+snow_drift cast 24 1.0 10
+frost_crystal zone 200 4.5 9
+whiteout zone 50 7 0
+miniature_snow_garden zone 80 5 9
+snow_barrier zone 80 5 0
+snow_binding zone 60 1.0 8
+snow_powder_burst zone 24 3.5 0
+snowball_barrage cast 12 0.6 16
+snowball_barrage burst 20 1.12 9
+frostbite_wind cast 22 2.0 8
+snow_avalanche zone 44 7 10

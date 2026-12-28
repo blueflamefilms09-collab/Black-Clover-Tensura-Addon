@@ -1,0 +1,13 @@
+attribute_bolt SONG_FX3=burst*1.7:20 +cast@36:22
+attribute_cut SONG_FX1=cast:30
+attribute_field SONG_FX2=zone
+attribute_domain SONG_RING=zone:36 SONG_FX3=hide
+attribute_guard SONG_NOTES=zone:180
+song_choir SONG_FX2=zone:40
+song_metronome SONG_FX2=front
+song_harmony SONG_RING=zone:34 SONG_NOTES=burst:60
+song_finale SONG_FX3=burst:50 SONG_RING=zone:45 SONG_NOTES=hide
+heal_lullaby SONG_NOTES=burst:70 SONG_RING=zone*2.7:60 ELF_CIRCLE=hide
+mother_lullaby SONG_RING=zone SONG_NOTES=frontburst:40 DREAM_TRANSITION=hide
+song_forte_bubbles SONG_FX1=cast SONG_FX3=burst*1.5:24
+song_silver_spiral SONG_FX1=cast:30

@@ -1,0 +1,16 @@
+# the casting circle of this book is SOUND_FX1 (feet to eye): hidden where the page sends no line; where it does, the drawing itself makes a small wind-up of it
+attribute_bolt SOUND_FX1=hide SOUND_FX3=burst*1.5 +cast@24:10
+attribute_cut SOUND_FX1=cast
+attribute_field SOUND_FX1=hide SOUND_FX2=zone
+attribute_domain SOUND_FX1=hide SOUND_FX3=burst
+attribute_guard SOUND_FX1=hide SOUND_FX2=hide +zone:180
+sound_speaker SOUND_FX1=hide SOUND_FX3=frontburst
+sound_silence SOUND_FX1=hide SOUND_FX2=zone
+sound_resonance SOUND_FX1=hide SOUND_FX3=burst
+sound_boom SOUND_FX1=cast SOUND_FX3=burst
+tuning_fork_strike SOUND_FX1=cast SOUND_FX3=burst*1.6
+piercing_shriek SOUND_FX1=cast
+sonic_echolocation SOUND_FX1=hide SOUND_FX2=zone*5.6:40
+bass_drop SOUND_FX1=hide SOUND_FX3=burst*1.2
+subsonic_lance SOUND_FX1=cast
+sound_barrier SOUND_FX1=hide SOUND_FX3=hide +zone*4.5:60
