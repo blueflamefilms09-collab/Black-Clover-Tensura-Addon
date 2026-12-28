@@ -137,10 +137,10 @@
  },
  "aurora_tonic_tray": {
   "class": "club",
-  "fraction": 0.204,
+  "fraction": 0.139,
   "source": "gripxyz",
   "x": -0.296,
-  "y": 2.455,
+  "y": 1.409,
   "z": -0.36
  },
  "axe_of_the_crimson_saint": {
@@ -164,7 +164,7 @@
   "fraction": 0.178,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 12.452,
+  "y": 18.868,
   "z": 0.0
  },
  "bastion_aegis": {
@@ -425,10 +425,10 @@
  },
  "bone_lance": {
   "class": "spear",
-  "fraction": 0.296,
+  "fraction": 0.311,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 60.712,
+  "y": 78.314,
   "z": 0.0
  },
  "book_of_mispells": {
@@ -577,10 +577,10 @@
  },
  "club_of_rot": {
   "class": "club",
-  "fraction": 0.206,
+  "fraction": 0.219,
   "source": "gripxyz",
   "x": -0.1,
-  "y": -12.201,
+  "y": -7.408,
   "z": -0.043
  },
  "communication_magic_device": {
@@ -921,10 +921,10 @@
  },
  "deepwatch_harpoon": {
   "class": "spear",
-  "fraction": 0.27,
+  "fraction": 0.301,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 53.91,
+  "y": 74.896,
   "z": 0.0
  },
  "deliverance": {
@@ -969,10 +969,10 @@
  },
  "demon_shovel": {
   "class": "club",
-  "fraction": 0.385,
+  "fraction": 0.397,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 40.541,
+  "y": 42.549,
   "z": 0.0
  },
  "demon_slasher_katana": {
@@ -1009,10 +1009,10 @@
  },
  "direwolf_fang_spear": {
   "class": "spear",
-  "fraction": 0.267,
+  "fraction": 0.299,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 44.068,
+  "y": 63.675,
   "z": 0.0
  },
  "disintegration_dagger": {
@@ -1753,10 +1753,10 @@
  },
  "elders_spear": {
   "class": "spear",
-  "fraction": 0.3,
+  "fraction": 0.33,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 62.2,
+  "y": 60.651,
   "z": 0.0
  },
  "elsdocia": {
@@ -1897,10 +1897,10 @@
  },
  "gae_bolg_heartseeker": {
   "class": "spear",
-  "fraction": 0.27,
+  "fraction": 0.29,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 64.2,
+  "y": 84.736,
   "z": 0.0
  },
  "gamblers_grimoire_page": {
@@ -1993,10 +1993,10 @@
  },
  "gungnir_the_unerring": {
   "class": "spear",
-  "fraction": 0.306,
+  "fraction": 0.309,
   "source": "gripxyz",
   "x": -0.036,
-  "y": 68.052,
+  "y": 80.314,
   "z": -0.158
  },
  "hakurou_school_practice_katana": {
@@ -2649,10 +2649,10 @@
  },
  "legendary_spear": {
   "class": "spear",
-  "fraction": 0.27,
+  "fraction": 0.312,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 89.64,
+  "y": 124.72,
   "z": 0.0
  },
  "legendary_spear__bruenack": {
@@ -2873,10 +2873,10 @@
  },
  "lightworkers_scepter": {
   "class": "club",
-  "fraction": 0.303,
+  "fraction": 0.309,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 47.257,
+  "y": 47.537,
   "z": 0.0
  },
  "liquid_sword": {
@@ -2889,10 +2889,10 @@
  },
  "lizardman_scouts_spear": {
   "class": "spear",
-  "fraction": 0.303,
+  "fraction": 0.337,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 50.889,
+  "y": 67.039,
   "z": 0.0
  },
  "lokis_scepter": {
@@ -3281,10 +3281,10 @@
  },
  "rems_morning_star": {
   "class": "club",
-  "fraction": 0.179,
+  "fraction": 0.271,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 16.397,
+  "y": 38.191,
   "z": 0.0
  },
  "requiem_stand_arrow": {
@@ -3305,10 +3305,10 @@
  },
  "rift_breaker": {
   "class": "spear",
-  "fraction": 0.503,
+  "fraction": 0.421,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 103.9,
+  "y": 92.188,
   "z": 0.0
  },
  "rimefang_dagger": {
@@ -3777,10 +3777,10 @@
  },
  "stick_of_youth": {
   "class": "club",
-  "fraction": 0.166,
+  "fraction": 0.165,
   "source": "gripxyz",
   "x": 1.33,
-  "y": 15.205,
+  "y": 27.008,
   "z": 0.862
  },
  "stormcaller_staff": {
@@ -5649,10 +5649,10 @@
  },
  "valkarins_stormlance": {
   "class": "spear",
-  "fraction": 0.289,
+  "fraction": 0.262,
   "source": "gripxyz",
   "x": 0.009,
-  "y": 63.637,
+  "y": 68.91,
   "z": 0.012
  },
  "valkyrie_drill_lance": {
@@ -6705,10 +6705,10 @@
  },
  "willbreaker": {
   "class": "hammer",
-  "fraction": 0.12,
+  "fraction": 0.183,
   "source": "gripxyz",
   "x": -0.003,
-  "y": 13.548,
+  "y": 27.208,
   "z": 0.0
  },
  "windcutter": {
@@ -6769,10 +6769,10 @@
  },
  "zephyrs_sigh": {
   "class": "spear",
-  "fraction": 0.286,
+  "fraction": 0.394,
   "source": "gripxyz",
   "x": 0.107,
-  "y": 6.222,
+  "y": 6.129,
   "z": 0.0
  },
  "zogratis_hourglass": {

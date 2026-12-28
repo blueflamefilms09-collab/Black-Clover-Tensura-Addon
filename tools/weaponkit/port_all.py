@@ -18,13 +18,17 @@ HOLD = {"vassal_book": (4, -24)}                                         # mesh 
 THIN = {"ackerman_twin_blades": (1.5, 3, 1), "brooch_pin": (1.6, 3, 1), "broodqueens_stinger": (1.8, 3, 1), "contingency_plan": (1.5, 3, 1), "dragon_force_twin_fangs": (1.3, 3, 1), "gate_scavengers_knife": (1.9, 3, 1),
         "genin_academy_kunai": (1.6, 3, .96), "primordial_hearth_blade": (1.4, 3, 1), "requiem_stand_arrow": (1.4, 2.6, 1), "the_stabshroom": (2.1, 3, 1), "thorn_princess_stiletto": (2.9, 3, 1), "vassal_projectile": (1.4, 3, 1)}
 LIKE = {"spirit_of_boreas": ("magic_emperors_black_halberd", 1.07)}         # a new kind of weapon: placed and held like that one, this many times as long
-FP = {"spirit_of_boreas": (0, 82.453, -40), "buster_sword": (-.003, 22, -32),
+FP = {"spirit_of_boreas": (0, 82.453, -40), "stick_of_youth": (30.93, 51.38, 8.95), "bone_lance": (50.91, 119.94, 24.19), "deepwatch_harpoon": (51.32, 127.12, 25.38), "direwolf_fang_spear": (46.87, 97.18, 19.49), "elders_spear": (103.13, 141.41, 51.26), "gae_bolg_heartseeker": (57.49, 148.07, 28.18), "gungnir_the_unerring": (53.27, 141.18, 26.2), "legendary_spear": (68.86, 189.28, 34.86), "lizardman_scouts_spear": (39.85, 97.26, 19.55), "rift_breaker": (53.52, 115.36, 24.42), "valkarins_stormlance": (67.8, 137.37, 28.2), "zephyrs_sigh": (26.79, 19.54, 13.34),
+      "willbreaker": (51.18, 27.21, -17.06), "aurora_tonic_tray": (-3.3, -2.59, -4.86), "axel_frontier_club": (0, 18.87, -10.64), "club_of_rot": (5.12, -7.74, -7.87), "demon_shovel": (22.56, 42.45, 0), "lightworkers_scepter": (16.38, 47.01, -24.57), "rems_morning_star": (-19.78, -1.1, 11.81),
+      "buster_sword": (-.003, 22, -32),
       "doom_hammer": (17.06, -39.59, -17.06), "familia_smiths_mace": (0.0, 20.8, -9.89), "mjolnir": (19.52, 15.39, 0.0), "sage_forge_hammer": (39.72, 32.84, -39.72), "starsplitter_hammer": (108.76, 99.03, 0.0), "the_legacy": (56.22, 33.35, -28.13), "the_librarians_maul": (52.11, 39.08, -8.69), "time_hammer": (61.33, 16.64, -14.94), "vanguard_hammer": (24.2, 27.02, -14.61), "vassal_hammer": (37.24, 36.78, -27.93)}                              # held here in your own view, so the whole weapon head is on the screen
-RIG = {"vassal_chain": ("chain", 44, (0, 44)), "rems_morning_star": ("chain", 64, (0, 64)), "vassal_whip": ("lash", 46, None), "starlight_whip": ("lash", 46, None), "anheteps_sunscourge": ("lash", 46, None)}
+RIG = {"vassal_chain": ("chain", 44, (0, 44)), "vassal_whip": ("lash", 46, None), "starlight_whip": ("lash", 46, None), "anheteps_sunscourge": ("lash", 46, None)}
 from swords_ref import R as REF                                          # remade after the anime
 from clover import R as CLOVER                                           # the Black Clover weapons after the anime (owner's yes, 2026-12-26)
 from maces import R as MACES, LORE                                       # the ten hammers and maces, at their lore sizes (owner's yes, 2026-12-27)
-RS.update(REF); RS.update(CLOVER); RS.update(MACES)
+import maces2, poles2                                                            # 169 to 174 and 176 ; twelve spears (poles2). Owner's yes, 2026-12-28
+LORE = {**LORE, **maces2.LORE, **poles2.LORE}; RS.update(REF); RS.update(CLOVER); RS.update(MACES); RS.update(maces2.R); RS.update(poles2.R)
+HANG = {"rems_morning_star"}                                              # the chain hangs by gravity (client/motion/HangMath.java)
 RS.pop("valkyrie_drill_lance", None)                                     # keeps its original look: the owner's word
 #            made in Blender (tools/blender/relic_redo.py) or repaired (clover_fix.py) and put in by port_blender.py
 BLENDER = {"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "zogratis_hourglass", "elsdocia", "elsdocia_legacy"}
@@ -59,7 +63,7 @@ def recipe(i):
 def groups(w, i):
     """(first, last, point, axis, speed) of the pieces that turn. Sparks circle a straight weapon; on bows, shields, whips and curved blades they stay where they are (they would sweep through the hand)."""
     k = classes[i]
-    if i in RIG: return []
+    if i in RIG or i in HANG: return []
     out = [(a, b, at, (0, 0, 1) if k == "shield" else axis, sp) for a, b, at, axis, sp in getattr(w, "spins", [])]
     if k in ("bow", "crossbow"): out = [(a, b, at, (1, 0, 0) if k == "bow" else axis, sp * .5) for a, b, at, axis, sp in out]
     m = [n for n, q in enumerate(w.q) if q[0] == "motes"]
@@ -150,7 +154,8 @@ def port(i):
             out.append(" ".join(["q", str(layer)] + ["%.3f %.3f %.3f %.3f %.3f" % (*x, u[0] / 2, u[1] / 2) for x, u in zip(v, uv)] + ["%.4f %.4f %.4f" % tuple(k)]))
             if parts and parts[-1][0] == part: parts[-1][2] += 1
             else: parts.append([part, n, 1])
-        if i in RIG: out += ["# part %s %d %d" % tuple(x) for x in parts]
+        if i in HANG: out += maces2.hang_lines(w, tr, qs)
+        if i in RIG or i in HANG: out += ["# part %s %d %d" % tuple(x) for x in parts]
         assert len(qs) <= 1500, (i, len(qs)); most = max(most, len(qs))
         open(os.path.join(MESH, i + st + ".txt"), "w").write("\n".join(out) + "\n")
     w.glow[w.glow[..., 3] == 0] = 0

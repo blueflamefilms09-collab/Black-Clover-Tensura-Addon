@@ -1,5 +1,10 @@
 package com.newuniverse.nusmp.client.motion;
 
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
 /**
  * Why: the ball of a morning star must hang from its haft, not float in the shape it was modelled in. A chain of points in the world (blocks): point 0 is the haft's end, the last one the ball.
  * Gravity pulls them, the links keep their length, and because the points live in the world the ball stays behind when the hand moves and swings through. Pure maths, no Minecraft class.
@@ -17,6 +22,46 @@ public final class HangMath {
     public static final int PASSES = 10;
     /** The haft's end moved further than this in one frame: a teleport or another camera, the chain hangs anew. */
     public static final float JUMP = 1.5f;
+
+    /** A chain drawn longer than this (blocks) is not in a hand but in a menu. */
+    public static final float LONGEST = 4f;
+    private static final Vector3f A = new Vector3f(), B = new Vector3f(), AT = new Vector3f();
+    private static final Matrix4f LINEAR = new Matrix4f();
+    private static final Quaternionf Q = new Quaternionf();
+
+    /** The modelled chain as {@code base} draws it: link i's start in {@link #A}, its end in {@link #B}. */
+    private static void link(SwingRig rig, int i, Matrix4f base) {
+        base.transformPosition(rig.px[i], rig.py[i], rig.pz[i], A);
+        boolean ball = i + 1 == rig.n;
+        base.transformPosition(ball ? rig.hangX : rig.px[i + 1], ball ? rig.hangY : rig.py[i + 1], ball ? rig.hangZ : rig.pz[i + 1], B);
+    }
+
+    /** Fills {@code len} with the links' lengths in blocks and returns their sum. Render thread only, like {@link #bones}. */
+    public static float lengths(SwingRig rig, Matrix4f base, float[] len) {
+        float sum = 0f;
+        for (int i = 0; i < rig.n; i++) {
+            link(rig, i, base);
+            sum += len[i] = A.distance(B);
+        }
+        return sum;
+    }
+
+    /** The bone matrices: each link turned the short way from where it was modelled to where the chain runs now, one after the other from the haft's end. */
+    public static void bones(SwingRig rig, float[] pos, Matrix4f base, Matrix3f baseN, Matrix4f[] mat, Matrix3f[] nrm) {
+        LINEAR.set(base).setTranslation(0f, 0f, 0f);
+        base.transformPosition(rig.px[0], rig.py[0], rig.pz[0], AT);
+        for (int i = 0; i < rig.n; i++) {
+            link(rig, i, base);
+            float len = A.distance(B);
+            B.sub(A);
+            int k = i * 3;
+            A.set(pos[k + 3] - pos[k], pos[k + 4] - pos[k + 1], pos[k + 5] - pos[k + 2]);
+            Q.rotationTo(B, A);
+            mat[i].translation(AT).rotate(Q).mul(LINEAR).translate(-rig.px[i], -rig.py[i], -rig.pz[i]);
+            nrm[i].rotation(Q).mul(baseN);
+            AT.add(A.normalize(len));
+        }
+    }
 
     /** The chain at rest: straight down. {@code pos} = x y z per point relative to point 0, n + 1 points. */
     public static void rest(float[] pos, float[] vel, int n, float[] len) {

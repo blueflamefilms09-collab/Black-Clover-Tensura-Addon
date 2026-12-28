@@ -455,6 +455,19 @@ add(du + "mega_path_hard", du + "mega", "The Long Way Down", "\"Left is safe. Ri
     "minecraft:iron_boots", ev("mega.path", arg="hard"), xp=30)
 add(du + "mega_path_cursed", du + "mega_path_hard", "Signed in Blood", "\"The dungeon always pays. It also always collects.\" - an old dungeon explorer. Take a cursed path in the Mega-Dungeon.",
     "minecraft:crying_obsidian", ev("mega.path", arg="cursed"), frame="goal", xp=80)
+# 7.68.0: carved clues and five new puzzle kinds (labyrinth.mega.puzzle)
+add(du + "mega_clue", du + "mega", "Read the Room, Then the Next", "\"The one who built this wanted you to look around first.\" - an old dungeon explorer. Read a carving that belongs to a puzzle in another room of the Mega-Dungeon.",
+    "minecraft:chiseled_stone_bricks", ev("mega.clue"), xp=20)
+add(du + "mega_ice_path", du + "mega_clue", "Cold Feet", "\"Do not fight the ice. Ask it where it is going.\" - an old dungeon explorer. Solve an Ice Path in the Mega-Dungeon.",
+    "minecraft:packed_ice", ev("mega.puzzle", arg="ice_path"), xp=30)
+add(du + "mega_boulder_room", du + "mega_clue", "Push Your Luck", "\"Think first. The boulder will not say sorry.\" - an old dungeon explorer. Solve a Boulder Room in the Mega-Dungeon.",
+    "minecraft:mossy_cobblestone", ev("mega.puzzle", arg="boulder_room"), xp=30)
+add(du + "mega_portal_maze", du + "mega_clue", "Been Here Before", "\"I walked through nine doors and met myself twice.\" - an old dungeon explorer. Solve a Portal Maze in the Mega-Dungeon.",
+    "minecraft:obsidian", ev("mega.puzzle", arg="portal_maze"), xp=30)
+add(du + "mega_water_board", du + "mega_clue", "Down the Drain", "\"Water never lies about where it wants to go.\" - an old dungeon explorer. Solve a Water Board in the Mega-Dungeon.",
+    "minecraft:water_bucket", ev("mega.puzzle", arg="water_board"), xp=30)
+add(du + "mega_three_spirits", du + "mega_clue", "Two of Them Lied", "\"One of us is honest. It is not me.\" - a spirit of the dungeon. Solve the riddle of the Three Spirits in the Mega-Dungeon.",
+    "minecraft:soul_lantern", ev("mega.puzzle", arg="three_spirits"), xp=30)
 # 7.36.0: the Overstay Boss (labyrinth.mega.overstay)
 add(du + "mega_overstay_escape", du + "mega", "Run, Adventurer", "\"Do not look back. If you can hear its claws, you are still alive.\" - Ryu Lion. Take the stairs while the Juggernaut hunts your floor.",
     "minecraft:leather_boots", ev("mega.overstay_escape"), frame="goal", xp=80, chat=True)

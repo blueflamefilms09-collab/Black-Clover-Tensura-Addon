@@ -5,6 +5,7 @@ import com.newuniverse.nusmp.boss.rules.BossIdentity;
 import com.newuniverse.nusmp.quests.NusmpEvents;
 import com.newuniverse.nusmp.skill.BlackCatArtSkill;
 import com.newuniverse.nusmp.skill.BlackCatSkills;
+import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkill;
@@ -126,6 +127,12 @@ public final class BlackCatArts {
         else if (p.tickCount % 20 == 0 && !prowling(p)) VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.CAT_STORM_CHARGE, p, p.position(), VIOLET, 24, s.charges);
     }
 
+    /** What a dodge looks and sounds like, without its rules (also {@code /blackcat reflex}). */
+    static void reflexLook(ServerPlayer p, net.minecraft.world.phys.Vec3 foe) {
+        VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_REFLEX.ordinal(), p.position(), foe, VIOLET, 25, 1.0F, p.getId(), p.getRandom().nextLong()));
+        sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 0.7F, 1.7F);
+    }
+
     /** Cat Reflex: true when the hit misses. Only blows of somebody, never the void or a command. */
     static boolean dodge(ServerPlayer p, DamageSource source, float amount) {
         if (amount <= 0 || source.getEntity() == null || source.getEntity() == p || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || p.invulnerableTime > 10) return false;
@@ -135,8 +142,7 @@ public final class BlackCatArts {
         long now = p.level().getGameTime();
         if (!BlackCatRules.ready(now, s.reflexAt, c.reflexWaitSeconds * 20L) || p.getRandom().nextDouble() >= c.reflexChance || !has(p, BlackCatSkills.CAT_REFLEX)) return false;
         s.reflexAt = now;
-        VfxSpawn.send(p.serverLevel(), VfxShape.CAT_REFLEX, p.position(), source.getEntity().position(), VIOLET, 14, 1.0F);
-        sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 0.7F, 1.7F);
+        reflexLook(p, source.getEntity().position());
         NusmpEvents.fire(p, "blackcat.reflex");
         return true;
     }
@@ -242,7 +248,7 @@ public final class BlackCatArts {
             t.invulnerableTime = 0;
             t.hurt(p.damageSources().indirectMagic(p, p), (float) c.domainDamage);
             t.invulnerableTime = shield;
-            VfxSpawn.send(p.serverLevel(), VfxShape.CAT_SOVEREIGN_STRIKE, t.position(), p.position(), VIOLET, 14, 1.0F);
+            VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_SOVEREIGN_STRIKE.ordinal(), t.position(), p.position(), VIOLET, 20, 1.0F, t.getId(), p.getRandom().nextLong()));      // the foe's id tells its size
             NusmpEvents.fire(p, "blackcat.domain");
             p.level().playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.35F, 1.5F);
             return;

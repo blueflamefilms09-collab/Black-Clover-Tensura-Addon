@@ -1,6 +1,5 @@
 package com.newuniverse.nusmp.labyrinth.mega.puzzle;
 
-import com.newuniverse.nusmp.labyrinth.mega.mechanics.Scaling;
 import com.newuniverse.nusmp.labyrinth.mega.mechanics.Seeds;
 
 import java.util.ArrayList;
@@ -32,10 +31,13 @@ public final class PuzzlePlanner {
     /** A planned puzzle: the room, the puzzle id and the seed for its board. */
     public record Slot(int roomId, String type, long seed) {}
 
-    public static List<Slot> plan(FloorInfo f, PuzzleWeights w) {
+    public static List<Slot> plan(FloorInfo f, PuzzleWeights w) { return plan(f, w, 0); }
+
+    /** The plan with {@code extra} more puzzles than the floor would have (a hard path); the usual ones stay exactly as they are without it. */
+    public static List<Slot> plan(FloorInfo f, PuzzleWeights w, int extra) {
         List<Slot> out = new ArrayList<>();
         if (!w.enabled || w.maxPerFloor <= 0) return out;
-        int tier = Scaling.tierOf(f.floor());
+        int tier = w.tierOf(f.floor());
         long fs = Seeds.mix(Seeds.floorSeed(f.sectorSeed(), f.floor()), 0x50555A5AL);
         SplittableRandom rng = Seeds.rng(fs);
         List<RoomInfo> pool = new ArrayList<>();
@@ -52,10 +54,7 @@ public final class PuzzlePlanner {
         int slotNo = 0;
         for (RoomInfo r : pool) {
             if (out.size() >= cap && !r.marker()) break;
-            boolean apparatus = r.kind().equals("puzzle") && !r.marker() && !w.isOpenRoom(r.template());
-            if (apparatus) continue;                                                      // a Spire sigil room: its own puzzle is built into its blocks
-            if (r.span() < w.minSpan && !r.marker()) continue;
-            double chance = r.marker() ? 1.0 : w.roomChance.getOrDefault(r.kind(), 0.0);
+            double chance = chance(r, w);
             if (chance <= 0) continue;
             double roll = rng.nextDouble();
             long seed = Seeds.slotSeed(fs, r.id(), slotNo++);
@@ -66,23 +65,47 @@ public final class PuzzlePlanner {
             sameUsed.merge(type, 1, Integer::sum);
             familyUsed.merge(PuzzleCatalog.family(type), 1, Integer::sum);
         }
+        SplittableRandom more = Seeds.rng(Seeds.mix(fs, 0x48415244L));
+        for (RoomInfo r : pool) {
+            if (extra <= 0) break;
+            if (chance(r, w) <= 0 || out.stream().anyMatch(s -> s.roomId() == r.id())) continue;
+            RoomInfo sure = new RoomInfo(r.id(), r.kind(), r.template(), r.span(), true, false, true, "");      // drawn like a marker room: never left to the old puzzles
+            String type = draw(w, more, tier, f, sure, sameUsed, familyUsed);
+            if (type == null) continue;
+            out.add(new Slot(r.id(), type, Seeds.slotSeed(fs, r.id(), 1000 + extra--)));
+            sameUsed.merge(type, 1, Integer::sum);
+        }
         return out;
     }
 
-    /** One weighted draw among the new puzzles and the legacy entry; null when the legacy entry wins or nothing fits. */
+    /** The chance of a room to hold a puzzle; 0 for a room that is too small or a Spire sigil room (its own puzzle is built into its blocks). */
+    private static double chance(RoomInfo r, PuzzleWeights w) {
+        if (r.marker()) return 1.0;
+        if (r.kind().equals("puzzle") && !w.isOpenRoom(r.template()) || r.span() < w.minSpan) return 0.0;
+        return w.roomChance.getOrDefault(r.kind(), 0.0);
+    }
+
+    /**
+     * One weighted draw among the new puzzles and the legacy entry; null when the legacy entry wins or nothing fits. The kinds take turns: a floor draws only from its share of the catalogue
+     * ({@code rotateFloors}), so a kind cannot come back on the next floors; the legacy entry keeps its share all the same.
+     */
     static String draw(PuzzleWeights w, SplittableRandom rng, int tier, FloorInfo f, RoomInfo r, Map<String, Integer> sameUsed, Map<String, Integer> familyUsed) {
         List<String> ids = new ArrayList<>();
         List<Double> ws = new ArrayList<>();
-        double total = 0;
+        double total = 0, all = 0;
+        int index = Math.abs(f.floor());
         for (String id : PuzzleCatalog.ids()) {
+            boolean turn = index++ % w.rotateFloors == 0;
             double x = w.weightOf(w.types.get(id), tier, f.abyssal(), f.theme(), r.kind(), sameUsed.getOrDefault(id, 0), familyUsed.getOrDefault(PuzzleCatalog.family(id), 0));
             if (x <= 0) continue;
+            all += x;
+            if (!turn) continue;
             ids.add(id);
             ws.add(x);
             total += x;
         }
         if (total <= 0) return null;
-        double legacy = r.marker() ? 0.0 : Math.max(0.0, w.legacy.getOrDefault(r.kind(), 0.0));
+        double legacy = r.marker() ? 0.0 : Math.max(0.0, w.legacy.getOrDefault(r.kind(), 0.0)) * total / all;
         double pick = rng.nextDouble() * (total + legacy);
         if (pick >= total) return null;
         for (int i = 0; i < ids.size(); i++) {

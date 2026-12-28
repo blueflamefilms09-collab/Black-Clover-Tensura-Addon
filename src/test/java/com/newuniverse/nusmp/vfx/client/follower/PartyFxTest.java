@@ -11,15 +11,18 @@ import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Every party effect has its file with the length the server sends, stays under the face limit, and every move of Cecile's and Dogora's kits has one. */
+/** Every party effect has its file with the length the server sends, stays under the face limit, and every move of every party hero has one. */
 class PartyFxTest {
     @Test
     void everyEffectHasItsFileAndStaysSmall() throws IOException {
         String src = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/PartyFx.java"));
         Matcher table = Pattern.compile("TABLE = \"([^\"]+)\"").matcher(src);
         assertTrue(table.find());
+        StringBuilder whole = new StringBuilder(table.group(1));
+        for (Matcher more = Pattern.compile("\\+ \"( [^\"]+)\"").matcher(src); more.find(); ) whole.append(more.group(1));
+        String all = " " + whole;
         FollowerFxMesh mesh = new FollowerFxMesh();
-        for (String e : table.group(1).split(" ")) {
+        for (String e : whole.toString().split(" ")) {
             String id = "party_" + e.split(":")[0];
             FollowerFxData d;
             try (var in = Files.newInputStream(Path.of("src/main/resources/assets/anime_multiverse/party_fx", id + ".fx.gz"))) { d = FollowerFxData.read(in); }
@@ -33,8 +36,10 @@ class PartyFxTest {
         for (int tier = 0; tier < 3; tier++) for (var m : CecileKit.forTier(tier)) {
             String own = CecileKit.magic(m.id());
             if (own == null) assertEquals("element_bolt", m.id(), "no effect for " + m.id());
-            else assertTrue(table.group(1).contains(own.substring("party_".length()) + ":"), own);
+            else assertTrue(all.contains(own.substring("party_".length()) + ":"), own);
         }
-        for (int tier = 0; tier < 3; tier++) for (var m : com.newuniverse.nusmp.skill.DogoraKit.forTier(tier)) assertTrue(table.group(1).contains(com.newuniverse.nusmp.skill.DogoraKit.magic(m.id(), tier).substring("party_".length()) + ":"), m.id());
+        for (int tier = 0; tier < 3; tier++) for (var m : com.newuniverse.nusmp.skill.DogoraKit.forTier(tier)) assertTrue(all.contains(com.newuniverse.nusmp.skill.DogoraKit.magic(m.id(), tier).substring("party_".length()) + ":"), m.id());
+        for (int tier = 0; tier < 3; tier++) for (var m : com.newuniverse.nusmp.skill.KrenaKit.forTier(tier)) assertTrue(all.contains(com.newuniverse.nusmp.skill.KrenaKit.magic(m.id(), tier).substring("party_".length()) + ":"), m.id());
+        for (var def : com.newuniverse.nusmp.skill.PartyTable.ALL) if (!java.util.Set.of("krena", "dogora", "cecile").contains(def.hero())) for (var m : def.moves()) assertTrue(all.contains(" " + def.hero() + "_" + m.id() + ":"), def.hero() + " " + m.id());
     }
 }

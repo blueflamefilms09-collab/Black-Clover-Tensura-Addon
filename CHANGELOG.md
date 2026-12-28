@@ -1,6 +1,20 @@
 # Changelog
 
-## 7.67.0: safe, hard and cursed paths in the dungeon
+## 7.68.0: dungeon puzzles that make you look around
+
+- **NEW:** five puzzle kinds. **Ice Path:** slide over the ice to the gold tile. **Boulder Room:** push boulders out of the way; a lever puts them back. **Portal Maze:** small chambers with four portals each, only one leads on. **Water Board:** levers turn gates, the water has to reach the gold drain. **Three Spirits:** one tells the truth, one chest is real, the others bite.
+- **REPLACED:** the code lock, coloured plates, rune copy, brazier order and coloured floor no longer show their answer in their own room. It is carved on one to three things in other rooms of the floor, a part on each; a faint glimmer shows them. The Portal Maze's doors are carved the same way. After three minutes the puzzle tells you the direction and distance of a carving you have not read. If a floor has no place for a carving, the answer stands in the room as before.
+- **FIXED:** nine puzzle kinds never appeared and every board stayed at its easiest, because the puzzles still counted in steps of 200 floors and the dungeon now ends at 200. They count in steps of 40 floors now: deeper floors bring more kinds and bigger boards. Damage and penalties are the same as before.
+- **NEW:** a puzzle kind does not come back for the next three floors.
+- **NEW:** a floor walked on a hard or cursed path holds one puzzle more.
+- **CHANGED:** wrong chests can have at most four mimics alive in one puzzle.
+- **NEW:** six advancements, one for the first carving and one for each new kind.
+- **KEPT:** all 29 older puzzles, the sigil rooms and every reward. The old way: `hiddenAnswers = false` in the dungeon's server settings; `rotateFloors` 1, `floorsPerTier` 200, `hardPathExtra` 0 and weight 0 for a kind in `data/anime_multiverse/mega/puzzles/weights.json` (a data pack can replace it).
+- **ADMIN:** `/multiverse mega puzzle clues` lists every carving with its place and text; `/multiverse mega puzzle apply <kind> here` starts any kind where you stand, with its carvings when you stand on a real floor; `clear` ends them.
+- **COST:** at most three blocks a puzzle for the carvings, no entities, one distance check a player and carving every two seconds. A sliding player is moved once a tick until the slide ends. Dealing a boulder board takes about 3 ms once, at worst about 25 ms.
+- **NOT IN IT YET:** Two Halves, Turned Statues, Footprints, Monster Order, Stolen Piece, and the escape rooms.
+
+## 7.67.0: dungeon paths, fifteen magics redrawn, a bright grimoire tower
 
 - **NEW:** at the stairs of a floor you choose how to go on. Veldanava's hall opens and shows them; Esc stays on the floor. The paths meet again at every boss floor.
   - **Safe:** the next floor as before.
@@ -9,13 +23,25 @@
 - **FIXED:** next to the add-on Tensura RPG System nobody could get a grimoire ("a server rule on unique skills says another player already holds it"). That add-on refuses every skill its own shop did not sell; the skills this mod gives (its own, and Tensura's from Veldanava or a dragon wish) now use its permit, whatever its shop mode is. Nobody else held the magic: the message only guessed, and now says what is known.
 - **FIXED:** a new player can no longer be refused a grimoire for having too few magicules, or too little soul energy (Tensura: Mysticism).
 - **NEW:** Veldanava also shows the difficulties: `/multiverse mode` opens his hall with Normal, Extra, Hell and Heaven, and it opens by itself five seconds after the fight when a boss has opened the next one. Closed ones wear a padlock and say why. The rules are the same as before.
+- **CHANGED:** the mod's 78 engravings are now built-in passives of the items they belong to. Tensura's Researcher, Godly Craftsman and synthesis menus can no longer put them on anything, and one that sits on a wrong item comes off within a second. Five craftsman's engravings may still be moved: Automail Plating, Spirit Tortoise Ward, Delver's Resolve, Hunter's Whistle and Cook's Harvest. Old way: server setting `engravingsStayOnTheirItem = false`; the list is the tag `anime_multiverse:movable_engraving`.
+- **FIXED:** in Veldanava's hall the digits 2 and 5 no longer look like an S.
 - **NEW:** two advancements, The Long Way Down and Signed in Blood.
 - **REPLACED:** Veldanava himself now waits in every relic vault's hall; Miren, Asta and Noelle no longer take turns with him. `hallGuests = true` in `labyrinth-mega-theme-server.toml` brings them back, and `/multiverse menu hall_miren`, `hall_asta`, `hall_noelle` still show them.
-- **SMALLER:** the pictures new in 7.66.0 are packed tighter (1.8 MB), every pixel the same.
+- **REPLACED (looks only):** fifteen magics are flowing 3D magic now: Ice, Plant, Steel, Smoke, Snow, Glass, Fungus, Key, Gel, Iron, Sword, Mirror, Earth, Poison and Shadow, each with an attack, an area and an impact of its own. Poison is violet, as in the anime. Old: `visual.flowingMagic = false`.
+- **REPLACED:** every grimoire is a skill of its own again, with its own icon; a book no longer gives two skills. Old: `grimoire.singleSkill = true`.
+- **NEW:** grimoires are not offered or sold in the skill shops of the add-on Tensura RPG System.
+- **REPLACED:** in the Grimoire Tower your own book flies to you again (`tower.flyAsLight = true` brings back the light). The other flying books are books of light in the colour of their magic (`lightBooks`), and the tower is bright inside, towers that already stand too (`tower.brightInside`).
+- **FIXED:** the open grimoire of others is half as big, as it should be; the old book models no longer flash up in the creative tab.
+- **NEW:** every party hero of the Summoner has cast effects of their own, 132 in all (`partyMagic = false` = the old ones). **FIXED:** a level party dash no longer lifts you.
+- **FIXED:** living avatars no longer get stuck when a fishing line lands on the bank, when a house is founded where its garden does not fit, or when a builder stands on its own wall.
+- **REPLACED (looks only):** the Black Cat's Thunder Domain is a ring of black lightning that lies on the ground, with two panthers running round it, and Cat Reflex leaves a shadow that is cut and runs home as a small black cat.
+- **REPLACED (looks only):** nineteen relic weapons, among them twelve spears; Rem's Morning Star has a ball that really hangs and swings. Reach and damage are the same.
+- **SMALLER:** the oldest skill icons, book covers and devil bodies moved into the optional add-on Classic Looks (8 MB; nothing is deleted). The settings `skillIcons.newStyle`, `skillIcons.classic`, `newFollowerIcons`, `devilCanonClassic`, `visual.greatCovers` and the Mind Web's CLASSIC icons need it from now on; take the add-on of this version. The pictures new in 7.66.0 are packed tighter (1.8 MB), every pixel the same.
 - **KEPT:** every monster, chest and number of the safe path. The old way: `noSkipping.paths = false` (no paths) or `noSkipping.pathHallScreen = false` (lines in chat and 15 seconds to choose) in `labyrinth-mega-depth-server.toml` (`pathWeakerHealing` and `pathWatchedRange` are there too).
-- **ADMIN:** `/multiverse mega path status|clear <player>`, `/multiverse mega path set <player> safe|hard|cursed [wounds|drained|watched]`; `/multiverse menu hall_paths` and `hall_modes` only show the halls. Difficulties in chat only: `modeLadder.hallScreen = false` in `mode-ladder-server.toml`.
+- **ADMIN:** `/multiverse mega path status|clear <player>`, `/multiverse mega path set <player> safe|hard|cursed [wounds|drained|watched]`; `/multiverse menu hall_paths` and `hall_modes` only show the halls. Difficulties in chat only: `modeLadder.hallScreen = false` in `mode-ladder-server.toml`. `/multiverse tower light on|off`, `/blackcat reflex <player>`, `/anime_multiverse grimoire show <player> <magic> <page>`.
 - **COST:** no new monsters, entities or packets; two small reads a second a player in the dungeon, and one line a second for a player standing on the stairs. The halls: one small packet per opening and per choice, about 2,300 squares a frame for the player who looks.
-- **NOT IN IT YET:** the extra puzzle of a hard path, relics from cursed chests.
+- **COST of the looks:** no new entities; one packet a cast as before. Most faces close up: a magic 2,294, a party effect 512, Thunder Domain 1,190, Cat Reflex 201, a relic weapon 731. Tower light: 816 invisible lights a tower, set once, at most 300 a step.
+- **NOT IN IT YET:** the extra puzzle of a hard path, relics from cursed chests. **NOT CHECKED:** several real players at once; none of the new looks has a new sound.
 
 ## 7.66.0: living avatars, new Djinn weapons and armours, Cecile's own kit
 

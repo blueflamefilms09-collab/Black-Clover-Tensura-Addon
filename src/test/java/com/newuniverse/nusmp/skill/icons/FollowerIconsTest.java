@@ -15,6 +15,8 @@ import static org.junit.jupiter.api.Assertions.*;
 /** The redrawn follower icons (docs/owner/handoff/gacha-skills.md): each has its new picture and the one before; only the Unique and Ultimate skills move (the owner's rule), with the still picture being a frame of the strip, and the attacks of a Unique (owner, 2026-12-25), which keep the approved still beside the strip. */
 class FollowerIconsTest {
     private static final Path ASSETS = Path.of("src/main/resources/assets/anime_multiverse");
+    /** 7.67.0: the old icons are in the add-on Classic Looks. */
+    private static final Path OLD = Path.of("src/classic/resources/assets/anime_multiverse");
 
     private static BufferedImage png(String path) throws Exception {
         BufferedImage im = ImageIO.read(ASSETS.resolve(path).toFile());
@@ -53,9 +55,9 @@ class FollowerIconsTest {
             BufferedImage now = png(SkillIconIndex.stillPath(id));
             assertTrue(now.getWidth() == 32 && now.getHeight() == 32, id);
             boolean isNew = id.matches("(wtree|totality|heavenpiercer|primordial|firstdawn)_.*");       // their skills came with these icons: there is no earlier picture
-            assertEquals(!isNew, Files.exists(ASSETS.resolve(SkillIconIndex.followerOldPath(id))), id);
+            assertEquals(!isNew, Files.exists(OLD.resolve(SkillIconIndex.followerOldPath(id))), id);
             if (!isNew) {
-                BufferedImage old = png(SkillIconIndex.followerOldPath(id));
+                BufferedImage old = ImageIO.read(OLD.resolve(SkillIconIndex.followerOldPath(id)).toFile());
                 assertTrue(old.getWidth() == 32 && old.getHeight() == 32, id);
                 assertFalse(Arrays.equals(frame(now, 0), frame(old, 0)), id + " is still the old icon");
             }
