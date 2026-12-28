@@ -35,3 +35,10 @@ Repo R = /home/user/Black-Clover-Tensura-Addon (READ ONLY for you). Your folder:
 
 ## Report back (short)
 Files; how many spells done and which are left; for each spell one line (what you see); the weak ones, honestly; sources (page names); anything in the server code that looked wrong.
+
+## What the first eight magics taught us (check these before you call a spell done)
+- From straight behind the caster, a thing that flies along the look line hides behind his body. Give every cast something that shows AROUND him: a start flash or ring wider than 2 blocks, a broad trail, a projectile at least 1.2 blocks wide, wings or arms that reach out sideways, or a path that begins at one side of the shoulder. The second picture of a row must already tell which spell it is.
+- Hits looked small at 10 blocks: a hit fills at least the size the server hurts, and rises above the target's head.
+- Round smooth balls look cheap: facet them or give them an inner structure. Flat single-colour bars look unfinished.
+- Two spells of one book with the same crown, ring or star at the hit count as the same look: change one.
+- Read docs/magic and the code for the real size; do not draw far wider than what is hurt.
