@@ -1,15 +1,21 @@
 package com.newuniverse.nusmp.client.saiyan;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.newuniverse.nusmp.saiyan.SaiyanNet;
 import com.newuniverse.nusmp.saiyan.SaiyanTree;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
-/** Why: the Saiyan readout as a menu you open with the Saiyan Prodigy: a scouter's view (green lens, orange gi frame). Draws only; every number is the server's. */
+/** Why: the Saiyan readout as a menu you open with the Saiyan Prodigy: a scouter's view (painted gi frame, the Saiyan's own model, a dragon ball for the tier). Draws only; every number is the server's. */
 final class SaiyanStatusScreen extends Screen {
-    private static final int W = 248, H = 172, ORANGE = 0xFFE87A24, DARK = 0xF20A140E, LENS = 0xFF7CF08A, DIM = 0xFF3C8A50, TEXT = 0xFFE6FFE9;
+    private static final int W = 320, H = 190, ORANGE = 0xFFFFA040, LENS = 0xFF7CF08A, DIM = 0xFF4E9A66, TEXT = 0xFFE6FFE9;
+    private static final ResourceLocation FRAME = art("status_frame"), BALLS = art("status_balls");
     private final SaiyanNet.Status status;
+
+    private static ResourceLocation art(String name) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/saiyan/" + name + ".png"); }
 
     SaiyanStatusScreen(SaiyanNet.Status status) {
         super(Component.literal("Saiyan status"));
@@ -22,45 +28,44 @@ final class SaiyanStatusScreen extends Screen {
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         super.render(g, mouseX, mouseY, partial);
         int x = (width - W) / 2, y = (height - H) / 2;
-        for (int i = 0; i < 10; i++) {                                  // the cut-cornered gi frame and the dark lens
-            int c = 10 - i;
-            g.fill(x + c - 4, y + i - 4, x + W - c + 4, y + i - 3, ORANGE);
-            g.fill(x + c - 4, y + H + 3 - i, x + W - c + 4, y + H + 4 - i, ORANGE);
-        }
-        g.fill(x - 4, y + 6, x + W + 4, y + H - 6, ORANGE);
-        g.fill(x, y, x + W, y + H, DARK);
+        RenderSystem.enableBlend();
+        g.blit(FRAME, x, y, W, H, 0f, 0f, 640, 380, 640, 380);
         long t = System.currentTimeMillis();
-        for (int ly = y + 2; ly < y + H; ly += 4) g.fill(x, ly, x + W, ly + 1, 0x1430FF60);
-        int scan = y + (int) (t / 20 % H);
-        g.fill(x, scan, x + W, scan + 2, 0x3060FF80);
+        int scan = y + 34 + (int) (t / 24 % (H - 50));                      // the scouter's sweep
+        g.fill(x + 12, scan, x + W - 12, scan + 1, 0x4060FF80);
+        g.fill(x + 12, scan - 3, x + W - 12, scan, 0x1460FF80);
+        if (minecraft != null && minecraft.player != null)                  // the Saiyan itself, with its tail and hair
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 14, y + 36, x + 102, y + H - 14, 55, 0.0625f, mouseX, mouseY, minecraft.player);
+        RenderSystem.enableBlend();
         SaiyanTree.Node node = SaiyanTree.of(status.step());
         SaiyanClient.Lines l = SaiyanClient.current();
         SaiyanNet.Sync s = SaiyanClient.latest();
-        g.drawString(font, node == null ? "Saiyan" : node.name(), x + 10, y + 9, LENS, true);
-        if (l != null) g.drawString(font, l.power(), x + W - 10 - font.width(l.power()), y + 9, TEXT, false);
-        g.fill(x + 10, y + 21, x + W - 10, y + 22, DIM);
-        int cy = y + 28;
+        int tier = node == null ? 1 : Math.max(1, Math.min(5, node.tier())), bob = (int) Math.round(Math.sin(t / 420.0) * 1.5);
+        g.blit(BALLS, x + 12, y + 6 + bob, 34, 34, (tier - 1) * 64f, 0f, 64, 64, 320, 64);      // the dragon ball shows the step's tier
+        g.drawString(font, node == null ? "Saiyan" : node.name(), x + 54, y + 20, LENS, true);
+        if (l != null) g.drawString(font, l.power(), x + W - 42 - font.width(l.power()), y + 20, TEXT, false);
+        int left = x + 116, cy = y + 40;
         if (l != null && s != null) {
-            cy = bar(g, l.ki(), s.kiMax() <= 0f ? 0f : s.ki() / s.kiMax(), 0xFF38C8F0, x + 10, cy);
-            cy = bar(g, l.stamina(), s.staminaMax() <= 0f ? 0f : s.stamina() / s.staminaMax(), 0xFF5AD85A, x + 10, cy);
-            if (!l.awaken().isEmpty()) cy = bar(g, l.awaken(), s.meditate() / 100f, 0xFFB478F0, x + 10, cy);
-            for (int i = 0; i < l.extra().size() && i < 3; i++, cy += 10) g.drawString(font, font.plainSubstrByWidth(l.extra().get(i), W - 20), x + 10, cy, l.extraReady().get(i) ? TEXT : DIM, false);
+            cy = bar(g, l.ki(), s.kiMax() <= 0f ? 0f : s.ki() / s.kiMax(), 0xFF38C8F0, left, cy);
+            cy = bar(g, l.stamina(), s.staminaMax() <= 0f ? 0f : s.stamina() / s.staminaMax(), 0xFF5AD85A, left, cy);
+            if (!l.awaken().isEmpty()) cy = bar(g, l.awaken(), s.meditate() / 100f, 0xFFB478F0, left, cy);
+            for (int i = 0; i < l.extra().size() && i < 3; i++, cy += 10) g.drawString(font, font.plainSubstrByWidth(l.extra().get(i), W - 132), left, cy, l.extraReady().get(i) ? TEXT : DIM, false);
         }
         cy += 4;
-        g.drawString(font, status.lines().isEmpty() ? "No further step" : "Next step (evolve in the Tensura menu)", x + 10, cy, ORANGE, false);
+        g.drawString(font, status.lines().isEmpty() ? "No further step" : "Next step (evolve in the Tensura menu)", left, cy, ORANGE, false);
         for (String line : status.lines()) {
-            for (var part : font.split(Component.literal(line), W - 20)) {
+            for (var part : font.split(Component.literal(line), W - 132)) {
                 cy += 10;
-                if (cy > y + H - 10) return;
-                g.drawString(font, part, x + 10, cy, line.startsWith(" ") ? LENS : TEXT, false);
+                if (cy > y + H - 20) return;
+                g.drawString(font, part, left, cy, line.startsWith(" ") ? LENS : TEXT, false);
             }
         }
     }
 
     private int bar(GuiGraphics g, String label, float part, int colour, int x, int y) {
         g.drawString(font, label, x, y, TEXT, false);
-        g.fill(x, y + 10, x + W - 20, y + 14, 0xFF12261A);
-        g.fill(x, y + 10, x + (int) ((W - 20) * Math.max(0f, Math.min(1f, part))), y + 14, colour);
+        g.fill(x, y + 10, x + W - 132, y + 14, 0xFF12261A);
+        g.fill(x, y + 10, x + (int) ((W - 132) * Math.max(0f, Math.min(1f, part))), y + 14, colour);
         return y + 18;
     }
 }

@@ -29,6 +29,7 @@ public final class DbAnimeFx {
         if (id.equals("spirit_bomb")) return Look.SPIRIT_BOMB;
         if (id.contains("solar_flare")) return Look.FLASH;
         if (id.equals("instant_transmission") || id.contains("afterimage") || id.equals("multi_form") || id.equals("four_witches_technique")) return Look.AFTERIMAGE;
+        if (id.equals("masenko")) return Look.BEAM;
         if (id.equals("dragon_fist")) return Look.DRAGON;
         if (id.equals("god_bind") || id.contains("containment") || id.equals("hoi_poi_trap") || id.equals("paralysis_gaze") || id.equals("telekinesis")) return Look.BIND;
         if (id.equals("final_explosion") || id.contains("farewell")) return Look.EXPLOSION;
@@ -51,14 +52,17 @@ public final class DbAnimeFx {
         };
     }
 
+    /** The flying orb's radius: Big Bang 0.6 (one small orb), Eraser Cannon 0.9, Gigantic Meteor 2.4. Pure. */
+    static float orbSize(double blastRadius) { return (float) Math.max(0.5, Math.min(2.8, (blastRadius - 6.0) * 0.3)); }
+
     /** Sends the effect of one finished cast. Never throws; at most two packets. */
-    static void play(ServerLevel level, ServerPlayer p, Mode mode, Move mv) {
+    static void play(ServerLevel level, ServerPlayer p, Mode mode, Move mv, Vec3 at) {
         try {
             Look look = look(mode.id(), mv.prim());
             int rgb = 0xFF000000 | (mv.rgb() & 0xFFFFFF);
             Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.6)).add(0.0, -0.35, 0.0);
             double range = mv.range() > 0 ? mv.range() : 12.0;
-            Vec3 to = DMUtil.lookPoint(p, Math.min(range, 64.0));
+            Vec3 to = at != null ? at : DMUtil.lookPoint(p, Math.min(range, 64.0));      // at = where a thrown blast landed
             switch (look) {
                 case KAMEHAMEHA -> {
                     VfxSpawn.send(level, VfxShape.KI_CHARGE, hand, hand, rgb, 14, 0.8f);
@@ -77,15 +81,16 @@ public final class DbAnimeFx {
                 }
                 case FLASH -> VfxSpawn.send(level, VfxShape.KI_SHOCKWAVE, p.getEyePosition(), p.getEyePosition(), 0xFFFFFFFF, 12, (float) Math.max(2.0, Math.min(6.0, mv.radius())));
                 case AFTERIMAGE -> {
-                    Vec3 at = p.position();
+                    Vec3 feet = p.position();
                     Vec3 dest = p.position().add(p.getLookAngle().scale(Math.min(range, 24.0)));
-                    VfxSpawn.send(level, VfxShape.KI_AFTERIMAGE, at, dest, rgb, 12, 1f);
+                    VfxSpawn.send(level, VfxShape.KI_AFTERIMAGE, feet, dest, rgb, 12, 1f);
                 }
                 case DRAGON -> VfxSpawn.send(level, VfxShape.KI_DRAGON, to, to, 0xFFFFC832, 34, 2.0f);
                 case BIND -> VfxSpawn.send(level, VfxShape.KI_BIND, to, to, rgb, 40, 2.0f);
                 case VOLLEY -> VfxSpawn.send(level, VfxShape.KI_BLAST, hand, to, rgb, 18, (float) Math.max(2, Math.min(8, mv.n() / 2)));
                 case SHOCK -> {
                     Vec3 c = mv.range() > 0 ? to : p.position();
+                    if (at != null) VfxSpawn.send(level, VfxShape.KI_SPHERE, hand, at.add(0.0, 0.8, 0.0), rgb, (int) Math.max(6, Math.min(12, hand.distanceTo(at) / 2.0)), orbSize(mv.radius()));      // the orb that flies there
                     VfxSpawn.send(level, VfxShape.KI_SHOCKWAVE, c, c, rgb, 20, (float) Math.max(2.0, Math.min(10.0, mv.radius())));
                 }
                 case DOME -> VfxSpawn.send(level, VfxShape.KI_BARRIER, p.position().add(0.0, p.getBbHeight() * 0.6, 0.0), p.position().add(0.0, p.getBbHeight() * 0.6, 0.0), rgb, 24, (float) Math.max(2.0, Math.min(8.0, mv.radius() > 0 ? mv.radius() : 3.0)));
