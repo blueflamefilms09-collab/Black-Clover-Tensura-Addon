@@ -37,6 +37,8 @@ public final class GodBSelfTests {
 
     private static SelfTests.Result run(MinecraftServer server) throws IOException {
         StringBuilder sb = new StringBuilder();
+        java.util.Set<String> remade;                                                      // their upgraded looks are in the Classic Looks add-on
+        try (InputStream in = GodBSelfTests.class.getResourceAsStream("/assets/anime_multiverse/remade_weapons.txt")) { remade = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().map(String::trim).collect(java.util.stream.Collectors.toSet()); }
         for (String id : IDS) {
             String table = text("/assets/anime_multiverse/visual_upgrade/" + id + ".json");
             if (table == null) return SelfTests.Result.fail(id + ": the data table is not in the jar");
@@ -45,6 +47,7 @@ public final class GodBSelfTests {
             int body = quads("/assets/anime_multiverse/" + "weapon_meshes/" + s.mesh() + ".txt");
             int lod = quads("/assets/anime_multiverse/weapon_meshes/" + s.lodMesh() + ".txt");
             int orbit = quads("/assets/anime_multiverse/weapon_meshes/" + s.orbitMesh() + ".txt");
+            if (body < 0 && remade.contains(id)) { sb.append(id.charAt(0)).append("(add-on) "); continue; }
             if (body < 600) return SelfTests.Result.fail(id + ": the upgraded mesh has only " + body + " quads");
             if (lod <= 0 || lod > 0.15 * body) return SelfTests.Result.fail(id + ": the level-of-detail mesh has " + lod + " of " + body + " quads");
             if (orbit <= 0 && s.orbitPieces() > 0) return SelfTests.Result.fail(id + ": the orbiting piece is empty");
