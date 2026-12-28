@@ -268,4 +268,9 @@ drawn after its own picture on the English Magi wiki (looked at, never committed
 - Amon, Focalor, Zagan and Zepar were baked again in the same calmer look (Zagan with the plume, Focalor with shorter black feathers).
 - Worst case for one wearer: 4,863 quads near (Zepar; it was 5,841), under 60 % of that past 24 blocks, no entities, no new packets; one more sound per Extreme Magic of Baal.
 
-Still to do in this look: the other Magi Djinns (Vinea, Paimon, Agares, Vassago, Barbatos, Gusion, Dantalion, Alloces, Glasya-Labolas, Belial, Baal's own Blender armour), then the 17 customs; weapons of the table that are not remade yet.
+- Under a closed Blender armour only the head keeps the glowing rune paint; on the body only scraps of it showed between the plates. Baal leans into his flight and his wings open only then.
+- Seen in the real game (one player, software renderer): see `docs/previews/djinn_armour/eight_calmer_in_game.jpg`. Mean frame there, nothing worn 11.6 to 28 ms (noisy), Vepar 11.9 to 19.3, Furfur 11.1 to 17.0. Not seen: a set on a boss, several players, a real graphics card; the sounds cannot be heard here.
+
+- **Preview only, not in the mod:** Baal's own Blender armour and sword after Magi's picture (`armour_baal.py`, `weapons_all.py` baal; `docs/previews/djinn_armour/baal_blender.jpg`, 3,500 quads). To wire him in: `DjinnActBaal` has no place for a tail yet, his wheel, drums and wings come from `n_baal`, and the sword must go through `port_weapons.py` with the swing file and the grip of a sword.
+
+Still to do in this look: the other Magi Djinns (Vinea, Paimon, Agares, Vassago, Barbatos, Gusion, Dantalion, Alloces, Glasya-Labolas, Belial), then the 17 customs; weapons of the table that are not remade yet.

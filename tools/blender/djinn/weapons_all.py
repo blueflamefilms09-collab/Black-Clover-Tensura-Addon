@@ -11,8 +11,8 @@ BOX = {"baal": (-11.5, 48, 8.1), "amon": (-10.1, 49.5, -4.2), "vinea": (-12.2, 4
        "bifron": (-28.5, 47, 4), "bael": (-12.3, 54.5, -5), "shax": (-24.3, 24.3, -17), "buer": (-12.6, 46.8, 11.2), "andrealphus": (-14.8, 61, 4), "kimaris": (-16.7, 62, 3), "amdusias": (-10.7, 42.9, -4.8),
        "decarabia": (-10.9, 30.5, -4.5), "seere": (-29.3, 38.5, -22), "andromalius": (-13.6, 55, 9), "haagenti": (-17, 36.5, -9), "furcas": (-16.4, 53, 6.5), "balam": (-12.7, 58, 10.6), "camio": (-12.6, 48.4, 11.8),
        "murmur": (-13.1, 48.2, 2.2)}
-CALM = {"valefor", "vepar", "crocell", "furfur"}                              # the calmer look (armour_kit.PLAIN) with a 256 skin; the others follow as they are redone
-for i, b in dict(valefor=(-7, 20.5, -1.8), vepar=(-8.8, 34, -2), crocell=(-9, 39.5, -2.6), furfur=(-9.9, 31, -2.1)).items(): BOX[i] = b      # their Magi weapons, held at the grip
+CALM = {"baal", "valefor", "vepar", "crocell", "furfur"}                              # the calmer look (armour_kit.PLAIN) with a 256 skin; the others follow as they are redone
+for i, b in dict(baal=(-8.8, 37.5, -2.2), valefor=(-7, 20.5, -1.8), vepar=(-8.8, 34, -2), crocell=(-9, 39.5, -2.6), furfur=(-9.9, 31, -2.1)).items(): BOX[i] = b      # their Magi weapons, held at the grip
 GOLD, SILVER, IRON, BONE, WOOD = (196, 146, 62), (176, 184, 200), (74, 78, 92), (214, 198, 164), (104, 68, 40)
 
 
@@ -24,17 +24,14 @@ def glow(c, core=None, s=2.6): return A.light("glow", c, s, core)
 def horn(c=BONE, r=1.1): return m("horn", c, rough=.5, metallic=0.0, ribs=r, dark=.25)
 
 
-def baal(w):                                                                     # a lance: the dragon's claw grips a blade forked like lightning
-    navy, gold, st, ed, li, bn = m("navy", (30, 58, 140), scales=(1.1, 1.3)), m("gold", GOLD), steel((120, 150, 205)), edge(), glow((120, 200, 255), (225, 246, 255)), horn()
-    w.part("haft"); w.turned([(1.0, -8), (1.05, 4), (1.05, 12), (1.0, 25)], navy); w.grip(3, 13, 1.12, hide((36, 32, 52)), gold, 5)
-    for y in (2, 13, 23.5): w.collar(y, 1.3, 1.6, gold)
-    w.part("butt"); w.tube("spike", [(0, -8, 0), (0, -9.5, 0), (.5, -11.5, 0)], [1.3, .9, .05], bn, 6)
-    w.part("blade"); w.blade([(-2.0, 28), (-2.6, 32), (-1.5, 35.5), (-2.4, 37.5), (-1.7, 42), (0, 48)], [(2.0, 28), (1.7, 33), (2.5, 36), (1.4, 38.5), (1.8, 42), (0, 48)], .9, st, ed, True, raw=True, n=12, core=(li, .42, .58, .04, .86, "bolt"))
-    for s in (-1, 1): w.blade([(s * 1.6, 27.5), (s * 4.2, 30), (s * 5.4, 34), (s * 4.6, 38)], [(s * .8, 29), (s * 3.0, 31.4), (s * 4.0, 34.2), (s * 4.6, 38)], .6, st, ed, n=7)
-    w.part("claw"); w.turned([(1.2, 24.8), (2.2, 26.2), (2.4, 27.6), (1.6, 29)], navy)
-    for k in range(4):
-        a = k * 1.5708 + .785; c, z = math.cos(a), math.sin(a); w.tube("claw", [(c * 1.9, 25.6, z * 1.6), (c * 3.0, 28, z * 2.3), (c * 2.2, 31.2, z * 1.5)], [.85, .7, .04], bn, 5, sub=3)
-    for s in (-1, 1): w.tube("horn", [(s * 1.4, 24.6, 0), (s * 3.8, 23.6, 0), (s * 5.2, 20.6, 0), (s * 4.6, 18, 0)], [.8, .7, .5, .04], bn, 6, sub=3)
+def baal(w):                                                                     # his sword (Magi): a plain straight blade with a diamond point; two scaled dragon claws hold it, a red cord on the hilt
+    gold, st, ed, li, sc = m("gold", GOLD), steel((196, 206, 222)), edge((240, 248, 255)), glow((90, 206, 255), (216, 246, 255), 1.8), m("scale", (56, 142, 194), scales=(1.0, 1.0))
+    w.part("grip"); w.grip(-6.0, 1.0, 1.0, hide((150, 36, 44)), gold, 5)
+    w.part("guard"); w.turned([(1.1, .6), (1.7, 1.4), (1.8, 2.6), (1.2, 3.6)], sc, 8); w.gem((0, 2.0, 1.75), .8, li, setting=gold)
+    for s in (-1, 1):
+        w.tube("claw", [(s * 1.0, 1.8, 0), (s * 3.4, 1.4, 0), (s * 4.8, 3.2, 0), (s * 4.0, 5.8, 0), (s * 2.4, 7.4, 0)], [1.2, 1.1, .9, .6, .04], sc, 6, sub=1); w.tube("talon", [(s * 3.6, 1.2, 0), (s * 5.4, .2, 0), (s * 6.0, -1.8, 0)], [.7, .5, .04], gold, 5, sub=1)
+    w.part("blade"); w.blade([(-1.5, 3), (-1.35, 18), (-1.3, 30), (-2.0, 32.5), (0, 37.5)], [(1.5, 3), (1.35, 18), (1.3, 30), (2.0, 32.5), (0, 37.5)], .8, st, ed, True, n=10, bev=.42, core=(li, .5, .5, .04, .72, "line"))
+    w.part("pommel"); w.turned([(1.1, -5.8), (1.7, -6.8), (1.2, -8.0), (.05, -8.8)], gold, 6)
 
 
 def amon(w):                                                                     # a sword on fire: a black blade with a molten heart, wrapped in three layers of flame; ram horns guard the hand

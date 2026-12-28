@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_valefor); 4 parts
-place -0.01993 -0.01993 45.000 0.053476 -7.000
+place 0.04246 0.04246 45.000 0.047059 -7.000
 gripxyz 0.000 -1.800 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

@@ -44,9 +44,9 @@ def wear(half):
     size = line["place"][3] * 16 * .85 / .9375                                   # as long as the game shows it (item cube, third person scale, player scale)
     for o in s.load_weapon(did, size, weap): s.put(o, hold @ s.Matrix.Translation((0, -line["gripxyz"][1] * size, 0)), 1, additive=o.name.startswith("weapon_2"))
     if half: return
-    b = s.pose("body", 0); more = {"amon": [("backdrop", s.T(0, -5, 6)), ("cloak_a", s.T(0, .6, 3) @ s.R("X", 8)), ("cloak_b", s.T(0, .6, 3) @ s.R("X", 8) @ s.T(0, 11, 0) @ s.R("X", 6))],
-        "focalor": [("backdrop", s.T(0, 4, 5))] + [("feather", s.T(q * (3.5 + k * 1.1), 2 - k * .3, 5 + k * .5) @ s.R("Z", q * (28 + k * 17)) @ s.R("Y", q * -14) @ s.T(0, -3, 0) @ s.S(1 - .05 * abs(k - 2))) for q in (1, -1) for k in range(7)],
-        "zagan": [("backdrop", s.T(0, 1, 5))], "zepar": [("backdrop", s.T(0, 3, 8)), ("tail", s.T(0, 11, 3) @ s.R("X", 38))]}.get(did, [])          # the places of the game's own acts (new_look.py)
+    b = s.pose("body", 0); more = {"amon": [("cloak_a", s.T(0, .6, 3) @ s.R("X", 8)), ("cloak_b", s.T(0, .6, 3) @ s.R("X", 8) @ s.T(0, 11, 0) @ s.R("X", 6))],
+        "focalor": [("feather", s.T(q * (3.5 + k * 1.1), 2 - k * .3, 5 + k * .5) @ s.R("Z", q * (126 + k * 8)) @ s.R("Y", q * -14) @ s.T(0, -3, 0) @ s.S(1 - .05 * abs(k - 2))) for q in (1, -1) for k in range(7)],
+        "zagan": [("backdrop", s.T(0, 1, 5))], "zepar": [("tail", s.T(0, 11, 3) @ s.R("X", 38))]}.get(did, [])          # the places of the game's own acts (new_look.py); what only passes while he arrives is left out
     if did == "zepar":
         for q, c in ((1, "l"), (-1, "r")): m = s.T(q * 1.8, 3, 2.6) @ s.R("Y", -q * 20) @ s.R("Z", -q * 30); more += [("wing_in_" + c, m), ("wing_out_" + c, m @ s.T(q * 11, 0, 0) @ s.R("Z", q * 22))]
     if did in REST:                                                             # a Djinn without an act of its own: placed as DjinnArmorLayer does (wings, tail, back piece)
@@ -68,6 +68,6 @@ os.makedirs(out, exist_ok=True)
 for v in views:
     for o in list(sc.collection.objects): bpy.data.objects.remove(o)
     wear(v == 3)
-    k = 1 if did == "baal" else 1.22                                              # these four are wide: a step back
+    k = 1.22
     s.camera(*((118 * k, 14, -2, 24), (128 * k, 20, -4, 180 - 34), (48, 5, 0, 24), (118, 14, -2, 24))[v], lens=(70, 70, 60, 70)[v])
     sc.render.filepath = os.path.join(out, f"{did}_{v}.png"); bpy.ops.render.render(write_still=True)

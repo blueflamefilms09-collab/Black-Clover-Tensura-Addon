@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.client.relics.djinn;
 
+import net.minecraft.client.model.PlayerModel;
 import com.newuniverse.nusmp.client.relics.djinn.DjinnMeshes.Piece;
 import com.newuniverse.nusmp.relics.djinn.Djinn;
 import org.joml.Matrix4f;
@@ -58,6 +59,19 @@ final class DjinnActBaal extends DjinnAct {
             M.setTranslation(p.x, p.y - 7f * sin((float) Math.PI * e), p.z).rotateY(200f * e * RAD);
         }
         g.put(piece, M, k, 1f, heat, 1f);
+    }
+
+    // ================================================================ flying: on wings of thunder, the legs trailing
+    @Override boolean flies() { return true; }
+    @Override float lean(float pace) { return 6f + 44f * pace; }
+
+    @Override void fly(PlayerModel<?> m, float[] w, boolean right) {
+        DjinnActClient.turn(m.rightLeg, (10f + 12f * w[1]) * RAD, 0f, 0.04f, w[0]);
+        DjinnActClient.turn(m.leftLeg, (22f + 8f * w[1]) * RAD, 0f, -0.04f, w[0]);
+        m.rightPants.copyFrom(m.rightLeg);
+        m.leftPants.copyFrom(m.leftLeg);
+        m.head.xRot -= lean(w[1]) * 0.7f * w[0] * RAD;
+        m.hat.copyFrom(m.head);
     }
 
     @Override void back(Pieces g, Clock c, boolean detail, float beat, boolean fold) {

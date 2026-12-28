@@ -1,151 +1,121 @@
 """Baal's Djinn Equip, modelled in Blender: python armour_baal.py <out dir> [draft].
-From Magi (docs/sinbad_boss_lore.md): a dragon motif, two horns, a jewel on the brow, a grand necklace, blue scale armour, claws, a long tail."""
+From Magi's own picture of it (English wiki, Baal): a dragon of lightning. Bright blue scales over the arms, the legs and one side of the ribs, the chest bare, a golden tiara with two long horns, blue hair in a long tail of its own,
+a necklace with a red tassel, a white robe open at the front under a black sash with the wheel, clawed feet and a very long scaled tail. NO wings at rest and nothing round behind the back."""
 import math, os, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armour_kit as K
-from armour_kit import scroll
+from armour_kit import back
+from mathutils import Vector as V
 
 draft = len(sys.argv) > 2
-K.start(6 if draft else 8)
+K.start(6 if draft else 8); K.FALL = .4; K.PLAIN = True
 k = K.Kit()
-BLUE = K.metal("scales", (46, 98, 214), .26, (196, 226, 255), .75, scales=(1.05, .8), dark=.05, bump=.4)
-FINE = K.metal("fine", (42, 88, 196), .3, (140, 190, 250), .75, scales=(.72, .56), dark=.05, bump=.3)
-DEEP = K.metal("deep", (32, 52, 124), .28, (120, 160, 230), .85, dark=.1)
-GOLD = K.metal("gold", (214, 162, 74), .22, (255, 246, 208), 1.0, dark=.07)
-HORN = K.metal("horn", (214, 178, 104), .4, (255, 244, 214), .35, ribs=1.0, dark=.16, bump=.35)
-CLAW = K.metal("claw", (222, 214, 196), .3, (255, 255, 250), .1, dark=.2)
-CLOTH = K.metal("cloth", (214, 206, 196), .8, (255, 255, 255), 0.0, dark=.35, bump=.12, clean=True)
-STONE = K.light("stone", (90, 170, 255), 2.4, (150, 210, 255))
-RUBY = K.light("ruby", (255, 60, 50), 1.5, (255, 90, 70))
-sin, cos, pi = math.sin, math.cos, math.pi
-peak = lambda u, w=1.0: max(0.0, 1 - abs(u - .5) * 2 / w)                        # 1 in the middle of a plate, 0 at w of its half width
-S = lambda t: t * t * (3 - 2 * t)
+sin, cos, pi, rad = math.sin, math.cos, math.pi, math.radians
+peak = lambda u, w=1.0: max(0.0, 1 - abs(u - .5) * 2 / w)
+sq = lambda a, p=.7: (math.copysign(abs(sin(a)) ** p, sin(a)), math.copysign(abs(cos(a)) ** p, cos(a)))     # a direction round the squarish body
+arm, leg = (1, 0, 0), (0, 0, 0)
 
 
-def curls(n=2, r=.16, asp=.6, v=.5):                                             # the scrollwork, the same to both sides of the middle
-    out = []
-    for i in range(n):
-        q = .17 + .3 * i / max(1, n - 1) if n > 1 else .28
-        for s in (1, -1): out.append((scroll(.5 + s * (.5 - q), v + .06 * (-1) ** i, r, pi * .5 * (-1) ** i, s, asp), .1))
-    return out + [([(.5, .12), (.5, .5), (.5, .9)], .08)]
+def hair(mat, rows, w=1.5, side=1.0, a0=98, bow=.4, tip=None):                   # locks round the back of the head: rows of (how many, y of the root, length)
+    k.skull(mat, lift=.5, a=94)
+    for r, (n, y, ln) in enumerate(rows):
+        for i in range(n):
+            a = rad(a0 + (360 - 2 * a0) * i / (n - 1)); q = max(abs(sin(a)), abs(cos(a))); x, z = sin(a) / q * (4.35 + r * .25), cos(a) / q * (4.35 + r * .25); low = y - ln * (1 - .35 * abs(i / (n - 1) - .5) * 2) - i % 2 * 1.5; j = side * sin(i * 2.4 + r)
+            k.leaf("lock", [(x, y, z), (x * 1.16 + j * .3, y * .5, z * 1.15), (x * 1.08 - j * .4, (low + y) * .3, z * 1.18 - .7), (x * 1.25 + j, low, z * 1.35 - 1.0)], w, mat, (sin(a), 0, cos(a)), (.8, 1, .9, .04), .28)
 
 
-# ---- head: a golden diadem with the jewel, two dragon horns, a crest of plates down the back, fins at the ears; the face stays free
+def wheel(m, dark, y=-10.6, r=1.7):                                              # the eight-spoked wheel every vessel's belt carries
+    k.disc("buckle", (0, y, 3.0), r, dark, lambda v: .4, 12, 1); k.ring("rim", (0, y, 3.25), r, .34, m, 12, 4); k.gem((0, y, 3.4), .5, m)
+    for i in range(4): a = i * pi / 4; k.tube("spoke", [(cos(a) * r, y + sin(a) * r, 3.5), (-cos(a) * r, y - sin(a) * r, 3.5)], .14, m, 4, True, sub=1)
+
+
+def ribbon(pts, w, m, up=(0, 0, 1), edge=None):                                  # a sash end: one folded sheet
+    k.leaf("ribbon", pts, w, m, up, (.7, 1, 1, .95, .7), .1, edge, .14)
+
+
+def fingers(m, w=.46, ln=1.0):
+    for i in range(4): z = -1.65 + i * 1.1; k.tube("claw", [(2.75, -9.6, z), (3.3, -10.7, z * 1.05), (2.9, -11.4 - ln * .7, z * 1.05), (2.0, -11.6 - ln * 1.6, z)], [w, w, w * .7, .03], m, 4, sub=1)
+    k.tube("thumb", [(.4, -9.6, 2.3), (.3, -10.8, 2.8), (.6, -11.4 - ln * .7, 2.3)], [w, w * .9, .03], m, 4, sub=1)
+
+
+SCALE = K.metal("scale", (56, 142, 194), .4, (160, 224, 246), .4, dark=.3)
+DEEP = K.metal("deep", (30, 84, 136), .45, (110, 180, 220), .4, dark=.3)
+LIGHT = K.metal("light", (128, 200, 226), .4, (214, 244, 252), .3, dark=.3)
+HAIR = K.metal("hair", (36, 72, 122), .6, (96, 146, 196), .1, ribs=4.0, dark=.35, bump=.3)
+GOLD = K.metal("gold", (232, 182, 70), .3, (255, 240, 170), .8, dark=.2)
+ROBE = K.metal("robe", (236, 238, 246), .8, (255, 255, 255), .0, dark=.4, bump=.15)
+SASH = K.metal("sash", (34, 34, 46), .8, (90, 90, 112), .0, dark=.3, bump=.15)
+SKIN = K.metal("hide", (222, 176, 140), .8, (250, 214, 184), .0, dark=.3, bump=.1)
+RED = K.metal("red", (190, 36, 48), .7, (240, 90, 90), .0, dark=.3)
+VOLT = K.light("volt", (60, 180, 255), 1.0, (200, 244, 255))
+EYE = K.light("eye", (255, 70, 60), 1.2, (255, 150, 120))
+
+
+def scales(c, rows, r=2.45, w=1.5, ln=2.7, n=7, a0=0, a1=360, flare=.5, mats=(SCALE, DEEP), hz=None):      # rows of pointed scales, each over the root of the one below; rows: the heights
+    for j, y in enumerate(rows):
+        full = a1 - a0 >= 360
+        for i in range(n):
+            a = rad(a0 + (a1 - a0) * (i + (.5 if full and j % 2 else 0)) / (n if full else n - 1)); x, z = sq(a, .75); h = hz or r
+            k.tuft((c[0] + x * r, y, z * h), (c[0] + x * (r + flare), y - ln, z * (h + flare)), w, mats[(i + j) % len(mats)] if len(mats) > 2 else mats[j % len(mats)], (sin(a), .25, cos(a)), .25, .3, (.85, 1, .03))
+
+
 k.piece("crest")
-k.plate("diadem", (0, 0, 0), 4.3, 4.3, -112, 112, lambda u: 7.5 + 2.0 * peak(u, .34) ** 1.5, lambda u: 6.3 - 1.3 * peak(u, .22), GOLD, lambda u, v: .3 + .4 * peak(u, .3), 14, 1, None, engrave=curls(2, .22, .24), em=GOLD, box=.36)
-k.gem((0, 6.9, 5.2), 1.0, STONE, long=1.35, setting=GOLD)
-for s in (1, -1):
-    k.gem((s * 2.6, 6.8, 4.75), .42, RUBY, setting=GOLD)
-    k.tube("flare", [(s * .7, 8.2, 4.8), (s * 1.7, 9.4, 5.1), (s * 2.1, 11.2, 4.7)], [.42, .34, .04], GOLD, 6, sub=3)
-k.piece("helm")
-for i in range(4):                                                              # overlapping plates, each over the next one's root
-    a = math.radians(48 + i * 24); q = max(abs(sin(a)), abs(cos(a))); y, z = 4 + sin(a) / q * 4.15, cos(a) / q * 4.15
-    dy, dz = cos(a), -sin(a)
-    w = 1.7 - .14 * i
-    def crest(u, v, y=y, z=z, dy=dy, dz=dz, w=w, a=a):
-        x = (u - .5) * 2; ww = w * (1 - v ** 2.2) + .04; lift = .25 + (1 - abs(x)) * (.7 + .5 * v) + 1.9 * v ** 1.6
-        return (x * ww, y + dy * 3.6 * v + sin(a) * lift, z + dz * 3.6 * v + cos(a) * lift)
-    k.shell("crestplate", lambda u, v, c=crest: c(1 - u, v), 4, 3, DEEP if i % 2 else BLUE, .3)
-    for u in (0, 1): k.tube("rim", [crest(u, j / 5) for j in range(6)], .16, GOLD, 5, True, sub=1, cap=False)
-k.plate("nape", (0, 0, 0), 4.25, 4.25, 118, 242, 6.6, lambda u: .8 - 1.4 * peak(u), BLUE, lambda u, v: .2 + .5 * v, 8, 4, GOLD, box=.36)
-for s in (1, -1):
-    k.plate("cheek", (0, 0, 0), 4.2, 4.2, *((48, 116) if s > 0 else (-116, -48)), 6.4, (lambda u: 1.0 + 2.6 * (1 - u) ** 1.4) if s > 0 else (lambda u: 1.0 + 2.6 * u ** 1.4), BLUE, lambda u, v: .22, 6, 3, GOLD, box=.36)
+k.plate("tiara", (0, 0, 0), 4.3, 4.3, -112, 112, lambda u: 7.1 + 1.5 * peak(u, .3), lambda u: 6.2 - .9 * peak(u, .25), GOLD, lambda u, v: .35, 12, 1, None, box=.36)
+k.gem((0, 6.9, 4.9), .75, VOLT, long=1.4)
+for s in (1, -1): k.tube("wing", [(s * .9, 7.6, 4.8), (s * 2.0, 8.8, 4.9), (s * 2.5, 10.4, 4.5)], [.5, .4, .04], GOLD, 4, sub=1)
 k.piece("horn_l")
-P = [(3.9, 6.9, .6), (5.7, 8.0, .2), (7.1, 10.4, -1.4), (7.3, 13.4, -3.6), (6.3, 16.2, -5.4), (5.0, 18.4, -5.4)]
-k.tube("horn", P, [1.25, 1.15, .95, .7, .42, .06], HORN, 8, sub=3)
-k.tube("prong", [(7.0, 10.6, -1.5), (8.6, 11.6, -1.6), (9.3, 13.4, -1.2)], [.55, .38, .04], HORN, 5, sub=2)
-k.tube("root", [(4.0, 6.9, .6), (4.7, 7.3, .5), (5.2, 7.6, .4)], [1.55, 1.6, 1.35], GOLD, 8, sub=1)
+k.tube("horn", [(3.4, 7.0, 3.8), (5.2, 8.6, 3.2), (6.4, 11.4, 1.4), (6.6, 14.6, -1.4), (6.0, 17.4, -4.4)], [.8, .72, .58, .4, .04], GOLD, 6, sub=1); k.tube("root", [(3.3, 6.9, 3.9), (4.2, 7.6, 3.6)], [1.05, .95], GOLD, 6, sub=1)
+k.piece("helm")
+hair(HAIR, ((7, 7.2, 8.5),), 1.7, 1.0)
+for i in range(6): x = (i - 2.5) * 1.5; k.tuft((x, 8.3, 3.6), (x * 1.5, 10.0 + i % 2 * 1.0, .2 - i % 3), 1.5, HAIR, (0, 1, .3), .9)
+for s in (1, -1):
+    k.leaf("bang", [(s * 2.4, 8.2, 4.4), (s * 4.0, 5.2, 4.8), (s * 4.6, .8, 4.1)], 1.0, HAIR, (s * .4, 0, 1), (.7, 1, .05), .28); k.leaf("bang", [(s * .9, 8.2, 4.5), (s * 2.0, 6.0, 4.9), (s * 2.7, 3.9, 4.5)], .75, HAIR, (s * .2, 0, 1), (.7, 1, .05), .28)
+k.tube("tie", [(0, 7.6, -4.6), (0, 8.6, -6.2)], [1.5, 1.3], GOLD, 6, sub=1)
+for i in range(5): j = i - 2; k.leaf("ponytail", [(j * .4, 8.4, -5.8), (j * 1.1, 10.2, -9.0), (j * 1.6, 6.0, -11.4 + abs(j) * .4), (j * 1.9, -2.0 - i % 2 * 2, -10.6), (j * 1.5 + 1.2, -9.5 - i % 2 * 3.0, -8.6)], 1.15, HAIR, (0, .5, -1), (.7, 1, 1, .8, .04), .3)
 k.piece("ears")
-for s in (1, -1):
-    for i in range(3):
-        ln = 4.6 - i * .9
-        def fin(u, v, s=s, i=i, ln=ln):
-            w = .62 * (1 - v ** 1.8) + .03; x = (u - .5) * 2
-            return (s * (4.4 + .35 * (1 - abs(x)) + v * 1.7), 5.6 - i * 1.35 + x * w * -1 + v * (1.6 - i * 1.0), -s * 0 - .2 - v * ln)
-        k.shell("fin", (lambda u, v, f=fin: f(1 - u, v)) if s > 0 else fin, 2, 4, DEEP if i % 2 else GOLD, .2)
-# ---- body
+for s in (1, -1): k.ring("earring", (s * 4.7, 1.6, .4), .9, .24, GOLD, 8, 4); k.leaf("fin", [(s * 4.2, 5.0, -.4), (s * 6.0, 6.0, -2.0), (s * 7.2, 7.6, -4.6)], 1.0, SCALE, (0, 1, .2), (1, .9, .04), .4)
 k.piece("chest")
-def bust(u, v):                                                                 # two muscles of plate with a keel between them
-    x = abs(u - .5) * 2
-    return .3 + .75 * math.exp(-((x - .45) / .32) ** 2) * sin(pi * min(1, v * .95 + .06)) + .2 * math.exp(-(x / .06) ** 2)
-k.plate("breast", (0, 0, 0), 4.05, 2.05, -84, 84, lambda u: -.2 - .9 * peak(u, .4), lambda u: -6.0 - 1.5 * peak(u, .8), BLUE, bust, 14, 5, GOLD, .26, engrave=None)
-for i in range(3): k.plate("lame", (0, 0, 0), 4.05, 2.05, -80, 80, -5.6 - i * 1.5, lambda u, i=i: -7.5 - i * 1.5 - .8 * peak(u, .7), DEEP, lambda u, v, i=i: .34 - .07 * i + .18 * v, 8, 1, GOLD, .15)
-k.plate("back", (0, 0, 0), 4.05, 2.05, 96, 264, -.2, lambda u: -8.6 - 1.4 * peak(u, .7), BLUE, lambda u, v: .3 + .25 * peak(u, .5), 8, 3, GOLD, .24)
-for i in range(4): k.tube("spine", [(0, -1.2 - i * 2.1, -2.4), (0, -.5 - i * 2.1, -3.6), (0, .7 - i * 2.1, -4.6 + i * .25)], [.75, .5, .04], HORN, 4, sub=2)
-k.plate("collar", (0, 0, 0), 4.1, 2.3, 0, 360, lambda u: .95, lambda u: -.7 - 1.9 * max(peak(u % 1, 1), 0) * 0 - 1.7 * max(0, cos(u * 2 * pi)) ** 2, GOLD, lambda u, v: .35 + .55 * v, 16, 1, None, engrave=[(scroll((i + .5) / 12, .5, .3, pi * i, 1, .1), .1) for i in range(12)], em=GOLD, box=.8)
-for i in range(9):                                                              # the necklace: drops of gold, the longest in the middle, and the great stone
-    a = math.radians(-72 + i * 18); m = 1 - abs(i - 4) / 4
-    x, z = 4.7 * math.copysign(abs(sin(a)) ** .8, a), 3.1 * cos(a) ** .8 + .35
-    y = -1.5 - 1.5 * cos(a) ** 2
-    if i != 4: k.tube("drop", [(x, y + .5, z), (x * .98, y - .3 - .5 * m, z + .15), (x * .96, y - 1.0 - 1.1 * m, z + .1)], [.16, .42, .05], GOLD, 4, sub=1); k.gem((x, y - .25 - .4 * m, z + .4), .26, RUBY if i % 2 else STONE)
-k.gem((0, -3.7, 3.35), 1.15, STONE, long=1.3, setting=GOLD)
-for s in (1, -1): k.tube("claspwing", [(s * .9, -3.3, 3.4), (s * 2.3, -2.5, 3.6), (s * 3.3, -3.2, 3.3), (s * 3.0, -4.2, 3.1)], [.4, .36, .26, .05], GOLD, 6, sub=2)
+k.plate("torso", (0, 0, 0), 4.05, 2.05, 0, 360, -.2, -9.9, SKIN, lambda u, v: .2, 12, 3, None)
+for s in (1, -1): k.plate("pec", (0, 0, 0), 4.05, 2.05, *((4, 58) if s > 0 else (-58, -4)), -1.4, -4.6, SKIN, lambda u, v: .25 + .55 * sin(pi * u) * sin(pi * min(1, v + .15)), 5, 2, None)
+for i in range(2): k.leaf("belly", [(-1.9, -6.2 - i * 1.6, 2.32), (0, -6.5 - i * 1.6, 2.42), (1.9, -6.2 - i * 1.6, 2.32)], .18, K.metal("shade", (176, 126, 100), .8, (200, 150, 120), .0, dark=.3) if i == 0 else SKIN, (0, 0, 1), (.2, 1, .2), .1, detail=True)
+scales((0, 0, 0), (-1.2, -3.4, -5.6, -7.6), 4.3, 1.5, 2.9, 6, 74, 286, .35, (SCALE, DEEP), 2.4)              # from the ribs right round the back
+for i in range(4): k.tuft((0, -1.0 - i * 2.2, -2.8), (0, -.2 - i * 2.2, -5.4 + i * .3), 1.1, LIGHT, (1, 0, 0), .3)
+k.tube("chain", [(4.4 * sin(rad(d)), -.3 - 3.4 * cos(rad(d)) ** 2, 2.7 + .7 * cos(rad(d))) for d in range(-75, 76, 25)], .26, GOLD, 4, sub=1)
+for i in range(5): d = rad(-50 + i * 25); k.gem((4.5 * sin(d), -.3 - 3.4 * cos(d) ** 2, 2.95 + .75 * cos(d)), .5, GOLD)
+k.gem((0, -4.2, 3.8), .7, VOLT, long=1.2, setting=GOLD); k.leaf("tassel", [(0, -5.0, 3.8), (.1, -6.4, 3.9), (.2, -7.8, 3.7)], .6, RED, (0, 0, 1), (.4, 1, .9), .4)
 k.piece("belt")
-k.plate("belt", (0, 0, 0), 4.1, 2.1, 0, 360, -9.7, -11.4, GOLD, lambda u, v: .5 + .15 * sin(pi * v), 14, 1, GOLD, .2, engrave=[(scroll((i + .5) / 14, .5, .32, pi * i, 1, .1), .1) for i in range(14)])
-k.plate("buckle", (0, 0, 0), 2.0, 2.6, -75, 75, lambda u: -9.0 + .7 * peak(u), lambda u: -11.8 - 1.3 * peak(u), GOLD, lambda u, v: .35 + .3 * peak(u), 8, 2, None, engrave=curls(1, .3, .7), em=GOLD)
-k.gem((0, -10.5, 3.3), .85, STONE, setting=GOLD)
-def drape(front):
-    s = 1 if front else -1
-    def f(u, v):
-        x = (u - .5) * 2; w = 2.1 - .35 * v; y = -11.3 - v * (8.6 if front else 10.4) - .9 * v * (1 - abs(x))
-        return (s * x * w, y, s * (2.75 + .28 * cos(x * 7.5) * (.3 + v) + (.25 if front else 1.0) * v))
-    return f
-for fr in (True, False):
-    f = drape(fr); k.shell("drape", f, 6, 3, CLOTH, .15)
-    k.tube("hem", [f(i / 12, 1) for i in range(13)], .2, GOLD, 5, True, sub=1); 
-    for u in (.03, .97): k.tube("hem", [f(u, j / 8) for j in range(9)], .14, GOLD, 5, True, sub=1)
-    for q in (.72, .84): k.tube("weave", [tuple(p + d for p, d in zip(f(i / 24, q + .035 * (-1) ** i), (0, 0, .03 if fr else -.03))) for i in range(25)], .08, GOLD, 4, True, sub=1)
-for s in (1, -1):                                                               # scaled tassets on both hips
-    for i in range(2):
-        a0, a1 = 38 + i * 6, 142 - i * 6
-        k.plate("tasset", (0, 0, 0), 4.2, 2.3, *((a0, a1) if s > 0 else (-a1, -a0)), -10.9 - i * 1.9, lambda u, i=i: -13.4 - i * 2.0 - .9 * peak(u), BLUE if i else DEEP, lambda u, v, i=i: .45 - .1 * i + (.5 + .3 * i) * v, 8, 2, GOLD, .18)
-# ---- the left arm (x -1..3, y 2..-10)
-arm = (1, 0, 0)
+k.plate("sash", (0, 0, 0), 4.1, 2.1, 0, 360, -9.2, -11.6, SASH, lambda u, v: .55 + .1 * sin(pi * v), 12, 1, None); wheel(GOLD, SASH, -10.4, 1.6)
+def robe(u, v):                                                                  # one wide sheet from hip to hip round the back, open at the front, longer behind
+    a = rad(34 + 292 * u); x, z = sq(a, .8); f = .55 + 2.9 * v ** 1.15 + .55 * v * cos(u * 22); return (x * (4.2 + f), -11.2 - (7.8 + 2.6 * (1 - abs(u - .5) * 2)) * v, z * (2.2 + f))
+k.shell("robe", robe, 18, 3, ROBE, .22)
+k.tube("hem", [robe(i / 18, 1) for i in range(19)], .24, LIGHT, 4, True, sub=1)
+ribbon([(1.0, -11.4, 3.2), (1.5, -14.6, 3.9), (1.1, -18.0, 3.9), (1.8, -21.4, 4.3)], 1.0, SASH); ribbon([(-.4, -11.4, 3.1), (-.9, -14.0, 3.7), (-.7, -17.2, 3.7)], .9, SASH)
 k.piece("pauldron_l")
-for i in range(3):                                                              # three scaled lames, each ending in a point, the topmost flaring over the shoulder
-    def out(u, v, i=i): return .45 + (.95 - .25 * i) * v ** 1.5 + .15 * (2 - i)
-    k.plate("lame", arm, 2.05, 2.05, -8 - 2 * i, 188 + 2 * i, 2.0 - i * 1.7, lambda u, i=i: -.6 - i * 1.7 - 1.1 * peak(u), (BLUE, DEEP, BLUE)[i], out, 9, 2, GOLD, .22, engrave=curls(2, .2, .3) if i == 1 else None)
-def cap(u, v):                                                                  # the dome over the joint
-    a = math.radians(-20 + 220 * u); r = .12 + 2.75 * sin(v * pi / 2); return (1 + sin(a) * r * 1.02 + .3 * v, 3.5 - 1.55 * v ** 2.4, cos(a) * r)
-k.shell("cap", cap, 9, 3, BLUE, .3); k.tube("rim", [cap(i / 20, 1) for i in range(21)], .24, GOLD, 6, True, sub=1)
-for i, (z, h) in enumerate(((-1.5, 3.4), (0, 4.6), (1.5, 3.2))): k.tube("spike", [(2.7, 2.3, z), (4.2, 3.4, z * 1.25), (4.9, 2.3 + h, z * 1.5)], [.75, .5, .04], HORN, 5, sub=2)
-k.gem((1.6, 1.0, 3.05), .62, STONE, setting=GOLD)
+def cap(u, v): a = rad(-20 + 220 * u); r = .12 + 2.35 * sin(v * pi / 2); return (1 + sin(a) * r, 3.1 - 1.4 * v ** 2.2, cos(a) * r)
+k.shell("cap", cap, 8, 2, SCALE, .3); scales(arm, (2.4, .5, -1.4), 2.2, 1.5, 3.0, 7, -15, 195, .45, (LIGHT, SCALE)); k.plate("upper", arm, 2.05, 2.05, 0, 360, .6, -4.2, DEEP, lambda u, v: .25, 8, 1, None)
 k.piece("vambrace_l")
-k.plate("bracer", arm, 2.05, 2.05, 0, 360, -3.6, -8.6, BLUE, lambda u, v: .55 - .28 * v + .12 * sin(v * pi), 10, 2, GOLD, .26)
-k.plate("guard", arm, 2.2, 2.2, 28, 152, lambda u: -2.6 + 1.5 * peak(u), lambda u: -7.3 - .9 * peak(u), DEEP, lambda u, v: .75 - .25 * v + .2 * peak(u), 6, 2, GOLD, .24, engrave=curls(2, .16, .5, .45))
-k.gem((4.15, -4.5, 0), .6, STONE, normal=(1, 0, 0), long=1.4, setting=GOLD)
-for i in range(3): k.tube("blade", [(3.7, -4.6 - i * 1.3, -1.6), (4.8, -4.0 - i * 1.3, -3.0), (5.2, -2.6 - i * 1.3, -4.4 + i * .5)], [.5, .38, .03], HORN, 4, sub=2)
+k.plate("fore", arm, 2.05, 2.05, 0, 360, -4.0, -8.8, DEEP, lambda u, v: .3, 8, 1, None); scales(arm, (-3.6, -5.6, -7.2), 2.2, 1.45, 2.6, 7, 0, 360, .28)
+for i in range(3): k.leaf("fin", [(2.6, -4.6 - i * 1.2, -1.6), (4.2, -3.8 - i * 1.3, -3.4), (4.8, -1.8 - i * 1.5, -5.0 + i * .5)], .8, LIGHT, (1, 0, .4), (1, .9, .04), .4)
+k.gem((3.9, -5.6, .6), .6, EYE, (1, 0, 0), 1.5, GOLD)                            # the dragon's eye on the arm
 k.piece("gauntlet_l")
-k.plate("cuff", arm, 2.05, 2.05, 0, 360, -8.4, -9.3, GOLD, lambda u, v: .45, 8, 1, GOLD, .2)
-k.plate("hand", arm, 2.05, 2.05, 18, 162, -9.0, lambda u: -10.5 - .5 * peak(u), FINE, lambda u, v: .32, 5, 1, GOLD, .16)
-for i in range(4):
-    z = -1.65 + i * 1.1
-    k.tube("claw", [(2.75, -9.5, z), (3.25, -10.6, z * 1.05), (2.9, -11.8, z * 1.05), (2.05, -12.7, z)], [.42, .44, .3, .03], CLAW, 4, sub=1)
-    k.tube("knuckle", [(2.75, -9.3, z), (3.15, -10.0, z), (3.25, -10.6, z)], [.35, .55, .5], GOLD, 4, sub=1)
-k.tube("thumb", [(.4, -9.6, 2.3), (.3, -10.8, 2.75), (.6, -11.9, 2.3)], [.42, .38, .03], CLAW, 4, sub=1)
-# ---- the left leg (x -2..2, y 0..-12)
-leg = (0, 0, 0)
+k.plate("hand", arm, 2.05, 2.05, 0, 360, -8.6, -10.6, SCALE, lambda u, v: .4, 8, 1, None); fingers(LIGHT, .6, 1.2)
 k.piece("greave_l")
-k.plate("thigh", leg, 2.05, 2.05, -62, 128, -1.0, lambda u: -4.3 - .7 * peak(u), BLUE, lambda u, v: .3 + .1 * v, 7, 2, GOLD, .2)
-k.plate("shin", leg, 2.05, 2.05, 0, 360, -6.2, -10.8, BLUE, lambda u, v: .3 + .2 * sin(v * pi), 10, 2, GOLD, .24)
-k.plate("shinplate", leg, 1.7, 2.3, -62, 62, lambda u: -5.9 + .4 * peak(u), lambda u: -10.2 - .6 * peak(u), DEEP, lambda u, v: .3 + .3 * peak(u, .5) * (1 - v), 8, 3, GOLD, .2, engrave=curls(2, .14, .6, .5))
-k.plate("knee", leg, 1.6, 2.2, -70, 70, lambda u: -3.9 + 1.5 * peak(u), lambda u: -6.2 - 1.1 * peak(u), GOLD, lambda u, v: .4 + .75 * peak(u, .9) * sin(pi * (.15 + .75 * v)), 8, 3, None, engrave=curls(1, .24, .7), em=GOLD)
-k.gem((0, -5.1, 3.6), .5, STONE, setting=GOLD)
-k.tube("kneespike", [(0, -3.6, 2.9), (0, -2.7, 3.6), (0, -1.3, 3.9)], [.6, .4, .03], HORN, 5, sub=2)
-k.plate("boot", (0, 0, .35), 2.1, 2.5, 0, 360, lambda u: -10.3 - .3 * cos(u * 2 * pi), -12.0, FINE, lambda u, v: .3 + .3 * v, 10, 1, GOLD, .18)
-for i in range(3): k.tube("toe", [((i - 1) * 1.25, -11.0, 2.6), ((i - 1) * 1.45, -10.9, 4.0), ((i - 1) * 1.55, -11.9, 5.2)], [.62, .55, .04], CLAW, 4, sub=1)
-k.tube("heel", [(1.9, -9.6, -1.6), (2.9, -8.8, -2.9), (3.1, -7.2, -3.9)], [.55, .4, .03], HORN, 5, sub=2)
-# ---- the tail: links that run back from the hip, each 6 long
+k.plate("leg", leg, 2.05, 2.05, 0, 360, -.8, -10.4, DEEP, lambda u, v: .25, 8, 2, None); scales(leg, (-1.4, -3.4, -5.4, -7.2), 2.2, 1.45, 2.6, 7, 0, 360, .25)
+k.leaf("knee", [(0, -6.6, 2.7), (0, -5.0, 3.6), (0, -2.6, 3.7)], 1.3, LIGHT, (0, 0, 1), (.8, 1, .04), .5)
+k.shell("foot", lambda u, v: (sin(u * 2 * pi) * (2.5 - .3 * v), -9.6 - 2.4 * v ** .7, .7 + cos(u * 2 * pi) * (2.6 + 1.0 * sin(pi * v * .6))), 9, 2, SCALE, 0)
+for i in range(3): x = (i - 1) * 1.4; k.tube("claw", [(x, -10.8, 3.0), (x * 1.15, -10.9, 4.6), (x * 1.2, -12.0, 6.0)], [.7, .55, .03], LIGHT, 4, sub=1)
+k.tuft((1.4, -9.2, -2.2), (2.6, -6.8, -5.2), 1.1, LIGHT, (1, 0, 0), .3)
+# ---- the tail: links that run back from the hip, each 6 long; light plates below, a ridge above
 k.piece("tail_seg")
-def link(u, v):
-    a = -u * 2 * pi; r = (2.0 - .2 * v) * (1 + .1 * sin(v * pi)); return (sin(a) * r, cos(a) * r * .9, .4 - 6.6 * v)
-k.shell("link", link, 8, 2, BLUE, 0); k.tube("ring", [(sin(i / 10 * 2 * pi) * 2.1, cos(i / 10 * 2 * pi) * 1.9, 0) for i in range(11)], .22, GOLD, 6, True, sub=1, cap=False)
-k.tube("ridge", [(0, 1.7, -1.6), (0, 3.0, -3.2), (0, 3.9, -5.4)], [.75, .5, .03], HORN, 4, sub=2)
+def link(u, v): a = -u * 2 * pi; r = 2.45 * (1 + .1 * sin(v * pi)) - .15 * v; return (sin(a) * r, cos(a) * r * .95, .4 - 6.6 * v)
+k.shell("link", link, 8, 1, DEEP, 0)
+for j in range(2):
+    for i in range(5): a = rad(-100 + 50 * i + j * 20); k.tuft((sin(a) * 2.35, cos(a) * 2.2, -.2 - j * 3.0), (sin(a) * 2.9, cos(a) * 2.8, -3.8 - j * 3.0), 1.5, SCALE if (i + j) % 2 else LIGHT, (sin(a), cos(a), 0), .2, .3, (.85, 1, .03))
+for j in range(3): k.leaf("belly", [(-2.2, -1.2, -1.0 - j * 2.2), (0, -2.5, -1.3 - j * 2.2), (2.2, -1.2, -1.0 - j * 2.2)], 1.0, LIGHT, (0, -1, 0), (.6, 1, .6), .15)
 k.piece("tail_tip")
-def tip(u, v):
-    a = -u * 2 * pi; r = 2.6 * (1 - v) ** .8 + .03; return (sin(a) * r, cos(a) * r * .9, -11 * v)
-k.shell("tip", tip, 8, 3, BLUE, 0)
+def tip(u, v): a = -u * 2 * pi; r = 2.2 * (1 - v) ** .8 + .03; return (sin(a) * r, cos(a) * r * .95, -11 * v)
+k.shell("tip", tip, 8, 3, SCALE, 0)
 for s in (1, -1):
-    for i in range(2): k.tube("barb", [(s * 1.0, .2, -5.5 - i * 2.4), (s * 3.3, .5, -7.0 - i * 2.2), (s * (5.0 - i), .7, -11.2 - i * 1.8)], [.7, .5, .03], HORN, 5, sub=2)
-K.finish(k, "baal", "b", sys.argv[1], *((512, 512) if draft else (1024, 2048)))
+    for i in range(3): k.leaf("fan", [(s * .6, .2, -5.0 - i * 2.0), (s * (3.0 - i * .4), .6, -8.0 - i * 2.2), (s * (4.4 - i * 1.2), .8, -13.0 - i * 2.0)], 1.1, HAIR if i % 2 else LIGHT, (0, 1, 0), (.8, 1, .04), .3)
+K.finish(k, "baal", "b", sys.argv[1], *((256, 1024) if draft else (384, 1536)), budget=5000)

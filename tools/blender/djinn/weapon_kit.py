@@ -61,7 +61,7 @@ def tidy(path, orbits=()):
 
 
 # How long each weapon looks in the hand, in blocks (a player stands 1.9 tall). Owner, 2026-12-28: "their weapons being ginormous". Only the look: damage and reach live in DjinnWeaponRules.
-LEN = dict(baal=1.75, amon=1.95, vinea=1.6, focalor=1.9, zagan=2.1, zepar=1.6, paimon=2.1, valefor=1.25, vepar=1.6, agares=1.9, crocell=1.75, vassago=1.95, furfur=1.4, barbatos=2.2, gusion=1.7, dantalion=1.7, alloces=1.9,
+LEN = dict(baal=1.75, amon=1.95, vinea=1.6, focalor=1.9, zagan=2.1, zepar=1.6, paimon=2.1, valefor=1.1, vepar=1.6, agares=1.9, crocell=1.75, vassago=1.95, furfur=1.4, barbatos=2.2, gusion=1.7, dantalion=1.7, alloces=1.9,
            glasya_labolas=2.1, belial=2.0, marchosias=1.1, sitri=1.9, bifron=2.0, bael=1.9, shax=1.4, buer=1.8, andrealphus=2.1, kimaris=2.1, amdusias=1.7, decarabia=1.4, seere=1.8, andromalius=2.0, haagenti=1.6, furcas=2.0, balam=2.0, camio=1.8, murmur=1.6)
 
 
