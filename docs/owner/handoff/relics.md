@@ -155,11 +155,11 @@
 - First person: `FP` in port_all.py and new first-person scales / rotations in models/item (the tray level, the flail's haft pointing in from the right so that the ball hangs clear). The chain is modelled the way it hangs in the vanilla hand (`DOWN`), for menus and frames. ClientShot takes eight pictures of one swing (relics_used_rems_morning_star_swing0-7).
 - Film: `maces.py <dir> x.png rems_morning_star --next --hand`, then `hang_strip.py` (its class path needs HangMath, SwingMath and `Strip.java`).
 
-### PREVIEW, waiting for the owner's yes: 177, 182, 184 to 190, 192, 193, 195 (owner: "start on the next weapons while we wait")
-- `tools/weaponkit/poles2.py` (python-built meshes, not Blender); pictures `docs/owner/art/relics_hammers/spears_new.jpg`, `spears_in_hand.jpg`. At most 731 quads. Not in the game yet. Sizes proposed there: 2.0 to 2.6 blocks (most are 3.2 now), the stick 1.0.
+### PORTED 2026-12-28 (owner: "Put all twelve in"): 177, 182, 184 to 190, 192, 193, 195 (owner: "start on the next weapons while we wait")
+- `tools/weaponkit/poles2.py` (python-built meshes, not Blender); pictures `docs/owner/art/relics_hammers/spears_new.jpg`, `spears_in_hand.jpg`. At most 731 quads, no new entities, packets or draw states. REPLACED: only the looks; the old ones stay behind vassalForms.classicKatanas (classic_relic). Reach, damage and ids do not change. Gae Bolg is in remade_weapons.txt, so its old animated Genesis mesh is skipped as before. Sizes: 2.0 to 2.6 blocks (most are 3.2 now), the stick 1.0.
 - Left alone: Black Clover 178 to 181 and 183, the Magic Tool Spear 191 (owner: "looks good"), the Valkyrie Drill Lance 194.
 - Sources: Gae Bolg is made of a sea monster's bones and barbed (Irish myth, Wikipedia and luminarium.org; the Fate design was not looked up), Gungnir has runes on its point (norse-mythology.org, Wikipedia). The others follow the mod's own item texts and old looks.
-- After the yes: add poles2 to port_all.py like maces2, then first person, tests, game pictures.
+- First person: `FP` in port_all.py and new first-person scales in models/item, chosen so that every head is on a 16:9 screen (GripTableTest). ClientShot holds the twelve first; the ten hammers left its list (already seen).
 
 ### PAUSED 2026-12-27 (owner's word, passed on by the main chat)
 - Done: everything above marked as ported, up to the ten hammers and maces (server smoke green on 5c9737363).

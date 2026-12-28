@@ -260,7 +260,8 @@ class GripTableTest {
         onTheScreen("spirit_of_boreas", 158);
         onTheScreen("buster_sword", 54);
         for (String id : new String[]{"doom_hammer", "familia_smiths_mace", "mjolnir", "sage_forge_hammer", "starsplitter_hammer", "the_legacy", "the_librarians_maul", "time_hammer", "vanguard_hammer", "vassal_hammer",
-                "willbreaker", "axel_frontier_club", "club_of_rot", "demon_shovel", "lightworkers_scepter"}) onTheScreen(id, Float.NaN);
+                "willbreaker", "axel_frontier_club", "club_of_rot", "demon_shovel", "lightworkers_scepter",
+                "stick_of_youth", "bone_lance", "deepwatch_harpoon", "direwolf_fang_spear", "elders_spear", "gae_bolg_heartseeker", "gungnir_the_unerring", "legendary_spear", "lizardman_scouts_spear", "rift_breaker", "valkarins_stormlance", "zephyrs_sigh"}) onTheScreen(id, Float.NaN);
     }
 
     /** The Starsplitter is drawn from its animated Genesis mesh: that one must be the same hammer, held at the same points. */

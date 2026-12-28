@@ -771,16 +771,16 @@
  },
  "legendary_spear": {
   "tp_left": {
-   "arm": 0.23,
+   "arm": 0.238,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.036
+   "float": 0.033
   },
   "tp_right": {
-   "arm": 0.23,
+   "arm": 0.238,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.036
+   "float": 0.033
   }
  },
  "legendary_spear__bruenack": {
