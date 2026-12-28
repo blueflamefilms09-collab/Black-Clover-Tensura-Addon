@@ -93,9 +93,10 @@ public final class CloakScreen extends Screen {
     private void figure(GuiGraphics g, float x, float foot, float scale, float yaw) {
         LivingEntity e = minecraft.player; float body = e.yBodyRot, bodyO = e.yBodyRotO, yr = e.getYRot(), xr = e.getXRot(), head = e.yHeadRot, headO = e.yHeadRotO, xo = e.xRotO;
         e.yBodyRot = e.yBodyRotO = 180 + yaw; e.setYRot(180 + yaw); e.setXRot(0); e.xRotO = 0; e.yHeadRot = e.yHeadRotO = 180 + yaw;
+        var bag = minecraft.player.getInventory(); int hand = bag.selected; ItemStack held = bag.items.get(hand); bag.items.set(hand, ItemStack.EMPTY);      // empty hands: a held block covers the pockets
         CloakLayer.preview = design();
         try { InventoryScreen.renderEntityInInventory(g, ox + x * s, oy + foot * s, scale * s / e.getScale(), new Vector3f(), new Quaternionf().rotateZ((float) Math.PI).rotateX(-.10f), null, e); }
-        finally { CloakLayer.preview = null; e.yBodyRot = body; e.yBodyRotO = bodyO; e.setYRot(yr); e.setXRot(xr); e.xRotO = xo; e.yHeadRot = head; e.yHeadRotO = headO; }
+        finally { bag.items.set(hand, held); CloakLayer.preview = null; e.yBodyRot = body; e.yBodyRotO = bodyO; e.setYRot(yr); e.setXRot(xr); e.xRotO = xo; e.yHeadRot = head; e.yHeadRotO = headO; }
     }
 
     @Override public boolean mouseClicked(double x, double y, int b) {
