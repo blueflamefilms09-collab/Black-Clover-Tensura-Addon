@@ -121,6 +121,7 @@ public final class CanonLeaves {
 
     public static void register(IEventBus bus) {
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> forget(e.getEntity().getUUID()));
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, LeafRules::onDeath);               // despair: a four-leaf may darken at death
     }
 
     // ---------------------------------------------------------------- the admin / tooltip read-out

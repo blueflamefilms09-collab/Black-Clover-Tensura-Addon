@@ -711,3 +711,10 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - A second book is to come from the full quest system (not built yet): the quests give it, or give the crafting recipe for the Sigil after enough quests (the number is not decided).
 - Some magics come only from bosses, because nobody is born with them (Kotodama / Word Soul from Zagred already works that way).
 - TODAY the Sigil still has an open recipe (`recipe/sigil_of_the_second_book.json`); not changed.
+
+## Slice 56: leaves like the anime (owner, typed 2026-12-28: "Can you set that up? ... up that 5% to like a 15%")
+- NEW: SERVER setting `leafUpgradesLikeTheAnime` (default true) and `despairDeathChance` (0.15). A four-leaf or double-spade grimoire can darken when its owner dies, now on the grimoire book too.
+- REPLACED (with the setting on): the altar adds no leaf; the Sigil of Ascension does nothing and has no recipe. KEPT: the items, relics, bonds, devil contracts.
+- ADMIN: `/anime_multiverse grimoire despair <player>`. Advancement `start/despair_leaf`. COST: one roll per player death.
+- KNOWN: dying on purpose can farm the roll (about 7 deaths on average).
+- NOT BUILT, waiting for the owner: summoning a devil with that devil's relic (guaranteed) or through a Dark/Shadow mage; the Infernal Contract's instant pact stays until then. Canon: a sacrifice and Forbidden Magic summon a devil; the Devil-Binding Ritual uses a relic linked to the devil (English wiki, Devil / Devil Host).

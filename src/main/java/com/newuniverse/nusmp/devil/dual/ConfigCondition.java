@@ -21,6 +21,7 @@ public record ConfigCondition(String key) implements ICondition {
     public static boolean value(String key) {
         if ("arc.arenas".equals(key)) return com.newuniverse.nusmp.arc.world.ArcWorldConfig.arenas();      // 5.7.0: the Chronicle Sigil recipe exists only while the story arenas do
         if ("forge.hammerCraftable".equals(key)) { try { return com.newuniverse.nusmp.NUConfig.SAGE_HAMMER_CRAFTABLE.get(); } catch (RuntimeException notLoaded) { return true; } }
+        if ("grimoire.leavesCanBeBought".equals(key)) return !com.newuniverse.nusmp.grimoire.LeafRules.likeTheAnime();
         return "devil.contractCraftable".equals(key) && DevilConfig.contractCraftable();
     }
 

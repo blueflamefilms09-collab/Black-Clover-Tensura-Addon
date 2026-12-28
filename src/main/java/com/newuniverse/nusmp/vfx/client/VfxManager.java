@@ -460,7 +460,8 @@ public final class VfxManager {
             ctx.detail = base * lod[i];
             if (lod[i] < 1f) thinned++;
             boolean redrawn = FlowDraw.redrawn(inst);
-            buffer.beginActivation(redrawn ? FlowDraw.CAP : inst.layer.vertexBudget(inst.shape), redrawn ? FlowDraw.CAP : inst.layer.hardVertexCap(inst.shape));
+            if (redrawn) buffer.beginActivation(FlowDraw.CAP, FlowDraw.CAP);
+            else buffer.beginActivation(inst.layer.vertexBudget(inst.shape), inst.layer.hardVertexCap(inst.shape));
             long lt = PerfProbe.begin();
             try {
                 if (!redrawn || !FlowDraw.render(inst, ctx, buffer)) inst.layer.render(inst, ctx, buffer);

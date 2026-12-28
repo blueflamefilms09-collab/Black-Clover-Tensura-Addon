@@ -65,6 +65,9 @@ add(st + "wiki_book", st + "first_grimoire", "Ask the Archive", "\"Everything is
 add(st + "questionnaire", st + "first_grimoire", "The Wizard's Questions",
     "\"Answer honestly, child. The soul cannot be lied to.\" - the Tower Wizard. Answer every question of the Tower Wizard and learn which magic is born in you.",
     "minecraft:enchanted_book", ev("wizard.questionnaire"), xp=15)
+add(st + "despair_leaf", st + "first_grimoire", "Never Give Up?",
+    "\"Despair... and the fifth leaf opens. A devil likes a broken heart.\" - a voice in your grimoire. Die with a four-leaf or double-spade grimoire and come back with it darkened.",
+    "anime_multiverse:grimoire_altar", ev("grimoire.despair"), frame="goal", xp=30)
 add(st + "meet_wizard", st + "first_grimoire", "A Word with the Wizard", "\"Ah, a new face. Sit down, sit down, I have questions for you.\" - the Tower Wizard. Speak with the wizard of a Grimoire Tower.",
     "minecraft:book", talk("anime_multiverse:tower_wizard"), xp=5)
 add(st + "tower_letter", "root", "A Letter with a Clover Seal", "\"A tower knows your name. Do not keep it waiting.\" - the letter. Read your Grimoire Summons: it tells you the way to the great Grimoire Tower.",

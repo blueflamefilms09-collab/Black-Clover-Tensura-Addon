@@ -70,6 +70,9 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue FOUR_LEAF_CHANCE;
     public static final ModConfigSpec.DoubleValue FIVE_LEAF_CHANCE;
     public static final ModConfigSpec.DoubleValue DESPAIR_CHANCE;
+    /** Leaves come the anime way (see grimoire/LeafRules). */
+    public static final ModConfigSpec.BooleanValue LEAVES_LIKE_ANIME;
+    public static final ModConfigSpec.DoubleValue DESPAIR_DEATH_CHANCE;
     public static final ModConfigSpec.IntValue DEVIL_UNION_SECONDS;
     public static final ModConfigSpec.BooleanValue ANNOUNCE_THREE_LEAF;
     public static final ModConfigSpec.IntValue WEIGHT_CLOVER, WEIGHT_SPADE, WEIGHT_HEART, WEIGHT_DIAMOND;
@@ -246,6 +249,8 @@ public final class NUConfig {
         FOUR_LEAF_CHANCE = b.comment("Percent chance of a four-leaf grimoire.").defineInRange("fourLeafChance", 2.0, 0.0, 100.0);
         FIVE_LEAF_CHANCE = b.comment("Percent chance of a five-leaf grimoire (with a devil).").defineInRange("fiveLeafChance", 1.0, 0.0, 100.0);
         DESPAIR_CHANCE = b.comment("Chance (0-1) a four-leaf owner's grimoire darkens into a five-leaf when they die.").defineInRange("despairChance", 0.05, 0.0, 1.0);
+        LEAVES_LIKE_ANIME = b.comment("Leaves like the anime: the altar and the Sigil of Ascension add no leaf; a four-leaf (or double spade) can turn five-leaf (triple spade) when its owner dies (despairDeathChance). false = the old altar, sigil and despairChance.").define("leafUpgradesLikeTheAnime", true);
+        DESPAIR_DEATH_CHANCE = b.comment("Chance (0-1) a four-leaf or double-spade grimoire darkens when its owner dies, while leafUpgradesLikeTheAnime is on.").defineInRange("despairDeathChance", 0.15, 0.0, 1.0);
         DEVIL_UNION_SECONDS = b.defineInRange("devilUnionSeconds", 30, 1, 600);
         ANNOUNCE_THREE_LEAF = b.comment("Announce three-leaf grimoires to the whole server (four/five-leaf always are).").define("announceThreeLeaf", false);
         WEIGHT_CLOVER = b.comment("Kingdom weights at Grimoire Acceptance.").defineInRange("weightClover", 40, 0, 1000);

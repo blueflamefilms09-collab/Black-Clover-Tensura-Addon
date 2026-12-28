@@ -73,6 +73,12 @@ public final class GrimoireCommand {
                             ctx.getSource().sendSuccess(() -> Component.literal(text), false);
                             return 1;
                         })))
+                        .then(Commands.literal("despair").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {    // the death roll, forced
+                            boolean done = com.newuniverse.nusmp.grimoire.LeafRules.despair(EntityArgument.getPlayer(ctx, "player"), 0.0);
+                            if (done) ctx.getSource().sendSuccess(() -> Component.literal("The grimoire darkened."), true);
+                            else ctx.getSource().sendFailure(Component.literal("No four-leaf or double-spade grimoire (or the chance is 0)."));
+                            return done ? 1 : 0;
+                        })))
                         .then(Commands.literal("cover").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {      // canon leaves: cover, meaning, leaf power, cost, luck, devil share
                             ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
                             var g = GrimoirePages.grimoireOf(p);
