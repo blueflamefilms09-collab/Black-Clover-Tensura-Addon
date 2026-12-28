@@ -1,6 +1,7 @@
 # djinn_weapon_vassago_dark: the light weapon's model with a skin of its own (tools/blender/djinn/dark_weapons.py)
 place -0.35269 -0.35269 45.000 0.050513 -10.931
 gripxyz 0.000 -4.000 0.000
+fpgrip 0 -8.24 0
 orient manual
 glow FFFFFF 0.1 0.7 1.0
 qn 0 0.789 9.402 0.350 0.333 0.333 0.000 -0.000 1.000 -2.623 8.622 0.350 1.667 0.333 0.000 -0.000 1.000 -1.589 4.098 0.350 1.667 2.000 0.000 -0.000 1.000 1.823 4.878 0.350 0.333 2.000 0.000 -0.000 1.000

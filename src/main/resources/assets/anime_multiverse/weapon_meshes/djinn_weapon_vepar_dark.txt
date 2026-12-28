@@ -1,6 +1,7 @@
 # djinn_weapon_vepar_dark: the light weapon's model with a skin of its own (tools/blender/djinn/dark_weapons.py)
 place -0.16551 -0.16551 45.000 0.042243 -13.000
 gripxyz 0.000 -3.000 0.000
+fpgrip 0 -8.07 0
 orient manual
 glow FFFFFF 0.1 0.7 1.0
 qn 0 0.834 10.662 0.448 0.333 0.333 0.000 -0.000 1.000 -2.345 10.291 0.448 1.333 0.333 0.000 -0.000 1.000 -1.534 3.338 0.448 1.333 2.667 0.000 -0.000 1.000 1.645 3.709 0.448 0.333 2.667 0.000 -0.000 1.000
