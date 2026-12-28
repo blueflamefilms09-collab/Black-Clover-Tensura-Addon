@@ -1,0 +1,15 @@
+black_oil_strike BLACK_OIL_FX1=cast BLACK_OIL_FX3=frontburst*3.3
+sticky_tar BLACK_OIL_FX1=cast BLACK_OIL_FX3=frontburst*2.2 BLACK_OIL_FX2=zone
+curse_filled_nails BLACK_OIL_FX1=cast*1.25:14 BLACK_OIL_FX3=frontburst*2.3:40
+oil_slick BLACK_OIL_FX1=cast BLACK_OIL_FX2=zone
+ignite_oil BLACK_OIL_FX1=cast*1.7:10 BLACK_OIL_FX3=burst*1.2
+oil_slide BLACK_OIL_FX1=cast BLACK_OIL_FX2=front
+oil_soaked_arms BLACK_OIL_FX3=frontburst:50
+viscous_coat BLACK_OIL_FX2=zone BLACK_OIL_FX3=burst
+tar_pit BLACK_OIL_FX2=zone
+curse_candle_ritual_disk MAGIC_CIRCLE=hide BLACK_OIL_FX2=zone
+black_oil_eruption BLACK_OIL_FX2=zone!:100 BLACK_OIL_FX3=hide
+black_oil_sea BLACK_OIL_FX2=zone BLACK_OIL_FX3=burst
+oil_spray BLACK_OIL_FX1=cast
+tar_chains BLACK_OIL_FX2=zone +cast@16:10
+oil_geyser BLACK_OIL_FX2=zone!:44 BLACK_OIL_FX3=hide

@@ -1,0 +1,15 @@
+bubble_strike BUBBLE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst
+bubble_barrage BUBBLE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst
+foam_blind BUBBLE_FX1=cast:24
+bubble_trap BUBBLE_FX1=cast BUBBLE_FX2=zone BUBBLE_FX3=burst
+bubble_burst BUBBLE_FX2=zone BUBBLE_FX3=burst
+bubble_ride BUBBLE_FX3=burst BUBBLE_FX1=hide +zone:60
+bubble_barrier BUBBLE_FX2=zone BUBBLE_FX3=burst
+bubble_skin BUBBLE_FX3=zone:80
+bubble_refresher BUBBLE_FX2=front BUBBLE_FX3=burst
+bubble_mines BUBBLE_FX2=zone BUBBLE_FX3=burst
+great_bubble BUBBLE_FX2=zone BUBBLE_FX3=burst
+rainbow_cocoon BUBBLE_FX2=zone BUBBLE_FX3=burst
+soap_slide BUBBLE_FX1=cast:30
+bubble_whirl BUBBLE_FX2=zone*3
+bubble_bath ELF_CIRCLE=zone*3:40

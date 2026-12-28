@@ -1,0 +1,27 @@
+# page part dur size len
+crystal_strike cast 14 1.35 22
+crystal_strike burst 20 1.5 8
+crystal_shards cast 14 0.9 12
+crystal_shards burst 20 1.05 7
+prism_beam cast 12 1.65 16
+prism_beam burst 16 1.6 8
+shatter_burst cast 8 1.2 10
+shatter_burst burst 22 1.87 9
+crystal_cage cast 10 1.5 10
+crystal_cage zone 70 1.6 9
+prism_step cast 12 1.5 10
+crystal_scope zone 40 1.0 0
+crystal_armor zone 300 1.0 0
+crystal_garden zone 100 5 12
+crystal_garden burst 16 2.0 12
+prism_dome zone 140 6 0
+prism_dome burst 10 2.0 8
+grand_prism zone 24 2.2 0
+grand_prism cast 18 3 24
+grand_prism burst 28 1.8 11
+crystal_resonance zone 50 10 0
+crystal_resonance burst 20 3.3 0
+refraction_veil zone 30 1 0
+geode_trap zone 34 3.5 10
+geode_trap burst 24 1.4 10
+crystal_tide zone 34 14 0

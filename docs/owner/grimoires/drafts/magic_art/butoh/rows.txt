@@ -1,0 +1,19 @@
+butoh_strike BUTOH_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+butoh_flowing_blade BUTOH_FX1=cast:24!
+butoh_rhythm_wave BUTOH_FX3=zone*5
+butoh_sea_god_slash BUTOH_FX1=cast:22! BUTOH_FX3=burst*1.4
+butoh_ebb_step BUTOH_FX1=cast:18 BUTOH_FX3=front:26
+butoh_trance_dance BUTOH_FX2=zone
+butoh_tidal_veil BUTOH_FX2=zone
+butoh_undertow BUTOH_FX2=zone BUTOH_FX3=zone*1.6
+butoh_metronome_field BUTOH_FX2=zone BUTOH_FX3=hide
+butoh_sea_god_descent BUTOH_FX2=zone BUTOH_FX3=zone*2:44!
+butoh_seabed_hymn BUTOH_FX2=front:80 BUTOH_FX3=hide
+butoh_dance +zone*2.5:40
+butoh_dash_deflect BUTOH_AFTERIMAGE=hide BUTOH_FX1=cast:16 BUTOH_FX3=burst*2
+butoh_hand_sway BUTOH_FX1=cast:20
+butoh_heel_stamp BUTOH_FX3=front*3
+butoh_mirror_step BUTOH_FX1=cast:20
+butoh_serpent_arm BUTOH_FX1=cast:22
+butoh_echo_step BUTOH_AFTERIMAGE=zone*2 BUTOH_DANCE_RIPPLE=hide
+butoh_crescendo BUTOH_FX2=hide MAGIC_CIRCLE=hide +zone*5:80

@@ -1,0 +1,20 @@
+# Curse Magic (book_curse). ultimate_curse is drawn by another system.
+curse_strike CURSE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+aufwachen_dachs CURSE_FX1=cast CURSE_FX3=burst*2.6
+withering_hex CURSE_FX1=cast CURSE_FX3=burst:26
+sekke_poison_lizard CURSE_FX1=cast CURSE_FX3=burst*1.3:24 +cast@3:16
+ash_absorbing_formation CURSE_FX1=cast:22 +zone:100
+joyful_destructive_ash CURSE_FX1=cast CURSE_FX2=zone CURSE_FX3=burst
+curse_workers_neighbor CURSE_FX1=cast:24
+hex_aegis CURSE_FX2=zone CURSE_FX3=burst
+cursed_step CURSE_FX1=cast:80 CURSE_FX2=zone
+dwelling_poison_cloud CURSE_FX2=zone CURSE_FX3=burst
+ultra_giant_bull CURSE_FX1=cast CURSE_FX3=burst +frontburst@0.1:48
+curse_epidemic CURSE_FX1=cast CURSE_FX2=zone CURSE_FX3=burst
+hex_needle CURSE_FX1=cast CURSE_FX3=burst*2
+wasting_touch CURSE_FX1=cast:20
+jinx CURSE_FX3=burst*1.2:34
+plague_wind CURSE_FX1=cast:22
+effigy_curse CURSE_FX3=cast
+hex_swarm CURSE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+rotting_ground MAGIC_CIRCLE=hide CURSE_FX2=zone!*3:105
