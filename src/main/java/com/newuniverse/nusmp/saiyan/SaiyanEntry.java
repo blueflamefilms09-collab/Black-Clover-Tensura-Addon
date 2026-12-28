@@ -41,15 +41,15 @@ public final class SaiyanEntry {
         if (!SaiyanRaceLink.enabled() || !SaiyanTreeConfig.enabled() || !SaiyanTreeConfig.get().branchWish || race == null || !SaiyanTree.isSaiyanRace(race.toString())) return null;
         SaiyanTree.Node to = SaiyanTree.switchTarget(race.getPath(), text);
         if (to == null || !RaceAPI.getRaceFrom(p).setRace(SaiyanRaces.get(to.id()), false)) return null;
-        SaiyanManager.Run r = SaiyanManager.peekRun(p);
-        if (r != null) { SaiyanFormEngine.reset(r); SaiyanAttributes.clearForm(p); r.dirty = true; }      // a form of the old branch ends
-        forgetOtherBranches(p, to.id());
+        leaveOldBranch(p, to.id());
         NusmpEvents.fire(p, "saiyan.path", to.id());
         return to.name();
     }
 
-    /** The old branch's moves, signatures and passives go; the new step's chain stays. */
-    private static void forgetOtherBranches(ServerPlayer p, String step) {
+    /** After a jump in the tree (the wish, {@code /saiyan tree set}): the old branch's form ends and its moves, signatures and passives go; the new step's chain stays. */
+    static void leaveOldBranch(ServerPlayer p, String step) {
+        SaiyanManager.Run r = SaiyanManager.peekRun(p);
+        if (r != null) { SaiyanFormEngine.reset(r); SaiyanAttributes.clearForm(p); r.dirty = true; }
         Skills skills = SkillAPI.getSkillsFrom(p);
         if (skills == null) return;
         Set<ManasSkill> keep = new HashSet<>(SaiyanMoveSkill.upTo(step));

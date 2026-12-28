@@ -284,14 +284,10 @@ final class DragonBallShots {
         }
     }
 
-    // ---------------------------------------------------------------- the branch wish, spoken in the chat to Super Shenron (CLIENTSHOT_DB=wish)
+    // ---------------------------------------------------------------- the branch wish, spoken in the chat to both dragons (CLIENTSHOT_DB=wish)
     private static void wish() {
         cmd(60, "gamemode creative @s", "clear @s", "tp @s " + X + " " + Y + " " + Z + " 0 0", "multiverse dragonballs unlock super", "saiyan tree set @s elite_saiyan");
-        run(60, mc -> ClientShot.onServer(mc, mc.player, sp -> {
-            for (int i = 1; i <= 7; i++) sp.getInventory().add(new ItemStack(DbItems.ball(BallSet.SUPER, i)));
-            var no = DbManager.trySummon(sp, BallSet.SUPER);
-            if (no != null) ClientShot.say("wish: no dragon: " + no.getString());
-        }));
+        summon(BallSet.SUPER);
         say("I wish to become a primal saiyan", "0_too_early_refused", "elite_saiyan");
         cmd(100, "saiyan tree set @s primal_king");
         cmd(20, "skilltest refill @s", "skilltest cooldowns @s", "saiyan form super_saiyan_4");
@@ -304,7 +300,35 @@ final class DragonBallShots {
         say("I want to be an ultra instinct saiyan", "6_ultra_instinct", "ultra_instinct_saiyan");
         say("Make me a primal king", "7_back_to_primal_king", "primal_king");
         run(5, mc -> keepChat = false);
-        cmd(20, "multiverse dragonballs end super");
+        cmd(60, "multiverse dragonballs end super");
+        // Earth's Shenron, in survival: three wishes, and two refusals that must not use one up
+        cmd(100, "clear @s", "gamemode survival @s", "multiverse dragonballs unlock earth");
+        for (int i = 1; i <= 10; i++) {          // the stale number came and went with the tick it fell on, so ask often
+            cmd(9 + i % 4, "saiyan tree set @s " + (i % 3 == 0 ? "ultra_ego_saiyan" : "primal_king"));
+            health("race set " + i);
+        }
+        cmd(40, "saiyan tree set @s primal_king");
+        summon(BallSet.EARTH);
+        say("I wish to become a primal king saiyan", "earth_1_same_refused", "primal_king");
+        say("I wish to become a divine saiyan", "earth_2_lower_tier_refused", "primal_king");
+        say("Make me an ultra ego", "earth_3_ultra_ego", "ultra_ego_saiyan");
+        say("Turn me into a beast saiyan", "earth_4_beast", "beast_saiyan");
+        say("Make me a primal king", "earth_5_back_to_primal_king", "primal_king");
+        run(5, mc -> keepChat = false);
+        cmd(20, "multiverse dragonballs end earth", "gamemode creative @s");
+    }
+
+    /** The server's health next to the one on the screen; they must agree. */
+    private static void health(String what) {
+        run(5, mc -> { float seen = mc.player.getHealth(); ClientShot.onServer(mc, mc.player, sp -> ClientShot.say("health " + (Math.abs(sp.getHealth() - seen) < 30 ? "PASS " : "FAIL ") + what + ": server " + sp.getHealth() + " / " + sp.getMaxHealth() + ", screen " + seen)); });
+    }
+
+    private static void summon(BallSet set) {
+        run(60, mc -> ClientShot.onServer(mc, mc.player, sp -> {
+            for (int i = 1; i <= 7; i++) sp.getInventory().add(new ItemStack(DbItems.ball(set, i)));
+            var no = DbManager.trySummon(sp, set);
+            if (no != null) ClientShot.say("wish FAIL: no dragon: " + no.getString());
+        }));
     }
 
     /** The wish scene keeps the dragon's answers on the screen for its pictures. */
@@ -317,6 +341,7 @@ final class DragonBallShots {
 
     /** Logs PASS or FAIL (the race and exactly its own skills), then a picture of the chat and one of the back (the tail). */
     private static void wishShot(String name, String step) {
+        health(name);
         run(5, mc -> ClientShot.onServer(mc, mc.player, sp -> {
             var race = io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(sp).getRace();
             String now = race.isPresent() ? race.get().getRaceId().getPath() : "none";
