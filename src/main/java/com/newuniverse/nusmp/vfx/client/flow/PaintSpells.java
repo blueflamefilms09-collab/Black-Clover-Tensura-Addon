@@ -10,7 +10,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /**
  * One drawing for one Painting spell ({@link SpellLooks}), each looking like what the spell does. {@link #tint} is the colour the spell was sent in.
- * No allocation; at most about 1,200 faces for the largest (Spring of Restriction).
+ * No allocation; the figures are the largest, under the mesh limit (PaintSpellsTest).
  */
 final class PaintSpells implements FlowTrio {
     private static final int WHITE = 0xFFFFFFFF, BLACK = 0xFF000000, ICED = 0xFF3C8FD0, ICE = 0xFFC8F4FF, HOTD = 0xFFC2400C, HOT = 0xFFFFB02E;
@@ -26,6 +26,10 @@ final class PaintSpells implements FlowTrio {
         if (look == SpellLooks.BRUSH) brushStroke(m, t, dur, len, p);
         else if (look == SpellLooks.SPRING) paintThrown(m, t, dur, len, p);
         else if (look == SpellLooks.HEAT_ICE) heatIce(m, t, dur, len, p);
+        else if (look == SpellLooks.GIANT_ARM) PaintGrand.strongArm(m, t, dur, len);
+        else if (look == SpellLooks.VALHALLA) PaintGrand.valhalla(m, t, dur, len);
+        else if (look == SpellLooks.QUINTET) { if ((tint & 0xFFFFFF) == 0xFFF6C8) PaintGrand.quintetSword(m, t, dur, len); else PaintGrand.quintetStream(m, t, dur, len, p, tint & 0xFFFFFF); }
+        else if (look == SpellLooks.GODS_GAME) PaintGrand.bent(m, t, dur, p);
     }
 
     @Override public void zone(MagicMesh m, float t, float dur, float r) {
@@ -35,6 +39,8 @@ final class PaintSpells implements FlowTrio {
 
     @Override public void burst(MagicMesh m, float t, float dur, float p) {
         if (look == SpellLooks.CAMO) camouflage(m, t, p);
+        else if (look == SpellLooks.TEMPESTS) PaintGrand.tempests(m, t, dur, p);
+        else if (look == SpellLooks.GODS_GAME) PaintGrand.godsGame(m, t, dur);
     }
 
     /** Brushstroke: a brush as long as an arm sweeps once and leaves one thick wet stroke to where it lands. */

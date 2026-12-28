@@ -5,10 +5,12 @@ package com.newuniverse.nusmp.vfx;
  * {@code visual.flowingMagic} off = the client ignores the tag and draws the shape as before.
  */
 public final class SpellLooks {
-    /** Painting Magic, first batch. Append only: the client keeps one drawing for each, in this order. */
-    public static final int BRUSH = 0, SPRING = 1, CAMO = 2, HEAT_ICE = 3, COUNT = 4;
+    /** Painting Magic. Append only: the client keeps one drawing for each, in this order. */
+    public static final int BRUSH = 0, SPRING = 1, CAMO = 2, HEAT_ICE = 3, GIANT_ARM = 4, TEMPESTS = 5, GODS_GAME = 6, VALHALLA = 7, QUINTET = 8, COUNT = 9;
     /** Flies from a to b, lies on the ground, bursts round a point; HIDE: this effect belongs to a drawing that is already there, so nothing of it is shown. */
     public static final int CAST = 0, ZONE = 1, BURST = 2, HIDE = 3;
+    /** Added to a part: an effect the old look never had, so with the setting off nothing of it is shown. */
+    public static final int EXTRA = 4;
     private static final long MARK = 0x5AB1L;
 
     /** Set by the server for the time of one cast, so that the shape the spell sends through its book carries its tag. Server thread only. */

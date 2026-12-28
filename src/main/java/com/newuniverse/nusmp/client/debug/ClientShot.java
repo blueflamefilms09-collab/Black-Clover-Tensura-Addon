@@ -470,13 +470,14 @@ public final class ClientShot {
                 stage = 1321;
                 wait = 1;
             }
-            case 2200, 2201, 2202, 2203, 2204, 2205 -> {      // Painting Magic, each spell's own drawing as the game sends it (commit token [shot-paint])
+            case 2200, 2201, 2202, 2203, 2204, 2205, 2206, 2207, 2208, 2209, 2210, 2211, 2212, 2213 -> {      // Painting Magic, each spell's own drawing as the game sends it (commit token [shot-paint])
                 int n = stage - 2200;
                 if (n > 0) shot(mc, "paint_" + n);
                 if (n == 0) { mc.options.hideGui = true; mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); }
-                if (n == 5) { mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); stage = 2100; wait = 10; break; }      // then the spell book
+                if (n == 11) mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);      // the caster's own view of the two that stay with him
+                if (n == 13) { stage = 2100; wait = 10; break; }      // then the spell book
                 onServer(mc, p, sp -> paint(sp, n));
-                stage++; wait = new int[]{40, 12, 45, 16, 30}[n];      // how long after its start each one is photographed
+                stage++; wait = new int[]{40, 12, 45, 16, 30, 14, 40, 34, 20, 13, 24, 34, 34}[n];      // how long after its start each one is photographed
             }
             case 2100 -> {      // the spell book and the spell wheel, through the real slot and packet (commit token [shot-picker])
                 onServer(mc, p, sp -> {
@@ -486,7 +487,11 @@ public final class ClientShot {
                     a.setAbilitySlot(a.getActivePreset(), 0, com.newuniverse.nusmp.skill.NUSkills.BOOK_FIRE.get(), 0);
                     a.markDirty();
                     io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getSkill(com.newuniverse.nusmp.skill.NUSkills.BOOK_FIRE.get().getRegistryName())
-                            .ifPresent(i -> { com.newuniverse.nusmp.book.GrimoireBook.unlock(i, 1); i.markDirty(); });   // else the pick of page 1 is refused: the page is sealed
+                            .ifPresent(i -> {      // open one more page this grimoire shows, or the pick is refused
+                                var book = (com.newuniverse.nusmp.book.GrimoireBook) i.getSkill();
+                                for (int m = 1; m < book.familyCount(); m++) if (!com.newuniverse.nusmp.charset.CharacterSets.hidden(i, m)) { com.newuniverse.nusmp.book.GrimoireBook.unlock(i, m); pickPage = m; break; }
+                                i.markDirty();
+                            });
                 });
                 stage = 2101; wait = 60;
             }
@@ -494,17 +499,17 @@ public final class ClientShot {
             case 2102 -> { say("screen at the shot: " + mc.screen); shot(mc, "picker_1_book"); mc.setScreen(null); com.newuniverse.nusmp.client.grimoire.SpellPickerClient.openForShot(true); stage = 2103; wait = 25; }
             case 2103 -> {
                 shot(mc, "picker_2_wheel"); mc.setScreen(null);
-                net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.newuniverse.nusmp.grimoireone.SpellPick.Pick(0, 1));
+                net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.newuniverse.nusmp.grimoireone.SpellPick.Pick(0, pickPage));
                 stage = 2104; wait = 20;
             }
             case 2104 -> {
                 onServer(mc, p, sp -> {      // says why a pick was refused
                     var front = com.newuniverse.nusmp.grimoireone.SpellPick.front(sp, 0);
                     var book = com.newuniverse.nusmp.grimoireone.SpellPick.bookOf(front);
-                    say("server: front " + (front == null ? "none" : front.getSkill().getRegistryName()) + (book == null ? ", no book" : ", page 1 usable " + ((com.newuniverse.nusmp.book.GrimoireBook) book.getSkill()).usable(book, sp, 1)));
+                    say("server: front " + (front == null ? "none" : front.getSkill().getRegistryName()) + (book == null ? ", no book" : ", page " + pickPage + " usable " + ((com.newuniverse.nusmp.book.GrimoireBook) book.getSkill()).usable(book, sp, pickPage)));
                 });
                 var a = io.github.manasmods.tensura.storage.TensuraStorages.getAbilityFrom(p);
-                say("slot 1 shows page " + a.getAbilitySlot(a.getActivePreset(), 0).getMode() + " after the pick of page 1");
+                say("slot 1 shows page " + a.getAbilitySlot(a.getActivePreset(), 0).getMode() + " after the pick of page " + pickPage);
                 stage = 99; wait = 10;
             }
             case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
@@ -1765,9 +1770,24 @@ public final class ClientShot {
             }
             case 3 -> com.newuniverse.nusmp.vfx.VfxSpawn.look(level, com.newuniverse.nusmp.vfx.SpellLooks.CAMO, com.newuniverse.nusmp.vfx.SpellLooks.BURST, com.newuniverse.nusmp.vfx.VfxShape.PAINT_CAMO, sp, at, at, 0xE8F4FF, 300, 1f);
             case 4 -> com.newuniverse.nusmp.vfx.VfxSpawn.look(level, com.newuniverse.nusmp.vfx.SpellLooks.HEAT_ICE, com.newuniverse.nusmp.vfx.SpellLooks.CAST, com.newuniverse.nusmp.vfx.VfxShape.PAINTING_FX2, null, eye, to.add(0, 1, 0), 0x8AE6FF, 60, 1f);
+            case 5 -> { sp.server.getCommands().performPrefixedCommand(cmd, "tp @s ~ ~ ~ 0 0"); art(sp, com.newuniverse.nusmp.vfx.SpellLooks.GIANT_ARM, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at.add(0, 0, 6), at.add(0, 0, 10), 0xB0864A, 32, 1.8f); }
+            case 6, 12 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.TEMPESTS, com.newuniverse.nusmp.vfx.SpellLooks.BURST, sp, at, at, 0xFF5A3A, 50, 1f);
+            case 7, 11 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.GODS_GAME, com.newuniverse.nusmp.vfx.SpellLooks.BURST, sp, at, at, 0xFFC84A, 45, 1f);
+            case 8 -> art(sp, com.newuniverse.nusmp.vfx.SpellLooks.VALHALLA, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at, at.add(0, 0, 16), 0xFFC84A, 50, 2f);
+            case 9, 10 -> {
+                art(sp, com.newuniverse.nusmp.vfx.SpellLooks.QUINTET, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, at.add(0, 1, 0), at.add(0, 1, 9), 0xFFF6C8, 30, 1f);
+                int[] cols = {0xFF5A3A, 0x4AA8FF, 0x7CF0B0, 0xB0864A, 0xFFE65A};
+                if (n == 10) for (int k = 0; k < 5; k++) art(sp, com.newuniverse.nusmp.vfx.SpellLooks.QUINTET, com.newuniverse.nusmp.vfx.SpellLooks.CAST, null, eye.add(k - 2, -0.4, 0), at.add((k - 2) * 2.5, 1, 9), cols[k], 40, 0.8f);
+            }
             default -> { }
         }
     }
+
+    private static void art(net.minecraft.server.level.ServerPlayer sp, int look, int part, net.minecraft.world.entity.Entity follow, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 to, int color, int ticks, float power) {
+        com.newuniverse.nusmp.vfx.VfxSpawn.look(sp.serverLevel(), look, part, com.newuniverse.nusmp.vfx.VfxShape.PAINT_BEAST, follow, from, to, color, ticks, power);
+    }
+
+    private static volatile int pickPage = 1;
 
     static void onServer(Minecraft mc, net.minecraft.world.entity.player.Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {
         var server = mc.getSingleplayerServer();

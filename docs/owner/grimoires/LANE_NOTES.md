@@ -755,3 +755,20 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - Admin: `/skilltest grant <player> book_painting`.
 - Not done: the other Painting spells (Living Illustration's effect stays, owner), the painted figures' weapons and armour, every
   other magic, signature spells.
+
+## Painter, batch 2 (2026-12-28, owner saw the film and pictures first: "Put all five in")
+
+- NEW: figures sculpted in Blender from blocks with pixel textures (`tools/blender/painting_spells.py`: war god, cloud god,
+  earth fist, rubble, star sword), moved joint by joint in the game (`PaintFigure`), scenes in `PaintGrand`. Three textures:
+  `magic_kit_painting` (sampled hard, `WindMc.isPixelTexture`), `magic_storm_painting`, `magic_paint_splash`.
+- REPLACED (look only; the first version of this batch was turned down by the owner and is gone): Souterrain Giant's Strong
+  Arm, Deux Tempetes of Fire and Ice, God's Game, Master of Valhalla, Elemental Quintet (sword and the five strokes).
+- KEPT: damage, cooldowns, timing, the painted knights, and the older looks with `visual.flowingMagic` off.
+- The Quintet sword is now sent level from chest height, because its whirl stands on the ground. Seen in the game first,
+  then moved so that both gods fit the screen from behind the player and in first person. A storm of the Deux Tempetes shrinks
+  for a viewer it comes close to (half size in first person, gone right at the camera); others see it whole.
+- Cost, most faces at once: arm 1701, storms 2294, God's Game 1418, Valhalla 2533, Quintet sword 2054, one stroke 317 (limit
+  2600 per effect). Unchanged packets: one extra effect per cast, the Quintet six in all.
+- Admin: `/skilltest grant <player> book_painting`. Pictures in the game: commit token `[shot-paint]`.
+- Not done: Painted Menagerie and the smaller Painting pages, the painted knights' weapons and armour.
+
