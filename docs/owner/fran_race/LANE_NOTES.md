@@ -218,13 +218,11 @@ Approved from `docs/owner/fran_race/storm_film.mp4` ("Build this Storm Charge").
 **Admin:** nothing new: `/blackcat race <player> 4`, `/blackcat ready <player>` fills the charges.
 **Not done:** no sound of its own for the lash; two real players at once are untested.
 
-## Celestial Roar in its new look: PREVIEW only, not in the mod
+## Celestial Roar in its new look (built in)
 
-Film: `docs/owner/fran_race/roar_film.mp4` (drawn outside the game). Draft: `tools/fran_race/roar_draft/CelestialRoar.java`.
-
-- She calls, black lightning runs up, and stars light up one after the other: lightning joins them into the head of a tiger with the night in it. The eyes open, then the jaws (tick 11).
-- The voice rolls over the ground as far as the skill reaches (8 blocks). To every foe a star flies out of the head and closes a chain of five stars round it, tied to the ground. One star goes out each second, the last when the 5 seconds are over.
-- The head turns to whoever is watching (each player sees it look at them). In her own eyes it stands in front of her instead of over her.
-- Cost: no entity. Most faces at once 1983 with four foes (head and voice about 1000 to 1500, each chain up to about 110). The budget for many foes and far players is set when it is built in.
-- Rules, numbers and texts stay as they are. The slow and weakness start on the press, the star arrives about 0.7 s later.
-- Not done: nothing is in the mod, no sound of its own.
+**REPLACED (look only):** Celestial Roar. She calls, stars light up one after the other and lightning joins them into the head of a tiger with the night in it; the eyes open, then the jaws (0.55 s after the press). The voice rolls over the ground as far as the skill reaches and follows hills. To every foe that is held a star flies out of the head and closes a chain of five stars round it; one goes out each second, the last when the slow and the weakness are over. Film of the preview: `docs/owner/fran_race/roar_film.mp4`.
+**KEPT:** rules, numbers, texts and the sound (8 blocks, 5 seconds, 45 seconds wait, at most 24 foes); the older look with the client setting `visual.flowingMagic` off.
+**To know:** the head turns to whoever is watching. In her own eyes it stands in front of her, the way she looked when she pressed; nearer and smaller before a wall or under a low roof. The slow and weakness start on the press, the star arrives about 0.7 s later. No chain on a foe the skill cannot weaken, and none is drawn on somebody invisible. A chain goes out with its foe.
+**Cost:** one small packet for the head and one for each foe held (at most 24), once in 45 seconds for each cat, to players nearby; they count in the packet budget of a tick. No entities. When it starts each client looks for the ground at 48 places and for room with a few looks, once. Per frame at most 1307 faces for the first roar for 38 ticks, 986 for the next two, 874 after that and far away; a chain at most 185 (the first six), 91 (the next ten), 81 (the rest).
+**Admin:** nothing new: `/blackcat race <player> 5`, `/blackcat ready <player>` clears the wait. Recording: commit token `[shot-blackcat-roar]`.
+**Not done:** no sound of its own; two real players at once are untested.

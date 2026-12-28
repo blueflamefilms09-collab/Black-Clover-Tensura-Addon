@@ -236,11 +236,13 @@ public final class BlackCatArts {
     public static void roar(ServerPlayer p, ManasSkillInstance i) {
         if (!start(p, i, 5)) return;
         BlackCatConfig c = BlackCatConfig.get();
+        float power = (float) (Math.clamp(c.roarRange, 1, 24) / 8);
+        VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_CELESTIAL_ROAR.ordinal(), p.position(), p.position().add(Vec3.directionFromRotation(0, p.getYRot())), VIOLET, 38, power, -1, p.getId()));
         for (LivingEntity t : foes(p, c.roarRange, CAP)) {
-            t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, c.roarSeconds * 20, 1), p);
-            t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, c.roarSeconds * 20, 0), p);
+            boolean held = t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, c.roarSeconds * 20, 1), p);
+            held |= t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, c.roarSeconds * 20, 0), p);
+            if (held) VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_CELESTIAL_ROAR.ordinal(), t.position(), p.position(), VIOLET, c.roarSeconds * 20 + 8, -power, t.getId(), p.getId()));      // the chain lasts as long as the weight, then fades
         }
-        VfxSpawn.send(p.serverLevel(), VfxShape.CAT_CELESTIAL_ROAR, p.position(), p.position().add(Vec3.directionFromRotation(0, p.getYRot())), VIOLET, 30, (float) (Math.min(24, c.roarRange) / 8));
         sound(p, SoundEvents.RAVAGER_ROAR, 1.2F, 0.75F);
         NusmpEvents.fire(p, "blackcat.roar");
         BlackCatArtSkill.rest(i, c.roarWaitSeconds);
