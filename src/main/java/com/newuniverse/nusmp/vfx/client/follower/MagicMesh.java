@@ -72,6 +72,11 @@ public final class MagicMesh {
     /** Where the entities of the cast stand (x, y, z each): foes, or allies of a healing move. -1 of them: a picture without a game, the move uses its own examples. */
     public final float[] place = new float[FollowerFxMesh.MARKS * 3];
     public int places = -1;
+    /** How many different ones the places stand for: a volley at fewer foes than places gets them again from the first on (FollowerFxData.SHARE), so one foe alone fills them all. */
+    public int foes() {
+        for (int k = 1; k < places; k++) if (place[k * 3] == place[0] && place[k * 3 + 1] == place[1] && place[k * 3 + 2] == place[2]) return k;
+        return places;
+    }
 
     private float eyeX, eyeY, eyeZ, ex, ey, ez, rx, ry, rz, ux, uy, uz, fade, detail;
     private float target, rigid, dist, rise, held;

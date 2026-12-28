@@ -580,7 +580,7 @@ final class RoninMoves {
                 m.ribbon(SOFT, false, 0, 0.5f);
             }
         }
-        int foes = m.places > 0 ? Math.min(4, m.places) : m.places < 0 ? 4 : 1;                      // always five strokes: whoever is left over gets the next one too, a little beside the first
+        int foes = m.places > 0 ? Math.min(4, m.foes()) : m.places < 0 ? 4 : 1;                      // always five strokes: whoever is left over gets the next one too, a little beside the first
         for (int i = 0; i < 5; i++) {
             int f = i % foes, again = i / foes; float x = m.places > 0 ? m.place[f * 3] : MARK[f * 2], y = m.places > 0 ? m.place[f * 3 + 1] : 0, z = m.places > 0 ? m.place[f * 3 + 2] : MARK[f * 2 + 1], born = 5.5f + i * 2.1f, side = foes == 1 ? 2.35f * sin(i * TAU / 5) : again == 0 ? 0 : again % 2 == 1 ? 1.7f * ((again + 1) / 2) : -1.7f * (again / 2), high = foes == 1 ? 0.95f + 1.75f * cos(i * TAU / 5) : again == 0 ? 0 : 0.75f * (again % 2);      // round a lone foe they stand in a ring
             if (t < born) continue;

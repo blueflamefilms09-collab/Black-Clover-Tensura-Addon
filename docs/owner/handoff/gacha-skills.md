@@ -283,3 +283,8 @@ Models: scripts run in Blender (`<card>/kit/make_kit.py` and `kit.blend`), not m
 ## 2026-12-28: four SSSR attacks redrawn after the first in-game pictures
 REPLACED (looks only, same damage and length): Five Cuts One Sound (a lone foe now stands in a ring of five strokes, five cuts cross it at once; with several foes as before), Bamboo Waits (the cut bamboo stays green until it dissolves, no flat black shapes), Curtain of Fire Fountains (one boiling wall with round heads instead of cones), Struck While Hot (bigger blow, stars and bursts).
 COST: most faces at once 683 / 799 / 1175 / 646 (limits 800, 800, 1200 for the Ultimate, 800), no allocation per frame. TOOL: `film.py ... foe=8` shows a move against one foe, as the game test does.
+
+## One foe is four marks (found in the real game) and the six UR in work
+- A volley at one foe gets that foe four times from the game (`FollowerFxData.SHARE`). New `MagicMesh.foes()` = how many different foes the places stand for; `RoninMoves.fiveCuts` spreads its five strokes with it. `film.py foe=5` now does what the game does. All 35 older volleys were filmed that way: only Five Cuts, One Sound had piled up.
+- In the game seen: Bamboo Waits and Curtain of Fire Fountains are fixed; Five Cuts was still piled up there and is fixed after that picture (not yet seen in the game).
+- `KitRowsUr2` (six UR kits, not in `KitCatalog` yet), `kits_ur6.md`, rows in `bake_fx.py`; the makers' tools in `v3/magic/wip_ur6/`. Previews only until the owner says yes.

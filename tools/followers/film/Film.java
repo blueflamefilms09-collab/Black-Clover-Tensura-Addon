@@ -39,9 +39,9 @@ public class Film {
                 float d = across * 1.25f; focal = W / across * d; set(eye, cx - fw[0] * d, cy - fw[1] * d, cz - fw[2] * d); if (MOTION != null) motion(look, t); sky();
                 List<Q> q = new ArrayList<>(); dummies(q, a.length > 16 ? a[16] : "", skin); if (tree) BlockTree.draw(q, t, home); look(q, look, pose, fx, t, body, skin, sheet); draw(q);
                 q.clear(); List<Q> late = new ArrayList<>();
-                float hx = home ? BlockTree.X : 0, hz = home ? BlockTree.Z : 0; flow.begin(eye[0] - hx, eye[1], eye[2] - hz, rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); if (fx != null) flow.reach(fx.target, fx.rigid, Math.max(1f, fx.target), 0f); if (System.getProperty("foe") != null) { flow.places = 1; flow.place[0] = 0; flow.place[1] = 0; flow.place[2] = f(System.getProperty("foe")); } MagicMoves.draw(a[2], flow, t);      // before the solids: it may say where they hang
+                float hx = home ? BlockTree.X : 0, hz = home ? BlockTree.Z : 0; flow.begin(eye[0] - hx, eye[1], eye[2] - hz, rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); if (fx != null) flow.reach(fx.target, fx.rigid, Math.max(1f, fx.target), 0f); if (System.getProperty("foe") != null) { flow.places = fx != null && (fx.flags & FollowerFxData.SHARE) != 0 ? 4 : 1; for (int i = 0; i < flow.places; i++) { flow.place[i * 3] = 0; flow.place[i * 3 + 1] = 0; flow.place[i * 3 + 2] = f(System.getProperty("foe")); } } MagicMoves.draw(a[2], flow, t);      // before the solids: it may say where they hang
                 if (fx != null && t < fx.ticks + 1) {
-                    for (int i = 0; i < 4; i++) { solid.has[i] = i < fx.places.length / 2; if (solid.has[i]) { solid.foe[i * 3] = fx.places[i * 2]; solid.foe[i * 3 + 1] = 0; solid.foe[i * 3 + 2] = fx.places[i * 2 + 1]; } }
+                    for (int i = 0; i < 4; i++) { solid.has[i] = i < fx.places.length / 2; if (solid.has[i]) { String lone = System.getProperty("foe"); solid.foe[i * 3] = lone != null ? 0 : fx.places[i * 2]; solid.foe[i * 3 + 1] = 0; solid.foe[i * 3 + 2] = lone != null ? f(lone) : fx.places[i * 2 + 1]; } }
                     solid.begin(eye[0], eye[1], eye[2], 1f); MagicMoves.hang(a[2], solid); solid.play(fx, t, Math.max(1f, fx.target), 0f); solid.sort();
                     for (int pass = 0; pass < 2; pass++) for (int n = 0; n < solid.quads(); n++) { int i = solid.nth(n); boolean full = true; int[] c = new int[4]; float[] v = new float[20]; for (int k = 0; k < 4; k++) { c[k] = solid.col[i * 4 + k]; full &= c[k] >>> 24 >= 250; for (int j = 0; j < 3; j++) v[k * 5 + j] = solid.pos[i * 12 + k * 3 + j]; }
                         if (full == (pass == 0)) q.add(new Q(v, c, null, full ? Mode.SOLID : Mode.SOFT, false, false, 1)); }
@@ -61,7 +61,7 @@ public class Film {
                 draw(q); write(out);
             }
         }
-        System.out.println("most faces at once: " + most);
+        System.out.println("most faces at once: " + most + (System.getProperty("foe") != null && flow.places > 1 ? " | one foe: the game fills all " + flow.places + " places with it (not places == 1); m.foes() says 1, spread the pieces round it with that" : ""));
     }
     static float f(String s) { return Float.parseFloat(s); }
     static Q spot(Tex t, float x, float y, float z, float h, int c) { float[] v = new float[20]; float[][] s = {{-1, -1, 0, 1}, {1, -1, 1, 1}, {1, 1, 1, 0}, {-1, 1, 0, 0}}; for (int k = 0; k < 4; k++) { for (int j = 0; j < 3; j++) v[k * 5 + j] = (j == 0 ? x : j == 1 ? y : z) + (rt[j] * s[k][0] + up[j] * s[k][1]) * h; v[k * 5 + 3] = s[k][2]; v[k * 5 + 4] = s[k][3]; } return new Q(v, new int[]{c, c, c, c}, t, Mode.SOFT, true, true, 1); }
