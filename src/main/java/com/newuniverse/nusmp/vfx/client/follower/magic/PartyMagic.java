@@ -18,7 +18,7 @@ final class PartyMagic {
     static final float TAU = 6.2832f, HAND = 1.35f;
 
     /** Whether this move has flowing magic here. */
-    static boolean has(String move) { return ALL.contains(move) || DogoraMagic.ALL.contains(move) || KrenaMagic.ALL.contains(move) || KeelMagic.ALL.contains(move) || SophieMagic.ALL.contains(move) || FormarMagic.ALL.contains(move); }
+    static boolean has(String move) { return ALL.contains(move) || DogoraMagic.ALL.contains(move) || KrenaMagic.ALL.contains(move) || KeelMagic.ALL.contains(move) || SophieMagic.ALL.contains(move) || FormarMagic.ALL.contains(move) || MerleMagic.ALL.contains(move) || LukeMagic.ALL.contains(move); }
 
     private static final java.util.Set<String> ALL = java.util.Set.of("party_cecile_meteor", "party_cecile_great_meteor", "party_cecile_twin_meteor", "party_cecile_fire", "party_cecile_ice", "party_cecile_lightning",
             "party_cecile_light", "party_cecile_wind", "party_cecile_star_spark", "party_cecile_star_veil", "party_cecile_mana_ring", "party_cecile_store", "party_cecile_mind", "party_cecile_abyss", "party_cecile_chain");
@@ -29,6 +29,8 @@ final class PartyMagic {
         if (KeelMagic.ALL.contains(move)) { KeelMagic.draw(move, m, t); return; }
         if (SophieMagic.ALL.contains(move)) { SophieMagic.draw(move, m, t); return; }
         if (FormarMagic.ALL.contains(move)) { FormarMagic.draw(move, m, t); return; }
+        if (MerleMagic.ALL.contains(move)) { MerleMagic.draw(move, m, t); return; }
+        if (LukeMagic.ALL.contains(move)) { LukeMagic.draw(move, m, t); return; }
         switch (move) {
             case "party_cecile_meteor" -> meteor(m, t, 0, 12, -5, 13, 6, 1.1f, 17, 0);
             case "party_cecile_great_meteor" -> meteor(m, t, 0, 12, -3, 17, 4, 2.3f, 24, 3);

@@ -1205,6 +1205,7 @@ def me_shell(m, t, n=48, big=False):
 def me_rock(m, t): me_shell(m, t)
 def me_shield(m, t): me_shell(m, t, 48, True); sigil(m, (0, .06, 0), UP, 2.6 * life(t, 48, 8), AQUA, t * .5, WHITE, 6)
 def gear(m, c, n, r, col, t):
+    m = getattr(m, "m", m)                                                        # stays solid under the flowing magic
     x, y, nn = basis(n); c = V(c); band(m, c, n, r * .62, r * .86, col, 16); band(m, c, n, r * .12, r * .28, col, 10)
     for i in range(8):
         a = t + tau * i / 8; u = x * cos(a) + y * sin(a); v = V(np.cross(nn, u)); m.face([c + u * r * .82 - v * r * .13, c + u * r - v * r * .09, c + u * r + v * r * .09, c + u * r * .82 + v * r * .13], col, None, False)
@@ -1283,6 +1284,7 @@ def lu_cloud(m, t):
         an = tau * rnd(i, 1) + t * .03; r = 6 * math.sqrt(rnd(i, 2)) * out(t / 10); m.ball((cos(an) * r, .7 + rnd(i, 3) * 1.2 + .2 * sin(t * .2 + i), sin(an) * r), (.45 + .5 * rnd(i, 4)) * a, (ACID2, ACID, ORCH)[i % 3], .28, .5, 3, 9)
     bubbles(m, t, 8, 5, 2.4, ACID, a, .12); band(m, (0, .07, 0), UP, 5.8 * out(t / 10) * a, 6 * out(t / 10) * a, ACID2, 30)
 def talisman(m, c, side, k, col=CREAM, ink=RED):
+    m = getattr(m, "m", m)                                                        # stays solid under the flowing magic
     if k <= .05: return
     c, s, u = V(c), V(side) * .2 * k, V(0, .48, 0) * k; n = V(P.unit(np.cross(s, u))) * .012
     m.face([c - s - u, c + s - u, c + s + u, c - s + u], col, None, False)
@@ -1303,6 +1305,7 @@ def lu_ward(m, t):
         an = tau * i / 6 + t * .07; talisman(m, (cos(an) * 1.5, 1.2 + .25 * sin(t * .25 + i), sin(an) * 1.5), (-sin(an), 0, cos(an)), 1.1 * a)
     sigil(m, (0, .06, 0), UP, 1.8 * a, VIO, t, CREAM, 5); band(m, (0, 1.2, 0), UP, 1.45 * a, 1.52 * a, RED, 24)
 def lu_yinyang(m, t):
+    m = getattr(m, "m", m)                                                        # stays solid under the flowing magic
     a = life(t, 48, 8); r = 4.0 * out(t / 10) * a
     if r < .2: return
     turn = t * .08
@@ -1610,7 +1613,7 @@ class Solid:
     def __getattr__(self, name): return lambda *a, **k: None
 
 
-FLOWING_HEROES = ("dogora", "krena", "keel", "sophie", "formar")                       # heroes whose light is drawn by vfx/client/follower/magic
+FLOWING_HEROES = ("dogora", "krena", "keel", "sophie", "formar", "merle", "luke")                       # heroes whose light is drawn by vfx/client/follower/magic
 
 
 def preview(hero):
