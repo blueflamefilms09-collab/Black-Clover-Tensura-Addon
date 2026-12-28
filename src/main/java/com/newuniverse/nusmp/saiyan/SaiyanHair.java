@@ -80,8 +80,8 @@ public final class SaiyanHair {
         TABLE.add(h("legendary_super_saiyan",           "ss2", 0x90E050, 0x60E040, 0.65f, true));
         TABLE.add(h("legendary_super_saiyan_full_power", "ss3", 0xB0F060, 0x90FF60, 0.75f, true));
         TABLE.add(h("ultra_ego",                        "god", 0x9030D0, 0xB040FF, 0.70f, true));
-        TABLE.add(h("ultimate_saiyan",                  "base", 0x16121A, 0xF0F0FF, 0.45f, false));
-        TABLE.add(h("beast",                            "ss2", 0xE8ECFF, 0xFF3050, 0.80f, true));
+        TABLE.add(h("ultimate_saiyan",                  "base", 0x16121A, 0x2A2432, 0.00f, false));      // black, as in the anime: no additive glow (it washed to white)
+        TABLE.add(h("beast",                            "ss2", 0xE8ECFF, 0xB8C4E8, 0.25f, true));      // silver-white, a cool glow (red made it pink)
     }
 
     /** The hair of a form id, or null (Base keeps the player's own hair). */

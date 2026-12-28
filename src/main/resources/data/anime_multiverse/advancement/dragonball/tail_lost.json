@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:dragonball/step_super_saiyan_blood",
+  "display": {
+    "icon": {
+      "id": "minecraft:string"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.tail_lost.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.tail_lost.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_saiyan_tail_lost": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "saiyan.tail_lost"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_saiyan_tail_lost"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

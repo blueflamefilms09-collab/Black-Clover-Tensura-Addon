@@ -37,6 +37,7 @@ public final class SaiyanEntry {
         SaiyanManager.Run r = SaiyanManager.peekRun(p);
         if (r != null) { SaiyanFormEngine.reset(r); SaiyanAttributes.clearForm(p); r.dirty = true; }      // a form of the old branch ends
         forgetOtherBranches(p, to.id());
+        NusmpEvents.fire(p, "saiyan.path", to.id());
         return to.name();
     }
 

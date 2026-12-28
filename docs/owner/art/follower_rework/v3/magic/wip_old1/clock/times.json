@@ -1,0 +1,47 @@
+{
+ "piston_punch": {
+  "len": 36,
+  "hits": [
+   12
+  ]
+ },
+ "steam_vent_burst": {
+  "len": 50,
+  "hits": [
+   16
+  ]
+ },
+ "clock_face_ram": {
+  "len": 38,
+  "hits": [
+   8
+  ]
+ },
+ "gear_barrage": {
+  "len": 46,
+  "hits": [
+   14,
+   18,
+   22,
+   26
+  ]
+ },
+ "overclock": {
+  "len": 62,
+  "hits": [
+   20
+  ]
+ },
+ "titans_descent": {
+  "len": 84,
+  "hits": [
+   34
+  ]
+ },
+ "winding_wall": {
+  "len": 76,
+  "hits": [
+   20
+  ]
+ }
+}

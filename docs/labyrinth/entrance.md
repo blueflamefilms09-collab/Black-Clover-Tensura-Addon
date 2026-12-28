@@ -9,6 +9,7 @@ Idea 5 of `docs/owner/dungeon_rework_2_plan.md`, after the drawing `docs/preview
 - `EntranceStructure`: the structure `anime_multiverse:mega_gateway` (same id, so `/locate`, tags, quests and advancements are unchanged). Old worlds: a saved ruin keeps its own pieces.
 - `EntranceSite`: where entrances stand (saved in `nusmp_world_sites`). They are held like the great tower (`TowerGuard`, `LevelGuardMixin`), switch `gatewayUnbreakable`. Players may still fight each other there.
 - `GateHeartBlock` + `GateHeartRenderer`: the turning gate (`tools/entrance_ui/swirl.py`) and the pillar of light.
+- `labyrinth_gate_pool` (7.74.0): the gate blocks around the heart are not drawn, the heart draws the whole disc. 40 invisible light blocks light the shaft.
 - Built by script from the drawing's maths, not in Blockbench or Blender: it is made of ordinary blocks.
 
 ## Admin

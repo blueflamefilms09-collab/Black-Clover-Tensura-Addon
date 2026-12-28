@@ -19,8 +19,9 @@ public final class EntranceBuilder {
     private static final class States {
         static final BlockState[] OF = {null, Blocks.AIR.defaultBlockState(), Blocks.STONE_BRICKS.defaultBlockState(), Blocks.CRACKED_STONE_BRICKS.defaultBlockState(), Blocks.MOSSY_STONE_BRICKS.defaultBlockState(),
                 Blocks.DEEPSLATE_TILES.defaultBlockState(), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), Blocks.POLISHED_DEEPSLATE.defaultBlockState(), Blocks.GOLD_BLOCK.defaultBlockState(),
-                Blocks.CRYING_OBSIDIAN.defaultBlockState(), Blocks.SEA_LANTERN.defaultBlockState(), Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState(), GateRegistry.LABYRINTH_GATE.get().defaultBlockState(),
-                GateRegistry.GATE_HEART.get().defaultBlockState(), Blocks.POLISHED_DEEPSLATE_SLAB.defaultBlockState(), Blocks.POLISHED_BLACKSTONE_SLAB.defaultBlockState()};
+                Blocks.CRYING_OBSIDIAN.defaultBlockState(), Blocks.SEA_LANTERN.defaultBlockState(), Blocks.AMETHYST_BLOCK.defaultBlockState(), GateRegistry.GATE_POOL.get().defaultBlockState(),
+                GateRegistry.GATE_HEART.get().defaultBlockState(), Blocks.POLISHED_DEEPSLATE_SLAB.defaultBlockState(), Blocks.POLISHED_BLACKSTONE_SLAB.defaultBlockState(),
+                Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 14)};
     }
 
     public static BlockState state(int x, int y, int z) { return States.OF[EntrancePlan.at(x, y, z)]; }

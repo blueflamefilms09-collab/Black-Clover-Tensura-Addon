@@ -32,7 +32,7 @@ public final class EntranceSelfTests {
         WorldSites.flush(server);
         if (!level.getBlockState(heart).is(GateRegistry.GATE_HEART.get()) || !(level.getBlockEntity(heart) instanceof GateHeartBlock.Heart)) return Result.fail("no gate at its foot, but " + level.getBlockState(heart));
         int gates = 0;
-        for (int x = -7; x <= 7; x++) for (int z = -7; z <= 7; z++) if (level.getBlockState(heart.offset(x, 0, z)).is(GateRegistry.LABYRINTH_GATE.get())) gates++;
+        for (int x = -7; x <= 7; x++) for (int z = -7; z <= 7; z++) if (level.getBlockState(heart.offset(x, 0, z)).is(GateRegistry.GATE_POOL.get())) gates++;
         if (gates != 144) return Result.fail(gates + " gate blocks around the middle, 144 wanted");
         for (int y = 0; y < 2; y++) if (!level.getBlockState(back.above(y)).isAir()) return Result.fail("no room to come home to: " + level.getBlockState(back.above(y)));
         if (!LabyrinthLocate.nearestGate(level, a).equals(EntranceSite.door(a))) return Result.fail("the way there leads to " + LabyrinthLocate.nearestGate(level, a) + ", not to " + EntranceSite.door(a));

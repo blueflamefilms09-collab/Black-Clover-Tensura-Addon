@@ -79,6 +79,7 @@ public final class SaiyanSignatureSkill extends NUSkill {
         if (seconds > 0) instance.setCoolDown(seconds, 0);
         SkillUtil.castVfx(p, m.move().rgb());
         grow(instance, p, 1);
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "saiyan.signature", signature.id());
     }
 
     /** The skills of this step and of every step before it on its branch. */

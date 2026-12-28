@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** 7.73.0: the landmark entrance: everyone can walk down and up again without jumping, nothing leaks in, and the gate lies whole at the bottom. */
 class EntrancePlanTest {
-    private static boolean open(int x, int y, int z) { byte b = at(x, y, z); return b == AIR || b == GATE || b == HEART || y >= 0 && b == NONE; }
+    private static boolean open(int x, int y, int z) { byte b = at(x, y, z); return b == AIR || b == LIGHT || b == GATE || b == HEART || y >= 0 && b == NONE; }
 
     /** How high feet stand in this cell, in half blocks, or -1: a free cell on something solid, or on a slab; two free blocks over it. */
     private static int feet(int x, int y, int z) {
@@ -30,6 +30,7 @@ class EntrancePlanTest {
         ArrayDeque<Cell> next = new ArrayDeque<>();
         Cell from = new Cell(BACK[0], BACK[1], BACK[2]);
         assertEquals(0, feet(from.x, from.y, from.z), "who comes home stands beside the gate");
+        for (int y = 0; y < 2; y++) assertEquals(AIR, at(from.x, from.y + y, from.z), "plain air where players come home, not even a light");
         assertTrue(Math.hypot(from.x, from.z) > 8.2);
         seen.put(from, 0);
         next.add(from);

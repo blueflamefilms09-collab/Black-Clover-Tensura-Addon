@@ -619,15 +619,15 @@ public final class ClientShot {
                 stage = 2051; wait = 200;
             }
             case 2051 -> { towerCmd(mc, p, "fill 2944 -22 2944 3056 -21 3056 minecraft:grass_block", "multiverse entrance place confirm"); stage = 2052; wait = 300; }
-            case 2052 -> { entranceView(mc, p, -62, 26, 70, -138.5f, 2); stage = 2053; wait = 160; }
-            case 2053 -> { shot(mc, "entrance_01_far"); entranceView(mc, p, -36, 1, 42, -139, -22); stage = 2054; wait = 60; }
+            case 2052 -> { entranceView(mc, p, -34, 24, 82, -157.5f, 0); stage = 2053; wait = 160; }
+            case 2053 -> { shot(mc, "entrance_01_far"); entranceView(mc, p, -21, 1, 51, -157.5f, -22); stage = 2054; wait = 60; }
             case 2054 -> { shot(mc, "entrance_02_edge"); entranceView(mc, p, 28, 0, 12, 112, -18); stage = 2055; wait = 60; }
-            case 2055 -> { shot(mc, "entrance_03_plaza"); entranceView(mc, p, -34, 62, 42, -141, 52); stage = 2056; wait = 60; }
+            case 2055 -> { shot(mc, "entrance_03_plaza"); entranceView(mc, p, -17, 46, 40, -157, 48); stage = 2056; wait = 60; }
             case 2056 -> { shot(mc, "entrance_04_above"); entranceView(mc, p, 12.5, -8, 3, 111, 42); stage = 2057; wait = 60; }
             case 2057 -> { shot(mc, "entrance_05_stairs"); entranceView(mc, p, -9.5, -34, 0.5, -90, 24); stage = 2058; wait = 60; }
             case 2058 -> { shot(mc, "entrance_06_gate"); entranceView(mc, p, -9.5, -34, 0.5, -90, -58); stage = 2059; wait = 60; }
             case 2059 -> { shot(mc, "entrance_07_up"); entranceView(mc, p, 0.5, 20, 0.5, 0, 90); stage = 2060; wait = 60; }
-            case 2060 -> { shot(mc, "entrance_08_down"); towerCmd(mc, p, "time set midnight"); entranceView(mc, p, -36, 6, 42, -139, -10); stage = 2061; wait = 80; }
+            case 2060 -> { shot(mc, "entrance_08_down"); towerCmd(mc, p, "time set midnight"); entranceView(mc, p, -21, 6, 51, -157.5f, -12); stage = 2061; wait = 80; }
             case 2061 -> { shot(mc, "entrance_09_night"); stage = 99; wait = 20; }
             case 2030 -> {      // the six monsters of floors 1 to 20 on a bare floor (commit token [shot-monsters])
                 mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON);

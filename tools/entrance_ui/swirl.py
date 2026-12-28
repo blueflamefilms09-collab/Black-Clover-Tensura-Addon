@@ -16,7 +16,7 @@ v = np.clip(wave ** 2 * .8 + fine ** 4 * .3 + (grain - .3) * .5, 0, 1)
 v = np.maximum(v * (1 - .25 * R), np.clip(1.25 - R * 5.5, 0, 1))
 steps = np.array([(20, 8, 44), (44, 16, 92), (86, 34, 160), (136, 66, 220), (186, 122, 255), (226, 190, 255), (255, 244, 255)], float)
 i = np.clip(np.round(v * (len(steps) - 1)).astype(int), 0, len(steps) - 1)
-alpha = np.where(R > 1, 0, np.where(R > .965, 200, np.clip(110 + 40 * i, 0, 255)))
+alpha = np.where(R > 1, 0, 255)
 rim = (R > .94) & (R <= 1)
 rgb = steps[i]
 rgb[rim] = (206, 160, 255)
