@@ -1,6 +1,6 @@
 # Changelog
 
-## 7.88.0: the kingdoms' armours, dark Djinn armour, fair Saiyan fights
+## 7.88.0: the kingdoms' and Lucifero's armours, dark Djinn armour, fair Saiyan fights
 
 ### Armour
 - **REPLACED (looks and icons):** the Junior and Senior Magic Knight robes and the Heart Kingdom, Diamond Mage, Spade War and Devil-bound outfits look as in Black Clover, on players, mobs and armour stands. Names, ids, bonuses and engravings stay. The old look: `robes.squadLook = false` in `flatprops-client.toml`.
@@ -8,6 +8,9 @@
 - **NEW:** these six sets can be crafted (they had no recipe), in the shapes of the other robes: gray wool + book, white wool + the Junior piece, lime wool + glistering melon, black wool + diamond, blue wool + netherite scrap, gray wool + echo shard.
 - **NEW:** one advancement, "Beyond the Clover Kingdom" (The Squads).
 - **FIXED:** the boot cuffs that showed through the sides of the Magic Emperor's robe, and the legs that showed through its long back while walking (the lower back now walks with the legs).
+
+### Relics
+- **NEW:** while Twilight Healing is cast, the black staff turns into a demon arm for 3 seconds. Off: `staffs.newMoves`. Admins: hold the staff, `/multiverse staffs show twilight`.
 
 ### Djinn
 - **REPLACED:** all 36 Dark Djinns wear dark armour on the new models. The old ones: `djinnBlockyArmour` / `djinnLookClassic`.
