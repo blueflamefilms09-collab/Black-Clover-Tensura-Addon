@@ -109,9 +109,9 @@ DJINN_KIND_CLASS = {"lance": "spear", "greatsword": "greatsword", "trident": "tr
 # 1.101.0: the kinds the 1.93.0 roster added (their weapons shipped no Better Combat file, so they swung with the vanilla attack); appended, nothing above changes.
 DJINN_KIND_CLASS.update({"claymore": "greatsword", "harpoon": "trident", "daggers": "dagger", "rapier": "rapier", "anchor": "hammer", "fans": "dagger",
                          "pincers": "fist", "sabre": "sabre", "spear": "spear", "cleaver": "cleaver", "halberd": "glaive", "longsword": "longsword", "mace": "club"})
-# 2026-12-28: these Djinn weapons were remade after Magi (an anchor became a sword, a staff and a horn became sabers). They swing like what they look like, with the reach they had; the kind in DjinnWeaponRules
+# 2026-12-28: these Djinn weapons were remade after Magi (a lance and an anchor became swords, a staff and a horn became sabers). They swing like what they look like, with the reach they had; the kind in DjinnWeaponRules
 # stays, because the damage hangs on it. The dark twins still have the old models, so they keep the old swings. id -> (class, range_bonus)
-DJINN_REMADE = {"djinn_weapon_vepar": ("longsword", 0.2), "djinn_weapon_crocell": ("katana", 0.25), "djinn_weapon_furfur": ("sabre", 0.0)}
+DJINN_REMADE = {"djinn_weapon_baal": ("longsword", 0.0), "djinn_weapon_vepar": ("longsword", 0.2), "djinn_weapon_crocell": ("katana", 0.25), "djinn_weapon_furfur": ("sabre", 0.0)}
 # Classes that are not melee at all: no profile.
 NON_MELEE_CLASSES = ("handitem", "crossbow", "bow", "shield", "item")
 

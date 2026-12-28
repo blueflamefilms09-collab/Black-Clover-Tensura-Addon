@@ -84,6 +84,17 @@ final class DjinnActBaal extends DjinnAct {
             float lift = lerp(-62f, fold ? 8f : 36f, op) + (fold ? 0f : bt), sweep = lerp(74f, fold ? 62f : 20f, op), bend = lerp(150f, fold ? 120f : 62f, op) - (fold ? 0f : bt * 0.6f);
             wings(g, lift, sweep, bend, 8.8f, Math.min(1f, w / 4f) * (1f - clamp((off - 7f) / 4f)) * stay, heat * heat + shut);      // hinged on the wheel's hub, behind it
         }
+        float grown = clamp(w / 10f) * (1f - clamp((off - 4f) / 7f));
+        if (detail && grown > 0.01f) {                                          // the scaled tail, five links that follow one another (the older blocky set has none)
+            M.set(BODY.body).translate(0f, 10.5f, 2.2f).rotateX(-18f * RAD);
+            for (int i = 0; i < 5; i++) {
+                float k = (1f - i * 0.1f) * grown;
+                M.rotateY(sin(c.now * 0.14f - i * 0.8f) * 9f * RAD).rotateX((4f + 3f * cos(c.now * 0.1f - i * 0.6f)) * RAD);
+                g.put(Piece.TAIL_SEG, M, k, 1f, clamp(1f - w / 14f), 1f);
+                M.translate(0f, 0f, 6f * k);
+            }
+            g.put(Piece.TAIL_TIP, M, 0.55f * grown, 1f, clamp(1f - w / 14f), 1f);
+        }
         float s = c.full - WHEEL, y = Math.max(clamp((off - 10f) / 8f), 1f - passes(s));
         if (s <= 0f || y >= 1f) return;
         float x = clamp(s / 9f), cool = clamp(1f - s / 12f);

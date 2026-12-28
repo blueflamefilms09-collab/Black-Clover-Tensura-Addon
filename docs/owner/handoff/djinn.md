@@ -274,3 +274,15 @@ drawn after its own picture on the English Magi wiki (looked at, never committed
 - **Preview only, not in the mod:** Baal's own Blender armour and sword after Magi's picture (`armour_baal.py`, `weapons_all.py` baal; `docs/previews/djinn_armour/baal_blender.jpg`, 3,500 quads). To wire him in: `DjinnActBaal` has no place for a tail yet, his wheel, drums and wings come from `n_baal`, and the sword must go through `port_weapons.py` with the swing file and the grip of a sword.
 
 Still to do in this look: the other Magi Djinns (Vinea, Paimon, Agares, Vassago, Barbatos, Gusion, Dantalion, Alloces, Glasya-Labolas, Belial), then the 17 customs; weapons of the table that are not remade yet.
+
+## 2026-12-28, later: built from blocks again (this replaces the "calmer" Blender look above)
+
+The owner on the smooth sets: "You went from having a cool looking one to choppy looking", Baal "looks hideous"; "it needs to have the same design the original had, with the actual Minecraft blockiness of it, but I do like the new design, his claws, his tail and stuff ... of the same quality that the current game version had. That applies for all of them."
+
+- **How:** `python3 tools/relics/djinn_blocky.py <id>2 <armour out> <weapon out>` writes the second look (`djinn/b_<id>/`, 384 skin) from `tools/relics/djinn_blocky_<id>2.py`, with the same cube kit and hard pixels as the `n_` sets. Baal, Amon, Focalor, Zagan and Zepar
+  start from their `n_` set and add what Magi shows; Valefor, Vepar, Crocell and Furfur had no blocky set, so theirs are new. Shared hands, feet and hair: `djinn_blocky_parts.py`. New in the kit: scales, stripes and strands as pixel patterns, `limb` (tails, horns), `sheet` (a wing as one cut-out picture), `weapon`.
+  These are models written by a script, not made in Blender or Blockbench.
+- **New parts:** Baal scales, claws, tail; Amon red mane, claws; Focalor long dark hair, black feather mantle, talons; Zagan leaf plume instead of the arch, root claws; Zepar mane, shaggy arms, claws; Valefor nine fox tails; Vepar moth wings; Crocell tiger stripes, mane, horn; Furfur antlers, bat wings, tail.
+- **Weapons:** the same nine are block-built too (198 to 522 quads). Baal's lance is a straight sword now (as in Magi), so it swings like a sword (`DJINN_REMADE`) and is called Baal's Thunder Sword; his `kind` stays a lance, so no number changes.
+- **Replaced:** the smooth Blender bakes of the eight armours and the weapons above; their recipes stay in `tools/blender/djinn/`. `djinnBlockyArmour = true` still shows the first sets.
+- `DjinnActBaal` draws his tail (five links and a tip) from the Full Equip on, only near by.

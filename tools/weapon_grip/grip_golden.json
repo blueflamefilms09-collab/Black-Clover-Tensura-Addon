@@ -1105,10 +1105,10 @@
  },
  "djinn_weapon_amon": {
   "class": "greatsword",
-  "fraction": 0.1,
+  "fraction": 0.204,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -4.2,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_amon_dark": {
@@ -1152,11 +1152,11 @@
   "z": -0.875
  },
  "djinn_weapon_baal": {
-  "class": "spear",
-  "fraction": 0.33,
+  "class": "longsword",
+  "fraction": 0.152,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 8.1,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_baal_dark": {
@@ -1289,10 +1289,10 @@
  },
  "djinn_weapon_crocell": {
   "class": "katana",
-  "fraction": 0.132,
+  "fraction": 0.23,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -2.6,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_crocell_dark": {
@@ -1337,10 +1337,10 @@
  },
  "djinn_weapon_focalor": {
   "class": "glaive",
-  "fraction": 0.331,
+  "fraction": 0.237,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 9.5,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_focalor_dark": {
@@ -1369,10 +1369,10 @@
  },
  "djinn_weapon_furfur": {
   "class": "sabre",
-  "fraction": 0.191,
+  "fraction": 0.217,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -2.1,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_furfur_dark": {
@@ -1545,10 +1545,10 @@
  },
  "djinn_weapon_valefor": {
   "class": "handitem",
-  "fraction": 0.189,
+  "fraction": 0.28,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -1.8,
+  "y": -2.0,
   "z": 0.0
  },
  "djinn_weapon_valefor_dark": {
@@ -1577,10 +1577,10 @@
  },
  "djinn_weapon_vepar": {
   "class": "longsword",
-  "fraction": 0.159,
+  "fraction": 0.224,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -2.0,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_vepar_dark": {
@@ -1609,10 +1609,10 @@
  },
  "djinn_weapon_zagan": {
   "class": "staff",
-  "fraction": 0.4,
+  "fraction": 0.303,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 8.3,
+  "y": -9.0,
   "z": 0.0
  },
  "djinn_weapon_zagan_dark": {
@@ -1625,10 +1625,10 @@
  },
  "djinn_weapon_zepar": {
   "class": "battleaxe",
-  "fraction": 0.25,
+  "fraction": 0.227,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 0.0,
+  "y": -5.0,
   "z": 0.0
  },
  "djinn_weapon_zepar_dark": {

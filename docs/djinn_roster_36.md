@@ -96,7 +96,7 @@ Appended after the original seven (Nova, Bolts, Columns, Wave, Vortex, Beam, Hea
 
 | Djinn | Weapon (light / dark) | Kind | Damage | Speed | Reach | Act 1 (cost, cooldown, power, reach, shape) | Act 2 | Engravings |
 |---|---|---|---|---|---|---|---|---|
-| Baal | Baal's Thunder Lance / Baal's Black Thunder Lance | lance | 10 | 1.4 | +1 | thunder_throw (3%, 5.4s, 10.5, 22 b, hand-written) | judgement_step (5%, 11.7s, 12.5, 9 b, hand-written) | elemental_boost 2, barrier_piercing 1, swift 1 |
+| Baal | Baal's Thunder Sword / Baal's Black Thunder Lance | lance | 10 | 1.4 | +1 | thunder_throw (3%, 5.4s, 10.5, 22 b, hand-written) | judgement_step (5%, 11.7s, 12.5, 9 b, hand-written) | elemental_boost 2, barrier_piercing 1, swift 1 |
 | Amon | Amon's Flame Greatsword / Amon's Black Sun Greatsword | greatsword | 13 | 1 | +0.5 | sun_cleave (3%, 5s, 12.5, 6.5 b, hand-written) | ember_wall (5%, 12.5s, 9, 7.5 b, hand-written) | elemental_boost 2, severance 2, sturdy 1 |
 | Vinea | Vinea's Tide Trident / Vinea's Drowned Trident | trident | 10 | 1.5 | +0.8 | tide_spear (2.5%, 4.5s, 9, 12 b, hand-written) | frost_surge (5%, 11.7s, 10.5, 7.5 b, hand-written) | elemental_boost 2, magic_weapon 1, magic_protection 1 |
 | Focalor | Focalor's Gale Glaive / Focalor's Black Gale Glaive | glaive | 9 | 1.6 | +1 | cyclone_sweep (3%, 5s, 9, 5 b, hand-written) | updraft_leap (4%, 10s, 7, 5.5 b, hand-written) | swift 2, elemental_boost 1, magic_weapon 1 |

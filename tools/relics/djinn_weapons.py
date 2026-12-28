@@ -293,7 +293,7 @@ def render_icon(d, dark, b, size=16, ss=8):
 
 # ================================================================ the lang fragment
 NAMES = {
-    "baal": ("Baal's Thunder Lance", "Baal's Black Thunder Lance"), "amon": ("Amon's Flame Greatsword", "Amon's Black Sun Greatsword"),
+    "baal": ("Baal's Thunder Sword", "Baal's Black Thunder Lance"), "amon": ("Amon's Flame Greatsword", "Amon's Black Sun Greatsword"),
     "vinea": ("Vinea's Tide Trident", "Vinea's Drowned Trident"), "focalor": ("Focalor's Gale Glaive", "Focalor's Black Gale Glaive"),
     "zagan": ("Zagan's Bloom Staff", "Zagan's Withered Staff"), "zepar": ("Zepar's Titan Axe", "Zepar's Black Titan Axe"),
     "furfur": ("Furfur's Resonance Saber", "Furfur's Black War Horn"), "marchosias": ("Marchosias' Ember Claws", "Marchosias' Black Ember Claws"),

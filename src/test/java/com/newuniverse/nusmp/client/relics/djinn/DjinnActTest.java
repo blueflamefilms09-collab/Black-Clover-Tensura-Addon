@@ -125,13 +125,13 @@ class DjinnActTest {
     }
 
     @Test
-    void theBlenderArmourFitsTheActsAndHasALightVersion() throws Exception {
-        for (Djinn d : new Djinn[]{Djinn.AMON, Djinn.FOCALOR, Djinn.ZAGAN, Djinn.ZEPAR, Djinn.VALEFOR, Djinn.VEPAR, Djinn.CROCELL, Djinn.FURFUR}) {
+    void theSecondLookFitsTheActsAndHasALightVersion() throws Exception {
+        for (Djinn d : new Djinn[]{Djinn.BAAL, Djinn.AMON, Djinn.FOCALOR, Djinn.ZAGAN, Djinn.ZEPAR, Djinn.VALEFOR, Djinn.VEPAR, Djinn.CROCELL, Djinn.FURFUR}) {
             boolean calm = !Files.exists(ASSETS.resolve("djinn/n_" + d.id()));         // no blocky set before it
             int near = 0, far = 0;
             for (Piece p : Piece.values()) {
                 Path f = ASSETS.resolve("djinn/b_" + d.id() + "/" + p.file() + ".txt");
-                if (!calm) assertEquals(Files.exists(ASSETS.resolve("djinn/n_" + d.id() + "/" + p.file() + ".txt")), Files.exists(f), "the same pieces as the blocky set: " + f);
+                if (!calm && Files.exists(ASSETS.resolve("djinn/n_" + d.id() + "/" + p.file() + ".txt"))) assertTrue(Files.exists(f), "every piece of the first blocky set: " + f);
                 if (!Files.exists(f)) continue;
                 DjinnMeshes.Data m;
                 try (var in = Files.newBufferedReader(f)) { m = DjinnMeshes.parse(in, DjinnLook.BLENDER); }
