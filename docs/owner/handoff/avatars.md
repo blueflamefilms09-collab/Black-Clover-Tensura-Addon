@@ -1,5 +1,7 @@
 # Lane AVATARS: Creator of Avatars (hand-over text for main)
 
+**Status, 2026-12-27.** Done and merged by main for 7.66.0 at 0b91428df (build, smoke and shot green, menu pictures looked at). Not proven: play by a person, sound, feel, real multiplayer; 12 of the 15 race portraits were seen on the icon sheet only, not in the menu.
+
 Branch `claude/lane-avatars`. Brief: `avatars_path/` (OWNER_SPEC.md wins over AVATARS_PATH.md). God of Avatars is NOT built (waits for main's word).
 
 ## Slice 1: records and bodies
@@ -312,3 +314,79 @@ All in `docs/previews/avatar_looks/styles/`, drawn by script (rule 15 fallback, 
 **SETTINGS (client):** `avatarHarpyWings`, `avatarHairSway` (false = as before). **Admin:** the existing `/avatarpath admin style`. No new advancement: `avatar_customize` stands for looks.
 **COST (worst case, per avatar in view):** 326 quads of wings on a harpy, at most 16 joints and 8 boxes more on a head; no server work, no packets, nothing allocated per frame.
 **TESTS:** `AvatarHairTest`. **BUILT BY:** script (rule 15 fallback, not in Blockbench). **CAVEATS:** arms can pass through braids and twin tails while running; the wings keep their own pink, they do not take the chosen hair colour.
+
+## Avatars that live, grudges, arts, weapons, and the seven effects (in the mod, 2026-12-27)
+
+### NEW
+- **The seven effects** (Create, Possession, Projection, Body Swap, Legion, Convergence, God of Avatars) play in the game when the power is used. Players within 72 blocks see them, with the real bodies, skins and colours. Possession lasts 3 s and Body Swap 3 s (the films are longer), the rest 3.6 to 8.5 s. The films and the effects are silent. God plays when the skill evolves.
+- **A life of its own** (order Free, or by itself after 5 minutes away from its maker): needs (food, rest, fun, company) checked every 5 s; it fells trees, mines, crafts, builds one of five houses, stores, farms, forages, fishes, cooks, brews, enchants, explores, visits you, and builds and uses a Nether portal. When you come back it returns to its earlier order.
+- **A mind per avatar**: two personalities and six drives rolled at birth and shaped by race, class, skills and weapon. They decide what it likes to do, when it flees, how it builds.
+- **Grudges**: about one in five is born with a grudge. Left alone for 2 hours (time you are online), it warns you, then hunts you. Win, make peace (gifts, time) or outlast it. Only this skill; gacha followers never do.
+- **Tensura battlewills and summons**, chosen by class, weapon and stage.
+- **Twelve weapon kinds** (staff, wand, scythe, hammer, bow, spear ...) in four qualities. Prices: free, 5,000, 50,000, 500,000 EP.
+- **Better Combat swings** where Better Combat is installed, the usual swing where it is not.
+- **Automatic name** by race when you leave the name empty.
+- **Skills cannot be copied or stolen**: Tensura's plunder event and this mod's Greed are refused for avatars and for a player inside one.
+- Other mods: food, crops, recipes and ores are found through tags and recipes. Farmer's Delight cooking pot and Tide fishing have their own handling; Apotheosis gear is judged by its real attributes.
+- Advancements (Skills tab): "I built it with my own hands." / "It was only a door." / "Say my name again."
+
+### REPLACED
+- A new avatar is born 2 to 4 blocks in front of its maker (was: up to 1,000 blocks away). `avatarBirthBlocksAway` 1000 restores the old way. The setting has a new name (was `avatarBirthDistance`), so worlds whose settings file still says 1000 get the fix too.
+
+- The icons of Creator of Avatars and God of Avatars: moving pixel icons in the frame style of the follower icons (`tools/avatar/skill_icons.py`, scripted pixel art; before and after in `docs/previews/avatar_icons/`). Creator: the maker's hands weave an avatar out of light and it wakes. God: a crowned maker with burning eyes, five souls circling on the halo. The old pictures stay: icon style CLASSIC in `icons-client.toml`. The 23 small icons of the avatar menus (15 races, the hub, 6 powers, the cloud) are redrawn the same way (`tools/avatar/menu_icons.py`, `docs/previews/avatar_icons/menu_icons.gif`), the slots in the web are square to fit them, and CLASSIC brings back the hexagons (`avatars_path/classic/`). Ten more pictures in that folder (make_avatar, deploy, ...) are used nowhere and stay as they were.
+
+### KEPT
+Damage, costs, cooldowns, every id and every saved avatar. Old saved weapons read as plain quality.
+
+### Admin and settings
+- `/avatarpath admin effect <player> <create|possess|project|swap|legion|converge|god>` plays one and changes nothing.
+- `/avatarpath admin stock|free|hurry|mind|hunt|peace|summon <player> <n>` (hurry = two minutes of house building at once), `bond|neglect|needs <player> <n> <value>`, `grudge <player> <n> <grudge>`, `weapon <player> <n> <weapon> <1-4>`.
+- SERVER `avatars-server.toml`: avatarBirthBlocksAway (0), avatarLife, avatarFreeAfterMinutes (5), avatarNeeds, avatarWorldWork, avatarNether, avatarExplorers (3), avatarRoam (500), avatarGrudge, avatarGrudgeChance (0.2), avatarGrudgeMinutes (120), avatarArts, avatarSkillGuard, avatarWeaponPrices.
+- CLIENT: avatarEffects (off = as before), avatarBetterCombat.
+
+### COST (worst case)
+- Server: a free avatar thinks every 10 ticks. All avatars together change at most 8 blocks and search 4 chunk sections per tick, at most 3 explore at once, one Nether crossing a minute; nothing at all when a tick takes over 45 ms or the maker is offline. No redstone, no hoppers, no breeding.
+- Network: one packet per use of a power (two when its ends are far apart), within 72 blocks, through the effect budget.
+- Client: at most 2,340 faces for one effect near, 1,130 far away, 14 bodies of light, 3 effects at once, bodies of light none beyond 48 blocks.
+
+### TESTS
+`AvatarMindTest`, `AvatarScenesTest`; smoke `avatarpath.free/grudge/arms/show` (`free` builds a house and proves that every job, from eating to hunting, leaves something in the world or the bag); pictures `[shot-avatarfx]`.
+
+### CAVEATS
+- Other mods (Farmer's Delight, Tide, Apotheosis, Better Combat) were read, not run together with this build.
+- Avatars rest while their maker is offline.
+- Not tried with two real players, nor for hours in one world.
+
+## Homesteads, "Build me a base", any materials (2026-12-28)
+
+### NEW
+- **"Build me a base"** (menu: Mind Web, Orders; or `/avatarpath do base <number> [0-4]`): an avatar beside you plans a base where you look, five designs (cabin, longhouse, tower, stone keep, pavilion) or its own taste, and places it block by block. It levels the ground, tells you what it needs, and goes back to its former order when it is done. Asked again, it goes on with an unfinished one.
+- **Homesteads**: one compact plan of 21 x 18 blocks: house on a stone footing with porch and chimney, two watered fields with a crop per row, animal pen, store shed with barrels, paths, a fence with gates, lamps.
+- **Any materials**: wood, walls, stone and roof are chosen from what it carries, blocks of other mods too; when one runs out the nearest in colour takes over; a sixth of the stonework is mixed.
+- **Fetching**: when it runs out of wood or stone it fells trees or mines, comes back and goes on. After ten searches without result it asks you and waits a minute.
+- **The pen**: it leads wild cows, sheep, pigs and chickens home on a leash. It breeds none.
+- Advancement (Skills tab): "You said a base. I heard a home."
+
+### REPLACED
+- An avatar that settles by itself builds a homestead where there is room (`avatarHomesteads` false = the small houses). Small houses that stand or are being built stay as they are.
+- The garden is hoed, sown and reaped cell by cell in several crops (was: one crop).
+
+### FIXED
+- A fishing line that fell on the bank was never cast again; a home could be founded where its garden did not fit; a builder on top of its own wall went round in circles. These, and two faults of the test itself, made `avatarpath.free` fail at random.
+
+### ADMIN AND SETTINGS
+- `/avatarpath admin base <player> <n> <0-5>` (0 = its taste), `stock`, `hurry` (when the house stands: the finishing touches and the fields).
+- SERVER `avatars-server.toml`: avatarHomesteads (true), avatarBases (true), avatarBuildSpeed (3 blocks per half second), avatarPenAnimals (4, 0 = none).
+
+### COST (worst case)
+- "Build me a base" can be asked once in 3 seconds per avatar.
+- Fixed on the way: an avatar no longer jumps back behind its own wall when it stands in the cell it has to fill (the keep and the longhouse stopped at 71 to 95 %); its own log posts no longer hide the trees behind the house; without trees near it walks on in one direction, out through its gate; it builds on with what it found when there is no more; one last trip for the gate, the barrels and the torches; `/avatarpath admin hurry` no longer breaks off when the avatar's own head is on.
+- Looks: one material for the whole roof, walls that stand out against the stone, slim lamp posts with two pillars at the gate.
+- One avatar places at most 8 blocks per half second (3 by default) and reads about 200; all avatars together stay under the old cap of 8 changes per server tick, and stop when a tick takes over 45 ms. A request looks at no more than 600 spots, once. At most 1,250 parts a plan, 4 animals a pen. No new entities, packets or redstone.
+
+### TESTS
+`AvatarMindTest.homesteadsAreOneCompactPlot`; smoke `avatarpath.base` (all five designs on uneven ground in two sets of materials, fields sown, a sheep in the pen, saved and read back; the first one starts short of wood and stone and is built to the end with no help; 16 of 16 local runs, 80 bases; in the real client one avatar built all five in a row, twice) and `avatarpath.free`; pictures `[shot-avatarbase]`.
+
+### CAVEATS
+- The designs were drawn by code (block plans), not in Blockbench.
+- A furnace needs cobblestone; bricks do not do. Glass, wool, a bucket and torches it makes only from what it has or finds.

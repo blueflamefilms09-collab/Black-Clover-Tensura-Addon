@@ -4,6 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.newuniverse.nusmp.aura.Aura;
 import com.newuniverse.nusmp.client.aura.WaterAuraRig.Anchor;
+import com.newuniverse.nusmp.vfx.client.layer.KiSolidLayer;
+import com.newuniverse.nusmp.vfx.client.layer.KiVfx;
 import com.newuniverse.nusmp.client.aura.WaterAuraRig.Piece;
 import com.newuniverse.nusmp.client.prop.PropDraw;
 import com.newuniverse.nusmp.client.prop.SealDraw;
@@ -105,12 +107,17 @@ public final class SaiyanAura {
 
         // 4 + 5 + 6. everything additive, drawn camera-facing in the player's own pose
         SealDraw.camera(pose);
-        flames(c, k, t, age, f, pulse, full, far);
-        if (full) bolts(pose, c, k, age, f);
+        boolean solid = KiVfx.solid() && (f < 0.5f || SaiyanLookClientConfig.chargeUp() && t < SaiyanLook.GATHER_TICKS || KiSolidLayer.keepAura(c.player(), blueKaio(k) ? 0x40B0FF : glow, (k.bolts() > 0 ? 1 : 0) | (k.id().contains("instinct") ? 2 : 0) | (blueKaio(k) ? 4 : 0)));
+        if (!solid) {
+            flames(c, k, t, age, f, pulse, full, far);
+            if (full) bolts(pose, c, k, age, f);
+        }
         groundRing(pose, c, k, t, age, f, pulse);
         if (k.eyeGlow() && !self1p) eyes(pose, c, k, age, f, pulse);
         if (SaiyanLookClientConfig.chargeUp() && t < SaiyanLook.CRACK_TICKS) chargeUp(pose, c, k, t, age, f, full, far, self1p);
     }
+
+    private static boolean blueKaio(SaiyanLook.Look k) { return k.id().equals("super_saiyan_blue_kaioken"); }
 
     // ------------------------------------------------------------------ the steady aura
     private static void flames(AuraContext c, SaiyanLook.Look k, float t, float age, float f, float pulse, boolean full, boolean far) {

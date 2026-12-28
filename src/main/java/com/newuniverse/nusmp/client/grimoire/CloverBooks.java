@@ -57,7 +57,7 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * The clover grimoires on screen ({@code visual.cloverGrimoires}): paints one picture per look ({@link CloverPainter}), keeps it as a texture, and hands out the closed item model and the moving open book.
- * Bounded: one new picture at a time, painted on a background thread (about 40 ms each; the render thread only uploads it), at most {@link #CAPACITY} pictures: the first {@link #FINE} of 512 x 1216 (3.3 MB each with their smaller sizes), the rest of 256 x 608 (0.8 MB), 139 MB at the very most; a look nobody has seen for {@link #KEEP_MS} ms makes room for a new one. While a
+ * Bounded: at most four new pictures at a time, painted on background threads (about 40 ms each; the render thread only uploads them, one a call), at most {@link #CAPACITY} pictures: the first {@link #FINE} of 512 x 1216 (3.3 MB each with their smaller sizes), the rest of 256 x 608 (0.8 MB), 139 MB at the very most; a look nobody has seen for {@link #KEEP_MS} ms makes room for a new one. While a
  * picture is not there yet, or there is no room, the caller draws the look of before. Render thread only.
  */
 final class CloverBooks {
@@ -77,9 +77,11 @@ final class CloverBooks {
     private static final org.joml.Matrix4f BACK = new org.joml.Matrix4f();
     private static final org.joml.Vector3f EYE = new org.joml.Vector3f();
     private static int names, epoch = -1;
-    @Nullable private static Job job;
+    private static final java.util.List<Job> JOBS = new java.util.ArrayList<>();
+    private static final int PAINTERS = 4;
+    private static boolean waiting;
 
-    /** The one picture that is being painted. */
+    /** A picture that is being painted. */
     private record Job(Key key, CompletableFuture<NativeImage[]> image) {}
 
     /** The two pages of one spell in one book. {@code texture} null: there is no picture of this spell, the book shows its common pages. */
@@ -139,20 +141,29 @@ final class CloverBooks {
         int c = look.coverColor() & 0xF8F8F8 | 0x040404;           // the owners' shades in steps, so a full server shares pictures
         Key key = new Key(new BookLook(look.emblem(), look.motif(), look.tattered(), c, look.trimColor(), look.emblemColor(), look.glowColor(), look.canon(), look.magic(), look.fusion()), make);
         long now = System.currentTimeMillis();
-        if (job != null && job.image.isDone()) {
-            if (BOOKS.size() < CAPACITY || makeRoom(now)) BOOKS.put(job.key, finish(job.key, job.image.join(), now));
-            else drop(job);
-            job = null;
+        waiting = false;
+        for (int i = 0; i < JOBS.size(); i++) {
+            Job done = JOBS.get(i);
+            if (!done.image.isDone()) continue;
+            JOBS.remove(i);
+            if (BOOKS.size() < CAPACITY || makeRoom(now)) BOOKS.put(done.key, finish(done.key, done.image.join(), now));
+            else drop(done);
+            break;                                                      // one upload a call
         }
         Book b = BOOKS.get(key);
         if (b == null) {
-            boolean fine = BookPalette.fitted && BOOKS.size() < FINE;
-            if (job == null && (BOOKS.size() < CAPACITY || roomFor(now))) job = new Job(key, CompletableFuture.supplyAsync(() -> paint(key, fine), Util.backgroundExecutor()));
+            int coming = BOOKS.size() + JOBS.size();
+            boolean fine = BookPalette.fitted && coming < FINE, room = coming < CAPACITY || roomFor(now), painting = JOBS.stream().anyMatch(j -> j.key.equals(key));
+            if (!painting && room && JOBS.size() < PAINTERS) JOBS.add(new Job(key, CompletableFuture.supplyAsync(() -> paint(key, fine), Util.backgroundExecutor())));
+            waiting = (painting || room) && CloverDesign.of(key.look) != null;
             return null;
         }
         b.seen = now;
         return b.texture == null ? null : b;
     }
+
+    /** After a {@link #get} or {@link #model} that gave null: true when the book's picture is only not painted yet, so nothing should be drawn in its place. Render thread. */
+    static boolean waiting() { return waiting; }
 
     private static boolean roomFor(long now) { return now - BOOKS.values().iterator().next().seen >= KEEP_MS; }
 
@@ -172,8 +183,8 @@ final class CloverBooks {
     static void clear() {
         BOOKS.values().forEach(CloverBooks::release);
         BOOKS.clear();
-        if (job != null) drop(job);
-        job = null;
+        JOBS.forEach(CloverBooks::drop);
+        JOBS.clear();
         clearSpells();
     }
 

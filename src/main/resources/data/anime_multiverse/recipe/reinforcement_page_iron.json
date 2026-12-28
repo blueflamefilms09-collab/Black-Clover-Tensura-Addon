@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MCM",
+    "CPC",
+    "MCM"
+  ],
+  "key": {
+    "M": { "item": "minecraft:iron_ingot" },
+    "C": { "item": "tensura:low_quality_magic_crystal" },
+    "P": { "item": "minecraft:paper" }
+  },
+  "result": { "id": "anime_multiverse:reinforcement_page_iron", "count": 1 }
+}

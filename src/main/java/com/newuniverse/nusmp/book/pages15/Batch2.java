@@ -152,7 +152,7 @@ public final class Batch2 {
                 Pages15Kit.starter("ice_needle", "Ice Needle",
                         Pages15Kit.volley(Tier.STARTER, 2, false, VfxShape.ICE_FX1, slow(30, 1))).withAnim("out"),
                 Pages15Kit.mid("jotunns_ice_floe", "Jötunn's Ice Floe",
-                        trap(Tier.MID, 12, 4.0, VfxShape.ICE_FX1, VfxShape.ICE_FX3, slow(60, 2))).withCooldown(240).withAnim("slam"),
+                        trap(Tier.MID, 12, 4.0, VfxShape.ICE_FX2, VfxShape.ICE_FX3, slow(60, 2))).withCooldown(240).withAnim("slam"),
                 Pages15Kit.zone("cage_of_infinite_hail", "Cage of Infinite Hail",
                         Pages15Kit.field(Tier.ZONE, 5, 100, 10, true, VfxShape.ICE_FX2, slow(40, 2))).withCooldown(450).withAnim("slam"),
                 Pages15Kit.mid("endless_ice_fangs", "Endless Ice Fangs",
@@ -382,7 +382,7 @@ public final class Batch2 {
         return Pages15Kit.cast(t, c -> {
             Vec3 at = c.aim(24);
             c.circle(0.9f);
-            c.fx(mark, at, at.add(0, 1, 0), wait + 8, (float) r / 3f);
+            c.fx(mark, at, at.add(0, 1, 0), wait + 8, com.newuniverse.nusmp.vfx.SolidSpells.stands(mark) ? com.newuniverse.nusmp.vfx.SolidSpells.wide(mark, r) : (float) r / 3f);
             c.later(wait, () -> {
                 for (LivingEntity f : c.foes(at, r * c.size())) {
                     c.hit(f);

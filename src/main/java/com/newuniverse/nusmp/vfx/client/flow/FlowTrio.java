@@ -17,4 +17,7 @@ interface FlowTrio {
 
     /** Worn round the body, whose middle is 0,0,0, by the magics that arm their caster. */
     default void armour(MagicMesh m, float t, float dur, float p) { burst(m, t, dur, p); }
+
+    /** A look beside the three, for spells that are sent as something else: one door alone, ground that breaks up along +x for {@code len} blocks. */
+    default void other(MagicMesh m, float t, float dur, float len, float size, int kind) { zone(m, t, dur, size); }
 }

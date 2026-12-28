@@ -29,7 +29,7 @@ public final class QuestText {
                 sb.append("Floors Cleared");
             }
             case DELIVER -> sb.append(itemName(q.item())).append(" Delivered");
-            case REACH_FLOOR -> sb.append("Reach Floor ").append(floorLabel(q.floor()));
+            case REACH_FLOOR -> sb.append(q.floor() < 0 ? "Reach Abyssal Floor " : "Reach Holy Floor ").append(Math.abs(q.floor()));
         }
         return sb.toString();
     }

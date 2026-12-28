@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.companion.follow;
 
 import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.companion.CompanionConfig;
+import com.newuniverse.nusmp.labyrinth.Labyrinth;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
@@ -12,6 +13,7 @@ import net.minecraft.server.level.TicketType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.DimensionTransition;
@@ -50,22 +52,60 @@ public final class CompanionTravel {
     // ================================================================ the followers of a player
     /** The followers of the player near them (within {@code radius}), nearest first. One box query. */
     public static List<Mob> followersOf(ServerPlayer player, double radius) {
-        List<Mob> found = new ArrayList<>(player.serverLevel().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(radius),
-                m -> m instanceof PortalFollower f && player.getUUID().equals(f.followedPlayer()) && m.isAlive() && !m.isPassenger()));
+        return near(player, radius, m -> m instanceof PortalFollower f && player.getUUID().equals(f.followedPlayer()));
+    }
+
+    private static List<Mob> near(ServerPlayer player, double radius, java.util.function.Predicate<Mob> which) {
+        List<Mob> found = new ArrayList<>(player.serverLevel().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(radius), m -> m.isAlive() && !m.isPassenger() && which.test(m)));
         found.sort(Comparator.comparingDouble(m -> m.distanceToSqr(player)));
         return found;
+    }
+
+    /** 7.69.0: does this creature walk with the player: a companion, or a tamed creature or Tensura subordinate that was not told to stay or to wander? */
+    static boolean walksWith(Mob m, ServerPlayer p) {
+        if (m instanceof PortalFollower f) return p.getUUID().equals(f.followedPlayer());
+        if (!(m instanceof TamableAnimal t) || !t.isTame() || !p.getUUID().equals(t.getOwnerUUID()) || t.isOrderedToSit() || t.isLeashed()) return false;
+        return !(t instanceof io.github.manasmods.tensura.entity.template.TensuraTamableEntity x) || x.shouldFollowOwner();
+    }
+
+    /** Everything that walks with the player (see {@link #walksWith}) within the collect radius, nearest first, at most {@link TravelRules#HARD_CAP}. One box query. */
+    static List<Mob> partyOf(ServerPlayer p) {
+        List<Mob> found = near(p, TravelRules.COLLECT_RADIUS, m -> walksWith(m, p));
+        return found.size() > TravelRules.HARD_CAP ? found.subList(0, TravelRules.HARD_CAP) : found;
+    }
+
+    /** The dungeon's own travel (stairs, gates, floor teleports) carries tamed creatures and subordinates too. Returns how many were noted. */
+    public static int collectParty(ServerPlayer p) { return CompanionConfig.travel() ? note(p, partyOf(p)) : 0; }
+
+    /** A room of the dungeon closes round the player: those of theirs who are still outside of it are put down beside them. Returns how many. */
+    public static int callIn(ServerPlayer p, java.util.function.Predicate<BlockPos> inside) {
+        if (!CompanionConfig.travel()) return 0;
+        int n = 0;
+        for (Mob m : partyOf(p)) {
+            if (inside.test(m.blockPosition())) continue;
+            Vec3 spot = findSpot(p.serverLevel(), p.position(), m);
+            m.getNavigation().stop();
+            m.teleportTo(spot.x, spot.y, spot.z);
+            n++;
+        }
+        return n;
     }
 
     // ================================================================ step one: the player is about to travel
     public static void onTravel(EntityTravelToDimensionEvent e) {
         if (e.isCanceled() || !CompanionConfig.travel() || !(e.getEntity() instanceof ServerPlayer p)) return;
-        collect(p);
+        if (Labyrinth.in(p) || e.getDimension() == Labyrinth.DIMENSION || e.getDimension() == Labyrinth.MEGA_DIMENSION) collectParty(p);
+        else collect(p);
     }
 
     /** Notes the followers that will come along (public for the self-test). Returns how many. */
     public static int collect(ServerPlayer p) {
         List<Mob> found = followersOf(p, TravelRules.COLLECT_RADIUS);
-        int n = TravelRules.carried(found.size(), CompanionConfig.maxFollowers());
+        return note(p, found.subList(0, Math.max(0, TravelRules.carried(found.size(), CompanionConfig.maxFollowers()))));
+    }
+
+    private static int note(ServerPlayer p, List<Mob> found) {
+        int n = found.size();
         if (n <= 0) return 0;
         ServerLevel level = p.serverLevel();
         List<UUID> ids = new ArrayList<>(n);
@@ -123,7 +163,7 @@ public final class CompanionTravel {
             if (from == null) return 0;
             for (UUID id : pending.followers()) {
                 Entity e = from.getEntity(id);
-                if (!(e instanceof Mob m) || !m.isAlive() || !(m instanceof PortalFollower f) || !p.getUUID().equals(f.followedPlayer())) continue;
+                if (!(e instanceof Mob m) || !m.isAlive() || !walksWith(m, p)) continue;
                 Vec3 spot = findSpot(dest, p.position(), m);
                 m.getNavigation().stop();
                 if (from == dest) m.teleportTo(spot.x, spot.y, spot.z);

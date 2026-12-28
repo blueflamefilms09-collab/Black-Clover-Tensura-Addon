@@ -126,7 +126,7 @@ public final class WeaponGrip {
             if (row == null) row = classes.classOf(base);
             float ov = Float.isNaN(fraction) ? t.fraction(base) : fraction;
             GripFinder.Grip g = GripState.find(body, cls, row.grip(), ov, Float.NaN, false, t.point(base));
-            return g == null ? null : new GripState(g, displays(base), GripState.box(body));
+            return g == null ? null : new GripState(g, displays(base), GripState.box(body)).firstPerson(mesh.fpGrip);
         } catch (Exception ex) {
             LogUtils.getLogger().error("[anime_multiverse] grip of upgraded mesh {} could not be found; it is placed the old way", meshId, ex);
             return null;

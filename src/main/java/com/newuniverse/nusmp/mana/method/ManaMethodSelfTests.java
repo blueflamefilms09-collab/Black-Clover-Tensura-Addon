@@ -76,7 +76,7 @@ public final class ManaMethodSelfTests {
             GrimoireBook b = h.get();
             List<BookPage> pages = b.pages();
             if (pages.stream().noneMatch(pg -> pg.id().equals(GrimoireBook.STRIKE_ID))) continue;     // the Forbidden book has no universal pages
-            int n = pages.size();
+            int n = pages.size() - com.newuniverse.nusmp.book.CraftedSpells.tailCount(pages);
             if (n < want.size()) return Result.fail(b.magicId() + " has too few pages");
             Set<String> ids = new HashSet<>();
             for (BookPage pg : pages) if (!ids.add(pg.id())) return Result.fail(b.magicId() + " has the page " + pg.id() + " twice");
@@ -89,9 +89,9 @@ public final class ManaMethodSelfTests {
         FakePlayer p = SelfTests.standIn(sl, "mana_method", 8.5, 120, 8.5);
         p.setYRot(0f);
         p.setXRot(0f);
-        GrimoireBook book = NUSkills.BOOK_REINFORCEMENT.get();
+        GrimoireBook book = NUSkills.BOOK_BEAST.get();
         var pages = book.pages();
-        for (int m = pages.size() - want.size(); m < pages.size(); m++)
+        for (int end = pages.size() - com.newuniverse.nusmp.book.CraftedSpells.tailCount(pages), m = end - want.size(); m < end; m++)
             if (book.usable(null, p, m) && !(ManaMethodConfig.accessMode() == RuneAccess.Mode.TIMED && pages.get(m).id().equals(ManaMethodPages.STATE_ID))) return Result.fail("page " + pages.get(m).id() + " is usable for a player who fails the late-game gate");
 
         // ---- the spell's NBT round trip and the rune's look
@@ -269,7 +269,7 @@ public final class ManaMethodSelfTests {
         FakePlayer p = SelfTests.standIn(sl, "mana_method_charge", 8.5, 120, 8.5);
         p.setYRot(0f);
         p.setXRot(0f);
-        GrimoireBook book = NUSkills.BOOK_REINFORCEMENT.get();
+        GrimoireBook book = NUSkills.BOOK_BEAST.get();
         ManasSkillInstance inst = book.createDefaultInstance();
         int min = ManaMethodConfig.minHold(), max = ManaMethodConfig.maxHold();
         // the server's side of the hold: a release waits for its cast, is taken once, goes stale, and a dropped player loses it
@@ -327,7 +327,7 @@ public final class ManaMethodSelfTests {
         FakePlayer p = SelfTests.standIn(sl, "mana_method_physical", 8.5, 120, 8.5);
         p.setYRot(0f);
         p.setXRot(0f);
-        GrimoireBook book = NUSkills.BOOK_REINFORCEMENT.get();
+        GrimoireBook book = NUSkills.BOOK_BEAST.get();
         ManasSkillInstance inst = book.createDefaultInstance();
         Zombie z = dummy(sl, 8.0);
         if (z == null) return Result.fail("could not create a test zombie");
@@ -529,7 +529,7 @@ public final class ManaMethodSelfTests {
         ServerLevel sl = server.overworld();
         sl.getChunk(0, 0);
         FakePlayer p = SelfTests.standIn(sl, "mana_method_cost", 8.5, 120, 8.5);
-        GrimoireBook book = NUSkills.BOOK_REINFORCEMENT.get();
+        GrimoireBook book = NUSkills.BOOK_BEAST.get();
         ManasSkillInstance inst = book.createDefaultInstance();
         int fire = modeOf(book, ManaMethodPages.FIRE_ID), air = modeOf(book, ManaMethodPages.AIR_STEP_ID), body = modeOf(book, ManaMethodPages.BODY_ID);
         if (fire < 0 || air < 0 || body < 0) return Result.fail("a Mana Method page is missing from the book");
@@ -654,7 +654,7 @@ public final class ManaMethodSelfTests {
         sl.getChunk(0, 0);
         FakePlayer p = SelfTests.standIn(sl, "mana_method_brush", 8.5, 120, 8.5);
         UUID id = p.getUUID();
-        GrimoireBook book = NUSkills.BOOK_REINFORCEMENT.get();
+        GrimoireBook book = NUSkills.BOOK_BEAST.get();
         ManasSkillInstance inst = book.createDefaultInstance();
         int mode = modeOf(book, ManaMethodPages.BRUSH_ID);
         RuneSpec spec = new RuneSpec(RuneElement.WIND, RuneMods.ALL, false);
@@ -746,7 +746,7 @@ public final class ManaMethodSelfTests {
         GrimoireBook book = NUSkills.BOOK_FIRE.get();
         int fire = modeOf(book, ManaMethodPages.FIRE_ID), state = modeOf(book, ManaMethodPages.STATE_ID);
         if (fire < 0 || state < 0) return Result.fail("the Flame Rune page or the Rune State page is missing from the book");
-        if (state != book.pages().size() - 1) return Result.fail("the Rune State page is not the last page of the book");
+        if (state != book.pages().size() - 1 - com.newuniverse.nusmp.book.CraftedSpells.tailCount(book.pages())) return Result.fail("the Rune State page is not the last page before the crafted spells");
         RuneAccess.Mode mode = ManaMethodConfig.accessMode();
         RuneState.clearAll();
         RuneState.write(p, RuneAccess.Stamps.NONE);

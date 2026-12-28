@@ -63,7 +63,7 @@ public final class Palettes {
         TABLE.put("pipe", pipe);
         TABLE.put("maze", blocks("stone_bricks", "blackstone", "sea_lantern", "gold_block", "emerald_block"));
         TABLE.put("lane", concrete("gray", "red", "yellow", "blue", "lime", "orange"));
-        TABLE.put("pitjump", new String[] {"minecraft:red_concrete", "minecraft:blue_concrete", "minecraft:yellow_concrete", "minecraft:air", "minecraft:stone_bricks", "minecraft:gray_concrete"});
+        TABLE.put("pitjump", new String[] {"minecraft:red_concrete", "minecraft:blue_concrete", "minecraft:yellow_concrete", "minecraft:air", "minecraft:stone_bricks", "minecraft:gray_concrete", "minecraft:gold_block"});
         TABLE.put("star", blocks("coal_block", "sea_lantern", "glowstone", "diamond_block"));
         TABLE.put("chest", blocks("chest", "cracked_stone_bricks", "gold_block"));
         TABLE.put("token", blocks("coal_block", "bone_block", "gold_block", "lapis_block", "amethyst_block", "redstone_block", "iron_block", "quartz_block", "emerald_block", "diamond_block", "copper_block"));
@@ -79,6 +79,23 @@ public final class Palettes {
         TABLE.put("dial", blocks("sandstone", "black_concrete", "gold_block", "redstone_block"));
         TABLE.put("side", concrete("gray", "blue", "red"));
         TABLE.put("plain", blocks("stone_bricks", "sea_lantern"));
+        TABLE.put("ice", blocks("packed_ice", "snow_block", "gold_block", "air", "blue_ice"));
+        TABLE.put("boulder", blocks("polished_andesite", "lime_concrete", "gold_block", "air", "mossy_cobblestone", "deepslate_bricks"));
+        TABLE.put("portal", blocks("red_concrete", "blue_concrete", "lime_concrete", "yellow_concrete", "amethyst_block", "lapis_block", "emerald_block", "quartz_block", "copper_block", "prismarine_bricks", "gold_block", "air",
+                "obsidian"));
+        // water board: 0 dry channel, 1 water, 2..6 a shut gate in its lever's colour, 7..11 the same gate open, 12 drain, 13 the drain that is wanted, 14 a drain with water in it
+        String[] board = new String[15];
+        board[0] = "minecraft:blackstone";
+        board[1] = "minecraft:blue_ice";
+        for (int i = 0; i < 5; i++) {
+            board[2 + i] = "minecraft:" + COLOURS[i] + "_concrete";
+            board[7 + i] = "minecraft:" + COLOURS[i] + "_stained_glass";
+        }
+        board[12] = "minecraft:gray_concrete";
+        board[13] = "minecraft:gold_block";
+        board[14] = "minecraft:sea_lantern";
+        TABLE.put("waterboard", board);
+        TABLE.put("wisp", blocks("red_concrete", "blue_concrete", "yellow_concrete", "soul_lantern"));
         TABLE.put("spirit", new String[] {"minecraft:blackstone", "minecraft:sea_lantern", "minecraft:glowstone", "minecraft:purple_concrete"});
     }
 
@@ -119,8 +136,27 @@ public final class Palettes {
         };
     }
 
+    /** What a carved clue looks like in a room of this theme flavour: a thing that belongs there. */
+    public static String clue(String flavour) {
+        if (flavour == null) return "minecraft:chiseled_stone_bricks";
+        return switch (flavour) {
+            case "grave" -> "minecraft:bone_block";
+            case "fire" -> "minecraft:chiseled_nether_bricks";
+            case "water" -> "minecraft:prismarine_bricks";
+            case "nature" -> "minecraft:flowering_azalea";
+            case "arcane", "mind" -> "minecraft:bookshelf";
+            case "holy" -> "minecraft:chiseled_quartz_block";
+            case "frost" -> "minecraft:blue_ice";
+            case "machine" -> "minecraft:chiseled_copper";
+            case "crystal" -> "minecraft:amethyst_block";
+            case "blood" -> "minecraft:chiseled_polished_blackstone";
+            case "shadow" -> "minecraft:crying_obsidian";
+            default -> "minecraft:chiseled_stone_bricks";
+        };
+    }
+
     /** Does this palette use the themed dark base for its face 0? */
     public static boolean usesBase(String palette) {
-        return palette.equals("tile") || palette.equals("beam") || palette.equals("maze") || palette.equals("lane") || palette.equals("spirit");
+        return palette.equals("tile") || palette.equals("beam") || palette.equals("maze") || palette.equals("lane") || palette.equals("spirit") || palette.equals("waterboard");
     }
 }

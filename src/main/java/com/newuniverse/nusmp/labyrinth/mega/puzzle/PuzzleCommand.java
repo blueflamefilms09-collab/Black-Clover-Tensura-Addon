@@ -45,6 +45,7 @@ public final class PuzzleCommand {
                 .then(Commands.literal("apply").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(PuzzleCatalog.ids(), b))
                         .then(Commands.literal("here").executes(ctx -> apply(ctx.getSource(), StringArgumentType.getString(ctx, "id"), 0L)))))
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
+                .then(Commands.literal("clues").executes(ctx -> clues(ctx.getSource())))
                 .then(Commands.literal("plan").executes(ctx -> plan(ctx.getSource())))
                 .then(Commands.literal("clear").executes(ctx -> ok(ctx.getSource(), text("clear", PuzzleDirector.clearAll()))))
                 .then(Commands.literal("reset").executes(ctx -> {
@@ -108,6 +109,16 @@ public final class PuzzleCommand {
         ok(src, text("status.head", live.size()));
         for (PuzzleInstance in : live) ok(src, Component.literal("  " + in.describe()));
         return live.size();
+    }
+
+    /** Every carving there is now: where it stands and what it says. */
+    private static int clues(CommandSourceStack src) {
+        if (HiddenClues.LIVE.isEmpty()) return fail(src, text("clues.none"));
+        for (HiddenClues c : HiddenClues.LIVE.values()) for (int i = 0; i < c.at.size(); i++) {
+            ok(src, Component.literal(c.type + " " + (i + 1) + "/" + c.at.size() + " at " + c.at.get(i).toShortString()).withStyle(net.minecraft.ChatFormatting.GOLD));
+            for (Component line : c.part(i)) ok(src, Component.literal("  ").append(line));
+        }
+        return HiddenClues.LIVE.size();
     }
 
     private static int plan(CommandSourceStack src) {

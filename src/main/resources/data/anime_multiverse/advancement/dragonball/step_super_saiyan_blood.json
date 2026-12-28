@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dragonball/step_elite_saiyan",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:saiyan_blood_vial"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.step_super_saiyan_blood.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.step_super_saiyan_blood.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_saiyan_step_super_saiyan_blood": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "saiyan.step",
+        "arg": "super_saiyan_blood"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_saiyan_step_super_saiyan_blood"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

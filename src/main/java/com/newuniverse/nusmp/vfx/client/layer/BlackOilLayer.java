@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.layer;
 
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
 import net.minecraft.util.Mth;
@@ -47,9 +48,13 @@ public class BlackOilLayer extends AbstractVfxLayer {
     }
 
     @Override public int defaultColor(VfxShape s) { return 0xFFFF2D9A; }
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = what follows
         switch (inst.shape) {
             case BLACK_OIL_FX1 -> shot(inst, ctx, buf);
             case BLACK_OIL_FX2 -> pool(inst, ctx, buf);

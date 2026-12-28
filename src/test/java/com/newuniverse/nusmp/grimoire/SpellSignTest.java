@@ -65,7 +65,7 @@ class SpellSignTest {
             for (byte v : a) if (v != 0 && v != SpellPage.WIPE) ink++;
             assertTrue(ink > a.length / 40, f + " is nearly empty: " + ink);
         }
-        assertEquals(105, index.stuffs().size());
+        assertEquals(101, index.stuffs().size());
         index.stuffs().forEach((magic, s) -> assertTrue(SpellSign.MARKS.contains(s.mark()) && SpellSign.GRAINS.contains(s.grain()), magic + " is made of " + s));
     }
 

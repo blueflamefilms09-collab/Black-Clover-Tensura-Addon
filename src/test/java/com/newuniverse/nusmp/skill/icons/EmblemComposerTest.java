@@ -34,7 +34,7 @@ class EmblemComposerTest {
         String src = Files.readString(ROOT.resolve("src/main/java/com/newuniverse/nusmp/blackclover/MagicType.java"));
         Matcher m = Pattern.compile("(?m)^    ([A-Z_]+)\\(\"[^\"]*\", \"[^\"]*\", \"[A-Z_]+\"").matcher(src);
         List<String> out = new ArrayList<>();
-        while (m.find()) out.add(m.group(1).toLowerCase());
+        while (m.find()) if (!com.newuniverse.nusmp.core.magic.profile.MagicKeys.isRemoved(m.group(1))) out.add(m.group(1).toLowerCase());
         return out;
     }
 

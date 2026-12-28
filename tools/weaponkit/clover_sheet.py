@@ -4,7 +4,7 @@ import all_run, compare as CP, json
 from multiprocessing import get_context
 from PIL import Image, ImageDraw, ImageFont
 out=sys.argv[1]; all_run.RS.update(R); all_run.RS['black_sword_greed']=SWORDS['black_sword_greed']; lang=json.load(open(os.path.join(V.A,"lang/en_us.json"))); F=lambda n: ImageFont.load_default(n)
-ids="demon_destroyer_sword licht_destroyer_sword demon_dweller_sword licht_dweller_sword elsdocia elsdocia_legacy spirit_of_zephyr spirit_of_boreas magnas_soul_bat crimson_lions_flame_lance magic_emperors_black_halberd silver_eagles_galewing_bow wizard_kings_vow apprentices_training_sword black_sword_greed".split()
+ids="demon_destroyer_sword licht_destroyer_sword demon_dweller_sword licht_dweller_sword elsdocia elsdocia_legacy spirit_of_zephyr spirit_of_euros magnas_soul_bat crimson_lions_flame_lance magic_emperors_black_halberd silver_eagles_galewing_bow wizard_kings_vow apprentices_training_sword black_sword_greed".split()
 W_,H_=290,680; cw=W_*3+410+50
 def cell(i):
     k=os.path.join(out,i)

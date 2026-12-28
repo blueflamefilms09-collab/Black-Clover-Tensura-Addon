@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dungeon/mega_clue",
+  "display": {
+    "icon": {
+      "id": "minecraft:mossy_cobblestone"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_boulder_room.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_boulder_room.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_mega_puzzle": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mega.puzzle",
+        "arg": "boulder_room"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_mega_puzzle"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

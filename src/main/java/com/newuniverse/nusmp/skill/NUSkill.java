@@ -197,12 +197,29 @@ public abstract class NUSkill extends Skill {
         return charge(instance, player, mode, price(instance, player, flat));
     }
 
+    /** A Saiyan's Dragon Ball moves (the old skills, the Prodigy's arts and the signature moves) are paid in aura, not magicules. */
+    private static boolean paysAura(ManasSkillInstance instance, ServerPlayer player) {
+        return instance != null && (instance.getSkill() instanceof DbSkill || instance.getSkill() instanceof SaiyanSignatureSkill || instance.getSkill() instanceof SaiyanProdigySkill)
+                && com.newuniverse.nusmp.saiyan.SaiyanKi.aura() && com.newuniverse.nusmp.saiyan.SaiyanStore.isSaiyan(player);
+    }
+
+    /** Gives a cast's price back to the pool that paid it. */
+    protected static void giveBack(ManasSkillInstance instance, ServerPlayer player, double cost) {
+        if (paysAura(instance, player)) { if (!player.isCreative()) com.newuniverse.nusmp.saiyan.SaiyanKi.give(player, cost); }
+        else SkillUtil.refund(player, cost);
+    }
+
     /**
      * Pays an already worked out {@link #price} once: {@code getMagiculeCost} answers it and {@code EnergyHelper.isOutOfEnergy(player, instance, mode)} checks and takes it (creative pays nothing,
      * Tensura's own "not enough magicule" message). With the SERVER setting ultimateClasses.flatCosts on: the old direct write. False = not paid, nothing taken.
      */
     protected static boolean charge(ManasSkillInstance instance, ServerPlayer player, int mode, double price) {
         if (!(price > 0)) return true;
+        if (paysAura(instance, player)) {      // a Saiyan fights with aura, not magic
+            if (!com.newuniverse.nusmp.saiyan.SaiyanKi.take(player, price)) return false;
+            announceMilestone(instance, player);
+            return true;
+        }
         if (NUConfig.ucFlatCosts() || instance == null || !(instance.getSkill() instanceof NUSkill)) return SkillUtil.spendMagicules(player, price);
         PAYING.set(price);
         boolean paid;

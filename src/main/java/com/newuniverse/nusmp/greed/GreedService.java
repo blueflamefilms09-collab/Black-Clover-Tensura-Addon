@@ -402,6 +402,7 @@ public final class GreedService {
 
     private static void stealSkill(ServerPlayer killer, LivingEntity victim, GreedState st) {
         try {
+            if (com.newuniverse.nusmp.skill.avatarpath.AvatarGrudge.guarded(victim)) return;                      // an avatar's skills are its own
             Skills skills = SkillAPI.getSkillsFrom(victim);
             if (skills == null) return;
             ArrayList<ManasSkillInstance> pool = new ArrayList<>();

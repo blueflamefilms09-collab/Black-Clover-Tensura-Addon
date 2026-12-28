@@ -66,6 +66,8 @@ class SpiritBladesRulesTest {
     void theSwordIsNetheriteLevelAndTheBowIsVanillas() {
         assertEquals(3.0f, SpiritBladesRules.SWORD_BASE_DAMAGE, 0f, "netherite adds 4: 3 + 4 = 7, a netherite sword's");
         assertEquals(-2.4f, SpiritBladesRules.SWORD_SPEED, 0f, "1.6 swings a second, a netherite sword's");
+        assertEquals(10f, 1 + 4 + SpiritBladesRules.HALBERD_BASE_DAMAGE, 0f, "the halberd: 10 damage a hit");
+        assertEquals(1f, 4 + SpiritBladesRules.HALBERD_SPEED, 0f, "1.0 swing a second");
         assertEquals(384, SpiritBladesRules.BOW_DURABILITY, "vanilla's bow");
     }
 

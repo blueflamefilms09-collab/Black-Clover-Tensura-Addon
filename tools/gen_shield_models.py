@@ -14,7 +14,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = os.path.join(ROOT, "src/main/resources/assets/anime_multiverse/models/item")
 
-IDS = "magebane_shield legendary_shield aegis_of_the_abyss celestial_support heros_shield thunder_shield calamity_wave_aegis hylian_hero_shield bastion_aegis monolith_shield timekeepers_bulwark".split()
+IDS = "magebane_shield legendary_shield aegis_of_the_abyss celestial_support heros_shield thunder_shield calamity_wave_aegis hylian_hero_shield bastion_aegis monolith_shield timekeepers_bulwark black_sword_greed_shield shishou_shield".split()
 
 
 def t(rot, tr, sc):
@@ -25,18 +25,18 @@ def t(rot, tr, sc):
 SHIELD = {
     "thirdperson_righthand": t((0, 90, 0), (10, 6, -4), 1.0),
     "thirdperson_lefthand": t((0, 90, 0), (10, 6, 12), 1.0),
-    "firstperson_righthand": t((0, 180, 5), (-10, 2, 0), 1.25),
-    "firstperson_lefthand": t((0, 180, 5), (10, 0, 0), 1.25),
+    "firstperson_righthand": t((0, 180, 5), (-10, 2, -10), 1.25),
+    "firstperson_lefthand": t((0, 180, 5), (10, 0, -10), 1.25),
     "gui": t((0, 0, 0), (0, 0, 0), 1.0),            # vanilla: [15, -25, -5] on the entity model; here the inventory shows the flat sprite icon, which stays upright
-    "fixed": t((0, 180, 0), (-2, 4, -5), 0.5),
-    "ground": t((0, 0, 0), (4, 4, 2), 0.25),
+    "fixed": t((0, 180, 0), (-4.5, 4.5, -5), 0.55),
+    "ground": t((0, 0, 0), (2, 4, 2), 0.25),
     "head": t((0, 0, 0), (0, 0, 0), 1.0),           # vanilla has no head entry (the identity)
 }
 # minecraft:item/shield_blocking (1.21.1): only the two hands differ
 BLOCKING = dict(SHIELD)
 BLOCKING.update({
-    "thirdperson_righthand": t((45, 135, 0), (3.51, 11, -2), 1.0),
-    "thirdperson_lefthand": t((45, 135, 0), (13.51, 3, 5), 1.0),
+    "thirdperson_righthand": t((45, 155, 0), (-3.49, 11, -2), 1.0),
+    "thirdperson_lefthand": t((45, 155, 0), (11.51, 7, 2.5), 1.0),
     "firstperson_righthand": t((0, 180, -5), (-15, 5, -11), 1.25),
     "firstperson_lefthand": t((0, 180, -5), (5, 5, -11), 1.25),
 })

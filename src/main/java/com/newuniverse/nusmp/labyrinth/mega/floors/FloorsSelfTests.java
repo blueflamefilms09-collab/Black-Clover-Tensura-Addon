@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.labyrinth.mega.floors;
 
+import com.newuniverse.nusmp.labyrinth.mega.OneRoad;
+import com.newuniverse.nusmp.labyrinth.mega.travel.MegaTravel;
 import com.newuniverse.nusmp.labyrinth.mega.FloorListener;
 import com.newuniverse.nusmp.labyrinth.mega.FloorMap;
 import com.newuniverse.nusmp.labyrinth.mega.MegaData;
@@ -53,11 +55,35 @@ public final class FloorsSelfTests {
         MegaDungeon.addFloorListener(RECORDER);
         SelfTests.register("floors.bands", FloorsSelfTests::bands);
         SelfTests.register("floors.old_world", FloorsSelfTests::oldWorld);
-        SelfTests.register("floors.alignment", FloorsSelfTests::alignment);
+        SelfTests.register("floors.alignment", SelfTests.twoRoads(FloorsSelfTests::alignment));
         SelfTests.register("floors.save", FloorsSelfTests::save);
-        SelfTests.register("floors.sync", FloorsSelfTests::sync);
-        SelfTests.register("floors.tracker", FloorsSelfTests::tracker);
-        SelfTests.register("floors.hard_lock", FloorsSelfTests::hardLock);
+        SelfTests.register("floors.sync", SelfTests.twoRoads(FloorsSelfTests::sync));
+        SelfTests.register("floors.tracker", SelfTests.twoRoads(FloorsSelfTests::tracker));
+        SelfTests.register("floors.one_road", FloorsSelfTests::oneRoad);
+        SelfTests.register("floors.hard_lock", SelfTests.twoRoads(FloorsSelfTests::hardLock));
+    }
+
+    /** 7.64.0: one road: the old second road is shut and the first open to everybody, a floor keeps its family through a save, and an old Abyssal depth decides where the one road lets a player in. */
+    private static SelfTests.Result oneRoad(MinecraftServer server) {
+        return OneRoad.as(true, () -> {
+            ServerPlayer p = SelfTests.player(server.overworld(), "one_road_test", 0.5, 70.0, 0.5);
+            if (!LockPolicy.allows(p, Polarity.HOLY)) return fail("the one road is shut to a stand-in");
+            if (LockPolicy.allows(p, Polarity.ABYSSAL)) return fail("the old second road is still open");
+            Sector s = new Sector(0);
+            s.chainIndex = 19;
+            s.perRegion = 1;
+            if (s.family() != Polarity.HOLY || s.familyFloor() != 20) return fail("an older floor of the first road is not of the holy family: " + s.familyFloor());
+            s.family = Polarity.ABYSSAL;
+            Sector back = Sector.load(s.save());
+            if (back.polarity != Polarity.HOLY || back.family() != Polarity.ABYSSAL || back.lastFloor() != 20 || back.familyFloor() != -20) return fail("the family of floor 20 was lost in a save");
+            MegaData data = MegaData.get(server);
+            p.getPersistentData().remove(MegaTravel.LANDING_KEY);
+            p.getPersistentData().putInt(MegaTravel.LANDING_HOLY, 2);
+            p.getPersistentData().putInt(MegaTravel.LANDING_ABYSSAL, 31);
+            int one = MegaTravel.deepest(data, p, Polarity.HOLY), two = OneRoad.as(false, () -> MegaTravel.deepest(data, p, Polarity.HOLY));
+            if (one != 31 || two != 2) return fail("the old Abyssal depth 31 counts as " + one + " on the one road and as " + two + " with two roads");
+            return ok("one road: the second is shut, floor 20 of the abyssal family survives a save, and the deeper old depth counts");
+        });
     }
 
     private static SelfTests.Result ok(String detail) { return SelfTests.Result.ok(detail); }

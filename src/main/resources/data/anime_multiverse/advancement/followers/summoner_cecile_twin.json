@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/summoner_dogora_peerless",
+  "display": {
+    "icon": {
+      "id": "minecraft:fire_charge"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_cecile_twin.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_cecile_twin.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_party_cecile_move_twin_meteor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "party.cecile.move",
+        "arg": "twin_meteor"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_party_cecile_move_twin_meteor"
+    ]
+  ],
+  "rewards": {
+    "experience": 80
+  }
+}

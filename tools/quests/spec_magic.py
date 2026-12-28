@@ -30,7 +30,6 @@ MAGICS = [
     ('gravity', 'Gravity', 'space'),
     ('time', 'Time', 'time'),
     ('sealing', 'Sealing', 'time'),
-    ('reinforcement', 'Reinforcement', 'battle'),
     ('beast', 'Beast', 'battle'),
     ('bone', 'Bone', 'battle'),
     ('blood', 'Blood', 'battle'),
@@ -82,7 +81,6 @@ MAGICS = [
     ('ice_wedge', 'Ice Wedge', 'water'),
     ('legion', 'Legion', 'fantasy'),
     ('air', 'Air', 'wind'),
-    ('hair', 'Hair', 'battle'),
     ('memory', 'Memory', 'fantasy'),
     ('mineral', 'Mineral', 'earth'),
     ('modification', 'Modification', 'fantasy'),
@@ -96,7 +94,6 @@ MAGICS = [
     ('sandstone', 'Sandstone', 'earth'),
     ('scale', 'Scale', 'battle'),
     ('shakudo', 'Shakudo', 'earth'),
-    ('skin', 'Skin', 'battle'),
     ('smoke', 'Smoke', 'darkness'),
     ('snow', 'Snow', 'water'),
     ('song', 'Song', 'fantasy'),
@@ -105,7 +102,6 @@ MAGICS = [
     ('sound', 'Sound', 'wind'),
     ('spike', 'Spike', 'earth'),
     ('switching', 'Switching', 'space'),
-    ('tongue', 'Tongue', 'battle'),
     ('tree', 'Tree', 'earth'),
     ('stone', 'Stone', 'earth'),
     ('vine', 'Vine', 'earth'),
@@ -113,6 +109,7 @@ MAGICS = [
     ('wing', 'Wing', 'wind'),
 ]
 
+WITHDRAWN = {"illusion"}   # no new grimoires of it: an advancement or quest that wants every magic of a list does not ask for it
 RESTRICTED = {"anti_magic", "kotodama"}   # never rolled for a soul: devil / command / admin only
 
 # The nine mastery branches of the quest chapter "Magic Mastery" (the owner's groups; the last one takes every family not listed).
@@ -125,7 +122,7 @@ _BR = [
      ["light", "lightning", "dark", "poison", "smoke", "curse", "curse_warding", "eyeball", "black_oil", "demon_fire", "demon_ice",
       "demon_light", "demon_water", "demon_beast", "anti_magic"]),
     ("body", "Body, Blood and Bone", "minecraft:bone", "the flesh made a weapon",
-     ["reinforcement", "body", "blood", "bone", "beast", "scale", "skin", "nail", "hair", "tongue"]),
+     ["body", "blood", "bone", "beast", "scale", "nail"]),
     ("bindings", "Thread, Seal and Chain", "minecraft:string", "everything that binds",
      ["thread", "sealing", "chain", "key", "barrier", "switching", "permeation", "modification", "recombination", "legion"]),
     ("space_time", "Space, Time and Gravity", "minecraft:clock", "the fabric of where and when",

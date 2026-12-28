@@ -42,7 +42,6 @@
 = GEL drip dots
 = GLASS shard facets
 = GRAVITY ray rings
-= HAIR fur fur
 = ICE frost facets
 = ICE_WEDGE shard lines
 = ILLUSION curl swirl
@@ -69,7 +68,6 @@
 = POISON_PLANT thorn dots
 = RECOMBINATION stitch bricks
 = RED_OCHRE blot marble
-= REINFORCEMENT ray hex
 = ROCK chip cracks
 = SAND grit waves
 = SANDSTONE grit bricks
@@ -77,7 +75,6 @@
 = SEALING rune net
 = SHADOW curl marble
 = SHAKUDO glint swirl
-= SKIN fur veins
 = SLASH ray lines
 = SMOKE puff swirl
 = SNOW frost dots
@@ -95,7 +92,6 @@
 = SWORD glint lines
 = THREAD stitch weave
 = TIME petal rings
-= TONGUE drop dots
 = TRANSMUTATION rune hex
 = TREE leaf wood
 = VINE thorn veins
@@ -132,6 +128,10 @@
 * mana_method_body knight-framed
 * mana_method_brush brush
 * mana_method_state compass-framed
+* reinforce_iron boot-framed
+* reinforce_magisteel fist-framed
+* reinforce_adamantite shield-framed
+* reinforce_hihiirokane knight-crowned
 AIR attribute_bolt ball-shot
 AIR attribute_cut sword
 AIR attribute_field skull
@@ -849,22 +849,6 @@ GRAVITY weightless_burst burst
 GRAVITY gravity_singularity singularity-rays
 GRAVITY falling_weight ball-rays
 GRAVITY ultimate_gravity singularity-orbit
-HAIR attribute_bolt bolt
-HAIR attribute_cut hair-giant
-HAIR attribute_field hair-field
-HAIR attribute_domain needle-field
-HAIR attribute_guard shield
-HAIR hair_lash whip
-HAIR hair_bind chain-bound
-HAIR hair_cocoon cocoon-dome
-HAIR hair_weave threads
-HAIR hair_mane hair-volley
-HAIR hair_reach hook
-HAIR hair_needles needle-volley
-HAIR hair_wall wall
-HAIR hair_spear spear
-HAIR hair_forest tree-field
-HAIR ultimate_hair chain-volley
 ICE frost_lance lance
 ICE ice_prison cage-bound
 ICE frost_ball snowflake
@@ -1336,22 +1320,6 @@ RED_OCHRE ochre_wall wall
 RED_OCHRE ochre_mire swamp
 RED_OCHRE red_earth_rite world
 RED_OCHRE ultimate_redochre mountain
-REINFORCEMENT iron_fist fist
-REINFORCEMENT mana_reinforcement arm
-REINFORCEMENT full_body knight
-REINFORCEMENT palm_strike palm
-REINFORCEMENT titan_stomp hammer-giant
-REINFORCEMENT leg_strength_boost fist-rays
-REINFORCEMENT rushing_fist fist-shot
-REINFORCEMENT reinforced_guard shield
-REINFORCEMENT arm_strength_boost arm-rays
-REINFORCEMENT shoulder_charge punch
-REINFORCEMENT rising_kick boot
-REINFORCEMENT ironclad_body knight-rays
-REINFORCEMENT fist_barrage fist-volley
-REINFORCEMENT skyfall_smash punch-winged
-REINFORCEMENT titan_body knight-giant
-REINFORCEMENT ultimate_reinforcement fist-giant
 ROCK attribute_bolt bolt
 ROCK attribute_cut boulder-giant
 ROCK attribute_field boulder-field
@@ -1480,22 +1448,6 @@ SHAKUDO inlay_snare trap
 SHAKUDO black_gold_wave wave
 SHAKUDO gilded_kiln food
 SHAKUDO ultimate_shakudo flame_exploding_fireball-ablaze
-SKIN attribute_bolt bolt
-SKIN attribute_cut skin-giant
-SKIN attribute_field skin-field
-SKIN attribute_domain arm-field
-SKIN attribute_guard shield
-SKIN skin_leather_lash whip
-SKIN skin_hardened_hide skin
-SKIN soft_skin butterfly
-SKIN peeling_skin arm
-SKIN skin_bristling_hide burst-orbit
-SKIN skin_graft heal
-SKIN skin_stretch cloak
-SKIN skin_wrap cocoon
-SKIN skin_blistering_field cloak-field
-SKIN skin_cast_off snake
-SKIN ultimate_skin blade-slash
 SLASH slash_wave wave-slash
 SLASH forearm_blades sword
 SLASH ripper_dash blade
@@ -1807,22 +1759,6 @@ TIME borrowed_second compass-rays
 TIME frozen_instant moon-rays
 TIME dial_back hourglass-framed
 TIME slow_hour moon-framed
-TONGUE attribute_bolt bolt
-TONGUE attribute_cut mouth-giant
-TONGUE attribute_field mouth-field
-TONGUE attribute_domain whip-field
-TONGUE attribute_guard shield
-TONGUE tongue_lash whip
-TONGUE tongue_snatch hook
-TONGUE tongue_acid_spit mouth
-TONGUE tongue_whip_crack drop
-TONGUE tongue_swing mouth-rays
-TONGUE tongue_savouring_lick drop-rays
-TONGUE tongue_numbing_saliva whip-rays
-TONGUE wrapping_tongue cocoon
-TONGUE tongue_lashing_barrage whip-volley
-TONGUE tongue_great_swallow fangs-giant
-TONGUE ultimate_tongue whip-giant
 TRANSMUTATION iron_spikes nail
 TRANSMUTATION magic_convert portal
 TRANSMUTATION quagmire swamp

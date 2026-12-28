@@ -43,7 +43,7 @@
       "rotation": [
         0,
         -90,
-        25
+        113
       ],
       "translation": [
         1.13,
@@ -51,16 +51,16 @@
         0.51
       ],
       "scale": [
-        0.775,
-        0.775,
-        0.775
+        0.56,
+        0.56,
+        0.56
       ]
     },
     "firstperson_lefthand": {
       "rotation": [
         0,
         90,
-        -25
+        -113
       ],
       "translation": [
         1.13,
@@ -68,9 +68,9 @@
         0.51
       ],
       "scale": [
-        0.775,
-        0.775,
-        0.775
+        0.56,
+        0.56,
+        0.56
       ]
     },
     "ground": {
@@ -143,7 +143,7 @@
     }
   },
   "nusmp_weapon_sizes": {
-    "first_person_scale": 0.775,
+    "first_person_scale": 0.56,
     "rule": "tools/relics/weapon_sizes.py"
   }
 }

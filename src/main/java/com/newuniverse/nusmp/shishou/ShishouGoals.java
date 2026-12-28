@@ -57,6 +57,7 @@ public final class ShishouGoals {
         @Override
         public boolean canUse() {
             if (sword.isDormant() || !ShishouConfig.enabled() || sword.isMinion() && sword.owner() == null || !(sword.level() instanceof ServerLevel sl)) return false;
+            if (sword.isMinion() && ShishouConfig.swordAi() && com.newuniverse.nusmp.shishou.system.SystemService.swordAiOn(sl.getServer())) return false;       // the sword AI picks the strongest foe; this goal always looked first and took the nearest
             LivingEntity cur = sword.getTarget();
             if (cur != null && cur.isAlive() && sword.isValidTarget(cur)) return false;
             long now = sl.getGameTime();

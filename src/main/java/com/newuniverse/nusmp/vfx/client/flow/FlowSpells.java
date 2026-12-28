@@ -7,7 +7,7 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
  * No Minecraft class is named: the tests run it.
  */
 public enum FlowSpells {
-    STARFALL, GARDEN, FRONT, STASIS, CLOCK, REWIND, ACCEL, ACCEL_LEFT, ACCEL_RIGHT, CHAINS, TRINITY;
+    STARFALL, GARDEN, FRONT, STASIS, CLOCK, REWIND, ACCEL, ACCEL_LEFT, ACCEL_RIGHT, CHAINS, TRINITY, SCYTHE_LEFT, SCYTHE_RIGHT, GLOVE_LEFT, GLOVE_RIGHT, BOOT_LEFT, BOOT_RIGHT, SEAL_STAR, SEAL_WARD, SEAL_ORB, SEAL_BOX;
 
     /** Mixed spells burn out for a while after their last hit at tick 32: the server's 46 ticks would cut that off. */
     public static final int MIXED_TICKS = 60;
@@ -15,12 +15,16 @@ public enum FlowSpells {
     private static final float MIXED_RADIUS = 4.6f;
 
     /** The shortest time in which the effect can be told; one that is shorter plays faster. */
-    private int least() { return switch (this) { case STASIS -> 20; case CLOCK -> 45; case CHAINS -> 34; case TRINITY -> 40; default -> 1; }; }
+    private int least() { return switch (this) { case STASIS -> 20; case CLOCK -> 45; case CHAINS -> 34; case TRINITY, SEAL_STAR, SEAL_WARD -> 40; case SEAL_ORB, SEAL_BOX -> 20; default -> 1; }; }
 
     /** {@code size}: a radius for a ball, a clock and a dial, 1 = as tall as a player for a seal. {@code high}: how high the middle of the ball or the clock hangs; not 0 for chains = a ward that is worn. */
-    public void draw(MagicMesh m, float t, float dur, float size, float high) {
+    public void draw(MagicMesh m, float t, float dur, float size, float high) { draw(m, t, dur, size, high, 0); }
+
+    /** {@code tint}: the colour of a seal (seal.SealTint); the others have one look. */
+    public void draw(MagicMesh m, float t, float dur, float size, float high, int tint) {
         float fast = Math.max(1f, least() / dur);
         t *= fast; dur *= fast;
+        if (this == CHAINS || this == TRINITY) SealFlow.ink(tint);
         switch (this) {
             case STARFALL -> BurningStarfall.draw(m, t);
             case GARDEN -> WatchingGarden.draw(m, t);
@@ -33,6 +37,16 @@ public enum FlowSpells {
             case ACCEL_RIGHT -> TimeFlow.accel(m, t, dur, -1);
             case CHAINS -> { if (high == 0) SealFlow.chains(m, t, dur, size); else SealFlow.ward(m, t, dur, size); }
             case TRINITY -> SealFlow.trinity(m, t, dur, size);
+            case SCYTHE_LEFT -> MagicWear.fin(m, t, dur, 1);
+            case SCYTHE_RIGHT -> MagicWear.fin(m, t, dur, -1);
+            case GLOVE_LEFT -> MagicWear.glove(m, t, dur, 1);
+            case GLOVE_RIGHT -> MagicWear.glove(m, t, dur, -1);
+            case BOOT_LEFT -> MagicWear.boot(m, t, dur, 1);
+            case BOOT_RIGHT -> MagicWear.boot(m, t, dur, -1);
+            case SEAL_STAR -> SealBoxes.trinity(m, t, dur, size, tint);
+            case SEAL_WARD -> SealBoxes.ward(m, t, dur, size, tint);
+            case SEAL_ORB -> SealBoxes.orb(m, t, dur, size, tint);
+            case SEAL_BOX -> SealBoxes.one(m, t, dur, size, tint);
         }
     }
 

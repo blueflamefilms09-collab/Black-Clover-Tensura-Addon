@@ -61,7 +61,7 @@ public final class NamelessReward {
         return m;
     }
 
-    private static int step(ServerPlayer p) { return com.newuniverse.nusmp.modeladder.ModeLadderConfig.enabled() ? com.newuniverse.nusmp.modeladder.ModeLadder.state(p).step() : 0; }
+    private static int step(ServerPlayer p) { return com.newuniverse.nusmp.modeladder.ModeLadderConfig.enabled() ? com.newuniverse.nusmp.modeladder.LadderRules.reward(com.newuniverse.nusmp.modeladder.ModeLadder.state(p).step()) : 0; }
     private static ListTag offers(ServerPlayer p) { return data(p).getList(OFFERS, Tag.TAG_INT_ARRAY); }
 
     /** The offer of the oldest pending pick, drawn once and saved; {step, great, skills...}. A pick from before 7.49.0 has none yet: it gets one of the player's difficulty now. */

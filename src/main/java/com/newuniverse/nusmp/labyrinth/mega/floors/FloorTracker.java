@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.labyrinth.mega.floors;
 
+import com.newuniverse.nusmp.labyrinth.mega.OneRoad;
 import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.labyrinth.mega.FloorMap;
 import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
@@ -109,7 +110,8 @@ public final class FloorTracker {
         if (clears) {
             MegaDungeon.fireFloorCleared(p, previous);
             if (!newDeepest) com.newuniverse.nusmp.audio.voice.Voice.say(p, "system_floor_clear");            // 1.110.0: spoken line (when the move is also a new depth, that depth's line plays instead)
-            if (FloorsConfig.get(FloorsConfig.LOCK_ENABLED)) {
+            if (OneRoad.on()) NusmpEvents.fire(p, "mega.aligned", MegaDungeon.familyFloor(p, previous) < 0 ? "abyssal" : "holy");      // one road: a cleared floor of each family counts
+            else if (FloorsConfig.get(FloorsConfig.LOCK_ENABLED)) {
                 locked = AlignmentRules.onFloorCleared(a, previous, FloorsConfig.get(FloorsConfig.LOCK_AT_FLOOR), p.level().getGameTime());
             }
         }
@@ -188,6 +190,7 @@ public final class FloorTracker {
     private static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         CURRENT.remove(p.getUUID());
+        if (OneRoad.on()) AlignmentRules.joinRoads(AlignmentAttachments.get(p));
         AlignmentNet.send(p);
     }
 

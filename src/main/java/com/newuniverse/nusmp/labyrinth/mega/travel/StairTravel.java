@@ -124,6 +124,7 @@ public final class StairTravel {
             cool(level, p, REFUSED_COOLDOWN);
             return;
         }
+        if (!com.newuniverse.nusmp.labyrinth.mega.path.DungeonPaths.chosen(level, p, s, t)) return;   // 7.67.0: safe, hard or cursed (asked again at the next look)
         arrive(level, p, t, SectorGenerator.padOf(t), s.polarity == Polarity.HOLY);
     }
 

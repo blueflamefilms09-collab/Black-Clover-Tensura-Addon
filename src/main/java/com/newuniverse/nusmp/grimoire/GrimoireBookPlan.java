@@ -323,7 +323,7 @@ public final class GrimoireBookPlan {
             if (m.base() != null) t.add(m.base());
         }
         for (com.newuniverse.nusmp.blackclover.MagicType magic : com.newuniverse.nusmp.blackclover.MagicType.values())     // 5.27.0: a sigil for every magic (was: only the wiki attributes)
-            t.add("magic_sigil_" + magic.name().toLowerCase(java.util.Locale.ROOT));
+            if (!magic.removed()) t.add("magic_sigil_" + magic.name().toLowerCase(java.util.Locale.ROOT));
         for (String e : new String[]{"three_leaf", "four_leaf", "five_leaf", "spade", "double_spade", "triple_spade",
                 "heart", "two_heart", "cracked_heart", "diamond", "five_sided", "cracked_diamond", "black_magic", "god_tier", "compat", "engraving"}) t.add("emblem_" + e);
         return t;

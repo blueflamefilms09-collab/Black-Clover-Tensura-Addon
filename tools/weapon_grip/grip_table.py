@@ -62,7 +62,7 @@ HOLD_FIXES = {
     "vassal_book__animal_needle_book": 0.02, "vassal_book__library_tome": 0.04, "vassal_book__revised_edition": 0.25,      # 4.52.1: the middle of the span of grips the hold audit passes (swept 0 to 1 in steps of 0.02)
     "vassal_carriage__queens_chariot": 0.68, "vassal_carriage__war_carriage": 0.09, "vassal_carriage__hourglass_sand_carriage": 0.31,      # 4.53.1: re-picked after the v2 remodel of the book and carriage meshes
 }
-POINT_OVERRIDES = {"demon_slayer_sword": (0.0, -12.0, 0.0)}      # the middle of the cloth grip (hilt() of DemonSlayerMesh: y -22 to -2)
+POINT_OVERRIDES = {"demon_slayer_sword": (0.0, -12.0, 0.0), "starsplitter_hammer": (0.0, 18.957, 0.0)}      # the middle of the cloth grip (hilt() of DemonSlayerMesh: y -22 to -2)
 
 
 def mesh_files():
@@ -82,6 +82,7 @@ def djinn_classes():
         cls = KIND_CLASS[kind]
         out["djinn_weapon_" + name] = cls
         out["djinn_weapon_" + name + "_dark"] = cls
+    out.update(djinn_weapon_baal="longsword", djinn_weapon_vepar="longsword", djinn_weapon_crocell="katana", djinn_weapon_furfur="sabre")      # 2026-12-28: remade after Magi (tools/bettercombat/profiles.py DJINN_REMADE)
     out["djinn_weapon_belial_scythe"] = out["djinn_weapon_belial_scythe_dark"] = "glaive"      # the canon Belial scythe (docs/belial_rework.md)
     return out
 

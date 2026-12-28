@@ -620,13 +620,13 @@
    "arm": 0.782,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.092
+   "float": 0.077
   },
   "tp_right": {
-   "arm": 0.798,
+   "arm": 0.782,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.091
+   "float": 0.077
   }
  },
  "legendary_shield__chimera_viper_shield": {
@@ -771,16 +771,16 @@
  },
  "legendary_spear": {
   "tp_left": {
-   "arm": 0.23,
+   "arm": 0.238,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.036
+   "float": 0.033
   },
   "tp_right": {
-   "arm": 0.23,
+   "arm": 0.238,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.036
+   "float": 0.033
   }
  },
  "legendary_spear__bruenack": {
@@ -1289,16 +1289,16 @@
  },
  "vassal_chain": {
   "tp_left": {
-   "arm": 0.252,
+   "arm": 0.248,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.03
+   "float": 0.032
   },
   "tp_right": {
-   "arm": 0.252,
+   "arm": 0.248,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.03
+   "float": 0.032
   }
  },
  "vassal_chain__drowsy_chain": {
@@ -1401,16 +1401,16 @@
  },
  "vassal_hammer": {
   "tp_left": {
-   "arm": 0.248,
+   "arm": 0.246,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.034
+   "float": 0.031
   },
   "tp_right": {
-   "arm": 0.248,
+   "arm": 0.246,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.034
+   "float": 0.031
   }
  },
  "vassal_harpoon": {
@@ -1569,16 +1569,16 @@
  },
  "vassal_mirror": {
   "tp_left": {
-   "arm": 0.259,
+   "arm": 0.257,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.023
+   "float": 0.029
   },
   "tp_right": {
-   "arm": 0.259,
+   "arm": 0.257,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.023
+   "float": 0.029
   }
  },
  "vassal_mirror__envious_glass": {
@@ -1737,16 +1737,16 @@
  },
  "vassal_scythe": {
   "tp_left": {
-   "arm": 0.262,
+   "arm": 0.245,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.034
   },
   "tp_right": {
-   "arm": 0.262,
+   "arm": 0.245,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.034
   }
  },
  "vassal_scythe__demon_dragon_scythe": {
@@ -1933,16 +1933,16 @@
  },
  "vassal_whip": {
   "tp_left": {
-   "arm": 0.254,
+   "arm": 0.292,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.027
+   "float": 0.032
   },
   "tp_right": {
-   "arm": 0.254,
+   "arm": 0.292,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.027
+   "float": 0.032
   }
  },
  "vassal_whip__hourglass_whip": {

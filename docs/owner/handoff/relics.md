@@ -116,3 +116,100 @@
 - Look: branch `claude/lane-gacha-skills`, `docs/owner/art/follower_rework/v3/magic/`. Disliked: blocky, copy-paste pictures. Liked: slow build-ups piece by piece, a real outcome, things in the right place. Do not copy its classes here; they come with that lane's release.
 - Seen in the real client (run 51978425368, unit + smoke green): `docs/owner/art/relics_seven/in_game.jpg`. The fan is .52 in first person. Elsdocia has its own quad limit in RemadeWeaponsTest (4277 now, 9235 drawn before).
 - Size: this port adds about 3.4 MB compressed; last measured jar 490.8 MB, so about 494 of 500. Free space losslessly before the maces and chain weapons.
+
+### PREVIEW: Spirit of Boreas as the anime's halberd (owner: "it has to match the anime", 2026-12-26)
+- Source: English Black Clover wiki, Spirit of Boreas (chapter 276, episode 172: "shapes a halberd out of condensed wind") and its anime picture. Recipe `clover.boreas`, sheet `boreas_sheet.py`, picture `docs/owner/art/relics_black_clover/spirit_of_boreas_halberd.jpg`; built in Python, not Blender.
+- PORTED on the owner's "Halberd in, bow as Euros" and "make it bigger": details in `docs/magic/spirit_blades.md` (top). About 3.5 blocks long in the hand.
+- NEW: item `spirit_of_euros` (the bow, unchanged), class `BoreasHalberdItem`, Better Combat file, icon. REPLACED: what `spirit_of_boreas` is (bow -> halberd; bows of that name in old worlds become halberds, the owner knows). KEPT: the spell pages of the same name, Zephyr.
+- `port_all.py`: `LIKE` = a new kind of weapon is placed like another one. The remade list still has 356 ids (euros instead of boreas).
+- Test it: `/give @s anime_multiverse:spirit_of_boreas`, `/give @s anime_multiverse:spirit_of_euros`. No advancement: the three wind weapons are creative-only (SpiritBladesAssetsTest forbids data files that name them).
+- Changelog text: 'Spirit of Boreas is a giant wind halberd like in the anime (10 damage, slow, long reach, two hands). The old bow is now its own weapon, Spirit of Euros.'
+
+### NEW: pull the open grimoire closer or push it away (owner: "add a way for players to pull and push back how close or how far the grimoire is from their camera")
+- Hold `=` (closer) or `-` (further) while your grimoire is open in first person; rebind under Controls > Multiverse of Anime. 60 % to 300 %, shown over the hotbar, remembered in `anime_multiverse/grimoire-client.toml` (`visual.grimoireDistance`, 1.0 = the old place).
+- The book stays at the same spot of the screen. Client only, no packet; two key checks per tick, one file write when the key is let go. Other players see no difference. Files: `client/grimoire/GrimoireDistance.java`, `GrimoireFloatClient`, `GrimoireCarry.nudge`. Pushed far away the book can go into a wall in front of you.
+- Changelog text: 'Hold = or - to pull your open grimoire closer or push it further away.'
+
+### FIX: opened grimoires were half size (owner, 2026-12-26: "they are tiny, fix them back to the normal size")
+- Merged the main branch (7.56.0) into this lane for it. Cause: `visual.openGrimoireSize`, default 0.5 since the clover grimoires (slice 3 of the grimoire lane).
+- REPLACED: by `visual.grimoireOpenSize` (0.25 to 1.5, default 1.0 = the size of the original grimoires). A new name on purpose: the old one is saved as 0.5 in every player's file. Third person: as tall as the original open book, its pages somewhat wider.
+- KEPT: the book at the hip (0.84, never changed), Julius's drum, the new books' look. Same quads as before, client only.
+- Changelog text: 'Opened grimoires are back at their normal size (they were drawn at half size).'
+
+### PORTED: Buster Sword (owner: "needs a little fine tuning and redoing")
+- `tools/weaponkit/swords_ref.py`, `buster` (python-built mesh, not Blender), 686 quads, in the mod since the owner's "Put Buster Sword in". REPLACED: only the first remake's mesh and skin; the original stays in the Classic Looks add-on. Changelog text: 'The Buster Sword looks like the real one.' After Final Fantasy VII: slanted chisel point, bevelled bright edge, bolted guard, two materia in real holes, long red grip. Same size and grip as now. Picture: `docs/previews/relics/buster_sword_new.jpg`.
+- Spirit of Boreas: in first person the whole head is on the screen now (an `fpgrip` line in its mesh, `FP` in port_all.py; a display translation does nothing here, the game pins the grip to the hand).
+
+### PORTED: ten hammers and maces (owner: "start on the maces without the zip", "internet search like Skyrim mods")
+- `tools/weaponkit/maces.py` (python-built meshes, not Blender), numbers 155, 157, 161 to 168. In the mod since the owner's yes (2026-12-27), 155 turned so the flat face strikes. REPLACED: only the earlier remakes' meshes and skins; the originals stay in the Classic Looks add-on. Changelog text: 'Ten hammers and maces have new models at the size of their stories.' Pictures: `docs/owner/art/relics_hammers/maces_new.jpg`, `maces_in_hand.jpg`. At most 1150 quads each.
+- Shapes studied from the Elder Scrolls wiki's pictures of the Skyrim maces and warhammers and the God of War wiki's Mjolnir (study only, not committed). No picture of the Vassal Hammer was found, so 168 follows its original here.
+- Sizes, approved: `LORE` in the file (157 1.6 -> 1.1 blocks, 161 1.9 -> 1.0, 163 1.6 -> 2.4, 164 1.5 -> 1.9, the rest about as now). Looks only: reach and damage do not change.
+- The clock hands of 166 turn. First person: `tools/weaponkit/first_person_fit.py` finds the hold point (`FP` in port_all.py) that keeps a wide head on the screen; Mjolnir is .56 there (was .675). Tested by GripTableTest. Better Combat files unchanged.
+- Game pictures: the Starsplitter still showed its older look, because the game draws its animated Genesis mesh (weapon_meshes_vu) first. `tools/weaponkit/motion_star.py` puts the new hammer on that mesh and keeps the meteors, star map, gravity ring, sparks and chain (grown 1.72 times with the head). VuMesh and WeaponGrip.forVu now read `fpgrip` too. Run motion_star.py after every port of 163. Worst case: 554 quads where the old body had 516; no new entities or packets.
+- Still open: 169 to 174 and 176 (chains and a ball that hang and swing).
+
+### PORTED 2026-12-28 (owner: "Put all seven in"): 169 to 174 and 176 (owner: "One 169 all the way through literally 176", "the ball actually like hanging")
+- `tools/weaponkit/maces2.py` (python-built meshes, not Blender); pictures `docs/owner/art/relics_hammers/chain_new.jpg`, `chain_in_hand.jpg`, `rems_ball_swing.jpg`. REPLACED: only the looks; the old ones stay behind vassalForms.classicKatanas (classic_relic). Reach, damage and ids do not change. 175 Magna's Soul Bat is Black Clover and stays out.
+- Rem's ball follows the anime clip on the Re:Zero wiki (study only, not committed). No picture was found for the Lightworker's Scepter, Demon Shovel and Club of Rot: they follow the mod's own old looks.
+- `client/motion/HangMath.java`: gravity, links that keep their length, a heavy ball. SwingRuntime uses it for a mesh whose rig has a `hang <ball x y z> <weight>` line (SwingRig.addHang); so far only rems_morning_star has it (`HANG` in port_all.py, no longer in motion_specs.json). The old `SwingMath` springs have no gravity. Worst case per weapon and frame: 4 substeps x 11 passes x 6 links, no allocation; it is meant to run under SwingRuntime's caps (48 holders, 24 blocks). The ball passes through the ground, the arm and the haft (no collision).
+- First person: `FP` in port_all.py and new first-person scales / rotations in models/item (the tray level, the flail's haft pointing in from the right so that the ball hangs clear). The chain is modelled the way it hangs in the vanilla hand (`DOWN`), for menus and frames. ClientShot takes eight pictures of one swing (relics_used_rems_morning_star_swing0-7).
+- Film: `maces.py <dir> x.png rems_morning_star --next --hand`, then `hang_strip.py` (its class path needs HangMath, SwingMath and `Strip.java`).
+
+### PORTED 2026-12-28 (owner: "Put all twelve in"): 177, 182, 184 to 190, 192, 193, 195 (owner: "start on the next weapons while we wait")
+- `tools/weaponkit/poles2.py` (python-built meshes, not Blender); pictures `docs/owner/art/relics_hammers/spears_new.jpg`, `spears_in_hand.jpg`. At most 731 quads, no new entities, packets or draw states. REPLACED: only the looks; the old ones stay behind vassalForms.classicKatanas (classic_relic). Reach, damage and ids do not change. Gae Bolg is in remade_weapons.txt, so its old animated Genesis mesh is skipped as before. Sizes: 2.0 to 2.6 blocks (most are 3.2 now), the stick 1.0.
+- Left alone: Black Clover 178 to 181 and 183, the Magic Tool Spear 191 (owner: "looks good"), the Valkyrie Drill Lance 194.
+- Sources: Gae Bolg is made of a sea monster's bones and barbed (Irish myth, Wikipedia and luminarium.org; the Fate design was not looked up), Gungnir has runes on its point (norse-mythology.org, Wikipedia). The others follow the mod's own item texts and old looks.
+- First person: `FP` in port_all.py and new first-person scales in models/item, chosen so that every head is on a 16:9 screen (GripTableTest). ClientShot holds the twelve first; the ten hammers left its list (already seen).
+
+### PORTED 2026-12-28 (owner: "Put the fifteen in"): 196 to 198, 200 to 207, 211 to 214
+- Looks only (damage, reach, ids unchanged). Old looks behind `vassalForms.classicKatanas` / Classic Looks. Efreeti's Kusarigama's chain and coal hang and swing (HangMath): NEW.
+- Scythes have their own first-person angle (the left hand JSON is y 180 minus the right, so the blade points inward).
+- Cost: at most 1381 quads a mesh, no server work; one hang rig per visible kusarigama (same as Rem's).
+- Tested on eacc91bbd: server smoke and client screenshot runs passed; all fifteen seen in first person, the chain hangs and swings in third. Not tested: left hand in game, multiplayer, attack swings.
+- History of the preview below.
+- `tools/weaponkit/poles3.py` (python-built, not Blender); pictures `relics_hammers/poles3_new.jpg`, `poles3_in_hand.jpg`. At most 1381 quads. Not in the game. Left alone: 199, 208 (Black Clover), 209, 210 (Calamity and Belial scythes: 210 is Djinn; 209 the owner liked as the scythe sample).
+- REDRAWN 2026-12-28 (owner: "the halberd ones need to actually have a halberd design", same for glaives; scythes "bent ... and twisted way too much"; hilts good): 196, 200, 201 on one real halberd head; 197, 202, 204 real glaive blades; 211 to 214 one smooth scythe arc. 198, 203, 205, 206, 207 unchanged (owner liked them).
+- Efreeti's Kusarigama has a separate-link chain with a hang rig (w.rig), add it to HANG when porting.
+
+### PREVIEW 2026-12-28 (owner: "start on the next weapons"), waiting for the owner's yes: 215 to 222, whips and chains
+- `tools/weaponkit/poles4.py` (python-built, not Blender); pictures `relics_hammers/whips_new.jpg`, `whips_in_hand.jpg`. At most 1500 quads. Not in the game.
+- To port: the chain / lash rigs (port_all RIG: vassal_chain, vassal_whip, starlight_whip, anheteps_sunscourge; its sunscourge now has three strands).
+
+### PORTED 2026-12-28 (owner: "Put the eight in"): whips and chains 215 to 222
+- Replaced looks (old ones stay under Classic Looks): junglethorn_whip, vassal_whip, viper_whip, anheteps_sunscourge, brokenbond, starlight_whip, vassal_chain, white_whip_of_welting.
+- Swing rigs rebuilt for vassal_chain (15 links), vassal_whip, starlight_whip, anheteps_sunscourge. build_swing.py: a rigid part named with a number ("bob3") stays in one piece.
+- The floating sparks / leaves / drops the old looks had are not on the new ones (they were not in the preview). Abilities unchanged. Forms of the Vassal chain and whip unchanged.
+- Tested on 5bd714b59: 649 local tests, server smoke green, client pictures (`relics_hammers/whips_ingame.jpg`): all eight in first person, the four rigged ones bend through a swing. Not seen: left hand, multiplayer.
+
+### ASKED 2026-12-28: abilities (owner)
+- "the abilities do need to be of high quality for the weapons on the par with ... the newer skill designs" and "remake their abilities to actually match either the anime ... manga ... webtoon ... or D&D weapon or whatever they're from."
+- State: relic abilities are mostly shared templates (Wave71Acts.execute / volley / brand ...) drawn with FxRelic rings and bursts. The bar is the baked follower effects (tools/followers/bake_fx.py, FollowerFx).
+- Order: a table (weapon, source, moves, numbers) first; the owner's yes; then build behind a setting that keeps the old effects. Time Magic off limits.
+
+### PAUSED 2026-12-27 (owner's word, passed on by the main chat)
+- Done: everything above marked as ported, up to the ten hammers and maces (server smoke green on 5c9737363).
+- Half done: 169 to 174 and 176 are previews waiting for the owner's yes; HangMath is written and tested but nothing calls it.
+- Next: send the owner the game pictures of 162 to 167 (run 52146587976, artifact client-shots, relics_used_<id>_1/2/3.png; look at each first), then port the seven after the yes.
+- Resumed the same day on the owner's word ("keep going"). Run 52146587976 had hung in GitHub's checkout for an hour; started again.
+
+### PREVIEW 2026-12-28 (owner: "Preview the shields"), waiting for the owner's yes: 243 to 256, shields
+- Recipes: `tools/weaponkit/shields.py` (look: `maces.py <dir> <png> --shields [--hand]`). Pictures: `docs/owner/art/relics_hammers/shields_new.jpg`, `shields_in_hand.jpg`.
+- Each is a curved face with a raised rim, straps and a grip behind, the old original's picture built on the front. 256 stays a hand mirror (glass both sides); only its base model, the other mirror forms keep their look.
+- Sizes now 1.1 to 1.7 blocks (before 0.8 to 2.2). 249 is still Zelda's shield design, as the old one was.
+- Nothing is in the mod. Not checked: first person, blocking pose, in game. Built by the Python weaponkit, not Blender or Blockbench.
+
+## PORTED 2026-12-28: shields 243-255 (owner: "Put the shields in")
+- **REPLACED:** 14 shield looks. Flat faces on the round and odd shapes (244, 245, 250, 252, 254, 255, 256 mirror); kites and heaters keep their curve.
+- **REPLACED:** the shield hold now uses Minecraft 1.21.1's real shield.json / shield_blocking.json numbers (the old ones were labelled vanilla but were not; the first-person shield sat on the camera).
+- **NEW:** Black Sword Greed (shield form) is held and raised as a shield (`ShieldSet.BOUND`, owner only, as before).
+- **KEPT:** old looks behind Classic Looks; the vassal mirror stays a hand mirror.
+- **NOT DONE:** the Legendary Shield's ten other forms (`legendary_shield__*`, `legendary_shield_curse`) still have their old looks.
+- Test it: commit token `[shot-shields]`. No new admin command.
+
+## PORTED 2026-12-28: shield backs (owner: "the backs of the shields can have different designs ... don't all need to have the straps", then "Put the backs in")
+- **REPLACED:** each of the 13 shields has its own back and a grip that fits it.
+- **CHANGED:** arm straps only on Bastion Aegis, Hero's Shield, Hylian Hero's Shield and Magebane (`ShieldStraps.wornBy`). The Legendary Shield's other forms keep theirs; Classic Looks draws straps as before.
+- **Seen in the game** (first push, before the backs): `docs/owner/art/relics_hammers/shields_game.jpg`, all 13 sit right.
+- **Not ours:** the server smoke test fails `selftest-puzzle.ice_path` (also on `claude/lane-grimoires`, runs 52221012688 and 52221849137).
+- **Backs seen in the game:** `docs/owner/art/relics_hammers/shields_game_backs.jpg` (run 52223562927). Server test 52223562972: every shield self-test passes, only `puzzle.ice_path` fails.
+- **Looks weak:** Celestial Support barely shows in first person (its wide wings make the fit small). Fix offered to the owner: narrower wings.

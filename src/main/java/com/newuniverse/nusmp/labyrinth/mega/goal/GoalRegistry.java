@@ -11,9 +11,14 @@ public final class GoalRegistry {
     public static void init(IEventBus modBus) {
         MegaDungeon.addFloorListener(DungeonGoals.LISTENER);
         GoalSelfTests.register();
+        com.newuniverse.nusmp.labyrinth.mega.path.PathSelfTests.register();
+        MegaDungeon.addFloorListener(com.newuniverse.nusmp.labyrinth.mega.twist.FloorTwists.LISTENER);
+        com.newuniverse.nusmp.labyrinth.mega.twist.TwistSelfTests.register();
     }
 
     public static void register(IEventBus bus) {
+        com.newuniverse.nusmp.labyrinth.mega.path.DungeonPaths.register(bus);
+        com.newuniverse.nusmp.labyrinth.mega.twist.FloorTwists.register(bus);
         bus.addListener(DungeonGoals::onServerTick);
         bus.addListener(EventPriority.LOWEST, DungeonGoals::onDeath);
         bus.addListener(DungeonGoals::onServerStopped);

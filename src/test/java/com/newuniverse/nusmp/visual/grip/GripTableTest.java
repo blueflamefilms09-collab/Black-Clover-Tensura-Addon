@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -251,5 +252,53 @@ class GripTableTest {
         }
         assertTrue(off.isEmpty(), "the Java finder and tools/weapon_grip/grip_lib.py disagree: " + off);
         assertTrue(compared > 400, "compared " + compared);
+    }
+
+    /** A first-person hold point off the shaft brings the whole halberd head, and the whole Buster Sword blade, onto a 16:9 screen, the same in both hands. */
+    @Test
+    void theWideWeaponsAreOnTheScreenInBothHands() throws IOException {
+        onTheScreen("spirit_of_boreas", 158);
+        onTheScreen("buster_sword", 54);
+        for (String id : new String[]{"doom_hammer", "familia_smiths_mace", "mjolnir", "sage_forge_hammer", "starsplitter_hammer", "the_legacy", "the_librarians_maul", "time_hammer", "vanguard_hammer", "vassal_hammer",
+                "willbreaker", "axel_frontier_club", "club_of_rot", "demon_shovel", "lightworkers_scepter",
+                "stick_of_youth", "bone_lance", "deepwatch_harpoon", "direwolf_fang_spear", "elders_spear", "gae_bolg_heartseeker", "gungnir_the_unerring", "legendary_spear", "lizardman_scouts_spear", "rift_breaker", "valkarins_stormlance", "zephyrs_sigh",
+                "junglethorn_whip", "vassal_whip", "viper_whip", "anheteps_sunscourge", "brokenbond", "starlight_whip", "vassal_chain", "white_whip_of_welting",
+                "aurliels_seraph_halberd", "dead_blade", "dragoons_halberd", "overprotective_halberd", "phoenix_flame", "ravens_wing", "seraph_wing_halberd", "silver_wind_mountain_glaive", "sun_gift", "leviathans_crown_trident", "otherworld_trident", "efreetis_kusarigama", "nekrathuls_pact_scythe", "the_last_horseman", "vassal_scythe"}) onTheScreen(id, Float.NaN);
+    }
+
+    /** The Starsplitter is drawn from its animated Genesis mesh: that one must be the same hammer, held at the same points. */
+    @Test
+    void theAnimatedStarsplitterIsTheNewHammer() throws IOException {
+        Mesh plain = meshes().stream().filter(x -> x.id().equals("starsplitter_hammer") && !x.vu()).findFirst().orElseThrow();
+        Mesh vu = meshes().stream().filter(x -> x.key().equals("vu/starsplitter_hammer")).findFirst().orElseThrow();
+        assertArrayEquals(GripState.box(plain.body()), GripState.box(vu.body()), .01f);
+        assertArrayEquals(plain.place(), vu.place(), 1e-5f);
+        assertArrayEquals(plain.explicit(), table().point("starsplitter_hammer"), .01f);
+        String dir = "src/main/resources/assets/anime_multiverse/";
+        String[] fp = new String[2];
+        for (int i = 0; i < 2; i++) fp[i] = Files.readAllLines(Path.of(dir + (i == 0 ? "weapon_meshes" : "weapon_meshes_vu") + "/starsplitter_hammer.txt")).stream().filter(l -> l.startsWith("fpgrip ")).findFirst().orElseThrow();
+        assertEquals(fp[0], fp[1]);
+    }
+
+    private static void onTheScreen(String id, float from) throws IOException {
+        Mesh m = meshes().stream().filter(x -> x.id().equals(id) && !x.vu()).findFirst().orElseThrow();
+        float[] e = m.explicit(), p = m.place(), hold = null;
+        for (String l : Files.readAllLines(Path.of("src/main/resources/assets/anime_multiverse/weapon_meshes/" + id + ".txt")))
+            if (l.startsWith("fpgrip ")) { String[] v = l.split(" "); hold = new float[]{Float.parseFloat(v[1]), Float.parseFloat(v[2]), Float.parseFloat(v[3])}; }
+        assertNotNull(hold);
+        GripState st = new GripState(new GripFinder.Grip(e[0], e[1], e[2], .5f, GripFinder.Source.values()[0]), displays(m.id()), GripState.box(m.body())).firstPerson(hold);
+        double half = Math.tan(Math.toRadians(35)) * 16 / 9;
+        float[] all = GripState.box(m.body());
+        if (Float.isNaN(from)) from = all[2] + (all[3] - all[2]) * .62f;                        // a hammer: its head
+        for (int ctx = GripState.FP_RIGHT; ctx <= GripState.FP_LEFT; ctx++) {
+            float[] s = st.shift(ctx, p[0], p[1], p[2], p[3], p[4]);
+            for (float[] v : m.body()) {
+                if (v[1] < from) continue;
+                float[] c = GripMath.cubePoint(p[0], p[1], p[2], p[3], p[4], v[0], v[1], v[2]);
+                float[] q = GripMath.camera(st.display(ctx), ctx == GripState.FP_LEFT, c[0] + s[0], c[1] + s[1], c[2] + s[2]);
+                double x = q[0] / -q[2] / half * (ctx == GripState.FP_LEFT ? -1 : 1);
+                assertTrue(q[2] < 0 && x > .2 && x < .98, id + ", hand " + ctx + ": the head reaches " + x);
+            }
+        }
     }
 }

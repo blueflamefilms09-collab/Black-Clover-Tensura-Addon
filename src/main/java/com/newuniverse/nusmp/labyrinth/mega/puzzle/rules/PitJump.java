@@ -5,6 +5,8 @@ import com.newuniverse.nusmp.labyrinth.mega.puzzle.Fx;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Layout;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Params;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.PuzzleBase;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Why: plate-and-pit jumping, solved by reading. A field of red, blue and gold tiles lies in rows, and a column of coloured tiles beside it (the legend, each legend tile level with the row it names)
@@ -60,7 +62,13 @@ public final class PitJump extends PuzzleBase {
 
     @Override protected int face(int cell) {
         if (cell < cols * rows) return now < pitUntil[cell] ? 3 : colour[cell];
-        return seq[cell - cols * rows];
+        return p.hidden() ? cell == cols * rows ? 6 : 4 : seq[cell - cols * rows];        // hidden: blank, but a gold stone beside row 1
+    }
+
+    @Override public List<Fx> clues() {
+        List<Fx> out = new ArrayList<>();
+        for (int r = 0; r < rows; r++) out.add(Fx.say(-1, "clue", 0, Integer.toString(r + 1), "$colour." + new String[] {"red", "blue", "yellow"}[seq[r]]));
+        return out;
     }
 
     @Override protected Act next(long tick) {

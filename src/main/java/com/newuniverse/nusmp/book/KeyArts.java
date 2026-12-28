@@ -238,7 +238,7 @@ final class KeyArts {
             double ang = Math.PI * (k + 0.5) / doors;                       // a half ring from left to right, above and around
             Vec3 pos = p.position().add(side.scale(-Math.cos(ang) * 3.2)).add(dir.scale(Math.sin(ang) * 1.5 - 0.5)).add(0, 2.2 + 0.5 * Math.sin(ang), 0);
             final int kind = k % 4;
-            b.vfx(p, VfxShape.KEY_FX2, pos, pos.add(0, 0.5, 0), 36, 0.8f);
+            b.vfx(p, VfxShape.KEY_FX2, pos, pos.add(dir.scale(0.5)), 36, 0.8f);
             SpellRuntime.later(level, 6 + k * 3, () -> {
                 if (!p.isAlive()) return;
                 Vec3 v = aim.subtract(pos).normalize().scale(1.6);
@@ -287,7 +287,7 @@ final class KeyArts {
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 1));
         ServerLevel level = p.serverLevel();
         b.castCircle(p, 2f);
-        b.vfx(p, VfxShape.KEY_FX2, door, door, 70, 3.2f);
+        b.vfx(p, VfxShape.KEY_FX2, door, door.add(dir.scale(0.5)), 70, 3.2f);
         SpellRuntime.later(level, 50, () -> {
             if (!p.isAlive()) return;
             b.vfx(p, VfxShape.KEY_FX1, door, end, 24, 1.8f);

@@ -8,7 +8,7 @@ Branches (folders): start, magic, spells, arcs, bosses, relics, weapons, dungeon
 from spec_lib import _crit
 from spec_lib import (Spec, ev, ev_any, ev_all, tick, impossible, have, killed, boss_kill, dimension, talk, effect, consume, slug,
                       _crit)
-from spec_magic import MAGICS, RESTRICTED, BRANCHES
+from spec_magic import MAGICS, RESTRICTED, WITHDRAWN, BRANCHES
 
 S = Spec()
 add = S.add
@@ -139,15 +139,20 @@ for gid, gname, gicon, blurb in GROUPS:
         "Cast a signature page of any magic of the %s." % gname, gicon,
         ev_any(*[("spell.cast.signature", m) for m, _ in fams]), frame="goal", xp=40)
     add("magic/master_" + gid, "magic/signature_" + gid, gname + ": All Magics",
-        "Cast every magic of the %s at least once (%d in all)." % (gname, len(fams)), gicon,
-        ev_all(*[("spell.cast", m) for m, _ in fams]), frame="challenge", xp=150 + 10 * len(fams))
+        "Cast every magic of the %s at least once (%d in all)." % (gname, len([m for m, _ in fams if m not in WITHDRAWN])), gicon,
+        ev_all(*[("spell.cast", m) for m, _ in fams if m not in WITHDRAWN]), frame="challenge", xp=150 + 10 * len(fams))
 for n, ttl, desc, fr, xp in [(5, "Five Kinds of Magic", "Cast five different magics.", "task", 20),
                              (10, "Ten Kinds of Magic", "Cast ten different magics.", "goal", 40),
                              (25, "Two-and-Twenty-Five", "Cast twenty-five different magics.", "goal", 80),
                              (50, "Half a Hundred", "Cast fifty different magics.", "challenge", 200),
-                             (105, "Every Magic There Is", "Cast all 105 magics of the Multiverse.", "challenge", 1000)]:
+                             (105, "Every Magic There Is", "Cast a hundred different magics.", "challenge", 1000)]:
     add("magic/distinct_%d" % n, "magic/awakening", ttl, desc, "minecraft:nether_star" if n >= 50 else "minecraft:enchanted_book",
-        ev("spell.distinct", n), frame=fr, xp=xp)
+        ev("spell.distinct", min(n, 100)), frame=fr, xp=xp)                       # distinct_105 keeps its id; since the owner had magics removed it asks for 100
+# the crafted Reinforcement spells (book.CraftedSpells): "spell.crafted" <metal> when a page is written into the grimoire
+add("magic/crafted_iron", "magic/awakening", "Muscle Magic", "\"I trained my body because I had no magic. You get both!\" - Asta. Craft an Iron Reinforcement Page and write it into your grimoire.",
+    "anime_multiverse:reinforcement_page_iron", ev("spell.crafted", 1, "iron"), xp=20)
+add("magic/crafted_hihiirokane", "magic/crafted_iron", "Surpass Your Limits", "\"Surpass your limits. Right here, right now!\" - Yami. Write Hihi'irokane Reinforcement into your grimoire.",
+    "anime_multiverse:reinforcement_page_hihiirokane", ev("spell.crafted", 1, "hihiirokane"), frame="challenge", xp=150)
 
 # the nine mastery branches used by the quest chapter "Magic Mastery": one signature and one all-casts advancement each
 NAME = {m: n for m, n, _ in MAGICS}
@@ -156,8 +161,8 @@ for bid, btitle, bicon, bblurb, bfams in BRANCHES:
         "Cast a signature page of any magic in this branch (%s)." % bblurb, bicon,
         ev_any(*[("spell.cast.signature", m) for m in bfams]), frame="goal", xp=40)
     add("magic/branch_%s_all" % bid, "magic/branch_%s_signature" % bid, btitle + ": Every Magic",
-        "Cast each of the %d magics of this branch at least once (%s)." % (len(bfams), ", ".join(NAME[m] for m in bfams[:4]) + ", ..."),
-        bicon, ev_all(*[("spell.cast", m) for m in bfams]), frame="challenge", xp=100 + 8 * len(bfams))
+        "Cast each of the %d magics of this branch at least once (%s)." % (len([m for m in bfams if m not in WITHDRAWN]), ", ".join(NAME[m] for m in [m for m in bfams if m not in WITHDRAWN][:4]) + ", ..."),
+        bicon, ev_all(*[("spell.cast", m) for m in bfams if m not in WITHDRAWN]), frame="challenge", xp=100 + 8 * len(bfams))
 
 # =============================================================================================================== spells
 sp = "spells/"
@@ -302,8 +307,12 @@ add(re_ + "tier", re_ + "socketed", "Tier Ritual", "Raise a relic through a tier
 add(re_ + "djinn", re_ + "grade_legend", "A Djinn Answers", "Bind a Djinn to a metal vessel.", "anime_multiverse:djinn_seal_baal",
     ev("relic.djinn_bound"), frame="goal", xp=100)
 SEALS = ["amon", "baal", "bifron", "focalor", "furfur", "marchosias", "paimon", "sitri", "vassago", "vinea", "zagan", "zepar"]
-add(re_ + "djinn_seals", re_ + "djinn", "Twelve Seals of the Djinn", "Carry all twelve Djinn seals.", "anime_multiverse:djinn_seal_paimon",
+add(re_ + "djinn_seals", re_ + "djinn", "The First Twelve Seals", "Carry the first twelve Djinn seals.", "anime_multiverse:djinn_seal_paimon",
     have(*["anime_multiverse:djinn_seal_" + x for x in SEALS], mode="all"), frame="challenge", xp=400)
+SEALS_LATER = ["agares", "alloces", "amdusias", "andrealphus", "andromalius", "bael", "balam", "barbatos", "belial", "buer", "camio", "crocell",
+               "dantalion", "decarabia", "furcas", "glasya_labolas", "gusion", "haagenti", "kimaris", "murmur", "seere", "shax", "valefor", "vepar"]
+add(re_ + "djinn_seals_all", re_ + "djinn_seals", "Every Voice Answers", "Hold every one of the thirty-six Djinn seals. They need not be together.", "anime_multiverse:djinn_seal_agares",
+    have(*["anime_multiverse:djinn_seal_" + x for x in sorted(SEALS + SEALS_LATER)], mode="all"), frame="challenge")
 add(re_ + "pedestal", re_ + "first", "On a Pedestal", "Carry a Relic Pedestal.", "anime_multiverse:relic_pedestal", have("anime_multiverse:relic_pedestal"), xp=15)
 add(re_ + "ledger", re_ + "first", "In the Ledger", "Be entered in the Unique Ledger of the God of Order.", "anime_multiverse:notice_of_order",
     ev("relic.unique_ledger"), xp=40)
@@ -415,12 +424,14 @@ add(du + "mega_crucible", du + "mega_sector", "The Crucible of Choice", "Take a 
 add(du + "hall_relic", du + "mega_crucible", "They Kept a Stand for You", "\"Not giving up is my magic! So take the one you will never let go of!\" - Asta. Choose a relic of the dungeon in the hall.",
     "anime_multiverse:relic_pedestal", ev("hall.relic"), frame="goal", xp=100)
 # 1.55.0: the bidirectional Mega-Dungeon (Floor 0, the two roads, the System, standard gear); appended after the older ones so nothing existing changes
-add(du + "mega_hub", du + "mega", "Floor 0", "Arrive in the Sanctuary Hub: a safe place to build, and the start of both roads.",
+add(du + "mega_hub", du + "mega", "Floor 0", "Arrive in the Sanctuary Hub: a safe place to build, and the start of the dungeon.",
     "minecraft:grass_block", ev("mega.hub"), xp=15)
-add(du + "mega_holy", du + "mega_hub", "The Holy Road", "Clear the first floor of the Holy road. From now on the Abyssal road is closed to you.",
+add(du + "mega_holy", du + "mega_hub", "Into the Light", "Clear a holy floor of the Mega-Dungeon.",
     "minecraft:bell", ev("mega.aligned", arg="holy"), xp=40)
-add(du + "mega_abyssal", du + "mega_hub", "The Abyssal Road", "Clear the first floor of the Abyssal road. From now on the Holy road is closed to you.",
+add(du + "mega_abyssal", du + "mega_hub", "Into the Dark", "Clear an abyssal floor of the Mega-Dungeon.",
     "minecraft:echo_shard", ev("mega.aligned", arg="abyssal"), xp=40)
+add(du + "mega_one_road", du + "mega_abyssal", "Two Roads, One Stair", "\"Holy, unholy, who cares? It is all just the next floor, and I am not stopping!\" - Asta. Clear a holy floor and an abyssal floor.",
+    "minecraft:compass", _crit("all", ev("mega.aligned", 1, "holy", name="holy")["list"] + ev("mega.aligned", 1, "abyssal", name="abyssal")["list"]), frame="goal", xp=150)
 add(du + "mega_decennial", du + "mega_hub", "Ten Floors", "Reach floor +10 or floor -10 of the Mega-Dungeon.",
     "minecraft:nether_star", _crit("any", ev("mega.floor", 1, "+10", name="floor_up_10")["list"] + ev("mega.floor", 1, "-10", name="floor_down_10")["list"]), frame="goal", xp=100)
 add(du + "mega_system", du + "mega_holy", "The System", "Finish a quest that the System gives you on a Holy floor.",
@@ -439,6 +450,35 @@ add(du + "mega_stairs_earned_10", du + "mega_stairs_earned", "Ten Honest Floors"
     "minecraft:ominous_trial_key", ev("mega.stairs_earned", 10), frame="goal", xp=100)
 add(du + "mega_elite", du + "mega", "Bigger Than the Rest", "\"That one is not like the others... good. I was getting bored.\" - a dungeon explorer. Defeat an elite of the Mega-Dungeon.",
     "minecraft:golden_sword", ev("mega.elite"), xp=30)
+# 7.67.0: safe, hard and cursed paths (labyrinth.mega.path)
+add(du + "mega_path_hard", du + "mega", "The Long Way Down", "\"Left is safe. Right is worth telling people about.\" - an old dungeon explorer. Take a hard path in the Mega-Dungeon.",
+    "minecraft:iron_boots", ev("mega.path", arg="hard"), xp=30)
+add(du + "mega_path_cursed", du + "mega_path_hard", "Signed in Blood", "\"The dungeon always pays. It also always collects.\" - an old dungeon explorer. Take a cursed path in the Mega-Dungeon.",
+    "minecraft:crying_obsidian", ev("mega.path", arg="cursed"), frame="goal", xp=80)
+# 7.68.0: carved clues and five new puzzle kinds (labyrinth.mega.puzzle)
+add(du + "mega_clue", du + "mega", "Read the Room, Then the Next", "\"The one who built this wanted you to look around first.\" - an old dungeon explorer. Read a carving that belongs to a puzzle in another room of the Mega-Dungeon.",
+    "minecraft:chiseled_stone_bricks", ev("mega.clue"), xp=20)
+add(du + "mega_ice_path", du + "mega_clue", "Cold Feet", "\"Do not fight the ice. Ask it where it is going.\" - an old dungeon explorer. Solve an Ice Path in the Mega-Dungeon.",
+    "minecraft:packed_ice", ev("mega.puzzle", arg="ice_path"), xp=30)
+add(du + "mega_boulder_room", du + "mega_clue", "Push Your Luck", "\"Think first. The boulder will not say sorry.\" - an old dungeon explorer. Solve a Boulder Room in the Mega-Dungeon.",
+    "minecraft:mossy_cobblestone", ev("mega.puzzle", arg="boulder_room"), xp=30)
+add(du + "mega_portal_maze", du + "mega_clue", "Been Here Before", "\"I walked through nine doors and met myself twice.\" - an old dungeon explorer. Solve a Portal Maze in the Mega-Dungeon.",
+    "minecraft:obsidian", ev("mega.puzzle", arg="portal_maze"), xp=30)
+add(du + "mega_water_board", du + "mega_clue", "Down the Drain", "\"Water never lies about where it wants to go.\" - an old dungeon explorer. Solve a Water Board in the Mega-Dungeon.",
+    "minecraft:water_bucket", ev("mega.puzzle", arg="water_board"), xp=30)
+add(du + "mega_three_spirits", du + "mega_clue", "Two of Them Lied", "\"One of us is honest. It is not me.\" - a spirit of the dungeon. Solve the riddle of the Three Spirits in the Mega-Dungeon.",
+    "minecraft:soul_lantern", ev("mega.puzzle", arg="three_spirits"), xp=30)
+# 7.69.0: the goals of locked rooms and the rule of every ten floors (labyrinth.mega.lockdown, labyrinth.mega.twist)
+add(du + "mega_twist", du + "mega", "House Rules", "\"Read the sign first. The last party did not.\" - an old dungeon explorer. Come into ten floors of the Mega-Dungeon that have their own rule.",
+    "minecraft:warped_sign", ev("mega.twist"), xp=20)
+add(du + "mega_goal_hold", du + "mega", "Stand Your Ground", "\"Everyone runs from the light. Try standing in it.\" - an old dungeon explorer. Open a locked room by holding its circle.",
+    "minecraft:glowstone", ev("mega.room_goal", arg="hold"), xp=30)
+add(du + "mega_goal_crystals", du + "mega", "Bad for Business", "\"The crystals pay for the lock. So break the bank.\" - an old dungeon explorer. Open a locked room by breaking its crystals.",
+    "minecraft:amethyst_cluster", ev("mega.room_goal", arg="crystals"), xp=30)
+add(du + "mega_goal_survive", du + "mega", "Forty-Five Seconds", "\"You do not have to win. You only have to still be here.\" - an old dungeon explorer. Open a locked room by staying alive.",
+    "minecraft:clock", ev("mega.room_goal", arg="survive"), xp=30)
+add(du + "mega_goal_hunt", du + "mega", "The One That Glows", "\"Forget the others. That one has the seal.\" - an old dungeon explorer. Open a locked room by killing the marked one.",
+    "minecraft:spectral_arrow", ev("mega.room_goal", arg="hunt"), xp=30)
 # 7.36.0: the Overstay Boss (labyrinth.mega.overstay)
 add(du + "mega_overstay_escape", du + "mega", "Run, Adventurer", "\"Do not look back. If you can hear its claws, you are still alive.\" - Ryu Lion. Take the stairs while the Juggernaut hunts your floor.",
     "minecraft:leather_boots", ev("mega.overstay_escape"), frame="goal", xp=80, chat=True)
@@ -534,7 +574,7 @@ add(ch + "paladins_5", ch + "root", "An Army of Souls", "Convert five souls into
     ev("paladin.converted", 5), frame="goal", xp=100)
 add(ch + "corpses_10", ch + "root", "Necromancer", "Raise ten soul corpses.", "minecraft:wither_skeleton_skull", ev("corpse.raised", 10),
     frame="goal", xp=100)
-add(ch + "all_magic", ch + "root", "Master of Every Magic", "Cast all 105 magics.", "minecraft:nether_star", ev("spell.distinct", 105),
+add(ch + "all_magic", ch + "root", "Master of Every Magic", "Cast a hundred different magics.", "minecraft:nether_star", ev("spell.distinct", 100),
     frame="challenge", xp=1000)
 add(ch + "genesis_relic", ch + "root", "Genesis in Hand", "Hold a relic of Genesis grade.", "minecraft:nether_star", ev("relic.grade", 1, "genesis"),
     frame="challenge", xp=500)
@@ -544,13 +584,17 @@ add(ch + "lucius_all_stages", ch + "root", "Three Stages, One Life", "Push Luciu
     AND(ev("boss.phase", 1, "lucius:2"), ev("boss.phase", 1, "lucius:3")), frame="challenge", xp=400)
 # 7.10.0: the mode ladder (modeladder.ModeLadder fires mode.entered with the step's name once per player)
 add(ch + "mode_trial", ch + "root", "The First Trial", "\"Pain is the price of every step up.\" - the Gatekeeper. Climb from Normal to the Trial step of the mode ladder.",
-    "minecraft:iron_sword", ev("mode.entered", 1, "trial"), frame="goal", xp=50)
+    "minecraft:iron_sword", ev("mode.entered", 1, "trial"), frame="goal", hidden=True, xp=50)
 add(ch + "mode_purgatory", ch + "mode_trial", "Purgatory", "\"Here the weak burn away and the strong are tempered.\" - the Gatekeeper. Climb to Purgatory.",
-    "minecraft:blaze_powder", ev("mode.entered", 1, "purgatory"), frame="goal", xp=100)
+    "minecraft:blaze_powder", ev("mode.entered", 1, "purgatory"), frame="goal", hidden=True, xp=100)
 add(ch + "mode_abyss", ch + "mode_purgatory", "Into the Abyss", "\"Look down long enough and it looks back.\" - the Gatekeeper. Climb to the Abyss.",
-    "minecraft:sculk_catalyst", ev("mode.entered", 1, "abyss"), frame="goal", xp=200)
-add(ch + "mode_hell", ch + "mode_abyss", "Welcome to Hell", "\"Slow at the start, no last level, strongest in the end.\" - the Gatekeeper. Climb to Hell, the top of the mode ladder.",
+    "minecraft:sculk_catalyst", ev("mode.entered", 1, "abyss"), frame="goal", hidden=True, xp=200)
+add(ch + "mode_hell", ch + "mode_extra", "Welcome to Hell", "\"Slow at the start, no last level, strongest in the end.\" - the Gatekeeper. Climb to Hell, the top of the mode ladder.",
     "minecraft:wither_skeleton_skull", ev("mode.entered", 1, "hell"), frame="challenge", xp=500)
+add(ch + "mode_extra", ch + "root", "More Than Ordinary", "\"Normal was only the waiting room.\" - the Gatekeeper. Reach the Extra difficulty.",
+    "minecraft:iron_sword", ev("mode.entered", 1, "extra"), frame="goal", xp=50)
+add(ch + "mode_heaven", ch + "mode_extra", "The Narrow Gate", "\"Heaven forgives a wound. It does not forgive a fall.\" - the Gatekeeper. Reach the Heaven difficulty.",
+    "minecraft:feather", ev("mode.entered", 1, "heaven"), frame="challenge", xp=500)
 add(ch + "mode_hell_100", ch + "mode_hell", "Strongest in the End", "\"So you are still standing. Then Hell has nothing left to teach you.\" - the Gatekeeper. Reach level 100 on the Hell step.",
     "minecraft:nether_star", ev("mode.hell_level", 1, "100"), frame="challenge", hidden=True, xp=1000)
 
@@ -725,6 +769,11 @@ add(SU + "dogora_peerless", SU + "krena_overlord", "No One Beside It", "\"One sw
     "minecraft:blaze_powder", ev("party.dogora.move", 1, "peerless_slash"), frame="goal", xp=80)
 add(SU + "dogora_kagutsuchi", SU + "krena_rider", "The Fire God's Axe", "\"It burns. Good.\" - Dogora. Wake Kagutsuchi.",
     "minecraft:fire_charge", ev("party.dogora.move", 1, "kagutsuchi"), frame="challenge", xp=150)
+# Cecile's own kit (docs/owner/summoner_pack/party/cecile.md). Event (server): party.cecile.move <move id>, fired by CecileSkill. Hung under Dogora's two, so the tab gets no new row.
+add(SU + "cecile_twin", SU + "dogora_peerless", "Two Stars Falling", "\"One was a warning.\" - Cecile. Call the Twin Meteor.",
+    "minecraft:fire_charge", ev("party.cecile.move", 1, "twin_meteor"), frame="goal", xp=80)
+add(SU + "cecile_abyss", SU + "dogora_kagutsuchi", "Into the Abyss", "\"Do not look down. I mean it, Allen.\" - Cecile. Open the Abyss.",
+    "minecraft:ender_eye", ev("party.cecile.move", 1, "abyss"), frame="challenge", xp=150)
 # Miren, the Cardless (lane MIREN, rule 24): same tab, hung under the last leaf so the tab stays within the 32-row limit (AdvancementLayoutTest). Events (server): miren.meet, miren.trial <1|2|3>, miren.duel, miren.skin.
 MI = "followers/miren_"
 add(MI + "meet", SU + "astrel", "Miren, the Cardless", "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",

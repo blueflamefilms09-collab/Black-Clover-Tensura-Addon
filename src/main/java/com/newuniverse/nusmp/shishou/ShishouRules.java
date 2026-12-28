@@ -7,6 +7,15 @@ package com.newuniverse.nusmp.shishou;
 public final class ShishouRules {
     private ShishouRules() {}
 
+    /** "Never looked": subtracting Long.MIN_VALUE overflows, which kept every thrown sword from ever finding its wielder (it hung in the air). */
+    public static final long NEVER = Long.MIN_VALUE;
+
+    /** Is it time to look the wielder up again (once a second)? A stamp in the future (a pinned stand-in) is not due. */
+    public static boolean ownerLookupDue(long now, long last) { return last == NEVER || now - last >= 20L; }
+
+    /** A thrown sword with nothing left to fight flies home after this many ticks. */
+    public static final int THROWN_IDLE_TICKS = 100;
+
     // ---------------------------------------------------------------- identity
     public static final String ID = "shishou";
     /** Anti-theft: the grace before a non-wielder's grip is torn open, in ticks (10 seconds), the check rate (once a second) and the effects (Slowness X = amplifier 9, Wither I). */

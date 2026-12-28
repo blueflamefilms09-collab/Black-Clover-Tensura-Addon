@@ -46,7 +46,56 @@ final class TrioShots {
             "cast:spike:spike_snare 20", "cast:gravity:gravity_sphere 4 8 16", "cast:gravity:gravity_well 40", "cast:gravity:crushing_weight 10 18", "back:gravity:demon_king 40",
             "back:gravity:weightless_burst 12", "cast:slash:slash_wave 4 8", "back:slash:death_scythe 8 20", "back:slash:lunatic_slash 10", "cast:slash:adaptive_edge 6 16",
             "back:slash:reaper_field 30", "cast:spatial:space_cut 5 10", "cast:spatial:unopening_red_room 30", "cast:spatial:gate_strike 5 14", "back:spatial:dimensional_armour 8 16",
-            "cast:spatial:dimension_collapse 30 56"};
+            "cast:spatial:dimension_collapse 30 56",
+            // group 5
+            "blood.1 6 11", "blood.2 40", "blood.3 7 14", "old_blood.1 11", "old_blood.2 40", "old_blood.3 12", "air.1 6 11", "air.2 40", "air.3 7 14", "old_air.1 11", "old_air.2 40",
+            "old_air.3 12", "black_oil.1 6 11", "black_oil.2 40", "black_oil.3 7 14", "old_black_oil.1 11", "old_black_oil.2 40", "old_black_oil.3 12", "briar.1 6 11", "briar.2 40",
+            "briar.3 7 14", "old_briar.1 11", "old_briar.2 40", "old_briar.3 12", "bubble.1 6 11", "bubble.2 40", "bubble.3 7 14", "old_bubble.1 11", "old_bubble.2 40", "old_bubble.3 12",
+            "copper.1 6 11", "copper.2 40", "copper.3 7 14", "old_copper.1 11", "old_copper.2 40", "old_copper.3 12", "painting.1 6 11", "painting.2 40", "painting.3 7 14",
+            "old_painting.1 11", "old_painting.2 40", "old_painting.3 12", "cast:blood:blood_whip 5 10", "cast:blood:crimson_rain 40", "cast:air:attribute_bolt 5 10",
+            "cast:air:attribute_field 40", "cast:black_oil:tar_pit 40", "back:black_oil:oil_slide 8 16", "cast:bubble:bubble_strike 5 12", "cast:bubble:bubble_trap 20",
+            "back:bubble:bubble_barrier 20", "cast:copper:copper_strike 5 11", "cast:copper:conduction_field 40", "back:copper:copper_plating 12", "cast:painting:brushstroke 5 12",
+            "cast:painting:deux_tempetes 8 20",
+            // Sand, Mist, Magma, Explosion, Storm
+            "sand.1 6 11", "sand.2 40", "sand.3 7 14", "old_sand.1 9", "old_sand.2 40", "old_sand.3 12", "mist.1 6 11", "mist.2 40", "mist.3 7 14", "old_mist.1 9", "old_mist.2 40", "old_mist.3 12",
+            "magma.1 6 11", "magma.2 40", "magma.3 7 14", "old_magma.1 9", "old_magma.2 40", "old_magma.3 12", "explosion.1 6 11", "explosion.2 26 40", "explosion.3 5 9 16", "old_explosion.1 9",
+            "old_explosion.2 40", "old_explosion.3 12", "storm.1 6 11", "storm.2 40", "storm.3 8 15", "old_storm.1 9", "old_storm.2 40", "old_storm.3 12",
+            "cast:sand:sand_bullets 5 10", "cast:sand:sandstorm 40", "cast:sand:quicksand_tomb 12 26 44", "back:sand:dust_veil 20",
+            "cast:mist:vapor_lance 6 12", "cast:mist:mist_prison 12 26", "back:mist:concealing_fog 40", "cast:mist:concealing_fog 40", "back:mist:mist_doubles 20",
+            "cast:magma:lava_whip 6 11", "cast:magma:magma_pool 40", "cast:magma:eruption 8 15", "cast:magma:supervolcano 12", "back:magma:supervolcano 12",
+            "cast:explosion:cluster_bomb 6 11", "cast:explosion:chain_detonation 20", "cast:explosion:megaton_crater 6 11", "back:explosion:carpet_blast 14 24", "cast:explosion:shockwave_ring 8",
+            "cast:storm:squall_front 6 12", "back:storm:thundercloud 40", "cast:storm:storm_maelstrom 8 16", "back:storm:tempest_ring 10", "cast:storm:tempest_ring 10", "back:sand:sand_wall 20",
+            // Ice, Plant, Steel, Smoke, Snow
+            "ice.1 6 11", "ice.2 40", "ice.3 7 14", "old_ice.1 9", "old_ice.2 40", "old_ice.3 12",
+            "plant.1 6 11", "plant.2 40", "plant.3 7 14", "old_plant.1 9", "old_plant.2 40", "old_plant.3 12",
+            "steel.1 6 11", "steel.2 40", "steel.3 7 14", "old_steel.1 9", "old_steel.2 40", "old_steel.3 12",
+            "smoke.1 6 11", "smoke.2 40", "smoke.3 7 14", "old_smoke.1 9", "old_smoke.2 40", "old_smoke.3 12",
+            "snow.1 6 11", "snow.2 40", "snow.3 7 14", "old_snow.1 9", "old_snow.2 40", "old_snow.3 12",
+            "cast:ice:ice_needle 5 10", "cast:ice:cage_of_infinite_hail 40", "back:ice:ice_funeral 10 24", "cast:ice:ice_prison 12 40", "cast:ice:jotunns_ice_floe 14 30", "back:ice:frozen_ground 40", "cast:ice:endless_ice_fangs 8",
+            "cast:plant:seed_bloom 6 12", "back:plant:petal_storm 10 60", "cast:plant:healing_bloom 6 14", "back:plant:blossom_dress 10", "back:plant:hundred_flowers 60", "cast:plant:ivy_barrier 40",
+            "cast:steel:steel_needle 5 10", "cast:steel:lance_downpour 40", "cast:steel:steel_coffin 12 26", "back:steel:steel_plating 30", "cast:steel:returning_lance 6 12", "back:steel:lance_vault 26",
+            "cast:smoke:attribute_bolt 6 12", "cast:smoke:attribute_field 40", "back:smoke:attribute_guard 10", "cast:smoke:degenerate_kings_smoke_prison 14 40", "cast:smoke:coiling_serpent 14 40", "back:smoke:smoke_wave 14",
+            "cast:snow:attribute_bolt 6 12", "cast:snow:attribute_field 40", "back:snow:attribute_guard 10", "back:snow:whiteout 12 30", "cast:snow:frost_crystal 50",
+            // Glass, Fungus, Key, Gel, Iron, Sword, Mirror, Earth, Poison, Shadow
+            "glass.1 6 11", "glass.2 40", "glass.3 7 14", "old_glass.1 9", "old_glass.2 40", "old_glass.3 12",
+            "fungus.1 6 11", "fungus.2 40", "fungus.3 7 14", "old_fungus.1 9", "old_fungus.2 40", "old_fungus.3 12",
+            "key.1 6 11", "key.2 40", "key.3 7 14", "old_key.1 9", "old_key.2 40", "old_key.3 12",
+            "gel.1 6 11", "gel.2 40", "gel.3 7 14", "old_gel.1 9", "old_gel.2 40", "old_gel.3 12",
+            "iron.1 6 11", "iron.2 40", "iron.3 7 14", "old_iron.1 9", "old_iron.2 40", "old_iron.3 12",
+            "sword.1 6 11", "sword.2 40", "sword.3 7 14", "old_sword.1 9", "old_sword.2 40", "old_sword.3 12",
+            "mirror.1 6 11", "mirror.2 40", "mirror.3 7 14", "old_mirror.1 9", "old_mirror.2 40", "old_mirror.3 12",
+            "earth.1 6 11", "earth.2 40", "earth.3 7 14", "old_earth.1 9", "old_earth.2 40", "old_earth.3 12",
+            "poison.1 6 11", "poison.2 40", "poison.3 7 14", "old_poison.1 9", "old_poison.2 40", "old_poison.3 12",
+            "shadow.1 6 11", "shadow.2 40", "shadow.3 7 14", "old_shadow.1 9", "old_shadow.2 40", "old_shadow.3 12",
+            "cast:glass:verre_epee 6 11", "cast:glass:le_chateau_de_verre 40", "back:glass:verre_fleur 12", "back:glass:crystal_carapace 40",
+            "cast:fungus:running_mr_mushroom 8 20", "cast:fungus:spore_cloud 40", "back:fungus:spore_armor 40", "cast:fungus:towering_mr_mushroom 14 30",
+            "cast:key:key_strike 6 11", "back:key:gate_of_keys 24", "back:key:janus_abigail 14 24", "cast:key:doom_s_gate 14 34 54", "back:key:key_guard 40", "cast:key:keyhole_prison 16",
+            "cast:gel:sticky_salamander 8 16", "cast:gel:gel_mire 40", "cast:gel:huge_sticky_salamander 12 30", "back:gel:gel_skin 40",
+            "cast:iron:iron_bullet 5 10", "back:iron:immovable_guardian_deity 40", "back:iron:iron_god_of_war 14", "cast:iron:rust_field 40",
+            "cast:sword:flying_blade 5 10", "back:sword:thousand_swords 6 14", "cast:sword:blade_domain 6 12", "back:sword:sword_storm 40", "cast:sword:skyfall_blades 12 24",
+            "cast:mirror:reflect_ray 5 10", "back:mirror:reflect_ray 5 10", "cast:mirror:hall_of_mirrors 40", "back:mirror:glint_flash 8",
+            "cast:earth:spike_line 8 20", "cast:earth:mother_earth_split 8 16", "cast:earth:witch_hunter_claws 5 9 14", "cast:earth:rampaging_mother_earth 10 20 28", "back:earth:sinkhole 40",
+            "cast:poison:plague_nova 6 12", "cast:poison:toxic_cloud 40", "cast:poison:poison_fog_bomb 14", "cast:shadow:shadow_eruption 14", "cast:shadow:grasping_hands 20", "back:shadow:walpurgis_night 40"};
     private static int step = -1, take, pic, at;
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
@@ -58,8 +107,13 @@ final class TrioShots {
         if (what.contains(":")) { String[] w = what.split(":"); run(mc, "anime_multiverse grimoire show @s " + w[1] + " " + w[2]); return; }
         String[] w = what.split("\\.");
         int part = w[1].charAt(0) - '0';
-        VfxShape s = VfxShape.valueOf(switch (w[0]) { case "dark", "lightning" -> w[0].toUpperCase() + "FX_" + (part == 1 ? "CAST" : part == 2 ? "ZONE" : "BURST"); default -> w[0].toUpperCase() + "_FX" + part; });
+        VfxShape s = VfxShape.valueOf(switch (w[0]) { case "dark", "lightning" -> w[0].toUpperCase() + "FX_" + (part == 1 ? "CAST" : part == 2 ? "ZONE" : "BURST"); 
+            case "earth" -> part == 1 ? "EARTH_CLAWS" : part == 2 ? "EARTHFAM_ZONE" : "EARTH_RAMPAGE"; case "poison" -> part == 2 ? "POISON_CURTAIN" : "POISON_BREATH"; case "shadow" -> "SHADOW_POOL";
+            default -> w[0].toUpperCase() + "_FX" + part; });
         Vec3 foot = new Vec3(200, -60, 207), mid = foot.add(0, 0.98, 0);
+        if (s == VfxShape.EARTH_CLAWS) { play(s, foot, foot.add(6.5, 1.6, 0), 36, 2.2f, 0); return; }                  // sent from the target to the caster's eye
+        if (s == VfxShape.EARTH_RAMPAGE) { play(s, foot.add(9, 0, 0), foot.add(-3, 0, 0), 40, 1.2f, 0); return; }
+        if (s == VfxShape.SHADOW_POOL && part == 3) { play(s, foot, foot.add(0, 1, 0), 40, 1.5f, 0); return; }
         switch (part) {
             case 1 -> play(s, foot.add(6.5, 1.35, 0), mid, 14, 1, 0, w.length > 2 ? w[2].charAt(0) - '0' : 77);
             case 2 -> play(s, foot, foot.add(0, 1, 0), 80, SolidSpells.wide(s, 3.4), color(w));
@@ -94,7 +148,7 @@ final class TrioShots {
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
             run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "tp @s " + (real ? "200 -60 200 0 5" : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
-            if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room"));                                  // a binding is refused on a villager
+            if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room") || what.endsWith(":bubble_trap") || what.endsWith(":quicksand_tomb") || what.endsWith(":mist_prison") || what.endsWith(":ice_prison") || what.endsWith(":steel_coffin") || what.endsWith(":keyhole_prison") || what.endsWith(":grasping_hands") || what.endsWith("_smoke_prison") || what.endsWith(":coiling_serpent"));                                  // a binding is refused on a villager
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
             if (zone) { run(mc, "gamemode creative @s"); p.getAbilities().flying = true; p.onUpdateAbilities(); }
             pic = 1; at = 0;

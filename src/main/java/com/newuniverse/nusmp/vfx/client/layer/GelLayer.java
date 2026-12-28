@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -53,6 +54,7 @@ public class GelLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = the look below
         Pal pal = new Pal(inst);
         switch (inst.shape) {
             case GEL_FX1 -> cast(inst, ctx, buf, pal);
@@ -327,4 +329,8 @@ public class GelLayer extends AbstractVfxLayer {
             buf.billboard(ctx, BUBBLE, VfxBlend.ALPHA, bp, pw * 0.25f * (0.6f + 0.4f * ph), 0f, al(pal.hi, 0.85f * Math.min(1f, ph * 6f) * (1f - sstep(0.7f, 1f, ph))));
         }
     }
+
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
 }

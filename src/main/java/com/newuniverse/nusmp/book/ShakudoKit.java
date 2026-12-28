@@ -27,9 +27,9 @@ import net.minecraft.world.phys.Vec3;
  * <ul>
  *   <li>which magics are "mine" and the mapping of the wiki spell shapes (WIKI_MAGIC_CAST / FIELD / BURST that the five generic pages ask for) onto the
  *       magic's own effects {@code <NAME>_FX1 / _FX2 / _FX3} ({@link #shape}, called by ElementBook.vfx);</li>
- *   <li>the temporary armour: the render layer (Aura.SHAKUDO ... HAIR, the pieces forge in and shatter out on the client) and its gameplay, one table of
+ *   <li>the temporary armour: the render layer (Aura.SHAKUDO ... NAIL, the pieces forge in and shatter out on the client) and its gameplay, one table of
  *       numbers per magic ({@link #armour}, {@link #guard}): a share of every blow is softened, attackers take the magic's own answer (Shakudo staggers
- *       them, Scale softens projectiles further, Spike cuts them for half of what they dealt, Nail pins their feet, Hair binds them and mends its wearer);</li>
+ *       them, Scale softens projectiles further, Spike cuts them for half of what they dealt, Nail pins their feet);</li>
  *   <li>small helpers for the spells: the span of a summon, dismissing the caster's earlier constructs, the flat look vector.</li>
  * </ul>
  * The armour state lives in the wearer's persistent data (end game time, share, thorns, kind), so it survives nothing but the session, as before.
@@ -41,7 +41,7 @@ public final class ShakudoKit {
     private static boolean hooked;
 
     public static boolean mine(MagicType m) {
-        return m == MagicType.SHAKUDO || m == MagicType.SCALE || m == MagicType.SPIKE || m == MagicType.NAIL || m == MagicType.HAIR;
+        return m == MagicType.SHAKUDO || m == MagicType.SCALE || m == MagicType.SPIKE || m == MagicType.NAIL;
     }
 
     /** The render layer slot of a magic's temporary armour (null if it is not one of the five). */
@@ -51,7 +51,6 @@ public final class ShakudoKit {
             case SCALE -> Aura.SCALE;
             case SPIKE -> Aura.SPIKE;
             case NAIL -> Aura.NAIL;
-            case HAIR -> Aura.HAIR;
             default -> null;
         };
     }
@@ -73,8 +72,8 @@ public final class ShakudoKit {
     }
 
     /**
-     * ElementBook.empower (the Guard page): answers whether the magic is one of the five (its guard page is then theirs). 1.99.0 (armour policy, {@link ArmourPolicy}): Shakudo, Scale, Spike,
-     * Nail and Hair Magic have no armour in the anime, so this no longer sets the render layer (Aura.SHAKUDO ... HAIR stay registered and on disk).
+     * ElementBook.empower (the Guard page): answers whether the magic is one of the five (its guard page is then theirs). 1.99.0 (armour policy, {@link ArmourPolicy}): Shakudo, Scale, Spike
+     * and Nail Magic have no armour in the anime, so this no longer sets the render layer (Aura.SHAKUDO ... NAIL stay registered and on disk).
      */
     public static boolean armour(ServerPlayer p, MagicType m, int ticks) {
         return aura(m) != null;
@@ -105,7 +104,6 @@ public final class ShakudoKit {
                     att.hurt(victim.damageSources().thorns(victim), thorns);
                     att.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BalanceLaw.isBoss(att) ? 20 : 50, 2));
                 }
-                case "HAIR" -> att.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BalanceLaw.isBoss(att) ? 20 : 60, 1));
                 case "SHAKUDO" -> {
                     att.hurt(victim.damageSources().thorns(victim), thorns);
                     Vec3 out = att.position().subtract(victim.position()).multiply(1, 0, 1);
@@ -116,12 +114,6 @@ public final class ShakudoKit {
                 }
                 default -> { if (thorns > 0) att.hurt(victim.damageSources().thorns(victim), thorns); }
             }
-        });
-        AttributeEvents.playerTick(p -> {                                                              // Hair armour mends its wearer
-            var data = p.getPersistentData();
-            long now = p.level().getGameTime();
-            if (now % 40 != 0 || data.getLong(UNTIL) <= now || !data.getString(KIND).equals("HAIR") || p.getHealth() >= p.getMaxHealth()) return;
-            BalanceLaw.heal(p, 1.5f * (float) Math.min(3.0, BalanceLaw.epScale(p)));
         });
     }
 

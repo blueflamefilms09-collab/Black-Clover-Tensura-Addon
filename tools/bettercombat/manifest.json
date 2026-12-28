@@ -467,8 +467,8 @@
       "source": "djinn staff reach 0.50"
     },
     "djinn_weapon_crocell": {
-      "class": "staff",
-      "profile": "djinn_staff",
+      "class": "katana",
+      "profile": "djinn_katana",
       "source": "djinn staff reach 0.50"
     },
     "djinn_weapon_crocell_dark": {
@@ -517,8 +517,8 @@
       "source": "djinn halberd reach 1.00"
     },
     "djinn_weapon_furfur": {
-      "class": "club",
-      "profile": "djinn_club",
+      "class": "sabre",
+      "profile": "djinn_sabre",
       "source": "djinn horn reach 0.30"
     },
     "djinn_weapon_furfur_dark": {
@@ -637,8 +637,8 @@
       "source": "djinn scythe reach 0.80"
     },
     "djinn_weapon_vepar": {
-      "class": "hammer",
-      "profile": "djinn_hammer",
+      "class": "longsword",
+      "profile": "djinn_longsword",
       "source": "djinn anchor reach 0.30"
     },
     "djinn_weapon_vepar_dark": {
@@ -1316,6 +1316,11 @@
       "profile": "sabre",
       "source": "relic"
     },
+    "spirit_of_boreas": {
+      "class": "glaive",
+      "profile": "glaive",
+      "source": "table"
+    },
     "spirit_of_zephyr": {
       "class": "longsword",
       "profile": "longsword",
@@ -1814,7 +1819,7 @@
     "shroud_of_margins": "hand item / charm / book / key: not a weapon",
     "silver_eagles_galewing_bow": "ranged (bow): Better Combat only handles melee",
     "spirit_charm": "hand item / charm / book / key: not a weapon",
-    "spirit_of_boreas": "ranged (bow): Better Combat only handles melee",
+    "spirit_of_euros": "ranged (bow): Better Combat only handles melee",
     "starforged_aeon_bow": "ranged (bow): Better Combat only handles melee",
     "the_dragons_spirit": "ranged (bow): Better Combat only handles melee",
     "the_dragons_truth": "hand item / charm / book / key: not a weapon",

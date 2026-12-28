@@ -15,11 +15,14 @@ public final class IconStrip {
     /** The five Ultimate skills, in the order of the Will of the Creator cards. */
     public static final List<String> IDS = List.of("sandalphon", "israfil", "jibril", "solomon", "hercules");
     /** 5.81.0: skills whose icon is {@code textures/skill/<id>.png} and animates the same way (strip at {@code textures/skill/extra/<id>_anim.png}). Appended only. */
-    public static final List<String> EXTRA = List.of("sharingan", "mangekyo_sharingan", "kamui", "forge_lord", "forge_anvil", "shinso_system", "system_lady", "silver_tongue", "mephisto", "creator_of_avatars", "god_of_avatars", "new_order", "themis", "one_for_all", "half_cold_half_hot");
+    public static final List<String> EXTRA = List.of("sharingan", "mangekyo_sharingan", "kamui", "forge_lord", "forge_anvil", "shinso_system", "system_lady", "silver_tongue", "mephisto", "creator_of_avatars", "god_of_avatars", "new_order", "themis", "one_for_all", "half_cold_half_hot",
+            "fighting_spirit", "battle_hunger", "rising_rage", "ape_hide", "kings_blow", "endless_power", "no_limit", "god_ki", "body_moves_alone", "pride_of_destruction", "guarded_heart", "untapped_reserve", "beast_awakening",
+            "saiyan_ki_blast", "sig_galick_gun", "sig_big_bang", "sig_final_flash", "sig_god_kamehameha", "sig_masenko", "sig_father_son", "sig_beast_cannon", "sig_eraser_cannon", "sig_gigantic_meteor", "sig_silver_kamehameha", "sig_hakai",
+            "saiyan_ki_barrage", "saiyan_kamehameha", "saiyan_meteor_rush", "saiyan_dragon_fist", "saiyan_breaker", "saiyan_ki_sphere", "saiyan_god_bind", "saiyan_vanish", "saiyan_counter", "saiyan_ki_barrier", "saiyan_rush", "saiyan_ki_wave");          // the Saiyan race skills (tools/saiyan)
     /** Every icon the game animates: {@link #IDS} then {@link #EXTRA}. */
     public static final List<String> ALL = java.util.stream.Stream.concat(IDS.stream(), EXTRA.stream()).toList();
-    /** The skills that had an icon before 3.17.0 (their old sprite is kept as {@code <id>_classic.png}); Solomon and Hercules had none. */
-    public static final List<String> WITH_CLASSIC = List.of("sandalphon", "israfil", "jibril");
+    /** The skills that had an icon before 3.17.0 or whose icon was redrawn later (their old sprite is kept as {@code <id>_classic.png}); Solomon and Hercules had none. */
+    public static final List<String> WITH_CLASSIC = List.of("sandalphon", "israfil", "jibril", "creator_of_avatars", "god_of_avatars");
 
     public static final int DEFAULT_FRAMETIME = 2;
     /** More frames than this is not a strip we draw (the shipped ones have 32). */

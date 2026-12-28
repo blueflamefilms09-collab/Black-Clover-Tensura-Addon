@@ -375,7 +375,7 @@ public final class CharacterArtsGold {
         Vec3 eye = p.getEyePosition(), dir = p.getViewVector(1f);
         b.castCircle(p, 1.0f);
         fx(p, VfxShape.WEAPON_CONSTRUCTS, eye.add(dir.scale(1.2)), eye.add(dir.scale(3)), STEEL, 12, 0.9f);
-        fx(p, VfxShape.THREAD_LINE, eye, eye.add(dir.scale(29)), STEEL, 12, 1.5f * s);
+        b.vfx(p, VfxShape.THREAD_LINE, eye, eye.add(dir.scale(29)), 12, 1.5f * s);
         SpellRuntime.bolt(p, eye, dir.scale(2.4), 0.7 * s, 12, true, null, (bolt, t) -> {
             b.hurt(i, p, t, mode, 14f);
             t.knockback(0.6, -bolt.vel.x, -bolt.vel.z);
@@ -385,16 +385,11 @@ public final class CharacterArtsGold {
 
     /** Steel Castle's Armored Wall: a wall of steel rises round you for 7 s: Resistance II, absorption, and the enemy spells that reach it are stopped. */
     public static boolean castleWall(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 c = p.position(), side = TreeKit.forward(p), left = new Vec3(-side.z, 0, side.x);
+        Vec3 c = p.position();
         b.castCircle(p, 1.2f);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 140, 1));
         p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 140, 1));
-        fx(p, VfxShape.WEAPON_CONSTRUCTS, c, c.add(0, 2, 0), STEEL, 140, 3.5f);
-        fx(p, VfxShape.FX_EARTH_SPIKES, c, c.add(0, 1, 0), STEEL, 40, 3f);
-        for (int k = -1; k <= 1; k += 2) {
-            Vec3 from = c.add(side.scale(2.5)).add(left.scale(k * 1.6));
-            fx(p, VfxShape.THREAD_LINE, from, from.add(0, 4.5, 0), SPARK, 60, 1.1f);
-        }
+        b.vfx(p, VfxShape.WEAPON_CONSTRUCTS, c, c.add(0, 1, 0), 140, 1.5f);                         // a wall of 4.5 blocks, as far as it stops shots
         SpellRuntime.zone(p.serverLevel(), 140, 5, age -> {
             if (gone(p)) return;
             swallowShots(p, p.position().add(0, 1, 0), 4.5);
@@ -436,7 +431,7 @@ public final class CharacterArtsGold {
             push(t, dir, 0.9, 0.2);
         }
         fx(p, VfxShape.LIGHTNING_SPEAR, eye, end, THUNDER, 12, 1.6f * s);
-        fx(p, VfxShape.THREAD_LINE, eye, end, STEEL, 14, 1.2f * s);
+        b.vfx(p, VfxShape.THREAD_LINE, eye, end, 14, 1.2f * s);
         fx(p, VfxShape.FX_LIGHTNING_ARC, end, end.add(0, 1, 0), THUNDER, 20, 1.4f);
         fx(p, VfxShape.LIGHTNINGFX_BURST, end, end.add(0, 1, 0), SPARK, 20, 1.2f);
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1));

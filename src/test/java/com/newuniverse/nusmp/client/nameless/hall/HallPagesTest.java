@@ -40,7 +40,7 @@ class HallPagesTest {
     }
 
     @Test void everyGuestIsThereAndAnswers() {
-        for (int h = 1; h < HallModel.HOST.length; h++) for (int kind = 0; kind < 3; kind++) {
+        for (int h = 1; h < HallModel.HOST.length; h++) for (int kind = 0; kind < 5; kind++) {
             String g = HallModel.HOST[h]; for (String s : new String[]{"head", "face", "lid", "body", "arm0", "arm1", "fore0", "fore1", "at"}) assertTrue(HallMesh.parts().containsKey(g + "." + s) && HallMesh.parts().get(g + "." + s).length > 0, g + "." + s);
             Count c = new Count(); HallPages p = pages(c, 3); p.m.host = h; p.m.kind = kind; List<String> heard = new ArrayList<>(); p.life.cue = heard::add; p.mx = 240; p.my = 190; int worst = 0;
             for (double t = 0; t < 50; t += .05) { c.quads = c.mesh = 0; if (t > 46) p.given = 46; p.m.pick = 1; p.draw(t); worst = Math.max(worst, c.quads + c.mesh); }
@@ -50,7 +50,7 @@ class HallPagesTest {
 
     @Test void theHostsAreTheOnesTheServerNames() {
         assertEquals(com.newuniverse.nusmp.hall.HallRules.HOSTS, HallModel.HOST.length); assertEquals("miren", HallModel.HOST[com.newuniverse.nusmp.hall.HallRules.MIREN]); assertEquals("asta", HallModel.HOST[com.newuniverse.nusmp.hall.HallRules.ASTA]); assertEquals("noelle", HallModel.HOST[com.newuniverse.nusmp.hall.HallRules.NOELLE]);
-        assertEquals(com.newuniverse.nusmp.hall.HallRules.GRIMOIRES, HallModel.GRIMOIRES); assertEquals(com.newuniverse.nusmp.hall.HallRules.RELICS, HallModel.RELICS);
+        assertEquals(com.newuniverse.nusmp.hall.HallRules.GRIMOIRES, HallModel.GRIMOIRES); assertEquals(com.newuniverse.nusmp.hall.HallRules.RELICS, HallModel.RELICS); assertEquals(com.newuniverse.nusmp.hall.HallRules.PATHS, HallModel.PATHS); assertEquals(com.newuniverse.nusmp.hall.HallRules.MODES, HallModel.MODES);
     }
 
     @Test void hisHeadFollowsThePointer() {
@@ -66,6 +66,19 @@ class HallPagesTest {
             for (p.my = w[1]; p.my < w[3]; p.my += 3) for (p.mx = w[0]; p.mx < w[2]; p.mx += 3) { int h = p.hit(); if (h / 1000 == HallPages.SKILL) { seen[h % 1000] = true; assertFalse(p.my > w[3] - 27, "a stand lies under the button"); } take |= h / 1000 == HallPages.TAKE; }
             for (boolean b : seen) assertTrue(b, n + " stands"); assertTrue(take); p.m.pick = -1; p.mx = 240; p.my = w[3] - 17; assertEquals(HallPages.NOTHING, p.hit(), "nothing to take before a choice"); p.given = 1; assertEquals(HallPages.NOTHING, p.hit());
         }
+    }
+
+    /** 7.67.0: the paths and difficulties read what HallServer sends; a closed difficulty can be looked at, not taken. */
+    @Test void pathsAndDifficulties() {
+        Count c = new Count(); HallPages p = pages(c, 0); HallModel m = p.m; m.kind = HallModel.PATHS;
+        m.skills = List.of(m.way(0, "safe:", "20", null), m.way(1, "hard:25", "20", null), m.way(2, "cursed:drained", "20", null));
+        assertEquals("None", m.skills.get(0).side()); assertEquals("25 % weaker healing", m.skills.get(1).side()); assertEquals("Half the magicules", m.skills.get(2).side());
+        assertEquals("The price", m.corner(m.skills.get(0))); assertEquals("Price until floor 20", m.corner(m.skills.get(2))); assertEquals("Go down", m.say(m.taking()));
+        m.kind = HallModel.MODES; List<HallModel.Skill> l = new ArrayList<>(); String[] ids = {"normal:here", "extra:open", "hell:step", "heaven:seal"}, sides = {"0", "50", "100", "25"};
+        for (int i = 0; i < 4; i++) l.add(m.way(i, ids[i], sides[i], null)); m.skills = l; assertEquals("+50 %", l.get(1).side()); assertEquals(HallModel.Word.WHY_HERE, l.get(0).why()); assertEquals(HallModel.Word.WHY_STEP, l.get(2).why()); assertNull(m.way(9, "x", "0", null));
+        p.wake(0); p.draw(0); p.mx = 240; p.my = p.k.bottom - 17;
+        for (int i = 0; i < 4; i++) { m.pick = i; p.draw(1 + i); assertEquals(i == 1 ? HallPages.TAKE * 1000 : HallPages.NOTHING, p.hit(), ids[i]); }
+        for (String why : new String[]{"top", "seal", "step", "wait", "skill", "here"}) assertNotEquals(HallModel.Word.NO_MODE, m.way(0, "normal:" + why, "0", null).why(), why);
     }
 
     @Test void aFrameStaysCheap() {

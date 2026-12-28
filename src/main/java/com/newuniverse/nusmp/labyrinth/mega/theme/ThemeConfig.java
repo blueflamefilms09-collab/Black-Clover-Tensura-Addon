@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class ThemeConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue CRUCIBLE_ENABLED, AMBIENT_ENABLED, SHOW_ROADS, RELIC_HALL;
+    public static final ModConfigSpec.BooleanValue CRUCIBLE_ENABLED, AMBIENT_ENABLED, SHOW_ROADS, RELIC_HALL, HALL_GUESTS;
     public static final ModConfigSpec.IntValue OFFER_COUNT, FLOOD_SECONDS, SPIRIT_MINUTES, COLLAPSE_SECONDS;
     public static final ModConfigSpec.ConfigValue<String> MIN_GRADE;
     public static final ModConfigSpec.DoubleValue FLOOD_AMPLIFIER_PER_THREAT, COLLAPSE_DAMAGE, COLLAPSE_DAMAGE_PER_THREAT, SPIRIT_HEALTH_PER_THREAT, SPIRIT_DAMAGE_PER_THREAT;
@@ -34,9 +34,11 @@ public final class ThemeConfig {
         SHOW_ROADS = b.comment("When a vault's relics appear, tell the people inside which road each one leads to (the theme of the next ten floors), and tell them again when one is taken.",
                         "false = they choose blind and only learn the road from what the next region looks like.")
                 .define("showRoads", true);
-        RELIC_HALL = b.comment("7.52.0: touching a pedestal of a vault, or the line in chat, opens the hall (Veldanava, Miren, Asta or Noelle) with the vault's relics on stands, and the choice is made there. The rules are the same: one relic per vault, the first choice counts.",
+        RELIC_HALL = b.comment("7.52.0: touching a pedestal of a vault, or the line in chat, opens Veldanava's hall with the vault's relics on stands, and the choice is made there. The rules are the same: one relic per vault, the first choice counts.",
                         "false = as before: touching a pedestal takes its relic at once.")
                 .define("relicHall", true);
+        HALL_GUESTS = b.comment("true = Miren, Asta and Noelle take turns with the dragon in the relic hall, as in 7.52.0. false = Veldanava always waits there.")
+                .define("hallGuests", false);
         FLOOD_SECONDS = b.comment("How long the toxic magicule flood lasts (it ends sooner when nobody is left in the vault).")
                 .defineInRange("floodSeconds", 30, 5, 300);
         FLOOD_AMPLIFIER_PER_THREAT = b.comment("Magicule sickness level of the flood = round((threat - 1) * this), at most 4. 0 = always level 0 (the flood only slows).")

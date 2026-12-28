@@ -18,7 +18,7 @@ final class ShieldClient {
 
     static void registerBlocking() {
         ResourceLocation blocking = ResourceLocation.withDefaultNamespace("blocking");
-        for (String id : ShieldSet.IDS) {
+        for (String id : java.util.stream.Stream.concat(ShieldSet.IDS.stream(), ShieldSet.BOUND.stream()).toList()) {
             Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, id));
             if (item == null || item == net.minecraft.world.item.Items.AIR) continue;                       // an id of the list that this build does not register
             ItemProperties.register(item, blocking, (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);

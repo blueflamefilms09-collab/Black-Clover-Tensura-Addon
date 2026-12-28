@@ -89,7 +89,7 @@ final class SaiyanRitual {
         }
         for (int k = 0; k < 6; k++) {
             double a = (now * 0.15) + k * Math.PI / 3.0;
-            Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.SPARK, 0xFF3030, 1.8f, p.getX() + Math.cos(a) * 1.4, p.getY() + 0.6 + (now % 40) * 0.04, p.getZ() + Math.sin(a) * 1.4, 1, 0.05, 0.1, 0.05, 0.02);
+            Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.SPARK, 0xFF3030, 1.8f, p.getX() + Math.cos(a) * 1.4, p.getY() + 0.6 + (now % 40) * 0.04, p.getZ() + Math.sin(a) * 1.4, 1, 0.05, 0.1, 0.05, 0.02);
         }
         p.displayClientMessage(Component.translatable("anime_multiverse.saiyan.msg.t4_ritual_progress", SaiyanRitualRules.percent(now, t.ritualStart, ticks)), true);
         if (SaiyanRitualRules.done(now, t.ritualStart, ticks)) stop(p, s, r, now, true);
@@ -108,7 +108,7 @@ final class SaiyanRitual {
         s.grantFlag(SaiyanRaceRules.RITUAL_FLAG);
         ServerLevel level = p.serverLevel();
         level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.PLAYERS, 1.0f, 1.5f);
-        Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.SPARK, 0xFF3030, 2.6f, p.getX(), p.getY() + 1.0, p.getZ(), 40, 0.8, 1.0, 0.8, 0.3);
+        Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.SPARK, 0xFF3030, 2.6f, p.getX(), p.getY() + 1.0, p.getZ(), 40, 0.8, 1.0, 0.8, 0.3);
         if (SaiyanPhaseConfig.giftsEnabled() && SaiyanPhaseConfig.giftTargets() > 0) gift(p);
         SaiyanAbilities.say(p, "t4_ritual_done_now");
     }

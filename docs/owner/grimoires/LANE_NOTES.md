@@ -54,6 +54,7 @@ Asked for by the owner on 2026-12-24.
 - **NEW:** the air round a book goes by rank and never covers it (a test checks that). Three leaves: three faint stars, open book only. Four-leaf rank (four-leaf, two spades, two hearts, five-sided diamond, legend):
   eight circling stars open, four at the hip. Five-leaf rank (five-leaf, three spades, black magic): a wreath of dark smoke. Stars wear three tones of the magic's own colour and use the star of the Shishou weapon.
 - **NEW:** client setting `visual.openGrimoireSize` (0.25 to 1.0, default 0.5): the open book is half as big. 1.0 = the size of slice 2. The book at the hip keeps its size. **7.57.1 (owner: "tiny"): the setting is now `visual.grimoireOpenSize`, default 1.0 = the normal size.**
+  2026-12-26 (owner: "they are tiny, fix them back to the normal size"): replaced by `visual.grimoireOpenSize` (0.25 to 1.5, default 1.0 = the original size); the new name so that saved files with 0.5 do not keep the books small.
 - **REPLACED:** the spell circle behind every open book: only sealing, time and curse-warding magic keep it. The magic signs that drifted out of the open pages: now the stars. The five-leaf emblem: five separate leaves
   on pale ground. The stems of the three-, four- and five-leaf emblems now grow out of the leaves.
 - **KEPT:** page turning, opening and closing, Julius's drum, the named characters' books as they were drawn, Time Magic effects.
@@ -379,3 +380,306 @@ Owner, after the old / new sheets and the film (typed), to "Should the five new 
 - **Cost, faces (first / next / rest):** Air 1776 / 546 / 470, Black Oil 2124 / 814 / 765, Body 2220 / 788 / 759, Briar 2203 / 528 / 522, Bronze 1688 / 683 / 628. Hard cap 2600. No entities, no packets, no new files in the jar but the classes.
 - **After the yes:** rows in `FlowTrios`, the five layers, own colours only, worn uses (`AirBook.castCircle`, the air armour, `BlackOilArts`, `BronzeArts`), the ground under Black Oil, Body and Briar, `TrioShots`.
 - **Repair (in the mod):** the puddle that is left of Mud's splash still flickered in the game: the splash's two skins came to lie at the same height. They keep a small gap now (`FlowWet.crown`). The Red Room was seen in the game: walls of red glass, clearly red.
+
+## Slice 27: the effects of all magics, group 7 (Bubble, Butoh, Cherry Blossom, Compass, Copper), DRAFTS, NOT SWITCHED ON (2026-12-27)
+
+- **NEW, drawn, no caller yet:** `BubbleFlow`, `ButohFlow`, `CherryFlow`, `CompassFlow`, `CopperFlow`; old next to new: `previews/slice27_*.jpg`.
+  Bubble: a soap bubble that swallows the target and pops, a dome of soap skin in foam, a pop into many bubbles. Butoh: water crescents with silk sleeves, a dancing whirlpool with curling waves, a turning splash. Cherry Blossom: a flight of
+  real petals, a grove that grows, one blossom that opens and lets its petals go. Compass: a needle out of a small compass and a rose in the target's back, a great dial with a sweeping needle, eight needles that fire at once. Copper: a slug
+  that unrolls a wire and winds it round the target, a field of plates and coiled rods with arcs, a springing coil that discharges.
+- **FOUND:** Compass Magic never had effects: `CompassLayer` is a placeholder that draws one dot of glow. The same placeholder stands in for Dice, Imitation (Copy), Light, Painting and World Tree (all cast by spells) and Kotodama (its three shapes are not cast by anything). They are the next group.
+- **CHANGED DRAFT:** Bronze's burst has shorter spikes and longer wing feathers (`previews/slice26_bronze.jpg`).
+- **Cost, faces (first / next / rest), dearest move:** Bubble 2263 / 910 / 753, Butoh 2104 / 1038 / 956, Cherry Blossom 2202 / 708 / 496, Compass 2284 / 632 / 561, Copper 1548 / 865 / 697. Hard cap 2600. No entities, no packets, no new files in the jar but the classes.
+- **After the yes:** rows in `FlowTrios`, the layers, own colours only, worn and following uses (`BubbleArts`, `ButohArts`, `ButohDash`, `CherryBlossomArts`, `CopperArts`), `TrioShots`.
+
+## Slice 28: the effects of all magics, group 8 (Light, Dice, Copy, Painting, World Tree), DRAFTS, NOT SWITCHED ON (2026-12-27)
+
+- **FOUND:** `LightLayer`, `DiceFxLayer`, `ImitationLayer`, `PaintingLayer` and `WorldTreeLayer` are the same placeholder as `CompassLayer`: one dot of glow. `KotodamaFxLayer` too, but no spell casts its shapes.
+- **NEW, drawn, no caller yet:** `LightFlow` (moon, red and gold), `DiceFlow`, `ImitationFlow`, `PaintingFlow`, `WorldTreeFlow`; old next to new: `previews/slice28_*.jpg`.
+  Light: crescents that fly, a moon over a wide shaft of light, a full moon that breaks into crescents. Dice: two dice that clap together on the target, a craps table with rolling dice, a great die that bursts into a handful. Copy: a lance and
+  two pale doubles that throw it again, a ring of pages that write themselves with walking doubles, six doubles that step out of one. Painting: three braided strokes from a great brush, a palette with riding brushes, a splash of every colour.
+  World Tree: braided roots that drink the target's mana, trunks that close to a roof of leaves, roots that rear up and burst into leaf.
+- **Cost, faces (first / next / rest), dearest move:** Light 1718 / 725 / 523, Dice 2195 / 647 / 369, Copy 831 / 344 / 260, Painting 2160 / 870 / 690, World Tree 2257 / 850 / 608. Hard cap 2600. No entities, no packets, no new files in the jar but the classes.
+- **After the yes, at the hook-up:** the five layers; Light only gets moon white and moon red from `CharacterArtsGold`, and `LIGHT_FX2` of Lunatic Crisis is a ray from eye to end, not a place; `WORLD_TREE_FX1` of Great Tree Mistilteinn is sent as a
+  place (power 6.3, 130 ticks) and must be drawn as one; `RhyaBoss` sends Copy in the colour of the copied magic; `DICE_FX1` and `DICE_FX3` are also sent at the caster's feet; Painting, Dice and Copy fields repeat, check that they do not stack.
+
+## Slice 29: seven new magics' effects IN THE MOD: Blood, Air, Black Oil, Briar, Bubble, Copper, Painting (2026-12-27)
+
+- **Owner's yes (typed):** "You can go on and input them to the mod"; Air, Briar, Painting, Copper, Bubble "amazing / perfect", Black Oil "good". **Held back by the owner:** Butoh, Light, Copy, Cherry Blossom, World Tree, Dice, Compass, Beast, Body, Bronze, and then
+  Ash, Barrier and Bone ("not every single magic functions the same"): their drafts stay unused and are drawn again after how the magic works in the anime.
+- **NEW:** `FlowTrios` 20 to 26; the attack, area and impact of these seven play the new 3D look. Painting had only a dot of glow before.
+- **REPLACED:** nothing removed; `visual.flowingMagic = false` (CLIENT) brings the older looks back. Areas are drawn at their true radius. A sender with a colour of its own (Charlotte's blue briars, a boss) keeps the older look.
+- **FIXED:** `ElementBook` asks which shape a magic really draws before it decides whether an area stands: Blood's (and Shakudo's, Scale's, Spike's, Nail's) fields were sent again at every pulse with a third of their radius; now once, for the whole time, at the radius that
+  hurts. Fewer packets. Herd of Red Beasts keeps its older look: a bolt that stands still for five seconds is no bolt.
+- **Side effect:** with `visual.solidSpells` off, Briar's pages play their older pieces, and those are drawn with the new look unless `visual.flowingMagic` is off too.
+- **Cost, faces (first / next / rest), dearest move:** Blood 2220 / 1000 / 898, Air 1776 / 546 / 470, Black Oil 2124 / 814 / 765, Briar 2203 / 528 / 522, Bubble 2263 / 910 / 753, Copper 1548 / 865 / 697, Painting 2160 / 870 / 690. Hard cap 2600. No entity, no new packet, no new file in the jar but classes.
+- **Admin:** `/multiverse vfx` takes the areas and impacts of the seven; `anime_multiverse grimoire show <player> <magic> <page>` casts a page. Damage, costs, times unchanged. No advancements: no new content.
+
+### How the held-back magics work (English Black Clover wiki, for the redraw)
+
+- **Ash** (Zora): traps. A magic circle set beforehand in the air, on a thing or on oneself swallows a spell and sends it back doubled, then is gone; streams of ash join allies and show them the traps; streams from the hands drain mana; balls of packed ash dull the senses.
+- **Barrier** (Jester): honeycomb walls of small hexagons, resized, reshaped, moved; formed into swords, arrows and cannons that fire beams; bandages; old barriers drawn back into the body.
+- **Bone** (Zenon): the user's own bones. They sprout from the body, join, branch and stretch far; bone splinters shot out of a hole in the palm; a bone sword coated in space; armour and weapons out of his own bones (owner).
+- **Bronze** (Sekke): a see-through ball with peaks round himself, and a larger one with a cannon in front and balls at its sides; a dark bronze lizard that crawls out of the grimoire; a winged bronze bike on two balls. Owner: shields and constructs.
+- **Painting** stays as it is (owner: paint that comes up out of the ground is cool); wanted: better looking summons and weapons, and more damage (table first).
+
+## Slices 30-32: thirteen magics drawn again from how they work in the anime (NOT in the mod, waiting for the owner's yes)
+
+The owner said no to the first drafts of these thirteen: they did not match the anime. Redrawn from stills and spell pages:
+
+| Magic | What it does now | Faces near (attack / area / impact) |
+|---|---|---|
+| Light | Licht's: sword of judgment, arrows of judgment raining, starburst of the lamp | 367 / 1901 / 668 |
+| Dice | dice are thrown and hop; the numbers that come up are what counts | 938 / 2207 / 2077 |
+| Compass | a needle that bends its way to the target; a dial that catches spells and sends them back | 823 / 1599 / 797 |
+| Cherry Blossom | petals only: streams, a blizzard, a clone of petals | 1940 / 2130 / 2268 |
+| World Tree | roots and a great tree built of log and leaf cubes | 903 / 1779 / 1197 |
+| Bone | Zenon: bones come out of the body, hold, stab and slide back in | 2126 / 2206 / 1714 |
+| Barrier | Jester: violet honeycomb, as cannon, dome and shell | 1074 / 1392 / 1022 |
+| Ash | Zora: a trap that swallows a spell and throws it back bigger | 738 / 1901 / 1357 |
+| Beast | he becomes the beast; giant crescent slashes | 1193 / 2227 / 2281 |
+| Bronze | Sekke: bronze shields, a cannon, a dome | 1328 / 1832 / 1442 |
+| Dance (Butoh) | bands like a soap film, bubbles, the Sea God's shaft of light; no water blades, no pink silk | 1342 / 1712 / 1718 |
+| Body | Dante: flesh in round lumps that grows back; a hole in the palm that fires | 1582 / 688 / 2254 |
+| Copy | two books, the writing runs from one into the other; a plain bolt | 205 / 522 / 316 |
+
+Pictures: `previews/slice30_*` to `slice32_*`. Code drafts: `drafts/*.java.txt` (package `vfx.client.flow`; they replace the unused drafts of the same names there; the moonlight LightFlow stays, renamed, for Karna's moon spells). Seen only in the workbench in daylight, not in the game.
+In the pages the OLD rows of Light, Dice, Compass, World Tree and Copy show the shared FX shapes, which were only a dot of glow; Light, Dice, Compass and World Tree books have older shapes of their own as well.
+Before hooking up: Light only by the Light book's colour (LIGHT_BLADE / LIGHT_FLARE are shared), Barrier only 6AD0FF, Bone not B48CFF (Dainsleif), Ash sends r / 1.5.
+
+## Owner's wishes per magic (typed, 2026-12-27). Not built yet unless it says so
+
+General: look at how each magic's own spells work and upgrade the effects of those; mostly just the effects. A few magics may have several kinds (Spatial above all; Lightning, Dark). A magic may hand out a real item to cast with, as Painting gives easel and brush (Dice: dice; Game), and that item must not face the wrong way or look odd. Magics that show nothing but plain glowing/star particles are broken and have to be fixed.
+
+| Magic | The owner's words, shortened |
+|---|---|
+| Chain, Dark, Mercury, Crystal | looks stay ("amazing", "really good"); Dark should also have other looks (Nacht's shadow kind) |
+| Lightning | several styles: the Heart Kingdom user; Luck with worn lightning pieces that give buffs, plus blasts |
+| Air, Briar, Black Oil, Spike, Gravity, Nail, Mud | good; Mud only some attacks to make sense |
+| Scale | looks good, "doesn't function like that" |
+| Slash | the slashes are better than before; the player must have real scythes on the arms, like Jack |
+| Spatial | several kinds: portals (Finral) and carving space out (Langris) |
+| Transmutation | Grey: first only changes the own body / looks, later learns to transmute what is touched or pointed at |
+| Modification | changes the own body: a boost in one thing and a nerf in another; perhaps better as an item ("modification magic upgrade"); must not summon things in front |
+| Memory | likes the pictures; would only show memories; probably not kept |
+| Song | singing (perhaps with voice chat, or every ability plays a real song), healing; Song and Dance (Butoh) buff each other within some blocks |
+| Sound | likes it; should work like Musa's magic in Winx Club: music that moves, hits and lifts as waves and notes |
+| Soul Corpse | Rades: raising the undead; effects liked |
+| Soul | Lucius: changes the magic in a person; has to look and work like his |
+| Body | debuffing the body; the new drawing (flesh that grows back) does not show that, so Body is drawn once more |
+| Bronze | summons real bronze things |
+| Light | must look like Light Magic, not moonlight (new drawing in slice 30) |
+| Dice | summon dice and throw them, with a real item |
+| Shakudo | the owner does not know what it is: a dark copper-gold alloy from Japan |
+
+Found while checking: the FX shapes of Light, Dice, Compass, Copy, World Tree and Kotodama were never drawn: their layers are stubs that show one dot of glow. The new drawings of slices 30 to 32 replace five of them; Kotodama is still open.
+
+## Slice 33: Tongue, Hair and Skin removed; Reinforcement as four crafted spells
+
+Owner: "do fully remove them", "reinforcement is a spell, or a set of ... 3, 4 spells that the player can craft. Starting from iron all the way up to like Hihikone".
+
+- **REMOVED:** Tongue, Hair and Skin Magic: books, spells, ultimates, signature forms, effects, props, icons, covers, page pictures, sigils, texts, quests, advancements. The three names stay in the enum (their numbers are saved in item models and packets) and the three book ids stay as empty husks.
+- **REPLACED:** the Reinforcement grimoire by four crafted spells (`book/CraftedSpells`): Iron, Magisteel, Adamantite, Hihi'irokane. A page is crafted (four ingots in the corners, four Tensura magic crystals on the sides, paper in the middle), using it writes the spell into the player's grimoire. The spells are the last four pages of every book, hidden until written, and stay with the player through death and a change of magic.
+
+| Spell | Buff | Lasts | Waits | Crystal |
+|---|---|---|---|---|
+| Iron | Speed II, Jump Boost II | 8 s | 10 s | low |
+| Magisteel | Strength II | 10 s | 18 s | medium |
+| Adamantite | Resistance I, Absorption I, thorns | 11 s | 20 s | high |
+| Hihi'irokane | Strength II, Resistance II, Speed I | 14 s | 60 s | high |
+
+The numbers are those of four pages of the old book. They can be worn together, as the old pages could.
+- **Old worlds:** at login a removed book is exchanged (Hair to Thread, Skin and Tongue to Body, Reinforcement to Beast) with its cover, leaves, opened pages and mastery, plus one Sigil of Affinity; a former Reinforcement owner gets all four spells. Fused books that name a removed magic name the new one.
+- **Illusion:** in no roll, tower choice or quest any more; its book, spells and existing owners stay.
+- **Changed by it:** the Mana Zone asked for progress in the Reinforcement book; it asks for three of the four crafted spells now. "Every magic" goals count 100. Elsdocia counts 101.
+- **KEPT:** character hair, the "Tongue" shape of a mixed spell part, aura and prop numbers.
+- **Admin:** `/anime_multiverse grimoire crafted <player> give|take <iron|magisteel|adamantite|hihiirokane|all>`. **Self-test:** `magic.crafted_spells`. **Advancements:** `magic/crafted_iron`, `magic/crafted_hihiirokane`.
+- **Cost:** no tick work; one number per player, sent only when it changes; a cast is one buff cast with one effect packet.
+- **Not done:** the effect of the four spells is the old aura, not drawn new; not seen in the game.
+
+## Slice 34: arm scythes of Slash Magic and Body Magic redrawn (previews only, waiting for the owner's yes)
+
+- **Slash**: `previews/slice34_slash_arms.jpg` / `.mp4`. A scythe of mana on each forearm that follows the posed arm (the way the Time Acceleration ribbon does), in first person too. The whole change is ready as
+  `drafts/slash_arms.patch` (`git apply`): `SlashArms`, `TimeArms` (now for both), `FlowDraw`, `FlowSpells`, `SlashCompassMercuryLayer`, the shimmer of SLASH in `armour_policy.json` = the scythes for three
+  seconds after every Slash spell, and `scythe_*` pictures in `FlowShots`. Only the green of the Slash book on a followed body; bosses and relics that borrow the shape keep the old look. Cost: 410 faces for one
+  player, less far away; one small packet a cast, in place of the shimmer sent today. Local tests (66) pass with it; it has not been compiled against Minecraft.
+- **Body**: `previews/slice34_body.jpg`, `drafts/BodyFlow.java.txt` (replaces the lumps). At most 783 / 1,195 / 1,134 faces.
+- `tools/vfx_preview/stubs/.../flow/FlowDraw.java`: the old-look film tool did not compile any more without it.
+
+### Found by the server and client runs of slice 33, fixed
+
+- A book item of a removed magic (in a chest, an item frame, another player's hands) crashed the client: `GrimoireItem.look` read the raw tag. It reads the successor now; `magic.crafted_spells` builds the book of every
+  magic and checks that every picture it asks for is loaded.
+- The exchange at login used a priced `learnSkill`: a player with few magicules lost the old book and got none. It is free now, the old book goes last, and a unique-skill rule that refuses the first magic gives the next free one.
+- `magic.mana_method.access` and `MagicKeysTest` still described the book before the crafted spells.
+
+## Slice 35: Luck's Thunder God's Gloves and Boots (preview only, waiting for the owner's yes)
+
+- `previews/slice35_luck_gear.jpg`, `drafts/ThunderGear.java.txt`: plates of hard lightning with claws on both hands, plates with toe claws and bolt spikes on both feet, small arcs over them. Meant for the pages
+  `thunder_gods_gloves` (gloves) and `thunder_boots` (boots), which already give the buffs; numbers untouched. At most 750 faces for all four. Hands go through `TimeArms`, as in `drafts/slash_arms.patch`; the legs need the same for the leg parts.
+
+## Slice 36: anime pictures first (owner, 2026-12-27)
+
+Owner rule for this lane: every armour, ornament, blade or other worn / held piece of a magic is modelled in **Blender** and only AFTER looking at real pictures from the anime. The pictures are study only and are never committed.
+How to get them: the wiki pages show a bot check, but the wiki's own open interface answers: `https://blackclover.fandom.com/api.php?action=query&titles=<page>&generator=images&prop=imageinfo&iiprop=url&format=json`.
+
+What the pictures show (the first tries did not match):
+- **Slash Magic** (`Slash Magic.png`, `Death Scythe.png`): ONE broad fin per forearm, thin as glass, pale grey green with opal flecks and a fine dark outline. Its foot runs along the outside of the forearm from the elbow to the wrist, the long bulging cutting edge is on the HAND side, the hollow back on the elbow side, the tip swings back over the elbow. The arm itself glows bright green with torn, flame-like ends. No bracers.
+- **Thunder God's Gloves** (`Thunder God's Gloves.png`): white, segmented plate gauntlets with long claws, pale cyan seams, thin lightning around them, up to the elbow.
+- **Thunder God's Boots** (`Thunder God's Boots 2.png`, `Luck thunder god's boots.png`): white greave up to the knee with tall points flaring at the top, a zigzag seam down the front, a ring of points at the ankle and a long pointed toe.
+
+Crafted spells seen in the game (`docs/previews/ingame/system_grim_10_crafted_*`): four pages, four items, the cast; the server test exchanges an old Reinforcement book. Tests: 3 stale tests now know the four removed magics.
+
+Built after those pictures (WAITING for the owner's yes, not in the mod):
+- Models made in **Blender 5.3** by `tools/blender/magic_wear.py` (modelled, lit and baked there): forearm fin 389 faces, glove 406, boot 246. Exported to `drafts/magic_wear/*.txt`, drawn by `drafts/MagicWear.java.txt` (same frame as the arm pieces of `drafts/slash_arms.patch`).
+- Worst case: two fins 782 faces, two gloves + two boots with lightning 1,696. No entities, no packets of their own, nothing made per frame.
+- REPLACES the two first drafts: `drafts/ThunderGear.java.txt` and the `SlashArms` class inside `drafts/slash_arms.patch` (its hook-up is still the one to use, with `MagicWear.fin`).
+- Previews: `previews/slice36_slash_fin.jpg`, `slice36_thunder_gear.jpg`, `slice36_worn.mp4` (own renderer, not the game).
+- Not done: legs need the same hook as the arms; first person view; a test in the game.
+
+## Slice 37: second version of the worn pieces (owner, 2026-12-27: "Change something first"; all three pieces; direction, size, shape, colour and glow)
+
+- **Direction**: the back of the hand and the blade look FORWARD now (74 / 78 degrees from the outside to the front), as in the anime; with the arm raised the fin stands up from the forearm. Before they stuck out sideways like wings.
+- **Fin**: foot 0.74 instead of 0.62 and fuller, cream with soft small flecks in the middle, thin white cutting line on the hand side instead of a thick band.
+- **Gloves**: bigger forearm and hand, thicker white claws, angular blue patches, two thick bolts and four thin ones. **Boots**: two shin plates, taller points, longer and slimmer toe, few thin bolts so that the boot stays visible.
+- Faces: fin 774, glove 447, boot 323. Worst case seen in the preview tool: two fins 1,552; two gloves and two boots together with lightning under 2,160.
+- Previews `previews/slice37_*`. Still drafts, WAITING for the owner's yes. In the mod the fin needs a lighter version for far players (the third and later one must stay under 1,000 faces).
+
+## Slice 38: third version of the worn pieces (owner, 2026-12-27: "Still needs changes"; "They're just too big ... I liked the original one you had, like two or so videos back ... the gauntlets look ginormous ... they just need to be like smaller")
+
+- **Blades**: back to the GREEN scythe of slice 34 (the pale fin of slices 36 and 37 is out; its model stays in the tool as `fin`). Modelled in Blender now (`blade`), about 40 percent shorter, on the outside of the forearm, turned round: the sharp white side and the tip look FORWARD (slice 34 had them backward), without the torn lines along the edge.
+- **Gloves and boots**: hugging the arm and leg (half width .134 to .152 on an arm of .125) and made of light, not of plates: no baked metal shading, white hot currents run through electric blue, uneven bolts as the rim, lines of lightning into every claw that are drawn anew all the time.
+- Faces, worst case seen in the preview tool: two blades 344; two gloves and two boots with lightning under 1,500 (slice 37: 1,552 and 2,160). No entities, no packets of their own.
+- Previews `previews/slice38_*`. Drafts, WAITING for the owner's yes. Not checked: first person, a real game.
+- Slice 35/36 build `b0d76c0a5` is released: v7.54.0-b2201, build and server smoke test green, jar 429,989,631 bytes.
+
+## Slice 39: the worn pieces are IN THE MOD (owner, 2026-12-27: "Put them in the mod")
+
+- **REPLACED**: Forearm Blades and Edge Guard (Slash): the two flat lights beside the body became the green blades on the arms; the short shimmer after every other Slash spell is the same blades for three seconds (`armour_policy.json`), Jack's own flourish too. Thunder God's Gloves: the ring of lightning round the body for 20 s became the gloves on the hands.
+- **NEW**: Thunder God's Boots are worn for the 5 s in which the stored charge waits. Shapes `THUNDER_GLOVES`, `THUNDER_BOOTS`, appended last.
+- **KEPT**: all damage, cost, wait and buffs. The old looks come back with the client setting `visual.flowingMagic = false`. The shape `SLASH_BLADES` of relics, bosses and other skills in other colours keeps its look.
+- **How**: `MagicWear` reads the Blender models once (`assets/anime_multiverse/magic_wear/*.txt`, 93 KB together); `TimeArms` gives the frames of arms AND legs from the posed player model, other bodies get the swing of their walk; over a chestplate or boots the pieces are 42 percent wider so that the armour does not hide them; casting again does not make a piece grow a second time; in first person the pieces are drawn with the hand (light halos are left out there).
+- **Cost** (`FlowSpellsTest`): blades 344 faces, gloves under 900, boots under 700 for the nearest wearer; for the fourth wearer on 344, 530, 430. One packet per cast to players nearby, no entities, no work per tick on the server, no allocation per frame.
+- **Admin**: `/anime_multiverse vfx slash_blades | thunder_gloves | thunder_boots` puts them on without a spell.
+- Models made in Blender: all three (`tools/blender/magic_wear.py`).
+
+## Slice 40: Sealing Magic closes things in, in the colour each player picks (owner's yes 2026-12-27: "Yes, players pick colour")
+Pictures: `previews/slice40_sealing_colours.jpg`, `slice40_sealing_steps.jpg`, film `slice40_sealing.mp4`.
+- REPLACED (visual.flowingMagic off = the older look): Trinity Seal = three overlapping boxes, locked into a star, crushed to a point at the blow (SEAL_STAR); Sealing Barrier = an orb like the time bubble with three chains and locks round it, thin from inside (SEAL_WARD); Seal = an orb with three bands of script (SEAL_ORB); Grand Seal and Forbidden Seal Art = one clear box (SEAL_BOX). The four shapes stand after THUNDER_BOOTS. Drawn by `flow/SealBoxes`.
+- NEW: `/sealcolor` for every player: gold (as before), blue, blue_gold, blue_silver; without a word it lists the four to click, and the first seal a player casts tells them once. Kept by the server with the player, through death (`seal/SealColor`, `seal/SealTint`); everybody sees the colour of the one who casts. It colours the whole Sealing book: the four above, Sealing Chains, the circle of the cast, the pages of the fifteen. Books merged with Sealing wear it on the spells above.
+- KEPT: Sealing Chains keeps its chains; Secre's own spells keep their blue, Sigil Combo its rolled colours; relics, bosses, whips and kits that send SEAL_CHAINS / SEAL_TRINITY in other colours keep their look; every number (damage, time, reach) is untouched.
+- Cost: as many effects sent as before (one per target, or one for the barrier), nothing per tick. Most faces: star 521, barrier 2280, orb 1314, box 304; a third or fifth of it from the second on in a frame, far away less.
+- Admin: `/anime_multiverse vfx seal_star | seal_ward | seal_orb | seal_box` (in your own colour), `/anime_multiverse grimoire sealcolor <player> <color>`, `/anime_multiverse grimoire show <player> sealing <page>`.
+- Tests: FlowSpellsTest (limits, four colours), KiBlastMathTest (order), self-test `magic.seal_colors`; scenes in `[shot-flow]`: crush, orb, box, ward, ward_out, ward_front, blue_*, bluegold_*, silver_*.
+
+## Slice 41: no cloth shows through the gloves and boots (fix)
+Seen in the game pictures of slice 39: the cuff of a sleeve came through the glove at the wrist, the sole of the shoe through the boot when a leg swings back (the boot had no sole under the heel).
+- FIXED: `MagicWear.fit` wears the glove 13% and the boot shaft 16% wider up to its narrow part (claws and toe keep their size), the sole lies under the shoe; the boot has a sole face (`tools/blender/magic_wear.py`, `thunder_boot.txt`). Cost: 1 face more per boot, worked out once when the model is read.
+- FIXED (owner: "the claws aren't facing inwards like they should be in first person"): in your own view the gloves are turned half round (`TimeArms.hand`), palms and claws towards each other, thumbs up; before / after `previews/slice41_claws_first_person.jpg`. Seen by others: unchanged.
+- KEPT: size of claws, toes and flares, colours, timing. Test: `FlowSpellsTest.noClothShowsThroughGlovesAndBoots`.
+
+## Slice 42: slices 40 and 41 seen in the game; the build of them fixed
+- SEEN in the real client: claws curl inwards (empty hands and sword); every seal, old next to new; all four colours (`previews/slice42_game_*.jpg`). The two blue-and-gold scenes were empty the first time: the picture run cut "old_" out of "bluegold_" (`FlowShots`), the game itself was right.
+- FIXED: the jar build of 25d0552bf failed on `SkillAnime2VfxAssetTest` (the Sealing book had its own copy of the shared circle and burst). Now `GrimoireBook.colorFor(player)` gives the colour and the shared code sends them. No change in looks, cost or numbers.
+- Local check: about 72 test classes need the game and only run in CI; before a push, look through them for texts of the changed files as well.
+
+## Slice 43: five more magics drawn: Sand, Mist, Magma, Explosion, Storm (shown 2026-12-27, owner: "Put all five in", see slice 44)
+Pictures `previews/slice43_*.jpg` (old next to new), film `previews/slice43_five_magics.mp4`, code `vfx/client/flow/<Name>Flow.java` + shared `FlowSoft.java` (soft puffs, soft tubes, ghosts, lumps of fire).
+- Sand (Alecdora Sandler, English wiki): packed spear / whirling dune / armoured gauntlets that press. Mist (Nebra Silva, English wiki): a hand of mist with water bullets / Illusion Vortex, a low dome with mist copies / Sealing Spectral Hands. Magma, Explosion, Storm have no page on the English wiki: drawn after their spells in the book (Magma Geyser, Supervolcano; Delayed Charge, Volatile Ground, Megaton Crater; Squall Front, Thundercloud, Storm Maelstrom).
+- Found: Sand and Mist send ONE look for every spell (at most 14 flat glow dots). Storm's book sends the Fairy Tail storm shapes with a random seed, and the seed decides what is drawn, so a spell can draw next to nothing.
+- Hook up by new shapes or by the book's own colour only (D8B878, C8D2E0, E0451A, FF8C1A, 96D7FF): SAND_MAGIC / MIST_MAGIC / STORM_* / FLAME_* are also sent by bosses, Fairy Tail storms and other skills, which keep their look.
+- Most faces (first / next / rest): Sand 1038/553/475, Mist 1098/768/768, Magma 1464/946/920, Explosion 1797/958/870, Storm 1897/1096/818.
+
+## Slice 44: Sand, Mist, Magma, Explosion and Storm Magic in the mod (owner's yes 2026-12-27: "Put all five in")
+- REPLACED (visual.flowingMagic off = exactly the shape each page used before, a field pulsing as before): the effects of these five books. 15 new shapes `SAND_FX1` .. `STORM_FX3` at the end of `VfxShape`. No page was changed: `vfx/ElementFlow` picks attack, area or impact from how a spell is sent (it goes somewhere / it is a field / it stands), and the older shape travels in the seed.
+- Special cases: Mist and a Sand spell round its caster (Dust Veil, Chilling Haze, Mist Cloak) open the area, not the hands; binds (Mist Prison, Quicksand Tomb) hold their target in the hands for as long as it is held; Eruption and Lava Flow raise the volcano on the middle of their line; Mist Doubles, Sand Mirage and Sand Wall open the area; Sand Cyclone draws its true radius.
+- In first person the caster sees through a blast they stand in themselves (Supervolcano, Tempest Ring, Shockwave Ring).
+- KEPT: every number; Tensura's own projectiles (Sand Spear, Steam Ball, Magma Bullet, Lava Lance, Heat Sphere, Storm Lance ...); STORM_BOLT, Area Helix, Vortex Shield; the coats of Blast Ward, Obsidian Crust and Rain Curtain; SAND_MAGIC / MIST_MAGIC / STORM_* / FLAME_* of bosses, weapons and other skills.
+- CHANGED with it: Sand and Mist show a real magic circle and healing ring where every shape used to become glow dots.
+- Cost: a field is one packet instead of one per pulse, everything else as many as before. Most faces first / next / rest: Sand 1038/553/475, Mist 1098/768/768, Magma 1464/946/920, Explosion 1797/958/870, Storm 1897/1096/818; less from 32 blocks on.
+- Admin: `/anime_multiverse vfx sand_fx1` .. `storm_fx3`, `/anime_multiverse grimoire show <player> <magic> <page>`. Tests: `FlowSpellsTest.fiveElementsPickTheirPicture`, limits, self-test `magic.element_flow`; scenes in `[shot-trio]` `[trio:sand|mist|magma|explosion|storm]`.
+- Not done: no sounds of their own; several players at once not tested.
+
+## Slice 45: slice 44 seen in the game, five things fixed; next five drawn (Ice, Plant, Steel, Smoke, Snow)
+Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_255..309`; server test and picture run of a95f0d1f3 green.
+- FIXED: a volcano or ball of fire round its caster hid their whole view (Supervolcano, Shockwave Ring): firm faces have no transparency, so "see through your own blast" did nothing to them. `FlowDraw.put(.., hides)` draws them see-through for the caster only; others see them as before.
+- FIXED: a puff or arm of mist, sand dust or smoke right before the eye showed as a hard-edged sheet; `FlowSoft.clear` lets it go before its bulge folds over its rim (test `aPuffAroundTheEyeIsNotDrawn`).
+- FIXED: the tornado had a hard outline and corners in its bands. Storm now 1850/1096/818 attack, 1839/913/705 area, 2137/911/721 impact.
+- CHANGED: the magic circle under an area of the five magics has a quarter of its light (it was a white glare); the mines of Explosion's area are 1.4 times larger, their blasts 1.5 times.
+- DRAWN, NOT IN THE MOD (waits for the owner's yes): pictures `previews/slice45_<name>.jpg` (old next to new), film `previews/slice45_five_magics.mp4`, code `drafts/<Name>Flow.java.txt` (they need `heap` from `drafts/FlowSoft.java.txt`).
+  - Ice: a row of fangs / Cage of Infinite Hail / Ice Funeral, a ball of needles that shatters. Plant (Mimosa Vermillion): vines with a bud that opens and fires / a garden of big flowers / one giant flower that closes and opens. Steel (Klaus Lunettes): the turning lance / a riveted castle wall / a steel coffin. Smoke (Lotus Whomalt): a rolling arm of smoke / Smoke Prison / Smoke Binding Cross Prison. Snow (Fragil Tormenta, Neige): a wave of snow / Miniature Garden with little snowmen / Snow Lime Rock. English wiki texts and pictures were studied, none are in the repo.
+  - Most faces first / next / rest: Ice 1281/675/555, Plant 2178/986/826, Steel 2088/1264/976, Smoke 1824/944/784, Snow 2268/1198/982.
+  - Hook up: Ice, Plant, Smoke, Snow have shapes of their own (`ICE_FX1-3` ...); Steel shares EARTHFAM_* with Earth, Mineral, Rock, Red Ochre, Sandstone and Stone and needs shapes of its own (as `ElementFlow` does).
+
+## Slice 46: main line 7.64.0 merged into this lane (owner 2026-12-27: "Push everything you have so far into the main chat.")
+- For the main chat: everything of slices 37 to 45 is in this branch on top of f18e7cce8 (7.64.0), so taking it over needs no conflict work. Version and CHANGELOG are the main line's, untouched.
+- Conflicts, both sides kept: `VfxShape` (the main line's three shapes first, then THUNDER_GLOVES .. STORM_FX3), `VfxManager`, `FlowDraw.put`, `KiBlastMathTest`, SMOKE_EXPECT (+ `magic.seal_colors`, `magic.element_flow`).
+- Ice, Plant, Steel, Smoke and Snow: the owner said "Put all five in" the same day; they are still drafts here and come with the next slice.
+
+## Slice 47: Ice, Plant, Steel, Smoke and Snow in the mod (owner 2026-12-27: "Put all five in")
+- NEW: `IceFlow`, `PlantFlow`, `SteelFlow`, `SmokeFlow`, `SnowFlow` (ids 99..110 and 96..98 for Steel in `FlowTrios`); shapes `STEEL_FX1..3` appended after `STORM_FX3`; `FlowSoft.heap`. A small quiet ring round the feet at a cast: flowers (Plant), rolling smoke (Smoke), heaps of snow and flakes (Snow); Crystal Ice Shield: a ring of ice blades that stays with its wearer.
+- REPLACED: the looks of these five, by colour (Ice 9FE6FF and Heath Grice 7FD0FF; Plant and Mimosa's four colours; Smoke 82788F, 9A90B2; Snow E7F7FF, BFE6FF). Steel's pages sent the general threads, spikes and earth shapes; `ElementFlow` gives them the lance (goes somewhere), the castle wall (round yourself, a field) or the coffin (on somebody else), also for Klaus's Blazing Piercing Lance, Armored Wall and Thunder Arrow. Two pages sent an impact along a line (Endless Ice Fangs, Pollen Puff): they show their attack.
+- KEPT: every older look, `visual.flowingMagic` off plays it; other colours of these shapes (Sinbad, djinn, bows, ultimates, kit skills) are as before. Damage, cost, range, times: untouched. With the switch off, three pages differ a little from before: Frozen Ground has its field without the small burst at every pulse, Jotunn's Ice Floe marks its spot with the field, Klaus's wall has no extra spikes.
+- FIXED: mist, sand, storm, smoke and steel dust were cut by the ground with a hard straight edge; `FlowSoft.floor` lets a puff rest on it and fade there (test `aPuffRestsOnTheGround`).
+- SIZE: areas of these five are drawn at their true radius (at most 8 blocks from the fifteen new pages, 14 at all). The Frost Crystal sends one area every 80 ticks instead of every 20.
+- COST: most faces first / next / rest: Ice 1281/675/555, Plant 2178/986/826, Steel 2088/1264/976, Smoke 1824/944/784, Snow 2268/1198/982; the rings at most 400. No new entity, no new packet; Frozen Ground sends 1 packet instead of 5, the Frost Crystal 3 instead of 10.
+- ADMIN: `/anime_multiverse vfx steel_fx1|steel_fx2|steel_fx3` (and ice, plant, smoke, snow), `/anime_multiverse grimoire show <player> <magic> <page>`. Self-test `magic.element_flow` casts 30 spells of ten magics.
+- NOT DONE: no sounds of their own; ivy blocks, snow golem, smoke clones and the healing flower prop are the older models.
+
+## Slice 48: the game pictures of the five looked at, two red checks repaired
+- REPAIRED: the list of expected self-tests (smoke.yml) had two names after its last entry since the 7.64.0 merge, so the builds of dcbc9561b and bfee78cd3 were red. It is the main line's list again (7.65.0, ded55ece2 merged).
+- REPAIRED: the self-test `magic.element_flow` cast three fields with one player; a player holds two at a time. Each magic now starts with none. The spells were never wrong.
+- FIXED, seen in the pictures: a blast you stand in is see-through in third person too (Ice Funeral, Whiteout); the steel lance is closed at its back; mist and smoke have no hard edge on the ground or where an arm turns to the eye.
+- FIXED: Plant Magic no longer draws the flat leaves, petals and green beams of before over its new flowers (`SkillAnime2Grim`; they come back with `visual.flowingMagic` off).
+- KEPT: damage, cost, range, colours. No new packets; the steel lance has 9 faces more.
+- NOT DONE: sounds of their own for these magics; nothing tried with several players.
+
+- REPAIRED after slice 48: a wrong class path in `SkillAnime2Grim` stopped the build of cddfeb66a; 4f8264049 has it right.
+
+## Slice 49: drafts of Glass, Fungus, Key, Gel and Iron (NOT in the mod, waits for the owner)
+- Drafts `drafts/{Glass,Fungus,Key,Gel,Iron}Flow.java.txt`; they need the new `profile`, `turn` and `lathe` of `drafts/FlowSolids_slice49.java.txt` (put them into `FlowSolids`, keep the rest of it). Old next to new: `previews/slice49_*.jpg`.
+- Source: English Black Clover wiki (texts and pictures, study only): Hamon Caseus (Verre Fleur, Verre Epee, Le Chateau de Verre), En Ringard (Running, Talking, Heavy and Towering Mr. Mushroom), Conrad Leto (keys, Janus Abigail), Sally (Sticky Salamander), Gareth and Yosuga (Iron Bullet, Immovable Guardian Deity, Iron God of War).
+- Changed on purpose: Key glows cyan like in the anime (was yellow and violet); Iron's area is the Guardian Deity (was a bell), its impact the God of War's fist (was an anvil).
+- COST, most faces first / next / rest: Glass 1378/708/708, Fungus 2204/1035/897, Key 1716/985/979, Gel 2152/859/742, Iron 2074/974/842.
+- Drawn by code in the effects engine, not in Blender: they live one or two seconds and change shape while they play.
+
+## Slice 50: two flaws seen in the pictures of 4f8264049, and main line 7.66.0 merged
+- FIXED: mist and frost right before the eye left a pale streak with straight sides on the grass; soft puffs thin out within some three blocks of the eye (`FlowSoft.clear`) and their lower rim is not pulled so far towards it.
+- FIXED: Whiteout covered its caster in third person at first; a blast round your own body is always see-through for you, however far the camera stands (`FlowDraw`). Others see it whole.
+- MERGED: 0d8c531e0 (7.66.0). Order in `VfxShape`: the main line's shapes, then STEEL_FX1..3.
+- KEPT: damage, cost, range, colours, packets, faces.
+
+## Slice 51: drafts of Sword, Mirror, Earth, Poison and Shadow (NOT in the mod, waits for the owner)
+- Drawn after the anime pictures on the English Black Clover wiki (study only, not committed). Drafts `drafts/{Sword,Mirror,Earth,Poison,Shadow}Flow.java.txt` with `FlowSolids_slice51.java.txt` (= slice 49's, plus `rimmed` and `rim`); pages `previews/slice51_*.jpg`.
+- Sword: Origin Flash (white crescent with a golden rim), a ring of Licht's swords with slashes racing round, Conquering Eon (a great sword falls). Today it borrows WIND_SLASH, so hook up by colour D8E2FF.
+- Mirror: framed mirror with a thick ray (Reflect Ray), Mirror Array with the bouncing ray, mirrors on all sides that fire and break.
+- Earth: Witch Hunter Claws, pillars of earth, Mother Earth with yellow eyes and both fists.
+- Poison: Basilisk's Breath, a torn curtain of poison (Violett Schirm), the forbidden fruit (Verbotenes Obst). VIOLET as in the anime; the book is green (8BD13C) today: the owner decides.
+- Shadow: two long arms from a gate, Dark Garden Invitation, Dark Prison Hunting Ground.
+- Worst case, most faces near / further / far or crowd: Sword 1556/731/606, Mirror 1927/533/474, Earth 1290/924/627, Poison 2294/1008/876, Shadow 2251/1026/948 (limits 2300/1700/1000). No entities, no new packets.
+- Slice 50 checked in the game pictures of 7b4022261: Whiteout shows its caster, no streak in the mist.
+
+## Slice 52: the ten looks in the mod (owner's yes 2026-12-28: "Put all ten in"), and what the owner found in the game
+- NEW, the ten: Glass, Fungus, Key, Gel, Iron, Sword, Mirror, Earth, Poison (violet, `8BD13C` is drawn as `9A40D0`) and Shadow use the drawings of slices 49 and 51. New shapes at the end of `VfxShape`: SWORD_FX1..3. Single looks beside the three of a magic: one door (Janus Abigail, Doom's Gate), earth spikes, the split ground, the wave.
+- KEPT: damage, cost, range. With `visual.flowingMagic` off every one of them looks as before. Violett Schirm keeps its curtain (now violet), Mirror Array as a line, Earth Rise, Shadow Unite.
+- REPLACED: every grimoire is its own skill with its own icon again (owner: "each grimoire has its own skill, and then the icon actually matches"). The one Grimoire skill beside the books was also why a player got two skills for one book (Ice: the Unique book and a second one). Setting `grimoire.singleSkill` (new name, default false; the old `grimoire.oneSkill` in a file is no longer read) brings it back. A key that was bound to the one Grimoire skill has to be bound again.
+- NEW: grimoires are on the blacklist of the Tensura RPG System's skill shops (`mixin/SkillShopBlacklistMixin`), so they are neither offered nor sold; `GrimoireGuard` refuses them from any other mod as before.
+- REPLACED: at the tower your own book flies to you again. The book of light stays behind `tower.flyAsLight` (server, default false; `/multiverse wizard arrival` still shows it).
+- NEW: every other flying book in the tower is a book of light in a magic's colour (`lightBooks` in `tower-client.toml`, default true).
+- NEW: the great tower is bright inside, old towers too (`wizard/tower/TowerGlow`, setting `tower.brightInside`, admin `/multiverse tower light on|off`). 816 invisible lights; the darkest place to stand on has light 10 (it was 1 on average).
+- FIXED: the open book in third person is about half as big (0.85 instead of 1.6; `GrimoireCarry.OUTSIDE`). The relics lane had asked to leave `GrimoireFloatClient` alone; the owner reported this directly. Your own first-person view, NPCs and the setting `grimoireOpenSize` are unchanged.
+- FIXED: the old book models no longer flash up in the creative tab before the new ones: while a picture is being painted nothing is drawn, and four are painted at once instead of one. The old models stay for `visual.cloverGrimoires` off, `classicGrimoires` and far away owners.
+- COST: most faces near / further / far: Glass 1378/708/708, Fungus 2204/1035/897, Key 1716/985/979, Gel 2152/859/742, Iron 2074/974/842, Sword 1556/731/606, Mirror 1927/533/474, Earth 1290/924/627, Poison 2294/1008/876, Shadow 2251/1026/948. Tower books: about 730 faces instead of 1,176. Tower lights: once per tower and server start, one chunk every second tick, at most 300 blocks in one step, nothing afterwards. No new entity, no new packet.
+- ADMIN: `/anime_multiverse grimoire show <player> <magic> <page>`, `/anime_multiverse vfx sword_fx1|sword_fx2|sword_fx3` (and the others), `/multiverse tower light on|off`. Self-tests: `tower.light` and `grimoire.shop` (new), `grimoire.one`, `magic.element_flow` (now twenty magics).
+- NOT DONE: sounds. The owner's rule for them (2026-12-28): our own, from free material, never ElevenLabs (CLAUDE.md rule 30).
+
+## Asked for by the owner on 2026-12-28, to come after slice 52
+- Spatial Magic in two styles: Finral (portals, getting away) and Langris (carving space, with a swipe of the hand). Hand movements for the magics that have them in the anime. The new looks in the mixed and combined spells too.
+- Spell numbers may be corrected where the real ones are found; every change in a table with its source.
+- Sword Magic gets its swords as it levels up; Anti-Magic starts with one sword, the others are found or earned from the Asta NPC.
+- Harder ways from three to four and to five leaves, as in the anime, and the same for the other kingdoms: a table first, then the owner's yes.
+- Lucius Zogratis: his magic and his full-arena boss fight. The four kingdoms in the world, bandits, quest givers to find, start in your kingdom (teleport or coordinates). NPCs of the hub (Black Bulls first) by the NPC skin guide, a quest screen for each with their head, quests only for owners of a character's grimoire. Previews first (rules 18, 25, 26).
+
+## Status 2026-12-28
+- Build v7.67.0-b2322 (efcecdee8) released; build and server test green. With the RPG System installed the server test fails about twenty checks on the main line too (run of 7f456efe2); not from this lane.
+- NEXT: the owner's answers (leaf table, order of the list above); then Flame, Creation, Dream, Anti-Magic, Thread. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava, whether the tower becomes the only way to a grimoire.

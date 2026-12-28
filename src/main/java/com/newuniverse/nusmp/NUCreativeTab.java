@@ -77,6 +77,7 @@ public final class NUCreativeTab {
                 for (var vl : com.newuniverse.nusmp.valkyrielance.ValkyrieLanceBoot.creativeItems()) o.apply(G.WEAPONS).accept(vl.get());                // the Valkyrie Drill Lance (creative only)
                 for (var rs : com.newuniverse.nusmp.rebirth.RebirthItems.creativeItems()) o.apply(G.GRIM).accept(rs.get());                                  // the Sigil of Rebirth and the Sigil of the Second Book
                 for (var db : com.newuniverse.nusmp.dragonballs.DbItems.creativeItems()) o.apply(G.MISC).accept(db.get());                                  // the Dragon Balls (2 sets x 8 stars) and the Dragon Radar
+                o.apply(G.MISC).accept(com.newuniverse.nusmp.saiyan.SaiyanItems.BLOOD_VIAL.get());                                  // the Saiyan Blood Vial
                 for (var sw : com.newuniverse.nusmp.sinweapons.SinWeaponBoot.creativeItems()) o.apply(G.WEAPONS).accept(sw.get());                // the five other Berserk weapons (creative only)
                 for (var lf : com.newuniverse.nusmp.lords.LordItems.renderables()) o.apply(G.WEAPONS).accept(lf.get());                // the new forms of the four Lord weapons (creative only; a bare stack becomes THE weapon only if none exists)
                 o.apply(G.GRIM).accept(com.newuniverse.nusmp.block.NUBlocks.GRIMOIRE_ALTAR_ITEM.get());
@@ -101,7 +102,7 @@ public final class NUCreativeTab {
                         com.newuniverse.nusmp.dungeon.DungeonFood.GRILLED_ARMOR_FLANK, com.newuniverse.nusmp.dungeon.DungeonFood.ROAST_BASILISK_FILLET, com.newuniverse.nusmp.dungeon.DungeonFood.ROAST_DIREWOLF_HAUNCH,
                         com.newuniverse.nusmp.dungeon.DungeonFood.SEARED_MONSTER_MEAT}) o.apply(G.DUNGEON).accept((net.minecraft.world.item.Item) f.get());
                 for (MagicType m : MagicType.values()) {
-                    if (m == MagicType.ANTI_MAGIC || m == MagicType.KOTODAMA) continue;   // Kotodama: only Zagred's five-leaf below
+                    if (m == MagicType.ANTI_MAGIC || m == MagicType.KOTODAMA || m.removed()) continue;   // Kotodama: only Zagred's five-leaf below
                     o.apply(G.GRIM).accept(GrimoireItem.createUnbound(GrimoireCover.THREE_LEAF, m, null));
                 }
                 o.apply(G.MISC).accept(com.newuniverse.nusmp.avatar.item.AvatarItems.coreStack());                                        // 1.51.0: Genesis Core

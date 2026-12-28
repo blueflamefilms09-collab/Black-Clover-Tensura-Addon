@@ -23,7 +23,6 @@ MIRROR 6 glint
 GRAVITY 5 veins
 TIME 6 petals
 SEALING 7 stitch
-REINFORCEMENT 9 veins
 BEAST 8 bristle
 BONE 9 cracks
 BLOOD 5 drips
@@ -75,7 +74,6 @@ BUBBLE 2 glint
 ICE_WEDGE 8 frost
 LEGION 7 cracks
 AIR 1 plain
-HAIR 5 bristle
 MEMORY 1 ink
 MINERAL 9 smoke
 MODIFICATION 7 stitch
@@ -89,7 +87,6 @@ ROCK 9 glint
 SANDSTONE 8 bristle
 SCALE 8 scales
 SHAKUDO 8 glint
-SKIN 5 scales
 SMOKE 1 drips
 SNOW 3 frost
 SONG 1 petals
@@ -98,7 +95,6 @@ SOUL 2 plain
 SOUND 2 plain
 SPIKE 9 bristle
 SWITCHING 4 moss
-TONGUE 5 veins
 TREE 9 bristle
 STONE 9 cracks
 VINE 6 veins

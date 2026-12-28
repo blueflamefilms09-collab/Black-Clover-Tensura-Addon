@@ -83,7 +83,7 @@ public final class FlowCommand {
         if (s == null) {
             ok(src, text("status.place.none", "%s is not inside a sector of the Mega-Dungeon: no flow here.", p.getName()));
         } else {
-            flow = FlowEvents.flowOf(s.polarity);
+            flow = FlowEvents.flowOf(s.family());
             ok(src, text("status.place", "%s stands in sector %s (%s road, floor %s): the flow here is %s.", p.getName(), s.id, s.polarity.id(),
                     FloorMap.label(MegaDungeon.floorAt(level, FlowEvents.posOf(p))), flow.id()));
         }

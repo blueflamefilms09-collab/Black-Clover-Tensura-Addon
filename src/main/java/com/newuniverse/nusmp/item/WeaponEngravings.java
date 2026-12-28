@@ -143,7 +143,8 @@ public final class WeaponEngravings {
             Map.entry("golem_maul", List.of(e("crushing", 2), e("sturdy", 2), e("magic_interference", 1))),              // a golem's fist on a haft: heavy, hard, jams spells
             // the Wind Spirit blades (spiritblades.SpiritBladesBoot; creative-display items): the sword of Zephyr cuts clean through wards and is holy; the bow of Boreas jams magic
             Map.entry("spirit_of_zephyr", List.of(e("severance", 1), e("barrier_piercing", 1), e("holy_weapon", 1))),    // Spirit of Zephyr: a clean cut that parts wards, light of the wind spirit
-            Map.entry("spirit_of_boreas", List.of(e("magic_interference", 1))),                                         // Spirit of Boreas: its arrow of light jams the magic it strikes
+            Map.entry("spirit_of_boreas", List.of(e("severance", 1), e("barrier_piercing", 2), e("magic_interference", 1))),    // Spirit of Boreas: a halberd of condensed wind that breaks through wards
+            Map.entry("spirit_of_euros", List.of(e("magic_interference", 1))),                                         // Spirit of Euros: its arrow of light jams the magic it strikes
             // the Valkyrie Drill Lance (valkyrielance.ValkyrieLanceBoot; a creative-display item): the spiral lance of water of the Valkyrie Dress bores through wards, boosts water, breaks what it drills, a spell-made weapon
             Map.entry("valkyrie_drill_lance", List.of(e("barrier_piercing", 3), e("elemental_boost", 2), e("crushing", 1), e("magic_weapon", 1))),
             // the Black Sword Greed (greed.GreedBoot; eight forms, one item id each): a hungry blade that devours: severance and a breaker of wards in every form, each form adds what it does
@@ -172,6 +173,12 @@ public final class WeaponEngravings {
             Map.entry("seifort_holy_sword_sent", List.of(e("holy_weapon", 3), e("barrier_piercing", 2), e("swift", 1), e("anime_multiverse:penance_of_seifort", 1))));          // Seifort, Sent Forth: the sword that is thrown as light               // Seifort: light that cuts the dark and the dead
 
     static final String FLAG = "NUEngraved";
+
+    /** The level this weapon's own list gives an engraving; 0 = not on the list. */
+    static int levelOn(String item, String engraving) {
+        for (Engraving g : ENGRAVINGS.getOrDefault(item, List.of())) if (g.id().equals(engraving)) return g.level();
+        return 0;
+    }
 
     /** Read-only view for the Engravement Codex (engraving/codex/CodexGather): item path -> its engravings as "id@level" ("anime_multiverse:anti_magic@1"). Built on first use. */
     public static Map<String, List<String>> codexTable() {
@@ -238,9 +245,12 @@ public final class WeaponEngravings {
         Player p = e.getEntity();
         if (!(p instanceof ServerPlayer sp) || sp.tickCount % 20 != 7) return;
         var inv = sp.getInventory();
+        boolean home = EngravingHome.on() && !sp.isCreative(), off = false;
         for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (home) off |= EngravingHome.sweep(inv.getItem(i));
             engrave(inv.getItem(i), sp.registryAccess());
             com.newuniverse.nusmp.franchise.FranchiseEngravings.engrave(inv.getItem(i), sp.registryAccess());      // 1.111.0: the franchise engravings (own marker "NUFranchise")
         }
+        if (off) sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.anime_multiverse.engraving_home"), true);
     }
 }

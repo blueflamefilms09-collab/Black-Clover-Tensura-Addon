@@ -15,5 +15,22 @@
   "message.anime_multiverse.mega.lockdown.status.ambush": "Ambush ledger: heat %1$s of %2$s, cooldown %3$s s, %4$s fired in the window; verdict: %5$s.",
   "message.anime_multiverse.mega.lockdown.released": "Released %1$s locked room(s).",
   "message.anime_multiverse.mega.lockdown.forgot": "Forgot the cleared mark of %1$s room(s); they can lock again.",
-  "message.anime_multiverse.mega.lockdown.squad_cleared": "The squad of this room is beaten."
+  "message.anime_multiverse.mega.lockdown.squad_cleared": "The squad of this room is beaten.",
+  "message.anime_multiverse.mega.lockdown.goal.waves": "The doors seal behind you. Defeat every enemy in the room to open them.",
+  "message.anime_multiverse.mega.system.lockdown.goal.waves": "ROOM SEALED: DEFEAT THEM ALL",
+  "message.anime_multiverse.mega.lockdown.goal.hold": "The doors seal behind you. Stand in the golden circle until it gives in.",
+  "message.anime_multiverse.mega.system.lockdown.goal.hold": "ROOM SEALED: HOLD THE CIRCLE",
+  "message.anime_multiverse.mega.lockdown.goal.crystals": "The doors seal behind you. Crystals feed the seal: strike each one until it breaks.",
+  "message.anime_multiverse.mega.system.lockdown.goal.crystals": "ROOM SEALED: BREAK THE CRYSTALS",
+  "message.anime_multiverse.mega.lockdown.goal.survive": "The doors seal behind you. Stay alive until the seal runs out.",
+  "message.anime_multiverse.mega.system.lockdown.goal.survive": "ROOM SEALED: SURVIVE",
+  "message.anime_multiverse.mega.lockdown.goal.hunt": "The doors seal behind you. One of them carries the seal: kill the one that glows.",
+  "message.anime_multiverse.mega.system.lockdown.goal.hunt": "ROOM SEALED: KILL THE MARKED ONE",
+  "message.anime_multiverse.mega.lockdown.bar.hold": "Circle held: %1$s of %2$s s",
+  "message.anime_multiverse.mega.lockdown.bar.survive": "The seal lasts %1$s s more",
+  "message.anime_multiverse.mega.lockdown.bar.crystals": "Crystals left: %1$s",
+  "message.anime_multiverse.mega.lockdown.bar.hunt": "Kill the marked one",
+  "message.anime_multiverse.mega.lockdown.more": "More of them push into the room.",
+  "message.anime_multiverse.mega.lockdown.goal_refused": "This room cannot be locked now: %1$s.",
+  "message.anime_multiverse.mega.lockdown.goal_set": "The room is locked with the goal: %1$s."
 }

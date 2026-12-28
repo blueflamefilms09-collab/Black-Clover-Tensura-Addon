@@ -241,6 +241,8 @@ public final class ShishouSelfTests {
             if (!level.addFreshEntity(z) || !level.addFreshEntity(dummy)) return Result.fail("the targets were not added");
             made.add(z);
             made.add(dummy);
+            z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100.0);         // the way out alone must not kill it
+            z.setHealth(100f);
             float before = z.getHealth();
             int slot = a.getInventory().selected;
             ShishouService.throwRecall(a);
@@ -248,13 +250,18 @@ public final class ShishouSelfTests {
             made.add(sword);
             sword.pinOwner(a);
             int ticks = 0;
-            while (ticks++ < 200 && !sword.isRemoved()) {
+            boolean own = false;
+            while (ticks++ < 900 && !sword.isRemoved()) {
                 sword.tickCount++;
                 sword.tick();
+                own |= !sword.isNoAi() && sword.getTarget() == z;
+                if (!dummy.isRemoved() && (dummy.lastDamageTaken > 0f || dummy.damageTotal > 0f)) dummy.discard();       // it never dies: he would fight it until his mana is spent
             }
+            if (ShishouConfig.throwHunts() && !own) return Result.fail("he never went for the zombie on his own");
+            if (ShishouConfig.throwHunts() && z.isAlive()) return Result.fail("he did not finish the zombie: " + z.getHealth() + " health left");
             if (z.isAlive() && z.getHealth() >= before) return Result.fail("he flew past the zombie");
             if (dummy.lastDamageTaken <= 0f && dummy.damageTotal <= 0f) return Result.fail("he did no damage to the training dummy");
-            if (cap.form() != ShishouCap.Form.HELD || !sword.isRemoved()) return Result.fail("he did not come back in 200 ticks");
+            if (cap.form() != ShishouCap.Form.HELD || !sword.isRemoved()) return Result.fail("he did not come back in 900 ticks");
             if (!(a.getInventory().getItem(slot).getItem() instanceof ShishouItem)) return Result.fail("he did not come back to the slot he left");
             return Result.ok("thrown: hit a zombie at 6 blocks and the training dummy at 12, back in the same slot after " + ticks + " ticks");
         } finally {

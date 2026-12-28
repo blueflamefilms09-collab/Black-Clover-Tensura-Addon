@@ -47,7 +47,8 @@ class SaiyanTechSourceScanTest {
     @Test
     void theGokuTechniquesAreGatedAndTheBarrierIsOpenToEveryAwakenedSaiyan() throws IOException {
         String t = read(SAIYAN + "SaiyanTechniques.java");
-        assertEquals(3, count(t, "!open(p, s, true)"), "Instant Transmission, Spirit Bomb and Meteor Combination need the Son Goku Ultimate");
+        assertEquals(2, count(t, "!open(p, s, true)"), "Instant Transmission and Spirit Bomb need the Son Goku Ultimate");
+        assertEquals(1, count(t, "!open(p, s, !SaiyanMoves.grants(p, \"meteor\"))"), "Meteor Combination needs the Ultimate unless the Saiyan tree step carries it");
         assertEquals(1, count(t, "!open(p, s, false)"), "the Ki Barrier needs only an awakened Saiyan");
         assertTrue(t.contains("SaiyanConfig.techEnabled()"), "one server switch turns the four off");
     }

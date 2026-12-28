@@ -19,6 +19,7 @@ public abstract class GameRulesOldNamesMixin {
 
     @Inject(method = "loadFromTag", at = @At("TAIL"), require = 0)
     private void anime_multiverse$oldNames(DynamicLike<?> saved, CallbackInfo ci) {
+        com.newuniverse.nusmp.NUGameRules.readOldSwitches(name -> name == null ? null : saved.get(name).asString().result().orElse(null));
         this.rules.forEach((key, value) -> {
             String old = OldNames.oldRule(key.getId());
             if (old == null || saved.get(key.getId()).asString().result().isPresent()) return;

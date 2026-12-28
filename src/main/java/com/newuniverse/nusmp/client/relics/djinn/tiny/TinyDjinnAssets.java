@@ -4,7 +4,7 @@ import com.newuniverse.nusmp.relics.djinn.Djinn;
 
 /**
  * Where the files of a Tiny Djinn live (paths under {@code assets/anime_multiverse/}, as strings so the data test can read them without Minecraft) and what each must hold.
- * {@code tools/gen_tiny_djinn.py} writes exactly these; {@link TinyDjinnLayer} turns them into resource locations.
+ * {@code tools/tiny_djinn/mini.py} writes exactly these (the first figures: {@code tools/gen_tiny_djinn.py}); {@link TinyDjinnLayer} turns them into resource locations.
  */
 public final class TinyDjinnAssets {
     private TinyDjinnAssets() {}
@@ -19,7 +19,7 @@ public final class TinyDjinnAssets {
     public static final String[] BONES = {"root", "body", "head", "lids", "hair", "crown", "brow", "ear_l", "ear_r", "horn_l", "horn_r", "dark", "arm_l", "hand_l", "arm_r", "hand_r",
             "weapon", "cape", "scarf", "back", "acc", "tail1", "tail2", "tail3", "tail4"};
 
-    public static final int TEXTURE_SIZE = 64;
+    public static final int TEXTURE_SIZE = 128;
     /** A model has 55 to 175 cubes (the brief says about 60 to 150; the extra room is for the busiest). */
     public static final int MIN_CUBES = 55, MAX_CUBES = 175;
 
@@ -28,9 +28,9 @@ public final class TinyDjinnAssets {
 
     public static String key(Djinn d) { return "tinydjinn_" + d.id(); }
 
-    /** The file stem the game loads: {@link #key} (the old figure) or {@code key + "_v2"} for a reworked Djinn unless {@code djinnLookClassic} is on. */
+    /** The file stem the game loads: {@code key + "_v3"}, the figures after Magi with their full-size faces (tools/tiny_djinn/mini.py), or {@link #key}, the first ones, when {@code djinnLookClassic} is on. */
     public static String fileKey(Djinn d) {
-        return REWORKED.contains(d.id()) && !com.newuniverse.nusmp.client.relics.djinn.DjinnLookConfig.classic() ? key(d) + "_v2" : key(d);
+        return com.newuniverse.nusmp.client.relics.djinn.DjinnLookConfig.classic() ? key(d) : key(d) + "_v3";
     }
 
     public static String model(Djinn d) { return "geo/entity/" + fileKey(d) + ".geo.json"; }

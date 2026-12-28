@@ -100,7 +100,7 @@ public final class Batch4 {
                 c.hit(e);
                 rider.apply(e, c.caster);
             }
-            c.fx(shape, at, at.add(0, 1, 0), 30, (float) (r / 2.5));
+            c.fx(shape, at, at.add(0, 1, 0), shape == VfxShape.SAND_FX2 ? 50 : 30, (float) (shape == VfxShape.SAND_FX2 ? r : r / 2.5));      // that one is sent with its radius
             return true;
         });
     }
@@ -178,7 +178,7 @@ public final class Batch4 {
                 Pages15Kit.zone("sinking_dune", "Sinking Dune",
                         Pages15Kit.field(Tier.ZONE, 5, 80, 10, true, VfxShape.SAND_MAGIC, Pages15Kit.all(slow(40, 3), fatigue(40, 1)))).withAnim("slam"),
                 Pages15Kit.zone("sand_cyclone", "Sand Cyclone",
-                        pull(Tier.ZONE, 18, 5, VfxShape.SAND_MAGIC, blind(40, 0))).withCooldown(360).withAnim("out"),
+                        pull(Tier.ZONE, 18, 5, VfxShape.SAND_FX2, blind(40, 0))).withCooldown(360).withAnim("out"),
                 Pages15Kit.signature("dune_collapse", "Dune Collapse",
                         Pages15Kit.nova(Tier.SIGNATURE, 7, true, VfxShape.SAND_MAGIC, Pages15Kit.all(Pages15Kit.knock(1.0), slow(80, 1), blind(60, 0)))).withCooldown(800).withAnim("slam")));
 
