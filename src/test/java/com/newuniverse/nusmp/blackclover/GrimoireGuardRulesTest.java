@@ -27,6 +27,15 @@ class GrimoireGuardRulesTest {
                 "7.55.0: a class that only carries the event is not the teacher");
     }
 
+    /** 7.67.0: next to a mod that sells skills, only what this mod's own code gives passes; not Tensura's commands, races or copy skills. */
+    @Test
+    void whatThisModGives() {
+        String api = "io.github.manasmods.manascore.skill.impl.SkillStorage", permit = "com.newuniverse.nusmp.blackclover.SkillShopPermit";
+        assertTrue(GrimoireGuardRules.taughtHere(Stream.of(permit, api, "com.newuniverse.nusmp.arc.nameless.NamelessReward")));
+        assertFalse(GrimoireGuardRules.taughtHere(Stream.of(permit, api, "io.github.manasmods.tensura.ability.SkillHelper", "com.newuniverse.nusmp.avatar.cast.AvatarCast")));
+        assertFalse(GrimoireGuardRules.taughtHere(Stream.of(permit, api, "io.github.manasmods.tensura.command.AbilityCommand")));
+    }
+
     @Test
     void theOneGrimoireAndItsPagesCount() {
         for (String id : new String[]{"grimoire", "grimoire_magic", "book_fire", "page_stolen_time", "forbidden_magic"}) assertTrue(GrimoireGuardRules.ours("anime_multiverse", id), id);
