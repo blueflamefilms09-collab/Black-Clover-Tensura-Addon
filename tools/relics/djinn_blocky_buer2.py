@@ -40,6 +40,7 @@ def build(s):
     for p in mirror_not: s.mirror(p + "_l", p + "_r")
 
 
+SLEEVE = "linen"
 HELD = 1.8, 4
 
 

@@ -37,6 +37,7 @@ def build(s):
     mirror(s, "horn"); B("tail_seg", (-.8, -.8, -.6), (.8, .8, 6.2), "hide"); B("tail_seg", (-1.1, -1.1, 3), (1.1, 1.1, 4), "copper"); B("tail_tip", (-1.2, -1.2, -1), (1.2, 1.2, 3), "hide"); B("tail_tip", (-2, -2, 2.6), (2, 2, 7.6), "copper"); B("tail_tip", (-1.1, -1.1, 7), (1.1, 1.1, 11), "gold")
 
 
+SLEEVE = "ram"
 HELD = 1.6, 3
 
 

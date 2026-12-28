@@ -41,6 +41,7 @@ def build(s):
     rows(B, "greave_l", (1.2, 3, 4.8, 6.6, 8.4), ("crab", "sand"), .35, ("straw",), x=(-2.15, 2.15)); P("greave_l", (0, 5.4, -2.6), 3.4, 1.9, 0, ("crab", "straw"), bend=0, n=2); foot(B, "crab", "straw", "crab", 1.4); s.mirror("greave_l", "greave_r"); s.mirror("horn_l", "horn_r")
 
 
+SLEEVE = "crab"
 HELD = 1.4, 6
 
 

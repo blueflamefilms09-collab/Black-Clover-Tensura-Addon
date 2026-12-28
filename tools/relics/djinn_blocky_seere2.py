@@ -36,6 +36,7 @@ def build(s):
     mirror(s)
 
 
+SLEEVE = "sand"
 HELD = 1.8, 2
 
 

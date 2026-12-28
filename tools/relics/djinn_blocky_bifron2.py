@@ -29,6 +29,7 @@ def build(s):
     B("tail_seg", (-.8, -.8, -.6), (.8, .8, 6.2), "violet"); B("tail_seg", (-1.2, -1.2, 2.2), (1.2, 1.2, 3.2), "silver"); B("tail_tip", (-1.4, -1.4, -1), (1.4, 1.4, 5), "silver"); B("tail_tip", (-2.4, -.5, 4), (2.4, .5, 9), "volt"); B("tail_tip", (-1.2, -.5, 8.6), (1.2, .5, 14), "volt")
 
 
+SLEEVE = "sash"
 HELD = 2.0, 2
 
 

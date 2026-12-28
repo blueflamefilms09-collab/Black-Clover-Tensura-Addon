@@ -36,6 +36,7 @@ def build(s):
     B("greave_l", (-2.4, 9.6, -3.4), (2.4, 12, 2.5), "gold"); B("greave_l", (-1.6, 10.6, -4.8), (1.6, 12, -3.2), "linen", trim="gold"); mirror(s)
 
 
+SLEEVE = "linen"
 HELD = 1.9, 0
 
 

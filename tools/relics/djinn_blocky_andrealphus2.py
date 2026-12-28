@@ -35,6 +35,7 @@ def build(s):
     rows(B, "greave_l", (1.4, 3.2, 6.4, 8.2), ("night", "night", "azure", "peacock"), .3, (None, None, "gold", "gold"), x=(-2.15, 2.15)); B("greave_l", (-2.4, 5, -2.8), (2.4, 6.6, 2.5), "gold"); stone(B, "greave_l", (0, 5.8, -3), 1.1, "star", d=.8); foot(B, "gold", "claw", "azure", 1); mirror(s)
 
 
+SLEEVE = "azure"
 HELD = 2.1, 7
 
 

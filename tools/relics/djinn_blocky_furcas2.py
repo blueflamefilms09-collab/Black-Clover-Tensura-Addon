@@ -32,6 +32,7 @@ def build(s):
     B("greave_l", (-2.4, 10.2, -3.6), (2.4, 12.1, 2.5), "steel", trim="frost"); B("greave_l", (-1.6, 10.9, -5), (1.6, 12.1, -3.5), "frost", trim="steel"); mirror(s)
 
 
+SLEEVE = "night"
 HELD = 2.0, 5
 
 

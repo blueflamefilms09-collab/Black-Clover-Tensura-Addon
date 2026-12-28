@@ -37,6 +37,7 @@ def build(s):
     B("tail_seg", (-2.2, -.4, -.6), (2.2, .4, 6.4), "ermine"); B("tail_tip", (-4, -.5, -1), (4, .5, 6), "ermine"); B("tail_tip", (-5.6, -.4, 4), (5.6, .4, 9), "dove"); S("tail_tip", (2.2, -.3, 8), (6.4, .3, 12), "ermine", (("y", 10),)); B("tail_tip", (-1.8, -.3, 8), (1.8, .3, 13), "hush")
 
 
+SLEEVE = "dove"
 HELD = 1.4, 6
 
 
