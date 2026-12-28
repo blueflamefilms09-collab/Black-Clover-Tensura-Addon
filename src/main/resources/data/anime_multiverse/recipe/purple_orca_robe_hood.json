@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:purple_wool"
+    },
+    "T": {
+      "item": "minecraft:chain"
+    }
+  },
+  "pattern": [
+    "MTM",
+    "M M"
+  ],
+  "result": {
+    "id": "anime_multiverse:purple_orca_robe_hood",
+    "count": 1
+  }
+}

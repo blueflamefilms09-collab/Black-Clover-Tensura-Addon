@@ -44,7 +44,7 @@ def tfmt(task, qkey, errors, adv_paths, known):
     if task.type == "advancement":
         adv = kw["advancement"]
         if adv.startswith("anime_multiverse:"):
-            if adv[6:] not in adv_paths:
+            if adv.removeprefix("anime_multiverse:") not in adv_paths:
                 errors.append("%s: advancement %s is not in the advancement spec" % (qkey, adv))
         elif adv not in ALLOWED_VANILLA_ADV:
             errors.append("%s: advancement %s unknown" % (qkey, adv))
@@ -66,12 +66,23 @@ KNOWN_DIMS = {"anime_multiverse:labyrinth", "anime_multiverse:living_dungeon", "
               "minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"}
 
 
+def texture_ok(tex):
+    ns, path = tex.split(":")
+    return ns == L.MOD and os.path.isfile(os.path.join(L.RES, "assets", ns, *path.split("/")))
+
+
+def icon_ok(icon, known):
+    return texture_ok(icon[4:]) if icon.startswith("tex:") else L.check_icon(icon, known)
+
+
 def item_ok(item, known):
     return L.check_icon(item, known)
 
 
 # ----------------------------------------------------------------------------------------------------- builders
 def icon_tag(item):
+    if item.startswith("tex:"):          # a picture of the mod as icon: the book's own custom icon item
+        return {"id": "ftbquests:custom_icon", "components": {"ftbquests:icon": item[4:]}}
     return {"id": item}
 
 
@@ -150,7 +161,7 @@ def build(reg):
                 d["shape"] = q.shape
             if q.size and q.size != 1.0:
                 d["size"] = D(q.size)
-            if not L.check_icon(q.icon, known):
+            if not icon_ok(q.icon, known):
                 errors.append("%s: icon %s unknown" % (where, q.icon))
             d["icon"] = icon_tag(q.icon)
             deps = []
@@ -239,13 +250,18 @@ def build(reg):
                     check_text(where + " desc", line, errors)
                 lang["quest.%s.quest_desc" % d["id"]] = list(q.desc)
         cd = {"id": cid[c.key], "group": gid.get(c.group, ""), "order_index": ci, "filename": c.key}
-        if not L.check_icon(c.icon, known):
+        if not icon_ok(c.icon, known):
             errors.append("chapter %s: icon %s unknown" % (c.key, c.icon))
         cd["icon"] = icon_tag(c.icon)
-        cd["default_hide_dependency_lines"] = False
+        cd["default_hide_dependency_lines"] = c.hide_lines
         cd["quests"] = qlist
         cd["quest_links"] = []
-        cd["images"] = []
+        for tex, *_ in c.images:
+            if not texture_ok(tex):
+                errors.append("chapter %s: picture %s missing" % (c.key, tex))
+        # 1.75, not 1.5: the book spreads quests by a sixth (the gap between them) but not the size of a picture
+        cd["images"] = [{"x": D(x * 1.5), "y": D(y * 1.5), "width": D(w * 1.75), "height": D(h * 1.75), "rotation": D(0.0), "image": tex, "order": -1, "position_locked": True}
+                        for tex, x, y, w, h in c.images]
         files["chapters/%s.snbt" % c.key] = snbt(cd)
         check_text("chapter " + c.key, c.title, errors)
         lang["chapter.%s.title" % cid[c.key]] = c.title
