@@ -262,6 +262,7 @@ class GripTableTest {
         for (String id : new String[]{"doom_hammer", "familia_smiths_mace", "mjolnir", "sage_forge_hammer", "starsplitter_hammer", "the_legacy", "the_librarians_maul", "time_hammer", "vanguard_hammer", "vassal_hammer",
                 "willbreaker", "axel_frontier_club", "club_of_rot", "demon_shovel", "lightworkers_scepter",
                 "stick_of_youth", "bone_lance", "deepwatch_harpoon", "direwolf_fang_spear", "elders_spear", "gae_bolg_heartseeker", "gungnir_the_unerring", "legendary_spear", "lizardman_scouts_spear", "rift_breaker", "valkarins_stormlance", "zephyrs_sigh",
+                "junglethorn_whip", "vassal_whip", "viper_whip", "anheteps_sunscourge", "brokenbond", "starlight_whip", "vassal_chain", "white_whip_of_welting",
                 "aurliels_seraph_halberd", "dead_blade", "dragoons_halberd", "overprotective_halberd", "phoenix_flame", "ravens_wing", "seraph_wing_halberd", "silver_wind_mountain_glaive", "sun_gift", "leviathans_crown_trident", "otherworld_trident", "efreetis_kusarigama", "nekrathuls_pact_scythe", "the_last_horseman", "vassal_scythe"}) onTheScreen(id, Float.NaN);
     }
 

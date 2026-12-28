@@ -33,10 +33,10 @@
  },
  "anheteps_sunscourge": {
   "class": "whip",
-  "fraction": 0.111,
+  "fraction": 0.213,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 11.393,
+  "y": 37.602,
   "z": 0.0
  },
  "anneal_blade": {
@@ -452,7 +452,7 @@
   "fraction": 0.186,
   "source": "gripxyz",
   "x": -22.896,
-  "y": 43.73,
+  "y": -7.226,
   "z": 0.0
  },
  "brooch_pin": {
@@ -2161,10 +2161,10 @@
  },
  "junglethorn_whip": {
   "class": "coilwhip",
-  "fraction": 0.277,
+  "fraction": 0.239,
   "source": "gripxyz",
   "x": 0.082,
-  "y": 5.304,
+  "y": -7.791,
   "z": -0.225
  },
  "katana_of_carnage": {
@@ -3753,10 +3753,10 @@
  },
  "starlight_whip": {
   "class": "whip",
-  "fraction": 0.135,
+  "fraction": 0.246,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 11.791,
+  "y": 29.948,
   "z": 0.0
  },
  "starsplitter_hammer": {
@@ -5793,10 +5793,10 @@
  },
  "vassal_chain": {
   "class": "whip",
-  "fraction": 0.14,
+  "fraction": 0.21,
   "source": "gripxyz",
   "x": -0.765,
-  "y": 19.55,
+  "y": 31.633,
   "z": 0.0
  },
  "vassal_chain__drowsy_chain": {
@@ -6177,10 +6177,10 @@
  },
  "vassal_whip": {
   "class": "coilwhip",
-  "fraction": 0.219,
+  "fraction": 0.241,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 22.948,
+  "y": 8.862,
   "z": 0.0
  },
  "vassal_whip__hourglass_whip": {
@@ -6257,10 +6257,10 @@
  },
  "viper_whip": {
   "class": "coilwhip",
-  "fraction": 0.257,
+  "fraction": 0.23,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 14.647,
+  "y": 1.889,
   "z": 0.0
  },
  "void_origin_katana": {
@@ -6697,10 +6697,10 @@
  },
  "white_whip_of_welting": {
   "class": "whip",
-  "fraction": 0.278,
+  "fraction": 0.221,
   "source": "gripxyz",
   "x": -0.176,
-  "y": 10.491,
+  "y": 13.732,
   "z": 0.0
  },
  "willbreaker": {

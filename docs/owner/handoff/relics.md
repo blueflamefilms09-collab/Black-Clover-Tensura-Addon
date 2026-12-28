@@ -175,6 +175,11 @@
 - `tools/weaponkit/poles4.py` (python-built, not Blender); pictures `relics_hammers/whips_new.jpg`, `whips_in_hand.jpg`. At most 1500 quads. Not in the game.
 - To port: the chain / lash rigs (port_all RIG: vassal_chain, vassal_whip, starlight_whip, anheteps_sunscourge; its sunscourge now has three strands).
 
+### PORTED 2026-12-28 (owner: "Put the eight in"): whips and chains 215 to 222
+- Replaced looks (old ones stay under Classic Looks): junglethorn_whip, vassal_whip, viper_whip, anheteps_sunscourge, brokenbond, starlight_whip, vassal_chain, white_whip_of_welting.
+- Swing rigs rebuilt for vassal_chain (15 links), vassal_whip, starlight_whip, anheteps_sunscourge. build_swing.py: a rigid part named with a number ("bob3") stays in one piece.
+- The floating sparks / leaves / drops the old looks had are not on the new ones (they were not in the preview). Abilities unchanged. Forms of the Vassal chain and whip unchanged.
+
 ### ASKED 2026-12-28: abilities (owner)
 - "the abilities do need to be of high quality for the weapons on the par with ... the newer skill designs" and "remake their abilities to actually match either the anime ... manga ... webtoon ... or D&D weapon or whatever they're from."
 - State: relic abilities are mostly shared templates (Wave71Acts.execute / volley / brand ...) drawn with FxRelic rings and bursts. The bar is the baked follower effects (tools/followers/bake_fx.py, FollowerFx).

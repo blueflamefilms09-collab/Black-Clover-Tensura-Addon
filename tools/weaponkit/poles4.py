@@ -26,7 +26,12 @@ def links(w, P, r, wire, cols, part="chain"):
     s = np.r_[0, np.cumsum([np.linalg.norm(b - a) for a, b in zip(P, P[1:])])]; step = r * 1.5
     for i, u in enumerate(np.arange(step / 2, s[-1], step)):
         at = np.array([np.interp(u, s, [p[k] for p in P]) for k in range(3)]); d, q = along(P, int(np.searchsorted(s, u)))
-        w.ring3(at, d, q if i % 2 == 0 else Z_, r * 1.1, r * .68, wire, cols[i % len(cols)], part, 6)
+        u, v = d, q if i % 2 == 0 else Z_; side = nrm(np.cross(u, v)); ang = [2 * math.pi * (k + .5) / 6 for k in range(6)]
+        C = [at + u * r * 1.1 * math.cos(a) + v * r * .68 * math.sin(a) for a in ang]; out = [nrm(u * math.cos(a) / 1.1 + v * math.sin(a) / .68) for a in ang]
+        V = [[p + o * wire, p + side * wire, p - o * wire, p - side * wire] for p, o in zip(C, out)]     # shared corners: a link is one piece, so the chain rig can bend between links
+        for j in range(6):
+            for m, n in enumerate((out[j] + side, side - out[j], -out[j] - side, out[j] - side)):
+                w.face_([V[j][m], V[j][(m + 1) % 4], V[(j + 1) % 6][(m + 1) % 4], V[(j + 1) % 6][m]], max(1, int(round(r))), 1, cols[i % len(cols)], "steel", nrm(n), part, 0, i)
 
 
 def star(w, p, r, c, glow=220):
@@ -57,7 +62,7 @@ def vassal_whip():
     w.strip([(2, 6, 3), (8, 2, 4), (8, -7, 4.6), (13, -15, 3.6), (12, -23, 3)], 3.8, "5A3AA0")
     c = np.array((0, 47, 0.0)); disc(w, c, 8.4, 3.4, G, "hub", 0, 8); disc(w, c, 5.6, 4.2, D, "hub", 0, 8); disc(w, c, 3.2, 5.4, J, "gem", 220, 6)
     for k in range(8): t = math.pi / 4 * k; e = np.array((math.cos(t), math.sin(t), 0)); w.rod(c + e * 7.6, c + e * 10.6, 1.9, 1.3, "A87A24", "steel", "hub", 4)
-    P = spline([(0, 56), (0, 72), (14, 90), (24, 112), (14, 134), (-8, 138), (-22, 126), (-22, 112), (-12, 106)][:6] + [(-22, 130), (-26, 148), (-18, 164), (-2, 172)], 44); lash(w, P, 3.3, 1.5, (V_, "3A2A5C"))
+    P = spline([(0, 56), (0, 72), (14, 90), (24, 112), (14, 134), (-8, 138), (-22, 130), (-26, 148), (-18, 164), (-2, 172)], 44); lash(w, P, 3.3, 1.5, (V_, "3A2A5C"))
     for k in range(5, 42, 6): d, q = along(P, k); w.rod(P[k] - d * 1.3, P[k] + d * 1.3, 3.9 - k * .04, 3.9 - k * .04, G, "steel", "band", 8)
     d, q = along(P, len(P) - 1); b = P[-1]; disc(w, b + d * 2, 3.4, 2.6, G, "head", 0, 6); disc(w, b + d * 2, 1.8, 3.2, J, "gem", 220, 6)
     w.plate([(0, 3, 0, 0), (7, 6, 0, 0), (13, 4, 0, 0), (21, .2, 0, 0)], 1.8, W_, "steel", "head", 0, lambda v: b + d * (v[1] + 4) + q * v[0] + Z_ * v[2], 2, "FFFFFF")
@@ -92,12 +97,13 @@ def anheteps_sunscourge():
     w.hold(14, 36); w.tube("y", 0, -3, 2, 4.8, 4.4, G); w.ring3((0, -7, 0), X_, Y_, 4, 4, 1, G, "hub", 8); w.tube("y", 0, 56, 62, 3.6, 5.6, G)
     for s in (-1, 1):
         for k, (ang, l) in enumerate(((70, 15), (90, 13), (108, 10))): w.quill((s * 3, 58), s * ang, l, 2.4, B if k % 2 else G, L_, 1, k * .2 - .2, "wing")
-    disc(w, np.array((0, 65, 0.0)), 4.6, 3.4, Y, "gem", 200, 8)
+    disc(w, np.array((0, 65, 0.0)), 4.6, 3.4, Y, "gem", 200, 8); n = 0
     for pts, z, big in (([(-2, 68), (-15, 86), (-30, 100), (-38, 118), (-37, 134)], 1.5, 8), ([(0, 68), (2, 92), (-4, 116), (2, 140), (-2, 162)], -1.5, 10), ([(2, 68), (16, 84), (32, 94), (40, 112), (34, 128)], .0, 8)):
         P = [p + Z_ * z for p in spline(pts, 18)]; lash(w, P, 1.5, 1, (Y,), "plain", glow=170, sides=4)
-        for k in (4, 9, 13): disc(w, P[k], 4.6, 1.5, G, "bead", 0, 6); disc(w, P[k], 2.2, 2, L_, "gem", 210, 4)
-        c = P[-1] + along(P, len(P) - 1)[0] * big * .6; disc(w, c, big * .78, 1.8, G, "head", 0, 10); disc(w, c, big * .42, 2.6, Y, "gem", 220, 8)
-        for k in range(8): t = 2 * math.pi * k / 8; e = np.array((math.cos(t), math.sin(t), 0)); w.rod(c + e * big * .7, c + e * big * (1.28 if k % 2 == 0 else 1.05), 1.5, .15, Y, "steel", "ray", 4)
+        for k in (4, 9, 13): disc(w, P[k], 4.6, 1.5, G, "bob%d" % n, 0, 6); disc(w, P[k], 2.2, 2, L_, "bob%d" % n, 210, 4); n += 1
+        c = P[-1] + along(P, len(P) - 1)[0] * big * .6; disc(w, c, big * .78, 1.8, G, "bob%d" % n, 0, 10); disc(w, c, big * .42, 2.6, Y, "bob%d" % n, 220, 8)
+        for k in range(8): t = 2 * math.pi * k / 8; e = np.array((math.cos(t), math.sin(t), 0)); w.rod(c + e * big * .7, c + e * big * (1.28 if k % 2 == 0 else 1.05), 1.5, .15, Y, "steel", "bob%d" % n, 4)
+        n += 1
     return tall(w)
 
 
