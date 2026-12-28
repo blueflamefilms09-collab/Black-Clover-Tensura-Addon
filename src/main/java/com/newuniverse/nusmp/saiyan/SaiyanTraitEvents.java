@@ -50,7 +50,7 @@ final class SaiyanTraitEvents {
             Set<String> has = owned(p);
             if (!has.isEmpty()) {
                 Fight f = fight(p);
-                e.setAmount((float) (e.getAmount() * SaiyanTraits.dealt(has, p.getHealth() / p.getMaxHealth(), e.getEntity().getMaxHealth() > p.getMaxHealth(),
+                e.setAmount(SaiyanCombat.raised(e, SaiyanTraits.dealt(has, p.getHealth() / p.getMaxHealth(), e.getEntity().getMaxHealth() > p.getMaxHealth(),
                         e.getSource().getDirectEntity() == p, f.last - f.start)));
             }
         }

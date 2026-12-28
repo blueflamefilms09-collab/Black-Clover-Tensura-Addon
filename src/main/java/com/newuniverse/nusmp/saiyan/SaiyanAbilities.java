@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.saiyan;
 
 import com.newuniverse.nusmp.avatar.FtbTeamHelper;
+import com.newuniverse.nusmp.NUGameRules;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.particle.fx.Fx;
 import com.newuniverse.nusmp.particle.fx.FxOld;
@@ -38,9 +39,10 @@ final class SaiyanAbilities {
 
     /** May this creature be hit by the Saiyan's Ki at all (foes only, teams and the players setting respected, protected places respected)? */
     static boolean allowed(ServerPlayer p, LivingEntity t) {
-        if (t == p || !t.isAlive() || t.isSpectator() || !SongTargets.isFoe(p, t)) return false;
-        if (t instanceof Player o) {
-            if (!SaiyanConfig.hitPlayers()) return false;
+        if (t == p || !t.isAlive() || t.isSpectator()) return false;
+        if (!(t instanceof Player)) return SongTargets.isFoe(p, t);
+        if (t instanceof Player o) {          // not the song rule: to a song every player without a team is a friend, so no Ki attack could hit one
+            if (!SaiyanConfig.hitPlayers() || o.isCreative() || p.isAlliedTo(o) || !p.canHarmPlayer(o)) return false;
             if (FtbTeamHelper.sameTeam(p.getUUID(), o.getUUID())) return false;
             if (!p.serverLevel().mayInteract(p, o.blockPosition())) return false;
         }
@@ -132,8 +134,12 @@ final class SaiyanAbilities {
      * A martial technique's blow ({@code raw} already carries the strength and form bonuses): through the balance law, dealt as the Saiyan's own attack (so it counts as a martial hit for the kill
      * rules) with the bonus of the damage event switched off, and with the hurt cool-down cleared so the timed parts of a combo are not eaten by it.
      */
-    static float hurtBlow(ServerPlayer p, LivingEntity t, double raw, double mastery) {
+    static float hurtBlow(ServerPlayer p, LivingEntity t, double raw, double mastery) { return hurtBlow(p, t, raw, mastery, 1.0); }
+
+    /** The same for one blow of a rush: {@code share} is its part of what one hit may take from a player, so a whole rush can not kill a healthy player with one press. */
+    static float hurtBlow(ServerPlayer p, LivingEntity t, double raw, double mastery, double share) {
         float dmg = BalanceLaw.damage(p, t, (float) Math.max(0.0, raw), mastery);
+        if (t instanceof Player) dmg = (float) Math.min(dmg, t.getMaxHealth() * NUGameRules.pvpHitCap(t.level()) * share);
         if (dmg <= 0.01f) return 0f;
         SaiyanCombat.skipBonus = true;
         try {

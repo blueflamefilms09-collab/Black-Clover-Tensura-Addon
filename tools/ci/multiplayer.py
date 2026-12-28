@@ -3,7 +3,8 @@
 
 Starts runClient and runServer once through Gradle only to copy their launch commands (one Gradle per game would not fit in memory), then starts one server and three clients, each in its own
 folder under run/mp. The server is driven over RCON; a client acts on "MP|word|argument" messages and logs what its player sees (client/debug/MultiShots.java). Needs a display and about 12 GB of memory:
-  xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/ci/multiplayer.py
+  xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/ci/multiplayer.py          (wishes, evolving, tails)
+  the same with the word "fight" at the end                                              (Saiyan against Saiyan)
 TerraBlender (LIBRARIES.md, "Dev client note") must lie in run/client/mods and run/server/mods.
 Exit code 1 when a check fails. Pictures: run/mp/<name>/clientshot/.
 """
@@ -263,6 +264,179 @@ def play(g):
     print("MP server ticks: " + g.cmd("tick query").replace("\n", " "), flush=True)
 
 
+FORMS = {"saiyan": "false_super_saiyan", "elite_saiyan": "super_saiyan", "super_saiyan_blood": "super_saiyan_3", "primal_saiyan": "super_saiyan_4", "legendary_saiyan": "legendary_super_saiyan",
+         "divine_saiyan": "perfected_super_saiyan_blue", "primal_king": "super_saiyan_4_limit_breaker", "true_legendary": "legendary_super_saiyan_full_power", "ultra_instinct_saiyan": "true_ultra_instinct",
+         "ultra_ego_saiyan": "ultra_ego", "half_saiyan": "super_saiyan_2", "hidden_potential_saiyan": "ultimate_saiyan", "beast_saiyan": "beast"}
+MOVES = {"saiyan": ["saiyan_ki_blast"], "elite_saiyan": ["saiyan_ki_barrage", "sig_galick_gun"], "super_saiyan_blood": ["saiyan_kamehameha"], "primal_saiyan": ["saiyan_meteor_rush", "sig_big_bang"],
+         "legendary_saiyan": ["saiyan_breaker", "sig_eraser_cannon"], "divine_saiyan": ["sig_god_kamehameha"], "primal_king": ["saiyan_dragon_fist", "sig_final_flash"],
+         "true_legendary": ["saiyan_ki_sphere", "sig_gigantic_meteor"], "ultra_instinct_saiyan": ["sig_silver_kamehameha"], "ultra_ego_saiyan": ["sig_hakai"], "half_saiyan": ["sig_masenko"],
+         "hidden_potential_saiyan": ["saiyan_rush", "sig_father_son"], "beast_saiyan": ["saiyan_ki_wave", "sig_beast_cannon"]}
+HOLD = ("saiyan_kamehameha", "saiyan_ki_wave")
+CAP = 0.40                                               # animeMultiversePvpHitCapPercent: the most one hit may take from a player
+
+
+TIER = [("true_legendary primal_king ultra_instinct_saiyan ultra_ego_saiyan beast_saiyan", 2_000_000, 5_000_000), ("primal_saiyan legendary_saiyan divine_saiyan hidden_potential_saiyan", 450_000, 1_000_000),
+        ("super_saiyan_blood", 200_000, 400_000), ("elite_saiyan", 60_000, 10_000), ("saiyan half_saiyan", 20_000, 1_000)]
+
+
+def become(g, name, step):
+    """The step, with the energy (half aura, half magicule) and the Battle Power a real player has there."""
+    ep, bp = next((e, b) for steps, e, b in TIER if step in steps.split())
+    g.cmd("tensura edit stat %s magicule current set 1000" % name, "tensura edit stat %s aura current set 1000" % name)          # more than the maximum is Magicule Poison
+    g.cmd("saiyan tree set %s %s" % (name, step), "saiyan tree fill " + name, "saiyan awaken " + name, "saiyan bp %s set %d" % (name, bp),
+          "tensura edit stat %s aura max set %d" % (name, ep // 2), "tensura edit stat %s magicule max set %d" % (name, ep // 2))
+
+
+def ready(g):
+    """Ana and Ben face to face, healthy, with full energy and no waits."""
+    g.cmd("tp Ana 150.5 -60 150.5 0 5", "tp Ben 150.5 -60 153.5 180 5")
+    for n in ("Ana", "Ben"):
+        g.cmd("effect clear " + n, "effect give %s minecraft:instant_health 1 10 true" % n, "skilltest cooldowns " + n, "skilltest refill " + n, "tensura edit stat %s aura current set max" % n)
+    time.sleep(0.6)
+
+
+def hurts(g, name, since):
+    """The health this player's screen lost, tick by tick, as shares of the full health."""
+    return [float(a) / float(b) for a, b in re.findall(r"mp hurt ([\d.E-]+) of ([\d.]+)", g.clients[name].text()[since:])]
+
+
+def strike(g, move, wait=1.8):
+    """Ana uses the move on Ben once; what Ben loses. "hit" is a bare fist."""
+    ready(g)
+    t = g.mark()["Ben"]
+    if move == "hit":
+        g.tell("Ana", "hit", "Ben")
+    else:
+        g.tell("Ana", "press", move)
+        if move in HOLD:
+            time.sleep(2.2)
+            g.tell("Ana", "release", move)
+    time.sleep(wait)
+    return hurts(g, "Ben", t)
+
+
+def fight(g):
+    g.cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "gamerule doWeatherCycle false", "time set noon", "difficulty easy", "gamerule naturalRegeneration false", "gamerule keepInventory true")
+    for n in ("Ana", "Ben"):
+        g.cmd("gamemode survival " + n, "clear " + n)
+    g.cmd("gamemode spectator Cara", "tp Cara 157.5 -58.5 152 90 10")
+
+    for n in ("Ana", "Ben"):
+        check("0b" in g.cmd("data get entity %s Invulnerable" % n), n + " chose a race and can be hurt")
+
+    # every damaging move of every step, base form and best form, against a Saiyan of the same step
+    for step, moves in MOVES.items():
+        for form in ("", FORMS[step]):
+            for n in ("Ana", "Ben"):
+                become(g, n, step)
+            if form:
+                g.cmd("saiyan unlock Ana " + form)
+                g.cmd("execute as Ana run saiyan form " + form)
+                time.sleep(1)
+            for move in moves + ["hit"]:
+                lost = []
+                for _ in range(6):                       # a dodge is luck: try again
+                    lost = strike(g, move)
+                    if lost:
+                        break
+                    time.sleep(3)
+                what = "%s, %s, %s" % (step, form or "base", move)
+                print("MP DATA %s: hits %s, together %.0f%%" % (what, ["%.0f%%" % (100 * x) for x in lost], 100 * sum(lost)), flush=True)
+                check(bool(lost), what + " hurts the other Saiyan", "no damage in 6 tries")
+                check(not lost or max(lost) <= CAP + 0.01, what + " takes at most 40% in one hit", "%.0f%%" % (100 * max(lost or [0])))
+                check(sum(lost) <= CAP * 1.25, what + " is no kill with one press", "%.0f%%" % (100 * sum(lost)))
+            if form:
+                g.cmd("execute as Ana run saiyan form base")
+
+    # team mates
+    become(g, "Ana", "primal_king")
+    become(g, "Ben", "primal_king")
+    g.cmd("team add kin", "team modify kin friendlyFire false", "team join kin Ana", "team join kin Ben")
+    for move in ("saiyan_ki_blast", "saiyan_ki_barrage", "saiyan_kamehameha", "saiyan_meteor_rush", "saiyan_dragon_fist", "sig_galick_gun", "sig_big_bang", "sig_final_flash", "hit"):
+        lost = strike(g, move, 1.2)
+        check(not lost, "a team mate is not hurt by " + move, lost)
+    g.cmd("team remove kin")
+
+    # the defensive moves
+    become(g, "Ana", "ultra_ego_saiyan")
+    become(g, "Ben", "ultra_ego_saiyan")
+    ready(g)
+    t = g.mark()
+    g.tell("Ben", "press", "saiyan_counter")
+    time.sleep(0.3)
+    g.tell("Ana", "hit", "Ben")
+    time.sleep(1.5)
+    check(bool(hurts(g, "Ana", t["Ana"])), "Counter answers a player's blow", hurts(g, "Ben", t["Ben"]))
+    become(g, "Ana", "elite_saiyan")
+    become(g, "Ben", "half_saiyan")
+    bare = strike(g, "saiyan_ki_blast")
+    time.sleep(3)
+    ready(g)
+    t = g.mark()
+    g.tell("Ben", "press", "saiyan_ki_barrier")
+    time.sleep(0.4)
+    g.tell("Ana", "press", "saiyan_ki_blast")
+    time.sleep(1.5)
+    check(sum(hurts(g, "Ben", t["Ben"])) < sum(bare), "Ki Barrier soaks a Ki Blast", (bare, hurts(g, "Ben", t["Ben"])))
+
+    def walked():
+        ready(g)
+        z = lambda: float(re.search(r"([-\d.]+)d", g.cmd("data get entity Ben Pos[2]")).group(1))
+        g.cmd("tp Ben 150.5 -60 156.5 0 5")
+        return z
+
+    become(g, "Ana", "divine_saiyan")
+    become(g, "Ben", "divine_saiyan")
+    z = walked()
+    g.tell("Ana", "press", "saiyan_god_bind")
+    time.sleep(0.3)
+    a = z()
+    g.tell("Ben", "walk", "on")
+    time.sleep(0.8)
+    held = z() - a
+    g.tell("Ben", "walk", "off")
+    time.sleep(6)
+    z = walked()
+    a = z()
+    g.tell("Ben", "walk", "on")
+    time.sleep(0.8)
+    free = z() - a
+    g.tell("Ben", "walk", "off")
+    check(held < free * 0.5, "God Bind holds a player", "bound %.1f blocks, free %.1f blocks" % (held, free))
+    time.sleep(5)
+
+    # a real fight, both sides with everything, until one falls
+    become(g, "Ana", "primal_king")
+    become(g, "Ben", "ultra_ego_saiyan")
+    ready(g)
+    t, start, n = g.mark(), time.time(), 0
+    own = {"Ana": ["saiyan_ki_blast", "sig_galick_gun", "saiyan_ki_barrage", "sig_big_bang", "sig_final_flash", "saiyan_meteor_rush", "saiyan_dragon_fist"],
+           "Ben": ["saiyan_ki_blast", "sig_galick_gun", "saiyan_ki_barrage", "sig_god_kamehameha", "saiyan_counter", "sig_hakai"]}
+    fell = []
+    while not fell and time.time() - start < 90:
+        g.cmd("tp Ana 150.5 -60 150.5 0 5", "tp Ben 150.5 -60 153.5 180 5")          # the blows throw them apart
+        time.sleep(0.2)
+        for a, b in (("Ana", "Ben"), ("Ben", "Ana")):
+            g.tell(a, "press", own[a][n % len(own[a])])
+            g.tell(a, "hit", b)
+        n += 1
+        if n <= 4:
+            time.sleep(0.15)
+            g.tell("Cara", "shot", "fight_%d" % n)
+        time.sleep(0.6)
+        fell = [x for x in ("Ana", "Ben") if g.heard(x, "mp died", t[x])]
+    print("MP DATA duel: %s fell after %.0f s" % (" and ".join(fell) or "nobody", time.time() - start), flush=True)
+    for x in ("Ana", "Ben"):
+        print("MP DATA duel: %s lost %s" % (x, ["%.0f%%" % (100 * h) for h in hurts(g, x, t[x])]), flush=True)
+    check(bool(fell), "the duel ends")
+    time.sleep(3)
+    g.tell("Cara", "shot", "fight_end")
+    ready(g)
+    time.sleep(3)
+    g.settled("after the duel", {"Ana": "primal_king", "Ben": "ultra_ego_saiyan"})
+    print("MP server ticks: " + g.cmd("tick query").replace("\n", " "), flush=True)
+
+
 def main():
     shutil.rmtree(MP, ignore_errors=True)
     os.makedirs(MP)
@@ -295,7 +469,7 @@ def main():
                 raise SystemExit("%s did not join, see %s" % (n, clients[n].log))
             print("MP %s joined" % n, flush=True)
         time.sleep(8)
-        play(g)
+        (fight if "fight" in sys.argv else play)(g)
     finally:
         for c in clients.values():
             c.proc.kill()

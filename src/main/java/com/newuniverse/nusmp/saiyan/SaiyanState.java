@@ -188,6 +188,9 @@ public final class SaiyanState {
         return t == null ? 0 : Math.max(0, t - now);
     }
 
+    /** Admin: every wait is over. */
+    public void clearCooldowns() { readyAt.clear(); }
+
     public void startCooldown(String kind, long now, int ticks) {
         if (readyAt.size() >= MAX_COOLDOWNS && !readyAt.containsKey(kind)) {
             readyAt.values().removeIf(t -> t <= now);
