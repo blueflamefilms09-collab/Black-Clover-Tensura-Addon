@@ -47,7 +47,7 @@ def greed():                                                              # two 
         curve(w, [(-9, T + u * 14), (2, T + u * 15), (17, T + u * 13), (23, T + u * 20)], 3.6, "4A3A58", "taper", "FF5AA8", 3.4)        # crossguard
         w.gem(T + u * 15, 6, "FF5AA8", "FFD0E8", x=3)
     cord(w, -16, 96, "FF8AC8", "FF5AA8"); handle(w, "4A1C28", "4A3A58", half=10)
-    orb(w, T, 4.5, "FF5AA8", x=9)
+    two(w, 9, T, "eye", "FF5AA8", 1.8, 230, 5.4)
     return done(w, "FF8AC8", "FF5AA8")
 
 
@@ -90,7 +90,7 @@ def _legendary(w, frame, inner, glow, gem):                               # the 
 
 
 def legendary():
-    w = new(14, "star", "9FD8FF"); _legendary(w, "E8F0FC", "4A78D8", "8FC8FF", "50E8A0")
+    w = new(14, "star", "9FD8FF"); _legendary(w, "E8F0FC", "4A78D8", "8FC8FF", "FFC030")
     cord(w, -17, 93, "E8F4FF", "8FC8FF"); handle(w, "2A3A7A")
     return done(w, "E8F4FF", "8FC8FF")
 
