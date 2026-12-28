@@ -514,7 +514,7 @@ public final class ThunderFlow {
         if ((int) inst.seed != mine) for (Mark o : MARKS.values())                                  // two cats, one prey: your own mark, else the newest
             if (o != k && o.lost < 0 && !o.inst.done() && o.inst.payload.followEntity() == id && ((int) o.inst.seed == mine || o.inst.age() < inst.age())) return;
         Vec3 mid = k.at.add(0, PredatorMark.MIDDLE * k.foe, 0), way = ctx.camPos.subtract(mid);
-        float far = (float) way.length(), want = Math.min(1.4f * k.wide + 0.3f, far - 0.6f);
+        float far = (float) way.length(), want = Math.min(1.4f * k.wide + 0.3f, far - 0.9f);
         if (far < 0.7f) return;
         float deep = Math.max(0.05f, Math.min(want, (float) free(ctx.level, mid, way.scale(1 / far), want + 0.15, want + 0.15) - 0.12f));
         PredatorMark.foe = k.foe; PredatorMark.deep = deep;
@@ -524,7 +524,7 @@ public final class ThunderFlow {
         int nth = marks++;
         FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth < 2 ? 1f : nth < 6 ? 0.5f : 0.2f) * far(far));
         PredatorMark.draw(FlowDraw.MESH, k.pieces, k.fresh, t, k.lost < 0 ? -1 : t - k.lost, ctx.level.getGameTime() % 24000 + ctx.partialTick);
-        FlowDraw.put(AT, buf);
+        FlowDraw.put(AT, buf, 6);
     }
 
     private static Entity lent;
