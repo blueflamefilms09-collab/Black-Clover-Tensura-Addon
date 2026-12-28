@@ -65,6 +65,19 @@ Every step is a release of its own that can be played.
 5. The other five new puzzle kinds and the escape rooms.
 6. Bosses in groups, each one shown first.
 
+## Inspiration the owner named (2026-12-28): Tensura Dungeons Unbound
+Owner: "For my dungeons redesigns, I want you to take inspiration from this mod." [CurseForge page](https://www.curseforge.com/minecraft/mc-mods/tensura-dungeons-unbound), read on 2026-12-28. All Rights Reserved: ideas only, never its files,
+buildings or textures. The page text was read; its gallery pictures could not be loaded, so nothing here is about how it looks.
+
+| What its page says | Ours today | Proposal (not approved yet) |
+|---|---|---|
+| Rooms lock on entry and open when their objective is done | Rooms lock for monster waves (`lockdown`) | More kinds of objective for a locked room: beat the waves, hold a circle, break the crystals, survive a time, kill the marked elite |
+| Modifiers change every run | Hard and cursed paths carry a penalty | One modifier for each stretch of ten floors, said on the sign at the start, changing the monsters or the room and not only the player |
+| Elites and bosses from across the series | Own monsters, elites, a boss every 10th floor | Goes with monster groups 1 to 4 and the boss groups |
+| Over 300 structure possibilities | 704 room pieces, but many feel alike | No more pieces: redo looks per theme so a theme is known at first sight |
+| A colosseum in the open world leads to the hub | Rifts and gateways | An own landmark as the entrance, not a colosseum |
+| Subordinates fight along | not checked | Check that followers and subordinates go through locks and stairs with their owner |
+
 ## Cost and testing
 - No new work every tick for the whole dungeon: forks and penalties are read once a second per player on a floor; clues are at most three blocks a puzzle; monster numbers a floor do not go up.
 - Admin commands with step 1: go to any floor, pick a path, set or clear a penalty. With step 3: start any puzzle kind, show its clues. Existing: `/multiverse mega goal key`, `/multiverse mega goal answers`.
