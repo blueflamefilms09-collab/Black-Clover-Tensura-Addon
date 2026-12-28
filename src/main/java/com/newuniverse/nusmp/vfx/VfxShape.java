@@ -593,7 +593,7 @@ public enum VfxShape {
     BLACK_THUNDER_FANG,
     BLACK_THUNDER_ARC,
     // ---- Black Cat race skills, same layer: CAT_REFLEX the after-image of a dodge (to = the attacker), CAT_SHADOW_PROWL the shadow closing over her (follows her; power = the seconds unseen; power 0 = her first blow out of it: from = the foe's feet, follows the foe, seed = her id), CAT_PREDATOR_MARK (follows the foe; power = pieces of the paw + its height / 10, seed = the cat's id; it lasts as long as the mark; power 0 = the last prey is free),
-    // CAT_STORM_CHARGE (follows, power = charges), CAT_CELESTIAL_ROAR (power = range / 8), CAT_SOVEREIGN_DOMAIN (follows, power = range / 10), CAT_SOVEREIGN_STRIKE (from = the foe's feet, to = the caster).
+    // CAT_STORM_CHARGE (follows, power = charges; below 0 = so many are let go: to = the middle of the foe, seed = its id), CAT_CELESTIAL_ROAR (power = range / 8), CAT_SOVEREIGN_DOMAIN (follows, power = range / 10), CAT_SOVEREIGN_STRIKE (from = the foe's feet, to = the caster).
     CAT_REFLEX,
     CAT_SHADOW_PROWL,
     CAT_PREDATOR_MARK,

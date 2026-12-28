@@ -183,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
+                stage = "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -593,13 +593,31 @@ public final class ClientShot {
             case 1500 -> { shot(mc, "tower_20_roads_three"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads full off", "multiverse wizard choice @s"); stage = 1501; wait = 40; }      // 7.57.0: the roads an admin left open
             case 1501 -> { shot(mc, "tower_21_roads_two"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads only chosen", "multiverse wizard choice @s"); stage = 1502; wait = 40; }
             case 1502 -> { shot(mc, "tower_22_roads_one"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads all"); stage = 1700; wait = 20; }
+            case 2000 -> {      // a real floor: the sign of its rule and a room locked with each goal (commit token [shot-goals])
+                mc.setScreen(null); mc.options.hideGui = false; mc.options.setCameraType(CameraType.FIRST_PERSON);
+                towerCmd(mc, p, "gamemode creative @s", "gamerule sendCommandFeedback false", "effect give @s minecraft:night_vision infinite 0 true", "effect give @s minecraft:resistance infinite 255 true", "difficulty normal", "gamerule doMobSpawning false", "clear @s", "multiverse mega expand holy");
+                goalTries = 0; stage = 2001; wait = 100;
+            }
+            case 2001 -> { goalRoom(mc, p, true); stage = goalTries++ < 30 && !p.level().dimension().location().getPath().equals("mega_dungeon") ? 2001 : 2002; wait = 100; }
+            case 2002 -> { shot(mc, "goal_01_sign"); towerCmd(mc, p, "gamemode survival @s"); goalRoom(mc, p, false); stage = 2003; wait = 80; }
+            case 2003 -> { towerCmd(mc, p, "multiverse mega lockdown goal hold"); stage = 2020; wait = 40; }
+            case 2020 -> { goalLook(mc, p); stage = 2004; wait = 30; }
+            case 2004 -> { shot(mc, "goal_02_hold"); onServer(mc, p, sp -> { var g = com.newuniverse.nusmp.labyrinth.mega.lockdown.LockdownDirector.goalSpots(sp.serverLevel(), sp.blockPosition()); if (!g.isEmpty()) sp.connection.teleport(g.get(0).getX() + 0.5, g.get(0).getY(), g.get(0).getZ() + 0.5, 0, 45); }); stage = 2005; wait = 60; }
+            case 2005 -> { shot(mc, "goal_03_hold_inside"); stage = 2006; wait = 420; }
+            case 2006 -> { shot(mc, "goal_04_hold_done"); towerCmd(mc, p, "multiverse mega lockdown release", "effect clear @s minecraft:poison", "kill @e[type=!player,distance=..48]"); goalRoom(mc, p, false); stage = 2007; wait = 60; }
+            case 2007 -> { towerCmd(mc, p, "multiverse mega lockdown goal crystals"); stage = 2008; wait = 30; }
+            case 2008 -> { goalLook(mc, p); stage = 2009; wait = 30; }
+            case 2009 -> { shot(mc, "goal_05_crystals"); towerCmd(mc, p, "multiverse mega lockdown release"); goalRoom(mc, p, false); stage = 2010; wait = 60; }
+            case 2010 -> { towerCmd(mc, p, "multiverse mega lockdown goal hunt"); stage = 2011; wait = 60; }
+            case 2011 -> { shot(mc, "goal_06_hunt"); goalLook(mc, p); stage = 2012; wait = 30; }
+            case 2012 -> { shot(mc, "goal_07_hunt_side"); stage = 99; wait = 20; }
             case 1800 -> {      // the five new puzzles of 7.68.0 on a bare floor in the dungeon's dimension (commit token [shot-puzzles])
                 mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON);
                 towerCmd(mc, p, "gamemode creative @s", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "execute in anime_multiverse:mega_dungeon run tp @s 6400000 66 6400000 0 90", "effect give @s minecraft:night_vision infinite 0 true");
                 puzzleView(mc, p, 0, 1, 180, 0);      // the dimension is empty here: without flying the player falls into the void and wakes up in another world
                 stage = 1801; wait = 200;
             }
-            case 1801 -> { towerCmd(mc, p, "fill ~-22 64 ~-22 ~22 64 ~22 minecraft:stone_bricks", "fill ~-22 65 ~-22 ~22 80 ~22 minecraft:air", "tp @s 6400000.5 65 6400000.5 180 0"); stage = 1802; wait = 60; }
+            case 1801 -> { towerCmd(mc, p, "fill ~-22 62 ~-22 ~22 64 ~22 minecraft:stone_bricks", "fill ~-22 65 ~-22 ~22 80 ~22 minecraft:air", "tp @s 6400000.5 65 6400000.5 180 0"); stage = 1802; wait = 60; }
             case 1802 -> { towerCmd(mc, p, "multiverse mega puzzle clear", "multiverse mega puzzle apply ice_path here"); puzzleView(mc, p, 9, 9, 180, 48); stage = 1803; wait = 50; }
             case 1803 -> { shot(mc, "puzzle_01_ice_path"); puzzleView(mc, p, 0, 14, 180, 90); stage = 1804; wait = 30; }
             case 1804 -> { shot(mc, "puzzle_02_ice_path_above"); puzzleView(mc, p, 0, 0, 180, 0); stage = 1805; wait = 20; }
@@ -1429,6 +1447,66 @@ public final class ClientShot {
             if (a == null) { say("tower: none stands here"); return; }
             sp.getAbilities().flying = true; sp.onUpdateAbilities();
             sp.connection.teleport(a.getX() + x, a.getY() + y, a.getZ() + z, yaw, pitch);
+        });
+    }
+
+    private static int goalTries;
+
+    /** Scene 2000: the player on the landing of the first finished floor, looking at its sign, or in the middle of its biggest hall. */
+    private static void goalRoom(Minecraft mc, net.minecraft.world.entity.player.Player p, boolean landing) {
+        onServer(mc, p, sp -> {
+            var level = com.newuniverse.nusmp.labyrinth.mega.MegaDungeon.level(sp.server);
+            for (var s : com.newuniverse.nusmp.labyrinth.mega.MegaData.get(sp.server).sectors()) {
+                if (level == null || !s.isFloor() || !com.newuniverse.nusmp.labyrinth.mega.gen.SectorGenerator.playable(s)) continue;
+                if (landing) {
+                    var pad = com.newuniverse.nusmp.labyrinth.mega.gen.SectorGenerator.padOf(s);
+                    if (pad == null) continue;
+                    sp.teleportTo(level, pad.getX() + 0.5, pad.getY(), pad.getZ() + 0.5, 0, 25);
+                    com.newuniverse.nusmp.labyrinth.mega.floors.FloorTracker.check(sp);
+                    for (var c : net.minecraft.core.BlockPos.betweenClosed(pad.offset(-4, 0, -4), pad.offset(4, 0, 4))) if (level.getBlockState(c).is(net.minecraft.world.level.block.Blocks.WARPED_SIGN)) goalFace(sp, c);
+                    return;
+                }
+                com.newuniverse.nusmp.labyrinth.mega.Room best = null;
+                for (var r : s.rooms) if (r.kind == com.newuniverse.nusmp.labyrinth.mega.RoomKind.HALL && (best == null || goalArea(r) > goalArea(best))) best = r;
+                if (best == null) { say("goals: no hall on floor " + s.firstFloor()); return; }
+                say("goals: hall " + best.template);
+                var c = best.center().atY(best.box.minY() + com.newuniverse.nusmp.labyrinth.mega.MegaGrid.FLOOR_ROW + 1);
+                level.getChunk(c);
+                net.minecraft.core.BlockPos at = null;
+                for (var q : net.minecraft.core.BlockPos.withinManhattan(c, 9, 0, 9)) if (goalStand(level, q)) { at = q.immutable(); break; }
+                if (at == null) { say("goals: nowhere to stand"); return; }
+                sp.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 25);
+                sp.clearFire();
+                return;
+            }
+        });
+    }
+
+    private static int goalArea(com.newuniverse.nusmp.labyrinth.mega.Room r) { return (r.box.maxX() - r.box.minX()) * (r.box.maxZ() - r.box.minZ()); }
+
+    private static boolean goalStand(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos q) {
+        return level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir() && level.getBlockState(q.below()).isFaceSturdy(level, q.below(), net.minecraft.core.Direction.UP);
+    }
+
+    private static void goalFace(net.minecraft.server.level.ServerPlayer sp, net.minecraft.core.BlockPos at) {
+        sp.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, net.minecraft.world.phys.Vec3.atCenterOf(at));
+    }
+
+    /** Six blocks away from the circle or the first crystal, or from where the player stands, looking back at it. */
+    private static void goalLook(Minecraft mc, net.minecraft.world.entity.player.Player p) {
+        onServer(mc, p, sp -> {
+            var level = sp.serverLevel();
+            net.minecraft.core.BlockPos at = sp.blockPosition();
+            var spots = com.newuniverse.nusmp.labyrinth.mega.lockdown.LockdownDirector.goalSpots(level, at);
+            say("goals: spots " + spots);
+            if (!spots.isEmpty()) at = spots.get(0);
+            for (int[] d : new int[][] {{0, 6}, {0, -6}, {6, 0}, {-6, 0}, {0, 4}, {0, -4}, {4, 0}, {-4, 0}}) {
+                var to = at.offset(d[0], 0, d[1]);
+                if (!goalStand(level, to)) continue;
+                sp.connection.teleport(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, 0, 0);
+                break;
+            }
+            goalFace(sp, at);
         });
     }
 

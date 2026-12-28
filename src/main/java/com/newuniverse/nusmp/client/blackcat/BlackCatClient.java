@@ -56,7 +56,7 @@ public final class BlackCatClient {
     private static final Map<Integer, Parts> CACHE = new HashMap<>();
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "textures/entity/black_cat_parts.png");
 
-    private record Parts(ModelPart head, ModelPart body, List<ModelPart> ears, List<ModelPart> tail, List<Float> earRest) {}
+    record Parts(ModelPart head, ModelPart body, List<ModelPart> ears, List<ModelPart> tail, List<Float> earRest) {}
 
     @SubscribeEvent
     static void setup(FMLClientSetupEvent e) {
@@ -109,7 +109,7 @@ public final class BlackCatClient {
     }
 
     /** Ears go on the head, the tail chain on the body; Bedrock y is up from the feet, vanilla y is down. A positive x rotation lifts the far end in both. */
-    private static Parts bake(int step, JsonObject root) {
+    static Parts bake(int step, JsonObject root) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition head = mesh.getRoot().addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
         PartDefinition body = mesh.getRoot().addOrReplaceChild("body", CubeListBuilder.create(), PartPose.ZERO);
@@ -153,7 +153,7 @@ public final class BlackCatClient {
         return new Parts(baked.getChild("head"), baked.getChild("body"), ears, tail, earRest);
     }
 
-    private static float[] vec(JsonObject o, String key) {
+    static float[] vec(JsonObject o, String key) {
         JsonArray a = o.getAsJsonArray(key);
         return new float[]{a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat()};
     }
@@ -170,12 +170,13 @@ public final class BlackCatClient {
         }
     }
 
-    private static final class Layer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
+    static final class Layer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
         Layer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) { super(parent); }
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float swing, float swingAmount, float partial, float age, float yaw, float pitch) {
             Integer step = STEPS.get(p.getUUID());
+            if (step != null) { pose.pushPose(); getParentModel().body.translateAndRotate(pose); com.newuniverse.nusmp.vfx.client.flow.ThunderFlow.body(p, pose); pose.popPose(); }      // the tails of Storm Charge hang on it
             if (step == null || p.isInvisible() || !shown() || Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(p.position()) > 64 * 64) return;
             Parts parts = parts(step);
             if (parts.head() == null) return;
@@ -183,13 +184,22 @@ public final class BlackCatClient {
             float t = (age + (p.getUUID().hashCode() & 127)) % 110;
             float twitch = t < 8 ? (float) Math.sin(t / 8 * Math.PI) * 0.22F : 0;
             CatSway s = SWAYS.get(p.getUUID());
-            float lay = s == null ? 0 : s.ear(partial), seat = s == null ? 0 : s.seat(partial), prone = s == null ? 0 : s.prone(partial);
+            float lay = s == null ? 0 : s.ear(partial);
             for (int i = 0; i < parts.ears().size(); i++) {
                 ModelPart ear = parts.ears().get(i);
                 ear.zRot = (twitch + lay * 0.5F) * parts.earRest().get(i);
                 ear.xRot = -lay;                                     // laid back by the wind of a run or a fall, and they spring up again
             }
-            float amount = 0.04F + Math.min(1, swingAmount) * 0.06F;
+            swing(parts, s, swing, swingAmount, partial, age);
+            VertexConsumer buf = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+            int overlay = LivingEntityRenderer.getOverlayCoords(p, 0);
+            draw(pose, buf, getParentModel().head, parts.head(), light, overlay);
+            draw(pose, buf, getParentModel().body, parts.body(), light, overlay);
+        }
+
+        /** Sways the tail chain (also the Saiyan tail). */
+        static void swing(Parts parts, CatSway s, float swing, float swingAmount, float partial, float age) {
+            float amount = 0.04F + Math.min(1, swingAmount) * 0.06F, seat = s == null ? 0 : s.seat(partial), prone = s == null ? 0 : s.prone(partial);
             int n = parts.tail().size();
             for (int i = 0; i < n; i++) {
                 int third = Math.min(2, i * 3 / n);
@@ -200,13 +210,9 @@ public final class BlackCatClient {
                 part.xRot = rest + (s == null ? 0 : s.lift(third, partial)) * 3 / n + (float) Math.sin(age * 0.05F - i * 0.4F) * 0.02F
                         + seat * (i == 0 ? 0.85F : -0.08F);           // seated: out over the back of the mount, not through it
             }
-            VertexConsumer buf = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
-            int overlay = LivingEntityRenderer.getOverlayCoords(p, 0);
-            draw(pose, buf, getParentModel().head, parts.head(), light, overlay);
-            draw(pose, buf, getParentModel().body, parts.body(), light, overlay);
         }
 
-        private static void draw(PoseStack pose, VertexConsumer buf, ModelPart follow, ModelPart part, int light, int overlay) {
+        static void draw(PoseStack pose, VertexConsumer buf, ModelPart follow, ModelPart part, int light, int overlay) {
             pose.pushPose();
             follow.translateAndRotate(pose);
             part.render(pose, buf, light, overlay);

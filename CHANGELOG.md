@@ -1,11 +1,29 @@
 # Changelog
 
+## 7.69.0: locked rooms with goals, a rule for every ten floors, nine block-built Djinns
+
+### Dungeon
+- **NEW:** a locked room can ask for something else than beating its waves: hold a golden circle for 20 seconds, break three crystals, survive 45 seconds, or kill the monster that glows. Six locked rooms in ten do. Old way: server setting `lockdown.roomGoals = false`.
+- **NEW:** every ten floors have one extra rule, told by a sign beside the landing, a line in chat and a toast: Sealed Halls (1-10), Restless Key (11-20), Crowned Packs (21-30), Vengeance (31-40), Bloodthirst (41-50), then again from the start. Off: `noSkipping.floorTwists = false`.
+- **NEW (admins):** `/multiverse mega lockdown goal <waves|hold|crystals|survive|hunt>` locks the room you stand in; `/multiverse mega twist [set <rule>|auto]` shows or picks the rule.
+- **NEW:** five advancements.
+- **FIXED:** your followers, tamed creatures and Tensura subordinates come along on the stairs and through the gates of the dungeon, and are called in when a room locks (at most 6, not the ones told to stay or wander). Before, they were left behind.
+- **KEPT:** the waves, the weekly twists (they change monster numbers, the new rules do not), all puzzles.
+
+### Djinns
+- **REPLACED (looks only):** Baal, Amon, Focalor, Zagan, Zepar, Valefor, Vepar, Crocell and Furfur have armour and weapons built from blocks, with moving tails, scales and claws. First sets: client setting `djinnBlockyArmour = true`.
+- **REPLACED:** Baal's five sounds are made from Minecraft's own thunder.
+
+### Black Cat
+- **NEW:** Storm Charge lashes with tails of black lightning. Off: client setting `visual.flowingMagic = false`.
+
 ## 7.68.0: the Saiyan race tree, new Gacha followers, dungeon puzzles
 
 ### Saiyan race
 - **NEW:** the Saiyan race is a tree in Tensura's own evolution screen: Saiyan, Elite Saiyan, Super Saiyan Blood, then Primal Saiyan to Primal King, Legendary Saiyan to True Legendary, or Divine Saiyan to Ultra Instinct or Ultra Ego; and Half-Saiyan, Hidden Potential, Beast. Every step asks for deeds (strong foes, rage, long fights, close calls).
 - **NEW:** ways in, for Humans only: the Saiyan Blood Vial (Goku drops it, 1 in 4) or a wish. Saiyan is no longer in the list of starting races; Saiyans who exist stay Saiyans. Old way: server setting `phase.race.pickAtStart = true`.
 - **NEW:** each step has a race skill of its own, one move you press, and a signature Unique skill (Big Bang, Final Flash, Eraser Cannon, Gigantic Meteor, Silver Kamehameha, Hakai and more).
+- **NEW:** young Saiyans have a monkey tail that sways, a different one on each of six steps; the other steps lose it (`tailSteps` in `saiyan_races.toml`).
 - **NEW:** five forms: Legendary Super Saiyan, Legendary Full Power, Ultra Ego, Ultimate, Beast. The other forms open by step; Son Goku holders can still earn them the old way.
 - **REPLACED:** Ki is paid with Tensura's aura, not magicules (`kiUsesAura = false` = old); Saiyans have much aura and few magicules. A base Saiyan has 60 health.
 - **REPLACED:** the panel in the corner shows only while you charge or sense (client `saiyanHud.alwaysShow = true` = old). Saiyan Prodigy has a new mode, Status, that opens a menu.

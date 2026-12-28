@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_decarabia); 5 parts
-place -0.34183 -0.34183 45.000 0.065312 -10.000
+place -0.08232 -0.08232 45.000 0.040668 -10.000
 gripxyz 0.000 -4.500 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

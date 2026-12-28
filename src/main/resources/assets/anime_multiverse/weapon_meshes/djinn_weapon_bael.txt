@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_bael); 4 parts
-place -0.35062 -0.35062 45.000 0.054111 -12.300
+place -0.29030 -0.29030 45.000 0.033462 -12.300
 gripxyz 0.000 -5.000 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

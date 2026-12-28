@@ -77,6 +77,9 @@ public final class SaiyanDeeds {
         public Component getRequirementComponent(ManasRaceInstance inst, LivingEntity entity) { return Component.translatableWithFallback(deed.lang(), deed.text, have(inst, entity), need); }
     }
 
+    /** What {@code n} asks, in words, with how much of it this player has done. */
+    static String progress(ServerPlayer p, SaiyanTree.Node n) { return new Need(n.deed(), n.need()).getRequirementComponent(race(p), p).getString(); }
+
     static void onDamaged(LivingDamageEvent.Post e) {
         LivingEntity victim = e.getEntity();
         if (victim.level().isClientSide) return;

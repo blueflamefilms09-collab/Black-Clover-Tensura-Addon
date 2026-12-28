@@ -569,7 +569,7 @@ def zepar_strike():
 
 if __name__ == "__main__":                                                       # python tools/audio/djinn_act_sounds.py <out dir> [names ...]
     os.makedirs(sys.argv[1], exist_ok=True)
-    for d in ("baal", "vinea", "amon", "focalor", "zagan", "zepar"):
+    for d in ("vinea", "amon", "focalor", "zagan", "zepar"):
         for step in ("half", "full", "off", "charge", "strike"):
             name = d + "_" + step
             if len(sys.argv) > 2 and name not in sys.argv[2:]: continue

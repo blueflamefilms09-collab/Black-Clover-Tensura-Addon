@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_shax); 5 parts
-place -0.84494 -0.84494 45.000 0.055677 -24.510
+place -0.08232 -0.08232 45.000 0.033814 -24.510
 gripxyz 0.000 -17.000 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

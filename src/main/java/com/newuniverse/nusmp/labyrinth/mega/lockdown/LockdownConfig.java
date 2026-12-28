@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class LockdownConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, FOR_CREATIVE, ROOM_DATA, AMBUSH_ENABLED, AMBUSH_LEFT, AMBUSH_SPEED, AMBUSH_TELEPORT, AMBUSH_ESCAPE;
+    public static final ModConfigSpec.BooleanValue ENABLED, FOR_CREATIVE, ROOM_DATA, ROOM_GOALS, AMBUSH_ENABLED, AMBUSH_LEFT, AMBUSH_SPEED, AMBUSH_TELEPORT, AMBUSH_ESCAPE;
     public static final ModConfigSpec.IntValue ENTRY_INSET, COOLDOWN_SECONDS, WALL_DEPTH, OPEN_HEIGHT, MAX_CELLS, MAX_PER_OPENING, MAX_OPENINGS, WAVE_PAUSE_TICKS,
             AMBUSH_COOLDOWN_SECONDS, AMBUSH_BUDGET, AMBUSH_BUDGET_MINUTES, AMBUSH_CROWD, AMBUSH_MIN_LIVE, AMBUSH_WINDOW_TICKS;
     public static final ModConfigSpec.DoubleValue AMBUSH_THRESHOLD, AMBUSH_DECAY, AMBUSH_SPEED_LIMIT, AMBUSH_TELEPORT_BLOCKS, AMBUSH_MIN_DIST, AMBUSH_MAX_DIST;
@@ -30,6 +30,8 @@ public final class LockdownConfig {
                 .define("forCreative", false);
         ROOM_DATA = b.comment("Which rooms lock is read from data/anime_multiverse/mega/lockdown/rooms.json. false = only the built-in minimum applies: treasure and set-piece rooms lock, nothing else.")
                 .define("roomData", true);
+        ROOM_GOALS = b.comment("A locked room may ask for something else than beating its waves: hold a circle, break the crystals, survive, or kill the marked elite. false = always the waves.")
+                .define("roomGoals", true);
         ENTRY_INSET = b.comment("How many blocks inside the room's box a player must stand before it closes (the wall layers are two thick, so 4 is two blocks into the room proper).")
                 .defineInRange("entryInset", 4, 2, 12);
         COOLDOWN_SECONDS = b.comment("Seconds before a room that was opened by the escape rules (not cleared) may lock again.")

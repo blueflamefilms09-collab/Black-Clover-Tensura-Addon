@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.labyrinth.mega.lockdown;
 
 import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.dungeon.DungeonGuard;
+import com.newuniverse.nusmp.labyrinth.Labyrinth;
 import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
 import com.newuniverse.nusmp.labyrinth.mega.MegaGrid;
 import com.newuniverse.nusmp.labyrinth.mega.Room;
@@ -11,6 +12,8 @@ import com.newuniverse.nusmp.labyrinth.mega.enc.Sanctuary;
 import com.newuniverse.nusmp.labyrinth.mega.mechanics.Instance;
 import com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicsDirector;
 import com.newuniverse.nusmp.labyrinth.mega.system.ToastKind;
+import com.newuniverse.nusmp.labyrinth.mega.twist.FloorTwist;
+import com.newuniverse.nusmp.labyrinth.mega.twist.FloorTwists;
 import com.newuniverse.nusmp.labyrinth.trial.TrialRegistry;
 import com.newuniverse.nusmp.particle.fx.Fx;
 import com.newuniverse.nusmp.particle.fx.FxOld;
@@ -30,6 +33,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -114,7 +118,7 @@ public final class LockdownDirector {
                 LAST.put(key, v.name());
                 continue;
             }
-            ArmResult res = arm(level, s, r, LockdownRooms.ruleFor(r.template, r.kind), e.getValue(), now);
+            ArmResult res = arm(level, s, r, LockdownRooms.ruleFor(r.template, r.kind), e.getValue(), now, goalOf(s, r));
             LAST.put(key, res.armed() ? "ARM" : res.why());
         }
     }
@@ -155,6 +159,18 @@ public final class LockdownDirector {
      * own, a doorway with a player in it, a wave that cannot be placed, a wall that cannot be closed. Public for the self-test and the admin command.
      */
     public static ArmResult arm(ServerLevel level, Sector sector, Room room, LockdownRule rule, List<ServerPlayer> party, long now) {
+        return arm(level, sector, room, rule, party, now, RoomGoal.WAVES);
+    }
+
+    /** What this room asks for (7.69.0). */
+    static RoomGoal goalOf(Sector s, Room r) {
+        List<Room> squads = GuaranteedSquads.on() ? GuaranteedSquads.rooms(s) : List.of();
+        double each = !LockdownConfig.get(LockdownConfig.ROOM_GOALS) ? 0.0 : FloorTwists.is(FloorTwist.SEALED, s.firstFloor()) ? RoomGoal.ALWAYS : RoomGoal.SHARE;
+        return RoomGoal.pick(s.seed, r.id, each, !squads.isEmpty() && squads.get(0).id == r.id);
+    }
+
+    /** As above, with a goal; a goal the room has no place for becomes SURVIVE. */
+    static ArmResult arm(ServerLevel level, Sector sector, Room room, LockdownRule rule, List<ServerPlayer> party, long now, RoomGoal goal) {
         long key = LockdownMath.key(sector.id, room.id);
         if (party.isEmpty()) return ArmResult.no("nobody to lock in");
         if (ownSeal(level, room)) {
@@ -241,7 +257,9 @@ public final class LockdownDirector {
         LOCKED.put(key, placed.get(0).asLong());
         GuaranteedSquads.onWave(level, sector, room, wave.mobs());                           // 7.34.0: elites from floor 1
         armedTotal++;
-        announce(level, sector, room, party, placed, waveCount);
+        for (ServerPlayer p : party) com.newuniverse.nusmp.companion.follow.CompanionTravel.callIn(p, room::contains);     // 7.69.0: nobody of the party is left outside the wall
+        if (goal != RoomGoal.WAVES && level.getBlockEntity(placed.get(0)) instanceof LockdownBarrierBlockEntity be) goal = be.startGoal(level, goal);
+        announce(level, sector, room, party, placed, waveCount, goal);
         LOG.info("[anime_multiverse] Lockdown: room {} of sector {} ({}) is sealed: {} cells, {} waves of band {}, first wave {} monsters", room.id, sector.id, room.template, placed.size(), waveCount, waveBand.label(), wave.mobs().size());
         return new ArmResult(true, "sealed", placed.size(), wave.mobs().size());
     }
@@ -256,13 +274,18 @@ public final class LockdownDirector {
         });
     }
 
-    private static void announce(ServerLevel level, Sector sector, Room room, List<ServerPlayer> party, List<BlockPos> cells, int waves) {
+    private static void announce(ServerLevel level, Sector sector, Room room, List<ServerPlayer> party, List<BlockPos> cells, int waves, RoomGoal goal) {
         BlockPos c = room.center();
         level.playSound(null, c.getX() + 0.5, c.getY(), c.getZ() + 0.5, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0f, 0.6f);
         Fx.spray(level, FxThemes.DUNGEON_SEAL, FxOld.ENCHANT, c.getX() + 0.5, c.getY() + 0.5, c.getZ() + 0.5, 60, 1.5, 1.0, 1.5, 0.5);
         for (BlockPos b : cells) Fx.spray(level, FxThemes.DUNGEON_SEAL, FxOld.END_ROD, b.getX() + 0.5, b.getY() + 0.5, b.getZ() + 0.5, 3, 0.3, 0.3, 0.3, 0.02);
-        LockdownMsg.tellAll(party, LockdownMsg.text(LockdownText.SEALED, 1, waves).withStyle(ChatFormatting.GOLD));
-        LockdownMsg.toast(party, ToastKind.INFO, LockdownText.TOAST_SEALED, "1", Integer.toString(waves));
+        if (goal == RoomGoal.WAVES) {
+            LockdownMsg.tellAll(party, LockdownMsg.text(LockdownText.SEALED, 1, waves).withStyle(ChatFormatting.GOLD));
+            LockdownMsg.toast(party, ToastKind.INFO, LockdownText.TOAST_SEALED, "1", Integer.toString(waves));
+        } else {
+            LockdownMsg.tellAll(party, LockdownMsg.text(LockdownText.goal(goal)).withStyle(ChatFormatting.GOLD));
+            LockdownMsg.toast(party, ToastKind.INFO, LockdownText.goalToast(goal));
+        }
         LockdownMsg.say(party, "system_lockdown_start");                                       // 1.110.0: spoken line
     }
 
@@ -314,6 +337,28 @@ public final class LockdownDirector {
             if (in.room != null && in.sector == sector && in.room.id == room.id && in.sealsPlayers()) return true;
         }
         return false;
+    }
+
+    /** A player struck a block: is it a crystal of the locked room it stands in? The answer cancels the click, so the dungeon's guard says nothing about it. */
+    static void onStrike(PlayerInteractEvent.LeftClickBlock e) {
+        if (LOCKED.isEmpty() || !(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof ServerPlayer p) || e.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START
+                || !LockdownBarrierBlockEntity.isCrystal(level.getBlockState(e.getPos())) || !Labyrinth.inMega(level) || !eligible(p)) return;
+        LockdownBarrierBlockEntity be = brainAt(level, e.getPos());
+        if (be != null && be.strike(level, e.getPos())) e.setCanceled(true);
+    }
+
+    /** The barrier that runs the locked room at this place, null when no room is locked there. */
+    private static LockdownBarrierBlockEntity brainAt(ServerLevel level, BlockPos pos) {
+        Sector s = MegaDungeon.sectorAt(level, pos);
+        Room r = s == null ? null : s.roomAt(pos);
+        BlockPos m = r == null ? null : masterOf(s.id, r.id);
+        return m != null && level.isLoaded(m) && level.getBlockEntity(m) instanceof LockdownBarrierBlockEntity be ? be : null;
+    }
+
+    /** The middle of the circle or the standing crystals of the locked room at this place (for the picture scenes). */
+    public static List<BlockPos> goalSpots(ServerLevel level, BlockPos pos) {
+        LockdownBarrierBlockEntity be = brainAt(level, pos);
+        return be == null ? List.of() : be.spots();
     }
 
     // ---------------------------------------------------------------- the state of rooms

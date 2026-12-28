@@ -7,7 +7,7 @@ import armour_kit as K
 from armour_kit import scroll
 
 draft = len(sys.argv) > 2
-K.start(6 if draft else 8); K.FALL = .4
+K.start(6 if draft else 8); K.FALL = .4; K.PLAIN = True
 k = K.Kit()
 WINE = K.metal("wine", (150, 26, 42), .26, (255, 170, 150), .8, dark=.06, bump=.3)
 NIGHT = K.metal("night", (66, 26, 44), .32, (214, 120, 120), .8, dark=.08, bump=.3)
@@ -149,4 +149,4 @@ gong((0, 0, -.2), 8.2, True, 20); k.disc("face", (0, 0, .2), 8.1, WINE, lambda v
 k.ring("frame", (0, 0, 0), 9.4, .6, NIGHT, 16, 5)
 for i in range(8): a = i * pi / 4 + pi / 8; k.tube("clamp", [(cos(a) * 8.0, sin(a) * 8.0, 0), (cos(a) * 9.6, sin(a) * 9.6, 0), (cos(a) * 11.4, sin(a) * 11.4, -.3)], [.6, .75, .05], GOLD if i % 2 else BONE, 5, sub=1)
 for i in range(16): a = i * pi / 8; k.leaf("rune", [(cos(a) * 5.0, sin(a) * 5.0, -.75), (cos(a + .06) * 5.7, sin(a + .06) * 5.7, -.8), (cos(a) * 6.3, sin(a) * 6.3, -.75)], .26, RUBY, (0, 0, 1), (.2, 1, .2), .5, detail=True)
-K.finish(k, "zepar", "b", sys.argv[1], *((512, 1024) if draft else (768, 1536)), budget=5000)
+K.finish(k, "zepar", "b", sys.argv[1], *((256, 1024) if draft else (384, 1536)), budget=5000)

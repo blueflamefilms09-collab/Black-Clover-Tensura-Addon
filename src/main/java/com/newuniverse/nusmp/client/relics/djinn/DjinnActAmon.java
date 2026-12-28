@@ -60,8 +60,8 @@ final class DjinnActAmon extends DjinnAct {
 
     @Override void back(Pieces g, Clock c, boolean detail, float beat, boolean fold) {
         float off = c.fullGoes ? c.off : 0f, n = clamp((off - 3f) / 10f), s = c.full - SUN, e = BODY.swim, t = c.now;
-        float k = back(clamp(s / 9f)) * (1f - n), heat = clamp(1f - s / 14f) + n;
-        if (s > 0f) g.put(Piece.BACKDROP, M.set(BODY.body).translate(0f, -5f, 6.4f).rotateZ(t * 0.8f * RAD), k, 1f, heat, 1f);
+        float k = back(clamp(s / 9f)) * (1f - n) * passes(s), heat = clamp(1f - s / 14f) + n;
+        if (k > 0.01f) g.put(Piece.BACKDROP, M.set(BODY.body).translate(0f, -5f, 6.4f).rotateZ(t * 0.8f * RAD), k, 1f, heat, 1f);
         k = clamp((c.full - CLOAK) / 8f) * (1f - clamp((off - 8f) / 8f));      // the cloth is let down out of the fire; it streams behind him in flight
         if (k <= 0.01f) return;
         float top = 7f + 3f * sin(t * 0.13f) + e * (30f + 24f * BODY.pace + 5f * sin(t * 0.5f)), low = 5f + 5f * sin(t * 0.13f - 1f) + e * (14f + 12f * sin(t * 0.5f - 1.3f));

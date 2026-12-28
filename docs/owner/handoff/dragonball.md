@@ -163,3 +163,6 @@ NEW: Saiyan Prodigy mode "Status" opens `SaiyanStatusScreen` (packet `saiyan_sta
 
 ## Slice 4c: signature moves (owner approved the list)
 NEW: `SaiyanSignatureSkill`, a Unique skill per step (7 reused Dragon Ball moves, 4 new: Eraser Cannon, Gigantic Meteor, Silver Kamehameha, Hakai), paid in aura; `signatureSkills = false` turns it off. Base and Super Saiyan Blood keep Ki Blast / Kamehameha, now Unique. Admin `/saiyan tree set`, `/skilltest`. Not seen in a game.
+
+## Slice 4d: monkey tails (owner)
+NEW: `SaiyanTail` (server) + `SaiyanTailClient` (Black Cat's chain and sway), one look per step from `tools/saiyan/gen_tail_parts.py`. Tail on saiyan, elite, super_saiyan_blood, primal_saiyan, primal_king, half_saiyan; other steps lose it (`tailSteps`). Hidden while a form draws its own tail. Script-written cubes (no Blender/Blockbench). Not seen in a game.

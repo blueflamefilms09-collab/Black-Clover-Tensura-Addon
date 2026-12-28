@@ -7,7 +7,7 @@ import armour_kit as K
 from armour_kit import scroll
 
 draft = len(sys.argv) > 2
-K.start(6 if draft else 8); K.FALL = .4
+K.start(6 if draft else 8); K.FALL = .4; K.PLAIN = True
 k = K.Kit()
 CHAR = K.metal("char", (74, 58, 58), .36, (214, 168, 126), .85, dark=.08, bump=.45)
 RED = K.metal("red", (178, 36, 20), .28, (255, 186, 110), .8, dark=.07, bump=.3)
@@ -148,4 +148,4 @@ for i in range(12):
     tongue((c * 9.6, q * 9.6, 0), (c * r, q * r, 0), 1.75 if big else 1.3, RED if big else GOLD, .9 if big else .5, flat=.42)
     tongue((c * 9.8, q * 9.8, .1), (c * (r - 2.4), q * (r - 2.4), .1), 1.0 if big else .7, FIRE if big else EMBER, .55, flat=.75, detail=True)
     k.gem((c * 9.4, q * 9.4, .55), .62, EMBER) if big else k.tube("spoke", [(c * 8.0, q * 8.0, 0), (c * 9.4, q * 9.4, 0)], .35, GOLD, 4, sub=1)
-K.finish(k, "amon", "b", sys.argv[1], *((512, 1024) if draft else (768, 1536)), budget=5000)
+K.finish(k, "amon", "b", sys.argv[1], *((256, 1024) if draft else (384, 1536)), budget=5000)

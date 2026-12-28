@@ -185,7 +185,7 @@ def build():
         if kind not in PR.DJINN_KIND_CLASS:
             problems.append("unknown djinn weapon kind: %s (%s)" % (wid, kind))
             continue
-        add(wid, PR.DJINN_KIND_CLASS[kind], "djinn %s reach %.2f" % (kind, reach))
+        add(wid, PR.DJINN_REMADE.get(wid, (PR.DJINN_KIND_CLASS[kind],))[0], "djinn %s reach %.2f" % (kind, reach))
     for wid, cls in weapons.items():
         if cls["class"] not in PR.CLASS_PROFILES:
             problems.append("class has no profile: %s (%s)" % (wid, cls["class"]))
