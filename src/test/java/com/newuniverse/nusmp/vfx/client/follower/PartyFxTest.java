@@ -19,7 +19,7 @@ class PartyFxTest {
         Matcher table = Pattern.compile("TABLE = \"([^\"]+)\"").matcher(src);
         assertTrue(table.find());
         StringBuilder whole = new StringBuilder(table.group(1));
-        for (Matcher more = Pattern.compile("\\+ \"([^\"]+)\"").matcher(src); more.find(); ) whole.append(more.group(1));
+        for (Matcher more = Pattern.compile("\\+ \"( [^\"]+)\"").matcher(src); more.find(); ) whole.append(more.group(1));
         String all = " " + whole;
         FollowerFxMesh mesh = new FollowerFxMesh();
         for (String e : whole.toString().split(" ")) {
