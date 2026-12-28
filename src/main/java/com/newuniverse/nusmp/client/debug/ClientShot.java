@@ -477,9 +477,30 @@ public final class ClientShot {
                     if (ex != null) { ex.setMagicule(1.0e8); ex.markDirty(); }
                     for (var i : io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getLearnedSkills())
                         if (i.getSkill() instanceof com.newuniverse.nusmp.skill.NewOrderSkill) { i.setMastery(i.getMaxMastery()); i.markDirty(); }
+                    var ab = io.github.manasmods.tensura.storage.TensuraStorages.getAbilityFrom(sp);
+                    if (ab != null) { ab.setAbilitySlot(0, com.newuniverse.nusmp.skill.NUSkills.NEW_ORDER.get(), 0); ab.markDirty(); }
                 });
-                stage = 301; wait = 60;
+                stage = 320; wait = 60;
             }
+            // the menus by the real paths: the wheel key, the first ability, a click on a rule, the corner button
+            case 320 -> { mc.setScreen(null); net.minecraft.client.KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(org.lwjgl.glfw.GLFW.GLFW_KEY_SEMICOLON)); stage = 321; wait = 15; }
+            case 321 -> { say("neworder menu: the ; key opened " + screenName(mc)); mc.setScreen(null); wheelByAbility(mc, p); stage = 322; wait = 25; }
+            case 322 -> {
+                say("neworder menu: the first ability opened " + screenName(mc));
+                var s = mc.screen;
+                if (s != null) { double a = Math.PI * 2 / 13; s.mouseClicked(s.width / 2.0 + s.width * 0.36 * Math.sin(a), s.height * 0.47 - s.height * 0.36 * Math.cos(a), 0); }   // the second seat: Weapon
+                stage = 323; wait = 25;
+            }
+            case 323 -> {
+                say("neworder menu: after clicking Weapon the screen is " + screenName(mc));
+                onServer(mc, p, sp -> {
+                    var ab = io.github.manasmods.tensura.storage.TensuraStorages.getAbilityFrom(sp);
+                    if (ab != null) for (var k : ab.getAbilitySlots()) if (k != null && !k.isEmpty()) say("neworder menu: a key holds " + k.getSkill() + " mode " + k.getMode());
+                });
+                com.newuniverse.nusmp.client.neworder.OrderClient.openForShot(false); stage = 324; wait = 15;
+            }
+            case 324 -> { if (mc.screen != null) mc.screen.mouseClicked(20, 10, 0); stage = 325; wait = 15; }
+            case 325 -> { say("neworder menu: the corner button opened " + screenName(mc)); mc.setScreen(null); stage = 301; wait = 20; }
             case 301 -> { mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); com.newuniverse.nusmp.client.neworder.OrderClient.openForShot(false); stage = 302; wait = 25; }
             case 302 -> { shot(mc, "neworder_1_wheel"); com.newuniverse.nusmp.client.neworder.OrderClient.openForShot(true); stage = 303; wait = 25; }
             case 303 -> { shot(mc, "neworder_2_orders"); mc.setScreen(new net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen(new net.minecraft.world.level.GameRules(), r -> mc.setScreen(null))); stage = 304; wait = 25; }
@@ -1662,6 +1683,16 @@ public final class ClientShot {
     }
 
     /** A rule of New Order pressed and held for its full second. */
+    private static String screenName(Minecraft mc) { return mc.screen == null ? "nothing" : mc.screen.getClass().getSimpleName(); }
+
+    /** The first ability (mode 0), pressed on the server as the skill key does it. */
+    private static void wheelByAbility(Minecraft mc, net.minecraft.world.entity.player.Player p) {
+        onServer(mc, p, sp -> {
+            for (var i : io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getLearnedSkills())
+                if (i.getSkill() instanceof com.newuniverse.nusmp.skill.NewOrderSkill skill) skill.onPressed(i, sp, 0, 0);
+        });
+    }
+
     private static void speak(Minecraft mc, net.minecraft.world.entity.player.Player p, String rule) {
         onServer(mc, p, sp -> {
             int mode = com.newuniverse.nusmp.skill.neworder.OrderRules.Rule.valueOf(rule).ordinal() + 1;
