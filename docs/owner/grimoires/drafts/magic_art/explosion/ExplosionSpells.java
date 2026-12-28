@@ -23,46 +23,12 @@ final class ExplosionSpells extends MagicArt {
     }
 
     // ------------------------------------------------------------------ shared pieces
-    /** The twelve corners and twenty faces of a cut ball. */
-    private static final float[][] CORNER = {{-.526f, .851f, 0}, {.526f, .851f, 0}, {-.526f, -.851f, 0}, {.526f, -.851f, 0}, {0, -.526f, .851f}, {0, .526f, .851f}, {0, -.526f, -.851f}, {0, .526f, -.851f}, {.851f, 0, -.526f}, {.851f, 0, .526f}, {-.851f, 0, -.526f}, {-.851f, 0, .526f}};
-    private static final int[][] TRI = {{0, 11, 5}, {0, 5, 1}, {0, 1, 7}, {0, 7, 10}, {0, 10, 11}, {1, 5, 9}, {5, 11, 4}, {11, 10, 2}, {10, 7, 6}, {7, 1, 8}, {3, 9, 4}, {3, 4, 2}, {3, 2, 6}, {3, 6, 8}, {3, 8, 9}, {4, 9, 5}, {2, 4, 11}, {6, 2, 10}, {8, 6, 7}, {9, 8, 1}};
-    private static final float[] VX = new float[12], VY = new float[12], VZ = new float[12];
-    /** A faceted fireball: burning flat faces, each under a dark shell plate that leaves bright cracks round it; as {@code hot} falls the shell closes and turns to smoke colour. At most 24 faces when small, 72 when big. */
-    private static void ball(MagicMesh m, float x, float y, float z, float r, float hot, int smoke, int seed, float t) {
-        if (r < 0.02f) return;
-        float a = seed * 1.7f + t * 0.07f, ca = cos(a), sa = sin(a), b = seed * 0.9f + t * 0.05f, cb = cos(b), sb = sin(b);
-        for (int i = 0; i < 12; i++) { float w = r * (0.68f + 0.68f * rnd(i + seed * 17, 3)), px = CORNER[i][0] * ca - CORNER[i][2] * sa, pz = CORNER[i][0] * sa + CORNER[i][2] * ca, py = CORNER[i][1] * cb - pz * sb; pz = CORNER[i][1] * sb + pz * cb;
-            VX[i] = x + px * w; VY[i] = y + py * w; VZ[i] = z + pz * w; }
-        for (int f = 0; f < 20; f++) {
-            int i = TRI[f][0], j = TRI[f][1], k = TRI[f][2];
-            float cx = (VX[i] + VX[j] + VX[k]) / 3, cy = (VY[i] + VY[j] + VY[k]) / 3, cz = (VZ[i] + VZ[j] + VZ[k]) / 3, nx = cx - x, ny = cy - y, nz = cz - z;
-            if (nx * (m.eye(0) - cx) + ny * (m.eye(1) - cy) + nz * (m.eye(2) - cz) <= 0) continue;
-            if (r < 0.95f) { facet(m, x, y, z, r, VX[i], VY[i], VZ[i], VX[j], VY[j], VZ[j], VX[k], VY[k], VZ[k], hot, smoke, f + seed * 29); continue; }
-            float w = 0.9f + 0.36f * rnd(f + seed * 23, 4), mx = x + nx * w, my = y + ny * w, mz = z + nz * w;          // a big ball: each face crumples round a knob of its own
-            for (int e = 0; e < 3; e++) { int u = TRI[f][e], v = TRI[f][(e + 1) % 3]; facet(m, x, y, z, r, VX[u], VY[u], VZ[u], VX[v], VY[v], VZ[v], mx, my, mz, hot, smoke, f * 3 + e + seed * 29); }
-        }
-    }
-    /** One three cornered face of a fireball: burning, and most often under a ragged dark plate that leaves bright cracks. */
-    private static void facet(MagicMesh m, float x, float y, float z, float r, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float hot, int smoke, int seed) {
-        float gx = (ax + bx + cx) / 3, gy = (ay + by + cy) / 3, gz = (az + bz + cz) / 3, nx = gx - x, ny = gy - y, nz = gz - z, l = Math.max(1e-4f, (float) Math.sqrt(nx * nx + ny * ny + nz * nz)); nx /= l; ny /= l; nz /= l;
-        int glow = hot < 0.1f ? blend(SOOT, smoke, clamp(0.45f + 0.55f * ny)) : heat(Math.min(0.82f, hot + 0.3f * (rnd(seed, 5) - 0.35f)));
-        three(m, ax, ay, az, bx, by, bz, cx, cy, cz, glow);
-        if (hot < 0.1f || rnd(seed, 8) > 1.15f - hot * 0.6f) return;
-        float i = 0.08f + 0.3f * rnd(seed, 9), j = 0.08f + 0.3f * rnd(seed, 10), k = 0.08f + 0.3f * rnd(seed, 11), o = r * 0.05f;
-        three(m, mix(ax, gx, i) + nx * o, mix(ay, gy, i) + ny * o, mix(az, gz, i) + nz * o, mix(bx, gx, j) + nx * o, mix(by, gy, j) + ny * o, mix(bz, gz, j) + nz * o, mix(cx, gx, k) + nx * o, mix(cy, gy, k) + ny * o, mix(cz, gz, k) + nz * o,
-                shade(0xFF140907, blend(0xFF7E240A, smoke, clamp(1 - hot * 1.6f)), nx, ny, nz));
-    }
-    private static void three(MagicMesh m, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, int col) {
-        m.node(ax, ay, az, 0.4f, 0.4f, col); m.node(bx, by, bz, 0.4f, 0.4f, col); m.node(cx, cy, cz, 0.4f, 0.4f, col); m.node(cx, cy, cz, 0.4f, 0.4f, col);
-        m.net(MOON, false, 2);
-    }
-
     /** A boiling fireball that folds into smoke, {@code e} 0..1; {@code up} 1 = it sits on the ground and goes upwards. About 30 faces a lump and 16 a puff. */
     private static void fire(MagicMesh m, float x, float y, float z, float r, float e, int lumps, float up, int seed, float t) {
         if (e <= 0 || e >= 1) return;
         float open = ease(e * 3.4f), hot = 1.05f - 1.6f * e, gone = smooth((e - 0.34f) / 0.34f);
         if (e < 0.42f) for (int i = 0, n = Math.min(12, lumps + 3); i < n; i++) { float wx = way(i, n, 0), wy = way(i, n, 1), wz = way(i, n, 2), a = r * 0.55f * open, l = r * (0.45f + 0.55f * rnd(i, seed + 7)) * open * (1 - e / 0.42f); if (up > 0) wy = Math.abs(wy); point3(m, x + wx * a, y + wy * a + r * 0.4f * up * e, z + wz * a, wx * l, wy * l, wz * l, r * 0.15f * (1 - e / 0.42f), 0, 0.2f, 1, 4, i + seed, HOT, GOLD, 1); }
-        if (gone < 1) for (int i = 0; i < lumps; i++) { float wx = way(i, lumps, 0), wy = way(i, lumps, 1), wz = way(i, lumps, 2), d = r * 0.70f * open * (0.7f + 0.45f * rnd(i, seed)) * (1 - 0.4f * gone); if (up > 0) wy = Math.abs(wy) * 1.1f; ball(m, x + wx * d, y + wy * d + r * 0.5f * up * e, z + wz * d, r * (0.26f + 0.22f * rnd(i, seed + 1)) * open * (1 - gone * gone), hot + 0.5f * (rnd(i, seed + 2) - 0.6f), SMOKE, i + seed, t); }
+        if (gone < 1) for (int i = 0; i < lumps; i++) { float wx = way(i, lumps, 0), wy = way(i, lumps, 1), wz = way(i, lumps, 2), d = r * 0.70f * open * (0.7f + 0.45f * rnd(i, seed)) * (1 - 0.4f * gone); if (up > 0) wy = Math.abs(wy) * 1.1f; lump(m, x + wx * d, y + wy * d + r * 0.5f * up * e, z + wz * d, r * (0.26f + 0.22f * rnd(i, seed + 1)) * open * (1 - gone * gone), hot + 0.5f * (rnd(i, seed + 2) - 0.6f), SMOKE, i + seed, t); }
         float c = clamp((e - 0.12f) / 0.88f);
         for (int i = 0, n = Math.max(3, lumps * 3 / 5); i < n; i++) { float a = i * 2.4f + seed, d = r * (0.4f + 0.5f * rnd(i, seed + 3)) * (0.7f + 0.55f * e); puff(m, x + cos(a) * d, y + r * (way(i, n, 1) * 0.5f * (1 - up) + up * (0.1f + 0.8f * rnd(i, seed + 4))) + r * 0.7f * e, z + sin(a) * d, r * (0.40f + 0.34f * c), DARK, SMOKE, 0.82f * smooth(c * 4) * (1 - smooth((c - 0.4f) / 0.6f)), i + seed, t); }
         if (e < 0.16f) m.light(x, y + 0.3f * r * up, z, r * 1.3f, WHITE, 0.8f * (1 - e / 0.16f));
@@ -115,7 +81,7 @@ final class ExplosionSpells extends MagicArt {
 
     /** The charge the magic is known by: a burning core in two crossed brass hoops. */
     private static void core(MagicMesh m, float x, float y, float z, float r, float turn, float beat) {
-        if (r < 0.015f) return; ball(m, x, y, z, r * (0.78f + 0.14f * beat), 0.62f + 0.38f * beat, SMOKE, 1, turn * 3);
+        if (r < 0.015f) return; lump(m, x, y, z, r * (0.78f + 0.14f * beat), 0.62f + 0.38f * beat, SMOKE, 1, turn * 3);
         for (int i = 0; i < 2; i++) { float a = turn + i * PI / 2; hoop(m, x, y, z, cos(a), 0.35f, sin(a), r * 1.12f, r * 0.10f, r * 0.18f, turn, 8, SHELL, blend(METAL, FIRE, beat), 1); }
         m.halo(x, y, z, r, r * (1.6f + 1.0f * beat), alpha(FIRE, 0.4f + 0.3f * beat));
     }
@@ -161,14 +127,14 @@ final class ExplosionSpells extends MagicArt {
     /** Grand Explosion, in flight: a great boiling ball inside three turning rings, a winding tail of fire and smoke behind it. One block a tick, like the server's bolt. */
     private static void grandCast(MagicMesh m, float t, float dur, float len) {
         float x = 0.8f + (len - 0.8f) * clamp(t / dur), in = ease((t + 1) / 6f), left = 1 - smooth((t - dur + 3) / 3), r = 1.2f * in * left;
-        ball(m, x, 0, 0, r, 0.80f, SMOKE, 3, t);
-        for (int i = 0, n = m.some(9, 4); i < n; i++) { float a = i * 2.4f + t * 0.5f; ball(m, x + way(i, n, 0) * 0.65f * r, way(i, n, 1) * 0.75f * r + 0.1f * sin(a), way(i, n, 2) * 0.75f * r, r * 0.48f, 0.66f + 0.25f * sin(a * 2), SMOKE, i, t * 2); }
+        lump(m, x, 0, 0, r, 0.80f, SMOKE, 3, t);
+        for (int i = 0, n = m.some(9, 4); i < n; i++) { float a = i * 2.4f + t * 0.5f; lump(m, x + way(i, n, 0) * 0.65f * r, way(i, n, 1) * 0.75f * r + 0.1f * sin(a), way(i, n, 2) * 0.75f * r, r * 0.48f, 0.66f + 0.25f * sin(a * 2), SMOKE, i, t * 2); }
         for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * TAU / n + t * 0.4f, l = r * (0.9f + 0.7f * frac(t * 0.21f + i * 0.37f)); point3(m, x, cos(a) * r * 0.7f, sin(a) * r * 0.7f, -l, cos(a) * l * 0.8f, sin(a) * l * 0.8f, r * 0.2f, 0, 0.2f, 1, 4, i, HOT, GOLD, 1); }
         for (int k = 0; k < 3; k++) { float a = t * (0.34f + 0.06f * k) + k * 2.1f; hoop(m, x, 0, 0, 0.55f + 0.45f * cos(a), sin(a), cos(a * 0.8f + k), r * (1.8f + 0.24f * k), r * 0.09f, r * 0.13f, t * 0.2f, 20, SHELL, k == 1 ? GOLD : METAL, 1); }
         m.halo(x, 0, 0, r, r * 2.8f, alpha(HOT, 0.55f * left));
         for (int i = 1, n = m.some(10, 5); i <= n; i++) {
             float bx = x - i * 1.1f; if (bx < 1.6f) break; float a = i * 0.9f - t * 0.45f, q = 0.7f + 0.13f * i, s = r * (0.55f - 0.035f * i);
-            for (int k = 0; k < 2; k++) ball(m, bx, sin(a + k * PI) * q, cos(a + k * PI) * q, s, 0.74f - 0.06f * i, SMOKE, i * 3 + k, t);
+            for (int k = 0; k < 2; k++) lump(m, bx, sin(a + k * PI) * q, cos(a + k * PI) * q, s, 0.74f - 0.06f * i, SMOKE, i * 3 + k, t);
             if (i % 2 == 0) puff(m, bx, sin(a + 1.6f) * q, cos(a + 1.6f) * q, s * 1.8f, DARK, SMOKE, 0.6f * left, i, t);
         }
         for (int i = 0; i < 4; i++) {
@@ -235,7 +201,7 @@ final class ExplosionSpells extends MagicArt {
         for (int i = 0, n = m.some(13, 7); i < n; i++) {                      // the bangs, one after another, further and wider
             float u = (i + 0.5f) / n, x = 1.5f + (len - 1.5f) * u, a = i * 2.39996f, d = x * 0.55f * (0.35f + 0.65f * rnd(i, 5)), y = cos(a) * d * 0.45f, z = sin(a) * d, born = u * 7, k = (t - born) / 7;
             burstStar(m, x, y, z, 0.55f + 0.55f * u, k, 8, -1, RED, i % 2 == 0 ? GOLD : FIRE, i);
-            if (k > 0 && k < 0.5f) ball(m, x, y, z, (0.22f + 0.18f * u) * ease(k * 4) * (1 - k * 2), 0.9f - k, SMOKE, i, t);
+            if (k > 0 && k < 0.5f) lump(m, x, y, z, (0.22f + 0.18f * u) * ease(k * 4) * (1 - k * 2), 0.9f - k, SMOKE, i, t);
             float s = (t - born - 2) / (dur - born - 2);
             if (s > 0 && s < 1) { float g = (0.14f + 0.2f * u) * ease(s * 3) * (1 - smooth((s - 0.45f) / 0.55f)); for (int j = 0; j < 2; j++) heap(m, x + 0.6f * s + (j - 0.5f) * s, y + 0.5f * s + (j - 0.5f) * 0.7f, z * (1 + 0.15f * s) + (j - 0.5f) * 0.5f, g * (1 - 0.3f * j), 0.8f, 0xFF140E0E, 0xFF5C4E4A, i + j * 7);
                 if (s < 0.75f && frac(t * 0.23f + i * 0.37f) < 0.35f) { m.light(x + 0.7f * s, y + 0.3f, z, 0.45f, GOLD, 0.9f); sparks(m, x + 0.7f * s, y + 0.3f, z, 0.9f, frac(t * 0.29f + i * 0.2f), 6, i + (int) t, WHITE, HOT); } puff(m, x, y + 0.3f, z, (0.6f + 0.6f * u) * (0.6f + s), 0xFF1A1414, 0xFF6A5C58, 0.7f * (1 - s), i + 20, t); }
@@ -251,7 +217,7 @@ final class ExplosionSpells extends MagicArt {
         float fx = x - 0.3f, fy = y + 1.2f * cos(t * 0.7f), fz = 0.9f * sin(t * 0.7f);
         m.light(fx, fy, fz, 0.8f, GOLD, 0.95f); sparks(m, fx, fy, fz, 1.5f, frac(t * 0.34f), 8, (int) t, WHITE, HOT);
         m.halo(x, y, 0, 0.8f, 1.7f * in, alpha(HOT, 0.55f));
-        for (int i = 1; i < 4; i++) if (x - 1.0f * i > 1.4f) ball(m, x - 1.0f * i, y - 0.06f * i, 0, (0.5f - 0.1f * i) * in, 0.95f - 0.18f * i, SMOKE, i, t);
+        for (int i = 1; i < 4; i++) if (x - 1.0f * i > 1.4f) lump(m, x - 1.0f * i, y - 0.06f * i, 0, (0.5f - 0.1f * i) * in, 0.95f - 0.18f * i, SMOKE, i, t);
         for (int i = 0; i < 4; i++) { float a = i * PI / 2 + t * 0.5f, l = Math.min(x - 0.9f, 2.4f); if (l > 0.3f) point3(m, x - 0.3f, y + cos(a) * 0.5f, sin(a) * 0.5f, -l, cos(a) * 0.9f, sin(a) * 0.9f, 0.24f * in, 0, 0.15f, 0.5f, 4, a, HOT, GOLD, 1); }
         float back = Math.min(x - 0.9f, 7);
         if (back > 0.3f) { for (int i = 0; i <= 10; i++) { float f = i / 10f; m.point(x - 0.6f - back * f, y + 0.15f * sin(f * 7 + t), 0.15f * cos(f * 6), 0.65f * (1 - f) + 0.04f, alpha(blend(GOLD, HOT, f * 2), 1 - f)); } m.ribbon(FLAME, false, 1.5f, t * 0.15f);
@@ -372,7 +338,7 @@ final class ExplosionSpells extends MagicArt {
                 float up = ease(k * 3), h = (2.8f + 1.8f * rnd(i, wave + 3)) * up, s = 1 - smooth((k - 0.35f) / 0.65f);
                 point3(m, x, 0, z, 0.15f * sin(i), h, 0.15f * cos(i), 0.45f * s, 0.34f * s, 0.25f, 1, 5, i, RED, GOLD, 1);
                 for (int j = 0; j < 3; j++) { float b = j * TAU / 3 + i; point3(m, x, 0, z, cos(b) * 0.9f * up, h * 0.55f, sin(b) * 0.9f * up, 0.17f * s, 0.12f * s, 0.3f, 1, 4, j, SOOT, HOT, 1); }
-                ball(m, x, h * 0.75f, z, 0.7f * up * s, 0.95f - k, SMOKE, i, t);
+                lump(m, x, h * 0.75f, z, 0.7f * up * s, 0.95f - k, SMOKE, i, t);
                 puff(m, x, h + 0.4f * k, z, 0.5f + 0.6f * k, 0xFF1A1414, 0xFF6A5C58, 0.8f * s, i, t);
             }
             shock(m, 0, 0.1f, 0, 0, 1, 0, r * 1.02f, since / 9);
@@ -402,14 +368,14 @@ final class ExplosionSpells extends MagicArt {
         burstStar(m, 0, 0.3f * p, 0, 3.6f * p, t / 10f, 16, -1, HOT, WHITE, 1);
         if (t < 6) m.light(0, 0.5f * p, 0, 2.6f * p, WHITE, 1 - t / 6);
         float high = foot + p * (0.7f + 2.5f * rise);
-        for (int i = 0, n = m.some(10, 6); i < n; i++) { float f = (i + 0.3f) / n, a = i * 2.4f + t * 0.12f, q = p * (0.16f + 0.22f * (1 - f) * (1 - f)); ball(m, cos(a) * q * 0.6f, mix(foot, high, f), sin(a) * q * 0.6f, p * (0.42f + 0.2f * (1 - f) * (1 - f)) * ease(e * 5) * (1 - gone), hot - 0.1f * f + 0.1f * sin(a), SMOKE, i, t); }
+        for (int i = 0, n = m.some(10, 6); i < n; i++) { float f = (i + 0.3f) / n, a = i * 2.4f + t * 0.12f, q = p * (0.16f + 0.22f * (1 - f) * (1 - f)); lump(m, cos(a) * q * 0.6f, mix(foot, high, f), sin(a) * q * 0.6f, p * (0.42f + 0.2f * (1 - f) * (1 - f)) * ease(e * 5) * (1 - gone), hot - 0.1f * f + 0.1f * sin(a), SMOKE, i, t); }
         float roll = t * 0.14f, big = p * (0.45f + 1.0f * ease(e * 2.4f));
         for (int i = 0, n = m.some(11, 6); i < n; i++) {                       // the cap: a ring of lumps that rolls outward and under
             float a = i * TAU / n, w = roll + i * 1.7f, q = big * (1 + 0.14f * cos(w)), y = high + p * 0.18f * sin(w);
-            if (gone < 1) ball(m, cos(a) * q, y, sin(a) * q, p * (0.56f + 0.1f * rnd(i, 3)) * ease(e * 4) * (1 - gone), hot + 0.16f * sin(w), SMOKE, i + 20, t);
+            if (gone < 1) lump(m, cos(a) * q, y, sin(a) * q, p * (0.56f + 0.1f * rnd(i, 3)) * ease(e * 4) * (1 - gone), hot + 0.16f * sin(w), SMOKE, i + 20, t);
             puff(m, cos(a + 0.3f) * q * 1.1f, y + p * 0.5f * cool, sin(a + 0.3f) * q * 1.1f, p * (0.5f + 0.35f * cool), DARK, SMOKE, 0.85f * cool * (1 - smooth((e - 0.82f) / 0.18f)), i, t);
         }
-        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + 1; ball(m, i == 0 ? 0 : cos(a) * big * 0.5f, high + p * (i == 0 ? 0.55f : 0.34f), i == 0 ? 0 : sin(a) * big * 0.5f, p * (i == 0 ? 0.85f : 0.66f) * ease(e * 4) * (1 - gone), hot + 0.08f, SMOKE, i + 40, t); }
+        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + 1; lump(m, i == 0 ? 0 : cos(a) * big * 0.5f, high + p * (i == 0 ? 0.55f : 0.34f), i == 0 ? 0 : sin(a) * big * 0.5f, p * (i == 0 ? 0.85f : 0.66f) * ease(e * 4) * (1 - gone), hot + 0.08f, SMOKE, i + 40, t); }
         float run = ease(e * 2.4f), thick = 1 - smooth((e - 0.14f) / 0.5f);
         wall(m, p * (0.6f + 2.2f * run), foot, p * 0.55f, 0xFFE8CDB0, WHITE, thick, m.some(26, 14));
         hoop(m, 0, mix(foot, high, 0.55f), 0, 0, 1, 0, p * (0.7f + 1.3f * ease(e * 3)), p * 0.06f * (1 - e), p * 0.05f, t * 0.1f, 24, 0xFFE8CDB0, WHITE, 1 - smooth((e - 0.2f) / 0.3f));
@@ -447,7 +413,7 @@ final class ExplosionSpells extends MagicArt {
         if (thin < 1) {
             for (int i = 0; i < 7; i++) { float a = i * TAU / 7, q = (i == 0 ? 0 : 0.55f) * p, h = high * (i == 0 ? 1 : 0.45f + 0.35f * rnd(i, 2)), s = (i == 0 ? 0.55f : 0.3f) * p * (1 - thin); point3(m, cos(a) * q * 0.6f, foot, sin(a) * q * 0.6f, cos(a) * q * 0.7f, h, sin(a) * q * 0.7f, s, s * 0.9f, 0.2f, 1, 6, a + t * 0.2f, i == 0 ? HOT : RED, i == 0 ? WHITE : GOLD, 1); }
         }
-        for (int i = 0, n = m.some(8, 5); i < n; i++) { float f = (i + 0.5f) / n, a = i * 2.4f; ball(m, cos(a) * 0.3f * p, foot + high * f, sin(a) * 0.3f * p, p * (0.3f + 0.3f * f * f) * ease(e * 5) * (1 - smooth((e - 0.35f) / 0.4f)), 1.0f - 1.3f * e, SMOKE, i, t);
+        for (int i = 0, n = m.some(8, 5); i < n; i++) { float f = (i + 0.5f) / n, a = i * 2.4f; lump(m, cos(a) * 0.3f * p, foot + high * f, sin(a) * 0.3f * p, p * (0.3f + 0.3f * f * f) * ease(e * 5) * (1 - smooth((e - 0.35f) / 0.4f)), 1.0f - 1.3f * e, SMOKE, i, t);
             puff(m, cos(a) * 0.45f * p, foot + high * f + p * e, sin(a) * 0.45f * p, p * (0.35f + 0.4f * e), DARK, SMOKE, 0.85f * smooth((e - 0.2f) / 0.2f) * (1 - smooth((e - 0.6f) / 0.4f)), i + 9, t); }
         float run = ease(e * 4), fold = smooth((e - 0.16f) / 0.34f);
         if (fold < 1) for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + PI / 8, from = R * 0.75f * fold, to = R * run; if (to - from > 0.1f) point3(m, cos(a) * from, foot + 0.2f, sin(a) * from, cos(a) * (to - from), 0.35f, sin(a) * (to - from), 0.34f * p * (1 - fold), 0, 0.3f, 0.7f, 5, i, HOT, GOLD, 1); }
@@ -484,12 +450,12 @@ final class ExplosionSpells extends MagicArt {
         burstStar(m, 0, 0.2f, 0, 2.3f * p, t / 8f, 10, -1, HOT, GOLD, 6);
         if (t < 4) m.light(0, 0.2f, 0, 1.3f * p, WHITE, 1 - t / 4);
         if (k0 < 1) for (int i = 0; i < 3; i++) { float b = i * TAU / 3, up = 2.8f * p * ease(k0 * 3) * (i == 0 ? 1 : 0.65f); point3(m, 0, -0.8f, 0, i == 0 ? 0 : cos(b) * 0.9f * p, up, i == 0 ? 0 : sin(b) * 0.9f * p, 0.34f * p * (1 - k0), 0.2f * p * (1 - k0), 0.25f, 1, 5, i, RED, GOLD, 1); }
-        if (k0 < 1) for (int i = 0; i < 3; i++) ball(m, way(i, 3, 0) * 0.7f * p * ease(k0 * 3), way(i, 3, 1) * 0.4f * p + 0.8f * ease(k0), way(i, 3, 2) * 0.7f * p * ease(k0 * 3), 0.75f * p * ease(k0 * 4) * (1 - k0 * k0), 1.0f - 1.2f * k0, SMOKE, i + 2, t);
+        if (k0 < 1) for (int i = 0; i < 3; i++) lump(m, way(i, 3, 0) * 0.7f * p * ease(k0 * 3), way(i, 3, 1) * 0.4f * p + 0.8f * ease(k0), way(i, 3, 2) * 0.7f * p * ease(k0 * 3), 0.75f * p * ease(k0 * 4) * (1 - k0 * k0), 1.0f - 1.2f * k0, SMOKE, i + 2, t);
         for (int i = 0; i < 5; i++) {
             float a = i * TAU / 5 + 0.5f, when = 4 + (i * 3 % 5) * 2f, k = t / when, q = R * 0.72f * clamp(k), y = -0.6f * clamp(k) + 2.3f * p * sin(PI * clamp(k)) * (i % 2 == 0 ? 1 : 0.6f) + (i % 2 == 0 ? 1.0f : 0.2f) * p * clamp(k), x = cos(a) * q, z = sin(a) * q;
             if (k < 1) { fig(m, BOMB, x, y, z, 0.085f * p, a, t * 0.9f + i); m.light(x, y + 0.4f, z, 0.35f, GOLD, 0.9f); continue; }
             float s = (t - when) / (dur - when), r = 1.25f * p * ease(s * 4), high = (i % 2 == 0 ? 1.4f : 0.2f) * p;
-            if (s < 0.6f) { for (int j = 0; j < 3; j++) { float b = j * TAU / 3 + i; ball(m, x + 0.55f * r * cos(b), -0.5f + high + 0.9f * s + 0.3f * r * j, z + 0.55f * r * sin(b), r * (0.72f - 0.1f * j) * (1 - s / 0.6f * s / 0.6f), 0.95f - 1.4f * s - 0.25f * j, SMOKE, i * 11 + j, t); } if (s < 0.15f) m.light(x, -0.4f, z, 1.1f * p, WHITE, 1 - s / 0.15f); }
+            if (s < 0.6f) { for (int j = 0; j < 3; j++) { float b = j * TAU / 3 + i; lump(m, x + 0.55f * r * cos(b), -0.5f + high + 0.9f * s + 0.3f * r * j, z + 0.55f * r * sin(b), r * (0.72f - 0.1f * j) * (1 - s / 0.6f * s / 0.6f), 0.95f - 1.4f * s - 0.25f * j, SMOKE, i * 11 + j, t); } if (s < 0.15f) m.light(x, -0.4f, z, 1.1f * p, WHITE, 1 - s / 0.15f); }
             burstStar(m, x, -0.5f + high, z, 2.3f * p, s * 2.2f, 8, high > p ? -1 : 0, HOT, WHITE, i);
             puff(m, x, -0.2f + 2.2f * p * s, z, (0.4f + 0.6f * s) * p, DARK, SMOKE, 0.85f * smooth(s * 4) * (1 - smooth((s - 0.45f) / 0.55f)), i, t);
             float ring = s * 2.2f; if (ring < 1) hoop(m, x, -0.8f, z, 0, 1, 0, 0.3f + 1.3f * p * ease(ring), 0.07f * (1 - ring), 0.05f, 0, 14, RED, GOLD, 1);
@@ -549,7 +515,7 @@ final class ExplosionSpells extends MagicArt {
         // the dome
         for (int i = 0, n = m.some(14, 9); i < n; i++) {
             float u = (i + 0.5f) / n, up = u * 0.92f, q = (float) Math.sqrt(1 - up * up), a = i * 2.39996f, d = R * 0.52f * out;
-            if (gone < 1) ball(m, cos(a) * q * d, foot + up * d * 0.95f + 0.6f * s / 20, sin(a) * q * d, p * (0.44f + 0.27f * rnd(i, 1)) * ease(s / 5f) * (1 - gone), 1.02f - 1.35f * k + 0.45f * (rnd(i, 2) - 0.6f), SMOKE, i, t);
+            if (gone < 1) lump(m, cos(a) * q * d, foot + up * d * 0.95f + 0.6f * s / 20, sin(a) * q * d, p * (0.44f + 0.27f * rnd(i, 1)) * ease(s / 5f) * (1 - gone), 1.02f - 1.35f * k + 0.45f * (rnd(i, 2) - 0.6f), SMOKE, i, t);
             if (i % 3 != 0) puff(m, cos(a) * q * d * 1.15f, foot + up * d + R * 0.34f * smooth((k - 0.3f) / 0.7f), sin(a) * q * d * 1.15f, p * (0.5f + 0.4f * k), DARK, SMOKE, 0.82f * smooth((k - 0.25f) / 0.2f) * (1 - smooth((k - 0.68f) / 0.32f)), i, t);
         }
         float shellR = R * ease(s / 13f);

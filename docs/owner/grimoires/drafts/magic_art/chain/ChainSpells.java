@@ -38,10 +38,10 @@ final class ChainSpells extends MagicArt {
         float pitch = 0.215f * s, need = pitch * 0.5f, walked = 0; int k = 0;
         for (int i = 1; i < n; i++) {
             float dx = X[i] - X[i - 1], dy = Y[i] - Y[i - 1], dz = Z[i] - Z[i - 1], l = len(dx, dy, dz); if (l < 1e-5f) continue;
-            for (; walked + l >= need && k < most; need += pitch, k++) {      // bright ground steel and black iron turn about, every seventh link rusted
-                float f = (need - walked) / l; boolean rust = k % 7 == 3, edge = k % 2 == 1;
+            for (; walked + l >= need && k < most; need += pitch, k++) {      // bright ground steel and black iron turn about, every eleventh link a little rusted
+                float f = (need - walked) / l; boolean rust = k % 11 == 5, edge = k % 2 == 1;
                 link(m, X[i - 1] + dx * f, Y[i - 1] + dy * f, Z[i - 1] + dz * f, dx / l, dy / l, dz / l, edge, s,
-                        rust ? 0xFF2A0F04 : edge ? 0xFF07080D : 0xFF343C50, rust ? 0xFFC8702E : edge ? 0xFF717D99 : 0xFFE4ECF8, WHITE, hot + 0.6f * clamp(1 - Math.abs(need / all - run) * 7), left);
+                        rust ? 0xFF2A0F04 : edge ? 0xFF07080D : 0xFF343C50, rust ? 0xFF8A5A3C : edge ? 0xFF717D99 : 0xFFE4ECF8, WHITE, hot + 0.6f * clamp(1 - Math.abs(need / all - run) * 7), left);
             }
             walked += l;
         }
@@ -149,7 +149,7 @@ final class ChainSpells extends MagicArt {
         float flare = t / 11;                                                                             // the chain is loosed: iron blades fly out round the hand
         for (int i = 0; i < 9 && flare < 1; i++) {
             float a = i * TAU / 9, r = 0.8f + 1.5f * ease(flare), c = cos(a), q = sin(a);
-            point3(m, 1.6f, q * r, c * r, 0.25f, q * 1.3f * (1 - flare * 0.5f), c * 1.3f * (1 - flare * 0.5f), 0.22f, 0.08f, 0.3f, 0.4f, 4, a, i % 3 == 0 ? 0xFF2A0F04 : DARK, i % 3 == 0 ? 0xFFC8702E : 0xFFE4ECF8, 1 - flare * flare);
+            point3(m, 1.6f, q * r, c * r, 0.25f, q * 1.3f * (1 - flare * 0.5f), c * 1.3f * (1 - flare * 0.5f), 0.22f, 0.08f, 0.3f, 0.4f, 4, a, i % 3 == 0 ? 0xFF2A0F04 : DARK, i % 3 == 0 ? 0xFF8A5A3C : 0xFFE4ECF8, 1 - flare * flare);
         }
         clank(m, 1.8f, -0.1f, 0, 2.2f, t / 8, 3);
         ripple(m, 1.9f, 0, 0, 1, 0, 0, 2.6f, t / 12, GLOW);
@@ -343,7 +343,7 @@ final class ChainSpells extends MagicArt {
         iron(m, 36, 3.6f, 34, t, 0, left);
         fig(m, HOOK, tx - 0.4f, ty, tz, 0.55f, cos(a), -sin(a), 0.24f, PI / 2, left);
         for (int k = 0; k < 2; k++) {                                                                    // the wheel the hook cuts
-            for (int i = 0; i <= 14; i++) { float f = i / 14f, b = a - 3.2f * (1 - f) + k * 0.25f; m.point(tx - 0.3f - 1.6f * (1 - f), sin(b) * (r + 0.5f + 0.5f * k), cos(b) * (r + 0.5f + 0.5f * k), (0.55f - 0.2f * k) * f + 0.01f, alpha(k == 0 ? WHITE : 0xFFC8702E, 0.9f * f * left)); }
+            for (int i = 0; i <= 14; i++) { float f = i / 14f, b = a - 3.2f * (1 - f) + k * 0.25f; m.point(tx - 0.3f - 1.6f * (1 - f), sin(b) * (r + 0.5f + 0.5f * k), cos(b) * (r + 0.5f + 0.5f * k), (0.55f - 0.2f * k) * f + 0.01f, alpha(k == 0 ? WHITE : 0xFF8A5A3C, 0.9f * f * left)); }
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
         ripple(m, 1.8f, 0, 0, 1, 0, 0, 2.4f, t / 8, PALE);
@@ -601,7 +601,7 @@ final class ChainSpells extends MagicArt {
         float crown = ease((t - 2) / 4) * (1 - smooth((t - dur * 0.55f) / (dur * 0.4f)));             // and bursts up out of the ground round the foe in a crown of jagged iron
         for (int i = 0; i < 9 && crown > 0.04f; i++) {
             float a = i * TAU / 9 + 0.35f, c = cos(a), q = sin(a), high = (2.3f + 1.3f * rnd(i, 205)) * p * crown;
-            point3(m, c * 1.1f * p, -1, q * 1.1f * p, c * 0.6f * high, high, q * 0.6f * high, 0.3f * p, 0.2f * p, 0.25f, 0.45f, 4, a, i % 3 == 0 ? 0xFF2A0F04 : 0xFF07080D, i % 3 == 0 ? 0xFFC8702E : 0xFFE4ECF8, left);
+            point3(m, c * 1.1f * p, -1, q * 1.1f * p, c * 0.6f * high, high, q * 0.6f * high, 0.3f * p, 0.2f * p, 0.25f, 0.45f, 4, a, i % 3 == 0 ? 0xFF2A0F04 : 0xFF07080D, i % 3 == 0 ? 0xFF8A5A3C : 0xFFE4ECF8, left);
         }
         for (int i = 0, n = m.some(14, 6); i < n; i++) { float a = i * 2.4f, b = rnd(i, 201) - 0.3f, d = 2.6f * p * ease(e) * (0.5f + rnd(i, 202)); point3(m, cos(a) * d, b * d - p * e * e, sin(a) * d, cos(a) * 0.3f * p, b * 0.3f * p, sin(a) * 0.3f * p, 0.06f * p, 0.03f, 0.3f, 0.5f, 3, i + t, DARK, PALE, (1 - e) * 1.4f); }
         clank(m, 0, 0.1f, 0, 2.6f * p, t / 8, 203);
@@ -726,7 +726,7 @@ final class ChainSpells extends MagicArt {
         iron(m, 23, 2.0f * p, 24, t, 0.35f * drag, left);
         float cut = left * clamp(1 - (t - 9) / 7);                                                        // the path it cut
         for (int k = 0; k < 2 && cut > 0.03f; k++) {
-            for (int i = 0; i <= 16; i++) { float f = i / 16f, b = mix(2.6f, a, f), q = 1.15f + 0.25f * k; m.point(cx + cos(b) * 0.9f * p * q, 0.3f + (1 - cos(b)) * 1.5f * p * q, sin(b) * 2.3f * p * q, (0.13f - 0.04f * k) * p * f + 0.01f, alpha(k == 0 ? WHITE : 0xFFC8702E, cut * f)); }
+            for (int i = 0; i <= 16; i++) { float f = i / 16f, b = mix(2.6f, a, f), q = 1.15f + 0.25f * k; m.point(cx + cos(b) * 0.9f * p * q, 0.3f + (1 - cos(b)) * 1.5f * p * q, sin(b) * 2.3f * p * q, (0.13f - 0.04f * k) * p * f + 0.01f, alpha(k == 0 ? WHITE : 0xFF8A5A3C, cut * f)); }
             m.ribbon(MOON, false, 0, 0.5f);
         }
         for (int i = 0, n = m.some(10, 5); i < n && drag > 0; i++) { float f = frac(t * 0.13f + rnd(i, 271)), q = (rnd(i, 272) - 0.5f) * 2.4f * p; m.streak(SPARK, true, 0.8f * p - 3.2f * p * f, -0.6f + 1.6f * rnd(i, 273), q, -1.3f * p, 0, 0, 0.09f, alpha(HOT, left), alpha(SPARKS, 0)); }
