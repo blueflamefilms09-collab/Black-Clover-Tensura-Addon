@@ -20,10 +20,8 @@ import java.nio.charset.StandardCharsets;
 /**
  * Why: the visual upgrade of the 36 dark Djinn weapons (release 1.108.0, slice djinn_dark_weapons) is mostly files, and a file missing from the jar is only noticed by a player. The self-test
  * {@code visual.djinn_dark_weapons} (run by the CI server smoke test; it touches no client class, so it runs on the dedicated server) walks the 36 rows of the {@link Djinn} roster and checks,
- * inside the booted mod, that the dark weapon item of each is registered, that its data table, its three meshes (full, level of detail, orbiting piece) and its three skins (body, core glow,
- * vein glow) are in the jar and agree with each other (the level of detail has at most 15% of the quads, the table says 'fx' for every particle layer: the mod's own particles), that the old
- * mesh and skin the {@code visual.upgrade=false} fallback draws are still shipped, and that the switch picks the old mesh when it is off, when there is no table or when the upgraded mesh does
- * not load (the same {@link UpgradeMath#meshFor} the renderer uses). The tables are read by the God melee (b) code ({@code client/vupgrade/godb}); nothing here is a second engine.
+ * inside the booted mod, that the dark weapon item of each is registered, that its data table, its mesh (as many quads as its light weapon has: it is the same model), its two skins and its icon are in the jar,
+ * that the table says 'fx' for every particle layer (the mod's own particles) and that the old upgraded meshes stay in the add-on Classic Looks. The tables are read by {@code client/vupgrade/godb}.
  */
 public final class DjinnDarkSelfTests {
     private DjinnDarkSelfTests() {}
@@ -46,31 +44,22 @@ public final class DjinnDarkSelfTests {
             if (table == null) return SelfTests.Result.fail(id + ": the data table is not in the jar");
             UpgradeSpec s = UpgradeSpec.parse(JsonParser.parseString(table).getAsJsonObject());
             if (!s.item().equals(id)) return SelfTests.Result.fail(id + ": the table names " + s.item());
-            int body = GodBSelfTests.quads("/assets/anime_multiverse/weapon_meshes/" + s.mesh() + ".txt");
-            int lod = GodBSelfTests.quads("/assets/anime_multiverse/weapon_meshes/" + s.lodMesh() + ".txt");
-            int orbit = GodBSelfTests.quads("/assets/anime_multiverse/weapon_meshes/" + s.orbitMesh() + ".txt");
-            if (body < 600) return SelfTests.Result.fail(id + ": the upgraded mesh has only " + body + " quads");
-            if (lod <= 0 || lod > 0.15 * body) return SelfTests.Result.fail(id + ": the level-of-detail mesh has " + lod + " of " + body + " quads");
-            if (orbit <= 0 && s.orbitPieces() > 0) return SelfTests.Result.fail(id + ": the orbiting piece is empty");
-            for (String t : new String[]{"", "_glow", "_glow2"}) {
-                if (!exists("/assets/anime_multiverse/textures/entity/weapon/" + s.mesh() + t + ".png")) return SelfTests.Result.fail(id + ": the skin " + s.mesh() + t + ".png is missing");
+            int body = GodBSelfTests.quads("/assets/anime_multiverse/weapon_meshes/" + id + ".txt"), light = GodBSelfTests.quads("/assets/anime_multiverse/weapon_meshes/" + DjinnWeaponRules.itemPath(d, false) + ".txt");
+            if (body <= 0 || body != light) return SelfTests.Result.fail(id + ": the dark weapon has " + body + " quads, its light one " + light);
+            for (String f : new String[]{"entity/weapon/" + id, "entity/weapon/" + id + "_glow", "item/" + id}) {
+                if (!exists("/assets/anime_multiverse/textures/" + f + ".png")) return SelfTests.Result.fail(id + ": " + f + ".png is missing");
             }
-            if (!exists("/assets/anime_multiverse/weapon_meshes/" + id + ".txt") || !exists("/assets/anime_multiverse/textures/entity/weapon/" + id + ".png")) return SelfTests.Result.fail(id + ": the old mesh or skin (the fallback) is gone");
+            if (exists("/assets/anime_multiverse/weapon_meshes/" + s.mesh() + ".txt")) return SelfTests.Result.fail(id + ": the old upgraded mesh is back in the main jar (it belongs to the add-on Classic Looks)");
             for (UpgradeSpec.Layer l : s.layers()) {
                 if (!l.particle().equals("fx")) return SelfTests.Result.fail(id + ": the particle layer " + l.kind() + " names '" + l.particle() + "', not the mod's own particle (fx)");
             }
             if (!UpgradeMath.meshFor(true, true, true, id, s.mesh()).equals(s.mesh())) return SelfTests.Result.fail(id + ": the switch does not pick the upgraded mesh");
             if (!UpgradeMath.meshFor(false, true, true, id, s.mesh()).equals(id)) return SelfTests.Result.fail(id + ": visual.upgrade=false does not fall back to the old mesh");
             if (!UpgradeMath.meshFor(true, false, true, id, s.mesh()).equals(id) || !UpgradeMath.meshFor(true, true, false, id, s.mesh()).equals(id)) return SelfTests.Result.fail(id + ": a missing table or mesh does not fall back");
-            float[] o = new float[5];
-            for (UpgradeSpec.Orbiter ob : s.orbiters()) {
-                UpgradeMath.orbit(ob, 0, 123.4f, s.axisY0(), s.axisY1(), o);
-                for (float v : o) if (Float.isNaN(v) || Float.isInfinite(v)) return SelfTests.Result.fail(id + ": an orbit position is not finite");
-            }
             n++;
-            if (n <= 3) sb.append(d.id()).append(' ').append(body).append('/').append(lod).append(' ');
+            if (n <= 3) sb.append(d.id()).append(' ').append(body).append(' ');
         }
-        return SelfTests.Result.ok(n + " dark Djinn weapons: item, table, meshes (body/lod quads), skins and the fx particle layers present, old files kept, fallback and level of detail hold (first: " + sb.toString().trim() + ")");
+        return SelfTests.Result.ok(n + " dark Djinn weapons: item, table, mesh with the quads of the light one, skins, icon and the fx particle layers present, the fallback holds (first: " + sb.toString().trim() + ")");
     }
 
     private static boolean exists(String path) {
