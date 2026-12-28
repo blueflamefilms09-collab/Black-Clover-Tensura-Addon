@@ -302,7 +302,11 @@ final class DragonBallShots {
         run(5, mc -> keepChat = false);
         cmd(60, "multiverse dragonballs end super");
         // Earth's Shenron, in survival: three wishes, and two refusals that must not use one up
-        cmd(100, "clear @s", "gamemode survival @s", "multiverse dragonballs unlock earth", "saiyan tree set @s primal_king");
+        cmd(100, "clear @s", "gamemode survival @s", "multiverse dragonballs unlock earth");
+        run(40, mc -> ClientShot.onServer(mc, mc.player, sp -> io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(sp).setRace(com.newuniverse.nusmp.saiyan.SaiyanRaces.get("primal_king"), false)));
+        health("raw race set, no resend");
+        cmd(40, "saiyan tree set @s primal_king");
+        health("tree set, with resend");
         summon(BallSet.EARTH);
         say("I wish to become a primal king saiyan", "earth_1_same_refused", "primal_king");
         say("I wish to become a divine saiyan", "earth_2_lower_tier_refused", "primal_king");
@@ -311,6 +315,11 @@ final class DragonBallShots {
         say("Make me a primal king", "earth_5_back_to_primal_king", "primal_king");
         run(5, mc -> keepChat = false);
         cmd(20, "multiverse dragonballs end earth", "gamemode creative @s");
+    }
+
+    /** The server's health next to the one on the screen; they must agree. */
+    private static void health(String what) {
+        run(5, mc -> { float seen = mc.player.getHealth(); ClientShot.onServer(mc, mc.player, sp -> ClientShot.say("health " + (Math.abs(sp.getHealth() - seen) < 30 ? "PASS " : "FAIL ") + what + ": server " + sp.getHealth() + " / " + sp.getMaxHealth() + ", screen " + seen)); });
     }
 
     private static void summon(BallSet set) {
@@ -331,6 +340,7 @@ final class DragonBallShots {
 
     /** Logs PASS or FAIL (the race and exactly its own skills), then a picture of the chat and one of the back (the tail). */
     private static void wishShot(String name, String step) {
+        health(name);
         run(5, mc -> ClientShot.onServer(mc, mc.player, sp -> {
             var race = io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(sp).getRace();
             String now = race.isPresent() ? race.get().getRaceId().getPath() : "none";
