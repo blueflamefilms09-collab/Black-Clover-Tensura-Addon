@@ -94,7 +94,7 @@ class Set:
             pts = [rot(c, pivot, r) for c in corners]
             uv = ((u, v), (u + fw, v), (u + fw, v + fh), (u, v + fh))
             e1, e2 = ([pts[k][i] - pts[0][i] for i in range(3)] for k in (1, 3))
-            nn = (e1[2] * e2[1] - e1[1] * e2[2], e1[0] * e2[2] - e1[2] * e2[0], e1[1] * e2[0] - e1[0] * e2[1])
+            nn = (e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0])                  # outward, with the winding: the game lights by it
             ln = math.sqrt(sum(q * q for q in nn)) or 1
             self.pieces.setdefault(piece, []).append((2 if glow else 0, [(*p, tu * 128 / SIZE, tv * 128 / SIZE, *(q / ln for q in nn)) for p, (tu, tv) in zip(pts, uv)]))
 
