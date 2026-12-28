@@ -7,6 +7,8 @@
 - **NEW:** the robes of Blue Rose, Green Mantis, Purple Orca and Aqua Deer, and the robes of Asta, Noelle, Vangeance, Nozel, Fuegoleon, Charlotte, Jack the Ripper and the Magic Emperor: 12 sets, 48 pieces, each with set bonuses and engravings.
 - **NEW:** recipes for all 17 sets, three advancements (The Squads).
 - **FIXED:** a robe on an armour stand or a mob looks like the robe on a player.
+- **FIXED:** the Boss Core armours and the Trophy Plate drew a second, plain suit over their own 3D armour, which made them look too big.
+- **FIXED:** armour stands show the 3D armour (Boss Core, Drakescale, Shadowsteel, Trophy Plate, Saiyan alloy, Lucifero and the others) instead of a plain suit, up to 32 blocks away.
 - **FIXED:** the boots of the 48 class armours and outfits had the same recipe as the hood, so only one of the two could be made. Boots are now made with the open side up.
 - **KEPT:** ids, armour and bonuses of the five older robes. Their look of before: `robes.squadLook` off in `anime_multiverse/flatprops-client.toml`.
 - Admins: `/classarmour give <player> <robe id|robes>`.
