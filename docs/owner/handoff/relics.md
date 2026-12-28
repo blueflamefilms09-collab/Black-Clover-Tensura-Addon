@@ -244,3 +244,10 @@
 - **Worst case:** 16 spectre calls (one 8-block scan each per 2 s, 3 hits), 32 embers in flight, one packet per effect (Rasas and Infigar at most 8), under 100 quads an effect (the Borg shield, 85, is the worst).
 - **Edges:** shared files only appended or one-line hooks (RelicEngine runs `StaffActs.body`); `Fx.foesNear` added; `Wave71Acts` made public.
 - **Not done:** the advancement generator is out of step with the saved files on this branch (running it would delete 13), so only the three new files were written. Its vanilla icon list also lacks nine icons.
+
+### Seen in the real client (scene `[shot-staffmoves]`, side camera)
+
+- All 26 effects and the 6 new moves cast on husks were photographed; husk health dropped on every cast.
+- Fixed after looking: Infigar's box hands (read as boards) are now flame; `soul_skull` is on the flat-props list, so skulls are blocky 3D.
+- Still weak: Greed staff (only an aura of teeth; the staff model does not change, although the table said it would), the ghost cat is plain, soul / cat-speak / school motes are small.
+- Not checked: the caster's own eyes, bright daylight, 7 of the 8 school looks, sound, movement, two players.
