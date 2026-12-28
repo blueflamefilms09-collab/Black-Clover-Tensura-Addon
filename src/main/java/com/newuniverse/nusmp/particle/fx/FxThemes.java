@@ -60,6 +60,7 @@ public final class FxThemes {
     public static final ThemeKey RELIC_WAVE_103 = ThemeKey.of("relic.wave.103");
     public static final ThemeKey RELIC_WAVE_104 = ThemeKey.of("relic.wave.104");
     public static final ThemeKey RELIC_WAVE_105 = ThemeKey.of("relic.wave.105");
+    public static final ThemeKey RELIC_WAVE_106 = ThemeKey.of("relic.wave.106");
     public static final ThemeKey RELIC_WAVE_11 = ThemeKey.of("relic.wave.11");
     public static final ThemeKey RELIC_WAVE_12 = ThemeKey.of("relic.wave.12");
     public static final ThemeKey RELIC_WAVE_13 = ThemeKey.of("relic.wave.13");
@@ -112,6 +113,7 @@ public final class FxThemes {
     public static final ThemeKey SKILL_CELESTIAL = ThemeKey.of("skill.celestial");
     public static final ThemeKey SKILL_GOD = ThemeKey.of("skill.god");
     public static final ThemeKey SKILL_GRIMOIRE = ThemeKey.of("skill.grimoire");
+    public static final ThemeKey SKILL_KI = ThemeKey.of("skill.ki");
     public static final ThemeKey SKILL_PALADIN = ThemeKey.of("skill.paladin");
     public static final ThemeKey SKILL_REQUIP = ThemeKey.of("skill.requip");
     public static final ThemeKey SKILL_SHISHOU = ThemeKey.of("skill.shishou");

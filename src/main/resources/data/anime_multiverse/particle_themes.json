@@ -2448,6 +2448,23 @@
     ]
    }
   },
+  "skill.ki": {
+   "particles": [
+    "mote",
+    "glint",
+    "spark",
+    "mote_soft"
+   ],
+   "color": "#FFF3C4",
+   "dark": {
+    "particles": [
+     "void_speck",
+     "soul_wisp",
+     "rune_luna",
+     "soot_puff"
+    ]
+   }
+  },
   "skill.requip": {
    "particles": [
     "glint",

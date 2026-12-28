@@ -1,0 +1,44 @@
+{
+ "bun": {
+  "file": "parts",
+  "bone": "x_head",
+  "first": 12,
+  "last": 17
+ },
+ "curls": {
+  "file": "parts",
+  "bone": "x_head",
+  "first": 18,
+  "last": 19
+ },
+ "strap": {
+  "file": "armour",
+  "bone": "armorBody",
+  "first": 3,
+  "last": 3
+ },
+ "tabard": {
+  "file": "armour",
+  "bone": "armorBody",
+  "first": 4,
+  "last": 4
+ },
+ "scarf": {
+  "file": "armour",
+  "bone": "armorBody",
+  "first": 8,
+  "last": 9
+ },
+ "cape": {
+  "file": "armour",
+  "bone": "armorBody",
+  "first": 10,
+  "last": 12
+ },
+ "cape_end": {
+  "file": "armour",
+  "bone": "armorBody",
+  "first": 13,
+  "last": 15
+ }
+}

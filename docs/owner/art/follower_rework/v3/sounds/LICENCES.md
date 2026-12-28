@@ -87,3 +87,52 @@ Notes from the authors' pages: `stones` (567249) is itself a mix of three CC0 so
 | gong | Gong_96Khz24bit.wav | psuess | https://freesound.org/people/psuess/sounds/194432/ | 0, 6 |
 | foliage | Rustling Foliage in Forest | sillygrizzlies | https://freesound.org/people/sillygrizzlies/sounds/635053/ | 2.4, 4 |
 | splash | Splash | swordofkings128 | https://freesound.org/people/swordofkings128/sounds/398032/ | .1, 1.2 |
+
+## Added for the six SR kits (`recipes_sr6.py`, `ogg_sr6/`)
+
+42 more recordings, all from BigSoundBank (https://bigsoundbank.com). Each sound's own page says "Licence: CC0 (public domain): Free and royalty-free" (read on every page on 2026-12-27; the site's licence page https://bigsoundbank.com/licenses.html names Creative Commons CC0 1.0 Universal: free for any use, also commercial, no permission and no credit needed). Downloaded without an account as the site's mp3; `src/` holds only the trimmed, levelled mono pieces. The 46 new files also use the freesound recordings of the table above. No tune was taken from any music box recording: only two single struck notes are used, and the lullaby is this project's own.
+
+| clip in src/ | title | author | page | piece used (start s, length s) |
+|---|---|---|---|---|
+| kettle | Whistling kettle #1 | Joseph SARDIN | https://bigsoundbank.com/whistling-kettle-1-s1351.html | 22.5, 4 |
+| match | Match #2 | Joseph SARDIN | https://bigsoundbank.com/match-2-s1271.html | 3.4, 2.2 |
+| stove | Wood stove "devil" | gamin | https://bigsoundbank.com/wood-stove-devil-s0217.html | 19.4, 5 |
+| barn_door | Wooden barn door | Joseph SARDIN | https://bigsoundbank.com/wooden-barn-door-s0538.html | 3.1, 2.2 |
+| door_slam | Door Slamming #1 | charlesdu76 | https://bigsoundbank.com/door-slamming-s0103.html | 1.95, 1.6 |
+| coal | Dig With a Shovel | Joseph SARDIN | https://bigsoundbank.com/dig-with-a-shovel-s1305.html | 28.5, 1.4 |
+| iron_bar | Iron bar falling #1 | DenisChardonnet | https://bigsoundbank.com/iron-bar-falling-1-s0234.html | 0, .9 |
+| pruner | Pruner | Joseph SARDIN | https://bigsoundbank.com/pruner-s1041.html | 7.6, .6 |
+| pruner_b | Pruner | Joseph SARDIN | https://bigsoundbank.com/pruner-s1041.html | 9.4, .6 |
+| scissors | Scissors | Joseph SARDIN | https://bigsoundbank.com/scissors-s0008.html | 5.0, .6 |
+| mbox | Music box, C #1 | Joseph SARDIN | https://bigsoundbank.com/music-box-c-1-s1867.html | 0, 3 |
+| mbox_g | Music box, G #1 | Joseph SARDIN | https://bigsoundbank.com/music-box-g-1-s1871.html | 0, 2.2 |
+| jingle | Small Bell #1 | GlaneurDeSons | https://bigsoundbank.com/small-bell-1-s0292.html | 0, 3 |
+| mains | Neon or transformer #1 | Joseph SARDIN | https://bigsoundbank.com/neon-or-transformer-1-s2118.html | 2, 4 |
+| shock | Electric shock | Joseph SARDIN | https://bigsoundbank.com/electric-shock-s0134.html | 8.4, 2.2 |
+| shock_b | Electric shock | Joseph SARDIN | https://bigsoundbank.com/electric-shock-s0134.html | 3.95, 1 |
+| buzz | Electric strike #1 | Joseph SARDIN | https://bigsoundbank.com/electric-strike-1-s3442.html | 0, .7 |
+| switch | Industrial switch #1 | Joseph SARDIN | https://bigsoundbank.com/industrial-switch-1-s3061.html | 0, 1.2 |
+| breaker | Electric circuit breaker | Joseph SARDIN | https://bigsoundbank.com/electric-circuit-breaker-s1092.html | .2, .9 |
+| breaker_b | Electric circuit breaker | Joseph SARDIN | https://bigsoundbank.com/electric-circuit-breaker-s1092.html | 3.9, .9 |
+| spring | Large spring | Joseph SARDIN | https://bigsoundbank.com/large-spring-s0206.html | 8.1, 3 |
+| spring_b | Large spring | Joseph SARDIN | https://bigsoundbank.com/large-spring-s0206.html | 23.1, 2.5 |
+| driver | Electric screwdriver #1 | Joseph SARDIN | https://bigsoundbank.com/electric-screwdriver-1-s1572.html | .2, 2.6 |
+| rope_slide | Sliding rope #1 | Joseph SARDIN | https://bigsoundbank.com/sliding-rope-1-s1818.html | 0, 1.3 |
+| rain | Summer Rain on Terrace | Joseph SARDIN | https://bigsoundbank.com/summer-rain-on-terrace-s1019.html | 30, 6 |
+| rain_drops | Rain on Puddle | Joseph SARDIN | https://bigsoundbank.com/rain-on-puddle-s1290.html | 52, 6 |
+| splash_big | Splash, Big #1 | Joseph SARDIN | https://bigsoundbank.com/splash-big-1-s1519.html | 0, 3 |
+| splash_s | Splash, Small #1 | Joseph SARDIN | https://bigsoundbank.com/splash-small-1-s1529.html | 0, 1.6 |
+| blop | Water Blop #1 | Joseph SARDIN & Axeline T. | https://bigsoundbank.com/water-blop-1-s3427.html | .2, .8 |
+| blop_b | Water Blop #2 | Joseph SARDIN & Axeline T. | https://bigsoundbank.com/water-blop-2-s3428.html | .4, .9 |
+| stream | Small Stream | Joseph SARDIN | https://bigsoundbank.com/small-stream-s0823.html | 10, 5 |
+| bubbles | Bubbles Burst | Joseph SARDIN | https://bigsoundbank.com/bubbles-burst-s1074.html | 14.3, 4.5 |
+| boil | Boiling water | Joseph SARDIN | https://bigsoundbank.com/boiling-water-s0149.html | 3, 5 |
+| steam | Hiss of steam train #3 | Joseph SARDIN | https://bigsoundbank.com/hiss-of-steam-train-3-s3011.html | .8, 2.1 |
+| grass | Wind in Tall Grass | Joseph SARDIN | https://bigsoundbank.com/wind-in-tall-grass-s0908.html | 20, 6 |
+| leaves | Feet in Leaves #1 | Joseph SARDIN | https://bigsoundbank.com/feet-in-leaves-s0137.html | 54.6, 3 |
+| wicker | Creaking of wicker | Joseph SARDIN | https://bigsoundbank.com/creaking-of-wicker-s0865.html | 2.8, 4.5 |
+| crow | Crows #1 | Joseph SARDIN | https://bigsoundbank.com/crows-s0754.html | 2.95, 1.2 |
+| nuts | Coin spinning on a table #1 | Pierre SIBANARCO | https://bigsoundbank.com/coin-spinning-on-a-table-1-s2697.html | 5.4, 5 |
+| hinge | Grinding Metal Gate #1 | DenisChardonnet | https://bigsoundbank.com/grinding-metal-gate-1-s0303.html | 0, 1.25 |
+| fuse | Sparkling Candle #1 | Joseph SARDIN | https://bigsoundbank.com/sparkling-candle-1-s1278.html | 21.4, 5 |
+| deep | Underwater | Joseph SARDIN & Axeline T. | https://bigsoundbank.com/underwater-s3430.html | 10, 6 |

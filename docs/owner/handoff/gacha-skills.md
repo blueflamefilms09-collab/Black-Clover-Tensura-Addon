@@ -136,3 +136,31 @@ WORST CASE COST (sampled): 1800, 1873 and 1743 faces, no allocation per frame, n
 MADE WITH: Blender by script (`v3/magic/models/props.py`, `props.blend`).
 Game rule names for the 40 new skills added (server check 52007962644 green).
 Changelog line: "Sword Rain, Palace Garden and the Pyre of the Last Library have real throne swords, rose columns and bookcases."
+
+## All 25 locked followers have their looks (owner: "Put all 18 in", then yes to the seven SSR, 2026-12-27)
+NEW: skin, hair, armour, own weapon and idle stance for Hearthguard, Thornbow, Dusk Acolyte, Ironvine, Sparkwright, Mistwalker (SR), Abyss Harpooner, Stormcaller Regent, Phoenix Vestal, Obsidian Juggernaut, Shadow Ronin, Starforge Artificer (SSSR), Dragonbane Templar, Tempest Archon, Verdant Oracle, Nightfall Huntress, Titan of Ash, Celestial Lancer (UR), Emberwing Knight, Frostweaver, Sunpetal Cleric, Ravenshot, Granite Warden, Tempest Dancer, Runebound Scholar (SSR). Thornbow, Nightfall Huntress, Ravenshot, Mistwalker (crossbow) and Abyss Harpooner have a shot of their own.
+CHANGED after the preview: Mistwalker's crossbow lies flat, Sparkwright's coil towers are slim, the phoenix of the Phoenix Vestal beats its wings.
+REPLACED (what is drawn by default): the plain look of those 25; `followers.newLooks` = false brings it back.
+KEPT: every other look, card and number.
+NOT IN: the kits. The cards stay locked (`gachaWipCards` = true, default) until they have one; there are no new icons, effects or advancements yet.
+ADMIN: `gachaWipCards` = false, then `/multiverse gacha card <player> <card>`.
+WORST CASE COST: the caps of the first 21 (at most 2,700 quads whole, 430 far, 8 whole looks a frame); nothing on the server, no new packet.
+KNOWN: Titan of Ash's keep, the Regent's rod and the Cleric's staff hang a little above the ground at rest; the hood of the Nightfall Huntress touches the string when they look that way; the Ronin's blade is hidden from the front for four seconds on purpose; Mistwalker's string does not bend. If a look with a shot or a planted weapon is baked again, bake its `_idle` and `_shoot` again too.
+MADE WITH: weapons by script in Blender's Python module; skins, hair and armour by script (skin_kit); nothing in Blockbench.
+Changelog line: "Twenty-five more followers have their real looks, weapons and idle stances. They can be summoned once their skills are finished."
+
+## 2026-12-27: six SR kits (hearthguard, thornbow, dusk_acolyte, ironvine, sparkwright, mistwalker), WIP, paused
+- Done: kits in `KitRowsSr2` (not in `KitCatalog.ALL`, cards stay locked), room for more than 64 follower effects, wide guards cover friends, 46 sounds (nobody has listened).
+- Half done, outside the mod: 42 attack effects and the icons, see `docs/owner/art/follower_rework/v3/magic/wip_sr6/README.md`.
+- Next: finish hearthguard and sparkwright effects, harsh check, show the owner clips and icons, then wire in. The code of this stretch has passed local tests only, no CI run yet.
+
+## 2026-12-28: the six SR followers can be used (owner: "Put all six in")
+NEW: Hearthguard Squire, Thornbow Scout, Dusk Acolyte, Ironvine Duelist, Sparkwright Apprentice and Mistwalker Ranger get their kits (`KitRowsSr2`, now in `KitCatalog.ALL`, so their cards open by themselves): 12 skills, 42 moves, every move with an effect, a sound and an icon of its own (42 of the 48 icons move: the Uniques and their attacks), own bow sounds for Thornbow and Mistwalker, six gift advancements in the "New Arrivals" tab. Water is now an element of the followers (`FollowerElement.WATER`, Tensura's water damage).
+REUSED (owner's wish): the fire of Half-Cold Half-Hot (`MagicMesh.HCHH_FIRE`, `billow`), canes, water, stones and lightning of the grimoires (`FlowParts`, `FlowSolids`, `FlowWet`: some methods are public now), in each follower's own colours. Only the big move of each still opens with a drawn sigil (Dusk Acolyte as it was).
+REPLACED: Thornbow's bow (even limbs, 2.1 blocks), the resting stance and idle of Thornbow, Mistwalker (crossbow in both hands) and Hearthguard (shield off the ground, hammer upright), small weapon touches on Ironvine and Sparkwright. The earlier sources lie beside the new ones as `*_before.*`. The cards were locked until now, so nobody has seen the old ones in play.
+KEPT: every other card, move, number, icon and sound. SERVER `followerElements`, `followerSounds` and `gachaWipCards`, and the CLIENT settings for the effects and icons work for the six as for all; a move falls back to a stock shape when the new effects are off.
+ADMIN: `/multiverse gacha card <player> <card>`, `/multiverse gacha effect <move>`, `/skilltest`. Self-tests `skill.kit`, `skill.kit.ready`, `gacha.*`.
+WORST CASE COST: no new code per tick, no new packet type, no entity. One packet per cast (one cast in 40 ticks per follower) plus one sound. Client: at most 800 faces for a small move and 1200 for a big one, for as long as it lasts (at most 76 ticks), far ones thinner or not at all. About 2.5 MB in the jar.
+MADE WITH: bow, shield, gauntlets and solid props by script in Blender's Python module; effects drawn by code; the broken earth clods of Hearthguard are code, not Blender; icons are scripted pixel art; sounds from free recordings, `v3/sounds/LICENCES.md`.
+KNOWN: Fog Bank hides the foes for a second and a half; Mind the Door fills the caster's own view; Snare Root is more spotted than the other briars; Basket Guard is dense across the face; a dash effect is drawn for its full length even when a wall stops the step. Nobody has listened to the sounds.
+Changelog line: "Six more followers can be summoned: Hearthguard Squire, Thornbow Scout, Dusk Acolyte, Ironvine Duelist, Sparkwright Apprentice and Mistwalker Ranger, with 42 new attacks that have their own effects, icons and sounds."

@@ -20,12 +20,19 @@ public final class SaiyanBoot {
         if (done) return;
         done = true;
         SaiyanStore.ATTACHMENTS.register(modBus);
+        io.github.manasmods.manascore.config.ConfigRegistry.registerConfig(new SaiyanTreeConfig());          // before the race registry fills: the races read their stats from it
+        SaiyanDeeds.register(NeoForge.EVENT_BUS);
+        SaiyanItems.init(modBus);                       // the Saiyan Blood Vial
         SaiyanRaces.RACES.register(modBus);             // the real Tensura race anime_multiverse:saiyan (always registered; used only with phase.race.tensuraRace)
         io.github.manasmods.manascore.race.api.RaceEvents.SET_RACE.register(SaiyanRaceLink::onSetRace);          // a race set through Tensura's own menu / commands sets the flag
         container.registerConfig(ModConfig.Type.SERVER, SaiyanConfig.SPEC, "anime_multiverse/saiyan-server.toml");
         container.registerConfig(ModConfig.Type.SERVER, SaiyanPhaseConfig.SPEC, "anime_multiverse/saiyan-phase2-server.toml");      // Dragon Ball rework (phases 2 to 6, Giant Ki Avatar)
         container.registerConfig(ModConfig.Type.SERVER, SaiyanProdigyConfig.SPEC, "anime_multiverse/saiyan-prodigy-server.toml");      // the Saiyan Prodigy hub and the Saiyan-blooded evolution (docs/saiyan_prodigy.md)
         com.newuniverse.nusmp.skill.ProdigySkills.init();          // registers anime_multiverse:saiyan_prodigy before the registry opens
+        com.newuniverse.nusmp.skill.SaiyanMoveSkill.init();          // the tree's pressable moves
+        com.newuniverse.nusmp.skill.SaiyanSignatureSkill.init();
+        com.newuniverse.nusmp.skill.SaiyanTraitSkills.init();          // the 13 race skills, registered before the registry opens
+        SaiyanTraitEvents.register(NeoForge.EVENT_BUS);
         modBus.addListener(SaiyanNet::registerPayloads);
         SaiyanEvents.register(NeoForge.EVENT_BUS);
         SaiyanCommands.register(NeoForge.EVENT_BUS);

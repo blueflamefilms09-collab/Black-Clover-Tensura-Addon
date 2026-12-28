@@ -1,0 +1,44 @@
+{
+ "hearthguard_open_grate": {
+  "len": 36,
+  "hits": [
+   10
+  ]
+ },
+ "hearthguard_brick_by_brick": {
+  "len": 34,
+  "hits": [
+   9
+  ]
+ },
+ "hearthguard_coal_scuttle": {
+  "len": 40,
+  "hits": [
+   14
+  ]
+ },
+ "hearthguard_mind_the_door": {
+  "len": 30,
+  "hits": [
+   8
+  ]
+ },
+ "hearthguard_chimney_smoke": {
+  "len": 60,
+  "hits": [
+   14
+  ]
+ },
+ "hearthguard_red_poker": {
+  "len": 32,
+  "hits": [
+   9
+  ]
+ },
+ "hearthguard_fireside_stand": {
+  "len": 70,
+  "hits": [
+   22
+  ]
+ }
+}

@@ -98,7 +98,7 @@ final class SaiyanTechniques3 {
     static boolean dragon(ServerPlayer p, SaiyanState s, SaiyanManager.Run r, long now) {
         State t = r.tech3;
         if (t.dragonTarget != null || !open(p, s, false) || !s.ready("dragon", now)) return false;
-        if (!SaiyanTech3Rules.dragonUnlocked(s.trained(SaiyanTraining.Cat.MARTIAL), SaiyanConfig.dragonUnlock())) {
+        if (!SaiyanMoves.grants(p, "dragon") && !SaiyanTech3Rules.dragonUnlocked(s.trained(SaiyanTraining.Cat.MARTIAL), SaiyanConfig.dragonUnlock())) {
             SaiyanAbilities.say(p, "dragon_locked");
             return false;
         }
@@ -112,7 +112,7 @@ final class SaiyanTechniques3 {
         t.dragonTotal = SaiyanTech3Rules.dragonSteps(SaiyanConfig.dragonSteps());
         t.dragonStep = 0;
         t.dragonNext = now;
-        SaiyanKiFx.follow(p.serverLevel(), VfxShape.KI_DRAGON, target, target.position(), SaiyanKiFx.GOLD, 2 * (t.dragonTotal - 1) + 14, target.getBbHeight());      // ONE packet: the dragon rises with the steps and bursts on the last blow
+        SaiyanKiFx.dragon(p.serverLevel(), target, SaiyanKiFx.chest(p).add(p.getLookAngle().scale(0.7)), 2 * (t.dragonTotal - 1) + 14);      // ONE packet: the dragon rises with the steps and bursts on the last blow
         s.startCooldown("dragon", now, SaiyanConfig.dragonCooldown());
         s.use("dragon", 1);
         r.lastCombat = now;
@@ -138,7 +138,7 @@ final class SaiyanTechniques3 {
         for (int k = 0; k < 5; k++) {
             double ang = a + k * 0.5, y = h - k * 0.35;
             if (y < 0.0) continue;
-            Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.MOTE, GOLD, k == 0 ? 2.6f : 1.6f, e.getX() + Math.cos(ang) * 0.9, e.getY() + y, e.getZ() + Math.sin(ang) * 0.9, 2, 0.05, 0.05, 0.05, 0.0);
+            Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.MOTE, GOLD, k == 0 ? 2.6f : 1.6f, e.getX() + Math.cos(ang) * 0.9, e.getY() + y, e.getZ() + Math.sin(ang) * 0.9, 2, 0.05, 0.05, 0.05, 0.0);
         }
         Vec3 dm = e.getDeltaMovement();
         if (!BalanceLaw.isBoss(e)) {
@@ -154,8 +154,8 @@ final class SaiyanTechniques3 {
                 if (e instanceof ServerPlayer) e.hurtMarked = true;
             }
             SaiyanCombat.trainOn(s, e, SaiyanTraining.Cat.MARTIAL, now);
-            Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.SPARK, GOLD, 2.2f, e.getX(), e.getY() + e.getBbHeight() * 0.5, e.getZ(), 24, 0.6, 0.8, 0.6, 0.25);
-            Fx.spray(level, FxThemes.WORLD, FxOld.SONIC_BOOM, e.getX(), e.getY() + e.getBbHeight() * 0.5, e.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
+            Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.SPARK, GOLD, 2.2f, e.getX(), e.getY() + e.getBbHeight() * 0.5, e.getZ(), 24, 0.6, 0.8, 0.6, 0.25);
+            Fx.spray(level, FxThemes.SKILL_KI, FxOld.SONIC_BOOM, e.getX(), e.getY() + e.getBbHeight() * 0.5, e.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
             level.playSound(null, e.getX(), e.getY(), e.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.9f, 1.1f);
             r.lastCombat = now;
             t.dragonTarget = null;
@@ -168,7 +168,7 @@ final class SaiyanTechniques3 {
     // ================================================================== God Bind
     static boolean bind(ServerPlayer p, SaiyanState s, SaiyanManager.Run r, long now) {
         State t = r.tech3;
-        if (!open(p, s, true) || !s.ready("bind", now)) return false;
+        if (!open(p, s, !SaiyanMoves.grants(p, "bind")) || !s.ready("bind", now)) return false;
         LivingEntity target = lockFoe(p, SaiyanConfig.bindRange());
         if (target == null) {
             SaiyanAbilities.say(p, "bind_none");
@@ -199,7 +199,7 @@ final class SaiyanTechniques3 {
     private static void ring(ServerLevel level, LivingEntity e) {
         for (int k = 0; k < 4; k++) {
             double ang = k * Math.PI / 2.0;
-            Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.MOTE, GOLD, 1.6f, e.getX() + Math.cos(ang) * 0.7, e.getY() + e.getBbHeight() * 0.5, e.getZ() + Math.sin(ang) * 0.7, 1, 0.05, 0.4, 0.05, 0.0);
+            Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.MOTE, GOLD, 1.6f, e.getX() + Math.cos(ang) * 0.7, e.getY() + e.getBbHeight() * 0.5, e.getZ() + Math.sin(ang) * 0.7, 1, 0.05, 0.4, 0.05, 0.0);
         }
     }
 
@@ -233,7 +233,7 @@ final class SaiyanTechniques3 {
         s.use("deflect", 1);
         r.dirty = true;
         ServerLevel level = p.serverLevel();
-        Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.MOTE, 0xA0E0FF, 1.6f, p.getX(), p.getY() + 1.0, p.getZ(), 10, 0.6, 0.8, 0.6, 0.02);
+        Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.MOTE, 0xA0E0FF, 1.6f, p.getX(), p.getY() + 1.0, p.getZ(), 10, 0.6, 0.8, 0.6, 0.02);
         SaiyanKiFx.follow(level, VfxShape.KI_DEFLECT, p, SaiyanKiFx.chest(p), SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true), 20 * SaiyanConfig.deflectSeconds(), (float) SaiyanConfig.deflectRadius());
         level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8f, 1.4f);
         SaiyanAbilities.say(p, "deflect_on");
@@ -272,7 +272,7 @@ final class SaiyanTechniques3 {
             pr.getPersistentData().putBoolean(TAG_TURNED, true);
             pr.hasImpulse = true;
             pr.hurtMarked = true;
-            Fx.spray(level, FxThemes.WORLD, FxOld.ELECTRIC_SPARK, pr.getX(), pr.getY(), pr.getZ(), 3, 0.1, 0.1, 0.1, 0.1);
+            Fx.spray(level, FxThemes.SKILL_KI, FxOld.ELECTRIC_SPARK, pr.getX(), pr.getY(), pr.getZ(), 3, 0.1, 0.1, 0.1, 0.1);
             done++;
         }
         if (done > 0) level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.8f, 1.5f);
@@ -303,7 +303,7 @@ final class SaiyanTechniques3 {
         SaiyanKiFx.send(level, VfxShape.KI_TRANSFER, a, b, SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true), 20, 1f);
         for (int k = 1; k <= 6; k++) {
             Vec3 q = a.lerp(b, k / 7.0);
-            Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.MOTE, 0x80E0FF, 1.4f, q.x, q.y, q.z, 1, 0.05, 0.05, 0.05, 0.0);
+            Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.MOTE, 0x80E0FF, 1.4f, q.x, q.y, q.z, 1, 0.05, 0.05, 0.05, 0.0);
         }
         level.playSound(null, to.getX(), to.getY(), to.getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.6f, 1.6f);
         SaiyanAbilities.say(p, "energy_sent");

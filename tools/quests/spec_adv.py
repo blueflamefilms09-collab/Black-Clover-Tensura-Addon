@@ -697,6 +697,12 @@ NEW_GIFTS = {   # the newer followers that have a kit: the first gift stands bet
     "heavenpiercer": "\"I gave the sky an arrow. I can spare you a feather.\"",
     "primordial_dragon": "\"I do not share my hoard. Take it before I think again.\"",
     "grace_of_the_first_dawn": "\"Hold out your hands. The morning is not heavy.\"",
+    "hearthguard": "\"Hands out. It is hot, so do not say I did not warn you.\"",
+    "thornbow": "\"Mind the thorns. The good part is behind them.\"",
+    "dusk_acolyte": "\"Take a little of the evening with you. It keeps.\"",
+    "ironvine": "\"I pruned this one for you. It still bites.\"",
+    "sparkwright": "\"It probably will not explode. Probably!\"",
+    "mistwalker": "\"Rain does not ask who it falls on. Here, hold some.\"",
 }
 for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
     add(fo + cid, fo + ("first" if n_ < NEW_FROM else "first_new"), "Called: " + nm, line + " Call " + nm + " to your side.", ic, ev("gacha.summon", 1, cid), xp=15)

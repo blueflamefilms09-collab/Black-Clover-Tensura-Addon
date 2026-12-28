@@ -1,0 +1,17 @@
+{
+ "name": "Sunpetal Cleric BEFORE: the shared SSR healer skin used today (in the game they hold a plain stock weapon, which this tool cannot draw)",
+ "skin": "assets:textures/entity/gacha/ssr_4.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   34,
+   8,
+   0
+  ],
+  "arm_l": [
+   -6,
+   6,
+   0
+  ]
+ }
+}

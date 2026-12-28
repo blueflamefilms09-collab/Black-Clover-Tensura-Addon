@@ -31,6 +31,37 @@ def build(S):
         "minecraft:totem_of_undying", boss_kill("goku_boss"), frame="challenge", xp=300)
 
 
+    add(DB + "saiyan_blood", DB + "cc_goku", "Blood of a Warrior Race", "\"I am a Saiyan who was raised on Earth!\" - Goku. Take on Saiyan blood with the vial or a wish.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.blood", 1), frame="goal", xp=100)
+
+    # the Saiyan race tree
+    add(DB + "step_saiyan", DB + "cc_goku", "A Warrior Is Born", "\"I have been waiting for a good fight.\" - Goku. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "saiyan"), frame="goal", xp=100)
+    add(DB + "step_elite_saiyan", DB + "step_saiyan", "Elite", "\"I am the elite, and do not forget it.\" - Vegeta. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "elite_saiyan"), frame="goal", xp=100)
+    add(DB + "step_super_saiyan_blood", DB + "step_elite_saiyan", "Golden Blood", "\"You will pay for what you did!\" - Goku. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "super_saiyan_blood"), frame="goal", xp=100)
+    add(DB + "step_primal_saiyan", DB + "step_super_saiyan_blood", "The Old Strength", "\"The tail is back, and so is the power.\" - Vegeta. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "primal_saiyan"), frame="goal", xp=100)
+    add(DB + "step_primal_king", DB + "step_primal_saiyan", "King of All Saiyans", "\"Bow. A king stands before you.\" - King Vegeta. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "primal_king"), frame="challenge", xp=300)
+    add(DB + "step_legendary_saiyan", DB + "step_super_saiyan_blood", "The Legend", "\"My power keeps rising!\" - Broly. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "legendary_saiyan"), frame="goal", xp=100)
+    add(DB + "step_true_legendary", DB + "step_legendary_saiyan", "Without a Ceiling", "\"There is no top to this.\" - Broly. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "true_legendary"), frame="challenge", xp=300)
+    add(DB + "step_divine_saiyan", DB + "step_super_saiyan_blood", "The Calm of a God", "\"So this is the world of the gods.\" - Goku. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "divine_saiyan"), frame="goal", xp=100)
+    add(DB + "step_ultra_instinct_saiyan", DB + "step_divine_saiyan", "Without Thinking", "\"My body is moving on its own.\" - Goku. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "ultra_instinct_saiyan"), frame="challenge", xp=300)
+    add(DB + "step_ultra_ego_saiyan", DB + "step_divine_saiyan", "Pride of a Destroyer", "\"Hit me harder. It only makes me stronger.\" - Vegeta. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "ultra_ego_saiyan"), frame="challenge", xp=300)
+    add(DB + "step_half_saiyan", DB + "cc_goku", "Child of Two Worlds", "\"I will protect everyone!\" - Gohan. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "half_saiyan"), frame="goal", xp=100)
+    add(DB + "step_hidden_potential_saiyan", DB + "step_half_saiyan", "Unlocked", "\"I did not know I had this in me.\" - Gohan. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "hidden_potential_saiyan"), frame="goal", xp=100)
+    add(DB + "step_beast_saiyan", DB + "step_hidden_potential_saiyan", "The Beast Wakes", "\"You have made me very angry.\" - Gohan. Reach this step of the Saiyan tree.",
+        "anime_multiverse:saiyan_blood_vial", ev("saiyan.step", 1, "beast_saiyan"), frame="challenge", xp=300)
+
     # chunk 2: the 15 character skills taught by the fight (db.skill event, arg = the skill id)
     add(DB + "taught", DB + "beat_cc_goku", "A Student of the Z-Fighters", "\"Not bad. Here, let me show you something.\" - Goku. Learn any Dragon Ball character skill from the fight with Goku.",
         "minecraft:enchanted_book", ev("db.skill", 1), frame="goal", xp=100)

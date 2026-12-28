@@ -63,10 +63,19 @@ public final class SaiyanForms {
     public static final Form PERFECTED_ULTRA_INSTINCT = f("perfected_ultra_instinct", Branch.INSTINCT, true, "ultra_instinct_sign", 1.0, null, 8_000_000, 7, null, DIV, 60, 25, 2.0, 5, 2.40, 1.00, 0.25, 0.25, 900, 6000, Aura.SILVER, 0xFFE8F0FF);
     public static final Form TRUE_ULTRA_INSTINCT = f("true_ultra_instinct", Branch.INSTINCT, true, "perfected_ultra_instinct", 1.0, null, 10_000_000, 8, null, MAR, 800, 30, 2.5, 6, 2.60, 1.05, 0.28, 0.28, 1200, 7200, Aura.SILVER, 0xFFFFFFFF);
 
+    // the tree's own forms: the flag is never granted, so only the Saiyan tree (SaiyanTree.forms) or an admin gives them
+    private static final String TREE = "saiyan_tree";
+    public static final Form LEGENDARY_SUPER_SAIYAN = f("legendary_super_saiyan", Branch.SUPER, false, null, 0, null, 400_000, 0, TREE, null, 0, 10, 1.4, 4, 1.90, 0.75, -0.10, -0.10, 600, 3000, Aura.ELECTRIC, 0xFF60E040);
+    public static final Form LEGENDARY_SUPER_SAIYAN_FULL_POWER = f("legendary_super_saiyan_full_power", Branch.SUPER, false, null, 0, null, 3_000_000, 0, TREE, null, 0, 15, 1.6, 5, 2.50, 0.90, 0.10, 0.05, 900, 4800, Aura.ELECTRIC, 0xFF90FF60);
+    public static final Form ULTRA_EGO = f("ultra_ego", Branch.SUPER, false, null, 0, null, 8_000_000, 0, TREE, null, 0, 25, 2.2, 6, 2.90, 0.35, 0.20, 0.15, 900, 6000, Aura.DIVINE, 0xFFB040FF);
+    public static final Form ULTIMATE_SAIYAN = f("ultimate_saiyan", Branch.SUPER, false, null, 0, null, 400_000, 0, TREE, null, 0, 3, 0.1, 1, 1.70, 0.70, 0.18, 0.12, 200, 2400, Aura.SILVER, 0xFFF0F0FF);
+    public static final Form BEAST = f("beast", Branch.SUPER, false, null, 0, null, 8_000_000, 0, TREE, null, 0, 30, 3.0, 10, 3.00, 0.70, 0.28, 0.22, 1200, 4800, Aura.ELECTRIC, 0xFFFF3050);
+
     /** Every form that can be entered (Base is the absence of a form). The id of each is a save key: never renamed; new forms are appended. */
     public static final List<Form> ALL = List.of(KAIOKEN, FALSE_SUPER_SAIYAN, SUPER_SAIYAN, SUPER_SAIYAN_FULL_POWER, SUPER_SAIYAN_2, SUPER_SAIYAN_3, SUPER_SAIYAN_4,
             SUPER_FULL_POWER_SUPER_SAIYAN_4, SUPER_SAIYAN_4_LIMIT_BREAKER, SUPER_SAIYAN_GOD, SUPER_SAIYAN_BLUE, PERFECTED_SUPER_SAIYAN_BLUE, SUPER_SAIYAN_BLUE_KAIOKEN,
-            ULTRA_INSTINCT_SIGN, PERFECTED_ULTRA_INSTINCT, TRUE_ULTRA_INSTINCT);
+            ULTRA_INSTINCT_SIGN, PERFECTED_ULTRA_INSTINCT, TRUE_ULTRA_INSTINCT,
+            LEGENDARY_SUPER_SAIYAN, LEGENDARY_SUPER_SAIYAN_FULL_POWER, ULTRA_EGO, ULTIMATE_SAIYAN, BEAST);
 
     /** The most forms a save may hold unlocked (the bound of the stored set). */
     public static final int MAX_UNLOCKED = 32;

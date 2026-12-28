@@ -6,7 +6,7 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Things the trios are built from: a chain of real links, pointed solids, liquid metal, see-through crystal, jagged lightning, drops, rings. No allocation per frame. Render thread only. */
-final class FlowSolids {
+public final class FlowSolids {
     private FlowSolids() {}
 
     // ------------------------------------------------------------------ chains
@@ -52,7 +52,7 @@ final class FlowSolids {
 
     // ------------------------------------------------------------------ pointed solids
     /** A firm pointed body with flat faces along dx, dy, dz: thin at its foot, widest at {@code belly} 0..1 of the way, then to a point. {@code flat} 1 = round, less = a blade. 2 faces a side. */
-    static void point3(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, float foot, float belly, float flat, int sides, float turn, int dark, int light, float left) {
+    public static void point3(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, float foot, float belly, float flat, int sides, float turn, int dark, int light, float left) {
         axes(dx, dy, dz);
         for (int s = 0; s < sides; s++) {
             float a = turn + TAU * s / sides, b = turn + TAU * (s + 1) / sides, c = (a + b) / 2, nu = cos(c) * flat, nv = sin(c), l = (float) Math.sqrt(nu * nu + nv * nv); nu /= l; nv /= l;
@@ -94,7 +94,7 @@ final class FlowSolids {
 
     // ------------------------------------------------------------------ liquid metal
     /** What polished silver shows at a place: bright sky above, a hard dark horizon, the ground below. {@code n} is the way its surface looks. */
-    static int silver(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float left) {
+    public static int silver(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float left) {
         float l = Math.max(1e-5f, len(nx, ny, nz)); nx /= l; ny /= l; nz /= l;
         float vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z; l = Math.max(1e-5f, len(vx, vy, vz)); vx /= l; vy /= l; vz /= l;
         float d = 2 * (nx * vx + ny * vy + nz * vz), ry = d * ny - vy, rx = d * nx - vx;
@@ -104,7 +104,7 @@ final class FlowSolids {
     }
 
     /** A body of liquid metal through the first {@code n} points of X, Y, Z with the half widths W. */
-    static void metal(MagicMesh m, int n, int sides, float left) {
+    public static void metal(MagicMesh m, int n, int sides, float left) {
         float px = 0.31f, py = 0.2f, pz = 0.93f;
         sides = m.some(sides, 5);
         for (int i = 0; i < n; i++) {
@@ -121,7 +121,7 @@ final class FlowSolids {
     }
 
     /** A drop of it that flies along vx, vy, vz: round in front, drawn out behind. */
-    static void drop(MagicMesh m, float x, float y, float z, float vx, float vy, float vz, float r, float left) {
+    public static void drop(MagicMesh m, float x, float y, float z, float vx, float vy, float vz, float r, float left) {
         if (r < 0.012f) return;
         float l = Math.max(1e-4f, len(vx, vy, vz)), tail = r * (1 + Math.min(2.2f, l * 5)); vx /= l; vy /= l; vz /= l;
         int k0 = m.some(100, 0) < 30 ? 5 : 6;
@@ -132,7 +132,7 @@ final class FlowSolids {
 
     // ------------------------------------------------------------------ lightning
     /** A jagged arc between two points; {@code seed} picks its bends, {@code upTo} 0..1 how far it has come. A dark blue sleeve keeps it blue before a bright sky. About 3 faces a bend. */
-    static void arc(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, int n, float wild, float half, int seed, float upTo, float on, int deep, int glow, int core) {
+    public static void arc(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, int n, float wild, float half, int seed, float upTo, float on, int deep, int glow, int core) {
         if (on < 0.03f || upTo < 0.04f) return;
         n = Math.max(m.some(100, 0) < 30 ? 3 : Math.min(n, 9), Math.min(38, m.some(n, 4)));
         float dx = x1 - x0, dy = y1 - y0, dz = z1 - z0; axes(dx, dy, dz);
@@ -148,7 +148,7 @@ final class FlowSolids {
     }
 
     /** A torn piece of rock: two uneven points back to back, turning. About 12 faces. */
-    static void rock(MagicMesh m, float x, float y, float z, float s, float turn, int dark, int light) {
+    public static void rock(MagicMesh m, float x, float y, float z, float s, float turn, int dark, int light) {
         if (s < 0.01f) return;
         float a = cos(turn) * 0.75f, b = 0.45f + 0.35f * sin(turn * 1.7f), c = sin(turn) * 0.75f, l = s / len(a, b, c); a *= l; b *= l; c *= l;
         point3(m, x, y, z, a, b, c, s * 0.80f, s * 0.86f, 0.42f, 0.72f, 5, turn * 2.3f, dark, light, 1); point3(m, x, y, z, -a * 0.8f, -b * 0.8f, -c * 0.8f, s * 0.62f, s * 0.86f, 0.5f, 0.72f, 5, -turn * 2.3f, dark, light, 1);

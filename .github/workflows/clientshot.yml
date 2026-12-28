@@ -101,6 +101,7 @@ jobs:
           set -o pipefail
           # lane KIT-A: the commit token [shot-followers] runs the follower scene only (ClientShot stage 12), skipping the undead and the hero weapons
           if [[ "$COMMIT_MESSAGE" == *"[shot-followers]"* ]]; then export CLIENTSHOT_SCENE=followers; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-dragonball]"* ]]; then export CLIENTSHOT_SCENE=dragonball; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-pact]"* ]]; then export CLIENTSHOT_SCENE=pact; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi
@@ -118,6 +119,8 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-pounce]"* ]]; then export CLIENTSHOT_SCENE=blackcatpounce; LIMIT=30m; fi      # the jumping lightning, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-domain]"* ]]; then export CLIENTSHOT_SCENE=blackcatdomain; LIMIT=45m; fi      # Thunder Domain, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-reflex]"* ]]; then export CLIENTSHOT_SCENE=blackcatreflex; LIMIT=30m; fi      # Cat Reflex, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-prowl]"* ]]; then export CLIENTSHOT_SCENE=blackcatprowl; LIMIT=45m; fi      # Shadow Prowl, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-mark]"* ]]; then export CLIENTSHOT_SCENE=blackcatmark; LIMIT=60m; fi      # Predator Mark, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-ofafilm]"* ]]; then export CLIENTSHOT_SCENE=ofafilm; LIMIT=45m; fi    # One For All move by move, recorded frame by frame
           if [[ "$COMMIT_MESSAGE" == *"[shot-hchhfilm]"* ]]; then export CLIENTSHOT_SCENE=hchhfilm; LIMIT=45m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-looks]"* ]]; then export CLIENTSHOT_SCENE=looks; LIMIT=45m; fi      # 16 looks and 52 move effects: more pictures, more time

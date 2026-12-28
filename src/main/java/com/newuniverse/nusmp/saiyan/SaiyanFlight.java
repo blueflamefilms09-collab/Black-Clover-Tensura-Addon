@@ -172,8 +172,8 @@ final class SaiyanFlight {
         p.hurtMarked = true;
         r.burstUntil = now + 20;
         var level = p.serverLevel();
-        Fx.spray(level, FxThemes.WORLD, FxOld.CLOUD, p.getX(), p.getY() + 1.0, p.getZ(), 6, 0.3, 0.5, 0.3, 0.02);
-        Fx.spray(level, FxThemes.WORLD, FxOld.ELECTRIC_SPARK, p.getX(), p.getY() + 1.0, p.getZ(), 8, 0.4, 0.6, 0.4, 0.15);
+        Fx.spray(level, FxThemes.SKILL_KI, FxOld.CLOUD, p.getX(), p.getY() + 1.0, p.getZ(), 6, 0.3, 0.5, 0.3, 0.02);
+        Fx.spray(level, FxThemes.SKILL_KI, FxOld.ELECTRIC_SPARK, p.getX(), p.getY() + 1.0, p.getZ(), 8, 0.4, 0.6, 0.4, 0.15);
         level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.5f, 1.7f);
         return true;
     }

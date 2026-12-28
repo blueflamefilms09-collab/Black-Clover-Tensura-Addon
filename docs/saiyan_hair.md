@@ -36,6 +36,11 @@ glow, so the forms differ in colour and glow strength as well as in shape (the p
 | `ultra_instinct_sign` | ui | silver `BCC8E0` | `B0C8FF`, 0.60 | many thin, long, curled spikes; the hair floats loosely (three times the sway) |
 | `perfected_ultra_instinct` | ui | white-silver `DCE6F8` | `E8F0FF`, 0.70 | same shape |
 | `true_ultra_instinct` | ui | white `F4F8FF` | `FFFFFF`, 0.80 | same shape, whitest |
+| `legendary_super_saiyan` | ss2 | green `90E050` | `60E040`, 0.65 | the Super Saiyan 2 shape in green |
+| `legendary_super_saiyan_full_power` | ss3 | pale green `B0F060` | `90FF60`, 0.75 | the long mane |
+| `ultra_ego` | god | purple `9030D0` | `B040FF`, 0.70 | the God shape |
+| `ultimate_saiyan` | base | black `16121A` | `F0F0FF`, 0.45 | his own black spikes |
+| `beast` | ss2 | silver `E8ECFF` | `FF3050`, 0.80 | tall silver spikes, red glow |
 
 * **When it appears.** With the charge-up on the player keeps their own hair while the energy gathers; at the flash (two ticks before the burst) the form's hair springs up
   over eight ticks (scale 0.4 to 1, a small spring), and a form change re-triggers it because the aura starts again. With the charge-up off it is there at once. It shrinks away over the last eight ticks of the form.

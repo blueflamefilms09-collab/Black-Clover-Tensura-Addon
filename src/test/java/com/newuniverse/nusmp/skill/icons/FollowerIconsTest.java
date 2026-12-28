@@ -26,7 +26,7 @@ class FollowerIconsTest {
 
     private static int[] frame(BufferedImage im, int i) { return im.getRGB(0, 32 * i, 32, 32, null, 0, 32); }
 
-    /** The 21 icons that belong to an attack are drawn on the ability key (AttackIconMixin): 7 attacks each of three Unique skills. */
+    /** The 57 icons that belong to an attack are drawn on the ability key (AttackIconMixin): 7 attacks each of three Unique skills and 6 each of the six newer SR ones. */
     @Test
     void attackIconsBelongToAttacksOfAUnique() throws Exception {
         var ids = SkillIconIndex.parse(Files.readString(ASSETS.resolve("skill_icons_followers.json"))).styled();
@@ -34,27 +34,28 @@ class FollowerIconsTest {
         int n = 0;
         for (var r : com.newuniverse.nusmp.skill.kit.KitCatalog.rows()) if (r.kind() != com.newuniverse.nusmp.skill.kit.KitSpec.Kind.EXTRA)
             for (var a : r.actives()) if (ids.contains(a.id())) { with.add(r.id()); n++; }
-        assertEquals(Set.of("dawn_oath_of_first_light", "ember_phoenix_covenant", "winter_pack_alpha"), with);
-        assertEquals(21, n);
+        assertEquals(Set.of("dawn_oath_of_first_light", "ember_phoenix_covenant", "winter_pack_alpha",
+                "hearthguard_keeper_of_the_hearth", "thornbow_walker_of_the_hedge", "dusk_last_light_of_evening", "ironvine_the_iron_garden", "sparkwright_unlicensed_genius", "mistwalker_where_the_fog_goes"), with);
+        assertEquals(57, n);
         assertTrue(Files.readString(Path.of("src/main/resources/anime_multiverse.mixins.json")).contains("client.AttackIconMixin"));
     }
 
     @Test
     void everyIconIsWholeAndOnlyUniqueAndUltimateMove() throws Exception {
         var idx = SkillIconIndex.parse(Files.readString(ASSETS.resolve("skill_icons_followers.json")));
-        assertEquals(144, idx.styled().size());
+        assertEquals(192, idx.styled().size());
         Set<String> move = new TreeSet<>(Set.of("tidecallers_dominion"));
         for (var r : com.newuniverse.nusmp.skill.kit.KitCatalog.rows()) if (r.kind() != com.newuniverse.nusmp.skill.kit.KitSpec.Kind.EXTRA) move.add(r.id());
         Set<String> attacks = new TreeSet<>();
         for (var r : com.newuniverse.nusmp.skill.kit.KitCatalog.rows()) if (r.kind() != com.newuniverse.nusmp.skill.kit.KitSpec.Kind.EXTRA)
             for (var a : r.actives()) if (idx.styled().contains(a.id())) attacks.add(a.id());
         move.addAll(attacks);
-        assertEquals(79, move.size());
+        assertEquals(121, move.size());
         assertEquals(move, new TreeSet<>(idx.animated()));
         for (String id : idx.styled()) {
             BufferedImage now = png(SkillIconIndex.stillPath(id));
             assertTrue(now.getWidth() == 32 && now.getHeight() == 32, id);
-            boolean isNew = id.matches("(wtree|totality|heavenpiercer|primordial|firstdawn)_.*");       // their skills came with these icons: there is no earlier picture
+            boolean isNew = id.matches("(wtree|totality|heavenpiercer|primordial|firstdawn|hearthguard|thornbow|dusk|ironvine|sparkwright|mistwalker)_.*");       // their skills came with these icons: there is no earlier picture
             assertEquals(!isNew, Files.exists(OLD.resolve(SkillIconIndex.followerOldPath(id))), id);
             if (!isNew) {
                 BufferedImage old = ImageIO.read(OLD.resolve(SkillIconIndex.followerOldPath(id)).toFile());

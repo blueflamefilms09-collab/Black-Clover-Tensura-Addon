@@ -1,0 +1,71 @@
+{
+ "name": "Granite Warden AFTER (proposal)",
+ "skin": "../model/granite_warden.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   62,
+   8,
+   0
+  ],
+  "arm_l": [
+   30,
+   14,
+   0
+  ],
+  "leg_r": [
+   -4,
+   3,
+   0
+  ],
+  "leg_l": [
+   5,
+   3,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/granite_warden_parts.geo.json",
+   "tex": "../model/granite_warden_parts.png",
+   "glow": "../model/granite_warden_parts_glow.png"
+  },
+  {
+   "geo": "../model/granite_warden_armour.geo.json",
+   "tex": "../model/granite_warden_armour.png",
+   "glow": "../model/granite_warden_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/granite_hammer.txt",
+   "tex": "../weapon/granite_hammer.png",
+   "glow": "../weapon/granite_hammer_glow.png",
+   "length": 1.6484,
+   "grip": 0.25081,
+   "tilt": 66,
+   "twist": 0,
+   "at": [
+    -6.0,
+    13.4,
+    0.0
+   ]
+  },
+  {
+   "hand": "l",
+   "mesh": "../weapon/lion_shield.txt",
+   "tex": "../weapon/lion_shield.png",
+   "glow": "../weapon/lion_shield_glow.png",
+   "length": 1.1256,
+   "grip": 0.5,
+   "tilt": 30,
+   "twist": 60,
+   "at": [
+    8.43,
+    11.296,
+    3.645
+   ]
+  }
+ ]
+}

@@ -76,9 +76,11 @@ public final class BlackCatClient {
         // Shadow Prowl: vanilla invisibility leaves armour and held items in the air, so a Black Cat nobody may see is not drawn at all (you still see your own faint self)
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre r) -> {
             if (com.newuniverse.nusmp.vfx.client.flow.ThunderFlow.gone(r.getEntity(), r.getPartialTick())) { r.setCanceled(true); return; }      // Blackbolt Step: three ticks as lightning
+            if (com.newuniverse.nusmp.vfx.client.flow.ThunderFlow.sink(r.getEntity(), r.getPoseStack(), r.getPartialTick())) return;      // Shadow Prowl: she sinks into her shadow first
             var me = Minecraft.getInstance().player;
             if (STEPS.getOrDefault(r.getEntity().getUUID(), 0) >= 2 && me != null && r.getEntity() != me && r.getEntity().isInvisibleTo(me)) r.setCanceled(true);
         });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Post r) -> com.newuniverse.nusmp.vfx.client.flow.ThunderFlow.giveBack());
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post t) -> tick());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut out) -> { STEPS.clear(); SWAYS.clear(); pounce = 0; });
     }

@@ -182,7 +182,7 @@ def build_lash(m, spec):
         d = components(rq)
         pieces = {}
         for q in rq:
-            pieces.setdefault(d.find(key(q.pts[0])), []).append(q)
+            pieces.setdefault(q.part if q.part[-1:].isdigit() else d.find(key(q.pts[0])), []).append(q)      # "bob3": one piece by its name (rays and all)
         for qs in pieces.values():
             cy = float(np.mean([p[1] for q in qs for p in q.pts]))
             b = max(0, min(nb - 1, int((cy - root_y) / h)))

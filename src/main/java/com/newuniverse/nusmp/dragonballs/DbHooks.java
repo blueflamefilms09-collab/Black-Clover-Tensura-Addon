@@ -12,4 +12,7 @@ public final class DbHooks {
     private DbHooks() {}
 
     public static volatile Predicate<ServerPlayer> makeSaiyan = p -> false;
+
+    /** True for a race id the race wish must refuse (a Saiyan step that is earned by deeds). */
+    public static volatile Predicate<String> earnedRace = id -> false;
 }

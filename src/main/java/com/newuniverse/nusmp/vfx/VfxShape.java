@@ -592,7 +592,7 @@ public enum VfxShape {
     BLACK_THUNDER_STEP,
     BLACK_THUNDER_FANG,
     BLACK_THUNDER_ARC,
-    // ---- Black Cat race skills, same layer: CAT_REFLEX the after-image of a dodge (to = the attacker), CAT_SHADOW_PROWL the shadow closing over her, CAT_PREDATOR_MARK (follows the foe; power = claw marks + its height / 10),
+    // ---- Black Cat race skills, same layer: CAT_REFLEX the after-image of a dodge (to = the attacker), CAT_SHADOW_PROWL the shadow closing over her (follows her; power = the seconds unseen; power 0 = her first blow out of it: from = the foe's feet, follows the foe, seed = her id), CAT_PREDATOR_MARK (follows the foe; power = pieces of the paw + its height / 10, seed = the cat's id; it lasts as long as the mark; power 0 = the last prey is free),
     // CAT_STORM_CHARGE (follows, power = charges), CAT_CELESTIAL_ROAR (power = range / 8), CAT_SOVEREIGN_DOMAIN (follows, power = range / 10), CAT_SOVEREIGN_STRIKE (from = the foe's feet, to = the caster).
     CAT_REFLEX,
     CAT_SHADOW_PROWL,
@@ -635,7 +635,11 @@ public enum VfxShape {
     // ---- Steel Magic, appended after PARTY_FX: like Sand to Storm, in ElementFlowLayer.
     STEEL_FX1, STEEL_FX2, STEEL_FX3,
     // ---- Sword Magic, appended after STEEL_FX3: the same.
-    SWORD_FX1, SWORD_FX2, SWORD_FX3;
+    SWORD_FX1, SWORD_FX2, SWORD_FX3,
+
+    // ---- Dragon Ball rework (docs/owner/handoff/dragonball.md): the 3D ki aura of Goku and the Saiyans, drawn by vfx.client.layer.KiSolidLayer. from = the feet (follows), power = 1 + flags (1 lightning, 2 calm and
+    // tall like Ultra Instinct, 4 the red flames of Kaio-ken outside). Re-sent every 20 ticks, 26 ticks long; the newest one of a creature replaces the one before.
+    KI3_AURA;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

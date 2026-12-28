@@ -23,6 +23,8 @@ final class Props {
     /** Per face 12 places, 8 of the picture, 4 colours, its part and its kind; per part its middle. */
     static final class Model {
         final int faces;
+        /** How tall it is. */
+        float high;
         final float[] at, uv, mid;
         final int[] col;
         final byte[] part, kind;
@@ -34,6 +36,7 @@ final class Props {
         try (var in = new DataInputStream(new GZIPInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(mesh))))) {
             for (int i = 0; i < faces; i++) {
                 for (int k = 0; k < 12; k++) o.at[i * 12 + k] = in.readShort() / 2000f;
+                for (int k = 1; k < 12; k += 3) o.high = Math.max(o.high, o.at[i * 12 + k]);
                 for (int k = 0; k < 8; k++) o.uv[i * 8 + k] = in.readShort() / 4096f;
                 for (int k = 0; k < 4; k++) o.col[i * 4 + k] = 0xFF000000 | in.readUnsignedByte() << 16 | in.readUnsignedByte() << 8 | in.readUnsignedByte();
                 int p = (o.part[i] = in.readByte()) * 4;
@@ -136,6 +139,23 @@ final class Props {
         m.hold(-1);
     }
 
+    /** The sheet the model is painted with. */
+    private static int sheet = PROPS;
+
+    /**
+     * Any solid thing of a follower's own sheet ({@code KIT_*}). It stands at x y z with its own y axis along up and its x axis along side (both of length 1, at right angles), {@code scale} times its size; only what lies between
+     * {@code from} and {@code to} of its own height is there (it grows, or slides out of a gate). {@code turned} 0..1 = how far it has turned to {@code light}, {@code gone} 0..1 = how far it has burnt away from the top down.
+     */
+    static void thing(MagicMesh m, int kit, Model d, float x, float y, float z, float upX, float upY, float upZ, float sideX, float sideY, float sideZ, float scale, float from, float to, float shine, float turned, int light, float gone) {
+        if (gone >= 1 || to <= from || scale <= 0) return;
+        stand(x, y, z, upX, upY, upZ, sideX, sideY, sideZ, scale);
+        lo = from; hi = to; glow = shine; vine = 99; hot = clamp(turned); Props.light = light;
+        if (gone > 0) { slope = -1.2f / Math.max(0.1f, d.high); left = 1.1f * (1 - gone) + 1.2f * (1 - gone); }
+        sheet = kit;
+        draw(m, d);
+        sheet = PROPS;
+    }
+
     // ------------------------------------------------------------------ drawing
     private static void draw(MagicMesh m, Model d) {
         float ex = m.eye(0), ey = m.eye(1), ez = m.eye(2), mx = ex - ox, my = ey - oy, mz = ez - oz;
@@ -185,7 +205,7 @@ final class Props {
             }
             m.node(w[0], w[1], w[2], Props.t[0], Props.t[1], q[0]); m.node(w[3], w[4], w[5], Props.t[2], Props.t[3], q[1]);
             m.node(w[9], w[10], w[11], Props.t[6], Props.t[7], q[3]); m.node(w[6], w[7], w[8], Props.t[4], Props.t[5], q[2]);
-            m.net(PROPS, kind == GLOW, 2);
+            m.net(sheet, kind == GLOW, 2);
         }
     }
 

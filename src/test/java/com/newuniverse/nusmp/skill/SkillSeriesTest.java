@@ -31,6 +31,16 @@ class SkillSeriesTest {
     }
 
     @Test
+    void theSaiyanMovesHaveOneToo() throws Exception {
+        int n = 0;
+        for (var e : java.util.Map.of("saiyan/SaiyanMoves", "new Move\\(\"\\w+\", *\"(\\w+)\"", "skill/SaiyanSignatureSkill", "\"(sig_\\w+)\"").entrySet()) {
+            var m = Pattern.compile(e.getValue()).matcher(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/" + e.getKey() + ".java")));
+            for (; m.find(); n++) assertEquals(SkillSeries.DRAGON_BALL, SkillSeries.of(m.group(1)), m.group(1));
+        }
+        assertTrue(n >= 24, "found only " + n);
+    }
+
+    @Test
     void theListTakesSkillsAndSeries() {
         assertFalse(SkillSeries.listed(List.of(), "sharingan"));
         assertTrue(SkillSeries.listed(List.of("sharingan"), "sharingan"));

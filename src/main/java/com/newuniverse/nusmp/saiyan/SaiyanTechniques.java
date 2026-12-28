@@ -116,7 +116,7 @@ final class SaiyanTechniques {
         s.startCooldown("barrier", now, SaiyanConfig.barrierCooldown());
         s.use("barrier", 1);
         ServerLevel level = p.serverLevel();
-        Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.MOTE, 0x80D0FF, 1.4f, p.getX(), p.getY() + 1.0, p.getZ(), 14, 0.7, 0.9, 0.7, 0.0);
+        Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.MOTE, 0x80D0FF, 1.4f, p.getX(), p.getY() + 1.0, p.getZ(), 14, 0.7, 0.9, 0.7, 0.0);
         SaiyanKiFx.follow(level, VfxShape.KI_BARRIER, p, SaiyanKiFx.chest(p), SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true), 20 - (p.tickCount % 20) + 4, BARRIER_RADIUS);      // lives until the next once-a-second refresh has faded in
         level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8f, 0.7f);
         SaiyanAbilities.say(p, "barrier_on");
@@ -133,7 +133,7 @@ final class SaiyanTechniques {
         }
         double through = SaiyanTechRules.throughBarrier(t.barrier, damage);
         t.barrier = SaiyanTechRules.poolAfter(t.barrier, damage);
-        Fx.sprayTinted(v.serverLevel(), FxThemes.WORLD, FxSlot.MOTE, 0x80D0FF, 1.0f, v.getX(), v.getY() + 1.0, v.getZ(), 6, 0.5, 0.8, 0.5, 0.02);
+        Fx.sprayTinted(v.serverLevel(), FxThemes.SKILL_KI, FxSlot.MOTE, 0x80D0FF, 1.0f, v.getX(), v.getY() + 1.0, v.getZ(), 6, 0.5, 0.8, 0.5, 0.02);
         if (t.barrier <= 0.0) SaiyanAbilities.say(v, "barrier_break");
         return (float) through;
     }
@@ -171,7 +171,7 @@ final class SaiyanTechniques {
     }
 
     private static void flash(ServerLevel level, Vec3 at) {
-        Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.SPARK, 0x80D0FF, 1.4f, at.x, at.y + 1.0, at.z, 10, 0.3, 0.8, 0.3, 0.1);
+        Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.SPARK, 0x80D0FF, 1.4f, at.x, at.y + 1.0, at.z, 10, 0.3, 0.8, 0.3, 0.1);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.6f, 1.6f);
     }
 
@@ -287,8 +287,8 @@ final class SaiyanTechniques {
         if (held % 10 == 0) {
             double c = SaiyanTechRules.charge(held, SaiyanConfig.sbChargeSeconds(), avgRate(t));
             ServerLevel level = p.serverLevel();
-            Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.MOTE, 0x80C8FF, (float) (1.0 + 2.0 * c), p.getX(), p.getY() + 2.6, p.getZ(), 2, 0.25, 0.25, 0.25, 0.0);
-            if (t.sources > 0) Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.MOTE, 0xC0F0FF, 0.8f, p.getX(), p.getY() + 1.5, p.getZ(), 2, 3.0, 1.0, 3.0, 0.02);
+            Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.MOTE, 0x80C8FF, (float) (1.0 + 2.0 * c), p.getX(), p.getY() + 2.6, p.getZ(), 2, 0.25, 0.25, 0.25, 0.0);
+            if (t.sources > 0) Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.MOTE, 0xC0F0FF, 0.8f, p.getX(), p.getY() + 1.5, p.getZ(), 2, 3.0, 1.0, 3.0, 0.02);
             float size = bombLook(c);
             SaiyanKiFx.follow(level, VfxShape.KI_SPHERE, p, p.position().add(0.0, p.getBbHeight() + 0.8 + size, 0.0), SaiyanKiFx.SPIRIT, 14, size);       // a short copy every 10 ticks (they cross-fade), gone soon after the throw
         }
@@ -337,6 +337,7 @@ final class SaiyanTechniques {
         t.dim = level.dimension();
         t.bombFlying = true;
         float size = bombLook(charge);
+        SaiyanKiFx.follow(level, VfxShape.KI_SPHERE, p, t.from.add(0.0, size, 0.0), SaiyanKiFx.SPIRIT, 1, size);                         // the gathered one is gone at once
         SaiyanKiFx.send(level, VfxShape.KI_SPHERE, t.from.add(0.0, size, 0.0), to, SaiyanKiFx.SPIRIT, (int) (t.landAt - t.launchAt), size);      // ONE packet: the client flies it and it lands with the blast
         s.startCooldown("spirit", now, SaiyanConfig.sbCooldown());
         s.use("spirit", 1);
@@ -356,7 +357,7 @@ final class SaiyanTechniques {
         }
         double span = Math.max(1, t.landAt - t.launchAt), u = Math.min(1.0, (now - t.launchAt) / span);
         Vec3 at = t.from.lerp(t.to, u);
-        if (((now - t.launchAt) & 1L) == 0L) Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.MOTE, 0x80C8FF, 3.0f, at.x, at.y, at.z, 3, 0.35, 0.35, 0.35, 0.0);
+        if (((now - t.launchAt) & 1L) == 0L) Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.MOTE, 0x80C8FF, 3.0f, at.x, at.y, at.z, 3, 0.35, 0.35, 0.35, 0.0);
         if (now >= t.landAt) {
             t.bombFlying = false;
             explode(p, s, r, t, now);
@@ -380,9 +381,9 @@ final class SaiyanTechniques {
             }
             SaiyanCombat.trainOn(s, e, SaiyanTraining.Cat.KI, now);
         }
-        Fx.spray(level, FxThemes.WORLD, FxOld.FLASH, c.x, c.y, c.z, 1, 0.0, 0.0, 0.0, 0.0);
-        Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.MOTE, 0x80C8FF, 3.0f, c.x, c.y + 0.5, c.z, 20, rad * 0.4, rad * 0.3, rad * 0.4, 0.05);
-        Fx.spray(level, FxThemes.WORLD, FxOld.ELECTRIC_SPARK, c.x, c.y + 0.5, c.z, 10, rad * 0.3, rad * 0.2, rad * 0.3, 0.1);
+        Fx.spray(level, FxThemes.SKILL_KI, FxOld.FLASH, c.x, c.y, c.z, 1, 0.0, 0.0, 0.0, 0.0);
+        Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.MOTE, 0x80C8FF, 3.0f, c.x, c.y + 0.5, c.z, 20, rad * 0.4, rad * 0.3, rad * 0.4, 0.05);
+        Fx.spray(level, FxThemes.SKILL_KI, FxOld.ELECTRIC_SPARK, c.x, c.y + 0.5, c.z, 10, rad * 0.3, rad * 0.2, rad * 0.3, 0.1);
         SaiyanKiFx.send(level, VfxShape.KI_SHOCKWAVE, c, c, SaiyanKiFx.SPIRIT, 26, (float) rad);
         level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.5f, 0.6f);
     }
@@ -390,7 +391,7 @@ final class SaiyanTechniques {
     // ================================================================== Meteor Combination
     static boolean meteor(ServerPlayer p, SaiyanState s, SaiyanManager.Run r, long now) {
         State t = r.tech;
-        if (t.meteorLeft > 0 || !open(p, s, true) || !s.ready("meteor", now)) return false;
+        if (t.meteorLeft > 0 || !open(p, s, !SaiyanMoves.grants(p, "meteor")) || !s.ready("meteor", now)) return false;
         LivingEntity target = lockFoe(p, SaiyanConfig.meteorRange());
         if (target == null) {
             SaiyanAbilities.say(p, "meteor_none");
@@ -458,7 +459,7 @@ final class SaiyanTechniques {
         Vec3 dir = e.position().subtract(p.position());
         if (SaiyanAbilities.hurtBlow(p, e, raw, growth) > 0f && !BalanceLaw.isBoss(e) && dir.lengthSqr() > 1.0e-6) e.knockback(last ? 1.2 : 0.15, -dir.x, -dir.z);
         SaiyanCombat.trainOn(s, e, SaiyanTraining.Cat.MARTIAL, now);
-        Fx.spray(level, FxThemes.WORLD, last ? FxOld.SONIC_BOOM : FxOld.CRIT, e.getX(), e.getY() + e.getBbHeight() * 0.5, e.getZ(), last ? 1 : 4, 0.3, 0.3, 0.3, 0.1);
+        Fx.spray(level, FxThemes.SKILL_KI, last ? FxOld.SONIC_BOOM : FxOld.CRIT, e.getX(), e.getY() + e.getBbHeight() * 0.5, e.getZ(), last ? 1 : 4, 0.3, 0.3, 0.3, 0.1);
         if (last) SaiyanKiFx.send(level, VfxShape.KI_SHOCKWAVE, e.position(), e.position(), SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true), 16, 3f);
         level.playSound(null, e.getX(), e.getY(), e.getZ(), last ? SoundEvents.GENERIC_EXPLODE.value() : SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, last ? 0.9f : 0.5f, 0.9f + 0.05f * i);
         r.lastCombat = now;
