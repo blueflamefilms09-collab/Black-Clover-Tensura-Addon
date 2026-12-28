@@ -1,5 +1,10 @@
 # Changelog
 
+## Next release (in the tree, not built yet)
+
+### Black Cat
+- **NEW:** the sword bond has its own sounds: nine sound events with subtitles (11 files), one for every picture of the bond. Made by us from nothing. With `visual.flowingMagic` off the bond stays silent, as before.
+
 ## 7.81.0: seventeen custom Djinns, the sword bond, staffs in your own view
 
 ### Djinns
