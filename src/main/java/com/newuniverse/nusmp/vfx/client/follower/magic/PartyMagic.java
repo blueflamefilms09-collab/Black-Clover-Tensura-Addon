@@ -11,19 +11,21 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 final class PartyMagic {
     private PartyMagic() {}
 
-    static final int WHITE = 0xFFFFF8FF, LILAC = 0xFFCDA6FF, VIOLET = 0xFF9048F4, DEEP = 0xFF4A1C9C, NIGHT = 0xFF0E0620, ROSE = 0xFFE868D8, GOLD = 0xFFFFC85A, PALE = 0xFFFFEFC0,
-            HOT = 0xFFFFE070, EMBER = 0xFFFF8A24, FIRE = 0xFFFF4A10, RED = 0xFFB81404, ICE1 = 0xFFD8F6FF, ICE2 = 0xFF6CC0FF, BOLTY = 0xFFFFF27A, BOLTO = 0xFFFFB818,
+    static final int HOT = 0xFFFFE070, EMBER = 0xFFFF8A24, FIRE = 0xFFFF4A10, RED = 0xFFB81404, PALE = 0xFFFFEFC0, VIOLET = 0xFF9048F4, DEEP = 0xFF4A1C9C, LILAC = 0xFFCDA6FF;
+    static final int WHITE = 0xFFFFF8FF, NIGHT = 0xFF0E0620, ROSE = 0xFFE868D8, GOLD = 0xFFFFC85A,
+            ICE1 = 0xFFD8F6FF, ICE2 = 0xFF6CC0FF, BOLTY = 0xFFFFF27A, BOLTO = 0xFFFFB818,
             MINT = 0xFFCFFFE0, LEAF1 = 0xFF4CD888, BLUE = 0xFF4E86FF, SKY = 0xFFA8D4FF;
     static final float TAU = 6.2832f, HAND = 1.35f;
 
     /** Whether this move has flowing magic here. */
-    static boolean has(String move) { return ALL.contains(move) || DogoraMagic.ALL.contains(move); }
+    static boolean has(String move) { return ALL.contains(move) || DogoraMagic.ALL.contains(move) || KrenaMagic.ALL.contains(move); }
 
     private static final java.util.Set<String> ALL = java.util.Set.of("party_cecile_meteor", "party_cecile_great_meteor", "party_cecile_twin_meteor", "party_cecile_fire", "party_cecile_ice", "party_cecile_lightning",
             "party_cecile_light", "party_cecile_wind", "party_cecile_star_spark", "party_cecile_star_veil", "party_cecile_mana_ring", "party_cecile_store", "party_cecile_mind", "party_cecile_abyss", "party_cecile_chain");
 
     static void draw(String move, MagicMesh m, float t) {
         if (DogoraMagic.ALL.contains(move)) { DogoraMagic.draw(move, m, t); return; }
+        if (KrenaMagic.ALL.contains(move)) { KrenaMagic.draw(move, m, t); return; }
         switch (move) {
             case "party_cecile_meteor" -> meteor(m, t, 0, 12, -5, 13, 6, 1.1f, 17, 0);
             case "party_cecile_great_meteor" -> meteor(m, t, 0, 12, -3, 17, 4, 2.3f, 24, 3);
