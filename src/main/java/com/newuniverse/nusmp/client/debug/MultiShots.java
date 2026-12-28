@@ -40,7 +40,7 @@ final class MultiShots {
     private static void tick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null) {
-            if (mc.screen != null) mc.setScreen(null);
+            if (mc.screen != null) ClientShot.closeScreen(mc);
             ticks = 0;
         } else if (++ticks > 60 && !(mc.screen instanceof ConnectScreen)) {
             ticks = 0;
