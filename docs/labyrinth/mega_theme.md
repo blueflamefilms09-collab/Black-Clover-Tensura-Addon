@@ -384,6 +384,6 @@ Never used: blocks that burn, slip, web, fall, power something or are worth mone
 
 **Settings:** SERVER `theme.clearThemes`, CLIENT `dungeonThemeMist`. **Admin:** `/multiverse mega look <theme>` (replaces 27 x 48 x 27 blocks round you), `look off` clears its mist. **Self-test:** `theme.dress`. **Pictures:** `tools/labyrinth/theme_dress.py <folder> [theme ...]`, in the game `[clientshot] [shot-themes]`.
 
-**Worst case:** nothing per tick for the rooms; one pass over at most 250,000 cells per room while it is placed (inside the placer's time budget); one packet of 4 bytes per player when the theme changes, checked every 2 seconds; the mist changes two fog numbers per frame and draws nothing.
+**Worst case:** nothing per tick for the rooms; one pass over at most 250,000 cells per room while it is placed (measured 8 to 21 ms for the largest hall of 58,320 cells, once); one packet of 4 bytes per player when the theme changes, checked every 2 seconds; the mist changes two fog numbers per frame and draws nothing.
 
 **Known:** gravity keeps its plain deepslate and only gains the dress; `cell_block_a` gets none (the search starts inside a wall); with shaders the mist may not show.

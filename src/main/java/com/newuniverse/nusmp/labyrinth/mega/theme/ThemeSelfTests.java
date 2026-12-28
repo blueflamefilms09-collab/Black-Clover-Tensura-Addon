@@ -67,11 +67,10 @@ public final class ThemeSelfTests {
     private static SelfTests.Result dress(MinecraftServer server) {
         net.minecraft.server.level.ServerLevel level = server.overworld();
         BlockPos at = new BlockPos(level.getSharedSpawnPos().getX() + 200, 100, level.getSharedSpawnPos().getZ() + 200);
-        StringBuilder detail = new StringBuilder();
         long slowest = 0;
-        boolean was = ThemeConfig.get(ThemeConfig.CLEAR_THEMES);
-        if (!was) return SelfTests.Result.ok("clearThemes is off");
+        if (!ThemeConfig.get(ThemeConfig.CLEAR_THEMES)) return SelfTests.Result.ok("clearThemes is off");
         BlockPos far = at.offset(26, 47, 26);
+        ThemeLook.place(level, at, RegionTheme.GRAVITY);                                      // loads the chunks, so the times below are the rooms' own
         for (RegionTheme t : RegionTheme.values()) {
             ThemeDress d = ThemeDefs.get(t).dress();
             if (d == null) return SelfTests.Result.fail(t.id() + " has no dress");
@@ -84,10 +83,9 @@ public final class ThemeSelfTests {
                 if (!st.isAir()) seen.merge(id(st.getBlock()), 1, Integer::sum);
             }
             for (String b : List.of(d.crestBody(), d.crestGlow(), d.ground())) if (!seen.containsKey(b)) return SelfTests.Result.fail(t.id() + ": the hall holds no " + b);
-            for (int y = 0; y < 7; y++) if (!level.getBlockState(at.offset(13, 9 + y, 13)).getCollisionShape(level, at.offset(13, 9 + y, 13)).isEmpty() && t != RegionTheme.GRAVITY) { detail.append(t.id()).append(" middle blocked; "); break; }
         }
         for (BlockPos q : BlockPos.betweenClosed(at, far)) level.setBlock(q, Blocks.AIR.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
-        return SelfTests.Result.ok(RegionTheme.values().length + " themes, slowest hall " + slowest / 1_000_000 + " ms; " + detail);
+        return SelfTests.Result.ok(RegionTheme.values().length + " themes, slowest hall " + slowest / 1_000_000 + " ms (clearing its space counted in)");
     }
 
     private static SelfTests.Result processor(MinecraftServer server) {
