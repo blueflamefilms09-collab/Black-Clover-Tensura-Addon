@@ -1,0 +1,1 @@
+export ART=epic CLS=EpicYami JOPT="-Dpage=dimension_slash -Dpose=iai -Dweight=0.8 -Ddur=42"; bash /tmp/claude-0/s/965077976365/scratchpad/magic/epic.sh "$@"

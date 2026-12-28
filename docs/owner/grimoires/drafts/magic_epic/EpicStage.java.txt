@@ -15,4 +15,15 @@ public class EpicStage {
         for (int o = 0; o < 3; o++) { for (int q = 0; q <= 8; q++) { float f = q / 8f; m.point(h[0] + d[0] * l * f * 1.1f, h[1] + d[1] * l * f * 1.1f + 0.02f * sin(t + f * 6), h[2] + d[2] * l * f * 1.1f, size * (o == 0 ? 5.2f : o == 1 ? 4.2f : 0.7f) * (0.5f + 0.6f * f) * (1 - f * f * f), alpha(o == 0 ? anti ? 0xFFA00C1C : 0xFF7A2CF0 : o == 1 ? 0xFF040208 : anti ? 0xFFFF4A2A : 0xFFF0E4FF, on)); } m.ribbon(o == 2 ? SOFT : FLAME, o == 2, o == 2 ? 0 : 1.3f, o == 2 ? 0.5f : -t * 0.12f); }
         if (anti && drunk > 0) for (int o = 0; o < 2; o++) { for (int q = 0; q <= 10; q++) { float f = q / 10f; m.point(h[0] + d[0] * l * f, h[1] + d[1] * l * f, h[2] + d[2] * l * f, size * (o == 0 ? 7 : 1.6f) * (1 - f * f) * (0.7f + 0.3f * sin(q * 1.8f - t * 1.6f)), alpha(o == 0 ? 0xFF58B8FF : 0xFFE4F6FF, drunk * (o == 0 ? 0.55f : 1))); } m.ribbon(SOFT, true, 0, 0.5f); }
     }
+    /** Where the viewer's eye is, counted from the hand of the cast. */
+    public static float[] cam = {0, 0.12f, 0};
+    private static final PaintFigure SHEATH = new PaintFigure("dark_sheath", NAMES.length - 1);
+    /** The draw: the sheath at the left hip, the sword in it or out of it, and ink like a wet brush along the blade while it is out. */
+    public static void iai(MagicMesh m, float[] h, float[] d, float size, float t, boolean first) {
+        float[] b = {-.843f, -.295f, -.443f}, hip = first ? new float[]{.62f, 1.27f, -.06f} : new float[]{.30f, .99f, -.20f};
+        PaintFigure.rest(); SHEATH.draw(m, hip[0], hip[1], hip[2], size, (float) Math.atan2(b[0], b[2]), -(float) Math.asin(b[1]), -99, 99, 0.1f, 0xFFFFFFFF);
+        PaintFigure.rest(); SWORD.draw(m, h[0], h[1], h[2], size, (float) Math.atan2(d[0], d[2]), -(float) Math.asin(d[1]), -99, 99, 0.1f, 0xFFFFFFFF);
+        float on = smooth((t - 6.2f) / 0.6f) * (1 - smooth((t - 14) / 8)), l = 33 * size; if (on <= 0) return;
+        for (int i = 0; i < 9; i++) { float a = i * 2.4f, L = l * (1.15f + 0.8f * rnd(i, 3)) * on, o1 = size * 2.4f * sin(a), o2 = size * 2.4f * cos(a); for (int q = 0; q <= 8; q++) { float f = q / 8f, w = f * f; m.point(h[0] + d[0] * L * f - 0.10f * w, h[1] + d[1] * L * f + o1 * (0.4f + f) - 0.10f * w * rnd(i, 5), h[2] + d[2] * L * f + o2 * (0.4f + f), size * 2.6f * (0.35f + f) * (1 - f * f * f), alpha(i == 8 ? 0xFF3A3340 : 0xFF020103, on)); } m.ribbon(LICK, false, 1.2f, i * 0.37f - t * 0.14f); }
+    }
 }
