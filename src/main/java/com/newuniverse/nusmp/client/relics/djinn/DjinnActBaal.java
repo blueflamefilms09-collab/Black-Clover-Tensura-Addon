@@ -64,12 +64,13 @@ final class DjinnActBaal extends DjinnAct {
         float w = c.full - WINGS, off = c.fullGoes ? c.off : 0f;
         float shut = clamp(off / 9f);
         shut *= shut;
-        if (w > 0f && off < 11f) {                                             // furled behind the back, thrown open; furled again
-            float op = back(clamp(w / 14f)) * (1f - shut), bt = beat * clamp((w - 14f) / 10f), heat = clamp(1f - w / 14f);
+        float stay = Math.max(passes(w), clamp(BODY.swim * 2f));                // he has no wings in Magi: they are there when he arrives and when he flies
+        if (w > 0f && off < 11f && stay > 0.01f) {                                             // furled behind the back, thrown open; furled again
+            float op = back(clamp(w / 14f)) * (1f - shut) * stay, bt = beat * clamp((w - 14f) / 10f), heat = clamp(1f - w / 14f);
             float lift = lerp(-62f, fold ? 8f : 36f, op) + (fold ? 0f : bt), sweep = lerp(74f, fold ? 62f : 20f, op), bend = lerp(150f, fold ? 120f : 62f, op) - (fold ? 0f : bt * 0.6f);
-            wings(g, lift, sweep, bend, 8.8f, Math.min(1f, w / 4f) * (1f - clamp((off - 7f) / 4f)), heat * heat + shut);      // hinged on the wheel's hub, behind it
+            wings(g, lift, sweep, bend, 8.8f, Math.min(1f, w / 4f) * (1f - clamp((off - 7f) / 4f)) * stay, heat * heat + shut);      // hinged on the wheel's hub, behind it
         }
-        float s = c.full - WHEEL, y = clamp((off - 10f) / 8f);
+        float s = c.full - WHEEL, y = Math.max(clamp((off - 10f) / 8f), 1f - passes(s));
         if (s <= 0f || y >= 1f) return;
         float x = clamp(s / 9f), cool = clamp(1f - s / 12f);
         M2.set(BODY.body).translate(0f, 3f, 5f).rotateZ((22.5f + 300f * (1f - ease(x)) + c.now * 0.6f - 260f * y * y) * RAD).scale(Math.max(0.01f, back(x) * (1f - y * y)));

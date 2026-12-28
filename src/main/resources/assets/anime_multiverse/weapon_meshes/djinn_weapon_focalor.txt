@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_focalor); 4 parts
-place -0.36049 -0.36049 45.000 0.067797 -10.023
+place -0.29030 -0.29030 45.000 0.037872 -10.023
 gripxyz 0.000 9.500 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

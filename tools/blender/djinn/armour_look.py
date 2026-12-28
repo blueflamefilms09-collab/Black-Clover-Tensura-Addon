@@ -40,7 +40,9 @@ def wear(half):
         if not os.path.exists(os.path.join(sets, "djinn", tag + "_" + did, p + ".txt")): continue
         if not half or p == "crest" or p.endswith("_r") and limb == "armR": add(p, s.pose(limb, 0))
     hold = s.Matrix.Translation((s.pose("armR", 0) @ s.T(-1, 10.5, -1)).translation) @ s.R("Z", -14) @ s.R("X", 4) @ s.R("Z", 180)
-    for o in s.load_weapon(did, 1.03, weap): s.put(o, hold, 1, additive=o.name.startswith("weapon_2"))
+    line = {t[0]: list(map(float, t[1:4 if t[0] == "gripxyz" else 6])) for t in map(str.split, open(os.path.join(weap, "djinn_weapon_%s.txt" % did))) if t and t[0] in ("place", "gripxyz")}
+    size = line["place"][3] * 16 * .85 / .9375                                   # as long as the game shows it (item cube, third person scale, player scale)
+    for o in s.load_weapon(did, size, weap): s.put(o, hold @ s.Matrix.Translation((0, -line["gripxyz"][1] * size, 0)), 1, additive=o.name.startswith("weapon_2"))
     if half: return
     b = s.pose("body", 0); more = {"amon": [("backdrop", s.T(0, -5, 6)), ("cloak_a", s.T(0, .6, 3) @ s.R("X", 8)), ("cloak_b", s.T(0, .6, 3) @ s.R("X", 8) @ s.T(0, 11, 0) @ s.R("X", 6))],
         "focalor": [("backdrop", s.T(0, 4, 5))] + [("feather", s.T(q * (3.5 + k * 1.1), 2 - k * .3, 5 + k * .5) @ s.R("Z", q * (28 + k * 17)) @ s.R("Y", q * -14) @ s.T(0, -3, 0) @ s.S(1 - .05 * abs(k - 2))) for q in (1, -1) for k in range(7)],

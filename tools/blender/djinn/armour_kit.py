@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import bl_lib as B
 
 FALL = 1.0                                                                      # how far a plate sinks into the dark towards its lower end; less for sets with long hoops, feathers and horns
+PLAIN = False                                                                   # the calmer look (owner, 2026-12-28: "not so high def"): flat colours in a few steps, no grime, no engraving; with a 384 skin
 GAP = 200.0                                                                     # pieces stand this far apart while baking, so none shades another
 
 
@@ -50,7 +51,8 @@ def metal(name, color, rough=.34, worn=(236, 226, 200), metallic=1.0, scales=Non
     co = N.new("ShaderNodeTexCoord").outputs["Object"]
     no = N.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = 1.1; no.inputs["Detail"].default_value = 6; L.new(co, no.inputs["Vector"])
     grain = no.outputs[0]
-    height, col = f("MULTIPLY", grain, .25), base
+    if PLAIN: worn = tuple(int(c * .45 + w * .55) for c, w in zip(color, worn)); ribs *= 1.6
+    height, col = f("MULTIPLY", grain, .06 if PLAIN else .25), base
     if True:
         uv = N.new("ShaderNodeUVMap"); uv.uv_map = "pat"
         sp = N.new("ShaderNodeSeparateXYZ"); L.new(uv.outputs[0], sp.inputs[0]); u, v = sp.outputs[0], sp.outputs[1]
@@ -77,11 +79,11 @@ def metal(name, color, rough=.34, worn=(236, 226, 200), metallic=1.0, scales=Non
         col = mix(B._clamp(nt, f("MULTIPLY", w, 3.0)), low, col)
     if not clean:
         big = N.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = .55; big.inputs["Detail"].default_value = 9; big.inputs["Roughness"].default_value = .7; L.new(co, big.inputs["Vector"])
-        col = mix(B._clamp(nt, f("MULTIPLY_ADD", big.outputs[0], 3.4, -1.5)), col, tuple(c * .3 for c in base[:3]) + (1,))   # years of soot and tarnish
-        fall = f("MULTIPLY", B._clamp(nt, f("MULTIPLY", v, .11)), FALL)                              # each plate is lit at its upper edge and sinks into the dark towards the next
+        if not PLAIN: col = mix(B._clamp(nt, f("MULTIPLY_ADD", big.outputs[0], 3.4, -1.5)), col, tuple(c * .3 for c in base[:3]) + (1,))   # years of soot and tarnish
+        fall = f("MULTIPLY", B._clamp(nt, f("MULTIPLY", v, .11)), FALL * (.6 if PLAIN else 1))                              # each plate is lit at its upper edge and sinks into the dark towards the next
         col = mix(fall, col, low)
         ao = N.new("ShaderNodeAmbientOcclusion"); ao.inputs["Distance"].default_value = 1.4; ao.samples = 8
-        col = mix(B._clamp(nt, f("MULTIPLY_ADD", ao.outputs["AO"], 1.9, -.75)), low, col)
+        col = mix(B._clamp(nt, f("MULTIPLY_ADD", ao.outputs["AO"], *((1.5, -.2) if PLAIN else (1.9, -.75)))), low, col)
         geo = N.new("ShaderNodeBevel"); geo.samples = 6; geo.inputs["Radius"].default_value = .22   # an edge is where the rounded normal leaves the true one
         g2 = N.new("ShaderNodeNewGeometry"); dt = N.new("ShaderNodeVectorMath"); dt.operation = "DOT_PRODUCT"
         L.new(geo.outputs[0], dt.inputs[0]); L.new(g2.outputs["Normal"], dt.inputs[1])
@@ -193,7 +195,7 @@ class Kit:
             n = nu * 2
             edge = [at(i / n, 0, .06) for i in range(n + 1)] + [at(1, j / 6, .06) for j in range(1, 7)] + [at(1 - i / n, 1, .06) for i in range(1, n + 1)] + [at(0, 1 - j / 6, .06) for j in range(1, 6)] if abs(a1 - a0) < 355 else None
             for line in ([edge + edge[:1]] if edge else [[at(i / n, w, .06) for i in range(n + 1)] for w in (0, 1)]): self.tube("rim", line, rimw, rim, 6, True, sub=1, cap=False)
-        for ln, w in engrave or ():
+        for ln, w in () if PLAIN else engrave or ():
             self.tube("engraving", [at(min(1, max(0, u)), min(1, max(0, v)), .03) for u, v in ln], [w * (.35 + .65 * math.sin(math.pi * (i + .6) / (len(ln) + .2))) for i in range(len(ln))], em or rim, 5, True, sub=3)
         return at
 
@@ -297,5 +299,6 @@ def finish(kit, did, tag, out, skin=1024, bake=2048, budget=4300, weights=None, 
                     row = " ".join(" ".join(f"{c:.3f}" for c in vert) for vert in f)
                     for layer in ((0, 2) if l else (0,)): fh.write(f"qn {layer} {row}\n"); total += 1
     a = atlas.img.copy(); a[..., 3] = 255; lit = atlas.glow[..., 3:4] > 60; a[..., :3] = np.where(lit, a[..., :3], grade(a[..., :3].astype(np.float32)))
+    if PLAIN: rgb = a[..., :3].astype(np.float32); lum = rgb.max(2, keepdims=True).clip(1); a[..., :3] = (rgb * np.maximum(np.round(lum / 22) * 22, 14) / lum).clip(0, 255)      # flat steps of light, the hue stays
     for img, n in ((a, ""), (atlas.glow, "_glow")): Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(out, f"{did}_{tag}_armor{n}.png"), optimize=True)
     print(did, total, "quads of", budget, "" if total <= budget else "TOO MANY")

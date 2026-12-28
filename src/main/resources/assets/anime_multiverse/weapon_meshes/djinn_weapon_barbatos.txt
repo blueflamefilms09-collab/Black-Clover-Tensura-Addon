@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_barbatos); 7 parts
-place -1.00797 -1.00797 45.000 0.051533 -30.955
+place -0.41508 -0.41508 45.000 0.041806 -30.955
 gripxyz 0.000 0.000 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

@@ -56,6 +56,8 @@ def profile_for(wid, w):
         # range_bonus on top of the player's interaction range, so only the part of the class size the modifier does not cover is added.
         reach = float(w["source"].rsplit("reach", 1)[1])
         p["range_bonus"] = max(0.0, r2(p["range_bonus"] - reach))
+        if wid in PR.DJINN_REMADE:
+            p["range_bonus"] = PR.DJINN_REMADE[wid][1]
         if CUSTOM and p["attacks"]:
             p["attacks"][-1]["damage_multiplier"] = r2(p["attacks"][-1]["damage_multiplier"] * 1.5)   # the finisher of a Djinn weapon lands harder
     legacy = PR.LEGACY.get(wid)

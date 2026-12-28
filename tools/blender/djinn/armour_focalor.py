@@ -7,9 +7,9 @@ import armour_kit as K
 from armour_kit import scroll
 
 draft = len(sys.argv) > 2
-K.start(6 if draft else 8); K.FALL = .4
+K.start(6 if draft else 8); K.FALL = .4; K.PLAIN = True
 k = K.Kit()
-DARK = K.metal("dark", (26, 92, 88), .42, (150, 240, 214), .4, ribs=.5, dark=.12, bump=.35)            # one feather, its barbs across it
+DARK = K.metal("dark", (34, 42, 54), .42, (150, 240, 214), .4, ribs=.5, dark=.12, bump=.35)            # one feather, its barbs across it
 JADE = K.metal("jade", (74, 184, 156), .4, (214, 255, 238), .35, ribs=.5, dark=.14, bump=.3)
 PALE = K.metal("pale", (206, 236, 222), .5, (255, 255, 255), .1, ribs=.5, dark=.3, bump=.25)
 DOWN = K.metal("down", (30, 98, 94), .42, (150, 240, 214), .4, scales=(1.0, 1.25), dark=.08, bump=.4)  # small feathers lying over each other
@@ -122,7 +122,7 @@ k.ring("ring", (0, 0, 0), 5.0, .42, GOLD, 18, 6)
 for i in range(3):
     b = i * 2 * pi / 3; k.tube("tomoe", [(cos(b + t * .42) * (3.3 - t * .06), sin(b + t * .42) * (3.3 - t * .06), 0) for t in range(5)], [1.15, .95, .7, .42, .05], STONE if i == 0 else JADE, 6, sub=1, flat=.5); k.ring("eye", (cos(b) * 3.3, sin(b) * 3.3, .2), .8, .2, GOLD, 8, 4)
 k.piece("feather")
-p = [(0, -1, 0), (0, 4, -.5), (0, 10, -.8), (.4, 16, -.4), (1.0, 21, .6)]
-k.leaf("vane", p, 2.5, DARK, (0, 0, 1), (.35, .95, 1, .8, .05), .12, GOLD, .22); k.leaf("inlay", [(.1, 10.5, -.75), (.4, 16, -.4), (.95, 20.4, .5)], 1.5, PALE, (0, 0, 1), (.2, .9, .05), .3, detail=True)
-k.leaf("covert", [(0, 0, 0), (0, 3.4, .1), (0, 7.2, -.4)], 1.7, JADE, (0, 0, 1), (.5, 1, .06), .3, GOLD); k.tube("quill", [(0, -3, 0), (0, 0, 0), (0, 2, 0)], [.14, .42, .3], GOLD, 5, sub=1); k.gem((0, .6, .5), .5, STONE); k.gem((0, .6, -.5), .5, STONE, (0, 0, -1))
-K.finish(k, "focalor", "b", sys.argv[1], *((512, 1024) if draft else (768, 1536)), budget=5000)
+p = [(0, -1, 0), (0, 3, -.4), (0, 8, -.7), (.3, 13, -.3), (.8, 16.5, .5)]      # shorter than a wing's: they hang as a mantle
+k.leaf("vane", p, 2.6, DARK, (0, 0, 1), (.4, .95, 1, .8, .05), .12); k.leaf("inlay", [(.1, 9.0, -.65), (.35, 13, -.3), (.75, 16.0, .4)], 1.3, PALE, (0, 0, 1), (.2, .9, .05), .3, detail=True)
+k.leaf("covert", [(0, 0, 0), (0, 3.0, .1), (0, 6.2, -.35)], 1.8, JADE, (0, 0, 1), (.5, 1, .06), .3); k.tube("quill", [(0, -3, 0), (0, 0, 0), (0, 2, 0)], [.14, .42, .3], GOLD, 5, sub=1)
+K.finish(k, "focalor", "b", sys.argv[1], *((256, 1024) if draft else (384, 1536)), budget=5000)

@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_zepar); 5 parts
-place -0.44254 -0.44254 45.000 0.057234 -13.900
+place -0.16551 -0.16551 45.000 0.033916 -13.900
 gripxyz 0.000 0.000 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

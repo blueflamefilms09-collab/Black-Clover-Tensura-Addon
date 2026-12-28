@@ -60,6 +60,14 @@ def tidy(path, orbits=()):
     open(path, "w", newline="\n").write("\n".join(out + ["# part %s %d %d" % tuple(r) for r in runs if r[0]]) + "\n")
 
 
+# How long each weapon looks in the hand, in blocks (a player stands 1.9 tall). Owner, 2026-12-28: "their weapons being ginormous". Only the look: damage and reach live in DjinnWeaponRules.
+LEN = dict(baal=1.75, amon=1.95, vinea=1.6, focalor=1.9, zagan=2.1, zepar=1.6, paimon=2.1, valefor=1.25, vepar=1.6, agares=1.9, crocell=1.75, vassago=1.95, furfur=1.4, barbatos=2.2, gusion=1.7, dantalion=1.7, alloces=1.9,
+           glasya_labolas=2.1, belial=2.0, marchosias=1.1, sitri=1.9, bifron=2.0, bael=1.9, shax=1.4, buer=1.8, andrealphus=2.1, kimaris=2.1, amdusias=1.7, decarabia=1.4, seere=1.8, andromalius=2.0, haagenti=1.6, furcas=2.0, balam=2.0, camio=1.8, murmur=1.6)
+
+
+def fit(did, lo, hi): s = LEN[did] / ((hi - lo) * .85); return [.5 - (hi - lo) * s / math.sqrt(8)] * 2 + [45.0, s, lo]      # .85: the third person scale of the item models
+
+
 class Weapon(A.Kit):
     def __init__(self, samples=10):
         A.start(samples); super().__init__(); self.at = 0; self.name = "body"; self.orbits = {}
@@ -183,7 +191,8 @@ class Weapon(A.Kit):
         place = next([float(c) for c in ln.split()[1:]] for ln in open(old) if ln.startswith("place "))
         mesh, atlas, _ = B.finish(idn, skin=skin, bake=bake, write=False, budget=99999, cage=.35, smooth=24, uv_weights=weights, glow=glow, glow_samples=1)
         lo, hi = mesh.bbox()                                                     # a new length: the same scale, laid in the middle of the item's cube again
-        if abs(hi[1] - lo[1] - self.old_length(old)) > 2.5: place[4] = lo[1]; place[0] = place[1] = .5 - (hi[1] - lo[1]) * place[3] / math.sqrt(8)
+        if did in LEN: place = fit(did, lo[1], hi[1])
+        elif abs(hi[1] - lo[1] - self.old_length(old)) > 2.5: place[4] = lo[1]; place[0] = place[1] = .5 - (hi[1] - lo[1]) * place[3] / math.sqrt(8)
         else: d = lo[1] - place[4]; place = [place[0] + d * place[3] / math.sqrt(2), place[1] + d * place[3] / math.sqrt(2), place[2], place[3], lo[1]]      # the same spot, named by the mesh's own lowest point
         mesh.place(*place); os.makedirs(out, exist_ok=True); f = os.path.join(out, idn + ".txt")
         mesh.write_txt(f, atlas, normals="vertex", comment="modelled and baked in Blender (tools/blender/djinn/weapons_all.py)")

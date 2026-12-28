@@ -1288,11 +1288,11 @@
   "z": 0.52
  },
  "djinn_weapon_crocell": {
-  "class": "staff",
-  "fraction": 0.4,
+  "class": "katana",
+  "fraction": 0.132,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 10.0,
+  "y": -2.6,
   "z": 0.0
  },
  "djinn_weapon_crocell_dark": {
@@ -1368,11 +1368,11 @@
   "z": 0.0
  },
  "djinn_weapon_furfur": {
-  "class": "club",
-  "fraction": 0.221,
+  "class": "sabre",
+  "fraction": 0.191,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -1.6,
+  "y": -2.1,
   "z": 0.0
  },
  "djinn_weapon_furfur_dark": {
@@ -1545,10 +1545,10 @@
  },
  "djinn_weapon_valefor": {
   "class": "handitem",
-  "fraction": 0.48,
+  "fraction": 0.189,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -1.7,
+  "y": -1.8,
   "z": 0.0
  },
  "djinn_weapon_valefor_dark": {
@@ -1576,11 +1576,11 @@
   "z": 0.0
  },
  "djinn_weapon_vepar": {
-  "class": "hammer",
-  "fraction": 0.248,
+  "class": "longsword",
+  "fraction": 0.159,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -6.6,
+  "y": -2.0,
   "z": 0.0
  },
  "djinn_weapon_vepar_dark": {

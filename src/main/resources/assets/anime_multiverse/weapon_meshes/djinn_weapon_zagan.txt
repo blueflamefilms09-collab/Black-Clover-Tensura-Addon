@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_zagan); 6 parts
-place -0.44132 -0.44132 45.000 0.062889 -12.623
+place -0.37348 -0.37348 45.000 0.047211 -12.623
 gripxyz 0.000 8.300 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

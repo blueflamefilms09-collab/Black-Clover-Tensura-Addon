@@ -93,8 +93,8 @@ class DjinnWeaponAssetsTest {
             if (!remade) assertEquals(ylo, ymin, 0.01, id + ": the place line's ymin is the mesh's lowest point");
             double apparent = (ymax - ylo) * scale * 0.85;
             Djinn d = DjinnWeaponRules.djinnOfPath(id);
-            double min = d == Djinn.MARCHOSIAS ? 1.5 : d == Djinn.FURFUR ? 1.4 : 2.2;                                    // the claws and the hand horn (owner, 2026-12-27) are short weapons; every other one is a long one (the size rule: 2.2 to 3.6)
-            assertTrue(apparent >= min && apparent <= 3.6, id + ": apparent length " + apparent);
+            double min = d == Djinn.MARCHOSIAS || d == Djinn.VALEFOR ? .9 : 1.3;                                         // claws and a dagger; a player stands 1.9 blocks tall (owner, 2026-12-28: no more ginormous weapons)
+            assertTrue(apparent >= min && apparent <= 2.3, id + ": apparent length " + apparent);
         }
     }
 

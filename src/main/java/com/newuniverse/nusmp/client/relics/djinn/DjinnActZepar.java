@@ -66,9 +66,9 @@ final class DjinnActZepar extends DjinnAct {
     @Override void back(Pieces g, Clock c, boolean detail, float beat, boolean fold) {
         float off = c.fullGoes ? c.off : 0f, u = 1f - clamp((off - 4f) / 7f), ring = jolt(c), t = c.now, e = BODY.swim;
         if (u <= 0f) return;
-        float k = c.full > GONG ? back(clamp((c.full - GONG) / 8f)) * u : 0f;
+        float k = c.full > GONG ? back(clamp((c.full - GONG) / 8f)) * u * passes(c.full - GONG) : 0f;
         M.set(BODY.body).translate(0.35f * ring * sin(t * 7.1f), 3f, 7.4f);
-        g.put(Piece.BACKDROP, M, k, 1f, ring * 0.4f + clamp(1f - (c.full - GONG) / 10f) * 0.5f, 1f + 0.4f * ring);
+        if (k > 0.01f) g.put(Piece.BACKDROP, M, k, 1f, ring * 0.4f + clamp(1f - (c.full - GONG) / 10f) * 0.5f, 1f + 0.4f * ring);
         k = c.full > WINGS - 3f ? ease(clamp((c.full - WINGS + 3f) / 9f)) * u : 0f;
         M.set(BODY.body).translate(0f, 11f, 3f).rotateZ(12f * sin(t * 0.13f) * RAD).rotateX((38f + 8f * sin(t * 0.09f) + 24f * e) * RAD);
         g.put(Piece.TAIL, M, k, 1f, clamp(1f - (c.full - WINGS) / 10f), 1f);

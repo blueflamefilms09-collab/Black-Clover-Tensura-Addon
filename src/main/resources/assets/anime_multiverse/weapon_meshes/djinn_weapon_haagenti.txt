@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_haagenti); 4 parts
-place -0.60888 -0.60888 45.000 0.059373 -17.361
+place -0.16551 -0.16551 45.000 0.034948 -17.361
 gripxyz 0.000 -9.000 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0
