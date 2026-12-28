@@ -29,7 +29,30 @@ final class LockdownCommand {
                 .then(Commands.literal("rules").executes(ctx -> rules(ctx.getSource())))
                 .then(Commands.literal("release").executes(ctx -> release(ctx.getSource())))
                 .then(Commands.literal("forget").executes(ctx -> forget(ctx.getSource())))
+                .then(Commands.literal("goal").then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(RoomGoal.values()).map(RoomGoal::id), b))
+                        .executes(ctx -> goal(ctx.getSource(), RoomGoal.byName(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "kind"))))))
                 .then(Commands.literal("ambush").executes(ctx -> ambush(ctx.getSource())));
+    }
+
+    /** Locks the room you stand in now, with this goal, whatever its rule, its chance or its cleared mark say. */
+    private static int goal(CommandSourceStack src, RoomGoal goal) {
+        ServerPlayer p = src.getPlayer();
+        Sector s = p == null || !Labyrinth.inMega(src.getLevel()) ? null : MegaDungeon.sectorAt(src.getLevel(), p.blockPosition());
+        Room r = s == null ? null : s.roomAt(p.blockPosition());
+        if (r == null) {
+            src.sendFailure(LockdownMsg.text(LockdownText.STATUS_NONE));
+            return 0;
+        }
+        boolean locked = LockdownDirector.isLocked(src.getLevel(), s, r);
+        LockdownDirector.ArmResult res = locked ? LockdownDirector.ArmResult.no("it is locked already")
+                : LockdownDirector.arm(src.getLevel(), s, r, LockdownRooms.ruleFor(r.template, r.kind), java.util.List.of(p), src.getLevel().getGameTime(), goal);
+        if (!res.armed()) {
+            src.sendFailure(LockdownMsg.text(LockdownText.GOAL_REFUSED, res.why()));
+            return 0;
+        }
+        src.sendSuccess(() -> LockdownMsg.text(LockdownText.GOAL_SET, goal.id()).withStyle(ChatFormatting.GREEN), true);
+        return 1;
     }
 
     private static int status(CommandSourceStack src) {

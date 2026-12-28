@@ -59,7 +59,7 @@ public final class SystemOverlay {
         if (!live && !toasts) return;
         boolean pushed = false;
         try {
-            float gs = com.newuniverse.nusmp.client.ui.GuiScale.hud("system_hud");
+            float gs = guiSize();
             float scale = SystemClientConfig.scale() * gs;     // GUI Size x GUI Move: the window's own size (set in either edit mode) times the player's GUI size, one product; its place is the stored anchor + offset
             g.pose().pushPose();
             pushed = true;
@@ -72,6 +72,9 @@ public final class SystemOverlay {
             if (pushed) g.pose().popPose();
         }
     }
+
+    /** The player's GUI size for this window (the only place that asks for it). */
+    static float guiSize() { return com.newuniverse.nusmp.client.ui.GuiScale.hud("system_hud"); }
 
     private static OverlayLayout.View view(GuiGraphics g, float scale, float time) {
         return new OverlayLayout.View(g.guiWidth(), g.guiHeight(), scale, SystemClientConfig.anchor(), SystemClientConfig.alpha(), time,
@@ -99,6 +102,7 @@ public final class SystemOverlay {
             replay(g, font, frame.ops());
             toastY = OverlayMath.toastTop(frame.x(), frame.y(), frame.w(), frame.h(), view.h(), OverlayStyle.TOAST_COLUMN_W, OverlayStyle.MARGIN, 8);
         }
+        toastY = Math.max(toastY, Math.round(72 / scale));      // never over Tensura's bars, which are 67 pixels high at the top left
         if (showToasts) replay(g, font, lay.toasts(toastViews(time), OverlayStyle.MARGIN, toastY));
     }
 

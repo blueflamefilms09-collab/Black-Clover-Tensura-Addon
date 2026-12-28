@@ -245,6 +245,8 @@ public final class LockdownSelfTests {
             for (Mob m : taggedMobs(mega, room)) if (m.isAlive()) return "FAIL a wave monster survived the opening of its room";
             LockdownMath.Verdict cooling = LockdownDirector.verdict(mega, sector, room, List.of(p), mega.getGameTime());
             if (cooling == LockdownMath.Verdict.ARM) return "FAIL an escaped room would lock again at once";
+            String goals = goals(mega, sector, room, rule, p, data, before);
+            if (goals != null) return "FAIL " + goals;
             return "room " + room.id + " (" + room.template + ") locked " + before.size() + " doorway cells in " + armed.cells() + " barriers with a wave of " + armed.mobs() + ", a cancelling listener kept it open, the wave's death cleared it and every cell was given back, an escape through the rules opened it uncleared (verdict then " + cooling + ")" + cutNote;
         } finally {
             NeoForge.EVENT_BUS.unregister(spy);
@@ -258,6 +260,46 @@ public final class LockdownSelfTests {
             EncounterDirector.forgetPlayer(p.getUUID());
             DynamicAmbushDirector.forget(p.getUUID());
         }
+    }
+
+    /** 7.69.0: the same room once with each goal; every one of them opens it, marks it cleared and leaves neither a monster nor a crystal. Null when all is well. */
+    private static String goals(ServerLevel mega, Sector sector, Room room, LockdownRule rule, FakePlayer p, LockdownData data, Map<BlockPos, BlockState> before) {
+        for (RoomGoal goal : RoomGoal.values()) {
+            if (goal == RoomGoal.WAVES) continue;
+            data.forget(sector.id, room.id);
+            LockdownDirector.forgetRefusals();
+            EncounterDirector.forgetPlayer(p.getUUID());
+            LockdownDirector.ArmResult a = LockdownDirector.arm(mega, sector, room, rule, List.of(p), mega.getGameTime(), goal);
+            BlockPos at = LockdownDirector.masterOf(sector.id, room.id);
+            if (!a.armed() || at == null || !(mega.getBlockEntity(at) instanceof LockdownBarrierBlockEntity be)) return "goal " + goal.id() + " did not lock the room: " + a.why();
+            if (goal == RoomGoal.HUNT && be.goal() == RoomGoal.SURVIVE) {                     // the wave drew no monster that can be an elite: the room asks to survive, as it should
+                be.open(null, EscapeRules.Why.NONE);
+                continue;
+            }
+            if (be.goal() != goal) return "goal " + goal.id() + " found no place in room " + room.template;
+            be.tickNow(mega);
+            if (!(mega.getBlockEntity(at) instanceof LockdownBarrierBlockEntity)) return "goal " + goal.id() + " opened the room before anything was done";
+            List<BlockPos> spots = be.spots();
+            switch (goal) {
+                case CRYSTALS -> {
+                    for (BlockPos c : spots) {
+                        if (!LockdownBarrierBlockEntity.isCrystal(mega.getBlockState(c))) return "no crystal stands at " + c.toShortString();
+                        for (int i = 0; i < RoomGoal.CRYSTAL_HITS; i++) {
+                            be.lastBlowOver();
+                            if (!be.strike(mega, c)) return "a blow on the crystal at " + c.toShortString() + " did not count";
+                        }
+                    }
+                }
+                case HUNT -> { if (mega.getEntity(be.target()) != null) mega.getEntity(be.target()).discard(); }
+                default -> be.skipTo(goal.ticks());
+            }
+            for (int i = 0; i < TO_CLEAR && mega.getBlockEntity(at) instanceof LockdownBarrierBlockEntity live; i++) live.tickNow(mega);
+            if (!data.isCleared(sector.id, room.id)) return "goal " + goal.id() + " was reached and the room did not open";
+            for (var e : before.entrySet()) if (!mega.getBlockState(e.getKey()).equals(e.getValue())) return "goal " + goal.id() + " left a barrier at " + e.getKey().toShortString();
+            for (BlockPos c : spots) if (LockdownBarrierBlockEntity.isCrystal(mega.getBlockState(c)) || LockdownBarrierBlockEntity.isCrystal(mega.getBlockState(c.above()))) return "a crystal was left at " + c.toShortString();
+            for (Mob m : taggedMobs(mega, room)) if (m.isAlive()) return "goal " + goal.id() + " left a monster in the opened room";
+        }
+        return null;
     }
 
     /** How many manual looks the cleared-room check gives the room: three to count the dead wave out, one to clear (the rest is slack). */

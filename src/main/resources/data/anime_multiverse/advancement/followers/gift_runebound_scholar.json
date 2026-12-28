@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/runebound_scholar",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.gift_runebound_scholar.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.gift_runebound_scholar.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_gift_runebound_scholar": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.gift",
+        "arg": "runebound_scholar"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_gift_runebound_scholar"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

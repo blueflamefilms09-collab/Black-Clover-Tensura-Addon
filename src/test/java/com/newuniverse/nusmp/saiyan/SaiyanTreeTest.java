@@ -54,6 +54,22 @@ class SaiyanTreeTest {
     }
 
     @Test
+    void aWishMovesOnlyWithinATier() {
+        assertTrue(SaiyanTree.switchTarget("primal_saiyan", "i wish to become a divine saiyan").id().equals("divine_saiyan"));
+        assertTrue(SaiyanTree.switchTarget("primal_king", "give me ultra ego").id().equals("ultra_ego_saiyan"));
+        assertTrue(SaiyanTree.switchTarget("legendary_saiyan", "hidden_potential_saiyan").id().equals("hidden_potential_saiyan"));
+        assertTrue(SaiyanTree.switchTarget("primal_saiyan", "primal king") == null && SaiyanTree.switchTarget("saiyan", "half saiyan") == null && SaiyanTree.switchTarget("primal_saiyan", "make me a saiyan") == null);
+    }
+
+    @Test
+    void theWishWordsReachTheSaiyanWish() {
+        for (var n : SaiyanTree.ALL)
+            if (n.tier() >= 4)
+                assertTrue(com.newuniverse.nusmp.dragonballs.WishRules.match(com.newuniverse.nusmp.dragonballs.BallSet.EARTH, "i wish to become a " + n.name().toLowerCase() + " saiyan", false).kind()
+                        == com.newuniverse.nusmp.dragonballs.WishRules.Kind.SAIYAN, n.id());
+    }
+
+    @Test
     void formsFollowTheBranch() {
         var ids = SaiyanForms.ALL.stream().map(SaiyanForms.Form::id).collect(java.util.stream.Collectors.toSet());
         for (var n : SaiyanTree.ALL) assertTrue(ids.containsAll(SaiyanTree.forms(n.id())), n.id());

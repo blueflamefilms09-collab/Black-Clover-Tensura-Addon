@@ -36,6 +36,9 @@ public class SaiyanTreeConfig extends ManasConfig {
     @Comment("The tree steps that have their monkey tail (each step's tail looks different). Evolving to a step that is not listed takes it away. Empty = no tails.")
     public java.util.List<String> tailSteps = new java.util.ArrayList<>(java.util.List.of("saiyan", "elite_saiyan", "super_saiyan_blood", "primal_saiyan", "primal_king", "half_saiyan"));
 
+    @Comment("true = a Dragon Ball wish can move a Saiyan to another step of the same tier (another branch). The old branch's skills are lost.")
+    public boolean branchWish = true;
+
     public Stats saiyan = new Stats(0);
     public Stats elite_saiyan = new Stats(1);
     public Stats super_saiyan_blood = new Stats(2);

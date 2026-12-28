@@ -13,6 +13,14 @@ final class DbSaiyanBridge {
 
     static void install() {
         DbHooks.earnedRace = SaiyanEntry::earnedOnly;
+        DbHooks.switchBranch = (p, text) -> {
+            try {
+                return SaiyanEntry.switchBranch(p, text);
+            } catch (RuntimeException | LinkageError t) {
+                LogUtils.getLogger().warn("[anime_multiverse] dragon balls: the Saiyan branch wish could not be applied", t);
+                return null;
+            }
+        };
         DbHooks.makeSaiyan = p -> {
             try {
                 return SaiyanEntry.become(p) == SaiyanTree.Entry.OK;

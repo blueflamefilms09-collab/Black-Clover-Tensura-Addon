@@ -135,6 +135,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-veldanava]"* ]]; then export CLIENTSHOT_SCENE=veldanava; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-gacha]"* ]]; then export CLIENTSHOT_SCENE=gacha; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-puzzles]"* ]]; then export CLIENTSHOT_SCENE=puzzles; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-goals]"* ]]; then export CLIENTSHOT_SCENE=goals; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-stands]"* ]]; then export CLIENTSHOT_SCENE=stands; LIMIT=30m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-flow]"* ]]; then export CLIENTSHOT_SCENE=flow; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-trio]"* ]]; then export CLIENTSHOT_SCENE=trio; LIMIT=30m; fi

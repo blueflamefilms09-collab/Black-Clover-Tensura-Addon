@@ -468,6 +468,17 @@ add(du + "mega_water_board", du + "mega_clue", "Down the Drain", "\"Water never 
     "minecraft:water_bucket", ev("mega.puzzle", arg="water_board"), xp=30)
 add(du + "mega_three_spirits", du + "mega_clue", "Two of Them Lied", "\"One of us is honest. It is not me.\" - a spirit of the dungeon. Solve the riddle of the Three Spirits in the Mega-Dungeon.",
     "minecraft:soul_lantern", ev("mega.puzzle", arg="three_spirits"), xp=30)
+# 7.69.0: the goals of locked rooms and the rule of every ten floors (labyrinth.mega.lockdown, labyrinth.mega.twist)
+add(du + "mega_twist", du + "mega", "House Rules", "\"Read the sign first. The last party did not.\" - an old dungeon explorer. Come into ten floors of the Mega-Dungeon that have their own rule.",
+    "minecraft:warped_sign", ev("mega.twist"), xp=20)
+add(du + "mega_goal_hold", du + "mega", "Stand Your Ground", "\"Everyone runs from the light. Try standing in it.\" - an old dungeon explorer. Open a locked room by holding its circle.",
+    "minecraft:glowstone", ev("mega.room_goal", arg="hold"), xp=30)
+add(du + "mega_goal_crystals", du + "mega", "Bad for Business", "\"The crystals pay for the lock. So break the bank.\" - an old dungeon explorer. Open a locked room by breaking its crystals.",
+    "minecraft:amethyst_cluster", ev("mega.room_goal", arg="crystals"), xp=30)
+add(du + "mega_goal_survive", du + "mega", "Forty-Five Seconds", "\"You do not have to win. You only have to still be here.\" - an old dungeon explorer. Open a locked room by staying alive.",
+    "minecraft:clock", ev("mega.room_goal", arg="survive"), xp=30)
+add(du + "mega_goal_hunt", du + "mega", "The One That Glows", "\"Forget the others. That one has the seal.\" - an old dungeon explorer. Open a locked room by killing the marked one.",
+    "minecraft:spectral_arrow", ev("mega.room_goal", arg="hunt"), xp=30)
 # 7.36.0: the Overstay Boss (labyrinth.mega.overstay)
 add(du + "mega_overstay_escape", du + "mega", "Run, Adventurer", "\"Do not look back. If you can hear its claws, you are still alive.\" - Ryu Lion. Take the stairs while the Juggernaut hunts your floor.",
     "minecraft:leather_boots", ev("mega.overstay_escape"), frame="goal", xp=80, chat=True)
@@ -703,6 +714,13 @@ NEW_GIFTS = {   # the newer followers that have a kit: the first gift stands bet
     "ironvine": "\"I pruned this one for you. It still bites.\"",
     "sparkwright": "\"It probably will not explode. Probably!\"",
     "mistwalker": "\"Rain does not ask who it falls on. Here, hold some.\"",
+    "emberwing_knight": "\"Every flame I own was somebody\u2019s last candle. Take one. Keep it lit.\"",
+    "frostweaver": "\"I wove you in. One thread, near the edge, where it holds.\"",
+    "sunpetal_cleric": "\"Turn your face to it, dear. That is all the flowers ever do.\"",
+    "ravenshot": "\"The raven picked it for you. I would not ask where from.\"",
+    "granite_warden": "\"Took me a hundred years to learn. You have the afternoon.\"",
+    "tempest_dancer": "\"One step of mine for you. Do not count, listen.\"",
+    "runebound_scholar": "\"I have copied it out for you. Please, no fingerprints.\"",
 }
 for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
     add(fo + cid, fo + ("first" if n_ < NEW_FROM else "first_new"), "Called: " + nm, line + " Call " + nm + " to your side.", ic, ev("gacha.summon", 1, cid), xp=15)

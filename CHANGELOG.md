@@ -1,5 +1,36 @@
 # Changelog
 
+## 7.70.0: seven more Gacha followers, a wish for another Saiyan branch, the System window off your health bars
+
+### Gacha followers
+- **NEW:** seven more followers can be summoned: Emberwing Knight, Frostweaver, Sunpetal Cleric, Ravenshot, Granite Warden, Tempest Dancer and Runebound Scholar, with 21 skills and 49 new attacks that have their own effects, icons and sounds.
+- **NEW:** seven advancements in the "New Arrivals" tab.
+- **REPLACED:** the drawing of eight attacks of the six followers before them: Snare Root, Moth Light, Iron Bloom, Fog Bank, Basket Guard, Magnet Trick, Three Drops, Mind the Door.
+- **KEPT:** every other card, attack, number, icon and sound.
+
+### Dragon Ball
+- **NEW:** a tier 4 or 5 Saiyan can wish for another branch of the same tier by name ("become a divine saiyan"). The old branch's moves, signatures and passives are lost. `branchWish = false` turns it off.
+
+### Dungeon
+- **FIXED:** the System window covered Tensura's health, aura and magicule bars. A window you never moved now stands at the top right, under the effect icons and the quest tracker, and its pop-up lines start below the bars. A window you moved stays where you put it.
+
+## 7.69.0: locked rooms with goals, a rule for every ten floors, nine block-built Djinns
+
+### Dungeon
+- **NEW:** a locked room can ask for something else than beating its waves: hold a golden circle for 20 seconds, break three crystals, survive 45 seconds, or kill the monster that glows. Six locked rooms in ten do. Old way: server setting `lockdown.roomGoals = false`.
+- **NEW:** every ten floors have one extra rule, told by a sign beside the landing, a line in chat and a toast: Sealed Halls (1-10), Restless Key (11-20), Crowned Packs (21-30), Vengeance (31-40), Bloodthirst (41-50), then again from the start. Off: `noSkipping.floorTwists = false`.
+- **NEW (admins):** `/multiverse mega lockdown goal <waves|hold|crystals|survive|hunt>` locks the room you stand in; `/multiverse mega twist [set <rule>|auto]` shows or picks the rule.
+- **NEW:** five advancements.
+- **FIXED:** your followers, tamed creatures and Tensura subordinates come along on the stairs and through the gates of the dungeon, and are called in when a room locks (at most 6, not the ones told to stay or wander). Before, they were left behind.
+- **KEPT:** the waves, the weekly twists (they change monster numbers, the new rules do not), all puzzles.
+
+### Djinns
+- **REPLACED (looks only):** Baal, Amon, Focalor, Zagan, Zepar, Valefor, Vepar, Crocell and Furfur have armour and weapons built from blocks, with moving tails, scales and claws. First sets: client setting `djinnBlockyArmour = true`.
+- **REPLACED:** Baal's five sounds are made from Minecraft's own thunder.
+
+### Black Cat
+- **NEW:** Storm Charge lashes with tails of black lightning. Off: client setting `visual.flowingMagic = false`.
+
 ## 7.68.0: the Saiyan race tree, new Gacha followers, dungeon puzzles
 
 ### Saiyan race

@@ -11059,5 +11059,413 @@
         "name": "anime_multiverse:follower/bow_briar_loose"
       }
     ]
+  },
+  "follower.emberwing_trimmed_wick": {
+    "subtitle": "subtitles.anime_multiverse.follower.emberwing_trimmed_wick",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/emberwing_trimmed_wick"
+      }
+    ]
+  },
+  "follower.emberwing_feather_fuses": {
+    "subtitle": "subtitles.anime_multiverse.follower.emberwing_feather_fuses",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/emberwing_feather_fuses"
+      }
+    ]
+  },
+  "follower.emberwing_ember_wake": {
+    "subtitle": "subtitles.anime_multiverse.follower.emberwing_ember_wake",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/emberwing_ember_wake"
+      }
+    ]
+  },
+  "follower.emberwing_flint_and_steel": {
+    "subtitle": "subtitles.anime_multiverse.follower.emberwing_flint_and_steel",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/emberwing_flint_and_steel"
+      }
+    ]
+  },
+  "follower.emberwing_lantern_of_wings": {
+    "subtitle": "subtitles.anime_multiverse.follower.emberwing_lantern_of_wings",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/emberwing_lantern_of_wings"
+      }
+    ]
+  },
+  "follower.emberwing_thermal": {
+    "subtitle": "subtitles.anime_multiverse.follower.emberwing_thermal",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/emberwing_thermal"
+      }
+    ]
+  },
+  "follower.emberwing_falling_embers": {
+    "subtitle": "subtitles.anime_multiverse.follower.emberwing_falling_embers",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/emberwing_falling_embers"
+      }
+    ]
+  },
+  "follower.frostweaver_running_stitch": {
+    "subtitle": "subtitles.anime_multiverse.follower.frostweaver_running_stitch",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/frostweaver_running_stitch"
+      }
+    ]
+  },
+  "follower.frostweaver_snow_globe": {
+    "subtitle": "subtitles.anime_multiverse.follower.frostweaver_snow_globe",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/frostweaver_snow_globe"
+      }
+    ]
+  },
+  "follower.frostweaver_cross_stitch": {
+    "subtitle": "subtitles.anime_multiverse.follower.frostweaver_cross_stitch",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/frostweaver_cross_stitch"
+      }
+    ]
+  },
+  "follower.frostweaver_frost_shawl": {
+    "subtitle": "subtitles.anime_multiverse.follower.frostweaver_frost_shawl",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/frostweaver_frost_shawl"
+      }
+    ]
+  },
+  "follower.frostweaver_skaters_figure": {
+    "subtitle": "subtitles.anime_multiverse.follower.frostweaver_skaters_figure",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/frostweaver_skaters_figure"
+      }
+    ]
+  },
+  "follower.frostweaver_warp_and_weft": {
+    "subtitle": "subtitles.anime_multiverse.follower.frostweaver_warp_and_weft",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/frostweaver_warp_and_weft"
+      }
+    ]
+  },
+  "follower.frostweaver_winters_weave": {
+    "subtitle": "subtitles.anime_multiverse.follower.frostweaver_winters_weave",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/frostweaver_winters_weave"
+      }
+    ]
+  },
+  "follower.sunpetal_golden_pour": {
+    "subtitle": "subtitles.anime_multiverse.follower.sunpetal_golden_pour",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/sunpetal_golden_pour"
+      }
+    ]
+  },
+  "follower.sunpetal_seed_spitter": {
+    "subtitle": "subtitles.anime_multiverse.follower.sunpetal_seed_spitter",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/sunpetal_seed_spitter"
+      }
+    ]
+  },
+  "follower.sunpetal_turning_heads": {
+    "subtitle": "subtitles.anime_multiverse.follower.sunpetal_turning_heads",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/sunpetal_turning_heads"
+      }
+    ]
+  },
+  "follower.sunpetal_bee_line": {
+    "subtitle": "subtitles.anime_multiverse.follower.sunpetal_bee_line",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/sunpetal_bee_line"
+      }
+    ]
+  },
+  "follower.sunpetal_honeycomb_shelter": {
+    "subtitle": "subtitles.anime_multiverse.follower.sunpetal_honeycomb_shelter",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/sunpetal_honeycomb_shelter"
+      }
+    ]
+  },
+  "follower.sunpetal_petal_parasol": {
+    "subtitle": "subtitles.anime_multiverse.follower.sunpetal_petal_parasol",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/sunpetal_petal_parasol"
+      }
+    ]
+  },
+  "follower.sunpetal_sunflower_field": {
+    "subtitle": "subtitles.anime_multiverse.follower.sunpetal_sunflower_field",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/sunpetal_sunflower_field"
+      }
+    ]
+  },
+  "follower.ravenshot_black_quill": {
+    "subtitle": "subtitles.anime_multiverse.follower.ravenshot_black_quill",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/ravenshot_black_quill"
+      }
+    ]
+  },
+  "follower.ravenshot_thiefs_errand": {
+    "subtitle": "subtitles.anime_multiverse.follower.ravenshot_thiefs_errand",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/ravenshot_thiefs_errand"
+      }
+    ]
+  },
+  "follower.ravenshot_one_feather_falls": {
+    "subtitle": "subtitles.anime_multiverse.follower.ravenshot_one_feather_falls",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/ravenshot_one_feather_falls"
+      }
+    ]
+  },
+  "follower.ravenshot_dead_tree_roost": {
+    "subtitle": "subtitles.anime_multiverse.follower.ravenshot_dead_tree_roost",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/ravenshot_dead_tree_roost"
+      }
+    ]
+  },
+  "follower.ravenshot_folded_cloak": {
+    "subtitle": "subtitles.anime_multiverse.follower.ravenshot_folded_cloak",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/ravenshot_folded_cloak"
+      }
+    ]
+  },
+  "follower.ravenshot_shiny_thing": {
+    "subtitle": "subtitles.anime_multiverse.follower.ravenshot_shiny_thing",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/ravenshot_shiny_thing"
+      }
+    ]
+  },
+  "follower.ravenshot_unkindness_of_ravens": {
+    "subtitle": "subtitles.anime_multiverse.follower.ravenshot_unkindness_of_ravens",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/ravenshot_unkindness_of_ravens"
+      }
+    ]
+  },
+  "follower.granite_quarry_blow": {
+    "subtitle": "subtitles.anime_multiverse.follower.granite_quarry_blow",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/granite_quarry_blow"
+      }
+    ]
+  },
+  "follower.granite_runaway_millstone": {
+    "subtitle": "subtitles.anime_multiverse.follower.granite_runaway_millstone",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/granite_runaway_millstone"
+      }
+    ]
+  },
+  "follower.granite_keystone_drop": {
+    "subtitle": "subtitles.anime_multiverse.follower.granite_keystone_drop",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/granite_keystone_drop"
+      }
+    ]
+  },
+  "follower.granite_purple_vein": {
+    "subtitle": "subtitles.anime_multiverse.follower.granite_purple_vein",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/granite_purple_vein"
+      }
+    ]
+  },
+  "follower.granite_lions_greeting": {
+    "subtitle": "subtitles.anime_multiverse.follower.granite_lions_greeting",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/granite_lions_greeting"
+      }
+    ]
+  },
+  "follower.granite_the_old_road": {
+    "subtitle": "subtitles.anime_multiverse.follower.granite_the_old_road",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/granite_the_old_road"
+      }
+    ]
+  },
+  "follower.granite_lion_of_the_mountain": {
+    "subtitle": "subtitles.anime_multiverse.follower.granite_lion_of_the_mountain",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/granite_lion_of_the_mountain"
+      }
+    ]
+  },
+  "follower.fandance_opening_bow": {
+    "subtitle": "subtitles.anime_multiverse.follower.fandance_opening_bow",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/fandance_opening_bow"
+      }
+    ]
+  },
+  "follower.fandance_borrowed_fan": {
+    "subtitle": "subtitles.anime_multiverse.follower.fandance_borrowed_fan",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/fandance_borrowed_fan"
+      }
+    ]
+  },
+  "follower.fandance_peacocks_eyes": {
+    "subtitle": "subtitles.anime_multiverse.follower.fandance_peacocks_eyes",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/fandance_peacocks_eyes"
+      }
+    ]
+  },
+  "follower.fandance_sash_draw": {
+    "subtitle": "subtitles.anime_multiverse.follower.fandance_sash_draw",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/fandance_sash_draw"
+      }
+    ]
+  },
+  "follower.fandance_behind_the_fan": {
+    "subtitle": "subtitles.anime_multiverse.follower.fandance_behind_the_fan",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/fandance_behind_the_fan"
+      }
+    ]
+  },
+  "follower.fandance_turn_on_one_foot": {
+    "subtitle": "subtitles.anime_multiverse.follower.fandance_turn_on_one_foot",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/fandance_turn_on_one_foot"
+      }
+    ]
+  },
+  "follower.fandance_nine_fan_waltz": {
+    "subtitle": "subtitles.anime_multiverse.follower.fandance_nine_fan_waltz",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/fandance_nine_fan_waltz"
+      }
+    ]
+  },
+  "follower.runebound_underline": {
+    "subtitle": "subtitles.anime_multiverse.follower.runebound_underline",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/runebound_underline"
+      }
+    ]
+  },
+  "follower.runebound_ink_blot": {
+    "subtitle": "subtitles.anime_multiverse.follower.runebound_ink_blot",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/runebound_ink_blot"
+      }
+    ]
+  },
+  "follower.runebound_bookmark": {
+    "subtitle": "subtitles.anime_multiverse.follower.runebound_bookmark",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/runebound_bookmark"
+      }
+    ]
+  },
+  "follower.runebound_in_brackets": {
+    "subtitle": "subtitles.anime_multiverse.follower.runebound_in_brackets",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/runebound_in_brackets"
+      }
+    ]
+  },
+  "follower.runebound_dust_jacket": {
+    "subtitle": "subtitles.anime_multiverse.follower.runebound_dust_jacket",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/runebound_dust_jacket"
+      }
+    ]
+  },
+  "follower.runebound_pop_up_chapter": {
+    "subtitle": "subtitles.anime_multiverse.follower.runebound_pop_up_chapter",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/runebound_pop_up_chapter"
+      }
+    ]
+  },
+  "follower.runebound_unwritten_page": {
+    "subtitle": "subtitles.anime_multiverse.follower.runebound_unwritten_page",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/runebound_unwritten_page"
+      }
+    ]
+  },
+  "follower.bow_raven_draw": {
+    "subtitle": "subtitles.anime_multiverse.follower.bow_raven_draw",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/bow_raven_draw"
+      }
+    ]
+  },
+  "follower.bow_raven_loose": {
+    "subtitle": "subtitles.anime_multiverse.follower.bow_raven_loose",
+    "sounds": [
+      {
+        "name": "anime_multiverse:follower/bow_raven_loose"
+      }
+    ]
   }
 }

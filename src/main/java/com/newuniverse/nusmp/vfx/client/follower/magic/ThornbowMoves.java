@@ -525,22 +525,22 @@ final class ThornbowMoves {
         m.hold(VZ0);
         float pull = smooth((t - 19) / 6), snap = t > 25 ? 0.07f * sin((t - 25) * 1.9f) * (1 - smooth((t - 25) / 7)) : 0, r1 = mix(2.35f, 0.92f, pull) + snap, sink = end * end;
         for (int k = 0; k < 3; k++) {
-            float pen = ease((u - 0.4f - 1.1f * k) / 9), a0 = TAU * k / 3 + 0.4f, way = k == 1 ? -1 : 1, high = 0.28f + 0.36f * k;
+            float pen = ease((u - 0.4f - 1.1f * k) / 9), a0 = TAU * k / 3 + 0.4f, way = k == 1 ? -1 : 1, high = 0.42f + 0.62f * k;
             if (pen <= 0) continue;
             for (int q = 0, n = 36; q <= n; q++) {                                                                       // out of the soil in a bow, then once round and over its own beginning
                 float s = (float) Math.pow(q / (float) n, 1.45) * pen, in = smooth(s * 4.2f), a = a0 + way * (round(s) + 0.9f * pull), r = mix(3.1f, r1 * (1 + 0.07f * k) - 0.10f * smooth((s - 0.8f) * 5), in) + 0.06f * sin(s * 23 + k);
-                float y = -0.25f + (high + 0.25f) * in + 0.75f * sin(3.1416f * clamp(s * 3.6f)) * (1 - 0.5f * pull) + 0.13f * sin(s * 17 + k * 2) * in + 0.24f * smooth((s - 0.86f) * 7);
-                knot(cos(a) * r, y * (1 - sink) - 0.45f * sink, VZ0 + sin(a) * r, (0.19f - 0.02f * k) * (1 - 0.72f * s) * smooth((pen - s) * 5 + 0.06f) + 0.004f);
+                float y = -0.25f + (high + 0.25f) * in + 0.75f * sin(3.1416f * clamp(s * 3.6f)) * (1 - 0.5f * pull) + 0.13f * sin(s * 17 + k * 2) * in + 0.75f * smooth((s - 0.80f) * 5);
+                knot(cos(a) * r, y * (1 - sink) - 0.45f * sink, VZ0 + sin(a) * r, (0.25f - 0.025f * k) * (1 - 0.72f * s) * smooth((pen - s) * 5 + 0.06f) + 0.004f);
             }
             grow(m, ROOT, 5, k * 0.3f, 0.5f * end, DRY, 1 - end * 0.9f);
             for (int i = 0; i < 9; i++) {                                                                                // the grimoire's thorns all along it, two leaves and a small white rose
                 float s = 0.12f + 0.095f * i, e = clamp((pen - s) * 6) * (1 - end);
                 if (e <= 0) continue;
-                float in = smooth(s * 4.2f), a = a0 + way * (round(s) + 0.9f * pull), r = mix(3.1f, r1 * (1 + 0.07f * k) - 0.10f * smooth((s - 0.8f) * 5), in) + 0.06f * sin(s * 23 + k), y = -0.25f + (high + 0.25f) * in + 0.75f * sin(3.1416f * clamp(s * 3.6f)) * (1 - 0.5f * pull) + 0.13f * sin(s * 17 + k * 2) * in + 0.24f * smooth((s - 0.86f) * 7), g = i * 2.1f + k, ox = cos(a) * cos(g), oy = Math.abs(sin(g)) * 0.9f + 0.15f, oz = sin(a) * cos(g), w = (0.19f - 0.02f * k) * (1 - 0.72f * s);
+                float in = smooth(s * 4.2f), a = a0 + way * (round(s) + 0.9f * pull), r = mix(3.1f, r1 * (1 + 0.07f * k) - 0.10f * smooth((s - 0.8f) * 5), in) + 0.06f * sin(s * 23 + k), y = -0.25f + (high + 0.25f) * in + 0.75f * sin(3.1416f * clamp(s * 3.6f)) * (1 - 0.5f * pull) + 0.13f * sin(s * 17 + k * 2) * in + 0.75f * smooth((s - 0.80f) * 5), g = i * 2.1f + k, ox = cos(a) * cos(g), oy = Math.abs(sin(g)) * 0.9f + 0.15f, oz = sin(a) * cos(g), w = (0.25f - 0.025f * k) * (1 - 0.72f * s);
                 y = y * (1 - sink) - 0.45f * sink;
-                if (i == 3 || i == 6) put(m, ThornbowModels.LEAF, cos(a) * r, y + w, VZ0 + sin(a) * r, cos(a), 0.8f, sin(a), i + k, 0.42f * e, -9, 99, 0.6f * end, DRY, end);
+                if (i == 2 || i == 4 || i == 6) put(m, ThornbowModels.LEAF, cos(a) * r, y + w, VZ0 + sin(a) * r, cos(a), 0.8f, sin(a), i + k, 0.62f * e, -9, 99, 0.6f * end, DRY, end);
                 else FlowParts.thorn(m, cos(a) * r + ox * w * 0.7f, y + oy * w * 0.7f, VZ0 + sin(a) * r + oz * w * 0.7f, ox * 0.30f * e, oy * 0.30f * e, oz * 0.30f * e, 0.07f * e, CANE, SPINE);
-                if (i == 5) { float o = smooth((t - 22 - 1.5f * k) / 6); bloom(m, cos(a) * r, y + w * 0.8f, VZ0 + sin(a) * r, cos(a) * 0.8f, 0.7f, sin(a) * 0.8f, 0.34f * smooth(o * 2) * (1 - end), o, 2, true); }
+                if (i == 5 || i == 8) { float o = smooth((t - 22 - 1.5f * k) / 6); bloom(m, cos(a) * r, y + w * 0.8f, VZ0 + sin(a) * r, cos(a) * 0.8f, 0.7f, sin(a) * 0.8f, 0.52f * smooth(o * 2) * (1 - end), o, 2, true); }
             }
             float g0 = a0 + way * 0.9f * pull, wx = cos(g0) * 3.1f, wz = sin(g0) * 3.1f; mound(m, wx, VZ0 + wz, 0.58f, 0.24f * ease(pen * 4) * (1 - end), k); dust(m, wx, 0.1f, VZ0 + wz, 0.9f, (u - 1.1f * k) / 11, k + 30, SOIL); dust(m, cos(a0 + 2) * 1.2f, 0.2f, VZ0 + sin(a0 + 2) * 1.2f, 1.0f, (t - 39 - k) / 9, k + 40, SOIL);
         }
