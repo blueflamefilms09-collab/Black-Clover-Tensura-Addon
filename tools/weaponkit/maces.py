@@ -1,6 +1,6 @@
 """Hammers and maces, second remake (owner, 2026-12-27: "an actual mace", shapes after the maces and warhammers of Skyrim, sizes after the lore).
 Every one has its own head, shaft and end piece and keeps what its original was known by. L = its own length in skin pixels, LORE = its length in blocks.
-python -B maces.py <model dir> <sheet.png> [ids] [--hand] [--next]     a look at them, alone or in the hand at their LORE size (--next: maces2.py)"""
+python -B maces.py <model dir> <sheet.png> [ids] [--hand] [--next | --poles | --poles3]     a look at them, alone or in the hand at their LORE size (--next: maces2.py, --poles: poles2.py, --poles3: poles3.py)"""
 import math, os, sys
 from crossbows import *
 
@@ -275,6 +275,8 @@ if __name__ == "__main__":
     from swords_ref import turned
     from PIL import Image, ImageDraw, ImageFont
     if "--next" in sys.argv: from maces2 import R, LORE, NUMBER
+    if "--poles" in sys.argv: from poles2 import R, LORE, NUMBER
+    if "--poles3" in sys.argv: from poles3 import R, LORE, NUMBER
     out, png = sys.argv[1:3]; only = sys.argv[3].split(",") if len(sys.argv) > 3 and sys.argv[3][0] != "-" else list(R); all_run.RS.update(R); os.makedirs(out, exist_ok=True); F_ = lambda n: ImageFont.load_default(n)
     lang = json.load(open(os.path.join(V.A, "lang/en_us.json"))); W_, H_ = (680, 640) if "--hand" in sys.argv else (560, 720)
     def build(i, size):
@@ -284,7 +286,7 @@ if __name__ == "__main__":
         try: return all_run.build(i, out)
         finally: all_run.export = real
     def held(i):
-        import compare as CP; low = i in ("rems_morning_star", "aurora_tonic_tray")
+        import compare as CP; low = i in ("rems_morning_star", "aurora_tonic_tray", "efreetis_kusarigama")
         m, q = build(i, LORE[i]); ly, P, _, _ = V.load(all_run.mesh_of(i)[0])["quads"]; o = V.load(all_run.mesh_of(i)[0]); now = np.ptp(P[ly == 0][..., 1]) * o["place"][3] * V.gl.read_display(A.display(i), "thirdperson_righthand")[2]
         im = Image.new("RGB", (W_, H_ + 90), (16, 18, 26)); im.paste(CP.hand(m, os.path.join(out, i), i, W_, H_, arm=18 if low else 38, yaw=125, dist=6.2, target=(.1, 1.15, -1.0), bg=(.36, .39, .46), bright=1), (0, 0)); d = ImageDraw.Draw(im)
         d.text((12, H_ + 6), "%d. %s" % (NUMBER[i], lang["item.anime_multiverse." + i]), font=F_(32), fill="white"); d.text((12, H_ + 46), "%.1f blocks long (now %.1f)" % (LORE[i], now), font=F_(28), fill=(255, 214, 110)); return im

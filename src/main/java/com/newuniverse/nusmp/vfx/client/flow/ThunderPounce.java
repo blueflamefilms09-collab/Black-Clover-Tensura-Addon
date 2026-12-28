@@ -14,6 +14,8 @@ final class ThunderPounce {
     /** Set before {@link #draw}: the way, how large the panther is, how large the foe is that it lands on (1 = a person), and which of several this is. */
     static float far = 3, rise, size = 1.35f, foe = 1;
     static int which;
+    /** Out of your own body, right before your eyes. */
+    static boolean mine;
     /** The panther's back from the root of its tail to its nose: how far along (its length is 1), how high, how thick. */
     private static final float[][] BACK = {{-0.56f, 0.03f, 0.05f}, {-0.48f, 0.03f, 0.13f}, {-0.36f, 0.02f, 0.155f}, {-0.20f, 0.02f, 0.125f}, {-0.04f, 0.01f, 0.125f}, {0.12f, 0.01f, 0.165f}, {0.24f, 0.05f, 0.145f}, {0.33f, 0.11f, 0.110f}, {0.41f, 0.15f, 0.120f}, {0.49f, 0.15f, 0.115f}, {0.57f, 0.11f, 0.070f}, {0.62f, 0.09f, 0.045f}};
     /** Its legs: where they begin (side, along, high), the knee and the paw (along, high), in full leap. */
@@ -28,7 +30,7 @@ final class ThunderPounce {
         if (t < 0 || t >= TICKS) return;
         trail(m, t);
         if (t < LAND + 1.5f) panther(m, t);
-        burst(m, t, 0, 0, 1 - clamp(t / 3), 5);
+        if (!mine) burst(m, t, 0, 0, 1 - clamp(t / 3), 5);
         land(m, t - LAND);
     }
 
@@ -67,7 +69,7 @@ final class ThunderPounce {
         float end = Math.max(0.02f, mix(come(t) - 0.40f * size / Math.max(0.7f, far), 1, smooth((t - LAND) / 1.5f))), tail = clamp((t - 3.5f) / 7);
         if (tail >= 1) return;
         for (int line = 0, all = m.some(2, 1); line < all; line++) {
-            int n = m.some(16, 8);
+            int n = Math.min(m.some(16, 8), 4 + (int) (far * end * 6));                              // a short one with every corner is only a scribble
             for (int i = 0; i < n; i++) { float g = end * i / (n - 1f); X[i] = 0; Y[i] = high(g); Z[i] = far * g; }
             crook(n, line == 0 ? 0.13f : 0.24f, 20 + line * 9 + which * 5, t, true);
             bolt(m, n, line == 0 ? 0.15f : 0.06f, tail, 1.01f, 1 - 0.6f * tail, t, line == 0 ? HOT : LILAC);

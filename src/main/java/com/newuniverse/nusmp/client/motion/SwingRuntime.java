@@ -36,6 +36,9 @@ public final class SwingRuntime {
     /** One holder's bones. */
     static final class State {
         final float[] th = new float[SwingMath.MAX_BONES], thv = new float[SwingMath.MAX_BONES];
+        /** A hanging chain's points and speeds (blocks, from the haft's end), and where that end was in the world. */
+        final float[] pos = new float[(SwingMath.MAX_BONES + 1) * 3], vel = new float[(SwingMath.MAX_BONES + 1) * 3];
+        double rx, ry, rz;
         SwingRig rig;
         float lastTime = Float.NaN;
         long touched;
@@ -49,6 +52,7 @@ public final class SwingRuntime {
     private static final Map<UUID, State> RIGHT = new HashMap<>(), LEFT = new HashMap<>();
     private static final Matrix4f[] MAT = new Matrix4f[SwingMath.MAX_BONES];
     private static final Matrix3f[] NRM = new Matrix3f[SwingMath.MAX_BONES];
+    private static final float[] LEN = new float[SwingMath.MAX_BONES];
     private static final Vector3f P0 = new Vector3f(), P1 = new Vector3f(), N0 = new Vector3f(), N1 = new Vector3f();
 
     static {
@@ -106,6 +110,7 @@ public final class SwingRuntime {
         if (rig == null || holder == null || !enabled()) return false;
         float distSq = base.m30() * base.m30() + base.m31() * base.m31() + base.m32() * base.m32();
         if (!SwingMath.near(distSq)) return false;
+        if (rig.heavy > 0f && !(HangMath.lengths(rig, base, LEN) < HangMath.LONGEST)) return false;          // a menu's player is drawn many times larger and has no "down": the chain is modelled hanging
         boolean left = ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || ctx == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
         Map<UUID, State> map = left ? LEFT : RIGHT;
         UUID id = holder.getUUID();
@@ -122,6 +127,10 @@ public final class SwingRuntime {
             java.util.Arrays.fill(st.th, 0f);
             java.util.Arrays.fill(st.thv, 0f);
             st.lastTime = Float.NaN;
+        }
+        if (rig.heavy > 0f) {
+            hang(st, rig, timeTicks, base, baseN);
+            return true;
         }
         float dt = timeTicks - st.lastTime;
         if (Float.isNaN(st.lastTime) || dt < 0f || dt / 20f > SwingMath.RESET_GAP) {
@@ -154,6 +163,26 @@ public final class SwingRuntime {
             nm.rotate(a, rig.ax[i], rig.ay[i], rig.az[i]).rotate(psi, rig.bx[i], rig.by[i], rig.bz[i]);
         }
         return true;
+    }
+
+    /** The chain that hangs: both hand passes draw in world axes round the camera, so "down" is -y and the haft's end is the camera plus the pose. */
+    private static void hang(State st, SwingRig rig, float timeTicks, Matrix4f base, Matrix3f baseN) {
+        base.transformPosition(rig.px[0], rig.py[0], rig.pz[0], P0);
+        net.minecraft.world.phys.Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        double x = cam.x + P0.x, y = cam.y + P0.y, z = cam.z + P0.z;
+        float dt = timeTicks - st.lastTime;
+        if (Float.isNaN(st.lastTime) || dt < 0f || dt / 20f > SwingMath.RESET_GAP) {
+            HangMath.rest(st.pos, st.vel, rig.n, LEN);
+        } else if (dt > 0f) {
+            HangMath.step(st.pos, st.vel, rig.n, LEN, rig.heavy, (float) (x - st.rx), (float) (y - st.ry), (float) (z - st.rz), dt / 20f);
+        }
+        if (!(dt == 0f)) {                                                         // the second draw of the same frame only reuses the chain
+            st.lastTime = timeTicks;
+            st.rx = x;
+            st.ry = y;
+            st.rz = z;
+        }
+        HangMath.bones(rig, st.pos, base, baseN, MAT, NRM);
     }
 
     /** Draws a layer of a rigged mesh: the rigid head with {@code base}, the skinned tail with the bone matrices {@link #prepare} just filled. */

@@ -115,6 +115,9 @@ final class AvatarBase {
         }
         if (!level.dimensionType().natural()) return "Nothing grows here. " + i.name + " builds bases only in worlds with ground and sky.";
         int kind = AvatarHouse.HOMESTEAD + AvatarHouse.house(style >= 0 ? style : m.taste(i.family, AvatarLooks.OUTFITS[Math.floorMod(i.style.outfit(), AvatarLooks.OUTFITS.length)]));
+        Job asked = AvatarLife.job(i);
+        if (level.getGameTime() < asked.askAt) return i.name + " is still looking the ground over. Ask again in a moment.";
+        asked.askAt = level.getGameTime() + 60;                                      // the search reads many blocks: not at every click
         List<int[]> spots = new ArrayList<>();
         for (int x = -24; x <= 24; x += 3) for (int z = -24; z <= 24; z += 3) spots.add(new int[]{x, z});
         spots.sort(Comparator.comparingInt(a -> a[0] * a[0] + a[1] * a[1]));

@@ -37,7 +37,7 @@ class CloverGrimoireTest {
     }
 
     private static byte[] fine(String name) throws Exception {
-        BufferedImage im = ImageIO.read(SHEETS.resolve(name + ".png").toFile());
+        BufferedImage im = ImageIO.read((name.startsWith("old/") ? Path.of(SHEETS.toString().replace("main", "classic")) : SHEETS).resolve(name + ".png").toFile());
         int k = name.startsWith("old/") ? 1 : 2, w = CloverPainter.W * k;
         assertEquals(w, im.getWidth(), name);
         assertEquals(CloverPainter.H * k, im.getHeight(), name);

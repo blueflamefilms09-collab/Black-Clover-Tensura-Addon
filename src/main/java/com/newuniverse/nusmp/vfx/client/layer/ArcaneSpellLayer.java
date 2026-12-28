@@ -89,11 +89,12 @@ public class ArcaneSpellLayer extends AbstractVfxLayer {
 
     @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
     @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
-    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCost(distance) : Math.min(400, super.planCost(inst, distance)); }
+    private static boolean poison(VfxInstance inst) { return inst.shape == VfxShape.POISON_BREATH || inst.shape == VfxShape.POISON_CURTAIN; }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? poison(inst) ? FlowDraw.planCostTrio(distance) : FlowDraw.planCost(distance) : Math.min(400, super.planCost(inst, distance)); }
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
-        if (FlowDraw.render(inst, ctx, buf)) return;                                    // Sealing Magic; visual.flowingMagic off = what follows
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // Sealing and Poison Magic; visual.flowingMagic off = what follows
         switch (inst.shape) {
             case THREAD_WEB -> web(inst, ctx, buf);
             case THREAD_STRINGS -> strings(inst, ctx, buf);

@@ -574,6 +574,7 @@ final class AvatarPathSelfTests {
                     for (int n = 0; n < 60 && (came[0] < 16 || came[1] < 16 || after == 0); n++) {
                         j.tired.clear();                                                // the clock of the world stands still here
                         j.planAt = 0;
+                        m.mineAt = -1;                                                  // a new shaft each time: the ground of the test is only 40 deep
                         var g = AvatarBase.next(c, level, i, m, j, p);
                         if (g == null) continue;
                         int[] had = AvatarBase.have(c);

@@ -18,13 +18,13 @@ public final class SkillIconOptions {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("skillIcons");
-        NEW_STYLE = b.comment("true = the skill icons painted in the Tensura house style (class frame, shaded symbol); false = the icons of 4.4.0.")
+        NEW_STYLE = b.comment("true = the skill icons painted in the Tensura house style (class frame, shaded symbol); false = the icons of 4.4.0 (needs the add-on Classic Looks).")
                 .define("newStyle", true);
         ANIMATE = b.comment("true = Ultimate skill icons play a short 12-frame loop (glow, glint, sparkles); false = they stay still. Ignored when newStyle is false.")
                 .define("animate", true);
-        CLASSIC = b.comment("true = show every skill icon as it looked before the pixel-art redesign of docs/skill_icons_v3.md (textures/skill_old); false (default) = the redesigned icons. Ignored when newStyle is false (that shows the 4.4.0 icons).")
+        CLASSIC = b.comment("true = show every skill icon as it looked before the pixel-art redesign of docs/skill_icons_v3.md (textures/skill_old); false (default) = the redesigned icons. Ignored when newStyle is false (that shows the 4.4.0 icons). Needs the add-on Classic Looks.")
                 .define("classic", false);
-        NEW_FOLLOWER_ICONS = b.comment("true = the redrawn icons of the gacha followers' skills (Unique and Ultimate move unless animate is false); false = the icons they had before.")
+        NEW_FOLLOWER_ICONS = b.comment("true = the redrawn icons of the gacha followers' skills (Unique and Ultimate move unless animate is false); false = the icons they had before (needs the add-on Classic Looks).")
                 .define("newFollowerIcons", true);
         ATTACK_ICONS = b.comment("true = an ability key shows the moving icon of the attack you scrolled to, for the follower skills whose attacks have icons; false = always the skill's own icon.")
                 .define("movingAttackIcons", true);
@@ -36,7 +36,7 @@ public final class SkillIconOptions {
 
     public static boolean newStyle() {
         try {
-            return NEW_STYLE.get();
+            return !com.newuniverse.nusmp.client.ClassicLooks.on(!NEW_STYLE.get());
         } catch (IllegalStateException notLoaded) {
             return true;
         }
@@ -44,7 +44,7 @@ public final class SkillIconOptions {
 
     public static boolean classic() {
         try {
-            return CLASSIC.get();
+            return com.newuniverse.nusmp.client.ClassicLooks.on(CLASSIC.get());
         } catch (IllegalStateException notLoaded) {
             return false;
         }
@@ -52,7 +52,7 @@ public final class SkillIconOptions {
 
     public static boolean newFollowerIcons() {
         try {
-            return NEW_FOLLOWER_ICONS.get();
+            return !com.newuniverse.nusmp.client.ClassicLooks.on(!NEW_FOLLOWER_ICONS.get());
         } catch (IllegalStateException notLoaded) {
             return true;
         }

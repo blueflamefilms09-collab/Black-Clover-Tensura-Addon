@@ -197,7 +197,7 @@ public final class Pages15Kit {
         public boolean fx(VfxShape shape, Vec3 from, Vec3 to, int ticks, float power) {
             if (packets >= Pages15Rules.MAX_PACKETS) return false;
             packets++;
-            book.vfx(caster, shape, from, to, Math.max(4, Math.min(ticks, 120)), Math.max(0.2f, Math.min(power, 4f)));
+            book.vfx(caster, shape, from, to, Math.max(4, Math.min(ticks, 120)), Math.max(0.2f, Math.min(power, com.newuniverse.nusmp.vfx.SolidSpells.stands(shape) ? 8f : 4f)));      // an area: its true radius, at most 8
             return true;
         }
 

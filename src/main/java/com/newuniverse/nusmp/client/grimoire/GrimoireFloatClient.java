@@ -204,7 +204,7 @@ public final class GrimoireFloatClient {
 
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
-        boolean great = GrimoireRevampConfig.greatCovers();
+        boolean great = GrimoireRevampConfig.greatCovers() || GrimoireRevampConfig.clover() && !com.newuniverse.nusmp.client.ClassicLooks.on(true);      // the old covers are in the add-on
         if (great != com.newuniverse.nusmp.grimoire.BookPalette.fitted) {            // visual.greatCovers was switched: every picture is painted anew
             com.newuniverse.nusmp.grimoire.BookPalette.fitted = great;
             CloverBooks.clear();
@@ -335,7 +335,7 @@ public final class GrimoireFloatClient {
                 pose.mulPose(Axis.YP.rotationDegrees(-(float) Math.toDegrees(yaw) + (julius(stack) ? 0f : p.yaw()) + sway));
                 pose.mulPose(Axis.XP.rotationDegrees(julius(stack) ? 0f : p.pitch()));
                 pose.mulPose(Axis.ZP.rotationDegrees(julius(stack) ? 0f : p.roll()));
-                float s = (julius(stack) ? p.scale() : 0.84f + (p.scale() - 0.84f) * (1.6f * openSize - 0.84f) / 0.76f) * fade;      // 0.84 at the hip .. 1.6 times the setting in front of the owner
+                float s = (npc != null ? p.scale() : GrimoireCarry.seenFromOutside(p.scale(), julius(stack) ? 1f : openSize)) * fade;      // the size it has at the hip, however big it is in your own view
                 if (s <= 0.01f) { pose.popPose(); continue; }
                 pose.scale(s, s, s);
             }
@@ -354,6 +354,11 @@ public final class GrimoireFloatClient {
                 continue;
             }
             CloverBooks.Book clover = cloverOn && tier == GrimoireRevampMath.Tier.FULL ? CloverBooks.get(GrimoireItem.look(stack), GrimoireItem.make(stack)) : null;
+            if (clover == null && cloverOn && tier == GrimoireRevampMath.Tier.FULL && CloverBooks.waiting()) {      // its picture is being painted: nothing for a moment, never the book of before
+                pose.popPose();
+                if (!self && !hipStack.isEmpty()) belt(buffers, owner, partial, cam, sn, null, lightAt(owner, partial));
+                continue;
+            }
             if (arrived >= 1f && clover != null) {
                 // the clover grimoire: every frame its own opening, its pages in the air, its magic round it
                 e.leaves.at(tick, partial, e.start);

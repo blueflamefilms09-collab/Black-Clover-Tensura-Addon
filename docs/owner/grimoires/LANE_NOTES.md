@@ -610,3 +610,75 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
   - Ice: a row of fangs / Cage of Infinite Hail / Ice Funeral, a ball of needles that shatters. Plant (Mimosa Vermillion): vines with a bud that opens and fires / a garden of big flowers / one giant flower that closes and opens. Steel (Klaus Lunettes): the turning lance / a riveted castle wall / a steel coffin. Smoke (Lotus Whomalt): a rolling arm of smoke / Smoke Prison / Smoke Binding Cross Prison. Snow (Fragil Tormenta, Neige): a wave of snow / Miniature Garden with little snowmen / Snow Lime Rock. English wiki texts and pictures were studied, none are in the repo.
   - Most faces first / next / rest: Ice 1281/675/555, Plant 2178/986/826, Steel 2088/1264/976, Smoke 1824/944/784, Snow 2268/1198/982.
   - Hook up: Ice, Plant, Smoke, Snow have shapes of their own (`ICE_FX1-3` ...); Steel shares EARTHFAM_* with Earth, Mineral, Rock, Red Ochre, Sandstone and Stone and needs shapes of its own (as `ElementFlow` does).
+
+## Slice 46: main line 7.64.0 merged into this lane (owner 2026-12-27: "Push everything you have so far into the main chat.")
+- For the main chat: everything of slices 37 to 45 is in this branch on top of f18e7cce8 (7.64.0), so taking it over needs no conflict work. Version and CHANGELOG are the main line's, untouched.
+- Conflicts, both sides kept: `VfxShape` (the main line's three shapes first, then THUNDER_GLOVES .. STORM_FX3), `VfxManager`, `FlowDraw.put`, `KiBlastMathTest`, SMOKE_EXPECT (+ `magic.seal_colors`, `magic.element_flow`).
+- Ice, Plant, Steel, Smoke and Snow: the owner said "Put all five in" the same day; they are still drafts here and come with the next slice.
+
+## Slice 47: Ice, Plant, Steel, Smoke and Snow in the mod (owner 2026-12-27: "Put all five in")
+- NEW: `IceFlow`, `PlantFlow`, `SteelFlow`, `SmokeFlow`, `SnowFlow` (ids 99..110 and 96..98 for Steel in `FlowTrios`); shapes `STEEL_FX1..3` appended after `STORM_FX3`; `FlowSoft.heap`. A small quiet ring round the feet at a cast: flowers (Plant), rolling smoke (Smoke), heaps of snow and flakes (Snow); Crystal Ice Shield: a ring of ice blades that stays with its wearer.
+- REPLACED: the looks of these five, by colour (Ice 9FE6FF and Heath Grice 7FD0FF; Plant and Mimosa's four colours; Smoke 82788F, 9A90B2; Snow E7F7FF, BFE6FF). Steel's pages sent the general threads, spikes and earth shapes; `ElementFlow` gives them the lance (goes somewhere), the castle wall (round yourself, a field) or the coffin (on somebody else), also for Klaus's Blazing Piercing Lance, Armored Wall and Thunder Arrow. Two pages sent an impact along a line (Endless Ice Fangs, Pollen Puff): they show their attack.
+- KEPT: every older look, `visual.flowingMagic` off plays it; other colours of these shapes (Sinbad, djinn, bows, ultimates, kit skills) are as before. Damage, cost, range, times: untouched. With the switch off, three pages differ a little from before: Frozen Ground has its field without the small burst at every pulse, Jotunn's Ice Floe marks its spot with the field, Klaus's wall has no extra spikes.
+- FIXED: mist, sand, storm, smoke and steel dust were cut by the ground with a hard straight edge; `FlowSoft.floor` lets a puff rest on it and fade there (test `aPuffRestsOnTheGround`).
+- SIZE: areas of these five are drawn at their true radius (at most 8 blocks from the fifteen new pages, 14 at all). The Frost Crystal sends one area every 80 ticks instead of every 20.
+- COST: most faces first / next / rest: Ice 1281/675/555, Plant 2178/986/826, Steel 2088/1264/976, Smoke 1824/944/784, Snow 2268/1198/982; the rings at most 400. No new entity, no new packet; Frozen Ground sends 1 packet instead of 5, the Frost Crystal 3 instead of 10.
+- ADMIN: `/anime_multiverse vfx steel_fx1|steel_fx2|steel_fx3` (and ice, plant, smoke, snow), `/anime_multiverse grimoire show <player> <magic> <page>`. Self-test `magic.element_flow` casts 30 spells of ten magics.
+- NOT DONE: no sounds of their own; ivy blocks, snow golem, smoke clones and the healing flower prop are the older models.
+
+## Slice 48: the game pictures of the five looked at, two red checks repaired
+- REPAIRED: the list of expected self-tests (smoke.yml) had two names after its last entry since the 7.64.0 merge, so the builds of dcbc9561b and bfee78cd3 were red. It is the main line's list again (7.65.0, ded55ece2 merged).
+- REPAIRED: the self-test `magic.element_flow` cast three fields with one player; a player holds two at a time. Each magic now starts with none. The spells were never wrong.
+- FIXED, seen in the pictures: a blast you stand in is see-through in third person too (Ice Funeral, Whiteout); the steel lance is closed at its back; mist and smoke have no hard edge on the ground or where an arm turns to the eye.
+- FIXED: Plant Magic no longer draws the flat leaves, petals and green beams of before over its new flowers (`SkillAnime2Grim`; they come back with `visual.flowingMagic` off).
+- KEPT: damage, cost, range, colours. No new packets; the steel lance has 9 faces more.
+- NOT DONE: sounds of their own for these magics; nothing tried with several players.
+
+- REPAIRED after slice 48: a wrong class path in `SkillAnime2Grim` stopped the build of cddfeb66a; 4f8264049 has it right.
+
+## Slice 49: drafts of Glass, Fungus, Key, Gel and Iron (NOT in the mod, waits for the owner)
+- Drafts `drafts/{Glass,Fungus,Key,Gel,Iron}Flow.java.txt`; they need the new `profile`, `turn` and `lathe` of `drafts/FlowSolids_slice49.java.txt` (put them into `FlowSolids`, keep the rest of it). Old next to new: `previews/slice49_*.jpg`.
+- Source: English Black Clover wiki (texts and pictures, study only): Hamon Caseus (Verre Fleur, Verre Epee, Le Chateau de Verre), En Ringard (Running, Talking, Heavy and Towering Mr. Mushroom), Conrad Leto (keys, Janus Abigail), Sally (Sticky Salamander), Gareth and Yosuga (Iron Bullet, Immovable Guardian Deity, Iron God of War).
+- Changed on purpose: Key glows cyan like in the anime (was yellow and violet); Iron's area is the Guardian Deity (was a bell), its impact the God of War's fist (was an anvil).
+- COST, most faces first / next / rest: Glass 1378/708/708, Fungus 2204/1035/897, Key 1716/985/979, Gel 2152/859/742, Iron 2074/974/842.
+- Drawn by code in the effects engine, not in Blender: they live one or two seconds and change shape while they play.
+
+## Slice 50: two flaws seen in the pictures of 4f8264049, and main line 7.66.0 merged
+- FIXED: mist and frost right before the eye left a pale streak with straight sides on the grass; soft puffs thin out within some three blocks of the eye (`FlowSoft.clear`) and their lower rim is not pulled so far towards it.
+- FIXED: Whiteout covered its caster in third person at first; a blast round your own body is always see-through for you, however far the camera stands (`FlowDraw`). Others see it whole.
+- MERGED: 0d8c531e0 (7.66.0). Order in `VfxShape`: the main line's shapes, then STEEL_FX1..3.
+- KEPT: damage, cost, range, colours, packets, faces.
+
+## Slice 51: drafts of Sword, Mirror, Earth, Poison and Shadow (NOT in the mod, waits for the owner)
+- Drawn after the anime pictures on the English Black Clover wiki (study only, not committed). Drafts `drafts/{Sword,Mirror,Earth,Poison,Shadow}Flow.java.txt` with `FlowSolids_slice51.java.txt` (= slice 49's, plus `rimmed` and `rim`); pages `previews/slice51_*.jpg`.
+- Sword: Origin Flash (white crescent with a golden rim), a ring of Licht's swords with slashes racing round, Conquering Eon (a great sword falls). Today it borrows WIND_SLASH, so hook up by colour D8E2FF.
+- Mirror: framed mirror with a thick ray (Reflect Ray), Mirror Array with the bouncing ray, mirrors on all sides that fire and break.
+- Earth: Witch Hunter Claws, pillars of earth, Mother Earth with yellow eyes and both fists.
+- Poison: Basilisk's Breath, a torn curtain of poison (Violett Schirm), the forbidden fruit (Verbotenes Obst). VIOLET as in the anime; the book is green (8BD13C) today: the owner decides.
+- Shadow: two long arms from a gate, Dark Garden Invitation, Dark Prison Hunting Ground.
+- Worst case, most faces near / further / far or crowd: Sword 1556/731/606, Mirror 1927/533/474, Earth 1290/924/627, Poison 2294/1008/876, Shadow 2251/1026/948 (limits 2300/1700/1000). No entities, no new packets.
+- Slice 50 checked in the game pictures of 7b4022261: Whiteout shows its caster, no streak in the mist.
+
+## Slice 52: the ten looks in the mod (owner's yes 2026-12-28: "Put all ten in"), and what the owner found in the game
+- NEW, the ten: Glass, Fungus, Key, Gel, Iron, Sword, Mirror, Earth, Poison (violet, `8BD13C` is drawn as `9A40D0`) and Shadow use the drawings of slices 49 and 51. New shapes at the end of `VfxShape`: SWORD_FX1..3. Single looks beside the three of a magic: one door (Janus Abigail, Doom's Gate), earth spikes, the split ground, the wave.
+- KEPT: damage, cost, range. With `visual.flowingMagic` off every one of them looks as before. Violett Schirm keeps its curtain (now violet), Mirror Array as a line, Earth Rise, Shadow Unite.
+- REPLACED: every grimoire is its own skill with its own icon again (owner: "each grimoire has its own skill, and then the icon actually matches"). The one Grimoire skill beside the books was also why a player got two skills for one book (Ice: the Unique book and a second one). Setting `grimoire.singleSkill` (new name, default false; the old `grimoire.oneSkill` in a file is no longer read) brings it back. A key that was bound to the one Grimoire skill has to be bound again.
+- NEW: grimoires are on the blacklist of the Tensura RPG System's skill shops (`mixin/SkillShopBlacklistMixin`), so they are neither offered nor sold; `GrimoireGuard` refuses them from any other mod as before.
+- REPLACED: at the tower your own book flies to you again. The book of light stays behind `tower.flyAsLight` (server, default false; `/multiverse wizard arrival` still shows it).
+- NEW: every other flying book in the tower is a book of light in a magic's colour (`lightBooks` in `tower-client.toml`, default true).
+- NEW: the great tower is bright inside, old towers too (`wizard/tower/TowerGlow`, setting `tower.brightInside`, admin `/multiverse tower light on|off`). 816 invisible lights; the darkest place to stand on has light 10 (it was 1 on average).
+- FIXED: the open book in third person is about half as big (0.85 instead of 1.6; `GrimoireCarry.OUTSIDE`). The relics lane had asked to leave `GrimoireFloatClient` alone; the owner reported this directly. Your own first-person view, NPCs and the setting `grimoireOpenSize` are unchanged.
+- FIXED: the old book models no longer flash up in the creative tab before the new ones: while a picture is being painted nothing is drawn, and four are painted at once instead of one. The old models stay for `visual.cloverGrimoires` off, `classicGrimoires` and far away owners.
+- COST: most faces near / further / far: Glass 1378/708/708, Fungus 2204/1035/897, Key 1716/985/979, Gel 2152/859/742, Iron 2074/974/842, Sword 1556/731/606, Mirror 1927/533/474, Earth 1290/924/627, Poison 2294/1008/876, Shadow 2251/1026/948. Tower books: about 730 faces instead of 1,176. Tower lights: once per tower and server start, one chunk every second tick, at most 300 blocks in one step, nothing afterwards. No new entity, no new packet.
+- ADMIN: `/anime_multiverse grimoire show <player> <magic> <page>`, `/anime_multiverse vfx sword_fx1|sword_fx2|sword_fx3` (and the others), `/multiverse tower light on|off`. Self-tests: `tower.light` (new), `grimoire.one`, `magic.element_flow` (now twenty magics).
+- NOT DONE: sounds. The owner's rule for them (2026-12-28): our own, from free material, never ElevenLabs (CLAUDE.md rule 30).
+
+## Asked for by the owner on 2026-12-28, to come after slice 52
+- Spatial Magic in two styles: Finral (portals, getting away) and Langris (carving space, with a swipe of the hand). Hand movements for the magics that have them in the anime. The new looks in the mixed and combined spells too.
+- Spell numbers may be corrected where the real ones are found; every change in a table with its source.
+- Sword Magic gets its swords as it levels up; Anti-Magic starts with one sword, the others are found or earned from the Asta NPC.
+- Harder ways from three to four and to five leaves, as in the anime, and the same for the other kingdoms: a table first, then the owner's yes.
+- Lucius Zogratis: his magic and his full-arena boss fight. The four kingdoms in the world, bandits, quest givers to find, start in your kingdom (teleport or coordinates). NPCs of the hub (Black Bulls first) by the NPC skin guide, a quest screen for each with their head, quests only for owners of a character's grimoire. Previews first (rules 18, 25, 26).
+
+## Status 2026-12-28
+- NEXT: the owner's answers (leaf table, order of the list above); then Flame, Creation, Dream, Anti-Magic, Thread. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava, whether the tower becomes the only way to a grimoire.

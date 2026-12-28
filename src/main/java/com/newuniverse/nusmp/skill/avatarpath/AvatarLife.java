@@ -83,7 +83,7 @@ final class AvatarLife {
         AvatarMind mind;
         AvatarBase.Kind lack;                                                    // what the house in hand has run out of
         int step, fails;
-        long fixAt;
+        long fixAt, askAt;
         double way = Double.NaN;                                                 // it keeps its direction while it searches
         BlockPos opened, by;                                                     // the gate it left open, the way it takes round a fence
         int turns;

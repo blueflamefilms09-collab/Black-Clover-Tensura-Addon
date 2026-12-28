@@ -146,7 +146,7 @@ public final class MindWebScreen extends Screen {
     }
 
     /** The old hexagon pictures (icon style CLASSIC in icons-client.toml). */
-    private static boolean classic() { return AnimatedIconOptions.style() == AnimatedIconOptions.Style.CLASSIC; }
+    private static boolean classic() { return com.newuniverse.nusmp.client.ClassicLooks.on(AnimatedIconOptions.style() == AnimatedIconOptions.Style.CLASSIC); }
 
     /** The holder behind a picture, in the shape of the picture: a square frame, a hexagon for the old ones. */
     private static void holder(GuiGraphics g, int x, int y, int r, int color) {

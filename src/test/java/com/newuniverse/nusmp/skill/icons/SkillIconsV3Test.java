@@ -104,7 +104,7 @@ class SkillIconsV3Test {
     @Test
     void everyIconIs32pxOpaqueWithRoundedCornersAndTheOldOneIsKept() throws Exception {
         for (String id : manifest().keySet()) {
-            BufferedImage now = png(TEX.resolve(id + ".png")), old = png(TEX.resolve("classic/v440/" + id + ".png"));
+            BufferedImage now = png(TEX.resolve(id + ".png")), old = png(Path.of("src/classic/resources/assets/anime_multiverse/textures/skill/classic/v440/" + id + ".png"));
             assertEquals(32, now.getWidth(), id);
             assertEquals(32, now.getHeight(), id);
             assertEquals(0, now.getRGB(0, 0) >>> 24, id + ": the corner pixel is transparent like Tensura's frames");

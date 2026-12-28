@@ -184,6 +184,15 @@ def rems_morning_star():
     return w, max(ys) - min(ys)
 
 
+def hang_lines(w, tr, quads):
+    """What SwingRig reads: a bone per link and one for the ball, whole links (no blending), the ball's centre and weight. tr = recipe to mesh units; quads as written, the chain last."""
+    r = w.rig; bone = [int(q[0][4:]) if q[0].startswith("link") else r["links"] if q[0] == "ball" else -1 for q in quads]; first = next(n for n, b in enumerate(bone) if b >= 0)
+    assert all(b >= 0 for b in bone[first:]) and all(q[1] == 0 for q in quads), "the chain must come last and does not glow"
+    out = ["bone %d %d %.3f %.3f %.3f 0 0 1 1 0 0 1 13 0.22 5" % (k, k - 1, *tr(r["root"] + r["step"] * k)) for k in range(r["links"] + 1)]
+    codes = [str(b * 64) for b in bone[first:] for _ in range(4)]
+    return out + ["skin 0 %d %d %s" % (first * 4, len(codes), " ".join(codes)), "hang %.3f %.3f %.3f 12" % tuple(tr(r["tip"]))]
+
+
 R = dict(willbreaker=willbreaker, aurora_tonic_tray=aurora_tonic_tray, axel_frontier_club=axel_frontier_club, club_of_rot=club_of_rot, demon_shovel=demon_shovel, lightworkers_scepter=lightworkers_scepter, rems_morning_star=rems_morning_star)
 LORE = dict(willbreaker=1.7, aurora_tonic_tray=.75, axel_frontier_club=1.05, club_of_rot=1.15, demon_shovel=1.5, lightworkers_scepter=1.7, rems_morning_star=.88)
 NUMBER = dict(zip(R, (169, 170, 171, 172, 173, 174, 176)))

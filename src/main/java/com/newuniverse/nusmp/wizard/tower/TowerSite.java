@@ -42,6 +42,7 @@ public final class TowerSite {
         standing = new WorldSites.Site[0];
         coming = null;
         searched = editing = false;
+        TowerBuilder.relight();
     }
 
     /** The anchor of the tower within {@code range} blocks (flat), or null. */
