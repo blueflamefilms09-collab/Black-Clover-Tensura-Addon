@@ -9,7 +9,7 @@ public final class MagicMoves {
 
     private static final java.util.Set<String> ALL = new java.util.TreeSet<>(java.util.Set.of("totality_path_of_totality", "primordial_first_fire_breath", "heavenpiercer_breach_of_heaven", "wtree_the_tree_still_stands", "wtree_the_tree_goes_home", "firstdawn_lotus_of_first_light", 
             "hollow_galaxy_rain", "hollow_hollow_sun_pull", "dawn_judgement_beam", "dawn_eternal_daybreak", "aurora_borealis_blessing", "rift_step",
-            "hollow_firmament", "lunar_eclipse", "gleipnir_ragnarok_hunt", "winter_white_hunt", "pyre_of_the_last_library", "meteor_constellation", "sovereign_sword_rain", "veil_palace_garden", "gleipnir_spectral_lunge"));
+            "hollow_firmament", "lunar_eclipse", "gleipnir_ragnarok_hunt", "winter_white_hunt", "pyre_of_the_last_library", "meteor_constellation", "sovereign_sword_rain", "veil_palace_garden", "gleipnir_spectral_lunge", "gleipnir_hunt_leap"));
     static { java.util.stream.Stream.of(HearthguardMoves.MOVES, ThornbowMoves.MOVES, DuskAcolyteMoves.MOVES, IronvineMoves.MOVES, SparkwrightMoves.MOVES, MistwalkerMoves.MOVES,
             EmberwingMoves.MOVES, FrostweaverMoves.MOVES, SunpetalMoves.MOVES, RavenshotMoves.MOVES, GraniteMoves.MOVES, FandanceMoves.MOVES, RuneboundMoves.MOVES,
             EmberAMoves.MOVES, FenrirAMoves.MOVES, FenrirBMoves.MOVES, GraceAMoves.MOVES, GraceBMoves.MOVES, ClockAMoves.MOVES,
@@ -42,6 +42,7 @@ public final class MagicMoves {
             case "lunar_eclipse" -> LunarEclipse.draw(m, t);
             case "gleipnir_ragnarok_hunt" -> RagnarokHunt.draw(m, t);
             case "gleipnir_spectral_lunge" -> GreatWolf.lunge(m, t);
+            case "gleipnir_hunt_leap" -> HuntLeap.draw(m, t);
             case "winter_white_hunt" -> WhiteHunt.draw(m, t);
             case "pyre_of_the_last_library" -> PyreOfTheLastLibrary.draw(m, t);
             case "meteor_constellation" -> MeteorConstellation.draw(m, t);

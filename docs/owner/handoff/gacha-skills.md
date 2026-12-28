@@ -250,10 +250,10 @@ Cost: sums on the client for followers that are drawn, no packet, no entity, no 
 CHECKED in the real game (run 52292919763): both change pose with every move, nothing in the log; the two in-game pictures are the new ones. Walking, falling back and long fights are only seen in films.
 Changelog line: Primordial Dragon and Fenrir walk, run, fly, rest and fight like real animals, and act out every skill with the whole body.
 
-### Ten weak attacks redone (2026-12-28)
-REPLACED looks: Spectral Fenrir Lunge and the head in Ragnarok Hunt (`GreatWolf`, models `FenrirBModels3`: the plain grey block wolf is gone), Stooping Talon, Pinned Shadow, Moulting Gale (`PiercerAMoves`, `PiercerAModels2`), The Highest Perch, Plucked Note, Threaded Needle (`PiercerBMoves`, `PiercerBModels2`), Two Skies Collide (`EclipseBMoves`), Crownfall (`TreeBMoves`). KEPT: damage, timing, sounds, names, the follower's own poses. Models made with Blender's Python (`*_fix2.py`, `fenrirb_fix3.py` and `.blend` beside them).
-Setting: CLIENT `followers.remade`=false brings back the old wolf of both moves (Classic Looks add-on). Admin: `/skilltest`, as before.
-Cost: within the budgets `FollowerFxTest.theFlowingMagicFits` checks (looks only: no packet, no entity, no server work). Jar smaller by about 190 KB (the old lunge file).
-Pictures: `docs/previews/followers_redo_1.jpg`, `followers_redo_2.jpg` (before is on the left).
-Limits: seen in preview films, not yet in the game. Still on the redo list: Hunt Leap, Preening Calm, Siege Horn, Kneel and Hold, Crack of Stars, Black Noon, Grudge Seed.
-Changelog line: Ten follower attacks look better, among them Fenrir's giant ghost wolf.
+### Eleven weak attacks redone (2026-12-28)
+REPLACED looks: Spectral Fenrir Lunge and the head in Ragnarok Hunt (`GreatWolf`, models `FenrirBModels3`: the plain grey block wolf is gone), Stooping Talon, Pinned Shadow, Moulting Gale (`PiercerAMoves`, `PiercerAModels2`), The Highest Perch, Plucked Note, Threaded Needle (`PiercerBMoves`, `PiercerBModels2`), Two Skies Collide (`EclipseBMoves`), Crownfall (`TreeBMoves`), Hunt Leap (`HuntLeap`, models `FenrirBModels4`: a moon fills, he leaps through it, it breaks and falls on the prey; before: loose gold pieces). KEPT: damage, timing, sounds, names, the follower's own poses. Models made with Blender's Python (`*_fix2.py`, `fenrirb_fix3.py`, `fenrirb_fix4.py` and `.blend` beside them).
+Setting: CLIENT `followers.remade`=false brings back the old wolf of both moves and the old Hunt Leap (Classic Looks add-on). Admin: `/skilltest`, as before.
+Cost: within the budgets `FollowerFxTest.theFlowingMagicFits` checks (looks only: no packet, no entity, no server work). Jar smaller by about 250 KB (the old files of the lunge and the leap).
+Pictures: `docs/previews/followers_redo_1.jpg`, `followers_redo_2.jpg`, `followers_redo_3.jpg` (before is on the left).
+Limits: seen in preview films, not yet in the game. Still on the redo list: Preening Calm, Siege Horn, Kneel and Hold, Crack of Stars, Black Noon, Grudge Seed.
+Changelog line: Eleven follower attacks look better, among them Fenrir's giant ghost wolf.

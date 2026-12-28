@@ -54,10 +54,6 @@ ember_great_phoenix_dive 20 9.0 5.0 -7.0 161 47.49 103.8 2
 ember_great_phoenix_dive 20 -14.0 3.0 21.0 169 46.54 99.6 2
 ember_great_phoenix_dive 40 9.0 5.0 -7.0 286 137.10 89.9 2
 ember_great_phoenix_dive 40 -14.0 3.0 21.0 288 137.19 90.2 2
-gleipnir_hunt_leap 13 9.0 5.0 -7.0 120 7.13 118.0 0
-gleipnir_hunt_leap 13 -14.0 3.0 21.0 119 7.07 107.0 0
-gleipnir_hunt_leap 26 9.0 5.0 -7.0 182 24.95 94.2 0
-gleipnir_hunt_leap 26 -14.0 3.0 21.0 205 25.59 85.2 0
 cavalry_charge 11 9.0 5.0 -7.0 162 7.78 118.6 3
 cavalry_charge 11 -14.0 3.0 21.0 163 7.72 106.7 3
 cavalry_charge 22 9.0 5.0 -7.0 163 7.94 117.1 3
