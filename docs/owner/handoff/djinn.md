@@ -349,3 +349,7 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - Better Combat: the eight dark twins whose shape changed swing like their light ones, with the same reach. Damage, price and cooldowns are untouched.
 - Cost: at most 1,483 quads for a dark weapon (2,295 and up to 12 turning pieces before), and its glow a second time for the running energy, up to three more times during a swing; no glow beyond 24 blocks. No packets, no entities.
 - Test: `/give @s anime_multiverse:djinn_weapon_<id>_dark`; pictures with `[shot-djinndark]`.
+- The light under a dark weapon's glow is painted dark, because the game adds the glow on top (twice where the energy runs): painted bright it burned out to white.
+- **Seen in the real game** (one player, software renderer): all 37 dark weapons in the hands of stands and in the own view, nine icons of each look in the bar, and the old look with its old icons. Not seen: several players, a real graphics card, the trail of a swing.
+- The dark weapons of the anime Djinns sit as low in the own view as their light ones (the higher hold is only for the 17 customs so far). The Dark Djinns' armour is unchanged.
+- Approved by the owner for the merge on 2026-12-28 ("Merge the dark weapons and icons").
