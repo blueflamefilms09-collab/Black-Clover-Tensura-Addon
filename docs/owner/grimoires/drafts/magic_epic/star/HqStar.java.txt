@@ -23,7 +23,7 @@ final class HqStar extends MagicArt {
     @Override String[] pages() { return PAGES; }
 
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
-        atrum = spell > 6; base = spell == 4 ? -1 : -1.5f; count = atrum ? 5 : 4;
+        atrum = spell > 6; base = spell == 3 ? -3 : spell == 4 ? -1 : -1.5f; count = atrum ? 5 : 4;
         switch (spell) {
             case 0, 8 -> hasta(m, t, dur, len, atrum ? p * 1.2f : p);
             case 1, 9 -> whip(m, t, dur, len, p);
@@ -43,8 +43,15 @@ final class HqStar extends MagicArt {
     // ------------------------------------------------------------------ the pieces everything is made of
     /** One carved thorn, always turned to you: a light side and a dark side, or (ink) its shadow, a little larger. d has the length 1. */
     private static void thorn(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float l, float w, int lit, int dim) { thorn(m, x, y, z, dx, dy, dz, l, w, lit, dim, lit, dim); }
+    private static void flat(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float l, float w, int col) {
+        float vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z, sx = dy * vz - dz * vy, sy = dz * vx - dx * vz, sz = dx * vy - dy * vx, n = (float) Math.sqrt(sx * sx + sy * sy + sz * sz); if (n < 1e-4f) return;
+        n = w / n; sx *= n; sy *= n; sz *= n; float ax = x + dx * l * 0.2f, ay = y + dy * l * 0.2f, az = z + dz * l * 0.2f;
+        m.node(x, y, z, .5f, .5f, col); m.node(ax + sx, ay + sy, az + sz, .5f, .5f, col); m.node(ax - sx, ay - sy, az - sz, .5f, .5f, col); m.node(x + dx * l, y + dy * l, z + dz * l, .5f, .5f, col); m.net(SOFT, false, 2);
+    }
+    private static void glow(MagicMesh m, float x, float y, float z, float r, float strength) { if (atrum) m.sprite(SOFT, true, x, y, z, r, 0, alpha(BLOOD, clamp(0.4f * strength))); else m.light(x, y, z, r, LILAC, strength); }
     /** lit, dim: its two sides at the root; litTip, dimTip: at the point. */
     private static void thorn(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float l, float w, int lit, int dim, int litTip, int dimTip) {
+        if (atrum && lit == dim && (lit | 0xFF000000) == INK) { flat(m, x, y, z, dx, dy, dz, l, w, lit & 0xFF000000 | BLOOD & 0xFFFFFF); flat(m, x, y, z, dx, dy, dz, l * 0.955f, w * 0.76f, lit); return; }   // anti-magic: a black body, the red only as a thin rim
         lit = c(lit); dim = c(dim); litTip = c(litTip); dimTip = c(dimTip);
         float vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z, sx = dy * vz - dz * vy, sy = dz * vx - dx * vz, sz = dx * vy - dy * vx, n = (float) Math.sqrt(sx * sx + sy * sy + sz * sz);
         if (n < 1e-4f) return;
@@ -59,11 +66,11 @@ final class HqStar extends MagicArt {
         if (r < 0.02f || left <= 0) return;
         float ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, d = (float) Math.sqrt(ex * ex + ey * ey + ez * ez), a = t * 0.05f + seed, ca = cos(a), sa = sin(a), cb = cos(seed * 1.7f + t * 0.021f), sb = sin(seed * 1.7f + t * 0.021f);
         ex /= d; ey /= d; ez /= d;
-        m.halo(x, y, z, r * 0.8f, r * 2.3f, alpha(atrum ? BLOOD : VIOLET, 0.45f * left));
+        m.halo(x, y, z, r * 0.8f, r * 2.3f, alpha(atrum ? BLOOD : VIOLET, (atrum ? 0.25f : 0.45f) * left));
         for (int pass = 0; pass < 3; pass++) {
             if (pass == 2) for (int o = 1; o < 3; o++) for (int i = 0; i < 7; i++) {      // the heart: an uneven stone, gold rim, white face
                 float R = r * (o == 1 ? 0.40f : 0.32f);
-                for (int k = 0; k < 2; k++) { float g = TAU * (i + k) / 7 + a * 0.6f, q = R * (0.86f + 0.28f * rnd((i + k) % 7, seed)), u = -ez * cos(g) - ex * ey * sin(g), v = sin(g) * (1 - ey * ey), w = ex * cos(g) - ez * ey * sin(g); m.node(x + ex * r * 0.1f, y + ey * r * 0.1f, z + ez * r * 0.1f, .5f, .5f, alpha(o == 0 ? INK : o == 1 ? atrum ? BLOOD : VIOLET : atrum ? EMBER : WHITE, left)); m.node(x + u * q + ex * r * 0.1f, y + v * q + ey * r * 0.1f, z + w * q + ez * r * 0.1f, .5f, .5f, alpha(o == 0 ? INK : o == 1 ? atrum ? BLOOD : VIOLET : atrum ? EMBER : WHITE, left)); }
+                for (int k = 0; k < 2; k++) { float g = TAU * (i + k) / 7 + a * 0.6f, q = R * (0.86f + 0.28f * rnd((i + k) % 7, seed)), u = -ez * cos(g) - ex * ey * sin(g), v = sin(g) * (1 - ey * ey), w = ex * cos(g) - ez * ey * sin(g); m.node(x + ex * r * 0.1f, y + ey * r * 0.1f, z + ez * r * 0.1f, .5f, .5f, alpha(o == 0 ? INK : o == 1 ? atrum ? BLOOD : VIOLET : atrum ? SOOT : WHITE, left)); m.node(x + u * q + ex * r * 0.1f, y + v * q + ey * r * 0.1f, z + w * q + ez * r * 0.1f, .5f, .5f, alpha(o == 0 ? INK : o == 1 ? atrum ? BLOOD : VIOLET : atrum ? SOOT : WHITE, left)); }
                 m.net(SOFT, false, 2);
             }
             for (int i = 0; i < n; i++) {
@@ -71,7 +78,7 @@ final class HqStar extends MagicArt {
                 float to = X * ex + Y * ey + Z * ez; boolean big = i % 3 != 1;
                 if (pass > 0 && to > 0.25f != (pass == 2) || pass == 0 && to > 0.8f) continue;
                 float l = r * (big ? 1.0f + 0.75f * rnd(i, seed + 3) : 0.85f) * (1 + 0.14f * sin(t * (0.35f + 0.3f * rnd(i, seed + 5)) + i * 2.1f)), w = r * (big ? 0.105f : 0.095f);
-                if (pass == 0) thorn(m, x, y, z, X, Y, Z, l * 1.10f, w * (atrum ? 1.5f : 1.8f), alpha(INK, left), alpha(INK, left));
+                if (pass == 0) thorn(m, x, y, z, X, Y, Z, l * 1.10f, w * 1.8f, alpha(INK, left), alpha(INK, left));
                 else thorn(m, x, y, z, X, Y, Z, l, w, alpha(WHITE, left), alpha(big ? VIOLET : LILAC, left), alpha(LILAC, left), alpha(NIGHT, left));
             }
         }
@@ -89,7 +96,7 @@ final class HqStar extends MagicArt {
     }
     /** A line of hard light through the points kept by {@link #dab}: a black edge, a narrow glow, a white thread. */
     private static void line(MagicMesh m) {
-        for (int o = 0; o < (atrum ? 4 : 3); o++) { for (int i = 0; i < dabs; i++) m.point(DX[i], DY[i], DZ[i], DW[i] * (o == 0 ? atrum ? 3.4f : 2.6f : o == 1 ? 6 : o == 2 && atrum ? 2.2f : atrum ? 0.6f : 1), alpha(o == 0 ? c(INK) : o == 1 ? atrum ? BLOOD : VIOLET : o == 2 && atrum ? INK : WHITE, DA[i] * (o == 1 ? 0.45f : 1))); m.ribbon(SOFT, o == 1, 0, 0.5f); }
+        for (int o = 0; o < (atrum ? 4 : 3); o++) { for (int i = 0; i < dabs; i++) m.point(DX[i], DY[i], DZ[i], DW[i] * (o == 0 ? atrum ? 2.9f : 2.6f : o == 1 ? 6 : o == 2 && atrum ? 2.2f : atrum ? 0.6f : 1), alpha(o == 0 ? c(INK) : o == 1 ? atrum ? BLOOD : VIOLET : o == 2 && atrum ? INK : WHITE, DA[i] * (o == 1 ? atrum ? 0.22f : 0.45f : 1))); m.ribbon(SOFT, o == 1, 0, 0.5f); }
         dabs = 0;
     }
     /** A string between two stars, bent in its plane by slack and trembling. */
@@ -104,7 +111,7 @@ final class HqStar extends MagicArt {
         float g = 0.15f, down = (vy + (float) Math.sqrt(Math.max(0, vy * vy + 2 * g * (y - floor)))) / g, Y;
         if (T < down) Y = y + vy * T - g * T * T / 2;
         else { float v = 0.45f * (g * down - vy), hop = 2 * v / g, u = T - down; way = down + 0.55f * u; if (u >= hop) { u -= hop; v *= 0.4f; u = Math.min(u, 2 * v / g); } Y = floor + v * u - g * u * u / 2; }
-        x += vx * way; z += vz * way; float a = i + T * (0.7f + 0.8f * rnd(i, 95)), dx = cos(a), dy = sin(a * 0.8f + i), dz = sin(a + i * 2), n = (float) Math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-3f; l *= left; dx /= n; dy /= n; dz /= n;
+        x += vx * way; z += vz * way; float ex = m.eye(0) - x, ey = m.eye(1) - Y, ez = m.eye(2) - z; if (ex * ex + ey * ey + ez * ez < 1.7f) return; float a = i + T * (0.7f + 0.8f * rnd(i, 95)), dx = cos(a), dy = sin(a * 0.8f + i), dz = sin(a + i * 2), n = (float) Math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-3f; l *= left; dx /= n; dy /= n; dz /= n;
         thorn(m, x, Y, z, dx, dy, dz, l * 1.15f, l * 0.21f, INK, INK); thorn(m, x, Y, z, dx, dy, dz, l, l * 0.10f, lit, dim);
     }
     /** The wound in the ground under a hit: jagged black cracks with light in them that goes out, slabs of earth pushed up, clods and dust. T = ticks since the hit, on = how far it runs on ahead. */
@@ -114,7 +121,7 @@ final class HqStar extends MagicArt {
         for (int o = 0; o < 2; o++) for (int c = 0; c < 9; c++) {
             float a = TAU * (c + 0.6f * rnd(c, 160)) / 9, l = k * (1.4f + 2.6f * rnd(c, 161)) * open; if (cos(a) > 0.5f) l *= on;
             if (o == 1 && hot <= 0.02f) break;
-            for (int q = 0; q <= 5; q++) { float f = q / 5f, side = 0.5f * k * f * (rnd(q + c * 7, 162) - 0.5f) * (q % 2 == 0 ? 1 : -1), w = k * (o == 0 ? 0.24f : 0.05f * hot) * (1 - f) * (0.6f + 0.8f * rnd(q + c * 7, 163)) * left, ca = cos(a), sa = sin(a), X = x0 + ca * l * f - sa * side, Z = sa * l * f + ca * side; int col = o == 0 ? INK : WHITE; m.node(X - sa * w, base + 0.04f + 0.015f * o, Z + ca * w, .5f, .5f, col); m.node(X + sa * w, base + 0.04f + 0.015f * o, Z - ca * w, .5f, .5f, col); }
+            for (int q = 0; q <= 5; q++) { float f = q / 5f, side = 0.5f * k * f * (rnd(q + c * 7, 162) - 0.5f) * (q % 2 == 0 ? 1 : -1), w = k * (o == 0 ? 0.24f : 0.05f * hot) * (1 - f) * (0.6f + 0.8f * rnd(q + c * 7, 163)) * left, ca = cos(a), sa = sin(a), X = x0 + ca * l * f - sa * side, Z = sa * l * f + ca * side; int col = o == 0 ? INK : atrum ? 0xFFD0142A : WHITE; m.node(X - sa * w, base + 0.04f + 0.015f * o, Z + ca * w, .5f, .5f, col); m.node(X + sa * w, base + 0.04f + 0.015f * o, Z - ca * w, .5f, .5f, col); }
             m.net(SOFT, false, 2);
         }
         float up = ease(T / 1.4f) * smooth(left * 1.3f);
@@ -165,7 +172,7 @@ final class HqStar extends MagicArt {
                 float q = frac(t * 0.16f + rnd(i, 11)), a = TAU * rnd(i, 12), R = (3.4f + 1.5f * rnd(i, 13)) * (1 - q * q) + 0.2f, u = 0.75f * (1 - q) + 0.15f;
                 m.streak(SOFT, false, MID - 0.8f * (1 - q), sin(a) * R, cos(a) * R, 0.1f, -sin(a) * u, -cos(a) * u, 0.035f, alpha(INK, 0), alpha(i % 3 == 0 ? WHITE : INK, smooth(q * 4)));
             }
-            if (full > 0) { m.light(MID, 0, 0, 1.3f * full * k * (1 + hold), LILAC, 0.6f * full); star(m, MID, 0, 0, (0.10f + 0.42f * full) * (1 - 0.5f * hold) * k * (1 + 0.10f * sin(t * 5)), t * 6, 9, 26, 1); }
+            if (full > 0) { glow(m, MID, 0, 0, 1.3f * full * k * (1 + hold), 0.6f * full); star(m, MID, 0, 0, (0.10f + 0.42f * full) * (1 - 0.5f * hold) * k * (1 + 0.10f * sin(t * 5)), t * 6, 9, 26, 1); }
         }
         for (int i = 0; i < count; i++) {                                              // the four stars; at the shot they are used up and burst
             float T = t - SHOT - 0.3f - 0.3f * i; corner(i, Math.min(t, SHOT + 0.3f + 0.3f * i), p);
@@ -182,8 +189,8 @@ final class HqStar extends MagicArt {
         float go = clamp(t / 2.5f), head = mix(MID, len + 3.2f, go), tail = mix(MID - 0.6f, Math.max(MID, len - 7.5f), smooth((t - 2.6f) / 2.4f)), snap = t - 7.4f, shiver = t < 2.5f ? 0 : 0.10f * k * (float) Math.exp(-(t - 2.5f) * 0.6f) * sin((t - 2.5f) * 6), fat = 0.44f * k * (1 + 0.6f * (float) Math.exp(-t));
         if (snap < 0) {
             for (int o = 0; o < 4; o++) {
-                for (int i = 0; i <= 14; i++) { float f = i / 14f; m.ring((head - tail) * f, Math.max(0.004f, fat * (0.75f + 0.5f * rnd(i, 31 + o)) * (float) Math.pow(f, 0.30f) * (float) Math.sqrt(Math.max(0, 1 - f * f * f * f)) * (o == 0 ? 1.7f : o == 1 ? 1.15f : o == 2 ? atrum ? 0.5f : 0.72f : atrum ? 0.16f : 0.44f)), o == 3 ? WHITE : c(o == 0 ? INK : o == 1 ? BLUE : LILAC)); }
-                m.turned(o == 0 ? FLAME : o == 3 ? SOFT : STREAK, false, tail, 0, 0, 1, 0, shiver * 0.2f, 7, o == 3 ? 0 : 1, 0.6f, o == 3 ? 0.5f : 0.1f * o, o == 3 ? 0.5f : t * 0.1f, 0.15f, EVEN);
+                for (int i = 0; i <= 14; i++) { float f = i / 14f; m.ring((head - tail) * f, Math.max(0.004f, fat * (0.75f + 0.5f * rnd(i, 31 + o)) * (float) Math.pow(f, 0.30f) * (float) Math.sqrt(Math.max(0, 1 - f * f * f * f)) * (o == 0 ? atrum ? 1.30f : 1.7f : o == 1 ? 1.15f : o == 2 ? atrum ? 0.5f : 0.72f : atrum ? 0.16f : 0.44f)), o == 3 ? WHITE : c(o == 0 ? INK : o == 1 ? BLUE : LILAC)); }
+                m.turned(o == 0 ? atrum ? SOFT : FLAME : o == 3 || atrum ? SOFT : STREAK, false, tail, 0, 0, 1, 0, shiver * 0.2f, 7, o == 3 ? 0 : 1, 0.6f, o == 3 ? 0.5f : 0.1f * o, o == 3 ? 0.5f : t * 0.1f, 0.15f, EVEN);
             }
             for (int i = 0, n = m.some(atrum ? 18 : 12, 8); i < n; i++) {                       // few, heavy barbs swept back along the shaft
                 float f = 0.15f + 0.8f * (i + 0.5f * rnd(i, 32)) / n, x = mix(tail, head, f), a = i * 2.4f, s = 0.26f + 0.2f * rnd(i, 38), c = (float) Math.sqrt(1 - s * s), l = (1.0f + 1.3f * rnd(i, 33)) * k, y = sin(a) * fat * 0.6f, z = cos(a) * fat * 0.6f;
@@ -207,7 +214,7 @@ final class HqStar extends MagicArt {
     /** The hit: one black star with white blades in it, thrown mostly on and out behind the target; it tears itself off outwards, the pieces fall. T = ticks since the hit. */
     private static void pierce(MagicMesh m, float T, float x0, float k) {
         float open = ease(T / 0.7f), loose = smooth((T - 1.8f) / 2.4f);
-        m.light(x0, 0, 0, 1.7f * (1 - clamp(T / 3)), LILAC, 1 - clamp(T / 3));
+        glow(m, x0, 0, 0, 1.7f * (1 - clamp(T / 3)), 1 - clamp(T / 3));
         if (loose < 1) for (int o = 0; o < 2; o++) for (int i = 0; i < 20; i++) {
             boolean long_ = i < (atrum ? 5 : 3); float a = long_ ? 0.5f + i * (atrum ? 1.26f : 2.0f) + 0.5f * rnd(i, 40) : TAU * rnd(i, 45), dx = long_ ? 0.45f + 0.3f * rnd(i, 48) : i % 5 == 0 ? -0.5f : 0.15f + 0.75f * rnd(i, 48), q = (float) Math.sqrt(1 - dx * dx), dy = sin(a) * q, dz = cos(a) * q;   // driven on along the lance, no two alike, a few very long
             float l = k * (long_ ? 6.0f + 2.5f * rnd(i, 41) : 0.8f + 3.2f * rnd(i, 41) * rnd(i, 42)) * open, w = k * (long_ ? 0.30f : 0.08f + 0.20f * rnd(i, 44)) * (1 - loose), off = l * loose * 0.8f; if (dy < 0) l = Math.min(l, -base / -dy);
@@ -221,7 +228,7 @@ final class HqStar extends MagicArt {
     private static void road(MagicMesh m, float t, float len, float k, float left) {
         float end = len + 4.5f * k, far = mix(2.6f, end, clamp(t / 2.6f)), hot = 1 - smooth((t - 2.5f) / 6); if (left <= 0) return;
         for (int o = 0; o < 2; o++) {
-            for (int i = 0; i <= 22; i++) for (int j = -1; j <= 1; j += 2) { float f = i / 22f, w = (o == 0 ? 0.34f : 0.06f * hot) * k * (float) Math.pow(sin(3.1416f * (0.03f + 0.94f * f)), 0.4f) * (0.5f + 1.0f * rnd(i, 60 + j)) * left; m.node(mix(2.6f, far, f), base + 0.03f + 0.012f * o, 0.10f * (rnd(i, 62) - 0.5f) + j * w, .5f, .5f, o == 0 ? INK : WHITE); }
+            for (int i = 0; i <= 22; i++) for (int j = -1; j <= 1; j += 2) { float f = i / 22f, w = (o == 0 ? 0.34f : 0.06f * hot) * k * (float) Math.pow(sin(3.1416f * (0.03f + 0.94f * f)), 0.4f) * (0.5f + 1.0f * rnd(i, 60 + j)) * left; m.node(mix(2.6f, far, f), base + 0.03f + 0.012f * o, 0.10f * (rnd(i, 62) - 0.5f) + j * w, .5f, .5f, o == 0 ? INK : atrum ? 0xFFD0142A : WHITE); }
             m.net(SOFT, false, 2);
         }
         for (int i = 0; i < 22; i++) { float f = rnd(i, 63), x = mix(3, end, f), up = ease((t - 2.6f * f) / 1.2f) * smooth(left * 1.3f), big = rnd(i, 65), s = rnd(i, 66) < 0.5f ? 1 : -1; if (up > 0) slab(m, x, s * k * (0.24f + 0.45f * rnd(i, 64)), x + 1.2f * (rnd(i, 67) - 0.6f), 0, k * (0.14f + 1.0f * big * big * big) * up, i + 20); }
@@ -234,12 +241,12 @@ final class HqStar extends MagicArt {
     /** The whip at the time t, s 0 at the hand, 1 at the tip: the turn starts at the hand and runs down to the tip, which comes last and snaps straight ahead. */
     private static void lash(float s, float t, float len) {
         if (atrum) {                                                                // three lashes: across to the left, back to the right, straight down; the tip passes the middle at 4, 8 and 12
-            float u = t - 2.2f * s, h = smooth((u - 5.9f) / 1.9f), a = 2 * cos(0.7854f * (u + 0.2f)) * (1 - h), el = 1.9f * h * (1 - smooth((u - 7.7f) / 2.0f)), o = len * s * mix(0.5f, 1, smooth(t / 3)), g = (1 - s) * (1 - s);
+            float u = t - 2.2f * s, h = smooth((u - 5.9f) / 1.9f), a = 2 * cos(0.7854f * (u + 0.2f)) * (1 - h), el = 1.9f * h * (1 - smooth((u - 7.7f) / 2.0f)), o = len * s * mix(0.5f, 1, smooth(t / 3)), g = 1 - s;
             if (t > CRACK) el += 0.10f * sin(s * 9 - (t - CRACK) * 1.6f) * (float) Math.exp(-(t - CRACK) * 0.3f) * smooth(t - CRACK);
             wx = cos(a) * cos(el) * o + hand[0] * g; wz = sin(a) * cos(el) * o + hand[2] * g; wy = Math.max(base + 0.2f, sin(el) * o + hand[1] * g + 0.5f * sin(3.1416f * s) * sin(a) * 0.4f);
             return;
         }
-        float go = clamp((t - 3.6f - 2.4f * s) / 5.4f), k = go * go * (3 - 2 * go), a = mix(2.2f + 0.4f * s, 0.10f * (1 - s) * (1 - s), k), out = len * s * mix(0.30f + 0.05f * sin(s * 7 + t), 1, smooth((t - 5) / 4.5f)), g = 1 - s;
+        float go = clamp((t - 3.6f - 2.4f * s) / 5.4f), k = go * go * (3 - 2 * go), a = mix(2.2f + 0.4f * s - 1.8f * (float) Math.pow(1 - s, 4), 0.10f * (1 - s) * (1 - s), k), out = len * s * mix(0.30f + 0.05f * sin(s * 7 + t) + 0.45f * (float) Math.pow(1 - s, 4), 1, smooth((t - 5) / 4.5f)), g = 1 - s;
         if (t > CRACK) { float b = 1 - (float) Math.exp(-(t - CRACK) * 0.55f); a += 0.16f * sin(s * 8 - (t - CRACK) * 1.5f) * (1 - s * 0.3f) * (float) Math.exp(-(t - CRACK) * 0.28f) * smooth((t - CRACK) * 0.8f); out *= 1 - 0.05f * b; }
         float side = sin(a) * out;
         wx = cos(a) * out + hand[0] * g; wz = side + hand[2] * g; wy = hand[1] * g + 0.30f * side * smooth(s * 2) + 1.5f * sin(2.4f * s) * (1 - k) + 0.35f * sin(3.1416f * k) * s;
@@ -249,13 +256,13 @@ final class HqStar extends MagicArt {
     private static void whip(MagicMesh m, float t, float dur, float len, float p) {
         float k = p * 0.72f, broken = t - CRACK - 2.2f, made = ease(t / 3.4f), left = 1 - smooth(broken / 2.5f), swing = smooth((t - (atrum ? 1 : 4)) / 1.5f) * (1 - smooth((t - CRACK - 0.2f) / 2.4f));
         if (swing > 0) for (int o = 0; o < 4; o++) {                                // the crescent it sweeps through the air, laid on with a wide brush: full behind the whip, dry and split at its end
-            float back = o == 0 ? 2.5f : o == 1 ? 2.2f : o == 2 ? 1.5f : 0.7f;
-            for (int j = 0; j <= 5; j++) for (int i = 0; i <= 18; i++) { float f = j / 5f, s = 0.14f + 0.86f * i / 18f, wide = smooth((s - (o == 3 ? 0.40f : 0.12f)) * 2.2f); lash(s, t - back * f * (0.35f + 0.65f * wide) * (1 + 0.10f * sin(i * 0.8f + o * 2)), len); m.node(wx, wy - 0.05f * o, wz, f * 1.1f + o * 0.31f, s * 1.1f + o * 0.2f, alpha(atrum ? o == 0 ? BLOOD : o == 3 ? blend(EMBER, WINE, f * 2) : o == 1 ? INK : blend(SOOT, WINE, f) : o == 0 ? INK : o == 1 ? blend(BLUE, NIGHT, f) : o == 2 ? blend(LILAC, INDIGO, f * 2) : blend(WHITE, VIOLET, f * 2), Math.min(1, swing * 1.25f * wide * (1 - f * f * f)))); }
+            float back = o == 0 ? 1.5f : o == 1 ? 1.3f : o == 2 ? 0.8f : 0.35f;
+            for (int j = 0; j <= 5; j++) for (int i = 0; i <= 18; i++) { float f = j / 5f, s = 0.14f + 0.86f * i / 18f, wide = smooth((s - (o == 3 ? 0.40f : 0.12f)) * 2.2f); lash(s, t - back * f * (0.35f + 0.65f * wide) * (1 + 0.10f * sin(i * 0.8f + o * 2)), len); m.node(wx, wy - 0.05f * o, wz, f * 1.1f + o * 0.31f, s * 1.1f + o * 0.2f, alpha(atrum ? o == 0 ? BLOOD : o == 3 ? blend(EMBER, WINE, f * 2) : o == 1 ? INK : blend(SOOT, WINE, f) : o == 0 ? INK : o == 1 ? blend(BLUE, NIGHT, f) : o == 2 ? blend(VIOLET, NIGHT, f * 2) : blend(LILAC, INDIGO, f * 2), Math.min(1, swing * (o < 2 ? 0.80f : 0.55f) * wide * (1 - f) * (1 - 0.5f * f)))); }
             m.net(o < 2 ? FLAME : STREAK, false, 19);
         }
         if (left > 0) for (int o = 0; o < 4; o++) {                                 // the cord through the links
-            for (int i = 0; i <= 44; i++) { float s = made * (float) Math.pow(i / 44f, 1.4f); lash(s, t, len); m.point(wx, wy, wz, k * (0.05f + 0.07f * s) * (o == 0 ? 3.0f : o == 1 ? 2.0f : o == 2 ? 0.6f : 5.0f) * (0.35f + 0.65f * smooth(s * 3.5f)) * (made < 0.99f ? smooth((made - s) * 3 + 0.02f) : 1) * (o == 0 ? 0.8f + 0.45f * rnd(i, 78) : 1), alpha(o == 2 ? WHITE : o == 3 && atrum ? BLOOD : c(o == 0 ? INK : o == 1 ? BLUE : VIOLET), left * (o == 3 ? 0.25f * smooth(s * 3 - 0.3f) : 1))); }
-            m.ribbon(o == 0 ? FLAME : o == 1 ? RIBBON : SOFT, o == 3, o < 2 ? 6 : 0, o < 2 ? -t * 0.4f : 0.5f);
+            for (int i = 0; i <= 44; i++) { float s = made * (float) Math.pow(i / 44f, 1.4f); lash(s, t, len); m.point(wx, wy, wz, k * (0.05f + 0.07f * s) * (o == 0 ? atrum ? 2.5f : 3.0f : o == 1 ? 2.0f : o == 2 ? atrum ? 0.25f : 0.6f : 5.0f) * (0.35f + 0.65f * smooth(s * 3.5f)) * (made < 0.99f ? smooth((made - s) * 3 + 0.02f) : 1) * (o == 0 ? 0.8f + 0.45f * rnd(i, 78) : 1), alpha(o == 2 ? WHITE : o == 3 && atrum ? BLOOD : c(o == 0 ? INK : o == 1 ? BLUE : VIOLET), left * (o == 3 ? (atrum ? 0.10f : 0.25f) * smooth(s * 3 - 0.3f) : 1))); }
+            m.ribbon(o == 0 ? atrum ? SOFT : FLAME : o == 1 ? atrum ? SOFT : RIBBON : SOFT, o == 3, o < 2 && !atrum ? 6 : 0, o < 2 && !atrum ? -t * 0.4f : 0.5f);
         }
         int n = 26;
         for (int o = 0; o < 2; o++) for (int i = 0; i < n; i++) {                   // blades strung on it, one behind the other, growing towards the tip
@@ -288,10 +295,18 @@ final class HqStar extends MagicArt {
         if (atrum) road(m, t - 9.8f, len, k * 0.8f, t < 9.8f ? 0 : cool);
         if (!atrum && scar > 0 && cool > 0) {
             for (int o = 0; o < 2; o++) {                                           // the furrow along the way of the tip
-                for (int i = 0; i <= 18; i++) for (int j = -1; j <= 1; j += 2) { float f = i / 18f * scar, a = 1.7f * (1 - f), R = len * (0.80f + 0.20f * f) + j * k * (o == 0 ? 0.26f : 0.05f * hot) * (0.3f + 1.1f * rnd(i, 79 + j)) * smooth(f * 4) * cool; m.node(cos(a) * R, base + 0.04f + 0.012f * o, sin(a) * R, .5f, .5f, o == 0 ? INK : WHITE); }
+                for (int i = 0; i <= 18; i++) for (int j = -1; j <= 1; j += 2) { float f = i / 18f * scar, a = 1.7f * (1 - f), R = len * (0.80f + 0.20f * f) + j * k * (o == 0 ? 0.26f : 0.05f * hot) * (0.3f + 1.1f * rnd(i, 79 + j)) * smooth(f * 4) * cool; m.node(cos(a) * R, base + 0.04f + 0.012f * o, sin(a) * R, .5f, .5f, o == 0 ? INK : atrum ? 0xFFD0142A : WHITE); }
                 m.net(SOFT, false, 2);
             }
             for (int i = 0; i < 11; i++) { float f = 0.15f + 0.8f * (i + rnd(i, 80)) / 11, a = 1.7f * (1 - f), R = len * (0.80f + 0.20f * f) + (i % 2 == 0 ? 0.35f : -0.35f) * k, up = ease((t - 6.5f - 5 * f) / 1.2f) * cool; if (up > 0) slab(m, cos(a) * R, sin(a) * R, cos(a) * len * 0.9f, sin(a) * len * 0.9f + 0.4f, k * (0.3f + 0.5f * rnd(i, 98)) * up, i + 50); }
+        }
+        if (atrum) for (int h = 0; h < 2; h++) {                                    // the first two lashes each leave a torn stroke of black standing in the air before him, it runs dry from where it began
+            float T = t - 3.6f - 4 * h, dry = clamp((T - 1) / 6), dir = h == 0 ? 1 : -1; if (T <= 0 || dry >= 1) continue;
+            for (int o = 0; o < 2; o++) {
+                for (int i = 0; i <= 18; i++) { float f = i / 18f, run = clamp(ease(T / 1.4f) * 1.2f - f), w = k * 0.62f * (float) Math.pow(sin(3.1416f * (0.03f + 0.94f * f)), 0.8f) * smooth(run * 6) * clamp((1.25f * f + 1 - 2.25f * dry) * 1.6f) * (0.55f + 0.9f * rnd(i + 20 * h, 250)); m.point(len - 0.35f * h + 1.6f * (f - 0.5f) * (f - 0.5f), (f - 0.5f) * 2.4f + 0.15f, dir * (0.5f - f) * 7.5f, w * (o == 0 ? 1.16f : 1), o == 0 ? BLOOD : INK); }
+                m.ribbon(SOFT, false, 0, 0.5f);
+            }
+            for (int i = 0, c = m.some(14, 6); i < c; i++) { float f = rnd(i + h * 20, 251); chip(m, len, (f - 0.5f) * 2.4f, dir * (0.5f - f) * 7.5f, 0.10f * rnd(i, 252), 0.10f + 0.3f * rnd(i, 253), -dir * (0.1f + 0.3f * rnd(i, 254)), T - f, k * (0.25f + 0.3f * rnd(i, 255)), i, LILAC, NIGHT); }
         }
         wound(m, len, t - CRACK, k * (atrum ? 1.4f : 1.05f), 1, cool);
     }
@@ -300,14 +315,14 @@ final class HqStar extends MagicArt {
     private static void crack(MagicMesh m, float t, float e, float x0, float k) {
         if (e >= 1) return;
         float open = ease(e * 8), thin = 1 - smooth((e - 0.06f) / 0.42f);
-        m.light(x0, 0, 0, 1.7f * (1 - clamp(e * 4)), LILAC, 1 - clamp(e * 4));
+        glow(m, x0, 0, 0, 1.7f * (1 - clamp(e * 4)), 1 - clamp(e * 4));
         for (int g = 0; g < 3 && thin > 0; g++) for (int o = 0; o < 4; o++) {        // three strokes of one brush: thin where the tip comes in, fat and split where it was torn off
             float reach = k * (g == 0 ? 5.6f : g == 1 ? 3.6f : 2.6f) * open, lift = g == 0 ? 0 : g == 1 ? 0.42f * k : -0.38f * k, start = g == 0 ? -0.75f : g == 1 ? -0.45f : -0.2f;
             for (int i = 0; i <= 16; i++) {
                 float f = i / 16f, s = mix(start, 1, f), w = s * reach, body = k * (g == 0 ? 0.085f : 0.05f) * thin * 1.5f * (float) Math.pow(f, 1.1f) * (1 - f * f * f) * (0.75f + 0.5f * rnd(i, 81 + g));
-                m.point(x0 + 0.5f * k * lift + 0.35f * k - 0.5f * k * s * s, 0.05f + lift - 0.24f * w, -w, body * (o == 0 ? 3.6f : o == 1 ? 2.0f : o == 2 ? 1.1f : 0.6f), alpha(o == 3 ? WHITE : c(o == 0 ? INK : o == 1 ? BLUE : LILAC), thin * low(lift - 0.24f * w + 0.4f)));
+                m.point(x0 + 0.5f * k * lift + 0.35f * k - 0.5f * k * s * s, 0.05f + lift - 0.24f * w, -w, body * (o == 0 ? atrum ? 2.6f : 3.6f : o == 1 ? 2.0f : o == 2 ? 1.1f : 0.6f), alpha(o == 3 ? WHITE : c(o == 0 ? INK : o == 1 ? BLUE : LILAC), thin * low(lift - 0.24f * w + 0.4f)));
             }
-            m.ribbon(o == 0 ? FLAME : SOFT, false, o == 0 ? 1.1f : 0, o == 0 ? g * 0.4f : 0.5f);
+            m.ribbon(o == 0 && !atrum ? FLAME : SOFT, false, o == 0 && !atrum ? 1.1f : 0, o == 0 && !atrum ? g * 0.4f : 0.5f);
         }
         if (thin > 0) for (int o = 0; o < 2; o++) for (int i = 0; i < 12; i++) {     // thorns of light bent the way it was going
             float a = (rnd(i, 90) - 0.5f) * 2.6f, dz = -cos(a), dy = sin(a) * 0.8f, dx = 0.5f * (rnd(i, 91) - 0.6f), q = (float) Math.sqrt(dx * dx + dy * dy + dz * dz), l = k * (1.0f + 2.4f * rnd(i, 92)) * open; if (i % 4 == 0) { dz = -dz; l *= 0.5f; }
@@ -330,7 +345,7 @@ final class HqStar extends MagicArt {
         if (!in && close > 0.9f && d2 > R * R * 1.1f) { float seen = R / (float) Math.sqrt(1 - R * R / d2); float d = (float) Math.sqrt(d2), q = (float) Math.sqrt(ex * ex + ez * ez) + 1e-4f, rx = -ez / q, rz = ex / q, ux = -ex * ey / q / d, uy = q / d, uz = -ez * ey / q / d;
             for (int o = 0; o < 2; o++) { for (int i = 0; i <= 44; i++) { float a = TAU * i / 44, p = cos(a) * seen, v = sin(a) * seen, y = cy + uy * v; m.point(rx * p + ux * v, Math.max(0.02f, y), rz * p + uz * v, R * (o == 0 ? 0.055f : 0.010f), alpha(o == 0 ? atrum ? BLOOD : VIOLET : atrum ? blend(EMBER, WHITE, 0.3f * heat) : 0xFFEFEAFF, y < 0.02f ? 0 : left * smooth((close - 0.9f) * 10) * (o == 0 ? 0.30f + 0.3f * flash : 0.9f))); } m.ribbon(SOFT, o == 0, 0, 0.5f); }
         }   // the outline once more, as a thin line of light
-        for (int i = 0, n = m.some(46, 24); i < n; i++) {                           // the night sky itself: many fine points, a few bigger, they come out behind the closing rim and twinkle
+        for (int i = 0, n = m.some(38, 22); i < n; i++) {                           // the night sky itself: many fine points, a few bigger, they come out behind the closing rim and twinkle
             sky(rnd(i, 101) * TAU + t * 0.006f, (float) Math.asin(clamp(rnd(i, 102) * 1.45f - 0.45f + 0.45f) * 1.4f - 0.4f), R * 0.995f); if (wy > rise - 0.6f || wy < -cy + 0.3f) continue;
             float tw = 0.55f + 0.45f * sin(t * (0.1f + 0.2f * rnd(i, 103)) + i); if (i % 9 == 0) spark(m, wx, wy + cy, wz, R * 0.030f * (0.7f + 0.6f * tw), i, left); else m.sprite(SOFT, true, wx, wy + cy, wz, R * (0.005f + 0.009f * rnd(i, 104)), 0, alpha(atrum ? i % 2 == 0 ? EMBER : LILAC : i % 7 == 1 ? GOLD : i % 2 == 0 ? WHITE : LILAC, tw * left));
         }
@@ -371,13 +386,13 @@ final class HqStar extends MagicArt {
 
     private static void neverland(MagicMesh m, float t, float dur, float R) {
         float end = t - (dur - 18), cy = R * MID_UP, close = ease(t / 13);
-        ground(m, t, R * 0.90f * ease(t / 5), end);
+        ground(m, t, R * 0.905f * ease(t / 5), end);
         // the little spirits
         boolean in = inside(m, R);
         for (int i = 0; i < 3; i++) {
             float on = smooth((t - 9 - 2 * i) / 4) * (1 - smooth((end - 3 - i) / 4)); if (on <= 0) continue;
             float w = t * (0.050f + 0.012f * rnd(i, 121)) + i * 1.9f, d = 3.1f + 0.5f * i, x = cos(w) * d, z = sin(w * 1.3f + i) * d, y = 1.3f + 0.5f * i * 0.7f + 0.35f * sin(t * 0.16f + i * 2), yaw = (float) Math.atan2(-sin(w), cos(w * 1.3f + i) * 1.3f);
-            m.halo(x, y, z, 0.25f, 0.8f * on, alpha(LILAC, in ? 0.35f : 0.7f)); if (!in) m.light(x, y, z, 0.7f * on, LILAC, 0.45f);
+            m.halo(x, y, z, 0.25f, 0.8f * on, alpha(LILAC, in ? 0.35f : 0.7f)); if (!in) glow(m, x, y, z, 0.7f * on, 0.45f);
             for (int q = 0; q <= 8; q++) { float f = q / 8f, ww = w - 0.5f * f; m.point(cos(ww) * d, y - 0.25f * f, sin(ww * 1.3f + i) * d, 0.022f * (1 - f) * on + 0.002f, alpha(WHITE, 1 - f)); } m.ribbon(SOFT, false, 0, 0.5f);
             PaintFigure.rest(); float flap = 0.55f * sin(t * 1.9f + i); PaintFigure.bend(2, 0, flap - 0.35f, 0); PaintFigure.bend(3, 0, 0.35f - flap, 0); PaintFigure.bend(1, 0, 0.3f * sin(t * 0.1f + i), 0.1f * sin(t * 0.2f));
             FAIRY.draw(m, x, y, z, 0.062f * on, yaw, 0.15f, -99, 99, 0.1f, 0xFFFFFFFF);
@@ -407,7 +422,7 @@ final class HqStar extends MagicArt {
         for (int o = 0; o < 2; o++) {
             for (int j = 0; j <= 3; j++) for (int c = 0; c <= 22; c++) {
                 float f = j / 3f, a = TAU * c / 22, r = R * f * (j == 0 || j == 3 ? 1 : 0.85f + 0.3f * rnd(c % 22 + j * 31, 140));
-                m.node(cos(a) * r, 0.02f + 0.012f * o, sin(a) * r, o == 0 ? .5f : cos(a) * r * 0.17f + t * 0.002f, o == 0 ? .5f : sin(a) * r * 0.23f - t * 0.003f, alpha(o == 0 ? atrum ? INK : blend(NIGHT, INK, f) : atrum ? WINE : INDIGO, left * (o == 0 ? 0.92f - 0.80f * f * f : 0.65f * (1 - f * f))));
+                m.node(cos(a) * r, 0.02f + 0.012f * o, sin(a) * r, o == 0 ? .5f : cos(a) * r * 0.17f + t * 0.002f, o == 0 ? .5f : sin(a) * r * 0.23f - t * 0.003f, alpha(o == 0 ? atrum ? INK : blend(NIGHT, INK, f) : atrum ? WINE : INDIGO, left * (o == 0 ? 0.95f - 0.13f * f * f : 0.65f * (1 - f * f))));
             }
             m.net(o == 0 ? SOFT : FLAME, false, 23);
         }
@@ -421,9 +436,9 @@ final class HqStar extends MagicArt {
     /** The end: white cracks jump over the glass from a few places, then it goes to fine splinters and star dust that fall and are gone. */
     private static void shatter(MagicMesh m, float e, float R, float cy) {
         float thin = 1 - smooth((e - BREAK) / 1.2f);
-        if (thin > 0) for (int i = 0; i < 24; i++) {
+        if (thin > 0) for (int i = 0; i < 18; i++) {
             float run = clamp((e - 0.5f * (i % 3)) / 4.5f); if (run <= 0) continue;
-            int hub = i % 3; float a0 = hub * 2.2f + 0.7f, h0 = 0.95f - 0.45f * hub, dir = TAU * (i / 3 + 0.7f * rnd(i, 151)) / 8, a = a0, h = h0;
+            int hub = i % 3; float a0 = hub * 2.2f + 0.7f, h0 = 0.95f - 0.45f * hub, dir = TAU * (i / 3 + 0.7f * rnd(i, 151)) / 6, a = a0, h = h0;
             for (int q = 0; q <= 8; q++) {
                 float f = q / 8f; if (q > 0) { dir += 1.5f * (rnd(i * 10 + q, 152) - 0.5f); float st = run * (0.10f + 0.13f * rnd(i * 10 + q, 153)); a += cos(dir) * st / Math.max(0.25f, cos(h)); h = Math.min(1.5f, h + sin(dir) * st); }
                 m.point(cos(a) * cos(h) * R * 1.003f, Math.max(0.05f, cy + sin(h) * R * 1.003f), sin(a) * cos(h) * R * 1.003f, R * 0.0095f * (1 - 0.8f * f) * (0.5f + rnd(i * 10 + q, 157)), alpha(atrum ? EMBER : WHITE, thin));
@@ -446,13 +461,14 @@ if (i % 5 < 3) {
     /** He flicks two fingers: a thread runs out, the air at its end tears open and a star pushes its points through the tear, one after the other. */
     private static void seed(MagicMesh m, float t, float dur, float len) {
         float run = clamp((t - 1) / 2.5f), T = t - 3.5f, open = ease(T / 1.4f), shut = smooth((T - 4) / 5), out = clamp((t - 2.5f) / 3);
-        if (run > 0 && out < 1) { for (int q = 0; q <= 8; q++) { float f = mix(out, run, q / 8f); dab(mix(0.6f, len, f), -0.3f * (1 - f) + 0.5f * sin(3.1416f * f), 0.3f * (1 - f), 0.030f * (0.2f + 0.8f * q / 8f), 1); } line(m); }
+        if (run > 0 && out < 1) { for (int q = 0; q <= 8; q++) { float f = mix(out, run, q / 8f); dab(mix(hand[0], len, f), hand[1] * (1 - f) + 0.5f * sin(3.1416f * f), hand[2] * (1 - f), 0.030f * (0.2f + 0.8f * q / 8f), 1); } line(m); }
         if (T <= 0) return;
-        m.light(len, 0, 0, 2.2f * (1 - clamp(T / 4)), LILAC, 1 - clamp(T / 4));
+        glow(m, len, 0, 0, 1.6f * (1 - clamp(T / 4)), 1 - clamp(T / 4));
         for (int o = 0; o < 3; o++) {                                               // the tear: a slanting rip of night in the air, ragged at both sides, it closes behind the star
-            for (int i = 0; i <= 12; i++) { float f = i / 6f - 1, w = (1 - f * f) * (0.55f + 0.7f * rnd(i, 180)) * open * (1 - shut); m.point(len + 0.25f, f * 1.9f * open, 0.55f * f * open + 0.25f * (rnd(i, 181) - 0.5f), w * (o == 0 ? 0.62f : o == 1 ? 0.50f : 0.36f), o == 0 ? LILAC : o == 1 ? INK : blend(BLUE, INDIGO, rnd(i, 182))); }
-            m.ribbon(o == 2 ? FLAME : SOFT, false, o == 2 ? 1 : 0, o == 2 ? t * 0.03f : 0.5f);
+            for (int i = 0; i <= 12; i++) { float f = i / 6f - 1, w = (1 - f * f) * (0.55f + 0.7f * rnd(i, 180)) * open * (1 - shut); m.point(len + 0.25f, f * 2.4f * open, 0.65f * f * open + 0.25f * (rnd(i, 181) - 0.5f), w * (o == 0 ? 0.74f : o == 1 ? 0.66f : 0.38f), o == 0 ? LILAC : o == 1 ? INK : blend(NIGHT, BLUE, rnd(i, 182))); }
+            m.ribbon(SOFT, false, 0, 0.5f);
         }
+        for (int i = 0; i < 12 && shut < 0.8f; i++) { float f = 1.6f * (rnd(i, 178) - 0.5f) * open; m.sprite(SOFT, false, len + 0.2f, f * 1.9f, 0.55f * f + 0.25f * (rnd(i, 179) - 0.5f), 0.045f, 0, alpha(WHITE, 1 - shut)); }   // stars far behind it
         for (int i = 0, n = m.some(26, 10); i < n; i++) {                           // the dark round it is drawn in, then thrown off
             float a = TAU * rnd(i, 183), q = clamp(T / 2.2f), R = T < 2.2f ? mix(2.6f, 0.4f, q * q) : 0.5f + 2.4f * ease((T - 2.2f) / 5), l = (0.5f + 0.7f * rnd(i, 184)) * (1 - clamp((T - 2.2f) / 5)); if (l <= 0) break;
             m.streak(SOFT, false, len, sin(a) * R, cos(a) * R, 0, sin(a) * l, cos(a) * l, 0.03f, alpha(i % 3 == 0 ? WHITE : INK, i % 2 == 0 ? 0 : 1), alpha(i % 3 == 0 ? WHITE : INK, i % 2 == 0 ? 1 : 0));
@@ -465,7 +481,7 @@ if (i % 5 < 3) {
     // ------------------------------------------------------------------ Conjunction
     /** He is gone in one cut and stands under his star: a body-high slit of light is pulled thin, runs up the string to the star, and the star drops him to the ground like a hammer. Middle of the body at 0. */
     private static void conjunction(MagicMesh m, float t, float dur, float len) {
-        float up = 3.0f, slit = ease(t / 1.2f), thin = 1 - smooth((t - 1.4f) / 2.2f), run = clamp((t - 2) / 2.4f), leave = clamp((t - 3.2f) / 2.4f), T = t - 5.4f, left = 1 - smooth((t - dur + 6) / 6);
+        float up = 3.0f, slit = ease(t / 1.2f), thin = 1 - smooth((t - 0.9f) / 1.8f), run = clamp((t - 0.5f) / 1.5f), leave = clamp((t - 1.4f) / 1.5f), T = t - 2.6f, ex = m.eye(0) - len, ez = m.eye(2), clear = smooth(((float) Math.sqrt(ex * ex + ez * ez) - 0.8f) / 1.8f), left = 1 - smooth((t - dur + 6) / 6);
         if (thin > 0) for (int o = 0; o < 4; o++) {                                 // where he stood: a slit as high as a man, black outside, white inside
             for (int i = 0; i <= 10; i++) { float f = i / 10f, w = (float) Math.sqrt(4 * f * (1 - f)) * slit * thin * (0.75f + 0.5f * rnd(i, 190 + o)); m.point(0, base + 2.1f * f * mix(1, 1.5f, 1 - thin), 0.12f * (rnd(i, 191) - 0.5f), w * (o == 0 ? 0.62f : o == 1 ? 0.42f : o == 2 ? 0.27f : 0.15f), o == 0 ? INK : o == 1 ? BLUE : o == 2 ? LILAC : WHITE); }
             m.ribbon(o == 0 ? FLAME : o == 1 ? STREAK : SOFT, false, o < 2 ? 1 : 0, o < 2 ? -t * 0.2f : 0.5f);
@@ -477,11 +493,13 @@ if (i % 5 < 3) {
         if (T < 0.3f) star(m, len, up, 0, 0.45f * in * (1 + 0.7f * run * run), t * 2, 7, 40, 1);
         if (T <= 0) return;
         float fall = clamp(T / 0.9f), dry = smooth((T - 1.6f) / 3.4f);
-        if (dry < 1) for (int o = 0; o < 4; o++) {                                  // the drop: a heavy stroke from the star to the ground, it dries from above
-            for (int i = 0; i <= 12; i++) { float f = i / 12f, y = mix(up, base, fall * f), wide = (0.25f + 0.75f * f) * (0.7f + 0.6f * rnd(i, 200 + o)) * (1 - dry * (1.3f - 0.6f * f)); m.point(len, y, 0.10f * (rnd(i, 201) - 0.5f), Math.max(0, wide) * (o == 0 ? 1.0f : o == 1 ? 0.68f : o == 2 ? 0.42f : 0.20f), alpha(o == 0 ? INK : o == 1 ? BLUE : o == 2 ? LILAC : WHITE, 1 - dry * dry)); }
+        if (dry < 1 && clear > 0) for (int o = 0; o < 4; o++) {                                  // the drop: a heavy stroke from the star to the ground, it dries from above
+            for (int i = 0; i <= 12; i++) { float f = i / 12f, y = mix(up, base, fall * f), wide = (0.25f + 0.75f * f) * (0.7f + 0.6f * rnd(i, 200 + o)) * (1 - dry * (1.3f - 0.6f * f)); m.point(len, y, 0.10f * (rnd(i, 201) - 0.5f), Math.max(0, wide) * (o == 0 ? 1.0f : o == 1 ? 0.68f : o == 2 ? 0.42f : 0.20f), alpha(o == 0 ? INK : o == 1 ? BLUE : o == 2 ? LILAC : WHITE, clear * (1 - dry * dry))); }
             m.ribbon(o == 0 ? FLAME : o == 3 ? SOFT : STREAK, false, o == 3 ? 0 : 1.2f, o == 3 ? 0.5f : -t * 0.15f);
         }
-        m.light(len, base + 0.8f, 0, 3.2f * (1 - clamp((T - 0.6f) / 3)), LILAC, T < 0.6f ? 0 : 1 - clamp((T - 0.6f) / 3));
+        for (int i = 0, n = m.some(44, 16); i < n; i++) { float q = T * 0.55f - 0.9f * rnd(i, 206); if (q <= 0 || q >= 1) continue; float a = i % 2 == 0 ? 1.7f * (rnd(i, 207) - 0.5f) : TAU * rnd(i, 207), d = 1.9f + 3.2f * rnd(i, 208), l = 1.0f + 1.6f * rnd(i, 209); m.streak(SOFT, false, len + cos(a) * d, Math.max(base + l + 0.05f, mix(up + 1, base + l, q)), sin(a) * d, 0, -l, 0, 0.065f, alpha(i % 3 == 0 ? INK : WHITE, 0), alpha(i % 3 == 0 ? INK : WHITE, 1 - smooth((q - 0.85f) * 6))); }
+        float ring = clamp((T - 0.8f) / 6); if (ring > 0 && ring < 1) for (int o = 0; o < 2; o++) { for (int i = 0; i <= 40; i++) { float a = TAU * i / 40, R = 0.6f + 4.2f * ease(ring) * (0.92f + 0.16f * rnd(i % 40, 198)); m.point(len + cos(a) * R, base + 0.06f + 0.01f * o, sin(a) * R, (o == 0 ? 0.30f : 0.06f) * (0.3f + 1.2f * rnd(i % 40, 199)) * (1 - ring), o == 0 ? INK : WHITE); } m.ribbon(SOFT, false, 0, 0.5f); }
+        glow(m, len, base + 1.7f, 0, 1.8f * (1 - clamp((T - 0.6f) / 3)), T < 0.6f ? 0 : clear * (1 - clamp((T - 0.6f) / 3)));
         wound(m, len, T - 0.8f, 0.85f, 1, left);
         for (int i = 0, n = m.some(26, 12); i < n; i++) { float a = TAU * rnd(i, 202), v = 0.10f + 0.26f * rnd(i, 203); if (i < 9) chip(m, len, up, 0, cos(a) * v, 0.1f + 0.2f * rnd(i, 204), sin(a) * v, T - 0.2f, 0.45f, i, WHITE, VIOLET); else chip(m, len, base + 0.2f, 0, cos(a) * v, 0.2f + 0.4f * rnd(i, 204), sin(a) * v, T - 0.9f, 0.2f + 0.25f * rnd(i, 205), i, LILAC, NIGHT); }
     }
@@ -502,12 +520,12 @@ if (i % 5 < 3) {
             float up = atrum ? i == 0 ? 1.12f : i == 1 || i == 4 ? 0.72f : 0 : i < 2 ? 1 : 0, side = atrum ? i == 0 ? 0 : i == 1 ? 1 : i == 2 ? 0.86f : i == 3 ? -0.86f : -1 : i == 0 || i == 3 ? -1 : 1;
             CY[i] = foot + H * up * 0.96f + 0.12f * (rnd(i, 210) - 0.5f); CZ[i] = side * W;
         }
-        float on = smooth((t - 5) / 4) * (1 - smooth((E - 3) / 5));
+        float on = smooth((t - 5) / 4) * (1 - smooth((E - 1) / 3.5f));
         if (on > 0) {                                                               // night: a thin stain over all of it, torn tongues from the rim inwards
             float my = 0, mz = 0; for (int i = 0; i < count; i++) { my += CY[i] / count; mz += CZ[i] / count; }
             for (int o = 0; o < 2; o++) for (int i = 0; i < count; i++) {
                 int n = (i + 1) % count;
-                for (int j = 0; j <= 3; j++) for (int q = 0; q <= 5; q++) { float f = q / 5f, in = j / 3f * (o == 0 ? 1 : 0.42f + 0.28f * rnd(q % 5 + i * 5, 211)), y = mix(mix(CY[i], CY[n], f), my, in), z = mix(mix(CZ[i], CZ[n], f), mz, in); m.node(x + 0.04f * (1 - o), y, z, o == 0 ? .5f : f * 1.3f + i * 0.37f, o == 0 ? .5f : j * 0.24f - t * 0.012f, alpha(o == 0 ? atrum ? INK : NIGHT : atrum ? j == 0 ? WINE : INK : blend(BLUE, INK, j / 3f), on * (o == 0 ? 0.42f * (1 - 0.72f * in) : 1 - 0.85f * j / 3f))); }
+                for (int j = 0; j <= 3; j++) for (int q = 0; q <= 5; q++) { float f = q / 5f, in = j / 3f * (o == 0 ? 1 : 0.42f + 0.28f * rnd(q % 5 + i * 5, 211)), y = mix(mix(CY[i], CY[n], f), my, in), z = mix(mix(CZ[i], CZ[n], f), mz, in); m.node(x + 0.04f * (1 - o), y, z, o == 0 ? .5f : f * 1.3f + i * 0.37f, o == 0 ? .5f : j * 0.24f - t * 0.012f, alpha(o == 0 ? atrum ? INK : NIGHT : atrum ? j == 0 ? 0xFF070204 : INK : blend(BLUE, INK, j / 3f), on * (o == 0 ? 0.42f * (1 - 0.72f * in) : 1 - 0.85f * j / 3f))); }
                 m.net(o == 0 ? SOFT : FLAME, false, 6);
             }
         }
@@ -538,7 +556,7 @@ if (i % 5 < 3) {
     /** The same ball in black: six black stars stand on its foot, struck like bells at every pulse, one after the other on the glass flares red. Past its strength the outline burns ember before it breaks. */
     private static void black(MagicMesh m, float t, float dur, float R) {
         float end = t - (dur - 16), beat = t % 20, pulse = t > 18 && t < 82 ? (float) Math.exp(-beat * 0.35f) : 0, burn = smooth((t - 78) / 6), cy = R * MID_UP;
-        ground(m, t, R * 0.90f * ease(t / 5), end);
+        ground(m, t, R * 0.905f * ease(t / 5), end);
         float up = smooth((t - 6) / 4) * (1 - smooth(end / 5));
         if (up > 0) for (int i = 0, n = m.some(56, 22); i < n; i++) {               // what it cancels leaves the ground as black rain falling upwards
             float q = frac(t * 0.035f * (0.7f + rnd(i, 245)) + rnd(i, 246)), a = TAU * rnd(i, 247), d = R * 0.80f * (float) Math.sqrt(0.06f + 0.94f * rnd(i, 248)), y = 0.1f + 5 * q * q, l = 0.25f + 0.9f * q, s = up * smooth(q * 6) * (1 - smooth(q * 3 - 2)); m.streak(SOFT, false, cos(a) * d * (1 - 0.3f * q), y, sin(a) * d * (1 - 0.3f * q), 0, l, 0, 0.035f, alpha(i % 4 == 0 ? BLOOD : INK, 0), alpha(i % 4 == 0 ? BLOOD : INK, s));

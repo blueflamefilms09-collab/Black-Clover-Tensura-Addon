@@ -42,10 +42,68 @@ First person: the whip leaves the hand at the lower right and must cross the pic
 | 15 on | free | free | normal; at every pulse a jolt of 3 degrees | normal |
 | 84-90.5 | right hand closes at the chest, opens at 90.5: it breaks | hangs | looks up | normal |
 
+## star_seed (16 ticks, the star sits from about 6)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-2.5 | from the side straight out, two fingers point at the place | hangs | turns 10 degrees right, head follows the fingers | still |
+| 2.5-4.5 | stays stretched, the light runs from the fingertips | the same | still | still |
+| 4.5-6 | wrist turns a quarter, as if turning a key: the star is set | the same | short nod | still |
+| 6-11 | stays, points | the same | still | still |
+| 11-16 | sinks | hangs | normal | normal |
+
+## star_conjunction (20 ticks, he stands at the new place at once, the drop of light lands at about 3.5)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-0.6 | from the side up in front of the face | across the chest | sinks into himself, bends 15 degrees | knees bend deep |
+| 0.6-3.5 | stretched up to the star, two fingers | swings down and back | straightens, looks up | knees still bent: he has just come down |
+| 3.5-6 | held up | out to the side for balance | a jolt of 5 degrees down as the light lands | knees spring, then stretch |
+| 6-14 | held, slowly lower | sinks | looks ahead | upright |
+| 14-20 | sinks | hangs | normal | feet together |
+
+## quartile_scutum (100 ticks, the stars strike home from 4.2, the foot lands at 5.2)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-3 | thrown up from the hip, hand opens: four stars fly out | palm forward at chest height | leans back 5 degrees | right foot back |
+| 3-5.2 | palm forward, arm stretched | comes up beside it, palm forward | leans into it 10 degrees | weight goes forward |
+| 5.2-7 | both palms push, a jolt of 4 degrees | the same | jolt | front knee springs |
+| 7-20 | sinks slowly: the wall stands by itself | sinks first | upright | feet together |
+| 88-94 | hand closes to a fist at the hip: strings snap, stars burst | hangs | normal | normal |
+
+## quintile_atrum_scutum (140 ticks, five stars)
+As quartile_scutum, but heavy: both arms from the start, the fists cross before the chest (0-2) and are torn apart (2-4.2), bent 15 degrees forward, feet wide. From 9 to 14, as the thorns grow, the fingers of both hands spread. The closing hand comes at 128-134.
+
+## quintile_atrum_hasta (30 ticks, shot at 9, hit at about 11)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-3 | from the side up, fingers spread like a claw | hangs | bends forward 10 degrees, turns 15 right | feet wide, right foot back |
+| 3-6 | draws the ring of five stars, a big slow circle | grips the right wrist | head low, eyes on the target | knees bend |
+| 6-8.4 | drawn back beside the cheek, the hand closes: the five stars fall into one | stretched forward | turned 40 degrees right | weight on the back leg |
+| 8.4-9 | held, trembles hard | held | held | held |
+| 9-9.6 | thrust straight at the crosshair with an open palm | torn back | snaps to the front, leans 15 degrees | long step forward |
+| 9.6-14 | kick up 14 degrees and back | behind | thrown back 8 degrees | slides back half a step |
+| 14-28 | sinks | sinks | upright | feet together |
+
+## quintile_atrum_flagellum (27 ticks, hits at 4, 8, 12)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-2 | flat out to the right and back | forward for balance | turned 45 degrees right | right foot back |
+| 2-4.4 | first lash: flat from right to left | swings back | hips first, ends 40 degrees left | step forward |
+| 4.4-6 | arm stays across the body, wrist folds back | behind | stays turned left | front knee bent |
+| 6-8 | second lash: backhand from left to right | to the front | whips round, ends 40 degrees right | weight goes back |
+| 8-9.6 | straight up over the head | down to the hip | leans back 10 degrees, looks up | up on the toes |
+| 9.6-11.6 | third lash: straight down on the target | pulled back | bends forward 25 degrees | both knees bend, feet wide |
+| 11.6-16 | stays down, shakes twice | sinks | jolt of 6 degrees | planted |
+| 16-24 | lets go, sinks | sinks | upright | feet together |
+
 # What the game has to send (not wired yet)
 - hasta: one effect at the start of the charge (30 ticks, length = distance to the hit, shot at 9), instead of one effect at the shot.
 - flagellum: one effect of 27 ticks, length 8 to 9, with the place of the hand each frame in `HqStar.hand` (from the drawing's zero).
 - never_never_land: a zone round the caster with radius 8 that lasts as long as its effect (200 ticks); today the picture lasts 40. Opening and closing keep their length.
 - black_neverland: the same as today (`STAR_DOME`, zone, radius 8, 100 ticks, pulse every 20 from tick 20).
 - Both balls are `Dome.glass` (the mod's own dome), middle at 0.42 of the radius above the ground, widest at the radius of the zone.
+- star_seed: as today (`STAR_NODE`, 16 ticks, hand to the place of the star, 3 blocks over the ground); the lasting star takes over at 16. `HqStar.hand` = the place of the hand.
+- star_conjunction: as today (`STAR_CONJ`, 20 ticks, old place to new place, one block over the ground).
+- both scutum: as today (4 blocks ahead, 100 and 140 ticks). The picture is always full size (6x5 and 8x6); a wall cut short by terrain needs its real width and height.
+- quintile_atrum_hasta: like hasta, one effect at the start of the charge (30 ticks, shot at 9).
+- quintile_atrum_flagellum: one effect of 27 ticks instead of 16, hits stay at 4, 8 and 12; the rest is only the picture breaking up. Place of the hand each frame.
 All movements are turns of the six normal parts of the player.
