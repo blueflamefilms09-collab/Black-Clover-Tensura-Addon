@@ -48,7 +48,7 @@ New kinds, each a room of its own:
 ## Monsters
 In groups of six, **pictures first, built only after a yes**. Quality mark: Miren. The names, weapons and fighting roles come from `dungeon_pack/05_MONSTERS.md`.
 
-1. Floors 1 to 20: goblins, skeletons, slimes, wolves, bandits, first knights.
+1. Floors 1 to 20: goblins, skeletons, slimes, wolves, bandits, first knights. **First draft drawn 2026-12-28, waits for the owner's yes:** `docs/previews/monsters/group1_before_after.jpg` (models by script: `tools/dungeon_monsters/group1.py`).
 2. Floors 21 to 50: orcs, lizardmen, dead knights, cultists, golems, bats.
 3. Floors 51 to 100: holy knights, seraph guards, demons, shadow hunters.
 4. Floors 101 to 200: dragonkin, high demons, angels, void beasts.
@@ -75,7 +75,7 @@ buildings or textures. The page text was read; its gallery pictures could not be
 | Modifiers change every run | Hard and cursed paths carry a penalty | One modifier for each stretch of ten floors, said on the sign at the start, changing the monsters or the room and not only the player |
 | Elites and bosses from across the series | Own monsters, elites, a boss every 10th floor | Goes with monster groups 1 to 4 and the boss groups |
 | Over 300 structure possibilities | 704 room pieces, but many feel alike | No more pieces: redo looks per theme so a theme is known at first sight |
-| A colosseum in the open world leads to the hub | Rifts and gateways | An own landmark as the entrance, not a colosseum |
+| A colosseum in the open world leads to the hub | Rifts and gateways | An own landmark as the entrance, not a colosseum (built in 7.73.0, `docs/labyrinth/entrance.md`) |
 | Subordinates fight along | not checked | Check that followers and subordinates go through locks and stairs with their owner |
 
 ## Cost and testing
@@ -92,3 +92,10 @@ Search results and summaries only, no game was played for this.
 The dragon stays in every one of them. Only what he offers changes how it is drawn: skills as today, **relics** as floating relic models, **grimoires** as open books that turn their pages, **characters** as standing cards. Same hall, same boot-up, sounds and idle movement. A picture of each comes before it is built.
 
 Status 7.69.0: ideas 1 (room goals) and 2 (a rule every ten floors) are built. Next: 3 (pictures first), 4, 5 (picture first), and followers through locks and stairs.
+
+## Clearer themes (idea 4, owner: "Build both", built in 7.80.0; see `docs/labyrinth/mega_theme.md`, section 16)
+All 27: `docs/previews/dungeon_themes/all_27.jpg`.
+Pictures: `docs/previews/dungeon_themes/group1.jpg`, drawn by `tools/labyrinth/theme_dress.py` (not the game). Found: every theme shares the red carpet and the lamps, only the stone changes; about 8 of 27 are near black, 5 near white.
+Per theme, over the rooms that exist: own stone, carpet, glass and big lamps; growth in the walls; floor patches; heaps along the walls; things hanging from the roof; a wall crest (56 of the 115 room types have a wall for it); coloured mist.
+Build: `RegionThemeProcessor.finalizeProcessing`, once when a room is placed, nothing every tick; the mist is client-only and needs the theme sent when a player changes sector. Never touches chests, mechanisms or markers, 5 blocks round a door or the 7-high lanes; the light never goes down. Setting for the old look; floors already built stay as they are.
+Known in the draft: `cell_block_a` gets no dressing (the search for its air starts inside a wall).

@@ -90,11 +90,14 @@ public final class AvatarStage {
 
     static void clear() { ALL.clear(); }
 
+    /** Finished effects let go of their bodies, and with them of the world they were in. */
+    static void trim(long now) { ALL.removeIf(a -> a.over(now)); }
+
     private static void begin(AvatarPathNet.Show s) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || !AvatarLookConfig.effects() || s.kind() < 0 || s.kind() >= AvatarShow.TICKS.length) return;
         long now = mc.level.getGameTime();
-        ALL.removeIf(a -> a.over(now));
+        trim(now);
         if (mc.options.particles().get() != ParticleStatus.MINIMAL) {
             while (ALL.size() >= MOST) ALL.removeFirst();
             ALL.add(new AvatarStage(s, now));

@@ -45,16 +45,17 @@ final class ThemeAmbient {
 
     static void onServerTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
-        if (server.getTickCount() % 40 != 0 || !ThemeConfig.get(ThemeConfig.AMBIENT_ENABLED)) return;
+        if (server.getTickCount() % 40 != 0) return;
+        boolean ambient = ThemeConfig.get(ThemeConfig.AMBIENT_ENABLED), clear = ThemeConfig.get(ThemeConfig.CLEAR_THEMES);
         ServerLevel level = MegaDungeon.level(server);
         if (level == null || level.players().isEmpty()) return;
         try {
             MegaData data = MegaData.get(server);
             for (ServerPlayer p : level.players()) {
-                if (p.isSpectator()) continue;
                 Sector s = data.sectorAt(p.blockPosition());
-                if (s == null) continue;
-                ThemeDef def = ThemeDefs.get(s.theme);
+                ThemeDef def = s == null ? null : ThemeDefs.get(s.theme);
+                ThemeMist.tell(p, clear && def != null && def.dress() != null ? def.dress().mist() : -1);
+                if (def == null || !ambient || p.isSpectator()) continue;
                 mood(level, p, def.mood(), server.getTickCount() / 40);
                 SimpleParticleType type = particle(def.ambient());
                 if (type == null) continue;

@@ -23,7 +23,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * particle ({@code fx}), never a vanilla one.
  */
 class DjinnDarkBudgetTest {
-    static final Path RES = GodMeleeBBudgetTest.RES;
+    /** 2026-12-28: the dark weapons have the shapes of the light ones now (tools/blender/djinn/dark_weapons.py); this upgraded look and the plain one before it are in the add-on Classic Looks. */
+    static final Path RES = Path.of("src/classic/resources/assets/anime_multiverse"), NOW = GodMeleeBBudgetTest.RES;
     static final Path TEX = RES.resolve("textures/entity/weapon");
 
     /** The ids of the 36 dark Djinn weapons, in roster order, from docs/djinn_roster_36.json. */
@@ -81,10 +82,10 @@ class DjinnDarkBudgetTest {
             UpgradeSpec s = spec(id);
             Path skin = TEX.resolve(s.mesh() + ".png");
             assertTrue(Files.exists(skin) && Files.exists(TEX.resolve(s.mesh() + "_glow.png")) && Files.exists(TEX.resolve(s.mesh() + "_glow2.png")), id + ": skin, core glow and vein glow");
-            assertTrue(Files.exists(RES.resolve("weapon_meshes/" + id + ".txt")) && Files.exists(TEX.resolve(id + ".png")) && Files.exists(TEX.resolve(id + "_glow.png")), id + ": the old mesh and skins are kept (add the new, keep the old)");
+            assertTrue(Files.exists(RES.resolve("weapon_meshes/classic_relic/" + id + ".txt")) && Files.exists(TEX.resolve("classic_relic/" + id + ".png")) && Files.exists(TEX.resolve("classic_relic/" + id + "_glow.png")), id + ": the old mesh and skins are kept (add the new, keep the old)");
             BufferedImage im = ImageIO.read(skin.toFile());
             assertTrue(im.getWidth() >= 1024 && im.getWidth() == im.getHeight(), id + ": the skin is " + im.getWidth() + " px");
-            long before = GodMeleeBBudgetTest.painted(TEX.resolve(id + ".png")) + GodMeleeBBudgetTest.painted(TEX.resolve(id + "_glow.png"));
+            long before = GodMeleeBBudgetTest.painted(TEX.resolve("classic_relic/" + id + ".png")) + GodMeleeBBudgetTest.painted(TEX.resolve("classic_relic/" + id + "_glow.png"));
             long after = GodMeleeBBudgetTest.painted(skin) + GodMeleeBBudgetTest.painted(TEX.resolve(s.mesh() + "_glow.png")) + GodMeleeBBudgetTest.painted(TEX.resolve(s.mesh() + "_glow2.png"));
             assertTrue(after >= 4 * before, id + ": painted texels " + before + " -> " + after + " (target 4x)");
         }
@@ -99,7 +100,7 @@ class DjinnDarkBudgetTest {
                 assertTrue(lines.stream().anyMatch(l -> l.trim().equals("orient manual")), id + suffix + ": orient manual (the runtime normaliser never touches it)");
                 assertTrue(lines.stream().anyMatch(l -> l.startsWith("glow ")), id + suffix + ": glow line");
             }
-            String oldPlace = Files.readAllLines(RES.resolve("weapon_meshes/" + id + ".txt")).stream().filter(l -> l.startsWith("place ")).findFirst().orElseThrow();
+            String oldPlace = Files.readAllLines(RES.resolve("weapon_meshes/classic_relic/" + id + ".txt")).stream().filter(l -> l.startsWith("place ")).findFirst().orElseThrow();
             String newPlace = Files.readAllLines(RES.resolve("weapon_meshes/up/" + id + ".txt")).stream().filter(l -> l.startsWith("place ")).findFirst().orElseThrow();
             assertEquals(oldPlace, newPlace, id + ": the placement in the hand is the old one");
         }
@@ -115,7 +116,7 @@ class DjinnDarkBudgetTest {
                 if (v[0].equals("qn") && v[1].equals("0")) now.add(key(v));
             }
             int missing = 0, total = 0;
-            for (String line : Files.readAllLines(RES.resolve("weapon_meshes/" + id + ".txt"))) {
+            for (String line : Files.readAllLines(RES.resolve("weapon_meshes/classic_relic/" + id + ".txt"))) {
                 String[] v = line.trim().split("\\s+");
                 if (v[0].equals("qn") && v[1].equals("0")) {
                     total++;
@@ -142,7 +143,28 @@ class DjinnDarkBudgetTest {
         assertEquals("djinn_weapon_baal_dark", first.get("item").getAsString());
         try (var s = Files.list(UpgradeSpecTest.DIR)) {
             long n = s.filter(p -> p.getFileName().toString().startsWith("djinn_weapon_") && p.toString().endsWith(".json")).count();
-            assertEquals(36, n, "one table per dark Djinn weapon and none for the light ones (they are Legend grade)");
+            assertEquals(37, n, "one table per dark Djinn weapon, the canon Belial's scythe too, and none for the light ones (they are Legend grade)");
+        }
+    }
+
+    @Test
+    void everyDarkWeaponHasTheShapeOfItsLightOne() throws IOException {
+        List<String> all = new ArrayList<>(ids());
+        all.add("djinn_weapon_belial_scythe_dark");
+        for (String id : all) {
+            String light = id.substring(0, id.length() - "_dark".length());
+            List<String> a = Files.readAllLines(NOW.resolve("weapon_meshes/" + light + ".txt")), b = Files.readAllLines(NOW.resolve("weapon_meshes/" + id + ".txt"));
+            assertEquals(a.subList(1, a.size()), b.subList(1, b.size()), id + ": run tools/blender/djinn/dark_weapons.py after a light weapon changed");
+            for (String end : new String[]{".png", "_glow.png"}) {
+                BufferedImage x = ImageIO.read(NOW.resolve("textures/entity/weapon/" + light + end).toFile()), y = ImageIO.read(NOW.resolve("textures/entity/weapon/" + id + end).toFile());
+                assertEquals(x.getWidth(), y.getWidth(), id + end);
+            }
+            JsonObject x = JsonParser.parseString(Files.readString(NOW.resolve("models/item/" + light + ".json"))).getAsJsonObject(), y = JsonParser.parseString(Files.readString(NOW.resolve("models/item/" + id + ".json"))).getAsJsonObject();
+            assertEquals(x.get("display"), y.get("display"), id + ": held like the light one");
+            for (String i : new String[]{light, id}) {
+                assertEquals(32, ImageIO.read(NOW.resolve("textures/item/" + i + ".png").toFile()).getWidth(), i + ": the icon");
+                assertTrue(Files.exists(RES.resolve("textures/item/classic_relic/" + i + ".png")) && Files.exists(RES.resolve("models/item/classic_relic/" + i + "_icon.json")), i + ": the icon of before");
+            }
         }
     }
 }

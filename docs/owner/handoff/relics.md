@@ -212,4 +212,24 @@
 - **Seen in the game** (first push, before the backs): `docs/owner/art/relics_hammers/shields_game.jpg`, all 13 sit right.
 - **Not ours:** the server smoke test fails `selftest-puzzle.ice_path` (also on `claude/lane-grimoires`, runs 52221012688 and 52221849137).
 - **Backs seen in the game:** `docs/owner/art/relics_hammers/shields_game_backs.jpg` (run 52223562927). Server test 52223562972: every shield self-test passes, only `puzzle.ice_path` fails.
-- **Looks weak:** Celestial Support barely shows in first person (its wide wings make the fit small). Fix offered to the owner: narrower wings.
+- **Looks weak:** Celestial Support barely shows in first person (its wide wings make the fit small). FIXED (owner: "Narrow the wings"): `docs/owner/art/relics_hammers/celestial_wings.jpg`.
+
+## 2026-12-28: main line merged in (owner: "Continue with relics"), wings seen in the game (`docs/owner/art/relics_hammers/celestial_wings_game.jpg`)
+
+## 2026-12-28: bow shapes PREVIEW (waiting for the owner's yes, nothing in the mod)
+- `tools/weaponkit/bows.py`, picture `docs/owner/art/relics_hammers/bows_new.jpg` (NOW next to NEW). 12 bows, each its own shape; particles kept by element; the Reaver's scissors kept.
+- Not touched (Black Clover): Silver Eagle's Galewing Bow, Spirit of Euros. Legendary Bow and its curse form share one frame on purpose.
+- To port after a yes: add `bows` to `port_all.py`, check the three draw stages (`_pull1..3`).
+
+## PORTED 2026-12-28: the 12 bows (owner: "Put the bows in")
+- `port_all.py` takes `bows.R`; draw poses in `docs/owner/art/relics_hammers/bows_drawn.jpg`. Greed bow and Nightfall's Reach have no pull poses, as before.
+- Classic Looks still shows the ORIGINAL bows; the first redesign is only in git history.
+- In-game pictures: ClientShot scene `bows` (token [shot-bows]), `docs/previews/ingame/relics/relics_bow_*`.
+- Seen in the game: `docs/owner/art/relics_hammers/bows_game.jpg` (server test 52247111559 passed, 1202 ok). Fixed: the Veilbow (GachaBowItem) never showed its draw meshes. Third person front shows a drawn bow edge-on, as vanilla does.
+- PREVIEW (not in the mod): 13 staffs with a shape each, `tools/weaponkit/staffs.py`, picture `docs/owner/art/relics_hammers/staffs_new.jpg`. Waiting for the owner's yes. The other 24 staffs and wands keep their current look (Staff of Moonlight untouched).
+- Staff preview round 2 (owner's notes, 2026-12-28): `docs/owner/art/relics_hammers/staffs_round2.jpg`. Cinder and Emberwake are a middle of old and new; Dark Master new cane + old crystal/shards + skulls; Apprentice tidied; Magi from the anime (A Aladdin's, B headmaster Mogamett's; magi.fandom.com pictures, study only, not committed); Paradox more staff-like; Greed another take, no spear; Catstaff old minus tail; Sovereign old bottom + 3D skull; Stormcaller after D&D's staff of thunder and lightning (forgottenrealms.fandom.com). Birch, Oak, Wisp unchanged from round 1. NOT in the mod. If Magi changes, its item text (violet shaft, floating crystal) needs rewriting.
+- Owner picked Magi A (Aladdin's staff) and sent two pictures: A1 forked knot over a rope twist (magi_a), A2 winged head over a twist (magi_a2). Waiting for A1/A2. Reference art is not committed.
+- PORTED 2026-12-28 (owner: "Use A2, put all in"): 13 staffs from `tools/weaponkit/staffs.py`. Staff of the Magi = magi_a2 (winged head, A1's wood colour, item text rewritten; a few gold lights and a faint gold mark for the set's glow rule). magi_a (forked knot) and magi_b stay in the file, not used. Classic Looks shows the ORIGINAL looks; the replaced shapes are only in git history. Screenshot scene `staffs` / [shot-staffs].
+- Game pictures 2026-12-28 (docs/previews/ingame/relics/relics_staff_*): all 13 draw. Open: first person cuts most heads off at the right edge (sceptre skull not visible); Staff of the Magi icon is still the old purple sprite. Asked the owner.
+- 2026-12-28 (owner: "Fix view and icon"): 12 staffs got an fpgrip (first_person_fit.py; 4 of them drawn at 0.56), Staff of the Magi got a winged 16x16 icon (tools/weaponkit/magi_icon.py); the old icon is kept as docs/owner/art/relics_hammers/magi_icon_old.png (Classic Looks cannot swap icons). Known tool problem, not fixed: a second port_all run on a ported item resizes it (all_run.mesh_of does not see src/classic).
+- 2026-12-28: checked in game (run for d75368a2b): all staff tops on screen in first person, sizes as ported, new Magi icon.

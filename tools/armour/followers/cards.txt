@@ -1,0 +1,47 @@
+stonehide|Stonehide Brute|, SR
+moonblade|Moonblade Dancer|, SR
+tidecaller|Wavecaller Adept|, SR
+cinder_sage|Cinder Sage|, SSR
+gale_lancer|Gale Lancer|, SSR
+aurora_maid|Aurora Maid|, SSR
+void_fletcher|Void Fletcher|, SSSR
+war_doll|War-Doll Seraph|, SSSR
+clockwork|Clockwork Golem|, SSSR
+dawnbreaker|Dawnbreaker Knight|, UR
+ember_archmage|Archmage of Embers|, UR
+winterfang|Winterfang|, UR
+hollow_star|Sovereign of Hollow Stars|, SUR
+last_bulwark|The Last Bulwark|, SUR
+crimson_sovereign|Crimson Sovereign|, SUR
+veil_empress|Veil-Dancer Empress|, SUR
+fenrir|Fenrir|, SUR
+hearthguard|Hearthguard Squire|, SR
+thornbow|Thornbow Scout|, SR
+dusk_acolyte|Dusk Acolyte|, SR
+ironvine|Ironvine Duelist|, SR
+sparkwright|Sparkwright Apprentice|, SR
+mistwalker|Mistwalker Ranger|, SR
+emberwing_knight|Emberwing Knight|, SSR
+frostweaver|Frostweaver|, SSR
+sunpetal_cleric|Sunpetal Cleric|, SSR
+ravenshot|Ravenshot|, SSR
+granite_warden|Granite Warden|, SSR
+tempest_dancer|Tempest Dancer|, SSR
+runebound_scholar|Runebound Scholar|, SSR
+abyss_harpooner|Abyss Harpooner|, SSSR
+stormcaller_regent|Stormcaller Regent|, SSSR
+phoenix_vestal|Phoenix Vestal|, SSSR
+obsidian_juggernaut|Obsidian Juggernaut|, SSSR
+shadow_ronin|Shadow Ronin|, SSSR
+starforge_artificer|Starforge Artificer|, SSSR
+dragonbane_templar|Dragonbane Templar|, UR
+tempest_archon|Tempest Archon|, UR
+verdant_oracle|Verdant Oracle|, UR
+nightfall_huntress|Nightfall Huntress|, UR
+titan_of_ash|Titan of Ash|, UR
+celestial_lancer|Celestial Lancer|, UR
+world_tree_guardian|World-Tree Guardian|, SUR
+eclipse_queen|Eclipse Queen|, SUR
+heavenpiercer|Heavenpiercer|, SUR
+primordial_dragon|Primordial Dragon|, SUR
+grace_of_the_first_dawn|Grace of the First Dawn|, SUR

@@ -34,5 +34,29 @@
   "ambient": "anime_multiverse:light_rukh",
   "light": 3,
   "sound": {"id": "minecraft:block.bell.resonate", "volume": 0.3, "pitch": 0.7, "every": 8},
-  "danger": 0.8
+  "danger": 0.8,
+  "dress": {
+    "families": {},
+    "cloth": "yellow",
+    "glass": "yellow",
+    "lamp": "minecraft:ochre_froglight",
+    "vein": ["minecraft:yellow_concrete", 0.1],
+    "ground": ["minecraft:smooth_sandstone", 0.22],
+    "heap": ["minecraft:quartz_block", "minecraft:ochre_froglight", 0.1],
+    "hang": ["minecraft:chain", "minecraft:ochre_froglight", 6, 0.06],
+    "mist": "#E0CC88",
+    "crest": {"body": "minecraft:yellow_concrete", "glow": "minecraft:ochre_froglight", "rows": [
+      "......#......",
+      "..#...#...#..",
+      "...#.....#...",
+      "....#####....",
+      "...##ooo##...",
+      "##.#ooooo#.##",
+      "...##ooo##...",
+      "....#####....",
+      "...#.....#...",
+      "..#...#...#..",
+      "......#......"
+    ]}
+  }
 }

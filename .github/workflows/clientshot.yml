@@ -103,6 +103,9 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-followers]"* ]]; then export CLIENTSHOT_SCENE=followers; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-dragonball]"* ]]; then export CLIENTSHOT_SCENE=dragonball; fi
           if [[ "$COMMIT_MESSAGE" == *"[db-saiyan]"* ]]; then export CLIENTSHOT_DB=saiyan; fi
+          if [[ "$COMMIT_MESSAGE" == *"[db-wish]"* ]]; then export CLIENTSHOT_DB=wish; fi
+          if [[ "$COMMIT_MESSAGE" == *"[db-evolve]"* ]]; then export CLIENTSHOT_DB=evolve; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-followerarmour]"* ]]; then export CLIENTSHOT_SCENE=followerarmour; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-pact]"* ]]; then export CLIENTSHOT_SCENE=pact; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi
@@ -125,6 +128,13 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-prowl]"* ]]; then export CLIENTSHOT_SCENE=blackcatprowl; LIMIT=45m; fi      # Shadow Prowl, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-mark]"* ]]; then export CLIENTSHOT_SCENE=blackcatmark; LIMIT=60m; fi      # Predator Mark, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-storm]"* ]]; then export CLIENTSHOT_SCENE=blackcatstorm; LIMIT=60m; fi      # Storm Charge, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-roar]"* ]]; then export CLIENTSHOT_SCENE=blackcatroar; LIMIT=60m; fi      # Celestial Roar, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-bond]"* ]]; then export CLIENTSHOT_SCENE=blackcatbond; LIMIT=60m; fi      # the sword bond, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-sounds]"* ]]; then      # every skill at full speed; the game's own sound goes into a file instead of nowhere
+            export CLIENTSHOT_SCENE=blackcatsounds ALSOFT_DRIVERS=wave; mkdir -p run/client/clientshot
+            printf 'drivers = wave\n[wave]\nfile = %s\n' "$PWD/run/client/clientshot/heard.wav" > "$HOME/.alsoftrc"
+            echo 'soundCategory_music:0.0' >> run/client/options.txt
+          fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-ofafilm]"* ]]; then export CLIENTSHOT_SCENE=ofafilm; LIMIT=45m; fi    # One For All move by move, recorded frame by frame
           if [[ "$COMMIT_MESSAGE" == *"[shot-hchhfilm]"* ]]; then export CLIENTSHOT_SCENE=hchhfilm; LIMIT=45m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-looks]"* ]]; then export CLIENTSHOT_SCENE=looks; LIMIT=45m; fi      # 16 looks and 52 move effects: more pictures, more time
@@ -132,6 +142,8 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-crossbows]"* ]]; then export CLIENTSHOT_SCENE=crossbows; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-djinnarms]"* ]]; then export CLIENTSHOT_SCENE=djinnarms; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-shields]"* ]]; then export CLIENTSHOT_SCENE=shields; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-bows]"* ]]; then export CLIENTSHOT_SCENE=bows; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-staffs]"* ]]; then export CLIENTSHOT_SCENE=staffs; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-cattail]"* ]]; then export CLIENTSHOT_SCENE=cattail; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-grimoires]"* ]]; then export CLIENTSHOT_SCENE=grimoires; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-forge]"* ]]; then export CLIENTSHOT_SCENE=forge; fi
@@ -140,6 +152,9 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-puzzles]"* ]]; then export CLIENTSHOT_SCENE=puzzles; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-picker]"* ]]; then export CLIENTSHOT_SCENE=picker; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-goals]"* ]]; then export CLIENTSHOT_SCENE=goals; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-entrance]"* ]]; then export CLIENTSHOT_SCENE=entrance; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-themes]"* ]]; then export CLIENTSHOT_SCENE=themes; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-monsters]"* ]]; then export CLIENTSHOT_SCENE=monsters; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-stands]"* ]]; then export CLIENTSHOT_SCENE=stands; LIMIT=30m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-flow]"* ]]; then export CLIENTSHOT_SCENE=flow; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-trio]"* ]]; then export CLIENTSHOT_SCENE=trio; LIMIT=30m; fi
@@ -150,6 +165,7 @@ jobs:
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
           timeout --signal=KILL $LIMIT xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
+          if [ -f run/client/clientshot/heard.wav ]; then ffmpeg -loglevel error -y -ignore_length 1 -i run/client/clientshot/heard.wav -c:a libvorbis -q:a 5 run/client/clientshot/heard.ogg; rm run/client/clientshot/heard.wav; fi
 
       - name: Join recorded frames into videos (artifact only, nothing is committed)
         if: always()

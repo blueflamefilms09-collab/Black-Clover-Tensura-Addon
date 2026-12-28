@@ -289,3 +289,69 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - **Cost near one wearer:** 1,384 (Vepar) to 3,774 quads (Zagan, 14 petals counted), all less than the smooth sets (up to 4,863); 650 to 1,694 past 24 blocks. Measured in the client with Baal on: mean frame 13.1 to 15.1 ms, with nothing on 12.8 to 14.2. No new entities or packets.
 - **Seen in the real game** (one player, software renderer): `docs/previews/djinn_armour/blocks_in_game_{1,2}.jpg`. Not seen: several players, a real graphics card, a set on a boss; the dark twins and the inventory icons still show the older weapons.
 - The owner said yes to these nine on 2026-12-28 ("Merge the nine").
+
+### The other ten anime Djinns, the same way (2026-12-28; the owner: "Now do the rest of the anime Djinns the same way"; NOT yet approved for the merge)
+
+- **Sets** (`djinn/b_<id>/`, 384 skins, recipes `tools/relics/djinn_blocky_<id>2.py`, written by a script, not Blender or Blockbench). Vinea starts from her `n_` set; the nine others are new and are drawn by the general `DjinnArmorLayer`:
+  Vinea long blue hair, tiara, scales, ribbons (fins and passing moon kept); Paimon feathers on the body, no wings; Agares one beast arm, the ring with three flames (the only full ring), clawed tail; Vassago half black half white, feathered wings;
+  Barbatos white mane, fur, metal beast legs, wings at the ankles, tail; Gusion hood, mirror mask, a mirror on the left arm (own idea: no picture of him was found); Dantalion ribbed ram horns, long hair, hood, black ribbons; Alloces black spiked plate, nothing behind him;
+  Glasya-Labolas officer's collar and corset, greatcoat, half a sun; Belial (after the owner's notes in `docs/belial_rework.md`) long white hair, two eyes on the forehead, four arms, jagged black wings, gold jewelry, dragon bones, a pale scythe. Study source: the English Magi wiki pages of each.
+- **Weapons:** Vinea a waved greatsword with the crystal ball (was a trident), Paimon a fan opened into a trident (was a glaive), Vassago a flamberge (was a scythe), Agares a sword (was a harpoon), Glasya-Labolas a sun poleaxe (was claws), Barbatos a bow of his spear's blades,
+  Gusion a mirror rapier, Dantalion a fan staff, Alloces a lance-like longsword, Belial his scythe (`djinn_weapon_belial_scythe`). Five got new names. Vinea, Vassago, Agares and Glasya-Labolas swing like what they look like now (`DJINN_REMADE`), with the reach they had; `kind` and every number stay.
+  Glasya-Labolas' poleaxe is two-handed in Better Combat, the claws were not.
+- **Replaced:** what these ten showed before (`u_` sets, Vinea's `n_`, Belial's bone set) stays in the mod and is shown with `djinnBlockyArmour = true`; the weapon looks of the first version stay in the Classic Looks add-on.
+- **Cost near one wearer** (limit 3,600 per set): Gusion 1,074, Glasya-Labolas 1,278, Agares 1,560, Alloces 1,566, Dantalion 1,668, Vinea 1,734, Barbatos 1,812, Vassago 2,304, Paimon 2,580, Belial 2,610 quads; 519 to 1,357 past 24 blocks. No new entities or packets.
+- **Seen in the real game** (one player, software renderer): `docs/previews/djinn_armour/blocks_in_game_{3,4}.jpg`; Barbatos' bow got more metal and leaves after that picture. Not seen: several players, a real graphics card, a set on a boss, the poleaxe swinging; dark twins and inventory icons still show the older weapons.
+- **Light fixed for all nineteen block-built sets and weapons (also the nine already released):** the kit wrote the normal of every box pointing inward, so the game lit each face as if it looked the other way. `RemadeWeaponsTest` found it on Belial's scythe. Shapes and skins did not change. The older `n_` sets (`djinnBlockyArmour = true`) still have the old light.
+
+### The 17 custom Djinns, the same way (2026-12-28; the owner: "Now do the 17 custom Djinns the same way" ... "Continue"; the yes for the merge: "Merge the 17", 2026-12-28)
+
+- **Sets** (`djinn/b_<id>/`, 384 skins, recipes `tools/relics/djinn_blocky_<id>2.py`, written by a script, not Blender or Blockbench). They are not in Magi; element, name, weapon type and every number stay, only the look is new. Each has a silhouette of its own; only Haagenti has wings, nobody has a ring:
+  Marchosias a wolf's head as a hood, ruff, ribs of embers; Sitri a rising half sun, long hair, white robe, leopard pelt; Bifron a second face on the back of the head, forked horns, storm rods; Bael closed crown, beard, ermine and red mantle; Shax a dove's hood, a cloth over the mouth, a cloak of feathers, a bell without a clapper;
+  Buer a lion's mane of leaves, healer's apron and flasks, one spoked wheel on the left shoulder; Andrealphus the peacock's train and crest; Kimaris a war-horse's chamfron, barding, hooves; Amdusias one horn, a conductor's coat with a stave of light, organ pipes; Decarabia a crab's shell with a star, eyestalks, one great claw;
+  Seere turban, vest, wide trousers, curled shoes, a long scarf; Andromalius a judge's hood with an eye, a snake round the shoulders; Haagenti bull's horns, bronze plates, flasks, short copper wings; Furcas an old knight with a white beard, icicles, a ragged cloak; Balam a ram's head and a bull's head on the shoulders, a crown of flame;
+  Camio a crow's hood and feathers down the arms; Murmur a skull with a crescent, ribs, a drum on the hip.
+- **Weapons** (same types, sizes and grips as before, 222 to 576 quads): ember claws, dawn bow, storm glaive with a blade at each end, crown claymore, feather fan, wheel staff, starfall lance, horse-head lance, alicorn rapier with a lyre guard, crab pincers, swift sabre, seeker spear, bull cleaver, winter halberd, three-flame trident, quill staff, death drum mace.
+- **Replaced:** the look these 17 showed before (`u_` sets) stays in the mod and is shown with `djinnBlockyArmour = true`; the weapon looks of the first version stay in the Classic Looks add-on.
+- Under the plates: a sleeve in the set's own colour, and the skin's outer layer (jacket, sleeves, trousers) is not drawn while a Full Equip of the second look is on
+  (`DjinnActClient.underArmour`). It showed through between the rows as thin strips of the player's shirt. This goes for all 36 Djinns.
+- Cost: 1,104 (Seere) to 3,276 (Camio) quads close by, 429 to 1,206 far away; the weapons as above. Same limits as before: four wearers in full, the rest light, none beyond 48 blocks. No new entity, packet or particle.
+- Seen in the real game: all 17, Half Equip, Full Equip from the front and the back, and the player's own eyes (`docs/previews/djinn_armour/custom_in_game_1..5.jpg`).
+
+### The 17 custom Djinns: weapons from Blender, a hold you can see, a summoning move each (2026-12-28; the owner: "Add weapons and moves"; the yes for the merge: "Merge the 17", 2026-12-28)
+
+- **NEW, weapons made in Blender** (`tools/blender/djinn/weapons_all.py`, baked, 512 skins, 791 to 1483 quads; put in with `port_weapons.py <dir> <ids>` run by Blender's Python). They replace the block-built weapons of the paragraph above, which the owner turned down;
+  the first looks stay in the Classic Looks add-on (`vassalForms.classicKatanas`). Element, name, weapon type, length, reach, damage and price did not change. Balam keeps the idea of his first Blender weapon.
+- **NEW, the hold in the own view** (only these 17): higher and larger, the whole weapon on the screen. The item json's `firstperson_*` and the mesh's `fpgrip` line come from `weapon_eyes.py: fit`. `DjinnFirstPerson.closesRound`: arm, vambrace and gauntlet are drawn with the fist round the grip and swing with the weapon,
+  and the gauntlet is shown in third person too. Marchosias' claw is a gauntlet itself, so no second hand is drawn. The anime Djinns' own view is unchanged; the owner wants to see that first. The classic looks of six weapons got an `fpgrip` line so that they stay on the screen in the new hold.
+- **NEW, a summoning move each**: `assets/anime_multiverse/djinn/summon_moves.txt` holds all 17 (Half and Full Equip: where the hands go, crouching, kneeling, turning, rising; where the plates come from; how the element moves). `DjinnMove` plays it, `summon_film.py` films the same file offline.
+  The weapon grows out of the hand, the tail grows last. Sneaking, riding, gliding and swimming bodies keep their own pose; a walking player keeps the legs; a blow keeps its swing. The element is one small pixel picture per Djinn (`textures/entity/djinn/summon.png`, `summon_film.py ... atlas`).
+- **REPLACED:** for these 17 in their light form the shared flare, ring and forging on Half and Full Equip (`DjinnLook.ownEntrance`) and the shared ring of light when the armour is put on. The sounds stayed.
+- **KEPT:** the shared assembling for Dark Djinns, bosses, `djinnBlockyArmour` and `djinnLookClassic`; the shared shattering when the armour is taken off (no move of its own yet); the acts of the anime Djinns; the little summons' own weapons.
+- **Cost:** no entity, packet or server work is added (the server sends less: no flare). Client, worst case: 34 pictures of 2 quads round one wearer for 3 seconds, only within 24 blocks and only for the wearers drawn in full (four and yourself); no allocation per frame.
+- **Admin test:** `/multiverse djinn grant @s <id> bind`, then `/multiverse djinn phase 1`, `2`, `3`, `0`. Pictures: `CLIENTSHOT_SCENE=djinn CLIENTSHOT_VIDEO=moves CLIENTSHOT_DJINNS=<ids>`.
+- `DjinnMoveTest`: 17 different moves, each takes hold and lets go, every plate arrives before the end, the drawn fist lies on every grip. `GripTableTest` reads the weapon files once now (it read all of them sixty times).
+- The sparks the server put in front of the chest every 8 ticks (`DjinnEngine.trail`) are left out for these 17 in their light form: on the sound and lightning Djinns they piled up to a white patch over the armour. The sparks at the body and feet stay.
+- **Seen in the real game** (one player, software renderer): all 17, both moves from the front, the own view and one blow (`docs/previews/djinn_armour/moves_in_game_1..5.jpg`).
+  Not seen: several players, a real graphics card, the left hand, walking while the move plays, the sounds. Small leftover: during a blow Marchosias' claw shows the closed back of its cuff for a moment. Dark twins and inventory icons still show the older weapons.
+
+## The dark weapons and the inventory icons (owner, 2026-12-28: "Now fix the dark versions and the inventory icons")
+
+- **REPLACED: all 36 dark Djinn weapons, and NEW: the dark canon Belial scythe** (it had only a flat icon in the hand). Each has the model of its own light weapon: black metal, gold edge and trim, deep cloth, and it burns in the
+  Djinn's own colour. Same hold, own view and swing as the light one. `python -B tools/blender/djinn/dark_weapons.py <out>` recolours the light skins (the light models are the Blender ones of the 17 customs and the block-built
+  ones of the anime Djinns; nothing was modelled anew), `--port <out> <icons>` puts them in. Run both again after a light weapon changes; `DjinnDarkBudgetTest` fails until then.
+- **REPLACED: 74 inventory icons** (light and dark), 32 x 32, drawn from the models by `tools/blender/djinn/weapon_icons.py <weapon dir> <out> <ids>`. The old ones were 16 x 16 and most showed the weapon of before.
+- **CHANGED: no enchantment shimmer on any Djinn weapon** (`DjinnWeaponItem.isFoil`): it lay purple over the icons and the black metal. The engravings themselves are untouched.
+- **KEPT**: the energy that runs up a dark weapon, the trail of its swing and its particles (`GodMeleeBRender.entry`, `visual_upgrade/*_dark.json`). Left out in the new look: the pieces that circled it and the halo shell.
+- **KEPT in the add-on Classic Looks** (`vassalForms.classicKatanas`): the old dark weapons with their pieces and halo (`up/`), the plain ones before them, and the old icons (`textures/item/classic_relic`). About 40 MB of files left the main mod.
+- Names that no longer fitted: Baal's Black Thunder Sword, Vinea's Drowned Greatsword, Paimon's Black Feather Fan Trident, Vassago's Black Abyssal Flamberge, Agares' Drowned Riptide Sword, Glasya-Labolas' Eclipsed Sun Poleaxe,
+  Furfur's Black Resonance Saber, Valefor's Black Stormheart Dagger, Vepar's Black Wreckwater Sword, Crocell's Black Frost Saber.
+- Better Combat: the eight dark twins whose shape changed swing like their light ones, with the same reach. Damage, price and cooldowns are untouched.
+- Cost: at most 1,483 quads for a dark weapon (2,295 and up to 12 turning pieces before), and its glow a second time for the running energy, up to three more times during a swing; no glow beyond 24 blocks. No packets, no entities.
+- Test: `/give @s anime_multiverse:djinn_weapon_<id>_dark`; pictures with `[shot-djinndark]`.
+- The light under a dark weapon's glow is painted dark, because the game adds the glow on top (twice where the energy runs): painted bright it burned out to white.
+- **Seen in the real game** (one player, software renderer): all 37 dark weapons in the hands of stands and in the own view, all 72 icons in the bar, and the old look with its old icons. Not seen: several players, a real graphics card, the trail of a swing.
+- The dark weapons of the anime Djinns sit as low in the own view as their light ones (the higher hold is only for the 17 customs so far). The Dark Djinns' armour is unchanged.
+- Pictures: `docs/previews/djinn_armour/dark_weapons_1..3.jpg`, `dark_weapons_in_game.jpg`, `icons_new_over_old.jpg`. Jar: about 6.8 MB of dark weapons in the main mod now, about 22.8 MB of old ones moved to the add-on.
+- `visual.djinn_dark_weapons` (server self-test) checks the new files and that the old upgraded meshes stay out of the main jar.
+- Approved by the owner for the merge on 2026-12-28 ("Merge the dark weapons and icons").

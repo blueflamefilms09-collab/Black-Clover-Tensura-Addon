@@ -93,7 +93,7 @@ public final class AvatarPathClient {
         while (MENU.consumeClick()) menu = true;
         while (RETURN.consumeClick()) back = true;
         if (mc.player == null || mc.level == null || mc.getConnection() == null) return;
-        if (mc.level.getGameTime() % 100 == 0) { AvatarPuppet.forget(false); AvatarWardrobe.trim(256); }
+        if (mc.level.getGameTime() % 100 == 0) { AvatarPuppet.forget(false); AvatarWardrobe.trim(256); AvatarStage.trim(mc.level.getGameTime()); }
         if (make) PacketDistributor.sendToServer(new AvatarPathNet.Act("workshop", 0, ""));
         else if (menu) PacketDistributor.sendToServer(new AvatarPathNet.Act("open", 0, ""));
         if (back) PacketDistributor.sendToServer(new AvatarPathNet.Return());     // out of a watched or a possessed body

@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/moonblade",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_moonblade"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_moonblade.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_moonblade.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_moonblade_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_moonblade_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_moonblade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_moonblade"
+          }
+        ]
+      }
+    },
+    "have_follower_moonblade_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_moonblade_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_moonblade_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_moonblade_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_moonblade_hood"
+    ],
+    [
+      "have_follower_moonblade"
+    ],
+    [
+      "have_follower_moonblade_leggings"
+    ],
+    [
+      "have_follower_moonblade_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -53,10 +53,10 @@ class WeaponSizesTest {
         List<Variant> v = new ArrayList<>();
         String[][] dirs = {{"old", "weapon_meshes", "weapon_meshes_sz"}, {"up", "weapon_meshes/up", "weapon_meshes_sz/up"}, {"vu", "weapon_meshes_vu", "weapon_meshes_vu_sz"}};
         for (String[] d : dirs) {
-            Path old = RES.resolve(d[1] + "/" + id + ".txt");
+            Path old = com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve(d[1] + "/" + id + ".txt"));
             Path kept = OLD.resolve("weapon_meshes/classic_relic/" + id + ".txt");
             if (d[0].equals("old") && REMADE.contains(id)) v.add(new Variant(id, "new", id, kept, old));
-            else if (Files.exists(old)) v.add(new Variant(id, d[0], id, old, RES.resolve(d[2] + "/" + id + ".txt")));
+            else if (Files.exists(old)) v.add(new Variant(id, d[0], id, old, com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve(d[2] + "/" + id + ".txt"))));
         }
         return v;
     }
@@ -162,9 +162,9 @@ class WeaponSizesTest {
         int lods = 0;
         for (String id : ids().keySet()) {
             for (Variant v : variants(id)) {
-                Path oldLod = RES.resolve(RES.relativize(v.old()).toString().replace(".txt", "_lod.txt"));
+                Path oldLod = com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve(RES.relativize(v.old()).toString().replace(".txt", "_lod.txt")));
                 if (!Files.exists(oldLod)) continue;
-                Path szLod = RES.resolve(RES.relativize(v.sz()).toString().replace(".txt", "_lod.txt"));
+                Path szLod = com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve(RES.relativize(v.sz()).toString().replace(".txt", "_lod.txt")));
                 assertTrue(Files.exists(szLod), "no thickened level-of-detail mesh for " + id + " [" + v.tag() + "]");
                 WeaponSizeRule.Measure a = WeaponSizeRule.measure(Files.readAllLines(v.sz())), b = WeaponSizeRule.measure(Files.readAllLines(szLod));
                 assertEquals(a.place[3], b.place[3], 1e-9, id + ": the LOD mesh has the same place scale");

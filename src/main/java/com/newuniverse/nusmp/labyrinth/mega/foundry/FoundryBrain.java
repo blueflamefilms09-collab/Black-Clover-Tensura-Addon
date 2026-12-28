@@ -79,6 +79,12 @@ public final class FoundryBrain {
         return -1;
     }
 
+    /** The leap that is off cooldown and fits, or -1: what a packmate's call asks for (it does not wait for the next roll). */
+    public int leap(long now, FoundryAbility.Situation s) {
+        for (int i = 0; i < abilities.size(); i++) if (abilities.get(i).kind() == FoundryAbility.Kind.LEAP && ready(i, now) && abilities.get(i).fits(s)) return i;
+        return -1;
+    }
+
     /** The first passive ability (the death burst), or -1. */
     public int passive() {
         for (int i = 0; i < abilities.size(); i++) if (abilities.get(i).passive()) return i;

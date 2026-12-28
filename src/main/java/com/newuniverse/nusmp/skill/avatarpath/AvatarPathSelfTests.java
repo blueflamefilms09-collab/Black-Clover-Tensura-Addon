@@ -257,9 +257,16 @@ final class AvatarPathSelfTests {
             p.setYRot(0);
             p.setXRot(0);
             p.setYHeadRot(0);
+            zombie.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);
+            zombie.setHealth(1000);
+            AvatarCombat.strike(b, two, zombie);
+            float single = 1000 - zombie.getHealth();
+            zombie.setHealth(1000);
+            zombie.invulnerableTime = 0;
             float before = zombie.getHealth();
             if (!AvatarGod.barrage(p, o, () -> true)) return Result.fail("Barrage refused");
             if (zombie.getHealth() >= before) return Result.fail("Barrage did no damage");
+            if (before - zombie.getHealth() < single * 1.5) return Result.fail("Barrage of several avatars did " + (before - zombie.getHealth()) + ", one alone does " + single);
 
             a.moveTo(p.getX() + 4, p.getY(), p.getZ(), 0, 0);
             if (!AvatarGod.swap(p, held, one, () -> true)) return Result.fail("Body Swap refused");
@@ -541,7 +548,7 @@ final class AvatarPathSelfTests {
     /** Every base can be asked for: a hilly plot is levelled, it notices what it lacks and goes for it, builds with what it is given and leaves whole houses, watered fields, a pen and light. */
     private static Result base(MinecraftServer s) {
         StringBuilder all = new StringBuilder();
-        for (int style = 0; style < AvatarHouse.STYLES; style++) {
+        for (int style = 0; style < AvatarHouse.KINDS; style++) {
             int kind = style;
             Result one = meadow(s, "avatar_base", kind == 0 ? 48 : 30, (p, i) -> {
                 var level = s.overworld();
@@ -603,6 +610,7 @@ final class AvatarPathSelfTests {
                 String name = AvatarHouse.NAMES[m.homeStyle];
                 if (m.built < plan.size()) return Result.fail("the " + name + " stopped at " + m.built + " of " + plan.size() + " at " + plan.get(m.built) + " lacking " + j.lack + ", " + AvatarLife.stuck(c, i));
                 if (kind > 0 && !wood && !stone) return Result.fail("it never went for what it lacked");
+                if (AvatarBase.have(c)[0] < 32) AvatarKit.store(c, new ItemStack(with[0], 32));      // its last trip for wood, see AvatarBase.next
                 for (Object[] x : new Object[][]{{Items.WATER_BUCKET, 1}, {Items.WATER_BUCKET, 1}, {Items.GLASS, 24}, {Items.WHITE_WOOL, 3}, {Items.COAL, 16}, {Items.IRON_HOE, 1}, {Items.WHEAT_SEEDS, 64}, {Items.BEETROOT_SEEDS, 32}, {Items.HAY_BLOCK, 1}}) AvatarKit.store(c, new ItemStack((net.minecraft.world.item.Item) x[0], (int) x[1]));
                 AvatarLife.trial(c, i, p, AvatarMind.Goal.BUILD, 700, () -> plan.stream().noneMatch(x -> x.role() == AvatarHouse.Role.LAMP && !AvatarBase.right(x.role(), level.getBlockState(AvatarLife.world(m, x.x(), x.y(), x.z())))));
                 var order = i.order;

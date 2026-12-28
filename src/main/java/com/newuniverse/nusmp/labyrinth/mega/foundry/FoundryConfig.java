@@ -10,7 +10,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class FoundryConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, ABILITIES, FACTION_WARS, EXTRA_DROPS;
+    public static final ModConfigSpec.BooleanValue ENABLED, NEW_MONSTERS, ABILITIES, FACTION_WARS, EXTRA_DROPS;
     public static final ModConfigSpec.IntValue WEIGHT, MINION_CAP, WAR_SCAN_TICKS;
     public static final ModConfigSpec.DoubleValue HEALTH_MULT, DAMAGE_MULT;
     /** 1.107.0, {@code [foundry.poise]}: poise and super armor, the desperation phase, telegraphed attacks, and the passive dungeon (docs/labyrinth/poise_desperation.md). */
@@ -23,6 +23,8 @@ public final class FoundryConfig {
         b.push("foundry");
         ENABLED = b.comment("The Dungeon Master may spawn foundry mobs. false = only the old encounter tables spawn (the foundry mobs that exist keep working, and /multiverse mega foundry spawn still makes them).")
                 .define("enabled", true);
+        NEW_MONSTERS = b.comment("7.72.0: on floors 1 to 20 the six monsters with bodies and moves of their own (Goblin Raider, Grave Guard, Swallower Slime, Bonemask Wolf, Stair Cutpurse, Hollow Knight) come in place of six of the older look-alikes. false = the older ones come as before.")
+                .define("newMonsters", true);
         WEIGHT = b.comment("Percent of the Dungeon Master's spawned monsters that are replaced by a foundry mob of the floor's tier and road (0 = none, 100 = all). The rest come from the existing tables.")
                 .defineInRange("weight", 60, 0, 100);
         ABILITIES = b.comment("Foundry mobs use their abilities. false = they only walk and hit (a quick way to see whether an ability is what is hurting).")

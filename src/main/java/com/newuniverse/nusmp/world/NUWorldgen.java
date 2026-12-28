@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.world;
 
 import com.newuniverse.nusmp.NUSMP;
+import com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceStructure;
 import com.newuniverse.nusmp.wizard.tower.TowerStructure;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -22,4 +23,8 @@ public final class NUWorldgen {
     public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, NUSMP.MODID);
     public static final DeferredHolder<StructureType<?>, StructureType<TowerStructure>> GREAT_TOWER = STRUCTURE_TYPES.register("great_tower", () -> () -> TowerStructure.CODEC);
     public static final DeferredHolder<StructurePieceType, StructurePieceType> GREAT_TOWER_PIECE = STRUCTURE_PIECES.register("great_tower", () -> (StructurePieceType.ContextlessType) TowerStructure.Piece::new);
+
+    /** 7.73.0: the way into the dungeon (its id stays anime_multiverse:mega_gateway). */
+    public static final DeferredHolder<StructureType<?>, StructureType<EntranceStructure>> ENTRANCE = STRUCTURE_TYPES.register("dungeon_entrance", () -> () -> EntranceStructure.CODEC);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> ENTRANCE_PIECE = STRUCTURE_PIECES.register("dungeon_entrance", () -> (StructurePieceType.ContextlessType) EntranceStructure.Piece::new);
 }

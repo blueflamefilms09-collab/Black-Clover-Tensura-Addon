@@ -593,7 +593,7 @@ public enum VfxShape {
     BLACK_THUNDER_FANG,
     BLACK_THUNDER_ARC,
     // ---- Black Cat race skills, same layer: CAT_REFLEX the after-image of a dodge (to = the attacker), CAT_SHADOW_PROWL the shadow closing over her (follows her; power = the seconds unseen; power 0 = her first blow out of it: from = the foe's feet, follows the foe, seed = her id), CAT_PREDATOR_MARK (follows the foe; power = pieces of the paw + its height / 10, seed = the cat's id; it lasts as long as the mark; power 0 = the last prey is free),
-    // CAT_STORM_CHARGE (follows, power = charges; below 0 = so many are let go: to = the middle of the foe, seed = its id), CAT_CELESTIAL_ROAR (power = range / 8), CAT_SOVEREIGN_DOMAIN (follows, power = range / 10), CAT_SOVEREIGN_STRIKE (from = the foe's feet, to = the caster).
+    // CAT_STORM_CHARGE (follows, power = charges; below 0 = so many are let go: to = the middle of the foe, seed = its id), CAT_CELESTIAL_ROAR (power = range / 8, seed = the cat's id; below 0 = the chain on one foe: from = its feet, to = the cat, follows the foe), CAT_SOVEREIGN_DOMAIN (follows, power = range / 10), CAT_SOVEREIGN_STRIKE (from = the foe's feet, to = the caster).
     CAT_REFLEX,
     CAT_SHADOW_PROWL,
     CAT_PREDATOR_MARK,
@@ -639,7 +639,10 @@ public enum VfxShape {
 
     // ---- Dragon Ball rework (docs/owner/handoff/dragonball.md): the 3D ki aura of Goku and the Saiyans, drawn by vfx.client.layer.KiSolidLayer. from = the feet (follows), power = 1 + flags (1 lightning, 2 calm and
     // tall like Ultra Instinct, 4 the red flames of Kaio-ken outside). Re-sent every 20 ticks, 26 ticks long; the newest one of a creature replaces the one before.
-    KI3_AURA;
+    KI3_AURA,
+    // ---- the Black Cat's sword bond, appended after KI3_AURA, drawn by vfx.client.layer.BlackThunderLayer: follows her, power = which picture (blackcat.BlackCatBond: MEET .. BLADE; MOON below 0 = from the other side), seed = the foe's id
+    // for a blow (to = its middle). visual.flowingMagic = false draws nothing: the bond had no look before.
+    CAT_SWORD_BOND;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

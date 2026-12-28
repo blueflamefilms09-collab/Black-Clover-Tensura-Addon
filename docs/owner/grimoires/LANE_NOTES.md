@@ -816,3 +816,5 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
   - Scale: Weight Volley's trail is 16 blocks, its bolts fly about 22; the heal text says a sixth, the code 0.15.
   - Sandstone Domain and Guard: the text says armour is forged on the body, no armour is put on.
   - Poison Plant: Foxglove Seize (see its wiring.md), Pitcher Swallow's mouth is not checked against walls, foes a Venom Thorn passes through get no hit effect.
+
+- Main line (merged 2026-12-28): the picture numbers of `MagicMesh` are KIT_PAINTING 103, PAINT_SPLASH 104, STORM_PAINTING 105, FLOW_PAINTING 106, KIT_PAINTING_TWO 107 there; the next free one is 108. Merge the main line before handing out more.

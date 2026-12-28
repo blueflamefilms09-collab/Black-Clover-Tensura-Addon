@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/outfit_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_rogue"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_rogue.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_rogue.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_rogue_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_rogue_hood"
+          }
+        ]
+      }
+    },
+    "have_outfit_rogue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_rogue"
+          }
+        ]
+      }
+    },
+    "have_outfit_rogue_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_rogue_leggings"
+          }
+        ]
+      }
+    },
+    "have_outfit_rogue_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_rogue_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_rogue_hood"
+    ],
+    [
+      "have_outfit_rogue"
+    ],
+    [
+      "have_outfit_rogue_leggings"
+    ],
+    [
+      "have_outfit_rogue_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

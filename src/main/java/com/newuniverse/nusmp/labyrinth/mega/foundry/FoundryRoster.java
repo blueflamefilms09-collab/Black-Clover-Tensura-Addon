@@ -23,6 +23,11 @@ public final class FoundryRoster {
     /** How much likelier a mob of the asked-for faction is. */
     public static final double FACTION_BONUS = 4.0;
 
+    /** 7.72.0, dungeon monster group 1: look-alike of floors 1 to {@link #FRESH_FLOORS} to the monster with its own body that comes in its place (docs/labyrinth/monsters_group1.md). */
+    public static final Map<String, String> FRESH = Map.of("torch_raid_goblin", "goblin_raider", "tomb_wight_sentry", "grave_guard", "dewdrop_slimeling", "swallower_slime",
+            "black_wool_shepherd_dog", "bonemask_wolf", "tarnished_brigand_lieutenant", "stair_cutpurse", "hollow_squire", "hollow_knight");
+    public static final int FRESH_FLOORS = 20;
+
     private final Map<String, FoundryDef> byId;
     private final Map<Polarity, Map<Integer, List<FoundryDef>>> byRoadTier = new EnumMap<>(Polarity.class);
 
@@ -32,13 +37,20 @@ public final class FoundryRoster {
         byId = Collections.unmodifiableMap(m);
         for (Polarity p : Polarity.values()) {
             Map<Integer, List<FoundryDef>> tiers = new java.util.TreeMap<>();
-            for (FoundryDef d : m.values()) if (d.road() == p) tiers.computeIfAbsent(d.tier(), k -> new ArrayList<>()).add(d);
+            for (FoundryDef d : m.values()) if (d.road() == p && !FRESH.containsValue(d.id())) tiers.computeIfAbsent(d.tier(), k -> new ArrayList<>()).add(d);
             byRoadTier.put(p, tiers);
         }
     }
 
     /** Does a spawn become a foundry one? {@code weight} is a percent, 0..100 (below 0 counts as 0). */
     public static boolean chance(int weight, Random rnd) { return weight > 0 && rnd.nextInt(100) < weight; }
+
+    /** The monster that really comes for a drawn one: on the first floors a look-alike gives its place to the new one, unless the server switched that off. */
+    public FoundryDef fresh(FoundryDef drawn, int floor, boolean on) {
+        String id = !on || drawn == null || Math.abs(floor) > FRESH_FLOORS ? null : FRESH.get(drawn.id());
+        FoundryDef d = id == null ? null : byId.get(id);
+        return d == null ? drawn : d;
+    }
 
     public int size() { return byId.size(); }
 

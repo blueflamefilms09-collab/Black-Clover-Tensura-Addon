@@ -55,6 +55,7 @@ final class TelegraphedAttackGoal extends FoundryGoals.AbilityGoal {
         aimZ = at.z;
         m.setCast(wind, wind);
         m.getNavigation().stop();
+        FoundryAbilityRunner.callPack(m, ability);
         if (def != null && def.armor()) PoiseSystem.raiseArmor(m, wind + PoiseSystem.tuning().armorTail());
         if (wind >= 20 && m.level() instanceof ServerLevel sl) com.newuniverse.nusmp.dungeon.rework2.BossCues.play(sl, m, cues, "rise", 0.6f);        // a readable wind-up now also sounds like one
     }

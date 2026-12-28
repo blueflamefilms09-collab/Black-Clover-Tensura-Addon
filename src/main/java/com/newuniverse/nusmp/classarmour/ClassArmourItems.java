@@ -5,7 +5,6 @@ import com.newuniverse.nusmp.gachaarmour.GachaArmourItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
@@ -14,7 +13,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -25,7 +23,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** The 72 pieces of the eighteen class armours, for players and avatars alike. Drawn like the follower armour (client/gachaarmour); models from docs/previews/avatar_looks/styles/bake_armours.py. */
+/** The pieces of the class armours and of the avatar outfits, for players and avatars alike. Drawn like the follower armour (client/gachaarmour); models from docs/previews/avatar_looks/styles/bake_armours.py and tools/armour/build_outfits.py. */
 public final class ClassArmourItems {
     private ClassArmourItems() {}
 
@@ -73,17 +71,6 @@ public final class ClassArmourItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
-            super.appendHoverText(stack, ctx, tip, flag);
-            if (ClassArmourConfig.strength() <= 0) return;
-            tip.add(Component.translatable("tooltip.anime_multiverse.class_armour.full", bonus(1)).withStyle(ChatFormatting.GOLD));
-            if (ClassArmourConfig.small() > 0) tip.add(Component.translatable("tooltip.anime_multiverse.class_armour.two", bonus(ClassArmourConfig.small())).withStyle(ChatFormatting.DARK_AQUA));
-        }
-
-        private Component bonus(double share) {
-            Object[] n = new Object[kind.bonus().count()];
-            for (int k = 0; k < n.length; k++) n[k] = new java.text.DecimalFormat("0.#", java.text.DecimalFormatSymbols.getInstance(java.util.Locale.ROOT)).format(kind.bonus().full(k) * share * ClassArmourConfig.strength());
-            return Component.translatable("tooltip.anime_multiverse.class_armour." + kind.id(), n);
-        }
+        public List<ClassArmourRules.Bonus> bonuses() { return List.of(kind.bonus()); }
     }
 }

@@ -156,6 +156,7 @@ final class SaiyanAbilities {
         double mastery = SaiyanRules.growth(s.battlePower);
         Hit h = ray(p, p.getLookAngle(), SaiyanConfig.blastRange());
         SaiyanKiFx.send(p.serverLevel(), com.newuniverse.nusmp.vfx.VfxShape.KI_BLAST, hand(p), h.at(), SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true), 12, 1f);
+        SaiyanKiFx.send(p.serverLevel(), com.newuniverse.nusmp.vfx.VfxShape.KI_SPHERE, hand(p), h.at(), SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true), (int) Math.max(4, Math.min(7, hand(p).distanceTo(h.at()) / 3.0)), 0.45f);      // the solid orb: the blast alone was hard to see
         if (h.target() != null) {
             double raw = SaiyanRules.kiDamage(SaiyanConfig.blastDamage(), SaiyanConfig.kiDamageGrowth(), s.battlePower);
             if (hurt(p, h.target(), raw, mastery) > 0f && !BalanceLaw.isBoss(h.target())) h.target().knockback(0.3, -p.getLookAngle().x, -p.getLookAngle().z);

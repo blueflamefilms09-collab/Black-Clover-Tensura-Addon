@@ -62,12 +62,15 @@ public final class SaiyanTail {
             if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
             int tail = of(p);
             if (tail == SENT.getOrDefault(p.getUUID(), 0)) return;
+            ResourceLocation race = tail == 0 ? SaiyanRaceLink.current(p) : null;
+            if (race != null && SaiyanTree.isSaiyanRace(race.toString()) && !SaiyanTreeConfig.get().tailSteps.contains(race.getPath()))
+                com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "saiyan.tail_lost", race.getPath());      // outgrown, not only hidden by a form
             if (tail == 0) SENT.remove(p.getUUID()); else SENT.put(p.getUUID(), tail);
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new Tail(p.getUUID(), tail));
         });
         bus.addListener((PlayerEvent.StartTracking e) -> {
-            if (e.getEntity() instanceof ServerPlayer viewer && e.getTarget() instanceof ServerPlayer target && SENT.containsKey(target.getUUID()))
-                PacketDistributor.sendToPlayer(viewer, new Tail(target.getUUID(), SENT.get(target.getUUID())));
+            if (e.getEntity() instanceof ServerPlayer viewer && e.getTarget() instanceof ServerPlayer target)          // "no tail" too: he may have lost it while the viewer was away
+                PacketDistributor.sendToPlayer(viewer, new Tail(target.getUUID(), SENT.getOrDefault(target.getUUID(), 0)));
         });
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
     }

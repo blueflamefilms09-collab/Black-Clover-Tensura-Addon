@@ -53,6 +53,45 @@ public final class ArmorEngravings {
             Map.entry("crimson_king", List.of(e("sturdy", 2), e("vigor", 1), e("magic_protection", 1))),                              // a crimson king's regalia
             Map.entry("imperial_veil", List.of(e("magic_protection", 2), e("holy_coat", 1), e("vitality", 1))),                       // the veil-dancer empress
             Map.entry("fenrir_bindings", List.of(e("swift", 1), e("vigor", 1))),                                                     // the broken bonds of the wolf   // bound to a devil: it drinks what it is struck with
+            Map.entry("follower_hearthguard", List.of(e("sturdy", 2), e("severance_protection", 1), e("vitality", 1))),      // 7.82.0: the followers' armours, engraved as the class armours with the same bonuses
+            Map.entry("follower_thornbow", List.of(e("swift", 1), e("breathing_support", 1), e("vigor", 1))),
+            Map.entry("follower_dusk_acolyte", List.of(e("holy_coat", 2), e("restoration", 2), e("vitality", 1))),
+            Map.entry("follower_ironvine", List.of(e("elemental_resistance", 1), e("vitality", 1), e("swift", 1))),
+            Map.entry("follower_sparkwright", List.of(e("sturdy", 2), e("elemental_resistance", 1), e("energy_protection", 1))),
+            Map.entry("follower_mistwalker", List.of(e("swift", 2), e("vigor", 1))),
+            Map.entry("follower_moonblade", List.of(e("sturdy", 2), e("severance_protection", 1), e("vigor", 1))),
+            Map.entry("follower_stonehide", List.of(e("sturdy", 3), e("energy_protection", 1), e("vitality", 1))),
+            Map.entry("follower_aurora_maid", List.of(e("swift", 1), e("magic_capacity", 1), e("breathing_support", 1))),
+            Map.entry("follower_cinder_sage", List.of(e("magic_capacity", 2), e("elemental_resistance", 1), e("breathing_support", 1))),
+            Map.entry("follower_gale_lancer", List.of(e("swift", 2), e("spiritual_protection", 1))),
+            Map.entry("follower_emberwing_knight", List.of(e("elemental_resistance", 2), e("magic_capacity", 1))),
+            Map.entry("follower_frostweaver", List.of(e("magic_protection", 2), e("elemental_resistance", 1))),
+            Map.entry("follower_sunpetal_cleric", List.of(e("holy_coat", 2), e("restoration", 2), e("vitality", 1))),
+            Map.entry("follower_ravenshot", List.of(e("vigor", 2), e("swift", 1))),
+            Map.entry("follower_granite_warden", List.of(e("sturdy", 3), e("energy_protection", 1), e("vitality", 1))),
+            Map.entry("follower_tempest_dancer", List.of(e("vigor", 2), e("vitality", 1))),
+            Map.entry("follower_runebound_scholar", List.of(e("magic_capacity", 2), e("magic_protection", 1))),
+            Map.entry("follower_void_fletcher", List.of(e("swift", 1), e("breathing_support", 1), e("vigor", 1))),
+            Map.entry("follower_war_doll", List.of(e("holy_coat", 2), e("sturdy", 2), e("vitality", 1))),
+            Map.entry("follower_clockwork", List.of(e("sturdy", 2), e("elemental_resistance", 1), e("energy_protection", 1))),
+            Map.entry("follower_abyss_harpooner", List.of(e("swift", 1), e("vigor", 1), e("energy_protection", 1))),
+            Map.entry("follower_stormcaller_regent", List.of(e("elemental_resistance", 1), e("swift", 1), e("magic_capacity", 1))),
+            Map.entry("follower_phoenix_vestal", List.of(e("elemental_resistance", 2), e("magic_capacity", 1))),
+            Map.entry("follower_obsidian_juggernaut", List.of(e("magic_protection", 2), e("magic_capacity", 1), e("severance_protection", 1))),
+            Map.entry("follower_shadow_ronin", List.of(e("vigor", 2), e("swift", 1))),
+            Map.entry("follower_starforge_artificer", List.of(e("magic_capacity", 1), e("vitality", 1), e("swift", 1))),
+            Map.entry("follower_dawnbreaker", List.of(e("holy_coat", 2), e("sturdy", 2), e("vitality", 1), e("severance_protection", 1))),
+            Map.entry("follower_dragonbane_templar", List.of(e("sturdy", 3), e("magic_protection", 2), e("energy_protection", 1), e("vitality", 1))),
+            Map.entry("follower_tempest_archon", List.of(e("magic_capacity", 2), e("elemental_resistance", 1), e("swift", 1), e("breathing_support", 1))),
+            Map.entry("follower_verdant_oracle", List.of(e("restoration", 2), e("holy_coat", 2), e("vitality", 1), e("elemental_resistance", 1))),
+            Map.entry("follower_nightfall_huntress", List.of(e("swift", 2), e("vigor", 1), e("breathing_support", 1))),
+            Map.entry("follower_titan_of_ash", List.of(e("sturdy", 3), e("vigor", 2), e("energy_protection", 1), e("vitality", 1))),
+            Map.entry("follower_celestial_lancer", List.of(e("vigor", 2), e("swift", 2), e("vitality", 1), e("spiritual_protection", 1))),
+            Map.entry("follower_eclipse_queen", List.of(e("magic_capacity", 2), e("spiritual_protection", 2), e("magic_protection", 1))),
+            Map.entry("follower_grace_of_the_first_dawn", List.of(e("holy_coat", 2), e("restoration", 2), e("sturdy", 2), e("vitality", 1))),
+            Map.entry("follower_heavenpiercer", List.of(e("vigor", 2), e("swift", 1), e("breathing_support", 1))),
+            Map.entry("follower_primordial_dragon", List.of(e("magic_capacity", 2), e("magic_protection", 2), e("magicule_absorption", 1), e("elemental_resistance", 1))),
+            Map.entry("follower_world_tree_guardian", List.of(e("sturdy", 3), e("restoration", 2), e("vitality", 1), e("elemental_resistance", 1))),
             Map.entry("dawnward", List.of(e("holy_coat", 2), e("sturdy", 2), e("vitality", 1))),      // a paladin of the dawn
             Map.entry("nightfang", List.of(e("swift", 2), e("vigor", 1))),      // a blade in the dark
             Map.entry("bloodtusk", List.of(e("vigor", 2), e("sturdy", 1), e("vitality", 1))),      // it only gets angrier
@@ -70,7 +109,38 @@ public final class ArmorEngravings {
             Map.entry("larksong", List.of(e("swift", 1), e("magic_capacity", 1), e("breathing_support", 1))),      // a long breath and quick feet
             Map.entry("gravebloom", List.of(e("spiritual_protection", 2), e("magicule_absorption", 1), e("vitality", 1))),      // the dead look after it
             Map.entry("hexbound", List.of(e("magic_protection", 2), e("magic_capacity", 1), e("severance_protection", 1))),      // the seals hold both ways
-            Map.entry("cogwright", List.of(e("sturdy", 2), e("elemental_resistance", 1), e("energy_protection", 1))));      // steam, sparks and rivets
+            Map.entry("cogwright", List.of(e("sturdy", 2), e("elemental_resistance", 1), e("energy_protection", 1))),      // steam, sparks and rivets
+            // the outfits of the avatar creator as armour
+            Map.entry("outfit_kimono", List.of(e("vigor", 2), e("swift", 1))),
+            Map.entry("outfit_knight", List.of(e("sturdy", 2), e("severance_protection", 1), e("vitality", 1))),
+            Map.entry("outfit_noble_coat", List.of(e("magic_capacity", 1), e("vitality", 1), e("swift", 1))),
+            Map.entry("outfit_mage_robe", List.of(e("magic_capacity", 2), e("magic_protection", 1))),
+            Map.entry("outfit_rogue", List.of(e("vigor", 2), e("swift", 1))),
+            Map.entry("outfit_fighter", List.of(e("vigor", 2), e("vitality", 1))),
+            Map.entry("outfit_paladin", List.of(e("holy_coat", 2), e("sturdy", 2), e("vitality", 1))),
+            Map.entry("outfit_assassin", List.of(e("swift", 2), e("vigor", 1))),
+            Map.entry("outfit_berserker", List.of(e("vigor", 2), e("sturdy", 1), e("vitality", 1))),
+            Map.entry("outfit_wizard", List.of(e("magic_capacity", 2), e("elemental_resistance", 1), e("breathing_support", 1))),
+            Map.entry("outfit_samurai", List.of(e("sturdy", 2), e("severance_protection", 1), e("vigor", 1))),
+            Map.entry("outfit_druid", List.of(e("restoration", 2), e("vitality", 1), e("elemental_resistance", 1))),
+            Map.entry("outfit_archer", List.of(e("swift", 1), e("breathing_support", 1), e("vigor", 1))),
+            Map.entry("outfit_ranger", List.of(e("swift", 2), e("vigor", 1))),
+            Map.entry("outfit_warrior", List.of(e("sturdy", 3), e("energy_protection", 1), e("vitality", 1))),
+            Map.entry("outfit_sorcerer", List.of(e("magic_capacity", 2), e("magic_protection", 1), e("magicule_absorption", 1))),
+            Map.entry("outfit_ninja", List.of(e("swift", 2), e("spiritual_protection", 1))),
+            Map.entry("outfit_thief", List.of(e("swift", 1), e("vigor", 1), e("energy_protection", 1))),
+            Map.entry("outfit_rune_sorcerer", List.of(e("magic_protection", 2), e("elemental_resistance", 1))),
+            Map.entry("outfit_swarm_sorcerer", List.of(e("elemental_resistance", 1), e("vitality", 1), e("swift", 1))),
+            Map.entry("outfit_ember_sorcerer", List.of(e("elemental_resistance", 2), e("magic_capacity", 1))),
+            Map.entry("outfit_storm_sorcerer", List.of(e("elemental_resistance", 1), e("swift", 1), e("magic_capacity", 1))),
+            Map.entry("outfit_star_sorcerer", List.of(e("magic_capacity", 2), e("spiritual_protection", 1))),
+            Map.entry("outfit_hex_sorcerer", List.of(e("magic_protection", 1), e("spiritual_protection", 2))),
+            Map.entry("outfit_cleric", List.of(e("holy_coat", 2), e("restoration", 2), e("vitality", 1))),
+            Map.entry("outfit_monk", List.of(e("sturdy", 2), e("vigor", 2))),
+            Map.entry("outfit_bard", List.of(e("swift", 1), e("magic_capacity", 1), e("breathing_support", 1))),
+            Map.entry("outfit_necromancer", List.of(e("spiritual_protection", 2), e("magicule_absorption", 1), e("vitality", 1))),
+            Map.entry("outfit_warlock", List.of(e("magic_protection", 2), e("magic_capacity", 1), e("severance_protection", 1))),
+            Map.entry("outfit_artificer", List.of(e("sturdy", 2), e("elemental_resistance", 1), e("energy_protection", 1))));
 
     /**
      * The armour relics (head, chest and feet defs of the relic catalog) by item id: the relic defs of waves 3, 6, 7, 14 and 15 name no engravings of their own, so this table gives

@@ -15,6 +15,7 @@ import bl_lib as B
 
 FALL = 1.0                                                                      # how far a plate sinks into the dark towards its lower end; less for sets with long hoops, feathers and horns
 PLAIN = False                                                                   # the calmer look (owner, 2026-12-28: "not so high def"): flat colours in a few steps, no grime, no engraving; with a 384 skin
+SOOT = .3                                                                       # how dark the tarnish is; nearer 1: cleaner metal (the 17 custom Djinns' weapons)
 GAP = 200.0                                                                     # pieces stand this far apart while baking, so none shades another
 
 
@@ -79,7 +80,7 @@ def metal(name, color, rough=.34, worn=(236, 226, 200), metallic=1.0, scales=Non
         col = mix(B._clamp(nt, f("MULTIPLY", w, 3.0)), low, col)
     if not clean:
         big = N.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = .55; big.inputs["Detail"].default_value = 9; big.inputs["Roughness"].default_value = .7; L.new(co, big.inputs["Vector"])
-        if not PLAIN: col = mix(B._clamp(nt, f("MULTIPLY_ADD", big.outputs[0], 3.4, -1.5)), col, tuple(c * .3 for c in base[:3]) + (1,))   # years of soot and tarnish
+        if not PLAIN: col = mix(B._clamp(nt, f("MULTIPLY_ADD", big.outputs[0], 3.4, -1.5)), col, tuple(c * SOOT for c in base[:3]) + (1,))   # years of soot and tarnish
         fall = f("MULTIPLY", B._clamp(nt, f("MULTIPLY", v, .11)), FALL * (.6 if PLAIN else 1))                              # each plate is lit at its upper edge and sinks into the dark towards the next
         col = mix(fall, col, low)
         ao = N.new("ShaderNodeAmbientOcclusion"); ao.inputs["Distance"].default_value = 1.4; ao.samples = 8

@@ -62,6 +62,13 @@ class SaiyanTreeTest {
     }
 
     @Test
+    void aPathCanBeNamedWithoutTheWordSaiyan() {
+        for (String yes : java.util.List.of("Make me a primal king", "turn me into a beast", "i want to be ultra ego", "become the true legendary")) assertTrue(SaiyanTree.namesPath(yes), yes);
+        for (String no : java.util.List.of("make me a beast tamer", "teach me ultra instinct sign", "give me the beast", "make me strong", "")) assertTrue(!SaiyanTree.namesPath(no), no);
+        assertTrue(SaiyanTree.paths("primal_king").size() == 4 && SaiyanTree.paths("elite_saiyan").isEmpty());
+    }
+
+    @Test
     void theWishWordsReachTheSaiyanWish() {
         for (var n : SaiyanTree.ALL)
             if (n.tier() >= 4)

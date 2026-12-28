@@ -16,7 +16,7 @@ SCENES = {   # move: card, yaw, pitch, across, centre, ticks, dummies
 }
 def classes():
     src = [HERE + "/Film.java", HERE + "/BlockTree.java"] + [os.path.join(d, f) for d, _, fs in os.walk(J) for f in fs]; h = hashlib.md5(b"".join(open(f, "rb").read() for f in sorted(src))).hexdigest(); out = os.path.join(tempfile.gettempdir(), "film_" + h)
-    if not os.path.exists(out + "/Film.class"): subprocess.run(["javac", "-proc:none", "-nowarn", "-d", out, *src], check=True)
+    if not os.path.exists(out + "/Film.class"): subprocess.run(["javac", "-proc:none", "-nowarn", "-sourcepath", ROOT + "/src/main/java", "-d", out, *src], check=True)
     return out
 def skin(card, slim):
     out = tempfile.mktemp(".skin"); names = ["arm_r", "arm_l", "leg_r", "leg_l", "head", "body"]; L = []

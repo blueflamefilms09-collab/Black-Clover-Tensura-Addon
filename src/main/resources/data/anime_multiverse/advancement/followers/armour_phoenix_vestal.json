@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/phoenix_vestal",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_phoenix_vestal"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_phoenix_vestal.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_phoenix_vestal.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_phoenix_vestal_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_phoenix_vestal_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_phoenix_vestal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_phoenix_vestal"
+          }
+        ]
+      }
+    },
+    "have_follower_phoenix_vestal_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_phoenix_vestal_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_phoenix_vestal_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_phoenix_vestal_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_phoenix_vestal_hood"
+    ],
+    [
+      "have_follower_phoenix_vestal"
+    ],
+    [
+      "have_follower_phoenix_vestal_leggings"
+    ],
+    [
+      "have_follower_phoenix_vestal_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

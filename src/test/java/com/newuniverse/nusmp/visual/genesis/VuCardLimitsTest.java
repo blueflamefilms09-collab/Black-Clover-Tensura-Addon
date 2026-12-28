@@ -29,7 +29,7 @@ class VuCardLimitsTest {
     void everyGenesisMeshKeepsItsCardsAndFlaresInsideTheCaps() throws IOException {
         List<String> bad = new ArrayList<>();
         int n = 0;
-        try (Stream<Path> s = Files.list(DIR)) {
+        try (Stream<Path> s = com.newuniverse.nusmp.client.ClassicFiles.list(DIR)) {
             for (Path p : s.filter(f -> f.toString().endsWith(".txt")).sorted().toList()) {
                 VuMesh m = read(p);
                 float h = VuCardLimits.bodyHeight(m);
@@ -45,7 +45,7 @@ class VuCardLimitsTest {
 
     @Test
     void elsdociaIsInsideTheCaps() throws IOException {
-        VuMesh m = read(DIR.resolve("elsdocia.txt"));
+        VuMesh m = read(com.newuniverse.nusmp.client.ClassicFiles.at(DIR.resolve("elsdocia.txt")));
         float h = VuCardLimits.bodyHeight(m);
         assertTrue(h > 100f);
         assertTrue(VuCardLimits.longestCard(m) <= SafeAdditiveMath.MAX_CARD_RATIO * h, "the light shaft is shorter than the weapon");

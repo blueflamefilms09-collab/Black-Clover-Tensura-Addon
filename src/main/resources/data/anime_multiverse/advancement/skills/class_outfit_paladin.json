@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_outfit_kimono",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_paladin"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_paladin.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_paladin.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_paladin_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_paladin_hood"
+          }
+        ]
+      }
+    },
+    "have_outfit_paladin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_paladin"
+          }
+        ]
+      }
+    },
+    "have_outfit_paladin_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_paladin_leggings"
+          }
+        ]
+      }
+    },
+    "have_outfit_paladin_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_paladin_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_paladin_hood"
+    ],
+    [
+      "have_outfit_paladin"
+    ],
+    [
+      "have_outfit_paladin_leggings"
+    ],
+    [
+      "have_outfit_paladin_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

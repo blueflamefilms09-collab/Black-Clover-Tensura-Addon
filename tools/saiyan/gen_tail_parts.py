@@ -13,10 +13,10 @@ NAMES = list(COLS)
 # step: main colour, segments, thickness, segment length, the curl of the tip, the tuft (colour, size), rings (colour, every)
 TAILS = {
     "saiyan":             ("brown", 12, 1.7, 2.0, 16, None, None),
-    "elite_saiyan":       ("dark", 12, 1.4, 2.4, 20, ("brown", 2.2), None),
-    "super_saiyan_blood": ("brown", 12, 1.8, 2.1, 18, ("gold", 2.8), None),
-    "primal_saiyan":      ("crimson", 12, 2.3, 2.1, 14, ("crimson", 3.4), None),
-    "primal_king":        ("royal", 14, 2.4, 2.1, 14, ("crimson", 3.8), ("gold", 4)),
+    "elite_saiyan":       ("dark", 12, 1.4, 2.4, 20, ("brown", 1.9), None),
+    "super_saiyan_blood": ("brown", 12, 1.8, 2.1, 18, ("gold", 2.3), None),
+    "primal_saiyan":      ("crimson", 12, 2.3, 2.1, 14, ("crimson", 2.8), None),
+    "primal_king":        ("royal", 13, 2.4, 1.9, 19, ("crimson", 3.0), ("gold", 4)),
     "half_saiyan":        ("tan", 9, 1.4, 1.7, 22, None, None),
 }
 
@@ -43,7 +43,9 @@ def geo(step):
         thick = t * (1 if i < n - 3 else 0.86)
         cubes = [cube((-thick / 2, 13 - thick / 2, z - 0.35), (thick, thick, ln + 0.7), col)]
         if rings and i % rings[1] == 2: cubes.append(cube((-thick / 2 - 0.2, 13 - thick / 2 - 0.2, z + 0.4), (thick + 0.4, thick + 0.4, 0.8), rings[0]))
-        if i == n - 1 and tuft: cubes.append(cube((-tuft[1] / 2, 13 - tuft[1] / 2, z + ln - 0.4), (tuft[1], tuft[1], tuft[1] * 0.9), tuft[0]))
+        if i == n - 1 and tuft: 
+            for k, (w, at, long) in enumerate(((1.0, 0.0, 0.8), (0.72, 0.8, 0.45), (0.4, 1.25, 0.35))):      # a brush that tapers to a point
+                w *= tuft[1]; cubes.append(cube((-w / 2, 13 - w / 2, z + ln - 0.4 + at * tuft[1]), (w, w, long * tuft[1]), tuft[0]))
         b = {"name": f"tail{i}", "pivot": [0, 13, round(z, 3)], "rotation": [angle, 0, 0], "cubes": cubes}
         if i: b["parent"] = f"tail{i - 1}"
         bones.append(b); z += ln

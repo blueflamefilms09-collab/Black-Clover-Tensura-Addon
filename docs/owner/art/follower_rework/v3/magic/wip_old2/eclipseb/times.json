@@ -1,0 +1,71 @@
+{
+ "totality_noon_without_sun": {
+  "len": 90,
+  "hits": [
+   28
+  ]
+ },
+ "totality_halfway_mirror": {
+  "len": 54,
+  "hits": [
+   14
+  ]
+ },
+ "totality_moonrise_steps": {
+  "len": 58,
+  "hits": [
+   16
+  ]
+ },
+ "totality_pale_tide_mending": {
+  "len": 66,
+  "hits": [
+   20
+  ]
+ },
+ "totality_gilded_orrery": {
+  "len": 62,
+  "hits": [
+   20,
+   25,
+   30,
+   34
+  ]
+ },
+ "totality_the_moon_comes_down": {
+  "len": 74,
+  "hits": [
+   34
+  ]
+ },
+ "totality_crownlight_sentence": {
+  "len": 76,
+  "hits": [
+   26
+  ]
+ },
+ "totality_coronal_throne": {
+  "len": 84,
+  "hits": [
+   22
+  ]
+ },
+ "totality_diamond_ring": {
+  "len": 70,
+  "hits": [
+   30
+  ]
+ },
+ "totality_day_given_back": {
+  "len": 78,
+  "hits": [
+   26
+  ]
+ },
+ "totality_two_skies_collide": {
+  "len": 84,
+  "hits": [
+   34
+  ]
+ }
+}

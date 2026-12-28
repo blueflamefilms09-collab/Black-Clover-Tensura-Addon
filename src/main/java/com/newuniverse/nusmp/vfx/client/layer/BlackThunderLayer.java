@@ -24,7 +24,7 @@ import java.util.Set;
 public final class BlackThunderLayer extends AbstractVfxLayer {
     public static final int GLOWS = 100, CAP = (OrderMesh.MAX_QUADS + GLOWS) * 4, FULL = 8;
     /** The older awakening and Fang are over sooner than the server times the new ones. */
-    private static final int BURST = 36, FANG = 18, STEP = 12, STRIKE = 14, REFLEX = 14, MARK = 18, CHARGE = 24;
+    private static final int BURST = 36, FANG = 18, STEP = 12, STRIKE = 14, REFLEX = 14, MARK = 18, CHARGE = 24, SHOUT = 30;
     private static final ResourceLocation SOLID = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/black_thunder_solid.png");
     private static final int CORE = 0xFF1B1030, RIM = BlackThunderTiger.RIM, HOT = 0xFFE9D4FF, GOLD = 0xFFFFC02E;
     private static final double SIMPLE_BEYOND_SQR = 48 * 48;
@@ -40,7 +40,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
 
     @Override public Set<VfxShape> shapes() {
         return EnumSet.of(VfxShape.BLACK_THUNDER_AURA, VfxShape.BLACK_THUNDER_BURST, VfxShape.BLACK_THUNDER_STEP, VfxShape.BLACK_THUNDER_FANG, VfxShape.BLACK_THUNDER_ARC,
-                VfxShape.CAT_REFLEX, VfxShape.CAT_SHADOW_PROWL, VfxShape.CAT_PREDATOR_MARK, VfxShape.CAT_STORM_CHARGE, VfxShape.CAT_CELESTIAL_ROAR, VfxShape.CAT_SOVEREIGN_DOMAIN, VfxShape.CAT_SOVEREIGN_STRIKE);
+                VfxShape.CAT_REFLEX, VfxShape.CAT_SHADOW_PROWL, VfxShape.CAT_PREDATOR_MARK, VfxShape.CAT_STORM_CHARGE, VfxShape.CAT_CELESTIAL_ROAR, VfxShape.CAT_SOVEREIGN_DOMAIN, VfxShape.CAT_SOVEREIGN_STRIKE, VfxShape.CAT_SWORD_BOND);
     }
 
     @Override public int hardVertexCap(VfxShape shape) { return ThunderFlow.takes(shape) ? FlowDraw.CAP : CAP; }
@@ -53,9 +53,9 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
-        if (ThunderFlow.render(inst, ctx, buf)) return;
+        if (ThunderFlow.render(inst, ctx, buf) || inst.shape == VfxShape.CAT_SWORD_BOND) return;      // the sword bond had no look before
         if ((inst.shape == VfxShape.CAT_SHADOW_PROWL || inst.shape == VfxShape.CAT_PREDATOR_MARK) && inst.payload.power() == 0) return;      // the older look has no first blow and no prey set free
-        if (inst.shape == VfxShape.CAT_STORM_CHARGE && inst.payload.power() < 0) return;                       // nor charges that lash out
+        if ((inst.shape == VfxShape.CAT_STORM_CHARGE || inst.shape == VfxShape.CAT_CELESTIAL_ROAR) && inst.payload.power() < 0) return;      // nor charges that lash out, nor chains
         int now = System.identityHashCode(ctx);                             // one context per frame
         if (now != frame) { frame = now; full = 0; }
         float age = inst.ageTicks(ctx.partialTick), p = inst.power;
@@ -76,7 +76,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
             case CAT_SHADOW_PROWL -> prowl(a, facing(inst, ctx, a, b), age, inst.duration, 1, inst.seed);      // its power is the seconds unseen
             case CAT_PREDATOR_MARK -> { if (age < MARK) mark(a, age, MARK, p); else inst.expire(); }        // the new look stays as long as the mark
             case CAT_STORM_CHARGE -> { if (age < CHARGE) charge(a, facing(inst, ctx, a, b), age, CHARGE, p, beat); else inst.expire(); }
-            case CAT_CELESTIAL_ROAR -> roar(a, facing(inst, ctx, a, b), age, inst.duration, p, inst.seed);
+            case CAT_CELESTIAL_ROAR -> { if (age < SHOUT) roar(a, facing(inst, ctx, a, b), age, SHOUT, p, inst.seed); }
             case CAT_SOVEREIGN_DOMAIN -> domain(a, age, inst.duration, p, beat);
             case CAT_SOVEREIGN_STRIKE -> { if (age < STRIKE) strike(a, age, STRIKE, p, beat, inst.seed); }
             default -> { }

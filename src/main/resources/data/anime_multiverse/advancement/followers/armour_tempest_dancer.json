@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/gift_tempest_dancer",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_tempest_dancer"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_tempest_dancer.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_tempest_dancer.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_tempest_dancer_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_tempest_dancer_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_tempest_dancer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_tempest_dancer"
+          }
+        ]
+      }
+    },
+    "have_follower_tempest_dancer_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_tempest_dancer_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_tempest_dancer_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_tempest_dancer_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_tempest_dancer_hood"
+    ],
+    [
+      "have_follower_tempest_dancer"
+    ],
+    [
+      "have_follower_tempest_dancer_leggings"
+    ],
+    [
+      "have_follower_tempest_dancer_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

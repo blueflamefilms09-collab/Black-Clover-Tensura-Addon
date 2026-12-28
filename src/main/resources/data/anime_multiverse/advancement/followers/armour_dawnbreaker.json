@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/dawnbreaker",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_dawnbreaker"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_dawnbreaker.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_dawnbreaker.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_dawnbreaker_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_dawnbreaker_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_dawnbreaker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_dawnbreaker"
+          }
+        ]
+      }
+    },
+    "have_follower_dawnbreaker_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_dawnbreaker_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_dawnbreaker_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_dawnbreaker_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_dawnbreaker_hood"
+    ],
+    [
+      "have_follower_dawnbreaker"
+    ],
+    [
+      "have_follower_dawnbreaker_leggings"
+    ],
+    [
+      "have_follower_dawnbreaker_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

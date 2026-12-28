@@ -26,5 +26,28 @@
   "ambient": "minecraft:crimson_spore",
   "light": -1,
   "sound": {"id": "minecraft:ambient.crimson_forest.mood", "volume": 0.5, "pitch": 1, "every": 6},
-  "danger": 1.15
+  "danger": 1.15,
+  "dress": {
+    "families": {},
+    "cloth": "red",
+    "glass": "red",
+    "lamp": "minecraft:shroomlight",
+    "vein": ["minecraft:nether_wart_block", 0.42],
+    "ground": ["minecraft:nether_wart_block", 0.24],
+    "heap": ["minecraft:nether_wart_block", "minecraft:nether_wart_block", 0.26],
+    "hang": ["minecraft:nether_wart_block", "minecraft:nether_wart_block", 6, 0.08],
+    "mist": "#4A0808",
+    "crest": {"body": "minecraft:red_concrete", "glow": "minecraft:shroomlight", "rows": [
+      "......#......",
+      ".....###.....",
+      ".....###.....",
+      "....#####....",
+      "...#######...",
+      "..####o####..",
+      "..###ooo###..",
+      "..####o####..",
+      "...#######...",
+      "....#####...."
+    ]}
+  }
 }

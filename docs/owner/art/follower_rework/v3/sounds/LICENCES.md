@@ -149,3 +149,11 @@ Licence: **public domain** (template "PD US NPS", read on the file's page on 202
 | raven_b | Common Raven Grand Teton National Park | National Park Service | https://commons.wikimedia.org/wiki/File:Common_Raven_Grand_Teton_National_Park.ogg | 4.5, .85 |
 
 Note for the next group: on 2026-12-28 freesound.org and bigsoundbank.com both ask automated tools (in robots.txt) not to fetch from them, so nothing was taken from there this time. New clips from there should be downloaded by a person.
+
+## Added for the 57 old attacks (`recipes_old1.py`, `ogg_old1/`)
+
+No new recording. The 57 files use only recordings of the tables above. New by calculation in `recipes_old1.py`: the Gjallarhorn (a war horn built from its own overtones). The phoenix's cry and the chick are the CC0 wolf howl of the first table, played faster; the wolf's growls and snaps are the CC0 tiger, slowed down. Nothing comes from a game, no AI generator and no paid service was used, nothing was uploaded, nothing was downloaded.
+
+## Added for the 60 attacks of round 2 (`recipes_old2.py`, `ogg_old2/`)
+
+No new recording. The 60 files of Hollow Star, World-Tree Guardian and Eclipse Queen use only recordings of the tables above (CC0, and none of the two public domain raven clips), plus low tones, reverb and stretched pads made by calculation. The growl of the grudge seed, of the stag, of the dark corona and of the throne is the CC0 tiger, slowed down. Nothing comes from a game, no AI generator and no paid service was used, nothing was uploaded, nothing was downloaded.

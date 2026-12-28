@@ -30,6 +30,7 @@ public final class FoundrySelfTests {
         SelfTests.register("foundry.ai", FoundrySelfTests::ai);
         SelfTests.register("foundry.spawn", FoundrySelfTests::spawn);
         SelfTests.register("foundry.encounters", s -> encounters());
+        SelfTests.register("foundry.fresh", FoundrySelfTests::fresh);
     }
 
     private static SelfTests.Result roster(MinecraftServer server) {
@@ -159,6 +160,46 @@ public final class FoundrySelfTests {
                 copy.discard();
             }
         }
+    }
+
+    /** 7.72.0: the six monsters with bodies of their own become somebody, are as wide as they look, and a wolf's pounce calls the wolves beside it. */
+    private static SelfTests.Result fresh(MinecraftServer server) {
+        ServerLevel level = SelfTests.mega(server);
+        if (level == null) return SelfTests.Result.fail("the Mega-Dungeon dimension is not loaded");
+        FoundryRoster r = FoundryData.roster();
+        List<net.minecraft.world.entity.Entity> made = new ArrayList<>();
+        try {
+            for (String id : FoundryRoster.FRESH.values()) {
+                FoundryDef d = r.byId(id);
+                FoundryMobEntity m = FoundryRegistry.MOB.get().create(level);
+                if (d == null || m == null) return SelfTests.Result.fail(id + " is not in the roster");
+                made.add(m);
+                m.setFoundry(d, 5);
+                if (!id.equals(m.foundryId()) || m.brain().abilities().size() != d.abilities().size()) return SelfTests.Result.fail(id + ": identity or abilities lost");
+                if (id.equals("swallower_slime") && m.getBbWidth() < 1.0f) return SelfTests.Result.fail("the slime's hitbox is " + m.getBbWidth() + " wide");
+            }
+            FoundryMobEntity[] pack = new FoundryMobEntity[2];
+            level.getChunk(0, 0);
+            net.minecraft.world.entity.animal.IronGolem prey = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(level);         // not a monster: the dungeon's own never hunt each other
+            if (prey == null) return SelfTests.Result.fail("the entity type does not create");
+            made.add(prey);
+            prey.moveTo(6.5, 200.0, 0.5, 0f, 0f);
+            for (int i = 0; i < 2; i++) {
+                pack[i] = FoundryRegistry.MOB.get().create(level);
+                made.add(pack[i]);
+                pack[i].setFoundry(r.byId(FoundryAbilityRunner.PACK), 5);
+                pack[i].moveTo(0.5, 200.0, 0.5 + i * 2, 0f, 0f);
+                level.addFreshEntity(pack[i]);
+                pack[i].setTarget(prey);
+            }
+            int leap = pack[0].brain().leap(pack[0].tickCount, FoundryAbilityRunner.situation(pack[0]));
+            if (leap < 0) return SelfTests.Result.fail("a wolf six blocks from its prey does not want to pounce");
+            FoundryAbilityRunner.callPack(pack[0], pack[0].brain().abilities().get(leap));
+            if (!pack[1].fx.packCall || pack[0].fx.packCall) return SelfTests.Result.fail("the pounce did not call the packmate (" + pack[0].fx.packCall + ", " + pack[1].fx.packCall + ")");
+        } finally {
+            for (net.minecraft.world.entity.Entity m : made) m.discard();
+        }
+        return SelfTests.Result.ok("six new monsters, their hitboxes, and the pack's call");
     }
 
     private static SelfTests.Result encounters() {

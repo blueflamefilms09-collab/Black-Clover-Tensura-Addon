@@ -20,6 +20,16 @@ public final class ShishouMeshDraw {
     /** Does the mesh exist (loaded once per resource reload)? */
     public static boolean available() { return WeaponRenderer.mesh(MESH) != null; }
 
+    /** The corners of the sword's faces, four in a row (x, y, z, u, v of 128, normal), and their picture: for the double of light of the Black Cat's sword bond ({@code vfx.client.flow.BondFlow}). */
+    public static java.util.List<float[]> quads(boolean glow) {
+        WeaponRenderer.Mesh m = WeaponRenderer.mesh(MESH);
+        return m == null ? java.util.List.of() : m.layers[glow ? WeaponRenderer.GLOW : WeaponRenderer.BODY];
+    }
+    public static net.minecraft.resources.ResourceLocation picture(boolean glow) {
+        WeaponRenderer.Mesh m = WeaponRenderer.mesh(MESH);
+        return m == null ? null : glow ? m.glowTex : m.tex;
+    }
+
     /** The length of the sword in blocks as drawn, or 0 when the mesh is missing. */
     public static float length() {
         WeaponRenderer.Mesh m = WeaponRenderer.mesh(MESH);

@@ -21,8 +21,10 @@ class ClassArmourFilesTest {
     void everySetIsComplete() throws Exception {
         JsonObject lang = JsonParser.parseString(Files.readString(ASSETS.resolve("lang/en_us.json"))).getAsJsonObject();
         String engravings = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/item/ArmorEngravings.java"));
-        assertEquals(18, ClassArmourRules.SETS.size());
-        assertEquals(18, ClassArmourRules.SETS.stream().map(ClassArmourRules.Set::bonus).distinct().count(), "each set has its own bonus");
+        assertEquals(48, ClassArmourRules.SETS.size());
+        assertEquals(30, ClassArmourRules.SETS.stream().map(ClassArmourRules.Set::bonus).distinct().count(), "a bonus nobody has, or a class outfit without its class's bonus");
+        Set<String> recipes = new java.util.HashSet<>();
+        for (var s : ClassArmourRules.SETS) assertTrue(recipes.add(JsonParser.parseString(Files.readString(DATA.resolve("anime_multiverse/recipe/" + s.id() + ".json"))).getAsJsonObject().get("key").toString()), s.id() + " is made of the same things as another set");
         for (var s : ClassArmourRules.SETS) {
             var geo = JsonParser.parseString(Files.readString(ASSETS.resolve("gacha_armour/class_" + s.id() + ".geo.json"))).getAsJsonObject().getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
             Set<String> bones = StreamSupport.stream(geo.getAsJsonArray("bones").spliterator(), false).map(b -> b.getAsJsonObject().get("name").getAsString()).collect(Collectors.toSet());
@@ -50,6 +52,16 @@ class ClassArmourFilesTest {
         assertEquals(0, ClassArmourRules.rage(1));
         assertEquals(1, ClassArmourRules.rage(.05));
         assertTrue(ClassArmourRules.rage(.3) > ClassArmourRules.rage(.6));
+    }
+
+    @Test
+    void everyThirdBlowCounts() {
+        assertEquals(1, ClassArmourRules.blow(0, 1000, false));
+        assertEquals(2, ClassArmourRules.blow(1, 20, true));
+        assertEquals(3, ClassArmourRules.blow(2, 60, true));
+        assertEquals(1, ClassArmourRules.blow(3, 20, true));
+        assertEquals(1, ClassArmourRules.blow(2, 61, true));
+        assertEquals(1, ClassArmourRules.blow(2, 20, false));
     }
 
     @Test

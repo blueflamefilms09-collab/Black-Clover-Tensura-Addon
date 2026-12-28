@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/stormcaller_regent",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_stormcaller_regent"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_stormcaller_regent.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_stormcaller_regent.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_stormcaller_regent_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_stormcaller_regent_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_stormcaller_regent": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_stormcaller_regent"
+          }
+        ]
+      }
+    },
+    "have_follower_stormcaller_regent_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_stormcaller_regent_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_stormcaller_regent_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_stormcaller_regent_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_stormcaller_regent_hood"
+    ],
+    [
+      "have_follower_stormcaller_regent"
+    ],
+    [
+      "have_follower_stormcaller_regent_leggings"
+    ],
+    [
+      "have_follower_stormcaller_regent_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

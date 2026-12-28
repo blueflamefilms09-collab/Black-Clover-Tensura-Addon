@@ -131,7 +131,7 @@ public class BowSizeTest {
     @Test
     void theGenesisBowAlreadyReadsInItsBand() throws IOException {
         for (String stage : new String[]{"", "_pull1", "_pull2", "_pull3"}) {
-            double len = length(RES.resolve("weapon_meshes_vu/starforged_aeon_bow" + stage + ".txt"));
+            double len = length(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("weapon_meshes_vu/starforged_aeon_bow" + stage + ".txt")));
             BowSize.Tier t = BowSize.tier("starforged_aeon_bow");
             assertTrue(len * BowSize.TP_SCALE >= t.min && len * BowSize.TP_SCALE <= t.max, "genesis starforged_aeon_bow" + stage + " reads " + f(len * BowSize.TP_SCALE));
             assertTrue(len * BowSize.FP_SCALE >= 0.9 && len * BowSize.FP_SCALE <= BowSize.FP_MAX_APPARENT, "genesis starforged_aeon_bow" + stage + " first person " + f(len * BowSize.FP_SCALE));

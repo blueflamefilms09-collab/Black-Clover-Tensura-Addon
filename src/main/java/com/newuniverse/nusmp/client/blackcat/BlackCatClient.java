@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -82,6 +83,11 @@ public final class BlackCatClient {
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Post r) -> com.newuniverse.nusmp.vfx.client.flow.ThunderFlow.giveBack());
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post t) -> tick());
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.sound.PlaySoundEvent s) -> {
+            if (s.getSound() == null || com.newuniverse.nusmp.vfx.SolidSpells.flowing()) return;
+            var now = s.getOriginalSound();
+            if (now.getLocation().getNamespace().equals(NUSMP.MODID) && now.getLocation().getPath().startsWith("black_cat.")) s.setSound(older(now.getLocation().getPath().substring(10), now.getX(), now.getY(), now.getZ()));
+        });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut out) -> { STEPS.clear(); SWAYS.clear(); pounce = 0; });
     }
 
@@ -159,6 +165,24 @@ public final class BlackCatClient {
     }
 
     /** The springs of every Black Cat in view, once per game tick. One further away or hidden loses its springs and starts again at rest. */
+    /** {@code visual.flowingMagic} off: the sound this skill had before it got its own; null = it had none. */
+    private static net.minecraft.client.resources.sounds.SoundInstance older(String name, double x, double y, double z) {
+        return switch (name) {
+            case "reflex" -> older(SoundEvents.PLAYER_ATTACK_SWEEP, 0.7f, 1.7f, x, y, z);
+            case "prowl" -> older(SoundEvents.ILLUSIONER_MIRROR_MOVE, 0.7f, 0.6f, x, y, z);
+            case "charge_1" -> older(SoundEvents.AMETHYST_BLOCK_CHIME, 0.6f, 0.95f, x, y, z);
+            case "charge_2" -> older(SoundEvents.AMETHYST_BLOCK_CHIME, 0.6f, 1.2f, x, y, z);
+            case "charge_3" -> older(SoundEvents.AMETHYST_BLOCK_CHIME, 0.6f, 1.45f, x, y, z);
+            case "lash_1", "lash_2", "lash_3" -> older(SoundEvents.LIGHTNING_BOLT_IMPACT, 0.4f, 1.7f, x, y, z);
+            case "domain" -> older(SoundEvents.LIGHTNING_BOLT_IMPACT, 0.35f, 1.5f, x, y, z);
+            case "roar" -> older(SoundEvents.RAVAGER_ROAR, 1.2f, 0.75f, x, y, z);
+            default -> null;
+        };
+    }
+    private static net.minecraft.client.resources.sounds.SoundInstance older(net.minecraft.sounds.SoundEvent s, float volume, float pitch, double x, double y, double z) {
+        return new net.minecraft.client.resources.sounds.SimpleSoundInstance(s, net.minecraft.sounds.SoundSource.PLAYERS, volume, pitch, net.minecraft.util.RandomSource.create(), x, y, z);
+    }
+
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.isPaused() || STEPS.isEmpty()) return;
@@ -176,6 +200,7 @@ public final class BlackCatClient {
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float swing, float swingAmount, float partial, float age, float yaw, float pitch) {
             Integer step = STEPS.get(p.getUUID());
+            if (step != null) com.newuniverse.nusmp.vfx.client.flow.BondFlow.plates(pose, buffers, light, p, getParentModel(), partial);      // Sword Armour
             if (step != null) { pose.pushPose(); getParentModel().body.translateAndRotate(pose); com.newuniverse.nusmp.vfx.client.flow.ThunderFlow.body(p, pose); pose.popPose(); }      // the tails of Storm Charge hang on it
             if (step == null || p.isInvisible() || !shown() || Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(p.position()) > 64 * 64) return;
             Parts parts = parts(step);

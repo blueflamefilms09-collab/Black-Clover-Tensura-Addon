@@ -38,5 +38,25 @@
   "ambient": "minecraft:cloud",
   "light": 2,
   "sound": {"id": "minecraft:entity.lightning_bolt.thunder", "volume": 0.2, "pitch": 1.3, "every": 14},
-  "danger": 1.0
+  "danger": 1.0,
+  "dress": {
+    "families": {},
+    "cloth": "light_blue",
+    "glass": "light_blue",
+    "lamp": "minecraft:ochre_froglight",
+    "vein": ["minecraft:light_blue_stained_glass", 0.14],
+    "ground": ["minecraft:light_blue_concrete", 0.18],
+    "heap": ["minecraft:white_wool", "minecraft:white_wool", 0.3],
+    "hang": ["minecraft:white_wool", "minecraft:white_wool", 3, 0.16],
+    "mist": "#9CC4EC",
+    "crest": {"body": "minecraft:yellow_concrete", "glow": "minecraft:ochre_froglight", "rows": [
+      "##.........##",
+      "####..o..####",
+      "#####ooo#####",
+      ".####ooo####.",
+      "..###.o.###..",
+      "....#...#....",
+      "......#......"
+    ]}
+  }
 }

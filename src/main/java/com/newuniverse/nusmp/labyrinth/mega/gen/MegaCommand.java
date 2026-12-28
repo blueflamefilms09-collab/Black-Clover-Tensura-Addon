@@ -84,6 +84,7 @@ public final class MegaCommand {
                 .then(Commands.argument("id", IntegerArgumentType.integer(0)).executes(ctx -> rooms(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "id")))));
         root.then(Commands.literal("pools").executes(ctx -> pools(ctx.getSource())));
         root.then(ClearanceCommand.node());                           // 1.107.0: /multiverse mega clearance [sector]
+        root.then(com.newuniverse.nusmp.labyrinth.mega.theme.ThemeLook.node());      // 7.80.0: /multiverse mega look <theme>
         return root;
     }
 

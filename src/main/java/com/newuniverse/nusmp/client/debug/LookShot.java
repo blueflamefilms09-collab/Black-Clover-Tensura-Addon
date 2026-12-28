@@ -35,7 +35,7 @@ final class LookShot {
     private static final boolean ICONS = false;
     private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress", "thornbow", "nightfall_huntress", "mistwalker", "abyss_harpooner", "ravenshot"};
     /** What this run looks at (the newest followers); empty = all of them. All 47 with their 100 moves take most of an hour. */
-    private static final java.util.Set<String> ONLY = java.util.Set.of("emberwing_knight", "frostweaver", "sunpetal_cleric", "ravenshot", "granite_warden", "tempest_dancer", "runebound_scholar");
+    private static final java.util.Set<String> ONLY = java.util.Set.of("hollow_star", "world_tree_guardian", "eclipse_queen", "fenrir", "grace_of_the_first_dawn");
     private static List<FollowerFx.Move> moves;
     private static int step = -1, part, bow;
 
@@ -129,7 +129,7 @@ final class LookShot {
             case 2 -> { ClientShot.shot(mc, "icons_new_2"); setting.set(false); return 40; }
             case 3 -> { ClientShot.shot(mc, "icons_old"); setting.set(true); return 40; }
             case 4 -> { ClientShot.shot(mc, "icons_new_again"); return 1; }
-            default -> { mc.setScreen(null); return 10; }
+            default -> { ClientShot.closeScreen(mc); return 10; }
         }
     }
 
@@ -172,7 +172,7 @@ final class LookShot {
         } else if (at - held.size() < keys) {
             int k = at - held.size();
             if (!shown) {
-                mc.setScreen(null);
+                ClientShot.closeScreen(mc);
                 mc.options.hideGui = false;
                 mc.gui.getChat().clearMessages(false);
                 server(mc, sp -> {

@@ -101,6 +101,8 @@ When the ledger is first made in a world older than two minutes, it waits for th
 ## The visit (`OrderDirector`, `OrderPlan`)
 One case at a time, a waiting list of 16 relic ids, 5 minutes cooldown per relic. Announcement "[Order] Two of <relic> cannot be." to the holder and ops; 6 s telegraph (spinning circle, closing ring, column of glyphs) 8 blocks from the holder; the God appears, reads (5 s, unhurtable), beams the duplicate to gold dust (2 s), every duplicate at the place is taken (re-judged at that moment: the valid copy is never taken), the holder gets a Notice of Order, it bows and leaves. A blow during reading/beam is remembered: the verdict is finished, then it fights (Decree of Binding, Writ of Light, Circle of Judgement; Erasure takes the duplicates of whoever struck it and ends the visit; forced after 75 s or at 35% health; hard limit 2 min). A creative holder never starts a fight. A holder who leaves the world or dimension calls the visit off. No loot; experience only.
 
+**Sync (7.82.1).** The game syncs only the menu that is open, and a client with another menu or the creative screen open ignores slot packets of its own inventory menu. So a change to a player's own inventory slot (`StackRefs.inventory`) sends one slot packet with container id -2, which writes straight into the client's inventory, and notes the slot as known to the client. Worst case: one packet to one player per stack taken or stamped, nothing per tick. Self-test `relic.order.worn_sync`.
+
 <!-- 3. The Djinn system -->
 
 # The Djinn system (relics/djinn, client/relics/djinn)

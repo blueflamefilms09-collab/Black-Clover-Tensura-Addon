@@ -82,6 +82,17 @@ public final class GeoDraw {
     private static final Quaternionf TURN = new Quaternionf();
     private static final float[] ROT = new float[3], POS = new float[3], SCL = new float[3];
 
+    /** One box of a root bone by itself, on the vanilla part it hangs on (the frame of {@link Space#PLAYER}): the plates of the sword bond fly one by one. */
+    public static void plate(PoseStack pose, VertexConsumer vc, GeoModelData m, GeoModelData.Bone b, GeoModelData.Cube c, int light, int overlay, int argb) {
+        pose.pushPose();
+        pose.translate(0f, 24f * PX, 0f);
+        pose.scale(PX, PX, PX);
+        pose.translate(b.px, -b.py, b.pz);
+        rotate(pose, b.rx, b.ry, b.rz);
+        cube(pose, vc, m, b, c, light, overlay, argb);
+        pose.popPose();
+    }
+
     // ================================================================ bones
     private static void bone(PoseStack pose, VertexConsumer vc, GeoModelData m, GeoModelData.Bone b, GeoModelData.Bone parent, GeoAnim.Clip clip,
                              float t, int light, int overlay, int argb) {
