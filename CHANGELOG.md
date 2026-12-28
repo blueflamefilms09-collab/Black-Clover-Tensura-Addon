@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.86.0: the Magic Knight robes as in Black Clover, one for every squad
+
+### Armour
+- **REPLACED (look only):** the robes of Black Bull, Golden Dawn, Silver Eagle, Crimson Lion and Coral Peacock are drawn after the series: short robes over plain clothes, the hood down the back, no horns or other headgear. The head piece pulls the hood up; Silver Eagle and Crimson Lion have no hood, so theirs shows nothing. New icons.
+- **NEW:** the robes of Blue Rose, Green Mantis, Purple Orca and Aqua Deer, and the robes of Asta, Noelle, Vangeance, Nozel, Fuegoleon, Charlotte, Jack the Ripper and the Magic Emperor: 12 sets, 48 pieces, each with set bonuses and engravings.
+- **NEW:** recipes for all 17 sets, three advancements (The Squads).
+- **FIXED:** a robe on an armour stand or a mob looks like the robe on a player.
+- **FIXED:** the boots of the 48 class armours and outfits had the same recipe as the hood, so only one of the two could be made. Boots are now made with the open side up.
+- **KEPT:** ids, armour and bonuses of the five older robes. Their look of before: `robes.squadLook` off in `anime_multiverse/flatprops-client.toml`.
+- Admins: `/classarmour give <player> <robe id|robes>`.
+- Cost: under 70 boxes for a whole set, nothing per tick beyond the once-a-second look at the robe that was there, no packets.
+
 ## 7.85.0: the Black Cat's own quest page, Djinn weapons held where you can see them
 
 ### Black Cat

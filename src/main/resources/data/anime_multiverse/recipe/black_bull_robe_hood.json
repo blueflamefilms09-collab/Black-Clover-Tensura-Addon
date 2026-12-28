@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:black_wool"
+    },
+    "T": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "MTM",
+    "M M"
+  ],
+  "result": {
+    "id": "anime_multiverse:black_bull_robe_hood",
+    "count": 1
+  }
+}

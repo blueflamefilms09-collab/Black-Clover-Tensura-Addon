@@ -3,6 +3,7 @@ A look is a function that returns a filled Armour; `python3 -B tools/armour/olde
 import os, sys
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); sys.path[:0] = [os.path.join(R, "npc_skin_guide/tools"), os.path.join(R, "tools/armour")]
 from skin_kit import Armour, ramp
+Armour.PIV = Armour.PIV | {"armorHoodDown": ("bipedBody", [0, 24, 0])}          # hides when the hood is up
 FACES = ("right", "front", "left", "back")
 
 

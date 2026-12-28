@@ -28,8 +28,8 @@ def mantle(a, m, t, front, arm=6, back=11, art=None, hem=None, sides=None, top=N
 def hood_down(a, m, e, inner=None):
     """The hood hanging behind the neck, open at the top, its edge round the neck."""
     i = inner or m
-    a.box("armorBody", [-3.5, 20.4, 3], [7, 3, 3], full(m, 7, 3, 3, top=[e * 7, e + i * 5 + e, i * 7], back=[m * 7, m * 7, "." + m * 5 + "."]), .1, [-10, 0, 0], [0, 23.5, 3], seed=7)
-    a.box("armorBody", [-4, 23, -2.5], [8, 1, 5], full(e, 8, 1, 5, top=[e * 8] + [e + "." * 6 + e] * 3 + [e * 8], bottom=["." * 8] * 5), .3, seed=8)
+    a.box("armorHoodDown", [-3.5, 20.4, 3], [7, 3, 3], full(m, 7, 3, 3, top=[e * 7, e + i * 5 + e, i * 7], back=[m * 7, m * 7, "." + m * 5 + "."]), .1, [-10, 0, 0], [0, 23.5, 3], seed=7)
+    a.box("armorHoodDown", [-4, 23, -2.5], [8, 1, 5], full(e, 8, 1, 5, top=[e * 8] + [e + "." * 6 + e] * 3 + [e * 8], bottom=["." * 8] * 5), .3, seed=8)
 
 
 def pin(a, x, y, art, z=-3.4, inf=0, seed=1):

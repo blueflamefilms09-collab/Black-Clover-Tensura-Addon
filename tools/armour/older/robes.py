@@ -13,7 +13,7 @@ def one(job):
     skin, d = skin_quads(player()), tempfile.mkdtemp(); o = Image.new("RGB", (3 * W, H + 20), (18, 18, 24)); ImageDraw.Draw(o).text((6, 5), title, fill=(240, 220, 150))
     def view(a, k, yaw): a.save(os.path.join(d, name)); o.paste(draw(skin + geo_quads(os.path.join(d, name + ".geo.json"), a.img), yaw, 10, 10, (W / 10, H / 10), (0, 16.5, 0)), (k * W, 20))
     a = make(); view(a, 0, 28); view(a, 1, 205)
-    if up: hood(a, *up); view(a, 2, 28)
+    if up: a.cubes["armorHoodDown"].clear(); hood(a, *up); view(a, 2, 28)
     else: view(a, 2, 90)
     return o
 

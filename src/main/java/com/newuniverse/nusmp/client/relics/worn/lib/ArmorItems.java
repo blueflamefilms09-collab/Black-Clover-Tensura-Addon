@@ -45,6 +45,7 @@ public final class ArmorItems {
     public static boolean isLibraryArmor(Item item) {
         if (!(item instanceof ArmorItem) || item instanceof RelicArmorItem
                 || item instanceof com.newuniverse.nusmp.gachaarmour.GachaArmourItems.GearItem) return false;             // follower and class armour bring their own worn model (GachaArmourClient)
+        if (item instanceof com.newuniverse.nusmp.item.RobeItem r && r.seriesLook()) return false;          // the robes of the series likewise (RobeWorn)
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         return id != null && "anime_multiverse".equals(id.getNamespace());
     }

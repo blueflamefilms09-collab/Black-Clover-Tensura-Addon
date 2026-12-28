@@ -44,11 +44,8 @@ public final class GachaArmourClient {
         com.newuniverse.nusmp.client.ClientExt.register(e, ext, items.toArray(new net.minecraft.world.item.Item[0]));      // 6.72.4: never crash the client start over an item somebody else already claimed
     }
 
-    static HumanoidModel<?> model(String npc, EquipmentSlot slot) {
-        String key = npc + "/" + slot;
-        HumanoidModel<?> m = MODELS.get(key);
-        if (m != null) return m;
-        String which = switch (slot) { case HEAD -> "head"; case CHEST -> "chest"; case LEGS -> "legs"; default -> "feet"; };
+    /** The bones of a humanoid with the pieces of one slot on them; null when the set has no files. */
+    static ModelPart root(String npc, String which) {
         GachaBodyParts.Parts p = GachaBodyParts.armourPiece(npc, which);
         if (p.tex() == null) return null;
         Map<String, ModelPart> root = new HashMap<>();
@@ -59,7 +56,18 @@ public final class GachaArmourClient {
         root.put("left_arm", holder(p.leftArm(), 5f, 2f, 0f));
         root.put("right_leg", holder(p.rightLeg(), -1.9f, 12f, 0f));
         root.put("left_leg", holder(p.leftLeg(), 1.9f, 12f, 0f));
-        m = new HumanoidModel<>(new ModelPart(List.of(), root));
+        return new ModelPart(List.of(), root);
+    }
+
+    static String which(EquipmentSlot slot) { return switch (slot) { case HEAD -> "head"; case CHEST -> "chest"; case LEGS -> "legs"; default -> "feet"; }; }
+
+    static HumanoidModel<?> model(String npc, EquipmentSlot slot) {
+        String key = npc + "/" + slot;
+        HumanoidModel<?> m = MODELS.get(key);
+        if (m != null) return m;
+        ModelPart root = root(npc, which(slot));
+        if (root == null) return null;
+        m = new HumanoidModel<>(root);
         MODELS.put(key, m);
         return m;
     }

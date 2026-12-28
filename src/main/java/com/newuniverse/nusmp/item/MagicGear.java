@@ -78,13 +78,19 @@ public final class MagicGear {
             case CORAL_PEACOCK -> m == MagicType.WATER || m == MagicType.ICE || m == MagicType.MIST ? 1 + el : 1;
             case SPADE -> 1 + scaled(p, NUConfig.GEAR_SPADE_DAMAGE.get() / 100.0);
             case DEVIL -> 1 + scaled(p, NUConfig.GEAR_DEVIL_DAMAGE.get() / 100.0);
-            default -> 1;
+            default -> k.types.contains(m) ? 1 + el : 1;
         };
     }
 
-    public static double costMult(Player p) { return robe(p) == RobeItem.Kind.HEART ? 1 - Math.min(0.9, scaled(p, NUConfig.GEAR_HEART_COST.get() / 100.0)) : 1; }
-    public static double cooldownMult(Player p) { return (robe(p) == RobeItem.Kind.DIAMOND ? 1 - Math.min(0.9, scaled(p, NUConfig.GEAR_DIAMOND_COOLDOWN.get() / 100.0)) : 1) * BossRelics.cooldownMult(p); }
-    public static double selfDamageMult(Player p) { return robe(p) == RobeItem.Kind.BLACK_BULL ? 1 - Math.min(1.0, scaled(p, NUConfig.GEAR_RECOIL_REDUCTION.get() / 100.0)) : 1; }
+    /** Does the worn robe give this: an older robe by its kind, a newer one by its second bonus? */
+    private static boolean gives(Player p, RobeItem.Kind older, RobeItem.Extra newer) {
+        RobeItem.Kind k = robe(p);
+        return k != null && (k == older || k.extra == newer);
+    }
+
+    public static double costMult(Player p) { return gives(p, RobeItem.Kind.HEART, RobeItem.Extra.COST) ? 1 - Math.min(0.9, scaled(p, NUConfig.GEAR_HEART_COST.get() / 100.0)) : 1; }
+    public static double cooldownMult(Player p) { return (gives(p, RobeItem.Kind.DIAMOND, RobeItem.Extra.COOLDOWN) ? 1 - Math.min(0.9, scaled(p, NUConfig.GEAR_DIAMOND_COOLDOWN.get() / 100.0)) : 1) * BossRelics.cooldownMult(p); }
+    public static double selfDamageMult(Player p) { return gives(p, RobeItem.Kind.BLACK_BULL, RobeItem.Extra.RECOIL) ? 1 - Math.min(1.0, scaled(p, NUConfig.GEAR_RECOIL_REDUCTION.get() / 100.0)) : 1; }
     public static void onCast(ServerPlayer p) {}
 
     // ---------------------------------------------------------------- per-second robe effects
@@ -100,7 +106,7 @@ public final class MagicGear {
             case JUNIOR -> NUConfig.GEAR_REGEN_JUNIOR.get();
             case SENIOR -> NUConfig.GEAR_REGEN_SENIOR.get();
             case SPADE -> -NUConfig.GEAR_SPADE_REGEN_PENALTY.get();
-            default -> 0;
+            default -> k.extra == RobeItem.Extra.REGEN ? NUConfig.GEAR_REGEN_JUNIOR.get() : 0;
         };
         regen *= setScale(p);
         if (ex != null && regen != 0) { ex.setMagicule(Math.max(0, Math.min(max, ex.getMagicule() + max * regen / 100.0))); ex.markDirty(); }
@@ -111,7 +117,10 @@ public final class MagicGear {
                 if (g.getOrCreateTag().getLong("DiveUntil") > p.level().getGameTime()) p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0, true, false));
             });
             case DEVIL -> devilCoat(p);
-            default -> {}
+            default -> {
+                var effect = k.extra == RobeItem.Extra.SPEED ? MobEffects.MOVEMENT_SPEED : k.extra == RobeItem.Extra.HASTE ? MobEffects.DIG_SPEED : k.extra == RobeItem.Extra.FIRE ? MobEffects.FIRE_RESISTANCE : null;
+                if (effect != null) p.addEffect(new MobEffectInstance(effect, 40, 0, true, false));
+            }
         }
     }
 
@@ -142,7 +151,7 @@ public final class MagicGear {
     private static boolean conducting;
 
     public static void onIncomingDamage(LivingIncomingDamageEvent e) {
-        if (e.getEntity() instanceof Player victim && robe(victim) == RobeItem.Kind.SILVER_EAGLE)
+        if (e.getEntity() instanceof Player victim && gives(victim, RobeItem.Kind.SILVER_EAGLE, RobeItem.Extra.GUARD))
             e.setAmount(e.getAmount() * (float) (1 - Math.min(0.9, scaled(victim, NUConfig.GEAR_EAGLE_REDUCTION.get() / 100.0))));
         if (e.getSource().getEntity() instanceof ServerPlayer holder && e.getSource().getDirectEntity() == holder
                 && !MagicWeaponItem.usableBy(holder.getMainHandItem(), holder)) {

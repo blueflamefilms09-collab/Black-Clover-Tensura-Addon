@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:oak_sapling"
+    },
+    "T": {
+      "item": "anime_multiverse:golden_dawn_mantle_boots"
+    }
+  },
+  "pattern": [
+    "M M",
+    "MTM"
+  ],
+  "result": {
+    "id": "anime_multiverse:vangeance_robe_boots",
+    "count": 1
+  }
+}
