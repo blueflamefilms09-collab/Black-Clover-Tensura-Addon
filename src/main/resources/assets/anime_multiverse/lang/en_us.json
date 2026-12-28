@@ -24394,5 +24394,17 @@
   "subtitles.anime_multiverse.follower.bow_rain_draw": "Crossbow is drawn",
   "subtitles.anime_multiverse.follower.bow_rain_loose": "Rain bolt flies",
   "subtitles.anime_multiverse.follower.bow_briar_draw": "Living bow draws",
-  "subtitles.anime_multiverse.follower.bow_briar_loose": "Thorn arrow flies"
+  "subtitles.anime_multiverse.follower.bow_briar_loose": "Thorn arrow flies",
+  "gamerule.animeMultiverseUseHearthguardOpenGrate": "Skill: Open the Grate",
+  "gamerule.animeMultiverseUseHearthguardKeeperOfTheHearth": "Skill: Keeper of the Hearth",
+  "gamerule.animeMultiverseUseThornbowBriarShot": "Skill: Briar Shot",
+  "gamerule.animeMultiverseUseThornbowWalkerOfTheHedge": "Skill: Walker of the Hedge",
+  "gamerule.animeMultiverseUseDuskMothLight": "Skill: Moth Light",
+  "gamerule.animeMultiverseUseDuskLastLightOfEvening": "Skill: Last Light of Evening",
+  "gamerule.animeMultiverseUseIronvineRiposte": "Skill: Thorn Riposte",
+  "gamerule.animeMultiverseUseIronvineTheIronGarden": "Skill: The Iron Garden",
+  "gamerule.animeMultiverseUseSparkwrightTestDischarge": "Skill: Test Discharge",
+  "gamerule.animeMultiverseUseSparkwrightUnlicensedGenius": "Skill: Unlicensed Genius",
+  "gamerule.animeMultiverseUseMistwalkerRainBolt": "Skill: Rain-Soaked Bolt",
+  "gamerule.animeMultiverseUseMistwalkerWhereTheFogGoes": "Skill: Where the Fog Goes"
 }
