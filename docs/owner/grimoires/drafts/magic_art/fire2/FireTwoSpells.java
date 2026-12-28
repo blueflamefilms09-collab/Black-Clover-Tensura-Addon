@@ -144,12 +144,17 @@ final class FireTwoSpells extends MagicArt {
             m.halo(px + sin(yaw) * 1.8f, py, pz + cos(yaw) * 1.8f, .6f, 1.2f, alpha(HOT, .45f * a));
             lick(m, px + sin(yaw) * 2.6f, py, pz + cos(yaw) * 2.6f, -cos(yaw) * .5f, .45f, sin(yaw) * .5f, .2f, a, t, 1);
         }
+        if (t > 1.5f && t < 9) {      // the crack of the bat: a wide ring of fire and a star of light
+            float e = ease((t - 1.5f) / 4), live = 1 - smooth((t - 5) / 4), q = .9f + 1.6f * e;
+            for (int i = 0, n = m.some(12, 7); i < n; i++) { float g = i * TAU / n + .2f, c = cos(g), s = sin(g); lick(m, 2.3f, -.3f + s * q, c * q, .3f, s * (i % 2 == 0 ? 1.1f : .7f), c * (i % 2 == 0 ? 1.1f : .7f), .34f, live, t + i, i + 60); }
+            ripple(m, 2.3f, -.3f, 0, 1, 0, 0, 2.6f, clamp((t - 1.5f) / 7), alpha(HOT, 1));
+        }
         float go = t - 1.5f; if (go < 0) return;
         for (int k = -1; k <= 1; k++) {
             float dz = .12f * k, l = (float) Math.sqrt(1 + dz * dz), far = 2.4f + go * 2.0f, d = Math.min(far, len), x = d / l, y = -.25f * (1 - clamp(d / 8)), z = dz * d / l + .25f * (1 - clamp(d / 4));
             float left = (1 - smooth((far - len) / 2.5f)) * out;
             if (left < .03f) continue;
-            float r = .66f * smooth(.3f + go / 2);
+            float r = .9f * smooth(.3f + go / 2);
             int n = 9;                                                          // the long tail
             for (int i = 0; i < n; i++) { float f = i / (n - 1f), q = Math.max(1.8f, d - (1 - f) * 6.5f); X[i] = q / l; Y[i] = -.25f * (1 - clamp(q / 8)) + .08f * sin(q * 1.7f + k) * (1 - f); Z[i] = dz * q / l + .1f * cos(q * 1.3f + k * 2) * (1 - f); W[i] = r * (.1f + 1.25f * f * f); }
             flow(m, n, left, t * .3f + k);
@@ -170,6 +175,7 @@ final class FireTwoSpells extends MagicArt {
         float R = 2.5f * p, e = t / dur, out = 1 - smooth((e - .75f) / .25f);
         scorch(m, 0, -1, 0, R * .8f * ease(t / 3), out);
         blast(m, 0, -.1f, 0, R, t, dur, -1, 5);
+        for (int i = 0; i < 3; i++) { float g = i * TAU / 3 + 1; lick(m, cos(g) * .3f, -.3f, sin(g) * .3f, cos(g) * .5f, R * (1.25f - .15f * i) * ease(t / 3), sin(g) * .5f, R * .2f, out * (1 - smooth((t - 9) / 6)), t + i, i + 70); }
         float f = 1 - clamp(t / 6);
         if (f > 0) for (int i = 0; i < 8; i++) { float g = i * TAU / 8, l = R * (i % 2 == 0 ? 1.5f : .8f) * ease(t / 2), c = cos(g), s = sin(g); m.facing(0, 0, 0, FACE); m.streak(STREAK, true, 0, 0, 0, (FACE[3] * c + FACE[6] * s) * l, (FACE[4] * c + FACE[7] * s) * l, (FACE[5] * c + FACE[8] * s) * l, .22f * R * f, alpha(HOT, f), alpha(GOLD, 0)); }
     }
@@ -216,11 +222,12 @@ final class FireTwoSpells extends MagicArt {
         blast(m, 0, 0, 0, R * .9f, t, Math.min(16, dur), -1, 11);
         float open = ease((t - 2) / 8);
         ground(m, 0, -.98f, 0, R * .8f * open, t, out);
+        for (int i = 0, n = m.some(7, 5); i < n; i++) { float g = i * TAU / n + t * .05f; lick(m, cos(g) * 1.1f, -1, sin(g) * 1.1f, cos(g) * .35f, (i % 2 == 0 ? 3.0f : 2.0f) * open * (.85f + .15f * sin(t * .6f + i)), sin(g) * .35f, .36f, out, t + i, i + 80); }      // the pillar of the two souls
         for (int k = 0; k < 3; k++) {                                                          // chains of fire clamp round the body
             float y = -.45f + .45f * k, r = mix(1.9f, .55f, ease((t - 3 - k) / 7)), spin = t * (k == 1 ? -.11f : .11f);
             if (t < 3 + k) continue;
             for (int i = 0; i < 17; i++) { float g = spin + i * TAU / 16; X[i] = cos(g) * r; Y[i] = y + .22f * sin(g + k * 2); Z[i] = sin(g) * r; }
-            chain(m, 17, 1.25f, 20, 0xFF5A1004, 0xFFFF8A18, 0xFFFFE890, frac(t * .05f), .1f, out);
+            chain(m, 17, 2.2f, 20, 0xFF5A1004, 0xFFFF8A18, 0xFFFFE890, frac(t * .05f), .1f, out);
         }
     }
 
@@ -460,28 +467,42 @@ final class FireTwoSpells extends MagicArt {
         for (int k = 0; k < 2; k++) {
             int n = 34;
             for (int i = 0; i < n; i++) {
-                float f = i / (n - 1f), x = mix(1.7f, end, f), g = x * 4.2f - t * .25f + k * PI, rad = .13f, q = clamp((x - 1.7f) / Math.max(.1f, len - 2.2f));
-                X[i] = x; Y[i] = -.45f * (1 - q) - .28f * sin(PI * q) + cos(g) * rad; Z[i] = .35f * (1 - q) + sin(g) * rad; W[i] = .12f * (.55f + .45f * clamp((x - 1.7f) / 2));
+                float f = i / (n - 1f), x = mix(1.7f, end, f), g = x * 4.2f - t * .25f + k * PI, rad = .13f + .42f * sin(PI * clamp((x - 1.7f) / Math.max(.1f, len - 2.2f))), q = clamp((x - 1.7f) / Math.max(.1f, len - 2.2f));
+                X[i] = x; Y[i] = -.45f * (1 - q) - .28f * sin(PI * q) + cos(g) * rad; Z[i] = .35f * (1 - q) + sin(g) * rad; W[i] = .21f * (.55f + .45f * clamp((x - 1.7f) / 2));
             }
             rimmed(m, n, 4, k == 0 ? 0xFFFF8A10 : 0xFFD83008, k == 0 ? 0xFFB02806 : 0xFF580A02, out);
         }
         for (int i = 1; i < 12; i++) { float f = i / 12f, x = mix(1.7f, end, f), q = clamp((x - 1.7f) / Math.max(.1f, len - 2.2f)); lick(m, x, -.45f * (1 - q) - .28f * sin(PI * q) + .1f, .35f * (1 - q), -.18f, .34f + .2f * rnd(i, 1), 0, .11f, out, t + i * 2, i); }
+        float spun = 1 - smooth((t - 9) / 6);
+        if (spun > .03f) {      // the loop of rope still whirling over the hand
+            float q = 2.0f * ease(t / 4) + .2f, turn = t * .75f; int n = 30;
+            for (int i = 0; i < n; i++) { float g = turn + i * TAU / (n - 3); X[i] = 2.1f + .25f * sin(g * 2); Y[i] = -.1f + sin(g) * q * .8f; Z[i] = cos(g) * q; W[i] = .17f; }
+            rimmed(m, n, 4, 0xFFFF8A10, 0xFFB02806, out * spun);
+            for (int i = 0; i < n; i++) { float g = turn + i * TAU / (n - 3), w = 1 + .1f * sin(i * 2.1f); X[i] = 2.1f - .25f * sin(g * 2); Y[i] = -.1f + sin(g) * q * .8f * w; Z[i] = cos(g) * q * w; W[i] = .1f; }
+            rimmed(m, n, 4, 0xFFD83008, 0xFF580A02, out * spun);
+            for (int i = 0; i < n; i += 3) lick(m, X[i], Y[i], Z[i], 0, sin(turn + i * TAU / 27 - 1) * .7f, cos(turn + i * TAU / 27 - 1) * .7f, .2f, out * spun, t + i, i + 90);
+        }
         if (wind <= 0) return;
         for (int k = 0; k < 2; k++) {                                                          // the coils that close round the body
             int n = 40;
             for (int i = 0; i < n; i++) {
-                float f = i / (n - 1f) * wind, g = PI + f * TAU * 3.25f + k * .55f, rad = .64f * tight;
-                X[i] = len + cos(g) * rad; Y[i] = -.72f + 1.32f * f + .13f * k + .05f * sin(g * 2); Z[i] = sin(g) * rad; W[i] = .125f;
+                float f = i / (n - 1f) * wind, g = PI + f * TAU * 3.25f + k * .55f, rad = .9f * tight;
+                X[i] = len + cos(g) * rad; Y[i] = -.72f + 1.32f * f + .13f * k + .05f * sin(g * 2); Z[i] = sin(g) * rad; W[i] = .19f;
             }
             rimmed(m, n, 4, k == 0 ? 0xFFFF8A10 : 0xFFD83008, k == 0 ? 0xFFB02806 : 0xFF580A02, out);
-            for (int i = 0; i < n; i++) W[i] = .2f;
-            for (int i = 0; i < n; i++) m.point(X[i], Y[i], Z[i], .22f, alpha(ORANGE, .5f * out));
+            for (int i = 0; i < n; i++) m.point(X[i], Y[i], Z[i], .3f, alpha(ORANGE, .5f * out));
             m.ribbon(FLAME, true, 5, -t * .12f);
         }
-        float kx = len - .62f * tight;                                                         // the knot, with its two loose ends
+        for (int k = -1; k <= 1; k += 2) {                                                     // two loose ends lash up over its head
+            int n = 14;
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f), up = f * 2.4f * wind; X[i] = len + .5f * sin(f * 6 - t * .4f + k) * f; Y[i] = .5f + up; Z[i] = k * (.6f + 1.3f * f * f) + .2f * sin(f * 9 - t * .5f) * f; W[i] = .17f * (1 - .75f * f); }
+            rimmed(m, n, 4, 0xFFFF8A10, 0xFFB02806, out);
+            lick(m, X[n - 1], Y[n - 1], Z[n - 1], 0, .8f, k * .25f, .2f, out * wind, t, k + 7);
+        }
+        float kx = len - .9f * tight;                                                         // the knot, with its two loose ends
         FlowSoft.lump(m, kx, -.1f, 0, .2f * wind * out, .78f, SOOT, 2, t);
         for (int k = -1; k <= 1; k += 2) lick(m, kx, -.1f, 0, -.35f, .45f * k, .3f * k, .17f, out * wind, t, k + 3);
-        for (int i = 0, n = m.some(10, 6); i < n; i++) { float g = i * TAU / n + t * .08f; lick(m, len + cos(g) * .65f * tight, -.6f + 1.1f * rnd(i, 4), sin(g) * .65f * tight, cos(g) * .2f, .5f, sin(g) * .2f, .14f, out * wind, t + i, i); }
+        for (int i = 0, n = m.some(10, 6); i < n; i++) { float g = i * TAU / n + t * .08f; lick(m, len + cos(g) * .9f * tight, -.6f + 1.1f * rnd(i, 4), sin(g) * .9f * tight, cos(g) * .3f, 1.1f, sin(g) * .3f, .24f, out * wind, t + i, i); }
         m.wave(len, 0, 0, 1, 0, 0, 1.3f, clamp((t - 10) / 8), GOLD);
     }
 
@@ -498,9 +519,14 @@ final class FireTwoSpells extends MagicArt {
         }
         for (int k = -1; k <= 1; k += 2) {                                                      // the two streaks from her legs
             int n = 12;
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f), x = mix(.3f, len, f * ease(t / 3)); X[i] = x; Y[i] = g + .38f + .3f * f + .09f * sin(x * 2.3f + k - t * .6f); Z[i] = k * (.34f + .1f * (1 - f)); W[i] = .03f + .22f * f; }
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f), x = mix(.3f, len, f * ease(t / 3)); X[i] = x; Y[i] = g + .38f + .3f * f + .09f * sin(x * 2.3f + k - t * .6f); Z[i] = k * (.85f + .35f * (1 - f)); W[i] = .03f + .36f * f; }
             flow(m, n, out, t * .3f + k);
         }
+        for (int i = 0, n = m.some(12, 8); i < n; i++) {                                          // the start: two fans of fire thrown out and back
+            float s = i % 2 == 0 ? 1 : -1, f = (i / 2) / 5f, live = 1 - smooth((t - 6 - f * 3) / 5);
+            lick(m, 1.6f + .4f * f, g, s * (.9f + .3f * f), -.5f - .4f * f, (2.3f - 1.3f * f) * ease(t / 3), s * (1.0f + 1.4f * f) * ease(t / 3), .42f, out * live, t + i, i + 30);
+        }
+        ripple(m, .8f, g + .15f, 0, 0, 1, 0, 3.0f, clamp(t / 8), alpha(HOT, 1));
         float home = ease((t - 2) / 3);                                                          // the base she slides into
         if (home <= 0) return;
         float s = 1.25f * home, x = len;
@@ -517,12 +543,12 @@ final class FireTwoSpells extends MagicArt {
         float go = ease(t / 3.5f), e = t / dur, out = 1 - smooth((e - .45f) / .55f), tip = mix(1.7f, len, go), y0 = -.35f, z0 = .28f;
         for (int o = 0; o < 3; o++) {                                                            // the cone the fist drives out
             float k = o == 0 ? 1 : o == 1 ? .72f : .4f; int c = o == 0 ? DEEP : o == 1 ? ORANGE : GOLD;
-            for (int i = 0; i < 6; i++) { float f = i / 5f; m.ring((tip - 1.5f) * f, .08f + 1.15f * k * f * (.6f + .4f * smooth(e * 2)), alpha(c, out * (1 - .55f * f * f) * (i == 0 ? .5f : 1))); }
+            for (int i = 0; i < 6; i++) { float f = i / 5f; m.ring((tip - 1.5f) * f, .08f + 1.75f * k * f * (.6f + .4f * smooth(e * 2)), alpha(c, out * (1 - .55f * f * f) * (i == 0 ? .5f : 1))); }
             m.turned(FLAME, o == 2, 1.5f, y0, z0, 1, -.0f - y0 / len, -z0 / len, 14, 3 + o, 1.2f, -t * .22f, o * .3f, .15f, EVEN);
         }
-        for (int i = 0, n = m.some(9, 6); i < n; i++) { float g = i * TAU / n, c = cos(g), s = sin(g); lick(m, mix(1.7f, tip, .72f), y0 * .3f + c * .55f * go, z0 * .3f + s * .55f * go, 1.0f * go, c * .55f, s * .55f, .24f, out, t + i, i); }
+        for (int i = 0, n = m.some(9, 6); i < n; i++) { float g = i * TAU / n, c = cos(g), s = sin(g); lick(m, mix(1.7f, tip, .72f), y0 * .3f + c * .55f * go, z0 * .3f + s * .55f * go, 1.3f * go, c * 1.05f, s * 1.05f, .34f, out, t + i, i); }
         for (int i = 0, n = m.some(18, 10); i < n; i++) {                                        // the cinders: chips of coal with a red heart
-            float f = ease(e * (1.4f + rnd(i, 1))), g = i * 2.4f, sp = .15f + .9f * rnd(i, 2), x = 1.7f + (len - .9f) * f * (.6f + .5f * rnd(i, 3)), y = y0 * (1 - f) + cos(g) * sp * f - .5f * e * e, z = z0 * (1 - f) + sin(g) * sp * f, s = .045f + .055f * rnd(i, 4), a = t * .7f + i;
+            float f = ease(e * (1.4f + rnd(i, 1))), g = i * 2.4f, sp = .25f + 1.5f * rnd(i, 2), x = 1.7f + (len - .9f) * f * (.6f + .5f * rnd(i, 3)), y = y0 * (1 - f) + cos(g) * sp * f - .5f * e * e, z = z0 * (1 - f) + sin(g) * sp * f, s = .06f + .08f * rnd(i, 4), a = t * .7f + i;
             box(m, x, y, z, s * cos(a), s * sin(a), 0, -s * sin(a), s * cos(a), 0, 0, 0, s, 0xFF120404, i % 3 == 0 ? 0xFFFF8A10 : 0xFF6A1808, 1 - smooth((e - .7f) / .3f));
         }
         for (int k = 0; k < 2; k++) ripple(m, mix(1.8f, len, .35f + .45f * k), y0 * .3f, z0 * .3f, 1, 0, 0, .9f + .5f * k, clamp((t - 1 - k * 1.5f) / 7), alpha(HOT, 1));
@@ -535,54 +561,59 @@ final class FireTwoSpells extends MagicArt {
         float way = dur * .72f, go = clamp(t / way), side = rnd((int) (len * 13), 3) * TAU, amp = 1.1f + 1.3f * rnd((int) (len * 17), 5), a = 1 - smooth((t - way) / (dur - way));
         int seed = (int) (len * 7);
         int n = 10;
-        for (int i = 0; i < n; i++) { float f = i / (n - 1f), g = Math.max(0, go - (1 - f) * .45f), bow = sin(PI * g); X[i] = mix(1.7f, len, g); Y[i] = -.3f * (1 - g) + Math.abs(cos(side)) * amp * bow; Z[i] = sin(side) * amp * bow * 1.3f; W[i] = .04f + .32f * f * f; }
+        for (int i = 0; i < n; i++) { float f = i / (n - 1f), g = Math.max(0, go - (1 - f) * .45f), bow = sin(PI * g); X[i] = mix(1.7f, len, g); Y[i] = -.3f * (1 - g) + Math.abs(cos(side)) * amp * bow; Z[i] = sin(side) * amp * bow * 1.3f; W[i] = .05f + .5f * f * f; }
         float x = X[n - 1], y = Y[n - 1], z = Z[n - 1], dx = x - X[n - 3], dy = y - Y[n - 3], dz = z - Z[n - 3], l = Math.max(1e-3f, len(dx, dy, dz));
         flow(m, n, a, t * .3f + seed);
-        ball(m, x, y, z, .5f, dx / l, dy / l, dz / l, a, t, seed);
+        ball(m, x, y, z, .75f, dx / l, dy / l, dz / l, a, t, seed);
         for (int i = 0, k = m.some(6, 4); i < k; i++) {                                          // the shot that flies with it
-            float g = i * TAU / k + t * .55f, r = .85f + .18f * sin(t * .4f + i);
+            float g = i * TAU / k + t * .55f, r = 1.45f + .25f * sin(t * .4f + i);
             float px = x - .2f * rnd(i, 1), py = y + cos(g) * r, pz = z + sin(g) * r;
             m.streak(STREAK, true, px - dx / l * .7f, py - dy / l * .7f, pz - dz / l * .7f, dx / l * .7f, dy / l * .7f, dz / l * .7f, .1f, alpha(CRIM, 0), alpha(GOLD, a));
-            FlowSoft.lump(m, px, py, pz, .2f * a, .85f, SOOT, i, t);
+            FlowSoft.lump(m, px, py, pz, .3f * a, .85f, SOOT, i, t);
         }
     }
     private void prison(MagicMesh m, float t, float dur, float p) {
-        float shut = ease(t / 4), e = t / dur, out = 1 - smooth((e - .8f) / .2f), R = .85f * p, boom = smooth((t - dur * .5f) / 2), top = 1.2f, drop = (1 - shut) * 2.2f;
+        float shut = ease(t / 4), e = t / dur, out = 1 - smooth((e - .8f) / .2f), R = 1.35f * p, boom = smooth((t - dur * .5f) / 2), top = 2.1f, drop = (1 - shut) * 2.2f;
         for (int k = 0; k < 8; k++) {                                                            // bars slam down
             float g = k * TAU / 8 + .2f, rad = R * (1 + 1.5f * boom * boom); int n = 5;
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f); X[i] = cos(g) * (rad + boom * f * .6f); Y[i] = -1 + f * (top + 1) + drop - boom * f * .5f; Z[i] = sin(g) * (rad + boom * f * .6f); W[i] = .085f * (1 - boom * .6f); }
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f); X[i] = cos(g) * (rad + boom * f * .6f); Y[i] = -1 + f * (top + 1) + drop - boom * f * .5f; Z[i] = sin(g) * (rad + boom * f * .6f); W[i] = .14f * (1 - boom * .6f); }
             rimmed(m, n, 4, 0xFFFF9414, 0xFF7A1002, out * (1 - boom));
-            lick(m, X[n - 1], Y[n - 1], Z[n - 1], 0, .55f, 0, .14f, out * (1 - boom), t + k, k);
+            lick(m, X[n - 1], Y[n - 1], Z[n - 1], 0, 1.1f, 0, .26f, out * (1 - boom), t + k, k);
         }
         for (int h = 0; h < 2; h++) {                                                            // the two hoops that hold them
-            float y = h == 0 ? -.62f : .85f;
-            if (boom < .7f && shut > .5f) hoop(m, 0, y + drop, 0, 0, 1, 0, R * (1 + 1.2f * boom), .07f, .1f, t * .03f, m.some(14, 10), 0xFF7A1002, 0xFFFFB020, out * (1 - boom));
+            float y = h == 0 ? -.5f : 1.6f;
+            if (boom < .7f && shut > .5f) hoop(m, 0, y + drop, 0, 0, 1, 0, R * (1 + 1.2f * boom), .12f, .18f, t * .03f, m.some(14, 10), 0xFF7A1002, 0xFFFFB020, out * (1 - boom));
         }
-        blast(m, 0, 0, 0, 1.9f * p, t - dur * .5f, dur * .5f, -1, 31);
+        blast(m, 0, .2f, 0, 2.4f * p, t - dur * .5f, dur * .5f, -1, 31);
         m.wave(0, -.92f, 0, 0, 1, 0, R * 2, clamp((t - 2) / 7), GOLD);
     }
 
-    // ------------------------------------------------------------------ Smoulder Veil: a hanging curtain of live coals and dim smoke that turns round you
+    // ------------------------------------------------------------------ Smoulder Veil: six hanging banners of dim fire with burning hems turn round you, under your eyes
     private void veil(MagicMesh m, float t, float dur) {
-        float a = smooth(t / 8) * (1 - smooth((t - dur + 14) / 14)), R = 1.15f;
-        int across = m.some(22, 14);
-        for (int row = 0; row < 4; row++) for (int k = 0; k <= across; k++) {                     // the dim cloth of smoke
-            float g = k % across * TAU / across + t * .028f, f = row / 3f, q = R * (1 + .08f * sin(g * 5 + t * .11f + f * 3)) - .06f * f;
-            m.node(cos(g) * q, .08f + 1.05f * f + .09f * sin(g * 3 - t * .09f) * f, sin(g) * q, k * .25f, f * .8f - t * .012f, alpha(row == 0 ? 0xFFC83008 : row == 1 ? 0xFF701408 : 0xFF2C0C0A, a * (row == 3 ? 0 : row == 2 ? .75f : .9f)));
-        }
-        m.net(FLAME, false, across + 1);
-        for (int k = 0, n = m.some(14, 9); k < n; k++) {                                           // the strands of coals
-            float g = k * TAU / n + t * .045f, top = 1.2f + .14f * sin(k * 2.7f);
-            for (int i = 0; i < 5; i++) { float f = i / 4f, sway = .09f * sin(t * .13f + k * 1.9f - f * 2.5f) * (1 - f), q = R + .06f + sway; X[i] = cos(g + sway) * q; Y[i] = top - f * (top - .14f) * (.75f + .25f * rnd(k, 2)); Z[i] = sin(g + sway) * q; m.point(X[i], Y[i], Z[i], .035f, alpha(f < .5f ? 0xFF8A1606 : ORANGE, a)); }
-            m.ribbon(STREAK, false, 1, t * .05f + k);
-            for (int i = 0; i < 5; i++) {
-                float f = i / 4f, sway = .09f * sin(t * .13f + k * 1.9f - f * 2.5f) * (1 - f), q = R + .06f + sway, y = top - f * (top - .14f) * (.75f + .25f * rnd(k, 2)), s = .037f + .028f * rnd(k * 7 + i, 3), glow = .5f + .5f * sin(t * .23f + k * 3.1f + i * 1.7f), c = cos(g + sway), d = sin(g + sway);
-                box(m, c * q, y, d * q, s * c, 0, s * d, 0, s, 0, -s * d, 0, s * c, blend(0xFF2A0604, CRIM, glow), blend(0xFF8A1E06, HOT, glow * glow), a);
-                if (glow > .7f) m.sprite(SOFT, true, c * q, y, d * q, .14f, 0, alpha(ORANGE, a * (glow - .5f)));
+        float a = smooth(t / 8) * (1 - smooth((t - dur + 14) / 14)), R = 1.55f;
+        for (int k = 0; k < 6; k++) {                                                              // the banners: arched at the top, hanging in two points
+            float from = k * TAU / 6 + t * .03f, wave = sin(t * .12f + k * 2.1f);
+            for (int row = 0; row < 4; row++) for (int i = 0; i <= 6; i++) {
+                float u = i / 6f, f = row / 3f, g = from + u * .52f, q = R * (1 + .16f * (1 - f) + .05f * sin(u * 7 + t * .14f + k)), top = 1.22f + .2f * sin(PI * u), low = .12f + .34f * Math.abs(sin(u * PI * 2)) + .08f * wave;
+                m.node(cos(g) * q, mix(low, top, f), sin(g) * q, u * .9f, f * .7f - t * .012f, alpha(row == 0 ? 0xFFFF7A0C : row == 1 ? 0xFFB82206 : row == 2 ? 0xFF70100A : 0xFF4A0C08, a * a * (row == 0 ? 1 : row == 1 ? .8f : .62f)));
             }
+            m.net(MOON, false, 7);
+            for (int o = 0; o < 2; o++) {                                                          // the burning hem and the gold rim
+                for (int i = 0; i <= 8; i++) {
+                    float u = i / 8f, g = from + u * .52f, q = R * (o == 0 ? 1.17f : 1.01f), y = o == 0 ? .12f + .34f * Math.abs(sin(u * PI * 2)) + .08f * wave : 1.24f + .2f * sin(PI * u);
+                    m.point(cos(g) * q, y, sin(g) * q, o == 0 ? .1f : .065f, alpha(o == 0 ? GOLD : ORANGE, a));
+                }
+                m.ribbon(RIBBON, false, 1, t * .05f + k);
+            }
+            for (int i = 0; i < 3; i++) { float g = from + i * .26f, q = R * 1.17f; lick(m, cos(g) * q, .16f + (i == 1 ? .02f : .3f), sin(g) * q, cos(g) * .25f, -.45f - .2f * rnd(k * 3 + i, 2), sin(g) * .25f, .17f, a, t + i + k, k * 3 + i); }
         }
-        for (int i = 0, n = m.some(10, 6); i < n; i++) { float g = i * TAU / n - t * .03f; lick(m, cos(g) * R, 0, sin(g) * R, 0, .26f + .12f * rnd(i, 5), 0, .12f, a, t + i, i); }
-        for (int i = 0, n = m.some(20, 8); i < n; i++) { float f = frac(t * .018f + rnd(i, 7)), g = rnd(i, 8) * TAU + t * .045f + f, q = R + .3f * f; m.sprite(SPARK, true, cos(g) * q, .2f + 1.2f * f, sin(g) * q, .055f, g * 3, alpha(GOLD, a * sin(PI * f))); }
+        for (int i = 0, n = m.some(12, 8); i < n; i++) {                                           // great live coals that circle outside it
+            float g = i * TAU / n - t * .05f, q = 2.05f + .2f * sin(i * 2.3f + t * .09f), y = .2f + 1.2f * rnd(i, 3) + .12f * sin(t * .2f + i), s = .07f + .06f * rnd(i, 4), glow = .5f + .5f * sin(t * .3f + i * 1.7f), c = cos(t * .2f + i), d = sin(t * .2f + i);
+            box(m, cos(g) * q, y, sin(g) * q, s * c, 0, s * d, 0, s * .8f, 0, -s * d, 0, s * c, blend(0xFF2A0604, CRIM, glow), blend(0xFFB02A06, HOT, glow * glow), a);
+            lick(m, cos(g) * q, y, sin(g) * q, sin(g) * .65f, .28f, -cos(g) * .65f, s, a, t + i, i + 120);
+        }
+        for (int i = 0, n = m.some(20, 8); i < n; i++) { float f = frac(t * .018f + rnd(i, 7)), g = rnd(i, 8) * TAU + t * .045f + f, q = R + .3f * f; m.sprite(SPARK, true, cos(g) * q, .2f + 1.8f * f, sin(g) * q, .08f, g * 3, alpha(GOLD, a * sin(PI * f))); }
+        m.wave(0, .06f, 0, 0, 1, 0, 2.6f, clamp(t / 12), alpha(ORANGE, a));
     }
 
     // ------------------------------------------------------------------ Purgatory: Cremation: the fire grows hotter second by second, red to gold to white, searing in pulses
@@ -631,14 +662,20 @@ final class FireTwoSpells extends MagicArt {
         }
         ball(m, 1.95f, y0, z0, .4f * ease(t / 2) * out, 1, 0, 0, out, t, 5);
         for (int i = 0; i < 3; i++) arc(m, 1.95f, y0, z0, 1.95f + .2f, y0 + .8f * cos(i * 2.1f + beat), z0 + .8f * sin(i * 2.1f + beat), 5, .35f, .025f, beat + i * 7, 1, out * .9f, 0xFF2448D0, 0xFF8AD0FF, 0xFFFFFFFF);
-        ripple(m, 2.6f, 0, 0, 1, 0, 0, 1.5f, clamp(t / 7), alpha(HOT, 1));
+        ripple(m, 2.6f, 0, 0, 1, 0, 0, 2.8f, clamp(t / 9), alpha(HOT, 1));
+        float mouth = 1 - smooth((t - 5) / 6);
+        if (mouth > .03f) for (int i = 0; i < 8; i++) {      // fire and lightning thrown out round the muzzle
+            float g = i * TAU / 8 + .2f, c = cos(g), s = sin(g), q = 2.4f * ease(t / 3);
+            if (i % 2 == 0) arc(m, 2.2f, c * .5f, s * .5f, 2.5f, c * q, s * q, 6, .5f, .06f, beat + i * 3, 1, mouth * out, 0xFF2448D0, 0xFF8AD0FF, 0xFFFFFFFF);
+            else lick(m, 2.3f, c * .6f, s * .6f, -.2f, c * q * .8f, s * q * .8f, .4f, mouth * out, t + i, i + 100);
+        }
         blast(m, len, 0, 0, 2.6f, t - 2.5f, dur - 2.5f, -1.5f, 41);
     }
 
     // ------------------------------------------------------------------ Excelitius Leonum: a lion of flame, the soul of a fallen comrade, runs its foe down (four of them)
     private void lionRun(MagicMesh m, float t, float dur, float len) {
         float way = dur * .8f, go = clamp(t / way), born = smooth(t / 2.5f), out = 1 - smooth((t - way) / (dur - way));
-        float size = .085f * (.45f + .55f * born), x = mix(3.4f, Math.max(3.6f, len - .9f), go * (.5f + .5f * go)), run = t * 1.25f, hop = Math.max(0, sin(run)) * .28f, y = -1.35f + hop;
+        float size = .125f * (.45f + .55f * born), x = mix(3.4f, Math.max(3.6f, len - .9f), go * (.5f + .5f * go)), run = t * 1.25f, hop = Math.max(0, sin(run)) * .28f, y = -1.35f + hop;
         float fore = sin(run + .6f), hind = sin(run + PI + .6f);
         PaintFigure.rest(); PaintFigure.bend(0, .14f * sin(run + 1.6f), 0, 0); PaintFigure.bend(1, -.12f * sin(run + 1.6f), 0, 0); PaintFigure.bend(2, .3f, 0, 0);
         PaintFigure.bend(3, -.65f * fore, 0, 0); PaintFigure.bend(4, -.65f * sin(run + .1f), 0, 0); PaintFigure.bend(5, -.6f * hind, 0, 0); PaintFigure.bend(6, -.6f * sin(run + PI + .1f), 0, 0); PaintFigure.bend(7, .3f * sin(run), .25f * sin(run * .6f), 0);
@@ -646,7 +683,7 @@ final class FireTwoSpells extends MagicArt {
         float s = size / .062f;
         for (int i = 0, n = m.some(5, 4); i < n; i++) {                                            // mane and back stream with fire
             float g = i / (float) (n - 1);
-            lick(m, x + (.3f - 1.6f * g) * s, y + (1.7f - .25f * g) * s, .28f * sin(i * 2.6f) * s, -(.7f + .5f * rnd(i, 1)) * s, .4f * s, .15f * sin(i * 2.6f), .18f * s, out * born, t + i, i);
+            lick(m, x + (.3f - 1.6f * g) * s, y + (1.7f - .25f * g) * s, .5f * sin(i * 2.6f) * s, -(.7f + .5f * rnd(i, 1)) * s, .55f * s, .6f * sin(i * 2.6f), .22f * s, out * born, t + i, i);
         }
         int n = 11;
         for (int i = 0; i < n; i++) { float f = i / (n - 1f), q = mix(1.9f, x - .9f * s, f); X[i] = q; Y[i] = -.75f + .22f * sin(q * 1.5f - t * .5f) * (1 - f); Z[i] = .15f * sin(q * 1.1f + t * .4f) * (1 - f); W[i] = .03f + .38f * f * f; }
@@ -661,8 +698,8 @@ final class FireTwoSpells extends MagicArt {
         for (int k = -1; k <= 1; k++) {
             float cut = ease((t - 1 - k * .7f - .7f) / 3.5f); if (cut <= 0) continue; int n = 10;
             for (int i = 0; i < n; i++) {
-                float f = i / (n - 1f) * cut, u = (-.95f + 1.7f * f + k * .52f) * p * 1.05f, v = (1.35f - 2.35f * f + .3f * sin(PI * f) + k * .14f) * p, w = .5f;
-                X[i] = FACE[3] * u + FACE[6] * v + FACE[0] * w; Y[i] = FACE[4] * u + FACE[7] * v + FACE[1] * w; Z[i] = FACE[5] * u + FACE[8] * v + FACE[2] * w; W[i] = .22f * p * sin(PI * (.04f + .92f * i / (n - 1f))) * (1 - .4f * e);
+                float f = i / (n - 1f) * cut, u = (-.95f + 1.7f * f + k * .62f) * p * 1.5f, v = (1.35f - 2.35f * f + .3f * sin(PI * f) + k * .14f) * p * 1.3f + .35f, w = .7f;
+                X[i] = FACE[3] * u + FACE[6] * v + FACE[0] * w; Y[i] = FACE[4] * u + FACE[7] * v + FACE[1] * w; Z[i] = FACE[5] * u + FACE[8] * v + FACE[2] * w; W[i] = .36f * p * sin(PI * (.04f + .92f * i / (n - 1f))) * (1 - .4f * e);
             }
             flow(m, n, out, t * .2f + k);
         }

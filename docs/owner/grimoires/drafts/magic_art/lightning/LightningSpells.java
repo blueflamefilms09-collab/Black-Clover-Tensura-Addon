@@ -109,30 +109,34 @@ final class LightningSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Chain Lightning: a chain of electric links that hops in an arc, and snaps shut round the foe
     private static void chainCast(MagicMesh m, float t, float dur, float len, float p) {
-        float go = clamp(t / 3f), on = fade(t, dur, 0.55f), k = 0.9f + 0.8f * p, step = 0.4f * k, high = Math.min(1.6f, 0.2f * len); int roll = (int) (t / 2);
-        int n = Math.max(3, Math.min(m.some(24, 10), Math.round(len / step))); float d = len / n;
+        float go = clamp(t / 3f), on = fade(t, dur, 0.55f), k = 1.2f + p, step = 0.4f * k, high = Math.min(1.6f, 0.2f * len), wide = Math.min(2.4f, 0.3f * len); int roll = (int) (t / 2);
+        int n = Math.max(4, Math.min(m.some(24, 10), Math.round(len / step))); float d = len / n;
         for (int i = 0; i < n; i++) {
             float f = (i + 0.5f) / n; if (f > go) break;
-            float x = f * len, y = 4 * f * (1 - f) * high, slope = 4 * (1 - 2 * f) * high / len, l = len(1, slope, 0), tx = 1 / l, ty = slope / l, a = d * 0.82f, b = 0.22f * k;
-            boolean flat = i % 2 == 0;
-            loop(m, x, y, 0, tx * a, ty * a, 0, flat ? 0 : -ty * b, flat ? 0 : tx * b, flat ? b : 0, 9, 0.14f, 0.042f * k, roll * 31 + i, CYAN, on * ((i + roll) % 5 == 0 ? 0.65f : 1));
+            float x = f * len, bow = 4 * f * (1 - f), y = bow * high, z = bow * wide, slope = 4 * (1 - 2 * f) / len, sy = slope * high, sz = slope * wide, l = len(1, sy, sz), tx = 1 / l, ty = sy / l, tz = sz / l, a = d * 0.82f, b = 0.26f * k;
+            boolean flat = i % 2 == 0; float side = len(tx, 0, tz);
+            loop(m, x, y, z, tx * a, ty * a, tz * a, flat ? -tz / side * b : -ty * b, flat ? 0 : tx * b, flat ? tx / side * b : 0, 9, 0.14f, 0.06f * k, roll * 31 + i, CYAN, on * ((i + roll) % 5 == 0 ? 0.65f : 1));
         }
-        float hx = go * len, hy = 4 * go * (1 - go) * high;
-        if (go < 1) ball(m, hx, hy, 0, 0.24f * k, t, 9, 3, 1); else { m.light(len, 0, 0, 0.9f * k * on, BLUE, on); sparks(m, len, 0, 0, 1.3f * k, clamp((t - 3) / (dur - 3)), 14, 3, WHITE, BLUE); }
-        ball(m, 0, 0, 0, 0.13f * k * clamp(1 - t / 4f), t, 3, 2, 1);
+        float hx = go * len, bow = 4 * go * (1 - go);
+        if (go < 1) ball(m, hx, bow * high, bow * wide, 0.3f * k, t, 9, 3, 1); else { m.light(len, 0, 0, 0.9f * k * on, BLUE, on); sparks(m, len, 0, 0, 1.3f * k, clamp((t - 3) / (dur - 3)), 14, 3, WHITE, BLUE); }
+        float o = 1 - smooth((t - 3) / 3f), r = 1.6f * (0.6f + 0.4f * ease(t / 3f));       // two huge links lock together before the hand
+        loop(m, 2.1f, 0, -0.55f, 0, r, 0, 0, 0, r * 0.65f, 14, 0.07f, 0.11f, roll * 3, CYAN, o);
+        loop(m, 2.1f, 0, 0.75f, 0, 0, r, 0.5f, r * 0.55f, 0, 14, 0.07f, 0.11f, roll * 3 + 1, CYAN, o);
     }
 
     private static void chainBurst(MagicMesh m, float t, float dur, float p) {
-        float in = ease(t / 3f), on = fade(t, dur, 0.55f), r = (2.6f - 1.5f * in) * (0.3f + p), out = smooth((t - 0.65f * dur) / (0.35f * dur)); r *= 1 + out * 0.7f; int roll = (int) (t / 2);
+        float in = ease(t / 3f), on = fade(t, dur, 0.55f), r = (3.4f - 1.9f * in) * (0.4f + p), out = smooth((t - 0.65f * dur) / (0.35f * dur)); r *= 1 + out * 0.7f; int roll = (int) (t / 2);
         for (int ring = 0; ring < 2; ring++) {
             float y = ring == 0 ? -0.25f : 0.35f, tilt = ring == 0 ? 0.28f : -0.34f; int links = 9;
             for (int i = 0; i < links; i++) {
                 float a = TAU * i / links + ring * 0.4f + t * (ring == 0 ? 0.09f : -0.09f), c = cos(a), s = sin(a), w = r * PI / links * 1.05f;
                 boolean flat = i % 2 == 0;
-                loop(m, c * r, y + c * r * tilt, s * r, -s * w, -s * w * tilt, c * w, flat ? c * 0.17f : 0, flat ? 0 : 0.17f, flat ? s * 0.17f : 0, 8, 0.18f, 0.03f, roll * 17 + i + ring * 40, CYAN, on);
+                loop(m, c * r, y + c * r * tilt, s * r, -s * w, -s * w * tilt, c * w, flat ? c * 0.26f : 0, flat ? 0 : 0.26f, flat ? s * 0.26f : 0, 8, 0.18f, 0.06f, roll * 17 + i + ring * 40, CYAN, on);
             }
         }
         for (int i = 0; i < 4; i++) { float a = i * PI / 2 + roll; arc(m, cos(a) * r, i % 2 == 0 ? -0.2f : 0.3f, sin(a) * r, 0, 0, 0, 6, 0.3f, 0.028f, roll * 7 + i, 1, on); }
+        for (int k = -1; k <= 1; k += 2)                                                    // two chains drop from above and pin it
+            for (int i = 0; i < 6; i++) { float f = (i + 0.5f) / 6f, x = k * (0.25f + 2.1f * f), y = 0.4f + 3.6f * f + (1 - in) * 2, b = 0.2f; boolean flat = i % 2 == 0; loop(m, x, y, 0, k * 0.21f, 0.36f, 0, flat ? 0 : -k * b * 0.86f, flat ? 0 : b * 0.5f, flat ? b : 0, 8, 0.16f, 0.055f, roll * 23 + i + k, CYAN, on); }
         m.light(0, 0, 0, 1.2f * on, BLUE, on * (1 - in * 0.5f));
     }
 
@@ -144,6 +148,11 @@ final class LightningSpells extends MagicArt {
         m.halo(mid + 12 * u, 0, 0, 0.3f, 1.1f * s, alpha(BLUE, 0.6f * on));
         for (int i = 0; i < 3; i++) beam(m, mid + (30 - i * 9) * u, 0, 0, mid + 36 * u, 0, 0, 0.09f * s, 0.01f, CYAN, i == 0 ? on : 0);
         float from = Math.max(1.6f, mid - 9 * s);
+        for (int k = -1; k <= 1; k += 2) {                                                 // wings of current swept back from the shaft
+            arc(m, mid + 12 * u, 0, 0, mid - 4 * u, 0.25f * s, k * 2.1f * s, 7, 0.2f, 0.09f, roll * 5 + k, 1, on);
+            arc(m, mid - 4 * u, 0.25f * s, k * 2.1f * s, Math.max(1.6f, mid - 30 * u), -0.1f, k * 1.2f * s, 6, 0.25f, 0.05f, roll * 7 + k, 1, on);
+        }
+        if (t < 6) { float o = 1 - smooth((t - 3) / 3f), r = 1.6f + 0.25f * t; for (int i = 0; i < 4; i++) { float a = i * PI / 2, b = a + PI / 2; arc(m, 2.0f, sin(a) * r * 1.15f, cos(a) * r, 2.0f, sin(b) * r * 1.15f, cos(b) * r, 5, 0.1f, 0.09f, roll + i, 1, o); } }
         for (int k = 0; k < 2; k++) {                                                      // the corkscrew
             for (int i = 0; i <= 20; i++) { float f = i / 20f, x = mix(from, mid + 14 * u, f), a = x * 2.1f - t * 1.3f + k * PI, q = (0.55f - 0.32f * f) * s * (0.85f + 0.3f * rnd(i + roll * 3, k)); m.point(x, cos(a) * q, sin(a) * q, 0.07f * s * f, alpha(k == 0 ? CYAN : BLUE, on * smooth(f * 3))); }
             m.ribbon(RIBBON, true, 2, 0.1f);
@@ -154,12 +163,12 @@ final class LightningSpells extends MagicArt {
     }
 
     private static void lanceBurst(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), o = ease(t / 4f), on = fade(t, dur, 0.4f), q = 2.5f * p;
-        for (int i = 0; i < 6; i++) {                                                      // six long blades of light: up, down, ahead, behind, both sides
-            float dx = i == 0 ? 1 : i == 1 ? -1 : 0, dy = i == 2 ? 1 : i == 3 ? -0.45f : 0, dz = i == 4 ? 1 : i == 5 ? -1 : 0, l = q * o * (i == 2 ? 1.25f : 1);
-            point3(m, dx * 0.1f, dy * 0.1f, dz * 0.1f, dx * l, dy * l, dz * l, 0.2f * p * on, 0.05f, 0.2f, 1, 4, t * 0.25f + 0.78f, BLUE, WHITE, on);
+        float e = clamp(t / dur), o = ease(t / 4f), on = fade(t, dur, 0.4f), q = 3.3f * p;
+        for (int i = 0; i < 8; i++) {                                                      // eight long blades of light: up, down, ahead, behind, both sides and the two shoulders
+            float dx = i == 0 ? 1 : i == 1 ? -1 : 0, dy = i == 2 ? 1 : i == 3 ? -0.45f : i > 5 ? 0.75f : 0, dz = i == 4 ? 1 : i == 5 ? -1 : i == 6 ? 0.8f : i == 7 ? -0.8f : 0, l = q * o * (i == 2 ? 1.35f : 1);
+            point3(m, dx * 0.1f, dy * 0.1f, dz * 0.1f, dx * l, dy * l, dz * l, 0.44f * p * on, 0.08f, 0.2f, 1, 4, t * 0.25f + 0.78f, BLUE, WHITE, on);
         }
-        for (int i = 0; i < 8; i++) { int roll = (int) (t / 2); float a = TAU * i / 8 + 0.39f; arc(m, 0, 0, 0, cos(a) * q * o * 0.8f, (i % 2 == 0 ? 0.6f : -0.3f) * q * o * 0.6f, sin(a) * q * o * 0.8f, 7, 0.3f * p, 0.035f * p, roll * 9 + i, 1, on); }
+        for (int i = 0; i < 8; i++) { int roll = (int) (t / 2); float a = TAU * i / 8 + 0.39f; arc(m, 0, 0, 0, cos(a) * q * o * 0.8f, (i % 2 == 0 ? 0.6f : -0.3f) * q * o * 0.6f, sin(a) * q * o * 0.8f, 7, 0.35f * p, 0.075f * p, roll * 9 + i, 1, on); }
         ripple(m, 0, -0.9f, 0, 0, 1, 0, q, clamp(t / 9f), BLUE); ball(m, 0, 0, 0, 0.55f * p * (1 - smooth(e * 2.2f)), t, 5, 3, 1); sparks(m, 0, 0, 0, q, e, 22, 9, WHITE, BLUE); m.light(0, 0, 0, 1.6f * p * (1 - e) * (1 - e), BLUE, 1 - e);
     }
 
@@ -170,20 +179,20 @@ final class LightningSpells extends MagicArt {
     }
 
     private static void pulsarCast(MagicMesh m, float t, float dur, float len, float p) {
-        float go = clamp(t / (dur * 0.95f)), x = 1.4f + (len - 1.4f) * go, r = 0.36f + 0.42f * p, on = 1 - smooth((t - dur + 1.5f) / 1.5f); int roll = (int) (t / 2);
-        ball(m, x, 0, 0, r, t, 11, 2, on);
-        jets(m, x, 0, 0, r * 3.6f, t * 1.15f, r * 0.34f, on);
-        loop(m, x, 0, 0, r * 0.45f, r * 1.8f * sin(t * 0.3f), r * 1.8f * cos(t * 0.3f), r * 1.9f, -r * 0.4f, 0, 14, 0.06f, 0.06f, roll, CYAN, on);
-        float from = Math.max(1.2f, x - 5);
-        beam(m, from, 0, 0, x - r, 0, 0, 0.005f, r * 0.2f, BLUE, on); arc(m, from, 0, 0, x - r, 0, 0, 12, 0.3f, 0.045f, roll * 7 + 2, 1, on);
-        for (int i = 1; i <= 3; i++) { float q = x - i * 1.3f; if (q > 1.5f) ripple(m, q, 0, 0, 1, 0, 0, r * (1.6f + i * 0.3f), i * 0.24f, BLUE); }
+        float go = clamp(t / (dur * 0.95f)), x = 2.4f + (len - 2.4f) * go, z = 2.0f * sin(PI * (0.12f + 0.88f * go)), r = 0.55f + 0.55f * p, on = 1 - smooth((t - dur + 1.5f) / 1.5f); int roll = (int) (t / 2);
+        ball(m, x, 0, z, r, t, 11, 2, on);
+        jets(m, x, 0, z, r * 4.8f * smooth(0.3f + t / 3f), t * 1.15f + 0.3f, r * 0.62f, on);
+        loop(m, x, 0, z, r * 0.45f, r * 1.8f * sin(t * 0.3f), r * 1.8f * cos(t * 0.3f), r * 1.9f, -r * 0.4f, 0, 14, 0.06f, 0.08f, roll, CYAN, on);
+        float from = Math.max(1.4f, x - 5), back = (from - 2.4f) / Math.max(1, len - 2.4f), bz = 2.0f * sin(PI * (0.12f + 0.88f * clamp(back))) * clamp((from - 1.4f) / 1.5f);
+        beam(m, from, 0, bz, x - r, 0, z, 0.01f, r * 0.3f, BLUE, on); arc(m, from, 0, bz, x - r, 0, z, 12, 0.45f, 0.06f, roll * 7 + 2, 1, on);
+        for (int i = 1; i <= 3; i++) { float q = x - i * 1.3f; if (q > 1.5f) ripple(m, q, 0, z, 1, 0, 0, r * (1.6f + i * 0.3f), i * 0.24f, BLUE); }
     }
 
     private static void pulsarBurst(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), q = 2.6f * p;
-        for (int i = 0; i < 3; i++) { float u = (t - i * 3) / 8f; if (u <= 0 || u >= 1) continue; float r = q * ease(u); m.orb(SOFT, false, 0, 0, 0, r, 0, alpha(DEEP, 0.55f * (1 - u)), RIM, 18); m.orb(FLAME, true, 0, 0, 0, r * 1.02f, i + t * 0.1f, alpha(CYAN, 1 - u * u), RIM, 18); loop(m, 0, 0, 0, r, 0, 0, 0, 0, r, 20, 0.07f, 0.12f * p, (int) t + i, BLUE, 1 - u * u); loop(m, 0, 0, 0, 0, r, 0, r * 0.7f, 0, r * 0.7f, 20, 0.05f, 0.07f * p, (int) t + i + 5, CYAN, 1 - u); }
+        float e = clamp(t / dur), q = 3.5f * p;
+        for (int i = 0; i < 3; i++) { float u = (t - i * 3) / 8f; if (u <= 0 || u >= 1) continue; float r = q * ease(u); m.orb(SOFT, false, 0, 0, 0, r, 0, alpha(DEEP, 0.9f * (1 - u)), RIM, 18); m.orb(FLAME, true, 0, 0, 0, r * 1.02f, i + t * 0.1f, alpha(CYAN, 1 - u * u), RIM, 18); loop(m, 0, 0, 0, r, 0, 0, 0, 0, r, 20, 0.07f, 0.22f * p, (int) t + i, BLUE, 1 - u * u); loop(m, 0, 0, 0, 0, r, 0, r * 0.3f, 0, r * 0.95f, 20, 0.05f, 0.18f * p, (int) t + i + 5, CYAN, 1 - u); }
         ball(m, 0, 0, 0, 0.5f * p * (1 - smooth(e * 1.8f)), t, 14, 4, 1);
-        jets(m, 0, 0, 0, q * 1.3f * ease(t / 4f), 1.3f + t * 0.35f, 0.3f * p * (1 - e), fade(t, dur, 0.5f));
+        jets(m, 0, 0, 0, q * 1.45f * ease(t / 4f), 1.3f + t * 0.35f, 0.55f * p * (1 - e), fade(t, dur, 0.5f));
         sparks(m, 0, 0, 0, q, e, 20, 4, WHITE, BLUE); m.light(0, 0, 0, 1.3f * p * (1 - e), BLUE, 1 - e);
     }
 
@@ -231,25 +240,26 @@ final class LightningSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Thunderbird Cavalry: a lightning bow flashes before you and blocky thunderbirds fly from it; each splits the sky where it lands
     private static void birdCast(MagicMesh m, float t, float dur, float len, float p) {
-        float go = clamp(t / dur), x = 2.2f + (len - 2.2f) * go, u = 0.052f + 0.026f * p, flap = 0.85f + 0.35f * sin(t * 1.5f + len), on = 1 - smooth((t - dur + 2) / 2); int roll = (int) (t / 2);
+        float go = clamp(t / dur), x = 2.2f + (len - 2.2f) * go, u = 0.088f + 0.032f * p, flap = 0.85f + 0.35f * sin(t * 1.5f + len), on = 1 - smooth((t - dur + 2) / 2); int roll = (int) (t / 2);
         float y = 0.12f * sin(t * 0.8f);
         PaintFigure.rest(); PaintFigure.bend(1, 0, 0, flap); PaintFigure.bend(2, 0, 0, -flap);
         BIRD.draw(m, x, y, 0, u, PI / 2, 0, -99, 99, 0.1f, alpha(WHITE, on));
         m.halo(x, y, 0, 0.3f, 18 * u, alpha(BLUE, 0.3f * on));
         for (int k = -1; k <= 1; k += 2) beam(m, Math.max(1.6f, x - 3.2f), y, k * 14 * u, x - 4 * u, y + sin(flap) * 12 * u, k * 16 * u, 0.004f, 0.04f, BLUE, on * 0.8f);
         arc(m, Math.max(1.6f, x - 4.5f), y, 0, x - 12 * u, y, 0, 10, 0.4f, 0.06f, roll * 3 + (int) len, 1, on);
-        if (t < 4) {                                                                       // the bow that loosed it
-            float o = 1 - t / 4;
-            for (int q = 0; q < 2; q++) { for (int i = 0; i <= 12; i++) { float a = -1.35f + 2.7f * i / 12, w = (q == 0 ? 0.1f : 0.04f) * (0.3f + cos(a)); m.point(1.7f + 0.5f * cos(a), 0, 1.3f * sin(a), w, alpha(q == 0 ? DEEP : CYAN, o)); } m.ribbon(q == 0 ? SOFT : RIBBON, q != 0, 1, 0.2f); }
-            arc(m, 1.82f, 0, -1.27f, 1.82f, 0, 1.27f, 8, 0.08f, 0.02f, roll, 1, o);
+        if (t < 7) {                                                                       // the great bow that loosed it, held aslant
+            float o = 1 - smooth((t - 4) / 3f);
+            for (int q = 0; q < 2; q++) { for (int i = 0; i <= 12; i++) { float a = -1.4f + 2.8f * i / 12, c = 2.5f * sin(a), b = 1.7f * cos(a) - 0.5f, w = (q == 0 ? 0.3f : 0.11f) * (0.3f + cos(a)); m.point(2.0f, c * 0.82f + b * 0.57f, -c * 0.57f + b * 0.82f, w, alpha(q == 0 ? DEEP : CYAN, o)); } m.ribbon(q == 0 ? SOFT : RIBBON, q != 0, 1, 0.2f); }
+            float c = 2.46f, b = -0.21f;
+            arc(m, 2.0f, -c * 0.82f + b * 0.57f, c * 0.57f + b * 0.82f, 2.0f, c * 0.82f + b * 0.57f, -c * 0.57f + b * 0.82f, 8, 0.08f, 0.05f, roll, 1, o);
         }
     }
 
     private static void birdBurst(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), on = fade(t, dur, 0.45f), q = 2.5f * p, up = clamp(t / 3f); int roll = (int) (t / 2);
-        arc(m, 0, -0.9f, 0, 0.3f, q * 3.2f, 0, 18, 0.9f * p, 0.17f * p, roll * 7, up, on);
-        for (int k = -1; k <= 1; k += 2) arc(m, 0.1f, q * 1.1f, 0, k * q * 1.1f, q * 2.6f, k * 0.5f, 8, 0.3f * p, 0.04f * p, roll * 3 + k, up, on);
-        for (int i = 0; i < 4; i++) { float a = i * PI / 2 + 0.78f; point3(m, 0, 0, 0, cos(a) * q * ease(t / 3f), 0.1f, sin(a) * q * ease(t / 3f), 0.14f * p * on, 0.03f, 0.25f, 0.4f, 4, 0, BLUE, WHITE, on); }
+        float e = clamp(t / dur), on = fade(t, dur, 0.45f), q = 1.4f + 2.2f * p, up = clamp(t / 3f); int roll = (int) (t / 2);
+        arc(m, 0, -0.9f, 0, 0.3f, q * 3.2f, 0, 18, 0.5f, 0.24f, roll * 7, up, on);
+        for (int k = -1; k <= 1; k += 2) { arc(m, 0, -0.6f, 0, k * q * 0.35f, q * 1.7f, k * q * 1.1f, 10, 0.4f, 0.14f, roll * 3 + k, up, on); arc(m, k * q * 0.2f, q * 0.9f, k * q * 0.6f, k * q * 0.9f, q * 1.1f, k * q * 1.2f, 6, 0.2f, 0.07f, roll * 5 + k, up, on); }
+        for (int i = 0; i < 4; i++) { float a = i * PI / 2 + 0.78f; point3(m, 0, 0, 0, cos(a) * q * ease(t / 3f), 0.1f, sin(a) * q * ease(t / 3f), 0.34f * p * on, 0.03f, 0.25f, 0.4f, 4, 0, BLUE, WHITE, on); }
         ripple(m, 0, -0.9f, 0, 0, 1, 0, q * 1.2f, clamp(t / 8f), BLUE); sparks(m, 0, 0, 0, q, e, 14, 6, WHITE, BLUE); m.light(0, 0, 0, 1.2f * p * (1 - e), BLUE, 1 - e);
     }
 
@@ -269,11 +279,11 @@ final class LightningSpells extends MagicArt {
     }
 
     private static void ragingClaw(MagicMesh m, float t, float dur, float p) {
-        float on = fade(t, dur, 0.45f), go = clamp(t / 3f), q = 1.8f * (0.4f + p); int roll = (int) (t / 2);
+        float on = fade(t, dur, 0.45f), go = clamp(t / 3f), q = 2.7f * (0.4f + p); int roll = (int) (t / 2);
         m.facing(0, 0, 0, FACE);
         for (int i = -1; i <= 1; i++) {                                                    // three gashes, like claws
             float sx = FACE[3], sz = FACE[5], o = i * 0.42f;
-            arc(m, -sx * q * 0.6f + sx * o, q * 0.75f, -sz * q * 0.6f + sz * o, sx * q * 0.6f + sx * o, -q * 0.55f, sz * q * 0.6f + sz * o, 6, 0.14f, 0.075f * (i == 0 ? 1.3f : 1), roll * 3 + i, go, on);
+            arc(m, -sx * q * 0.6f + sx * o, q * 0.75f, -sz * q * 0.6f + sz * o, sx * q * 0.6f + sx * o, -q * 0.55f, sz * q * 0.6f + sz * o, 6, 0.14f, 0.13f * (i == 0 ? 1.3f : 1), roll * 3 + i, go, on);
         }
         sparks(m, 0, 0, 0, q, t / dur, 12, 8, WHITE, BLUE); m.light(0, 0, 0, 0.9f * on, BLUE, on);
     }
@@ -322,28 +332,29 @@ final class LightningSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Lightning Surge: three afterimages of you streak to the foe, and a cross is cut into it
     private static void surgeCast(MagicMesh m, float t, float dur, float len, float p) {
-        float go = clamp((t + 0.8f) / 2.5f), s = 0.6f + 0.55f * p, u = s / 16f; int roll = (int) (t / 2);
-        beam(m, Math.max(1.0f, len * go - 9), -0.05f, 0, len * go, 0, 0, 0.01f, 0.13f * s, BLUE, fade(t, dur, 0.45f));
-        for (int k = -1; k <= 1; k += 2) beam(m, 0.8f, k * 0.45f * s, k * 0.25f, len * go, k * 0.12f, 0, 0.005f, 0.04f * s, CYAN, fade(t, dur, 0.3f));
-        for (int i = 0; i < 3; i++) {
-            float f = 0.28f + 0.3f * i, x = len * f, on = f <= go ? 1 - smooth((t - 2 - i * 1.3f) / (dur - 2.6f - i * 1.3f + 0.001f)) : 0;
-            if (on < 0.05f || x < 1.6f) continue;
+        float go = clamp((t + 0.8f) / 2.5f), s = 0.6f + 0.55f * p, u = s / 12.5f, on = fade(t, dur, 0.45f), px = 0.8f, pz = 0; int roll = (int) (t / 2);
+        for (int i = 0; i < 4; i++) {                                                      // the path of the dash, side to side
+            float f = i < 3 ? 0.22f + 0.27f * i : 1, x = Math.max(1.6f, len * f), z = i == 3 ? 0 : (i % 2 == 0 ? 1.5f : -1.5f), part = clamp((go * len - px) / Math.max(0.1f, x - px));
+            if (part > 0) { float ex = mix(px, x, part), ez = mix(pz, z, part); beam(m, px, -0.05f, pz, ex, -0.05f, ez, 0.07f * s, 0.14f * s, BLUE, on); arc(m, px, 0, pz, ex, 0, ez, 8, 0.4f, 0.05f, roll * 7 + i, 1, on); }
+            px = x; pz = z;
+            float left = f <= go && i < 3 ? 1 - smooth((t - 3 - i * 1.3f) / (dur - 3.6f - i * 1.3f + 0.001f)) : 0;
+            if (left < 0.05f) continue;
             float step = i % 2 == 0 ? 1 : -1;
             PaintFigure.rest(); PaintFigure.bend(2, -1.0f * step, 0, 0.2f); PaintFigure.bend(4, 1.0f * step, 0, -0.2f); PaintFigure.bend(3, 0.9f * step, 0, 0); PaintFigure.bend(5, -0.9f * step, 0, 0);
-            MAN.draw(m, x, -0.9f, 0, u, PI / 2, 0.55f, -99, 99, 0.1f, alpha(i == 2 ? WHITE : 0xFFB8D8FF, on * (0.55f + 0.2f * i)));
-            arc(m, x - 1.2f, 0.4f * step, 0, x + 0.6f, -0.2f * step, 0, 7, 0.4f, 0.035f, roll * 9 + i, 1, on);
+            MAN.draw(m, x, -0.9f, z, u, PI / 2, 0.55f, -99, 99, 0.1f, alpha(i == 2 ? WHITE : 0xFFB8D8FF, left * (0.65f + 0.17f * i)));
+            m.halo(x, 0, z, 0.3f, 1.2f * s, alpha(BLUE, 0.45f * left));
         }
-        arc(m, 0.8f, 0, 0, len * go, 0, 0, 14, 0.35f, 0.045f, roll * 7, 1, fade(t, dur, 0.4f));
     }
 
     private static void surgeBurst(MagicMesh m, float t, float dur, float p) {
-        float go = clamp(t / 2.5f), on = fade(t, dur, 0.45f), q = 1.2f + 1.4f * p;
+        float go = clamp(t / 2.5f), on = fade(t, dur, 0.45f), q = 2.1f + 1.7f * p;
         m.facing(0, 0, 0, FACE); float sx = FACE[3], sz = FACE[5];
         for (int k = -1; k <= 1; k += 2) {                                                 // the two strokes of the cross, the second a beat later
             float o = k < 0 ? go : clamp((t - 1.5f) / 2.5f); if (o <= 0) continue;
-            float ax = sx * k * q * 0.75f, ay = q * 0.7f, az = sz * k * q * 0.75f;
-            point3(m, -ax, -ay, -az, ax * 2 * o, ay * 2 * o, az * 2 * o, 0.45f * on, 0.01f, 0.5f, 0.35f, 4, 0, BLUE, WHITE, on);
-            beam(m, -ax, -ay, -az, -ax + ax * 2 * o, -ay + ay * 2 * o, -az + az * 2 * o, 0.04f, 0.1f, BLUE, on);
+            float ax = sx * k * q * 0.75f, ay = q * 0.72f, az = sz * k * q * 0.75f, up = 0.7f;
+            point3(m, -ax, up - ay, -az, ax * 2 * o, ay * 2 * o, az * 2 * o, 0.75f * on, 0.01f, 0.5f, 0.35f, 4, 0, DEEP, CYAN, on);
+            beam(m, -ax, up - ay, -az, -ax + ax * 2 * o, up - ay + ay * 2 * o, -az + az * 2 * o, 0.08f, 0.2f, BLUE, on);
+            arc(m, -ax, up - ay, -az, -ax + ax * 2 * o, up - ay + ay * 2 * o, -az + az * 2 * o, 9, 0.5f, 0.06f, (int) (t / 2) * 3 + k, 1, on);
         }
         ripple(m, 0, -0.9f, 0, 0, 1, 0, q, clamp(t / 8f), BLUE); sparks(m, 0, 0, 0, q, t / dur, 14, 5, WHITE, BLUE); m.light(0, 0, 0, 1.0f * on, BLUE, on);
     }
@@ -351,7 +362,7 @@ final class LightningSpells extends MagicArt {
     // ------------------------------------------------------------------ Thunderclap Crumbling Orb: claws of lightning gather a heavy cracked ball; it breaks into falling pieces with a clap
     private static void orbCast(MagicMesh m, float t, float dur, float len, float p) {
         float x = Math.min(len, 1.7f + 2.2f * t), r = (0.45f + 0.55f * p) * (0.55f + 0.45f * ease(t / 3f)), on = 1 - smooth((t - (len - 1.7f) / 2.2f) / 3f); int roll = (int) (t / 2);
-        if (t < 5) { float o = 1 - smooth((t - 2.5f) / 2.5f); for (int i = 0; i < 5; i++) { float a = -0.5f + i * 1.02f, c = cos(a), s = sin(a); arc(m, 1.3f, s * 0.5f, c * 0.5f, 2.3f, s * 1.25f, c * 1.25f, 4, 0.1f, 0.06f, roll + i, 1, o); arc(m, 2.3f, s * 1.25f, c * 1.25f, 3.3f, s * 0.3f, c * 0.3f, 4, 0.1f, 0.045f, roll + i + 9, 1, o); } }
+        if (t < 9) { float o = 1 - smooth((t - 6) / 3f); for (int i = 0; i < 5; i++) { float a = -0.5f + i * 1.256f, c = cos(a), s = sin(a); arc(m, 1.5f, s * 0.6f, c * 0.6f, 2.5f, s * 2.3f, c * 2.3f, 5, 0.12f, 0.11f, roll + i, 1, o); arc(m, 2.5f, s * 2.3f, c * 2.3f, 4.0f, s * 0.7f, c * 0.7f, 5, 0.12f, 0.08f, roll + i + 9, 1, o); } }
         ball(m, x, 0, 0, r, t, 31, 6, x < len ? 1 : 0);
         for (int i = 0; i < 3 && x < len; i++) { float a = t * 0.55f + i * 1.05f; loop(m, x, 0, 0, cos(a) * r * 1.04f, 0, sin(a) * r * 1.04f, 0, r * 1.04f, 0, 12, 0.13f, 0.055f, roll * 7 + i, WHITE, on); }   // the cracks over it
         float from = Math.max(1.3f, x - 7);
@@ -430,11 +441,11 @@ final class LightningSpells extends MagicArt {
     private static void tenjiCast(MagicMesh m, float t, float dur, float len, float p) {
         float go = clamp((t + 0.5f) / 2.5f), on = fade(t, dur, 0.55f), s = 0.35f + 0.55f * p, end = 1.8f + (len - 1.8f) * go; int roll = (int) (t / 2);
         float ring = fade(t, dur, 0.6f) * clamp((t + 1) / 2);
-        hexagon(m, 1.8f, 0, 0, 1, 0, 0, 0.75f * s, t * 0.25f, 0.04f, ring); hexagon(m, 1.8f, 0, 0, 1, 0, 0, 0.45f * s, -t * 0.3f, 0.028f, ring); hexagon(m, 2.3f, 0, 0, 1, 0, 0, 0.5f * s, t * 0.25f + 0.52f, 0.028f, ring);
-        beam(m, 1.8f, 0, 0, end, 0, 0, 0.17f * s, 0.24f * s, BLUE, on);
+        hexagon(m, 2.0f, 0, 0, 1, 0, 0, 1.65f * s, t * 0.25f, 0.09f, ring); hexagon(m, 2.0f, 0, 0, 1, 0, 0, 1.0f * s, -t * 0.3f, 0.065f, ring); hexagon(m, 2.7f, 0, 0, 1, 0, 0, 1.15f * s, t * 0.25f + 0.52f, 0.065f, ring);
+        beam(m, 1.8f, 0, 0, end, 0, 0, 0.28f * s, 0.4f * s, BLUE, on);
         int n = Math.max(20, Math.min(36, Math.round(len * 1.4f)));
         for (int k = 0; k < 2; k++) {
-            for (int i = 0; i <= n; i++) { float f = i / (float) n, x = mix(1.8f, end, f), a = x * 2.3f - t * 2.1f + k * PI, q = 0.6f * s * smooth(f * 5); m.point(x, cos(a) * q, sin(a) * q, 0.11f * s * smooth(f * 8), alpha(k == 0 ? GOLD : CYAN, on)); }
+            for (int i = 0; i <= n; i++) { float f = i / (float) n, x = mix(1.8f, end, f), a = x * 2.3f - t * 2.1f + k * PI, q = 0.95f * s * smooth(f * 5); m.point(x, cos(a) * q, sin(a) * q, 0.18f * s * smooth(f * 8), alpha(k == 0 ? GOLD : CYAN, on)); }
             m.ribbon(RIBBON, true, 3, 0.2f);
         }
         for (int i = 1; i <= 4; i++) { float x = 1.8f + i * (len - 1.8f) / 5f; if (x < end) ripple(m, x, 0, 0, 1, 0, 0, 1.2f * s, clamp((t - i * 0.5f) / 7f), GOLD); }
@@ -491,22 +502,23 @@ final class LightningSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Spark Shot: a small hard four-pointed spark with a comet tail; bursts into a spiny star
     private static void sparkCast(MagicMesh m, float t, float dur, float len, float p) {
-        float x = 1.2f + (len - 1.2f) * clamp(t / dur), r = (0.3f + 0.3f * p) * (1 + 0.15f * sin(t * 2.6f)) * (1 - smooth((t - dur + 1.5f) / 1.5f)); int roll = (int) (t / 2);
-        m.facing(x, 0, 0, FACE);
-        for (int i = 0; i < 4; i++) { float a = t * 0.7f + i * PI / 2, c = cos(a) * r * 2.8f, s = sin(a) * r * 2.8f; point3(m, x, 0, 0, FACE[3] * c + FACE[6] * s, FACE[7] * s, FACE[5] * c + FACE[8] * s, r * 0.5f, r * 0.45f, 0.1f, 0.4f, 4, 0, BLUE, WHITE, 1); }
-        ball(m, x, 0, 0, r, t, 71, 1, 1);
-        float from = Math.max(1f, x - 3.4f);
-        beam(m, from, 0, 0, x, 0, 0, 0.005f, r * 0.45f, BLUE, 1 - smooth((t - dur + 1.5f) / 1.5f));
-        for (int i = 0; i < 6; i++) { float f = frac(t * 0.17f + i / 6f), q = x - f * 3.4f; if (q < 1.4f) continue; float a = i * 2.4f + roll; m.streak(SPARK, true, q, cos(a) * f * 0.8f, sin(a) * f * 0.8f, 0.45f * (1 - f), 0, 0, 0.07f * (1 - f), alpha(BLUE, 0.3f), alpha(WHITE, 1 - f)); }
+        float go = clamp(t / dur), left = 1 - smooth((t - dur + 1.5f) / 1.5f), x = 2.4f + (len - 2.4f) * go, z = 1.9f * (float) Math.sqrt(1 - go), y = 0.45f * (1 - go), r = (0.62f + 0.3f * p) * (1 + 0.15f * sin(t * 2.6f)) * left; int roll = (int) (t / 2);
+        m.facing(x, y, z, FACE);
+        for (int i = 0; i < 4; i++) { float a = t * 0.7f + i * PI / 2, c = cos(a) * r * 2.3f, s = sin(a) * r * 2.3f; point3(m, x, y, z, FACE[3] * c + FACE[6] * s, FACE[7] * s, FACE[5] * c + FACE[8] * s, r * 0.5f, r * 0.45f, 0.1f, 0.4f, 4, 0, DEEP, CYAN, 1); }
+        ball(m, x, y, z, r, t, 71, 3, 1);
+        float from = Math.max(1.4f, x - 5), bz = 1.9f * (float) Math.sqrt(1 - clamp((from - 2.4f) / Math.max(1, len - 2.4f))) * clamp(from - 1.4f);
+        beam(m, from, y, bz, x, y, z, 0.01f, r * 0.55f, BLUE, left);
+        arc(m, from, y, bz, x, y, z, 10, 0.6f, 0.06f, roll * 3, 1, left);
+        for (int i = 0; i < 6; i++) { float f = frac(t * 0.17f + i / 6f), q = x - f * 3.4f; if (q < 1.6f) continue; float a = i * 2.4f + roll; m.streak(SPARK, true, q, y + cos(a) * f * 1.6f, z + sin(a) * f * 1.6f, 0.9f * (1 - f), 0, 0, 0.13f * (1 - f), alpha(BLUE, 0.3f), alpha(WHITE, 1 - f)); }
     }
 
     private static void sparkBurst(MagicMesh m, float t, float dur, float p) {
-        float o = ease(t / 3.5f), e = clamp(t / dur), on = fade(t, dur, 0.4f), q = 2.4f * p;
+        float o = ease(t / 3.5f), e = clamp(t / dur), on = fade(t, dur, 0.4f), q = 1 + 2.1f * p;
         for (int i = 0, n = m.some(20, 10); i < n; i++) {                                   // straight spines all round
-            float dx = way(i, n, 0), dy = way(i, n, 1), dz = way(i, n, 2), l = q * (0.6f + 0.55f * rnd(i, 3)) * o, in = q * 0.75f * smooth((t - 4) / (dur - 4));
-            if (l > in) point3(m, dx * in, dy * in, dz * in, dx * (l - in), dy * (l - in), dz * (l - in), 0.11f * on, 0.01f, 0.3f, 1, 3, i, DEEP, CYAN, on);
+            float dx = way(i, n, 0), dy = way(i, n, 1), dz = way(i, n, 2), l = q * (0.6f + 0.55f * rnd(i, 3)) * (1 + 0.5f * Math.max(0, dy)) * o, in = q * 0.75f * smooth((t - 4) / (dur - 4));
+            if (l > in) point3(m, dx * in, dy * in, dz * in, dx * (l - in), dy * (l - in), dz * (l - in), 0.27f * on, 0.01f, 0.3f, 1, 3, i, DEEP, CYAN, on);
         }
-        ball(m, 0, 0, 0, 0.36f * p * (1 - smooth(e * 1.6f)), t, 73, 3, 1); sparks(m, 0, 0, 0, q, e, 16, 23, WHITE, CYAN); m.light(0, 0, 0, 1.0f * p * (1 - e), BLUE, 1 - e);
+        ball(m, 0, 0, 0, 0.8f * p * (1 - smooth(e * 1.6f)), t, 73, 4, 1); ripple(m, 0, -0.9f, 0, 0, 1, 0, q, clamp(t / 9f), BLUE); sparks(m, 0, 0, 0, q, e, 16, 23, WHITE, CYAN); m.light(0, 0, 0, 1.0f * p * (1 - e), BLUE, 1 - e);
     }
 
     // ------------------------------------------------------------------ Volt Step: one huge sharp zigzag, the sign of lightning itself, drawn where you ran
@@ -530,7 +542,12 @@ final class LightningSpells extends MagicArt {
     // ------------------------------------------------------------------ Thunder Arrow: a true arrow of light (barbed head, feathered tail) that is already at the far end
     private static void arrowCast(MagicMesh m, float t, float dur, float len, float p) {
         float tip = Math.min(len, 3 + 8 * t), s = 0.95f + 0.7f * p, on = fade(t, dur, 0.6f), nock = tip - 3.4f * s; int roll = (int) (t / 2);
-        beam(m, 1.2f, 0, 0, Math.max(1.3f, nock), 0, 0, 0.01f, 0.11f * s, BLUE, fade(t, dur, 0.4f));
+        for (int i = 0; i < 3; i++) {                                                      // the loosing: three pairs of great chevrons thrown out to the sides
+            float u = t - i * 1.3f, o = 1 - smooth((u - 4) / 5f); if (u < -1 || o < 0.05f) continue;
+            float x = 2.2f + 2.3f * i, out = 0.7f + 1.7f * ease((u + 1) / 4f) - 0.2f * i, high = 1.7f - 0.3f * i;
+            for (int k = -1; k <= 1; k += 2) { arc(m, x, high, k * out, x, 0, k * (out + 1.3f), 3, 0.06f, 0.1f, roll + i, 1, o); arc(m, x, 0, k * (out + 1.3f), x, -high * 0.6f, k * out, 3, 0.06f, 0.1f, roll + i + 7, 1, o); }
+        }
+        beam(m, 1.2f, 0, 0, Math.max(1.3f, nock), 0, 0, 0.02f, 0.2f * s, BLUE, fade(t, dur, 0.4f));
         beam(m, nock, 0, 0, tip - 0.6f * s, 0, 0, 0.085f * s, 0.085f * s, CYAN, on);
         for (int i = 0; i < 4; i++) {
             float a = i * PI / 2 + 0.35f, c = cos(a), d = sin(a);
@@ -541,7 +558,7 @@ final class LightningSpells extends MagicArt {
         m.halo(tip - 0.4f * s, 0, 0, 0.3f, 1.1f * s, alpha(BLUE, 0.55f * on));
         arc(m, nock, 0, 0, tip, 0, 0, 10, 0.4f * s, 0.028f, roll * 7, 1, on);
         for (int i = 0; i < 3; i++) { float x = 4 + i * 6f; if (x < tip) ripple(m, x, 0, 0, 1, 0, 0, 0.95f * s, clamp((t - i) / 7f), CYAN); }
-        if (tip >= len) for (int i = 0; i < 5; i++) { float a = i * 1.26f; arc(m, len, 0, 0, len + 0.3f, cos(a) * 1.3f * s, sin(a) * 1.3f * s, 5, 0.25f, 0.03f, roll + i, 1, fade(t, dur, 0.4f)); }
+        if (tip >= len) for (int i = 0; i < 5; i++) { float a = i * 1.26f; arc(m, len, 0, 0, len + 0.3f, cos(a) * 2.2f * s, sin(a) * 2.2f * s, 7, 0.35f, 0.08f, roll + i, 1, fade(t, dur, 0.4f)); }
     }
 
     // ------------------------------------------------------------------ Lightning Stomp: a stamp; the ground breaks outward in a ring and current runs in the cracks
@@ -585,13 +602,14 @@ final class LightningSpells extends MagicArt {
     private static void barrageCast(MagicMesh m, float t, float dur, float len, float p) {
         float go = clamp(t / (0.7f * dur)), a = frac(len * 0.737f) * TAU, amp = 0.9f + Math.min(1.6f, len * 0.1f), cy = cos(a) * amp * 0.7f, cz = sin(a) * amp, on = 1 - smooth((t - 0.72f * dur) / (0.28f * dur)); int roll = (int) (t / 2);
         for (int o = 0; o < 2; o++) {                                                       // the hooked trail: a tight saw line along the curve
-            for (int i = 0; i <= 18; i++) { float f = go * (0.05f + 0.95f * i / 18f), w = sin(PI * f) * (1 - 0.35f * f), jag = o == 1 && i % 2 == 0 && i < 18 ? 0.14f : 0; m.point(f * len, cy * w + jag, cz * w - jag, (o == 0 ? 0.3f : 0.1f) * (i / 18f) * smooth(f * len / 2), alpha(o == 0 ? DEEP : CYAN, on)); }
+            for (int i = 0; i <= 18; i++) { float f = go * (0.05f + 0.95f * i / 18f), w = sin(PI * f) * (1 - 0.35f * f), jag = o == 1 && i % 2 == 0 && i < 18 ? 0.14f : 0; m.point(f * len, cy * w + jag, cz * w - jag, (o == 0 ? 0.55f : 0.18f) * (i / 18f) * smooth(f * len / 2), alpha(o == 0 ? DEEP : CYAN, on)); }
             m.ribbon(o == 0 ? SOFT : RIBBON, o != 0, o == 0 ? 0 : 2, 0.2f);
         }
         float f = go, w = sin(PI * f) * (1 - 0.35f * f), x = f * len, y = cy * w, z = cz * w, g = Math.min(0.999f, f + 0.04f), u = sin(PI * g) * (1 - 0.35f * g), dx = 0.04f * len, dy = cy * (u - w), dz = cz * (u - w), l = Math.max(1e-4f, len(dx, dy, dz));
         if (f >= 0.96f) { dx = len * 0.04f; dy = -cy * 0.08f; dz = -cz * 0.08f; l = Math.max(1e-4f, len(dx, dy, dz)); }
         dx /= l; dy /= l; dz /= l;
-        float s = 0.85f + 0.8f * p, k = clamp(x / 2.5f) * on;
+        float s = 1.45f + 1.0f * p, k = clamp(x / 2.5f) * on;
+        if (t < 5) arc(m, 1.3f, cy * 0.15f, cz * 0.15f, 2.4f, cy * 1.1f, cz * 1.1f, 6, 0.3f, 0.09f, roll, 1, 1 - smooth((t - 2) / 3f));
         point3(m, x, y, z, dx * 0.55f * s, dy * 0.55f * s, dz * 0.55f * s, 0.24f * s, 0.2f * s, 0.2f, 1, 4, t, BLUE, WHITE, k); point3(m, x, y, z, -dx * 0.95f * s, -dy * 0.95f * s, -dz * 0.95f * s, 0.24f * s, 0.2f * s, 0.15f, 1, 4, t, DEEP, CYAN, k);
         m.halo(x, y, z, 0.2f, 0.9f * s, alpha(BLUE, 0.6f * k));
         if (go >= 1) { sparks(m, len, 0, 0, 1.2f, clamp((t - 0.7f * dur) / (0.3f * dur)), 10, 29, WHITE, BLUE); for (int i = 0; i < 4; i++) { float b = i * PI / 2 + a; arc(m, len, 0, 0, len, cos(b) * 0.9f, sin(b) * 0.9f, 5, 0.2f, 0.028f, roll + i, 1, on); } }

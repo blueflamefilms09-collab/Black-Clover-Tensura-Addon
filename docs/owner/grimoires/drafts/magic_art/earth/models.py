@@ -126,9 +126,9 @@ for s, n in ((1, 'legR'), (-1, 'legL')):
 # ---------------------------------------------------------------- one claw of stone: it curves towards +z
 model('earth_claw')
 a = bone('base', -1, 0, 0, 0)
-dirt(a, 0, -4, 0, 9, 6, 9, mat='deep'); stone(a, 0, 0, 0, 7, 15, 7, mat='mud', art='dirt'); stone(a, 0, 3, -3.6, 3, 9, 2.6, rot=(-18, 0, 0), mat='rock'); stone(a, 0, 6, 0, 8, 3, 8, mat='deep')
+dirt(a, 0, -4, 0, 9, 6, 9, mat='deep'); stone(a, 0, 0, 0, 7, 15, 7, mat='rock'); stone(a, 0, 3, -3.6, 3, 9, 2.6, rot=(-18, 0, 0), mat='rock'); stone(a, 0, 6, 0, 8, 3, 8, mat='deep')
 m1 = bone('mid', a, 0, 14, 0)
-stone(m1, 0, 13, 0, 5.2, 14, 5.2, mat='deep'); stone(m1, 0, 11.8, 0, 6.6, 3.2, 6.6, mat='deep'); stone(m1, 0, 17, -3, 2, 7, 2, rot=(-35, 0, 0), mat='clay')
+stone(m1, 0, 13, 0, 5.2, 14, 5.2, mat='deep'); stone(m1, 0, 11.8, 0, 6.6, 3.2, 6.6, mat='deep'); stone(m1, 0, 17, -3, 2, 7, 2, rot=(-35, 0, 0), mat='rock')
 t1 = bone('tip', m1, 0, 26, 0)
 stone(t1, 0, 25, 0, 4, 9, 4, mat='rock'); stone(t1, 0, 24, 0, 5, 2.4, 5, mat='deep'); box(t1, 0, 33, .2, 3, 7, 3, 'fang'); box(t1, 0, 39.4, .9, 2, 6, 2, 'fang'); box(t1, 0, 44.6, 1.8, 1, 5, 1, 'fang')
 

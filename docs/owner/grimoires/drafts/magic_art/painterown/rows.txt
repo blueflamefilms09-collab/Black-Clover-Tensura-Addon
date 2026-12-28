@@ -1,0 +1,11 @@
+color_splash PAINT_SPLAT=zone*3
+ink_darts PAINT_STROKE=cast MAGIC_CIRCLE_EXPLOSION=frontburst*3.4
+canvas_screen PAINT_CAMO=frontburst
+gloss_slide PAINT_TRAIL=cast
+wet_paint PAINT_SPLAT=zone*3:60!
+vague_azur PAINT_TRAIL=cast
+etincelle_rouge PAINTING_FX1=cast PAINTING_FX3=burst
+verdure_embrace ELF_CIRCLE=zone*3
+pigment_storm PAINTING_FX2=zone
+gallery_of_giants PAINT_BEAST=front*3
+painted_menagerie PAINT_EMERGE=hide +front*2:30

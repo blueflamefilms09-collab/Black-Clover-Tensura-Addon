@@ -1,0 +1,18 @@
+kamaitachi +cast@24*1:16
+spirit_storm WIND_TORNADO=zone
+towering_tornado WIND_TORNADO=zone
+slicing_wind_emperor WIND_EMPEROR=cast
+spirit_of_zephyr WIND_ZEPHYR=zone
+slicing_wind_emperor_wintry_wind WIND_SLASH=cast!
+tornado_fang WIND_GALE=cast WIND_TORNADO=hide
+sylphs_breath WIND_GALE=cast FX_WIND_GUST=hide WIND_RING=hide
+spirits_hushed_dance WIND_ZEPHYR=zone SPIRIT_AURA=hide WIND_RING=hide
+liable_tempest WIND_TORNADO=zone WIND_RING=hide
+gale_white_bow WIND_SLASH=cast WIND_GALE=hide
+swift_white_hawk WIND_GALE=cast WIND_SLASH=hide
+heavenly_wind_ark WIND_TORNADO=hide WIND_RING=hide WIND_ZEPHYR=hide +cast@10*1:60
+wind_blades_shower WIND_RING=zone WIND_SLASH=hide
+spirit_of_boreas WIND_RING=zone:30 FX_SPIRIT_NOVA=hide WIND_TORNADO=hide
+spirit_of_euros WIND_GALE=cast
+spirit_of_notos WIND_RING=zone*3.125
+saint_spirit_of_zephyr WIND_TORNADO=zone*3:34

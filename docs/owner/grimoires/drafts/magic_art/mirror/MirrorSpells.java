@@ -153,10 +153,10 @@ final class MirrorSpells extends MagicArt {
     private static void reflectRay(MagicMesh m, float t, float dur, float L, float p) {
         float open = ease(t / 2.2f), left = 1 - smooth((t - dur + 4) / 4), go = smooth((t - 1) / 3.5f), x = 0.2f, y = 0.55f * p, z = 1.05f * p;
         float dx = L - x, dy = -y, dz = -z, l = len(dx, dy, dz); dx /= l; dy /= l; dz /= l;
-        mirror(m, x, y, z, dx, dy, dz, 0.72f * p * open * (0.6f + 0.4f * left), 0, true, left, 1);
+        mirror(m, x, y, z, dx, dy, dz, 1.15f * p * open * (0.6f + 0.4f * left), 0, true, left, 1);
         glint(m, x + dx * 0.15f, y, z, 1.6f * p * (1 - 0.6f * smooth(t / 8)), open * left);
         ripple(m, x + 0.2f, 0.1f, 0.3f, 1, 0, 0, 1.9f * p, t / 7f, VIOLET);
-        float g = l * go, r = 0.28f * p * (0.4f + 0.6f * left) * smooth(go * 4);
+        float g = l * go, r = 0.5f * p * (0.4f + 0.6f * left) * smooth(go * 4);
         ray(m, x + dx * 0.05f, y + dy * 0.05f, z + dz * 0.05f, x + dx * g, y + dy * g, z + dz * g, r, t, left);
         for (int i = 0, n = m.some(4, 2); i < n; i++) { float k = frac(t * 0.11f + i / (float) n) * g; hoop(m, x + dx * k, y + dy * k, z + dz * k, dx, dy, dz, 2.0f * r + 0.05f, 0.022f * p, 0.022f * p, 0, 12, VIOLET, WHITE, left * go); }
         if (go >= 1) { float e = clamp((t - 4.5f) / (dur - 4.5f)); splash(m, L, 0, 0, -0.4f, 1.3f * p, e, 10); ripple(m, L, 0, 0, dx, dy, dz, 1.5f * p, e * 1.2f, VIOLET); glint(m, L - 0.3f, 0, 0, 1.2f * p, left); }
@@ -180,14 +180,15 @@ final class MirrorSpells extends MagicArt {
 
     /** Mirrors Slash: a blade-edged mirror spins out flat like a thrown disc, leaving crescent cuts, and crosses two slashes where it ends. */
     private static void slash(MagicMesh m, float t, float dur, float L, float p) {
-        float f = ease(t / (0.8f * dur)), x = L * f, left = 1 - smooth((t - dur + 3) / 3), s = 0.075f * p, spin = t * 1.45f;
+        float f = ease(t / (0.8f * dur)), x = L * f, left = 1 - smooth((t - dur + 3) / 3), s = 0.11f * p, spin = t * 1.45f;
+        ripple(m, 1.6f, -0.2f, 0, 1, 0, 0, 2.6f * p, t / 7f, VIOLET);
         PaintFigure.rest(); BLADE.draw(m, x, -0.35f, 0, s * ease(t / 2), spin, PI / 2 - 0.62f, -99, 99, 0.1f, tone(left));
         for (int k = 0; k < 2; k++) {                                                       // the arcs its edges cut
             for (int i = 0; i <= 10; i++) { float a = spin + k * PI - i * 0.22f, q = 17 * s; m.point(x + sin(a) * q, -0.35f, cos(a) * q, 0.16f * p * (1 - i / 10f), alpha(i < 4 ? WHITE : VIOLET, left * (1 - i / 11f))); }
             m.blade(RIBBON, false, 0, 0.5f, 0, 0, 1);
         }
         for (int o = 0; o < 2; o++) {                                                      // the crescent it throws ahead, wide as a man's arms
-            for (int i = 0; i <= 12; i++) { float u = i / 6f - 1, k = 1 - u * u; m.point(x + 0.5f * k * p, -0.35f + u * 0.55f * p, u * 1.7f * p * ease(t / 3), (o == 0 ? 0.62f : 0.17f) * p * k + 0.005f, alpha(o == 0 ? VIOLET : WHITE, left * (o == 0 ? 0.7f : 1))); }
+            for (int i = 0; i <= 12; i++) { float u = i / 6f - 1, k = 1 - u * u; m.point(x + 0.5f * k * p, -0.35f + u * 1.25f * p, u * 1.9f * p * ease(t / 3), (o == 0 ? 0.9f : 0.3f) * p * k + 0.005f, alpha(o == 0 ? VIOLET : WHITE, left * (o == 0 ? 0.7f : 1))); }
             m.ribbon(o == 0 ? SOFT : RIBBON, false, 0, 0.5f);
         }
         for (int k = -1; k < 2; k += 2) cut(m, x * 0.5f, -0.35f + k * 0.5f * p, k * 1.5f * p, x * 0.5f, 0, 0, 0.09f * p, VIOLET, left * 0.9f);
@@ -255,13 +256,13 @@ final class MirrorSpells extends MagicArt {
     private static void shard(MagicMesh m, float t, float dur, float L, float p) {
         float s = p / 0.9f, x = Math.max(1.8f, L * t / dur), left = 1 - smooth((t - dur + 4) / 4), grow = ease(t / 1.5f);
         float e = clamp((t - 2) / 9);
-        if (t < 3) mirror(m, 1.8f, 0.15f, 0, -1, 0, 0, 1.6f * ease(t), 2, true, 1, 0.55f); else if (e < 1) { shards(m, 1.8f, 0.15f, 0, 2.4f, 0.5f, e, 16, 2, -1.5f); ripple(m, 1.8f, 0.15f, 0, 1, 0, 0, 2.4f, e * 1.3f, VIOLET); }
+        if (t < 4) mirror(m, 1.8f, 0.15f, 0, -1, 0, 0, 2.5f * ease(t / 1.5f), 2, true, 1, 0.4f); else { float b = clamp((t - 4) / 9); shards(m, 1.8f, 0.15f, 0, 3.4f, 0.75f, b, 18, 2, -1.5f); ripple(m, 1.8f, 0.15f, 0, 1, 0, 0, 3.2f, b * 1.3f, VIOLET); }
         float tail = Math.max(1.8f, x - 11);
         for (int i = 0; i <= 8; i++) { float f = i / 8f; m.point(mix(tail, x, f), 0, 0, 0.9f * s * f, alpha(DEEP, 0.8f * left * f)); } m.ribbon(SOFT, false, 0, 0.5f);
         point3(m, x - 0.3f, 0, 0, 2.6f * s * grow, 0, 0, 0.72f * s * grow, 0.05f, 0.25f, 0.45f, 4, t * 0.5f, SHARD0, WHITE, left);
         point3(m, x - 0.3f, 0, 0, -1.3f * s * grow, 0, 0, 0.72f * s * grow, 0.02f, 0.02f, 0.45f, 4, t * 0.5f, GLASS0, GLASS1, left);
-        for (int i = 0, n = m.some(6, 3); i < n; i++) { float a = i * TAU / n + t * 0.75f, q = 1.15f * s, lag = 0.3f + 0.45f * i; point3(m, x - lag, cos(a) * q, sin(a) * q, 1.3f * s, cos(a) * 0.3f, sin(a) * 0.3f, 0.26f * s, 0.03f, 0.3f, 0.3f, 4, a, i % 2 == 0 ? SHARD0 : DEEP, i % 2 == 0 ? WHITE : PALE, left); }
-        for (int k = 0; k < 3; k++) { float a = k * TAU / 3 + t * 0.75f; for (int i = 0; i <= 10; i++) { float f = i / 10f, xx = mix(tail, x - 0.6f, f), aa = a - (x - 0.6f - xx) * 0.6f; m.point(xx, cos(aa) * 1.45f * s * (1 - 0.3f * f), sin(aa) * 1.45f * s * (1 - 0.3f * f), 0.2f * s * f, alpha(k == 0 ? WHITE : VIOLET, left * f)); } m.ribbon(RIBBON, false, 1, 0.5f); }
+        for (int i = 0, n = m.some(6, 3); i < n; i++) { float a = i * TAU / n + t * 0.75f, q = 0.65f * s, lag = 0.4f + 0.2f * i; point3(m, x - lag, cos(a) * q, sin(a) * q, -0.5f * s, cos(a) * 1.5f * s * grow, sin(a) * 1.5f * s * grow, 0.34f * s, 0.05f, 0.3f, 0.3f, 4, a, i % 2 == 0 ? SHARD0 : DEEP, i % 2 == 0 ? WHITE : PALE, left); }
+        for (int k = 0; k < 3; k++) { float a = k * TAU / 3 + t * 0.75f; if (x - 2.2f - 2.6f * k > 1.7f) hoop(m, x - 2.2f - 2.6f * k, 0, 0, 1, 0, 0, (1.7f + 0.2f * k) * s * grow, 0.07f * s, 0.07f * s, a, 3, VIOLET, WHITE, left); for (int i = 0; i <= 10; i++) { float f = i / 10f, xx = mix(tail, x - 0.6f, f), aa = a - (x - 0.6f - xx) * 0.6f; m.point(xx, cos(aa) * 1.45f * s * (1 - 0.3f * f), sin(aa) * 1.45f * s * (1 - 0.3f * f), 0.2f * s * f, alpha(k == 0 ? WHITE : VIOLET, left * f)); } m.ribbon(RIBBON, false, 1, 0.5f); }
         glint(m, x + 1.6f * s, 0, 0, 1.5f * s, left * (0.6f + 0.4f * sin(t * 1.7f)));
     }
 
@@ -474,7 +475,11 @@ final class MirrorSpells extends MagicArt {
     /** Silver Backing: quicksilver wells up at the feet, climbs the body in two streams and settles into a ring of silver plates. */
     private static void silverBacking(MagicMesh m, float t, float dur) {
         float left = 1 - smooth((t - dur + 10) / 10), rise = ease(t / 18), settled = smooth((t - 16) / 10);
-        float pool = 1.15f * ease(t / 8) * (1 - 0.45f * settled) * left;
+        for (int i = 0, n = m.some(7, 5); i < n; i++) {                                     // tongues of quicksilver thrown up as it closes on him
+            float a = i * TAU / n + 0.4f, h = 2.9f * ease(t / 5) * (1 - smooth((t - 14) / 12)) * left; if (h < 0.1f) break;
+            point3(m, cos(a) * 1.5f, 0, sin(a) * 1.5f, -cos(a) * 0.3f, h, -sin(a) * 0.3f, 0.3f, 0.2f, 0.2f, 0.4f, 4, a, SHARD0, WHITE, left);
+        }
+        float pool = 2.0f * ease(t / 8) * (1 - 0.45f * settled) * left;
         for (int ring = 0; ring < 2; ring++) for (int i = 0; i <= 20; i++) { float a = i * TAU / 20, q = ring == 0 ? 0.3f : pool * (1 + 0.12f * sin(a * 5 + t * 0.2f)), y = ring == 0 ? 0.09f : 0.03f, px = cos(a) * q, pz = sin(a) * q; m.node(px, y, pz, 0.4f, 0.4f, FlowSolids.silver(m, px, y, pz, cos(a) * ring * 0.5f, 1, sin(a) * ring * 0.5f, left)); }
         m.net(MOON, false, 21);
         for (int k = 0; k < 2; k++) {
@@ -484,12 +489,15 @@ final class MirrorSpells extends MagicArt {
             FlowSolids.metal(m, n, 7, left);
         }
         for (int i = 0, n = m.some(9, 6); i < n; i++) {
-            float g = ease((t - 12 - i) / 8) * left; if (g <= 0) continue;
-            float a = i * TAU / n + t * 0.028f, c = cos(a), d = sin(a), y = 0.55f + 0.34f * (i % 3) + 0.05f * sin(t * 0.11f + i), s = 0.38f * g;
-            plate(m, c * 0.92f, y, d * 0.92f, c, d, s, left);
-            if (frac(t / 30f - i / (float) n) < 0.22f) glint(m, c, y + 0.15f, d, 0.62f, left);
+            float g = ease((t - 5 - i) / 8) * left; if (g <= 0) continue;
+            float a = i * TAU / n + t * 0.028f, c = cos(a), d = sin(a), y = 0.4f + 0.3f * (i % 3) + 0.05f * sin(t * 0.11f + i), s = 0.44f * g;
+            plate(m, c * 1.3f, y, d * 1.3f, c, d, s, left);
+            for (int k = 0; k <= 6; k++) { float b = k * TAU / 6 + PI / 2, u = cos(b) * s * 1.05f; m.point(c * 1.33f - d * u, y + sin(b) * s * 1.3f, d * 1.33f + c * u, 0.045f, alpha(WHITE, left)); }
+            m.ribbon(RIBBON, false, 0, 0.5f);
+            if (frac(t / 30f - i / (float) n) < 0.22f) glint(m, c * 1.4f, y + 0.2f, d * 1.4f, 0.8f, left);
         }
-        ripple(m, 0, 0.1f, 0, 0, 1, 0, 1.9f, (t - 14) / 12f, 0xFFDDE8FF);
+        ripple(m, 0, 0.1f, 0, 0, 1, 0, 2.8f, t / 12f, 0xFFDDE8FF);
+        floorRing(m, 0.06f, 1.7f * ease(t / 8), 0.05f, 6, t * 0.03f, alpha(WHITE, left));
     }
 
     /** A six-sided plate of silver that faces outwards: a raised middle and a rim. */
@@ -572,15 +580,17 @@ final class MirrorSpells extends MagicArt {
         floorRing(m, ground + 0.05f, 2.5f * s * ease(e * 2.5f), 0.16f * (1 - e), 20, 0, alpha(VIOLET, 1 - e));
     }
 
-    /** Shard Shot's break: the splinter stars out into long blades of glass that hang an instant and drop. */
+    /** Shard Shot's break: a pane stands where it struck, then stars out into broad blades of glass that rise over the foe and drop. */
     private static void shatter(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), out = ease(t / 3), gone = smooth((e - 0.35f) / 0.5f);
+        float e = clamp(t / dur), out = ease(t / 3), gone = smooth((e - 0.45f) / 0.5f);
+        if (t < 3) mirror(m, -0.3f, 0.3f, 0, -1, 0, 0, 2.0f * p * ease(t), 2, true, 1, 0.5f);
         for (int i = 0, n = m.some(11, 7); i < n; i++) {
-            float x = way(i, n, 0), y = way(i, n, 1), z = way(i, n, 2), l = (1.1f + 1.1f * rnd(i, 4)) * p * out * (1 - gone), o = 0.25f + 1.4f * p * e;
-            point3(m, x * o, y * o - 1.4f * e * e, z * o, x * l, y * l, z * l, 0.24f * p * (1 - gone), 0.05f, 0.25f, 0.25f, 4, i, i % 4 == 0 ? DEEP : SHARD0, i % 4 == 0 ? PALE : WHITE, 1);
+            float a = i * TAU / n + 0.3f, x = way(i, n, 0) * 0.5f, y = cos(a), z = sin(a), l = (2.1f + 1.0f * rnd(i, 4)) * p * out * (1 - gone), o = 0.2f + 0.8f * p * e, up = y > 0 ? 1.35f : 0.8f;
+            point3(m, x * o, y * o + 0.3f - 1.2f * e * e, z * o, x * l, y * l * up, z * l, 0.55f * p * (1 - gone), 0.1f, 0.25f, 0.3f, 4, i, i % 3 == 0 ? DEEP : SHARD0, i % 3 == 0 ? PALE : WHITE, 1);
         }
-        shards(m, 0, 0, 0, 1.6f * p, 0.25f * p, e, 14, 8, -1.45f);
-        if (e < 0.4f) glint(m, 0, 0, 0, 2.2f * p * out, 1 - e / 0.4f); ripple(m, 0, 0, 0, 1, 0, 0, 1.6f * p, e * 1.5f, VIOLET);
+        shards(m, 0, 0.3f, 0, 2.4f * p, 0.4f * p, e, 16, 8, -1.45f);
+        if (e < 0.5f) glint(m, 0, 0.3f, 0, 3.0f * p * out, 1 - e / 0.5f);
+        ripple(m, 0, 0.3f, 0, 1, 0, 0, 2.4f * p, e * 1.4f, VIOLET); ripple(m, 0, -1.3f, 0, 0, 1, 0, 2.2f * p, e * 1.3f, WHITE);
     }
 
     /** Glint Flash: a hand mirror is lifted over the head, catches the sun and blazes it out in long needles to the edge of the flash. */
@@ -604,7 +614,13 @@ final class MirrorSpells extends MagicArt {
     /** Meteor Dragon's landing: a mark of light tightens where it will fall, then the meteor bursts in a pillar, rings and great blades of mirror. */
     private static void impact(MagicMesh m, float t, float dur, float p) {
         float s = Math.min(3.5f, p) / 3, hit = 10, ground = -1.2f;
-        if (t < hit) { float f = t / hit; glint(m, 0, 0, 0, 0.6f + 1.6f * f, 0.5f + 0.5f * f); hoop(m, 0, ground, 0, 0, 1, 0, 4 * s * (1.3f - 0.8f * f), 0.08f, 0.08f, t * 0.2f, 16, VIOLET, WHITE, f); return; }
+        if (t < hit) {
+            float f = t / hit, y = ground + 0.8f + 10 * (1 - f * f), r = (0.6f + 0.8f * f) * s;
+            glint(m, 0, y, 0, 1.6f + 1.6f * f, 1); cut(m, 0, y + 2.6f, 0, 0, 2.6f, 0, 0.6f * r, VIOLET, 0.9f);
+            for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = i * TAU / n + t * 0.5f; point3(m, 0, y, 0, cos(a) * r * 1.6f, sin(a * 2) * r, sin(a) * r * 1.6f, 0.4f * r, 0.3f * r, 0.3f, 0.3f, 4, a, i % 2 == 0 ? DEEP : SHARD0, i % 2 == 0 ? PALE : WHITE, 1); }
+            hoop(m, 0, ground + 0.1f, 0, 0, 1, 0, 4 * s * (1.3f - 0.8f * f), 0.16f, 0.16f, t * 0.2f, 16, VIOLET, WHITE, 0.4f + 0.6f * f);
+            return;
+        }
         float e = clamp((t - hit) / (dur - hit)), up = ease(e * 3.5f), fade = 1 - smooth((e - 0.45f) / 0.55f);
         for (int i = 0; i < 6; i++) { float f = i / 5f; X[i] = 0; Y[i] = ground + 9 * f * up; Z[i] = 0; W[i] = Math.max(0.01f, (1.25f - 0.8f * f) * s * fade * fade); }
         rimmed(m, 6, 10, RAY, VIOLET, fade);

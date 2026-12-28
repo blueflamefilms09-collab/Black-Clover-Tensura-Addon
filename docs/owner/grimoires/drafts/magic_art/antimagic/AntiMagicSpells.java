@@ -302,36 +302,39 @@ final class AntiMagicSpells extends MagicArt {
     private static float arcY(float f) { return mix(0.3f, -0.4f, f) + 3.4f * sin(PI * f) * (1 - 0.2f * f); }
 
     // ================================================================== Black Hurricane
-    /** Black Hurricane: he spins with the Demon-Slayer out; torn black arms wind up round him and the spells nearby are dragged in and snuffed. */
+    /** Black Hurricane: he spins with the Demon-Slayer out and a tall funnel of torn black winds up round him, wider the higher it goes; spells are dragged in and snuffed. */
     private static void hurricane(MagicMesh m, float t, float dur, float r) {
-        float rise = ease((t + 1) / 8), left = 1 - span(t, dur - 9, dur - 0.3f, dur + 9, dur + 10), spin = t * 0.55f;
-        for (int k = 0; k < 3; k++) {                                              // the funnel
-            int n = 18;
+        float rise = ease((t + 1) / 9), left = 1 - span(t, dur - 9, dur - 0.3f, dur + 9, dur + 10), spin = t * 0.55f, tall = 6.2f * rise;
+        for (int k = 0; k < 4; k++) {                                              // four arms corkscrew up the funnel
+            int n = 20;
             for (int i = 0; i <= n; i++) {
-                float f = i / (float) n, a = spin + k * TAU / 3 + f * 3.9f, q = r * (0.3f + 0.52f * f) * (0.7f + 0.3f * rise);
-                X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = 0.05f + 1.7f * f * f * rise + 0.2f * f + 0.1f * sin(t * 0.9f + i);
-                W[i] = (0.07f + 0.33f * sin(PI * Math.min(1, f * 0.92f + 0.05f))) * rise * (r / 4);
+                float f = i / (float) n, a = spin + k * TAU / 4 + f * 5.2f, q = r * (0.4f + 0.46f * f * f) * (0.75f + 0.25f * rise);
+                X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = 0.05f + tall * f + 0.12f * sin(t * 0.9f + i);
+                W[i] = (0.04f + 0.17f * sin(PI * Math.min(1, f * 0.9f + 0.05f)) + 0.08f * f) * rise * (r / 4);
             }
-            band(m, n + 1, 3.2f, -t * 0.22f + k * 0.3f, left);
-            for (int i = 0; i <= n; i++) m.point(X[i], Y[i] + W[i] * 0.7f, Z[i], 0.014f * sin(PI * i / n), alpha(CRIMSON, 0.8f * left));
+            band(m, n + 1, 3.4f, -t * 0.22f + k * 0.27f, left);
+            for (int i = 0; i <= n; i++) m.point(X[i], Y[i] + W[i] * 0.8f, Z[i], 0.02f * sin(PI * i / n), alpha(CRIMSON, 0.85f * left));
             m.ribbon(RIBBON, false, 2, -t * 0.1f);
         }
-        // the Demon-Slayer whirls at the end of his arms
-        float a = t * 0.8f, sx = cos(a), sz = sin(a);
-        crescent(m, 0, 0.8f, 0, sx, 0, sz, sz, 0, -sx, r * 0.66f, -0.15f, 2.4f, 0.3f * r / 4, -t * 0.2f, left * rise);
-        sword(m, SLAYER, sx * 1.3f, 0.75f, sz * 1.3f, 0.065f * r / 4, (float) Math.atan2(sx, sz), 0, 0.1f, left);
-        // magic drawn in: it comes from far out, breaks at the wall of the storm and is gone
-        for (int i = 0, n = t < dur - 6 ? m.some(7, 4) : 0; i < n; i++) {
-            float life = frac(t / 17 + i / (float) n), from = i * 2.39996f, q = r * (2.0f - 1.45f * ease(life)), b = from + life * life * 3.4f, y = 0.6f + 1.6f * rnd(i, 6);
+        for (int k = 0; k < 3; k++) {                                              // torn rings of wind, wider and higher, turning faster than the arms
+            float h = tall * (0.3f + 0.34f * k), f = 0.3f + 0.34f * k, q = r * (0.45f + 0.46f * f * f), a0 = spin * (1.5f + 0.2f * k) + k * 2.2f;
+            for (int i = 0; i <= 16; i++) { float a = a0 + i / 16f * 4.0f; X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = h + 0.3f * sin(a - a0); W[i] = 0.3f * sin(PI * clamp(0.06f + i / 17f)) * rise; }
+            band(m, 17, q * 1.2f, -t * 0.3f + k * 0.4f, left * 0.95f);
+        }
+        float a = t * 0.8f, sx = cos(a), sz = sin(a);                              // the Demon-Slayer whirls at the end of his arms, low
+        crescent(m, 0, 0.25f, 0, sx, 0, sz, sz, 0, -sx, r * 0.55f, -0.15f, 2.3f, 0.24f * r / 4, -t * 0.2f, left * rise);
+        sword(m, SLAYER, sx * 1.3f, 0.45f, sz * 1.3f, 0.065f * r / 4, (float) Math.atan2(sx, sz), 0, 0.1f, left);
+        for (int i = 0, n = t < dur - 6 ? m.some(6, 3) : 0; i < n; i++) {          // magic drawn in from far out: it breaks at the wall of the storm
+            float life = frac(t / 17 + i / (float) n), from = i * 2.39996f, q = r * (1.6f - 0.9f * ease(life)), b = from + life * life * 3.4f, y = 1.8f + 2.8f * rnd(i, 6);
             float px = cos(b) * q, pz = sin(b) * q;
-            foeBolt(m, px, y, pz, -cos(b) - sin(b) * life, 0, -sin(b) + cos(b) * life, 0.24f, clamp((life - 0.55f) / 0.4f) * left, 0, 1, 0);
+            foeBolt(m, px, y, pz, -cos(b) - sin(b) * life, 0, -sin(b) + cos(b) * life, 0.13f, clamp((life - 0.55f) / 0.4f) * left, 0, 1, 0);
             if (life > 0.55f) splinters(m, px, y, pz, 0.9f, (life - 0.55f) / 0.45f, 5, i, 0.13f, 0);
         }
         for (int i = 0, n = m.some(9, 5); i < n; i++) {                            // the ground is scoured
-            float b = -spin * 0.6f + i * TAU / n, q = r * (0.75f + 0.25f * rnd(i, 8));
+            float b = -spin * 0.6f + i * TAU / n, q = r * (0.6f + 0.3f * rnd(i, 8));
             tongue3(m, cos(b) * q, 0.05f, sin(b) * q, -sin(b) * 1.4f, 0.4f + 0.4f * rnd(i, 2), cos(b) * 1.4f, 0.26f, t, i, left * rise);
         }
-        for (int i = 0; i < 3; i++) { float b = spin * 1.3f + i * 2.1f; crackle(m, cos(b) * r * 0.45f, 0.3f + i * 0.4f, sin(b) * r * 0.45f, cos(b + 1.1f) * r * 0.8f, 1.3f + 0.3f * i, sin(b + 1.1f) * r * 0.8f, 0.035f, (int) (t / 2) + i, left * rise); }
+        for (int i = 0; i < 3; i++) { float b = spin * 1.3f + i * 2.1f, h = 1.6f + i * 1.3f; crackle(m, cos(b) * r * 0.5f, h - 0.8f, sin(b) * r * 0.5f, cos(b + 1.1f) * r * 0.8f, h + 0.8f, sin(b + 1.1f) * r * 0.8f, 0.04f, (int) (t / 2) + i, left * rise); }
     }
 
     // ================================================================== Bull Thrust
@@ -362,74 +365,73 @@ final class AntiMagicSpells extends MagicArt {
     }
 
     // ================================================================== Infinite Slash
-    /** Infinite Slash: the Slasher comes down from overhead and a standing blade of black runs the whole line, leaving the ground split with fangs along it. */
+    /** Infinite Slash: overhead and down. One standing blade, taller than a house, runs the line and leaves the air cut open from the ground up. */
     private static void infinite(MagicMesh m, float t, float dur, float len) {
         float drop = ease(t / 3), left = 1 - span(t, dur - 8, dur - 0.4f, dur + 9, dur + 10);
         sword(m, SLASHER, 1.5f, mix(1.5f, -0.3f, drop), mix(1.1f, 0.75f, drop), 0.05f, mix(PI / 2, PI / 2 + 0.05f, drop), mix(-2.1f, 0.25f, drop), 0, 1 - smooth((t - 6) / 4));
         if (t < 9) crescent(m, 1.8f, -0.5f, 0.3f, 0.6f, 0.48f, 0.64f, 0, 0.8f, -0.6f, 2.6f, -1.0f, 1.3f, 0.8f, -t * 0.2f, 1 - smooth((t - 3) / 6));
-        float x = mix(2.5f, len, ease((t - 0.5f) / 8)), fly = 1 - smooth((t - 9) / 5);
-        for (int k = 1; k >= 0; k--) {                                             // the standing blade of it, leaning off the upright so that it shows from behind
-            float back = x - k * 3.4f, r = 3.5f - 0.8f * k;
-            if (back > 2 && t > 0.3f) crescent(m, back - 0.72f * r, 0.6f + 0.485f * r, -0.496f * r, 0.72f, -0.485f, 0.496f, 0, 0.715f, 0.7f, r, -1.35f, 1.35f, 1.5f - 0.6f * k, -t * 0.15f + k * 0.4f, fly * (k == 0 ? 1 : 0.6f));
+        float x = mix(2.5f, len, ease((t - 0.5f) / 8)), fly = 1 - smooth((t - 11) / 5);
+        for (int k = 1; k >= 0; k--) {                                             // the standing blade: its belly leans to one side, so the whole bow of it shows from behind
+            float back = x - k * 3.0f, r = 5.0f - 1.6f * k;
+            if (back > 2 && t > 0.3f) crescent(m, back - 0.5f * r, 1.9f + 0.1f * r, -0.62f * r, 0.6f, 0, 0.8f, 0.06f, 0.93f, -0.36f, r, -1.45f, 1.45f, 1.5f - 0.5f * k, -t * 0.15f + k * 0.4f, fly * (k == 0 ? 1 : 0.6f));
         }
         float reach = x - 2;
-        if (reach > 0.5f) {
-            float open = ease((t - 3) / 6);
-            for (int s = -1; s <= 1; s += 2) {                                     // the cut in the air, its two lips drawing apart
-                for (int i = 0; i <= 12; i++) { float f = i / 12f; X[i] = 2 + reach * f; Y[i] = 0.05f + s * 0.45f * open * sin(PI * Math.min(1, 0.04f + f * 0.96f)); Z[i] = s * 0.16f * open; W[i] = 0.26f * (float) Math.sin(PI * clamp(0.05f + f * 0.9f)); }
-                band(m, 13, len * 0.14f, -t * 0.12f + s * 0.3f, left);
+        if (reach > 0.5f) {                                                        // the line it cut: a ragged upright wall leaning open, highest at the far end, drawing shut
+            float shut = 1 - smooth((t - dur + 10) / 9), up = ease((t - 2) / 5);
+            for (int w = -1; w <= 1; w += 2) for (int o = 0; o < 2; o++) {
+                int n = m.some(16, 8);
+                for (int i = 0; i <= n; i++) {
+                    float g = i / (float) n, at = 2 + reach * g, h = (1.7f + 3.0f * (float) Math.pow(g, 0.7)) * (0.72f + 0.28f * rnd(i, 7 + w) + 0.14f * sin(i * 2.3f + t * 0.8f)) * up * shut * (o == 0 ? 1.14f : 1);
+                    int c = alpha(o == 0 ? RIM : BLACK, worn(left));
+                    m.node(at, -1.45f, 0.12f * w, 0.5f, i * 0.33f - t * 0.1f, c); m.node(at + 0.5f, -1.45f + h, w * h * 0.5f, 1, i * 0.33f - t * 0.1f, c);
+                }
+                m.net(RAG, false, 2);
             }
-            for (int i = 0; i <= 12; i++) m.point(2 + reach * i / 12, 0.05f, 0, 0.09f * sin(PI * clamp(0.05f + i / 13f)), alpha(CRIMSON, left * (1 - 0.5f * open)));
+            for (int i = 0; i <= 12; i++) m.point(2 + reach * i / 12, -0.2f, 0, 0.11f * sin(PI * clamp(0.05f + i / 13f)), alpha(CRIMSON, left));
             m.ribbon(RIBBON, false, 4, -t * 0.2f);
-            crack(m, 2, -1.42f, 0, 1, 0.001f, reach, 0.62f, 3, left);
-        }
-        for (int i = 0, n = m.some(14, 7); i < n; i++) {                           // fangs stand up out of the split, both sides
-            float at = 5.5f + (len - 6) * (i + 0.3f) / n, s = i % 2 == 0 ? 1 : -1;
-            if (at > x) continue;
-            float up = ease((x - at) / 5 + (t - 3) / 9) * (1 - 0.6f * smooth((t - dur + 9) / 8));
-            tongue3(m, at, -1.45f, s * 1.25f, 0.6f, (1.7f + 1.5f * rnd(i, 7)) * up, s * (0.6f + 0.7f * rnd(i, 4)), 0.42f, t, i, left);
-            if (i % 3 == 0) crackle(m, at, -1.0f, s * 1.2f, at + 1.6f, 0.4f, s * 1.9f, 0.06f, (int) t + i, left * fly);
+            crack(m, 2, -1.42f, 0, 1, 0.001f, reach, 0.75f, 3, left);
+            for (int i = 0; i < 3; i++) crackle(m, 2 + reach * (0.3f + 0.3f * i), -1.3f, 0, 2 + reach * (0.3f + 0.3f * i) + 0.8f, 2.4f, 1.4f, 0.08f, (int) t + i, left * fly);
         }
         splinters(m, x, 0.4f, 0, 3, clamp((t - 7) / 9), 14, 2, 0.26f, -1.4f);
     }
 
     // ================================================================== Infinite Slash Equinox
-    /** Equinox: one level cut as wide as the sky that runs out of sight and halves the world along it, black rising above the line and hanging below it. */
+    /** Equinox: one level cut as wide as the sky. Nothing stands up from it: a flat horizon of black runs out of sight and spreads to both sides. */
     private static void equinox(MagicMesh m, float t, float dur, float len) {
         float left = 1 - span(t, dur - 7, dur - 0.4f, dur + 9, dur + 10), x = mix(3, len, smooth((t - 1.5f) / 12)), wind = 1 - smooth((t - 2) / 3);
         sword(m, SLASHER, 1.7f, -0.35f, mix(1.4f, -1.3f, ease((t - 1) / 3)), 0.052f, mix(2.7f, 0.3f, ease((t - 1) / 3)), 0, PI / 2, 1 - smooth((t - 5) / 4));
-        if (wind > 0) {                                                            // the gathering: tatters drawn to the edge
-            for (int i = 0, n = m.some(10, 5); i < n; i++) { float a = i * TAU / n; float k = wind * clamp(t / 1.5f); tongue3(m, 2.2f, 0.1f + sin(a) * 2.4f, cos(a) * 3.2f, -0.3f * k, -sin(a) * 1.8f * k, -cos(a) * 2.4f * k, 0.3f * k, t, i, 1); }
+        if (wind > 0) {                                                            // the gathering: a level line drawn out to both sides of the edge
+            float k = wind * clamp(t / 1.5f);
+            for (int s = -1; s <= 1; s += 2) for (int i = 0; i < 3; i++) tongue3(m, 2.4f, 0.25f, s * (4.6f - i), 0.2f * i, 0, -s * (2.6f - 0.5f * i) * k, 0.3f * k, t, i + s + 2, 1);
         }
-        float grow = clamp(0.35f + (t - 1) / 3.5f), R = 6.5f * grow;
+        float grow = clamp(0.35f + (t - 1) / 3.5f), R = 9.0f * grow;
         if (t > 1) {
-            crescent(m, x - R * 0.62f, 0.25f, 0, 1, 0, 0, 0, 0.2f, 0.98f, R, -1.5f, 1.5f, 1.6f * grow, -t * 0.16f, left);
-            for (int o = 0; o < 2; o++) {                                          // the wave has a height of its own, or from behind it would be a hair
-                int n = m.some(16, 8);
+            crescent(m, x - R * 0.62f, 0.25f, 0, 1, 0, 0, 0, 0.02f, 1, R, -1.5f, 1.5f, 2.2f * grow, -t * 0.16f, left);
+            for (int o = 0; o < 2; o++) {                                          // the lip of the wave has a little height, or from behind it would be a hair
+                int n = m.some(18, 9);
                 for (int i = 0; i <= n; i++) {
-                    float a = mix(-1.45f, 1.45f, i / (float) n), h = (o == 0 ? 1.55f : 1.2f) * grow * (float) Math.pow(Math.max(0.01f, cos(a * 1.05f)), 0.8), px = x - R * 0.62f + cos(a) * R, pz = sin(a) * R * 0.98f, py = 0.25f + sin(a) * R * 0.2f;
+                    float a = mix(-1.48f, 1.48f, i / (float) n), h = (o == 0 ? 1.15f : 0.85f) * grow * (float) Math.pow(Math.max(0.01f, cos(a)), 0.5), px = x - R * 0.62f + cos(a) * R, pz = sin(a) * R * 1.05f;
                     int c = alpha(o == 0 ? RIM : BLACK, worn(left));
-                    m.node(px, py - h, pz, 0, i * 0.24f - t * 0.1f, c); m.node(px, py + h, pz, 1, i * 0.24f - t * 0.1f, c);
+                    m.node(px, 0.25f - h, pz, 0, i * 0.3f - t * 0.1f, c); m.node(px, 0.25f + h, pz, 1, i * 0.3f - t * 0.1f, c);
                 }
                 m.net(RAG, false, 2);
             }
+            for (int i = 0; i <= 16; i++) { float a = mix(-1.48f, 1.48f, i / 16f); m.point(x - R * 0.62f + cos(a) * R + 0.1f, 0.25f, sin(a) * R * 1.05f, 0.12f * sin(PI * clamp(0.04f + i / 17f)), alpha(PALE, left)); }      // the day side: one pale line along the middle
+            m.ribbon(RIBBON, false, 3, -t * 0.2f);
         }
         float reach = x - 3;
         if (reach > 1) {
-            float open = ease((t - 4) / 7);
-            for (int s = -1; s <= 1; s += 2) {                                     // the two lines of the halved world, at the width of the cut
-                for (int i = 0; i <= 16; i++) { float f = i / 16f; X[i] = 3 + reach * f; Y[i] = 0.25f + 0.2f * s * sin(t * 0.3f + i); Z[i] = s * 2.6f; W[i] = 0.34f * (float) Math.sin(PI * clamp(0.04f + f * 0.93f)); }
-                band(m, 17, len * 0.1f, -t * 0.1f + s, left);
-                for (int i = 0; i <= 16; i++) m.point(3 + reach * i / 16, 0.25f, s * 2.6f, 0.09f * sin(PI * clamp(0.04f + i / 17f)), alpha(CRIMSON, left));
-                m.ribbon(RIBBON, false, 6, -t * 0.2f);
+            for (int k = 0; k < 3; k++) {                                          // the horizons it leaves behind: level torn bands right across, one after another
+                float at = 3 + reach * (0.22f + 0.28f * k), w = R * (0.5f + 0.17f * k), up = ease((x - at) / 8), y = 0.25f;
+                if (at > x - 1) continue;
+                for (int i = 0; i <= 16; i++) { float f = i / 8f - 1; X[i] = at - 1.6f * f * f; Y[i] = y + 0.08f * sin(t * 0.6f + i + k); Z[i] = f * w * up; W[i] = 0.55f * (1 - f * f) + 0.02f; }
+                band(m, 17, w * 0.5f, -t * 0.12f + k * 0.4f, left);
+                for (int i = 0; i <= 16; i++) m.point(X[i], Y[i], Z[i], 0.05f * (1 - (i / 8f - 1) * (i / 8f - 1)), alpha(CRIMSON, left));
+                m.ribbon(RIBBON, false, 5, -t * 0.2f);
             }
-            for (int i = 0, n = m.some(18, 9); i < n; i++) {
-                float at = 5 + (len - 7) * (float) Math.pow((i / 2 + 0.3f) / (n / 2f), 1.3), s = i % 2 == 0 ? 1 : -1;
-                if (at > x) continue;
-                float up = ease((x - at) / 12 + (t - 5) / 12) * (1 - 0.5f * smooth((t - dur + 8) / 7)), h = (2.6f + 1.5f * rnd(i, 7)) * up * (1 + at / len * 1.1f);
-                tongue3(m, at, 0.4f, s * 2.6f, 0.9f, h, s * 0.5f, 0.62f, t, i, left);
-                tongue3(m, at, 0.1f, s * 2.6f, 0.9f, -Math.min(1.6f, h * 0.55f), s * 0.5f, 0.42f, t, i + 40, left);
-                if (i % 2 == 0) crackle(m, at, 0.25f, -2.6f, at + 1.5f, 0.25f, 2.6f, 0.07f, (int) t + i, left * open * (1 - open) * 4);
+            for (int i = 0, n = m.some(12, 6); i < n; i++) {                       // and tatters torn level off both ends
+                float s = i % 2 == 0 ? 1 : -1, at = 4 + reach * rnd(i, 3), life = frac(t * 0.06f + rnd(i, 1));
+                tongue3(m, at, 0.25f, s * (2.6f + 6 * life), -0.8f, 0, s * (1.2f + 1.8f * rnd(i, 4)), 0.3f * (1 - life), t, i, left * (1 - life));
             }
         }
     }
@@ -560,14 +562,14 @@ final class AntiMagicSpells extends MagicArt {
     // ================================================================== Black Slash Barrage
     /** One of the five: a short crescent that rolls over as it flies, a saw of Anti-Magic. Drawn five times at once, so it is lean. */
     private static void barrage(MagicMesh m, float t, float dur, float len) {
-        float x = 3.0f + (len - 3.0f) * clamp((t + 0.5f) / dur), left = 1 - span(t, dur - 3, dur - 0.2f, dur + 9, dur + 10), roll = 0.75f + t * 1.15f, r = 1.5f * clamp(0.5f + t / 3);
-        float uy = cos(roll), uz = sin(roll);
-        crescent(m, x - 0.7f * r, 0.71f * r * uz, -0.71f * r * uy, 0.7f, -0.71f * uz, 0.71f * uy, 0, uy, uz, r, -1.6f, 1.6f, 0.72f, -t * 0.2f, left);
+        float x = 3.0f + (len - 3.0f) * clamp((t + 0.5f) / dur), left = 1 - span(t, dur - 3, dur - 0.2f, dur + 9, dur + 10), roll = 0.75f + t * 1.15f, r = 2.3f * clamp(0.5f + t / 3);
+        float uy = cos(roll), uz = sin(roll), high = 1.3f * sin(PI * clamp((t + 0.5f) / dur * 0.85f));       // it rides up over the caster's head and comes down on its mark
+        crescent(m, x - 0.35f * r, high + 0.94f * r * uz, -0.94f * r * uy, 0.35f, -0.94f * uz, 0.94f * uy, 0, uy, uz, r, -1.7f, 1.7f, 1.05f, -t * 0.2f, left);
         float vy = cos(roll - 1.2f), vz = sin(roll - 1.2f), q = r * 0.75f;                       // the ghost of the turn before
-        crescent(m, x - 1.2f - 0.7f * q, 0.71f * q * vz, -0.71f * q * vy, 0.7f, -0.71f * vz, 0.71f * vy, 0, vy, vz, q, -1.3f, 1.3f, 0.4f, -t * 0.2f + 0.5f, left * 0.62f);
-        tongue3(m, x - 0.6f, 0, 0, -Math.min(3.6f, x - 2.2f), 0, 0, 0.3f, t * 1.7f, 4, left);
-        if (t < 3.5f) crescent(m, 2.0f, -0.6f, 0.4f, 0.87f, 0.5f, 0, -0.5f, 0.87f, 0, 1.2f, -1.1f, 1.1f, 0.45f, t * 0.2f, 1 - t / 3.5f);
-        for (int k = -1; k <= 1; k += 2) tongue3(m, x - 0.8f, k * r * 0.75f * uy, k * r * 0.75f * uz, -Math.min(3.4f, x - 2.3f), 0.25f * k, 0, 0.24f, t * 1.4f, k + 2, left);
+        crescent(m, x - 1.4f - 0.35f * q, high * 0.8f + 0.94f * q * vz, -0.94f * q * vy, 0.35f, -0.94f * vz, 0.94f * vy, 0, vy, vz, q, -1.4f, 1.4f, 0.55f, -t * 0.2f + 0.5f, left * 0.7f);
+        tongue3(m, x - 0.6f, high, 0, -Math.min(3.6f, x - 2.2f), 0, 0, 0.3f, t * 1.7f, 4, left);
+        if (t < 5) { crescent(m, 1.6f, -0.3f, 0, 0.5f, 0, 0.87f, 0, 1, 0, 2.3f, -1.1f, 1.1f, 0.75f, t * 0.2f, 1 - t / 5); shock(m, 2.2f, 0, 0, 1, 0, 0, 2.6f, t / 5); }
+        for (int k = -1; k <= 1; k += 2) tongue3(m, x - 0.8f, high + k * r * 0.75f * uy, k * r * 0.75f * uz, -Math.min(3.4f, x - 2.3f), 0.25f * k, 0, 0.24f, t * 1.4f, k + 2, left);
     }
 
     /** Where one lands: two torn cuts crossed. */
@@ -577,15 +579,15 @@ final class AntiMagicSpells extends MagicArt {
             float d = s < 0 ? ease((t - 0.8f) / 3.5f) : open;
             for (int i = 0; i <= 8; i++) {
                 float f = (i / 8f - 0.5f) * 2 * d;
-                X[i] = 0; Y[i] = 0.2f + f * 1.55f; Z[i] = f * 1.35f * s + 0.25f * f * f; W[i] = 0.46f * (1 - (i / 4f - 1) * (i / 4f - 1)) + 0.02f;
+                X[i] = 0; Y[i] = 0.35f + f * 1.95f; Z[i] = f * 1.75f * s + 0.25f * f * f; W[i] = 0.62f * (1 - (i / 4f - 1) * (i / 4f - 1)) + 0.02f;
             }
             band(m, 9, 1.4f, s * 0.3f - t * 0.04f, left);
             for (int i = 0; i <= 8; i++) m.point(X[i], Y[i], Z[i], 0.07f * (1 - (i / 4f - 1) * (i / 4f - 1)), alpha(CRIMSON, left));
             m.ribbon(RIBBON, false, 1, 0.1f);
         }
         float e = t / dur;
-        shock(m, 0, 0.2f, 0, 1, 0, 0, 2.2f, e);
-        splinters(m, 0, 0.2f, 0, 2.2f, e, 10, 6, 0.2f, -1);
+        shock(m, 0, 0.3f, 0, 1, 0, 0, 3.0f, e);
+        splinters(m, 0, 0.3f, 0, 3.0f, e, 10, 6, 0.26f, -1);
     }
 
     // ================================================================== Demon-Dweller Flight

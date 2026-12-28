@@ -182,7 +182,7 @@ final class DarkSpells extends MagicArt {
     // ------------------------------------------------------------------ Black Hole: a small round hole that drags coloured spells in and pulls them into threads
     private static void blackHole(MagicMesh m, float t, float dur, float r) {
         float come = ease(t / 7), left = 1 - smooth((t - dur + 7) / 7), on = come * left; if (on < 0.02f) return;
-        float y = 1.6f, rad = 1.15f * come * (0.4f + 0.6f * left);
+        float y = 2.1f, rad = 1.7f * come * (0.4f + 0.6f * left);
         m.halo(0, y, 0, 0.9f, rad * 3.0f, alpha(VIOLET, 0.75f * on));
         for (int i = 0; i < 2; i++) disk(m, 0, y, 0, rad * 1.18f, rad * 2.5f, t * (0.16f + 0.05f * i) + i * 2.1f, 0.34f - 0.16f * i, 0.2f - 0.3f * i, on * (i == 0 ? 1 : 0.7f));
         m.globe(MOON, false, 0, y, 0, rad, t * 0.05f, 0xFF020104, EVEN);
@@ -191,7 +191,7 @@ final class DarkSpells extends MagicArt {
             float k = frac(t * 0.028f + i / (float) n), a0 = i * 2.4f, high = (rnd(i, 4) - 0.35f) * 2.2f;
             int c = i % 4 == 0 ? 0xFFFF7A1E : i % 4 == 1 ? 0xFF2FB4FF : i % 4 == 2 ? 0xFF64E86A : 0xFFFFD23C;
             for (int o = 0; o < 2; o++) {
-                for (int j = 0; j <= 7; j++) { float g = clamp(k - j * 0.035f), q = mix(r * 0.95f, rad * 0.7f, g * g * (2 - g)), a = a0 + g * g * 4.5f + t * 0.02f; m.point(cos(a) * q, y + high * (1 - g) * (1 - g), sin(a) * q, (o == 0 ? 0.24f : 0.1f) * (1 - j / 8f) * (0.5f + 0.5f * (1 - g * g)), alpha(o == 0 ? c : blend(c, 0xFFFFFFFF, 0.55f), on * smooth(k * 5) * (1 - smooth((g - 0.85f) / 0.15f)))); }
+                for (int j = 0; j <= 7; j++) { float g = clamp(k - j * 0.035f), q = mix(r * 0.95f, rad * 0.7f, g * g * (2 - g)), a = a0 + g * g * 4.5f + t * 0.02f; m.point(cos(a) * q, y + high * (1 - g) * (1 - g), sin(a) * q, (o == 0 ? 0.45f : 0.2f) * (1 - j / 8f) * (0.5f + 0.5f * (1 - g * g)), alpha(o == 0 ? c : blend(c, 0xFFFFFFFF, 0.55f), on * smooth(k * 5) * (1 - smooth((g - 0.85f) / 0.15f)))); }
                 m.ribbon(o == 0 ? SOFT : RIBBON, o == 1, o == 0 ? 0 : 1, 0.5f);
             }
         }
@@ -222,11 +222,11 @@ final class DarkSpells extends MagicArt {
     private static void dimension(MagicMesh m, float t, float dur, float len, float p) {
         float go = ease(t / 6), head = mix(1.9f, len, go), r = 1.9f * p, cutLeft = 1 - smooth((t - 6) / 6);
         float fall = 1 - ease(t / 3);                                                                       // it comes down out of the raised blade
-        crescent(m, head, 1.1f + 2.2f * fall, 0.4f, 0, 0.82f, 0.57f, 0.94f, -0.195f, 0.28f, 1.25f * r * (0.55f + 0.45f * ease(t / 4)), 1.15f, 0.85f * p, cutLeft);
+        crescent(m, head, 1.1f + 2.2f * fall, 0.4f, 0, 0.6f, 0.8f, 0.6f, 0.64f, -0.48f, 1.25f * r * (0.55f + 0.45f * ease(t / 4)), 1.15f, 0.85f * p, cutLeft);
         float open = ease((t - 3) / 4) * (1 - smooth((t - 0.72f * dur) / (0.26f * dur)));
-        tear(m, len * 0.62f, 0.95f, 0, 0.82f, 0.57f, 2.3f * p * ease((t - 2) / 4), 0.72f * p * open, t, 4, 1 - smooth((t - 0.9f * dur) / (0.1f * dur)));
+        tear(m, len * 0.62f, 0.95f, 0, 0.82f, 0.57f, 2.7f * p * ease((t - 2) / 4), 1.25f * p * open, t, 4, 1 - smooth((t - 0.9f * dur) / (0.1f * dur)));
         float seam = 1 - smooth((t - 9) / 8);
-        if (seam > 0.03f) { for (int i = 0; i <= 12; i++) { float f = i / 12f; X[i] = mix(1.9f, head, f); Y[i] = -0.05f; Z[i] = 0; } edge(m, 13, 0.09f * p, seam); }
+        if (seam > 0.03f) { for (int i = 0; i <= 12; i++) { float f = i / 12f; X[i] = mix(1.9f, head, f); Y[i] = -0.05f; Z[i] = 0; } edge(m, 13, 0.2f * p, seam); }
         for (int i = 0; i < 6 && open > 0.05f; i++) {                                                       // cracks running out of the tear
             float u = (i - 2.5f) * 0.62f * p, side = i % 2 == 0 ? 1 : -1, y = 0.95f + 0.82f * u, z = 0.57f * u;
             crack(m, len * 0.62f + SHEAR * z - 0.05f, y, z, SHEAR * 0.82f * side, -0.57f * side + (rnd(i, 3) - 0.5f), 0.82f * side, (1.0f + rnd(i, 5)) * p * ease((t - 4) / 3), i, open);
@@ -247,13 +247,14 @@ final class DarkSpells extends MagicArt {
         m.facing(0, 0, 0, SEE);
         for (int i = 0, n = m.some(14, 7); i < n; i++) {
             float a = i * TAU / n + 0.3f * rnd(i, 2), d = p * (0.25f + 1.9f * out * (0.5f + 0.7f * rnd(i, 3))), u = cos(a) * d, v = sin(a) * d - 0.6f * p * e * e;
-            float x = SEE[3] * u + SEE[6] * v, y = SEE[4] * u + SEE[7] * v, z = SEE[5] * u + SEE[8] * v, s = p * (0.5f + 0.5f * rnd(i, 4)) * (1 - 0.4f * e), turn = a + e * 4 * (rnd(i, 6) - 0.5f);
+            float x = SEE[3] * u + SEE[6] * v, y = SEE[4] * u + SEE[7] * v, z = SEE[5] * u + SEE[8] * v, s = p * (0.95f + 0.8f * rnd(i, 4)) * (1 - 0.4f * e), turn = a + e * 4 * (rnd(i, 6) - 0.5f);
             float ax = SEE[3] * cos(turn) + SEE[6] * sin(turn), ay = SEE[4] * cos(turn) + SEE[7] * sin(turn), az = SEE[5] * cos(turn) + SEE[8] * sin(turn);
             point3(m, x, y, z, ax * s * 1.7f, ay * s * 1.7f, az * s * 1.7f, s * 0.42f, 0.02f, 0.3f, 0.12f, 3, 0.6f, VOID, DEEP, left);
             X[0] = x; Y[0] = y; Z[0] = z; X[1] = x + ax * s * 0.9f; Y[1] = y + ay * s * 0.9f; Z[1] = z + az * s * 0.9f; X[2] = x + ax * s * 1.7f; Y[2] = y + ay * s * 1.7f; Z[2] = z + az * s * 1.7f;
-            edge(m, 3, 0.05f, left);
+            edge(m, 3, 0.16f, left);
         }
-        for (int i = 0; i < 8; i++) { float a = i * 0.8f + 0.4f; crack(m, 0, 0, 0, SEE[3] * cos(a) + SEE[6] * sin(a), SEE[4] * cos(a) + SEE[7] * sin(a), SEE[5] * cos(a) + SEE[8] * sin(a), p * 2.6f * (0.6f + 0.6f * rnd(i, 8)) * ease(e * 4), i * 5 + 1, 1 - smooth((e - 0.4f) / 0.5f)); }
+        ripple(m, 0, 0, 0, SEE[0], SEE[1], SEE[2], 3.4f * p, clamp(e * 1.7f), VIOLET);
+        for (int i = 0; i < 8; i++) { float a = i * 0.8f + 0.4f; crack(m, 0, 0, 0, SEE[3] * cos(a) + SEE[6] * sin(a), SEE[4] * cos(a) + SEE[7] * sin(a), SEE[5] * cos(a) + SEE[8] * sin(a), p * 3.8f * (0.6f + 0.6f * rnd(i, 8)) * ease(e * 4), i * 5 + 1, 1 - smooth((e - 0.4f) / 0.5f)); }
         m.light(0, 0, 0, 1.3f * p * (1 - e) * (1 - e), VIOLET, 1 - e);
     }
 
@@ -265,7 +266,7 @@ final class DarkSpells extends MagicArt {
             float glow = open * (1 - 0.4f * smooth(t / dur));
             for (int side = -1; side <= 1; side += 2) {                                                     // day above, night below
                 for (int i = 0; i <= 16; i++) {
-                    float f = i / 16f, u = (2 * f - 1) * wide, lens = open * sin(PI * f), wob = 0.92f + 0.08f * sin(i * 0.8f + t * 0.3f), x = at + 0.05f + SHEAR * u;
+                    float f = i / 16f, u = (2 * f - 1) * wide, lens = open * sin(PI * f), wob = (i % 2 == 0 ? 1.45f : 0.5f) * (0.92f + 0.08f * sin(i * 0.8f + t * 0.3f)), x = at + 0.05f + SHEAR * u;
                     m.node(x, y + side * 0.3f * p * lens, u, 0.4f, 0.4f, alpha(side > 0 ? 0xFFFFF4FF : BLACK, glow)); m.node(x, y + side * 0.8f * p * lens * wob, u, 0.4f, 0.4f, alpha(side > 0 ? 0xFFD9B8FF : BLACK, glow * 0.85f)); m.node(x, y + side * 1.35f * p * lens * wob, u * 0.93f, 0.4f, 0.4f, alpha(side > 0 ? VIOLET : DEEP, 0));
                 }
                 m.net(MOON, false, 3);
@@ -309,34 +310,34 @@ final class DarkSpells extends MagicArt {
         float tx = gx + 1.25f, ty = gy + 0.18f, tz = gz - 0.24f;
         if (t < wind + 1) {
             for (int i = 0, n = m.some(26, 10); i < n; i++) { float f = frac(k * 1.2f + rnd(i, 4)), d = 2.3f * (1 - f) + 0.08f; m.streak(STREAK, false, tx + way(i, n, 0) * d * 0.5f, ty + way(i, n, 1) * d, tz + way(i, n, 2) * d, way(i, n, 0) * 0.3f, way(i, n, 1) * 0.6f, way(i, n, 2) * 0.6f, 0.05f, alpha(VIOLET, k * f), alpha(BLACK, 0)); }
-            for (int i = 0; i < 3; i++) { float f = frac(k * 1.5f + i / 3f); ripple(m, tx, ty, tz, 1, 0, 0, 1.6f * (1 - f) + 0.1f, 0.3f + 0.3f * f, VIOLET); }
-            m.halo(tx, ty, tz, 0.4f, 0.3f + 0.6f * k, alpha(VIOLET, 0.9f * k)); m.orb(MOON, false, tx, ty, tz, 0.13f * k, 0, BLACK, EVEN, 10);
+            for (int i = 0; i < 3; i++) { float f = frac(k * 1.5f + i / 3f); ripple(m, tx, ty, tz, 1, 0, 0, 2.6f * (1 - f) + 0.1f, 0.3f + 0.3f * f, VIOLET); }
+            m.halo(tx, ty, tz, 0.4f, 0.4f + 1.1f * k, alpha(VIOLET, 0.9f * k)); m.orb(MOON, false, tx, ty, tz, 0.13f * k, 0, BLACK, EVEN, 10);
         }
         if (go <= 0) return;
         float head = mix(tx, len, go), lx = head - tx, thin = left * (0.5f + 0.5f * left);
-        for (int o = 0; o < 2; o++) { for (int i = 0; i <= 10; i++) { float f = i / 10f; m.point(tx + lx * f, ty * (1 - f), tz * (1 - f), p * (o == 0 ? 0.85f : 0.28f) * sin(PI * (0.04f + 0.92f * f)) * thin, alpha(o == 0 ? VIOLET : PALE, left * (o == 0 ? 0.55f : 1))); } m.ribbon(SOFT, o == 1, 0, 0.5f); }
-        point3(m, tx, ty, tz, lx, -ty, -tz, 0.28f * p * thin, 0.06f, 0.82f, 0.7f, 6, t, VOID, INK, left);                  // the needle
+        for (int o = 0; o < 2; o++) { for (int i = 0; i <= 10; i++) { float f = i / 10f; m.point(tx + lx * f, ty * (1 - f), tz * (1 - f), p * (o == 0 ? 1.6f : 0.55f) * sin(PI * (0.04f + 0.92f * f)) * thin, alpha(o == 0 ? VIOLET : PALE, left * (o == 0 ? 0.55f : 1))); } m.ribbon(SOFT, o == 1, 0, 0.5f); }
+        point3(m, tx, ty, tz, lx, -ty, -tz, 0.6f * p * thin, 0.06f, 0.82f, 0.7f, 6, t, VOID, INK, left);                  // the needle
         for (int o = 0; o < 3; o++) {                                                                       // wound tight round it
-            for (int i = 0; i <= 22; i++) { float f = i / 22f, a = o * TAU / 3 + f * 13 - t * 1.4f, q = p * 0.42f * (1 - f) * thin + 0.03f; m.point(tx + lx * f, ty * (1 - f) + cos(a) * q, tz * (1 - f) + sin(a) * q, p * 0.075f * sin(PI * (0.05f + 0.9f * f)), alpha(o == 0 ? VIOLET : BLACK, left)); }
+            for (int i = 0; i <= 22; i++) { float f = i / 22f, a = o * TAU / 3 + f * 13 - t * 1.4f, q = p * 0.8f * (1 - f) * thin + 0.03f; m.point(tx + lx * f, ty * (1 - f) + cos(a) * q, tz * (1 - f) + sin(a) * q, p * 0.16f * sin(PI * (0.05f + 0.9f * f)), alpha(o == 0 ? VIOLET : BLACK, left)); }
             m.ribbon(LICK, false, 2, -t * 0.1f);
         }
         float h = t - wind;
         for (int i = 0; i < 4; i++) {                                                                       // the air bursts in rings along it
             float x = mix(tx + 0.8f, len, i / 3.6f), e = clamp((h - i * 0.7f) / (0.45f * dur)); if (x > head + 0.1f || e <= 0 || e >= 1) continue;
-            float q = p * (0.7f + 0.3f * i) * (0.4f + 1.4f * ease(e)), f = (x - tx) / Math.max(0.1f, len - tx), cy = ty * (1 - f), cz = tz * (1 - f);
-            m.ring(0, q * 0.66f, alpha(BLACK, 0)); m.ring(0.12f * p, q * 0.92f, alpha(BLACK, 1 - e)); m.ring(0, q * 1.05f, alpha(VIOLET, 1 - e)); m.ring(-0.04f, q * 1.14f, alpha(VIOLET, 0));
+            float q = p * (1.35f + 0.4f * i) * (0.4f + 1.4f * ease(e)), f = (x - tx) / Math.max(0.1f, len - tx), cy = ty * (1 - f), cz = tz * (1 - f);
+            m.ring(0, q * 0.66f, alpha(BLACK, 0)); m.ring(0.2f * p, q * 0.92f, alpha(BLACK, 1 - e)); m.ring(0, q * 1.08f, alpha(VIOLET, 1 - e)); m.ring(-0.04f, q * 1.14f, alpha(VIOLET, 0));
             m.turned(SOFT, false, x, cy, cz, 1, 0, 0, 26, 0, 0, 0.5f, 0.5f, 0, EVEN);
         }
     }
 
     /** What the thrust leaves in what it went through: a round hole with everything thrown out of it. */
     private static void pierced(MagicMesh m, float t, float dur, float p) {
-        float e = t / dur, out = ease(e * 4), left = 1 - smooth((e - 0.45f) / 0.55f); p *= 1.25f;
+        float e = t / dur, out = ease(e * 4), left = 1 - smooth((e - 0.45f) / 0.55f); p *= 2.0f;
         m.facing(0, 0, 0, SEE);
         float hr = p * 0.85f * out * (1 - 0.7f * smooth((e - 0.3f) / 0.7f));
         for (int i = 0, n = m.some(13, 7); i < n; i++) {
             float a = i * TAU / n + rnd(i, 1) * 0.3f, c = cos(a), s = sin(a), cx = SEE[3] * c + SEE[6] * s, cy = SEE[4] * c + SEE[7] * s, cz = SEE[5] * c + SEE[8] * s, q = p * (1.3f + 1.6f * rnd(i, 2)) * out;
-            point3(m, cx * hr * 0.8f, cy * hr * 0.8f, cz * hr * 0.8f, cx * q, cy * q, cz * q, 0.13f * p * left, 0.1f * p * left, 0.12f, 0.35f, 4, i, VOID, INK, left);
+            point3(m, cx * hr * 0.8f, cy * hr * 0.8f, cz * hr * 0.8f, cx * q, cy * q, cz * q, 0.2f * p * left, 0.14f * p * left, 0.12f, 0.35f, 4, i, VOID, INK, left);
             m.streak(SPARK, true, cx * q * 0.9f, cy * q * 0.9f, cz * q * 0.9f, cx * 0.6f * p, cy * 0.6f * p, cz * 0.6f * p, 0.06f * p, alpha(PALE, left), alpha(VIOLET, 0));
         }
         if (hr > 0.05f) { m.sign(SOFT, false, SEE[0] * 0.1f, SEE[1] * 0.1f, SEE[2] * 0.1f, SEE[0], SEE[1], SEE[2], hr * 1.5f, 0, alpha(BLACK, left)); m.orb(MOON, false, 0, 0, 0, hr * 0.62f, 0, 0xFF020104, EVEN, 16); rimRing(m, 0, 0, 0, hr, 0.08f * p, left); }
@@ -414,21 +415,21 @@ final class DarkSpells extends MagicArt {
             katana(m, SHEATH, 1.75f, -0.68f, -0.55f, 0.35f, 0.05f, -1, 0.03f, 0);
             katana(m, KATANA, 1.75f + 0.2f * draw, -0.66f + 0.3f * draw, -0.55f + 1.25f * draw, 0.2f + 0.3f * draw, 0.05f + 0.35f * draw, -1 + 2 * draw, 0.03f, 0.4f);
         }
-        float at = Math.max(2.6f, len * 0.72f), sweep = ease((t - 3) / 2), apart = ease((t - 6) / 5), half = 2.3f * p;
+        float at = Math.max(2.6f, len * 0.72f), sweep = ease((t - 3) / 2), apart = ease((t - 6) / 5), half = 2.8f * p;
         if (sweep <= 0) { m.halo(1.8f, -0.55f, -0.4f, 0.2f, 0.5f, alpha(PALE, 0.9f * smooth(t / 2))); return; }
         for (int side = -1; side <= 1; side += 2) {                                                         // the world in two pieces
             for (int i = 0; i <= 14; i++) {
-                float f = i / 14f * sweep, z = -half + 2 * half * f, y = -0.35f + 0.6f * f, w = 0.42f * p * (float) Math.sqrt(Math.max(0, sin(PI * f))) * (0.35f + 0.65f * apart), g = side * apart * 0.26f * p;
+                float f = i / 14f * sweep, z = -half + 2 * half * f, y = -0.9f + 1.9f * f, w = 0.8f * p * (float) Math.sqrt(Math.max(0, sin(PI * f))) * (0.35f + 0.65f * apart), g = side * apart * 0.26f * p;
                 m.node(at + SHEAR * z * 0.7f, y + g, z + side * apart * 0.2f, 0.4f, 0.4f, alpha(BLACK, left)); m.node(at + SHEAR * z * 0.7f, y + g + side * w, z + side * apart * 0.2f, 0.4f, 0.4f, alpha(DEEP, left * (1 - 0.5f * apart)));
             }
             m.net(MOON, false, 2);
-            for (int i = 0; i <= 14; i++) { float f = i / 14f * sweep; Z[i] = -half + 2 * half * f + side * apart * 0.2f; X[i] = at - 0.03f + SHEAR * 0.7f * (-half + 2 * half * f); Y[i] = -0.35f + 0.6f * f + side * apart * 0.26f * p; }
-            edge(m, 15, 0.07f * p, left);
+            for (int i = 0; i <= 14; i++) { float f = i / 14f * sweep; Z[i] = -half + 2 * half * f + side * apart * 0.2f; X[i] = at - 0.03f + SHEAR * 0.7f * (-half + 2 * half * f); Y[i] = -0.9f + 1.9f * f + side * apart * 0.26f * p; }
+            edge(m, 15, 0.15f * p, left);
         }
         float flash = 1 - smooth((t - 4) / 4);
-        if (flash > 0.05f) { for (int i = 0; i <= 10; i++) { float f = i / 10f * sweep; m.point(at - 0.06f + SHEAR * 0.7f * (-half * 1.25f + 2.5f * half * f), -0.35f + 0.6f * f, -half * 1.25f + 2.5f * half * f, 0.16f * p * sin(PI * f) * flash, 0xFFFFFFFF); } m.ribbon(SOFT, true, 0, 0.5f); }
+        if (flash > 0.05f) { for (int i = 0; i <= 10; i++) { float f = i / 10f * sweep; m.point(at - 0.06f + SHEAR * 0.7f * (-half * 1.25f + 2.5f * half * f), -0.9f + 1.9f * f, -half * 1.25f + 2.5f * half * f, 0.34f * p * sin(PI * f) * flash, 0xFFFFFFFF); } m.ribbon(SOFT, true, 0, 0.5f); }
         for (int o = -1; o <= 1; o += 2) { for (int i = 0; i <= 12; i++) { float f = i / 12f; m.point(mix(0.8f, len, f * ease(t / 4)), -0.9f + 0.05f * sin(f * 9 + o), o * 0.45f, 0.3f * sin(PI * f), alpha(BLACK, left * f)); } m.ribbon(LICK, false, 2, -t * 0.12f); }
-        for (int i = 0, n = m.some(14, 6); i < n; i++) { float f = rnd(i, 3), e = clamp((t - 5) / (dur - 5)); if (e <= 0) continue; m.streak(SPARK, true, at - 0.1f, -0.35f + 0.6f * f + (rnd(i, 4) - 0.5f) * 1.8f * e, -half + 2 * half * f, -0.3f, (rnd(i, 4) - 0.5f) * 0.6f, 0.3f, 0.05f, alpha(VIOLET, 0), alpha(PALE, 1 - e)); }
+        for (int i = 0, n = m.some(14, 6); i < n; i++) { float f = rnd(i, 3), e = clamp((t - 5) / (dur - 5)); if (e <= 0) continue; m.streak(SPARK, true, at - 0.1f, -0.9f + 1.9f * f + (rnd(i, 4) - 0.5f) * 1.8f * e, -half + 2 * half * f, -0.3f, (rnd(i, 4) - 0.5f) * 0.6f, 0.3f, 0.05f, alpha(VIOLET, 0), alpha(PALE, 1 - e)); }
     }
 
     /** Where the Iai ends: the follow-through, a razor circle low round the body. */
@@ -519,15 +520,15 @@ final class DarkSpells extends MagicArt {
     private static void blackStar(MagicMesh m, float t, float dur, float r) {
         if (r < 2) r = 4.5f;                                                                                // sent small: its pull reaches 4.5 blocks
         float come = ease(t / 6), left = 1 - smooth((t - dur + 5) / 5), on = come * left; if (on < 0.02f) return;
-        float y = 1.55f, s = 1.1f * r / 4.5f;
+        float y = 2.2f, s = 1.25f * r / 4.5f;
         m.facing(0, y, 0, SEE);
         m.halo(0, y, 0, 0.7f, 2.2f * s, alpha(VIOLET, 0.8f * on));
         for (int i = 0; i < 8; i++) {                                                                       // the star: four long points and four short
-            float a = i * TAU / 8 + t * 0.09f, c = cos(a), d = sin(a), q = (i % 2 == 0 ? 2.1f : 0.95f) * s * come * (1 + 0.08f * sin(t * 0.8f + i * 2)), cx = SEE[3] * c + SEE[6] * d, cy = SEE[4] * c + SEE[7] * d, cz = SEE[5] * c + SEE[8] * d;
-            point3(m, cx * 0.18f, y + cy * 0.18f, cz * 0.18f, cx * q, cy * q, cz * q, (i % 2 == 0 ? 0.24f : 0.15f) * s * left, 0.18f * s, 0.12f, 0.25f, 4, a, VOID, INK, left);
-            for (int side = -1; side <= 1; side += 2) { float w = 0.25f * s * side; X[0] = cx * 0.2f + (SEE[6] * c - SEE[3] * d) * w; Y[0] = y + cy * 0.2f + (SEE[7] * c - SEE[4] * d) * w; Z[0] = cz * 0.2f + (SEE[8] * c - SEE[5] * d) * w; X[1] = cx * q * 0.55f + (SEE[6] * c - SEE[3] * d) * w * 0.35f; Y[1] = y + cy * q * 0.55f + (SEE[7] * c - SEE[4] * d) * w * 0.35f; Z[1] = cz * q * 0.55f + (SEE[8] * c - SEE[5] * d) * w * 0.35f; X[2] = cx * (q + 0.18f * s); Y[2] = y + cy * (q + 0.18f * s); Z[2] = cz * (q + 0.18f * s); edge(m, 3, 0.04f, left); }
+            float a = i * TAU / 8 + t * 0.09f, c = cos(a), d = sin(a), q = (i % 2 == 0 ? 2.5f : 1.3f) * s * come * (1 + 0.08f * sin(t * 0.8f + i * 2)), cx = SEE[3] * c + SEE[6] * d, cy = SEE[4] * c + SEE[7] * d, cz = SEE[5] * c + SEE[8] * d;
+            point3(m, cx * 0.18f, y + cy * 0.18f, cz * 0.18f, cx * q, cy * q, cz * q, (i % 2 == 0 ? 0.52f : 0.34f) * s * left, 0.34f * s, 0.12f, 0.25f, 4, a, VOID, INK, left);
+            for (int side = -1; side <= 1; side += 2) { float w = 0.54f * s * side; X[0] = cx * 0.2f + (SEE[6] * c - SEE[3] * d) * w; Y[0] = y + cy * 0.2f + (SEE[7] * c - SEE[4] * d) * w; Z[0] = cz * 0.2f + (SEE[8] * c - SEE[5] * d) * w; X[1] = cx * q * 0.55f + (SEE[6] * c - SEE[3] * d) * w * 0.35f; Y[1] = y + cy * q * 0.55f + (SEE[7] * c - SEE[4] * d) * w * 0.35f; Z[1] = cz * q * 0.55f + (SEE[8] * c - SEE[5] * d) * w * 0.35f; X[2] = cx * (q + 0.18f * s); Y[2] = y + cy * (q + 0.18f * s); Z[2] = cz * (q + 0.18f * s); edge(m, 3, 0.1f, left); }
         }
-        m.globe(MOON, false, 0, y, 0, 0.45f * s * come, t * 0.1f, 0xFF020104, EVEN); rimRing(m, 0, y, 0, 0.47f * s * come, 0.07f * s, on);
+        m.globe(MOON, false, 0, y, 0, 0.8f * s * come, t * 0.1f, 0xFF020104, EVEN); rimRing(m, 0, y, 0, 0.83f * s * come, 0.07f * s, on);
         for (int i = 0; i < 3; i++) {                                                                       // brush rings drawn inward
             float k = frac(t * 0.07f + i / 3f), q = mix(r * 0.8f, 0.6f, k);
             for (int j = 0; j <= 30; j++) { float f = j / 30f, a = f * TAU * 0.88f + i * 2.1f + k * 2; m.point(cos(a) * q, y - 0.15f + 0.25f * sin(a * 2 + i), sin(a) * q, 0.16f * s * sin(PI * f) * (1.3f - f), alpha(i == 1 ? DEEP : BLACK, on * sin(PI * k))); }
@@ -539,13 +540,13 @@ final class DarkSpells extends MagicArt {
 
     /** The first tug of the Black Star: a star of light round a black dot that snaps shut. */
     private static void starHit(MagicMesh m, float t, float dur, float p) {
-        float e = t / dur, shut = 1 - ease(e); m.facing(0, 0, 0, SEE);
+        float e = t / dur, shut = 1 - ease(e); p *= 1.7f; m.facing(0, 0, 0, SEE);
         for (int i = 0; i < 4; i++) {
             float a = i * TAU / 4 + 0.785f, c = cos(a), d = sin(a), q = 3.6f * p * shut + 0.2f, cx = SEE[3] * c + SEE[6] * d, cy = SEE[4] * c + SEE[7] * d, cz = SEE[5] * c + SEE[8] * d;
-            point3(m, cx * q, cy * q, cz * q, -cx * 2.0f * p, -cy * 2.0f * p, -cz * 2.0f * p, 0.45f * p * (1 - e * e), 0.02f, 0.3f, 0.3f, 4, a, VOID, DEEP, 1 - e * e);
+            point3(m, cx * q, cy * q, cz * q, -cx * 2.0f * p, -cy * 2.0f * p, -cz * 2.0f * p, 0.75f * p * (1 - e * e), 0.02f, 0.3f, 0.3f, 4, a, VOID, DEEP, 1 - e * e);
             X[0] = cx * q; Y[0] = cy * q; Z[0] = cz * q; X[1] = cx * (q - 1.0f * p); Y[1] = cy * (q - 1.0f * p); Z[1] = cz * (q - 1.0f * p); X[2] = cx * (q - 2.0f * p); Y[2] = cy * (q - 2.0f * p); Z[2] = cz * (q - 2.0f * p); edge(m, 3, 0.16f * p, 1 - e);
         }
-        float dot = span(t, 0, 2, dur - 8, dur - 2); m.orb(MOON, false, 0, 0, 0, 0.4f * p * dot, 0, BLACK, EVEN, 14); rimRing(m, 0, 0, 0, 0.42f * p * dot, 0.09f * p, dot);
+        float dot = span(t, 0, 2, dur - 8, dur - 2); m.orb(MOON, false, 0, 0, 0, 0.7f * p * dot, 0, BLACK, EVEN, 14); rimRing(m, 0, 0, 0, 0.73f * p * dot, 0.09f * p, dot);
         ripple(m, 0, 0, 0, SEE[0], SEE[1], SEE[2], 2.9f * p, clamp(1 - e * 1.2f), VIOLET); ripple(m, 0, 0, 0, SEE[0], SEE[1], SEE[2], 2.0f * p, clamp(1 - (e - 0.2f) * 1.6f), PALE);
         m.light(0, 0, 0, 1.1f * p * e * (1 - e) * 3, VIOLET, 1 - e);
     }
@@ -553,9 +554,9 @@ final class DarkSpells extends MagicArt {
     // ------------------------------------------------------------------ Deep Black Blade: the sword held out, the darkness on it deepens in three beats into a great blade
     private static void deepBlade(MagicMesh m, float t, float dur, float len, float p) {
         float left = 1 - smooth((t - 0.85f * dur) / (0.15f * dur)), s1 = ease((t - 2) / 4), s2 = ease((t - 10) / 4), s3 = ease((t - 18) / 4);
-        float hx = 1.75f, hy = -0.75f, hz = 1.15f, dx = 0.62f, dy = 0.72f, dz = -0.2f, l = len(dx, dy, dz); dx /= l; dy /= l; dz /= l;
+        float hx = 1.75f, hy = -0.75f, hz = 1.15f, dx = 0.55f, dy = 0.7f, dz = -0.6f, l = len(dx, dy, dz); dx /= l; dy /= l; dz /= l;
         if (left > 0.25f) katana(m, KATANA, hx, hy, hz, dx, dy, dz, 0.043f * p, 0.8f);
-        float long_ = (1.5f * s1 + 1.3f * s2 + 1.5f * s3) * p * 0.9f, half = (0.12f * s1 + 0.1f * s2 + 0.14f * s3) * p;
+        float long_ = (1.5f * s1 + 1.3f * s2 + 1.5f * s3) * p * 0.9f, half = (0.18f * s1 + 0.15f * s2 + 0.2f * s3) * p;
         darkBlade(m, hx + dx * 0.35f, hy + dy * 0.35f, hz + dz * 0.35f, dx, dy, dz, long_, half, t, left);
         for (int o = 0; o < 2; o++) { for (int i = 0; i <= 12; i++) { float f = i / 12f; m.point(hx + dx * long_ * f, hy + dy * long_ * f, hz + dz * long_ * f, half * (o == 0 ? 3.4f : 1.8f) * sin(PI * (0.08f + 0.9f * f)), alpha(o == 0 ? VIOLET : DEEP, left * (o == 0 ? 0.35f : 0.3f) * (0.75f + 0.25f * sin(t * 0.6f)))); } m.ribbon(SOFT, o == 0, 0, 0.5f); }
         for (int i = 0; i < 3; i++) {                                                                       // a ring runs up the blade at each beat
@@ -656,16 +657,16 @@ final class DarkSpells extends MagicArt {
         if (swing > 0 && fade > 0.03f) {
             for (int side = -1; side <= 1; side += 2) {                                                     // a thick rounded band, not an edge
                 for (int i = 0; i <= 16; i++) {
-                    float f = i / 16f, g = mix(from, a, f), c = cos(g), s = sin(g), body = (float) Math.sqrt(Math.max(0, f)) * (1 - 0.6f * smooth((f - 0.9f) / 0.1f)), w = 1.0f * body * p, th = 0.42f * body * p, y = -0.4f - 0.15f * s;
+                    float f = i / 16f, g = mix(from, a, f), c = cos(g), s = sin(g), body = (float) Math.sqrt(Math.max(0, f)) * (1 - 0.6f * smooth((f - 0.9f) / 0.1f)), w = 1.25f * body * p, th = 0.7f * body * p, y = 0.2f + 1.15f * s;
                     m.node(c * (R - w), y, s * (R - w), 0.4f, 0.4f, alpha(BLACK, fade * f)); m.node(c * R, y + side * th, s * R, 0.4f, 0.4f, alpha(side > 0 ? 0xFF5B438F : INK, fade * f)); m.node(c * (R + w * 0.55f), y, s * (R + w * 0.55f), 0.4f, 0.4f, alpha(BLACK, fade * f));
                 }
                 m.net(MOON, false, 3);
             }
-            for (int o = 0; o < 3; o++) { for (int i = 0; i <= 16; i++) { float f = i / 16f, g = mix(from, a, f), q = R + 0.2f * o * p; m.point(cos(g) * q, -0.4f - 0.15f * sin(g) + 0.12f * (o - 1), sin(g) * q, 0.14f * p * f, alpha(o == 1 ? VIOLET : DEEP, fade * f)); } m.ribbon(SOFT, false, 0, 0.5f); }
+            for (int o = 0; o < 3; o++) { for (int i = 0; i <= 16; i++) { float f = i / 16f, g = mix(from, a, f), q = R + 0.2f * o * p; m.point(cos(g) * q, 0.2f + 1.15f * sin(g) + 0.3f * (o - 1), sin(g) * q, 0.24f * p * f, alpha(o == 1 ? VIOLET : DEEP, fade * f)); } m.ribbon(SOFT, false, 0, 0.5f); }
         }
-        if (left > 0.3f && t < 8) katana(m, KATANA, cos(a) * (R - 1.35f), -0.45f - 0.15f * sin(a) + 0.5f * (1 - swing), sin(a) * (R - 1.35f), cos(a), 0.1f, sin(a), 0.045f, PI);
+        if (left > 0.3f && t < 8) katana(m, KATANA, cos(a) * (R - 1.35f), 0.1f + 1.0f * sin(a), sin(a) * (R - 1.35f), cos(a), 0.1f, sin(a), 0.045f, PI);
         float h = t - 4.6f; if (h <= 0) return;
-        float e = clamp(h / (dur - 4.6f)), hx = R, hy = -0.25f;
+        float e = clamp(h / (dur - 4.6f)), hx = R, hy = 0.3f; p *= 1.4f;
         for (int i = 0; i < 3; i++) {                                                                       // thick rings of the blow
             float k = clamp((h - i * 1.3f) / 7); if (k <= 0 || k >= 1) continue;
             float q = p * (0.45f + 1.9f * ease(k));

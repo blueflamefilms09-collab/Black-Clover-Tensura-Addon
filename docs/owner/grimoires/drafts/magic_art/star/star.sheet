@@ -21,3 +21,8 @@ black_neverland zone 100 8 0
 quintile_atrum_scutum cast 140 1 10
 quintile_atrum_hasta cast 14 1.6 20
 quintile_atrum_flagellum cast 16 1 8
+star_shot cast 14 0.6 20
+star_shot burst 20 1.05 8
+twinkle_dart cast 24 0.9 38.4
+twinkle_dart burst 20 1.0 9
+star_chain cast 60 1 10

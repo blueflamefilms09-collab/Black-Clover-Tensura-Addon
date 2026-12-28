@@ -26,3 +26,4 @@ crevice_men cast 18 1.2 16
 blackout cast 24 1.2 14
 rift_burst burst 24 1.33 10
 different_dimension_sphere zone 60 1.5 8
+rift_step cast 26 1 8

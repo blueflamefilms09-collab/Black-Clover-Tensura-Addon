@@ -118,7 +118,7 @@ final class SoulCorpseSpells extends MagicArt {
         for (int s = -1; s < 2; s += 2) {
             float z = 1.55f * s * p, y = 0.75f * p, g = ease(t / 3);
             cross(m, 0.6f, y, z, PI / 2 + 0.35f * s, 0.3f * s * sin(t * 0.5f), 0.85f * p * g, left);
-            for (int k = -1; k < 2; k += 2) string(m, 0.6f, y - 0.05f, z + 0.5f * k * p * g, Math.max(1, x - 0.6f), 0.12f * k, 0.2f * s, 0.028f * p, 0.14f * (1 - go), t + s + k, g * left);
+            for (int k = -1; k < 2; k += 2) string(m, 0.6f, y - 0.05f, z + 0.5f * k * p * g, Math.max(1, x - 0.6f), 0.12f * k, 0.2f * s, 0.055f * p, 0.14f * (1 - go), t + s + k, g * left);
         }
         m.wave(1.3f, 0, 0, 1, 0, 0, 2.0f * p, t / 8, VIOLET);
     }
@@ -147,12 +147,12 @@ final class SoulCorpseSpells extends MagicArt {
         if (L < 3) return;     // the little circle at the caster shares the beam's shape
         float left = out(t, dur, 4); if (left <= 0) return;
         float go = ease(t / 6), back = smooth((t - 9) / 8), reach = 1 + (L - 1) * go * (1 - 0.65f * back);
-        for (int s = -1; s < 2; s += 2) { PaintFigure.rest(); PaintFigure.bend(1, -0.3f - 0.5f * back, 0, 0); PaintFigure.bend(2, 0.3f + 0.9f * back, 0, 0); ARM.draw(m, 0.9f, -0.95f, 1.75f * s * p, 0.068f * p * ease(t / 3) * left, PI / 2 - 0.35f * s, 0.55f + 0.25f * back, -99, 99, 0.1f, WHITE); }
+        for (int s = -1; s < 2; s += 2) { PaintFigure.rest(); PaintFigure.bend(1, -0.3f - 0.5f * back, 0, 0); PaintFigure.bend(2, 0.3f + 0.9f * back, 0, 0); ARM.draw(m, 0.9f, -0.95f, 2.2f * s * p, 0.09f * p * ease(t / 3) * left, PI / 2 - 0.35f * s, 0.55f + 0.25f * back, -99, 99, 0.1f, WHITE); }
         for (int i = 0; i < 6; i++) {
             int s = i < 3 ? -1 : 1, j = i % 3;
-            float sz = s * (1.2f + 0.34f * j) * p, sy = -0.55f + 0.55f * j, ex = reach - 0.7f * j * go, ey = -0.55f + 0.55f * j, ez = s * (0.18f + 0.3f * j) * p, whip = (1 - go) * 1.4f + 0.05f;
+            float sz = s * (1.6f + 0.45f * j) * p, sy = -0.55f + 0.55f * j, ex = reach - 0.7f * j * go, ey = -0.55f + 0.55f * j, ez = s * (0.18f + 0.3f * j) * p, whip = (1 - go) * 1.4f + 0.05f;
             for (int o = 0; o < 2; o++) {
-                for (int k = 0; k <= 14; k++) { float f = k / 14f, w = whip * sin(f * 7 - t * 1.4f + i) * sin(PI * f), bow = sin(PI * f) * s * 0.55f * p * (1 - 0.7f * back); m.point(mix(2.2f * p, ex, f), mix(sy + 0.45f, ey, f) + w * 0.6f, mix(sz, ez, f) + bow + w * 0.4f * s, (o == 0 ? 0.19f : 0.07f) * p, alpha(o == 0 ? DEEP : THREAD, left * (o == 0 ? 0.85f : 1))); }
+                for (int k = 0; k <= 14; k++) { float f = k / 14f, w = whip * sin(f * 7 - t * 1.4f + i) * sin(PI * f), bow = sin(PI * f) * s * 0.55f * p * (1 - 0.7f * back); m.point(mix(2.2f * p, ex, f), mix(sy + 0.45f, ey, f) + w * 0.6f, mix(sz, ez, f) + bow + w * 0.4f * s, (o == 0 ? 0.36f : 0.09f) * p, alpha(o == 0 ? DEEP : THREAD, left)); }
                 m.ribbon(o == 0 ? SOFT : RIBBON, false, 0, 0.5f);
             }
             float h = 0.95f * p;
@@ -171,7 +171,7 @@ final class SoulCorpseSpells extends MagicArt {
     // ------------------------------------------------------------------ Corpse Swap: a coffin claps shut over the double left behind, pale after-images slide back to where you went
     private void swap(MagicMesh m, float t, float dur, float L, float p) {
         float left = out(t, dur, 5); if (left <= 0) return;
-        float up = ease(t / 4), shut = smooth((t - 4) / 4), sink = smooth((t - 12) / 8), size = 0.063f * p, floor = L > 2 ? -1 : 0;     // as a zone it stands on the ground
+        float up = ease(t / 4), shut = smooth((t - 4) / 4), sink = smooth((t - 12) / 8), size = (L > 2 ? 0.063f : 0.082f) * p, floor = L > 2 ? -1 : 0;     // as a zone it stands on the ground
         PaintFigure.rest(); PaintFigure.bend(1, 1.45f * (1 - shut), 0, 0);
         COFFIN.draw(m, 0, floor - 2.4f * (1 - up) - 2.4f * sink, 0, size, PI / 2, 0, floor, 99, 0.1f, WHITE);
         dig(m, 0, floor, 0, 1.3f * p, t, 0, 4, left);
@@ -194,8 +194,14 @@ final class SoulCorpseSpells extends MagicArt {
         float left = out(t, dur, 3); if (left <= 0) return;
         float x = Math.min(L, 1.4f + 1.55f * t);
         PaintFigure.rest(); PaintFigure.bend(0, 0.18f * sin(t * 2.3f), 0, 0.3f * sin(t * 1.7f));
-        BONE_.draw(m, x, 0.05f * sin(t * 2.9f), 0, 0.115f * p, PI / 2 + t * 1.05f, 0, -99, 99, 0.1f, WHITE);
-        m.halo(x, 0, 0, 0.6f, 1.5f * p, alpha(VIOLET, 0.55f * left));
+        BONE_.draw(m, x, 0.05f * sin(t * 2.9f), 0, 0.2f * p, PI / 2 + t * 1.05f, 0, -99, 99, 0.1f, WHITE);
+        m.halo(x, 0, 0, 1.0f * p, 2.6f * p, alpha(VIOLET, 0.6f * left));
+        float open = ease(t / 3);
+        for (int k = 0; k < 2; k++) {                                      // two smaller bones wheel round the big one, wide enough to show past the thrower
+            float an = t * 0.55f + k * PI, q = 1.7f * p * open, bx = Math.max(1.4f, x - 0.8f);
+            PaintFigure.rest(); BONE_.draw(m, bx, sin(an) * q * 0.75f, cos(an) * q, 0.1f * p, t * 1.3f + k, 0, -99, 99, 0.1f, WHITE);
+            for (int o = 0; o < 2; o++) { for (int i = 0; i <= 12; i++) { float f = i / 12f, b = an - (1 - f) * 2.6f; m.point(Math.max(1.0f, bx - 2.6f * (1 - f)), sin(b) * q * 0.75f, cos(b) * q, (o == 0 ? 0.36f : 0.12f) * p * f, alpha(o == 0 ? DEEP : THREAD, left * f)); } m.ribbon(o == 0 ? SOFT : RIBBON, false, 0, 0.5f); }
+        }
         float e = t / 9; if (e < 1) { for (int i = 0; i < 8; i++) { float b = i * TAU / 8 + t * 0.4f, q = (0.7f + 1.2f * ease(e)) * p, c = cos(b), s = sin(b), l = 0.42f * p * (1 - e * e); point3(m, 1.2f + 1.5f * e, c * q, s * q, 0, -s * l, c * l, 0.11f * p * (1 - e), 0.11f * p * (1 - e), 0.5f, 1, 4, b, SHADE, BONE, 1); point3(m, 1.2f + 1.5f * e, c * q, s * q, 0, s * l, -c * l, 0.11f * p * (1 - e), 0.11f * p * (1 - e), 0.5f, 1, 4, b, SHADE, BONE, 1); } m.wave(1.3f, 0, 0, 1, 0, 0, 2.1f * p, e, BONE); }
         for (int o = 0; o < 2; o++) { for (int i = 0; i <= 10; i++) { float f = i / 10f; m.point(x - 4.5f * p * (1 - f), 0.12f * sin(f * 14 - t * 2) * (1 - f), 0, (o == 0 ? 0.75f : 0.28f) * p * f, alpha(o == 0 ? DEEP : VIOLET, left * f * 0.9f)); } m.ribbon(o == 0 ? SOFT : LICK, false, 1, -t * 0.08f); }
         for (int i = 0, n = m.some(7, 4); i < n; i++) { float b = i * 2.4f + t * 0.9f, bx = x - (0.5f + 0.45f * i) * p, q = (0.32f + 0.2f * sin(t * 2.6f + i * 2)) * p; if (bx < 0.8f) continue; point3(m, bx, cos(b) * q, sin(b) * q, 0.26f * p * cos(b * 2), 0.26f * p * sin(b * 2), 0.12f * p, 0.085f * p, 0.085f * p, 0.5f, 1, 4, b, SHADE, BONE, left * (1 - i / 9f)); }
@@ -249,7 +255,7 @@ final class SoulCorpseSpells extends MagicArt {
     // ------------------------------------------------------------------ Reanimation, the caster: a grave lantern rises over you and pours soul fire into the cracked earth
     private void rite(MagicMesh m, float t, float dur, float r) {
         float e = clamp(t / dur), in = ease(e * 3), left = 1 - smooth((e - 0.75f) / 0.25f); if (left <= 0) return;
-        float y = 2.3f + 1.2f * in, a = face(m.eye(0), m.eye(2)) + 0.5f * sin(t * 0.2f), c = cos(a) * 0.5f, s = sin(a) * 0.5f, h = 0.6f * (0.4f + 0.6f * in) * left;
+        float y = 1.6f + 1.0f * in, a = face(m.eye(0), m.eye(2)) + 0.5f * sin(t * 0.2f), c = cos(a) * 0.5f, s = sin(a) * 0.5f, h = 0.6f * (0.4f + 0.6f * in) * left;
         m.halo(0, y, 0, 0.8f, 2.6f * in, alpha(VIOLET, 0.75f * left));
         for (int k = -1; k < 2; k += 2) {
             box(m, 0, y + k * h, 0, c * 1.25f, 0, -s * 1.25f, 0, 0.11f, 0, s * 1.25f, 0, c * 1.25f, IRON, STEEL, left);
@@ -260,15 +266,15 @@ final class SoulCorpseSpells extends MagicArt {
         wisp(m, 0, y - 0.15f, 0, 0.55f * (0.9f + 0.15f * sin(t * 1.3f)) * in, t, 1, left);
         for (int i = 0; i < 6; i++) {
             float b = i * TAU / 6 + e * 2, x = cos(b), z = sin(b), g = clamp(e * 2.6f - 0.1f * i);
-            for (int o = 0; o < 2; o++) { for (int k = 0; k <= 12; k++) { float f = k / 12f * g, q = 0.45f + 1.75f * f + 0.6f * sin(PI * f); m.point(cos(b + f * 1.6f) * q, mix(y - h, 0.05f, f * f), sin(b + f * 1.6f) * q, (o == 0 ? 0.2f : 0.07f) * (1 - 0.5f * f), alpha(o == 0 ? DEEP : VIOLET, left * (o == 0 ? 0.8f : 1))); } m.ribbon(o == 0 ? SOFT : LICK, false, 1, -t * 0.09f); }
-            if (g >= 1) { float q = 2.2f, bx = cos(b + 1.6f) * q, bz = sin(b + 1.6f) * q; wisp(m, bx, 0.25f, bz, 0.45f * in, t, i, left); m.sign(CRACK, false, bx, 0.04f, bz, 0, 1, 0, 1.0f, i, alpha(0xFF100A16, left)); }
+            for (int o = 0; o < 2; o++) { for (int k = 0; k <= 12; k++) { float f = k / 12f * g, q = 0.45f + 1.75f * f + 0.6f * sin(PI * f); m.point(cos(b + f * 1.6f) * q, mix(y - h, -0.95f, f * f), sin(b + f * 1.6f) * q, (o == 0 ? 0.2f : 0.07f) * (1 - 0.5f * f), alpha(o == 0 ? DEEP : VIOLET, left * (o == 0 ? 0.8f : 1))); } m.ribbon(o == 0 ? SOFT : LICK, false, 1, -t * 0.09f); }
+            if (g >= 1) { float q = 2.2f, bx = cos(b + 1.6f) * q, bz = sin(b + 1.6f) * q; wisp(m, bx, -0.75f, bz, 0.7f * in, t, i, left); m.sign(CRACK, false, bx, -0.96f, bz, 0, 1, 0, 1.0f, i, alpha(0xFF100A16, left)); }
         }
-        m.wave(0, 0.1f, 0, 0, 1, 0, 3.0f, (e - 0.35f) / 0.5f, VIOLET);
+        m.wave(0, -0.9f, 0, 0, 1, 0, 3.0f, (e - 0.35f) / 0.5f, VIOLET);
     }
 
     // ------------------------------------------------------------------ Reanimation, at each body: a headstone, a fist of the dead punches up, its soul dives back into it
     private void raise(MagicMesh m, float t, float dur, float p) {
-        float left = out(t, dur, 7), s = Math.min(1.5f, p); if (left <= 0) return;
+        float left = out(t, dur, 7), s = Math.min(2.0f, p * 1.4f); if (left <= 0) return;
         float a = face(m.eye(0), m.eye(2)), bx = -sin(a), bz = -cos(a), rx = cos(a), rz = -sin(a);
         dig(m, 0, 0, 0, 1.5f * s, t, 2, 9, left);
         mist(m, 0, 0, 0, 1.4f * s, 0.8f * s, t, 9, ease(t / 4) * left);
@@ -358,7 +364,7 @@ final class SoulCorpseSpells extends MagicArt {
         float left = out(t, dur, 6), R = 2.5f * p; if (left <= 0) return;
         m.sign(SOFT, false, 0, 0.03f, 0, 0, 1, 0, R * 1.15f * ease(t / 4), 0, alpha(0xFF140C10, 0.75f * left));
         for (int i = 0, n = m.some(11, 7); i < n; i++) {
-            float a = i * 2.4f, q = R * (i < 3 ? 0.3f : i < 7 ? 0.62f : 0.93f), x = cos(a) * q, z = sin(a) * q, g = ease((t - 0.35f * i) / 4), shut = smooth((t - 6 - 0.35f * i) / 4), sz = (0.082f + 0.024f * rnd(i, 2)) * p / 1.4f;
+            float a = i * 2.4f, q = R * (i < 3 ? 0.3f : i < 7 ? 0.62f : 0.93f), x = cos(a) * q, z = sin(a) * q, g = ease((t - 0.35f * i) / 4), shut = smooth((t - 6 - 0.35f * i) / 4), sz = (0.11f + 0.032f * rnd(i, 2)) * p / 1.4f;
             if (g <= 0) continue;
             dig(m, x, 0, z, 0.85f, t, 0.35f * i, i, left);
             PaintFigure.rest(); PaintFigure.bend(0, 0.3f * shut, 0, 0.2f * sin(i * 3.1f)); PaintFigure.bend(1, 0.45f * shut, 0, 0); PaintFigure.bend(2, 1.25f * shut - 0.25f, 0, 0);

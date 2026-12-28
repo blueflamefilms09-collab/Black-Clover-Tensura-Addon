@@ -119,55 +119,59 @@ final class SteelSpells extends MagicArt {
         return true;
     }
 
-    /** Blazing Steel Shot: a white-hot quarrel as long as a man leaves a six-sided forge flash past the shoulder, ringed by a molten collar and burning a hot streak behind it. Sent three times. */
+    /** Blazing Steel Shot: a white-hot quarrel as long as a man, a four-bladed star of molten steel round its head, leaves a six-sided forge flash past the shoulder and burns a hot streak behind it. Sent three times. */
     private void shot(MagicMesh m, float t, float dur, float L, float p) {
-        float k = p / 0.6f, x = Math.min(L, 1.4f + 2.1f * t), left = 1 - smooth((t - dur + 1.2f) / 1.2f), size = 0.115f * k, z = side(x, 1.0f * k);
-        float open = clamp(t / 5f), z0 = side(1.4f, 1.0f * k);
+        float k = p / 0.6f, x = Math.min(L, 1.4f + 2.1f * t), left = 1 - smooth((t - dur + 1.2f) / 1.2f), size = 0.16f * k, z = side(x, 2.8f * k), y = side(x, 0.5f * k);
+        float open = clamp(t / 5f), z0 = side(1.4f, 2.8f * k), y0 = side(1.4f, 0.5f * k);
         if (t < 6) {
-            hoop(m, 1.4f, 0, z0, 1, 0, 0, (0.45f + 1.25f * ease(open)) * k, 0.11f * k * (1 - open), 0.06f * k, 0.5f, 6, HOT1, HOT, 1 - open * open);
-            for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.5f, r0 = (0.4f + 1.2f * open) * k, r1 = r0 + 1.0f * k * (1 - open); m.streak(SPARK, false, 1.4f, cos(a) * r0, z0 + sin(a) * r0, 0, cos(a) * (r1 - r0), sin(a) * (r1 - r0), 0.14f * k, alpha(HOT1, 1 - open), alpha(0xFFFFF2C8, 1 - open)); }
-            m.light(1.4f, 0, z0, 1.1f * k, HOT, 1 - open);
+            hoop(m, 1.6f, y0, z0, 1, 0, 0, (0.45f + 1.25f * ease(open)) * k, 0.13f * k * (1 - open), 0.06f * k, 0.5f, 6, HOT1, HOT, 1 - open * open);
+            for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.5f, r0 = (0.4f + 1.2f * open) * k, r1 = r0 + 1.0f * k * (1 - open); m.streak(SPARK, false, 1.6f, y0 + cos(a) * r0, z0 + sin(a) * r0, 0, cos(a) * (r1 - r0), sin(a) * (r1 - r0), 0.16f * k, alpha(HOT1, 1 - open), alpha(0xFFFFF2C8, 1 - open)); }
+            m.light(1.6f, y0, z0, 1.3f * k, HOT, 1 - open);
         }
-        float tail = Math.max(0.9f, x - 11), zt = side(tail, 1.0f * k);
-        m.streak(SOFT, false, tail, 0, zt, x - tail, 0, z - zt, 0.5f * k, alpha(HOT1, 0), alpha(HOT1, 0.8f * left));
-        m.streak(RIBBON, false, tail, 0, zt, x - tail - 0.4f, 0, z - zt, 0.18f * k, alpha(HOT, 0), alpha(0xFFFFF2C8, left));
-        put(m, DART, x, 0, z, 1, 0, 0, t * 1.1f, size, left);
-        hoop(m, x - 0.3f, 0, z, 1, 0, 0, 0.62f * k, 0.06f * k, 0.04f * k, t * 0.6f, 6, HOT1, 0xFFFFF2C8, left);
-        m.light(x + 1.2f * k, 0, z, 0.8f * k, HOT, 0.8f * left);
+        float tail = Math.max(0.9f, x - 11), zt = side(tail, 2.8f * k), yt = side(tail, 0.5f * k);
+        m.streak(SOFT, false, tail, yt, zt, x - tail, y - yt, z - zt, 0.8f * k, alpha(HOT1, 0), alpha(HOT1, 0.85f * left));
+        m.streak(RIBBON, false, tail, yt, zt, x - tail - 0.4f, y - yt, z - zt, 0.3f * k, alpha(HOT, 0), alpha(0xFFFFF2C8, left));
+        put(m, DART, x, y, z, 1, 0, 0, t * 1.1f, size, left);
+        for (int i = 0; i < 4; i++) {                                                               // what tells it from right behind: the molten vanes turning
+            float a = i * PI / 2 + t * 0.9f, c = cos(a), d = sin(a);
+            point3(m, x + 0.3f * k, y + c * 0.2f * k, z + d * 0.2f * k, -0.9f * k, c * 1.15f * k, d * 1.15f * k, 0.22f * k * left, 0.07f * k, 0.25f, 0.35f, 4, a, HOT1, 0xFFFFF2C8, left);
+        }
+        hoop(m, x - 0.3f, y, z, 1, 0, 0, 0.75f * k, 0.07f * k, 0.04f * k, t * 0.6f, 6, HOT1, 0xFFFFF2C8, left);
+        m.light(x + 1.2f * k, y, z, 1.2f * k, HOT, 0.9f * left);
         for (int i = 0, n = m.some(18, 6); i < n; i++) {                                             // beads of molten steel drop off it
             float f = frac(t * 0.09f + i * 0.137f), bx = x - 0.5f - f * 5f; if (bx < 0.9f) continue;
-            float a = i * 2.4f, r = 0.2f + 0.7f * f, q = 0.09f * k * (1 - f);
-            box(m, bx, cos(a) * r - 1.1f * f * f, side(bx, 1.0f * k) + sin(a) * r, q, 0, 0, 0, q, 0, 0, 0, q, HOT1, 0xFFFFE6A0, left);
+            float a = i * 2.4f, r = 0.2f + 0.7f * f, q = 0.11f * k * (1 - f);
+            box(m, bx, side(bx, 0.5f * k) + cos(a) * r - 1.1f * f * f, side(bx, 2.8f * k) + sin(a) * r, q, 0, 0, 0, q, 0, 0, 0, q, HOT1, 0xFFFFE6A0, left);
         }
     }
 
     /** Returning Lance: a lance with a point at both ends and two swept blades spins like a wheel as it flies, on a chain that pays out from the hand - so it comes home. */
     private void returning(MagicMesh m, float t, float dur, float L, float p) {
         // the way home is sent as a second cast that ends at the caster's eye: stop 4.6 short, so the point never enters the view
-        float k = p / 1.4f, x = Math.max(1.8f, Math.min(L - 4.6f * k, 1.8f + 1.8f * t)), left = 1 - smooth((t - dur + 2) / 2), spin = t * 1.25f, z = side(x, 1.3f);
+        float k = p / 1.4f, x = Math.max(1.8f, Math.min(L - 4.6f * k, 1.8f + 1.8f * t)), left = 1 - smooth((t - dur + 2) / 2), spin = t * 1.25f, z = side(x, 2.0f);
         float open = clamp(t / 4f);
-        if (open < 1) hoop(m, 1.3f, 0, side(1.3f, 1.3f), 1, 0, 0, (0.4f + 1.3f * ease(open)) * k, 0.09f * k * (1 - open), 0.06f * k, spin, m.some(18, 10), DARK, LIGHT, 1 - open);
-        for (int i = 0; i <= 14; i++) { float f = i / 14f; m.point(mix(0.5f, x - 1.3f * k, f), -0.5f * (1 - f) - 0.45f * sin(f * PI) * k + 0.09f * sin(f * 19 - t * 1.6f) * sin(f * PI), side(mix(0.5f, x - 1.3f * k, f), 1.3f) * smooth(f * 4) + 0.35f * (1 - f), 0.19f * k, alpha(SHINE, left)); }
+        if (open < 1) hoop(m, 1.3f, 0, side(1.3f, 2.0f), 1, 0, 0, (0.4f + 1.3f * ease(open)) * k, 0.09f * k * (1 - open), 0.06f * k, spin, m.some(18, 10), DARK, LIGHT, 1 - open);
+        for (int i = 0; i <= 14; i++) { float f = i / 14f; m.point(mix(0.5f, x - 1.3f * k, f), -0.5f * (1 - f) - 0.45f * sin(f * PI) * k + 0.09f * sin(f * 19 - t * 1.6f) * sin(f * PI), side(mix(0.5f, x - 1.3f * k, f), 2.0f) * smooth(f * 4) + 0.35f * (1 - f), 0.26f * k, alpha(0xFF8C9AAE, left)); }
         m.ribbon(CHAIN, false, Math.max(1, Math.round((x - 1.3f) / 0.75f)), 0);
-        put(m, RETURNER, x, 0, z, 1, 0, 0, spin, 0.1f * k, left);
+        put(m, RETURNER, x, 0, z, 1, 0, 0, spin, 0.135f * k, left);
         for (int c = 0; c < 2; c++) {                                                              // the wheel the blades draw in the air
-            for (int i = 0; i <= 12; i++) { float f = i / 12f, a = spin + c * PI - (1 - f) * 2.6f, r = 1.85f * k; m.point(x - 0.55f * k - (1 - f) * 2.2f, cos(a) * r, z + sin(a) * r, 0.3f * k * f, alpha(blend(SKY, SHINE, f), f * left)); }
+            for (int i = 0; i <= 12; i++) { float f = i / 12f, a = spin + c * PI - (1 - f) * 2.6f, r = 2.4f * k; m.point(x - 0.55f * k - (1 - f) * 2.2f, cos(a) * r, z + sin(a) * r, 0.45f * k * f, alpha(blend(0xFF4E78B8, SHINE, f), f * left)); }
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
-        trail(m, Math.max(0.8f, x - 7), 0, side(Math.max(0.8f, x - 7), 1.3f), x - 1, 0, z, 0.35f * k, SKY, left);
+        trail(m, Math.max(0.8f, x - 7), 0, side(Math.max(0.8f, x - 7), 2.0f), x - 1, 0, z, 0.5f * k, SKY, left);
         glint(m, x + 2.6f * k, 0, z, 0.8f * k, t * 0.2f, left);
     }
 
     /** Steel Cannon: a forged cannon on two toothed wheels stands out beside the shoulder, roars, and throws a banded ball of steel that bursts on what it meets. */
     private void cannon(MagicMesh m, float t, float dur, float L, float p) {
         float k = p, fire = 4, out = span(t, 0, 2.5f, 13, 17), kick = t < fire ? 0 : 0.6f * (float) Math.exp(-(t - fire) * 0.45f);
-        float bx = 0.5f - kick, by = -0.55f, bz = 2.0f * k;
-        put(m, BARREL, bx, by, bz, 1, 0.09f, -0.42f, 0, 0.088f * k * (0.6f + 0.4f * ease(t / 3)), out);
+        float bx = 0.7f - kick, by = -0.55f, bz = 2.7f * k;
+        put(m, BARREL, bx, by, bz, 1, 0.09f, -0.85f, 0, 0.088f * k * (0.6f + 0.4f * ease(t / 3)), out);
         for (int i = -1; i <= 1; i += 2) if (out > 0.03f) {                                        // the wheels it rests on
             PaintFigure.rest(); PaintFigure.bend(0, 0, 0, -kick * 2);
             GEAR.draw(m, bx + 0.9f + i * 0.32f * k, by - 0.5f, bz - 0.38f * k + i * 0.76f * k, 0.042f * k, 0.42f, 0, -99, 99, 0.1f, tone(out));
         }
-        float muzzle = bx + 2.6f * k, my = by + 0.23f, mz = bz - 1.08f * k, f = clamp((t - fire) / 7f);
+        float muzzle = bx + 2.15f * k, my = by + 0.23f, mz = bz - 1.83f * k, f = clamp((t - fire) / 7f);
         if (t >= fire && f < 1) {
             m.light(muzzle, my, mz, 2.2f * k * (1 - f), HOT, 1 - f);
             for (int i = 0; i < 9; i++) { float a = i * TAU / 9, r = 0.35f + 1.3f * ease(f); m.streak(FLAME, false, muzzle, my, mz, 1.6f * ease(f) + 0.4f, cos(a) * r * k, sin(a) * r * k, 0.45f * k * (1 - f), alpha(0xFFFFE6A0, 1 - f), alpha(HOT1, 0)); }
@@ -274,21 +278,28 @@ final class SteelSpells extends MagicArt {
     }
     private static float size(float k) { return 0.092f * k; }
 
-    /** Steel Needle: one great needle, eye and all, flashes past the shoulder to the end of the line, pulling its thread and threading a row of fine rings that widen in its wake. */
+    /** Steel Needle: one great needle, eye and all, flies askew past the shoulder to the end of the line, pulling a thick thread that whips behind it and leaves cross-stitches in the air. */
     private void needle(MagicMesh m, float t, float dur, float L, float p) {
-        float k = p / 1.2f, grow = ease(t / 2), size = 0.082f * k * (0.4f + 0.6f * grow), tip = Math.min(L + 0.5f, 6.4f * k + 3.4f * Math.max(0, t - 2)), foot = tip - 45 * size, left = 1 - smooth((t - dur + 5) / 5);
-        float open = clamp(t / 7f), z = side(Math.max(1.5f, foot), 1.3f), eyex = foot - 24 * size * 0.5f;
-        if (open < 1) { glint(m, 1.5f, 0, side(1.5f, 1.3f), 1.7f * k * (1 - open), t * 0.1f, 1 - open); ripple(m, 1.5f, 0, side(1.5f, 1.3f), 1, 0, 0, 2.0f * k, open, SHINE); }
-        put(m, PIN, foot + 0.8f * size, 0, z, 1, 0, 0, t * 0.25f, size, left);
-        m.streak(SOFT, false, foot, 0, z, tip - foot, 0, side(tip, 1.3f) - z, 0.4f * k, alpha(SKY, 0.1f * left), alpha(SKY, 0.6f * left));
-        for (int i = 0; i <= 16; i++) { float f = i / 16f, x = mix(0.9f, Math.max(1, eyex), f); m.point(x, 0.55f * sin(x * 1.3f - t * 0.8f) * sin(f * PI), side(x, 1.3f) + 0.55f * cos(x * 1.3f - t * 0.8f) * sin(f * PI), 0.085f * k, alpha(0xFFE8F2FF, left * (0.35f + 0.65f * f))); }
-        m.ribbon(RIBBON, false, 0, 0.5f);                                                          // the thread it pulls
-        for (int i = 1; i <= 8; i++) {
-            float at = 1.6f + (L - 2) * i / 8.5f, age = (t - 2 - (at - 6.4f) / 3.4f); if (tip < at || age < 0) continue;
-            float e = age / 12f; if (e < 1) hoop(m, at, 0, side(at, 1.3f), 1, 0, 0, (0.45f + 1.15f * ease(e)) * k, 0.1f * k * (1 - e * 0.7f), 0.04f, i, m.some(16, 10), MID, 0xFFE8F4FF, 1 - e * e);
+        float k = p / 1.2f, grow = ease(t / 2), size = 0.105f * k * (0.4f + 0.6f * grow), tip = Math.min(L + 0.5f, 7.8f * k + 3.4f * Math.max(0, t - 2)), foot = tip - 45 * size, left = 1 - smooth((t - dur + 5) / 5);
+        float open = clamp(t / 7f), z = side(Math.max(1.5f, foot), 1.8f), eyex = foot - 24 * size * 0.5f, ahead = 1 - smooth((tip - 8) / 8);
+        if (open < 1) { glint(m, 1.8f, 0, side(1.8f, 1.8f), 2.2f * k * (1 - open), t * 0.1f, 1 - open); ripple(m, 1.8f, 0, side(1.8f, 1.8f), 1, 0, 0, 2.4f * k, open, SHINE); }
+        put(m, PIN, foot + 0.8f * size, 0, z, 1, 0.22f * ahead, -0.42f * ahead, t * 0.25f, size, left);
+        m.streak(SOFT, false, foot, 0, z, tip - foot, 0, side(tip, 1.8f) - z, 0.55f * k, alpha(SKY, 0.1f * left), alpha(SKY, 0.65f * left));
+        for (int o = 0; o < 2; o++) {                                                              // the thread it pulls, dark under light
+            for (int i = 0; i <= 18; i++) { float f = i / 18f, x = mix(0.9f, Math.max(1, eyex), f); m.point(x, 0.9f * sin(x * 0.95f - t * 0.8f) * sin(f * PI), side(x, 1.8f) + 0.9f * cos(x * 0.95f - t * 0.8f) * sin(f * PI), (o == 0 ? 0.19f : 0.09f) * k, alpha(o == 0 ? 0xFF3C5478 : 0xFFF4F8FF, left * (0.35f + 0.65f * f))); }
+            m.ribbon(RIBBON, false, 0, 0.5f);
         }
-        glint(m, tip + 0.2f, 0, z, 0.95f * k, t * 0.3f, left);
-        float h = clamp((t - 3) / 10f); if (h > 0 && h < 1) { splinters(m, L, 0, 0, 2.2f * k, h, 11, 3, 0.2f * k); ripple(m, L, 0, 0, 1, 0, 0, 2.3f * k, h, SHINE); }
+        for (int i = 1; i <= 6; i++) {                                                             // the stitches left behind, high and low by turns
+            float at = 2.2f + (L - 3) * i / 7f, age = t - 2 - (at - 7.8f) / 3.4f; if (tip < at || age < 0) continue;
+            float e = age / 12f; if (e >= 1) continue;
+            float a = (0.3f + 0.4f * ease(e * 3)) * k, sy = (i % 2 == 0 ? 0.55f : -0.35f) * k, sz = side(at, 1.8f) + (i % 2 == 0 ? -0.7f : 0.7f) * k, fade = (1 - e * e) * left;
+            for (int c = -1; c < 2; c += 2) {
+                m.streak(RIBBON, false, at, sy - a, sz - c * a, 0, 2 * a, c * 2 * a, 0.15f * k, alpha(0xFF3C5478, fade), alpha(0xFF3C5478, fade));
+                m.streak(RIBBON, false, at - 0.02f, sy - a * 0.9f, sz - c * a * 0.9f, 0, 1.8f * a, c * 1.8f * a, 0.07f * k, alpha(WHITE, fade), alpha(SHINE, fade));
+            }
+        }
+        glint(m, tip + 0.2f, 0, z, 1.3f * k, t * 0.3f, left);
+        float h = clamp((t - 3) / 10f); if (h > 0 && h < 1) { splinters(m, L, 0, 0, 2.6f * k, h, 11, 3, 0.26f * k); ripple(m, L, 0, 0, 1, 0, 0, 2.6f * k, h, SHINE); glint(m, L, 0, 0, 2.6f * k * (1 - h), 0.4f, 1 - h); }
     }
 
     /** Steel Strike: a gauntlet as big as a shield swings out past the right shoulder and lands a punch that breaks a ring of plate and dirt out of the air. */
@@ -409,13 +420,15 @@ final class SteelSpells extends MagicArt {
         for (int i = 0; i < n; i++) {
             float f = (i + 0.5f) / n, x = 1.0f + (r - 1.2f) * f, born = f * 3.2f, g = clamp((t - born) / 2.2f), over = g < 1 ? g : 1 + 0.16f * (float) Math.exp(-(t - born - 2.2f) * 0.6f) * cos((t - born) * 2);
             if (g <= 0) continue;
-            float high = (1.5f + 2.2f * f) * over * (1 - sink);
+            float high = (1.9f + 2.9f * f) * over * (1 - sink);
             for (int c = -1; c <= 1; c++) {
                 if (c != 0 && m.detail() < 0.45f) continue;
-                float h = high * (c == 0 ? 1.05f : 0.7f + 0.2f * rnd(i, c + 4)), z = c * (0.55f + 0.95f * f) + (rnd(i, c + 9) - 0.5f) * 0.3f, lx = 0.22f + 0.2f * rnd(i, c + 2), lz = c * 0.34f + (rnd(i, c + 6) - 0.5f) * 0.2f;
-                if (h > 0.05f) point3(m, x + c * 0.14f, -0.05f, z, lx * h, h, lz * h, c == 0 ? 0.62f : 0.45f, c == 0 ? 0.42f : 0.3f, 0.2f, 0.3f, 4, 0.5f + 0.5f * rnd(i, c), 0xFF0C0F15, 0xFF8494AA, 1);
+                float h = high * (c == 0 ? 1.05f : 0.7f + 0.2f * rnd(i, c + 4)), z = c * (0.75f + 1.05f * f) + (rnd(i, c + 9) - 0.5f) * 0.3f, lx = 0.22f + 0.2f * rnd(i, c + 2), lz = c * 0.34f + (rnd(i, c + 6) - 0.5f) * 0.2f;
+                if (h > 0.05f) {
+                    point3(m, x + c * 0.14f, -0.05f, z, lx * h, h, lz * h, c == 0 ? 0.68f : 0.5f, c == 0 ? 0.46f : 0.34f, 0.2f, 0.3f, 4, 0.5f + 0.5f * rnd(i, c), 0xFF1A2130, 0xFFDCE8F6, 1);
+                    m.streak(RIBBON, false, x + c * 0.14f + lx * h * 0.45f, h * 0.45f, z + lz * h * 0.45f, lx * h * 0.55f, h * 0.55f, lz * h * 0.55f, 0.1f, alpha(SHINE, 0.4f * (1 - sink)), alpha(WHITE, 1 - sink));
+                }
             }
-            if (high > 0.1f) m.streak(RIBBON, false, x + 0.28f, 0.1f, 0.12f, high * 0.31f, high * 0.92f, -0.1f, 0.085f, alpha(SHINE, 0.2f * (1 - sink)), alpha(WHITE, 1 - sink));      // the keen edge of the middle blade
             if (i % 2 == 0) { crack(m, x, 0, 1.0f, i * 1.7f, 1 - sink); clods(m, x, 0, 0, 1.1f, clamp((t - born) / 9f), 5, i, 0.1f); }
             float e = clamp((t - born) / 8f); if (e < 1) { dust(m, x, 0.3f, i % 2 == 0 ? 0.7f : -0.7f, 0.45f, e, i, t); glint(m, x + 0.3f * high, high, 0, 0.45f * (1 - e), i, 1 - e); }
         }
@@ -515,6 +528,13 @@ final class SteelSpells extends MagicArt {
             for (int i = 0; i <= 16; i++) { float a = i / 16f * TAU * wrap + c * 2.2f; m.point(cos(a) * 0.82f * k, y + (c == 0 ? 0.45f : -0.4f) * cos(a) * k, sin(a) * 0.82f * k, 0.15f * k, DARK); }
             m.ribbon(CHAIN, false, m.some(8, 5), 0);
         }
+        float pin = ease((t - 5) / 4f) * (1 - down);
+        if (pin > 0.02f) for (int i = 0; i < 4; i++) {                                              // guy chains from stakes in the ground to its head
+            float a = i * PI / 2 + PI / 4, x = cos(a) * 2.5f * k, z = sin(a) * 2.5f * k, top = 2.85f * k;
+            for (int j = 0; j <= 6; j++) { float f = j / 6f * pin; m.point(x * (1 - f * 0.86f), top * f - 0.25f * sin(PI * f), z * (1 - f * 0.86f), 0.16f * k, 0xFF8C9AAE); }
+            m.ribbon(CHAIN, false, m.some(5, 3), 0);
+            point3(m, x * 1.04f, -0.15f, z * 1.04f, x * 0.12f, 0.75f * k, z * 0.12f, 0.17f * k, 0.12f * k, 0.3f, 1, 4, a, DARK, SHINE, 1);
+        }
         float bolt = ease((t - 7) / 3f);
         if (bolt > 0.02f && down < 0.6f) for (int s = -1; s <= 1; s += 2) for (int i = 0; i < 2; i++) {          // long bolts driven home through its sides
             float y = (0.7f + 1.0f * i) * k - sunk, z = s * ((0.72f + 0.9f * (1 - bolt)) * k);
@@ -590,7 +610,7 @@ final class SteelSpells extends MagicArt {
             float a = i * PI + 0.5f, q = i == 0 ? 0 : r * 0.9f, x = i == 0 ? 0 : cos(a) * q, z = i == 0 ? 0 : sin(a) * q, size = (i == 0 ? r * 0.56f : r * 0.31f) / 17f, y = high + (i == 0 ? 0.2f : -0.2f);
             if (sky <= 0.03f) continue;
             PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * (i == 0 ? 0.08f : -0.145f));
-            GEAR.draw(m, x, y, z, size * (0.4f + 0.6f * ease(t / 6f)), 0, PI / 2, -99, 99, 0.1f, tone(sky) & 0xFF000000 | 0x9AA8BC);
+            GEAR.draw(m, x, y, z, size * (0.4f + 0.6f * ease(t / 6f)), 0, PI / 2, -99, 99, 0.1f, tone(sky) & 0xFF000000 | 0xE4F0FF);
             hoop(m, x, y - 0.4f, z, 0, 1, 0, size * 19, 0.05f, 0.03f, t * 0.05f, m.some(14, 8), DARK, LIGHT, sky);
         }
         for (int wave = 0; wave < 5; wave++) {
@@ -632,8 +652,9 @@ final class SteelSpells extends MagicArt {
         m.light(0, 0, 0, 2.2f * k, HOT, clamp(1 - e * 2.6f));
         for (int i = 0, n = m.some(16, 9); i < n; i++) {
             float x = way(i, n, 0), y = way(i, n, 1), z = way(i, n, 2), d = (0.25f + 0.9f * out) * k, l = (i % 2 == 0 ? 1.7f : 1.0f) * out * k;
-            point3(m, x * d, y * d, z * d, x * l, y * l, z * l, 0.14f * k * left, 0.03f * k, 0.25f, 0.6f, 4, i, i % 2 == 0 ? HOT1 : DARK, i % 2 == 0 ? 0xFFFFF2C8 : SHINE, 1);
+            point3(m, x * d, y * d, z * d, x * l, y * l, z * l, 0.27f * k * left, 0.05f * k, 0.25f, 0.6f, 4, i, i % 2 == 0 ? HOT1 : DARK, i % 2 == 0 ? 0xFFFFF2C8 : SHINE, 1);
         }
+        if (left > 0.02f) point3(m, 0, -0.8f, 0, 0, 4.4f * k * out, 0, 0.42f * k * left, 0.1f * k * left, 0.3f, 0.35f, 4, 0.5f, HOT1, 0xFFFFF2C8, 1);
         ripple(m, 0, 0, 0, 1, 0, 0, 2.6f * k, e * 1.4f, HOT1); ripple(m, 0, 0, 0, 0, 1, 0, 2.0f * k, e * 1.2f, SHINE);
         grind(m, 0, 0, 0, 0, 0.3f, 0, 2.2f * k, t, 24, 13, left * (1 - e));
         splinters(m, 0, 0, 0, 2.2f * k, e, 10, 4, 0.16f * k);

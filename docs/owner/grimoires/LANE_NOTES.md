@@ -829,3 +829,10 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
   - Wing, Hawk Strike: takes a target up to 24 blocks away, the hawk may never reach one beyond about 14.
   - Bronze Strike still has the text "a stub spell of Bronze Magic".
 - Signature Spells: `drafts/magic_art/signature` draws the six forms for every magic of `MixParts`, mixes included. Connecting it: `BornMagicLayer` (MIX_* shapes), behind a setting that keeps `BornMagicSolid`; see its wiring.md.
+- Repaired drafts of groups 1 to 3 (24 folders, all with `rows.txt` now, 416 rows; `rest` also has `rows_light.txt` for book_light). Reported on the way, still to be checked in the code:
+  - Fire, Grand Slam: the burst is always sent 18 blocks out, hit or not; Soul Chain Deathmatch: the chain keeps its first two end points while both ends move.
+  - Water, Riptide Undertow (`Batch2.pull`): the picture does not grow with mastery, the pull does.
+  - Earth, March of Holy Fools: drawn from the eye along the look; Mud Wall Cliff: the effect lasts 16 ticks, the wall 160.
+  - `ElementBook.empower`: the worn zone starts one block above the feet.
+  - Sealing, Grand Seal: no cap on the number of foes sealed at once.
+  - Waterball, Frost Lance, Frost Ball, Exploding Fireball, Sol Linea fly as Tensura projectiles: nothing is sent where they hit, and their own look has to be hidden when the new drawings go in.

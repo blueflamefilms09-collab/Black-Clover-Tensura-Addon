@@ -132,11 +132,13 @@ final class LightSpells extends MagicArt {
     private void healThread(MagicMesh m, float t, float dur, float len, float p) {
         float go = ease(t / (dur * 0.55f)), left = 1 - smooth((t - dur * 0.6f) / (dur * 0.4f));
         for (int o = 0; o < 3; o++) {
-            for (int i = 0; i <= 14; i++) { float f = i / 14f * go, x = 0.8f + (len - 0.8f) * f, y = -0.35f * (1 - f) + 1.3f * sin(PI * f) * p; m.point(x, y, 1.2f * sin(PI * f) * p, (o == 0 ? 0.34f : o == 1 ? 0.13f : 0.05f) * p * (0.3f + f), alpha(o == 0 ? GLOW : o == 1 ? WARM : CORE, left * (o == 0 ? 0.6f : 1))); }
+            for (int i = 0; i <= 14; i++) { float f = i / 14f * go, x = 0.8f + (len - 0.8f) * f, y = -0.35f * (1 - f) + 1.3f * sin(PI * f) * p; m.point(x, y, 1.2f * sin(PI * f) * p, (o == 0 ? 0.6f : o == 1 ? 0.24f : 0.09f) * p * (0.5f + f), alpha(o == 0 ? GLOW : o == 1 ? WARM : CORE, left * (o == 0 ? 0.6f : 1))); }
             m.ribbon(o == 1 ? MOON : SOFT, o != 1, 0, 0.5f);
         }
+        ripple(m, 1.6f, -0.2f, 0, 1, 0, 0, 2.6f * p, t / (dur * 0.8f), WARM);
+        for (int i = 0, n = m.some(8, 4); i < n; i++) { float a = i * TAU / n, q = (0.7f + 1.1f * go) * p; plus(m, 1.6f, -0.2f + sin(a) * q, cos(a) * q, 0.24f * p * (1 - smooth(t / dur)), left); }
         float x = 0.8f + (len - 0.8f) * go, y = -0.35f * (1 - go) + 1.3f * sin(PI * go) * p;
-        glint(m, x, y, 1.2f * sin(PI * go) * p, 0.8f * p, t * 0.2f, GLOW, left);
+        glint(m, x, y, 1.2f * sin(PI * go) * p, 1.4f * p, t * 0.2f, GLOW, left);
         for (int i = 0, n = m.some(8, 4); i < n; i++) { float f = rnd(i, 3) * go, w = t * 0.05f + i; m.sprite(SPARK, true, 0.8f + (len - 0.8f) * f, -0.35f * (1 - f) + 1.3f * sin(PI * f) * p + 0.25f * sin(w * 4), 1.2f * sin(PI * f) * p + 0.25f * cos(w * 3), 0.1f * p, w, alpha(WARM, left)); }
     }
 
@@ -177,9 +179,9 @@ final class LightSpells extends MagicArt {
             int n = m.some(24, 14);
             for (int o = 0; o < 3; o++) {
                 for (int i = 0; i <= n; i++) {
-                    float f = i / (float) n * grow, d = 1.6f + (len - 1.6f) * f, curl = 1.35f * p * f * (1 - 0.45f * grow) + 0.55f * p * f, a = f * 9 - u * 0.75f + w * 2.1f;
+                    float f = i / (float) n * grow, d = 1.6f + (len - 1.6f) * f, curl = 2.0f * p * f * (1 - 0.45f * grow) + 0.8f * p * f, a = f * 9 - u * 0.75f + w * 2.1f;
                     float x = d * c + 0.25f * curl * cos(a), y = -0.45f + 0.35f * f + curl * sin(a) * 0.8f + (w == 1 ? 0.6f * sin(PI * f) : 0), z = d * s + curl * cos(a) * 0.7f + lash * f * f * 1.2f;
-                    float half = (0.035f + 0.12f * smooth(f * 5)) * p * (1 - 0.6f * f);
+                    float half = (0.06f + 0.22f * smooth(f * 5)) * p * (1 - 0.6f * f);
                     m.point(x, y, z, half * (o == 0 ? 3.2f : o == 1 ? 1.25f : 0.42f), alpha(o == 0 ? GLOW : o == 1 ? (i % 4 < 2 ? EDGE : LEMON) : CORE, o == 0 ? 0.55f * left : left));
                     if (o == 2) { X[0] = x; Y[0] = y; Z[0] = z; if (i % 5 == 3 && i < n) spike(m, x, y, z, -0.3f * p * sin(a), 0.3f * p * cos(a), 0.18f * p, 0.07f * p * left, DEEP, WARM, left); }
                 }
@@ -196,10 +198,11 @@ final class LightSpells extends MagicArt {
         if (t < charge + 1) {
             float g = ease(t / charge);
             m.orb(MOON, false, 2.2f, -0.35f, 0, 0.34f * p * g, 0, WARM, EVEN, 12); m.halo(2.2f, -0.35f, 0, 0.3f, 1.2f * p * g, alpha(GLOW, 0.9f)); glint(m, 2.2f, -0.35f, 0, 1.0f * p * g, t * 0.35f, GLOW, 1);
-            hoop(m, 2.2f, -0.35f, 0, 1, 0, 0, p * (1.0f - 0.7f * g), 0.03f, 0.03f, t * 0.3f, 16, DEEP, LEMON, g); hoop(m, 2.2f, -0.35f, 0, 0.3f, 1, 0, p * (1.2f - 0.85f * g), 0.025f, 0.03f, -t * 0.3f, 16, DEEP, LEMON, g);
+            hoop(m, 2.2f, -0.35f, 0, 1, 0, 0, p * (2.5f - 1.7f * g), 0.07f, 0.06f, t * 0.3f, 20, DEEP, LEMON, g); hoop(m, 2.2f, -0.35f, 0, 0.3f, 1, 0, p * (2.9f - 2.0f * g), 0.06f, 0.06f, -t * 0.3f, 20, DEEP, LEMON, g);
             for (int i = 0, n = m.some(14, 7); i < n; i++) { float f = frac(rnd(i, 1) + t * 0.13f), q = 2.4f * p * (1 - f), a = i * 2.4f; m.streak(SOFT, true, 2.2f + 1.2f * q * (rnd(i, 2) - 0.3f), -0.35f + sin(a) * q, cos(a) * q, 0, -sin(a) * q * 0.35f, -cos(a) * q * 0.35f, 0.05f * p, alpha(GLOW, 0), alpha(CORE, g)); }
         }
         float u = t - charge; if (u < 0) return;
+        ripple(m, 2.2f, -0.35f, 0, 1, 0, 0, 3.4f * p, u / 8, WARM);
         float open = ease(u / 1.8f), left = 1 - smooth((u - 9) / (dur - charge - 9)), end = 2.2f + (len - 2.2f) * open, R = 1.6f * p * left * (1 + 0.07f * sin(t * 2.1f)) * (0.7f + 0.3f * open);
         if (left < 0.03f) return;
         float x7 = Math.min(end, 8.5f);
@@ -231,7 +234,7 @@ final class LightSpells extends MagicArt {
     }
     /** Lamp of Avior: the light gathers into a small lamp, which is then thrown. */
     private void lamp(MagicMesh m, float t, float dur, float len, float p) {
-        float g = ease(t / 7), u = Math.max(0, t - 8), x = Math.min(len, 2.1f + u * 2.6f), y = -0.1f + 0.45f * (1 - clamp(u / 4)), r = 0.5f * p * (0.3f + 0.7f * g);
+        float g = ease(t / 7), u = Math.max(0, t - 8), x = Math.min(len, 2.1f + u * 2.6f), y = -0.1f + 0.45f * (1 - clamp(u / 4)), r = 0.9f * p * (0.3f + 0.7f * g);
         if (t > dur - 1) return;
         if (u <= 0) for (int i = 0, n = m.some(14, 7); i < n; i++) { float f = frac(rnd(i, 1) + t * 0.11f), q = 2.0f * p * (1 - f), a = i * 2.4f; m.streak(SOFT, true, 2.1f + q * (rnd(i, 2) - 0.5f), y + sin(a) * q, cos(a) * q, 0, -sin(a) * q * 0.4f, -cos(a) * q * 0.4f, 0.05f * p, alpha(GLOW, 0), CORE); }
         else {
@@ -239,7 +242,8 @@ final class LightSpells extends MagicArt {
             m.streak(SOFT, false, x - back, y, 0, back, 0, 0, 0.85f * p, alpha(EDGE, 0), alpha(GLOW, 0.85f)); m.streak(SOFT, true, x - back * 0.8f, y, 0, back * 0.8f, 0, 0, 0.3f * p, alpha(CORE, 0), CORE);
             for (int k = 0; k < 2; k++) { for (int i = 0; i <= 12; i++) { float f = i / 12f, a = f * 6 - t * 1.2f + k * PI, q = 0.85f * p * f; m.point(x - back * (1 - f), y + sin(a) * q, cos(a) * q, 0.07f * p * f, alpha(LEMON, f)); } m.ribbon(MOON, false, 0, 0.5f); }
         }
-        lantern(m, x, y, 0, r * (1 + 0.5f * clamp(u / 3)), t, 1);
+        ripple(m, 2.1f, y, 0, 1, 0, 0, 2.6f * p, u <= 0 ? 0 : u / 6, WARM);
+        lantern(m, x, y, 0, r * (1 + 0.3f * clamp(u / 3)), t, 1);
     }
 
     /** The Monarch's blow: a great sword of light falls from the giant's height onto the foe. */
@@ -258,10 +262,10 @@ final class LightSpells extends MagicArt {
         float go = ease(t / 6), left = 1 - smooth((t - dur + 6) / 6);
         glint(m, 1.8f, -0.2f, 0, 0.9f * p * (1 - smooth(t / 4)), 0.3f, MTINT, 1);
         for (int k = -1; k <= 1; k++) {
-            float yaw = k * 0.245f, c = cos(yaw), s = sin(yaw), d = 1.9f + (len - 1.9f) * go * (k == 0 ? 1 : 0.95f), x = c * d, z = s * d, r = (k == 0 ? 1.9f : 1.6f) * p * ease((t + 1) / 3);
+            float yaw = k * 0.245f, c = cos(yaw), s = sin(yaw), d = 1.9f + (len - 1.9f) * go * (k == 0 ? 1 : 0.95f), x = c * d, z = s * d, r = (k == 0 ? 2.7f : 2.3f) * p * ease((t + 1) / 3);
             int dk = k == 0 ? MDARK : RDARK, tn = k == 0 ? MTINT : RTINT, pl = k == 0 ? MPALE : RPALE;
             float side = k == 0 ? 0.75f : -k * 0.78f;
-            crescent(m, x, -0.1f, z, 0.65f, 0.12f * k, side, -0.12f * k, 1, k == 0 ? 0 : -0.3f * k, r, dk, tn, pl, left);
+            crescent(m, x, -0.1f, z, 0.4f, 0.12f * k, side, -0.12f * k, 1, k == 0 ? 0 : -0.3f * k, r, dk, tn, pl, left);
             float back = Math.min(d - 1.6f, 6) * (1 - smooth((t - 4) / 7));
             if (back > 0.1f) for (int e = -1; e <= 1; e++) m.streak(SOFT, false, x - c * back, -0.1f + e * 0.75f * r, z - s * back, c * back, 0, s * back, (e == 0 ? 0.30f : 0.10f) * p, alpha(tn, 0), alpha(e == 0 ? tn : pl, 0.8f * left));
             float u = t - 6; if (u < 0) continue;
@@ -274,15 +278,16 @@ final class LightSpells extends MagicArt {
     private void bewitchWave(MagicMesh m, float t, float dur, float len, float p) {
         float go = ease(t / (dur * 0.7f)), left = 1 - smooth((t - dur * 0.7f) / (dur * 0.3f)), x = 1.8f + (len - 1.8f) * go;
         for (int k = 0; k < 3; k++) {
-            for (int i = 0; i <= 18; i++) { float f = i / 18f, a = f * 9 - t * 0.9f + k * TAU / 3, q = 1.15f * p * sin(PI * f); m.point(1.4f + (x - 1.4f) * f, -0.3f * (1 - f) + 0.6f * sin(PI * f) + sin(a) * q, cos(a) * q, (0.06f + 0.18f * f) * p, alpha(k == 0 ? MPALE : k == 1 ? MTINT : MDARK, left * smooth(f * 3))); }
+            for (int i = 0; i <= 18; i++) { float f = i / 18f, a = f * 9 - t * 0.9f + k * TAU / 3, q = 2.0f * p * sin(PI * f); m.point(1.4f + (x - 1.4f) * f, -0.3f * (1 - f) + 0.6f * sin(PI * f) + sin(a) * q, cos(a) * q, (0.1f + 0.3f * f) * p, alpha(k == 0 ? MPALE : k == 1 ? MTINT : MDARK, left * smooth(f * 3))); }
             m.ribbon(MOON, false, 0, 0.5f);
         }
-        moon(m, x, 0.1f * sin(t), 0, 0.75f * p * ease(t / 3), t * 0.2f, -1, MDARK, MTINT, MPALE, left);
+        ripple(m, 1.6f, -0.2f, 0, 1, 0, 0, 2.4f * p, t / (dur * 0.8f), MTINT);
+        moon(m, x, 0.1f * sin(t), 0, 1.1f * p * ease(t / 3), t * 0.2f, -1, MDARK, MTINT, MPALE, left);
     }
 
     /** One of the crescents the shell throws out: flat, spinning, with rings of red light behind it. */
     private void erratic(MagicMesh m, float t, float dur, float len, float p) {
-        float go = ease(t / 6), left = 1 - smooth((t - dur + 4) / 4), x = 2.4f + (len - 2.4f) * go, a = t * 1.35f, r = 1.9f * p, c = cos(a), d = sin(a);
+        float go = ease(t / 6), left = 1 - smooth((t - dur + 4) / 4), x = 2.4f + (len - 2.4f) * go, a = t * 1.35f, r = 2.7f * p, c = cos(a), d = sin(a);
         crescent(m, x, -0.1f, 0, 0.6f * d, 0.8f * d, c, 0.6f * c, 0.8f * c, -d, r, RDARK, RTINT, RPALE, left);
         crescent(m, x, -0.1f, 0, -0.6f * d, -0.8f * d, -c, -0.6f * c, -0.8f * c, d, r * 0.65f, MDARK, MTINT, MPALE, left);
         hoop(m, x, -0.1f, 0, 0.8f, -0.6f, 0, r * 1.05f, 0.035f * p, 0.035f * p, a, 18, RDARK, RTINT, 0.7f * left);
@@ -321,13 +326,16 @@ final class LightSpells extends MagicArt {
 
     /** Gibbous Ray: a swelling, lopsided moon rides the head of a ray that grows wider as it goes. */
     private void gibbous(MagicMesh m, float t, float dur, float len, float p) {
-        float x = Math.min(len, 1.8f + t * 1.6f), arrive = (len - 1.8f) / 1.6f, gone = smooth((t - arrive) / Math.max(1, dur - arrive)), r = (0.7f + 1.3f * clamp((x - 1.8f) / Math.max(1, len - 1.8f))) * p * (1 + 0.3f * gone);
+        float x = Math.min(len, 1.8f + t * 1.6f), arrive = (len - 1.8f) / 1.6f, gone = smooth((t - arrive) / Math.max(1, dur - arrive)), r = (1.1f + 1.1f * clamp((x - 1.8f) / Math.max(1, len - 1.8f))) * p * (1 + 0.3f * gone);
         float back = Math.min(x - 1.5f, 10) * (1 - gone);
         for (int o = 0; o < 3 && back > 0.1f; o++) {
             for (int i = 0; i <= 10; i++) { float f = i / 10f; m.point(x - back * (1 - f), -0.3f, 0, r * f * (o == 0 ? 1.25f : o == 1 ? 0.75f : 0.28f), alpha(o == 0 ? MDARK : o == 1 ? MTINT : CORE, smooth(f * 2.2f) * (o == 0 ? 0.85f : 1))); }
             m.ribbon(SOFT, false, 0, 0.5f);
         }
         for (int i = 0; i < 4; i++) { float f = frac(i / 4f + t * 0.09f), at = x - back * (1 - f); if (back > 1) hoop(m, at, -0.3f, 0, 1, 0, 0, r * (0.5f + 0.9f * f), 0.035f * p, 0.035f * p, 0, 16, MDARK, MTINT, f * (1 - gone)); }
+        float off = 1 - smooth((t - 3) / 6);
+        for (int e = -1; e < 2; e += 2) { float q = (1.1f + 1.2f * ease(t / 6)) * p; crescent(m, 1.9f, -0.2f, e * q, 0.2f, 0, e, 0, 1, 0, 1.1f * p * off, MDARK, MTINT, MPALE, off); }
+        ripple(m, 1.6f, -0.3f, 0, 1, 0, 0, 2.8f * p, t / 8, MPALE);
         moon(m, x, -0.3f, 0, r * (1 - smooth(gone * 2 - 1)), 0.5f, -0.35f, NIGHT, MTINT, MPALE, 1);
         crescent(m, x + 0.1f, -0.3f, 0, 0.5f, 0, -0.85f, 0, 1, 0, r * 1.55f * (1 - gone), MDARK, MTINT, MPALE, 1 - gone);
     }
@@ -355,9 +363,10 @@ final class LightSpells extends MagicArt {
     }
     /** Elemental Quintet: a giant Sword of Judgment, and behind it fire, water, wind and lightning winding after it. */
     private void quintet(MagicMesh m, float t, float dur, float len, float p) {
-        float form = ease(t / 3), go = smooth((t - 2.5f) / 5.5f), left = 1 - smooth((t - dur + 8) / 8), s = 0.17f * p, tip = mix(9.5f, len + 0.8f, go), R = 1.9f * p;
+        float form = ease(t / 3), go = smooth((t - 2.5f) / 5.5f), left = 1 - smooth((t - dur + 8) / 8), s = 0.25f * p, tip = mix(10.5f, len + 0.8f, go), R = 2.8f * p;
         fig(m, SWORD, tip - 28 * s, 0.4f, 0, 1, 0, 0, s * (0.5f + 0.5f * form), t * 0.12f, form * left);
         m.halo(tip - 3.5f, 0.4f, 0, 1.2f, 4.2f * p * form, alpha(GLOW, 0.55f * left));
+        for (int e = -1; e < 2; e += 2) spike(m, tip - 6.5f, 0.4f, 0, 0, 0, e * 2.6f * p * form, 0.3f * p * left, DEEP, WARM, left);      // the cross guard, seen from behind
         float x0 = Math.max(3.6f, tip - 13), x1 = tip - 4.5f, flow = form * (1 - smooth((t - 14) / (dur - 16)));
         for (int k = 0; k < 4; k++) stream(m, k, x0, x1, t, R, flow);
         float u = t - 7.5f; if (u < 0) return;
@@ -372,15 +381,15 @@ final class LightSpells extends MagicArt {
         float x = 2.6f + q, y = 1.5f * sin(PI * f) - 0.1f * f, z = way * (1.1f * sin(PI * f) + 1.7f * (1 - f)), dx = 1, dy = 1.5f * PI * cos(PI * f) / total, dz = way * (1.1f * PI * cos(PI * f) - 1.7f) / total;
         float mirror = 1 - smooth((t - 4) / 5), mz = way * 1.7f;
         if (mirror > 0.03f) {
-            float r = 0.75f * p * ease((t + 1) / 3) * mirror;
+            float r = 1.3f * p * ease((t + 1) / 3) * mirror;
             hoop(m, 2.6f, 0, mz, 1, 0, way * 0.25f, r, 0.07f * p, 0.07f * p, PI / 8, 8, DEEP, LEMON, mirror);
             m.ring(0, 0.01f, alpha(CORE, 0.85f * mirror)); m.ring(0, r * 0.95f, alpha(0xFFB8E8FF, 0.6f * mirror)); skin(m, false, 2.6f, 0, mz, 1, 0, way * 0.25f, 8);
         }
-        float s = 0.095f * p, l = FlowParts.len(dx, dy, dz);
+        float s = 0.15f * p, l = FlowParts.len(dx, dy, dz);
         fig(m, IMPERIAL, x - dx / l * 0.5f, y - dy / l * 0.5f, z - dz / l * 0.5f, dx, dy, dz, s, 0.3f * way, left);
         m.halo(x, y, z, 0.4f, 1.0f * p, alpha(GLOW, 0.65f * left));
         for (int o = 0; o < 2 && q > 0.5f; o++) {
-            for (int i = 0; i <= 12; i++) { float g = f * (0.25f + 0.75f * i / 12f) ; m.point(2.6f + total * g, 1.5f * sin(PI * g) - 0.1f * g, way * (1.1f * sin(PI * g) + 1.7f * (1 - g)), (o == 0 ? 0.42f : 0.15f) * p * i / 12f * (1 - smooth((t - 8) / 6)), alpha(o == 0 ? EDGE : CORE, i / 12f)); }
+            for (int i = 0; i <= 12; i++) { float g = f * (0.25f + 0.75f * i / 12f) ; m.point(2.6f + total * g, 1.5f * sin(PI * g) - 0.1f * g, way * (1.1f * sin(PI * g) + 1.7f * (1 - g)), (o == 0 ? 0.75f : 0.26f) * p * i / 12f * (1 - smooth((t - 8) / 6)), alpha(o == 0 ? EDGE : CORE, i / 12f)); }
             m.ribbon(SOFT, o == 1, 0, 0.5f);
         }
         if (f >= 1) glint(m, len, 0, 0, 1.2f * p * left, 0.3f, GLOW, 1);
@@ -616,30 +625,45 @@ final class LightSpells extends MagicArt {
         for (int i = 0, n = m.some(10, 5); i < n; i++) { float f = frac(rnd(i, 1) - t * 0.016f), a = i * 2.4f; m.sprite(SPARK, true, cos(a) * 0.8f * p, -0.9f + 3 * f, sin(a) * 0.8f * p, 0.09f * p, i, alpha(MPALE, left * in * sin(PI * f))); }
     }
 
-    /** Gibbous Ray bursting: a lopsided moon blooms four blocks wide and breaks into crescents. */
-    private void moonBurst(MagicMesh m, float t, float dur, float p) {
-        float go = ease(t / 5), left = 1 - smooth((t - dur * 0.55f) / (dur * 0.45f)), R = 2.5f * p;
-        moon(m, 0, 0.2f, 0, R * 0.68f * go * (1 - smooth((t - 11) / 8)), 0.5f + t * 0.05f, -0.35f, NIGHT, MTINT, MPALE, 1);
-        float bubble = 1 - smooth((t - 3) / 8);
-        for (int i = 0; i <= 10; i++) { float a = -PI / 2 + PI * i / 10; m.ring(sin(a) * R * go, cos(a) * R * go + 0.01f, alpha(MDARK, 0.9f * bubble)); }
-        m.turned(SOFT, false, 0, 0, 0, 0, 1, 0, 28, 0, 0, 0.5f, 0.5f, 0, RIM);
-        hoop(m, 0, 0.2f, 0, 0.35f, 1, 0.2f, R * 1.05f * ease(t / 8), 0.035f * p * left, 0.035f * p * left, t * 0.1f, 28, MDARK, MPALE, left);
-        for (int i = 0, n = m.some(12, 6); i < n; i++) { float dx = way(i, n, 0), dy = way(i, n, 1), dz = way(i, n, 2), q = R * ease(t / 6); m.streak(SOFT, false, dx * q * 0.4f, dy * q * 0.4f, dz * q * 0.4f, dx * q, dy * q, dz * q, 0.2f * p * left, alpha(MTINT, 0), alpha(MPALE, left * (1 - smooth((t - 5) / 7)))); }
-        int n = m.some(10, 6);
-        for (int i = 0; i < n; i++) {
-            float dx = way(i, n, 0), dy = way(i, n, 1) * 0.6f, dz = way(i, n, 2), q = R * (0.35f + 0.9f * ease(t / 11));
-            crescent(m, dx * q, dy * q, dz * q, dx, dy, dz, -dz, 0.5f, dx, 0.9f * p * left * smooth(t / 3), MDARK, MTINT, MPALE, left);
+    /** A gibbous moon cut in facets and turned to you: the lit part with its craters, the rest of the disc in shadow, a dark rim. */
+    private void gibbousFace(MagicMesh m, float x, float y, float z, float r, float left) {
+        if (r < 0.05f || left < 0.04f) return; float a = m.eye(0) - x, b = m.eye(2) - z, l = Math.max(1e-3f, (float) Math.sqrt(a * a + b * b)), sx = b / l, sz = -a / l;
+        for (int part = 0; part < 2; part++) {
+            for (int i = 0; i <= 10; i++) {
+                float v = -PI / 2 + PI * i / 10, w = cos(v), from = part == 0 ? -1 : -0.4f, to = part == 0 ? -0.4f : 1;
+                for (int k = 0; k <= 4; k++) {
+                    float q = mix(from, to, k / 4f) * w * r; int col = part == 0 ? blend(NIGHT, MDARK, 0.55f) : (i * 7 + k * 5) % 9 == 0 ? MDARK : blend(MTINT, MPALE, k / 4f + ((i + k) % 2) * 0.2f);
+                    m.node(x + sx * q, y + sin(v) * r, z + sz * q, 0.4f, 0.4f, alpha(col, (part == 0 ? 0.75f : 1) * left));
+                }
+            }
+            m.net(MOON, false, 5);
         }
-        m.halo(0, 0, 0, 1.0f, R * 1.4f * go, alpha(MTINT, 0.8f * left)); glint(m, 0, 0, 0, R * (1 - smooth(t / 9)), 0.3f, MTINT, 1);
+        hoop(m, x, y, z, a / l, 0, b / l, r * 1.04f, 0.09f * r, 0.06f * r, 0, 24, NIGHT, MPALE, left);
+        m.halo(x, y, z, 0.8f * r, 1.8f * r, alpha(MTINT, 0.6f * left));
+    }
+    /** Gibbous Ray bursting: shards of moonlight stand up from the ground, a gibbous moon rises over the foe, crescents fly off. */
+    private void moonBurst(MagicMesh m, float t, float dur, float p) {
+        float go = ease(t / 5), left = 1 - smooth((t - dur * 0.6f) / (dur * 0.4f)), R = 2.5f * p;
+        gibbousFace(m, 0, 0.6f + 1.3f * p * go, 0, R * 0.52f * go, left);
+        for (int i = 0, n = m.some(14, 8); i < n; i++) {
+            float a = i * 2.4f, c = cos(a), d = sin(a), q = R * (0.35f + 0.6f * rnd(i, 1)) * go, h = R * (0.7f + 0.9f * rnd(i, 2)) * ease((t - i % 3) / 4) * left;
+            spike(m, c * q, -0.95f, d * q, c * h * 0.45f, h, d * h * 0.45f, 0.17f * p * left, MDARK, i % 2 == 0 ? MPALE : MTINT, left);
+        }
+        int n = m.some(8, 5);
+        for (int i = 0; i < n; i++) {
+            float a = i * TAU / n + t * 0.09f, dx = cos(a), dz = sin(a), q = R * (0.4f + 0.9f * ease(t / 11));
+            crescent(m, dx * q, -0.1f + 0.5f * (i % 2), dz * q, dx, 0, dz, -dz, 0.5f, dx, 1.0f * p * left * smooth(t / 3), MDARK, MTINT, MPALE, left);
+        }
+        glint(m, 0, 0, 0, R * (1 - smooth(t / 9)), 0.3f, MTINT, 1);
         ripple(m, 0, -0.9f, 0, 0, 1, 0, R * 1.6f, t / 12, MPALE); sparks(m, 0, 0, 0, R * 1.3f, t / dur, 18, 11, MPALE, MTINT);
     }
 
-    /** An Imperial Sword where it struck: it stands in the ground, a golden ring about it, and goes out. */
+    /** An Imperial Sword where it struck: it stands in the ground taller than the foe, golden blades round it, a cross of light above. */
     private void planted(MagicMesh m, float t, float dur, float p) {
-        float in = ease(t / 2), left = 1 - smooth((t - dur * 0.6f) / (dur * 0.4f)), s = 0.06f * p;
-        fig(m, IMPERIAL, 0, -1 + (29 - 7) * s + 0.8f * (1 - in), 0, 0.18f, -1, 0.1f, s, 0.3f, left);
-        ground(m, 0, -0.93f, 0, 1.3f * p * ease(t / 4), 0.07f, t * 0.08f, DEEP, LEMON, left);
-        ripple(m, 0, -0.9f, 0, 0, 1, 0, 2.4f * p, t / 9, WARM); glint(m, 0, -0.5f, 0, 1.5f * p * (1 - smooth(t / 7)), 0.3f, GLOW, 1);
-        for (int i = 0, n = m.some(6, 3); i < n; i++) { float a = i * TAU / n, q = 0.9f * p * ease(t / 6), h = 0.9f * p * sin(PI * clamp(t / 9)); spike(m, cos(a) * q, -0.95f, sin(a) * q, cos(a) * 0.25f * h, h, sin(a) * 0.25f * h, 0.1f * p * left, DEEP, WARM, left); }
+        float in = ease(t / 2), left = 1 - smooth((t - dur * 0.6f) / (dur * 0.4f)), s = 0.12f * p;
+        fig(m, IMPERIAL, 0, -1 + (29 - 7) * s + 1.5f * (1 - in), 0, 0.14f, -1, 0.08f, s, 0.3f, left);
+        ground(m, 0, -0.93f, 0, 1.9f * p * ease(t / 4), 0.11f, t * 0.08f, DEEP, LEMON, left);
+        ripple(m, 0, -0.9f, 0, 0, 1, 0, 3.6f * p, t / 9, WARM); glint(m, 0, 2.3f * p, 0, 2.2f * p * (1 - smooth(t / 10)), 0.3f, GLOW, 1);
+        for (int i = 0, n = m.some(7, 5); i < n; i++) { float a = i * TAU / n, q = 1.4f * p * ease(t / 5), h = 2.0f * p * ease(t / 4) * left; spike(m, cos(a) * q, -0.95f, sin(a) * q, cos(a) * 0.35f * h, h, sin(a) * 0.35f * h, 0.16f * p * left, DEEP, WARM, left); }
     }
 }

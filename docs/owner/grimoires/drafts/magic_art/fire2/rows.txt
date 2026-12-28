@@ -1,0 +1,17 @@
+grand_slam FLAMEFX_CAST=cast FLAME_TRAIL=hide FLAMEFX_BURST=burst*0.75
+soul_chain_deathmatch CHAIN_FX1=cast FLAMEFX_CAST=hide FLAMEFX_ZONE=burst*0.77 SPIRIT_AURA=hide
+mereoleona_brachium_barrage FLAME_TRAIL=cast FIRE_BURST=burst FLAMEFX_ZONE=hide
+mereoleona_purgatory FLAMEFX_ZONE=front*3.18 FIRE_PILLAR=burst SPIRIT_AURA=hide FLAMEFX_BURST=hide
+mereoleona_purgatory_abyss FX_FIRE_ERUPTION=burst FLAMEFX_ZONE=front*3.21 SPIRIT_AURA=hide FLAMEFX_BURST=hide
+mereoleona_hellfire_incarnate FX_FIRE_ERUPTION=burst FLAMEFX_ZONE=front*3.33 FIRE_PILLAR=hide SPIRIT_AURA=hide FLAMEFX_BURST=hide
+leopold_deep_spiral_flame FIRE_SPIRAL=cast FIRE_BURST=burst
+leopold_crimson_eruption FLAMEFX_ZONE=zone FX_FIRE_ERUPTION=burst:36 FIRE_PILLAR=hide FLAMEFX_BURST=hide
+flame_rope_binding_formation FLAME_TRAIL=cast
+gamblers_base_run FLAME_TRAIL=cast:14
+cinder_jab FIRE_BURST=cast
+prison_kill_buckshot FLAME_TRAIL=cast MAGIC_CIRCLE_EXPLOSION=burst*2.86
+smoulder_veil SPIRIT_AURA=zone
+purgatory_cremation FIRE_WILD=hide +zone*5:100
+flame_lightning_explosive_cannon FIRE_SPEAR=cast
+excelitius_leonum FIRE_LION=cast MAGIC_CIRCLE_EXPLOSION=burst*2.86
+purgatory_flame_burial SPIRIT_AURA=front

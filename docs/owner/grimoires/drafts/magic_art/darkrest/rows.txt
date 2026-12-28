@@ -1,0 +1,11 @@
+shadow_embrace DARKFX_ZONE=zone
+dark_cloaked_afterimage DARK_IAI=cast
+umbral_lance DARK_THRUST=cast DARKFX_BURST=burst
+gloom_cloak DARKFX_CAST=burst
+void_snare DARK_BLACK_HOLE=cast
+dark_cloaked_crossing_slash DARK_SLASH_WILD=cast
+midnight_wave DARK_SLASH_AVIDYA=cast
+devouring_shade DARK_BLACK_HOLE=cast
+crescent_barrage DARK_SLASH_BLADE=cast! MAGIC_CIRCLE_EXPLOSION=hide
+abyssal_pit DARKFX_ZONE=zone
+eclipse_fall DARK_BLACK_MOON=zone*3

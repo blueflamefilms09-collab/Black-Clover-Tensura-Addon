@@ -51,7 +51,7 @@ final class IceSpells extends MagicArt {
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         switch (spell) {
             case LANCE -> pierced(m, t, dur, p);
-            case PRISON -> shatter(m, t, dur, p);
+            case PRISON -> { if (dur < 24) snapShut(m, t, dur, p); else shatter(m, t, dur, p); }          // the page sends 20 ticks as it closes and 28 as it breaks
             case BALL -> flower(m, t, dur, p);
             case BRIDGE -> ramHit(m, t, dur, p);
             case SLICER -> slashed(m, t, dur, p);
@@ -134,7 +134,13 @@ final class IceSpells extends MagicArt {
     private static void lance(MagicMesh m, float t, float dur, float L, float p) {
         p *= 1.55f; float arrive = 0.62f * dur, go = clamp(t / arrive), head = mix(2.6f, L, go), size = smooth(0.35f + t / 3), left = 1 - smooth((t - dur + 2.5f) / 2.5f), long_ = Math.min(2.9f * p, head - 1.5f) * size, tail = head - long_, hp = head - 1.0f * p * size;
         if (left < 0.03f) return;
-        fang(m, tail, 0, 0, hp - tail + 0.2f, 0, 0, 0.15f * p * size, 2, left);
+        fang(m, tail, 0, 0, hp - tail + 0.2f, 0, 0, 0.19f * p * size, 2, left);
+        for (int s = -1; s <= 1; s += 2) {                                   // two swept wings of ice off the head
+            horn(m, hp, 0, s * 0.15f * p, Math.max(1.5f, hp - 0.3f * p), 0.15f * p, s * 1.2f * p * size, Math.max(1.5f, hp - 1.8f * p), 0.55f * p * size, s * 1.75f * p * size, 0.27f * p, size, 5, 3 + s, left);
+            horn(m, hp - 0.4f * p, 0, s * 0.1f * p, Math.max(1.5f, hp - 0.8f * p), -0.3f * p, s * 0.7f * p * size, Math.max(1.5f, hp - 1.9f * p), -0.55f * p * size, s * 0.95f * p * size, 0.17f * p, size, 4, 6 + s, left);
+        }
+        float flash = 1 - smooth((t - 3) / 4), open = ease((t + 1) / 3);
+        if (flash > 0.03f) for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + PI / 6, c = cos(a), d = sin(a); fang(m, 1.9f, c * 0.55f * open, d * 0.55f * open, 0.25f, c * 1.6f * open, d * 1.6f * open, 0.2f * flash, i + 20, flash); }
         point3(m, hp, 0, 0, (head - hp) * 1.15f, 0, 0, 0.36f * p * size, 0.10f * p * size, 0.28f, 0.34f, 4, 0, DEEP, PALE, left);
         point3(m, hp, 0, 0, (head - hp) * 0.9f, 0, 0, 0.24f * p * size, 0.10f * p * size, 0.28f, 0.34f, 4, PI / 2, DARK, PALE, left);
         for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + 0.8f; fang(m, hp + 0.15f * p, 0, 0, -0.75f * p * size, cos(a) * 0.5f * p * size, sin(a) * 0.5f * p * size, 0.09f * p, i, left); }
@@ -143,18 +149,20 @@ final class IceSpells extends MagicArt {
             for (int i = 0; i <= 14; i++) { float f = i / 14f, a = f * 8 + k * PI - t * 1.4f, q = 0.27f * p * size * sin(PI * clamp(f * 0.85f + 0.08f)); m.point(tail + (hp - tail) * f, cos(a) * q, sin(a) * q, 0.055f * p * sin(PI * f), alpha(k == 0 ? EDGE : COLD, left * 0.95f)); }
             m.ribbon(RIBBON, false, 1, 0);
         }
-        for (int i = 1; i <= 3; i++) { float at = mix(2.6f, L, i / 4f), age = (t - arrive * i / 4f) / 7; if (age > 0 && age < 1) ripple(m, at - 0.6f, 0, 0, 1, 0, 0, 0.9f * p, age, PALE); }
+        for (int i = 1; i <= 3; i++) { float at = mix(2.6f, L, i / 4f), age = (t - arrive * i / 4f) / 7; if (age > 0 && age < 1) { ripple(m, at - 0.6f, 0, 0, 1, 0, 0, 1.3f * p, age, PALE); for (int k = 0; k < 6; k++) { float a = k * TAU / 6, q = p * (0.55f + 0.7f * ease(age)), l = 0.5f * p * (1 - age); fang(m, at - 0.6f, cos(a) * q, sin(a) * q, 0, cos(a) * l, sin(a) * l, 0.09f * p * (1 - age), k + i * 7, 1); } } }
         for (int i = 0, n = m.some(14, 6); i < n; i++) { float f = rnd(i, 4), at = mix(2.2f, L - 1, f), age = (t - arrive * f) / 9; if (age <= 0 || age >= 1) continue; float a = i * 2.4f, q = p * (0.2f + 0.5f * age), l = 0.28f * p * (1 - age); point3(m, at, cos(a) * q, sin(a) * q - 0, l * 0.3f, sin(a) * l, cos(a) * l, l * 0.3f, l * 0.15f, 0.4f, 0.6f, 4, i, DEEP, PALE, 1); }
         for (int i = 0; i < 4; i++) { float f = (i + 0.5f) / 4, at = mix(1.8f, head - long_ * 0.5f, f); if (at > 1.6f) puff(m, at, -0.1f, 0, 0.22f * p * (0.6f + f), FOG0, FOG1, 0.4f * left * go, i, t); }
         m.light(head, 0, 0, 0.6f * p, COLD, 0.6f * left);
     }
     /** The wound: rime splits outward in a flower of blades around the lance's way, then breaks. */
     private static void pierced(MagicMesh m, float t, float dur, float p) {
-        p *= 1.4f; float e = clamp(t / dur), g = ease(t / 3), left = 1 - smooth((e - 0.6f) / 0.2f);
-        for (int i = 0; i < 9; i++) { float a = i * TAU / 9, l = p * (0.9f + 0.5f * rnd(i, 1)) * g; fang(m, 0, 0, 0, -0.35f * l, cos(a) * l, sin(a) * l, 0.12f * p, i, left); }
-        fang(m, -0.3f * p, 0, 0, 1.4f * p * g, 0, 0, 0.17f * p, 3, left);
-        ripple(m, 0, 0, 0, 1, 0, 0, 1.6f * p, e * 1.6f, PALE); splinters(m, 0, 0, 0, 1.4f * p, (e - 0.55f) / 0.45f, 22, 7);
-        mist(m, 0, -0.3f * p, 0, 0.5f * p, 0.35f * p, 0.5f * (1 - e), 5, t); m.light(0, 0, 0, 1.1f * p, COLD, clamp(1 - e * 3));
+        p *= 1.8f; float e = clamp(t / dur), g = ease(t / 3), left = 1 - smooth((e - 0.65f) / 0.25f);
+        for (int i = 0; i < 9; i++) { float a = i * TAU / 9, l = p * (1.3f + 0.7f * rnd(i, 1)) * g; fang(m, 0, 0.2f, 0, -0.35f * l, cos(a) * l, sin(a) * l, 0.22f * p, i, left); }
+        fang(m, -0.3f * p, 0.2f, 0, 2.0f * p * g, 0, 0, 0.28f * p, 3, left);
+        for (int s = -1; s <= 1; s += 2) horn(m, 0.2f * p, -1.0f, s * 0.35f * p, 0.5f * p, 0.9f * p, s * 0.9f * p, 1.1f * p, 2.3f * p, s * 1.2f * p, 0.3f * p, g, 6, s + 2, left);
+        rime(m, 0, -0.95f, 0, 1.7f * p * g, 0.2f, g, alpha(COLD, 0.9f * left));
+        ripple(m, 0, 0, 0, 1, 0, 0, 2.2f * p, e * 1.6f, PALE); splinters(m, 0, 0, 0, 1.8f * p, (e - 0.55f) / 0.45f, 24, 7);
+        mist(m, 0, -0.3f * p, 0, 0.7f * p, 0.45f * p, 0.5f * (1 - e), 6, t); m.light(0, 0, 0, 1.3f * p, COLD, clamp(1 - e * 3));
     }
 
     // ------------------------------------------------------------------ Ice Prison
@@ -166,6 +174,7 @@ final class IceSpells extends MagicArt {
         for (int i = 0; i < 12; i++) patch(m, 0, 0.025f, 0, 0, r * 1.9f * grow, i * TAU / 12, (i + 1) * TAU / 12, alpha(PALE, 0.95f * left), alpha(MID, 0.85f * left), MOON);
         rime(m, 0, 0.05f, 0, r * 2.6f, 0.3f, grow, alpha(EDGE, left));
         for (int i = 0; i < 9; i++) { float a = i * TAU / 9 + 0.2f, q = R * (1.05f + 0.25f * rnd(i, 2)), h = r * (0.55f + 0.75f * rnd(i, 3)) * ease((t - 2 - rnd(i, 4) * 3) / 5); fang(m, cos(a) * q, -0.05f, sin(a) * q, cos(a) * 0.35f * h, h, sin(a) * 0.35f * h, 0.2f * r, i, left); }
+        for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + 0.8f, c = cos(a), sn = sin(a), h = r * (i % 2 == 0 ? 4.6f : 3.8f) * ease((t - 3 - i) / 6); if (h > 0.05f) horn(m, c * R * 1.25f, -0.05f, sn * R * 1.25f, c * R * 2.1f, h * 0.55f, sn * R * 2.1f, c * R * 1.2f, h, sn * R * 1.2f, 0.3f * r, ease(t / 5), 5, i, left); }     // four great thorns that close over the block
         if (g < 0.02f) return;
         float ex = m.eye(0), ez = m.eye(2);
         for (int pass = 0; pass < 2; pass++) for (int s = 0; s < 6; s++) {
@@ -206,26 +215,41 @@ final class IceSpells extends MagicArt {
         m.light(0, 0, 0, 2.2f * k, COLD, clamp(1 - e * 3.5f)); mist(m, 0, -0.75f, 0, k * (0.8f + 1.6f * out), 0.6f * k, 0.55f * (1 - e), 9, t);
     }
 
+    /** The prison takes hold: shards rush in from all round and clap together on the one inside. */
+    private static void snapShut(MagicMesh m, float t, float dur, float p) {
+        float in = ease(t / 7), left = 1 - smooth((t - 8) / (dur - 9));
+        for (int i = 0, n = m.some(16, 10); i < n; i++) { float a = way(i, n, 0), b = way(i, n, 1), c = way(i, n, 2), q = p * mix(2.3f, 0.55f, in), l = p * (0.8f + 0.5f * rnd(i, 3)); fang(m, a * (q + l), b * (q + l) * 0.8f, c * (q + l), -a * l, -b * l * 0.8f, -c * l, 0.17f * p, i, left); }
+        ripple(m, 0, -0.9f, 0, 0, 1, 0, 2.2f * p, 1 - clamp(t / 8), PALE); if (t > 5) ripple(m, 0, 0, 0, 0, 1, 0, 1.6f * p, (t - 5) / 9, EDGE);
+        m.light(0, 0, 0, 1.4f * p, COLD, clamp(1 - Math.abs(t - 7) / 4));
+    }
+
     // ------------------------------------------------------------------ Frost Ball
     /** A ball of hard frost inside a turning snow crystal, cold smoke pouring behind it. */
     private static void ball(MagicMesh m, float t, float dur, float L, float p) {
-        p *= 1.25f; float go = clamp((t - 2) / (dur - 4)), x = mix(2.1f, L, go), grow = ease((t + 1) / 4), left = 1 - smooth((t - dur + 2) / 2), R = 0.42f * p * grow;
+        p *= 1.25f; float go = clamp((t - 2) / (dur - 4)), x = mix(2.1f, L, go), grow = ease((t + 1) / 4), left = 1 - smooth((t - dur + 2) / 2), R = 0.55f * p * grow;
         if (left < 0.03f) return;
         floeRock(m, x, 0, 0, R, R, R, t * 0.45f, 5, 6, 8, left);
-        m.shell(SOFT, false, x, 0, 0, R * 1.32f, t * 0.2f, alpha(PALE, 0.7f * left), RIM);
-        for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + t * 0.22f, c = cos(a), s = sin(a), r1 = 1.3f * p * grow * (0.35f + 0.65f * smooth(t / 6)); m.point(x - 0.1f, c * R * 0.8f, s * R * 0.8f, 0.34f * p * grow, alpha(EDGE, left)); m.point(x - 0.45f * p, c * r1, s * r1, 0.34f * p * grow, alpha(COLD, left)); m.blade(RIME, false, 1, 0, 0, -s, c); }
+        m.shell(SOFT, false, x, 0, 0, R * 1.32f, t * 0.2f, alpha(PALE, 0.55f * left), RIM);
+        float arm = 1.85f * p * grow * (0.5f + 0.5f * smooth(t / 5));
+        for (int i = 0; i < 6; i++) {
+            float a = i * TAU / 6 + t * 0.16f, c = cos(a), s = sin(a);
+            fang(m, x - 0.1f, c * R * 0.7f, s * R * 0.7f, -0.2f * p, c * (arm - R * 0.7f), s * (arm - R * 0.7f), 0.17f * p * grow, i, left);
+            for (int k = -1; k <= 1; k += 2) { float b = a + k * 0.85f; fang(m, x - 0.2f, c * arm * 0.55f, s * arm * 0.55f, -0.05f, cos(b) * arm * 0.38f, sin(b) * arm * 0.38f, 0.085f * p * grow, i + k + 7, left); }
+        }
+        FlowSolids.hoop(m, x - 0.15f, 0, 0, 1, 0, 0, arm * 0.62f, 0.09f * p, 0.05f * p, t * 0.16f, m.some(12, 6), DARK, PALE, left * grow);
         for (int k = 0; k < 3; k++) {
-            for (int i = 0; i <= 14; i++) { float f = i / 14f, a = t * 0.8f + k * TAU / 3 - f * 4.2f, q = R * (1.5f + 0.6f * f); m.point(Math.max(1.6f, x - f * 2.6f * p), cos(a) * q, sin(a) * q, 0.06f * p * sin(PI * clamp(0.08f + f * 0.92f)), alpha(k == 0 ? EDGE : COLD, left * (1 - f * 0.7f))); }
+            for (int i = 0; i <= 14; i++) { float f = i / 14f, a = t * 0.8f + k * TAU / 3 - f * 4.2f, q = R * (1.5f + 0.6f * f); m.point(Math.max(1.6f, x - f * 2.6f * p), cos(a) * q, sin(a) * q, 0.09f * p * sin(PI * clamp(0.08f + f * 0.92f)), alpha(k == 0 ? EDGE : COLD, left * (1 - f * 0.7f))); }
             m.ribbon(RIBBON, false, 1, 0.3f);
         }
         for (int i = 0, n = m.some(9, 5); i < n; i++) { float f = (i + 1f) / n, at = x - f * 3.0f * p; if (at > 1.5f) puff(m, at, 0.12f * sin(i * 2 + t * 0.3f), 0.12f * cos(i * 3 + t * 0.2f), p * (0.22f + 0.28f * f) * grow, FOG0, FOG1, 0.55f * (1 - f * 0.6f) * left, i, t); }
-        for (int i = 0, n = m.some(10, 4); i < n; i++) { float f = frac(t * 0.07f + rnd(i, 1)), at = x - f * 3.4f * p, a = i * 2.4f; if (at > 1.5f) m.sprite(SPARK, true, at, cos(a) * p * (0.4f + f), sin(a) * p * (0.4f + f), 0.16f * p * (1 - f), a, alpha(EDGE, left)); }
+        for (int i = 0, n = m.some(10, 4); i < n; i++) { float f = frac(t * 0.07f + rnd(i, 1)), at = x - f * 3.4f * p, a = i * 2.4f; if (at > 1.5f) m.sprite(SPARK, true, at, cos(a) * p * (0.8f + f), sin(a) * p * (0.8f + f), 0.2f * p * (1 - f), a, alpha(EDGE, left)); }
         m.halo(x, 0, 0, R, R * 3, alpha(COLD, 0.45f * left));
     }
     /** It breaks into a standing frost flower: a great snow crystal on the ground and a knot of blunt crystals. */
     private static void flower(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), g = ease(t / 5), left = 1 - smooth((e - 0.65f) / 0.35f);
         rime(m, 0, -0.93f, 0, 2.3f * p, 0.26f, g, alpha(EDGE, left)); rime(m, 0, -0.94f, 0, 1.4f * p, 0.78f, g, alpha(COLD, left));
+        for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.26f, h = p * (i % 2 == 0 ? 2.7f : 1.9f) * ease((t - i * 0.3f) / 4) * (1 - 0.5f * smooth((e - 0.7f) / 0.3f)); horn(m, cos(a) * 0.8f * p, -1.05f, sin(a) * 0.8f * p, cos(a) * 1.25f * p, -1.0f + h * 0.6f, sin(a) * 1.25f * p, cos(a) * 1.55f * p, -1.0f + h, sin(a) * 1.55f * p, 0.3f * p, ease(t / 4), 5, i, left); }
         for (int i = 0; i < 14; i++) patch(m, 0, -0.96f, 0, 0, 1.2f * p * g, i * TAU / 14, (i + 1) * TAU / 14, alpha(PALE, 0.9f * left), alpha(MID, 0.7f * left), MOON);
         floeRock(m, 0, 0, 0, 0.5f * p * g, 0.5f * p * g, 0.5f * p * g, t * 0.1f, 8, 4, 7, left * (1 - smooth((e - 0.3f) / 0.1f)));
         for (int i = 0, n = m.some(14, 9); i < n; i++) { float a = way(i, n, 0), b = way(i, n, 1), c = way(i, n, 2), l = p * (0.9f + 0.4f * rnd(i, 3)) * g * (1 - smooth((e - 0.6f) / 0.3f)); point3(m, a * 0.2f * p, b * 0.2f * p, c * 0.2f * p, a * l, b * l, c * l, 0.2f * p, 0.10f * p, 0.75f, 0.9f, 5, i, DEEP, PALE, left); }
@@ -291,7 +315,7 @@ final class IceSpells extends MagicArt {
         m.sign(CRACK, false, 0, 0.02f, 0, 0, 1, 0, 2.6f * R * ease(t / 3), 0.4f, alpha(0xFF10324F, 0.9f * left));
         for (int i = 0; i < 14; i++) patch(m, 0, 0.03f, 0, 0, 1.5f * R * ease(t / 4), i * TAU / 14, (i + 1) * TAU / 14, alpha(blend(MID, COLD, rnd(i, 73)), 0.95f * left), alpha(blend(COLD, PALE, rnd(i, 74)), 0.8f * left), MOON);
         rime(m, 0, 0.06f, 0, 2.5f * R, 0.2f, ease(t / 5), alpha(COLD, 0.85f * left));
-        horn(m, -0.55f * R, -0.3f, 0, -1.55f * R, 3.6f * R, 0, 1.75f * R, 4.6f * R, 0.3f * R, 0.9f * R, g * (1 - 0.75f * smooth(broke * 1.6f - 0.6f)), 7, 0, left);
+        horn(m, -0.55f * R, -0.3f, 0, -1.55f * R, 3.6f * R, 0, 1.75f * R, 4.9f * R, 0.3f * R, 1.2f * R, g * (1 - 0.75f * smooth(broke * 1.6f - 0.6f)), 7, 0, left);
         horn(m, 0.75f * R, -0.3f, 0.45f * R, 1.45f * R, 1.9f * R, 0.8f * R, 0.55f * R, 3.0f * R, 0.3f * R, 0.45f * R, ease((t - 1.5f) / 4), 6, 3, left);
         for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.5f, c = cos(a), s = sin(a), k = ease((t - 0.5f - rnd(i, 2)) / 4), h = R * (1.1f + 1.1f * rnd(i, 3)); horn(m, c * 0.75f * R, -0.15f, s * 0.75f * R, c * 0.9f * R, h * 0.75f, s * 0.9f * R, c * 1.7f * R, h, s * 1.7f * R, 0.26f * R, k, 5, i + 1, left); }
         float up = ease(t / 8);
@@ -304,7 +328,7 @@ final class IceSpells extends MagicArt {
     // ------------------------------------------------------------------ Icicle Bridge
     /** A great jagged beam of ice is gathered before the hands, then shoots out as a span, icicles under it and piers down to the ground. */
     private static void bridge(MagicMesh m, float t, float dur, float L, float p) {
-        float wind = ease(t / 3), go = ease((t - 3) / 5), front = mix(3.4f, L, go), broke = clamp((t - dur + 6) / 6), w = 0.55f * p, y = -1.05f, arch = 1.15f;
+        float wind = ease(t / 3), go = ease((t - 3) / 5), front = mix(3.4f, L, go), broke = clamp((t - dur + 6) / 6), w = 0.95f * p, y = -1.05f, arch = 1.6f;
         if (broke >= 1) return;
         if (t < 5) for (int i = 0, n = m.some(16, 8); i < n; i++) { float a = i * 2.39996f, q = 1.8f * (1 - wind) + 0.2f, l = 0.55f * (1 - 0.5f * wind); fang(m, 2.6f + cos(a) * q * 0.4f, y + 0.3f + sin(a * 1.7f) * q * 0.5f, sin(a) * q, -cos(a) * 0.2f, -sin(a * 1.7f) * l, -sin(a) * l, 0.11f, i, 1 - smooth((t - 3.5f) / 1.5f)); }
         int n = Math.min(14, (int) (L / 1.1f) + 1); float step = (L - 2.2f) / n;
@@ -313,7 +337,7 @@ final class IceSpells extends MagicArt {
             float k = smooth((front - x + 0.6f) / 1.2f) * wind, drop = smooth(broke * 1.4f - 0.25f * rnd(i, 1)), yy = y + arch * sin(PI * clamp((x - 2) / (L - 2))) + 0.06f * sin(i * 2.1f) - 0.6f * drop, big = 1 - 0.55f * drop;
             floeRock(m, x, yy, 0.16f * sin(i * 1.3f), step * 1.02f * big, (0.28f + 0.08f * rnd(i, 9)) * k * big, w * (1.0f + 0.35f * rnd(i, 2)) * k * big, (rnd(i, 3) - 0.5f) * (0.3f + drop * 2), i + 7, 3, 7, 1);
             if (drop > 0.1f) { splinters(m, x, yy, 0, 0.9f, broke, 5, i + 50); continue; }
-            for (int s = -1; s <= 1; s += 2) { float h = (0.3f + 0.45f * rnd(i * 2 + s, 4)) * k; fang(m, x, yy + 0.08f, s * w * 0.95f * k, h * 0.8f, h * 0.7f, s * h * 0.4f, 0.15f, i * 3 + s, 1); }
+            for (int s = -1; s <= 1; s += 2) { float h = (0.6f + 0.8f * rnd(i * 2 + s, 4)) * k; fang(m, x, yy + 0.08f, s * w * 0.95f * k, h * 0.7f, h * 0.75f, s * h * 0.55f, 0.24f, i * 3 + s, 1); }
             fang(m, x + 0.2f, yy - 0.18f, (rnd(i, 5) - 0.5f) * w, 0.08f, -(0.6f + 0.55f * rnd(i, 6)) * k, 0, 0.2f, i + 60, 1);
             if (i == n / 4 || i == n * 3 / 4 || i == n / 2) { float tall = (yy + 1.55f) * k; fang(m, x, -1.55f, 0.35f * w, 0.15f, tall, -0.1f, 0.45f, i + 70, 1); fang(m, x + 0.1f, -1.55f, -0.35f * w, -0.1f, tall, 0.1f, 0.4f, i + 71, 1); }
         }
@@ -325,11 +349,11 @@ final class IceSpells extends MagicArt {
     }
     /** Where the span rams in: a thicket of points driven up out of the ground. */
     private static void ramHit(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), g = ease(t / 4), left = 1 - smooth((e - 0.6f) / 0.3f);
-        for (int i = 0; i < 9; i++) { float a = i * TAU / 9, h = p * (0.9f + 0.7f * rnd(i, 1)) * g, o = 0.35f + 0.5f * rnd(i, 2); fang(m, cos(a) * 0.3f * p, -1.05f, sin(a) * 0.3f * p, cos(a) * h * o, h, sin(a) * h * o, 0.19f * p, i, left); }
-        fang(m, 0, -1.05f, 0, 0.3f * p * g, 2.1f * p * g, 0, 0.3f * p, 13, left);
-        floeRock(m, 0, -0.8f, 0, 0.55f * p * g, 0.4f * p * g, 0.55f * p * g, 1, 4, 3, 8, left);
-        splinters(m, 0, -0.2f, 0, 1.8f * p, e * 1.2f, 28, 3); ripple(m, 0, -0.92f, 0, 0, 1, 0, 2.2f * p, e * 1.5f, PALE); mist(m, 0, -0.7f, 0, p * (0.5f + g), 0.45f * p, 0.5f * (1 - e), 8, t);
+        p *= 1.3f; float e = clamp(t / dur), g = ease(t / 4), left = 1 - smooth((e - 0.6f) / 0.3f);
+        for (int i = 0; i < 9; i++) { float a = i * TAU / 9, h = p * (1.5f + 1.0f * rnd(i, 1)) * g, o = 0.35f + 0.5f * rnd(i, 2); fang(m, cos(a) * 0.4f * p, -1.05f, sin(a) * 0.4f * p, cos(a) * h * o, h, sin(a) * h * o, 0.3f * p, i, left); }
+        fang(m, 0, -1.05f, 0, 0.4f * p * g, 3.2f * p * g, 0, 0.45f * p, 13, left);
+        floeRock(m, 0, -0.8f, 0, 0.8f * p * g, 0.55f * p * g, 0.8f * p * g, 1, 4, 3, 8, left);
+        splinters(m, 0, -0.2f, 0, 2.6f * p, e * 1.2f, 30, 3); ripple(m, 0, -0.92f, 0, 0, 1, 0, 3.0f * p, e * 1.5f, PALE); mist(m, 0, -0.7f, 0, p * (0.7f + 1.3f * g), 0.55f * p, 0.5f * (1 - e), 8, t);
     }
 
     // ------------------------------------------------------------------ Dissolve
@@ -361,11 +385,11 @@ final class IceSpells extends MagicArt {
     /** Ice closes round you as a vast flower of spikes: two tiers of great curved points thrusting out and up, dark at the root, and a low crown about your own body. */
     private static void funeral(MagicMesh m, float t, float dur, float r) {
         float left = 1 - smooth((t - dur + 6) / 6), broke = clamp((t - dur + 11) / 11); if (left < 0.03f) return;
-        for (int i = 0, n = m.some(24, 16); i < n; i++) { patch(m, 0, 0.02f + 0.003f * (i % 3), 0, 0.9f, r * 0.62f * ease(t / 6), i * TAU / n, (i + 1) * TAU / n, alpha(blend(DEEP, COLD, rnd(i, 71)), left), alpha(blend(MID, PALE, rnd(i, 72)), left), MOON); }
+        for (int i = 0, n = m.some(24, 16); i < n; i++) { patch(m, 0, 0.02f + 0.003f * (i % 3), 0, 0.9f, r * 0.62f * ease(t / 6), i * TAU / n, (i + 1) * TAU / n, alpha(blend(DARK, DEEP, rnd(i, 71)), 0.8f * left), alpha(blend(DEEP, COLD, rnd(i, 72)), 0.6f * left), MOON); }
         m.sign(CRACK, false, 0, 0.05f, 0, 0, 1, 0, r * 1.1f * ease(t / 5), 1.3f, alpha(0xFF0E2A45, 0.8f * left));
-        for (int i = 0, n = m.some(10, 8); i < n; i++) {
-            float a = i * TAU / n + 0.15f, c = cos(a), s = sin(a), g = ease((t - 2 - 2.5f * rnd(i, 1)) / 4), R = r * (0.78f + 0.25f * rnd(i, 2)) * (1 - 0.15f * broke), hi = (i % 2 == 0 ? 3.4f : 2.1f) + 0.5f * rnd(i, 3);
-            horn(m, c * 1.15f, -0.2f, s * 1.15f, c * R * 0.82f, 0.25f, s * R * 0.82f, c * R, hi, s * R, 0.46f, g * (1 - 0.8f * smooth(broke * 1.3f - 0.2f * rnd(i, 4))), 6, i, left);
+        for (int i = 0, n = 8; i < n; i++) {
+            float a = i * TAU / n + 0.15f, c = cos(a), s = sin(a), g = ease((t - 2 - 2.5f * rnd(i, 1)) / 4), R = r * (0.78f + 0.25f * rnd(i, 2)) * (1 - 0.15f * broke), hi = (i % 2 == 0 ? 3.3f : 1.8f) + 0.4f * rnd(i, 3);
+            horn(m, c * R * 0.55f, -0.2f, s * R * 0.55f, c * R * 1.05f, hi * 0.35f, s * R * 1.05f, c * R * 0.74f, hi, s * R * 0.74f, 0.32f, g * (1 - 0.8f * smooth(broke * 1.3f - 0.2f * rnd(i, 4))), 6, i, left);
             float b = a + TAU / n / 2, k = ease((t - 4 - 2 * rnd(i, 5)) / 4) * (1 - smooth(broke * 1.6f)), q = r * (0.45f + 0.1f * rnd(i, 6));
             fang(m, cos(b) * q, -0.1f, sin(b) * q, cos(b) * 0.8f * k, (1.2f + 0.8f * rnd(i, 7)) * k, sin(b) * 0.8f * k, 0.26f, i + 20, left);
             splinters(m, c * R * 0.8f, 1.2f, s * R * 0.8f, 1.6f, broke, 6, i + 5);
@@ -391,12 +415,14 @@ final class IceSpells extends MagicArt {
     }
     /** An icicle stabs up out of the ground, tips forward into a broad crescent blade and scythes away, two thin wakes from its horns. */
     private static void slicer(MagicMesh m, float t, float dur, float L, float p) {
-        float go = clamp((t - 1.5f) / (dur - 3)), x = mix(2.7f, L, go), rise = ease(t / 2.5f), y = mix(-1.15f, 0, rise), left = 1 - smooth((t - dur + 2) / 2), tip = smooth((t - 1) / 2.5f), R = 1.7f * p * (0.4f + 0.6f * rise);
+        float go = clamp((t - 1.5f) / (dur - 3)), x = mix(2.7f, L, go), rise = ease(t / 2.5f), y = mix(-1.15f, 0, rise), left = 1 - smooth((t - dur + 2) / 2), tip = smooth((t - 1) / 2.5f), R = 2.5f * p * (0.4f + 0.6f * rise);
         if (left < 0.03f) return;
         float root = 1 - smooth((t - 2.5f) / 4);
         if (root > 0.03f) { fang(m, 2.5f, -1.5f, 0, 0.25f, 1.5f * rise * root, 0, 0.24f * root, 1, 1); for (int i = 0; i < 5; i++) { float a = i * TAU / 5; fang(m, 2.5f + cos(a) * 0.25f, -1.5f, sin(a) * 0.25f, cos(a) * 0.4f, 0.55f * rise * root, sin(a) * 0.4f, 0.11f * root, i + 2, 1); } splinters(m, 2.5f, -1.2f, 0, 0.9f, t / 7, 10, 4); }
-        float roll = 0.95f + 0.12f * sin(t * 1.1f), sx = 0, sy = sin(roll), sz = cos(roll), fx = tip, fy = 1 - tip + 0.42f * tip, fl = len(fx, fy, 0); fx /= fl; fy /= fl;
+        float roll = 0.34f + 0.1f * sin(t * 1.1f), sx = 0, sy = sin(roll), sz = cos(roll), fx = tip, fy = 1 - tip + 0.42f * tip, fl = len(fx, fy, 0); fx /= fl; fy /= fl;
         crescent(m, x, y, 0, fx, fy, 0, sx, sy, sz, R, 1.95f, left);
+        crescent(m, x - 0.12f, y - 0.16f * p, 0, fx, fy, 0, sx, sy, sz, R * 0.93f, 1.9f, left);                        // its thickness
+        for (int i = 1; i < 6; i++) { float a = (i / 6f - 0.5f) * 3.4f, c = cos(a), s = sin(a), ox = fx * c + sx * s, oy = fy * c + sy * s, oz = sz * s; fang(m, x + ox * R * 0.95f - fx * R * 0.5f, y + oy * R * 0.95f - fy * R * 0.5f, oz * R * 0.95f, ox * 0.55f * p * tip, oy * 0.55f * p * tip, oz * 0.55f * p * tip, 0.13f * p, i, left); }
         crescent(m, x - 0.65f * p, y, 0, fx, fy, 0, sx, sy, sz, R * 0.6f, 1.8f, left * tip);
         for (int s = -1; s <= 1; s += 2) {
             float tx = x + (cos(1.95f) - 0.5f) * R, ty = y + sy * s * sin(1.95f) * R, tz = sz * s * sin(1.95f) * R, back = Math.min(3.4f * p, tx - 2);
@@ -407,16 +433,16 @@ final class IceSpells extends MagicArt {
     }
     /** The cut: two long slashes cross through the body, and frost takes its legs where it stands. */
     private static void slashed(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), left = 1 - smooth((e - 0.65f) / 0.3f), R = 2.3f * p;
+        float e = clamp(t / dur), left = 1 - smooth((e - 0.65f) / 0.3f), R = 2.8f * p;
         float a = ease(t / 3), flash = 1 - smooth((t - 8) / 6);
         float vx = m.eye(0), vz = m.eye(2), vl = Math.max(0.1f, len(vx, 0, vz)), sx = vz / vl, sz = -vx / vl;
         if (flash > 0.03f) for (int k = 0; k < 2; k++) { float s = k == 0 ? 1 : -1, g = ease((t - k * 2) / 3);
-            for (int i = 0; i <= 12; i++) { float f = i / 12f * g, u = (f - 0.5f) * 2 * R, bow = 0.35f * R * sin(PI * i / 12f); m.point(sx * u * s + vx / vl * bow, u * 0.75f, sz * u * s + vz / vl * bow, 0.22f * p * sin(PI * i / 12f) * flash, alpha(i % 2 == 0 ? EDGE : PALE, flash)); }
+            for (int i = 0; i <= 12; i++) { float f = i / 12f * g, u = (f - 0.5f) * 2 * R, bow = 0.35f * R * sin(PI * i / 12f); m.point(sx * u * s + vx / vl * bow, u * 0.75f, sz * u * s + vz / vl * bow, 0.34f * p * sin(PI * i / 12f) * flash, alpha(i % 2 == 0 ? EDGE : PALE, flash)); }
             m.ribbon(RIBBON, false, 0, 0.5f);
-            for (int i = 0; i <= 12; i++) { float f = i / 12f * g, u = (f - 0.5f) * 2 * R, bow = 0.33f * R * sin(PI * i / 12f); m.point(sx * u * s + vx / vl * bow, u * 0.75f - 0.05f, sz * u * s + vz / vl * bow, 0.62f * p * sin(PI * i / 12f) * flash, alpha(DEEP, 0.9f * flash)); }
+            for (int i = 0; i <= 12; i++) { float f = i / 12f * g, u = (f - 0.5f) * 2 * R, bow = 0.33f * R * sin(PI * i / 12f); m.point(sx * u * s + vx / vl * bow, u * 0.75f - 0.05f, sz * u * s + vz / vl * bow, 0.9f * p * sin(PI * i / 12f) * flash, alpha(DARK, 0.9f * flash)); }
             m.ribbon(SOFT, false, 0, 0.5f);
         }
-        for (int i = 0; i < 9; i++) { float w = i * TAU / 9, h = (0.7f + 0.5f * rnd(i, 1)) * ease((t - 3 - 2 * rnd(i, 2)) / 5); fang(m, cos(w) * 0.55f, -1.05f, sin(w) * 0.55f, -cos(w) * 0.12f * h, h, -sin(w) * 0.12f * h, 0.17f, i, left); }
+        for (int i = 0; i < 9; i++) { float w = i * TAU / 9, h = (1.3f + 0.9f * rnd(i, 1)) * p * ease((t - 3 - 2 * rnd(i, 2)) / 5); fang(m, cos(w) * 0.75f * p, -1.05f, sin(w) * 0.75f * p, -cos(w) * 0.12f * h, h, -sin(w) * 0.12f * h, 0.26f * p, i, left); }
         rime(m, 0, -0.93f, 0, 1.9f * p, 0.1f, a, alpha(EDGE, left));
         splinters(m, 0, 0, 0, 1.6f * p, e * 1.5f, 24, 3); mist(m, 0, -0.75f, 0, 0.8f, 0.4f, 0.45f * (1 - e), 6, t); m.light(0, 0, 0, p, COLD, clamp(1 - e * 3));
     }
@@ -426,22 +452,29 @@ final class IceSpells extends MagicArt {
     private static void needle(MagicMesh m, float t, float dur, float L, float p) {
         p *= 1.9f; float go = clamp(t / (dur - 2)), head = mix(3.2f, L, go), size = smooth(0.4f + t / 2.5f), left = 1 - smooth((t - dur + 2) / 2), long_ = Math.min(2.4f * p, head - 1.5f) * size;
         if (left < 0.03f) return;
-        float mid = head - long_ * 0.4f;
-        point3(m, mid, 0, 0, head - mid, 0, 0, 0.2f * p, 0.2f * p, 0.04f, 1, 6, 0.3f, DEEP, EDGE, left);
-        point3(m, mid, 0, 0, -long_ * 0.6f, 0, 0, 0.2f * p, 0.2f * p, 0.04f, 1, 6, 0.3f, DARK, COLD, left);
-        for (int i = 0; i < 3; i++) { float a = i * TAU / 3 + t * 0.9f; fang(m, mid - 0.15f, 0, 0, -0.55f * p, cos(a) * 0.3f * p, sin(a) * 0.3f * p, 0.055f * p, i, left); }
-        m.point(mid - long_ * 0.6f, 0, 0, 0.01f, alpha(EDGE, 0)); m.point(mid, 0, 0, 0.06f * p, alpha(EDGE, left)); m.point(head, 0, 0, 0.012f, alpha(EDGE, left)); m.ribbon(RIBBON, false, 0, 0.5f);
-        m.point(Math.max(1.6f, head - long_ - 2.2f * p), 0, 0, 0.05f * p, alpha(COLD, 0)); m.point(mid, 0, 0, 0.34f * p, alpha(COLD, 0.7f * left)); m.point(head + 0.1f, 0, 0, 0.02f, alpha(EDGE, left)); m.ribbon(SOFT, false, 0, 0.5f);
-        for (int i = 1; i <= 4; i++) { float at = mix(3.2f, L, i / 4.6f), age = (t - (dur - 2) * i / 4.6f) / 6; if (age > 0 && age < 1) { ripple(m, at - 0.8f, 0, 0, 1, 0, 0, 0.65f * p, age, EDGE); puff(m, at - 1.1f, 0, 0, 0.14f * p + 0.14f * age, FOG0, FOG1, 0.4f * (1 - age), i, t); } }
-        m.sprite(SPARK, true, head, 0, 0, 0.3f * p * left, t * 0.6f, EDGE);
+        float mid = head - long_ * 0.4f, flash = 1 - smooth((t - 2) / 4);
+        for (int s = -1; s <= 1; s += 2) {                                   // the two needles of the page, one past each shoulder
+            float z = s * mix(1.1f, 1.35f, go), y = s * 0.15f;
+            m.point(2.0f, y - 0.35f, z * 1.5f, 0.02f, alpha(COLD, 0)); m.point(mix(2.0f, head, 0.3f), y - 0.1f, z * 1.15f, 0.2f * p, alpha(DEEP, 0.85f * left)); m.point(head - long_ * 0.5f, y, z, 0.12f * p, alpha(PALE, left)); m.ribbon(SOFT, false, 0, 0.5f);       // the frost it drags
+            for (int i = 0, n = m.some(9, 5); i < n; i++) { float at = mix(2.4f, head - long_, (i + 0.5f) / n); if (at < 2.2f) continue; float h = 0.55f * p * (1 - 0.5f * clamp((head - at) / L)); fang(m, at, y - 0.25f, z, -h, h * (0.5f + 0.5f * rnd(i, 3)), s * h * 0.7f, 0.12f * p, i + 40, left); }
+            point3(m, mid, y, z, head - mid, 0, 0, 0.3f * p, 0.3f * p, 0.04f, 1, 6, 0.3f, DEEP, EDGE, left);
+            point3(m, mid, y, z, -long_ * 0.6f, 0, 0, 0.3f * p, 0.3f * p, 0.04f, 1, 6, 0.3f, DARK, COLD, left);
+            for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + t * 0.9f * s; fang(m, mid - 0.15f, y, z, -0.6f * p, cos(a) * 0.8f * p, sin(a) * 0.8f * p, 0.14f * p, i, left); }
+            for (int i = 0; i <= 16; i++) { float f = i / 16f, a = f * 11 - t * 1.5f * s, q = 0.62f * p * size * sin(PI * clamp(f * 0.8f + 0.15f)); m.point(Math.max(1.6f, head - f * (long_ + 2.0f * p)), y + cos(a) * q, z + sin(a) * q, 0.09f * p * (1 - 0.5f * f), alpha(i % 3 == 0 ? EDGE : DARK, left * (1 - f * 0.5f))); }
+            m.ribbon(RIBBON, false, 1, 0);
+            m.point(Math.max(1.6f, head - long_ - 2.2f * p), y, z, 0.07f * p, alpha(COLD, 0)); m.point(mid, y, z, 0.42f * p, alpha(MID, 0.75f * left)); m.point(head + 0.1f, y, z, 0.02f, alpha(EDGE, left)); m.ribbon(SOFT, false, 0, 0.5f);
+            if (flash > 0.03f) for (int i = 0; i < 4; i++) { float a = i * TAU / 4, c = cos(a), d = sin(a); fang(m, 2.1f, y + c * 0.25f, z + d * 0.25f, 0, c * 0.85f * flash, d * 0.85f * flash, 0.11f * flash, i + 30, flash); }
+            for (int i = 1; i <= 3; i++) { float at = mix(3.2f, L, i / 3.6f), age = (t - (dur - 2) * i / 3.6f) / 6; if (age > 0 && age < 1) { ripple(m, at - 0.8f, y, z, 1, 0, 0, 0.95f * p, age, DEEP); puff(m, at - 1.1f, y, z, 0.18f * p + 0.18f * age, FOG0, FOG1, 0.4f * (1 - age), i + s, t); } }
+            m.sprite(SPARK, true, head, y, z, 0.4f * p * left, t * 0.6f, EDGE);
+        }
     }
     /** The needle stands in the wound, a tight cross of frost round it. */
     private static void pinned(MagicMesh m, float t, float dur, float p) {
         p *= 1.45f; float e = clamp(t / dur), g = ease(t / 2.5f), left = 1 - smooth((e - 0.6f) / 0.35f);
-        point3(m, -1.3f * p, 0, 0, 2.0f * p, 0, 0, 0.11f * p, 0.03f * p, 0.55f, 1, 6, 0, DEEP, EDGE, left);
-        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + 0.4f, up = ease((t - i * 0.4f) / 2.5f), q = (i == 0 ? 0.35f : 0.85f) * p, x = cos(a) * q, z = sin(a) * q, tall = (i % 2 == 0 ? 2.7f : 1.9f) * p * up; fang(m, x, -1.05f, z, -x * up * (i % 2 == 0 ? 1.9f : 1.6f), tall, -z * up * (i % 2 == 0 ? 1.9f : 1.6f), 0.2f * p, i, left); }
-        rime(m, 0, -0.96f, 0, 1.2f * p, 0.3f, g, alpha(COLD, 0.85f * left));
-        ripple(m, 0, 0, 0, 1, 0, 0, 1.1f * p, e * 1.5f, EDGE); splinters(m, 0, 0, 0, p, e * 1.3f, 14, 5); m.light(0, 0, 0, 0.8f * p, COLD, clamp(1 - e * 3));
+        point3(m, -1.7f * p, 0.1f, 0, 2.6f * p, 0, 0, 0.19f * p, 0.05f * p, 0.55f, 1, 6, 0, DEEP, EDGE, left);
+        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + 0.4f, up = ease((t - i * 0.4f) / 2.5f), q = (i == 0 ? 0.45f : 1.15f) * p, x = cos(a) * q, z = sin(a) * q, tall = (i % 2 == 0 ? 3.3f : 2.4f) * p * up; horn(m, x, -1.05f, z, x * 0.9f, -1.05f + tall * 0.55f, z * 0.9f, -x * 0.35f, -1.05f + tall, -z * 0.35f, 0.27f * p, up, 5, i, left); }
+        rime(m, 0, -0.96f, 0, 1.8f * p, 0.3f, g, alpha(COLD, 0.85f * left));
+        ripple(m, 0, 0, 0, 1, 0, 0, 1.6f * p, e * 1.5f, EDGE); splinters(m, 0, 0, 0, 1.4f * p, e * 1.3f, 18, 5); m.light(0, 0, 0, p, COLD, clamp(1 - e * 3));
     }
 
     // ------------------------------------------------------------------ Jotunn's Ice Floe

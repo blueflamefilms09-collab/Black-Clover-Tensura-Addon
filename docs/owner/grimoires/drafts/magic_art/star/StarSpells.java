@@ -110,6 +110,14 @@ final class StarSpells extends MagicArt {
     }
     private static void corner(MagicMesh m, float x, float y, float z, float a, float r, int c) { float u = cos(a) * r, v = sin(a) * r; m.node(x + F[3] * u + F[6] * v, y + F[4] * u + F[7] * v, z + F[5] * u + F[8] * v, .5f + .4f * cos(a), .5f + .4f * sin(a), c); }
 
+    /** The edge of a five-pointed star on the ground: dark rim, bright heart. */
+    private static void outline(MagicMesh m, float y, float r, float spin, float w, int rim, int body, int core, float a) {
+        for (int i = 0; i < 10; i++) {
+            float g = -spin + TAU * i / 10, h = -spin + TAU * (i + 1) / 10, q = i % 2 == 0 ? r : r * .4f, o = i % 2 == 0 ? r * .4f : r;
+            line(m, cos(g) * q, y, sin(g) * q, cos(h) * o, y, sin(h) * o, w, rim, body, core, a);
+        }
+    }
+
     /** A see-through pane between four corners. */
     private static void pane(MagicMesh m, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz, int c, int d) {
         m.node(ax, ay, az, .5f, .5f, c); m.node(bx, by, bz, .5f, .5f, c); m.node(dx, dy, dz, .5f, .5f, d); m.node(cx, cy, cz, .5f, .5f, d); m.net(SOFT, false, 2);      // the middle of the soft blot: one even colour that may be thin
@@ -192,26 +200,28 @@ final class StarSpells extends MagicArt {
             m.ribbon(o == 0 ? SOFT : RIBBON, o == 1, 0, .5f);
         }
         for (int w = -1; w < 2; w += 2) {                                             // two fine threads that leave the hand wide apart and meet in the dart
-            for (int i = 0; i <= 10; i++) { float f = i / 10f; m.point(mix(1.9f, x, f), 0, w * 1.9f * sin(PI * (float) Math.sqrt(f)) * born, .2f * sin(PI * clamp(f * .9f + .05f)), alpha(blend(BLUE, WHITE_, f), on * (1 - smooth((t - 10) / 6)))); }
+            for (int i = 0; i <= 10; i++) { float f = i / 10f; m.point(mix(1.9f, x, f), 0, w * 2.5f * sin(PI * (float) Math.sqrt(f)) * born, .34f * sin(PI * clamp(f * .9f + .05f)), alpha(blend(BLUE, WHITE_, f), on * (1 - smooth((t - 10) / 6)))); }
             m.ribbon(RIBBON, false, 0, .5f);
         }
         point3(m, x, 0, 0, 3.2f * s, 0, 0, .44f * s, .7f, .15f, 1, 4, t * .3f, BLUE, WHITE_, 1);
         point3(m, x, 0, 0, -2.2f * s, 0, 0, .44f * s, .7f, .15f, 1, 4, t * .3f, BLUE, SKY, 1);
-        for (int i = 0; i < 4; i++) { float a = t * .3f + i * PI / 2, c = cos(a), d = sin(a); point3(m, x - .2f, c * .18f, d * .18f, -.8f * s, c * 2.0f * s, d * 2.0f * s, .26f * s, .6f, .25f, .35f, 4, a, BLUE, PALE, 1); }
+        for (int i = 0; i < 4; i++) { float a = t * .3f + i * PI / 2, c = cos(a), d = sin(a); point3(m, x - .2f, c * .18f, d * .18f, -.8f * s, c * 2.8f * s, d * 2.8f * s, .42f * s, .6f, .25f, .35f, 4, a, BLUE, PALE, 1); }
+        glint4(m, x + .1f, 0, 0, 1.9f * s, t * .22f, BLUE, WHITE_);
         m.sprite(SPARK, true, x + .2f, 0, 0, (2.0f + .7f * sin(t * 1.9f)) * s, .5f, alpha(WHITE_, .9f * on));
     }
 
     /** The mark it leaves: four diamonds close on the foe and a tall twinkle hangs over its head while it glows. */
     private void twinkleMark(MagicMesh m, float t, float dur, float p) {
-        float on = 1 - smooth((t - dur + 6) / 6), close = ease(t / 7), d = mix(3.0f, 1.25f, close) * p;
+        float on = 1 - smooth((t - dur + 6) / 6), close = ease(t / 7), d = mix(3.4f, 1.7f, close) * p;
         m.sprite(SPARK, true, 0, 0, 0, 3.4f * p * (1 - smooth(t / 9)), .1f, WHITE_);
         m.wave(0, -.9f, 0, 0, 1, 0, 2.4f * p, clamp(t / 12), SKY);
         for (int i = 0; i < 4; i++) {
-            float a = i * PI / 2 + PI / 4 + t * .06f, c = cos(a), s = sin(a), x = c * d, z = s * d, l = .75f * p * on;
-            point3(m, x, 0, z, -c * l, 0, -s * l, .22f * p * on, .04f, .3f, .6f, 4, 0, BLUE, PALE, on);
-            point3(m, x, 0, z, c * l * .55f, 0, s * l * .55f, .22f * p * on, .04f, .3f, .6f, 4, 0, BLUE, SKY, on);
+            float a = i * PI / 2 + PI / 4 + t * .06f, c = cos(a), s = sin(a), x = c * d, z = s * d, l = 1.2f * p * on;
+            point3(m, x, 0, z, -c * l, 0, -s * l, .38f * p * on, .04f, .3f, .6f, 4, 0, BLUE, PALE, on);
+            point3(m, x, 0, z, c * l * .55f, 0, s * l * .55f, .38f * p * on, .04f, .3f, .6f, 4, 0, BLUE, SKY, on);
         }
-        float hi = 2.0f * p + .08f * sin(t * .5f), big = (1.7f + .25f * sin(t * .9f)) * p * close * on;
+        float hi = 2.6f * p + .08f * sin(t * .5f), big = (2.5f + .3f * sin(t * .9f)) * p * close * on;
+        line(m, 0, .9f, 0, 0, hi - big * .5f, 0, .09f * on, NAVY, SKY, WHITE_, close);
         m.facing(0, hi, 0, MARK);
         for (int i = 0; i < 4; i++) {
             float a = i * PI / 2, l = i % 2 == 0 ? big : big * .62f, c = cos(a), s = sin(a);
@@ -235,7 +245,7 @@ final class StarSpells extends MagicArt {
         for (int i = 1; i <= 4; i++) {
             float f = i / 5f; if (f > go) continue;
             int k = Math.round(f / go * (n - 1));
-            float x = X[k], y = Y[k], z = Z[k], r = (.6f + .1f * sin(t * .6f + i)) * end;
+            float x = X[k], y = Y[k], z = Z[k], r = (.85f + .1f * sin(t * .6f + i)) * end;
             pip(m, x, y, z, r, t * .2f + i, DEEP, GOLD, PALE); m.sprite(SPARK, true, x, y, z, r * 2, i, alpha(PALE, .5f * end));
         }
         if (t < 3) return;
@@ -251,6 +261,12 @@ final class StarSpells extends MagicArt {
             float a = TAU * i / 5 + .5f, q = rad * 1.12f + 2.2f * fly, x = len + cos(a) * q, z = sin(a) * q, y = -.55f + .28f * i + 1.2f * fly;
             fig(m, GOLD_STAR, x, y, z, .044f * ease((t - 4) / 3) * end, t * .15f * fly + i);
             m.sprite(SPARK, true, x, y, z, 1.6f * (1 - lock) * smooth((t - 9) / 2), i, alpha(WHITE_, end));
+        }
+        float high = ease((t - 7) / 5) * end;                                          // the seal over the foe's head, seen past your own
+        if (high > .02f) {
+            line(m, len, .7f, 0, len, 2.9f, 0, .1f, DEEP, GOLD, WHITE_, high);
+            fig(m, GOLD_STAR, len, 2.9f, 0, .12f * high, t * .1f);
+            m.sprite(SPARK, true, len, 2.9f, 0, 2.4f * high, -t * .1f, alpha(PALE, .6f * end));
         }
         m.sign(SOFT, false, len, -1.45f, 0, 0, 1, 0, 1.9f * wrap, 0, alpha(NAVY, .5f * end));
         flat(m, len, -1.42f, 0, 0, 1, 0, 1.7f * ease((t - 8) / 5), t * .03f, alpha(PALE, .7f * end), alpha(GOLD, .5f * end), false);
@@ -311,11 +327,11 @@ final class StarSpells extends MagicArt {
         float grow = ease(t / 5), fly = smooth((t - 9) / (dur - 9)), r = 2.4f * p * grow * (1 + .6f * fly), a = 1 - fly;
         for (int i = 0; i < 5; i++) {
             float g = TAU * i / 5 + 1.571f + t * .03f, h = TAU * (i + 2) / 5 + 1.571f + t * .03f;
-            line(m, 0, sin(g) * r, cos(g) * r, 0, sin(h) * r, cos(h) * r, .2f, NAVY, BLUE, WHITE_, a);
-            pip(m, 0, sin(g) * r, cos(g) * r, .65f * p * a, g, DEEP, GOLD, WHITE_);
+            line(m, 0, .8f + sin(g) * r, cos(g) * r, 0, .8f + sin(h) * r, cos(h) * r, .32f, NAVY, BLUE, WHITE_, a);
+            pip(m, 0, .8f + sin(g) * r, cos(g) * r, .65f * p * a, g, DEEP, GOLD, WHITE_);
         }
         m.sprite(SPARK, true, 0, 0, 0, 2.2f * p * clamp(1 - t / 8), 0, WHITE_);
-        flat(m, -.05f, 0, 0, 1, 0, 0, r * .55f, -t * .05f, alpha(PALE, .9f * a), alpha(DEEP, a), true);
+        flat(m, -.05f, .8f, 0, 1, 0, 0, r * .55f, -t * .05f, alpha(PALE, .9f * a), alpha(DEEP, a), true);
     }
 
     /** Comet: a great lump of star rock wrapped in blue-white light, dragging three tails; ice rings at the hand. */
@@ -362,6 +378,11 @@ final class StarSpells extends MagicArt {
         float in = ease(t / 9), on = in * (1 - smooth((t - dur + 10) / 10)), r = 1.95f * (0.4f + 0.6f * in) * (1 + 1.2f * smooth((t - dur + 10) / 10));
         if (on <= 0.01f) return;
         float spin = t * .055f + 3 * (1 - in);
+        for (int i = 0; i < 3; i++) {                                                  // the crown, seen over the head
+            float a = -spin * 1.6f + TAU * i / 3, b = a + TAU / 3;
+            line(m, cos(a) * 1.3f, 2.0f, sin(a) * 1.3f, cos(b) * 1.3f, 2.0f, sin(b) * 1.3f, .05f, DEEP, GOLD, WHITE_, on);
+            fig(m, GOLD_STAR, cos(a) * 1.3f, 2.0f, sin(a) * 1.3f, .05f * on, t * .1f + i);
+        }
         flat(m, 0, -.97f, 0, 0, 1, 0, r * 1.15f, -spin * .5f, alpha(PALE, .25f * on), alpha(GOLD, .8f * on), false);
         for (int i = 0; i < 5; i++) {
             float a = spin + TAU * i / 5, b = a + TAU / 5, mid = a + TAU / 10;
@@ -393,18 +414,20 @@ final class StarSpells extends MagicArt {
             return;
         }
         float h = t - 6, e = ease(h / 8), R = r * (.3f + .7f * e);
-        flat(m, 0, .05f, 0, 0, 1, 0, R * 1.08f, h * .02f, alpha(GOLD, .5f * fade), alpha(RED, .9f * fade), false);
-        flat(m, 0, .09f, 0, 0, 1, 0, R * .75f, h * .02f + TAU / 10, alpha(PALE, .7f * fade), alpha(ORANGE, .95f * fade), false);
+        flat(m, 0, .05f, 0, 0, 1, 0, R * 1.08f, h * .02f, alpha(GOLD, .1f * fade), alpha(RED, .35f * fade), false);
+        outline(m, .12f, R * 1.08f, h * .02f, .11f, 0xFF7A1204, ORANGE, PALE, fade);
+        flat(m, 0, .09f, 0, 0, 1, 0, R * .6f, h * .02f + TAU / 10, alpha(PALE, .35f * fade), alpha(ORANGE, .5f * fade), false);
+        outline(m, .18f, R * .6f, h * .02f + TAU / 10, .09f, 0xFF8A3A04, GOLD, WHITE_, fade);
         m.wave(0, .3f, 0, 0, 1, 0, r * 1.15f, clamp(h / 12), GOLD); m.wave(0, .6f, 0, 0, 1, 0, r, clamp((h - 1) / 12), PALE);
         for (int i = 0, n = m.some(12, 8); i < n; i++) {                               // the crown of spikes that runs out
-            float a = i * TAU / n + .26f, q = R * (i % 2 == 0 ? .92f : .68f), high = (i % 2 == 0 ? 3.6f : 2.4f) * e * fade + .02f, x = cos(a) * q, z = sin(a) * q;
-            point3(m, x, 0, z, cos(a) * high * .7f, high, sin(a) * high * .7f, .24f * fade + .01f, 1.2f, .75f, 1, 4, a, 0xFFC83A08, 0xFFFFC22E, fade);
+            float a = i * TAU / n + .26f, q = R * (i % 2 == 0 ? .92f : .68f), high = (i % 2 == 0 ? 3.2f : 2.2f) * e * fade + .02f, x = cos(a) * q, z = sin(a) * q;
+            point3(m, x, 0, z, cos(a) * high * .7f, high, sin(a) * high * .7f, .24f * fade + .01f, 1.2f, .75f, 1, 4, a, 0xFFC0380A, 0xFFFFD24A, fade);
             float tx = x + cos(a) * high * .7f, tz = z + sin(a) * high * .7f;
             m.streak(RIBBON, true, x, .2f, z, tx - x, high - .2f, tz - z, .09f, alpha(GOLD, 0), alpha(WHITE_, fade));
             pip(m, tx, high, tz, .5f * fade, i + h * .25f, DEEP, GOLD, WHITE_);
         }
         for (int i = 0, n = m.some(16, 8); i < n; i++) {                               // rays out of the heart
-            float a = i * 2.4f, up = .15f + .75f * rnd(i, 9), d = R * (.75f + .3f * rnd(i, 8)), dx = cos(a) * (1 - up * .4f), dz = sin(a) * (1 - up * .4f), from = Math.max(3f, d * .55f);
+            float a = i * 2.4f, up = .45f + .5f * rnd(i, 9), d = R * (.6f + .25f * rnd(i, 8)), dx = cos(a) * (1 - up * .4f), dz = sin(a) * (1 - up * .4f), from = Math.max(3f, d * .55f);
             m.streak(RIBBON, true, dx * from, 1.1f + up * from, dz * from, dx * (d - from), up * (d - from), dz * (d - from), .16f * fade, alpha(ORANGE, 0), alpha(PALE, fade));
             pip(m, dx * d, 1.1f + up * d, dz * d, .5f * fade, a + h * .3f, ORANGE, GOLD, WHITE_);
         }
@@ -511,21 +534,21 @@ final class StarSpells extends MagicArt {
         float mouth = ease(t / 3) * on, spin = t * .22f;
         for (int i = 0; i < 5; i++) {
             float a = spin + TAU * i / 5, b = spin + TAU * (i + 2) / 5;
-            line(m, 1.9f, sin(a) * 1.5f * mouth, cos(a) * 1.5f * mouth, 1.9f, sin(b) * 1.5f * mouth, cos(b) * 1.5f * mouth, .05f, DEEP, GOLD, WHITE_, on);
+            line(m, 1.9f, sin(a) * 1.5f * mouth, cos(a) * 1.5f * mouth, 1.9f, sin(b) * 1.5f * mouth, cos(b) * 1.5f * mouth, .12f, DEEP, GOLD, WHITE_, on);
         }
         if (t < 1 || w <= 0.02f) return;
         for (int o = 0; o < 2; o++) {
-            float rr = (o == 0 ? .7f : .4f) * w;
+            float rr = (o == 0 ? .85f : .5f) * w;
             m.ring(0, .02f, alpha(PALE, on)); m.ring(1f, rr, alpha(o == 0 ? GOLD : WHITE_, o == 0 ? .85f : 1)); m.ring(reach - 2.1f, rr, alpha(o == 0 ? GOLD : WHITE_, o == 0 ? .85f : 1)); m.ring(reach - 1.9f, .02f, alpha(PALE, .5f * on));
             m.turned(o == 0 ? MOON : RIBBON, o != 0, 1.9f, 0, 0, 1, 0, 0, 5, 1, 3, -t * .2f, t * .05f * (o == 0 ? 1 : -1), .3f, o == 0 ? RIM : EVEN);
         }
         for (int k = 0; k < 2; k++) {
-            for (int i = 0; i <= 14; i++) { float f = i / 14f, x = mix(1.9f, reach, f), a = x * .85f - t * .9f + k * PI; m.point(x, sin(a) * 1.05f * w, cos(a) * 1.05f * w, .1f * w, alpha(SKY, on)); }
+            for (int i = 0; i <= 14; i++) { float f = i / 14f, x = mix(1.9f, reach, f), a = x * .85f - t * .9f + k * PI; m.point(x, sin(a) * 1.6f * w, cos(a) * 1.6f * w, .2f * w, alpha(SKY, on)); }
             m.ribbon(RIBBON, true, 0, .5f);
         }
         for (int i = 0, n = m.some(5, 3); i < n; i++) {                                // the star rings that travel
             float f = frac(t * .09f + i / (float) n), x = mix(2.5f, reach, f);
-            flat(m, x, 0, 0, 1, 0, 0, (1.35f - .2f * f) * w, t * .1f + i, alpha(PALE, .1f * on), alpha(GOLD, .9f * on), false);
+            flat(m, x, 0, 0, 1, 0, 0, (2.1f - .3f * f) * w, t * .1f + i, alpha(PALE, .1f * on), alpha(GOLD, .9f * on), false);
         }
         fig(m, GOLD_STAR, reach, 0, 0, .1f * on * ease((t - 3) / 3), t * .3f);
         m.sprite(SPARK, true, reach, 0, 0, 3f * on, -t * .1f, alpha(PALE, .9f));
@@ -588,14 +611,14 @@ final class StarSpells extends MagicArt {
     /** Meteor Swarm, one strike: the trail of fire still hangs in the air, the star rock sits in a burning crater, stones and smoke fly. */
     private void meteor(MagicMesh m, float t, float dur, float r) {
         float k = t / dur, fade = 1 - smooth((t - dur + 7) / 7), up = ease(t / 3);
-        float tail = 1 - smooth(t / 9);
+        float tail = 1 - smooth(t / 14);
         for (int o = 0; o < 2 && tail > 0; o++) { m.point(0, .5f, 0, (o == 0 ? 1.2f : .45f), alpha(o == 0 ? RED : PALE, tail)); m.point(3, 5.5f, 0, (o == 0 ? .8f : .25f), alpha(o == 0 ? ORANGE : GOLD, .8f * tail)); m.point(6, 10.5f, 0, .05f, alpha(RED, 0)); m.ribbon(o == 0 ? FLAME : RIBBON, o == 1, 2, -t * .15f); }
         m.sign(SOFT, false, 0, .03f, 0, 0, 1, 0, r * 1.25f, 0, alpha(INK, .75f * fade));
         m.sign(CRACK, false, 0, .06f, 0, 0, 1, 0, r * 1.25f, .7f, alpha(INK, fade));
         flat(m, 0, .09f, 0, 0, 1, 0, r * up, .2f, alpha(PALE, fade * (1 - k)), alpha(RED, .9f * fade), false);
         for (int i = 0; i < 9; i++) { float a = i * .698f, q = r * .8f * up; stone(m, cos(a) * q, .15f + .2f * (i % 2), sin(a) * q, (.2f + .1f * (i % 3)) * fade * up, a, .5f, 0xFF241820, 0xFF8A5A4C); }
         if (fade > 0) { PaintFigure.rest(); EMBER.draw(m, 0, mix(1.4f, .7f, ease(t / 6)), 0, .1f * fade * up, t * .02f + .5f, .7f, -99, 99, .1f, 0xFFFFFFFF); }
-        for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = i * 2.4f + .5f, q = r * .5f; tongue(m, cos(a) * q, sin(a) * q, (2.2f - .2f * i) * up * fade, .5f, t, i * 5, i % 2 == 0 ? GOLD : ORANGE, RED); }
+        for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = i * 2.4f + .5f, q = r * .5f; tongue(m, cos(a) * q, sin(a) * q, (3.8f - .3f * i) * up * fade, .75f, t, i * 5, i % 2 == 0 ? GOLD : ORANGE, RED); }
         for (int i = 0, n = m.some(9, 5); i < n; i++) { float a = i * 2.4f, d = r * 1.6f * ease(k), y = .3f + (8 + 4 * rnd(i, 3)) * k * (1 - k); stone(m, cos(a) * d, y, sin(a) * d, .15f * (1 - k), t * .5f + i, i, 0xFF241820, 0xFFC87848); m.streak(SPARK, true, cos(a) * d, y, sin(a) * d, -cos(a) * .7f, -.8f * (1 - 2 * k), -sin(a) * .7f, .12f * (1 - k), ORANGE, alpha(RED, 0)); }
         for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = i * .9f, q = r * (.3f + .8f * ease(k)); m.billow(SMOKE, false, cos(a) * q, .5f + 1.4f * k, sin(a) * q, .9f + .6f * k, i, 1, 0, alpha(0xFF3A2A30, .6f * smooth(t / 3) * fade)); }
         m.wave(0, .25f, 0, 0, 1, 0, r * 1.4f, clamp(t / 10), ORANGE);

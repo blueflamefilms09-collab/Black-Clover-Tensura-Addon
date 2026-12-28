@@ -1,36 +1,16 @@
-# FireTwoSpells wiring
+# Flame Magic, second half (class FireTwoSpells). The table of effects is rows.txt.
 
-Class: `FireTwoSpells` (package `com.newuniverse.nusmp.vfx.client.flow`). Figures: `assets/anime_multiverse/paint_figures/fire2_*.txt`, sheet `tex/magic_kit_draft.png` (NAMES.length-1).
+Files: `FireTwoSpells.java`, `assets/anime_multiverse/paint_figures/fire2_*.txt` (lion, lion head, fist, bat, from `models.py`), `tex/magic_kit_draft.png`.
+Bursts sent from the feet are lifted one block by the drawing code. Not drawn: ultimate_fire.
 
-Parts: cast = hand at 0,0,0 along +x, `len` = blocks to the target or end point. zone = ground at y 0 round the caster, +x = his look, `r` = ring radius.
-burst = 0,0,0 is the middle of a body with the ground at y -1, so a burst sent at a feet/ground position must be lifted +1.
-Every cast also sends MAGIC_CIRCLE (castCircle, follows the caster, 24 ticks, book colour). It is left alone; its power is listed in the second column.
-No damage, range or timing changes anywhere. `b.vfx` sends the book colour; Bulls `fx()` sends colour 0.
+## Needs code
+- grand_slam: the burst at each ball's real hit point (the server sends one 18 blocks out, hit or not; the row draws it there).
+- soul_chain_deathmatch: the chain keeps its first two ends while caster and foe move; send both entity ids so it follows them.
 
-| id | every effect the server sends today (shape, from -> to, ticks, power, colour, delay) | what takes its place, what to hide | server additions needed | source |
-|---|---|---|---|---|
-| grand_slam | MAGIC_CIRCLE 1.1 ; FLAMEFX_CAST eye -> eye+look*20, 14t, 1.2*s, book ; FLAME_TRAIL eye -> eye+look*18, 14t, 1.0s ; FLAMEFX_BURST eye+look*18 (-> +1y), 18t, 1.4s, sent whether or not a ball hits ; three bolts 2.0/t, side 0.12, nothing drawn at the hit | cast (14t, len 20) replaces FLAMEFX_CAST (flame bat swung, three seamed fireballs in the server's fan). Hide FLAME_TRAIL and the fixed FLAMEFX_BURST. burst (18t, p 1.05) is for the hit | send the burst at each bolt's real hit point `at` | anibase.net Magna Swing |
-| soul_chain_deathmatch | MAGIC_CIRCLE 1.4 ; FLAMEFX_CAST eye -> target centre, 12t, 1.2 ; CHAIN_FX1 eye -> target centre, 160t, 1.0 ; FLAMEFX_ZONE target feet -> +1y, 40t, 1.3 ; SPIRIT_AURA caster+1 -> +2, 40t, 1.0 | cast (160t, len = distance) replaces CHAIN_FX1 and FLAMEFX_CAST (opening fireball, rune rings, burning chain, two souls). burst (40t, p 1, +1y) replaces FLAMEFX_ZONE. Hide SPIRIT_AURA | the chain is static: send both entity ids so the client can keep its two ends on caster and foe | blackclover.fandom "Magna Swing vs. Dante Zogratis" and File:Soul_Chain_Deathmatch_array (search summaries), comicbook.com spoilers |
-| mereoleona_brachium_barrage | MAGIC_CIRCLE 1.2 ; 4x (delay k*4) FLAME_TRAIL from -> c, 8t, 1.0s, CRIMSON ; FIRE_BURST c -> c+1y, 18t, 1.5s, EMBER, at 16t ; FLAMEFX_ZONE c, 24t, 1.4s, CRIMSON | cast (8-9t, len about 5.4) replaces each FLAME_TRAIL (blazing Minecraft arm punches in). burst (18t, p 1.5) replaces FIRE_BURST. Hide FLAMEFX_ZONE | none | en wiki (search summary: Calidus Brachium fists through Mana Zone) |
-| mereoleona_purgatory | MAGIC_CIRCLE 1.4 ; FLAMEFX_ZONE follow, 400t, 1.1, CRIMSON ; SPIRIT_AURA follow, 400t, 0.88, EMBER ; FIRE_PILLAR pos, 30t, 1.3s, CRIMSON ; FLAMEFX_BURST feet+0.2 -> +1y, 14t, EMBER, power r*0.5, every 100t | zone (follow, 400t, r 3.5*s) replaces FLAMEFX_ZONE (rolling wheel of fire, two circling arms). burst (30t, p 1.3, +1y) replaces FIRE_PILLAR. Hide SPIRIT_AURA and the 100t FLAMEFX_BURST pulses | zone needs the caster's yaw | en wiki name/summary; shape original |
-| mereoleona_purgatory_abyss | MAGIC_CIRCLE 1.8 ; FX_FIRE_ERUPTION pos, 28t, 1.5s, CRIMSON ; FLAMEFX_ZONE follow, 300t, 1.4, CRIMSON ; SPIRIT_AURA follow, 300t, 1.12, EMBER ; FLAMEFX_BURST every 100t | zone (follow, 300t, r 4.5*s) replaces FLAMEFX_ZONE (black-red whirlpool pit with bent fangs). burst (28t, p 1.5, +1y, reaches 7 blocks) replaces FX_FIRE_ERUPTION. Hide SPIRIT_AURA and pulses | none | name only; shape original |
-| mereoleona_hellfire_incarnate | MAGIC_CIRCLE 2.0 ; FX_FIRE_ERUPTION pos, 34t, 2.0s, CRIMSON ; FIRE_PILLAR pos, 40t, 2.0s, LEO_GOLD ; FLAMEFX_ZONE follow, 240t, 1.8, CRIMSON ; SPIRIT_AURA follow, 240t, 1.44, EMBER ; FLAMEFX_BURST every 100t | zone (follow, 240t, r 6*s) replaces FLAMEFX_ZONE (colossal hellfire lion head over her, six pillars). burst (34t, p 2, +1y, reaches 9 blocks) replaces FX_FIRE_ERUPTION. Hide FIRE_PILLAR, SPIRIT_AURA and pulses | zone needs the caster's yaw (the lion looks about relative to +x) | name only; shape original |
-| leopold_deep_spiral_flame | MAGIC_CIRCLE 1.3 ; 4x FIRE_SPIRAL base (pos+1.1) -> 9*s blocks at 45+90k degrees, 22t, 1.4s (first book colour, others LEO_RED) ; FIRE_BURST pos -> +1y, 18t, 1.2s, LEO_GOLD | cast (22t, len 9) replaces each FIRE_SPIRAL (twin-strand fire drill). burst (18t, p 1.2, +1y) replaces FIRE_BURST (four-seed spiral formula) | none | anibase.net fr Leopold Vermillion |
-| leopold_crimson_eruption | MAGIC_CIRCLE 1.6 ; FLAMEFX_ZONE c, 30t, power r (7*s), LEO_RED ; at 24t: FX_FIRE_ERUPTION c, 30t, r*0.3, LEO_RED ; FIRE_PILLAR c, 36t, r*0.3, LEO_GOLD ; FLAMEFX_BURST c, 24t, r*0.4, EMBER | zone (30t, r 7) replaces FLAMEFX_ZONE (formula being written, rim catching fire). burst (36t, p 2.1, c+1y) replaces FX_FIRE_ERUPTION. Hide FIRE_PILLAR and FLAMEFX_BURST | none | anibase.net fr Leopold Vermillion |
-| flame_rope_binding_formation | MAGIC_CIRCLE 0.7 ; FLAME_TRAIL eye -> target centre, controlTicks(t,60) (60t at most), 1.0, book | cast (that tick count, len = distance) replaces FLAME_TRAIL (braided rope that coils round the foe) | none (a moving foe would need its entity id) | ja wiki summary (search result) |
-| gamblers_base_run | MAGIC_CIRCLE 0.6 ; FLAME_TRAIL from+1y -> dest+1y, 12t, 1.0 ; the caster is moved | cast (12-14t, len 8) replaces FLAME_TRAIL (burning footprints, leg streaks, a blazing base at the end) | none | ja wiki summary (search result) |
-| cinder_jab | MAGIC_CIRCLE 0.6 ; FIRE_BURST eye -> eye+look*4*s, 14t, r/4 | cast (14t, len 4) replaces FIRE_BURST (short cone with coal chips) | none | original (docs/magic/pages15_batch1.md) |
-| prison_kill_buckshot | MAGIC_CIRCLE 0.9 ; 5x FLAME_TRAIL start -> target centre or start+d*20, 14t, 0.6 ; bolts 1.8/t ; MAGIC_CIRCLE_EXPLOSION 0.35 at each hit | cast (14t) replaces each FLAME_TRAIL (curving fireball with pellets; the bow is picked from len). burst (20t, p 1) replaces MAGIC_CIRCLE_EXPLOSION (cage of fire slams, then blows) | burst at the hit point | blackclover.fandom "Prison Kill Buckshot" (search summary) |
-| smoulder_veil | MAGIC_CIRCLE 1.0 ; SPIRIT_AURA follow self, 200t, book | zone (follow, 200t) replaces SPIRIT_AURA (turning curtain of coals and dim flame) | none | original |
-| purgatory_cremation | MAGIC_CIRCLE 1.0 ; MAGIC_CIRCLE at c, 100t, r/1.6, dimmed colour ; FIRE_WILD at caster pos every 20t, 26t, r/3 | zone (100t, r 5, follow) replaces the second MAGIC_CIRCLE and the repeated FIRE_WILD (three furnace rings going red -> gold -> white, one pulse a second) | send one following zone instead of the pulses | en wiki summary (search result) |
-| flame_lightning_explosive_cannon | MAGIC_CIRCLE 0.8 ; FIRE_SPEAR eye -> end (18 blocks), 18t, 1.2 | cast (18t, len 18) replaces FIRE_SPEAR (fat beam wound with blue lightning, blast at the end) | none | en wiki summary (Magna and Luck union attack) |
-| excelitius_leonum | MAGIC_CIRCLE ; 4x FIRE_LION start -> target, 14t, 0.6 ; MAGIC_CIRCLE_EXPLOSION at each hit | cast (14t) replaces each FIRE_LION (blocky flame lion running). burst (20t, p 1) replaces MAGIC_CIRCLE_EXPLOSION (three claw rakes) | burst at the hit point | manga ch. 371 summary (sportskeeda), unconfirmed |
-| purgatory_flame_burial | MAGIC_CIRCLE ; SPIRIT_AURA follow self, 300t, book | zone (follow, 300t) replaces SPIRIT_AURA (tight flame wrap, two blazing gauntlets) | zone needs the caster's yaw | en wiki summary (search result) |
+## Sources
+anibase.net (Magna Swing; fr Leopold Vermillion), blackclover.fandom search summaries (Soul Chain Deathmatch, Prison Kill Buckshot), en and ja wiki search summaries,
+manga ch. 371 summary (Excelitius Leonum, unconfirmed), docs/magic/pages15_batch1.md (original pages). Purgatory forms and Hellfire Incarnate: names only, shapes are our own.
 
-Not drawn: ultimate_fire (another system). No worn-armour aura is sent for Mereoleona beyond SPIRIT_AURA, so none was drawn.
-The blackclover.fandom Mereoleona page could not be fetched (HTTP 402); nothing detailed was found for Purgatory's forms or Hellfire Incarnate.
-
-## Seen in the server code
-- grand_slam: a burst is always sent 18 blocks out, and nothing is sent where a ball actually hits.
-- soul_chain_deathmatch: the chain effect is static while both ends move.
-- Bursts are sent at feet or ground positions in several places; lift them +1 y as noted above.
+## Not happy with
+- From straight behind, the far halves of the flame rope, the soul chain and the four-way spiral are hidden by the caster.
+- Purgatory's burst and Abyss's whirlpool fill the caster's own view for their first second.

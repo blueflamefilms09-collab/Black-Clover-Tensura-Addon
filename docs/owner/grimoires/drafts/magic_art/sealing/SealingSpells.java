@@ -25,9 +25,8 @@ final class SealingSpells extends MagicArt {
 
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         colours();
-        if (t < 0 || t >= dur) return spell == 1 || spell == 2 || spell == 3 || spell == 6 || spell == 7 || spell == 9 || spell == 10 || spell == 14;
+        if (t < 0 || t >= dur) return spell == 2 || spell == 3 || spell == 6 || spell == 7 || spell == 9 || spell == 10 || spell == 14;
         switch (spell) {
-            case 1 -> grandCast(m, t, dur);
             case 2 -> chainCast(m, t, dur, len);
             case 3 -> trinityCast(m, t, dur, len);
             case 6 -> stampCast(m, t, dur, len);
@@ -66,9 +65,10 @@ final class SealingSpells extends MagicArt {
 
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         colours();
-        if (spell != 5 && spell != 6 && spell != 7) return false;
+        if (spell != 1 && spell != 5 && spell != 6 && spell != 7) return false;
         if (t < 0 || t >= dur) return true;
         switch (spell) {
+            case 1 -> grandWave(m, t, dur);
             case 5 -> freed(m, t, dur, p);
             case 6 -> stampHit(m, t, dur, p);
             default -> needleHit(m, t, dur, p);
@@ -147,8 +147,8 @@ final class SealingSpells extends MagicArt {
     }
 
     // ------------------------------------------------------------------ Grand Seal: a ring of script rushes over the ground, a box shuts on every foe
-    private static void grandCast(MagicMesh m, float t, float dur) {
-        float u = t / dur, y = -1.45f, left = 1 - smooth((u - 0.65f) / 0.35f), r = mix(0.8f, 6, ease(u * 1.25f));
+    private static void grandWave(MagicMesh m, float t, float dur) {      // round the caster: his middle at 0, the ground one block under
+        float u = t / dur, y = -0.98f, left = 1 - smooth((u - 0.65f) / 0.35f), r = mix(0.8f, 6, ease(u * 1.25f));
         script(m, y + 0.22f, r, 0.22f, t * 0.05f, left, 0.5f);
         hoop(m, 0, y + 0.06f, 0, 0, 1, 0, r + 0.32f, 0.06f, 0.05f, 0, 48, BRONZE, BRASS, left);
         m.sigil(SIGIL_SEAL, 0, y + 0.05f, 0, 0, 1, 0, Math.min(3.2f, r), t * 0.08f, 0.02f, clamp(u * 3), smooth((u - 0.7f) / 0.3f), GOLD, alpha(CREAM, 0.95f));
@@ -179,17 +179,18 @@ final class SealingSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Sealing Chains: chains fly from both sides of the caster; pins, seals and slips on the bound one
     private static void chainCast(MagicMesh m, float t, float dur, float len) {
-        float u = t / dur, go = ease(u * 1.5f), left = 1 - smooth((u - 0.7f) / 0.3f);
+        float u = t / dur, go = ease(u * 1.5f), left = 1 - smooth((u - 0.7f) / 0.3f); len = Math.min(len, 9);
+        if (u < 0.6f) ripple(m, 1.8f, -0.2f, 0, 1, 0, 0, 2.6f, u / 0.6f, GOLD);
         for (int s = -1; s <= 1; s += 2) {
             for (int i = 0; i < 24; i++) {
                 float f = i / 23f * go, bow = sin(PI * f);
-                X[i] = mix(0.9f, len, f); Y[i] = -0.45f + 0.45f * f + bow * 0.35f + 0.16f * sin(f * 14 + t * 1.6f + s) * (1 - f); Z[i] = s * (1.0f * (1 - f) + 1.9f * bow);
+                X[i] = mix(0.9f, len, f); Y[i] = -0.45f + 0.45f * f + bow * 1.9f + 0.16f * sin(f * 14 + t * 1.6f + s) * (1 - f); Z[i] = s * (1.3f * (1 - f) + 2.6f * bow);
             }
             float hx = X[23], hy = Y[23], hz = Z[23], dx = hx - X[22], dy = hy - Y[22], dz = hz - Z[22], k = 1 / Math.max(1e-4f, len(dx, dy, dz));
             for (int i = 0; i < 24; i += 2) m.point(X[i], Y[i], Z[i], 0.3f, alpha(AMBER, 0.5f * left * i / 23f)); m.ribbon(SOFT, true, 0, 0.5f);
-            chain(m, 24, 1.15f, 30, BRONZE, BRASS, CREAM, frac(t * 0.08f), 0.25f, left);
-            point3(m, hx, hy, hz, dx * k * 0.8f, dy * k * 0.8f, dz * k * 0.8f, 0.24f, 0.1f, 0.3f, 0.55f, 4, t * 0.3f, BRONZE, CREAM, left);
-            plate(m, 1.6f, -0.45f, s * 1.45f, 1, 0, -s * 0.3f, 0.5f * ease(u * 4), t * 0.2f * s, left, 0.3f);
+            chain(m, 24, 2.0f, 24, BRONZE, BRASS, CREAM, frac(t * 0.08f), 0.3f, left);
+            point3(m, hx, hy, hz, dx * k * 1.3f, dy * k * 1.3f, dz * k * 1.3f, 0.45f, 0.18f, 0.3f, 0.55f, 4, t * 0.3f, BRONZE, CREAM, left);
+            plate(m, 1.6f, -0.3f, s * 2.0f, 1, 0, -s * 0.3f, 1.0f * ease(u * 4), t * 0.2f * s, left, 0.3f);
         }
     }
     private static void chains(MagicMesh m, float t, float dur, float p) {
@@ -253,13 +254,17 @@ final class SealingSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Trinity Seal: three seals fly in, boxes crush, the mana stands out as crystal
     private static void trinityCast(MagicMesh m, float t, float dur, float len) {
-        float u = t / dur, go = ease(u * 1.4f), left = 1 - smooth((u - 0.7f) / 0.3f), x = mix(1.8f, Math.max(1.8f, len - 0.6f), go);
+        float u = t / dur, go = ease(u * 0.95f), left = 1 - smooth((u - 0.8f) / 0.2f), far = Math.min(9, Math.max(2.4f, len - 0.6f)), x = mix(2.4f, far, go), R = mix(2.3f, 1.35f, go * go);
+        if (u < 0.5f) { float e = u * 2; ripple(m, 2.4f, 0.1f, 0, 1, 0, 0, 3.0f, e, CREAM); sparks(m, 2.4f, 0.1f, 0, 2.2f, e, 18, 61, CREAM, AMBER); }
         for (int k = 0; k < 3; k++) {
-            float a = PI / 2 + TAU * k / 3 + go * 2.4f, R = mix(2.0f, 1.25f, go * go), y = 0.1f + sin(a) * R, z = cos(a) * R;
-            for (int i = 0; i <= 8; i++) { float f = i / 8f, g = go * f, b = PI / 2 + TAU * k / 3 + g * 2.4f, q = mix(2.0f, 1.25f, g * g); m.point(mix(0.8f, x, f), 0.1f + sin(b) * q, cos(b) * q, 0.16f * f, alpha(AMBER, left * f)); } m.ribbon(RIBBON, true, 0, 0.5f);
-            plate(m, x, y, z, 1, 0, 0, 0.85f * ease(u * 5), t * 0.25f, left, 0.35f);
+            float a = PI / 2 + TAU * k / 3 + go * 1.6f, y = 0.1f + sin(a) * R, z = cos(a) * R;
+            for (int i = 0; i <= 8; i++) { float f = i / 8f, g = go * f, b = PI / 2 + TAU * k / 3 + g * 1.6f, q = mix(2.3f, 1.35f, g * g); m.point(mix(1.2f, x, f), 0.1f + sin(b) * q, cos(b) * q, 0.34f * f, alpha(AMBER, left * f)); } m.ribbon(RIBBON, false, 0, 0.5f);
+            plate(m, x, y, z, 1, 0, 0, 1.15f * ease(u * 4 + 0.35f), t * 0.25f, left, 0.35f);
         }
-        float xx = x + 0.1f; for (int k = 0; k <= 3; k++) { float a = PI / 2 + TAU * k / 3 + go * 2.4f, R = mix(2.0f, 1.25f, go * go); m.point(xx, 0.1f + sin(a) * R, cos(a) * R, 0.05f, alpha(CREAM, left)); } m.ribbon(RIBBON, true, 0, 0.5f);
+        for (int w = 0; w < 2; w++) {       // the triangle of light between the three: a broad amber band, a bright core
+            for (int k = 0; k <= 3; k++) { float a = PI / 2 + TAU * k / 3 + go * 1.6f; m.point(x + 0.08f + 0.04f * w, 0.1f + sin(a) * R, cos(a) * R, w == 0 ? 0.2f : 0.07f, alpha(w == 0 ? AMBER : CREAM, left)); }
+            m.ribbon(RIBBON, w == 1, 0, 0.5f);
+        }
     }
     private static void trinity(MagicMesh m, float t, float dur, float p) {
         float hit = 24, h = t - hit;
@@ -364,13 +369,17 @@ final class SealingSpells extends MagicArt {
     }
     /** An ally freed: a small lock over the head opens, a ring of bond breaks away. */
     private static void freed(MagicMesh m, float t, float dur, float p) {
-        float u = t / dur, left = 1 - smooth((u - 0.7f) / 0.3f), sprung = ease((u - 0.3f) / 0.15f), y = 1.45f + 0.25f * sprung;
-        float on = smooth(u * 6) * left;
-        m.halo(0, y, 0, 0.4f, 0.8f * p, alpha(AMBER, 0.45f * on));
-        SealFlow.lock(m, 0, y, 0, 0.38f * p * on, u < 0.3f ? 0.2f * sin(t * 2.4f) : 0, sprung, on, 0.35f + 0.6f * sprung);
-        float b = clamp((u - 0.3f) / 0.7f);
-        for (int k = 0; k < 2; k++) hoop(m, 0, -0.1f - 0.75f * b * (1 - k) + 1.2f * b * k, 0, 0.2f * sin(t * 0.2f + k), 1, 0.2f, (0.65f + 1.0f * ease(b)) * p, 0.04f * p, 0.04f * p, t * 0.1f, 24, BRONZE, blend(BRASS, CREAM, 1 - b), left * smooth(u * 6));
-        if (b > 0) { sparks(m, 0, y, 0, 1.2f * p, b, 14, 8, CREAM, AMBER); for (int i = 0; i < 6; i++) { float a = TAU * i / 6; m.streak(SPARK, true, cos(a) * 0.55f * p, -0.9f + 2.2f * ease(b), sin(a) * 0.55f * p, 0, 0.5f, 0, 0.07f, alpha(AMBER, 0), alpha(CREAM, left * (1 - b))); } }
+        float u = t / dur, left = 1 - smooth((u - 0.7f) / 0.3f), sprung = ease((u - 0.3f) / 0.15f), y = 2.1f + 0.5f * sprung;
+        float on = smooth(u * 6) * left, b = clamp((u - 0.3f) / 0.7f);
+        m.halo(0, y, 0, 0.7f, 1.6f * p, alpha(AMBER, 0.5f * on));
+        SealFlow.lock(m, 0, y, 0, 0.85f * p * on, u < 0.3f ? 0.2f * sin(t * 2.4f) : 0, sprung, on, 0.35f + 0.6f * sprung);
+        m.streak(RIBBON, true, 0, -0.9f, 0, 0, 2.6f + 2.4f * sprung, 0, 0.55f * p * (1 - b), alpha(GOLD, 0.75f * on), alpha(CREAM, 0));
+        script(m, -0.82f, 1.5f * p * ease(u * 5), 0.16f, t * 0.05f, left, 0.5f);
+        for (int k = 0; k < 2; k++) hoop(m, 0, -0.1f - 0.75f * b * (1 - k) + 1.2f * b * k, 0, 0.2f * sin(t * 0.2f + k), 1, 0.2f, (0.8f + 1.5f * ease(b)) * p, 0.1f * p, 0.09f * p, t * 0.1f, 24, BRONZE, blend(BRASS, CREAM, 1 - b), left * smooth(u * 6));
+        if (b > 0) {
+            for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = TAU * i / n + 0.3f, d = (0.6f + 1.9f * ease(b)) * p, yy = 0.2f + 1.5f * sin(PI * Math.min(1, b * 0.9f)) * (0.6f + 0.6f * rnd(i, 3)); link(m, cos(a) * d, yy, sin(a) * d, cos(a + t * 0.2f), sin(t * 0.3f + i), sin(a + t * 0.2f), i % 2 == 0, 1.5f * p, BRONZE, BRASS, CREAM, 0.3f, left); }
+            sparks(m, 0, y, 0, 2.0f * p, b, 18, 8, CREAM, AMBER); ripple(m, 0, y, 0, 0, 1, 0, 2.2f * p, b, CREAM);
+        }
     }
 
     // ------------------------------------------------------------------ Sealing Stamp: a brass signet flies face first, then comes down and leaves a square print
@@ -409,38 +418,48 @@ final class SealingSpells extends MagicArt {
         }
     }
 
-    // ------------------------------------------------------------------ Sealing Needles: a long needle of light with a thread through its eye
+    // ------------------------------------------------------------------ Sealing Needles: long needles of light on a red thread; a seal knot is tied over the head
     private static void needle(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float length, float fat, float left) {
-        point3(m, x - dx * length, y - dy * length, z - dz * length, dx * length, dy * length, dz * length, fat, fat * 0.5f, 0.3f, 1, 4, 0.6f, BRONZE, CREAM, left);
-        hoop(m, x - dx * (length + fat * 1.6f), y - dy * (length + fat * 1.6f), z - dz * (length + fat * 1.6f), -dz, 0, dx, fat * 2.1f, fat * 0.55f, fat * 0.45f, 0, 14, BRONZE, BRASS, left);
-        m.streak(RIBBON, true, x - dx * length, y - dy * length, z - dz * length, dx * length * 1.08f, dy * length * 1.08f, dz * length * 1.08f, fat * 0.4f, alpha(AMBER, left * 0.6f), alpha(WHITE, left));
+        float l = len(dx, dy, dz); if (l < 1e-4f || length < 0.05f) return; dx /= l; dy /= l; dz /= l;
+        point3(m, x - dx * length, y - dy * length, z - dz * length, dx * length, dy * length, dz * length, fat, fat * 0.65f, 0.22f, 1, 4, 0.6f, BRONZE, CREAM, left);
+        float fl = Math.max(0.01f, len(dz, 0, dx));
+        hoop(m, x - dx * (length + fat), y - dy * (length + fat), z - dz * (length + fat), -dz / fl, 0, dx / fl, fat * 1.25f, fat * 0.4f, fat * 0.35f, 0, 10, BRONZE, BRASS, left);
+        m.streak(RIBBON, true, x - dx * length, y - dy * length, z - dz * length, dx * length * 1.12f, dy * length * 1.12f, dz * length * 1.12f, fat * 0.55f, alpha(AMBER, left * 0.7f), alpha(WHITE, left));
     }
     private static void needleCast(MagicMesh m, float t, float dur, float len) {
-        float u = t / dur, x = 2.7f + Math.max(0, len - 2.7f) * clamp(u * 1.1f), left = 1 - smooth((u - 0.85f) / 0.15f), bow = sin(PI * clamp(u * 0.82f + 0.12f)), y = -0.1f + 0.75f * bow, z = 1.35f * bow;
-        needle(m, x, y, z, 1, 0, 0, Math.min(x - 2.0f, 2.6f * ease(u * 4 + 0.3f)), 0.26f, left);
-        hoop(m, x - 1.1f, y, z, 1, 0, 0, 0.62f, 0.05f, 0.045f, t * 0.5f, 16, BRONZE, BRASS, left);
-        m.sign(SIGIL_SEAL, true, x - 1.08f, y, z, -1, 0, 0, 0.6f, t * 0.4f, alpha(GOLD, left));
-        float tail = Math.min(x - 1.2f, 6);
-        for (int i = 0; i <= 14; i++) { float f = i / 14f, a = t * 1.1f - f * 9, q = 0.95f * sin(PI * Math.min(1, f + 0.05f)); m.point(x - 2.5f - f * Math.max(0, tail - 2), y + sin(a) * q, z * (1 - 0.6f * f) + cos(a) * q, 0.26f * (1 - 0.6f * f), alpha(f < 0.4f ? CREAM : GOLD, left * (1 - f))); } m.ribbon(RIBBON, true, 0, 0.5f);
-        // two short needles ride beside the long one, so a single bolt reads from behind
-        if (x > 3.6f) for (int k = -1; k <= 1; k += 2) needle(m, x - 0.9f, y + 0.55f * k, z + 0.75f * k, 1, 0, 0, Math.min(x - 3.0f, 1.3f), 0.14f, left);
-        if (u < 0.5f) { float e = u * 2; ripple(m, 2.0f, 0.05f, 0, 1, 0, 0, 1.6f, e, GOLD); }
-        m.light(x, y, z, 0.7f, GOLD, 0.8f * left);
-        for (int k = 0; k < 2; k++) m.streak(SPARK, true, x, y - (k == 0 ? 0.6f : 0), z - (k == 1 ? 0.6f : 0), 0, k == 0 ? 1.2f : 0, k == 1 ? 1.2f : 0, 0.05f, alpha(CREAM, 0), alpha(CREAM, left));
+        float u = t / dur, x = 3.2f + Math.max(0, len - 3.2f) * clamp(u * 1.05f), left = 1 - smooth((u - 0.85f) / 0.15f), bow = sin(PI * clamp(u * 0.82f + 0.12f)), y = 0.05f + 0.8f * bow, z = 1.4f * bow, grow = ease(u * 4 + 0.35f);
+        float swing = smooth((u - 0.2f) / 0.5f), back = 1 - swing;       // they stand in a wide fan over the hand, then swing forward; in flight they keep a splay, so each shows from behind
+        needle(m, x, mix(y + 1.7f, y + 0.55f, swing), z, 0.15f + 0.85f * swing, 0.99f * back + 0.4f * swing, 0, Math.min(x - 0.8f, 3.3f * grow), 0.32f, left);
+        for (int k = -1; k <= 1; k += 2) needle(m, x - 0.6f, mix(y + 0.9f, y - 0.35f, swing), z + mix(2.6f, 1.2f, swing) * k, 0.15f + 0.85f * swing, 0.45f * back - 0.08f * swing, (0.9f * back + 0.55f * swing) * k, Math.min(x - 1.0f, 3.0f * grow), 0.28f, left);
+        float tail = Math.min(x - 1.4f, 7);
+        for (int k = 0; k < 2; k++) {
+            for (int i = 0; i <= 14; i++) { float f = i / 14f, a = t * 1.1f - f * 8 + k * PI, q = 0.75f * sin(PI * Math.min(1, f * 0.9f + 0.1f)); m.point(x - 3.4f - f * Math.max(0, tail - 2), y + sin(a) * q, z * (1 - 0.6f * f) + cos(a) * q, 0.15f * (1 - 0.6f * f), alpha(k == 0 ? BLOOD : GOLD, left * (1 - f))); }
+            m.ribbon(RIBBON, k == 1, 0, 0.5f);
+        }
+        if (u < 0.6f) { float e = u / 0.6f; ripple(m, 2.6f, 0.4f, 0, 1, 0, 0, 3.2f, e, GOLD); plate(m, 2.2f, 0.1f, 0, 1, 0, 0, 0.6f * ease(e * 2), t * 0.3f, 1 - e, 0.4f); }
+        m.light(x, y, z, 0.45f, GOLD, 0.85f * left);
+        for (int k = 0; k < 2; k++) m.streak(SPARK, true, x, y - (k == 0 ? 0.9f : 0), z - (k == 1 ? 0.9f : 0), 0, k == 0 ? 1.8f : 0, k == 1 ? 1.8f : 0, 0.08f, alpha(CREAM, 0), alpha(CREAM, left));
     }
     private static void needleHit(MagicMesh m, float t, float dur, float p) {
-        float left = 1 - smooth((t - dur + 6) / 6), h = t - 3, in = clamp(t / 3);
-        for (int i = 0; i < 4; i++) {
-            float a = TAU * i / 4 + 0.5f, up = i % 2 == 0 ? 0.55f : 0.25f, dx = -cos(a), dz = -sin(a), k = 1 / len(1, up, 0), back = mix(2.0f, 0.12f, in * in) * p;
-            needle(m, -dx * back * k, up * back * k + 0.1f, -dz * back * k, dx * k, -up * k, dz * k, 1.8f * p, 0.17f * p, left);
+        float left = 1 - smooth((t - dur + 5) / 5), h = t - 3, in = clamp(t / 3), top = 2.5f * p;
+        float ex = m.eye(0), ez = m.eye(2), l = Math.max(0.01f, len(ex, 0, ez)); ex /= l; ez /= l;
+        float knot = h < 0 ? 0 : ease(h / 3);
+        for (int i = 0; i < 4; i++) {                  // four needles come down out of the air round the head and stay stuck
+            float a = TAU * i / 4 + 0.75f, dx = -cos(a), dz = -sin(a), up = i % 2 == 0 ? 0.95f : 0.45f, k = 1 / len(1, up, 0), back = mix(2.4f, 0.15f, in * in) * p;
+            float tx = -dx * back * k, ty = up * back * k + 0.15f, tz = -dz * back * k, long_ = 2.3f * p;
+            needle(m, tx, ty, tz, dx * k, -up * k, dz * k, long_, 0.21f * p, left);
+            if (knot > 0) { float bx = tx - dx * k * long_, by = ty + up * k * long_, bz = tz - dz * k * long_;       // the thread from each eye to the knot
+                for (int q = 0; q <= 6; q++) { float f = q / 6f * knot; m.point(mix(bx, 0, f), mix(by, top, f) - 0.45f * p * sin(PI * f), mix(bz, 0, f), 0.075f * p, alpha(BLOOD, left)); } m.ribbon(RIBBON, false, 0, 0.5f); }
         }
         if (h < 0) return;
-        float e = clamp(h / 8);
-        float ex = m.eye(0), ez = m.eye(2), l = Math.max(0.01f, len(ex, 0, ez)); ex /= l; ez /= l;
-        for (int k = 0; k < 2; k++) hoop(m, 0, 0.1f, 0, 0.35f * (k == 0 ? 1 : -1), 1, 0.25f, mix(1.5f, 0.5f, ease(h / 4)) * p, 0.045f * p, 0.045f * p, t * 0.3f * (k == 0 ? 1 : -1), 20, BRONZE, blend(BRASS, CREAM, 1 - e), left);
-        m.light(0, 0.1f, 0, 1.3f * p * (1 - e), GOLD, 0.9f * (1 - e));
-        m.streak(RIBBON, true, 0, -0.9f, 0, 0, 3.8f * p * ease(e * 2), 0, 0.28f * p * (1 - e), alpha(CREAM, 1 - e), alpha(AMBER, 0));
-        ripple(m, 0, 0.1f, 0, ex, 0, ez, 1.9f * p, h / 9, CREAM); sparks(m, 0, 0.1f, 0, 1.4f * p, e, 14, 23, CREAM, AMBER);
+        float e = clamp(h / 9), slam = clamp(1 - h / 5);
+        plate(m, 0, top, 0, ex, 0, ez, 1.05f * p * knot * (1 + 0.3f * slam), t * 0.25f, left, clamp(1 - h / 7));
+        disc(m, 0, -0.9f, 0, 0, 1, 0, 1.7f * p * knot, alpha(DEEP, left * 0.85f), alpha(blend(DEEP, BRONZE, 0.6f), left * 0.85f));
+        m.sign(SIGIL_SEAL, true, 0, -0.84f, 0, 0, 1, 0, 1.75f * p * knot, t * 0.1f, alpha(GOLD, left));
+        for (int k = 0; k < 2; k++) hoop(m, 0, 0.1f, 0, 0.35f * (k == 0 ? 1 : -1), 1, 0.25f, mix(2.0f, 0.65f, ease(h / 4)) * p, 0.07f * p, 0.07f * p, t * 0.3f * (k == 0 ? 1 : -1), 20, BRONZE, blend(BRASS, CREAM, 1 - e), left);
+        m.light(0, top * 0.5f, 0, 1.8f * p * (1 - e), GOLD, 0.9f * (1 - e));
+        m.streak(RIBBON, true, 0, -0.9f, 0, 0, (top + 2.0f * p) * ease(e * 2), 0, 0.42f * p * (1 - e), alpha(CREAM, 1 - e), alpha(AMBER, 0));
+        ripple(m, 0, 0.1f, 0, ex, 0, ez, 2.3f * p, e, CREAM); sparks(m, 0, 0.6f, 0, 2.0f * p, e, 16, 23, CREAM, AMBER);
     }
 
     // ------------------------------------------------------------------ Ward Mark: a foreign chain snaps off, script winds up the skin, shields close on you
@@ -572,7 +591,7 @@ final class SealingSpells extends MagicArt {
             m.sigil(SIGIL_SEAL, 0, 0.1f, 0, 0, 1, 0, r, t * 0.1f, 0.03f, clamp(d * 1.3f), 0, GOLD, alpha(CREAM, 1));
             script(m, 0.3f + 0.5f * d, r * 0.82f, 0.2f, -t * 0.07f, smooth(d * 2), d);
             m.light(0, 0.3f, 0, r * 0.5f * d * d, GOLD, 0.6f * d * d);
-            keyhole(m, mix(0.2f, 2.3f, ease(d * 1.3f)), smooth(d * 3));
+            keyhole(m, mix(0.6f, 3.2f, ease(d * 1.3f)), smooth(d * 3));
             for (int i = 0, n = m.some(24, 10); i < n; i++) { float a = i * 2.4f, k = frac(t * 0.12f + rnd(i, 1)), q = r * (1.1f - k); m.streak(SPARK, true, cos(a) * q, 0.2f, sin(a) * q, -cos(a) * 0.6f, 0.05f, -sin(a) * 0.6f, 0.07f, alpha(AMBER, 0), alpha(CREAM, d * k)); }
             return;
         }
@@ -632,13 +651,16 @@ final class SealingSpells extends MagicArt {
                 if (pulse > 0.02f) m.sprite(SOFT, true, x, 0.6f, z, s * 1.2f, 0, alpha(GOLD, 0.35f * pulse * left));
             }
         }
-        for (int i = 0, n = m.some(20, 8); i < n; i++) { float k = frac(t * 0.03f + rnd(i, 1)), a = i * 2.4f, d = r * (float) Math.sqrt(rnd(i, 2)); m.streak(SPARK, true, cos(a) * d, 0.1f + 1.8f * k, sin(a) * d, 0, 0.18f, 0, 0.05f, alpha(AMBER, 0), alpha(CREAM, left * on * smooth(k * 5) * (1 - k))); }
+        for (int i = 0; i < 5; i++) { float a = TAU * i / 5 + t * 0.012f, up = ease((t - 2 - i) / 6), y = -0.2f + 2.4f * up + 0.12f * sin(t * 0.2f + i);
+            slip(m, cos(a) * r, y, sin(a) * r, PI / 2 - a, 0.12f * sin(t * 0.25f + i), 1.7f, left * up);
+            m.streak(RIBBON, true, cos(a) * r, 0.1f, sin(a) * r, 0, y - 0.4f, 0, 0.13f, alpha(GOLD, left * up), alpha(AMBER, 0)); }
+        for (int i = 0, n = m.some(12, 6); i < n; i++) { float k = frac(t * 0.03f + rnd(i, 1)), a = i * 2.4f, d = r * (float) Math.sqrt(rnd(i, 2)); m.streak(SPARK, true, cos(a) * d, 0.1f + 1.8f * k, sin(a) * d, 0, 0.18f, 0, 0.05f, alpha(AMBER, 0), alpha(CREAM, left * on * smooth(k * 5) * (1 - k))); }
     }
 
     // ------------------------------------------------------------------ Pillars of Seal: square pillars with script on them shoot out of the ground one after another
     private static void pillar(MagicMesh m, float x, float ground, float z, float t, float dur, float spin) {
         if (t < 0 || t >= dur) return;
-        float left = 1 - smooth((t - dur + 6) / 6), rise = ease(t / 4), over = 1 + 0.1f * sin(PI * clamp((t - 2) / 5)), h = 3.1f * rise * over * (1 - 0.5f * (1 - left)), w = 0.36f, hot = clamp(1 - t / 8);
+        float left = 1 - smooth((t - dur + 6) / 6), rise = ease(t / 4), over = 1 + 0.1f * sin(PI * clamp((t - 2) / 5)), h = 4.2f * rise * over * (1 - 0.5f * (1 - left)), w = 0.44f, hot = clamp(1 - t / 8);
         disc(m, x, ground + 0.03f, z, 0, 1, 0, 0.95f * ease(t / 3), alpha(DEEP, left), alpha(blend(DEEP, BRONZE, 0.7f), left));
         m.sign(SIGIL_SEAL, true, x, ground + 0.07f, z, 0, 1, 0, 1.0f * ease(t / 3), t * 0.08f + spin, alpha(GOLD, left));
         if (h < 0.05f) return;

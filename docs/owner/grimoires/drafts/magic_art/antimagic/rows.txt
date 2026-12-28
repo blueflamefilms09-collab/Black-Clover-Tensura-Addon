@@ -1,0 +1,14 @@
+demon_slayer_slash ANTI_MAGIC_SLASH=cast
+black_divider ANTI_MAGIC_SLASH=cast
+black_meteorite ANTI_MAGIC_SLASH=cast
+black_hurricane ANTI_MAGIC_SLASH=hide +zone*4:40
+bull_thrust ANTI_MAGIC_SLASH=cast
+infinite_slash ANTI_MAGIC_SLASH=cast
+infinite_slash_equinox ANTI_MAGIC_SLASH=cast
+dispelling_thrust ANTI_MAGIC_SLASH=cast
+black_sweep ANTI_MAGIC_SLASH=cast
+black_guard ANTI_MAGIC_SLASH=cast
+causality_break ANTI_MAGIC_SLASH=cast
+black_slash_barrage ANTI_MAGIC_SLASH=cast MAGIC_CIRCLE_EXPLOSION=burst
+dweller_flight ANTI_MAGIC_SLASH=cast
+magic_negating_barrier NIHILITY_ZONE=hide +zone*5:80

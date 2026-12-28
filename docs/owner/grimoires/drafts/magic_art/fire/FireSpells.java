@@ -149,7 +149,7 @@ final class FireSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Exploding Fireball: a pitched ball with a burning seam; it blooms like a flower
     private static void fireball(MagicMesh m, float t, float dur, float len, float p) {
-        float x = Math.min(len, 1.7f + 1.6f * Math.max(0, t - 2)), r = 0.68f * p * ease(t / 3) * (x >= len ? 1 - smooth((t - dur + 2) / 2) : 1), y = 0.05f * sin(t);
+        float x = Math.min(len, 1.7f + 1.6f * Math.max(0, t - 2)), r = 0.92f * p * ease(t / 3) * (x >= len ? 1 - smooth((t - dur + 2) / 2) : 1), y = 0.05f * sin(t);
         float tail = Math.min(x - 1.2f, 4.0f * p) + 0.3f;
         comet(m, x, y, 0, 1, 0, 0, r, tail, 1.3f, t);
         for (int s = 0; s < 2; s++) {      // the seam of a pitched ball: two bright curves that tumble
@@ -159,7 +159,11 @@ final class FireSpells extends MagicArt {
             }
             m.ribbon(RIBBON, true, 0, 0.5f);
         }
-        if (t < 5) m.wave(1.9f, 0, 0, 1, 0, 0, 1.0f * p, t / 5, GOLD);
+        if (t < 7) {      // the throw kicks a ring of fire out round the hand
+            float e = ease(t / 5), live = 1 - smooth((t - 3) / 4), q = (0.5f + 1.1f * e) * p;
+            for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * TAU / n, c = cos(a), s = sin(a); flame(m, 1.9f, c * q, s * q, 0.25f, c, s, (0.9f + 0.4f * (i % 2)) * p * live, 0.75f * p * live, i, t); }
+            m.wave(1.9f, 0, 0, 1, 0, 0, 2.4f * p, t / 7, GOLD);
+        }
     }
 
     private static void bloom(MagicMesh m, float t, float dur, float p) {
@@ -171,6 +175,7 @@ final class FireSpells extends MagicArt {
                 flame(m, cos(a) * 0.15f, -0.45f, sin(a) * 0.15f, cos(a) * sin(lean), cos(lean), sin(a) * sin(lean), h, h * (ring == 0 ? 0.75f : 0.68f), i + ring * 9, t);
             }
         }
+        fire(m, 0, -0.45f, 0, size * 1.45f * open * die, size * 0.7f * die, 17, t);
         FlowSoft.lump(m, 0, 0, 0, size * 0.36f * ease(t / 3) * die, 0.95f - 0.5f * e, ASH, 5, t);
         m.halo(0, 0, 0, 0.6f, size * 1.4f * (1 - clamp(t / 10)), alpha(GOLD, 0.85f));
         m.sprite(SPARK, true, 0, 0.2f, 0, size * 1.3f * (1 - clamp(t / 8)), 0.3f, PALE);
@@ -186,7 +191,7 @@ final class FireSpells extends MagicArt {
         if (sun > 0.02f) {
             float r = 0.34f * p * in * sun;
             m.orb(MOON, false, 1.7f, 0, 0, r, 0, PALE, EVEN, 12);
-            for (int i = 0; i < 12; i++) { float a = i * TAU / 12 + t * 0.14f, l = r * (i % 2 == 0 ? 3.0f : 2.1f); point3(m, 1.68f, sin(a) * r * 1.15f, cos(a) * r * 1.15f, 0, sin(a) * l, cos(a) * l, r * 0.26f, 0, 0.25f, 0.6f, 4, 0, ORANGE, GOLD, 1); }
+            for (int i = 0; i < 12; i++) { float a = i * TAU / 12 + t * 0.14f, l = r * (i % 2 == 0 ? 5.2f : 3.3f); point3(m, 1.68f, sin(a) * r * 1.15f, cos(a) * r * 1.15f, 0, sin(a) * l, cos(a) * l, r * 0.42f, 0, 0.25f, 0.6f, 4, 0, ORANGE, GOLD, 1); }
             m.halo(1.7f, 0, 0, 0.4f, r * 5, alpha(ORANGE, 0.55f * sun));
         }
         if (t < 2 || head - tail < 0.3f) return;
@@ -197,24 +202,41 @@ final class FireSpells extends MagicArt {
         for (int i = 0; i < 4; i++) { float a = i * PI / 2 + t * 0.9f + PI / 4; flame(m, head - 0.6f, cos(a) * w * 1.4f, sin(a) * w * 1.4f, -1, cos(a) * 0.34f, sin(a) * 0.34f, 3.2f * p * thin, 1.1f * p * thin, i, t * 1.5f); }
         for (int s = 0; s < 2; s++) {      // two threads wound round it
             int n = m.some(44, 24);
-            for (int i = 0; i <= n; i++) { float f = i / (float) n, x = mix(tail, head - 0.6f, f), a = x * 1.9f - t * 1.3f + s * PI, q = (0.48f + 0.42f * sin(PI * f)) * p * (0.4f + 0.6f * thin); m.point(x, cos(a) * q, sin(a) * q, 0.24f * p * thin * (0.3f + f), s == 0 ? blend(RED, ORANGE, f) : blend(ORANGE, GOLD, f)); }
+            for (int i = 0; i <= n; i++) { float f = i / (float) n, x = mix(tail, head - 0.6f, f), a = x * 1.9f - t * 1.3f + s * PI, q = (0.85f + 0.65f * sin(PI * f)) * p * (0.4f + 0.6f * thin); m.point(x, cos(a) * q, sin(a) * q, 0.36f * p * thin * (0.3f + f), s == 0 ? blend(RED, ORANGE, f) : blend(ORANGE, GOLD, f)); }
             m.ribbon(RIBBON, false, 3, -t * 0.2f);
-            for (int i = 0; i <= n; i++) { float f = i / (float) n, x = mix(tail, head - 0.6f, f), a = x * 1.9f - t * 1.3f + s * PI, q = (0.48f + 0.42f * sin(PI * f)) * p * (0.4f + 0.6f * thin); m.point(x, cos(a) * q, sin(a) * q, 0.09f * p * thin, alpha(PALE, f)); }
+            for (int i = 0; i <= n; i++) { float f = i / (float) n, x = mix(tail, head - 0.6f, f), a = x * 1.9f - t * 1.3f + s * PI, q = (0.85f + 0.65f * sin(PI * f)) * p * (0.4f + 0.6f * thin); m.point(x, cos(a) * q, sin(a) * q, 0.13f * p * thin, alpha(PALE, f)); }
             m.ribbon(RIBBON, true, 2, -t * 0.2f);
         }
-        for (int i = 0; i < 3; i++) { float x = 4 + i * (len - 4) / 3.2f, f = clamp((t - 2 - (x - 1.8f) / 2.2f) / 8); if (head >= x && f < 1) m.wave(x, 0, 0, 1, 0, 0, (1.5f - 0.2f * i) * p, f, i % 2 == 0 ? GOLD : ORANGE); }
+        for (int i = 0; i < 3; i++) {      // where it has passed, small suns hang in the air
+            float x = 3.6f + i * 3.4f, age = t - 2 - (x - 1.8f) / 2.4f; if (age < 0 || x > head) continue;
+            sunRing(m, x, (1.1f + 0.8f * ease(age / 6)) * p, (i % 2 == 0 ? 0.08f : -0.08f) * t, 1 - smooth((age - 6) / 5));
+        }
         m.halo(head, 0, 0, 0.3f, 1.3f * p * thin, alpha(GOLD, 0.75f));
         m.sprite(SPARK, true, head + 0.6f * p, 0, 0, 1.2f * p * thin, t * 0.25f, alpha(PALE, 0.9f));
     }
 
+    /** A gold hoop with eight pointed rays, standing across the line of flight. */
+    private static void sunRing(MagicMesh m, float x, float r, float turn, float left) {
+        if (left < 0.04f) return;
+        float w = r * 0.17f;
+        for (int i = 0; i <= 16; i++) { float a = i * TAU / 16 + turn; m.node(x, cos(a) * r, sin(a) * r, 0.2f, 0.3f, alpha(ORANGE, left)); m.node(x, cos(a) * (r + w), sin(a) * (r + w), 0.8f, 0.3f, alpha(GOLD, left)); }
+        m.net(MOON, false, 2);
+        for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + turn, c = cos(a), s = sin(a), l = r * (i % 2 == 0 ? 0.75f : 0.45f) * left; point3(m, x, c * (r + w * 0.6f), s * (r + w * 0.6f), 0, c * l, s * l, w * 1.1f * left, 0.1f, 0.2f, 0.6f, 4, 0, ORANGE, PALE, 1); }
+    }
+
     private static void glint(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), r = 4.4f * p, k = back(t / 4) * (1 - smooth((t - 0.5f * dur) / (0.5f * dur)));
+        float e = clamp(t / dur), r = 6.2f * p, k = back(t / 4) * (1 - smooth((t - 0.6f * dur) / (0.4f * dur)));
         m.facing(0, 0, 0, G);
-        for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + 0.1f, l = r * (i % 2 == 0 ? 1 : 0.55f) * k, c = cos(a), s = sin(a); point3(m, 0, 0, 0, (G[3] * c + G[6] * s) * l, (G[4] * c + G[7] * s) * l, (G[5] * c + G[8] * s) * l, r * 0.13f * k, 0.1f, 0.14f, 0.7f, 4, 0, ORANGE, PALE, 1); }
+        for (int i = 0; i < 8; i++) {      // a red star under a gold one; its upright points stand far over the head
+            float a = i * TAU / 8 + PI / 2, l = r * (i == 0 ? 1.35f : i % 2 == 0 ? 1 : 0.55f) * k, c = cos(a), s = sin(a), x = G[3] * c + G[6] * s, y = G[4] * c + G[7] * s, z = G[5] * c + G[8] * s;
+            point3(m, 0, 0, 0, x * l, y * l, z * l, r * 0.20f * k, 0.2f, 0.16f, 0.6f, 4, 0, DEEP, ORANGE, 1);
+            point3(m, G[0] * 0.25f, G[1] * 0.25f, G[2] * 0.25f, x * l * 0.82f, y * l * 0.82f, z * l * 0.82f, r * 0.11f * k, 0.2f, 0.16f, 0.6f, 4, 0, GOLD, PALE, 1);
+        }
+        sunRing(m, 0, r * 0.45f * ease(t / 6), t * 0.1f, k);
         m.wave(0, 0, 0, 1, 0, 0, r, clamp(t / 9), GOLD);
         m.halo(0, 0, 0, 0.5f, r * 1.1f * (1 - e), alpha(GOLD, 0.8f));
         sparks(m, 0.2f, 0, 0, r, e, 14, 5, PALE, ORANGE);
-        for (int i = 0; i < 3; i++) flame(m, 0, 0, 0, 1, 0.45f * cos(i * 2.1f), 0.45f * sin(i * 2.1f), r * 1.1f * k, r * 0.4f * k, i, t);
+        for (int i = 0; i < 3; i++) flame(m, 0, 0, 0, 1, 0.45f * cos(i * 2.1f), 0.45f * sin(i * 2.1f), r * k, r * 0.34f * k, i, t);      // the blade comes out behind
     }
 
     // ------------------------------------------------------------------ Calderos: five black cauldrons break out of the ground, boil, and throw up pillars of fire
@@ -508,7 +530,7 @@ final class FireSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Phoenix Flare: a great bird of fire beats its wings along the line, shedding feathers; a gold sun where it ends
     private static void phoenix(MagicMesh m, float t, float dur, float len, float p) {
-        float x = Math.min(len, 3.0f + 1.1f * t), in = back(t / 5), gone = smooth((t - dur + 3) / 3), u = 0.078f * p * (0.35f + 0.65f * in), y = 0.45f + 0.2f * sin(t * 0.55f), flap = sin(t * 0.72f), late = sin(t * 0.72f - 1.1f);
+        float x = Math.min(len, 3.0f + 1.1f * t), in = back(t / 5), gone = smooth((t - dur + 3) / 3), u = 0.096f * p * (0.3f + 0.7f * in), y = 0.45f + 0.2f * sin(t * 0.55f), flap = sin(t * 0.72f), late = sin(t * 0.72f - 1.1f);
         PaintFigure.rest();
         PaintFigure.bend(1, 0.10f - 0.08f * flap, 0, 0);
         PaintFigure.bend(2, -0.22f, -0.10f, 0.50f * flap + 0.34f); PaintFigure.bend(3, -0.10f, -0.12f, 0.50f * late + 0.10f);
@@ -608,7 +630,7 @@ final class FireSpells extends MagicArt {
 
     /** One of the four lands: it swells, then goes up like a small volcano. */
     private static void erupt(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), r = 2.4f * p, swell = back(t / 4), pop = smooth((t - 3) / 3), die = smooth((t - 0.55f * dur) / (0.45f * dur));
+        float e = clamp(t / dur), r = 3.2f * p, swell = back(t / 4), pop = smooth((t - 3) / 3), die = smooth((t - 0.55f * dur) / (0.45f * dur));
         FlowSoft.lump(m, 0, -0.2f, 0, r * 0.45f * swell * (1 - pop * 0.9f), 0.72f + 0.25f * clamp(t / 4), ASH, 4, t * 2);
         for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = i * TAU / n; flame(m, cos(a) * r * 0.22f, -0.9f, sin(a) * r * 0.22f, cos(a) * 0.30f, 1, sin(a) * 0.30f, r * (1.0f + 0.35f * (i % 2)) * pop * (1 - die), r * 0.55f * (1 - die), i, t); }
         fire(m, 0, -0.9f, 0, r * 1.75f * pop * (1 - die), r * 0.75f * (1 - die), 8, t);

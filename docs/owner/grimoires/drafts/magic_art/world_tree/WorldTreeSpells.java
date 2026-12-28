@@ -15,7 +15,9 @@ final class WorldTreeSpells extends MagicArt {
         BLADE = fig("blade"), LANCE = fig("lance"), THORN = fig("thorn"), SEED = fig("seed"), BOUGH = fig("bough");
     private static PaintFigure fig(String n) { return new PaintFigure("world_tree_" + n, KIT); }
 
-    private static final int SAP = 0xFF2FD67C, DEEP = 0xFF0C6B40, PALE = 0xFFE6FFE8, GOLD = 0xFFF2F58C, BUD = 0xFFFFD85A, BARKD = 0xFF4A3420, BARK = 0xFFD9BE90, MANA = 0xFF27C9A0, SOIL = 0xFF4A3018;
+    private static final int SAP = 0xFF2FD67C, DEEP = 0xFF0C6B40, PALE = 0xFFE6FFE8, GOLD = 0xFFF2F58C, BUD = 0xFFFFD85A, BARKD = 0xFF4A3420, BARK = 0xFFD9BE90, MANA = 0xFF27C9A0, SOIL = 0xFF4A3018,
+        MANGD = 0xFF241008, MANG = 0xFF8E5034, DEADWOOD = 0xFF3A2614, LIVEWOOD = 0xFFA87C4C;
+    private static int tint = 0xFFFFFFFF;                                     // the colour a root is painted in: the spring and the wall are mangrove brown
 
     @Override String[] pages() { return PAGES; }
 
@@ -29,7 +31,7 @@ final class WorldTreeSpells extends MagicArt {
         PaintFigure.rest();
         for (int i = 0; i < 5; i++) PaintFigure.bend(i, i == 0 ? lean : curl, 0, wave * sin(t * 0.13f + i * 1.25f + x + z * 0.7f));
         float sink = Math.max(0, 1 - g) * 50 * size;
-        ROOT.draw(m, x, y - sink, z, size, yaw, 0, sink - 0.25f, 99, 0.15f, tone(left));
+        ROOT.draw(m, x, y - sink, z, size, yaw, 0, sink - 0.25f, 99, 0.15f, alpha(tint, clamp(left)));
     }
     /** A trunk (72 x size high) rising out of the ground, its upper half bent over along yaw by {@code bow}. */
     private static void trunk(MagicMesh m, float x, float y, float z, float yaw, float size, float g, float bow, float left) {
@@ -91,14 +93,14 @@ final class WorldTreeSpells extends MagicArt {
             case 9: sip(m, t, len, e, end); return true;
             case 10: thorn(m, t, len, e); return true;
             case 11: sweep(m, t, len, e); return true;
-            case 19: spring(m, t, dur, len); return true;
+            case 19: tint = 0xFFC08A62; spring(m, t, dur, len); tint = 0xFFFFFFFF; return true;
             default: return false;
         }
     }
 
     /** Mistilteinn Seed in flight: a big pod with a glowing seam, two rootlets winding behind it, a ring of leaves where it leaves the page. */
     private void seedShot(MagicMesh m, float t, float dur, float len, float e) {
-        float x = 0.8f + (len - 0.8f) * e, s = 0.1f * smooth(t / 2), left = 1 - smooth((e - 0.9f) / 0.1f);
+        float x = 0.8f + (len - 0.8f) * e, s = 0.17f * smooth(t / 2), left = 1 - smooth((e - 0.9f) / 0.1f);
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.55f); SEED.draw(m, x, 0, 0, s, PI / 2, 0, -99, 99, 0.1f, tone(left));
         for (int k = 0; k < 2; k++) thread(m, 1.2f, x - 0.8f, 0, 0.95f, 2.0f, k * PI - t * 0.6f, Math.max(0, e - 0.55f), 1, 0.09f, t, left, 0);
         m.wave(1.6f, 0, 0, 1, 0, 0, 2.4f, t / 7, SAP);
@@ -126,7 +128,7 @@ final class WorldTreeSpells extends MagicArt {
     /** Root Bind's hold on a foe: one thick root from it to the caster's hand that the green light is pulled along. */
     private void tether(MagicMesh m, float t, float len, float e, float end) {
         float go = ease(e * 2.2f);
-        thread(m, len, 0, -0.5f, 0.55f, 1.5f, 0, 0, go * end, 0.19f, t, end, 1.6f);
+        thread(m, len, 0, -0.5f, 0.55f, 1.5f, 0, 0, go * end, 0.32f, t, end, 1.6f);
         thread(m, len, 0, -0.5f, 0.5f, 2.5f, 2.6f, 0, go * end, 0.08f, t, end, 1.6f);
         for (int i = 0; i < 3; i++) { float f = frac(i / 3f + t * 0.06f); if (f > 1 - go) bead(m, len * f, -0.5f * sin(PI * f) + 0.25f, 1.6f * sin(PI * f), 0.3f, SAP, end * sin(PI * f)); }
         leaves(m, len / 2, -0.8f, 1.5f, 1.2f, 1.6f, 8, t, 0.04f, 0.2f, end);
@@ -169,9 +171,9 @@ final class WorldTreeSpells extends MagicArt {
     }
     /** Sapling Lance: a thick living lance, leaves swept back, two green streamers winding off it. */
     private void lance(MagicMesh m, float t, float dur, float len, float e) {
-        float x = 1.6f + len * e, s = 0.13f * smooth(t / 3 + 0.15f), left = 1 - smooth((e - 0.93f) / 0.07f), side = 1.5f * (1 - 0.75f * e);
+        float x = 1.6f + len * e, s = 0.17f * smooth(t / 3 + 0.15f), left = 1 - smooth((e - 0.93f) / 0.07f), side = 1.9f * (1 - 0.7f * e);
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.4f); LANCE.draw(m, x, 0.1f, side, s, PI / 2 + 0.06f, 0, -99, 99, 0.1f, tone(left));
-        for (int k = 0; k < 2; k++) { int n = 24; for (int i = 0; i <= n; i++) { float f = i / (float) n, at = x - 9 * (1 - f), a = at * 1.1f + k * PI, q = 0.7f + 1.0f * (1 - f); m.point(Math.max(0.8f, at), cos(a) * q, side + sin(a) * q, 0.22f * f, alpha(k == 0 ? SAP : GOLD, left * f)); } m.ribbon(RIBBON, false, 2, -t * 0.1f); }
+        for (int k = 0; k < 2; k++) { int n = 24; for (int i = 0; i <= n; i++) { float f = i / (float) n, at = x - 9 * (1 - f), a = at * 1.1f + k * PI, q = 0.7f + 1.0f * (1 - f); m.point(Math.max(0.8f, at), cos(a) * q, side + sin(a) * q, 0.36f * f, alpha(k == 0 ? SAP : GOLD, left * f)); } m.ribbon(RIBBON, false, 2, -t * 0.1f); }
         for (int i = 0, n = m.some(14, 7); i < n; i++) { float at = x - 0.8f - i * 0.7f, a = i * 2.4f + t * 0.25f, q = 0.5f + 0.09f * i; if (at > 1) leaf(m, at, cos(a) * q, side + sin(a) * q, 0.38f, a, i % 2 == 0 ? 0xFF86E060 : GOLD, left * (1 - i / 16f)); }
         m.wave(1.4f, 0, 0, 1, 0, 0, 2.2f, t / 8, GOLD);
         m.streak(SOFT, false, x + 2.2f, 0.1f, side, -6, 0, 0, 0.6f, alpha(PALE, 0.55f * left), alpha(SAP, 0));
@@ -190,17 +192,24 @@ final class WorldTreeSpells extends MagicArt {
     }
     /** One thorn of the barrage: a barbed dart with white berries, a corkscrew of green light behind it. */
     private void thorn(MagicMesh m, float t, float len, float e) {
-        float x = 1.2f + len * e, left = 1 - smooth((e - 0.85f) / 0.15f), side = 1.0f * (1 - e);
-        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.7f); THORN.draw(m, x, 0, side, 0.15f * smooth(t / 2 + 0.3f), PI / 2, 0, -99, 99, 0.1f, tone(left));
-        int n = 20; for (int i = 0; i <= n; i++) { float f = i / (float) n, at = x - 1 - 6 * (1 - f), a = at * 1.8f, q = 0.45f + 0.55f * (1 - f); m.point(Math.max(0.6f, at), cos(a) * q, side + sin(a) * q, 0.18f * f, alpha(SAP, left * f)); } m.ribbon(RIBBON, false, 2, -t * 0.1f);
+        float x = 1.2f + len * e, left = 1 - smooth((e - 0.85f) / 0.15f), side = 2.0f * (1 - e);
+        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.7f); THORN.draw(m, x, 0, side, 0.23f * smooth(t / 2 + 0.3f), PI / 2, 0, -99, 99, 0.1f, tone(left));
+        int n = 20; for (int i = 0; i <= n; i++) { float f = i / (float) n, at = x - 1 - 6 * (1 - f), a = at * 1.8f, q = 0.8f + 0.8f * (1 - f); m.point(Math.max(0.6f, at), cos(a) * q, side + sin(a) * q, 0.36f * f, alpha(SAP, left * f)); } m.ribbon(RIBBON, false, 2, -t * 0.1f);
         for (int i = 0; i < 4; i++) { float at = x - 1.8f - i * 1.1f; if (at > 0.6f) bead(m, at, 0.5f * sin(i * 3f + t), side + 0.5f * cos(i * 2f + t), 0.14f, 0xFFF4FFE8, left * (1 - i / 5f)); }
-        m.wave(1.3f, 0, side, 1, 0, 0, 1.4f, t / 6, GOLD);
+        m.wave(1.3f, 0, side, 1, 0, 0, 2.6f, t / 6, GOLD);
     }
     /** Branch Sweep: a whole bough with its leaf blocks swings across in front, bending like a whip, leaves torn loose behind it. */
     private void sweep(MagicMesh m, float t, float len, float e) {
-        float go = smooth(e * 1.45f - 0.06f), a = mix(-1.5f, 1.3f, go), left = 1 - smooth((e - 0.76f) / 0.24f), s = (len - 0.4f) / 66 * back(t / 3), lag = 0.55f * sin(PI * clamp(go));
-        PaintFigure.rest(); PaintFigure.bend(1, 0, lag * 0.6f, 0.12f * sin(t * 0.7f)); PaintFigure.bend(2, 0, lag * 0.8f, -0.1f);
-        BOUGH.draw(m, cos(a) * 1.4f, -0.6f, sin(a) * 1.4f, s * 1.2f, -a, 0, -99, 99, 0.1f, tone(left));
+        float go = smooth(e * 1.45f - 0.06f), a = mix(-1.5f, 1.3f, go), left = 1 - smooth((e - 0.76f) / 0.24f), grow = Math.max(0, back(t / 3)), lag = 0.55f * sin(PI * clamp(go));
+        for (int k = 0; k < 3 && left > 0.05f; k++) {                                     // the bough and its two forks
+            int n = k == 0 ? 14 : 7; float from = k == 0 ? 0 : k == 1 ? 0.42f : 0.66f, off = k == 0 ? 0 : k == 1 ? 0.42f : -0.36f;
+            for (int i = 0; i < n; i++) {
+                float f = i / (n - 1f), u = k == 0 ? f : from + f * 0.34f, b = a - lag * u * u + off * f, q = (1.1f + (len - 0.9f) * u) * grow;
+                X[i] = cos(b) * q; Y[i] = -0.8f + 1.5f * sin(u * PI * 0.62f) + (k == 1 ? 0.9f * f : k == 2 ? 0.5f * f : 0) + 0.1f * sin(u * 13); Z[i] = sin(b) * q; W[i] = (k == 0 ? 0.46f - 0.3f * f : 0.2f - 0.11f * f) * left;
+            }
+            stem(m, n, 6, DEADWOOD, LIVEWOOD, SAP, 0.25f, t);
+            block(m, CROWN, X[n - 1], Y[n - 1], Z[n - 1], (k == 0 ? 0.042f : 0.03f) * grow, -a + k, 0, left);
+        }
         if (go > 0.05f) for (int k = 0; k < 2; k++) {
             float from = Math.max(-1.5f, a - 1.5f), r = len * (k == 0 ? 0.92f : 0.66f);
             for (int i = 0; i <= 16; i++) { float f = i / 16f, b = mix(from, a - 0.1f, f); m.point(cos(b) * r, -0.7f + 0.25f * k, sin(b) * r, (0.55f - 0.2f * k) * sin(PI * clamp(f * 0.92f)), alpha(k == 0 ? 0xFF5CC850 : GOLD, left * f * 0.8f)); }
@@ -213,24 +222,24 @@ final class WorldTreeSpells extends MagicArt {
     /** Root Spring: a coil of root under your feet is pressed flat and lets go; a great root throws an arc to where you land and side roots kick out along the way. */
     private void spring(MagicMesh m, float t, float dur, float len) {
         float gone = smooth((t - dur + 9) / 9), floor = -1.5f;
-        float press = smooth(t / 3), let = back((t - 3) / 3), high = mix(mix(1.5f, 0.5f, press), 3.0f, let) * (1 - smooth((t - 11) / 9)), coil = 1 - smooth((t - 13) / 8);
+        float press = smooth(t / 3), let = back((t - 3) / 3), high = mix(mix(1.1f, 0.4f, press), 1.7f, let) * (1 - smooth((t - 11) / 9)), coil = 1 - smooth((t - 13) / 8);
         if (coil > 0.02f) {                                                             // the spring
             int n = 39;
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = f * 3.5f * TAU + t * 0.12f, q = (1.25f - 0.25f * f) * (1 + 0.18f * press - 0.18f * let); X[i] = cos(a) * q; Y[i] = floor + 0.15f + high * f; Z[i] = sin(a) * q; W[i] = 0.22f * coil * (1 - 0.55f * f); }
-            stem(m, n, 5, BARKD, BARK, SAP, 0.6f * let * coil, t);
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = f * 3.5f * TAU + t * 0.12f, q = (1.65f - 0.3f * f) * (1 + 0.18f * press - 0.18f * let); X[i] = cos(a) * q; Y[i] = floor + 0.15f + high * f; Z[i] = sin(a) * q; W[i] = 0.3f * coil * (1 - 0.55f * f); }
+            stem(m, n, 5, MANGD, MANG, SAP, 0.6f * let * coil, t);
         }
         float go = ease((t - 3) / 5), from = smooth((t - 12) / 11);
         if (go - from > 0.03f) for (int k = 0; k < 2; k++) {                            // the two great roots of the leap, wound round each other
             int n = 30;
             for (int i = 0; i < n; i++) {
-                float f = mix(from, go, i / (n - 1f)), a = f * 11 + k * PI, q = 0.3f;
-                X[i] = (len - 0.7f) * f; Y[i] = floor + 2.3f * sin(PI * f) + q * cos(a); Z[i] = 0.9f * sin(PI * f) + q * sin(a); W[i] = (0.3f - 0.17f * f) * (1 - from * 0.6f);
+                float f = mix(from, go, i / (n - 1f)), a = f * 11 + k * PI, q = 0.55f;
+                X[i] = (len - 0.7f) * f; Y[i] = floor + 2.3f * sin(PI * f) + q * cos(a); Z[i] = 1.3f * sin(PI * f) + q * sin(a); W[i] = (0.52f - 0.28f * f) * (1 - from * 0.6f);
             }
-            stem(m, n, 5, BARKD, BARK, SAP, 0.3f * (1 - from), t + k * 9);
+            stem(m, n, 5, MANGD, MANG, SAP, 0.3f * (1 - from), t + k * 9);
         }
         for (int k = 1; k <= 2; k++) for (int side = -1; side <= 1; side += 2) {        // roots that kick sideways: the shove
             float g = back((t - 2 - 1.6f * k) / 4) * (1 - smooth((t - 17 - k) / 8));
-            root(m, (len - 1) * k / 2.7f, floor, side * 0.9f, side > 0 ? 0 : PI, 0.042f, g, 0.5f, 0.09f, 0.04f, t, 1);
+            root(m, (len - 1) * k / 2.7f, floor, side * 1.2f, side > 0 ? 0 : PI, 0.062f, g, 0.5f, 0.09f, 0.04f, t, 1);
         }
         float land = back((t - 6) / 4) * (1 - smooth((t - dur + 10) / 9));
         for (int i = 0; i < 7; i++) {                                                   // and they catch you: a nest of roots, lower than your eyes
@@ -261,7 +270,7 @@ final class WorldTreeSpells extends MagicArt {
                 float go = ease((t - 6 - 2 * k) / 8); if (go <= 0.03f || stay <= 0.03f) continue;
                 int n = 15;
                 for (int i = 0; i < n; i++) { float f = go * i / (n - 1f), u = k == 0 ? f : 1 - f; X[i] = x * 1.2f + 0.1f * face * sin(u * 17); Y[i] = (k == 0 ? 0.75f : 2.05f) * stay + 0.22f * sin(u * 11 + k * 2); Z[i] = cz - 2.15f + 4.3f * u; W[i] = 0.14f * stay; }
-                stem(m, n, 5, BARKD, BARK, SAP, 0.45f + 0.4f * sin(t * 0.14f + k * 3), t);
+                stem(m, n, 5, MANGD, MANG, SAP, 0.45f + 0.4f * sin(t * 0.14f + k * 3), t);
             }
         }
         float crown = back((t - 7) / 5) * stay;
@@ -286,7 +295,7 @@ final class WorldTreeSpells extends MagicArt {
         float end = 1 - smooth((t - dur + Math.min(12, dur * 0.25f)) / Math.min(12, dur * 0.25f));
         switch (spell) {
             case 0: sprout(m, t, dur, r, end); return true;
-            case 20: rootWall(m, t, dur, r); return true;
+            case 20: tint = 0xFFAA6E4E; rootWall(m, t, dur, r); tint = 0xFFFFFFFF; return true;
             case 1: cage(m, t, dur, r, end); return true;
             case 2: descent(m, t, dur, r, end); return true;
             case 3: if (r < 2) snatch(m, t, dur, r, end); else budding(m, t, dur, r, end); return true;
@@ -525,15 +534,19 @@ final class WorldTreeSpells extends MagicArt {
         if (beat < 0.7f && t > 8) ring(m, 0, 0.15f, 0, r * (1 - beat / 0.7f) + 0.2f, 0.9f, SAP, end * 0.85f * sin(PI * beat / 0.7f));
         motes(m, 0, 0, 0, r, 2.5f, 24, t, 0.1f, MANA, live);
     }
-    /** World Tree Awakening: the world tree itself comes down to hang over the place, roots dangling, pillars of light under it; colossal roots wake all round, heave like serpents and each second strike the earth together. */
+    /** World Tree Awakening: the world tree itself comes down to hang over the place; its colossal roots pour out of it to the rim and each second lift and strike the earth together. */
     private void awakening(MagicMesh m, float t, float dur, float r, float end) {
         float g = ease(t / 22), beat = frac(t / 20), slam = t > 15 ? bump(beat * 20, 2.5f) : 0;
         crack(m, 0, 0, r * 0.9f, end);
-        for (int i = 0; i < 6; i++) {
-            float a = i * TAU / 6 + 0.2f, q = r * 0.82f;
-            root(m, cos(a) * q, -0.4f, sin(a) * q, face(a) + (i % 2 == 0 ? 0.5f : PI - 0.5f), r * (0.0165f + 0.003f * (i % 2)), back((t - i % 4 * 2) / 18), -0.2f + (i % 2 == 0 ? 1 : -1) * 0.1f * slam, 0.12f + 0.09f * sin(t * 0.08f + i * 1.7f) + 0.16f * slam, 0.16f, t + i * 5, end);
-        }
         float open = back((t - 12) / 18), sky = 4.6f + 5 * (1 - ease(t / 26)) + 0.2f * sin(t * 0.07f);                            // the tree itself, hanging in the sky over the place
+        for (int i = 0; i < 7; i++) {
+            float a = i * TAU / 7 + 0.2f, ca = cos(a), sa = sin(a), q = r * (0.8f + 0.12f * (i % 2)), down = ease((t - i % 4 * 2) / 20), lift = t > 15 ? (1 - slam) * (0.6f + 0.5f * sin(t * 0.09f + i * 1.7f)) : 0.8f;
+            if (down < 0.03f || end < 0.05f) continue;
+            for (int k = 0; k < 14; k++) { float f = k / 13f * down, w = 0.5f + (q - 0.5f) * sin(f * PI / 2), bend = 0.22f * sin(f * 9 + i * 2 + t * 0.05f) * f;
+                X[k] = ca * w - sa * bend * 3; Y[k] = (sky + 0.8f) * (1 - f * f) + lift * f * f * f * f + 0.15f; Z[k] = sa * w + ca * bend * 3; W[k] = (0.62f - 0.42f * f) * end; }
+            stem(m, 14, 6, DEADWOOD, LIVEWOOD, SAP, 0.3f + 0.6f * slam, t + i * 5);
+            if (down > 0.97f) { crack(m, ca * q, sa * q, 1.4f + slam, end); m.halo(ca * q, 0.3f, sa * q, 0.2f, 1.6f * slam, alpha(GOLD, 0.8f * slam * end)); }
+        }
         trunk(m, 0, sky, 0, 0.3f, 0.088f * smooth(t / 8), 1, 0, end);
         block(m, CROWN, 0, sky + 6.2f, 0, 0.27f * open, t * 0.004f, 0, end);
         for (int i = 0; i < 2; i++) { float a = i * PI + 0.9f; block(m, CROWN, cos(a) * r * 0.55f, sky + 4.6f, sin(a) * r * 0.55f, 0.15f * open, a, 0, end); }
@@ -570,8 +583,8 @@ final class WorldTreeSpells extends MagicArt {
     /** The lance takes root where it strikes: ash leaves fan out in every direction from a bright sapling heart, sap rings the ground. */
     private void bloom(MagicMesh m, float t, float e, float end, float p) {
         float o = back(t / 7);
-        for (int i = 0, n = m.some(8, 6); i < n; i++) { float a = i * TAU / n + 0.2f; PaintFigure.rest(); PaintFigure.bend(1, -0.5f * o, 0, 0); FROND.draw(m, 0, -0.3f * p, 0, 0.05f * p * o, (float) Math.atan2(cos(a), sin(a)), 0.95f - 0.45f * (i % 2), -99, 99, 0.1f, tone(end)); }
-        root(m, 0, -p, 0, 0, 0.05f * p, o, 0, 0, 0.05f, t, end);
+        for (int i = 0, n = m.some(8, 6); i < n; i++) { float a = i * TAU / n + 0.2f; PaintFigure.rest(); PaintFigure.bend(1, -0.5f * o, 0, 0); FROND.draw(m, 0, -0.3f * p, 0, 0.08f * p * o, (float) Math.atan2(cos(a), sin(a)), 0.95f - 0.45f * (i % 2), -99, 99, 0.1f, tone(end)); }
+        root(m, 0, -p, 0, 0, 0.072f * p, o, 0, 0, 0.05f, t, end);
         bead(m, 0, 0.3f, 0, 0.5f * p * o * (1 - 0.5f * e), BUD, end);
         m.wave(0, -0.9f, 0, 0, 1, 0, 2.8f * p, e * 1.6f, SAP); m.halo(0, 0.2f, 0, 0.5f, 2.4f * p * ease(e * 2), alpha(GOLD, 0.8f * (1 - e)));
         sparks(m, 0, 0.2f, 0, 2.8f * p, e * 1.3f, 16, 7, PALE, SAP);
@@ -580,9 +593,9 @@ final class WorldTreeSpells extends MagicArt {
     /** A thorn strikes home: a burr of barbs bursts out, a sprig of mistletoe clings where it hit. */
     private void burr(MagicMesh m, float t, float e, float end, float p) {
         float o = back(t / 5);
-        for (int i = 0, n = m.some(9, 6); i < n; i++) { float ux = way(i, n, 0), uy = way(i, n, 1), uz = way(i, n, 2), d = 0.35f * p + 1.25f * p * ease(e * 2); thorn(m, ux * d, uy * d, uz * d, ux, uy, uz, 0.18f * p * o * end); }
+        for (int i = 0, n = m.some(9, 6); i < n; i++) { float ux = way(i, n, 0), uy = way(i, n, 1), uz = way(i, n, 2), d = 0.45f * p + 1.6f * p * ease(e * 2); thorn(m, ux * d, uy * d, uz * d, ux, uy, uz, 0.3f * p * o * end); }
         m.streak(SOFT, false, 0, 0.2f, 0, 0, 2.8f * p * o, 0, 0.3f * p, alpha(PALE, 0.85f * (1 - e)), alpha(SAP, 0)); m.halo(0, 0, 0, 0.3f * p, 1.7f * p * o, alpha(SAP, 0.85f * (1 - e)));
-        block(m, MISTLE, 0, 0.1f, 0, 0.075f * p * o, t * 0.05f, 0, end);
+        block(m, MISTLE, 0, 0.1f, 0, 0.12f * p * o, t * 0.05f, 0, end);
         m.wave(0, 0, 0, 0, 1, 0, 1.8f * p, e * 1.5f, SAP);
         for (int i = 0; i < 6; i++) bead(m, way(i, 6, 0) * 2 * p * e, way(i, 6, 1) * p * e + 1.2f * e - 2 * e * e, way(i, 6, 2) * 2 * p * e, 0.11f, 0xFFF4FFE8, end);
         leaves(m, 0, -0.9f, 0, 1.3f * p, 2.0f * p, 8, t, 0.04f, 0.2f, end);

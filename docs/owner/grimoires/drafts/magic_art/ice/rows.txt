@@ -1,0 +1,15 @@
+frost_lance ICE_FX1=cast*1.5:12
+ice_prison ICE_FX2=zone ICE_FX3=burst*2
+frost_ball ICE_FX3=hide +cast@20:16
+frozen_ground ICE_FX2=zone
+blizzard_crown ICE_FX3=zone*3
+heavenly_ice_fang ICE_FX1=hide ICE_FX3=zone*1.3
+icicle_bridge ICE_FX1=cast ICE_FX3=burst*2
+dissolve ICE_FX3=zone*5 WATER_RING=hide
+crystal_ice_shield ICE_FX2=hide ICE_FX3=hide +zone:200
+ice_funeral ICE_FX3=zone*3.1
+ice_slicer ICE_FX1=cast ICE_FX3=burst*2
+ice_needle ICE_FX1=cast! MAGIC_CIRCLE_EXPLOSION=burst*3
+jotunns_ice_floe ICE_FX2=zone ICE_FX3=burst*2
+cage_of_infinite_hail ICE_FX2=zone
+endless_ice_fangs ICE_FX3=cast*1.5

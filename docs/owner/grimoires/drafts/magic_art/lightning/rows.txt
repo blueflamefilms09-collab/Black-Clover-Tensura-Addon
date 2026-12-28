@@ -1,0 +1,20 @@
+chain LIGHTNINGFX_CAST=cast LIGHTNINGFX_BURST=burst
+thunder_lance LIGHTNINGFX_CAST=cast LIGHTNINGFX_BURST=burst
+pulsaranta LIGHTNINGFX_CAST=cast LIGHTNINGFX_BURST=burst
+rising_salim LIGHTNINGFX_ZONE=zone LIGHTNINGFX_CAST=cast LIGHTNINGFX_BURST=burst
+thunderbird_cavalry LIGHTNINGFX_CAST=cast LIGHTNINGFX_BURST=burst
+raging_lightning LIGHTNINGFX_CAST=cast LIGHTNINGFX_BURST=burst
+thunder_drum LIGHTNINGFX_ZONE=zone LIGHTNINGFX_CAST=cast
+lightning_surge LIGHTNINGFX_CAST=cast LIGHTNINGFX_BURST=burst
+thunderclap_crumbling_orb LIGHTNINGFX_CAST=cast FX_LIGHTNING_ARC=hide LIGHTNINGFX_BURST=burst
+keraunos LIGHTNINGFX_CAST=cast LIGHTNING_SPEAR=hide LIGHTNINGFX_BURST=burst
+tenjiolia LIGHTNING_SPEAR=cast FX_LIGHTNING_ARC=hide LIGHTNINGFX_CAST=hide LIGHTNINGFX_BURST=burst
+apocalypra_astrauza ELF_CIRCLE=hide LIGHTNING_GOD=hide FX_LIGHTNING_ARC=hide +cast@40*2:36 LIGHTNINGFX_BURST=burst
+spark_shot LIGHTNING_SPEAR=cast MAGIC_CIRCLE_EXPLOSION=burst*1.6
+volt_step FX_LIGHTNING_ARC=cast
+thunder_arrow LIGHTNING_SPEAR=cast
+lightning_stomp LIGHTNINGFX_BURST=zone*3
+static_aegis LIGHTNING_FIEND=burst
+volt_barrage LIGHTNING_SPEAR=cast MAGIC_CIRCLE_EXPLOSION=hide
+thunderstorm_field LIGHTNINGFX_ZONE=zone MAGIC_CIRCLE=hide
+judgment_bolt LIGHTNING_SPEAR=cast

@@ -1,0 +1,17 @@
+chrono_stasis TIME_STASIS=burst*2
+grigora MAGIC_CIRCLE=zone*1.6 TIME_STASIS=burst*2
+acceleration +front:40
+reversal TIME_REWIND=zone
+stolen_time WIND_SLASH=cast
+chrono_anastasis TIME_CLOCK=zone
+hourglass_step TIME_REWIND=cast
+future_sight +front:160
+pendulum_ward TIME_CLOCK=zone*1.43
+age_breaker TIME_REWIND=cast
+moment_reprise TIME_REWIND=zone*2.73
+hourglass_storm TIME_CLOCK=zone LIGHTNING_SPEAR=zone
+stopwatch_strike TIME_REWIND=zone
+borrowed_second +front:40
+frozen_instant TIME_STASIS=burst
+dial_back TIME_REWIND=zone*3
+slow_hour TIME_CLOCK=zone*1.43

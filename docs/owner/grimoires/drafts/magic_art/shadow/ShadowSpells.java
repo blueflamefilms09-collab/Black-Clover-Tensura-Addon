@@ -171,7 +171,7 @@ final class ShadowSpells extends MagicArt {
         }
         float c = clamp((t - 0.38f * dur) / (0.5f * dur));
         if (c > 0 && c < 1) for (int s = -1; s <= 1; s += 2) for (int pass = 0; pass < 2; pass++) {
-            for (int i = 0; i <= 10; i++) { float f = i / 10f * clamp(c * 3.5f), y = -0.7f + 2.6f * f, z = s * (1.5f - 3.0f * f); m.point(at + s * 0.12f + 0.45f * sin(PI * f), y, z, (pass == 0 ? 0.36f : 0.22f) * sin(PI * clamp(i / 10f)) * (1 - 0.5f * c), alpha(pass == 0 ? PALE : BLACK, 1 - smooth((c - 0.7f) * 3.3f))); }
+            for (int i = 0; i <= 10; i++) { float f = i / 10f * clamp(c * 3.5f), y = -0.8f + 3.6f * f, z = s * (2.1f - 4.2f * f); m.point(at + s * 0.12f + 0.45f * sin(PI * f), y, z, (pass == 0 ? 0.7f : 0.46f) * sin(PI * clamp(i / 10f)) * (1 - 0.5f * c), alpha(pass == 0 ? PALE : BLACK, 1 - smooth((c - 0.7f) * 3.3f))); }
             m.blade(SOFT, false, 0, 0.5f, 0, 0.62f, 0.78f * s);
         }
         pool(m, 0, -0.99f, 0, 1.1f * ease(t / 3), end * (1 - smooth((t - 8) / 8)), t * 2, 2);
@@ -210,19 +210,22 @@ final class ShadowSpells extends MagicArt {
             float up = ease((t + 1) / 2) * (1 - smooth((t - 4) / 3));
             for (int i = 0; i < 3; i++) needle(m, 0.3f + 0.5f * i, -1.45f + (1.5f + 0.35f * (i % 2)) * up, s * (1.15f + 0.3f * i), 0.25f, 1, s * 0.2f, 1.5f * up, 0.11f, up);
         }
+        shock(m, -1.47f, 3.0f, (t + 1) / 9, EDGE);
         if (end <= 0) return;
+        float hy = 0.4f * ease((t + 1) / 3) * (1 - clamp(head / len)) + 1.7f * sin(PI * clamp(head / len));
+        for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + t * 0.55f, q = 1.5f * (1 - 0.5f * smooth((head - len + 3) / 3)); needle(m, head - 0.8f, hy + q * sin(a), q * cos(a), 1, 0, 0, 1.9f, 0.16f, end); }
         for (int o = 0; o < 2; o++) {                                                  // the broad thread of shadow it drags
-            for (int i = 0; i <= 10; i++) { float f = i / 10f, x = mix(Math.max(0.8f, head - 7), head - 1, f); m.point(x, 0.14f * sin(x * 2.1f - t * 0.9f) * (1 - f), 0.1f * cos(x * 1.7f - t * 0.7f) * (1 - f), (o == 0 ? 0.55f : 0.3f) * f, alpha(o == 0 ? EDGE : BLACK, (o == 0 ? 0.7f : 0.97f) * end)); }
+            for (int i = 0; i <= 10; i++) { float f = i / 10f, x = mix(Math.max(0.8f, head - 7), head - 1, f); m.point(x, hy + 0.14f * sin(x * 2.1f - t * 0.9f) * (1 - f), 0.1f * cos(x * 1.7f - t * 0.7f) * (1 - f), (o == 0 ? 0.55f : 0.3f) * f, alpha(o == 0 ? EDGE : BLACK, (o == 0 ? 0.7f : 0.97f) * end)); }
             m.ribbon(SOFT, false, 0, 0.5f);
         }
-        needle(m, head, 0, 0, 1, 0, 0, 3.2f, 0.3f, end);
+        needle(m, head, hy, 0, 1, 0, 0, 3.6f, 0.55f, end);
         for (int s = -1; s <= 1; s += 2) for (int k = 0; k < 2; k++) {
             float x = Math.min(len, head - 0.9f - k * 1.3f); if (x < 0.8f) continue;
             float f = x / len, y = mix(k == 0 ? -0.9f : 0.9f, k == 0 ? -0.2f : 0.2f, f * f), z = s * mix(k == 0 ? 2.4f : 3.0f, 0.2f, f * f);
             float x2 = x + 0.5f, f2 = x2 / len, dy = mix(k == 0 ? -0.9f : 0.9f, k == 0 ? -0.2f : 0.2f, f2 * f2) - y, dz = s * mix(k == 0 ? 2.4f : 3.0f, 0.2f, f2 * f2) - z;
-            for (int o = 0; o < 2; o++) { for (int i = 0; i <= 6; i++) { float g = i / 6f, xx = Math.max(0.4f, x - 3.5f * (1 - g)), ff = xx / len; m.point(xx, mix(k == 0 ? -0.9f : 0.9f, k == 0 ? -0.2f : 0.2f, ff * ff), s * mix(k == 0 ? 2.4f : 3.0f, 0.2f, ff * ff), (o == 0 ? 0.17f : 0.09f) * g, alpha(o == 0 ? EDGE : BLACK, (o == 0 ? 0.6f : 0.97f) * end)); }
+            for (int o = 0; o < 2; o++) { for (int i = 0; i <= 6; i++) { float g = i / 6f, xx = Math.max(0.4f, x - 3.5f * (1 - g)), ff = xx / len; m.point(xx, mix(k == 0 ? -0.9f : 0.9f, k == 0 ? -0.2f : 0.2f, ff * ff), s * mix(k == 0 ? 2.4f : 3.0f, 0.2f, ff * ff), (o == 0 ? 0.26f : 0.15f) * g, alpha(o == 0 ? EDGE : BLACK, (o == 0 ? 0.6f : 0.97f) * end)); }
             m.ribbon(SOFT, false, 0, 0.5f); }
-            needle(m, x, y, z, 0.5f, dy, dz, 2.0f, 0.17f, end);
+            needle(m, x, y, z, 0.5f, dy, dz, 2.3f, 0.26f, end);
         }
     }
     /** Where the needles land: they drive in from all round and above and stand in the foe like pins in a doll, a pool under it. */
@@ -258,23 +261,24 @@ final class ShadowSpells extends MagicArt {
         float swim = smooth((t - 3) / 2) * (1 - smooth((t - 10) / 3));
         if (swim > 0.02f) for (int k = 0; k < 5; k++) {                               // fins: the great one in front, two pairs spreading behind it
             int side = k == 0 ? 0 : k % 2 == 1 ? 1 : -1, row = (k + 1) / 2;
-            float x = Math.max(0, head - row * 1.3f), z = side * (0.5f + 0.7f * row), h = (2.2f - 0.5f * row) * swim;
+            float x = Math.max(0, head - row * 1.3f), z = side * (0.5f + 0.7f * row), h = (2.9f - 0.6f * row) * swim;
             point3(m, x, floor, z, -0.8f * h, h, side * 0.25f * h, 0.36f * h / 1.7f, 0.36f, 0.2f, 0.3f, 4, 0, BLACK, RIM, 1);
             m.point(x + 0.34f * h, floor + 0.05f, z, 0.07f, alpha(EDGE, 1)); m.point(x - 0.2f * h, floor + 0.62f * h, z + side * 0.15f * h, 0.07f, alpha(EDGE, 1)); m.point(x - 0.8f * h, floor + h, z + side * 0.25f * h, 0.015f, alpha(PALE, 1)); m.ribbon(SOFT, false, 0, 0.5f);
         }
         float there = ease((t - 9) / 3);
         if (there <= 0) return;
-        pool(m, len, floor + 0.005f, 0, 1.9f * there, end, t, 6);
+        pool(m, len, floor + 0.005f, 0, 2.7f * there, end, t, 6);
+        for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.1f, c = cos(a), d = sin(a), up = ease((t - 9 - i % 2) / 3) * end; needle(m, len + c * 2.5f, floor + (2.6f + 0.8f * (i % 2)) * up, d * 2.5f, c * 0.3f, 1, d * 0.3f, 2.8f * up, 0.3f, up); }
         float peel = smooth((t - 16) / (dur - 18));                                    // the shadow he wore peels down off him, petal by petal
         for (int i = 0; i < 8; i++) {
-            float a = i * TAU / 8 + 0.2f, c = cos(a), d = sin(a), top = 1.9f * there * (1 - peel);
-            for (int j = 0; j <= 6; j++) { float v = j / 6f, q = 1.1f + 1.0f * peel * v * v + 0.3f * sin(PI * v), y = floor + top * v - 0.3f * peel * v * v; m.point(len + c * q, Math.max(floor + 0.04f, y), d * q, 0.38f * (1 - v * 0.85f), alpha(j >= 5 ? PALE : j == 4 ? EDGE : BLACK, end)); }
+            float a = i * TAU / 8 + 0.2f, c = cos(a), d = sin(a), top = 3.0f * there * (1 - peel);
+            for (int j = 0; j <= 6; j++) { float v = j / 6f, q = 1.55f + 1.1f * peel * v * v + 0.35f * sin(PI * v), y = floor + top * v - 0.3f * peel * v * v; m.point(len + c * q, Math.max(floor + 0.04f, y), d * q, 0.56f * (1 - v * 0.85f), alpha(j >= 5 ? PALE : j == 4 ? EDGE : BLACK, end)); }
             m.blade(SOFT, false, 0, 0.5f, -d, 0, c);
         }
         float run = (t - 10) / 10;                                                     // the splash he comes up with
         if (run > 0 && run < 1) for (int pass = 0; pass < 2; pass++) {
-            float q = 2.7f * ease(run);
-            for (int i = 0; i <= 28; i++) { float w = TAU * i / 28, k = q * (i % 2 == 0 ? 1 : 0.9f); m.point(len + cos(w) * k, floor + 0.05f + 0.01f * pass, sin(w) * k, (pass == 0 ? 0.22f : 0.11f) * (1 - run), alpha(pass == 0 ? BLACK : EDGE, 1 - run * run)); }
+            float q = 3.6f * ease(run);
+            for (int i = 0; i <= 28; i++) { float w = TAU * i / 28, k = q * (i % 2 == 0 ? 1 : 0.9f); m.point(len + cos(w) * k, floor + 0.05f + 0.01f * pass, sin(w) * k, (pass == 0 ? 0.34f : 0.17f) * (1 - run), alpha(pass == 0 ? BLACK : EDGE, 1 - run * run)); }
             m.blade(SOFT, false, 0, 0.5f, 0, 0, 1);
         }
     }
@@ -486,17 +490,20 @@ final class ShadowSpells extends MagicArt {
     /** Walgner's Call, on the one who heard it: a rooster's claw of shadow grips the floor under him, black feathers reel round his head. */
     private void talons(MagicMesh m, float t, float dur, float r, float end) {
         float g = ease(t / 5);
-        pool(m, 0, 0, 0, r * 0.7f * g, end, t, 9);
+        pool(m, 0, 0, 0, r * 0.9f * g, end, t, 9);
+        float drop = (1 - ease(t / 6)) * 3.0f, ankle = 2.5f + drop;                    // Walgner's foot stamps down on the foe
+        for (int j = 0; j < 5; j++) { float f = j / 4f; X[j] = -0.5f * f; Y[j] = ankle + 3.0f * f; Z[j] = 0; W[j] = (j % 2 == 0 ? 0.40f : 0.32f) * (1 + 0.5f * f * f) * g; }
+        rimmed(m, 5, 7, 0xFF4A2A08, ORANGE, end);
         for (int k = 0; k < 4; k++) {
-            float a = k == 3 ? PI : (k - 1) * 0.9f, c = cos(a), d = sin(a), l = r * (k == 3 ? 1.35f : 1.8f);
-            creeper(m, 0, 0, c * l, d * l, 0.42f, g, 0, k * 4, end);
-            for (int j = 0; j < 6; j++) { float f = j / 5f; X[j] = c * l * (1 - 0.55f * f); Y[j] = 1.45f * sin(f * 2.3f) * g * end; Z[j] = d * l * (1 - 0.55f * f); W[j] = 0.27f * (1 - 0.55f * f) * (j % 2 == 0 ? 1.25f : 0.85f) * g; }
-            float hx = X[5], hy = Y[5], hz = Z[5]; rimmed(m, 6, 6, BLACK, 0xFF8A1210, end);
-            point3(m, hx, hy, hz, -c * 0.6f * g, -0.6f * g, -d * 0.6f * g, 0.17f * g, 0.02f, 0.25f, 1, 5, k, 0xFF7A0C10, RED, end);
+            float a = k == 3 ? PI : (k - 1) * 0.95f, c = cos(a), d = sin(a), l = r * (k == 3 ? 1.5f : 2.0f);
+            creeper(m, 0, 0, c * l * 1.3f, d * l * 1.3f, 0.34f, g, 0, k * 4, end);
+            for (int j = 0; j < 6; j++) { float f = j / 5f; X[j] = c * l * f; Y[j] = ankle + 0.7f * sin(PI * f) - 1.6f * f * f; Z[j] = d * l * f; W[j] = 0.36f * (1 - 0.45f * f) * (j % 2 == 0 ? 1.2f : 0.8f) * g; }
+            float hx = X[5], hy = Y[5], hz = Z[5]; rimmed(m, 6, 6, 0xFF4A2A08, ORANGE, end);
+            point3(m, hx, hy, hz, -c * 0.45f * g, -1.3f * g, -d * 0.45f * g, 0.24f * g, 0.02f, 0.3f, 1, 5, k, BLACK, RED, end);
         }
         for (int i = 0; i < 5; i++) {
-            float a = i * TAU / 5 + t * 0.24f, c = cos(a), d = sin(a), y = 2.25f + 0.14f * sin(t * 0.3f + i * 2), q = 0.75f;
-            for (int pass = 0; pass < 2; pass++) { for (int j = 0; j < 5; j++) { float f = j / 4f, b = a - 0.75f * f; m.point(cos(b) * q, y + 0.12f * f, sin(b) * q, (pass == 0 ? 0.14f : 0.095f) * sin(PI * clamp(0.1f + 0.85f * f)) * g, pass == 0 ? alpha(RED, end) : alpha(BLACK, end)); } m.blade(SOFT, false, 0, 0.5f, 0, 1, 0); }
+            float a = i * TAU / 5 + t * 0.24f, c = cos(a), d = sin(a), y = 3.9f + drop + 0.14f * sin(t * 0.3f + i * 2), q = 1.1f;
+            for (int pass = 0; pass < 2; pass++) { for (int j = 0; j < 5; j++) { float f = j / 4f, b = a - 0.75f * f; m.point(cos(b) * q, y + 0.12f * f, sin(b) * q, (pass == 0 ? 0.24f : 0.16f) * sin(PI * clamp(0.1f + 0.85f * f)) * g, pass == 0 ? alpha(RED, end) : alpha(BLACK, end)); } m.blade(SOFT, false, 0, 0.5f, 0, 1, 0); }
         }
     }
     /** Dark Prison Hunting Ground: a ragged wall of shadow closes the world off; inside it the pack prowls and springs, and eyes watch from the wall. */
@@ -557,10 +564,10 @@ final class ShadowSpells extends MagicArt {
         float open = ease(t / 6), g = ease((t - 1) / 9) * (1 - smooth((t - dur + 10) / 9)), shut = smooth((t - 7) / 6), squeeze = 1 - 0.1f * shut * Math.max(0, sin(t * 0.35f));
         pool(m, 0, 0, 0, 1.5f * r * open, end, t, 12);
         for (int s = -1; s <= 1; s += 2) {
-            float c = 0.62f * s, d = 0.79f * s, far = r * mix(1.25f, 0.82f, shut) * squeeze, size = 1.15f * Math.min(1.2f, r / 1.4f), in = mix(-0.25f, 0.12f, shut);
+            float c = 0.62f * s, d = 0.79f * s, far = r * mix(1.25f, 0.82f, shut) * squeeze, size = 1.55f * Math.min(1.2f, r / 1.4f), in = mix(-0.25f, 0.12f, shut);
             pool(m, c * r * 1.5f, 0.01f, d * r * 1.5f, 0.95f * open, end, t, s + 13);
             if (g <= 0.04f) continue;
-            for (int j = 0; j < 7; j++) { float f = j / 6f, q = mix(r * 1.55f, far, f * f); X[j] = c * q; Y[j] = -0.2f + 1.0f * sin(f * 1.6f) * g; Z[j] = d * q; W[j] = size * (0.29f - 0.12f * f); }
+            for (int j = 0; j < 7; j++) { float f = j / 6f, q = mix(r * 1.55f, far, f * f); X[j] = c * q; Y[j] = -0.2f + 1.5f * sin(f * 1.6f) * g; Z[j] = d * q; W[j] = size * (0.29f - 0.12f * f); }
             float wx = X[6], wy = Y[6], wz = Z[6]; rimmed(m, 7, m.some(9, 6), BLACK, RIM, 1);
             hand(m, wx, wy + 0.2f * size * g, wz, -c * in, 1, -d * in, -c, -0.1f, -d, size * (0.5f + 0.5f * g), 0.05f + 0.55f * shut, m.some(9, 6), 1);
         }

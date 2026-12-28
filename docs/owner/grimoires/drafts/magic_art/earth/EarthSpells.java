@@ -17,7 +17,8 @@ final class EarthSpells extends MagicArt {
         CLAW = new PaintFigure("earth_claw", KIT), FIST = new PaintFigure("earth_fist", KIT), ROCK = new PaintFigure("earth_boulder", KIT);
     private static final int DIRT = 0, STONE = 1, GRASS = 2, TOP = 3, MUD = 4, DEEP = 5, CLAY = 6, VEIN = 7;
     private static final int DUST0 = 0xFF7E6444, DUST1 = 0xFFD2BA94, AMBER = 0xFFFFC23A, PALE = 0xFFFFF0C0, SHADOW = 0xFF120B06;
-    private static final float G = -1.5f;                                   // the ground under a cast
+    private static float G = -1.5f;                                          // the ground: 1.5 under a cast, 0 under a zone
+    private static boolean across;                                          // the two walls stand across the look: x and z change places
     private static final float[] B = new float[9], Q = new float[20];
     private static final int[] C = new int[4];
 
@@ -34,6 +35,7 @@ final class EarthSpells extends MagicArt {
     /** A block of the ground: middle, size, turn. Only the faces that look at you, each with its own patch of the tile. */
     private static void block(MagicMesh m, int tile, float x, float y, float z, float w, float h, float d, float yaw, float pitch, float roll, float tone, int seed) {
         if (w < 0.03f || h < 0.03f || d < 0.03f) return;
+        if (across) { float k = x; x = z; z = k; k = w; w = d; d = k; k = pitch; pitch = -roll; roll = -k; yaw = -yaw; }
         aim(yaw, pitch, roll);
         for (int f = 0; f < 6; f++) {
             int a = f / 2, iu = a == 0 ? 2 : 0, iv = a == 1 ? 2 : 1; float s = f % 2 == 0 ? 1 : -1;
@@ -76,6 +78,7 @@ final class EarthSpells extends MagicArt {
     /** A ring of dust that rolls outwards over the ground. */
     private static void dust(MagicMesh m, float x, float y, float z, float r, float size, float e, int many, int salt) {
         if (e <= 0 || e >= 1) return;
+        if (across) { float k = x; x = z; z = k; }
         for (int i = 0, n = m.some(many, many / 2); i < n; i++) {
             float a = i * TAU / n + rnd(i, salt), q = r * (0.35f + 0.65f * ease(e)) * (0.85f + 0.3f * rnd(i, salt + 1));
             puff(m, x + cos(a) * q, y + size * (0.35f + 0.5f * e), z + sin(a) * q, size * (0.55f + 0.7f * e), DUST0, DUST1, 0.62f * smooth(e * 7) * (1 - smooth((e - 0.35f) / 0.65f)), i + salt, e * 20);
@@ -95,17 +98,9 @@ final class EarthSpells extends MagicArt {
 
     // ------------------------------------------------------------------ casts
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
-        FlowSoft.floor = G;
-        switch (spell) {
-            case SPIKES -> spikes(m, t, dur, len);
-            case WALL -> mudScreen(m, t, dur, len);
-            case SPLIT -> split(m, t, dur, len);
-            case BOULDER -> boulder(m, t, dur, len, p);
-            case RAMPAGE -> rampage(m, t, dur, len);
-            case CLIFF -> cliff(m, t, dur, len);
-            case FOOLS -> march(m, t, dur, len);
-            default -> { return false; }
-        }
+        FlowSoft.floor = G = -1.5f; across = false;
+        if (spell != BOULDER) return false;
+        boulder(m, t, dur, len, p);
         return true;
     }
 
@@ -117,13 +112,13 @@ final class EarthSpells extends MagicArt {
         dust(m, 0.9f, G, 0, 1.6f, 0.45f, t / 12, 7, 3);
         chips(m, 1.2f, G, 0, 1.6f, 1.6f, 0.22f, (t + 1) / 14, 8, 2, G);
         for (int k = 1; k <= n; k++) {
-            float at = 2 * k, near = Math.min(1, 0.45f + 0.16f * k), up = near * over((t - at + 2.2f) / 3.5f) * (1 - sink), x = len * k / n, g = 0.45f + 0.55f * k / n;
+            float at = 2 * k, near = Math.min(1, 0.3f + 0.17f * k), up = near * over((t - at + 2.2f) / 3.5f) * (1 - sink), x = len * k / n, g = 0.45f + 0.55f * k / n;
             if (t < at - 3) break;
             crack(m, x - 0.5f, G + 0.003f * k, 0, 0.95f, k * 1.9f, (1 - sink) * clamp((t - at + 3) / 2));
             float side = k % 2 == 0 ? 1 : -1;
-            spike(m, x, G - 0.15f, 0.2f * side, (2.2f + 1.7f * g) * up, 0.62f + 0.24f * g, 0, 0.14f * side, -0.34f, STONE, k % 3 == 0 ? VEIN : CLAY, k);
-            spike(m, x - 0.3f, G - 0.1f, -0.8f * side, (1.5f + 1.2f * g) * up, 0.46f + 0.14f * g, 0, -0.62f * side, -0.22f, STONE, CLAY, k + 40);
-            spike(m, x + 0.15f, G - 0.1f, 1.05f * side, (1.0f + 1.0f * g) * up, 0.36f + 0.1f * g, 0, 0.80f * side, -0.18f, DEEP, STONE, k + 80);
+            spike(m, x, G - 0.15f, 0.35f * side, (2.2f + 1.7f * g) * up, 0.62f + 0.24f * g, 0, 0.14f * side, -0.34f, STONE, k % 3 == 0 ? VEIN : CLAY, k);
+            spike(m, x - 0.3f, G - 0.1f, -1.15f * side, (1.5f + 1.2f * g) * up, 0.46f + 0.14f * g, 0, -0.62f * side, -0.22f, STONE, CLAY, k + 40);
+            spike(m, x + 0.15f, G - 0.1f, 1.5f * side, (1.0f + 1.0f * g) * up, 0.36f + 0.1f * g, 0, 0.80f * side, -0.18f, DEEP, STONE, k + 80);
             float e = (t - at + 1) / 11;
             chips(m, x, G, 0, 1.3f, 1.8f, 0.17f, e, 5, k * 3, G);
             if (e > 0 && e < 1) puff(m, x, G + 0.35f, -0.7f * side, 0.45f + 0.6f * e, DUST0, DUST1, 0.55f * sin(PI * e), k, t);
@@ -235,6 +230,13 @@ final class EarthSpells extends MagicArt {
             if (i % 2 == 0) puff(m, xx, y - 0.1f, zz, (0.55f + 0.07f * i) * p, DUST0, DUST1, 0.65f * (1 - i / (float) n) * (1 - hit), i, t);
             else block(m, DIRT, xx, y + sin(a) * 0.8f * p - 0.05f * i, zz + cos(a) * 0.9f * p, s, s, s, a, t * 0.4f + i, i, 1, i);
         }
+        float e = (t - (len - 2.0f) / 1.4f) / Math.max(4, dur - (len - 2.0f) / 1.4f);      // where it arrives it breaks
+        if (e > 0 && e < 1) {
+            m.wave(len, 0.35f, 0, 1, 0, 0, 3.0f * p, clamp(e * 2), PALE);
+            sparks(m, len, 0.5f, 0, 2.6f * p, e * 1.4f, 14, 5, PALE, AMBER);
+            chips(m, len, 0.3f, 0, 3.0f * p, 2.8f * p, 0.42f * p, e, 20, 7, G);
+            dust(m, len, -0.6f, 0, 2.2f * p, 0.9f * p, e, 9, 11);
+        }
     }
 
     /** Rampaging Mother Earth: the earth's own mother rises to the waist in a breaking wave of ground and rides it forward, raking with both arms, throwing all up; then she sinks. */
@@ -308,8 +310,14 @@ final class EarthSpells extends MagicArt {
 
     // ------------------------------------------------------------------ zones
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
-        FlowSoft.floor = 0;
+        FlowSoft.floor = G = 0; across = spell == WALL || spell == CLIFF;
         switch (spell) {
+            case SPIKES -> spikes(m, t, dur, r);
+            case WALL -> mudScreen(m, t, dur, 4);
+            case SPLIT -> split(m, t, dur, r);
+            case RAMPAGE -> rampage(m, t, dur, 18);       // the game caps a zone at 14: the lane is 18
+            case CLIFF -> cliff(m, t, dur, 4);
+            case FOOLS -> march(m, t, dur, 18);
             case CLAWS -> claws(m, t, dur, r);
             case GOLEM -> forming(m, t, dur, r);
             case SINK -> sinkhole(m, t, dur, r);
@@ -322,49 +330,52 @@ final class EarthSpells extends MagicArt {
         return true;
     }
 
-    /** Witch Hunter Claws: six hooked claws of rock burst up round the foe, rear back, and snap shut over its head on the ninth tick. */
+    /** Witch Hunter Claws: five hooked claws of grey rock burst up round the foe, rear back, and snap shut over its head on the ninth tick. */
     private void claws(MagicMesh m, float t, float dur, float r) {
-        float up = over(t / 5), bite = clamp((t - 6.5f) / 2.5f), snap = bite * bite, left = out(t, dur, 8), size = 0.098f * r / 2.2f, q = r * 1.22f;
+        float up = over(t / 5), bite = clamp((t - 6.5f) / 2.5f), snap = bite * bite, left = out(t, dur, 8), size = 0.128f * r / 2.2f, q = r * 1.35f;
         crack(m, 0, 0, 0, r * 1.5f, 0.3f, 1 - left);
         disc(m, 0, 0.015f, 0, r * 0.92f * ease(t / 4) * (1 - left), 0xFF3A2616, 0xFF1E1209);
-        for (int i = 0; i < 6; i++) {
-            float a = i * TAU / 6 + PI / 6, x = cos(a) * q, z = sin(a) * q, rear = (1 - snap) * smooth(t / 6);
+        for (int i = 0; i < 5; i++) {
+            float a = i * TAU / 5 + PI / 5, x = cos(a) * q, z = sin(a) * q, rear = (1 - snap) * smooth(t / 6);
             float shake = t > 9 && t < 20 ? 0.035f * sin(t * 2.6f + i) : 0;
             PaintFigure.rest();
-            PaintFigure.bend(0, -0.34f * rear + 0.20f * snap + shake, 0, 0);
-            PaintFigure.bend(1, 0.04f + 0.62f * snap + 0.55f * left, 0, 0);
-            PaintFigure.bend(2, 0.36f + 0.66f * snap + 0.4f * left, 0, 0);
+            PaintFigure.bend(0, -0.34f * rear + 0.12f * snap + shake, 0, 0);
+            PaintFigure.bend(1, -0.04f + 0.24f * snap + 0.55f * left, 0, 0);
+            PaintFigure.bend(2, 0.36f + 0.50f * snap + 0.4f * left, 0, 0);
             float y = -5f * (1 - up) - 4.5f * left;
-            CLAW.draw(m, x, y, z, size * (i % 2 == 0 ? 1 : 0.86f), (float) Math.atan2(-cos(a), -sin(a)), 0, -y - 0.1f, 99, 0.12f, 0xFFFFFFFF);
+            CLAW.draw(m, x, y, z, size * (i % 2 == 0 ? 1 : 0.9f), (float) Math.atan2(-cos(a), -sin(a)), 0, -y - 0.1f, 99, 0.12f, 0xFFFFFFFF);
             block(m, GRASS, cos(a) * q * 1.22f, 0.12f * up * (1 - left), sin(a) * q * 1.22f, 0.9f * (1 - left), 0.45f * (1 - left), 0.75f * (1 - left), -a, 0, 0.5f, 1, i);
         }
         chips(m, 0, 0, 0, r * 1.6f, 2.0f, 0.24f, (t + 1) / 14, 16, 2, 0);
         if (t >= 8.5f) {
             float e = (t - 8.5f) / 10;
             ripple(m, 0, 0.1f, 0, 0, 1, 0, r * 1.7f, e, DUST1);
-            m.wave(0, 3.0f, 0, 0, 1, 0, r, clamp((t - 8.5f) / 5), PALE);
-            sparks(m, 0, 3.1f, 0, r * 1.2f, e, 16, 3, PALE, AMBER);
-            chips(m, 0, 2.7f, 0, r * 1.5f, 1.3f, 0.2f, e, 12, 8, 0);
-            dust(m, 0, 0, 0, r * 1.2f, 0.7f, (t - 8.5f) / 16, 9, 7);
-            if (t < 12) m.light(0, 3.0f, 0, 1.5f, AMBER, 1 - (t - 8.5f) / 3.5f);
+            m.wave(0, 4.0f, 0, 0, 1, 0, r * 1.4f, clamp((t - 8.5f) / 5), PALE);
+            sparks(m, 0, 4.1f, 0, r * 1.6f, e, 18, 3, PALE, AMBER);
+            chips(m, 0, 3.6f, 0, r * 1.7f, 1.8f, 0.36f, e, 14, 8, 0);
+            dust(m, 0, 0, 0, r * 1.3f, 0.8f, (t - 8.5f) / 16, 9, 7);
+            for (int i = 0, n = m.some(5, 4); i < n && e < 0.8f; i++) puff(m, 0.3f * sin(i * 3), 3.4f + i * 0.6f * ease(e * 2), 0.3f * cos(i * 3), 0.7f + 0.12f * i, DUST0, DUST1, 0.7f * (1 - e / 0.8f), i, t);
+            if (t < 13) m.light(0, 4.0f, 0, 2.4f, AMBER, 1 - (t - 8.5f) / 4.5f);
         }
         chips(m, 0, 2.2f, 0, r * 1.2f, 0.8f, 0.34f, (t - dur + 9) / 9, 14, 12, 0);
     }
 
     /** Clay Guardian, its birth: a churning pool of mud, clods spiral up out of it and pile into a tall heap that bursts as the guardian stands up. */
     private void forming(MagicMesh m, float t, float dur, float r) {
-        float s = r / 1.4f, left = out(t, dur, 6), heave = ease(t / (dur * 0.55f)), burst = clamp((t - dur * 0.55f) / (dur * 0.45f));
+        float s = r / 1.4f * 1.3f, left = out(t, dur, 6), heave = ease(t / (dur * 0.55f)), burst = clamp((t - dur * 0.55f) / (dur * 0.45f));
         disc(m, 0, 0.02f, 0, 1.7f * s * ease(t / 3) * (1 - left), 0xFF2A180C, 0xFF5A3C22);
         disc(m, 0, 0.035f, 0, 0.9f * s * ease(t / 4) * (1 - left), 0xFF140B05, 0xFF3A2414);
         for (int i = 0, n = m.some(34, 18); i < n; i++) {
             float f = (i + 0.5f) / n, up = clamp((t - f * dur * 0.35f) / (dur * 0.25f));
             if (up <= 0) continue;
-            float a = i * 2.4f + (1 - up) * 3 + t * 0.06f, q = s * mix(1.9f, 0.62f - 0.25f * f, ease(up)), h = f * 3.3f * s * ease(up);
-            float fly = ease(burst), qq = q + fly * (1.3f + 1.2f * rnd(i, 2)) * s, hh = Math.max(0.12f, h + fly * 1.2f * rnd(i, 3) - burst * burst * 3.4f), b = (0.34f + 0.2f * rnd(i, 4)) * s * (1 - left);
+            float a = i * 2.4f + (1 - up) * 3 + t * 0.06f, q = s * mix(1.9f, 0.62f - 0.25f * f, ease(up)), h = f * 3.6f * s * ease(up);
+            float fly = ease(burst), qq = q + fly * (1.3f + 1.2f * rnd(i, 2)) * s, hh = Math.max(0.12f, h + fly * 1.2f * rnd(i, 3) - burst * burst * 3.4f), b = (0.46f + 0.24f * rnd(i, 4)) * s * (1 - left);
             block(m, i % 6 == 0 ? GRASS : i % 6 == 1 ? STONE : i % 2 == 0 ? CLAY : DIRT, cos(a) * qq, hh, sin(a) * qq, b, b, b, a, (1 - up) * 3 + burst * 5, (1 - up) * 2, 1, i);
         }
         for (int i = 0; i < 3; i++) { float a = i * TAU / 3 + t * 0.35f; for (int j = 0; j < 9; j++) { float f = j / 8f; m.point(cos(a + f * 3) * (1.25f - 0.6f * f) * s, f * 2.9f * s * heave, sin(a + f * 3) * (1.25f - 0.6f * f) * s, 0.055f * s * sin(PI * clamp(f * 0.9f + 0.05f)), alpha(0xFFD89020, 0.8f * (1 - burst))); } m.ribbon(RIBBON, true, 1, t * 0.08f); }
         ripple(m, 0, 0.08f, 0, 0, 1, 0, 2.6f * s, burst, DUST1);
+        m.wave(0, 0.12f, 0, 0, 1, 0, 2.6f * s, clamp(t / 7), PALE);
+        chips(m, 0, 0, 0, 2.6f * s, 3.4f, 0.4f * s, (t + 1) / (dur * 0.6f), 14, 8, 0);
         dust(m, 0, 0, 0, 1.9f * s, 0.7f * s, t / dur, 9, 3);
     }
 
@@ -388,6 +399,15 @@ final class EarthSpells extends MagicArt {
             float f = frac(t * 0.045f + rnd(i, 1)), a = i * 2.4f + f * 2.6f, q = r * (1.05f - f * 0.9f), b = 0.26f * (1 - f * f) * open;
             block(m, i % 3 == 0 ? STONE : DIRT, cos(a) * q, 0.3f * (1 - f) + b / 3, sin(a) * q, b, b, b, a * 2, t * 0.3f + i, 0, 1, i);
         }
+        float pour = open * (1 - left);
+        for (int i = 0; i < 3 && pour > 0.05f; i++) {                                 // the whirl: everything over the mouth is dragged down
+            for (int j = 0; j <= 14; j++) { float f = j / 14f, a = i * TAU / 3 + f * 4.6f + t * 0.45f, q = r * (1.15f - 0.95f * f); m.point(cos(a) * q, 4.2f * (1 - f) * (1 - f) + 0.15f, sin(a) * q, 0.34f * sin(PI * clamp(f * 0.9f + 0.05f)), alpha(i == 0 ? 0xFFD2B080 : 0xFF86603C, 0.9f * pour)); }
+            m.ribbon(SOFT, false, 0, 0.5f);
+        }
+        for (int i = 0, n = m.some(16, 8); i < n; i++) {
+            float f = frac(t * 0.06f + i / (float) n), a = i * 2.4f + f * 5 + t * 0.2f, q = r * (1.2f - f), b = 0.55f * pour * (1 - f * 0.6f);
+            block(m, i % 3 == 0 ? GRASS : i % 3 == 1 ? STONE : DIRT, cos(a) * q, 3.8f * (1 - f * f) + 0.2f, sin(a) * q, b, b, b, a * 2, t * 0.3f + i, i, 1, i);
+        }
         dust(m, 0, 0, 0, r * 1.25f, 0.55f, t / 24, 10, 5);
         dust(m, 0, 0, 0, r * 0.9f, 0.9f, (t - 24) / 16, 8, 11);
     }
@@ -408,7 +428,8 @@ final class EarthSpells extends MagicArt {
         }
         ripple(m, 0, 0.12f, 0, 0, 1, 0, r * 1.5f, t / 11, DUST1);
         m.wave(0, 0.2f, 0, 0, 1, 0, r * 1.25f, clamp(t / 7), PALE);
-        chips(m, 0, 2.2f, 0, r * 1.1f, 2.8f, 0.34f, (t - 1) / (dur - 1), 22, 4, 0);
+        chips(m, 0, 2.2f, 0, r * 1.2f, 4.2f, 0.62f, (t - 1) / (dur - 1), 24, 4, 0);
+        for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = i * TAU / n + 0.3f, q = r * (i == 0 ? 0 : 0.85f), e = clamp((t - 2) / (dur - 2)); if (e > 0 && e < 1) puff(m, cos(a) * q, 1.5f + 3.2f * ease(e) * (0.6f + 0.4f * rnd(i, 3)), sin(a) * q, 0.8f + 0.7f * e, DUST0, DUST1, 0.7f * (1 - smooth((e - 0.4f) / 0.6f)), i, t); }
         dust(m, 0, 0, 0, r * 1.15f, 0.8f, t / dur, 12, 6);
         for (int i = 0, n = m.some(8, 4); i < n; i++) { float a = i * TAU / n; if (t < 9) m.streak(STREAK, true, cos(a) * r * 0.75f, 0.2f, sin(a) * r * 0.75f, 0, 3.6f * ease(t / 6), 0, 0.14f, alpha(PALE, 0), alpha(PALE, 1 - t / 9)); }
     }
@@ -462,8 +483,17 @@ final class EarthSpells extends MagicArt {
         }
         chips(m, 0, 0.6f, 0, 2.2f, 1.8f, 0.24f, (t - 3) / 14, 14, 3, 0);
         for (int i = 0, n = m.some(5, 5); i < n; i++) {                            // five crooked roots of clay claw up the shell and hold it
-            float a = i * TAU / n + 0.3f, h = (1.5f + 0.4f * rnd(i, 7)) * over((t - 6 - i) / 6) * (1 - left);
-            spike(m, cos(a) * (q + 0.85f), -0.1f, sin(a) * (q + 0.85f), h, 0.34f, -a - PI / 2, 0.42f, 0, DEEP, CLAY, i + 30);
+            float a = i * TAU / n + 0.3f, h = (2.5f + 0.6f * rnd(i, 7)) * over((t - 6 - i) / 6) * (1 - left);
+            spike(m, cos(a) * (q + 1.25f), -0.1f, sin(a) * (q + 1.25f), h, 0.55f, -a - PI / 2, 0.42f, 0, DEEP, CLAY, i + 30);
+        }
+        float fall = clamp((t - 5) / 8), ty = mix(6.0f, 3.0f, fall * fall), tb = (1 - left) * ease((t - 4) / 3), turn = 0.2f + (1 - fall) * 2;
+        if (t > 4 && left < 0.98f) {                                              // the seal: it falls and stops just over the head
+            block(m, CLAY, 0, ty, 0, 1.9f * tb, 0.42f * tb, 1.9f * tb, turn, 0, 0, 1.1f, 7);
+            block(m, DEEP, 0, ty + 0.3f * tb, 0, 1.4f * tb, 0.22f * tb, 1.4f * tb, turn, 0, 0, 1, 8);
+            block(m, VEIN, 0, ty, 0, 1.2f * tb, 0.3f * tb, 1.2f * tb, turn + PI / 4, 0, 0, 1.25f, 9);
+            for (int i = 0; i < 4; i++) { float a = turn + i * PI / 2 + PI / 4; block(m, STONE, cos(a) * 1.3f * tb, ty, sin(a) * 1.3f * tb, 0.4f * tb, 0.7f * tb, 0.4f * tb, -a, 0, 0, 1, i + 50); }
+            m.light(0, ty, 0, 1.5f, AMBER, 0.6f * set * (1 - left));
+            if (fall >= 1) ripple(m, 0, 2.9f, 0, 0, 1, 0, 2.8f, (t - 13) / 9, PALE);
         }
         dust(m, 0, 0, 0, 1.6f, 0.5f, (t - 9) / 14, 8, 2);
         chips(m, 0, 0.9f, 0, 2.0f, 1.0f, 0.26f, (t - dur + 9) / 9, 16, 15, 0);
@@ -509,7 +539,7 @@ final class EarthSpells extends MagicArt {
 
     // ------------------------------------------------------------------ bursts
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
-        FlowSoft.floor = -1;
+        FlowSoft.floor = -1; across = false;
         switch (spell) {
             case BOULDER -> shatter(m, t, dur, p);
             case GOLEM -> fists(m, t, dur, p);
@@ -557,48 +587,47 @@ final class EarthSpells extends MagicArt {
         dust(m, 0, -1, 0, 2.6f * p, 0.65f * p, e, 10, 9);
     }
 
-    /** Gnome Plate: slabs of packed soil with turf and roots wheel in from all round and lock on to you piece by piece, boots first, shoulders last. */
+    /** Gnome Plate: eight great plates of soil with amber seams stand up in a wide ring, wheel in and lock on to you; broad turfed shoulders with stone horns are left standing out to both sides. */
     private void plate(MagicMesh m, float t, float dur, float p) {
-        float left = out(t, dur, 6), k = dur / 26f;
-        disc(m, 0, -0.98f, 0, 1.15f * ease(t / 4) * (1 - left), 0xFF2E1C0E, 0xFF6A4828);
-        crack(m, 0, -0.99f, 0, 2.4f * ease(t / 6), 0.3f, 1 - left);
-        float clap = smooth((t - 9 * k) / (5 * k));
-        for (int i = 0; i < 4 && clap < 1; i++) {                                  // four walls of soil stand up to your chin, then clap shut on you
-            float a = i * PI / 2 + PI / 4, q = 1.45f - 1.15f * clap * clap, h = 1.35f * over(t / (5 * k)) * (1 - 0.65f * clap), wide = 1.15f - 0.75f * clap;
-            block(m, DIRT, cos(a) * q, -1 + h / 2, sin(a) * q, 0.26f, h, wide, -a, 0, 0.14f * (1 - clap), 1, i + 70);
-            block(m, GRASS, cos(a) * (q + 0.02f), -1 + h + 0.06f, sin(a) * (q + 0.02f), 0.34f, 0.2f, wide + 0.06f, -a, 0, 0.14f * (1 - clap), 1, i + 90);
+        float left = out(t, dur, 6), k = dur / 26f, in = smooth((t - 9 * k) / (8 * k));
+        disc(m, 0, -0.98f, 0, 1.7f * ease(t / 4) * (1 - left), 0xFF2E1C0E, 0xFF6A4828);
+        crack(m, 0, -0.99f, 0, 3.4f * ease(t / 6), 0.3f, 1 - left);
+        ripple(m, 0, -0.9f, 0, 0, 1, 0, 3.6f, t / 9, DUST1);
+        for (int i = 0; i < 8 && in < 1; i++) {                                    // the ring of plates, as tall as you
+            float a = i * TAU / 8 + PI / 8 + t * 0.09f, q = 2.7f - 2.15f * in * in, up = over((t - (i % 4) * 0.8f * k) / (5 * k)), g = 1 - 0.6f * in;
+            float h = 1.4f * up * g, x = cos(a) * q, z = sin(a) * q, y = -1 + h / 2 + 0.5f * sin(PI * in), yaw = (float) Math.atan2(cos(a), sin(a));
+            block(m, i % 2 == 0 ? DIRT : STONE, x, y, z, 0.95f * g, h, 0.3f, yaw, 0, 0, 1, i + 70);
+            block(m, i % 2 == 0 ? STONE : DEEP, x, y + h * 0.56f, z, 0.62f * g, h * 0.18f, 0.34f, yaw, 0, 0, 1.05f, i + 80);
+            block(m, GRASS, x, y + h * 0.69f, z, 0.68f * g, 0.18f * up, 0.4f, yaw, 0, 0, 1, i + 90);
+            block(m, VEIN, cos(a) * (q + 0.17f), y, sin(a) * (q + 0.17f), 0.16f * g, h * 0.72f, 0.08f, yaw, 0, 0, 1.25f, i + 60);
         }
-        for (int i = 0; i < 11; i++) {
-            // boots, shins, thighs (pairs), then the belt, the chest, the back and the two shoulders; he faces +x
-            float side = i < 6 ? (i % 2 == 0 ? 1 : -1) : i == 9 ? 1 : i == 10 ? -1 : 0;
-            float px = i == 7 ? 0.22f : i == 8 ? -0.22f : 0, pz = i < 6 ? side * 0.18f : side * 0.50f;
-            float py = i < 2 ? -0.85f : i < 4 ? -0.57f : i < 6 ? -0.34f : i == 6 ? -0.17f : i < 9 ? 0.16f : 0.42f;
-            float w = i < 2 ? 0.46f : i < 6 ? 0.38f : i == 6 ? 0.48f : i < 9 ? 0.17f : 0.46f;
-            float h = i < 4 ? 0.28f : i < 6 ? 0.22f : i == 6 ? 0.14f : i < 9 ? 0.52f : 0.22f;
-            float d = i < 6 ? 0.33f : i == 6 ? 0.76f : i < 9 ? 0.70f : 0.38f;
-            float at = i * 1.35f * k, go = clamp((t - at) / (6 * k));
+        for (int i = 0; i < 9; i++) {                                              // boots, knees, belt, chest, back, shoulders; he faces +x
+            float side = i < 4 ? (i % 2 == 0 ? 1 : -1) : i == 7 ? 1 : i == 8 ? -1 : 0;
+            float px = i == 5 ? 0.3f : i == 6 ? -0.3f : 0, pz = i < 4 ? side * 0.24f : side * 0.72f;
+            float py = i < 2 ? -0.82f : i < 4 ? -0.42f : i == 4 ? -0.12f : i < 7 ? 0.2f : 0.5f;
+            float w = i < 2 ? 0.6f : i < 4 ? 0.48f : i == 4 ? 0.62f : i < 7 ? 0.22f : 0.72f;
+            float h = i < 2 ? 0.38f : i < 4 ? 0.3f : i == 4 ? 0.2f : i < 7 ? 0.62f : 0.38f;
+            float d = i < 4 ? 0.44f : i == 4 ? 0.98f : i < 7 ? 0.92f : 0.66f;
+            float at = (3 + i * 0.95f) * k, go = clamp((t - at) / (6 * k));
             if (go <= 0) continue;
-            float e = ease(go), from = i == 7 ? 0 : i == 8 ? PI : side == 0 ? PI / 4 : side * PI / 2, far = (1 - e) * 2.6f + 1.4f * left, b = from + (1 - e) * 2.6f;
-            float x = px + cos(b) * far, z = pz + sin(b) * far, y = mix(-0.9f, py, e) + 0.35f * sin(PI * go) - 0.3f * left, grow = (1 - left) * (1 + 0.25f * (1 - e * e));
-            float spin = (1 - e) * 3;
-            block(m, i == 6 ? CLAY : MUD, x, y, z, w * grow, h * grow, d * grow, spin, spin, 0, 1.1f, i);
-            if (i < 2 || i > 8) block(m, GRASS, x, y + h / 2 * grow, z, (w + 0.05f) * grow, 0.11f * grow, (d + 0.05f) * grow, spin, spin, 0, 1.1f, i + 20);
-            if (i == 7 || i == 8) block(m, VEIN, x + Math.signum(px) * 0.1f * grow, y + 0.03f, z, 0.04f * grow, 0.24f * grow, 0.24f * grow, spin, spin + PI / 4, 0, 1.2f, i + 40);
-            if (go < 1) m.streak(STREAK, false, x, y, z, cos(b + 0.9f) * 0.8f, -0.2f, sin(b + 0.9f) * 0.8f, 0.09f, alpha(0xFF6E5030, 0.8f), alpha(0xFF6E5030, 0));
-            else if (t - at < 9 * k) m.light(x + px, y, z * 1.3f, 0.35f, AMBER, 0.55f * (1 - (t - at - 6 * k) / (3 * k)));
+            float e = ease(go), from = i == 5 ? 0 : i == 6 ? PI : side == 0 ? PI / 4 : side * PI / 2, far = (1 - e) * 3.4f + 1.6f * left, b = from + (1 - e) * 2.6f;
+            float x = px + cos(b) * far, z = pz + sin(b) * far, y = mix(-0.9f, py, e) + 0.6f * sin(PI * go) - 0.3f * left, grow = (1 - left) * (1 + 0.5f * (1 - e * e)), spin = (1 - e) * 3;
+            block(m, i == 4 ? CLAY : i > 6 ? STONE : MUD, x, y, z, w * grow, h * grow, d * grow, spin, spin, 0, 1.1f, i);
+            if (i < 2 || i > 6) block(m, GRASS, x, y + h / 2 * grow, z, (w + 0.06f) * grow, 0.14f * grow, (d + 0.06f) * grow, spin, spin, 0, 1.1f, i + 20);
+            if (i == 5 || i == 6) block(m, VEIN, x + Math.signum(px) * 0.13f * grow, y + 0.03f, z, 0.04f * grow, 0.3f * grow, 0.3f * grow, spin, spin + PI / 4, 0, 1.25f, i + 40);
+            if (i > 6 && go >= 1) {                                                // horns of stone on each shoulder, leaning out: they stay clear of the eyes
+                float up = over((t - at - 6 * k) / (4 * k)) * (1 - left);
+                spike(m, x, y + 0.15f, z + side * 0.12f, 1.25f * up, 0.34f, 0, side * 0.75f, 0, STONE, CLAY, i + 100);
+                spike(m, x - 0.28f, y + 0.1f, z, 0.85f * up, 0.26f, 0, side * 0.45f, 0.35f, DEEP, STONE, i + 110);
+            }
+            if (go < 1) m.streak(STREAK, false, x, y, z, cos(b + 0.9f) * 1.2f, -0.2f, sin(b + 0.9f) * 1.2f, 0.16f, alpha(0xFF6E5030, 0.85f), alpha(0xFF6E5030, 0));
+            else if (t - at < 9 * k) m.light(x + px, y, z * 1.2f, 0.45f, AMBER, 0.6f * (1 - (t - at - 6 * k) / (3 * k)));
         }
-        for (int i = 0, n = m.some(20, 12); i < n; i++) {                          // a spiral of clods climbs round you, under the eyes
-            float f = (i + 0.5f) / n, e = clamp((t - f * 9 * k) / (13 * k));
-            if (e <= 0 || e >= 1) continue;
-            float a = f * TAU * 2 + t * 0.22f, q = 1.45f - 0.45f * e, b = 0.26f * sin(PI * e);
-            block(m, i % 4 == 0 ? STONE : i % 4 == 1 ? GRASS : DIRT, cos(a) * q, -0.9f + 1.35f * e, sin(a) * q, b, b, b, a, t * 0.3f + i, 0, 1, i);
-        }
-        float lock = (t - 17 * k) / (7 * k);
-        ripple(m, 0, -0.1f, 0, 0, 1, 0, 2.6f, lock, PALE);
-        ripple(m, 0, -0.9f, 0, 0, 1, 0, 3.0f, t / 9, DUST1);
-        for (int i = 0; i < 3; i++) { for (int j = 0; j <= 10; j++) { float f = j / 10f, a = i * TAU / 3 + f * 4 + t * 0.2f; m.point(cos(a) * (0.95f - 0.3f * f), -1 + f * 1.4f * ease(t / (14 * k)), sin(a) * (0.95f - 0.3f * f), 0.07f * (1 - f * 0.6f), alpha(0xFF6FA83C, 1 - left)); } m.ribbon(SOFT, false, 0, 0.5f); }
-        dust(m, 0, -1, 0, 2.0f, 0.4f, t / (dur * 0.7f), 8, 3);
-        chips(m, 0, -0.6f, 0, 2.6f, 1.2f, 0.18f, (t - dur + 9) / 9, 14, 9, -1);
+        float lock = (t - 17 * k) / (8 * k);
+        ripple(m, 0, -0.1f, 0, 0, 1, 0, 3.4f, lock, PALE);
+        if (lock > 0 && lock < 1) sparks(m, 0, 0.2f, 0, 2.8f, lock, 16, 4, PALE, AMBER);
+        dust(m, 0, -1, 0, 2.6f, 0.55f, t / (dur * 0.7f), 9, 3);
+        chips(m, 0, -0.6f, 0, 3.0f, 1.6f, 0.26f, (t - dur + 9) / 9, 16, 9, -1);
     }
 
     /** Swallowing Ground's second blow: eight wedges of the floor rear up like jaws and clap together over the foe, and a column of soil shoots out between them. */

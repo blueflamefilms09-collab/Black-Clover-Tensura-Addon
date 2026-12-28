@@ -53,3 +53,7 @@ black_blade_shadow_strike DARK_SLASH_BLADE=cast
 
 Old layers that stop drawing for tagged effects (nothing to do, `FlowDraw.redrawn`): DarkFxLayer/DarkFlow, DarkMagicLayer, DarkSlashLayer.
 With `visual.flowingMagic` off every old look is back.
+
+## Second pass
+Made bigger / readable from behind: black_hole, dimension_slash (cast and hit), death_thrust (cast and hit), iai_slash cast, black_star (both), dimension_slash_equinox cast (jagged horizon instead of a smooth lens), deep_black_blade, avidya_blunt_strike (slanted swing). Rows are in `rows.txt` (18, rows.sh 0 bad).
+Not happy with: far hits (14+ blocks) stay small from behind because of distance; seen only in the film tool (no game, movement or first person).

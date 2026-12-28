@@ -225,38 +225,39 @@ final class WaterSpells extends MagicArt {
         spray(m, 1.8f, 0, 0, 2f * p, clamp(t / 8), 8, 9, .07f, .1f);
     }
 
-    // ================================================================ the small ball and the cascade
-    /** Sea Dragon's Waterball: a tiny sea dragon wound round a ball of water; it leaves the palm and unwinds behind. */
+    /** Sea Dragon's Waterball: a small sea dragon wound round a ball of water; it swings out past the shoulder in a high curve and unwinds behind. */
     private static void waterball(MagicMesh m, float t, float dur, float len, float p) {
-        float hit = Math.max(5, dur - 5), k = clamp(t / hit), x = mix(1.7f, len, k), r = .66f * p * ease(.3f + t / 5f), gone = smooth((t - hit) / 2), lift = 1.1f * sin(PI * k);
-        float a = 1 - gone;
-        orbOfWater(m, x, lift, 0, r * (1 + gone * .8f), t, a);
-        int n = m.some(22, 12);
-        for (int i = 0; i < n; i++) {                                   // the little dragon's body: two turns round the ball, then away behind
-            float f = i / (n - 1f), wrap = 1 - f, ang = f * 9f - t * .55f, q = r * (1.28f + .15f * wrap);
-            float back = wrap * wrap * Math.min(2.6f, x - 1) ;
-            X[i] = x + r * .5f - back - (1 - f) * r * 1.2f; Y[i] = lift * (1 - wrap * wrap * .5f) + sin(ang) * q * (1 - .5f * wrap * wrap); Z[i] = cos(ang) * q * (1 - .5f * wrap * wrap); W[i] = r * (.08f + .34f * f);
+        float hit = Math.max(5, dur - 5), k = clamp(t / hit), x = mix(1.7f, len, k), r = .84f * p * ease(.35f + t / 5f), gone = smooth((t - hit) / 2), a = 1 - gone;
+        float lift = 1.6f * sin(PI * k), side = 1.5f * (1 - k) + 1.1f * sin(PI * k);
+        orbOfWater(m, x, lift, side, r * (1 + gone * .8f), t, a);
+        int n = m.some(24, 12);
+        for (int i = 0; i < n; i++) {                                   // the little dragon's body: two turns round the ball, then back along the way it came
+            float f = i / (n - 1f), wrap = 1 - f, ang = f * 9f - t * .55f, q = r * (1.6f + .25f * wrap) * (1 - .45f * wrap * wrap), back = wrap * wrap * Math.min(3.2f, x - 1), bx = x + r * .5f - back - wrap * r * 1.2f, u = clamp((bx - 1.7f) / Math.max(1, len - 1.7f));
+            X[i] = bx; Y[i] = 1.6f * sin(PI * u) + sin(ang) * q; Z[i] = 1.5f * (1 - u) + 1.1f * sin(PI * u) + cos(ang) * q; W[i] = r * (.1f + .46f * f);
         }
-        tube(m, n, 6, PALE, .85f * a, t * .14f, .24f);
+        tube(m, n, 7, PALE, .9f * a, t * .14f, .24f);
         float hx = X[n - 1], hy = Y[n - 1], hz = Z[n - 1];
-        for (int i = 2; i < n - 2; i += 4) { m.streak(STREAK, false, X[i], Y[i], Z[i], (X[i] - x) * .5f - .15f, (Y[i] - lift) * .7f + .12f, Z[i] * .7f, W[i] * .7f, alpha(FOAM, a), alpha(BLUE, 0)); }
-        if (a > .1f) { PaintFigure.rest(); PaintFigure.bend(1, .45f + .25f * sin(t * .8f), 0, 0); figure(m, HEAD, hx, hy, hz, r * .05f * a, 1, (lift - hy) * .6f, -hz * .6f); PaintFigure.rest(); }
-        for (int i = 0, q = m.some(8, 4); i < q; i++) { float f = frac(t * .12f + rnd(i, 7)), bx = x - f * 2.2f; if (bx > 1.4f) stone(m, bx, lift + (rnd(i, 8) - .5f) * r * 1.6f - f * f * .5f, (rnd(i, 9) - .5f) * r * 1.6f, .06f * p * (1 - f) * a, i, t * .4f, DEEP, i % 2 == 0 ? FOAM : BLUE); }
-        ring(m, 1.7f, 0, 0, 1, 0, 0, .2f * p, .9f * p * ease(t / 6), PALE, 1 - clamp(t / 6), t * .2f);
-        drops(m, x, 0, 0, 1.6f * p, 1f, clamp((t - hit) / (dur - hit)), 14, 3, .08f * p);
+        for (int i = 2; i < n - 2; i += 3) m.streak(STREAK, false, X[i], Y[i], Z[i], -.35f, (Y[i] - lift) * .8f + .15f, (Z[i] - side) * .8f, W[i] * .8f, alpha(FOAM, a), alpha(BLUE, 0));
+        if (a > .1f) { PaintFigure.rest(); PaintFigure.bend(1, .45f + .25f * sin(t * .8f), 0, 0); figure(m, HEAD, hx, hy, hz, r * .075f * a, 1, (lift - hy) * .6f, (side - hz) * .6f); PaintFigure.rest(); }
+        for (int i = 0, q = m.some(12, 5); i < q; i++) { float f = frac(t * .12f + rnd(i, 7)), bx = x - f * 2.6f; if (bx > 1.4f) stone(m, bx, lift + (rnd(i, 8) - .5f) * r * 2.6f - f * f * .5f, side + (rnd(i, 9) - .5f) * r * 2.6f, .11f * p * (1 - f) * a, i, t * .4f, DEEP, i % 2 == 0 ? FOAM : BLUE); }
+        ring(m, 1.7f, 0, 1.2f, 1, 0, 0, .4f * p, 1.4f * p * ease(t / 6), PALE, 1 - clamp(t / 7), t * .2f);
+        drops(m, x, 0, 0, 2.4f * p, 1.8f * p, clamp((t - hit) / (dur - hit)), 18, 3, .13f * p);
     }
 
-    /** ...and where it lands the breath goes out of them: a slap of bubbles. */
+    /** ...and where it lands the breath goes out of them: the ball bursts into a tall slap of bubbles inside a crown of water. */
     private static void bubbleBurst(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), a = 1 - smooth((e - .45f) / .55f);
-        orbOfWater(m, 0, 0, 0, .7f * p * ease(t / 3) * (1 - smooth((t - 3) / 5)), t, 1 - smooth((t - 2) / 6));
-        for (int i = 0, n = m.some(9, 5); i < n; i++) {
-            float g = i * 2.4f, q = p * (.45f + 1.0f * rnd(i, 3)) * ease(e * 1.6f), y = p * (rnd(i, 4) * .9f - .25f) + e * e * 1.2f * rnd(i, 5), r = p * (.13f + .17f * rnd(i, 6)) * ease(t / 3) * (1 - smooth((e - .5f - .4f * rnd(i, 7)) * 5));
-            if (r > .02f) { m.globe(OWN, false, cos(g) * q, y, sin(g) * q, r, t * .1f + i, alpha(BLUE, .66f), EVEN); m.sprite(SOFT, false, cos(g) * q, y, sin(g) * q, r * 1.15f, 0, alpha(PALE, .35f)); m.sprite(SPARK, true, cos(g) * q - r * .3f, y + r * .5f, sin(g) * q, r * .8f, 0, FOAM); }
+        float e = clamp(t / dur), a = 1 - smooth((e - .5f) / .5f), o = ease(t / 4);
+        orbOfWater(m, 0, .1f, 0, 1.35f * p * ease(t / 3) * (1 - smooth((t - 3) / 5)), t, 1 - smooth((t - 2) / 6));
+        for (int i = 0, n = m.some(9, 6); i < n; i++) {
+            float g = i * 2.4f, q = p * (.6f + 1.4f * rnd(i, 3)) * ease(e * 1.8f), y = p * (rnd(i, 4) * 1.6f - .3f) + e * 2.4f * p * rnd(i, 5), r = p * (.22f + .3f * rnd(i, 6)) * o * (1 - smooth((e - .55f - .35f * rnd(i, 7)) * 5));
+            if (r > .03f) { float bx = cos(g) * q, bz = sin(g) * q; m.globe(OWN, false, bx, y, bz, r, t * .1f + i, alpha(i % 3 == 0 ? SEA : BLUE, .8f), EVEN); m.sprite(SOFT, false, bx, y, bz, r * 1.2f, 0, alpha(PALE, .35f)); m.sprite(SPARK, true, bx - r * .3f, y + r * .5f, bz, r * .9f, 0, FOAM); }
         }
-        ring(m, 0, -.9f, 0, 0, 1, 0, 1.0f * p * ease(e), 1.9f * p * ease(e * 1.4f), BLUE, a, e * 3);
-        drops(m, 0, 0, 0, 2f * p, 1.1f * p, e, 16, 11, .08f * p);
-        spray(m, 0, 0, 0, 2.2f * p, clamp(t / 8), 14, 2, .08f * p, .2f);
+        crownWall(m, 0, -.95f, 0, .5f * p + 1.4f * p * ease(e * 1.3f), 2.1f * p * sin(PI * clamp(e * 1.1f + .05f)), .9f * p, 7, .2f, BLUE, a);
+        tips(m, 0, -.95f, 0, .5f * p + 1.4f * p * ease(e * 1.3f), 2.1f * p * sin(PI * clamp(e * 1.1f + .05f)), .9f * p, 7, .2f, a);
+        ring(m, 0, -.9f, 0, 0, 1, 0, 1.3f * p * ease(e), 2.6f * p * ease(e * 1.4f), SEA, a, e * 3);
+        drops(m, 0, 0, 0, 2.6f * p, 2.2f * p, e, 18, 11, .12f * p);
+        spray(m, 0, 0, 0, 2.8f * p, clamp(t / 8), 14, 2, .11f * p, .3f);
+        m.halo(0, .2f, 0, .4f, 1.9f * p * (1 - clamp(t / 6)), alpha(FOAM, .8f));
     }
 
     /** Cascade Destroyer: four balls of water that pour up out of the hand and plunge down on the foes one after another. */
@@ -281,53 +282,63 @@ final class WaterSpells extends MagicArt {
 
     /** ...each lands as a short waterfall out of the air. */
     private static void fall(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), a = 1 - smooth((e - .55f) / .45f), top = mix(3.4f, .2f, ease((t - 2) / (dur - 2))) * p, low = mix(2.6f * p, -.95f, ease(t / 3));
+        float e = clamp(t / dur), a = 1 - smooth((e - .55f) / .45f), top = mix(4.6f, .8f, ease((t - 2) / (dur - 2))) * p, low = mix(3.6f * p, -.95f, ease(t / 3));
         int n = 8;
-        for (int i = 0; i < n; i++) { float f = i / (n - 1f); X[i] = .08f * sin(f * 7 + t); Y[i] = mix(low, Math.max(low + .2f, top), f); Z[i] = .08f * cos(f * 6 + t * 1.3f); W[i] = p * (.85f - .62f * f) * a; }
-        tube(m, n, 9, BLUE, .8f * a, -t * .22f, .26f);
-        crownWall(m, 0, -.95f, 0, .85f * p + 1.3f * p * ease(e), 1.8f * p * sin(PI * clamp(e * 1.15f)), .7f * p, 7, 0, BLUE, a);
-        tips(m, 0, -.95f, 0, .85f * p + 1.3f * p * ease(e), 1.8f * p * sin(PI * clamp(e * 1.15f)), .7f * p, 7, 0, a);
+        for (int i = 0; i < n; i++) { float f = i / (n - 1f); X[i] = .08f * sin(f * 7 + t); Y[i] = mix(low, Math.max(low + .2f, top), f); Z[i] = .08f * cos(f * 6 + t * 1.3f); W[i] = p * (1.15f - .8f * f) * a; }
+        tube(m, n, 9, BLUE, .85f * a, -t * .22f, .26f);
+        foam(m, 0, top, 0, .6f * p, t, 9, .17f * p * a, 7);
+        crownWall(m, 0, -.95f, 0, .85f * p + 1.3f * p * ease(e), 2.6f * p * sin(PI * clamp(e * 1.15f)), .7f * p, 7, 0, BLUE, a);
+        tips(m, 0, -.95f, 0, .85f * p + 1.3f * p * ease(e), 2.6f * p * sin(PI * clamp(e * 1.15f)), .7f * p, 7, 0, a);
         ring(m, 0, -.93f, 0, 0, 1, 0, .8f * p * ease(e), 2.1f * p * ease(e * 1.3f), SEA, a, e * 3);
         drops(m, 0, -.6f, 0, 2.2f * p, 1.5f * p, e, 14, 5, .09f * p);
     }
 
-    // ================================================================ lances and the bullet
-    /** Aqua Javelin: a long needle of hard-pressed water with a drill of two streams round it; rings of pressure hang where it passed. */
+    /** Aqua Javelin: a long needle of hard-pressed water; three thick streams corkscrew wide round it and heavy rings of pressure hang where it passed. */
     private static void javelin(MagicMesh m, float t, float dur, float len, float p) {
-        float tip = Math.min(len, 4.2f + 2.6f * t), back = Math.max(1.3f, tip - 6.5f * p), a = 1 - smooth((t - dur + 3) / 3), r = .48f * p;
+        float tip = Math.min(len, 4.6f + 2.4f * t), back = Math.max(1.4f, tip - 7f * p), a = 1 - smooth((t - dur + 3) / 3), r = .66f * p;
         int n = 9;
-        for (int i = 0; i < n; i++) { float f = i / (n - 1f); X[i] = mix(back, tip - 1.1f * p, f); Y[i] = Z[i] = 0; W[i] = r * (.25f + .9f * f); }
-        tube(m, n, 8, BLUE, .92f * a, t * .3f, .3f);
+        for (int i = 0; i < n; i++) { float f = i / (n - 1f); X[i] = mix(back, tip - 1.4f * p, f); Y[i] = Z[i] = 0; W[i] = r * (.2f + .85f * f); }
+        tube(m, n, 8, SEA, .95f * a, t * .3f, .3f);
         for (int i = 0; i < n; i++) W[i] *= .5f;
-        tube(m, n, 5, PALE, a, t * .5f, .2f);
-        m.shard(tip - 1.2f * p, 0, 0, 1.9f * p, 0, 0, r * 1.9f, t * .5f, alpha(BLUE, a));
-        m.shard(tip - .7f * p, 0, 0, 1.35f * p, 0, 0, r * .9f, -t, alpha(FOAM, a));
-        for (int side = -1; side <= 1; side += 2) {                      // the head's two blades of water
-            m.point(tip - .9f * p, side * r * 1.4f, 0, r * .9f, alpha(PALE, a)); m.point(tip - 2.0f * p, side * r * 3.1f, 0, r * .65f, alpha(BLUE, a)); m.point(tip - 3.4f * p, side * r * 3.4f, 0, .01f, alpha(DEEP, 0)); m.ribbon(OWN, false, 1, -t * .2f);
+        tube(m, n, 5, FOAM, a, t * .5f, .2f);
+        m.shard(tip - 1.5f * p, 0, 0, 2.4f * p, 0, 0, r * 1.9f, t * .5f, alpha(BLUE, a));
+        m.shard(tip - .9f * p, 0, 0, 1.7f * p, 0, 0, r * .9f, -t, alpha(FOAM, a));
+        for (int j = 0; j < 4; j++) {                                    // four barbs of water swept back off the head
+            float g = j * PI / 2 + PI / 4 + t * .12f, c = cos(g), s = sin(g);
+            m.point(tip - 1.1f * p, c * r * 1.1f, s * r * 1.1f, r * .8f, alpha(PALE, a)); m.point(tip - 2.4f * p, c * r * 2.7f, s * r * 2.7f, r * .7f, alpha(BLUE, a)); m.point(tip - 4.2f * p, c * r * 3.1f, s * r * 3.1f, .02f, alpha(DEEP, a * .4f)); m.ribbon(OWN, false, 1, -t * .2f);
         }
-        for (int j = 0; j < 2; j++) {
-            int q = m.some(24, 12);
-            for (int i = 0; i < q; i++) { float f = i / (q - 1f), x = mix(back - .5f, tip - .8f, f), g = x * 2.1f - t * 1.7f + j * PI, o = r * (2.7f - 1.4f * f); X[i] = x; Y[i] = sin(g) * o; Z[i] = cos(g) * o; W[i] = .11f * p * sin(PI * clamp(f * .9f + .05f)); }
-            band(m, q, FOAM, a, t * .3f, 3);
+        for (int j = 0; j < 3; j++) {
+            int q = m.some(20, 11);
+            for (int i = 0; i < q; i++) { float f = i / (q - 1f), x = mix(1.6f, Math.max(2f, tip - 1.5f), f), g = x * .75f - t * 1.3f + j * TAU / 3, o = p * (2.1f - 1.2f * f) * (.5f + .5f * ease(t / 3)); X[i] = x; Y[i] = sin(g) * o; Z[i] = cos(g) * o; W[i] = .3f * p * sin(PI * clamp(f * .88f + .08f)) * a; }
+            tube(m, q, 6, j == 0 ? PALE : j == 1 ? BLUE : SEA, .9f * a, t * .35f, .25f);
         }
-        for (float x = 3.5f; x < tip - 1; x += 4.2f) { float age = (tip - x) / 2.6f, o = clamp(age / 6); ring(m, x, 0, 0, 1, 0, 0, p * (.2f + 1.0f * ease(o)), p * (.6f + 1.5f * ease(o)), BLUE, (1 - o * o) * a, t * .2f); }
-        spray(m, 1.7f, 0, 0, 2f * p, clamp(t / 8), 10, 4, .07f, 0);
-        spray(m, tip - .6f, 0, 0, 1.4f * p, frac(t * .25f), 8, 8, .05f, 0);
+        for (float x = 3.5f; x < tip - 1; x += 4.2f) { float age = (tip - x) / 2.6f, o = clamp(age / 7); ring(m, x, 0, 0, 1, 0, 0, p * (.5f + 1.1f * ease(o)), p * (1.1f + 1.6f * ease(o)), SEA, (1 - o * o * o) * a, t * .2f); ring(m, x + .1f, 0, 0, 1, 0, 0, p * (.3f + 1.0f * ease(o)), p * (.65f + 1.2f * ease(o)), DEEP, (1 - o * o) * a, -t * .2f); }
+        spray(m, 1.7f, 0, 0, 2.6f * p, clamp(t / 8), 12, 4, .1f, 0);
+        spray(m, tip - .6f, 0, 0, 1.6f * p, frac(t * .25f), 8, 8, .07f, 0);
     }
 
-    /** ...through each body: a round hole punched in water, needles out the sides. */
+    /** ...through each body: the javelin bursts out of the back, a ragged cone of water torn open round it. */
     private static void pierce(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), a = 1 - smooth((e - .5f) / .5f), o = ease(e * 1.6f);
-        ring(m, 0, 0, 0, 1, 0, 0, 2.6f * p * o, 3.6f * p * o + .2f, BLUE, a, e * 2);
-        ring(m, 0, 0, 0, 1, 0, 0, 1.2f * p * o, 1.8f * p * o + .1f, SEA, a, -e * 2);
-        for (int side = -1; side <= 1; side += 2) { m.shard(0, 0, 0, side * 3.8f * p * ease(t / 3), 0, 0, .5f * p * (1 - e), t * .3f, alpha(BLUE, a)); m.shard(0, 0, 0, side * 2.6f * p * ease(t / 3), 0, 0, .2f * p * (1 - e), -t * .3f, alpha(FOAM, a)); }
-        for (int i = 0, n = m.some(10, 6); i < n; i++) { float g = TAU * i / n + .3f, l = p * (2.2f + 1.6f * rnd(i, 2)) * o; m.streak(STREAK, false, 0, cos(g) * l * .35f, sin(g) * l * .35f, 0, cos(g) * l * .75f, sin(g) * l * .75f, .14f * p * (1 - e), alpha(FOAM, a), alpha(BLUE, a * .6f)); }
-        drops(m, 0, 0, 0, 3f * p, 1.5f * p, e, 12, 21, .13f * p);
+        float e = clamp(t / dur), a = 1 - smooth((e - .55f) / .45f), o = ease(t / 4);
+        int teeth = 9, n = teeth * 2;
+        for (int layer = 0; layer < 2; layer++) {
+            float R = (layer == 0 ? 2.9f : 1.9f) * p * (.35f + .65f * ease(e * 1.8f)), fwd = (layer == 0 ? .7f : 1.7f) * p * o;
+            for (int row = 0; row < 3; row++) for (int i = 0; i <= n; i++) {
+                float g = TAU * (i % n) / n + layer * .35f, tooth = i % 2 == 0 ? 1.35f : .78f, q = R * (row == 0 ? .22f : row == 1 ? .66f : tooth * (.92f + .16f * rnd(i % n, layer))), x = row == 0 ? 0 : row == 1 ? fwd * .55f : fwd * (i % 2 == 0 ? 1.5f : .8f);
+                m.node(x, sin(g) * q + .2f, cos(g) * q, i * .3f, 1.1f - row * .5f - e, alpha(row == 2 ? (layer == 0 ? PALE : FOAM) : row == 1 ? BLUE : DEEP, a * (row == 2 ? .95f : .85f)));
+            }
+            m.net(OWN, false, n + 1);
+        }
+        m.shard(-.6f * p, .2f, 0, 4.2f * p * ease(t / 3), 0, 0, .55f * p * (1 - e * .7f), t * .3f, alpha(SEA, a));
+        m.shard(.4f * p, .2f, 0, 3.6f * p * ease(t / 3), 0, 0, .25f * p * (1 - e * .7f), -t * .3f, alpha(FOAM, a));
+        for (int i = 0, k = m.some(10, 6); i < k; i++) { float g = TAU * i / k + .3f, l = p * (2.6f + 1.4f * rnd(i, 2)) * o; m.streak(STREAK, false, .3f, cos(g) * l * .4f + .2f, sin(g) * l * .4f, .5f, cos(g) * l * .65f, sin(g) * l * .65f, .2f * p * (1 - e), alpha(FOAM, a), alpha(BLUE, a * .6f)); }
+        ring(m, 0, -.93f, 0, 0, 1, 0, .8f * p * ease(e), 2.2f * p * ease(e * 1.5f), BLUE, a, e * 3);
+        drops(m, 0, .2f, 0, 3f * p, 1.8f * p, e, 16, 21, .16f * p);
     }
 
     /** Valkyrie Tide Lance: the knight's great lance in a sleeve of turning water; the sea splits into two walls behind it. */
     private static void tideLance(MagicMesh m, float t, float dur, float len, float p) {
-        float tip = Math.min(len, 8.5f + 2.4f * t), a = 1 - smooth((t - dur + 4) / 4), size = .1f * p * ease(.35f + t / 4f), x = tip - 76 * size;
+        float tip = Math.min(len, 8.5f + 2.4f * t), a = 1 - smooth((t - dur + 4) / 4), size = .12f * p * ease(.35f + t / 4f), x = tip - 76 * size;
         float lx = Math.max(1.8f + 23 * size, x);
         PaintFigure.rest(); LANCE_FIG.draw(m, lx, 0, 0, size * (.35f + .65f * a), PI / 2, 0, -99, 99, .1f, 0xFFFFFFFF);
         int n = m.some(10, 6);
@@ -345,12 +356,12 @@ final class WaterSpells extends MagicArt {
             for (int row = 0; row < 4; row++) {
                 float f = row / 3f;
                 for (int i = 0; i < cols; i++) {
-                    float u = i / (cols - 1f), sx = mix(1.8f, end + .8f, u), age = (tip - sx) / 2.4f, rise = sin(PI * clamp(age / 9 + .12f)) * smooth(u * 4 + .2f), hh = (.35f + .55f * rise * (1 + .25f * sin(sx * 1.9f - t))) * p * rise, z = side * (.9f + .22f * age + .9f * f * f * rise) * p;
+                    float u = i / (cols - 1f), sx = mix(1.8f, end + .8f, u), age = (tip - sx) / 2.4f, rise = sin(PI * clamp(age / 9 + .12f)) * smooth(u * 4 + .2f), hh = (.4f + 2.2f * rise * (1 + .25f * sin(sx * 1.9f - t))) * p * (.25f + .75f * rise) * a, z = side * (1.5f + .24f * age + 1.2f * f * f * rise) * p;
                     m.node(sx, -1.45f + hh * f, z, sx * .28f - t * .1f, 1.02f - f * .9f, alpha(blend(SEA, FOAM, f * f), a * (.95f - .2f * f)));
                 }
             }
             m.net(OWN, false, cols);
-            for (int i = 0, q = m.some(9, 4); i < q; i++) { float u = frac(i * .37f + t * .04f), sx = mix(2.5f, end, u); stone(m, sx, -1.45f + (.5f + rnd(i, 2)) * p * sin(PI * clamp((tip - sx) / 24f + .1f)), side * (1 + .2f * (tip - sx) / 2.4f) * p, .09f * p * a, i + t * .3f, i, PALE, FOAM); }
+            for (int i = 0, q = m.some(9, 4); i < q; i++) { float u = frac(i * .37f + t * .04f), sx = mix(2.5f, end, u); stone(m, sx, -1.45f + (.5f + rnd(i, 2)) * p * sin(PI * clamp((tip - sx) / 24f + .1f)), side * (1.6f + .24f * (tip - sx) / 2.4f) * p, .15f * p * a, i + t * .3f, i, PALE, FOAM); }
         }
         ring(m, 2.2f, 0, 0, 1, 0, 0, 1.5f * p * ease(t / 5), 2.2f * p * ease(t / 5), BLUE, 1 - clamp(t / 7), t * .2f);
         m.sprite(SPARK, true, tip, 0, 0, 1.0f * p, t * .3f, alpha(PALE, a));
@@ -358,15 +369,15 @@ final class WaterSpells extends MagicArt {
 
     /** ...what it meets is carried off in a standing plume of the sea. */
     private static void plume(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), a = 1 - smooth((e - .55f) / .45f), h = 4.2f * p * ease(t / 5) * (1 - .35f * smooth((e - .5f) * 2));
+        float e = clamp(t / dur), a = 1 - smooth((e - .55f) / .45f), h = 5.4f * p * ease(t / 5) * (1 - .35f * smooth((e - .5f) * 2));
         for (int j = -1; j <= 1; j++) {
             int n = 9;
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f); X[i] = j * p * (.15f + 1.5f * f * f * ease(e * 2)); Y[i] = -1 + h * (j == 0 ? 1 : .7f) * f; Z[i] = sin(j * 2 + f * 5 - t * .5f) * .12f * p; W[i] = p * (j == 0 ? .62f : .38f) * (1 - .8f * f) * (1 + .3f * sin(f * 11 - t)) * a; }
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f); X[i] = j * p * (.3f + 2.4f * f * f * ease(e * 2)); Y[i] = -1 + h * (j == 0 ? 1.1f : .78f) * f; Z[i] = -j * p * 1.6f * f * f * ease(e * 2) + sin(j * 2 + f * 5 - t * .5f) * .12f * p; W[i] = p * (j == 0 ? .7f : .48f) * (1 - .8f * f) * (1 + .3f * sin(f * 11 - t)) * a; }
             tube(m, n, 8, j == 0 ? BLUE : SEA, .82f * a, t * .25f, .25f);
             if (j == 0) foam(m, 0, -1 + h, 0, .7f * p, t, 7, .11f * p * a, 7);
         }
-        crownWall(m, 0, -.95f, 0, .6f * p + 1.5f * p * ease(e * 1.3f), 1.5f * p * sin(PI * clamp(e * 1.1f)), .8f * p, 9, e, SEA, a);
-        tips(m, 0, -.95f, 0, .6f * p + 1.5f * p * ease(e * 1.3f), 1.5f * p * sin(PI * clamp(e * 1.1f)), .8f * p, 9, e, a);
+        crownWall(m, 0, -.95f, 0, .6f * p + 1.8f * p * ease(e * 1.3f), 3.2f * p * sin(PI * clamp(e * 1.1f)), .9f * p, 9, e, SEA, a);
+        tips(m, 0, -.95f, 0, .6f * p + 1.8f * p * ease(e * 1.3f), 3.2f * p * sin(PI * clamp(e * 1.1f)), .9f * p, 9, e, a);
         ring(m, 0, -.93f, 0, 0, 1, 0, 1.5f * p * ease(e), 3.4f * p * ease(e * 1.2f), BLUE, a, e * 4);
         drops(m, 0, 0, 0, 3f * p, 2.6f * p, e, 20, 31, .11f * p);
         spray(m, 0, -.5f, 0, 3.4f * p, clamp(t / 10), 14, 6, .1f * p, .5f);
@@ -480,7 +491,7 @@ final class WaterSpells extends MagicArt {
         float e = clamp(t / dur), a = 1 - smooth((e - .55f) / .45f), grow = ease(t / 4);
         for (int j = 0; j < 3; j++) {
             float g = j * TAU / 3 + .9f; int n = 11;
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f) * grow, q = p * (1.9f - 1.75f * f * f); X[i] = cos(g + f * .9f) * q; Y[i] = -1 + 3.1f * p * (float) Math.sin(f * 1.9f); Z[i] = sin(g + f * .9f) * q; W[i] = .5f * p * (1 - i / (n - 1f)) * a + .01f; }
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f) * grow, q = p * (2.6f - 2.4f * f * f); X[i] = cos(g + f * .9f) * q; Y[i] = -1 + 4.1f * p * (float) Math.sin(f * 1.9f); Z[i] = sin(g + f * .9f) * q; W[i] = .68f * p * (1 - i / (n - 1f)) * a + .01f; }
             tube(m, n, 7, DEEP, .9f * a, t * .2f, .3f);
             for (int i = 0; i < n; i++) { X[i] *= .82f; Z[i] *= .82f; W[i] *= .42f; }
             band(m, n, FOAM, a, t * .3f, 2);
@@ -528,17 +539,19 @@ final class WaterSpells extends MagicArt {
         }
     }
 
-    /** ...and the water rolls on over the ground. */
+    /** ...and where the river passes a wave heaves up higher than a man and falls over in foam. */
     private static void breaker(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), a = 1 - smooth((e - .5f) / .5f);
+        float e = clamp(t / dur), a = 1 - smooth((e - .55f) / .45f), up = sin(PI * clamp(e * .95f + .1f));
         for (int layer = 0; layer < 2; layer++) {
-            float o = ease(e * 1.3f - layer * .12f); if (o <= 0) continue;
-            float r = p * (.4f + (2.2f - layer * .8f) * o);
-            crownWall(m, 0, -.95f, 0, r, p * (1.15f - .2f * layer) * sin(PI * clamp(e * 1.05f)), .7f * p * o, 7 - layer, layer * .7f + e, layer == 0 ? SEA : BLUE, a);
-            ring(m, 0, -.92f + layer * .02f, 0, 0, 1, 0, r * .5f, r * 1.3f, BLUE, a * .8f, e * 3);
+            float o = ease(e * 1.3f - layer * .12f + .12f);
+            float r = p * (.5f + (2.0f - layer * .8f) * o);
+            crownWall(m, 0, -.95f, 0, r, p * (2.3f + .9f * layer) * up, .9f * p * o, 6 - layer, layer * .7f + e, layer == 0 ? SEA : BLUE, a);
+            tips(m, 0, -.95f, 0, r, p * (2.3f + .9f * layer) * up, .9f * p * o, 6 - layer, layer * .7f + e, a);
+            ring(m, 0, -.92f + layer * .02f, 0, 0, 1, 0, r * .5f, r * 1.35f, BLUE, a * .85f, e * 3);
         }
-        drops(m, 0, -.5f, 0, 2.6f * p, 1.3f * p, e, 12, 81, .1f * p);
-        foam(m, 0, -.7f, 0, 1.6f * p * ease(e), t, 3, .12f * p * a, 8);
+        foam(m, 0, -.95f + 2.9f * p * up, 0, .9f * p, t, 3, .2f * p * a, 12);
+        drops(m, 0, -.3f, 0, 2.8f * p, 2.0f * p, e, 16, 81, .14f * p);
+        spray(m, 0, -.5f, 0, 2.6f * p, clamp(t / 10), 12, 19, .1f * p, .45f);
     }
 
     // ================================================================ round the caster
@@ -628,27 +641,30 @@ final class WaterSpells extends MagicArt {
         drops(m, 0, .8f, 0, 2.6f, 1.2f, clamp((t - dur + 12) / 12), 14, 91, .08f);
     }
 
-    /** Aqua Curtain: a round waterfall let down about you, pleated like a stage curtain, a splash where it meets the ground. */
+    /** Aqua Curtain: a round lip of water hangs over you and pours down in separate falls, pleated like a stage curtain, a splash at the foot of each; you see between them. */
     private static void curtain(MagicMesh m, float t, float dur, float r) {
-        float R = Math.max(3.2f, r), drop = ease(t / 9), a = smooth(t / 2) * (1 - smooth((t - dur + 12) / 12)), H = 3.4f, gone = smooth((t - dur + 12) / 12);
-        int cols = m.some(56, 32), rows = 6;
-        for (int row = 0; row <= rows; row++) {
-            float f = row / (float) rows, y = (H - H * f * drop) * (1 - gone * f * .2f);
-            for (int i = 0; i <= cols; i++) {
-                float g = TAU * (i % cols) / cols + t * .012f, pleat = sin((TAU * (i % cols) / cols) * 14), q = R + (.06f + .22f * f) * pleat + .25f * f * f;
-                float eye = 1 - .32f * clamp(1 - Math.abs(y - 1.7f) / .9f);                      // thinner where you look through it
-                m.node(cos(g) * q, y, sin(g) * q, i * 7f / cols, f * 1.3f - t * .11f + .15f * pleat, alpha(blend(blend(BLUE, DEEP, .5f + .5f * pleat), FOAM, row == 0 ? .5f : f > .84f ? .45f : 0), a * eye * (row == 0 || row == rows ? .72f : pleat > 0 ? .6f : .45f)));
+        float R = Math.max(3.2f, r), drop = ease(t / 9), a = smooth(t / 2) * (1 - smooth((t - dur + 12) / 12)), H = 3.6f, gone = smooth((t - dur + 12) / 12);
+        int falls = 8, cols = m.some(5, 3), rows = 5;
+        for (int k = 0; k < falls; k++) {
+            float from = TAU * k / falls + t * .012f, wide = TAU / falls * .38f, low = H * (1 - drop * (.92f + .08f * rnd(k, 2)));
+            for (int row = 0; row <= rows; row++) {
+                float f = row / (float) rows, y = mix(H, Math.max(0, low), f) * (1 - gone * f * .2f);
+                for (int i = 0; i <= cols; i++) {
+                    float u = i / (float) cols, g = from + wide * u * (1 + .35f * f * f) - wide * .17f * f * f, pleat = sin(u * PI * 3), q = R + .14f * pleat * (.4f + f) + .3f * f * f;
+                    float edge = i == 0 || i == cols ? 1 : 0;
+                    m.node(cos(g) * q, y, sin(g) * q, u * 1.4f + k * .3f, f * 1.5f - t * .13f, alpha(blend(blend(SEA, DEEP, .5f + .5f * pleat), FOAM, Math.max(edge * .6f, f > .85f ? .55f : row == 0 ? .3f : 0)), a * (.74f - .24f * (1 - Math.abs(2 * f - 1)) * (1 - edge))));
+                }
             }
+            m.net(OWN, false, cols + 1);
+            if (drop > .8f) { float g = from + wide * .5f; crownWall(m, cos(g) * (R + .15f), 0, sin(g) * (R + .15f), .32f, .4f + .15f * sin(t * .9f + k), .22f, 5, t * .2f + k, BLUE, a); }
         }
-        m.net(OWN, false, cols + 1);
-        int n = m.some(36, 18);                                        // the rolled lip it pours from
-        for (int i = 0; i <= n && i < 40; i++) { float g = TAU * i / Math.min(n, 39); X[i] = cos(g) * R; Y[i] = H + .08f * sin(g * 9 + t * .4f); Z[i] = sin(g) * R; W[i] = .24f * ease(t / 5); }
-        tube(m, Math.min(n, 39) + 1, 8, PALE, .85f * a, t * .2f, .28f);
-        if (drop > .9f) {
-            crownWall(m, 0, 0, 0, R + .25f, .5f + .12f * sin(t * .9f), .45f, 22, t * .15f, BLUE, a);
-            ring(m, 0, .04f, 0, 0, 1, 0, R * .8f, R + .9f + .2f * sin(t * .5f), BLUE, a, t * .1f);
-            for (int i = 0, q = m.some(20, 8); i < q; i++) { float f = frac(t * .07f + rnd(i, 3)), g = i * 2.4f; stone(m, cos(g) * (R + .35f + .7f * f), 2.6f * f * (1 - f) * (.5f + rnd(i, 4)), sin(g) * (R + .35f + .7f * f), .08f * a * (1 - f), g, t * .3f, PALE, FOAM); }
-        }
+        int n = Math.min(39, m.some(36, 18));                             // the rolled lip they pour from
+        for (int i = 0; i <= n; i++) { float g = TAU * i / n; X[i] = cos(g) * R; Y[i] = H + .1f * sin(g * 9 + t * .4f); Z[i] = sin(g) * R; W[i] = .24f * ease(t / 5) * a; }
+        tube(m, n + 1, 8, BLUE, .92f * a, t * .2f, .28f);
+        for (int i = 0; i <= n; i++) { Y[i] += W[i] * .9f; W[i] *= .42f; }
+        tube(m, n + 1, 5, PALE, a, -t * .3f, .3f);
+        ring(m, 0, .04f, 0, 0, 1, 0, R * .82f, R + .9f + .2f * sin(t * .5f), BLUE, a * drop, t * .1f);
+        for (int i = 0, q = m.some(20, 8); i < q; i++) { float f = frac(t * .07f + rnd(i, 3)), g = i * 2.4f; stone(m, cos(g) * (R + .35f + .7f * f), 2.6f * f * (1 - f) * (.5f + rnd(i, 4)), sin(g) * (R + .35f + .7f * f), .11f * a * (1 - f), g, t * .3f, PALE, FOAM); }
         float s = clamp(t / 14); ring(m, 0, .9f, 0, 0, 1, 0, .6f + 1.5f * s, .75f + 1.7f * s, PALE, (1 - s) * .8f, t * .2f);      // the fire is washed off
     }
 
@@ -706,52 +722,53 @@ final class WaterSpells extends MagicArt {
         for (int i = 0, q = m.some(18, 8); i < q; i++) { float u = rnd(i, 3), g = mix(-1.4f, ang, u), o = L * (1.05f + .3f * rnd(i, 4) * sweep); stone(m, cos(g) * o, -1.1f + 2.4f * u * rnd(i, 5) * a, sin(g) * o, .13f * a * u, i + t * .5f, t * .4f + i, PALE, FOAM); }
     }
 
-    /** Riptide Undertow: a current races along the ground, winds round the foe's legs and drags at them. */
+    /** Riptide Undertow: two currents swing in wide from both sides, a whirlpool opens under the foe and ropes of water climb over his head. */
     private static void undertow(MagicMesh m, float t, float dur, float len, float p) {
-        float a = 1 - smooth((t - dur + 10) / 10), run = ease(t / 6), ground = -1.0f, end = len - .2f;
-        float cur = 1 - smooth((t - 14) / 12);                           // the racing current, gone once it holds
-        if (cur > .02f) for (int j = -1; j <= 1; j++) {
+        float a = 1 - smooth((t - dur + 10) / 10), run = ease(t / 7), ground = -1.0f, end = len - .2f;
+        float cur = 1 - smooth((t - 15) / 12);                           // the racing currents, gone once it holds
+        if (cur > .02f) for (int j = -1; j <= 1; j += 2) {
             int n = m.some(18, 10);
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f) * run, x = mix(1.4f, end, f), k = smooth((x - 1.4f) / 3); X[i] = x; Y[i] = mix(-.35f, ground - .28f, k) + .12f * Math.abs(sin(x * 1.3f - t + j)); Z[i] = j * .55f * p * (.3f + .7f * sin(PI * clamp(f))) + .28f * sin(x * 1.1f - t * 1.2f + j * 2) * k; W[i] = (j == 0 ? .5f : .28f) * p * (.35f + .65f * f) * cur; }
-            tube(m, n, 6, j == 0 ? BLUE : PALE, .82f * cur, t * .4f, .25f);
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f) * run, x = mix(1.5f, end, f), arc = sin(PI * clamp(f)); X[i] = x; Y[i] = mix(-.5f, ground - .2f, smooth(f * 3)) + 1.1f * arc * Math.abs(sin(x * .8f - t * .7f + j)); Z[i] = j * (.9f + 2.1f * arc) * p; W[i] = .5f * p * (.3f + .7f * sin(PI * clamp(f * .8f + .2f))) * cur; }
+            tube(m, n, 7, j < 0 ? BLUE : SEA, .88f * cur, t * .4f, .25f);
+            for (int i = 0; i < n; i++) { Y[i] += W[i] * .8f; W[i] *= .45f; }
+            band(m, n, FOAM, cur, t * .5f, 2);
         }
         float hold = ease((t - 4) / 7); if (hold <= 0) return;
         float tug = 1 - .14f * (float) Math.pow(.5f + .5f * sin(t * .42f), 4);
-        for (int j = 0; j < 3; j++) {                                    // three ropes of water climbing his legs
+        for (int j = 0; j < 3; j++) {                                    // three ropes of water winding up over him
             int n = m.some(22, 12);
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f), g = j * TAU / 3 + f * 6.5f - t * .24f, q = mix(2.1f, .48f, smooth(f * 1.35f)) * tug * p; X[i] = len + cos(g) * q; Y[i] = ground - .35f + 2.2f * f * hold + .7f * sin(PI * clamp(f * 1.5f)) * hold; Z[i] = sin(g) * q; W[i] = .26f * p * (1 - .72f * f) * a; }
-            tube(m, n, 6, j == 1 ? PALE : BLUE, .92f * a, t * .3f, .25f);
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f), g = j * TAU / 3 + f * 5.6f - t * .24f, q = mix(2.6f, .75f, smooth(f * 1.35f)) * tug * p; X[i] = len + cos(g) * q; Y[i] = ground - .3f + 3.6f * f * hold; Z[i] = sin(g) * q; W[i] = .4f * p * (1 - .62f * f) * a; }
+            tube(m, n, 7, j == 1 ? PALE : BLUE, .92f * a, t * .3f, .25f);
         }
+        foam(m, len, ground + 3.3f * hold, 0, .8f * p, t, 17, .18f * p * a, 8);
         float y = ground - .46f;
-        for (int arm = 0; arm < 4; arm++) {                              // the little whirl under him
+        for (int arm = 0; arm < 4; arm++) {                              // the whirl under him
             int n = m.some(14, 8);
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f), q = (.3f + 2.3f * f) * p * hold, g = arm * PI / 2 + (1 - f) * 3.6f - t * .26f; X[i] = len + cos(g) * q; Y[i] = y + .08f + .22f * f * f; Z[i] = sin(g) * q; W[i] = .22f * p * sin(PI * clamp(f * .92f + .04f)); }
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f), q = (.3f + 3.4f * f) * p * hold, g = arm * PI / 2 + (1 - f) * 3.6f - t * .26f; X[i] = len + cos(g) * q; Y[i] = y + .1f + .6f * f * f; Z[i] = sin(g) * q; W[i] = .4f * p * sin(PI * clamp(f * .92f + .04f)) * a; }
             band(m, n, arm % 2 == 0 ? FOAM : BLUE, a, t * .2f, 2);
         }
-        ring(m, len, y + .04f, 0, 0, 1, 0, .3f * p, 2.4f * p * hold, DEEP, a * .85f, t * .1f);
-        for (int i = 0, q = m.some(12, 6); i < q; i++) { float f = 1 - frac(t * .05f + rnd(i, 3)), g = i * 2.4f - t * .2f; stone(m, len + cos(g) * 1.6f * f * p, y + .2f + .3f * rnd(i, 4), sin(g) * 1.6f * f * p, .08f * a * hold, g, t * .3f, PALE, FOAM); }
-        if (t < 14) crownWall(m, len, y, 0, .5f * p + .6f * p * ease((t - 4) / 8), 1.3f * p * sin(PI * clamp((t - 4) / 10f)), .3f, 7, t * .1f, BLUE, .9f);
+        ring(m, len, y + .04f, 0, 0, 1, 0, .3f * p, 3.5f * p * hold, DEEP, a * .9f, t * .1f);
+        for (int i = 0, q = m.some(12, 6); i < q; i++) { float f = 1 - frac(t * .05f + rnd(i, 3)), g = i * 2.4f - t * .2f; stone(m, len + cos(g) * 2.6f * f * p, y + .3f + 1.2f * rnd(i, 4) * f, sin(g) * 2.6f * f * p, .14f * a * hold, g, t * .3f, PALE, FOAM); }
+        crownWall(m, len, y, 0, .5f * p + 2.2f * p * ease((t - 4) / 9), (.7f + 1.4f * (1 - smooth((t - 10) / 8))) * p * hold * a, .5f, 9, t * .1f, SEA, a * .9f);
     }
 
-    /** Riptide Dash: the wave you ride: a curling bow wave that races forward and throws foam to both sides, a wake behind. */
+    /** Riptide Dash: the wave you ride: it races forward, rising on one side and curling over like a breaker, foam at its lip and a wake behind. */
     private static void dash(MagicMesh m, float t, float dur, float len, float p) {
         float go = ease(t / (dur * .55f)), at = mix(1.6f, len, go), a = 1 - smooth((t - dur + 5) / 5), g = -1.0f, sink = 1 - .65f * smooth((t - dur * .55f) / (dur * .45f));
-        for (int side = -1; side <= 1; side += 2) {
-            int cols = m.some(16, 10);
-            for (int row = 0; row < 5; row++) {                         // each half of the bow: from the nose, swept back and out, curling
-                float f = row / 4f;
-                for (int i = 0; i < cols; i++) {
-                    float u = i / (cols - 1f), back = u * Math.min(5.5f, at - 1), x = at + .5f - back - .4f * f * f, high = (2.4f - 1.6f * u) * p * sink * sin(PI * clamp(u * .7f + .22f)), curl = f * f * f;
-                    float z = side * (.12f + .42f * back + (.25f * f + .8f * curl) * (1 - u * .5f)) * p;
-                    m.node(x, g + high * (float) Math.sin(f * 2.35f), z, back * .3f - t * .25f, 1.05f - f, alpha(blend(SEA, FOAM, f * f), a * (1 - .5f * u)));
-                }
+        int cols = m.some(18, 11);
+        float reach = Math.min(6f, at - 1);
+        for (int row = 0; row < 8; row++) {                             // one great wave that rises on your left and curls over your head
+            float f = row / 7f, ang = f * PI * .8f;
+            for (int i = 0; i < cols; i++) {
+                float u = i / (cols - 1f), R = 2.75f * p * sink * sin(PI * clamp(u * .65f + .25f)), x = at + .6f - u * reach - .5f * sin(ang);
+                m.node(x, g + 1.45f * R * sin(ang) + .1f * sin(u * 13 - t * 2 + row) * f, -R * cos(ang) * (1 + .12f * f), u * 3 - t * .3f, 1.05f - f, alpha(blend(blend(DEEP, BLUE, f * 1.6f), FOAM, f * f * f), a * (.95f - .35f * u - .12f * sin(ang))));
             }
-            m.net(OWN, false, cols);
-            int n = m.some(12, 8);                                       // the lip that rolls over
-            for (int i = 0; i < n; i++) { float u = i / (n - 1f), back = u * Math.min(5.5f, at - 1), high = (2.4f - 1.6f * u) * p * sink * sin(PI * clamp(u * .7f + .22f)); X[i] = at + .2f - back; Y[i] = g + high * .82f + .06f * sin(u * 17 - t * 2); Z[i] = side * (.2f + .42f * back + .7f * (1 - u * .5f)) * p; W[i] = .34f * p * (1 - .8f * u) * sink * a; }
-            tube(m, n, 7, PALE, .85f * a, t * .4f, .25f);
-            foam(m, X[1], Y[1] + .15f, Z[1], .35f * p, t, 5 + side, .1f * p * a, 4);
         }
+        m.net(OWN, false, cols);
+        for (int i = 0; i < cols; i++) { float u = i / (cols - 1f), R = 2.75f * p * sink * sin(PI * clamp(u * .65f + .25f)); X[i] = at + .6f - u * reach - .3f; Y[i] = g + 1.45f * R * sin(PI * .8f); Z[i] = -R * cos(PI * .8f) * 1.12f; W[i] = .42f * p * sink * (1 - .7f * u) * a; }
+        tube(m, cols, 7, FOAM, .92f * a, t * .4f, .25f);                  // the lip that falls
+        for (int k = 1; k < cols; k += cols / 3) foam(m, X[k], Y[k] - .2f, Z[k], .5f * p, t, 5 + k, .16f * p * a * sink, 5);
+        crownWall(m, at - 1.2f, g, 1.5f * p, .8f * p, 1.3f * p * sink * a, .6f * p, 6, t * .25f, SEA, a);     // the spray off your right
         for (int j = -1; j <= 1; j++) {                                  // the wake
             int n = m.some(16, 9);
             for (int i = 0; i < n; i++) { float f = i / (n - 1f), x = mix(Math.max(.8f, at - 8), at, f); X[i] = x; Y[i] = g + .05f + .14f * f * Math.abs(sin(x * 1.6f - t * 1.3f + j * 2)) * sink; Z[i] = j * .75f * p * (1 - .6f * f) + .2f * sin(x - t + j); W[i] = (j == 0 ? .65f : .3f) * p * (.15f + .85f * f); }

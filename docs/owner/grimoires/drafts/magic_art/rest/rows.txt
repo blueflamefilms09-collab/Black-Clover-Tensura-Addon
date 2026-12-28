@@ -1,0 +1,9 @@
+gust_lane WIND_GALE=cast
+slicing_wind_emperor_gale WIND_GALE=cast:16 WIND_RING=hide
+slicing_wind_emperor_mountain_retreat WIND_GALE=cast*0.5:22 FX_WIND_GUST=hide WIND_RING=hide
+slicing_wind_emperor_whirlwind WIND_TORNADO=cast WIND_RING=hide
+killing_kakara_blade WIND_SLASH=cast:18 WIND_GALE=hide WIND_RING=hide
+piercing_tornado_needle WIND_GALE=cast*0.83:24 WIND_TORNADO=hide
+cutting_breeze WIND_SLASH=hide +cast@20*1:14
+thiefs_wind_cloud WIND_GALE=cast:40
+wind_veil WIND_ZEPHYR=front

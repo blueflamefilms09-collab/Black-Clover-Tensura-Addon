@@ -163,12 +163,14 @@ final class WindSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Crescent Kamaitachi: one tall sickle of wind that cuts a line and lifts what it passes
     private static void kamaitachi(MagicMesh m, float t, float dur, float len, float p) {
-        float born = ease(t / 3), left = env(t, 1.5f, dur, 3), x = Math.min(len, 1.6f + 1.6f * t), R = 2.1f * p * born;
+        float born = ease(t / 3), left = env(t, 1.5f, dur, 3), x = Math.min(len, 1.6f + 2.0f * t), R = 3.4f * p * born;
         float roll = 0.78f + 2.6f * (1 - ease(t / 3.5f)), sy = sin(roll), sz = cos(roll), fx = 0.45f, fy = 0.89f * sz, fz = -0.89f * sy;      // it spins into place, then flies on a slant
-        crescent(m, x, 0.15f + 1.15f * born, 0, fx, fy, fz, 0, sy, sz, R, 2.8f, 1.35f * p * born, left, EDGE, PALE, GREEN, DARK, m.some(18, 8));
-        for (int k = 1; k <= 3; k++) { float back = x - 1.3f * k; if (back < 1.8f) break; crescent(m, back, 1.3f, 0, fx, fy, fz, 0, sy, sz, R * (1 - 0.13f * k), 2.7f, 0.5f * p, left * (0.55f - 0.14f * k), PALE, MINT, GREEN, DEEP, m.some(10, 6)); }
+        crescent(m, x, 0.15f + 1.55f * born, 0, fx, fy, fz, 0, sy, sz, R, 2.8f, 2.2f * p * born, left, EDGE, PALE, GREEN, DARK, m.some(18, 8));
+        float part = clamp((t - 1) / Math.max(1, dur - 3));      // the air it parted curls away on both sides of the caster
+        if (t > 1 && part < 1) for (int w = -1; w <= 1; w += 2) crescent(m, 3.6f + 1.5f * part, 1.2f, w * (1.9f + 1.5f * part), 0.25f, 0, 0.968f * w, 0, 1, 0, 2.2f * p, 2.4f, 0.6f * p, 1 - part * part, EDGE, PALE, MINT, DEEP, m.some(12, 7));
+        for (int k = 1; k <= 3; k++) { float back = x - 1.7f * k; if (back < 1.8f) break; crescent(m, back, 1.7f, 0, fx, fy, fz, 0, sy, sz, R * (1 - 0.13f * k), 2.7f, 0.85f * p, left * (0.55f - 0.14f * k), PALE, MINT, GREEN, DEEP, m.some(10, 6)); }
         for (int s = -1; s <= 1; s += 2) {      // the two cuts its tips leave in the air
-            float th = 1.4f * s, q = R, ox = x - fx * q, oy = 1.3f - fy * q, oz = -fz * q, tx = ox + fx * cos(th) * q, ty = oy + (fy * cos(th) + sy * sin(th)) * q, tz = oz + (fz * cos(th) + sz * sin(th)) * q, l = Math.min(7, x - 1);
+            float th = 1.4f * s, q = R, ox = x - fx * q, oy = 1.7f - fy * q, oz = -fz * q, tx = ox + fx * cos(th) * q, ty = oy + (fy * cos(th) + sy * sin(th)) * q, tz = oz + (fz * cos(th) + sz * sin(th)) * q, l = Math.min(7, x - 1);
             if (l > 0.4f) { m.streak(STREAK, false, tx - l, ty, tz, l, 0, 0, 0.11f * p, alpha(DEEP, 0), alpha(GREEN, left)); m.streak(RIBBON, true, tx - l * 0.7f, ty, tz, l * 0.7f, 0, 0, 0.05f * p, alpha(MINT, 0), alpha(EDGE, left)); }
         }
         for (int i = 0, n = m.some(8, 4); i < n; i++) { float f = frac(t * 0.14f + rnd(i, 1)), a = i * 2.4f + t * 0.6f, q = (0.5f + 0.9f * f) * p; if (x > 2.5f) m.streak(RIBBON, true, x - 0.6f - 2.4f * f, 0.3f + sin(a) * q, cos(a) * q, -1.0f, 0.3f * cos(a), -0.3f * sin(a), 0.05f, alpha(PALE, left * (1 - f)), alpha(MINT, 0)); }
@@ -192,28 +194,38 @@ final class WindSpells extends MagicArt {
             float a = t * 0.9f + i * 2.4f, bs = sin(a) * 0.6f;
             crescent(m, cx, cy, cz, cos(bs), 0.5f * sin(a), sin(bs), 0, cos(a * 0.5f), sin(a * 0.5f), 0.55f * k * born + 0.1f, 2.6f, 0.26f * k, (1 - 0.6f * f) * left, EDGE, PALE, i % 3 == 0 ? MINT : GREEN, DEEP, 5);
         }
+        // a wheel of its blades that rises round the caster and streams after it
+        float wheel = 1 - smooth((t - 9) / 6);
+        if (wheel > 0.03f) for (int i = 0, n = m.some(16, 8); i < n; i++) {
+            float a = i * TAU / n + t * 0.3f, q = (1.8f + 1.8f * ease(t / 7)) * k, cy = 0.5f + sin(a) * q * 0.8f;
+            if (cy > -1.2f) crescent(m, 2.0f + 0.5f * t + 0.6f * rnd(i, 31), cy, cos(a) * q, 0.3f, cos(a), -sin(a) * 0.9f, 0, sin(a), cos(a), 0.95f * k * born, 2.5f, 0.42f * k, wheel, EDGE, PALE, i % 2 == 0 ? MINT : GREEN, DEEP, 6);
+        }
         // what it cuts: two furrows along the ground under its tips, and the grass thrown up
         for (int s = -1; s <= 1; s += 2) { float z = s * R * 0.86f; if (x > 4) { m.streak(STREAK, false, 2, -1.44f, z * 0.55f, x - 4.5f, 0, z * 0.45f, 0.2f * k, alpha(DARK, 0), alpha(DARK, 0.75f * left)); m.streak(RIBBON, true, x * 0.45f, -1.35f, z * 0.8f, x * 0.5f - 1.5f, 0, z * 0.2f, 0.1f * k, alpha(MINT, 0), alpha(EDGE, 0.8f * left)); } }
         for (int i = 0, n = m.some(18, 8); i < n; i++) { float f = frac(t * 0.09f + rnd(i, 11)), at = x - 2.5f - 6 * f; if (at < 2) continue; float z = (rnd(i, 12) - 0.5f) * R * 1.8f; m.sprite(SMOKE, false, at, -1.3f + 1.1f * f, z, (0.3f + 0.7f * f) * k, i + f, alpha(0xFFDCEFE2, 0.55f * (1 - f) * left)); }
         for (int i = 0, n = m.some(16, 6); i < n; i++) { float z = (rnd(i, 21) - 0.5f) * R * 2.1f, y = (rnd(i, 22) - 0.4f) * 2.6f * k + 0.4f, f = frac(t * 0.16f + rnd(i, 23)); float at = x - 1 - 7 * f; if (at > 2 && Math.abs(z) > 0.8f) m.streak(RIBBON, true, at, y, z, -2.2f * k, 0, 0, 0.07f * k, alpha(PALE, left * (1 - f)), alpha(MINT, 0)); }
     }
 
-    // ------------------------------------------------------------------ Wintry Wind: one of four homing swords of cold wind
+    // ------------------------------------------------------------------ Wintry Wind: four swords of cold wind that spread out and close on the foe
     private static void wintry(MagicMesh m, float t, float dur, float len, float p) {
-        float k = p / 0.7f, x = Math.min(len - 0.7f, 2.0f + 1.7f * t), f = clamp((x - 2) / Math.max(1, len - 2)), h = frac(len * 7.31f), arc = sin(PI * f), z = (h - 0.5f) * 3.0f * arc, y = 0.7f * smooth(t / 3) + (0.7f + 0.9f * frac(h * 5)) * arc, left = env(t, 1.5f, dur, 3), born = ease(t / 2.5f);
+        for (int i = 0; i < 4; i++) wintrySword(m, t, dur, len, p, i);
+    }
+
+    private static void wintrySword(MagicMesh m, float t, float dur, float len, float p, int which) {
+        float k = 1.45f * p / 0.7f, x = Math.min(len - 0.7f, 2.0f + 1.7f * t), f = clamp((x - 2) / Math.max(1, len - 2)), h = frac(len * 7.31f + which * 0.37f), arc = sin(PI * f), side = which - 1.5f, z = side * 2.0f * (1 - f * f * f * f), y = 0.7f * smooth(t / 3) + (Math.abs(side) < 1 ? 1.2f : 0) * (1 - f * f * f * f) + (0.5f + 0.7f * h) * arc, left = env(t, 1.5f, dur, 3), born = ease(t / 2.5f);
         float tip = -(float) Math.atan2(0.8f * PI * cos(PI * f), Math.max(1, len - 2)) * 0.8f;
         PaintFigure.rest();
         SWORD.draw(m, x, y, z, 0.092f * k * born, PI / 2 + 0.55f, tip + 0.22f, -99, 99, 0.1f, alpha(0xFFCDE8FF, left));
         crescent(m, x + 2.3f * k, y, z, 0.8f, 0.6f, 0, 0, 0, 1, 1.25f * k * born, 2.9f, 0.45f * k, left, IEDGE, IPALE, ICE, IDEEP, m.some(10, 6));
         m.streak(STREAK, false, x - 3.4f * f * k - 0.3f, y, z, 3.4f * f * k, 0, 0, 0.36f * k, alpha(IDEEP, 0), alpha(ICE, 0.65f * left));
         for (int s = 0; s < 2; s++) {      // two threads of frost wound round its way
-            int n = m.some(16, 8);
+            int n = m.some(12, 7);
             for (int i = 0; i < n; i++) { float g = i / (n - 1f), back = (1 - g) * Math.min(5, x - 1.6f), a = s * PI + (x - back) * 1.9f - t * 0.6f, q = (0.35f + 0.6f * (1 - g)) * k; set(i, x + 0.6f - back, y + sin(a) * q, z + cos(a) * q, 0.22f * k * g, g); }
             strip(m, n, 1, IDEEP, ICE, IEDGE, left);
         }
-        for (int i = 0, n = m.some(9, 4); i < n; i++) { float g = frac(t * 0.09f + rnd(i, 1)), a = i * 2.4f, at = x - 4 * g; if (at > 1.8f) m.sprite(SPARK, true, at, y + sin(a) * (0.3f + g) * k, z + cos(a) * (0.3f + g) * k, 0.14f * k * (1 - g), a + t * 0.2f, alpha(IPALE, left)); }
+        for (int i = 0, n = m.some(5, 3); i < n; i++) { float g = frac(t * 0.09f + rnd(i, 1)), a = i * 2.4f, at = x - 4 * g; if (at > 1.8f) m.sprite(SPARK, true, at, y + sin(a) * (0.3f + g) * k, z + cos(a) * (0.3f + g) * k, 0.14f * k * (1 - g), a + t * 0.2f, alpha(IPALE, left)); }
         float hit = t - (len - 2.7f) / 1.7f;
-        if (hit > 0 && hit < 8) { float o = ease(hit / 5), e = (1 - smooth((hit - 3) / 5)) * (1 - smooth((t - dur + 4) / 4)); m.wave(len - 0.4f, y, 0, 1, 0, 0, 1.6f * k, clamp(hit / 7), alpha(IPALE, e)); for (int i = 0; i < 7; i++) { float a = i * TAU / 7; spike(m, len - 0.2f, y + sin(a) * 0.2f, cos(a) * 0.2f, -0.3f, sin(a) * 1.8f * o * k, cos(a) * 1.8f * o * k, 0.17f * k, 0.3f, 0.5f, IDEEP, IEDGE, e); } }
+        if (hit > 0 && hit < 8) { float o = ease(hit / 5), e = (1 - smooth((hit - 3) / 5)) * (1 - smooth((t - dur + 4) / 4)); if (which == 0) m.wave(len - 0.4f, y, 0, 1, 0, 0, 2.6f * k, clamp(hit / 7), alpha(IPALE, e)); for (int i = 0; i < 7; i++) { float a = i * TAU / 7 + which * 0.22f, q = (which == 0 ? 2.6f : 1.6f) * o * k; spike(m, len - 0.2f, y + sin(a) * 0.2f, cos(a) * 0.2f, -0.3f, sin(a) * q, cos(a) * q, 0.22f * k, 0.3f, 0.5f, IDEEP, IEDGE, e); } }
     }
 
     // ------------------------------------------------------------------ Tornado Fang: the tornado laid on its side, a drill with teeth, 16 blocks
@@ -231,6 +243,12 @@ final class WindSpells extends MagicArt {
         }
         spike(m, head - 0.4f, 0, 0, 2.0f * k * born, 0, 0, 0.3f * k, 0.3f, 1, GREEN, EDGE, left);
         m.streak(STREAK, true, head - long_, 0, 0, long_, 0, 0, 0.18f * k, alpha(MINT, 0), alpha(EDGE, left * 0.8f));
+        float jaw = 1 - smooth((t - 8) / 6);      // the jaws that open round the caster as it leaves
+        if (jaw > 0.03f) {
+            float q = 3.0f * k * ease((t + 1) / 5), jx = 2.0f + 0.35f * t;
+            for (int i = 0, n = m.some(12, 8); i < n; i++) { float a = i * TAU / n + spin * 0.35f, cy = sin(a) * q; if (cy > -1.3f) spike(m, jx, cy, cos(a) * q, 1.7f * k, -sin(a) * 0.55f * k, -cos(a) * 0.55f * k, 0.24f * k, 0.3f, 0.5f, DARK, PALE, jaw); }
+            for (int h = 0; h < 3; h++) { int n = m.some(14, 8); for (int i = 0; i < n; i++) { float g = i / (n - 1f), a = h * TAU / 3 + g * 1.7f + spin * 0.35f; set(i, jx - 0.5f * g, Math.max(-1.3f, sin(a) * q), cos(a) * q, 0.34f * k * sin(PI * clamp(0.05f + 0.9f * g)), g); } strip(m, n, 1, DARK, GREEN, PALE, jaw); }
+        }
         // it drags the ground with it
         for (int i = 0, n = m.some(16, 8); i < n; i++) { float f = frac(t * 0.07f + rnd(i, 1)), at = mix(2.5f, head, rnd(i, 2)), a = i * 2.4f + spin, q = big * (0.3f + 0.7f * clamp((head - at) / long_)) + 0.4f * f; if (i % 2 == 0) rock(m, at - f, -1.3f + f * (1.6f + rnd(i, 3)), sin(a) * q * (1 - 0.5f * f), 0.14f * (1 - f) * k * left, a, 0xFF4A2F1A, 0xFF9A7048); else m.sprite(SMOKE, false, at, -1.2f + 0.7f * f, sin(a) * q, (0.3f + 0.6f * f) * k, a, alpha(0xFFDCEFE2, 0.6f * (1 - f) * left)); }
         for (int j = 0; j < 3; j++) { float o = clamp((t - 2 - j * 2.5f) / 8); if (o > 0 && o < 1) m.wave(3 + (len - 3) * (j + 1) / 4f, 0, 0, 1, 0, 0, (2.4f + 0.3f * j) * k, o, PALE); }
@@ -250,14 +268,18 @@ final class WindSpells extends MagicArt {
         for (int b = 0, nb = m.some(9, 5); b < nb; b++) {      // the breath: bands that spread from her mouth into a wide cone
             int n = m.some(18, 9);
             for (int i = 0; i < n; i++) {
-                float f = mix(tail, head, i / (n - 1f)) / len, a = b * TAU / nb + f * 3.2f - t * 0.45f, q = (0.08f + 5.0f * f) * k, o = smooth(f * 4);
-                set(i, mix(mx, mx + len, f), mix(my, 0.3f, o) + sin(a) * q * 0.45f, mix(mz, 0, o) + cos(a) * q, (0.06f + 0.75f * f) * k * sin(PI * clamp(0.05f + 0.9f * i / (n - 1f))), smooth(i * 3f / n) * (1 - 0.4f * smooth((f - 0.55f) * 2.2f)));
+                float f = mix(tail, head, i / (n - 1f)) / len, a = b * TAU / nb + f * 3.2f - t * 0.45f, q = (0.08f + 5.0f * (float) Math.sqrt(Math.max(0, f))) * k, o = smooth(f * 4);      // it opens fast: a wall from the first blocks
+                set(i, mix(mx, mx + len, f), mix(my, 0.3f, o) + sin(a) * q * 0.45f, mix(mz, 0, o) + cos(a) * q, (0.2f + 0.8f * f) * k * sin(PI * clamp(0.05f + 0.9f * i / (n - 1f))), smooth(i * 3f / n) * (1 - 0.4f * smooth((f - 0.55f) * 2.2f)));
             }
             strip(m, n, 1, DEEP, b % 3 == 0 ? GREEN : MINT, b % 2 == 0 ? EDGE : PALE, left);
         }
+        for (int j = 0; j < 2; j++) {      // two tall arches of it roll forward over the caster
+            float a = (t - 1 - j * 4) / 10;
+            if (a > 0 && a < 1) crescent(m, mx + 0.8f + 6 * a, 1.5f + 1.3f * a, 0, 0.3f, 0.954f, 0, 0, 0, 1, (2.6f + 1.6f * a) * k, 2.9f, (1.1f - 0.4f * a) * k, 1 - a * a, EDGE, PALE, MINT, GREEN, m.some(18, 9));
+        }
         for (int j = 0; j < 4; j++) {      // gusts of it, one after another, each a wider curl
             float f = frac((t - 1) * 0.085f - j * 0.25f), at = f * len; if (at < 0.6f || at > head || at < tail) continue;
-            float o = smooth(f * 4), y = mix(my, 0.3f, o), z = mix(mz, 0, o), R = (0.3f + 4.4f * f) * k;
+            float o = smooth(f * 4), y = mix(my, 0.3f, o), z = mix(mz, 0, o), R = (0.3f + 4.4f * (float) Math.sqrt(f)) * k;
             crescent(m, mx + at, y, z, 0.55f, 0.83f, 0, 0, 0, 1, R, 2.7f, 0.42f * R, left * (1 - f * f), EDGE, EDGE, PALE, MINT, m.some(16, 8));
             m.wave(mx + at - 0.4f, y, z, 1, 0, 0, R * 1.1f, 0.35f + 0.5f * f, alpha(PALE, 0.8f * left));
         }
@@ -281,8 +303,8 @@ final class WindSpells extends MagicArt {
         float ax = t < off ? bx - pull * 0.6f - 0.4f : mix(bx, len, shot), left = 1 - smooth((t - dur + 4) / 4), az = t < off ? bz : mix(bz, 0, smooth(shot * 4)), ay = t < off ? by : mix(by, 0, smooth(shot * 4));
         if (born > 0.3f) {
             float l = 2.8f * p;
-            spike(m, ax, ay, az, l, 0, 0, 0.2f * p, 0.1f, 1, MINT, EDGE, left);
-            spike(m, ax + l, ay, az, 2.0f * p, 0, 0, 0.8f * p, 0.18f, 0.3f, GREEN, EDGE, left);
+            spike(m, ax, ay, az, l, 0, 0, 0.32f * p, 0.1f, 1, MINT, EDGE, left);
+            spike(m, ax + l, ay, az, 2.4f * p, 0, 0, 1.25f * p, 0.18f, 0.3f, GREEN, EDGE, left);
             for (int i = 0; i < 4; i++) { float a = i * PI / 2 + t * 0.9f; spike(m, ax + 0.7f, ay + cos(a) * 0.12f, az + sin(a) * 0.12f, -1.1f, cos(a) * 0.95f * p, sin(a) * 0.95f * p, 0.24f * p, 0.5f, 0.2f, GREEN, PALE, left); }
             m.halo(ax + l + 0.6f, ay, az, 0, 1.0f * p, alpha(PALE, 0.7f * left));
         }
@@ -290,9 +312,9 @@ final class WindSpells extends MagicArt {
             float from = Math.max(bx, ax - 16), l = ax - from;
             if (l > 1) {
                 float e = 1 - smooth((t - 11) / 6);
-                m.streak(STREAK, false, from, ay, 0, l, 0, 0, 0.75f * p, alpha(DEEP, 0), alpha(GREEN, 0.9f * e));
+                m.streak(STREAK, false, from, ay, 0, l, 0, 0, 1.15f * p, alpha(DEEP, 0), alpha(GREEN, 0.9f * e));
                 m.streak(SOFT, true, from, ay, 0, l, 0, 0, 0.14f * p, alpha(PALE, 0), alpha(EDGE, e));
-                for (int h = 0; h < 2; h++) { int n = m.some(24, 12); for (int i = 0; i < n; i++) { float g = i / (n - 1f), x = from + l * g, a = h * PI + x * 0.9f - t * 0.8f, q = (0.45f + 1.2f * (1 - g)) * p; set(i, x, ay + sin(a) * q, cos(a) * q, 0.36f * p * sin(PI * clamp(0.1f + 0.85f * g)), smooth(g * 3)); } strip(m, n, 1, DEEP, GREEN, EDGE, e); }
+                for (int h = 0; h < 2; h++) { int n = m.some(24, 12); for (int i = 0; i < n; i++) { float g = i / (n - 1f), x = from + l * g, a = h * PI + x * 0.9f - t * 0.8f, q = (0.55f + 1.6f * (1 - g)) * p; set(i, x, ay + sin(a) * q, cos(a) * q, 0.55f * p * sin(PI * clamp(0.1f + 0.85f * g)), smooth(g * 3)); } strip(m, n, 1, DEEP, GREEN, EDGE, e); }
             }
             // the air it breaks leaves rings standing behind it
             for (int i = 0; i < 4; i++) { float at = i == 0 ? bx + 1.2f : i * len * 0.24f, born_ = off + (at - bx) / Math.max(1, len - bx) * 10.3f, o = clamp((t - born_) / 9); if (o > 0 && o < 1) m.wave(at, ay, 0, 1, 0, 0, (i == 0 ? 3.2f : 2.4f) * p, o, i % 2 == 0 ? EDGE : MINT); }
@@ -350,6 +372,12 @@ final class WindSpells extends MagicArt {
         if (upto - from > 0.5f) {
             for (int h = 0; h < 3; h++) { int n = m.some(24, 12); for (int i = 0; i < n; i++) { float g = i / (n - 1f), xx = mix(from, upto, g), a = h * TAU / 3 + xx * 0.75f - t * 0.9f, q = (1.5f - 0.6f * g * g) * k; set(i, xx, y + sin(a) * q * 0.8f, cos(a) * q, 0.36f * k * sin(PI * clamp(0.05f + 0.9f * g)), smooth(g * 2.5f)); } strip(m, n, 1, YDEEP, h == 0 ? GREEN : YMID, h == 0 ? PALE : YEDGE, left); }
             m.streak(SOFT, true, from, y, 0, upto - from, 0, 0, 0.25f * k, alpha(YMID, 0), alpha(YEDGE, 0.7f * left));
+        }
+        float sweep = 1 - smooth((t - dur * 0.55f) / 6);      // two streams of her wind sweep in from either side of the caster
+        if (sweep > 0.03f) for (int w = -1; w <= 1; w += 2) {
+            int n = m.some(18, 10); float end = Math.max(4.5f, x - 2.5f);
+            for (int i = 0; i < n; i++) { float g = i / (n - 1f), lift = sin(PI * g); set(i, mix(1.8f, end, g), y - 0.4f + 1.1f * lift, w * (3.0f * k * (1 - g * g) + 0.3f) * ease((t + 1) / 4), 0.55f * k * sin(PI * clamp(0.04f + 0.92f * g)), smooth(g * 3 + 0.3f)); }
+            strip(m, n, 1, YDEEP, GREEN, YEDGE, sweep); thread(m, n, 0, 0.07f * k, YEDGE, sweep);
         }
         // the bow of air she pushes ahead of her
         crescent(m, x + 4.4f * k, y - 0.2f, 0, 0.75f, 0.66f, 0, 0, 0, 1, 2.0f * k * born, 2.6f, 0.65f * k, left, YEDGE, YPALE, YMID, YDEEP, m.some(14, 8));

@@ -1,0 +1,18 @@
+avidya_slash DARKFX_CAST=cast
+black_hole DARKFX_ZONE=zone
+dimension_slash DARKFX_CAST=cast DARKFX_BURST=burst
+death_thrust DARKFX_CAST=cast DARKFX_BURST=burst
+black_blade DARKFX_BURST=burst
+avidya_wild_slash DARKFX_CAST=cast
+black_moon DARKFX_ZONE=zone
+iai_slash DARKFX_CAST=cast DARKFX_BURST=burst
+dimension_slash_equinox DARKFX_CAST=cast DARKFX_BURST=burst
+dark_cloak DARKFX_BURST=burst
+black_hole_collapse DARKFX_ZONE=zone DARKFX_BURST=burst
+black_star DARK_BLACK_HOLE=zone*7.5 DARKFX_BURST=burst
+deep_black_blade DARK_SLASH_BLADE=cast DARK_SLASH_AVIDYA=hide
+black_crescent_moon DARK_SLASH_AVIDYA=cast DARK_SLASH_DIMENSION=hide DARK_BLACK_MOON=burst
+black_cocoon DARKFX_ZONE=zone
+dusk DARKFX_BURST=burst
+avidya_blunt_strike DARK_SLASH_AVIDYA=cast
+black_blade_shadow_strike DARK_SLASH_BLADE=cast

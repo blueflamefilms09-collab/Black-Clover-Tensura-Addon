@@ -1,0 +1,16 @@
+flying_blade SWORD_FX1=cast
+thousand_swords SWORD_FX1=cast SWORD_FX2=zone
+blade_domain SWORD_FX1=cast SWORD_FX3=burst
+summon_demon_dweller KOTO_SHATTER=hide +zone*1.5:36
+summon_demon_destroyer KOTO_SHATTER=hide +zone*1.5:36
+ripper_cut SWORD_FX1=cast
+blade_flurry SWORD_FX1=cast
+sword_step SWORD_FX1=cast
+light_edge LIGHT_BLADE=cast MAGIC_CIRCLE_EXPLOSION=burst
+crescent_wave SWORD_FX1=cast SWORD_FX3=burst
+light_thrust LIGHT_BLADE=cast
+blade_ward WEAPON_CONSTRUCTS=zone
+rising_cleave SWORD_FX1=cast
+sword_storm SWORD_FX2=zone
+skyfall_blades SWORD_FX3=zone
+sovereign_blade LIGHT_BLADE=cast

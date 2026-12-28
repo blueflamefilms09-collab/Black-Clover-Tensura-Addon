@@ -1,1 +1,20 @@
+fallen_angel_wingbeat SPACE_PORTAL=cast SPACE_RINGGATE=burst SPACE_CRACK=hide
+fallen_angel_gate SPACE_PORTAL=cast
+space_cut SPATIAL_FX1=cast
+unopening_red_room SPACE_CUBE=zone SPATIAL_FX2=hide
+myriad_black SPATIAL_FX1=cast
+door_of_fate SPACE_PORTAL=cast
+domination SPATIAL_RIFT=burst
+langris_archangel_crash SPACE_CRACK=cast SPACE_TEAR=burst SPATIAL_FX1=hide
+langris_archangel_annihilation SPACE_CRACK=cast SPACE_SHATTER=burst SPACE_RINGGATE=hide
+langris_spatial_auto_guard SPATIAL_FX2=zone SPACE_RINGGATE=hide SPACE_CUBE=hide
+archangel_shootdown SPATIAL_FX1=cast SPATIAL_FX2=burst
+archangel_destruction SPATIAL_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst
+gate_strike SPATIAL_FX1=cast SPATIAL_FX3=burst
+gate_swap SPATIAL_FX3=cast!
+dimension_collapse SPATIAL_FX2=zone SPATIAL_FX3=burst
+crevice_men SPATIAL_FX1=cast
+blackout SPATIAL_RIFT=cast!
+rift_burst SPATIAL_FX3=burst
+different_dimension_sphere SPATIAL_FX2=zone
 rift_step SPATIAL_RIFT=cast:26

@@ -1,0 +1,15 @@
+exploding_fireball +cast@16:10
+sol_linea +cast@24:16
+calderos FLAMEFX_ZONE=hide FLAMEFX_BURST=hide +zone@24*2.5:40
+leo_rugiens FLAMEFX_CAST=cast*1.2:34 FLAMEFX_BURST=burst
+spiral_flame FLAMEFX_CAST=cast FLAMEFX_BURST=burst
+wild_bursting_flame FLAMEFX_ZONE=zone FLAMEFX_BURST=hide
+ignis_columna FLAMEFX_ZONE=zone FLAMEFX_BURST=hide
+calidos_brachium FLAMEFX_CAST=hide FLAMEFX_BURST=burst +cast@8*1.5:18
+crimson_lion_king FLAMEFX_CAST=cast:42 FLAMEFX_BURST=burst FLAMEFX_ZONE=zone
+phoenix_flare FLAMEFX_CAST=cast FLAMEFX_BURST=burst
+shining_flame_cross FIRE_BURST=front*2.29:20 FLAME_TRAIL=hide
+combo_eruption FLAME_TRAIL=cast:22 FIRE_BURST=burst:16
+leo_parma FIRE_LION=cast*1.25:9 FIRE_PILLAR=front*0.625:60 FIRE_BURST=hide
+salamanders_breath FIRE_SPIRAL=cast:24 FLAME_TRAIL=hide FIRE_BURST=hide
+exploding_buckshot FLAMEFX_CAST=cast:20 FLAME_TRAIL=hide FLAMEFX_BURST=hide

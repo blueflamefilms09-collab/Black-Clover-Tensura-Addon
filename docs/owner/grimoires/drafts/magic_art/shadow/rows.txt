@@ -2,3 +2,22 @@ shadow_needles THREAD_LINE=cast MAGIC_CIRCLE_EXPLOSION=burst*3
 shadow_slip SHADOW_UNITE=cast:24
 umbral_shroud SHADOW_UNITE=front:34
 veil_of_night DARKFX_BURST=cast:26
+shadow_step SHADOW_POOL=zone*1.6
+shadow_bind SHADOW_POOL=zone
+shadow_realm SHADOW_POOL=zone
+heavens_shadow_second_sight SHADOW_POOL=zone*3:60
+unite_canis SHADOW_UNITE=front:600
+unite_gallus SHADOW_UNITE=front:600
+unite_canis_felis SHADOW_UNITE=front:600
+shadow_travel SHADOW_POOL=front
+unite_gallus_call SHADOW_UNITE=burst*2 SHADOW_POOL=zone*1.6
+dark_hunting_ground SHADOW_POOL=zone DARKFX_ZONE=hide SHADOW_UNITE=hide
+atonement_monument SHADOW_POOL=zone:80 DARKFX_BURST=burst*0.4 SHADOW_UNITE=hide
+grasping_hands SHADOW_POOL=zone
+doppelganger SHADOW_POOL=cast:24
+shadow_eruption SHADOW_POOL=zone:36
+shadow_double MIRROR_PANE=front:40
+unite_canis_equus SHADOW_UNITE=front:300
+endless_night DARKFX_ZONE=zone
+shadow_prison SHADOW_POOL=zone:100
+walpurgis_night SHADOW_UNITE=hide +zone*8:100

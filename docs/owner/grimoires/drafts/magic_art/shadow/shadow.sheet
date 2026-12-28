@@ -24,3 +24,8 @@ walpurgis_night zone 100 8 0
 unite_canis zone 70 1 0
 unite_gallus zone 70 1 0
 unite_canis_felis zone 70 1.3 0
+shadow_needles cast 14 0.6 14
+shadow_needles burst 20 1.5 8
+shadow_slip cast 24 1 8
+umbral_shroud zone 34 1 0
+veil_of_night cast 26 1.75 7

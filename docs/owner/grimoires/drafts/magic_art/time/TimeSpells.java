@@ -39,7 +39,7 @@ final class TimeSpells extends MagicArt {
             case 7 -> future(m, t, dur);
             case 8 -> pendulum(m, t, dur, r < 4.5f ? r * 1.43f : r);          // sent at 3.5, the field is 5
             case 10 -> reprise(m, t, dur, r < 4 ? r * 2.73f : r);             // sent at 2.2, allies are healed within 6
-            case 11 -> storm(m, t, dur, r);
+            case 11 -> { if (r < 2) strike(m, t, dur, r); else storm(m, t, dur, r); }       // a strike is sent at 1, the storm at 4 or 5
             case 12 -> stopwatch(m, t, dur, r);
             case 13 -> borrowed(m, t, dur);
             case 15 -> dialBack(m, t, dur, r < 4 ? r * 3 : r);                // sent at radius / 3
@@ -53,7 +53,6 @@ final class TimeSpells extends MagicArt {
         switch (spell) {
             case 0 -> stasis(m, t, dur, 0.6f * p);
             case 1 -> held(m, t, dur, 0.6f * p);
-            case 11 -> strike(m, t, dur, p);
             case 14 -> instant(m, t, dur, p / 1.4f);
             default -> { return false; }
         }
@@ -154,9 +153,15 @@ final class TimeSpells extends MagicArt {
     // ================================================================ Chrono Stasis
     /** One foe: the glass ball and its numeral ribbon as today, before a great dial whose hands whirl and then stop dead as the ball shuts. */
     private static void stasis(MagicMesh m, float t, float dur, float r) {
-        float out = clamp((t - dur + 9) / 9), left = 1 - smooth(out), close = ease(t / 8), clang = t < 8 ? 0 : clamp(1 - (t - 8) / 8), ground = -Math.max(0.3f, (r - 0.25f) / 1.2f);
-        float ex = m.eye(0), ey = m.eye(1), ez = m.eye(2), d = Math.max(0.01f, len(ex, ey, ez)), nx = ex / d, ny = ey / d, nz = ez / d, open = ease(t / 6) * (1 + 0.12f * clang), big = r * 1.95f * open;
-        float bx = -nx * r * 1.15f, by = -ny * r * 1.15f, bz = -nz * r * 1.15f;
+        float out = clamp((t - dur + 9) / 9), left = 1 - smooth(out), close = ease(t / 8), clang = t < 8 ? 0 : clamp(1 - (t - 8) / 8), ground = -1;
+        if (left > 0.03f) {                                                          // the hours stop on the ground round it
+            float q = r * 2.3f * ease(t / 6);
+            disc(m, 0, ground + 0.03f, 0, 0, 1, 0, q, alpha(DEEP, 0.1f * left), alpha(INK, 0.6f * left));
+            m.sigil(SIGIL_CLOCK, 0, ground + 0.07f, 0, 0, 1, 0, q, 0, 0, clamp(t / 7), 0, alpha(WHITE, left), 0);
+            TimeFlow.strip(m, 0, NUMERALS, false, 32, INK, BLUE, 0, ground + 0.45f, 0, 0, 1, 0, q * 1.08f, q * 1.08f, 0, Math.min(t, 8) * 0.25f, Math.max(0.03f, smooth(t / 8)) * left, 0.3f, 40, 0, smooth(left * 4), 0.3f * clang);
+        }
+        float ex = m.eye(0), ey = m.eye(1), ez = m.eye(2), d = Math.max(0.01f, len(ex, ey, ez)), nx = ex / d, ny = ey / d, nz = ez / d, open = ease(t / 6) * (1 + 0.12f * clang), big = r * 2.3f * open, lift = r * 1.15f;
+        float bx = -nx * r * 1.15f, by = -ny * r * 1.15f + lift, bz = -nz * r * 1.15f;
         if (left > 0.03f && big > 0.05f) {                                          // the dial stands behind the ball, whole
             m.ring(0, big * 0.74f, alpha(DEEP, 0)); m.ring(0, big * 0.80f, alpha(DEEP, 0.62f * left)); m.ring(0, big, alpha(INK, 0.75f * left)); m.ring(0, big * 1.05f, alpha(INK, 0)); TimeFlow.plain(m, false, bx, by, bz, nx, ny, nz, m.some(36, 16), EVEN);
             m.sigil(SIGIL_CLOCK, bx + nx * 0.05f, by + ny * 0.05f, bz + nz * 0.05f, nx, ny, nz, big, 0, 0, clamp(t / 6), 0, alpha(WHITE, left), 0);
@@ -170,7 +175,7 @@ final class TimeSpells extends MagicArt {
             if (part < 0) glass(m, 0, 0, 0, r, ground, close, clang, left, 12, 30);
         }
         for (int i = 0, n = m.some(6, 3); i < n; i++) { float a = 1.2f + i * 2.4f, u = rnd(i, 5) * 1.5f - 0.75f, q = (float) Math.sqrt(1 - u * u), k = r * (0.3f + 0.5f * rnd(i, 6)), w = sin(t * (0.18f + 0.1f * rnd(i, 8)) + i * 1.9f); glint(m, cos(a) * q * k, u * k, sin(a) * q * k, r * (0.22f + 0.12f * rnd(i, 7)), Math.max(clang, w * w * w) * close * left); }
-        if (clang > 0) { band(m, true, 0, ground + 0.05f, 0, r * (1.1f + 1.3f * (1 - clang)), 0.16f, alpha(ICE, clang)); m.halo(0, 0, 0, r, r * 1.6f, alpha(ICE, 0.45f * clang)); }
+        if (clang > 0) { band(m, true, 0, ground + 0.05f, 0, r * (1.4f + 2.0f * (1 - clang)), 0.35f, alpha(ICE, clang)); m.halo(0, 0, 0, r, r * 1.6f, alpha(ICE, 0.45f * clang)); }
         if (t > dur - 9) splinters(m, 0, 0, 0, r, out, 18);
     }
 
@@ -211,25 +216,36 @@ final class TimeSpells extends MagicArt {
         TimeFlow.strip(m, -1, NUMERALS, false, 32, INK, BLUE, 0, 0, 0, 0, 1, 0, r * 1.15f, r * 1.15f, 0, t * 0.05f, Math.max(0.03f, close * left), r * 0.11f, 24, 0, left, 0);
         glass(m, 0, 0, 0, r, ground, close, 0, left, 9, 22);
         TimeFlow.strip(m, 1, NUMERALS, false, 32, INK, BLUE, 0, 0, 0, 0, 1, 0, r * 1.15f, r * 1.15f, 0, t * 0.05f, Math.max(0.03f, close * left), r * 0.11f, 24, 0, left, 0);
-        float y = r * 1.25f, q = r * 0.62f * ease((t - 4) / 5);
-        disc(m, 0, y, 0, 0, 1, 0, q, alpha(DEEP, 0.55f * left), alpha(ICE, 0.95f * left));
-        TimeFlow.hand(m, false, 0, y + 0.05f, 0, 0, 1, 0, 9.8f, q * 1.1f, STEEL, WHITE, left, 0); TimeFlow.hand(m, true, 0, y + 0.04f, 0, 0, 1, 0, 2.1f, q * 0.75f, STEEL, WHITE, left, 0);
+        float ex = m.eye(0), ez = m.eye(2), h = Math.max(0.01f, len(ex, 0, ez)), nx = ex / h, nz = ez / h, q = r * 0.95f * ease((t - 4) / 5), y = r * 1.25f + q;
+        disc(m, 0, y, 0, nx, 0, nz, q * 1.08f, alpha(DEEP, 0.8f * left), alpha(ICE, 0.95f * left));
+        if (q > 0.05f) m.sigil(SIGIL_CLOCK, nx * 0.04f, y, nz * 0.04f, nx, 0, nz, q, 0, 0, 1, 0, alpha(WHITE, left), 0);
+        dialHand(m, nx * 0.1f, y, nz * 0.1f, nx, 0, nz, -1.05f, 0, q * 1.05f, DEEP, WHITE, left); dialHand(m, nx * 0.08f, y, nz * 0.08f, nx, 0, nz, 1.15f, 0, q * 0.75f, DEEP, ICE, left);
         for (int i = 0; i < 3; i++) glint(m, cos(i * 2.1f + 1) * r * 0.55f, sin(i * 1.3f) * r * 0.4f, sin(i * 2.1f + 1) * r * 0.55f, r * 0.25f, Math.max(0, sin(t * 0.2f + i * 2)) * left);
         if (t > dur - 9) splinters(m, 0, 0, 0, r, out, 8);
     }
 
     // ================================================================ Time Acceleration
-    /** Nothing but the ribbon of numerals, close to the body, faster and faster: two strands wind up from the feet, one ring turns at the chest. */
+    /** Beside the ribbons on the arms (those are the old look): his own clock races underfoot, the world slides back past him, two fast-forward marks flare at his sides. */
     private static void accel(MagicMesh m, float t, float dur) {
-        float left = 1 - smooth((t - dur + 8) / 8), on = Math.max(0.03f, smooth(t / 6) * smooth(left * 1.2f)), u = Math.min(t, 45), turn = t * 0.2f + 0.008f * u * u + (t - u) * 0.015f * u, k = smooth(left * 4);
-        for (int s = 0; s < 2; s++) TimeFlow.numerals(m, 0, 0.12f + 0.05f * s, 0, 0, 1, 0, 1.05f, 0.7f, 0.9f, -turn * 1.3f + s * PI, 1.15f * on, 0.085f, 34, 0, k, 0);
-        float w = 0.16f;
-        TimeFlow.numerals(m, 0, 1.0f, 0, sin(w * cos(t * 0.3f)), cos(w), sin(w * sin(t * 0.3f)), 1.15f, 1.15f, 0, -turn, on, 0.12f, 44, 0, k, 0.12f);
-        for (int s = 0, n = m.some(10, 4); s < n; s++) {
-            float y = 0.15f + 1.2f * rnd(s, 2), r = 0.8f + 0.55f * rnd(s, 3), g0 = -turn * (1.3f + 0.3f * rnd(s, 4)) + s * TAU / n;
-            for (int i = 0; i <= 8; i++) { float f = i / 8f, g = g0 + 1.5f * f; m.point(cos(g) * r, y, sin(g) * r, 0.03f * (1 - 0.7f * f), alpha(blend(WHITE, BLUE, f), 0.95f * left * on * (1 - f))); }
-            m.ribbon(SOFT, false, 0, 0.5f);
+        float left = 1 - smooth((t - dur + 8) / 8), in = ease(t / 5), turn = t * 0.25f + 0.012f * t * t;
+        float r = 1.9f * in;
+        disc(m, 0, 0.02f, 0, 0, 1, 0, r, alpha(DEEP, 0.05f * left), alpha(INK, 0.65f * left));
+        m.sigil(SIGIL_CLOCK, 0, 0.06f, 0, 0, 1, 0, r, turn * 0.15f, 0, clamp(t / 6), 0, alpha(WHITE, left), 0);
+        arrowHand(m, 0, 0.12f, 0, turn, 0.35f, r, DEEP, WHITE, left);
+        wake(m, 0, 0.1f, 0, turn, Math.min(3.5f, 0.3f + t * 0.2f), 0.5f, r * 0.95f, BLUE, ICE, 0.7f * left);
+        for (int s = -1; s <= 1; s += 2) for (int k = 0; k < 3; k++) {                // the two marks: three chevrons each, running forward
+            float f = frac(t * 0.09f - k / 3f), on = sin(PI * clamp(f)) * left * in, x = -0.9f + 2.0f * f, y = 1.15f, z = s * (1.45f + 0.1f * k), a = 0.55f, w = 0.5f;
+            if (on < 0.05f) continue;
+            for (int up = -1; up <= 1; up += 2) {
+                line(m, false, x - w, y + up * a, z, x + 0.05f, y, z, 0.2f, alpha(DEEP, on), alpha(DEEP, on));
+                line(m, false, x - w + 0.03f, y + up * a, z + s * 0.02f, x + 0.03f, y, z + s * 0.02f, 0.11f, alpha(ICE, on), alpha(WHITE, on));
+            }
         }
+        for (int i = 0, n = m.some(22, 9); i < n; i++) {                              // the slow world streams past
+            float f = frac(t * (0.085f + 0.05f * rnd(i, 3)) + rnd(i, 4)), z = (i % 2 == 0 ? 1 : -1) * (0.6f + 1.5f * rnd(i, 5)), y = 0.15f + 2.0f * rnd(i, 6), x = 2.4f - 5.6f * f, on = sin(PI * f) * left * in;
+            line(m, false, x + 1.3f, y, z, x, y, z, 0.045f, alpha(BLUE, 0), alpha(i % 3 == 0 ? GOLD : ICE, on));
+        }
+        if (t < 12) { band(m, false, 0, 0.1f, 0, 0.7f + 2.8f * ease(t / 12), 0.35f, alpha(ICE, 1 - t / 12)); band(m, true, 0, 0.14f, 0, 0.5f + 2.0f * ease(t / 12), 0.2f, alpha(GOLD, 1 - t / 12)); }
     }
 
     // ================================================================ Time Reversal
@@ -245,16 +261,22 @@ final class TimeSpells extends MagicArt {
             line(m, false, x, y, z, x + (a == 0 ? 2 * h * cube : 0), y + (a == 1 ? 2 * h * cube : 0), z + (a == 2 ? 2 * h * cube : 0), 0.085f, alpha(blend(ICE, WHITE, lit), lit * left), alpha(blend(ICE, WHITE, lit), lit * left));
         }
         for (int i = 0, n = m.some(26, 10); i < n; i++) {
-            float a = i * 2.39996f, far = 2.2f + 1.3f * rnd(i, 31), start = 1 + 7 * rnd(i, 32), f = smooth((t - start) / (dur * 0.62f - start)), back = 1 - f;
+            float a = i * 2.39996f, far = 2.6f + 1.6f * rnd(i, 31), start = 1 + 7 * rnd(i, 32), f = smooth((t - start) / (dur * 0.62f - start)), back = 1 - f;
             float tx = (i % 3 - 1) * 0.95f, ty = cy + ((i / 3) % 3 - 1) * 0.95f, tz = ((i / 9) % 3 - 1) * 0.95f, sx = cos(a) * far, sz = sin(a) * far;
-            float x = mix(sx, tx, f), y = mix(0.2f, ty, f) + 1.4f * sin(PI * f), z = mix(sz, tz, f), size = (0.34f + 0.1f * rnd(i, 33)) * (1 - 0.55f * done) * clamp(t / 3) * (1 - smooth((t - dur + 10) / 8)) / 16;
+            float x = mix(sx, tx, f), y = mix(0.2f, ty, f) + 2.3f * sin(PI * f), z = mix(sz, tz, f), size = (0.5f + 0.14f * rnd(i, 33)) * (1 - 0.55f * done) * clamp(t / 3) * (1 - smooth((t - dur + 10) / 8)) / 16;
             if (size > 0.001f) { PaintFigure.rest(); (i % 4 == 0 ? GRAVEL : COBBLE).draw(m, x, y, z, size, back * (i + 3), back * (2 + rnd(i, 34) * 3), -99, 99, 0.1f, WHITE); }
             float g = Math.max(0, f - 0.16f);
-            if (f > 0.02f && f < 0.98f) line(m, false, mix(sx, tx, g), mix(0.2f, ty, g) + 1.4f * sin(PI * g), mix(sz, tz, g), x, y, z, 0.07f, alpha(BLUE, 0), alpha(ICE, 0.85f * left));
+            if (f > 0.02f && f < 0.98f) line(m, false, mix(sx, tx, g), mix(0.2f, ty, g) + 2.3f * sin(PI * g), mix(sz, tz, g), x, y, z, 0.07f, alpha(BLUE, 0), alpha(ICE, 0.85f * left));
             if (done > 0 && done < 1 && i % 3 == 0) glint(m, tx, ty, tz, 0.3f, 1 - done);
         }
         TimeFlow.numerals(m, 0, 0.25f, 0, 0, 1, 0, 2.5f * open, 2.2f * open, 1.9f, t * 0.13f, Math.max(0.03f, smooth((t - 2) / 14)) * 0.95f, 0.14f, 40, 0, smooth(left * 4), 0);
         if (done > 0) m.halo(0, cy, 0, 1.6f, 2.4f, alpha(ICE, 0.35f * done * left));
+        float ex = m.eye(0), ez = m.eye(2), d = Math.max(0.01f, len(ex, 0, ez)), nx = ex / d, nz = ez / d, q = 1.5f * ease(t / 8), up = 4.3f;
+        if (q > 0.1f) {                                                               // over the cube: the clock that runs the wrong way
+            disc(m, 0, up, 0, nx, 0, nz, q * 1.1f, alpha(DEEP, 0.75f * left), alpha(ICE, left));
+            m.sigil(SIGIL_CLOCK, nx * 0.04f, up, nz * 0.04f, nx, 0, nz, q, -t * 0.08f, 0, 1, 0, alpha(WHITE, left), 0);
+            dialHand(m, nx * 0.1f, up, nz * 0.1f, nx, 0, nz, -t * 0.55f, 0, q * 1.05f, DEEP, WHITE, left); dialHand(m, nx * 0.08f, up, nz * 0.08f, nx, 0, nz, 2 - t * 0.05f, 0, q * 0.7f, DEEP, GOLD, left);
+        }
     }
 
     // ================================================================ Stolen Time
@@ -371,30 +393,31 @@ final class TimeSpells extends MagicArt {
     /** A see-through box with bright upright edges; turned by {@code a} in the x y plane. */
     private static void cube(MagicMesh m, float x, float y, float z, float w, float h, float d, float a, float on) {
         float ux = cos(a) * w, uy = sin(a) * w, vx = -sin(a) * h, vy = cos(a) * h;
-        int top = alpha(0xFFC8DCFF, 0.85f * on), low = alpha(BLUE, 0.6f * on);
+        int top = alpha(0xFF9CC0FF, on), low = alpha(0xFF3450C8, 0.92f * on);
         float side = m.eye(2) > z ? d : -d, end = m.eye(0) > x ? 1 : -1;
         quad(m, SOFT, false, x - ux + vx, y - uy + vy, z + side, x + ux + vx, y + uy + vy, z + side, x + ux - vx, y + uy - vy, z + side, x - ux - vx, y - uy - vy, z + side, top, low);
-        quad(m, SOFT, false, x + end * ux + vx, y + end * uy + vy, z - d, x + end * ux + vx, y + end * uy + vy, z + d, x + end * ux - vx, y + end * uy - vy, z + d, x + end * ux - vx, y + end * uy - vy, z - d, alpha(ICE, 0.65f * on), alpha(INK, 0.6f * on));
+        quad(m, SOFT, false, x + end * ux + vx, y + end * uy + vy, z - d, x + end * ux + vx, y + end * uy + vy, z + d, x + end * ux - vx, y + end * uy - vy, z + d, x + end * ux - vx, y + end * uy - vy, z - d, alpha(0xFF7EA0F4, 0.95f * on), alpha(DEEP, 0.9f * on));
         quad(m, SOFT, false, x - ux + vx, y - uy + vy, z - d, x + ux + vx, y + uy + vy, z - d, x + ux + vx, y + uy + vy, z + d, x - ux + vx, y - uy + vy, z + d, top, top);
-        for (int k = 0; k < 4; k++) { float i = k % 2 == 0 ? 1 : -1, j = k < 2 ? 1 : -1; line(m, false, x + i * ux + vx, y + i * uy + vy, z + j * d, x + i * ux - vx, y + i * uy - vy, z + j * d, 0.018f, alpha(WHITE, on), alpha(ICE, 0.7f * on)); }
+        for (int k = 0; k < 4; k++) { float i = k % 2 == 0 ? 1 : -1, j = k < 2 ? 1 : -1; line(m, false, x + i * ux + vx, y + i * uy + vy, z + j * d, x + i * ux - vx, y + i * uy - vy, z + j * d, 0.034f, alpha(WHITE, on), alpha(WHITE, on)); }
+        for (int j = -1; j <= 1; j += 2) line(m, false, x - ux + vx, y - uy + vy, z + j * d, x + ux + vx, y + uy + vy, z + j * d, 0.034f, alpha(WHITE, on), alpha(WHITE, on));
     }
     /** The next seconds, seen: selves to both sides that walk ahead of him, footprints where he will tread, a little racing dial over his head. */
     private static void future(MagicMesh m, float t, float dur) {
         float left = 1 - smooth((t - dur + 12) / 12), in = smooth(t / 5), q = t % 34;
         for (int k = 0, n = m.some(3, 2); k < n; k++) for (int s = -1; s <= 1; s += 2) {
-            float born = k * 4, f = ease((q - born) / 12), on = span(q, born, born + 3, born + 14, born + 24) * left * (0.95f - 0.22f * k);
-            ghost(m, 0.9f + (0.8f + 0.85f * k) * f, s * (1.05f + (0.35f + 0.22f * k) * f), t * 0.45f + k * 1.6f, on);
+            float born = k * 4, f = ease((q - born) / 12), on = span(q, born, born + 3, born + 18, born + 30) * left * (1 - 0.2f * k);
+            ghost(m, 0.6f + (0.9f + 1.0f * k) * f, s * (1.35f + (0.75f + 0.35f * k) * f), t * 0.45f + k * 1.6f, on);
         }
         for (int i = 0, n = m.some(10, 5); i < n; i++) {
             float x = 0.55f + i * 0.45f, z = i % 2 == 0 ? 0.2f : -0.2f, on = (0.25f + 0.75f * clamp(1 - Math.abs(frac(t * 0.045f) * 12 - i) / 2.5f)) * left * in;
             quad(m, SOFT, false, x - 0.15f, 0.04f, z - 0.11f, x + 0.19f, 0.04f, z - 0.11f, x + 0.19f, 0.04f, z + 0.11f, x - 0.15f, 0.04f, z + 0.11f, alpha(ICE, on), alpha(WHITE, on));
         }
-        float y = 2.45f, r = 0.75f * ease(t / 8);
+        float y = 2.75f, r = 1.15f * ease(t / 8);
         m.sigil(SIGIL_CLOCK, 0, y, 0, 0, 1, 0, r, t * 0.03f, 0, clamp(t / 8), 0, alpha(WHITE, left), 0);
         band(m, false, 0, y, 0, r * 0.95f, 0.11f, alpha(INK, 0.8f * left));
         TimeFlow.hand(m, false, 0, y + 0.04f, 0, 0, 1, 0, t * 0.5f, r * 0.9f, STEEL, WHITE, left, 0);
         TimeFlow.numerals(m, 0, y, 0, sin(0.3f), cos(0.3f), 0, r * 1.45f, r * 1.45f, 0, t * 0.09f, Math.max(0.03f, in) * left, 0.09f, 30, 0, smooth(left * 4), 0);
-        if (t < 10) band(m, false, 0, 0.1f, 0, 0.6f + 2.6f * ease(t / 10), 0.3f, alpha(ICE, 1 - t / 10));
+        if (t < 12) { band(m, false, 0, 0.1f, 0, 0.6f + 3.2f * ease(t / 12), 0.45f, alpha(ICE, 1 - t / 12)); m.ring(0, 1.2f, alpha(ICE, 0.7f * (1 - t / 12))); m.ring(3.4f, 0.7f, alpha(BLUE, 0)); TimeFlow.plain(m, false, 0, 0, 0, 0, 1, 0, m.some(24, 10), RIM); }
     }
 
     // ================================================================ Pendulum Ward
@@ -430,7 +453,7 @@ final class TimeSpells extends MagicArt {
     /** The time-shear: a clock broken in two, its halves slid past each other, racing ahead; the ground it crosses cracks and crumbles to old sand. */
     private static void shear(MagicMesh m, float t, float dur, float len) {
         float left = 1 - smooth((t - dur + 9) / 9), go = clamp(t / 9), front = mix(2.2f, len, 1 - (1 - go) * (1 - go)), grow = 0.65f + 0.35f * ease(t / 4), ground = -1.55f, cut = 0.62f;
-        float fly = 1 - smooth((t - 13) / 7), rad = 2.5f * grow, narrow = 0.72f;
+        float fly = 1 - smooth((t - 13) / 7), rad = 3.0f * grow, narrow = 0.82f;
         if (fly > 0.03f) {
             int n = m.some(18, 9);
             for (int half = 0; half < 2; half++) {                                    // the clock across the way, its halves slid past each other
@@ -464,10 +487,12 @@ final class TimeSpells extends MagicArt {
         }
         for (int s = -1; s <= 1; s += 2) {                                            // the two walls of the rent it leaves
             for (int i = 0; i <= 14; i++) {
-                float f = i / 14f, x = mix(1.8f, front - 0.8f, f), jag = 0.25f * sin(x * 3.1f + s), high = (0.5f + 1.8f * f) * (0.75f + 0.25f * sin(x * 5.3f)) * (1 - 0.7f * smooth((t - 10) / 12));
-                m.node(x, ground + 0.03f, s * (1.25f + jag * 0.3f), 0.5f, 0.5f, alpha(INK, 0.9f * left * smooth(f * 3))); m.node(x - 0.2f, ground + high, s * (1.25f + jag), 0.5f, 0.5f, alpha(ICE, 0.35f * left * f));
+                float f = i / 14f, x = mix(1.8f, front - 0.8f, f), jag = 0.25f * sin(x * 3.1f + s), high = (0.9f + 2.3f * f) * (0.75f + 0.25f * sin(x * 5.3f)) * (1 - 0.7f * smooth((t - 10) / 12));
+                m.node(x, ground + 0.03f, s * (1.25f + jag * 0.3f), 0.5f, 0.5f, alpha(DEEP, 0.95f * left * smooth(f * 3))); m.node(x - 0.2f, ground + high, s * (1.25f + jag), 0.5f, 0.5f, alpha(BLUE, 0.7f * left * f));
             }
             m.net(SOFT, false, 2);
+            for (int i = 0; i <= 14; i++) { float f = i / 14f, x = mix(1.8f, front - 0.8f, f), jag = 0.25f * sin(x * 3.1f + s), high = (0.9f + 2.3f * f) * (0.75f + 0.25f * sin(x * 5.3f)) * (1 - 0.7f * smooth((t - 10) / 12)); m.point(x - 0.2f, ground + high, s * (1.25f + jag), 0.09f, alpha(WHITE, left * f)); }
+            m.ribbon(SOFT, false, 0, 0.5f);
         }
         for (int i = 0; i <= 20; i++) { float x = mix(1.6f, Math.max(1.7f, front - 0.4f), i / 20f); m.point(x, ground + 0.05f, (rnd(i, 95) - 0.5f) * 1.0f, 0.34f * sin(PI * (0.05f + 0.9f * i / 20f)), alpha(0xFF241C3C, left)); } m.blade(SOFT, false, 0, 0.5f, 0, 0, 1);
         for (int i = 0, n = m.some(40, 14); i < n; i++) {                             // what it passed grows old and falls
@@ -488,7 +513,7 @@ final class TimeSpells extends MagicArt {
             float a = i * PI / 6 + 0.25f * fold - 0.25f * (1 - open), c = cos(a), s = sin(a), big = i % 2 == 0 ? 1 : 0.74f, r0 = 0.9f, r1 = Math.max(1f, reach * big), w = 0.55f * big * (0.4f + 0.6f * open);
             for (int pass = 0; pass < 2; pass++) {
                 for (int k = 0; k <= 6; k++) {
-                    float f = k / 6f, d = mix(r0, r1, f), q = sin(PI * Math.min(0.97f, f * 0.9f + 0.05f)) * w * (pass == 0 ? 1 : 0.55f), y = 0.05f + pass * 0.02f + f * f * (0.25f + 0.8f * fold);
+                    float f = k / 6f, d = mix(r0, r1, f), q = sin(PI * Math.min(0.97f, f * 0.9f + 0.05f)) * w * (pass == 0 ? 1 : 0.55f), y = 0.05f + pass * 0.02f + f * f * (1.1f + 1.3f * fold);
                     int col = alpha(pass == 0 ? i % 2 == 0 ? INK : BLUE : i % 2 == 0 ? blend(GOLD, CREAM, f) : blend(ICE, WHITE, f), left * (pass == 0 ? 0.8f : 0.8f));
                     m.node(c * d - s * q, y, s * d + c * q, 0.5f, 0.5f, col); m.node(c * d + s * q, y, s * d - c * q, 0.5f, 0.5f, col);
                 }
@@ -498,11 +523,17 @@ final class TimeSpells extends MagicArt {
         float ring = r * ease(t / 16) * (1 - 0.75f * fold);
         TimeFlow.numerals(m, 0, 0.55f, 0, 0, 1, 0, ring, ring, 0, t < dur * 0.58f ? t * 0.02f : dur * 0.0116f - (t - dur * 0.58f) * 0.12f, Math.max(0.03f, smooth(t / 12)) * left, 0.32f, 44, 0, smooth(left * 4), 0);
         for (int i = 0, n = m.some(9, 4); i < n; i++) {
-            float a = i * 2.39996f + 1, d = 3.4f + (r - 3.6f) * rnd(i, 101), born = 4 + 14 * rnd(i, 102), f = clamp((t - born) / 26), x = cos(a) * d, z = sin(a) * d, y = 0.5f + 2.2f * ease(f), s = 0.034f * ease((t - born) / 5) * (1 + 0.1f * sin(t * 0.5f + i)) * left;
+            float a = i * 2.39996f + 1, d = 1.8f + 1.5f * rnd(i, 101), born = 4 + 14 * rnd(i, 102), f = clamp((t - born) / 26), x = cos(a) * d, z = sin(a) * d, y = 0.7f + 2.6f * ease(f), s = 0.026f * ease((t - born) / 5) * (1 + 0.1f * sin(t * 0.5f + i)) * left;
             if (s < 0.002f || t < born) continue;
             PaintFigure.rest(); HEART.draw(m, x, y, z, s, yawTo(m, x, z), 0, -99, 99, 0.1f, WHITE);
             line(m, false, x, y - 1.1f, z, x, y - 0.35f, z, 0.14f, alpha(MINT, 0), alpha(MINT, 0.85f * left));
         }
+        float high = 4.4f, q = 2.3f * ease(t / 10);                                   // the clock that opens over them, running back
+        disc(m, 0, high + 0.04f, 0, 0, -1, 0, q, alpha(DEEP, 0.45f * left), alpha(GOLD, 0.75f * left));
+        m.sigil(SIGIL_CLOCK, 0, high, 0, 0, -1, 0, q, -t * 0.1f, 0, clamp(t / 10), 0, alpha(CREAM, left), 0);
+        TimeFlow.hand(m, false, 0, high - 0.08f, 0, 0, -1, 0, -t * 0.4f, q * 0.9f, STEEL, WHITE, left, 0);
+        hoop(m, 0, high, 0, 0, 1, 0, q * 1.05f, 0.1f, 0.1f, 0, 28, BRASS, CREAM, left);
+        for (int i = 0, n = m.some(12, 6); i < n; i++) { float a = i * TAU / n + t * 0.02f, x = cos(a) * q, z = sin(a) * q, len = high * ease((t - 4 - i % 4) / 9); line(m, false, x, high, z, x, high - len, z, 0.13f, alpha(GOLD, 0.8f * left), alpha(MINT, 0)); }
         float flash = clamp(1 - Math.abs(t - 16) / 8);
         if (flash > 0) { m.ring(0, 1.6f, alpha(CREAM, 0.5f * flash)); m.ring(3.4f, 0.9f, alpha(CREAM, 0)); TimeFlow.plain(m, true, 0, 0, 0, 0, 1, 0, m.some(24, 10), RIM); band(m, true, 0, 0.2f, 0, r * (0.5f + 0.5f * (1 - flash)), 0.4f, alpha(GOLD, 0.8f * flash)); }
         for (int i = 0, n = m.some(20, 8); i < n; i++) { float a = i * 2.39996f, d = 1.3f + (r - 1.5f) * rnd(i, 103), f = frac(t * 0.028f + rnd(i, 104)), y = 0.1f + 2.0f * f, x = cos(a) * d, z = sin(a) * d, s = 0.13f, on = sin(PI * f) * left * open; line(m, false, x, y - s, z, x, y + s, z, 0.035f, alpha(MINT, on), alpha(WHITE, on)); line(m, false, x - s * 0.7f, y, z - s * 0.7f, x + s * 0.7f, y, z + s * 0.7f, 0.035f, alpha(MINT, on), alpha(WHITE, on)); }
@@ -529,12 +560,12 @@ final class TimeSpells extends MagicArt {
 
     /** One of the five golden strikes: a great clock hand falls point first; sand bursts where it lands, over everything within two blocks. */
     private static void strike(MagicMesh m, float t, float dur, float p) {
-        float fall = clamp(t / 2.4f), left = 1 - smooth((t - dur + 3) / 3), ground = -0.95f, tip = mix(3.4f, ground, fall * fall), e = clamp((t - 2.4f) / (dur - 2.4f)), s = p;
+        float fall = clamp(t / 2.4f), left = 1 - smooth((t - dur + 3) / 3), ground = 0, tip = mix(3.4f, ground, fall * fall), e = clamp((t - 2.4f) / (dur - 2.4f)), s = p;
         for (int k = 0; k < 2; k++) {                                                 // two crossed blades of the hand, so it reads from every side
             float ux = k == 0 ? 1 : 0, uz = k == 0 ? 0 : 1;
             for (int pass = 0; pass < 2; pass++) {
                 for (int i = 0; i < HA_AT.length; i++) {
-                    float at = 1 - HA_AT[i], w = (HA_W[i] * 3.6f + (pass == 0 ? 0.09f : 0)) * s, y = tip + at * 4.2f * s + (pass == 0 ? i == 7 ? -0.1f : 0 : 0); int col = alpha(pass == 0 ? AMBER : i > 5 ? WHITE : CREAM, left);
+                    float at = 1 - HA_AT[i], w = (HA_W[i] * 6.0f + (pass == 0 ? 0.14f : 0)) * s, y = tip + at * 4.6f * s + (pass == 0 ? i == 7 ? -0.1f : 0 : 0); int col = alpha(pass == 0 ? AMBER : i > 5 ? WHITE : CREAM, left);
                     m.node(-ux * w + uz * (pass - 0.5f) * 0.04f, y, -uz * w + ux * (pass - 0.5f) * 0.04f, 0.4f, 0.4f, col); m.node(ux * w + uz * (pass - 0.5f) * 0.04f, y, uz * w + ux * (pass - 0.5f) * 0.04f, 0.4f, 0.4f, col);
                 }
                 m.net(SOFT, false, 2);
@@ -544,7 +575,7 @@ final class TimeSpells extends MagicArt {
         line(m, true, 0, tip + 3.5f * s, 0, 0, tip + 6.5f * s, 0, 0.3f * s, alpha(GOLD, 0.85f * left * (1 - e)), alpha(AMBER, 0));
         line(m, false, 0, tip, 0, 0, tip + 5.5f * s, 0, 0.45f * s * (1 - e), alpha(SAND, 0.55f * left), alpha(SAND, 0));
         if (t < 2.4f) return;
-        band(m, false, 0, ground + 0.05f, 0, 2.0f * s * ease(e * 1.6f), 0.3f * (1 - e) + 0.06f, alpha(GOLD, left));
+        band(m, false, 0, ground + 0.05f, 0, 2.3f * s * ease(e * 1.6f), 0.45f * (1 - e) + 0.08f, alpha(GOLD, left));
         band(m, false, 0, ground + 0.04f, 0, 1.2f * s * ease(e * 2.2f), 0.45f * (1 - e), alpha(AMBER, left));
         m.ring(0, 0.4f * s + 1.4f * s * ease(e), alpha(SAND, 0.85f * (1 - e))); m.ring(1.5f * ease(e) * (1 - 0.4f * e), 0.3f * s + 1.7f * s * ease(e), alpha(CREAM, 0)); TimeFlow.plain(m, false, 0, ground, 0, 0, 1, 0, m.some(20, 10), EVEN);
         for (int i = 0, n = m.some(14, 6); i < n; i++) { float a = i * 2.39996f, d = (0.3f + 1.7f * ease(e)) * s, y = ground + 0.2f + (1.2f + 1.6f * rnd(i, 121)) * sin(PI * e * 0.85f); line(m, false, cos(a) * d * 0.75f, y - 0.35f * (1 - e), sin(a) * d * 0.75f, cos(a) * d, y, sin(a) * d, 0.07f * (1 - e) + 0.01f, alpha(AMBER, 0), alpha(i % 2 == 0 ? CREAM : SAND, left)); }
@@ -555,27 +586,29 @@ final class TimeSpells extends MagicArt {
     /** A gold stopwatch as tall as a man snaps into being behind the foe: the crown clicks, a ring cracks across him, the hand runs back. */
     private static void stopwatch(MagicMesh m, float t, float dur, float r) {
         float ex = m.eye(0), ez = m.eye(2), h = Math.max(0.01f, len(ex, 0, ez)), nx = ex / h, nz = ez / h, yaw = (float) Math.atan2(ex, ez);
-        float pop = ease(t / 3) * (1 + 0.22f * (t < 7 ? sin(PI * clamp((t - 2) / 5)) : 0)), gone = smooth((t - dur + 5) / 5), click = t < 4 ? 0 : clamp(1 - (t - 4) / 8), s = 1.25f / 16 * pop * (1 - gone);
-        float x = -nx * 0.75f, z = -nz * 0.75f, y = 1.75f;
+        float pop = ease(t / 3) * (1 + 0.22f * (t < 7 ? sin(PI * clamp((t - 2) / 5)) : 0)), gone = smooth((t - dur + 5) / 5), click = t < 4 ? 0 : clamp(1 - (t - 4) / 8), s = 1.6f / 16 * pop * (1 - gone);
+        float x = -nx * 0.9f, z = -nz * 0.9f, y = 2.75f;
         if (s > 0.002f) {
             PaintFigure.rest(); PaintFigure.bend(2, 0, 0, t < 4 ? -t * 0.55f : -2.2f + (t - 4) * 0.62f);      // forward to the click, then back
             WATCH.draw(m, x, y, z, s, yaw, 0, -99, 99, 0.1f, WHITE);
-            m.halo(x, y, z, 0.6f, 1.9f * pop, alpha(GOLD, (0.25f + 0.4f * click) * (1 - gone)));
+            m.halo(x, y, z, 0.8f, 2.4f * pop, alpha(GOLD, (0.25f + 0.4f * click) * (1 - gone)));
         }
         if (t > 5 && t < dur - 3) {                                                   // the hand's way back, a fan on the face
             float a = -2.2f + (t - 4) * 0.62f, span = Math.min(2.6f, (t - 4) * 0.45f);
-            for (int i = 0; i <= 10; i++) { float f = i / 10f, g = a - span * f, c = -sin(g), u = cos(g), px = x + nx * 0.46f, pz = z + nz * 0.46f;
-                m.node(px + nz * c * 0.2f, y + u * 0.2f, pz - nx * c * 0.2f, 0.5f, 0.5f, alpha(BLUE, 0)); m.node(px + nz * c * 0.85f, y + u * 0.85f, pz - nx * c * 0.85f, 0.5f, 0.5f, alpha(BLUE, 0.6f * (1 - f) * (1 - gone))); }
+            for (int i = 0; i <= 10; i++) { float f = i / 10f, g = a - span * f, c = -sin(g), u = cos(g), px = x + nx * 0.6f, pz = z + nz * 0.6f;
+                m.node(px + nz * c * 0.35f, y + u * 0.35f, pz - nx * c * 0.35f, 0.5f, 0.5f, alpha(BLUE, 0)); m.node(px + nz * c * 1.15f, y + u * 1.15f, pz - nx * c * 1.15f, 0.5f, 0.5f, alpha(BLUE, 0.6f * (1 - f) * (1 - gone))); }
             m.net(SOFT, false, 2);
         }
-        float by = y + 1.65f * pop;
+        float by = y + 2.25f * pop;
         if (click > 0) {
             glint(m, x + nx * 0.2f, by, z + nz * 0.2f, 1.0f, click);
             for (int i = -3; i <= 3; i++) { if (i == 0) continue; float a = i * 0.42f; line(m, false, x + nz * sin(a) * 0.45f, by + cos(a) * 0.45f, z - nx * sin(a) * 0.45f, x + nz * sin(a) * (1.0f + 0.5f * (1 - click)), by + cos(a) * (1.0f + 0.5f * (1 - click)), z - nx * sin(a) * (1.0f + 0.5f * (1 - click)), 0.06f * click, alpha(WHITE, click), alpha(GOLD, click)); }
             ripple(m, nx * 0.5f, 1.1f, nz * 0.5f, nx, 0, nz, 2.0f, 1 - click, alpha(CREAM, 1));
         }
-        float q = r * 1.8f * ease(t / 4);
-        band(m, false, 0, 0.05f, 0, q, 0.1f, alpha(GOLD, 1 - gone));
+        float q = r * 3.2f * ease(t / 4);
+        disc(m, 0, 0.03f, 0, 0, 1, 0, q, alpha(AMBER, 0.05f * (1 - gone)), alpha(AMBER, 0.5f * (1 - gone)));
+        band(m, false, 0, 0.05f, 0, q, 0.2f, alpha(GOLD, 1 - gone));
+        if (t > 4 && t < 14) band(m, true, 0, 0.15f, 0, q * (0.6f + 0.9f * ease((t - 4) / 10)), 0.3f, alpha(CREAM, 1 - (t - 4) / 10));
         m.sigil(SIGIL_CLOCK, 0, 0.07f, 0, 0, 1, 0, q, -t * 0.12f, 0, clamp(t / 5), 0, alpha(CREAM, 1 - gone), 0);
         for (int i = 0, n = m.some(10, 5); i < n; i++) { float a = i * 2.39996f, e = clamp((t - 4) / 12), d = 0.5f + 1.4f * ease(e); if (t > 4 && e < 1) glint(m, x + nz * cos(a) * d, 1.2f + sin(a) * d, z - nx * cos(a) * d, 0.2f, 1 - e); }
     }
@@ -608,29 +641,36 @@ final class TimeSpells extends MagicArt {
     // ================================================================ Frozen Instant
     /** One instant cut out and kept: the corners of a picture snap in round the foe, a tall pane of six sides shuts about it, a flash, and nothing moves until it shatters. */
     private static void instant(MagicMesh m, float t, float dur, float s) {
-        float out = clamp((t - dur + 9) / 9), left = 1 - smooth(out), shut = ease(t / 5), flash = t < 5 ? 0 : clamp(1 - (t - 5) / 7), low = -0.92f, top = 1.5f * s, r = 1.2f * s * (1 + 0.9f * (1 - shut));
+        float out = clamp((t - dur + 9) / 9), left = 1 - smooth(out), shut = ease(t / 5), flash = t < 5 ? 0 : clamp(1 - (t - 5) / 7), low = -0.92f, top = 1.8f * s, r = 1.55f * s * (1 + 0.9f * (1 - shut));
         float ex = m.eye(0), ez = m.eye(2), h = Math.max(0.01f, len(ex, 0, ez)), nx = ex / h, nz = ez / h;
         for (int i = 0; i < 6 && left > 0.03f; i++) {
             float a = i * PI / 3 + 0.5f, b = a + PI / 3, x0 = cos(a) * r, z0 = sin(a) * r, x1 = cos(b) * r, z1 = sin(b) * r;
             float near = clamp(0.5f + 0.5f * (cos(a + PI / 6) * nx + sin(a + PI / 6) * nz));
-            quad(m, SOFT, false, x0, top, z0, x1, top, z1, x1, low, z1, x0, low, z0, alpha(blend(0xFF9CC0FF, 0xFFE0ECFF, i % 2), (0.34f - 0.18f * near + 0.45f * flash) * left), alpha(BLUE, (0.5f - 0.22f * near) * left));
+            quad(m, SOFT, false, x0, top, z0, x1, top, z1, x1, low, z1, x0, low, z0, alpha(blend(0xFF7CA4FF, 0xFFD0E0FF, i % 2), (0.5f - 0.22f * near + 0.45f * flash) * left), alpha(0xFF3454D8, (0.72f - 0.3f * near) * left));
             line(m, false, x0, low, z0, x0, top, z0, 0.05f, alpha(ICE, left), alpha(WHITE, left));
             line(m, false, x0, top, z0, x1, top, z1, 0.055f, alpha(WHITE, left), alpha(WHITE, left));
             line(m, false, x0, low + 0.04f, z0, x1, low + 0.04f, z1, 0.055f, alpha(INK, left), alpha(INK, left));
         }
         TimeFlow.strip(m, 0, NUMERALS, false, 32, INK, BLUE, 0, low + 0.3f, 0, 0, 1, 0, r * 1.04f, r * 1.04f, 0, 0.5f, Math.max(0.03f, shut * left), 0.17f, 24, 0, left, 0);
-        float q = 1.15f * s * shut;
-        disc(m, 0, top + 0.03f, 0, 0, 1, 0, q, alpha(DEEP, 0.7f * left), alpha(ICE, left));
-        m.sigil(SIGIL_CLOCK, 0, top + 0.07f, 0, 0, 1, 0, q, 0, 0, shut, 0, alpha(WHITE, left), 0);
-        TimeFlow.hand(m, false, 0, top + 0.12f, 0, 0, 1, 0, 11.8f, q * 0.95f, STEEL, WHITE, left, 0); TimeFlow.hand(m, true, 0, top + 0.1f, 0, 0, 1, 0, 3, q * 0.66f, STEEL, WHITE, left, 0);
-        float wide = 2.1f * s * (1 + 1.0f * (1 - shut)), up = 2.05f * s * (1 + 0.7f * (1 - shut)), mid = 0.3f;      // the corners of the picture
+        float py = top + 1.15f * s, beat = shut * (1 + 0.25f * flash);                  // over it, the mark of a stopped picture: two upright bars
+        for (int k = -1; k <= 1; k += 2) {
+            float bx = nz * k * 0.42f * s * beat, bz = -nx * k * 0.42f * s * beat, half = 0.75f * s * beat;
+            line(m, false, bx, py - half - 0.12f, bz, bx, py + half + 0.12f, bz, 0.34f * s, alpha(DEEP, left), alpha(DEEP, left));
+            line(m, false, bx + nx * 0.03f, py - half, bz + nz * 0.03f, bx + nx * 0.03f, py + half, bz + nz * 0.03f, 0.22f * s, alpha(ICE, left), alpha(WHITE, left));
+        }
+        float wide = 2.7f * s * (1 + 1.0f * (1 - shut)), up = 2.5f * s * (1 + 0.7f * (1 - shut)), mid = 0.8f;      // the corners of the picture
         for (int i = -1; i <= 1; i += 2) for (int j = -1; j <= 1; j += 2) {
             float cx = nx * 0.3f + nz * i * wide, cz = nz * 0.3f - nx * i * wide, cy = mid + j * up;
-            line(m, false, cx, cy, cz, cx - nz * i * 0.85f, cy, cz + nx * i * 0.85f, 0.17f, alpha(WHITE, left), alpha(WHITE, left));
-            line(m, false, cx, cy + j * 0.1f, cz, cx, cy - j * 0.85f, cz, 0.17f, alpha(WHITE, left), alpha(WHITE, left));
-            line(m, true, cx, cy, cz, cx - nz * i * 0.85f, cy, cz + nx * i * 0.85f, 0.32f, alpha(BLUE, 0.6f * left), alpha(BLUE, 0.2f * left));
-            line(m, true, cx, cy, cz, cx, cy - j * 0.85f, cz, 0.32f, alpha(BLUE, 0.6f * left), alpha(BLUE, 0.2f * left));
+            float tx = cx - nz * i * 1.3f, tz = cz + nx * i * 1.3f, down = cy - j * 1.3f;
+            line(m, false, cx - nx * 0.02f, cy, cz - nz * 0.02f, tx - nx * 0.02f, cy, tz - nz * 0.02f, 0.32f, alpha(DEEP, left), alpha(DEEP, left));
+            line(m, false, cx - nx * 0.02f, cy + j * 0.3f, cz - nz * 0.02f, cx - nx * 0.02f, down, cz - nz * 0.02f, 0.32f, alpha(DEEP, left), alpha(DEEP, left));
+            line(m, false, cx + nx * 0.02f, cy, cz + nz * 0.02f, tx + nx * 0.02f, cy, tz + nz * 0.02f, 0.2f, alpha(WHITE, left), alpha(ICE, left));
+            line(m, false, cx + nx * 0.02f, cy + j * 0.18f, cz + nz * 0.02f, cx + nx * 0.02f, down, cz + nz * 0.02f, 0.2f, alpha(WHITE, left), alpha(ICE, left));
+            line(m, true, cx, cy, cz, tx, cy, tz, 0.55f, alpha(BLUE, 0.75f * left), alpha(BLUE, 0.2f * left));
+            line(m, true, cx, cy, cz, cx, down, cz, 0.55f, alpha(BLUE, 0.75f * left), alpha(BLUE, 0.2f * left));
         }
+        band(m, false, 0, low + 0.05f, 0, 2.6f * s * shut, 0.14f, alpha(ICE, left));
+        for (int i = 0; i < 12 && left > 0.03f; i++) { float a = i * PI / 6 + 0.2f, q0 = 1.7f * s, q1 = (2.3f + 0.5f * rnd(i, 133)) * s * shut; if (q1 > q0) line(m, false, cos(a) * q0, low + 0.06f, sin(a) * q0, cos(a) * q1, low + 0.06f, sin(a) * q1, 0.09f, alpha(WHITE, left), alpha(BLUE, 0.4f * left)); }
         if (flash > 0) { m.halo(0, mid, 0, 1.1f, 2.6f * s, alpha(WHITE, 0.75f * flash)); glint(m, nx * r, top, nz * r, 1.5f * s, flash); band(m, false, 0, low + 0.06f, 0, (1.2f + 1.4f * (1 - flash)) * s, 0.2f, alpha(ICE, flash)); }
         for (int i = 0; i < 3; i++) glint(m, cos(i * 2.1f) * r, 0.2f + 0.6f * sin(i * 1.9f), sin(i * 2.1f) * r, 0.25f, Math.max(0, sin(t * 0.22f + i * 2.2f)) * left * shut);
         if (t > dur - 9) splinters(m, 0, mid, 0, 1.1f * s, out, 20);

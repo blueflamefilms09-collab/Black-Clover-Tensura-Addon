@@ -11,7 +11,7 @@ final class PlantSpells extends MagicArt {
         "mimosa_magic_flower_cannon", "mimosa_dream_healing_cradle", "mimosa_princess_healing_robe", "mimosa_flower_princess_utopia", "magic_flower_bullet", "pollen_puff", "bloom_leap",
         "sunflower_beam", "wisteria_ward", "lullaby_blossom", "princess_healing_flower_garden"};
     private static final int STEM0 = 0xFF274A17, STEM1 = 0xFF86B848, LEAF0 = 0xFF2C6A20, LEAF1 = 0xFF9BD85A, DEEP = 0xFFD84A7C, PINK = 0xFFFFB0C6, PALE = 0xFFFFF0F2, HEART0 = 0xFFD8901C, HEART1 = 0xFFFFE88A, GOLD = 0xFFFFE070,
-        BARK0 = 0xFF2E1A0A, BARK1 = 0xFF8A6030, MEND = 0xFF8CF06A, LILAC = 0xFFB89CFF;
+        BARK0 = 0xFF2E1A0A, BARK1 = 0xFF8A6030, MEND = 0xFF8CF06A, LILAC = 0xFFB89CFF, RED0 = 0xFF7A0C08, RED1 = 0xFFC41C14, RED2 = 0xFFFF6038;
     private static final int KIT = NAMES.length - 1;
     private static PaintFigure fig(String n) { return new PaintFigure("plant_" + n, KIT); }
     private static final PaintFigure POPPY = fig("poppy"), CORN = fig("corn"), DANDY = fig("dandy"), DAISY = fig("daisy"), TULIP = fig("tulip"), ALLIUM = fig("allium"), SUN = fig("sunface"), LEAVES = fig("leaves"),
@@ -101,12 +101,13 @@ final class PlantSpells extends MagicArt {
 
     /** Seed Bloom: a great seed with two leaf wings spins out, two young vines twisting behind it. */
     private void seed(MagicMesh m, float t, float dur, float L, float p) {
-        float go = clamp(t / dur), lift = 0.05f + 1.4f * sin(PI * go), aside = 1.0f * (1 - go) * (1 - go);                         // thrown in a low arc from the shoulder
-        float x = 2.4f + (L - 2.4f) * clamp(t / dur), left = stay(t, dur, 4), s = 0.13f * (p / 0.9f) * left;
+        float go = clamp(t / dur), lift = 0.05f + 1.4f * sin(PI * go), aside = 1.9f * (1 - go) * (1 - go);                         // thrown in a low arc from the shoulder
+        float x = 2.4f + (L - 2.4f) * clamp(t / dur), left = stay(t, dur, 4), s = 0.2f * (p / 0.9f) * left;
         if (t < 7) { m.wave(2.0f, -0.1f, 0, 1, 0, 0, 2.2f, t / 7, 0xFFA8E060); for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.3f; leaf(m, 2.0f, cos(a) * 0.6f - 0.15f, sin(a) * 0.6f, 0.25f, cos(a), sin(a), 1.3f * ease((t + 2) / 4) * (1 - smooth((t - 3) / 4))); } }
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, sin(t * 0.55f) * 0.8f); if (s > 0.003f) SEED.draw(m, x, lift, aside, s, PI / 2, 0, -99, 99, 0.1f, 0xFFFFFFFF);
+        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 - t * 0.8f, c = cos(a), d = sin(a); blade(m, x - 0.2f, lift + c * 0.8f, aside + d * 0.8f, -0.35f, c * 0.94f, d * 0.94f, 0.94f, c * 0.35f, d * 0.35f, 1.7f * ease((t + 2) / 5) * left, 0.42f, 0.2f, RED0, RED1, RED2); }
         float tail = Math.max(1.8f, x - 8.5f), flap = 0.5f + 0.35f * sin(t * 0.9f), grow = ease((t + 2) / 6) * left;
-        for (int side = -1; side <= 1; side += 2) { float c = cos(flap), d = sin(flap); blade(m, x, lift + 0.05f, aside + side * 0.4f, -0.2f, d * 0.98f, side * c * 0.98f, -0.75f, c * 0.66f, -side * d * 0.66f, 2.5f * grow, 0.34f, -0.3f, LEAF0, LEAF0, LEAF1); }
+        for (int side = -1; side <= 1; side += 2) { float c = cos(flap), d = sin(flap); blade(m, x, lift + 0.05f, aside + side * 0.4f, -0.2f, d * 0.98f, side * c * 0.98f, -0.75f, c * 0.66f, -side * d * 0.66f, 3.3f * grow, 0.34f, -0.3f, LEAF0, LEAF0, LEAF1); }
         for (int c = 0; c < 2; c++) { for (int i = 0; i < 14; i++) { float f = i / 13f, u = mix(x - 0.5f, tail, f), a = u * 0.55f + c * PI + 0.35f; PX[i] = u; float g = go * (1 - f * 0.85f); PY[i] = 0.05f + 1.4f * sin(PI * g) + 1.35f * sin(PI * f * 0.75f) * sin(a); PZ[i] = (1 - g) * (1 - g) + 1.35f * sin(PI * f * 0.75f) * cos(a); } vine(m, 14, 0.2f * left, 4, STEM0, STEM1); }
         for (int i = 0, n = m.some(12, 6); i < n; i++) { float f = frac(i / (float) n + t * 0.09f), u = x - 0.4f - 5.5f * f; if (u < 0.8f) continue; float a = i * 2.4f; leaf(m, u, lift * (1 - 0.6f * f) + 1.5f * sin(PI * f) * sin(a), aside + 1.5f * sin(PI * f) * cos(a), -0.4f, sin(a), cos(a), 0.95f * (1 - 0.6f * f) * left); if (i % 3 == 0) box(m, u, lift - 0.2f - f * f * 1.6f, aside + sin(a) * f, 0.09f, 0, 0, 0, 0.09f, 0, 0, 0, 0.09f, BARK0, BARK1, left); }
         m.light(x + 1.2f, lift, aside, 1.4f * left, GOLD, 0.7f * left);
@@ -115,8 +116,8 @@ final class PlantSpells extends MagicArt {
     /** Healing Bloom, the throw: a closed bud lobbed in a high arc to the aimed point, shedding petals. */
     private void lob(MagicMesh m, float t, float dur, float L) {
         float f = clamp((t + 1) / dur), high = Math.min(3.2f, 0.28f * L + 0.6f), x = mix(1.8f, L, f), y = high * sin(PI * f), left = stay(t, dur, 2);
-        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.5f); BUD.draw(m, x, y, 0, 0.125f * left, PI / 2, 0.9f * cos(PI * f), -99, 99, 0.1f, 0xFFFFFFFF);
-        for (int o = 0; o < 2; o++) { for (int i = 0; i <= 12; i++) { float g = f * (0.3f + 0.7f * i / 12f); m.point(mix(1.8f, L, g), high * sin(PI * g), 0, (o == 0 ? 0.75f : 0.22f) * left * i / 12f, alpha(o == 0 ? DEEP : PALE, left * i / 12f)); } m.ribbon(o == 0 ? SOFT : STREAK, o == 1, 1, -t * 0.1f); }
+        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.5f); BUD.draw(m, x, y, 0, 0.19f * left, PI / 2, 0.9f * cos(PI * f), -99, 99, 0.1f, 0xFFFFFFFF);
+        for (int o = 0; o < 2; o++) { for (int i = 0; i <= 12; i++) { float g = f * (0.3f + 0.7f * i / 12f); m.point(mix(1.8f, L, g), high * sin(PI * g), 0, (o == 0 ? 1.15f : 0.32f) * left * i / 12f, alpha(o == 0 ? DEEP : PALE, left * i / 12f)); } m.ribbon(o == 0 ? SOFT : STREAK, o == 1, 1, -t * 0.1f); }
         for (int i = 0, n = m.some(12, 6); i < n; i++) { float g = f * rnd(i, 11); if (L * g < 1) continue; float d = f - g; loose(m, mix(1.8f, L, g) + (rnd(i, 12) - 0.5f) * 0.6f, high * sin(PI * g) - d * 1.8f, (rnd(i, 13) - 0.5f) * 2.2f * (0.3f + d), i * 2 + t * 0.4f, 0.6f * left, i % 2 == 0 ? PINK : PALE); }
     }
 
@@ -140,10 +141,10 @@ final class PlantSpells extends MagicArt {
 
     /** Magic Flower Bullet: a tight bud fired spinning, a pop of five petals at the hand and two thin ribbons of pollen wound behind it. */
     private void bullet(MagicMesh m, float t, float dur, float L, float p) {
-        float x = 2.4f + (L - 2.4f) * clamp(t / dur), left = stay(t, dur, 4), u = p / 0.9f, go = clamp(t / dur), by = 0.55f * sin(PI * go), bz = 1.5f * (1 - go) * (1 - go);    // it curves in from the shoulder
+        float x = 2.4f + (L - 2.4f) * clamp(t / dur), left = stay(t, dur, 4), u = p / 0.9f, go = clamp(t / dur), by = 0.55f * sin(PI * go), bz = 2.2f * (1 - go) * (1 - go);    // it curves in from the shoulder
         if (t < 6) { float g = ease((t + 2) / 4), k = 1 - smooth((t - 2) / 4); for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + PI / 2; petal(m, 2.1f, -0.1f, 0, 0.3f, sin(a), cos(a), 1, -0.3f * sin(a), -0.3f * cos(a), 1.35f * g * k * u, 0.4f, 0.2f, PALE); } m.light(2.1f, -0.1f, 0, k, GOLD, k); }
-        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 1.4f); if (left > 0.05f) BUD.draw(m, x, by, bz, 0.13f * u * left, PI / 2, 0, -99, 99, 0.1f, 0xFFFFFFFF);
-        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + t * 0.9f, c = cos(a), s = sin(a); petal(m, x, by + c * 0.45f, bz + s * 0.45f, -0.45f, c * 0.89f, s * 0.89f, 0.89f, c * 0.45f, s * 0.45f, 1.5f * u * left, 0.34f, 0.15f, PINK); }
+        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 1.4f); if (left > 0.05f) BUD.draw(m, x, by, bz, 0.2f * u * left, PI / 2, 0, -99, 99, 0.1f, 0xFFFFFFFF);
+        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + t * 0.9f, c = cos(a), s = sin(a); petal(m, x, by + c * 0.65f, bz + s * 0.65f, -0.45f, c * 0.89f, s * 0.89f, 0.89f, c * 0.45f, s * 0.45f, 2.1f * u * left, 0.36f, 0.15f, PINK); }
         float tail = Math.max(1.8f, x - 6);
         for (int c = 0; c < 2; c++) { for (int i = 0; i <= 14; i++) { float f = i / 14f, v = mix(x - 0.5f, tail, f), a = v * 2.2f + c * PI; float g = go * (1 - 0.8f * f); m.point(v, 0.55f * sin(PI * g) + (0.6f + 1.0f * f) * sin(a), 1.5f * (1 - g) * (1 - g) + (0.6f + 1.0f * f) * cos(a), 0.3f * (1 - f) * left + 0.01f, alpha(c == 0 ? GOLD : 0xFFFF6CA0, (1 - 0.7f * f) * left)); } m.ribbon(RIBBON, false, 2, -t * 0.3f); }
         for (int i = 0, n = m.some(16, 8); i < n; i++) { float v = 2.4f + (L - 2.4f) * (i + 0.5f) / n, age = (x - v) / 9; if (age <= 0 || age >= 1) continue; float a = i * 2.4f, q = 0.6f + 1.6f * ease(age); loose(m, v, by * 0.6f + sin(a) * q, bz * 0.6f + cos(a) * q, a + t * 0.4f, 0.7f * u * (1 - age) * left, i % 2 == 0 ? PINK : PALE); }
@@ -393,7 +394,9 @@ final class PlantSpells extends MagicArt {
     private void sprout(MagicMesh m, float t, float dur, float u) {
         float left = stay(t, dur, 5), g = ease((t + 1) / 6), foot = -0.9f, R = 2.4f * u;
         float over = 1 + 0.18f * sin(PI * clamp((t - 3) / 6));
-        put(m, POPPY, 0, foot, 0, 0.27f * u * g * over * left, t * 0.05f, -0.12f);
+        put(m, POPPY, 0, foot, 0, 0.38f * u * g * over * left, t * 0.05f, -0.12f);
+        float shut = mix(2.0f, 0.55f, ease((t - 1) / 9));
+        for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + 0.2f, c = cos(a), s = sin(a); blade(m, c * 0.35f, foot + 0.12f, s * 0.35f, c, 0, s, 0, 1, 0, R * (i % 2 == 0 ? 1.05f : 0.85f) * g * left, 0.4f, shut, RED0, RED1, RED2); }
         for (int s = -1; s <= 1; s += 2) blade(m, 0, foot + 0.05f, 0, s * 0.7f * cos(0.7f), 0.7f, s * 0.7f * sin(0.7f), -s * 0.5f, 0.75f, -s * 0.4f, R * 1.1f * g * left, 0.36f, -0.35f, LEAF0, LEAF0, LEAF1);
         for (int k = 0; k < 7; k++) { float a = k * TAU / 7 + 0.3f; int n = 8; for (int i = 0; i < n; i++) { float f = i / (n - 1f) * g, q = R * f, w = a + 0.3f * sin(f * 6 + k); PX[i] = cos(w) * q; PY[i] = foot + 0.08f + 0.2f * Math.abs(sin(f * 7)) + 0.6f * smooth((f - 0.7f) / 0.3f); PZ[i] = sin(w) * q; } vine(m, n, 0.16f * u * left, 4, BARK0, BARK1); leaf(m, PX[n - 1], PY[n - 1], PZ[n - 1], cos(a), 0.9f, sin(a), 0.55f * u * g * left); }
         float e = clamp(t / 16);
@@ -404,9 +407,11 @@ final class PlantSpells extends MagicArt {
     /** Flower Sprite: a bud hangs in the air, spins and opens into a tiny fairy, a skirt of petals, a golden head and two pairs of glowing leaf wings. */
     private void sprite(MagicMesh m, float t, float dur, float u) {
         float left = stay(t, dur, 5), bud = 1 - smooth((t - 6) / 3), open = ease((t - 6) / 6);
-        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.8f); if (bud > 0.05f) BUD.draw(m, 0, 0.8f, 0, 0.085f * u * ease((t + 2) / 4) * bud, 0, PI / 2, -99, 99, 0.1f, 0xFFFFFFFF);
+        u *= 1.3f;
+        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.8f); if (bud > 0.05f) BUD.draw(m, 0, 0.8f, 0, 0.13f * u * ease((t + 2) / 4) * bud, 0, PI / 2, -99, 99, 0.1f, 0xFFFFFFFF);
         float up = 0.9f;
         m.facing(0, up, 0, G);
+        ripple(m, 0, up, 0, G[0], G[1], G[2], 2.2f * u, clamp((t + 1) / 10), GOLD);
         for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + t * 0.2f, c = cos(a), s = sin(a), e = mix(0.15f, 0.95f, open); petal(m, 0, up + 0.05f, 0, c * sin(e), -cos(e), s * sin(e), c * cos(e), sin(e), s * cos(e), 0.95f * u * open * left, 0.42f, 0.35f, i % 2 == 0 ? PINK : PALE); }
         FlowSoft.heap(m, 0, up + 0.2f, 0, 0.17f * u * open * left, 1, DEEP, PINK, 5);
         for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + 0.3f; petal(m, 0, up + 0.72f * u, 0, cos(a) * 0.9f, 0.3f, sin(a) * 0.9f, 0, 1, 0, 0.4f * u * open * left, 0.45f, 0.4f, 0xFFFFFFFF); }
@@ -428,7 +433,7 @@ final class PlantSpells extends MagicArt {
     /** Flower Cannon, the hit: the mana goes off as a star of pink crystal spears with rings and a spray of torn petals. */
     private void detonate(MagicMesh m, float t, float dur, float u) {
         float left = stay(t, dur, 8), g = ease((t + 1) / 4), R = 2.6f * u;
-        for (int i = 0, n = m.some(12, 8); i < n; i++) { float x = way(i, n, 0), y = way(i, n, 1), z = way(i, n, 2), l = R * (0.75f + 0.5f * rnd(i, 1)) * g, d = 0.35f * u + R * 0.45f * clamp((t - 6) / 14); m.shard(x * d, y * d + 0.2f, z * d, x * l * left, y * l * left, z * l * left, 0.22f * u * left, t * 0.2f + i, i % 2 == 0 ? 0xF0FF70A8 : 0xF0FFC8E0); }
+        for (int i = 0, n = m.some(12, 8); i < n; i++) { float x = way(i, n, 0), y = way(i, n, 1), z = way(i, n, 2), l = R * (0.75f + 0.5f * rnd(i, 1)) * g, d = 0.35f * u + R * 0.45f * clamp((t - 6) / 14); m.shard(x * d, y * d + 0.2f, z * d, x * l * left, y * l * left, z * l * left, 0.36f * u * left, t * 0.2f + i, i % 2 == 0 ? 0xF8E83878 : 0xF4FF98C4); }
         for (int k = 0; k < 2; k++) { m.ring(0, 0.9f * u * g * left, 0xE0FF5090); m.ring(0.01f, 0.01f, 0xFFFFFFFF); }
         FlowSoft.heap(m, 0, 0.2f, 0, 0.75f * u * g * left * (1 - 0.4f * clamp(t / dur)), 1, 0xFFE03C80, 0xFFFFE4F0, 3);
         m.light(0, 0.2f, 0, 2.6f * u * (1 - smooth(t / 14)), 0xFFFF80B8, 1);
@@ -457,6 +462,9 @@ final class PlantSpells extends MagicArt {
     /** Princess-Healing Flower Robe: petals fly in and lay themselves into a gown, a short cape and a wreath above the head. */
     private void robe(MagicMesh m, float t, float dur, float u) {
         float left = stay(t, dur, 12), sway = 0.05f * sin(t * 0.09f);
+        for (int i = 0, n = m.some(20, 10); i < n; i++) { float f = clamp((t + 2 - i * 0.9f) / 16), a = i * 0.95f + t * 0.3f; if (f > 0 && f < 1) loose(m, cos(a) * 1.8f * u, -0.9f + 3.6f * f, sin(a) * 1.8f * u, a, 1.0f * u * sin(PI * f), i % 2 == 0 ? PINK : PALE); }
+        float open = ease((t + 1) / 8) * (1 - smooth((t - 40) / 20));          // a great blossom opens underfoot as she is dressed
+        for (int i = 0; i < 8; i++) { float w = i * TAU / 8 + 0.4f, c = cos(w), d = sin(w); blade(m, c * 0.5f * u, -0.92f, d * 0.5f * u, c, 0, d, 0, 1, 0, 2.1f * u * open, 0.38f, 0.7f, i % 2 == 0 ? DEEP : PINK, i % 2 == 0 ? DEEP : PINK, PALE); }
         for (int j = 0; j < 3; j++) for (int i = 0, n = m.some(10 + j, 7); i < n; i++) {
             float a = (i + j * 0.5f) * TAU / n, c = cos(a), s = sin(a), on = ease((t + 2 - j * 3 - (i % 4)) / 9), e = 2.55f - 0.1f * j + sway, q = (0.4f + 0.16f * j) * u, far = 1.6f * (1 - on), y = 0.12f - 0.3f * j;
             petal(m, c * (q + far) + s * far, y + far * 0.6f, s * (q + far) - c * far, c * sin(e), cos(e), s * sin(e), -c * cos(e), sin(e), -s * cos(e), (0.72f + 0.12f * j) * u * left * (0.4f + 0.6f * on), 0.36f, -0.3f, j == 0 ? PALE : j == 1 ? PINK : 0xFFFF86B0);
@@ -473,14 +481,15 @@ final class PlantSpells extends MagicArt {
 
     /** Flower Bullet, the hit: the bud pops into one neat five-petalled blossom a block wide that faces you, then drops its petals. */
     private void pop(MagicMesh m, float t, float dur, float u) {
-        float open = ease((t + 1) / 4), fall = clamp((t - 10) / (dur - 10)), R = 1.6f * u;
+        float open = ease((t + 1) / 4), fall = clamp((t - 10) / (dur - 10)), R = 2.1f * u;
         m.facing(0, 0, 0, G);
         for (int i = 0; i < 5; i++) {
             float a = i * TAU / 5 + PI / 2 + 0.5f * (1 - open), c = cos(a), s = sin(a), dx = G[3] * c + G[6] * s, dy = G[4] * c + G[7] * s, dz = G[5] * c + G[8] * s, out = fall * 0.9f * u;
             petal(m, dx * out, dy * out - 1.2f * fall * fall, dz * out, dx, dy, dz, G[0], G[1], G[2], R * open * (1 - smooth((fall - 0.55f) / 0.45f)), 0.52f, 0.2f, PINK);
             leaf(m, 0, 0, 0, G[3] * cos(a + 0.63f) + G[6] * sin(a + 0.63f), G[4] * cos(a + 0.63f) + G[7] * sin(a + 0.63f), G[5] * cos(a + 0.63f) + G[8] * sin(a + 0.63f), R * 0.85f * open * (1 - fall));
         }
-        heapHeart(m, 0, 0, 0, 0.34f * u * open * (1 - fall), G);
+        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 - PI / 2 + 0.5f - 0.8f * open, c = cos(a), s = sin(a); petal(m, G[0] * 0.3f, G[1] * 0.3f - 1.2f * fall * fall, G[2] * 0.3f, G[3] * c + G[6] * s, G[4] * c + G[7] * s, G[5] * c + G[8] * s, G[0], G[1], G[2], R * 0.6f * open * (1 - fall), 0.5f, 0.6f, 0xFFFFFFFF); }
+        heapHeart(m, G[0] * 0.4f, G[1] * 0.4f, G[2] * 0.4f, 0.45f * u * open * (1 - fall), G);
         m.wave(0, 0, 0, G[0], G[1], G[2], 1.6f * u, clamp(t / 9), 0xFFFF90C0);
         sparks(m, 0, 0, 0, 1.7f * u, clamp(t / dur), 14, 9, GOLD, 0xFFFFF8D0);
     }

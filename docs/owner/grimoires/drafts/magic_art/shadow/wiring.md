@@ -88,4 +88,6 @@ veil_of_night DARKFX_BURST=cast:26
 
 Needs code: nothing required. Wanted: (1) veil_of_night is drawn 7 blocks long (the cone at grimoire size 1); the drawing follows the sent end point. (2) umbral_shroud keeps the facing of the cast (same body-yaw note as the unions).
 Sources: all four original (`docs/magic/pages15_batch5.md`).
-Not happy with: shadow_needles' great needle is hidden by the caster from straight behind; shadow_slip's arrival is small from where the dash began; seen only in the film tool (no game, no movement, no first person).
+Not happy with: the needles that have landed far out are still partly hidden behind the caster from straight behind (they sit on the look line); doppelganger and shadow_bind stay small from the cast spot because their figures are person-sized at 8 to 10 blocks; seen only in the film tool (no game, no movement, no first person).
+
+Later fixes (second pass): needles arc high with a wider great needle and four orbiting splinters and a ring at the start; slip has bigger fins, petals, splash and six standing needles at the arrival; Walgner's call is now one great orange rooster foot that stamps down with red claws; grasping hands and the doppelganger cut are larger. `rows.txt` holds all 23 pages of the class (rows.sh: 0 bad).

@@ -16,11 +16,11 @@ void_snare DARK_BLACK_HOLE=cast
 dark_cloaked_crossing_slash DARK_SLASH_WILD=cast
 midnight_wave DARK_SLASH_AVIDYA=cast
 devouring_shade DARK_BLACK_HOLE=cast
-crescent_barrage DARK_SLASH_BLADE=cast
+crescent_barrage DARK_SLASH_BLADE=cast! MAGIC_CIRCLE_EXPLOSION=hide
 abyssal_pit DARKFX_ZONE=zone
 eclipse_fall DARK_BLACK_MOON=zone*3
 ```
-`MAGIC_CIRCLE` (castCircle) and the bolt impact circle are left as they are. Nothing needs `HIDE`.
+`MAGIC_CIRCLE` (castCircle) is left as it is.
 
 ## Per spell
 | id | server sends today (shape, from->to, ticks, power, colour, delay) | drawing | server would need | source |
@@ -33,9 +33,13 @@ eclipse_fall DARK_BLACK_MOON=zone*3
 | dark_cloaked_crossing_slash | DARK_SLASH_WILD eye -> eye+5 x size, 14, 1.25; damage at once | cast: four crossed razor cuts over the cone, then one great X | nothing | original (batch5) |
 | midnight_wave | DARK_SLASH_AVIDYA eye -> eye+14, 18, 1.2; damage + knockback at once | cast: breaking wave of night with a lit curl, claw foam and stars | nothing; it is drawn along the look line, so it tilts when the caster looks up or down (a flat from->to would keep it on the ground) | original (batch5) |
 | devouring_shade | DARK_BLACK_HOLE eye -> eye+6, 14, 1.5; strip + leech at once | cast: shadow runs out, rears as a horned maw facing the caster, swallows magic, bites, sends it back | nothing; same tilt remark as midnight_wave | original (batch5) |
-| crescent_barrage | 5 x DARK_SLASH_BLADE eye -> homed target (or a fan point), 14, 0.6, same tick; bolts 1.8/tick | cast (each send): five spinning sickles fanning out and closing on the mark, standing in it, long cuts | with one target the five sends are identical and lie on each other (looks as one, costs five): send one, or pass the bolt number | original (batch5) |
+| crescent_barrage | 5 x DARK_SLASH_BLADE eye -> homed target (or a fan point), 14, 0.6, same tick; bolts 1.8/tick | cast (each send): five spinning sickles fanning out and closing on the mark, standing in it, long cuts | with one target the five sends are identical and lie on each other (looks as one, costs five): nothing: the row `cast!` draws one | original (batch5) |
 | abyssal_pit | DARKFX_ZONE at aim, +1, 80, 5 (sent once) + quarter-colour magic circle; slow every 10 | zone: the ground opens into a block shaft, rubble and tongues pulled down | nothing | original (batch5) |
 | eclipse_fall | DARK_BLACK_MOON at aim, +1, 24, 2 (= r/3); damage + darkness at once | zone (x3 = radius 6): cube moon with corona falls (5 ticks), dome, black disc with fire rim, blocks thrown | damage lands 5 ticks before the moon does: delay the hit 5 ticks if wanted (a damage-timing change, not done) | original (batch5) |
 
 ## Cost
-Looks only, no packets added. Faces per drawing (preview): 412 to 1,027; crescent_barrage 820, sent five times at once (the game's detail cut for copies applies). No allocation while drawing.
+Looks only, no packets added. Faces per drawing (preview): 412 to 1,027; crescent_barrage 820, sent five times by the server, one drawn (row `cast!`). No allocation while drawing.
+
+## Second pass
+Made bigger / readable from behind: umbral_lance (great four-bladed head, flies high), void_snare, midnight_wave (taller, wider, water walls along the lane), crescent_barrage. Rows are in `rows.txt` (11); crescent_barrage has `!` because the drawing already shows all five sickles.
+Not happy with: the lance and the wave are small from behind once far (30+ blocks and 14 blocks); seen only in the film tool (no game, movement or first person).

@@ -17,5 +17,5 @@ light_thrust cast 18 1.2 9
 blade_ward zone 200 1.0 0
 rising_cleave cast 14 1.125 4.5
 sword_storm zone 100 5 0
-skyfall_blades burst 20 0.73 8
+skyfall_blades zone 20 0.73 8
 sovereign_blade cast 18 1.2 20

@@ -1,10 +1,10 @@
 # page part dur size len [tint]
 seal zone 100 1.0 8
-grand_seal cast 18 1.0 6
+grand_seal burst 18 1.0 7
 grand_seal zone 80 1.0 9
-sealing_chains cast 10 1.0 12
+sealing_chains cast 12 1.0 9
 sealing_chains zone 70 1.0 8
-trinity_seal cast 10 1.0 14
+trinity_seal cast 12 1.0 9
 trinity_seal zone 40 1.0 9
 seal_barrier zone 160 2.4 0
 inverse_release zone 30 8 0
@@ -12,7 +12,7 @@ inverse_release burst 26 1.0 8
 seal_stamp cast 24 1.0 16
 seal_stamp burst 20 0.6 7
 sealing_needles cast 14 0.6 14
-sealing_needles burst 14 0.8 6
+sealing_needles burst 20 0.9 6
 seal_ward_mark zone 40 1.2 0
 seal_rune_lattice cast 14 1.5 6
 seal_gate_closing cast 18 1.2 14

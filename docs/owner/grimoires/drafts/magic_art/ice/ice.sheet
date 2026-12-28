@@ -1,9 +1,10 @@
 # page part dur size len
-frost_lance cast 10 1.2 13
+frost_lance cast 10 1.2 14
 frost_lance burst 14 1 6
 ice_prison zone 60 0.9 7
 ice_prison burst 28 2.4 8
-frost_ball cast 14 1.0 12
+ice_prison burst 20 1.6 8
+frost_ball cast 16 1.0 20
 frost_ball burst 20 1.2 8
 frozen_ground zone 80 4.5 11
 blizzard_crown zone 24 6 0
@@ -15,8 +16,8 @@ crystal_ice_shield zone 200 1.0 0
 ice_funeral zone 40 5 0
 ice_slicer cast 12 0.9 14
 ice_slicer burst 20 1.2 7
-ice_needle cast 12 0.9 14
-ice_needle burst 12 0.8 6
+ice_needle cast 14 0.6 20
+ice_needle burst 20 1.05 6
 jotunns_ice_floe zone 22 4 12
 jotunns_ice_floe burst 24 2.6 11
 cage_of_infinite_hail zone 100 5 12

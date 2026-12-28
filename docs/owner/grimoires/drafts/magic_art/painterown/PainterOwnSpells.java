@@ -113,8 +113,8 @@ final class PainterOwnSpells extends MagicArt {
     // ------------------------------------------------------------------ Ink Darts: a quill dart of black ink, a calligraphy line behind it
     private static final int INK = 0xFF050514, INKHI = 0xFF27339A, INKSHINE = 0xFF9CC4FF;
     private void inkDart(MagicMesh m, float t, float dur, float L, float p) {
-        float head = Math.min(L, 1.2f + 1.75f * t), gone = smooth((t - dur + 4) / 4), k = p / 0.6f;
-        float side = 1 - smooth(head / Math.max(4, L * 0.85f)), dy = -0.1f * side, dz = 0.35f + side;
+        float head = Math.min(L, 3.6f + 1.75f * t), gone = smooth((t - dur + 4) / 4), k = p / 0.6f;
+        float side = 1 - smooth(head / Math.max(4, L * 1.1f)), dy = 0.1f * side, dz = 0.4f + 1.3f * side;
         // the flick off the brush: a torn hoop of ink that opens beside the hand
         float f = clamp(t / 6);
         if (f < 1) {
@@ -128,13 +128,13 @@ final class PainterOwnSpells extends MagicArt {
         // the line it writes: thick and thin like a pen's
         float tail = Math.max(0.9f, head - 9 + Math.max(0, t - L / 1.75f) * 2.4f);
         if (head - tail > 0.4f) {
-            int n = 22; for (int i = 0; i < n; i++) { float u = i / (n - 1f), x = mix(tail, head - 0.9f * k, u), a = x * 1.35f - t * 0.2f, o = 0.55f * k * (1 - u * u); X[i] = x; Y[i] = dy + sin(a) * o; Z[i] = dz + cos(a) * o; W[i] = k * (0.06f + 0.3f * Math.abs(sin(x * 0.9f + 1))) * smooth(u * 2.5f) * (1 - gone); }
+            int n = 22; for (int i = 0; i < n; i++) { float u = i / (n - 1f), x = mix(tail, head - 0.9f * k, u), a = x * 1.35f - t * 0.2f, o = 0.55f * k * (1 - u * u); X[i] = x; Y[i] = dy + sin(a) * o; Z[i] = dz + cos(a) * o; W[i] = k * (0.1f + 0.45f * Math.abs(sin(x * 0.9f + 1))) * smooth(u * 2.5f) * (1 - gone); }
             dye(INK, INKHI, INKSHINE); rope(m, n, 6, 1);
             for (int i = 0, q = m.some(7, 3); i < q; i++) { float u = rnd(i, 3), x = mix(tail, head, u), a = i * 2.4f; glob(m, x, dy + sin(a) * 0.65f * k - 0.3f * (1 - u), dz + cos(a) * 0.65f * k, 1, -0.3f, 0, 0.09f * k * (1 - gone), 0.9f, t, i, 5, 1); }
         }
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.55f);
-        float s = 0.092f * k * (1 - gone); if (s > 0.008f) put(m, DART, head - 24 * s, dy, dz, s, PI / 2, 0, WHITE);
-        if (head < L - 0.3f) { m.halo(head, dy, dz, 0.5f, 0.8f * k, alpha(0xFF6E8CFF, 0.45f)); for (int i = 0; i < 4; i++) { float a = i * PI / 2 + t * 0.55f + PI / 4; m.streak(STREAK, false, head - 1.0f * k, dy + sin(a) * 0.72f * k, dz + cos(a) * 0.72f * k, -2.1f * k, sin(a) * 0.1f, cos(a) * 0.1f, 0.07f * k, alpha(0xFF3A50D8, 1 - gone), alpha(0xFF10184A, 0)); } }
+        float s = 0.11f * k * (1 - gone) * (0.5f + 0.5f * ease(t / 3)); if (s > 0.008f) put(m, DART, head - 24 * s, dy, dz, s, PI / 2, 0, WHITE);
+        if (head < L - 0.3f) { m.halo(head, dy, dz, 0.5f, 0.8f * k, alpha(0xFF6E8CFF, 0.45f)); for (int i = 0; i < 4; i++) { float a = i * PI / 2 + t * 0.55f + PI / 4; m.streak(STREAK, false, head - 1.2f * k, dy + sin(a) * 1.15f * k, dz + cos(a) * 1.15f * k, -2.6f * k, sin(a) * 0.15f, cos(a) * 0.15f, 0.13f * k, alpha(0xFF3A50D8, 1 - gone), alpha(0xFF10184A, 0)); } }
     }
     /** Where a dart strikes: a great blot is slapped flat on the air, the dart stands quivering in it, and it runs down. */
     private void inkBlot(MagicMesh m, float t, float dur, float p) {
@@ -256,8 +256,8 @@ final class PainterOwnSpells extends MagicArt {
         // sticky strings drawn up out of it, thinning until they snap, over and over
         for (int i = 0, q = m.some(11, 5); i < q; i++) {
             float born = 14 + (i * 7) % 13, f = frac((t - born) / 17); if (t < born || gone > 0.9f) continue;
-            int lane = i % 4; float z = (lane - 1.5f) * r * 0.46f + (rnd(i, 3) - 0.5f) * 0.5f, a = i * 2.4f, x = cos(a) * r * (0.25f + 0.6f * rnd(i, 4)), rise = (1.3f + 1.0f * rnd(i, 5)) * k * ease(f * 1.3f) * (1 - smooth((f - 0.8f) * 5)), lean = 0.3f * sin(a + t * 0.1f);
-            int n = 8; for (int j = 0; j < n; j++) { float u = j / (n - 1f), pinch = 1 - 0.82f * sin(PI * u) * smooth(f * 1.4f); X[j] = x + lean * u * u; Z[j] = z + lean * 0.6f * u; Y[j] = 0.05f + rise * u; float v = (1 - u) * (1 - u); W[j] = k * (0.3f * v * v + 0.045f + 0.08f * u * u * u * u) * (0.5f + 0.5f * pinch) * (1 - gone); }
+            int lane = i % 4; float z = (lane - 1.5f) * r * 0.46f + (rnd(i, 3) - 0.5f) * 0.5f, a = i * 2.4f, x = cos(a) * r * (0.25f + 0.6f * rnd(i, 4)), rise = (2.1f + 1.5f * rnd(i, 5)) * k * ease(f * 1.3f) * (1 - smooth((f - 0.8f) * 5)), lean = 0.3f * sin(a + t * 0.1f);
+            int n = 8; for (int j = 0; j < n; j++) { float u = j / (n - 1f), pinch = 1 - 0.82f * sin(PI * u) * smooth(f * 1.4f); X[j] = x + lean * u * u; Z[j] = z + lean * 0.6f * u; Y[j] = 0.05f + rise * u; float v = (1 - u) * (1 - u); W[j] = k * (0.42f * v * v + 0.07f + 0.13f * u * u * u * u) * (0.5f + 0.5f * pinch) * (1 - gone); }
             dye(LOW[lane], HIGH[lane], WHITE); rope(m, n, 6, 1);
         }
         for (int i = 0, q = m.some(10, 4); i < q; i++) { float f = frac(t / 13 + rnd(i, 7)), a = i * 2.4f + 1, o = r * 0.8f * (float) Math.sqrt(rnd(i, 8)); if (t < 12) break; dye(LOW[i % 4], HIGH[i % 4], WHITE); glob(m, cos(a) * o, 0.06f, sin(a) * o, 0, 1, 0, 0.2f * k * sin(PI * f) * (1 - gone), 0, t, i, 7, 1); }
@@ -363,16 +363,20 @@ final class PainterOwnSpells extends MagicArt {
     }
     private void spark(MagicMesh m, float t, float dur, float L, float p) {
         float head = Math.min(L, 1.0f + 1.6f * t), k = p, arrived = Math.max(0, t - (L - 1) / 1.6f), gone = smooth((t - dur + 5) / 5);
-        float burnt = Math.max(0.9f, head - 11 + arrived * 0.7f), side = 1 - smooth(head / Math.max(4, L * 0.9f));
+        float burnt = Math.max(0.9f, head - 11 + arrived * 0.7f), side = 1 - smooth(head / Math.max(4, L * 1.1f));
         // the painted line, zigzag, and the little fire that eats it from behind
         if (head - burnt > 0.3f && gone < 1) {
             int n = 20;
-            for (int i = 0; i < n; i++) { float x = mix(burnt, head, i / (n - 1f)), q = x * 0.8f, zig = Math.abs(frac(q) * 2 - 1) * 2 - 1, zag = Math.abs(frac(q + 0.25f) * 2 - 1) * 2 - 1, o = 0.9f * k * smooth((x - 0.9f) / 2) * smooth((head - x) / 1.2f + 0.1f), aside = 0.3f + 1.0f * (1 - smooth(x / Math.max(4, L * 0.9f))); X[i] = x; Y[i] = zig * o; Z[i] = zag * o * 0.6f + aside; W[i] = 0.2f * k * (0.6f + 0.4f * i / (n - 1f)) * (1 - gone); }
+            for (int i = 0; i < n; i++) { float x = mix(burnt, head, i / (n - 1f)), q = x * 0.8f, zig = Math.abs(frac(q) * 2 - 1) * 2 - 1, zag = Math.abs(frac(q + 0.25f) * 2 - 1) * 2 - 1, o = 0.95f * k * smooth((x - 0.9f) / 2) * smooth((head - x) / 1.2f + 0.1f), aside = 0.3f + 2.0f * (1 - smooth(x / Math.max(4, L * 1.1f))); X[i] = x; Y[i] = zig * o; Z[i] = zag * o * 0.6f + aside; W[i] = 0.25f * k * (0.6f + 0.4f * i / (n - 1f)) * (1 - gone); }
             dye(DARKRED, RED, 0xFFFFB090); rope(m, n, 6, 1);
             m.halo(X[0], Y[0], Z[0], 0.2f, 0.7f * k, alpha(0xFFFFA020, 0.8f)); twinkle(m, X[0], Y[0], Z[0], 0.75f * k * (1 - gone), t * 0.9f, FLARE);
             for (int i = 0, q = m.some(14, 6); i < q; i++) { float f = frac(t * 0.14f + rnd(i, 1)), at = mix(burnt, head, rnd(i, 2)), a = i * 2.4f, o = (0.4f + 1.5f * f) * k; twinkle(m, at, sin(a) * o - 0.6f * f * f, cos(a) * o + 1.2f * (1 - smooth(at / Math.max(4, L * 0.9f))), 0.3f * k * (1 - f) * (1 - gone), a + t * 0.3f, i % 3 == 0 ? FLARE : RED); }
         }
-        if (head < L - 0.2f) star(m, head, 0, 0.3f + side, 1.15f * k * smooth(t / 2 + 0.3f), t);
+        if (head < L - 0.2f) {                                                                      // the spark itself: a star with a comet's body of flame
+            float z = 0.3f + 2.0f * side, from = Math.max(0.9f, head - 3.6f);
+            if (head - from > 0.5f) { int n = 9; for (int i = 0; i < n; i++) { float u = i / (n - 1f); X[i] = mix(from, head, u); Y[i] = 0.18f * sin(u * 7 - t * 1.6f) * (1 - u); Z[i] = z + 0.18f * cos(u * 7 - t * 1.6f) * (1 - u); W[i] = k * (0.04f + 0.66f * u * u); } dye(DARKRED, RED, FLARE); rope(m, n, 7, 1); }
+            star(m, head, 0, z, 1.5f * k * smooth(t / 2 + 0.3f), t);
+        }
         // it crackles as it goes: little stars that pop round its path and stay behind a moment
         for (int i = 0, q = (int) ((L - 3) / 3.2f); i < q; i++) { float x = 3.6f + 3.2f * i, age = (t - (x - 1) / 1.6f) / 8, a = i * 2.4f + 0.5f; if (age > 0 && age < 1) star(m, x, sin(a) * 1.35f * k, cos(a) * 1.35f * k + 0.5f, 0.7f * k * sin(PI * clamp(age * 0.8f + 0.1f)) * (1 - gone), t + i); }
         // the strike that lights it: red dashes leap off the brush in a wide star
@@ -454,14 +458,13 @@ final class PainterOwnSpells extends MagicArt {
     private void pigmentStorm(MagicMesh m, float t, float dur, float r) {
         float left = 1 - smooth((t - dur + 12) / 12), in = ease(t / 10), k = r / 6;
         FlowSoft.floor = 0;
-        // long arms of dust that wind up and round
-        for (int a = 0; a < 6; a++) {
-            int n = 14;
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f), g = a * TAU / 6 + f * 3.0f + t * 0.17f, o = r * (0.96f - 0.55f * f + 0.06f * sin(f * 9 + a)) * in; X[i] = cos(g) * o; Z[i] = sin(g) * o; Y[i] = 0.35f + (a % 2 == 0 ? 6.2f : 3.8f) * k * f * f * in + 0.25f * sin(t * 0.2f + a + f * 5); W[i] = k * (0.3f + 0.75f * sin(PI * clamp(f * 0.85f + 0.08f))); FlowSoft.A[i] = smooth(f * 4) * smooth((1 - f) * 2.5f); }
-            FlowSoft.tube(m, n, PDARK[a], PLIGHT[a], 0.95f * left);
-            // the grains thrown at the head of the arm
-            float g = a * TAU / 6 + 3.0f + t * 0.17f, o = r * 0.41f * in;
-            for (int i = 0, q = m.some(4, 2); i < q; i++) { float b = g + 0.12f * i, y = 0.5f + (a % 2 == 0 ? 6.0f : 3.7f) * k * in; stone(m, cos(b) * o * (1 + 0.1f * i), y + 0.25f * sin(t * 0.5f + i), sin(b) * o * (1 + 0.1f * i), 0.13f * k * left, t * 0.5f + i, t * 0.3f, PDARK[a], PLIGHT[a]); }
+        // long arms of wet paint that wind up and round in a whirlwind, thick and solid, each with a bead flung off its tip
+        for (int a = 0; a < 12; a++) {
+            int n = 14, c = a % 6;
+            float high = (a % 3 == 0 ? 6.4f : a % 3 == 1 ? 4.4f : 2.4f) * k, wide = 0.26f + 0.09f * (a % 3);
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f), g = a * TAU / 12 * 5 + f * 2.7f + t * (0.2f + 0.03f * (a % 3)), o = r * (wide + (0.92f - wide) * f * (0.7f + 0.3f * rnd(a, 3)) + 0.05f * sin(f * 9 + a)) * in; X[i] = cos(g) * o; Z[i] = sin(g) * o; Y[i] = 0.2f + 0.35f * (a % 4) * k + high * f * (0.35f + 0.65f * f) * in + 0.25f * sin(t * 0.2f + a + f * 5); W[i] = k * (0.04f + 0.5f * sin(PI * clamp(f * 0.95f + 0.02f)) * f) * left * (a < 6 ? 1 : 0.7f); }
+            dye(PDARK[c], PLIGHT[c], WHITE); rope(m, n, 4, 1);
+            glob(m, X[n - 1], Y[n - 1], Z[n - 1], -Z[n - 1], 0.6f, X[n - 1], 0.2f * k * in * left, 1.2f, t, a, 5, 1);
         }
         // flakes of pigment tearing round
         for (int i = 0, n = m.some(48, 18); i < n; i++) {
@@ -532,7 +535,7 @@ final class PainterOwnSpells extends MagicArt {
         int paint = BLACK | tint, pale = blend(paint, WHITE, 0.38f), deep = blend(paint, BLACK, 0.5f);
         float leave = smooth((t - 21) / (dur - 21)), k = r / 2;
         for (int i = 0; i < 3; i++) {
-            float a = i * TAU / 3, c = cos(a), s = sin(a), up = back((t - i * 0.7f) / 4), ex = c * 3.3f * k, ez = s * 3.3f * k, yaw = -PI / 2 - a;
+            float a = i * TAU / 3 - PI / 2, c = cos(a), s = sin(a), up = back((t - i * 0.7f) / 4), ex = c * 3.3f * k, ez = s * 3.3f * k, yaw = -PI / 2 - a;
             float out = smooth((t - 7 - i * 0.7f) / 4), fall = smooth((t - 9 - i * 0.7f) / 9) * 1.45f;
             if (up > 0.02f && leave < 0.98f) {
                 float es = 0.07f * k * (1 - leave);

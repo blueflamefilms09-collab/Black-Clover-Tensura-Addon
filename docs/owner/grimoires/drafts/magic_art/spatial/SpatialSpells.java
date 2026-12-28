@@ -261,8 +261,8 @@ final class SpatialSpells extends MagicArt {
     /** One flat pane of a person left behind by the step. */
     private static void pane(MagicMesh m, float x, float y, float z, float hz, float hy, float lean, float left) {
         float a = x - SLANT * hz, b = x + SLANT * hz;
-        face(m, a + lean, y, z - hz, b + lean, y, z + hz, b, y + hy, z + hz, a, y + hy, z - hz, alpha(DEEP, 0.85f * left), alpha(LAV, 0.9f * left));
-        m.point(a + lean, y, z - hz, 0.035f, alpha(PALE, left)); m.point(a, y + hy, z - hz, 0.035f, alpha(PALE, left)); m.point(b, y + hy, z + hz, 0.035f, alpha(PALE, left)); m.point(b + lean, y, z + hz, 0.035f, alpha(PALE, left)); m.point(a + lean, y, z - hz, 0.035f, alpha(PALE, left));
+        face(m, a + lean, y, z - hz, b + lean, y, z + hz, b, y + hy, z + hz, a, y + hy, z - hz, alpha(NIGHT, left), alpha(DEEP, left));
+        m.point(a + lean, y, z - hz, 0.06f, alpha(LAV, left)); m.point(a, y + hy, z - hz, 0.06f, alpha(LAV, left)); m.point(b, y + hy, z + hz, 0.06f, alpha(LAV, left)); m.point(b + lean, y, z + hz, 0.06f, alpha(LAV, left)); m.point(a + lean, y, z - hz, 0.06f, alpha(LAV, left));
         m.ribbon(RIBBON, false, 0, 0.5f);
     }
 
@@ -276,10 +276,10 @@ final class SpatialSpells extends MagicArt {
         for (int k = 1; k <= 3; k++) {                                                   // the shapes left behind
             float f = k / 4f, age = (t - 1 - 4 * f) / (dur * 0.6f);
             if (age < 0 || age >= 1) continue;
-            float x = len * f, on = (1 - age) * left, z = (k % 2 == 0 ? -0.18f : 0.18f);
-            pane(m, x, 0.42f, z, 0.25f, 0.5f, 0, on);                                    // head
-            pane(m, x, -0.32f, z, 0.27f, 0.72f, -0.06f, on);                             // body
-            pane(m, x + 0.05f, -1.0f, z - 0.14f, 0.12f, 0.66f, -0.4f, on); pane(m, x - 0.05f, -1.0f, z + 0.14f, 0.12f, 0.66f, 0.4f, on);      // legs in mid stride
+            float x = len * f, on = (1 - smooth((age - 0.6f) / 0.4f)) * left, z = (k % 2 == 0 ? -0.18f : 0.18f);
+            pane(m, x, 0.55f, z, 0.32f, 0.64f, 0, on);                                    // head
+            pane(m, x, -0.35f, z, 0.36f, 0.9f, -0.06f, on);                              // body
+            pane(m, x + 0.05f, -1.0f, z - 0.2f, 0.17f, 0.68f, -0.45f, on); pane(m, x - 0.05f, -1.0f, z + 0.2f, 0.17f, 0.68f, 0.45f, on);      // legs in mid stride
             square(m, x, -0.96f, 0, 0, 1, 0, 0.8f * (1 + age), k * 0.5f + age * 2, alpha(NIGHT, 0.6f), LAV, on);
         }
         float go = ease(t / 4);                                                          // the folded way between: tiles of space light up one after another
@@ -342,6 +342,8 @@ final class SpatialSpells extends MagicArt {
             square(m, 0, top, 0, 0, 1, 0, r, PI / 4 * 0, alpha(BLOOD, 0.55f), RED, 1 - out);
             for (int k = 1; k < 3; k++) square(m, 0, top + 0.01f * k, 0, 0, 1, 0, r * (1 - 0.3f * k), k * PI / 4, 0, RED, 1 - out);
         }
+        if (lid > 0) for (int k = 0; k < 3; k++) square(m, 0, high + 1.6f * r * lid, 0, -m.eye(0), 0, -m.eye(2), r * (0.8f - 0.25f * k), PI / 4 + (k % 2 == 0 ? 1 : -1) * t * 0.05f, k == 0 ? alpha(BLOOD, 0.85f) : 0, k == 2 ? DAWN : RED, lid * (1 - out));    // squares within squares, high over the room
+        if (lid > 0) line(m, 0, top, 0, 0, high + 0.8f * r * lid, 0, 0.1f, alpha(RED, lid * (1 - out)), RIBBON, false);
         m.sign(SOFT, false, 0, 0.02f, 0, 0, 1, 0, r * 1.25f, 0, alpha(0xFF2A0208, 0.8f * (1 - out)));
         for (int k = 0; k < 3; k++) { float f = frac(t * 0.035f + k / 3f); square(m, 0, 0.05f + 0.01f * k, 0, 0, 1, 0, r * (1 - f), 0, 0, RED, smooth(t / 8) * (1 - out) * sin(PI * f)); }
         for (int k = 0; k < 4; k++) { float a = k * PI / 2 + PI / 4, x = cos(a) * r * 1.414f, z = sin(a) * r * 1.414f, e = ease((t - 7) / 6); if (e > 0) line(m, x, 0, z, x, high * e, z, 0.09f, alpha(RED, 1 - out), RIBBON, false); }
@@ -412,19 +414,22 @@ final class SpatialSpells extends MagicArt {
     // ------------------------------------------------------------------ Lily: Sacred Mana Domination
     /** A holy cage of space snaps shut round what is taken: two cubes turning against each other, a cross of light, nothing. */
     private static void domination(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), shut = smooth(e / 0.55f), crush = smooth((e - 0.55f) / 0.2f), left = 1 - smooth((e - 0.7f) / 0.3f);
+        float e = clamp(t / dur), shut = smooth(e / 0.5f), crush = smooth((e - 0.6f) / 0.2f), left = 1 - smooth((e - 0.82f) / 0.18f);
+        p = Math.max(0.8f, p);
+        square(m, 0, mix(4.2f, 2.7f, shut), 0, -m.eye(0), 0, -m.eye(2), 0.75f * p, t * 0.15f, alpha(NIGHT, 0.9f), WHITE, left);        // the grasp, seen over heads
+        line(m, 0, 1.2f * p, 0, 0, mix(4.2f, 2.7f, shut) - 0.75f * p, 0, 0.09f * p, alpha(LAV, left), RIBBON, false);
         for (int k = 0; k < 2; k++) {
             float h = 2.4f * p * mix(1.9f - 0.3f * k, 1.0f - 0.35f * k, shut) * (1 - 0.92f * crush), a = (k == 0 ? 1 : -1) * t * 0.22f + k * PI / 4, c = cos(a) * h, s = sin(a) * h;
             for (int y = -1; y < 2; y += 2) {
                 for (int i = 0; i < 4; i++) {
                     float x0 = i == 0 ? c : i == 1 ? -s : i == 2 ? -c : s, z0 = i == 0 ? s : i == 1 ? c : i == 2 ? -s : -c, x1 = i == 0 ? -s : i == 1 ? -c : i == 2 ? s : c, z1 = i == 0 ? c : i == 1 ? -s : i == 2 ? -c : s;
-                    line(m, x0, y * h * 0.8f, z0, x1, y * h * 0.8f, z1, 0.17f * p + 0.02f, alpha(k == 0 ? WHITE : LAV, 1 - crush * crush), RIBBON, false);
-                    if (y > 0) { line(m, x0, -h * 0.8f, z0, x0, h * 0.8f, z0, 0.17f * p + 0.02f, alpha(k == 0 ? PALE : LAV, 1 - crush * crush), RIBBON, false); face(m, x0, -h * 0.8f, z0, x1, -h * 0.8f, z1, x1, h * 0.8f, z1, x0, h * 0.8f, z0, alpha(DEEP, 0.1f + 0.3f * shut * (1 - crush)), alpha(LAV, 0.12f * shut * (1 - crush))); }
+                    line(m, x0, y * h * 0.8f, z0, x1, y * h * 0.8f, z1, 0.14f * p + 0.02f, alpha(k == 0 ? WHITE : LAV, 1 - crush * crush), RIBBON, false);
+                    if (y > 0) { line(m, x0, -h * 0.8f, z0, x0, h * 0.8f, z0, 0.14f * p + 0.02f, alpha(k == 0 ? PALE : LAV, 1 - crush * crush), RIBBON, false); face(m, x0, -h * 0.8f, z0, x1, -h * 0.8f, z1, x1, h * 0.8f, z1, x0, h * 0.8f, z0, alpha(DEEP, 0.1f + 0.3f * shut * (1 - crush)), alpha(LAV, 0.12f * shut * (1 - crush))); }
                 }
             }
         }
         if (crush > 0) {
-            float f = clamp((e - 0.55f) / 0.45f), r = 4.2f * p * ease(f * 2);
+            float f = clamp((e - 0.6f) / 0.4f), r = 4.2f * p * ease(f * 2);
             line(m, 0, -r * 0.8f, 0, 0, r * 1.2f, 0, 0.3f * p * (1 - f), alpha(DAWN, 1 - f * f), SOFT, false);
             line(m, 0, -r * 0.8f, 0, 0, r * 1.2f, 0, 0.08f * p * (1 - f), alpha(WHITE, 1 - f), RIBBON, false);
             m.facing(0, 0, 0, S);
@@ -518,14 +523,14 @@ final class SpatialSpells extends MagicArt {
         float x = mix(1.8f, len, t / dur), born = ease(t / 2), left = 1 - smooth((t - dur + 2) / 2);
         sweep(m, 1.8f, 0, 0, 1.2f, -2.2f, 1.2f, clamp(t / 3), 1 - smooth((t - 3) / 2), CYAN);
         for (int i = 0; i < 3; i++) {
-            float a = i * TAU / 3 + t * 0.85f, q = 1.45f * p * born;
-            for (int k = 0; k <= 10; k++) { float v = k / 10f, b = a - (10 - k) * 0.27f, s = Math.max(1.6f, x - (10 - k) * 0.55f); m.point(s, sin(b) * q, cos(b) * q, 0.5f * p * v, alpha(i == 0 ? WHITE : CYAN, left * v)); } m.ribbon(SOFT, false, 0, 0.5f);
-            eraser(m, x, sin(a) * q, cos(a) * q, 0.78f * p * born, t + i * 8, 2, left);
+            float a = i * TAU / 3 + t * 0.85f, q = (2.0f + 3.0f * t / dur) * p * born;
+            for (int k = 0; k <= 10; k++) { float v = k / 10f, b = a - (10 - k) * 0.5f, s = mix(1.8f, x, v); m.point(s, sin(b) * q * (0.55f + 0.45f * v), cos(b) * q * (0.55f + 0.45f * v), (0.3f + 0.55f * v) * p, alpha(i == 0 ? WHITE : CYAN, left * (0.45f + 0.55f * v))); } m.ribbon(SOFT, false, 0, 0.5f);
+            eraser(m, x, sin(a) * q, cos(a) * q, 1.05f * p * born, t + i * 8, 2, left);
         }
         hoopLine(m, x - 0.3f, 0, 0, 1, 0, 0, 2.0f * p * born, 2.0f * p * born, t * 0.5f, 1, 3, 0.09f, alpha(PALE, left), RIBBON);
         for (int i = 0; i < 4; i++) {                                                     // rings left hanging in the air, the first one round the hand
-            float at = i * 4, age = (t - at) / 11; if (age <= 0 || age >= 1) continue;
-            float q = mix(1.9f, len, at / dur), rr = p * (1.4f + 1.6f * ease(age));
+            float at = i * 4, age = (t - at) / 15; if (age <= 0 || age >= 1) continue;
+            float q = mix(1.9f, len, at / dur), rr = p * (2.0f + 2.4f * ease(age));
             hoopLine(m, q, 0, 0, 1, 0, 0, rr, rr, i, 1, 16, 0.4f * p * (1 - age), alpha(CYAN, 1 - age * age), SOFT);
             hoopLine(m, q, 0, 0, 1, 0, 0, rr, rr, i, 1, 16, 0.11f * p * (1 - age), alpha(WHITE, 1 - age * age), RIBBON);
         }
@@ -534,8 +539,9 @@ final class SpatialSpells extends MagicArt {
     /** It bursts: the three spring apart into a dome of erasing, and the gold of a blessing is pulled off the foe and unmade. */
     private static void shootdownEnd(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), out = ease(e / 0.4f), back = smooth((e - 0.6f) / 0.4f), r = p * out;
-        for (int i = 0; i < 3; i++) { float a = i * TAU / 3 + t * 0.2f; eraser(m, cos(a) * r, 0.2f + 0.3f * sin(a * 2), sin(a) * r, 0.55f * p * (1 - back), t + i * 6, 4, 1 - back); }
-        for (int k = 0; k < 3; k++) hoopLine(m, 0, -0.9f + 0.75f * k * out, 0, 0, 1, 0, r * (1.25f - 0.2f * k * k * 0.6f), r * (1.25f - 0.2f * k * k * 0.6f), t * 0.1f * (k - 1), 1, 16, 0.05f * p * (1 - back) + 0.008f, alpha(k == 1 ? WHITE : CYAN, 1 - back), RIBBON);
+        for (int i = 0; i < 3; i++) { float a = i * TAU / 3 + t * 0.2f; eraser(m, cos(a) * r, 0.2f + (i == 0 ? 1.7f : 0.4f) * p * out, sin(a) * r, 0.6f * p * (1 - back), t + i * 6, 4, 1 - back); }
+        line(m, 0, -0.9f, 0, 0, 2.3f * p * out, 0, 0.35f * p * (1 - back), alpha(CYAN, 1 - back), SOFT, false);
+        for (int k = 0; k < 3; k++) hoopLine(m, 0, -0.9f + 1.5f * k * out, 0, 0, 1, 0, r * (1.25f - 0.2f * k * k * 0.6f), r * (1.25f - 0.2f * k * k * 0.6f), t * 0.1f * (k - 1), 1, 16, 0.05f * p * (1 - back) + 0.008f, alpha(k == 1 ? WHITE : CYAN, 1 - back), RIBBON);
         for (int i = 0, n = m.some(10, 5); i < n; i++) {                                  // the blessing, stripped
             float f = clamp((t - 3 - i * 0.5f) / (0.5f * dur)), a = i * 2.39996f; if (f <= 0 || f >= 1) continue;
             float q = mix(0.2f, 1.1f * p, ease(f));
@@ -551,7 +557,7 @@ final class SpatialSpells extends MagicArt {
         float go = smooth(t / (dur - 1)), born = ease(t / 2), left = 1 - smooth((t - dur + 2) / 2), high = 1.5f + 1.2f * rnd(Math.round(len * 7), 3), side = (rnd(Math.round(len * 13), 5) - 0.5f) * 2.5f;
         for (int k = 0; k <= 12; k++) { float v = k / 12f, f = Math.max(0, go - (1 - v) * 0.35f); m.point(mix(0.9f, len, f), sin(PI * f) * high + 0.3f * (1 - f), sin(PI * f) * side + 0.9f * (1 - f), 0.42f * v, alpha(k > 9 ? WHITE : CYAN, left * v * born)); }
         m.ribbon(SOFT, false, 0, 0.5f);
-        float x = mix(0.9f, len, go), y = sin(PI * go) * high + 0.3f * (1 - go), z = sin(PI * go) * side + 0.9f * (1 - go), r = 1.05f * p * born * smooth(len(x - m.eye(0), y - m.eye(1), z - m.eye(2)) / 3);
+        float x = mix(0.9f, len, go), y = sin(PI * go) * high + 0.3f * (1 - go), z = sin(PI * go) * side + 0.9f * (1 - go), r = 1.3f * p * born * smooth(len(x - m.eye(0), y - m.eye(1), z - m.eye(2)) / 3);
         eraser(m, x, y, z, r, t, 3, left);
         hoopLine(m, x, y + r * 1.75f, z, 0.25f, 1, 0, r * 1.05f, r * 1.05f, t * 0.3f, 1, 12, r * 0.16f, alpha(DAWN, left), SOFT);                // the halo
         hoopLine(m, x, y + r * 1.75f, z, 0.25f, 1, 0, r * 1.05f, r * 1.05f, t * 0.3f, 1, 12, r * 0.06f, alpha(WHITE, left), RIBBON);
@@ -560,7 +566,9 @@ final class SpatialSpells extends MagicArt {
 
     private static void destructionEnd(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), k = Math.max(1.5f, p * 4f);
-        eraser(m, 0, 0.1f, 0, k * 0.8f * ease(e / 0.25f) * (1 - smooth((e - 0.3f) / 0.4f)), t, 6, 1 - smooth((e - 0.6f) / 0.1f));
+        eraser(m, 0, 0.1f, 0, k * 0.85f * ease(e / 0.25f) * (1 - 0.8f * smooth((e - 0.4f) / 0.55f)), t, 6, 1 - smooth((e - 0.82f) / 0.14f));
+        float up = ease(e / 0.4f) * (1 - smooth((e - 0.8f) / 0.2f));
+        line(m, 0, 0, 0, 0, k * 2.4f * ease(e / 0.4f), 0, 0.3f * up, alpha(CYAN, up), SOFT, false); line(m, 0, 0, 0, 0, k * 1.6f * ease(e / 0.4f), 0, 0.7f * up, alpha(CYAN, 0.5f * up), SOFT, false); line(m, 0, 0, 0, 0, k * 2.4f * ease(e / 0.4f), 0, 0.08f * up, alpha(WHITE, up), RIBBON, false);
         hoopLine(m, 0, 0.1f + 1.4f * e, 0, 0, 1, 0, k * (0.6f + e), k * (0.6f + e), 0, 1, 14, 0.09f * (1 - e), alpha(DAWN, 1 - e), SOFT);
         if (e < 0.75f) for (int i = 0; i < 4; i++) { float a = i * PI / 2 + PI / 4, f = e / 0.75f; square(m, cos(a) * k * (0.4f + 1.4f * ease(f)), 0.1f + sin(a) * k * (0.4f + 1.4f * ease(f)), 0, 0, 0, 1, 0.22f * (1 - f), f * 3, NIGHT, CYAN, 1 - f); }
         sparks(m, 0, 0.1f, 0, k * 1.6f, e, 10, 4, WHITE, CYAN);
@@ -582,13 +590,13 @@ final class SpatialSpells extends MagicArt {
 
     /** The cut that comes through the body: one long slash across it, the halves a finger apart. */
     private static void strikeCut(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), run = ease(e / 0.18f), left = 1 - smooth((e - 0.45f) / 0.5f);
+        float e = clamp(t / dur), run = ease(e / 0.18f), left = 1 - smooth((e - 0.65f) / 0.35f);
         m.facing(0, 0, 0, S);
-        float r = 3.2f * p;
+        float r = 3.9f * p;
         for (int c = 0; c < 2; c++) {
-            float du = c == 0 ? 0.8f : -0.5f, dv = c == 0 ? 0.6f : 0.85f, rr = c == 0 ? r : r * 0.6f, go = c == 0 ? run : ease((e - 0.12f) / 0.2f);
+            float du = c == 0 ? 0.65f : -0.65f, dv = c == 0 ? 0.76f : 0.76f, rr = c == 0 ? r : r * 0.8f, go = c == 0 ? run : ease((e - 0.12f) / 0.2f);
             if (go <= 0) continue;
-            for (int i = 0; i <= 10; i++) { float f = i / 10f, u = mix(-rr, mix(-rr, rr, go), f); float w = Math.max(0, 1 - (u / rr) * (u / rr)); X[i] = S[3] * u * du + S[6] * u * dv + S[0] * 0.5f; Y[i] = S[7] * u * dv + S[1] * 0.5f; Z[i] = S[5] * u * du + S[8] * u * dv + S[2] * 0.5f; W[i] = w * p * 0.42f * (c == 0 ? 1 : 0.7f) + 0.004f; }
+            for (int i = 0; i <= 10; i++) { float f = i / 10f, u = mix(-rr, mix(-rr, rr, go), f); float w = Math.max(0, 1 - (u / rr) * (u / rr)); X[i] = S[3] * u * du + S[6] * u * dv + S[0] * 0.5f; Y[i] = 0.9f * p + S[7] * u * dv + S[1] * 0.5f; Z[i] = S[5] * u * du + S[8] * u * dv + S[2] * 0.5f; W[i] = w * p * 0.62f * (c == 0 ? 1 : 0.75f) + 0.004f; }
             slab(m, 11, NIGHT, WHITE, left);
         }
         float h = (e - 0.15f) / 0.7f;
@@ -778,7 +786,7 @@ final class SpatialSpells extends MagicArt {
         float gap = (1 - shut) * r * 1.2f;
         for (int h = -1; h < 2; h += 2) for (int j = 0; j < up - 1; j++) for (int i = 0; i < across; i++) {   // facets of glass with the other sky behind them
             float g0 = PI / 2 * j / up, g1 = PI / 2 * (j + 1) / up, a0 = TAU * i / across + t * 0.02f * h, a1 = TAU * (i + 1) / across + t * 0.02f * h;
-            float c0 = cos(g0) * R, c1 = cos(g1) * R, y0 = cy + h * (sin(g0) * R + gap), y1 = cy + h * (sin(g1) * R + gap), q = ((i + j) % 2 == 0 ? 0.5f : 0.3f) * left * (0.85f + 0.15f * sin(t * 0.25f + i + j));
+            float c0 = cos(g0) * R, c1 = cos(g1) * R, y0 = cy + h * (sin(g0) * R + gap), y1 = cy + h * (sin(g1) * R + gap), q = ((i + j) % 2 == 0 ? 0.72f : 0.5f) * left * (0.85f + 0.15f * sin(t * 0.25f + i + j));
             face(m, cos(a0) * c0, y0, sin(a0) * c0, cos(a1) * c0, y0, sin(a1) * c0, cos(a1) * c1, y1, sin(a1) * c1, cos(a0) * c1, y1, sin(a0) * c1, alpha(DEEP, q * 1.3f), alpha(LAV, q));
         }
         for (int h = -1; h < 2; h += 2) for (int i = 0; i < across; i++) {               // the ribs of the facets
@@ -795,6 +803,11 @@ final class SpatialSpells extends MagicArt {
         }
         m.sign(SOFT, false, 0, 0.03f, 0, 0, 1, 0, r * 1.3f * shut, 0, alpha(NIGHT, 0.7f * left));
         hoopLine(m, 0, 0.06f, 0, 0, 1, 0, r * 1.2f * shut, r * 1.2f * shut, -t * 0.04f, 1, 8, 0.05f, alpha(LAV, left), RIBBON);
+        float top = cy + R + 1.3f * r;
+        square(m, 0, top, 0, -m.eye(0), 0, -m.eye(2), 0.62f * r * shut, t * 0.04f + PI / 4, alpha(NIGHT, 0.95f), PALE, left);
+        square(m, 0, top, 0, -m.eye(0), 0, -m.eye(2), 0.36f * r * shut, -t * 0.08f, alpha(DEEP, 0.9f), LAV, left);
+        m.sprite(SPARK, true, 0, top, 0, 0.45f * r * shut, t * 0.2f, alpha(WHITE, left));
+        line(m, 0, cy + R, 0, 0, top - 0.6f * r, 0, 0.09f, alpha(LAV, left * shut), RIBBON, false);
         float bang = (t - 8) / 9; if (bang > 0 && bang < 1) { ripple(m, 0, cy, 0, 0, 1, 0, 2.2f * r, bang, PALE); sparks(m, 0, cy, 0, 1.8f * r, bang, 14, 4, WHITE, LAV); }
         if (out > 0) for (int i = 0, n = m.some(22, 10); i < n; i++) { float d = r * (1 + 1.3f * ease(out)); square(m, way(i, n, 0) * d, cy + way(i, n, 1) * d - out * out, way(i, n, 2) * d, way(i, n, 0), way(i, n, 1), way(i, n, 2), 0.22f * (1 - out), i + out * 5, DEEP, PALE, 1 - out); }
     }

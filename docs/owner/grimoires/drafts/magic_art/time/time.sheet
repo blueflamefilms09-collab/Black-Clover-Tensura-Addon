@@ -1,7 +1,7 @@
 # page part dur size len
-chrono_stasis burst 60 2.22 9
+chrono_stasis burst 60 2.0 9
 grigora zone 60 6 0
-grigora burst 60 2.22 10
+grigora burst 60 2.0 10
 acceleration zone 40 1.0 0
 reversal zone 40 1.6 8
 stolen_time cast 12 0.8 4
@@ -12,7 +12,7 @@ pendulum_ward zone 80 3.5 0
 age_breaker cast 24 1.1 14
 moment_reprise zone 50 2.2 0
 hourglass_storm zone 70 4 10
-hourglass_storm burst 10 1 8
+hourglass_storm zone 10 1 8
 stopwatch_strike zone 24 0.7 9
 borrowed_second zone 40 0.9 0
 frozen_instant burst 40 1.4 9

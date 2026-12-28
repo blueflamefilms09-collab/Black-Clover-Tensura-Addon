@@ -1,2 +1,21 @@
 root_spring TREE_ROOTS=cast:30
 living_root_wall EARTH_SPIKES=front*2.5:160
+mistilteinn_seed TREE_ROOTS=zone*1.5 TREE_DRAIN=cast
+root_bind TREE_ROOTS=zone*1.5 TREE_DRAIN=cast
+magic_tree_descent TREE_ROOTS=zone TREE_DRAIN=cast
+budding_of_yggdrasil TREE_ROOTS=zone TREE_DRAIN=cast
+william_magic_warding_ash TREE_CANOPY=zone WORLD_TREE_FX2=hide TREE_ROOTS=hide
+william_great_tree_mistilteinn TREE_ROOTS=zone TREE_CANOPY=hide WORLD_TREE_FX1=hide TREE_DRAIN=cast
+william_mistilteinn_blade WORLD_TREE_FX1=cast TREE_FX3=burst TREE_DRAIN=cast
+dracaena_formation WORLD_TREE_FX3=zone*3
+sapling_lance WORLD_TREE_FX1=cast WORLD_TREE_FX3=burst*2
+mana_root_sip TREE_DRAIN=cast
+mistilteinn_thorn_barrage WORLD_TREE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*4
+branch_sweep TREE_CANOPY=cast
+canopy_shelter TREE_CANOPY=zone*3
+heartroot_mending ELF_CIRCLE=zone*3
+warding_root_net TREE_ROOTS=zone*3
+spirit_light_tree WORLD_TREE_FX2=zone*3
+root_eruption TREE_ROOTS=zone*3
+mana_drinking_field TREE_DRAIN=zone*3
+world_tree_awakening WORLD_TREE_FX2=zone*3

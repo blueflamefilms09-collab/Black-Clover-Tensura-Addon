@@ -158,21 +158,27 @@ final class DarkTwoSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Umbral Lance: a long barbed spear of night thrown from the shoulder, four splinters circling its head
     private static void lance(MagicMesh m, float t, float dur, float len, float p) {
-        float s = 0.098f * p, tip = Math.min(len, 2.6f + 1.6f * t), left = 1 - smooth((t - dur + 4) / 4), in = ease(t / 5);
-        float x = tip - 29 * s, z = 0.95f * (1 - in), y = 0.3f * (1 - in) - 0.1f;
+        float s = 0.125f * p, tip = Math.min(len, 2.6f + 1.6f * t), left = 1 - smooth((t - dur + 4) / 4), in = ease(t / 5);
+        float x = tip - 29 * s, z = 0.95f * (1 - in), y = 1.3f * sin(PI * clamp(tip / len)) + 0.35f * in - 0.2f * clamp(tip / len);   // it flies high, over the caster's head, and comes down on the foe
         if (left > 0.3f) {
             PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.55f);
             SPEAR.draw(m, x, y, z, s * ease(0.35f + t / 3), PI / 2, 0, -99, 99, 0.1f, 0xFFFFFFFF);
         }
         for (int i = 0; i < 4; i++) {                                                                       // splinters wheeling round the head: it reads from behind
-            float a = i * TAU / 4 + t * 0.7f, q = 0.95f * p * in + 0.15f, cy = cos(a), cz = sin(a);
-            point3(m, x + 1.2f * p, y + cy * q, z + cz * q, 1.3f * p, -cy * 0.28f, -cz * 0.28f, 0.14f * p * left, 0.11f * p * left, 0.2f, 0.45f, 4, a, VOID, DEEP, left);
-            for (int j = 0; j <= 8; j++) { float f = j / 8f, b = a - f * 1.9f, back = f * Math.min(3.4f, x - 0.8f); m.point(x + 1.2f * p - back, y + cos(b) * q, z + sin(b) * q, 0.11f * p * (1 - f), alpha(j < 2 ? VIOLET : DEEP, left * (1 - f) * in)); }
+            float a = i * TAU / 4 + t * 0.7f, q = 1.85f * p * in + 0.15f, cy = cos(a), cz = sin(a);
+            point3(m, x + 1.2f * p, y + cy * q, z + cz * q, 1.3f * p, -cy * 0.28f, -cz * 0.28f, 0.24f * p * left, 0.18f * p * left, 0.2f, 0.45f, 4, a, VOID, DEEP, left);
+            for (int j = 0; j <= 8; j++) { float f = j / 8f, b = a - f * 1.9f, back = f * Math.min(3.4f, x - 0.8f); m.point(x + 1.2f * p - back, y + cos(b) * q, z + sin(b) * q, 0.18f * p * (1 - f), alpha(j < 2 ? VIOLET : DEEP, left * (1 - f) * in)); }
             m.ribbon(RIBBON, false, 1.5f, -t * 0.1f);
         }
+        for (int i = 0; i < 4; i++) {                                                                       // the head: four broad blades of darkness in a cross, seen whole from behind
+            float a = i * TAU / 4 + 0.785f + t * 0.3f, cy = cos(a), cz = sin(a), q = 2.7f * p * in + 0.1f, hx = tip - 1.4f * p;
+            point3(m, hx, y, z, -1.0f * p, cy * q, cz * q, 0.8f * p * left, 0.3f * p * left, 0.25f, 0.3f, 4, a, VOID, DEEP, left);
+            X[0] = hx + 0.3f * p; Y[0] = y + cy * 0.3f * p; Z[0] = z + cz * 0.3f * p; X[1] = hx - 0.1f * p; Y[1] = y + cy * q * 0.6f; Z[1] = z + cz * q * 0.6f; X[2] = hx - 0.6f * p; Y[2] = y + cy * q; Z[2] = z + cz * q; edge(m, 3, 0.2f * p, left);
+        }
+        m.orb(MOON, false, tip - 1.5f * p, y, z, 0.6f * p * in * left, 0, BLACK, EVEN, 12); m.halo(tip - 1.5f * p, y, z, 0.6f * p, 1.9f * p, alpha(VIOLET, 0.7f * left * in));
         float back = Math.min(9, x - 1.0f);
         if (back > 0.5f) for (int o = 0; o < 2; o++) {                                                      // the banner of black it drags
-            for (int i = 0; i <= 16; i++) { float f = i / 16f; m.point(x - 1.2f * p - back * f, y + 0.18f * f * sin(f * 11 - t * 1.3f + o * 3), z + 0.18f * f * cos(f * 9 - t + o), (o == 0 ? 0.5f : 0.27f) * p * (1 - f), alpha(o == 0 ? DEEP : BLACK, left * (1 - f * f))); }
+            for (int i = 0; i <= 16; i++) { float f = i / 16f; m.point(x - 1.2f * p - back * f, y + 0.18f * f * sin(f * 11 - t * 1.3f + o * 3), z + 0.18f * f * cos(f * 9 - t + o), (o == 0 ? 0.85f : 0.5f) * p * (1 - f), alpha(o == 0 ? DEEP : BLACK, left * (1 - f * f))); }
             m.ribbon(LICK, false, 2.2f, -t * 0.2f + o * 0.4f);
         }
         for (int i = 0; i <= 14; i++) { float f = i / 14f; X[i] = tip - 2.2f * p - Math.max(0, back) * 0.6f * f; Y[i] = y; Z[i] = z; }
@@ -201,7 +207,7 @@ final class DarkTwoSpells extends MagicArt {
 
     /** What the lance leaves: the spear driven down through the foe into its own shadow, coils of black round the legs holding it slow. */
     private static void pinned(MagicMesh m, float t, float dur, float p) {
-        float s = p / 0.6f, e = t / dur, in = ease(t / 3), left = 1 - smooth((e - 0.7f) / 0.3f);
+        float s = p / 0.4f, e = t / dur, in = ease(t / 3), left = 1 - smooth((e - 0.7f) / 0.3f);
         float drop = 2.2f * (1 - in), tilt = 1.22f;
         if (left > 0.3f) {                                                                                  // tip in the ground, the tail high over the head
             PaintFigure.rest(); PaintFigure.bend(0, 0, 0, 0.6f);
@@ -273,22 +279,22 @@ final class DarkTwoSpells extends MagicArt {
         }
         if (t < 4.5f) { m.orb(MOON, false, head, 0, 0, 0.34f * p, 0, BLACK, EVEN, 12); m.halo(head, 0, 0, 0.3f, 1.0f * p, alpha(VIOLET, 0.9f)); ripple(m, 1.8f, 0, 0, 1, 0, 0, 1.6f, clamp(0.15f + t / 5), VIOLET); return; }
         float h = t - 4, shut = ease(h / 4), pulse = h % 15, grip = pulse < 5 ? sin(PI * pulse / 5) : 0, open = smooth((t - dur + 6) / 6);
-        float top = 2.15f;
+        float top = 2.7f;
         for (int k = 0; k < 2; k++) {                                                                       // two barbed hoops, crossing
-            float r = (mix(2.8f, 0.98f, shut) - 0.16f * grip + 1.2f * open) * p, y = (k == 0 ? 0.25f : -0.42f) * p, lean = (k == 0 ? 0.38f : -0.34f), a0 = h * (k == 0 ? 0.11f : -0.14f);
+            float r = (mix(3.4f, 1.45f, shut) - 0.2f * grip + 1.2f * open) * p, y = (k == 0 ? 0.25f : -0.42f) * p, lean = (k == 0 ? 0.38f : -0.34f), a0 = h * (k == 0 ? 0.11f : -0.14f);
             float nx = sin(lean) * cos(a0 * 0.4f), ny = cos(lean), nz = sin(lean) * sin(a0 * 0.4f);
-            hoop(m, len, y, 0, nx, ny, nz, r, 0.12f * p, 0.1f * p, a0, 24, VOID, 0xFF6A40C0, left);
+            hoop(m, len, y, 0, nx, ny, nz, r, 0.24f * p, 0.2f * p, a0, 24, VOID, 0xFF6A40C0, left);
             axes(nx, ny, nz);
             float ax = F[3], ay = F[4], az = F[5], bx = F[6], by = F[7], bz = F[8];
             for (int i = 0; i < 9; i++) { float a = a0 + TAU * i / 9, c = cos(a), d = sin(a), ox = ax * c + bx * d, oy = ay * c + by * d, oz = az * c + bz * d; point3(m, len + ox * r, y + oy * r, oz * r, -ox * 0.42f * p, -oy * 0.42f * p + (i % 2 == 0 ? 0.14f : -0.14f), -oz * 0.42f * p, 0.075f * p * left, 0.05f, 0.15f, 0.4f, 4, i, VOID, DEEP, left); }
             for (int i = 0; i <= 26; i++) { float a = a0 + TAU * i / 26, c = cos(a), d = sin(a), q = r + 0.1f * p; m.point(len + (ax * c + bx * d) * q, y + (ay * c + by * d) * q, (az * c + bz * d) * q, 0.035f * p, alpha(VIOLET, left)); }
             m.ribbon(RIBBON, false, 2, 0.5f);
         }
-        float core = 0.56f * p * ease(h / 3) * left * (1 + 0.15f * grip);
+        float core = 1.05f * p * ease(h / 3) * left * (1 + 0.15f * grip);
         for (int i = 0; i < 4; i++) {                                                                       // four hooked stakes burst up wide and string the hole taut
-            float a = TAU * i / 4 + 0.6f, c = cos(a), d = sin(a), q = 2.5f * p, x = len + c * q, z = d * q, g = shut, high = 1.8f * p * ease((h - i * 0.4f) / 3);
+            float a = TAU * i / 4 + 0.6f, c = cos(a), d = sin(a), q = 2.9f * p, x = len + c * q, z = d * q, g = shut, high = 2.5f * p * ease((h - i * 0.4f) / 3);
             float tx = len + c * (q - 0.55f), ty = -0.95f + high * 1.12f, tz = d * (q - 0.55f);
-            point3(m, x, -0.95f, z, c * 0.12f, high, d * 0.12f, 0.33f * left, 0.36f * left, 0.2f, 0.75f, 4, a, VOID, DEEP, left);
+            point3(m, x, -0.95f, z, c * 0.12f, high, d * 0.12f, 0.55f * left, 0.6f * left, 0.2f, 0.75f, 4, a, VOID, DEEP, left);
             for (int j = 0; j <= 4; j++) m.point(x + c * (0.34f + 0.1f * j / 4f), -0.9f + high * j / 4f, z + d * (0.34f + 0.1f * j / 4f), 0.05f, alpha(VIOLET, left)); m.ribbon(RIBBON, false, 1, 0.5f);
             point3(m, x + c * 0.12f, -0.95f + high, z + d * 0.12f, tx - x - c * 0.12f, ty + 0.95f - high - 0.1f, tz - z - d * 0.12f, 0.13f * left, 0.09f, 0.15f, 0.5f, 4, a, VOID, DEEP, left);
             for (int o = 0; o < 2; o++) { m.point(len, top, 0, o == 0 ? 0.14f : 0.05f, alpha(o == 0 ? DEEP : VIOLET, left * g)); m.point(mix(len, tx, g), mix(top, ty, g), tz * g, o == 0 ? 0.14f : 0.05f, alpha(o == 0 ? DEEP : VIOLET, left * g)); m.ribbon(o == 0 ? SOFT : RIBBON, false, 0, 0.5f); }
@@ -331,13 +337,13 @@ final class DarkTwoSpells extends MagicArt {
     private static final int[] SEA = {BLACK, BLACK, BLACK, VOID, 0xFF1B0E3A, 0xFF2A1458, DEEP, 0xFF6438C0, PALE, VIOLET, VOID, BLACK, INK, DEEP, VIOLET};
 
     private static float surfX(int k, float u, float head, float grow, float s) { return head - 1.3f * u * u * s + SURF[k * 2] * grow * s * (1 - 0.25f * u * u); }
-    private static float surfY(int k, float u, float grow, float s) { return -1.6f + SURF[k * 2 + 1] * (1 - 0.4f * u * u * u * u) * grow * s * 1.15f; }
+    private static float surfY(int k, float u, float grow, float s) { return -1.6f + SURF[k * 2 + 1] * (1 - 0.4f * u * u * u * u) * grow * s * 1.4f; }
     private static final int[] CHEEK_TOP = {0, 1, 2, 3, 3, 3, 4, 5, 6, 7}, CHEEK_LOW = {-1, -2, -3, 14, 13, 12, 11, 10, 9, 8};   // the profile closed into a flat end; below zero: a point on the ground
     private static float chop(int k, float u, float t) { return k < 3 || k > 10 ? 0 : 0.13f * sin(u * 9 - t * 0.9f) + 0.07f * sin(u * 17 + t * 0.6f); }
 
     private static void midnight(MagicMesh m, float t, float dur, float len, float p) {
         float s = p / 1.2f, go = clamp(t / (0.62f * dur)), head = mix(2.0f, len - 0.9f, go * (1.25f - 0.25f * go)), grow = ease(t / 4) * (1 - 0.92f * smooth((t - 0.7f * dur) / (0.3f * dur))), left = 1 - smooth((t - 0.82f * dur) / (0.18f * dur));
-        float gy = -1.6f, half = 2.15f * s * (0.55f + 0.45f * ease(t / 6)); if (left < 0.03f) return;
+        float gy = -1.6f, half = 2.7f * s * (0.55f + 0.45f * ease(t / 6)); if (left < 0.03f) return;
         int rows = m.some(16, 8), cols = SURF.length / 2, n = 18;
         for (int i = 0; i <= rows; i++) {
             float u = 2f * i / rows - 1;
@@ -385,6 +391,17 @@ final class DarkTwoSpells extends MagicArt {
             float f = frac(t * 0.11f + rnd(i, 2)), u = rnd(i, 4) * 2 - 1;
             flake(m, surfX(5, u, head, grow, s) + (0.6f + 1.6f * f) * s, surfY(5, u, grow, s) + (1.3f * f - 2.6f * f * f) * s, u * half * (1 + 0.25f * f), 0.14f * s * (1 - f) * left * grow, t * 0.4f, i);
         }
+        for (int i = 0, fins = (int) ((len - 2) / 2.8f); i < fins; i++) {                                   // where it has passed the water stands up on both sides
+            float at = 3.0f + i * 2.8f, age = (t - (at - 2.0f) / (len / (0.62f * dur))) / 9; if (age <= 0 || age >= 1) continue;
+            float out = half * (0.75f + 0.55f * ease(age)), fade = 1 - age * age, tall = 2.6f * s * sin(PI * (0.15f + 0.75f * age));
+            for (int side = -1; side <= 1; side += 2) {
+                for (int j = 0; j <= 7; j++) { float f = j / 7f; X[j] = at + 1.2f - 1.8f * f * f; Y[j] = gy + tall * f; Z[j] = side * out * (0.9f + 0.3f * f); }
+                for (int j = 0; j <= 7; j++) m.point(X[j], Y[j], Z[j], 0.55f * s * fade * sin(PI * (0.08f + 0.84f * j / 7f)), alpha(BLACK, fade));
+                m.ribbon(LICK, false, 1, i * 0.37f);
+                edge(m, 8, 0.11f * s, fade);
+            }
+        }
+        if (t < 6) ripple(m, 2.2f, 0, 0, 1, 0, 0, 3.0f * s, clamp(0.15f + t / 6), VIOLET);
         float tail = Math.max(1.4f, head - 8);
         for (int k = -1; k <= 1; k++) {                                                                     // the night it leaves lying on the lane
             for (int i = 0; i <= 12; i++) { float f = i / 12f; m.point(mix(tail, head - 1.5f * grow, f), gy + 0.05f, k * half * 0.5f, 0.6f * s * (0.3f + 0.7f * f), alpha(k == 0 ? VOID : INK, left * f * 0.9f)); }
@@ -465,22 +482,22 @@ final class DarkTwoSpells extends MagicArt {
     private static void barrage(MagicMesh m, float t, float dur, float len, float p) {
         float s = p / 0.6f, travel = Math.min(dur - 6, Math.max(5, len / 1.6f)), from = Math.min(1.8f, len * 0.3f);
         for (int k = 0; k < 5; k++) {
-            float born = k * 0.45f, u = clamp((t - born) / travel), a = (k - 2) * 0.82f, oz = sin(a) * 2.7f * s, oy = cos(a) * 1.55f * s - 0.55f;
+            float born = k * 0.45f, u = clamp((t - born) / travel), a = (k - 2) * 0.82f, oz = sin(a) * 3.3f * s, oy = cos(a) * 2.0f * s - 0.55f;
             if (t < born) continue;
             float done = clamp((t - born - travel) / 3), left = 1 - done;
             for (int o = 0; o < 2; o++) {                                                                   // the curve it cuts
                 for (int i = 0; i <= 12; i++) {
                     float f = i / 12f, v = clamp(u - 0.42f * f), q = sin(PI * (float) Math.pow(v, 0.75f));
-                    m.point(mix(from, len, v), oy * q - 0.25f * (1 - v), oz * q, (o == 0 ? 0.24f : 0.1f) * s * (1 - f), alpha(o == 0 ? DEEP : i < 3 ? VIOLET : BLACK, (1 - f) * (1 - smooth((t - born - travel) / 4)) * (o == 0 ? 0.75f : 1)));
+                    m.point(mix(from, len, v), oy * q - 0.25f * (1 - v), oz * q, (o == 0 ? 0.45f : 0.2f) * s * (1 - f), alpha(o == 0 ? DEEP : i < 3 ? VIOLET : BLACK, (1 - f) * (1 - smooth((t - born - travel) / 4)) * (o == 0 ? 0.75f : 1)));
                 }
                 m.ribbon(o == 0 ? SOFT : LICK, false, 1.4f, -t * 0.15f + k * 0.2f);
             }
             float q = sin(PI * (float) Math.pow(u, 0.75f));
             if (done <= 0) {
-                sickle(m, mix(from, len, u), oy * q - 0.25f * (1 - u), oz * q, 0.92f * s * (0.55f + 0.45f * ease((t - born) / 3)), a + t * (k % 2 == 0 ? 1.25f : -1.25f), 1);
+                sickle(m, mix(from, len, u), oy * q - 0.25f * (1 - u), oz * q, 1.55f * s * (0.55f + 0.45f * ease((t - born) / 3)), a + t * (k % 2 == 0 ? 1.25f : -1.25f), 1);
             } else {                                                                                        // it bites in and stays standing in the mark, and a long cut opens across it
                 float after = clamp((t - born - travel) / Math.max(1, dur - born - travel)), stay = 1 - smooth((after - 0.55f) / 0.45f), b = a + 0.8f, c = cos(b), d = sin(b);
-                if (stay > 0.05f) sickle(m, len - 0.25f - 0.05f * k, cos(a) * 0.8f * s, sin(a) * 0.95f * s, 0.8f * s, a, stay);
+                if (stay > 0.05f) sickle(m, len - 0.25f - 0.05f * k, cos(a) * 0.8f * s, sin(a) * 0.95f * s, 1.25f * s, a, stay);
                 if (done < 1) { razor(m, len - 0.3f - 0.06f * k, 0.15f, 0, 0, c, d, 0, -d, c, 2.6f * s, 0.34f * s * left, ease(done * 3), left); m.light(len - 0.2f, 0, 0, 1.3f * s * left, VIOLET, left); }
                 for (int i = 0, n = m.some(4, 2); i < n && after < 1; i++) { float g = i * 1.6f + k * 2.4f, w = (0.4f + 1.5f * ease(after)) * s; flake(m, len - 0.3f - 0.8f * after, sin(g) * w, cos(g) * w, 0.13f * s * (1 - after), after * 8, i + k); }
             }

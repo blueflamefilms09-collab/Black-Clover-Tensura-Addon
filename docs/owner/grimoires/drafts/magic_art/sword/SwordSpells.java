@@ -116,8 +116,9 @@ final class SwordSpells extends MagicArt {
         }
         if (go <= 0) return;
         float x = mix(2.2f, L + 0.4f, go) + 1.2f * ease(h), size = ease(go * 2.2f), thin = 1 - smooth(h * 2.2f), uy = 0.86f, uz = 0.51f;
-        crescent(m, x, 0.25f, 0, 0.45f, 0.455f, -0.765f, 0, uy, uz, 3.5f * s * size, 1.25f, 1.9f * s * size * thin, GOLD, AMBER, thin);
-        crescent(m, x - 1.3f * s, 0.25f, 0, 0.45f, 0.455f, -0.765f, 0, uy, uz, 2.7f * s * size, 1.1f, 0.7f * s * size * thin, PALE, GOLD, 0.8f * thin);
+        crescent(m, x, 1.6f, 0, 0.45f, 0.59f, -0.67f, 0, 0.75f, 0.66f, 3.8f * s * size, 1.25f, 2.3f * s * size * thin, GOLD, AMBER, thin);
+        crescent(m, x - 1.3f * s, 1.6f, 0, 0.45f, 0.59f, -0.67f, 0, 0.75f, 0.66f, 2.9f * s * size, 1.1f, 0.85f * s * size * thin, PALE, GOLD, 0.8f * thin);
+        if (t < born + 6) m.wave(2.2f, 0.1f, 0, 1, 0, 0, 3.0f * s, clamp((t - born) / 6), GOLD);
         float lane = 1 - smooth((t - dur * 0.75f) / (dur * 0.25f));             // what the lower tip ploughed
         cut(m, 0.5f * x + 0.6f, GROUND + 0.05f, -1.35f * s, 0.5f * x - 0.6f, 0, 0, 0.16f * s, AMBER, lane);
         for (int i = 0, n = m.some(10, 4); i < n; i++) { float f = (i + 0.5f) / n, at = x - f * 5 * s; if (at < 1 || thin <= 0) continue; float side = (rnd(i, 3) - 0.5f) * 1.8f; m.streak(STREAK, false, at, 0.25f + side * uy * 1.9f * s, side * uz * 1.9f * s, -(1 + 1.5f * rnd(i, 4)) * s, 0, 0, 0.07f * s, alpha(PALE, thin), alpha(GOLD, 0)); }
@@ -132,10 +133,11 @@ final class SwordSpells extends MagicArt {
     /** One of the barrage's five: an upright fin of light that runs the ground as it flies, so five fanned out read as five blades. */
     private void barrageCut(MagicMesh m, float t, float dur, float L, float s) {
         float k = t / dur, x = Math.max(2.0f, L * k), size = ease(t / 2.5f), left = 1 - smooth((k - 0.78f) / 0.22f);
-        crescent(m, x, 0.2f, 0, 0.72f, 0, -0.69f, 0, 1, 0, 2.1f * s * size, 1.25f, 0.95f * s * size, GOLD, UMBER, left);
+        crescent(m, x, 0.9f, 0, 0.72f, 0, -0.69f, 0, 1, 0, 2.8f * s * size, 1.25f, 1.7f * s * size, GOLD, UMBER, left);
+        if (x > 2.5f) crescent(m, x - 1.3f * s, 0.9f, 0, 0.72f, 0, -0.69f, 0, 1, 0, 2.0f * s * size, 1.15f, 0.7f * s * size, PALE, AMBER, 0.85f * left);
         cut(m, 0.5f * x + 0.5f, GROUND + 0.04f, 0, Math.max(0.2f, 0.5f * x - 0.5f), 0, 0, 0.11f * s, AMBER, left);
-        for (int i = -1; i < 2; i += 2) m.streak(STREAK, false, x - 0.3f, 0.2f + i * 2.0f * s * size, 1.4f * s * size, -Math.min(x, 3.6f * s), 0, 0, 0.14f * s, alpha(PALE, left), alpha(GOLD, 0));
-        glint(m, 0.9f, -0.1f, 0.45f, 0.75f * s, 0.6f, GOLD, 1 - smooth(t / 3));
+        for (int i = -1; i < 2; i += 2) m.streak(STREAK, false, x - 0.6f, 0.9f + i * 2.6f * s * size, 1.8f * s * size, -Math.min(x, 3.6f * s), 0, 0, 0.18f * s, alpha(PALE, left), alpha(GOLD, 0));
+        glint(m, 2.0f, -0.1f, 0.45f, 1.4f * s, 0.6f, GOLD, 1 - smooth(t / 3));
         chips(m, x, GROUND, 0, 0.5f * s, 0.9f * s, clamp(k * 1.1f), 4, 8, 0.1f * s);
     }
 
@@ -223,21 +225,27 @@ final class SwordSpells extends MagicArt {
         }
     }
 
-    /** Light Edge: one blade of pure light, no hilt, rolling as it flies, its two edges winding two threads behind it. */
+    /** Light Edge: one blade of pure light, no hilt, a broad leaf flying nose up and aslant, two threads winding behind it. */
     private void edge(MagicMesh m, float t, float dur, float L, float s) {
-        float x = Math.max(2.0f, L * t / dur), roll = t * 0.85f, cy = cos(roll), cz = sin(roll), born = ease(t / 2.5f), left = 1 - smooth((t - dur + 3) / 3), tail = Math.min(x, 6.5f * s);
-        float half = 1.6f * s * born, back = x - 1.9f * s;
-        for (int side = -1; side < 2; side += 2) {                               // the blade: a long leaf, one side lemon, one white
-            m.node(x + 0.9f * s, 0, 0, 0.4f, 0.4f, alpha(WHITE, left)); m.node(x + 0.9f * s, 0, 0, 0.4f, 0.4f, alpha(WHITE, left));
-            m.node(x - 0.2f * s, 0, 0, 0.4f, 0.4f, alpha(WHITE, left)); m.node(x - 0.3f * s, side * cy * half * 0.42f, side * cz * half * 0.42f, 0.4f, 0.4f, alpha(side > 0 ? 0xFFFFE860 : 0xFFFFF7C0, left));
-            m.node(x - 1.0f * s, 0, 0, 0.4f, 0.4f, alpha(PALE, left)); m.node(back, side * cy * half * 0.75f, side * cz * half * 0.75f, 0.4f, 0.4f, alpha(GOLD, left));
-            m.net(MOON, false, 2);
-            for (int i = 0; i <= 14; i++) { float f = i / 14f, a = roll - f * tail * 1.15f, r = half * 0.75f * (1 + 0.8f * f); m.point(back - f * tail, side * cos(a) * r, side * sin(a) * r, 0.26f * s * (1 - f) + 0.01f, alpha(blend(WHITE, GOLD, f * 1.6f), left * (1 - f * f))); }
+        float x = Math.max(2.2f, L * t / dur), born = ease(t / 2.5f), left = 1 - smooth((t - dur + 3) / 3), tail = Math.min(x, 6.5f * s), roll = t * 0.85f, k = 1.25f * s * born;
+        float dx = 0.70f, dy = 0.45f, dz = -0.55f, wy = -0.77f, wz = -0.63f;                       // along the blade and across it
+        for (int i = 0; i < 6; i++) {
+            float u = (i == 0 ? -2.0f : i == 1 ? -1.4f : i == 2 ? -0.5f : i == 3 ? 0.6f : i == 4 ? 1.6f : 2.6f) * k, w = (i == 0 ? 0.02f : i == 1 ? 0.85f : i == 2 ? 0.72f : i == 3 ? 0.58f : i == 4 ? 0.38f : 0.01f) * k;
+            w *= 1.25f;
+            float px = x + dx * u, py = 0.7f + dy * u, pz = dz * u;
+            m.node(px, py + wy * w, pz + wz * w, 0.4f, 0.4f, alpha(AMBER, left)); m.node(px, py + wy * w * 0.6f, pz + wz * w * 0.6f, 0.4f, 0.4f, alpha(0xFFFFE860, left));
+            m.node(px, py, pz, 0.4f, 0.4f, alpha(WHITE, left)); m.node(px, py - wy * w * 0.6f, pz - wz * w * 0.6f, 0.4f, 0.4f, alpha(PALE, left)); m.node(px, py - wy * w, pz - wz * w, 0.4f, 0.4f, alpha(GOLD, left));
+        }
+        m.net(MOON, false, 5);
+        cut(m, x + dx * 0.2f * k, 0.7f + dy * 0.2f * k, dz * 0.2f * k, dx * 2.4f * k, dy * 2.4f * k, dz * 2.4f * k, 0.16f * s, GOLD, left);     // the spine
+        float back = x - 1.5f * s, half = 1.6f * s * born;
+        for (int side = -1; side < 2; side += 2) {
+            for (int i = 0; i <= 14; i++) { float f = i / 14f, a = roll - f * tail * 1.15f, r = half * 0.5f * (1 + 0.8f * f); m.point(back - f * tail, 0.2f + side * cos(a) * r, 0.3f + side * sin(a) * r, 0.22f * s * (1 - f) + 0.01f, alpha(blend(WHITE, GOLD, f * 1.6f), left * (1 - f * f))); }
             m.ribbon(RIBBON, false, 1, -t * 0.2f);
         }
-        m.sprite(SOFT, true, x - 0.5f * s, 0, 0, 1.0f * s, 0, alpha(0xFFFFF090, 0.7f * left));
-        glint(m, x + 0.2f * s, 0, 0, 2.0f * s * born, roll * 0.5f, GOLD, 0.9f * left);
-        glint(m, 0.9f, -0.15f, 0.4f, 0.9f * s, 0.8f, PALE, 1 - smooth(t / 3.5f));
+        m.sprite(SOFT, true, x, 0.7f, 0, 1.2f * s, 0, alpha(0xFFFFF090, 0.6f * left));
+        glint(m, x + dx * 2.6f * k, 0.7f + dy * 2.6f * k, dz * 2.6f * k, 1.4f * s * born, roll * 0.5f, GOLD, 0.9f * left);
+        glint(m, 2.0f, -0.15f, 0.4f, 1.6f * s, 0.8f, PALE, 1 - smooth(t / 4));
     }
 
     /** Crescent Wave: a broad moon of cutting force lying across the path, horns up, its belly shaving the ground. */
@@ -329,6 +337,7 @@ final class SwordSpells extends MagicArt {
             case DESTROYER -> destroyer(m, t, dur, r / 1.5f);
             case WARD -> ward(m, t, dur, r);
             case STORM -> storm(m, t, dur, r / 5);
+            case SKYFALL -> skyfall(m, t, dur, r * 1.37f);
             default -> { return false; }
         }
         return true;
@@ -418,16 +427,17 @@ final class SwordSpells extends MagicArt {
     private static void spectre(MagicMesh m, float x, float y, float z, float ux, float uz, float l, float left) {
         if (left < 0.04f) return;
         for (int i = 0; i < 4; i++) {
-            float h = i == 0 ? 0 : i == 1 ? 0.2f : i == 2 ? 0.7f : 0.72f, w = (i == 0 ? 0.005f : i == 1 ? 0.11f : i == 2 ? 0.105f : 0.09f) * l, py = y + h * l;
-            m.node(x - ux * w, py, z - uz * w, 0.4f, 0.4f, alpha(ICE, 0.9f * left)); m.node(x, py, z, 0.4f, 0.4f, alpha(AZURE, 0.62f * left)); m.node(x + ux * w, py, z + uz * w, 0.4f, 0.4f, alpha(ICE, 0.9f * left));
+            float h = i == 0 ? 0 : i == 1 ? 0.2f : i == 2 ? 0.7f : 0.72f, w = (i == 0 ? 0.005f : i == 1 ? 0.19f : i == 2 ? 0.17f : 0.13f) * l, py = y + h * l;
+            m.node(x - ux * w, py, z - uz * w, 0.4f, 0.4f, alpha(NAVY, left)); m.node(x - ux * w * 0.55f, py, z - uz * w * 0.55f, 0.4f, 0.4f, alpha(AZURE, left)); m.node(x, py, z, 0.4f, 0.4f, alpha(WHITE, left));
+            m.node(x + ux * w * 0.55f, py, z + uz * w * 0.55f, 0.4f, 0.4f, alpha(AZURE, left)); m.node(x + ux * w, py, z + uz * w, 0.4f, 0.4f, alpha(NAVY, left));
         }
-        m.net(SOFT, false, 3);
+        m.net(MOON, false, 5);
         for (int side = -1; side < 2; side += 2) {
-            m.point(x, y, z, 0.006f, alpha(WHITE, left)); m.point(x + side * ux * 0.11f * l, y + 0.2f * l, z + side * uz * 0.11f * l, 0.02f * l, alpha(WHITE, left)); m.point(x + side * ux * 0.092f * l, y + 0.71f * l, z + side * uz * 0.092f * l, 0.02f * l, alpha(ICE, left));
+            m.point(x, y, z, 0.006f, alpha(NAVY, left)); m.point(x + side * ux * 0.19f * l, y + 0.2f * l, z + side * uz * 0.19f * l, 0.028f * l, alpha(NAVY, left)); m.point(x + side * ux * 0.14f * l, y + 0.71f * l, z + side * uz * 0.14f * l, 0.028f * l, alpha(NAVY, left));
             m.ribbon(RIBBON, false, 1, 0);
-            m.point(x, y + 0.74f * l, z, 0.03f * l, alpha(WHITE, left)); m.point(x + side * ux * 0.19f * l, y + 0.71f * l, z + side * uz * 0.19f * l, 0.012f * l, alpha(AZURE, left)); m.ribbon(RIBBON, false, 1, 0);
+            m.point(x, y + 0.74f * l, z, 0.06f * l, alpha(AZURE, left)); m.point(x + side * ux * 0.28f * l, y + 0.7f * l, z + side * uz * 0.28f * l, 0.03f * l, alpha(NAVY, left)); m.ribbon(RIBBON, false, 1, 0);
         }
-        m.point(x, y + 0.74f * l, z, 0.025f * l, alpha(ICE, left)); m.point(x, y + l, z, 0.025f * l, alpha(AZURE, left)); m.ribbon(RIBBON, false, 1, 0);
+        m.point(x, y + 0.74f * l, z, 0.055f * l, alpha(AZURE, left)); m.point(x, y + l, z, 0.055f * l, alpha(NAVY, left)); m.ribbon(RIBBON, false, 1, 0);
     }
 
     /** Blade Ward: five blades of light stand guard round him, point down, turning slowly; now and then one lashes out. */
@@ -435,7 +445,7 @@ final class SwordSpells extends MagicArt {
         float R = 1.3f * Math.max(1, r), in = ease(t / 9), gone = 1 - smooth((t - dur + 10) / 10);
         for (int i = 0; i < 5; i++) {
             float a = i * TAU / 5 + t * 0.075f, c = cos(a), d = sin(a), lash = span(frac((t - i * 8) / 40f) * 40, 0, 2, 3, 8) * (t > 9 ? 1 : 0), q = R * (mix(0.45f, 1, in) + 0.3f * lash), y = 0.14f + 0.08f * sin(t * 0.13f + i * 2) - 0.5f * (1 - in);
-            spectre(m, c * q, y, d * q, -d, c, 1.3f, gone * in);
+            spectre(m, c * q, y, d * q, -d, c, 1.4f, gone * in);
             for (int j = 0; j <= 7; j++) { float b = a - 0.95f * j / 7f; m.point(cos(b) * q, y + 0.7f, sin(b) * q, 0.085f * (1 - j / 7f) + 0.004f, alpha(AZURE, 0.75f * gone * (1 - j / 7f))); }
             m.ribbon(SOFT, false, 0, 0.5f);
             if (lash > 0.05f) cut(m, c * (q + 0.3f), y + 0.8f, d * (q + 0.3f), -d * 0.75f, 0.45f, c * 0.75f, 0.075f, AZURE, lash * gone);
@@ -470,7 +480,6 @@ final class SwordSpells extends MagicArt {
             case EON -> verdict(m, t, dur, p / 1.5f);
             case EDGE -> edgeHit(m, t, dur, p * 2.7f);
             case WAVE -> breaker(m, t, dur, p / 0.83f);
-            case SKYFALL -> skyfall(m, t, dur, p * 1.37f);
             default -> { return false; }
         }
         return true;
@@ -494,15 +503,20 @@ final class SwordSpells extends MagicArt {
         motes(m, 0, floor, 0, 1.8f * s, 4.5f * s, clamp((h - 0.2f) / 0.8f), 24, 9, GOLD);
     }
 
-    /** Light Edge strikes: one razor line opens slantwise through the body and the blade breaks into splinters. */
+    /** Light Edge strikes: two razor lines open crosswise through the body, the blade stands up out of it and breaks into splinters. */
     private void edgeHit(MagicMesh m, float t, float dur, float s) {
-        float e = clamp(t / dur), open = ease(t / 2), left = 1 - smooth((e - 0.4f) / 0.45f), spread = 1 + 0.6f * smooth((t - 4) / 8);
-        cut(m, 0, 0.1f, 0, 0.55f * s * open * spread, 1.45f * s * open * spread, -0.95f * s * open * spread, 0.24f * s * left, GOLD, left);
+        float e = clamp(t / dur), open = ease(t / 2), left = 1 - smooth((e - 0.45f) / 0.45f), spread = 1 + 0.4f * smooth((t - 4) / 8);
+        float o = s * open * spread;
+        cut(m, 0, 0.4f, 0, 0.55f * o, 1.6f * o, -1.6f * o, 0.42f * s * left, GOLD, left);
+        cut(m, 0, 0.4f, 0, -0.55f * o, 1.1f * o, 1.6f * o, 0.3f * s * left, AMBER, left);
+        float up = ease(t / 3);
+        if (left > 0.02f) point3(m, 0, -0.8f, 0, 0, 3.6f * s * up, 0, 0.36f * s * left, 0.12f * s * left, 0.3f, 0.35f, 4, 0.5f + t * 0.1f, AMBER, WHITE, left);
         for (int i = 0, n = m.some(14, 6); i < n; i++) {
-            float x = way(i, n, 0), y = way(i, n, 1), z = way(i, n, 2), d = (0.25f + 1.45f * ease(e * 1.6f) * (0.6f + 0.5f * rnd(i, 2))) * s, l = (0.45f + 0.35f * rnd(i, 3)) * s * (1 - smooth((e - 0.45f) / 0.55f));
-            if (l > 0.03f) point3(m, x * d, 0.1f + y * d - 1.3f * e * e, z * d, x * l, y * l, z * l, l * 0.18f, 0, 0.3f, 0.35f, 4, i + e * 5, GOLD, WHITE, 1);
+            float x = way(i, n, 0), y = way(i, n, 1), z = way(i, n, 2), d = (0.3f + 1.6f * ease(e * 1.6f) * (0.6f + 0.5f * rnd(i, 2))) * s, l = (0.7f + 0.5f * rnd(i, 3)) * s * (1 - smooth((e - 0.45f) / 0.55f));
+            if (l > 0.03f) point3(m, x * d, 0.3f + y * d - 1.3f * e * e, z * d, x * l, y * l, z * l, l * 0.2f, 0, 0.3f, 0.35f, 4, i + e * 5, GOLD, WHITE, 1);
         }
-        glint(m, 0, 0.1f, 0, 1.7f * s, 0.55f, PALE, 1 - smooth(e * 3.2f));
+        glint(m, 0, 0.4f, 0, 2.2f * s, 0.55f, PALE, 1 - smooth(e * 2.6f));
+        m.wave(0, -0.9f, 0, 0, 1, 0, 1.8f * s, clamp(e * 2.4f), GOLD);
     }
 
     /** Crescent Wave breaks: the moon splits into four that spin outward like a saw, to the two and a half blocks. */
@@ -514,6 +528,9 @@ final class SwordSpells extends MagicArt {
             crescent(m, c * R, y, d * R, fx, 0, fz, -fz * 0.82f, i % 2 == 0 ? 0.57f : -0.57f, fx * 0.82f, (0.6f + 0.8f * k) * s, 1.35f, 0.75f * s * (1 - 0.5f * e), i % 2 == 0 ? AZURE : ICE, i % 2 == 0 ? NAVY : AZURE, left);
             cut(m, c * R * 0.6f, floor + 0.05f, d * R * 0.6f, c * R * 0.5f, 0, d * R * 0.5f, 0.13f * s, NAVY, left);
         }
+        float rise = ease(t / 4), high = 1 - smooth((e - 0.45f) / 0.45f);                        // the wave rears up over its mark
+        crescent(m, 0, floor + 0.8f + 3.2f * s * rise, 0, 0, 1, 0, 0.45f, 0, 0.89f, 2.8f * s, 1.3f, 1.35f * s * high, AZURE, NAVY, high);
+        crescent(m, 0, floor + 0.5f + 2.1f * s * rise, 0, 0, 1, 0, 0.89f, 0, -0.45f, 2.0f * s, 1.3f, 0.8f * s * high, ICE, AZURE, high);
         for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = i * 2.39996f, q = 1.4f * s * rnd(i, 3), up = (0.9f + 1.0f * rnd(i, 4)) * s * ease(e * 2.4f); cut(m, cos(a) * q, floor + up * 0.8f, sin(a) * q, 0, up * 0.7f, 0, 0.09f * s, AZURE, left); }
         sparks(m, 0, 0.3f, 0, 2.5f * s, clamp(e * 1.5f), 14, 23, WHITE, AZURE);
         chips(m, 0, floor, 0, 2.4f * s, 1.2f * s, e, 10, 61, 0.14f * s);
@@ -521,7 +538,7 @@ final class SwordSpells extends MagicArt {
 
     /** Skyfall: a slit of night opens overhead, a sword drops out of it and stands in the earth, splitting it four ways. */
     private void skyfall(MagicMesh m, float t, float dur, float s) {
-        float floor = -1, down = clamp(t / 2.6f), h = clamp((t - 2.6f) / (dur - 2.6f)), gone = 1 - smooth((t - dur + 6) / 6), size = 0.08f * s, sky = 4.9f;
+        float floor = 0, down = clamp(t / 2.6f), h = clamp((t - 2.6f) / (dur - 2.6f)), gone = 1 - smooth((t - dur + 6) / 6), size = 0.11f * s, sky = 6.4f * s;
         float tipAt = floor + mix(3.2f, -0.45f, down * down), y = tipAt + 45 * size;
         float open = span(t, -1, 1.2f, dur - 8, dur - 2);
         if (open > 0.02f) {                                                      // the rift
@@ -540,7 +557,8 @@ final class SwordSpells extends MagicArt {
         sword(m, GREAT, 0, Math.min(y, sky - 0.5f), 0, quiver + 0.0001f, -1, 0, 0.55f, size, tone(gone * smooth(t / 1.2f), WHITE));
         if (down < 1) for (int i = -1; i < 2; i += 2) m.streak(STREAK, false, 0, y, i * 0.45f * s, 0, Math.max(0.2f, sky - y), 0, 0.15f * s, alpha(PALE, 0.95f), alpha(GOLD, 0));
         if (h <= 0) return;
-        float k = ease(h * 4), left = 1 - smooth((h - 0.45f) / 0.55f);
+        float k = ease(h * 4), left = 1 - smooth((h - 0.45f) / 0.55f), flare = 1 - smooth(h * 2);
+        if (flare > 0.02f) cut(m, 0, floor + 3.0f * s, 0, 0, 3.4f * s, 0, 0.6f * s * flare, GOLD, flare);
         for (int i = 0; i < 4; i++) {                                            // the earth splits
             float a = i * PI / 2 + 0.4f, c = cos(a), d = sin(a);
             for (int pass = 0; pass < 2; pass++) {
