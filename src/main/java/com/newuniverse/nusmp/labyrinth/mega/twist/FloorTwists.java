@@ -13,6 +13,9 @@ import com.newuniverse.nusmp.labyrinth.mega.floors.FloorTracker;
 import com.newuniverse.nusmp.labyrinth.mega.gen.SectorGenerator;
 import com.newuniverse.nusmp.labyrinth.mega.system.SystemSync;
 import com.newuniverse.nusmp.labyrinth.mega.system.ToastKind;
+import com.newuniverse.nusmp.particle.fx.Fx;
+import com.newuniverse.nusmp.particle.fx.FxOld;
+import com.newuniverse.nusmp.particle.fx.FxThemes;
 import com.newuniverse.nusmp.quests.NusmpEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -103,7 +106,7 @@ public final class FloorTwists {
 
     static void drink(Mob m, float damage) {
         m.heal(damage * FloorTwist.DRAIN);
-        if (m.level() instanceof ServerLevel level) level.sendParticles(ParticleTypes.HEART, m.getX(), m.getEyeY() + 0.4, m.getZ(), 1, 0.2, 0.1, 0.2, 0.0);
+        if (m.level() instanceof ServerLevel level) Fx.spray(level, FxThemes.DUNGEON, FxOld.HEART, m.getX(), m.getEyeY() + 0.4, m.getZ(), 3, 0.2, 0.1, 0.2, 0.0);
     }
 
     // ------------------------------------------------------------------ telling the players

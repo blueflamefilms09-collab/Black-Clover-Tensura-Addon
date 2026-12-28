@@ -33,7 +33,7 @@ class FloorTwistTest {
         });
         for (FloorTwist t : FloorTwist.values()) {
             assertEquals(t, FloorTwist.byName(t.id()));
-            for (String line : new String[] {t.title, t.line1, t.line2}) assertTrue(line.length() <= 18, line);
+            for (String line : new String[] {t.title, t.line1, t.line2}) assertTrue(line.length() <= 14, line);
         }
     }
 }

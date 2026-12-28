@@ -9,10 +9,10 @@ import java.util.Map;
  * the weekly twists ({@code mega.weekly}). The order is fixed and starts again after fifty floors, so players can learn it. Pure.
  */
 public enum FloorTwist {
-    SEALED("Sealed Halls", "Every locked room", "has its own goal.", "Every locked room here has its own goal. Read it before you fight."),
-    RESTLESS("Restless Key", "The key moves", "twice as often.", "The key to the stairs moves twice as often here."),
-    CROWNED("Crowned Packs", "Elites lead all", "packs. More loot.", "Every pack here is led by an elite. Every chest gives one more roll for gear."),
-    VENGEFUL("Vengeance", "Their dead make", "them angry.", "When a monster falls here, the ones beside it grow stronger and faster for four seconds."),
+    SEALED("Sealed Halls", "Locked rooms", "have goals.", "Every locked room here has its own goal. Read it before you fight."),
+    RESTLESS("Restless Key", "The key moves", "twice as often", "The key to the stairs moves twice as often here."),
+    CROWNED("Crowned Packs", "Elites in all", "packs, + loot.", "Every pack here is led by an elite. Every chest gives one more roll for gear."),
+    VENGEFUL("Vengeance", "Deaths anger", "the others.", "When a monster falls here, the ones beside it grow stronger and faster for four seconds."),
     BLOODTHIRST("Bloodthirst", "Their blows", "heal them.", "Monsters here heal by three tenths of the damage they deal. Do not let them hit you.");
 
     static final String K = "message.anime_multiverse.mega.twist.";

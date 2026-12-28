@@ -7,6 +7,7 @@
 - **NEW:** every ten floors have one extra rule, told by a sign beside the landing, a line in chat and a toast: Sealed Halls (1-10), Restless Key (11-20), Crowned Packs (21-30), Vengeance (31-40), Bloodthirst (41-50), then again from the start. Off: `noSkipping.floorTwists = false`.
 - **NEW (admins):** `/multiverse mega lockdown goal <waves|hold|crystals|survive|hunt>` locks the room you stand in; `/multiverse mega twist [set <rule>|auto]` shows or picks the rule.
 - **NEW:** five advancements.
+- **FIXED:** your followers, tamed creatures and Tensura subordinates come along on the stairs and through the gates of the dungeon, and are called in when a room locks (at most 6, not the ones told to stay or wander). Before, they were left behind.
 - **KEPT:** the waves, the weekly twists (they change monster numbers, the new rules do not), all puzzles.
 
 ### Djinns

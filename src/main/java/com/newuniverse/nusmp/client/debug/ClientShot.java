@@ -595,14 +595,15 @@ public final class ClientShot {
             case 1502 -> { shot(mc, "tower_22_roads_one"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads all"); stage = 1700; wait = 20; }
             case 2000 -> {      // a real floor: the sign of its rule and a room locked with each goal (commit token [shot-goals])
                 mc.setScreen(null); mc.options.hideGui = false; mc.options.setCameraType(CameraType.FIRST_PERSON);
-                towerCmd(mc, p, "gamemode creative @s", "gamerule sendCommandFeedback false", "effect give @s minecraft:night_vision infinite 0 true", "effect give @s minecraft:resistance infinite 255 true", "multiverse mega expand holy");
+                towerCmd(mc, p, "gamemode creative @s", "gamerule sendCommandFeedback false", "effect give @s minecraft:night_vision infinite 0 true", "effect give @s minecraft:resistance infinite 255 true", "difficulty normal", "gamerule doMobSpawning false", "clear @s", "multiverse mega expand holy");
                 goalTries = 0; stage = 2001; wait = 100;
             }
             case 2001 -> { goalRoom(mc, p, true); stage = goalTries++ < 30 && !p.level().dimension().location().getPath().equals("mega_dungeon") ? 2001 : 2002; wait = 100; }
             case 2002 -> { shot(mc, "goal_01_sign"); towerCmd(mc, p, "gamemode survival @s"); goalRoom(mc, p, false); stage = 2003; wait = 80; }
-            case 2003 -> { towerCmd(mc, p, "multiverse mega lockdown goal hold"); stage = 2004; wait = 40; }
-            case 2004 -> { shot(mc, "goal_02_hold"); goalLook(mc, p); stage = 2005; wait = 60; }
-            case 2005 -> { shot(mc, "goal_03_hold_from_the_side"); stage = 2006; wait = 420; }
+            case 2003 -> { towerCmd(mc, p, "multiverse mega lockdown goal hold"); stage = 2020; wait = 40; }
+            case 2020 -> { goalLook(mc, p); stage = 2004; wait = 30; }
+            case 2004 -> { shot(mc, "goal_02_hold"); onServer(mc, p, sp -> { var g = com.newuniverse.nusmp.labyrinth.mega.lockdown.LockdownDirector.goalSpots(sp.serverLevel(), sp.blockPosition()); if (!g.isEmpty()) sp.connection.teleport(g.get(0).getX() + 0.5, g.get(0).getY(), g.get(0).getZ() + 0.5, 0, 45); }); stage = 2005; wait = 60; }
+            case 2005 -> { shot(mc, "goal_03_hold_inside"); stage = 2006; wait = 420; }
             case 2006 -> { shot(mc, "goal_04_hold_done"); goalRoom(mc, p, false); stage = 2007; wait = 60; }
             case 2007 -> { towerCmd(mc, p, "multiverse mega lockdown goal crystals"); stage = 2008; wait = 30; }
             case 2008 -> { goalLook(mc, p); stage = 2009; wait = 30; }
@@ -1469,7 +1470,13 @@ public final class ClientShot {
                 for (var r : s.rooms) if (r.kind == com.newuniverse.nusmp.labyrinth.mega.RoomKind.HALL && (best == null || goalArea(r) > goalArea(best))) best = r;
                 if (best == null) { say("goals: no hall on floor " + s.firstFloor()); return; }
                 say("goals: hall " + best.template);
-                sp.teleportTo(level, best.center().getX() + 0.5, best.box.minY() + com.newuniverse.nusmp.labyrinth.mega.MegaGrid.FLOOR_ROW + 1, best.center().getZ() + 0.5, 0, 25);
+                var c = best.center().atY(best.box.minY() + com.newuniverse.nusmp.labyrinth.mega.MegaGrid.FLOOR_ROW + 1);
+                level.getChunk(c);
+                net.minecraft.core.BlockPos at = null;
+                for (var q : net.minecraft.core.BlockPos.withinManhattan(c, 9, 0, 9)) if (goalStand(level, q)) { at = q.immutable(); break; }
+                if (at == null) { say("goals: nowhere to stand"); return; }
+                sp.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 25);
+                sp.clearFire();
                 return;
             }
         });
@@ -1477,19 +1484,25 @@ public final class ClientShot {
 
     private static int goalArea(com.newuniverse.nusmp.labyrinth.mega.Room r) { return (r.box.maxX() - r.box.minX()) * (r.box.maxZ() - r.box.minZ()); }
 
+    private static boolean goalStand(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos q) {
+        return level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir() && level.getBlockState(q.below()).isFaceSturdy(level, q.below(), net.minecraft.core.Direction.UP);
+    }
+
     private static void goalFace(net.minecraft.server.level.ServerPlayer sp, net.minecraft.core.BlockPos at) {
         sp.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, net.minecraft.world.phys.Vec3.atCenterOf(at));
     }
 
-    /** Six blocks away from the nearest crystal, or from where the player stands, looking back at it. */
+    /** Six blocks away from the circle or the first crystal, or from where the player stands, looking back at it. */
     private static void goalLook(Minecraft mc, net.minecraft.world.entity.player.Player p) {
         onServer(mc, p, sp -> {
             var level = sp.serverLevel();
             net.minecraft.core.BlockPos at = sp.blockPosition();
-            for (var c : net.minecraft.core.BlockPos.betweenClosed(at.offset(-24, -1, -24), at.offset(24, 3, 24))) if (level.getBlockState(c).is(net.minecraft.world.level.block.Blocks.AMETHYST_CLUSTER)) { at = c.below().immutable(); break; }
+            var spots = com.newuniverse.nusmp.labyrinth.mega.lockdown.LockdownDirector.goalSpots(level, at);
+            say("goals: spots " + spots);
+            if (!spots.isEmpty()) at = spots.get(0);
             for (int[] d : new int[][] {{0, 6}, {0, -6}, {6, 0}, {-6, 0}, {0, 4}, {0, -4}, {4, 0}, {-4, 0}}) {
                 var to = at.offset(d[0], 0, d[1]);
-                if (!level.getBlockState(to).isAir() || !level.getBlockState(to.above()).isAir()) continue;
+                if (!goalStand(level, to)) continue;
                 sp.connection.teleport(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, 0, 0);
                 break;
             }

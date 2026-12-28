@@ -257,6 +257,7 @@ public final class LockdownDirector {
         LOCKED.put(key, placed.get(0).asLong());
         GuaranteedSquads.onWave(level, sector, room, wave.mobs());                           // 7.34.0: elites from floor 1
         armedTotal++;
+        for (ServerPlayer p : party) com.newuniverse.nusmp.companion.follow.CompanionTravel.callIn(p, room::contains);     // 7.69.0: nobody of the party is left outside the wall
         if (goal != RoomGoal.WAVES && level.getBlockEntity(placed.get(0)) instanceof LockdownBarrierBlockEntity be) goal = be.startGoal(level, goal);
         announce(level, sector, room, party, placed, waveCount, goal);
         LOG.info("[anime_multiverse] Lockdown: room {} of sector {} ({}) is sealed: {} cells, {} waves of band {}, first wave {} monsters", room.id, sector.id, room.template, placed.size(), waveCount, waveBand.label(), wave.mobs().size());
@@ -342,10 +343,22 @@ public final class LockdownDirector {
     static void onStrike(PlayerInteractEvent.LeftClickBlock e) {
         if (LOCKED.isEmpty() || !(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof ServerPlayer p) || e.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START
                 || !LockdownBarrierBlockEntity.isCrystal(level.getBlockState(e.getPos())) || !Labyrinth.inMega(level) || !eligible(p)) return;
-        Sector s = MegaDungeon.sectorAt(level, e.getPos());
-        Room r = s == null ? null : s.roomAt(e.getPos());
+        LockdownBarrierBlockEntity be = brainAt(level, e.getPos());
+        if (be != null && be.strike(level, e.getPos())) e.setCanceled(true);
+    }
+
+    /** The barrier that runs the locked room at this place, null when no room is locked there. */
+    private static LockdownBarrierBlockEntity brainAt(ServerLevel level, BlockPos pos) {
+        Sector s = MegaDungeon.sectorAt(level, pos);
+        Room r = s == null ? null : s.roomAt(pos);
         BlockPos m = r == null ? null : masterOf(s.id, r.id);
-        if (m != null && level.isLoaded(m) && level.getBlockEntity(m) instanceof LockdownBarrierBlockEntity be && be.strike(level, e.getPos())) e.setCanceled(true);
+        return m != null && level.isLoaded(m) && level.getBlockEntity(m) instanceof LockdownBarrierBlockEntity be ? be : null;
+    }
+
+    /** The middle of the circle or the standing crystals of the locked room at this place (for the picture scenes). */
+    public static List<BlockPos> goalSpots(ServerLevel level, BlockPos pos) {
+        LockdownBarrierBlockEntity be = brainAt(level, pos);
+        return be == null ? List.of() : be.spots();
     }
 
     // ---------------------------------------------------------------- the state of rooms
