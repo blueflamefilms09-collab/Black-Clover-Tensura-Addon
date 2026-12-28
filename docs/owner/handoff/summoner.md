@@ -248,7 +248,10 @@ NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/T
 - Icons: applied (owner: "Use icons, start Cecile"). `python tools/party/gen_icons.py --apply` regenerates them.
 - Effects: Cecile done (`python -B tools/party/gen_fx.py`, preview docs/previews/party_fx_cecile.png, server setting partyMagic=false for the old ones). New: VfxShape.PARTY_FX, skill/PartyFx, party_fx/*. Cost: one packet a cast, at most 444 faces, follower layer caps. Next: Dogora.
 
-## Effects progress (2026-12-27, resumed by the owner)
-- Done: Cecile's kit, 32 new icons (owner approved), Cecile's new effects, party screenshot scene. Code to merge: 33906c999.
-- Dogora's effects done too (build and server test green at 0ed51916f); screenshot retake running for the flat ground moves.
-- Next: the other friends' effects, one hero at a time (Krena first).
+## Party cast effects: all heroes done (2026-12-28)
+- 132 effects (`party_fx/`, `skill/PartyFx`, `python -B tools/party/gen_fx.py`, previews docs/previews/party_fx_<hero>.png, in game docs/previews/ingame/party_*.jpg). `partyMagic=false` restores the old shapes.
+- Admin test: `[clientshot] [shot-party]`; PartyShots films whatever its filter names (now the last seven heroes).
+- Fixed on the way: thrown and single-foe effects stay on the foe even when the cast kills it.
+- Cost: one packet a cast, at most 512 faces, follower layer caps (12 whole effects a frame).
+- Not tested in game: Krena's Mount Dragon / Rider Dive (need a dragon); movement, sound, multiplayer. Great Meteor falls from above the test frame.
+- Open: a level dash still lifts the player to eye height (old shared dash code). Server test `selftest-avatarpath.free` (avatar companion, not this lane) fails at random.
