@@ -6,6 +6,9 @@
 - **FIXED:** when the God of Order took a second copy you were wearing while a chest, another menu or the creative inventory was open, your own game went on showing it (after the creative inventory even once it was closed). It now disappears at once.
 - Cost: one small packet to that player for each stack the Order takes or marks; nothing per tick. New self-test `relic.order.worn_sync`.
 
+### Tools
+- **FIXED:** the in-game recorder closes menus instead of only hiding them, so its pictures and clips no longer show old armour or items. Debug tool only; nothing changes for players.
+
 ## Next release (in the tree, not built yet)
 
 ### Black Cat

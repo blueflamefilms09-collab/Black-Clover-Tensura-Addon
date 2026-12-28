@@ -267,7 +267,7 @@ final class OfaFilm {
         if (index >= CLIPS.size()) { mc.options.hideGui = false; return true; }
         Clip c = CLIPS.get(index);
         if (t < 0) {                                                          // set the scene at full speed, then slow down and record
-            mc.setScreen(null);
+            ClientShot.closeScreen(mc);
             mc.setCameraEntity(p);
             mc.options.setCameraType(c.far == 0 ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK);
             server(mc, p, OfaFilm::reset);
