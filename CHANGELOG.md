@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.81.1: a relic the Order takes off you is gone on your own screen too
+
+### Relics
+- **FIXED:** when the God of Order took a second copy you were wearing while a chest, another menu or the creative inventory was open, your own game went on showing it (after the creative inventory even once it was closed). It now disappears at once.
+- Cost: one small packet to that player for each stack the Order takes or marks; nothing per tick. New self-test `relic.order.worn_sync`.
+
 ## 7.81.0: seventeen custom Djinns, the sword bond, staffs in your own view
 
 ### Djinns
