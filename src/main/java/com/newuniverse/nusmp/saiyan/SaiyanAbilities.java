@@ -111,9 +111,9 @@ final class SaiyanAbilities {
         int n = (int) Math.min(MAX_TRAIL, Math.max(2, len / 1.5));
         for (int i = 1; i <= n; i++) {
             Vec3 q = from.add(d.scale(i / (double) n));
-            Fx.spray(level, FxThemes.WORLD, FxOld.END_ROD, q.x, q.y, q.z, 1, 0.03, 0.03, 0.03, 0.0);
+            Fx.spray(level, FxThemes.SKILL_KI, FxOld.END_ROD, q.x, q.y, q.z, 1, 0.03, 0.03, 0.03, 0.0);
         }
-        Fx.spray(level, FxThemes.WORLD, FxOld.ELECTRIC_SPARK, to.x, to.y, to.z, 5, 0.2, 0.2, 0.2, 0.05);
+        Fx.spray(level, FxThemes.SKILL_KI, FxOld.ELECTRIC_SPARK, to.x, to.y, to.z, 5, 0.2, 0.2, 0.2, 0.05);
     }
 
     /** Deals {@code raw} (raised by the active form) through the balance law as magic damage; returns what was dealt. */

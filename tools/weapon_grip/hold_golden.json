@@ -1289,16 +1289,16 @@
  },
  "vassal_chain": {
   "tp_left": {
-   "arm": 0.252,
+   "arm": 0.248,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.03
+   "float": 0.032
   },
   "tp_right": {
-   "arm": 0.252,
+   "arm": 0.248,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.03
+   "float": 0.032
   }
  },
  "vassal_chain__drowsy_chain": {
@@ -1737,16 +1737,16 @@
  },
  "vassal_scythe": {
   "tp_left": {
-   "arm": 0.262,
+   "arm": 0.245,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.034
   },
   "tp_right": {
-   "arm": 0.262,
+   "arm": 0.245,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.034
   }
  },
  "vassal_scythe__demon_dragon_scythe": {
@@ -1933,16 +1933,16 @@
  },
  "vassal_whip": {
   "tp_left": {
-   "arm": 0.254,
+   "arm": 0.292,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.027
+   "float": 0.032
   },
   "tp_right": {
-   "arm": 0.254,
+   "arm": 0.292,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.027
+   "float": 0.032
   }
  },
  "vassal_whip__hourglass_whip": {

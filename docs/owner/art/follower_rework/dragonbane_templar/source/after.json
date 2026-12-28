@@ -1,0 +1,13 @@
+{
+ "name": "Dragonbane Templar AFTER (proposal)",
+ "skin": "../model/dragonbane_templar.png",
+ "slim": false,
+ "pose": {"arm_r": [38, 14, -45], "arm_l": [-4, 10, 0]},
+ "pieces": [
+  {"geo": "../model/dragonbane_templar_parts.geo.json", "tex": "../model/dragonbane_templar_parts.png", "glow": "../model/dragonbane_templar_parts_glow.png"},
+  {"geo": "../model/dragonbane_templar_armour.geo.json", "tex": "../model/dragonbane_templar_armour.png", "glow": "../model/dragonbane_templar_armour_glow.png"}
+ ],
+ "weapons": [
+  {"hand": "r", "mesh": "../weapon/dragonbane_templar_sword.txt", "tex": "../weapon/dragonbane_templar_sword.png", "glow": "../weapon/dragonbane_templar_sword_glow.png", "length": 2.6, "grip": 0.13, "tilt": 90, "twist": 8}
+ ]
+}

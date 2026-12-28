@@ -40,7 +40,8 @@ class SaiyanTech3SourceScanTest {
     @Test
     void theGatesAreRight() throws IOException {
         String t = read(SAIYAN + "SaiyanTechniques3.java");
-        assertEquals(1, count(t, "!open(p, s, true)"), "only God Bind needs the Son Goku Ultimate");
+        assertEquals(1, count(t, "!open(p, s, !SaiyanMoves.grants(p, \"bind\"))"), "God Bind needs the Son Goku Ultimate unless the Saiyan tree step carries it");
+        assertEquals(0, count(t, "!open(p, s, true)"), "nothing else here needs it");
         assertEquals(3, count(t, "!open(p, s, false)"), "the other three need an awakened Saiyan");
         assertTrue(t.contains("SaiyanConfig.tech3Enabled()"), "one server switch turns the four off");
         assertTrue(t.contains("dragonUnlocked"), "Dragon Fist needs the martial training");

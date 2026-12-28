@@ -1,0 +1,8 @@
+    "phoenix_vestal": [g("hair", "sway_hair", (3, 0, 1.5), 82, out=1, walk=(4, (7, 0, 0), 1)), g("hair", "sway_hair_end", (5, 0, 2), 82, 10, out=1, parent=0), g("locks", "sway_locks_r", (0, 0, 2), 64), g("locks", "sway_locks_l", (0, 0, 2), 64, 14), g("cord", "sway_cord", (-2, 0, 3), 56, 6),
+                       g("tassels", "sway_tassels_r", (0, 0, 6), 38), g("tassels", "sway_tassel_l", (0, 0, 6), 38, 9), g("sleeve", "sway_sleeve_r", (0, 0, -3), 78, out=1), g("sleeve", "sway_sleeve_l", (0, 0, 3), 78, 16, out=1), g("heart", "sway_heart_tassel", (-4, 0, 4), 44, out=1),
+                       *(g("front", ("armour", "sway_front", i, i), (-3, 0, 0), T, out=1, pivot=(x, 12, -3), walk=(w, (-1.1, 0, 0), 75)) for i, T, x, w in ((0, 60, 0, 3), (1, 64, -3, 1), (2, 68, 3, 2))), g("side", "sway_side_r", (0, 0, -3), 74, out=1), g("side", "sway_side_l", (0, 0, 3), 74, 12, out=1),
+                       g("train", "sway_train", (4, 0, 0), 86, out=1, walk=(4, (10, 0, 0), 1)), g("ribbon", "sway_ribbon_r", (6, 0, -5), 58, out=1, walk=(4, (14, 0, 0), 1)), g("ribbon", "sway_ribbon_l", (6, 0, 5), 58, 11, out=1, walk=(4, (14, 0, 0), 1))],
+
+L entry: "phoenix_vestal": ("source/after.json", None, (0, 0), (0, 0)),        # both hands hold the bowl: the arms do not swing. The fire tongues walk round the phoenix by themselves (orbit 3 in the mesh)
+
+Idle stance: standing still and upright with calm open eyes, the bowl held level in both hands before the breast; both arms rise and sink together by the same two or three degrees with a slow breath (4 seconds), and every ten seconds the head bows a little to the phoenix and lifts again.

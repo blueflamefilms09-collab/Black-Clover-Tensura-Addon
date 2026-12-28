@@ -142,4 +142,39 @@ public final class PosePatterns {
         p.pull(PoseState.ARM_L, wind * 0.5f, -0.4f, 0.3f, 0.4f);
         p.pull(PoseState.BODY, wind * 0.8f, 0.04f, 0.45f * (1f - 2f * cut), 0f);
     }
+
+    // ---- Son Goku (Dragon Ball rework), appended
+
+    /** Kamehameha, the ki gathers: both hands at the right hip, the left arm across the body, the back low. */
+    public static void kameHold(PoseState p, float amount, float age) {
+        float k = smooth(amount * 5f), tremble = (float) Math.sin(age * 1.7f) * 0.03f * k;
+        p.pull(PoseState.ARM_R, k, 0.10f + tremble, -0.30f, 0.05f);
+        p.pull(PoseState.ARM_L, k, -0.75f + tremble, 0.85f, 0.10f);
+        p.pull(PoseState.BODY, k * 0.8f, 0.16f, -0.25f, 0f);
+        p.pull(PoseState.LEG_R, k * 0.8f, 0.35f, 0f, 0.05f);
+        p.pull(PoseState.LEG_L, k * 0.8f, -0.35f, 0f, -0.05f);
+    }
+
+    /** Kamehameha, fired: both arms straight out, the palms together. */
+    public static void kameFire(PoseState p, float age) {
+        float shake = (float) Math.sin(age * 2.3f) * 0.025f;
+        p.pull(PoseState.ARM_R, 1f, -1.5f + shake, -0.38f, 0f);
+        p.pull(PoseState.ARM_L, 1f, -1.5f - shake, 0.38f, 0f);
+        p.pull(PoseState.LEG_R, 0.8f, 0.45f, 0f, 0.05f);
+        p.pull(PoseState.LEG_L, 0.8f, -0.4f, 0f, -0.05f);
+    }
+
+    /** Solar Flare: both hands with spread fingers at the brow. */
+    public static void brow(PoseState p, float amount) {
+        float k = smooth(amount * 3f);
+        p.pull(PoseState.ARM_R, k, -2.15f, -0.65f, 0f);
+        p.pull(PoseState.ARM_L, k, -2.15f, 0.65f, 0f);
+    }
+
+    /** The disc is held over the right hand. */
+    public static void handUp(PoseState p, float amount) {
+        float k = smooth(amount * 3f);
+        p.pull(PoseState.ARM_R, k, -3.05f, 0f, 0.05f);
+        p.pull(PoseState.ARM_L, k * 0.6f, -0.35f, 0.25f, -0.2f);
+    }
 }

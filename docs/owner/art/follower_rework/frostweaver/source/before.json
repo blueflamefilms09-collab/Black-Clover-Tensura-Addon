@@ -1,0 +1,19 @@
+{
+ "name": "Frostweaver BEFORE: the shared SSR mage skin used today, no cubes of their own",
+ "skin": "assets:textures/entity/gacha/ssr_1.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   18,
+   4,
+   0
+  ],
+  "arm_l": [
+   0,
+   4,
+   0
+  ]
+ },
+ "pieces": [],
+ "weapons": []
+}

@@ -39,10 +39,78 @@ E = {
     "wtree_the_tree_still_stands": ("world_tree_guardian/effects/the_tree_still_stands.py", 0, 0, 0), "totality_path_of_totality": ("eclipse_queen/effects/path_of_totality.py", 0, 0, 0), "heavenpiercer_breach_of_heaven": ("heavenpiercer/effects/breach_of_heaven.py", 0, 0, 0),
     "primordial_first_fire_breath": ("primordial_dragon/effects/the_first_fire.py", 0, 0, 0), "firstdawn_lotus_of_first_light": ("grace_of_the_first_dawn/effects/lotus_of_first_light.py", 0, 0, NEAR),
     "winter_hoarfrost_leap": ("winterfang/effects/hoarfrost_leap.py", 8, 4.5, 0), "winter_maw_bite": ("winterfang/effects/maw_bite.py", 10, 99, 0), "winter_white_hunt": ("v3/magic/solids/white_hunt_solids_v2.py", 0, 0, 0),
+    # the six newer SR followers (KitRowsSr2)
+    "hearthguard_open_grate": ("hearthguard/effects/open_grate.py", 0, 0, 0), "hearthguard_brick_by_brick": ("hearthguard/effects/brick_by_brick.py", 0, 0, 0), "hearthguard_coal_scuttle": ("hearthguard/effects/coal_scuttle.py", 8, 99, 0),
+    "hearthguard_mind_the_door": ("hearthguard/effects/mind_the_door.py", 0, 0, DASH), "hearthguard_chimney_smoke": ("hearthguard/effects/chimney_smoke.py", 8, 99, 0), "hearthguard_red_poker": ("hearthguard/effects/red_poker.py", 0, 0, 0),
+    "hearthguard_fireside_stand": ("hearthguard/effects/fireside_stand.py", 0, 0, NEAR),
+    "thornbow_briar_shot": ("thornbow/effects/briar_shot.py", 0, 0, 0), "thornbow_three_wild_roses": ("thornbow/effects/three_wild_roses.py", 0, 0, SHARE), "thornbow_snare_root": ("thornbow/effects/snare_root.py", 8, 99, 0), "thornbow_hedge_gap": ("thornbow/effects/hedge_gap.py", 0, 0, DASH),
+    "thornbow_thistledown": ("thornbow/effects/thistledown.py", 8, 99, 0), "thornbow_berry_poultice": ("thornbow/effects/berry_poultice.py", 0, 0, NEAR), "thornbow_bramble_volley": ("thornbow/effects/bramble_volley.py", 8, 99, 0),
+    "dusk_moth_light": ("dusk_acolyte/effects/moth_light.py", 0, 0, NEAR), "dusk_shepherds_hook": ("dusk_acolyte/effects/shepherds_hook.py", 8, 99, 0), "dusk_nine_candles": ("dusk_acolyte/effects/nine_candles.py", 0, 0, 0), "dusk_long_shadow": ("dusk_acolyte/effects/long_shadow.py", 0, 0, 0),
+    "dusk_lullaby": ("dusk_acolyte/effects/lullaby.py", 8, 99, 0), "dusk_stole_of_mercy": ("dusk_acolyte/effects/stole_of_mercy.py", 0, 0, FOLLOW), "dusk_lantern_of_dusk": ("dusk_acolyte/effects/lantern_of_dusk.py", 0, 0, NEAR),
+    "ironvine_riposte": ("ironvine/effects/riposte.py", 0, 0, 0), "ironvine_basket_guard": ("ironvine/effects/basket_guard.py", 0, 0, FOLLOW), "ironvine_trellis_step": ("ironvine/effects/trellis_step.py", 0, 0, DASH), "ironvine_garden_shears": ("ironvine/effects/garden_shears.py", 0, 0, 0),
+    "ironvine_creeping_runner": ("ironvine/effects/creeping_runner.py", 0, 0, SHARE), "ironvine_wreath_of_blades": ("ironvine/effects/wreath_of_blades.py", 0, 0, 0), "ironvine_iron_bloom": ("ironvine/effects/iron_bloom.py", 8, 99, 0),
+    "sparkwright_test_discharge": ("sparkwright/effects/test_discharge.py", 0, 0, 0), "sparkwright_twin_coils": ("sparkwright/effects/twin_coils.py", 8, 99, 0), "sparkwright_magnet_trick": ("sparkwright/effects/magnet_trick.py", 8, 99, 0),
+    "sparkwright_loose_screws": ("sparkwright/effects/loose_screws.py", 0, 0, SHARE), "sparkwright_short_circuit": ("sparkwright/effects/short_circuit.py", 0, 0, 0), "sparkwright_spring_boots": ("sparkwright/effects/spring_boots.py", 0, 0, DASH),
+    "sparkwright_overcharged_orb": ("sparkwright/effects/overcharged_orb.py", 8, 99, 0),
+    "mistwalker_rain_bolt": ("mistwalker/effects/rain_bolt.py", 0, 0, 0), "mistwalker_fog_bank": ("mistwalker/effects/fog_bank.py", 8, 99, 0), "mistwalker_curtain_of_rain": ("mistwalker/effects/curtain_of_rain.py", 0, 0, FOLLOW),
+    "mistwalker_reed_step": ("mistwalker/effects/reed_step.py", 0, 0, DASH), "mistwalker_three_drops": ("mistwalker/effects/three_drops.py", 0, 0, SHARE), "mistwalker_heron_strike": ("mistwalker/effects/heron_strike.py", 8, 99, 0),
+    "mistwalker_fogline_shot": ("mistwalker/effects/fogline_shot.py", 0, 0, 0),
+    # the seven newer SSR followers (KitRowsSsr2)
+    "emberwing_trimmed_wick": ("emberwing_knight/effects/trimmed_wick.py", 0, 0, 0),
+    "emberwing_feather_fuses": ("emberwing_knight/effects/feather_fuses.py", 0, 0, SHARE),
+    "emberwing_ember_wake": ("emberwing_knight/effects/ember_wake.py", 0, 0, DASH),
+    "emberwing_flint_and_steel": ("emberwing_knight/effects/flint_and_steel.py", 0, 0, 0),
+    "emberwing_lantern_of_wings": ("emberwing_knight/effects/lantern_of_wings.py", 0, 0, FOLLOW),
+    "emberwing_thermal": ("emberwing_knight/effects/thermal.py", 0, 0, 0),
+    "emberwing_falling_embers": ("emberwing_knight/effects/falling_embers.py", 8, 99, 0),
+    "frostweaver_running_stitch": ("frostweaver/effects/running_stitch.py", 0, 0, 0),
+    "frostweaver_snow_globe": ("frostweaver/effects/snow_globe.py", 8, 99, 0),
+    "frostweaver_cross_stitch": ("frostweaver/effects/cross_stitch.py", 0, 0, SHARE),
+    "frostweaver_frost_shawl": ("frostweaver/effects/frost_shawl.py", 0, 0, FOLLOW),
+    "frostweaver_skaters_figure": ("frostweaver/effects/skaters_figure.py", 0, 0, DASH),
+    "frostweaver_warp_and_weft": ("frostweaver/effects/warp_and_weft.py", 8, 99, 0),
+    "frostweaver_winters_weave": ("frostweaver/effects/winters_weave.py", 8, 99, 0),
+    "sunpetal_golden_pour": ("sunpetal_cleric/effects/golden_pour.py", 0, 0, NEAR),
+    "sunpetal_seed_spitter": ("sunpetal_cleric/effects/seed_spitter.py", 0, 0, SHARE),
+    "sunpetal_turning_heads": ("sunpetal_cleric/effects/turning_heads.py", 8, 99, 0),
+    "sunpetal_bee_line": ("sunpetal_cleric/effects/bee_line.py", 0, 0, 0),
+    "sunpetal_honeycomb_shelter": ("sunpetal_cleric/effects/honeycomb_shelter.py", 0, 0, FOLLOW),
+    "sunpetal_petal_parasol": ("sunpetal_cleric/effects/petal_parasol.py", 0, 0, FOLLOW),
+    "sunpetal_sunflower_field": ("sunpetal_cleric/effects/sunflower_field.py", 0, 0, NEAR),
+    "ravenshot_black_quill": ("ravenshot/effects/black_quill.py", 0, 0, 0),
+    "ravenshot_thiefs_errand": ("ravenshot/effects/thiefs_errand.py", 0, 0, SHARE),
+    "ravenshot_one_feather_falls": ("ravenshot/effects/one_feather_falls.py", 8, 99, 0),
+    "ravenshot_dead_tree_roost": ("ravenshot/effects/dead_tree_roost.py", 8, 99, 0),
+    "ravenshot_folded_cloak": ("ravenshot/effects/folded_cloak.py", 0, 0, DASH),
+    "ravenshot_shiny_thing": ("ravenshot/effects/shiny_thing.py", 8, 99, 0),
+    "ravenshot_unkindness_of_ravens": ("ravenshot/effects/unkindness_of_ravens.py", 0, 0, 0),
+    "granite_quarry_blow": ("granite_warden/effects/quarry_blow.py", 0, 0, 0),
+    "granite_runaway_millstone": ("granite_warden/effects/runaway_millstone.py", 0, 0, 0),
+    "granite_keystone_drop": ("granite_warden/effects/keystone_drop.py", 8, 99, 0),
+    "granite_purple_vein": ("granite_warden/effects/purple_vein.py", 0, 0, 0),
+    "granite_lions_greeting": ("granite_warden/effects/lions_greeting.py", 0, 0, 0),
+    "granite_the_old_road": ("granite_warden/effects/the_old_road.py", 0, 0, DASH),
+    "granite_lion_of_the_mountain": ("granite_warden/effects/lion_of_the_mountain.py", 0, 0, NEAR),
+    "fandance_opening_bow": ("tempest_dancer/effects/opening_bow.py", 0, 0, 0),
+    "fandance_borrowed_fan": ("tempest_dancer/effects/borrowed_fan.py", 0, 0, 0),
+    "fandance_peacocks_eyes": ("tempest_dancer/effects/peacocks_eyes.py", 0, 0, SHARE),
+    "fandance_sash_draw": ("tempest_dancer/effects/sash_draw.py", 8, 99, 0),
+    "fandance_behind_the_fan": ("tempest_dancer/effects/behind_the_fan.py", 0, 0, FOLLOW),
+    "fandance_turn_on_one_foot": ("tempest_dancer/effects/turn_on_one_foot.py", 0, 0, DASH),
+    "fandance_nine_fan_waltz": ("tempest_dancer/effects/nine_fan_waltz.py", 0, 0, 0),
+    "runebound_underline": ("runebound_scholar/effects/underline.py", 0, 0, 0),
+    "runebound_ink_blot": ("runebound_scholar/effects/ink_blot.py", 8, 99, 0),
+    "runebound_bookmark": ("runebound_scholar/effects/bookmark.py", 0, 0, DASH),
+    "runebound_in_brackets": ("runebound_scholar/effects/in_brackets.py", 0, 0, SHARE),
+    "runebound_dust_jacket": ("runebound_scholar/effects/dust_jacket.py", 0, 0, FOLLOW),
+    "runebound_pop_up_chapter": ("runebound_scholar/effects/pop_up_chapter.py", 8, 99, 0),
+    "runebound_unwritten_page": ("runebound_scholar/effects/unwritten_page.py", 8, 99, 0),
 }
 # shapes that stand on one foe or ally: (function in the effect file, name of its loop variable, how many places) and the places themselves
 MARKS = {
     "firstdawn_lotus_of_first_light": "ALLIES", "aurora_borealis_blessing": "ALLIES", "burning_pages": "FOES", "gleipnir_ragnarok_hunt": "FOES", "winter_white_hunt": "FOES", "veil_palace_garden": "FOES", "cosmic_barrage": "FOES", "veil_veil_step": "FOES", "veil_veil_of_light": "ALLY",
+    "hearthguard_fireside_stand": "ALLIES", "thornbow_three_wild_roses": "FOES", "thornbow_berry_poultice": "ALLIES", "dusk_moth_light": "ALLIES", "dusk_lantern_of_dusk": "ALLIES", "ironvine_creeping_runner": "FOES", "sparkwright_loose_screws": "FOES", "mistwalker_three_drops": "FOES",
+    "emberwing_feather_fuses": "FOES", "frostweaver_cross_stitch": "FOES", "sunpetal_golden_pour": "ALLIES", "sunpetal_seed_spitter": "FOES", "sunpetal_sunflower_field": "ALLIES", "ravenshot_thiefs_errand": "FOES", "granite_lion_of_the_mountain": "ALLIES", "fandance_peacocks_eyes": "FOES", "runebound_in_brackets": "FOES",
 }
 # The few places that ask where the camera is: baked as shapes that are right from every side
 PATCH = {
@@ -238,6 +306,7 @@ def bake(name):
             if not tr: tr.append([])
             tr[-1].append((t, kind, a, b, mark, nums, cols))
     turns = {}
+    if name not in FOLLOWER and hasattr(e, "turns"): FOLLOWER[name] = lambda e, t: (e.pose0(t) if e.pose0 else {}, e.turns(t))      # an effect file may say itself how the named groups of the look turn
     if name in FOLLOWER:
         e.pose0 = getattr(e, "pose", None); all_ = [FOLLOWER[name](e, float(t)) for t in range(n + 1)]
         if all_[0][0]: e.pose = lambda t: all_[t][0]

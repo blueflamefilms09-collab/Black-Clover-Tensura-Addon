@@ -28,8 +28,10 @@ public final class VfxClientEvents {
     }
 
     private static void onRenderStage(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) ThunderFlow.edge(partial);          // Shadow Prowl round your own view, under the hand
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        ThunderFlow.giveBack();                                                          // if another mod stopped the drawing in between
         ThunderFlow.darken(event.getCamera().getPosition(), partial);
         VfxManager.get().render(event.getCamera(), new Matrix4f(event.getModelViewMatrix()), partial);
         FxRenderer.render(event.getCamera(), new Matrix4f(event.getModelViewMatrix()), partial);
