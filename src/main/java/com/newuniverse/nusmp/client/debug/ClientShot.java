@@ -925,7 +925,7 @@ public final class ClientShot {
                 wait = 30;
             }
             case 1606 -> { shot(mc, "avatarlife_" + fxStep); stage = ++fxStep < 6 ? 1605 : 99; wait = 100; }
-            case 1610 -> {                                                                   // "Build me a base": the five homesteads, each asked for in other materials (commit token [shot-avatarbase])
+            case 1610 -> {                                                                   // "Build me a base": every design, each asked for in other materials (commit token [shot-avatarbase])
                 fxStep = 0;
                 avatarScene(mc, p, sp -> {
                     sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "gamemode creative @s");
@@ -937,12 +937,16 @@ public final class ClientShot {
             }
             case 1611 -> {
                 avatarScene(mc, p, sp -> {
-                    if (fxStep > 0) for (int n = 0; n < (fxStep == 1 ? 2 : 8); n++) { bagAgain(sp, fx); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "avatarpath admin hurry @s 1"); }
+                    if (fxStep > 0) for (int n = 0; n < (fxStep == 1 ? 2 : fxStep == 4 ? 0 : 8); n++) { bagAgain(sp, fx); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "avatarpath admin hurry @s 1"); }
                     say("avatar base " + fx + ": " + com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.lifeOf(SHOWN.get(0)));
                     var home = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.homeOf(SHOWN.get(0));
                     if (home == null) return;
                     var d = net.minecraft.core.Direction.fromYRot(BASE_YAW[0]);
                     var side = d.getClockWise();
+                    if (fxStep == 4) {                                                        // and inside, by the door
+                        sp.teleportTo(sp.serverLevel(), home.getX() + 0.5 + d.getStepX() * 1.1, home.getY() + (fx == com.newuniverse.nusmp.skill.avatarpath.AvatarHouse.STILTS ? 4 : 1), home.getZ() + 0.5 + d.getStepZ() * 1.1, d.toYRot(), 12);
+                        return;
+                    }
                     boolean low = fxStep == 3;                                                // the last one from the gate, at eye height
                     double back = low ? 11 : 17, up = low ? 3 : 13, out = low ? 0 : 13;
                     sp.getAbilities().flying = true;
@@ -955,7 +959,7 @@ public final class ClientShot {
             case 1612 -> {
                 shot(mc, "avatarbase_" + fx + "_" + fxStep);
                 fxStep = fx > 0 && fxStep == 0 ? 2 : fxStep + 1;                             // the first from bare ground on, the others when they stand
-                stage = fxStep <= 3 ? 1611 : ++fx < 5 ? 1610 : 1613;
+                stage = fxStep <= 4 ? 1611 : ++fx < com.newuniverse.nusmp.skill.avatarpath.AvatarHouse.KINDS ? 1610 : 1613;
                 wait = 20;
             }
             case 1613 -> { avatarScene(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack(), "avatarpath web")); stage = 1614; wait = 30; }
@@ -1381,7 +1385,10 @@ public final class ClientShot {
         var i = new Object() { void put(net.minecraft.world.level.ItemLike w, int n) { if (body.inventory.countItem(w.asItem()) < n) body.inventory.addItem(new net.minecraft.world.item.ItemStack(w, Math.min(64, n))); } };
         net.minecraft.world.item.Item[][] all = {{net.minecraft.world.item.Items.OAK_LOG, net.minecraft.world.item.Items.COBBLESTONE, net.minecraft.world.item.Items.MOSSY_COBBLESTONE},
                 {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.BRICKS, net.minecraft.world.item.Items.WHITE_TERRACOTTA}, {net.minecraft.world.item.Items.DARK_OAK_LOG, net.minecraft.world.item.Items.STONE_BRICKS, net.minecraft.world.item.Items.CALCITE},
-                {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.STONE_BRICKS, net.minecraft.world.item.Items.CRACKED_STONE_BRICKS}, {net.minecraft.world.item.Items.CHERRY_LOG, net.minecraft.world.item.Items.DEEPSLATE_TILES, net.minecraft.world.item.Items.CALCITE}};
+                {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.STONE_BRICKS, net.minecraft.world.item.Items.CRACKED_STONE_BRICKS}, {net.minecraft.world.item.Items.CHERRY_LOG, net.minecraft.world.item.Items.DEEPSLATE_TILES, net.minecraft.world.item.Items.CALCITE},
+                {net.minecraft.world.item.Items.CHERRY_LOG, net.minecraft.world.item.Items.DEEPSLATE_TILES, net.minecraft.world.item.Items.WHITE_TERRACOTTA}, {net.minecraft.world.item.Items.OAK_LOG, net.minecraft.world.item.Items.COBBLESTONE, net.minecraft.world.item.Items.CALCITE},
+                {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.DEEPSLATE_BRICKS, net.minecraft.world.item.Items.SPRUCE_PLANKS}, {net.minecraft.world.item.Items.JUNGLE_LOG, net.minecraft.world.item.Items.MUD_BRICKS, net.minecraft.world.item.Items.BAMBOO_PLANKS},
+                {net.minecraft.world.item.Items.OAK_LOG, net.minecraft.world.item.Items.MOSSY_COBBLESTONE, net.minecraft.world.item.Items.OAK_PLANKS}, {net.minecraft.world.item.Items.DARK_OAK_LOG, net.minecraft.world.item.Items.BRICKS, net.minecraft.world.item.Items.WHITE_TERRACOTTA}};
         for (int n = 1; n <= 4; n++) for (int k = 0; k < 2; k++) if (body.inventory.countItem(all[kind][k]) < n * 64) i.put(all[kind][k], n * 64);
         i.put(all[kind][2], 64);
         if (kind > 0) i.put(all[kind][2], 128);

@@ -164,7 +164,7 @@ final class AvatarPathCommand {
                             AvatarPathService.snapshot(body, i);
                             return i.name + " worked fast: " + came + " parts of its home (" + AvatarLife.describe(i) + ")";
                         }))
-                        .then(set("base", 0, AvatarHouse.STYLES, (c, p, i, v) -> { AvatarActions.base(p, i, v - 1); return i.name + ": " + AvatarLife.describe(i); }))
+                        .then(set("base", 0, AvatarHouse.KINDS, (c, p, i, v) -> { AvatarActions.base(p, i, v - 1); return i.name + ": " + AvatarLife.describe(i); }))
                         .then(one("free", (c, p, i) -> { AvatarPathService.order(p.server, p.getUUID(), i, AvatarRecords.Order.FREE); return i.name + " lives its own life now."; }))
                         .then(one("hunt", (c, p, i) -> { AvatarGrudge.start(p.server, p, i); return i.mind.hunting ? i.name + " hunts " + p.getGameProfile().getName() + "." : "It cannot hunt now (the setting avatarGrudge, its body, or the player)."; }))
                         .then(one("peace", (c, p, i) -> { AvatarGrudge.end(p.server, p, i, null); i.mind.neglect = 0; return i.name + " is at peace."; }))
