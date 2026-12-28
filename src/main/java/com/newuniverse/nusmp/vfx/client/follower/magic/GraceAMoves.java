@@ -521,48 +521,60 @@ final class GraceAMoves {
     }
 
     // ------------------------------------------------------------------ Undertow of Roots
-    private static final float ZR = 8;
+    private static final float ZR = 8, POND = 6.7f;
+    /** How high the water stands at {@code r} from the middle: flat at first; when it turns ({@code pull} 1) a wide low swell with a funnel in it that goes down to the ground. */
+    private static float level(float r, float pull) { float f = r / POND; return 0.05f + pull * (f > 0.80f ? 0.66f * (1 - smooth((f - 0.80f) / 0.20f)) : 0.66f * (float) Math.pow(f / 0.80f, 1.35)); }
+    /** The road into the middle: at 0 it is at the rim, at 1 in the funnel; before 0 it lies under the turf, after 1 it goes straight down. */
+    private static void drift(float u, float from, float lift, float pull) {
+        float in = clamp(u), r = mix(6.0f, 0.55f, in) + (u < 0 ? -u * 2.4f : 0), a = from + 3.4f * in * (0.55f + 0.45f * in) + (u < 0 ? u * 0.5f : 0);
+        p[0] = cos(a) * r; p[2] = ZR + sin(a) * r; p[1] = level(r, pull) + lift + (u < 0 ? u * 5 : u > 1 ? (1 - u) * 6 : 0);
+    }
 
-    /** The ground turns to murky pond water. Thick pale lotus roots with holes in their cut ends heave out of it, bend over, and wind inwards, dragging the water with them, to the middle, where a great flower closes its petals. */
+    /** A pond spreads and begins to turn: its middle sinks to a dark funnel. Wet lotus roots, thick and thin, lie low in the water and are drawn in along the whirl from the rim, round leaves and closed buds slide in with them, and deep in the middle the flower shuts. */
     private static void roots(MagicMesh m, float t) {
         if (t <= 0 || t >= 58) return;
-        float wet = smooth(t / 8) * (1 - smooth((t - 50) / 8)), pull = smooth((t - 17) / 12), sink = smooth((t - 44) / 11);
+        float wet = smooth(t / 8) * (1 - smooth((t - 50) / 8)), pull = smooth((t - 7) / 13) * (1 - smooth((t - 47) / 10)), wide = POND * smooth(t / 9) / POND, turn = 0.020f * t + 0.045f * Math.max(0, t - 9);
         m.hold(ZR);
-        water(m, 0, 0.05f, ZR, 6.6f * smooth(t / 9) * (1 - 0.35f * smooth((t - 48) / 10)), 0xFF16323C, 0xFF2F6060, wet * 0.93f, 16);
-        // the water turns: long pale streaks that run in to the middle
-        float spin = span(t, 9, 18, 40, 50);
-        for (int k = 0, n = m.some(9, 5); k < n && spin > 0; k++) {
-            float a0 = TAU * k / n, go = frac(t * 0.030f + rnd(k, 1)), r0 = mix(6.2f, 1.6f, go);
-            for (int i = 0; i <= 6; i++) { float f = i / 6f, r = r0 * (1 - 0.30f * f) , a = a0 + 1.1f * f + go * 2.2f; m.point(cos(a) * r, 0.09f, ZR + sin(a) * r, 0.17f * (0.5f + 0.5f * r / 6), alpha(k % 3 == 0 ? 0xFFE8C8B0 : 0xFF8FC8B8, 0.75f * spin * sin(PI * f) * sin(PI * go))); }
+        // the water: dark in the funnel, green on its slope, light on the crest, gone where it runs out into the grass
+        for (int i = 0; i <= 7; i++) for (int k = 0; k <= 20; k++) {
+            float a = TAU * (k % 20) / 20, f = i == 0 ? 0 : i == 1 ? 0.12f : i == 2 ? 0.27f : i == 3 ? 0.45f : i == 4 ? 0.63f : i == 5 ? 0.79f : i == 6 ? 0.92f : 1.04f, r = POND * f, arm = 0.5f + 0.5f * sin(3 * a + 7 * f - turn * 3), rim = f * (1 + (i > 5 ? 0.05f * sin(a * 3 + 1) + 0.03f * sin(a * 5 + 2) : 0));
+            int c = i == 0 ? 0xFF02080C : i == 1 ? blend(0xFF16323C, 0xFF02080C, pull) : i == 2 ? blend(0xFF1C4048, 0xFF071A20, pull) : i == 3 ? 0xFF14404A : i == 4 ? 0xFF226068 : i == 5 ? blend(0xFF2F6E70, 0xFF66B4A6, pull) : 0xFF2C6A62; if (i > 1 && i < 6) c = blend(c, 0xFF8AD0C0, 0.30f * pull * arm);
+            dye(m, cos(a) * POND * rim * wide, i == 7 ? 0.02f : level(r, pull), ZR + sin(a) * POND * rim * wide, alpha(c, wet * (i == 7 ? 0 : 0.96f)));
+        }
+        m.net(SOFT, false, 21);
+        // foam that is drawn in along the whirl
+        for (int k = 0, n = m.some(9, 5); k < n && pull > 0; k++) {
+            float go = frac(t * 0.032f + rnd(k, 1)), from = TAU * k / n + turn;
+            for (int i = 0; i <= 6; i++) { float f = i / 6f; drift(0.11f + 0.84f * Math.max(0, go - 0.26f * f), from, 0.05f, pull); m.point(p[0], p[1], p[2], 0.05f + 0.15f * (1 - go), alpha(k % 3 == 0 ? 0xFFF6E2DA : 0xFFC2F0E2, 0.85f * wet * pull * sin(PI * clamp(f * 0.9f + 0.05f)) * clamp(go * 5) * clamp((1 - go) * 4))); }
             m.blade(RIBBON, true, 1, 0, 0, 1, 0.001f);
         }
-        // bubbles before anything comes up
-        for (int k = 0, n = m.some(16, 8); k < n; k++) { float f = frac(t * 0.07f + rnd(k, 2)), a = k * 2.4f, r = 1 + 4.4f * rnd(k, 3), on = wet * (1 - 0.6f * smooth((t - 20) / 10)); m.sprite(SOFT, false, cos(a) * r, 0.06f + 0.10f * f, ZR + sin(a) * r, 0.17f * smooth(f * 1.6f) * (f > 0.94f ? 0 : 1), 0, alpha(0xFFC4EADA, 0.85f * on)); }
-        // the roots
-        for (int k = 0; k < 6; k++) {
-            float from = 6 + 0.8f * (k * 5 % 6), up = ease((t - from) / 9), a0 = TAU * k / 6 + 0.3f, wrig = 0.10f * sin(t * 0.35f + k * 1.9f); up *= 1 - sink;
-            if (up < 0.03f) continue;
-            float base = mix(6.0f, 4.3f, pull), tip = mix(3.6f, 1.15f, pull), wind = mix(0.35f, 1.75f, pull) + wrig, high = mix(3.0f, 1.55f, pull) * up;
+        // the roots: seven thick ones, six thin ones between them
+        for (int k = 0; k < 13; k++) {
+            boolean thick = k < 7; float n = thick ? 7 : 6, start = thick ? 5 + 0.7f * (k * 3 % 7) : 7 + 0.6f * (k * 5 % 6), span = thick ? 0.62f : 0.75f, tip = 0.62f * ease((t - start) / 15) + 1.25f * smooth((t - start - 9) / 44) - 0.04f, from = TAU * ((thick ? k : k - 7) + (thick ? 0 : 0.5f)) / n + turn * 0.8f;
+            if (tip < 0.02f || tip - span > 1.15f) continue;
             kn = 0;
-            for (int i = 0; i < 11; i++) {
-                float f = i / 10f, a = a0 + wind * f + 0.5f * pull, r = mix(base, tip, f), y = -0.75f + (high + 0.75f) * sin(PI * mix(0.02f, 0.80f - 0.10f * pull, f)) + (0.9f - 0.55f * pull) * f * f * f * f * up - 1.6f * sink * f + 0.10f * sin(f * 5 + t * 0.3f + k);
-                knot(cos(a) * r, y, ZR + sin(a) * r, 0.98f * (0.75f + 0.25f * up) * (1.12f - 0.25f * f));
-            }
-            frames(0, 1, 0); stand(0, 0, 0, 0, 1, 0, 0, 0, 1, 1); along = true; show(m, GraceAModels.ROOT, -1);
-            // it heaves the water up where it comes through, and drips
-            float bx = KX[2], bz = KZ[2]; kn = 0;
-            float e = (t - from) / 10; if (e > 0 && e < 1) for (int j = 0; j < 4; j++) { float g = j * 1.6f + k, r = 0.35f + 0.8f * e; m.sprite(SMOKE, false, bx + cos(g) * r, 0.2f + 1.1f * e * (1 - e) * 2, bz + sin(g) * r, 0.30f + 0.35f * e, g, alpha(0xFF5E8C84, 0.75f * (1 - e))); }
-            ripple(m, bx, 0.10f, bz, 0.55f + 0.35f * frac(t * 0.08f + k * 0.3f), 0.10f, alpha(0xFFD8EEE2, 0.75f * up * (1 - frac(t * 0.08f + k * 0.3f))));
+            for (int i = 0; i < 12; i++) { float u = tip - span * (1 - i / 11f); drift(u, from, (thick ? -0.03f : 0.03f) + 0.05f * sin(i * 1.3f + t * 0.4f + k) * clamp((1 - u) * 3), pull); knot(p[0], p[1] - 1.5f * smooth((t - 48) / 9), p[2], (thick ? 1.05f : 1.15f) * (1 - 0.35f * clamp(u))); }
+            frames(0, 1, 0); stand(0, 0, 0, 0, 1, 0, 0, 0, 1, 1); along = true; show(m, thick ? GraceAModels2.ROOT_LONG : GraceAModels2.ROOT_THIN, -1); kn = 0;
         }
-        // the flower in the middle
-        float bloom = smooth((t - 8) / 8), shut = smooth((t - 19) / 10), down = smooth((t - 46) / 10);
+        // leaves and shut buds that float in with them
+        for (int k = 0; k < 11; k++) {
+            boolean leaf = k < 6; float come = smooth((t - 3 - 0.5f * k) / 6), u = (leaf ? 0.05f + 0.22f * rnd(k, 5) : 0.10f + 0.30f * rnd(k, 6)) + 0.95f * (float) Math.pow(clamp((t - 9) / 41), 1.5), from = TAU * (leaf ? k / 6f : (k - 6) / 5f + 0.09f) + turn, size = come * (1 - smooth((u - 0.82f) / 0.2f)) * (1 - smooth((t - 46) / 7));
+            if (size < 0.03f) continue;
+            drift(u + 0.03f, from, 0.10f, pull); float ax = p[0], ay = p[1], az = p[2]; drift(u, from, 0.10f, pull); float x = p[0], y = p[1], z = p[2], r = len(x, 0, z - ZR), tilt = 0.55f * pull * (level(r + 0.2f, pull) - level(r - 0.2f, pull)) / 0.4f, ix = -x / r, iz = -(z - ZR) / r, spin = k * 1.7f + t * 0.06f;
+            if (leaf) { stand(x, y + 0.04f, z, ix * tilt * 1.6f, 1, iz * tilt * 1.6f, cos(spin), 0, sin(spin), (0.80f + 0.30f * rnd(k, 7)) * size); show(m, GraceAModels2.LEAF_FLOAT, -1); }
+            else { float l = Math.max(1e-3f, len(ax - x, ay - y, az - z)), lean = 0.35f + 0.75f * pull; stand(x, y + 0.12f, z, (ax - x) / l * lean, 1, (az - z) / l * lean, ix, 0, iz, 0.95f * size); show(m, GraceAModels2.BUD_SHUT, -1); }
+        }
+        // spray along the crest while it turns
+        for (int k = 0, n = m.some(10, 5); k < n && pull > 0.1f; k++) { float e = frac(t * 0.06f + rnd(k, 8)), a = k * 2.4f + turn * 1.5f, r = 5.35f - 0.5f * e; m.sprite(SMOKE, false, cos(a) * r, level(r, pull) + 0.12f + 0.35f * e, ZR + sin(a) * r, 0.22f + 0.35f * e, a, alpha(0xFFB6E2D6, 0.6f * pull * wet * sin(PI * e))); }
+        // the flower, deep in the middle: open while the water is still, it shuts as the undertow takes hold and is drawn down
+        float bloom = smooth((t - 6) / 8), shut = smooth((t - 14) / 12), down = smooth((t - 43) / 11);
         if (bloom > 0.02f) {
-            m.halo(0, 1.1f, ZR, 0.8f, 2.6f * bloom, alpha(ROSE, 0.55f * bloom * (1 - down)));
+            m.halo(0, 0.7f, ZR, 0.8f, 1.9f * bloom, alpha(ROSE, 0.6f * bloom * (1 - down)));
             for (int k = 0; k < 9; k++) {
-                float a = TAU * k / 9, c = cos(a), s = sin(a), ring = k % 2 == 0 ? 0 : 0.16f, lean = mix(1.15f - ring, 0.34f - ring * 0.6f, shut), r = mix(0.40f, 0.62f, shut);
-                stand(c * r, 0.02f - 2.6f * (1 - bloom) - 2.9f * down, ZR + s * r, c * sin(lean), cos(lean), s * sin(lean), -c, 0.3f, -s, 0.98f * (0.4f + 0.6f * bloom)); bend = mix(0.35f, 1.12f, shut); hot = 0.16f * (1 - shut) + 0.25f * span(t, 27, 30, 30, 38); light = 0xFFFFE6C8; show(m, GraceAModels.PETAL, -1);
+                float a = TAU * k / 9 - 0.5f * turn, c = cos(a), s = sin(a), row = k % 2 == 0 ? 0 : 0.16f, lean = mix(1.10f - row, 0.30f - row * 0.6f, shut), r = mix(0.22f, 0.36f, shut);
+                stand(c * r, 0.05f - 1.6f * (1 - bloom) - 2.0f * down, ZR + s * r, c * sin(lean), cos(lean), s * sin(lean), -c, 0.3f, -s, 0.86f * (0.4f + 0.6f * bloom)); bend = mix(0.30f, 0.95f, shut); hot = 0.10f * (1 - shut) + 0.25f * span(t, 19, 21, 22, 30); light = 0xFFFFE6C8; show(m, GraceAModels2.PETAL_LOW, -1);
             }
-            if (shut < 0.95f) m.light(0, 0.75f, ZR, 0.95f, SUN, bloom * (1 - shut));
+            if (shut < 0.95f) m.light(0, 0.55f, ZR, 0.8f, SUN, bloom * (1 - shut));
         }
         m.hold(-1);
     }
@@ -706,22 +718,28 @@ final class GraceAMoves {
     /** What stands round the field: 0 willow, 1 pavilion, 2 lantern; its turn, how far out, its size. */
     private static final float[] GARDEN = {0, 0.55f, 11.2f, 1.05f, 1, 1.75f, 11.6f, 1.10f, 0, 2.95f, 11.0f, 0.95f, 0, 5.05f, 11.4f, 1.15f, 2, 1.12f, 9.4f, 1.15f, 2, 2.35f, 9.6f, 1.05f, 2, 3.55f, 9.3f, 1.2f, 2, 4.35f, 9.8f, 1.1f, 2, 5.65f, 9.5f, 1.05f, 2, 6.25f, 9.9f, 1.15f};
 
+    /** The rows of the night's wall: their height, and how much of the night is there. */
+    private static final float[] SKY_H = {-0.1f, 0.9f, 2.4f, 4.4f, 6.4f, 8.2f, 9.9f, 11.5f}, SKY_ON = {0.80f, 0.88f, 0.90f, 0.84f, 0.62f, 0.34f, 0.12f, 0};
+    /** How much of the night's wall is there in the direction {@code a}: all of it where you look straight at its inner side, nothing where you see it edge-on or from behind. */
+    private static float sight(MagicMesh m, float a) { float c = cos(a), s = sin(a), dx = c * 12.4f - m.eye(0), dz = s * 12.4f - m.eye(2); return smooth(((dx * c + dz * s) / Math.max(0.5f, len(dx, 0, dz)) - 0.04f) / 0.92f); }
+
     /** The domain. Her lotus sigil writes itself; night comes down round the field and with it the black shapes of a garden: willows, a pavilion, stone lanterns that light up. Mist lies on the ground, the stars do not move, nothing does. One after the other the lanterns go out, and the first line of gold runs along the edge of the night. */
     private static void hour(MagicMesh m, float t) {
         if (t <= 0 || t >= 100) return;
         float night = smooth((t - 3) / 22) * (1 - smooth((t - 88) / 11)), sun = smooth((t - 74) / 15), held = span(t, 38, 40, 41, 52);
-        // the ground of the night
-        for (int i = 0; i <= 3; i++) for (int k = 0; k <= 20; k++) { float a = TAU * (k % 20) / 20, f = i == 0 ? 0 : i == 1 ? 0.5f : i == 2 ? 0.88f : 1.04f, r = EDGE * f * (0.25f + 0.75f * smooth((t - 3) / 18)); dye(m, cos(a) * r, 0.03f, sin(a) * r, alpha(blend(0xFF141B48, 0xFF070A20, f), night * (i == 3 ? 0 : 0.88f))); }
+        // the ground of the night: dark as far as the wall of it stands, and it runs out softly beyond
+        for (int i = 0; i <= 4; i++) for (int k = 0; k <= 20; k++) { float a = TAU * (k % 20) / 20, f = i == 0 ? 0 : i == 1 ? 0.5f : i == 2 ? 0.88f : i == 3 ? 1.05f : 1.30f, r = EDGE * f * (0.25f + 0.75f * smooth((t - 3) / 18)); dye(m, cos(a) * r, 0.03f, sin(a) * r, alpha(blend(0xFF141B48, 0xFF070A20, f), night * (i == 4 ? 0 : i == 3 ? 0.80f : 0.88f))); }
         m.net(SOFT, false, 21);
-        // the night behind the garden: only the far side of it is drawn, so it never stands between you and the field
-        float ex = m.eye(0), ez = m.eye(2);
-        for (int k = 0; k < 26; k++) {
-            float a = TAU * k / 26, b = TAU * (k + 1) / 26, mx = cos((a + b) / 2), mz = sin((a + b) / 2);
-            if ((ex - mx * 12.6f) * mx + (ez - mz * 12.6f) * mz > 0) continue;
-            for (int i = 0; i <= 3; i++) { float h = i == 0 ? -0.1f : i == 1 ? 2.2f : i == 2 ? 6f : 10.5f, r = 12.7f - 0.10f * h; int c = i == 0 ? blend(0xFF1A2460, 0xFFE58A9A, sun) : i == 1 ? blend(0xFF141C50, 0xFF7A5CA8, sun * 0.9f) : i == 2 ? blend(0xFF0C1138, 0xFF2A3C88, sun * 0.7f) : 0xFF0A0E30; float o = night * (i == 0 ? 0.92f : i == 1 ? 0.90f : i == 2 ? 0.72f : 0); dye(m, cos(a) * r, h, sin(a) * r, alpha(c, o)); dye(m, cos(b) * r, h, sin(b) * r, alpha(c, o)); }
+        // the night behind the garden: only the far side of it is drawn, so it never stands between you and the field. It thins out towards its sides, its uneven top and its foot, so that it has no border from any place, also not from outside
+        for (int k = 0; k < 30; k++) {
+            float a = TAU * k / 30, b = TAU * (k + 1) / 30; if (sight(m, a) <= 0 && sight(m, b) <= 0) continue;
+            for (int i = 0; i < 8; i++) for (int e = 0; e < 2; e++) {
+                float g = e == 0 ? a : b, h = SKY_H[i] * (i < 3 ? 1 : 1 + 0.05f * sin(g * 4 + 0.8f) + 0.05f * sin(g * 7 + 2.1f)), r = 12.7f - 0.10f * h, v = SKY_H[i] / 11.5f, u = v * 3; int c = u < 0.55f ? blend(blend(0xFF1A2460, 0xFFE58A9A, sun), blend(0xFF141C50, 0xFF7A5CA8, sun * 0.9f), u / 0.55f) : blend(blend(0xFF141C50, 0xFF7A5CA8, sun * 0.9f), blend(0xFF0C1138, 0xFF2A3C88, sun * 0.7f), (u - 0.55f) / 1.1f);
+                dye(m, cos(g) * r, h, sin(g) * r, alpha(c, night * SKY_ON[i] * (float) Math.pow(sight(m, g), 1 + 2 * v)));
+            }
             m.net(SOFT, false, 2);
         }
-        for (int k = 0, n = m.some(44, 20); k < n; k++) { float a = k * 2.39996f, h = 2.8f + 6.2f * rnd(k, 1), r = 12.2f - 0.55f * (h - 2.8f), c = cos(a), s = sin(a), on = smooth((t - 10 - 14 * rnd(k, 2)) / 6) * (1 - smooth((t - 78 - 12 * rnd(k, 3)) / 6)); m.sprite(k % 4 == 0 ? SPARK : SOFT, true, c * r, h, s * r, k == 0 ? 1.0f : k % 4 == 0 ? 0.42f + 0.2f * rnd(k, 5) : 0.11f, 0, alpha(k % 5 == 0 ? 0xFFFFE4C0 : 0xFFDCE8FF, on)); }
+        for (int k = 0, n = m.some(44, 20); k < n; k++) { float a = k * 2.39996f, h = 2.8f + 6.2f * rnd(k, 1), r = 12.2f - 0.55f * (h - 2.8f), c = cos(a), s = sin(a), on = smooth((t - 10 - 14 * rnd(k, 2)) / 6) * (1 - smooth((t - 78 - 12 * rnd(k, 3)) / 6)) * (0.10f + 0.90f * sight(m, a)); m.sprite(k % 4 == 0 ? SPARK : SOFT, true, c * r, h, s * r, k == 0 ? 1.0f : k % 4 == 0 ? 0.42f + 0.2f * rnd(k, 5) : 0.11f, 0, alpha(k % 5 == 0 ? 0xFFFFE4C0 : 0xFFDCE8FF, on)); }
         // her sigil
         float sign = smooth(t / 5) * (1 - 0.45f * smooth((t - 30) / 10) + 0.45f * held);
         m.sigil(SIGN_GRACEA, 0, 0.07f, 0, 0, 1, 0, 6.6f, Math.min(t, 40) * 0.006f, 0.035f, clamp(t / 27), clamp((t - 84) / 13), alpha(blend(ROSE, GOLD, 0.35f), 0.98f * sign), alpha(blend(SUN, WARM, 0.3f), 0.98f * sign));

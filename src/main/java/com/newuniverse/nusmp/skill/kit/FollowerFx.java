@@ -53,7 +53,16 @@ public final class FollowerFx {
             + "firstdawn_rosy_horizon:50 firstdawn_undertow_of_roots:58 firstdawn_morning_bell:62 firstdawn_quiet_pond:74 firstdawn_the_hour_before_sunrise:100 firstdawn_one_petal_each:56 firstdawn_crown_of_cut_glass:48 "
             + "firstdawn_wings_drawn_close:56 firstdawn_slow_sunrise:66 firstdawn_lantern_for_the_lost:60 firstdawn_season_of_falling_petals:70 firstdawn_stillness_of_the_pond:72 firstdawn_the_dawn_waits_for_you:72 firstdawn_nightfall_undone:72 "
             + "firstdawn_arms_of_the_morning:78 piston_punch:36 steam_vent_burst:50 clock_face_ram:38 gear_barrage:46 overclock:62 titans_descent:84 "
-            + "winding_wall:76";
+            + "winding_wall:76 "
+            + "hollow_dead_star_bolt:38 hollow_constellation_snare:56 hollow_void_step:32 hollow_black_hole:64 hollow_meteor_swarm:66 hollow_singularity_lance:42 hollow_star_tether:46 "
+            + "hollow_eclipse:74 hollow_nova_collapse:56 hollow_starfall_beam:58 hollow_rift_gate:60 hollow_lens_ring:54 hollow_gravity_mine:62 hollow_constellation_seal:58 "
+            + "hollow_sun_nova:76 hollow_dark_corona:80 hollow_galactic_mending:72 hollow_crack_of_stars:64 wtree_elderroot_fist:40 wtree_rootbound_hold:58 wtree_moss_mantle:54 "
+            + "wtree_saplings_gift:58 wtree_year_ring_wall:66 wtree_river_cleave:48 wtree_skipping_slice:42 wtree_felling_blow:58 wtree_root_drag:56 wtree_canopy_rest:66 "
+            + "wtree_grove_without_axes:90 wtree_antler_charge:38 wtree_falling_bough:46 wtree_thornwood_volley:48 wtree_shoulder_falls:66 wtree_grudge_seed:58 wtree_taproot_eruption:78 "
+            + "wtree_crownfall:84 wtree_flood_of_ages:78 wtree_first_rain:84 wtree_ring_of_winter:84 totality_falling_phase:48 totality_shadow_dial:62 totality_sliver_shield:50 "
+            + "totality_between_two_lights:36 totality_corona_lash:42 totality_black_noon:56 totality_shard_rosary:50 totality_tide_tug:56 totality_bracelet_of_dusk:60 totality_sunspot_bloom:54 "
+            + "totality_noon_without_sun:90 totality_halfway_mirror:54 totality_moonrise_steps:58 totality_pale_tide_mending:66 totality_gilded_orrery:62 totality_the_moon_comes_down:74 totality_crownlight_sentence:76 "
+            + "totality_coronal_throne:84 totality_diamond_ring:70 totality_day_given_back:78 totality_two_skies_collide:84";
     public static final int MARKS = 4;
     private static final int BITS = 19, MASK = (1 << BITS) - 1;
 

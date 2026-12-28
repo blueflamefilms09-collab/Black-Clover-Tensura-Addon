@@ -4,6 +4,7 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 import static com.newuniverse.nusmp.vfx.client.follower.magic.FenrirAModels.*;
+import static com.newuniverse.nusmp.vfx.client.follower.magic.FenrirAModels2.*;
 
 /**
  * Nine of Fenrir's attacks: the five of Chain-Breaker's Rage and four more. Links of Gleipnir, the wolf's heads and paws, ice, crag and ghost wolves are solid ({@link FenrirAModels}, from Blender); breath, lightning and northern light are drawn.
@@ -319,24 +320,43 @@ final class FenrirAMoves {
     }
 
     // ------------------------------------------------------------------ Fang Storm
-    /** Six heads of the snow wolf chase each other round him, low over the ground, drawing fur of snow behind them; paws strike between them, the jaws snap one after the other, and the turf flies. */
-    private static void storm(MagicMesh m, float t) {
-        float in = smooth((t - 2.5f) / 5.5f), out = smooth((t - 32) / 9), spin = 0.155f * (t - 3) + 1.2f * smooth((t - 3) / 14) + 2.4f * smooth((t - 12) / 26), r = mix(1.3f, 2.95f, in) + 1.1f * out;
-        if (t > 2.5f && t < 42) for (int i = 0; i < 6; i++) {
-            float a = spin + i * TAU / 6, wave = sin(t * 0.33f + i * 2.1f), q = r + 0.30f * sin(i * 2.6f + t * 0.21f), y = 0.92f + 0.32f * wave + 0.25f * (i % 2), x = sin(a) * q, z = cos(a) * q, snap = frac((t - 8) / 8f + i / 6f), open = t < 7 ? 0.5f : snap < 0.72f ? 0.85f * smooth(snap / 0.5f) : 0.85f * (1 - clamp((snap - 0.72f) / 0.10f)), size = 0.74f * in * (1 + 0.15f * out), gone = Math.max(clamp(1 - (t - 2.5f) / 5), out);
-            for (int j = 0; j <= 6; j++) {                                                   // its body: a long pelt of snow that thins out behind and lashes
-                float p = j / 6f, g = a - 0.06f - p * 0.98f, w = q + 0.14f * sin(p * 7 - t * 0.7f + i) * p, h = 0.44f * size * (float) Math.pow(1 - p, 0.8) * (j == 0 ? 0.8f : 1) * (1 - gone * 0.8f) + 0.004f, Y = y * (1 - 0.35f * p) + 0.16f * sin(p * 6 - t * 0.6f + i) * p, v = (49 + 46 * (1 - p)) / 256f;
-                for (int c = 0; c < 6; c++) { float o = TAU * c / 5 + 0.3f, k = h * (1 + 0.22f * rnd(c % 5 + j * 5, i)), e = w + cos(o) * k; m.node(sin(g) * e, Y + sin(o) * k, cos(g) * e, (49 + 9 * c) / 256f, v, grey(0.80f + 0.24f * sin(o))); }
-            }
-            m.net(KIT_FENRIRA, false, 6);
-            beast(m, SNOW_HEAD, SNOW_JAW, x, y, z, a + PI / 2 + 0.10f, -0.06f + 0.12f * cos(t * 0.33f + i * 2.1f) + 0.2f * open, -0.16f, size, open, 0.4f * gone, SKY, gone);
-            if (snap >= 0.80f && snap < 0.98f && t > 7 && t < 34) { float e = (snap - 0.80f) / 0.18f; m.sprite(SPARK, true, x + fx * 1.3f * size, y - 0.15f, z + fz * 1.3f * size, 0.42f * (1 - e), i, alpha(WHITE, 1 - e)); }
-            float g = a + TAU / 12, w = q + 0.25f, hit = frac((t - 8) / 8f + i / 6f + 0.4f), px = sin(g) * w, pz = cos(g) * w, strike = hit < 0.5f ? 0.5f * smooth(hit / 0.5f) : 0.5f - 1.1f * smooth((hit - 0.5f) / 0.22f) + 0.6f * smooth((hit - 0.8f) / 0.2f);
-            turn(g + PI / 2, strike, -0.3f); if (i % 2 == 0) put(m, SNOW_PAW, px, 0.55f + 0.8f * strike, pz, 0.95f * in * (1 - out), 0.4f * gone, SKY, gone);
-            float dig = t < 8 || t > 33 ? 0 : clamp((hit - 0.62f) / 0.38f); if (dig > 0 && i % 2 == 0) debris(m, CLOD, i * 9 + (int) ((t - 8) / 8f + i / 6f + 0.4f), px, 0.05f, pz, 0.15f, 1.2f, 1.0f, 1.0f, 6, dig);
+    private static final float LEAP = 13;
+    /** Where wolf {@code i} of the pack is at a moment: {@link #qx} and its fellows are the middle of its chest; gives back how far it is through its leap, 0 to 1. Every second one is up while its neighbours touch down. */
+    private static float pack(int i, float t) {
+        float a = 0.155f * (t - 3) + 1.2f * smooth((t - 3) / 14) + 2.4f * smooth((t - 12) / 26) + i * TAU / 6, p = frac(t / LEAP + i * 0.5f + (i % 3) * 0.11f), r = mix(1.5f, 3.35f, smooth((t - 2.5f) / 5.5f)) + 1.1f * smooth((t - 32) / 9) + 0.18f * sin(i * 2.6f + t * 0.21f);
+        qx = sin(a) * r; qz = cos(a) * r; qy = 0.74f + (0.95f + 0.25f * (i % 3)) * 4 * p * (1 - p); return p;
+    }
+    private static float ex(float k) { return fx * k; }
+    private static float ez(float k) { return fz * k; }
+    private static float clampTo(float v, float most) { return Math.max(-most, Math.min(most, v)); }
+    /** One snow wolf, its chest at x y z: {@code look} turns its head to its left, {@code swing} brings its forelegs forward, {@code fold} bends them. */
+    private static void wolf(MagicMesh m, float x, float y, float z, float yaw, float pitch, float roll, float s, float look, float open, float swing, float fold, float hot, float gone) {
+        turn(yaw, pitch, roll); put(m, WOLF_TRUNK, x, y, z, s, hot, 0xFFF4F8FF, gone);
+        float hx = x + (ux * 0.60f + fx * 0.90f) * s, hy = y + (uy * 0.60f + fy * 0.90f) * s, hz = z + (uz * 0.60f + fz * 0.90f) * s;
+        for (int l = -1; l <= 1; l += 2) {
+            float g = swing + 0.22f * l, k = g - fold * (l < 0 ? 1 : 0.7f); turn(yaw, pitch, roll); float X = x + (sx * 0.25f * l + ux * -0.20f + fx * 0.10f) * s, Y = y + (sy * 0.25f * l + uy * -0.20f + fy * 0.10f) * s, Z = z + (sz * 0.25f * l + uz * -0.20f + fz * 0.10f) * s;
+            turn(yaw, pitch + g, roll); put(m, WOLF_ARM, X, Y, Z, s, hot, 0xFFF4F8FF, gone); X += (ux * -0.50f + fx * -0.05f) * s; Y += (uy * -0.50f + fy * -0.05f) * s; Z += (uz * -0.50f + fz * -0.05f) * s; turn(yaw, pitch + k, roll); put(m, WOLF_SHIN, X, Y, Z, s, hot, 0xFFF4F8FF, gone);
         }
-        for (int i = 0, n = m.some(16, 8); i < n; i++) { float a = i * 2.4f + spin * 0.9f, f = frac(t * 0.045f + rnd(i, 1)), q = 1.9f + 1.5f * rnd(i, 2) + 0.7f * f; puff(m, i, t, sin(a) * q, 0.15f + 0.7f * f, cos(a) * q, 0.25f + 0.35f * f, i % 3 == 0 ? DUST : FROST, 0.5f * in * (1 - out) * sin(PI * f)); }
-        if (t > 6 && t < 43) for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.4f, on = smooth((t - 7 - i) / 4) * (1 - smooth((t - 34) / 8)), b = a + 0.62f; furrow(m, sin(a) * 2.7f, cos(a) * 2.7f, sin(b) * 3.2f, cos(b) * 3.2f, 0.26f, on, i + 70); }
+        yaw += look; pitch = pitch * 0.4f + 0.35f * open - 0.12f; turn(yaw, pitch, roll); put(m, WOLF_HEAD, hx, hy, hz, s * 1.12f, hot, 0xFFF4F8FF, gone * gone * gone);
+        hx += (ux * -0.13f + fx * 0.10f) * s * 1.12f; hy += (uy * -0.13f + fy * 0.10f) * s * 1.12f; hz += (uz * -0.13f + fz * 0.10f) * s * 1.12f; turn(yaw, pitch - open, roll); put(m, WOLF_JAW, hx, hy, hz, s * 1.12f, hot, 0xFFF4F8FF, gone * gone * gone); turn(yaw, pitch, roll);
+    }
+
+    /** Six snow wolves leap round him one behind the other, some up while others touch down; each turns its head outward at the top of its leap and snaps. Behind the ribs they are not wolf any more but blown snow; where they land the turf flies. */
+    private static void storm(MagicMesh m, float t) {
+        float in = smooth((t - 2.5f) / 5.5f), out = smooth((t - 32) / 9), spin = 0.155f * (t - 3) + 1.2f * smooth((t - 3) / 14) + 2.4f * smooth((t - 12) / 26);
+        if (t > 2.5f && t < 42) for (int i = 0; i < 6; i++) {
+            float p = pack(i, t), x = qx, y = qy, z = qz; pack(i, t + 0.4f); float dx = qx - x, dy = qy - y, dz = qz - z, yaw = (float) Math.atan2(dx, dz), pitch = clampTo((float) Math.atan2(dy, len(dx, 0, dz)), 0.62f), s = 0.98f * (0.35f + 0.65f * in), gone = Math.max(clamp(1 - (t - 2.5f) / 5), out);
+            float bite = smooth((p - 0.22f) / 0.22f) * (1 - smooth((p - 0.66f) / 0.16f)), shut = clamp((p - 0.52f) / 0.07f), open = 0.12f + 0.72f * bite * (1 - shut), up = 4 * p * (1 - p);
+            wolf(m, x, y, z, yaw - 0.30f - 0.25f * bite, pitch, -0.14f, s, -0.75f * bite, open, mix(-0.45f, 1.15f, smooth((p - 0.12f) / 0.55f)) * (p > 0.9f ? 1 - 0.9f * smooth((p - 0.9f) / 0.1f) : 1), 1.5f * up * (1 - smooth((p - 0.35f) / 0.35f)), 0.24f + 0.4f * gone, gone);
+            if (shut > 0.9f && p < 0.72f && t > 7 && t < 34) { float e = (p - 0.58f) / 0.14f; m.sprite(SPARK, true, x + ex(1.7f) * s, y + 0.62f, z + ez(1.7f) * s, 0.5f * (1 - e), i, alpha(WHITE, 1 - e)); }
+            // behind the ribs: the haunch and the tail are snow that the wind pulls out along its way
+            float on = in * clamp((1 - out) * 2.2f);
+            for (int o = 0; o < 2; o++) { for (int j = 0; j <= 7; j++) { float f = j / 7f; pack(i, Math.max(2.5f, t - 0.35f - 4.2f * f)); m.point(qx, qy + 0.03f + 0.12f * sin(f * 6 - t * 0.7f + i) * f, qz, (o == 0 ? 0.42f : 0.30f) * s * (j == 0 ? 0.3f : 1 - 0.75f * f) + 0.02f, alpha(o == 0 ? 0xFF7F96CC : FROST, on * (1 - f * f) * (o == 0 ? 0.85f : 1))); } m.ribbon(o == 0 ? SMOKE : FLAME, false, 1.2f, t * 0.10f + i * 0.3f); }
+            for (int j = 0; j < 4; j++) { pack(i, Math.max(2.5f, t - 0.70f - 0.75f * j)); puff(m, i * 4 + j, t, qx + 0.10f * sin(j * 2.4f + i), qy - 0.02f + 0.08f * j * rnd(i, j), qz + 0.10f * cos(j * 2.4f + i), (0.46f - 0.075f * j) * s, j % 2 == 0 ? FROST : 0xFFB4C8EC, on * (0.95f - 0.18f * j)); }
+            float e = (p + 0.02f) / 0.42f; if (e < 1 && t > 7 && t < 36) { pack(i, t - p * LEAP); debris(m, CLOD, i * 9, qx, 0.05f, qz, 0.2f, 1.1f, 0.8f, 1.0f, 3, e); puff(m, i, t, qx, 0.2f, qz, 0.25f + 0.5f * e, DUST, 0.7f * (1 - e)); }
+        }
+        for (int i = 0, n = m.some(12, 6); i < n; i++) { float a = i * 2.4f + spin * 0.9f, f = frac(t * 0.045f + rnd(i, 1)), q = 2.0f + 1.6f * rnd(i, 2) + 0.7f * f; puff(m, i, t, sin(a) * q, 0.15f + 0.5f * f, cos(a) * q, 0.25f + 0.3f * f, i % 3 == 0 ? DUST : FROST, 0.5f * in * (1 - out) * sin(PI * f)); }
+        if (t > 6 && t < 43) for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.4f, on = smooth((t - 7 - i) / 4) * (1 - smooth((t - 34) / 8)), b = a + 0.62f; furrow(m, sin(a) * 2.9f, cos(a) * 2.9f, sin(b) * 3.4f, cos(b) * 3.4f, 0.26f, on, i + 70); }
         roll(m, t, 77, 0, 0, 1.5f, 3.6f, 0.8f, 12, (t - 33) / 10, FROST, 0.9f);
     }
 
