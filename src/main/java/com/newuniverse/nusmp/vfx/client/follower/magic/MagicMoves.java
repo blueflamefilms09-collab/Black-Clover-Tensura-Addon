@@ -14,7 +14,8 @@ public final class MagicMoves {
             EmberwingMoves.MOVES, FrostweaverMoves.MOVES, SunpetalMoves.MOVES, RavenshotMoves.MOVES, GraniteMoves.MOVES, FandanceMoves.MOVES, RuneboundMoves.MOVES,
             EmberAMoves.MOVES, FenrirAMoves.MOVES, FenrirBMoves.MOVES, GraceAMoves.MOVES, GraceBMoves.MOVES, ClockAMoves.MOVES,
             HollowAMoves.MOVES, HollowBMoves.MOVES, TreeAMoves.MOVES, TreeBMoves.MOVES, EclipseAMoves.MOVES, EclipseBMoves.MOVES,
-            PiercerAMoves.MOVES, PiercerBMoves.MOVES, DragonAMoves.MOVES, DragonBMoves.MOVES, BulwarkAMoves.MOVES, BulwarkBMoves.MOVES).forEach(ALL::addAll); }
+            PiercerAMoves.MOVES, PiercerBMoves.MOVES, DragonAMoves.MOVES, DragonBMoves.MOVES, BulwarkAMoves.MOVES, BulwarkBMoves.MOVES,
+            HarpoonerMoves.MOVES, StormcallerMoves.MOVES, VestalMoves.MOVES, JuggernautMoves.MOVES, RoninMoves.MOVES, ArtificerMoves.MOVES).forEach(ALL::addAll); }
 
     public static boolean has(String move) { return ALL.contains(move) || PartyMagic.has(move); }
     public static java.util.Set<String> all() { return ALL; }
@@ -52,7 +53,8 @@ public final class MagicMoves {
                     || EmberwingMoves.draw(move, m, t) || FrostweaverMoves.draw(move, m, t) || SunpetalMoves.draw(move, m, t) || RavenshotMoves.draw(move, m, t) || GraniteMoves.draw(move, m, t) || FandanceMoves.draw(move, m, t) || RuneboundMoves.draw(move, m, t)
                     || EmberAMoves.draw(move, m, t) || FenrirAMoves.draw(move, m, t) || FenrirBMoves.draw(move, m, t) || GraceAMoves.draw(move, m, t) || GraceBMoves.draw(move, m, t) || ClockAMoves.draw(move, m, t)
                     || HollowAMoves.draw(move, m, t) || HollowBMoves.draw(move, m, t) || TreeAMoves.draw(move, m, t) || TreeBMoves.draw(move, m, t) || EclipseAMoves.draw(move, m, t) || EclipseBMoves.draw(move, m, t)
-                    || PiercerAMoves.draw(move, m, t) || PiercerBMoves.draw(move, m, t) || DragonAMoves.draw(move, m, t) || DragonBMoves.draw(move, m, t) || BulwarkAMoves.draw(move, m, t) || BulwarkBMoves.draw(move, m, t); }
+                    || PiercerAMoves.draw(move, m, t) || PiercerBMoves.draw(move, m, t) || DragonAMoves.draw(move, m, t) || DragonBMoves.draw(move, m, t) || BulwarkAMoves.draw(move, m, t) || BulwarkBMoves.draw(move, m, t)
+                    || HarpoonerMoves.draw(move, m, t) || StormcallerMoves.draw(move, m, t) || VestalMoves.draw(move, m, t) || JuggernautMoves.draw(move, m, t) || RoninMoves.draw(move, m, t) || ArtificerMoves.draw(move, m, t); }
         }
         return true;
     }

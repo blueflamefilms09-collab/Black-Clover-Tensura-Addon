@@ -267,7 +267,15 @@ CHECKED in the game (run 52298548976, commit d0263da6a: unit, smoke and pictures
 Fixed after those pictures: a big cloud or smoke puff right at your eye now thins out (`MagicMesh.sprite`, all follower attacks; it filled the screen in The Highest Perch); Black Noon's ring stays dark until it sinks into the ground; the light in the Crack of Stars is a tall gold curtain over its slabs. The first two were seen fixed in the game (run 52301497793). The third too (run 52303916985, `followers_redo_in_game_6.jpg`). `FILM_DAY=1` gives the preview film the daylight of the game's test pictures.
 Changelog line: Six more follower attacks look better, among them the Crack of Stars and the Last Bulwark's golden dome.
 
-## 2026-12-28: the six SSSR followers, made and shown, NOT in the game yet
-- 60 attacks with their own new models and effects, 84 icons, 62 sounds and four repaired SSR attacks (Quarry Blow, Winter's Weave, Purple Vein, Cross-Stitch) are in `docs/owner/art/follower_rework/v3/magic/wip_sssr6/` (code, sheets, clips), `icons/gallery_9.*` and `v3/sounds/ogg_sssr6/`. Waiting for the owner's word.
-- When they go in: `MagicMesh.tex` is a `byte[]` and stops at 127, the six need textures up to 130. Make it a `short[]` in the same change, or Ronin and Artificer break.
-- Worst case per attack: 1200 quads for an Ultimate, 800 for the others, no memory per frame (checked with `check.sh` on all 64).
+## 2026-12-28: the six SSSR followers are in (owner: "Put it all in")
+NEW
+- Skills for Abyss Harpooner, Stormcaller Regent, Phoenix Vestal, Obsidian Juggernaut, Shadow Ronin and Starforge Artificer: 24 skills, 60 attacks, each with its own new model, effect and sound. Both Extras are passives; the attacks are in the Unique (7) and the Ultimate (3). Kits: `KitRowsSssr2`, texts `docs/owner/art/follower_rework/kits_sssr6.md`.
+- 84 icons (only the Unique, the Ultimate and their attacks move), 62 sounds (own, no ElevenLabs), six "...'s Gift" advancements in the Unlimited Gacha tab, a skill rule `animeMultiverseUse...` per skill (made by the registry), the shop knows their skills.
+- Damage elements: Harpooner water, Stormcaller lightning (weathercock wind), Vestal and Juggernaut fire (black pillars earth), Ronin darkness, Artificer fire (bull and poured night space, observatory light).
+REPLACED
+- The effects of Quarry Blow, Purple Vein (Granite Warden), Winter's Weave and Cross-Stitch (Frostweaver). Damage unchanged. No switch back to the earlier drawing of these four (only `followers.newEffects` = false).
+FIXED
+- `MagicMesh.tex` was a `byte[]` and could not go past texture 127: now a `short[]`. `SkillIconIndex.MAX_STYLED` 256 -> 512 (339 follower icons now; one too many switches them all off).
+COST: at most 1200 quads for an Ultimate attack, 800 for the others, no memory per frame, one effect packet per cast as before.
+TEST: `/skilltest`, `/gacha` tools as for the other followers; `[clientshot] [shot-looks]` shows these six.
+Models: scripts run in Blender (`<card>/kit/make_kit.py` and `kit.blend`), not modelled by hand in its window.

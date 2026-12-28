@@ -71,7 +71,17 @@ public final class FollowerFx {
             + "primordial_crescent_guard:54 primordial_pearl_fang:42 primordial_kindle_the_age:62 primordial_last_ember:74 primordial_true_shape:84 primordial_dead_crowns:76 primordial_age_coil:84 "
             + "bulwark_gate_slam:40 bulwark_bannerfall:58 bulwark_sigil_wall:54 bulwark_rubble_quake:50 bulwark_bash:38 bulwark_bannerstorm:62 bulwark_siege_breaker:54 "
             + "bulwark_rampart:62 bulwark_retaliation_pulse:50 bulwark_barricade_line:58 bulwark_guardians_vow:60 bulwark_shatter_ground:46 bulwark_siege_horn:52 bulwark_gate_sigil:72 "
-            + "bulwark_walls_challenge:74 bulwark_tide_pushback:76 bulwark_kneel_and_hold:76 bulwark_shadow_breaker:70";
+            + "bulwark_walls_challenge:74 bulwark_tide_pushback:76 bulwark_kneel_and_hold:76 bulwark_shadow_breaker:70 "
+            + "harpooner_krakens_anchor:92 harpooner_whalefall:88 harpooner_the_wreck_sails_again:80 harpooner_fathomtooth:46 harpooner_anglers_lamp:62 harpooner_drift_net:54 "
+            + "harpooner_diving_bell:56 harpooner_manta_ride:34 harpooner_reef_in_bloom:52 harpooner_hook_and_line:48 stormcaller_coronation_storm:96 stormcaller_thrown_by_hand:74 "
+            + "stormcaller_throne_of_weather:80 stormcaller_first_strike:42 stormcaller_a_cloud_each:50 stormcaller_kettledrum_march:50 stormcaller_gilded_cage:54 stormcaller_cloud_carriage:36 "
+            + "stormcaller_the_weathercock_turns:60 stormcaller_kite_and_key:46 vestal_house_call:56 vestal_burnt_offerings:46 vestal_temple_censer:62 vestal_burning_sleeves:42 "
+            + "vestal_lifted_by_the_shoulders:36 vestal_eggshell:56 vestal_sky_lanterns:56 vestal_ashes_sing_again:100 vestal_nest_of_a_thousand_years:84 vestal_seven_tail_feathers:78 "
+            + "juggernaut_glass_mountain_fist:94 juggernaut_curtain_of_fire_fountains:78 juggernaut_seven_black_pillars:82 juggernaut_kilnfist:42 juggernaut_aim_at_me:54 juggernaut_broken_shackles:52 "
+            + "juggernaut_blown_glass:58 juggernaut_red_river_road:38 juggernaut_thin_crust:50 juggernaut_lava_bomb:56 ronin_one_breath_one_cut:90 ronin_the_shadow_draws_too:84 "
+            + "ronin_thousand_gates:64 ronin_half_a_moon:40 ronin_tall_grass:60 ronin_the_shadow_leaves_first:32 ronin_the_mask_mends:52 ronin_five_cuts_one_sound:42 "
+            + "ronin_bamboo_waits:46 ronin_lilies_at_the_roadside:50 artificer_a_star_on_the_anvil:98 artificer_the_bull_steps_down:82 artificer_pour_the_night:80 artificer_struck_while_hot:40 "
+            + "artificer_lucky_iron:44 artificer_the_quenching_trough:58 artificer_drawn_wire:44 artificer_pocket_observatory:58 artificer_bellows_jump:36 artificer_big_tongs:50";
     public static final int MARKS = 4;
     private static final int BITS = 19, MASK = (1 << BITS) - 1;
 

@@ -35,7 +35,13 @@
   "ravenshot_",
   "granite_",
   "fandance_",
-  "runebound_"
+  "runebound_",
+  "harpooner_",
+  "stormcaller_",
+  "vestal_",
+  "juggernaut_",
+  "ronin_",
+  "artificer_"
  ],
  "skip": [
   "forbidden_magic",
