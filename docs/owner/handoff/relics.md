@@ -165,6 +165,7 @@
 - Looks only (damage, reach, ids unchanged). Old looks behind `vassalForms.classicKatanas` / Classic Looks. Efreeti's Kusarigama's chain and coal hang and swing (HangMath): NEW.
 - Scythes have their own first-person angle (the left hand JSON is y 180 minus the right, so the blade points inward).
 - Cost: at most 1381 quads a mesh, no server work; one hang rig per visible kusarigama (same as Rem's).
+- Tested on eacc91bbd: server smoke and client screenshot runs passed; all fifteen seen in first person, the chain hangs and swings in third. Not tested: left hand in game, multiplayer, attack swings.
 - History of the preview below.
 - `tools/weaponkit/poles3.py` (python-built, not Blender); pictures `relics_hammers/poles3_new.jpg`, `poles3_in_hand.jpg`. At most 1381 quads. Not in the game. Left alone: 199, 208 (Black Clover), 209, 210 (Calamity and Belial scythes: 210 is Djinn; 209 the owner liked as the scythe sample).
 - REDRAWN 2026-12-28 (owner: "the halberd ones need to actually have a halberd design", same for glaives; scythes "bent ... and twisted way too much"; hilts good): 196, 200, 201 on one real halberd head; 197, 202, 204 real glaive blades; 211 to 214 one smooth scythe arc. 198, 203, 205, 206, 207 unchanged (owner liked them).
