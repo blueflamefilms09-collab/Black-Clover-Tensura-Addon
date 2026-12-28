@@ -58,6 +58,7 @@ final class AvatarBase {
 
     static final int TRIES = 600;
     /** What is still seen to once everything stands: glass, seeds, lights, the fields, animals. Each once. */
+    private static final java.util.regex.Pattern WOODEN = java.util.regex.Pattern.compile("barrel|composter|gate|torches");
     private static final Goal[] AFTER = {Goal.CRAFT, Goal.FORAGE, Goal.COOK, Goal.CRAFT, Goal.BUILD, Goal.FARM, Goal.HERD, Goal.HERD};
 
     // ------------------------------------------------------------------ the plot
@@ -205,8 +206,28 @@ final class AvatarBase {
         }
         String wood = most(woods, "", 1, "minecraft:oak"), second = most(woods, wood, 96, "");
         String stone = most(stones, "", 1, "minecraft:cobblestone"), other = most(stones, stone, 64, "");
-        String wall = AvatarHouse.house(m.homeStyle) == AvatarHouse.KEEP ? stone : most(fine, "", 64, other.isEmpty() ? id(shaped(wood, "_planks")) : other);
+        String wall = AvatarHouse.house(m.homeStyle) == AvatarHouse.KEEP ? stone : most(fine, "", 64, other.isEmpty() || like(other, stone) ? id(shaped(wood, "_planks")) : other);      // walls stand out against the stone
         m.palette = new String[]{wood, wall, stone, second.isEmpty() ? stone.equals(wall) ? wood : stone : second};
+    }
+
+    private static boolean like(String a, String b) { return apart(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(a)).defaultBlockState(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse(b)).defaultBlockState()) < 0.12; }
+
+    /** Before the first stair of the roof: does it have enough of what it chose? If not, but enough of its wood or its stone, the whole roof is made of that. */
+    private static void roof(CloneEntity c, AvatarMind m, List<Part> plan) {
+        double need = 0;
+        for (int k = m.built; k < plan.size(); k++) if (plan.get(k).role() == Role.STAIR || plan.get(k).role() == Role.SLAB) need += cost(m, plan.get(k).role());
+        if (m.palette == null || carried(c, m.palette[ROOF]) >= need) return;
+        for (String other : new String[]{m.palette[STONE], m.palette[WOOD]}) if (carried(c, other) >= need) { m.palette[ROOF] = other; return; }
+    }
+
+    private static int carried(CloneEntity c, String kind) {
+        int n = 0;
+        for (int k = 0; k < c.inventory.getContainerSize(); k++) {
+            ItemStack s = c.inventory.getItem(k);
+            if (s.isEmpty() || c.getSlotFromId(k) != null) continue;
+            if (kind.equals(wood(s))) n += planks(s); else if (kind.equals(id(block(s)))) n += s.getCount();
+        }
+        return n;
     }
 
     private static String most(Map<String, Integer> all, String but, int least, String or) {
@@ -423,6 +444,7 @@ final class AvatarBase {
             int k = fix ? j.phase : m.built;
             if (k >= plan.size()) { if (!fix) finished(c, i, m, maker); return !fix; }
             Part p = plan.get(k);
+            if (!fix && p.role() == Role.STAIR && (k == 0 || plan.get(k - 1).role() != Role.STAIR) && plan.stream().limit(k).noneMatch(x -> x.role() == Role.STAIR)) roof(c, m, plan);
             int r = fix && !later(p.role()) ? NEXT : lay(c, level, m, j, maker, book, p, k < AvatarHouse.core(m.homeStyle), fix);
             if (r == WAIT) return true;
             if (r == STOP) return false;
@@ -440,6 +462,18 @@ final class AvatarBase {
         if (m.wished) return;                                                      // it speaks when the last lamp burns and the fields are sown
         BlockPos at = BlockPos.of(m.home);
         AvatarLife.say(maker, i, "home", "My %s is finished. Come and see it some time: %s %s %s.", AvatarHouse.NAMES[m.homeStyle], at.getX(), at.getY(), at.getZ());
+    }
+
+    /** Out of the cell it is to fill, one step to the side: a long step towards the house would put it behind its own wall again, for ever. */
+    private static boolean aside(CloneEntity c, ServerLevel level, BlockPos at) {
+        for (int dy : new int[]{0, -1, 1, -2, 2}) for (Direction d : Direction.Plane.HORIZONTAL) {
+            BlockPos b = at.relative(d).above(dy);
+            if (!AvatarHands.stand(level, b)) continue;
+            c.teleportTo(b.getX() + 0.5, b.getY(), b.getZ() + 0.5);
+            c.getNavigation().stop();
+            return true;
+        }
+        return false;
     }
 
     /** One part of the plan: {@link #NEXT} it is as it should be (or cannot be helped), {@link #LAID}, {@link #WAIT} it is at it, {@link #STOP} it lacks something ({@link Job#lack}) or cannot get there. */
@@ -506,7 +540,9 @@ final class AvatarBase {
         AvatarHands.face(c, at);
         if (!AvatarHands.place(c, level, maker, at, want)) {
             if (AvatarHands.spent(level)) return WAIT;
-            if (c.getBoundingBox().intersects(new net.minecraft.world.phys.AABB(at))) AvatarLife.climb(c, level, inside && !AvatarHouse.late(r) ? AvatarLife.world(m, 0, 1, 3) : AvatarLife.world(m, 0, 1, -4));      // it stood in its own way
+            if (c.getBoundingBox().intersects(new net.minecraft.world.phys.AABB(at))) {      // it stood in its own way
+                if (inside && !AvatarHouse.late(r)) AvatarLife.climb(c, level, AvatarLife.world(m, 0, 1, 3)); else if (!aside(c, level, at)) AvatarLife.climb(c, level, AvatarLife.world(m, 0, 1, -4));
+            }
             if (++j.wait <= 6) return WAIT;
             if (fix) j.bad.add(at.asLong());
             return NEXT;
@@ -535,14 +571,25 @@ final class AvatarBase {
         if (m.need(AvatarMind.Need.REST) < 4 && j.tired.getOrDefault(Goal.SLEEP, 0L) <= time) return Goal.SLEEP;
         if (m.need(AvatarMind.Need.FOOD) < 25 && AvatarLife.has(c, AvatarKit::edible)) return Goal.EAT;
         int[] have = have(c), need = need(m);
+        boolean stands = m.built >= AvatarHouse.plan(m.homeStyle).size();
+        if (stands && j.lack == null && j.step == 0 && have[0] < 32 && WOODEN.matcher(lacks(level, m)).find()) {      // the last wood went into the fence: one more trip for the gate, the barrels and the torches
+            j.step = 1;
+            j.fails = 0;
+            j.told = false;
+            j.lack = Kind.WOOD;
+        }
+        if (stands) need[0] = 48;
         if (j.lack != null) {
             int k = j.lack.ordinal(), enough = Math.min(need[k], k == 0 ? 160 : 128);
-            if (have[k] >= Math.max(8, enough) || !AvatarKit.hasRoom(c)) { j.lack = null; j.fails = 0; j.told = false; return Goal.BUILD; }
+            // enough, or no more to be found just now: it builds on with what it has
+            if (have[k] >= Math.max(8, enough) || !AvatarKit.hasRoom(c) || j.told && j.fails >= 3 && have[k] >= j.had + 24) { j.lack = null; j.fails = 0; j.told = false; return Goal.BUILD; }
             boolean pick = AvatarLife.has(c, s -> s.getItem() instanceof PickaxeItem) || c.getMainHandItem().getItem() instanceof PickaxeItem, axe = AvatarLife.has(c, s -> s.getItem() instanceof AxeItem) || c.getMainHandItem().getItem() instanceof AxeItem;
             if (!j.told) {
                 j.told = true;
+                j.had = have[k];
                 AvatarLife.tell(maker, i, "fetch", k == 0 ? "I am short of wood, about %s planks. I will go and fell some trees." : "I am short of stone, about %s blocks. I will go and dig some.", need[k] - have[k]);
             }
+            if (stands && j.fails >= 5) { j.lack = null; j.fails = 0; j.told = false; return next(c, level, i, m, j, maker); }      // not worth waiting for
             if (j.fails >= 10) {                                                      // it has looked everywhere: it waits a while, and says so
                 j.fails = 0;
                 j.planAt = time + 1200;

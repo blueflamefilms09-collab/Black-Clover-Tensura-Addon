@@ -73,6 +73,10 @@ final class AvatarLife {
     /** What one avatar is busy with. Kept by avatar, not by body: a trip through a portal gives it a new body. */
     static final class Job {
         Goal goal;
+        /** What it carried when it set out for more. */
+        int had;
+        /** Its work is done look by look from outside (admin, self-test): its own thinking keeps off the goal. */
+        boolean led;
         int phase, age, stuck, digging, wait, count;
         double best;
         BlockPos at, spot, heading;
@@ -226,6 +230,7 @@ final class AvatarLife {
             if (giver != null) { m.please(3); say(giver, i, "gift", "For me? Thank you."); }
         }
         AvatarBase.shut(c, level, j);
+        if (j.led) return;
         if (j.goal == null) {
             if (level.getGameTime() < j.planAt) return;
             if (i.order == AvatarRecords.Order.BASE) {
@@ -480,6 +485,8 @@ final class AvatarLife {
     static int trial(CloneEntity c, AvatarRoster.Individual i, ServerPlayer maker, Goal g, int looks, java.util.function.BooleanSupplier over) {
         Job j = job(i);
         j.start(g);
+        j.led = true;
+        try {
         for (int n = 0; n < looks && c.isAlive() && !over.getAsBoolean(); n++) {
             AvatarHands.fresh();
             j.age++;
@@ -488,6 +495,7 @@ final class AvatarLife {
             if (!on) j.start(g);
             for (int k = 0; k < 10 && c.isAlive(); k++) { c.tickCount++; c.tick(); if (c.fishing != null) c.fishing.tick(); }
         }
+        } finally { j.led = false; }
         int came = j.count;
         j.goal = null;
         return came;
@@ -586,11 +594,21 @@ final class AvatarLife {
         j.doing = "felling trees";
         switch (j.phase) {
             case 0 -> {
-                if (j.search == null) j.search = new Search(c.blockPosition(), 2, 1, s -> s.is(BlockTags.LOGS));
+                if (j.search == null) j.search = new Search(c.blockPosition(), 2, 1, s -> s.is(BlockTags.LOGS), AvatarLife::tree);
                 if (!j.search.step(level)) return true;
                 for (BlockPos p : j.search.found) if (!j.bad.contains(p.asLong()) && tree(level, p)) { j.at = p; break; }
-                if (j.at == null) { stroll(c, level, j); return false; }
+                if (j.at == null) {
+                    j.spot = stroll(c, level, j);
+                    if (j.lack == null || j.spot == null) return false;
+                    j.phase = 9;
+                    return true;
+                }
                 j.phase = 1;
+            }
+            case 9 -> {                                                             // none here: it walks on in one direction, out through its gate, and looks again there
+                j.doing = "looking for trees";
+                if (go(c, level, j, j.spot, 4)) return false;
+                if (lost(j)) { j.way = Double.NaN; return false; }
             }
             case 1 -> {
                 if (!go(c, level, j, j.at, 3.2)) {
@@ -640,11 +658,13 @@ final class AvatarLife {
     }
 
     /** Nothing here: a walk to somewhere else, so the next look sees other ground. */
-    private static void stroll(CloneEntity c, ServerLevel level, Job j) {
-        if (j.lack == null || Double.isNaN(j.way) || c.getRandom().nextInt(5) == 0) j.way = c.getRandom().nextDouble() * Math.PI * 2;      // one who needs something goes on in one direction
+    private static BlockPos stroll(CloneEntity c, ServerLevel level, Job j) {
+        if (j.lack == null || Double.isNaN(j.way) || c.getRandom().nextInt(12) == 0) j.way = c.getRandom().nextDouble() * Math.PI * 2;      // one who needs something goes on in one direction
         double a = j.way;
         BlockPos to = AvatarHands.surface(level, Mth(c.getX() + Math.cos(a) * 20), Mth(c.getZ() + Math.sin(a) * 20));
-        if (to != null && level.getFluidState(to.below()).isEmpty()) walk(c, to, 1); else j.way = Double.NaN;
+        if (to != null && level.getFluidState(to.below()).isEmpty()) { walk(c, to, 1); return to; }
+        j.way = Double.NaN;
+        return null;
     }
 
     // ------------------------------------------------------------------ mining

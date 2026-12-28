@@ -854,7 +854,7 @@ public final class ClientShot {
             }
             case 1911 -> {
                 avatarScene(mc, p, sp -> {
-                    if (fxStep > 0) for (int n = 0; n < (fxStep == 1 ? 2 : 8); n++) { baseBag(sp, fx); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "avatarpath admin hurry @s 1"); }
+                    if (fxStep > 0) for (int n = 0; n < (fxStep == 1 ? 2 : 8); n++) { bagAgain(sp, fx); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "avatarpath admin hurry @s 1"); }
                     say("avatar base " + fx + ": " + com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.lifeOf(SHOWN.get(0)));
                     var home = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.homeOf(SHOWN.get(0));
                     if (home == null) return;
@@ -871,7 +871,7 @@ public final class ClientShot {
             }
             case 1912 -> {
                 shot(mc, "avatarbase_" + fx + "_" + fxStep);
-                fxStep = fx == 0 || fxStep == 2 ? fxStep + 1 : 2;                             // the first from bare ground on, the others when they stand
+                fxStep = fx > 0 && fxStep == 0 ? 2 : fxStep + 1;                             // the first from bare ground on, the others when they stand
                 stage = fxStep <= 3 ? 1911 : ++fx < 5 ? 1910 : 1913;
                 wait = 20;
             }
@@ -1280,15 +1280,28 @@ public final class ClientShot {
         say("avatar base " + kind + ": no ground suits it");
     }
 
+    /** A fresh bag before each two minutes: what is left of the last ones filled every slot, and the hoe and the coal found no room. */
+    private static void bagAgain(net.minecraft.server.level.ServerPlayer sp, int kind) {
+        var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(0));
+        if (body == null) return;
+        int free = 0;
+        for (int n = 0; n < body.inventory.getContainerSize(); n++) if (body.inventory.getItem(n).isEmpty()) free++;
+        say("avatar base " + kind + " bag: " + free + " of " + body.inventory.getContainerSize() + " slots free, hoe " + body.inventory.countItem(net.minecraft.world.item.Items.IRON_HOE) + ", seeds " + body.inventory.countItem(net.minecraft.world.item.Items.WHEAT_SEEDS)
+                + ", coal " + body.inventory.countItem(net.minecraft.world.item.Items.COAL));
+        body.inventory.clearContent();
+        baseBag(sp, kind);
+    }
+
     private static void baseBag(net.minecraft.server.level.ServerPlayer sp, int kind) {
         var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(0));
         if (body == null) return;
-        var i = new Object() { void put(net.minecraft.world.level.ItemLike w, int n) { if (body.inventory.countItem(w.asItem()) < n) body.inventory.addItem(new net.minecraft.world.item.ItemStack(w, n)); } };
+        var i = new Object() { void put(net.minecraft.world.level.ItemLike w, int n) { if (body.inventory.countItem(w.asItem()) < n) body.inventory.addItem(new net.minecraft.world.item.ItemStack(w, Math.min(64, n))); } };
         net.minecraft.world.item.Item[][] all = {{net.minecraft.world.item.Items.OAK_LOG, net.minecraft.world.item.Items.COBBLESTONE, net.minecraft.world.item.Items.MOSSY_COBBLESTONE},
                 {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.BRICKS, net.minecraft.world.item.Items.WHITE_TERRACOTTA}, {net.minecraft.world.item.Items.DARK_OAK_LOG, net.minecraft.world.item.Items.STONE_BRICKS, net.minecraft.world.item.Items.CALCITE},
                 {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.STONE_BRICKS, net.minecraft.world.item.Items.CRACKED_STONE_BRICKS}, {net.minecraft.world.item.Items.CHERRY_LOG, net.minecraft.world.item.Items.DEEPSLATE_TILES, net.minecraft.world.item.Items.CALCITE}};
-        for (int n = 0; n < 3; n++) { i.put(all[kind][0], 64); i.put(all[kind][1], 64); }
+        for (int n = 1; n <= 4; n++) for (int k = 0; k < 2; k++) if (body.inventory.countItem(all[kind][k]) < n * 64) i.put(all[kind][k], n * 64);
         i.put(all[kind][2], 64);
+        if (kind > 0) i.put(all[kind][2], 128);
         i.put(net.minecraft.world.item.Items.DIRT, 64);
         i.put(net.minecraft.world.item.Items.GLASS, 24);
         i.put(net.minecraft.world.item.Items.COAL, 16);

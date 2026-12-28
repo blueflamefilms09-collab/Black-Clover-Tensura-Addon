@@ -203,7 +203,7 @@ public final class AvatarHouse {
         y.put(0, 1, z0, Role.GATE, Direction.NORTH);
         for (int[] at : new int[][]{{-w, z0}, {w, z0}, {-w, z1}, {w, z1}, {-1, z0}, {1, z0}, {-w, 2}, {w, 2}, {-5, z0}, {5, z0}, {0, z1}, {-w, -2}, {w, -3}, {-w, 6}, {w, 6}, {-5, z1}, {5, z1}}) {
             y.put(at[0], 1, at[1], Role.POST);                                       // two high: over a single block animals and monsters would climb the fence
-            y.put(at[0], 2, at[1], Role.POST);
+            y.put(at[0], 2, at[1], at[1] == z0 && Math.abs(at[0]) == 1 ? Role.POST : Role.RAIL);       // two pillars at the gate, slim posts elsewhere
             y.put(at[0], 3, at[1], Role.LAMP);
         }
         y.put(2, 1, -2, Role.LAMP);

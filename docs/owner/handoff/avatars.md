@@ -380,10 +380,12 @@ Damage, costs, cooldowns, every id and every saved avatar. Old saved weapons rea
 
 ### COST (worst case)
 - "Build me a base" can be asked once in 3 seconds per avatar.
+- Fixed on the way: an avatar no longer jumps back behind its own wall when it stands in the cell it has to fill (the keep and the longhouse stopped at 71 to 95 %); its own log posts no longer hide the trees behind the house; without trees near it walks on in one direction, out through its gate; it builds on with what it found when there is no more; one last trip for the gate, the barrels and the torches; `/avatarpath admin hurry` no longer breaks off when the avatar's own head is on.
+- Looks: one material for the whole roof, walls that stand out against the stone, slim lamp posts with two pillars at the gate.
 - One avatar places at most 8 blocks per half second (3 by default) and reads about 200; all avatars together stay under the old cap of 8 changes per server tick, and stop when a tick takes over 45 ms. A request looks at no more than 600 spots, once. At most 1,250 parts a plan, 4 animals a pen. No new entities, packets or redstone.
 
 ### TESTS
-`AvatarMindTest.homesteadsAreOneCompactPlot`; smoke `avatarpath.base` (all five designs on uneven ground in two sets of materials, fields sown, a sheep in the pen, saved and read back; the first one fells its trees and digs its stone itself; 12 of 12 local runs, 60 bases) and `avatarpath.free`; pictures `[shot-avatarbase]`.
+`AvatarMindTest.homesteadsAreOneCompactPlot`; smoke `avatarpath.base` (all five designs on uneven ground in two sets of materials, fields sown, a sheep in the pen, saved and read back; the first one starts short of wood and stone and is built to the end with no help; 16 of 16 local runs, 80 bases; in the real client one avatar built all five in a row, twice) and `avatarpath.free`; pictures `[shot-avatarbase]`.
 
 ### CAVEATS
 - The designs were drawn by code (block plans), not in Blockbench.
