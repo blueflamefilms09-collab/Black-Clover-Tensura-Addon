@@ -776,7 +776,7 @@ public final class ClientShot {
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 2605; wait = 14;
             }
             case 2605 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 2606; wait = 6; }
-            case 2606 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_back"); if (List.of("spade_war_coat", "diamond_mage_coat", "julius_robe").contains(ROBE_WORN[themeShot])) { mc.options.keyUp.setDown(true); stage = 2608; } else if (++themeShot < ROBE_WORN.length) stage = 2604; else { mc.options.hideGui = false; mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p)); stage = 2607; } wait = 14; }
+            case 2606 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_back"); if (List.of("spade_war_coat", "diamond_mage_coat", "julius_robe", "lucifero").contains(ROBE_WORN[themeShot])) { mc.options.keyUp.setDown(true); stage = 2608; } else if (++themeShot < ROBE_WORN.length) stage = 2604; else { mc.options.hideGui = false; mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p)); stage = 2607; } wait = 14; }
             case 2608 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_walks"); mc.options.keyUp.setDown(false); themeShot++; stage = 2604; wait = 10; }
             case 2607 -> { shot(mc, "robe_z_inventory"); stage = 99; wait = 10; }
             case 2700 -> {      // the players' own cloaks on stands, on the player with and without armour, and the Cloak Table (commit token [shot-cloaks])
@@ -1635,8 +1635,8 @@ public final class ClientShot {
     /** Four follower armours on stands before the camera; past the last: the seven of before, then two on the young (one with the enchantment shine). */
     /** Four stands a picture: the robes with the hood up and down, then the older armours of other series beside plain diamond armour. */
     private static final String[][] ROBE_STANDS = {{"magic_knight_robe_junior", "magic_knight_robe_junior!", "magic_knight_robe_senior", "magic_knight_robe_senior!"},
-            {"heart_kingdom_uniform", "diamond_mage_coat", "spade_war_coat", "devil_bound_coat"}, {"devil_bound_coat!", "julius_robe", "black_bull_robe", "diamond"}};
-    private static final String[] ROBE_WORN = {"magic_knight_robe_junior", "magic_knight_robe_senior", "heart_kingdom_uniform", "diamond_mage_coat", "spade_war_coat", "julius_robe", "devil_bound_coat", "devil_bound_coat"};
+            {"heart_kingdom_uniform", "diamond_mage_coat", "spade_war_coat", "devil_bound_coat"}, {"devil_bound_coat!", "julius_robe", "black_bull_robe", "lucifero"}};
+    private static final String[] ROBE_WORN = {"magic_knight_robe_junior", "magic_knight_robe_senior", "heart_kingdom_uniform", "diamond_mage_coat", "spade_war_coat", "julius_robe", "lucifero", "lucifero"};
 
     /** The piece (0 helmet .. 3 boots) whose material has this worn layer, whatever the item is called; air if the set has none. */
     private static net.minecraft.world.item.Item robePiece(String layer, int piece) {

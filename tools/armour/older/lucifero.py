@@ -1,5 +1,5 @@
 """Lucifero's armour as the series draws him (owner, 2026-12-28: "Start on Lucifero's armour while that builds"): pale skin with dark creases that burst from the chest, pointed shoulders and elbows, four ringed horns,
-long white hair, black nails, a torn black waistcloth and four bat wings. PICTURES ONLY until the owner says yes. `python3 -B tools/armour/older/lucifero.py <out.jpg> [picture of today's look]`"""
+long white hair, black nails, a torn black waistcloth and four bat wings. In the mod since 7.88.0, with the wings (tools/armour/build_robes.py). `python3 -B tools/armour/older/lucifero.py <out.jpg> [picture of today's look]`"""
 import tempfile
 from kit import *
 MATS = {"p": ramp("#dcd6d0", .55), "l": ramp("#ada29d", .5), "s": ramp("#857b7c", .6), "z": ramp("#2a252b", 1.1), "a": ramp("#17141b", 1.5), "c": ramp("#2c2735", 1.2), "m": ramp("#4a3f5e", .9), "o": ramp("#3a3340", 1), "w": ramp("#ebe8ec", .6), "v": ramp("#b9b4c2", .7), "x": ramp("#0b0a0e", 1)}

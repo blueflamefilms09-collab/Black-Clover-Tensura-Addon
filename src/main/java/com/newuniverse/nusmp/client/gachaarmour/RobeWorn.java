@@ -18,14 +18,14 @@ import java.util.Map;
 
 /**
  * The Magic Knight robes as the series has them (7.86.0), the same on players, mobs and armour stands. The robes are GeckoLib items, and GeckoLib hands an armour model no buffer, so this one takes
- * its own. The hood hangs down the back until the set's head piece is worn. At most about 45 cubes for a whole set; one model per piece, kept. Client only.
+ * its own. Lucifero's armour (an ordinary armour item) is drawn here too. The hood hangs down the back until the set's head piece is worn. At most about 45 cubes for a whole set; one model per piece, kept. Client only.
  */
 public final class RobeWorn extends HumanoidModel<LivingEntity> {
     private static final Map<String, RobeWorn> MODELS = new HashMap<>();
 
     private final RenderType cloth;
     private HumanoidModel<?> posed;
-    private boolean shiny;
+    private boolean shiny, drawn;
 
     private RobeWorn(ModelPart root, ResourceLocation texture) {
         super(root);
@@ -45,12 +45,15 @@ public final class RobeWorn extends HumanoidModel<LivingEntity> {
         }
         m.posed = original;
         m.shiny = stack.hasFoil();
+        m.drawn = false;
         return m;
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public void renderToBuffer(PoseStack pose, VertexConsumer none, int light, int overlay, int colour) {
+        if (drawn) return;                                                             // the game asks an ordinary armour item again for its glint and its trim: both are done or do not fit
+        drawn = true;
         if (posed != null) ((HumanoidModel<LivingEntity>) posed).copyPropertiesTo(this);
         rightLeg.visible = leftLeg.visible = true;                                     // the lower back of a long robe hangs from the legs, but belongs to the chest piece
         var buffers = Minecraft.getInstance().renderBuffers().bufferSource();

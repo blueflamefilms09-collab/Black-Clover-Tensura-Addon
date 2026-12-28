@@ -145,11 +145,11 @@ Pictures: `docs/previews/cloaks/screen_1.jpg`, `screen_2.jpg` (the screen), `sam
 - **Still the owner's to decide:** what a cloak gives. Proposal: looks only, worn over the chest armour you have, so nobody has to give up a set bonus.
 - **Cost to run:** no ticks; one small packet a cloak sewn; at most 70 boxes a wearer; each design's picture is made once and the 64 used last are kept.
 
-### Lucifero (owner: "Start on Lucifero's armour while that builds", 2026-12-28; PICTURES ONLY, not built before the owner's yes)
+### Lucifero (owner: "Start on Lucifero's armour while that builds", 2026-12-28; built in 7.88.0, owner: "Build with wings")
 
-Before and after: `docs/previews/armour/lucifero.jpg`. Made by script (`tools/armour/older/lucifero.py`), not in Blender or Blockbench. Nothing in the mod changed.
+Before and after: `docs/previews/armour/lucifero.jpg`. Made by script (`tools/armour/older/lucifero.py`), not in Blender or Blockbench. Cost: about 65 boxes a whole set, no packet, no tick work.
 
 - Drawn from the owner's own reference picture of him (manga) and the English wiki's text (read through search): pale skin with dark creases that burst from the chest, pointed shoulders and elbows, four ringed horns, long white hair, pointed ears, black nails, a torn black waistcloth, four bat wings.
 - Helmet: horns, hair, ears (the face stays free). Chest: skin, spikes, wings. Leggings: the torn cloth. Boots: feet with black nails.
 - Left out: the third eye and the thicker horns, which he only has in his stronger form.
-- Open: with or without the wings.
+- The wings are folded, so they stay out of the way; the version without them is still in the script.

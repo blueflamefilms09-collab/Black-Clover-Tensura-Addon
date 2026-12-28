@@ -4,7 +4,7 @@ docs/owner/art/robe_icons_v1. Java side: item/RobeItem.Kind, item/NUItems, item/
 import json, os, shutil, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(H, "..", "..")); sys.path[:0] = [os.path.join(H, "older"), os.path.join(R, "tools/npc_skin_kit"), os.path.join(R, "tools/npc_redo")]
 from kit import hood
-import kingdoms, squads
+import kingdoms, lucifero, squads
 from make_gacha_armour_item_icons import icon, PIECES
 from to_game import convert
 from PIL import Image
@@ -56,6 +56,21 @@ def cloth_icon(a, rows, trim, wear="tb"):
     return im
 
 
+LUCIFERO = {"helmet": [".a..........a.", "ao..........oa", "oa..a....a..ao", "ao..oa..ao..oa", ".oa.ao..oa.ao.", "..aowwwwwwoa..", "..wwwwwwwwww..", "..wwvwwwwvww..", "..wvw....wvw..", "..wv......vw..", "..ww......ww..", "..vw......wv..", "..wv......vw..", "...w......w..."],
+            "leggings": ["..aaaaaaaaaa..", "..aacaaaacaa..", "..aaacaacaaa..", "..aacaaaacaa..", "..aaaaaaaaaa..", "..acaa..aaca..", "..aaza..azaa..", "..apaa..aapa..", "..lpap..papl..", "..plpp..pplp..", "..plpp..pplp..", "..pplp..plpp..", "..pppp..pppp..", ".............."],
+            "boots": [".............."] * 3 + ["..pppp..pppp..", "..lppl..lppl..", "..plpp..pplp..", "..plpp..pplp..", "..pppp..pppp..", ".ppppp..ppppp.", "pppplp..plpppp", "zpzpzp..pzpzpz"] + [".............."] * 3}
+
+
+def drawn(a, rows):
+    """An icon drawn by hand, lit from the left, with the dark outline of the others."""
+    im = Image.new("RGBA", (16, 16)); on = {(x + 1, y + 1): c for y, r in enumerate(rows) for x, c in enumerate(r) if c != "."}
+    for (x, y), c in on.items():
+        im.putpixel((x, y), (*a.mats[c][3 if (x - 1, y) not in on else 1 if (x + 1, y) not in on else 2], 255))
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if q not in on: im.putpixel(q, (18, 14, 24, 255))
+    return im
+
+
 def main():
     lang = {"tooltip.anime_multiverse.robe.hood": "Pulls the robe's hood up", "tooltip.anime_multiverse.robe.no_hood": "This robe has no hood: shows nothing when worn"}; tmp = tempfile.mkdtemp(); ids = []; kept = os.path.join(R, "docs/owner/art/robe_icons_v1"); os.makedirs(kept, exist_ok=True)
     for name, title, make, up in squads.SQUADS + squads.HEROES + kingdoms.KINGDOMS:
@@ -75,6 +90,12 @@ def main():
             write(f"{D}/anime_multiverse/recipe/{i}.json", {"type": "minecraft:crafting_shaped", "category": "equipment", "key": {"M": {"item": "minecraft:" + cloth}, "T": {"item": middle}}, "pattern": SHAPES[k], "result": {"id": M + i, "count": 1}})
     for k, t in enumerate(("head", "chest", "leg", "foot")):
         f = f"{D}/minecraft/tags/item/{t}_armor.json"; d = json.load(open(f)); d["values"] += [M + i + ENDS[k] for i in ids if M + i + ENDS[k] not in d["values"]]; write(f, d)
+    a, src, png = lucifero.lucifero(), os.path.join(tmp, "class_lucifero.geo.json"), f"{A}/textures/entity/gacha/class_lucifero_armour.png"          # Lucifero's armour: a boss drop with its own items, only the look comes from here
+    a.save(src[:-9]); a.img.save(png, optimize=True); convert(src, f"{A}/gacha_armour/class_lucifero.geo.json")
+    for (_, bones), end in zip(PIECES, ("helmet", "chestplate", "leggings", "boots")):
+        pic = f"{A}/textures/item/lucifero_{end}.png"
+        if not os.path.exists(f"{kept}/lucifero_{end}.png"): shutil.copy(pic, kept)
+        (drawn(a, LUCIFERO[end]) if end in LUCIFERO else icon("lucifero", bones, src, png)).save(pic, optimize=True)
     nine, eight = ids[:9], ids[9:17]; have = lambda i: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": M + i}]}}
     for key, parent, icon_, frame, xp, crit, any_, name, said in (
             ("robe_first", "joined", "black_bull_robe", "task", 20, nine, True, "One of Us", '"Wear it and you are one of us. Now surpass your limits." Get the robe of any Magic Knight squad.'),

@@ -60,7 +60,7 @@ public class RobeItem extends ArmorItem implements GeoItem {
     /** With the numbers the older robes already have in the config. */
     public enum Extra { GUARD, COST, COOLDOWN, REGEN, RECOIL, SPEED, HASTE, FIRE }
 
-    /** Set by the client's setting {@code robes.squadLook}: the eleven older sets look as in the series. The robes added with 7.86.0 have no other look. */
+    /** Set by the client's setting {@code robes.squadLook}: the eleven older sets and Lucifero's armour look as in the series. The robes added with 7.86.0 have no other look. */
     public static volatile boolean newLooks = true;
 
     /** Drawn by client/gachaarmour/RobeWorn on players, mobs and armour stands alike. */
