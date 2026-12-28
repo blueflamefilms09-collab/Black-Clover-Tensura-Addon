@@ -34,6 +34,7 @@ public final class KitSelfTests {
         SelfTests.register("skill.kit.fx", KitSelfTests::effects);
         SelfTests.register("skill.kit.tree", KitSelfTests::tree);
         SelfTests.register("skill.kit.ready", KitSelfTests::ready);
+        SelfTests.register("skill.kit.damage", KitSelfTests::damage);
     }
 
     /** Every move with an effect of its own names a real move, fits its packet (move, length, caster, all four marks) and has its file in the jar. */
@@ -87,6 +88,44 @@ public final class KitSelfTests {
             f.discard();
         }
         return Result.ok(KitCatalog.ALL.size() + " followers can be called, hold their kit and take a ward");
+    }
+
+    /** Every move with damage takes health from what the follower fights, also from a creature that is no monster and right after another hit; and every card can be called and has a hit of its own. */
+    private static Result damage(MinecraftServer server) {
+        var level = server.overworld();
+        var cards = com.newuniverse.nusmp.gacha.GachaCards.ALL;
+        for (int i = 0; i < cards.size(); i++) {
+            var f = com.newuniverse.nusmp.gacha.GachaEntities.FOLLOWER.get().create(level);
+            if (f == null || com.newuniverse.nusmp.gacha.GachaCards.isWip(i)) return Result.fail(cards.get(i).id() + " cannot be called");
+            f.setup(java.util.UUID.randomUUID(), i, 0, 10000);
+            double hit = f.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+            f.discard();
+            if (hit < 20) return Result.fail(cards.get(i).id() + " hits for " + hit);
+        }
+        var at = level.getSharedSpawnPos().atY(level.getMaxBuildHeight() - 30);
+        if (!level.hasChunksAt(at.offset(-16, 0, -16), at.offset(16, 0, 16))) return Result.ok("spawn is not loaded");
+        var caster = com.newuniverse.nusmp.gacha.GachaEntities.FOLLOWER.get().create(level);
+        var foe = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(level);
+        if (caster == null || foe == null) return Result.fail("no follower or no golem");
+        caster.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
+        foe.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 2.5, 0, 0);
+        int moves = 0;
+        java.util.List<String> bad = new java.util.ArrayList<>();
+        try {
+            if (!level.addFreshEntity(foe)) return Result.fail("the golem did not join the world");
+            for (Kit k : KitCatalog.ALL) for (Row r : k.rows()) for (var a : r.actives()) {
+                if (!a.damaging()) continue;
+                foe.setHealth(foe.getMaxHealth());
+                float before = foe.getHealth();
+                KitEngine.cast(a, caster, null, foe, 4.0, 1.0, 0.0, null, false, k.rgb());
+                if (!(foe.getHealth() < before)) bad.add(a.id());
+                moves++;
+            }
+        } finally {
+            foe.discard();
+            caster.discard();
+        }
+        return bad.isEmpty() ? Result.ok(cards.size() + " cards can be called, " + moves + " moves take health") : Result.fail(bad.size() + " of " + moves + " moves take no health: " + bad);
     }
 
     private static Result run(MinecraftServer server) {

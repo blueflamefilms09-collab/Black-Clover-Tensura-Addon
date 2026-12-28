@@ -38,7 +38,7 @@ final class KitRowsSr2 {
                         a("hearthguard_mind_the_door", "Mind the Door", "They run at the foe behind a burning house door: whoever stands in the way is thrown aside.", DASH, 90, 170)
                                 .reach(6, 1.6).hurt(0.9, 4).shove(1.0).shape("FIRE_BURST"),
                         a("hearthguard_chimney_smoke", "Chimney Smoke", "A chimney rises where they aim, and its thick smoke blinds every foe round it.", CONTROL, 140, 320)
-                                .reach(10, 5).foe(BLIND, 50, 0).shape("SMOKE_FX1"),
+                                .reach(10, 5).hurt(0.5, 8).foe(BLIND, 50, 0).shape("SMOKE_FX1"),
                         a("hearthguard_red_poker", "Red Poker", "A long red-hot poker stabs out along a line and leaves a burning stripe.", LINE, 120, 130)
                                 .reach(9, 1.2).hurt(1.2, 5).foe(BURN, 60, 0).shape("FIRE_SPEAR"),
                         a("hearthguard_fireside_stand", "Fireside Stand", "The big one: they plant the hearth and a whole fireside grows round them. Friends within five blocks get absorption hearts and Resistance II for ten seconds.", GUARD, 300, 600)
@@ -64,7 +64,7 @@ final class KitRowsSr2 {
                 List.of(a("thornbow_three_wild_roses", "Three Wild Roses", "Three arrows look for up to three foes, and a white wild rose opens where each one lands.", VOLLEY, 140, 160)
                                 .reach(14, 0).hurt(0.8, 3).shape("BLOOM_STRIKE"),
                         a("thornbow_snare_root", "Snare Root", "Loops of root close round the feet of every foe near the spot they aim at.", CONTROL, 130, 260)
-                                .reach(14, 4).foe(SLOW, 70, 2).shape("TREE_ROOTS"),
+                                .reach(14, 4).hurt(0.5, 8).foe(SLOW, 70, 2).shape("TREE_ROOTS"),
                         a("thornbow_hedge_gap", "Hedge Gap", "A hedge opens in front of them, they slip through, and the leaves cut whoever stands in the way.", DASH, 90, 150)
                                 .reach(7, 1.4).hurt(0.8, 4).own(SPEED, 40, 0).shape("VINE_FX1"),
                         a("thornbow_thistledown", "Thistledown", "A thistle swells where the arrow lands and bursts: its down drifts through the foes and weakens them.", BURST, 150, 220)
@@ -98,7 +98,7 @@ final class KitRowsSr2 {
                         a("dusk_long_shadow", "Long Shadow", "The evening shadow of their crook runs far along the ground, and foes it touches lose their strength.", LINE, 120, 125)
                                 .reach(11, 1.2).hurt(1.1, 5).foe(WEAK, 80, 0).shape("SHADOW_POOL"),
                         a("dusk_lullaby", "Lamplighter's Lullaby", "Lines of music wind round the foes at the spot they aim at. Their steps grow heavy.", CONTROL, 150, 300)
-                                .reach(10, 5).foe(SLOW, 80, 1).shape("SONG_RING"),
+                                .reach(10, 5).hurt(0.5, 8).foe(SLOW, 80, 1).shape("SONG_RING"),
                         a("dusk_stole_of_mercy", "Stole of Mercy", "The bands of their stole unroll and wrap round them: absorption hearts and quick regeneration, and foes beside them are pushed off.", GUARD, 140, 400)
                                 .reach(3, 3).own(REGEN, 60, 1).shove(0.6).shape("BARRIER_FX1"),
                         a("dusk_lantern_of_dusk", "Lantern of Dusk", "The big one: a great lantern is lit above them, and its warm light heals them and every friend within eight blocks.", HEAL, 280, 600)
@@ -182,7 +182,7 @@ final class KitRowsSr2 {
                         p("mistwalker_damp_chill", "Damp Chill", "Foes within six blocks are cold to the bone and slow.", AURA_SLOW, 0, 6),
                         p("mistwalker_long_patience", "Long Patience", "One shot, well waited for: Strength.", MIGHT, 0, 0)),
                 List.of(a("mistwalker_fog_bank", "Fog Bank", "A bank of fog rolls over the spot they aim at, and the foes in it see nothing.", CONTROL, 140, 310)
-                                .reach(12, 5.5).foe(BLIND, 60, 0).shape("MIST_MAGIC"),
+                                .reach(12, 5.5).hurt(0.5, 8).foe(BLIND, 60, 0).shape("MIST_MAGIC"),
                         a("mistwalker_curtain_of_rain", "Curtain of Rain", "Rain falls round them alone. Behind the curtain they are quick and hard to follow: Speed II.", BUFF, 130, 400)
                                 .reach(0, 0).own(SPEED, 120, 1).shape("WATER_DRESS"),
                         a("mistwalker_reed_step", "Reed Step", "They run over water that is not there: rings spread under each step and reeds shoot up to cut the foe.", DASH, 90, 165)

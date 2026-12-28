@@ -35,7 +35,7 @@ final class LookShot {
     private static final boolean ICONS = false;
     private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress", "thornbow", "nightfall_huntress", "mistwalker", "abyss_harpooner", "ravenshot"};
     /** What this run looks at (the newest followers); empty = all of them. All 47 with their 100 moves take most of an hour. */
-    private static final java.util.Set<String> ONLY = java.util.Set.of("hollow_star", "world_tree_guardian", "eclipse_queen", "fenrir", "grace_of_the_first_dawn");
+    private static final java.util.Set<String> ONLY = java.util.Set.of("heavenpiercer", "primordial_dragon", "last_bulwark", "hollow_star", "world_tree_guardian", "eclipse_queen");
     private static List<FollowerFx.Move> moves;
     private static int step = -1, part, bow;
 

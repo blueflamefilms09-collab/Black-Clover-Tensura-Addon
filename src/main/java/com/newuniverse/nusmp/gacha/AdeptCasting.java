@@ -29,9 +29,12 @@ final class AdeptCasting {
     static boolean enabled(GachaFollowerEntity f) { return NUConfig.FOLLOWER_CASTING.get() && NUConfig.ADEPT_ENABLED.get() && f.cardInfo().id().equals("tidecaller"); }
 
     /** Foes near a point, nearest first, never players or followers. */
-    static List<LivingEntity> foes(GachaFollowerEntity f, Vec3 centre, double r) {
+    static List<LivingEntity> foes(GachaFollowerEntity f, Vec3 centre, double r) { return foes(f, centre, r, null); }
+
+    /** The same with the creature it fights, monster or not. */
+    private static List<LivingEntity> foes(GachaFollowerEntity f, Vec3 centre, double r, LivingEntity aim) {
         AABB box = new AABB(centre, centre).inflate(r);
-        return f.level().getEntitiesOfClass(LivingEntity.class, box, e -> e != f && e.isAlive() && !(e instanceof Player) && !(e instanceof GachaFollowerEntity) && e instanceof Enemy)
+        return f.level().getEntitiesOfClass(LivingEntity.class, box, e -> e != f && e.isAlive() && !(e instanceof Player) && !(e instanceof GachaFollowerEntity) && (e == aim || e instanceof Enemy))
                 .stream().sorted(Comparator.comparingDouble(e -> e.distanceToSqr(centre))).limit(FollowerCastRules.MAX_FOES).toList();
     }
 
@@ -58,7 +61,7 @@ final class AdeptCasting {
                 fx(level, VfxShape.WAVE_DASH, f.position().add(0, 1, 0), at, 14);
             }
             case TidecallerRules.MAELSTROM -> {
-                for (LivingEntity foe : foes(f, at, 5.0)) {
+                for (LivingEntity foe : foes(f, at, 5.0, target)) {
                     hit(f, foe, d); soak(foe);
                     Vec3 pull = at.subtract(foe.position());
                     if (pull.lengthSqr() > 0.04) { Vec3 n = pull.normalize(); foe.setDeltaMovement(foe.getDeltaMovement().add(n.x * 0.6, 0.1, n.z * 0.6)); foe.hurtMarked = true; }
@@ -69,7 +72,7 @@ final class AdeptCasting {
                 Vec3 flat = new Vec3(at.x - f.getX(), 0, at.z - f.getZ());
                 flat = flat.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : flat.normalize();
                 Vec3 end = f.position().add(flat.scale(TidecallerRules.range(TidecallerRules.TSUNAMI, false)));
-                for (LivingEntity foe : foes(f, f.position().add(flat.scale(7)), 7.0)) {
+                for (LivingEntity foe : foes(f, f.position().add(flat.scale(7)), 7.0, target)) {
                     hit(f, foe, d); soak(foe);
                     foe.setDeltaMovement(foe.getDeltaMovement().add(flat.x, 0.35, flat.z)); foe.hurtMarked = true;
                 }
@@ -77,7 +80,7 @@ final class AdeptCasting {
             }
             default -> {
                 int sent = 0;
-                for (LivingEntity foe : foes(f, f.position(), TidecallerRules.range(TidecallerRules.SALVO, false))) {
+                for (LivingEntity foe : foes(f, f.position(), TidecallerRules.range(TidecallerRules.SALVO, false), target)) {
                     if (sent >= FollowerCastRules.MAX_PACKETS - 1) break;
                     if (!f.hasLineOfSight(foe)) continue;
                     hit(f, foe, d);
@@ -90,7 +93,10 @@ final class AdeptCasting {
     }
 
     private static void hit(GachaFollowerEntity f, LivingEntity foe, double dmg) {
-        if (dmg > 0) foe.hurt(f.damageSources().mobAttack(f), (float) dmg);
+        if (!(dmg > 0)) return;
+        foe.invulnerableTime = 0;      // as in KitEngine.deal: no hit is swallowed
+        foe.hurt(f.damageSources().mobAttack(f), (float) dmg);
+        foe.invulnerableTime = 0;
     }
 
     private static void soak(LivingEntity e) { e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1, false, true)); }

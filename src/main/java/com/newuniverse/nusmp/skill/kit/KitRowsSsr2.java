@@ -104,7 +104,7 @@ final class KitRowsSsr2 {
                 List.of(a("sunpetal_seed_spitter", "Seed Spitter", "The head of the staff turns to up to four foes, one after another, and spits a striped seed at each.", VOLLEY, 130, 130)
                                 .reach(15, 0).hurt(0.8, 4).shape("PLANT_FX2"),
                         a("sunpetal_turning_heads", "Turning Heads", "A sunflower taller than a house grows at the spot they aim at and turns its face down. Foes under it are blinded by its light.", CONTROL, 160, 340)
-                                .reach(12, 5).foe(BLIND, 60, 0).shape("LIGHT_FLARE"),
+                                .reach(12, 5).hurt(0.6, 8).foe(BLIND, 60, 0).shape("LIGHT_FLARE"),
                         a("sunpetal_bee_line", "Bee Line", "Bees of light leave the flower in one straight, very angry line.", LINE, 120, 110)
                                 .reach(13, 1.3).hurt(1.0, 5).foe(GLOW, 80, 0).shape("LIGHT_BLADE"),
                         a("sunpetal_honeycomb_shelter", "Honeycomb Shelter", "Cells of wax build up round them one by one and fill with honey light: absorption hearts and Resistance for them and friends beside them.", GUARD, 200, 480)
@@ -174,7 +174,7 @@ final class KitRowsSsr2 {
                         a("granite_purple_vein", "Purple Vein", "The hammer finds the vein. Violet light runs through the ground round them, and crystals break out along it.", NOVA, 180, 200)
                                 .reach(5, 5).hurt(1.0, 8).foe(SLOW, 40, 0).shape("CRYSTAL_FX1"),
                         a("granite_lions_greeting", "Lion's Greeting", "The gold lion on the shield opens its mouth and says good morning. Foes round the spot lose their strength.", CONTROL, 150, 320)
-                                .reach(9, 5).foe(WEAK, 140, 1).shape("HERCULES_ROAR"),
+                                .reach(9, 5).hurt(0.6, 8).foe(WEAK, 140, 1).shape("HERCULES_ROAR"),
                         a("granite_the_old_road", "The Old Road", "An old paved road lays itself down stone by stone, and they come along it, shield first.", DASH, 120, 200)
                                 .reach(10, 1.8).hurt(1.0, 6).shove(1.1).shape("EARTH_RAMPAGE"),
                         a("granite_lion_of_the_mountain", "Lion of the Mountain", "The big one: a lion of living rock sits up behind them and lays its paws round everyone. Friends within six blocks get absorption hearts and Resistance II for twelve seconds.", GUARD, 360, 800)

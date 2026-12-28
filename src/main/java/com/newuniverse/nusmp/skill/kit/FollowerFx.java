@@ -62,7 +62,16 @@ public final class FollowerFx {
             + "wtree_crownfall:84 wtree_flood_of_ages:78 wtree_first_rain:84 wtree_ring_of_winter:84 totality_falling_phase:48 totality_shadow_dial:62 totality_sliver_shield:50 "
             + "totality_between_two_lights:36 totality_corona_lash:42 totality_black_noon:56 totality_shard_rosary:50 totality_tide_tug:56 totality_bracelet_of_dusk:60 totality_sunspot_bloom:54 "
             + "totality_noon_without_sun:90 totality_halfway_mirror:54 totality_moonrise_steps:58 totality_pale_tide_mending:66 totality_gilded_orrery:62 totality_the_moon_comes_down:74 totality_crownlight_sentence:76 "
-            + "totality_coronal_throne:84 totality_diamond_ring:70 totality_day_given_back:78 totality_two_skies_collide:84";
+            + "totality_coronal_throne:84 totality_diamond_ring:70 totality_day_given_back:78 totality_two_skies_collide:84 "
+            + "heavenpiercer_white_shaft:38 heavenpiercer_covey_of_quills:44 heavenpiercer_updraft_vault:36 heavenpiercer_pinion_screen:54 heavenpiercer_stooping_talon:50 heavenpiercer_moulting_gale:44 heavenpiercer_jesses_of_light:52 "
+            + "heavenpiercer_circling_hunt:50 heavenpiercer_pinned_shadow:58 heavenpiercer_preening_calm:62 heavenpiercer_highest_perch:90 heavenpiercer_plucked_note:46 heavenpiercer_two_headed_shot:46 heavenpiercer_ground_the_sky:60 "
+            + "heavenpiercer_red_banner:62 heavenpiercer_threaded_needle:48 heavenpiercer_hail_of_panes:70 heavenpiercer_hole_in_the_blue:74 heavenpiercer_mantling_wings:76 heavenpiercer_sun_in_the_claws:82 heavenpiercer_thousand_quill_dawn:72 "
+            + "primordial_hoard_cleave:42 primordial_wingclap:46 primordial_low_flight:36 primordial_shed_hide:56 primordial_tail_reaper:50 primordial_crossed_claws:40 primordial_coal_spit:46 "
+            + "primordial_jaw_snare:52 primordial_king_silencer:58 primordial_hoard_warmth:66 primordial_nest_of_dusk:90 primordial_moonfall_bite:58 primordial_shard_flock:50 primordial_tidal_grip:56 "
+            + "primordial_crescent_guard:54 primordial_pearl_fang:42 primordial_kindle_the_age:62 primordial_last_ember:74 primordial_true_shape:84 primordial_dead_crowns:76 primordial_age_coil:84 "
+            + "bulwark_gate_slam:40 bulwark_bannerfall:58 bulwark_sigil_wall:54 bulwark_rubble_quake:50 bulwark_bash:38 bulwark_bannerstorm:62 bulwark_siege_breaker:54 "
+            + "bulwark_rampart:62 bulwark_retaliation_pulse:50 bulwark_barricade_line:58 bulwark_guardians_vow:60 bulwark_shatter_ground:46 bulwark_siege_horn:52 bulwark_gate_sigil:72 "
+            + "bulwark_walls_challenge:74 bulwark_tide_pushback:76 bulwark_kneel_and_hold:76 bulwark_shadow_breaker:70";
     public static final int MARKS = 4;
     private static final int BITS = 19, MASK = (1 << BITS) - 1;
 

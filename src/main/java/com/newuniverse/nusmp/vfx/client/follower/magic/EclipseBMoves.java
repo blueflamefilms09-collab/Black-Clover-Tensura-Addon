@@ -540,47 +540,60 @@ final class EclipseBMoves {
     }
     private static void dove(MagicMesh m, int k, float e) { float g = 2.1f * k + 0.6f + 4.4f * e, r = 1.0f + 4.6f * ease(e); P[0] = cos(g) * r; P[1] = 6.6f - 3.6f * smooth(e * 1.2f) + 0.35f * sin(e * 14 + k) + 0.5f * k; P[2] = sin(g) * r; }
 
-    // ------------------------------------------------------------------ Two Skies Collide, ULTIMATE: half a day and half a night stand up like the halves of a shell and slam together (84 ticks, lands at 34)
+    // ------------------------------------------------------------------ Two Skies Collide, ULTIMATE: half a day and half a night stand up, twisted like the halves of a yin and yang, and slam together (84 ticks, lands at 34)
+    /** Which way they come from (a third of the way between the caster's side and his front), so that from behind, from the side and from between both are seen. */
+    private static final float NX = 0.8290f, NZ = 0.5592f;
+    /** A point of a half as eclipseb_fix2.py shapes it: {@code e} its height as an angle, {@code a} the way round (a quarter to each side is the seam), {@code r} how far out, {@code gap} from the spot. */
+    private static void dome(int side, float e, float a, float r, float gap) {
+        a += 2.5f * (sin(e) - 0.5f); float x = side * (gap + cos(a) * cos(e) * r), z = side * sin(a) * cos(e) * r; P[0] = x * NX - z * NZ; P[1] = Math.max(0.05f, sin(e) * r * 1.04f); P[2] = 8 + x * NZ + z * NX;
+    }
     private static void skies(MagicMesh m, float t) {
-        final float Z = 8, R = 5.0f, H = 6.9f;
+        final float Z = 8, R = 6.0f, H = 9.2f, HALF = PI / 2;
         m.hold(Z);
-        float up = settle((t - 1) / 15), back = smooth((t - 15) / 7), rush = fall((t - 22) / 12), hit = t - 34, gap = (8.0f + 1.3f * back) * (1 - rush), grind = hit > 0 ? 1 - smooth((hit - 14) / 6) : 0, gone = smooth((t - 58) / 21);
+        float back = smooth((t - 16) / 7), rush = fall((t - 23) / 11), hit = t - 34, gap = (8.4f + 1.5f * back) * (1 - rush), grind = hit > 0 ? 1 - smooth((hit - 14) / 6) : 0, gone = smooth((t - 58) / 21);
         if (hit > 0) gap = 0.35f * sin(PI * clamp(hit / 5)) * (1 - clamp(hit / 7));
         for (int side = -1; side <= 1; side += 2) {
-            if (up <= 0 || gone >= 1) break;
-            float x = side * gap, y = H * (up - 1), lean = side * (0.10f * back * (1 - rush) - 0.05f * grind * sin(t * 1.1f)), wob = grind * 0.05f * side * sin(t * 0.9f), c = cos(lean), s = sin(lean);
-            // the model's x runs away from the seam: turned half round for the day
-            Props.thing(m, KIT, side < 0 ? SKYDAY : SKYNIGHT, x, y, Z, -s, c, 0, side * c * cos(wob), side * s, side * -sin(wob), R, -y / R, 99, 1, 0.10f * clamp(hit) * (1 - clamp(hit / 10)) + 0.75f * gone, side < 0 ? 0xFFFFE2B0 : 0xFFB0A0FF, gone);
-            if (t < 18) dust(m, x + side * 2.5f, Z, 1.6f, 4.6f, 1.0f, t / 18, 9, side + 3, SHADE, 0.8f);
+            float late = side < 0 ? 0.8f : 3.6f, up = settle((t - late) / 12.5f), glow = smooth((t - late) / 7) * (1 - smooth((t - 33) / 6));
+            if (t <= late || gone >= 1) continue;
+            float x = side * gap, y = H * (up - 1), lean = side * (0.20f * back * (1 - rush) - 0.05f * grind * sin(t * 1.1f)), wob = grind * 0.05f * side * sin(t * 0.9f), c = cos(lean), s = sin(lean), ca = cos(wob), sa = -sin(wob);
+            // the light of its hour lies on the grass before it, as far as the middle: noon here, night there
+            for (int j = 0; j < 2; j++) m.sign(SOFT, false, side * (gap * 0.55f + 1.2f) * NX, 0.04f + 0.01f * j, Z + side * (gap * 0.55f + 1.2f) * NZ, 0, 1, 0, 6.6f - 1.4f * j, 0.4f, alpha(side < 0 ? j == 0 ? 0xFFFFD25A : 0xFFFFF0B0 : j == 0 ? 0xFF120A3C : 0xFF1C1464, (side < 0 ? 0.70f : 0.90f) * glow));
+            Props.thing(m, KIT, side < 0 ? EclipseBModels2.SKYDAY : EclipseBModels2.SKYNIGHT, x * NX, y, Z + x * NZ, -s * NX, c, -s * NZ, side * (c * ca * NX - sa * NZ), side * s, side * (c * ca * NZ + sa * NX), R, -y / R, 99, 1, 0.10f * clamp(hit) * (1 - clamp(hit / 10)) + 0.75f * gone, side < 0 ? 0xFFFFE2B0 : 0xFFB0A0FF, gone);
+            dome(side, 0.98f, 0, R * 1.14f, gap); float shine = span(t, late + 9, late + 13, 30, 38) + 0.5f * grind;                       // its sun, its moon
+            if (up > 0.5f) { m.halo(P[0], P[1] + y, P[2], 0.8f, 3.4f, alpha(side < 0 ? 0xFFFFC24A : 0xFF8FA8FF, 0.75f * shine)); m.sprite(SPARK, true, P[0], P[1] + y, P[2], 2.6f * span(t, late + 10, late + 13, late + 14, late + 19), 0.2f, side < 0 ? CREAM : PALE); }
+            if (t < late + 17) dust(m, (x + side * 2.5f) * NX, Z + (x + side * 2.5f) * NZ, 2.0f, 5.6f, 1.1f, (t - late) / 17, 10, side + 3, side < 0 ? 0xFFE8CFA0 : SHADE, 0.8f);
+            for (int k = 0, n = m.some(9, 5); k < n && t < 34; k++) {             // small clouds drift out of the day, stars out of the night, faster when they rush
+                float q = frac(t * 0.03f + rnd(k, 21) + side), d = side * (gap + 2.0f - 4.5f * q), w = (rnd(k, 22) - 0.5f) * 8.5f, h = 0.9f + 4.6f * rnd(k, 23), on = sin(PI * q) * smooth((t - late - 7) / 6) * (1 - rush);
+                float px = d * NX - w * NZ, pz = Z + d * NZ + w * NX; if (side < 0) m.sprite(CLOUD, false, px, h, pz, 0.75f + 0.5f * rnd(k, 24), k, alpha(WHITE, 0.92f * on)); else { m.sprite(SOFT, false, px, h, pz, 0.55f, 0, alpha(0xFF1A1050, 0.85f * on)); m.sprite(SPARK, true, px, h, pz, 0.45f + 0.35f * rnd(k, 24), k, alpha(k % 3 == 0 ? CREAM : PALE, on)); }
+            }
             float split = clamp((t - 47) / 9) * (1 - gone);
-            if (split > 0) for (int k = 0; k < 6; k++) {                         // cracks run from the seam over both skies
-                float e0 = 0.25f + 0.42f * k, a = -PI / 2 * cos(e0 * 0.99f), el = 1.30f * sin(e0 * 0.99f) + 0.08f;
-                for (int j = 0; j <= 6; j++) { float q = Math.min(j / 6f, split), th = q * 1.15f, zig = 0.16f * (sin(q * 5.5f + k * 2.3f + side) - sin(k * 2.3f + side)), e2 = clamp((el + zig) / 1.5708f) * 1.5708f, z0 = (float) Math.cos(e2) * (a < 0 ? -1 : 1), y0 = sin(e2), sx = sin(th) * 1.02f, sr = cos(th) * 1.02f; m.point(side * sx * R, Math.max(0.05f, y0 * sr * R * 1.04f), Z + z0 * sr * R, 0.34f * (1 - j / 6f) + 0.02f, alpha(side < 0 ? 0xFFFFE08A : 0xFFFF9CD0, 1)); }
+            if (split > 0) for (int k = 0; k < 6; k++) {                         // cracks run from the seam over both skies, in long soft bends
+                float e0 = 0.22f + 0.36f * (k % 3), from = k < 3 ? -HALF : HALF;
+                for (int j = 0; j <= 6; j++) { float q = Math.min(j / 6f, split); dome(side, e0 + 0.16f * sin(q * 3.4f + k * 2.3f), from * (1 - 0.72f * q), R * 1.02f, gap); m.point(P[0], P[1], P[2], 0.34f * (1 - j / 6f) + 0.02f, alpha(side < 0 ? 0xFFFFE08A : 0xFFFF9CD0, 1)); }
                 m.ribbon(SOFT, false, 0, 0.5f);
             }
-            if (rush > 0 && hit < 0) for (int k = 0; k < 7; k++) { float g = -1.3f + 2.6f * k / 6, a = clamp(rush * 3); m.streak(STREAK, false, x + side * (1.0f + 4.2f * cos(g)), 0.3f + 0.9f * (k % 3), Z + sin(g) * R, side * (2.2f + 3 * rush), 0, 0, 0.45f, alpha(side < 0 ? 0xFFBFE4FF : 0xFF7A68D8, 0.9f * a), 0); }
         }
-        float pull = clamp((t - 18) / 6) * (1 - clamp((t - 34) / 3));
-        if (pull > 0) for (int k = 0; k < m.some(14, 7); k++) {                  // everything between is dragged to the seam: long folds of dust and light over the ground
-            float q = frac(t * 0.075f + rnd(k, 1)), side = k % 2 == 0 ? -1 : 1, z = Z + (rnd(k, 2) - 0.5f) * 8.5f, x = side * mix(gap * 0.6f + 2.4f, 0.2f, q * q), a = pull * sin(PI * q);
-            for (int j = 0; j <= 4; j++) m.point(x + side * j * 1.0f, 0.35f + 0.35f * rnd(k, 3) + 0.16f * sin(j * 1.3f + t * 0.3f + k), z + 0.1f * j, 0.42f * (1 - j / 5f) + 0.04f, alpha(side < 0 ? 0xFFFFC46A : 0xFF9A8CF0, a * (1 - j / 4f)));
+        float pull = clamp((t - 20) / 6) * (1 - clamp((t - 34) / 3));
+        if (pull > 0) for (int k = 0; k < m.some(16, 8); k++) {                  // everything between is dragged to the seam: long folds of dust and light over the ground
+            float q = frac(t * 0.075f + rnd(k, 1)), side = k % 2 == 0 ? -1 : 1, w = (rnd(k, 2) - 0.5f) * 9.5f, d = side * mix(gap * 0.6f + 2.6f, 0.2f, q * q), a = pull * sin(PI * q);
+            for (int j = 0; j <= 4; j++) { float e = d + side * j * 1.1f, v = w + 0.1f * j; m.point(e * NX - v * NZ, 0.45f + 0.9f * rnd(k, 3) + 0.20f * sin(j * 1.3f + t * 0.3f + k), Z + e * NZ + v * NX, 0.50f * (1 - j / 5f) + 0.05f, alpha(side < 0 ? 0xFFFFC46A : 0xFF6A58D8, a * (1 - j / 4f))); }
             m.ribbon(RIBBON, false, 1, -t * 0.05f);
         }
-        if (hit > 0 && grind + 1 - gone > 0.02f) {                               // the seam burns with the colours of dawn
+        if (hit > 0 && grind + 1 - gone > 0.02f) {                               // the seam burns with the colours of dawn, winding over the dome from one foot to the other
             float a = Math.max(grind, 0.6f * (1 - gone)) * clamp(hit);
             for (int l = 0; l < 3; l++) {
-                for (int k = 0; k <= 22; k++) { float g = PI * k / 22, w = 1 + 0.22f * sin(k * 0.9f + t * 0.9f), r = R * 1.03f; m.point(0.12f * sin(k * 0.8f + t * 0.7f) * grind, Math.max(0.04f, sin(g) * r * 1.04f), Z + cos(g) * r, (l == 0 ? 0.75f : l == 1 ? 0.42f : 0.16f) * w * (0.35f + 0.65f * grind), alpha(l == 0 ? 0xFFFF6A5A : l == 1 ? 0xFFFFB648 : WHITE, a)); }
+                for (int k = 0; k <= 24; k++) { float g = k / 12f - 1, w = 1 + 0.22f * sin(k * 0.9f + t * 0.9f); dome(1, HALF * (1 - Math.abs(g)), g < 0 ? -HALF : HALF, R * (1.02f + 0.01f * l), 0.10f * sin(k * 0.8f + t * 0.7f) * grind); m.point(P[0], P[1], P[2], (l == 0 ? 0.85f : l == 1 ? 0.42f : 0.13f) * w * (0.35f + 0.65f * grind), alpha(l == 0 ? 0xFFFF6A5A : l == 1 ? 0xFFFFB648 : 0xFFFFE9A8, a * (l == 2 ? 0.8f : 1))); }
                 m.ribbon(l < 2 ? SOFT : RIBBON, l == 2, l < 2 ? 0 : 5, l < 2 ? 0.5f : t * 0.10f);
             }
-            for (int k = 0; k < m.some(16, 8) && grind > 0; k++) {               // sparks that the edges strike from each other
-                float q = frac(t * 0.10f + rnd(k, 4)), g = PI * (0.08f + 0.84f * rnd(k + 17 * (int) (t * 0.10f + rnd(k, 4)), 5)), side = k % 2 == 0 ? -1 : 1, d = 0.3f + 2.6f * q, r = R * (1.03f + 0.32f * q);
-float vx = side * 1.1f * (1 - q), vy = sin(g) * 0.5f - 0.9f * q, vz = cos(g) * 0.5f, on = grind * (1 - q * q) * clamp(q * 8); int c = alpha(k % 3 == 0 ? 0xFFFF7A70 : 0xFFFFC04A, on);
-                m.point(side * d, sin(g) * r - 1.4f * q * q, Z + cos(g) * r, 0.05f, alpha(c, 0)); m.point(side * d + vx * 0.7f, sin(g) * r - 1.4f * q * q + vy * 0.7f, Z + cos(g) * r + vz * 0.7f, 0.15f, c); m.point(side * d + vx, sin(g) * r - 1.4f * q * q + vy, Z + cos(g) * r + vz, 0.04f, alpha(c, 0)); m.ribbon(SOFT, false, 0, 0.5f);
+            for (int k = 0; k < m.some(18, 9) && grind > 0; k++) {               // sparks that the edges strike from each other
+                float q = frac(t * 0.10f + rnd(k, 4)), g = 2 * rnd(k + 17 * (int) (t * 0.10f + rnd(k, 4)), 5) - 1, on = grind * (1 - q * q) * clamp(q * 8); dome(1, HALF * (1 - Math.abs(g)) * 0.94f + 0.05f, g < 0 ? -HALF : HALF, 1, 0);
+                float ox = P[0], oy = P[1], oz = P[2] - Z, r = R * (1.03f + 0.36f * q), side = (k % 2 == 0 ? -1 : 1) * 1.6f * q, x = ox * r + side * NX, y = oy * r - 1.4f * q * q, z = Z + oz * r + side * NZ, vx = ox * 0.8f + 0.4f * side * NX, vy = oy * 0.6f - 0.9f * q, vz = oz * 0.8f + 0.4f * side * NZ; int c = alpha(k % 3 == 0 ? 0xFFFF7A70 : 0xFFFFC04A, on);
+                m.point(x, y, z, 0.05f, alpha(c, 0)); m.point(x + vx * 0.7f, y + vy * 0.7f, z + vz * 0.7f, 0.17f, c); m.point(x + vx, y + vy, z + vz, 0.04f, alpha(c, 0)); m.ribbon(SOFT, false, 0, 0.5f);
             }
             float e = hit / 22;
-            if (e < 1) { dust(m, 0, Z, 4.6f, 8.6f, 1.6f, e, 14, 9, 0xFFFFD0A8, 0.9f); m.light(0, 1.2f, Z - R * 1.1f, 2.4f, 0xFFFFA050, 0.8f * (1 - e)); m.sprite(SPARK, true, 0, R * 1.08f, Z, 4.2f * (1 - e), 0, alpha(CREAM, 1 - e)); }
+            if (e < 1) { dust(m, 0, Z, 5.8f, 10.6f, 1.25f, e, 22, 9, 0xFFE8CBA6, 0.75f); m.light(NZ * R * 1.1f, 1.2f, Z - NX * R * 1.1f, 2.4f, 0xFFFFA050, 0.8f * (1 - e)); m.sprite(SPARK, true, 0, R * 1.08f, Z, 4.6f * (1 - e), 0, alpha(CREAM, 1 - e)); }
         }
-        if (gone > 0 && gone < 1) motes(m, 0, 1.0f, Z, 5, 4.5f, gone, 26, 12, 0xFFFFD8A0);
+        if (gone > 0 && gone < 1) motes(m, 0, 1.0f, Z, 6, 5.0f, gone, 26, 12, 0xFFFFD8A0);
         m.hold(-1);
     }
 }
