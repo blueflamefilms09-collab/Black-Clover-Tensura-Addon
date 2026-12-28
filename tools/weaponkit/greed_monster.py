@@ -107,11 +107,9 @@ def claw(w):
     w.rod(V3(0, 188, 25), V3(0, 200, 25), 2, 2, P, "steel", "iris", 4, 235)
 
 
-def full(body, head, L=196, turn=False):
+def full(body, head, L=196):
     def g():
         w = Weapon(316); w.__class__ = N; body(w); head(w)
-        if turn:                                                            # a quarter turn about the staff: held, the drawing's face looks forward
-            w.q = [(*q[:3], [np.array((p[2], p[1], -p[0])) for p in q[3]], *q[4:]) for q in w.q]
         return w, L                                                         # a longer L draws the whole staff smaller
     return g
 
@@ -122,7 +120,7 @@ def install(out):
     """C, the demon arm (owner's pick), written into the mod beside today's staff."""
     import shutil
     cur = os.path.join(V.A, "weapon_meshes", IID + ".txt")
-    all_run.mesh_of = lambda i: (cur, os.path.join(V.A, "textures/entity/weapon", IID)); all_run.RS[IID] = full(spine, claw, L=262, turn=True)
+    all_run.mesh_of = lambda i: (cur, os.path.join(V.A, "textures/entity/weapon", IID)); all_run.RS[IID] = full(spine, claw, L=262)
     all_run.build(IID, out)
     lines = open(os.path.join(out, IID + ".txt")).read().split("\n")
     lines[0] = "# made by tools/weaponkit/greed_monster.py --install"

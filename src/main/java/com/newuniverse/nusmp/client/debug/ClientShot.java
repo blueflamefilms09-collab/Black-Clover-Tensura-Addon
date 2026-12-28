@@ -625,7 +625,20 @@ public final class ClientShot {
                 stage = 2508; wait = 30;
             }
             case 2508 -> { shot(mc, "staffmonster_0_before"); mc.player.connection.sendCommand("multiverse staffs show twilight"); stage = 2509; wait = 15; }
-            case 2509 -> { shot(mc, "staffmonster_1_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 2510; wait = 8; }
+            case 2509 -> {                                                               // then from the player's right, where the staff is seen along its whole length
+                shot(mc, "staffmonster_1_front");
+                var look = p.position().add(0, 1.2, 0);
+                var f = net.minecraft.world.phys.Vec3.directionFromRotation(0, p.yBodyRot);
+                var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, look.x - f.z * 3.2 + f.x, look.y + 0.3, look.z + f.x * 3.2 + f.z);
+                cam.setPos(cam.getX(), cam.getY() - cam.getEyeHeight(), cam.getZ());
+                cam.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, look.add(f));
+                cam.setOldPosAndRot();
+                cam.yHeadRotO = cam.yHeadRot = cam.getYRot();
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.setCameraEntity(cam);
+                stage = 2513; wait = 6;
+            }
+            case 2513 -> { shot(mc, "staffmonster_1_side"); mc.setCameraEntity(p); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 2510; wait = 6; }
             case 2510 -> { shot(mc, "staffmonster_2_back"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(true); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 2511; wait = 8; }
             case 2511 -> { shot(mc, "staffmonster_3_first_person"); stage = 2512; wait = 60; }
             case 2512 -> { shot(mc, "staffmonster_4_after"); stage = 99; wait = 10; }
