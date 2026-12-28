@@ -209,3 +209,5 @@
 ## PORTED 2026-12-28: shield backs (owner: "the backs of the shields can have different designs ... don't all need to have the straps", then "Put the backs in")
 - **REPLACED:** each of the 13 shields has its own back and a grip that fits it.
 - **CHANGED:** arm straps only on Bastion Aegis, Hero's Shield, Hylian Hero's Shield and Magebane (`ShieldStraps.wornBy`). The Legendary Shield's other forms keep theirs; Classic Looks draws straps as before.
+- **Seen in the game** (first push, before the backs): `docs/owner/art/relics_hammers/shields_game.jpg`, all 13 sit right.
+- **Not ours:** the server smoke test fails `selftest-puzzle.ice_path` (also on `claude/lane-grimoires`, runs 52221012688 and 52221849137).
