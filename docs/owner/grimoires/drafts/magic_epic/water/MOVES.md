@@ -41,13 +41,14 @@
 | 17-19 | thrown apart, out of the picture |
 | 21-26 | right hand back at the lower right with the lance, left stays out of sight |
 
-## waterball: she winds the dragon up and pushes it off
+## waterball: the dragon winds itself up beside her, she sends it off
 | tick | right arm | left arm | body | legs |
 |---|---|---|---|---|
-| 0-1 | comes up from the hip, palm up, elbow bent | over the palm, circling once | turns 15 degrees to the right | standing, feet apart |
-| 2-4 | level before the chest, wrist follows the turning ball | drops away | leans back 5 degrees | weight on the rear leg |
-| 5-6 (ball leaves at 4.5) | short push straight forward, palm to the front | drawn back to the hip | leans in 8 degrees | half a step |
-| 7-12 | held, then sinks | sinks | upright | standing |
+| 0-1 | low beside the right hip, palm up | at the side | turns 15 degrees to the right, looks down at the coil | standing, feet apart |
+| 2-4 (the head lifts out of the coil) | rises slowly to chest height, as if lifting it | the same | leans back 5 degrees | weight on the rear leg |
+| 5-6 (it leaves at 4.5) | pushed from below right at the crosshair, palm to the front | back to the hip | turns through, leans in 8 degrees | half a step |
+| 7-15 | held, then sinks | sinks | upright | standing |
+| at the hit (the dragon rears up) | jerks up over the head | sinks | straightens | standing |
 
 ## cradle: she rocks the water, calm and slow
 | tick | right arm | left arm | body | legs |
@@ -71,8 +72,8 @@
 |---|---|---|---|---|
 | 0 | already back past the ear, fist closed on the shaft | stretched to the target | turned 40 degrees right | weight on the rear leg |
 | 1-2 | whips over the shoulder, straight at the crosshair, opens at tick 1 | swings down and back | turns through, leans in 15 degrees | long step |
-| 3-13 (lance flies) | held out, palm to the front | behind the body | stays low | lunge |
-| 14 (hit) | short pull to the hip | the same | short nod | front knee dips |
+| 3-8 (lance flies) | held out, palm to the front | behind the body | stays low | lunge |
+| 9-11 (hit) | short pull to the hip | the same | short nod | front knee dips |
 
 ## scale_mail: she tears the scales out of the ground
 | tick | right arm | left arm | body | legs |
@@ -102,9 +103,10 @@
 ## point_blank_roar: a palm in the face
 | tick | right arm | left arm | body | legs |
 |---|---|---|---|---|
-| 0 | open hand rammed straight forward, no wind-up | grips the right wrist | leans in 20 degrees | lunge |
-| 1-3 (head bursts out, jaws open) | flung up 25 degrees by the push, stays on target | holds against it | thrown back 10 degrees | rear leg slides half a block (picture only) |
-| 4-12 | shakes, sinks | lets go | upright | standing |
+| 0 | open hand rammed straight forward, no wind-up | grips the right wrist | leans in 20 degrees, right shoulder first | lunge |
+| 1-4 (the head stands to her left, jaws wide open) | held, flung up 15 degrees by the push | lets go at 2, points along the dragon's neck | head turns with the dragon, body thrown back 10 degrees | rear leg slides half a block (picture only) |
+| 5 (the jaws snap shut, the water bursts) | closes to a fist | drops | nods | front knee dips |
+| 6-12 | sinks | sinks | upright | standing |
 
 ## mermaid_form
 | tick | right arm | left arm | body | legs |
@@ -144,3 +146,29 @@
 | 2-8 (the tail sweeps right to left) | swings flat to the left | leads it | turns 120 degrees to the left | left foot stays, right leg swings after |
 | 9 (fluke slams down) | both hands jerk down | the same | drops 10 degrees | knees dip |
 | 10-20 | sinks | sinks | turns back | standing |
+
+## holy_water_assassination_bullet: cold and without effort
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0 | arm straight at the crosshair, only the first two fingers out | holds the open grimoire before the hip | side on, 60 degrees to the right, chin up | standing, hardly apart |
+| 1-2 (shot) | jerks up 15 degrees from the elbow | still | shoulder goes back 5 degrees | still |
+| 3-10 | comes back on target, stays | still | still, he watches | still |
+| 11-16 | sinks, hand turns down as if to drop something | closes the grimoire | turns to the front | standing |
+
+## cascade_destroyer: four throws, each with the whole arm
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-1 (first) | thrown overhand forward | goes up behind the head | turned 30 degrees left | left foot in front |
+| 2-3 (second) | swings back up | thrown overhand forward | 30 degrees right | stays |
+| 4-5 (third) | thrown overhand forward | swings back up | 30 degrees left | knees deeper |
+| 6-7 (fourth) | goes up, joins | both hands come down together | to the front, leans in 20 degrees | knees bent |
+| 8-26 | sink slowly | sink slowly | upright | standing |
+
+## aqua_curtain: she lifts the ring
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-9 (the ring rises) | from low and wide, palm up, over the head | the same | bends 10 degrees, straightens | knees soft |
+| 10-14 | fingers open, hands turn out, sink to shoulder height | the same | upright | standing |
+| 15-66 | free: she can walk and cast, only the hands are a little out | the same | free | free |
+| 67-71 (the ring drops) | both hands press down | the same | bends 10 degrees | knees dip |
+| 72-80 | sinks | sinks | upright | standing |

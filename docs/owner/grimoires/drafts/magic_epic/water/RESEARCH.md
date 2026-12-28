@@ -43,3 +43,5 @@ The exact form of the lance in episode 108; a close picture of the Nest's whirlp
 
 ## (d) The ten pages: what comes from the story and what does not
 From the story: Point-Blank Roar, Mermaid Form (weapon and tail), Spirit Dive (halo, layered wings, spirit joins her), Sea Dragon God Form with its vortex and tail (names from the Japanese list). Own invention: Tide Lance's torn sheath of water, Scale Mail's cone of scales, Torrent's three river backs, the whole look of the Black Dragon Form. No new pictures were looked up for these ten; the notes above were used.
+
+Fifth round: no new pictures were looked for. Solid's bullet follows the copied text (one big bullet of holy water, no creature); Selena's and Rhya's page follow the mod's own text only. `idea_serpent_bind` is a draft for Solid's 海蛇の巻縛, an idea and no page.

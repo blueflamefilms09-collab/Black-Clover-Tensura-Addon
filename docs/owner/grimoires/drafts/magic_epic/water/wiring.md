@@ -35,3 +35,12 @@ Figures made in Blender (models.py): water_dragon 467 faces, water_fin 22, water
 - sea_dragon_god_tail: one stroke from right to left across the server's cone; the server hurts everything at once, the picture takes 7 ticks.
 - torrent: the three waves run with the server's three hits at ticks 3, 6 and 9.
 - tide_lance: the server's bolt goes through what it meets; splashes at the hits are the server's bursts.
+
+## Fifth round (four repairs, bodice, Solid, Selena, Rhya)
+- New figure water_viper (113 faces, Blender): only for the idea `idea_serpent_bind`. That entry is NO page of the book: no row in rows.txt, drop it from PAGES if it is not wanted. water_mermaid has a scale bodice and scaled upper sleeves now.
+- Things thrown (waterball, tide_lance, holy_water_assassination_bullet) start 0.95 blocks to the right and 0.62 below the eye line and meet the crosshair line only at the aim point (method `beside`). The server's bolts fly on the line itself: the hit is the same, on the way the picture lies a little beside it. Hide the old projectile pictures.
+- point_blank_roar and tide_lance draw differently for the caster's own eye and for others (place of the head, size of the lance, no recoil before the eye).
+- waterball: the dragon that rears up at the hit is about 5.5 blocks high; the server radius is unchanged.
+- holy_water_assassination_bullet: 16 ticks for 34 blocks; the bolt pierces, the drawing flies to the aim point. Hit = burst (pierced strokes + crash).
+- cascade_destroyer: ONE cast draws all four boulders (starts at ticks 0, 2, 4, 6 like the server's) and must live 26 ticks instead of the 14 of today's javelin; the server's balls home, the drawn ones fly straight with the server's spread. Needs code if they shall follow: draw each ball on its projectile. Four hits = four bursts. Only a cast longer than 30 ticks (the film) brings its own hits.
+- aqua_curtain: zone 3.5 blocks, 80 ticks, must follow the player. Closed space = the shared Dome.glass. The last 13 ticks are the falling ring.

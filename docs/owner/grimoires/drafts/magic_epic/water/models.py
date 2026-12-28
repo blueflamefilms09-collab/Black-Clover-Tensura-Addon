@@ -43,6 +43,14 @@ box(sk, 0, 19, -14, 3, 2, 32, 'foam', rot=(28, 0, 0), at=(0, 8, 0))
 box(jw, 0, -15, 10, 15, 6, 20, 'deep', art='flow'); box(jw, 0, -14, 27, 11, 5, 16, 'deep', art='flow'); box(jw, 0, -13, 35.6, 7, 3.6, 3, 'aqua')
 box(jw, 0, -9.4, 19, 11, 1, 28, 'maw'); box(jw, 0, -8.6, 18, 5.4, 1.6, 20, 'aqua', rot=(-5, 0, 0))
 
+# ---------------------------------------------------------------- the sea serpent's head (Solid): narrow, flat, smooth, a long upper lip, no horns, no mane; two thin fins laid back
+model('water_viper'); sk = bone('skull', -1, 0, 0, 0); jw = bone('jaw', sk, 0, -2, 2)
+box(sk, 0, -3, 1, 13, 9, 14, 'deep', art='scales'); box(sk, 0, -2.4, 13, 11, 6.4, 14, 'deep', art='scales', rot=(6, 0, 0)); box(sk, 0, -2.6, 23, 8, 4.6, 9, 'aqua', art='flow', rot=(9, 0, 0)); box(sk, 0, 4.2, 9, 3, 1.4, 24, 'silver', rot=(6, 0, 0)); box(sk, 0, -3.2, 14, 9, 1, 22, 'maw')
+for s in (1, -1):
+    box(sk, s * 6.3, 1.2, 8, 1.6, 3.2, 5.6, 'eye', rot=(14, 0, 0)); box(sk, s * 6.6, 1.2, 8.4, 1.5, 3, 1.3, 'maw', rot=(14, 0, 0)); box(sk, s * 5.6, 4.6, 8, 3.4, 1.8, 11, 'deep', rot=(16, s * 6, 0))
+    box(sk, s * 7, -1, -10, 1, 6, 16, 'aqua', art='web', rot=(10, -s * 24, 0), at=(s * 6, 0, -2)); box(sk, s * 3, -11, 23, 1.7, 9, 1.8, 'foam', rot=(14, 0, 0)); box(jw, s * 3, -5, 21, 1.4, 4, 1.4, 'foam')
+box(jw, 0, -6, 9, 9.6, 3, 18, 'deep', art='flow'); box(jw, 0, -5.6, 21, 6.6, 2.4, 7, 'aqua'); box(jw, 0, -3.2, 14, 1.6, .8, 20, 'maw')
+
 # ---------------------------------------------------------------- one fin of the back
 model('water_fin'); b = bone('fin', -1, 0, 0, 0)
 box(b, 0, -2, 0, 5, 5, 11, 'deep', art='flow'); box(b, 0, 1, -1, 1.6, 12, 7, 'deep', art='web', rot=(-46, 0, 0), at=(0, 2, 2)); box(b, 0, 1, 3, 1.9, 11, 1.8, 'aqua', rot=(-46, 0, 0), at=(0, 2, 2)); box(b, 0, 12, -1, 1.2, 5, 4, 'foam', rot=(-46, 0, 0), at=(0, 2, 2))
@@ -147,6 +155,8 @@ for q in (1, -1):
     j = 0 if q < 0 else 1; box(bd, q * 4.6, 29, -2, 3, 3.2, 3.2, 'nacre', art='plate')
     for k, (y, x, w, h) in enumerate(((25, 6.4, 4, 6.4), (19.6, 7.4, 5, 6.4))): box(hr[j], q * x, y, -2.6 - .6 * k, w, h, w * .8, 'lock', art='hairs', rot=(0, 0, q * 12))
     for k, (y, x, w, h) in enumerate(((13.6, 8.2, 4.8, 6.6), (8.2, 8.4, 3.6, 6), (4, 8.2, 2, 4.8))): box(h2[j], q * x, y, -3.4 - .4 * k, w, h, w * .8, 'lock' if k < 2 else 'sea', art='hairs', rot=(0, 0, q * (4 - 6 * k)))
+box(bd, 0, 12, 0, 8.7, 12.2, 4.7, 'hide', art='scales')
+for q, b in ((-1, ar), (1, al)): box(b, q * 5.9, 17.6, 0, 4.6, 6.6, 4.6, 'hide', art='scales')
 box(bd, 0, 21.4, 0, 9, 2, 5, 'silver', art='bands'); box(bd, 0, 12, 0, 8.8, 1.5, 5.2, 'silver'); box(bd, 0, 11.2, 2.8, 2.4, 2.4, 1, 'glow', rot=(0, 0, 45)); box(bd, 0, 32, 0, 8.8, 1.2, 8.8, 'lock', art='hairs'); box(bd, 0, 24.4, -4.4, 8.8, 8, 1, 'lock', art='hairs'); box(bd, 0, 30.4, 4.3, 8.9, 2, .9, 'lock', art='hairs')
 for k, a in enumerate((0, 32, -32, 62, -62)): box(bd, 0, 32.4, 4.2, 1.7, (5.4, 4.4, 4.4, 3, 3)[k], .9, 'nacre', art='plates', rot=(8, 0, a), at=(0, 31.6, 4.2))      # a scallop for a crown
 for q, b in ((-1, ar), (1, al)): X = q * 5.9; box(b, X, 12.6, 0, 4.7, 1.2, 4.7, 'silver'); box(b, X, 16.4, 0, 4.8, 1.2, 4.8, 'aqua'); box(b, X + q * 2.5, 12.4, -1, .9, 6.4, 4.4, 'aqua', art='web', rot=(-28, 0, -q * 14), at=(X + q * 2.2, 17, 0)); box(b, X + q * .6, 21.4, 0, 5.4, 1.6, 5.4, 'nacre', art='plate')
