@@ -776,7 +776,8 @@ public final class ClientShot {
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 2605; wait = 14;
             }
             case 2605 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 2606; wait = 6; }
-            case 2606 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_back"); if (++themeShot < ROBE_WORN.length) stage = 2604; else { mc.options.hideGui = false; mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p)); stage = 2607; } wait = 14; }
+            case 2606 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_back"); if (ROBE_WORN[themeShot].equals("spade_war_coat")) { mc.options.keyUp.setDown(true); stage = 2608; } else if (++themeShot < ROBE_WORN.length) stage = 2604; else { mc.options.hideGui = false; mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p)); stage = 2607; } wait = 14; }
+            case 2608 -> { shot(mc, "robe_p_spade_walks"); mc.options.keyUp.setDown(false); themeShot++; stage = 2604; wait = 10; }
             case 2607 -> { shot(mc, "robe_z_inventory"); stage = 99; wait = 10; }
             case 2700 -> {      // the players' own cloaks on stands, on the player with and without armour, and the Cloak Table (commit token [shot-cloaks])
                 closeScreen(mc); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70);
@@ -1633,13 +1634,9 @@ public final class ClientShot {
 
     /** Four follower armours on stands before the camera; past the last: the seven of before, then two on the young (one with the enchantment shine). */
     /** Four stands a picture: the robes with the hood up and down, then the older armours of other series beside plain diamond armour. */
-    private static final String[][] ROBE_STANDS = {{"black_bull_robe", "black_bull_robe!", "golden_dawn_mantle", "golden_dawn_mantle!"}, {"silver_eagle_cloak", "crimson_lion_mantle", "blue_rose_robe", "blue_rose_robe!"},
-            {"green_mantis_robe!", "coral_peacock_robe", "coral_peacock_robe!", "purple_orca_robe!"}, {"aqua_deer_robe", "asta_robe", "noelle_robe!", "vangeance_robe!"},
-            {"nozel_robe", "fuegoleon_robe", "charlotte_robe!", "julius_robe"}, {"jack_robe!", "magic_knight_robe_junior", "magic_knight_robe_senior", "diamond"},
-            {"heart_kingdom_uniform", "diamond_mage_coat", "spade_war_coat", "devil_bound_coat"}, {"bosscore_aegis", "bosscore_ascendant", "bosscore_striker", "diamond"},
-            {"bosscore_wellspring_aura", "bosscore_wellspring_ki", "bosscore_wellspring_magicule", "bosscore_wellspring_nihility"}, {"loot_drakescale", "loot_shadowsteel", "trophy_plate", "saiyan_alloy"},
-            {"lucifero", "outfit_knight", "outfit_wizard", "diamond"}};
-    private static final String[] ROBE_WORN = {"golden_dawn_mantle", "silver_eagle_cloak", "crimson_lion_mantle", "asta_robe", "julius_robe", "loot_drakescale", "trophy_plate", "saiyan_alloy", "bosscore_aegis", "black_bull_robe"};
+    private static final String[][] ROBE_STANDS = {{"magic_knight_robe_junior", "magic_knight_robe_junior!", "magic_knight_robe_senior", "magic_knight_robe_senior!"},
+            {"heart_kingdom_uniform", "diamond_mage_coat", "spade_war_coat", "devil_bound_coat"}, {"devil_bound_coat!", "julius_robe", "black_bull_robe", "diamond"}};
+    private static final String[] ROBE_WORN = {"magic_knight_robe_junior", "magic_knight_robe_senior", "heart_kingdom_uniform", "diamond_mage_coat", "spade_war_coat", "julius_robe", "devil_bound_coat", "devil_bound_coat"};
 
     /** The piece (0 helmet .. 3 boots) whose material has this worn layer, whatever the item is called; air if the set has none. */
     private static net.minecraft.world.item.Item robePiece(String layer, int piece) {

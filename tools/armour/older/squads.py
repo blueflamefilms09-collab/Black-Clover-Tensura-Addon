@@ -146,7 +146,7 @@ def julius():
     a.box("armorLeftArm", [4, 12, -2], [4, 9, 4], st(*["....|r...|rrrr|...r"] * 8, "....|g...|gggg|...g"), .5, seed=3, mirror=False)
     plank(a, "armorBody", [-5, 1.6, 2.6], ["r" * 10] * 19, (-3, 0, 0), (0, 21, 2.6), back=["r" * 10] * 17 + ["R" * 10, "g" * 10])
     body(a, *["rrrr|rg....gr|rrrr|rrrrrrrr"] * 6, inf=.5, y=12)
-    plank(a, "armorRightLeg", [-4.6, 1.8, -2.9], ["rg"] * 9 + ["gg"], (2, 0, 0), mirror=True); flank(a, "armorRightLeg", [-4.9, 1.8, -2.5], ["rrrrr"] * 9 + ["ggggg"], (0, 0, -3))
+    plank(a, "armorRightLeg", [-4.6, 1.8, -2.9], ["rg"] * 9 + ["gg"], (2, 0, 0), mirror=True); flank(a, "armorRightLeg", [-5.5, 1.8, -2.5], ["rrrrr"] * 9 + ["ggggg"], (0, 0, -3), (-5, 11.8, 0))
     pin(a, -2.5, 20.6, ["g...g", ".g.g.", "..g.."], -3.5); pin(a, 1.8, 18.6, ["gg", "rr"], -3.5); return a
 
 

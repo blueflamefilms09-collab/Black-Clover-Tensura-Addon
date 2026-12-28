@@ -1,5 +1,22 @@
 # Changelog
 
+## 7.88.0: the kingdoms' armours, dark Djinn armour, fair Saiyan fights
+
+### Armour
+- **REPLACED (looks and icons):** the Junior and Senior Magic Knight robes and the Heart Kingdom, Diamond Mage, Spade War and Devil-bound outfits look as in Black Clover, on players, mobs and armour stands. Names, ids, bonuses and engravings stay. The old look: `robes.squadLook = false` in `flatprops-client.toml`.
+- **NEW:** these six sets can be crafted (they had no recipe), in the shapes of the other robes: gray wool + book, white wool + the Junior piece, lime wool + glistering melon, black wool + diamond, blue wool + netherite scrap, gray wool + echo shard.
+- **NEW:** one advancement, "Beyond the Clover Kingdom" (The Squads).
+- **FIXED:** the boot cuffs that showed through the sides of the Magic Emperor's robe.
+
+### Djinn
+- **REPLACED:** all 36 Dark Djinns wear dark armour on the new models. The old ones: `djinnBlockyArmour` / `djinnLookClassic`.
+
+### Saiyan
+- **FIXED:** Ki moves did no damage to other players; Saiyan bonuses passed the 40 % limit between players; Meteor Rush could kill a healthy player with one press. `/skilltest` cooldowns and refill cover Saiyan waits and stamina.
+
+### Black Cat
+- One hint more in the quest "Two as One". A server that has the quest book already: `/anime_multiverse quests update`, then `/ftbquests reload`.
+
 ## 7.87.0: sew your own cloak
 
 ### Armour

@@ -124,9 +124,9 @@ Pictures, waiting for a yes: `docs/previews/armour/robes_squads.jpg` (nine squad
 Our own: the plain clothes under the robes and how the badges are simplified. No picture of a squad robe was at hand (the owner's Spade pack shows only Dante, Zenon and Vanica).
 Silver Eagle, Crimson Lion and Aqua Deer have no hood, so their head piece would draw nothing.
 
-### The other six (owner: "Start on the other Black Clover armours", 2026-12-28; PICTURES ONLY, not built before the owner's yes)
+### The other six (owner: "Start on the other Black Clover armours", 2026-12-28; built in 7.88.0, owner: "Do both")
 
-Before and after: `docs/previews/armour/kingdoms.jpg`. Made by script (`tools/armour/older/kingdoms.py`), not in Blender or Blockbench. Nothing in the mod changed.
+Before and after: `docs/previews/armour/kingdoms.jpg`. Made by script (`tools/armour/older/kingdoms.py`), not in Blender or Blockbench. Put into the mod by `tools/armour/build_robes.py`; icons of before in `docs/owner/art/robe_icons_v1`; new recipes, one advancement (`squads/robe_kingdoms`). Cost: at most about 45 boxes a whole set, no packet, no tick work.
 
 | Armour | Drawn from |
 |---|---|

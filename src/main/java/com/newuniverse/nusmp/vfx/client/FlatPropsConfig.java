@@ -61,7 +61,7 @@ public final class FlatPropsConfig {
         FOLLOWER_REMADE = b.comment("(The old look needs the add-on Classic Looks.) The followers' remade weapons, heads, holds, shooting and flowing magic (December 2026). Off = the weapons, poses and effects of their first new looks.").define("remade", true);
         b.pop();
         b.push("robes");
-        SQUAD_ROBES = b.comment("The robes of Black Bull, Golden Dawn, Silver Eagle, Crimson Lion and Coral Peacock look as in the series, on players and on armour stands. Off = the look they had before.").define("squadLook", true);
+        SQUAD_ROBES = b.comment("The robes of Black Bull, Golden Dawn, Silver Eagle, Crimson Lion and Coral Peacock, the Junior and Senior robes and the Heart, Diamond, Spade and Devil-bound outfits look as in the series, on players and on armour stands. Off = the look they had before.").define("squadLook", true);
         OWN_CLOAKS = b.comment("Show the cloaks that players sewed at the Cloak Table. Off = you do not see them (they still work).").define("ownCloaks", true);
         b.pop();
         SPEC = b.build();
