@@ -95,3 +95,18 @@ How: the worn model comes from the follower's or outfit's own model file, so it 
 | SUR | Primordial Dragon | 20 % stronger magic; 20 % less magic damage taken |
 | SUR | Veil-Dancer Empress | 40 % higher jumps, 12 % chance to dodge; 30 % more damage from behind |
 | SUR | World-Tree Guardian | 3 % health back every 3 s on grass, moss, leaves; 6 more armour, 30 % less knockback |
+
+## Part 3: the older armours (23 sets, owner 2026-12-28: "Start the older armours")
+
+Before and after pictures first, six at a time; the mod changes only after the owner's yes, the old look stays behind a setting.
+Models are made by script with the skin kit (`tools/armour/older/`), not in Blender or Blockbench: `python3 -B tools/armour/older/show.py squads out.jpg`.
+
+| Group | Sets | State |
+|---|---|---|
+| 1 | Black Bull, Golden Dawn, Silver Eagle, Crimson Lion, Coral Peacock, Magic Knight robe (Senior) | `docs/previews/armour/older_1.jpg`, waits for a yes |
+| 2 | Magic Knight robe (Junior), Heart Kingdom, Diamond, Spade, Devil-bound, Lucifero | to draw |
+| 3 | six of the seven Boss Core sets | to draw |
+| 4 | the last Boss Core set, Drakescale, Shadowsteel, Trophy Plate, Saiyan alloy (look at its present model first) | to draw |
+
+Squad robes after the English wiki, read through search results only (the pages themselves were not opened): [Black Bull](https://blackclover.fandom.com/wiki/Black_Bull) black, gold trim, gold button; [Golden Dawn (Vangeance)](https://blackclover.fandom.com/wiki/William_Vangeance) gold, blue fur on the hood, cords to a gold button; [Silver Eagle](https://blackclover.fandom.com/wiki/Silver_Eagle) silver, white fur, feather hem, dark blue under it; [Crimson Lion](https://blackclover.fandom.com/wiki/Crimson_Lion) red, split front, shoulder slits, scarf, emblem on the back; [Coral Peacock](https://blackclover.fandom.com/wiki/Coral_Peacock) pink, white fur hood, black diamonds in front, three eyespots behind.
+Our own: headgear, trousers, boots, the emblem drawings, and all of the Senior robe (no description found).
