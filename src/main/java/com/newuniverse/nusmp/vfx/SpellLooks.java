@@ -12,6 +12,8 @@ public final class SpellLooks {
     public static final int CAST = 0, ZONE = 1, BURST = 2, HIDE = 3;
     /** Added to a part: an effect the old look never had, so with the setting off nothing of it is shown. */
     public static final int EXTRA = 4;
+    /** Added to a part: it is turned to where its caster looked ({@link #turn}). */
+    public static final int FRONT = 8;
     /** Looks from {@link #COUNT} on are the rows of {@link SpellArts}. Layout: mark 16 bits, look 12, part 4, check 8, random 24. */
     private static final long MARK = 0x5AB1L, CHECK = 0xC7000000L;
 
@@ -28,6 +30,11 @@ public final class SpellLooks {
     }
 
     public static int part(long seed) { return (int) (seed >>> 32) & 15; }
+
+    /** A random number that also says where the caster looked, in steps of 1.4 degrees. */
+    public static long turned(float yaw, long random) { return random & 0xFFFFL | (long) (Math.round(yaw * 256 / 360) & 255) << 16; }
+    /** Radians round the upright axis that turn +x to where the caster looked. */
+    public static float turn(long seed) { double yaw = (seed >>> 16 & 255) * Math.PI / 128; return (float) Math.atan2(-Math.cos(yaw), -Math.sin(yaw)); }
 
     /** Sent as the colour of a drawing that stands level but shoots where its painter looks: the degrees up + 90, then the blocks it reaches ({@code PaintLegends} reads it). */
     public static int aim(float xRot, double reach) { return Math.round(90 - Math.max(-90, Math.min(90, xRot))) | (int) Math.max(0, Math.min(255, reach)) << 8; }

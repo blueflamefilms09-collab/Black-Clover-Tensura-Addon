@@ -23,7 +23,15 @@ public record BookPage(String id, String name, String incantation, double costPe
 
     /** The spell; while it runs its effects are known as this page's ({@link com.newuniverse.nusmp.vfx.SpellArts}). */
     @Override public Cast cast() {
-        return (b, i, p, mode) -> com.newuniverse.nusmp.vfx.SpellArts.cast(com.newuniverse.nusmp.vfx.SpellArts.of(b.getRegistryName().getPath(), id), () -> cast.cast(b, i, p, mode));
+        return (b, i, p, mode) -> {
+            var art = com.newuniverse.nusmp.vfx.SpellArts.of(b.getRegistryName().getPath(), id, p.getYRot());
+            return com.newuniverse.nusmp.vfx.SpellArts.during(art, () -> {
+                var from = p.position(); var look = p.getLookAngle();                       // a page may move the caster
+                boolean done = cast.cast(b, i, p, mode);
+                if (done && art != null) com.newuniverse.nusmp.vfx.VfxSpawn.more(p, art, from, look, b.colorFor(p));
+                return done;
+            });
+        };
     }
 
     @FunctionalInterface

@@ -21,7 +21,7 @@ class MagicArtsTest {
         for (SpellArts.Row r : SpellArts.ROWS) {
             assertTrue(seen.add(r.book() + "/" + r.page()), "twice: " + r.page());
             assertNotNull(MagicArts.ALL.get(r.art()), "no drawings called " + r.art());
-            assertTrue(Arrays.asList(MagicArts.ALL.get(r.art()).pages()).contains(r.page()), r.art() + " does not draw " + r.page());
+            assertTrue(Arrays.asList(MagicArts.art(r.art()).pages()).contains(r.page()), r.art() + " does not draw " + r.page());
         }
     }
 
@@ -31,6 +31,10 @@ class MagicArtsTest {
             assertEquals(look, SpellLooks.look(s)); assertEquals(part, SpellLooks.part(s));
         }
         assertEquals(-1, SpellLooks.look(0x5AB1L << 48));
+        for (float yaw : new float[]{0, 90, -90, 180, 725, -400}) {                             // +x is turned to where he looks: x = -sin, z = cos
+            float a = SpellLooks.turn(SpellLooks.tag(3, 9, SpellLooks.turned(yaw, 77)));
+            assertEquals(-Math.sin(Math.toRadians(yaw)), Math.cos(a), 0.02); assertEquals(Math.cos(Math.toRadians(yaw)), -Math.sin(a), 0.02);
+        }
     }
 
     /** Every part a row asks for draws something, within the limit, at the sizes and times the books send. */
@@ -39,7 +43,9 @@ class MagicArtsTest {
         for (int row = 0; row < SpellArts.ROWS.size(); row++) {
             SpellArts.Row r = SpellArts.ROWS.get(row);
             for (int part = 0; part < 3; part++) {
-                boolean asked = false; for (byte b : r.parts()) asked |= b == part + 1;
+                boolean asked = false;
+                for (SpellArts.Use u : r.uses()) asked |= u != null && (u.part() & 3) == part;
+                for (SpellArts.Use u : r.more()) asked |= (u.part() & 3) == part;
                 if (!asked) continue;
                 int most = 0;
                 for (float dur : new float[]{12, 20, 40, 100}) for (float size : new float[]{0.5f, 1, 2, 6}) for (float len : new float[]{2, 9, 24}) for (int k = 0; k < 12; k++) {

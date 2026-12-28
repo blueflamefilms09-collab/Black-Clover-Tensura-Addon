@@ -786,3 +786,13 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - Admin: `/skilltest grant <player> book_painting`. Pictures in the game: commit token `[shot-paint]`.
 - Not done: the eleven smaller Painting pages, Counter Palette as a passive (list for the owner first), the painted knights' gear.
 - Known: the serpent, the wave and the sirens grow with the spell's size; the giant and the vouivre keep one size.
+
+## Every spell its own drawing: the connection (2026-12-28, drafts only so far; no spell is switched over yet)
+
+- NEW: `vfx/SpellArts` + `assets/anime_multiverse/spell_arts.txt`: one line for each page says which of its effects are drawn as its own
+  art, how large, how long, turned to the caster or not, and what is sent in addition. `BookPage.cast()` marks the cast; bolts, fields
+  and delayed blows of `SpellRuntime` keep the mark. `vfx/client/flow/MagicArts` finds the drawing. The table is empty, so nothing looks
+  different yet. `visual.flowingMagic` off = the old looks.
+- Cost: no new packet unless a line asks for one (`+`), at most 2600 faces for one effect (`MagicArtsTest`).
+- Drafts for the owner: `docs/owner/grimoires/drafts/magic_art/`. Tool: `tools/magic_art/`.
+- Admin: `/anime_multiverse grimoire show <player> <magic> <page>`.

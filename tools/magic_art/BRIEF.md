@@ -42,3 +42,17 @@ Files; how many spells done and which are left; for each spell one line (what yo
 - Round smooth balls look cheap: facet them or give them an inner structure. Flat single-colour bars look unfinished.
 - Two spells of one book with the same crown, ring or star at the hit count as the same look: change one.
 - Read docs/magic and the code for the real size; do not draw far wider than what is hurt.
+
+## The rows (write `work/<folder>/rows.txt`, tested; it replaces the table in wiring.md)
+One line for each page: which of the effects the page sends today is drawn as your spell. Read the page's code and list EVERY VfxShape it sends (not `castCircle`), also those of its helpers.
+
+    exploding_fireball +cast@16:10
+    calderos FLAMEFX_ZONE=hide FLAMEFX_BURST=hide +zone@18*2.5:40
+    leo_rugiens FLAMEFX_CAST=cast:34 FLAMEFX_BURST=burst
+
+* `SHAPE=cast|zone|burst|front|frontburst|hide`, then `*number` = times the power the server sends, `:ticks` = another length, `!` = only the first of the cast is drawn, the rest is hidden (several bolts, five pillars, a
+  field that repeats). `front` = a zone turned so that +x is where the caster looks, `frontburst` the same for a burst.
+* `+cast@blocks*power:ticks` = one effect more, sent when the page is cast: a cast flies that far from the eye (it stops at a wall), `+zone@..`, `+front@..`, `+burst@..` stand where the caster looks, at most that far
+  away; without `@` it follows the caster. Use it only if the page sends nothing that could carry the drawing; at most two for a page.
+* Everything else (a figure that has to follow a target, an effect on the hit of an entity) goes in wiring.md under "needs code", one line each.
+* wiring.md is short now: figures and pictures used, "needs code", sources, what you are not happy with.

@@ -45,16 +45,18 @@ public final class MagicMesh {
         "magic_sign_hearthguard", "magic_kit_hearthguard", "magic_sign_thornbow", "magic_kit_thornbow", "magic_sign_dusk_acolyte", "magic_kit_dusk_acolyte", "magic_sign_ironvine", "magic_kit_ironvine", "magic_sign_sparkwright", "magic_kit_sparkwright", "magic_sign_mistwalker", "magic_kit_mistwalker", "hchh_fire",
         "magic_kit_emberwing", "magic_sign_emberwing", "magic_kit_frostweaver", "magic_sign_frostweaver", "magic_kit_sunpetal", "magic_sign_sunpetal", "magic_kit_ravenshot", "magic_sign_ravenshot", "magic_kit_granite", "magic_sign_granite", "magic_kit_fandance", "magic_sign_fandance", "magic_kit_runebound", "magic_sign_runebound",
         "magic_kit_painting", "magic_paint_splash", "magic_storm_painting", "magic_flow_painting", "magic_kit_painting_two"};
+    /** The picture of that name; the drawings of single spells (client.flow.MagicArt) bring theirs. */
+    public static int picture(String name) { int i = java.util.Arrays.asList(NAMES).indexOf(name); if (i < 0) throw new IllegalArgumentException(name); return i; }
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
     /** The firm pictures: drawn first, without light, and they hide what is behind them. */
-    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == ICE || tex == PROPS || tex == FUR || tex == FLOW_PAINTING || tex > WEAVE && (tex - WEAVE) % 2 == 0; }
+    public static boolean firm(int tex) { return tex > KIT_PAINTING_TWO ? NAMES[tex].startsWith("magic_kit_") : tex == MOON || tex == MOON_FACE || tex == ICE || tex == PROPS || tex == FUR || tex == FLOW_PAINTING || tex > WEAVE && (tex - WEAVE) % 2 == 0; }
     private static final int POINTS = 65;
     private static final float TAU = (float) (Math.PI * 2);
 
     public final float[] pos = new float[MAX_QUADS * 12], uv = new float[MAX_QUADS * 8];
     public final int[] col = new int[MAX_QUADS * 4];
-    public final byte[] tex = new byte[MAX_QUADS];
+    public final short[] tex = new short[MAX_QUADS];
     public final boolean[] add = new boolean[MAX_QUADS];
     private int count;
     /** Where the entities of the cast stand (x, y, z each): foes, or allies of a healing move. -1 of them: a picture without a game, the move uses its own examples. */
@@ -387,7 +389,7 @@ public final class MagicMesh {
         pos[p] = x0; pos[p + 1] = y0; pos[p + 2] = z0; pos[p + 3] = x1; pos[p + 4] = y1; pos[p + 5] = z1; pos[p + 6] = x2; pos[p + 7] = y2; pos[p + 8] = z2; pos[p + 9] = x3; pos[p + 10] = y3; pos[p + 11] = z3;
         uv[q] = u0; uv[q + 1] = v0; uv[q + 2] = u1; uv[q + 3] = v1; uv[q + 4] = u2; uv[q + 5] = v2; uv[q + 6] = u3; uv[q + 7] = v3;
         col[c] = alpha(c0, fade); col[c + 1] = alpha(c1, fade); col[c + 2] = alpha(c2, fade); col[c + 3] = alpha(c3, fade);
-        tex[count] = (byte) t; add[count++] = light;
+        tex[count] = (short) t; add[count++] = light;
     }
 
     private static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }

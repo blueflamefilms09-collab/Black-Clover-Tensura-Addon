@@ -402,6 +402,9 @@ public final class VfxManager {
     /** A spell drawn by its own art ({@code SpellArts}), whatever shape carries it: no layer, model or sprite of that shape is started. */
     private void spawnArt(VfxPayload p) {
         VfxDefinitions.Def def = VfxDefinitions.get(p.shapeType());
+        com.newuniverse.nusmp.vfx.SpellArts.Use use = com.newuniverse.nusmp.vfx.SpellArts.ROWS.get(com.newuniverse.nusmp.vfx.SpellLooks.look(p.seed()) - com.newuniverse.nusmp.vfx.SpellLooks.COUNT).uses()[p.shape()];
+        if (use != null && (com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed()) & com.newuniverse.nusmp.vfx.SpellLooks.EXTRA) == 0)
+            p = new VfxPayload(p.shape(), p.from(), p.to(), p.color(), use.ticks() > 0 ? use.ticks() : p.duration(), (p.power() <= 0 ? 1 : p.power()) * use.scale(), p.followEntity(), p.seed());
         AbstractVfxLayer own = layers.get(p.shapeType()), layer = layers.get(VfxShape.PAINT_TRAIL);
         int color = p.color() != 0 ? p.color() : def != null && def.color() != 0 ? def.color() : 0xFFFFFFFF;
         if (Minecraft.getInstance().options.particles().get() == ParticleStatus.MINIMAL) { dustFallback(p, color); return; }

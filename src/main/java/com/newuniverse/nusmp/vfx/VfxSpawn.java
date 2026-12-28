@@ -48,12 +48,23 @@ public final class VfxSpawn {
         com.newuniverse.nusmp.perf.PerfProbe.end(SEND_SECTION, t0);
     }
 
-    /** The payload with the tag of the spell that sends it ({@link SpellArts}), or itself. */
     private static VfxPayload tagged(VfxPayload p) {
-        int now = SpellArts.now();
-        if (now < 0 || SpellLooks.look(p.seed()) >= 0) return p;
-        SpellArts.Row r = SpellArts.ROWS.get(now);
-        int part = r.parts()[p.shape()] - 1;
-        return part < 0 ? p : new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power() * r.scale()[p.shape()], p.followEntity(), SpellLooks.tag(SpellLooks.COUNT + now, part, p.seed()));
+        long seed = SpellArts.seed(p.shape(), p.seed());
+        return seed == p.seed() ? p : new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), seed);
+    }
+
+    /** What the drawing of a page needs besides the effects the page sends itself ({@link SpellArts}); {@code from} and {@code look}: where the caster stood and looked. At most a few for each cast. */
+    public static void more(net.minecraft.server.level.ServerPlayer p, SpellArts.Cast cast, Vec3 from, Vec3 look, int color) {
+        for (SpellArts.Use u : SpellArts.ROWS.get(cast.row).more()) {
+            Vec3 a = from, b = from.add(0, 1, 0);
+            if (u.blocks() >= 0) {
+                Vec3 eye = from.add(0, p.getEyeHeight(), 0);
+                Vec3 hit = p.serverLevel().clip(new net.minecraft.world.level.ClipContext(eye, eye.add(look.scale(u.blocks())), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation();
+                a = (u.part() & 3) == SpellLooks.CAST ? eye : hit;
+                b = (u.part() & 3) == SpellLooks.CAST ? hit : hit.add(0, 1, 0);
+            }
+            send(p.serverLevel(), new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), a, b, color, u.ticks() > 0 ? u.ticks() : 20, u.scale(), u.blocks() < 0 ? p.getId() : -1,
+                    SpellArts.tag(cast, u.part() | SpellLooks.EXTRA, p.serverLevel().random.nextLong())));
+        }
     }
 }
