@@ -48,7 +48,7 @@ New kinds, each a room of its own:
 ## Monsters
 In groups of six, **pictures first, built only after a yes**. Quality mark: Miren. The names, weapons and fighting roles come from `dungeon_pack/05_MONSTERS.md`.
 
-1. Floors 1 to 20: goblins, skeletons, slimes, wolves, bandits, first knights.
+1. Floors 1 to 20: goblins, skeletons, slimes, wolves, bandits, first knights. **First draft drawn 2026-12-28, waits for the owner's yes:** `docs/previews/monsters/group1_before_after.jpg` (models by script: `tools/dungeon_monsters/group1.py`).
 2. Floors 21 to 50: orcs, lizardmen, dead knights, cultists, golems, bats.
 3. Floors 51 to 100: holy knights, seraph guards, demons, shadow hunters.
 4. Floors 101 to 200: dragonkin, high demons, angels, void beasts.

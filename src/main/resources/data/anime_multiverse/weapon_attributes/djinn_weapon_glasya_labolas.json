@@ -1,6 +1,7 @@
 {
-  "parent": "bettercombat:claw",
+  "parent": "bettercombat:glaive",
   "attributes": {
-    "range_bonus": 0.01
+    "range_bonus": 0.01,
+    "two_handed": true
   }
 }

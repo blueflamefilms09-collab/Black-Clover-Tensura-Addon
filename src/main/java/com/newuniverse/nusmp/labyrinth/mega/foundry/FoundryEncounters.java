@@ -45,6 +45,7 @@ public final class FoundryEncounters {
             if (roster.size() == 0) return null;
             FoundryDef d = roster.pick(road, FoundryScaling.tierOf(floor), wantFaction, f -> FactionRegistry.themeWeight(f, themeId), rnd);
             if (d == null) return null;
+            d = roster.fresh(d, floor, FoundryConfig.get(FoundryConfig.NEW_MONSTERS));
             double cost = EncounterRoll.cost(FoundryScaling.toughness(FoundryData.archetypeOf(d), d.tier(), floor));
             return new EncounterRoll.Pick(d.entityKey(), cost);
         } catch (RuntimeException | LinkageError ex) {

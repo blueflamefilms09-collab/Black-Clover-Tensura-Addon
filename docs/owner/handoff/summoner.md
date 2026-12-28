@@ -255,3 +255,9 @@ NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/T
 - Cost: one packet a cast, at most 512 faces, follower layer caps (12 whole effects a frame).
 - Not tested in game: Krena's Mount Dragon / Rider Dive (need a dragon); movement, sound, multiplayer. Great Meteor falls from above the test frame.
 - Fixed 2026-12-28: a level dash no longer lifts the player (`skill/rules/DashRules`). Open: Server test `selftest-avatarpath.free` (avatar companion, not this lane) fails at random.
+
+## Keel's own kit and sounds (2026-12-28)
+- REPLACED: Keel's shared moves by `skill/KeelKit` + `KeelSkill` (4 / 6 / 7 moves; Blessing at 50 % mastery, Holy Prayer at 75 %; Drop of God 10 %, heals 3 %; heals reach followers within 12). `keelKit=false` restores the old ones. NEW effects: Prayer Light, Holy Prayer. NEW advancements: keel_prayer, keel_revive.
+- NEW sounds: every party cast (`PartySounds`, vanilla sounds) and every summon idle / hurt / death / attack (`skill/rules/SummonVoices` -> the mod's mob voice sets; idle every ~16 s at most, volume 0.55, performers silent). `summonSounds=false` is silent. No new files in the jar.
+- Cost: one sound packet a cast; follower voices are vanilla mob sounds. Admin: `/skilltest`, spawn any summon.
+- Not built: Keel's staff model; the unapproved "30 % less damage, 30 % more healing" passive; Holy Wall is a shield on him, not a wall.

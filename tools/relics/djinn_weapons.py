@@ -294,11 +294,11 @@ def render_icon(d, dark, b, size=16, ss=8):
 # ================================================================ the lang fragment
 NAMES = {
     "baal": ("Baal's Thunder Sword", "Baal's Black Thunder Lance"), "amon": ("Amon's Flame Greatsword", "Amon's Black Sun Greatsword"),
-    "vinea": ("Vinea's Tide Trident", "Vinea's Drowned Trident"), "focalor": ("Focalor's Gale Glaive", "Focalor's Black Gale Glaive"),
+    "vinea": ("Vinea's Tidal Greatsword", "Vinea's Drowned Trident"), "focalor": ("Focalor's Gale Glaive", "Focalor's Black Gale Glaive"),
     "zagan": ("Zagan's Bloom Staff", "Zagan's Withered Staff"), "zepar": ("Zepar's Titan Axe", "Zepar's Black Titan Axe"),
     "furfur": ("Furfur's Resonance Saber", "Furfur's Black War Horn"), "marchosias": ("Marchosias' Ember Claws", "Marchosias' Black Ember Claws"),
     "sitri": ("Sitri's Dawn Bow", "Sitri's Dusk Bow"), "bifron": ("Bifron's Storm Glaive", "Bifron's Black Storm Glaive"),
-    "paimon": ("Paimon's Twin-Moon Glaive", "Paimon's Black Twin-Moon Glaive"), "vassago": ("Vassago's Abyssal Scythe", "Vassago's Black Abyssal Scythe"),
+    "paimon": ("Paimon's Feather Fan Trident", "Paimon's Black Twin-Moon Glaive"), "vassago": ("Vassago's Abyssal Flamberge", "Vassago's Black Abyssal Scythe"),
 }
 # act key -> (name, description); the keys are DjinnWeaponRules' (a test keeps the two in step)
 ACTS = {
@@ -335,7 +335,7 @@ DJINN += ["bael", "agares", "valefor", "barbatos", "gusion", "vepar", "shax", "b
 TARGET.update({"bael": 3.1, "agares": 3.4, "valefor": 2.3, "barbatos": 2.7, "gusion": 2.9, "vepar": 3.0, "shax": 2.3, "buer": 2.9, "andrealphus": 3.3, "kimaris": 3.5, "amdusias": 2.6, "belial": 3.2, "decarabia": 2.3, "seere": 2.8, "dantalion": 2.8, "andromalius": 3.2, "glasya_labolas": 2.3, "haagenti": 2.7, "crocell": 3.0, "furcas": 3.4, "balam": 3.1, "alloces": 3.0, "camio": 2.8, "murmur": 2.8})
 NAMES.update({
     "bael": ("Bael's Crown Claymore", "Bael's Black Crown Claymore"),
-    "agares": ("Agares' Riptide Harpoon", "Agares' Drowned Harpoon"),
+    "agares": ("Agares' Riptide Sword", "Agares' Drowned Harpoon"),
     "valefor": ("Valefor's Stormheart Dagger", "Valefor's Black Stormheart Daggers"),
     "barbatos": ("Barbatos' Greenwood Bow", "Barbatos' Withered Greenwood Bow"),
     "gusion": ("Gusion's Mirrorwater Rapier", "Gusion's Black Mirrorwater Rapier"),
@@ -350,7 +350,7 @@ NAMES.update({
     "seere": ("Seere's Swift Wind Sabre", "Seere's Black Wind Sabre"),
     "dantalion": ("Dantalion's Scholar Staff", "Dantalion's Black Scholar Staff"),
     "andromalius": ("Andromalius' Seeker Spear", "Andromalius' Black Seeker Spear"),
-    "glasya_labolas": ("Glasya-Labolas' Slaughter Fangs", "Glasya-Labolas' Black Slaughter Fangs"),
+    "glasya_labolas": ("Glasya-Labolas' Black Sun Poleaxe", "Glasya-Labolas' Black Slaughter Fangs"),
     "haagenti": ("Haagenti's Bull Cleaver", "Haagenti's Black Bull Cleaver"),
     "crocell": ("Crocell's Frost Sage Saber", "Crocell's Black Frost Staff"),
     "furcas": ("Furcas' Ice-Wind Halberd", "Furcas' Black Ice-Wind Halberd"),

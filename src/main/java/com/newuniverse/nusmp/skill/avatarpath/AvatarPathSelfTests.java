@@ -257,9 +257,16 @@ final class AvatarPathSelfTests {
             p.setYRot(0);
             p.setXRot(0);
             p.setYHeadRot(0);
+            zombie.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);
+            zombie.setHealth(1000);
+            AvatarCombat.strike(b, two, zombie);
+            float single = 1000 - zombie.getHealth();
+            zombie.setHealth(1000);
+            zombie.invulnerableTime = 0;
             float before = zombie.getHealth();
             if (!AvatarGod.barrage(p, o, () -> true)) return Result.fail("Barrage refused");
             if (zombie.getHealth() >= before) return Result.fail("Barrage did no damage");
+            if (before - zombie.getHealth() < single * 1.5) return Result.fail("Barrage of several avatars did " + (before - zombie.getHealth()) + ", one alone does " + single);
 
             a.moveTo(p.getX() + 4, p.getY(), p.getZ(), 0, 0);
             if (!AvatarGod.swap(p, held, one, () -> true)) return Result.fail("Body Swap refused");

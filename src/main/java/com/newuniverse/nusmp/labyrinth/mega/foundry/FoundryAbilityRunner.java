@@ -47,7 +47,7 @@ public final class FoundryAbilityRunner {
         int dashLeft, leapLeft, leapAge, guardLeft, enragedLeft, auraLeft, thornLeft, regenLeft, markLeft;
         Vec3 dashDir = Vec3.ZERO;
         double dashPow, leapPow, leapRadius, thornPow;
-        boolean dashHit;
+        boolean dashHit, packCall;
         FoundryAbility aura;
         /** 1.107.0: where the telegraphed attack was aimed when its aim froze (set by {@code TelegraphedAttackGoal} just before {@link #fire}, consumed by it); null = aim at the target's live position as before. */
         Vec3 aim;
@@ -74,6 +74,14 @@ public final class FoundryAbilityRunner {
         State s = m.fx;
         return new FoundryAbility.Situation(dist, share, t != null, allies, weakest, minions, s.guardLeft > 0, s.enragedLeft > 0, s.auraLeft > 0, s.markLeft > 0 && t != null,
                 s.thornLeft > 0, s.regenLeft > 0);
+    }
+
+    /** 7.72.0: the wolf that hunts as a pack: when one crouches to pounce, those near it that hunt the same prey crouch with it. */
+    static final String PACK = "bonemask_wolf";
+
+    static void callPack(FoundryMobEntity m, FoundryAbility a) {
+        if (a.kind() != FoundryAbility.Kind.LEAP || !PACK.equals(m.foundryId()) || m.foe() == null || !(m.level() instanceof ServerLevel level)) return;
+        for (FoundryMobEntity f : level.getEntitiesOfClass(FoundryMobEntity.class, m.getBoundingBox().inflate(10.0), e -> e != m && e.isAlive() && !e.casting() && PACK.equals(e.foundryId()) && e.foe() == m.foe())) f.fx.packCall = true;
     }
 
     // ================================================================ firing
@@ -286,7 +294,7 @@ public final class FoundryAbilityRunner {
         if (pool.isEmpty()) pool = FoundryData.roster().minions(d.road(), Math.max(1, d.tier() - 1), null);
         if (pool.isEmpty()) return;
         for (int i = 0; i < Math.min(room, Math.max(1, a.n())); i++) {
-            FoundryDef pick = pool.get(m.getRandom().nextInt(pool.size()));
+            FoundryDef pick = FoundryData.roster().fresh(pool.get(m.getRandom().nextInt(pool.size())), m.floor(), FoundryConfig.get(FoundryConfig.NEW_MONSTERS));
             FoundryMobEntity e = FoundryRegistry.MOB.get().create(level);
             if (e == null) continue;
             double ang = m.getRandom().nextDouble() * Math.PI * 2.0, rad = 1.5 + m.getRandom().nextDouble() * Math.max(1.0, a.r());

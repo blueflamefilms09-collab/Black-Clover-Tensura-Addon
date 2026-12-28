@@ -471,6 +471,10 @@ add(du + "mega_three_spirits", du + "mega_clue", "Two of Them Lied", "\"One of u
 # 7.69.0: the goals of locked rooms and the rule of every ten floors (labyrinth.mega.lockdown, labyrinth.mega.twist)
 add(du + "mega_twist", du + "mega", "House Rules", "\"Read the sign first. The last party did not.\" - an old dungeon explorer. Come into ten floors of the Mega-Dungeon that have their own rule.",
     "minecraft:warped_sign", ev("mega.twist"), xp=20)
+add(du + "mega_new_faces", du + "mega", "New Faces Downstairs", "\"The goblins got shields. The wolves got masks. I got a new route.\" - an old dungeon explorer. Defeat one of the monsters that moved into floors 1 to 20.",
+    "minecraft:bone", ev("mega.new_monster"), xp=20)
+add(du + "mega_hollow_knight", du + "mega_new_faces", "Nobody Home", "\"I knocked on the helmet. Something in there knocked back.\" - a dungeon explorer. Defeat a Hollow Knight.",
+    "minecraft:iron_helmet", ev("mega.new_monster", arg="hollow_knight"), xp=30)
 add(du + "mega_goal_hold", du + "mega", "Stand Your Ground", "\"Everyone runs from the light. Try standing in it.\" - an old dungeon explorer. Open a locked room by holding its circle.",
     "minecraft:glowstone", ev("mega.room_goal", arg="hold"), xp=30)
 add(du + "mega_goal_crystals", du + "mega", "Bad for Business", "\"The crystals pay for the lock. So break the bank.\" - an old dungeon explorer. Open a locked room by breaking its crystals.",
@@ -774,6 +778,11 @@ add(SU + "cecile_twin", SU + "dogora_peerless", "Two Stars Falling", "\"One was 
     "minecraft:fire_charge", ev("party.cecile.move", 1, "twin_meteor"), frame="goal", xp=80)
 add(SU + "cecile_abyss", SU + "dogora_kagutsuchi", "Into the Abyss", "\"Do not look down. I mean it, Allen.\" - Cecile. Open the Abyss.",
     "minecraft:ender_eye", ev("party.cecile.move", 1, "abyss"), frame="challenge", xp=150)
+# Keel's own kit. Event (server): party.keel.move <move id>, fired by KeelSkill.
+add(SU + "keel_prayer", SU + "cecile_twin", "A Saint Kneels", "\"Stand still. All of you. I only want to say this once.\" - Keel. Call Holy Prayer.",
+    "minecraft:golden_apple", ev("party.keel.move", 1, "holy_prayer"), frame="goal", xp=80)
+add(SU + "keel_revive", SU + "cecile_abyss", "Not Today", "\"I did not give you permission to die.\" - Keel. Call Last Prayer.",
+    "minecraft:totem_of_undying", ev("party.keel.move", 1, "last_prayer"), frame="challenge", xp=150)
 # Miren, the Cardless (lane MIREN, rule 24): same tab, hung under the last leaf so the tab stays within the 32-row limit (AdvancementLayoutTest). Events (server): miren.meet, miren.trial <1|2|3>, miren.duel, miren.skin.
 MI = "followers/miren_"
 add(MI + "meet", SU + "astrel", "Miren, the Cardless", "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",

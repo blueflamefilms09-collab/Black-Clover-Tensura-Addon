@@ -217,3 +217,12 @@ Approved from `docs/owner/fran_race/storm_film.mp4` ("Build this Storm Charge").
 **Cost:** still one small packet a second to players nearby, one more per charge earned and one per hit that lets them go. No entities, no world scans. Per frame at most 121 faces with one tail, 271 with three, 721 with nine (the most the setting allows); the hit 177 / 529 / 1060 for less than a second; far away or in a crowd about 190 / 310 with three.
 **Admin:** nothing new: `/blackcat race <player> 4`, `/blackcat ready <player>` fills the charges.
 **Not done:** no sound of its own for the lash; two real players at once are untested.
+
+## Celestial Roar in its new look (built in)
+
+**REPLACED (look only):** Celestial Roar. She calls, stars light up one after the other and lightning joins them into the head of a tiger with the night in it; the eyes open, then the jaws (0.55 s after the press). The voice rolls over the ground as far as the skill reaches and follows hills. To every foe that is held a star flies out of the head and closes a chain of five stars round it; one goes out each second, the last when the slow and the weakness are over. Film of the preview: `docs/owner/fran_race/roar_film.mp4`.
+**KEPT:** rules, numbers, texts and the sound (8 blocks, 5 seconds, 45 seconds wait, at most 24 foes); the older look with the client setting `visual.flowingMagic` off.
+**To know:** the head turns to whoever is watching. In her own eyes it stands in front of her, the way she looked when she pressed; nearer and smaller before a wall or under a low roof. The slow and weakness start on the press, the star arrives about 0.7 s later. No chain on a foe the skill cannot weaken, and none is drawn on somebody invisible. A chain goes out with its foe.
+**Cost:** one small packet for the head and one for each foe held (at most 24), once in 45 seconds for each cat, to players nearby; they count in the packet budget of a tick. No entities. When it starts each client looks for the ground at 48 places and for room with a few looks, once. Per frame at most 1307 faces for the first roar for 38 ticks, 986 for the next two, 874 after that and far away; a chain at most 185 (the first six), 91 (the next ten), 81 (the rest).
+**Admin:** nothing new: `/blackcat race <player> 5`, `/blackcat ready <player>` clears the wait. Recording: commit token `[shot-blackcat-roar]`.
+**Not done:** no sound of its own; two real players at once are untested.
