@@ -1,0 +1,16 @@
+# Mud Magic (class MudSpells). SHAPE=part: cast|zone|burst|front|frontburst|hide, *times the power sent, :other ticks, +SHAPE=part@blocks*power:ticks one effect more
+attribute_bolt MUD_FX1=cast MUD_FX3=burst*2
+attribute_cut MUD_FX1=cast
+attribute_field MUD_FX1=cast MUD_FX2=zone
+attribute_domain MUD_FX2=zone MUD_FX3=burst*2:34
+attribute_guard MUD_FX3=burst*1.43:200
+mud_golem MUD_FX3=burst*1:44
+mud_spout MUD_FX3=hide +burst@18*2:32
+mud_wall MUD_FX2=hide MUD_FX3=front*3:160 +front@2.5*3:24
+mud_shackle MUD_FX1=cast MUD_FX2=zone
+mud_barrage MUD_FX2=zone MUD_FX3=burst*2.5:18
+mud_splash MUD_FX3=burst*1.2:26
+mud_slide MUD_FX1=cast:30
+grasping_mud MUD_FX1=cast:24
+mud_armor MUD_FX2=burst:240!
+quagmire MUD_FX2=zone MAGIC_CIRCLE=hide

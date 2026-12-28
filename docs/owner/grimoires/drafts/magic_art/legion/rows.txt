@@ -1,0 +1,15 @@
+# page effects
+legion_strike LEGION_FX1=cast:18 LEGION_FX3=burst
+pawn_march LEGION_FX1=cast:24 LEGION_FX3=burst
+muster_soldiers LEGION_FX2=front:34
+knight_gambit LEGION_FX1=cast:20! LEGION_FX3=burst:24
+soldier_snare LEGION_FX1=hide LEGION_FX2=zone
+commanders_banner LEGION_FX2=front:80 LEGION_FX3=hide
+rook_barricade LEGION_FX2=front:44 LEGION_FX3=hide
+blink_castling LEGION_FX1=cast:18 LEGION_FX3=zone*3:22
+gehenna_game LEGION_FX2=zone LEGION_FX3=hide
+endless_domination LEGION_FX1=cast LEGION_FX2=hide LEGION_FX3=hide +zone*4:300
+end_empress LEGION_FX1=cast:30 LEGION_FX2=hide LEGION_FX3=hide +front@28*8:196
+bishops_reach LEGION_FX1=cast:22
+queens_charge LEGION_FX2=cast:26
+checkmate_field LEGION_FX3=zone*3:80!

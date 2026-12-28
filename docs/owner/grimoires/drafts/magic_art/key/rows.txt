@@ -1,0 +1,15 @@
+key_strike KEY_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=frontburst*4
+skeleton_keys KEY_FX1=cast:18! MAGIC_CIRCLE_EXPLOSION=burst*4.6:22
+janus_baptism KEY_FX1=cast KEY_FX3=frontburst*1.5:36
+keyhole_prison KEY_FX1=cast:12 KEY_FX2=zone*1.5 KEY_FX3=burst
+door_step KEY_FX1=cast:14 KEY_FX2=front
+master_key KEY_FX2=zone KEY_FX3=burst
+bolted_door KEY_FX2=zone KEY_FX3=hide
+unlock KEY_FX3=burst*1.22:30 KEY_FX2=zone*2
+locked_domain KEY_FX2=zone KEY_FX3=burst
+key_armory KEY_FX2=front KEY_FX1=cast*2:14 KEY_FX3=burst*2.8:20
+janus_abigail KEY_FX2=frontburst KEY_FX1=cast:22 KEY_FX3=burst*2:22
+doom_s_gate KEY_FX2=frontburst KEY_FX1=cast:28 KEY_FX3=frontburst
+gate_of_keys KEY_FX3=burst
+key_guard KEY_FX3=frontburst
+lock_pick KEY_FX1=cast KEY_FX2=frontburst*1.6:24

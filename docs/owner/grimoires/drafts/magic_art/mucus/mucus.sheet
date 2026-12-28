@@ -1,0 +1,25 @@
+# page part dur size len
+attribute_bolt cast 14 0.9 22
+attribute_bolt burst 20 0.6 10
+attribute_cut cast 12 1.0 9
+attribute_cut burst 18 0.5 9
+attribute_field cast 12 0.9 14
+attribute_field zone 160 5 10
+attribute_domain burst 34 1.6 0
+attribute_domain zone 60 7 0
+attribute_guard burst 200 0.7 0
+mucus_construct burst 44 1.2 8
+smother cast 12 0.9 10
+smother burst 70 1.2 9
+absorption_wall zone 160 3 2.5
+sticky_trail zone 70 1.95 6
+mucus_burst cast 14 1.0 14
+mucus_burst zone 70 5 10
+mucus_burst burst 22 0.7 9
+mucus_spit cast 14 1.5 6
+mucus_siphon cast 15 0.9 22
+mucus_siphon burst 20 0.6 9
+mucus_cocoon burst 160 1.0 0
+glob_slam burst 24 1.33 10
+mucus_whirl zone 30 5 10
+sticky_trail zone 22 1.1 0

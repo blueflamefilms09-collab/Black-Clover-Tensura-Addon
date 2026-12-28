@@ -805,3 +805,9 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - `DiceBook.gamblersFallacy`: after a rolled 1 the later dice are still shown and can fumble again (they do no damage); the check comes too late.
 - `random_encounter` (Game): the board is sent 4 blocks wide but hurts within 6 blocks; the new drawing is drawn at 6.
 - Demon Water, Drowned Chains: sends its floor effect from the caster's eye to the target, so the old look draws it at the eye.
+- Reported while drawing group 10 (from the helpers, still to be checked in the code before anything is changed):
+  - Ice Wedge, Wedge Wall: the V is built with its point next to the caster; the text says it points at the enemy.
+  - Ice Wedge, Wedge Driver: sends a direction where a place is expected (harmless with the new drawing).
+  - Air, Vacuum Seal: the effect stays where the target stood before the pull.
+  - Text and code differ: Air Blade (text 12 blocks, code 18), Iron Strike and Iron Bullet (distances), Iron Curtain (text 3 absorption hearts, code 6), Gehenna Game (text 7 wide, code 14 wide). Numbers stay as they are until the owner decides which is right.
+  - Iron Anvil: seen level from behind, the falling anvil covers the whole view; check in the game before it goes in.

@@ -1,0 +1,23 @@
+# page part dur size len
+attribute_bolt cast 26 0.9 20
+attribute_bolt burst 26 1.2 10
+attribute_cut cast 18 1.2 9
+attribute_field cast 12 0.9 12
+attribute_field zone 160 5 10
+attribute_domain zone 140 7 14
+attribute_domain burst 34 3.0 14
+attribute_guard burst 200 1.0 0
+mud_golem burst 44 1.3 8
+mud_spout burst 32 2.0 10
+mud_wall zone 160 3 8
+mud_wall zone 24 3 6
+mud_shackle cast 12 0.9 10
+mud_shackle zone 70 1.6 8
+mud_barrage zone 70 7 14
+mud_barrage burst 18 1.25 9
+mud_splash burst 26 1.4 0
+mud_slide cast 30 1.0 8
+grasping_mud cast 24 1.0 12
+mud_armor burst 240 1.0 0
+quagmire zone 100 5 10
+attribute_field zone 22 1.1 0

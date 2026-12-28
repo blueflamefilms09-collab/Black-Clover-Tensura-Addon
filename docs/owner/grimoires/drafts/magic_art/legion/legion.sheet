@@ -1,0 +1,21 @@
+# page part dur size len [tint]
+legion_strike cast 18 0.9 22
+legion_strike burst 20 0.6 10
+pawn_march cast 24 0.5 9
+pawn_march burst 14 0.5 10
+muster_soldiers zone 34 3 3
+knight_gambit cast 20 0.9 11
+knight_gambit burst 24 1 10
+soldier_snare zone 60 1.6 9
+commanders_banner zone 80 8 0
+rook_barricade zone 44 3 3
+blink_castling cast 18 1 12
+blink_castling zone 22 1.8 9
+gehenna_game zone 160 7 12
+endless_domination zone 300 4 0
+endless_domination cast 12 0.7 10
+end_empress cast 30 0.7 12
+end_empress zone 196 8 18
+bishops_reach cast 22 1.2 14
+queens_charge cast 26 1 9
+checkmate_field zone 80 5 9

@@ -1,0 +1,15 @@
+attribute_bolt AIR_FX1=cast AIR_FX3=burst*1.7 AIR_FX2=hide
+attribute_cut +cast@18:20 AIR_FX3=burst*3.5 AIR_FX2=hide
+attribute_field AIR_FX2=zone*1.5!
+attribute_domain AIR_FX3=hide AIR_FX2=hide +zone:300
+attribute_guard AIR_FX3=burst*2 AIR_FX2=hide +zone:180
+air_step AIR_FX1=cast AIR_FX2=hide
+pressure_burst +zone@18:30 AIR_FX3=burst*1.65 AIR_FX2=hide
+vacuum_seal AIR_FX2=zone!
+air_gust_jab AIR_FX1=cast AIR_FX2=hide
+air_needles AIR_FX1=cast! AIR_FX3=burst*6.5 AIR_FX2=hide
+featherfall_gift AIR_FX2=zone*8:60!
+air_updraft AIR_FX3=zone*3:30 AIR_FX2=hide
+compression_lance AIR_FX1=cast AIR_FX2=hide
+air_pressure_wall AIR_FX3=front*2.3:30 AIR_FX2=hide
+pressure_rampart MAGIC_CIRCLE=hide AIR_FX2=hide +zone*4:80

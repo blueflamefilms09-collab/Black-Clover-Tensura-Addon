@@ -1,0 +1,15 @@
+iron_strike IRON_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+iron_bullet IRON_FX1=cast IRON_FX3=burst*1.25
+iron_shrapnel IRON_FX1=cast
+iron_sword_rain IRON_FX2=zone IRON_FX1=cast IRON_FX3=burst:44
+iron_shackles IRON_FX1=cast IRON_FX2=zone
+iron_charge IRON_FX1=cast
+iron_fist IRON_FX3=burst
+iron_wall IRON_FX2=front:170 IRON_FX3=hide
+immovable_guardian_deity IRON_FX2=zone IRON_FX3=burst
+rust_field IRON_FX2=zone IRON_FX3=burst
+iron_god_of_war IRON_FX2=front IRON_FX3=burst
+iron_anvil IRON_FX2=zone IRON_FX1=cast IRON_FX3=burst:70
+iron_filings IRON_FX3=cast
+magnetic_pull IRON_FX2=zone*2.5
+iron_curtain IRON_FX2=hide +zone*1.8:160
