@@ -33,7 +33,7 @@ Nothing is removed; this is only the sorting.
 | mereoleona_purgatory_abyss | exclusive: Mereoleona, blue | Abyss |
 | mereoleona_hellfire_incarnate | exclusive: Mereoleona | Hellfire Incarnate |
 | purgatory_flame_burial | exclusive: Mereoleona | Flame Burial, ch. 358 |
-| purgatory_cremation | exclusive: Mereoleona | no source found for this name |
+| purgatory_cremation | exclusive: Mereoleona | ch. 358 according to sportskeeda: the new variant 'Calidos Brachium Purgatory: Cremation' (seen as a search summary; other pages call the move of ch. 358 Flame Burial) |
 | exploding_buckshot | exclusive: Magna | Exploding Buckshot |
 | prison_kill_buckshot | exclusive: Magna | Prison Death Scattershot (title of a clip) |
 | grand_slam | exclusive: Magna, bat | Grand Slam |

@@ -28,3 +28,86 @@ The exact keys (direction of each limb: forward, up, right) are in `FireFilm.jav
 | 4.2-6 | follows through down across the left knee | tucked | bent far forward | right leg swings up behind |
 | 6-11 | hangs low | tucked | watches the ball fly (blast at t 10) | right foot comes down |
 | 11-16 | back to the side | back to the side | straightens | feet together |
+
+# Group 1 - Mereoleona (raw fists, huge arms; she never makes a sign, she hits)
+All movements are turns of the six normal player parts.
+
+## mereoleona_brachium_barrage - she boxes the air, the fists land there
+| t | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-1 | torn back, elbow high | loose | twists right | left foot steps in |
+| 1-2 | straight punch (HIT 1 at t 2) | back to the ribs | whips left, leans in | wide stand |
+| 4-6 | back | straight punch (HIT 2, t 6) | whips right | holds |
+| 8-10 | straight punch (HIT 3, t 10) | back | whips left | holds |
+| 12-14 | back | straight punch (HIT 4, t 14) | whips right | holds |
+| 15-17.5 | from straight above down like a hammer (HIT 5, t 17) | back | bends far forward, drops | deep stand |
+| 17.5-28 | fist stays low, then sinks | sinks | straightens | feet together |
+
+## mereoleona_purgatory
+**Where the blue comes from:** from the source. ja.wikipedia (character list of Black Clover, Mereoleona's spells) says of Purgatory (灼熱腕 煉獄): with her Mana Zone fully open she raises an enormous amount of BLUE fire that burns everything around her. An online article (sportskeeda, seen as a search summary) names chapters 153 and 275 for the spell; none of the pages says in which chapter or episode the blue is first seen, so that is not known.
+**Our own design:** her orange fire going out first, the two giant blue arms and the fists meeting.
+| t | arms | body | legs |
+|---|---|---|---|
+| 0-5 | both forearms cross in front of the chest while her fire creeps back | curls forward, sinks | feet closed |
+| 5-6 | torn open to both sides, fists closed (blue ignition, t 5) | chest out | feet jump apart |
+| 6-14 | wide, slowly up with the big arms; at t 14.4 both fists snap toward each other | leans back | wide stand |
+| 14-22 | sink to the sides, stay a little open | upright | wide stand |
+| to the end | open, ready | breathes | normal walking |
+
+## mereoleona_purgatory_abyss
+**Colour:** the same source calls the Abyss (煉獄・深淵) only "a gigantic flame" and gives NO colour. Darker blue is our choice, because it is a stronger Purgatory. The black pit and the hand with five claws are our own design.
+| t | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-1 | from overhead straight into the ground | behind her | bends far down | one knee almost on the ground |
+| 1-6 | fist stays in the ground | behind | holds | holds |
+| 6-12 | rises slowly, palm up, as if lifting the hand out of the hole | low, open | straightens | stands up |
+| 17-21 | closes to a fist (the claws close) | low | still | still |
+| 22-28 | drops | drops | straight | feet together |
+
+## mereoleona_hellfire_incarnate
+| t | arms | body | legs |
+|---|---|---|---|
+| 0-1.5 | in front, then thrown open to both sides | arches back | feet apart |
+| 1.5-20 | high and wide, fingers up, the giant does the same | arched back, trembles at t 8-17 with the howl | wide stand |
+| 20-28 | sink | upright | wide stand |
+
+## purgatory_flame_burial
+| t | arms | body | legs |
+|---|---|---|---|
+| 0-5 | come up and cross over the chest, like in a coffin | head down | feet closed |
+| 5-11 | crossed and tight while the hands close | curls in | knees a little bent |
+| 11-13 | torn down and open, the grave bursts (t 12) | up, chest out | feet apart |
+| to the end | low and open | normal | normal |
+
+# Group 2 - Leopold (everything turns)
+## spiral_flame
+| t | arms | body | legs |
+|---|---|---|---|
+| 0-1.4 | both back at the hips | leans back | feet closed |
+| 1.4-2.6 | both thrust forward, wrists together, palms out (best: left hand turned upside down) | leans in | right leg back, left bent |
+| 2.6-14 | stay out, the hands turn against each other | pushed back a little | holds |
+| 14-20 | sink | straight | feet together |
+
+## leopold_deep_spiral_flame
+| t | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-1 | wound across the chest to the left | wound behind the back | turned far to the left, low | knees bent |
+| 1-5 | flies out to the side | flies out to the other side | one hard turn to the right (at least half a turn in the game) | on the balls of the feet |
+| 5-14 | both level, palms out | same | held | wide stand |
+| 14-20 | sink | sink | back to the front | feet together |
+
+## leopold_crimson_eruption
+| t | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-20 | points down at the place and draws circles, one turn in 8 ticks, getting tighter | low | half turned | still |
+| 20-23 | both come down with it, palms to the ground | same | bends | knees bent |
+| 23-25 | both torn up (HIT at t 24) | same | leans back | stands up |
+| 25-44 | high, then sink | same | straight | straight |
+
+## wild_bursting_flame
+| t | legs | arms | body |
+|---|---|---|---|
+| 0-1.2 | right knee up, stamps (wave 1) | swing out for balance | rocks to the left |
+| 5.4-7 | left knee up, stamps (wave 2) | swing up to the sides | rocks to the right |
+| 11.4-13 | right knee up, stamps hardest (wave 3) | thrown up, then down and open | sinks into the stand |
+| 20-26 | together | sink | straight |
