@@ -41,5 +41,6 @@ class PartyFxTest {
         for (int tier = 0; tier < 3; tier++) for (var m : com.newuniverse.nusmp.skill.DogoraKit.forTier(tier)) assertTrue(all.contains(com.newuniverse.nusmp.skill.DogoraKit.magic(m.id(), tier).substring("party_".length()) + ":"), m.id());
         for (int tier = 0; tier < 3; tier++) for (var m : com.newuniverse.nusmp.skill.KrenaKit.forTier(tier)) assertTrue(all.contains(com.newuniverse.nusmp.skill.KrenaKit.magic(m.id(), tier).substring("party_".length()) + ":"), m.id());
         for (var def : com.newuniverse.nusmp.skill.PartyTable.ALL) if (!java.util.Set.of("krena", "dogora", "cecile").contains(def.hero())) for (var m : def.moves()) assertTrue(all.contains(" " + def.hero() + "_" + m.id() + ":"), def.hero() + " " + m.id());
+        for (int tier = 0; tier < 3; tier++) for (var m : com.newuniverse.nusmp.skill.KeelKit.forTier(tier)) assertTrue(all.contains(" keel_" + m.id() + ":"), m.id());
     }
 }
