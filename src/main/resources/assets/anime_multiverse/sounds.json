@@ -10692,6 +10692,134 @@
       }
     ]
   },
+  "black_cat.reflex": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.reflex",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/reflex"
+      }
+    ]
+  },
+  "black_cat.prowl": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.prowl",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/prowl"
+      }
+    ]
+  },
+  "black_cat.prowl_hit": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.prowl_hit",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/prowl_hit"
+      }
+    ]
+  },
+  "black_cat.charge_1": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.charge",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/charge",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "black_cat.charge_2": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.charge",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/charge",
+        "pitch": 1.05
+      }
+    ]
+  },
+  "black_cat.charge_3": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.charge",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/charge",
+        "pitch": 1.2
+      }
+    ]
+  },
+  "black_cat.lash_1": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.lash",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/lash_1"
+      }
+    ]
+  },
+  "black_cat.lash_2": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.lash",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/lash_2"
+      }
+    ]
+  },
+  "black_cat.lash_3": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.lash",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/lash_3"
+      }
+    ]
+  },
+  "black_cat.domain": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.domain",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/domain_1"
+      },
+      {
+        "name": "anime_multiverse:black_cat/domain_2"
+      },
+      {
+        "name": "anime_multiverse:black_cat/domain_3"
+      }
+    ]
+  },
+  "black_cat.roar": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.roar",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/roar",
+        "stream": true
+      }
+    ]
+  },
+  "black_cat.pounce": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.pounce",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/pounce_1"
+      },
+      {
+        "name": "anime_multiverse:black_cat/pounce_2"
+      },
+      {
+        "name": "anime_multiverse:black_cat/pounce_3"
+      }
+    ]
+  },
+  "black_cat.mark": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.mark",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/mark"
+      }
+    ]
+  },
+  "black_cat.mark_full": {
+    "subtitle": "subtitles.anime_multiverse.black_cat.mark_full",
+    "sounds": [
+      {
+        "name": "anime_multiverse:black_cat/mark_full"
+      }
+    ]
+  },
   "follower.hearthguard_open_grate": {
     "subtitle": "subtitles.anime_multiverse.follower.hearthguard_open_grate",
     "sounds": [

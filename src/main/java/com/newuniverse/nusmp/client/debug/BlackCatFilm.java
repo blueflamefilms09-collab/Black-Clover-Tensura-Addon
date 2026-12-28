@@ -137,8 +137,44 @@ final class BlackCatFilm {
         }, () -> ClientShot.say("blackcatfilm: HAS NO FOE")));
     }
 
+    /** The scene [shot-blackcat-sounds]: every skill once at full speed, the second time round with the older look. The game writes what it plays into clientshot/heard.ogg; the log says what was asked for and what came of it. */
+    private static final boolean LISTEN = "blackcatsounds".equals(System.getenv("CLIENTSHOT_SCENE"));
+    private static final String[] HEAR = {"start", "run", "stop", "lash", "mark", "mark", "mark", "mark", "mark", "mark", "clear", "prowl", "ambush", "reflex", "roar", "awaken", "fight", "fight", "fight", "end"};
+    private static int listen(Minecraft mc, Player p) {
+        boolean old = clip >= HEAR.length;
+        if (clip == 2 * HEAR.length) return -1;
+        String what = HEAR[clip++ % HEAR.length];
+        ClientShot.say("blackcatfilm: listen " + what + (old ? " (older look)" : ""));
+        switch (what) {
+            case "start" -> {
+                if (!old) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.sound.PlaySoundEvent s) -> {
+                    if (s.getOriginalSound().getLocation().getPath().startsWith("black_cat.")) ClientShot.say("blackcatfilm: sound " + s.getOriginalSound().getLocation().getPath() + " in the game " + SolidSpells.flowing());
+                });
+                mc.setScreen(null);
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                SolidSpells.setFlowing(!old);
+                run(mc, p, "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "difficulty normal", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s 6");
+                ClientShot.onServer(mc, p, BlackCat::calmForShot);
+                return 160;
+            }
+            case "run", "stop" -> { boolean go = what.equals("run"); mc.options.keyUp.setDown(go); mc.options.keySprint.setDown(go); if (!go) run(mc, p, "tp @s ~ ~ ~ 0 0", NEAR); return go ? 130 : 20; }
+            case "lash", "mark", "ambush", "fight" -> { blow(mc, p); return what.equals("mark") ? 20 : 40; }
+            case "clear" -> { run(mc, p, "kill @e[tag=shot]"); return 40; }
+            case "prowl" -> {
+                run(mc, p, NEAR);
+                ClientShot.onServer(mc, p, sp -> { BlackCat.readyForShot(sp); SkillAPI.getSkillsFrom(sp).getSkill(BlackCatSkills.SHADOW_PROWL.getId()).ifPresent(i -> com.newuniverse.nusmp.blackcat.BlackCatArts.prowl(sp, i)); });
+                return 60;
+            }
+            case "reflex" -> { run(mc, p, "blackcat reflex @s"); return 50; }
+            case "roar" -> { ClientShot.onServer(mc, p, sp -> SkillAPI.getSkillsFrom(sp).getSkill(BlackCatSkills.CELESTIAL_ROAR.getId()).ifPresent(i -> com.newuniverse.nusmp.blackcat.BlackCatArts.roar(sp, i))); return 110; }
+            case "awaken" -> { run(mc, p, foe("husk", "~2 ~ ~3.4")); press(mc, p, 0); return 130; }
+            default -> { run(mc, p, "kill @e[tag=shot]"); SolidSpells.setFlowing(true); return 60; }
+        }
+    }
+
     /** One step; returns the ticks to wait before the next one (0 = the very next tick), -1 when every clip is on disk. */
     static int next(Minecraft mc, Player p) {
+        if (LISTEN) return listen(mc, p);
         if (clip >= CLIPS.length) { SolidSpells.setFlowing(true); mc.setCameraEntity(p); return -1; }
         String[] c = CLIPS[clip];
         if (t == -2) {
