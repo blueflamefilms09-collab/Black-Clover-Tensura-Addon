@@ -69,7 +69,7 @@ public final class GrimoireGuard {
     }
 
     /** 7.57.0: the skills of the Black Cat race: they come and go with the race, nobody else gets one. */
-    public static boolean isCatSkill(ResourceLocation id) { return id != null && (com.newuniverse.nusmp.skill.BlackCatSkills.ours(id) || com.newuniverse.nusmp.skill.SaiyanTraitSkills.ours(id) || com.newuniverse.nusmp.skill.SaiyanMoveSkill.ours(id)); }          // race skills of both races
+    public static boolean isCatSkill(ResourceLocation id) { return id != null && (com.newuniverse.nusmp.skill.BlackCatSkills.ours(id) || com.newuniverse.nusmp.skill.SaiyanTraitSkills.ours(id) || com.newuniverse.nusmp.skill.SaiyanMoveSkill.ours(id) || com.newuniverse.nusmp.skill.SaiyanSignatureSkill.ours(id)); }          // race skills of both races
 
     /** 7.59.0: One For All with Plus Ultra and Last Embers, and Half-Cold Half-Hot. */
     public static boolean isQuirk(ResourceLocation id) { return id != null && GrimoireGuardRules.quirk(id.getNamespace(), id.getPath()); }

@@ -160,3 +160,6 @@ CHANGED: Ki is Tensura aura (`kiUsesAura`, false = magicule as before). Moves, f
 
 ## Slice 4b: status menu (owner)
 NEW: Saiyan Prodigy mode "Status" opens `SaiyanStatusScreen` (packet `saiyan_status`, only on the press). REPLACED: the corner panel now shows only while charging or sensing (client `saiyanHud.alwaysShow = true` for the old way). Not seen in a game.
+
+## Slice 4c: signature moves (owner approved the list)
+NEW: `SaiyanSignatureSkill`, a Unique skill per step (7 reused Dragon Ball moves, 4 new: Eraser Cannon, Gigantic Meteor, Silver Kamehameha, Hakai), paid in aura; `signatureSkills = false` turns it off. Base and Super Saiyan Blood keep Ki Blast / Kamehameha, now Unique. Admin `/saiyan tree set`, `/skilltest`. Not seen in a game.

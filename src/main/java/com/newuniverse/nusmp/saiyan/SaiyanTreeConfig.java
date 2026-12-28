@@ -30,6 +30,9 @@ public class SaiyanTreeConfig extends ManasConfig {
     @Comment("true = a Saiyan's Ki is Tensura AURA (battle aura, not magic): Saiyan moves, forms and Dragon Ball skills are paid in aura and the race has a big aura pool and a small magicule pool. false = Ki is the magicule pool, as before.")
     public boolean kiUsesAura = true;
 
+    @Comment("true = each step of the tree also gives its signature move from the show as a Unique skill (paid in aura).")
+    public boolean signatureSkills = true;
+
     public Stats saiyan = new Stats(0);
     public Stats elite_saiyan = new Stats(1);
     public Stats super_saiyan_blood = new Stats(2);

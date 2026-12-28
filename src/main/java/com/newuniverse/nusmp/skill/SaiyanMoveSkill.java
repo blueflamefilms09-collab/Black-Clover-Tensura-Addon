@@ -29,7 +29,7 @@ public final class SaiyanMoveSkill extends NUSkill {
     private final SaiyanMoves.Move move;
 
     private SaiyanMoveSkill(SkillText text, SaiyanMoves.Move move) {
-        super(SkillType.INTRINSIC, text, false);
+        super(move.step().equals("saiyan") || move.step().equals("super_saiyan_blood") ? SkillType.UNIQUE : SkillType.INTRINSIC, text, false);      // these two are their step's signature
         this.move = move;
     }
 

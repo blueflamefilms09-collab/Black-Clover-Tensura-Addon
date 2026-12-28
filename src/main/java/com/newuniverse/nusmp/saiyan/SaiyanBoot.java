@@ -30,6 +30,7 @@ public final class SaiyanBoot {
         container.registerConfig(ModConfig.Type.SERVER, SaiyanProdigyConfig.SPEC, "anime_multiverse/saiyan-prodigy-server.toml");      // the Saiyan Prodigy hub and the Saiyan-blooded evolution (docs/saiyan_prodigy.md)
         com.newuniverse.nusmp.skill.ProdigySkills.init();          // registers anime_multiverse:saiyan_prodigy before the registry opens
         com.newuniverse.nusmp.skill.SaiyanMoveSkill.init();          // the tree's pressable moves
+        com.newuniverse.nusmp.skill.SaiyanSignatureSkill.init();
         com.newuniverse.nusmp.skill.SaiyanTraitSkills.init();          // the 13 race skills, registered before the registry opens
         SaiyanTraitEvents.register(NeoForge.EVENT_BUS);
         modBus.addListener(SaiyanNet::registerPayloads);

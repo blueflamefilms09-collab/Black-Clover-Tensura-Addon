@@ -36,6 +36,9 @@ public final class SaiyanKi {
         return true;
     }
 
+    /** Gives a price back to the pool. */
+    public static void give(ServerPlayer p, double amount) { if (amount > 0) set(p, current(p) + amount); }
+
     /** Pays a flat amount from the pool; false (and nothing taken) if the player can not afford it. */
     public static boolean take(ServerPlayer p, double amount) {
         if (p.isCreative() || !(amount > 0)) return true;

@@ -56,6 +56,7 @@ public class SaiyanTensuraRace extends DefaultRace {
         List<ManasSkill> out = new java.util.ArrayList<>(SaiyanProdigyHub.enabled() ? List.of(com.newuniverse.nusmp.skill.ProdigySkills.PRODIGY.get()) : super.getIntrinsicSkills(instance, entity));
         if (SaiyanTreeConfig.get().traits) out.addAll(com.newuniverse.nusmp.skill.SaiyanTraitSkills.upTo(node));
         if (SaiyanTreeConfig.get().moveSkills) out.addAll(com.newuniverse.nusmp.skill.SaiyanMoveSkill.upTo(node));
+        if (SaiyanTreeConfig.get().signatureSkills) out.addAll(com.newuniverse.nusmp.skill.SaiyanSignatureSkill.upTo(node));
         return out;
     }
 
