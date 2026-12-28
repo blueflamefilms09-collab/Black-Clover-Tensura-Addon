@@ -196,7 +196,7 @@ final class BlackCatFilm {
             case "suit" -> { run(mc, p, "kill @e[tag=shot]", "gamemode survival @s"); wound(mc, p); return 40; }
             case "struck" -> { run(mc, p, "damage @s 2 minecraft:mob_attack"); return 1; }
             case "awaken" -> { run(mc, p, foe("husk", "~2 ~ ~3.4")); press(mc, p, 0); return 130; }
-            default -> { run(mc, p, "kill @e[tag=shot]"); SolidSpells.setFlowing(true); return 60; }
+            default -> { run(mc, p, "kill @e[tag=shot]"); if (clip == 2 * HEAR.length) SolidSpells.setFlowing(true); return 60; }
         }
     }
 
