@@ -4,13 +4,15 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
-/** For the film only: the way of the stroke, and the sword in the hand with black fire on it. */
+/** For the film only: the way of the stroke, and the sword in the hand with its magic on it. */
 public class EpicStage {
-    private static final PaintFigure KATANA = new PaintFigure("dark_katana", NAMES.length - 1);
+    private static final String NAME = System.getProperty("sword", "dark_katana"); private static final PaintFigure SWORD = new PaintFigure(NAME, NAMES.length - 1);
     public static void roll(float r) { EpicSlash.roll = r; }
-    public static void katana(MagicMesh m, float[] h, float[] d, float size, float t) {
-        PaintFigure.rest(); KATANA.draw(m, h[0], h[1], h[2], size, (float) Math.atan2(d[0], d[2]), -(float) Math.asin(d[1]), -99, 99, 0.1f, 0xFFFFFFFF);
-        float l = 33 * size, on = smooth(t / 1.5f) * (1 - smooth((t - 22) / 8)); if (on <= 0) return;
-        for (int o = 0; o < 3; o++) { for (int q = 0; q <= 8; q++) { float f = q / 8f; m.point(h[0] + d[0] * l * f * 1.1f, h[1] + d[1] * l * f * 1.1f + 0.02f * sin(t + f * 6), h[2] + d[2] * l * f * 1.1f, size * (o == 0 ? 5.2f : o == 1 ? 4.2f : 0.7f) * (0.5f + 0.6f * f) * (1 - f * f * f), alpha(o == 0 ? 0xFF7A2CF0 : o == 1 ? 0xFF040208 : 0xFFF0E4FF, on)); } m.ribbon(o == 2 ? SOFT : FLAME, o == 2, o == 2 ? 0 : 1.3f, o == 2 ? 0.5f : -t * 0.12f); }
+    public static void sword(MagicMesh m, float[] h, float[] d, float size, float t, float last) {
+        PaintFigure.rest(); SWORD.draw(m, h[0], h[1], h[2], size, (float) Math.atan2(d[0], d[2]), -(float) Math.asin(d[1]), -99, 99, 0.1f, 0xFFFFFFFF);
+        boolean anti = NAME.startsWith("anti"); float l = (anti ? 46 : 33) * size; EpicAnti.hand = new float[]{h[0], h[1] - 1.5f, h[2]}; EpicAnti.dir = d; EpicAnti.reach = l;
+        float on = anti ? smooth((t - 6) / 4) * (1 - smooth((t - 18) / 8)) : smooth(t / 1.5f) * (1 - smooth((t - 0.65f * last) / 8)), drunk = smooth((t - 4.5f) / 3) * (1 - smooth((t - 15) / 3)); if (on <= 0 && drunk <= 0) return;
+        for (int o = 0; o < 3; o++) { for (int q = 0; q <= 8; q++) { float f = q / 8f; m.point(h[0] + d[0] * l * f * 1.1f, h[1] + d[1] * l * f * 1.1f + 0.02f * sin(t + f * 6), h[2] + d[2] * l * f * 1.1f, size * (o == 0 ? 5.2f : o == 1 ? 4.2f : 0.7f) * (0.5f + 0.6f * f) * (1 - f * f * f), alpha(o == 0 ? anti ? 0xFFA00C1C : 0xFF7A2CF0 : o == 1 ? 0xFF040208 : anti ? 0xFFFF4A2A : 0xFFF0E4FF, on)); } m.ribbon(o == 2 ? SOFT : FLAME, o == 2, o == 2 ? 0 : 1.3f, o == 2 ? 0.5f : -t * 0.12f); }
+        if (anti && drunk > 0) for (int o = 0; o < 2; o++) { for (int q = 0; q <= 10; q++) { float f = q / 10f; m.point(h[0] + d[0] * l * f, h[1] + d[1] * l * f, h[2] + d[2] * l * f, size * (o == 0 ? 7 : 1.6f) * (1 - f * f) * (0.7f + 0.3f * sin(q * 1.8f - t * 1.6f)), alpha(o == 0 ? 0xFF58B8FF : 0xFFE4F6FF, drunk * (o == 0 ? 0.55f : 1))); } m.ribbon(SOFT, true, 0, 0.5f); }
     }
 }

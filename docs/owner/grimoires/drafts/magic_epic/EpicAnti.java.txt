@@ -1,0 +1,123 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Demon-Dweller Sword: it drinks a spell that comes at it, and what it drank goes out again in one torn black slash. Anti-magic is no flame: soot, rust and rips, with a dull red burn where it tears. */
+final class EpicAnti extends MagicArt {
+    private static final String[] PAGES = {"demon_slayer_slash"};
+    private static final int BLACK = 0xFF040103, SOOT = 0xFF1C1418, ASH = 0xFF6A5C5C, WINE = 0xFF3E0410, BLOOD = 0xFFA00C1C, EMBER = 0xFFFF4A2A, SPELL = 0xFF58B8FF, PALE = 0xFFE4F6FF;
+    private static final float TAU = 6.2832f;
+    /** Where the grip is and where the blade points, from the drawing's own zero. */
+    static float[] hand = {0.9f, 0.1f, 0.3f}, dir = {0.4f, 0.9f, 0}; static float reach = 1.9f;
+    static final float OUT = 14;
+    private static float ly, lz, ny, nz, wx, wy, wz;
+    @Override String[] pages() { return PAGES; }
+
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        ly = sin(EpicSlash.roll); lz = cos(EpicSlash.roll); ny = cos(EpicSlash.roll); nz = -sin(EpicSlash.roll);
+        drink(m, t, len, p);
+        if (t > OUT - 3) slash(m, t - OUT, len, p);
+        if (t > OUT + 7.5f) hit(m, t, clamp((t - OUT - 7.5f) / (dur - OUT - 7.5f)), len, p);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ the spell comes, is caught on the blade and drunk
+    private static void drink(MagicMesh m, float t, float len, float p) {
+        float come = clamp(t / 4.5f), sip = clamp((t - 4.2f) / 7), gone = smooth(sip * 1.08f);
+        float bx = hand[0] + dir[0] * reach * 0.6f, by = hand[1] + dir[1] * reach * 0.6f, bz = hand[2] + dir[2] * reach * 0.6f, x = mix(len, bx + 0.75f, come * come * 0.4f + come * 0.6f), y = mix(0.3f, by, come), z = mix(0, bz, come);
+        if (t < 11.5f) {
+            float r = 0.40f * p * 0.75f * (1 - 0.85f * gone), beat = 1 + 0.10f * sin(t * 2.3f);
+            m.light(x, y, z, 2.0f * r * beat, SPELL, 1 - gone);
+            m.light(x, y, z, 0.75f * r * beat, 0xFFFFFFFF, 1 - gone * gone);
+            for (int i = 0; i < 9; i++) {                                        // a knot of moving magic: bands that run round a ball, each on its own axis
+                float a = i * 1.9f, tilt = i * 0.7f, c = cos(tilt), d = sin(tilt), R = r * (0.75f + 0.35f * rnd(i, 9)) * beat;
+                for (int q = 0; q <= 9; q++) { float f = q / 9f, g = a + t * (0.5f + 0.2f * rnd(i, 10)) + 3.6f * f, u = cos(g) * R, v = sin(g) * R; m.point(x + u * d, y + v, z + u * c, 0.13f * r * 2 * sin(3.1416f * (0.05f + 0.92f * f)), alpha(i % 3 == 0 ? PALE : SPELL, 1 - gone * gone)); }
+                m.ribbon(FLAME, true, 1.1f, -t * 0.2f + i * 0.3f);
+            }
+            if (come < 1) for (int i = 0; i < 10; i++) { float a = i * 2.4f + t * 0.5f; for (int q = 0; q <= 6; q++) { float f = q / 6f, R = r * (0.9f - 0.5f * f); m.point(x + 3.6f * f, y + sin(a + 3 * f) * R, z + cos(a + 3 * f) * R, 0.22f * (1 - f), alpha(blend(PALE, SPELL, f * 1.5f), 1 - f)); } m.ribbon(STREAK, true, 1.2f, -t * 0.25f + i * 0.3f); }
+        }
+        if (sip > 0 && t < 13) {                                                 // it is unwound into threads that wind round the blade and sink into it
+            float on = smooth(sip * 8) * (1 - smooth((t - 10.5f) / 2.2f));
+            for (int i = 0, n = m.some(12, 6); i < n; i++) {
+                float a0 = TAU * i / n + t * 0.55f;
+                for (int o = 0; o < 2; o++) {
+                    for (int q = 0; q <= 12; q++) {
+                        float f = q / 12f, up = 0.10f + 0.85f * (1 - f), g = smooth(f * 1.6f), a = a0 + 7 * f, R = (0.42f * (1 - f) + 0.05f) * (1 - 0.4f * sip), cx = hand[0] + dir[0] * reach * up, cy = hand[1] + dir[1] * reach * up, cz = hand[2] + dir[2] * reach * up;
+                        m.point(mix(x, cx, g) + 0.5f * R * sin(a), mix(y, cy, g) + R * cos(a) * 0.5f, mix(z, cz, g) + R * sin(a), (o == 0 ? 0.075f : 0.016f) * sin(3.1416f * (0.06f + 0.92f * f)), alpha(o == 0 ? blend(SPELL, BLOOD, f * f) : 0xFFFFFFFF, on * (o == 0 ? 0.9f : 1 - f)));
+                    }
+                    m.ribbon(o == 0 ? FLAME : SOFT, true, o == 0 ? 1.8f : 0, o == 0 ? -t * 0.22f + i * 0.2f : 0.5f);
+                }
+            }
+            m.wave(x - 0.2f, y, z, -1, 0, 0, 1.9f * p * 0.7f, clamp(sip * 1.6f), SPELL);
+            for (int i = 0, n = m.some(24, 8); i < n; i++) { float k = frac(t * 0.12f + rnd(i, 1)), a = TAU * rnd(i, 2), R = 1.7f * (1 - k * k); m.streak(SPARK, true, x + 0.6f * (1 - k), y + sin(a) * R, z + cos(a) * R, 0, -sin(a) * 0.22f, -cos(a) * 0.22f, 0.05f, alpha(SPELL, 0), alpha(PALE, on * smooth(k * 5))); }
+        }
+        // soot steams off him while the sword fills
+        float full = smooth((t - 6) / 5) * (1 - smooth((t - OUT + 2) / 1.6f));
+        if (full > 0) for (int i = 0, n = m.some(26, 10); i < n; i++) {
+            float k = frac(t * 0.09f + rnd(i, 5)), up = rnd(i, 6), side = (rnd(i, 7) - 0.5f) * 0.5f * (1 + k), cx = hand[0] + dir[0] * reach * up, cy = hand[1] + dir[1] * reach * up + 1.1f * k, cz = hand[2] + dir[2] * reach * up + side;
+            if (i % 3 == 0) m.sprite(SMOKE, false, cx, cy, cz, 0.12f + 0.32f * k, i + t * 0.05f, alpha(blend(BLACK, SOOT, k), full * 0.8f * (1 - k) * smooth(k * 6)));
+            else for (int o = 0; o < 2; o++) { float l = (0.16f + 0.26f * rnd(i, 8)) * sin(3.1416f * k); for (int q = 0; q <= 4; q++) { float f = q / 4f; m.point(cx - 0.2f * f, cy - 0.9f * k + l * f, cz + 0.03f * sin(f * 5 + t + i), (o == 0 ? 0.075f : 0.055f) * (1 - f) * (0.7f + f), alpha(o == 0 ? BLOOD : BLACK, full)); } m.ribbon(LICK, false, 0.7f, i * 0.3f + t * 0.1f); }
+        }
+    }
+
+    // ------------------------------------------------------------------ Black Slash
+    /** A rip, not a curve: the edges jump in teeth, and the teeth change every second tick. */
+    private static float tooth(int i, int salt, float t) { int beat = (int) (t / 2); float a = rnd(i * 7 + salt, beat), b = rnd(i * 7 + salt, beat + 1), k = frac(t / 2); return mix(a, b, smooth(k)); }
+    private static void rip(float s, float d, float head, float R) { float a = s * 1.12f, w = sin(a) * (R + d), up = (cos(a) - 0.78f) * (R + d); wx = head - 0.42f * R * s * s; wy = ly * w + ny * up; wz = lz * w + nz * up; }
+    private static float low(float y) { return smooth((y + 1.42f) / 0.8f); }
+
+    private static void slash(MagicMesh m, float t, float len, float p) {
+        if (t < 0.9f) return;
+        float k = clamp((t - 0.9f) / 7), left = 1 - smooth((t - 7.6f) / 2.6f), head = 1.2f + (len - 0.8f) * k, R = (1.5f + 1.6f * ease(k * 1.6f)) * p * 0.75f, fat = R * 0.30f;
+        if (left <= 0) return;
+        for (int o = 0; o < 4; o++) {                                             // torn sheets dragged behind it: ash, wine, black, black
+            float back = (5.6f - o * 1.2f) * (0.2f + ease(k * 2.2f));
+            for (int j = 0; j <= 5; j++) for (int i = 0; i <= 22; i++) {
+                float s = i / 11f - 1, f = j / 5f, flap = 0.30f * f * sin(i * 1.7f + t * 1.1f + o * 1.3f); rip(s * (1 - 0.2f * f), (o - 1.5f) * 0.16f * f * R + flap, head, R);
+                m.node(wx - back * f * (0.45f + 0.55f * (1 - s * s)) * (0.8f + 0.4f * rnd(i, o)), wy, wz, i * 0.21f + o * 0.31f, f * 1.1f - t * 0.2f, alpha(o == 0 ? ASH : o == 1 ? blend(BLOOD, WINE, f) : blend(BLACK, SOOT, f), left * low(wy) * smooth((1 - Math.abs(s)) * 7) * (1 - 0.95f * f) * (o == 0 ? 0.55f : 1)));
+            }
+            m.net(FLAME, false, 23);
+        }
+        for (int o = 0; o < 3; o++) {                                             // the rip: dull red burn, hot thread, black
+            float g = o == 0 ? 0.13f : o == 1 ? 0.045f : 0;
+            for (int i = 0; i <= 44; i++) {
+                float s = i / 22f - 1, body = fat * (float) Math.pow(Math.max(0, 1 - s * s), 0.7f), in = -body * (0.55f + 0.30f * tooth(i, 1, t) * (i % 2 == 0 ? 1.6f : 0.3f)), out = body * (0.75f + 0.75f * tooth(i, 2, t) * (i % 2 == 0 ? 1.5f : 0.15f));
+                for (int e = 0; e < 2; e++) { rip(s, e == 0 ? in - g : out + g, head - 0.03f * o, R); m.node(wx, wy, wz, 0.5f, 0.5f, alpha(o == 0 ? BLOOD : o == 1 ? EMBER : BLACK, left * low(wy))); }
+            }
+            m.net(SOFT, false, 2);
+        }
+        for (int o = 0; o < 3; o++) {                                             // what it drank still burns inside it, and bleeds away on the way
+            for (int i = 0; i <= 22; i++) { float s = (i / 11f - 1) * 0.86f; rip(s, 0.10f * fat * sin(i * 2.7f + t * 1.4f), head + 0.08f, R); m.point(wx, wy, wz, (o == 0 ? 0.42f : o == 1 ? 0.12f : 0.045f) * (1 - s * s) * (0.55f + 0.45f * sin(i * 1.9f - t * 1.7f)), alpha(o == 2 ? 0xFFFFFFFF : SPELL, left * low(wy) * (o == 0 ? 0.5f : 1) * (1 - 0.55f * k))); }
+            m.ribbon(o == 1 ? STREAK : SOFT, true, o == 1 ? 3 : 0, o == 1 ? -t * 0.3f : 0.5f);
+        }
+        for (int e = -1; e <= 1; e += 2) { for (int i = 0; i <= 24; i++) { float s = i / 12f - 1; rip(s, e * fat * 1.35f * (float) Math.pow(1 - s * s, 0.7f) + e * 0.1f, head, R); m.point(wx + 0.06f, wy, wz, 0.34f * (1.05f - s * s), alpha(BLOOD, 0.65f * left * low(wy))); } m.ribbon(SOFT, true, 0, 0.5f); }
+        for (int i = 0, n = m.some(34, 12); i < n; i++) {                         // scraps of black iron torn off, tumbling, and red cinders
+            float q = frac(t * 0.10f + rnd(i, 21)), s = 1.8f * rnd(i, 22) - 0.9f; rip(s, (i % 2 == 0 ? 1 : -1) * fat * (0.8f + 1.5f * q), head - 6 * q * k, R);
+            if (i % 3 == 0) m.streak(SPARK, true, wx, wy, wz, 0.4f, 0.05f, 0, 0.06f, alpha(BLOOD, 0), alpha(EMBER, left * (1 - q))); else scrap(m, wx, wy - 0.5f * q * q, wz, 0.07f + 0.13f * rnd(i, 23), t * 0.6f + i, i, left * (1 - q));
+        }
+        for (int i = 0, n = m.some(26, 10); i < n; i++) { float f = (i + rnd(i, 95)) / n, q = (t - 1 - 7 * f) / 9; if (q <= 0 || q >= 1) continue; float side = i % 2 == 0 ? 1 : -1; m.sprite(SMOKE, false, mix(1.6f, len, f), -1.25f + 0.5f * q, side * (0.2f + 2.0f * ease(q)), 0.35f + 0.75f * q, i, alpha(blend(0xFF5A4C44, 0xFF2A2224, q), 0.6f * (1 - q))); }
+    }
+
+    /** A torn flake: four corners, lit on its edge. */
+    private static void scrap(MagicMesh m, float x, float y, float z, float s, float a, int i, float left) {
+        float ux = 0.6f * sin(a), uy = cos(a * 0.8f + i), uz = sin(a * 0.7f), vx = cos(a), vy = 0.5f * sin(a + i), vz = 0.7f * cos(a * 0.6f + i);
+        for (int o = 0; o < 2; o++) { float b = s * (o == 0 ? 1.18f : 1); int c = alpha(o == 0 ? BLOOD : BLACK, left); m.node(x - ux * b, y - uy * b, z - uz * b, .5f, .5f, c); m.node(x + vx * b * .6f, y + vy * b * .6f, z + vz * b * .6f, .5f, .5f, c); m.node(x - vx * b * .4f, y - vy * b * .4f, z - vz * b * .4f, .5f, .5f, c); m.node(x + ux * b * .9f, y + uy * b * .9f, z + uz * b * .9f, .5f, .5f, c); m.net(SOFT, false, 2); }
+    }
+
+    // ------------------------------------------------------------------ the hit: magic is put out; the air cracks red, black iron flies, soot rains down
+    private static void hit(MagicMesh m, float t, float e, float x0, float p) {
+        float left = 1 - smooth((e - 0.45f) / 0.55f), out = ease(e * 1.7f), flash = 1 - clamp(e * 5);
+        m.light(x0, 0.3f, 0, 2.4f * p * flash, SPELL, flash); m.light(x0, 0.3f, 0, 3.0f * p * (1 - clamp(e * 3)), BLOOD, 1 - clamp(e * 3));
+        for (int i = 0; i < 9; i++) {                                             // cracks in the air along the cut
+            float a = (i % 2 == 0 ? 0 : 3.1416f) + (rnd(i, 31) - 0.5f) * 1.5f, long_ = (1.6f + 2.4f * rnd(i, 32)) * p * 0.7f * ease(e * 7), w = 0, d = 0, thin = 1 - smooth(e * 2.2f);
+            if (thin <= 0) break;
+            for (int o = 0; o < 3; o++) { w = d = 0; for (int q = 0; q <= 6; q++) { float f = q / 6f, b = a + (rnd(i * 9 + q, 33) - 0.5f) * 1.3f; if (q > 0) { w += cos(b) * long_ / 6; d += sin(b) * long_ / 6; } m.point(x0 - 0.3f, 0.1f + ly * w + ny * d, lz * w + nz * d, (o == 0 ? 0.30f : o == 1 ? 0.085f : 0.045f) * (1 - f) * thin, alpha(o == 0 ? BLOOD : o == 1 ? EMBER : BLACK, o == 0 ? 0.6f : 1)); } m.ribbon(SOFT, o != 2, 0, 0.5f); }
+        }
+        if (e < 0.55f) { m.wave(x0 - 0.3f, 0.1f, 0, 1, 0, 0, 4.2f * p * 0.8f, e / 0.55f, BLOOD); m.wave(x0 - 0.1f, 0.1f, 0, 1, 0, 0, 2.6f * p * 0.8f, clamp(e / 0.35f), SPELL); }
+        for (int i = 0, n = m.some(40, 14); i < n; i++) { float a = TAU * rnd(i, 41), far = (0.5f + 3.4f * rnd(i, 42)) * out * p * 0.7f; scrap(m, x0 + 1.5f * out * rnd(i, 44), Math.max(-1.4f, 0.4f + sin(a) * far - 2.6f * e * e), cos(a) * far, (0.10f + 0.24f * rnd(i, 43)) * (1 - 0.4f * e), i + e * 9 * rnd(i, 45), i, left); }
+        for (int i = 0, n = m.some(18, 8); i < n; i++) { float a = TAU * rnd(i, 51), far = (0.3f + 1.9f * rnd(i, 52)) * out * p * 0.7f; m.sprite(SMOKE, false, x0 + 0.6f * out, 0.5f + sin(a) * far * 0.7f + 0.6f * e, cos(a) * far, (0.5f + 0.9f * out) * (0.7f + 0.5f * rnd(i, 53)), i + e, alpha(blend(BLACK, SOOT, e), 0.9f * left)); }
+        for (int i = 0, n = m.some(24, 10); i < n; i++) { float a = TAU * rnd(i, 61), far = (0.6f + 4 * rnd(i, 62)) * out, v = 0.3f * (1 - e); m.streak(SPARK, true, x0, 0.3f + sin(a) * far - 1.8f * e * e, cos(a) * far, 0, sin(a) * v, cos(a) * v, 0.06f, alpha(BLOOD, 0), alpha(i % 4 == 0 ? PALE : EMBER, left)); }
+    }
+}

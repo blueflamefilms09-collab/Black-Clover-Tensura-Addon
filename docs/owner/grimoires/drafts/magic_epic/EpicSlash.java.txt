@@ -6,7 +6,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Dark Cloaked Dimension Slash: black mana gathers on the blade, one stroke cuts the air in the direction of the swing, and space stays open along the cut with the night inside until it falls shut. */
 final class EpicSlash extends MagicArt {
-    private static final String[] PAGES = {"dimension_slash"};
+    private static final String[] PAGES = {"dimension_slash", "avidya_slash"};
     private static final int BLACK = 0xFF040208, NIGHT = 0xFF0C0420, INDIGO = 0xFF2A0F66, VIOLET = 0xFF7A2CF0, ORCHID = 0xFFB46CFF, ROSE = 0xFFE040D8, PALE = 0xFFF0E4FF;
     private static final float TAU = 6.2832f;
     /** The way of the stroke round the look: 0 from left to right, a quarter turn = straight up. */
@@ -19,12 +19,87 @@ final class EpicSlash extends MagicArt {
 
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         aim();
+        if (spell == 1) { avidya(m, t, dur, len, p); return true; }
         gather(m, t);
         float gone = smooth((t - 6.2f) / 2.6f);
         if (t > 1.6f && gone < 1) wave(m, t, len, p, 1 - gone);
         rift(m, t, dur, len, p);
         ground(m, t, len, p);
         return true;
+    }
+
+    // ------------------------------------------------------------------ Avidya Slash: quick, light on the wrist, a hooked moon of black that flies on and eats the spells in its way
+    /** Point of the moon: s -1..1 from tip to tip, e 0 on its inner edge, 1 on its outer edge. */
+    private static float wy, wz, wx;
+    private static void moon(float s, float e, float head, float R, float fat) {
+        float a = s * 1.75f, out = R + (e - 0.5f) * 2 * fat * (float) Math.pow(Math.max(0, 1 - s * s), 0.75f), w = sin(a) * out, d = (cos(a) - 0.55f) * out;
+        wx = head - 0.55f * R * s * s; wy = ly * w + ny * d; wz = lz * w + nz * d;
+    }
+    private static void avidya(MagicMesh m, float t, float dur, float len, float p) {
+        float k = clamp((t - 1.4f) / 8.5f), hit = t - 9.4f, left = 1 - smooth(hit / 2.2f);
+        if (t < 1.4f) { gather(m, t * 1.6f); return; }
+        float head = 1 + (len - 0.6f) * k, R = (1.0f + 0.9f * ease(k * 2)) * p * 0.72f, fat = R * 0.30f;
+        if (left > 0) {
+            for (int o = 0; o < 3; o++) {                                        // its wake: ink that is dragged behind, thinning out
+                float back = (4.2f - o * 1.1f) * (0.25f + ease(k * 2.5f));
+                for (int j = 0; j <= 5; j++) for (int i = 0; i <= 20; i++) {
+                    float s = i / 10f - 1, f = j / 5f; moon(s * (1 - 0.35f * f), 0.5f, head, R * (1 - 0.22f * f), fat); float roll = 0.22f * f * sin(i * 0.9f + t * 0.9f + o * 2);
+                    m.node(wx - back * f * (0.35f + 0.65f * (1 - s * s)), wy + ny * roll, wz + nz * roll, i * 0.13f + o * 0.37f, f * 0.9f - t * 0.16f, alpha(o == 0 ? blend(VIOLET, INDIGO, f) : BLACK, left * smooth((1 - Math.abs(s)) * 6) * (1 - 0.92f * f)));
+                }
+                m.net(FLAME, false, 21);
+            }
+            for (int o = 0; o < 3; o++) {                                        // violet rim, white thread, black blade
+                float g = o == 0 ? 0.17f : o == 1 ? 0.06f : 0;
+                for (int i = 0; i <= 32; i++) for (int e = 0; e < 2; e++) { moon(i / 16f - 1, e == 0 ? -g : 1 + g * 1.3f, head - 0.03f * o, R, fat); m.node(wx, wy, wz, 0.5f, 0.5f, alpha(o == 0 ? VIOLET : o == 1 ? 0xFFFFFFFF : BLACK, left * low(wy))); }
+                m.net(SOFT, false, 2);
+            }
+            for (int i = 0, n = m.some(26, 10); i < n; i++) {                    // the black frays: hooks of it curl off the outer edge towards the tips
+                float s = (i + 0.5f) / n * 1.8f - 0.9f, q = frac(t * 0.11f + rnd(i, 25)), way = s < 0 ? -1 : 1, l = (0.10f + 0.22f * rnd(i, 26)) * R * sin(3.1416f * q);
+                for (int o = 0; o < 2; o++) {
+                    for (int h = 0; h <= 4; h++) { float f = h / 4f; moon(Math.max(-1, Math.min(1, s + way * 0.22f * f * f)), 0.93f + f * l / Math.max(0.05f, 2 * fat * (float) Math.pow(1 - s * s, 0.75f)), head - 0.5f * f, R, fat); m.point(wx, wy, wz, (o == 0 ? 0.15f : 0.11f) * (1 - f) * (0.8f + f), alpha(o == 0 ? VIOLET : BLACK, left)); }
+                    m.ribbon(LICK, false, 0.6f, i * 0.4f - t * 0.06f);
+                }
+            }
+            for (int e = 0; e < 2; e++) { for (int i = 0; i <= 26; i++) { float s = i / 13f - 1; moon(s, e == 0 ? -0.5f : 1.6f, head, R, fat); m.point(wx + 0.05f, wy, wz, 0.28f * (1.05f - s * s), alpha(VIOLET, 0.75f * left * low(wy))); } m.ribbon(SOFT, true, 0, 0.5f); }
+            for (int i = 0, n = m.some(26, 10); i < n; i++) {                    // drops of ink and cinders torn from the tips
+                float q = frac(t * 0.13f + rnd(i, 21)), s = (i % 2 == 0 ? 1 : -1) * (0.55f + 0.45f * rnd(i, 22)); moon(s, 0.5f, head - 5.5f * q, R * (1 + 0.5f * q), fat);
+                m.sprite(i % 3 == 0 ? SPARK : LICK, i % 3 == 0, wx, wy - 0.5f * q * q, wz, (0.10f + 0.12f * rnd(i, 23)) * (1 - q), i + t * 0.3f, alpha(i % 3 == 0 ? ORCHID : BLACK, left * (1 - q)));
+            }
+        }
+        prey(m, t, head, len, p);
+        if (hit > 0) burst(m, t, clamp(hit / (dur - 9.4f)), len, p);
+        // the wind of it on the ground
+        for (int i = 0, n = m.some(22, 8); i < n; i++) { float f = (i + rnd(i, 95)) / n, q = (t - 1.6f - 8.5f * f) / 9; if (q <= 0 || q >= 1) continue; float side = i % 2 == 0 ? 1 : -1; m.sprite(SMOKE, false, mix(1.6f, len, f), -1.3f + 0.35f * q, side * (0.2f + 1.5f * ease(q)), 0.3f + 0.6f * q, i, alpha(0xFF241C3A, 0.5f * (1 - q))); }
+    }
+
+    /** An enemy's fire spell comes the other way: the moon meets it half way, drinks it up and goes on. For the picture only, the game has the real one there. */
+    static boolean prey = true;
+    private static void prey(MagicMesh m, float t, float head, float len, float p) {
+        if (!prey) return;
+        float at = len * 0.48f, x = at + Math.max(0, 6.2f - t) * 0.75f, eaten = clamp((head - at + 1.4f) / 2.6f); if (eaten >= 1 || t < 1.5f) return;
+        for (int i = 0; i < 16 && eaten < 0.9f; i++) { float q = frac(t * 0.09f + i / 16f), a = i * 2.4f; m.sprite(i % 2 == 0 ? FLAME : SMOKE, true, x + 1.7f * q, sin(a) * 0.22f * (1 - q), cos(a) * 0.22f * (1 - q), (0.55f - 0.35f * q) * (1 - eaten), a + t * 0.2f, alpha(blend(0xFFFFE08A, 0xFFE03A08, q * 1.4f), (1 - q) * 0.8f)); }
+        if (eaten > 0) for (int i = 0; i < 10; i++) {                            // threads of fire pulled into the black
+            float a = TAU * i / 10 + t * 0.2f;
+            for (int q = 0; q <= 6; q++) { float f = q / 6f, g = f * smooth(eaten * 1.8f), R = 0.30f * p * (float) Math.pow(1 - f, 1.5f) * (0.4f + 0.6f * rnd(i, 61)); m.point(mix(x, head, g), sin(a + 2.2f * f) * R, cos(a + 2.2f * f) * R, 0.16f * (1 - 0.85f * f) * (1 - eaten * 0.6f), alpha(blend(0xFFFFC24A, 0xFF8A1CC0, f), 1 - eaten * eaten)); }
+            m.ribbon(FLAME, true, 0.8f, -t * 0.2f + i * 0.31f);
+        }
+        m.light(x, 0, 0, 1.1f * (1 - eaten), 0xFFFF8A2A, 1 - eaten);
+    }
+
+    /** The hit: the moon breaks into two black tides that run on past the target, ink flies, a thin cut stays for a breath. */
+    private static void burst(MagicMesh m, float t, float e, float x0, float p) {
+        float left = 1 - smooth((e - 0.35f) / 0.65f), out = ease(e * 1.5f);
+        m.light(x0, 0.3f, 0, 2.0f * p * (1 - clamp(e * 4)), ORCHID, 1 - clamp(e * 4));
+        for (int o = 0; o < 3; o++) { for (int i = 0; i <= 14; i++) { float s = i / 7f - 1, w = s * 3.4f * p * ease(e * 6); m.point(x0 + 0.2f, ly * w, lz * w, (o == 0 ? 0.55f : o == 1 ? 0.13f : 0.05f) * (1 - s * s) * (1 - smooth(e * 2.4f)), alpha(o == 0 ? VIOLET : o == 1 ? BLACK : 0xFFFFFFFF, o == 0 ? 0.6f : 1)); } m.ribbon(SOFT, o != 1, 0, 0.5f); }
+        for (int i = 0, n = m.some(26, 10); i < n; i++) {                        // ink thrown out along the cut
+            float side = i % 2 == 0 ? 1 : -1, a = (rnd(i, 31) - 0.5f) * 1.5f, far = (1.0f + 3.0f * rnd(i, 32)) * p * out * 0.75f, w = cos(a) * far * side, d = sin(a) * far + 0.35f * far * side * 0.2f, l = (0.7f + 1.2f * rnd(i, 33)) * (1 - 0.7f * e);
+            for (int o = 0; o < 2; o++) {
+                for (int q = 0; q <= 5; q++) { float f = q / 5f, W = w - side * cos(a) * l * f, D = d - sin(a) * l * f; m.point(x0 + 1.4f * out * rnd(i, 34), ly * W + ny * D - 0.8f * e * e, lz * W + nz * D, (o == 0 ? 0.24f : 0.17f) * (float) Math.pow(sin(3.1416f * (0.06f + 0.9f * f)), 0.8f) * (1 - 0.5f * e), alpha(o == 0 ? VIOLET : BLACK, left)); }
+                m.ribbon(LICK, false, 0.7f, i * 0.3f - t * 0.05f);
+            }
+        }
+        for (int i = 0, n = m.some(22, 8); i < n; i++) { float a = TAU * rnd(i, 41), far = (0.4f + 2.2f * rnd(i, 42)) * out * p * 0.8f; m.sprite(SMOKE, false, x0 + 0.5f * out, 0.9f + sin(a) * far * 0.7f, cos(a) * far, (0.35f + 0.65f * out) * (0.6f + 0.5f * rnd(i, 43)), i + e, alpha(blend(BLACK, 0xFF24104A, e), 0.85f * left)); }
+        for (int i = 0, n = m.some(20, 8); i < n; i++) { float a = TAU * rnd(i, 51), far = (0.6f + 4 * rnd(i, 52)) * out, v = 0.28f * (1 - e); m.streak(SPARK, true, x0, sin(a) * far - 1.2f * e * e, cos(a) * far, 0, sin(a) * v, cos(a) * v, 0.06f, alpha(VIOLET, 0), alpha(PALE, left)); }
     }
 
     // ------------------------------------------------------------------ the gather: threads of black mana are drawn in to the blade
