@@ -351,7 +351,15 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - Test: `/give @s anime_multiverse:djinn_weapon_<id>_dark`; pictures with `[shot-djinndark]`.
 - The light under a dark weapon's glow is painted dark, because the game adds the glow on top (twice where the energy runs): painted bright it burned out to white.
 - **Seen in the real game** (one player, software renderer): all 37 dark weapons in the hands of stands and in the own view, all 72 icons in the bar, and the old look with its old icons. Not seen: several players, a real graphics card, the trail of a swing.
-- The dark weapons of the anime Djinns sit as low in the own view as their light ones (the higher hold is only for the 17 customs so far). The Dark Djinns' armour is unchanged.
+- The Dark Djinns' armour is unchanged.
 - Pictures: `docs/previews/djinn_armour/dark_weapons_1..3.jpg`, `dark_weapons_in_game.jpg`, `icons_new_over_old.jpg`. Jar: about 6.8 MB of dark weapons in the main mod now, about 22.8 MB of old ones moved to the add-on.
 - `visual.djinn_dark_weapons` (server self-test) checks the new files and that the old upgraded meshes stay out of the main jar.
 - Approved by the owner for the merge on 2026-12-28 ("Merge the dark weapons and icons").
+
+## The own view of the anime Djinns' weapons (owner, 2026-12-28: "Yes please" to "raise the low weapons and show you pictures before anything goes in")
+
+- **CHANGED: the hold in the own view of 20 weapons, light and dark** (the 19 anime Djinns and the canon Belial scythe): the same one the 17 customs have, higher and larger, the whole weapon on the screen, with the gauntlet closed
+  round the grip. Before, only their tips showed. Written by `tools/blender/djinn/port_weapons.py --hold <id> ...` (Blender's python): the item json's `firstperson_*` and the mesh's `fpgrip` line, for the old looks in the add-on too.
+- **KEPT**: the third-person hold, the models, damage, reach, price and swings. With the classic looks on, the old weapons are raised as well and no fist is drawn round them.
+- Cost: nothing new for the anime Djinns' weapons themselves; in the own view the player's own arm (one box and its sleeve) is drawn with the armour, only for the player who holds it. No packets, no entities.
+- Test: `DjinnMoveTest.theFistOfTheOwnViewLiesOnTheGrip` checks all 36, light and dark. In the game: `/give @s anime_multiverse:djinn_weapon_<id>`, with the arm `/multiverse djinn phase 2`; pictures with `[shot-djinnarms]` and `[shot-djinndark]`.
