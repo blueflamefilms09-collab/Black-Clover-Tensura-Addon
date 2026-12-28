@@ -47,6 +47,13 @@ class SaiyanTreeTest {
     }
 
     @Test
+    void tailsGoWithEvolutionAndEveryTailStepHasAModel() {
+        var steps = new SaiyanTreeConfig().tailSteps;
+        assertTrue(SaiyanTail.tail("saiyan", false, steps) == 1 && SaiyanTail.tail("saiyan", true, steps) == 0 && SaiyanTail.tail("legendary_saiyan", false, steps) == 0);
+        for (String s : steps) assertTrue(SaiyanTree.of(s) != null && java.nio.file.Files.exists(java.nio.file.Path.of("src/main/resources/assets/anime_multiverse/saiyan_tail/" + s + ".geo.json")), s);
+    }
+
+    @Test
     void formsFollowTheBranch() {
         var ids = SaiyanForms.ALL.stream().map(SaiyanForms.Form::id).collect(java.util.stream.Collectors.toSet());
         for (var n : SaiyanTree.ALL) assertTrue(ids.containsAll(SaiyanTree.forms(n.id())), n.id());
