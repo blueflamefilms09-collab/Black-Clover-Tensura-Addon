@@ -37,7 +37,14 @@ public final class FollowerFx {
             + "dusk_moth_light:48 dusk_shepherds_hook:44 dusk_nine_candles:44 dusk_long_shadow:40 dusk_lullaby:56 dusk_stole_of_mercy:48 dusk_lantern_of_dusk:76 "
             + "ironvine_riposte:24 ironvine_basket_guard:44 ironvine_trellis_step:30 ironvine_garden_shears:34 ironvine_creeping_runner:46 ironvine_wreath_of_blades:42 ironvine_iron_bloom:70 "
             + "sparkwright_test_discharge:28 sparkwright_twin_coils:54 sparkwright_magnet_trick:50 sparkwright_loose_screws:36 sparkwright_short_circuit:40 sparkwright_spring_boots:28 sparkwright_overcharged_orb:74 "
-            + "mistwalker_rain_bolt:32 mistwalker_fog_bank:62 mistwalker_curtain_of_rain:50 mistwalker_reed_step:30 mistwalker_three_drops:40 mistwalker_heron_strike:52 mistwalker_fogline_shot:70";
+            + "mistwalker_rain_bolt:32 mistwalker_fog_bank:62 mistwalker_curtain_of_rain:50 mistwalker_reed_step:30 mistwalker_three_drops:40 mistwalker_heron_strike:52 mistwalker_fogline_shot:70 "
+            + "emberwing_trimmed_wick:34 emberwing_feather_fuses:44 emberwing_ember_wake:30 emberwing_flint_and_steel:38 emberwing_lantern_of_wings:50 emberwing_thermal:48 emberwing_falling_embers:76 "
+            + "frostweaver_running_stitch:36 frostweaver_snow_globe:62 frostweaver_cross_stitch:38 frostweaver_frost_shawl:50 frostweaver_skaters_figure:30 frostweaver_warp_and_weft:46 frostweaver_winters_weave:78 "
+            + "sunpetal_sunflower_field:80 sunpetal_golden_pour:48 sunpetal_seed_spitter:36 sunpetal_turning_heads:58 sunpetal_bee_line:38 sunpetal_honeycomb_shelter:54 sunpetal_petal_parasol:48 "
+            + "ravenshot_unkindness_of_ravens:78 ravenshot_black_quill:32 ravenshot_thiefs_errand:46 ravenshot_one_feather_falls:54 ravenshot_dead_tree_roost:60 ravenshot_folded_cloak:30 ravenshot_shiny_thing:52 "
+            + "granite_quarry_blow:36 granite_runaway_millstone:44 granite_keystone_drop:54 granite_purple_vein:44 granite_lions_greeting:50 granite_the_old_road:32 granite_lion_of_the_mountain:82 "
+            + "fandance_opening_bow:32 fandance_borrowed_fan:40 fandance_peacocks_eyes:44 fandance_sash_draw:42 fandance_behind_the_fan:46 fandance_turn_on_one_foot:30 fandance_nine_fan_waltz:78 "
+            + "runebound_underline:34 runebound_ink_blot:52 runebound_bookmark:30 runebound_in_brackets:38 runebound_dust_jacket:50 runebound_pop_up_chapter:56 runebound_unwritten_page:82";
     public static final int MARKS = 4;
     private static final int BITS = 19, MASK = (1 << BITS) - 1;
 

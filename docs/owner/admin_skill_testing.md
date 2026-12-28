@@ -45,3 +45,12 @@ The six newer SR cards (Extra / Unique, same commands; every effect alone: `/mul
 - Sparkwright Apprentice: `sparkwright_test_discharge`, `sparkwright_unlicensed_genius`
 - Mistwalker Ranger: `mistwalker_rain_bolt`, `mistwalker_where_the_fog_goes`
 Gifts at Sworn for SUR: the second unique, both ultimates and extras three and four (decision G-1).
+
+The seven newer SSR cards (Extra / passive Extra / Unique, same commands; every effect alone: `/multiverse gacha effect <move>`; the Tempest Dancer's ids start with `fandance_`):
+- Emberwing Knight: `emberwing_trimmed_wick`, `emberwing_soft_landing`, `emberwing_wings_that_burn_down`
+- Frostweaver: `frostweaver_running_stitch`, `frostweaver_first_snow_fur`, `frostweaver_the_patient_loom`
+- Sunpetal Cleric: `sunpetal_golden_pour`, `sunpetal_sunny_side`, `sunpetal_where_the_sun_leans`
+- Ravenshot: `ravenshot_black_quill`, `ravenshot_night_plumage`, `ravenshot_two_omens`
+- Granite Warden: `granite_quarry_blow`, `granite_mountains_weight`, `granite_old_as_the_mountain`
+- Tempest Dancer: `fandance_opening_bow`, `fandance_hem_in_the_wind`, `fandance_dance_of_nine_winds`
+- Runebound Scholar: `runebound_underline`, `runebound_reading_glass`, `runebound_book_that_reads_back`

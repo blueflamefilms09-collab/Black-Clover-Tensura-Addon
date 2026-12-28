@@ -351,8 +351,9 @@ m.streak(SOFT, true, FX, FY, z0, 0, 0, z - z0 + 0.5f, 0.75f, alpha(BLUE, 0.8f * 
             m.sign(SOFT, false, cos(a) * d * (0.4f + 0.6f * in), 0.08f + 0.05f * i, Z + mix(-4, z, in), 0, 1, 0, 2.9f, i, alpha(i % 2 == 0 ? DIM : FOG, 0.62f * smooth((t - late) / 4) * (1 - go)));
         }
         for (int i = 0; i < 14; i++) { float a = i * 0.45f + 0.006f * t, late = 6 + 5 * (0.5f + 0.5f * sin(a)), in = ease((t - late) / 8), d = 3.4f + 2.2f * in + 0.5f * rnd(i, 26); m.sign(SOFT, false, cos(a) * d, 0.10f + 0.03f * i, Z + sin(a) * d, 0, 1, 0, 2.5f, i, alpha(i % 2 == 0 ? DIM : FOG, 0.60f * in * (1 - go))); }      // its skirt creeps out over the grass
+        float mx = m.eye(0), my = m.eye(1) - 1.2f, mz = m.eye(2) - Z, mid = (float) Math.sqrt(mx * mx + my * my + mz * mz);                 // once it stands it thins, most on the side of who looks on: what is in it stays to be seen
         for (int j = 0; j < all; j++) {
-            int i = order[j], p = i * 6; float y = puff[p + 1], on = puff[p + 4], lit = clamp((y - 0.5f) / 2.6f);
+            int i = order[j], p = i * 6; float y = puff[p + 1], on = puff[p + 4] * mix(1, mix(0.46f, 0.80f, smooth(((float) Math.sqrt(puff[p + 5]) - mid + 2) / 4)), smooth((t - 14) / 9)), lit = clamp((y - 0.5f) / 2.6f);
             int c = blend(blend(0xFF96A5B5, FOG, lit * 1.5f), 0xFFEAF1F7, clamp(lit * 1.5f - 0.5f) * (0.45f + 0.55f * rnd(i, 8)));
             if (i >= n) { fog(m, puff[p], y, puff[p + 2], puff[p + 3], c, 0.34f * on); continue; }
             
@@ -384,7 +385,7 @@ m.streak(SOFT, true, FX, FY, z0, 0, 0, z - z0 + 0.5f, 0.75f, alpha(BLUE, 0.8f * 
         for (int pass = 0; pass < 2; pass++) for (int i = 0, n = m.some(64, 26); i < n; i++) {      // out; the haze first, so that it always lies behind the heads
             float s = (i + 0.5f) / n, b = 3.8f + 11 * s, v = (t - b) / (8.5f + 3 * rnd(i, 21)); if (v <= 0 || v >= 1) continue;
             float go = 1 - (1 - v) * (1 - v), z = MZ + 5.2f * go, fall = smooth((z - MZ - 0.25f) / 2.3f), wide = 0.10f + 1.5f * smooth((z - 1.4f) / 5), a = i * 2.4f + 1.3f * v, big = 0.13f + 0.62f * smooth((z - MZ) / 2.4f) + 0.45f * smooth((z - 3) / 5);
-            float x = MX + cos(a) * wide * (0.5f + 0.5f * rnd(i, 22)), y = mix(MY, 0.52f * big + 0.30f * rnd(i, 23), fall) + 0.10f * sin(a) * (1 - fall), on = smooth(v * 12) * (1 - smooth((v - 0.72f) / 0.28f));
+            float x = MX + cos(a) * wide * (0.5f + 0.5f * rnd(i, 22)), y = mix(MY, 0.52f * big + 0.30f * rnd(i, 23), fall) + 0.10f * sin(a) * (1 - fall), on = smooth(v * 12) * (1 - smooth((v - 0.72f) / 0.28f)) * (1 - smooth((t - 12) / 6));      // gone before the bank thins
             if (pass == 0) fog(m, x, y, z, big * 1.25f, i % 3 == 0 ? DIM : FOG, 0.40f * on);
             else m.sprite(CLOUD, false, x, y, z, big, i + 0.10f * t, alpha(blend(FOG, 0xFFEAF1F7, 0.3f + 0.7f * rnd(i, 24) * (1 - 0.5f * fall)), 0.80f * on));
         }
@@ -527,14 +528,14 @@ m.streak(SOFT, true, FX, FY, z0, 0, 0, z - z0 + 0.5f, 0.75f, alpha(BLUE, 0.8f * 
                 }
                 for (int q = 0; q < 9; q++) {                                    // it comes apart from the bow on: round drops that fall
                     float s = (q + 0.3f + 0.4f * rnd(q, 95 + i)) / 9, w = t - go - 2.2f - 6 * s; if (w <= 0 || s > fly) continue;
-                    float px = hx + dx * l * s, pz = hz + dz * l * s, top = hy + dy * l * s, py = top - 0.030f * w * w; if (py < 0.05f) { ripple(m, px, pz, 0.34f, (w - (float) Math.sqrt(Math.max(0, top - 0.05f) / 0.030f)) / 5, PALE); continue; }
+                    float px = hx + dx * l * s, pz = hz + dz * l * s, top = hy + dy * l * s, py = top - 0.030f * w * w; if (py < 0.05f) { if (q % 3 == i) ripple(m, px, pz, 0.40f, (w - (float) Math.sqrt(Math.max(0, top - 0.05f) / 0.030f)) / 5, PALE); continue; }
                     m.streak(LICK, q % 2 == 0, px, py + 0.10f, pz, 0, -0.16f - 0.03f * w, 0, 0.075f, alpha(BLUE, 0.9f), alpha(SILVER, 1));
                 }
             }
             float u = t - 13;
             if (u > 0 && u < 20) {                                               // it bursts on the foe
                 float o = clamp(u / 7), gy = Math.max(0, ty - 1.1f);
-                if (o < 1) { m.light(tx, ty, tz, 1.1f * (1 - o), PALE, 1 - o); m.wave(tx - dx * 0.3f, ty, tz - dz * 0.3f, dx, dy, dz, 1.5f, o, PALE); m.sprite(SPARK, true, tx, ty, tz, 1.2f * (1 - o), 0, alpha(SILVER, 1 - o)); }
+                if (o < 1) { m.light(tx, ty, tz, 1.1f * (1 - o), PALE, 1 - o); m.wave(tx - dx * 0.3f, ty, tz - dz * 0.3f, dx, dy, dz, 0.85f, o, PALE); m.sprite(SPARK, true, tx, ty, tz, 1.2f * (1 - o), 0, alpha(SILVER, 1 - o)); }
                 if (gy < 0.6f) { crown(m, tx, tz, 0.95f, 0.8f, u / 9, 12); if (u < 12) pond(m, tx, 0.05f, tz, 0.3f + 1.3f * ease(u / 12), 0.06f, 20, alpha(PALE, 1 - u / 12)); }
                 spray(m, tx, ty, tz, 9, 0.12f, 0.30f, u, 60 + i);
             }
